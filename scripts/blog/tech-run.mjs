@@ -34,6 +34,57 @@ import {safePull} from '../safe-pull.mjs';
 
 export const WRITING_WEEKDAYS = [1, 3, 5]; // allow-literal: 설계 6-2 처음 4주 주 3편 가설
 export const MAX_CONSECUTIVE_REJECTS = 3; // allow-literal: 설계 6-7
+export const DEFAULT_PUBLISH_HOUR_KST = 20; // allow-literal: 새벽 02:00 작성 → 당일 저녁 20:00 예약 공개(약 18시간 선택 검토 여유, 2026-11-28 사용자 확정)
+export const SCHEDULE_BUFFER_TARGET = 3; // allow-literal: 미리 채워 둘 예약 글 권장 버퍼(3~5편, 2026-11-28 사용자 제안)
+
+const DAY_MS = 24 * 60 * 60 * 1000; // allow-literal: 하루 밀리초
+const MIN_SCHEDULE_LEAD_MS = 60 * 1000; // allow-literal: 예약 시각은 현재보다 최소 1분 미래
+const MAX_SLOT_SEARCH_DAYS = 60; // allow-literal: 빈 예약 자리 탐색 상한(일)
+
+/**
+ * now 이후 가장 가까운 빈 월·수·금 저녁 8시(KST) 예약 자리를 돌려준다.
+ * 이미 posts에 차지된 날짜(date 또는 scheduledAt 날짜)는 건너뛰어 3~5편 예약 버퍼를 겹치지 않게 쌓는다.
+ */
+export function computeNextPublishSlot({
+  now = new Date(),
+  posts = [],
+  writingWeekdays = WRITING_WEEKDAYS,
+  publishHourKst = DEFAULT_PUBLISH_HOUR_KST,
+} = {}) {
+  const nowMs = now instanceof Date ? now.getTime() : Number(now);
+  const occupied = new Set();
+  for (const p of posts || []) {
+    if (p?.date) occupied.add(String(p.date));
+    if (p?.scheduledAt) {
+      const ms = Date.parse(p.scheduledAt);
+      if (!Number.isNaN(ms)) occupied.add(kstDate(new Date(ms)));
+    }
+  }
+  const hh = String(publishHourKst).padStart(2, '0');
+  const todayKst = kstDate(new Date(nowMs));
+  const baseNoonUtc = Date.parse(`${todayKst}T12:00:00+09:00`);
+
+  for (let offset = 0; offset < MAX_SLOT_SEARCH_DAYS; offset += 1) {
+    const probe = new Date(baseNoonUtc + offset * DAY_MS);
+    if (!writingWeekdays.includes(kstWeekday(probe))) continue;
+    const ymd = kstDate(probe);
+    if (occupied.has(ymd)) continue;
+    const publishDate = `${ymd}T${hh}:00:00+09:00`;
+    if (Date.parse(publishDate) <= nowMs + MIN_SCHEDULE_LEAD_MS) continue;
+    return {date: ymd, publishDate};
+  }
+  throw new Error('60일 안에 비어 있는 예약 공개 자리를 찾지 못했습니다.');
+}
+
+/** 현재 시각 기준으로 아직 공개되지 않은 미래 예약 글 수를 센다. */
+export function countUpcomingScheduledPosts(posts = [], now = new Date()) {
+  const nowMs = now instanceof Date ? now.getTime() : Number(now);
+  return (posts || []).filter((p) => {
+    if (!p?.scheduledAt) return false;
+    const ms = Date.parse(p.scheduledAt);
+    return !Number.isNaN(ms) && ms > nowMs;
+  }).length;
+}
 
 const PULL_ERROR_MAX_CHARS = 300; // allow-literal: 오류 문구 길이 제한
 const MODULE_DIR =path.dirname(fileURLToPath(import.meta.url));
@@ -254,6 +305,9 @@ export async function runTechOnce({
   // 사람이 손으로 돌릴 때만 쓰는 선택지(2026-11-27 사용자: 새 게시 순서를 실제 글로 시험). 무인 실행은 쓰지 않는다.
   allowSecondToday = false,
   topicPick = null,
+  // 2026-11-28 사용자 확정: 기본값은 가장 가까운 빈 월·수·금 저녁 8시 예약 발행(선택 검토 여유). 즉시 공개는 publishNow=true.
+  publishNow = false,
+  publishDate = null,
   deps = {},
 } = {}) {
   const d = buildDeps(deps);
@@ -421,7 +475,7 @@ export async function runTechOnce({
     } else {
       const exe = d.resolveClaudeExe();
       const recentBriefs = posts.slice(-5).map((p) => p?.hero?.brief).filter(Boolean); // allow-literal: 설계 C절 최근 설계도 5개
-      const prompt = await d.buildWriterPrompt(topic, {posts, draftPath: relDraftPath, recentBriefs});
+      const prompt = await d.buildWriterPrompt(topic, {posts, draftPath: relDraftPath, recentBriefs, now});
       const writerRes = await d.runWriter({exe, prompt, draftPath: absDraftPath, cwd: projectDir, logPath: await writerLogPath(projectDir, date, topicId)});
       if (!writerRes?.ok) {
         return recordAndReturn({
@@ -670,7 +724,15 @@ export async function runTechOnce({
     }
   }
 
-  // 임시 글로 만든 뒤 글 주소(topicId)·검색 설명을 넣고 게시한다(2026-11-27: API에 두 칸이 없고 게시 뒤엔 주소를 못 바꾼다).
+  const slot = publishNow
+    ? null
+    : (publishDate
+      ? {date: kstDate(new Date(publishDate)), publishDate}
+      : computeNextPublishSlot({now, posts}));
+  const scheduledAt = slot?.publishDate || null;
+  const postDate = slot?.date || date;
+
+  // 임시 글로 만든 뒤 글 주소(topicId)·검색 설명을 넣고 예약(또는 즉시) 게시한다(2026-11-27 주소·설명 / 2026-11-28 저녁 8시 예약 기본).
   // 넣기가 실패해도 게시는 하고 경고만 남긴다(자동 주소·본문 첫 줄 설명으로 나간다).
   const created = await d.publishToBlogger({
     blogId,
@@ -687,11 +749,17 @@ export async function runTechOnce({
   } catch (err) {
     settingsWarnings.push(`글 주소·검색 설명을 넣지 못했습니다: ${String(err?.message || err).slice(0, PULL_ERROR_MAX_CHARS)}`);
   }
-  const published = await d.publishDraft({blogId, postId: created.postId, token});
+  const published = await d.publishDraft({
+    blogId,
+    postId: created.postId,
+    token,
+    ...(scheduledAt ? {publishDate: scheduledAt} : {}),
+  });
   if (slug && !String(published.url || '').includes(`/${slug}`)) {
     settingsWarnings.push(`글 주소가 정한 이름(${slug})과 다릅니다: ${published.url}`);
   }
-  const live = await d.verifyLive(published.url);
+  // 미래 예약 글은 공개 시각 전에는 외부 주소가 404이므로 바깥 열기 확인을 건너뛰고, 예약 직전 checkRenderedHtml 통과로 갈음한다.
+  const live = scheduledAt ? {ok: true, skipped: 'scheduled'} : await d.verifyLive(published.url);
   const liveWarnings = [
     ...settingsWarnings,
     ...(!live?.ok ? (live?.problems || []).map((p) => (typeof p === 'string' ? p : p?.text || p?.id)).filter(Boolean) : []),
@@ -700,7 +768,8 @@ export async function runTechOnce({
   // 갈래는 다음 글이 같은 갈래 옛 글로 링크할 후보를 고르는 데 쓴다(2026-11-27 사용자: 새 글에서만 옛 글로 잇기).
   const cluster = (await d.readQueue(blogDir)).find((t) => t?.topicId === topicId)?.cluster || null;
   await d.appendPost(blogDir, {
-    date,
+    date: postDate,
+    ...(scheduledAt ? {scheduledAt, status: 'scheduled'} : {}),
     topicId,
     cluster,
     title: draft.title,
@@ -720,12 +789,42 @@ export async function runTechOnce({
     topicId,
     postId: published.postId,
     url: published.url,
-    liveVerified: Boolean(live?.ok),
+    ...(scheduledAt ? {scheduledAt, publishDate: postDate} : {}),
+    liveVerified: scheduledAt ? false : Boolean(live?.ok),
     ...(liveWarnings.length ? {reasons: liveWarnings} : {}),
     ...extra,
   });
   await d.appendRun(blogDir, rec);
   return syncAfter(rec);
+}
+
+/** 미래 예약 글이 targetCount(기본 3편)가 될 때까지 다음 빈 월·수·금 저녁 8시로 순차 예약한다. */
+export async function fillScheduleBuffer({
+  projectDir = process.cwd(),
+  now = new Date(),
+  targetCount = SCHEDULE_BUFFER_TARGET,
+  deps = {},
+} = {}) {
+  const d = buildDeps(deps);
+  const blogDir = path.join(projectDir, 'data', 'blog');
+  const results = [];
+  const cap = Math.max(0, Math.min(10, Number(targetCount) || 0)); // allow-literal: 한 번에 최대 10편 안전 상한
+  for (let i = 0; i < cap; i += 1) {
+    const posts = await d.readPosts(blogDir);
+    if (countUpcomingScheduledPosts(posts, now) >= cap) break;
+    const res = await runTechOnce({
+      projectDir,
+      now,
+      mode: 'auto',
+      forceDay: true,
+      allowSecondToday: true,
+      publishNow: false,
+      deps,
+    });
+    results.push(res);
+    if (res.outcome !== 'published') break;
+  }
+  return results;
 }
 
 function parseCliArgs(argv) {
@@ -734,6 +833,9 @@ function parseCliArgs(argv) {
   let forceDay = false;
   let allowSecondToday = false;
   let topicPick = null;
+  let publishNow = false;
+  let publishDate = null;
+  let fillBuffer = 0;
 
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
@@ -743,6 +845,15 @@ function parseCliArgs(argv) {
       forceDay = true;
     } else if (arg === '--allow-second-today') {
       allowSecondToday = true;
+    } else if (arg === '--publish-now') {
+      publishNow = true;
+    } else if (arg === '--publish-date') {
+      publishDate = argv[i + 1];
+      i += 1;
+      if (!publishDate) throw new Error('--publish-date 뒤에 ISO 시각이 필요합니다.');
+    } else if (arg === '--fill-buffer') {
+      fillBuffer = Number(argv[i + 1] || SCHEDULE_BUFFER_TARGET);
+      if (argv[i + 1] && !argv[i + 1].startsWith('--')) i += 1;
     } else if (arg === '--topic') {
       topicPick = argv[i + 1];
       i += 1;
@@ -760,13 +871,15 @@ function parseCliArgs(argv) {
       throw new Error(`알 수 없는 인자입니다: ${arg}`);
     }
   }
-  return {mode, draftPath, forceDay, allowSecondToday, topicPick};
+  return {mode, draftPath, forceDay, allowSecondToday, topicPick, publishNow, publishDate, fillBuffer};
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     const opts = parseCliArgs(process.argv.slice(2));
-    const result = await runTechOnce(opts);
+    const result = opts.fillBuffer > 0
+      ? await fillScheduleBuffer({targetCount: opts.fillBuffer})
+      : await runTechOnce(opts);
     console.log(JSON.stringify(result, null, 2));
   } catch (err) {
     console.error(err.message);

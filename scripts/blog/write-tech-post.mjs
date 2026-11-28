@@ -83,10 +83,19 @@ function targetVolumeNote(topic) {
   return ` (네이버 ${formatVolume(v)}, ${v.checkedAt || '날짜 미기록'} 조회)`;
 }
 
+/** 아직 공개 시각이 지나지 않은 미래 예약 글인지 판정한다(공개 전 404 내부 링크 방지, 2026-11-28). */
+export function isPostLive(post, now = new Date()) {
+  if (!post?.scheduledAt) return true;
+  const scheduledMs = Date.parse(post.scheduledAt);
+  if (Number.isNaN(scheduledMs)) return true;
+  const nowMs = now instanceof Date ? now.getTime() : Number(now);
+  return scheduledMs <= nowMs;
+}
+
 /** 글쓰기 지침 + 주제 + 중복 방지용 기존 글 목록 + 저장 경로를 합친 프롬프트를 만든다. */
 export async function buildWriterPrompt(
   topic,
-  {posts = [], draftPath = `data/blog/drafts/${topic?.topicId || 'draft'}.json`, recentBriefs = []} = {},
+  {posts = [], draftPath = `data/blog/drafts/${topic?.topicId || 'draft'}.json`, recentBriefs = [], now = new Date()} = {},
 ) {
   const guide = await readFile(PROMPT_TEMPLATE_PATH, 'utf8');
   const recentTitles = (posts || [])
@@ -100,10 +109,10 @@ export async function buildWriterPrompt(
     .map((b) => `- moment: ${b.moment ?? ''} / angle: ${b.angle ?? ''} / light: ${b.light ?? ''} / lens: ${b.lens ?? ''} / medium: ${b.medium ?? ''}`)
     .join('\n');
 
-  // 같은 갈래로 이미 올린 글(본문 링크 후보). 갈래가 없거나 다르면 넣지 않는다(2026-11-27 사용자 결정).
+  // 같은 갈래로 이미 공개된 글만 본문 링크 후보에 넣는다(미공개 미래 예약 글은 404 방지, 2026-11-28).
   const sameClusterLines = topic?.cluster
     ? (posts || [])
-      .filter((p) => p?.cluster === topic.cluster && p?.url && p?.topicId !== topic.topicId)
+      .filter((p) => p?.cluster === topic.cluster && p?.url && p?.topicId !== topic.topicId && isPostLive(p, now))
       .slice(-RECENT_POSTS_LIMIT)
       .map((p) => `- ${p.title} | ${p.url}${p.description ? ` | ${p.description}` : ''}`)
       .join('\n')

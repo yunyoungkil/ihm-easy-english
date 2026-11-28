@@ -15,8 +15,13 @@ import {
 } from '../blog/blog-store.mjs';
 import {DISCLOSURE} from '../blog/check-post.mjs';
 import {
+  DEFAULT_PUBLISH_HOUR_KST,
   MAX_CONSECUTIVE_REJECTS,
+  SCHEDULE_BUFFER_TARGET,
   WRITING_WEEKDAYS,
+  computeNextPublishSlot,
+  countUpcomingScheduledPosts,
+  fillScheduleBuffer,
   pickMatchingProduct,
   runTechOnce,
 } from '../blog/tech-run.mjs';
@@ -137,10 +142,16 @@ function makeBaseDeps(overrides = {}) {
       calls.applyPostSettingsArgs.push(args);
       return {ok: true};
     },
-    publishDraft: async ({postId}) => {
+    publishDraft: async ({postId, publishDate}) => {
       calls.publishDraft += 1;
+      calls.publishDraftArgs = calls.publishDraftArgs || [];
+      calls.publishDraftArgs.push({postId, publishDate: publishDate || null});
       const slug = calls.applyPostSettingsArgs.at(-1)?.permalink || 'blog-post';
-      return {postId, url: `https://tech.d40m.com/2026/11/${slug}.html`};
+      return {
+        postId,
+        url: `https://tech.d40m.com/2026/11/${slug}.html`,
+        ...(publishDate ? {scheduledAt: publishDate, status: 'SCHEDULED'} : {}),
+      };
     },
     verifyLive: async () => {
       calls.verifyLive += 1;
@@ -618,15 +629,21 @@ test('11) 정상 auto 흐름: 후보 저장·상품 선택·딥링크·게시·a
       {permalink: 'dyson-v8-red-blink', description: '다이슨 V8 빨간불이 깜빡이면 충전 어댑터 연결부터 확인합니다.', postId: 'post-101'},
     );
     assert.equal(calls.publishDraft, 1);
+    assert.equal(calls.publishDraftArgs[0].publishDate, '2026-11-25T20:00:00+09:00');
+    assert.equal(res.scheduledAt, '2026-11-25T20:00:00+09:00');
     assert.equal(res.url, 'https://tech.d40m.com/2026/11/dyson-v8-red-blink.html');
     assert.equal(res.reasons, undefined);
-    assert.equal(calls.verifyLive, 1);
+    // 기본이 저녁 8시 예약 발행이므로 공개 전 외부 열기(verifyLive)는 건너뛴다(2026-11-28)
+    assert.equal(calls.verifyLive, 0);
+    assert.equal(res.liveVerified, false);
     assert.equal(calls.deeplink, 1);
     assert.equal(calls.syncBlogData, 1);
 
     const posts = await readPosts(blogDir);
     assert.equal(posts.length, 1);
     assert.equal(posts[0].topicId, 'dyson-v8-red-blink');
+    assert.equal(posts[0].status, 'scheduled');
+    assert.equal(posts[0].scheduledAt, '2026-11-25T20:00:00+09:00');
     assert.equal(posts[0].productUrl, 'https://link.coupang.com/a/matched202');
     assert.equal(posts[0].cluster, '큰 가전 설치 전 확인'); // 같은 갈래 링크 후보를 고르는 데 쓴다(2026-11-27)
     assert.equal(calls.collectSearchConsole, 1); // 무인 실행마다 서치 콘솔 실적·색인 수집(2026-11-27)
@@ -1064,5 +1081,68 @@ test('독자 눈 1회 검수: 검수 실행 자체가 실패해도 검증된 초
     assert.equal(res.readerReview.verdict, 'error');
     assert.equal(res.readerReview.revised, false);
     assert.ok(res.readerReview.error.includes('5시간 한도 초과'));
+  });
+});
+
+test('예약 발행: computeNextPublishSlot은 다음 빈 월·수·금 저녁 8시(KST)를 찾고, publishNow=true는 즉시 공개+verifyLive를 돈다(2026-11-28)', async () => {
+  assert.equal(DEFAULT_PUBLISH_HOUR_KST, 20);
+  assert.equal(SCHEDULE_BUFFER_TARGET, 3);
+
+  // 토요일 밤 23:30 → 다음 월요일 11/30 20:00
+  const satNight = new Date('2026-11-28T23:30:00+09:00');
+  assert.deepEqual(computeNextPublishSlot({now: satNight, posts: []}), {
+    date: '2026-11-30',
+    publishDate: '2026-11-30T20:00:00+09:00',
+  });
+  // 11/30이 차 있으면 → 12/02 수 20:00
+  assert.deepEqual(
+    computeNextPublishSlot({now: satNight, posts: [{date: '2026-11-30', scheduledAt: '2026-11-30T20:00:00+09:00'}]}),
+    {date: '2026-12-02', publishDate: '2026-12-02T20:00:00+09:00'},
+  );
+  // 수요일 20:05(이미 저녁 8시 지남) → 금요일 20:00
+  assert.deepEqual(
+    computeNextPublishSlot({now: new Date('2026-11-25T20:05:00+09:00'), posts: []}),
+    {date: '2026-11-27', publishDate: '2026-11-27T20:00:00+09:00'},
+  );
+
+  // publishNow=true는 publishDate 없이 즉시 공개 + verifyLive 1회
+  await withProject(async (projectDir, blogDir) => {
+    await writeFile(path.join(blogDir, 'tech-queue.json'), JSON.stringify([makeTopic()]));
+    const {deps, calls} = makeBaseDeps();
+    const res = await runTechOnce({projectDir, now: KST_WED_2AM, publishNow: true, deps});
+    assert.equal(res.outcome, 'published');
+    assert.equal(calls.publishDraftArgs[0].publishDate, null);
+    assert.equal(calls.verifyLive, 1);
+    assert.equal(res.liveVerified, true);
+    assert.equal(res.scheduledAt, undefined);
+  });
+});
+
+test('예약 버퍼 채우기(fillScheduleBuffer): 3편을 다음 빈 월·수·금 저녁 8시에 겹치지 않게 예약하고, 이미 3편이면 멈춘다(2026-11-28)', async () => {
+  await withProject(async (projectDir, blogDir) => {
+    const queue = [makeTopic('t1'), makeTopic('t2'), makeTopic('t3'), makeTopic('t4')];
+    await writeFile(path.join(blogDir, 'tech-queue.json'), JSON.stringify(queue));
+    const now = new Date('2026-11-28T23:30:00+09:00');
+    let idx = 0;
+    const {deps} = makeBaseDeps({
+      runWriter: async () => {
+        const id = queue[idx].topicId;
+        idx += 1;
+        return {ok: true, draft: makeDraft(id)};
+      },
+    });
+
+    const results = await fillScheduleBuffer({projectDir, now, targetCount: 3, deps});
+    assert.equal(results.length, 3);
+    assert.deepEqual(
+      results.map((r) => r.scheduledAt),
+      ['2026-11-30T20:00:00+09:00', '2026-12-02T20:00:00+09:00', '2026-12-04T20:00:00+09:00'],
+    );
+    const posts = await readPosts(blogDir);
+    assert.equal(countUpcomingScheduledPosts(posts, now), 3);
+
+    // 이미 3편 차 있으면 추가로 쓰지 않는다
+    const again = await fillScheduleBuffer({projectDir, now, targetCount: 3, deps});
+    assert.equal(again.length, 0);
   });
 });

@@ -3,7 +3,7 @@
     "topicId": "samsung-pay-transit-card-error",
     "cluster": "휴대폰 결제·교통카드·액세서리",
     "kind": "fix",
-    "title": "삼성페이 교통카드가 안 될 때 점검 순서",
+    "title": "삼성페이 교통카드 안 될 때, NFC·중복 카드부터 보세요",
     "searchQuery": "삼성페이 교통카드 안됨",
     "targetKeyword": "삼성페이 교통카드",
     "sourceHints": [
@@ -24,7 +24,7 @@
   },
   {
     "topicId": "home-cam-install-cost-check",
-    "title": "홈캠 설치 비용, 직접 설치와 업체 설치 비교해서 확인할 것",
+    "title": "홈캠 설치 비용, 셀프 설치와 업체 설치 차이 비교",
     "kind": "before-buy",
     "searchQuery": "홈캠 설치 비용",
     "targetKeyword": "홈캠 설치",
@@ -49,7 +49,7 @@
     "topicId": "iphone-apple-pay-transit-not-working",
     "cluster": "휴대폰 결제·교통카드·액세서리",
     "kind": "fix",
-    "title": "아이폰 애플페이 교통카드가 안 찍힐 때 확인할 것",
+    "title": "애플페이 교통카드 안 찍힐 때, 익스프레스 모드 확인법",
     "searchQuery": "아이폰 교통카드 인식 안됨",
     "targetKeyword": "애플페이 교통카드",
     "sourceHints": [
@@ -73,7 +73,7 @@
     "topicId": "dishwasher-install-conditions-check",
     "cluster": "큰 가전 설치 전 확인",
     "kind": "before-buy",
-    "title": "식기세척기 설치 전에 싱크대 공간·수전·배수부터 확인할 것",
+    "title": "식기세척기 설치 전, 싱크대 공간·수전·배수 3가지",
     "searchQuery": "식기세척기 설치 조건",
     "targetKeyword": "식기세척기 설치",
     "sourceHints": [
@@ -93,7 +93,7 @@
   },
   {
     "topicId": "power-bank-in-flight-rules-wh-check",
-    "title": "보조배터리 기내 반입 규정, 용량(Wh)·절연·지퍼백까지 확인하는 법",
+    "title": "보조배터리 기내반입, 100Wh 용량·절연 기준 정리",
     "kind": "info",
     "searchQuery": "보조배터리 기내반입 규정",
     "targetKeyword": "보조배터리 기내반입",
@@ -118,7 +118,7 @@
     "topicId": "dryer-stacking-install-check",
     "cluster": "큰 가전 설치 전 확인",
     "kind": "before-buy",
-    "title": "세탁기 건조기 직렬 설치, 건조기를 위에 올리기 전에 확인할 것",
+    "title": "세탁기 건조기 직렬 설치 전, 키트·공간 필수 조건",
     "searchQuery": "건조기 직렬 설치",
     "targetKeyword": "세탁기 건조기 직렬 설치",
     "sourceHints": [
@@ -140,7 +140,7 @@
     "topicId": "galaxy-magsafe-card-wallet-check",
     "cluster": "휴대폰 결제·교통카드·액세서리",
     "kind": "before-buy",
-    "title": "갤럭시 맥세이프 카드지갑, 쓰기 전에 확인할 것",
+    "title": "갤럭시 맥세이프 카드지갑, 무선충전·NFC 간섭 주의",
     "searchQuery": "갤럭시 맥세이프 카드지갑",
     "targetKeyword": "갤럭시 맥세이프 카드지갑",
     "sourceHints": [
@@ -161,7 +161,7 @@
   },
   {
     "topicId": "lg-membership-points-use-and-convert",
-    "title": "LG전자 멤버십 포인트 쓰는 곳과 전환 방법 정리",
+    "title": "LG전자 멤버십 포인트 사용처와 전환 방법 한눈에",
     "kind": "info",
     "searchQuery": "lg 멤버십 포인트 사용처 전환",
     "targetKeyword": "LG전자 멤버십 포인트",
@@ -185,7 +185,7 @@
     "topicId": "card-double-read-blocking-card-check",
     "cluster": "휴대폰 결제·교통카드·액세서리",
     "kind": "before-buy",
-    "title": "카드 중복인식 방지 카드, 사기 전에 확인할 것",
+    "title": "카드 중복인식 방지 카드, 사기 전 효과와 한계 비교",
     "searchQuery": "카드 중복인식 방지",
     "targetKeyword": "카드 중복인식 방지",
     "sourceHints": [
@@ -208,7 +208,7 @@
     "topicId": "washer-dryer-stack-vs-side-by-side",
     "cluster": "큰 가전 설치 전 확인",
     "kind": "info",
-    "title": "세탁기 건조기 병렬 설치와 직렬 설치, 무엇이 다른가",
+    "title": "세탁기 건조기 병렬 vs 직렬 설치, 공간·동선 차이",
     "searchQuery": "세탁기 건조기 직렬 병렬 차이",
     "targetKeyword": "세탁기 건조기 병렬",
     "sourceHints": [
@@ -228,7 +228,7 @@
   },
   {
     "topicId": "clear-case-yellowing-why-and-cleaning",
-    "title": "투명 케이스 변색, 누렇게 변하는 이유와 안전하게 닦는 법",
+    "title": "투명 케이스 변색 이유와 손상 없이 닦는 방법",
     "kind": "fix",
     "searchQuery": "투명 케이스 변색 복원",
     "targetKeyword": "케이스 변색",
@@ -253,7 +253,7 @@
     "topicId": "fridge-install-clearance-check",
     "cluster": "큰 가전 설치 전 확인",
     "kind": "before-buy",
-    "title": "냉장고 설치 공간, 벽과 얼마나 띄워야 하는지 확인할 것",
+    "title": "냉장고 설치 공간, 벽·천장 최소 여유 몇 cm 필요할까?",
     "searchQuery": "냉장고 설치 여유 공간",
     "targetKeyword": "냉장고 설치 공간",
     "sourceHints": [

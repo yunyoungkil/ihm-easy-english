@@ -8,11 +8,13 @@ import path from 'node:path';
 import {DISCLOSURE, checkRenderedHtml} from '../blog/check-post.mjs';
 import {
   buildWriterPrompt,
+  isPostLive,
   resolveClaudeExe,
   runWriter,
 } from '../blog/write-tech-post.mjs';
 import {
   displayProductName,
+  listScheduledPosts,
   listTodayLivePosts,
   publishDraft,
   publishToBlogger,
@@ -440,4 +442,67 @@ test('buildWriterPrompt: 주 검색어와 실측 검색량을 넣고, 값이 다
 
   const none = await buildWriterPrompt(base, {draftPath: 'd.json'});
   assert.ok(!none.includes('- 주 검색어(targetKeyword, 지침'));
+});
+
+test('publishDraft: publishDate를 넘기면 ?publishDate= 쿼리로 미래 예약 게시하고 scheduledAt·status를 돌려준다(2026-11-28)', async () => {
+  let calledUrl = '';
+  const res = await publishDraft({
+    blogId: 'B',
+    postId: '77',
+    token: 'tok',
+    publishDate: '2026-11-30T20:00:00+09:00',
+    fetchImpl: async (url) => {
+      calledUrl = url;
+      return {
+        ok: true,
+        json: async () => ({
+          id: '77',
+          url: 'https://tech.d40m.com/2026/11/samsung-pay.html',
+          published: '2026-11-30T20:00:00+09:00',
+          status: 'SCHEDULED',
+        }),
+      };
+    },
+  });
+  const u = new URL(calledUrl);
+  assert.equal(u.pathname, '/blogger/v3/blogs/B/posts/77/publish');
+  assert.equal(u.searchParams.get('publishDate'), '2026-11-30T20:00:00+09:00');
+  assert.deepEqual(res, {
+    postId: '77',
+    url: 'https://tech.d40m.com/2026/11/samsung-pay.html',
+    scheduledAt: '2026-11-30T20:00:00+09:00',
+    status: 'SCHEDULED',
+  });
+
+  const listed = await listScheduledPosts({
+    blogId: 'B',
+    token: 'tok',
+    fetchImpl: async (url) => {
+      assert.ok(url.includes('status=scheduled'));
+      return {ok: true, json: async () => ({items: [{id: 77, title: '예약 글', url: 'https://tech.d40m.com/a.html', published: '2026-11-30T20:00:00+09:00'}]})};
+    },
+  });
+  assert.equal(listed.length, 1);
+  assert.equal(listed[0].published, '2026-11-30T20:00:00+09:00');
+});
+
+test('buildWriterPrompt: 미공개 미래 예약 글은 내부 링크 후보에서 제외하고 새 제목 기준·정예 예시를 포함한다(2026-11-28)', async () => {
+  const now = new Date('2026-11-28T23:30:00+09:00');
+  const topic = {topicId: 'new-post', title: '새 글', kind: 'fix', searchQuery: '테스트', cluster: '휴대폰 결제·교통카드·액세서리'};
+  const posts = [
+    {topicId: 'live-old', title: '공개된 글', url: 'https://tech.d40m.com/2026/11/live.html', cluster: '휴대폰 결제·교통카드·액세서리'},
+    {topicId: 'sched-past', title: '이미 공개된 예약 글', url: 'https://tech.d40m.com/2026/11/past.html', scheduledAt: '2026-11-28T20:00:00+09:00', cluster: '휴대폰 결제·교통카드·액세서리'},
+    {topicId: 'sched-future', title: '미래 예약 글', url: 'https://tech.d40m.com/2026/11/future.html', scheduledAt: '2026-11-30T20:00:00+09:00', cluster: '휴대폰 결제·교통카드·액세서리'},
+  ];
+  assert.equal(isPostLive(posts[0], now), true);
+  assert.equal(isPostLive(posts[1], now), true);
+  assert.equal(isPostLive(posts[2], now), false);
+
+  const prompt = await buildWriterPrompt(topic, {posts, draftPath: 'd.json', now});
+  const section = prompt.slice(prompt.indexOf('## 같은 갈래로 이미 올린 글'));
+  assert.ok(section.includes('live.html'));
+  assert.ok(section.includes('past.html'));
+  assert.ok(!section.includes('future.html'));
+  assert.ok(prompt.includes('공백 포함 25~34자'));
+  assert.ok(prompt.includes('프랭키'));
 });

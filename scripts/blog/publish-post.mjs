@@ -120,11 +120,15 @@ export async function publishToBlogger({
   };
 }
 
-/** 임시 글을 게시하고 {postId, url}을 돌려준다(posts.publish). */
-export async function publishDraft({blogId, postId, token, fetchImpl = fetch} = {}) {
+/**
+ * 임시 글을 게시(또는 미래 publishDate 지정 시 예약 게시)하고 결과를 돌려준다(posts.publish).
+ * publishDate가 있으면 Google Blogger API v3 공식 파라미터 ?publishDate=<RFC3339>로 예약한다(2026-11-28 사용자 확정).
+ */
+export async function publishDraft({blogId, postId, token, publishDate = null, fetchImpl = fetch} = {}) {
   if (!blogId || !postId) throw new Error('blogId·postId가 필요합니다.');
   if (!token) throw new Error('Blogger 인증 토큰이 필요합니다.');
-  const endpoint = `${BLOGGER_API_BASE}/blogs/${encodeURIComponent(blogId)}/posts/${encodeURIComponent(postId)}/publish`;
+  const qs = publishDate ? `?publishDate=${encodeURIComponent(publishDate)}` : '';
+  const endpoint = `${BLOGGER_API_BASE}/blogs/${encodeURIComponent(blogId)}/posts/${encodeURIComponent(postId)}/publish${qs}`;
   const res = await fetchImpl(endpoint, {method: 'POST', headers: {Authorization: `Bearer ${token}`}});
   if (!res?.ok) {
     let detail = '';
@@ -132,7 +136,40 @@ export async function publishDraft({blogId, postId, token, fetchImpl = fetch} = 
     throw new Error(`Blogger 임시 글 게시 실패(HTTP ${res?.status ?? 'no-status'})${detail ? `: ${detail}` : ''}`);
   }
   const data = await res.json();
+  if (publishDate) {
+    return {
+      postId: String(data.id),
+      url: String(data.url),
+      scheduledAt: String(data.published || publishDate),
+      status: String(data.status || 'SCHEDULED'),
+    };
+  }
   return {postId: String(data.id), url: String(data.url)};
+}
+
+/** 블로거에 예약돼 있는 글 목록을 조회한다(status=scheduled). */
+export async function listScheduledPosts({blogId, token, fetchImpl = fetch} = {}) {
+  if (!blogId) throw new Error('blogId가 필요합니다.');
+  if (!token) throw new Error('Blogger 인증 토큰이 필요합니다.');
+  const query = new URLSearchParams({
+    status: 'scheduled',
+    fetchBodies: 'false',
+    maxResults: '20',
+  });
+  const endpoint = `${BLOGGER_API_BASE}/blogs/${encodeURIComponent(blogId)}/posts?${query}`;
+  const res = await fetchImpl(endpoint, {headers: {Authorization: `Bearer ${token}`}});
+  if (!res?.ok) {
+    let detail = '';
+    try { detail = await res.text(); } catch { /* ignore */ }
+    throw new Error(`Blogger 예약 글 목록 조회 실패(HTTP ${res?.status ?? 'no-status'})${detail ? `: ${detail}` : ''}`);
+  }
+  const data = await res.json();
+  return (Array.isArray(data?.items) ? data.items : []).map((p) => ({
+    id: String(p.id),
+    title: String(p.title || ''),
+    url: String(p.url || ''),
+    published: p.published ? String(p.published) : null,
+  }));
 }
 
 /**

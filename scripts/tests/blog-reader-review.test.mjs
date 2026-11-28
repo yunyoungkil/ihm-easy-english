@@ -47,6 +47,8 @@ test('buildReaderReviewPrompt: 블로그별 전용 기준·최근 제목·초안
   assert.ok(!techPrompt.includes('[english-not-transcript]'));
   assert.ok(techPrompt.includes('맥세이프 카드지갑 점검 순서'));
   assert.ok(techPrompt.includes('subway gate reader glowing red'));
+  assert.ok(techPrompt.includes('25~34자'));
+  assert.ok(techPrompt.includes('꾸민 비유'));
 
   const englishPrompt = buildReaderReviewPrompt({draft, blog: 'english'});
   assert.ok(englishPrompt.includes('이해하면 쉬운영어 복습 노트(english.d40m.com)'));

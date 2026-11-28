@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-const repo = 'c:/Users/yunyo/.gemini/antigravity-ide/scratch/ihm-easy-english';
+const repo = decodeURIComponent(new URL('../../../', import.meta.url).pathname).replace(/^\/([A-Za-z]:)/, '$1').replace(/\/$/, ''); // 저장소 루트(PC마다 경로가 달라 스크립트 위치로 계산)
 const require = createRequire(path.join(repo, 'package.json'));
 const { chromium } = require('playwright');
 const OUT = path.join(repo, 'data/youtube/transform-sheets/images/ep38-long-words-beats');
@@ -110,10 +110,10 @@ add('thumb-C.jpg', `
 const cut = (file, inner) => add('cuts/' + file, inner);
 cut('cut-00-hook.jpg', `${photo('hook-box')}
 <div style="position:absolute;left:640px;top:360px;transform:translate(-50%,-50%) rotate(-21deg)">${word('<INSTR>^UCTIONS^', 66)}</div>
-<div class="sub">알파벳은 다 아는데, 어디서 끊을지 몰라 입이 멈추죠</div>`);
+<div class="sub">알파벳은 다 아는데, 어디서 끊을지 몰라 막히죠</div>`);
 cut('cut-01-three-claps.jpg', `${photo('hook-box', 'filter:brightness(.75)')}
 <div class="card" style="left:240px;top:150px;width:800px;padding:40px 50px;text-align:center">${word('INSTRUCTIONS', 120)}<div style="margin-top:30px">${dots(3, 56)}</div></div>
-<div class="sub">손뼉 한 번에 소리 한 덩어리, 오늘은 이걸 박자라고 할게요</div>`);
+<div class="sub">손뼉 한 번에 소리 하나, 이걸 박자라고 할게요</div>`);
 cut('cut-02-quiz.jpg', `<div style="position:absolute;inset:0;background:#F4EFE6"></div><div style="position:absolute;left:0;top:0;width:640px;height:720px;background:#151515"></div>
 <div style="position:absolute;left:70px;top:150px;color:#F4EFE6">${word('STRENGTHS', 130)}</div><div style="position:absolute;left:76px;top:320px"><span class="chip" style="font-size:36px;background:#F4EFE6;color:#151515">글자 9 · 박자 ?</span></div>
 <div style="position:absolute;left:720px;top:150px">${word('BANANA', 130)}</div><div style="position:absolute;left:726px;top:320px"><span class="chip" style="font-size:36px">글자 6 · 박자 ?</span></div>
@@ -155,13 +155,13 @@ cut('cut-11-conditioner.jpg', `${photo('bath-conditioner', 'filter:brightness(.8
 <div class="card" style="left:700px;top:200px;width:460px;padding:30px 36px;text-align:center">${word('VACATION', 96)}<div style="margin-top:20px">${dots(3, 40, 'o')} <span class="mk" style="font-size:64px">?</span></div></div>
 <div class="sub">이 단어는 어디를 세게 읽을까요?</div>`);
 cut('cut-12-ingredients.jpg', `${photo('snack-back', 'filter:brightness(.78)')}
-<div class="step" style="background:#E8452C;color:#fff;border-color:#E8452C">셋째 걸음 · 어색하면 모음 바꿔 보기</div>
+<div class="step" style="background:#E8452C;color:#fff;border-color:#E8452C">셋째 걸음 · 어색하면 붙은 모음 따로 읽어 보기</div>
 <div class="card" style="left:120px;top:170px;width:1040px;padding:34px 30px;text-align:center">${word('[I]NGR[E]D[IE]NTS', 112)}<div style="margin-top:22px"><span class="mk" style="font-size:56px">셋? → 넷</span> &nbsp; <span class="en" style="font-size:72px">in · <span style="background:#FFD43B">GRE</span> · di · ents</span></div></div>
 <div class="sub">붙어 있던 두 모음이 따로따로 읽혀요 → 넷</div>`);
 cut('cut-13-idea-again.jpg', `<div style="position:absolute;inset:0;background:#F4EFE6"></div>
 <div style="position:absolute;left:0;right:0;top:150px;text-align:center"><span class="en" style="font-size:200px;font-family:'Barlow C';font-weight:800">I · <span style="background:#FFD43B">DE</span> · A</span></div>
 <div class="src" style="color:#151515">Kearns, Reading Research Quarterly (2020) · 소개: dyslexiahelp.umich.edu</div>
-<div class="sub">한 번에 안 맞으면 모음 하나만 바꿔서 한 번 더</div>`);
+<div class="sub">붙은 모음을 따로 읽어서 — 손뼉 세 번</div>`);
 cut('cut-14-basket.jpg', `<div style="position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr">
 ${['laundry-detergent', 'table-supplement', 'vanity-lotion', 'street-pharmacy'].map((n) => `<div style="position:relative">${photo(n)}</div>`).join('')}</div>
 <div style="position:absolute;left:0;right:0;top:300px;text-align:center"><span class="chip" style="font-size:44px;background:#FFD43B;color:#151515">동그라미부터 세 보세요 · 3초</span></div>
@@ -187,7 +187,7 @@ cut('cut-18-refrigerator.jpg', `<div style="position:absolute;inset:0;background
 <div class="sub">열두 글자에 박자 다섯 — 긴 단어라고 다 적은 건 아니에요</div>`);
 cut('cut-19-one-page.jpg', `<div style="position:absolute;inset:0;background:#E9E2D5"></div>
 <div class="card" style="left:200px;top:80px;width:880px;padding:46px 56px">
-<div class="body" style="font-size:52px;line-height:1.7">① 모음 덩어리에 동그라미<br>② <span style="background:#FFD43B">힘주는 박자</span> 하나<br>③ 어색하면 모음 바꿔 보기</div></div>`);
+<div class="body" style="font-size:52px;line-height:1.7">① 모음 덩어리에 동그라미<br>② <span style="background:#FFD43B">힘주는 박자</span> 하나<br>③ 어색하면 붙은 모음 따로 읽기</div></div>`);
 cut('cut-20-end.jpg', `<div style="position:absolute;inset:0;background:#F4EFE6"></div>
 <div style="position:absolute;left:60px;top:60px;width:500px;height:280px;border:4px dashed #b8ad9c;border-radius:16px"></div>
 <div style="position:absolute;right:60px;top:60px;width:500px;height:280px;border:4px dashed #b8ad9c;border-radius:16px"></div>
@@ -214,7 +214,7 @@ add('thumb-C.jpg', `
 add('cuts/cut-13-idea-again.jpg', `<div style="position:absolute;inset:0;background:#F4EFE6"></div>
 <div style="position:absolute;left:0;right:0;top:70px;text-align:center"><span class="en" style="font-size:150px;font-family:'Barlow C';font-weight:800;opacity:.45">I · DEA</span> <span class="mk" style="font-size:120px">✗</span></div>
 <div style="position:absolute;left:0;right:0;top:270px;text-align:center"><span class="en" style="font-size:170px;font-family:'Barlow C';font-weight:800">I · <span style="background:#FFD43B">DE</span> · A</span> <span class="mk" style="font-size:120px;color:#2E8B57">✓</span></div>
-<div class="sub">붙어 있는 모음을 떼서 따로 — 손뼉 세 번</div>`);
+<div class="sub">뒤에 붙은 모음 두 개를 따로 — 손뼉 세 번</div>`);
 add('cuts/cut-13b-research.jpg', `<div style="position:absolute;inset:0;background:#F4EFE6"></div>
 <div class="card" style="left:170px;top:90px;width:940px;padding:40px 50px">
 <div class="body" style="font-size:44px">미국 단어 <span class="en" style="font-size:96px;vertical-align:-8px">15,000</span>개 조사</div>
@@ -222,7 +222,7 @@ add('cuts/cut-13b-research.jpg', `<div style="position:absolute;inset:0;backgrou
 <div style="margin-top:18px;height:56px;border:4px solid #151515;border-radius:12px;overflow:hidden"><div style="width:47%;height:100%;background:#FFD43B"></div></div>
 <div class="body" style="font-size:40px;margin-top:14px">절반쯤만 맞음</div></div>
 <div class="src" style="color:#151515">Kearns, Reading Research Quarterly (2020) · 소개: dyslexiahelp.umich.edu</div>
-<div class="sub">어색하면 모음 하나 바꿔서 한 번 더</div>`);
+<div class="sub">어색하면 붙은 모음을 따로 읽어서 한 번 더</div>`);
 { const seen = new Map(); frames.forEach((fr, i) => seen.set(fr.file, i)); const keep = frames.filter((fr, i) => seen.get(fr.file) === i); frames.length = 0; frames.push(...keep); }
 // ---------- 찍기 ----------
 const only = process.argv.slice(2);

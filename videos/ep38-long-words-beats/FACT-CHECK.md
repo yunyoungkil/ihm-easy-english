@@ -40,6 +40,7 @@ information(IH2 N F ER0 M EY1 SH AH0 N) · station(S T EY1 SH AH0 N) · educatio
 | 붙어서 한 소리를 내는 모음 짝(rain의 ai)은 나누지 않는다 | 같은 글 | 원문 읽음 | 맞음 |
 | 학교에서 배우는 '음절 나누는 규칙'은 예외가 많다 | Devin Kearns(코네티컷대 부교수), *Reading Research Quarterly* 2020 "Does English Have Useful Syllable Division Patterns?" — 미국 학교 단어 약 1만 5천 개 분석, V|CV 규칙은 두 박자 단어에서 약 47%, 세 박자 이상 약 33%만 맞음. 소개 글: dyslexiahelp.umich.edu "Syllable Division: New Data that Can Inform Intervention"(Joanne Marttila Pierson) | 소개 글 원문 읽음(논문 원문은 안 읽음) | 맞음 — 영상에서는 "미국 연구에서 1만 5천 단어를 봤더니 학교에서 배우는 나누기 규칙이 절반쯤만 맞았다" 수준으로만 말한다. 연구자 이름·학술지 이름은 화면 작은 글씨 출처로만 |
 | 안 맞으면 모음 소리를 바꿔 읽어 아는 단어를 찾는다 | 같은 소개 글: "using alternative vowel sounds … 'flexing' the vowel sound" | 소개 글 원문 읽음 | 맞음 |
+| (v3.2) 셋째 걸음 이름 "어색하면 붙은 모음 따로 읽어 보기" | 위 줄의 flexing(다른 모음 소리로 읽어 보기) 가운데 본편이 실제로 보여 주는 한 가지 — 붙여 읽던 모음 짝(ingredients의 ie, idea의 ea)을 따로 읽는 것. 이름을 보여 주는 것에 맞췄고(백지 눈 지적 2026-11-28), 근거는 위 줄 그대로 | 대본 컷 12·13·13b 대조 | 맞음 — "모음을 아무거나 바꾼다"고 넓혀 말하지 않음 |
 | 앞뒤에 붙는 조각(-tion 등)을 알아보면 쉬워진다 | 같은 소개 글: "identifying morphological units" | 소개 글 원문 읽음 | 맞음 — 우리 -sion·-tion 편으로 연결 |
 
 ## 3. 경쟁·시청자 근거 (화면·대본에 숫자를 쓸 때)
@@ -55,7 +56,7 @@ information(IH2 N F ER0 M EY1 SH AH0 N) · station(S T EY1 SH AH0 N) · educatio
 |---|---|---|
 | "맨 끝에 붙은 알파벳 이는 보통 소리가 안 나거든요" (치약 컷, v2 "맨 끝 글자는 빼요"는 끝 글자 전부로 읽혀 틀림 — Gemini 지적) | CMU toothpaste T UW1 TH P EY2 S T: 끝 e에 모음 소리 없음. 끝 e가 소리 나는 예외(recipe·cafe·be·me)가 있어 "보통"으로 말함 | 맞음(단정 안 함) |
 | "앞쪽에 붙어 있는 모음 두 개는 하나로 묶으니까, 동그라미는 모두 네 개" (moisturizer) | CMU M OY1 S CH ER0 AY2 Z ER0: OI가 한 소리(OY), 박자 넷, 첫째에 힘 | 맞음 |
-| "흔히 가르치는 단어 끊는 규칙 하나가 두 박자 단어에서 절반쯤만 맞더래요" · "단어 1만 5천 개쯤" | 2절 Kearns(2020) 소개 글: V|CV 나누기 규칙이 두 박자 단어 약 47% | 맞음(v2와 같은 범위) |
+| "흔히 가르치는 규칙 하나가 두 박자 단어에서 절반쯤만 맞았대요" · "단어 만 오천 개쯤" (v3.2 문장) → v3.3 "연구를 보면 흔히 가르치는 규칙 하나가 두 박자 단어에서 절반 정도만 맞았대요"(단어 수 1만 5천 개는 화면 카드와 출처 글씨로만) | 2절 Kearns(2020) 소개 글: V|CV 나누기 규칙이 두 박자 단어 약 47% | 맞음(v2와 같은 범위) |
 | "이 소리는 저희 채널 다른 영상에서도 한 번 다뤘었고요" ('션') | 시즌1 총정리 `-tion/-cial`(2026-08-29 공개), BRIEF 겹침 표 | 맞음 |
 | "끝에 션이 붙은 단어는 그 바로 앞 박자에 힘이 갑니다" | 1절 아래 9단어 대조 전부 맞음. "대부분 션"은 그대로 둠 | 맞음 |
 | v2의 "영국문화원 영어 공부 사이트도 모음부터 찾으라고 해요" | 나레이션에서 뺌(말하다 홍보 문구처럼 튄다는 지적), 설명란 참고 문헌에만 남김 | 해당 없음 |

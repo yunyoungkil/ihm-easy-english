@@ -2,7 +2,7 @@
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import fs from 'node:fs';
-const repo = 'c:/Users/yunyo/.gemini/antigravity-ide/scratch/ihm-easy-english';
+const repo = decodeURIComponent(new URL('../../../', import.meta.url).pathname).replace(/^\/([A-Za-z]:)/, '$1').replace(/\/$/, ''); // 저장소 루트(PC마다 경로가 달라 스크립트 위치로 계산)
 const require = createRequire(path.join(repo, 'package.json'));
 const { chromium } = require('playwright');
 const tags = process.argv.slice(3);

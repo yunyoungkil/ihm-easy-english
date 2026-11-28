@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-const repo = 'c:/Users/yunyo/.gemini/antigravity-ide/scratch/ihm-easy-english';
+const repo = decodeURIComponent(new URL('../../../', import.meta.url).pathname).replace(/^\/([A-Za-z]:)/, '$1').replace(/\/$/, ''); // 저장소 루트(PC마다 경로가 달라 스크립트 위치로 계산)
 const dir = path.join(repo, 'videos/ep38-long-words-beats/assets/images');
 const md = fs.readFileSync(path.join(dir, 'visual-prompts.md'), 'utf8').replace(/\r\n/g, '\n');
 const tail = ' Absolutely no text, no letters, no words, no numbers, no logos, no brand marks anywhere in the image; every label area is plain and empty. No watermark.';

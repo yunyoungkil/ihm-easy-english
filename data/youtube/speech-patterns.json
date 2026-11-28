@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "computedAt": "2026-11-27T16:10:07.014Z",
+  "computedAt": "2026-11-28T16:06:41.260Z",
   "confidence": "가설",
   "note": "경쟁 영상 말투 합계와 다채널 실제 말 덩어리(참고용). 품질이 ok인 영상만 더했고, 어색함의 최종 판정은 사용자 귀다. 자막(transcript-api)과 받아쓰기(whisper-small)는 문장 나눠지는 방식이 달라 섞여 있다.",
   "qualityThresholds": {
@@ -10,90 +10,90 @@
     "UNIQUE_WORD_MIN": 0.4,
     "UNIQUE_SENTENCE_MIN": 0.8
   },
-  "excludedLowQuality": 30,
+  "excludedLowQuality": 31,
   "unmeasured": 20,
   "long": {
-    "videoCount": 14,
+    "videoCount": 15,
     "lowSample": false,
     "totals": {
-      "sentences": 717,
-      "lengthSum": 18765,
-      "jointMid": 34,
+      "sentences": 766,
+      "lengthSum": 20345,
+      "jointMid": 36,
       "jointEnd": 22,
       "dictFrameSentences": 1,
       "meaningAfterSentences": 4,
       "questionSentences": 68,
-      "pastConclusionSentences": 51,
+      "pastConclusionSentences": 54,
       "endings": {
         "question": 68,
-        "command": 19,
-        "geodeunyo": 18,
+        "command": 21,
+        "geodeunyo": 25,
         "janhayo": 5,
         "neyo": 1,
         "ndeyo": 22,
         "jyo": 51,
-        "hapsyo": 201,
-        "haeyo": 181,
-        "other": 151
+        "hapsyo": 219,
+        "haeyo": 196,
+        "other": 158
       },
       "fillers": {
         "자": 18,
-        "그래서": 40,
-        "그런데": 12,
-        "근데": 6,
+        "그래서": 44,
+        "그런데": 13,
+        "근데": 8,
         "그러면": 6,
         "여러분": 25,
         "이게": 8,
-        "그냥": 15,
+        "그냥": 16,
         "진짜": 7,
-        "되게": 1,
+        "되게": 2,
         "사실": 10,
-        "우리": 36,
-        "약간": 3
+        "우리": 37,
+        "약간": 4
       }
     },
     "rates": {
-      "sentences": 717,
-      "meanLength": 26.2,
+      "sentences": 766,
+      "meanLength": 26.6,
       "endingsPct": {
-        "question": 9.5,
-        "command": 2.6,
-        "geodeunyo": 2.5,
+        "question": 8.9,
+        "command": 2.7,
+        "geodeunyo": 3.3,
         "janhayo": 0.7,
         "neyo": 0.1,
-        "ndeyo": 3.1,
-        "jyo": 7.1,
-        "hapsyo": 28,
-        "haeyo": 25.2,
-        "other": 21.1
+        "ndeyo": 2.9,
+        "jyo": 6.7,
+        "hapsyo": 28.6,
+        "haeyo": 25.6,
+        "other": 20.6
       },
       "jointMidPer100": 4.7,
-      "jointEndPer100": 3.1,
+      "jointEndPer100": 2.9,
       "fillersPer100": {
-        "자": 2.5,
-        "그래서": 5.6,
+        "자": 2.3,
+        "그래서": 5.7,
         "그런데": 1.7,
-        "근데": 0.8,
+        "근데": 1,
         "그러면": 0.8,
-        "여러분": 3.5,
-        "이게": 1.1,
+        "여러분": 3.3,
+        "이게": 1,
         "그냥": 2.1,
-        "진짜": 1,
-        "되게": 0.1,
-        "사실": 1.4,
-        "우리": 5,
-        "약간": 0.4
+        "진짜": 0.9,
+        "되게": 0.3,
+        "사실": 1.3,
+        "우리": 4.8,
+        "약간": 0.5
       },
-      "fillersTotalPer100": 26.1,
+      "fillersTotalPer100": 25.8,
       "dictFramePct": 0.1,
-      "meaningAfterPct": 0.6,
-      "questionPct": 9.5,
-      "pastConclusionPct": 7.1
+      "meaningAfterPct": 0.5,
+      "questionPct": 8.9,
+      "pastConclusionPct": 7
     },
-    "lengthMedianOfVideos": 24.5,
+    "lengthMedianOfVideos": 25,
     "hangulPerSecMedian": 4.2,
     "bySource": {
-      "transcript-api": 14
+      "transcript-api": 15
     },
     "exemplars": [
       {
@@ -204,6 +204,13 @@
         "source": "transcript-api",
         "sentences": 55,
         "hangulPerSec": 4.1
+      },
+      {
+        "videoId": "PUWClTGnxWk",
+        "channelTitle": "생각하는 원서 읽기, 로사쌤",
+        "source": "transcript-api",
+        "sentences": 49,
+        "hangulPerSec": 4.68
       },
       {
         "videoId": "UOxjVjiXyII",

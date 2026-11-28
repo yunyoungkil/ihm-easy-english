@@ -2,26 +2,26 @@
   "schemaVersion": 2,
   "region": "KR",
   "retentionDays": 14,
-  "collectedAt": "2026-11-27T16:12:01.470Z",
-  "lastAttemptAt": "2026-11-27T16:12:01.470Z",
+  "collectedAt": "2026-11-28T16:07:08.045Z",
+  "lastAttemptAt": "2026-11-28T16:07:08.045Z",
   "sources": {
     "googleTrendsKr": {
       "ok": true,
-      "fetchedAt": "2026-11-27T16:12:01.470Z",
+      "fetchedAt": "2026-11-28T16:07:08.045Z",
       "count": 10,
       "stale": false,
       "error": null
     },
     "youtubePopularKr": {
       "ok": true,
-      "fetchedAt": "2026-11-27T16:12:01.470Z",
+      "fetchedAt": "2026-11-28T16:07:08.045Z",
       "count": 20,
       "stale": false,
       "error": null
     },
     "overseasKoreanYt": {
       "ok": true,
-      "fetchedAt": "2026-11-27T16:12:01.470Z",
+      "fetchedAt": "2026-11-28T16:07:08.045Z",
       "count": 10,
       "stale": false,
       "error": null
@@ -30,221 +30,215 @@
   "googleTrends": [
     {
       "source": "google-trends-kr",
-      "keyword": "금새록",
-      "approxTraffic": "100+",
-      "publishedAt": "2026-11-27T14:10:00.000Z",
-      "newsItems": [
-        {
-          "title": "두 달 만에 10kg 뺀 연우 \"온몸에 두드러기\" 부작용 고백 - 머니투데이",
-          "source": "머니투데이",
-          "url": "https://www.mt.co.kr/entertainment/2026/11/27/2026112706101172811"
-        },
-        {
-          "title": "‘무쇠소녀단3’ 한지현, 첫 회부터 ‘지트리버’ 활약… 3천 계단 48분 완주",
-          "source": "브릿지경제",
-          "url": "https://www.viva100.com/article/20261127500209"
-        },
-        {
-          "title": "연우 \"급격한 다이어트 면역력 떨어져…많이 울었다\"",
-          "source": "뉴시스",
-          "url": "https://www.newsis.com/view/NISX20261127_0003885403"
-        }
-      ]
-    },
-    {
-      "source": "google-trends-kr",
-      "keyword": "신지아",
-      "approxTraffic": "100+",
-      "publishedAt": "2026-11-27T14:10:00.000Z",
-      "newsItems": [
-        {
-          "title": "피겨 신지아, 개인 최고 75.31점으로 시니어 그랑프리 2위",
-          "source": "MBC 뉴스",
-          "url": "https://imnews.imbc.com/news/2026/sports/article/6869179_36946.html"
-        },
-        {
-          "title": "개인 최고점 쇼트 2위…시니어 첫 메달 보인다",
-          "source": "SBS 뉴스",
-          "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008867290"
-        },
-        {
-          "title": "피겨 NHK 트로피 2026: 신지아, 유영 출전 여자 싱글 경기 일정 및 결과",
-          "source": "Olympic Channel",
-          "url": "https://www.olympics.com/ko/news/team-korea-schedule-results-isu-figure-skating-grand-prix-nhk-trophy-2026"
-        }
-      ]
-    },
-    {
-      "source": "google-trends-kr",
-      "keyword": "박서진",
+      "keyword": "맨유",
       "approxTraffic": "1000+",
-      "publishedAt": "2026-11-27T14:00:00.000Z",
+      "publishedAt": "2026-11-28T15:00:00.000Z",
       "newsItems": [
         {
-          "title": "'장구의 신' 박서진, 하다하다 5억짜리 장구까지 연주 '초긴장'(살림남)",
-          "source": "조선일보",
-          "url": "https://www.chosun.com/entertainments/broadcast/2026/11/27/MM3TONLEMMYWMNLDGM3GMYZYHA/"
-        },
-        {
-          "title": "박서진, 트로트가수 최초 국제 페스티벌…동방신기 섰던 자리",
-          "source": "뉴시스",
-          "url": "https://www.newsis.com/view/NISX20261127_0003885977"
-        },
-        {
-          "title": "`장구의 신` 박서진, 통장구 직접 제작…땀까지 뻘뻘 [살림남]",
-          "source": "마이데일리",
-          "url": "https://mydaily.co.kr/page/view/2026112717580892002"
-        }
-      ]
-    },
-    {
-      "source": "google-trends-kr",
-      "keyword": "온두라스 u-17 대 일본 u-17",
-      "approxTraffic": "1000+",
-      "publishedAt": "2026-11-27T12:40:00.000Z",
-      "newsItems": [
-        {
-          "title": "Honduras U17 vs Japan U17: Where to Watch, TV Channel and Live Stream",
-          "source": "Goal.com",
-          "url": "https://www.goal.com/en/news/live-stream-online-tv-where-to-watch-honduras-u17-v-japan-u17/blt378838225c754e2c"
-        }
-      ]
-    },
-    {
-      "source": "google-trends-kr",
-      "keyword": "강지영",
-      "approxTraffic": "200+",
-      "publishedAt": "2026-11-27T12:40:00.000Z",
-      "newsItems": [
-        {
-          "title": "[방송소식] MBC라디오, 다음 달 1일 'FM4U 패밀리데이'",
-          "source": "연합뉴스",
-          "url": "https://www.yna.co.kr/view/AKR20261127082100005"
-        },
-        {
-          "title": "이문세·배철수·안영미, 하루 동안 자리 교체…'MBC FM4U 패밀리데이'",
-          "source": "뉴시스",
-          "url": "https://www.newsis.com/view/NISX20261127_0003886153"
-        },
-        {
-          "title": "배철수 '별밤'→이상순 '안녕하세요' 듣는다…MBC FM4U '패밀리데이' 진행",
-          "source": "iMBC 연예",
-          "url": "https://enews.imbc.com/News/RetrieveNewsInfo/526241"
-        }
-      ]
-    },
-    {
-      "source": "google-trends-kr",
-      "keyword": "굿파트너2",
-      "approxTraffic": "500+",
-      "publishedAt": "2026-11-27T12:40:00.000Z",
-      "newsItems": [
-        {
-          "title": "“또 따라 하기는” 장나라, 괜히 시비 거는 박해진에게 날린 뼈 때리는 팩폭 한 방♨",
-          "source": "programs.sbs.co.kr",
-          "url": "https://programs.sbs.co.kr/drama/goodpartner2/clip/88592/OC484449324?div=live_end"
-        },
-        {
-          "title": "‘굿파트너2’ 김혜윤, 시행착오 딛고 첫 사건 완벽 승소… ‘이혼 전문 변호사’ 첫걸음",
+          "title": "‘독점·1급 공신력’ 맨유 결국 발동했다! ‘캡틴’ 브루노 페르난데스 끝없는 이적설 속 ‘1년 계약 연장 옵션’...",
           "source": "스포츠경향",
-          "url": "https://sports.khan.co.kr/article/202611280035003"
+          "url": "https://sports.khan.co.kr/article/202611280606003"
         },
         {
-          "title": "‘굿파트너2’ ‘라이어’, 금토극 경쟁 2라운드",
-          "source": "아시아투데이",
-          "url": "https://www.asiatoday.co.kr/kn/view.php?key=20261127010010736"
+          "title": "'캡틴' 페르난데스, 맨유서 1년 더 뛴다...구단 연장 옵션 행사",
+          "source": "이데일리",
+          "url": "https://www.edaily.co.kr/News/Read?newsId=01571126645650312&mediaCodeNo=257"
+        },
+        {
+          "title": "맨유 초비상, 주장과 재계약 협상 중단...뒤늦게 알려진 1년 연장 옵션 발동, BBC는 여전히 '페르난데스 이적 가능성' 제기 - 머니투데이",
+          "source": "머니투데이",
+          "url": "https://www.mt.co.kr/sports/2026/11/28/202611282203775550O"
         }
       ]
     },
     {
       "source": "google-trends-kr",
-      "keyword": "명서현",
+      "keyword": "black tv",
       "approxTraffic": "200+",
-      "publishedAt": "2026-11-27T12:30:00.000Z",
+      "publishedAt": "2026-11-28T15:00:00.000Z",
       "newsItems": [
         {
-          "title": "'이혼 위기'였던 정대세·명서현, 셋째 임신 \"첫째와 13살 차이\"",
-          "source": "YTN",
-          "url": "https://www.ytn.co.kr/_ln/0117_202611270933076060"
+          "title": "I test TVs for a living. Here are the 25 best Black Friday TV deals still available",
+          "source": "CNN",
+          "url": "https://www.cnn.com/cnn-underscored/deals/black-friday-tv-deals-2026-11-27"
         },
         {
-          "title": "이혼 위기 고백했던 정대세 부부, 셋째 생겼다…\"뻥이지?\" 눈물 펑펑 - 머니투데이",
+          "title": "Walmart Black Friday shoppers are rushing to get massive 85-inch QLED TV under $500",
+          "source": "Cleveland.com",
+          "url": "https://www.cleveland.com/shopping/2026/11/walmart-shoppers-are-rushing-to-get-massive-85-inch-qled-tv-under-500-for-black-friday.html"
+        },
+        {
+          "title": "Some of our favorite Sony, LG, and TCL TVs are over 50 percent off for Black Friday",
+          "source": "The Verge",
+          "url": "https://www.theverge.com/gadgets/1042744/best-black-friday-tv-deals-2026"
+        }
+      ]
+    },
+    {
+      "source": "google-trends-kr",
+      "keyword": "바이에른 뮌헨",
+      "approxTraffic": "100+",
+      "publishedAt": "2026-11-28T15:00:00.000Z",
+      "newsItems": [
+        {
+          "title": "바르셀로나가 흔들리는 가운데, 바이에른 뮌헨이 니콜로 트레솔디 영입 경쟁에서 앞서나가고 있다.",
+          "source": "Vietnam.vn",
+          "url": "https://www.vietnam.vn/ko/barcelona-hut-hoi-bayern-munich-dan-dau-vu-nicolo-tresoldi"
+        },
+        {
+          "title": "'1위 BVB와 승점 2점 차' 자존심 상한 바이에른, 함부르크전 김민재 선발 출전...황희찬·이재성은 벤치 대기 - 머니투데이",
           "source": "머니투데이",
-          "url": "https://www.mt.co.kr/entertainment/2026/11/26/2026112621294649189"
+          "url": "https://www.mt.co.kr/sports/2026/11/28/202611282207774710O"
         },
         {
-          "title": "정대세, 명서현 셋째 임신에 오열 \"노산이라 두렵지만\"",
+          "title": "Nhận định trận đấu Hamburger vs Bayern Munich, 21h30 ngày 28.11: Lết qua bão chấn thương",
+          "source": "Vietnam.vn",
+          "url": "https://www.vietnam.vn/ko/nhan-dinh-tran-dau-hamburger-vs-bayern-munich-21h30-ngay-28-11-let-qua-bao-chan-thuong"
+        }
+      ]
+    },
+    {
+      "source": "google-trends-kr",
+      "keyword": "쾰른 대 엘버스베르크",
+      "approxTraffic": "200+",
+      "publishedAt": "2026-11-28T14:40:00.000Z",
+      "newsItems": [
+        {
+          "title": "German President Steinmeier arrives in Kenya for talks with Ruto",
+          "source": "Daily Nation",
+          "url": "https://nation.africa/kenya/news/german-president-steinmeier-arrives-in-kenya-for-talks-with-ruto-5683630"
+        },
+        {
+          "title": "Licensable picture: Hertha BSC vs. Karlsruher SC",
+          "source": "Reuters Connect",
+          "url": "https://www.reutersconnect.com/item/hertha-bsc-vs-karlsruher-sc/dGFnOnJldXRlcnMuY29tLDIwMjY6bmV3c21sX0RQQUFQSVMyNjExMjhYOTlYNDE3MTUw"
+        },
+        {
+          "title": "Kenyans working in Germany increase by 2,500 in two years, Ruto says",
+          "source": "The Standard",
+          "url": "https://www.standardmedia.co.ke/national/article/2001563010/kenyans-working-in-germany-increase-by-2500-in-two-years-ruto-says"
+        }
+      ]
+    },
+    {
+      "source": "google-trends-kr",
+      "keyword": "man utd đấu với brentford",
+      "approxTraffic": "200+",
+      "publishedAt": "2026-11-28T14:30:00.000Z",
+      "newsItems": [
+        {
+          "title": "مانچسٹر یونائیٹڈ بمقابلہ برینٹ فورڈ پیش نظارہ: ٹاپ ریس میں ایک گرم مقام",
+          "source": "Vietnam.vn",
+          "url": "https://www.vietnam.vn/ur/nhan-dinh-manchester-united-vs-brentford-diem-nong-cuoc-dua-top-dau"
+        },
+        {
+          "title": "Man United 0-0 Brentford: Pochettino tin dùng Zirkzee",
+          "source": "bongda.com.vn",
+          "url": "https://bongda.com.vn/man-united-0-2-brentford-cu-dup-cho-wilson-d856779.html"
+        },
+        {
+          "title": "Bruno Fernandes vượt qua cơn ốm để đá chính cho Man United",
+          "source": "Bongda24h",
+          "url": "https://bongda24h.vn/bong-da-anh/bruno-fernandes-vuot-qua-con-om-de-da-chinh-cho-man-united-172-465943.html"
+        }
+      ]
+    },
+    {
+      "source": "google-trends-kr",
+      "keyword": "정수빈",
+      "approxTraffic": "2000+",
+      "publishedAt": "2026-11-28T14:30:00.000Z",
+      "newsItems": [
+        {
+          "title": "[엠빅뉴스] 예술구 계속 나온 천적의 8강전! 김가영 대 스롱 피아비",
+          "source": "MBC 뉴스",
+          "url": "https://imnews.imbc.com/original/mbig/6869133_29041.html"
+        },
+        {
+          "title": "2026-27 프로당구 PBA투어 : 초반 연속득점으로 기선제압 하는 정수빈 [휴온스 LPBA 챔피언십]",
+          "source": "programs.sbs.co.kr",
+          "url": "https://programs.sbs.co.kr/sports/pbatour2026/clip/89664/22000640532"
+        },
+        {
+          "title": "'여제' 김가영 vs '대세' 정수빈…LPBA 6차 투어 결승서 격돌",
           "source": "뉴시스",
-          "url": "https://www.newsis.com/view/NISX20261126_0003885328"
+          "url": "https://www.newsis.com/view/NISX20261128_0003887002"
         }
       ]
     },
     {
       "source": "google-trends-kr",
-      "keyword": "박정수",
+      "keyword": "แมนยู พบ เบรนต์ฟอร์ด",
       "approxTraffic": "500+",
-      "publishedAt": "2026-11-27T12:20:00.000Z",
+      "publishedAt": "2026-11-28T14:20:00.000Z",
       "newsItems": [
         {
-          "title": "‘25년째 사실혼’ 박정수, ‘정경호父’ ♥정을영에 “사랑해”..여전히 달달 (‘그사친’)",
-          "source": "조선일보",
-          "url": "https://www.chosun.com/entertainments/broadcast/2026/11/27/MRQWKNTFGQ3DMNJUGAZDKZBZGA/"
+          "title": "ถ่ายทอดสด MU vs Brentford 0-0 (ครึ่งแรก): พลาด!!! MU รอดพ้นจากความพ่ายแพ้ไปได้อย่างหวุดหวิด",
+          "source": "Vietnam.vn",
+          "url": "https://www.vietnam.vn/th/truc-tiep-mu-vs-brentford-0-0-h1-khong-vao-mu-thoat-thua"
         },
         {
-          "title": "박정수, '25년 사실혼' 정을영과 웨딩화보 비화…\"흔쾌히 찍게 생겼나\"",
-          "source": "뉴스1",
-          "url": "https://www.news1.kr/entertain/broadcast-tv/6367824"
+          "title": "LIVE ดูบอลสด แมนยู พบ เบรนท์ฟอร์ด บอลวันนี้ (28 พ.ย. 69) 22.00 น. พรีเมียร์ลีก 2026-27",
+          "source": "thairath.co.th",
+          "url": "https://www.thairath.co.th/sport/eurofootball/premierleague/2973516"
         },
         {
-          "title": "\"보톡스 맞아서 못 울어\" 박정수, 과거 폭로되자 버럭...유재석 뒷걸음질 '폭소'",
-          "source": "스포츠조선",
-          "url": "https://www.sportschosun.com/entertainment/2026-11-27/202611270100172670016072"
+          "title": "\"เต้ยเป๋าตุง\" ฟันธง (28 พ.ย.69) ชี้ 7 คู่เด่น ทีมลุ้นเข้าวิน เน้นๆ 3 บอลเต็ง",
+          "source": "สยามรัฐ",
+          "url": "https://siamrath.co.th/sports/338522"
         }
       ]
     },
     {
       "source": "google-trends-kr",
-      "keyword": "그냥사람친구",
-      "approxTraffic": "1000+",
-      "publishedAt": "2026-11-27T12:00:00.000Z",
+      "keyword": "웨스트 햄 대 스토크 시티",
+      "approxTraffic": "500+",
+      "publishedAt": "2026-11-28T14:20:00.000Z",
       "newsItems": [
         {
-          "title": "이서진, 11살 어린 한지민에 \"갱년기 중년 女\"…막말 비하 논란 - 머니투데이",
-          "source": "머니투데이",
-          "url": "https://www.mt.co.kr/entertainment/2026/11/26/2026112618425270556"
+          "title": "West Ham: Why Scott Parker is struggling to halt the slide after inheriting a host of problems",
+          "source": "Sky Sports",
+          "url": "https://www.skysports.com/football/news/13616425/why-scott-parker-has-been-unable-to-halt-west-ham-s-slide-in-the-early-weeks-of-his-tenure-after-inheriting-significant-problems"
         },
         {
-          "title": "[ET포토] 김용건, '건강한 모습으로 인사'",
-          "source": "전자신문",
-          "url": "https://www.etnews.com/20261126000480"
+          "title": "West Ham fan's view: Hammers must undo mistakes to be successful",
+          "source": "BBC",
+          "url": "https://www.bbc.com/sport/football/articles/c6zxvy970eq5o"
         },
         {
-          "title": "도합 85년 우정 여행…한지민 \"나이·성별 떠나 친구 됐죠\"",
-          "source": "연합뉴스",
-          "url": "https://www.yna.co.kr/view/AKR20261126143000005"
+          "title": "West Ham are in danger of becoming the next Leicester",
+          "source": "Yahoo Sports",
+          "url": "https://sports.yahoo.com/articles/west-ham-danger-becoming-next-070000362.html"
         }
       ]
     },
     {
       "source": "google-trends-kr",
-      "keyword": "멸망전",
+      "keyword": "파이낸셜뉴스",
       "approxTraffic": "200+",
-      "publishedAt": "2026-11-27T12:00:00.000Z",
+      "publishedAt": "2026-11-28T14:20:00.000Z",
+      "newsItems": []
+    },
+    {
+      "source": "google-trends-kr",
+      "keyword": "man utd vs brentford",
+      "approxTraffic": "2000+",
+      "publishedAt": "2026-11-28T14:10:00.000Z",
       "newsItems": [
         {
-          "title": "SOOP, '2026 LoL 멸망전 시즌2' 27일 본선 개막",
-          "source": "연합뉴스",
-          "url": "https://www.yna.co.kr/view/AKR20261127131700017"
+          "title": "Pochettino faces injury concerns ahead of Manchester United home debut",
+          "source": "Chosunbiz",
+          "url": "https://biz.chosun.com/en/en-sports/2026/11/28/5WCMDMNS5JAVHBCUH5XCCKTU7A/"
         },
         {
-          "title": "SOOP, 'LoL 멸망전' 자체 점수제 정식 도입",
-          "source": "지디넷코리아",
-          "url": "https://zdnet.co.kr/view/?no=20261127162559"
+          "title": "Premier League: Wilson double for Brentford at Man Utd, Leeds lead Coventry",
+          "source": "BBC",
+          "url": "https://www.bbc.com/sport/football/live/cmz9823qpznet"
         },
         {
-          "title": "38개 팀→8개 팀, 'LoL 멸망전' 시즌2 본선 27일 개막",
-          "source": "디스이즈게임",
-          "url": "https://www.thisisgame.com/articles/433483"
+          "title": "Why Bryan Mbeumo and Matheus Cunha have been dropped for Man Utd vs Brentford",
+          "source": "Metro.co.uk",
+          "url": "https://metro.co.uk/2026/11/28/bryan-mbeumo-matheus-cunha-dropped-man-utd-vs-brentford-29826250/"
         }
       ]
     }
@@ -252,13 +246,13 @@
   "youtubePopular": [
     {
       "source": "youtube-popular-kr",
-      "videoId": "Dp2xVG6YHf0",
-      "title": "있어도 그만 없어도 그만",
-      "channelId": "UCumxj48bP-H_YusbCXi7vkQ",
-      "channelTitle": "MEOMURU - Topic",
-      "publishedAt": "2026-11-26T03:00:07.000Z",
+      "videoId": "XL94EDMvGEI",
+      "title": "GOOD MOURNING (Feat. BE'O)",
+      "channelId": "UCfXj9asBtiIIVlbp0wXWXdQ",
+      "channelTitle": "ASH ISLAND - Topic",
+      "publishedAt": "2026-11-27T09:00:35.000Z",
       "categoryId": "10",
-      "viewCount": 124444
+      "viewCount": 76686
     },
     {
       "source": "youtube-popular-kr",
@@ -268,27 +262,27 @@
       "channelTitle": "무비띵크_Movie Think",
       "publishedAt": "2026-11-26T10:35:45.000Z",
       "categoryId": "1",
-      "viewCount": 1202293
+      "viewCount": 1358829
     },
     {
       "source": "youtube-popular-kr",
-      "videoId": "3ynhPDuk5qA",
-      "title": "천하제일 바텀대회 | 멸망전 EP.7",
-      "channelId": "UCyoSQyaCrZHro6F_nBiXIYg",
-      "channelTitle": "클리드",
-      "publishedAt": "2026-11-27T00:54:12.000Z",
+      "videoId": "QZ5EUvxQ64I",
+      "title": "와...≪검 강화하는 게임≫ 최종 끝판왕 검 299강 만들었습니다ㄷㄷ",
+      "channelId": "UC8CIM3d3zDYMk-3T5aAz0yw",
+      "channelTitle": "혜안",
+      "publishedAt": "2026-11-28T10:02:49.000Z",
       "categoryId": "20",
-      "viewCount": 287769
+      "viewCount": 436513
     },
     {
       "source": "youtube-popular-kr",
-      "videoId": "4Di16_aaq0s",
-      "title": "Winter",
-      "channelId": "UC5lfkKEQTGOjmauwUD9arFQ",
-      "channelTitle": "Epitone Project - Topic",
-      "publishedAt": "2026-11-26T09:03:54.000Z",
+      "videoId": "43q6YrF4IOg",
+      "title": "KISS N TELL (English Version)",
+      "channelId": "UCEdZAdnnKqbaHOlv8nM6OtA",
+      "channelTitle": "aespa - Topic",
+      "publishedAt": "2026-11-27T05:03:21.000Z",
       "categoryId": "10",
-      "viewCount": 53433
+      "viewCount": 140892
     },
     {
       "source": "youtube-popular-kr",
@@ -298,17 +292,47 @@
       "channelTitle": "MarvelKorea",
       "publishedAt": "2026-11-23T14:19:20.000Z",
       "categoryId": "24",
-      "viewCount": 5872240
+      "viewCount": 6487675
     },
     {
       "source": "youtube-popular-kr",
-      "videoId": "32KECPoRi2U",
-      "title": "랄부",
-      "channelId": "UCD2YO_A_PVMgMDN9jpRrpVA",
-      "channelTitle": "랄로",
-      "publishedAt": "2026-11-25T07:50:08.000Z",
+      "videoId": "9nCVUedbHus",
+      "title": "아파도 하는 남자",
+      "channelId": "UCDBAVzfX3yZ1hah0FHnOoaA",
+      "channelTitle": "괴물쥐 유튜브",
+      "publishedAt": "2026-11-27T13:00:27.000Z",
       "categoryId": "20",
-      "viewCount": 1267963
+      "viewCount": 501846
+    },
+    {
+      "source": "youtube-popular-kr",
+      "videoId": "4EFxXjiWDOM",
+      "title": "BIGBANG - ‘기립 (GiiiRIP)’ FILM",
+      "channelId": "UCzw-C7fNfs018R1FzIKnlaA",
+      "channelTitle": "BIGBANG",
+      "publishedAt": "2026-11-25T09:00:03.000Z",
+      "categoryId": "10",
+      "viewCount": 4456251
+    },
+    {
+      "source": "youtube-popular-kr",
+      "videoId": "yyYaWj8l5ws",
+      "title": "마블 역사상 최악의 빌런 TOP 10",
+      "channelId": "UCIWIHgfC6V63i7d12ooBtcg",
+      "channelTitle": "닥터수제의 나사빠진 영화채널",
+      "publishedAt": "2026-11-28T05:00:23.000Z",
+      "categoryId": "1",
+      "viewCount": 63394
+    },
+    {
+      "source": "youtube-popular-kr",
+      "videoId": "pDIWaxM7jWo",
+      "title": "망치로 못 *10,000*개 박아서 집 만드는 게임",
+      "channelId": "UCJGww2K__Q3y-MtDi0XWH2w",
+      "channelTitle": "YouTube지누",
+      "publishedAt": "2026-11-28T03:36:26.000Z",
+      "categoryId": "20",
+      "viewCount": 269943
     },
     {
       "source": "youtube-popular-kr",
@@ -318,7 +342,7 @@
       "channelTitle": "DOKO - Topic",
       "publishedAt": "2026-11-21T09:03:56.000Z",
       "categoryId": "10",
-      "viewCount": 181966
+      "viewCount": 259701
     },
     {
       "source": "youtube-popular-kr",
@@ -328,27 +352,27 @@
       "channelTitle": "김채호의 필름찢기",
       "publishedAt": "2026-11-26T11:45:22.000Z",
       "categoryId": "1",
-      "viewCount": 291073
+      "viewCount": 360897
     },
     {
       "source": "youtube-popular-kr",
-      "videoId": "N2jkSsS5sUg",
-      "title": "40분 게임의 마침표",
-      "channelId": "UCDBAVzfX3yZ1hah0FHnOoaA",
-      "channelTitle": "괴물쥐 유튜브",
-      "publishedAt": "2026-11-26T13:00:34.000Z",
+      "videoId": "fqEnnrAhLvo",
+      "title": "미쳐날뛰는 킥갓의 메모장ㅋㅋㅋㅋ \"노쇼할게요\"│멸망전 EP.10",
+      "channelId": "UC1dG3vI9FfHnH3YgyeKUz_A",
+      "channelTitle": "저라뎃 JUSTLIKETHAT",
+      "publishedAt": "2026-11-28T04:30:32.000Z",
       "categoryId": "20",
-      "viewCount": 511986
+      "viewCount": 268694
     },
     {
       "source": "youtube-popular-kr",
-      "videoId": "7cxlLN3iGpQ",
-      "title": "아님의 무게",
-      "channelId": "UCUUPndfCXVm8-srwV6dzXcg",
-      "channelTitle": "HYUKOH - Topic",
-      "publishedAt": "2026-11-25T09:01:09.000Z",
+      "videoId": "Dp2xVG6YHf0",
+      "title": "있어도 그만 없어도 그만",
+      "channelId": "UCumxj48bP-H_YusbCXi7vkQ",
+      "channelTitle": "MEOMURU - Topic",
+      "publishedAt": "2026-11-26T03:00:07.000Z",
       "categoryId": "10",
-      "viewCount": 79017
+      "viewCount": 197925
     },
     {
       "source": "youtube-popular-kr",
@@ -358,27 +382,57 @@
       "channelTitle": "Netflix Korea 넷플릭스 코리아",
       "publishedAt": "2026-11-27T00:00:01.000Z",
       "categoryId": "24",
-      "viewCount": 230625
+      "viewCount": 350062
     },
     {
       "source": "youtube-popular-kr",
-      "videoId": "gfVF1LRvluY",
-      "title": "Welcome Back Home, Zeus",
-      "channelId": "UCJprx3bX49vNl6Bcw01Cwfg",
-      "channelTitle": "T1",
-      "publishedAt": "2026-11-25T10:06:33.000Z",
-      "categoryId": "20",
-      "viewCount": 2321949
+      "videoId": "ntYvMgVQlWk",
+      "title": "우리 엄마가 아니야! 마트에서 가짜 엄마 피하기!",
+      "channelId": "UCU8uafr_iROxRVI6c23Q_bA",
+      "channelTitle": "흔한남매",
+      "publishedAt": "2026-11-27T10:00:27.000Z",
+      "categoryId": "24",
+      "viewCount": 465048
     },
     {
       "source": "youtube-popular-kr",
-      "videoId": "c12fD7gMMHg",
-      "title": "IWALY (Remain in Love)",
-      "channelId": "UC9Om0aDfMMzXtElCJWF41FQ",
-      "channelTitle": "izna - Topic",
-      "publishedAt": "2026-11-25T09:03:11.000Z",
+      "videoId": "-dkbHAEhIMM",
+      "title": "123-78 (Carol Ver.)",
+      "channelId": "UCIwE33gDkznkuot-fU-WcOg",
+      "channelTitle": "BOYNEXTDOOR - Topic",
+      "publishedAt": "2026-11-27T05:00:06.000Z",
       "categoryId": "10",
-      "viewCount": 195696
+      "viewCount": 121804
+    },
+    {
+      "source": "youtube-popular-kr",
+      "videoId": "7hj4g173FhM",
+      "title": "Hollow Knight: Silksong - Sea of Sorrow - Launch Trailer",
+      "channelId": "UCZS2K8ZsUmujTuj3cNMyBSA",
+      "channelTitle": "Team Cherry",
+      "publishedAt": "2026-11-27T15:13:54.000Z",
+      "categoryId": "20",
+      "viewCount": 2251877
+    },
+    {
+      "source": "youtube-popular-kr",
+      "videoId": "OAaNolyqBTo",
+      "title": "답답함에 달려온 피넛의 피드백.. \"이게 어렵나?\" | 2026 시즌3 멸망전 EP.11",
+      "channelId": "UCunQJrd9yphZEH0Etwjnabw",
+      "channelTitle": "스맵",
+      "publishedAt": "2026-11-28T02:16:12.000Z",
+      "categoryId": "20",
+      "viewCount": 235928
+    },
+    {
+      "source": "youtube-popular-kr",
+      "videoId": "4Di16_aaq0s",
+      "title": "Winter",
+      "channelId": "UC5lfkKEQTGOjmauwUD9arFQ",
+      "channelTitle": "Epitone Project - Topic",
+      "publishedAt": "2026-11-26T09:03:54.000Z",
+      "categoryId": "10",
+      "viewCount": 82821
     },
     {
       "source": "youtube-popular-kr",
@@ -388,80 +442,10 @@
       "channelTitle": "TGV Cinemas",
       "publishedAt": "2026-11-26T04:00:26.000Z",
       "categoryId": "22",
-      "viewCount": 2918377
-    },
-    {
-      "source": "youtube-popular-kr",
-      "videoId": "Hd8dR793IYM",
-      "title": "멸망전 결승보다 더 중요한 경기.. \"딤스데이\"｜멸망전 EP.08",
-      "channelId": "UC1dG3vI9FfHnH3YgyeKUz_A",
-      "channelTitle": "저라뎃 JUSTLIKETHAT",
-      "publishedAt": "2026-11-26T13:01:54.000Z",
-      "categoryId": "20",
-      "viewCount": 303031
-    },
-    {
-      "source": "youtube-popular-kr",
-      "videoId": "cS7xovz4DH0",
-      "title": "Like You",
-      "channelId": "UCUqRM79Z4NvV4RmwcLY6Dig",
-      "channelTitle": "Yim Siwan - Topic",
-      "publishedAt": "2026-11-24T09:01:29.000Z",
-      "categoryId": "10",
-      "viewCount": 270184
-    },
-    {
-      "source": "youtube-popular-kr",
-      "videoId": "UEYSa2QHF30",
-      "title": "와.. 《국제시장 2》 첫 예고편 떴다..🔥 \"LA 폭동\"에 휘말려 버린 [강하늘X이성민] 이야기부터, 윤경호가 고딩으로 나온다는 미친 코미디 액션 영화까지..ㄷㄷ",
-      "channelId": "UCBquPwf_YEAzCmPpd_tfzAA",
-      "channelTitle": "매드무비 : MadMovie",
-      "publishedAt": "2026-11-26T09:59:37.000Z",
-      "categoryId": "1",
-      "viewCount": 143444
-    },
-    {
-      "source": "youtube-popular-kr",
-      "videoId": "G15v8pt95GA",
-      "title": "혜안 ≪GTA 6≫ 시작합니다. (※2시간 순삭)",
-      "channelId": "UC8CIM3d3zDYMk-3T5aAz0yw",
-      "channelTitle": "혜안",
-      "publishedAt": "2026-11-26T10:29:08.000Z",
-      "categoryId": "20",
-      "viewCount": 570258
-    },
-    {
-      "source": "youtube-popular-kr",
-      "videoId": "VU5BLrwv4Rg",
-      "title": "쿨한 척 (FEAT. RAF SANDOU)",
-      "channelId": "UCDG5Gd2xB3sQwVcciOQlnwg",
-      "channelTitle": "Colde - Topic",
-      "publishedAt": "2026-11-26T09:02:59.000Z",
-      "categoryId": "10",
-      "viewCount": 24098
-    },
-    {
-      "source": "youtube-popular-kr",
-      "videoId": "-htnBIywgfM",
-      "title": "Avengers: Doomsday | “DESTINY” TRAILER CONCEPT | Marvel Studios",
-      "channelId": "UCO2EFMFF07y9BikFGKGIlkw",
-      "channelTitle": "MovieTrailers Entertainment",
-      "publishedAt": "2026-11-25T14:30:01.000Z",
-      "categoryId": "24",
-      "viewCount": 5530859
+      "viewCount": 3070640
     }
   ],
   "overseasKorean": [
-    {
-      "source": "youtube-overseas-korean",
-      "videoId": "WvTYZh3rSxg",
-      "title": "Watch Always Lalisa, only with YouTube Premium. Terms apply. Cancel anytime.",
-      "channelId": "UCaxpAIn0XYokA8vLRjw8GHg",
-      "channelTitle": "YouTube Presents",
-      "publishedAt": "2026-11-18T17:15:34.000Z",
-      "categoryId": "24",
-      "viewCount": null
-    },
     {
       "source": "youtube-overseas-korean",
       "videoId": "cG-cf7ajXFE",
@@ -470,27 +454,7 @@
       "channelTitle": "Mu Mu Life Diary",
       "publishedAt": "2026-11-23T12:00:17.000Z",
       "categoryId": "26",
-      "viewCount": 38923562
-    },
-    {
-      "source": "youtube-overseas-korean",
-      "videoId": "fXu73RYxCBw",
-      "title": "一起来舞蹈吧 #gta #kpop #kpopdemonhunters #huntrix",
-      "channelId": "UCJn1sRkpKrVa0QnH0WwOQzA",
-      "channelTitle": "猎魔女团三人组",
-      "publishedAt": "2026-11-24T13:30:26.000Z",
-      "categoryId": "26",
-      "viewCount": 21024909
-    },
-    {
-      "source": "youtube-overseas-korean",
-      "videoId": "-TnzNzu8bvo",
-      "title": "是什么声音在召唤鲁米#gta  #gta6  #shorts #kpop",
-      "channelId": "UCq07rx0fdqxLqFYZ1f6WxYA",
-      "channelTitle": "Mu Mu Life Diary",
-      "publishedAt": "2026-11-20T13:00:39.000Z",
-      "categoryId": "26",
-      "viewCount": 15009368
+      "viewCount": 39064651
     },
     {
       "source": "youtube-overseas-korean",
@@ -500,7 +464,17 @@
       "channelTitle": "Paramount Pictures",
       "publishedAt": "2026-11-23T14:00:15.000Z",
       "categoryId": "1",
-      "viewCount": 14724013
+      "viewCount": 14976519
+    },
+    {
+      "source": "youtube-overseas-korean",
+      "videoId": "-TnzNzu8bvo",
+      "title": "是什么声音在召唤鲁米#gta  #gta6  #shorts #kpop",
+      "channelId": "UCq07rx0fdqxLqFYZ1f6WxYA",
+      "channelTitle": "Mu Mu Life Diary",
+      "publishedAt": "2026-11-20T13:00:39.000Z",
+      "categoryId": "26",
+      "viewCount": 15077030
     },
     {
       "source": "youtube-overseas-korean",
@@ -510,7 +484,7 @@
       "channelTitle": "Afiya's world",
       "publishedAt": "2026-11-18T12:30:09.000Z",
       "categoryId": "24",
-      "viewCount": 12956720
+      "viewCount": 13390009
     },
     {
       "source": "youtube-overseas-korean",
@@ -520,17 +494,7 @@
       "channelTitle": "pikabu",
       "publishedAt": "2026-11-15T12:25:23.000Z",
       "categoryId": "10",
-      "viewCount": 14006264
-    },
-    {
-      "source": "youtube-overseas-korean",
-      "videoId": "Akrt8nfMmrw",
-      "title": "#gta6  #kpop #kpopdemonhunters #shorts",
-      "channelId": "UCEC6HIEokfzYFOyf05chauA",
-      "channelTitle": "GTA猎魔女团",
-      "publishedAt": "2026-11-21T14:30:02.000Z",
-      "categoryId": "22",
-      "viewCount": 10959500
+      "viewCount": 14165215
     },
     {
       "source": "youtube-overseas-korean",
@@ -540,17 +504,47 @@
       "channelTitle": "love in blossom",
       "publishedAt": "2026-11-21T13:33:29.000Z",
       "categoryId": "22",
-      "viewCount": 11203570
+      "viewCount": 11519093
     },
     {
       "source": "youtube-overseas-korean",
-      "videoId": "VUQVtbd60Wo",
-      "title": "跳起来#gta #kpop #kpopdemonhunters #huntrix",
-      "channelId": "UCJn1sRkpKrVa0QnH0WwOQzA",
-      "channelTitle": "猎魔女团三人组",
-      "publishedAt": "2026-11-22T11:00:18.000Z",
-      "categoryId": "26",
-      "viewCount": 12341557
+      "videoId": "ossUlwBB31w",
+      "title": "#tempted #kdrama #kdramaedit #kdramalovers",
+      "channelId": "UC_b7aNIdfTRNkAc_52ICq4g",
+      "channelTitle": "love in blossom",
+      "publishedAt": "2026-11-23T13:08:04.000Z",
+      "categoryId": "22",
+      "viewCount": 8570806
+    },
+    {
+      "source": "youtube-overseas-korean",
+      "videoId": "L_RCLO-ZSa4",
+      "title": "#bestie #loveoptions #dancetrend #kpop",
+      "channelId": "UCpXUFtvAM0hlr5lreyJTe5A",
+      "channelTitle": "Vanessa Evia",
+      "publishedAt": "2026-11-21T05:34:16.000Z",
+      "categoryId": "10",
+      "viewCount": 11756669
+    },
+    {
+      "source": "youtube-overseas-korean",
+      "videoId": "LhkCr1FQI8Y",
+      "title": "Clever Rumi#kpop #rumi #Jesus #kpopdemonhunters #huntrix",
+      "channelId": "UC-iH39n_5JHzCNQFzTc-GwA",
+      "channelTitle": "鲁米外传",
+      "publishedAt": "2026-11-15T00:00:13.000Z",
+      "categoryId": "22",
+      "viewCount": 6920586
+    },
+    {
+      "source": "youtube-overseas-korean",
+      "videoId": "ZYo1Kn0toNA",
+      "title": "This is called perfect revenge.🔥😱💪#kdrama #kdramaedit #shortvideo",
+      "channelId": "UCwLr4eTrgBbsWcCiIEx5kVw",
+      "channelTitle": "Gnarlykawaii",
+      "publishedAt": "2026-11-15T11:29:19.000Z",
+      "categoryId": "22",
+      "viewCount": 7577249
     }
   ],
   "history": [
@@ -3765,6 +3759,530 @@
           "publishedAt": "2026-11-22T11:00:18.000Z",
           "categoryId": "26",
           "viewCount": 12341557
+        }
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "collectedAt": "2026-11-28T16:07:08.045Z",
+      "googleTrends": [
+        {
+          "source": "google-trends-kr",
+          "keyword": "맨유",
+          "approxTraffic": "1000+",
+          "publishedAt": "2026-11-28T15:00:00.000Z",
+          "newsItems": [
+            {
+              "title": "‘독점·1급 공신력’ 맨유 결국 발동했다! ‘캡틴’ 브루노 페르난데스 끝없는 이적설 속 ‘1년 계약 연장 옵션’...",
+              "source": "스포츠경향",
+              "url": "https://sports.khan.co.kr/article/202611280606003"
+            },
+            {
+              "title": "'캡틴' 페르난데스, 맨유서 1년 더 뛴다...구단 연장 옵션 행사",
+              "source": "이데일리",
+              "url": "https://www.edaily.co.kr/News/Read?newsId=01571126645650312&mediaCodeNo=257"
+            },
+            {
+              "title": "맨유 초비상, 주장과 재계약 협상 중단...뒤늦게 알려진 1년 연장 옵션 발동, BBC는 여전히 '페르난데스 이적 가능성' 제기 - 머니투데이",
+              "source": "머니투데이",
+              "url": "https://www.mt.co.kr/sports/2026/11/28/202611282203775550O"
+            }
+          ]
+        },
+        {
+          "source": "google-trends-kr",
+          "keyword": "black tv",
+          "approxTraffic": "200+",
+          "publishedAt": "2026-11-28T15:00:00.000Z",
+          "newsItems": [
+            {
+              "title": "I test TVs for a living. Here are the 25 best Black Friday TV deals still available",
+              "source": "CNN",
+              "url": "https://www.cnn.com/cnn-underscored/deals/black-friday-tv-deals-2026-11-27"
+            },
+            {
+              "title": "Walmart Black Friday shoppers are rushing to get massive 85-inch QLED TV under $500",
+              "source": "Cleveland.com",
+              "url": "https://www.cleveland.com/shopping/2026/11/walmart-shoppers-are-rushing-to-get-massive-85-inch-qled-tv-under-500-for-black-friday.html"
+            },
+            {
+              "title": "Some of our favorite Sony, LG, and TCL TVs are over 50 percent off for Black Friday",
+              "source": "The Verge",
+              "url": "https://www.theverge.com/gadgets/1042744/best-black-friday-tv-deals-2026"
+            }
+          ]
+        },
+        {
+          "source": "google-trends-kr",
+          "keyword": "바이에른 뮌헨",
+          "approxTraffic": "100+",
+          "publishedAt": "2026-11-28T15:00:00.000Z",
+          "newsItems": [
+            {
+              "title": "바르셀로나가 흔들리는 가운데, 바이에른 뮌헨이 니콜로 트레솔디 영입 경쟁에서 앞서나가고 있다.",
+              "source": "Vietnam.vn",
+              "url": "https://www.vietnam.vn/ko/barcelona-hut-hoi-bayern-munich-dan-dau-vu-nicolo-tresoldi"
+            },
+            {
+              "title": "'1위 BVB와 승점 2점 차' 자존심 상한 바이에른, 함부르크전 김민재 선발 출전...황희찬·이재성은 벤치 대기 - 머니투데이",
+              "source": "머니투데이",
+              "url": "https://www.mt.co.kr/sports/2026/11/28/202611282207774710O"
+            },
+            {
+              "title": "Nhận định trận đấu Hamburger vs Bayern Munich, 21h30 ngày 28.11: Lết qua bão chấn thương",
+              "source": "Vietnam.vn",
+              "url": "https://www.vietnam.vn/ko/nhan-dinh-tran-dau-hamburger-vs-bayern-munich-21h30-ngay-28-11-let-qua-bao-chan-thuong"
+            }
+          ]
+        },
+        {
+          "source": "google-trends-kr",
+          "keyword": "쾰른 대 엘버스베르크",
+          "approxTraffic": "200+",
+          "publishedAt": "2026-11-28T14:40:00.000Z",
+          "newsItems": [
+            {
+              "title": "German President Steinmeier arrives in Kenya for talks with Ruto",
+              "source": "Daily Nation",
+              "url": "https://nation.africa/kenya/news/german-president-steinmeier-arrives-in-kenya-for-talks-with-ruto-5683630"
+            },
+            {
+              "title": "Licensable picture: Hertha BSC vs. Karlsruher SC",
+              "source": "Reuters Connect",
+              "url": "https://www.reutersconnect.com/item/hertha-bsc-vs-karlsruher-sc/dGFnOnJldXRlcnMuY29tLDIwMjY6bmV3c21sX0RQQUFQSVMyNjExMjhYOTlYNDE3MTUw"
+            },
+            {
+              "title": "Kenyans working in Germany increase by 2,500 in two years, Ruto says",
+              "source": "The Standard",
+              "url": "https://www.standardmedia.co.ke/national/article/2001563010/kenyans-working-in-germany-increase-by-2500-in-two-years-ruto-says"
+            }
+          ]
+        },
+        {
+          "source": "google-trends-kr",
+          "keyword": "man utd đấu với brentford",
+          "approxTraffic": "200+",
+          "publishedAt": "2026-11-28T14:30:00.000Z",
+          "newsItems": [
+            {
+              "title": "مانچسٹر یونائیٹڈ بمقابلہ برینٹ فورڈ پیش نظارہ: ٹاپ ریس میں ایک گرم مقام",
+              "source": "Vietnam.vn",
+              "url": "https://www.vietnam.vn/ur/nhan-dinh-manchester-united-vs-brentford-diem-nong-cuoc-dua-top-dau"
+            },
+            {
+              "title": "Man United 0-0 Brentford: Pochettino tin dùng Zirkzee",
+              "source": "bongda.com.vn",
+              "url": "https://bongda.com.vn/man-united-0-2-brentford-cu-dup-cho-wilson-d856779.html"
+            },
+            {
+              "title": "Bruno Fernandes vượt qua cơn ốm để đá chính cho Man United",
+              "source": "Bongda24h",
+              "url": "https://bongda24h.vn/bong-da-anh/bruno-fernandes-vuot-qua-con-om-de-da-chinh-cho-man-united-172-465943.html"
+            }
+          ]
+        },
+        {
+          "source": "google-trends-kr",
+          "keyword": "정수빈",
+          "approxTraffic": "2000+",
+          "publishedAt": "2026-11-28T14:30:00.000Z",
+          "newsItems": [
+            {
+              "title": "[엠빅뉴스] 예술구 계속 나온 천적의 8강전! 김가영 대 스롱 피아비",
+              "source": "MBC 뉴스",
+              "url": "https://imnews.imbc.com/original/mbig/6869133_29041.html"
+            },
+            {
+              "title": "2026-27 프로당구 PBA투어 : 초반 연속득점으로 기선제압 하는 정수빈 [휴온스 LPBA 챔피언십]",
+              "source": "programs.sbs.co.kr",
+              "url": "https://programs.sbs.co.kr/sports/pbatour2026/clip/89664/22000640532"
+            },
+            {
+              "title": "'여제' 김가영 vs '대세' 정수빈…LPBA 6차 투어 결승서 격돌",
+              "source": "뉴시스",
+              "url": "https://www.newsis.com/view/NISX20261128_0003887002"
+            }
+          ]
+        },
+        {
+          "source": "google-trends-kr",
+          "keyword": "แมนยู พบ เบรนต์ฟอร์ด",
+          "approxTraffic": "500+",
+          "publishedAt": "2026-11-28T14:20:00.000Z",
+          "newsItems": [
+            {
+              "title": "ถ่ายทอดสด MU vs Brentford 0-0 (ครึ่งแรก): พลาด!!! MU รอดพ้นจากความพ่ายแพ้ไปได้อย่างหวุดหวิด",
+              "source": "Vietnam.vn",
+              "url": "https://www.vietnam.vn/th/truc-tiep-mu-vs-brentford-0-0-h1-khong-vao-mu-thoat-thua"
+            },
+            {
+              "title": "LIVE ดูบอลสด แมนยู พบ เบรนท์ฟอร์ด บอลวันนี้ (28 พ.ย. 69) 22.00 น. พรีเมียร์ลีก 2026-27",
+              "source": "thairath.co.th",
+              "url": "https://www.thairath.co.th/sport/eurofootball/premierleague/2973516"
+            },
+            {
+              "title": "\"เต้ยเป๋าตุง\" ฟันธง (28 พ.ย.69) ชี้ 7 คู่เด่น ทีมลุ้นเข้าวิน เน้นๆ 3 บอลเต็ง",
+              "source": "สยามรัฐ",
+              "url": "https://siamrath.co.th/sports/338522"
+            }
+          ]
+        },
+        {
+          "source": "google-trends-kr",
+          "keyword": "웨스트 햄 대 스토크 시티",
+          "approxTraffic": "500+",
+          "publishedAt": "2026-11-28T14:20:00.000Z",
+          "newsItems": [
+            {
+              "title": "West Ham: Why Scott Parker is struggling to halt the slide after inheriting a host of problems",
+              "source": "Sky Sports",
+              "url": "https://www.skysports.com/football/news/13616425/why-scott-parker-has-been-unable-to-halt-west-ham-s-slide-in-the-early-weeks-of-his-tenure-after-inheriting-significant-problems"
+            },
+            {
+              "title": "West Ham fan's view: Hammers must undo mistakes to be successful",
+              "source": "BBC",
+              "url": "https://www.bbc.com/sport/football/articles/c6zxvy970eq5o"
+            },
+            {
+              "title": "West Ham are in danger of becoming the next Leicester",
+              "source": "Yahoo Sports",
+              "url": "https://sports.yahoo.com/articles/west-ham-danger-becoming-next-070000362.html"
+            }
+          ]
+        },
+        {
+          "source": "google-trends-kr",
+          "keyword": "파이낸셜뉴스",
+          "approxTraffic": "200+",
+          "publishedAt": "2026-11-28T14:20:00.000Z",
+          "newsItems": []
+        },
+        {
+          "source": "google-trends-kr",
+          "keyword": "man utd vs brentford",
+          "approxTraffic": "2000+",
+          "publishedAt": "2026-11-28T14:10:00.000Z",
+          "newsItems": [
+            {
+              "title": "Pochettino faces injury concerns ahead of Manchester United home debut",
+              "source": "Chosunbiz",
+              "url": "https://biz.chosun.com/en/en-sports/2026/11/28/5WCMDMNS5JAVHBCUH5XCCKTU7A/"
+            },
+            {
+              "title": "Premier League: Wilson double for Brentford at Man Utd, Leeds lead Coventry",
+              "source": "BBC",
+              "url": "https://www.bbc.com/sport/football/live/cmz9823qpznet"
+            },
+            {
+              "title": "Why Bryan Mbeumo and Matheus Cunha have been dropped for Man Utd vs Brentford",
+              "source": "Metro.co.uk",
+              "url": "https://metro.co.uk/2026/11/28/bryan-mbeumo-matheus-cunha-dropped-man-utd-vs-brentford-29826250/"
+            }
+          ]
+        }
+      ],
+      "youtubePopular": [
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "XL94EDMvGEI",
+          "title": "GOOD MOURNING (Feat. BE'O)",
+          "channelId": "UCfXj9asBtiIIVlbp0wXWXdQ",
+          "channelTitle": "ASH ISLAND - Topic",
+          "publishedAt": "2026-11-27T09:00:35.000Z",
+          "categoryId": "10",
+          "viewCount": 76686
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "lw5QpAdo3WI",
+          "title": "아니 마블 진짜 미치셨어요..? ≪어벤져스: 둠스데이≫ 메인 예고편 나노 분석 3탄 & 떡밥 총정리",
+          "channelId": "UCKBzr20577Xcn0LJoRVES_A",
+          "channelTitle": "무비띵크_Movie Think",
+          "publishedAt": "2026-11-26T10:35:45.000Z",
+          "categoryId": "1",
+          "viewCount": 1358829
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "QZ5EUvxQ64I",
+          "title": "와...≪검 강화하는 게임≫ 최종 끝판왕 검 299강 만들었습니다ㄷㄷ",
+          "channelId": "UC8CIM3d3zDYMk-3T5aAz0yw",
+          "channelTitle": "혜안",
+          "publishedAt": "2026-11-28T10:02:49.000Z",
+          "categoryId": "20",
+          "viewCount": 436513
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "43q6YrF4IOg",
+          "title": "KISS N TELL (English Version)",
+          "channelId": "UCEdZAdnnKqbaHOlv8nM6OtA",
+          "channelTitle": "aespa - Topic",
+          "publishedAt": "2026-11-27T05:03:21.000Z",
+          "categoryId": "10",
+          "viewCount": 140892
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "Oae1ZnQ15gQ",
+          "title": "[어벤져스: 둠스데이] 메인 예고편",
+          "channelId": "UCSB5FOwUVnAhGo_o99IhxYA",
+          "channelTitle": "MarvelKorea",
+          "publishedAt": "2026-11-23T14:19:20.000Z",
+          "categoryId": "24",
+          "viewCount": 6487675
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "9nCVUedbHus",
+          "title": "아파도 하는 남자",
+          "channelId": "UCDBAVzfX3yZ1hah0FHnOoaA",
+          "channelTitle": "괴물쥐 유튜브",
+          "publishedAt": "2026-11-27T13:00:27.000Z",
+          "categoryId": "20",
+          "viewCount": 501846
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "4EFxXjiWDOM",
+          "title": "BIGBANG - ‘기립 (GiiiRIP)’ FILM",
+          "channelId": "UCzw-C7fNfs018R1FzIKnlaA",
+          "channelTitle": "BIGBANG",
+          "publishedAt": "2026-11-25T09:00:03.000Z",
+          "categoryId": "10",
+          "viewCount": 4456251
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "yyYaWj8l5ws",
+          "title": "마블 역사상 최악의 빌런 TOP 10",
+          "channelId": "UCIWIHgfC6V63i7d12ooBtcg",
+          "channelTitle": "닥터수제의 나사빠진 영화채널",
+          "publishedAt": "2026-11-28T05:00:23.000Z",
+          "categoryId": "1",
+          "viewCount": 63394
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "pDIWaxM7jWo",
+          "title": "망치로 못 *10,000*개 박아서 집 만드는 게임",
+          "channelId": "UCJGww2K__Q3y-MtDi0XWH2w",
+          "channelTitle": "YouTube지누",
+          "publishedAt": "2026-11-28T03:36:26.000Z",
+          "categoryId": "20",
+          "viewCount": 269943
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "apsZ4ukW_mg",
+          "title": "Yeah, You Were Right",
+          "channelId": "UCu90gJfilAG-rj7M5AngKaA",
+          "channelTitle": "DOKO - Topic",
+          "publishedAt": "2026-11-21T09:03:56.000Z",
+          "categoryId": "10",
+          "viewCount": 259701
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "TZU9OpJLwaE",
+          "title": "하 진짜 미친놈들 ㅋㅋㅋㅋㅋ [어벤져스 둠스데이 예고편 리뷰]",
+          "channelId": "UCNbUh4ETUOSNq0HMMVjhieQ",
+          "channelTitle": "김채호의 필름찢기",
+          "publishedAt": "2026-11-26T11:45:22.000Z",
+          "categoryId": "1",
+          "viewCount": 360897
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "fqEnnrAhLvo",
+          "title": "미쳐날뛰는 킥갓의 메모장ㅋㅋㅋㅋ \"노쇼할게요\"│멸망전 EP.10",
+          "channelId": "UC1dG3vI9FfHnH3YgyeKUz_A",
+          "channelTitle": "저라뎃 JUSTLIKETHAT",
+          "publishedAt": "2026-11-28T04:30:32.000Z",
+          "categoryId": "20",
+          "viewCount": 268694
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "Dp2xVG6YHf0",
+          "title": "있어도 그만 없어도 그만",
+          "channelId": "UCumxj48bP-H_YusbCXi7vkQ",
+          "channelTitle": "MEOMURU - Topic",
+          "publishedAt": "2026-11-26T03:00:07.000Z",
+          "categoryId": "10",
+          "viewCount": 197925
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "S-RAaQZHpws",
+          "title": "천천히 강렬하게 | 공식 예고편 | 넷플릭스",
+          "channelId": "UCiEEF51uRAeZeCo8CJFhGWw",
+          "channelTitle": "Netflix Korea 넷플릭스 코리아",
+          "publishedAt": "2026-11-27T00:00:01.000Z",
+          "categoryId": "24",
+          "viewCount": 350062
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "ntYvMgVQlWk",
+          "title": "우리 엄마가 아니야! 마트에서 가짜 엄마 피하기!",
+          "channelId": "UCU8uafr_iROxRVI6c23Q_bA",
+          "channelTitle": "흔한남매",
+          "publishedAt": "2026-11-27T10:00:27.000Z",
+          "categoryId": "24",
+          "viewCount": 465048
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "-dkbHAEhIMM",
+          "title": "123-78 (Carol Ver.)",
+          "channelId": "UCIwE33gDkznkuot-fU-WcOg",
+          "channelTitle": "BOYNEXTDOOR - Topic",
+          "publishedAt": "2026-11-27T05:00:06.000Z",
+          "categoryId": "10",
+          "viewCount": 121804
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "7hj4g173FhM",
+          "title": "Hollow Knight: Silksong - Sea of Sorrow - Launch Trailer",
+          "channelId": "UCZS2K8ZsUmujTuj3cNMyBSA",
+          "channelTitle": "Team Cherry",
+          "publishedAt": "2026-11-27T15:13:54.000Z",
+          "categoryId": "20",
+          "viewCount": 2251877
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "OAaNolyqBTo",
+          "title": "답답함에 달려온 피넛의 피드백.. \"이게 어렵나?\" | 2026 시즌3 멸망전 EP.11",
+          "channelId": "UCunQJrd9yphZEH0Etwjnabw",
+          "channelTitle": "스맵",
+          "publishedAt": "2026-11-28T02:16:12.000Z",
+          "categoryId": "20",
+          "viewCount": 235928
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "4Di16_aaq0s",
+          "title": "Winter",
+          "channelId": "UC5lfkKEQTGOjmauwUD9arFQ",
+          "channelTitle": "Epitone Project - Topic",
+          "publishedAt": "2026-11-26T09:03:54.000Z",
+          "categoryId": "10",
+          "viewCount": 82821
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "DzgorMtx38c",
+          "title": "Avengers Doomsday | Magneto vs Doom | Get Your Tickets at TGV Now",
+          "channelId": "UCS0iQJmoV4Jajja_ZA8ES4g",
+          "channelTitle": "TGV Cinemas",
+          "publishedAt": "2026-11-26T04:00:26.000Z",
+          "categoryId": "22",
+          "viewCount": 3070640
+        }
+      ],
+      "overseasKorean": [
+        {
+          "source": "youtube-overseas-korean",
+          "videoId": "cG-cf7ajXFE",
+          "title": "#gta  #gta6  #shorts #kpop",
+          "channelId": "UCq07rx0fdqxLqFYZ1f6WxYA",
+          "channelTitle": "Mu Mu Life Diary",
+          "publishedAt": "2026-11-23T12:00:17.000Z",
+          "categoryId": "26",
+          "viewCount": 39064651
+        },
+        {
+          "source": "youtube-overseas-korean",
+          "videoId": "_eco9F8FXK0",
+          "title": "K-POP: THE DEBUT | Official Trailer (2027 Movie) 케이팝 슈퍼스타 | 공식 예고편 (2027 개봉작)",
+          "channelId": "UCF9imwPMSGz4Vq1NiTWCC7g",
+          "channelTitle": "Paramount Pictures",
+          "publishedAt": "2026-11-23T14:00:15.000Z",
+          "categoryId": "1",
+          "viewCount": 14976519
+        },
+        {
+          "source": "youtube-overseas-korean",
+          "videoId": "-TnzNzu8bvo",
+          "title": "是什么声音在召唤鲁米#gta  #gta6  #shorts #kpop",
+          "channelId": "UCq07rx0fdqxLqFYZ1f6WxYA",
+          "channelTitle": "Mu Mu Life Diary",
+          "publishedAt": "2026-11-20T13:00:39.000Z",
+          "categoryId": "26",
+          "viewCount": 15077030
+        },
+        {
+          "source": "youtube-overseas-korean",
+          "videoId": "txE4kMXdGCE",
+          "title": "weird skills of idols😭✨ #kpop #fyp #shorts #hearts2hearts #kiiikiii #blackpink #izna #illit #ive",
+          "channelId": "UCtuTiAJE5UkNWjmdJbOYBKg",
+          "channelTitle": "Afiya's world",
+          "publishedAt": "2026-11-18T12:30:09.000Z",
+          "categoryId": "24",
+          "viewCount": 13390009
+        },
+        {
+          "source": "youtube-overseas-korean",
+          "videoId": "Ccx0CnMif0c",
+          "title": "katseye and cortis doing redred dance! 🤩 #katseye #kpop #fyp",
+          "channelId": "UCXOmrckdfRvVxGg8XOCBRTg",
+          "channelTitle": "pikabu",
+          "publishedAt": "2026-11-15T12:25:23.000Z",
+          "categoryId": "10",
+          "viewCount": 14165215
+        },
+        {
+          "source": "youtube-overseas-korean",
+          "videoId": "62IRDzG3wXc",
+          "title": "#kdrama #kdramaedit #kdramalovers #edit",
+          "channelId": "UC_b7aNIdfTRNkAc_52ICq4g",
+          "channelTitle": "love in blossom",
+          "publishedAt": "2026-11-21T13:33:29.000Z",
+          "categoryId": "22",
+          "viewCount": 11519093
+        },
+        {
+          "source": "youtube-overseas-korean",
+          "videoId": "ossUlwBB31w",
+          "title": "#tempted #kdrama #kdramaedit #kdramalovers",
+          "channelId": "UC_b7aNIdfTRNkAc_52ICq4g",
+          "channelTitle": "love in blossom",
+          "publishedAt": "2026-11-23T13:08:04.000Z",
+          "categoryId": "22",
+          "viewCount": 8570806
+        },
+        {
+          "source": "youtube-overseas-korean",
+          "videoId": "L_RCLO-ZSa4",
+          "title": "#bestie #loveoptions #dancetrend #kpop",
+          "channelId": "UCpXUFtvAM0hlr5lreyJTe5A",
+          "channelTitle": "Vanessa Evia",
+          "publishedAt": "2026-11-21T05:34:16.000Z",
+          "categoryId": "10",
+          "viewCount": 11756669
+        },
+        {
+          "source": "youtube-overseas-korean",
+          "videoId": "LhkCr1FQI8Y",
+          "title": "Clever Rumi#kpop #rumi #Jesus #kpopdemonhunters #huntrix",
+          "channelId": "UC-iH39n_5JHzCNQFzTc-GwA",
+          "channelTitle": "鲁米外传",
+          "publishedAt": "2026-11-15T00:00:13.000Z",
+          "categoryId": "22",
+          "viewCount": 6920586
+        },
+        {
+          "source": "youtube-overseas-korean",
+          "videoId": "ZYo1Kn0toNA",
+          "title": "This is called perfect revenge.🔥😱💪#kdrama #kdramaedit #shortvideo",
+          "channelId": "UCwLr4eTrgBbsWcCiIEx5kVw",
+          "channelTitle": "Gnarlykawaii",
+          "publishedAt": "2026-11-15T11:29:19.000Z",
+          "categoryId": "22",
+          "viewCount": 7577249
         }
       ]
     }

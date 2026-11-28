@@ -1,0 +1,500 @@
+{
+  "schemaVersion": 1,
+  "videoId": "TAqRBlzm_MM",
+  "analyzedAt": "2026-11-28T16:06:41.202Z",
+  "model": "gemini-3.5-flash",
+  "windowSeconds": 69,
+  "meta": {
+    "videoId": "TAqRBlzm_MM",
+    "title": "같은 영어, 다른 발음 미국 영어 vs 영국 영어",
+    "channelId": "UCicnKwdmE8erQpt_ZWz8E8w",
+    "channelTitle": "라잌셀럽 ",
+    "publishedAt": "2026-11-05T11:07:48Z",
+    "viewCount": 317957,
+    "likeCount": 2027,
+    "commentCount": 95,
+    "durationSeconds": 69,
+    "thumbnail": "https://i.ytimg.com/vi/TAqRBlzm_MM/maxresdefault.jpg",
+    "description": "#명예영국인 #백진경 #존박 #short",
+    "tags": []
+  },
+  "subscriberCount": 21900,
+  "viewsPerSubscriber": 14.52,
+  "outlierRatio": 6.59,
+  "ratioMethod": "peer-median-views-v2",
+  "ratioStatus": "ok",
+  "ratioReason": null,
+  "ratioComputedAt": "2026-11-28T16:04:17.455Z",
+  "ratioDenominator": 48282,
+  "ratioPeerCount": 38,
+  "channelPeers": [
+    {
+      "videoId": "s1OuEah-Mg4",
+      "title": "라면 끓여달랬지 식단 짜달랬냐고",
+      "viewCount": 5913,
+      "durationSeconds": 25,
+      "publishedAt": "2026-10-22"
+    },
+    {
+      "videoId": "OH0Z0DvhdbU",
+      "title": "정일영의 외국어 온도차 TOP3",
+      "viewCount": 20643,
+      "durationSeconds": 61,
+      "publishedAt": "2026-11-28"
+    },
+    {
+      "videoId": "uVytSq0oGAY",
+      "title": "명예영국인 백진경의 해외생활 난이도",
+      "viewCount": 35073,
+      "durationSeconds": 72,
+      "publishedAt": "2026-11-03"
+    },
+    {
+      "videoId": "4T0nMT2ADzU",
+      "title": "영어와 한국어 사이, 박재범의 예능감 TOP3",
+      "viewCount": 44006,
+      "durationSeconds": 62,
+      "publishedAt": "2026-11-27"
+    },
+    {
+      "videoId": "Whr2P8yZNZE",
+      "title": "명예영국인 신기루의 충격적인 먹방 TOP3 #신기루 #명예영국인 #먹방",
+      "viewCount": 64574,
+      "durationSeconds": 62,
+      "publishedAt": "2026-11-20"
+    }
+  ],
+  "source": "studio-research",
+  "studioFolds": 84,
+  "studioSeenAt": "2026-11-27T16:00:26.784Z",
+  "outlierRatioBasis": "api-channel-recent-50-v2",
+  "sources": {
+    "transcript": {
+      "ok": true,
+      "lines": 5,
+      "language": "da"
+    },
+    "comments": {
+      "ok": true,
+      "count": 49
+    },
+    "thumbnail": true,
+    "video": {
+      "analyzedSeconds": 69
+    }
+  },
+  "speech": {
+    "source": "transcript-api",
+    "quality": "low",
+    "kind": "short",
+    "sentences": 7,
+    "stats": {
+      "sentences": 7,
+      "lengthSum": 74,
+      "lengthMedian": 14,
+      "endings": {
+        "question": 2,
+        "command": 0,
+        "geodeunyo": 0,
+        "janhayo": 0,
+        "neyo": 0,
+        "ndeyo": 0,
+        "jyo": 0,
+        "hapsyo": 1,
+        "haeyo": 2,
+        "other": 2
+      },
+      "jointMid": 1,
+      "jointEnd": 0,
+      "fillers": {
+        "자": 0,
+        "그래서": 1,
+        "그런데": 0,
+        "근데": 1,
+        "그러면": 0,
+        "여러분": 0,
+        "이게": 0,
+        "그냥": 0,
+        "진짜": 0,
+        "되게": 0,
+        "사실": 0,
+        "우리": 0,
+        "약간": 0
+      },
+      "dictFrameSentences": 0,
+      "meaningAfterSentences": 0,
+      "questionSentences": 2,
+      "pastConclusionSentences": 0
+    },
+    "qualityMetrics": {
+      "sentences": 7,
+      "hangulChars": 61,
+      "hangulRatio": 1,
+      "uniqueWordRatio": 0.85,
+      "uniqueSentenceRatio": 1
+    },
+    "windowSeconds": 69,
+    "hangulPerSec": 0.88,
+    "computedAt": "2026-11-28T16:06:35.534Z",
+    "note": "품질 낮음: 문장 7개(8개 미만), 한글 61자(150자 미만)"
+  },
+  "analysis": {
+    "click": {
+      "titleDevice": "같은 단어지만 미국 영어와 영국 영어가 어떻게 다르게 발음되는지 비교하여 궁금증과 흥미를 유발함",
+      "titleQuote": "같은 단어, 다른 발음 미국 영어 vs 영국 영어",
+      "thumbnailText": "같은 단어, 다른 발음 미국 영어 vs 영국 영어",
+      "thumbnailWordCount": 7,
+      "thumbnailVisual": "상단에 미국 영어 vs 영국 영어 타이틀이 위치하고, 중앙에는 출연진의 유쾌하고 황당해하는 표정이 담겨 있음",
+      "thumbnailVsTitle": "썸네일 상단 텍스트가 영상 제목 문구와 동일함",
+      "titleQuoteVerified": false
+    },
+    "opening": {
+      "first15s": "오늘의 주제인 '불편(Uncomfortable)'과 '버터(Butter)'라는 단어를 제시하고 미국식과 영국식 발음 차이에 황당해하는 모습을 보여줌",
+      "quote": "그래서 오늘 주제가 바로 불편입니다. 영어로 어떻게 되죠?",
+      "reasonToKeepWatching": "미국인과 영국식 발음을 쓰는 출연진 간의 유머러스한 티키타카와 발음 대조가 호기심을 유발함",
+      "quoteVerified": true
+    },
+    "first3s": {
+      "what": "출연자가 주제어 '불편'을 소개하며 영국식 발음을 요청함",
+      "quote": "그래서 오늘 주제가 바로 불편입니다. 영어로 어떻게 되죠?",
+      "quoteVerified": true
+    },
+    "flow": [
+      {
+        "start": 0,
+        "end": 8,
+        "what": "Uncomfortable(불편한) 발음 비교",
+        "quote": "그래서 오늘 주제가 바로 불편입니다. 영어로 어떻게 되죠?",
+        "quoteVerified": true
+      },
+      {
+        "start": 8,
+        "end": 22,
+        "what": "Butter(버터) 발음 비교 및 T 발음 생략에 대한 지적",
+        "quote": "Babe, it's butter.",
+        "quoteVerified": false
+      },
+      {
+        "start": 22,
+        "end": 33,
+        "what": "Harry Potter(해리포터) 발음 비교",
+        "quote": "제가 미국 이름이 해리에요, 해리. 근데 해리포터에서 해리인 거예요.",
+        "quoteVerified": true
+      },
+      {
+        "start": 33,
+        "end": 42,
+        "what": "Eggplant vs Aubergine 단어 차이 비교",
+        "quote": "Oh my God, they have eggplant.",
+        "quoteVerified": false
+      },
+      {
+        "start": 42,
+        "end": 47,
+        "what": "Mango(망고) 발음 비교",
+        "quote": "Mango.",
+        "quoteVerified": false
+      },
+      {
+        "start": 47,
+        "end": 52,
+        "what": "Coke Zero 표현 방식 비교",
+        "quote": "It's not Zero Coke, It's Coke Zero.",
+        "quoteVerified": false
+      },
+      {
+        "start": 52,
+        "end": 57,
+        "what": "Dr Pepper Zero 발음 비교",
+        "quote": "Dr Pepper Zero.",
+        "quoteVerified": false
+      },
+      {
+        "start": 57,
+        "end": 69,
+        "what": "Cucumber/Broccoli 발음 비교 및 감정 폭발 마무리",
+        "quote": "Did you just say cucumber?",
+        "quoteVerified": false
+      }
+    ],
+    "visualMoments": [
+      {
+        "t": 0,
+        "what": "제목 타이틀과 '불편' 글자가 적힌 종이 화면 등장",
+        "purpose": "오늘의 비교 주제 소개"
+      },
+      {
+        "t": 3,
+        "what": "여성 출연자와 남성 출연자의 'Uncomfortable' 발음 비교 화면",
+        "purpose": "미국식 vs 영국식 발음 차이 대조"
+      },
+      {
+        "t": 8,
+        "what": "출처가 '명예영국인 world'로 전환되며 버터 대화 장면 등장",
+        "purpose": "비교 단어 변경 (Butter)"
+      },
+      {
+        "t": 16,
+        "what": "남성 출연자 얼굴 확대하며 'T 두 개는 어디 갔어?' 자막 표시",
+        "purpose": "미국인의 황당함 감정 강조"
+      },
+      {
+        "t": 22,
+        "what": "출처가 '심이증'으로 전환되며 해리포터 발음 관련 대화 장면 등장",
+        "purpose": "비교 단어 변경 (Harry Potter)"
+      },
+      {
+        "t": 34,
+        "what": "다시 '명예영국인 world' 출처 영상으로 전환되며 가지(Eggplant/Aubergine) 대화 등장",
+        "purpose": "단어 명칭 자체의 차이 비교"
+      },
+      {
+        "t": 43,
+        "what": "망고(Mango) 발음 교정 화면",
+        "purpose": "비교 단어 변경 (Mango)"
+      },
+      {
+        "t": 48,
+        "what": "코크 제로(Coke Zero) 명칭 비교 화면",
+        "purpose": "비교 표현 변경 (Coke Zero)"
+      },
+      {
+        "t": 53,
+        "what": "닥터 페퍼 제로 발음 비교 화면",
+        "purpose": "비교 표현 변경 (Dr Pepper Zero)"
+      },
+      {
+        "t": 57,
+        "what": "오이(Cucumber) 발음에 분통을 터뜨리는 남성 출연자 화면",
+        "purpose": "극적인 반응으로 재미 유발"
+      },
+      {
+        "t": 68,
+        "what": "하단 출처 안내 및 영상 마무리 컷",
+        "purpose": "영상 종결"
+      }
+    ],
+    "ending": {
+      "what": "Dr Pepper Zero 자막과 함께 '출처: 명예영국인 world' 화면이 나타나며 종료됨",
+      "quote": "출처 : 명예영국인 world",
+      "quoteVerified": false
+    },
+    "viewerReaction": {
+      "resonated": [
+        {
+          "point": "존박이 T 발음의 행방을 따지지만 본인 발음에도 T가 없다는 점이 유머 포인트가 됨",
+          "quote": "존박 존나웃긴게 버터에서 two T는 어디갔냐고 하면서 지도 T 발음은 없음 ㅋㅋㅋㅋ",
+          "quoteVerified": true
+        }
+      ],
+      "painPoints": [
+        {
+          "pain": "영국 영어가 지역별로 발음 차이가 너무 커서 알아듣기 어려움",
+          "quote": "근데 영국은 지역마다도 발음이 너무 달라서😅",
+          "quoteVerified": true
+        }
+      ],
+      "unanswered": [
+        {
+          "question": "영국 현지에서 실제 영상처럼 발음하는지 궁금해함",
+          "quote": "근데 영국에서 진짜 저렇게 발음해요??",
+          "quoteVerified": true
+        }
+      ],
+      "vocabulary": [
+        {
+          "expression": "해리포어",
+          "quote": "해리포어 ㅋㅋㅋㅋㅋㅋㅋㅋ",
+          "quoteVerified": true
+        }
+      ]
+    },
+    "infoCount": {
+      "count": 8,
+      "description": "Uncomfortable, Butter, Harry Potter, Eggplant/Aubergine, Mango, Coke Zero, Dr Pepper Zero, Cucumber/Broccoli 8가지 예시를 연속으로 빠르게 나열함",
+      "estimated": true
+    },
+    "captionStyle": {
+      "position": "화면 중앙 상단 및 하단",
+      "size": "보통",
+      "highlightColor": "파란색(미국 영어), 빨간색(영국 영어)",
+      "highlightMethod": "텍스트 색상 구분 및 굵은 글씨",
+      "textAmount": "한 번에 1~2줄의 짧은 영문 및 한글 자막",
+      "changeTiming": "음성에 맞춰 즉각 전환"
+    },
+    "audio": {
+      "hasMusic": true,
+      "mood": "경쾌하고 유머러스함",
+      "tempo": "보통",
+      "hasSoundEffects": true,
+      "soundEffectUse": "출연진의 황당한 반응이나 웃음 포인트에서 강조용으로 쓰임",
+      "voiceVsMusic": "음성 대화가 중심임"
+    },
+    "storytelling": {
+      "hook": {
+        "t": 0,
+        "what": "같은 단어를 서로 다르게 발음하는 상황을 제시함",
+        "quote": "그래서 오늘 주제가 바로 불편입니다. 영어로 어떻게 되죠?",
+        "type": "미국식 vs 영국식 발음의 직관적 대립 구도 훅",
+        "quoteVerified": true
+      },
+      "curiosity": {
+        "opened": {
+          "t": 0,
+          "what": "미국 영어와 영국 영어가 같은 단어를 어떻게 다르게 발음하는지 궁금하게 만듦",
+          "quote": "그래서 오늘 주제가 바로 불편입니다. 영어로 어떻게 되죠?",
+          "quoteVerified": true
+        },
+        "resolved": {
+          "t": 68,
+          "what": "여러 단어의 발음 차이를 순차적으로 보여주며 재미와 호기심을 해소함",
+          "quote": "출처 : 명예영국인 world",
+          "quoteVerified": false
+        }
+      },
+      "causality": {
+        "connected": true,
+        "summary": "영국식 발음을 들은 미국인 출연자가 계속해서 당황하고 따져묻는 반응이 연쇄적으로 이어짐",
+        "examples": [
+          {
+            "t": 16,
+            "what": "영국식 '버어' 발음을 듣고 T 발음의 행방을 물어봄",
+            "quote": "What happened to the two Ts?",
+            "quoteVerified": false
+          }
+        ]
+      },
+      "openLoops": [],
+      "patternBreaks": [
+        {
+          "t": 34,
+          "what": "발음 차이를 넘어 아예 사용하는 단어 자체가 다른 예시(Eggplant vs Aubergine) 제시",
+          "quote": "It's aubergine.",
+          "quoteVerified": false
+        }
+      ],
+      "viewerActions": [],
+      "evidence": [
+        {
+          "t": 8,
+          "what": "미국인과 영국식 발음 원어민 스타일 출연자가 직접 발음을 시연함",
+          "quote": "Babe, it's butter.",
+          "quoteVerified": false
+        }
+      ],
+      "payoff": {
+        "t": 57,
+        "what": "Cucumber 발음을 듣고 결국 말을 잇지 못하고 폭발하는 미국인의 반응으로 결말을 맺음",
+        "quote": "Did you just say cucumber?",
+        "quoteVerified": false
+      }
+    },
+    "links": [
+      {
+        "cause": "존박이 T 발음 2개가 어디 갔냐고 따지는 장면",
+        "reaction": "시청자가 정작 존박의 미국식 발음(버러)에도 T 발음이 없다고 지적하며 재미있어함",
+        "quote": "존박 존나웃긴게 버터에서 two T는 어디갔냐고 하면서 지도 T 발음은 없음 ㅋㅋㅋㅋ",
+        "quoteVerified": true
+      }
+    ],
+    "whyOutlierVsChannel": "미국 영어와 영국 영어라는 친숙하고 대중적인 비교 주제에 방송 예능의 유머러스한 인물 반응을 클립으로 짧게 편집해 몰입감을 극대화했기 때문임.",
+    "teachesAdultEnglishSounds": false,
+    "teachesAdultEnglishSoundsReason": "영어 소리의 원리를 체계적으로 가르치는 원본 교육 영상이 아니라 타 예능 프로그램의 발음 비교 장면에 재미 요소를 살려 편집해 재업로드한 클립 영상이기 때문임.",
+    "forUs": {
+      "adopt": "미국식 vs 영국식 발음 차이처럼 시청자가 직관적으로 비교하며 몰입할 수 있는 대립 구조 활용하기",
+      "differentiate": "단순히 웃고 넘기는 예능식 반응에 그치지 않고, 왜 두 발음의 T 소리나 모음이 달라지는지 음소 원리를 30~60대 성인 눈높이에 맞춰 쉽고 명확하게 짚어주기"
+    }
+  },
+  "quoteCheck": {
+    "checked": 24,
+    "verified": 11,
+    "unverified": 13
+  },
+  "pacing": {
+    "count": 11,
+    "medianGapSeconds": 1.8,
+    "perMinute": 9.6,
+    "times": [
+      2.1,
+      4.1,
+      5.2,
+      5.9,
+      7.2,
+      8,
+      22.4,
+      24.5,
+      26.1,
+      28.1,
+      31.4
+    ],
+    "source": "ffmpeg 장면 전환 감지(코드)"
+  },
+  "frames": [
+    {
+      "t": 0,
+      "file": "0.jpg"
+    },
+    {
+      "t": 3,
+      "file": "3.jpg"
+    },
+    {
+      "t": 8,
+      "file": "8.jpg"
+    },
+    {
+      "t": 16,
+      "file": "16.jpg"
+    },
+    {
+      "t": 22,
+      "file": "22.jpg"
+    },
+    {
+      "t": 34,
+      "file": "34.jpg"
+    },
+    {
+      "t": 43,
+      "file": "43.jpg"
+    },
+    {
+      "t": 48,
+      "file": "48.jpg"
+    },
+    {
+      "t": 53,
+      "file": "53.jpg"
+    },
+    {
+      "t": 57,
+      "file": "57.jpg"
+    },
+    {
+      "t": 67,
+      "file": "67.jpg"
+    }
+  ],
+  "framesError": null,
+  "usage": {
+    "promptTokenCount": 11410,
+    "candidatesTokenCount": 2880,
+    "totalTokenCount": 16905,
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 6202
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 4108
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1100
+      }
+    ],
+    "thoughtsTokenCount": 2615,
+    "serviceTier": "standard"
+  }
+}

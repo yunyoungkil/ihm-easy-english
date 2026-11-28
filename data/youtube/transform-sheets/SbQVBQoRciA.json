@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "sourceVideoId": "SbQVBQoRciA",
   "createdAt": "2026-11-12",
-  "status": "approved",
+  "status": "published",
   "format": "SHORTS",
   "topic": "한국 사람이 아는 단어, 빨리 말하면 가운데 소리가 거의 안 들린다 (chocolate 외 4개)",
   "identityShare": {
@@ -414,13 +414,173 @@
       "fromVideoId": "pvPBD9PLuyk",
       "what": "철자 카드 한 장을 바꿔 보여 주며 소리 차이를 눈으로 증명하는 방식",
       "reason": "우리 소재는 \"글자가 사라진다\"는 눈에 보이는 변화라서, 글자 카드를 직접 바꿔 보여 주는 방식이 설명 없이도 이해된다. 인물 연기는 가져오지 않고 카드 동작만 가져온다.",
-      "evidence": "평소 채널 대비 큰 조회(옛 계산 방식 값, 새 방식은 공개 7일 뒤 계산)(구독자 1만), 32초, 표본 1편이라 가설. 리포트: /outlier-report/pvPBD9PLuyk"
+      "evidence": "평소 채널 대비 큰 조회(옛 계산 방식 값, 새 방식은 공개 7일 뒤 계산)(구독자 1만), 32초, 표본 1편이라 가설. 리포트: /outlier-report/pvPBD9PLuyk",
+      "evidenceLog": [
+        {
+          "date": "2026-11-28",
+          "videoId": "Ng6amm9qFrI",
+          "metric": "views7d",
+          "value": 1281,
+          "views": 1281,
+          "lowSample": false,
+          "result": "평소 수준",
+          "usual": 1286,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 2619,
+          "promoteAbove": 2986.256792287467,
+          "variables": [
+            "장면 안 움직임(카드가 순서대로 등장하고, 단어별로 강조되고, 확대·이동하는 연출)을 늘린다. 소재·대본·제목·썸네일은 그대로 둔다."
+          ]
+        },
+        {
+          "date": "2026-11-28",
+          "videoId": "Ng6amm9qFrI",
+          "metric": "watchSeconds7d",
+          "value": 44,
+          "views": 1281,
+          "lowSample": false,
+          "result": "평소 수준",
+          "usual": 30,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 위, 편차 안(갱신 아님)",
+          "baseline": 41,
+          "promoteAbove": 45.241379310344826,
+          "variables": [
+            "장면 안 움직임(카드가 순서대로 등장하고, 단어별로 강조되고, 확대·이동하는 연출)을 늘린다. 소재·대본·제목·썸네일은 그대로 둔다."
+          ]
+        },
+        {
+          "date": "2026-11-28",
+          "videoId": "Ng6amm9qFrI",
+          "metric": "subs7d",
+          "value": 5,
+          "views": 1281,
+          "lowSample": false,
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 2,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 10,
+          "promoteAbove": 20,
+          "variables": [
+            "장면 안 움직임(카드가 순서대로 등장하고, 단어별로 강조되고, 확대·이동하는 연출)을 늘린다. 소재·대본·제목·썸네일은 그대로 둔다."
+          ]
+        },
+        {
+          "date": "2026-11-28",
+          "videoId": "Ng6amm9qFrI",
+          "metric": "stayedToWatch",
+          "value": 47.39,
+          "views": 1282,
+          "lowSample": false,
+          "period": "4_weeks",
+          "approxNote": "공개 7일 값이 아니라 기간 값(가설)",
+          "result": "평소 수준",
+          "usual": 36.33,
+          "usualN": 7,
+          "lengthAdjusted": false,
+          "usualNote": "판정 폭 ±16.75%p(우리 편차 16.75%p, 우연 폭 2.69%p 중 큰 것, 가설)",
+          "baselineResult": "기준선 이하",
+          "baseline": 48.55,
+          "promoteAbove": 65.3,
+          "variables": [
+            "장면 안 움직임(카드가 순서대로 등장하고, 단어별로 강조되고, 확대·이동하는 연출)을 늘린다. 소재·대본·제목·썸네일은 그대로 둔다."
+          ]
+        }
+      ]
     },
     {
       "fromVideoId": "8-3QjaGbMHU",
       "what": "영어 소리 원리를 한국어에서 이미 아는 것으로 먼저 설명하는 순서",
       "reason": "3060 국내 학습자에게 이미 익숙한 한국어 현상(마음→맘처럼 준말로 굳은 말)으로 시작하면 전문용어 없이 원리가 들어간다. 우리 규칙(쉬운 말)과도 맞는다.",
-      "evidence": "평소 채널 대비 큰 조회(옛 계산 방식 값, 새 방식은 공개 7일 뒤 계산)(구독자 8만 2천), 15분 롱폼이라 형식이 다르다 — 구조(익숙한 것부터)만 가져오고 길이·구성은 가져오지 않는다. 표본 1편, 가설. 리포트: /outlier-report/8-3QjaGbMHU"
+      "evidence": "평소 채널 대비 큰 조회(옛 계산 방식 값, 새 방식은 공개 7일 뒤 계산)(구독자 8만 2천), 15분 롱폼이라 형식이 다르다 — 구조(익숙한 것부터)만 가져오고 길이·구성은 가져오지 않는다. 표본 1편, 가설. 리포트: /outlier-report/8-3QjaGbMHU",
+      "evidenceLog": [
+        {
+          "date": "2026-11-28",
+          "videoId": "Ng6amm9qFrI",
+          "metric": "views7d",
+          "value": 1281,
+          "views": 1281,
+          "lowSample": false,
+          "result": "평소 수준",
+          "usual": 1286,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 2619,
+          "promoteAbove": 2986.256792287467,
+          "variables": [
+            "장면 안 움직임(카드가 순서대로 등장하고, 단어별로 강조되고, 확대·이동하는 연출)을 늘린다. 소재·대본·제목·썸네일은 그대로 둔다."
+          ]
+        },
+        {
+          "date": "2026-11-28",
+          "videoId": "Ng6amm9qFrI",
+          "metric": "watchSeconds7d",
+          "value": 44,
+          "views": 1281,
+          "lowSample": false,
+          "result": "평소 수준",
+          "usual": 30,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 위, 편차 안(갱신 아님)",
+          "baseline": 41,
+          "promoteAbove": 45.241379310344826,
+          "variables": [
+            "장면 안 움직임(카드가 순서대로 등장하고, 단어별로 강조되고, 확대·이동하는 연출)을 늘린다. 소재·대본·제목·썸네일은 그대로 둔다."
+          ]
+        },
+        {
+          "date": "2026-11-28",
+          "videoId": "Ng6amm9qFrI",
+          "metric": "subs7d",
+          "value": 5,
+          "views": 1281,
+          "lowSample": false,
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 2,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 10,
+          "promoteAbove": 20,
+          "variables": [
+            "장면 안 움직임(카드가 순서대로 등장하고, 단어별로 강조되고, 확대·이동하는 연출)을 늘린다. 소재·대본·제목·썸네일은 그대로 둔다."
+          ]
+        },
+        {
+          "date": "2026-11-28",
+          "videoId": "Ng6amm9qFrI",
+          "metric": "stayedToWatch",
+          "value": 47.39,
+          "views": 1282,
+          "lowSample": false,
+          "period": "4_weeks",
+          "approxNote": "공개 7일 값이 아니라 기간 값(가설)",
+          "result": "평소 수준",
+          "usual": 36.33,
+          "usualN": 7,
+          "lengthAdjusted": false,
+          "usualNote": "판정 폭 ±16.75%p(우리 편차 16.75%p, 우연 폭 2.69%p 중 큰 것, 가설)",
+          "baselineResult": "기준선 이하",
+          "baseline": 48.55,
+          "promoteAbove": 65.3,
+          "variables": [
+            "장면 안 움직임(카드가 순서대로 등장하고, 단어별로 강조되고, 확대·이동하는 연출)을 늘린다. 소재·대본·제목·썸네일은 그대로 둔다."
+          ]
+        }
+      ]
     }
   ],
   "rejected": [
@@ -479,5 +639,90 @@
       "hypothesis": "가설(근거 약함): 사용자가 고른 레퍼런스 5편은 나레이션에 맞춰 그림이 움직여 정보 전달이 잘 되고, 화면이 실제로 바뀐 프레임이 초당 15~25개인데 우리 EP24는 2.7개였다(knowledge/reference-measurements.md). 다만 레퍼런스는 AI·개발 도구 영상이고 조회수가 연출 때문인지는 아직 모른다.",
       "measure": "쇼츠 7일 조회수를 우리 쇼츠 7일 중앙값(1,141회, n=51)과 비교하고, 스튜디오의 \"계속 시청함\" 비율(사용자에게 받음)을 본다. 한 편이라 확정하지 않는다."
     }
-  ]
+  ],
+  "results": [
+    {
+      "videoId": "Ng6amm9qFrI",
+      "settledAt": "2026-11-28T16:07:01.422Z",
+      "format": "SHORTS",
+      "summary": "갱신 기준을 넘은 지표 없음 · 좋은 점 후보 지표: 공개 7일 구독 수",
+      "flags": [],
+      "studioNote": null,
+      "abTest": null,
+      "variables": [
+        "장면 안 움직임(카드가 순서대로 등장하고, 단어별로 강조되고, 확대·이동하는 연출)을 늘린다. 소재·대본·제목·썸네일은 그대로 둔다."
+      ],
+      "views7d": 1281,
+      "lowSample": false,
+      "usualRule": {
+        "goodRatio": 1.5,
+        "lowRatio": 0.5
+      },
+      "metrics": {
+        "views7d": {
+          "value": 1281,
+          "status": "기준선 이하",
+          "baseline": 2619,
+          "promoteAbove": 2986.256792287467,
+          "usual": {
+            "value": 1286,
+            "n": 10,
+            "lengthAdjusted": true
+          },
+          "usualStatus": "평소 수준",
+          "usualNote": null
+        },
+        "watchSeconds7d": {
+          "value": 44,
+          "status": "기준선 위, 편차 안(갱신 아님)",
+          "baseline": 41,
+          "promoteAbove": 45.241379310344826,
+          "usual": {
+            "value": 30,
+            "n": 10,
+            "lengthAdjusted": true
+          },
+          "usualStatus": "평소 수준",
+          "usualNote": null
+        },
+        "subs7d": {
+          "value": 5,
+          "status": "기준선 이하",
+          "baseline": 10,
+          "promoteAbove": 20,
+          "usual": {
+            "value": 2,
+            "n": 10,
+            "lengthAdjusted": true
+          },
+          "usualStatus": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usualNote": null
+        },
+        "stayedToWatch": {
+          "value": 47.39,
+          "status": "기준선 이하",
+          "baseline": 48.55,
+          "promoteAbove": 65.3,
+          "usual": {
+            "value": 36.33,
+            "n": 7,
+            "lengthAdjusted": false,
+            "rule": "points",
+            "lower": 20.53,
+            "upper": 37.28,
+            "spread": 16.75
+          },
+          "usualStatus": "평소 수준",
+          "usualNote": "판정 폭 ±16.75%p(우리 편차 16.75%p, 우연 폭 2.69%p 중 큰 것, 가설)"
+        }
+      }
+    }
+  ],
+  "publishedVideoId": "Ng6amm9qFrI",
+  "outcome": {
+    "views7d": 1281,
+    "watchSeconds7d": 44,
+    "subs7d": 5,
+    "stayedToWatch": 47.39
+  }
 }

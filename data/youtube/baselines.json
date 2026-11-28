@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "computedAt": "2026-11-28T03:01:11.493Z",
+  "computedAt": "2026-11-28T16:07:01.513Z",
   "formats": {
     "SHORTS": {
       "metrics": {
@@ -8,7 +8,7 @@
           "label": "공개 7일 조회수",
           "meaning": "제목·썸네일·소재(포장)",
           "unit": "회",
-          "n": 54,
+          "n": 55,
           "median": 1141,
           "upper": 1301,
           "spreadRatio": 1.14022787028922,
@@ -31,20 +31,20 @@
           "label": "공개 7일 평균 시청 시간",
           "meaning": "훅·화면·대본(내용). 영상이 길수록 유리해서 길이를 같이 본다",
           "unit": "초",
-          "n": 27,
-          "median": 29,
-          "upper": 32,
-          "spreadRatio": 1.103448275862069,
+          "n": 28,
+          "median": 30,
+          "upper": 34,
+          "spreadRatio": 1.1333333333333333,
           "promoteRule": "비율",
           "champion": {
-            "videoId": "r2dDUxflF0Y",
-            "title": "영어 읽기 실력 테스트 | 초보 | 원리 알면 1초 컷! ⏱️ #영어공부 #챌린지 #쇼츠 #파닉스",
-            "publishedAt": "2026-07-13T11:42:14Z",
-            "durationSeconds": 86,
-            "value": 41,
-            "views": 1142
+            "videoId": "Ng6amm9qFrI",
+            "title": "초콜릿 영어 발음, 빨리 말하면 가운데 소리가 거의 안 들려요 (아는 단어 5개)",
+            "publishedAt": "2026-11-18T11:00:35Z",
+            "durationSeconds": 72,
+            "value": 44,
+            "views": 1281
           },
-          "promoteAbove": 45.241379310344826,
+          "promoteAbove": 49.86666666666667,
           "lowSample": false,
           "sampleNote": null,
           "excluded": [],
@@ -54,7 +54,7 @@
           "label": "공개 7일 구독 수",
           "meaning": "채널의 가치",
           "unit": "명",
-          "n": 54,
+          "n": 55,
           "median": 1,
           "upper": 2,
           "spreadRatio": 2,
@@ -77,12 +77,12 @@
           "label": "계속 시청함",
           "meaning": "쇼츠 첫 1~3초 훅(피드에서 넘기지 않고 계속 본 비율, 길이와 상관없음). 스타일 시험의 1차 지표. 공개 7일 값이 아니라 첫 7일을 온전히 포함한 스튜디오 28일·90일 기간 값(가설)",
           "unit": "%",
-          "n": 7,
-          "median": 36.33,
-          "upper": 37.28,
+          "n": 8,
+          "median": 36.71,
+          "upper": 47.39,
           "spreadRatio": null,
           "promoteRule": "차이(상위 25% − 하위 25%, %p)",
-          "lower": 20.53,
+          "lower": 33.64,
           "approxNote": "공개 7일 값이 아니라 첫 7일을 온전히 포함한 스튜디오 28일·90일 기간 값(가설)",
           "champion": {
             "videoId": "ogCglr1VNYE",
@@ -93,7 +93,7 @@
             "views": 1287,
             "period": "4_weeks"
           },
-          "promoteAbove": 65.3,
+          "promoteAbove": 62.3,
           "lowSample": false,
           "sampleNote": null,
           "excluded": [],
@@ -103,6 +103,12 @@
       "lengthMedianSeconds": 33,
       "recent": {
         "views7d": [
+          {
+            "videoId": "Ng6amm9qFrI",
+            "publishedAt": "2026-11-18T11:00:35Z",
+            "durationSeconds": 72,
+            "value": 1281
+          },
           {
             "videoId": "OnhkMmAE5ZA",
             "publishedAt": "2026-11-17T11:00:32Z",
@@ -420,15 +426,15 @@
             "publishedAt": "2026-06-22T01:03:47Z",
             "durationSeconds": 46,
             "value": 1212
-          },
-          {
-            "videoId": "LgEmfyQ41NI",
-            "publishedAt": "2026-06-21T15:52:40Z",
-            "durationSeconds": 34,
-            "value": 343
           }
         ],
         "watchSeconds7d": [
+          {
+            "videoId": "Ng6amm9qFrI",
+            "publishedAt": "2026-11-18T11:00:35Z",
+            "durationSeconds": 72,
+            "value": 44
+          },
           {
             "videoId": "OnhkMmAE5ZA",
             "publishedAt": "2026-11-17T11:00:32Z",
@@ -746,15 +752,15 @@
             "publishedAt": "2026-06-22T01:03:47Z",
             "durationSeconds": 46,
             "value": 30
-          },
-          {
-            "videoId": "LgEmfyQ41NI",
-            "publishedAt": "2026-06-21T15:52:40Z",
-            "durationSeconds": 34,
-            "value": 19
           }
         ],
         "subs7d": [
+          {
+            "videoId": "Ng6amm9qFrI",
+            "publishedAt": "2026-11-18T11:00:35Z",
+            "durationSeconds": 72,
+            "value": 5
+          },
           {
             "videoId": "OnhkMmAE5ZA",
             "publishedAt": "2026-11-17T11:00:32Z",
@@ -1072,15 +1078,15 @@
             "publishedAt": "2026-06-22T01:03:47Z",
             "durationSeconds": 46,
             "value": 4
-          },
-          {
-            "videoId": "LgEmfyQ41NI",
-            "publishedAt": "2026-06-21T15:52:40Z",
-            "durationSeconds": 34,
-            "value": 1
           }
         ],
         "stayedToWatch": [
+          {
+            "videoId": "Ng6amm9qFrI",
+            "publishedAt": "2026-11-18T11:00:35Z",
+            "durationSeconds": 72,
+            "value": 47.39
+          },
           {
             "videoId": "OnhkMmAE5ZA",
             "publishedAt": "2026-11-17T11:00:32Z",
@@ -1133,18 +1139,18 @@
           "totalImpressions": 4377
         },
         "subsPer1000Views": {
-          "value": 1.6618576281091346,
-          "totalSubs": 91,
-          "totalViews": 54758,
-          "n": 54
+          "value": 1.7130926676064884,
+          "totalSubs": 96,
+          "totalViews": 56039,
+          "n": 55
         },
         "watchRatio": {
-          "median": 0.6415094339622641,
-          "n": 54
+          "median": 0.6111111111111112,
+          "n": 55
         },
         "totalWatchMinutes": {
           "median": 455.35,
-          "n": 54
+          "n": 55
         },
         "note": "기준선이 아니라 참고 표시다. 유튜브 추천 순위 신호에는 평균 시청 지속 시간과 평균 시청 비율(%)이 모두 들어가고, 썸네일 테스트의 승자는 시청 시간으로 정해진다. 시청률(%)은 아주 짧은 영상이 다시 보기로 100%를 넘겨서 기준선에서는 뺐다."
       },
@@ -1231,6 +1237,18 @@
           "firstWeek": {
             "startDate": "2026-11-17",
             "endDate": "2026-11-23"
+          }
+        },
+        "Ng6amm9qFrI": {
+          "value": 47.39,
+          "views": 1282,
+          "period": "4_weeks",
+          "windowStart": "2026-10-31",
+          "windowLastDay": "2026-11-27",
+          "fetchedAt": "2026-11-28T12:12:59.090Z",
+          "firstWeek": {
+            "startDate": "2026-11-18",
+            "endDate": "2026-11-24"
           }
         }
       }
@@ -2587,6 +2605,19 @@
       "abTest": null,
       "retiredAt": "2026-11-26T16:06:38.308Z",
       "replacedBy": "UDwLERu-Tu8",
+      "reason": "더 높은 기록이 나옴"
+    },
+    {
+      "format": "SHORTS",
+      "metric": "watchSeconds7d",
+      "videoId": "r2dDUxflF0Y",
+      "title": "영어 읽기 실력 테스트 | 초보 | 원리 알면 1초 컷! ⏱️ #영어공부 #챌린지 #쇼츠 #파닉스",
+      "publishedAt": "2026-07-13T11:42:14Z",
+      "durationSeconds": 86,
+      "value": 41,
+      "views": 1142,
+      "retiredAt": "2026-11-28T16:07:01.513Z",
+      "replacedBy": "Ng6amm9qFrI",
       "reason": "더 높은 기록이 나옴"
     }
   ]

@@ -1,22 +1,22 @@
 [
   {
-    "topicId": "dishwasher-install-conditions-check",
-    "cluster": "큰 가전 설치 전 확인",
-    "kind": "before-buy",
-    "title": "식기세척기 설치 전, 싱크대 공간·수전·배수 3가지",
-    "searchQuery": "식기세척기 설치 조건",
-    "targetKeyword": "식기세척기 설치",
+    "topicId": "lg-membership-points-use-and-convert",
+    "title": "LG전자 멤버십 포인트 사용처와 전환 방법 한눈에",
+    "kind": "info",
+    "searchQuery": "lg 멤버십 포인트 사용처 전환",
+    "targetKeyword": "LG전자 멤버십 포인트",
     "sourceHints": [
-      "삼성전자·LG전자·SK매직 식기세척기 설치 안내 공식 페이지(일반 웹페이지)"
+      "LG전자 멤버십 혜택·포인트 안내 (https://www.lge.co.kr/benefits/membership)"
     ],
-    "productHint": "식기세척기 분배기",
+    "productHint": null,
+    "cluster": "큰 가전 설치 전 확인",
     "searchVolume": {
-      "keyword": "식기세척기 설치",
-      "pc": 260,
-      "mobile": 870,
-      "total": 1130,
+      "keyword": "LG전자 멤버십 포인트",
+      "pc": 40,
+      "mobile": 130,
+      "total": 170,
       "lowerBound": false,
-      "compIdx": "높음",
+      "compIdx": "중간",
       "source": "naver-searchad",
       "checkedAt": "2026-11-27"
     }
@@ -45,23 +45,23 @@
     }
   },
   {
-    "topicId": "dryer-stacking-install-check",
+    "topicId": "washer-dryer-stack-vs-side-by-side",
     "cluster": "큰 가전 설치 전 확인",
-    "kind": "before-buy",
-    "title": "세탁기 건조기 직렬 설치 전, 키트·공간 필수 조건",
-    "searchQuery": "건조기 직렬 설치",
-    "targetKeyword": "세탁기 건조기 직렬 설치",
+    "kind": "info",
+    "title": "세탁기 건조기 병렬 vs 직렬 설치, 공간·동선 차이",
+    "searchQuery": "세탁기 건조기 직렬 병렬 차이",
+    "targetKeyword": "세탁기 건조기 병렬",
     "sourceHints": [
-      "삼성전자·LG전자 건조기 직렬 설치 키트 공식 안내(일반 웹페이지)"
+      "삼성전자·LG전자 건조기 설치 방식 안내 공식 페이지(일반 웹페이지)"
     ],
-    "productHint": "건조기 직렬 설치 키트",
+    "productHint": null,
     "searchVolume": {
-      "keyword": "세탁기 건조기 직렬 설치",
-      "pc": 90,
-      "mobile": 380,
-      "total": 470,
+      "keyword": "세탁기 건조기 병렬",
+      "pc": 20,
+      "mobile": 110,
+      "total": 130,
       "lowerBound": false,
-      "compIdx": "높음",
+      "compIdx": "중간",
       "source": "naver-searchad",
       "checkedAt": "2026-11-27"
     }
@@ -90,21 +90,21 @@
     }
   },
   {
-    "topicId": "lg-membership-points-use-and-convert",
-    "title": "LG전자 멤버십 포인트 사용처와 전환 방법 한눈에",
-    "kind": "info",
-    "searchQuery": "lg 멤버십 포인트 사용처 전환",
-    "targetKeyword": "LG전자 멤버십 포인트",
+    "topicId": "fridge-install-clearance-check",
+    "cluster": "큰 가전 설치 전 확인",
+    "kind": "before-buy",
+    "title": "냉장고 설치 공간, 벽·천장 최소 여유 몇 cm 필요할까?",
+    "searchQuery": "냉장고 설치 여유 공간",
+    "targetKeyword": "냉장고 설치 공간",
     "sourceHints": [
-      "LG전자 멤버십 혜택·포인트 안내 (https://www.lge.co.kr/benefits/membership)"
+      "삼성전자·LG전자 냉장고 설치 안내 공식 페이지(일반 웹페이지)"
     ],
     "productHint": null,
-    "cluster": "큰 가전 설치 전 확인",
     "searchVolume": {
-      "keyword": "LG전자 멤버십 포인트",
-      "pc": 40,
-      "mobile": 130,
-      "total": 170,
+      "keyword": "냉장고 설치 공간",
+      "pc": 10,
+      "mobile": 40,
+      "total": 50,
       "lowerBound": false,
       "compIdx": "중간",
       "source": "naver-searchad",
@@ -135,23 +135,23 @@
     }
   },
   {
-    "topicId": "washer-dryer-stack-vs-side-by-side",
+    "topicId": "dishwasher-install-conditions-check",
     "cluster": "큰 가전 설치 전 확인",
-    "kind": "info",
-    "title": "세탁기 건조기 병렬 vs 직렬 설치, 공간·동선 차이",
-    "searchQuery": "세탁기 건조기 직렬 병렬 차이",
-    "targetKeyword": "세탁기 건조기 병렬",
+    "kind": "before-buy",
+    "title": "식기세척기 설치 전, 싱크대 공간·수전·배수 3가지",
+    "searchQuery": "식기세척기 설치 조건",
+    "targetKeyword": "식기세척기 설치",
     "sourceHints": [
-      "삼성전자·LG전자 건조기 설치 방식 안내 공식 페이지(일반 웹페이지)"
+      "삼성전자·LG전자·SK매직 식기세척기 설치 안내 공식 페이지(일반 웹페이지)"
     ],
-    "productHint": null,
+    "productHint": "식기세척기 분배기",
     "searchVolume": {
-      "keyword": "세탁기 건조기 병렬",
-      "pc": 20,
-      "mobile": 110,
-      "total": 130,
+      "keyword": "식기세척기 설치",
+      "pc": 260,
+      "mobile": 870,
+      "total": 1130,
       "lowerBound": false,
-      "compIdx": "중간",
+      "compIdx": "높음",
       "source": "naver-searchad",
       "checkedAt": "2026-11-27"
     }
@@ -180,23 +180,23 @@
     }
   },
   {
-    "topicId": "fridge-install-clearance-check",
+    "topicId": "dryer-stacking-install-check",
     "cluster": "큰 가전 설치 전 확인",
     "kind": "before-buy",
-    "title": "냉장고 설치 공간, 벽·천장 최소 여유 몇 cm 필요할까?",
-    "searchQuery": "냉장고 설치 여유 공간",
-    "targetKeyword": "냉장고 설치 공간",
+    "title": "세탁기 건조기 직렬 설치 전, 키트·공간 필수 조건",
+    "searchQuery": "건조기 직렬 설치",
+    "targetKeyword": "세탁기 건조기 직렬 설치",
     "sourceHints": [
-      "삼성전자·LG전자 냉장고 설치 안내 공식 페이지(일반 웹페이지)"
+      "삼성전자·LG전자 건조기 직렬 설치 키트 공식 안내(일반 웹페이지)"
     ],
-    "productHint": null,
+    "productHint": "건조기 직렬 설치 키트",
     "searchVolume": {
-      "keyword": "냉장고 설치 공간",
-      "pc": 10,
-      "mobile": 40,
-      "total": 50,
+      "keyword": "세탁기 건조기 직렬 설치",
+      "pc": 90,
+      "mobile": 380,
+      "total": 470,
       "lowerBound": false,
-      "compIdx": "중간",
+      "compIdx": "높음",
       "source": "naver-searchad",
       "checkedAt": "2026-11-27"
     }

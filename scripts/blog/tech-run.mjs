@@ -395,8 +395,26 @@ export async function runTechOnce({
   }
 
   const posts = await d.readPosts(blogDir);
-  if (mode !== 'preview' && !allowSecondToday && posts.some((p) => p?.date === date)) {
-    return recordAndReturn({date, startedAt, outcome: 'already-posted-today'});
+  if (mode !== 'preview' && !allowSecondToday) {
+    // 방식 2(2026-11-29 사용자 확정): 미래 예약 글이 3편(SCHEDULE_BUFFER_TARGET) 이상 이미 차 있으면 쉬고,
+    // 3편 미만이면 오늘 날짜 예약 글이 있더라도 다음 빈 월·수·금 저녁 8시에 1편을 미리 보충한다(PC 꺼짐 대비).
+    // 단, 오늘 이미 공개된 글(scheduledAt 없음)이 있거나 오늘 이미 1편을 발행/예약한 실행 기록이 있으면 같은 날 두 번 쓰지 않는다.
+    const upcomingCount = countUpcomingScheduledPosts(posts, now);
+    if (mode === 'auto' && !publishNow && upcomingCount >= SCHEDULE_BUFFER_TARGET) {
+      return recordAndReturn({
+        date,
+        startedAt,
+        outcome: 'buffer-full',
+        upcomingCount,
+      });
+    }
+    const hasLiveToday = posts.some((p) => p?.date === date && !p?.scheduledAt);
+    const hasPublishedRunToday = (await d.readRuns(blogDir)).some(
+      (r) => r?.date === date && r?.outcome === 'published',
+    );
+    if (hasLiveToday || hasPublishedRunToday) {
+      return recordAndReturn({date, startedAt, outcome: 'already-posted-today'});
+    }
   }
 
   let draft;

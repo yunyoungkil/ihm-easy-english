@@ -1146,3 +1146,40 @@ test('예약 버퍼 채우기(fillScheduleBuffer): 3편을 다음 빈 월·수·
     assert.equal(again.length, 0);
   });
 });
+
+test('방식 2 상시 3편 버퍼 유지: 3편 차면 buffer-full로 쉬고, 2편 남으면 당일 예약 글이 있어도 다음 빈 월·수·금 20:00에 1편 보충한다(2026-11-29)', async () => {
+  await withProject(async (projectDir, blogDir) => {
+    await writeFile(path.join(blogDir, 'tech-queue.json'), JSON.stringify([makeTopic('next-post')]));
+
+    // 1) 11/30(월) 02:00 KST, 미래 예약 3편(11/30·12/02·12/04)이 이미 차 있으면 buffer-full로 쉰다
+    const mon2am = new Date('2026-11-30T02:00:00+09:00');
+    await writeFile(
+      path.join(blogDir, 'tech-posts.json'),
+      JSON.stringify([
+        {date: '2026-11-30', scheduledAt: '2026-11-30T20:00:00+09:00', status: 'scheduled', topicId: 'p1', title: '1편', url: 'u1', postId: '1'},
+        {date: '2026-12-02', scheduledAt: '2026-12-02T20:00:00+09:00', status: 'scheduled', topicId: 'p2', title: '2편', url: 'u2', postId: '2'},
+        {date: '2026-12-04', scheduledAt: '2026-12-04T20:00:00+09:00', status: 'scheduled', topicId: 'p3', title: '3편', url: 'u3', postId: '3'},
+      ]),
+    );
+    const full = makeBaseDeps();
+    const rFull = await runTechOnce({projectDir, now: mon2am, deps: full.deps});
+    assert.equal(rFull.outcome, 'buffer-full');
+    assert.equal(rFull.upcomingCount, 3);
+    assert.equal(full.calls.runWriter, 0);
+
+    // 2) 12/02(수) 02:00 KST, 11/30은 이미 공개됐고 12/02·12/04 2편만 남음 → 12/02 예약이 있어도 12/07(월) 20:00에 1편 보충!
+    const wed2am = new Date('2026-12-02T02:00:00+09:00');
+    const refill = makeBaseDeps({
+      runWriter: async () => ({ok: true, draft: makeDraft('next-post')}),
+    });
+    const rRefill = await runTechOnce({projectDir, now: wed2am, deps: refill.deps});
+    assert.equal(rRefill.outcome, 'published');
+    assert.equal(rRefill.scheduledAt, '2026-12-07T20:00:00+09:00');
+    assert.equal(rRefill.publishDate, '2026-12-07');
+
+    // 3) 같은 날(12/02) 두 번째 실행은 runs 기록(published)에 걸려 already-posted-today로 차단
+    const second = makeBaseDeps();
+    const rSecond = await runTechOnce({projectDir, now: wed2am, deps: second.deps});
+    assert.equal(rSecond.outcome, 'buffer-full');
+  });
+});

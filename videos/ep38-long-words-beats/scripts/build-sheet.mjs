@@ -217,6 +217,14 @@ const tc2 = JSON.parse(fs.readFileSync(process.argv[3], 'utf8'));
 const tc = { ...tc1, ...tc2 };
 const pkg = sheet.rows.find((r) => r.key === 'package').ours;
 pkg.tagCheck = pkg.tags.map((tag) => ({ tag, verdict: '맞음', checkedAt: '2026-11-28', reason: `유튜브 검색 상위: ${(tc[tag] || []).slice(0, 3).join(' / ').slice(0, 160)}` }));
-fs.writeFileSync(path.join(repo, 'data/youtube/transform-sheets', ID + '.json'), JSON.stringify(sheet, null, 2) + '\n');
+// 대표님이 대시보드에서 누른 값(승인 상태·고른 제목·썸네일)은 다시 만들어도 지우지 않는다(2026-11-28 밤 6).
+// 승인 뒤 음성 실측으로 컷 시각·설명란 시간표를 다시 맞출 때 이 스크립트를 또 돌리기 때문이다.
+const outPath = path.join(repo, 'data/youtube/transform-sheets', ID + '.json');
+if (fs.existsSync(outPath)) {
+  const prev = JSON.parse(fs.readFileSync(outPath, 'utf8').replace(/^﻿/, ''));
+  for (const k of ['status', 'approvedAt', 'titlePicks', 'thumbnailPicks']) if (prev[k] !== undefined) sheet[k] = prev[k];
+  if (prev.status && prev.status !== 'draft') console.log(`기존 시트의 상태(${prev.status})와 대표님 선택을 그대로 둠`);
+}
+fs.writeFileSync(outPath, JSON.stringify(sheet, null, 2) + '\n');
 console.log('cuts', cuts.length, 'duration', mmss(duration));
 cuts.forEach((c) => console.log(mmss(c.t), c.template));

@@ -187,7 +187,7 @@ function runOptionalExternalSlop(scriptPath) {
       encoding: 'utf8',
       timeout: 20000,
     });
-    return {available: true, blockers: [], note: '외부 slop-rewrite(67규칙) 통과'};
+    return {available: true, blockers: [], note: '외부 slop-rewrite(71규칙) 통과'};
   } catch (err) {
     const out = `${err.stdout || ''}${err.stderr || ''}`.trim().split(/\r?\n/).slice(0, 6).join(' | ');
     return {available: true, blockers: [`외부 AI 말투 검사(slop-rewrite) 실패: ${out || err.message}`], note: ''};

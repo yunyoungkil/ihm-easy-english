@@ -1,0 +1,164 @@
+{
+  "topicId": "iphone-apple-pay-transit-not-working",
+  "title": "애플페이 교통카드 안 찍힐 때, 후불 불가·익스프레스 지정",
+  "labels": [
+    "애플페이",
+    "교통카드",
+    "아이폰"
+  ],
+  "notUsedNote": "이 글은 해당 기기를 쓰지 않은 상태에서 애플 공식 안내와 사용자들이 자주 묻는 내용을 바탕으로 정리했습니다.",
+  "description": "애플페이 교통카드가 안 찍히면 익스프레스 교통카드 지정과 후불 카드 여부부터 봅니다.",
+  "bodyHtml": "<p>개찰구에 아이폰을 댔는데 애플페이 교통카드가 반응이 없으면 뒤에 선 사람들 때문에 마음이 급해집니다.</p><p>가장 먼저 볼 것은 그 티머니 카드가 익스프레스 모드로 지정돼 있는지입니다. 그다음은 등록한 카드가 선불형 티머니인지, 휴대폰 뒤에 실물 카드가 겹쳐 있지 않은지 순서로 확인합니다.</p><h2>익스프레스 모드가 이 카드에 걸려 있는지</h2><p>애플 안내에 따르면 교통카드는 익스프레스 모드가 켜진 상태에서만 결제됩니다.</p><p>[지갑]에서 티머니 카드를 누른 뒤 [더 보기] → [카드 세부사항] → [익스프레스 모드]에서 이 카드가 선택돼 있는지 봅니다.</p><p>티머니를 두 장 이상 넣었다면 익스프레스 모드는 한 장에만 걸리고, 나머지 카드는 지갑에서 직접 골라야 찍힙니다.</p><p>새로 충전한 카드를 따로 추가했다면 익스프레스로 걸린 카드가 예전 카드로 남아 있지 않은지도 확인합니다.</p><p>익스프레스 모드로 지정된 카드는 화면을 켜거나 잠금을 풀지 않고 아이폰 윗부분을 단말기에 가까이 대기만 하면 됩니다.</p><p>뒷면 아래쪽을 대고 있었다면 윗부분으로 바꿔 대 봅니다. 결제가 되면 화면에 체크 표시와 완료 메시지가 뜹니다.</p><h2>후불 교통카드는 애플 지갑에 들어가지 않습니다</h2><p>신용카드에 붙은 교통 기능과 후불 교통카드는 애플 지갑에 넣을 수 없고, 선불형 티머니만 추가됩니다.</p><p>그래서 실물 신용카드로 후불 교통을 쓰던 분이 같은 카드를 애플페이에 등록만 해 두면 개찰구에서는 찍히지 않습니다. 지갑 앱에서 교통카드 항목으로 티머니를 따로 추가해야 합니다.</p><p>잔액이 모자라면 지갑 앱에서 충전하는데, 이때 국내에서 발급된 신용카드나 체크카드가 있어야 합니다.</p><h2>휴대폰 뒤에 실물 카드가 겹쳐 있을 때</h2><p>케이스나 카드지갑에 교통 기능이 있는 실물 카드를 같이 넣어 두면 단말기가 두 장을 한꺼번에 읽어 결제가 막히기도 합니다.</p><p>이때는 실물 카드를 빼고 다시 대 봅니다. 카드지갑을 쓴다면 <a href=\"https://tech.d40m.com/2026/11/blog-post.html\">맥세이프 카드지갑에 넣은 교통카드가 안 찍힐 때 점검 순서</a>에 원인별 확인 방법을 따로 정리해 두었습니다.</p><p>실물 카드를 늘 케이스에 넣고 다녀야 한다면 휴대폰과 카드 사이에 중복인식 방지 카드를 끼우는 방법도 있습니다. 제품마다 막아 주는 면이 달라서 어느 쪽을 휴대폰 방향으로 둘지 설명을 보고 끼웁니다.</p><h2>배터리·전원과 교통수단 예외</h2><p>배터리가 거의 없을 때와 일부 교통수단에서는 애플 안내상 결제가 제한됩니다. 아이폰 전원을 직접 꺼 둔 상태라면 익스프레스 모드도 함께 멈춥니다.</p><table><thead><tr><th>상황</th><th>애플 공식 안내</th></tr></thead><tbody><tr><td>빨간 전원 절약 아이콘이 뜬 뒤</td><td>최대 5시간까지 대중교통 이용 가능(iPhone XS·XR 이후 모델)</td></tr><tr><td>일부 시외버스·일부 지역 택시</td><td>이용 대상에서 제외</td></tr><tr><td>일부 가맹점(편의점 등 결제)</td><td>교통카드 결제가 안 될 수 있음</td></tr></tbody></table><p>※ 2026년 11월 애플 한국 Apple Pay 교통카드 안내·지원 문서 기준</p><p>일부 시외버스와 일부 지역 택시는 애플페이 티머니를 받지 않으니, 이 경우엔 실물 카드를 따로 챙깁니다.</p><h2>그래도 안 찍히면</h2><p>위 순서대로 다 확인해도 안 찍히면 문의할 곳을 증상에 따라 고릅니다.</p><p>잔액·충전 내역이 이상하면 티머니 고객센터에, 교통카드뿐 아니라 다른 비접촉 결제도 아이폰에서 전혀 안 된다면 애플 공인 서비스센터에 문의하세요.</p><p>이 글은 해당 기기를 쓰지 않은 상태에서 애플 공식 안내와 사용자들이 자주 묻는 내용을 바탕으로 정리했습니다.</p><h2>어떤 카드로 다닐지 고르는 기준</h2><p><strong>후불 교통이나 신용카드 교통 기능을 꼭 써야 한다면 실물 카드</strong>를 따로 들고 다니고, <strong>선불 충전이 괜찮다면 지갑 속 티머니 한 장을 익스프레스로 지정</strong>해 두는 쪽이 맞습니다.</p><h2>자주 묻는 질문</h2><h3>잠금 화면에서도 찍히나요?</h3><p>익스프레스 모드로 지정된 카드라면 잠금을 풀거나 Face ID 확인을 하지 않아도 됩니다.</p><h3>애플워치로도 쓸 수 있나요?</h3><p>아이폰의 Watch 앱에서 [지갑 및 Apple Pay]로 들어가 카드를 추가하면 워치 화면을 단말기에 대서 씁니다.</p><h3>티머니 카드를 두 장 넣어도 되나요?</h3><p>넣을 수 있습니다. 익스프레스는 한 장에만 걸리므로 매번 카드를 고르기 번거롭다면 한 장만 두면 됩니다.</p>",
+  "steps": [
+    {
+      "text": "익스프레스 모드로 지정된 카드는 화면을 켜거나 잠금을 풀지 않고 아이폰 윗부분을 단말기에 가까이 대기만 하면 됩니다.",
+      "source": {
+        "url": "https://support.apple.com/ko-kr/HT209495",
+        "quote": "iPhone 상단 또는 Apple Watch 디스플레이를 비접촉식 리더기에 가까이 갖다 댑니다."
+      }
+    },
+    {
+      "text": "애플 안내에 따르면 교통카드는 익스프레스 모드가 켜진 상태에서만 결제됩니다.",
+      "source": {
+        "url": "https://www.apple.com/kr/apple-pay/transit/",
+        "quote": "‘익스프레스 모드’가 활성화된 상태에서만 결제가 가능합니다."
+      }
+    },
+    {
+      "text": "[지갑]에서 티머니 카드를 누른 뒤 [더 보기] → [카드 세부사항] → [익스프레스 모드]에서 이 카드가 선택돼 있는지 봅니다.",
+      "source": {
+        "url": "https://support.apple.com/ko-kr/HT209495",
+        "quote": "지갑 앱을 열고 카드, 패스 또는 키를 선택합니다."
+      }
+    },
+    {
+      "text": "티머니를 두 장 이상 넣었다면 익스프레스 모드는 한 장에만 걸리고, 나머지 카드는 지갑에서 직접 골라야 찍힙니다.",
+      "source": {
+        "url": "https://www.apple.com/kr/apple-pay/transit/",
+        "quote": "익스프레스 모드는 하나의 티머니 카드에만 설정할 수 있으며, 추가 카드의 경우 수동으로 선택해야만 사용이 가능합니다."
+      }
+    },
+    {
+      "text": "신용카드에 붙은 교통 기능과 후불 교통카드는 애플 지갑에 넣을 수 없고, 선불형 티머니만 추가됩니다.",
+      "source": {
+        "url": "https://www.apple.com/kr/apple-pay/transit/",
+        "quote": "신용카드에 포함된 교통카드 기능 및 후불제 교통카드는 Apple 지갑에서 지원되지 않습니다."
+      }
+    },
+    {
+      "text": "잔액이 모자라면 지갑 앱에서 충전하는데, 이때 국내에서 발급된 신용카드나 체크카드가 있어야 합니다.",
+      "source": {
+        "url": "https://www.apple.com/kr/apple-pay/transit/",
+        "quote": "충전이나 자동 충전 등 Apple 지갑에서 티머니 카드에 금액을 추가하기 위해서는 반드시 대한민국에서 발급된 신용카드 또는 체크카드가 필요합니다."
+      }
+    },
+    {
+      "text": "아이폰 전원을 직접 꺼 둔 상태라면 익스프레스 모드도 함께 멈춥니다.",
+      "source": {
+        "url": "https://www.apple.com/kr/apple-pay/transit/",
+        "quote": "기기의 전원이 꺼진 상태에서는 ‘익스프레스 모드’를 사용할 수 없습니다."
+      }
+    },
+    {
+      "text": "일부 시외버스와 일부 지역 택시는 애플페이 티머니를 받지 않으니, 이 경우엔 실물 카드를 따로 챙깁니다.",
+      "source": {
+        "url": "https://www.apple.com/kr/apple-pay/transit/",
+        "quote": "일부 시외버스 또는 일부 지역의 택시를 제외한, 티머니를 사용할 수 있는 대한민국의 교통수단 어디에서든 사용 가능합니다."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.apple.com/kr/apple-pay/transit/",
+      "title": "Apple Pay 교통카드 - Apple (KR)"
+    },
+    {
+      "url": "https://support.apple.com/ko-kr/HT209495",
+      "title": "익스프레스 모드로 Apple 지갑에 있는 교통 카드, 패스 및 키 사용하기 - Apple 지원 (KR)"
+    }
+  ],
+  "product": {
+    "query": "중복인식 방지 카드",
+    "mustHave": [
+      "중복인식|중복 인식|중복방지|차단"
+    ],
+    "mustNotHave": [
+      "필름",
+      "거치대",
+      "스티커"
+    ],
+    "why": "실물 교통카드를 케이스에 함께 넣고 다닐 때 휴대폰과 카드가 같이 읽히는 것을 막아 줍니다.",
+    "required": false,
+    "candidates": [
+      {
+        "productId": 9437992592,
+        "productName": "제롯 전자파 차폐 흡수 카드 교통카드 중복인식 방지",
+        "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF4472063&subid=techd40m&pageKey=9437992592&itemId=28068495028&vendorItemId=95544332893&traceid=V0-153-e836f6eec89ff6ca&requestid=20261129000406680167157776&token=31850C%7CGM&pt=0&slot=1"
+      },
+      {
+        "productId": 8073518220,
+        "productName": "교통카드중복방지 인식방지 지갑 케이스 전자파차폐 RFID",
+        "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF4472063&subid=techd40m&pageKey=8073518220&itemId=22733215839&vendorItemId=89768504092&traceid=V0-153-3830337abf5452cf&requestid=20261129000406680167157776&token=31850C%7CGM&pt=0&slot=2"
+      },
+      {
+        "productId": 8187531391,
+        "productName": "구스페리 전자파 차단 교통 카드 인식 시트",
+        "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF4472063&subid=techd40m&pageKey=8187531391&itemId=23417247571&vendorItemId=90444292196&traceid=V0-153-fdbd604c945e7795&requestid=20261129000406680167157776&token=31850C%7CGM&pt=0&slot=3"
+      },
+      {
+        "productId": 6711387037,
+        "productName": "신지모루 전자파 차폐 흡수 카드",
+        "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF4472063&subid=techd40m&pageKey=6711387037&itemId=25744358152&vendorItemId=92732744248&traceid=V0-153-12f782ba11766a40&requestid=20261129000406680167157776&token=31850C%7CGM&pt=0&slot=4"
+      },
+      {
+        "productId": 190683251,
+        "productName": "트래블킨 해킹방지 카드슬리브 3개1세트. RFID 홀더 여행용품",
+        "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF4472063&subid=techd40m&pageKey=190683251&itemId=544954468&vendorItemId=4427736212&traceid=V0-153-d6140ad45c09c1bc&requestid=20261129000406680167157776&token=31850C%7CGM&pt=0&slot=5"
+      },
+      {
+        "productId": 9035073700,
+        "productName": "교통카드중복방지 전자파차단카드 카드중복인식방지 차폐카드 교통카드차단 교통카드차폐카드 카드중복방지",
+        "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF4472063&subid=techd40m&pageKey=9035073700&itemId=27117115422&vendorItemId=93382187992&traceid=V0-153-97ea9598f45c256b&requestid=20261129000406680167157776&token=31850C%7CGM&pt=0&slot=6"
+      },
+      {
+        "productId": 9693434786,
+        "productName": "레이저 은박 NFC 차폐 카드슬리브 스캔방지 자기소실방지 인스타일 카드커버",
+        "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF4472063&subid=techd40m&pageKey=9693434786&itemId=28992685834&vendorItemId=95921373631&traceid=V0-153-4914465537bb99dc&requestid=20261129000406680167157776&token=31850C%7CGM&pt=0&slot=7"
+      },
+      {
+        "productId": 8771726768,
+        "productName": "디드라 해외여행 정보 도난방지 전자파 차단 카드",
+        "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF4472063&subid=techd40m&pageKey=8771726768&itemId=26575477918&vendorItemId=93548941416&traceid=V0-153-d1d09ee43b531ce7&requestid=20261129000406680167157776&token=31850C%7CGM&pt=0&slot=8"
+      },
+      {
+        "productId": 6711387037,
+        "productName": "신지모루 전자파 차폐 흡수 카드",
+        "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF4472063&subid=techd40m&pageKey=6711387037&itemId=28152770196&vendorItemId=95109664445&traceid=V0-153-12f782ba11766a40&requestid=20261129000406680167157776&token=31850C%7CGM&pt=0&slot=9"
+      },
+      {
+        "productId": 9122655959,
+        "productName": "교통카드 인식 중복방지 RFID차단 해킹방지 전자파차단 차폐 카드 슬리브 케이스 보관함 파우치",
+        "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF4472063&subid=techd40m&pageKey=9122655959&itemId=26835302787&vendorItemId=93805299332&traceid=V0-153-336a1d195befe598&requestid=20261129000406680167157776&token=31850C%7CGM&pt=0&slot=10"
+      }
+    ],
+    "chosenProductId": 9437992592
+  },
+  "heroImage": {
+    "moment": "during the morning rush at a Korean subway station, a person holds a phone flat over the blue card reader of a ticket gate with the screen dark; the half-height door-style flaps stay closed and the person glances back over the shoulder at commuters starting to bunch up behind",
+    "subject": "a person in a padded winter coat holding a plain unbranded phone over a gate reader, with several Korean commuters behind",
+    "setting": "a Seoul subway concourse in Korea with a row of gray ticket gates that have short swinging door-style flaps and round blue readers, smooth light floor tiles and a plain wall in the distance, no readable signs",
+    "light": "bright even white LED panel light from a high ceiling, crisp and shadowless, with a small cool blue glow around the reader",
+    "lens": "40mm equivalent from about two and a half meters above, everything in sharp focus",
+    "angle": "straight top-down bird's-eye view from directly above the gate row, the reader and the phone near the center",
+    "texture": "matte brushed steel gate tops, puffy nylon coat fabric, smooth glossy floor tiles reflecting the ceiling light",
+    "medium": "loose watercolor wash with fine black ink linework, soft color bleeds and white paper showing through",
+    "avoid": [
+      "readable text, numbers or logos on the phone, gate or reader",
+      "bar-style rotating turnstiles",
+      "foreign-looking subway signage",
+      "a person posing with or showing off the phone",
+      "awkward close-up fingers"
+    ],
+    "alt": "출근길 지하철 개찰구에서 휴대폰을 단말기에 댔지만 문이 열리지 않아 뒤를 돌아보는 순간."
+  }
+}

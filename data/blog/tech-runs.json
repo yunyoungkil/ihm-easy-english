@@ -190,5 +190,27 @@
       "revised": false
     },
     "host": "DESKTOP-UA9AKL2"
+  },
+  {
+    "date": "2026-11-28",
+    "startedAt": "2026-11-28T14:49:48.311Z",
+    "outcome": "published",
+    "topicId": "iphone-apple-pay-transit-not-working",
+    "postId": "136501631221647374",
+    "url": "https://tech.d40m.com/2026/11/iphone-apple-pay-transit-not-working.html",
+    "scheduledAt": "2026-12-04T20:00:00+09:00",
+    "publishDate": "2026-12-04",
+    "liveVerified": false,
+    "rewrites": 1,
+    "firstReasons": [
+      "Command failed: python -X utf8 C:\\Users\\yunyo\\Downloads\\project\\tools\\slop-rewrite\\.claude\\skills\\slop-rewrite\\scripts\\check_ai_tells.py C:\\Users\\yunyo\\AppData\\Local\\Temp\\blog-slop-49216-1795878249250-bi3pmzw42oc.md --genre 줄글 --json --strict\n"
+    ],
+    "readerReview": {
+      "verdict": "revise",
+      "summary": "첫 그림과 첫 문단은 잘 맞고 정보도 알차지만, 첫 문단이 약속한 순서와 본문 소제목 순서가 어긋나고 제목에 이 글만의 핵심(후불 카드 불가)이 빠져 있다.",
+      "issueCount": 4,
+      "revised": true
+    },
+    "host": "DESKTOP-UA9AKL2"
   }
 ]

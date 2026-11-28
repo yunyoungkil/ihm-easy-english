@@ -137,5 +137,32 @@
         "medium": "layered paper cut-out collage illustration with soft drop shadows between the paper layers and a muted warm palette"
       }
     }
+  },
+  {
+    "date": "2026-12-04",
+    "scheduledAt": "2026-12-04T20:00:00+09:00",
+    "status": "scheduled",
+    "topicId": "iphone-apple-pay-transit-not-working",
+    "cluster": "휴대폰 결제·교통카드·액세서리",
+    "title": "애플페이 교통카드 안 찍힐 때, 후불 불가·익스프레스 지정",
+    "url": "https://tech.d40m.com/2026/11/iphone-apple-pay-transit-not-working.html",
+    "postId": "136501631221647374",
+    "sources": [
+      "https://www.apple.com/kr/apple-pay/transit/",
+      "https://support.apple.com/ko-kr/HT209495"
+    ],
+    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF4472063&subid=techd40m&pageKey=9437992592&itemId=28068495028&vendorItemId=95544332893&traceid=V0-153-e836f6eec89ff6ca&requestid=20261129000406680167157776&token=31850C%7CGM&pt=0&slot=1",
+    "description": "애플페이 교통카드가 안 찍히면 익스프레스 교통카드 지정과 후불 카드 여부부터 봅니다.",
+    "hero": {
+      "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj84r4Cz4eaL4QQB9T8wG1x3kn4trNK6eHD3IU16-O6M3sQAM0DKcF4wCYdFlTOdnq6GNWrTJsGUw_tAm-dFi1C2fBjn0cgROhYMmnB9LxHx4hhWZXAw1HTE411gK_54gKYT3mHm_kRJfjlbay99yXVRqhPAX7PBkdlbCJkgJpZtWnyjCGhSh5RC1nFlD41/s1600/cand-2-upload.jpg",
+      "hash": "3b3a99990947172f",
+      "brief": {
+        "moment": "during the morning rush at a Korean subway station, a person holds a phone flat over the blue card reader of a ticket gate with the screen dark; the half-height door-style flaps stay closed and the person glances back over the shoulder at commuters starting to bunch up behind",
+        "angle": "straight top-down bird's-eye view from directly above the gate row, the reader and the phone near the center",
+        "light": "bright even white LED panel light from a high ceiling, crisp and shadowless, with a small cool blue glow around the reader",
+        "lens": "40mm equivalent from about two and a half meters above, everything in sharp focus",
+        "medium": "loose watercolor wash with fine black ink linework, soft color bleeds and white paper showing through"
+      }
+    }
   }
 ]

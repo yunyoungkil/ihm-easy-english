@@ -108,5 +108,34 @@
         "medium": "documentary-style 35mm color film photograph with visible grain, slightly lifted blacks and gentle halation around the lights"
       }
     }
+  },
+  {
+    "date": "2026-12-02",
+    "scheduledAt": "2026-12-02T20:00:00+09:00",
+    "status": "scheduled",
+    "topicId": "home-cam-install-cost-check",
+    "cluster": "큰 가전 설치 전 확인",
+    "title": "홈캠 설치 비용, 기사 방문 33,000원과 셀프 설치 차이",
+    "url": "https://tech.d40m.com/2026/11/home-cam-install-cost-check.html",
+    "postId": "5481099623488692206",
+    "sources": [
+      "https://www.lguplus.com/smart-home/device/IOT1000014",
+      "https://www.lg.co.kr/media/release/30549",
+      "https://tapo.com/kr/faqs/how-to-set-up-your-tapo-camera-using-the-tapo-app",
+      "https://www.tapo.com/kr/faq/130/"
+    ],
+    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF4472063&subid=techd40m&pageKey=9189384742&itemId=27113809699&vendorItemId=94081895458&traceid=V0-153-b330d1c9c419e1a1&requestid=20261128235313735228131269&token=31850C%7CMIXED&pt=0&slot=7",
+    "description": "U+ 맘카 설치비는 33,000원, 셀프 설치는 Wi-Fi 대역과 콘센트 위치부터 봅니다.",
+    "hero": {
+      "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi-z7CPRquMlFSDcTCHFXBYEp0of-LQ6fDdzBPuZvuAwIE4yWGjt_DOieDHc7E_t0x66kEQKu0K9y_C762ex9LkUYtfVARXl-5e9htiGw44nSqT6ydSQLeiQF3y9lfbHtJxE5lUA57JyeP7PCtejqkQKFualeVZiY5tFa2VRbsCPJxrCNAxuKMZyq5klt8D/s1600/cand-1-upload.jpg",
+      "hash": "0c04060253232367",
+      "brief": {
+        "moment": "a person stands on a small folding step stool in a narrow apartment hallway, holding a small plain white home camera up against the wall near the ceiling corner; its thin power cable hangs straight down and stops in mid-air about a meter above the only wall outlet near the floor, and the person freezes, looking down at the gap between the plug and the outlet",
+        "angle": "worm's-eye view from the floor right beside the wall outlet, looking straight up along the wall past the hanging plug toward the person and the camera",
+        "light": "hard midday sunlight streaming in from a side room doorway, casting a sharp diagonal shadow of the person and the dangling cable across the wallpaper",
+        "lens": "14mm ultra-wide equivalent placed very close to the floor, strong perspective stretch so the outlet is large in the foreground and the camera near the ceiling looks far away",
+        "medium": "layered paper cut-out collage illustration with soft drop shadows between the paper layers and a muted warm palette"
+      }
+    }
   }
 ]

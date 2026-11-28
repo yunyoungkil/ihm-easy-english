@@ -1,28 +1,5 @@
 [
   {
-    "topicId": "home-cam-install-cost-check",
-    "title": "홈캠 설치 비용, 셀프 설치와 업체 설치 차이 비교",
-    "kind": "before-buy",
-    "searchQuery": "홈캠 설치 비용",
-    "targetKeyword": "홈캠 설치",
-    "sourceHints": [
-      "통신사 홈캠 서비스 요금·설치 안내(공식 일반 웹페이지)",
-      "홈캠 제조사 공식 설치 안내(일반 웹페이지)"
-    ],
-    "productHint": "홈캠",
-    "cluster": "큰 가전 설치 전 확인",
-    "searchVolume": {
-      "keyword": "홈캠 설치",
-      "pc": 330,
-      "mobile": 2660,
-      "total": 2990,
-      "lowerBound": false,
-      "compIdx": "높음",
-      "source": "naver-searchad",
-      "checkedAt": "2026-11-27"
-    }
-  },
-  {
     "topicId": "iphone-apple-pay-transit-not-working",
     "cluster": "휴대폰 결제·교통카드·액세서리",
     "kind": "fix",

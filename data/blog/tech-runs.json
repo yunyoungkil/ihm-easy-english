@@ -168,5 +168,27 @@
       "revised": true
     },
     "host": "DESKTOP-UA9AKL2"
+  },
+  {
+    "date": "2026-11-28",
+    "startedAt": "2026-11-28T14:49:48.311Z",
+    "outcome": "published",
+    "topicId": "home-cam-install-cost-check",
+    "postId": "5481099623488692206",
+    "url": "https://tech.d40m.com/2026/11/home-cam-install-cost-check.html",
+    "scheduledAt": "2026-12-02T20:00:00+09:00",
+    "publishDate": "2026-12-02",
+    "liveVerified": false,
+    "rewrites": 1,
+    "firstReasons": [
+      "금지어 포함: 드릴"
+    ],
+    "readerReview": {
+      "verdict": "pass",
+      "summary": "제목·첫 문단이 설치비 33,000원과 셀프 설치 조건을 바로 보여 주고, 해지 반환금 181,500원 예시와 '1~2년 안에 이사하면 약정 상품은 피하라'는 선택 기준까지 있어 독자 관점에서 바로 발행할 만하다.",
+      "issueCount": 0,
+      "revised": false
+    },
+    "host": "DESKTOP-UA9AKL2"
   }
 ]

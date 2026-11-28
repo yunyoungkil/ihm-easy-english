@@ -3,7 +3,7 @@
   "episodeId": "ep38-long-words-beats",
   "sourceVideoId": "J28QuPqOCyM",
   "createdAt": "2026-11-28",
-  "status": "draft",
+  "status": "approved",
   "format": "LONGFORM",
   "topic": "긴 영어 단어만 보면 막히는 이유 — 철자는 열 글자가 넘어도 박자는 서너 개뿐 (모음 덩어리 세기 · 힘주는 박자 하나 · 어색하면 붙은 모음 따로 읽어 보기)",
   "audienceBridge": "영양제 통·과자 봉지 뒷면·약 상자에 적힌 instructions·ingredients·supplement 같은 긴 단어 앞에서 한 글자씩 더듬다 멈추는 순간 + \"알파벳은 다 아는데 왜 긴 단어만 보면 막힐까?\" 빈틈 하나",
@@ -759,6 +759,11 @@
     "컷 그림: 중반(5~17컷) 흐린 사진 + 가운데 카드 틀 반복은 HyperFrames 제작 때 컷마다 움직임(동그라미 그리기·쌓기·솟기·쪼개기)을 다르게 해 단조로움을 푼다(Gemini 검수 지적, 시트 미리보기 그림은 정지 화면)",
     "짝 쇼츠: 글자 수 착시 퀴즈 한 판 또는 긴 라벨 단어 하나 3초 읽기(BRIEF.md 쇼츠 세트 후보) — 롱폼 대본 확정 뒤 쇼츠 썸네일 프롬프트와 함께"
   ],
-  "thumbnailPicks": [],
-  "titlePicks": []
+  "thumbnailPicks": [
+    "images/ep38-long-words-beats/thumb-A.jpg"
+  ],
+  "titlePicks": [
+    "긴 영어 단어, 여태 한 글자씩 읽으셨나요? | 영어 단어 읽는법"
+  ],
+  "approvedAt": "2026-11-28T16:08:44.354Z"
 }

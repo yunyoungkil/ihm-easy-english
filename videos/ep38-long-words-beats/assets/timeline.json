@@ -1,0 +1,1442 @@
+{
+  "generatedAt": "2026-11-28T16:48:21.927Z",
+  "totalSeconds": 419.196,
+  "totalMmss": "6:59",
+  "chapters": [
+    {
+      "time": "0:00",
+      "start": 0,
+      "title": "상자 뒷면에서 막힌 영어"
+    },
+    {
+      "time": "0:34",
+      "start": 34.475,
+      "title": "글자 수 착시 퀴즈"
+    },
+    {
+      "time": "1:28",
+      "start": 88.785,
+      "title": "첫째 걸음: 모음 덩어리 세기"
+    },
+    {
+      "time": "2:30",
+      "start": 150.454,
+      "title": "둘째 걸음: 힘주는 박자 하나"
+    },
+    {
+      "time": "3:59",
+      "start": 239.471,
+      "title": "셋째 걸음: 어색하면 붙은 모음 따로 읽어 보기"
+    },
+    {
+      "time": "4:55",
+      "start": 295.108,
+      "title": "장바구니 직접 읽기"
+    },
+    {
+      "time": "6:10",
+      "start": 370.008,
+      "title": "처음 그 단어로"
+    }
+  ],
+  "cuts": [
+    {
+      "id": "cut-00-hook",
+      "index": 0,
+      "chapter": 0,
+      "chapterTitle": "상자 뒷면에서 막힌 영어",
+      "start": 0,
+      "end": 16.083,
+      "duration": 16.083,
+      "cues": {
+        "penStall": {
+          "start": 1.58,
+          "end": 2.18,
+          "localStart": 1.58
+        },
+        "k00": {
+          "start": 0.45,
+          "end": 15.563,
+          "dur": 15.113,
+          "localStart": 0.45
+        },
+        "stuckAt": 11.162,
+        "twelveAt": 13.547
+      }
+    },
+    {
+      "id": "cut-01-three-claps",
+      "index": 1,
+      "chapter": 0,
+      "chapterTitle": null,
+      "start": 16.083,
+      "end": 34.475,
+      "duration": 18.392,
+      "cues": {
+        "k01a": {
+          "start": 16.083,
+          "end": 20.438,
+          "dur": 4.354,
+          "localStart": 0
+        },
+        "en1": {
+          "start": 20.718,
+          "end": 21.852,
+          "dur": 1.135,
+          "localStart": 4.635,
+          "word": "instructions"
+        },
+        "k01b": {
+          "start": 22.272,
+          "end": 33.905,
+          "dur": 11.633,
+          "localStart": 6.189
+        },
+        "beatWordAt": 25.114
+      }
+    },
+    {
+      "id": "cut-02-quiz",
+      "index": 2,
+      "chapter": 1,
+      "chapterTitle": "글자 수 착시 퀴즈",
+      "start": 34.475,
+      "end": 46.061,
+      "duration": 11.586,
+      "cues": {
+        "k02": {
+          "start": 34.475,
+          "end": 42.711,
+          "dur": 8.236,
+          "localStart": 0
+        },
+        "quizWait": {
+          "start": 42.961,
+          "end": 45.961,
+          "dur": 3,
+          "localStart": 8.486
+        }
+      }
+    },
+    {
+      "id": "cut-03-quiz-answer",
+      "index": 3,
+      "chapter": 1,
+      "chapterTitle": null,
+      "start": 46.061,
+      "end": 60.99,
+      "duration": 14.929,
+      "cues": {
+        "k03a": {
+          "start": 46.061,
+          "end": 51.485,
+          "dur": 5.424,
+          "localStart": 0
+        },
+        "enBanana": {
+          "start": 51.705,
+          "end": 52.356,
+          "dur": 0.651,
+          "localStart": 5.644,
+          "word": "banana"
+        },
+        "k03b": {
+          "start": 52.736,
+          "end": 54.316,
+          "dur": 1.58,
+          "localStart": 6.675
+        },
+        "enStrengths": {
+          "start": 54.516,
+          "end": 55.456,
+          "dur": 0.94,
+          "localStart": 8.455,
+          "word": "strengths"
+        },
+        "k03c": {
+          "start": 55.806,
+          "end": 60.44,
+          "dur": 4.634,
+          "localStart": 9.745
+        }
+      }
+    },
+    {
+      "id": "cut-04-idea",
+      "index": 4,
+      "chapter": 1,
+      "chapterTitle": null,
+      "start": 60.99,
+      "end": 88.785,
+      "duration": 27.795,
+      "cues": {
+        "k04a": {
+          "start": 60.99,
+          "end": 65.536,
+          "dur": 4.545,
+          "localStart": 0
+        },
+        "enIdea": {
+          "start": 65.756,
+          "end": 66.403,
+          "dur": 0.648,
+          "localStart": 4.766,
+          "word": "idea"
+        },
+        "k04b": {
+          "start": 66.753,
+          "end": 88.185,
+          "dur": 21.432,
+          "localStart": 5.763
+        },
+        "swapToBeats": 80.684,
+        "laterHook": 86.213
+      }
+    },
+    {
+      "id": "cut-05-vowels",
+      "index": 5,
+      "chapter": 2,
+      "chapterTitle": "첫째 걸음: 모음 덩어리 세기",
+      "start": 88.785,
+      "end": 106.996,
+      "duration": 18.211,
+      "cues": {
+        "k05": {
+          "start": 88.785,
+          "end": 106.496,
+          "dur": 17.71,
+          "localStart": 0
+        },
+        "aeiouAt": 100.635,
+        "plusYAt": 103.951
+      }
+    },
+    {
+      "id": "cut-06-strawberry",
+      "index": 6,
+      "chapter": 2,
+      "chapterTitle": null,
+      "start": 106.996,
+      "end": 122.511,
+      "duration": 15.515,
+      "cues": {
+        "k06a": {
+          "start": 106.996,
+          "end": 118.15,
+          "dur": 11.155,
+          "localStart": 0
+        },
+        "circle1": 115.899,
+        "circle2": 117.157,
+        "circle3": 117.571,
+        "enStraw": {
+          "start": 118.4,
+          "end": 119.395,
+          "dur": 0.995,
+          "localStart": 11.404,
+          "word": "strawberry"
+        },
+        "k06b": {
+          "start": 119.695,
+          "end": 121.991,
+          "dur": 2.296,
+          "localStart": 12.699
+        }
+      }
+    },
+    {
+      "id": "cut-07-toothpaste",
+      "index": 7,
+      "chapter": 2,
+      "chapterTitle": null,
+      "start": 122.511,
+      "end": 150.454,
+      "duration": 27.943,
+      "cues": {
+        "k07a": {
+          "start": 122.511,
+          "end": 145.451,
+          "dur": 22.94,
+          "localStart": 0
+        },
+        "ooAt": 134.702,
+        "aAt": 136.156,
+        "muteEAt": 139.615,
+        "toothWait": {
+          "start": 145.671,
+          "end": 147.671,
+          "dur": 2,
+          "localStart": 23.16
+        },
+        "k07b": {
+          "start": 147.671,
+          "end": 148.865,
+          "dur": 1.194,
+          "localStart": 25.16
+        },
+        "enTooth": {
+          "start": 149.085,
+          "end": 149.824,
+          "dur": 0.739,
+          "localStart": 26.574,
+          "word": "toothpaste"
+        }
+      }
+    },
+    {
+      "id": "cut-08-stress",
+      "index": 8,
+      "chapter": 3,
+      "chapterTitle": "둘째 걸음: 힘주는 박자 하나",
+      "start": 150.454,
+      "end": 167.697,
+      "duration": 17.243,
+      "cues": {
+        "k08a": {
+          "start": 150.454,
+          "end": 158.245,
+          "dur": 7.791,
+          "localStart": 0
+        },
+        "enStrawSlow": {
+          "start": 158.525,
+          "end": 160.01,
+          "dur": 1.485,
+          "localStart": 8.071,
+          "word": "strawberry"
+        },
+        "enStrawNorm": {
+          "start": 160.429,
+          "end": 161.424,
+          "dur": 0.995,
+          "localStart": 9.975,
+          "word": "strawberry"
+        },
+        "k08b": {
+          "start": 161.774,
+          "end": 167.177,
+          "dur": 5.402,
+          "localStart": 11.32
+        }
+      }
+    },
+    {
+      "id": "cut-09-instructions-count",
+      "index": 9,
+      "chapter": 3,
+      "chapterTitle": null,
+      "start": 167.697,
+      "end": 193.028,
+      "duration": 25.331,
+      "cues": {
+        "k09": {
+          "start": 167.697,
+          "end": 192.508,
+          "dur": 24.812,
+          "localStart": 0
+        },
+        "endSAt": 171.364,
+        "tionAt": 175.353,
+        "boxAt": 185.526,
+        "dotsAt": 190.307
+      }
+    },
+    {
+      "id": "cut-10-instructions-stress",
+      "index": 10,
+      "chapter": 3,
+      "chapterTitle": null,
+      "start": 193.028,
+      "end": 215.063,
+      "duration": 22.035,
+      "cues": {
+        "k10a": {
+          "start": 193.028,
+          "end": 195.373,
+          "dur": 2.344,
+          "localStart": 0
+        },
+        "stressWait": {
+          "start": 195.593,
+          "end": 198.593,
+          "dur": 3,
+          "localStart": 2.565
+        },
+        "enInst": {
+          "start": 198.593,
+          "end": 199.727,
+          "dur": 1.135,
+          "localStart": 5.565,
+          "word": "instructions"
+        },
+        "k10b": {
+          "start": 199.987,
+          "end": 214.543,
+          "dur": 14.556,
+          "localStart": 6.959
+        },
+        "tipCardAt": 209.275
+      }
+    },
+    {
+      "id": "cut-11-conditioner",
+      "index": 11,
+      "chapter": 3,
+      "chapterTitle": null,
+      "start": 215.063,
+      "end": 239.471,
+      "duration": 24.408,
+      "cues": {
+        "k11a": {
+          "start": 215.063,
+          "end": 217.263,
+          "dur": 2.2,
+          "localStart": 0
+        },
+        "enCond": {
+          "start": 217.483,
+          "end": 218.325,
+          "dur": 0.843,
+          "localStart": 2.42,
+          "word": "conditioner"
+        },
+        "k11b": {
+          "start": 218.625,
+          "end": 224.376,
+          "dur": 5.751,
+          "localStart": 3.562
+        },
+        "vacShowAt": 222.886,
+        "vacWait": {
+          "start": 224.596,
+          "end": 227.596,
+          "dur": 3,
+          "localStart": 9.533
+        },
+        "enVac": {
+          "start": 227.596,
+          "end": 228.584,
+          "dur": 0.988,
+          "localStart": 12.533,
+          "word": "vacation"
+        },
+        "k11c": {
+          "start": 228.834,
+          "end": 238.871,
+          "dur": 10.037,
+          "localStart": 13.771
+        }
+      }
+    },
+    {
+      "id": "cut-12-ingredients",
+      "index": 12,
+      "chapter": 4,
+      "chapterTitle": "셋째 걸음: 어색하면 붙은 모음 따로 읽어 보기",
+      "start": 239.471,
+      "end": 267.11,
+      "duration": 27.639,
+      "cues": {
+        "k12a": {
+          "start": 239.471,
+          "end": 262.089,
+          "dur": 22.618,
+          "localStart": 0
+        },
+        "threeCirclesAt": 246.171,
+        "awkwardAt": 255.388,
+        "splitAt": 257.385,
+        "enIngr": {
+          "start": 262.339,
+          "end": 263.341,
+          "dur": 1.002,
+          "localStart": 22.868,
+          "word": "ingredients"
+        },
+        "k12b": {
+          "start": 263.641,
+          "end": 266.59,
+          "dur": 2.949,
+          "localStart": 24.17
+        }
+      }
+    },
+    {
+      "id": "cut-13-idea-again",
+      "index": 13,
+      "chapter": 4,
+      "chapterTitle": null,
+      "start": 267.11,
+      "end": 277.698,
+      "duration": 10.588,
+      "cues": {
+        "k13a": {
+          "start": 267.11,
+          "end": 271.31,
+          "dur": 4.2,
+          "localStart": 0
+        },
+        "enIdea2": {
+          "start": 271.53,
+          "end": 272.178,
+          "dur": 0.648,
+          "localStart": 4.42,
+          "word": "idea"
+        },
+        "k13b": {
+          "start": 272.458,
+          "end": 277.178,
+          "dur": 4.72,
+          "localStart": 5.348
+        }
+      }
+    },
+    {
+      "id": "cut-13b-research",
+      "index": 14,
+      "chapter": 4,
+      "chapterTitle": null,
+      "start": 277.698,
+      "end": 295.108,
+      "duration": 17.41,
+      "cues": {
+        "k14": {
+          "start": 277.698,
+          "end": 294.508,
+          "dur": 16.81,
+          "localStart": 0
+        },
+        "barFillAt": 281.441,
+        "halfAt": 285.919,
+        "recheckAt": 290.669
+      }
+    },
+    {
+      "id": "cut-14-basket",
+      "index": 15,
+      "chapter": 5,
+      "chapterTitle": "장바구니 직접 읽기",
+      "start": 295.108,
+      "end": 303.499,
+      "duration": 8.391,
+      "cues": {
+        "k15": {
+          "start": 295.108,
+          "end": 303.049,
+          "dur": 7.94,
+          "localStart": 0
+        }
+      }
+    },
+    {
+      "id": "cut-15-detergent",
+      "index": 16,
+      "chapter": 5,
+      "chapterTitle": null,
+      "start": 303.499,
+      "end": 320.472,
+      "duration": 16.973,
+      "cues": {
+        "thinkWait": {
+          "start": 303.749,
+          "end": 306.749,
+          "dur": 3,
+          "localStart": 0.25
+        },
+        "revealAt": 306.749,
+        "enReveal": {
+          "start": 306.929,
+          "end": 307.84,
+          "dur": 0.912,
+          "localStart": 3.43,
+          "word": "detergent"
+        },
+        "k16": {
+          "start": 308.14,
+          "end": 316.69,
+          "dur": 8.55,
+          "localStart": 4.641
+        },
+        "enRepeat": {
+          "start": 316.94,
+          "end": 317.852,
+          "dur": 0.912,
+          "localStart": 13.441,
+          "word": "detergent"
+        },
+        "repeatWindow": {
+          "start": 318.072,
+          "end": 320.272,
+          "dur": 2.2,
+          "localStart": 14.573
+        }
+      }
+    },
+    {
+      "id": "cut-15b-supplement",
+      "index": 17,
+      "chapter": 5,
+      "chapterTitle": null,
+      "start": 320.472,
+      "end": 337.815,
+      "duration": 17.343,
+      "cues": {
+        "thinkWait": {
+          "start": 320.722,
+          "end": 323.722,
+          "dur": 3,
+          "localStart": 0.25
+        },
+        "revealAt": 323.722,
+        "enReveal": {
+          "start": 323.902,
+          "end": 324.723,
+          "dur": 0.821,
+          "localStart": 3.43,
+          "word": "supplement"
+        },
+        "k17": {
+          "start": 325.023,
+          "end": 334.124,
+          "dur": 9.1,
+          "localStart": 4.551
+        },
+        "enRepeat": {
+          "start": 334.374,
+          "end": 335.195,
+          "dur": 0.821,
+          "localStart": 13.902,
+          "word": "supplement"
+        },
+        "repeatWindow": {
+          "start": 335.415,
+          "end": 337.615,
+          "dur": 2.2,
+          "localStart": 14.943
+        }
+      }
+    },
+    {
+      "id": "cut-15c-moisturizer",
+      "index": 18,
+      "chapter": 5,
+      "chapterTitle": null,
+      "start": 337.815,
+      "end": 357.734,
+      "duration": 19.919,
+      "cues": {
+        "thinkWait": {
+          "start": 338.065,
+          "end": 341.065,
+          "dur": 3,
+          "localStart": 0.25
+        },
+        "revealAt": 341.065,
+        "enReveal": {
+          "start": 341.245,
+          "end": 342.285,
+          "dur": 1.04,
+          "localStart": 3.43,
+          "word": "moisturizer"
+        },
+        "k18": {
+          "start": 342.585,
+          "end": 353.825,
+          "dur": 11.239,
+          "localStart": 4.77
+        },
+        "enRepeat": {
+          "start": 354.075,
+          "end": 355.114,
+          "dur": 1.04,
+          "localStart": 16.26,
+          "word": "moisturizer"
+        },
+        "repeatWindow": {
+          "start": 355.334,
+          "end": 357.534,
+          "dur": 2.2,
+          "localStart": 17.519
+        }
+      }
+    },
+    {
+      "id": "cut-16-pharmacy",
+      "index": 19,
+      "chapter": 5,
+      "chapterTitle": null,
+      "start": 357.734,
+      "end": 370.008,
+      "duration": 12.274,
+      "cues": {
+        "thinkWait": {
+          "start": 357.984,
+          "end": 360.984,
+          "dur": 3,
+          "localStart": 0.25
+        },
+        "revealAt": 360.984,
+        "enReveal": {
+          "start": 361.164,
+          "end": 361.963,
+          "dur": 0.799,
+          "localStart": 3.43,
+          "word": "pharmacy"
+        },
+        "k19": {
+          "start": 362.263,
+          "end": 368.259,
+          "dur": 5.996,
+          "localStart": 4.529
+        },
+        "enEcho": {
+          "start": 368.509,
+          "end": 369.308,
+          "dur": 0.799,
+          "localStart": 10.775,
+          "word": "pharmacy"
+        }
+      }
+    },
+    {
+      "id": "cut-17-return",
+      "index": 20,
+      "chapter": 6,
+      "chapterTitle": "처음 그 단어로",
+      "start": 370.008,
+      "end": 380.292,
+      "duration": 10.284,
+      "cues": {
+        "k20": {
+          "start": 370.008,
+          "end": 377.877,
+          "dur": 7.869,
+          "localStart": 0
+        },
+        "enReturn": {
+          "start": 378.157,
+          "end": 379.292,
+          "dur": 1.135,
+          "localStart": 8.149,
+          "word": "instructions"
+        }
+      }
+    },
+    {
+      "id": "cut-18-refrigerator",
+      "index": 21,
+      "chapter": 6,
+      "chapterTitle": null,
+      "start": 380.292,
+      "end": 395.766,
+      "duration": 15.474,
+      "cues": {
+        "k21a": {
+          "start": 380.292,
+          "end": 387.716,
+          "dur": 7.424,
+          "localStart": 0
+        },
+        "enRefrig": {
+          "start": 387.966,
+          "end": 388.935,
+          "dur": 0.969,
+          "localStart": 7.674,
+          "word": "refrigerator"
+        },
+        "k21b": {
+          "start": 389.285,
+          "end": 395.136,
+          "dur": 5.851,
+          "localStart": 8.993
+        }
+      }
+    },
+    {
+      "id": "cut-19-one-page",
+      "index": 22,
+      "chapter": 6,
+      "chapterTitle": null,
+      "start": 395.766,
+      "end": 409.196,
+      "duration": 13.43,
+      "cues": {
+        "captureWindow": {
+          "start": 395.766,
+          "end": 399.766,
+          "dur": 4,
+          "localStart": 0
+        },
+        "k22": {
+          "start": 399.766,
+          "end": 408.396,
+          "dur": 8.63,
+          "localStart": 4
+        }
+      }
+    },
+    {
+      "id": "cut-20-end",
+      "index": 23,
+      "chapter": 6,
+      "chapterTitle": null,
+      "start": 409.196,
+      "end": 419.196,
+      "duration": 10,
+      "cues": {}
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.45,
+      "end": 4.389,
+      "text": "영양제 통이나 상자 뒷면 보시면 이런 영어 단어 꼭",
+      "cutId": "cut-00-hook"
+    },
+    {
+      "start": 4.389,
+      "end": 7.374,
+      "text": "하나씩 있잖아요. 알파벳은 다 아는데,",
+      "cutId": "cut-00-hook"
+    },
+    {
+      "start": 7.374,
+      "end": 11.162,
+      "text": "막상 읽으려고 하면 어디서 끊어야 할지 몰라서 그냥",
+      "cutId": "cut-00-hook"
+    },
+    {
+      "start": 11.162,
+      "end": 15.563,
+      "text": "막혀 버리죠. 세어 보면 글자가 열두 개나 되거든요.",
+      "cutId": "cut-00-hook"
+    },
+    {
+      "start": 16.083,
+      "end": 17.173,
+      "text": "근데 이 단어,",
+      "cutId": "cut-01-three-claps"
+    },
+    {
+      "start": 17.173,
+      "end": 20.438,
+      "text": "소리 내서 읽어 보면 손뼉 세 번이면 끝납니다.",
+      "cutId": "cut-01-three-claps"
+    },
+    {
+      "start": 22.272,
+      "end": 23.958,
+      "text": "손뼉 한 번에 소리 하나씩,",
+      "cutId": "cut-01-three-claps"
+    },
+    {
+      "start": 23.958,
+      "end": 26.492,
+      "text": "이걸 그냥 쉽게 박자라고 부를게요.",
+      "cutId": "cut-01-three-claps"
+    },
+    {
+      "start": 26.492,
+      "end": 30.199,
+      "text": "오늘은 긴 단어를 몇 박자로 끊는지만 같이 해 볼 거고요,",
+      "cutId": "cut-01-three-claps"
+    },
+    {
+      "start": 30.199,
+      "end": 33.905,
+      "text": "박자마다 정확한 소리는 원어민 발음으로 들려 드릴게요.",
+      "cutId": "cut-01-three-claps"
+    },
+    {
+      "start": 34.475,
+      "end": 36.61,
+      "text": "자, 하나만 먼저 맞혀 보세요.",
+      "cutId": "cut-02-quiz"
+    },
+    {
+      "start": 36.61,
+      "end": 39.954,
+      "text": "왼쪽은 아홉 글자, 오른쪽은 여섯 글자인데요.",
+      "cutId": "cut-02-quiz"
+    },
+    {
+      "start": 39.954,
+      "end": 42.711,
+      "text": "손뼉을 더 많이 치는 쪽은 어느 쪽일까요?",
+      "cutId": "cut-02-quiz"
+    },
+    {
+      "start": 46.061,
+      "end": 49.186,
+      "text": "오른쪽 바나나는 아마 바로 읽히실 거예요.",
+      "cutId": "cut-03-quiz-answer"
+    },
+    {
+      "start": 49.186,
+      "end": 51.485,
+      "text": "영어로도 손뼉 세 번이죠.",
+      "cutId": "cut-03-quiz-answer"
+    },
+    {
+      "start": 52.736,
+      "end": 54.316,
+      "text": "왼쪽은 들어 보시면,",
+      "cutId": "cut-03-quiz-answer"
+    },
+    {
+      "start": 55.806,
+      "end": 60.44,
+      "text": "글자는 아홉 개나 되는데 손뼉은 딱 한 번이에요.",
+      "cutId": "cut-03-quiz-answer"
+    },
+    {
+      "start": 60.99,
+      "end": 65.536,
+      "text": "반대로 이번 건 글자가 네 개밖에 없습니다.",
+      "cutId": "cut-04-idea"
+    },
+    {
+      "start": 66.753,
+      "end": 69.249,
+      "text": "근데 손뼉은 세 번이에요.",
+      "cutId": "cut-04-idea"
+    },
+    {
+      "start": 69.249,
+      "end": 74.445,
+      "text": "좀 이상하죠? 우리가 긴 단어만 나오면 자꾸 막히는 게,",
+      "cutId": "cut-04-idea"
+    },
+    {
+      "start": 74.445,
+      "end": 78.57,
+      "text": "알파벳을 한 글자씩 눈으로 따라가다 보니까 끝이 안",
+      "cutId": "cut-04-idea"
+    },
+    {
+      "start": 78.57,
+      "end": 80.115,
+      "text": "보여서 그런 건데,",
+      "cutId": "cut-04-idea"
+    },
+    {
+      "start": 80.115,
+      "end": 84.346,
+      "text": "이렇게 글자 수랑 손뼉 치는 횟수가 안 맞는 단어가",
+      "cutId": "cut-04-idea"
+    },
+    {
+      "start": 84.346,
+      "end": 88.185,
+      "text": "은근히 많아요. 이 단어는 이따가 다시 꺼내 볼게요.",
+      "cutId": "cut-04-idea"
+    },
+    {
+      "start": 88.785,
+      "end": 90.948,
+      "text": "그럼 박자는 어떻게 세느냐.",
+      "cutId": "cut-05-vowels"
+    },
+    {
+      "start": 90.948,
+      "end": 94.622,
+      "text": "박자마다 모음이 꼭 하나씩 들어가 있거든요.",
+      "cutId": "cut-05-vowels"
+    },
+    {
+      "start": 94.622,
+      "end": 99.276,
+      "text": "그래서 처음 보는 단어가 나오면 모음부터 찾아보세요.",
+      "cutId": "cut-05-vowels"
+    },
+    {
+      "start": 99.276,
+      "end": 102.732,
+      "text": "화면 위에 있는 이 다섯 글자가 영어 모음이고요,",
+      "cutId": "cut-05-vowels"
+    },
+    {
+      "start": 102.732,
+      "end": 106.496,
+      "text": "단어 맨 끝에 오는 와이도 모음으로 쳐 줘요.",
+      "cutId": "cut-05-vowels"
+    },
+    {
+      "start": 106.996,
+      "end": 109.94,
+      "text": "마트에서 많이 보는 딸기 과자 봉지,",
+      "cutId": "cut-06-strawberry"
+    },
+    {
+      "start": 109.94,
+      "end": 112.674,
+      "text": "여기 적힌 이 단어는 열 글자예요.",
+      "cutId": "cut-06-strawberry"
+    },
+    {
+      "start": 112.674,
+      "end": 118.15,
+      "text": "모음에 동그라미를 한번 쳐 볼게요. 하나, 둘, 셋.",
+      "cutId": "cut-06-strawberry"
+    },
+    {
+      "start": 119.695,
+      "end": 121.991,
+      "text": "들어 보면 손뼉도 딱 세 번이에요.",
+      "cutId": "cut-06-strawberry"
+    },
+    {
+      "start": 122.511,
+      "end": 125.03,
+      "text": "이번엔 욕실에 있는 치약이요.",
+      "cutId": "cut-07-toothpaste"
+    },
+    {
+      "start": 125.03,
+      "end": 126.926,
+      "text": "이것도 열 글자인데,",
+      "cutId": "cut-07-toothpaste"
+    },
+    {
+      "start": 126.926,
+      "end": 130.518,
+      "text": "여기 보시면 모음 두 개가 나란히 붙어 있죠?",
+      "cutId": "cut-07-toothpaste"
+    },
+    {
+      "start": 130.518,
+      "end": 134.407,
+      "text": "이렇게 붙어 있으면 따로 세지 않고 동그라미 하나로",
+      "cutId": "cut-07-toothpaste"
+    },
+    {
+      "start": 134.407,
+      "end": 135.851,
+      "text": "같이 묶어 줄게요.",
+      "cutId": "cut-07-toothpaste"
+    },
+    {
+      "start": 135.851,
+      "end": 137.951,
+      "text": "이걸 모음 덩어리라고 할게요.",
+      "cutId": "cut-07-toothpaste"
+    },
+    {
+      "start": 137.951,
+      "end": 141.083,
+      "text": "그리고 맨 끝에 붙은 알파벳 이는 보통 소리가 안",
+      "cutId": "cut-07-toothpaste"
+    },
+    {
+      "start": 141.083,
+      "end": 143.961,
+      "text": "나거든요. 이건 빼고 세는 거고요.",
+      "cutId": "cut-07-toothpaste"
+    },
+    {
+      "start": 143.961,
+      "end": 145.451,
+      "text": "동그라미 몇 개 남았죠?",
+      "cutId": "cut-07-toothpaste"
+    },
+    {
+      "start": 147.671,
+      "end": 148.865,
+      "text": "두 개.",
+      "cutId": "cut-07-toothpaste"
+    },
+    {
+      "start": 150.454,
+      "end": 153.078,
+      "text": "박자를 셌으면 그다음은 진짜 간단해요.",
+      "cutId": "cut-08-stress"
+    },
+    {
+      "start": 153.078,
+      "end": 155.319,
+      "text": "그중에 하나만 세게 읽어요.",
+      "cutId": "cut-08-stress"
+    },
+    {
+      "start": 155.319,
+      "end": 158.245,
+      "text": "나머지는 힘 빼고 작게.",
+      "cutId": "cut-08-stress"
+    },
+    {
+      "start": 161.774,
+      "end": 164.794,
+      "text": "들어 보시면 맨 앞 박자만 쑥 올라가고,",
+      "cutId": "cut-08-stress"
+    },
+    {
+      "start": 164.794,
+      "end": 167.177,
+      "text": "뒤는 작게 따라붙죠.",
+      "cutId": "cut-08-stress"
+    },
+    {
+      "start": 167.697,
+      "end": 171.364,
+      "text": "이제 처음에 막혔던 그 상자 단어로 돌아가 볼게요.",
+      "cutId": "cut-09-instructions-count"
+    },
+    {
+      "start": 171.364,
+      "end": 174.747,
+      "text": "맨 끝 에스는 박자랑 상관없으니까 놔두고,",
+      "cutId": "cut-09-instructions-count"
+    },
+    {
+      "start": 174.747,
+      "end": 176.65,
+      "text": "그 앞에 네 글자 보이시죠?",
+      "cutId": "cut-09-instructions-count"
+    },
+    {
+      "start": 176.65,
+      "end": 180.342,
+      "text": "이 네 글자 묶음, 이게 대부분 션이라고 읽힙니다.",
+      "cutId": "cut-09-instructions-count"
+    },
+    {
+      "start": 180.342,
+      "end": 183.648,
+      "text": "이 소리는 저희 채널 다른 영상에서도 한 번",
+      "cutId": "cut-09-instructions-count"
+    },
+    {
+      "start": 183.648,
+      "end": 187.022,
+      "text": "다뤘었고요. 그래서 이건 네모 하나로 묶고,",
+      "cutId": "cut-09-instructions-count"
+    },
+    {
+      "start": 187.022,
+      "end": 192.508,
+      "text": "앞에 모음 동그라미 두 개까지 합치면 박자는 셋이 됩니다.",
+      "cutId": "cut-09-instructions-count"
+    },
+    {
+      "start": 193.028,
+      "end": 195.373,
+      "text": "세 박자 중에 어디를 세게 읽을까요?",
+      "cutId": "cut-10-instructions-stress"
+    },
+    {
+      "start": 199.987,
+      "end": 200.927,
+      "text": "가운데예요.",
+      "cutId": "cut-10-instructions-stress"
+    },
+    {
+      "start": 200.927,
+      "end": 205.555,
+      "text": "사실 힘주는 자리는 단어마다 달라서 규칙 하나로 다",
+      "cutId": "cut-10-instructions-stress"
+    },
+    {
+      "start": 205.555,
+      "end": 207.295,
+      "text": "맞히긴 어려운데요,",
+      "cutId": "cut-10-instructions-stress"
+    },
+    {
+      "start": 207.295,
+      "end": 209.275,
+      "text": "그래도 잘 맞는 게 하나 있어요.",
+      "cutId": "cut-10-instructions-stress"
+    },
+    {
+      "start": 209.275,
+      "end": 214.543,
+      "text": "끝에 션이 붙은 단어는 그 바로 앞 박자에 힘이 들어가요.",
+      "cutId": "cut-10-instructions-stress"
+    },
+    {
+      "start": 215.063,
+      "end": 217.263,
+      "text": "린스 통에 있는 이 단어도 한번 볼까요?",
+      "cutId": "cut-11-conditioner"
+    },
+    {
+      "start": 218.625,
+      "end": 222.887,
+      "text": "박자는 넷인데, 역시 션 바로 앞이 세게 나오죠.",
+      "cutId": "cut-11-conditioner"
+    },
+    {
+      "start": 222.887,
+      "end": 224.376,
+      "text": "이 단어는요?",
+      "cutId": "cut-11-conditioner"
+    },
+    {
+      "start": 228.834,
+      "end": 231.082,
+      "text": "네, 여기도 션 바로 앞이에요.",
+      "cutId": "cut-11-conditioner"
+    },
+    {
+      "start": 231.082,
+      "end": 234.654,
+      "text": "그래도 처음 보는 단어는 휴대폰 사전에서 스피커",
+      "cutId": "cut-11-conditioner"
+    },
+    {
+      "start": 234.654,
+      "end": 238.871,
+      "text": "버튼 한두 번 눌러서 어디가 세게 나오는지 들어 보세요.",
+      "cutId": "cut-11-conditioner"
+    },
+    {
+      "start": 239.471,
+      "end": 242.508,
+      "text": "이번엔 과자 봉지 뒷면에 꼭 있는 단어예요.",
+      "cutId": "cut-12-ingredients"
+    },
+    {
+      "start": 242.508,
+      "end": 243.96,
+      "text": "원재료라는 뜻입니다.",
+      "cutId": "cut-12-ingredients"
+    },
+    {
+      "start": 243.96,
+      "end": 247.564,
+      "text": "모음에 동그라미를 치면 셋이 나옵니다.",
+      "cutId": "cut-12-ingredients"
+    },
+    {
+      "start": 247.564,
+      "end": 250.614,
+      "text": "뒤쪽에 모음 두 개가 붙어 있어서 아까 한 대로",
+      "cutId": "cut-12-ingredients"
+    },
+    {
+      "start": 250.614,
+      "end": 251.88,
+      "text": "하나로 묶었거든요.",
+      "cutId": "cut-12-ingredients"
+    },
+    {
+      "start": 251.88,
+      "end": 256.119,
+      "text": "근데 이걸 손뼉 세 번에 맞춰 읽어 보면 좀 어색해요.",
+      "cutId": "cut-12-ingredients"
+    },
+    {
+      "start": 256.119,
+      "end": 259.057,
+      "text": "그럴 땐 묶었던 모음을 따로따로 읽어 볼게요.",
+      "cutId": "cut-12-ingredients"
+    },
+    {
+      "start": 259.057,
+      "end": 262.089,
+      "text": "여기 붙어 있던 이 두 개를요.",
+      "cutId": "cut-12-ingredients"
+    },
+    {
+      "start": 263.641,
+      "end": 266.59,
+      "text": "들어 보시면 손뼉이 네 번이죠?",
+      "cutId": "cut-12-ingredients"
+    },
+    {
+      "start": 267.11,
+      "end": 271.31,
+      "text": "아까 글자는 네 개인데 손뼉은 세 번이던 그 단어도 똑같아요.",
+      "cutId": "cut-13-idea-again"
+    },
+    {
+      "start": 272.458,
+      "end": 277.178,
+      "text": "뒤에 붙은 모음 두 개를 따로 읽으니까 세 번이 나오죠.",
+      "cutId": "cut-13-idea-again"
+    },
+    {
+      "start": 277.698,
+      "end": 279.357,
+      "text": "이게 왜 필요하냐면요,",
+      "cutId": "cut-13b-research"
+    },
+    {
+      "start": 279.357,
+      "end": 281.441,
+      "text": "끊는 규칙이 생각보다 잘 안 맞아요.",
+      "cutId": "cut-13b-research"
+    },
+    {
+      "start": 281.441,
+      "end": 285.133,
+      "text": "연구를 보면 흔히 가르치는 규칙 하나가 두 박자",
+      "cutId": "cut-13b-research"
+    },
+    {
+      "start": 285.133,
+      "end": 287.779,
+      "text": "단어에서 절반 정도만 맞았대요.",
+      "cutId": "cut-13b-research"
+    },
+    {
+      "start": 287.779,
+      "end": 290.669,
+      "text": "규칙대로 읽었는데 어색하면,",
+      "cutId": "cut-13b-research"
+    },
+    {
+      "start": 290.669,
+      "end": 294.508,
+      "text": "붙은 모음을 따로 읽어서 한 번 더 맞춰 봐요.",
+      "cutId": "cut-13b-research"
+    },
+    {
+      "start": 295.108,
+      "end": 296.937,
+      "text": "자, 이제 직접 한번 해 보세요.",
+      "cutId": "cut-14-basket"
+    },
+    {
+      "start": 296.937,
+      "end": 301.678,
+      "text": "단어가 하나씩 나오면 모음에 동그라미부터.",
+      "cutId": "cut-14-basket"
+    },
+    {
+      "start": 301.678,
+      "end": 303.049,
+      "text": "삼 초씩 드릴게요.",
+      "cutId": "cut-14-basket"
+    },
+    {
+      "start": 308.14,
+      "end": 310.865,
+      "text": "세제 통 단어였어요.",
+      "cutId": "cut-15-detergent"
+    },
+    {
+      "start": 310.865,
+      "end": 314.177,
+      "text": "박자 셋, 가운데가 세게 나옵니다.",
+      "cutId": "cut-15-detergent"
+    },
+    {
+      "start": 314.177,
+      "end": 316.69,
+      "text": "같이 한번 따라 읽어 볼까요?",
+      "cutId": "cut-15-detergent"
+    },
+    {
+      "start": 325.023,
+      "end": 326.57,
+      "text": "영양제 통 라벨.",
+      "cutId": "cut-15b-supplement"
+    },
+    {
+      "start": 326.57,
+      "end": 330.903,
+      "text": "이것도 박자는 셋인데요, 이번엔 맨 앞이 세게 나와요.",
+      "cutId": "cut-15b-supplement"
+    },
+    {
+      "start": 330.903,
+      "end": 334.124,
+      "text": "방금 세제랑 힘주는 자리가 다르죠?",
+      "cutId": "cut-15b-supplement"
+    },
+    {
+      "start": 342.585,
+      "end": 345.565,
+      "text": "이번엔 로션 병.",
+      "cutId": "cut-15c-moisturizer"
+    },
+    {
+      "start": 345.565,
+      "end": 349.08,
+      "text": "앞쪽에 붙어 있는 모음 두 개는 하나로 묶으니까,",
+      "cutId": "cut-15c-moisturizer"
+    },
+    {
+      "start": 349.08,
+      "end": 351.136,
+      "text": "동그라미는 모두 네 개예요.",
+      "cutId": "cut-15c-moisturizer"
+    },
+    {
+      "start": 351.136,
+      "end": 353.825,
+      "text": "제일 세게 나오는 건 맨 앞 박자고요.",
+      "cutId": "cut-15c-moisturizer"
+    },
+    {
+      "start": 362.263,
+      "end": 364.74,
+      "text": "마지막은 약국 간판이에요.",
+      "cutId": "cut-16-pharmacy"
+    },
+    {
+      "start": 364.74,
+      "end": 368.259,
+      "text": "박자 셋. 끝에 붙은 와이도 한 박자로 쳐 줘요.",
+      "cutId": "cut-16-pharmacy"
+    },
+    {
+      "start": 370.008,
+      "end": 373.341,
+      "text": "처음에 펜이 다섯째 글자에서 멈췄던 단어죠.",
+      "cutId": "cut-17-return"
+    },
+    {
+      "start": 373.341,
+      "end": 377.877,
+      "text": "이번엔 글자를 짚지 말고, 박자로만 같이 읽어 볼게요.",
+      "cutId": "cut-17-return"
+    },
+    {
+      "start": 380.292,
+      "end": 383.229,
+      "text": "근데 긴 단어라고 다 박자가 적은 건 아닙니다.",
+      "cutId": "cut-18-refrigerator"
+    },
+    {
+      "start": 383.229,
+      "end": 387.716,
+      "text": "냉장고는 열두 글자에 박자가 다섯 개나 되거든요.",
+      "cutId": "cut-18-refrigerator"
+    },
+    {
+      "start": 389.285,
+      "end": 392.801,
+      "text": "그래도 글자 열두 개를 하나하나 따라가는 것보다는",
+      "cutId": "cut-18-refrigerator"
+    },
+    {
+      "start": 392.801,
+      "end": 395.136,
+      "text": "손뼉 다섯 번이 훨씬 낫잖아요.",
+      "cutId": "cut-18-refrigerator"
+    },
+    {
+      "start": 399.766,
+      "end": 403.598,
+      "text": "집에 영어가 적힌 라벨 하나만 골라서 동그라미부터 쳐 보세요.",
+      "cutId": "cut-19-one-page"
+    },
+    {
+      "start": 403.598,
+      "end": 407.039,
+      "text": "몇 박자 나왔는지 단어랑 같이 댓글로 남겨 주시면,",
+      "cutId": "cut-19-one-page"
+    },
+    {
+      "start": 407.039,
+      "end": 408.396,
+      "text": "다음 편 고를 때 챙겨 볼게요.",
+      "cutId": "cut-19-one-page"
+    }
+  ],
+  "voiceEventCount": 59,
+  "sfxEventCount": 102
+}

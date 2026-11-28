@@ -1,0 +1,113 @@
+{
+  "voice": "Cleo",
+  "total": 15,
+  "jobs": [
+    {
+      "id": "en_instructions",
+      "word": "instructions",
+      "text": "instructions.",
+      "syllables": "in-STRUC-tions",
+      "group": "batch1"
+    },
+    {
+      "id": "en_banana",
+      "word": "banana",
+      "text": "banana.",
+      "syllables": "ba-NA-na",
+      "group": "batch1"
+    },
+    {
+      "id": "en_strengths",
+      "word": "strengths",
+      "text": "strengths.",
+      "syllables": "STRENGTHS",
+      "group": "batch1"
+    },
+    {
+      "id": "en_idea",
+      "word": "idea",
+      "text": "idea.",
+      "syllables": "i-DE-a",
+      "group": "batch1"
+    },
+    {
+      "id": "en_strawberry",
+      "word": "strawberry",
+      "text": "strawberry.",
+      "syllables": "STRAW-ber-ry",
+      "group": "batch1"
+    },
+    {
+      "id": "en_toothpaste",
+      "word": "toothpaste",
+      "text": "toothpaste.",
+      "syllables": "TOOTH-paste",
+      "group": "batch1"
+    },
+    {
+      "id": "en_conditioner",
+      "word": "conditioner",
+      "text": "conditioner.",
+      "syllables": "con-DI-tion-er",
+      "group": "batch2"
+    },
+    {
+      "id": "en_vacation",
+      "word": "vacation",
+      "text": "vacation.",
+      "syllables": "va-CA-tion",
+      "group": "batch2"
+    },
+    {
+      "id": "en_ingredients",
+      "word": "ingredients",
+      "text": "ingredients.",
+      "syllables": "in-GRE-di-ents",
+      "group": "batch2"
+    },
+    {
+      "id": "en_detergent",
+      "word": "detergent",
+      "text": "detergent.",
+      "syllables": "de-TER-gent",
+      "group": "batch2"
+    },
+    {
+      "id": "en_moisturizer",
+      "word": "moisturizer",
+      "text": "moisturizer.",
+      "syllables": "MOIS-tur-iz-er",
+      "group": "batch2"
+    },
+    {
+      "id": "en_pharmacy",
+      "word": "pharmacy",
+      "text": "pharmacy.",
+      "syllables": "PHAR-ma-cy",
+      "group": "batch2"
+    },
+    {
+      "id": "en_refrigerator",
+      "word": "refrigerator",
+      "text": "refrigerator.",
+      "syllables": "re-FRIG-er-a-tor",
+      "group": "batch2"
+    },
+    {
+      "id": "en_strawberry_slow",
+      "word": "strawberry",
+      "text": "strawberry.",
+      "syllables": "STRAW-ber-ry (slow)",
+      "group": "slow",
+      "style": "Clear, natural General American English female speaker pronouncing the single word slightly slowly and distinctly so every syllable and the primary first-syllable stress stand out clearly."
+    },
+    {
+      "id": "en_supplement",
+      "word": "supplement",
+      "text": "supplement.",
+      "syllables": "SUP-ple-ment (noun)",
+      "group": "noun",
+      "style": "Clear, natural General American English female speaker pronouncing the noun meaning a vitamin supplement, with primary stress strictly on the FIRST syllable: SUP-ple-ment (never verb stress on the last syllable)."
+    }
+  ]
+}

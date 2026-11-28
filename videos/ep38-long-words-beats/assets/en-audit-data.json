@@ -1,0 +1,524 @@
+{
+  "generatedAt": "2026-11-28T16:41:50.786Z",
+  "voice": "Cleo",
+  "total": 15,
+  "items": [
+    {
+      "id": "en_instructions",
+      "word": "instructions",
+      "text": "instructions.",
+      "syllables": "in-STRUC-tions",
+      "group": "batch1",
+      "duration": 1.135,
+      "meanDb": -18.8,
+      "maxDb": -1.5,
+      "heard": "Inst ruct ions",
+      "exactMatch": true,
+      "rmsBins": [
+        -16.1,
+        -16.9,
+        -22.4,
+        -27.6
+      ],
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.34,
+          "text": "Inst"
+        },
+        {
+          "start": 0.34,
+          "end": 0.97,
+          "text": "ruct"
+        },
+        {
+          "start": 0.97,
+          "end": 1.65,
+          "text": "ions"
+        }
+      ]
+    },
+    {
+      "id": "en_banana",
+      "word": "banana",
+      "text": "banana.",
+      "syllables": "ba-NA-na",
+      "group": "batch1",
+      "duration": 0.651,
+      "meanDb": -16.1,
+      "maxDb": -3.2,
+      "heard": "Banana .",
+      "exactMatch": true,
+      "rmsBins": [
+        -12.9,
+        -13.9,
+        -22,
+        -38.8
+      ],
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.31,
+          "text": "Banana"
+        },
+        {
+          "start": 0.31,
+          "end": 0.65,
+          "text": "."
+        }
+      ]
+    },
+    {
+      "id": "en_strengths",
+      "word": "strengths",
+      "text": "strengths.",
+      "syllables": "STRENGTHS",
+      "group": "batch1",
+      "duration": 0.94,
+      "meanDb": -18.6,
+      "maxDb": -2,
+      "heard": "Strength s",
+      "exactMatch": true,
+      "rmsBins": [
+        -21.8,
+        -13.4,
+        -29.4,
+        -29
+      ],
+      "segments": [
+        {
+          "start": 0.01,
+          "end": 1.29,
+          "text": "Strength"
+        },
+        {
+          "start": 1.29,
+          "end": 1.65,
+          "text": "s"
+        }
+      ]
+    },
+    {
+      "id": "en_idea",
+      "word": "idea",
+      "text": "idea.",
+      "syllables": "i-DE-a",
+      "group": "batch1",
+      "duration": 0.648,
+      "meanDb": -17.5,
+      "maxDb": -1.5,
+      "heard": "Idea .",
+      "exactMatch": true,
+      "rmsBins": [
+        -14.1,
+        -18,
+        -18,
+        -37.8
+      ],
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.79,
+          "text": "Idea"
+        },
+        {
+          "start": 0.79,
+          "end": 1.65,
+          "text": "."
+        }
+      ]
+    },
+    {
+      "id": "en_strawberry",
+      "word": "strawberry",
+      "text": "strawberry.",
+      "syllables": "STRAW-ber-ry",
+      "group": "batch1",
+      "duration": 0.995,
+      "meanDb": -17.8,
+      "maxDb": -2.6,
+      "heard": "Strawberry .",
+      "exactMatch": true,
+      "rmsBins": [
+        -21.7,
+        -12.8,
+        -21.2,
+        -32
+      ],
+      "segments": [
+        {
+          "start": 0.03,
+          "end": 1.18,
+          "text": "Strawberry"
+        },
+        {
+          "start": 1.18,
+          "end": 1.65,
+          "text": "."
+        }
+      ]
+    },
+    {
+      "id": "en_toothpaste",
+      "word": "toothpaste",
+      "text": "toothpaste.",
+      "syllables": "TOOTH-paste",
+      "group": "batch1",
+      "duration": 0.739,
+      "meanDb": -16.3,
+      "maxDb": -1.5,
+      "heard": "To oth p aste .",
+      "exactMatch": true,
+      "rmsBins": [
+        -10.6,
+        -28,
+        -25.1,
+        -26.3
+      ],
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "text": "To"
+        },
+        {
+          "start": 0,
+          "end": 0.03,
+          "text": "oth"
+        },
+        {
+          "start": 0.03,
+          "end": 0.1,
+          "text": "p"
+        },
+        {
+          "start": 0.1,
+          "end": 0.4,
+          "text": "aste"
+        },
+        {
+          "start": 0.4,
+          "end": 0.65,
+          "text": "."
+        }
+      ]
+    },
+    {
+      "id": "en_conditioner",
+      "word": "conditioner",
+      "text": "conditioner.",
+      "syllables": "con-DI-tion-er",
+      "group": "batch2",
+      "duration": 0.843,
+      "meanDb": -15.5,
+      "maxDb": -3.6,
+      "heard": "Cond ition er",
+      "exactMatch": true,
+      "rmsBins": [
+        -12.2,
+        -15.7,
+        -16.2,
+        -29.1
+      ],
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.34,
+          "text": "Cond"
+        },
+        {
+          "start": 0.34,
+          "end": 1.19,
+          "text": "ition"
+        },
+        {
+          "start": 1.19,
+          "end": 1.65,
+          "text": "er"
+        }
+      ]
+    },
+    {
+      "id": "en_vacation",
+      "word": "vacation",
+      "text": "vacation.",
+      "syllables": "va-CA-tion",
+      "group": "batch2",
+      "duration": 0.988,
+      "meanDb": -18.5,
+      "maxDb": -1.5,
+      "heard": "Vac ation .",
+      "exactMatch": true,
+      "rmsBins": [
+        -13.9,
+        -20.5,
+        -23.7,
+        -26.3
+      ],
+      "segments": [
+        {
+          "start": 0.01,
+          "end": 0.19,
+          "text": "Vac"
+        },
+        {
+          "start": 0.19,
+          "end": 1.09,
+          "text": "ation"
+        },
+        {
+          "start": 1.09,
+          "end": 1.65,
+          "text": "."
+        }
+      ]
+    },
+    {
+      "id": "en_ingredients",
+      "word": "ingredients",
+      "text": "ingredients.",
+      "syllables": "in-GRE-di-ents",
+      "group": "batch2",
+      "duration": 1.002,
+      "meanDb": -16.9,
+      "maxDb": -1.5,
+      "heard": "Ingred ients",
+      "exactMatch": true,
+      "rmsBins": [
+        -14.4,
+        -14,
+        -23.7,
+        -30.9
+      ],
+      "segments": [
+        {
+          "start": 0.01,
+          "end": 0.74,
+          "text": "Ingred"
+        },
+        {
+          "start": 0.74,
+          "end": 1.65,
+          "text": "ients"
+        }
+      ]
+    },
+    {
+      "id": "en_detergent",
+      "word": "detergent",
+      "text": "detergent.",
+      "syllables": "de-TER-gent",
+      "group": "batch2",
+      "duration": 0.912,
+      "meanDb": -17.2,
+      "maxDb": -1.5,
+      "heard": "D eter gent",
+      "exactMatch": true,
+      "rmsBins": [
+        -14.9,
+        -15.2,
+        -18.5,
+        -43.7
+      ],
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "text": "D"
+        },
+        {
+          "start": 0,
+          "end": 0.79,
+          "text": "eter"
+        },
+        {
+          "start": 0.79,
+          "end": 1.65,
+          "text": "gent"
+        }
+      ]
+    },
+    {
+      "id": "en_moisturizer",
+      "word": "moisturizer",
+      "text": "moisturizer.",
+      "syllables": "MOIS-tur-iz-er",
+      "group": "batch2",
+      "duration": 1.04,
+      "meanDb": -14.7,
+      "maxDb": -1.7,
+      "heard": "Mo ist ur izer",
+      "exactMatch": true,
+      "rmsBins": [
+        -10,
+        -17.2,
+        -18.9,
+        -25
+      ],
+      "segments": [
+        {
+          "start": 0.01,
+          "end": 0.02,
+          "text": "Mo"
+        },
+        {
+          "start": 0.02,
+          "end": 0.55,
+          "text": "ist"
+        },
+        {
+          "start": 0.55,
+          "end": 0.9,
+          "text": "ur"
+        },
+        {
+          "start": 0.9,
+          "end": 1.65,
+          "text": "izer"
+        }
+      ]
+    },
+    {
+      "id": "en_pharmacy",
+      "word": "pharmacy",
+      "text": "pharmacy.",
+      "syllables": "PHAR-ma-cy",
+      "group": "batch2",
+      "duration": 0.799,
+      "meanDb": -17.8,
+      "maxDb": -2.5,
+      "heard": "Pharm acy .",
+      "exactMatch": true,
+      "rmsBins": [
+        -19.8,
+        -13,
+        -22.3,
+        -31
+      ],
+      "segments": [
+        {
+          "start": 0.17,
+          "end": 0.56,
+          "text": "Pharm"
+        },
+        {
+          "start": 0.56,
+          "end": 1.1,
+          "text": "acy"
+        },
+        {
+          "start": 1.1,
+          "end": 1.65,
+          "text": "."
+        }
+      ]
+    },
+    {
+      "id": "en_refrigerator",
+      "word": "refrigerator",
+      "text": "refrigerator.",
+      "syllables": "re-FRIG-er-a-tor",
+      "group": "batch2",
+      "duration": 0.969,
+      "meanDb": -17,
+      "maxDb": -1.5,
+      "heard": "Re fr iger ator",
+      "exactMatch": true,
+      "rmsBins": [
+        -15.4,
+        -15,
+        -18.1,
+        -23.9
+      ],
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "text": "Re"
+        },
+        {
+          "start": 0,
+          "end": 0.31,
+          "text": "fr"
+        },
+        {
+          "start": 0.31,
+          "end": 1.31,
+          "text": "iger"
+        },
+        {
+          "start": 1.31,
+          "end": 1.65,
+          "text": "ator"
+        }
+      ]
+    },
+    {
+      "id": "en_strawberry_slow",
+      "word": "strawberry",
+      "text": "strawberry.",
+      "syllables": "STRAW-ber-ry (slow)",
+      "group": "slow",
+      "style": "Clear, natural General American English female speaker pronouncing the single word slightly slowly and distinctly so every syllable and the primary first-syllable stress stand out clearly.",
+      "duration": 1.485,
+      "meanDb": -17.9,
+      "maxDb": -3.7,
+      "heard": "Strawberry .",
+      "exactMatch": true,
+      "rmsBins": [
+        -30.5,
+        -13,
+        -18.6,
+        -30.3
+      ],
+      "segments": [
+        {
+          "start": 0.14,
+          "end": 1.17,
+          "text": "Strawberry"
+        },
+        {
+          "start": 1.17,
+          "end": 1.65,
+          "text": "."
+        }
+      ]
+    },
+    {
+      "id": "en_supplement",
+      "word": "supplement",
+      "text": "supplement.",
+      "syllables": "SUP-ple-ment (noun)",
+      "group": "noun",
+      "style": "Clear, natural General American English female speaker pronouncing the noun meaning a vitamin supplement, with primary stress strictly on the FIRST syllable: SUP-ple-ment (never verb stress on the last syllable).",
+      "duration": 0.821,
+      "meanDb": -21.2,
+      "maxDb": -1.5,
+      "heard": "Supp lement .",
+      "exactMatch": true,
+      "rmsBins": [
+        -17.2,
+        -21,
+        -24.1,
+        -45.2
+      ],
+      "segments": [
+        {
+          "start": 0.02,
+          "end": 0.29,
+          "text": "Supp"
+        },
+        {
+          "start": 0.29,
+          "end": 1.17,
+          "text": "lement"
+        },
+        {
+          "start": 1.17,
+          "end": 1.65,
+          "text": "."
+        }
+      ]
+    }
+  ]
+}

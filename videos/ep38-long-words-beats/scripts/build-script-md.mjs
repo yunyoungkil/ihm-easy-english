@@ -10,7 +10,7 @@ const b = src.indexOf('];', a);
 const C = eval(src.slice(a + 10, b + 1));
 const sheet = JSON.parse(fs.readFileSync(path.join(repo, 'data/youtube/transform-sheets/ep38-long-words-beats.json'), 'utf8'));
 const plan = sheet.rows.find((r) => r.key === 'visual').ours.cutPlan;
-const mm = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+const mm = (s) => `${Math.floor(s / 60)}분 ${String(Math.round(s % 60)).padStart(2, '0')}초`;
 const H = {
   'cut-00-hook': '## 0. 여는 장면 — 상자 뒷면에서 막힌 영어',
   'cut-02-quiz': '## 1. 글자 수 착시 퀴즈',

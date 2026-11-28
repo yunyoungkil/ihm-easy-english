@@ -1,10 +1,10 @@
 {
-  "collectedAt": "2026-11-27T13:07:27.570Z",
+  "collectedAt": "2026-11-28T14:36:33.347Z",
   "site": "sc-domain:d40m.com",
   "host": "tech.d40m.com",
   "range": {
-    "startDate": "2026-10-31",
-    "endDate": "2026-11-27"
+    "startDate": "2026-11-01",
+    "endDate": "2026-11-28"
   },
   "totals": {
     "clicks": 0,
@@ -33,7 +33,7 @@
       "position": null,
       "index": {
         "verdict": "NEUTRAL",
-        "coverageState": "발견됨 - 현재 색인이 생성되지 않음",
+        "coverageState": "Google에는 아직 알려지지 않은 URL입니다.",
         "lastCrawlTime": null
       }
     },
@@ -46,7 +46,20 @@
       "position": null,
       "index": {
         "verdict": "NEUTRAL",
-        "coverageState": "발견됨 - 현재 색인이 생성되지 않음",
+        "coverageState": "Google에는 아직 알려지지 않은 URL입니다.",
+        "lastCrawlTime": null
+      }
+    },
+    {
+      "url": "https://tech.d40m.com/2026/11/samsung-pay-transit-card-error.html",
+      "topicId": "samsung-pay-transit-card-error",
+      "cluster": "휴대폰 결제·교통카드·액세서리",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "index": {
+        "verdict": "NEUTRAL",
+        "coverageState": "Google에는 아직 알려지지 않은 URL입니다.",
         "lastCrawlTime": null
       }
     }

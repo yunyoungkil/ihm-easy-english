@@ -150,5 +150,23 @@
     "url": "https://tech.d40m.com/2026/11/bespoke-ai-combo-install-space-check.html",
     "liveVerified": true,
     "host": "DESKTOP-GPI3LM1"
+  },
+  {
+    "date": "2026-11-28",
+    "startedAt": "2026-11-28T14:36:33.347Z",
+    "outcome": "published",
+    "topicId": "samsung-pay-transit-card-error",
+    "postId": "1471547458075708720",
+    "url": "https://tech.d40m.com/2026/11/samsung-pay-transit-card-error.html",
+    "scheduledAt": "2026-11-30T20:00:00+09:00",
+    "publishDate": "2026-11-30",
+    "liveVerified": false,
+    "readerReview": {
+      "verdict": "revise",
+      "summary": "본문 순서·표·메뉴 경로·안전선은 탄탄하지만, 제목이 최근 발행 3편과 같은 'X 때, Y부터 ~세요' 틀이고 검색 요약이 밋밋하며, 첫 화면에 이름 변경 안내가 끼어 표가 아래로 밀린다.",
+      "issueCount": 4,
+      "revised": true
+    },
+    "host": "DESKTOP-UA9AKL2"
   }
 ]

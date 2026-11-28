@@ -1,0 +1,246 @@
+{
+  "topicId": "samsung-pay-transit-card-error",
+  "title": "삼성페이 교통카드 무반응·잔액부족, 단말기 반응별 원인 5가지",
+  "labels": [
+    "삼성 월렛",
+    "교통카드",
+    "NFC"
+  ],
+  "notUsedNote": "이 글은 휴대폰과 교통카드를 손에 들고 시험한 내용이 없고, 삼성전자서비스·삼성 월렛 공식 안내와 사용자들이 자주 묻는 증상을 바탕으로 정리했습니다.",
+  "description": "삼성페이 교통카드 무반응·잔액부족·미승인처럼 단말기 반응별로 먼저 볼 곳과 한도 복원을 정리했습니다.",
+  "bodyHtml": "<p>버스 단말기에 삼성페이 교통카드를 댔는데 삑 소리 없이 그냥 지나가 버리면, 휴대폰 고장보다 설정 쪽 원인일 때가 많습니다.</p><p>다른 앱 교통카드, 같이 댄 실물 카드, NFC와 케이스 순서로 보면 돈 드는 일 없이 집에서 확인할 수 있습니다. 후불인데 '잔액부족'이 뜨는 경우는 따로 봅니다.</p><h2>단말기 반응을 보고 먼저 볼 곳 고르기</h2><table><thead><tr><th>단말기 반응</th><th>먼저 볼 곳</th></tr></thead><tbody><tr><td>아무 반응이 없음</td><td>다른 앱 교통카드, NFC 켜짐, 케이스</td></tr><tr><td>카드가 두 장으로 읽힘</td><td>휴대폰과 같이 댄 실물 카드</td></tr><tr><td>후불인데 '잔액부족'</td><td>연결한 신용·체크카드 상태, 절전 모드</td></tr><tr><td>'사용할 수 없는 카드'·'미승인 카드'</td><td>교통카드 등록 여부, 장기 미사용 해제</td></tr><tr><td>'교통카드에 오류가 발생하였습니다'</td><td>전원 껐다 켜기, 교통카드 사업자 고객센터</td></tr></tbody></table><p>※ 2026년 11월 삼성전자서비스 '교통카드가 제대로 동작하지 않나요?' 안내 기준</p><h2>다른 앱 교통카드부터 끕니다</h2><p>삼성앱카드, 신한PLAY, 레일플러스, 농협콕뱅크처럼 교통카드 기능이 있는 다른 앱을 쓰고 있으면 인식 오류가 날 수 있습니다.</p><p>카드사 앱을 깔면서 교통카드 기능까지 켜 둔 줄 모르는 경우가 많습니다. 갑자기 안 찍히기 시작했다면 최근에 깐 금융 앱부터 떠올려 보세요.</p><p>[설정] → [연결] → [NFC 및 비접촉 결제] → [비결제 NFC 서비스]에서 쓰지 않는 앱의 선택을 풀고, Samsung Wallet 교통카드만 체크해 둡니다.</p><p>(삼성페이 앱 이름은 지금 삼성 월렛(Samsung Wallet)으로 바뀌어 있어서 목록에서도 그 이름으로 찾으면 됩니다.)</p><p>삼성 월렛 교통카드만 쓰기로 했다면 다른 앱의 교통카드 기능은 그 앱 안에서 지워 두는 쪽이 다시 꼬일 일이 적습니다.</p><h2>실물 카드와 같이 대지 않습니다</h2><p>실물 플라스틱 교통카드를 휴대폰과 같이 대면 단말기가 카드 두 장으로 읽을 수 있습니다.</p><p>케이스 뒤 카드 수납칸에 교통 기능이 있는 체크카드를 넣어 두었다면 빼고 다시 대 봅니다.</p><p>겹쳐 넣은 카드가 왜 문제가 되는지는 아이폰 사례인 <a href=\"https://tech.d40m.com/2026/11/blog-post.html\">맥세이프 카드지갑에 같이 넣은 카드 때문에 안 찍히는 경우</a>에서 따로 다뤘습니다.</p><h2>NFC가 켜져 있는지, 어느 모드인지</h2><p>상단바를 내려 NFC가 켜져 있는지 보고, 켜져 있어도 한 번 껐다가 다시 켭니다.</p><p>삼성 월렛 교통카드는 카드 모드와 기본 모드에서 모두 되지만, 삼성은 안정적인 사용과 배터리 절약을 위해 카드 모드를 권장합니다.</p><p>바꾸는 곳은 상단바입니다. [상단바 내리기] → [기본 모드] → [카드 모드] 순서로 고릅니다.</p><p>삼성 월렛 결제 화면을 띄워 둔 결제모드에서는 교통카드가 읽히지 않으니, 화면을 닫고 대야 합니다.</p><p>단말기에는 휴대폰 뒷면의 NFC 자리를 가까이 대야 합니다.</p><h2>케이스를 벗기고 한 번 대 봅니다</h2><p>자석이 든 카드 수납형 커버나 금속 케이스처럼 일부 비정품 케이스는 NFC 연결을 방해할 수 있으니 벗기고 다시 대 봅니다.</p><p>벗겼을 때 바로 찍힌다면 원인은 케이스입니다. 이때는 금속 장식과 카드 수납칸이 없는 얇은 케이스로 바꾸면 매번 케이스를 벗길 필요가 없습니다.</p><h2>후불인데 '잔액부족'이 나올 때</h2><p>후불형은 매일 교통사업자 서버가 휴대폰 상태를 확인해 한도를 자동으로 되살립니다. 이 과정이 막히면 쓴 돈이 없어도 '잔액부족'이 나옵니다.</p><p>후불 교통카드에서 '잔액부족'이 나오면 연결한 신용·체크카드가 한도 초과나 분실, 정지 상태인지 먼저 봅니다.</p><p>카드에 문제가 없다면 교통카드 상세정보의 '한도 복원' 버튼으로 한도를 직접 되살려 쓸 수 있습니다.</p><p>삼성 월렛 한 앱만 절전 예외로 두는 것으로는 교통카드 상태 확인이 안 되니, 휴대폰 전체의 절전 모드를 꺼 둡니다.</p><p>백그라운드 데이터를 막는 앱이 있거나 백그라운드 데이터 설정을 꺼 두었다면 이것도 풀어 둡니다.</p><h2>'미승인 카드'나 원인 모를 오류가 뜰 때</h2><p>먼저 [삼성 월렛] → [교통카드]에 티머니나 이즐 카드가 실제로 등록돼 있는지 봅니다. 등록이 없으면 사업자를 골라 새로 등록합니다.</p><p>교통카드가 등록된 상태인데도 '미승인 카드'가 나오면 티머니 고객센터(1644-0088)에 장기 미사용 해제를 요청합니다.</p><p>'교통카드에 오류가 발생하였습니다'처럼 원인이 안 보이는 오류는 휴대폰 전원을 껐다 켠 뒤 다시 대 보고, 계속되면 교통카드 사업자 고객센터에 문의합니다.</p><p>이즐(EZL) 고객센터 번호는 1644-0006입니다.</p><p>교통카드를 지웠다가 다시 등록할 생각이라면, 선불로 충전해 둔 금액은 삭제하기 전에 먼저 환불받아야 합니다.</p><p>지우고 나서 환불을 알아보면 절차가 번거로워지니 순서를 꼭 지키세요.</p><h2>그래도 안 되면 유심과 NFC 자체를 봅니다</h2><p>삼성 월렛 교통카드는 유심을 바탕으로 움직이고, 통신사와 교통사업자가 함께 관리합니다. 그래서 유심 상태가 바로 영향을 줍니다. 아래 순서대로 봅니다.</p><ol><li>유심을 뺐다가 다시 끼운 뒤 휴대폰을 다시 시작해 봅니다.</li><li>유심 카드에 NFC나 티머니·이즐 표시가 적혀 있는지 확인합니다.</li><li>표시가 없거나, 다른 유심을 끼웠을 때만 교통카드가 된다면 가입한 통신사 대리점에서 유심을 다시 발급받습니다.</li><li>Samsung Members 앱의 휴대전화 진단에서 NFC 항목을 점검해 봅니다.</li><li>진단에서 NFC 항목이 걸리면 기기 쪽 문제일 수 있습니다. 뒷판을 열거나 부품에 손대지 말고 삼성전자서비스 서비스센터(1588-3366)로 문의하세요.</li></ol><p>이 글은 휴대폰과 교통카드를 손에 들고 시험한 내용이 없고, 삼성전자서비스·삼성 월렛 공식 안내와 사용자들이 자주 묻는 증상을 바탕으로 정리했습니다.</p><h2>자주 묻는 질문</h2><h3>화면이 꺼져 있어도 찍히나요?</h3><p>네, 화면이 꺼진 상태에서도 교통카드 결제가 됩니다. 결제 화면을 띄워 둔 상태에서는 오히려 읽히지 않습니다.</p><h3>신용카드에 교통 기능이 있는데, 삼성 월렛에 등록하면 그대로 쓸 수 있나요?</h3><p>그렇지 않습니다. 실물 카드의 교통 기능과 삼성 월렛 교통카드는 따로 제공되어서, 월렛에서 티머니나 이즐 교통카드를 따로 등록해야 합니다.</p><h2>어디부터 볼지 한 줄로</h2><p>단말기가 아예 반응이 없으면 다른 앱 교통카드와 케이스부터, 소리는 나는데 '잔액부족'이나 '미승인'이 나오면 연결 카드와 절전 모드부터 보면 됩니다. 유심까지 바꿨는데도 진단에서 NFC가 걸리면 그때는 서비스센터로 가는 게 맞습니다.</p>",
+  "steps": [
+    {
+      "text": "삼성앱카드, 신한PLAY, 레일플러스, 농협콕뱅크처럼 교통카드 기능이 있는 다른 앱을 쓰고 있으면 인식 오류가 날 수 있습니다.",
+      "source": {
+        "url": "https://www.samsungsvc.co.kr/solution/1018351",
+        "quote": "교통카드 기능이 있는 다른 앱을 사용 중인 경우 인식 오류가 발생될 수 있어"
+      }
+    },
+    {
+      "text": "[설정] → [연결] → [NFC 및 비접촉 결제] → [비결제 NFC 서비스]에서 쓰지 않는 앱의 선택을 풀고, Samsung Wallet 교통카드만 체크해 둡니다.",
+      "source": {
+        "url": "https://www.samsungsvc.co.kr/solution/1018351",
+        "quote": "비결제 NFC 서비스에서 사용하지 않는 앱 선택 해제 후 사용하시기 바랍니다."
+      }
+    },
+    {
+      "text": "실물 플라스틱 교통카드를 휴대폰과 같이 대면 단말기가 카드 두 장으로 읽을 수 있습니다.",
+      "source": {
+        "url": "https://www.samsungsvc.co.kr/solution/1003676",
+        "quote": "결제 시 플라스틱 교통 카드와 같이 터치하시면 두 장의 카드로 인식될 수 있습니다."
+      }
+    },
+    {
+      "text": "상단바를 내려 NFC가 켜져 있는지 보고, 켜져 있어도 한 번 껐다가 다시 켭니다.",
+      "source": {
+        "url": "https://www.samsungsvc.co.kr/solution/1565668",
+        "quote": "설정창 내에 NFC 버튼을 눌러 껐다 켜보세요."
+      }
+    },
+    {
+      "text": "삼성 월렛 교통카드는 카드 모드와 기본 모드에서 모두 되지만, 삼성은 안정적인 사용과 배터리 절약을 위해 카드 모드를 권장합니다.",
+      "source": {
+        "url": "https://www.samsung.com/sec/apps/samsung-wallet/serviceguide-traffic/",
+        "quote": "안정적인 사용과 배터리 소모를 줄이기 위해 카드 모드 설정을 권장 드리고 있습니다."
+      }
+    },
+    {
+      "text": "삼성 월렛 결제 화면을 띄워 둔 결제모드에서는 교통카드가 읽히지 않으니, 화면을 닫고 대야 합니다.",
+      "source": {
+        "url": "https://www.samsungsvc.co.kr/solution/1003676",
+        "quote": "결제모드에서는 인식되지 않으니 사용에 유의 바랍니다."
+      }
+    },
+    {
+      "text": "단말기에는 휴대폰 뒷면의 NFC 자리를 가까이 대야 합니다.",
+      "source": {
+        "url": "https://www.samsungsvc.co.kr/solution/1565668",
+        "quote": "파란색으로 표시된 부분을 NFC 리더기 가까이에 대세요."
+      }
+    },
+    {
+      "text": "자석이 든 카드 수납형 커버나 금속 케이스처럼 일부 비정품 케이스는 NFC 연결을 방해할 수 있으니 벗기고 다시 대 봅니다.",
+      "source": {
+        "url": "https://www.samsungsvc.co.kr/solution/1565668",
+        "quote": "신용카드 및 신분증을 보관하는 자성이 있는 커버와 같은 일부 비정품 커버 및 케이스는 NFC 연결을 방해할 수 있습니다."
+      }
+    },
+    {
+      "text": "후불 교통카드에서 '잔액부족'이 나오면 연결한 신용·체크카드가 한도 초과나 분실, 정지 상태인지 먼저 봅니다.",
+      "source": {
+        "url": "https://www.samsungsvc.co.kr/solution/1018351",
+        "quote": "삼성 월렛 후불 교통카드에 연결된 카드가 한도 초과, 분실, 정지 등의 사유로 정상 사용 가능한 상태가 아닌 경우, 자동 한도 복원이 이루어지지 않아 발생할 수 있습니다."
+      }
+    },
+    {
+      "text": "카드에 문제가 없다면 교통카드 상세정보의 '한도 복원' 버튼으로 한도를 직접 되살려 쓸 수 있습니다.",
+      "source": {
+        "url": "https://www.samsungsvc.co.kr/solution/1018351",
+        "quote": "버튼을 통해 수동으로 한도를 복원하여 사용할 수 있습니다."
+      }
+    },
+    {
+      "text": "삼성 월렛 한 앱만 절전 예외로 두는 것으로는 교통카드 상태 확인이 안 되니, 휴대폰 전체의 절전 모드를 꺼 둡니다.",
+      "source": {
+        "url": "https://www.samsungsvc.co.kr/solution/1018351",
+        "quote": "삼성 월렛을 절전 예외 앱으로 설정해도 교통카드 상태 체크가 불가하므로, 휴대폰 자체의 절전 모드를 해제하시고 사용하시기 바랍니다."
+      }
+    },
+    {
+      "text": "교통카드가 등록된 상태인데도 '미승인 카드'가 나오면 티머니 고객센터(1644-0088)에 장기 미사용 해제를 요청합니다.",
+      "source": {
+        "url": "https://www.samsungsvc.co.kr/solution/1018351",
+        "quote": "문의하시어 장기 미사용 해제를 요청하세요."
+      }
+    },
+    {
+      "text": "'교통카드에 오류가 발생하였습니다'처럼 원인이 안 보이는 오류는 휴대폰 전원을 껐다 켠 뒤 다시 대 보고, 계속되면 교통카드 사업자 고객센터에 문의합니다.",
+      "source": {
+        "url": "https://www.samsungsvc.co.kr/solution/1018351",
+        "quote": "휴대전화 전원을 껐다 켜서 다시 시도해 보시고 문제가 지속되면 교통카드 사업자 고객센터로 문의하시기"
+      }
+    },
+    {
+      "text": "교통카드를 지웠다가 다시 등록할 생각이라면, 선불로 충전해 둔 금액은 삭제하기 전에 먼저 환불받아야 합니다.",
+      "source": {
+        "url": "https://www.samsungsvc.co.kr/solution/1003676",
+        "quote": "선불 충전의 경우 교통카드 삭제 전 충전된 금액을 환불받으시기 바랍니다."
+      }
+    },
+    {
+      "text": "유심을 뺐다가 다시 끼운 뒤 휴대폰을 다시 시작해 봅니다.",
+      "source": {
+        "url": "https://www.samsungsvc.co.kr/solution/1565668",
+        "quote": "SIM 카드를 재장착 후 기기를 다시 시작함으로써 문제를 해결할 수 있습니다."
+      }
+    },
+    {
+      "text": "유심 카드에 NFC나 티머니·이즐 표시가 적혀 있는지 확인합니다.",
+      "source": {
+        "url": "https://www.samsungsvc.co.kr/solution/37858",
+        "quote": "USIM 카드에 NFC 혹은 티머니/이즐 등이 적혀있는지 확인합니다."
+      }
+    },
+    {
+      "text": "Samsung Members 앱의 휴대전화 진단에서 NFC 항목을 점검해 봅니다.",
+      "source": {
+        "url": "https://www.samsungsvc.co.kr/solution/37858",
+        "quote": "앱의 휴대전화 진단을 통해 NFC 항목을 점검해 보시기 바랍니다."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.samsungsvc.co.kr/solution/1018351",
+      "title": "[삼성 앱 & 서비스] 교통카드가 제대로 동작하지 않나요? | 삼성전자서비스"
+    },
+    {
+      "url": "https://www.samsungsvc.co.kr/solution/1565668",
+      "title": "[삼성 스마트폰] 갤럭시, NFC 기능이 제대로 작동하지 않을 때 해결방법 | 삼성전자서비스"
+    },
+    {
+      "url": "https://www.samsungsvc.co.kr/solution/37858",
+      "title": "[삼성 스마트폰] 갤럭시, 교통카드 기능이 안됩니다. | 삼성전자서비스"
+    },
+    {
+      "url": "https://www.samsungsvc.co.kr/solution/1003676",
+      "title": "[삼성 스마트폰] 삼성월렛(Samsung Wallet) 교통카드 사용 방법이 궁금합니다. | 삼성전자서비스"
+    },
+    {
+      "url": "https://www.samsung.com/sec/apps/samsung-wallet/serviceguide-traffic/",
+      "title": "Samsung Wallet - 서비스 가이드 - 교통카드 | Samsung 대한민국"
+    }
+  ],
+  "product": {
+    "query": "갤럭시 투명 케이스",
+    "mustHave": [
+      "케이스|커버"
+    ],
+    "mustNotHave": [
+      "메탈",
+      "금속",
+      "자석",
+      "마그네틱",
+      "맥세이프",
+      "카드수납",
+      "카드 수납",
+      "카드포켓",
+      "지갑"
+    ],
+    "why": "자석이나 금속, 카드 수납칸이 있는 케이스 때문에 교통카드가 안 찍힌다면 그런 장식이 없는 얇은 케이스로 바꾸면 매번 벗길 필요가 없습니다.",
+    "required": false,
+    "candidates": [
+      {
+        "productId": 8499451216,
+        "productName": "가꼬싶다 변색없는 0.3mm 엣지 슬림 휴대폰 케이스",
+        "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF4472063&subid=techd40m&pageKey=8499451216&itemId=24602846470&vendorItemId=91614297349&traceid=V0-153-e11943a02fbecef8&clickBeacon=d5923c70-eb39-11f1-864c-5043419a13e9%7E3&requestid=20261128234145249144784878&token=31850C%7CMIXED&pt=1&slot=1"
+      },
+      {
+        "productId": 8043010908,
+        "productName": "제트스킨 갤럭시 풀커버 슈퍼슬림 투명 케이스 0.5mm",
+        "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF4472063&subid=techd40m&pageKey=8043010908&itemId=22526024626&vendorItemId=89568040566&traceid=V0-153-4740958f49b77d8a&clickBeacon=d5923c70-eb39-11f1-ab75-cd39f54a9717%7E3&requestid=20261128234145249144784878&token=31850C%7CMIXED&pt=1&slot=2"
+      },
+      {
+        "productId": 8043010908,
+        "productName": "제트스킨 갤럭시 풀커버 슈퍼슬림 투명 케이스 0.5mm",
+        "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF4472063&subid=techd40m&pageKey=8043010908&itemId=24558246707&vendorItemId=91570513193&traceid=V0-153-4740958f49b77d8a&clickBeacon=d5923c70-eb39-11f1-bebd-329f1b993f2d%7E3&requestid=20261128234145249144784878&token=31850C%7CMIXED&pt=1&slot=3"
+      },
+      {
+        "productId": 8134967618,
+        "productName": "굿밸류 에어 범퍼 젤리 휴대폰 케이스 3개",
+        "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF4472063&subid=techd40m&pageKey=8134967618&itemId=23107015734&vendorItemId=90140299138&traceid=V0-153-665f7c7c2661a347&clickBeacon=d5923c70-eb39-11f1-9757-dcb49d880721%7E3&requestid=20261128234145249144784878&token=31850C%7CMIXED&pt=1&slot=4"
+      },
+      {
+        "productId": 8134967618,
+        "productName": "굿밸류 에어 범퍼 젤리 휴대폰 케이스 3개",
+        "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF4472063&subid=techd40m&pageKey=8134967618&itemId=23197584552&vendorItemId=91027087143&traceid=V0-153-665f7c7c2661a347&clickBeacon=d5923c70-eb39-11f1-ba8d-ee99307fbd35%7E3&requestid=20261128234145249144784878&token=31850C%7CMIXED&pt=1&slot=5"
+      },
+      {
+        "productId": 44918501,
+        "productName": "신지모루 에어클로 휴대폰 케이스",
+        "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF4472063&subid=techd40m&pageKey=44918501&itemId=24649690673&vendorItemId=91641914442&traceid=V0-153-e1a61d788933dad7&requestid=20261128234145249144784878&token=31850C%7CMIXED&pt=0&slot=6"
+      },
+      {
+        "productId": 8234282402,
+        "productName": "아이엔조이 아이폰 갤럭시 투명 젤리 케이스 슬림 카메라 보호 4개",
+        "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF4472063&subid=techd40m&pageKey=8234282402&itemId=23702278829&vendorItemId=90727751797&traceid=V0-153-e6e76183e79518e9&requestid=20261128234145249144784878&token=31850C%7CMIXED&pt=0&slot=7"
+      },
+      {
+        "productId": 8687840355,
+        "productName": "굿밸류 크리스탈 에어 젤리 쿠션 휴대폰 케이스 2p",
+        "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF4472063&subid=techd40m&pageKey=8687840355&itemId=25223112175&vendorItemId=92219438875&traceid=V0-153-78b61f4e90d7c83a&requestid=20261128234145249144784878&token=31850C%7CMIXED&pt=0&slot=8"
+      },
+      {
+        "productId": 8316553546,
+        "productName": "하이온 에어가드 젤리 휴대폰 케이스",
+        "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF4472063&subid=techd40m&pageKey=8316553546&itemId=24650163780&vendorItemId=91660782190&traceid=V0-153-7d68ecc228800ae4&requestid=20261128234145249144784878&token=31850C%7CMIXED&pt=0&slot=9"
+      },
+      {
+        "productId": 6072141662,
+        "productName": "호구다 방탄 범퍼 투명 젤리 휴대폰 케이스 1+1",
+        "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF4472063&subid=techd40m&pageKey=6072141662&itemId=21283239079&vendorItemId=88343283295&traceid=V0-153-0b8a1c913c8e2253&requestid=20261128234145249144784878&token=31850C%7CMIXED&pt=0&slot=10"
+      }
+    ],
+    "chosenProductId": 8043010908
+  },
+  "heroImage": {
+    "moment": "a person stands on the front step of a city bus at night, holding the back of a phone flat against the card reader beside the driver's seat; the reader shows no reaction and the person pauses mid-step, looking down at the reader while rain streaks the open door behind them",
+    "subject": "a Korean person in a damp padded jacket holding an unbranded plain phone against a bus card reader, seen mostly from the side",
+    "setting": "inside the front entrance of a Korean city bus in Korea on a rainy night, with the low boarding steps, yellow grab poles, a compact bluish fare reader mounted on a short pole next to the driver area, and a wet Korean street with blurred shop lights visible through the open folding door",
+    "light": "mixed night light: greenish fluorescent ceiling strips inside the bus against warm orange sodium streetlight and smeared headlight glare coming through the rain-wet door glass",
+    "lens": "85mm short telephoto equivalent from about four meters down the aisle, compressed perspective and shallow focus on the phone touching the reader",
+    "angle": "eye-level view from the middle of the bus aisle looking forward toward the front door, the reader and the person's hand near the center of the frame",
+    "texture": "rain droplets on glass and on the jacket shoulders, scuffed rubber step treads, worn plastic of the reader housing, slight reflections on the wet floor",
+    "medium": "documentary-style 35mm color film photograph with visible grain, slightly lifted blacks and gentle halation around the lights",
+    "avoid": [
+      "readable text, numbers or route signs anywhere in the scene",
+      "brand logos on the phone, reader or bus",
+      "the driver's face in focus",
+      "distorted or extra fingers on the hand holding the phone",
+      "the person presenting or showing off the phone toward the camera",
+      "foreign-looking bus interiors or non-Korean street signs"
+    ],
+    "alt": "비 오는 밤 버스 앞문에서 휴대폰을 단말기에 댔지만 반응이 없어 멈춰 선 순간."
+  }
+}

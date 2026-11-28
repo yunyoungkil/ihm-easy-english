@@ -1,28 +1,5 @@
 [
   {
-    "topicId": "samsung-pay-transit-card-error",
-    "cluster": "휴대폰 결제·교통카드·액세서리",
-    "kind": "fix",
-    "title": "삼성페이 교통카드 안 될 때, NFC·중복 카드부터 보세요",
-    "searchQuery": "삼성페이 교통카드 안됨",
-    "targetKeyword": "삼성페이 교통카드",
-    "sourceHints": [
-      "삼성 월렛(삼성페이) 교통카드 공식 고객지원 페이지",
-      "삼성전자서비스 NFC·교통카드 오류 해결 안내(일반 웹페이지)"
-    ],
-    "productHint": "갤럭시 케이스",
-    "searchVolume": {
-      "keyword": "삼성페이 교통카드",
-      "pc": 1080,
-      "mobile": 22500,
-      "total": 23580,
-      "lowerBound": false,
-      "compIdx": "중간",
-      "source": "naver-searchad",
-      "checkedAt": "2026-11-27"
-    }
-  },
-  {
     "topicId": "home-cam-install-cost-check",
     "title": "홈캠 설치 비용, 셀프 설치와 업체 설치 차이 비교",
     "kind": "before-buy",

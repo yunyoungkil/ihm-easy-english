@@ -163,13 +163,13 @@ cut('cut-13-idea-again.jpg', `<div style="position:absolute;inset:0;background:#
 <div class="src" style="color:#151515">Kearns, Reading Research Quarterly (2020) · 소개: dyslexiahelp.umich.edu</div>
 <div class="sub">붙은 모음을 따로 읽어서 — 손뼉 세 번</div>`);
 cut('cut-14-basket.jpg', `<div style="position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr">
-${['laundry-detergent', 'table-supplement', 'vanity-lotion', 'street-pharmacy'].map((n) => `<div style="position:relative">${photo(n)}</div>`).join('')}</div>
+${['laundry-detergent', 'table-supplement-printed', 'vanity-lotion', 'street-pharmacy'].map((n) => `<div style="position:relative">${photo(n)}</div>`).join('')}</div>
 <div style="position:absolute;left:0;right:0;top:300px;text-align:center"><span class="chip" style="font-size:44px;background:#FFD43B;color:#151515">동그라미부터 세 보세요 · 3초</span></div>
 <div class="sub">이제 직접 한번 해 보세요</div>`);
 cut('cut-15-detergent.jpg', `${photo('laundry-detergent', 'filter:brightness(.8)')}
 <div class="card" style="left:200px;top:170px;width:880px;padding:36px 40px;text-align:center">${word('D[E]T[E]RG[E]NT', 124)}<div style="margin-top:20px"><span class="en" style="font-size:72px">de · <span style="background:#FFD43B">TER</span> · gent</span></div></div>
 <div class="sub">박자 셋, 가운데를 세게 — 따라 읽어 보세요</div>`);
-cut('cut-15b-supplement.jpg', `${photo('table-supplement', 'filter:brightness(.8)')}
+cut('cut-15b-supplement.jpg', `${photo('table-supplement-printed', 'filter:brightness(.8)')}
 <div class="card" style="left:200px;top:170px;width:880px;padding:36px 40px;text-align:center">${word('S[U]PPL[E]M[E]NT', 124)}<div style="margin-top:20px"><span class="en" style="font-size:72px"><span style="background:#FFD43B">SUP</span> · ple · ment</span></div></div>
 <div class="sub">박자 셋, 이번엔 맨 앞을 세게</div>`);
 cut('cut-15c-moisturizer.jpg', `${photo('vanity-lotion', 'filter:brightness(.8)')}
@@ -193,12 +193,15 @@ cut('cut-20-end.jpg', `<div style="position:absolute;inset:0;background:#F4EFE6"
 <div style="position:absolute;right:60px;top:60px;width:500px;height:280px;border:4px dashed #b8ad9c;border-radius:16px"></div>
 <div style="position:absolute;left:0;right:0;bottom:60px;text-align:center" class="body"><span style="font-size:40px">집에 있는 영어 라벨 하나, 동그라미부터</span></div>`);
 
-// ---------- 백지 눈 검수 반영(2026-11-28): 같은 파일 이름은 나중 정의가 이긴다 ----------
+// ---------- 백지 눈 검수 반영(2026-11-28, 2026-11-29 보완): 같은 파일 이름은 나중 정의가 이긴다 ----------
 add('thumb-B.jpg', `
-${photo('table-supplement', 'filter:saturate(1.05) blur(3px) brightness(.92);background-size:118%;background-position:8% 46%;transform:translateX(250px) scale(1.04)')}
-<div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.86) 0%,rgba(0,0,0,.72) 44%,rgba(0,0,0,.15) 64%,rgba(0,0,0,0) 100%)"></div>
+<style>.thumb-b .word .c::after{border-color:#FF5A42;border-width:0.09em}</style>
+<div class="thumb-b" style="position:absolute;inset:0;background:#0E0E0E">
+${photo('table-supplement-printed', 'filter:saturate(1.06) brightness(.94);background-size:112%;background-position:center;transform:translateX(240px) scale(1.04)')}
+<div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,14,14,1) 0%,rgba(14,14,14,1) 22%,rgba(14,14,14,.84) 44%,rgba(14,14,14,.18) 66%,rgba(14,14,14,0) 100%)"></div>
 <div style="position:absolute;left:44px;top:70px;color:#F4EFE6">${word('S[U]PPL[E]M[E]NT', 140)}</div>
 <div style="position:absolute;left:44px;top:330px" class="ko"><span style="font-size:104px;color:#FFD43B;line-height:1.12;white-space:nowrap">어디서<br>끊어 읽어요?</span></div>
+</div>
 `);
 // C: A(종이색·검정 띠·노란 한글)와 색 틀이 겹친다는 백지 눈 지적(2026-11-28) → 짙은 남색 바탕 + 흰 단어 + 빨간 질문 띠
 add('thumb-C.jpg', `
@@ -241,5 +244,36 @@ for (const fr of frames) {
   const out = path.join(OUT, fr.file);
   await page.screenshot({ path: out, type: 'jpeg', quality: 86 });
   console.log(fr.file, over.length ? 'OVERFLOW ' + over.join('; ') : 'ok');
+}
+// 썸네일을 하나라도 다시 찍었으면 200px 컬러·흑백 미리보기(raw/thumb-check-200px.jpg)도 항상 같이 갱신한다.
+const renderedThumbs = !only.length || only.some((o) => o.includes('thumb'));
+if (renderedThumbs) {
+  const thumbFiles = ['thumb-A.jpg', 'thumb-B.jpg', 'thumb-C.jpg'].map((f) => path.join(OUT, f));
+  if (thumbFiles.every((p) => fs.existsSync(p))) {
+    fs.mkdirSync(path.join(OUT, 'raw'), { recursive: true });
+    const urls = thumbFiles.map((p) => 'file:///' + p.replace(/\\/g, '/') + '?v=' + Date.now());
+    const pw = 660, ph = 304;
+    await page.setViewportSize({ width: pw, height: ph });
+    const pHtml = path.join(process.env.TEMP || '.', 'ep38-preview200.html');
+    fs.writeFileSync(pHtml, `<!doctype html><html><head><meta charset="utf-8"><style>
+      ${css}
+      body{background:#F0F0F0;padding:12px;font-family:'Plex KR',sans-serif}
+      .lbl{font-size:13px;font-weight:700;color:#333;margin:0 0 6px 2px}
+      .row{display:flex;gap:12px;margin-bottom:12px}
+      .row img{width:200px;height:112px;object-fit:cover;border-radius:4px;border:1px solid #d0d0d0;display:block}
+      .gray img{filter:grayscale(1)}
+    </style></head><body>
+      <div class="lbl">200px 작은 화면 (컬러) — A · B · C</div>
+      <div class="row">${urls.map((u) => `<img src="${u}">`).join('')}</div>
+      <div class="lbl">200px 흑백 대비 — A · B · C</div>
+      <div class="row gray">${urls.map((u) => `<img src="${u}">`).join('')}</div>
+    </body></html>`);
+    await page.goto('file:///' + pHtml.split(path.sep).join('/'), { waitUntil: 'load' });
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(150);
+    const pOut = path.join(OUT, 'raw/thumb-check-200px.jpg');
+    await page.screenshot({ path: pOut, type: 'jpeg', quality: 90 });
+    console.log('raw/thumb-check-200px.jpg ok');
+  }
 }
 await ctx.close();

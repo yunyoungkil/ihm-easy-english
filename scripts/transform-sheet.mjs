@@ -8,7 +8,7 @@
 //  - 안 맞아서 뺀 것(rejected)도 이유와 함께 남긴다. 실패·기각도 데이터다.
 //  - 우리 정체성은 고정하지 않는다: 시트마다 우리/경쟁 비율을 근거와 함께 정한다(확정 판정이 쌓이기 전에는 경쟁 쪽을 크게).
 //  - 우리 쪽은 출시 수준 이미지로 만든다(경쟁은 이미 출시된 영상이라 비교가 같아야 한다).
-import {existsSync, readFileSync, readdirSync} from 'node:fs';
+import {existsSync, readFileSync, readdirSync, statSync} from 'node:fs';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {findBannedTerms} from './banned-terms.mjs';
@@ -702,7 +702,36 @@ function cutPlanProblems(plan, competitorPacing, imageExists, needScript = false
   return out;
 }
 
-export function validateSheet(sheet, {imageExists = () => true, competitorPacing = null, knownCaseIds = null} = {}) {
+/**
+ * 200px 미리보기(preview200) 존재·최신성 검사(2026-11-29 EP38 독립 검수 실수 승격):
+ * 썸네일 시안을 고쳤는데 시트가 가리키는 preview200(thumb-check-200px.jpg)을 다시 안 만들어
+ * 대시보드 승인 화면에 예전 썸네일이 그대로 뜨는 실수를 기계가 막는다.
+ */
+export function preview200Problems(sheet, {imageExists = () => true, imageMtime = null} = {}) {
+  const out = [];
+  const tRow = (sheet?.rows || []).find((r) => r.key === 'thumbnail');
+  const preview = tRow?.ours?.preview200;
+  if (!filled(preview)) return out;
+  if (imageExists && !imageExists(preview)) {
+    out.push(`썸네일: 200px 미리보기 파일이 없다(${preview}) — 시트에 적힌 미리보기 파일을 생성한다`);
+    return out;
+  }
+  if (!isSloganV4(sheet) || BLIND_REVIEW_LEGACY_SHEETS.includes(sheetIdOf(sheet))) return out;
+  if (typeof imageMtime !== 'function') return out;
+  const pTime = imageMtime(preview);
+  if (!Number.isFinite(pTime)) return out;
+  const thumbs = [tRow?.ours?.image, ...(tRow?.ours?.images || [])].filter(filled);
+  for (const thumb of thumbs) {
+    const tTime = imageMtime(thumb);
+    if (Number.isFinite(tTime) && tTime > pTime + 2000) {
+      out.push(`썸네일: 200px 미리보기(${preview})가 시안(${thumb})보다 오래된 파일이다 — 썸네일을 고쳤으면 미리보기도 다시 만든다`);
+    }
+  }
+  return out;
+}
+
+export function validateSheet(sheet, {imageExists = () => true, imageMtime = null, competitorPacing = null, knownCaseIds = null} = {}) {
+  const resolvedMtime = imageMtime ?? (imageExists === sheetImageExists ? sheetImageMtime : null);
   const problems = [];
   const v4 = isSloganV4(sheet);
   if (v4) {
@@ -775,6 +804,7 @@ export function validateSheet(sheet, {imageExists = () => true, competitorPacing
     ...craftProblems(sheet, {knownCaseIds}),
     ...selfCritiqueProblems(sheet),
     ...blindReviewProblems(sheet),
+    ...preview200Problems(sheet, {imageExists, imageMtime: resolvedMtime}),
     ...aiRecommendationProblems(sheet, {imageExists}),
     ...trendRefProblems(sheet),
     ...clipRightsProblems(sheet),
@@ -866,8 +896,8 @@ export function sheetIdentityProblems(sheet, expectedId) {
   return [`시트 파일 이름(${want})과 시트 안 이름(${got || '없음'})이 다르다 — 옛 시트를 복사했다면 episodeId를 새 이름으로 바꾼다(다르면 잠금 전 시트로 잘못 취급될 수 있다)`];
 }
 
-export function classifySheetProblems(sheet, {imageExists = () => true, competitorPacing = null, allSheets = null, preV4Sheets = PRE_V4_SHEETS, expectedId = null} = {}) {
-  const allProblems = validateSheet(sheet, {imageExists, competitorPacing});
+export function classifySheetProblems(sheet, {imageExists = () => true, imageMtime = null, competitorPacing = null, allSheets = null, preV4Sheets = PRE_V4_SHEETS, expectedId = null} = {}) {
+  const allProblems = validateSheet(sheet, {imageExists, imageMtime, competitorPacing});
   const blockers = [...sheetIdentityProblems(sheet, expectedId), ...schemaVersionProblems(sheet, {preV4Sheets})];
   const warnings = [];
   for (const p of allProblems) {
@@ -884,8 +914,8 @@ export function classifySheetProblems(sheet, {imageExists = () => true, competit
  * 비교 시트를 승인(approved) 상태로 전환한다(2026-11-24).
  * 1층 차단 항목이 남아 있거나(금지어·저작권 증빙·필수 항목 누락), 제목·썸네일 후보가 있는데 하나도 고르지 않았으면 승인을 막는다.
  */
-export function approveSheet(sheet, {imageExists = () => true, competitorPacing = null, allSheets = null, requirePicks = true, now = new Date(), preV4Sheets = PRE_V4_SHEETS, expectedId = null} = {}) {
-  const {blockers, warnings} = classifySheetProblems(sheet, {imageExists, competitorPacing, allSheets, preV4Sheets, expectedId});
+export function approveSheet(sheet, {imageExists = () => true, imageMtime = null, competitorPacing = null, allSheets = null, requirePicks = true, now = new Date(), preV4Sheets = PRE_V4_SHEETS, expectedId = null} = {}) {
+  const {blockers, warnings} = classifySheetProblems(sheet, {imageExists, imageMtime, competitorPacing, allSheets, preV4Sheets, expectedId});
   const finalBlockers = [...blockers];
   if (requirePicks) {
     const titles = ((sheet?.rows || []).find((r) => r.key === 'title')?.ours?.titles || []).filter(Boolean);
@@ -918,6 +948,7 @@ export function loadSheets(dir = sheetsDir) {
 }
 
 export const sheetImageExists = (rel) => existsSync(join(sheetsDir, rel));
+export const sheetImageMtime = (rel) => { try { return statSync(join(sheetsDir, rel)).mtimeMs; } catch { return null; } };
 
 /** 제목 후보 선택: 시트의 제목 줄 `ours.titles`에 있는 문장만 고를 수 있다. */
 export function setTitlePick(sheet, title, picked) {

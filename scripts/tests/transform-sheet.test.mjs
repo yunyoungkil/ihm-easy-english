@@ -749,3 +749,30 @@ test('시트 화면 정리(2026-11-25 사용자: 세로로 한참 내려야 한�
   // 휴대폰 폭에서 긴 주소가 화면 밖으로 밀지 않는다
   assert.match(html, /\.pkg\{[^}]*overflow-wrap:anywhere/);
 });
+
+test('200px 미리보기 잠금(2026-11-29 EP38 실수 승격): 파일이 없거나 썸네일 시안보다 오래되었으면 승인을 막는다', async () => {
+  const {preview200Problems, validateSheet} = await import('../transform-sheet.mjs');
+  const s = {
+    schemaVersion: 4,
+    episodeId: 'ep99-preview-freshness',
+    format: 'LONGFORM',
+    rows: [
+      {key: 'thumbnail', ours: {images: ['images/ep99/thumb-A.jpg', 'images/ep99/thumb-B.jpg'], preview200: 'images/ep99/raw/thumb-check-200px.jpg'}},
+    ],
+  };
+  // 파일이 없으면 차단
+  assert.ok(preview200Problems(s, {imageExists: (rel) => !rel.includes('thumb-check-200px')}).some((p) => p.includes('200px 미리보기 파일이 없다')));
+  // 미리보기가 시안보다 오래되었으면 차단
+  const staleMtime = (rel) => (rel.includes('thumb-check-200px') ? 1000 : 10000);
+  const stale = preview200Problems(s, {imageExists: () => true, imageMtime: staleMtime});
+  assert.equal(stale.length, 2);
+  assert.ok(stale[0].includes('오래된 파일이다'));
+  // validateSheet를 통해서도 차단된다
+  assert.ok(validateSheet(s, {imageExists: () => true, imageMtime: staleMtime}).some((p) => p.includes('오래된 파일이다')));
+  // 미리보기가 시안과 같거나 최신이면 통과
+  const freshMtime = (rel) => (rel.includes('thumb-check-200px') ? 12000 : 10000);
+  assert.deepEqual(preview200Problems(s, {imageExists: () => true, imageMtime: freshMtime}), []);
+  // 잠금 전 예외 시트(EP37)는 mtime 오래됨으로 막지 않는다
+  const legacy = {...s, episodeId: 'ep37-listen-frozen-questions'};
+  assert.deepEqual(preview200Problems(legacy, {imageExists: () => true, imageMtime: staleMtime}), []);
+});

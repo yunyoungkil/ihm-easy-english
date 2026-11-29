@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28T06:21:42.660Z",
+  "updatedAt": "2026-11-29T13:52:58.102Z",
   "entries": [
     {
       "topic": "GOING TO를 원어민처럼 읽으면 GONNA가 됩니다",
@@ -584,6 +584,32 @@
       "episodeLabel": "EP38",
       "status": "selected",
       "selectedAt": "2026-11-28T06:21:42.660Z",
+      "producedAt": null
+    },
+    {
+      "topic": "한글로 \"해피 뉴 이어\"라고 쓰면 원어민 귀엔 Happy New Ear(귀) — year와 ear는 y 소리 하나 차이",
+      "angleOrHook": "연말 카톡 인사 \"해피 뉴 이어\"를 쓴 그대로 말하면 ear(귀)로 들린다: year는 예스의 첫소리 y가 하나 더 붙는다",
+      "targetAudience": "연말 새해 인사를 영어로 보내고 말하는 국내파 3060",
+      "rank": null,
+      "score": null,
+      "dataSourceRefs": [
+        {
+          "source": "ourChannel",
+          "detail": "한글 표기 반전형 쇼츠 '이 네 단어, 한글로 쓰면 전부 풀' 계속 시청함 48.55%(채널 1위, 스튜디오 10/31~11/27)"
+        },
+        {
+          "source": "ourChannel",
+          "detail": "짝단어 듣고 맞히기형 '팬, 팬, 팬… 프라이팬은 몇 번' 계속 시청함 39.97%"
+        },
+        {
+          "source": "marketDemand",
+          "detail": "웹: Rachel's English·Hadar Shemesh — year와 ear는 y 소리 하나 차이(한국 시청자 수요는 가설)"
+        }
+      ],
+      "episodeSlug": "ep39-shorts-happy-new-year",
+      "episodeLabel": "EP39",
+      "status": "selected",
+      "selectedAt": "2026-11-29T13:52:58.102Z",
       "producedAt": null
     }
   ]

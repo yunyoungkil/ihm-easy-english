@@ -1,0 +1,18 @@
+오늘 나온 단어 (글자 수 → 박자 수 · 힘주는 박자는 대문자)
+
+strengths 9 → 1
+banana 6 → 3 · ba-NA-na
+idea 4 → 3 · i-DE-a
+strawberry 10 → 3 · STRAW-ber-ry
+toothpaste 10 → 2 · TOOTH-paste
+instructions 12 → 3 · in-STRUC-tions
+conditioner 11 → 4 · con-DI-tion-er
+vacation 8 → 3 · va-CA-tion
+ingredients 11 → 4 · in-GRE-di-ents
+detergent 9 → 3 · de-TER-gent
+supplement 10 → 3 · SUP-ple-ment (영양제)
+moisturizer 11 → 4 · MOIS-tur-iz-er
+pharmacy 8 → 3 · PHAR-ma-cy
+refrigerator 12 → 5 · re-FRIG-er-a-tor
+
+집에 있는 영어 라벨 하나 골라서 몇 박자였는지 단어랑 같이 남겨 주세요.

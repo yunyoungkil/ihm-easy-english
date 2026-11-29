@@ -760,10 +760,14 @@
     "짝 쇼츠: 글자 수 착시 퀴즈 한 판 또는 긴 라벨 단어 하나 3초 읽기(BRIEF.md 쇼츠 세트 후보) — 롱폼 대본 확정 뒤 쇼츠 썸네일 프롬프트와 함께"
   ],
   "thumbnailPicks": [
-    "images/ep38-long-words-beats/thumb-A.jpg"
+    "images/ep38-long-words-beats/thumb-A.jpg",
+    "images/ep38-long-words-beats/thumb-B.jpg",
+    "images/ep38-long-words-beats/thumb-C.jpg"
   ],
   "titlePicks": [
-    "긴 영어 단어, 여태 한 글자씩 읽으셨나요? | 영어 단어 읽는법"
+    "긴 영어 단어, 여태 한 글자씩 읽으셨나요? | 영어 단어 읽는법",
+    "알파벳은 아는데 영양제 통 영어만 막히는 이유 | 영어 단어 읽는법",
+    "영어 단어, 글자가 많아도 소리 길이는 달라요 | 영어 단어 읽는법 왕초보"
   ],
   "approvedAt": "2026-11-28T16:08:44.354Z"
 }

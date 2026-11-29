@@ -367,7 +367,12 @@ const briefingLines = (check, briefing) => {
 
   const sigParts = [];
   if (Array.isArray(workflowSignals) && workflowSignals.length) {
-    sigParts.push(`워크플로우 ${workflowSignals.length}건: ${workflowSignals[0].finding}`);
+    // 시스템 건강 고장 줄에 이미 같은 글이 있으면 다시 싣지 않는다(2026-11-29: 스튜디오 로그인 고장 문구 약 870자가 두 번 실려 브리핑이 6,000자를 넘음)
+    const healthText = loopHealth && !loopHealth.ok ? loopHealth.problems.map((p) => p.text).join(' / ') : '';
+    const first = String(workflowSignals[0].finding || '');
+    sigParts.push(first && healthText.includes(first)
+      ? `워크플로우 ${workflowSignals.length}건: 위 "시스템 건강 고장" 줄과 같음`
+      : `워크플로우 ${workflowSignals.length}건: ${first}`);
   } else if (workflowDiagnosis && workflowDiagnosis.severity !== 'healthy') {
     sigParts.push(`워크플로우: [${workflowDiagnosis.area}] ${workflowDiagnosis.finding}`);
   }

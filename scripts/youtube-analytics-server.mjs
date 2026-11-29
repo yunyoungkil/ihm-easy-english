@@ -66,8 +66,9 @@ import { buildFromProject as buildNextEpisodeInput, nextEpisodeInputPath } from 
 import { mergeAudienceDna } from './audience-dna.mjs';
 import { formatRatioLabel, ratioTier } from './peer-ratio.mjs';
 import { setThumbnailPick, setTitlePick, loadSheets as loadTransformSheets, validateSheet as validateTransformSheet, classifySheetProblems, approveSheet, sheetImageExists, sheetsDir as transformSheetsDir, sheetLinksByVideo } from './transform-sheet.mjs';
-import { loadCreatorStudy, saveCreatorStudy, loadAllCreatorStudies, collectReviewItems, patchCreatorStudy, applyStudyEditsToSheet, extractCutEnglish, SAFE_SHEET_ID_RE } from './creator-study.mjs';
-import { answerStudentQuestion, feedbackViewerGuess, feedbackScriptEdit } from './creator-study-tutor.mjs';
+import { loadCreatorStudy, saveCreatorStudy, loadAllCreatorStudies, collectReviewItems, patchCreatorStudy, applyStudyEditsToSheet, extractCutEnglish, checkApplyGuard, effectiveCutTexts, SAFE_SHEET_ID_RE } from './creator-study.mjs';
+import { answerStudentQuestion, feedbackViewerGuess, feedbackScriptEdit, reviewFullScript, parseFullScriptReview, parseScriptVerdict, stripScriptVerdictLine } from './creator-study-tutor.mjs';
+import { findNarrationTells, extractFixPairs, loadFixPairs, appendFixPairs } from './narration-tells.mjs';
 import {
   DEFAULT_ON_DEMAND_LIMIT,
   createSerialReportQueue,
@@ -5987,7 +5988,7 @@ const server = createServer(async (req, res) => {
       const classified = classifySheetProblems(sheet, {imageExists: sheetImageExists, competitorPacing: pacingForCheck(report), allSheets});
       const study = loadCreatorStudy(sid);
       const reviewItems = collectReviewItems(sid, loadAllCreatorStudies());
-      res.end(renderTransformSheetPage(sheet, report, classified.blockers, {refReports, cases: loadPackagingCases().cases, blockers: classified.blockers, warnings: classified.warnings, study, reviewItems, assetVersion: latestFileMtime([join(transformSheetsDir, 'images', sid), ...(srcVid ? [join(outlierFramesDir, srcVid)] : [])])}));
+      res.end(renderTransformSheetPage(sheet, report, classified.blockers, {refReports, cases: loadPackagingCases().cases, blockers: classified.blockers, warnings: classified.warnings, study, reviewItems, fixPairs: loadFixPairs(), assetVersion: latestFileMtime([join(transformSheetsDir, 'images', sid), ...(srcVid ? [join(outlierFramesDir, srcVid)] : [])])}));
       return;
     }
     if (url.pathname === '/api/creator-study' && req.method === 'POST') {
@@ -6016,15 +6017,47 @@ const server = createServer(async (req, res) => {
         }
         const sheet = await loadJson(file);
         let study = loadCreatorStudy(vid);
-        if (cutIndex !== null && typeof body.text === 'string' && body.text.trim()) {
-          const cuts = ((sheet.rows || []).find((r) => r.key === 'visual')?.ours?.cutPlan?.cuts) || [];
-          const orig = cuts[cutIndex] ? String(cuts[cutIndex].narration || '') : '';
-          study = patchCreatorStudy(study, {action: 'set_cut_edit', cutIndex, text: body.text, originalText: orig});
-          saveCreatorStudy(vid, study);
+        const sheetCuts = ((sheet.rows || []).find((r) => r.key === 'visual')?.ours?.cutPlan?.cuts) || [];
+        const origOf = (i) => (sheetCuts[i] ? String(sheetCuts[i].narration || '') : '');
+        let applyStudy = study;
+        let skippedCount = 0;
+        let appliedIdx = [];
+        if (cutIndex !== null) {
+          // 장면 하나: 그 장면의 AI 확인(저장된 피드백의 고친 글)이 지금 적용할 글과 같을 때만 적용한다
+          const wantText = typeof body.text === 'string' && body.text.trim() ? body.text.trim() : String(study.scriptEdits?.[String(cutIndex)] || '').trim();
+          if (wantText && wantText !== origOf(cutIndex).trim()) {
+            const guard = checkApplyGuard(study, cutIndex, wantText);
+            if (guard) return json(res, 400, {error: guard});
+          }
+          if (typeof body.text === 'string' && body.text.trim()) {
+            study = patchCreatorStudy(study, {action: 'set_cut_edit', cutIndex, text: body.text, originalText: origOf(cutIndex)});
+            saveCreatorStudy(vid, study);
+          }
+          applyStudy = study;
+          appliedIdx = [cutIndex];
+        } else {
+          // 한 번에: AI 확인을 받은 장면만 반영하고, 건너뛴 장면 수를 알려 준다
+          const okEdits = {};
+          for (const [k, v] of Object.entries(study.scriptEdits || {})) {
+            const i = Number(k);
+            if (!sheetCuts[i] || String(v).trim() === origOf(i).trim()) continue;
+            if (checkApplyGuard(study, i, v) === null) okEdits[k] = v; else skippedCount += 1;
+          }
+          applyStudy = {...study, scriptEdits: okEdits};
+          appliedIdx = Object.keys(okEdits).map(Number);
         }
-        const {sheet: next, appliedCount} = applyStudyEditsToSheet(sheet, study, {cutIndex});
-        if (appliedCount > 0) await writeFile(file, JSON.stringify(next, null, 2) + '\n', 'utf8');
-        return json(res, 200, {ok: true, appliedCount, cutIndex});
+        const {sheet: next, appliedCount} = applyStudyEditsToSheet(sheet, applyStudy, {cutIndex});
+        let pairsAdded = 0;
+        if (appliedCount > 0) {
+          await writeFile(file, JSON.stringify(next, null, 2) + '\n', 'utf8');
+          // 적용한 고침을 "고치기 전 → 고친 뒤" 짝으로 쌓는다(다음 편 검사·AI 확인에 쓰임)
+          try {
+            const nextCuts = ((next.rows || []).find((r) => r.key === 'visual')?.ours?.cutPlan?.cuts) || [];
+            const entries = appliedIdx.flatMap((i) => extractFixPairs(origOf(i), String(nextCuts[i]?.narration || '')).map((p) => ({...p, sheetId: vid, cutIndex: i})));
+            pairsAdded = appendFixPairs(entries);
+          } catch (e) { console.error('고친 말 짝 저장 실패:', e.message); }
+        }
+        return json(res, 200, {ok: true, appliedCount, skippedCount, cutIndex, pairsAdded});
       } catch (e) { return json(res, 400, {error: e.message}); }
     }
     if (url.pathname === '/api/creator-study-tutor' && req.method === 'POST') {
@@ -6198,6 +6231,9 @@ const server = createServer(async (req, res) => {
 
           const prevCut = cutIndex > 0 ? cuts[cutIndex - 1] : null;
           const nextCut = cutIndex + 1 < cuts.length ? cuts[cutIndex + 1] : null;
+          // 고친 글에 검사기를 돌린다(다른 장면은 저장된 수정본 또는 원문 그대로 두고 이 장면만 고친 글로 바꿔 본다)
+          const savedPairs = loadFixPairs();
+          const draftTells = findNarrationTells(effectiveCutTexts(cuts, st, {[cutIndex]: draft}), {pairs: savedPairs}).findings.filter((f) => f.cutIndex === cutIndex);
           const aiRes = await feedbackScriptEdit({
             sheet,
             cutIndex,
@@ -6208,6 +6244,8 @@ const server = createServer(async (req, res) => {
             prevNarration: String(prevCut?.narration || ''),
             nextNarration: String(nextCut?.narration || ''),
             cutDurationSec,
+            draftTells,
+            fixPairs: savedPairs.slice(-10),
             apiKey,
           });
           st = patchCreatorStudy(loadCreatorStudy(vid), {
@@ -6219,7 +6257,22 @@ const server = createServer(async (req, res) => {
             model: aiRes.model,
           });
           saveCreatorStudy(vid, st);
-          return json(res, 200, {ok: true, cutIndex, draft, feedback: aiRes.text, model: aiRes.model});
+          return json(res, 200, {ok: true, cutIndex, draft, feedback: aiRes.text, model: aiRes.model, verdict: parseScriptVerdict(aiRes.text), feedbackBody: stripScriptVerdictLine(aiRes.text), draftTells});
+        }
+
+        if (mode === 'review_full_script') {
+          // 대본 전체를 다시 보낸다: 컷마다 저장된 수정본(없으면 원문)을 이어 붙여 앞뒤 맥락·AI 티만 검수받는다
+          const st = loadCreatorStudy(vid);
+          const texts = effectiveCutTexts(cuts, st);
+          const savedPairs = loadFixPairs();
+          const {findings} = findNarrationTells(texts, {pairs: savedPairs});
+          const cutList = texts.map((text, i) => ({cutIndex: i, text, findings: findings.filter((f) => f.cutIndex === i)})).filter((c) => c.text.trim());
+          if (!cutList.length) return json(res, 400, {error: '검토할 대본이 없습니다.'});
+          const aiRes = await reviewFullScript({sheet, cuts: cutList, fixPairs: savedPairs.slice(-10), apiKey});
+          const parsed = parseFullScriptReview(aiRes.text);
+          const updated = patchCreatorStudy(loadCreatorStudy(vid), {action: 'add_script_review', model: aiRes.model, raw: aiRes.text, items: parsed.items});
+          saveCreatorStudy(vid, updated);
+          return json(res, 200, {ok: true, model: aiRes.model, raw: aiRes.text, items: parsed.items, summary: parsed.summary});
         }
 
         if (mode === 'followup_script_edit') {

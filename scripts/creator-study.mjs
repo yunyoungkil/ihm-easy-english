@@ -58,6 +58,7 @@ export function createEmptyStudy(sheetId) {
     updatedAt: null,
     scriptEdits: {},
     scriptFeedbacks: {},
+    scriptReviews: [],
     lineQuestions: [],
     freeQuestions: [],
     focusWords: [],
@@ -170,12 +171,27 @@ export function normalizeStudy(sheetId, raw = null) {
     }
   }
 
+  const scriptReviews = (Array.isArray(raw.scriptReviews) ? raw.scriptReviews : [])
+    .map((r) => {
+      if (!r || typeof r !== 'object') return null;
+      const items = (Array.isArray(r.items) ? r.items : [])
+        .map((it) => (it && Number.isInteger(Number(it.cutIndex)) && Number(it.cutIndex) >= 0
+          ? {cutIndex: Number(it.cutIndex), quote: cleanText(it.quote, 400), problem: cleanText(it.problem, 400), suggestion: cleanText(it.suggestion, 400)}
+          : null))
+        .filter(Boolean)
+        .slice(0, 60);
+      return {at: r.at ? String(r.at) : null, model: cleanText(r.model, 100), raw: cleanText(r.raw, 8000), items};
+    })
+    .filter(Boolean)
+    .slice(-5);
+
   return {
     schemaVersion: 1,
     sheetId: String(sheetId || raw.sheetId || ''),
     updatedAt: raw.updatedAt ? String(raw.updatedAt) : null,
     scriptEdits,
     scriptFeedbacks,
+    scriptReviews,
     lineQuestions,
     freeQuestions,
     focusWords,
@@ -321,6 +337,24 @@ export function collectReviewItems(currentSheetId, allStudies = [], {maxItems = 
 }
 
 /**
+ * 적용 전 AI 확인 가드(2026-11-29): 장면 하나를 시트에 적용하려면 그 장면의 저장된 AI 확인(scriptFeedbacks[cut].draft)이
+ * 지금 적용하려는 글과 글자 그대로 같아야 한다. 통과하면 null, 아니면 화면에 보일 안내 문장을 돌려 준다.
+ */
+export function checkApplyGuard(study, cutIndex, text) {
+  const fb = study?.scriptFeedbacks?.[String(Number(cutIndex))];
+  if (!fb || !fb.draft || cleanText(fb.draft, 4000) !== cleanText(text, 4000)) return 'AI 확인을 먼저 받아 주세요';
+  return null;
+}
+
+/** 시트 컷 대본에 저장된 수정본을 합친 글 목록(컷 순서). overrides {컷번호: 글}은 그 컷만 이 글로 바꿔 본다. */
+export function effectiveCutTexts(cuts, study, overrides = {}) {
+  return (cuts || []).map((c, i) => {
+    if (typeof overrides[i] === 'string') return overrides[i];
+    return study?.scriptEdits?.[String(i)] || String(c?.narration || '');
+  });
+}
+
+/**
  * draft 시트에서 대표님이 노션 느낌 편집기로 고친 문장을 실제 컷 대본(narration)에 반영한다.
  * 승인/공개된 시트는 안전을 위해 차단한다.
  */
@@ -404,6 +438,16 @@ export function patchCreatorStudy(current, patch = {}) {
     if (aText) target.thread.push({role: 'teacher', text: aText, createdAt: nowIso});
     target.thread = target.thread.slice(-16);
     target.updatedAt = nowIso;
+    return next;
+  }
+
+  if (patch.action === 'add_script_review') {
+    const items = (Array.isArray(patch.items) ? patch.items : [])
+      .map((it) => (it && Number.isInteger(Number(it.cutIndex)) && Number(it.cutIndex) >= 0
+        ? {cutIndex: Number(it.cutIndex), quote: cleanText(it.quote, 400), problem: cleanText(it.problem, 400), suggestion: cleanText(it.suggestion, 400)}
+        : null))
+      .filter(Boolean);
+    next.scriptReviews = [...next.scriptReviews, {at: new Date().toISOString(), model: cleanText(patch.model, 100), raw: cleanText(patch.raw, 8000), items}].slice(-5);
     return next;
   }
 

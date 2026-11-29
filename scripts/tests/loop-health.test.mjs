@@ -234,3 +234,12 @@ test('diagnoseCodebaseHygiene: 후보가 없으면 대상 없음으로 정직하
   assert.equal(h.staleCopy.target, '없음');
   assert.equal(h.bugTest.target, '없음');
 });
+
+test('buildBriefingContext: 워크플로우 신호가 시스템 건강 고장 줄과 같은 글이면 다시 싣지 않는다(2026-11-29 브리핑 6,000자 초과)', () => {
+  const longText = '매일 루프 실패 단계: studioResearch(Studio-Automation 크롬에 채널 소유 계정 로그인이 필요함)';
+  const ctx = buildBriefingContext({briefing: {data: {}, loopHealth: {ok: false, problems: [{text: longText}]}, workflowSignals: [{finding: longText}]}}, []);
+  assert.equal(ctx.split(longText).length - 1, 1, '긴 고장 문구는 한 번만');
+  assert.ok(ctx.includes('위 "시스템 건강 고장" 줄과 같음'));
+  const other = buildBriefingContext({briefing: {data: {}, loopHealth: {ok: true, problems: []}, workflowSignals: [{finding: '다른 신호'}]}}, []);
+  assert.ok(other.includes('워크플로우 1건: 다른 신호'));
+});

@@ -6,9 +6,39 @@ import { BLIND_REVIEW_CHECKS, blindReviewChecksFor, fullScript, hangulSyllables,
 import { formatRatioLabel, ratioTier } from './peer-ratio.mjs';
 import { CREDIT_KO, ANALYSIS_LABELS, EYE_LABELS, TAG_LABELS } from './packaging-cases.mjs';
 import { CREATOR_STUDY_CSS, renderCreatorStudySection, renderAnswerBody } from './creator-study-view.mjs';
+import { findNarrationTells, locateInCut, TELL_INFO } from './narration-tells.mjs';
+import { parseScriptVerdict, parseFullScriptReview, stripScriptVerdictLine } from './creator-study-tutor.mjs';
 
 const escapeHtml = (value) => String(value ?? '')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+/**
+ * 글에서 짚은 곳(findings의 start/end)을 <mark>로 칠한 HTML을 만든다(2026-11-29 짚은 티 형광펜).
+ * 겹치는 범위는 앞의 것 우선(뒤의 것은 이어 붙여 툴팁만 보탠다). 글은 항상 escape하고, 범위가 글 밖이면 무시한다.
+ */
+export function markTells(text, findings = []) {
+  const t = String(text ?? '');
+  const list = (Array.isArray(findings) ? findings : [])
+    .filter((f) => f && Number.isInteger(f.start) && Number.isInteger(f.end) && f.start >= 0 && f.end > f.start && f.end <= t.length)
+    .sort((a, b) => a.start - b.start || b.end - a.end);
+  const spans = [];
+  for (const f of list) {
+    const tip = `${f.label}: ${f.reason}`;
+    const last = spans[spans.length - 1];
+    if (last && f.start < last.end) {
+      last.end = Math.max(last.end, f.end);
+      if (!last.tips.includes(tip)) last.tips.push(tip);
+    } else spans.push({ start: f.start, end: f.end, check: f.check, tips: [tip] });
+  }
+  let out = '';
+  let pos = 0;
+  for (const s of spans) {
+    out += escapeHtml(t.slice(pos, s.start));
+    out += `<mark class="tell tell-${escapeHtml(s.check)}" title="${escapeHtml(s.tips.join('\n'))}">${escapeHtml(t.slice(s.start, s.end))}</mark>`;
+    pos = s.end;
+  }
+  return out + escapeHtml(t.slice(pos));
+}
+
 /** 컷 수 라벨. 0개(또는 값 없음)는 감지가 실패했을 수 있다(2026-11-15 감사 D: 영화 장면 3개인 영상 _xfBa82OAaw가 0개로 잡혔다). */
 export function cutCountLabel(pacing) {
   const n = Number(pacing?.count);
@@ -295,6 +325,21 @@ const SHEET_CSS = `<style>
 .fs-item.is-edited{border-color:rgba(16,185,129,0.5);background:rgba(16,185,129,0.03)}
 .fs-head{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:6px}
 .fs-orig{font-size:14.5px;line-height:1.72;color:var(--ink);word-break:keep-all;margin-bottom:8px}
+mark.tell{background:rgba(250,204,21,0.4);color:inherit;border-radius:3px;padding:0 1px;cursor:help}
+mark.tell-pair{background:rgba(236,72,153,0.32)}
+mark.tell-ai{background:none;border-bottom:2px solid #38bdf8;border-radius:0}
+.fs-legend{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:12px;color:var(--sub);margin:2px 0 6px}
+.fs-legend mark{cursor:default}
+.fs-verdict{font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--sub)}
+.fs-verdict.v-ok{border-color:var(--ok);color:var(--ok);background:var(--ok-bg)}
+.fs-verdict.v-mid{border-color:#d97706;color:#d97706;background:rgba(245,158,11,0.12)}
+.fs-verdict.v-bad{border-color:var(--bad);color:var(--bad)}
+.fs-draftmarks{margin:2px 0 8px;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px dashed var(--line);font-size:13.5px;line-height:1.7;word-break:keep-all}
+.fs-review{border:1px solid rgba(56,189,248,0.4);border-radius:10px;background:rgba(56,189,248,0.05);margin:6px 0;padding:8px 12px;font-size:13.5px}
+.fs-review summary{cursor:pointer;font-weight:700}
+.fs-review ul{margin:6px 0;padding-left:18px}
+.fs-review li{margin:4px 0;line-height:1.6;word-break:keep-all}
+.fs-toolbar-btns{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .fs-editor{display:flex;flex-direction:column;gap:8px}
 .fs-textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;line-height:1.65;padding:9px 12px;resize:vertical;outline:none;transition:border-color .15s}
 .fs-textarea:focus{border-color:var(--accent)}
@@ -372,7 +417,7 @@ function packageOurs(ours) {
 /** 컷 리듬: 경쟁 컷 시각(ffmpeg가 잰 값)과 우리 컷 계획을 같은 시간 막대로 보여 준다.
  * 2026-11-25 화면 정리: 우리 컷 카드는 대본 네 줄만 보이고 나머지(영어 소리·연출 메모)는 "더 보기"로 접는다.
  * 카드들이 가장 긴 카드 높이로 늘어나지 않게 하고(align-items:start), 경쟁 화면 이미지와 전체 대본은 접어 둔다. */
-function cutRhythm(row, report, oursUrl = (x) => x, ver = (x) => x, refs = [], { isWide = false, study = null, isDraft = false } = {}) {
+function cutRhythm(row, report, oursUrl = (x) => x, ver = (x) => x, refs = [], { isWide = false, study = null, isDraft = false, fixPairs = [] } = {}) {
   const plan = row.ours?.cutPlan;
   const times = report?.pacing?.times;
   const compDur = Number(report?.windowSeconds) || Number(report?.meta?.durationSeconds) || 0;
@@ -489,10 +534,34 @@ function cutRhythm(row, report, oursUrl = (x) => x, ver = (x) => x, refs = [], {
       const q = String(fbText || '').match(/(?:^|\n)>\s*([^\n]{8,})/);
       return q && q[1] ? q[1].trim().replace(/^["'“”]|["'“”]$/g, '') : '';
     };
+    // 짚은 티(2026-11-29): 검사기가 걸린 곳을 형광펜으로 칠한다. 컷 사이 겹침·틀 되풀이를 보려고 대본 전체로 한 번 돌린다.
+    const allTexts = (plan?.cuts || []).map((c) => String(c?.narration || '').trim());
+    const tellsAll = findNarrationTells(allTexts, { pairs: fixPairs }).findings;
+    const tellCounts = {};
+    for (const f of tellsAll) tellCounts[f.check] = (tellCounts[f.check] || 0) + 1;
+    const tellBreakdown = Object.entries(tellCounts).map(([k, n]) => `${escapeHtml(TELL_INFO[k]?.label || k)} ${n}`).join(' · ');
+    const latestReview = (study?.scriptReviews || []).slice(-1)[0] || null;
+    const aiMarksFor = (item) => (latestReview?.items || []).filter((it) => it.cutIndex === item.cutIndex).map((it) => {
+      const r = locateInCut(item.text, it.quote);
+      return r ? { ...r, check: 'ai', label: 'AI 전체 검수', reason: `${it.problem} → ${it.suggestion}` } : null;
+    }).filter(Boolean);
+    const reviewPanelHtml = latestReview
+      ? `<details class="fs-review" id="fs-review-panel" open><summary>🔁 전체 대본 AI 검수 결과 <span class="meta">(${escapeHtml(latestReview.model || '')} · ${escapeHtml(String(latestReview.at || '').slice(0, 16).replace('T', ' '))})</span></summary>${latestReview.items.length ? `<ul>${latestReview.items.map((it) => {
+          const item = scriptCuts.find((x) => x.cutIndex === it.cutIndex);
+          const found = item && locateInCut(item.text, it.quote);
+          return `<li><b>${it.cutIndex + 1}번 장면</b> “${escapeHtml(it.quote)}” — ${escapeHtml(it.problem)} → ${escapeHtml(it.suggestion)}${found ? '' : ' <span class="meta">(고친 글 기준이라 위 원문에는 밑줄이 없어요)</span>'}</li>`;
+        }).join('')}</ul>` : '<div class="meta">줄 모양으로 읽힌 지적이 없어요. 아래 원본 답변을 보세요.</div>'}${parseFullScriptReview(latestReview.raw).summary ? `<div><b>총평:</b> ${escapeHtml(parseFullScriptReview(latestReview.raw).summary)}</div>` : ''}<details><summary class="meta">AI 원본 답변 보기</summary><div class="meta" style="white-space:pre-wrap">${escapeHtml(latestReview.raw)}</div></details></details>`
+      : '';
     const toolbarHtml = `<div class="fs-toolbar">
-      <div class="meta">✏️ 각 단락 아래 편집 칸에서 어색한 문장을 직접 고치고 <b>AI 즉각 피드백</b>을 받아 보세요. (수정본 <b id="fs-edited-cnt">${editedCount}</b>개)</div>
-      ${isDraft ? `<button type="button" class="fs-btn apply" id="btn-fs-apply-all"${editedCount ? '' : ' disabled'}>✅ 수정한 대본 한 번에 시트에 반영</button>` : '<span class="meta">초안 시트에서만 실제 대본 덮어쓰기 가능</span>'}
-    </div>`;
+      <div class="meta">✏️ 각 단락 아래 편집 칸에서 어색한 문장을 직접 고치고 <b>적용해도 될까요? (AI 확인)</b>를 받은 뒤에만 시트에 반영할 수 있어요. (수정본 <b id="fs-edited-cnt">${editedCount}</b>개)</div>
+      <div class="fs-toolbar-btns">
+        <button type="button" class="fs-btn primary" id="btn-fs-review">🔁 전체 대본 AI 다시 보기</button>
+        ${isDraft ? `<button type="button" class="fs-btn apply" id="btn-fs-apply-all"${editedCount ? '' : ' disabled'}>✅ AI 확인 받은 수정만 한 번에 시트에 반영</button>` : '<span class="meta">초안 시트에서만 실제 대본 덮어쓰기 가능</span>'}
+      </div>
+    </div>
+    <div class="fs-legend"><span>짚은 티 <b>${tellsAll.length}</b>곳 형광펜${tellBreakdown ? ` (${tellBreakdown})` : ''}</span><span><mark class="tell">노랑</mark> 검사기가 짚은 곳</span><span><mark class="tell tell-pair">분홍</mark> 대표님이 전에 고친 말</span><span><mark class="tell tell-ai">하늘색 밑줄</mark> AI 전체 검수</span><span class="meta">(칠한 곳에 마우스를 올리면 이유가 보여요)</span></div>
+    <div id="fs-review-status" class="meta"></div>
+    ${reviewPanelHtml}`;
     const itemsHtml = scriptCuts.map((item) => {
       const k = String(item.cutIndex);
       const savedDraft = edits[k] || '';
@@ -505,35 +574,46 @@ function cutRhythm(row, report, oursUrl = (x) => x, ver = (x) => x, refs = [], {
       const diffLabel = diffSyl === 0 ? '' : ` · 원문 대비 ${diffSyl > 0 ? '+' : ''}${diffSyl}자`;
       const estSec = Math.round((curSyl / 4.2) * 10) / 10;
       const suggested = fb?.feedback ? extractSuggested(fb.feedback) : '';
+      const cutTells = tellsAll.filter((f) => f.cutIndex === item.cutIndex);
+      const origHtml = markTells(item.text, [...cutTells, ...aiMarksFor(item)]);
+      const checkedDraft = fb?.draft || '';
+      const canApply = isEdited && checkedDraft && checkedDraft === val.trim();
+      const verdict = fb?.feedback ? parseScriptVerdict(fb.feedback) : '';
+      const verdictCls = verdict === '그대로 적용' ? ' v-ok' : verdict === '고쳐서 적용' ? ' v-mid' : verdict === '원문 유지' ? ' v-bad' : '';
+      const draftTellsHere = checkedDraft
+        ? findNarrationTells(allTexts.map((t, i) => (i === item.cutIndex ? checkedDraft : (edits[String(i)] || t))), { pairs: fixPairs }).findings.filter((f) => f.cutIndex === item.cutIndex)
+        : [];
+      const draftMarksHtml = `<div class="fs-draftmarks" data-fs-draft-marks="1"${checkedDraft ? '' : ' style="display:none"'}><span class="meta">AI 확인한 고친 글 — 짚은 티 <b data-fs-draft-cnt="1">${draftTellsHere.length}</b>곳 (노랑·분홍으로 칠함)</span><div data-fs-draft-html="1">${markTells(checkedDraft, draftTellsHere)}</div></div>`;
       const threadHtml = Array.isArray(fb?.thread) && fb.thread.length
         ? `<div class="fs-thread" data-fs-thread="1">${fb.thread.map((turn) => (turn.role === 'student'
             ? `<div class="fs-thread-s"><b>🙋 대표님:</b> ${escapeHtml(turn.text)}</div>`
             : `<div class="fs-thread-t"><b>🤖 코치 답변:</b>${renderAnswerBody(turn.text)}</div>`)).join('')}</div>`
         : '<div class="fs-thread" data-fs-thread="1" style="display:none"></div>';
-      return `<div class="fs-item${isEdited ? ' is-edited' : ''}" data-fs-cut="${item.cutIndex}" data-fs-orig="${escapeHtml(item.text)}">
+      return `<div class="fs-item${isEdited ? ' is-edited' : ''}" data-fs-cut="${item.cutIndex}" data-fs-orig="${escapeHtml(item.text)}" data-fs-checked="${escapeHtml(checkedDraft)}">
         <div class="fs-head">
           <span class="t">${escapeHtml(item.t)}초 · ${item.cutIndex + 1}번 장면</span>
           ${item.voiceEn.length ? `<span class="meta">🎧 ${escapeHtml(item.voiceEn.join(', '))}</span>` : ''}
           <span class="ok" data-fs-badge="1"${isEdited ? '' : ' style="display:none"'}>수정됨</span>
         </div>
-        <div class="fs-orig" data-fs-orig-view="1">${escapeHtml(item.text)}</div>
+        <div class="fs-orig" data-fs-orig-view="1">${origHtml}</div>
         <div class="fs-editor">
           <textarea class="fs-textarea" rows="2" data-fs-input="1" placeholder="여기서 어색한 부분을 직접 고쳐 보세요...">${escapeHtml(val)}</textarea>
           <div class="fs-actions">
-            <button type="button" class="fs-btn primary" data-fs-fb-btn="1">🤖 AI 즉각 피드백</button>
+            <button type="button" class="fs-btn primary" data-fs-fb-btn="1">🤖 적용해도 될까요? (AI 확인)</button>
             <button type="button" class="fs-btn" data-fs-save-btn="1">💾 수정본 저장</button>
-            ${isDraft ? `<button type="button" class="fs-btn apply" data-fs-apply-btn="1"${isEdited ? '' : ' style="display:none"'}>✅ 이 장면 시트에 반영</button>` : ''}
+            ${isDraft ? `<button type="button" class="fs-btn apply" data-fs-apply-btn="1"${canApply ? '' : ' style="display:none"'}>✅ 이 장면 시트에 반영</button>` : ''}
             <button type="button" class="fs-btn" data-fs-reset-btn="1"${isEdited ? '' : ' style="display:none"'}>↩ 원문으로</button>
             <span class="fs-stats" data-fs-stats="1">한글 ${curSyl}자 · 약 ${estSec}초${diffLabel}</span>
           </div>
           <div class="fs-fb${fb?.feedback ? ' open' : ''}" data-fs-fb-box="1">
             <div class="fs-fb-head">
-              <b>🤖 AI 대본 편집 피드백${fb?.model ? ` <span class="meta">(${escapeHtml(fb.model)})</span>` : ''}</b>
+              <b>🤖 AI 확인 결과${fb?.model ? ` <span class="meta">(${escapeHtml(fb.model)})</span>` : ''}</b> <span class="fs-verdict${verdictCls}" data-fs-verdict="1"${verdict ? '' : ' style="display:none"'}>판정: ${escapeHtml(verdict)}</span>
               <div style="display:flex;gap:6px;align-items:center">
                 <button type="button" class="fs-btn" data-fs-use-suggest="1" data-suggest="${escapeHtml(suggested)}"${suggested ? '' : ' style="display:none"'}>📋 제안 문장 편집 칸에 넣기</button>
               </div>
             </div>
-            <div data-fs-fb-body="1">${fb?.feedback ? renderAnswerBody(fb.feedback) : ''}</div>
+            ${draftMarksHtml}
+            <div data-fs-fb-body="1">${fb?.feedback ? renderAnswerBody(stripScriptVerdictLine(fb.feedback)) : ''}</div>
             ${threadHtml}
             <div class="fs-follow">
               <input type="text" data-fs-follow-input="1" placeholder="피드백에 이어서 물어보기 (예: 12글자는 빼고 싶은데 괜찮을까?)">
@@ -585,7 +665,7 @@ export function renderBlindReviewCard(br, checkLabels = BLIND_REVIEW_CHECKS) {
   return `<div class="card" id="sec-blind-review" style="border-left:3px solid ${pass ? 'var(--ok)' : 'var(--bad)'};margin:12px 0"><div style="font-weight:800;margin-bottom:6px">👁 백지 눈 검수 — ${pass ? '통과' : '고칠 것 있음'}</div>${meta ? `<div class="meta">${meta}</div>` : ''}<ul style="margin:6px 0 0 4px;list-style:none;padding:0">${items}</ul>${findingsHtml}</div>`;
 }
 
-export function renderTransformSheetPage(sheet, report, problems = [], { assetVersion = '', refReports = [], blockers = null, warnings = null, cases = null, study = null, reviewItems = [] } = {}) {
+export function renderTransformSheetPage(sheet, report, problems = [], { assetVersion = '', refReports = [], blockers = null, warnings = null, cases = null, study = null, reviewItems = [], fixPairs = [] } = {}) {
   const sid = String(sheet.episodeId || sheet.sourceVideoId || '');
   const id = encodeURIComponent(sid);
   const srcId = sheet.sourceVideoId ? encodeURIComponent(sheet.sourceVideoId) : '';
@@ -688,7 +768,7 @@ export function renderTransformSheetPage(sheet, report, problems = [], { assetVe
   <div class="sheet-col"><h4>경쟁</h4>${comp ? `<div class="imgs">${comp}</div>` : ''}<div>${escapeHtml(r.competitor?.text)}</div>${r.key === 'package' ? packageCompetitor(report) : ''}${r.competitor?.quote ? `<div class="q">“${escapeHtml(r.competitor.quote)}”</div>` : ''}</div>
   <div class="sheet-col ours"><h4>우리</h4>${ours ? `<div class="imgs">${ours}</div>` : ''}<div>${escapeHtml(r.ours?.text)}</div>${titleBox}${r.key === 'package' ? packageOurs(r.ours) : ''}</div>
   <div class="sheet-why">${r.origin ? `출처: <b>${{ competitor: '경쟁 구조를 가져옴', mixed: '섞음', ours: '우리가 새로 만듦' }[r.origin] || escapeHtml(r.origin)}</b> — ${escapeHtml(r.originReason || '')}<br>` : ''}왜 바꿨나: ${escapeHtml(r.why)}${evFold}</div>
-</div>${r.key === 'visual' ? cutRhythm(r, report, oursUrl, ver, refReports, { isWide, study, isDraft }) : ''}`;
+</div>${r.key === 'visual' ? cutRhythm(r, report, oursUrl, ver, refReports, { isWide, study, isDraft, fixPairs }) : ''}`;
   };
 
   // ── 승인에 필요한 것: AI 추천 → 제목 고르기 → 썸네일 고르기 → 승인 버튼 ──
@@ -935,6 +1015,25 @@ export function renderTransformSheetPage(sheet, report, problems = [], { assetVe
       var q=str.match(/(?:^|\\n)>\\s*([^\\n]{8,})/);
       return q&&q[1]?q[1].trim().replace(/^["'“”]|["'“”]$/g,''):'';
     }
+    function fsMarkHtml(text,list){
+      var t=String(text||'');
+      var arr=(list||[]).filter(function(f){return f&&f.end>f.start&&f.start>=0&&f.end<=t.length;}).sort(function(a,b){return a.start-b.start||b.end-a.end;});
+      var spans=[];
+      arr.forEach(function(f){
+        var tip=f.label+': '+f.reason;
+        var last=spans[spans.length-1];
+        if(last&&f.start<last.end){last.end=Math.max(last.end,f.end);if(last.tips.indexOf(tip)<0)last.tips.push(tip);}
+        else spans.push({start:f.start,end:f.end,check:f.check,tips:[tip]});
+      });
+      var out='';var pos=0;
+      spans.forEach(function(s){
+        out+=fsEsc(t.slice(pos,s.start));
+        out+='<mark class="tell tell-'+fsEsc(s.check)+'" title="'+fsEsc(s.tips.join(String.fromCharCode(10))).replace(/"/g,'&quot;')+'">'+fsEsc(t.slice(s.start,s.end))+'</mark>';
+        pos=s.end;
+      });
+      return out+fsEsc(t.slice(pos));
+    }
+    function fsVerdictCls(v){return v==='그대로 적용'?' v-ok':(v==='고쳐서 적용'?' v-mid':(v==='원문 유지'?' v-bad':''));}
     function fsHangulCount(s){
       var m=String(s||'').match(/[가-힣]/g);
       return m?m.length:0;
@@ -958,7 +1057,7 @@ export function renderTransformSheetPage(sheet, report, problems = [], { assetVe
       var resetBtn=item.querySelector('[data-fs-reset-btn]');
       if(resetBtn)resetBtn.style.display=edited?'':'none';
       var applyBtn=item.querySelector('[data-fs-apply-btn]');
-      if(applyBtn)applyBtn.style.display=edited?'':'none';
+      if(applyBtn)applyBtn.style.display=(edited&&val===(item.dataset.fsChecked||''))?'':'none';
       var stats=item.querySelector('[data-fs-stats]');
       if(stats){
         var curSyl=fsHangulCount(val);
@@ -987,13 +1086,32 @@ export function renderTransformSheetPage(sheet, report, problems = [], { assetVe
     secScript.addEventListener('click',function(e){
       var allBtn=e.target&&e.target.closest?e.target.closest('#btn-fs-apply-all'):null;
       if(allBtn&&!allBtn.disabled){
-        if(!confirm('수정한 대본을 실제 비교 시트에 모두 반영할까요?'))return;
+        if(!confirm('AI 확인(적용해도 될까요?)을 받은 수정만 실제 비교 시트에 반영하고, 받지 않은 장면은 건너뜁니다. 계속할까요?'))return;
         allBtn.disabled=true;
         allBtn.textContent='⏳ 반영 중...';
         fetch('/api/creator-study-apply-script',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({videoId:sid})})
           .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'반영 실패');return d;});})
-          .then(function(){location.reload();})
-          .catch(function(err){alert(err.message||'반영 중 오류가 발생했습니다');allBtn.disabled=false;allBtn.textContent='✅ 수정한 대본 한 번에 시트에 반영';});
+          .then(function(d){
+            var sk=d&&d.skippedCount?d.skippedCount:0;
+            if(sk)alert('AI 확인을 받은 '+(d.appliedCount||0)+'개 장면만 반영했어요. AI 확인을 받지 않은 '+sk+'개 장면은 건너뛰었어요.');
+            location.hash='sec-script';location.reload();
+          })
+          .catch(function(err){alert(err.message||'반영 중 오류가 발생했습니다');allBtn.disabled=false;allBtn.textContent='✅ AI 확인 받은 수정만 한 번에 시트에 반영';});
+        return;
+      }
+      var rvBtn=e.target&&e.target.closest?e.target.closest('#btn-fs-review'):null;
+      if(rvBtn&&!rvBtn.disabled){
+        rvBtn.disabled=true;
+        rvBtn.textContent='⏳ 대본 전체를 AI가 읽는 중... (최대 1분)';
+        fetch('/api/creator-study-tutor',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({videoId:sid,mode:'review_full_script'})})
+          .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'전체 대본 검토 실패');return d;});})
+          .then(function(){location.hash='sec-script';location.reload();})
+          .catch(function(err){
+            var st=document.getElementById('fs-review-status');
+            if(st)st.innerHTML='<span class="bad">'+fsEsc(err.message||'전체 대본 검토에 실패했습니다.')+'</span>';
+            rvBtn.disabled=false;
+            rvBtn.textContent='🔁 전체 대본 AI 다시 보기';
+          });
         return;
       }
       var item=e.target&&e.target.closest?e.target.closest('.fs-item'):null;
@@ -1032,7 +1150,7 @@ export function renderTransformSheetPage(sheet, report, problems = [], { assetVe
         applyBtn.textContent='⏳ 반영 중...';
         fetch('/api/creator-study-apply-script',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({videoId:sid,cutIndex:cutIndex,text:txt2})})
           .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'반영 실패');return d;});})
-          .then(function(){location.reload();})
+          .then(function(){location.hash='sec-script';location.reload();})
           .catch(function(err){alert(err.message||'반영 실패');applyBtn.disabled=false;applyBtn.textContent='✅ 이 장면 시트에 반영';});
         return;
       }
@@ -1051,24 +1169,35 @@ export function renderTransformSheetPage(sheet, report, problems = [], { assetVe
         var threadEl=item.querySelector('[data-fs-thread]');
         var sgBtn=item.querySelector('[data-fs-use-suggest]');
         fbBtn.disabled=true;
-        fbBtn.textContent='⏳ AI 피드백 받는 중...';
+        fbBtn.textContent='⏳ AI가 확인하는 중...';
         if(fbBox)fbBox.classList.add('open');
-        if(fbBody)fbBody.innerHTML='<span class="meta">⏳ 입말 흐름·맞춤법·앞뒤 컷 연결을 확인하고 있습니다...</span>';
+        if(fbBody)fbBody.innerHTML='<span class="meta">⏳ 짚은 티·입말 흐름·맞춤법·앞뒤 장면 연결을 확인하고 있습니다...</span>';
         fetch('/api/creator-study-tutor',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({videoId:sid,mode:'feedback_script_edit',cutIndex:cutIndex,draft:draft})})
           .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'피드백 생성 실패');return d;});})
           .then(function(data){
+            item.dataset.fsChecked=draft;
             fsSyncItem(item);
-            if(fbBody)fbBody.innerHTML=fsFormatMd(data.feedback||'');
+            if(fbBody)fbBody.innerHTML=fsFormatMd(data.feedbackBody!=null?data.feedbackBody:(data.feedback||''));
+            var vEl=item.querySelector('[data-fs-verdict]');
+            if(vEl){vEl.textContent=data.verdict?('판정: '+data.verdict):'';vEl.className='fs-verdict'+fsVerdictCls(data.verdict||'');vEl.style.display=data.verdict?'':'none';}
+            var dmBox=item.querySelector('[data-fs-draft-marks]');
+            if(dmBox){
+              dmBox.style.display='';
+              var dmHtml=dmBox.querySelector('[data-fs-draft-html]');
+              if(dmHtml)dmHtml.innerHTML=fsMarkHtml(draft,data.draftTells||[]);
+              var dmCnt=dmBox.querySelector('[data-fs-draft-cnt]');
+              if(dmCnt)dmCnt.textContent=String((data.draftTells||[]).length);
+            }
             if(threadEl){threadEl.innerHTML='';threadEl.style.display='none';}
             var sgText=fsExtractSuggest(data.feedback||'');
             if(sgBtn){sgBtn.dataset.suggest=sgText;sgBtn.style.display=sgText?'':'none';}
             fbBtn.disabled=false;
-            fbBtn.textContent='🤖 AI 즉각 피드백';
+            fbBtn.textContent='🤖 적용해도 될까요? (AI 확인)';
           })
           .catch(function(err){
             if(fbBody)fbBody.innerHTML='<span class="bad">'+fsEsc(err.message||'AI 피드백을 불러오지 못했습니다.')+'</span>';
             fbBtn.disabled=false;
-            fbBtn.textContent='🤖 AI 즉각 피드백';
+            fbBtn.textContent='🤖 적용해도 될까요? (AI 확인)';
           });
         return;
       }

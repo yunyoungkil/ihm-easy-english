@@ -184,7 +184,24 @@
 - AI 티 원인이라고 말한 것: [00:00] "항상 어색하고 어설프다" / [00:22] "예쁜 여자 고화질이라고 써 놓고 왜 이상한 이미지가"
 - AI 티를 뺀 방법: [05:07] "단순히 키워드를 나열하는게 아니라 실제 사진 작가들이 쓰는 전문 용어와 기법"으로 구체화
 - 사람 손이 들어간 곳: 없음
-- 화면으로만 보여 줬을 것: [01:03]~[04:27] 각 프롬프트 입력창과 생성 결과 비교(정확한 영문 프롬프트는 화면에만)
+- 화면으로만 보여 줬을 것: ~~[01:03]~[04:27] 각 프롬프트 입력창과 생성 결과 비교~~ → 11/29 화면 확인(아래 보충)으로 채움
+- **11/29 화면 보충** (5초 간격 장면 67장 + 결과 장면 8장 직접 봄, 자막은 다시 안 읽음. 영상 2025-07-16 공개, 11/29 조회 12,717):
+  - **고치기 전·후 비교는 영상에 없다.** "예쁜 여자, 고화질"(00:22)은 말로만 하고 그 결과를 보여 주지 않았다. 화면에 나온 결과는 전부 '고친 뒤' 지시문의 결과 4장씩뿐이라, 용어를 넣어서 나아졌다는 근거는 영상 안에 없다. 앞 1분은 Midjourney 탐색 화면(남의 작품)이다.
+  - **지시문 뼈대(화면 그대로)**: `[형식/주제], shot with [카메라] using [렌즈], [조명], [분위기]`. 예:
+    - (01:25) `Eye-Level shot of a beautiful woman sitting in a coffee shop, natural lighting, Canon EOS 5D Mark IV` → 결과 보임(카페 여성 4장)
+    - (01:40) `Low Angle shot of a confident businessman walking down the street, dramatic sky background, Sony Alpha a7 III with 24-70mm lens` → 결과 보임(노을 도심 남성 4장)
+    - (02:00) `Portrait of a young woman, shot with Canon EOS R5 using Canon RF 85mm f/1.2L USM lens, shallow depth of field, professional studio lighting`
+    - (02:25) `Breathtaking landscape photography, shot with Sony Alpha a7R IV using Sony FE 16-35mm f/2.8 GM lens, wide-angle perspective, golden hour lighting, tripod stable shot` → 결과 보임(산·숲 노을 4장)
+    - (02:50) `Beautiful woman walking in the park, shot with Canon EOS 5D Mark IV using Canon EF 24-70mm f/2.8L II USM lens, bright sunny day, hard shadows, vibrant colors, high contrast`
+    - (03:00) `Romantic couple portrait, shot with Sony a7 III using Sony FE 85mm f/1.8 lens, golden hour lighting, soft warm glow, rim lighting on hair, dreamy atmosphere`
+    - (03:20) `Happy family portrait, shot with Canon EOS R5 using Canon RF 85mm f/1.2L USM lens, bright and airy atmosphere, high-key lighting, soft shadows, pastel color palette, cheerful mood` → 결과 보임(가족 4장)
+    - (03:30) `Vintage fashion portrait, shot with Fujifilm X-T4 using XF 56mm f/1.2 R lens, vintage and nostalgic mood, warm film grain, faded colors, retro styling, 1970s aesthetic`
+    - (03:50) `Film still of a detective walking down a rainy street at night, shot with ARRI Alexa Mini using Cooke S4/i 50mm lens, cinematic composition, dramatic lighting, color graded`
+    - (04:05) `Fashion editorial photograph of a model in haute couture dress, shot with Hasselblad X1D II using XCD 90mm f/3.2 lens, studio strobe lighting, high fashion styling, Vogue magazine quality`
+    - (04:30) `Portrait of a distinguished gentleman, shot with Canon EOS 5D Mark IV using Canon EF 85mm f/1.2L II USM lens, Rembrandt lighting setup, dramatic triangle of light on cheek, professional studio` → 결과 보임(노신사 4장)
+    - (04:40) `Dramatic character portrait, shot with Leica SL2 using Summilux-SL 50mm f/1.4 lens, split lighting technique, half face in shadow, high contrast, film noir atmosphere, black and white`
+  - **표 6장(각 10줄, 영어 + 한국어 뜻)**: 카메라 각도(Eye-Level·Bird's Eye·Worm's Eye·High·Low·Dutch·Side·Three-Quarter·Over-the-Shoulder·Profile), 카메라+렌즈 조합(소니·캐논·니콘·후지·라이카·파나소닉·하셀블라드 10종), 카메라 조명(조합 + bright sunny day·golden hour·overcast sky·harsh midday sun·soft morning light·dramatic storm clouds·dappled sunlight·blue hour·backlit·soft diffused light), 분위기(조합 + dark and moody·bright and airy·vintage and nostalgic·clean and minimal·elegant and sophisticated·dramatic and intense·warm and cozy·cold and stark·playful and colorful·luxurious), 이미지 형식(film still·polaroid·professional headshot·candid street·fashion editorial·fine art·documentary·commercial product·architectural·lifestyle photography of), 전문 조명(Half rear·Rembrandt·Butterfly·Split·Rim·Key·Fill·Side·Top·Natural window lighting).
+  - **보인 결과의 인상(내 판단)**: 카페 여성·가족·노을 풍경은 구도·표정이 스톡 사진 평균(정면 미소, 가운데 배치, 노을 역광)이다. 카메라·렌즈 이름은 흐림 정도·색감만 바꾸고 평균 구도는 못 깼다. 렘브란트·스플릿처럼 **빛 모양을 말로 정한 줄**(삼각형 빛, 얼굴 반 그림자)이 결과에서 가장 분명히 달라 보였다.
 
 ## QV8omcNi2Zc | 브랜드 도적단 / 반토막AI | 상위 1% 고수들이 나노바나나로 상세페이지 이미지 만드는 법
 - 다루는 것: Midjourney·Seedream 4·Nano Banana Pro 세 모델의 장점을 이어 붙여(모델 얼굴 섞기 → 제품 합성 → 스타일 코드 입히기) 브랜드 감성 이미지를 만드는 워크플로. 후반은 강의 홍보.

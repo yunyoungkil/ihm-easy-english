@@ -30,7 +30,7 @@
 - [제작 규칙](production-rules.md) — 대상 시청자, 쇼츠·롱폼 글자 크기, TTS와 검수 원칙
 - [썸네일 전략](thumbnail-strategy.md) — 클릭 심리 원칙·사례집 활용·에피소드별 선택 맥락
 - [클릭 사례 모음](click-references.md) — 다른 분야·플랫폼 밖 클릭 사례 보관함 (`click-ref:`)
-- [AI 티 제거 제작 공예 조사 (2026-11-21)](ai-craft-research-2026-11-21.md) — 실사·영상·이미지 AI 티 원인 및 개선 공예
+- [AI 티 제거 제작 공예 조사 (2026-11-21)](ai-craft-research-2026-11-21.md) — 실사·영상·이미지 AI 티 원인 및 개선 공예 (11/29 디자이너 3인 판단 기준·레퍼런스 5축 분석 추가)
 - [레퍼런스 측정 기준](reference-measurements.md) — 경쟁 영상 컷·리듬·화면 실측 기준
 - [레퍼런스 영상 비주얼 분석 기록](visual-reference-analysis.md) — 경쟁/레퍼런스 화면 구성·모션 기법 누적
 - [영상 효과 50가지 참고 도구 상자](video-effects-toolbox-2026-11-23.md) — 촬영·편집·시간·빛/색 연출 자율 참고 서랍

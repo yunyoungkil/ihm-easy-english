@@ -1,0 +1,495 @@
+{
+  "schemaVersion": 1,
+  "videoId": "npdPnbXy0Ew",
+  "analyzedAt": "2026-11-29T14:21:35.154Z",
+  "model": "gemini-3.5-flash",
+  "windowSeconds": 32,
+  "meta": {
+    "videoId": "npdPnbXy0Ew",
+    "title": "외국인 귀에 들리는 새해 인사｜Happy New Ear #영어",
+    "channelId": "UC5ZdXzoNuqq8bcuI_e_r9Sw",
+    "channelTitle": "유캔두잉",
+    "publishedAt": "2025-12-30T11:01:36Z",
+    "viewCount": 49152,
+    "likeCount": 439,
+    "commentCount": 28,
+    "durationSeconds": 32,
+    "thumbnail": "https://i.ytimg.com/vi/npdPnbXy0Ew/maxresdefault.jpg",
+    "description": "",
+    "tags": []
+  },
+  "subscriberCount": 19300,
+  "viewsPerSubscriber": 2.55,
+  "outlierRatio": null,
+  "ratioMethod": "peer-median-views-v2",
+  "ratioStatus": "hold",
+  "ratioReason": "채널의 가장 최근 업로드가 48일 전이라 비교 기준이 낡아 판정 보류",
+  "ratioComputedAt": "2026-11-29T14:20:32.822Z",
+  "ratioDenominator": null,
+  "ratioPeerCount": 0,
+  "channelPeers": [
+    {
+      "videoId": "chg_y1Pw9dQ",
+      "title": "이거 하나 알면 영어 발음 확 좋아져요! #영어공부",
+      "viewCount": 5723,
+      "durationSeconds": 23,
+      "publishedAt": "2026-03-10"
+    },
+    {
+      "videoId": "V0g29N95MyI",
+      "title": "Tempted는 템트? 템티드? | 영어 -ed 발음! #영어공부",
+      "viewCount": 7805,
+      "durationSeconds": 27,
+      "publishedAt": "2026-07-23"
+    },
+    {
+      "videoId": "9TFh9yBt7qo",
+      "title": "영단어 진짜 효과적으로 외우는 방법!",
+      "viewCount": 9272,
+      "durationSeconds": 24,
+      "publishedAt": "2026-10-08"
+    },
+    {
+      "videoId": "a4RrcuYKU58",
+      "title": "영어 강사들이 무조건 추천하는 곡! as~as 문법, 이 노래 하나로 끝!",
+      "viewCount": 14412,
+      "durationSeconds": 24,
+      "publishedAt": "2026-08-11"
+    },
+    {
+      "videoId": "ahXpASc_KBI",
+      "title": "영어로 “I’m good” 뜻 잘못 알면 생기는 일!",
+      "viewCount": 22641,
+      "durationSeconds": 15,
+      "publishedAt": "2026-06-30"
+    }
+  ],
+  "outlierRatioBasis": "api-channel-recent-50-v2",
+  "sources": {
+    "transcript": {
+      "ok": true,
+      "lines": 10,
+      "language": "en"
+    },
+    "comments": {
+      "ok": true,
+      "count": 25
+    },
+    "thumbnail": true,
+    "video": {
+      "analyzedSeconds": 32
+    }
+  },
+  "speech": {
+    "source": "transcript-api",
+    "quality": "low",
+    "kind": "short",
+    "sentences": 19,
+    "stats": {
+      "sentences": 19,
+      "lengthSum": 216,
+      "lengthMedian": 11,
+      "endings": {
+        "question": 0,
+        "command": 0,
+        "geodeunyo": 0,
+        "janhayo": 0,
+        "neyo": 0,
+        "ndeyo": 0,
+        "jyo": 0,
+        "hapsyo": 0,
+        "haeyo": 0,
+        "other": 19
+      },
+      "jointMid": 0,
+      "jointEnd": 0,
+      "fillers": {
+        "자": 0,
+        "그래서": 0,
+        "그런데": 0,
+        "근데": 0,
+        "그러면": 0,
+        "여러분": 0,
+        "이게": 0,
+        "그냥": 0,
+        "진짜": 0,
+        "되게": 0,
+        "사실": 0,
+        "우리": 0,
+        "약간": 0
+      },
+      "dictFrameSentences": 0,
+      "meaningAfterSentences": 0,
+      "questionSentences": 0,
+      "pastConclusionSentences": 0
+    },
+    "qualityMetrics": {
+      "sentences": 19,
+      "hangulChars": 0,
+      "hangulRatio": 0,
+      "uniqueWordRatio": 0.65,
+      "uniqueSentenceRatio": 0.74
+    },
+    "windowSeconds": 32,
+    "hangulPerSec": 0,
+    "computedAt": "2026-11-29T14:21:28.280Z",
+    "note": "품질 낮음: 한글 0자(150자 미만), 한국어 글자 비율 0(0.7 미만), 고유 문장 비율 0.74(0.8 미만, 같은 문장 반복)"
+  },
+  "analysis": {
+    "click": {
+      "titleDevice": "새해 인사 발음에서 외국인이 느낄 수 있는 오해를 유머러스하게 제시하여 시청자의 호기심을 유발함",
+      "titleQuote": "외국인 귀에 들리는 새해 인사｜Happy New Ear #영어",
+      "thumbnailText": "외국인 귀에 들리는 새해 인사 Happy new year 하이, 해피 뉴 이얼!",
+      "thumbnailWordCount": 9,
+      "thumbnailVisual": "분홍색 털옷을 입고 묶은 머리를 한 여성이 정면을 바라보며 대사를 하는 모습",
+      "thumbnailVsTitle": "제목의 핵심 주제 텍스트와 영상 속 첫 대사 자막을 상단과 하단에 적어 주제를 재확인함",
+      "titleQuoteVerified": true
+    },
+    "opening": {
+      "first15s": "분홍 옷을 입은 사람의 'Happy new ear' 발음을 듣고 회색 옷을 입은 사람이 '새 귀를 축하한다고?'라며 바로잡아주는 1인 2역 상황극이 진행됨",
+      "quote": "Hi. Happy new year.",
+      "reasonToKeepWatching": "'Happy new ear'와 'Happy new year'의 발음 차이를 어떻게 다르게 설명할지 궁금증을 유발함",
+      "quoteVerified": true
+    },
+    "first3s": {
+      "what": "분홍색 옷을 입은 여성이 '하이, 해피 뉴 이얼!'이라고 인사를 하고 이어서 회색 옷의 여성이 의아한 표정을 지음",
+      "quote": "Hi. Happy new year.",
+      "quoteVerified": true
+    },
+    "flow": [
+      {
+        "start": 0,
+        "end": 5,
+        "what": "1인 2역 콩트 시작 - 잘못된 발음으로 'Happy new ear'라고 인사하자 상대방이 '새 귀를 축하한다고?'라며 어리둥절해함",
+        "quote": "Hi. Happy new year.",
+        "quoteVerified": true
+      },
+      {
+        "start": 6,
+        "end": 13,
+        "what": "발음 지적과 반응 - 'Ear'가 아니라 'Year'라고 해야 한다고 정정하자 상대방이 똑같은 발음 아니냐고 질문함",
+        "quote": "You have to say happy new year. Not ear.",
+        "quoteVerified": true
+      },
+      {
+        "start": 14,
+        "end": 24,
+        "what": "Year와 Ear 발음 구별법 설명 - Year는 목에서 울림이 느껴지는 소리, Ear는 깔끔한 이 소리임을 대조해 설명함",
+        "quote": "No, they're different. Ear like a little angry. You can feel it in your throat.",
+        "quoteVerified": true
+      },
+      {
+        "start": 25,
+        "end": 32,
+        "what": "한국어 연상 비유 및 깨달음 - '에스'가 아닌 '예스' 발음법에 비유하자 알아듣고 정확히 'Happy new YEAR!'라고 외침",
+        "quote": "It's simple. You say yes. Not s. Happy new year.",
+        "quoteVerified": true
+      }
+    ],
+    "visualMoments": [
+      {
+        "t": 0,
+        "what": "분홍 털옷 옷차림의 여성이 말함",
+        "purpose": "인사하는 대사 전달"
+      },
+      {
+        "t": 2,
+        "what": "회색 가디건 옷차림으로 인물 전환되며 귀 모양 이모지와 'Happy new 👂??' 자막 등장",
+        "purpose": "잘못 들린 발음에 대한 오해 상황 연출"
+      },
+      {
+        "t": 4,
+        "what": "손가락으로 본인 귀를 가리킴",
+        "purpose": "'ear(귀)' 발음을 오해했음을 시각적으로 표현"
+      },
+      {
+        "t": 5,
+        "what": "분홍 털옷 여성으로 다시 전환",
+        "purpose": "상대방의 오해에 긍정하는 반응 연출"
+      },
+      {
+        "t": 8,
+        "what": "회색 가디건 여성으로 전환되며 핑거스냅 연출 및 교정 자막 등장",
+        "purpose": "올바른 발음 지적 시작"
+      },
+      {
+        "t": 11,
+        "what": "손가락으로 귀를 가리키며 지적",
+        "purpose": "'ear' 발음이 아님을 강조"
+      },
+      {
+        "t": 12,
+        "what": "분홍 털옷 여성으로 전환되며 물음표 자막 등장",
+        "purpose": "두 발음이 같은 것 아니냐는 의문 연출"
+      },
+      {
+        "t": 14,
+        "what": "회색 가디건 여성으로 전환되며 손사래 침",
+        "purpose": "두 발음이 다르다는 점을 강하게 부정"
+      },
+      {
+        "t": 16,
+        "what": "Year 단어 및 설명 자막 띄움",
+        "purpose": "Year 발음 특징 설명 준비"
+      },
+      {
+        "t": 19,
+        "what": "손가락으로 목을 가리킴",
+        "purpose": "발음할 때 목에서 일어나는 울림 조종 부위 강조"
+      },
+      {
+        "t": 20,
+        "what": "'Year!' 붉은색 글자와 불꽃 효과 그래픽 등장",
+        "purpose": "목을 긁거나 세게 내는 발음 느낌 시각화"
+      },
+      {
+        "t": 21,
+        "what": "'Ear' 글자와 반짝이는 그래픽 등장",
+        "purpose": "깔끔하고 맑은 소리 느낌 시각화"
+      },
+      {
+        "t": 24,
+        "what": "손가락 튕기는 제스처",
+        "purpose": "쉽게 이해할 수 있는 팁 제시 신호"
+      },
+      {
+        "t": 25,
+        "what": "'yes' vs 'es' 비교 자막 등장",
+        "purpose": "한국인이 익숙한 단어 발음 비유 제공"
+      },
+      {
+        "t": 28,
+        "what": "분홍 털옷 여성으로 전환되어 깨달은 표정으로 'Happy new YEAR!!' 자막 제시",
+        "purpose": "교정된 발음을 신나게 적용하며 마무리"
+      }
+    ],
+    "ending": {
+      "what": "발음 구분법을 깨달은 인물이 정확한 발음으로 'Happy new YEAR!!'라고 크게 외치며 콩트가 종료됨",
+      "quote": "Happy new year.",
+      "quoteVerified": true
+    },
+    "viewerReaction": {
+      "resonated": [
+        {
+          "point": "해피뉴이어와 해피뉴이어의 한글 표기 차이로 쉽게 구별한 설명에 공감함",
+          "quote": "해피뉴2얼 O 해피뉴E얼 X",
+          "quoteVerified": true
+        }
+      ],
+      "painPoints": [
+        {
+          "pain": "실제 원어민들이 알아듣는지 여부나 발음 구분의 필요성에 대한 의문",
+          "quote": "??? 직장동료 원어민들 다 알아듣던데. 배려해준건가?",
+          "quoteVerified": true
+        }
+      ],
+      "unanswered": [
+        {
+          "question": "영어 강사로서의 설명 방식에 대한 아쉬움이나 튜토리얼 정당성 문의",
+          "quote": "뭐지 😢 영어 강사가 만들 쇼츠는 아닌거같은데…",
+          "quoteVerified": true
+        }
+      ],
+      "vocabulary": [
+        {
+          "expression": "해피뉴2얼",
+          "quote": "해피뉴2얼 O 해피뉴E얼 X",
+          "quoteVerified": true
+        }
+      ]
+    },
+    "infoCount": {
+      "count": 2,
+      "description": "Year(목 울림 sound, yes의 Y 발음)와 Ear(깔끔한 이 sound) 두 발음 소리의 차이를 신체 감각과 한국어 비유를 통해 비교 나열함",
+      "estimated": true
+    },
+    "captionStyle": {
+      "position": "화면 중앙 및 하단",
+      "size": "보통",
+      "highlightColor": "노란색, 빨간색",
+      "highlightMethod": "핵심 영단어 색상 변경 및 텍스트 이모지·불꽃 그래픽 효과 추가",
+      "textAmount": "한두 줄의 한국어/영어 대사 자막",
+      "changeTiming": "대사 및 1인 2역 인물 전환 타이밍에 맞춰 변경"
+    },
+    "audio": {
+      "hasMusic": true,
+      "mood": "경쾌하고 아기자기함",
+      "tempo": "보통",
+      "hasSoundEffects": true,
+      "soundEffectUse": "오해 상황의 띠용 소리, 손가락 튕기는 소리, 강조 시 뿅 효과음 사용",
+      "voiceVsMusic": "대사 목소리가 배경음악보다 훨씬 크고 명확하게 들림"
+    },
+    "storytelling": {
+      "hook": {
+        "t": 0,
+        "what": "Year를 Ear로 발음해서 '새 귀 축하해'로 알아듣는 유머 상황 연출",
+        "quote": "Hi. Happy new year.",
+        "type": "발음 오해 상황극 훅",
+        "quoteVerified": true
+      },
+      "curiosity": {
+        "opened": {
+          "t": 3,
+          "what": "Happy new ear라고 말했을 때 왜 귀를 축하하냐고 묻는지 문제 제기",
+          "quote": "Happy new year.",
+          "quoteVerified": true
+        },
+        "resolved": {
+          "t": 16,
+          "what": "Year와 Ear의 발음 차이를 목 울림과 깔끔한 이 소리로 설명해 해결",
+          "quote": "No, they're different. Ear like a little angry. You can feel it in your throat.",
+          "quoteVerified": true
+        }
+      },
+      "causality": {
+        "connected": true,
+        "summary": "잘못된 발음 해프닝으로 문제를 연 뒤, 신체 감각 설명과 쉬운 비유(yes/es)를 거쳐 바른 발음 완성으로 이어짐",
+        "examples": [
+          {
+            "t": 25,
+            "what": "yes와 es의 비유를 들려주자 곧바로 정확한 발음을 익힘",
+            "quote": "It's simple. You say yes. Not s. Happy new year.",
+            "quoteVerified": true
+          }
+        ]
+      },
+      "openLoops": [],
+      "patternBreaks": [
+        {
+          "t": 20,
+          "what": "Year 발음 시 텍스트에 빨간 불꽃 효과와 함께 강한 울림 연출",
+          "quote": "Ear.",
+          "quoteVerified": true
+        }
+      ],
+      "viewerActions": [],
+      "evidence": [
+        {
+          "t": 19,
+          "what": "목을 직접 손가락으로 가리키며 목구멍 울림을 느껴보라고 신체적 위치를 보여줌",
+          "quote": "You can feel it in your throat.",
+          "quoteVerified": true
+        }
+      ],
+      "payoff": {
+        "t": 28,
+        "what": "처음 잘못 발음했던 인물이 깨닫고 올바른 발음 'YEAR!!'를 외치며 마무리",
+        "quote": "Happy new year.",
+        "quoteVerified": true
+      }
+    },
+    "links": [
+      {
+        "cause": "Year와 Ear 발음 구별법 설명",
+        "reaction": "해피뉴2얼과 해피뉴E얼 표기로 직관적 요약 댓글 작성",
+        "quote": "해피뉴2얼 O 해피뉴E얼 X",
+        "quoteVerified": true
+      },
+      {
+        "cause": "1인 2역 유머 콩트 연기",
+        "reaction": "출연자의 1인 2역 연기와 모습에 대한 호평 댓글",
+        "quote": "내용은 모르겠고 일단 귀여우시네요 ! ㅎㅎ",
+        "quoteVerified": true
+      }
+    ],
+    "whyOutlierVsChannel": "새해 시즌성 이슈와 함께 한국인이 흔히 겪는 발음 오해(Year vs Ear)를 1인 2역 콩트 형태로 유머러스하게 풀어내 높은 호응을 얻었다.",
+    "teachesAdultEnglishSounds": true,
+    "teachesAdultEnglishSoundsReason": "한국인 성인이 헷갈리기 쉬운 Year와 Ear의 첫소리 발음 차이 및 소리 내는 법(목 울림, yes/es 비유)을 직접 가르쳐 주는 원본 영상이다.",
+    "forUs": {
+      "adopt": "'예스(yes)'와 '에스(es)'처럼 익숙한 단어를 비교 도구로 삼아 영단어 Y 소리의 조진 방식을 직관적으로 이해시키는 기법",
+      "differentiate": "감정적 묘사('화난 사람처럼')에 그치지 않고, 입모양과 혀 위치 등 음성학적 소리 원리를 시니어 시청자 눈높이에 맞춰 정확히 짚어주기"
+    }
+  },
+  "quoteCheck": {
+    "checked": 21,
+    "verified": 21,
+    "unverified": 0
+  },
+  "pacing": {
+    "count": 6,
+    "medianGapSeconds": 3.8,
+    "perMinute": 11.3,
+    "times": [
+      2.4,
+      4.8,
+      15.8,
+      20.9,
+      20.9,
+      24.7,
+      25.4
+    ],
+    "source": "ffmpeg 장면 전환 감지(코드)"
+  },
+  "frames": [
+    {
+      "t": 0,
+      "file": "0.jpg"
+    },
+    {
+      "t": 2,
+      "file": "2.jpg"
+    },
+    {
+      "t": 4,
+      "file": "4.jpg"
+    },
+    {
+      "t": 5,
+      "file": "5.jpg"
+    },
+    {
+      "t": 8,
+      "file": "8.jpg"
+    },
+    {
+      "t": 11,
+      "file": "11.jpg"
+    },
+    {
+      "t": 12,
+      "file": "12.jpg"
+    },
+    {
+      "t": 16,
+      "file": "16.jpg"
+    },
+    {
+      "t": 19,
+      "file": "19.jpg"
+    },
+    {
+      "t": 21,
+      "file": "21.jpg"
+    },
+    {
+      "t": 24,
+      "file": "24.jpg"
+    },
+    {
+      "t": 28,
+      "file": "28.jpg"
+    }
+  ],
+  "framesError": null,
+  "usage": {
+    "promptTokenCount": 7119,
+    "candidatesTokenCount": 3132,
+    "totalTokenCount": 13581,
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 2909
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 3110
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1100
+      }
+    ],
+    "thoughtsTokenCount": 3330,
+    "serviceTier": "standard"
+  }
+}

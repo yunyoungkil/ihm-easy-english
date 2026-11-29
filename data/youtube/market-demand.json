@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-28T16:00:49.652Z",
+  "generatedAt": "2026-11-29T16:01:00.887Z",
   "note": "market_demand_score = 50 * (영상의 누적 조회수 / 같은 채널·같은 형식 최근 영상 조회수 중앙값, 자기 제외, 방식 peer-median-views-v2)의 중앙값, 공개 7일 미만은 측정 중이고 채널이 멈췄거나 비교 영상이 적으면 판정 보류라 점수에 넣지 않는다, 채널별 비율은 5배에서 캡. 50 = 그 채널의 평균적인 영상과 같은 성과, 50 초과 = 그 채널 기준으로도 이례적으로 잘된 주제. 같은 채널·같은 형식 영상끼리만 누적 조회수를 비교하므로 채널 크기와 쇼츠·롱폼 차이는 분모에서 이미 맞춰진다. 비교 영상은 공개 7일 이상만 쓰고, 이 영상이 비교 영상보다 어리면 값이 낮게 잡힌다. 옛 방식(ratioMethod 칸 없음, 하루 평균 비교)으로 저장된 값은 새 값과 섞어 비교하지 않는다. 채널 크기 효과를 최대한 제거하기 위해 채널별 자체 기준선 대비 비율로만 비교함(우리 채널과 비슷한 구독자 100,000명 이하 채널만 포함). 표본 3개 미만은 `confidence: \"low\"`로 표시함. --keyword=로 특정 후보 아이디어만 골라 확인 가능(기존 키워드는 보존, upsert). opportunityScore = marketDemandScore / log10(totalResults+10) — 수요가 높아도 이미 포화된(totalResults 큰) 키워드는 할인함. 정밀 계산이 아니라 대략적인 경쟁 밀도 보정이니 참고용으로만 쓸 것. titlePatterns = 그 채널 기준으로 이례적으로(outlierRatio≥1.5) 잘 된 영상들의 제목에서 2회 이상 반복된 단어 — 무슨 주제를 다룰지가 아니라 어떤 각도/후킹으로 제목을 달지에 대한 신호.",
   "keywordPool": [
     "영어 발음 원리",
@@ -13,9 +13,9 @@
     "미드 영어 안 들리는 이유"
   ],
   "lastRunKeywords": [
-    "영어발음"
+    "발음 테스트"
   ],
-  "channelsAnalyzed": 12,
+  "channelsAnalyzed": 25,
   "byKeyword": [
     {
       "keyword": "영어 왕초보, 어디서부터 시작하죠?",
@@ -298,7 +298,7 @@
           "isShort": false
         }
       ],
-      "lastD7SyncedAt": "2026-11-28T16:00:11.632Z",
+      "lastD7SyncedAt": "2026-11-29T16:00:11.040Z",
       "d7OutOfActiveSince": null,
       "confidence": "ok",
       "lowSampleWarning": null,
@@ -1081,7 +1081,7 @@
       "totalResults": 1000000,
       "videoCount": 13,
       "firstSeenAt": "2026-11-17T09:05:57.495Z",
-      "lastD7SyncedAt": "2026-11-28T16:00:11.632Z",
+      "lastD7SyncedAt": "2026-11-29T16:00:11.040Z",
       "d7OutOfActiveSince": null,
       "analyzedAt": "2026-11-17T09:10:50.394Z",
       "topOutliers": [
@@ -1343,53 +1343,68 @@
       "keyword": "발음 테스트",
       "source": "d7_search_terms",
       "searchViews": 2,
-      "marketDemandScore": 165.4,
-      "opportunityScore": 27.6,
+      "marketDemandScore": 194.3,
+      "opportunityScore": 32.4,
       "totalResults": 1000000,
-      "videoCount": 27,
-      "analyzedAt": "2026-11-15T05:20:03.910Z",
+      "videoCount": 12,
+      "analyzedAt": "2026-11-29T16:01:00.887Z",
       "topOutliers": [
         {
           "videoId": "Ux_M00VVmEU",
           "title": "2개월차 영린이의 영어 발음 챌린지 / 이렇게 쉬워도 도ㅑ?..#영어발음테스트 #발음챌린지 #영린이 #영어발음",
           "channelTitle": "수키 suekii",
-          "viewCount": 4180322,
+          "viewCount": 4180927,
           "publishedAt": "2025-04-03T15:28:19Z",
-          "ageDays": 591,
-          "viewsPerDay": 7078.4,
-          "channelBaselineViewsPerDay": 25.8,
-          "outlierRatio": 274.19,
+          "ageDays": 605,
+          "viewsPerDay": 6910.4,
+          "outlierRatio": 2378.91,
+          "ratioMethod": "peer-median-views-v2",
+          "ratioStatus": "ok",
+          "ratioReason": null,
+          "ratioComputedAt": "2026-11-29T16:00:56.225Z",
+          "ratioDenominator": 1757.5,
+          "ratioPeerCount": 20,
           "durationSeconds": 25,
           "isShort": true
         },
         {
-          "videoId": "rhjcr61ngHA",
-          "title": "양정화 성우 클라스(feat. 발음 테스트)",
-          "channelTitle": "덕질러",
-          "viewCount": 295565,
-          "publishedAt": "2021-02-15T09:15:01Z",
-          "ageDays": 2099,
-          "viewsPerDay": 140.8,
-          "channelBaselineViewsPerDay": 0.5,
-          "outlierRatio": 256.35,
-          "durationSeconds": 17,
-          "isShort": true
+          "videoId": "QP8NEZFGhXs",
+          "title": "하루에 5분씩 한글 발음 연습 [발음 좋아지는 방법- 모음편] |말버스",
+          "channelTitle": "말버스",
+          "viewCount": 778786,
+          "publishedAt": "2020-11-24T10:00:04Z",
+          "ageDays": 2196,
+          "viewsPerDay": 354.6,
+          "outlierRatio": 447.84,
+          "ratioMethod": "peer-median-views-v2",
+          "ratioStatus": "ok",
+          "ratioReason": null,
+          "ratioComputedAt": "2026-11-29T16:00:56.225Z",
+          "ratioDenominator": 1739,
+          "ratioPeerCount": 11,
+          "durationSeconds": 511,
+          "isShort": false
         },
         {
-          "videoId": "w8g6-e9yLP4",
-          "title": "종민, 도연의 영어 발음 테스트",
-          "channelTitle": "메리고라운드",
-          "viewCount": 3722477,
-          "publishedAt": "2024-11-15T08:30:18Z",
-          "ageDays": 730,
-          "viewsPerDay": 5100.2,
-          "channelBaselineViewsPerDay": 21.1,
-          "outlierRatio": 241.52,
-          "durationSeconds": 53,
+          "videoId": "syB5NI78TRI",
+          "title": "촉촉한초코칩 드뎌 성공!!/발음연습/발음게임/윤소영아나운서",
+          "channelTitle": "원더아나 뷰티꿀팁",
+          "viewCount": 285363,
+          "publishedAt": "2021-01-07T08:40:08Z",
+          "ageDays": 2152,
+          "viewsPerDay": 132.6,
+          "outlierRatio": 81.14,
+          "ratioMethod": "peer-median-views-v2",
+          "ratioStatus": "ok",
+          "ratioReason": null,
+          "ratioComputedAt": "2026-11-29T16:00:56.225Z",
+          "ratioDenominator": 3517,
+          "ratioPeerCount": 44,
+          "durationSeconds": 12,
           "isShort": true
         }
       ],
-      "lastD7SyncedAt": "2026-11-28T16:00:11.632Z",
+      "lastD7SyncedAt": "2026-11-29T16:00:11.040Z",
       "d7OutOfActiveSince": null,
       "confidence": "ok",
       "lowSampleWarning": null,
@@ -1397,38 +1412,132 @@
       "titlePatterns": [
         {
           "word": "발음",
-          "titleCount": 13
+          "titleCount": 7
         },
         {
           "word": "테스트",
-          "titleCount": 6
-        },
-        {
-          "word": "챌린지",
           "titleCount": 4
         },
         {
-          "word": "발음테스트",
-          "titleCount": 3
-        },
-        {
-          "word": "아나운서",
+          "word": "한국어",
           "titleCount": 2
         },
         {
-          "word": "발음연습",
-          "titleCount": 2
-        },
-        {
-          "word": "발음교정",
-          "titleCount": 2
-        },
-        {
-          "word": "한국인이라면",
+          "word": "좋아지는",
           "titleCount": 2
         }
       ],
-      "firstSeenAt": null
+      "firstSeenAt": null,
+      "measuringCount": 0,
+      "heldCount": 17
+    },
+    {
+      "keyword": "영어미드",
+      "source": "d7_search_terms",
+      "searchViews": 4,
+      "marketDemandScore": 152.8,
+      "opportunityScore": 25.5,
+      "totalResults": 1000000,
+      "videoCount": 24,
+      "analyzedAt": "2026-11-29T16:00:30.006Z",
+      "topOutliers": [
+        {
+          "videoId": "f4-9Pfik8KA",
+          "title": "🍹 [70만뷰]  영화, 미드만 모아만든 1035문장   #생활영어 #영어회화 #기초영어 🍹",
+          "channelTitle": "캔잉글리쉬",
+          "viewCount": 760132,
+          "publishedAt": "2024-11-19T15:45:58Z",
+          "ageDays": 740,
+          "viewsPerDay": 1027.2,
+          "outlierRatio": 436.98,
+          "ratioMethod": "peer-median-views-v2",
+          "ratioStatus": "ok",
+          "ratioReason": null,
+          "ratioComputedAt": "2026-11-29T16:00:27.152Z",
+          "ratioDenominator": 1739.5,
+          "ratioPeerCount": 50,
+          "durationSeconds": 35552,
+          "isShort": false
+        },
+        {
+          "videoId": "pu94vgDJz24",
+          "title": "이 문장은 이제 무조건 들립니다.#shorts #미드영어 #영어회화#영어 #미드 #영어쉐도잉 #영어공부 #영어듣기#영어말하기",
+          "channelTitle": "망고에비뉴 - 쉬운영어",
+          "viewCount": 972716,
+          "publishedAt": "2025-04-17T03:53:36Z",
+          "ageDays": 592,
+          "viewsPerDay": 1644.5,
+          "outlierRatio": 171.15,
+          "ratioMethod": "peer-median-views-v2",
+          "ratioStatus": "ok",
+          "ratioReason": null,
+          "ratioComputedAt": "2026-11-29T16:00:27.152Z",
+          "ratioDenominator": 5683.5,
+          "ratioPeerCount": 40,
+          "durationSeconds": 21,
+          "isShort": true
+        },
+        {
+          "videoId": "ts4E_jAYHSs",
+          "title": "국내파 30만 영어 유튜버의 의외의 미드 추천",
+          "channelTitle": "알렉스알렉스알렉스",
+          "viewCount": 716261,
+          "publishedAt": "2026-01-10T06:33:46Z",
+          "ageDays": 323,
+          "viewsPerDay": 2214.8,
+          "outlierRatio": 117.52,
+          "ratioMethod": "peer-median-views-v2",
+          "ratioStatus": "ok",
+          "ratioReason": null,
+          "ratioComputedAt": "2026-11-29T16:00:27.152Z",
+          "ratioDenominator": 6095,
+          "ratioPeerCount": 29,
+          "durationSeconds": 39,
+          "isShort": true
+        }
+      ],
+      "lastD7SyncedAt": "2026-11-29T16:00:11.040Z",
+      "d7OutOfActiveSince": null,
+      "confidence": "ok",
+      "lowSampleWarning": null,
+      "emptyReason": null,
+      "titlePatterns": [
+        {
+          "word": "영어회화",
+          "titleCount": 16
+        },
+        {
+          "word": "미드영어",
+          "titleCount": 14
+        },
+        {
+          "word": "미드",
+          "titleCount": 12
+        },
+        {
+          "word": "생활영어",
+          "titleCount": 11
+        },
+        {
+          "word": "기초영어",
+          "titleCount": 11
+        },
+        {
+          "word": "영어표현",
+          "titleCount": 11
+        },
+        {
+          "word": "영어공부",
+          "titleCount": 11
+        },
+        {
+          "word": "shorts",
+          "titleCount": 11
+        }
+      ],
+      "firstSeenAt": null,
+      "measuringCount": 2,
+      "heldCount": 6
     },
     {
       "keyword": "What If English Words Were Actually Literal?",
@@ -1645,97 +1754,6 @@
       "firstSeenAt": null,
       "lastD7SyncedAt": null,
       "d7OutOfActiveSince": null
-    },
-    {
-      "keyword": "영어미드",
-      "source": "d7_search_terms",
-      "searchViews": 4,
-      "marketDemandScore": 34.7,
-      "opportunityScore": 5.8,
-      "totalResults": 1000000,
-      "videoCount": 35,
-      "analyzedAt": "2026-11-15T05:19:36.353Z",
-      "topOutliers": [
-        {
-          "videoId": "_xfBa82OAaw",
-          "title": "미드영화 빈출표현 You lost me #영어회화 #생활영어 #영어공부",
-          "channelTitle": "이지톡잉글리쉬",
-          "viewCount": 43437,
-          "publishedAt": "2026-11-12T21:14:18Z",
-          "ageDays": 2,
-          "viewsPerDay": 18586.7,
-          "channelBaselineViewsPerDay": 138.4,
-          "outlierRatio": 134.34,
-          "durationSeconds": 8,
-          "isShort": true
-        },
-        {
-          "videoId": "8nzWymZViuo",
-          "title": "알아두면 계속 쓰는 스몰 토크 영어 표현 100개 | 🎬 영화·미드 500장면 모음.zip",
-          "channelTitle": "칩스영어",
-          "viewCount": 288098,
-          "publishedAt": "2026-08-30T08:13:57Z",
-          "ageDays": 77,
-          "viewsPerDay": 3747.4,
-          "channelBaselineViewsPerDay": 79.6,
-          "outlierRatio": 47.11,
-          "durationSeconds": 1283,
-          "isShort": false
-        },
-        {
-          "videoId": "ZqY8YPAdTgI",
-          "title": "[Friends_237] It’s all hormones. | #Friends #프렌즈영어공부 #미드영어 #미드영어회화",
-          "channelTitle": "엉클 조 잉글리쉬",
-          "viewCount": 30890,
-          "publishedAt": "2025-10-11T07:42:17Z",
-          "ageDays": 400,
-          "viewsPerDay": 77.2,
-          "channelBaselineViewsPerDay": 2.5,
-          "outlierRatio": 30.34,
-          "durationSeconds": 26,
-          "isShort": true
-        }
-      ],
-      "lastD7SyncedAt": "2026-11-28T16:00:11.632Z",
-      "d7OutOfActiveSince": null,
-      "confidence": "ok",
-      "lowSampleWarning": null,
-      "emptyReason": null,
-      "titlePatterns": [
-        {
-          "word": "영어회화",
-          "titleCount": 10
-        },
-        {
-          "word": "미드",
-          "titleCount": 8
-        },
-        {
-          "word": "미드영어",
-          "titleCount": 4
-        },
-        {
-          "word": "영어쉐도잉",
-          "titleCount": 4
-        },
-        {
-          "word": "영어듣기",
-          "titleCount": 4
-        },
-        {
-          "word": "미드영어표현",
-          "titleCount": 4
-        },
-        {
-          "word": "영어",
-          "titleCount": 3
-        },
-        {
-          "word": "영어공부",
-          "titleCount": 3
-        }
-      ],
-      "firstSeenAt": null
     }
   ],
   "trackedChannels": [
@@ -1977,7 +1995,7 @@
       "statusReason": "후보 — 2026-11-11 손으로 넣은 상태를 지우고 실제 판정으로 다시 시작",
       "consecutiveFailures": 0,
       "blockedUntil": null,
-      "statusUpdatedAt": "2026-11-28T16:00:49.658Z",
+      "statusUpdatedAt": "2026-11-29T16:01:00.893Z",
       "exhaustion": {
         "totalOutliers": 5,
         "coveredCount": 0,
@@ -2224,7 +2242,7 @@
       },
       "status": "candidate",
       "statusReason": "후보 — 2026-11-11 손으로 넣은 상태를 지우고 실제 판정으로 다시 시작",
-      "statusUpdatedAt": "2026-11-28T16:00:49.658Z",
+      "statusUpdatedAt": "2026-11-29T16:01:00.893Z",
       "consecutiveFailures": 0,
       "blockedUntil": null,
       "exhaustion": {
@@ -2564,7 +2582,7 @@
       },
       "status": "candidate",
       "statusReason": "후보 — 2026-11-11 손으로 넣은 상태를 지우고 실제 판정으로 다시 시작",
-      "statusUpdatedAt": "2026-11-28T16:00:49.658Z",
+      "statusUpdatedAt": "2026-11-29T16:01:00.893Z",
       "consecutiveFailures": 0,
       "blockedUntil": null,
       "exhaustion": {
@@ -2813,7 +2831,7 @@
       },
       "status": "candidate",
       "statusReason": "후보 — 2026-11-11 손으로 넣은 상태를 지우고 실제 판정으로 다시 시작",
-      "statusUpdatedAt": "2026-11-28T16:00:49.658Z",
+      "statusUpdatedAt": "2026-11-29T16:01:00.893Z",
       "consecutiveFailures": 0,
       "blockedUntil": null,
       "exhaustion": {
@@ -3062,7 +3080,7 @@
       },
       "status": "candidate",
       "statusReason": "후보 — 2026-11-11 손으로 넣은 상태를 지우고 실제 판정으로 다시 시작",
-      "statusUpdatedAt": "2026-11-28T16:00:49.658Z",
+      "statusUpdatedAt": "2026-11-29T16:01:00.893Z",
       "consecutiveFailures": 0,
       "blockedUntil": null,
       "exhaustion": {
@@ -3311,7 +3329,7 @@
       },
       "status": "candidate",
       "statusReason": "후보 — 2026-11-11 손으로 넣은 상태를 지우고 실제 판정으로 다시 시작",
-      "statusUpdatedAt": "2026-11-28T16:00:49.658Z",
+      "statusUpdatedAt": "2026-11-29T16:01:00.893Z",
       "consecutiveFailures": 0,
       "blockedUntil": null,
       "exhaustion": {
@@ -3433,7 +3451,7 @@
         "slug": "ep30-shorts-chocolate",
         "videoId": "SbQVBQoRciA"
       },
-      "statusUpdatedAt": "2026-11-28T16:00:49.658Z",
+      "statusUpdatedAt": "2026-11-29T16:01:00.893Z",
       "consecutiveSuccesses": 0,
       "exhaustion": {
         "totalOutliers": 5,
@@ -3676,7 +3694,7 @@
         "slug": "ep30-shorts-chocolate",
         "videoId": "pvPBD9PLuyk"
       },
-      "statusUpdatedAt": "2026-11-28T16:00:49.658Z",
+      "statusUpdatedAt": "2026-11-29T16:01:00.893Z",
       "consecutiveSuccesses": 0,
       "exhaustion": {
         "totalOutliers": 5,
@@ -3931,7 +3949,7 @@
         "slug": "ep30-shorts-chocolate",
         "videoId": "8-3QjaGbMHU"
       },
-      "statusUpdatedAt": "2026-11-28T16:00:49.658Z",
+      "statusUpdatedAt": "2026-11-29T16:01:00.893Z",
       "consecutiveSuccesses": 0,
       "exhaustion": {
         "totalOutliers": 0,
@@ -4062,7 +4080,7 @@
         "slug": "ep31-shorts-stress-shift",
         "videoId": "G5unshk12zk"
       },
-      "statusUpdatedAt": "2026-11-28T16:00:49.658Z",
+      "statusUpdatedAt": "2026-11-29T16:01:00.893Z",
       "consecutiveSuccesses": 0,
       "exhaustion": {
         "totalOutliers": 5,
@@ -4198,7 +4216,7 @@
         "slug": "ep31-shorts-stress-shift",
         "videoId": "rooxbEm1oRc"
       },
-      "statusUpdatedAt": "2026-11-28T16:00:49.658Z",
+      "statusUpdatedAt": "2026-11-29T16:01:00.893Z",
       "consecutiveSuccesses": 0,
       "exhaustion": {
         "totalOutliers": 0,
@@ -4238,7 +4256,7 @@
         "slug": "ep31-shorts-stress-shift",
         "videoId": "Ux_M00VVmEU"
       },
-      "statusUpdatedAt": "2026-11-28T16:00:49.658Z",
+      "statusUpdatedAt": "2026-11-29T16:01:00.893Z",
       "consecutiveSuccesses": 0,
       "exhaustion": {
         "totalOutliers": 0,
@@ -4369,7 +4387,7 @@
         "slug": "ep31-shorts-stress-shift",
         "videoId": "Bxd1XRx25KQ"
       },
-      "statusUpdatedAt": "2026-11-28T16:00:49.658Z",
+      "statusUpdatedAt": "2026-11-29T16:01:00.893Z",
       "consecutiveSuccesses": 0,
       "exhaustion": {
         "totalOutliers": 5,
@@ -4574,7 +4592,7 @@
       }
     }
   ],
-  "lifecycleSyncedAt": "2026-11-28T16:00:49.658Z",
+  "lifecycleSyncedAt": "2026-11-29T16:01:00.893Z",
   "d7ProcessedVideoIds": [
     "oMrCtSBbibc",
     "ogCglr1VNYE",
@@ -4582,6 +4600,22 @@
     "Ng6amm9qFrI"
   ],
   "episodeOutcomes": [
+    {
+      "label": "EP27",
+      "slug": "ep27-s-ending",
+      "videoId": "a4E6XlTbTW0",
+      "title": "영어 -S 끝소리 3가지, 이것만 알면 귀가 뚫립니다 | 24단어 반복 듣기",
+      "publishedAt": "2026-11-19T14:00:23Z",
+      "verdict": "hold",
+      "ratio": 0.9,
+      "reason": "7일 조회 7회 — 100회 미만이라 운과 실력을 가릴 수 없음",
+      "views": 12,
+      "views7d": 7,
+      "baselineViews7d": 7.5,
+      "competitors": [],
+      "audience": null,
+      "hasSources": false
+    },
     {
       "label": "EP30 쇼츠",
       "slug": "ep30-shorts-chocolate",
@@ -4640,11 +4674,11 @@
       "title": "미드에서 Right와 Light가 다르게 들렸던 진짜 이유 | 영어 R L 발음",
       "publishedAt": "2026-11-16T14:00:08Z",
       "verdict": "hold",
-      "ratio": 4.1,
+      "ratio": 4.4,
       "reason": "7일 조회 31회 — 100회 미만이라 운과 실력을 가릴 수 없음",
       "views": 33,
       "views7d": 31,
-      "baselineViews7d": 7.5,
+      "baselineViews7d": 7,
       "competitors": [],
       "audience": null,
       "hasSources": false
@@ -4672,11 +4706,11 @@
       "title": "외국인 앞에서 \"배불러요\" 했는데 '바보'로 들리는 아찔한 이유",
       "publishedAt": "2026-11-12T14:00:25Z",
       "verdict": "hold",
-      "ratio": 0.9,
+      "ratio": 1.1,
       "reason": "7일 조회 8회 — 100회 미만이라 운과 실력을 가릴 수 없음",
       "views": 14,
       "views7d": 8,
-      "baselineViews7d": 9,
+      "baselineViews7d": 7,
       "competitors": [],
       "audience": null,
       "hasSources": false
@@ -4704,11 +4738,11 @@
       "title": "Sheep과 Ship, 둘 다 '쉽'으로 읽으셨나요? | 영어 모음 20쌍 반복 듣기",
       "publishedAt": "2026-11-09T14:00:32Z",
       "verdict": "hold",
-      "ratio": 1.5,
+      "ratio": 1.6,
       "reason": "7일 조회 11회 — 100회 미만이라 운과 실력을 가릴 수 없음",
       "views": 13,
       "views7d": 11,
-      "baselineViews7d": 7.5,
+      "baselineViews7d": 7,
       "competitors": [],
       "audience": null,
       "hasSources": false
@@ -4720,11 +4754,11 @@
       "title": "Coffee, Hello 왜 두 글자인데 한 번만 낼까? 원어민 발음 18분 훈련 | 영어 겹자음 발음",
       "publishedAt": "2026-10-28T13:00:32Z",
       "verdict": "hold",
-      "ratio": 0.5,
+      "ratio": 0.7,
       "reason": "7일 조회 5회 — 100회 미만이라 운과 실력을 가릴 수 없음",
       "views": 9,
       "views7d": 5,
-      "baselineViews7d": 9.5,
+      "baselineViews7d": 7.5,
       "competitors": [],
       "audience": null,
       "hasSources": false
@@ -4736,11 +4770,11 @@
       "title": "[집중 듣기] 영어 과거형 끝소리 3가지 비밀, 원리 하나로 귀가 뚫립니다 | -ED 발음 규칙",
       "publishedAt": "2026-10-12T11:30:03Z",
       "verdict": "hold",
-      "ratio": 0.7,
+      "ratio": 0.9,
       "reason": "7일 조회 7회 — 100회 미만이라 운과 실력을 가릴 수 없음",
       "views": 10,
       "views7d": 7,
-      "baselineViews7d": 9.5,
+      "baselineViews7d": 7.5,
       "competitors": [],
       "audience": null,
       "hasSources": false
@@ -4752,11 +4786,11 @@
       "title": "사전 찾아보고 배신감 느꼈습니다, City를 '시티'로 읽으면 절대 못 알아듣는 이유 | 영어 T 발음 원리",
       "publishedAt": "2026-10-02T14:00:08Z",
       "verdict": "hold",
-      "ratio": 0.3,
+      "ratio": 0.4,
       "reason": "7일 조회 3회 — 100회 미만이라 운과 실력을 가릴 수 없음",
       "views": 14,
       "views7d": 3,
-      "baselineViews7d": 9.5,
+      "baselineViews7d": 7.5,
       "competitors": [],
       "audience": null,
       "hasSources": false
@@ -4772,7 +4806,7 @@
       "reason": "7일 조회 1회 — 100회 미만이라 운과 실력을 가릴 수 없음",
       "views": 3,
       "views7d": 1,
-      "baselineViews7d": 9.5,
+      "baselineViews7d": 7.5,
       "competitors": [],
       "audience": null,
       "hasSources": false
@@ -4784,11 +4818,11 @@
       "title": "분명 똑같이 적힌 -ate 끝소리를 원어민들은 왜 다르게 흘릴까 궁금했습니다 | 영어 발음 원리",
       "publishedAt": "2026-09-26T11:00:34Z",
       "verdict": "hold",
-      "ratio": 27.1,
-      "reason": "작은 표본 — 같은 형식 최근 3편 7일 조회 중앙값 11회(300회 미만), 배수는 참고만",
+      "ratio": 29,
+      "reason": "작은 표본 — 같은 형식 최근 3편 7일 조회 중앙값 8회(300회 미만), 배수는 참고만",
       "views": 205,
       "views7d": 203,
-      "baselineViews7d": 7.5,
+      "baselineViews7d": 7,
       "competitors": [],
       "audience": null,
       "hasSources": false
@@ -4800,11 +4834,11 @@
       "title": "여태 스펠링 다 읽으셨나요? K, B, W 소리 안 나는 진짜 이유 | 묵음 파닉스",
       "publishedAt": "2026-09-24T11:00:13Z",
       "verdict": "hold",
-      "ratio": 6.1,
+      "ratio": 6.6,
       "reason": "7일 조회 46회 — 100회 미만이라 운과 실력을 가릴 수 없음",
-      "views": 203,
+      "views": 205,
       "views7d": 46,
-      "baselineViews7d": 7.5,
+      "baselineViews7d": 7,
       "competitors": [],
       "audience": null,
       "hasSources": false
@@ -4816,11 +4850,11 @@
       "title": "HER, BIRD, FUR 철자가 다 다른데 원어민은 왜 똑같이 읽을까?",
       "publishedAt": "2026-09-22T11:00:04Z",
       "verdict": "hold",
-      "ratio": 0.4,
+      "ratio": 0.5,
       "reason": "7일 조회 4회 — 100회 미만이라 운과 실력을 가릴 수 없음",
-      "views": 32,
+      "views": 33,
       "views7d": 4,
-      "baselineViews7d": 9.5,
+      "baselineViews7d": 7.5,
       "competitors": [],
       "audience": null,
       "hasSources": false
@@ -4923,9 +4957,9 @@
     }
   ],
   "d7AutonomousCycle": {
-    "lastRunAt": "2026-11-28T16:00:11.632Z",
+    "lastRunAt": "2026-11-29T16:00:11.040Z",
     "applied": [],
-    "holdCount": 16,
+    "holdCount": 17,
     "promotedChannels": [],
     "registeredChannels": [],
     "unregisteredChannels": [],

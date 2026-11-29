@@ -1,0 +1,434 @@
+{
+  "schemaVersion": 1,
+  "videoId": "IYMO9Xzoaj0",
+  "analyzedAt": "2026-11-29T16:14:45.599Z",
+  "model": "gemini-flash-lite-latest",
+  "windowSeconds": 41,
+  "meta": {
+    "videoId": "IYMO9Xzoaj0",
+    "title": "박진영이 영어를 잘하는 진짜 이유",
+    "channelId": "UCuTHnlQ2O7fcPW6lTb7nLow",
+    "channelTitle": "어른한마디",
+    "publishedAt": "2026-10-15T03:00:06Z",
+    "viewCount": 150188,
+    "likeCount": 0,
+    "commentCount": 28,
+    "durationSeconds": 41,
+    "thumbnail": "https://i.ytimg.com/vi/IYMO9Xzoaj0/maxresdefault.jpg",
+    "description": "박진영이 영어를 편하게 하는 이유, 본인이 직접 밝혔다.\n\n※ 강연 중 출연자 본인의 경험담입니다.\n\n📍 원본 출처 [첫열매들] 열정은 어디에서 오는가? \n\n#박진영 #JYP #첫열매들 #영어 #쇼츠",
+    "tags": [
+      "캣픽",
+      "숏폼",
+      "Shorts",
+      "쇼츠",
+      "드라마명장면",
+      "예능짤",
+      "1분순삭",
+      "꿀잼",
+      "레전드영상",
+      "명대사",
+      "인기동영상",
+      "하이라이트",
+      "웃긴짤",
+      "킬링타임",
+      "이슈",
+      "예능하이라이트",
+      "드라마추천",
+      "숏폼크리에이터",
+      "알고리즘",
+      "추천"
+    ]
+  },
+  "subscriberCount": 10200,
+  "viewsPerSubscriber": 14.72,
+  "outlierRatio": 10.76,
+  "ratioMethod": "peer-median-views-v2",
+  "ratioStatus": "ok",
+  "ratioReason": null,
+  "ratioComputedAt": "2026-11-29T16:14:21.262Z",
+  "ratioDenominator": 13964,
+  "ratioPeerCount": 21,
+  "channelPeers": [
+    {
+      "videoId": "NlyGFUQ4RkY",
+      "title": "5일 동안 게임에 미쳐보라는 정승제, 왜 그게 낫다고 했을까?",
+      "viewCount": 4856,
+      "durationSeconds": 33,
+      "publishedAt": "2026-11-27"
+    },
+    {
+      "videoId": "67qJ3uj4POg",
+      "title": "일타강사 이지영쌤이 카메라를 켜고 호소한 이유",
+      "viewCount": 6198,
+      "durationSeconds": 64,
+      "publishedAt": "2026-11-21"
+    },
+    {
+      "videoId": "n1MmS_3xU8c",
+      "title": "침착맨 같은 사람은 드물다는 정승제, 그럼 나머지는?",
+      "viewCount": 11167,
+      "durationSeconds": 38,
+      "publishedAt": "2026-11-27"
+    },
+    {
+      "videoId": "SeBwGnVsAmY",
+      "title": "틱톡·카톡·인스타·유튜브, 정승제가 딱 하나만 남기고 다 지우라는 이유",
+      "viewCount": 15794,
+      "durationSeconds": 49,
+      "publishedAt": "2026-11-27"
+    },
+    {
+      "videoId": "1b1wMYVdexw",
+      "title": "20대 하루하루가 소중하다는 청춘에게 이경규가 한 대답",
+      "viewCount": 20727,
+      "durationSeconds": 23,
+      "publishedAt": "2026-11-22"
+    }
+  ],
+  "source": "studio-research",
+  "studioFolds": 72,
+  "studioSeenAt": "2026-11-29T16:01:01.374Z",
+  "outlierRatioBasis": "api-channel-recent-50-v2",
+  "sources": {
+    "transcript": {
+      "ok": true,
+      "lines": 16,
+      "language": "ko"
+    },
+    "comments": {
+      "ok": true,
+      "count": 25
+    },
+    "thumbnail": true,
+    "video": {
+      "analyzedSeconds": 41
+    }
+  },
+  "speech": {
+    "source": "transcript-api",
+    "quality": "low",
+    "kind": "short",
+    "sentences": 4,
+    "stats": {
+      "sentences": 4,
+      "lengthSum": 214,
+      "lengthMedian": 22,
+      "endings": {
+        "question": 1,
+        "command": 0,
+        "geodeunyo": 0,
+        "janhayo": 1,
+        "neyo": 0,
+        "ndeyo": 0,
+        "jyo": 0,
+        "hapsyo": 0,
+        "haeyo": 2,
+        "other": 0
+      },
+      "jointMid": 0,
+      "jointEnd": 0,
+      "fillers": {
+        "자": 0,
+        "그래서": 0,
+        "그런데": 0,
+        "근데": 0,
+        "그러면": 0,
+        "여러분": 0,
+        "이게": 0,
+        "그냥": 0,
+        "진짜": 0,
+        "되게": 0,
+        "사실": 0,
+        "우리": 0,
+        "약간": 0
+      },
+      "dictFrameSentences": 0,
+      "meaningAfterSentences": 0,
+      "questionSentences": 1,
+      "pastConclusionSentences": 0
+    },
+    "qualityMetrics": {
+      "sentences": 4,
+      "hangulChars": 207,
+      "hangulRatio": 1,
+      "uniqueWordRatio": 0.83,
+      "uniqueSentenceRatio": 1
+    },
+    "windowSeconds": 41,
+    "hangulPerSec": 5.05,
+    "computedAt": "2026-11-29T16:14:41.609Z",
+    "note": "품질 낮음: 문장 4개(8개 미만)"
+  },
+  "analysis": {
+    "click": {
+      "titleDevice": "박진영이 영어를 잘하게 된 진짜 이유가 무엇인지 궁금증을 유발한다",
+      "titleQuote": "박진영이 영어를 잘하는 진짜 이유",
+      "thumbnailText": "박진영이 영어를 잘하는 진짜 이유",
+      "thumbnailWordCount": 5,
+      "thumbnailVisual": "박진영이 무대 위에서 마이크를 쥐고 강연하는 모습, 상단에 노란색 텍스트가 배치되어 있다",
+      "thumbnailVsTitle": "썸네일 글자와 제목이 완전히 일치한다",
+      "titleQuoteVerified": true
+    },
+    "opening": {
+      "first15s": "박진영이 무대 위에서 열심히 살 수 있는 이유에 대해 말하며 과거와 현재의 변화를 설명한다",
+      "quote": "제가 지금 열심히 살 수 있는 이유는 아, 내가 유명해진게 춤추고 노래하고 사람들이 아는 사람이 된게 내가 옛날에 그렇게 날리로 살다가 이렇게 확 바뀌는 모습을 보여 줄 수 있게 된게",
+      "reasonToKeepWatching": "과거 날라리로 살던 박진영이 어떻게 바뀌었는지와 영어를 잘하게 된 진짜 이유를 풀어놓으며 시청자의 궁금증을 유발한다",
+      "quoteVerified": true
+    },
+    "first3s": {
+      "what": "박진영이 무대에서 진지한 표정으로 손동작을 하며 말을 시작한다",
+      "quote": "제가 지금 열심히 살 수 있는 이유는",
+      "quoteVerified": true
+    },
+    "flow": [
+      {
+        "start": 0,
+        "end": 3,
+        "what": "열심히 살 수 있는 이유를 밝히며 말을 시작한다",
+        "quote": "제가 지금 열심히 살 수 있는 이유는",
+        "quoteVerified": true
+      },
+      {
+        "start": 3,
+        "end": 16,
+        "what": "유명해지고 삶이 확 바뀌게 된 과정을 설명한다",
+        "quote": "아, 내가 유명해진게 춤추고 노래하고 사람들이 아는 사람이 된게 내가 옛날에 그렇게 날리로 살다가 이렇게 확 바뀌는 모습을 보여 줄 수 있게 된게",
+        "quoteVerified": true
+      },
+      {
+        "start": 16,
+        "end": 24,
+        "what": "영어와 한국어를 편하게 하게 된 배경을 언급한다",
+        "quote": "내가 영어를 편하게 하면서 한국말을 편하게 할 수 있게 된게 제가 영어를 잘하는 이유는 영어에 놀라운 소질이 있어서가 주된 이유가 아니라",
+        "quoteVerified": true
+      },
+      {
+        "start": 24,
+        "end": 30,
+        "what": "어릴 적 아버님의 발령으로 미국에서 살았던 경험을 말한다",
+        "quote": "아버님이 제가 일곱살 때 미국에 반령이 나셔서 일곱살부터 아홉살 때 미국에 살았단 말이에요.",
+        "quoteVerified": true
+      },
+      {
+        "start": 30,
+        "end": 41,
+        "what": "과거의 경험이 현재 월요일과 목요일 오전에 영어로 설교하는 것과 연결된다고 설명한다",
+        "quote": "그게 다 이제 와서 돌이켜 보면 이해가 되는 거예요. 왜? 월요일, 목요일, 오전에 영어로 설교하고 있잖아요.",
+        "quoteVerified": true
+      }
+    ],
+    "visualMoments": [
+      {
+        "t": 0,
+        "what": "영상 시작과 함께 상단에 제목 자막이 노란색과 흰색으로 나타난다",
+        "purpose": "영상의 주제를 시청자에게 직관적으로 전달한다"
+      },
+      {
+        "t": 1,
+        "what": "하단에 플랫폼 UI 형태의 댓글 창이 나타난다",
+        "purpose": "시청자의 실시간 반응을 보여주어 몰입감을 높인다"
+      },
+      {
+        "t": 3,
+        "what": "자막이 한 줄씩 강조되며 화면에 나타난다",
+        "purpose": "발화 내용에 맞춰 시선의 집중을 돕는다"
+      },
+      {
+        "t": 11,
+        "what": "댓글 창의 내용이 새로운 시청자 반응으로 바뀐다",
+        "purpose": "다양한 시청자 의견을 보여준다"
+      },
+      {
+        "t": 24,
+        "what": "댓글 내용이 '돌이켜 보면 이해가 된다는 말은 안 와닿는다' 등의 내용으로 바뀐다",
+        "purpose": "시청자의 반응 변화를 보여준다"
+      }
+    ],
+    "ending": {
+      "what": "월요일과 목요일 오전에 영어로 설교하고 있다는 말과 함께 영상이 마무리된다",
+      "quote": "월요일, 목요일, 오전에 영어로 설교하고 있잖아요. 이해가 된단 말이에요.",
+      "quoteVerified": false
+    },
+    "viewerReaction": {
+      "resonated": [
+        {
+          "point": "나이가 들면서 생각이 깊어지고 철이 든다는 점에 공감함",
+          "quote": "맞아요나이가먹어야철이들게되고생각이깁어지죠❤",
+          "quoteVerified": true
+        }
+      ],
+      "painPoints": [
+        {
+          "pain": "박진영의 발언 내용이나 맥락이 이해되지 않아 답답함을 느낌",
+          "quote": "뭔말인지 모르게써요 ㅜㅜ",
+          "quoteVerified": true
+        }
+      ],
+      "unanswered": [
+        {
+          "question": "편집이 끊겨서 무슨 말인지 모르겠다는 아쉬움을 표함",
+          "quote": "편집을 잘해야지...ㅎㅎㅎ 아무렇게나 짤라서 뭔말인지 모르게 만들었네",
+          "quoteVerified": true
+        }
+      ],
+      "vocabulary": [
+        {
+          "expression": "문해력 박살났다",
+          "quote": "이걸 이해못하는 댓글들 많네? 문해력 박살났다 증말 아마 어르신들일거 같은데 무지성 비난 뭐 해도 되지만 본인들에게 좋진 않아요 특히 예수믿는 사람이라면 더욱",
+          "quoteVerified": true
+        }
+      ]
+    },
+    "infoCount": {
+      "count": 2,
+      "description": "영어가 늘게 된 진짜 이유(어릴 적 미국 거주 경험)와 현재 영어로 설교하는 삶이라는 두 가지 포인트를 순차적으로 나열한다",
+      "estimated": true
+    },
+    "captionStyle": {
+      "position": "화면 중앙 하단",
+      "size": "큼",
+      "highlightColor": "노란색",
+      "highlightMethod": "핵심 단어에 노란색을 적용하여 시선을 끈다",
+      "textAmount": "한두 단어 또는 짧은 어절 단위",
+      "changeTiming": "말하는 속도에 맞춰 빠르게 바뀐다"
+    },
+    "audio": {
+      "hasMusic": true,
+      "mood": "진지하고 몰입감 있는 분위기",
+      "tempo": "보통",
+      "hasSoundEffects": false,
+      "soundEffectUse": "없음",
+      "voiceVsMusic": "말소리가 중심이며 배경음악은 작게 깔려 있다"
+    },
+    "storytelling": {
+      "hook": {
+        "t": 0,
+        "what": "열심히 살 수 있는 이유와 영어를 잘하게 된 진짜 이유를 연결하여 말한다",
+        "quote": "제가 지금 열심히 살 수 있는 이유는",
+        "type": "자신의 반전 있는 삶과 영어 실력의 진짜 이유를 밝히는 도발적 훅",
+        "quoteVerified": true
+      },
+      "curiosity": {
+        "opened": {
+          "t": 0,
+          "what": "박진영이 영어를 잘하는 진짜 이유가 무엇인지 궁금증을 연다",
+          "quote": "제가 지금 열심히 살 수 있는 이유는",
+          "quoteVerified": true
+        },
+        "resolved": {
+          "t": 24,
+          "what": "어릴 적 미국에 살았던 경험 때문이라고 궁금증을 푼다",
+          "quote": "아버님이 제가 일곱살 때 미국에 반령이 나셔서 일곱살부터 아홉살 때 미국에 살았단 말이에요.",
+          "quoteVerified": true
+        }
+      },
+      "causality": {
+        "connected": true,
+        "summary": "어릴 적 미국 거주 경험이라는 과거의 사건이 현재 영어로 설교를 하게 된 이유로 자연스럽게 이어진다",
+        "examples": []
+      },
+      "openLoops": [],
+      "patternBreaks": [],
+      "viewerActions": [],
+      "evidence": [
+        {
+          "t": 35,
+          "what": "현재 월요일과 목요일 오전에 영어로 설교하고 있다는 사실을 근거로 든다",
+          "quote": "월요일, 목요일, 오전에 영어로 설교하고 있잖아요.",
+          "quoteVerified": true
+        }
+      ],
+      "payoff": {
+        "t": 30,
+        "what": "과거의 경험이 현재의 삶과 어떻게 연결되는지 설명하며 앞서 던진 궁금증을 마무리한다",
+        "quote": "그게 다 이제 와서 돌이켜 보면 이해가 되는 거예요.",
+        "quoteVerified": true
+      }
+    },
+    "links": [
+      {
+        "cause": "박진영이 과거 날라리로 살다가 영어를 편하게 하게 된 과정을 설명하는 장면",
+        "reaction": "영상의 편집 상태나 맥락을 이해하기 어렵다는 반응을 보임",
+        "quote": "편집을 잘해야지...ㅎㅎㅎ 아무렇게나 짤라서 뭔말인지 모르게 만들эр네",
+        "quoteVerified": false
+      }
+    ],
+    "whyOutlierVsChannel": "유명인의 개인적인 인생사 고백과 종교적/철학적 메시지를 짧고 강렬한 쇼츠 형식으로 편집하여 시청자들의 다양한 토론과 댓글 참여를 이끌어냈기 때문이다.",
+    "teachesAdultEnglishSounds": false,
+    "teachesAdultEnglishSoundsReason": "성인에게 영어 발음이나 듣기 소리를 가르치는 교육 영상이 아니라 박진영의 개인적 일화와 인생 소회를 다룬 강연 클립이다.",
+    "forUs": {
+      "adopt": "인생 경험이나 개인의 서사를 흥미로운 질문과 연결해 초반 이탈률을 낮추는 구조를 차용한다.",
+      "differentiate": "맥락이 잘려 이해하기 어렵다는 평이 없도록 핵심 메시지를 더 명확하고 친절하게 전달한다."
+    }
+  },
+  "quoteCheck": {
+    "checked": 19,
+    "verified": 17,
+    "unverified": 2
+  },
+  "pacing": {
+    "count": 0,
+    "medianGapSeconds": null,
+    "perMinute": 0,
+    "times": [],
+    "source": "ffmpeg 장면 전환 감지(코드)"
+  },
+  "frames": [
+    {
+      "t": 0,
+      "file": "0.jpg"
+    },
+    {
+      "t": 1,
+      "file": "1.jpg"
+    },
+    {
+      "t": 3,
+      "file": "3.jpg"
+    },
+    {
+      "t": 11,
+      "file": "11.jpg"
+    },
+    {
+      "t": 24,
+      "file": "24.jpg"
+    }
+  ],
+  "framesError": null,
+  "usage": {
+    "promptTokenCount": 8190,
+    "candidatesTokenCount": 2482,
+    "totalTokenCount": 10672,
+    "cachedContentTokenCount": 5674,
+    "promptTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1100
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 3362
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 3728
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2329
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 762
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 2583
+      }
+    ],
+    "serviceTier": "standard"
+  }
+}

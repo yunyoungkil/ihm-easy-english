@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "computedAt": "2026-11-28T16:07:01.513Z",
+  "computedAt": "2026-11-29T16:16:48.744Z",
   "formats": {
     "SHORTS": {
       "metrics": {
@@ -1133,10 +1133,10 @@
       },
       "reference": {
         "firstWeekReach": {
-          "n": 54,
+          "n": 55,
           "medianImpressions": 60,
-          "pooledCtrPercent": 3.06,
-          "totalImpressions": 4377
+          "pooledCtrPercent": 3,
+          "totalImpressions": 4464
         },
         "subsPer1000Views": {
           "value": 1.7130926676064884,
@@ -1259,7 +1259,7 @@
           "label": "공개 7일 조회수",
           "meaning": "제목·썸네일·소재(포장)",
           "unit": "회",
-          "n": 30,
+          "n": 31,
           "median": 7,
           "upper": 11,
           "spreadRatio": 1.5714285714285714,
@@ -1289,10 +1289,10 @@
           "label": "공개 7일 평균 시청 시간",
           "meaning": "훅·화면·대본(내용). 영상이 길수록 유리해서 길이를 같이 본다",
           "unit": "초",
-          "n": 15,
-          "median": 106,
-          "upper": 193,
-          "spreadRatio": 1.820754716981132,
+          "n": 16,
+          "median": 117,
+          "upper": 195,
+          "spreadRatio": 1.6666666666666667,
           "promoteRule": "비율",
           "champion": {
             "videoId": "8Ul_lkCkUCI",
@@ -1302,7 +1302,7 @@
             "value": 272,
             "views": 8
           },
-          "promoteAbove": 495.2452830188679,
+          "promoteAbove": 453.33333333333337,
           "lowSample": true,
           "sampleNote": "표본 작음: 기준 영상의 첫 7일 조회가 8회로 100회 미만 — 참고용(가설)",
           "excluded": [],
@@ -1312,22 +1312,22 @@
           "label": "공개 7일 구독 수",
           "meaning": "채널의 가치",
           "unit": "명",
-          "n": 30,
+          "n": 31,
           "median": 0,
           "upper": 0,
           "spreadRatio": null,
           "promoteRule": "차이",
           "champion": {
-            "videoId": "UDwLERu-Tu8",
-            "title": "미드에서 Right와 Light가 다르게 들렸던 진짜 이유 | 영어 R L 발음",
-            "publishedAt": "2026-11-16T14:00:08Z",
-            "durationSeconds": 745,
+            "videoId": "a4E6XlTbTW0",
+            "title": "영어 -S 끝소리 3가지, 이것만 알면 귀가 뚫립니다 | 24단어 반복 듣기",
+            "publishedAt": "2026-11-19T14:00:23Z",
+            "durationSeconds": 500,
             "value": 1,
-            "views": 31
+            "views": 7
           },
           "promoteAbove": 1,
           "lowSample": true,
-          "sampleNote": "표본 작음: 기준 영상의 첫 7일 조회가 31회로 100회 미만 — 참고용(가설)",
+          "sampleNote": "표본 작음: 기준 영상의 첫 7일 조회가 7회로 100회 미만 — 참고용(가설)",
           "excluded": [],
           "confidence": "가설"
         },
@@ -1335,10 +1335,10 @@
           "label": "공개 7일 썸네일 노출수",
           "meaning": "유튜브가 얼마나 보여 줬는가(포장의 앞 단계). 스튜디오 값",
           "unit": "회",
-          "n": 30,
+          "n": 31,
           "median": 47,
-          "upper": 131,
-          "spreadRatio": 2.7872340425531914,
+          "upper": 139,
+          "spreadRatio": 2.9574468085106385,
           "promoteRule": "비율",
           "champion": {
             "videoId": "UDwLERu-Tu8",
@@ -1351,15 +1351,15 @@
             "clicks": 14,
             "abTest": null
           },
-          "promoteAbove": 5251.148936170212,
+          "promoteAbove": 5571.829787234043,
           "lowSample": false,
           "sampleNote": null,
           "abTestedCount": 16,
           "mixedNote": null,
           "coverage": {
-            "have": 30,
-            "recorded": 30,
-            "eligible": 30
+            "have": 31,
+            "recorded": 31,
+            "eligible": 31
           },
           "catchingUp": false,
           "catchingUpNote": null,
@@ -1370,7 +1370,7 @@
           "label": "공개 7일 썸네일 클릭률",
           "meaning": "제목·썸네일이 눌러 보게 했는가(포장). 클릭 수 합 ÷ 노출 합. 스튜디오 값",
           "unit": "%",
-          "n": 15,
+          "n": 16,
           "median": 3.37,
           "upper": 5.17,
           "spreadRatio": 1.5341246290801187,
@@ -1392,9 +1392,9 @@
           "abTestedCount": 7,
           "mixedNote": "기준 영상에 제목·썸네일 A/B 테스트가 걸려 있어 시안이 섞인 값(어느 제목·썸네일 덕인지 가릴 수 없다)",
           "coverage": {
-            "have": 15,
-            "recorded": 30,
-            "eligible": 30
+            "have": 16,
+            "recorded": 31,
+            "eligible": 31
           },
           "catchingUp": false,
           "catchingUpNote": null,
@@ -1405,6 +1405,12 @@
       "lengthMedianSeconds": 429,
       "recent": {
         "views7d": [
+          {
+            "videoId": "a4E6XlTbTW0",
+            "publishedAt": "2026-11-19T14:00:23Z",
+            "durationSeconds": 500,
+            "value": 7
+          },
           {
             "videoId": "UDwLERu-Tu8",
             "publishedAt": "2026-11-16T14:00:08Z",
@@ -1588,6 +1594,12 @@
         ],
         "watchSeconds7d": [
           {
+            "videoId": "a4E6XlTbTW0",
+            "publishedAt": "2026-11-19T14:00:23Z",
+            "durationSeconds": 500,
+            "value": 211
+          },
+          {
             "videoId": "UDwLERu-Tu8",
             "publishedAt": "2026-11-16T14:00:08Z",
             "durationSeconds": 745,
@@ -1770,6 +1782,12 @@
         ],
         "subs7d": [
           {
+            "videoId": "a4E6XlTbTW0",
+            "publishedAt": "2026-11-19T14:00:23Z",
+            "durationSeconds": 500,
+            "value": 1
+          },
+          {
             "videoId": "UDwLERu-Tu8",
             "publishedAt": "2026-11-16T14:00:08Z",
             "durationSeconds": 745,
@@ -1951,6 +1969,14 @@
           }
         ],
         "impressions7d": [
+          {
+            "videoId": "a4E6XlTbTW0",
+            "publishedAt": "2026-11-19T14:00:23Z",
+            "durationSeconds": 500,
+            "value": 202,
+            "impressions": 202,
+            "clicks": 1
+          },
           {
             "videoId": "UDwLERu-Tu8",
             "publishedAt": "2026-11-16T14:00:08Z",
@@ -2193,6 +2219,14 @@
           }
         ],
         "ctr7d": [
+          {
+            "videoId": "a4E6XlTbTW0",
+            "publishedAt": "2026-11-19T14:00:23Z",
+            "durationSeconds": 500,
+            "value": 0.5,
+            "impressions": 202,
+            "clicks": 1
+          },
           {
             "videoId": "UDwLERu-Tu8",
             "publishedAt": "2026-11-16T14:00:08Z",
@@ -2437,18 +2471,18 @@
       },
       "reference": {
         "subsPer1000Views": {
-          "value": 6.578947368421052,
-          "totalSubs": 3,
-          "totalViews": 456,
-          "n": 30
+          "value": 8.639308855291578,
+          "totalSubs": 4,
+          "totalViews": 463,
+          "n": 31
         },
         "watchRatio": {
           "median": 0.2146118721461187,
-          "n": 30
+          "n": 31
         },
         "totalWatchMinutes": {
           "median": 11.266666666666667,
-          "n": 30
+          "n": 31
         },
         "note": "기준선이 아니라 참고 표시다. 유튜브 추천 순위 신호에는 평균 시청 지속 시간과 평균 시청 비율(%)이 모두 들어가고, 썸네일 테스트의 승자는 시청 시간으로 정해진다. 시청률(%)은 아주 짧은 영상이 다시 보기로 100%를 넘겨서 기준선에서는 뺐다."
       }
@@ -2618,6 +2652,19 @@
       "views": 1142,
       "retiredAt": "2026-11-28T16:07:01.513Z",
       "replacedBy": "Ng6amm9qFrI",
+      "reason": "더 높은 기록이 나옴"
+    },
+    {
+      "format": "LONGFORM",
+      "metric": "subs7d",
+      "videoId": "UDwLERu-Tu8",
+      "title": "미드에서 Right와 Light가 다르게 들렸던 진짜 이유 | 영어 R L 발음",
+      "publishedAt": "2026-11-16T14:00:08Z",
+      "durationSeconds": 745,
+      "value": 1,
+      "views": 31,
+      "retiredAt": "2026-11-29T16:16:48.744Z",
+      "replacedBy": "a4E6XlTbTW0",
       "reason": "더 높은 기록이 나옴"
     }
   ]

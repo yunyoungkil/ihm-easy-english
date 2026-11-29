@@ -1,0 +1,446 @@
+{
+  "schemaVersion": 1,
+  "videoId": "gN1T27-WhVk",
+  "analyzedAt": "2026-11-29T16:07:36.226Z",
+  "model": "gemini-3.5-flash",
+  "windowSeconds": 300,
+  "meta": {
+    "videoId": "gN1T27-WhVk",
+    "title": "혼자서 영어 말하기 연습하는 가장 현실적인 방법",
+    "channelId": "UC_flkkaYdNdVmhKDTcoehUA",
+    "channelTitle": "영어 왕초보 자책금지 프로젝트",
+    "publishedAt": "2026-09-29T12:00:28Z",
+    "viewCount": 85063,
+    "likeCount": 570,
+    "commentCount": 26,
+    "durationSeconds": 1114,
+    "thumbnail": "https://i.ytimg.com/vi/gN1T27-WhVk/maxresdefault.jpg",
+    "description": "영어회화, 혼자 공부한다면 무엇부터 시작해야 할까요?\n\n단어를 더 외워야 할지, 문법을 다시 공부해야 할지, 영어 영상을 많이 봐야 할지 고민하다 보면 정작 가장 중요한 ‘말하기’는 제대로 연습하지 못하는 경우가 많습니다.\n\n이번 영상에서는 제가 실제 영어회화 수업에서 중요하게 생각하는 스피킹 학습의 3단계를 소개합니다.\n\n영어를 많이 ‘아는 것’과 실제로 영어를 ‘사용하는 것’은 다릅니다.\n\n영어를 못한다고 자책하기보다,\n지금까지의 영어 공부 방법을 한번 다시 생각해보세요.\n\n이번 영상은 길벗의 『스피킹 매트릭스』 시리즈 제작 지원을 받아 제작되었습니다. \n\n⏱ TIMELINE\n\n00:00 영어회화 독학, 무엇부터 해야 할까?\n01:00 영어를 ‘아는 것’과 ‘하는 것’의 차이\n02:50 STEP 1\n05:50 STEP 2 \n08:50 STEP 3 \n12:15 영어회화, 왜 시간을 재면서 말해야 할까?\n14:20 혼자 공부할 때 스피킹 매트릭스 활용법\n16:15 영어 독학에서 가장 중요한 것\n\n📚 Reference \n\nMaurice, K. (1983). The fluency workshop.\nTESOL Newsletter, 17(4), 29.\n\nCepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D. (2006).\nDistributed practice in verbal recall tasks: A review and quantitative synthesis. Psychological Bulletin, 132(3), 354–380.\n\n#영어회화 #영어회화독학 #영어스피킹 #영어공부 #영어말하기 #영어독학 #성인영어 #스피킹연습 #영어혼잣말 #스피킹매트릭스",
+    "tags": []
+  },
+  "subscriberCount": 27200,
+  "viewsPerSubscriber": 3.13,
+  "outlierRatio": 32.26,
+  "ratioMethod": "peer-median-views-v2",
+  "ratioStatus": "ok",
+  "ratioReason": null,
+  "ratioComputedAt": "2026-11-29T16:03:59.634Z",
+  "ratioDenominator": 2637,
+  "ratioPeerCount": 5,
+  "channelPeers": [
+    {
+      "videoId": "PHiPKVCv_k0",
+      "title": "쉐도잉보다 좋은 미드 영어 공부법 2가지, 하루 1분이면 충분해요 | 미드 영어 독학 · 영어 회화",
+      "viewCount": 1048,
+      "durationSeconds": 475,
+      "publishedAt": "2026-11-03"
+    },
+    {
+      "videoId": "B8FzeYI2jrc",
+      "title": "중급부터는 영어 문장이 달라야 합니다｜세련되게 연습하는 영어 스피킹 학습법",
+      "viewCount": 1427,
+      "durationSeconds": 616,
+      "publishedAt": "2026-09-04"
+    },
+    {
+      "videoId": "FpLEkOM8NUU",
+      "title": "영어일기로 회화 공부 어떻게 할까요? (쓰는 법, 체크해야 할 수치, 스피킹하는 법)",
+      "viewCount": 2637,
+      "durationSeconds": 709,
+      "publishedAt": "2026-11-18"
+    },
+    {
+      "videoId": "YRfJdE6uBS8",
+      "title": "혼자 하는 영어회화 공부에서 가장 중요한 건 | 초급 영어 독학",
+      "viewCount": 3270,
+      "durationSeconds": 886,
+      "publishedAt": "2026-10-21"
+    }
+  ],
+  "source": "studio-research",
+  "studioFolds": 31,
+  "studioSeenAt": "2026-11-29T16:01:01.374Z",
+  "outlierRatioBasis": "api-channel-recent-50-v2",
+  "sources": {
+    "transcript": {
+      "ok": true,
+      "lines": 540,
+      "language": "ko"
+    },
+    "comments": {
+      "ok": true,
+      "count": 14
+    },
+    "thumbnail": true,
+    "video": {
+      "analyzedSeconds": 300
+    }
+  },
+  "speech": {
+    "source": "transcript-api",
+    "quality": "ok",
+    "kind": "long",
+    "sentences": 54,
+    "stats": {
+      "sentences": 54,
+      "lengthSum": 2123,
+      "lengthMedian": 30,
+      "endings": {
+        "question": 6,
+        "command": 1,
+        "geodeunyo": 1,
+        "janhayo": 0,
+        "neyo": 0,
+        "ndeyo": 3,
+        "jyo": 5,
+        "hapsyo": 20,
+        "haeyo": 10,
+        "other": 8
+      },
+      "jointMid": 2,
+      "jointEnd": 3,
+      "fillers": {
+        "자": 0,
+        "그래서": 3,
+        "그런데": 3,
+        "근데": 1,
+        "그러면": 0,
+        "여러분": 0,
+        "이게": 1,
+        "그냥": 1,
+        "진짜": 0,
+        "되게": 0,
+        "사실": 1,
+        "우리": 2,
+        "약간": 0
+      },
+      "dictFrameSentences": 0,
+      "meaningAfterSentences": 0,
+      "questionSentences": 6,
+      "pastConclusionSentences": 0
+    },
+    "qualityMetrics": {
+      "sentences": 54,
+      "hangulChars": 1901,
+      "hangulRatio": 0.93,
+      "uniqueWordRatio": 0.68,
+      "uniqueSentenceRatio": 1
+    },
+    "windowSeconds": 300,
+    "hangulPerSec": 6.34,
+    "excerpts": [
+      "이 영상 보시는 분들 중에 영어 회원을 독학으로 공부하시는 경우도 많으시죠? 그런데 독학을 하다 보면 생각보다 막막하다고 느끼는 경우가 많습니다. 예를 들어 이런 질문들을 많이 하세요. 단어를 더 외워야 할까요? 문법을 다시 한번 공부해 볼까요? 미드나 유튜브를 많이 보다 보면 영어가 늘지 않을까요?",
+      "저는 이게 영어를 아는 것과 영어를 하는 것의 차이라고 생각합니다. 그래서 저는 평소에 수학생들한테 일기 쓰기를 굉장히 많이 시키는 편이에요."
+    ],
+    "computedAt": "2026-11-29T16:04:46.142Z",
+    "note": null
+  },
+  "analysis": {
+    "click": {
+      "titleDevice": "혼자서 영어 스피킹을 독학할 수 있는 가장 현실적이고 효과적인 구체적 방법을 알려주겠다고 약속함",
+      "titleQuote": "혼자서 영어 말하기 연습하는 가장 현실적인 방법",
+      "thumbnailText": "하루 1분, 영어로 혼잣말해보세요",
+      "thumbnailWordCount": 4,
+      "thumbnailVisual": "강사 인물이 화면 우측에 앉아 검지 손가락을 들어 올리고 있고, 화면 좌측에 '하루 1분, 영어로 혼잣말해보세요'라는 글씨가 강렬한 강조선과 함께 적혀 있음",
+      "thumbnailVsTitle": "제목에서는 '현실적인 스피킹 독학 방법'이라는 주제를 제시하고, 썸네일에서는 '하루 1분 혼잣말하기'라는 구체적인 행동 가이드를 강조하여 호기심을 유도함",
+      "titleQuoteVerified": true
+    },
+    "opening": {
+      "first15s": "강사가 독학 시 느끼는 막막함과 시청자들이 자주 품는 질문들(단어 암기, 문법 재공부, 미드/유튜브 시청)을 짚으며 공감을 형성함",
+      "quote": "이 영상 보시는 분들 중에 영어 회원을 독학으로 공부하시는 경우도 많으시죠? 그런데 독학을 하다 보면 생각보다 막막하다고 느끼는 경우가 많습니다.",
+      "reasonToKeepWatching": "혼자서 스피킹을 독학할 때 어떤 순서로 공부해야 하는지 3가지 단계별 학습법과 교재 활용법을 보여주겠다고 약속함",
+      "quoteVerified": true
+    },
+    "first3s": {
+      "what": "강사가 화면 중앙에 앉아 영어 회화 독학에 대한 질문으로 이야기를 시작함",
+      "quote": "이 영상 보시는 분들 중에 영어 회원을 독학으로 공부하시는 경우도 많으시죠?",
+      "quoteVerified": true
+    },
+    "flow": [
+      {
+        "start": 0,
+        "end": 60,
+        "what": "영어 회화 독학 시 느끼는 막막함 언급 및 오늘 다룰 스피킹 독학 3단계 개요 소개",
+        "quote": "독학을 하다 보면 생각보다 막막하다고 느끼는 경우가 많습니다... 그래서 오늘은 제가 영어 스피킹을 독학으로 하게 된다면 어떤 순서로 공부할지 그 단계를 정리해보려고 합니다.",
+        "quoteVerified": false
+      },
+      {
+        "start": 60,
+        "end": 146,
+        "what": "교재 세트 소개 인트로 후, '아는 영어'와 '하는 영어'의 차이 및 회화의 핵심 설명",
+        "quote": "저는 이게 영어를 아는 것과 영어를 하는 것의 차이라고 생각합니다.",
+        "quoteVerified": true
+      },
+      {
+        "start": 146,
+        "end": 234,
+        "what": "일기 쓰기(Writing)에서 입 밖으로 꺼내는 스피킹(Speaking)으로의 전환 필요성 강조",
+        "quote": "Writing은 충분히 생각할 시간을 가질 수 있기 때문에... 하지만 영어회화를 하려면 어쨌든 이렇게 만들어본 문장들을 입 밖으로 꺼낼 수도 있어야 돼요.",
+        "quoteVerified": false
+      },
+      {
+        "start": 234,
+        "end": 300,
+        "what": "혼자 스피킹 독학 3단계(행동, 경험, 의견) 중 1단계 '내 행동 말하기' 훈련법과 예시 제시",
+        "quote": "첫 번째 단계는 바로 내 행동을 영어로 표현해보는 겁니다... 예를 들어 아침에 커피를 만들면서 I'm making coffee",
+        "quoteVerified": false
+      }
+    ],
+    "visualMoments": [
+      {
+        "t": 0,
+        "what": "화면 우측 상단에 협찬 표시 텍스트 등장 및 하단 자막 표시",
+        "purpose": "영상 제작 지원(길벗출판사)을 밝히면서 발화 자막을 제공함"
+      },
+      {
+        "t": 48,
+        "what": "강사가 '스피킹 매트릭스 1분 영어 말하기' 교재를 손에 들어 화면에 보여줌",
+        "purpose": "오늘 설명에 활용할 실제 교재의 실물을 시각적으로 보여줌"
+      },
+      {
+        "t": 101,
+        "what": "노란색 바탕의 'THE LOUNGE' 채널 로고 인트로 화면 등장",
+        "purpose": "오프닝 도입을 마치고 본론으로 들어가는 전환점 역할을 함"
+      },
+      {
+        "t": 103,
+        "what": "화면 좌측 상단에 '혼자 스피킹, 뭐부터?' 타이틀 박스 자막 등장",
+        "purpose": "현재 진행 중인 소주제를 화면에 고정 표시하여 집중도를 높임"
+      },
+      {
+        "t": 146,
+        "what": "화면 좌측 중앙에 '아는 영어 ≠ 하는 영어' 텍스트 박스 그래픽 등장",
+        "purpose": "강사가 말하는 핵심 개념을 시각적으로 또렷하게 전달함"
+      },
+      {
+        "t": 228,
+        "what": "화면 좌측 중앙에 'Writing → Speaking' 화살표 텍스트 등장",
+        "purpose": "쓰기 단계에서 말하기 단계로 전환되는 핵심 메시지를 강조함"
+      },
+      {
+        "t": 235,
+        "what": "화면 좌측에 숫자 리스트 그래픽 '1. 내 행동 / 2. 내 경험 / 3. 내 의견' 등장",
+        "purpose": "스피킹 연습 3단계를 시각적으로 일목요연하게 정리해 보여줌"
+      },
+      {
+        "t": 249,
+        "what": "화면 좌측 상단 소제목 박스가 '1단계. 내 행동 말하기'로 변경됨",
+        "purpose": "본격적인 1단계 훈련법 설명 섹션에 진입했음을 알림"
+      }
+    ],
+    "ending": {
+      "what": "스피킹 독학 방식에 대한 당부와 함께 감사 인사를 건네며 마무리",
+      "quote": "오늘 영상이 영어 회화를 독학하고 계시는 분들에게 그런 계기가 되었으면 좋겠습니다. 그럼 오늘도 영상 시청해주셔서 감사합니다. 다음 영상에서 만나요. 바이.",
+      "quoteVerified": true
+    },
+    "viewerReaction": {
+      "resonated": [
+        {
+          "point": "상대방과의 짧은 대화보다 혼자서 1~3분간 스피치 방식으로 내뱉는 연습이 훨씬 더 필요하다는 점에 깊이 공감함",
+          "quote": "상대방과 짧게 질의 응답을 주고 받는 것보다 혼자서 내뱉는 1분, 2분, 3분 스피치가 더 필요하다고 여기는 사람이라 공감이 되네요.",
+          "quoteVerified": true
+        }
+      ],
+      "painPoints": [
+        {
+          "pain": "영어 공부를 시작할 때 단어만 무작정 외워야 할지, 미드를 봐야 할지 학습 방향을 잡지 못해 답답해함",
+          "quote": "맞아요 영어 공부 시작하시는 분들이 단어를 외워야 할지 미드를 봐야 할지 방향을 잡기 어려워서 힘들어하는 것 같아요",
+          "quoteVerified": true
+        }
+      ],
+      "unanswered": [
+        {
+          "question": "추천된 여러 교재(EEA vs 스피킹 매트릭스) 중 어떤 교재로 먼저 시작하는 것이 좋을지 조언을 구함",
+          "quote": "영어 다시 시작해보려고 하는데 EEA랑 매트릭스 중에 어떤 교재로 시작하는게 좋을까요??",
+          "quoteVerified": true
+        }
+      ],
+      "vocabulary": [
+        {
+          "expression": "내가 하는 행동을 영어로 만들어 본다",
+          "quote": "내가 하는 행동 을 영어로 만들어 본다~",
+          "quoteVerified": true
+        }
+      ]
+    },
+    "infoCount": {
+      "count": 5,
+      "description": "영어 회화 독학의 난제, 아는 영어와 하는 영어의 구분, 스피킹 연습 3단계, 1단계(내 행동 말하기) 확장 기법, 타이머/녹음 피드백 훈련법을 순차적으로 나열함",
+      "estimated": true
+    },
+    "captionStyle": {
+      "position": "화면 하단 중앙(기본 대사 자막) 및 좌측 상단/중앙(소주제 카세트 및 텍스트 그래픽)",
+      "size": "보통",
+      "highlightColor": "노란색, 주황색, 흰색",
+      "highlightMethod": "텍스트 박스 색상 지정 및 노란색 포인트 강조",
+      "textAmount": "한 번에 1~2줄의 문장 자막 표시",
+      "changeTiming": "강사의 발화 속도에 맞춰 동기화되어 전환됨"
+    },
+    "audio": {
+      "hasMusic": true,
+      "mood": "차분하고 잔잔하며 집중도를 높여주는 로파이/어쿠스틱 분위기",
+      "tempo": "보통",
+      "hasSoundEffects": true,
+      "soundEffectUse": "텍스트 그래픽이나 화면 전환 카드가 뜰 때 효과음 사용",
+      "voiceVsMusic": "강사의 음성이 명확하게 앞서고 잔잔한 배경음악이 낮게 깔림"
+    },
+    "storytelling": {
+      "hook": {
+        "t": 0,
+        "what": "독학할 때 생각보다 막막하다고 느끼는 시청자들의 흔한 질문들을 언급하며 시작함",
+        "quote": "이 영상 보시는 분들 중에 영어 회원을 독학으로 공부하시는 경우도 많으시죠? 그런데 독학을 하다 보면 생각보다 막막하다고 느끼는 경우가 많습니다.",
+        "type": "시청자의 답답한 현상 제시 및 질문 던지기",
+        "quoteVerified": true
+      },
+      "curiosity": {
+        "opened": {
+          "t": 18,
+          "what": "내가 지금 무엇을 해야 하는지 방향을 잡기 힘들 때 어떻게 공부해야 할까?",
+          "quote": "영어 독하기 어려운 이유 중 하나는 내가 지금 무엇을 해야 하는지 방향을 잡기 어렵기 때문인 거 같아요.",
+          "quoteVerified": true
+        },
+        "resolved": {
+          "t": 235,
+          "what": "스피킹 독학을 위한 구체적인 3단계 체계(행동, 경험, 의견)를 제시하여 궁금증 해소",
+          "quote": "저라면 크게 세 단계로 나눠서 연습할 것 같습니다.",
+          "quoteVerified": true
+        }
+      },
+      "causality": {
+        "connected": true,
+        "summary": "아는 영어와 하는 영어의 차이를 설명한 뒤 라이팅의 한계를 짚고 스피킹으로 연결되는 원인을 입증함",
+        "examples": [
+          {
+            "t": 228,
+            "what": "라이팅 훈련에서 입 밖으로 내뱉는 스피킹 훈련으로 넘어가는 이유 설명",
+            "quote": "라이팅에서 스피킹으로 넘어가는 거죠. 그럼 만약 혼자 스피킹을 연습해야 한다면 대체 뭐부터 해야 할까요?",
+            "quoteVerified": true
+          }
+        ]
+      },
+      "openLoops": [
+        {
+          "t": 48,
+          "what": "강사가 실제 수업에서 쓰는 방법이자 이 교재를 활용해 혼자 공부하는 팁을 끝까지 알려주겠다고 예고함",
+          "quote": "이 책을 만약 혼자 공부할 때 활용하게 된다면 어떻게 하면 좋을지도 함께 이야기해보겠습니다.",
+          "quoteVerified": true
+        }
+      ],
+      "patternBreaks": [
+        {
+          "t": 101,
+          "what": "말두 시작 오프닝 후 브레이크 인터벌 로고 타이틀 화면(THE LOUNGE)으로 화면 전환",
+          "quote": ""
+        }
+      ],
+      "viewerActions": [
+        {
+          "t": 256,
+          "what": "지금 내가 하고 있는 단순한 행동부터 영어로 말해볼 것을 권유",
+          "quote": "지금 내가 하고 있는 행동을 영어로 말해보는 거예요.",
+          "quoteVerified": true
+        }
+      ],
+      "evidence": [
+        {
+          "t": 301,
+          "what": "아침에 커피를 만들거나 출근 준비를 할 때 직접 활용할 수 있는 쉬운 영어 표현 문장을 예시로 보여줌",
+          "quote": "예를 들어 아침에 커피를 만들면서 I'm making coffee 출근 준비를 하면서 I'm getting ready for work",
+          "quoteVerified": true
+        }
+      ],
+      "payoff": {
+        "t": 1100,
+        "what": "영어를 못 한다고 스스로 자책하지 말고 공부 방식을 바꾸어 회화를 시작해볼 수 있는 계기가 되기를 바라며 약속 회수",
+        "quote": "영어를 못 한다고 자책하기보다 영어 공부의 방법을 다시 한번 생각해 보는 거. 오늘 영상이 영어 회화를 독학하고 계시는 분들에게 그런 계기가 되었으면 좋겠습니다.",
+        "quoteVerified": true
+      }
+    },
+    "links": [
+      {
+        "cause": "스피킹 매트릭스 교재 소개 및 1단계/2단계 활용법 설명",
+        "reaction": "시청자가 해당 교재를 구매했거나 구체적으로 따라 해보겠다고 댓글 남김",
+        "quote": "영어 말하기 1.2 두 권 주문했어요",
+        "quoteVerified": true
+      }
+    ],
+    "whyOutlierVsChannel": "채널의 평소 대조군 영상보다 시청자가 바로 실행할 수 있는 '스피킹 독학 3단계 프레임워크'를 구체적 예시와 교재 활용법으로 명확히 제시하여 완성도와 실용성을 대폭 높였기 때문이다.",
+    "teachesAdultEnglishSounds": false,
+    "teachesAdultEnglishSoundsReason": "영어 발음이나 음소, 억양 등 영어 소리 자체를 훈련시키는 내용이 아니라 영어 문장을 구성하고 스피킹을 독학하는 순서 및 학습법을 제시하는 영상이기 때문이다.",
+    "forUs": {
+      "adopt": "‘내 행동 말하기 → 내 경험 말하기 → 내 의견 말하기’처럼 3단계로 직관적이고 적용하기 쉬운 훈련 프레임워크를 제시하는 구성을 벤치마킹할 수 있다.",
+      "differentiate": "문장 조립과 쓰기 기반의 스피킹 학습을 넘어 성인이 실제로 입과 귀로 소리 내어 억양과 발음을 따라 만드는 '소리 훈련' 중심의 접근 방식을 보완할 수 있다."
+    }
+  },
+  "quoteCheck": {
+    "checked": 21,
+    "verified": 18,
+    "unverified": 3
+  },
+  "pacing": {
+    "count": 2,
+    "medianGapSeconds": 3.2,
+    "perMinute": 0.4,
+    "times": [
+      59.6,
+      62.8
+    ],
+    "source": "ffmpeg 장면 전환 감지(코드)"
+  },
+  "frames": [
+    {
+      "t": 0,
+      "file": "0.jpg"
+    },
+    {
+      "t": 48,
+      "file": "48.jpg"
+    },
+    {
+      "t": 101,
+      "file": "101.jpg"
+    },
+    {
+      "t": 103,
+      "file": "103.jpg"
+    },
+    {
+      "t": 146,
+      "file": "146.jpg"
+    },
+    {
+      "t": 228,
+      "file": "228.jpg"
+    },
+    {
+      "t": 235,
+      "file": "235.jpg"
+    },
+    {
+      "t": 249,
+      "file": "249.jpg"
+    }
+  ],
+  "framesError": null,
+  "usage": {
+    "promptTokenCount": 40324,
+    "candidatesTokenCount": 3479,
+    "totalTokenCount": 46531,
+    "promptTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1100
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 11923
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 27301
+      }
+    ],
+    "thoughtsTokenCount": 2728,
+    "serviceTier": "standard"
+  }
+}

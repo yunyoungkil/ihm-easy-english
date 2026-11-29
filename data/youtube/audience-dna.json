@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-27T16:07:21.054Z",
+  "updatedAt": "2026-11-29T14:21:35.212Z",
   "entries": [
     {
       "id": "question:초보자가 당장 내일부터 내 뇌의 '한국어 언어팩'을 '영어 언어팩'으로 교체하는 1일 10분 최소 루틴은 어떻게 짜야 하나요?",
@@ -481,6 +481,96 @@
       ],
       "firstSeenAt": "2026-09-07T06:25:33.613Z",
       "lastSeenAt": "2026-09-07T06:25:40.372Z"
+    },
+    {
+      "id": "painPoint:실제 원어민들이 알아듣는지 여부나 발음 구분의 필요성에 대한 의문",
+      "type": "painPoint",
+      "text": "실제 원어민들이 알아듣는지 여부나 발음 구분의 필요성에 대한 의문",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "npdPnbXy0Ew",
+          "channelTitle": "유캔두잉",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-29T14:21:35.212Z",
+      "lastSeenAt": "2026-11-29T14:21:35.212Z"
+    },
+    {
+      "id": "question:영어 강사로서의 설명 방식에 대한 아쉬움이나 튜토리얼 정당성 문의",
+      "type": "question",
+      "text": "영어 강사로서의 설명 방식에 대한 아쉬움이나 튜토리얼 정당성 문의",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "npdPnbXy0Ew",
+          "channelTitle": "유캔두잉",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-29T14:21:35.212Z",
+      "lastSeenAt": "2026-11-29T14:21:35.212Z"
+    },
+    {
+      "id": "vocabulary:해피뉴2얼",
+      "type": "vocabulary",
+      "text": "해피뉴2얼",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "npdPnbXy0Ew",
+          "channelTitle": "유캔두잉",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-29T14:21:35.212Z",
+      "lastSeenAt": "2026-11-29T14:21:35.212Z"
+    },
+    {
+      "id": "painPoint:설명을 들어도 두 단어가 완전히 똑같이 들려 구분하기 어려워함",
+      "type": "painPoint",
+      "text": "설명을 들어도 두 단어가 완전히 똑같이 들려 구분하기 어려워함",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "JtIJpSwIDo8",
+          "channelTitle": "주아쌤_소리튠영어",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-29T14:20:31.700Z",
+      "lastSeenAt": "2026-11-29T14:20:31.700Z"
+    },
+    {
+      "id": "question:발음할 때 혀끝을 정확히 어디를 눌러야 하는지 구체적인 위치를 궁금해함",
+      "type": "question",
+      "text": "발음할 때 혀끝을 정확히 어디를 눌러야 하는지 구체적인 위치를 궁금해함",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "JtIJpSwIDo8",
+          "channelTitle": "주아쌤_소리튠영어",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-29T14:20:31.700Z",
+      "lastSeenAt": "2026-11-29T14:20:31.700Z"
+    },
+    {
+      "id": "vocabulary:이얼과 이열",
+      "type": "vocabulary",
+      "text": "이얼과 이열",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "JtIJpSwIDo8",
+          "channelTitle": "주아쌤_소리튠영어",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-29T14:20:31.700Z",
+      "lastSeenAt": "2026-11-29T14:20:31.700Z"
     },
     {
       "id": "vocabulary:진짜 탈탈 털어주셨네요",
@@ -4491,96 +4581,6 @@
       "id": "question:틀리는 게 두렵고 완벽주의가 발동할 때, 내 안의 검열관을 끄고 가볍게 뱉어내는 마인드셋 루틴은 무엇인가요?",
       "type": "question",
       "text": "틀리는 게 두렵고 완벽주의가 발동할 때, 내 안의 검열관을 끄고 가볍게 뱉어내는 마인드셋 루틴은 무엇인가요?",
-      "occurrences": 1,
-      "sources": [
-        {
-          "videoId": "wgBELecJdjM",
-          "channelTitle": "미쿡영어",
-          "sourceType": "outlierComment"
-        }
-      ],
-      "firstSeenAt": "2026-11-12T06:34:55.705Z",
-      "lastSeenAt": "2026-11-12T06:34:55.705Z"
-    },
-    {
-      "id": "vocabulary:습득과 체화",
-      "type": "vocabulary",
-      "text": "습득과 체화",
-      "occurrences": 1,
-      "sources": [
-        {
-          "videoId": "wgBELecJdjM",
-          "channelTitle": "미쿡영어",
-          "sourceType": "outlierComment"
-        }
-      ],
-      "firstSeenAt": "2026-11-12T06:34:55.705Z",
-      "lastSeenAt": "2026-11-12T06:34:55.705Z"
-    },
-    {
-      "id": "vocabulary:머리가 하얘짐",
-      "type": "vocabulary",
-      "text": "머리가 하얘짐",
-      "occurrences": 1,
-      "sources": [
-        {
-          "videoId": "wgBELecJdjM",
-          "channelTitle": "미쿡영어",
-          "sourceType": "outlierComment"
-        }
-      ],
-      "firstSeenAt": "2026-11-12T06:34:55.705Z",
-      "lastSeenAt": "2026-11-12T06:34:55.705Z"
-    },
-    {
-      "id": "vocabulary:입도 못 떼고 버벅임",
-      "type": "vocabulary",
-      "text": "입도 못 떼고 버벅임",
-      "occurrences": 1,
-      "sources": [
-        {
-          "videoId": "wgBELecJdjM",
-          "channelTitle": "미쿡영어",
-          "sourceType": "outlierComment"
-        }
-      ],
-      "firstSeenAt": "2026-11-12T06:34:55.705Z",
-      "lastSeenAt": "2026-11-12T06:34:55.705Z"
-    },
-    {
-      "id": "vocabulary:영혼이 맑은 사람",
-      "type": "vocabulary",
-      "text": "영혼이 맑은 사람",
-      "occurrences": 1,
-      "sources": [
-        {
-          "videoId": "wgBELecJdjM",
-          "channelTitle": "미쿡영어",
-          "sourceType": "outlierComment"
-        }
-      ],
-      "firstSeenAt": "2026-11-12T06:34:55.705Z",
-      "lastSeenAt": "2026-11-12T06:34:55.705Z"
-    },
-    {
-      "id": "vocabulary:가지고 놀다",
-      "type": "vocabulary",
-      "text": "가지고 놀다",
-      "occurrences": 1,
-      "sources": [
-        {
-          "videoId": "wgBELecJdjM",
-          "channelTitle": "미쿡영어",
-          "sourceType": "outlierComment"
-        }
-      ],
-      "firstSeenAt": "2026-11-12T06:34:55.705Z",
-      "lastSeenAt": "2026-11-12T06:34:55.705Z"
-    },
-    {
-      "id": "vocabulary:책으로 배운 연애/사업",
-      "type": "vocabulary",
-      "text": "책으로 배운 연애/사업",
       "occurrences": 1,
       "sources": [
         {

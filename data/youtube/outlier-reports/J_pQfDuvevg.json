@@ -1,0 +1,439 @@
+{
+  "schemaVersion": 1,
+  "videoId": "J_pQfDuvevg",
+  "analyzedAt": "2026-11-29T16:12:57.935Z",
+  "model": "gemini-flash-lite-latest",
+  "windowSeconds": 22,
+  "meta": {
+    "videoId": "J_pQfDuvevg",
+    "title": "메가스터디 김지영T가 알려주는 카투사식 영어 #미미미누",
+    "channelId": "UCEtzf8DkYEYziFBS1Qugo8w",
+    "channelTitle": "푸히호",
+    "publishedAt": "2026-09-17T04:00:02Z",
+    "viewCount": 8723055,
+    "likeCount": 73917,
+    "commentCount": 298,
+    "durationSeconds": 22,
+    "thumbnail": "https://i.ytimg.com/vi/J_pQfDuvevg/maxresdefault.jpg",
+    "description": "",
+    "tags": []
+  },
+  "subscriberCount": 27200,
+  "viewsPerSubscriber": 320.7,
+  "outlierRatio": 27.5,
+  "ratioMethod": "peer-median-views-v2",
+  "ratioStatus": "ok",
+  "ratioReason": null,
+  "ratioComputedAt": "2026-11-29T16:07:36.581Z",
+  "ratioDenominator": 317183,
+  "ratioPeerCount": 29,
+  "channelPeers": [
+    {
+      "videoId": "I0X99aUizyQ",
+      "title": "수능 끝난 수험생에게 미미미누가 전하는 말",
+      "viewCount": 32665,
+      "durationSeconds": 15,
+      "publishedAt": "2026-11-19"
+    },
+    {
+      "videoId": "dyqihwEYizc",
+      "title": "이투스 정승제T만 배너 사진이 큰 이유 #미미미누",
+      "viewCount": 71420,
+      "durationSeconds": 13,
+      "publishedAt": "2026-11-25"
+    },
+    {
+      "videoId": "xr2YIMsp3S0",
+      "title": "통합사회·통합과학 언제부터 준비해야 할까? #미미미누",
+      "viewCount": 212821,
+      "durationSeconds": 26,
+      "publishedAt": "2026-11-27"
+    },
+    {
+      "videoId": "f4Kj-bsfpig",
+      "title": "서울대 의류 학과장 기억에 남는 학생 #미미미누",
+      "viewCount": 468541,
+      "durationSeconds": 22,
+      "publishedAt": "2026-11-13"
+    },
+    {
+      "videoId": "aK3azeSBZwk",
+      "title": "리트 만점자 논란에 촬영 당시 상황 밝힌 미미미누",
+      "viewCount": 1107584,
+      "durationSeconds": 19,
+      "publishedAt": "2026-11-17"
+    }
+  ],
+  "source": "studio-research",
+  "studioFolds": 82,
+  "studioSeenAt": "2026-11-29T16:01:01.374Z",
+  "outlierRatioBasis": "api-channel-recent-50-v2",
+  "sources": {
+    "transcript": {
+      "ok": true,
+      "lines": 10,
+      "language": "ko"
+    },
+    "comments": {
+      "ok": true,
+      "count": 100
+    },
+    "thumbnail": true,
+    "video": {
+      "analyzedSeconds": 22
+    }
+  },
+  "speech": {
+    "source": "transcript-api",
+    "quality": "low",
+    "kind": "short",
+    "sentences": 9,
+    "stats": {
+      "sentences": 9,
+      "lengthSum": 97,
+      "lengthMedian": 11,
+      "endings": {
+        "question": 2,
+        "command": 1,
+        "geodeunyo": 0,
+        "janhayo": 0,
+        "neyo": 0,
+        "ndeyo": 0,
+        "jyo": 0,
+        "hapsyo": 0,
+        "haeyo": 0,
+        "other": 6
+      },
+      "jointMid": 0,
+      "jointEnd": 0,
+      "fillers": {
+        "자": 2,
+        "그래서": 0,
+        "그런데": 0,
+        "근데": 1,
+        "그러면": 0,
+        "여러분": 0,
+        "이게": 0,
+        "그냥": 0,
+        "진짜": 0,
+        "되게": 0,
+        "사실": 0,
+        "우리": 0,
+        "약간": 0
+      },
+      "dictFrameSentences": 0,
+      "meaningAfterSentences": 0,
+      "questionSentences": 2,
+      "pastConclusionSentences": 0
+    },
+    "qualityMetrics": {
+      "sentences": 9,
+      "hangulChars": 79,
+      "hangulRatio": 1,
+      "uniqueWordRatio": 0.85,
+      "uniqueSentenceRatio": 1
+    },
+    "windowSeconds": 22,
+    "hangulPerSec": 3.59,
+    "computedAt": "2026-11-29T16:12:54.128Z",
+    "note": "품질 낮음: 한글 79자(150자 미만)"
+  },
+  "analysis": {
+    "click": {
+      "titleDevice": "유명 강사가 카투사식 영어라는 독특한 군대식 발음을 알려준다는 호기심을 자극한다",
+      "titleQuote": "메가스터디 김지영T가 알려주는 카투사식 영어",
+      "thumbnailText": "메가스터디 김지영T가 알려주는 카투사식 영어",
+      "thumbnailWordCount": 6,
+      "thumbnailVisual": "왼쪽에 미미미누, 오른쪽에 김지영 강사가 나란히 서서 대화하는 장면",
+      "thumbnailVsTitle": "제목과 썸네일 문구가 완전히 일치한다",
+      "titleQuoteVerified": true
+    },
+    "opening": {
+      "first15s": "미미미누가 퀴즈를 내며 카투사에서 좌양좌 우양좌를 뭐라고 하냐고 묻자, 김지영 강사가 직접 동작과 함께 발음을 재현해 준다",
+      "quote": "아 잠 퀴시다. 자 카투사에서 좌양좌 우양좌 뭐라 그래?",
+      "reasonToKeepWatching": "군대식 영어 발음이라는 생소하고 재미있는 주제로 바로 궁금증을 유발한다",
+      "quoteVerified": false
+    },
+    "first3s": {
+      "what": "미미미누가 퀴즈를 내자 김지영 강사가 놀라며 반응한다",
+      "quote": "아 잠 퀴시다. 자 카투사에서 좌양좌 우양좌 뭐라 그래?",
+      "quoteVerified": false
+    },
+    "flow": [
+      {
+        "start": 0,
+        "end": 3,
+        "what": "카투사 영어 발음 관련 퀴즈를 제시함",
+        "quote": "아 잠 퀴시다. 자 카투사에서 좌양좌 우양좌 뭐라 그래?",
+        "quoteVerified": false
+      },
+      {
+        "start": 4,
+        "end": 10,
+        "what": "김지영 강사가 '레프트 페이스'를 군대식 억양과 소리로 직접 시연함",
+        "quote": "자 보세요. 레프트 페이스란 말이야. 근데 그걸 레프트 페이스 안 해.",
+        "quoteVerified": true
+      },
+      {
+        "start": 13,
+        "end": 20,
+        "what": "실제 미군 교관의 억양과 차렷 자세를 재현하며 웃음을 유발함",
+        "quote": "흑인 교감 기억나. 예를 들어서 뭐 어텐션 이런게 이제 차트",
+        "quoteVerified": true
+      }
+    ],
+    "visualMoments": [
+      {
+        "t": 0,
+        "what": "미미미누가 말을 시작하며 제스처를 취함",
+        "purpose": "퀴즈 상황을 시작하는 도입부 역할"
+      },
+      {
+        "t": 3,
+        "what": "김지영 강사가 몸을 뒤로 젖히며 웃음",
+        "purpose": "질문에 놀라며 몰입하는 반응"
+      },
+      {
+        "t": 5,
+        "what": "김지영 강사가 앞으로 걸어나와 정자세로 선다",
+        "purpose": "설명을 본격적으로 시작하기 위한 시각적 전환"
+      },
+      {
+        "t": 9,
+        "what": "김지영 강사가 독특한 군대식 발음과 함께 몸을 꺾으며 소리를 냄",
+        "purpose": "카투사식 영어 발음의 특징을 몸짓과 소리로 극대화하여 보여줌"
+      },
+      {
+        "t": 11,
+        "what": "옆에 있던 미미미누가 웃으며 김지영 강사를 밀치는 동작을 함",
+        "purpose": "상황의 웃긴 포인트를 강조"
+      },
+      {
+        "t": 15,
+        "what": "김지영 강사가 머리를 감싸쥐며 다른 예시를 떠올림",
+        "purpose": "이야기가 자연스럽게 다음 에피소드로 이어짐"
+      },
+      {
+        "t": 17,
+        "what": "다시 차렷 자세를 잡고 다른 발음 시범을 준비함",
+        "purpose": "추가 설명으로 몰입 유지"
+      }
+    ],
+    "ending": {
+      "what": "차렷 자세를 취하며 군대식 어텐션 발음을 시연하고 마무리된다",
+      "quote": "어텐션 이런게 이제 차트",
+      "quoteVerified": true
+    },
+    "viewerReaction": {
+      "resonated": [
+        {
+          "point": "바람 빠지는 소리와 독특한 억양을 정확히 짚어낸 점",
+          "quote": "후옹~ 에서 저항없이 터져버림ㅋㅋㅋㅋㅋ",
+          "quoteVerified": true
+        },
+        {
+          "point": "거북목과 살짝 굽힌 팔 등 세밀한 디테일",
+          "quote": "자세가 ㄹㅇㅋㅋㅌㅋㅋㅋㅋ 개똑같네 저 앞으로 굽은 목에 팔도 앞으로 말고",
+          "quoteVerified": true
+        }
+      ],
+      "painPoints": [],
+      "unanswered": [],
+      "vocabulary": [
+        {
+          "expression": "순수 아가리력",
+          "quote": "순수 아가리력은 김지영이 높다고 봄ㅇㅇ",
+          "quoteVerified": true
+        }
+      ]
+    },
+    "infoCount": {
+      "count": 2,
+      "description": "좌양좌(Left face)와 차렷(Attention) 두 가지 군대식 영어 발음 사례를 연속으로 보여준다",
+      "estimated": true
+    },
+    "captionStyle": {
+      "position": "화면 하단 중앙",
+      "size": "보통",
+      "highlightColor": "노란색",
+      "highlightMethod": "자막 글자 색상 변화",
+      "textAmount": "한두 단어 또는 짧은 문장 단위",
+      "changeTiming": "말하는 속도에 맞춰 실시간으로 전환"
+    },
+    "audio": {
+      "hasMusic": true,
+      "mood": "경쾌하고 코믹한 분위기의 예능 프로그램 음악",
+      "tempo": "보통",
+      "hasSoundEffects": true,
+      "soundEffectUse": "인물의 코믹한 행동과 발음에 맞춰 웃음소리나 효과음이 삽입됨",
+      "voiceVsMusic": "말소리가 중심이며 배경음악은 작게 깔림"
+    },
+    "storytelling": {
+      "hook": {
+        "t": 0,
+        "what": "카투사식 좌양좌 영어 발음이 무엇인지 질문을 던짐",
+        "quote": "아 잠 퀴시다. 자 카투사에서 좌양좌 우양좌 뭐라 그래?",
+        "type": "퀴즈 제시",
+        "quoteVerified": false
+      },
+      "curiosity": {
+        "opened": {
+          "t": 0,
+          "what": "카투사에서는 좌양좌를 영어로 어떻게 다르게 말할까 하는 궁금증",
+          "quote": "자 카투사에서 좌양좌 우양좌 뭐라 그래?",
+          "quoteVerified": false
+        },
+        "resolved": {
+          "t": 9,
+          "what": "독특한 소리와 억양을 섞은 발음 시범으로 해소됨",
+          "quote": "레~~ 훼~~ 퓽",
+          "quoteVerified": false
+        }
+      },
+      "causality": {
+        "connected": true,
+        "summary": "퀴즈로 시작해 직접 발음을 재현하고, 반응에 이어 추가 에피소드로 자연스럽게 이어진다",
+        "examples": [
+          {
+            "t": 0,
+            "what": "질문 제기",
+            "quote": "카투사에서 좌양좌 우양좌 뭐라 그래?",
+            "quoteVerified": false
+          },
+          {
+            "t": 6,
+            "what": "정답 및 시연",
+            "quote": "레프트 페이스란 말이야. 근데 그걸 레프트 페이스 안 해.",
+            "quoteVerified": true
+          }
+        ]
+      },
+      "openLoops": [],
+      "patternBreaks": [
+        {
+          "t": 9,
+          "what": "진지한 영어 설명 대신 과장되고 바람 빠지는 소리로 발음을 변형하여 보여줌",
+          "quote": "레~~ 훼~~ 퓽",
+          "quoteVerified": false
+        }
+      ],
+      "viewerActions": [
+        {
+          "t": 0,
+          "what": "영상을 보며 카투사식 발음이 맞는지 머릿속으로 떠올리게 함",
+          "quote": "카투사에서 좌양좌 우양좌 뭐라 그래?",
+          "quoteVerified": false
+        }
+      ],
+      "evidence": [
+        {
+          "t": 6,
+          "what": "강사가 직접 몸짓과 목소리로 당시 군대 상황을 재현함",
+          "quote": "자 보세요. 레프트 페이스란 말이야.",
+          "quoteVerified": true
+        }
+      ],
+      "payoff": {
+        "t": 17,
+        "what": "두 번째 예시인 어텐션 발음과 자세를 보여주며 웃음으로 마무리",
+        "quote": "어텐션 이런게 이제 차트",
+        "quoteVerified": true
+      }
+    },
+    "links": [
+      {
+        "cause": "김지영 강사가 바람 빠지는 소리로 발음을 시연한 장면",
+        "reaction": "시청자들이 디테일과 소리가 너무 똑같다며 크게 공감함",
+        "quote": "후옹~ 에서 저항없이 터져버림ㅋㅋㅋㅋㅋ",
+        "quoteVerified": true
+      }
+    ],
+    "whyOutlierVsChannel": "확인 불가",
+    "teachesAdultEnglishSounds": false,
+    "teachesAdultEnglishSoundsReason": "군대 내 특수한 발음 문화를 개그 소재로 소비하는 예능 클립이므로 성인 영어 소리 학습 원본 영상이 아님",
+    "forUs": {
+      "adopt": "딱딱한 설명 대신 신체 동작과 소리 특징을 과장해 보여주어 몰입감을 높이는 방식",
+      "differentiate": "개그성 군대 용어 재현에 그치지 않고 성인이 일상에서 쓸 수 있는 실용적인 소리 원리로 연결하기"
+    }
+  },
+  "quoteCheck": {
+    "checked": 20,
+    "verified": 11,
+    "unverified": 9
+  },
+  "pacing": {
+    "count": 1,
+    "medianGapSeconds": null,
+    "perMinute": 2.7,
+    "times": [
+      14.6
+    ],
+    "source": "ffmpeg 장면 전환 감지(코드)"
+  },
+  "frames": [
+    {
+      "t": 0,
+      "file": "0.jpg"
+    },
+    {
+      "t": 3,
+      "file": "3.jpg"
+    },
+    {
+      "t": 5,
+      "file": "5.jpg"
+    },
+    {
+      "t": 9,
+      "file": "9.jpg"
+    },
+    {
+      "t": 11,
+      "file": "11.jpg"
+    },
+    {
+      "t": 15,
+      "file": "15.jpg"
+    },
+    {
+      "t": 17,
+      "file": "17.jpg"
+    }
+  ],
+  "framesError": null,
+  "usage": {
+    "promptTokenCount": 7483,
+    "candidatesTokenCount": 2380,
+    "totalTokenCount": 9863,
+    "cachedContentTokenCount": 3885,
+    "promptTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1100
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 4466
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 1917
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2319
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 571
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 995
+      }
+    ],
+    "serviceTier": "standard"
+  }
+}

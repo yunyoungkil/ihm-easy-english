@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "computedAt": "2026-11-28T16:06:41.260Z",
+  "computedAt": "2026-11-29T16:14:45.658Z",
   "confidence": "가설",
   "note": "경쟁 영상 말투 합계와 다채널 실제 말 덩어리(참고용). 품질이 ok인 영상만 더했고, 어색함의 최종 판정은 사용자 귀다. 자막(transcript-api)과 받아쓰기(whisper-small)는 문장 나눠지는 방식이 달라 섞여 있다.",
   "qualityThresholds": {
@@ -10,90 +10,90 @@
     "UNIQUE_WORD_MIN": 0.4,
     "UNIQUE_SENTENCE_MIN": 0.8
   },
-  "excludedLowQuality": 31,
+  "excludedLowQuality": 36,
   "unmeasured": 20,
   "long": {
-    "videoCount": 15,
+    "videoCount": 16,
     "lowSample": false,
     "totals": {
-      "sentences": 766,
-      "lengthSum": 20345,
-      "jointMid": 36,
-      "jointEnd": 22,
+      "sentences": 820,
+      "lengthSum": 22468,
+      "jointMid": 38,
+      "jointEnd": 25,
       "dictFrameSentences": 1,
       "meaningAfterSentences": 4,
-      "questionSentences": 68,
+      "questionSentences": 74,
       "pastConclusionSentences": 54,
       "endings": {
-        "question": 68,
-        "command": 21,
-        "geodeunyo": 25,
+        "question": 74,
+        "command": 22,
+        "geodeunyo": 26,
         "janhayo": 5,
         "neyo": 1,
-        "ndeyo": 22,
-        "jyo": 51,
-        "hapsyo": 219,
-        "haeyo": 196,
-        "other": 158
+        "ndeyo": 25,
+        "jyo": 56,
+        "hapsyo": 239,
+        "haeyo": 206,
+        "other": 166
       },
       "fillers": {
         "자": 18,
-        "그래서": 44,
-        "그런데": 13,
-        "근데": 8,
+        "그래서": 47,
+        "그런데": 16,
+        "근데": 9,
         "그러면": 6,
         "여러분": 25,
-        "이게": 8,
-        "그냥": 16,
+        "이게": 9,
+        "그냥": 17,
         "진짜": 7,
         "되게": 2,
-        "사실": 10,
-        "우리": 37,
+        "사실": 11,
+        "우리": 39,
         "약간": 4
       }
     },
     "rates": {
-      "sentences": 766,
-      "meanLength": 26.6,
+      "sentences": 820,
+      "meanLength": 27.4,
       "endingsPct": {
-        "question": 8.9,
+        "question": 9,
         "command": 2.7,
-        "geodeunyo": 3.3,
-        "janhayo": 0.7,
+        "geodeunyo": 3.2,
+        "janhayo": 0.6,
         "neyo": 0.1,
-        "ndeyo": 2.9,
-        "jyo": 6.7,
-        "hapsyo": 28.6,
-        "haeyo": 25.6,
-        "other": 20.6
+        "ndeyo": 3,
+        "jyo": 6.8,
+        "hapsyo": 29.1,
+        "haeyo": 25.1,
+        "other": 20.2
       },
-      "jointMidPer100": 4.7,
-      "jointEndPer100": 2.9,
+      "jointMidPer100": 4.6,
+      "jointEndPer100": 3,
       "fillersPer100": {
-        "자": 2.3,
+        "자": 2.2,
         "그래서": 5.7,
-        "그런데": 1.7,
-        "근데": 1,
-        "그러면": 0.8,
-        "여러분": 3.3,
-        "이게": 1,
+        "그런데": 2,
+        "근데": 1.1,
+        "그러면": 0.7,
+        "여러분": 3,
+        "이게": 1.1,
         "그냥": 2.1,
         "진짜": 0.9,
-        "되게": 0.3,
+        "되게": 0.2,
         "사실": 1.3,
         "우리": 4.8,
         "약간": 0.5
       },
-      "fillersTotalPer100": 25.8,
+      "fillersTotalPer100": 25.6,
       "dictFramePct": 0.1,
       "meaningAfterPct": 0.5,
-      "questionPct": 8.9,
-      "pastConclusionPct": 7
+      "questionPct": 9,
+      "pastConclusionPct": 6.6
     },
-    "lengthMedianOfVideos": 25,
-    "hangulPerSecMedian": 4.2,
+    "lengthMedianOfVideos": 25.5,
+    "hangulPerSecMedian": 4.27,
     "bySource": {
-      "transcript-api": 15
+      "transcript-api": 16
     },
     "exemplars": [
       {
@@ -134,10 +134,11 @@
         ]
       },
       {
-        "videoId": "IT3BR0H95SE",
-        "channelTitle": "생각하는 원서 읽기, 로사쌤",
+        "videoId": "gN1T27-WhVk",
+        "channelTitle": "영어 왕초보 자책금지 프로젝트",
         "excerpts": [
-          "3학년인데 아직 파닉스도 안 끝났어요. 하시거나... 그 로드맵을 구체적으로 설명드리겠습니다. 보통은 이제 어린 나이에 영어를 시작을 하게 되면 소리 노출을 먼저 시작을 해서... 시험 영어 외에는 절대로 안 하게 되어 있어요. 지금은 암기가 통하지 않는 시대거든요..."
+          "이 영상 보시는 분들 중에 영어 회원을 독학으로 공부하시는 경우도 많으시죠? 그런데 독학을 하다 보면 생각보다 막막하다고 느끼는 경우가 많습니다. 예를 들어 이런 질문들을 많이 하세요. 단어를 더 외워야 할까요? 문법을 다시 한번 공부해 볼까요? 미드나 유튜브를 많이 보다 보면 영어가 늘지 않을까요?",
+          "저는 이게 영어를 아는 것과 영어를 하는 것의 차이라고 생각합니다. 그래서 저는 평소에 수학생들한테 일기 쓰기를 굉장히 많이 시키는 편이에요."
         ]
       }
     ],
@@ -176,6 +177,13 @@
         "source": "transcript-api",
         "sentences": 46,
         "hangulPerSec": 3.8
+      },
+      {
+        "videoId": "gN1T27-WhVk",
+        "channelTitle": "영어 왕초보 자책금지 프로젝트",
+        "source": "transcript-api",
+        "sentences": 54,
+        "hangulPerSec": 6.34
       },
       {
         "videoId": "IT3BR0H95SE",
@@ -250,87 +258,87 @@
     ]
   },
   "short": {
-    "videoCount": 5,
+    "videoCount": 6,
     "lowSample": false,
     "totals": {
-      "sentences": 140,
-      "lengthSum": 2756,
-      "jointMid": 11,
-      "jointEnd": 2,
+      "sentences": 179,
+      "lengthSum": 3674,
+      "jointMid": 18,
+      "jointEnd": 5,
       "dictFrameSentences": 0,
       "meaningAfterSentences": 15,
-      "questionSentences": 15,
+      "questionSentences": 16,
       "pastConclusionSentences": 7,
       "endings": {
-        "question": 15,
-        "command": 3,
-        "geodeunyo": 0,
-        "janhayo": 1,
+        "question": 16,
+        "command": 6,
+        "geodeunyo": 1,
+        "janhayo": 3,
         "neyo": 6,
-        "ndeyo": 2,
+        "ndeyo": 5,
         "jyo": 11,
-        "hapsyo": 33,
-        "haeyo": 47,
-        "other": 22
+        "hapsyo": 44,
+        "haeyo": 59,
+        "other": 28
       },
       "fillers": {
-        "자": 0,
-        "그래서": 15,
-        "그런데": 0,
+        "자": 1,
+        "그래서": 16,
+        "그런데": 4,
         "근데": 5,
         "그러면": 2,
-        "여러분": 0,
-        "이게": 2,
+        "여러분": 6,
+        "이게": 3,
         "그냥": 2,
         "진짜": 1,
         "되게": 0,
-        "사실": 0,
+        "사실": 2,
         "우리": 9,
         "약간": 4
       }
     },
     "rates": {
-      "sentences": 140,
-      "meanLength": 19.7,
+      "sentences": 179,
+      "meanLength": 20.5,
       "endingsPct": {
-        "question": 10.7,
-        "command": 2.1,
-        "geodeunyo": 0,
-        "janhayo": 0.7,
-        "neyo": 4.3,
-        "ndeyo": 1.4,
-        "jyo": 7.9,
-        "hapsyo": 23.6,
-        "haeyo": 33.6,
-        "other": 15.7
+        "question": 8.9,
+        "command": 3.4,
+        "geodeunyo": 0.6,
+        "janhayo": 1.7,
+        "neyo": 3.4,
+        "ndeyo": 2.8,
+        "jyo": 6.1,
+        "hapsyo": 24.6,
+        "haeyo": 33,
+        "other": 15.6
       },
-      "jointMidPer100": 7.9,
-      "jointEndPer100": 1.4,
+      "jointMidPer100": 10.1,
+      "jointEndPer100": 2.8,
       "fillersPer100": {
-        "자": 0,
-        "그래서": 10.7,
-        "그런데": 0,
-        "근데": 3.6,
-        "그러면": 1.4,
-        "여러분": 0,
-        "이게": 1.4,
-        "그냥": 1.4,
-        "진짜": 0.7,
+        "자": 0.6,
+        "그래서": 8.9,
+        "그런데": 2.2,
+        "근데": 2.8,
+        "그러면": 1.1,
+        "여러분": 3.4,
+        "이게": 1.7,
+        "그냥": 1.1,
+        "진짜": 0.6,
         "되게": 0,
-        "사실": 0,
-        "우리": 6.4,
-        "약간": 2.9
+        "사실": 1.1,
+        "우리": 5,
+        "약간": 2.2
       },
-      "fillersTotalPer100": 28.6,
+      "fillersTotalPer100": 30.7,
       "dictFramePct": 0,
-      "meaningAfterPct": 10.7,
-      "questionPct": 10.7,
-      "pastConclusionPct": 5
+      "meaningAfterPct": 8.4,
+      "questionPct": 8.9,
+      "pastConclusionPct": 3.9
     },
-    "lengthMedianOfVideos": 16.5,
-    "hangulPerSecMedian": 4.8,
+    "lengthMedianOfVideos": 17.25,
+    "hangulPerSecMedian": 4.83,
     "bySource": {
-      "transcript-api": 5
+      "transcript-api": 6
     },
     "exemplars": [
       {
@@ -359,6 +367,14 @@
         "channelTitle": "김주혜 국어",
         "excerpts": [
           "매일 헷갈리는 AOI예요. 오늘 끝내 봅시다... 발른상에 불편한 점이 생깁니다. 우리가 입을 풀고자 할 때... 발음을 뭉개서 하기 시작합니다. 그래서 어쩔 수 없이 사용 빈도가 높은... 딱 두 가지 이다, 아니다만요. 선생님 거기까지 이해했어요..."
+        ]
+      },
+      {
+        "videoId": "YPg-FHROJ5c",
+        "channelTitle": "만다블_국내파통역사의 영어공부법",
+        "excerpts": [
+          "제가 영어를 다시 한다면 저는 무조건 이걸 하는데 온 힘과 시간과 노력을 쓸 겁니다. 그건 바로 이겁니다. 제가 아, 영어 공부하자. 이제 영어 해야겠다라고 마음을 먹은 순간 가장 먼저 어떤 행동을 하는지 어떤 행동을 했는지 제 과거 기억을 따라서가 보니까요.",
+          "또 귀찮하시기도 하고요. 그런데 여러분, 정말 고수들, 정말 잘하는 사람들은 뭔가 칼을 가는데 시간을 많이 쓴다고 하잖아요. 그래서 여러분들이 영어 공부를 하는데 여러분이 메타인지를 파악하는 그 방법을 제가 쉽게 설명을 드리겠습니다. 오늘 제가 다섯 가지 타입으로 나눠서 말씀을 드릴 건데요."
         ]
       }
     ],
@@ -397,6 +413,13 @@
         "source": "transcript-api",
         "sentences": 37,
         "hangulPerSec": 4.44
+      },
+      {
+        "videoId": "YPg-FHROJ5c",
+        "channelTitle": "만다블_국내파통역사의 영어공부법",
+        "source": "transcript-api",
+        "sentences": 39,
+        "hangulPerSec": 4.86
       }
     ]
   }

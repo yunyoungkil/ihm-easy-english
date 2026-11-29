@@ -45,7 +45,20 @@ const cuts = C.map(([img, template, motion, narration, voiceEn, pause, pad]) => 
   t += d;
   return cut;
 });
-const duration = Math.round(t);
+let duration = Math.round(t);
+// 음성을 만든 뒤에는 실제 영상 시간(assets/timeline.json)으로 컷 시각·설명란 목차를 맞춘다(2026-11-29 밤:
+// 추정 시간이 그대로 남아 목차가 최대 37초 어긋났다). 컷 이름이 하나라도 안 맞으면 멈춘다.
+const timelinePath = new URL('../assets/timeline.json', import.meta.url);
+const timeline = fs.existsSync(timelinePath) ? JSON.parse(fs.readFileSync(timelinePath, 'utf8')) : null;
+if (timeline) {
+  const realStart = new Map(timeline.cuts.map((c) => [c.id, c.start]));
+  C.forEach(([img], i) => {
+    if (!realStart.has(img)) throw new Error(`timeline.json에 ${img} 컷이 없다 — 컷 목록이 바뀌었으면 음성·타임라인부터 다시 만든다`);
+    cuts[i].t = Math.floor(realStart.get(img));
+  });
+  duration = Math.round(timeline.totalSeconds);
+}
+const timeKind = timeline ? '실측' : '추정';
 const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
 const at = (i) => mmss(cuts[i].t);
 
@@ -160,8 +173,8 @@ const sheet = {
       key: 'flow', origin: 'mixed',
       originReason: '9988영어 "모음(뭉치) = 1박자"와 영국문화원 5단계(모음 찾기 → 나누기 → 힘 → 이어 말하기), Kearns 연구의 모음 바꿔 읽기(flexing — 본편은 그중 붙은 모음 따로 읽기만 보여 준다)를 세 걸음으로 묶은 것은 우리 설계. 독립 비평가 지적으로 -tion을 셋째 장으로 옮겨 첫 단어가 중간에 풀리게 했다.',
       competitor: { text: 'J28QuPqOCyM: 규칙 4가지(박자·초성·받침 등)를 칠판에 차례로 / fX8UnVuhtxU: 덩어리 철자 목록을 차례로', quote: '이렇게 쉽다고? 영어 읽는 법 (박자.초성.받침)' },
-      ours: { text: `0:00 막힌 첫 단어 · ${at(2)} 글자 수 착시 퀴즈(strengths·banana·idea) · ${at(5)} 첫째 걸음 모음 덩어리 세기(strawberry·toothpaste) · ${at(8)} 둘째 걸음 힘주는 박자 하나(strawberry → 첫 단어 instructions가 여기서 풀림 → conditioner → vacation 맞히기) · ${at(12)} 셋째 걸음 어색하면 붙은 모음 따로 읽어 보기(ingredients → 첫째 장 idea 고리 닫힘 → 연구 한 줄) · ${at(15)} 장바구니 직접 읽기(detergent·supplement·moisturizer·pharmacy, 단어마다 3초 + 따라 읽기 2초, 단어마다 컷 하나) · ${at(20)} 첫 단어로 돌아가기 · 냉장고 정직한 예외 · 한 장 정리 · 끝 화면 (추정 합계 ${mmss(duration)}).` },
-      why: `고리 두 개(첫 단어 instructions, 퀴즈의 idea)를 열어 두고 각각 ${at(9)}·${at(13)}에 닫아 중반 이탈을 줄인다. 맞혀 볼 틈은 ${at(2)}·${at(7)}·${at(10)}·${at(11)}·${at(16)}~${at(19)}(여덟 번, 질문과 답 사이에 쉼). 규칙을 나열하지 않고 한 단어로 들어갔다 같은 단어로 나온다. 시간을 채우려고 같은 소리를 더 반복하지 않았다(대본 추정 ${mmss(duration)}).`,
+      ours: { text: `0:00 막힌 첫 단어 · ${at(2)} 글자 수 착시 퀴즈(strengths·banana·idea) · ${at(5)} 첫째 걸음 모음 덩어리 세기(strawberry·toothpaste) · ${at(8)} 둘째 걸음 힘주는 박자 하나(strawberry → 첫 단어 instructions가 여기서 풀림 → conditioner → vacation 맞히기) · ${at(12)} 셋째 걸음 어색하면 붙은 모음 따로 읽어 보기(ingredients → 첫째 장 idea 고리 닫힘 → 연구 한 줄) · ${at(15)} 장바구니 직접 읽기(detergent·supplement·moisturizer·pharmacy, 단어마다 3초 + 따라 읽기 2초, 단어마다 컷 하나) · ${at(20)} 첫 단어로 돌아가기 · 냉장고 정직한 예외 · 한 장 정리 · 끝 화면 (${timeKind} 합계 ${mmss(duration)}).` },
+      why: `고리 두 개(첫 단어 instructions, 퀴즈의 idea)를 열어 두고 각각 ${at(9)}·${at(13)}에 닫아 중반 이탈을 줄인다. 맞혀 볼 틈은 ${at(2)}·${at(7)}·${at(10)}·${at(11)}·${at(16)}~${at(19)}(여덟 번, 질문과 답 사이에 쉼). 규칙을 나열하지 않고 한 단어로 들어갔다 같은 단어로 나온다. 시간을 채우려고 같은 소리를 더 반복하지 않았다(${timeKind === "실측" ? "실측" : "대본 추정"} ${mmss(duration)}).`,
     },
     {
       key: 'visual', origin: 'ours',
@@ -170,7 +183,7 @@ const sheet = {
       ours: {
         text: `컷 시안 ${cuts.length}장(1280×720, 직접 열어 확인·글자 넘침 0건). 생활 장면 사진(상자·마트·욕실·과자 봉지·세제·영양제·로션·약국) → 그 위 라벨 카드에서 마커가 동그라미를 "그리는" 움직임 → 박자 쌓기 글자가 접히고 힘주는 줄만 솟는 움직임이 번갈아 나온다. 자막 44px(1280 기준, 1920 환산 66px), 영어 단어 96px 이상, 걸음 표시 30px(1920 환산 45px). 마트 사진 옆 봉지에 AI가 지어낸 글자가 있어 블러로 눌렀다.`,
         images: cuts.slice(0, 6).map((c) => c.image),
-        cutPlan: { durationSeconds: duration, rhythm: `대본 길이로 잡은 ${cuts.length}컷 / ${mmss(duration)} — 컷 안에서도 동그라미 그리기·쌓기·솟기가 1~3초마다 바뀐다. 짧은 컷(쉼 3초 퀴즈)과 긴 설명 컷(30~40초)이 섞인다.`, cuts },
+        cutPlan: { durationSeconds: duration, rhythm: `${timeKind === "실측" ? "실제 음성으로 맞춘" : "대본 길이로 잡은"} ${cuts.length}컷 / ${mmss(duration)} — 컷 안에서도 동그라미 그리기·쌓기·솟기가 1~3초마다 바뀐다. 짧은 컷(쉼 3초 퀴즈)과 긴 설명 컷(30~40초)이 섞인다.`, cuts },
       },
       why: 'EP37의 어두운 시네마틱과 겹치지 않게 밝은 종이색으로 바꿨고, 읽기 영상이라 글자 움직임이 학습 그 자체가 되게 했다(동그라미 수 = 박자 수가 화면에서 바로 보인다).',
     },

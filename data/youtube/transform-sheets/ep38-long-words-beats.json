@@ -374,7 +374,7 @@
         "text": "J28QuPqOCyM: \"반갑습니다. 영어 읽기 할만 하세요. 우선 영어 단어 하나 적어 볼게요.\" — 칠판에 a부터 천천히 / ROks87qezuU: 철자 카드 세 장을 띄우며 \"왜 지워 버렸을까요?\""
       },
       "ours": {
-        "text": "0:00 인사·로고 없이 상자 뒷면 INSTRUCTIONS를 펜이 한 글자씩 짚다 다섯째 글자에서 멈춤 → \"세어 보면 글자가 열두 개나 되거든요\" → 0:20 원어민 소리 + 박자 점 세 개(\"손뼉 세 번이면 끝납니다\") → 박자를 한 줄로 풀고, 이 영상이 무엇을 하는지(발음을 다 외우는 게 아니라 긴 단어를 몇 박자로 끊어 보는 눈, 정확한 소리는 원어민 음성으로 확인) 기대치를 한 번 말함 → 0:44 바로 글자 수 착시 퀴즈. 첫 1분 안에 시청자가 직접 맞혀 보는 틈이 한 번 있다.",
+        "text": "0:00 인사·로고 없이 상자 뒷면 INSTRUCTIONS를 펜이 한 글자씩 짚다 다섯째 글자에서 멈춤 → \"세어 보면 글자가 열두 개나 되거든요\" → 0:16 원어민 소리 + 박자 점 세 개(\"손뼉 세 번이면 끝납니다\") → 박자를 한 줄로 풀고, 이 영상이 무엇을 하는지(발음을 다 외우는 게 아니라 긴 단어를 몇 박자로 끊어 보는 눈, 정확한 소리는 원어민 음성으로 확인) 기대치를 한 번 말함 → 0:34 바로 글자 수 착시 퀴즈. 첫 1분 안에 시청자가 직접 맞혀 보는 틈이 한 번 있다.",
         "images": [
           "images/ep38-long-words-beats/cuts/cut-00-hook.jpg",
           "images/ep38-long-words-beats/cuts/cut-01-three-claps.jpg"
@@ -391,9 +391,9 @@
         "quote": "이렇게 쉽다고? 영어 읽는 법 (박자.초성.받침)"
       },
       "ours": {
-        "text": "0:00 막힌 첫 단어 · 0:44 글자 수 착시 퀴즈(strengths·banana·idea) · 1:44 첫째 걸음 모음 덩어리 세기(strawberry·toothpaste) · 2:53 둘째 걸음 힘주는 박자 하나(strawberry → 첫 단어 instructions가 여기서 풀림 → conditioner → vacation 맞히기) · 4:32 셋째 걸음 어색하면 붙은 모음 따로 읽어 보기(ingredients → 첫째 장 idea 고리 닫힘 → 연구 한 줄) · 5:37 장바구니 직접 읽기(detergent·supplement·moisturizer·pharmacy, 단어마다 3초 + 따라 읽기 2초, 단어마다 컷 하나) · 6:47 첫 단어로 돌아가기 · 냉장고 정직한 예외 · 한 장 정리 · 끝 화면 (추정 합계 7:44)."
+        "text": "0:00 막힌 첫 단어 · 0:34 글자 수 착시 퀴즈(strengths·banana·idea) · 1:28 첫째 걸음 모음 덩어리 세기(strawberry·toothpaste) · 2:30 둘째 걸음 힘주는 박자 하나(strawberry → 첫 단어 instructions가 여기서 풀림 → conditioner → vacation 맞히기) · 3:59 셋째 걸음 어색하면 붙은 모음 따로 읽어 보기(ingredients → 첫째 장 idea 고리 닫힘 → 연구 한 줄) · 4:55 장바구니 직접 읽기(detergent·supplement·moisturizer·pharmacy, 단어마다 3초 + 따라 읽기 2초, 단어마다 컷 하나) · 6:10 첫 단어로 돌아가기 · 냉장고 정직한 예외 · 한 장 정리 · 끝 화면 (실측 합계 6:59)."
       },
-      "why": "고리 두 개(첫 단어 instructions, 퀴즈의 idea)를 열어 두고 각각 3:10·5:04에 닫아 중반 이탈을 줄인다. 맞혀 볼 틈은 0:44·2:21·3:40·4:04·5:46~6:36(여덟 번, 질문과 답 사이에 쉼). 규칙을 나열하지 않고 한 단어로 들어갔다 같은 단어로 나온다. 시간을 채우려고 같은 소리를 더 반복하지 않았다(대본 추정 7:44)."
+      "why": "고리 두 개(첫 단어 instructions, 퀴즈의 idea)를 열어 두고 각각 2:47·4:27에 닫아 중반 이탈을 줄인다. 맞혀 볼 틈은 0:34·2:02·3:13·3:35·5:03~5:57(여덟 번, 질문과 답 사이에 쉼). 규칙을 나열하지 않고 한 단어로 들어갔다 같은 단어로 나온다. 시간을 채우려고 같은 소리를 더 반복하지 않았다(실측 6:59)."
     },
     {
       "key": "visual",
@@ -413,8 +413,8 @@
           "images/ep38-long-words-beats/cuts/cut-05-vowels.jpg"
         ],
         "cutPlan": {
-          "durationSeconds": 464,
-          "rhythm": "대본 길이로 잡은 24컷 / 7:44 — 컷 안에서도 동그라미 그리기·쌓기·솟기가 1~3초마다 바뀐다. 짧은 컷(쉼 3초 퀴즈)과 긴 설명 컷(30~40초)이 섞인다.",
+          "durationSeconds": 419,
+          "rhythm": "실제 음성으로 맞춘 24컷 / 6:59 — 컷 안에서도 동그라미 그리기·쌓기·솟기가 1~3초마다 바뀐다. 짧은 컷(쉼 3초 퀴즈)과 긴 설명 컷(30~40초)이 섞인다.",
           "cuts": [
             {
               "t": 0,
@@ -424,7 +424,7 @@
               "narration": "영양제 통이나 상자 뒷면 보시면 이런 영어 단어 꼭 하나씩 있잖아요. 알파벳은 다 아는데, 막상 읽으려고 하면 어디서 끊어야 할지 몰라서 그냥 막혀 버리죠. 세어 보면 글자가 열두 개나 되거든요."
             },
             {
-              "t": 20,
+              "t": 16,
               "template": "beat-dots",
               "image": "images/ep38-long-words-beats/cuts/cut-01-three-claps.jpg",
               "motion": "사진이 어두워지며 라벨 카드가 앞으로 뜬다. 첫 문장 뒤 원어민 instructions 한 번 → 단어 아래 박자 점 세 개가 손뼉 소리 세 번에 맞춰 하나씩 켜짐. 글자는 아직 접지 않는다(셋째 장에서 접음). 둘째 문장부터는 점이 켜진 채로.",
@@ -434,14 +434,14 @@
               ]
             },
             {
-              "t": 44,
+              "t": 34,
               "template": "split-quiz",
               "image": "images/ep38-long-words-beats/cuts/cut-02-quiz.jpg",
               "motion": "검정·종이색 반반 화면이 가운데서 갈라지며 열린다. 글자 수 칩만 보이고 박자 칸은 물음표. 3초 동안 칩의 물음표가 천천히 깜빡.",
               "narration": "자, 하나만 먼저 맞혀 보세요. 왼쪽은 아홉 글자, 오른쪽은 여섯 글자인데요. 손뼉을 더 많이 치는 쪽은 어느 쪽일까요?"
             },
             {
-              "t": 58,
+              "t": 46,
               "template": "split-answer",
               "image": "images/ep38-long-words-beats/cuts/cut-03-quiz-answer.jpg",
               "motion": "banana 아래 점 셋이 먼저(원어민 음성에 맞춰), 그다음 \"왼쪽은 들어 보시면\" 뒤 strengths 원어민 음성과 함께 빨간 점 하나가 \"툭\" 떨어진다.",
@@ -452,7 +452,7 @@
               ]
             },
             {
-              "t": 74,
+              "t": 60,
               "template": "idea-loop",
               "image": "images/ep38-long-words-beats/cuts/cut-04-idea.jpg",
               "motion": "IDEA 한 단어만 크게. 원어민 음성 뒤 점 세 개가 켜지고 빨간 손글씨 물음표가 그려진다. 뒤 두 문장 동안 STRENGTHS(9)·BANANA(6)·IDEA(4) 칩이 글자 수 순서와 박자 수 순서로 한 번씩 자리를 바꾼다(따로 노는 것을 눈으로).",
@@ -462,14 +462,14 @@
               ]
             },
             {
-              "t": 104,
+              "t": 88,
               "template": "vowel-strip",
               "image": "images/ep38-long-words-beats/cuts/cut-05-vowels.jpg",
               "motion": "흐린 마트 진열대 위로 모음 띠(A·E·I·O·U + 손글씨 y)가 내려와 화면 위쪽에 붙는다. 작은 걸음 표시가 왼쪽 위에 들어온다.",
               "narration": "그럼 박자는 어떻게 세느냐. 박자마다 모음이 꼭 하나씩 들어가 있거든요. 그래서 처음 보는 단어가 나오면 모음부터 찾아보세요. 화면 위에 있는 이 다섯 글자가 영어 모음이고요, 단어 맨 끝에 오는 와이도 모음으로 쳐 줘요."
             },
             {
-              "t": 126,
+              "t": 106,
               "template": "marker-circle",
               "image": "images/ep38-long-words-beats/cuts/cut-06-strawberry.jpg",
               "motion": "빨간 마커가 A → E → Y 순서로 동그라미를 직접 그린다(선 그리기 0.4초씩, 사각 펜 소리). 손글씨 \"1·2·3\"이 따라 붙는다.",
@@ -479,7 +479,7 @@
               ]
             },
             {
-              "t": 141,
+              "t": 122,
               "template": "marker-group",
               "image": "images/ep38-long-words-beats/cuts/cut-07-toothpaste.jpg",
               "motion": "OO를 동그라미 하나로 크게 묶고, A에 동그라미, 끝 E에는 마커로 쓱 긋는 줄. \"몇 개 남죠?\" 뒤 2초 비운 뒤 점 두 개.",
@@ -489,7 +489,7 @@
               ]
             },
             {
-              "t": 173,
+              "t": 150,
               "template": "stack-rise",
               "image": "images/ep38-long-words-beats/cuts/cut-08-stress.jpg",
               "motion": "STRAW / BER / RY 세 줄이 쌓인 채로, 원어민 음성의 힘주는 순간에 STRAW 줄만 노란 띠와 함께 1.18배로 솟는다(천천히 1회 → 보통 1회).",
@@ -500,14 +500,14 @@
               ]
             },
             {
-              "t": 190,
+              "t": 167,
               "template": "marker-box",
               "image": "images/ep38-long-words-beats/cuts/cut-09-instructions-count.jpg",
               "motion": "첫 장면의 그 상자로 돌아온다. I·U에 빨간 동그라미, 끝 TION은 파란 네모로 묶음 → 점 셋.",
               "narration": "이제 처음에 막혔던 그 상자 단어로 돌아가 볼게요. 맨 끝 에스는 박자랑 상관없으니까 놔두고, 그 앞에 네 글자 보이시죠? 이 네 글자 묶음, 이게 대부분 션이라고 읽힙니다. 이 소리는 저희 채널 다른 영상에서도 한 번 다뤘었고요. 그래서 이건 네모 하나로 묶고, 앞에 모음 동그라미 두 개까지 합치면 박자는 셋이 됩니다."
             },
             {
-              "t": 220,
+              "t": 193,
               "template": "stack-guess",
               "image": "images/ep38-long-words-beats/cuts/cut-10-instructions-stress.jpg",
               "motion": "열두 글자가 IN / STRUC / TIONS 세 줄로 접히며 쌓인다(셋째 장의 핵심 장면). 3초 동안 어느 줄도 솟지 않고 기다렸다가, 원어민 음성에 맞춰 STRUC만 솟는다. 오른쪽에 요령 카드.",
@@ -517,7 +517,7 @@
               ]
             },
             {
-              "t": 244,
+              "t": 215,
               "template": "stack-and-guess",
               "image": "images/ep38-long-words-beats/cuts/cut-11-conditioner.jpg",
               "motion": "린스 병 위 CON / DI / TION / ER 쌓기(DI 솟음) → 오른쪽 VACATION 카드의 빈 점 세 개와 물음표, 3초 뒤 CA가 노랗게.",
@@ -528,7 +528,7 @@
               ]
             },
             {
-              "t": 272,
+              "t": 239,
               "template": "flex-split",
               "image": "images/ep38-long-words-beats/cuts/cut-12-ingredients.jpg",
               "motion": "과자 봉지 뒷면. 동그라미 셋을 친 뒤, IE를 묶은 동그라미가 가운데서 \"쩍\" 갈라져 두 개가 된다 → IN · GRE · DI · ENTS.",
@@ -538,7 +538,7 @@
               ]
             },
             {
-              "t": 304,
+              "t": 267,
               "template": "loop-close",
               "image": "images/ep38-long-words-beats/cuts/cut-13-idea-again.jpg",
               "motion": "첫째 장의 IDEA가 다시 등장해 원어민 음성에 맞춰 I · DE · A로 갈라진다(첫째 장 물음표가 지워짐). \"I · DEA(두 박자) ✗ → I · DE · A(세 박자) ✓\" 손글씨 표시.",
@@ -548,21 +548,21 @@
               ]
             },
             {
-              "t": 317,
+              "t": 277,
               "template": "research-card",
               "image": "images/ep38-long-words-beats/cuts/cut-13b-research.jpg",
               "motion": "종이색 카드에 \"단어 1만 5천 개\" 숫자가 먼저 뜨고, 막대 하나가 절반쯤까지만 차오른다(\"흔히 가르치는 끊기 규칙 → 두 박자 단어에서 절반쯤\"). 마지막 문장에 맞춰 IDEA 카드의 붙은 모음(EA)이 다시 따로 갈라지는 손글씨 표시. 아래 작은 출처 글씨.",
               "narration": "이게 왜 필요하냐면요, 끊는 규칙이 생각보다 잘 안 맞아요. 연구를 보면 흔히 가르치는 규칙 하나가 두 박자 단어에서 절반 정도만 맞았대요. 규칙대로 읽었는데 어색하면, 붙은 모음을 따로 읽어서 한 번 더 맞춰 봐요."
             },
             {
-              "t": 337,
+              "t": 295,
               "template": "basket-grid",
               "image": "images/ep38-long-words-beats/cuts/cut-14-basket.jpg",
               "motion": "세제·영양제·로션·약국 네 장면이 2×2로 한꺼번에 깔렸다가 하나씩 앞으로 나온다. 가운데 노란 칩.",
-              "narration": "자, 이제 직접 한번 해 보세요. 단어가 하나씩 나오면 모음에 동그라미부터. 3초씩 드릴게요."
+              "narration": "자, 이제 직접 한번 해 보세요. 단어가 하나씩 나오면 모음에 동그라미부터. 삼 초씩 드릴게요."
             },
             {
-              "t": 346,
+              "t": 303,
               "template": "basket-reveal",
               "image": "images/ep38-long-words-beats/cuts/cut-15-detergent.jpg",
               "motion": "세제 통 라벨 DETERGENT, 3초 비움 → 동그라미 셋 → de · TER · gent + 원어민 음성 → 나레이션 → 따라 읽기 2초(화면 아래 \"따라 읽기\" 점 2개가 차례로 켜짐).",
@@ -572,7 +572,7 @@
               ]
             },
             {
-              "t": 360,
+              "t": 320,
               "template": "basket-reveal",
               "image": "images/ep38-long-words-beats/cuts/cut-15b-supplement.jpg",
               "motion": "영양제 통 라벨 SUPPLEMENT, 3초 비움 → 동그라미 셋 → SUP · ple · ment + 원어민 음성 → 나레이션 → 따라 읽기 2초. 세제 카드와 나란히 작게 놓아 힘주는 자리가 다른 것을 보여 줌.",
@@ -582,7 +582,7 @@
               ]
             },
             {
-              "t": 377,
+              "t": 337,
               "template": "basket-reveal",
               "image": "images/ep38-long-words-beats/cuts/cut-15c-moisturizer.jpg",
               "motion": "로션 병 MOISTURIZER, 3초 비움 → OI를 동그라미 하나로 묶고 U·I·E 동그라미, 모두 넷 → MOIS · tur · iz · er + 원어민 음성 → 나레이션 → 따라 읽기 2초.",
@@ -592,7 +592,7 @@
               ]
             },
             {
-              "t": 396,
+              "t": 357,
               "template": "basket-reveal-last",
               "image": "images/ep38-long-words-beats/cuts/cut-16-pharmacy.jpg",
               "motion": "저녁 약국 간판 자리에 PHARMACY, 3초 비움 → 동그라미 셋 → PHAR · ma · cy.",
@@ -602,7 +602,7 @@
               ]
             },
             {
-              "t": 407,
+              "t": 370,
               "template": "loop-return",
               "image": "images/ep38-long-words-beats/cuts/cut-17-return.jpg",
               "motion": "첫 장면과 같은 상자. 이번엔 펜이 글자를 짚지 않고, 원어민 음성에 맞춰 박자 점 세 개만 빨갛게 켜진다(첫 장면과 나란히 놓이는 대비).",
@@ -612,7 +612,7 @@
               ]
             },
             {
-              "t": 418,
+              "t": 380,
               "template": "honest-exception",
               "image": "images/ep38-long-words-beats/cuts/cut-18-refrigerator.jpg",
               "motion": "REFRIGERATOR 한 단어, 점 다섯이 하나씩. 과장 없이 담백한 정지 화면.",
@@ -622,14 +622,14 @@
               ]
             },
             {
-              "t": 437,
+              "t": 395,
               "template": "one-page",
               "image": "images/ep38-long-words-beats/cuts/cut-19-one-page.jpg",
               "motion": "한 장 정리 카드(종이색, 앞 화면과 같은 무드) — 4초 무음(멈춰서 캡처할 수 있게) 뒤 댓글 질문 낭독.",
               "narration": "집에 영어가 적힌 라벨 하나만 골라서 동그라미부터 쳐 보세요. 몇 박자 나왔는지 단어랑 같이 댓글로 남겨 주시면, 다음 편 고를 때 챙겨 볼게요."
             },
             {
-              "t": 454,
+              "t": 409,
               "template": "end-screen",
               "image": "images/ep38-long-words-beats/cuts/cut-20-end.jpg",
               "motion": "엔드 화면 10초 — 끝 화면 두 칸 자리만 비워 둠."
@@ -647,7 +647,7 @@
         "text": "J28QuPqOCyM 댓글: \"70대 할머니인데 어른들이 배워도 이해가 돼요\"(좋아요 195), 미해결 질문 \"긴 단어는 어떻게 끊어 읽나요?\""
       },
       "ours": {
-        "text": "① 0:44 글자 수 착시 퀴즈(3초) ② 2:21 치약 동그라미 몇 개(2초) ③ 3:40·4:04 \"어디를 세게 읽을까요?\"(3초씩) ④ 5:46~6:36 장바구니 네 단어(3초씩) ⑤ 끝: \"집에 있는 영어 라벨 하나 골라서 몇 박자였는지 단어랑 같이 댓글에\" — 시청자가 고른 단어를 다음 편(뉴스·안내 방송 단어) 근거로 쓴다(08 인사이트)."
+        "text": "① 0:34 글자 수 착시 퀴즈(3초) ② 2:02 치약 동그라미 몇 개(2초) ③ 3:13·3:35 \"어디를 세게 읽을까요?\"(3초씩) ④ 5:03~5:57 장바구니 네 단어(3초씩) ⑤ 끝: \"집에 있는 영어 라벨 하나 골라서 몇 박자였는지 단어랑 같이 댓글에\" — 시청자가 고른 단어를 다음 편(뉴스·안내 방송 단어) 근거로 쓴다(08 인사이트)."
       },
       "why": "보면서 배우는 영상이라 손을 쓰게(동그라미 세기) 만들고, 댓글 질문도 \"느낌\"이 아니라 단어 하나라 답하기 쉽다."
     },
@@ -659,7 +659,7 @@
         "text": "J28QuPqOCyM: 규칙 정리 뒤 다음 편 예고"
       },
       "ours": {
-        "text": "6:47 첫 장면과 같은 상자, 펜 없이 박자 점 세 개 → 냉장고 12글자 5박자(과장 금지) → 한 장 정리 4초(나레이션 없음) → 댓글 질문 → 끝 화면 10초(가운데 두 칸 비움: 왼쪽 ROks87qezuU 묵음 편, 오른쪽 EP36 또는 구독).",
+        "text": "6:10 첫 장면과 같은 상자, 펜 없이 박자 점 세 개 → 냉장고 12글자 5박자(과장 금지) → 한 장 정리 4초(나레이션 없음) → 댓글 질문 → 끝 화면 10초(가운데 두 칸 비움: 왼쪽 ROks87qezuU 묵음 편, 오른쪽 EP36 또는 구독).",
         "images": [
           "images/ep38-long-words-beats/cuts/cut-17-return.jpg",
           "images/ep38-long-words-beats/cuts/cut-20-end.jpg"
@@ -673,7 +673,7 @@
       "originReason": "2026-11-28 유튜브 검색(격리 브라우저, 한국어) 실측 12개 태그 중 맞는 10개. 시간표는 대본 추정이라 음성 실측 뒤 다시 맞춘다.",
       "ours": {
         "text": "설명란에 장 시간표·AI 음성 사용 명시, 고정 댓글에 오늘 단어 열네 개의 박자·힘주는 자리.",
-        "description": "영양제 통이나 과자 봉지 뒷면, 상자에 적힌 긴 영어 단어. 알파벳은 다 아는데 막상 읽으려면 어디서 끊어야 할지 몰라 막히죠. 이 영상은 긴 단어를 박자로 끊어 읽는 법을 세 걸음으로 보여 드립니다.\n\n모음 덩어리에 동그라미를 치고, 그중 힘주는 박자 하나를 찾고, 어색하면 붙은 모음을 따로 읽어 봅니다. 마지막에는 세제·영양제·로션·약국 단어를 직접 읽어 봐요.\n\n오늘 나온 단어의 박자와 힘주는 자리는 고정 댓글에 적어 뒀어요.\n\n[시간별 목차]\n0:00 상자 뒷면에서 막힌 영어\n0:44 글자 수 착시 퀴즈\n1:44 첫째 걸음: 모음 덩어리 세기\n2:53 둘째 걸음: 힘주는 박자 하나\n4:32 셋째 걸음: 어색하면 붙은 모음 따로 읽어 보기\n5:37 장바구니 직접 읽기\n6:47 처음 그 단어로\n\n참고: British Council LearnEnglish \"An easy way to work out how to pronounce new words\" / Kearns, D. M. (2020). Does English Have Useful Syllable Division Patterns? Reading Research Quarterly.\n\n이 영상의 한국어 해설과 영어 음성은 AI 음성으로 만들었습니다.",
+        "description": "영양제 통이나 과자 봉지 뒷면, 상자에 적힌 긴 영어 단어. 알파벳은 다 아는데 막상 읽으려면 어디서 끊어야 할지 몰라 막히죠. 이 영상은 긴 단어를 박자로 끊어 읽는 법을 세 걸음으로 보여 드립니다.\n\n모음 덩어리에 동그라미를 치고, 그중 힘주는 박자 하나를 찾고, 어색하면 붙은 모음을 따로 읽어 봅니다. 마지막에는 세제·영양제·로션·약국 단어를 직접 읽어 봐요.\n\n오늘 나온 단어의 박자와 힘주는 자리는 고정 댓글에 적어 뒀어요.\n\n[시간별 목차]\n0:00 상자 뒷면에서 막힌 영어\n0:34 글자 수 착시 퀴즈\n1:28 첫째 걸음: 모음 덩어리 세기\n2:30 둘째 걸음: 힘주는 박자 하나\n3:59 셋째 걸음: 어색하면 붙은 모음 따로 읽어 보기\n4:55 장바구니 직접 읽기\n6:10 처음 그 단어로\n\n참고: British Council LearnEnglish \"An easy way to work out how to pronounce new words\" / Kearns, D. M. (2020). Does English Have Useful Syllable Division Patterns? Reading Research Quarterly.\n\n이 영상의 한국어 해설과 영어 음성은 AI 음성으로 만들었습니다.",
         "tags": [
           "영어 읽는법",
           "영어 단어 읽는법",

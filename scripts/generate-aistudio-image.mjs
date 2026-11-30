@@ -2,7 +2,10 @@
 // gemini.google.com 웹은 첫 장 이후 별 로고 워터마크가 찍혀 이 스크립트가 1순위다(AGENTS.md 이미지 생성 2단계 원칙 표).
 // 자동화용 크롬(Gemini-Automation 프로필, 포트 9222)에 붙어서 쓴다. 로그인은 그 프로필에서 한 번 해 둔 상태여야 한다.
 //
-// 사용: node scripts/generate-aistudio-image.mjs --prompt "..." --output "videos/x/assets/a.png" [--aspect 16:9] [--model gemini-nano-banana-2.1]
+// 사용: node scripts/generate-aistudio-image.mjs --prompt "..." --output "videos/x/assets/a.png" [--aspect 16:9] [--resolution 4K] [--model gemini-nano-banana-2.1]
+//        --resolution 1K|2K|4K(기본 4K) · --thinking Minimal|Medium|High(기본 High) · --search on|off(기본 on: Tools의 "Grounding with Google Search"·"Image search")
+//        2026-11-29 대표님: "AI 스튜디오로 뽑을 때는 설정에서 4K로", "사고 수준도 하이로", "tools에서 검색도 켜고". 설정 화면에 남은 값에 기대지 않고 매번 직접 고른다
+//        (11/29 EP39 그림이 설정을 안 건드려 768×1376으로 나왔다 — 쇼츠 화면 1080×1920보다 작음).
 //        [--ref a.png --ref b.jpg]  참고 그림(여러 번 가능, 준 순서대로 한 장씩 첨부)   [--prompt-file p.txt]  --prompt 대신 파일에서 지시문을 읽음
 // 결과 옆에 <파일>.prompt.json(지시문·첨부 파일과 해시·설정)이 남는다.
 //
@@ -25,9 +28,19 @@ const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'
 const DEBUG_PORT = 9222;
 export const DEFAULT_MODEL = 'gemini-nano-banana-2.1';
 export const ASPECTS = ['Auto', '1:1', '2:3', '3:2', '3:4', '4:3', '4:5', '5:4', '9:16', '16:9', '21:9'];
+// 설정 패널 선택지(2026-11-29 화면 확인). 새 대화를 열 때마다 Resolution이 1K로 돌아가 있어 매번 직접 고른다.
+//  · "Resolution"(mat-select[aria-label="Resolution"]): 1K · 2K · 4K
+//  · "Thinking Level"(mat-select[aria-label="Thinking Level"]): Minimal · Medium · High
+//  · Tools 스위치(button[role=switch]): "Grounding with Google Search", "Image search" — aria-checked로 상태를 읽는다
+// 기본값 = 2026-11-29 대표님 지시: "설정에서 4K로", "사고 수준도 하이로", "tools에서 검색도 켜고".
+export const RESOLUTIONS = ['1K', '2K', '4K'];
+export const DEFAULT_RESOLUTION = '4K';
+export const THINKING_LEVELS = ['Minimal', 'Medium', 'High'];
+export const DEFAULT_THINKING = 'High';
+export const SEARCH_SWITCHES = ['Grounding with Google Search', 'Image search'];
 
 export function parseArgs(argv) {
-  const out = {model: DEFAULT_MODEL, aspect: '16:9', prompt: '', output: '', refs: [], promptFile: '', parent: '', changedVar: '', status: ''};
+  const out = {model: DEFAULT_MODEL, aspect: '16:9', resolution: DEFAULT_RESOLUTION, thinking: DEFAULT_THINKING, search: 'on', prompt: '', output: '', refs: [], promptFile: '', parent: '', changedVar: '', status: ''};
   for (let i = 0; i < argv.length; i += 1) {
     const key = argv[i];
     if (!key.startsWith('--')) continue;
@@ -42,6 +55,12 @@ export function parseArgs(argv) {
   if (!out.prompt) throw new Error('--prompt가 필요합니다');
   if (!out.output) throw new Error('--output이 필요합니다');
   if (!ASPECTS.includes(out.aspect)) throw new Error(`--aspect는 ${ASPECTS.join(', ')} 중 하나`);
+  out.resolution = String(out.resolution).toUpperCase();
+  if (!RESOLUTIONS.includes(out.resolution)) throw new Error(`--resolution은 ${RESOLUTIONS.join(', ')} 중 하나`);
+  out.thinking = THINKING_LEVELS.find((l) => l.toLowerCase() === String(out.thinking).toLowerCase()) || '';
+  if (!out.thinking) throw new Error(`--thinking은 ${THINKING_LEVELS.join(', ')} 중 하나`);
+  out.search = String(out.search).toLowerCase();
+  if (!['on', 'off'].includes(out.search)) throw new Error('--search는 on 또는 off');
   if (!/^[\w.-]+$/.test(out.model)) throw new Error('--model 형식이 이상합니다');
   out.lineage = parseLineageArgs({parent: out.parent, changedVar: out.changedVar, status: out.status});
   return out;
@@ -87,7 +106,35 @@ export async function generateAiStudioImage(options) {
   }
 }
 
-async function generateOnce({prompt, output, aspect = '16:9', model = DEFAULT_MODEL, refs = [], promptFile = '', lineage = null}) {
+/** 설정 패널의 선택 칸 하나를 고르고 다시 읽어 확인한다. 칸 이름(aria-label)으로 찾고, 없으면 패널을 연다. */
+async function pickSelect(page, name, value) {
+  const sel = page.locator(`mat-select[aria-label="${name}"], [role="combobox"][aria-label="${name}"]`).first();
+  if (!(await sel.count())) { await page.locator('button:has-text("tune")').first().click().catch(() => {}); await page.waitForTimeout(1200); }
+  if (!(await sel.count())) throw new Error(`설정 패널에서 ${name} 칸을 찾지 못했습니다(화면이 바뀌었으면 이 스크립트의 클릭 지점을 고친다)`);
+  await sel.scrollIntoViewIfNeeded().catch(() => {});
+  await sel.click();
+  await page.getByRole('option', {name: value, exact: true}).click();
+  await page.waitForTimeout(500);
+  const picked = ((await sel.textContent()) || '').trim();
+  if (picked !== value) throw new Error(`${name}을(를) ${value}(으)로 고르지 못했습니다(화면 값: ${picked || '없음'})`);
+}
+
+/** Tools 스위치를 켜거나 끄고 aria-checked로 확인한다. */
+async function setSwitch(page, name, on) {
+  const sw = page.locator(`button[role="switch"][aria-label="${name}"]`).first();
+  if (!(await sw.count())) throw new Error(`설정 패널에서 "${name}" 스위치를 찾지 못했습니다`);
+  const state = async () => (await sw.getAttribute('aria-checked')) === 'true';
+  if ((await state()) !== on) { await sw.scrollIntoViewIfNeeded().catch(() => {}); await sw.click(); await page.waitForTimeout(600); }
+  if ((await state()) !== on) throw new Error(`"${name}" 스위치를 ${on ? '켜지' : '끄지'} 못했습니다`);
+}
+
+export async function setRunSettings(page, {resolution = DEFAULT_RESOLUTION, thinking = DEFAULT_THINKING, search = 'on'} = {}) {
+  await pickSelect(page, 'Resolution', resolution);
+  await pickSelect(page, 'Thinking Level', thinking);
+  for (const name of SEARCH_SWITCHES) await setSwitch(page, name, search === 'on');
+}
+
+async function generateOnce({prompt, output, aspect = '16:9', resolution = DEFAULT_RESOLUTION, thinking = DEFAULT_THINKING, search = 'on', model = DEFAULT_MODEL, refs = [], promptFile = '', lineage = null}) {
   await ensureChrome();
   const browser = await chromium.connectOverCDP(`http://localhost:${DEBUG_PORT}`);
   const page = await browser.contexts()[0].newPage();
@@ -109,6 +156,9 @@ async function generateOnce({prompt, output, aspect = '16:9', model = DEFAULT_MO
       await page.getByRole('option', {name: aspect, exact: true}).click();
       await page.waitForTimeout(500);
     }
+    // 해상도·사고 수준·검색은 매번 직접 고르고, 화면 값을 다시 읽어 확인한다(설정 화면에 남은 값에 기대지 않음).
+    // 칸을 못 찾거나 값이 안 바뀌면 멈춘다 — 작은 그림이나 다른 설정으로 조용히 받는 것보다 낫다.
+    await setRunSettings(page, {resolution, thinking, search});
 
     // 참고 그림은 프롬프트를 채우기 전에 한 장씩 올린다
     const attachments = orderAttachments({refs});
@@ -154,11 +204,11 @@ async function generateOnce({prompt, output, aspect = '16:9', model = DEFAULT_MO
       prompt,
       promptFile: promptFile || null,
       attachments: attachments.map((a) => ({...a, sha256: sha256Prefix(a.path)})),
-      settings: {aspect},
+      settings: {aspect, resolution, thinking, search},
       output: {file, width: data.width, height: data.height, type: data.type},
       lineage: lineage ? {...lineage, parentSha256: lineage.parent ? sha256Prefix(lineage.parent) : null} : null,
     }));
-    return {file, width: data.width, height: data.height, type: data.type, model, aspect, record};
+    return {file, width: data.width, height: data.height, type: data.type, model, aspect, resolution, thinking, search, record};
   } finally {
     await page.close().catch(() => {});
     await browser.close().catch(() => {});
@@ -168,7 +218,7 @@ async function generateOnce({prompt, output, aspect = '16:9', model = DEFAULT_MO
 if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'))) {
   try {
     const result = await generateAiStudioImage(parseArgs(process.argv.slice(2)));
-    console.log(`저장: ${result.file} (${result.width}x${result.height}, ${result.type}, ${result.model}, ${result.aspect}), 기록: ${result.record}`);
+    console.log(`저장: ${result.file} (${result.width}x${result.height}, ${result.type}, ${result.model}, ${result.aspect}, ${result.resolution}, 사고 ${result.thinking}, 검색 ${result.search}), 기록: ${result.record}`);
   } catch (err) {
     console.error(`실패: ${err.message}`);
     process.exitCode = 1;

@@ -14,6 +14,22 @@ test('기본값은 16:9, Nano Banana 2.1이고 프롬프트·저장 위치는 �
   assert.throws(() => parseArgs(['--prompt', 'x']), /--output/);
 });
 
+test('해상도는 기본 4K이고 1K·2K·4K만 받는다(2026-11-29 대표님: AI 스튜디오 그림은 설정에서 4K로)', () => {
+  assert.equal(parseArgs(['--prompt', 'x', '--output', 'a.png']).resolution, '4K');
+  assert.equal(parseArgs(['--prompt', 'x', '--output', 'a.png', '--resolution', '2k']).resolution, '2K');
+  assert.throws(() => parseArgs(['--prompt', 'x', '--output', 'a.png', '--resolution', '8K']), /--resolution/);
+});
+
+test('사고 수준은 기본 High이고 검색(Grounding·Image search)은 기본 on이다', () => {
+  const def = parseArgs(['--prompt', 'x', '--output', 'a.png']);
+  assert.equal(def.thinking, 'High');
+  assert.equal(def.search, 'on');
+  assert.equal(parseArgs(['--prompt', 'x', '--output', 'a.png', '--thinking', 'minimal', '--search', 'OFF']).thinking, 'Minimal');
+  assert.equal(parseArgs(['--prompt', 'x', '--output', 'a.png', '--search', 'off']).search, 'off');
+  assert.throws(() => parseArgs(['--prompt', 'x', '--output', 'a.png', '--thinking', 'max']), /--thinking/);
+  assert.throws(() => parseArgs(['--prompt', 'x', '--output', 'a.png', '--search', 'yes']), /--search/);
+});
+
 test('지원하지 않는 비율과 이상한 모델 이름은 막는다', () => {
   assert.throws(() => parseArgs(['--prompt', 'x', '--output', 'a.png', '--aspect', '7:5']), /--aspect/);
   assert.throws(() => parseArgs(['--prompt', 'x', '--output', 'a.png', '--model', 'a b;rm']), /--model/);

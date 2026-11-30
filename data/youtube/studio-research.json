@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "channelId": "UCwNrEdm2jYAtUlfHVvH3WQw",
-  "updatedAt": "2026-11-29T16:01:01.374Z",
+  "updatedAt": "2026-11-30T16:01:08.002Z",
   "filterVersion": 1,
   "runs": [
     {
@@ -423,6 +423,36 @@
       "goneSinceLastRun": 54,
       "ourTopicShare": 0.09523809523809523,
       "ms": 51843
+    },
+    {
+      "date": "2026-11-30",
+      "format": "LONGFORM",
+      "list": "outliers",
+      "listed": 891,
+      "endReason": "no-more",
+      "possibleCap": false,
+      "foldsMissing": 0,
+      "passedA": 152,
+      "passed": 32,
+      "newSinceLastRun": 83,
+      "goneSinceLastRun": 25,
+      "ourTopicShare": 0.03125,
+      "ms": 35830
+    },
+    {
+      "date": "2026-11-30",
+      "format": "SHORTS",
+      "list": "outliers",
+      "listed": 983,
+      "endReason": "no-more",
+      "possibleCap": false,
+      "foldsMissing": 0,
+      "passedA": 194,
+      "passed": 63,
+      "newSinceLastRun": 46,
+      "goneSinceLastRun": 33,
+      "ourTopicShare": 0.09523809523809523,
+      "ms": 55831
     }
   ],
   "candidates": {
@@ -451,12 +481,12 @@
       "publishedAt": "2026-10-13T23:00:05Z",
       "durationSeconds": 699,
       "studioFolds": 49,
-      "studioSubscribers": 10400,
+      "studioSubscribers": 10500,
       "studioViews": 130000,
-      "studioRank": 6,
+      "studioRank": 7,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "xaTAV--wNxg": {
       "videoId": "xaTAV--wNxg",
@@ -469,10 +499,10 @@
       "studioFolds": 18,
       "studioSubscribers": 64900,
       "studioViews": 290000,
-      "studioRank": 10,
+      "studioRank": 9,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "huqNK3Mq03M": {
       "videoId": "huqNK3Mq03M",
@@ -485,10 +515,10 @@
       "studioFolds": 29,
       "studioSubscribers": 33000,
       "studioViews": 41000,
-      "studioRank": 13,
+      "studioRank": 14,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "gN1T27-WhVk": {
       "videoId": "gN1T27-WhVk",
@@ -501,10 +531,10 @@
       "studioFolds": 31,
       "studioSubscribers": 27200,
       "studioViews": 85000,
-      "studioRank": 14,
+      "studioRank": 13,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "4LShGRVrbuQ": {
       "videoId": "4LShGRVrbuQ",
@@ -517,10 +547,10 @@
       "studioFolds": 24,
       "studioSubscribers": 14400,
       "studioViews": 420000,
-      "studioRank": 19,
+      "studioRank": 18,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "DPwalPjYRmI": {
       "videoId": "DPwalPjYRmI",
@@ -533,10 +563,10 @@
       "studioFolds": 33,
       "studioSubscribers": 82000,
       "studioViews": 200000,
-      "studioRank": 70,
+      "studioRank": 80,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "eEizjMme90o": {
       "videoId": "eEizjMme90o",
@@ -549,10 +579,10 @@
       "studioFolds": 11,
       "studioSubscribers": 57000,
       "studioViews": 190000,
-      "studioRank": 27,
+      "studioRank": 28,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "AAjB95YXQxc": {
       "videoId": "AAjB95YXQxc",
@@ -581,10 +611,10 @@
       "studioFolds": 13,
       "studioSubscribers": 13000,
       "studioViews": 96000,
-      "studioRank": 33,
+      "studioRank": 37,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "_VUMngGcI6U": {
       "videoId": "_VUMngGcI6U",
@@ -595,12 +625,12 @@
       "publishedAt": "2026-11-03T10:00:06Z",
       "durationSeconds": 5437,
       "studioFolds": 39,
-      "studioSubscribers": 17500,
-      "studioViews": 140000,
-      "studioRank": 5,
+      "studioSubscribers": 17600,
+      "studioViews": 150000,
+      "studioRank": 4,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "IT3BR0H95SE": {
       "videoId": "IT3BR0H95SE",
@@ -611,12 +641,12 @@
       "publishedAt": "2026-09-23T22:00:28Z",
       "durationSeconds": 2519,
       "studioFolds": 66,
-      "studioSubscribers": 10400,
+      "studioSubscribers": 10500,
       "studioViews": 120000,
-      "studioRank": 72,
+      "studioRank": 81,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "jPPyTLIzf5k": {
       "videoId": "jPPyTLIzf5k",
@@ -629,10 +659,10 @@
       "studioFolds": 25,
       "studioSubscribers": 82000,
       "studioViews": 380000,
-      "studioRank": 99,
+      "studioRank": 111,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "_DG6x915tv0": {
       "videoId": "_DG6x915tv0",
@@ -644,11 +674,11 @@
       "durationSeconds": 951,
       "studioFolds": 17,
       "studioSubscribers": 51800,
-      "studioViews": 620000,
-      "studioRank": 145,
+      "studioViews": 630000,
+      "studioRank": 158,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "w9Hyda2gIqM": {
       "videoId": "w9Hyda2gIqM",
@@ -659,12 +689,12 @@
       "publishedAt": "2026-09-09T15:23:05Z",
       "durationSeconds": 2293,
       "studioFolds": 48,
-      "studioSubscribers": 10200,
+      "studioSubscribers": 10300,
       "studioViews": 300000,
-      "studioRank": 154,
+      "studioRank": 167,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "8Slu_lQ0sgw": {
       "videoId": "8Slu_lQ0sgw",
@@ -677,10 +707,10 @@
       "studioFolds": 14,
       "studioSubscribers": 20100,
       "studioViews": 16000,
-      "studioRank": 157,
+      "studioRank": 170,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "OcgFevPFPSs": {
       "videoId": "OcgFevPFPSs",
@@ -693,10 +723,10 @@
       "studioFolds": 43,
       "studioSubscribers": 66600,
       "studioViews": 110000,
-      "studioRank": 166,
+      "studioRank": 179,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "uXzL8aMnzGc": {
       "videoId": "uXzL8aMnzGc",
@@ -709,10 +739,10 @@
       "studioFolds": 13,
       "studioSubscribers": 21400,
       "studioViews": 110000,
-      "studioRank": 183,
+      "studioRank": 196,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "zSXX-dL4Mp4": {
       "videoId": "zSXX-dL4Mp4",
@@ -757,10 +787,10 @@
       "studioFolds": 10,
       "studioSubscribers": 1230,
       "studioViews": 72000,
-      "studioRank": 274,
+      "studioRank": 287,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "Jdc0kFebXJY": {
       "videoId": "Jdc0kFebXJY",
@@ -787,12 +817,12 @@
       "publishedAt": "2026-10-04T12:26:36Z",
       "durationSeconds": 1594,
       "studioFolds": 18,
-      "studioSubscribers": 10200,
+      "studioSubscribers": 10300,
       "studioViews": 170000,
-      "studioRank": 332,
+      "studioRank": 350,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "Wf5t9ww2bFg": {
       "videoId": "Wf5t9ww2bFg",
@@ -805,10 +835,10 @@
       "studioFolds": 42,
       "studioSubscribers": 13000,
       "studioViews": 360000,
-      "studioRank": 338,
+      "studioRank": 355,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "xAyXWGpE91M": {
       "videoId": "xAyXWGpE91M",
@@ -820,11 +850,11 @@
       "durationSeconds": 14938,
       "studioFolds": 12,
       "studioSubscribers": 66600,
-      "studioViews": 93000,
-      "studioRank": 427,
+      "studioViews": 94000,
+      "studioRank": 451,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "Grk7LUWcV4s": {
       "videoId": "Grk7LUWcV4s",
@@ -837,10 +867,10 @@
       "studioFolds": 13,
       "studioSubscribers": 82000,
       "studioViews": 200000,
-      "studioRank": 135,
+      "studioRank": 148,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "wxY9QSvbmB4": {
       "videoId": "wxY9QSvbmB4",
@@ -851,12 +881,12 @@
       "publishedAt": "2026-10-27T23:54:17Z",
       "durationSeconds": 541,
       "studioFolds": 29,
-      "studioSubscribers": 10400,
+      "studioSubscribers": 10500,
       "studioViews": 270000,
-      "studioRank": 399,
+      "studioRank": 112,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "YPg-FHROJ5c": {
       "videoId": "YPg-FHROJ5c",
@@ -867,12 +897,12 @@
       "publishedAt": "2026-10-16T10:47:29Z",
       "durationSeconds": 177,
       "studioFolds": 80,
-      "studioSubscribers": 41800,
+      "studioSubscribers": 42000,
       "studioViews": 330000,
       "studioRank": 6,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "FTOijpUiGX0": {
       "videoId": "FTOijpUiGX0",
@@ -899,12 +929,12 @@
       "publishedAt": "2026-10-13T04:56:22Z",
       "durationSeconds": 62,
       "studioFolds": 100,
-      "studioSubscribers": 94800,
-      "studioViews": 2440000,
-      "studioRank": 148,
+      "studioSubscribers": 95200,
+      "studioViews": 2460000,
+      "studioRank": 155,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "28q5G0UOJ48": {
       "videoId": "28q5G0UOJ48",
@@ -919,8 +949,8 @@
       "studioViews": 1020000,
       "studioRank": 20,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "2tvBBqQEoz0": {
       "videoId": "2tvBBqQEoz0",
@@ -931,12 +961,12 @@
       "publishedAt": "2026-11-07T14:47:03Z",
       "durationSeconds": 64,
       "studioFolds": 100,
-      "studioSubscribers": 22000,
+      "studioSubscribers": 22100,
       "studioViews": 1100000,
-      "studioRank": 151,
+      "studioRank": 158,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "1sUDrLZtk94": {
       "videoId": "1sUDrLZtk94",
@@ -947,12 +977,12 @@
       "publishedAt": "2026-09-17T14:11:38Z",
       "durationSeconds": 14,
       "studioFolds": 18,
-      "studioSubscribers": 61000,
+      "studioSubscribers": 61100,
       "studioViews": 140000,
-      "studioRank": 25,
+      "studioRank": 24,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "Wn-8gUliMWs": {
       "videoId": "Wn-8gUliMWs",
@@ -963,12 +993,12 @@
       "publishedAt": "2026-10-17T00:00:24Z",
       "durationSeconds": 26,
       "studioFolds": 45,
-      "studioSubscribers": 13300,
+      "studioSubscribers": 13200,
       "studioViews": 380000,
-      "studioRank": 26,
+      "studioRank": 28,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "uHUyMvh6kWs": {
       "videoId": "uHUyMvh6kWs",
@@ -1013,10 +1043,10 @@
       "studioFolds": 30,
       "studioSubscribers": 16900,
       "studioViews": 53000,
-      "studioRank": 40,
+      "studioRank": 39,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "d9vwu7P4y0U": {
       "videoId": "d9vwu7P4y0U",
@@ -1029,10 +1059,10 @@
       "studioFolds": 50,
       "studioSubscribers": 30700,
       "studioViews": 1370000,
-      "studioRank": 47,
+      "studioRank": 44,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "N0LEBxEo0bw": {
       "videoId": "N0LEBxEo0bw",
@@ -1043,12 +1073,12 @@
       "publishedAt": "2026-10-17T03:00:03Z",
       "durationSeconds": 59,
       "studioFolds": 100,
-      "studioSubscribers": 20100,
-      "studioViews": 3470000,
+      "studioSubscribers": 20200,
+      "studioViews": 3480000,
       "studioRank": 51,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "EuBUiMUMMQY": {
       "videoId": "EuBUiMUMMQY",
@@ -1059,12 +1089,12 @@
       "publishedAt": "2026-11-02T06:00:29Z",
       "durationSeconds": 20,
       "studioFolds": 40,
-      "studioSubscribers": 5040,
-      "studioViews": 1330000,
+      "studioSubscribers": 5050,
+      "studioViews": 1340000,
       "studioRank": 32,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "k7ZeeVv9r50": {
       "videoId": "k7ZeeVv9r50",
@@ -1079,8 +1109,8 @@
       "studioViews": 86000,
       "studioRank": 46,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "_0IdBrVZxAQ": {
       "videoId": "_0IdBrVZxAQ",
@@ -1095,8 +1125,8 @@
       "studioViews": 26000,
       "studioRank": 55,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 12
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 13
     },
     "Bzwd5EdsQGk": {
       "videoId": "Bzwd5EdsQGk",
@@ -1109,10 +1139,10 @@
       "studioFolds": 100,
       "studioSubscribers": 12000,
       "studioViews": 1060000,
-      "studioRank": 54,
+      "studioRank": 56,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "eJR661M6bIA": {
       "videoId": "eJR661M6bIA",
@@ -1127,8 +1157,8 @@
       "studioViews": 840000,
       "studioRank": 69,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "U2ntrEUPVDU": {
       "videoId": "U2ntrEUPVDU",
@@ -1155,12 +1185,12 @@
       "publishedAt": "2026-10-31T11:00:37Z",
       "durationSeconds": 23,
       "studioFolds": 22,
-      "studioSubscribers": 2940,
+      "studioSubscribers": 3020,
       "studioViews": 100000,
-      "studioRank": 65,
+      "studioRank": 66,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "cBZ3ca2OGCY": {
       "videoId": "cBZ3ca2OGCY",
@@ -1171,12 +1201,12 @@
       "publishedAt": "2026-09-23T03:00:28Z",
       "durationSeconds": 12,
       "studioFolds": 19,
-      "studioSubscribers": 1500,
+      "studioSubscribers": 1520,
       "studioViews": 33000,
-      "studioRank": 69,
+      "studioRank": 73,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-27T16:00:26.784Z",
-      "timesSeen": 8
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 9
     },
     "ClB657SEGxE": {
       "videoId": "ClB657SEGxE",
@@ -1187,12 +1217,12 @@
       "publishedAt": "2026-10-11T02:00:23Z",
       "durationSeconds": 26,
       "studioFolds": 20,
-      "studioSubscribers": 16900,
-      "studioViews": 690000,
-      "studioRank": 68,
+      "studioSubscribers": 17000,
+      "studioViews": 710000,
+      "studioRank": 67,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "dwTYJ9OlixQ": {
       "videoId": "dwTYJ9OlixQ",
@@ -1205,10 +1235,10 @@
       "studioFolds": 14,
       "studioSubscribers": 6470,
       "studioViews": 54000,
-      "studioRank": 73,
+      "studioRank": 75,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "e0kEBFoyVF8": {
       "videoId": "e0kEBFoyVF8",
@@ -1219,12 +1249,12 @@
       "publishedAt": "2026-10-23T08:30:33Z",
       "durationSeconds": 18,
       "studioFolds": 11,
-      "studioSubscribers": 11900,
-      "studioViews": 2570000,
-      "studioRank": 91,
+      "studioSubscribers": 12100,
+      "studioViews": 2650000,
+      "studioRank": 93,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "F2bA-oPx2xk": {
       "videoId": "F2bA-oPx2xk",
@@ -1237,10 +1267,10 @@
       "studioFolds": 12,
       "studioSubscribers": 13200,
       "studioViews": 530000,
-      "studioRank": 96,
+      "studioRank": 99,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "c4B0oQdtfgU": {
       "videoId": "c4B0oQdtfgU",
@@ -1253,10 +1283,10 @@
       "studioFolds": 64,
       "studioSubscribers": 4470,
       "studioViews": 2090000,
-      "studioRank": 136,
+      "studioRank": 140,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "nNWyHFkw1-4": {
       "videoId": "nNWyHFkw1-4",
@@ -1271,8 +1301,8 @@
       "studioViews": 1530000,
       "studioRank": 17,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "pa5i9r7v4mo": {
       "videoId": "pa5i9r7v4mo",
@@ -1283,12 +1313,12 @@
       "publishedAt": "2026-10-16T12:50:24Z",
       "durationSeconds": 58,
       "studioFolds": 17,
-      "studioSubscribers": 94800,
+      "studioSubscribers": 95200,
       "studioViews": 220000,
-      "studioRank": 201,
+      "studioRank": 212,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "TAqRBlzm_MM": {
       "videoId": "TAqRBlzm_MM",
@@ -1299,12 +1329,12 @@
       "publishedAt": "2026-11-05T11:07:48Z",
       "durationSeconds": 69,
       "studioFolds": 79,
-      "studioSubscribers": 22000,
+      "studioSubscribers": 22100,
       "studioViews": 320000,
       "studioRank": 12,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "ASay4Wog-Yk": {
       "videoId": "ASay4Wog-Yk",
@@ -1315,12 +1345,12 @@
       "publishedAt": "2026-10-24T10:24:35Z",
       "durationSeconds": 178,
       "studioFolds": 21,
-      "studioSubscribers": 41800,
+      "studioSubscribers": 42000,
       "studioViews": 89000,
-      "studioRank": 154,
+      "studioRank": 161,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "otma1oPB_so": {
       "videoId": "otma1oPB_so",
@@ -1331,12 +1361,12 @@
       "publishedAt": "2026-10-07T13:00:23Z",
       "durationSeconds": 15,
       "studioFolds": 33,
-      "studioSubscribers": 71900,
+      "studioSubscribers": 72300,
       "studioViews": 1520000,
-      "studioRank": 157,
+      "studioRank": 164,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "W06X2tB0-Cs": {
       "videoId": "W06X2tB0-Cs",
@@ -1349,10 +1379,10 @@
       "studioFolds": 15,
       "studioSubscribers": 2810,
       "studioViews": 140000,
-      "studioRank": 174,
+      "studioRank": 182,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "kjGVKgPqruI": {
       "videoId": "kjGVKgPqruI",
@@ -1365,10 +1395,10 @@
       "studioFolds": 16,
       "studioSubscribers": 64900,
       "studioViews": 140000,
-      "studioRank": 155,
+      "studioRank": 162,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "RC3IVG_uvA4": {
       "videoId": "RC3IVG_uvA4",
@@ -1379,12 +1409,12 @@
       "publishedAt": "2026-09-27T05:17:58Z",
       "durationSeconds": 13,
       "studioFolds": 18,
-      "studioSubscribers": 71900,
+      "studioSubscribers": 72300,
       "studioViews": 240000,
-      "studioRank": 277,
+      "studioRank": 290,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "7B9CASK8qgE": {
       "videoId": "7B9CASK8qgE",
@@ -1395,12 +1425,12 @@
       "publishedAt": "2026-09-26T08:00:19Z",
       "durationSeconds": 11,
       "studioFolds": 100,
-      "studioSubscribers": 71900,
+      "studioSubscribers": 72300,
       "studioViews": 1760000,
-      "studioRank": 206,
+      "studioRank": 217,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "IYMO9Xzoaj0": {
       "videoId": "IYMO9Xzoaj0",
@@ -1411,12 +1441,12 @@
       "publishedAt": "2026-10-15T03:00:06Z",
       "durationSeconds": 41,
       "studioFolds": 72,
-      "studioSubscribers": 10200,
+      "studioSubscribers": 10300,
       "studioViews": 150000,
-      "studioRank": 611,
+      "studioRank": 267,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "J_pQfDuvevg": {
       "videoId": "J_pQfDuvevg",
@@ -1429,10 +1459,10 @@
       "studioFolds": 82,
       "studioSubscribers": 27200,
       "studioViews": 8720000,
-      "studioRank": 475,
+      "studioRank": 490,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "50uNdKlxqa8": {
       "videoId": "50uNdKlxqa8",
@@ -1459,12 +1489,12 @@
       "publishedAt": "2026-10-11T03:00:34Z",
       "durationSeconds": 13,
       "studioFolds": 37,
-      "studioSubscribers": 71900,
+      "studioSubscribers": 72300,
       "studioViews": 1820000,
-      "studioRank": 446,
+      "studioRank": 456,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "DUzqrPusXCw": {
       "videoId": "DUzqrPusXCw",
@@ -1477,10 +1507,10 @@
       "studioFolds": 16,
       "studioSubscribers": 27200,
       "studioViews": 3360000,
-      "studioRank": 72,
+      "studioRank": 74,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "d4JX6uioj68": {
       "videoId": "d4JX6uioj68",
@@ -1493,10 +1523,10 @@
       "studioFolds": 18,
       "studioSubscribers": 16700,
       "studioViews": 400000,
-      "studioRank": 480,
+      "studioRank": 494,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "6spFTbjx310": {
       "videoId": "6spFTbjx310",
@@ -1507,12 +1537,12 @@
       "publishedAt": "2026-10-12T22:00:22Z",
       "durationSeconds": 17,
       "studioFolds": 28,
-      "studioSubscribers": 71900,
+      "studioSubscribers": 72300,
       "studioViews": 1460000,
-      "studioRank": 583,
+      "studioRank": 594,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "5lI0Djp_SKQ": {
       "videoId": "5lI0Djp_SKQ",
@@ -1525,10 +1555,10 @@
       "studioFolds": 24,
       "studioSubscribers": 16900,
       "studioViews": 40000,
-      "studioRank": 594,
+      "studioRank": 689,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "BaBiUIbDvjs": {
       "videoId": "BaBiUIbDvjs",
@@ -1541,10 +1571,10 @@
       "studioFolds": 18,
       "studioSubscribers": 34500,
       "studioViews": 270000,
-      "studioRank": 549,
+      "studioRank": 184,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "Q_1ehBU62EM": {
       "videoId": "Q_1ehBU62EM",
@@ -1557,10 +1587,10 @@
       "studioFolds": 16,
       "studioSubscribers": 16900,
       "studioViews": 40000,
-      "studioRank": 677,
+      "studioRank": 183,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 13
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 14
     },
     "4rnQ6uc6NfI": {
       "videoId": "4rnQ6uc6NfI",
@@ -1573,10 +1603,10 @@
       "studioFolds": 11,
       "studioSubscribers": 6470,
       "studioViews": 62000,
-      "studioRank": 218,
+      "studioRank": 230,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "Xc-H7tY8IXk": {
       "videoId": "Xc-H7tY8IXk",
@@ -1589,10 +1619,10 @@
       "studioFolds": 11,
       "studioSubscribers": 16900,
       "studioViews": 37000,
-      "studioRank": 179,
+      "studioRank": 226,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "sR3gHiP5UNI": {
       "videoId": "sR3gHiP5UNI",
@@ -1605,10 +1635,10 @@
       "studioFolds": 11,
       "studioSubscribers": 16900,
       "studioViews": 41000,
-      "studioRank": 776,
+      "studioRank": 824,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "jZbmrzepnpQ": {
       "videoId": "jZbmrzepnpQ",
@@ -1621,10 +1651,10 @@
       "studioFolds": 10,
       "studioSubscribers": 16900,
       "studioViews": 35000,
-      "studioRank": 810,
+      "studioRank": 793,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "DbCyXoUkMek": {
       "videoId": "DbCyXoUkMek",
@@ -1635,12 +1665,12 @@
       "publishedAt": "2026-10-12T18:00:00Z",
       "durationSeconds": 8,
       "studioFolds": 36,
-      "studioSubscribers": 71900,
-      "studioViews": 1990000,
-      "studioRank": 530,
+      "studioSubscribers": 72300,
+      "studioViews": 2000000,
+      "studioRank": 541,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 15
     },
     "uSbB1E6UvJE": {
       "videoId": "uSbB1E6UvJE",
@@ -1653,10 +1683,10 @@
       "studioFolds": 22,
       "studioSubscribers": 10200,
       "studioViews": 34000,
-      "studioRank": 8,
+      "studioRank": 10,
       "firstSeenAt": "2026-11-15T05:20:04.415Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 13
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 14
     },
     "81-u37zSNCY": {
       "videoId": "81-u37zSNCY",
@@ -1668,11 +1698,11 @@
       "durationSeconds": 31,
       "studioFolds": 17,
       "studioSubscribers": 1960,
-      "studioViews": 190000,
-      "studioRank": 267,
+      "studioViews": 200000,
+      "studioRank": 275,
       "firstSeenAt": "2026-11-15T16:00:47.541Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 13
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 14
     },
     "R8cDe03BMB0": {
       "videoId": "R8cDe03BMB0",
@@ -1683,12 +1713,12 @@
       "publishedAt": "2026-11-09T04:18:44Z",
       "durationSeconds": 61,
       "studioFolds": 14,
-      "studioSubscribers": 22000,
+      "studioSubscribers": 22100,
       "studioViews": 110000,
-      "studioRank": 450,
+      "studioRank": 462,
       "firstSeenAt": "2026-11-16T16:00:38.559Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 12
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 13
     },
     "aJgJgJTwdQw": {
       "videoId": "aJgJgJTwdQw",
@@ -1715,12 +1745,12 @@
       "publishedAt": "2026-11-10T21:45:10Z",
       "durationSeconds": 16,
       "studioFolds": 100,
-      "studioSubscribers": 7130,
-      "studioViews": 2950000,
-      "studioRank": 43,
+      "studioSubscribers": 7140,
+      "studioViews": 3000000,
+      "studioRank": 41,
       "firstSeenAt": "2026-11-18T04:01:46.719Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 10
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 11
     },
     "9xwcJV53ros": {
       "videoId": "9xwcJV53ros",
@@ -1731,12 +1761,12 @@
       "publishedAt": "2026-11-13T08:57:12Z",
       "durationSeconds": 33,
       "studioFolds": 15,
-      "studioSubscribers": 1850,
+      "studioSubscribers": 1860,
       "studioViews": 46000,
-      "studioRank": 363,
+      "studioRank": 377,
       "firstSeenAt": "2026-11-18T04:01:46.719Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 10
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 11
     },
     "Af7GoZoO94E": {
       "videoId": "Af7GoZoO94E",
@@ -1747,12 +1777,12 @@
       "publishedAt": "2026-11-08T09:11:42Z",
       "durationSeconds": 61,
       "studioFolds": 10,
-      "studioSubscribers": 22000,
+      "studioSubscribers": 22100,
       "studioViews": 48000,
-      "studioRank": 531,
+      "studioRank": 596,
       "firstSeenAt": "2026-11-18T04:01:46.719Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 10
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 11
     },
     "_h58PepN2OY": {
       "videoId": "_h58PepN2OY",
@@ -1765,10 +1795,10 @@
       "studioFolds": 12,
       "studioSubscribers": 11300,
       "studioViews": 460000,
-      "studioRank": 347,
+      "studioRank": 360,
       "firstSeenAt": "2026-11-18T04:01:46.719Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 10
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 11
     },
     "t5aGEEwyzQ8": {
       "videoId": "t5aGEEwyzQ8",
@@ -1781,10 +1811,10 @@
       "studioFolds": 23,
       "studioSubscribers": 16400,
       "studioViews": 150000,
-      "studioRank": 218,
+      "studioRank": 232,
       "firstSeenAt": "2026-11-20T04:44:03.630Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 9
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 10
     },
     "nxslOfcccDk": {
       "videoId": "nxslOfcccDk",
@@ -1811,12 +1841,12 @@
       "publishedAt": "2026-11-09T14:27:49Z",
       "durationSeconds": 67,
       "studioFolds": 20,
-      "studioSubscribers": 22000,
+      "studioSubscribers": 22100,
       "studioViews": 290000,
-      "studioRank": 207,
+      "studioRank": 218,
       "firstSeenAt": "2026-11-20T04:44:03.630Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 9
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 10
     },
     "-vmdjsvaSuM": {
       "videoId": "-vmdjsvaSuM",
@@ -1828,11 +1858,11 @@
       "durationSeconds": 3814,
       "studioFolds": 11,
       "studioSubscribers": 17500,
-      "studioViews": 67000,
-      "studioRank": 65,
+      "studioViews": 68000,
+      "studioRank": 76,
       "firstSeenAt": "2026-11-21T16:00:27.549Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 8
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 9
     },
     "IltSZ2bOedE": {
       "videoId": "IltSZ2bOedE",
@@ -1845,10 +1875,10 @@
       "studioFolds": 14,
       "studioSubscribers": 78600,
       "studioViews": 150000,
-      "studioRank": 193,
+      "studioRank": 210,
       "firstSeenAt": "2026-11-21T16:00:27.549Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 8
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 9
     },
     "fVFzfF5iD6U": {
       "videoId": "fVFzfF5iD6U",
@@ -1859,12 +1889,12 @@
       "publishedAt": "2026-10-05T02:00:27Z",
       "durationSeconds": 43,
       "studioFolds": 72,
-      "studioSubscribers": 76500,
-      "studioViews": 4640000,
+      "studioSubscribers": 76600,
+      "studioViews": 4960000,
       "studioRank": 7,
       "firstSeenAt": "2026-11-21T16:00:27.549Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 8
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 9
     },
     "yaNsmeMzC2A": {
       "videoId": "yaNsmeMzC2A",
@@ -1877,10 +1907,10 @@
       "studioFolds": 12,
       "studioSubscribers": 20100,
       "studioViews": 15000,
-      "studioRank": 333,
+      "studioRank": 349,
       "firstSeenAt": "2026-11-25T16:00:30.899Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 4
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 5
     },
     "-XmqGYl523o": {
       "videoId": "-XmqGYl523o",
@@ -1892,11 +1922,11 @@
       "durationSeconds": 13995,
       "studioFolds": 14,
       "studioSubscribers": 66600,
-      "studioViews": 47000,
-      "studioRank": 400,
+      "studioViews": 49000,
+      "studioRank": 422,
       "firstSeenAt": "2026-11-25T16:00:30.899Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 4
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 5
     },
     "y847em11NfY": {
       "videoId": "y847em11NfY",
@@ -1907,12 +1937,12 @@
       "publishedAt": "2026-11-12T08:00:17Z",
       "durationSeconds": 1035,
       "studioFolds": 19,
-      "studioSubscribers": 48300,
-      "studioViews": 140000,
-      "studioRank": 342,
+      "studioSubscribers": 48500,
+      "studioViews": 150000,
+      "studioRank": 356,
       "firstSeenAt": "2026-11-25T16:00:30.899Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 4
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 5
     },
     "_P0VKdmFdqM": {
       "videoId": "_P0VKdmFdqM",
@@ -1923,12 +1953,12 @@
       "publishedAt": "2026-11-20T10:51:42Z",
       "durationSeconds": 61,
       "studioFolds": 24,
-      "studioSubscribers": 22000,
-      "studioViews": 1670000,
-      "studioRank": 280,
+      "studioSubscribers": 22100,
+      "studioViews": 1680000,
+      "studioRank": 295,
       "firstSeenAt": "2026-11-25T16:00:30.899Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 4
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 5
     },
     "vDtyvYu-MB0": {
       "videoId": "vDtyvYu-MB0",
@@ -1940,11 +1970,11 @@
       "durationSeconds": 43,
       "studioFolds": 30,
       "studioSubscribers": 11400,
-      "studioViews": 440000,
-      "studioRank": 707,
+      "studioViews": 460000,
+      "studioRank": 718,
       "firstSeenAt": "2026-11-25T16:00:30.899Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 4
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 5
     },
     "Tatx4URpfgk": {
       "videoId": "Tatx4URpfgk",
@@ -1955,12 +1985,12 @@
       "publishedAt": "2026-11-15T15:00:20Z",
       "durationSeconds": 46,
       "studioFolds": 17,
-      "studioSubscribers": 21500,
-      "studioViews": 680000,
-      "studioRank": 923,
+      "studioSubscribers": 21600,
+      "studioViews": 690000,
+      "studioRank": 225,
       "firstSeenAt": "2026-11-25T16:00:30.899Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 4
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 5
     },
     "tBvtX5_HFP4": {
       "videoId": "tBvtX5_HFP4",
@@ -1972,11 +2002,11 @@
       "durationSeconds": 14496,
       "studioFolds": 16,
       "studioSubscribers": 66600,
-      "studioViews": 62000,
-      "studioRank": 334,
+      "studioViews": 64000,
+      "studioRank": 352,
       "firstSeenAt": "2026-11-27T16:00:26.784Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 2
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 3
     },
     "es5xumKgq50": {
       "videoId": "es5xumKgq50",
@@ -1987,12 +2017,12 @@
       "publishedAt": "2026-11-18T00:01:26Z",
       "durationSeconds": 58,
       "studioFolds": 100,
-      "studioSubscribers": 94800,
-      "studioViews": 630000,
-      "studioRank": 4,
+      "studioSubscribers": 95200,
+      "studioViews": 650000,
+      "studioRank": 5,
       "firstSeenAt": "2026-11-27T16:00:26.784Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 2
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 3
     },
     "NBn3NdN5jJk": {
       "videoId": "NBn3NdN5jJk",
@@ -2005,10 +2035,10 @@
       "studioFolds": 13,
       "studioSubscribers": 3890,
       "studioViews": 41000,
-      "studioRank": 77,
+      "studioRank": 78,
       "firstSeenAt": "2026-11-27T16:00:26.784Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 2
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 3
     },
     "P3oCDg6fBzM": {
       "videoId": "P3oCDg6fBzM",
@@ -2035,12 +2065,12 @@
       "publishedAt": "2026-11-20T15:54:26Z",
       "durationSeconds": 62,
       "studioFolds": 10,
-      "studioSubscribers": 17400,
-      "studioViews": 470000,
-      "studioRank": 82,
+      "studioSubscribers": 17600,
+      "studioViews": 480000,
+      "studioRank": 85,
       "firstSeenAt": "2026-11-27T16:00:26.784Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 2
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 3
     },
     "W5id95F-hG0": {
       "videoId": "W5id95F-hG0",
@@ -2052,11 +2082,11 @@
       "durationSeconds": 54,
       "studioFolds": 43,
       "studioSubscribers": 73600,
-      "studioViews": 750000,
-      "studioRank": 305,
+      "studioViews": 760000,
+      "studioRank": 322,
       "firstSeenAt": "2026-11-27T16:00:26.784Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 2
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 3
     },
     "oisfSoTQWFE": {
       "videoId": "oisfSoTQWFE",
@@ -2067,12 +2097,12 @@
       "publishedAt": "2026-11-17T09:30:02Z",
       "durationSeconds": 61,
       "studioFolds": 24,
-      "studioSubscribers": 22000,
-      "studioViews": 2230000,
-      "studioRank": 805,
+      "studioSubscribers": 22100,
+      "studioViews": 2290000,
+      "studioRank": 542,
       "firstSeenAt": "2026-11-27T16:00:26.784Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 2
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 3
     },
     "41PceUBP59I": {
       "videoId": "41PceUBP59I",
@@ -2084,11 +2114,11 @@
       "durationSeconds": 522,
       "studioFolds": 10,
       "studioSubscribers": 15000,
-      "studioViews": 45000,
-      "studioRank": 32,
+      "studioViews": 47000,
+      "studioRank": 30,
       "firstSeenAt": "2026-11-29T16:01:01.374Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 1
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 2
     },
     "RbjgxCl9B98": {
       "videoId": "RbjgxCl9B98",
@@ -2099,12 +2129,12 @@
       "publishedAt": "2026-10-30T09:45:09Z",
       "durationSeconds": 516,
       "studioFolds": 12,
-      "studioSubscribers": 6680,
+      "studioSubscribers": 6820,
       "studioViews": 180000,
-      "studioRank": 195,
+      "studioRank": 193,
       "firstSeenAt": "2026-11-29T16:01:01.374Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
-      "timesSeen": 1
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 2
     },
     "jMbeqqko6n8": {
       "videoId": "jMbeqqko6n8",
@@ -2116,10 +2146,42 @@
       "durationSeconds": 78,
       "studioFolds": 11,
       "studioSubscribers": 30300,
-      "studioViews": 96000,
-      "studioRank": 382,
+      "studioViews": 100000,
+      "studioRank": 380,
       "firstSeenAt": "2026-11-29T16:01:01.374Z",
-      "lastSeenAt": "2026-11-29T16:01:01.374Z",
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 2
+    },
+    "mrBMxy-SCLE": {
+      "videoId": "mrBMxy-SCLE",
+      "format": "LONGFORM",
+      "title": "스누피로 영어 공부 | Peanuts | Not My Day",
+      "channelId": "UCGql7M2farUADdR5LHYdJeA",
+      "channelTitle": "포레스트 잉글리쉬 Forest English",
+      "publishedAt": "2026-10-30T23:45:36Z",
+      "durationSeconds": 1429,
+      "studioFolds": 14,
+      "studioSubscribers": 9540,
+      "studioViews": 31000,
+      "studioRank": 34,
+      "firstSeenAt": "2026-11-30T16:01:08.002Z",
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "timesSeen": 1
+    },
+    "VZx_qDUVfcU": {
+      "videoId": "VZx_qDUVfcU",
+      "format": "SHORTS",
+      "title": "#수능 34번 맞춘 사람🙌🏻 자랑스럽게 손 #영어인강 #영어공부 #영어강사 #영어",
+      "channelId": "UCdBe_p4_a3J3M9UySDNYrrQ",
+      "channelTitle": "윤또쌤 yoonddoT",
+      "publishedAt": "2026-11-22T14:37:32Z",
+      "durationSeconds": 59,
+      "studioFolds": 28,
+      "studioSubscribers": 21100,
+      "studioViews": 70000,
+      "studioRank": 308,
+      "firstSeenAt": "2026-11-30T16:01:08.002Z",
+      "lastSeenAt": "2026-11-30T16:01:08.002Z",
       "timesSeen": 1
     }
   }

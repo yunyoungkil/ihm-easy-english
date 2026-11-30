@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-29T14:21:35.212Z",
+  "updatedAt": "2026-11-30T16:12:23.308Z",
   "entries": [
     {
       "id": "question:초보자가 당장 내일부터 내 뇌의 '한국어 언어팩'을 '영어 언어팩'으로 교체하는 1일 10분 최소 루틴은 어떻게 짜야 하나요?",
@@ -481,6 +481,51 @@
       ],
       "firstSeenAt": "2026-09-07T06:25:33.613Z",
       "lastSeenAt": "2026-09-07T06:25:40.372Z"
+    },
+    {
+      "id": "painPoint:girlfriend 같은 단어에서 r 발음을 결합해 발음하는 것이 어렵다고 느낌",
+      "type": "painPoint",
+      "text": "girlfriend 같은 단어에서 R 발음을 결합해 발음하는 것이 어렵다고 느낌",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "fVFzfF5iD6U",
+          "channelTitle": "유재미in영어",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-30T16:12:23.308Z",
+      "lastSeenAt": "2026-11-30T16:12:23.308Z"
+    },
+    {
+      "id": "question:다른 어려운 발음 단어(예: rural, brewery 등)도 해달라는 요구",
+      "type": "question",
+      "text": "다른 어려운 발음 단어(예: rural, brewery 등)도 해달라는 요구",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "fVFzfF5iD6U",
+          "channelTitle": "유재미in영어",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-30T16:12:23.308Z",
+      "lastSeenAt": "2026-11-30T16:12:23.308Z"
+    },
+    {
+      "id": "vocabulary:gurl",
+      "type": "vocabulary",
+      "text": "gurl",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "fVFzfF5iD6U",
+          "channelTitle": "유재미in영어",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-30T16:12:23.308Z",
+      "lastSeenAt": "2026-11-30T16:12:23.308Z"
     },
     {
       "id": "painPoint:실제 원어민들이 알아듣는지 여부나 발음 구분의 필요성에 대한 의문",
@@ -4536,51 +4581,6 @@
       "id": "painPoint:책으로 배운 '공부'와 실전 '배움(체화)'의 괴리",
       "type": "painPoint",
       "text": "책으로 배운 '공부'와 실전 '배움(체화)'의 괴리",
-      "occurrences": 1,
-      "sources": [
-        {
-          "videoId": "wgBELecJdjM",
-          "channelTitle": "미쿡영어",
-          "sourceType": "outlierComment"
-        }
-      ],
-      "firstSeenAt": "2026-11-12T06:34:55.705Z",
-      "lastSeenAt": "2026-11-12T06:34:55.705Z"
-    },
-    {
-      "id": "question:외국인처럼 '습득'으로 영어를 체득하려면 도대체 머리속의 '공부 방식'을 어떻게 리셋해야 하나요?",
-      "type": "question",
-      "text": "외국인처럼 '습득'으로 영어를 체득하려면 도대체 머리속의 '공부 방식'을 어떻게 리셋해야 하나요?",
-      "occurrences": 1,
-      "sources": [
-        {
-          "videoId": "wgBELecJdjM",
-          "channelTitle": "미쿡영어",
-          "sourceType": "outlierComment"
-        }
-      ],
-      "firstSeenAt": "2026-11-12T06:34:55.705Z",
-      "lastSeenAt": "2026-11-12T06:34:55.705Z"
-    },
-    {
-      "id": "question:원어민이 아니거나 주변에 대화 상대가 전혀 없는 방구석 환경에서, 올바른 '체화와 습득'을 혼자 해내는 현실적인 훈련법이 있나요?",
-      "type": "question",
-      "text": "원어민이 아니거나 주변에 대화 상대가 전혀 없는 방구석 환경에서, 올바른 '체화와 습득'을 혼자 해내는 현실적인 훈련법이 있나요?",
-      "occurrences": 1,
-      "sources": [
-        {
-          "videoId": "wgBELecJdjM",
-          "channelTitle": "미쿡영어",
-          "sourceType": "outlierComment"
-        }
-      ],
-      "firstSeenAt": "2026-11-12T06:34:55.705Z",
-      "lastSeenAt": "2026-11-12T06:34:55.705Z"
-    },
-    {
-      "id": "question:틀리는 게 두렵고 완벽주의가 발동할 때, 내 안의 검열관을 끄고 가볍게 뱉어내는 마인드셋 루틴은 무엇인가요?",
-      "type": "question",
-      "text": "틀리는 게 두렵고 완벽주의가 발동할 때, 내 안의 검열관을 끄고 가볍게 뱉어내는 마인드셋 루틴은 무엇인가요?",
       "occurrences": 1,
       "sources": [
         {

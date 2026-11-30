@@ -1,0 +1,464 @@
+{
+  "schemaVersion": 1,
+  "videoId": "y847em11NfY",
+  "analyzedAt": "2026-11-30T16:16:28.180Z",
+  "model": "gemini-3.5-flash-lite",
+  "windowSeconds": 300,
+  "meta": {
+    "videoId": "y847em11NfY",
+    "title": "\"책 읽는다고 밥이 나오냐?\" 서울대 교수의 소름 돋는 대답 (신종호 교수)",
+    "channelId": "UCM-eG7xyhO5CPnVyr7qQHuA",
+    "channelTitle": "명강의 모음",
+    "publishedAt": "2026-11-12T08:00:17Z",
+    "viewCount": 150907,
+    "likeCount": 856,
+    "commentCount": 19,
+    "durationSeconds": 1035,
+    "thumbnail": "https://i.ytimg.com/vi/y847em11NfY/maxresdefault.jpg",
+    "description": "[문해내공] https://bit.ly/4izVruV\n[무료 독서 모임 씽큐베이션 신청] https://bit.ly/3WHJBq0\n[혼자 읽다 포기했다면, 상상단에서 같이 읽어요] https://bit.ly/48ef5Xq\n\n📚문해내공📚\n\nAI 시대, 당신의 몸값과 품격을 완성하는 국어력!\n\n대한민국 대표 문해력 전문가 서울대학교 교육학과 신종호 교수와 ⟪EBS 당신의 문해력⟫ 저자 김윤정 작가는 오늘날의 문해력 위기를 단순한 독서 부족이 아니라, 읽고 이해하고 판단하며 자신의 언어로 표현하는 힘의 약화로 진단한다. ⟪문해내공⟫은 뇌과학과 교육심리학, 문해력 연구를 바탕으로 국어력이 연봉과 평판, 업무 성과와 인간관계를 어떻게 좌우하는지 밝히고, 맞춤법·어휘력·말하기·읽기·쓰기·일머리·디지털 문해력을 아우르는 실전 훈련법을 제시한다.\n\n이 책을 따라가다 보면 긴 글의 구조를 파악하고, 정보의 진위를 가려내며, 생각을 명료한 문장으로 정리하는 힘을 기를 수 있다. 보고서와 이메일은 명확해지고, 말에는 정확성과 배려가 더해지며, AI가 내놓은 답을 그대로 받아쓰지 않고 더 나은 질문과 판단을 하도록 이끈다. 생존을 넘어 품격 있는 언어 생활을 위해, 이제 다시 당신의 국어 실력에 시동을 걸어보자.\n\n#문해내공 #문해력 #국어력\n\n명강의 모음은 상상스퀘어에서 운영하는 채널입니다.\n💬문의: media@sangsangsquare.com\n\n---\n00:00 인트로\n00:13 요약 영상만 보는 사람에게 가장 먼저 사라지는 능력\n02:54 독서를 하면 ‘더 나은 사람’이 될 수 있나요?\n04:30 다른 사람의 마음을 이해하는 힘, 이렇게 기를 수 있습니다\n08:50 책 한 권 읽고 사람이 달라진다는 게 가능할까?\n14:23 내가 좋아하는 책만 읽는 습관이 위험한 이유",
+    "tags": [
+      "명강의 모음",
+      "명강의모음",
+      "명강의",
+      "연사",
+      "인생강의"
+    ]
+  },
+  "subscriberCount": 48600,
+  "viewsPerSubscriber": 3.11,
+  "outlierRatio": 14.03,
+  "ratioMethod": "peer-median-views-v2",
+  "ratioStatus": "ok",
+  "ratioReason": null,
+  "ratioComputedAt": "2026-11-30T16:12:23.731Z",
+  "ratioDenominator": 10756,
+  "ratioPeerCount": 31,
+  "channelPeers": [
+    {
+      "videoId": "oQlHR07RUf8",
+      "title": "평생 모은 돈보다 중요해지는 것, AI 시대에 돈의 흐름이 완전히 바뀌고 있습니다(이효석 대표)",
+      "viewCount": 1299,
+      "durationSeconds": 591,
+      "publishedAt": "2026-11-26"
+    },
+    {
+      "videoId": "7N-aKl3Tpgc",
+      "title": "요즘 부쩍 글이 안 읽힌다면, 이 ‘능력’을 꼭 키워야 합니다 (베스트셀러 작가 김윤정)",
+      "viewCount": 4761,
+      "durationSeconds": 594,
+      "publishedAt": "2026-10-10"
+    },
+    {
+      "videoId": "lkMLBA4iHRY",
+      "title": "주식 모으지 말고 ‘이 5가지‘를 이 악물고 하세요 | 부자 되는 습관 5가지 (신영준 박사)",
+      "viewCount": 8696,
+      "durationSeconds": 4184,
+      "publishedAt": "2026-11-22"
+    },
+    {
+      "videoId": "YQtmRNgG6KA",
+      "title": "99%는 알려줘도 절대 안 합니다. 상위 1% 부자 습관 5가지 (신영준 박사)",
+      "viewCount": 14367,
+      "durationSeconds": 889,
+      "publishedAt": "2026-10-31"
+    },
+    {
+      "videoId": "rvI0DjoqKsY",
+      "title": "“수천 년간 천재들이 해왔습니다” 최상위 1%의 독서법 (고요엘 작가)",
+      "viewCount": 24854,
+      "durationSeconds": 609,
+      "publishedAt": "2026-10-15"
+    }
+  ],
+  "source": "studio-research",
+  "studioFolds": 19,
+  "studioSeenAt": "2026-11-30T16:01:08.002Z",
+  "outlierRatioBasis": "api-channel-recent-50-v2",
+  "sources": {
+    "transcript": {
+      "ok": true,
+      "lines": 429,
+      "language": "ko"
+    },
+    "comments": {
+      "ok": true,
+      "count": 16
+    },
+    "thumbnail": true,
+    "video": {
+      "analyzedSeconds": 300
+    }
+  },
+  "speech": {
+    "source": "transcript-api",
+    "quality": "ok",
+    "kind": "long",
+    "sentences": 59,
+    "stats": {
+      "sentences": 59,
+      "lengthSum": 1470,
+      "lengthMedian": 22,
+      "endings": {
+        "question": 11,
+        "command": 4,
+        "geodeunyo": 0,
+        "janhayo": 1,
+        "neyo": 0,
+        "ndeyo": 0,
+        "jyo": 1,
+        "hapsyo": 13,
+        "haeyo": 13,
+        "other": 16
+      },
+      "jointMid": 4,
+      "jointEnd": 0,
+      "fillers": {
+        "자": 0,
+        "그래서": 0,
+        "그런데": 0,
+        "근데": 2,
+        "그러면": 1,
+        "여러분": 0,
+        "이게": 0,
+        "그냥": 1,
+        "진짜": 0,
+        "되게": 1,
+        "사실": 0,
+        "우리": 4,
+        "약간": 0
+      },
+      "dictFrameSentences": 0,
+      "meaningAfterSentences": 0,
+      "questionSentences": 11,
+      "pastConclusionSentences": 0
+    },
+    "qualityMetrics": {
+      "sentences": 59,
+      "hangulChars": 1343,
+      "hangulRatio": 1,
+      "uniqueWordRatio": 0.62,
+      "uniqueSentenceRatio": 0.97
+    },
+    "windowSeconds": 300,
+    "hangulPerSec": 4.48,
+    "excerpts": [
+      "10분짜리 영상을 통해서 나는 나의 생각을 가질 수 있다? 그런 오해는 깨십시오. 10분 보잖아요? 그 10분의 1, 1분도 얘기 못합니다. 10분을 얘기하려면 100분을 투자해야 돼요. 영상이 아니라 책을 보셔야 됩니다. >> 책 읽는다고 밥이 나오냐?",
+      "바로 꼬리 내립니다. 자신있게 그 내용들을 설명하고 또 구체적으로 설득하는 힘을 10분 요약본 보고 가질 수가 없어요. 10분을 내가 요약해서 얘기하려면 저거 그 10배, 100분을 그 내용과 관련해서 깊이 있게 생각하는 시간을 투자해야지 10분이 만들어지는 겁니다."
+    ],
+    "computedAt": "2026-11-30T16:13:28.044Z",
+    "note": null
+  },
+  "analysis": {
+    "click": {
+      "titleDevice": "독서와 경제적 성공 사이의 의문을 자극적인 제목과 서울대 교수라는 권위를 통해 호기심을 유발함",
+      "titleQuote": "\"책 읽는다고 밥이 나오냐?\" 서울대 교수의 소름 돋는 대답 (신종호 교수)",
+      "thumbnailText": "\"책 읽는다고 밥이 나오냐?\" 책 읽는 사람이 결국 돈을 버는 이유",
+      "thumbnailWordCount": 11,
+      "thumbnailVisual": "안경을 쓴 서울대 교수(신종호)의 진지한 측면 얼굴과, 어두운 배경의 서재, 황금빛 조명이 비치는 스탠드와 고풍스러운 책장",
+      "thumbnailVsTitle": "제목의 질문을 썸네일 상단에 그대로 배치하고, 하단에 '책 읽는 사람이 결국 돈을 버는 이유'라는 부가 정보를 보태어 호기심을 극대화함",
+      "titleQuoteVerified": true
+    },
+    "opening": {
+      "first15s": "10분짜리 책 요약 영상으로 내 생각을 만들 수 있다는 오해를 깨라며, 10분을 말하려면 100분을 투자해야 하니 영상이 아니라 책을 보라고 말함",
+      "quote": "10분짜리 영상을 통해서 나는 나의 생각을 가질 수 있다? 그런 오해는 깨십시오. 10분 보잖아요? 그 10분의 1, 1분도 얘기 못합니다. 10분을 얘기하려면 100분을 투자해야 돼요. 영상이 아니라 책을 보셔야 됩니다.",
+      "reasonToKeepWatching": "유튜브 10분 요약 영상으로 책 한 권을 다 파악했다고 믿는 시청자의 일반적인 통념을 정면으로 반박하며 흥미를 유발함",
+      "quoteVerified": true
+    },
+    "first3s": {
+      "what": "어두운 파란 커튼 배경의 스튜디오에서 안경을 쓴 남자가 정면을 바라보며 10분짜리 영상에 대한 오해를 깨라고 말함",
+      "quote": "10분짜리 영상을 통해서 나는 나의",
+      "quoteVerified": true
+    },
+    "flow": [
+      {
+        "start": 0,
+        "end": 17,
+        "what": "10분 요약 영상의 한계를 지적하며 책을 직접 읽어야 한다고 주장함",
+        "quote": "10분짜리 영상을 통해서 나는 나의 생각을 가질 수 있다? 그런 오해는 깨십시오. 10분 보잖아요? 그 10분의 1, 1분도 얘기 못합니다. 10분을 얘기하려면 100분을 투자해야 돼요. 영상이 아니라 책을 보셔야 됩니다.",
+        "quoteVerified": true
+      },
+      {
+        "start": 18,
+        "end": 254,
+        "what": "책 읽기와 밥, 지혜, 돈의 관계를 설명하고, 10분 요약본으로는 깊이 있는 사고나 자기 생각을 만들 수 없음을 설명함",
+        "quote": "책 읽는다고 밥이 나오냐? 요즘은 유튜브 10분 요약이면 책 한 건 파악된다고들 하는데 교수님은 어떻게 생각하시나요?",
+        "quoteVerified": false
+      },
+      {
+        "start": 255,
+        "end": 434,
+        "what": "독서가 더 나은 사람(설득력과 공감 능력을 갖춘 사람)을 만드는 이유와 두뇌 활성화 과정을 설명함",
+        "quote": "독서를 하면 '더 나은 사람이 될 수 있나요?",
+        "quoteVerified": false
+      },
+      {
+        "start": 435,
+        "end": 1709,
+        "what": "소설을 읽을 때 뇌가 실제 경험처럼 받아들이는 이유와 순수 문학, 인문 서적의 중요성을 연구 결과와 함께 설명함",
+        "quote": "내가 소설을 실제 경험처럼 받아들인다는 게 정말인가요?",
+        "quoteVerified": true
+      }
+    ],
+    "visualMoments": [
+      {
+        "t": 0,
+        "what": "화면 중앙에 강연자가 앉아 있고 하단에 흰색 고딕체 자막이 뜸",
+        "purpose": "발화 내용을 시각적으로 강조함"
+      },
+      {
+        "t": 2,
+        "what": "자막이 '나의 생각을 가질 수 있다?'로 바뀜",
+        "purpose": "질문형 자막으로 시청자 주목 유도"
+      },
+      {
+        "t": 5,
+        "what": "자막이 '그런 오해는 깨십시오'로 바뀜",
+        "purpose": "단호한 어조 강조"
+      },
+      {
+        "t": 11,
+        "what": "화면 왼쪽에 빨간색 금지 아이콘이 뜬 영상 그래픽 등장",
+        "purpose": "영상을 보지 말라는 메시지 시각화"
+      },
+      {
+        "t": 13,
+        "what": "오른쪽에 '문해 내공' 보라색 책 표지가 나타남",
+        "purpose": "출연자의 저서 홍보"
+      },
+      {
+        "t": 18,
+        "what": "상단에 질문을 나타내는 'Q' 마크와 검은색 자막 상자가 나타남",
+        "purpose": "인터뷰 형식의 질문 제기"
+      },
+      {
+        "t": 27,
+        "what": "오른쪽에 강연자 프로필 정보(신종호 교수, 서울대학교 교육학과 교수 등) 상자가 나타남",
+        "purpose": "발화자의 전문성 신뢰 부여"
+      },
+      {
+        "t": 46,
+        "what": "하단에 책 표지와 함께 '대한민국 문해력 전문가들이 집대성한...' 문구가 적힌 하단 배너 등장",
+        "purpose": "도서 정보 제공"
+      }
+    ],
+    "ending": {
+      "what": "책을 통해서 건강한 한 개인으로 변화되는 힘을 만들라고 당부하며 영상을 마무리함",
+      "quote": "꼭 책을 통해서 여러분들이 건강한 한 개인으로 변화되는 힘을 만들기 바랍니다.",
+      "quoteVerified": true
+    },
+    "viewerReaction": {
+      "resonated": [
+        {
+          "point": "소설, 역사, 철학, 과학 등을 골고루 읽으며 자신의 옹졸함을 깨닫게 되었다는 공감",
+          "quote": "소설, 역사, 철학, 그리고 과학 까지 골고루 읽습니다. 석달 정도 되었고 이제 40권을 넘어 갑니다. 참 많이 옹졸했구나 라는 생각이 자주 듭니다. 놓으려고 하는게 아닌데 많이 놔 집니다.",
+          "quoteVerified": true
+        },
+        {
+          "point": "지하철에서 강제 독서를 하다 보니 집중력이 좋아지고 책이 꼬리에 꼬리를 물게 되었다는 경험담",
+          "quote": "저도 직장 옮기면서 지하철에서 강제독서 하다보니 점점 집중이 잘되는걸 느꼈습니다~ 책을 읽다보니 꼬리에 꼬리를 물듯이 자연스럽게 다음에 읽고 싶은 책이 생기더라구여~ 월급날 마다 저에게 선물해요",
+          "quoteVerified": true
+        }
+      ],
+      "painPoints": [
+        {
+          "pain": "마의 2분 벽을 넘기 힘들었다는 독서의 어려움 토로",
+          "quote": "마의 2분벽을 넘기 힘들었어요.",
+          "quoteVerified": true
+        },
+        {
+          "pain": "빠르게 책을 읽다 보니 머리에 남는 내용이 별로 없다는 고민",
+          "quote": "제 기준에서 너무 빠르게 읽다보니 머리에 남는 내용이 많이 없네요..ㅠㅠ",
+          "quoteVerified": true
+        }
+      ],
+      "unanswered": [
+        {
+          "question": "읽을 만한 좋은 책이 없다는 불만과 AI 시대 책에 대한 회의감",
+          "quote": "읽을 책이 없어요. 예전에는 좋은 책이 많았는데, 지금은 모두 책팔려고 만들어져 나온 느낌. 그리고 AI가 책쓰는거 도와주니, 감흥이 안됨.",
+          "quoteVerified": true
+        }
+      ],
+      "vocabulary": [
+        {
+          "expression": "마의 2분벽",
+          "quote": "마의 2분벽을 넘기 힘들었어요.",
+          "quoteVerified": true
+        },
+        {
+          "expression": "강제독서",
+          "quote": "저도 직장 옮기면서 지하철에서 강제독서 하다보니 점점 집중이 잘되는걸 느꼈습니다~",
+          "quoteVerified": true
+        }
+      ]
+    },
+    "infoCount": {
+      "count": 5,
+      "description": "유튜브 요약의 한계, 지혜와 돈의 관계, 더 나은 사람의 정의, 뇌의 시뮬레이션 연구, 자아 유동화 개념을 차례대로 나열함",
+      "estimated": true
+    },
+    "captionStyle": {
+      "position": "화면 하단 중앙",
+      "size": "큼",
+      "highlightColor": "없음",
+      "highlightMethod": "일반 흰색 고딕체 자막을 말하는 속도에 맞춰 순차적으로 띄움",
+      "textAmount": "한 번에 두 줄 이내, 문장 단위로 분할",
+      "changeTiming": "말하는 속도에 맞춰 실시간으로 바뀜"
+    },
+    "audio": {
+      "hasMusic": true,
+      "mood": "진지하고 차분하며 지적인 분위기의 배경음악",
+      "tempo": "보통",
+      "hasSoundEffects": false,
+      "soundEffectUse": "없음",
+      "voiceVsMusic": "말소리가 중심이며 배경음악은 작게 깔림"
+    },
+    "storytelling": {
+      "hook": {
+        "t": 0,
+        "what": "10분 요약 영상으로 생각을 가질 수 있다는 오해를 깨라고 정면으로 반박함",
+        "quote": "10분짜리 영상을 통해서 나는 나의 생각을 가질 수 있다? 그런 오해는 깨십시오.",
+        "type": "통념 부정 및 도발적 질문",
+        "quoteVerified": true
+      },
+      "curiosity": {
+        "opened": {
+          "t": 18,
+          "what": "책 읽는다고 밥이 나오냐는 질문에 대한 교수 카운터펀치 제시",
+          "quote": "책 읽는다고 밥이 나오냐? 요즘은 유튜브 10분 요약이면 책 한 권 파악된다고들 하는데 교수님은 어떻게 생각하시나요?",
+          "quoteVerified": true
+        },
+        "resolved": {
+          "t": 26,
+          "what": "책을 읽으면 지혜가 나오고, 지혜가 쌓여 돈이 되고, 돈이 되어 밥이 나온다고 논리적 인과관계를 풀어줌",
+          "quote": "어, 책을 읽으면 밥이 나오진 않습니다. 하지만 책을 읽으면 지혜가 나옵니다. 지혜를 자꾸 쌓잖아요? 그러면 돈이 나오고요. 돈이 나오면 밥이 나옵니다.",
+          "quoteVerified": true
+        }
+      },
+      "causality": {
+        "connected": true,
+        "summary": "10분 요약의 한계 지적 -> 직접 책을 읽어야 하는 이유 -> 뇌가 반응하는 과학적 근거 -> 인문학과 독서의 본질로 논리가 단계별로 자연스럽게 이어짐",
+        "examples": [
+          {
+            "t": 18,
+            "what": "시청자들이 흔히 하는 '책 읽어주는 유튜브가 최고'라는 의문을 도입부의 주장과 연결함",
+            "quote": "책 읽는다고 밥이 나오냐? 요즘은 유튜브 10분 요약이면 책 한 권 파악된다고들...",
+            "quoteVerified": true
+          }
+        ]
+      },
+      "openLoops": [],
+      "patternBreaks": [],
+      "viewerActions": [
+        {
+          "t": 114,
+          "what": "10분 요약본만 보고 다른 사람에게 설명해 보라고 시청자에게 직접 행동을 요구함",
+          "quote": "그 10분 설명해 준 요약본 보고 누구한테 가서 자신의 생각을 한번 이야기하려고 해 보십시오. 이야기할 수 있나요?",
+          "quoteVerified": false
+        }
+      ],
+      "evidence": [
+        {
+          "t": 506,
+          "what": "토론토 대학의 연구(키스 오틀리, 마야 지키치 등)와 데이비드 키드 연구팀의 실험 결과를 근거로 제시함",
+          "quote": "토론토 대학의 제 책의 키스 오틀리의 연구들이 소개가 되고 있는데...",
+          "quoteVerified": true
+        }
+      ],
+      "payoff": {
+        "t": 1619,
+        "what": "영상의 시작에서 언급한 '책을 왜 봐야 하는가'에 대한 해답으로 옹졸함을 깨고 다정한 사람이 되기 위해 책을 펼쳐야 한다는 메시지로 매듭지음",
+        "quote": "하지만 때로는 안에 옹졸함을 깨뜨리기 위해 타인을 혐오하지 않기 위해 조금 더 다정한 사람이 되기 위해 책을 우리는 펼쳐야 한다.",
+        "quoteVerified": true
+      }
+    },
+    "links": [
+      {
+        "cause": "10분 요약 영상의 허점을 지적하고 직접 책을 읽어야 한다고 강조한 장면",
+        "reaction": "영상을 보지 말란 말에 바로 나가겠다는 반응과 함께 깊이 읽기의 필요성을 깨달은 댓글이 달림",
+        "quote": "영상을보지마란 말에 바로 나갑니다",
+        "quoteVerified": true
+      }
+    ],
+    "whyOutlierVsChannel": "평소 채널의 일반적인 경제·공부법 주제 영상들에 비해, 대중이 매일 소비하는 '유튜브 요약 영상 vs 원서 독서'라는 현대인의 뜨거운 도덕적·실용적 화두를 서울대 교수가 직접 팩트로 짚어주어 큰 공감과 논쟁을 이끌어냈기 때문",
+    "teachesAdultEnglishSounds": false,
+    "teachesAdultEnglishSoundsReason": "이 영상은 독서의 중요성과 문해력에 관한 인문·교육 강연 영상으로 영어 발음이나 듣기를 가르치지 않음",
+    "forUs": {
+      "adopt": "시청자가 평소에 당연하게 여기는 습관(유튜브 요약 보기)의 허점을 정면으로 짚어주는 훅을 도입부에 배치하기",
+      "differentiate": "책 읽기라는 거대하고 추상적인 주제 대신 30~60대가 일상에서 겪는 구체적인 언어적·지적 답답함을 해결하는 방식으로 좁혀서 다루기"
+    }
+  },
+  "quoteCheck": {
+    "checked": 23,
+    "verified": 20,
+    "unverified": 3
+  },
+  "pacing": {
+    "count": 6,
+    "medianGapSeconds": 4.2,
+    "perMinute": 1.2,
+    "times": [
+      13.7,
+      17.9,
+      173.8,
+      178,
+      270.7,
+      274.9
+    ],
+    "source": "ffmpeg 장면 전환 감지(코드)"
+  },
+  "frames": [
+    {
+      "t": 0,
+      "file": "0.jpg"
+    },
+    {
+      "t": 2,
+      "file": "2.jpg"
+    },
+    {
+      "t": 5,
+      "file": "5.jpg"
+    },
+    {
+      "t": 11,
+      "file": "11.jpg"
+    },
+    {
+      "t": 13,
+      "file": "13.jpg"
+    },
+    {
+      "t": 18,
+      "file": "18.jpg"
+    },
+    {
+      "t": 27,
+      "file": "27.jpg"
+    },
+    {
+      "t": 46,
+      "file": "46.jpg"
+    }
+  ],
+  "framesError": null,
+  "usage": {
+    "promptTokenCount": 38233,
+    "candidatesTokenCount": 3321,
+    "totalTokenCount": 41554,
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 27301
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 9832
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1100
+      }
+    ],
+    "serviceTier": "standard"
+  }
+}

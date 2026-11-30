@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "computedAt": "2026-11-29T16:14:45.658Z",
+  "computedAt": "2026-11-30T16:18:18.288Z",
   "confidence": "가설",
   "note": "경쟁 영상 말투 합계와 다채널 실제 말 덩어리(참고용). 품질이 ok인 영상만 더했고, 어색함의 최종 판정은 사용자 귀다. 자막(transcript-api)과 받아쓰기(whisper-small)는 문장 나눠지는 방식이 달라 섞여 있다.",
   "qualityThresholds": {
@@ -10,90 +10,90 @@
     "UNIQUE_WORD_MIN": 0.4,
     "UNIQUE_SENTENCE_MIN": 0.8
   },
-  "excludedLowQuality": 36,
+  "excludedLowQuality": 39,
   "unmeasured": 20,
   "long": {
-    "videoCount": 16,
+    "videoCount": 18,
     "lowSample": false,
     "totals": {
-      "sentences": 820,
-      "lengthSum": 22468,
-      "jointMid": 38,
+      "sentences": 951,
+      "lengthSum": 25547,
+      "jointMid": 49,
       "jointEnd": 25,
       "dictFrameSentences": 1,
-      "meaningAfterSentences": 4,
-      "questionSentences": 74,
-      "pastConclusionSentences": 54,
+      "meaningAfterSentences": 5,
+      "questionSentences": 91,
+      "pastConclusionSentences": 67,
       "endings": {
-        "question": 74,
-        "command": 22,
-        "geodeunyo": 26,
-        "janhayo": 5,
+        "question": 91,
+        "command": 29,
+        "geodeunyo": 30,
+        "janhayo": 10,
         "neyo": 1,
         "ndeyo": 25,
-        "jyo": 56,
-        "hapsyo": 239,
-        "haeyo": 206,
-        "other": 166
+        "jyo": 66,
+        "hapsyo": 272,
+        "haeyo": 238,
+        "other": 189
       },
       "fillers": {
-        "자": 18,
-        "그래서": 47,
+        "자": 19,
+        "그래서": 59,
         "그런데": 16,
-        "근데": 9,
-        "그러면": 6,
-        "여러분": 25,
-        "이게": 9,
-        "그냥": 17,
+        "근데": 14,
+        "그러면": 7,
+        "여러분": 29,
+        "이게": 13,
+        "그냥": 19,
         "진짜": 7,
-        "되게": 2,
+        "되게": 3,
         "사실": 11,
-        "우리": 39,
+        "우리": 45,
         "약간": 4
       }
     },
     "rates": {
-      "sentences": 820,
-      "meanLength": 27.4,
+      "sentences": 951,
+      "meanLength": 26.9,
       "endingsPct": {
-        "question": 9,
-        "command": 2.7,
+        "question": 9.6,
+        "command": 3,
         "geodeunyo": 3.2,
-        "janhayo": 0.6,
+        "janhayo": 1.1,
         "neyo": 0.1,
-        "ndeyo": 3,
-        "jyo": 6.8,
-        "hapsyo": 29.1,
-        "haeyo": 25.1,
-        "other": 20.2
+        "ndeyo": 2.6,
+        "jyo": 6.9,
+        "hapsyo": 28.6,
+        "haeyo": 25,
+        "other": 19.9
       },
-      "jointMidPer100": 4.6,
-      "jointEndPer100": 3,
+      "jointMidPer100": 5.2,
+      "jointEndPer100": 2.6,
       "fillersPer100": {
-        "자": 2.2,
-        "그래서": 5.7,
-        "그런데": 2,
-        "근데": 1.1,
+        "자": 2,
+        "그래서": 6.2,
+        "그런데": 1.7,
+        "근데": 1.5,
         "그러면": 0.7,
         "여러분": 3,
-        "이게": 1.1,
-        "그냥": 2.1,
-        "진짜": 0.9,
-        "되게": 0.2,
-        "사실": 1.3,
-        "우리": 4.8,
-        "약간": 0.5
+        "이게": 1.4,
+        "그냥": 2,
+        "진짜": 0.7,
+        "되게": 0.3,
+        "사실": 1.2,
+        "우리": 4.7,
+        "약간": 0.4
       },
-      "fillersTotalPer100": 25.6,
+      "fillersTotalPer100": 25.9,
       "dictFramePct": 0.1,
       "meaningAfterPct": 0.5,
-      "questionPct": 9,
-      "pastConclusionPct": 6.6
+      "questionPct": 9.6,
+      "pastConclusionPct": 7
     },
-    "lengthMedianOfVideos": 25.5,
-    "hangulPerSecMedian": 4.27,
+    "lengthMedianOfVideos": 24.5,
+    "hangulPerSecMedian": 4.35,
     "bySource": {
-      "transcript-api": 16
+      "transcript-api": 18
     },
     "exemplars": [
       {
@@ -221,6 +221,13 @@
         "hangulPerSec": 4.68
       },
       {
+        "videoId": "t5aGEEwyzQ8",
+        "channelTitle": "수능박사 한의대생 해서",
+        "source": "transcript-api",
+        "sentences": 72,
+        "hangulPerSec": 5
+      },
+      {
         "videoId": "UOxjVjiXyII",
         "channelTitle": "어션영어BasicEnglish",
         "source": "transcript-api",
@@ -240,6 +247,13 @@
         "source": "transcript-api",
         "sentences": 39,
         "hangulPerSec": 4.98
+      },
+      {
+        "videoId": "y847em11NfY",
+        "channelTitle": "명강의 모음",
+        "source": "transcript-api",
+        "sentences": 59,
+        "hangulPerSec": 4.48
       },
       {
         "videoId": "yUhwIkoPMTc",

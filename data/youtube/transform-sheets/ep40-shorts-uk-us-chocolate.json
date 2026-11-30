@@ -3,7 +3,7 @@
   "episodeId": "ep40-shorts-uk-us-chocolate",
   "sourceVideoId": "TAqRBlzm_MM",
   "createdAt": "2026-11-30",
-  "status": "draft",
+  "status": "approved",
   "format": "SHORTS",
   "topic": "초콜릿 가운데 소리, 영국 사람도 삼킬까? — 미국과 영국이 같이 삼키는 소리, 갈리는 소리(chocolate·water·butter)",
   "audienceBridge": "명예영국인 쇼츠로 화제가 된 영국 발음 + 초콜릿·물·버터처럼 매일 쓰는 단어 셋 + \"영국 발음은 또박또박 다 읽는 줄 알았는데 초콜릿은 영국도 삼킨다고? 그럼 뭐가 다른 거지?\" 빈틈 하나",
@@ -733,5 +733,6 @@
   ],
   "titlePicks": [
     "버터에서 T가 사라졌다? 미국 영어와 영국 영어가 갈리는 순간 #영어발음 #shorts"
-  ]
+  ],
+  "approvedAt": "2026-11-30T15:14:57.142Z"
 }

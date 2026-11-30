@@ -1,0 +1,489 @@
+{
+  "schemaVersion": 1,
+  "videoId": "fVFzfF5iD6U",
+  "analyzedAt": "2026-11-30T16:12:23.284Z",
+  "model": "gemini-3.5-flash-lite",
+  "windowSeconds": 43,
+  "meta": {
+    "videoId": "fVFzfF5iD6U",
+    "title": "영국인도 발음하기 어려워하는 영어 단어",
+    "channelId": "UCAqesRjY3iCCz5D7UyPTNsg",
+    "channelTitle": "유재미in영어",
+    "publishedAt": "2026-10-05T02:00:27Z",
+    "viewCount": 4968724,
+    "likeCount": 99515,
+    "commentCount": 289,
+    "durationSeconds": 43,
+    "thumbnail": "https://i.ytimg.com/vi/fVFzfF5iD6U/maxresdefault.jpg",
+    "description": "#milliebobbybrown\n#유재미 #영어인터뷰 #영어영상 #영어회화 #koreanenglish #learnkorean #kpop",
+    "tags": [
+      "유재미",
+      "기초영어",
+      "영어회화",
+      "생활영어",
+      "영어독학",
+      "영어공부",
+      "아이돌영어",
+      "영어인터뷰",
+      "연예인영어",
+      "kpop",
+      "재미있는영어",
+      "englishkorean",
+      "learnkorean",
+      "koreanenglish",
+      "koreanculture"
+    ]
+  },
+  "subscriberCount": 76600,
+  "viewsPerSubscriber": 64.87,
+  "outlierRatio": 88.63,
+  "ratioMethod": "peer-median-views-v2",
+  "ratioStatus": "ok",
+  "ratioReason": null,
+  "ratioComputedAt": "2026-11-30T16:07:06.039Z",
+  "ratioDenominator": 56063.5,
+  "ratioPeerCount": 46,
+  "channelPeers": [
+    {
+      "videoId": "AkOUsxxaaIA",
+      "title": "킴 카다시안 할로윈 분장에 팩폭 날린 딸",
+      "viewCount": 16438,
+      "durationSeconds": 31,
+      "publishedAt": "2026-11-05"
+    },
+    {
+      "videoId": "1OoaC2qDYRs",
+      "title": "블랙핑크 불화설에 대한 리사 답변",
+      "viewCount": 35781,
+      "durationSeconds": 38,
+      "publishedAt": "2026-09-10"
+    },
+    {
+      "videoId": "uFZb8LA6YE8",
+      "title": "한국 밥솥이 하는 말을 듣고 믿지 못하는 외국인",
+      "viewCount": 55968,
+      "durationSeconds": 41,
+      "publishedAt": "2026-06-24"
+    },
+    {
+      "videoId": "SZJS4EohvMg",
+      "title": "강제 귀가 당하는 제니 ㅋㅋㅋ",
+      "viewCount": 110506,
+      "durationSeconds": 35,
+      "publishedAt": "2026-08-05"
+    },
+    {
+      "videoId": "YV_bWVKFcdQ",
+      "title": "톰 홀랜드의 에너지에 놀란 놀란 감독 #오디세이 #톰홀랜드",
+      "viewCount": 250307,
+      "durationSeconds": 48,
+      "publishedAt": "2026-08-28"
+    }
+  ],
+  "source": "studio-research",
+  "studioFolds": 72,
+  "studioSeenAt": "2026-11-30T16:01:08.002Z",
+  "outlierRatioBasis": "api-channel-recent-50-v2",
+  "sources": {
+    "transcript": {
+      "ok": true,
+      "lines": 20,
+      "language": "en"
+    },
+    "comments": {
+      "ok": true,
+      "count": 100
+    },
+    "thumbnail": true,
+    "video": {
+      "analyzedSeconds": 43
+    }
+  },
+  "speech": {
+    "source": "transcript-api",
+    "quality": "low",
+    "kind": "short",
+    "sentences": 24,
+    "stats": {
+      "sentences": 24,
+      "lengthSum": 528,
+      "lengthMedian": 12.5,
+      "endings": {
+        "question": 2,
+        "command": 0,
+        "geodeunyo": 0,
+        "janhayo": 0,
+        "neyo": 0,
+        "ndeyo": 0,
+        "jyo": 0,
+        "hapsyo": 0,
+        "haeyo": 0,
+        "other": 22
+      },
+      "jointMid": 0,
+      "jointEnd": 0,
+      "fillers": {
+        "자": 0,
+        "그래서": 0,
+        "그런데": 0,
+        "근데": 0,
+        "그러면": 0,
+        "여러분": 0,
+        "이게": 0,
+        "그냥": 0,
+        "진짜": 0,
+        "되게": 0,
+        "사실": 0,
+        "우리": 0,
+        "약간": 0
+      },
+      "dictFrameSentences": 0,
+      "meaningAfterSentences": 0,
+      "questionSentences": 2,
+      "pastConclusionSentences": 0
+    },
+    "qualityMetrics": {
+      "sentences": 24,
+      "hangulChars": 0,
+      "hangulRatio": 0,
+      "uniqueWordRatio": 0.58,
+      "uniqueSentenceRatio": 0.88
+    },
+    "windowSeconds": 43,
+    "hangulPerSec": 0,
+    "computedAt": "2026-11-30T16:12:18.805Z",
+    "note": "품질 낮음: 한글 0자(150자 미만), 한국어 글자 비율 0(0.7 미만)"
+  },
+  "analysis": {
+    "click": {
+      "titleDevice": "영어 발음에 대한 궁금증과 호기심을 유발함",
+      "titleQuote": "영국인도 어려워하는 미국의 R 발음",
+      "thumbnailText": "영국인도 어려워하는 미국의 R 발음",
+      "thumbnailWordCount": 6,
+      "thumbnailVisual": "밀리 바비 브라운이 양손을 들고 말하는 상반신 모습과 상단에 노란색 강조 텍스트가 배치됨",
+      "thumbnailVsTitle": "썸네일 글자와 제목이 동일한 문구를 반복함",
+      "titleQuoteVerified": false
+    },
+    "opening": {
+      "first15s": "밀리 바비 브라운이 영국식, 호주식, 미국식 억양의 발성 위치 차이를 설명한 뒤, 미국식 억양에서 R 발음이 들어가는 단어를 말하기 어려워하는 상황을 보여줌",
+      "quote": "My English accent is in the back of my throat. The Australian accent's in the middle, and the American accent's all in your mouth. And so, that's how I am able to determine what part of my throat I need to use in order to do an accent. There's a word in an American accent that I cannot say. What was it? I was doing it the other day. Anything with an R is really hard.",
+      "reasonToKeepWatching": "영국 배우가 미국식 R 발음을 어려워하며 직접 발음해보려는 호기심 유발 상황을 제시함",
+      "quoteVerified": false
+    },
+    "first3s": {
+      "what": "밀리 바비 브라운이 목 뒤쪽을 가리키며 자신의 영국식 억양 발성 위치를 설명함",
+      "quote": "My English accent is in the back of my",
+      "quoteVerified": true
+    },
+    "flow": [
+      {
+        "start": 0,
+        "end": 3,
+        "what": "영국식과 호주식 억양의 발성 위치를 설명함",
+        "quote": "My English accent is in the back of my throat. The Australian accent's in the middle,",
+        "quoteVerified": true
+      },
+      {
+        "start": 4,
+        "end": 13,
+        "what": "미국식 억양은 입 전체를 사용하며 억양에 따라 목의 어느 부분을 쓸지 결정한다고 설명함",
+        "quote": "and the American accent's all in your mouth. And so, that's how I am able to determine what part of my throat I need to use in order to do an accent.",
+        "quoteVerified": true
+      },
+      {
+        "start": 14,
+        "end": 28,
+        "what": "미국식 억양에서 R 발음이 들어가는 단어를 말하기 어려워하며 'worrying' 발음을 시도함",
+        "quote": "There's a word in an American accent that I cannot say. What was it? I was doing it the other day. Anything with an R is really hard. Like, I'm worrying about you. Worry. I'm worrying. Can't even say it. Worrying. Worrying.",
+        "quoteVerified": false
+      },
+      {
+        "start": 29,
+        "end": 43,
+        "what": "마침내 'girlfriend'라는 단어를 떠올리고 'girl' 발음의 어려움을 직접 시연함",
+        "quote": "Girlfriend. That's it. Girlfriend. Girlfriend. How difficult? Girl friend. Friend is easy. It's the girl. Girl. That's how I feel like people say it. Whereas I'm like, \"Girlfriend.\"",
+        "quoteVerified": true
+      }
+    ],
+    "visualMoments": [
+      {
+        "t": 0,
+        "what": "상단에 제목바와 유튜브 채널명 표시 및 자막 등장",
+        "purpose": "영상 주제 전달 및 시청 집중 유도"
+      },
+      {
+        "t": 1,
+        "what": "자막 '목구멍 뒤쪽에서 소리가 나요' 등장",
+        "purpose": "발성 위치에 대한 설명 보조"
+      },
+      {
+        "t": 3,
+        "what": "자막 '중앙에서 나오고' 등장",
+        "purpose": "호주식 억양 설명 보조"
+      },
+      {
+        "t": 4,
+        "what": "자막 '입 전체를 사용해요' 등장",
+        "purpose": "미국식 억양 설명 보조"
+      },
+      {
+        "t": 7,
+        "what": "자막 단어 분석(determine) 등장",
+        "purpose": "영어 표현 학습 요소 제공"
+      },
+      {
+        "t": 11,
+        "what": "자막 단어 분석(in order to) 등장",
+        "purpose": "영어 표현 학습 요소 제공"
+      },
+      {
+        "t": 18,
+        "what": "자막 표현 분석(the other day) 등장",
+        "purpose": "영어 표현 학습 요소 제공"
+      },
+      {
+        "t": 22,
+        "what": "자막 '난 네가 걱정돼' 등장",
+        "purpose": "예문 번역 제공"
+      },
+      {
+        "t": 24,
+        "what": "자막 '아임 우rrrㅣ이잉' 등장",
+        "purpose": "R 발음의 어려움을 시각적으로 표현"
+      },
+      {
+        "t": 29,
+        "what": "자막 'Girlfriend' 등장 및 화면 확대",
+        "purpose": "핵심 단어 강조"
+      },
+      {
+        "t": 33,
+        "what": "자막 '얼마나 어렵다고요' 등장",
+        "purpose": "발음의 난이도 강조"
+      },
+      {
+        "t": 40,
+        "what": "자막 '미국인들은 이렇게 발음하는 것 같은데' 등장",
+        "purpose": "발음 차이 설명 보조"
+      }
+    ],
+    "ending": {
+      "what": "밀리 바비 브라운이 미국식 'girlfriend' 발음과 자신의 발음을 비교하며 웃음 짓는 장면으로 끝남",
+      "quote": "That's how I feel like people say it. Whereas I'm like, \"Girlfriend.\"",
+      "quoteVerified": true
+    },
+    "viewerReaction": {
+      "resonated": [
+        {
+          "point": "R 발음과 L 발음이 섞여서 발음하기 어렵다는 점에 공감함",
+          "quote": "It’s because of the rl, these words tend to blend together which makes it hard to clearly say it, but she did great saying it.",
+          "quoteVerified": true
+        },
+        {
+          "point": "영국 배우 특유의 억양과 발음 특징에 공감함",
+          "quote": "She’s so British I can smell her accent",
+          "quoteVerified": true
+        }
+      ],
+      "painPoints": [
+        {
+          "pain": "girlfriend 같은 단어에서 R 발음을 결합해 발음하는 것이 어렵다고 느낌",
+          "quote": "Im American i can say girl and i can say friend but put them together and I see it weird its like \"grlfriend\"",
+          "quoteVerified": true
+        }
+      ],
+      "unanswered": [
+        {
+          "question": "다른 어려운 발음 단어(예: rural, brewery 등)도 해달라는 요구",
+          "quote": "someone needs to have her say “rural”🥀",
+          "quoteVerified": true
+        }
+      ],
+      "vocabulary": [
+        {
+          "expression": "gurl",
+          "quote": "GURL!!!! I wish I was British 😢",
+          "quoteVerified": true
+        }
+      ]
+    },
+    "infoCount": {
+      "count": 3,
+      "description": "영국식·호주식·미국식 억양의 발성 위치 차이, R 발음 단어(worrying) 발음의 어려움, girlfriend 단어의 발음 분석 등 3가지 정보를 순서대로 나열함",
+      "estimated": true
+    },
+    "captionStyle": {
+      "position": "화면 중앙 하단",
+      "size": "큼",
+      "highlightColor": "노란색",
+      "highlightMethod": "핵심 단어에 노란색 색상 적용",
+      "textAmount": "한두 단어 또는 짧은 문구 단위",
+      "changeTiming": "말하는 속도에 맞춰 실시간으로 바뀜"
+    },
+    "audio": {
+      "hasMusic": true,
+      "mood": "가볍고 경쾌한 토크쇼 배경음악",
+      "tempo": "보통",
+      "hasSoundEffects": true,
+      "soundEffectUse": "장면 전환이나 강조 순간에 효과음 삽입",
+      "voiceVsMusic": "말소리가 중심이며 음악은 배경으로 깔림"
+    },
+    "storytelling": {
+      "hook": {
+        "t": 0,
+        "what": "영국 배우가 미국식 R 발음을 발음하기 어려워하는 에피소드를 즉석에서 시연함",
+        "quote": "My English accent is in the back of my throat.",
+        "type": "유명 배우의 인터뷰 속 흥미로운 언어 습관 고백",
+        "quoteVerified": true
+      },
+      "curiosity": {
+        "opened": {
+          "t": 14,
+          "what": "미국식 억양에서 도저히 발음할 수 없다는 그 단어가 무엇인지 궁금증을 유발함",
+          "quote": "There's a word in an American accent that I cannot say. What was it?",
+          "quoteVerified": true
+        },
+        "resolved": {
+          "t": 28,
+          "what": "어려워하던 단어가 'girlfriend'였음을 밝히고 직접 발음해 보임",
+          "quote": "Girlfriend. That's it. Girlfriend.",
+          "quoteVerified": true
+        }
+      },
+      "causality": {
+        "connected": true,
+        "summary": "억양별 발성 위치의 차이를 설명한 것이 미국식 R 발음의 어려움이라는 구체적 사례로 자연스럽게 이어진다",
+        "examples": [
+          {
+            "t": 4,
+            "what": "입 전체를 사용하는 미국식 억양 설명에서 R 발음의 어려움으로 연결됨",
+            "quote": "and the American accent's all in your mouth. And so, that's how I am able to determine what part of my throat I need to use in order to do an accent. There's a word in an American accent that I cannot say.",
+            "quoteVerified": true
+          }
+        ]
+      },
+      "openLoops": [],
+      "patternBreaks": [
+        {
+          "t": 24,
+          "what": "차분하게 설명하던 중에 R 발음을 과장되게 굴리며 소리 내는 모습으로 전환됨",
+          "quote": "I'm worrying. [music] Can't even say it. Worrying.",
+          "quoteVerified": true
+        }
+      ],
+      "viewerActions": [],
+      "evidence": [
+        {
+          "t": 21,
+          "what": "실제 단어(worrying, girlfriend)를 발음해보는 시연을 통해 주장의 근거를 보여줌",
+          "quote": "Like, I'm worrying about you. Worry. I'm worrying.",
+          "quoteVerified": true
+        }
+      ],
+      "payoff": {
+        "t": 37,
+        "what": "친구(friend)는 쉽지만 'girl'이 어렵다며 미국식과 영국식 발음의 차이를 직접 비교해 보여줌",
+        "quote": "Friend is easy. It's the girl. Girl. That's how I feel like people say it. Whereas I'm like, \"Girlfriend.\"",
+        "quoteVerified": true
+      }
+    },
+    "links": [
+      {
+        "cause": "밀리 바비 브라운이 'girlfriend'에서 'girl' 발음을 어렵게 굴리며 시연한 장면",
+        "reaction": "R 발음과 L 발음이 섞여서 발음하기 힘들다는 시청자들의 공감과 댓글",
+        "quote": "It’s because of the rl, these words tend to blend together which makes it hard to clearly say it, but she did great saying it.",
+        "quoteVerified": true
+      }
+    ],
+    "whyOutlierVsChannel": "유명 배우의 인터뷰 영상 중에서도 누구나 공감할 수 있는 '영어 발음의 고충'이라는 보편적이고 흥미로운 주제를 다루어 높은 조회수를 기록했다.",
+    "teachesAdultEnglishSounds": true,
+    "teachesAdultEnglishSoundsReason": "영국식과 미국식 억양에 따른 R 발음의 차이와 발성 위치를 배우의 시연을 통해 보여준다.",
+    "forUs": {
+      "adopt": "원어민이 특정 단어(예: girlfriend)의 R 발음에서 겪는 어려움을 시연하는 클립을 활용한다.",
+      "differentiate": "복잡한 발성 위치 이론 설명보다 한국인이 실제로 헷갈리는 발음 차이에 집중한다."
+    }
+  },
+  "quoteCheck": {
+    "checked": 21,
+    "verified": 18,
+    "unverified": 3
+  },
+  "pacing": {
+    "count": 0,
+    "medianGapSeconds": null,
+    "perMinute": 0,
+    "times": [],
+    "source": "ffmpeg 장면 전환 감지(코드)"
+  },
+  "frames": [
+    {
+      "t": 0,
+      "file": "0.jpg"
+    },
+    {
+      "t": 1,
+      "file": "1.jpg"
+    },
+    {
+      "t": 3,
+      "file": "3.jpg"
+    },
+    {
+      "t": 4,
+      "file": "4.jpg"
+    },
+    {
+      "t": 7,
+      "file": "7.jpg"
+    },
+    {
+      "t": 11,
+      "file": "11.jpg"
+    },
+    {
+      "t": 18,
+      "file": "18.jpg"
+    },
+    {
+      "t": 22,
+      "file": "22.jpg"
+    },
+    {
+      "t": 24,
+      "file": "24.jpg"
+    },
+    {
+      "t": 29,
+      "file": "29.jpg"
+    },
+    {
+      "t": 33,
+      "file": "33.jpg"
+    },
+    {
+      "t": 40,
+      "file": "40.jpg"
+    }
+  ],
+  "framesError": null,
+  "usage": {
+    "promptTokenCount": 9536,
+    "candidatesTokenCount": 3053,
+    "totalTokenCount": 12589,
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 3908
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 4528
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1100
+      }
+    ],
+    "serviceTier": "standard"
+  }
+}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-29T13:52:58.102Z",
+  "updatedAt": "2026-11-30T13:49:30.095Z",
   "entries": [
     {
       "topic": "GOING TO를 원어민처럼 읽으면 GONNA가 됩니다",
@@ -610,6 +610,36 @@
       "episodeLabel": "EP39",
       "status": "selected",
       "selectedAt": "2026-11-29T13:52:58.102Z",
+      "producedAt": null
+    },
+    {
+      "topic": "초콜릿 가운데 소리, 영국 사람도 삼킬까? — 미국과 영국이 같이 삼키는 소리, 갈리는 소리(chocolate·water·butter)",
+      "angleOrHook": "영국 발음은 또박또박 다 읽는 줄 알았는데 초콜릿 가운데 소리는 미국·영국 둘 다 삼키고, 물·버터의 T와 R에서 완전히 갈린다",
+      "targetAudience": "초콜릿·버터·물 같은 생활 영어로 미국·영국 발음 차이가 궁금한 국내파 3060",
+      "rank": null,
+      "score": null,
+      "dataSourceRefs": [
+        {
+          "source": "competitorOutlier",
+          "detail": "라잌셀럽·TAqRBlzm_MM·6.59배(31.8만 회)"
+        },
+        {
+          "source": "competitorOutlier",
+          "detail": "낰낰티비·Bzwd5EdsQGk·131.56배(105.8만 회)"
+        },
+        {
+          "source": "competitorOutlier",
+          "detail": "조밥잉글리쉬·SbQVBQoRciA·569.92배(미해결 질문: 영국영어에서도 동일하게 적용되나요??)"
+        },
+        {
+          "source": "ourChannel",
+          "detail": "EP30 초콜릿 쇼츠(Ng6amm9qFrI) 계속 시청함 47.39%·평균 시청 44초 후속"
+        }
+      ],
+      "episodeSlug": "ep40-shorts-uk-us-chocolate",
+      "episodeLabel": "EP40 쇼츠",
+      "status": "selected",
+      "selectedAt": "2026-11-30T13:49:30.095Z",
       "producedAt": null
     }
   ]

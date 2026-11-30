@@ -2,26 +2,26 @@
   "schemaVersion": 2,
   "region": "KR",
   "retentionDays": 14,
-  "collectedAt": "2026-11-29T16:16:54.859Z",
-  "lastAttemptAt": "2026-11-29T16:16:54.859Z",
+  "collectedAt": "2026-11-30T16:20:08.142Z",
+  "lastAttemptAt": "2026-11-30T16:20:08.142Z",
   "sources": {
     "googleTrendsKr": {
       "ok": true,
-      "fetchedAt": "2026-11-29T16:16:54.859Z",
+      "fetchedAt": "2026-11-30T16:20:08.142Z",
       "count": 10,
       "stale": false,
       "error": null
     },
     "youtubePopularKr": {
       "ok": true,
-      "fetchedAt": "2026-11-29T16:16:54.859Z",
+      "fetchedAt": "2026-11-30T16:20:08.142Z",
       "count": 20,
       "stale": false,
       "error": null
     },
     "overseasKoreanYt": {
       "ok": true,
-      "fetchedAt": "2026-11-29T16:16:54.859Z",
+      "fetchedAt": "2026-11-30T16:20:08.142Z",
       "count": 10,
       "stale": false,
       "error": null
@@ -30,231 +30,231 @@
   "googleTrends": [
     {
       "source": "google-trends-kr",
-      "keyword": "크리스탈 팰리스",
+      "keyword": "김병준",
       "approxTraffic": "100+",
-      "publishedAt": "2026-11-29T15:00:00.000Z",
+      "publishedAt": "2026-11-30T15:10:00.000Z",
       "newsItems": [
         {
-          "title": "프랑크 감독 부임 첫 승…크리스털 팰리스, 소시에다드 2-1 제압",
-          "source": "이투데이",
-          "url": "https://www.etoday.co.kr/news/view/2653851"
+          "title": "‘원조 친노’에서 보수 비대위원장까지…김병준 전 회장 별세",
+          "source": "한겨레",
+          "url": "https://www.hani.co.kr/arti/politics/politics_general/1289861.html"
         },
         {
-          "title": "프리미어 리그 코벤트리 시티 대 크리스탈 팰리스 축구 예측",
-          "source": "Laodong.vn",
-          "url": "https://ko.laodong.vn/bong-da-quoc-te/nhan-dinh-bong-da-coventry-city-vs-crystal-palace-tai-premier-league-1803963.ldo"
-        },
-        {
-          "title": "‘토트넘 최악의 감독’ 프랑크, 현직 복귀 후 첫승 신고! 퇴장 당한 소시에다드에 2-1 역전승",
-          "source": "풋볼리스트",
-          "url": "https://www.footballist.co.kr/news/articleView.html?idxno=217319"
-        }
-      ]
-    },
-    {
-      "source": "google-trends-kr",
-      "keyword": "프리미어리그 순위",
-      "approxTraffic": "500+",
-      "publishedAt": "2026-11-29T14:40:00.000Z",
-      "newsItems": [
-        {
-          "title": "마레스카, \"우리는 발전과 미래를 만드는 데 집중하고 있다\"",
-          "source": "Manchester City FC",
-          "url": "https://kr.mancity.com/news/mens/enzo-maresca-arsenal-manchester-city-manager-preview-63931398"
-        },
-        {
-          "title": "“우리는 아직 그 수준에 도달하지 못했다”…우승도 성에 차지 않는 아르테타, 맨시티의 ‘승점 100’ 기록에 도...",
-          "source": "스포츠경향",
-          "url": "https://sports.khan.co.kr/article/202611280937003"
-        },
-        {
-          "title": "5연속 무승→경기장에서 분노 폭발! 부쩍 화 많아진 홀란드 감싼 마레스카 감독, \"지면 화나는 건 당연한 일\"",
-          "source": "Your Field",
-          "url": "https://yourfield.nexon.com/today/view/2025052909553739381?type=all"
-        }
-      ]
-    },
-    {
-      "source": "google-trends-kr",
-      "keyword": "deportivo vs barcelona",
-      "approxTraffic": "1000+",
-      "publishedAt": "2026-11-29T14:30:00.000Z",
-      "newsItems": [
-        {
-          "title": "Deportivo - Barcelona en directo | Cubarsí y Olmo vuelven al once",
-          "source": "EL PAÍS",
-          "url": "https://elpais.com/deportes/futbol/2026-11-29/deportivo-barcelona-en-directo-el-partido-de-la-liga-en-vivo.html"
-        },
-        {
-          "title": "El Barça ya está en A Coruña para su partido contra el Depor",
-          "source": "SPORT",
-          "url": "https://www.sport.es/es/videos/barca/20261129/barca-coruna-partido-depor/136980397.shtml"
-        },
-        {
-          "title": "Lamine Yamal volvió a la titularidad en Barcelona tras descansar por Champions League",
-          "source": "Yahoo",
-          "url": "https://es-us.noticias.yahoo.com/deportes/lamine-yamal-volvi%C3%B3-titularidad-barcelona-145900672.html"
-        }
-      ]
-    },
-    {
-      "source": "google-trends-kr",
-      "keyword": "프리미어리그 경기",
-      "approxTraffic": "200+",
-      "publishedAt": "2026-11-29T14:30:00.000Z",
-      "newsItems": [
-        {
-          "title": "호앙 안 지아 라이, 맨체스터 유나이티드, 레알 마드리드 경기를 어디서 생중계로 볼 수 있나요?",
-          "source": "Vietnam.vn",
-          "url": "https://www.vietnam.vn/ko/xem-truc-tiep-hoang-anh-gia-lai-man-united-va-real-madrid-tren-kenh-nao"
-        },
-        {
-          "title": "11월 29일 오늘 축구 경기 일정: 프리미어 리그, 라리가, 세리에 A, V리그",
-          "source": "Vietnam.vn",
-          "url": "https://www.vietnam.vn/ko/lich-thi-dau-bong-da-hom-nay-29-11-ngoai-hang-anh-la-liga-serie-a-va-v-league"
-        },
-        {
-          "title": "유럽 ​​축구 경기 일정: 맨체스터 유나이티드, 레알 마드리드, 파리 생제르맹 경기 개최.",
-          "source": "Vietnam.vn",
-          "url": "https://www.vietnam.vn/ko/lich-truc-tiep-bong-da-chau-au-man-united-real-madrid-psg-thi-dau"
-        }
-      ]
-    },
-    {
-      "source": "google-trends-kr",
-      "keyword": "rsa",
-      "approxTraffic": "100+",
-      "publishedAt": "2026-11-29T14:30:00.000Z",
-      "newsItems": [
-        {
-          "title": "AI labs sitting on ‘bombshell’ revelations that could cause global chaos, experts believe",
-          "source": "The Guardian",
-          "url": "https://www.theguardian.com/technology/2026/nov/28/ai-artificial-intelligence-encryption-global-chaos"
-        },
-        {
-          "title": "Can AI crack encryption?",
-          "source": "Financial Times",
-          "url": "https://www.ft.com/content/1a29e62d-b18d-4bad-937d-34f3eae0587a?syn-25a6b1a6=1"
-        },
-        {
-          "title": "Claude AI Responds to Chamath Palihapitiya’s Claim That AI Could Break Bitcoin",
-          "source": "Yahoo Finance",
-          "url": "https://finance.yahoo.com/markets/crypto/articles/claude-ai-responds-chamath-palihapitiya-154743227.html"
-        }
-      ]
-    },
-    {
-      "source": "google-trends-kr",
-      "keyword": "sunderland vs spurs",
-      "approxTraffic": "200+",
-      "publishedAt": "2026-11-29T14:10:00.000Z",
-      "newsItems": [
-        {
-          "title": "Tottenham predicted team vs Sunderland - Williams-Barnett, Bentancur and Maddison decisions made",
-          "source": "Football London",
-          "url": "https://www.football.london/tottenham-hotspur-fc/fixtures-results/tottenham-predicted-team-vs-sunderland-34981716"
-        },
-        {
-          "title": "Licensable picture: Premier League - Sunderland v Tottenham Hotspur",
-          "source": "Reuters Connect",
-          "url": "https://www.reutersconnect.com/item/premier-league-sunderland-v-tottenham-hotspur/dGFnOnJldXRlcnMuY29tLDIwMjY6bmV3c21sX1VQMUVNQlQwWkxSWjc"
-        },
-        {
-          "title": "Le Bris on player illness, Danso form and Premier League focus",
-          "source": "Yahoo Sports",
-          "url": "https://sports.yahoo.com/soccer/articles/le-bris-player-illness-danso-143352961.html"
-        }
-      ]
-    },
-    {
-      "source": "google-trends-kr",
-      "keyword": "100일의 거짓말 결말",
-      "approxTraffic": "1000+",
-      "publishedAt": "2026-11-29T14:00:00.000Z",
-      "newsItems": [
-        {
-          "title": "‘100일의 거짓말’ 오늘 종영…김유정·박진영, 경성역서 마지막 작전",
-          "source": "매일경제",
-          "url": "https://www.mk.co.kr/news/broadcasting-service/12220915"
-        },
-        {
-          "title": "'100일의 거짓말' 최종회 앞두고..시청률 한 자릿수로 '뚝' [종합] - 머니투데이",
-          "source": "머니투데이",
-          "url": "https://www.mt.co.kr/entertainment/2026/11/29/2026112909207266215"
-        },
-        {
-          "title": "송지효, 본업 배우 맞네…특별출연 그 이상의 존재감 (100일의 거짓말)",
-          "source": "스포츠동아",
-          "url": "https://sports.donga.com/ent/article/all/20261129/135110947/1"
-        }
-      ]
-    },
-    {
-      "source": "google-trends-kr",
-      "keyword": "토트넘",
-      "approxTraffic": "2000+",
-      "publishedAt": "2026-11-29T13:50:00.000Z",
-      "newsItems": [
-        {
-          "title": "'손흥민 은혜' 입은 토트넘 충격! 매년 1000억 벌어줬는데 파급력 여전…계속되는 수익 \"팬들은 쏘니 절대 잊지 못할 것\"",
-          "source": "스포츠조선",
-          "url": "https://www.sportschosun.com/football/2026-11-29/202611290100177870016456"
-        },
-        {
-          "title": "\"내가 함께 뛴 최고의 선수? 쏘니\" 토트넘 주장 후배, 망설임도 없었다...\"모두가 봤을 것, 손흥민은 정말 좋은 선수\" - 머니투데이",
-          "source": "머니투데이",
-          "url": "https://www.mt.co.kr/sports/2026/11/27/202611262310771406O"
-        },
-        {
-          "title": "손흥민 ‘70m 단독 돌파 골’ 완벽하게 재현한 ‘토트넘 에이스’ 여전한 쏘니 사랑 “SON, 내가 함께 뛴 선...",
-          "source": "스포츠경향",
-          "url": "https://sports.khan.co.kr/article/202611270808003"
-        }
-      ]
-    },
-    {
-      "source": "google-trends-kr",
-      "keyword": "불교",
-      "approxTraffic": "200+",
-      "publishedAt": "2026-11-29T13:50:00.000Z",
-      "newsItems": [
-        {
-          "title": "故 명진 스님에 국민훈장 무궁화장 추서",
-          "source": "조선일보",
-          "url": "https://www.chosun.com/culture-life/relion-academia/2026/11/29/FWYKUIRDY5CY3AWL42LMWYBKQE/"
-        },
-        {
-          "title": "정부, 고 명진스님에 무궁화장 추서…“불교 신뢰 높이는 데 이바지”",
-          "source": "KBS 뉴스",
-          "url": "https://news.kbs.co.kr/news/view.do?ncd=8725366"
-        },
-        {
-          "title": "정부, 전 봉은사 주지 故 명진스님에 무궁화장 추서…\"불교 개혁으로 신뢰 높여\"",
-          "source": "연합뉴스TV",
-          "url": "https://www.yonhapnewstv.co.kr/news/AKR20261129133200W7R"
-        }
-      ]
-    },
-    {
-      "source": "google-trends-kr",
-      "keyword": "채권",
-      "approxTraffic": "2000+",
-      "publishedAt": "2026-11-29T13:30:00.000Z",
-      "newsItems": [
-        {
-          "title": "건설매출 작년 7.3% 감소…매출채권 회수기간 5년째 증가",
+          "title": "노무현정부 정책실장 지낸 김병준 前한국당 비대위원장 별세(종합)",
           "source": "연합뉴스",
-          "url": "https://www.yna.co.kr/view/AKR20261129033500003"
+          "url": "https://www.yna.co.kr/view/AKR20261130174251001"
         },
         {
-          "title": "건설업 매출 10년 만에 최저치…공사대금 회수도 역대 최장",
+          "title": "김병준 전 청와대 정책실장 별세…경북 고령 출신, 향년 72세",
+          "source": "매일신문",
+          "url": "https://www.imaeil.com/page/view/2026113022241046464"
+        }
+      ]
+    },
+    {
+      "source": "google-trends-kr",
+      "keyword": "그랜드 테프트 오토",
+      "approxTraffic": "100+",
+      "publishedAt": "2026-11-30T14:00:00.000Z",
+      "newsItems": [
+        {
+          "title": "[보안으로 본 게임] GTA 6, 범죄 활극에서 포착된 물리보안 요소는?",
+          "source": "보안뉴스",
+          "url": "https://www.boannews.com/news/articleView.html?idxno=147587"
+        },
+        {
+          "title": "'GTA6' PC판 기다리는 사이…'레드 데드 리뎀션2' 스팀 동접 신기록",
+          "source": "지디넷코리아",
+          "url": "https://zdnet.co.kr/view/?no=20261130093711"
+        },
+        {
+          "title": "블프 할인 안 해도 \"매장마다 동났어요\"…플스5 '품절 대란' 터졌다",
           "source": "마켓인",
-          "url": "https://marketin.edaily.co.kr/News/ReadE?newsId=01797446645650640"
+          "url": "https://marketin.edaily.co.kr/News/ReadE?newsId=01203766645650640"
+        }
+      ]
+    },
+    {
+      "source": "google-trends-kr",
+      "keyword": "함덕주",
+      "approxTraffic": "1000+",
+      "publishedAt": "2026-11-30T13:10:00.000Z",
+      "newsItems": [
+        {
+          "title": "KBO, 2027년 보류 선수 명단 공시…롯데 최다 62명",
+          "source": "연합뉴스",
+          "url": "https://www.yna.co.kr/view/AKR20261130161200007"
         },
         {
-          "title": "원가율 낮췄지만 판관비는 증가…대형건설사, 비용 관리 '숙제'",
+          "title": "‘재계약? 교체?’ 한화, 페라자 보류권 안 풀었다…2시즌 연속 후반기 부진, 1번 더 기회줄까",
+          "source": "조선일보",
+          "url": "https://www.chosun.com/sports/baseball/2026/12/01/GI4TQYJVMQ3WCZTCGZSWINJRMM/"
+        },
+        {
+          "title": "[오피셜] '38억 FA' 좌완 함덕주, 옵트 아웃→LG 떠났다...'보상금 없다' 어느 팀과 계약할까",
+          "source": "머니투데이",
+          "url": "https://www.mt.co.kr/sports/2026/11/30/202611301758770512O"
+        }
+      ]
+    },
+    {
+      "source": "google-trends-kr",
+      "keyword": "유지애",
+      "approxTraffic": "200+",
+      "publishedAt": "2026-11-30T13:00:00.000Z",
+      "newsItems": [
+        {
+          "title": "'♥유지애' 곽시양, 결혼 소감 \"서로 아끼고 존중하며 잘 살 것\"",
+          "source": "MBC",
+          "url": "https://m.imbc.com/enews/view/526426"
+        },
+        {
+          "title": "곽시양♥유지애 결혼식 포착…‘아츄’ 입장에 노브레인 축가까지",
+          "source": "스포츠동아",
+          "url": "https://sports.donga.com/ent/article/all/20261129/135108244/1"
+        },
+        {
+          "title": "'곽시양♥' 유지애, 결혼식서 웨딩드레스 입은 모습 공개…\"현모양처 꿈 이루길\"",
           "source": "뉴스1",
-          "url": "https://www.news1.kr/realestate/general/6367118"
+          "url": "https://www.news1.kr/entertain/celebrity-topic/6369340"
+        }
+      ]
+    },
+    {
+      "source": "google-trends-kr",
+      "keyword": "김성원",
+      "approxTraffic": "200+",
+      "publishedAt": "2026-11-30T12:30:00.000Z",
+      "newsItems": [
+        {
+          "title": "김성원 국회의원, 의용소방대원 수당지급 의무화 법안 대표발의!",
+          "source": "일간투데이",
+          "url": "https://www.dtoday.co.kr/news/articleView.html?idxno=807080"
+        },
+        {
+          "title": "김성원 국회의원, 의용소방대원 수당 지급 의무화 법안 대표발의 > 뉴스데스크",
+          "source": "MBC 강원영동",
+          "url": "https://www.mbceg.co.kr/post/142460"
+        },
+        {
+          "title": "김성원 의원, 의용소방대원 수당 지급 의무화 법안 대표발의",
+          "source": "일간경기",
+          "url": "https://www.1gan.co.kr/news/articleView.html?idxno=427244"
+        }
+      ]
+    },
+    {
+      "source": "google-trends-kr",
+      "keyword": "에코프로 비엠",
+      "approxTraffic": "200+",
+      "publishedAt": "2026-11-30T12:10:00.000Z",
+      "newsItems": [
+        {
+          "title": "에코프로비엠, 목표가 48% 하향…실적 회복 지연에 눈높이 조정-다올",
+          "source": "마켓인",
+          "url": "https://marketin.edaily.co.kr/News/ReadE?newsId=01420246645650968"
+        },
+        {
+          "title": "다올투자 \"에코프로비엠 목표주가 하향, 대규모 유상증자로 주가 눈높이 낮아져\"",
+          "source": "비즈니스포스트",
+          "url": "https://www.businesspost.co.kr/BP?command=article_view&num=453208"
+        },
+        {
+          "title": "[리포트 브리핑]에코프로비엠, '현시점 비관론은 대부분 반영' 목표가 140,000원 - 다올투자증권",
+          "source": "뉴스핌",
+          "url": "https://www.newspim.com/news/view/20261130000159"
+        }
+      ]
+    },
+    {
+      "source": "google-trends-kr",
+      "keyword": "조진웅",
+      "approxTraffic": "100+",
+      "publishedAt": "2026-11-30T12:00:00.000Z",
+      "newsItems": [
+        {
+          "title": "'달이 뜨는 강’은 주연 교체까지 감행했다…‘시그널2’와 무엇이 달랐나",
+          "source": "YTN",
+          "url": "https://www.ytn.co.kr/_sn/0117_202611260823416232"
+        },
+        {
+          "title": "‘두번째 시그널’ 김혜수-이제훈, 시즌1 엔딩 장면 잇는다…안재홍 합류로 서사 확장",
+          "source": "브릿지경제",
+          "url": "https://www.viva100.com/article/20261130501405"
+        },
+        {
+          "title": "'소년범 은퇴' 조진웅 없고 안재홍 있다..'시그널' 김혜수, \"15년이나 기다렸어요\" 절박 심정",
+          "source": "조선일보",
+          "url": "https://www.chosun.com/entertainments/broadcast/2026/11/30/MJRWGNDCMNRGKNBYME4DIZDBGE/"
+        }
+      ]
+    },
+    {
+      "source": "google-trends-kr",
+      "keyword": "김지찬",
+      "approxTraffic": "5000+",
+      "publishedAt": "2026-11-30T11:50:00.000Z",
+      "newsItems": [
+        {
+          "title": "흥행에 기부까지 ‘겨울 야구’ 붐…야구팬들은 즐겁다",
+          "source": "동아일보",
+          "url": "https://www.donga.com/news/Sports/article/all/20261130/135115940/1"
+        },
+        {
+          "title": "삼성은 카퍼레이드, LG는 영구결번 출동",
+          "source": "KBS 뉴스",
+          "url": "https://news.kbs.co.kr/news/pc/view/view.do?ncd=8725468"
+        },
+        {
+          "title": "\"우승 감독님!\" 축하 세례 이렇게 좋을 수 없다…이제는 V10 정조준 \"목표 의식 생겼네요\"",
+          "source": "조선일보",
+          "url": "https://www.chosun.com/sports/baseball/2026/11/30/GQZDAYJQMZSGMY3FHFTDCN3FMQ/"
+        }
+      ]
+    },
+    {
+      "source": "google-trends-kr",
+      "keyword": "부산일보",
+      "approxTraffic": "100+",
+      "publishedAt": "2026-11-30T11:50:00.000Z",
+      "newsItems": [
+        {
+          "title": "청와대 출입기자단 송년 소통 산행",
+          "source": "대한민국 청와대",
+          "url": "https://www.president.go.kr/photos/president/wdz4cXDE"
+        },
+        {
+          "title": "지지율 하락에 \"솔직히 두렵다… 결국 사필귀정할 것\"",
+          "source": "조선일보",
+          "url": "https://www.chosun.com/politics/politics_general/2026/11/30/LZNZYXM7WJFSZFDYTIFDKADPVY/"
+        },
+        {
+          "title": "트럼프와 골프 회동 가능성에 李 “난 백돌이… 쉬운 일정 아냐”",
+          "source": "동아일보",
+          "url": "https://www.donga.com/news/Politics/article/all/20261130/135111901/2"
+        }
+      ]
+    },
+    {
+      "source": "google-trends-kr",
+      "keyword": "세종특별자치시",
+      "approxTraffic": "500+",
+      "publishedAt": "2026-11-30T11:30:00.000Z",
+      "newsItems": [
+        {
+          "title": "세종시의회 교육청 예산안, 학생 체감형 사업에 중점",
+          "source": "브릿지경제",
+          "url": "https://www.viva100.com/article/20261130500533"
+        },
+        {
+          "title": "196억원서 25억원까지 낮췄지만…강미애 '글로벌진로탐험대' 또 전액 삭감",
+          "source": "뉴스핌",
+          "url": "https://www.newspim.com/news/view/20261130000539"
+        },
+        {
+          "title": "[포토뉴스] 곽효정 세종시의원, 시민안심보험 보장 확대·자전거보험 통합 검토 촉구",
+          "source": "데일리한국",
+          "url": "https://daily.hankooki.com/news/articleView.html?idxno=1430477"
         }
       ]
     }
@@ -262,43 +262,13 @@
   "youtubePopular": [
     {
       "source": "youtube-popular-kr",
-      "videoId": "PhosUTeQREA",
-      "title": "Tell Me It′s Okay",
-      "channelId": "UCbZplAc4AKzfsqIvbyktrhQ",
-      "channelTitle": "Hajin - Topic",
-      "publishedAt": "2026-11-23T09:02:06.000Z",
+      "videoId": "z_yOtIX4Atw",
+      "title": "What I Want To Hear From You",
+      "channelId": "UCsXn2jKG49n-JrZ2jFEUBOA",
+      "channelTitle": "PATEKO - Topic",
+      "publishedAt": "2026-11-29T09:00:14.000Z",
       "categoryId": "10",
-      "viewCount": 186221
-    },
-    {
-      "source": "youtube-popular-kr",
-      "videoId": "dIuYjuKek4A",
-      "title": "[최종화 예고] 마지막 작전의 막이 오른다. 5인이 처음 만났던 그곳, 경성역에서.",
-      "channelId": "UC9w-h_ciMmX64TcLRcb1xPg",
-      "channelTitle": "tvN DRAMA",
-      "publishedAt": "2026-11-28T14:01:54.000Z",
-      "categoryId": "24",
-      "viewCount": 625234
-    },
-    {
-      "source": "youtube-popular-kr",
-      "videoId": "QZ5EUvxQ64I",
-      "title": "와...≪검 강화하는 게임≫ 최종 끝판왕 검 299강 만들었습니다ㄷㄷ",
-      "channelId": "UC8CIM3d3zDYMk-3T5aAz0yw",
-      "channelTitle": "혜안",
-      "publishedAt": "2026-11-28T10:02:49.000Z",
-      "categoryId": "20",
-      "viewCount": 996311
-    },
-    {
-      "source": "youtube-popular-kr",
-      "videoId": "XL94EDMvGEI",
-      "title": "GOOD MOURNING (Feat. BE'O)",
-      "channelId": "UCfXj9asBtiIIVlbp0wXWXdQ",
-      "channelTitle": "ASH ISLAND - Topic",
-      "publishedAt": "2026-11-27T09:00:35.000Z",
-      "categoryId": "10",
-      "viewCount": 131179
+      "viewCount": 213833
     },
     {
       "source": "youtube-popular-kr",
@@ -308,27 +278,57 @@
       "channelTitle": "무비띵크_Movie Think",
       "publishedAt": "2026-11-29T10:02:50.000Z",
       "categoryId": "1",
-      "viewCount": 598914
+      "viewCount": 1088497
     },
     {
       "source": "youtube-popular-kr",
-      "videoId": "NAtbKQnMc8U",
-      "title": "난세의 영웅 그리고 시빌워",
-      "channelId": "UCDBAVzfX3yZ1hah0FHnOoaA",
-      "channelTitle": "괴물쥐 유튜브",
-      "publishedAt": "2026-11-28T13:00:18.000Z",
+      "videoId": "zio2RWEWYwQ",
+      "title": "※현재 대한민국에서 게임 제일 재밌게 하는 사람들ㅋㅋㅋㅋㅋ※ ≪혜안져스 베이비킹스≫",
+      "channelId": "UC8CIM3d3zDYMk-3T5aAz0yw",
+      "channelTitle": "혜안",
+      "publishedAt": "2026-11-29T11:00:11.000Z",
       "categoryId": "20",
-      "viewCount": 633810
+      "viewCount": 580211
     },
     {
       "source": "youtube-popular-kr",
-      "videoId": "43q6YrF4IOg",
-      "title": "KISS N TELL (English Version)",
-      "channelId": "UCEdZAdnnKqbaHOlv8nM6OtA",
-      "channelTitle": "aespa - Topic",
-      "publishedAt": "2026-11-27T05:03:21.000Z",
+      "videoId": "e5CWgZVzsvQ",
+      "title": "PLAVE X RIIZE 'Lowkey' MV",
+      "channelId": "UCEf_Bc-KVd7onSeifS3py9g",
+      "channelTitle": "SMTOWN",
+      "publishedAt": "2026-11-30T03:00:04.000Z",
       "categoryId": "10",
-      "viewCount": 249798
+      "viewCount": 690642
+    },
+    {
+      "source": "youtube-popular-kr",
+      "videoId": "dIuYjuKek4A",
+      "title": "[최종화 예고] 마지막 작전의 막이 오른다. 5인이 처음 만났던 그곳, 경성역에서.",
+      "channelId": "UC9w-h_ciMmX64TcLRcb1xPg",
+      "channelTitle": "tvN DRAMA",
+      "publishedAt": "2026-11-28T14:01:54.000Z",
+      "categoryId": "24",
+      "viewCount": 646040
+    },
+    {
+      "source": "youtube-popular-kr",
+      "videoId": "srQU8NV1Ois",
+      "title": "드디어 시작된 멸망전 본선! \"너구리 널 저패겠다\"｜멸망전 본선 A조 1경기",
+      "channelId": "UC1dG3vI9FfHnH3YgyeKUz_A",
+      "channelTitle": "저라뎃 JUSTLIKETHAT",
+      "publishedAt": "2026-11-29T12:19:39.000Z",
+      "categoryId": "20",
+      "viewCount": 442773
+    },
+    {
+      "source": "youtube-popular-kr",
+      "videoId": "PuJRiSCuOnI",
+      "title": "In My Head",
+      "channelId": "UCwzCuKxyMY_sT7hr1E8G1XA",
+      "channelTitle": "TAEYEON - Topic",
+      "publishedAt": "2026-11-30T09:03:40.000Z",
+      "categoryId": "10",
+      "viewCount": 97242
     },
     {
       "source": "youtube-popular-kr",
@@ -338,27 +338,27 @@
       "channelTitle": "MarvelKorea",
       "publishedAt": "2026-11-23T14:19:20.000Z",
       "categoryId": "24",
-      "viewCount": 7067423
+      "viewCount": 7248522
     },
     {
       "source": "youtube-popular-kr",
-      "videoId": "rWVfIYTN-cc",
-      "title": "케이크를 떨어트리면 죽는 게임",
-      "channelId": "UCWf4QKgnTyvmehcRqw-JldQ",
-      "channelTitle": "공룡",
-      "publishedAt": "2026-11-29T06:50:32.000Z",
+      "videoId": "mz_HV5fUhSE",
+      "title": "찾았다 우리 원딜 | 멸망전 EP.8",
+      "channelId": "UCyoSQyaCrZHro6F_nBiXIYg",
+      "channelTitle": "클리드",
+      "publishedAt": "2026-11-29T11:38:21.000Z",
       "categoryId": "20",
-      "viewCount": 247205
+      "viewCount": 288164
     },
     {
       "source": "youtube-popular-kr",
-      "videoId": "Gf7pdpcWFtg",
-      "title": "'동상동몽' Vertical Ver. | MY:RAKL (미라클)",
-      "channelId": "UCbtBtgyXbmgvZPUSRoNBeZQ",
-      "channelTitle": "MY:RAKL (미라클)",
-      "publishedAt": "2026-11-26T09:39:23.000Z",
-      "categoryId": "24",
-      "viewCount": 88239
+      "videoId": "zQhJGoSvyAg",
+      "title": "Lowkey",
+      "channelId": "UCXbPamSKLbpTQV1kPUsW3KQ",
+      "channelTitle": "PLAVE - Topic",
+      "publishedAt": "2026-11-30T03:04:53.000Z",
+      "categoryId": "10",
+      "viewCount": 126341
     },
     {
       "source": "youtube-popular-kr",
@@ -368,97 +368,97 @@
       "channelTitle": "닥터수제의 나사빠진 영화채널",
       "publishedAt": "2026-11-28T05:00:23.000Z",
       "categoryId": "1",
-      "viewCount": 98454
+      "viewCount": 113996
     },
     {
       "source": "youtube-popular-kr",
-      "videoId": "4t6IR7A43PE",
-      "title": "문비디아",
-      "channelId": "UCJpAwvQaZyCI5spAz7tipGA",
-      "channelTitle": "PAKA",
-      "publishedAt": "2026-11-28T08:30:20.000Z",
+      "videoId": "OWMk4lIPSw0",
+      "title": "러닝크루 등장",
+      "channelId": "UCDBAVzfX3yZ1hah0FHnOoaA",
+      "channelTitle": "괴물쥐 유튜브",
+      "publishedAt": "2026-11-29T13:00:20.000Z",
       "categoryId": "20",
-      "viewCount": 517831
+      "viewCount": 691341
     },
     {
       "source": "youtube-popular-kr",
-      "videoId": "apsZ4ukW_mg",
-      "title": "Yeah, You Were Right",
-      "channelId": "UCu90gJfilAG-rj7M5AngKaA",
-      "channelTitle": "DOKO - Topic",
-      "publishedAt": "2026-11-21T09:03:56.000Z",
+      "videoId": "SGunf5z9czI",
+      "title": "White Snow (2027)",
+      "channelId": "UCcPo8eGQzsPOVxdyqXodIHQ",
+      "channelTitle": "gitae - Topic",
+      "publishedAt": "2026-11-29T09:03:10.000Z",
       "categoryId": "10",
-      "viewCount": 300488
+      "viewCount": 80335
     },
     {
       "source": "youtube-popular-kr",
-      "videoId": "S-RAaQZHpws",
-      "title": "천천히 강렬하게 | 공식 예고편 | 넷플릭스",
-      "channelId": "UCiEEF51uRAeZeCo8CJFhGWw",
-      "channelTitle": "Netflix Korea 넷플릭스 코리아",
-      "publishedAt": "2026-11-27T00:00:01.000Z",
-      "categoryId": "24",
-      "viewCount": 447831
-    },
-    {
-      "source": "youtube-popular-kr",
-      "videoId": "Tt6gJ-Ut5Lk",
-      "title": "'다르다'의 본선 첫 경기｜멸망전 EP.11",
-      "channelId": "UCBA9XaL5wCdHnC5EmEzwrqw",
-      "channelTitle": "튜브김민교",
-      "publishedAt": "2026-11-29T05:00:05.000Z",
+      "videoId": "IDyzalnb5Zo",
+      "title": "[LIVE] 리니지M '인사이드M in Taiwan - TOGETHER'",
+      "channelId": "UCs4zYuMKbsEjRultr9J51rA",
+      "channelTitle": "Lineage M",
+      "publishedAt": "2026-11-30T12:12:29.000Z",
       "categoryId": "20",
-      "viewCount": 278738
+      "viewCount": 119583
     },
     {
       "source": "youtube-popular-kr",
-      "videoId": "Dp2xVG6YHf0",
-      "title": "있어도 그만 없어도 그만",
-      "channelId": "UCumxj48bP-H_YusbCXi7vkQ",
-      "channelTitle": "MEOMURU - Topic",
-      "publishedAt": "2026-11-26T03:00:07.000Z",
+      "videoId": "PhosUTeQREA",
+      "title": "Tell Me It′s Okay",
+      "channelId": "UCbZplAc4AKzfsqIvbyktrhQ",
+      "channelTitle": "Hajin - Topic",
+      "publishedAt": "2026-11-23T09:02:06.000Z",
       "categoryId": "10",
-      "viewCount": 263460
+      "viewCount": 328948
     },
     {
       "source": "youtube-popular-kr",
-      "videoId": "TZU9OpJLwaE",
-      "title": "하 진짜 미친놈들 ㅋㅋㅋㅋㅋ [어벤져스 둠스데이 예고편 리뷰]",
-      "channelId": "UCNbUh4ETUOSNq0HMMVjhieQ",
-      "channelTitle": "김채호의 필름찢기",
-      "publishedAt": "2026-11-26T11:45:22.000Z",
-      "categoryId": "1",
-      "viewCount": 395083
-    },
-    {
-      "source": "youtube-popular-kr",
-      "videoId": "fqEnnrAhLvo",
-      "title": "미쳐날뛰는 킥갓의 메모장ㅋㅋㅋㅋ \"노쇼할게요\"│멸망전 EP.10",
-      "channelId": "UC1dG3vI9FfHnH3YgyeKUz_A",
-      "channelTitle": "저라뎃 JUSTLIKETHAT",
-      "publishedAt": "2026-11-28T04:30:32.000Z",
+      "videoId": "UgqOHg9vclc",
+      "title": "도 vs 파",
+      "channelId": "UCt15X5eHLwyP8PpNtQTkuDQ",
+      "channelTitle": "Official dopa",
+      "publishedAt": "2026-11-29T11:27:46.000Z",
       "categoryId": "20",
-      "viewCount": 373153
+      "viewCount": 327817
     },
     {
       "source": "youtube-popular-kr",
-      "videoId": "4EFxXjiWDOM",
-      "title": "BIGBANG - ‘기립 (GiiiRIP)’ FILM",
-      "channelId": "UCzw-C7fNfs018R1FzIKnlaA",
-      "channelTitle": "BIGBANG",
-      "publishedAt": "2026-11-25T09:00:03.000Z",
+      "videoId": "VpDK13o4JI8",
+      "title": "Sweet Dreams",
+      "channelId": "UCdeb5b3bAxn1OXXFFeuCaHg",
+      "channelTitle": "TOMORROW X TOGETHER - Topic",
+      "publishedAt": "2026-11-30T03:00:12.000Z",
       "categoryId": "10",
-      "viewCount": 5254686
+      "viewCount": 73149
     },
     {
       "source": "youtube-popular-kr",
-      "videoId": "j33nBrryuOY",
-      "title": "【 탬탬버린 】 - 도원님이 아직 잘 모르셔서 그러는데 진짜 테트리스는 안돼!!!",
-      "channelId": "UCCA8UWUW80iHqK9ymdjRwPg",
-      "channelTitle": "탬탬버린",
-      "publishedAt": "2026-11-29T07:00:11.000Z",
+      "videoId": "8aZLkgHa61M",
+      "title": "우스가 왔스",
+      "channelId": "UCJprx3bX49vNl6Bcw01Cwfg",
+      "channelTitle": "T1",
+      "publishedAt": "2026-11-30T09:00:35.000Z",
       "categoryId": "20",
-      "viewCount": 351371
+      "viewCount": 1084068
+    },
+    {
+      "source": "youtube-popular-kr",
+      "videoId": "WSWdh_d5vRo",
+      "title": "Aurora",
+      "channelId": "UCxcI4XwVLPb89di-z9it-BA",
+      "channelTitle": "Monday Kiz - Topic",
+      "publishedAt": "2026-11-29T09:00:28.000Z",
+      "categoryId": "10",
+      "viewCount": 34290
+    },
+    {
+      "source": "youtube-popular-kr",
+      "videoId": "K7XsBbGdBhU",
+      "title": "손으로 모래 *302,533Kg* 치우고 사막에 오아시스 만드는 게임",
+      "channelId": "UCJGww2K__Q3y-MtDi0XWH2w",
+      "channelTitle": "YouTube지누",
+      "publishedAt": "2026-11-30T08:45:20.000Z",
+      "categoryId": "20",
+      "viewCount": 215233
     }
   ],
   "overseasKorean": [
@@ -480,27 +480,7 @@
       "channelTitle": "Mu Mu Life Diary",
       "publishedAt": "2026-11-23T12:00:17.000Z",
       "categoryId": "26",
-      "viewCount": 39383491
-    },
-    {
-      "source": "youtube-overseas-korean",
-      "videoId": "zceSOLbzXaE",
-      "title": "鲁米抢空调的下场#Rumi #cosplay #kpop #shorts",
-      "channelId": "UCiOyymvUEeL9IvnBgJO9ALg",
-      "channelTitle": "Marvel Rumi",
-      "publishedAt": "2026-11-16T12:00:36.000Z",
-      "categoryId": "22",
-      "viewCount": 14732127
-    },
-    {
-      "source": "youtube-overseas-korean",
-      "videoId": "J9kL3lVfDjg",
-      "title": "#gta  #gta6  #shorts #kpop",
-      "channelId": "UCq07rx0fdqxLqFYZ1f6WxYA",
-      "channelTitle": "Mu Mu Life Diary",
-      "publishedAt": "2026-11-23T11:00:26.000Z",
-      "categoryId": "26",
-      "viewCount": 17939543
+      "viewCount": 39858576
     },
     {
       "source": "youtube-overseas-korean",
@@ -510,7 +490,7 @@
       "channelTitle": "Mu Mu Life Diary",
       "publishedAt": "2026-11-29T04:00:19.000Z",
       "categoryId": "26",
-      "viewCount": 17994770
+      "viewCount": 22000588
     },
     {
       "source": "youtube-overseas-korean",
@@ -520,7 +500,7 @@
       "channelTitle": "Paramount Pictures",
       "publishedAt": "2026-11-23T14:00:15.000Z",
       "categoryId": "1",
-      "viewCount": 15003318
+      "viewCount": 15027506
     },
     {
       "source": "youtube-overseas-korean",
@@ -530,7 +510,7 @@
       "channelTitle": "Afiya's world",
       "publishedAt": "2026-11-18T12:30:09.000Z",
       "categoryId": "24",
-      "viewCount": 13861510
+      "viewCount": 14148195
     },
     {
       "source": "youtube-overseas-korean",
@@ -540,7 +520,7 @@
       "channelTitle": "GTA猎魔女团",
       "publishedAt": "2026-11-21T14:30:02.000Z",
       "categoryId": "22",
-      "viewCount": 11989838
+      "viewCount": 12110569
     },
     {
       "source": "youtube-overseas-korean",
@@ -550,7 +530,7 @@
       "channelTitle": "love in blossom",
       "publishedAt": "2026-11-21T13:33:29.000Z",
       "categoryId": "22",
-      "viewCount": 11658800
+      "viewCount": 11922137
     },
     {
       "source": "youtube-overseas-korean",
@@ -560,7 +540,27 @@
       "channelTitle": "love in blossom",
       "publishedAt": "2026-11-23T13:08:04.000Z",
       "categoryId": "22",
-      "viewCount": 9243819
+      "viewCount": 9794301
+    },
+    {
+      "source": "youtube-overseas-korean",
+      "videoId": "uK_6sGODUL4",
+      "title": "What's this RED PILL some K-pop idols take",
+      "channelId": "UCyfYBtZkh5anII0AUn2ehww",
+      "channelTitle": "KPOPVERSE",
+      "publishedAt": "2026-11-18T13:00:28.000Z",
+      "categoryId": "22",
+      "viewCount": 9787779
+    },
+    {
+      "source": "youtube-overseas-korean",
+      "videoId": "zChc4focOy4",
+      "title": "K-POP: EL SUEÑO COMIENZA | Tráiler Oficial (SUBTITULADO) (Película 2027)",
+      "channelId": "UCwTKziMccZoy631_wbxk8wg",
+      "channelTitle": "PARAMOUNT PICTURES MÉXICO",
+      "publishedAt": "2026-11-23T14:00:21.000Z",
+      "categoryId": "1",
+      "viewCount": 12655441
     }
   ],
   "history": [
@@ -4839,6 +4839,546 @@
           "publishedAt": "2026-11-23T13:08:04.000Z",
           "categoryId": "22",
           "viewCount": 9243819
+        }
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "collectedAt": "2026-11-30T16:20:08.142Z",
+      "googleTrends": [
+        {
+          "source": "google-trends-kr",
+          "keyword": "김병준",
+          "approxTraffic": "100+",
+          "publishedAt": "2026-11-30T15:10:00.000Z",
+          "newsItems": [
+            {
+              "title": "‘원조 친노’에서 보수 비대위원장까지…김병준 전 회장 별세",
+              "source": "한겨레",
+              "url": "https://www.hani.co.kr/arti/politics/politics_general/1289861.html"
+            },
+            {
+              "title": "노무현정부 정책실장 지낸 김병준 前한국당 비대위원장 별세(종합)",
+              "source": "연합뉴스",
+              "url": "https://www.yna.co.kr/view/AKR20261130174251001"
+            },
+            {
+              "title": "김병준 전 청와대 정책실장 별세…경북 고령 출신, 향년 72세",
+              "source": "매일신문",
+              "url": "https://www.imaeil.com/page/view/2026113022241046464"
+            }
+          ]
+        },
+        {
+          "source": "google-trends-kr",
+          "keyword": "그랜드 테프트 오토",
+          "approxTraffic": "100+",
+          "publishedAt": "2026-11-30T14:00:00.000Z",
+          "newsItems": [
+            {
+              "title": "[보안으로 본 게임] GTA 6, 범죄 활극에서 포착된 물리보안 요소는?",
+              "source": "보안뉴스",
+              "url": "https://www.boannews.com/news/articleView.html?idxno=147587"
+            },
+            {
+              "title": "'GTA6' PC판 기다리는 사이…'레드 데드 리뎀션2' 스팀 동접 신기록",
+              "source": "지디넷코리아",
+              "url": "https://zdnet.co.kr/view/?no=20261130093711"
+            },
+            {
+              "title": "블프 할인 안 해도 \"매장마다 동났어요\"…플스5 '품절 대란' 터졌다",
+              "source": "마켓인",
+              "url": "https://marketin.edaily.co.kr/News/ReadE?newsId=01203766645650640"
+            }
+          ]
+        },
+        {
+          "source": "google-trends-kr",
+          "keyword": "함덕주",
+          "approxTraffic": "1000+",
+          "publishedAt": "2026-11-30T13:10:00.000Z",
+          "newsItems": [
+            {
+              "title": "KBO, 2027년 보류 선수 명단 공시…롯데 최다 62명",
+              "source": "연합뉴스",
+              "url": "https://www.yna.co.kr/view/AKR20261130161200007"
+            },
+            {
+              "title": "‘재계약? 교체?’ 한화, 페라자 보류권 안 풀었다…2시즌 연속 후반기 부진, 1번 더 기회줄까",
+              "source": "조선일보",
+              "url": "https://www.chosun.com/sports/baseball/2026/12/01/GI4TQYJVMQ3WCZTCGZSWINJRMM/"
+            },
+            {
+              "title": "[오피셜] '38억 FA' 좌완 함덕주, 옵트 아웃→LG 떠났다...'보상금 없다' 어느 팀과 계약할까",
+              "source": "머니투데이",
+              "url": "https://www.mt.co.kr/sports/2026/11/30/202611301758770512O"
+            }
+          ]
+        },
+        {
+          "source": "google-trends-kr",
+          "keyword": "유지애",
+          "approxTraffic": "200+",
+          "publishedAt": "2026-11-30T13:00:00.000Z",
+          "newsItems": [
+            {
+              "title": "'♥유지애' 곽시양, 결혼 소감 \"서로 아끼고 존중하며 잘 살 것\"",
+              "source": "MBC",
+              "url": "https://m.imbc.com/enews/view/526426"
+            },
+            {
+              "title": "곽시양♥유지애 결혼식 포착…‘아츄’ 입장에 노브레인 축가까지",
+              "source": "스포츠동아",
+              "url": "https://sports.donga.com/ent/article/all/20261129/135108244/1"
+            },
+            {
+              "title": "'곽시양♥' 유지애, 결혼식서 웨딩드레스 입은 모습 공개…\"현모양처 꿈 이루길\"",
+              "source": "뉴스1",
+              "url": "https://www.news1.kr/entertain/celebrity-topic/6369340"
+            }
+          ]
+        },
+        {
+          "source": "google-trends-kr",
+          "keyword": "김성원",
+          "approxTraffic": "200+",
+          "publishedAt": "2026-11-30T12:30:00.000Z",
+          "newsItems": [
+            {
+              "title": "김성원 국회의원, 의용소방대원 수당지급 의무화 법안 대표발의!",
+              "source": "일간투데이",
+              "url": "https://www.dtoday.co.kr/news/articleView.html?idxno=807080"
+            },
+            {
+              "title": "김성원 국회의원, 의용소방대원 수당 지급 의무화 법안 대표발의 > 뉴스데스크",
+              "source": "MBC 강원영동",
+              "url": "https://www.mbceg.co.kr/post/142460"
+            },
+            {
+              "title": "김성원 의원, 의용소방대원 수당 지급 의무화 법안 대표발의",
+              "source": "일간경기",
+              "url": "https://www.1gan.co.kr/news/articleView.html?idxno=427244"
+            }
+          ]
+        },
+        {
+          "source": "google-trends-kr",
+          "keyword": "에코프로 비엠",
+          "approxTraffic": "200+",
+          "publishedAt": "2026-11-30T12:10:00.000Z",
+          "newsItems": [
+            {
+              "title": "에코프로비엠, 목표가 48% 하향…실적 회복 지연에 눈높이 조정-다올",
+              "source": "마켓인",
+              "url": "https://marketin.edaily.co.kr/News/ReadE?newsId=01420246645650968"
+            },
+            {
+              "title": "다올투자 \"에코프로비엠 목표주가 하향, 대규모 유상증자로 주가 눈높이 낮아져\"",
+              "source": "비즈니스포스트",
+              "url": "https://www.businesspost.co.kr/BP?command=article_view&num=453208"
+            },
+            {
+              "title": "[리포트 브리핑]에코프로비엠, '현시점 비관론은 대부분 반영' 목표가 140,000원 - 다올투자증권",
+              "source": "뉴스핌",
+              "url": "https://www.newspim.com/news/view/20261130000159"
+            }
+          ]
+        },
+        {
+          "source": "google-trends-kr",
+          "keyword": "조진웅",
+          "approxTraffic": "100+",
+          "publishedAt": "2026-11-30T12:00:00.000Z",
+          "newsItems": [
+            {
+              "title": "'달이 뜨는 강’은 주연 교체까지 감행했다…‘시그널2’와 무엇이 달랐나",
+              "source": "YTN",
+              "url": "https://www.ytn.co.kr/_sn/0117_202611260823416232"
+            },
+            {
+              "title": "‘두번째 시그널’ 김혜수-이제훈, 시즌1 엔딩 장면 잇는다…안재홍 합류로 서사 확장",
+              "source": "브릿지경제",
+              "url": "https://www.viva100.com/article/20261130501405"
+            },
+            {
+              "title": "'소년범 은퇴' 조진웅 없고 안재홍 있다..'시그널' 김혜수, \"15년이나 기다렸어요\" 절박 심정",
+              "source": "조선일보",
+              "url": "https://www.chosun.com/entertainments/broadcast/2026/11/30/MJRWGNDCMNRGKNBYME4DIZDBGE/"
+            }
+          ]
+        },
+        {
+          "source": "google-trends-kr",
+          "keyword": "김지찬",
+          "approxTraffic": "5000+",
+          "publishedAt": "2026-11-30T11:50:00.000Z",
+          "newsItems": [
+            {
+              "title": "흥행에 기부까지 ‘겨울 야구’ 붐…야구팬들은 즐겁다",
+              "source": "동아일보",
+              "url": "https://www.donga.com/news/Sports/article/all/20261130/135115940/1"
+            },
+            {
+              "title": "삼성은 카퍼레이드, LG는 영구결번 출동",
+              "source": "KBS 뉴스",
+              "url": "https://news.kbs.co.kr/news/pc/view/view.do?ncd=8725468"
+            },
+            {
+              "title": "\"우승 감독님!\" 축하 세례 이렇게 좋을 수 없다…이제는 V10 정조준 \"목표 의식 생겼네요\"",
+              "source": "조선일보",
+              "url": "https://www.chosun.com/sports/baseball/2026/11/30/GQZDAYJQMZSGMY3FHFTDCN3FMQ/"
+            }
+          ]
+        },
+        {
+          "source": "google-trends-kr",
+          "keyword": "부산일보",
+          "approxTraffic": "100+",
+          "publishedAt": "2026-11-30T11:50:00.000Z",
+          "newsItems": [
+            {
+              "title": "청와대 출입기자단 송년 소통 산행",
+              "source": "대한민국 청와대",
+              "url": "https://www.president.go.kr/photos/president/wdz4cXDE"
+            },
+            {
+              "title": "지지율 하락에 \"솔직히 두렵다… 결국 사필귀정할 것\"",
+              "source": "조선일보",
+              "url": "https://www.chosun.com/politics/politics_general/2026/11/30/LZNZYXM7WJFSZFDYTIFDKADPVY/"
+            },
+            {
+              "title": "트럼프와 골프 회동 가능성에 李 “난 백돌이… 쉬운 일정 아냐”",
+              "source": "동아일보",
+              "url": "https://www.donga.com/news/Politics/article/all/20261130/135111901/2"
+            }
+          ]
+        },
+        {
+          "source": "google-trends-kr",
+          "keyword": "세종특별자치시",
+          "approxTraffic": "500+",
+          "publishedAt": "2026-11-30T11:30:00.000Z",
+          "newsItems": [
+            {
+              "title": "세종시의회 교육청 예산안, 학생 체감형 사업에 중점",
+              "source": "브릿지경제",
+              "url": "https://www.viva100.com/article/20261130500533"
+            },
+            {
+              "title": "196억원서 25억원까지 낮췄지만…강미애 '글로벌진로탐험대' 또 전액 삭감",
+              "source": "뉴스핌",
+              "url": "https://www.newspim.com/news/view/20261130000539"
+            },
+            {
+              "title": "[포토뉴스] 곽효정 세종시의원, 시민안심보험 보장 확대·자전거보험 통합 검토 촉구",
+              "source": "데일리한국",
+              "url": "https://daily.hankooki.com/news/articleView.html?idxno=1430477"
+            }
+          ]
+        }
+      ],
+      "youtubePopular": [
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "z_yOtIX4Atw",
+          "title": "What I Want To Hear From You",
+          "channelId": "UCsXn2jKG49n-JrZ2jFEUBOA",
+          "channelTitle": "PATEKO - Topic",
+          "publishedAt": "2026-11-29T09:00:14.000Z",
+          "categoryId": "10",
+          "viewCount": 213833
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "4acTxQ4o_iE",
+          "title": "마블이 또 깠습니다.. ≪어벤져스: 둠스데이≫ 신규 예고편 나노 분석 & 떡밥 총정리",
+          "channelId": "UCKBzr20577Xcn0LJoRVES_A",
+          "channelTitle": "무비띵크_Movie Think",
+          "publishedAt": "2026-11-29T10:02:50.000Z",
+          "categoryId": "1",
+          "viewCount": 1088497
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "zio2RWEWYwQ",
+          "title": "※현재 대한민국에서 게임 제일 재밌게 하는 사람들ㅋㅋㅋㅋㅋ※ ≪혜안져스 베이비킹스≫",
+          "channelId": "UC8CIM3d3zDYMk-3T5aAz0yw",
+          "channelTitle": "혜안",
+          "publishedAt": "2026-11-29T11:00:11.000Z",
+          "categoryId": "20",
+          "viewCount": 580211
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "e5CWgZVzsvQ",
+          "title": "PLAVE X RIIZE 'Lowkey' MV",
+          "channelId": "UCEf_Bc-KVd7onSeifS3py9g",
+          "channelTitle": "SMTOWN",
+          "publishedAt": "2026-11-30T03:00:04.000Z",
+          "categoryId": "10",
+          "viewCount": 690642
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "dIuYjuKek4A",
+          "title": "[최종화 예고] 마지막 작전의 막이 오른다. 5인이 처음 만났던 그곳, 경성역에서.",
+          "channelId": "UC9w-h_ciMmX64TcLRcb1xPg",
+          "channelTitle": "tvN DRAMA",
+          "publishedAt": "2026-11-28T14:01:54.000Z",
+          "categoryId": "24",
+          "viewCount": 646040
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "srQU8NV1Ois",
+          "title": "드디어 시작된 멸망전 본선! \"너구리 널 저패겠다\"｜멸망전 본선 A조 1경기",
+          "channelId": "UC1dG3vI9FfHnH3YgyeKUz_A",
+          "channelTitle": "저라뎃 JUSTLIKETHAT",
+          "publishedAt": "2026-11-29T12:19:39.000Z",
+          "categoryId": "20",
+          "viewCount": 442773
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "PuJRiSCuOnI",
+          "title": "In My Head",
+          "channelId": "UCwzCuKxyMY_sT7hr1E8G1XA",
+          "channelTitle": "TAEYEON - Topic",
+          "publishedAt": "2026-11-30T09:03:40.000Z",
+          "categoryId": "10",
+          "viewCount": 97242
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "Oae1ZnQ15gQ",
+          "title": "[어벤져스: 둠스데이] 메인 예고편",
+          "channelId": "UCSB5FOwUVnAhGo_o99IhxYA",
+          "channelTitle": "MarvelKorea",
+          "publishedAt": "2026-11-23T14:19:20.000Z",
+          "categoryId": "24",
+          "viewCount": 7248522
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "mz_HV5fUhSE",
+          "title": "찾았다 우리 원딜 | 멸망전 EP.8",
+          "channelId": "UCyoSQyaCrZHro6F_nBiXIYg",
+          "channelTitle": "클리드",
+          "publishedAt": "2026-11-29T11:38:21.000Z",
+          "categoryId": "20",
+          "viewCount": 288164
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "zQhJGoSvyAg",
+          "title": "Lowkey",
+          "channelId": "UCXbPamSKLbpTQV1kPUsW3KQ",
+          "channelTitle": "PLAVE - Topic",
+          "publishedAt": "2026-11-30T03:04:53.000Z",
+          "categoryId": "10",
+          "viewCount": 126341
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "yyYaWj8l5ws",
+          "title": "마블 역사상 최악의 빌런 TOP 10",
+          "channelId": "UCIWIHgfC6V63i7d12ooBtcg",
+          "channelTitle": "닥터수제의 나사빠진 영화채널",
+          "publishedAt": "2026-11-28T05:00:23.000Z",
+          "categoryId": "1",
+          "viewCount": 113996
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "OWMk4lIPSw0",
+          "title": "러닝크루 등장",
+          "channelId": "UCDBAVzfX3yZ1hah0FHnOoaA",
+          "channelTitle": "괴물쥐 유튜브",
+          "publishedAt": "2026-11-29T13:00:20.000Z",
+          "categoryId": "20",
+          "viewCount": 691341
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "SGunf5z9czI",
+          "title": "White Snow (2027)",
+          "channelId": "UCcPo8eGQzsPOVxdyqXodIHQ",
+          "channelTitle": "gitae - Topic",
+          "publishedAt": "2026-11-29T09:03:10.000Z",
+          "categoryId": "10",
+          "viewCount": 80335
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "IDyzalnb5Zo",
+          "title": "[LIVE] 리니지M '인사이드M in Taiwan - TOGETHER'",
+          "channelId": "UCs4zYuMKbsEjRultr9J51rA",
+          "channelTitle": "Lineage M",
+          "publishedAt": "2026-11-30T12:12:29.000Z",
+          "categoryId": "20",
+          "viewCount": 119583
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "PhosUTeQREA",
+          "title": "Tell Me It′s Okay",
+          "channelId": "UCbZplAc4AKzfsqIvbyktrhQ",
+          "channelTitle": "Hajin - Topic",
+          "publishedAt": "2026-11-23T09:02:06.000Z",
+          "categoryId": "10",
+          "viewCount": 328948
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "UgqOHg9vclc",
+          "title": "도 vs 파",
+          "channelId": "UCt15X5eHLwyP8PpNtQTkuDQ",
+          "channelTitle": "Official dopa",
+          "publishedAt": "2026-11-29T11:27:46.000Z",
+          "categoryId": "20",
+          "viewCount": 327817
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "VpDK13o4JI8",
+          "title": "Sweet Dreams",
+          "channelId": "UCdeb5b3bAxn1OXXFFeuCaHg",
+          "channelTitle": "TOMORROW X TOGETHER - Topic",
+          "publishedAt": "2026-11-30T03:00:12.000Z",
+          "categoryId": "10",
+          "viewCount": 73149
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "8aZLkgHa61M",
+          "title": "우스가 왔스",
+          "channelId": "UCJprx3bX49vNl6Bcw01Cwfg",
+          "channelTitle": "T1",
+          "publishedAt": "2026-11-30T09:00:35.000Z",
+          "categoryId": "20",
+          "viewCount": 1084068
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "WSWdh_d5vRo",
+          "title": "Aurora",
+          "channelId": "UCxcI4XwVLPb89di-z9it-BA",
+          "channelTitle": "Monday Kiz - Topic",
+          "publishedAt": "2026-11-29T09:00:28.000Z",
+          "categoryId": "10",
+          "viewCount": 34290
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "K7XsBbGdBhU",
+          "title": "손으로 모래 *302,533Kg* 치우고 사막에 오아시스 만드는 게임",
+          "channelId": "UCJGww2K__Q3y-MtDi0XWH2w",
+          "channelTitle": "YouTube지누",
+          "publishedAt": "2026-11-30T08:45:20.000Z",
+          "categoryId": "20",
+          "viewCount": 215233
+        }
+      ],
+      "overseasKorean": [
+        {
+          "source": "youtube-overseas-korean",
+          "videoId": "PpiArFoAYBE",
+          "title": "Get YouTube Premium and see the exclusive film from LISA. Terms apply. Cancel anytime.",
+          "channelId": "UCaxpAIn0XYokA8vLRjw8GHg",
+          "channelTitle": "YouTube Presents",
+          "publishedAt": "2026-11-18T17:15:22.000Z",
+          "categoryId": "24",
+          "viewCount": null
+        },
+        {
+          "source": "youtube-overseas-korean",
+          "videoId": "cG-cf7ajXFE",
+          "title": "#gta  #gta6  #shorts #kpop",
+          "channelId": "UCq07rx0fdqxLqFYZ1f6WxYA",
+          "channelTitle": "Mu Mu Life Diary",
+          "publishedAt": "2026-11-23T12:00:17.000Z",
+          "categoryId": "26",
+          "viewCount": 39858576
+        },
+        {
+          "source": "youtube-overseas-korean",
+          "videoId": "nwSqIlnc_tA",
+          "title": "#gta  #gta6  #shorts #kpop",
+          "channelId": "UCq07rx0fdqxLqFYZ1f6WxYA",
+          "channelTitle": "Mu Mu Life Diary",
+          "publishedAt": "2026-11-29T04:00:19.000Z",
+          "categoryId": "26",
+          "viewCount": 22000588
+        },
+        {
+          "source": "youtube-overseas-korean",
+          "videoId": "_eco9F8FXK0",
+          "title": "K-POP: THE DEBUT | Official Trailer (2027 Movie) 케이팝 슈퍼스타 | 공식 예고편 (2027 개봉작)",
+          "channelId": "UCF9imwPMSGz4Vq1NiTWCC7g",
+          "channelTitle": "Paramount Pictures",
+          "publishedAt": "2026-11-23T14:00:15.000Z",
+          "categoryId": "1",
+          "viewCount": 15027506
+        },
+        {
+          "source": "youtube-overseas-korean",
+          "videoId": "txE4kMXdGCE",
+          "title": "weird skills of idols😭✨ #kpop #fyp #shorts #hearts2hearts #kiiikiii #blackpink #izna #illit #ive",
+          "channelId": "UCtuTiAJE5UkNWjmdJbOYBKg",
+          "channelTitle": "Afiya's world",
+          "publishedAt": "2026-11-18T12:30:09.000Z",
+          "categoryId": "24",
+          "viewCount": 14148195
+        },
+        {
+          "source": "youtube-overseas-korean",
+          "videoId": "Akrt8nfMmrw",
+          "title": "#gta6  #kpop #kpopdemonhunters #shorts",
+          "channelId": "UCEC6HIEokfzYFOyf05chauA",
+          "channelTitle": "GTA猎魔女团",
+          "publishedAt": "2026-11-21T14:30:02.000Z",
+          "categoryId": "22",
+          "viewCount": 12110569
+        },
+        {
+          "source": "youtube-overseas-korean",
+          "videoId": "62IRDzG3wXc",
+          "title": "#kdrama #kdramaedit #kdramalovers #edit",
+          "channelId": "UC_b7aNIdfTRNkAc_52ICq4g",
+          "channelTitle": "love in blossom",
+          "publishedAt": "2026-11-21T13:33:29.000Z",
+          "categoryId": "22",
+          "viewCount": 11922137
+        },
+        {
+          "source": "youtube-overseas-korean",
+          "videoId": "ossUlwBB31w",
+          "title": "#tempted #kdrama #kdramaedit #kdramalovers",
+          "channelId": "UC_b7aNIdfTRNkAc_52ICq4g",
+          "channelTitle": "love in blossom",
+          "publishedAt": "2026-11-23T13:08:04.000Z",
+          "categoryId": "22",
+          "viewCount": 9794301
+        },
+        {
+          "source": "youtube-overseas-korean",
+          "videoId": "uK_6sGODUL4",
+          "title": "What's this RED PILL some K-pop idols take",
+          "channelId": "UCyfYBtZkh5anII0AUn2ehww",
+          "channelTitle": "KPOPVERSE",
+          "publishedAt": "2026-11-18T13:00:28.000Z",
+          "categoryId": "22",
+          "viewCount": 9787779
+        },
+        {
+          "source": "youtube-overseas-korean",
+          "videoId": "zChc4focOy4",
+          "title": "K-POP: EL SUEÑO COMIENZA | Tráiler Oficial (SUBTITULADO) (Película 2027)",
+          "channelId": "UCwTKziMccZoy631_wbxk8wg",
+          "channelTitle": "PARAMOUNT PICTURES MÉXICO",
+          "publishedAt": "2026-11-23T14:00:21.000Z",
+          "categoryId": "1",
+          "viewCount": 12655441
         }
       ]
     }

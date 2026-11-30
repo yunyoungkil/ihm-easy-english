@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "note": "Kill-First 피치 채택·폐기 이력(AI 자율 선별). Gate 1 비교 시트 작성 전 후보 검증 결과를 기록한다.",
-  "updatedAt": "2026-11-29T13:52:41.776Z",
+  "updatedAt": "2026-11-30T13:49:00.000Z",
   "pitches": [
     {
       "id": "pitch-2026-11-24-longform-15-rules",
@@ -199,6 +199,54 @@
         "끝 s가 z로 바뀌는 글자 카드"
       ],
       "seriesPremise": "단발"
+    },
+    {
+      "id": "pitch-2026-11-30-shorts-uk-us-chocolate",
+      "date": "2026-11-30",
+      "format": "SHORTS",
+      "topic": "초콜릿 가운데 소리, 영국 사람도 삼킬까? — 미국과 영국이 같이 삼키는 소리, 갈리는 소리(chocolate·water·butter)",
+      "decision": "adopted",
+      "reason": "11/29 피치에서 계절성(EP39 해피 뉴 이어) 때문에 다음 쇼츠 1순위로 보류해 둔 최강 근거 소재. 경쟁 시청자 미해결 질문 2건('영국영어에서도 동일하게 적용되나요??' SbQVBQoRciA, '근데 영국에서 진짜 저렇게 발음해요??' TAqRBlzm_MM), 미사용 경쟁 폭발 쇼츠 4편(Bzwd5EdsQGk 131.6배 · 2tvBBqQEoz0 38.2배 · RQC9PmGzPnE 22.9배 · TAqRBlzm_MM 6.6배), 우리 EP30 초콜릿 쇼츠(계속 시청함 47.39%·평균 시청 44초 기록) 후속이자 12/07 공개 EP36 롱폼과 관련 동영상 직결. 13절 실시간 트렌드(마블·게임·축구)는 억지 연결하지 않고 미채택 기록.",
+      "audienceBridge": "명예영국인 쇼츠로 화제가 된 영국 발음 + 초콜릿·물·버터처럼 매일 쓰는 단어 셋 + '영국 발음은 또박또박 다 읽는 줄 알았는데 초콜릿은 영국도 삼킨다고? 그럼 뭐가 다른 거지?' 빈틈 하나",
+      "tldr": "chocolate 가운데 o는 미국·영국 둘 다 삼키지만 water·butter의 가운데 t와 끝 r에서 완전히 갈린다(미국 굴림 vs 영국 표준 또박또박 · 런던 일상 목 끊김)는 걸 들려주고, 마지막 세 문제 미국/영국 블라인드 귀 맞히기로 끝내는 쇼츠.",
+      "visualBeats": [
+        "깨진 다크 초콜릿 바 위 미국·영국 스플릿 훅",
+        "CHOC(O)LATE 가운데 O가 양쪽 모두에서 사라지는 철자 비교",
+        "유리컵 물방울(water)·반 잘린 버터(butter)로 휩 팬 전환",
+        "미국 굴림(워러·버러) vs 영국 표준(워터·버터) vs 런던 일상 목 끊김(버-어) 3단 대비",
+        "미국/영국 블라인드 귀 맞히기 3문제(3번 chocolate 함정) + 정답 카드"
+      ],
+      "seriesPremise": "연재 가능('미국 vs 영국 소리 비교' 1편 초콜릿·워터·버터 → 2편 토마토·바이타민·스케줄, 우리 EP30 초콜릿 쇼츠 47.39% 및 EP36 롱폼의 직계 후속)"
+    },
+    {
+      "id": "pitch-2026-11-30-shorts-film-milk-l-cluster",
+      "date": "2026-11-30",
+      "format": "SHORTS",
+      "topic": "한국인이 제일 혀 꼬여 하는 L 받침 단어(film·milk·wolf)",
+      "decision": "killed",
+      "reason": "고민 1위 근거(경쟁 영상 2개, audience-dna 5절 1번)는 있으나 우리 EP20 world·EP34 자음 뭉치(12/12 공개 예정)와 결이 가까워 차기 후보로 보류.",
+      "audienceBridge": "카페·영화관에서 매일 쓰는 milk·film 앞에서 혀가 꼬이는 순간 + '왜 L 뒤에 자음이 붙으면 막힐까' 빈틈 하나",
+      "tldr": "film·milk·wolf에서 L 뒤 자음이 붙을 때 혀끝을 떼지 않는 요령을 보여 주는 쇼츠.",
+      "visualBeats": [
+        "우유 잔·필름 소품 위 혀가 꼬이는 첫 장면",
+        "L에서 혀끝이 윗니 뒤에 닿은 채 다음 소리로 넘어가는 그림"
+      ],
+      "seriesPremise": "차기 쇼츠 후보(EP34 정산 이후 검토)"
+    },
+    {
+      "id": "pitch-2026-11-30-shorts-yeast-east",
+      "date": "2026-11-30",
+      "format": "SHORTS",
+      "topic": "빵에 넣는 이스트, 한글로 읽으면 동쪽(east)이 된다(yeast/east)",
+      "decision": "killed",
+      "reason": "직전 편 EP39(12/19 토 공개, year/ear)와 정확히 같은 y 소리 빠짐 원리라 3일 간격 연속 편성 시 '같은 틀 반복' 금지 규칙에 걸린다. EP39 정산 뒤 재검토.",
+      "audienceBridge": "베이킹·식빵 봉지의 이스트 + '이스트라고 읽으면 동쪽이 된다고?' 빈틈 하나",
+      "tldr": "yeast와 east가 앞에 y 소리 하나 차이라는 걸 들려주는 쇼츠.",
+      "visualBeats": [
+        "식빵 반죽과 나침반 동쪽(E) 대비",
+        "Y 조각이 빠지며 east가 되는 카드"
+      ],
+      "seriesPremise": "EP39 후속 보류"
     }
   ]
 }

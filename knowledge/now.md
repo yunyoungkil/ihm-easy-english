@@ -1,6 +1,6 @@
 # 지금 할 일
 
-마지막 확인: 2026-11-29
+마지막 확인: 2026-11-30
 
 ## ▶ 다음 할 일
 
@@ -30,6 +30,7 @@
 - [ ] **12/15(화) 이후 성과 정산**: EP33 쇼츠(fVY5BNQ7Ciw, 12/08 예약) 7일 성과 정산 및 style-experiments.md 기록 (촉각 실물 매크로 + 0.15초 호흡 멈춤 + 3D 통과 게이트 챌린지 시험).
 - [ ] **12/19(토) 이후 성과 정산**: EP34 쇼츠(GudIUEIl2TI, 12/12 예약) 7일 성과 정산 및 style-experiments.md 기록 (Omni 4클립 + 스위스 키네틱 유압 1박자 압축 + `STRIKE` 1.5초 챌린지 + `slop-rewrite` 전면 윤문 시험).
 - [ ] **12/22(화) 이후 성과 정산**: EP35 쇼츠(4lKoVEXlm78, 12/15 예약) 7일 성과 정산 및 style-experiments.md 기록 (Omni 3클립 + 리소그래프 종이 찢기 물리 해체 × 500년 역사 반전 서사 + 무나레이션 4연속 귀 증명 + `doubt` 1.2초 오픈 루프 + 자율 질문 Soft Nudge 시험).
+- [ ] **12/19(토) 20:00 공개 직후 EP39 쇼츠(`YapJ3UDPz3Q`) 사후 관리 및 12/26(토) 이후 7일 정산**: 고정 댓글(`output/upload-packages/ep39-shorts-happy-new-year/pinned-comment.txt`) 게시·상단 고정, 관련 동영상 EP36(`d9ywtP-2i2U`) 연결, 재생목록 `PLCbnHG8SDRes`·AI 표시·한국어 자막 확인 후 12/26(토) 이후 7일 성과 정산(`style-experiments.md` #9).
 - [ ] **12/22(화) 이후 커뮤니티(게시물) 4주 시험 정산**: 2026-11-24 확정 새 커뮤니티 운영안(`knowledge/decisions/2026-11-24-community-posts-workflow.md`, `data/youtube/community-posts.json`) 4주 운영 결과(평균 참여 수·형식별 반응·조회/구독 흐름) 확인 후 유지·확대·축소 결정.
 - [ ] **스튜디오 조사 2단계 관찰 → 3단계 전환**: 2단계 전환 완료(2026-11-20, `pickReportTargets` 조사 후보 우선·API v2 배수 직접 계산). 14일 관찰(수집 12일+ · 조사 출처 리포트 20편+, ~12/05 이후) 달성 시 직전 사용자 재확인 후 3단계(구 손입력 목록 정리) 착수.
 

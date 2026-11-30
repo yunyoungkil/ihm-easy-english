@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "pairs": [
+    {
+      "id": "fp-1796051021204-1",
+      "date": "2026-11-30T15:03:41.204Z",
+      "sheetId": "ep40-shorts-uk-us-chocolate",
+      "cutIndex": 4,
+      "before": "넘기고,",
+      "after": "발음하고,",
+      "beforeSentence": "미국은 티를 리을처럼 넘기고, 끝 알 발음도 살려요.",
+      "afterSentence": "미국은 티를 리을처럼 발음하고, 끝 알 발음도 살려요."
+    },
+    {
+      "id": "fp-1796051021204-2",
+      "date": "2026-11-30T15:03:41.204Z",
+      "sheetId": "ep40-shorts-uk-us-chocolate",
+      "cutIndex": 6,
+      "before": "대신 목을 툭 끊어요.",
+      "after": "발음을 쏙 빼버려요.",
+      "beforeSentence": "근데 런던 일상 말에선 티 대신 목을 툭 끊어요.",
+      "afterSentence": "근데 런던 일상 말에선 티 발음을 쏙 빼버려요."
+    },
+    {
+      "id": "fp-1796051021204-3",
+      "date": "2026-11-30T15:03:41.204Z",
+      "sheetId": "ep40-shorts-uk-us-chocolate",
+      "cutIndex": 7,
+      "before": "또박한 티는 없는데 서로 신기해하죠.",
+      "after": "티를 또박또박 안 살리는데, 방식이 전혀 달라요.",
+      "beforeSentence": "미국식도 또박한 티는 없는데 서로 신기해하죠.",
+      "afterSentence": "미국식도 티를 또박또박 안 살리는데, 방식이 전혀 달라요."
+    }
+  ]
+}

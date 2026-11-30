@@ -1,0 +1,24 @@
+{
+  "reviewedAt": "2026-11-30",
+  "reviewerModel": "Gemini Pro (Antigravity blind-review subagent)",
+  "reviewContext": "초안 대화와 분리된 Antigravity research 서브에이전트 새 문맥(1차 지적 수정 반영 후 썸네일 3종·200px 미리보기·수정 컷 카드 5장·대본·팩트체크·시트 실물 재확인 및 바닥선 검사 재실행)",
+  "checks": {
+    "mobileTitleOk": true,
+    "thumbOneSecOk": true,
+    "synergyOk": true,
+    "openingOneMinOk": true,
+    "antiSlopVoiceOk": true,
+    "midVisualLearningOk": true,
+    "thumbCraftOk": true
+  },
+  "findings": [
+    "mobileTitleOk(예): 1안('영국 발음은 또박또박 다 읽는 줄 알았는데, 초콜릿은 아니었습니다', 해시태그 제외 35자)·2안(37자)·3안(38자) 모두 모바일 두 줄 안에 핵심과 빈칸이 들어오며 기호 남발·교과서 목차체·당연한 사실 보고가 없음.",
+    "thumbOneSecOk(예 — 수정 재확인 완료): thumb-A.jpg 하단 'CHOC(O)LATE'가 'CHOCOLATE'으로 바뀌어 괄호 스포일러를 제거했고, thumb-B.jpg('버터 / 버-어!')와 thumb-C.jpg(중립 크림/골드 테두리·큰 낱말 ① WATER / ② BUTTER / ③ CHOCOLATE·'몇 번이 영국일까?') 모두 나라 색 스포일러와 약속 어긋남 없이 1초 안에 질문·대비가 꽂힘.",
+    "synergyOk(예 — 수정 재확인 완료): 1+A('다 읽을까?'→'아니었습니다'), 2+B('버터 / 버-어!' 단정 vs 'T가 사라졌다?' 질문으로 질문+질문 겹침 해소), 3+C('몇 번이 영국일까?' 질문 vs '마지막 단어가 함정입니다' 단정으로 중복 해소) 역할 분담 확인. 설명 첫 2줄('미국 티를 리을처럼 발음하고'), 고정 댓글(구걸·설문 봇 틀 없음), pending·BRIEF.md의 관련 EP36 제목('평생 초콜릿·비타민이라 읽었는데… 원어민 영어 발음은 아예 딴 단어') 동기화까지 확인.",
+    "openingOneMinOk(예 — 수정 재확인 완료): 0초 위 훅 띠('초콜릿, 영국도 삼킬까? / 물·버터는 딴판이에요')와 깨진 초콜릿 바·통념 깨기 질문으로 사용 설명서 없이 바로 진입하며, 시트 opening 서술도 실제 예산('7초 무렵 첫 영어 음성')에 맞게 정정됨.",
+    "antiSlopVoiceOk(예 — 수정 재확인 완료): cut-02('카메라도 가운데를 줄이는 건 같아요', FACT-CHECK.md 범위 일치), cut-04('미국은 티를 리을처럼 발음하고, 끝 알 발음도 살려요'), cut-05('반면' 제거·'끝 알 발음은 빼죠' 통일), cut-06-uk-casual.jpg 상단 배지('런던 일상 말투' — 영문 'UK' 제거 확인) 및 나레이션('티 발음을 쏙 빼버려요'), cut-07-laugh-beat.jpg 하단 자막('미국 버러 vs 영국 버-어 · 직접 맞혀 보세요') 및 나레이션('미국식도 티를 또박또박 안 살리는데, 방식이 전혀 달라요. 직접 들어보고 맞혀 보세요!'), 설명글 영문 학술용어 제거('(영국 현대 일상 T 발음)') 모두 실물로 확인. check-narration-naturalness 이슈 0건, slop-rewrite(S1/S2/S3·writing-taste) 0건, check-terms 0건 통과.",
+    "midVisualLearningOk(예 — 수정 재확인 완료): cut-02-camera.jpg에 voiceEn ['camera (UK)'] 추가 및 세로 막대 레이아웃 변주·E 밑줄 겹침 제거 확인, cut-04-us-flap.jpg의 'WATE (R)'/'BUTTE (R)' 여백(10px) 확보로 E 접촉 해소 확인, cut-12-answer.jpg에 '③ CHOCOLATE — 영국! (오 소리)' 근거가 깔끔하게 들어간 것을 실물로 확인.",
+    "thumbCraftOk(예 — 수정 재확인 완료): thumb-A.jpg(배지 68px), thumb-B.jpg(배지 74px, '버-어!' #FFE066 대비 강화), thumb-C.jpg(단어 130~146px로 확대) 및 raw/thumb-check-200px.jpg(컬러+흑백 2줄) 실물 재확인 결과 200px 피드 크기와 흑백 모두 가독성·대비·우측 하단 15% 여백·3안 구도 다양성이 확보됨."
+  ],
+  "verdict": "pass"
+}

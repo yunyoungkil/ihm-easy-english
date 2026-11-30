@@ -573,7 +573,8 @@ function cutRhythm(row, report, oursUrl = (x) => x, ver = (x) => x, refs = [], {
       const diffSyl = curSyl - origSyl;
       const diffLabel = diffSyl === 0 ? '' : ` · 원문 대비 ${diffSyl > 0 ? '+' : ''}${diffSyl}자`;
       const estSec = Math.round((curSyl / 4.2) * 10) / 10;
-      const suggested = fb?.feedback ? extractSuggested(fb.feedback) : '';
+      const lastTeacherTurn = Array.isArray(fb?.thread) ? [...fb.thread].reverse().find((t) => t.role === 'teacher' && extractSuggested(t.text)) : null;
+      const suggested = (lastTeacherTurn ? extractSuggested(lastTeacherTurn.text) : '') || (fb?.feedback ? extractSuggested(fb.feedback) : '');
       const cutTells = tellsAll.filter((f) => f.cutIndex === item.cutIndex);
       const origHtml = markTells(item.text, [...cutTells, ...aiMarksFor(item)]);
       const checkedDraft = fb?.draft || '';
@@ -945,9 +946,11 @@ export function renderTransformSheetPage(sheet, report, problems = [], { assetVe
       if(!ops.length){syncAiRecUi();return;}
       recBtn.disabled=true;
       recBtn.textContent='⏳ 저장 중...';
-      Promise.all(ops.map(function(op){
-        return postPick(op.kind,op.val,true).then(function(r){if(!r.ok)throw new Error('fail');op.el.checked=true;});
-      })).then(function(){syncAiRecUi();}).catch(function(){alert('추천 조합 저장 중 오류가 발생했습니다');syncAiRecUi();});
+      ops.reduce(function(chain,op){
+        return chain.then(function(){
+          return postPick(op.kind,op.val,true).then(function(r){if(!r.ok)throw new Error('fail');op.el.checked=true;});
+        });
+      },Promise.resolve()).then(function(){syncAiRecUi();}).catch(function(){alert('추천 조합 저장 중 오류가 발생했습니다');syncAiRecUi();});
     });
   }
   var approveBtn=document.getElementById('btn-approve-sheet');

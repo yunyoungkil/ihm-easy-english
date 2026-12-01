@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <title>채널 전체 워크플로우 · 연결 지도</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; height: 100%; font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; background: #f1f5f9; color: #0f172a; }
+    header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 16px; background: #0f172a; color: #fff; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab { border: 1px solid #334155; background: #1e293b; color: #cbd5e1; padding: 7px 12px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+    .tab.active { background: #2563eb; border-color: #60a5fa; color: #fff; font-weight: 700; }
+    .controls { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+    .btn { border: 1px solid #475569; background: #1e293b; color: #fff; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-size: 12px; }
+    .badge { padding: 4px 10px; border-radius: 999px; background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
+    .workspace { display: flex; height: calc(100% - 56px); position: relative; }
+    main { flex: 1; position: relative; overflow: hidden; }
+    .panel { position: absolute; inset: 12px; overflow: auto; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 16px; visibility: hidden; pointer-events: none; }
+    .panel.active { visibility: visible; pointer-events: auto; }
+    .markmap { width: 100%; height: 100%; min-height: 640px; }
+    .markmap > svg { width: 100%; height: 100%; min-height: 640px; }
+    .subbar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0; }
+    .subbtn { border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; }
+    .subbtn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .flow-slot { display: none; }
+    .flow-slot.active { display: block; }
+    .zoom-wrap { transform-origin: top left; display: inline-block; min-width: 100%; }
+    .board { display: grid; grid-template-columns: repeat(4, minmax(260px, 1fr)); gap: 14px; align-items: start; }
+    .col { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; }
+    .col h3 { margin: 0 0 10px 0; font-size: 14px; color: #1e293b; padding-bottom: 6px; border-bottom: 2px solid #cbd5e1; }
+    .card { background: #fff; border: 1px solid #cbd5e1; border-left: 5px solid #2563eb; border-radius: 7px; padding: 10px; margin-bottom: 10px; font-size: 12px; }
+    .card.gate { border-left-color: #d97706; background: #fffbeb; }
+    .card.review { border-left-color: #16a34a; background: #f0fdf4; }
+    .card.stale { border-left-color: #ea580c; background: #fff7ed; }
+    .card.broken { border-left-color: #dc2626; background: #fef2f2; }
+    .card-head { font-weight: 700; font-size: 13px; margin-bottom: 4px; display: flex; justify-content: space-between; gap: 6px; }
+    .card-meta { color: #475569; margin: 4px 0; line-height: 1.45; }
+    .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+    .chip { border: 1px solid #cbd5e1; background: #f1f5f9; color: #1e293b; padding: 2px 7px; border-radius: 999px; font-size: 11px; cursor: pointer; }
+    .chip:hover { background: #dbeafe; border-color: #60a5fa; }
+    .chip.skill { background: #ede9fe; border-color: #c4b5fd; }
+    .chip.tool { background: #e0f2fe; border-color: #7dd3fc; }
+    .chip.data { background: #dcfce7; border-color: #86efac; }
+    .chip.rule { background: #fef3c7; border-color: #fcd34d; }
+    .checklist { margin: 6px 0 0 16px; padding: 0; color: #334155; }
+    .drawer { width: 0; overflow: hidden; background: #fff; border-left: 1px solid #cbd5e1; transition: width 0.15s ease; display: flex; flex-direction: column; }
+    .drawer.open { width: 460px; min-width: 380px; }
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: #1e293b; color: #fff; font-size: 13px; gap: 8px; }
+    .drawer-body { flex: 1; overflow: auto; padding: 14px; font-size: 13px; line-height: 1.6; }
+    .md-preview h1, .md-preview h2, .md-preview h3 { margin-top: 14px; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; }
+    .md-preview table { border-collapse: collapse; width: 100%; font-size: 12px; margin: 8px 0; }
+    .md-preview th, .md-preview td { border: 1px solid #cbd5e1; padding: 5px 7px; text-align: left; }
+    .md-preview th { background: #f1f5f9; }
+    .md-preview code { background: #f1f5f9; padding: 1px 4px; border-radius: 4px; font-size: 12px; }
+    .json-summary { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 10px; margin-bottom: 10px; font-size: 12px; }
+    .json-tree details { margin-left: 14px; font-family: Consolas, monospace; font-size: 12px; }
+    .json-leaf { margin-left: 16px; font-family: Consolas, monospace; font-size: 12px; color: #334155; }
+    .dir-item { display: block; width: 100%; text-align: left; border: 1px solid #e2e8f0; background: #f8fafc; padding: 6px 10px; margin-bottom: 4px; border-radius: 5px; cursor: pointer; font-size: 12px; }
+    .dir-item:hover { background: #eff6ff; border-color: #93c5fd; }
+    .net-wrap { display: flex; flex-direction: column; gap: 10px; }
+    #net-svg { width: 100%; min-height: 620px; border: 1px solid #e2e8f0; border-radius: 8px; background: #fcfcfd; }
+    @media (max-width: 1100px) { .board { grid-template-columns: repeat(2, 1fr); } .drawer.open { width: 340px; } }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script>window.markmap = { autoLoader: { manual: false } };</script>
+  <script src="https://cdn.jsdelivr.net/npm/markmap-autoloader@0.18"></script>
+</head>
+<body>
+  <header>
+    <div class="tabs">
+      <button class="tab active" data-tab="mindmap">접이식 마인드맵</button>
+      <button class="tab" data-tab="cards">단계별 카드 보드</button>
+      <button class="tab" data-tab="flow">화살표 순서도 (4장)</button>
+      <button class="tab" data-tab="network">연결 관계망 그래프</button>
+    </div>
+    <div class="controls">
+      <span class="badge">갱신 2026-12-02 00:34 KST · 정상 19 · 점검 0 · 끊김 0</span>
+      <button class="btn" id="zoom-out">축소</button>
+      <button class="btn" id="zoom-reset">원래 크기</button>
+      <button class="btn" id="zoom-in">확대</button>
+    </div>
+  </header>
+  <div class="workspace">
+    <main>
+      <section class="panel active" id="panel-mindmap">
+        <div style="font-size:12px;color:#475569;margin-bottom:6px;">가지를 눌러 끝까지 펼치고, 파일 경로가 적힌 항목을 누르면 오른쪽에 읽기 쉬운 미리보기가 열립니다.</div>
+        <div class="markmap">
+          <script type="text/template">
+---
+markmap:
+  colorFreezeLevel: 2
+  initialExpandLevel: 3
+---
+<!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
+# 전체 운영 연결 지도 (2026-12-02 00:34 KST)
+
+## 유튜브 흐름 (Y1~Y6 + 3대 검수)
+### 🟢 정상 · Y1 매일 자동 수집
+- 언제 켜짐: 매일 새벽 자동 루프(또는 수동 실행) 시 자동 실행
+- 승인·자동: 완전 자동 (실패 시 아침 브리핑 경고)
+- 붙는 스킬: 없음 (코드/규칙 직접 실행)
+- 돌아가는 도구 (4)
+  - 매일 자동 루프 (`scripts/daily-loop.mjs`)
+  - 다음 기획 입력 생성 (`scripts/next-episode-input.mjs`)
+  - 트렌드 수집 (`scripts/korean-trends.mjs`)
+  - 사례집 자동 수집 (`scripts/collect-packaging-cases.mjs`)
+- 끌어오는 데이터 (입력 3 · 출력 9)
+  - 입력: 채널 영상 목록 (`data/youtube/catalog.json`)
+  - 입력: 경쟁 채널·키워드 (`data/youtube/market-demand.json`)
+  - 입력: 이웃 채널 사례 출처 (`data/youtube/packaging-case-sources.json`)
+  - 출력: 최신 조회·유입·검색어 (`data/youtube/analytics-latest.json`)
+  - 출력: 스튜디오 28일·90일 지표 (`data/youtube/studio-metrics.json`)
+  - 출력: 공개 첫 7일 노출·클릭률 (`data/youtube/studio-first7d.json`)
+  - 출력: A/B 테스트 실행 목록 (`data/youtube/studio-ab-tests.json`)
+  - 출력: 스튜디오 조사 우수 후보 (`data/youtube/studio-research.json`)
+  - 출력: 국내·해외 한국 화제 14일 (`data/youtube/korean-trends.json`)
+  - 출력: 썸네일·제목 사례집 (`data/youtube/packaging-cases.json`)
+  - 출력: 다음 기획 입력 요약 1장 (`data/youtube/next-episode-input.md`)
+  - 출력: 매일 루프 실행 기록 (`data/youtube/daily-loop.json`)
+- 참고자료·규칙 (2)
+  - 데이터 소비 지도 (`knowledge/data-consumption-map.md`)
+  - 유튜브 운영 지도 (`knowledge/youtube-operations.md`)
+- 현재 상태: 정상 연결·가동 중
+
+### 🟢 정상 · Y2 기획·소재 고르기
+- 언제 켜짐: 새 에피소드 기획을 시작할 때
+- 승인·자동: AI 제안 후 대표님 소재 선택
+- 붙는 스킬 (1)
+  - episode-planning (`.agents/skills/episode-planning/SKILL.md`)
+- 돌아가는 도구 (2)
+  - 경쟁·시장 수요 (`scripts/market-demand.mjs`)
+  - 피치 기록 (`scripts/pitch-log.mjs`)
+- 끌어오는 데이터 (입력 7 · 출력 2)
+  - 입력: 다음 기획 입력 1장 (`data/youtube/next-episode-input.md`)
+  - 입력: 경쟁 채널·기회 점수 (`data/youtube/market-demand.json`)
+  - 입력: 시청자 댓글 고민 순위 (`data/youtube/audience-dna.json`)
+  - 입력: 국내·해외 한국 화제 (`data/youtube/korean-trends.json`)
+  - 입력: 스튜디오 조사 후보 (`data/youtube/studio-research.json`)
+  - 입력: 기출 소재·단어 이력 (`data/youtube/idea-board-history.json`)
+  - 입력: 피치 채택·폐기 이력 (`data/youtube/pitch-log.json`)
+  - 출력: 선택 소재 등록 (`data/youtube/idea-board-history.json`)
+  - 출력: 피치 검증 기록 (`data/youtube/pitch-log.json`)
+- 참고자료·규칙 (2)
+  - 유튜브 운영 지도 (`knowledge/youtube-operations.md`)
+  - 채널 데이터 현황 (`knowledge/channel-data-snapshot.md`)
+- 현재 상태: 정상 연결·가동 중
+
+### 🟢 정상 · Y3 비교 시트·대본 작성
+- 언제 켜짐: 소재 확정 후 제목·썸네일·대본을 잡을 때
+- 승인·자동: 초안 작성 (Y3-검수 통과 후 승인 요청)
+- 붙는 스킬 (1)
+  - episode-planning (`.agents/skills/episode-planning/SKILL.md`)
+- 돌아가는 도구 (2)
+  - 비교 시트 생성·검사 (`scripts/transform-sheet.mjs`)
+  - 사례집 조회 (`scripts/packaging-cases.mjs`)
+- 끌어오는 데이터 (입력 6 · 출력 1)
+  - 입력: 제목·썸네일 사례집 (`data/youtube/packaging-cases.json`)
+  - 입력: 합친 아웃라이어 리포트 (`data/youtube/outlier-reports`)
+  - 입력: 대표님 고친 말 짝 (`data/youtube/narration-fix-pairs.json`)
+  - 입력: 한국어 말투 실측 (`data/youtube/speech-patterns.json`)
+  - 입력: 대표님 발음 과외방 (`data/youtube/creator-study`)
+  - 입력: 검색 피드 비교 캐시 (`data/youtube/thumb-feed-cache.json`)
+  - 출력: 비교 시트 저장소 (`data/youtube/transform-sheets`)
+- 참고자료·규칙 (6)
+  - 비교 시트 지침 (`knowledge/playbooks/comparison-sheet-playbook.md`)
+  - 대표님 말하기 결 카드 (`knowledge/creator-voice-card.md`)
+  - 6개 채널 설명 도구 (`knowledge/pedagogy-toolbox-2026-11-26.md`)
+  - 대본·나레이션 규칙 (`knowledge/script-rules.md`)
+  - 썸네일 전략 (`knowledge/thumbnail-strategy.md`)
+  - 클릭 사례 모음 (`knowledge/click-references.md`)
+- 현재 상태: 정상 연결·가동 중
+
+### 🟢 정상 · Y3-검수 시트·대본 검수 (승인 관문 1)
+- 언제 켜짐: 비교 시트·대본 초안 직후, 대표님께 승인 올리기 전
+- 승인·자동: 자동 바닥선 검사 + 백지 눈 1회 검수 → 대표님 시트 승인
+- 검수 세부 항목 (9)
+  - FACT-CHECK.md 표 선행 여부
+  - AI 티 71규칙 (slop-rewrite) 점검
+  - 금지어·학술 전문용어 차단
+  - 한국어 말투 자연스러움 비교
+  - 짚은 티 7기준·대표님 고침 짝 대조
+  - 기출 소재·단어·사례집 편중 경고
+  - 백지 눈 7가지 기준 1회 검수 (blind-review)
+  - 트렌드 검토(trendRef) 기록 확인
+  - 대표님 비교 시트 최종 승인
+- 붙는 스킬 (2)
+  - slop-rewrite (71규칙) (`.agents/skills/slop-rewrite/SKILL.md`)
+  - blind-review (백지 눈 1회) (`.agents/skills/blind-review/SKILL.md`)
+- 돌아가는 도구 (5)
+  - 금지어·전문용어 검사 (`scripts/check-banned-terms.mjs`)
+  - 말투 자연스러움 비교 (`scripts/check-narration-naturalness.mjs`)
+  - 짚은 티·고침 짝 검사 (`scripts/narration-tells.mjs`)
+  - 소재·단어 중복 검사 (`scripts/check-sameness.mjs`)
+  - 시트 규칙·사례 편중 검사 (`scripts/transform-sheet.mjs`)
+- 끌어오는 데이터 (입력 3 · 출력 1)
+  - 입력: 검수 대상 비교 시트 (`data/youtube/transform-sheets`)
+  - 입력: 대표님 고친 말 짝 (`data/youtube/narration-fix-pairs.json`)
+  - 입력: 말투 비교 기준 (`data/youtube/speech-patterns.json`)
+  - 출력: 시트 blindReview·승인 상태 (`data/youtube/transform-sheets`)
+- 참고자료·규칙 (2)
+  - 비교 시트 지침 (`knowledge/playbooks/comparison-sheet-playbook.md`)
+  - 대표님 말하기 결 카드 (`knowledge/creator-voice-card.md`)
+- 현재 상태: 정상 연결·가동 중
+
+### 🟢 정상 · Y4 화면·음성·영상 제작
+- 언제 켜짐: Gate 1(비교 시트) 대표님 승인 완료 직후
+- 승인·자동: 제작 완료 후 Y4-검수(승인 관문 2)로 정지
+- 붙는 스킬 (1)
+  - episode-planning (제작 절) (`.agents/skills/episode-planning/SKILL.md`)
+- 돌아가는 도구 (4)
+  - AI Studio 이미지 생성 (`scripts/generate-aistudio-image.mjs`)
+  - 음성(TTS) 생성 (`scripts/generate-aistudio-speech.mjs`)
+  - 배경음악 생성 (`scripts/generate-aistudio-music.mjs`)
+  - 영상 클립 생성 (`scripts/generate-aistudio-video.mjs`)
+- 끌어오는 데이터 (입력 2 · 출력 0)
+  - 입력: 승인된 비교 시트 (`data/youtube/transform-sheets`)
+  - 입력: 연출 캡처 참고 (`data/youtube/outlier-frames`)
+- 참고자료·규칙 (7)
+  - 영상 제작 표준 10단계 (`knowledge/VIDEO_WORKFLOW.md`)
+  - HyperFrames 연출 기준 (`knowledge/hyperframes-prompting.md`)
+  - 화면 컴포지션 규칙 (`knowledge/composition-rules.md`)
+  - 제작·글자·음성 규칙 (`knowledge/production-rules.md`)
+  - 영상 효과 50가지 (`knowledge/video-effects-toolbox-2026-11-23.md`)
+  - 무료 생성 도구·우선순위 (`knowledge/free-generation-tools.md`)
+  - 구글 AI 프롬프트 기준 (`knowledge/google-ai-studio-prompting.md`)
+- 현재 상태: 정상 연결·가동 중
+
+### 🟢 정상 · Y4-검수 렌더 전 검수 (승인 관문 2)
+- 언제 켜짐: HyperFrames 구성·음성·이미지 완성 후 최종 렌더 직전
+- 승인·자동: 자동 4종 검사 통과 후 대표님 명시 승인 시에만 렌더
+- 검수 세부 항목 (6)
+  - AI 이미지·영상 4모서리 워터마크 0px
+  - 쇼츠 상단 0.5초 훅·아래 정보 띠·글자 34px+
+  - 음성 낭독 길이↔컷 길이 예산 일치
+  - 금지어·화면 글자 레이아웃 검사
+  - HyperFrames 구조 검사 (hyperframes check)
+  - 대표님 명시 승인 후 최종 렌더
+- 붙는 스킬: 없음 (코드/규칙 직접 실행)
+- 돌아가는 도구 (4)
+  - 워터마크 4모서리 확인 (`scripts/watermark-crop.mjs`)
+  - 화면 글자·여백 검사 (`scripts/check-text-layout.mjs`)
+  - 음성·컷 싱크 관문 (`scripts/production-gate.mjs`)
+  - 금지어 검사 (`scripts/check-banned-terms.mjs`)
+- 끌어오는 데이터: 없음
+- 참고자료·규칙 (3)
+  - 영상 제작 표준 9단계 (`knowledge/VIDEO_WORKFLOW.md`)
+  - 쇼츠 34px·상하 띠 기준 (`knowledge/composition-rules.md`)
+  - 워터마크 0px·금지어 안전선 (`knowledge/youtube-operations.md`)
+- 현재 상태: 정상 연결·가동 중
+
+### 🟢 정상 · Y5-검수 업로드 전 검수 (승인 관문 3)
+- 언제 켜짐: 렌더 완료 후 업로드 패키지를 묶고 유튜브에 올리기 직전
+- 승인·자동: 목차↔실제 시간 대조 + AI 표시·재생목록 확인 → 대표님 업로드 승인
+- 검수 세부 항목 (4)
+  - 설명란 목차 시간↔실제 영상 timeline.json 대조
+  - AI 사용 표시(containsSyntheticMedia: true) 확인
+  - 형식별 기본 재생목록 연결 확인
+  - 대표님 최종 업로드 승인
+- 붙는 스킬: 없음 (코드/규칙 직접 실행)
+- 돌아가는 도구 (2)
+  - 시트→패키지+목차 시간 대조 (`scripts/package-from-sheet.mjs`)
+  - 업로드 패키지 조립 (`scripts/build-upload-package.mjs`)
+- 끌어오는 데이터 (입력 1 · 출력 0)
+  - 입력: 제목·설명·고정댓글 원본 (`data/youtube/transform-sheets`)
+- 참고자료·규칙 (1)
+  - 업로드 안전선 (`knowledge/youtube-operations.md`)
+- 현재 상태: 정상 연결·가동 중
+
+### 🟢 정상 · Y5 예약·업로드·사후 마무리
+- 언제 켜짐: Gate 3(업로드) 대표님 최종 승인 직후
+- 승인·자동: 예약·업로드 후 사후 7단계 자동 마무리 (롱폼은 3쌍 A/B 테스트)
+- 붙는 스킬 (1)
+  - publish-wrapup (`.agents/skills/publish-wrapup/SKILL.md`)
+- 돌아가는 도구 (3)
+  - 자동 예약 단일 경로 (`scripts/youtube-publisher.mjs`)
+  - 쇼츠 단건 업로드 (`scripts/studio-upload.mjs`)
+  - 사후 고정 댓글·연결 (`scripts/post-publish-pipeline.mjs`)
+- 끌어오는 데이터 (입력 2 · 출력 2)
+  - 입력: 공개 간격 규칙 (`data/youtube/publish-rules.json`)
+  - 입력: 사후 처리 중복 방지 (`data/youtube/after-publish-done.json`)
+  - 출력: 고정 댓글 게시 기록 (`data/youtube/after-publish-done.json`)
+  - 출력: 업로드 목록 갱신 (`data/youtube/catalog.json`)
+- 참고자료·규칙 (1)
+  - 예약·A/B·AI 표시 규칙 (`knowledge/youtube-operations.md`)
+- 현재 상태: 정상 연결·가동 중
+
+### 🟢 정상 · Y6 7일·28일 성과 정산
+- 언제 켜짐: 영상 공개 후 7일·28일이 지났을 때 (매일 루프·정산 스킬)
+- 승인·자동: 실측 숫자 정산 후 Y2 기획 입력·기준선으로 자동 되먹임
+- 붙는 스킬 (1)
+  - performance-settlement (`.agents/skills/performance-settlement/SKILL.md`)
+- 돌아가는 도구 (4)
+  - 7일 성적 판정 (`scripts/planning-outcome.mjs`)
+  - 비교 시트 정산 (`scripts/sheet-outcomes.mjs`)
+  - 기준선 갱신 (`scripts/baseline.mjs`)
+  - 통한 요소 기록 (`scripts/success-patterns.mjs`)
+- 끌어오는 데이터 (입력 5 · 출력 3)
+  - 입력: 공개 첫 7일 조회수 (`data/youtube/views-7d.json`)
+  - 입력: 전체 기간·구독 수치 (`data/youtube/video-lifetime.json`)
+  - 입력: 첫 7일 노출·클릭률 (`data/youtube/studio-first7d.json`)
+  - 입력: A/B 테스트 여부 (`data/youtube/studio-ab-tests.json`)
+  - 입력: 시청 유지·이탈 곡선 (`data/youtube/retention`)
+  - 출력: 형식·지표별 기준선 (`data/youtube/baselines.json`)
+  - 출력: 통한 요소 누적 (`data/youtube/success-patterns.json`)
+  - 출력: 시트 근거 기록 갱신 (`data/youtube/transform-sheets`)
+- 참고자료·규칙 (2)
+  - 스타일 실험 기록 (`knowledge/style-experiments.md`)
+  - 규칙 세 층 (`knowledge/rule-tiers.md`)
+- 현재 상태: 정상 연결·가동 중
+
+## 블로그 흐름 (B1~B4 + 2중 검수)
+### 🟢 정상 · B1 블로그 주제·검색량 보충
+- 언제 켜짐: 블로그 대기열이 6개 미만으로 줄거나 새 주제를 넣을 때
+- 승인·자동: 검색 수요·구글 색인 실측 확인 후 대기열 추가
+- 붙는 스킬: 없음 (코드/규칙 직접 실행)
+- 돌아가는 도구 (1)
+  - 네이버 월 검색량 조회 (`scripts/blog/keyword-volume.mjs`)
+- 끌어오는 데이터 (입력 3 · 출력 1)
+  - 입력: 옛 서치 콘솔 검색어 (`data/blog/sources`)
+  - 입력: 구글 색인·노출 실측 (`data/blog/search-console.json`)
+  - 입력: 기존 발행 글 목록 (`data/blog/tech-posts.json`)
+  - 출력: 발행 대기열 (`data/blog/tech-queue.json`)
+- 참고자료·규칙 (2)
+  - 블로그 운영 지침 (`knowledge/playbooks/blog-operations.md`)
+  - 블로그 SEO 실증 자료집 (`knowledge/blog-seo-affiliate-research-2026-11-26.md`)
+- 현재 상태: 정상 연결·가동 중
+
+### 🟢 정상 · B2 블로그 초안·대표 이미지 작성
+- 언제 켜짐: 월·수·금 자동 실행(또는 수동 실행) 시 대기열 1건을 꺼낼 때
+- 승인·자동: 초안·쿠팡 링크·대표 이미지 생성 후 B2-검수로 전달
+- 붙는 스킬: 없음 (코드/규칙 직접 실행)
+- 돌아가는 도구 (4)
+  - 초안 작성 (`scripts/blog/write-tech-post.mjs`)
+  - 대표 이미지 생성 (`scripts/blog/hero-image.mjs`)
+  - 대표 이미지 합성 (`scripts/blog/hero-stage.mjs`)
+  - 쿠팡 링크·대가 문구 (`scripts/blog/coupang-partners.mjs`)
+- 끌어오는 데이터 (입력 2 · 출력 1)
+  - 입력: 발행 대기열 (`data/blog/tech-queue.json`)
+  - 입력: 같은 갈래 내부 링크 후보 (`data/blog/tech-posts.json`)
+  - 출력: 블로그 초안 보관 (`data/blog/drafts`)
+- 참고자료·규칙 (2)
+  - 블로그 글쓰기 지침 (`scripts/blog/prompts/tech-post.md`)
+  - 블로그 운영 지침 (`knowledge/playbooks/blog-operations.md`)
+- 현재 상태: 정상 연결·가동 중
+
+### 🟢 정상 · B2-검수 발행 전 2중 검수
+- 언제 켜짐: 블로그 초안 생성 직후, 블로거에 올리기 직전
+- 승인·자동: 자동 규칙 검사(3연속 실패 시 자동 멈춤) + 독자 눈 검수
+- 검수 세부 항목 (5)
+  - 금지어·대가성 문구·출처 유효성 검사
+  - 같은 갈래 내부 링크 존재·개수 검사
+  - AI 티 71규칙 바닥선 검사
+  - 3연속 실패 시 자동 발행 즉시 멈춤
+  - 독자 눈 검수 (reader-review)
+- 붙는 스킬 (1)
+  - slop-rewrite (71규칙 참고) (`.agents/skills/slop-rewrite/SKILL.md`)
+- 돌아가는 도구 (2)
+  - 금지어·링크·AI 티·출처 검사 (`scripts/blog/check-post.mjs`)
+  - 독자 눈 검수 (`scripts/blog/reader-review.mjs`)
+- 끌어오는 데이터 (입력 2 · 출력 1)
+  - 입력: 검수 대상 초안 (`data/blog/drafts`)
+  - 입력: 내부 링크 유효성 대조 (`data/blog/tech-posts.json`)
+  - 출력: 3연속 실패 시 멈춤 기록 (`data/blog/tech-paused.json`)
+- 참고자료·규칙 (1)
+  - 블로그 정책·안전선 (`knowledge/playbooks/blog-operations.md`)
+- 현재 상태: 정상 연결·가동 중
+
+### 🟢 정상 · B3 블로그 자동 발행
+- 언제 켜짐: B2-검수 통과 및 멈춤 상태가 아닐 때(월·수·금 무인 실행)
+- 승인·자동: 완전 자동 발행 (멈춤 상태면 즉시 중단)
+- 붙는 스킬: 없음 (코드/규칙 직접 실행)
+- 돌아가는 도구 (4)
+  - 무인 발행 실행기 (`scripts/blog/tech-run.mjs`)
+  - 블로거 API 발행 (`scripts/blog/publish-post.mjs`)
+  - 이미지 업로드 (`scripts/blog/blogger-image-upload.mjs`)
+  - 발행 글 설정 (`scripts/blog/blogger-post-settings.mjs`)
+- 끌어오는 데이터 (입력 2 · 출력 2)
+  - 입력: 멈춤 여부 확인 (`data/blog/tech-paused.json`)
+  - 입력: 블로그 계정·ID 정보 (`data/blog/blogs.json`)
+  - 출력: 발행 완료 목록 (`data/blog/tech-posts.json`)
+  - 출력: 실행 결과 이력 (`data/blog/tech-runs.json`)
+- 참고자료·규칙 (1)
+  - 블로그 운영 지침 (`knowledge/playbooks/blog-operations.md`)
+- 현재 상태: 정상 연결·가동 중
+
+### 🟢 정상 · B4 구글 색인·쿠팡 실적 수집
+- 언제 켜짐: 무인 실행마다 또는 수동 수집 시
+- 승인·자동: 실측 수집 후 아침 브리핑과 B1 주제 선정에 반영
+- 붙는 스킬: 없음 (코드/규칙 직접 실행)
+- 돌아가는 도구 (3)
+  - 구글 서치 콘솔 수집 (`scripts/blog/search-console.mjs`)
+  - 쿠팡 실적 수집 (`scripts/blog/coupang-reports.mjs`)
+  - 브리핑 상태 요약 (`scripts/blog/blog-status.mjs`)
+- 끌어오는 데이터 (입력 1 · 출력 2)
+  - 입력: 발행 글 주소 목록 (`data/blog/tech-posts.json`)
+  - 출력: 구글 색인·노출·클릭 (`data/blog/search-console.json`)
+  - 출력: 쿠팡 실적 (비공개 드라이브) (`output/blog/private/coupang-reports.json`)
+- 참고자료·규칙 (1)
+  - 색인 벽·실적 기준 (`knowledge/playbooks/blog-operations.md`)
+- 현재 상태: 정상 연결·가동 중
+
+### 🟢 정상 · B4-검수 주간 3대 경고 점검 (승인 관문)
+- 언제 켜짐: 주 1회(7일마다) 또는 아침 브리핑 경고 점검 알림 시
+- 승인·자동: 경고 감지 시 자동 발행 즉시 정지 → 대표님 승인 전 재개 금지
+- 검수 세부 항목 (4)
+  - 구글 서치 콘솔 직접 조치·보안 문제 점검
+  - 구글 애드센스 정책 센터 위반·제한 점검
+  - 쿠팡 파트너스 공지·이메일 경고 점검
+  - 경고 시 즉시 멈춤 (유튜브 동일 애드센스 보호 · 승인 전 재개 금지)
+- 붙는 스킬: 없음 (코드/규칙 직접 실행)
+- 돌아가는 도구 (2)
+  - 7일 경과·경고 판정 (`scripts/blog/blog-status.mjs`)
+  - 멈춤 상태 저장 (`scripts/blog/blog-store.mjs`)
+- 끌어오는 데이터 (입력 1 · 출력 1)
+  - 입력: 서치 콘솔·애드센스·쿠팡 점검표 (`data/blog/signal-checks.json`)
+  - 출력: 경고 시 멈춤 상태 기록 (`data/blog/tech-paused.json`)
+- 참고자료·규칙 (1)
+  - 유튜브와 동일 애드센스 보호 (`knowledge/playbooks/blog-operations.md`)
+- 현재 상태: 정상 연결·가동 중
+
+## 커뮤니티 흐름 (C1~C2 + 검수)
+### 🟢 정상 · C1 커뮤니티 퀴즈·투표·설문 초안
+- 언제 켜짐: 주 2~3회 분량 커뮤니티 게시물 초안을 묶어 만들 때
+- 승인·자동: 승인 대기(approved: false) 상태로 보관함에 저장
+- 붙는 스킬: 없음 (코드/규칙 직접 실행)
+- 돌아가는 도구: 없음
+- 끌어오는 데이터 (입력 1 · 출력 1)
+  - 입력: 시청자 고민 소재 (`data/youtube/audience-dna.json`)
+  - 출력: 커뮤니티 독립 보관함 (`data/youtube/community-posts.json`)
+- 참고자료·규칙 (1)
+  - 커뮤니티 독립 운영안 (`knowledge/decisions/2026-11-24-community-posts-workflow.md`)
+- 현재 상태: 정상 연결·가동 중
+
+### 🟢 정상 · C1-검수 커뮤니티 안전선·일괄 승인
+- 언제 켜짐: 커뮤니티 게시물 초안 묶음이 준비되었을 때
+- 승인·자동: 내부 번호·금지어·글자 수·이미지·중복 자동 차단 → 대표님 일괄 승인
+- 검수 세부 항목 (5)
+  - 내부 번호(EP) 노출 차단
+  - 금지어·전문용어 차단
+  - 형식별 글자 수·이미지 파일 존재 확인
+  - 24시간 만료·중복 게시 방지
+  - 대표님 일괄 승인 (approved: true)
+- 붙는 스킬: 없음 (코드/규칙 직접 실행)
+- 돌아가는 도구 (2)
+  - 게시 전 안전 가드 검사 (`scripts/post-publish-pipeline.mjs`)
+  - 금지어 검사 (`scripts/banned-terms.mjs`)
+- 끌어오는 데이터 (입력 1 · 출력 1)
+  - 입력: 승인 대기 게시물 (`data/youtube/community-posts.json`)
+  - 출력: 승인 완료(approved: true) (`data/youtube/community-posts.json`)
+- 참고자료·규칙 (1)
+  - 커뮤니티 안전 가드 (`knowledge/decisions/2026-11-24-community-posts-workflow.md`)
+- 현재 상태: 정상 연결·가동 중
+
+### 🟢 정상 · C2 커뮤니티 자동 게시·성과 확인
+- 언제 켜짐: 승인된 게시물이 있고 예약 시각에 도달했을 때
+- 승인·자동: 스튜디오 크롬 자동 게시 + 실제 노출 확인 (4주 뒤 성과 정산)
+- 붙는 스킬: 없음 (코드/규칙 직접 실행)
+- 돌아가는 도구 (1)
+  - 스튜디오 자동 게시 (`scripts/post-publish-pipeline.mjs`)
+- 끌어오는 데이터 (입력 1 · 출력 1)
+  - 입력: 승인된 게시물 (`data/youtube/community-posts.json`)
+  - 출력: 게시 완료·상태 기록 (`data/youtube/community-posts.json`)
+- 참고자료·규칙 (1)
+  - 4주 시험 정산 기준 (`knowledge/decisions/2026-11-24-community-posts-workflow.md`)
+- 현재 상태: 정상 연결·가동 중
+
+## 공통 시스템 안전선 (S-검수)
+### 🟢 정상 · S-검수 공통 규칙·저장·위키 건강 점검
+- 언제 켜짐: 저장(커밋) 시 · 테스트 시 · 14일 주기 위키 점검 시
+- 승인·자동: 자동 차단(줄 수·깨진 링크·양쪽 스킬 일치·가짜 숫자) + 14일 정리 초안
+- 검수 세부 항목 (5)
+  - AGENTS.md 190줄·22KB·실수 정원 10개 상한
+  - 스킬 260줄 이하·양쪽 AI(.agents/.claude) 일치
+  - knowledge 깨진 링크·핵심 고아 문서 0건
+  - 가짜 성과 숫자·과장 완료 표현 저장 차단
+  - 14일 주기 위키 정리 도래 확인
+- 붙는 스킬 (1)
+  - wiki-maintenance (`.agents/skills/wiki-maintenance/SKILL.md`)
+- 돌아가는 도구 (4)
+  - 저장 전 안전 검사 (`scripts/commit-guard.mjs`)
+  - 지식·스킬 거버넌스 검사 (`scripts/lint-knowledge.mjs`)
+  - 데이터 소비 지도 시험 (`scripts/tests/data-consumption-map.test.mjs`)
+  - 루프·위생 화재경보기 (`scripts/loop-health.mjs`)
+- 끌어오는 데이터 (입력 2 · 출력 1)
+  - 입력: 마지막 위키 정리일 (`knowledge/wiki-maintenance-state.json`)
+  - 입력: 데이터 소비 지도 (`knowledge/data-consumption-map.md`)
+  - 출력: 전체 연결 지도 허브 (`knowledge/workflow-map/README.md`)
+- 참고자료·규칙 (2)
+  - 공통 운영 지도 (190줄 상한) (`AGENTS.md`)
+  - 지식 전체 목차 (`knowledge/index.md`)
+- 현재 상태: 정상 연결·가동 중
+
+## 🔴 미연결·주의 구역
+- 멈춤·점검 필요 단계 (0건)
+  - 없음
+- 외부 참고자료 미연결 (3건) / 메모함 대기 (1건)
+  - 🔴 미연결: `public/reference/anthropic_intro.gif`
+  - 🔴 미연결: `public/reference/blog-benchmarks-2026-11-28`
+  - 🔴 미연결: `public/reference/analysis_reference/영상편집에 관한 분석 자료`
+  - 🟠 12/15 이후 반영 대기(메모함): `public/reference/analysis_reference/분석완료/Kallaway_유튜브성장_스토리텔링_연출벤치마킹`
+- 데이터 소비 지도 빈틈
+  - 미등록: 없음
+  - 표시만/없음 등급 (6건)
+    - studio-research-raw.json(없음)
+    - outlier-comments/(표시만)
+    - script-insights/(표시만)
+    - snapshots/(없음)
+    - studio-browser-profile/(없음)
+    - studio-debug.png(없음)
+  - 블로그 미참조 데이터: benchmarks, english-drafts, english-posts.json
+- 장기 미참조 스크립트 (20건)
+  - `scripts/analyze-bgm.mjs` (package.json·스크립트·테스트 어디서도 미참조(75일 전 수정))
+  - `scripts/build-ep18-subtitles.mjs` (일회성 과거 에피소드 스크립트(참조 0곳, 74일 전 수정))
+  - `scripts/build-ep19-index-html.mjs` (일회성 과거 에피소드 스크립트(참조 0곳, 72일 전 수정))
+  - `scripts/build-ep19-subtitles.mjs` (일회성 과거 에피소드 스크립트(참조 0곳, 72일 전 수정))
+  - `scripts/build-ep20-index-html.mjs` (일회성 과거 에피소드 스크립트(참조 0곳, 72일 전 수정))
+  - `scripts/build-ep20-subtitles.mjs` (일회성 과거 에피소드 스크립트(참조 0곳, 72일 전 수정))
+  - `scripts/build-ep22-subtitles.mjs` (일회성 과거 에피소드 스크립트(참조 0곳, 46일 전 수정))
+  - `scripts/build-multilingual-subtitles.mjs` (package.json·스크립트·테스트 어디서도 미참조(74일 전 수정))
+  - `scripts/check-youtube-api-key.mjs` (package.json·스크립트·테스트 어디서도 미참조(110일 전 수정))
+  - `scripts/extract-ep16-captions.mjs` (package.json·스크립트·테스트 어디서도 미참조(73일 전 수정))
+  - `scripts/extract-ep17-captions.mjs` (package.json·스크립트·테스트 어디서도 미참조(74일 전 수정))
+  - `scripts/extract-ep18-captions.mjs` (package.json·스크립트·테스트 어디서도 미참조(74일 전 수정))
+  - `scripts/extract-ep19-captions.mjs` (package.json·스크립트·테스트 어디서도 미참조(72일 전 수정))
+  - `scripts/extract-ep20-captions.mjs` (package.json·스크립트·테스트 어디서도 미참조(72일 전 수정))
+  - `scripts/find-syntax-error.mjs` (package.json·스크립트·테스트 어디서도 미참조(94일 전 수정))
+  - `scripts/gen-ep20-translations.mjs` (일회성 과거 에피소드 스크립트(참조 0곳, 72일 전 수정))
+  - `scripts/generate-core-pass-sfx.mjs` (package.json·스크립트·테스트 어디서도 미참조(111일 전 수정))
+  - `scripts/generate-ep18-html.mjs` (package.json·스크립트·테스트 어디서도 미참조(74일 전 수정))
+  - `scripts/sheet-thumbs1.mjs` (package.json·스크립트·테스트 어디서도 미참조(15일 전 수정))
+  - `scripts/sheet-thumbs3.mjs` (package.json·스크립트·테스트 어디서도 미참조(15일 전 수정))
+          </script>
+        </div>
+      </section>
+      <section class="panel" id="panel-cards">
+        <div class="board" id="cards-board"></div>
+        <div id="cards-orphans" style="margin-top:14px;"></div>
+      </section>
+      <section class="panel" id="panel-flow">
+        <div class="subbar">
+          <button class="subbtn active" data-flow="overview">00. 전체 큰 그림</button><button class="subbtn" data-flow="youtube">01. 유튜브 상세</button><button class="subbtn" data-flow="blog">02. 블로그·커뮤니티</button><button class="subbtn" data-flow="refs">03. 규칙·스킬·참고자료</button>
+        </div>
+        <div class="flow-slot active" id="flow-overview"><div class="zoom-wrap"><pre class="mermaid">flowchart TB
+  subgraph YT["유튜브 흐름 (Y1~Y6 + 3대 승인 관문)"]
+    direction TB
+  Y1["Y1 매일 자동 수집"]
+  Y2["Y2 기획·소재 고르기"]
+  Y3["Y3 비교 시트·대본 작성"]
+  Y3_REVIEW["Y3-검수 시트·대본 검수 (승인 관문 1)"]
+  Y4["Y4 화면·음성·영상 제작"]
+  Y4_REVIEW["Y4-검수 렌더 전 검수 (승인 관문 2)"]
+  Y5_REVIEW["Y5-검수 업로드 전 검수 (승인 관문 3)"]
+  Y5["Y5 예약·업로드·사후 마무리"]
+  Y6["Y6 7일·28일 성과 정산"]
+    Y1 --&gt; Y2 --&gt; Y3 --&gt; Y3_REVIEW --&gt; Y4 --&gt; Y4_REVIEW --&gt; Y5_REVIEW --&gt; Y5 --&gt; Y6
+    Y6 -. "다음 편 기획 반영" .-&gt; Y2
+  end
+  subgraph BL["블로그 흐름 (B1~B4 + 2중 검수)"]
+    direction TB
+  B1["B1 블로그 주제·검색량 보충"]
+  B2["B2 블로그 초안·대표 이미지 작성"]
+  B2_REVIEW["B2-검수 발행 전 2중 검수"]
+  B3["B3 블로그 자동 발행"]
+  B4["B4 구글 색인·쿠팡 실적 수집"]
+  B4_REVIEW["B4-검수 주간 3대 경고 점검 (승인 관문)"]
+    B1 --&gt; B2 --&gt; B2_REVIEW --&gt; B3 --&gt; B4
+    B4 -. "색인·실적 반영" .-&gt; B1
+    B4 --&gt; B4_REVIEW
+  end
+  subgraph CM["커뮤니티 흐름 (C1~C2)"]
+    direction TB
+  C1["C1 커뮤니티 퀴즈·투표·설문 초안"]
+  C1_REVIEW["C1-검수 커뮤니티 안전선·일괄 승인"]
+  C2["C2 커뮤니티 자동 게시·성과 확인"]
+    C1 --&gt; C1_REVIEW --&gt; C2
+  end
+  subgraph SYS["공통 안전 바닥선"]
+    direction TB
+  S_REVIEW["S-검수 공통 규칙·저장·위키 건강 점검"]
+  end
+  B4_REVIEW -. "동일 애드센스 보호" .-&gt; Y5
+  S_REVIEW -. "저장·규칙·위키 보호" .-&gt; Y3_REVIEW
+  S_REVIEW -. "저장·규칙 보호" .-&gt; B2_REVIEW
+  classDef stepOk fill:#eef6ff,stroke:#2b6cb0,color:#1a202c,stroke-width:1.5px
+  classDef gateOk fill:#fefcbf,stroke:#b7791f,color:#1a202c,stroke-width:2px
+  classDef reviewOk fill:#f0fff4,stroke:#2f855a,color:#1a202c,stroke-width:1.5px
+  classDef stale fill:#fffaf0,stroke:#dd6b20,color:#7b341e,stroke-width:2.5px
+  classDef broken fill:#fff5f5,stroke:#c53030,color:#742a2a,stroke-width:3px
+  class Y1 stepOk
+  class Y2 stepOk
+  class Y3 stepOk
+  class Y3_REVIEW gateOk
+  class Y4 stepOk
+  class Y4_REVIEW gateOk
+  class Y5_REVIEW gateOk
+  class Y5 stepOk
+  class Y6 stepOk
+  class B1 stepOk
+  class B2 stepOk
+  class B2_REVIEW reviewOk
+  class B3 stepOk
+  class B4 stepOk
+  class B4_REVIEW gateOk
+  class C1 stepOk
+  class C1_REVIEW gateOk
+  class C2 stepOk
+  class S_REVIEW reviewOk</pre></div></div>
+        <div class="flow-slot" id="flow-youtube"><div class="zoom-wrap"><pre class="mermaid">flowchart TD
+  Y1["Y1 매일 자동 수집&lt;br/&gt;입력 3개"]
+  Y2["Y2 기획·소재 고르기&lt;br/&gt;스킬: episode-planning · 입력 7개"]
+  Y3["Y3 비교 시트·대본 작성&lt;br/&gt;스킬: episode-planning · 입력 6개"]
+  Y3_REVIEW["Y3-검수 시트·대본 검수 (승인 관문 1)&lt;br/&gt;스킬: slop-rewrite (71규칙), blind-review (백지 눈 1회) · 입력 3개"]
+  Y4["Y4 화면·음성·영상 제작&lt;br/&gt;스킬: episode-planning (제작 절) · 입력 2개"]
+  Y4_REVIEW["Y4-검수 렌더 전 검수 (승인 관문 2)"]
+  Y5_REVIEW["Y5-검수 업로드 전 검수 (승인 관문 3)&lt;br/&gt;입력 1개"]
+  Y5["Y5 예약·업로드·사후 마무리&lt;br/&gt;스킬: publish-wrapup · 입력 2개"]
+  Y6["Y6 7일·28일 성과 정산&lt;br/&gt;스킬: performance-settlement · 입력 5개"]
+  Y1 --&gt; Y2 --&gt; Y3 --&gt; Y3_REVIEW --&gt; Y4 --&gt; Y4_REVIEW --&gt; Y5_REVIEW --&gt; Y5 --&gt; Y6
+  Y6 -. "기준선·7일 결과 되먹임" .-&gt; Y2
+  Y1 -. "다음 기획 입력 1장" .-&gt; Y2
+  Y1 -. "사례집·리포트·말투" .-&gt; Y3
+  classDef stepOk fill:#eef6ff,stroke:#2b6cb0,color:#1a202c,stroke-width:1.5px
+  classDef gateOk fill:#fefcbf,stroke:#b7791f,color:#1a202c,stroke-width:2px
+  classDef reviewOk fill:#f0fff4,stroke:#2f855a,color:#1a202c,stroke-width:1.5px
+  classDef stale fill:#fffaf0,stroke:#dd6b20,color:#7b341e,stroke-width:2.5px
+  classDef broken fill:#fff5f5,stroke:#c53030,color:#742a2a,stroke-width:3px
+  class Y1 stepOk
+  class Y2 stepOk
+  class Y3 stepOk
+  class Y3_REVIEW gateOk
+  class Y4 stepOk
+  class Y4_REVIEW gateOk
+  class Y5_REVIEW gateOk
+  class Y5 stepOk
+  class Y6 stepOk</pre></div></div>
+        <div class="flow-slot" id="flow-blog"><div class="zoom-wrap"><pre class="mermaid">flowchart LR
+  subgraph BLOG["블로그 (tech.d40m.com)"]
+  B1["B1 블로그 주제·검색량 보충&lt;br/&gt;도구 1개"]
+  B2["B2 블로그 초안·대표 이미지 작성&lt;br/&gt;도구 4개"]
+  B2_REVIEW["B2-검수 발행 전 2중 검수&lt;br/&gt;도구 2개"]
+  B3["B3 블로그 자동 발행&lt;br/&gt;도구 4개"]
+  B4["B4 구글 색인·쿠팡 실적 수집&lt;br/&gt;도구 3개"]
+  B4_REVIEW["B4-검수 주간 3대 경고 점검 (승인 관문)&lt;br/&gt;도구 2개"]
+    B1 --&gt; B2 --&gt; B2_REVIEW --&gt; B3 --&gt; B4
+    B4 -. "색인·쿠팡 실적 반영" .-&gt; B1
+    B4 --&gt; B4_REVIEW
+    B4_REVIEW -. "경고 시 자동 멈춤" .-&gt; B3
+  end
+  subgraph COMM["유튜브 커뮤니티 (주 2~3회 독립 운영)"]
+  C1["C1 커뮤니티 퀴즈·투표·설문 초안"]
+  C1_REVIEW["C1-검수 커뮤니티 안전선·일괄 승인"]
+  C2["C2 커뮤니티 자동 게시·성과 확인"]
+    C1 --&gt; C1_REVIEW --&gt; C2
+  end
+  Y2_REF["유튜브 시청자 고민(audience-dna)"] -. "퀴즈 소재 참고" .-&gt; C1
+  classDef stepOk fill:#eef6ff,stroke:#2b6cb0,color:#1a202c,stroke-width:1.5px
+  classDef gateOk fill:#fefcbf,stroke:#b7791f,color:#1a202c,stroke-width:2px
+  classDef reviewOk fill:#f0fff4,stroke:#2f855a,color:#1a202c,stroke-width:1.5px
+  classDef stale fill:#fffaf0,stroke:#dd6b20,color:#7b341e,stroke-width:2.5px
+  classDef broken fill:#fff5f5,stroke:#c53030,color:#742a2a,stroke-width:3px
+  class Y2_REF stepOk
+  class B1 stepOk
+  class B2 stepOk
+  class B2_REVIEW reviewOk
+  class B3 stepOk
+  class B4 stepOk
+  class B4_REVIEW gateOk
+  class C1 stepOk
+  class C1_REVIEW gateOk
+  class C2 stepOk</pre></div></div>
+        <div class="flow-slot" id="flow-refs"><div class="zoom-wrap"><pre class="mermaid">flowchart LR
+  subgraph RULES["공통 규칙 · 스킬"]
+    SK_PLAN["episode-planning"]
+    SK_BLIND["blind-review (백지 눈)"]
+    R_AGENTS["AGENTS.md (공통 안전선)"]
+    SK_SLOP["slop-rewrite (71규칙)"]
+    SK_PUB["publish-wrapup"]
+    SK_SETTLE["performance-settlement"]
+    SK_WIKI["wiki-maintenance"]
+  end
+  subgraph TARGETS["적용 단계"]
+    T_Y2["Y2 기획·Y3 시트·대본"]
+    T_Y3R["Y3-검수 (관문 1)"]
+    T_Y5["Y5 업로드 마무리"]
+    T_Y6["Y6 성과 정산"]
+    T_B2R["B2-검수 (블로그)"]
+    T_SR["S-검수 (위키 점검)"]
+  end
+  SK_PLAN --&gt; T_Y2
+  SK_BLIND --&gt; T_Y3R
+  R_AGENTS --&gt; T_Y3R
+  R_AGENTS --&gt; T_B2R
+  R_AGENTS --&gt; T_SR
+  SK_SLOP --&gt; T_Y3R
+  SK_SLOP --&gt; T_B2R
+  SK_PUB --&gt; T_Y5
+  SK_SETTLE --&gt; T_Y6
+  SK_WIKI --&gt; T_SR
+  subgraph REFS["외부 참고자료 (public/reference)"]
+    REF_0["🟢 anthropic_intro.mp4"]
+    REF_0 --&gt; T_Y2
+    REF_1["🟢 pedagogy-6channels-2026-11-26"]
+    REF_1 --&gt; T_Y2
+    REF_2["🟠 대기 Kallaway_유튜브성장_스토리텔링_연출벤치마킹"]
+    REF_3["🔴 미연결 anthropic_intro.gif"]
+    REF_4["🔴 미연결 blog-benchmarks-2026-11-28"]
+    REF_5["🔴 미연결 영상편집에 관한 분석 자료"]
+  end
+  classDef stepOk fill:#eef6ff,stroke:#2b6cb0,color:#1a202c,stroke-width:1.5px
+  classDef gateOk fill:#fefcbf,stroke:#b7791f,color:#1a202c,stroke-width:2px
+  classDef reviewOk fill:#f0fff4,stroke:#2f855a,color:#1a202c,stroke-width:1.5px
+  classDef stale fill:#fffaf0,stroke:#dd6b20,color:#7b341e,stroke-width:2.5px
+  classDef broken fill:#fff5f5,stroke:#c53030,color:#742a2a,stroke-width:3px
+  class R_AGENTS,SK_PLAN,SK_SLOP,SK_BLIND,SK_PUB,SK_SETTLE,SK_WIKI,T_Y2,T_Y3R,T_Y5,T_Y6,T_B2R,T_SR stepOk
+  class REF_0 reviewOk
+  class REF_1 reviewOk
+  class REF_2 stale
+  class REF_3 broken
+  class REF_4 broken
+  class REF_5 broken</pre></div></div>
+      </section>
+      <section class="panel" id="panel-network">
+        <div class="net-wrap">
+          <div style="font-size:12px;color:#475569;">단계·데이터·참고자료가 서로 어떻게 이어지는지 한눈에 봅니다. 상자를 누르면 연결된 항목이 강조되고 파일 미리보기가 열립니다.</div>
+          <svg id="net-svg" viewBox="0 0 1200 720"></svg>
+        </div>
+      </section>
+    </main>
+    <aside class="drawer" id="preview-drawer">
+      <div class="drawer-head">
+        <span id="drawer-title" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">파일 미리보기</span>
+        <button class="btn" id="drawer-close">닫기</button>
+      </div>
+      <div class="drawer-body" id="drawer-body">항목을 누르면 내용이 여기에 표시됩니다.</div>
+    </aside>
+  </div>
+  <script>
+    const DATA = {"generatedAt":"2026-12-02 00:34 KST","counts":{"stagesTotal":19,"stagesOk":19,"stagesStale":0,"stagesBroken":0,"refsTotal":6,"refsConnected":2,"refsPending":1,"refsDisconnected":3,"dormantScripts":20,"blogUnusedData":3},"stages":[{"id":"Y1","code":"Y1","title":"매일 자동 수집","domain":"youtube","kind":"step","when":"매일 새벽 자동 루프(또는 수동 실행) 시 자동 실행","approval":"완전 자동 (실패 시 아침 브리핑 경고)","skills":[],"dataInputs":[{"path":"data/youtube/catalog.json","label":"채널 영상 목록"},{"path":"data/youtube/market-demand.json","label":"경쟁 채널·키워드"},{"path":"data/youtube/packaging-case-sources.json","label":"이웃 채널 사례 출처"}],"dataOutputs":[{"path":"data/youtube/analytics-latest.json","label":"최신 조회·유입·검색어"},{"path":"data/youtube/studio-metrics.json","label":"스튜디오 28일·90일 지표"},{"path":"data/youtube/studio-first7d.json","label":"공개 첫 7일 노출·클릭률"},{"path":"data/youtube/studio-ab-tests.json","label":"A/B 테스트 실행 목록"},{"path":"data/youtube/studio-research.json","label":"스튜디오 조사 우수 후보"},{"path":"data/youtube/korean-trends.json","label":"국내·해외 한국 화제 14일"},{"path":"data/youtube/packaging-cases.json","label":"썸네일·제목 사례집"},{"path":"data/youtube/next-episode-input.md","label":"다음 기획 입력 요약 1장"},{"path":"data/youtube/daily-loop.json","label":"매일 루프 실행 기록"}],"refsAndRules":[{"path":"knowledge/data-consumption-map.md","label":"데이터 소비 지도"},{"path":"knowledge/youtube-operations.md","label":"유튜브 운영 지도"}],"scripts":[{"path":"scripts/daily-loop.mjs","label":"매일 자동 루프"},{"path":"scripts/next-episode-input.mjs","label":"다음 기획 입력 생성"},{"path":"scripts/korean-trends.mjs","label":"트렌드 수집"},{"path":"scripts/collect-packaging-cases.mjs","label":"사례집 자동 수집"}],"status":"ok","reasons":[]},{"id":"Y2","code":"Y2","title":"기획·소재 고르기","domain":"youtube","kind":"step","when":"새 에피소드 기획을 시작할 때","approval":"AI 제안 후 대표님 소재 선택","skills":[{"path":".agents/skills/episode-planning/SKILL.md","label":"episode-planning"}],"dataInputs":[{"path":"data/youtube/next-episode-input.md","label":"다음 기획 입력 1장"},{"path":"data/youtube/market-demand.json","label":"경쟁 채널·기회 점수"},{"path":"data/youtube/audience-dna.json","label":"시청자 댓글 고민 순위"},{"path":"data/youtube/korean-trends.json","label":"국내·해외 한국 화제"},{"path":"data/youtube/studio-research.json","label":"스튜디오 조사 후보"},{"path":"data/youtube/idea-board-history.json","label":"기출 소재·단어 이력"},{"path":"data/youtube/pitch-log.json","label":"피치 채택·폐기 이력"}],"dataOutputs":[{"path":"data/youtube/idea-board-history.json","label":"선택 소재 등록"},{"path":"data/youtube/pitch-log.json","label":"피치 검증 기록"}],"refsAndRules":[{"path":"knowledge/youtube-operations.md","label":"유튜브 운영 지도"},{"path":"knowledge/channel-data-snapshot.md","label":"채널 데이터 현황"}],"scripts":[{"path":"scripts/market-demand.mjs","label":"경쟁·시장 수요"},{"path":"scripts/pitch-log.mjs","label":"피치 기록"}],"status":"ok","reasons":[]},{"id":"Y3","code":"Y3","title":"비교 시트·대본 작성","domain":"youtube","kind":"step","when":"소재 확정 후 제목·썸네일·대본을 잡을 때","approval":"초안 작성 (Y3-검수 통과 후 승인 요청)","skills":[{"path":".agents/skills/episode-planning/SKILL.md","label":"episode-planning"}],"dataInputs":[{"path":"data/youtube/packaging-cases.json","label":"제목·썸네일 사례집"},{"path":"data/youtube/outlier-reports","label":"합친 아웃라이어 리포트"},{"path":"data/youtube/narration-fix-pairs.json","label":"대표님 고친 말 짝"},{"path":"data/youtube/speech-patterns.json","label":"한국어 말투 실측"},{"path":"data/youtube/creator-study","label":"대표님 발음 과외방"},{"path":"data/youtube/thumb-feed-cache.json","label":"검색 피드 비교 캐시"}],"dataOutputs":[{"path":"data/youtube/transform-sheets","label":"비교 시트 저장소"}],"refsAndRules":[{"path":"knowledge/playbooks/comparison-sheet-playbook.md","label":"비교 시트 지침"},{"path":"knowledge/creator-voice-card.md","label":"대표님 말하기 결 카드"},{"path":"knowledge/pedagogy-toolbox-2026-11-26.md","label":"6개 채널 설명 도구"},{"path":"knowledge/script-rules.md","label":"대본·나레이션 규칙"},{"path":"knowledge/thumbnail-strategy.md","label":"썸네일 전략"},{"path":"knowledge/click-references.md","label":"클릭 사례 모음"}],"scripts":[{"path":"scripts/transform-sheet.mjs","label":"비교 시트 생성·검사"},{"path":"scripts/packaging-cases.mjs","label":"사례집 조회"}],"status":"ok","reasons":[]},{"id":"Y3_REVIEW","code":"Y3-검수","title":"시트·대본 검수 (승인 관문 1)","domain":"youtube","kind":"gate","when":"비교 시트·대본 초안 직후, 대표님께 승인 올리기 전","approval":"자동 바닥선 검사 + 백지 눈 1회 검수 → 대표님 시트 승인","skills":[{"path":".agents/skills/slop-rewrite/SKILL.md","label":"slop-rewrite (71규칙)"},{"path":".agents/skills/blind-review/SKILL.md","label":"blind-review (백지 눈 1회)"}],"dataInputs":[{"path":"data/youtube/transform-sheets","label":"검수 대상 비교 시트"},{"path":"data/youtube/narration-fix-pairs.json","label":"대표님 고친 말 짝"},{"path":"data/youtube/speech-patterns.json","label":"말투 비교 기준"}],"dataOutputs":[{"path":"data/youtube/transform-sheets","label":"시트 blindReview·승인 상태"}],"refsAndRules":[{"path":"knowledge/playbooks/comparison-sheet-playbook.md","label":"비교 시트 지침"},{"path":"knowledge/creator-voice-card.md","label":"대표님 말하기 결 카드"}],"scripts":[{"path":"scripts/check-banned-terms.mjs","label":"금지어·전문용어 검사"},{"path":"scripts/check-narration-naturalness.mjs","label":"말투 자연스러움 비교"},{"path":"scripts/narration-tells.mjs","label":"짚은 티·고침 짝 검사"},{"path":"scripts/check-sameness.mjs","label":"소재·단어 중복 검사"},{"path":"scripts/transform-sheet.mjs","label":"시트 규칙·사례 편중 검사"}],"checks":["FACT-CHECK.md 표 선행 여부","AI 티 71규칙 (slop-rewrite) 점검","금지어·학술 전문용어 차단","한국어 말투 자연스러움 비교","짚은 티 7기준·대표님 고침 짝 대조","기출 소재·단어·사례집 편중 경고","백지 눈 7가지 기준 1회 검수 (blind-review)","트렌드 검토(trendRef) 기록 확인","대표님 비교 시트 최종 승인"],"status":"ok","reasons":[]},{"id":"Y4","code":"Y4","title":"화면·음성·영상 제작","domain":"youtube","kind":"step","when":"Gate 1(비교 시트) 대표님 승인 완료 직후","approval":"제작 완료 후 Y4-검수(승인 관문 2)로 정지","skills":[{"path":".agents/skills/episode-planning/SKILL.md","label":"episode-planning (제작 절)"}],"dataInputs":[{"path":"data/youtube/transform-sheets","label":"승인된 비교 시트"},{"path":"data/youtube/outlier-frames","label":"연출 캡처 참고","optional":true}],"dataOutputs":[],"refsAndRules":[{"path":"knowledge/VIDEO_WORKFLOW.md","label":"영상 제작 표준 10단계"},{"path":"knowledge/hyperframes-prompting.md","label":"HyperFrames 연출 기준"},{"path":"knowledge/composition-rules.md","label":"화면 컴포지션 규칙"},{"path":"knowledge/production-rules.md","label":"제작·글자·음성 규칙"},{"path":"knowledge/video-effects-toolbox-2026-11-23.md","label":"영상 효과 50가지"},{"path":"knowledge/free-generation-tools.md","label":"무료 생성 도구·우선순위"},{"path":"knowledge/google-ai-studio-prompting.md","label":"구글 AI 프롬프트 기준"}],"scripts":[{"path":"scripts/generate-aistudio-image.mjs","label":"AI Studio 이미지 생성"},{"path":"scripts/generate-aistudio-speech.mjs","label":"음성(TTS) 생성"},{"path":"scripts/generate-aistudio-music.mjs","label":"배경음악 생성"},{"path":"scripts/generate-aistudio-video.mjs","label":"영상 클립 생성"}],"status":"ok","reasons":[]},{"id":"Y4_REVIEW","code":"Y4-검수","title":"렌더 전 검수 (승인 관문 2)","domain":"youtube","kind":"gate","when":"HyperFrames 구성·음성·이미지 완성 후 최종 렌더 직전","approval":"자동 4종 검사 통과 후 대표님 명시 승인 시에만 렌더","skills":[],"dataInputs":[],"dataOutputs":[],"refsAndRules":[{"path":"knowledge/VIDEO_WORKFLOW.md","label":"영상 제작 표준 9단계"},{"path":"knowledge/composition-rules.md","label":"쇼츠 34px·상하 띠 기준"},{"path":"knowledge/youtube-operations.md","label":"워터마크 0px·금지어 안전선"}],"scripts":[{"path":"scripts/watermark-crop.mjs","label":"워터마크 4모서리 확인"},{"path":"scripts/check-text-layout.mjs","label":"화면 글자·여백 검사"},{"path":"scripts/production-gate.mjs","label":"음성·컷 싱크 관문"},{"path":"scripts/check-banned-terms.mjs","label":"금지어 검사"}],"checks":["AI 이미지·영상 4모서리 워터마크 0px","쇼츠 상단 0.5초 훅·아래 정보 띠·글자 34px+","음성 낭독 길이↔컷 길이 예산 일치","금지어·화면 글자 레이아웃 검사","HyperFrames 구조 검사 (hyperframes check)","대표님 명시 승인 후 최종 렌더"],"status":"ok","reasons":[]},{"id":"Y5_REVIEW","code":"Y5-검수","title":"업로드 전 검수 (승인 관문 3)","domain":"youtube","kind":"gate","when":"렌더 완료 후 업로드 패키지를 묶고 유튜브에 올리기 직전","approval":"목차↔실제 시간 대조 + AI 표시·재생목록 확인 → 대표님 업로드 승인","skills":[],"dataInputs":[{"path":"data/youtube/transform-sheets","label":"제목·설명·고정댓글 원본"}],"dataOutputs":[],"refsAndRules":[{"path":"knowledge/youtube-operations.md","label":"업로드 안전선"}],"scripts":[{"path":"scripts/package-from-sheet.mjs","label":"시트→패키지+목차 시간 대조"},{"path":"scripts/build-upload-package.mjs","label":"업로드 패키지 조립"}],"checks":["설명란 목차 시간↔실제 영상 timeline.json 대조","AI 사용 표시(containsSyntheticMedia: true) 확인","형식별 기본 재생목록 연결 확인","대표님 최종 업로드 승인"],"status":"ok","reasons":[]},{"id":"Y5","code":"Y5","title":"예약·업로드·사후 마무리","domain":"youtube","kind":"step","when":"Gate 3(업로드) 대표님 최종 승인 직후","approval":"예약·업로드 후 사후 7단계 자동 마무리 (롱폼은 3쌍 A/B 테스트)","skills":[{"path":".agents/skills/publish-wrapup/SKILL.md","label":"publish-wrapup"}],"dataInputs":[{"path":"data/youtube/publish-rules.json","label":"공개 간격 규칙"},{"path":"data/youtube/after-publish-done.json","label":"사후 처리 중복 방지"}],"dataOutputs":[{"path":"data/youtube/after-publish-done.json","label":"고정 댓글 게시 기록"},{"path":"data/youtube/catalog.json","label":"업로드 목록 갱신"}],"refsAndRules":[{"path":"knowledge/youtube-operations.md","label":"예약·A/B·AI 표시 규칙"}],"scripts":[{"path":"scripts/youtube-publisher.mjs","label":"자동 예약 단일 경로"},{"path":"scripts/studio-upload.mjs","label":"쇼츠 단건 업로드"},{"path":"scripts/post-publish-pipeline.mjs","label":"사후 고정 댓글·연결"}],"status":"ok","reasons":[]},{"id":"Y6","code":"Y6","title":"7일·28일 성과 정산","domain":"youtube","kind":"step","when":"영상 공개 후 7일·28일이 지났을 때 (매일 루프·정산 스킬)","approval":"실측 숫자 정산 후 Y2 기획 입력·기준선으로 자동 되먹임","skills":[{"path":".agents/skills/performance-settlement/SKILL.md","label":"performance-settlement"}],"dataInputs":[{"path":"data/youtube/views-7d.json","label":"공개 첫 7일 조회수"},{"path":"data/youtube/video-lifetime.json","label":"전체 기간·구독 수치"},{"path":"data/youtube/studio-first7d.json","label":"첫 7일 노출·클릭률"},{"path":"data/youtube/studio-ab-tests.json","label":"A/B 테스트 여부"},{"path":"data/youtube/retention","label":"시청 유지·이탈 곡선"}],"dataOutputs":[{"path":"data/youtube/baselines.json","label":"형식·지표별 기준선"},{"path":"data/youtube/success-patterns.json","label":"통한 요소 누적"},{"path":"data/youtube/transform-sheets","label":"시트 근거 기록 갱신"}],"refsAndRules":[{"path":"knowledge/style-experiments.md","label":"스타일 실험 기록"},{"path":"knowledge/rule-tiers.md","label":"규칙 세 층"}],"scripts":[{"path":"scripts/planning-outcome.mjs","label":"7일 성적 판정"},{"path":"scripts/sheet-outcomes.mjs","label":"비교 시트 정산"},{"path":"scripts/baseline.mjs","label":"기준선 갱신"},{"path":"scripts/success-patterns.mjs","label":"통한 요소 기록"}],"status":"ok","reasons":[]},{"id":"B1","code":"B1","title":"블로그 주제·검색량 보충","domain":"blog","kind":"step","when":"블로그 대기열이 6개 미만으로 줄거나 새 주제를 넣을 때","approval":"검색 수요·구글 색인 실측 확인 후 대기열 추가","skills":[],"dataInputs":[{"path":"data/blog/sources","label":"옛 서치 콘솔 검색어"},{"path":"data/blog/search-console.json","label":"구글 색인·노출 실측"},{"path":"data/blog/tech-posts.json","label":"기존 발행 글 목록"}],"dataOutputs":[{"path":"data/blog/tech-queue.json","label":"발행 대기열"}],"refsAndRules":[{"path":"knowledge/playbooks/blog-operations.md","label":"블로그 운영 지침"},{"path":"knowledge/blog-seo-affiliate-research-2026-11-26.md","label":"블로그 SEO 실증 자료집"}],"scripts":[{"path":"scripts/blog/keyword-volume.mjs","label":"네이버 월 검색량 조회"}],"status":"ok","reasons":[]},{"id":"B2","code":"B2","title":"블로그 초안·대표 이미지 작성","domain":"blog","kind":"step","when":"월·수·금 자동 실행(또는 수동 실행) 시 대기열 1건을 꺼낼 때","approval":"초안·쿠팡 링크·대표 이미지 생성 후 B2-검수로 전달","skills":[],"dataInputs":[{"path":"data/blog/tech-queue.json","label":"발행 대기열"},{"path":"data/blog/tech-posts.json","label":"같은 갈래 내부 링크 후보"}],"dataOutputs":[{"path":"data/blog/drafts","label":"블로그 초안 보관"}],"refsAndRules":[{"path":"scripts/blog/prompts/tech-post.md","label":"블로그 글쓰기 지침"},{"path":"knowledge/playbooks/blog-operations.md","label":"블로그 운영 지침"}],"scripts":[{"path":"scripts/blog/write-tech-post.mjs","label":"초안 작성"},{"path":"scripts/blog/hero-image.mjs","label":"대표 이미지 생성"},{"path":"scripts/blog/hero-stage.mjs","label":"대표 이미지 합성"},{"path":"scripts/blog/coupang-partners.mjs","label":"쿠팡 링크·대가 문구"}],"status":"ok","reasons":[]},{"id":"B2_REVIEW","code":"B2-검수","title":"발행 전 2중 검수","domain":"blog","kind":"review","when":"블로그 초안 생성 직후, 블로거에 올리기 직전","approval":"자동 규칙 검사(3연속 실패 시 자동 멈춤) + 독자 눈 검수","skills":[{"path":".agents/skills/slop-rewrite/SKILL.md","label":"slop-rewrite (71규칙 참고)"}],"dataInputs":[{"path":"data/blog/drafts","label":"검수 대상 초안"},{"path":"data/blog/tech-posts.json","label":"내부 링크 유효성 대조"}],"dataOutputs":[{"path":"data/blog/tech-paused.json","label":"3연속 실패 시 멈춤 기록"}],"refsAndRules":[{"path":"knowledge/playbooks/blog-operations.md","label":"블로그 정책·안전선"}],"scripts":[{"path":"scripts/blog/check-post.mjs","label":"금지어·링크·AI 티·출처 검사"},{"path":"scripts/blog/reader-review.mjs","label":"독자 눈 검수"}],"checks":["금지어·대가성 문구·출처 유효성 검사","같은 갈래 내부 링크 존재·개수 검사","AI 티 71규칙 바닥선 검사","3연속 실패 시 자동 발행 즉시 멈춤","독자 눈 검수 (reader-review)"],"status":"ok","reasons":[]},{"id":"B3","code":"B3","title":"블로그 자동 발행","domain":"blog","kind":"step","when":"B2-검수 통과 및 멈춤 상태가 아닐 때(월·수·금 무인 실행)","approval":"완전 자동 발행 (멈춤 상태면 즉시 중단)","skills":[],"dataInputs":[{"path":"data/blog/tech-paused.json","label":"멈춤 여부 확인"},{"path":"data/blog/blogs.json","label":"블로그 계정·ID 정보"}],"dataOutputs":[{"path":"data/blog/tech-posts.json","label":"발행 완료 목록"},{"path":"data/blog/tech-runs.json","label":"실행 결과 이력"}],"refsAndRules":[{"path":"knowledge/playbooks/blog-operations.md","label":"블로그 운영 지침"}],"scripts":[{"path":"scripts/blog/tech-run.mjs","label":"무인 발행 실행기"},{"path":"scripts/blog/publish-post.mjs","label":"블로거 API 발행"},{"path":"scripts/blog/blogger-image-upload.mjs","label":"이미지 업로드"},{"path":"scripts/blog/blogger-post-settings.mjs","label":"발행 글 설정"}],"status":"ok","reasons":[]},{"id":"B4","code":"B4","title":"구글 색인·쿠팡 실적 수집","domain":"blog","kind":"step","when":"무인 실행마다 또는 수동 수집 시","approval":"실측 수집 후 아침 브리핑과 B1 주제 선정에 반영","skills":[],"dataInputs":[{"path":"data/blog/tech-posts.json","label":"발행 글 주소 목록"}],"dataOutputs":[{"path":"data/blog/search-console.json","label":"구글 색인·노출·클릭"},{"path":"output/blog/private/coupang-reports.json","label":"쿠팡 실적 (비공개 드라이브)","optional":true}],"refsAndRules":[{"path":"knowledge/playbooks/blog-operations.md","label":"색인 벽·실적 기준"}],"scripts":[{"path":"scripts/blog/search-console.mjs","label":"구글 서치 콘솔 수집"},{"path":"scripts/blog/coupang-reports.mjs","label":"쿠팡 실적 수집"},{"path":"scripts/blog/blog-status.mjs","label":"브리핑 상태 요약"}],"status":"ok","reasons":[]},{"id":"B4_REVIEW","code":"B4-검수","title":"주간 3대 경고 점검 (승인 관문)","domain":"blog","kind":"gate","when":"주 1회(7일마다) 또는 아침 브리핑 경고 점검 알림 시","approval":"경고 감지 시 자동 발행 즉시 정지 → 대표님 승인 전 재개 금지","skills":[],"dataInputs":[{"path":"data/blog/signal-checks.json","label":"서치 콘솔·애드센스·쿠팡 점검표"}],"dataOutputs":[{"path":"data/blog/tech-paused.json","label":"경고 시 멈춤 상태 기록"}],"refsAndRules":[{"path":"knowledge/playbooks/blog-operations.md","label":"유튜브와 동일 애드센스 보호"}],"scripts":[{"path":"scripts/blog/blog-status.mjs","label":"7일 경과·경고 판정"},{"path":"scripts/blog/blog-store.mjs","label":"멈춤 상태 저장"}],"checks":["구글 서치 콘솔 직접 조치·보안 문제 점검","구글 애드센스 정책 센터 위반·제한 점검","쿠팡 파트너스 공지·이메일 경고 점검","경고 시 즉시 멈춤 (유튜브 동일 애드센스 보호 · 승인 전 재개 금지)"],"status":"ok","reasons":[]},{"id":"C1","code":"C1","title":"커뮤니티 퀴즈·투표·설문 초안","domain":"community","kind":"step","when":"주 2~3회 분량 커뮤니티 게시물 초안을 묶어 만들 때","approval":"승인 대기(approved: false) 상태로 보관함에 저장","skills":[],"dataInputs":[{"path":"data/youtube/audience-dna.json","label":"시청자 고민 소재","optional":true}],"dataOutputs":[{"path":"data/youtube/community-posts.json","label":"커뮤니티 독립 보관함"}],"refsAndRules":[{"path":"knowledge/decisions/2026-11-24-community-posts-workflow.md","label":"커뮤니티 독립 운영안"}],"scripts":[],"status":"ok","reasons":[]},{"id":"C1_REVIEW","code":"C1-검수","title":"커뮤니티 안전선·일괄 승인","domain":"community","kind":"gate","when":"커뮤니티 게시물 초안 묶음이 준비되었을 때","approval":"내부 번호·금지어·글자 수·이미지·중복 자동 차단 → 대표님 일괄 승인","skills":[],"dataInputs":[{"path":"data/youtube/community-posts.json","label":"승인 대기 게시물"}],"dataOutputs":[{"path":"data/youtube/community-posts.json","label":"승인 완료(approved: true)"}],"refsAndRules":[{"path":"knowledge/decisions/2026-11-24-community-posts-workflow.md","label":"커뮤니티 안전 가드"}],"scripts":[{"path":"scripts/post-publish-pipeline.mjs","label":"게시 전 안전 가드 검사"},{"path":"scripts/banned-terms.mjs","label":"금지어 검사"}],"checks":["내부 번호(EP) 노출 차단","금지어·전문용어 차단","형식별 글자 수·이미지 파일 존재 확인","24시간 만료·중복 게시 방지","대표님 일괄 승인 (approved: true)"],"status":"ok","reasons":[]},{"id":"C2","code":"C2","title":"커뮤니티 자동 게시·성과 확인","domain":"community","kind":"step","when":"승인된 게시물이 있고 예약 시각에 도달했을 때","approval":"스튜디오 크롬 자동 게시 + 실제 노출 확인 (4주 뒤 성과 정산)","skills":[],"dataInputs":[{"path":"data/youtube/community-posts.json","label":"승인된 게시물"}],"dataOutputs":[{"path":"data/youtube/community-posts.json","label":"게시 완료·상태 기록"}],"refsAndRules":[{"path":"knowledge/decisions/2026-11-24-community-posts-workflow.md","label":"4주 시험 정산 기준"}],"scripts":[{"path":"scripts/post-publish-pipeline.mjs","label":"스튜디오 자동 게시"}],"status":"ok","reasons":[]},{"id":"S_REVIEW","code":"S-검수","title":"공통 규칙·저장·위키 건강 점검","domain":"system","kind":"review","when":"저장(커밋) 시 · 테스트 시 · 14일 주기 위키 점검 시","approval":"자동 차단(줄 수·깨진 링크·양쪽 스킬 일치·가짜 숫자) + 14일 정리 초안","skills":[{"path":".agents/skills/wiki-maintenance/SKILL.md","label":"wiki-maintenance"}],"dataInputs":[{"path":"knowledge/wiki-maintenance-state.json","label":"마지막 위키 정리일"},{"path":"knowledge/data-consumption-map.md","label":"데이터 소비 지도"}],"dataOutputs":[{"path":"knowledge/workflow-map/README.md","label":"전체 연결 지도 허브","optional":true}],"refsAndRules":[{"path":"AGENTS.md","label":"공통 운영 지도 (190줄 상한)"},{"path":"knowledge/index.md","label":"지식 전체 목차"}],"scripts":[{"path":"scripts/commit-guard.mjs","label":"저장 전 안전 검사"},{"path":"scripts/lint-knowledge.mjs","label":"지식·스킬 거버넌스 검사"},{"path":"scripts/tests/data-consumption-map.test.mjs","label":"데이터 소비 지도 시험"},{"path":"scripts/loop-health.mjs","label":"루프·위생 화재경보기"}],"checks":["AGENTS.md 190줄·22KB·실수 정원 10개 상한","스킬 260줄 이하·양쪽 AI(.agents/.claude) 일치","knowledge 깨진 링크·핵심 고아 문서 0건","가짜 성과 숫자·과장 완료 표현 저장 차단","14일 주기 위키 정리 도래 확인"],"status":"ok","reasons":[]}],"refs":[{"id":"anthropic_intro.mp4","relPath":"public/reference/anthropic_intro.mp4","kind":"file","searchTokens":["anthropic_intro.mp4"],"status":"connected","usedIn":["knowledge/thumbnail-strategy.md"]},{"id":"pedagogy-6channels-2026-11-26","relPath":"public/reference/pedagogy-6channels-2026-11-26","kind":"folder","searchTokens":["pedagogy-6channels-2026-11-26"],"status":"connected","usedIn":["knowledge/pedagogy-toolbox-2026-11-26.md"]},{"id":"Kallaway_유튜브성장_스토리텔링_연출벤치마킹","relPath":"public/reference/analysis_reference/분석완료/Kallaway_유튜브성장_스토리텔링_연출벤치마킹","kind":"folder","searchTokens":["Kallaway_유튜브성장_스토리텔링_연출벤치마킹","Kallaway"],"status":"pending-memo","usedIn":[]},{"id":"anthropic_intro.gif","relPath":"public/reference/anthropic_intro.gif","kind":"file","searchTokens":["anthropic_intro.gif"],"status":"disconnected","usedIn":[]},{"id":"blog-benchmarks-2026-11-28","relPath":"public/reference/blog-benchmarks-2026-11-28","kind":"folder","searchTokens":["blog-benchmarks-2026-11-28"],"status":"disconnected","usedIn":[]},{"id":"영상편집에 관한 분석 자료","relPath":"public/reference/analysis_reference/영상편집에 관한 분석 자료","kind":"folder","searchTokens":["영상편집에 관한 분석 자료","영상편집_"],"status":"disconnected","usedIn":[]}],"dormantScripts":[{"file":"scripts/analyze-bgm.mjs","ageDays":75,"reason":"package.json·스크립트·테스트 어디서도 미참조(75일 전 수정)"},{"file":"scripts/build-ep18-subtitles.mjs","ageDays":74,"reason":"일회성 과거 에피소드 스크립트(참조 0곳, 74일 전 수정)"},{"file":"scripts/build-ep19-index-html.mjs","ageDays":72,"reason":"일회성 과거 에피소드 스크립트(참조 0곳, 72일 전 수정)"},{"file":"scripts/build-ep19-subtitles.mjs","ageDays":72,"reason":"일회성 과거 에피소드 스크립트(참조 0곳, 72일 전 수정)"},{"file":"scripts/build-ep20-index-html.mjs","ageDays":72,"reason":"일회성 과거 에피소드 스크립트(참조 0곳, 72일 전 수정)"},{"file":"scripts/build-ep20-subtitles.mjs","ageDays":72,"reason":"일회성 과거 에피소드 스크립트(참조 0곳, 72일 전 수정)"},{"file":"scripts/build-ep22-subtitles.mjs","ageDays":46,"reason":"일회성 과거 에피소드 스크립트(참조 0곳, 46일 전 수정)"},{"file":"scripts/build-multilingual-subtitles.mjs","ageDays":74,"reason":"package.json·스크립트·테스트 어디서도 미참조(74일 전 수정)"},{"file":"scripts/check-youtube-api-key.mjs","ageDays":110,"reason":"package.json·스크립트·테스트 어디서도 미참조(110일 전 수정)"},{"file":"scripts/extract-ep16-captions.mjs","ageDays":73,"reason":"package.json·스크립트·테스트 어디서도 미참조(73일 전 수정)"},{"file":"scripts/extract-ep17-captions.mjs","ageDays":74,"reason":"package.json·스크립트·테스트 어디서도 미참조(74일 전 수정)"},{"file":"scripts/extract-ep18-captions.mjs","ageDays":74,"reason":"package.json·스크립트·테스트 어디서도 미참조(74일 전 수정)"},{"file":"scripts/extract-ep19-captions.mjs","ageDays":72,"reason":"package.json·스크립트·테스트 어디서도 미참조(72일 전 수정)"},{"file":"scripts/extract-ep20-captions.mjs","ageDays":72,"reason":"package.json·스크립트·테스트 어디서도 미참조(72일 전 수정)"},{"file":"scripts/find-syntax-error.mjs","ageDays":94,"reason":"package.json·스크립트·테스트 어디서도 미참조(94일 전 수정)"},{"file":"scripts/gen-ep20-translations.mjs","ageDays":72,"reason":"일회성 과거 에피소드 스크립트(참조 0곳, 72일 전 수정)"},{"file":"scripts/generate-core-pass-sfx.mjs","ageDays":111,"reason":"package.json·스크립트·테스트 어디서도 미참조(111일 전 수정)"},{"file":"scripts/generate-ep18-html.mjs","ageDays":74,"reason":"package.json·스크립트·테스트 어디서도 미참조(74일 전 수정)"},{"file":"scripts/sheet-thumbs1.mjs","ageDays":15,"reason":"package.json·스크립트·테스트 어디서도 미참조(15일 전 수정)"},{"file":"scripts/sheet-thumbs3.mjs","ageDays":15,"reason":"package.json·스크립트·테스트 어디서도 미참조(15일 전 수정)"}],"blogUnusedData":["benchmarks","english-drafts","english-posts.json"],"dataMapAudit":{"missingInMap":[],"unusedGrade":["studio-research-raw.json(없음)","outlier-comments/(표시만)","script-insights/(표시만)","snapshots/(없음)","studio-browser-profile/(없음)","studio-debug.png(없음)"],"missingConsumers":[]}};
+    mermaid.initialize({ startOnLoad: false, securityLevel: 'loose', theme: 'default' });
+    const renderActiveFlow = () => {
+      const activeSlot = document.querySelector('#panel-flow .flow-slot.active pre.mermaid:not([data-processed])');
+      if (activeSlot) mermaid.run({ nodes: [activeSlot] });
+    };
+    let scale = 1;
+    const applyZoom = () => document.querySelectorAll('.zoom-wrap').forEach((el) => { el.style.transform = 'scale(' + scale + ')'; });
+    document.getElementById('zoom-in').onclick = () => { scale = Math.min(2.4, +(scale + 0.2).toFixed(1)); applyZoom(); };
+    document.getElementById('zoom-out').onclick = () => { scale = Math.max(0.5, +(scale - 0.2).toFixed(1)); applyZoom(); };
+    document.getElementById('zoom-reset').onclick = () => { scale = 1; applyZoom(); };
+
+    const esc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    const drawer = document.getElementById('preview-drawer');
+    const drawerTitle = document.getElementById('drawer-title');
+    const drawerBody = document.getElementById('drawer-body');
+    document.getElementById('drawer-close').onclick = () => drawer.classList.remove('open');
+
+    function renderJsonNode(val, key, depth) {
+      if (val === null || typeof val !== 'object') {
+        return '<div class="json-leaf">' + (key !== null ? '<b>' + esc(key) + ':</b> ' : '') + esc(JSON.stringify(val)) + '</div>';
+      }
+      const isArr = Array.isArray(val);
+      const entries = isArr ? val.map((v, i) => [i, v]) : Object.entries(val);
+      const label = (key !== null ? '<b>' + esc(key) + '</b> ' : '') + (isArr ? '[항목 ' + entries.length + '개]' : '{키 ' + entries.length + '개}');
+      const openAttr = depth < 2 ? ' open' : '';
+      return '<details' + openAttr + '><summary>' + label + '</summary>'
+        + entries.slice(0, 80).map(([k, v]) => renderJsonNode(v, k, depth + 1)).join('')
+        + (entries.length > 80 ? '<div class="json-leaf">… 외 ' + (entries.length - 80) + '개 생략</div>' : '')
+        + '</details>';
+    }
+
+    async function openFilePreview(relPath) {
+      drawer.classList.add('open');
+      drawerTitle.textContent = relPath;
+      drawerBody.innerHTML = '불러오는 중...';
+      if (location.protocol === 'file:') {
+        drawerBody.innerHTML = '<div class="json-summary"><b>파일 미리보기는 대시보드 서버에서 열 때 작동합니다.</b><br/><br/><a href="http://localhost:3001/workflow-map" target="_blank">http://localhost:3001/workflow-map 에서 열기</a></div>';
+        return;
+      }
+      try {
+        const res = await fetch('/api/workflow-map/file?path=' + encodeURIComponent(relPath));
+        const info = await res.json();
+        if (!res.ok) { drawerBody.innerHTML = '<div style="color:#dc2626">' + esc(info.error || '열 수 없음') + '</div>'; return; }
+        if (info.kind === 'markdown') {
+          const html = window.marked ? window.marked.parse(info.content || '') : '<pre>' + esc(info.content) + '</pre>';
+          drawerBody.innerHTML = '<div class="json-summary">문서 미리보기 · ' + info.lines + '줄</div><div class="md-preview">' + html + '</div>';
+        } else if (info.kind === 'json') {
+          const s = info.summary || {};
+          drawerBody.innerHTML = '<div class="json-summary"><b>JSON 요약</b> · 유형: ' + esc(s.type) + (s.count != null ? ' · 항목 ' + s.count + '개' : '') + (s.updatedAt ? ' · 갱신 ' + esc(s.updatedAt) : '') + '</div>'
+            + '<div class="json-tree">' + renderJsonNode(info.data, null, 0) + '</div>';
+        } else if (info.kind === 'dir') {
+          drawerBody.innerHTML = '<div class="json-summary">폴더 안 파일 ' + info.entries.length + '개 (누르면 바로 열림)</div>'
+            + info.entries.map((e) => '<button class="dir-item" data-path="' + esc(e.path) + '">' + (e.isDir ? '📁 ' : '📄 ') + esc(e.name) + '</button>').join('');
+          drawerBody.querySelectorAll('.dir-item').forEach((b) => { b.onclick = () => openFilePreview(b.dataset.path); });
+        } else {
+          drawerBody.innerHTML = '<div class="json-summary"><b>코드 요약:</b> ' + esc(info.description || '상단 설명 없음') + ' (' + info.lines + '줄)</div><pre style="white-space:pre-wrap;font-size:11px;background:#f8fafc;padding:8px;border-radius:6px;">' + esc(info.content) + '</pre>';
+        }
+      } catch (err) {
+        drawerBody.innerHTML = '<div style="color:#dc2626">불러오기 실패: ' + esc(err.message) + '</div>';
+      }
+    }
+
+    // 1) 카드 보드 렌더링
+    (function buildCards() {
+      const cols = [
+        ['youtube', '유튜브 흐름 (Y1~Y6 + 3대 검수)'],
+        ['blog', '블로그 흐름 (B1~B4 + 2중 검수)'],
+        ['community', '커뮤니티 흐름 (C1~C2 + 검수)'],
+        ['system', '공통 시스템 안전선 (S-검수)'],
+      ];
+      const board = document.getElementById('cards-board');
+      board.innerHTML = cols.map(([dom, title]) => {
+        const items = DATA.stages.filter((s) => s.domain === dom);
+        return '<div class="col"><h3>' + esc(title) + '</h3>' + items.map((s) => {
+          const cls = s.status !== 'ok' ? s.status : s.kind;
+          const badge = s.status === 'broken' ? '🔴 끊김' : s.status === 'stale' ? '🟠 점검' : '🟢 정상';
+          const chipHtml = [
+            ...s.skills.map((x) => '<button class="chip skill" data-path="' + esc(x.path) + '">스킬: ' + esc(x.label) + '</button>'),
+            ...s.scripts.map((x) => '<button class="chip tool" data-path="' + esc(x.path) + '">도구: ' + esc(x.label) + '</button>'),
+            ...s.dataInputs.map((x) => '<button class="chip data" data-path="' + esc(x.path) + '">입력: ' + esc(x.label) + '</button>'),
+            ...s.dataOutputs.map((x) => '<button class="chip data" data-path="' + esc(x.path) + '">출력: ' + esc(x.label) + '</button>'),
+            ...s.refsAndRules.map((x) => '<button class="chip rule" data-path="' + esc(x.path) + '">규칙: ' + esc(x.label) + '</button>'),
+          ].join('');
+          const checksHtml = s.checks && s.checks.length
+            ? '<ul class="checklist">' + s.checks.map((c) => '<li>' + esc(c) + '</li>').join('') + '</ul>' : '';
+          return '<div class="card ' + cls + '"><div class="card-head"><span>' + esc(s.code + ' ' + s.title) + '</span><span>' + badge + '</span></div>'
+            + '<div class="card-meta"><b>언제:</b> ' + esc(s.when) + '<br/><b>승인:</b> ' + esc(s.approval) + '</div>'
+            + checksHtml + '<div class="chips">' + chipHtml + '</div></div>';
+        }).join('') + '</div>';
+      }).join('');
+      const orphans = document.getElementById('cards-orphans');
+      const disRefs = DATA.refs.filter((r) => r.status !== 'connected');
+      orphans.innerHTML = '<div class="col"><h3>🔴 미연결·주의 구역 (참고자료 ' + disRefs.length + ' · 미참조 도구 ' + DATA.dormantScripts.length + ')</h3><div class="chips">'
+        + disRefs.map((r) => '<button class="chip rule" data-path="' + esc(r.relPath) + '">' + (r.status === 'pending-memo' ? '🟠 대기: ' : '🔴 미연결: ') + esc(r.id) + '</button>').join('')
+        + DATA.dormantScripts.map((d) => '<button class="chip tool" data-path="' + esc(d.file) + '">' + esc(d.file) + '</button>').join('')
+        + '</div></div>';
+      document.getElementById('panel-cards').querySelectorAll('button.chip[data-path]').forEach((b) => {
+        b.onclick = () => openFilePreview(b.dataset.path);
+      });
+    })();
+
+    // 2) 마인드맵 내 파일 경로 클릭 → 미리보기 서랍
+    document.getElementById('panel-mindmap').addEventListener('click', (e) => {
+      const target = e.target.closest('code, foreignObject, text, tspan');
+      if (!target) return;
+      const txt = target.textContent || '';
+      const pathRe = new RegExp('((?:scripts|data|knowledge|\\.agents|public/reference)/[^\\s)]+|AGENTS\\.md)');
+      const m = txt.match(pathRe);
+      if (m) {
+        e.stopPropagation();
+        openFilePreview(m[1]);
+      }
+    });
+
+    // 3) 연결 관계망 그래프 (3열 SVG)
+    (function buildNetwork() {
+      const svg = document.getElementById('net-svg');
+      const ns = 'http://www.w3.org/2000/svg';
+      const el = (tag, attrs) => { const n = document.createElementNS(ns, tag); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); return n; };
+      const uniqueFiles = new Map();
+      const edges = [];
+      DATA.stages.forEach((s) => {
+        for (const item of [...s.dataInputs, ...s.dataOutputs]) {
+          if (!uniqueFiles.has(item.path)) uniqueFiles.set(item.path, {path: item.path, label: item.label, kind: 'data'});
+          edges.push([item.path, s.id]);
+        }
+        for (const item of [...s.skills, ...s.refsAndRules]) {
+          if (!uniqueFiles.has(item.path)) uniqueFiles.set(item.path, {path: item.path, label: item.label, kind: 'rule'});
+          edges.push([item.path, s.id]);
+        }
+      });
+      const leftNodes = [...uniqueFiles.values()].filter((x) => x.kind === 'data').slice(0, 22);
+      const midNodes = DATA.stages;
+      const rightNodes = [...uniqueFiles.values()].filter((x) => x.kind === 'rule').slice(0, 22);
+      const pos = new Map();
+      leftNodes.forEach((n, i) => pos.set(n.path, {x: 30, y: 24 + i * 30, w: 230, h: 24, label: n.label, path: n.path, fill: '#dcfce7', stroke: '#16a34a'}));
+      midNodes.forEach((s, i) => pos.set(s.id, {x: 470, y: 24 + i * 35, w: 250, h: 28, label: s.code + ' ' + s.title, path: s.scripts[0]?.path || '', fill: s.status === 'broken' ? '#fee2e2' : s.kind === 'gate' ? '#fef3c7' : '#dbeafe', stroke: '#2563eb'}));
+      rightNodes.forEach((n, i) => pos.set(n.path, {x: 920, y: 24 + i * 30, w: 250, h: 24, label: n.label, path: n.path, fill: '#fef3c7', stroke: '#d97706'}));
+
+      const edgeEls = [];
+      edges.forEach(([from, to]) => {
+        const a = pos.get(from); const b = pos.get(to);
+        if (!a || !b) return;
+        const x1 = a.x < b.x ? a.x + a.w : a.x;
+        const x2 = a.x < b.x ? b.x : b.x + b.w;
+        const line = el('line', {x1, y1: a.y + a.h / 2, x2, y2: b.y + b.h / 2, stroke: '#cbd5e1', 'stroke-width': '1.2'});
+        line.dataset.a = from; line.dataset.b = to;
+        svg.appendChild(line);
+        edgeEls.push(line);
+      });
+      for (const [key, n] of pos.entries()) {
+        const g = el('g', {style: 'cursor:pointer'});
+        g.appendChild(el('rect', {x: n.x, y: n.y, width: n.w, height: n.h, rx: 6, fill: n.fill, stroke: n.stroke, 'stroke-width': '1.3'}));
+        const t = el('text', {x: n.x + 8, y: n.y + n.h / 2 + 4, 'font-size': '11', fill: '#0f172a'});
+        t.textContent = n.label.slice(0, 24);
+        g.appendChild(t);
+        g.onclick = () => {
+          edgeEls.forEach((ln) => {
+            const hit = ln.dataset.a === key || ln.dataset.b === key;
+            ln.setAttribute('stroke', hit ? '#2563eb' : '#e2e8f0');
+            ln.setAttribute('stroke-width', hit ? '2.4' : '1');
+          });
+          if (n.path) openFilePreview(n.path);
+        };
+        svg.appendChild(g);
+      }
+    })();
+
+    // 탭 전환
+    document.querySelectorAll('.tab').forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll('.tab').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        const panel = document.getElementById('panel-' + btn.dataset.tab);
+        if (panel) panel.classList.add('active');
+        if (btn.dataset.tab === 'flow') renderActiveFlow();
+      };
+    });
+    document.querySelectorAll('.subbtn').forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll('.subbtn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.flow-slot').forEach((s) => s.classList.remove('active'));
+        btn.classList.add('active');
+        const slot = document.getElementById('flow-' + btn.dataset.flow);
+        if (slot) slot.classList.add('active');
+        renderActiveFlow();
+      };
+    });
+  </script>
+</body>
+</html>

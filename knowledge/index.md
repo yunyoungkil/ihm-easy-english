@@ -10,6 +10,7 @@
 - [블로그 운영 지침 (`tech.d40m.com`)](playbooks/blog-operations.md) — 쿠팡 블로그 주간 경고 점검, 멈춤·재개, 주제 보충 절차
 - [자율 브리핑 단일 원본](playbooks/briefing/00-autonomous-briefing.md) — 하루 1회 시작 브리핑·권한선·브레이크 기준 ([구현 명세](playbooks/briefing/01-implementation-spec.md))
 - [데이터 소비 지도](data-consumption-map.md) — 모은 데이터가 어느 기획·제작·판정에 쓰이는지, 빈틈과 고칠 순서
+- [전체 워크플로우·연결 지도 (마인드맵·순서도)](workflow-map/README.md) — 유튜브(Y1~Y6)·블로그(B1~B4)·커뮤니티(C1~C2)·검수 단계별 스킬·데이터·참고자료 연결과 끊김·멈춤 자동 표시
 - [채널 데이터 현황](channel-data-snapshot.md) — 롱폼 vs 쇼츠 실측, 성장 레버 판단 근거
 - [이번 달 작업 기록](logs/2026-11.md) — 2026년 11월 변경 이력 (10월: [logs/2026-10.md](logs/2026-10.md), 9월: [logs/2026-09.md](logs/2026-09.md))
 

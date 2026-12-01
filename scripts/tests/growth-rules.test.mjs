@@ -15,6 +15,7 @@ import {
   kstDateOf,
   latestImpressions,
   needsDailyRun,
+  parseReviewState,
   renderSessionStartOutput,
 } from '../growth-rules.mjs';
 
@@ -254,4 +255,48 @@ test('같은 날 두 번째 세션 훅·briefing.mjs 실행은 수집과 브리�
   } finally {
     rmSync(dir, {recursive: true, force: true});
   }
+});
+
+test('parseReviewState는 7일·28일 이중 절, 콜론 없는 조회 줄, 미기록, 데이터 없음을 정확히 판정한다', () => {
+  const dual = [
+    '# REVIEW — ep23',
+    '## 실제 (Phase 11 리뷰) — 7일 리뷰',
+    '- 조회수 / CTR: 5회 / 1.43%',
+    '- 공개 후 경과: 9일',
+    '## 실제 — 28일 리뷰',
+    '- 공개 후 경과: 31일',
+    '- 28일 조회 9회 / 평균 시청 84초',
+  ].join('\n');
+  assert.equal(parseReviewState(dual).reviewedDays, 31);
+
+  const noColon = [
+    '# REVIEW — ep26',
+    '## 실제 (Phase 11 리뷰, 공개 7일 2026-11-16~11-22)',
+    '- 7일 조회 31회 / 7일 평균 시청 38초',
+    '- 공개 후 경과: 7일',
+  ].join('\n');
+  assert.equal(parseReviewState(noColon).reviewedDays, 7);
+
+  const pending = [
+    '# REVIEW — ep28',
+    '## 실제 (Phase 11 리뷰, 라이브)',
+    '- 조회수 / CTR / 시청 지속률: (공개 후 기록)',
+    '- 공개 후 경과: (공개 후 기록)',
+  ].join('\n');
+  assert.equal(parseReviewState(pending).reviewedDays, 0);
+
+  const noData = [
+    '# REVIEW — sample',
+    '## 실제',
+    '- 조회수: 데이터 없음',
+  ].join('\n');
+  assert.ok(parseReviewState(noData).reviewedDays >= 7);
+});
+
+test('growth-check --json 결과에서 이미 정산된 EP23·EP26이 밀림 리뷰로 뜨지 않는다', () => {
+  const stdout = execFileSync(process.execPath, [join(projectDir, 'scripts', 'growth-check.mjs'), '--json'], {cwd: projectDir, encoding: 'utf8'});
+  const result = JSON.parse(stdout);
+  const dueNames = (result.reviewsDue || []).map((r) => r.name);
+  assert.ok(!dueNames.includes('ep23-double-consonant'), '이미 28일 정산된 EP23이 밀림에 뜨면 안 된다');
+  assert.ok(!dueNames.includes('ep26-r-vs-l'), '이미 7일 정산된 EP26이 밀림에 뜨면 안 된다');
 });

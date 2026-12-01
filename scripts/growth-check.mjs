@@ -30,6 +30,7 @@ import {
   decideSampleSize,
   latestImpressions,
   newViewerComments,
+  parseReviewState,
   recentPublished,
   shortsLinkLive,
   shortsToLongform,
@@ -39,6 +40,7 @@ import {
 import {shortsPackageEpisode} from './upload-package-summary.mjs';
 import {loadBlogStatus} from './blog/blog-status.mjs';
 import {VIEWS_7D_READY_DAYS} from './planning-outcome.mjs';
+import {FIRST28D_READY_DAYS} from './video-lifetime.mjs';
 import {
   loadCodebaseHygieneDiagnosis,
   loadCodebaseHygieneSignals,
@@ -113,11 +115,7 @@ const findVideoFolder = (pkg) => {
 const reviewState = (folder) => {
   const path = folder ? join(videosDir, folder, 'REVIEW.md') : null;
   if (!path || !existsSync(path)) return {exists: false, reviewedDays: 0};
-  const section = readFileSync(path, 'utf8').split(/^## /m).find((s) => s.startsWith('실제')) || '';
-  const field = (label) => (section.split('\n').find((l) => l.includes(label)) || '').split(':').slice(1).join(':').trim();
-  const numbers = field('조회수');
-  if (!numbers || /^\(|미기록/.test(numbers)) return {exists: true, reviewedDays: 0};
-  return {exists: true, reviewedDays: Number((field('공개 후 경과').match(/\d+/) || [])[0]) || 7};
+  return parseReviewState(readFileSync(path, 'utf8'));
 };
 
 const packages = (existsSync(packagesDir) ? readdirSync(packagesDir, {withFileTypes: true}) : [])
@@ -194,8 +192,8 @@ const reviews = published.map((p) => {
   const age = daysSince(p.publishedAt);
   const due = [];
   if (p.review.exists) {
-    if (age >= 28 && p.review.reviewedDays < 28) due.push('28일 리뷰');
-    else if (age >= 7 && p.review.reviewedDays < 7) due.push('7일 리뷰');
+    if (age >= FIRST28D_READY_DAYS && p.review.reviewedDays < 28) due.push('28일 리뷰');
+    else if (age >= VIEWS_7D_READY_DAYS && p.review.reviewedDays < 7) due.push('7일 리뷰');
   }
   return {name: p.name, kind: p.kind, published: ymd(new Date(p.publishedAt)), age, due, videoFolder: p.videoFolder};
 });

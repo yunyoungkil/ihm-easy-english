@@ -435,3 +435,37 @@ export function buildBriefingContext(check, nextActions = [], handoffNote = null
 export function renderSessionStartOutput(additionalContext) {
   return JSON.stringify({hookSpecificOutput: {hookEventName: 'SessionStart', additionalContext}});
 }
+
+/**
+ * REVIEW.md에서 실제 성과가 기록된 일수(0, 7, 28 등)를 읽는다.
+ * - `## 실제`로 시작하는 모든 절(7일·28일 분리 절 포함)을 확인해 완료된 절 중 가장 큰 일수를 반환한다.
+ * - 조회 줄은 `조회수: 5회`뿐 아니라 `- 7일 조회 31회`, `- 28일 조회 9회` 형식도 인정한다.
+ * - `(공개 후 기록)`·`(미기록)`·빈 값은 미완료(0)로 본다. `"데이터 없음"`은 완료로 인정한다.
+ */
+export function parseReviewState(markdown) {
+  if (!markdown) return {exists: false, reviewedDays: 0};
+  const sections = String(markdown).split(/^## /m).filter((s) => s.startsWith('실제'));
+  let maxDays = 0;
+  for (const section of sections) {
+    const lines = section.split(/\r?\n/);
+    const viewLine = lines.find((l) => l.includes('조회')) || '';
+    const colonIdx = viewLine.indexOf(':');
+    const value = (colonIdx >= 0 ? viewLine.slice(colonIdx + 1) : viewLine.replace(/^[-*]\s*/, '')).trim();
+    if (!value || /^\(|미기록/.test(value)) continue;
+    if (!/\d/.test(value) && !value.includes('데이터 없음')) continue;
+
+    const elapsedLine = lines.find((l) => l.includes('공개 후 경과')) || '';
+    const elapsedMatch = elapsedLine.match(/(\d+)\s*일/) || elapsedLine.match(/\d+/);
+    const elapsedDays = elapsedMatch ? Number(elapsedMatch[1] ?? elapsedMatch[0]) : 0;
+
+    const headingMatch = lines[0]?.match(/(\d+)\s*일/);
+    const headingDays = headingMatch ? Number(headingMatch[1]) : 0;
+
+    const viewDaysMatch = viewLine.match(/(\d+)\s*일\s*조회/);
+    const viewDays = viewDaysMatch ? Number(viewDaysMatch[1]) : 0;
+
+    const sectionDays = Math.max(elapsedDays, headingDays, viewDays) || 7;
+    if (sectionDays > maxDays) maxDays = sectionDays;
+  }
+  return {exists: true, reviewedDays: maxDays};
+}

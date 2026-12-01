@@ -414,6 +414,19 @@ async function run() {
     return r;
   });
 
+  // 썸네일·제목 사례집 자동 수집(2026-12-01): 이웃 분야 개인·팀 유튜버 채널에서 평소 대비 크게 터진 영상과
+  // 같은 채널 덜 된 대조 영상 짝을 뽑아, 썸네일·시너지 덕인지 인기 주제 덕인지 분석해 사례집에 쌓는다.
+  await step('packagingCases', async () => {
+    const {collectPackagingCases} = await import('./collect-packaging-cases.mjs');
+    const collected = await collectPackagingCases({projectDir, now: new Date()});
+    const {syncCaseUsageFromDisk} = await import('./packaging-cases.mjs');
+    const usage = syncCaseUsageFromDisk({
+      casesFile: join(dataDir, 'packaging-cases.json'),
+      sheetsDir: join(dataDir, 'transform-sheets'),
+    });
+    return {...collected, usage};
+  });
+
   // 모은 데이터를 다음 기획의 출발점 한 장으로 만든다(2026-11-12, knowledge/data-consumption-map.md).
   // 동기화·시청자 고민 분석이 끝난 뒤에 만들어야 오늘 데이터가 들어간다.
   await step('nextInput', async () => {

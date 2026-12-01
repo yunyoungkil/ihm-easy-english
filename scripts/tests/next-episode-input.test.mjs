@@ -325,3 +325,43 @@ test('14~17절(2026-11-23): 스튜디오 소형 폭발·키워드 포화도·시
   const pitchMd = renderPitchLog(summarizePitchLog({pitches: [good]})).join('\n');
   assert.ok(pitchMd.includes('폐기 1건') && pitchMd.includes('New 시청자 연결 고리 없고'));
 });
+
+test('연결 1·3·4(2026-12-01): 7절 채널 다양화·썸네일 시각과 20절(사례집)·21절(기출 단어)이 렌더링된다', async () => {
+  const {summarizeOutlierPool, summarizePackagingCases, summarizeRecentTopics} = await import('../next-episode-input.mjs');
+  const reports = [
+    {videoId: 'USED_CH_A', outlierRatio: 200, ratioMethod: 'peer-median-views-v2', ratioStatus: 'ok', meta: {title: '이미 쓴', channelId: 'CHA', channelTitle: '채널A', durationSeconds: 40}, pacing: {}, analysis: {}},
+    {videoId: 'NEW_CHA_1', outlierRatio: 90, ratioMethod: 'peer-median-views-v2', ratioStatus: 'ok', meta: {title: '같은채널A1', channelId: 'CHA', channelTitle: '채널A', durationSeconds: 40}, pacing: {}, analysis: {}},
+    {videoId: 'NEW_CHB_1', outlierRatio: 30, ratioMethod: 'peer-median-views-v2', ratioStatus: 'ok', meta: {title: '다른채널B1', channelId: 'CHB', channelTitle: '채널B', durationSeconds: 40}, pacing: {}, analysis: {click: {thumbnailVisual: '큰 빨간 화살표와 노란 글자'}}},
+    {videoId: 'NEW_CHB_2', outlierRatio: 25, ratioMethod: 'peer-median-views-v2', ratioStatus: 'ok', meta: {title: '다른채널B2', channelId: 'CHB', channelTitle: '채널B', durationSeconds: 40}, pacing: {}, analysis: {}},
+  ];
+  const sheets = [{episodeId: 'ep40', createdAt: '2026-12-01', sourceVideoId: 'USED_CH_A', references: [], rows: [{key: 'thumbnail', craft: [{source: 'case:c-used', appliedTo: ['thumb:A']}]}]}];
+  const pool = summarizeOutlierPool(reports, sheets, {unusedPerFormat: 2});
+  // 최근 쓴 채널A보다 신선한 채널B가 먼저, 그리고 1채널 1편씩 먼저
+  assert.equal(pool.unusedShorts[0].videoId, 'NEW_CHB_1');
+
+  const casesSum = summarizePackagingCases({
+    cases: [
+      {id: 'c-used', status: 'active', format: 'LONGFORM', genre: '뉴스', transfer: '쓴 원리', usedIn: [{episodeId: 'ep40', appliedTo: 'thumb:A'}]},
+      {id: 'c-new', status: 'active', format: 'SHORTS', genre: '살림', transfer: '새 쇼츠 원리', numbers: {xMedian: 6.2}, usedIn: []},
+    ],
+  }, sheets);
+  const topicsSum = summarizeRecentTopics({
+    historyEntries: [
+      {episodeSlug: 'ep30', episodeLabel: 'EP30', topic: 'chocolate 가운데 소리', producedAt: '2026-11-18'},
+      {episodeSlug: 'ep40', episodeLabel: 'EP40', topic: '영국식 chocolate 발음', producedAt: '2026-11-30'},
+    ],
+  });
+  const md = renderNextEpisodeInput({
+    generatedAt: now.toISOString(),
+    comparisons: {},
+    outlierPool: pool,
+    packagingCases: casesSum,
+    recentTopics: topicsSum,
+  });
+  assert.ok(md.includes('썸네일 화면: 큰 빨간 화살표와 노란 글자'));
+  assert.ok(md.includes('## 20. 썸네일·제목 사례집 현황'));
+  assert.ok(md.includes('case:c-new'));
+  assert.ok(md.includes('case:c-used') && md.includes('★최근 3편'));
+  assert.ok(md.includes('## 21. 최근 다룬 소재·핵심 영어 단어'));
+  assert.ok(md.includes('`chocolate`(2편: EP40, EP30)'));
+});

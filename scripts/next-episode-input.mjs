@@ -13,7 +13,8 @@ import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {loadEpisodeOutcomes, SMALL_SAMPLE_VIEWS_7D} from './planning-outcome.mjs';
 import {loadReports as loadOutlierReports} from './outlier-report.mjs';
-import {loadSheets, sheetIdOf, sheetStage} from './transform-sheet.mjs';
+import {extractTopicEnglishWords, loadSheets, sheetIdOf, sheetStage} from './transform-sheet.mjs';
+import {loadCases, recentlyUsedCaseIds} from './packaging-cases.mjs';
 import {formatRatioLabel, ratioTier} from './peer-ratio.mjs';
 import {METRICS, MIN_POINTS_POOL, quantile, RECENT_COUNT, usualBands, usualFor} from './baseline.mjs';
 import {compareTrendVsNonTrend, groupResultsByVariable} from './sheet-outcomes.mjs';
@@ -160,13 +161,14 @@ function outlierReportFormat(r) {
   return 'LONGFORM';
 }
 
-function mapOutlierReportItem(r, usageMap = null) {
+function mapOutlierReportItem(r, usageMap = null, caseByVideoId = null) {
   const usage = usageMap?.get(r.videoId) || null;
   return {
     videoId: r.videoId,
     format: outlierReportFormat(r),
     analyzedAt: r.analyzedAt ?? null,
     title: r.meta?.title ?? null,
+    channelId: r.meta?.channelId ?? null,
     channelTitle: r.meta?.channelTitle ?? null,
     outlierRatio: r.outlierRatio ?? null,
     ratioMethod: r.ratioMethod ?? null,
@@ -176,6 +178,9 @@ function mapOutlierReportItem(r, usageMap = null) {
     titleDevice: r.analysis?.click?.titleDevice ?? null,
     thumbnailText: r.analysis?.click?.thumbnailText ?? null,
     thumbnailWordCount: r.analysis?.click?.thumbnailWordCount ?? null,
+    thumbnailVisual: r.analysis?.click?.thumbnailVisual ?? null,
+    thumbnailVsTitle: r.analysis?.click?.thumbnailVsTitle ?? null,
+    caseId: caseByVideoId?.get(r.videoId) ?? null,
     first15s: r.analysis?.opening?.first15s ?? null,
     cutsPerMinute: r.pacing?.perMinute ?? null,
     pacingSource: r.pacing?.source ?? null,
@@ -227,36 +232,79 @@ export function summarizeOutlierReports(reports = [], n = 5) {
  * 아웃라이어 리포트 전체 풀 요약(2026-11-25): 배수 상위 5편만 고정 노출돼 같은 영상만 반복 채택되던 편향을 풀기 위해,
  * 미사용 풀 현황과 형식별 미사용 상위+최신 리포트를 먼저 보여 주고, 이미 쓴 영상은 숨기거나 막지 않고 사용·실측 이력만 투명하게 적는다.
  */
-export function summarizeOutlierPool(reports = [], sheets = [], {unusedPerFormat = 4, usedSummaryLimit = 8} = {}) {
+export function summarizeOutlierPool(reports = [], sheets = [], {unusedPerFormat = 5, usedSummaryLimit = 8, caseByVideoId = null} = {}) {
   // 2026-11-25: 발음 전용 필터(teachesAdultEnglishSounds)로 회화·여행·화제 인물 영어 리포트가 통째로 숨겨지던 편향을 풀고,
   // 전체 리포트를 열어 두되 발음·소리 중심 / 확장 영어(회화·화제·공부법 등)만 태그로 투명하게 구분한다.
+  // 2026-12-01: 미사용 풀을 고를 때 최근 3편 시트가 이미 쓴 채널을 뒤로 밀고, 서로 다른 채널을 1편씩 먼저 뽑아 채널 다양성을 확보한다.
   const eligible = [...(reports || [])].filter((r) => r && r.videoId);
+  const reportById = new Map(eligible.map((r) => [r.videoId, r]));
   const usageMap = summarizeReferenceUsage(sheets);
   const byRatio = (a, b) => ratioTier(a) - ratioTier(b) || (b.outlierRatio ?? 0) - (a.outlierRatio ?? 0);
   const byRecent = (a, b) => String(b.analyzedAt || '').localeCompare(String(a.analyzedAt || '')) || byRatio(a, b);
   const unused = eligible.filter((r) => !usageMap.has(r.videoId));
   const used = eligible.filter((r) => usageMap.has(r.videoId));
 
+  const chKey = (r) => r?.meta?.channelId || r?.meta?.channelTitle || null;
+  const recentSheets = [...(sheets || [])]
+    .filter((s) => s && sheetIdOf(s))
+    .sort((a, b) => String(a.createdAt || '').localeCompare(String(b.createdAt || '')) || sheetIdOf(a).localeCompare(sheetIdOf(b)))
+    .slice(-3);
+  const recentChannels = new Set();
+  for (const s of recentSheets) {
+    const ids = [s.sourceVideoId, ...(s.references || []).map((r) => r?.videoId), ...(s.borrowed || []).map((b) => b?.fromVideoId)];
+    for (const id of ids) {
+      const ch = chKey(reportById.get(id));
+      if (ch) recentChannels.add(ch);
+    }
+  }
+
   const pickUnused = (fmt) => {
     const list = unused.filter((r) => outlierReportFormat(r) === fmt);
     if (!list.length) return [];
     const picked = [];
     const seen = new Set();
-    const take = (item) => {
-      if (!item || seen.has(item.videoId) || picked.length >= unusedPerFormat) return;
+    const pickedChannels = new Set();
+    const take = (item, {requireFreshChannel = false} = {}) => {
+      if (!item || seen.has(item.videoId) || picked.length >= unusedPerFormat) return false;
+      const ch = chKey(item);
+      if (requireFreshChannel && ch && (recentChannels.has(ch) || pickedChannels.has(ch))) return false;
       seen.add(item.videoId);
+      if (ch) pickedChannels.add(ch);
       picked.push(item);
+      return true;
     };
-    // 배수 상위 2편 + 최신 분석 1편 + 발음 외 확장 영어(회화·화제·여행 등) 1편이 자연스럽게 섞여 보이도록 후보 노출(고정 할당 아님)
-    for (const r of [...list].sort(byRatio).slice(0, Math.max(1, unusedPerFormat - 2))) take(r);
-    take([...list].sort(byRecent).find((r) => !seen.has(r.videoId)));
-    take([...list].filter((r) => r?.analysis?.teachesAdultEnglishSounds === false).sort(byRatio).find((r) => !seen.has(r.videoId)));
-    for (const r of [...list].sort(byRatio)) take(r);
-    return picked.map((r) => mapOutlierReportItem(r, usageMap));
+    const pickPass = (requireFreshChannel) => {
+      const ratioSorted = [...list].sort(byRatio);
+      const recentSorted = [...list].sort(byRecent);
+      const extSorted = [...list].filter((r) => r?.analysis?.teachesAdultEnglishSounds === false).sort(byRatio);
+      let topQuota = Math.max(1, unusedPerFormat - 2);
+      for (const r of ratioSorted) {
+        if (topQuota <= 0) break;
+        if (take(r, {requireFreshChannel})) topQuota -= 1;
+      }
+      for (const r of recentSorted) {
+        if (take(r, {requireFreshChannel})) break;
+      }
+      for (const r of extSorted) {
+        if (take(r, {requireFreshChannel})) break;
+      }
+      for (const r of ratioSorted) take(r, {requireFreshChannel});
+    };
+    // 1차 패스: 최근 3편 시트 채널·이미 뽑힌 채널 피하기 → 2차 패스: 남은 미사용에서 보충
+    pickPass(true);
+    if (picked.length < unusedPerFormat) {
+      for (const r of [...list].sort(byRatio)) {
+        const ch = chKey(r);
+        if (ch && pickedChannels.has(ch)) continue;
+        take(r, {requireFreshChannel: false});
+      }
+      for (const r of [...list].sort(byRatio)) take(r, {requireFreshChannel: false});
+    }
+    return picked.map((r) => mapOutlierReportItem(r, usageMap, caseByVideoId));
   };
 
   const usedSummary = [...used]
-    .map((r) => mapOutlierReportItem(r, usageMap))
+    .map((r) => mapOutlierReportItem(r, usageMap, caseByVideoId))
     .sort((a, b) => b.usedCount - a.usedCount || (b.outlierRatio ?? 0) - (a.outlierRatio ?? 0))
     .slice(0, usedSummaryLimit);
 
@@ -301,7 +349,7 @@ function renderComparison(c) {
 }
 
 export function renderNextEpisodeInput(input) {
-  const {generatedAt, freshness = {}, comparisons = {}, searchTerms = [], viewerComments = [], allViewerComments = null, audience = {}, reviews = [], outcomes = [], successPatternCount = 0, outlierReports = [], outlierPool = null, transformSheets = []} = input;
+  const {generatedAt, freshness = {}, comparisons = {}, searchTerms = [], viewerComments = [], allViewerComments = null, audience = {}, reviews = [], outcomes = [], successPatternCount = 0, outlierReports = [], outlierPool = null, transformSheets = [], packagingCases = null, recentTopics = null} = input;
   const out = [
     '# 다음 기획 입력',
     '',
@@ -365,9 +413,11 @@ export function renderNextEpisodeInput(input) {
     const studioTag = r.studioFolds != null ? ` · 유튜브 조사 ${r.studioFolds}배` : '';
     const freshTag = r.usedCount === 0 && r.analyzedAt ? ` · 미사용(분석 ${day(r.analyzedAt)})` : '';
     const scopeTag = r.soundFocus === false ? ' · 확장 영어(회화·화제·공부법)' : '';
-    out.push(`**${cut(r.title ?? r.videoId, 50)}** — ${r.channelTitle ?? '측정 전'}, 평소 대비 ${ratio}${studioTag}${scopeTag}${freshTag} · http://localhost:3001/outlier-report/${r.videoId}`);
+    const caseTag = r.caseId ? ` · [사례집 case:${r.caseId}]` : '';
+    out.push(`**${cut(r.title ?? r.videoId, 50)}** — ${r.channelTitle ?? '측정 전'}, 평소 대비 ${ratio}${studioTag}${scopeTag}${freshTag}${caseTag} · http://localhost:3001/outlier-report/${r.videoId}`);
     out.push(`- 제목: ${r.titleDevice ?? '측정 전'}`);
     out.push(`- 썸네일 글자: ${r.thumbnailText ? `"${cut(r.thumbnailText, 40)}" (${r.thumbnailWordCount ?? '?'}단어)` : '측정 전'}`);
+    if (r.thumbnailVisual) out.push(`- 썸네일 화면: ${cut(r.thumbnailVisual, 140)}`);
     out.push(`- 첫 15초: ${r.first15s ? cut(r.first15s, 160) : '측정 전'}`);
     out.push(`- 장면 전환 1분에 ${r.cutsPerMinute ?? '측정 전'}번(${r.pacingSource ?? '출처 없음'}), AI가 적은 화면 변화 ${r.visualChanges}개`);
     out.push(`- 가져올 점: ${r.adopt ?? '측정 전'} / 다르게 할 점: ${r.differentiate ?? '측정 전'}`, '');
@@ -422,6 +472,8 @@ export function renderNextEpisodeInput(input) {
   out.push(...renderPitchLog(input.pitchLog));
   out.push(...renderSpeechPatterns(input.speechPatterns));
   out.push(...renderCreatorStudy(input.creatorStudy));
+  out.push(...renderPackagingCases(packagingCases));
+  out.push(...renderRecentTopics(recentTopics));
   return `${out.join('\n').replace(/\n{3,}/g, '\n\n').trim()}\n`;
 }
 
@@ -848,6 +900,130 @@ export function renderCreatorStudy(summary) {
   return out;
 }
 
+/** 20절: 썸네일·제목 사례집 현황 요약(미사용 우선, 최근 시트 사용 이력 투명 표시). */
+export function summarizePackagingCases(lib = {cases: []}, sheets = []) {
+  const active = (lib?.cases || []).filter((c) => c && c.status === 'active');
+  const recentIds = recentlyUsedCaseIds(sheets, 3);
+  const genreCounts = {};
+  for (const c of active) {
+    const g = String(c.genre || '기타').trim() || '기타';
+    genreCounts[g] = (genreCounts[g] || 0) + 1;
+  }
+  const unused = active
+    .filter((c) => !(c.usedIn?.length > 0) && !recentIds.has(c.id))
+    .sort((a, b) => {
+      const sa = a.format === 'SHORTS' ? 0 : 1;
+      const sb = b.format === 'SHORTS' ? 0 : 1;
+      if (sa !== sb) return sa - sb;
+      const ea = /영어/.test(String(a.genre || '')) ? 1 : 0;
+      const eb = /영어/.test(String(b.genre || '')) ? 1 : 0;
+      if (ea !== eb) return ea - eb;
+      return (Number(b.numbers?.xMedian) || 0) - (Number(a.numbers?.xMedian) || 0);
+    })
+    .slice(0, 8);
+  const recentUsed = active.filter((c) => recentIds.has(c.id) || (c.usedIn?.length > 0));
+  return {
+    total: active.length,
+    shortsCount: active.filter((c) => c.format === 'SHORTS').length,
+    longformCount: active.filter((c) => c.format !== 'SHORTS').length,
+    genreCounts,
+    unused,
+    recentUsed,
+    recentIds: [...recentIds],
+  };
+}
+
+export function renderPackagingCases(summary) {
+  const out = ['## 20. 썸네일·제목 사례집 현황 (미사용 우선 · 최근 사용 투명 표시)', ''];
+  if (!summary || !summary.total) {
+    return [...out, '등록된 활성 사례 없음 (`npm run packaging-cases:collect` 또는 `npm run packaging-cases:from-reports`로 수집).', ''];
+  }
+  const genres = Object.entries(summary.genreCounts || {})
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 6)
+    .map(([g, n]) => `${g} ${n}`)
+    .join(' · ');
+  out.push(`활성 사례 **${summary.total}건**(쇼츠 ${summary.shortsCount} · 롱폼 ${summary.longformCount}${genres ? ` / ${genres}` : ''}). 전체 목록은 \`npm run packaging-cases\`, 원본·그림은 \`npm run packaging-cases -- --show <id>\`로 연다.`, '');
+  if (summary.unused?.length) {
+    out.push('**아직 한 번도 안 쓴 사례 (쇼츠·타 분야 우선)**', '');
+    for (const c of summary.unused) {
+      const mult = c.numbers?.xMedian != null ? ` · x${Number(c.numbers.xMedian.toFixed(1))}` : '';
+      out.push(`- \`case:${c.id}\` [${c.format === 'SHORTS' ? '쇼츠' : '롱폼'} · ${c.genre}${mult}] ${cut(c.transfer || c.title, 90)}`);
+    }
+    out.push('');
+  } else {
+    out.push('미사용 사례가 없습니다 — `npm run packaging-cases:collect` 또는 `npm run packaging-cases:from-reports`로 보충하세요.', '');
+  }
+  if (summary.recentUsed?.length) {
+    out.push('**이미 시트에 쓰인 사례 (참고용 · 최근 3편 내 중복은 경고)**', '');
+    for (const c of summary.recentUsed.slice(0, 8)) {
+      const eps = (c.usedIn || []).map((u) => u.episodeId).filter(Boolean);
+      const recentMark = summary.recentIds?.includes(c.id) ? ' ★최근 3편' : '';
+      out.push(`- \`case:${c.id}\` [${c.genre}]${recentMark} — ${eps.length ? `${eps.length}편(${eps.join(', ')})` : '시트 인용 있음'}`);
+    }
+    out.push('');
+  }
+  return out;
+}
+
+/** 21절: 최근 다룬 소재와 핵심 영어 단어(중복 방지용). */
+export function summarizeRecentTopics({historyEntries = [], catalogVideos = [], sheets = [], window = 15} = {}) {
+  const pool = [];
+  const seen = new Set();
+  const push = (key, label, title, sortAt) => {
+    if (!key || seen.has(key)) return;
+    seen.add(key);
+    const words = extractTopicEnglishWords(title);
+    pool.push({key, label: label || key, title: String(title || '').trim(), words, sortAt: String(sortAt || '')});
+  };
+  for (const s of sheets || []) {
+    const id = sheetIdOf(s);
+    const tRow = (s?.rows || []).find((r) => r.key === 'title');
+    const title = s?.topic || tRow?.ours?.titles?.[0] || '';
+    push(id, id, title, s?.createdAt);
+  }
+  for (const h of historyEntries || []) {
+    const slug = String(h?.episodeSlug || '').trim();
+    push(slug, h?.episodeLabel || slug, h?.topic || h?.angleOrHook || '', h?.producedAt || h?.selectedAt);
+  }
+  for (const v of catalogVideos || []) {
+    if (v?.privacyStatus === 'private' && !v?.scheduledPublishAt) continue;
+    push(v?.videoId, v?.title ? cut(v.title, 20) : v?.videoId, v?.title || '', v?.scheduledPublishAt || v?.publishedAt);
+  }
+  const items = pool.sort((a, b) => b.sortAt.localeCompare(a.sortAt)).slice(0, window);
+  const wordMap = new Map();
+  for (const it of items) {
+    for (const w of it.words) {
+      const arr = wordMap.get(w) || [];
+      if (!arr.includes(it.label)) arr.push(it.label);
+      wordMap.set(w, arr);
+    }
+  }
+  const repeatedWords = [...wordMap.entries()]
+    .filter(([, hits]) => hits.length >= 2)
+    .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
+    .map(([word, hits]) => ({word, hits}));
+  return {items, repeatedWords};
+}
+
+export function renderRecentTopics(summary) {
+  const out = ['## 21. 최근 다룬 소재·핵심 영어 단어 (중복 확인용)', ''];
+  if (!summary || !summary.items?.length) {
+    return [...out, '최근 소재 이력이 없습니다.', ''];
+  }
+  if (summary.repeatedWords?.length) {
+    out.push(`**최근 ${summary.items.length}편 중 2회 이상 등장한 핵심 영어 단어**: ${summary.repeatedWords.map((r) => `\`${r.word}\`(${r.hits.length}편: ${r.hits.slice(0, 4).join(', ')})`).join(', ')}`, '');
+  } else {
+    out.push(`최근 ${summary.items.length}편 안에서 2회 이상 겹친 핵심 영어 단어는 없습니다.`, '');
+  }
+  for (const it of summary.items.slice(0, 10)) {
+    const wText = it.words.length ? ` [단어: ${it.words.slice(0, 6).join(', ')}]` : '';
+    out.push(`- **${it.label}**: ${cut(it.title, 70)}${wText}`);
+  }
+  out.push('');
+  return out;
+}
+
 const readJson = (path, fallback) => {
   try { return JSON.parse(readFileSync(path, 'utf8').replace(/^﻿/, '')); } catch { return fallback; }
 };
@@ -880,6 +1056,9 @@ export function buildFromProject(projectDir, now = new Date()) {
 
   const allOutlierReports = loadOutlierReports();
   const loadedSheets = loadSheets();
+  const casesLib = loadCases(join(dataDir, 'packaging-cases.json'));
+  const historyEntries = readJson(join(dataDir, 'idea-board-history.json'), {entries: []}).entries || [];
+  const caseByVideoId = new Map((casesLib.cases || []).filter((c) => c?.videoId && c?.id).map((c) => [c.videoId, c.id]));
   const range = analytics.range ? `${analytics.range.startDate}~${analytics.range.endDate}` : null;
   return {
     generatedAt: now.toISOString(),
@@ -893,7 +1072,7 @@ export function buildFromProject(projectDir, now = new Date()) {
     outcomes: loadEpisodeOutcomes(projectDir, now),
     successPatternCount: (patterns.entries || []).length,
     outlierReports: summarizeOutlierReports(allOutlierReports),
-    outlierPool: summarizeOutlierPool(allOutlierReports, loadedSheets),
+    outlierPool: summarizeOutlierPool(allOutlierReports, loadedSheets, {caseByVideoId}),
     baselines: readJson(join(dataDir, 'baselines.json'), null),
     variableGroups: groupResultsByVariable(loadedSheets),
     trendComparison: compareTrendVsNonTrend(loadedSheets),
@@ -907,6 +1086,8 @@ export function buildFromProject(projectDir, now = new Date()) {
     pitchLog: summarizePitchLog(readJson(join(dataDir, 'pitch-log.json'), null)),
     speechPatterns: readJson(join(dataDir, 'speech-patterns.json'), null),
     creatorStudy: summarizeCreatorStudy(join(dataDir, 'creator-study')),
+    packagingCases: summarizePackagingCases(casesLib, loadedSheets),
+    recentTopics: summarizeRecentTopics({historyEntries, catalogVideos: videos, sheets: loadedSheets}),
     titles,
     transformSheets: loadedSheets.map((t) => ({sheetId: sheetIdOf(t), sourceVideoId: t.sourceVideoId, topic: t.topic, status: t.status, stage: sheetStage(t), resultsCount: (t.results || []).length, format: t.format, borrowedCount: (t.borrowed || []).length + (t.references || []).length, rejectedCount: (t.rejected || []).length, audienceBridge: t.audienceBridge || null, seriesPremise: t.seriesPremise || null})),
   };

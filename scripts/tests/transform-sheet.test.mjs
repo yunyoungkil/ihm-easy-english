@@ -776,3 +776,29 @@ test('200px 미리보기 잠금(2026-11-29 EP38 실수 승격): 파일이 없거
   const legacy = {...s, episodeId: 'ep37-listen-frozen-questions'};
   assert.deepEqual(preview200Problems(legacy, {imageExists: () => true, imageMtime: staleMtime}), []);
 });
+
+test('caseBiasWarnings + extractTopicEnglishWords + topicOverlapWarnings: 사례 반복 및 기출 영어 단어 중복 시 비차단 경고를 낸다', async () => {
+  const {caseBiasWarnings, extractTopicEnglishWords, topicOverlapWarnings} = await import('../transform-sheet.mjs');
+
+  assert.deepEqual(extractTopicEnglishWords('초콜릿 chocolate vs water #shorts English'), ['chocolate', 'water']);
+
+  const prev1 = {episodeId: 'ep38', createdAt: '2026-11-28T00:00:00Z', topic: '긴 단어 박자', rows: [{key: 'thumbnail', craft: [{source: 'case:snl-tutor-clip'}]}]};
+  const prev2 = {episodeId: 'ep39', createdAt: '2026-11-29T00:00:00Z', topic: '해피 뉴 이어 year vs ear', rows: [{key: 'thumbnail', craft: [{source: 'case:snl-tutor-clip'}]}]};
+  const cur = {
+    episodeId: 'ep40',
+    createdAt: '2026-11-30T00:00:00Z',
+    topic: '초콜릿 가운데 소리 chocolate · water',
+    rows: [
+      {key: 'title', ours: {titles: ['영국인은 chocolate 어떻게 읽을까?']}},
+      {key: 'thumbnail', craft: [{source: 'case:snl-tutor-clip'}]},
+    ],
+  };
+
+  const cWarn = caseBiasWarnings(cur, [prev1, prev2, cur]);
+  assert.equal(cWarn.length, 1);
+  assert.equal(cWarn[0].caseId, 'snl-tutor-clip');
+
+  const historyEntries = [{episodeSlug: 'ep30-shorts-chocolate', episodeLabel: 'EP30', topic: '초콜릿 가운데 소리 chocolate', producedAt: '2026-11-18'}];
+  const tWarn = topicOverlapWarnings(cur, {historyEntries, sheets: [prev1, prev2, cur]});
+  assert.ok(tWarn.some((w) => w.word === 'chocolate' && w.hits.includes('EP30')));
+});

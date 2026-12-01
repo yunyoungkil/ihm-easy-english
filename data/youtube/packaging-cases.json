@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-25",
+  "updatedAt": "2026-12-01",
   "note": "썸네일·문구·제목 사례집. 읽는 법: npm run packaging-cases(목록 전체) → --show로 고른 3~5개 원본과 그림을 직접 연다. 숫자는 유튜브 연동 실측값.",
   "cases": [
     {
@@ -11,7 +11,16 @@
       "videoId": "W9-IqARUXKg",
       "channel": "사건의뢰",
       "format": "LONGFORM",
-      "usedIn": [],
+      "usedIn": [
+        {
+          "episodeId": "ep37-listen-frozen-questions",
+          "appliedTo": "thumb:A"
+        },
+        {
+          "episodeId": "ep40-shorts-uk-us-chocolate",
+          "appliedTo": "thumb:A"
+        }
+      ],
       "source": "user-feed",
       "genre": "범죄·시사 방송 클립",
       "images": [
@@ -83,7 +92,20 @@
       "videoId": "kgtaWrZcpKM",
       "channel": "유튜브 편집자, 에디 Youtube Eddie",
       "format": "LONGFORM",
-      "usedIn": [],
+      "usedIn": [
+        {
+          "episodeId": "ep38-long-words-beats",
+          "appliedTo": "thumb:A"
+        },
+        {
+          "episodeId": "ep39-shorts-happy-new-year",
+          "appliedTo": "thumb:B"
+        },
+        {
+          "episodeId": "ep40-shorts-uk-us-chocolate",
+          "appliedTo": "thumb:B"
+        }
+      ],
       "source": "user-feed",
       "genre": "IT·편집 도구",
       "images": [
@@ -154,7 +176,12 @@
       "videoId": "P7twND3u-ZM",
       "channel": "Speak English With Class",
       "format": "LONGFORM",
-      "usedIn": [],
+      "usedIn": [
+        {
+          "episodeId": "ep37-listen-frozen-questions",
+          "appliedTo": "thumb:B, thumb:C"
+        }
+      ],
       "source": "user-feed",
       "genre": "영어 학습(해외 채널)",
       "images": [
@@ -351,7 +378,20 @@
       "videoId": "d93q3U3ofNo",
       "channel": "크크공장",
       "format": "SHORTS",
-      "usedIn": [],
+      "usedIn": [
+        {
+          "episodeId": "ep38-long-words-beats",
+          "appliedTo": "thumb:C"
+        },
+        {
+          "episodeId": "ep39-shorts-happy-new-year",
+          "appliedTo": "thumb:C"
+        },
+        {
+          "episodeId": "ep40-shorts-uk-us-chocolate",
+          "appliedTo": "thumb:C"
+        }
+      ],
       "source": "click-ref",
       "genre": "예능 클립",
       "images": [
@@ -421,7 +461,16 @@
       "videoId": "MT0YGxOKhkw",
       "channel": "1분요리 뚝딱이형",
       "format": "LONGFORM",
-      "usedIn": [],
+      "usedIn": [
+        {
+          "episodeId": "ep39-shorts-happy-new-year",
+          "appliedTo": "thumb:B"
+        },
+        {
+          "episodeId": "ep40-shorts-uk-us-chocolate",
+          "appliedTo": "thumb:B"
+        }
+      ],
       "source": "click-ref",
       "genre": "요리",
       "images": [
@@ -492,7 +541,20 @@
       "videoId": "XZBKeUH6Bgg",
       "channel": "코리아원정대",
       "format": "LONGFORM",
-      "usedIn": [],
+      "usedIn": [
+        {
+          "episodeId": "ep37-listen-frozen-questions",
+          "appliedTo": "thumb:A"
+        },
+        {
+          "episodeId": "ep39-shorts-happy-new-year",
+          "appliedTo": "thumb:A"
+        },
+        {
+          "episodeId": "ep40-shorts-uk-us-chocolate",
+          "appliedTo": "thumb:A"
+        }
+      ],
       "source": "click-ref",
       "genre": "해외반응",
       "images": [
@@ -565,7 +627,12 @@
       "videoId": "_VUMngGcI6U",
       "channel": "들려야 말하는 영어",
       "format": "LONGFORM",
-      "usedIn": [],
+      "usedIn": [
+        {
+          "episodeId": "ep37-listen-frozen-questions",
+          "appliedTo": "thumb:C"
+        }
+      ],
       "source": "competitor",
       "genre": "영어 학습",
       "images": [
@@ -627,7 +694,12 @@
       "videoId": "4LShGRVrbuQ",
       "channel": "영어식 사고ㅣ원어민 팟캐스트",
       "format": "LONGFORM",
-      "usedIn": [],
+      "usedIn": [
+        {
+          "episodeId": "ep37-listen-frozen-questions",
+          "appliedTo": "thumb:C"
+        }
+      ],
       "source": "competitor",
       "genre": "영어 학습",
       "images": [
@@ -688,6 +760,422 @@
         "xMedian": 0.58,
         "image": "images/packaging-cases/english-thinking-6hours-contrast.jpg",
         "diff": "출연자는 같다. 덜 된 쪽은 화상 통화 두 칸 그대로, \"18분\", 소품 없음. 잘된 쪽은 6시간·한국 생활 소품 모음·국기 이름표·\"귀에 꽂혀요\"."
+      }
+    },
+    {
+      "id": "auto-sh-ctap9me8nq",
+      "status": "active",
+      "addedAt": "2026-12-01",
+      "addedBy": "자동 수집 (gemini-3.5-flash)",
+      "source": "trend",
+      "videoId": "CtAp9me8_nQ",
+      "channel": "유튜브 편집자, 에디 Youtube Eddie",
+      "genre": "IT·편집 도구",
+      "format": "SHORTS",
+      "images": [
+        "images/packaging-cases/auto-sh-ctap9me8nq-default.jpg"
+      ],
+      "title": "자막 트래킹 노가다, 'ㅇ' 하나로 끝",
+      "thumbText": "자막 트래킹 노가다 / 'ㅇ' 하나로 끝내기",
+      "variants": "",
+      "numbers": {
+        "views": 25370,
+        "subs": 50700,
+        "channelMedian": 4071.5,
+        "xMedian": 6.23,
+        "checkedAt": "2026-12-01",
+        "note": "같은 채널·형식 최근 36편 중앙값 대비(공개 36일째)."
+      },
+      "credit": "thumbnail",
+      "creditWhy": "편집자들이 가장 피곤해하는 '자막 트래킹 노가다'라는 고통을 짚고, ''ㅇ' 하나로 끝낸다'는 파격적인 해법을 썸네일 상단에 직관적으로 배치하여 클릭을 강력히 유도했습니다.",
+      "analysis": {
+        "synergy": "제목은 해결하고자 하는 문제와 핵심 키워드를 깔끔하게 제시하고, 썸네일은 대형 자막과 실제 예시 짤로 '진짜 'ㅇ' 하나로 되나?' 하는 호기심을 시각적으로 뒷받침합니다.",
+        "curiosity": "어떻게 자막 트래킹이라는 일일이 맞추는 번거로운 노가다 작업을 자음 'ㅇ' 단 하나만으로 해결할 수 있는지에 대한 궁금증.",
+        "clickDesire": "편집 작업 시간을 몇 배는 단축시켜 줄 실전 꿀팁을 지금 당장 알아가고 싶어집니다.",
+        "camera": "중앙에 예시 영상(워크맨 짤) 속 인물의 난감해하는 표정을 배치해 자막 작업의 고충을 시각적으로 생생하게 나타냈습니다.",
+        "graphics": "어두운 상단 배경 위에 선명한 노란색과 흰색 고대비 폰트를 배치해 모바일 화면에서도 문구가 0.1초 만에 읽힙니다.",
+        "emotion": "반복 작업에 대한 답답함과 이를 순식간에 끝낼 수 있다는 기대감.",
+        "promise": "'ㅇ' 문자 하나만 치면 자막 트래킹 노가다를 즉시 끝낼 수 있다.",
+        "aiLook": "상단 텍스트와 중앙 영상 프레임의 영역 분리가 깔끔하여 작은 화면에서도 가독성이 극대화되어 있습니다.",
+        "eyeOrder": {
+          "first": "상단의 노란색 강조 문구 ('ㅇ' 하나로 끝내기)",
+          "second": "중앙의 예시 영상 화면",
+          "shrink": "하단의 설명 문구"
+        }
+      },
+      "transfer": "시청자가 평소 느끼는 가장 귀찮은 고통을 짚고, 이를 기발하게 해결하는 초간단 방식을 썸네일 상단 텍스트로 명확히 보여준다.",
+      "notTransferable": "영상 편집 프로그램의 특정 기능 요소 및 예시 짤 활용.",
+      "makeWith": [
+        "knowledge/thumbnail-strategy.md"
+      ],
+      "tags": {
+        "emotion": [
+          "호기심",
+          "해소감"
+        ],
+        "device": [
+          "극적대비",
+          "역할분담"
+        ],
+        "situation": [
+          "노하우공유"
+        ]
+      },
+      "usedIn": [],
+      "contrast": {
+        "videoId": "Zy5bLpAODy0",
+        "title": "프리미어에서 단축키로 1초만에 프리셋 넣는 방법",
+        "views": 3995,
+        "xMedian": 0.98,
+        "image": "images/packaging-cases/auto-sh-ctap9me8nq-contrast.jpg",
+        "diff": "대조 영상은 복잡한 프로그램 UI와 평범한 단축키 팁을 나열해 지루해 보이는 반면, 잘된 영상은 '노가다'와 ''ㅇ' 하나'라는 극적 대비를 굵고 선명한 텍스트로 직관 전달했습니다."
+      }
+    },
+    {
+      "id": "auto-lf-ldouqa0h4ua",
+      "status": "active",
+      "addedAt": "2026-12-01",
+      "addedBy": "자동 수집 (gemini-3.5-flash)",
+      "source": "trend",
+      "videoId": "LDOuqa0H4UA",
+      "channel": "ITSub잇섭",
+      "genre": "IT·테크",
+      "format": "LONGFORM",
+      "images": [
+        "images/packaging-cases/auto-lf-ldouqa0h4ua-default.jpg"
+      ],
+      "title": "S26 울트라보다 훨씬 만족감 좋다? 삼성 갤럭시 Z 폴드8 한달 사용기!",
+      "thumbText": "폴드8 한달 사용기",
+      "variants": "",
+      "numbers": {
+        "views": 4052568,
+        "subs": 2840000,
+        "channelMedian": 976174.5,
+        "xMedian": 4.15,
+        "checkedAt": "2026-12-01",
+        "note": "같은 채널·형식 최근 34편 중앙값 대비(공개 71일째)."
+      },
+      "credit": "mixed",
+      "creditWhy": "삼성 플래그십 폴더블 신제품의 실사용 후기라는 대중적 관심 주제와 함께, 제목에서 최고 성능 모델(S26 울트라)과의 대조 구도를 제시하고 썸네일에 선명한 형광 자막바를 배치해 시너지를 냈습니다.",
+      "analysis": {
+        "synergy": "제목은 'S26 울트라보다 훨씬 만족감이 좋다?'라는 비교 질문으로 강력한 호기심을 유발하고, 썸네일은 펼쳐진 기기 실물과 '폴드8 한달 사용기'라는 직관적 명제를 시각화해 상호 보완합니다.",
+        "curiosity": "가장 비싸고 사양이 높은 S26 울트라보다 폴드8이 진짜 더 만족스러울지, 한 달 동안 쓰면서 발견한 실질적 장단점은 무엇일지 확인하고 싶은 궁금증이 생깁니다.",
+        "clickDesire": "고가 스마트폰 구매나 기기 변경을 고민하는 시청자에게 실패 없는 선택을 위한 확실한 사용 데이터와 기준을 얻고 싶게 만듭니다.",
+        "camera": "인물의 상반신과 펼쳐진 스마트폰 기기를 전면에 배치하여 기기 화면의 상세 디테일과 유튜버의 표정이 함께 보이도록 바짝 끌어당겼습니다.",
+        "graphics": "하단 전체에 고대비 형광 연두색 텍스트 박스와 굵은 검은색 타이포그래피를 적용해 모바일 썸네일 크기에서도 즉시 읽히며, 빨간색 곡선 화살표가 기기 쪽으로 시선을 모아줍니다.",
+        "emotion": "최신 기기에 대한 호기심과 비교 심리에서 오는 기대감.",
+        "promise": "실제 한 달간 사용하며 검증한 솔직한 장단점과 최고 사양 모델 대비 실생활 만족도 판정.",
+        "aiLook": "인위적인 그래픽 느낌 없이 실물 촬영 중심이며, 강렬한 형광 자막바 덕분에 작은 모바일 화면에서도 가독성이 뛰어납니다.",
+        "eyeOrder": {
+          "first": "하단의 강렬한 형광 연두색 텍스트 박스",
+          "second": "빨간 화살표가 가리키는 손 안의 펼쳐진 스마트폰 화면",
+          "shrink": "배경 레이아웃 및 인물의 얼굴 일부"
+        }
+      },
+      "transfer": "가장 대표적인 대안과 비교하는 질문을 제목에 두고, 썸네일에는 핵심 키워드를 고대비 자막바 형태로 명확하게 박아 명분을 만든다.",
+      "notTransferable": "ITSub 잇섭 채널의 높은 대중적 신뢰도와 삼성 최고 사양 폴더블폰이라는 제품 자체의 독보적 이슈성.",
+      "makeWith": [
+        "knowledge/thumbnail-strategy.md#사례집과 제작 자료에서 출발한다"
+      ],
+      "tags": {
+        "emotion": [
+          "호기심",
+          "기대감"
+        ],
+        "device": [
+          "자막바",
+          "화살표"
+        ],
+        "situation": [
+          "실사용 후기",
+          "제품 비교"
+        ]
+      },
+      "usedIn": [],
+      "contrast": {
+        "videoId": "RFlatM-S6IE",
+        "title": "애플 아이폰 듀오 디스플레이 크랙 이슈를 알아보자",
+        "views": 976947,
+        "xMedian": 1,
+        "image": "images/packaging-cases/auto-lf-ldouqa0h4ua-contrast.jpg",
+        "diff": "대조 영상은 박스 단품 사진에 썸네일 글자가 전혀 없는 정적인 구도였던 반면, 잘된 영상은 유튜버가 펼쳐진 실물 기기를 직접 들고 선명한 형광 그린 자막바와 시선 유도 화살표를 사용해 시각적 임팩트를 높였습니다."
+      }
+    },
+    {
+      "id": "auto-sh-c4b0oqdtfgu",
+      "status": "active",
+      "addedAt": "2026-12-01",
+      "addedBy": "자동 수집 (gemini-3.5-flash)",
+      "source": "competitor",
+      "videoId": "c4B0oQdtfgU",
+      "channel": "대감동란",
+      "genre": "영어 학습",
+      "format": "SHORTS",
+      "images": [
+        "images/packaging-cases/auto-sh-c4b0oqdtfgu-default.jpg"
+      ],
+      "title": "\"EBS 영어 하세요?\" 유해진X장도연의 뜻밖의 EBS 라디오 동창회 결성 현장 [살롱드립]",
+      "thumbText": "#살롱드립 / 유해진 장도연 / EBS 동창모임 / (?)",
+      "variants": "",
+      "numbers": {
+        "views": 2094733,
+        "subs": 4480,
+        "channelMedian": 1372,
+        "xMedian": 1526.77,
+        "checkedAt": "2026-12-01",
+        "note": "같은 채널·형식 최근 31편 중앙값 대비(공개 68일째)."
+      },
+      "credit": "cast-topic",
+      "creditWhy": "대중적 인지도가 매우 높은 배우 유해진과 장도연이 예능 '살롱드립'에서 나눈 뜻밖의 EBS 영어 라디오 이야기와 유해진 특유의 입담이 큰 웃음과 화제를 모았기 때문입니다.",
+      "analysis": {
+        "synergy": "썸네일은 유해진의 어리둥절한 표정과 'EBS 동창모임'이라는 엉뚱한 결합으로 시선을 잡고, 제목은 'EBS 영어 하세요?'라는 구체적 멘트를 보여주어 궁금증을 더합니다.",
+        "curiosity": "전혀 연관 없어 보이는 유해진, 장도연, EBS 영어 라디오가 어떻게 하나로 묶였는지 궁금해집니다.",
+        "clickDesire": "유해진 특유의 빵 터지는 입담과 아재 개그 현장을 숏폼으로 빠르게 즐기고 싶은 심리를 자극합니다.",
+        "camera": "유해진의 얼굴을 타이트하게 클로즈업하여 어리둥절해하는 리얼한 표정을 강조했습니다.",
+        "graphics": "상단에 굵은 노란색·흰색 폰트로 핵심 키워드를 배치하고, 옆에 물음표 '(?)' 그래픽을 얹어 황당한 분위기를 부각했습니다.",
+        "emotion": "유쾌함, 실소, 유해진 특유의 유머에 대한 기대감.",
+        "promise": "유해진과 장도연의 엉뚱하고 웃긴 EBS 영어 라디오 관련 대화 현장 확인.",
+        "aiLook": "실제 방송 화면 캡처와 하단 댓글 요소가 어우러져 숏폼 화면에서 자연스럽고 직관적으로 읽힙니다.",
+        "eyeOrder": {
+          "first": "유해진의 어리둥절한 표정과 물음표 그래픽",
+          "second": "상단 텍스트 'EBS 동창모임'",
+          "shrink": "하단 세부 자막 및 댓글 내용"
+        }
+      },
+      "transfer": "유명인이나 출연자의 가장 어리둥절하고 유쾌한 표정을 클로즈업하고, 상단에 의외의 반전 키워드를 굵게 배치하는 숏폼 구도를 벤치마킹합니다.",
+      "notTransferable": "유해진·장도연이라는 톱스타의 높은 인지도와 인기 예능 '살롱드립' 콘텐츠 자체의 화제성.",
+      "makeWith": [
+        "knowledge/thumbnail-strategy.md"
+      ],
+      "tags": {
+        "emotion": [
+          "유쾌함",
+          "호기심"
+        ],
+        "device": [
+          "표정 강조",
+          "반전 키워드"
+        ],
+        "situation": [
+          "스타 토크"
+        ]
+      },
+      "usedIn": [],
+      "contrast": {
+        "videoId": "s4jOQKAObRA",
+        "title": "서바이벌에서 굳이 2인자를 자청한 이유",
+        "views": 1372,
+        "xMedian": 1,
+        "image": "images/packaging-cases/auto-sh-c4b0oqdtfgu-contrast.jpg",
+        "diff": "대조 영상은 특정 서바이벌 프로 참가자의 비하인드 토크라는 마니아층 주제였던 반면, 흥행 영상은 톱스타 유해진·장도연의 엉뚱하고 유쾌한 핑퐁 토크를 다루어 대중적 파급력이 훨씬 컸습니다."
+      }
+    },
+    {
+      "id": "auto-sh-bxd1xrx25kq",
+      "status": "active",
+      "addedAt": "2026-12-01",
+      "addedBy": "자동 수집 (gemini-3.5-flash)",
+      "source": "competitor",
+      "videoId": "Bxd1XRx25KQ",
+      "channel": "몬스터잉글리쉬_여행영어",
+      "genre": "영어 학습",
+      "format": "SHORTS",
+      "images": [
+        "images/packaging-cases/auto-sh-bxd1xrx25kq-default.jpg"
+      ],
+      "title": "양념 영어단어 01👾후추를 영어로?#음식에필요한 양념영어단어#영어회화100일의기적 #영어회화 #영어공부 #learnkoreanforbeginners #기초영어",
+      "thumbText": "하루 5개 영어단어,머리에 쏙쏙 / 양념 NO.1 / 소금 sogeum / Salt 솔트 / 후추 huchu / Pepper 페퍼 / 설탕 seoltang / Sugar 슈가 / 식초 sikcho / Vinegar 비네거 / 간장 ganjang / Soy Sauce 소이 소스 / \"구독, 좋아요는 큰 힘이 됩니다\"",
+      "variants": "",
+      "numbers": {
+        "views": 710150,
+        "subs": 35000,
+        "channelMedian": 1074,
+        "xMedian": 661.22,
+        "checkedAt": "2026-12-01",
+        "note": "같은 채널·형식 최근 44편 중앙값 대비(공개 793일째)."
+      },
+      "credit": "thumbnail",
+      "creditWhy": "대조 영상은 앱 화면 스타일의 심심한 한 문장 구성인 반면, 성공 영상은 '양념'이라는 실생활 밀착 주제를 깔끔한 단어장 표 형태로 직관화하여 탐색 화면에서 즉시 눈길을 끌었습니다.",
+      "analysis": {
+        "synergy": "썸네일은 5가지 양념 단어 세트를 깔끔하게 시각화하여 보여주고, 제목은 '후추를 영어로?'라는 구체적 질문을 던져 클릭 유인책 역할을 분담합니다.",
+        "curiosity": "일상에서 늘 보는 소금, 후추, 식초, 간장을 영어로 정확히 떠올릴 수 있는지 스스로 테스트해보게 만드는 호기심을 유발합니다.",
+        "clickDesire": "숏츠 한 편만 보면 실생활 필수 조미료 단어 5개의 스펠링과 발음을 순식간에 외울 수 있다는 확실한 혜택을 제공합니다.",
+        "camera": "인물 없이 세로형 단어장 카드가 화면 중앙에 가득 차도록 배치하여 모바일 피드에서 눈에 잘 띄게 설계했습니다.",
+        "graphics": "파스텔톤 배경 위에 명확한 그리드 선을 긋고, 핵심 영단어 뒤에 노란색 형광펜 하이라이트를 적용해 시선 집중도를 높였습니다.",
+        "emotion": "쉬운 실생활 단어라는 친숙함과 '이 정도는 알아둬야지'라는 가벼운 학습 욕구를 자극합니다.",
+        "promise": "영상 하나로 일상 양념 영어 단어 5개를 확실히 챙겨갈 수 있다는 명확한 보상을 제시합니다.",
+        "aiLook": "모바일 화면 크기에 최적화된 큰 글씨와 명확한 색상 대비로 인위적 느낌 없이 깔끔하게 다듬어진 학습 카드 형태입니다.",
+        "eyeOrder": {
+          "first": "노란색 형광펜이 칠해진 영단어 (Salt, Pepper, Sugar)",
+          "second": "빨간색 한글 단어 (소금, 후추, 설탕) 및 상단 타이틀 '양념 NO.1'",
+          "shrink": "발음 기호 한글 표기 및 하단 구독 안내 텍스트"
+        }
+      },
+      "transfer": "3060 시청자가 자주 헷갈리는 발음 5개를 단어장 표로 썸네일에 정돈하고, 제목에 대표 질문 하나를 던진다.",
+      "notTransferable": "초급 양념 단어처럼 누구나 아는 일상 소재가 주는 직관적 대중성과 높은 검색 접근성.",
+      "makeWith": [
+        "knowledge/thumbnail-strategy.md#사례집과 제작 자료에서 출발한다"
+      ],
+      "tags": {
+        "emotion": [
+          "호기심",
+          "유용함"
+        ],
+        "device": [
+          "단어장표",
+          "형광펜강조"
+        ],
+        "situation": [
+          "일상단어"
+        ]
+      },
+      "usedIn": [],
+      "contrast": {
+        "videoId": "jOL1Tc3lX-4",
+        "title": "교실 영어회화 #3 | 듣고 따라 말해 보세요 #shorts",
+        "views": 1075,
+        "xMedian": 1,
+        "image": "images/packaging-cases/auto-sh-bxd1xrx25kq-contrast.jpg",
+        "diff": "대조 영상은 '교실 회화'라는 다소 상투적인 주제와 앱 인터페이스 캡처를 사용했으나, 성공 영상은 '소금, 후추, 설탕' 등 매일 쓰는 조미료 5개를 노란 형광펜 표로 정돈해 가독성과 저장 욕구를 극대화했습니다."
+      }
+    },
+    {
+      "id": "auto-sh-49va7b8oyc",
+      "status": "active",
+      "addedAt": "2026-12-01",
+      "addedBy": "자동 수집 (gemini-3.5-flash)",
+      "source": "competitor",
+      "videoId": "49VA7-b8oyc",
+      "channel": "희수 영어",
+      "genre": "영어 학습",
+      "format": "SHORTS",
+      "images": [
+        "images/packaging-cases/auto-sh-49va7b8oyc-default.jpg"
+      ],
+      "title": "한국vs미국 발음 차이 #shorts",
+      "thumbText": "뮌헨을 모른다고?🇩🇪 / 🇰🇷 : 뮌헨! / 🇺🇸 : 민핸?",
+      "variants": "",
+      "numbers": {
+        "views": 2128444,
+        "subs": 95300,
+        "channelMedian": 6947,
+        "xMedian": 306.38,
+        "checkedAt": "2026-12-01",
+        "note": "같은 채널·형식 최근 37편 중앙값 대비(공개 1467일째)."
+      },
+      "credit": "mixed",
+      "creditWhy": "단순 표현 전달인 대조 영상과 달리, 한국인과 미국인의 익숙하면서도 엉뚱한 발음 차이(뮌헨 vs 민핸)라는 확실한 비교 주제와 정면을 노려보는 강렬한 인물 표정·국기 그래픽이 결합해 폭발적인 시너지를 냈습니다.",
+      "analysis": {
+        "synergy": "썸네일에서 '뮌헨을 모른다고?'라는 황당함과 한국/미국 발음 대립구도를 보여주고, 제목 '한국vs미국 발음 차이'가 주제를 정확히 확정지어 궁금증을 극대화합니다.",
+        "curiosity": "우리가 당연하게 쓰는 지명/단어를 미국인들은 완전히 다르게 부른다는 사실에 대한 호기심과 '어떻게 발음하길래 민핸이라고 하지?'라는 실질적 의문이 생깁니다.",
+        "clickDesire": "원어민이 직접 밝히는 의외의 발음 차이를 빠르게 확인하고, 댓글에서 다른 사람들과 공감하거나 웃고 싶어지는 심리가 자극됩니다.",
+        "camera": "정면 정중앙 바스트 샷으로 카메라(시청자)를 똑바로 아이컨택하며 황당함과 억울함이 섞인 표정을 근접 감상하게 만듭니다.",
+        "graphics": "검은 상자 바탕에 노란색 강렬한 타이틀 폰트를 쓰고, 한국 🇰🇷 국기와 미국 🇺🇸 국기 이모지를 대화창 형태로 나란히 배치해 시각적 직관성을 높였습니다.",
+        "emotion": "'내가 아는 게 틀렸다고?' 하는 황당함, 공감대 기반의 유머러스함, 발음 차이에서 오는 이색적인 흥미를 유발합니다.",
+        "promise": "영상을 클릭하면 한국식 발음과 미국식 발음의 실제 차이를 원어민의 음성으로 바로 듣고 비교해볼 수 있다는 명확한 기대를 줍니다.",
+        "aiLook": "실제 원어민 출연자의 인물 사진과 직관적인 텍스트 얹기 방식으로 작고 어두운 모바일 숏폼 화면에서도 가독성이 매우 뛰어납니다.",
+        "eyeOrder": {
+          "first": "상단 노란색 '뮌헨을 모른다고?' 텍스트와 독일 국기",
+          "second": "정면을 노려보는 출연자의 황당한 표정",
+          "shrink": "배경 서재 요소 및 복잡한 세부 인테리어"
+        }
+      },
+      "transfer": "외국어 발음이나 표기법의 '한국식 vs 현지인식' 대립 구도를 정면 표정과 국기 이모지로 직관적으로 대조해 연출한다.",
+      "notTransferable": "독일 출신 원어민이 직접 다국어(한국어, 영어, 독일어) 발음 차이를 다룰 때 생기는 자연스러운 유머와 캐스팅적 매력.",
+      "makeWith": [
+        "knowledge/thumbnail-strategy.md"
+      ],
+      "tags": {
+        "emotion": [
+          "호기심",
+          "유머"
+        ],
+        "device": [
+          "대립구도",
+          "정면시선"
+        ],
+        "situation": [
+          "발음비교"
+        ]
+      },
+      "usedIn": [],
+      "contrast": {
+        "videoId": "BquiFY8r7KE",
+        "title": "줌 수업/미팅 필수 표현🖥️ #영어회화 #원어민영어 #영어표현 ✅",
+        "views": 6947,
+        "xMedian": 1,
+        "image": "images/packaging-cases/auto-sh-49va7b8oyc-contrast.jpg",
+        "diff": "대조 영상은 옆모습으로 컴퓨터를 보는 무난한 수강 장면에 문답식 텍스트만 배치된 반면, 성과 영상은 정면 시선 처리, 황당하다는 표정, 국기 이모지와 대화체 자막을 활용해 보는 즉시 발음 논쟁 호기심을 유발했습니다."
+      }
+    },
+    {
+      "id": "auto-sh-s9c2uu2zcag",
+      "status": "active",
+      "addedAt": "2026-12-01",
+      "addedBy": "자동 수집 (gemini-3.5-flash)",
+      "source": "competitor",
+      "videoId": "S9C2Uu2ZcAg",
+      "channel": "CalliTube",
+      "genre": "영어 학습",
+      "format": "SHORTS",
+      "images": [
+        "images/packaging-cases/auto-sh-s9c2uu2zcag-default.jpg"
+      ],
+      "title": "취직 전 알야야 하는 단어 #취업",
+      "thumbText": "취직 전 알아야 하는 단어✅ / '취직'전 알아야 하는 '영어' / 1. 픽스 : 최종확정 / 2. 어레인지 : 조율 / 3. 킥오프 : 시작 / 4. 드랍 : ㅈ / 5. B2B :",
+      "variants": "",
+      "numbers": {
+        "views": 2393074,
+        "subs": 95400,
+        "channelMedian": 9264,
+        "xMedian": 258.32,
+        "checkedAt": "2026-12-01",
+        "note": "같은 채널·형식 최근 38편 중앙값 대비(공개 49일째)."
+      },
+      "credit": "mixed",
+      "creditWhy": "취업·사회초년생의 실무 영어 단어라는 확실한 실용적 니즈(주제)와, 노트에 1번부터 5번까지 구체적 단어 풀이를 작성하며 손글씨로 호기심을 유도한 썸네일 구성이 강력하게 결합했습니다.",
+      "analysis": {
+        "synergy": "제목에서 '취직 전 알아야 하는 단어'로 대상과 타깃을 짚고, 썸네일에서는 실제 직장에서 쓰이는 영어(픽스, 어레인지, 킥오프, 드랍 등)와 한국어 번역을 직접 보여주어 끝까지 시청할 명분을 줍니다.",
+        "curiosity": "4번 '드랍 : ㅈ...'에서 글씨가 끊기며, 4번과 5번(B2B)의 뜻이 무엇일지 영상을 통해 끝까지 확인하고 싶은 호기심이 생깁니다.",
+        "clickDesire": "사회초년생이나 취준생이 '직장 비즈니스용어 모르면 창피당할 수 있다'는 불확실성을 해소하고, 1분 안에 5개 필수 단어를 챙겨갈 수 있다는 이득을 느끼게 합니다.",
+        "camera": "노트 종이 위 펜으로 글씨를 적어 내려가는 탑다운(Top-down) 클로즈업 구도로 손글씨의 몰입감을 극대화했습니다.",
+        "graphics": "빨간색 번호 펜과 파란색 글씨 펜의 색상 대비, 필기 노트의 격자 선이 조화를 이루어 가독성과 필기 노하우 전달성을 높였습니다.",
+        "emotion": "취업 전 직장 용어를 모를까 봐 느끼는 불안감과, 알아두면 당당해진다는 안도감을 동시에 자극합니다.",
+        "promise": "직장에서 매일 쓰는 외래어/영어 용어의 뜻을 확실하게 1분 안에 외울 수 있게 해준다.",
+        "aiLook": "실제 노트 필기를 펜으로 직접 써 내려가는 모바일 맞춤 직관적 구도로, 인위적인 AI 감성 없이 깔끔하고 높은 가독성을 제공합니다.",
+        "eyeOrder": {
+          "first": "상단 백그라운드 텍스트 '취직 전 알아야 하는 단어'",
+          "second": "노트에 적힌 빨간색 번호와 파란색 단어 목록 (1~3번)",
+          "shrink": "아직 다 적지 않은 4번과 5번의 정답 부분"
+        }
+      },
+      "transfer": "우리 채널도 '중장년이 해외여행/일상에서 꼭 틀리는 영어 5가지'처럼 구체적인 실용 리스트를 손글씨/노트 형태로 배치하고 마지막 항목을 미완성으로 남겨 호기심을 유도할 수 있습니다.",
+      "notTransferable": "취업준비생 및 신입사원 타깃의 사회생활 필수 어휘라는 주제적 특성.",
+      "makeWith": [
+        "knowledge/thumbnail-strategy.md"
+      ],
+      "tags": {
+        "emotion": [
+          "불안해소",
+          "유익함"
+        ],
+        "device": [
+          "리스트형",
+          "여백호기심"
+        ],
+        "situation": [
+          "실무영어",
+          "취업대비"
+        ]
+      },
+      "usedIn": [],
+      "contrast": {
+        "videoId": "Qk9pZwk73Kc",
+        "title": "요즘 줄임말 #한글",
+        "views": 9244,
+        "xMedian": 1,
+        "image": "images/packaging-cases/auto-sh-s9c2uu2zcag-contrast.jpg",
+        "diff": "대조 영상은 단편적인 신조어('느종') 단어 하나만 등장해 정보량이 적고 타깃 니즈가 불명확한 반면, 잘된 영상은 '취직 전 필수 직장 영어'라는 명확한 타깃과 5가지 리스트 형식을 제시해 유익성을 한눈에 전달했습니다."
       }
     }
   ]

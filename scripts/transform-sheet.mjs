@@ -1034,3 +1034,118 @@ export function referenceBiasWarnings(sheet, allSheets = [], {window = REF_BIAS_
   }
   return warnings;
 }
+
+const caseIdsOf = (sheet) => {
+  const ids = new Set();
+  for (const r of sheet?.rows || []) {
+    for (const e of r?.craft || []) {
+      const m = String(e?.source || '').match(/^case:(.+)$/);
+      if (m && filled(m[1])) ids.add(m[1].trim());
+    }
+  }
+  return [...ids];
+};
+
+/**
+ * 사례집 반복 편향 비차단 경고: 직전 window편 시트 중 minRepeats편 이상에 이미 쓰인 `case:<id>`가
+ * 이번 시트에도 들어 있으면 참고 경고를 돌려준다.
+ */
+export function caseBiasWarnings(sheet, allSheets = [], {window = REF_BIAS_WINDOW, minRepeats = REF_BIAS_MIN_REPEATS} = {}) {
+  const sid = sheetIdOf(sheet);
+  const curCases = caseIdsOf(sheet);
+  if (!curCases.length) return [];
+  const ordered = [...(allSheets || [])]
+    .filter((s) => s && sheetIdOf(s))
+    .sort((a, b) => String(a.createdAt || '').localeCompare(String(b.createdAt || '')) || sheetIdOf(a).localeCompare(sheetIdOf(b)));
+  const curIdx = sid ? ordered.findIndex((s) => sheetIdOf(s) === sid) : -1;
+  const prev = (curIdx >= 0 ? ordered.slice(0, curIdx) : ordered.filter((s) => sheetIdOf(s) !== sid)).slice(-window);
+  if (prev.length < minRepeats) return [];
+  const warnings = [];
+  for (const cid of curCases) {
+    const hits = prev.filter((p) => caseIdsOf(p).includes(cid));
+    if (hits.length >= minRepeats) {
+      const hitIds = hits.map((h) => sheetIdOf(h));
+      warnings.push({
+        caseId: cid,
+        count: hits.length,
+        window: prev.length,
+        sheets: hitIds,
+        message: `참고 경고: 사례집 case:${cid}가 직전 ${prev.length}편 중 ${hits.length}편(${hitIds.join(', ')})과 겹친다 — 미사용 사례 우선 검토(비차단)`,
+      });
+    }
+  }
+  return warnings;
+}
+
+const TOPIC_ENGLISH_STOPWORDS = new Set([
+  'the', 'and', 'for', 'you', 'are', 'not', 'how', 'why', 'with', 'from',
+  'this', 'that', 'what', 'when', 'where', 'can', 'will', 'all', 'one', 'two',
+  'three', 'four', 'five', 'shorts', 'short', 'longform', 'english', 'pronunciation',
+  'listen', 'speaking', 'native', 'korean', 'video', 'study', 'quiz', 'test', 'tips',
+  'vs', 'ep',
+]);
+
+/** 주제·제목 텍스트에서 3글자 이상 핵심 영어 단어(불용어 제외, 소문자 중복 제거)를 뽑는다. */
+export function extractTopicEnglishWords(text = '') {
+  const matches = String(text || '').match(/[A-Za-z]{3,}/g) || [];
+  const words = new Set();
+  for (const raw of matches) {
+    const w = raw.toLowerCase();
+    if (!TOPIC_ENGLISH_STOPWORDS.has(w)) words.add(w);
+  }
+  return [...words];
+}
+
+/**
+ * 기출 영어 단어·소재 중복 비차단 경고: 새 시트의 주제·제목 후보에 들어 있는 핵심 영어 단어가
+ * 최근 window편(비교 시트·idea-board-history·카탈로그)에 이미 나왔는지 점검한다.
+ */
+export function topicOverlapWarnings(sheet, {historyEntries = [], catalogVideos = [], sheets = [], window = 15} = {}) {
+  const sid = sheetIdOf(sheet);
+  const titleRow = (sheet?.rows || []).find((r) => r.key === 'title');
+  const curText = [sheet?.topic, ...(titleRow?.ours?.titles || [])].filter(filled).join(' ');
+  const curWords = extractTopicEnglishWords(curText);
+  if (!curWords.length) return [];
+
+  const pool = [];
+  const seenKey = new Set();
+  const pushItem = (key, label, text, sortAt) => {
+    if (!key || key === sid || seenKey.has(key)) return;
+    seenKey.add(key);
+    const words = extractTopicEnglishWords(text);
+    if (words.length) pool.push({key, label, words, sortAt: String(sortAt || '')});
+  };
+
+  for (const s of sheets || []) {
+    const id = sheetIdOf(s);
+    const tRow = (s?.rows || []).find((r) => r.key === 'title');
+    const txt = [s?.topic, ...(tRow?.ours?.titles || [])].filter(filled).join(' ');
+    pushItem(id, id, txt, s?.createdAt);
+  }
+  for (const h of historyEntries || []) {
+    const slug = String(h?.episodeSlug || '').trim();
+    const txt = [h?.topic, h?.angleOrHook].filter(filled).join(' ');
+    pushItem(slug, h?.episodeLabel || slug, txt, h?.producedAt || h?.selectedAt);
+  }
+  for (const v of catalogVideos || []) {
+    if (v?.privacyStatus === 'private' && !v?.scheduledPublishAt) continue;
+    pushItem(v?.videoId, v?.title ? v.title.slice(0, 24) : v?.videoId, v?.title || '', v?.scheduledPublishAt || v?.publishedAt);
+  }
+
+  const recent = pool
+    .sort((a, b) => b.sortAt.localeCompare(a.sortAt))
+    .slice(0, window);
+
+  const warnings = [];
+  for (const word of curWords) {
+    const hits = recent.filter((item) => item.words.includes(word)).map((item) => item.label);
+    if (hits.length) {
+      warnings.push({
+        word,
+        hits,
+        message: `참고 경고: 핵심 영어 단어 '${word}'가 최근 편(${hits.slice(0, 3).join(', ')})에도 쓰였다 — 의도된 후속·다른 각도인지 확인(비차단)`,
+      });
+    }
+  }
+  return warnings;
+}

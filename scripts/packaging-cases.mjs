@@ -4,7 +4,7 @@
 // 사용: npm run packaging-cases                (목록 전체)
 //       npm run packaging-cases -- --show a,b   (고른 사례 원본 + 그림 경로)
 //       npm run packaging-cases -- --check      (파일 검사)
-import {existsSync, readFileSync, readdirSync} from 'node:fs';
+import {existsSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
@@ -245,9 +245,66 @@ export function readSheetsFolder(dir = sheetsFolder) {
 
 export const loadRecentCaseIds = (n = 3) => recentlyUsedCaseIds(readSheetsFolder(), n);
 
-if (process.argv[1] && process.argv[1].endsWith('packaging-cases.mjs')) {
+/**
+ * 비교 시트 목록(sheets)에서 `case:<id>` 사용 이력을 읽어 사례집 각 사례의 `usedIn`을 채운다(원본 비변경).
+ * 같은 시트·적용 대상 조합은 1건으로 합치고 episodeId 오름차순으로 정렬한다.
+ */
+export function syncCaseUsage(lib, sheets = []) {
+  const usageByCase = new Map();
+  for (const s of sheets || []) {
+    if (!s || typeof s !== 'object') continue;
+    const episodeId = String(s.episodeId || s.sourceVideoId || '').trim();
+    if (!episodeId) continue;
+    for (const r of s.rows || []) {
+      for (const e of r?.craft || []) {
+        const m = String(e?.source || '').match(/^case:(.+)$/);
+        if (!m) continue;
+        const caseId = m[1].trim();
+        if (!caseId) continue;
+        const appliedTo = Array.isArray(e.appliedTo)
+          ? e.appliedTo.map((x) => String(x || '').trim()).filter(Boolean).join(', ')
+          : String(e?.appliedTo || '').trim();
+        const label = appliedTo || String(r.key || 'thumbnail');
+        const list = usageByCase.get(caseId) || [];
+        if (!list.some((u) => u.episodeId === episodeId && u.appliedTo === label)) {
+          list.push({episodeId, appliedTo: label});
+        }
+        usageByCase.set(caseId, list);
+      }
+    }
+  }
+  const cases = (lib?.cases || []).map((c) => {
+    const usedIn = [...(usageByCase.get(c.id) || [])].sort(
+      (a, b) => a.episodeId.localeCompare(b.episodeId) || a.appliedTo.localeCompare(b.appliedTo),
+    );
+    return {...c, usedIn};
+  });
+  return {...lib, cases};
+}
+
+/** 디스크의 사례집과 비교 시트 폴더를 읽어 `usedIn`을 동기화한다. */
+export function syncCaseUsageFromDisk({casesFile = casesPath, sheetsDir = sheetsFolder, write = true} = {}) {
+  if (!existsSync(casesFile)) return {totalCases: 0, usedCases: 0, totalLinks: 0, changed: false};
+  const lib = loadCases(casesFile);
+  const sheets = readSheetsFolder(sheetsDir);
+  const next = syncCaseUsage(lib, sheets);
+  const changed = JSON.stringify(lib.cases) !== JSON.stringify(next.cases);
+  if (changed && write) {
+    writeFileSync(casesFile, `${JSON.stringify(next, null, 2)}\n`, 'utf8');
+  }
+  const usedCases = next.cases.filter((c) => c.usedIn?.length > 0).length;
+  const totalLinks = next.cases.reduce((sum, c) => sum + (c.usedIn?.length || 0), 0);
+  return {totalCases: next.cases.length, usedCases, totalLinks, changed};
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
   const args = process.argv.slice(2);
   try {
+    if (args.includes('--sync-usage')) {
+      const res = syncCaseUsageFromDisk();
+      console.log(`사용 이력 동기화 완료: 전체 ${res.totalCases}건 중 ${res.usedCases}건 사용(${res.totalLinks}회 연결${res.changed ? ', 저장됨' : ', 변경 없음'})`);
+      process.exit(0);
+    }
     const lib = loadCases();
     if (args.includes('--check')) {
       if (!existsSync(casesPath)) { console.log('사례집 검사 문제 0건 (사례집 파일이 아직 없음)'); process.exit(0); }

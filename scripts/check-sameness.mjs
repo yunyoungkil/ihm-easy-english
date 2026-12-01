@@ -27,7 +27,7 @@ import {existsSync, readFileSync, readdirSync, statSync} from 'node:fs';
 import {dirname, join, basename} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {resolveVideoFormat} from './video-format.mjs';
-import {loadSheets, referenceBiasWarnings, sheetIdOf} from './transform-sheet.mjs';
+import {caseBiasWarnings, loadSheets, referenceBiasWarnings, sheetIdOf, topicOverlapWarnings} from './transform-sheet.mjs';
 
 const projectDir = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -413,11 +413,18 @@ export function buildReport({root = projectDir, now = new Date(), target = null,
 
   const sheets = loadSheets(join(root, 'data', 'youtube', 'transform-sheets'))
     .sort((a, b) => String(a.createdAt || '').localeCompare(String(b.createdAt || '')) || sheetIdOf(a).localeCompare(sheetIdOf(b)));
+  const historyEntries = readJson(join(root, 'data', 'youtube', 'idea-board-history.json'))?.entries || [];
   const latestSheet = sheets.at(-1) || null;
   report.referenceBias = latestSheet ? {sheetId: sheetIdOf(latestSheet), warnings: referenceBiasWarnings(latestSheet, sheets)} : {sheetId: null, warnings: []};
+  report.caseBias = latestSheet ? {sheetId: sheetIdOf(latestSheet), warnings: caseBiasWarnings(latestSheet, sheets)} : {sheetId: null, warnings: []};
+  report.topicOverlap = latestSheet ? {sheetId: sheetIdOf(latestSheet), warnings: topicOverlapWarnings(latestSheet, {historyEntries, catalogVideos: videos, sheets})} : {sheetId: null, warnings: []};
   if (report.target && !report.target.error) {
     const targetSheet = sheets.find((s) => sheetIdOf(s) === report.target.name) || null;
-    if (targetSheet) report.target.referenceBias = referenceBiasWarnings(targetSheet, sheets);
+    if (targetSheet) {
+      report.target.referenceBias = referenceBiasWarnings(targetSheet, sheets);
+      report.target.caseBias = caseBiasWarnings(targetSheet, sheets);
+      report.target.topicOverlap = topicOverlapWarnings(targetSheet, {historyEntries, catalogVideos: videos, sheets});
+    }
   }
 
   report.speed = {renders: summarizeRenders(rendersOnDisk(root), now), commits: commitCounts(now), month: monthCounts(videos, now)};
@@ -511,14 +518,24 @@ function printTarget(t) {
   if (t.referenceBias?.length) {
     for (const w of t.referenceBias) console.log(`  ⚠ ${w.message}`);
   }
+  if (t.caseBias?.length) {
+    for (const w of t.caseBias) console.log(`  ⚠ ${w.message}`);
+  }
+  if (t.topicOverlap?.length) {
+    for (const w of t.topicOverlap) console.log(`  ⚠ ${w.message}`);
+  }
 }
 
 function printReferenceBiasSection(report) {
   const rb = report.referenceBias;
-  if (!rb?.sheetId) return;
-  console.log(`\n[5] 비교 시트 레퍼런스 반복 편향 (비차단 참고) — 최신 시트 ${rb.sheetId} 기준`);
-  if (!rb.warnings.length) { console.log('   통과: 직전 3편 중 2편 이상 반복된 레퍼런스가 없음'); return; }
-  for (const w of rb.warnings) console.log(`   ⚠ ${w.message}`);
+  const cb = report.caseBias;
+  const to = report.topicOverlap;
+  const sheetId = rb?.sheetId || cb?.sheetId || to?.sheetId;
+  if (!sheetId) return;
+  console.log(`\n[5] 비교 시트 레퍼런스·사례·소재 반복 (비차단 참고) — 최신 시트 ${sheetId} 기준`);
+  const all = [...(rb?.warnings || []), ...(cb?.warnings || []), ...(to?.warnings || [])];
+  if (!all.length) { console.log('   통과: 직전 편들과 겹치는 레퍼런스·사례·기출 영어 단어가 없음'); return; }
+  for (const w of all) console.log(`   ⚠ ${w.message}`);
 }
 
 function printReport(report) {

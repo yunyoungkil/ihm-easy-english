@@ -6,7 +6,7 @@ import {mkdtempSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join, isAbsolute} from 'node:path';
 import {
-  validateCases, indexLine, renderIndex, renderShow, recentlyUsedCaseIds, loadCases,
+  validateCases, indexLine, renderIndex, renderShow, recentlyUsedCaseIds, loadCases, syncCaseUsage,
   MAX_ANALYSIS_CHARS, MAX_TRANSFER_CHARS, MAX_TITLE_CHARS, MAX_INDEX_LINE_CHARS,
 } from '../packaging-cases.mjs';
 import {renderPackagingCasesPage, renderTransformSheetPage} from '../outlier-report-view.mjs';
@@ -202,4 +202,20 @@ test('renderTransformSheetPage: 사례집 사례의 그림과 링크를 보여 �
   const noCases = renderTransformSheetPage(sheet, null, []);
   assert.ok(noCases.includes('/packaging-cases#page-a'));
   assert.ok(!noCases.includes('/transform-images/packaging-cases/'));
+});
+
+test('syncCaseUsage: 비교 시트들의 craft case:<id> 인용을 읽어 usedIn을 채우고 validateCases를 통과한다', () => {
+  const lib = mkLib([mkCase('page-a'), mkCase('page-b')]);
+  const sheets = [
+    {episodeId: 'ep39-a', rows: [{key: 'thumbnail', craft: [{source: 'case:page-a', appliedTo: ['thumb:A', 'thumb:B']}]}]},
+    {episodeId: 'ep40-b', rows: [{key: 'thumbnail', craft: [{source: 'case:page-a', appliedTo: ['thumb:A']}]}]},
+  ];
+  const next = syncCaseUsage(lib, sheets);
+  assert.deepEqual(lib.cases[0].usedIn, undefined, '원본은 건드리지 않는다');
+  assert.deepEqual(next.cases[0].usedIn, [
+    {episodeId: 'ep39-a', appliedTo: 'thumb:A, thumb:B'},
+    {episodeId: 'ep40-b', appliedTo: 'thumb:A'},
+  ]);
+  assert.deepEqual(next.cases[1].usedIn, []);
+  assert.deepEqual(validateCases(next, {imageExists: allExist}), []);
 });

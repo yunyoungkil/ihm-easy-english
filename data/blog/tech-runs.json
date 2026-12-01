@@ -236,5 +236,15 @@
       "claude 종료 코드 1"
     ],
     "host": "DESKTOP-UA9AKL2"
+  },
+  {
+    "date": "2026-12-02",
+    "startedAt": "2026-12-01T17:00:00.521Z",
+    "outcome": "writer-failed",
+    "topicId": "lg-membership-points-use-and-convert",
+    "reasons": [
+      "claude 종료 코드 1"
+    ],
+    "host": "DESKTOP-UA9AKL2"
   }
 ]

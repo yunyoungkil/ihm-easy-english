@@ -1,10 +1,10 @@
 {
-  "collectedAt": "2026-12-01T12:46:41.283Z",
+  "collectedAt": "2026-12-01T17:00:00.521Z",
   "site": "sc-domain:d40m.com",
   "host": "tech.d40m.com",
   "range": {
-    "startDate": "2026-11-04",
-    "endDate": "2026-12-01"
+    "startDate": "2026-11-05",
+    "endDate": "2026-12-02"
   },
   "totals": {
     "clicks": 0,
@@ -59,7 +59,7 @@
       "position": null,
       "index": {
         "verdict": "NEUTRAL",
-        "coverageState": "발견됨 - 현재 색인이 생성되지 않음",
+        "coverageState": "Google에는 아직 알려지지 않은 URL입니다.",
         "lastCrawlTime": null
       }
     },

@@ -362,12 +362,12 @@
     {
       "key": "opening",
       "origin": "mixed",
-      "originReason": "첫 0초부터 위 훅 띠(\"초콜릿, 영국도 삼킬까? / 물·버터는 딴판이에요\")와 깨진 초콜릿 바 실사 + 통념을 깨는 질문(\"초콜릿, 영국 사람은 다 또박또박 읽을까요?\")으로 바로 들어간다.",
+      "originReason": "첫 0초부터 위 훅 띠(\"초콜릿, 영국도 삼킬까? / 물·버터는 딴판이에요\")와 깨진 초콜릿 바 실사 + 통념을 깨는 착각 직격(\"영국 사람은 초콜릿도 또박또박 읽는 줄 아셨죠?\")으로 바로 들어간다.",
       "competitor": {
         "text": "TAqRBlzm_MM: \"오늘 주제가 바로 불편입니다\" / Bzwd5EdsQGk: \"Have you tried beans?\" 콩트 시작"
       },
       "ours": {
-        "text": "0초 깨진 다크 초콜릿 바 + 위 훅 띠 + \"초콜릿, 영국 사람은 다 또박또박 읽을까요?\" → 4.4초 \"아니요, 영국도 가운데를 빼요\" + 미국/영국 실제 chocolate 음성 나란히 → 9.6초 camera 확인. 13초 안에 첫 통념을 깨고 본론으로 넘어간다.",
+        "text": "0초 깨진 다크 초콜릿 바 + 위 훅 띠 + \"영국 사람은 초콜릿도 또박또박 읽는 줄 아셨죠?\" → 4.9초 \"아닙니다. 영국도 가운데를 싹 빼요\" + 미국/영국 실제 chocolate 음성 나란히 → 10.6초 camera 확인. 13초 안에 첫 통념을 깨고 본론으로 넘어간다.",
         "images": [
           "images/ep40-shorts-uk-us-chocolate/cuts/cut-00-hook.jpg",
           "images/ep40-shorts-uk-us-chocolate/cuts/cut-01-both-drop.jpg"
@@ -383,7 +383,7 @@
         "text": "TAqRBlzm_MM(69초): 8개 단어 예능 클립 나열 / Bzwd5EdsQGk(46초): 6개 음식 단어 논쟁"
       },
       "ours": {
-        "text": "0초 통념 질문(chocolate) · 4.4초 둘 다 가운데 생략(US·UK 음성) · 9.6초 camera 같음 · 14.5초 전환(워터·버터) · 18초 미국식(T 리을 발음+끝 R 살림) · 25.3초 영국 표준(T 또박+끝 R 뺌) · 32.4초 런던 일상(T 발음 쏙 뺌) · 37.9초 둘 다 또박한 티 없지만 방식 딴판 → 퀴즈 예고 · 46.3초 퀴즈 시작 · 49.8초~54.4초 세 문제(3번 함정) · 56.7초 정답+숫자 댓글 · 60.9초 3단어 루프. 총 62.4초."
+        "text": "0초 통념 반전(chocolate) · 4.9초 영국도 가운데 싹 생략(US·UK 음성) · 10.6초 camera 똑같이 줄임 · 14.5초 시청자 반론 연결(그럼 뭐가 다르냐고요? 워터·버터) · 19.6초 미국식(T 리을 발음+끝 R 살림) · 26.9초 영국 표준(T 또박+끝 R 뺌) · 34초 런던 일상(T 발음 쏙 뺌) · 40.3초 둘 다 티가 없는데 소리는 완전 딴판 · 44.4초 자, 세 문제 · 48.1초~52.7초 세 문제(3번 함정) · 55초 정답+마지막 초콜릿 질문 · 60.4초 3단어 루프. 총 61.9초."
       },
       "why": "설명 컷을 3.5~7.2초로 잘게 쪼개고 컷마다 배경 사진·나라 색(코발트/크림슨)이 바뀌어 중반 이탈을 막는다."
     },
@@ -405,8 +405,8 @@
           "images/ep40-shorts-uk-us-chocolate/cuts/cut-05-uk-rp.jpg"
         ],
         "cutPlan": {
-          "durationSeconds": 62.4,
-          "rhythm": "총 14컷 / 62.4초 — 설명 컷 3.5~8.4초와 퀴즈 컷 2.3초가 교차.",
+          "durationSeconds": 61.9,
+          "rhythm": "총 14컷 / 61.9초 — 설명 컷 3.5~8.4초와 퀴즈 컷 2.3초가 교차.",
           "hook": [
             "초콜릿, 영국도 삼킬까?",
             "**물·버터는 딴판이에요**"
@@ -419,21 +419,21 @@
               "image": "images/ep40-shorts-uk-us-chocolate/cuts/cut-00-hook.jpg",
               "motion": "0.0초 딥 네이비(#0E1A2B) 위 깨진 다크 초콜릿 바 사진(100%→105% 서서히 줌인, 3.0초 ease-out). 화면 위 훅 띠 두 줄은 0.0초부터 고정. 좌측 코발트 블루(미국)와 우측 크림슨 버건디(영국) 국기 배지가 0.15초 간격으로 스태거 등장(6% 넘쳤다 제자리).",
               "bottom": {
-                "subtitle": "초콜릿, 영국 사람은 다 또박또박 읽을까요?"
+                "subtitle": "영국 사람은 초콜릿도 또박또박 읽는 줄 아셨죠?"
               },
-              "narration": "초콜릿, 영국 사람은 다 또박또박 읽을까요?",
+              "narration": "영국 사람은 초콜릿도 또박또박 읽는 줄 아셨죠?",
               "voiceEn": [],
               "window": 0
             },
             {
-              "t": 4.4,
+              "t": 4.9,
               "template": "choc-drop-compare",
               "image": "images/ep40-shorts-uk-us-chocolate/cuts/cut-01-both-drop.jpg",
               "motion": "0.18초 크래시 줌(100%→118%, 강한 감속) 전환. 중앙에 CHOC·O·LATE 세 블록 배치, \"빼요\" 순간 가운데 O 블록이 투명도 1→0.18로 접히며(0.25초) 위아래 미국(코발트)·영국(크림슨) 카드가 0.2초 간격으로 1.12배 튐(원어민 US·UK 음성 순차 재생).",
               "bottom": {
-                "subtitle": "아니요, 영국도 가운데 글자를 빼요"
+                "subtitle": "아닙니다. 영국도 가운데를 싹 빼요"
               },
-              "narration": "아니요, 영국도 가운데를 빼요.",
+              "narration": "아닙니다. 영국도 가운데를 싹 빼요.",
               "voiceEn": [
                 "chocolate (US)",
                 "chocolate (UK)"
@@ -441,14 +441,14 @@
               "window": 0
             },
             {
-              "t": 9.6,
+              "t": 10.6,
               "template": "camera-drop",
               "image": "images/ep40-shorts-uk-us-chocolate/cuts/cut-02-camera.jpg",
               "motion": "0.15초 상하 와이프 전환. CAM·E·RA 가로 막대 위 가운데 E가 위로 접혀 들어가며(0.25초) 두 음절로 압축. 영국 원어민 camera 음성이 재생된다.",
               "bottom": {
-                "subtitle": "카메라도 가운데를 줄이는 건 같아요"
+                "subtitle": "카메라도 똑같이 줄여 읽죠"
               },
-              "narration": "카메라도 가운데를 줄이는 건 같아요.",
+              "narration": "카메라도 똑같이 줄여 읽죠.",
               "voiceEn": [
                 "camera (UK)"
               ],
@@ -460,14 +460,14 @@
               "image": "images/ep40-shorts-uk-us-chocolate/cuts/cut-03-pivot.jpg",
               "motion": "0.18초 휩 팬으로 화면이 좌우 2분할(왼쪽 water-glass.jpg / 오른쪽 butter-knife.jpg)됨. 가운데 WATER·BUTTER의 붉은 T 글자만 1.0→1.22배 확대되며 0.2초 반짝 강조.",
               "bottom": {
-                "subtitle": "진짜 다른 건 워터랑 버터거든요"
+                "subtitle": "그럼 뭐가 다르냐고요? 진짜는 워터랑 버터!"
               },
-              "narration": "진짜 다른 건 워터랑 버터거든요.",
+              "narration": "그럼 뭐가 다르냐고요? 진짜는 워터랑 버터입니다.",
               "voiceEn": [],
               "window": 0
             },
             {
-              "t": 18,
+              "t": 19.6,
               "template": "us-flap-wave",
               "image": "images/ep40-shorts-uk-us-chocolate/cuts/cut-04-us-flap.jpg",
               "motion": "코발트 블루(#2563EB) 배경 톤 전환(0.2초). water-glass.jpg 위에 WA·T·ER 철자가 뜨고 T가 부드러운 ㄹ 파형으로 0.3초 휘어짐(워러 · 버러). 끝 R 글자에 굵은 동그라미가 0.15초 늦게 따라 붙음(팔로우스로).",
@@ -482,7 +482,7 @@
               "window": 0
             },
             {
-              "t": 25.3,
+              "t": 26.9,
               "template": "uk-rp-crisp",
               "image": "images/ep40-shorts-uk-us-chocolate/cuts/cut-05-uk-rp.jpg",
               "motion": "크림슨 버건디(#C81E3A) 스매시 컷(0.15초). WA·T·ER과 BU·TT·ER의 T가 각진 세로 기둥으로 딱 서고(0.18초 스냅), 끝 R은 흐린 점선으로 빠짐(워터 · 버터).",
@@ -497,45 +497,45 @@
               "window": 0
             },
             {
-              "t": 32.4,
+              "t": 34,
               "template": "uk-glottal-stop",
               "image": "images/ep40-shorts-uk-us-chocolate/cuts/cut-06-uk-casual.jpg",
               "motion": "butter-knife.jpg 위 칼날이 버터 한가운데를 가른 지점에 맞춰 BUT·TER의 TT 자리가 0.2초 만에 빈칸(버-어)으로 쏙 빠지며 끊어짐.",
               "bottom": {
-                "subtitle": "런던 일상 말투: T 발음을 쏙 뺌"
+                "subtitle": "런던 일상 말은 달라요 · T 발음을 쏙 뺌"
               },
-              "narration": "근데 런던 일상 말에선 티 발음을 쏙 빼버려요.",
+              "narration": "근데 런던 일상 말은 다릅니다. 티 발음을 쏙 빼버려요.",
               "voiceEn": [
                 "butter (UK casual)"
               ],
               "window": 0
             },
             {
-              "t": 37.9,
+              "t": 40.3,
               "template": "split-reaction",
               "image": "images/ep40-shorts-uk-us-chocolate/cuts/cut-07-laugh-beat.jpg",
               "motion": "좌우 2분할 화면(왼쪽 코발트: 미국 \"버러\" / 오른쪽 크림슨: 영국 \"버-어\"). 양쪽 가운데 문구가 0.2초 탄성 바운스로 마주 봄.",
               "bottom": {
-                "subtitle": "미국 버러 vs 영국 버-어 · 직접 맞혀 보세요"
+                "subtitle": "둘 다 티가 없는데, 소리는 완전 딴판!"
               },
-              "narration": "미국식도 티를 또박또박 안 살리는데, 방식이 전혀 달라요. 직접 들어보고 맞혀 보세요!",
+              "narration": "둘 다 티가 없는데, 소리는 완전 딴판이죠.",
               "voiceEn": [],
               "window": 0
             },
             {
-              "t": 46.3,
+              "t": 44.4,
               "template": "quiz-board-setup",
               "image": "images/ep40-shorts-uk-us-chocolate/cuts/cut-08-quiz-setup.jpg",
               "motion": "0.2초 상하 와이프로 퀴즈 보드 등장: 왼쪽 코발트 미국 배지, 오른쪽 크림슨 영국 배지, 중앙 카드 \"듣고 맞히기 3문제\". 아래 정보 띠에 빈 점 3개.",
               "bottom": {
-                "subtitle": "세 문제! 미국일까요, 영국일까요?"
+                "subtitle": "자, 세 문제! 미국일까요, 영국일까요?"
               },
-              "narration": "세 문제! 미국일까요, 영국일까요?",
+              "narration": "자, 세 문제! 미국일까요, 영국일까요?",
               "voiceEn": [],
               "window": 0
             },
             {
-              "t": 49.8,
+              "t": 48.1,
               "template": "quiz-item",
               "image": "images/ep40-shorts-uk-us-chocolate/cuts/cut-09-q1.jpg",
               "motion": "water-glass.jpg 배경 위 숫자 \"1\"과 물방울 파형 출렁임(0.9초). 음성 후 미국/영국 배지가 번갈아 살짝 밝아지는 0.9초 고르는 창.",
@@ -550,7 +550,7 @@
               "window": 0.9
             },
             {
-              "t": 52.1,
+              "t": 50.4,
               "template": "quiz-item",
               "image": "images/ep40-shorts-uk-us-chocolate/cuts/cut-10-q2.jpg",
               "motion": "butter-knife.jpg 배경 위 숫자 \"2\"로 전환. 같은 리듬으로 0.9초 고르는 창, 아래 점 2개 채워짐.",
@@ -565,7 +565,7 @@
               "window": 0.9
             },
             {
-              "t": 54.4,
+              "t": 52.7,
               "template": "quiz-item",
               "image": "images/ep40-shorts-uk-us-chocolate/cuts/cut-11-q3.jpg",
               "motion": "chocolate-bar.jpg 배경 위 숫자 \"3\"과 작은 느낌표 함정 표시. 아래 점 3개 모두 채워진 채 0.9초 정지.",
@@ -580,19 +580,19 @@
               "window": 0.9
             },
             {
-              "t": 56.7,
+              "t": 55,
               "template": "answer-reveal",
               "image": "images/ep40-shorts-uk-us-chocolate/cuts/cut-12-answer.jpg",
-              "motion": "작은 카드 세 장이 0.25초씩 차례로 뒤집힘: ① 영국(water) ② 미국(butter) ③ 영국(chocolate). 아래 띠에 \"숫자만 남겨 주세요\" 덧붙음.",
+              "motion": "작은 카드 세 장이 0.25초씩 차례로 뒤집힘: ① 영국(water) ② 미국(butter) ③ 영국(chocolate). 아래 띠에 \"마지막 초콜릿, 안 속으셨나요?\" 덧붙음.",
               "bottom": {
-                "subtitle": "정답 ① 영국 ② 미국 ③ 영국 · 숫자만 남겨 주세요"
+                "subtitle": "① 영국 ② 미국 ③ 영국 · 마지막 초콜릿, 안 속으셨나요?"
               },
-              "narration": "정답은 영국, 미국, 영국. 몇 개 맞히셨어요?",
+              "narration": "정답은 영국, 미국, 영국. 마지막 초콜릿, 안 속으셨나요?",
               "voiceEn": [],
               "window": 0
             },
             {
-              "t": 60.9,
+              "t": 60.4,
               "template": "final-loop",
               "image": "images/ep40-shorts-uk-us-chocolate/cuts/cut-13-loop.jpg",
               "motion": "첫 컷과 같은 딥 네이비(#0E1A2B) 바탕 깨진 초콜릿 바 위로 CHOCOLATE · WATER · BUTTER 세 단어 정렬 + 원어민 chocolate 음성으로 끝나 첫 프레임으로 자연스럽게 이어짐.",
@@ -612,12 +612,12 @@
     {
       "key": "reaction",
       "origin": "mixed",
-      "originReason": "경쟁 댓글의 미해결 질문 2건과 오해 댓글 1건을 대본 컷에 직접 녹이고, 끝은 숫자 하나 댓글로 문턱을 낮췄다.",
+      "originReason": "경쟁 댓글의 미해결 질문 2건과 오해 댓글 1건을 대본 컷에 직접 녹이고, 끝은 마지막 함정 질문 + 숫자 댓글로 문턱을 낮췄다.",
       "competitor": {
         "text": "SbQVBQoRciA: \"영국영어에서도 동일하게 적용되나요??\" / TAqRBlzm_MM: \"지도 T 발음은 없음 ㅋㅋㅋㅋ\", \"근데 영국에서 진짜 저렇게 발음해요??\""
       },
       "ours": {
-        "text": "① \"영국도 동일하게?\" → 4.4초 chocolate·camera 둘 다 빠짐 확인 ② \"진짜 저렇게?\" → 25.3초~32.4초 영국 표준 vs 런던 일상 구분 ③ \"지도 T 없음\" → 37.9초 미국식도 또박또박 안 살리지만 방식이 다름 → 직접 맞히기 연결 ④ 끝: \"몇 개 맞히셨어요?\" 숫자 댓글."
+        "text": "① \"영국도 동일하게?\" → 4.9초 chocolate·camera 둘 다 빠짐 확인 ② \"진짜 저렇게?\" → 26.9초~34초 영국 표준 vs 런던 일상 구분 ③ \"지도 T 없음\" → 40.3초 둘 다 티가 없는데 소리는 완전 딴판 → 퀴즈 연결 ④ 끝: \"마지막 초콜릿, 안 속으셨나요?\""
       },
       "why": "시청자가 댓글에서 실제로 물어본 의문을 영상 안에서 바로 풀어 주고, 마지막엔 맞힌 개수만 남기게 해 참여 문턱을 낮춘다."
     },
@@ -629,7 +629,7 @@
         "text": "TAqRBlzm_MM: 출처 자막으로 끝 / SbQVBQoRciA: 채널 로고 아웃로"
       },
       "ours": {
-        "text": "56.7초 정답 카드 3장(① 영국 ② 미국 ③ 영국!) + \"몇 개 맞히셨어요?\" → 60.9초 CHOCOLATE · WATER · BUTTER 포스터 + 원어민 chocolate 음성으로 첫 컷에 자연스럽게 이어짐.",
+        "text": "55초 정답 카드 3장(① 영국 ② 미국 ③ 영국!) + \"마지막 초콜릿, 안 속으셨나요?\" → 60.4초 CHOCOLATE · WATER · BUTTER 포스터 + 원어민 chocolate 음성으로 첫 컷에 자연스럽게 이어짐.",
         "images": [
           "images/ep40-shorts-uk-us-chocolate/cuts/cut-12-answer.jpg",
           "images/ep40-shorts-uk-us-chocolate/cuts/cut-13-loop.jpg"

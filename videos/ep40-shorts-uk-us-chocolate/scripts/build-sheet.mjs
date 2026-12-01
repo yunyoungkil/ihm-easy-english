@@ -124,16 +124,16 @@ const sheet = {
     },
     {
       key: 'opening', origin: 'mixed',
-      originReason: '첫 0초부터 위 훅 띠("초콜릿, 영국도 삼킬까? / 물·버터는 딴판이에요")와 깨진 초콜릿 바 실사 + 통념을 깨는 질문("초콜릿, 영국 사람은 다 또박또박 읽을까요?")으로 바로 들어간다.',
+      originReason: '첫 0초부터 위 훅 띠("초콜릿, 영국도 삼킬까? / 물·버터는 딴판이에요")와 깨진 초콜릿 바 실사 + 통념을 깨는 착각 직격("영국 사람은 초콜릿도 또박또박 읽는 줄 아셨죠?")으로 바로 들어간다.',
       competitor: { text: 'TAqRBlzm_MM: "오늘 주제가 바로 불편입니다" / Bzwd5EdsQGk: "Have you tried beans?" 콩트 시작' },
-      ours: { text: `0초 깨진 다크 초콜릿 바 + 위 훅 띠 + "초콜릿, 영국 사람은 다 또박또박 읽을까요?" → ${at(1)} "아니요, 영국도 가운데를 빼요" + 미국/영국 실제 chocolate 음성 나란히 → ${at(2)} camera 확인. 13초 안에 첫 통념을 깨고 본론으로 넘어간다.`, images: [`${IMG}/cuts/cut-00-hook.jpg`, `${IMG}/cuts/cut-01-both-drop.jpg`] },
+      ours: { text: `0초 깨진 다크 초콜릿 바 + 위 훅 띠 + "영국 사람은 초콜릿도 또박또박 읽는 줄 아셨죠?" → ${at(1)} "아닙니다. 영국도 가운데를 싹 빼요" + 미국/영국 실제 chocolate 음성 나란히 → ${at(2)} camera 확인. 13초 안에 첫 통념을 깨고 본론으로 넘어간다.`, images: [`${IMG}/cuts/cut-00-hook.jpg`, `${IMG}/cuts/cut-01-both-drop.jpg`] },
       why: '7초 무렵 첫 영어 음성이 나오고, 우리 쇼츠 중앙 이탈 시점 전후로 "영국도 초콜릿 가운데를 뺀다"는 반전을 바로 들려준다.',
     },
     {
       key: 'flow', origin: 'mixed',
       originReason: 'SbQVBQoRciA의 "중간 모음 생략" + TAqRBlzm_MM/Bzwd5EdsQGk의 "butter T 차이"를 하나로 엮고, 끝에 3문제(3번 chocolate 함정) 블라인드 귀 맞히기를 붙였다.',
       competitor: { text: 'TAqRBlzm_MM(69초): 8개 단어 예능 클립 나열 / Bzwd5EdsQGk(46초): 6개 음식 단어 논쟁' },
-      ours: { text: `0초 통념 질문(chocolate) · ${at(1)} 둘 다 가운데 생략(US·UK 음성) · ${at(2)} camera 같음 · ${at(3)} 전환(워터·버터) · ${at(4)} 미국식(T 리을 발음+끝 R 살림) · ${at(5)} 영국 표준(T 또박+끝 R 뺌) · ${at(6)} 런던 일상(T 발음 쏙 뺌) · ${at(7)} 둘 다 또박한 티 없지만 방식 딴판 → 퀴즈 예고 · ${at(8)} 퀴즈 시작 · ${at(9)}~${at(11)} 세 문제(3번 함정) · ${at(12)} 정답+숫자 댓글 · ${at(13)} 3단어 루프. 총 ${duration}초.` },
+      ours: { text: `0초 통념 반전(chocolate) · ${at(1)} 영국도 가운데 싹 생략(US·UK 음성) · ${at(2)} camera 똑같이 줄임 · ${at(3)} 시청자 반론 연결(그럼 뭐가 다르냐고요? 워터·버터) · ${at(4)} 미국식(T 리을 발음+끝 R 살림) · ${at(5)} 영국 표준(T 또박+끝 R 뺌) · ${at(6)} 런던 일상(T 발음 쏙 뺌) · ${at(7)} 둘 다 티가 없는데 소리는 완전 딴판 · ${at(8)} 자, 세 문제 · ${at(9)}~${at(11)} 세 문제(3번 함정) · ${at(12)} 정답+마지막 초콜릿 질문 · ${at(13)} 3단어 루프. 총 ${duration}초.` },
       why: '설명 컷을 3.5~7.2초로 잘게 쪼개고 컷마다 배경 사진·나라 색(코발트/크림슨)이 바뀌어 중반 이탈을 막는다.',
     },
     {
@@ -149,16 +149,16 @@ const sheet = {
     },
     {
       key: 'reaction', origin: 'mixed',
-      originReason: '경쟁 댓글의 미해결 질문 2건과 오해 댓글 1건을 대본 컷에 직접 녹이고, 끝은 숫자 하나 댓글로 문턱을 낮췄다.',
+      originReason: '경쟁 댓글의 미해결 질문 2건과 오해 댓글 1건을 대본 컷에 직접 녹이고, 끝은 마지막 함정 질문 + 숫자 댓글로 문턱을 낮췄다.',
       competitor: { text: 'SbQVBQoRciA: "영국영어에서도 동일하게 적용되나요??" / TAqRBlzm_MM: "지도 T 발음은 없음 ㅋㅋㅋㅋ", "근데 영국에서 진짜 저렇게 발음해요??"' },
-      ours: { text: `① "영국도 동일하게?" → ${at(1)} chocolate·camera 둘 다 빠짐 확인 ② "진짜 저렇게?" → ${at(5)}~${at(6)} 영국 표준 vs 런던 일상 구분 ③ "지도 T 없음" → ${at(7)} 미국식도 또박또박 안 살리지만 방식이 다름 → 직접 맞히기 연결 ④ 끝: "몇 개 맞히셨어요?" 숫자 댓글.` },
+      ours: { text: `① "영국도 동일하게?" → ${at(1)} chocolate·camera 둘 다 빠짐 확인 ② "진짜 저렇게?" → ${at(5)}~${at(6)} 영국 표준 vs 런던 일상 구분 ③ "지도 T 없음" → ${at(7)} 둘 다 티가 없는데 소리는 완전 딴판 → 퀴즈 연결 ④ 끝: "마지막 초콜릿, 안 속으셨나요?"` },
       why: '시청자가 댓글에서 실제로 물어본 의문을 영상 안에서 바로 풀어 주고, 마지막엔 맞힌 개수만 남기게 해 참여 문턱을 낮춘다.',
     },
     {
       key: 'ending', origin: 'ours',
       originReason: '구독·좋아요 구걸 대신 정답 카드 3장 확인 후 첫 화면과 같은 초콜릿 바·네이비 톤 포스터로 루프 연결.',
       competitor: { text: 'TAqRBlzm_MM: 출처 자막으로 끝 / SbQVBQoRciA: 채널 로고 아웃로' },
-      ours: { text: `${at(12)} 정답 카드 3장(① 영국 ② 미국 ③ 영국!) + "몇 개 맞히셨어요?" → ${at(13)} CHOCOLATE · WATER · BUTTER 포스터 + 원어민 chocolate 음성으로 첫 컷에 자연스럽게 이어짐.`, images: [`${IMG}/cuts/cut-12-answer.jpg`, `${IMG}/cuts/cut-13-loop.jpg`] },
+      ours: { text: `${at(12)} 정답 카드 3장(① 영국 ② 미국 ③ 영국!) + "마지막 초콜릿, 안 속으셨나요?" → ${at(13)} CHOCOLATE · WATER · BUTTER 포스터 + 원어민 chocolate 음성으로 첫 컷에 자연스럽게 이어짐.`, images: [`${IMG}/cuts/cut-12-answer.jpg`, `${IMG}/cuts/cut-13-loop.jpg`] },
       why: '쇼츠는 끝맺음이 자연스럽게 첫 컷으로 이어질 때 반복 재생이 늘어난다.',
     },
     {

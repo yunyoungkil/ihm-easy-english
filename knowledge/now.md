@@ -22,7 +22,7 @@
 - [ ] **12/04(금) 20:00 이후 성과 정산 (공개+10일)**: EP28 쇼츠 '팬, 팬, 팬…'(bQNoYraxFY8, 11/24 20:00 공개 완료) 7일 성과 정산. 사후 관리(고정 댓글 `Ugz_qumIvPkNqXsLJjJ4AaABAg` 게시·상단 고정, 재생목록 `PLCbnHG8SDRes`, 관련 동영상 EP28 롱폼, AI 표시 '예', 한국어 자막 확인)는 11/24 밤 끝냄.
 - [ ] **12/06(일) 23:00 이후 성과 정산 (공개+10일)**: EP29 B vs V 롱폼(`cW9pREzzrt0`, 11/26 23:00 공개 완료) 첫 7일 노출수·클릭률·평균 시청 시간 정산. 사후 관리(고정 댓글 `Ugx_LxESipifrI-v0HJ4AaABAg` 게시·상단 고정, 마지막 10초 끝 화면 EP28 롱폼+구독, 짝 쇼츠 `JL_yQNB7TWY` 관련 동영상 연결, 재생목록·AI 표시 '예'·한국어 자막 확인)는 11/26 밤 끝냄(커뮤니티 글은 11/27 예약 일정 유지로 미게시). 짝 쇼츠 `JL_yQNB7TWY`는 11/28 20:00 공개·사후 관리 끝냄(고정 댓글 `UgxYHnS3vA_E4NOqnrl4AaABAg` 자동 게시 후 화면에서 상단 고정, 관련 동영상·재생목록·AI 표시·자막 확인) → **12/08(화) 20:00 이후 쇼츠 7일 정산**(첫 7일 숫자는 공개 10일 뒤).
 - [ ] **12/07(월) 14일차 · 12/21(월) 28일차 패키징 교체 테스트 전후 정산**: 11/23 교체한 공개 영상 6편(롱폼 `YoaCRYCWpws`·`VwEkIUluszw`·`8Ul_lkCkUCI`, 쇼츠 `oMrCtSBbibc`·`OnhkMmAE5ZA`·`c7Mp5L8HSXE`)의 교체 전 기준선(`data/youtube/packaging-registry.json`) 대비 조회·노출·클릭률·시청 지속 변화 비교.
-- [ ] **12/08(화) 이후 성과 정산**: EP31 쇼츠(AkDKw4o_C58, 12/01 예약) 7일 성과 정산 및 style-experiments.md 기록.
+- [ ] **12/11(금) 20:00 이후 성과 정산 (공개+10일)**: EP31 쇼츠(`AkDKw4o_C58`, 12/01 20:00 공개 완료 · 고정 댓글 `UgxfEBTYT-bkduEQaZ54AaABAg` 게시·상단 고정, 재생목록 `PLCbnHG8SDRes`·AI 표시 '예'·한국어 수동 자막 게시 완료) 7일 성과 정산 및 `style-experiments.md` #2 기록.
 - [ ] **12/12(토) 이후 성과 정산**: EP32 쇼츠(YKaokru2ugg, 12/05 예약) 7일 성과 정산 및 style-experiments.md 기록 (0.3초 청각 시그니처 + 브라이트 에디토리얼 첫 시험).
 - [ ] **12/15(화) 이후 성과 정산**: EP33 쇼츠(fVY5BNQ7Ciw, 12/08 예약) 7일 성과 정산 및 style-experiments.md 기록 (촉각 실물 매크로 + 0.15초 호흡 멈춤 + 3D 통과 게이트 챌린지 시험).
 - [ ] **12/19(토) 이후 성과 정산**: EP34 쇼츠(GudIUEIl2TI, 12/12 예약) 7일 성과 정산 및 style-experiments.md 기록 (Omni 4클립 + 스위스 키네틱 유압 1박자 압축 + `STRIKE` 1.5초 챌린지 + `slop-rewrite` 전면 윤문 시험).

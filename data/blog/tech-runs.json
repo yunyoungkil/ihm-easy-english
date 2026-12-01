@@ -226,5 +226,15 @@
     "outcome": "other-pc-ran",
     "otherHost": "DESKTOP-GPI3LM1",
     "host": "DESKTOP-UA9AKL2"
+  },
+  {
+    "date": "2026-12-01",
+    "startedAt": "2026-12-01T12:46:41.283Z",
+    "outcome": "writer-failed",
+    "topicId": "lg-membership-points-use-and-convert",
+    "reasons": [
+      "claude 종료 코드 1"
+    ],
+    "host": "DESKTOP-UA9AKL2"
   }
 ]

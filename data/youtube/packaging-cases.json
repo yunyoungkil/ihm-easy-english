@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-02",
   "note": "썸네일·문구·제목 사례집. 읽는 법: npm run packaging-cases(목록 전체) → --show로 고른 3~5개 원본과 그림을 직접 연다. 숫자는 유튜브 연동 실측값.",
   "cases": [
     {
@@ -1176,6 +1176,280 @@
         "xMedian": 1,
         "image": "images/packaging-cases/auto-sh-s9c2uu2zcag-contrast.jpg",
         "diff": "대조 영상은 단편적인 신조어('느종') 단어 하나만 등장해 정보량이 적고 타깃 니즈가 불명확한 반면, 잘된 영상은 '취직 전 필수 직장 영어'라는 명확한 타깃과 5가지 리스트 형식을 제시해 유익성을 한눈에 전달했습니다."
+      }
+    },
+    {
+      "id": "auto-sh-fjjwq0qurzs",
+      "status": "active",
+      "addedAt": "2026-12-02",
+      "addedBy": "자동 수집 (gemini-3.5-flash-lite)",
+      "source": "trend",
+      "videoId": "FJJWq0qUrZs",
+      "channel": "조코딩 JoCoding",
+      "genre": "IT·AI",
+      "format": "SHORTS",
+      "images": [
+        "images/packaging-cases/auto-sh-fjjwq0qurzs-default.jpg"
+      ],
+      "title": "쿠팡이 지도를 나누는 방법 - hex map",
+      "thumbText": "대각선 칸은 옆 칸보다 / 1.4배 멀니다.",
+      "variants": "",
+      "numbers": {
+        "views": 107510,
+        "subs": 755000,
+        "channelMedian": 24761,
+        "xMedian": 4.34,
+        "checkedAt": "2026-12-02",
+        "note": "같은 채널·형식 최근 21편 중앙값 대비(공개 11일째)."
+      },
+      "credit": "thumbnail",
+      "creditWhy": "평소 로봇 영상처럼 단순히 호기심을 끄는 주제가 아니라, 썸네일 속 퍼즐 게임 화면과 '1.4배 멀다'는 수치 정보가 시청자의 즉각적인 산수·논리적 호기심을 강하게 자극하여 클릭률이 대폭 상승했다.",
+      "analysis": {
+        "synergy": "제목은 '쿠팡이 지도를 나누는 방법'으로 대기업의 실무적 궁금증을 던지고, 썸네일은 게임 같은 퀴즈 시각화로 이를 눈앞에 증명해 보인다.",
+        "curiosity": "왜 1.4배인지, 쿠팡이 왜 이런 수학적 방식을 쓰는지 직접 눈으로 확인하고 싶은 틈새를 자극한다.",
+        "clickDesire": "복잡한 알고리즘이나 물류 배송 원리를 흥미로운 퍼즐 풀이처럼 쉽게 이해할 수 있을 것이라는 기대감.",
+        "camera": "모바일 화면에 집중된 세로형 UI 캡처 구도로, 스마트폰에서 가장 잘 읽히는 크기와 배치 사용.",
+        "graphics": "어두운 앱 배경에 선명한 오렌지/블루 색상의 선과 수치(1.4, 1)를 배치하여 시선 집중도를 높였다.",
+        "emotion": "풀어보고 싶은 지적 호기심과 생활 속 궁금증 해결의 쾌감.",
+        "promise": "영상을 끝까지 보면 쿠팡 배송 지도의 수학적 비밀이 명확하게 풀릴 것이라는 암시.",
+        "aiLook": "개발자툴 및 깔끔한 앱 인터페이스를 사용하여 인위적이지 않고 정보성 높은 시각 자료 구성.",
+        "eyeOrder": {
+          "first": "중앙의 빨간색 수치 '1.4'",
+          "second": "하단의 '대각선 칸은 옆 칸보다 1.4배 멀니다' 문구",
+          "shrink": "상단의 작은 타이틀 및 배경 코드 화면"
+        }
+      },
+      "transfer": "영어 발음 규칙이나 차이를 직관적인 공식이나 수치 형태의 썸네일 문구로 시각화해 호기심을 자극한다.",
+      "notTransferable": "쿠팡이라는 대기업 브랜드 파워와 IT/개발 실무 지식에 대한 시청자들의 높은 관심도.",
+      "makeWith": [
+        "knowledge/thumbnail-strategy.md"
+      ],
+      "tags": {
+        "emotion": [
+          "지적호기심",
+          "궁금증"
+        ],
+        "device": [
+          "UI시각화",
+          "수치강조"
+        ],
+        "situation": [
+          "정보전달",
+          "퀴즈형"
+        ]
+      },
+      "usedIn": [],
+      "contrast": {
+        "videoId": "LwSECD5SGAI",
+        "title": "50번만에 사람의 정밀함을 따라잡는 로봇 ㄷㄷ",
+        "views": 24761,
+        "xMedian": 1,
+        "image": "images/packaging-cases/auto-sh-fjjwq0qurzs-contrast.jpg",
+        "diff": "대조 영상은 기계와 사람이 등장하는 일반적인 쇼츠 구도이나, 성공 영상은 IT/개발 관련 직관적인 모바일 게임 UI와 명확한 텍스트 공식을 썸네일에 직접 노출해 정보 전달력을 높였다."
+      }
+    },
+    {
+      "id": "auto-lf-wbady9xdzfo",
+      "status": "active",
+      "addedAt": "2026-12-02",
+      "addedBy": "자동 수집 (gemini-3.5-flash-lite)",
+      "source": "trend",
+      "videoId": "wBaDy9XDzfo",
+      "channel": "1분요리 뚝딱이형",
+      "genre": "요리",
+      "format": "LONGFORM",
+      "images": [
+        "images/packaging-cases/auto-lf-wbady9xdzfo-default.jpg"
+      ],
+      "title": "쇼츠 레시피 따라 하다가 진짜 큰일 날 뻔했습니다.",
+      "thumbText": "절대로 따라 하지 마세요! / 개쩌는 쇼츠 레시피라고 해서 따라 했는데...",
+      "variants": "",
+      "numbers": {
+        "views": 329899,
+        "subs": 3050000,
+        "channelMedian": 128790,
+        "xMedian": 2.56,
+        "checkedAt": "2026-12-02",
+        "note": "같은 채널·형식 최근 19편 중앙값 대비(공개 16일째)."
+      },
+      "credit": "thumbnail",
+      "creditWhy": "평소 대조 영상과 요리/삼겹살이라는 소재 결은 비슷하지만, '절대로 따라 하지 마세요'라는 강한 경고형 썸네일 문구와 실패를 암시하는 독특한 비주얼이 호기심을 극대화해 평소보다 높은 조회수를 기록했습니다.",
+      "analysis": {
+        "synergy": "썸네일에서 실패한 비주얼과 경고 문구로 시선을 잡고, 제목의 '쇼츠 레시피 따라 하다가 큰일 날 뻔'이라는 문장으로 구체적인 상황을 완성해 궁금증을 증폭시킵니다.",
+        "curiosity": "도대체 어떤 쇼츠 레시피기에 절대 따라 하지 말라는 건지, 실제로 어떤 참사가 일어났는지 확인하고 싶어집니다.",
+        "clickDesire": "남들이 유행처럼 따라 하는 레시피의 숨겨진 부작용이나 실패담을 미리 파악해 시간과 재료를 아끼고 싶은 심리를 자극합니다.",
+        "camera": "만두를 담은 찜기와 소스를 뿌리는 그릇을 극단적인 클로즈업으로 잡고, 손과 숟가락의 움직임을 역동적으로 포착했습니다.",
+        "graphics": "하단에 눈에 띄는 노란색과 흰색 고대비 폰트를 배치하고 테두리를 주어 모바일 화면에서 빠르게 읽히도록 구성했습니다.",
+        "emotion": "호기심, 당황스러움, 경각심",
+        "promise": "영상을 누르면 왜 절대 따라 하면 안 되는지 그 이유와 문제의 레시피의 실체를 낱낱이 보여줄 것이라는 약속",
+        "aiLook": "실제 요리 과정을 촬영한 사진과 자막 배치로 인위적인 느낌 없이 자연스럽고 높은 가독성을 확보했습니다.",
+        "eyeOrder": {
+          "first": "비주얼이 특이한 만두 그릇과 소스가 뿌려지는 클로즈업 화면",
+          "second": "'절대로 따라 하지 마세요!' 굵은 강조 폰트",
+          "shrink": "우측 하단의 작은 글씨 자막 및 배경 요소"
+        }
+      },
+      "transfer": "성공담 대신 '절대 따라 하지 마세요' 같은 경고형 문구로 영어 학습자의 호기심을 자극하세요.",
+      "notTransferable": "요리 채널 고유의 시각적 자극 및 숏폼 레시피 트렌드에 의존하는 요소",
+      "makeWith": [
+        "knowledge/thumbnail-strategy.md"
+      ],
+      "tags": {
+        "emotion": [
+          "경고",
+          "호기심"
+        ],
+        "device": [
+          "클로즈업",
+          "대비효과"
+        ],
+        "situation": [
+          "실패담",
+          "역발상"
+        ]
+      },
+      "usedIn": [],
+      "contrast": {
+        "videoId": "IxbN0DB4y04",
+        "title": "사실 고기는 여기서 메인이 아닙니다!",
+        "views": 128790,
+        "xMedian": 1,
+        "image": "images/packaging-cases/auto-lf-wbady9xdzfo-contrast.jpg",
+        "diff": "대조 영상은 '이거 진짜 무조건 따라 만드세요'라는 긍정·추천형인 반면, 잘된 영상은 '절대로 따라 하지 마세요'라는 경고와 함께 그로테스크하거나 특이한 만두 비주얼을 배치해 차별화를 두었습니다."
+      }
+    },
+    {
+      "id": "auto-sh-cewfcwl2aa",
+      "status": "active",
+      "addedAt": "2026-12-02",
+      "addedBy": "자동 수집 (gemini-3.5-flash-lite)",
+      "source": "competitor",
+      "videoId": "CewFCWL2a-A",
+      "channel": "몬스터잉글리쉬_여행영어",
+      "genre": "영어 학습",
+      "format": "SHORTS",
+      "images": [
+        "images/packaging-cases/auto-sh-cewfcwl2aa-default.jpg"
+      ],
+      "title": "기초 영어단어 \"방향 NO.3\" #영어회화 #영어단어장 #초보영어 #영어공부",
+      "thumbText": "하루 5개 영어단어, 머리에 쏙쏙 / ➡️ 방향 NO.3 / 🟩 오른쪽 / 🟨 Right / 라이트 / 🟩 왼쪽 / 🟨 Left / 레프트 / 🟩 가운데 / 🟨 Center / 센터 / 🟩 수직의 / 🟨 Vertical / 버티컬 / 🟩 수평의 / 🟨 Horizontal / 호지존탈",
+      "variants": "",
+      "numbers": {
+        "views": 389957,
+        "subs": 35000,
+        "channelMedian": 1074,
+        "xMedian": 363.09,
+        "checkedAt": "2026-12-02",
+        "note": "같은 채널·형식 최근 44편 중앙값 대비(공개 774일째)."
+      },
+      "credit": "thumbnail",
+      "creditWhy": "평소 회화형 썸네일과 달리 한눈에 외우기 쉬운 단어장 형태의 구조화된 표와 체크박스를 배치하여 직관적인 학습 정보를 제공한 시각적 구성 덕분이다.",
+      "analysis": {
+        "synergy": "제목은 기초 영어단어 시리즈임을 알려주고, 썸네일은 그 안에서 다루는 구체적인 단어 5개를 표로 요약하여 보여준다.",
+        "curiosity": "오른쪽, 왼쪽, 수직 등 우리가 자주 쓰는 방향 표현을 영어로 어떻게 완벽하게 정리해 줄지 궁금증을 자극한다.",
+        "clickDesire": "영상을 누르면 헷갈리는 방향 영어 단어 5개를 빠르게 외울 수 있다는 실용적인 정보 획득 욕구를 건드린다.",
+        "camera": "정보 전달에 최적화된 깔끔한 단어장 표 구도와 모바일에서 잘 읽히는 정면 배치.",
+        "graphics": "초록색 배경 위에 노란색 형광펜 효과와 선명한 한글·영어 대조를 사용하여 가독성을 높였다.",
+        "emotion": "지루한 공부가 아니라 빠르고 쉽게 외울 수 있겠다는 가벼운 기대감.",
+        "promise": "클릭하면 헷갈리는 방향 영어 단어 5개를 확실히 정리해 줄 것이라는 약속.",
+        "aiLook": "깔끔하게 정돈된 인포그래픽 형태의 화면으로 모바일 가독성이 매우 높다.",
+        "eyeOrder": {
+          "first": "중앙의 노란색 강조 영어 단어(Right, Left 등)",
+          "second": "왼쪽의 한글 뜻과 체크박스",
+          "shrink": "상단의 작은 타이틀 문구"
+        }
+      },
+      "transfer": "학습 콘텐츠는 문장보다 직관적인 표나 리스트 형태로 핵심 단어를 썸네일에 요약해 보여준다.",
+      "notTransferable": "영어 단어 학습이라는 카테고리 자체의 대중성과 반복 시청이 가능한 시리즈물 형태.",
+      "makeWith": [
+        "knowledge/thumbnail-strategy.md"
+      ],
+      "tags": {
+        "emotion": [
+          "기대감"
+        ],
+        "device": [
+          "표 요약"
+        ],
+        "situation": [
+          "학습 정보"
+        ]
+      },
+      "usedIn": [],
+      "contrast": {
+        "videoId": "jOL1Tc3lX-4",
+        "title": "교실 영어회화 #3 | 듣고 따라 말해 보세요 #shorts",
+        "views": 1075,
+        "xMedian": 1,
+        "image": "images/packaging-cases/auto-sh-cewfcwl2aa-contrast.jpg",
+        "diff": "대조 영상은 평범한 문장 회화 톤이지만, 잘된 영상은 '하루 5개 영어단어', '방향 NO.3' 등 시리즈 번호와 직관적인 단어 표를 썸네일에 노출했다."
+      }
+    },
+    {
+      "id": "auto-sh-d9vwu7p4y0u",
+      "status": "active",
+      "addedAt": "2026-12-02",
+      "addedBy": "자동 수집 (gemini-3.5-flash-lite)",
+      "source": "competitor",
+      "videoId": "d9vwu7P4y0U",
+      "channel": "톡팁",
+      "genre": "영어 학습",
+      "format": "SHORTS",
+      "images": [
+        "images/packaging-cases/auto-sh-d9vwu7p4y0u-default.jpg"
+      ],
+      "title": "독보적 분위기의 정은채 영어 인터뷰",
+      "thumbText": "독보적 분위기의 정은채 / 영어 인터뷰",
+      "variants": "",
+      "numbers": {
+        "views": 1376854,
+        "subs": 30700,
+        "channelMedian": 5382,
+        "xMedian": 255.83,
+        "checkedAt": "2026-12-02",
+        "note": "같은 채널·형식 최근 43편 중앙값 대비(공개 88일째)."
+      },
+      "credit": "cast-topic",
+      "creditWhy": "평소 대조 영상과 썸네일 구조나 편집 방식은 거의 동일하지만, 대중적 인지도와 독보적 매력을 가진 배우 정은채의 영어 인터뷰라는 강력한 출연자 및 소재 힘 덕분에 조회수가 폭발했다.",
+      "analysis": {
+        "synergy": "상단 텍스트는 인물의 매력 포인트를 짚어주고, 썸네일 속 실제 인터뷰 화면은 시각적 신뢰감을 주어 호기심을 유발한다.",
+        "curiosity": "배우 정은채가 실제로 영어로 말할 때의 목소리와 실력은 어떨지 직접 확인하고 싶어지는 궁금증을 자극한다.",
+        "clickDesire": "우아한 이미지로 유명한 정은채의 색다른 매력과 유창한 영어 인터뷰를 빠르게 구경하고 싶다는 욕구를 건드린다.",
+        "camera": "인터뷰어와 정은채의 측면 투샷을 자연스럽게 담아 현장감을 살렸고, 주요 인물인 정은채가 화면 오른쪽에 위치해 시선을 끈다.",
+        "graphics": "상단 검은색 박스에 노란색과 흰색 글씨를 조합해 모바일 화면에서도 텍스트가 또렷하게 읽히도록 배치했다.",
+        "emotion": "우아함, 호기심, 기대감",
+        "promise": "정은채가 등장하는 실제 영어 인터뷰 장면과 대화를 보여줄 것이라는 약속",
+        "aiLook": "인위적인 합성 요소 없이 실제 방송 인터뷰 화면을 활용하여 자연스럽고 직관적이다.",
+        "eyeOrder": {
+          "first": "상단의 굵은 텍스트(독보적 분위기의 정은채 영어 인터뷰)",
+          "second": "화면 우측의 정은채 얼굴과 인터뷰 장면",
+          "shrink": "배경의 흐린 로고 및 스튜디오 구조물"
+        }
+      },
+      "transfer": "대중성 높은 유명인의 영어 사용 콘텐츠를 활용해 초반 클릭률을 높인다.",
+      "notTransferable": "배우 정은채라는 특정 인물의 인지도와 독보적인 분위기",
+      "makeWith": [
+        "knowledge/thumbnail-strategy.md"
+      ],
+      "tags": {
+        "emotion": [
+          "기대감"
+        ],
+        "device": [
+          "인물활용"
+        ],
+        "situation": [
+          "셀럽"
+        ]
+      },
+      "usedIn": [],
+      "contrast": {
+        "videoId": "bAMspbvjgoY",
+        "title": "우아함의 끝판왕인 미국 여배우가 토크쇼에서 고백한 반전 과거",
+        "views": 5382,
+        "xMedian": 1,
+        "image": "images/packaging-cases/auto-sh-d9vwu7p4y0u-contrast.jpg",
+        "diff": "대조 영상은 해외 여배우의 과거 일화를 다뤄 인지도 면에서 한계가 있었으나, 본 영상은 대중에게 호감도가 높은 국내 유명 배우 정은채의 영어 구사 모습이라는 강력한 셀럽 요소를 썸네일 전면에 내세웠다."
       }
     }
   ]

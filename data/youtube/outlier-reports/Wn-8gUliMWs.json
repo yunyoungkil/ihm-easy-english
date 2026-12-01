@@ -1,0 +1,455 @@
+{
+  "schemaVersion": 1,
+  "videoId": "Wn-8gUliMWs",
+  "analyzedAt": "2026-12-01T16:13:40.996Z",
+  "model": "gemini-3.5-flash-lite",
+  "windowSeconds": 26,
+  "meta": {
+    "videoId": "Wn-8gUliMWs",
+    "title": "영국 영어 튀어나오자 통역해 주는 맷 데이먼",
+    "channelId": "UCb03evRG2G_XGa0fk-x8_DA",
+    "channelTitle": "꾸르집",
+    "publishedAt": "2026-10-17T00:00:24Z",
+    "viewCount": 387094,
+    "likeCount": 1494,
+    "commentCount": 20,
+    "durationSeconds": 26,
+    "thumbnail": "https://i.ytimg.com/vi/Wn-8gUliMWs/maxresdefault.jpg",
+    "description": "#영어회화 #톰홀랜드 #맷데이먼\n영국 영어 튀어나오자 통역해 주는 맷 데이먼\n\n📁 실전 영어를 압축한 공간, [영어zip]입니다!\n교과서에 나오는 딱딱한 영어가 아닌, 영어를 유창하게 구사하는 국내 연예인과 해외 셀럽들의 실제 인터뷰를 통해 '진짜 영어'를 배웁니다.\n좋아하는 셀럽의 목소리로 귀를 트이고, 한영 자막과 핵심 표현 정리로 영어 회화 실력을 업그레이드해 보세요!",
+    "tags": []
+  },
+  "subscriberCount": 13200,
+  "viewsPerSubscriber": 29.33,
+  "outlierRatio": 253.17,
+  "ratioMethod": "peer-median-views-v2",
+  "ratioStatus": "ok",
+  "ratioReason": null,
+  "ratioComputedAt": "2026-12-01T16:13:07.238Z",
+  "ratioDenominator": 1529,
+  "ratioPeerCount": 34,
+  "channelPeers": [
+    {
+      "videoId": "5n_QuQYHqI0",
+      "title": "서양에서 냄새난다고 피하던 한국 기름이 미슐랭 점령한 이유",
+      "viewCount": 1216,
+      "durationSeconds": 44,
+      "publishedAt": "2026-11-16"
+    },
+    {
+      "videoId": "5ujJaODIAKs",
+      "title": "국물 새는 통 때문에 가방 버리던 해외 식탁을 싹 바꾼 한국 밀폐용기의 정체",
+      "viewCount": 1274,
+      "durationSeconds": 47,
+      "publishedAt": "2026-11-30"
+    },
+    {
+      "videoId": "d0lINqlVeE8",
+      "title": "미국에서 먼저 뜬 한국 반찬통",
+      "viewCount": 1524,
+      "durationSeconds": 29,
+      "publishedAt": "2026-11-01"
+    },
+    {
+      "videoId": "7b4tlAkepHQ",
+      "title": "미국에서 징그럽다고 피하던 한국 달팽이 화장품이 아마존 1위 찍은 이유",
+      "viewCount": 1657,
+      "durationSeconds": 50,
+      "publishedAt": "2026-11-20"
+    },
+    {
+      "videoId": "54S4oNUhPxs",
+      "title": "장난감 같다고 비웃던 유럽 명품들이 자존심 버리고 베낀 한국 화장품",
+      "viewCount": 1891,
+      "durationSeconds": 49,
+      "publishedAt": "2026-11-23"
+    }
+  ],
+  "source": "studio-research",
+  "studioFolds": 47,
+  "studioSeenAt": "2026-12-01T16:00:43.185Z",
+  "outlierRatioBasis": "api-channel-recent-50-v2",
+  "sources": {
+    "transcript": {
+      "ok": true,
+      "lines": 16,
+      "language": "en"
+    },
+    "comments": {
+      "ok": true,
+      "count": 9
+    },
+    "thumbnail": true,
+    "video": {
+      "analyzedSeconds": 26
+    }
+  },
+  "speech": {
+    "source": "transcript-api",
+    "quality": "low",
+    "kind": "short",
+    "sentences": 12,
+    "stats": {
+      "sentences": 12,
+      "lengthSum": 366,
+      "lengthMedian": 20.5,
+      "endings": {
+        "question": 3,
+        "command": 0,
+        "geodeunyo": 0,
+        "janhayo": 0,
+        "neyo": 0,
+        "ndeyo": 0,
+        "jyo": 0,
+        "hapsyo": 0,
+        "haeyo": 0,
+        "other": 9
+      },
+      "jointMid": 0,
+      "jointEnd": 0,
+      "fillers": {
+        "자": 0,
+        "그래서": 0,
+        "그런데": 0,
+        "근데": 0,
+        "그러면": 0,
+        "여러분": 0,
+        "이게": 0,
+        "그냥": 0,
+        "진짜": 0,
+        "되게": 0,
+        "사실": 0,
+        "우리": 0,
+        "약간": 0
+      },
+      "dictFrameSentences": 0,
+      "meaningAfterSentences": 0,
+      "questionSentences": 3,
+      "pastConclusionSentences": 0
+    },
+    "qualityMetrics": {
+      "sentences": 12,
+      "hangulChars": 0,
+      "hangulRatio": 0,
+      "uniqueWordRatio": 0.62,
+      "uniqueSentenceRatio": 1
+    },
+    "windowSeconds": 26,
+    "hangulPerSec": 0,
+    "computedAt": "2026-12-01T16:13:35.453Z",
+    "note": "품질 낮음: 한글 0자(150자 미만), 한국어 글자 비율 0(0.7 미만)"
+  },
+  "analysis": {
+    "click": {
+      "titleDevice": "영국 영어가 튀어나오자 맷 데이먼이 통역해 준다는 호기심을 유발한다",
+      "titleQuote": "영국 영어 튀어나오자 통역해 주는 맷 데이먼",
+      "thumbnailText": "영국 영어 튀어나오자 통역해 주는 맷 데이먼",
+      "thumbnailWordCount": 7,
+      "thumbnailVisual": "요리 프로 같은 주방 배경에서 톰 홀랜드가 피자를 자르며 말하고 있고, 맷 데이먼이 그 옆에서 바라보고 있다",
+      "thumbnailVsTitle": "썸네일 글자와 제목이 완전히 똑같은 말을 반복한다",
+      "titleQuoteVerified": true
+    },
+    "opening": {
+      "first15s": "톰 홀랜드가 피자를 자르며 런던에서 피자를 배달시키면 잘라주지 않아 피자 커터를 사고 싶다고 말한다. 맷 데이먼이 그 말을 듣고 \"cut it all the way?\"라고 되묻는다.",
+      "quote": "That's good. Always say to myself I should buy a pizza cutter. Not that I make pizza at home, but where I get my pizza from in London if I get it delivered, they don't cut the pizza. >> cut it all the way? >> They don't cut it at all.",
+      "reasonToKeepWatching": "유명 배우 두 사람이 요리를 하며 자연스러운 영국 영어와 미국 영어를 섞어 대화하는 상황으로 시선을 붙든다",
+      "quoteVerified": true
+    },
+    "first3s": {
+      "what": "톰 홀랜드가 손에 피자 커터를 들고 피자를 자르며 영국 영어로 혼잣말하듯 말한다",
+      "quote": "That's good. Always say to myself I should buy a pizza cutter.",
+      "quoteVerified": true
+    },
+    "flow": [
+      {
+        "start": 0,
+        "end": 3,
+        "what": "톰 홀랜드가 피자 커터에 대해 불평한다",
+        "quote": "That's good. Always say to myself I should buy a pizza cutter.",
+        "quoteVerified": true
+      },
+      {
+        "start": 4,
+        "end": 10,
+        "what": "런던 피자 배달에는 피자가 잘려 있지 않다고 설명한다",
+        "quote": "Not that I make pizza at home, but where I get my pizza from in London if I get it delivered, they don't cut the pizza.",
+        "quoteVerified": true
+      },
+      {
+        "start": 10,
+        "end": 16,
+        "what": "맷 데이먼이 끝까지 안 잘려 있냐고 묻고 톰이 맞다고 답한다",
+        "quote": "They don't cut it all the way? They don't cut it at all. And every time I'm like, just go out and buy a pizza cutter.",
+        "quoteVerified": false
+      },
+      {
+        "start": 16,
+        "end": 22,
+        "what": "조각 개수와 chuffed라는 영국 표현을 맷 데이먼이 통역해 준다",
+        "quote": "You're going more than you're going you're going eight pieces, huh? Can I have this? Yeah, nice. I'm actually chuffed. That's happy in English.",
+        "quoteVerified": false
+      },
+      {
+        "start": 22,
+        "end": 26,
+        "what": "핵심 표현 정리 화면이 나온다",
+        "quote": ""
+      }
+    ],
+    "visualMoments": [
+      {
+        "t": 0,
+        "what": "영상의 시작과 함께 '영국 영어 튀어나오자 통역해 주는 맷 데이먼' 상단 텍스트와 영어 자막이 동시에 뜬다",
+        "purpose": "영상 상황을 자막으로 요약해 준다"
+      },
+      {
+        "t": 2,
+        "what": "화면 하단에 'pizza cutter 피자 커터'라는 한글 뜻 자막이 나타난다",
+        "purpose": "영단어의 의미를 바로 짚어준다"
+      },
+      {
+        "t": 6,
+        "what": "'get ~ delivered ~를 배달시키다' 자막 박스가 등장한다",
+        "purpose": "대화 중 나온 표현을 풀이해 준다"
+      },
+      {
+        "t": 10,
+        "what": "맷 데이먼의 얼굴과 함께 상단 자막이 바뀐다",
+        "purpose": "말하는 사람이 바뀐 것을 시각적으로 강조한다"
+      },
+      {
+        "t": 14,
+        "what": "피자와 재료들이 놓인 전체 상차림 항공 샷이 잡힌다",
+        "purpose": "주방 세팅을 보여준다"
+      },
+      {
+        "t": 16,
+        "what": "맷 데이먼이 클로즈업되며 '(정성 커팅)'이라는 자막이 뜬다",
+        "purpose": "상황에 대한 유머러스한 해설을 더한다"
+      },
+      {
+        "t": 18,
+        "what": "톰 홀랜드의 얼굴로 카메라가 다시 전환된다",
+        "purpose": "대화 주고받기를 보여준다"
+      },
+      {
+        "t": 19,
+        "what": "'halve 반으로 가르다' 자막이 뜬다",
+        "purpose": "새로운 표현을 설명한다"
+      },
+      {
+        "t": 20,
+        "what": "'chuffed (영국) 아주 기쁜'과 '(친절한 번역)' 자막이 차례로 나타난다",
+        "purpose": "영국식 표현을 맷 데이먼이 설명해 주는 대목을 강조한다"
+      },
+      {
+        "t": 23,
+        "what": "핵심표현 복습 화면으로 전환된다",
+        "purpose": "영상 내용을 요약해 준다"
+      }
+    ],
+    "ending": {
+      "what": "배운 핵심 표현을 정리해 주는 화면이 나온다",
+      "quote": "pizza cutter : 피자 커터 get ~ delivered : ~을 배달시키다 halve : 반으로 가르다 chuffed : (영국) 아주 기쁜",
+      "quoteVerified": false
+    },
+    "viewerReaction": {
+      "resonated": [
+        {
+          "point": "맷 데이먼의 목소리와 태도가 매력적이라는 점",
+          "quote": "맷 데이먼 목소리 멋있는거 봐❤",
+          "quoteVerified": true
+        },
+        {
+          "point": "톰 홀랜드의 장난스럽고 철 안 든 모습",
+          "quote": "우리 톰은 평생 철 안 들었음 좋겠어❤",
+          "quoteVerified": true
+        }
+      ],
+      "painPoints": [],
+      "unanswered": [
+        {
+          "question": "자막이나 단어 선택에 대한 의문",
+          "quote": "Halve this가 아니고 have this 입니다! 집에 피자커터가 없어서 촬영 소품 가져도 되냐고 물어보는겁니다!",
+          "quoteVerified": true
+        },
+        {
+          "question": "부엌가위를 쓰면 된다는 의견",
+          "quote": "아직 부엌가위를 모르는구나 ㅋㅋ",
+          "quoteVerified": true
+        }
+      ],
+      "vocabulary": []
+    },
+    "infoCount": {
+      "count": 4,
+      "description": "pizza cutter, get ~ delivered, halve, chuffed 네 가지 영국 영어 표현과 단어를 대화 흐름에 맞춰 하나씩 자막과 함께 보여준다",
+      "estimated": true
+    },
+    "captionStyle": {
+      "position": "화면 중앙 및 하단",
+      "size": "보통",
+      "highlightColor": "노란색 및 주황색",
+      "highlightMethod": "색을 다르게 하거나 박스를 쳐서 강조",
+      "textAmount": "한두 줄 분량의 짧은 문장",
+      "changeTiming": "말하는 속도와 화자 전환에 맞춰 실시간으로 바뀜"
+    },
+    "audio": {
+      "hasMusic": true,
+      "mood": "가볍고 경쾌한 예능 프로그램풍 음악",
+      "tempo": "보통",
+      "hasSoundEffects": false,
+      "soundEffectUse": "없음",
+      "voiceVsMusic": "말소리가 중심이고 음악은 배경으로 깔림"
+    },
+    "storytelling": {
+      "hook": {
+        "t": 0,
+        "what": "톰 홀랜드가 영국 배달 피자의 불만을 말하자 맷 데이먼이 자연스럽게 받아치고 통역해 주는 상황을 보여줌",
+        "quote": "That's good. Always say to myself I should buy a pizza cutter.",
+        "type": "할리우드 유명 배우들의 실제 대화 속 흥미로운 문화 차이와 통역 상황",
+        "quoteVerified": true
+      },
+      "curiosity": {
+        "opened": {
+          "t": 0,
+          "what": "톰 홀랜드가 런던 피자에 대해 불평하는 내용으로 시작",
+          "quote": "where I get my pizza from in London if I get it delivered, they don't cut the pizza.",
+          "quoteVerified": true
+        },
+        "resolved": {
+          "t": 20,
+          "what": "영국 표현 chuffed를 맷 데이먼이 미국식으로 'happy'라고 통역해 주며 해소됨",
+          "quote": "That's 'happy' in English.",
+          "quoteVerified": true
+        }
+      },
+      "causality": {
+        "connected": true,
+        "summary": "톰 홀랜드의 영국식 표현과 불만 섞인 대화가 자연스럽게 맷 데이먼의 통역과 리액션으로 이어진다",
+        "examples": [
+          {
+            "t": 18,
+            "what": "톰이 영국 표현을 쓰자 맷 데이먼이 바로 뜻을 설명해 줌",
+            "quote": "I'm actually chuffed. That's 'happy' in English.",
+            "quoteVerified": true
+          }
+        ]
+      },
+      "openLoops": [],
+      "patternBreaks": [],
+      "viewerActions": [],
+      "evidence": [
+        {
+          "t": 0,
+          "what": "유명 배우들의 실제 토크쇼(또는 요리 콘텐츠) 영상 클립을 그대로 보여줌",
+          "quote": ""
+        }
+      ],
+      "payoff": {
+        "t": 22,
+        "what": "영상에서 다룬 핵심 단어들을 모아 화면에 정리해 줌",
+        "quote": ""
+      }
+    },
+    "links": [
+      {
+        "cause": "톰 홀랜드가 'halve'를 쓰고 'chuffed'라는 표현을 쓴 장면",
+        "reaction": "시청자들이 단어 청취 오류를 지적하거나 부엌가위라는 대안을 댓글로 남김",
+        "quote": "Halve this가 아니고 have this 입니다! 집에 피자커터가 없어서 촬영 소품 가져도 되냐고 물어보는겁니다!",
+        "quoteVerified": true
+      }
+    ],
+    "whyOutlierVsChannel": "평소 한국 브랜드나 제품의 해외 반응을 다루던 채널에서, 전 세계적으로 인지도 높은 할리우드 배우 톰 홀랜드와 맷 데이먼의 친숙하고 재미있는 대화 클립을 가져와 대중성과 화제성을 크게 높였기 때문이다.",
+    "teachesAdultEnglishSounds": false,
+    "teachesAdultEnglishSoundsReason": "이 영상은 영어 발음이나 듣기 원리를 가르치는 교육 영상이 아니라, 유명 배우들의 대화 클립에 번역 자막을 붙여 흥미 위주로 보여주는 예능 편집 영상이다.",
+    "forUs": {
+      "adopt": "유명 배우들의 친숙한 대화 속에서 자연스럽게 튀어나오는 생활 표현을 짧은 클립으로 포착하는 방식",
+      "differentiate": "단순히 자막 번역에 그치지 않고, 30~60대 성인 학습자가 실제 대화에서 바로 쓸 수 있도록 소리의 연음이나 강세를 구체적으로 짚어주기"
+    }
+  },
+  "quoteCheck": {
+    "checked": 17,
+    "verified": 14,
+    "unverified": 3
+  },
+  "pacing": {
+    "count": 9,
+    "medianGapSeconds": 1.5,
+    "perMinute": 20.8,
+    "times": [
+      3.2,
+      10.1,
+      11.2,
+      15.7,
+      18.4,
+      19.3,
+      20.9,
+      22.3,
+      22.9
+    ],
+    "source": "ffmpeg 장면 전환 감지(코드)"
+  },
+  "frames": [
+    {
+      "t": 0,
+      "file": "0.jpg"
+    },
+    {
+      "t": 2,
+      "file": "2.jpg"
+    },
+    {
+      "t": 6,
+      "file": "6.jpg"
+    },
+    {
+      "t": 10,
+      "file": "10.jpg"
+    },
+    {
+      "t": 14,
+      "file": "14.jpg"
+    },
+    {
+      "t": 16,
+      "file": "16.jpg"
+    },
+    {
+      "t": 18,
+      "file": "18.jpg"
+    },
+    {
+      "t": 19,
+      "file": "19.jpg"
+    },
+    {
+      "t": 20,
+      "file": "20.jpg"
+    },
+    {
+      "t": 23,
+      "file": "23.jpg"
+    }
+  ],
+  "framesError": null,
+  "usage": {
+    "promptTokenCount": 6391,
+    "candidatesTokenCount": 2850,
+    "totalTokenCount": 9241,
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 2367
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 2924
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1100
+      }
+    ],
+    "serviceTier": "standard"
+  }
+}

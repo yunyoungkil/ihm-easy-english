@@ -1,0 +1,433 @@
+{
+  "schemaVersion": 1,
+  "videoId": "-FRkwn7x35s",
+  "analyzedAt": "2026-12-01T16:07:49.297Z",
+  "model": "gemini-3.5-flash-lite",
+  "windowSeconds": 36,
+  "meta": {
+    "videoId": "-FRkwn7x35s",
+    "title": "김성원 영국 발음 「큰타타」에 버킹엄 팰리스까지… 예원·샤넬 빵 터짐 | 다산다 컴퍼니",
+    "channelId": "UCPN1mnm_HUdwAwMTeOJzAxw",
+    "channelTitle": "결정적한번",
+    "publishedAt": "2026-11-11T02:55:09Z",
+    "viewCount": 2098026,
+    "likeCount": 11562,
+    "commentCount": 211,
+    "durationSeconds": 36,
+    "thumbnail": "https://i.ytimg.com/vi/-FRkwn7x35s/maxresdefault.jpg",
+    "description": "영국 왕실 에티켓 1타 강사 「케빈 성원 킴」으로 나온 김성원. 예원이 \"영국식 발음 할 줄 알아?\" 묻자 \"혹시 영국식 발음 돼여?\"라고 되묻고, \"워우타\", \"큰타타~\"를 외치더니 \"지어낸 건데\". 식사 중 \"진짜 영국인 맞아? 영국 어디 살았는데?\"에 나온 답은 버킹엄 팰리스… 그런데 예원이 따라 하자?\n\n▶ 출처: 스튜디오 초록바나나 「귀족 작위 샀는데 밥 먹다 잡도리당한 사건 | 다산다 컴퍼니 EP.01」 (2026.11.09) https://www.youtube.com/watch?v=QFoUb1chMws\n\n#김성원 #피프티피프티 #fiftyfifty #예원 #문샤넬 #다산다컴퍼니 #초록바나나",
+    "tags": [
+      "FIFTY FIFTY",
+      "김성원",
+      "다산다 컴퍼니",
+      "문샤넬",
+      "버킹엄 팰리스",
+      "샤넬",
+      "손예원",
+      "스튜디오 초록바나나",
+      "영국식 발음",
+      "예원",
+      "케빈 성원 킴",
+      "큰타타",
+      "피프티피프티"
+    ]
+  },
+  "subscriberCount": 7210,
+  "viewsPerSubscriber": 290.99,
+  "outlierRatio": 166.02,
+  "ratioMethod": "peer-median-views-v2",
+  "ratioStatus": "ok",
+  "ratioReason": null,
+  "ratioComputedAt": "2026-12-01T16:07:28.929Z",
+  "ratioDenominator": 12637,
+  "ratioPeerCount": 17,
+  "channelPeers": [
+    {
+      "videoId": "QdrIKBOeF9A",
+      "title": "한가인, 줄리엣 재연하다 웃참 3연속 실패한 이유",
+      "viewCount": 8092,
+      "durationSeconds": 25,
+      "publishedAt": "2026-11-21"
+    },
+    {
+      "videoId": "PgQlzQOmQk0",
+      "title": "리센느 원이, 셀프 메이크업 자랑하는 유영우에게 \"머리는 비 맞은 것 같아\" | 전참시 이선민",
+      "viewCount": 10954,
+      "durationSeconds": 21,
+      "publishedAt": "2026-11-21"
+    },
+    {
+      "videoId": "OVwk1iPIk_Y",
+      "title": "김우빈이 장도연에게 「누나 저 기억 안 나세요?」 광고 촬영장부터 모태솔로 고백까지 다 기억 | 살롱드립",
+      "viewCount": 14897,
+      "durationSeconds": 35,
+      "publishedAt": "2026-12-01"
+    },
+    {
+      "videoId": "iBDeUVkXcxo",
+      "title": "기안84 말과 정반대? 서울 오니 뒷스완 4바퀴 돌고 \"너 육지 사람이야\" 듣는 유리 | 나 혼자 산다",
+      "viewCount": 23987,
+      "durationSeconds": 35,
+      "publishedAt": "2026-11-27"
+    },
+    {
+      "videoId": "X0skXawK5lU",
+      "title": "존박 투컷 디스곡 녹음 중 곽진언 「발사~」에 초토화된 이유",
+      "viewCount": 65614,
+      "durationSeconds": 30,
+      "publishedAt": "2026-11-26"
+    }
+  ],
+  "source": "studio-research",
+  "studioFolds": 59,
+  "studioSeenAt": "2026-12-01T16:00:43.185Z",
+  "outlierRatioBasis": "api-channel-recent-50-v2",
+  "sources": {
+    "transcript": {
+      "ok": true,
+      "lines": 23,
+      "language": "ko"
+    },
+    "comments": {
+      "ok": true,
+      "count": 100
+    },
+    "thumbnail": true,
+    "video": {
+      "analyzedSeconds": 36
+    }
+  },
+  "speech": {
+    "source": "transcript-api",
+    "quality": "ok",
+    "kind": "short",
+    "sentences": 15,
+    "stats": {
+      "sentences": 15,
+      "lengthSum": 240,
+      "lengthMedian": 13,
+      "endings": {
+        "question": 8,
+        "command": 0,
+        "geodeunyo": 0,
+        "janhayo": 0,
+        "neyo": 0,
+        "ndeyo": 0,
+        "jyo": 0,
+        "hapsyo": 0,
+        "haeyo": 0,
+        "other": 7
+      },
+      "jointMid": 0,
+      "jointEnd": 0,
+      "fillers": {
+        "자": 0,
+        "그래서": 0,
+        "그런데": 0,
+        "근데": 0,
+        "그러면": 0,
+        "여러분": 0,
+        "이게": 0,
+        "그냥": 0,
+        "진짜": 1,
+        "되게": 0,
+        "사실": 0,
+        "우리": 0,
+        "약간": 0
+      },
+      "dictFrameSentences": 0,
+      "meaningAfterSentences": 0,
+      "questionSentences": 8,
+      "pastConclusionSentences": 0
+    },
+    "qualityMetrics": {
+      "sentences": 15,
+      "hangulChars": 189,
+      "hangulRatio": 0.99,
+      "uniqueWordRatio": 0.68,
+      "uniqueSentenceRatio": 1
+    },
+    "windowSeconds": 36,
+    "hangulPerSec": 5.25,
+    "excerpts": [
+      "샤넬: 영국식 발음 할 줄 알아? 예원: 캔 유? 김성원: 혹시 영국식 발음 돼여? 예원: 워터? 김성원: 워우타 김성원: 그 커피 있잖아 김성원: 칸타타… 노우! 김성원: 큰타타~ 샤넬: 큰타타~ 예원: 오오…! 김성원: 지어낸 건데ㅎ 식사 중에 또 의심 샤넬: 진짜 영국인 맞아여?",
+      "김성원: 나 영국인. 너 영국인? 김성원: 영국 어디 살았는데? 김성원: (작게) 버킹엄 팰리스… 예원: 뷔킹엄 펠러쓰!! 김성원: 아 욕처럼 들려가지고ㅎ 김성원: 예원 그건 버킹엄!! 김성원: 낫 F킹엄!! 김성원: 오해했잖아!! 예원: 나 언니 이렇게 웃는 거 예원: 처음 보는데?"
+    ],
+    "computedAt": "2026-12-01T16:07:44.815Z",
+    "note": null
+  },
+  "analysis": {
+    "click": {
+      "titleDevice": "유명인 개그맨이 진짜 영국인인지, 말도 안 되는 영국식 발음을 하며 자칭하는 상황으로 호기심을 유발한다.",
+      "titleQuote": "김성원 영국 발음 「큰타타」에 버킹엄 팰리스까지… 예원·샤넬 빵 터짐 | 다산다 컴퍼니",
+      "thumbnailText": "자칭 영국 귀족 쌤 진짜 영국인 맞아?",
+      "thumbnailWordCount": 7,
+      "thumbnailVisual": "왼쪽에 푸른 망토를 두른 여성이 웃으며 옆을 보고 있고, 오른쪽에 모자를 쓴 여성이 앉아 있는 모습 위에 자막이 배치되어 있다.",
+      "thumbnailVsTitle": "제목은 구체적인 개그 포인트(큰타타, 버킹엄 팰리스)를 언급하고, 썸네일은 정체에 대한 의문을 제기하여 서로 다른 정보를 보탠다.",
+      "titleQuoteVerified": true
+    },
+    "opening": {
+      "first15s": "출연자가 영국식 발음을 할 줄 아냐고 묻자, 개그맨이 엉뚱한 발음으로 '워우타'와 '큰타타'를 연이어 선보이며 주변을 웃음바다로 만든다.",
+      "quote": "영국식 발음 할 줄 알아? / 캔 유? / 혹시 영국식 발음 돼여? / 워터? / 워우타 / 그 커피 있잖아 / 칸타타… 노우! / 큰타타~",
+      "reasonToKeepWatching": "진짜 영국인인지 의심스러운 상황에서 엉뚱하고 기발한 발음 개그가 계속 이어져 다음 반응을 궁금하게 만든다.",
+      "quoteVerified": false
+    },
+    "first3s": {
+      "what": "출연자가 영국식 발음을 할 줄 아는지 묻고, 상대방이 '캔 유?'라며 대답을 시작한다.",
+      "quote": "영국식 발음 할 줄 알아? / 캔 유?",
+      "quoteVerified": false
+    },
+    "flow": [
+      {
+        "start": 0,
+        "end": 2,
+        "what": "영국식 발음을 할 줄 아냐며 대화를 시작한다.",
+        "quote": "영국식 발음 할 줄 알아? / 캔 유?",
+        "quoteVerified": false
+      },
+      {
+        "start": 2,
+        "end": 14,
+        "what": "물(water)과 커피 브랜드(칸타타)를 엉뚱한 영국식 발음(워우타, 큰타타)으로 흉내 내며 주변을 웃게 만든다.",
+        "quote": "혹시 영국식 발음 돼여? / 워터? / 워우타 / 그 커피 있잖아 / 칸타타… 노우! / 큰타타~",
+        "quoteVerified": false
+      },
+      {
+        "start": 15,
+        "end": 35,
+        "what": "영국 어디에 살았냐는 질문에 '버킹엄 팰리스'라고 답했으나 발음이 오해를 불러일으켜 폭소를 터뜨린다.",
+        "quote": "진짜 영국인 맞아여? / 나 영국인. 너 영국인? / 영국 어디 살았는데? / (작게) 버킹엄 팰리스… / 뷔킹엄 펠러쓰!!",
+        "quoteVerified": false
+      }
+    ],
+    "visualMoments": [
+      {
+        "t": 0,
+        "what": "상단에 제목 자막이 등장하고 대화 자막이 나타난다.",
+        "purpose": "영상 도입부의 대화 내용을 시청자가 바로 이해하도록 돕는다."
+      },
+      {
+        "t": 2,
+        "what": "인물이 클로즈업되며 개그맨의 얼굴과 자막이 나타난다.",
+        "purpose": "발음을 시도하는 인물의 표정과 대사를 강조한다."
+      },
+      {
+        "t": 5,
+        "what": "여성 출연자들이 웃는 장면과 함께 '귀족 검증 ① 영국 발음' 자막이 뜬다.",
+        "purpose": "상황의 코믹한 분위기와 검증 단계를 시각적으로 전달한다."
+      },
+      {
+        "t": 16,
+        "what": "'귀족 검증 ② 영국 주소' 자막으로 전환된다.",
+        "purpose": "다음 검증 단계로 넘어갔음을 알린다."
+      },
+      {
+        "t": 22,
+        "what": "두 여성이 귀를 기울이며 대화하는 모습이 클로즈업된다.",
+        "purpose": "작은 목소리로 답하는 상황에 집중을 유도한다."
+      },
+      {
+        "t": 27,
+        "what": "출연자가 웃음이 터져 몸을 기대며 쓰러지는 모습이 나온다.",
+        "purpose": "발음 오해로 인해 품격이 무너지는 코믹한 상황을 극대화한다."
+      }
+    ],
+    "ending": {
+      "what": "웃음을 참지 못하는 출연자의 리액션과 함께 영상이 마무리된다.",
+      "quote": "나 언니 이렇게 웃는 거 처음 보는데?",
+      "quoteVerified": false
+    },
+    "viewerReaction": {
+      "resonated": [
+        {
+          "point": "칸타타를 큰타타로 바꾼 창의적인 개그에 감탄함",
+          "quote": "진짜 천재다. 칸타타 뚱뚱커피 그걸 큰.타.타 ㅋ",
+          "quoteVerified": true
+        },
+        {
+          "point": "발음 때문에 욕처럼 들리는 상황에 크게 공감하며 웃음",
+          "quote": "더 올라가라! Fxcking Embarrassed 로 들리는 매직",
+          "quoteVerified": true
+        }
+      ],
+      "painPoints": [],
+      "unanswered": [
+        {
+          "question": "풀영상 본편을 보고 싶어 하는 반응",
+          "quote": "이 원본 영상 레전드 될텐데 아직 쇼츠가 별로 없네ㅋㅋㅋ",
+          "quoteVerified": true
+        }
+      ],
+      "vocabulary": [
+        {
+          "expression": "큰타타",
+          "quote": "큰타타ㅎㅎ",
+          "quoteVerified": true
+        },
+        {
+          "expression": "오해해즈줜하",
+          "quote": "오해해즈줜하!!!!!!!!! 가 조온니웃기넹",
+          "quoteVerified": true
+        }
+      ]
+    },
+    "infoCount": {
+      "count": 2,
+      "description": "영국 발음 단어 검증(워우타, 큰타타)과 영국 주소 검증(버킹엄 팰리스) 두 가지 에피소드를 순서대로 나열한다.",
+      "estimated": true
+    },
+    "captionStyle": {
+      "position": "화면 하단 중앙",
+      "size": "보통",
+      "highlightColor": "노란색 및 민트색",
+      "highlightMethod": "말하는 사람 이름과 주요 단어에 색상을 다르게 적용",
+      "textAmount": "한두 문장 분량의 짧은 대사",
+      "changeTiming": "말소리에 맞춰 실시간으로 바뀜"
+    },
+    "audio": {
+      "hasMusic": true,
+      "mood": "유쾌하고 코믹한 분위기의 배경음악",
+      "tempo": "보통",
+      "hasSoundEffects": true,
+      "soundEffectUse": "웃음이 터질 때 효과음이 삽입됨",
+      "voiceVsMusic": "말소리가 중심이며 배경음악은 작게 깔림"
+    },
+    "storytelling": {
+      "hook": {
+        "t": 0,
+        "what": "영국식 발음을 할 줄 아냐는 질문에 엉뚱한 대답으로 웃음을 유발함",
+        "quote": "영국식 발음 할 줄 알아? / 캔 유?",
+        "type": "황당한 질문과 대답으로 시작하는 대화",
+        "quoteVerified": false
+      },
+      "curiosity": {
+        "opened": {
+          "t": 2,
+          "what": "자칭 영국 귀족의 진짜 영국식 발음이 무엇일지 궁금증을 유발함",
+          "quote": "혹시 영국식 발음 돼여?",
+          "quoteVerified": true
+        },
+        "resolved": {
+          "t": 11,
+          "what": "칸타타를 '큰타타'로 발음하는 개그로 궁금증을 해소함",
+          "quote": "큰타타~",
+          "quoteVerified": true
+        }
+      },
+      "causality": {
+        "connected": true,
+        "summary": "발음 검증에서 웃음을 준 뒤, 곧바로 주소 검증으로 이어져 연속적인 개그 상황을 만들어낸다.",
+        "examples": [
+          {
+            "t": 16,
+            "what": "발음 검증에 이어 영국인 여부를 확인하는 주소 검증으로 넘어감",
+            "quote": "진짜 영국인 맞아여?",
+            "quoteVerified": true
+          }
+        ]
+      },
+      "openLoops": [],
+      "patternBreaks": [],
+      "viewerActions": [],
+      "evidence": [
+        {
+          "t": 7,
+          "what": "커피 브랜드를 인용한 발음 예시를 직접 들려줌",
+          "quote": "그 커피 있잖아 / 칸타타… 노우! / 큰타타~",
+          "quoteVerified": false
+        }
+      ],
+      "payoff": {
+        "t": 30,
+        "what": "버킹엄 팰리스 발음이 욕처럼 들려 오해를 샀던 상황을 해명하며 마무리됨",
+        "quote": "예원 그건 버킹엄!! / 낫 F킹엄!! / 오해했잖아!!",
+        "quoteVerified": false
+      }
+    },
+    "links": [
+      {
+        "cause": "칸타타를 큰타타로 발음하는 장면",
+        "reaction": "발음 개그의 기발함에 감탄함",
+        "quote": "진짜 천재다. 칸타타 뚱뚱커피 그걸 큰.타.타 ㅋ",
+        "quoteVerified": true
+      },
+      {
+        "cause": "버킹엄 팰리스 발음이 욕처럼 들린 장면",
+        "reaction": "욕으로 오해하게 만든 발음 매직에 폭소함",
+        "quote": "더 올라가라! Fxcking Embarrassed 로 들리는 매직",
+        "quoteVerified": true
+      }
+    ],
+    "whyOutlierVsChannel": "실제 유명 방송인의 레전드 웃음 참기 실패 순간과 엉뚱한 영어 발음 개그가 맞물려 시청자들의 폭발적인 공감과 댓글 참여를 이끌어냈다.",
+    "teachesAdultEnglishSounds": false,
+    "teachesAdultEnglishSoundsReason": "성인에게 영어 발음을 제대로 가르치는 교육용 영상이 아니라, 개그맨과 출연자들이 영어 발음을 소재로 장난치며 웃음을 주는 예능 프로그램 클립이다.",
+    "forUs": {
+      "adopt": "어려운 영어 표현 대신 누구나 아는 단어(커피 브랜드 등)의 소리 차이를 유머러스하게 다루는 방식을 참고한다.",
+      "differentiate": "예능적 웃음 위주의 구성에서 벗어나, 학습자가 실제로 따라 하고 소리의 차이를 체감할 수 있는 실용적인 팁으로 연결한다."
+    }
+  },
+  "quoteCheck": {
+    "checked": 20,
+    "verified": 11,
+    "unverified": 9
+  },
+  "pacing": {
+    "count": 4,
+    "medianGapSeconds": 3.3,
+    "perMinute": 6.7,
+    "times": [
+      12.2,
+      15.4,
+      18.7,
+      30.1
+    ],
+    "source": "ffmpeg 장면 전환 감지(코드)"
+  },
+  "frames": [
+    {
+      "t": 0,
+      "file": "0.jpg"
+    },
+    {
+      "t": 2,
+      "file": "2.jpg"
+    },
+    {
+      "t": 5,
+      "file": "5.jpg"
+    },
+    {
+      "t": 16,
+      "file": "16.jpg"
+    },
+    {
+      "t": 22,
+      "file": "22.jpg"
+    },
+    {
+      "t": 27,
+      "file": "27.jpg"
+    }
+  ],
+  "framesError": null,
+  "usage": {
+    "promptTokenCount": 8569,
+    "candidatesTokenCount": 2622,
+    "totalTokenCount": 11191,
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 3277
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 4192
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1100
+      }
+    ],
+    "serviceTier": "standard"
+  }
+}

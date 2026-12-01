@@ -274,31 +274,31 @@
     "uqmVMRhT_1A": {
       "state": "completed",
       "firstSeenAt": "2026-11-13T14:01:41.528Z",
-      "lastSeenAt": "2026-11-30T16:18:46.776Z",
+      "lastSeenAt": "2026-12-01T16:14:22.729Z",
       "kind": []
     },
     "beKA35yvxdk": {
       "state": "completed",
       "firstSeenAt": "2026-11-13T14:01:41.528Z",
-      "lastSeenAt": "2026-11-30T16:18:46.776Z",
+      "lastSeenAt": "2026-12-01T16:14:22.729Z",
       "kind": []
     },
     "AcNSDMpkR_A": {
       "state": "completed",
       "firstSeenAt": "2026-11-13T14:01:41.528Z",
-      "lastSeenAt": "2026-11-30T16:18:46.776Z",
+      "lastSeenAt": "2026-12-01T16:14:22.729Z",
       "kind": []
     },
     "W7toujk6ER8": {
       "state": "completed",
       "firstSeenAt": "2026-11-13T14:01:41.528Z",
-      "lastSeenAt": "2026-11-30T16:18:46.776Z",
+      "lastSeenAt": "2026-12-01T16:14:22.729Z",
       "kind": []
     },
     "a2VrFQVjImI": {
       "state": "completed",
       "firstSeenAt": "2026-11-13T14:01:41.528Z",
-      "lastSeenAt": "2026-11-30T16:18:46.776Z",
+      "lastSeenAt": "2026-12-01T16:14:22.729Z",
       "kind": []
     },
     "f4wkmIvplCc": {
@@ -378,7 +378,7 @@
     "cu3EB5OJdMM": {
       "state": "completed",
       "firstSeenAt": "2026-11-13T14:01:41.528Z",
-      "lastSeenAt": "2026-11-30T16:18:46.776Z",
+      "lastSeenAt": "2026-12-01T16:14:22.729Z",
       "kind": []
     },
     "jRoYudL30DE": {
@@ -478,7 +478,7 @@
         "title"
       ],
       "firstSeenAt": "2026-11-27T16:10:46.590Z",
-      "lastSeenAt": "2026-11-30T16:18:46.776Z",
+      "lastSeenAt": "2026-12-01T16:14:22.729Z",
       "outcome": "running",
       "winnerIndex": null,
       "report": {
@@ -512,8 +512,8 @@
             "isWinner": false
           }
         ],
-        "periodText": "남은 예상 시간: 13일 21시간…",
-        "checkedAt": "2026-11-30T16:18:46.776Z"
+        "periodText": "남은 예상 시간: 12일 21시간…",
+        "checkedAt": "2026-12-01T16:14:22.729Z"
       }
     },
     "tB2ZbW0Ufgk": {
@@ -526,7 +526,7 @@
     }
   },
   "channelId": "UCwNrEdm2jYAtUlfHVvH3WQw",
-  "updatedAt": "2026-11-30T16:18:46.776Z",
+  "updatedAt": "2026-12-01T16:14:22.729Z",
   "scanned": {
     "8Ul_lkCkUCI": {
       "at": "2026-11-24T16:09:32.426Z",
@@ -696,7 +696,7 @@
       "reportChecked": true
     },
     "0YdM-5SACVw": {
-      "at": "2026-11-30T16:18:46.776Z",
+      "at": "2026-12-01T16:14:22.729Z",
       "hasTest": true,
       "reportChecked": true
     },

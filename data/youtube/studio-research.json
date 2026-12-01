@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "channelId": "UCwNrEdm2jYAtUlfHVvH3WQw",
-  "updatedAt": "2026-11-30T16:01:08.002Z",
+  "updatedAt": "2026-12-01T16:00:43.185Z",
   "filterVersion": 1,
   "runs": [
     {
@@ -453,6 +453,36 @@
       "goneSinceLastRun": 33,
       "ourTopicShare": 0.09523809523809523,
       "ms": 55831
+    },
+    {
+      "date": "2026-12-01",
+      "format": "LONGFORM",
+      "list": "outliers",
+      "listed": 889,
+      "endReason": "no-more",
+      "possibleCap": false,
+      "foldsMissing": 0,
+      "passedA": 152,
+      "passed": 31,
+      "newSinceLastRun": 15,
+      "goneSinceLastRun": 17,
+      "ourTopicShare": 0.03225806451612903,
+      "ms": 36604
+    },
+    {
+      "date": "2026-12-01",
+      "format": "SHORTS",
+      "list": "outliers",
+      "listed": 979,
+      "endReason": "no-more",
+      "possibleCap": false,
+      "foldsMissing": 0,
+      "passedA": 192,
+      "passed": 64,
+      "newSinceLastRun": 23,
+      "goneSinceLastRun": 27,
+      "ourTopicShare": 0.109375,
+      "ms": 57582
     }
   ],
   "candidates": {
@@ -485,8 +515,8 @@
       "studioViews": 130000,
       "studioRank": 7,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "xaTAV--wNxg": {
       "videoId": "xaTAV--wNxg",
@@ -501,8 +531,8 @@
       "studioViews": 290000,
       "studioRank": 9,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "huqNK3Mq03M": {
       "videoId": "huqNK3Mq03M",
@@ -517,8 +547,8 @@
       "studioViews": 41000,
       "studioRank": 14,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "gN1T27-WhVk": {
       "videoId": "gN1T27-WhVk",
@@ -533,8 +563,8 @@
       "studioViews": 85000,
       "studioRank": 13,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "4LShGRVrbuQ": {
       "videoId": "4LShGRVrbuQ",
@@ -561,12 +591,12 @@
       "publishedAt": "2026-09-28T12:00:26Z",
       "durationSeconds": 710,
       "studioFolds": 33,
-      "studioSubscribers": 82000,
+      "studioSubscribers": 82100,
       "studioViews": 200000,
-      "studioRank": 80,
+      "studioRank": 79,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "eEizjMme90o": {
       "videoId": "eEizjMme90o",
@@ -579,10 +609,10 @@
       "studioFolds": 11,
       "studioSubscribers": 57000,
       "studioViews": 190000,
-      "studioRank": 28,
+      "studioRank": 27,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "AAjB95YXQxc": {
       "videoId": "AAjB95YXQxc",
@@ -611,10 +641,10 @@
       "studioFolds": 13,
       "studioSubscribers": 13000,
       "studioViews": 96000,
-      "studioRank": 37,
+      "studioRank": 36,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "_VUMngGcI6U": {
       "videoId": "_VUMngGcI6U",
@@ -624,13 +654,13 @@
       "channelTitle": "들려야 말하는 영어",
       "publishedAt": "2026-11-03T10:00:06Z",
       "durationSeconds": 5437,
-      "studioFolds": 39,
-      "studioSubscribers": 17600,
+      "studioFolds": 41,
+      "studioSubscribers": 17700,
       "studioViews": 150000,
       "studioRank": 4,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "IT3BR0H95SE": {
       "videoId": "IT3BR0H95SE",
@@ -645,8 +675,8 @@
       "studioViews": 120000,
       "studioRank": 81,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "jPPyTLIzf5k": {
       "videoId": "jPPyTLIzf5k",
@@ -657,12 +687,12 @@
       "publishedAt": "2026-10-13T23:00:36Z",
       "durationSeconds": 345,
       "studioFolds": 25,
-      "studioSubscribers": 82000,
+      "studioSubscribers": 82100,
       "studioViews": 380000,
-      "studioRank": 111,
+      "studioRank": 109,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "_DG6x915tv0": {
       "videoId": "_DG6x915tv0",
@@ -674,11 +704,11 @@
       "durationSeconds": 951,
       "studioFolds": 17,
       "studioSubscribers": 51800,
-      "studioViews": 630000,
-      "studioRank": 158,
+      "studioViews": 650000,
+      "studioRank": 155,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "w9Hyda2gIqM": {
       "videoId": "w9Hyda2gIqM",
@@ -691,10 +721,10 @@
       "studioFolds": 48,
       "studioSubscribers": 10300,
       "studioViews": 300000,
-      "studioRank": 167,
+      "studioRank": 164,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "8Slu_lQ0sgw": {
       "videoId": "8Slu_lQ0sgw",
@@ -707,10 +737,10 @@
       "studioFolds": 14,
       "studioSubscribers": 20100,
       "studioViews": 16000,
-      "studioRank": 170,
+      "studioRank": 167,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "OcgFevPFPSs": {
       "videoId": "OcgFevPFPSs",
@@ -720,13 +750,13 @@
       "channelTitle": "매튜쌤의 영어수업",
       "publishedAt": "2026-09-05T03:15:35Z",
       "durationSeconds": 13512,
-      "studioFolds": 43,
-      "studioSubscribers": 66600,
+      "studioFolds": 42,
+      "studioSubscribers": 66700,
       "studioViews": 110000,
-      "studioRank": 179,
+      "studioRank": 177,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "uXzL8aMnzGc": {
       "videoId": "uXzL8aMnzGc",
@@ -739,10 +769,10 @@
       "studioFolds": 13,
       "studioSubscribers": 21400,
       "studioViews": 110000,
-      "studioRank": 196,
+      "studioRank": 194,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "zSXX-dL4Mp4": {
       "videoId": "zSXX-dL4Mp4",
@@ -789,8 +819,8 @@
       "studioViews": 72000,
       "studioRank": 287,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "Jdc0kFebXJY": {
       "videoId": "Jdc0kFebXJY",
@@ -819,10 +849,10 @@
       "studioFolds": 18,
       "studioSubscribers": 10300,
       "studioViews": 170000,
-      "studioRank": 350,
+      "studioRank": 352,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "Wf5t9ww2bFg": {
       "videoId": "Wf5t9ww2bFg",
@@ -835,10 +865,10 @@
       "studioFolds": 42,
       "studioSubscribers": 13000,
       "studioViews": 360000,
-      "studioRank": 355,
+      "studioRank": 358,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "xAyXWGpE91M": {
       "videoId": "xAyXWGpE91M",
@@ -849,12 +879,12 @@
       "publishedAt": "2026-09-08T14:08:49Z",
       "durationSeconds": 14938,
       "studioFolds": 12,
-      "studioSubscribers": 66600,
+      "studioSubscribers": 66700,
       "studioViews": 94000,
-      "studioRank": 451,
+      "studioRank": 453,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "Grk7LUWcV4s": {
       "videoId": "Grk7LUWcV4s",
@@ -865,12 +895,12 @@
       "publishedAt": "2026-10-12T23:00:21Z",
       "durationSeconds": 287,
       "studioFolds": 13,
-      "studioSubscribers": 82000,
+      "studioSubscribers": 82100,
       "studioViews": 200000,
-      "studioRank": 148,
+      "studioRank": 145,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "wxY9QSvbmB4": {
       "videoId": "wxY9QSvbmB4",
@@ -883,10 +913,10 @@
       "studioFolds": 29,
       "studioSubscribers": 10500,
       "studioViews": 270000,
-      "studioRank": 112,
+      "studioRank": 111,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "YPg-FHROJ5c": {
       "videoId": "YPg-FHROJ5c",
@@ -896,13 +926,13 @@
       "channelTitle": "만다블_국내파통역사의 영어공부법",
       "publishedAt": "2026-10-16T10:47:29Z",
       "durationSeconds": 177,
-      "studioFolds": 80,
-      "studioSubscribers": 42000,
-      "studioViews": 330000,
+      "studioFolds": 81,
+      "studioSubscribers": 42100,
+      "studioViews": 340000,
       "studioRank": 6,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "FTOijpUiGX0": {
       "videoId": "FTOijpUiGX0",
@@ -929,12 +959,12 @@
       "publishedAt": "2026-10-13T04:56:22Z",
       "durationSeconds": 62,
       "studioFolds": 100,
-      "studioSubscribers": 95200,
-      "studioViews": 2460000,
-      "studioRank": 155,
+      "studioSubscribers": 95400,
+      "studioViews": 2470000,
+      "studioRank": 158,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "28q5G0UOJ48": {
       "videoId": "28q5G0UOJ48",
@@ -949,8 +979,8 @@
       "studioViews": 1020000,
       "studioRank": 20,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "2tvBBqQEoz0": {
       "videoId": "2tvBBqQEoz0",
@@ -963,10 +993,10 @@
       "studioFolds": 100,
       "studioSubscribers": 22100,
       "studioViews": 1100000,
-      "studioRank": 158,
+      "studioRank": 161,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "1sUDrLZtk94": {
       "videoId": "1sUDrLZtk94",
@@ -979,10 +1009,10 @@
       "studioFolds": 18,
       "studioSubscribers": 61100,
       "studioViews": 140000,
-      "studioRank": 24,
+      "studioRank": 23,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "Wn-8gUliMWs": {
       "videoId": "Wn-8gUliMWs",
@@ -992,13 +1022,13 @@
       "channelTitle": "꾸르집",
       "publishedAt": "2026-10-17T00:00:24Z",
       "durationSeconds": 26,
-      "studioFolds": 45,
+      "studioFolds": 47,
       "studioSubscribers": 13200,
       "studioViews": 380000,
       "studioRank": 28,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "uHUyMvh6kWs": {
       "videoId": "uHUyMvh6kWs",
@@ -1043,10 +1073,10 @@
       "studioFolds": 30,
       "studioSubscribers": 16900,
       "studioViews": 53000,
-      "studioRank": 39,
+      "studioRank": 38,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "d9vwu7P4y0U": {
       "videoId": "d9vwu7P4y0U",
@@ -1059,10 +1089,10 @@
       "studioFolds": 50,
       "studioSubscribers": 30700,
       "studioViews": 1370000,
-      "studioRank": 44,
+      "studioRank": 45,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "N0LEBxEo0bw": {
       "videoId": "N0LEBxEo0bw",
@@ -1077,8 +1107,8 @@
       "studioViews": 3480000,
       "studioRank": 51,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "EuBUiMUMMQY": {
       "videoId": "EuBUiMUMMQY",
@@ -1088,13 +1118,13 @@
       "channelTitle": "햅삐설윤",
       "publishedAt": "2026-11-02T06:00:29Z",
       "durationSeconds": 20,
-      "studioFolds": 40,
-      "studioSubscribers": 5050,
+      "studioFolds": 41,
+      "studioSubscribers": 5070,
       "studioViews": 1340000,
       "studioRank": 32,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "k7ZeeVv9r50": {
       "videoId": "k7ZeeVv9r50",
@@ -1107,10 +1137,10 @@
       "studioFolds": 20,
       "studioSubscribers": 34500,
       "studioViews": 86000,
-      "studioRank": 46,
+      "studioRank": 43,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "_0IdBrVZxAQ": {
       "videoId": "_0IdBrVZxAQ",
@@ -1125,8 +1155,8 @@
       "studioViews": 26000,
       "studioRank": 55,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 13
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 14
     },
     "Bzwd5EdsQGk": {
       "videoId": "Bzwd5EdsQGk",
@@ -1139,10 +1169,10 @@
       "studioFolds": 100,
       "studioSubscribers": 12000,
       "studioViews": 1060000,
-      "studioRank": 56,
+      "studioRank": 57,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "eJR661M6bIA": {
       "videoId": "eJR661M6bIA",
@@ -1152,13 +1182,13 @@
       "channelTitle": "대한영국 Lauren in Korea",
       "publishedAt": "2026-10-01T10:17:36Z",
       "durationSeconds": 20,
-      "studioFolds": 35,
+      "studioFolds": 36,
       "studioSubscribers": 27200,
       "studioViews": 840000,
-      "studioRank": 69,
+      "studioRank": 68,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "U2ntrEUPVDU": {
       "videoId": "U2ntrEUPVDU",
@@ -1185,12 +1215,12 @@
       "publishedAt": "2026-10-31T11:00:37Z",
       "durationSeconds": 23,
       "studioFolds": 22,
-      "studioSubscribers": 3020,
+      "studioSubscribers": 3100,
       "studioViews": 100000,
-      "studioRank": 66,
+      "studioRank": 61,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "cBZ3ca2OGCY": {
       "videoId": "cBZ3ca2OGCY",
@@ -1205,8 +1235,8 @@
       "studioViews": 33000,
       "studioRank": 73,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 9
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 10
     },
     "ClB657SEGxE": {
       "videoId": "ClB657SEGxE",
@@ -1216,13 +1246,13 @@
       "channelTitle": "꿀재미야",
       "publishedAt": "2026-10-11T02:00:23Z",
       "durationSeconds": 26,
-      "studioFolds": 20,
+      "studioFolds": 21,
       "studioSubscribers": 17000,
-      "studioViews": 710000,
+      "studioViews": 720000,
       "studioRank": 67,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "dwTYJ9OlixQ": {
       "videoId": "dwTYJ9OlixQ",
@@ -1233,12 +1263,12 @@
       "publishedAt": "2026-09-24T00:00:29Z",
       "durationSeconds": 58,
       "studioFolds": 14,
-      "studioSubscribers": 6470,
+      "studioSubscribers": 6480,
       "studioViews": 54000,
-      "studioRank": 75,
+      "studioRank": 76,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "e0kEBFoyVF8": {
       "videoId": "e0kEBFoyVF8",
@@ -1249,12 +1279,12 @@
       "publishedAt": "2026-10-23T08:30:33Z",
       "durationSeconds": 18,
       "studioFolds": 11,
-      "studioSubscribers": 12100,
-      "studioViews": 2650000,
+      "studioSubscribers": 12200,
+      "studioViews": 2680000,
       "studioRank": 93,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "F2bA-oPx2xk": {
       "videoId": "F2bA-oPx2xk",
@@ -1265,12 +1295,12 @@
       "publishedAt": "2026-09-20T09:00:30Z",
       "durationSeconds": 26,
       "studioFolds": 12,
-      "studioSubscribers": 13200,
+      "studioSubscribers": 13300,
       "studioViews": 530000,
-      "studioRank": 99,
+      "studioRank": 98,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "c4B0oQdtfgU": {
       "videoId": "c4B0oQdtfgU",
@@ -1281,12 +1311,12 @@
       "publishedAt": "2026-09-24T08:00:33Z",
       "durationSeconds": 19,
       "studioFolds": 64,
-      "studioSubscribers": 4470,
+      "studioSubscribers": 4490,
       "studioViews": 2090000,
-      "studioRank": 140,
+      "studioRank": 143,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "nNWyHFkw1-4": {
       "videoId": "nNWyHFkw1-4",
@@ -1301,8 +1331,8 @@
       "studioViews": 1530000,
       "studioRank": 17,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "pa5i9r7v4mo": {
       "videoId": "pa5i9r7v4mo",
@@ -1313,12 +1343,12 @@
       "publishedAt": "2026-10-16T12:50:24Z",
       "durationSeconds": 58,
       "studioFolds": 17,
-      "studioSubscribers": 95200,
+      "studioSubscribers": 95400,
       "studioViews": 220000,
-      "studioRank": 212,
+      "studioRank": 215,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "TAqRBlzm_MM": {
       "videoId": "TAqRBlzm_MM",
@@ -1328,13 +1358,13 @@
       "channelTitle": "라잌셀럽 ",
       "publishedAt": "2026-11-05T11:07:48Z",
       "durationSeconds": 69,
-      "studioFolds": 79,
+      "studioFolds": 77,
       "studioSubscribers": 22100,
       "studioViews": 320000,
       "studioRank": 12,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "ASay4Wog-Yk": {
       "videoId": "ASay4Wog-Yk",
@@ -1345,12 +1375,12 @@
       "publishedAt": "2026-10-24T10:24:35Z",
       "durationSeconds": 178,
       "studioFolds": 21,
-      "studioSubscribers": 42000,
-      "studioViews": 89000,
-      "studioRank": 161,
+      "studioSubscribers": 42100,
+      "studioViews": 90000,
+      "studioRank": 164,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "otma1oPB_so": {
       "videoId": "otma1oPB_so",
@@ -1361,12 +1391,12 @@
       "publishedAt": "2026-10-07T13:00:23Z",
       "durationSeconds": 15,
       "studioFolds": 33,
-      "studioSubscribers": 72300,
+      "studioSubscribers": 72500,
       "studioViews": 1520000,
-      "studioRank": 164,
+      "studioRank": 167,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "W06X2tB0-Cs": {
       "videoId": "W06X2tB0-Cs",
@@ -1379,10 +1409,10 @@
       "studioFolds": 15,
       "studioSubscribers": 2810,
       "studioViews": 140000,
-      "studioRank": 182,
+      "studioRank": 186,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "kjGVKgPqruI": {
       "videoId": "kjGVKgPqruI",
@@ -1393,12 +1423,12 @@
       "publishedAt": "2026-09-15T12:00:14Z",
       "durationSeconds": 41,
       "studioFolds": 16,
-      "studioSubscribers": 64900,
+      "studioSubscribers": 65000,
       "studioViews": 140000,
-      "studioRank": 162,
+      "studioRank": 165,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "RC3IVG_uvA4": {
       "videoId": "RC3IVG_uvA4",
@@ -1409,12 +1439,12 @@
       "publishedAt": "2026-09-27T05:17:58Z",
       "durationSeconds": 13,
       "studioFolds": 18,
-      "studioSubscribers": 72300,
+      "studioSubscribers": 72500,
       "studioViews": 240000,
-      "studioRank": 290,
+      "studioRank": 294,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "7B9CASK8qgE": {
       "videoId": "7B9CASK8qgE",
@@ -1425,12 +1455,12 @@
       "publishedAt": "2026-09-26T08:00:19Z",
       "durationSeconds": 11,
       "studioFolds": 100,
-      "studioSubscribers": 72300,
+      "studioSubscribers": 72500,
       "studioViews": 1760000,
-      "studioRank": 217,
+      "studioRank": 220,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "IYMO9Xzoaj0": {
       "videoId": "IYMO9Xzoaj0",
@@ -1443,10 +1473,10 @@
       "studioFolds": 72,
       "studioSubscribers": 10300,
       "studioViews": 150000,
-      "studioRank": 267,
+      "studioRank": 271,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "J_pQfDuvevg": {
       "videoId": "J_pQfDuvevg",
@@ -1457,12 +1487,12 @@
       "publishedAt": "2026-09-17T04:00:02Z",
       "durationSeconds": 22,
       "studioFolds": 82,
-      "studioSubscribers": 27200,
+      "studioSubscribers": 27100,
       "studioViews": 8720000,
-      "studioRank": 490,
+      "studioRank": 492,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "50uNdKlxqa8": {
       "videoId": "50uNdKlxqa8",
@@ -1489,12 +1519,12 @@
       "publishedAt": "2026-10-11T03:00:34Z",
       "durationSeconds": 13,
       "studioFolds": 37,
-      "studioSubscribers": 72300,
+      "studioSubscribers": 72500,
       "studioViews": 1820000,
-      "studioRank": 456,
+      "studioRank": 457,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "DUzqrPusXCw": {
       "videoId": "DUzqrPusXCw",
@@ -1504,13 +1534,13 @@
       "channelTitle": "푸히호",
       "publishedAt": "2026-09-18T00:45:44Z",
       "durationSeconds": 20,
-      "studioFolds": 16,
-      "studioSubscribers": 27200,
+      "studioFolds": 17,
+      "studioSubscribers": 27100,
       "studioViews": 3360000,
-      "studioRank": 74,
+      "studioRank": 75,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "d4JX6uioj68": {
       "videoId": "d4JX6uioj68",
@@ -1521,12 +1551,12 @@
       "publishedAt": "2026-10-19T08:10:12Z",
       "durationSeconds": 6,
       "studioFolds": 18,
-      "studioSubscribers": 16700,
+      "studioSubscribers": 16800,
       "studioViews": 400000,
-      "studioRank": 494,
+      "studioRank": 495,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "6spFTbjx310": {
       "videoId": "6spFTbjx310",
@@ -1537,12 +1567,12 @@
       "publishedAt": "2026-10-12T22:00:22Z",
       "durationSeconds": 17,
       "studioFolds": 28,
-      "studioSubscribers": 72300,
+      "studioSubscribers": 72500,
       "studioViews": 1460000,
-      "studioRank": 594,
+      "studioRank": 599,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "5lI0Djp_SKQ": {
       "videoId": "5lI0Djp_SKQ",
@@ -1555,10 +1585,10 @@
       "studioFolds": 24,
       "studioSubscribers": 16900,
       "studioViews": 40000,
-      "studioRank": 689,
+      "studioRank": 692,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "BaBiUIbDvjs": {
       "videoId": "BaBiUIbDvjs",
@@ -1571,10 +1601,10 @@
       "studioFolds": 18,
       "studioSubscribers": 34500,
       "studioViews": 270000,
-      "studioRank": 184,
+      "studioRank": 188,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "Q_1ehBU62EM": {
       "videoId": "Q_1ehBU62EM",
@@ -1587,10 +1617,10 @@
       "studioFolds": 16,
       "studioSubscribers": 16900,
       "studioViews": 40000,
-      "studioRank": 183,
+      "studioRank": 187,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 15
     },
     "4rnQ6uc6NfI": {
       "videoId": "4rnQ6uc6NfI",
@@ -1601,12 +1631,12 @@
       "publishedAt": "2026-10-05T22:00:24Z",
       "durationSeconds": 60,
       "studioFolds": 11,
-      "studioSubscribers": 6470,
+      "studioSubscribers": 6480,
       "studioViews": 62000,
-      "studioRank": 230,
+      "studioRank": 235,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "Xc-H7tY8IXk": {
       "videoId": "Xc-H7tY8IXk",
@@ -1619,10 +1649,10 @@
       "studioFolds": 11,
       "studioSubscribers": 16900,
       "studioViews": 37000,
-      "studioRank": 226,
+      "studioRank": 231,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "sR3gHiP5UNI": {
       "videoId": "sR3gHiP5UNI",
@@ -1637,8 +1667,8 @@
       "studioViews": 41000,
       "studioRank": 824,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "jZbmrzepnpQ": {
       "videoId": "jZbmrzepnpQ",
@@ -1650,11 +1680,11 @@
       "durationSeconds": 55,
       "studioFolds": 10,
       "studioSubscribers": 16900,
-      "studioViews": 35000,
-      "studioRank": 793,
+      "studioViews": 36000,
+      "studioRank": 791,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "DbCyXoUkMek": {
       "videoId": "DbCyXoUkMek",
@@ -1665,12 +1695,12 @@
       "publishedAt": "2026-10-12T18:00:00Z",
       "durationSeconds": 8,
       "studioFolds": 36,
-      "studioSubscribers": 72300,
+      "studioSubscribers": 72500,
       "studioViews": 2000000,
-      "studioRank": 541,
+      "studioRank": 544,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 16
     },
     "uSbB1E6UvJE": {
       "videoId": "uSbB1E6UvJE",
@@ -1685,8 +1715,8 @@
       "studioViews": 34000,
       "studioRank": 10,
       "firstSeenAt": "2026-11-15T05:20:04.415Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 15
     },
     "81-u37zSNCY": {
       "videoId": "81-u37zSNCY",
@@ -1696,13 +1726,13 @@
       "channelTitle": "쇼츠스팟",
       "publishedAt": "2026-10-18T06:00:19Z",
       "durationSeconds": 31,
-      "studioFolds": 17,
-      "studioSubscribers": 1960,
+      "studioFolds": 18,
+      "studioSubscribers": 1970,
       "studioViews": 200000,
-      "studioRank": 275,
+      "studioRank": 279,
       "firstSeenAt": "2026-11-15T16:00:47.541Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 15
     },
     "R8cDe03BMB0": {
       "videoId": "R8cDe03BMB0",
@@ -1715,10 +1745,10 @@
       "studioFolds": 14,
       "studioSubscribers": 22100,
       "studioViews": 110000,
-      "studioRank": 462,
+      "studioRank": 463,
       "firstSeenAt": "2026-11-16T16:00:38.559Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 13
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 14
     },
     "aJgJgJTwdQw": {
       "videoId": "aJgJgJTwdQw",
@@ -1745,12 +1775,12 @@
       "publishedAt": "2026-11-10T21:45:10Z",
       "durationSeconds": 16,
       "studioFolds": 100,
-      "studioSubscribers": 7140,
-      "studioViews": 3000000,
+      "studioSubscribers": 7200,
+      "studioViews": 3050000,
       "studioRank": 41,
       "firstSeenAt": "2026-11-18T04:01:46.719Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 11
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 12
     },
     "9xwcJV53ros": {
       "videoId": "9xwcJV53ros",
@@ -1763,10 +1793,10 @@
       "studioFolds": 15,
       "studioSubscribers": 1860,
       "studioViews": 46000,
-      "studioRank": 377,
+      "studioRank": 383,
       "firstSeenAt": "2026-11-18T04:01:46.719Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 11
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 12
     },
     "Af7GoZoO94E": {
       "videoId": "Af7GoZoO94E",
@@ -1793,12 +1823,12 @@
       "publishedAt": "2026-11-04T08:00:30Z",
       "durationSeconds": 51,
       "studioFolds": 12,
-      "studioSubscribers": 11300,
+      "studioSubscribers": 11400,
       "studioViews": 460000,
-      "studioRank": 360,
+      "studioRank": 366,
       "firstSeenAt": "2026-11-18T04:01:46.719Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 11
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 12
     },
     "t5aGEEwyzQ8": {
       "videoId": "t5aGEEwyzQ8",
@@ -1809,12 +1839,12 @@
       "publishedAt": "2026-11-10T06:56:28Z",
       "durationSeconds": 2953,
       "studioFolds": 23,
-      "studioSubscribers": 16400,
+      "studioSubscribers": 16300,
       "studioViews": 150000,
-      "studioRank": 232,
+      "studioRank": 228,
       "firstSeenAt": "2026-11-20T04:44:03.630Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 10
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 11
     },
     "nxslOfcccDk": {
       "videoId": "nxslOfcccDk",
@@ -1824,13 +1854,13 @@
       "channelTitle": "묘한 사주 운세",
       "publishedAt": "2026-09-25T22:00:25Z",
       "durationSeconds": 29,
-      "studioFolds": 100,
-      "studioSubscribers": 3480,
+      "studioFolds": 16,
+      "studioSubscribers": 3530,
       "studioViews": 110000,
-      "studioRank": 315,
+      "studioRank": 356,
       "firstSeenAt": "2026-11-20T04:44:03.630Z",
-      "lastSeenAt": "2026-11-26T16:00:12.500Z",
-      "timesSeen": 5
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 6
     },
     "q8MoUzkGAwY": {
       "videoId": "q8MoUzkGAwY",
@@ -1840,13 +1870,13 @@
       "channelTitle": "라잌셀럽 ",
       "publishedAt": "2026-11-09T14:27:49Z",
       "durationSeconds": 67,
-      "studioFolds": 20,
+      "studioFolds": 23,
       "studioSubscribers": 22100,
       "studioViews": 290000,
-      "studioRank": 218,
+      "studioRank": 221,
       "firstSeenAt": "2026-11-20T04:44:03.630Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 10
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 11
     },
     "-vmdjsvaSuM": {
       "videoId": "-vmdjsvaSuM",
@@ -1857,12 +1887,12 @@
       "publishedAt": "2026-10-21T10:00:09Z",
       "durationSeconds": 3814,
       "studioFolds": 11,
-      "studioSubscribers": 17500,
-      "studioViews": 68000,
+      "studioSubscribers": 17700,
+      "studioViews": 69000,
       "studioRank": 76,
       "firstSeenAt": "2026-11-21T16:00:27.549Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 9
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 10
     },
     "IltSZ2bOedE": {
       "videoId": "IltSZ2bOedE",
@@ -1875,10 +1905,10 @@
       "studioFolds": 14,
       "studioSubscribers": 78600,
       "studioViews": 150000,
-      "studioRank": 210,
+      "studioRank": 207,
       "firstSeenAt": "2026-11-21T16:00:27.549Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 9
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 10
     },
     "fVFzfF5iD6U": {
       "videoId": "fVFzfF5iD6U",
@@ -1888,13 +1918,13 @@
       "channelTitle": "유재미in영어",
       "publishedAt": "2026-10-05T02:00:27Z",
       "durationSeconds": 43,
-      "studioFolds": 72,
-      "studioSubscribers": 76600,
-      "studioViews": 4960000,
-      "studioRank": 7,
+      "studioFolds": 82,
+      "studioSubscribers": 76700,
+      "studioViews": 5290000,
+      "studioRank": 8,
       "firstSeenAt": "2026-11-21T16:00:27.549Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 9
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 10
     },
     "yaNsmeMzC2A": {
       "videoId": "yaNsmeMzC2A",
@@ -1907,10 +1937,10 @@
       "studioFolds": 12,
       "studioSubscribers": 20100,
       "studioViews": 15000,
-      "studioRank": 349,
+      "studioRank": 351,
       "firstSeenAt": "2026-11-25T16:00:30.899Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 5
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 6
     },
     "-XmqGYl523o": {
       "videoId": "-XmqGYl523o",
@@ -1920,13 +1950,13 @@
       "channelTitle": "매튜쌤의 영어수업",
       "publishedAt": "2026-10-24T13:51:42Z",
       "durationSeconds": 13995,
-      "studioFolds": 14,
-      "studioSubscribers": 66600,
-      "studioViews": 49000,
+      "studioFolds": 15,
+      "studioSubscribers": 66700,
+      "studioViews": 51000,
       "studioRank": 422,
       "firstSeenAt": "2026-11-25T16:00:30.899Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 5
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 6
     },
     "y847em11NfY": {
       "videoId": "y847em11NfY",
@@ -1936,13 +1966,13 @@
       "channelTitle": "명강의 모음",
       "publishedAt": "2026-11-12T08:00:17Z",
       "durationSeconds": 1035,
-      "studioFolds": 19,
-      "studioSubscribers": 48500,
+      "studioFolds": 20,
+      "studioSubscribers": 48700,
       "studioViews": 150000,
       "studioRank": 356,
       "firstSeenAt": "2026-11-25T16:00:30.899Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 5
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 6
     },
     "_P0VKdmFdqM": {
       "videoId": "_P0VKdmFdqM",
@@ -1952,13 +1982,13 @@
       "channelTitle": "라잌셀럽 ",
       "publishedAt": "2026-11-20T10:51:42Z",
       "durationSeconds": 61,
-      "studioFolds": 24,
+      "studioFolds": 26,
       "studioSubscribers": 22100,
       "studioViews": 1680000,
-      "studioRank": 295,
+      "studioRank": 299,
       "firstSeenAt": "2026-11-25T16:00:30.899Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 5
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 6
     },
     "vDtyvYu-MB0": {
       "videoId": "vDtyvYu-MB0",
@@ -1968,13 +1998,13 @@
       "channelTitle": "미녀이슈",
       "publishedAt": "2026-11-18T05:00:13Z",
       "durationSeconds": 43,
-      "studioFolds": 30,
+      "studioFolds": 34,
       "studioSubscribers": 11400,
-      "studioViews": 460000,
-      "studioRank": 718,
+      "studioViews": 510000,
+      "studioRank": 716,
       "firstSeenAt": "2026-11-25T16:00:30.899Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 5
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 6
     },
     "Tatx4URpfgk": {
       "videoId": "Tatx4URpfgk",
@@ -1985,12 +2015,12 @@
       "publishedAt": "2026-11-15T15:00:20Z",
       "durationSeconds": 46,
       "studioFolds": 17,
-      "studioSubscribers": 21600,
+      "studioSubscribers": 22000,
       "studioViews": 690000,
-      "studioRank": 225,
+      "studioRank": 228,
       "firstSeenAt": "2026-11-25T16:00:30.899Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 5
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 6
     },
     "tBvtX5_HFP4": {
       "videoId": "tBvtX5_HFP4",
@@ -2000,13 +2030,13 @@
       "channelTitle": "매튜쌤의 영어수업",
       "publishedAt": "2026-10-24T14:15:52Z",
       "durationSeconds": 14496,
-      "studioFolds": 16,
-      "studioSubscribers": 66600,
-      "studioViews": 64000,
-      "studioRank": 352,
+      "studioFolds": 17,
+      "studioSubscribers": 66700,
+      "studioViews": 66000,
+      "studioRank": 354,
       "firstSeenAt": "2026-11-27T16:00:26.784Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 3
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 4
     },
     "es5xumKgq50": {
       "videoId": "es5xumKgq50",
@@ -2017,12 +2047,12 @@
       "publishedAt": "2026-11-18T00:01:26Z",
       "durationSeconds": 58,
       "studioFolds": 100,
-      "studioSubscribers": 95200,
-      "studioViews": 650000,
-      "studioRank": 5,
+      "studioSubscribers": 95400,
+      "studioViews": 670000,
+      "studioRank": 4,
       "firstSeenAt": "2026-11-27T16:00:26.784Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 3
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 4
     },
     "NBn3NdN5jJk": {
       "videoId": "NBn3NdN5jJk",
@@ -2037,8 +2067,8 @@
       "studioViews": 41000,
       "studioRank": 78,
       "firstSeenAt": "2026-11-27T16:00:26.784Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 3
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 4
     },
     "P3oCDg6fBzM": {
       "videoId": "P3oCDg6fBzM",
@@ -2065,12 +2095,12 @@
       "publishedAt": "2026-11-20T15:54:26Z",
       "durationSeconds": 62,
       "studioFolds": 10,
-      "studioSubscribers": 17600,
+      "studioSubscribers": 17700,
       "studioViews": 480000,
-      "studioRank": 85,
+      "studioRank": 84,
       "firstSeenAt": "2026-11-27T16:00:26.784Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 3
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 4
     },
     "W5id95F-hG0": {
       "videoId": "W5id95F-hG0",
@@ -2080,13 +2110,13 @@
       "channelTitle": "모트리",
       "publishedAt": "2026-11-21T11:50:22Z",
       "durationSeconds": 54,
-      "studioFolds": 43,
-      "studioSubscribers": 73600,
-      "studioViews": 760000,
-      "studioRank": 322,
+      "studioFolds": 44,
+      "studioSubscribers": 73700,
+      "studioViews": 790000,
+      "studioRank": 329,
       "firstSeenAt": "2026-11-27T16:00:26.784Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 3
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 4
     },
     "oisfSoTQWFE": {
       "videoId": "oisfSoTQWFE",
@@ -2096,13 +2126,13 @@
       "channelTitle": "라잌셀럽 ",
       "publishedAt": "2026-11-17T09:30:02Z",
       "durationSeconds": 61,
-      "studioFolds": 24,
+      "studioFolds": 37,
       "studioSubscribers": 22100,
-      "studioViews": 2290000,
-      "studioRank": 542,
+      "studioViews": 2320000,
+      "studioRank": 546,
       "firstSeenAt": "2026-11-27T16:00:26.784Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 3
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 4
     },
     "41PceUBP59I": {
       "videoId": "41PceUBP59I",
@@ -2114,11 +2144,11 @@
       "durationSeconds": 522,
       "studioFolds": 10,
       "studioSubscribers": 15000,
-      "studioViews": 47000,
-      "studioRank": 30,
+      "studioViews": 49000,
+      "studioRank": 29,
       "firstSeenAt": "2026-11-29T16:01:01.374Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 2
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 3
     },
     "RbjgxCl9B98": {
       "videoId": "RbjgxCl9B98",
@@ -2129,12 +2159,12 @@
       "publishedAt": "2026-10-30T09:45:09Z",
       "durationSeconds": 516,
       "studioFolds": 12,
-      "studioSubscribers": 6820,
+      "studioSubscribers": 7000,
       "studioViews": 180000,
-      "studioRank": 193,
+      "studioRank": 190,
       "firstSeenAt": "2026-11-29T16:01:01.374Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 2
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 3
     },
     "jMbeqqko6n8": {
       "videoId": "jMbeqqko6n8",
@@ -2144,13 +2174,13 @@
       "channelTitle": "차오르는전율",
       "publishedAt": "2026-11-20T13:00:10Z",
       "durationSeconds": 78,
-      "studioFolds": 11,
+      "studioFolds": 14,
       "studioSubscribers": 30300,
-      "studioViews": 100000,
-      "studioRank": 380,
+      "studioViews": 110000,
+      "studioRank": 382,
       "firstSeenAt": "2026-11-29T16:01:01.374Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 2
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 3
     },
     "mrBMxy-SCLE": {
       "videoId": "mrBMxy-SCLE",
@@ -2163,10 +2193,10 @@
       "studioFolds": 14,
       "studioSubscribers": 9540,
       "studioViews": 31000,
-      "studioRank": 34,
+      "studioRank": 33,
       "firstSeenAt": "2026-11-30T16:01:08.002Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
-      "timesSeen": 1
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 2
     },
     "VZx_qDUVfcU": {
       "videoId": "VZx_qDUVfcU",
@@ -2176,12 +2206,28 @@
       "channelTitle": "윤또쌤 yoonddoT",
       "publishedAt": "2026-11-22T14:37:32Z",
       "durationSeconds": 59,
-      "studioFolds": 28,
-      "studioSubscribers": 21100,
-      "studioViews": 70000,
-      "studioRank": 308,
+      "studioFolds": 29,
+      "studioSubscribers": 21200,
+      "studioViews": 73000,
+      "studioRank": 314,
       "firstSeenAt": "2026-11-30T16:01:08.002Z",
-      "lastSeenAt": "2026-11-30T16:01:08.002Z",
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "timesSeen": 2
+    },
+    "-FRkwn7x35s": {
+      "videoId": "-FRkwn7x35s",
+      "format": "SHORTS",
+      "title": "김성원 영국 발음 「큰타타」에 버킹엄 팰리스까지… 예원·샤넬 빵 터짐 | 다산다 컴퍼니",
+      "channelId": "UCPN1mnm_HUdwAwMTeOJzAxw",
+      "channelTitle": "결정적한번",
+      "publishedAt": "2026-11-11T02:55:09Z",
+      "durationSeconds": 36,
+      "studioFolds": 59,
+      "studioSubscribers": 7190,
+      "studioViews": 2090000,
+      "studioRank": 357,
+      "firstSeenAt": "2026-12-01T16:00:43.185Z",
+      "lastSeenAt": "2026-12-01T16:00:43.185Z",
       "timesSeen": 1
     }
   }

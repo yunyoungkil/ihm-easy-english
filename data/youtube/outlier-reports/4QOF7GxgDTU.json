@@ -1,0 +1,390 @@
+{
+  "schemaVersion": 1,
+  "videoId": "4QOF7GxgDTU",
+  "analyzedAt": "2026-12-02T16:13:47.700Z",
+  "model": "gemini-3.5-flash-lite",
+  "windowSeconds": 45,
+  "meta": {
+    "videoId": "4QOF7GxgDTU",
+    "title": "내 꿈이 누군가의 꿈이 된다는 것 #영어표현 #박세리",
+    "channelId": "UC8tSGD48uHSMre18zq83QlA",
+    "channelTitle": "카페인영어 CafeInEnglish",
+    "publishedAt": "2026-11-27T12:17:18Z",
+    "viewCount": 518720,
+    "likeCount": 5843,
+    "commentCount": 116,
+    "durationSeconds": 45,
+    "thumbnail": "https://i.ytimg.com/vi/4QOF7GxgDTU/maxresdefault.jpg",
+    "description": "영어는 서툴러도 진심은 통한 박세리,\nmy dream is going to be someone's dream\n\n2024년 밴플리트상을 받은 박세리 선수가 뉴욕에서 영어로 수상 소감을 했어요.\n\"영어를 오랜만에 해서 떨린다\"며 시작해, 스무 살 신인 때 친구도 가족도 없이 혼자 미국에 간 이야기를 꺼내요.\n\n그리고 해가 갈수록 깨달은 한 가지.\n\"My dream is going to be someone's dream.\"\n\n✔ 오늘의 표현\n- a little nervous : 조금 떨리는\n- number one : 1등, 최고\n- not good enough : 아직 부족한\n- someone's dream : 누군가의 꿈\n\n📹 영상 출처: The Korea Society\n\n#박세리 #밴플리트상 #영어소감 #영어표현 #영어공부 #카페인영어",
+    "tags": []
+  },
+  "subscriberCount": 27000,
+  "viewsPerSubscriber": 19.21,
+  "outlierRatio": null,
+  "ratioMethod": "peer-median-views-v2",
+  "ratioStatus": "measuring",
+  "ratioReason": "공개 7일 미만(5.2일)이라 측정 중",
+  "ratioComputedAt": "2026-12-02T16:13:22.978Z",
+  "ratioDenominator": null,
+  "ratioPeerCount": 0,
+  "channelPeers": [
+    {
+      "videoId": "BQzZQX_s-pQ",
+      "title": "예일대 교수가 들려준 실험, keep pressing #영어회화",
+      "viewCount": 1540,
+      "durationSeconds": 43,
+      "publishedAt": "2026-11-20"
+    },
+    {
+      "videoId": "Whw3neH0hyc",
+      "title": "곡 쓸 때 로제의 비결, I just need to not think",
+      "viewCount": 2327,
+      "durationSeconds": 40,
+      "publishedAt": "2026-11-18"
+    },
+    {
+      "videoId": "PCfhJa_5jTU",
+      "title": "제니가 That meant a lot이라고 하자, 케빈 파커가 건넨 대답",
+      "viewCount": 2789,
+      "durationSeconds": 59,
+      "publishedAt": "2026-11-04"
+    },
+    {
+      "videoId": "KQ0imi20TBQ",
+      "title": "위트있게 핵심을 정리하는 이창용의 영어 #영어회화 #카페인영어",
+      "viewCount": 4505,
+      "durationSeconds": 37,
+      "publishedAt": "2026-12-01"
+    },
+    {
+      "videoId": "16u1kJkd57I",
+      "title": "별난 총재라는 비판, 웃으며 받는 이창용의 영어",
+      "viewCount": 11363,
+      "durationSeconds": 33,
+      "publishedAt": "2026-12-01"
+    }
+  ],
+  "source": "studio-research",
+  "studioFolds": 94,
+  "studioSeenAt": "2026-12-02T16:00:22.536Z",
+  "outlierRatioBasis": "api-channel-recent-50-v2",
+  "sources": {
+    "transcript": {
+      "ok": true,
+      "lines": 20,
+      "language": "en"
+    },
+    "comments": {
+      "ok": true,
+      "count": 100
+    },
+    "thumbnail": true,
+    "video": {
+      "analyzedSeconds": 45
+    }
+  },
+  "speech": {
+    "source": "transcript-api",
+    "quality": "low",
+    "kind": "short",
+    "sentences": 7,
+    "stats": {
+      "sentences": 7,
+      "lengthSum": 457,
+      "lengthMedian": 40,
+      "endings": {
+        "question": 0,
+        "command": 0,
+        "geodeunyo": 0,
+        "janhayo": 0,
+        "neyo": 0,
+        "ndeyo": 0,
+        "jyo": 0,
+        "hapsyo": 0,
+        "haeyo": 0,
+        "other": 7
+      },
+      "jointMid": 0,
+      "jointEnd": 0,
+      "fillers": {
+        "자": 0,
+        "그래서": 0,
+        "그런데": 0,
+        "근데": 0,
+        "그러면": 0,
+        "여러분": 0,
+        "이게": 0,
+        "그냥": 0,
+        "진짜": 0,
+        "되게": 0,
+        "사실": 0,
+        "우리": 0,
+        "약간": 0
+      },
+      "dictFrameSentences": 0,
+      "meaningAfterSentences": 0,
+      "questionSentences": 0,
+      "pastConclusionSentences": 0
+    },
+    "qualityMetrics": {
+      "sentences": 7,
+      "hangulChars": 0,
+      "hangulRatio": 0,
+      "uniqueWordRatio": 0.63,
+      "uniqueSentenceRatio": 1
+    },
+    "windowSeconds": 45,
+    "hangulPerSec": 0,
+    "computedAt": "2026-12-02T16:13:44.427Z",
+    "note": "품질 낮음: 문장 7개(8개 미만), 한글 0자(150자 미만), 한국어 글자 비율 0(0.7 미만)"
+  },
+  "analysis": {
+    "click": {
+      "titleDevice": "박세리의 영어 연설을 통해 감동적인 메시지와 영어 표현을 강조하며 시청자의 호기심을 유발한다",
+      "titleQuote": "내 꿈이 누군가의 꿈이 된다는 것 #영어표현 #박세리",
+      "thumbnailText": "박세리의 진심 영어 \"영어 오랜만에라 떨려요\"",
+      "thumbnailWordCount": 7,
+      "thumbnailVisual": "마이크 앞에 서서 진지하면서도 살짝 긴장한 표정의 박세리 상반신, 상단에 노란색 자막바가 배치됨",
+      "thumbnailVsTitle": "썸네일은 박세리의 실제 발언과 긴장감을 보여주고, 제목은 연설의 핵심 메시지와 해시태그를 더해 서로 다른 정보를 보탠다",
+      "titleQuoteVerified": true
+    },
+    "opening": {
+      "first15s": "박세리가 마이크 앞에서 영어로 수상 소감 연설을 시작하며, 오랜만에 영어를 해서 떨린다고 솔직하게 고백하고 1998년 스무 살 루키 시절을 회상한다",
+      "quote": "Wow, has been speak English for a while, so it's going to be a little nervous, but back in 1998 my age is twenty, as a rookie, only one dreams about playing golf.",
+      "reasonToKeepWatching": "국민 영웅 박세리가 오랜만에 진심을 담아 영어로 연설하는 모습과 그 뒤에 이어질 인생 스토리에 대한 궁금증을 준다",
+      "quoteVerified": false
+    },
+    "first3s": {
+      "what": "박세리가 마이크를 두 손으로 잡고 긴장된 표정으로 영어 연설의 첫 마디를 떼며 청중을 바라본다",
+      "quote": "Wow, has been speak English for a while,",
+      "quoteVerified": true
+    },
+    "flow": [
+      {
+        "start": 0,
+        "end": 5,
+        "what": "오랜만에 영어를 해서 떨린다고 소감을 말함",
+        "quote": "Wow, has been speak English for a while, so it's going to be a little nervous, but",
+        "quoteVerified": true
+      },
+      {
+        "start": 5,
+        "end": 15,
+        "what": "1998년 스무 살 루키 시절 오직 골프와 최고가 되는 것만 꿈꿨다고 회상함",
+        "quote": "back in 1998 my age is twenty, as a rookie, only one dreams about playing golf.",
+        "quoteVerified": false
+      },
+      {
+        "start": 15,
+        "end": 23,
+        "what": "오직 세계 1위 골퍼가 되는 것만이 유일한 꿈이었다고 말함",
+        "quote": "Only one dream actually I'm think about I want to be number one or best golfer in the world.",
+        "quoteVerified": true
+      },
+      {
+        "start": 23,
+        "end": 31,
+        "what": "당시에는 아무것도 모르고 친구도 가족도 없이 혼자였으며 영어가 아직 부족하다고 털어놓음",
+        "quote": "Back in the day, I don't know anything about. There's no friends, no family, just myself. I'm still not good enough in English, but",
+        "quoteVerified": false
+      },
+      {
+        "start": 31,
+        "end": 45,
+        "what": "처음엔 나만의 꿈인 줄 알았으나 시간이 흐르며 내 꿈이 누군가의 꿈이자 희망이 된다는 것을 깨달았다고 말함",
+        "quote": "I thought my dream is my own dreams, but I realized that, year after year, my dream is going to be someone's dream, means I giving someone's hope too.",
+        "quoteVerified": false
+      }
+    ],
+    "visualMoments": [
+      {
+        "t": 0,
+        "what": "영상 시작과 함께 화면 상단에 검은색 배경의 노란색 제목 박스가 나타남",
+        "purpose": "영상의 주제와 인물을 직관적으로 알려줌"
+      },
+      {
+        "t": 0,
+        "what": "화면 중앙 하단에 영어 자막과 그 아래 한국어 번역 자막이 동시에 출력됨",
+        "purpose": "연설 내용을 시청자가 정확히 이해하도록 도움"
+      },
+      {
+        "t": 14,
+        "what": "장면 전환 없이 박세리의 상반신 발표 모습이 고정된 채 자막 내용만 바뀜",
+        "purpose": "연설의 흐름에 온전히 집중하게 함"
+      },
+      {
+        "t": 44,
+        "what": "연설 영상이 끝나고 채널 로고와 함께 풀영상 링크 및 복습 안내 화면으로 전환됨",
+        "purpose": "시청자에게 추가 정보와 관련 링크를 제공함"
+      }
+    ],
+    "ending": {
+      "what": "박세리의 감동적인 연설이 마무리되고, 댓글에 안내된 풀영상 및 표현 복습 링크를 통해 학습을 이어갈 수 있음을 보여준다",
+      "quote": ""
+    },
+    "viewerReaction": {
+      "resonated": [
+        {
+          "point": "완벽하지 않아도 당당하고 진정성 있게 자신의 생각을 전하는 모습에 감탄함",
+          "quote": "잘하려고 하는 모습이 없고 자신있게 자신의 생각을 말해나가는 모습이 아주 좋아보인다.",
+          "quoteVerified": true
+        },
+        {
+          "point": "내 꿈이 다른 이에게 희망이 된다는 마지막 메시지에 깊은 공감과 감동을 느낌",
+          "quote": "그래요. 박세리 님의 꿈은 혼자 만의 꿈이 아니었던 거죠. 얼마나 멋진가요!!!",
+          "quoteVerified": true
+        }
+      ],
+      "painPoints": [],
+      "unanswered": [],
+      "vocabulary": [
+        {
+          "expression": "리치 언니",
+          "quote": "리치 언니 자기 분야 최고에 영어도 혼자서 배우시고 정말 최고세요❤ 축하합니다❤",
+          "quoteVerified": true
+        }
+      ]
+    },
+    "infoCount": {
+      "count": 1,
+      "description": "박세리가 과거 1998년부터 현재까지 겪은 깨달음과 메시지를 하나의 일관된 연설 흐름으로 전달한다",
+      "estimated": true
+    },
+    "captionStyle": {
+      "position": "화면 중앙 하단",
+      "size": "보통",
+      "highlightColor": "노란색",
+      "highlightMethod": "핵심 단어나 문장에 색을 다르게 주어 시선을 끔",
+      "textAmount": "한두 줄 분량의 짧은 문장",
+      "changeTiming": "말하는 속도와 발화 단위에 맞춰 실시간으로 바뀜"
+    },
+    "audio": {
+      "hasMusic": false,
+      "mood": "",
+      "tempo": null,
+      "hasSoundEffects": false,
+      "soundEffectUse": "",
+      "voiceVsMusic": "박세리의 실제 연설 육성만 단독으로 선명하게 들림"
+    },
+    "storytelling": {
+      "hook": {
+        "t": 0,
+        "what": "오랜만에 영어로 말하려니 떨린다는 박세리의 인간적인 첫마디로 시선을 사로잡음",
+        "quote": "Wow, has been speak English for a while, so it's going to be a little nervous,",
+        "type": "실제 인물의 생생한 고백과 연설 도입부 인용",
+        "quoteVerified": true
+      },
+      "curiosity": {
+        "opened": {
+          "t": 0,
+          "what": "세계적인 골퍼 박세리가 영어로 전하는 과거의 힘겨운 시간과 진심 어린 메시지가 무엇일지 궁금증을 유발함",
+          "quote": "Wow, has been speak English for a while, so it's going to be a little nervous, but back in 1998 my age is twenty,",
+          "quoteVerified": false
+        },
+        "resolved": {
+          "t": 31,
+          "what": "내 꿈이 결국 누군가의 꿈이자 희망이 된다는 깨달음으로 메시지가 완성됨",
+          "quote": "I thought my dream is my own dreams, but I realized that, year after year, my dream is going to be someone's dream, means I giving someone's hope too.",
+          "quoteVerified": false
+        }
+      },
+      "causality": {
+        "connected": true,
+        "summary": "과거 스무 살에 홀로 고군분투하며 1위를 꿈꿨던 경험이 시간이 흘러 누군가에게 희망을 주는 사람이 되었다는 인과관계로 자연스럽게 이어진다",
+        "examples": [
+          {
+            "t": 5,
+            "what": "1998년 루키 시절의 시작",
+            "quote": "back in 1998 my age is twenty, as a rookie, only one dreams about playing golf.",
+            "quoteVerified": false
+          },
+          {
+            "t": 35,
+            "what": "시간이 흘러 깨달은 삶의 의미",
+            "quote": "but I realized that, year after year, my dream is going to be someone's dream, means I giving someone's hope too.",
+            "quoteVerified": false
+          }
+        ]
+      },
+      "openLoops": [],
+      "patternBreaks": [],
+      "viewerActions": [],
+      "evidence": [
+        {
+          "t": 0,
+          "what": "박세리 본인의 실제 수상 소감 연설 영상 원본을 그대로 보여줌",
+          "quote": "Wow, has been speak English for a while,",
+          "quoteVerified": true
+        }
+      ],
+      "payoff": {
+        "t": 31,
+        "what": "시작할 때 가졌던 긴장감과 과거의 외로움이 어떻게 멋진 성취와 선한 영향력으로 변모했는지 보여주며 감동을 선사함",
+        "quote": "my dream is going to be someone's dream, means I giving someone's hope too.",
+        "quoteVerified": true
+      }
+    },
+    "links": [
+      {
+        "cause": "박세리가 완벽하지 않은 문법이지만 당당하고 진정성 있게 영어로 연설하는 장면",
+        "reaction": "시청자들이 문법이 조금 틀려도 태도와 유창함, 당당함이 훨씬 멋있다고 극찬함",
+        "quote": "잘하려고 하는 모습이 없고 자신있게 자신의 생각을 말해나가는 모습이 아주 좋아보인다.",
+        "quoteVerified": true
+      }
+    ],
+    "whyOutlierVsChannel": "확인 불가",
+    "teachesAdultEnglishSounds": false,
+    "teachesAdultEnglishSoundsReason": "이 영상은 유명인의 실제 영어 연설을 통해 감동적인 메시지와 태도를 보여주는 클립으로, 영어 발음이나 듣기 소리를 직접 가르치는 교육용 영상이 아니다.",
+    "forUs": {
+      "adopt": "완벽한 문법보다 자신의 생각과 진심을 담담하고 자신 있게 전달하는 태도의 가치를 보여주기",
+      "differentiate": "단순 연설 인용에 그치지 않고 30~60대 학습자가 일상에서 바로 쓸 수 있는 실용적인 소리 표현으로 연결하기"
+    }
+  },
+  "quoteCheck": {
+    "checked": 19,
+    "verified": 11,
+    "unverified": 8
+  },
+  "pacing": {
+    "count": 0,
+    "medianGapSeconds": null,
+    "perMinute": 0,
+    "times": [],
+    "source": "ffmpeg 장면 전환 감지(코드)"
+  },
+  "frames": [
+    {
+      "t": 0,
+      "file": "0.jpg"
+    },
+    {
+      "t": 14,
+      "file": "14.jpg"
+    },
+    {
+      "t": 43,
+      "file": "43.jpg"
+    }
+  ],
+  "framesError": null,
+  "usage": {
+    "promptTokenCount": 9211,
+    "candidatesTokenCount": 2621,
+    "totalTokenCount": 11832,
+    "promptTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1100
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 4093
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 4018
+      }
+    ],
+    "serviceTier": "standard"
+  }
+}

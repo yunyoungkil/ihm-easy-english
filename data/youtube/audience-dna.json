@@ -1,42 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-30T16:12:23.308Z",
+  "updatedAt": "2026-12-02T13:53:06.263Z",
   "entries": [
-    {
-      "id": "question:초보자가 당장 내일부터 내 뇌의 '한국어 언어팩'을 '영어 언어팩'으로 교체하는 1일 10분 최소 루틴은 어떻게 짜야 하나요?",
-      "type": "question",
-      "text": "초보자가 당장 내일부터 내 뇌의 '한국어 언어팩'을 '영어 언어팩'으로 교체하는 1일 10분 최소 루틴은 어떻게 짜야 하나요?",
-      "occurrences": 5,
-      "sources": [
-        {
-          "videoId": "-o_h1nIiCQM",
-          "channelTitle": "엄마의 브랜딩(Re:Studio)",
-          "sourceType": "outlierComment"
-        },
-        {
-          "videoId": "CfphQuviQVI",
-          "channelTitle": "어션영어BasicEnglish",
-          "sourceType": "outlierComment"
-        },
-        {
-          "videoId": "13MTKD2RPqA",
-          "channelTitle": "어션영어BasicEnglish",
-          "sourceType": "outlierComment"
-        },
-        {
-          "videoId": "8nzWymZViuo",
-          "channelTitle": "칩스영어",
-          "sourceType": "outlierComment"
-        },
-        {
-          "videoId": "ZqY8YPAdTgI",
-          "channelTitle": "엉클 조 잉글리쉬",
-          "sourceType": "outlierComment"
-        }
-      ],
-      "firstSeenAt": "2026-09-07T09:42:23.236Z",
-      "lastSeenAt": "2026-11-12T06:28:38.788Z"
-    },
     {
       "id": "vocabulary:흘려듣기",
       "type": "vocabulary",
@@ -85,31 +50,6 @@
         }
       ],
       "firstSeenAt": "2026-11-11T13:11:41.835Z",
-      "lastSeenAt": "2026-11-12T06:28:38.788Z"
-    },
-    {
-      "id": "question:대화할 원어민 상대가 1도 없는 방구석에서, 혼자 중얼거리는 것만으로 입근육을 뚫는 가장 현실적인 '혼잣말 훈련법'은 무엇인가요?",
-      "type": "question",
-      "text": "대화할 원어민 상대가 1도 없는 방구석에서, 혼자 중얼거리는 것만으로 입근육을 뚫는 가장 현실적인 '혼잣말 훈련법'은 무엇인가요?",
-      "occurrences": 3,
-      "sources": [
-        {
-          "videoId": "-o_h1nIiCQM",
-          "channelTitle": "엄마의 브랜딩(Re:Studio)",
-          "sourceType": "outlierComment"
-        },
-        {
-          "videoId": "CfphQuviQVI",
-          "channelTitle": "어션영어BasicEnglish",
-          "sourceType": "outlierComment"
-        },
-        {
-          "videoId": "ZqY8YPAdTgI",
-          "channelTitle": "엉클 조 잉글리쉬",
-          "sourceType": "outlierComment"
-        }
-      ],
-      "firstSeenAt": "2026-09-07T09:42:23.236Z",
       "lastSeenAt": "2026-11-12T06:28:38.788Z"
     },
     {
@@ -531,21 +471,6 @@
       "id": "painPoint:실제 원어민들이 알아듣는지 여부나 발음 구분의 필요성에 대한 의문",
       "type": "painPoint",
       "text": "실제 원어민들이 알아듣는지 여부나 발음 구분의 필요성에 대한 의문",
-      "occurrences": 1,
-      "sources": [
-        {
-          "videoId": "npdPnbXy0Ew",
-          "channelTitle": "유캔두잉",
-          "sourceType": "outlierComment"
-        }
-      ],
-      "firstSeenAt": "2026-11-29T14:21:35.212Z",
-      "lastSeenAt": "2026-11-29T14:21:35.212Z"
-    },
-    {
-      "id": "question:영어 강사로서의 설명 방식에 대한 아쉬움이나 튜토리얼 정당성 문의",
-      "type": "question",
-      "text": "영어 강사로서의 설명 방식에 대한 아쉬움이나 튜토리얼 정당성 문의",
       "occurrences": 1,
       "sources": [
         {
@@ -1101,21 +1026,6 @@
       "id": "painPoint:한번 잘못 굳어진 발음 습관을 고치기가 쉽지 않았습니다.",
       "type": "painPoint",
       "text": "한번 잘못 굳어진 발음 습관을 고치기가 쉽지 않았습니다.",
-      "occurrences": 1,
-      "sources": [
-        {
-          "videoId": "FFNfnU_nvHY",
-          "channelTitle": "MagicEnglish 이근철의 마법영어",
-          "sourceType": "outlierComment"
-        }
-      ],
-      "firstSeenAt": "2026-11-18T04:08:06.379Z",
-      "lastSeenAt": "2026-11-18T04:08:06.379Z"
-    },
-    {
-      "id": "question:다음 회차 강의(class 02)가 나오기를 기다립니다.",
-      "type": "question",
-      "text": "다음 회차 강의(Class 02)가 나오기를 기다립니다.",
       "occurrences": 1,
       "sources": [
         {
@@ -2073,21 +1983,6 @@
       "lastSeenAt": "2026-11-13T16:01:48.628Z"
     },
     {
-      "id": "painPoint:영어 읽기와 발음에서 오는 헷갈림과 답답함 (💬 \"읽기햇갈렸는데 선생님발음영상 많은도움되네요 감사합니다\")",
-      "type": "painPoint",
-      "text": "영어 읽기와 발음에서 오는 헷갈림과 답답함 (💬 \"읽기햇갈렸는데 선생님발음영상 많은도움되네요 감사합니다\")",
-      "occurrences": 1,
-      "sources": [
-        {
-          "videoId": "FFNfnU_nvHY",
-          "channelTitle": "MagicEnglish 이근철의 마법영어",
-          "sourceType": "outlierComment"
-        }
-      ],
-      "firstSeenAt": "2026-11-13T16:01:48.628Z",
-      "lastSeenAt": "2026-11-13T16:01:48.628Z"
-    },
-    {
       "id": "painPoint:단어를 알면서도 막상 소리로 들을 때는 생소하게 느껴지는 현상 (💬 \"또 들어봐도 역시 생소한것 같습니다.\")",
       "type": "painPoint",
       "text": "단어를 알면서도 막상 소리로 들을 때는 생소하게 느껴지는 현상 (💬 \"또 들어봐도 역시 생소한것 같습니다.\")",
@@ -2253,66 +2148,6 @@
       "lastSeenAt": "2026-11-13T16:01:48.628Z"
     },
     {
-      "id": "painPoint:구동사의 뜻을 제대로 알지 못해 새롭게 알게 될 때의 답답함과 신선함 (💬 \"사라지다.첨알게됨\")",
-      "type": "painPoint",
-      "text": "구동사의 뜻을 제대로 알지 못해 새롭게 알게 될 때의 답답함과 신선함 (💬 \"사라지다.첨알게됨\")",
-      "occurrences": 1,
-      "sources": [
-        {
-          "videoId": "KbNTuH4C9Po",
-          "channelTitle": "시니어 흘려듣는 영어",
-          "sourceType": "outlierComment"
-        }
-      ],
-      "firstSeenAt": "2026-11-13T16:01:03.233Z",
-      "lastSeenAt": "2026-11-13T16:01:03.233Z"
-    },
-    {
-      "id": "question:바탕화면 흰색이라 좋아요를 못찾겠네요 (💬 \"바탕화면 흰색이라 좋아요를 못찾겠네요😅😅😅😅😅\")",
-      "type": "question",
-      "text": "바탕화면 흰색이라 좋아요를 못찾겠네요 (💬 \"바탕화면 흰색이라 좋아요를 못찾겠네요😅😅😅😅😅\")",
-      "occurrences": 1,
-      "sources": [
-        {
-          "videoId": "KbNTuH4C9Po",
-          "channelTitle": "시니어 흘려듣는 영어",
-          "sourceType": "outlierComment"
-        }
-      ],
-      "firstSeenAt": "2026-11-13T16:01:03.233Z",
-      "lastSeenAt": "2026-11-13T16:01:03.233Z"
-    },
-    {
-      "id": "question:약간 3인칭 관점 아님? (💬 \"약간 3인칭 관점 아님 ?\")",
-      "type": "question",
-      "text": "약간 3인칭 관점 아님? (💬 \"약간 3인칭 관점 아님 ?\")",
-      "occurrences": 1,
-      "sources": [
-        {
-          "videoId": "KbNTuH4C9Po",
-          "channelTitle": "시니어 흘려듣는 영어",
-          "sourceType": "outlierComment"
-        }
-      ],
-      "firstSeenAt": "2026-11-13T16:01:03.233Z",
-      "lastSeenAt": "2026-11-13T16:01:03.233Z"
-    },
-    {
-      "id": "question:마크는 비율이 너무 좋은 것 같아요.. 잘생겼는데 얼굴이 작고 키가 크고 다리가 길어요..이건 불공평해 (💬 \"마크는 비율이 너무 좋은 것 같아요..❤ 잘생겼는데 얼굴이 작고 키가 크고 다리가 길어요..이건 불공평해😂\")",
-      "type": "question",
-      "text": "마크는 비율이 너무 좋은 것 같아요.. 잘생겼는데 얼굴이 작고 키가 크고 다리가 길어요..이건 불공평해 (💬 \"마크는 비율이 너무 좋은 것 같아요..❤ 잘생겼는데 얼굴이 작고 키가 크고 다리가 길어요..이건 불공평해😂\")",
-      "occurrences": 1,
-      "sources": [
-        {
-          "videoId": "KbNTuH4C9Po",
-          "channelTitle": "시니어 흘려듣는 영어",
-          "sourceType": "outlierComment"
-        }
-      ],
-      "firstSeenAt": "2026-11-13T16:01:03.233Z",
-      "lastSeenAt": "2026-11-13T16:01:03.233Z"
-    },
-    {
       "id": "vocabulary:유용하다",
       "type": "vocabulary",
       "text": "유용하다",
@@ -2331,21 +2166,6 @@
       "id": "vocabulary:사라지다",
       "type": "vocabulary",
       "text": "사라지다",
-      "occurrences": 1,
-      "sources": [
-        {
-          "videoId": "KbNTuH4C9Po",
-          "channelTitle": "시니어 흘려듣는 영어",
-          "sourceType": "outlierComment"
-        }
-      ],
-      "firstSeenAt": "2026-11-13T16:01:03.233Z",
-      "lastSeenAt": "2026-11-13T16:01:03.233Z"
-    },
-    {
-      "id": "vocabulary:첨알게됨",
-      "type": "vocabulary",
-      "text": "첨알게됨",
       "occurrences": 1,
       "sources": [
         {
@@ -2583,21 +2403,6 @@
       "lastSeenAt": "2026-11-13T13:49:08.000Z"
     },
     {
-      "id": "painPoint:영어 단어를 직역했을 때의 엉뚱함과 이해의 어려움 (💬 \"springcut\")",
-      "type": "painPoint",
-      "text": "영어 단어를 직역했을 때의 엉뚱함과 이해의 어려움 (💬 \"Springcut\")",
-      "occurrences": 1,
-      "sources": [
-        {
-          "videoId": "Pr_EB_hK9R4",
-          "channelTitle": "Lev English",
-          "sourceType": "outlierComment"
-        }
-      ],
-      "firstSeenAt": "2026-11-13T13:49:02.199Z",
-      "lastSeenAt": "2026-11-13T13:49:02.199Z"
-    },
-    {
       "id": "painPoint:익숙한 단어의 숨겨진 의미나 조합(예: 파)을 마주했을 때의 생소함 (💬 \"spring onion 🧅\")",
       "type": "painPoint",
       "text": "익숙한 단어의 숨겨진 의미나 조합(예: 파)을 마주했을 때의 생소함 (💬 \"Spring onion 🧅\")",
@@ -2613,84 +2418,9 @@
       "lastSeenAt": "2026-11-13T13:49:02.199Z"
     },
     {
-      "id": "painPoint:예상치 못한 단어 조합(양파 등)을 접했을 때의 직관적 반응 (💬 \"spring egg 🥚 ?\")",
-      "type": "painPoint",
-      "text": "예상치 못한 단어 조합(양파 등)을 접했을 때의 직관적 반응 (💬 \"Spring Egg 🥚 ?\")",
-      "occurrences": 1,
-      "sources": [
-        {
-          "videoId": "Pr_EB_hK9R4",
-          "channelTitle": "Lev English",
-          "sourceType": "outlierComment"
-        }
-      ],
-      "firstSeenAt": "2026-11-13T13:49:02.199Z",
-      "lastSeenAt": "2026-11-13T13:49:02.199Z"
-    },
-    {
-      "id": "question:springcut이라는 단어는 어떤 상황에서 쓰이는 직역 표현인가요? (💬 \"springcut\")",
-      "type": "question",
-      "text": "Springcut이라는 단어는 어떤 상황에서 쓰이는 직역 표현인가요? (💬 \"Springcut\")",
-      "occurrences": 1,
-      "sources": [
-        {
-          "videoId": "Pr_EB_hK9R4",
-          "channelTitle": "Lev English",
-          "sourceType": "outlierComment"
-        }
-      ],
-      "firstSeenAt": "2026-11-13T13:49:02.199Z",
-      "lastSeenAt": "2026-11-13T13:49:02.199Z"
-    },
-    {
       "id": "question:spring onion처럼 'spring'이 들어가는 다른 직역 단어들도 있나요? (💬 \"spring onion 🧅\")",
       "type": "question",
       "text": "Spring onion처럼 'Spring'이 들어가는 다른 직역 단어들도 있나요? (💬 \"Spring onion 🧅\")",
-      "occurrences": 1,
-      "sources": [
-        {
-          "videoId": "Pr_EB_hK9R4",
-          "channelTitle": "Lev English",
-          "sourceType": "outlierComment"
-        }
-      ],
-      "firstSeenAt": "2026-11-13T13:49:02.199Z",
-      "lastSeenAt": "2026-11-13T13:49:02.199Z"
-    },
-    {
-      "id": "question:carpet 같은 단어도 직역하면 다른 뜻이 되나요? (💬 \"carpet??????\")",
-      "type": "question",
-      "text": "Carpet 같은 단어도 직역하면 다른 뜻이 되나요? (💬 \"Carpet??????\")",
-      "occurrences": 1,
-      "sources": [
-        {
-          "videoId": "Pr_EB_hK9R4",
-          "channelTitle": "Lev English",
-          "sourceType": "outlierComment"
-        }
-      ],
-      "firstSeenAt": "2026-11-13T13:49:02.199Z",
-      "lastSeenAt": "2026-11-13T13:49:02.199Z"
-    },
-    {
-      "id": "question:spring egg 같은 표현도 실제로 원어민들이 장난스럽게 쓰나요? (💬 \"spring egg 🥚 ?\")",
-      "type": "question",
-      "text": "Spring Egg 같은 표현도 실제로 원어민들이 장난스럽게 쓰나요? (💬 \"Spring Egg 🥚 ?\")",
-      "occurrences": 1,
-      "sources": [
-        {
-          "videoId": "Pr_EB_hK9R4",
-          "channelTitle": "Lev English",
-          "sourceType": "outlierComment"
-        }
-      ],
-      "firstSeenAt": "2026-11-13T13:49:02.199Z",
-      "lastSeenAt": "2026-11-13T13:49:02.199Z"
-    },
-    {
-      "id": "vocabulary:springcut",
-      "type": "vocabulary",
-      "text": "Springcut",
       "occurrences": 1,
       "sources": [
         {
@@ -2748,21 +2478,6 @@
       "lastSeenAt": "2026-11-13T13:49:02.199Z"
     },
     {
-      "id": "vocabulary:spring egg",
-      "type": "vocabulary",
-      "text": "Spring Egg",
-      "occurrences": 1,
-      "sources": [
-        {
-          "videoId": "Pr_EB_hK9R4",
-          "channelTitle": "Lev English",
-          "sourceType": "outlierComment"
-        }
-      ],
-      "firstSeenAt": "2026-11-13T13:49:02.199Z",
-      "lastSeenAt": "2026-11-13T13:49:02.199Z"
-    },
-    {
       "id": "vocabulary:emoji",
       "type": "vocabulary",
       "text": "emoji",
@@ -2793,39 +2508,9 @@
       "lastSeenAt": "2026-11-13T13:48:52.002Z"
     },
     {
-      "id": "painPoint:자막이나 영상 편집의 오류(자막 미수정 등)로 인한 몰입 방해 (💬 \"you didn’t edited the capcut generated subtitles\")",
-      "type": "painPoint",
-      "text": "자막이나 영상 편집의 오류(자막 미수정 등)로 인한 몰입 방해 (💬 \"you didn’t edited the CapCut generated subtitles\")",
-      "occurrences": 1,
-      "sources": [
-        {
-          "videoId": "81qi9qdN8SU",
-          "channelTitle": "Learning Languages with Leo",
-          "sourceType": "outlierComment"
-        }
-      ],
-      "firstSeenAt": "2026-11-13T13:48:52.002Z",
-      "lastSeenAt": "2026-11-13T13:48:52.002Z"
-    },
-    {
       "id": "question:애니메이션 원본 작품의 정확한 제목과 전체 내용은 무엇인가요? (💬 \"cartoon name\")",
       "type": "question",
       "text": "애니메이션 원본 작품의 정확한 제목과 전체 내용은 무엇인가요? (💬 \"Cartoon name\")",
-      "occurrences": 1,
-      "sources": [
-        {
-          "videoId": "81qi9qdN8SU",
-          "channelTitle": "Learning Languages with Leo",
-          "sourceType": "outlierComment"
-        }
-      ],
-      "firstSeenAt": "2026-11-13T13:48:52.002Z",
-      "lastSeenAt": "2026-11-13T13:48:52.002Z"
-    },
-    {
-      "id": "question:부유한 가정에서 태어났는데 왜 계속 돈 문제가 생기는 것인지 전후 맥락이 궁금함 (💬 \"a bit weird that he was born wealthy, but keeps having money problems.\")",
-      "type": "question",
-      "text": "부유한 가정에서 태어났는데 왜 계속 돈 문제가 생기는 것인지 전후 맥락이 궁금함 (💬 \"A bit weird that he was born wealthy, but keeps having money problems.\")",
       "occurrences": 1,
       "sources": [
         {
@@ -2871,21 +2556,6 @@
       "id": "vocabulary:literal conclusion",
       "type": "vocabulary",
       "text": "literal conclusion",
-      "occurrences": 1,
-      "sources": [
-        {
-          "videoId": "81qi9qdN8SU",
-          "channelTitle": "Learning Languages with Leo",
-          "sourceType": "outlierComment"
-        }
-      ],
-      "firstSeenAt": "2026-11-13T13:48:52.002Z",
-      "lastSeenAt": "2026-11-13T13:48:52.002Z"
-    },
-    {
-      "id": "vocabulary:capcut generated subtitles",
-      "type": "vocabulary",
-      "text": "CapCut generated subtitles",
       "occurrences": 1,
       "sources": [
         {
@@ -3078,36 +2748,6 @@
       "lastSeenAt": "2026-11-12T16:00:52.102Z"
     },
     {
-      "id": "painPoint:비싼 돈을 내고 전화영어를 해도 아무런 실력 향상 없이 일상 수다만 떨다 수업이 끝나는 허무함 (💬 \"전화영어의 큰 단점은, 배우는게 별로 없다는 것. 수다만 떨다가 끝나버려요.\")",
-      "type": "painPoint",
-      "text": "비싼 돈을 내고 전화영어를 해도 아무런 실력 향상 없이 일상 수다만 떨다 수업이 끝나는 허무함 (💬 \"전화영어의 큰 단점은, 배우는게 별로 없다는 것. 수다만 떨다가 끝나버려요.\")",
-      "occurrences": 1,
-      "sources": [
-        {
-          "videoId": "eGh-AmQzqOc",
-          "channelTitle": "engrit = englishstudy + grit",
-          "sourceType": "outlierComment"
-        }
-      ],
-      "firstSeenAt": "2026-11-12T16:00:40.840Z",
-      "lastSeenAt": "2026-11-12T16:00:40.840Z"
-    },
-    {
-      "id": "painPoint:ai 대화 앱을 쓸 때 영어로 바로 말이 안 나와 1초만 멈칫('음..')해도 말할 기회를 빼앗기는 압박감 (💬 \"쉬지않고 빨리 말을 해야 해요... 제가 조금이라도 '음..' 이러고 있으면 gpt 가 성격 급하게 바로 그냥 대답해버려요.\")",
-      "type": "painPoint",
-      "text": "AI 대화 앱을 쓸 때 영어로 바로 말이 안 나와 1초만 멈칫('음..')해도 말할 기회를 빼앗기는 압박감 (💬 \"쉬지않고 빨리 말을 해야 해요... 제가 조금이라도 '음..' 이러고 있으면 gpt 가 성격 급하게 바로 그냥 대답해버려요.\")",
-      "occurrences": 1,
-      "sources": [
-        {
-          "videoId": "eGh-AmQzqOc",
-          "channelTitle": "engrit = englishstudy + grit",
-          "sourceType": "outlierComment"
-        }
-      ],
-      "firstSeenAt": "2026-11-12T16:00:40.840Z",
-      "lastSeenAt": "2026-11-12T16:00:40.840Z"
-    },
-    {
       "id": "painPoint:영어 앱에서 문장 복습을 할 때 실제 원어민 음성이 아닌 기계(ai) 발음으로 바뀌어 소리를 제대로 익힐 수 없는 아쉬움 (💬 \"해당 영상의 원어민 발음 그대로 리스닝 연습을 할 수 없다는 거에요... 저장해놓으면 그 부분을 플레이 할 때 ai가 읽어줘요. 원래의 음원 그대로 플레이가 되지를 않고요.\")",
       "type": "painPoint",
       "text": "영어 앱에서 문장 복습을 할 때 실제 원어민 음성이 아닌 기계(AI) 발음으로 바뀌어 소리를 제대로 익힐 수 없는 아쉬움 (💬 \"해당 영상의 원어민 발음 그대로 리스닝 연습을 할 수 없다는 거에요... 저장해놓으면 그 부분을 플레이 할 때 AI가 읽어줘요. 원래의 음원 그대로 플레이가 되지를 않고요.\")",
@@ -3201,21 +2841,6 @@
       "id": "vocabulary:수다만 떨다가",
       "type": "vocabulary",
       "text": "수다만 떨다가",
-      "occurrences": 1,
-      "sources": [
-        {
-          "videoId": "eGh-AmQzqOc",
-          "channelTitle": "engrit = englishstudy + grit",
-          "sourceType": "outlierComment"
-        }
-      ],
-      "firstSeenAt": "2026-11-12T16:00:40.840Z",
-      "lastSeenAt": "2026-11-12T16:00:40.840Z"
-    },
-    {
-      "id": "vocabulary:성격 급하게",
-      "type": "vocabulary",
-      "text": "성격 급하게",
       "occurrences": 1,
       "sources": [
         {
@@ -3411,21 +3036,6 @@
       "id": "painPoint:토익/수능 고득점자나 문법만 파던 사람들의 말하기 공포증과 지식의 쓸모없음 (💬 \"댓글 중 '영어는 성문영어만 공부했던 사람인데...', '돈 많으면 외국어회화 만큼 빨리느는게 없지, 문법만 알면 뭐해' 등 머리로는 아는데 입이 얼어붙는 현상.\")",
       "type": "painPoint",
       "text": "토익/수능 고득점자나 문법만 파던 사람들의 말하기 공포증과 지식의 쓸모없음 (💬 \"댓글 중 '영어는 성문영어만 공부했던 사람인데...', '돈 많으면 외국어회화 만큼 빨리느는게 없지, 문법만 알면 뭐해' 등 머리로는 아는데 입이 얼어붙는 현상.\")",
-      "occurrences": 1,
-      "sources": [
-        {
-          "videoId": "nThi-Q_vknA",
-          "channelTitle": "미쿡영어",
-          "sourceType": "outlierComment"
-        }
-      ],
-      "firstSeenAt": "2026-11-12T06:36:35.708Z",
-      "lastSeenAt": "2026-11-12T06:36:35.708Z"
-    },
-    {
-      "id": "question:박세리나 연예인들처럼 현지에서 부딪히거나 비싼 개인 과외를 받지 못하는 평범한 일반인은 도대체 어떻게 혀를 뚫어야 하나요?",
-      "type": "question",
-      "text": "박세리나 연예인들처럼 현지에서 부딪히거나 비싼 개인 과외를 받지 못하는 평범한 일반인은 도대체 어떻게 혀를 뚫어야 하나요?",
       "occurrences": 1,
       "sources": [
         {
@@ -3681,21 +3291,6 @@
       "id": "question:알아들은 것 같은데 막상 입 밖으로 뱉으려면 단어가 맴돕니다. 원어민이 자주 쓰는 진짜 뉘앙스만 골라서 입에 붙이는 훈련법은 뭔가요?",
       "type": "question",
       "text": "알아들은 것 같은데 막상 입 밖으로 뱉으려면 단어가 맴돕니다. 원어민이 자주 쓰는 진짜 뉘앙스만 골라서 입에 붙이는 훈련법은 뭔가요?",
-      "occurrences": 1,
-      "sources": [
-        {
-          "videoId": "jeMIRXw-OT8",
-          "channelTitle": "제나쌤 | 영어독학",
-          "sourceType": "outlierComment"
-        }
-      ],
-      "firstSeenAt": "2026-11-12T06:36:18.001Z",
-      "lastSeenAt": "2026-11-12T06:36:18.001Z"
-    },
-    {
-      "id": "vocabulary:방구석 과외쌤",
-      "type": "vocabulary",
-      "text": "방구석 과외쌤",
       "occurrences": 1,
       "sources": [
         {
@@ -4591,6 +4186,158 @@
       ],
       "firstSeenAt": "2026-11-12T06:34:55.705Z",
       "lastSeenAt": "2026-11-12T06:34:55.705Z"
+    }
+  ],
+  "excludedLog": [
+    {
+      "type": "question",
+      "text": "초보자가 당장 내일부터 내 뇌의 '한국어 언어팩'을 '영어 언어팩'으로 교체하는 1일 10분 최소 루틴은 어떻게 짜야 하나요?",
+      "reason": "옛 AI 창작 질문",
+      "removedAt": "2026-12-02T13:53:06.263Z"
+    },
+    {
+      "type": "question",
+      "text": "대화할 원어민 상대가 1도 없는 방구석에서, 혼자 중얼거리는 것만으로 입근육을 뚫는 가장 현실적인 '혼잣말 훈련법'은 무엇인가요?",
+      "reason": "옛 AI 창작 질문",
+      "removedAt": "2026-12-02T13:53:06.263Z"
+    },
+    {
+      "type": "question",
+      "text": "영어 강사로서의 설명 방식에 대한 아쉬움이나 튜토리얼 정당성 문의",
+      "reason": "채널 범위 밖 불평(학원·앱·강사)",
+      "removedAt": "2026-12-02T13:53:06.263Z"
+    },
+    {
+      "type": "question",
+      "text": "다음 회차 강의(Class 02)가 나오기를 기다립니다.",
+      "reason": "비영어 잡담·팬 댓글·자막/화면 불만",
+      "removedAt": "2026-12-02T13:53:06.263Z"
+    },
+    {
+      "type": "painPoint",
+      "text": "영어 읽기와 발음에서 오는 헷갈림과 답답함 (💬 \"읽기햇갈렸는데 선생님발음영상 많은도움되네요 감사합니다\")",
+      "reason": "단순 감사·감탄",
+      "removedAt": "2026-12-02T13:53:06.263Z"
+    },
+    {
+      "type": "painPoint",
+      "text": "구동사의 뜻을 제대로 알지 못해 새롭게 알게 될 때의 답답함과 신선함 (💬 \"사라지다.첨알게됨\")",
+      "reason": "단순 감사·감탄",
+      "removedAt": "2026-12-02T13:53:06.263Z"
+    },
+    {
+      "type": "question",
+      "text": "바탕화면 흰색이라 좋아요를 못찾겠네요 (💬 \"바탕화면 흰색이라 좋아요를 못찾겠네요😅😅😅😅😅\")",
+      "reason": "비영어 잡담·팬 댓글·자막/화면 불만",
+      "removedAt": "2026-12-02T13:53:06.263Z"
+    },
+    {
+      "type": "question",
+      "text": "약간 3인칭 관점 아님? (💬 \"약간 3인칭 관점 아님 ?\")",
+      "reason": "비영어 잡담·팬 댓글·자막/화면 불만",
+      "removedAt": "2026-12-02T13:53:06.263Z"
+    },
+    {
+      "type": "question",
+      "text": "마크는 비율이 너무 좋은 것 같아요.. 잘생겼는데 얼굴이 작고 키가 크고 다리가 길어요..이건 불공평해 (💬 \"마크는 비율이 너무 좋은 것 같아요..❤ 잘생겼는데 얼굴이 작고 키가 크고 다리가 길어요..이건 불공평해😂\")",
+      "reason": "비영어 잡담·팬 댓글·자막/화면 불만",
+      "removedAt": "2026-12-02T13:53:06.263Z"
+    },
+    {
+      "type": "vocabulary",
+      "text": "첨알게됨",
+      "reason": "단순 감사·감탄",
+      "removedAt": "2026-12-02T13:53:06.263Z"
+    },
+    {
+      "type": "painPoint",
+      "text": "영어 단어를 직역했을 때의 엉뚱함과 이해의 어려움 (💬 \"Springcut\")",
+      "reason": "비영어 잡담·팬 댓글·자막/화면 불만",
+      "removedAt": "2026-12-02T13:53:06.263Z"
+    },
+    {
+      "type": "painPoint",
+      "text": "예상치 못한 단어 조합(양파 등)을 접했을 때의 직관적 반응 (💬 \"Spring Egg 🥚 ?\")",
+      "reason": "비영어 잡담·팬 댓글·자막/화면 불만",
+      "removedAt": "2026-12-02T13:53:06.263Z"
+    },
+    {
+      "type": "question",
+      "text": "Springcut이라는 단어는 어떤 상황에서 쓰이는 직역 표현인가요? (💬 \"Springcut\")",
+      "reason": "비영어 잡담·팬 댓글·자막/화면 불만",
+      "removedAt": "2026-12-02T13:53:06.263Z"
+    },
+    {
+      "type": "question",
+      "text": "Carpet 같은 단어도 직역하면 다른 뜻이 되나요? (💬 \"Carpet??????\")",
+      "reason": "비영어 잡담·팬 댓글·자막/화면 불만",
+      "removedAt": "2026-12-02T13:53:06.263Z"
+    },
+    {
+      "type": "question",
+      "text": "Spring Egg 같은 표현도 실제로 원어민들이 장난스럽게 쓰나요? (💬 \"Spring Egg 🥚 ?\")",
+      "reason": "비영어 잡담·팬 댓글·자막/화면 불만",
+      "removedAt": "2026-12-02T13:53:06.263Z"
+    },
+    {
+      "type": "vocabulary",
+      "text": "Springcut",
+      "reason": "비영어 잡담·팬 댓글·자막/화면 불만",
+      "removedAt": "2026-12-02T13:53:06.263Z"
+    },
+    {
+      "type": "vocabulary",
+      "text": "Spring Egg",
+      "reason": "비영어 잡담·팬 댓글·자막/화면 불만",
+      "removedAt": "2026-12-02T13:53:06.263Z"
+    },
+    {
+      "type": "painPoint",
+      "text": "자막이나 영상 편집의 오류(자막 미수정 등)로 인한 몰입 방해 (💬 \"you didn’t edited the CapCut generated subtitles\")",
+      "reason": "비영어 잡담·팬 댓글·자막/화면 불만",
+      "removedAt": "2026-12-02T13:53:06.263Z"
+    },
+    {
+      "type": "question",
+      "text": "부유한 가정에서 태어났는데 왜 계속 돈 문제가 생기는 것인지 전후 맥락이 궁금함 (💬 \"A bit weird that he was born wealthy, but keeps having money problems.\")",
+      "reason": "비영어 잡담·팬 댓글·자막/화면 불만",
+      "removedAt": "2026-12-02T13:53:06.263Z"
+    },
+    {
+      "type": "vocabulary",
+      "text": "CapCut generated subtitles",
+      "reason": "비영어 잡담·팬 댓글·자막/화면 불만",
+      "removedAt": "2026-12-02T13:53:06.263Z"
+    },
+    {
+      "type": "painPoint",
+      "text": "비싼 돈을 내고 전화영어를 해도 아무런 실력 향상 없이 일상 수다만 떨다 수업이 끝나는 허무함 (💬 \"전화영어의 큰 단점은, 배우는게 별로 없다는 것. 수다만 떨다가 끝나버려요.\")",
+      "reason": "채널 범위 밖 불평(학원·앱·강사)",
+      "removedAt": "2026-12-02T13:53:06.263Z"
+    },
+    {
+      "type": "painPoint",
+      "text": "AI 대화 앱을 쓸 때 영어로 바로 말이 안 나와 1초만 멈칫('음..')해도 말할 기회를 빼앗기는 압박감 (💬 \"쉬지않고 빨리 말을 해야 해요... 제가 조금이라도 '음..' 이러고 있으면 gpt 가 성격 급하게 바로 그냥 대답해버려요.\")",
+      "reason": "채널 범위 밖 불평(학원·앱·강사)",
+      "removedAt": "2026-12-02T13:53:06.263Z"
+    },
+    {
+      "type": "vocabulary",
+      "text": "성격 급하게",
+      "reason": "채널 범위 밖 불평(학원·앱·강사)",
+      "removedAt": "2026-12-02T13:53:06.263Z"
+    },
+    {
+      "type": "question",
+      "text": "박세리나 연예인들처럼 현지에서 부딪히거나 비싼 개인 과외를 받지 못하는 평범한 일반인은 도대체 어떻게 혀를 뚫어야 하나요?",
+      "reason": "채널 범위 밖 불평(학원·앱·강사)",
+      "removedAt": "2026-12-02T13:53:06.263Z"
+    },
+    {
+      "type": "vocabulary",
+      "text": "방구석 과외쌤",
+      "reason": "채널 범위 밖 불평(학원·앱·강사)",
+      "removedAt": "2026-12-02T13:53:06.263Z"
     }
   ]
 }

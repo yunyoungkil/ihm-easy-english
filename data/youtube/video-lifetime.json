@@ -2180,13 +2180,13 @@
       }
     },
     "UDwLERu-Tu8": {
-      "fetchedAt": "2026-11-18T04:19:14.730Z",
+      "fetchedAt": "2026-12-02T16:18:52.208Z",
       "startDate": "2026-06-21",
-      "endDate": "2026-11-17",
-      "views": 0,
-      "averageViewPercentage": 0,
-      "averageViewDuration": 0,
-      "subscribersGained": 0,
+      "endDate": "2026-12-01",
+      "views": 33,
+      "averageViewPercentage": 6.14,
+      "averageViewDuration": 45,
+      "subscribersGained": 1,
       "first7d": {
         "startDate": "2026-11-16",
         "endDate": "2026-11-22",
@@ -2313,7 +2313,16 @@
       "averageViewPercentage": 0,
       "averageViewDuration": 0,
       "subscribersGained": 0
+    },
+    "AkDKw4o_C58": {
+      "fetchedAt": "2026-12-02T16:18:52.208Z",
+      "startDate": "2026-06-21",
+      "endDate": "2026-12-01",
+      "views": 0,
+      "averageViewPercentage": 0,
+      "averageViewDuration": 0,
+      "subscribersGained": 0
     }
   },
-  "updatedAt": "2026-12-01T16:13:41.367Z"
+  "updatedAt": "2026-12-02T16:18:52.208Z"
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "channelId": "UCwNrEdm2jYAtUlfHVvH3WQw",
-  "updatedAt": "2026-12-01T16:00:43.185Z",
+  "updatedAt": "2026-12-02T16:00:22.536Z",
   "filterVersion": 1,
   "runs": [
     {
@@ -483,6 +483,36 @@
       "goneSinceLastRun": 27,
       "ourTopicShare": 0.109375,
       "ms": 57582
+    },
+    {
+      "date": "2026-12-02",
+      "format": "LONGFORM",
+      "list": "outliers",
+      "listed": 874,
+      "endReason": "no-more",
+      "possibleCap": false,
+      "foldsMissing": 0,
+      "passedA": 149,
+      "passed": 18,
+      "newSinceLastRun": 11,
+      "goneSinceLastRun": 26,
+      "ourTopicShare": 0.05555555555555555,
+      "ms": 36908
+    },
+    {
+      "date": "2026-12-02",
+      "format": "SHORTS",
+      "list": "outliers",
+      "listed": 981,
+      "endReason": "no-more",
+      "possibleCap": false,
+      "foldsMissing": 0,
+      "passedA": 188,
+      "passed": 58,
+      "newSinceLastRun": 19,
+      "goneSinceLastRun": 17,
+      "ourTopicShare": 0.1206896551724138,
+      "ms": 56822
     }
   ],
   "candidates": {
@@ -515,8 +545,8 @@
       "studioViews": 130000,
       "studioRank": 7,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "xaTAV--wNxg": {
       "videoId": "xaTAV--wNxg",
@@ -527,12 +557,12 @@
       "publishedAt": "2026-10-02T09:00:04Z",
       "durationSeconds": 745,
       "studioFolds": 18,
-      "studioSubscribers": 64900,
+      "studioSubscribers": 65000,
       "studioViews": 290000,
       "studioRank": 9,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "huqNK3Mq03M": {
       "videoId": "huqNK3Mq03M",
@@ -547,8 +577,8 @@
       "studioViews": 41000,
       "studioRank": 14,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "gN1T27-WhVk": {
       "videoId": "gN1T27-WhVk",
@@ -563,8 +593,8 @@
       "studioViews": 85000,
       "studioRank": 13,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "4LShGRVrbuQ": {
       "videoId": "4LShGRVrbuQ",
@@ -593,10 +623,10 @@
       "studioFolds": 33,
       "studioSubscribers": 82100,
       "studioViews": 200000,
-      "studioRank": 79,
+      "studioRank": 80,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "eEizjMme90o": {
       "videoId": "eEizjMme90o",
@@ -611,8 +641,8 @@
       "studioViews": 190000,
       "studioRank": 27,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "AAjB95YXQxc": {
       "videoId": "AAjB95YXQxc",
@@ -643,8 +673,8 @@
       "studioViews": 96000,
       "studioRank": 36,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "_VUMngGcI6U": {
       "videoId": "_VUMngGcI6U",
@@ -655,28 +685,12 @@
       "publishedAt": "2026-11-03T10:00:06Z",
       "durationSeconds": 5437,
       "studioFolds": 41,
-      "studioSubscribers": 17700,
+      "studioSubscribers": 17800,
       "studioViews": 150000,
-      "studioRank": 4,
+      "studioRank": 1,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
-    },
-    "IT3BR0H95SE": {
-      "videoId": "IT3BR0H95SE",
-      "format": "LONGFORM",
-      "title": "초1부터 초6까지 영어는 결국 이 순서대로만 하면 됩니다",
-      "channelId": "UCu3VIM9pZ7xl850kLIWLGmQ",
-      "channelTitle": "생각하는 원서 읽기, 로사쌤",
-      "publishedAt": "2026-09-23T22:00:28Z",
-      "durationSeconds": 2519,
-      "studioFolds": 66,
-      "studioSubscribers": 10500,
-      "studioViews": 120000,
-      "studioRank": 81,
-      "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "jPPyTLIzf5k": {
       "videoId": "jPPyTLIzf5k",
@@ -691,8 +705,8 @@
       "studioViews": 380000,
       "studioRank": 109,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "_DG6x915tv0": {
       "videoId": "_DG6x915tv0",
@@ -703,60 +717,12 @@
       "publishedAt": "2026-10-23T06:11:40Z",
       "durationSeconds": 951,
       "studioFolds": 17,
-      "studioSubscribers": 51800,
-      "studioViews": 650000,
-      "studioRank": 155,
+      "studioSubscribers": 51900,
+      "studioViews": 660000,
+      "studioRank": 154,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
-    },
-    "w9Hyda2gIqM": {
-      "videoId": "w9Hyda2gIqM",
-      "format": "LONGFORM",
-      "title": "[메가스터디] 영어 윤예은쌤 -[2027 9모해설] 1등급이 '순서삽입' 푸는법",
-      "channelId": "UCPnBDoCoVvotL8OE2btPSmQ",
-      "channelTitle": "윤글리시",
-      "publishedAt": "2026-09-09T15:23:05Z",
-      "durationSeconds": 2293,
-      "studioFolds": 48,
-      "studioSubscribers": 10300,
-      "studioViews": 300000,
-      "studioRank": 164,
-      "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
-    },
-    "8Slu_lQ0sgw": {
-      "videoId": "8Slu_lQ0sgw",
-      "format": "LONGFORM",
-      "title": "[2026년 9월 고1 영어모의고사 지문분석] Part1",
-      "channelId": "UCJzRSmzdImIUGYUj9cvehgA",
-      "channelTitle": "친절한 Jay쌤",
-      "publishedAt": "2026-09-04T08:00:38Z",
-      "durationSeconds": 6329,
-      "studioFolds": 14,
-      "studioSubscribers": 20100,
-      "studioViews": 16000,
-      "studioRank": 167,
-      "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
-    },
-    "OcgFevPFPSs": {
-      "videoId": "OcgFevPFPSs",
-      "format": "LONGFORM",
-      "title": "2026년 9월 고1 모의고사 영어 내신대비용 해설강의",
-      "channelId": "UCUyNNGDZUzy_RoGhWJYxBnw",
-      "channelTitle": "매튜쌤의 영어수업",
-      "publishedAt": "2026-09-05T03:15:35Z",
-      "durationSeconds": 13512,
-      "studioFolds": 42,
-      "studioSubscribers": 66700,
-      "studioViews": 110000,
-      "studioRank": 177,
-      "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "uXzL8aMnzGc": {
       "videoId": "uXzL8aMnzGc",
@@ -767,12 +733,12 @@
       "publishedAt": "2026-09-14T11:00:13Z",
       "durationSeconds": 582,
       "studioFolds": 13,
-      "studioSubscribers": 21400,
+      "studioSubscribers": 21500,
       "studioViews": 110000,
-      "studioRank": 194,
+      "studioRank": 191,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "zSXX-dL4Mp4": {
       "videoId": "zSXX-dL4Mp4",
@@ -806,22 +772,6 @@
       "lastSeenAt": "2026-11-29T16:01:01.374Z",
       "timesSeen": 14
     },
-    "hHO-A8ti7Ss": {
-      "videoId": "hHO-A8ti7Ss",
-      "format": "LONGFORM",
-      "title": "영어 2등급 전략을 세워봤습니다. [수능 D-68]",
-      "channelId": "UCPuWHh_7G2T3dMuvAVSNXdw",
-      "channelTitle": "이준원",
-      "publishedAt": "2026-09-12T14:08:07Z",
-      "durationSeconds": 731,
-      "studioFolds": 10,
-      "studioSubscribers": 1230,
-      "studioViews": 72000,
-      "studioRank": 287,
-      "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
-    },
     "Jdc0kFebXJY": {
       "videoId": "Jdc0kFebXJY",
       "format": "LONGFORM",
@@ -838,22 +788,6 @@
       "lastSeenAt": "2026-11-15T05:20:04.415Z",
       "timesSeen": 2
     },
-    "mkF6LlbksKg": {
-      "videoId": "mkF6LlbksKg",
-      "format": "LONGFORM",
-      "title": "[메가스터디] 영어 윤예은쌤 -[2027 9모해설] 1등급이 '2분 만에' 주제 푸는법",
-      "channelId": "UCPnBDoCoVvotL8OE2btPSmQ",
-      "channelTitle": "윤글리시",
-      "publishedAt": "2026-10-04T12:26:36Z",
-      "durationSeconds": 1594,
-      "studioFolds": 18,
-      "studioSubscribers": 10300,
-      "studioViews": 170000,
-      "studioRank": 352,
-      "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
-    },
     "Wf5t9ww2bFg": {
       "videoId": "Wf5t9ww2bFg",
       "format": "LONGFORM",
@@ -865,26 +799,10 @@
       "studioFolds": 42,
       "studioSubscribers": 13000,
       "studioViews": 360000,
-      "studioRank": 358,
+      "studioRank": 355,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
-    },
-    "xAyXWGpE91M": {
-      "videoId": "xAyXWGpE91M",
-      "format": "LONGFORM",
-      "title": "2026년 9월 고2 영어 내신대비용 해설강의",
-      "channelId": "UCUyNNGDZUzy_RoGhWJYxBnw",
-      "channelTitle": "매튜쌤의 영어수업",
-      "publishedAt": "2026-09-08T14:08:49Z",
-      "durationSeconds": 14938,
-      "studioFolds": 12,
-      "studioSubscribers": 66700,
-      "studioViews": 94000,
-      "studioRank": 453,
-      "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "Grk7LUWcV4s": {
       "videoId": "Grk7LUWcV4s",
@@ -899,8 +817,8 @@
       "studioViews": 200000,
       "studioRank": 145,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "wxY9QSvbmB4": {
       "videoId": "wxY9QSvbmB4",
@@ -915,8 +833,8 @@
       "studioViews": 270000,
       "studioRank": 111,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "YPg-FHROJ5c": {
       "videoId": "YPg-FHROJ5c",
@@ -931,8 +849,8 @@
       "studioViews": 340000,
       "studioRank": 6,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "FTOijpUiGX0": {
       "videoId": "FTOijpUiGX0",
@@ -950,22 +868,6 @@
       "lastSeenAt": "2026-11-23T16:00:11.648Z",
       "timesSeen": 9
     },
-    "S9C2Uu2ZcAg": {
-      "videoId": "S9C2Uu2ZcAg",
-      "format": "SHORTS",
-      "title": "취직 전 알야야 하는 단어 #취업",
-      "channelId": "UCCSBusSRUfkOdVGgKoaOldQ",
-      "channelTitle": "CalliTube",
-      "publishedAt": "2026-10-13T04:56:22Z",
-      "durationSeconds": 62,
-      "studioFolds": 100,
-      "studioSubscribers": 95400,
-      "studioViews": 2470000,
-      "studioRank": 158,
-      "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
-    },
     "28q5G0UOJ48": {
       "videoId": "28q5G0UOJ48",
       "format": "SHORTS",
@@ -977,10 +879,10 @@
       "studioFolds": 62,
       "studioSubscribers": 13800,
       "studioViews": 1020000,
-      "studioRank": 20,
+      "studioRank": 21,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "2tvBBqQEoz0": {
       "videoId": "2tvBBqQEoz0",
@@ -993,10 +895,10 @@
       "studioFolds": 100,
       "studioSubscribers": 22100,
       "studioViews": 1100000,
-      "studioRank": 161,
+      "studioRank": 162,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "1sUDrLZtk94": {
       "videoId": "1sUDrLZtk94",
@@ -1009,10 +911,10 @@
       "studioFolds": 18,
       "studioSubscribers": 61100,
       "studioViews": 140000,
-      "studioRank": 23,
+      "studioRank": 24,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "Wn-8gUliMWs": {
       "videoId": "Wn-8gUliMWs",
@@ -1025,10 +927,10 @@
       "studioFolds": 47,
       "studioSubscribers": 13200,
       "studioViews": 380000,
-      "studioRank": 28,
+      "studioRank": 29,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "uHUyMvh6kWs": {
       "videoId": "uHUyMvh6kWs",
@@ -1075,8 +977,8 @@
       "studioViews": 53000,
       "studioRank": 38,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "d9vwu7P4y0U": {
       "videoId": "d9vwu7P4y0U",
@@ -1089,26 +991,10 @@
       "studioFolds": 50,
       "studioSubscribers": 30700,
       "studioViews": 1370000,
-      "studioRank": 45,
+      "studioRank": 46,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
-    },
-    "N0LEBxEo0bw": {
-      "videoId": "N0LEBxEo0bw",
-      "format": "SHORTS",
-      "title": "김영철한테 잘못 걸린 외국인 #김영철회화 #라디오스타 #김영철 #영어회화 #shorts",
-      "channelId": "UCVAMjqMST_t7Zyujl0CKPoA",
-      "channelTitle": "신나고",
-      "publishedAt": "2026-10-17T03:00:03Z",
-      "durationSeconds": 59,
-      "studioFolds": 100,
-      "studioSubscribers": 20200,
-      "studioViews": 3480000,
-      "studioRank": 51,
-      "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "EuBUiMUMMQY": {
       "videoId": "EuBUiMUMMQY",
@@ -1119,12 +1005,12 @@
       "publishedAt": "2026-11-02T06:00:29Z",
       "durationSeconds": 20,
       "studioFolds": 41,
-      "studioSubscribers": 5070,
+      "studioSubscribers": 5080,
       "studioViews": 1340000,
-      "studioRank": 32,
+      "studioRank": 33,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "k7ZeeVv9r50": {
       "videoId": "k7ZeeVv9r50",
@@ -1137,10 +1023,10 @@
       "studioFolds": 20,
       "studioSubscribers": 34500,
       "studioViews": 86000,
-      "studioRank": 43,
+      "studioRank": 48,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "_0IdBrVZxAQ": {
       "videoId": "_0IdBrVZxAQ",
@@ -1153,10 +1039,10 @@
       "studioFolds": 13,
       "studioSubscribers": 2810,
       "studioViews": 26000,
-      "studioRank": 55,
+      "studioRank": 56,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 15
     },
     "Bzwd5EdsQGk": {
       "videoId": "Bzwd5EdsQGk",
@@ -1169,10 +1055,10 @@
       "studioFolds": 100,
       "studioSubscribers": 12000,
       "studioViews": 1060000,
-      "studioRank": 57,
+      "studioRank": 58,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "eJR661M6bIA": {
       "videoId": "eJR661M6bIA",
@@ -1183,12 +1069,12 @@
       "publishedAt": "2026-10-01T10:17:36Z",
       "durationSeconds": 20,
       "studioFolds": 36,
-      "studioSubscribers": 27200,
+      "studioSubscribers": 27300,
       "studioViews": 840000,
-      "studioRank": 68,
+      "studioRank": 70,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "U2ntrEUPVDU": {
       "videoId": "U2ntrEUPVDU",
@@ -1215,12 +1101,12 @@
       "publishedAt": "2026-10-31T11:00:37Z",
       "durationSeconds": 23,
       "studioFolds": 22,
-      "studioSubscribers": 3100,
+      "studioSubscribers": 3160,
       "studioViews": 100000,
-      "studioRank": 61,
+      "studioRank": 62,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "cBZ3ca2OGCY": {
       "videoId": "cBZ3ca2OGCY",
@@ -1233,10 +1119,10 @@
       "studioFolds": 19,
       "studioSubscribers": 1520,
       "studioViews": 33000,
-      "studioRank": 73,
+      "studioRank": 72,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 10
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 11
     },
     "ClB657SEGxE": {
       "videoId": "ClB657SEGxE",
@@ -1247,12 +1133,12 @@
       "publishedAt": "2026-10-11T02:00:23Z",
       "durationSeconds": 26,
       "studioFolds": 21,
-      "studioSubscribers": 17000,
-      "studioViews": 720000,
-      "studioRank": 67,
+      "studioSubscribers": 17100,
+      "studioViews": 730000,
+      "studioRank": 69,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "dwTYJ9OlixQ": {
       "videoId": "dwTYJ9OlixQ",
@@ -1265,10 +1151,10 @@
       "studioFolds": 14,
       "studioSubscribers": 6480,
       "studioViews": 54000,
-      "studioRank": 76,
+      "studioRank": 75,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "e0kEBFoyVF8": {
       "videoId": "e0kEBFoyVF8",
@@ -1279,12 +1165,12 @@
       "publishedAt": "2026-10-23T08:30:33Z",
       "durationSeconds": 18,
       "studioFolds": 11,
-      "studioSubscribers": 12200,
-      "studioViews": 2680000,
-      "studioRank": 93,
+      "studioSubscribers": 12400,
+      "studioViews": 2720000,
+      "studioRank": 90,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "F2bA-oPx2xk": {
       "videoId": "F2bA-oPx2xk",
@@ -1297,26 +1183,10 @@
       "studioFolds": 12,
       "studioSubscribers": 13300,
       "studioViews": 530000,
-      "studioRank": 98,
+      "studioRank": 97,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
-    },
-    "c4B0oQdtfgU": {
-      "videoId": "c4B0oQdtfgU",
-      "format": "SHORTS",
-      "title": "\"EBS 영어 하세요?\" 유해진X장도연의 뜻밖의 EBS 라디오 동창회 결성 현장 [살롱드립]",
-      "channelId": "UCDyz330WSf8fJ3c42dpCkAQ",
-      "channelTitle": "대감동란",
-      "publishedAt": "2026-09-24T08:00:33Z",
-      "durationSeconds": 19,
-      "studioFolds": 64,
-      "studioSubscribers": 4490,
-      "studioViews": 2090000,
-      "studioRank": 143,
-      "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "nNWyHFkw1-4": {
       "videoId": "nNWyHFkw1-4",
@@ -1327,12 +1197,12 @@
       "publishedAt": "2026-09-11T12:00:28Z",
       "durationSeconds": 47,
       "studioFolds": 100,
-      "studioSubscribers": 64900,
+      "studioSubscribers": 65000,
       "studioViews": 1530000,
       "studioRank": 17,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "pa5i9r7v4mo": {
       "videoId": "pa5i9r7v4mo",
@@ -1343,12 +1213,12 @@
       "publishedAt": "2026-10-16T12:50:24Z",
       "durationSeconds": 58,
       "studioFolds": 17,
-      "studioSubscribers": 95400,
+      "studioSubscribers": 95700,
       "studioViews": 220000,
       "studioRank": 215,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "TAqRBlzm_MM": {
       "videoId": "TAqRBlzm_MM",
@@ -1363,8 +1233,8 @@
       "studioViews": 320000,
       "studioRank": 12,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "ASay4Wog-Yk": {
       "videoId": "ASay4Wog-Yk",
@@ -1377,10 +1247,10 @@
       "studioFolds": 21,
       "studioSubscribers": 42100,
       "studioViews": 90000,
-      "studioRank": 164,
+      "studioRank": 163,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "otma1oPB_so": {
       "videoId": "otma1oPB_so",
@@ -1391,12 +1261,12 @@
       "publishedAt": "2026-10-07T13:00:23Z",
       "durationSeconds": 15,
       "studioFolds": 33,
-      "studioSubscribers": 72500,
-      "studioViews": 1520000,
-      "studioRank": 167,
+      "studioSubscribers": 72900,
+      "studioViews": 1530000,
+      "studioRank": 166,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "W06X2tB0-Cs": {
       "videoId": "W06X2tB0-Cs",
@@ -1409,10 +1279,10 @@
       "studioFolds": 15,
       "studioSubscribers": 2810,
       "studioViews": 140000,
-      "studioRank": 186,
+      "studioRank": 184,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "kjGVKgPqruI": {
       "videoId": "kjGVKgPqruI",
@@ -1425,10 +1295,10 @@
       "studioFolds": 16,
       "studioSubscribers": 65000,
       "studioViews": 140000,
-      "studioRank": 165,
+      "studioRank": 164,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "RC3IVG_uvA4": {
       "videoId": "RC3IVG_uvA4",
@@ -1439,12 +1309,12 @@
       "publishedAt": "2026-09-27T05:17:58Z",
       "durationSeconds": 13,
       "studioFolds": 18,
-      "studioSubscribers": 72500,
+      "studioSubscribers": 72900,
       "studioViews": 240000,
-      "studioRank": 294,
+      "studioRank": 293,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "7B9CASK8qgE": {
       "videoId": "7B9CASK8qgE",
@@ -1455,12 +1325,12 @@
       "publishedAt": "2026-09-26T08:00:19Z",
       "durationSeconds": 11,
       "studioFolds": 100,
-      "studioSubscribers": 72500,
+      "studioSubscribers": 72900,
       "studioViews": 1760000,
-      "studioRank": 220,
+      "studioRank": 221,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "IYMO9Xzoaj0": {
       "videoId": "IYMO9Xzoaj0",
@@ -1471,28 +1341,12 @@
       "publishedAt": "2026-10-15T03:00:06Z",
       "durationSeconds": 41,
       "studioFolds": 72,
-      "studioSubscribers": 10300,
+      "studioSubscribers": 10500,
       "studioViews": 150000,
-      "studioRank": 271,
+      "studioRank": 270,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
-    },
-    "J_pQfDuvevg": {
-      "videoId": "J_pQfDuvevg",
-      "format": "SHORTS",
-      "title": "메가스터디 김지영T가 알려주는 카투사식 영어 #미미미누",
-      "channelId": "UCEtzf8DkYEYziFBS1Qugo8w",
-      "channelTitle": "푸히호",
-      "publishedAt": "2026-09-17T04:00:02Z",
-      "durationSeconds": 22,
-      "studioFolds": 82,
-      "studioSubscribers": 27100,
-      "studioViews": 8720000,
-      "studioRank": 492,
-      "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "50uNdKlxqa8": {
       "videoId": "50uNdKlxqa8",
@@ -1519,12 +1373,12 @@
       "publishedAt": "2026-10-11T03:00:34Z",
       "durationSeconds": 13,
       "studioFolds": 37,
-      "studioSubscribers": 72500,
-      "studioViews": 1820000,
+      "studioSubscribers": 72900,
+      "studioViews": 1830000,
       "studioRank": 457,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "DUzqrPusXCw": {
       "videoId": "DUzqrPusXCw",
@@ -1537,26 +1391,10 @@
       "studioFolds": 17,
       "studioSubscribers": 27100,
       "studioViews": 3360000,
-      "studioRank": 75,
+      "studioRank": 74,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
-    },
-    "d4JX6uioj68": {
-      "videoId": "d4JX6uioj68",
-      "format": "SHORTS",
-      "title": "회사에서 잘못 쓰면 무식해 보이는 단어",
-      "channelId": "UCuzmTldgxQklP67j2h_Xk2Q",
-      "channelTitle": "오렌지노트🍊",
-      "publishedAt": "2026-10-19T08:10:12Z",
-      "durationSeconds": 6,
-      "studioFolds": 18,
-      "studioSubscribers": 16800,
-      "studioViews": 400000,
-      "studioRank": 495,
-      "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "6spFTbjx310": {
       "videoId": "6spFTbjx310",
@@ -1567,12 +1405,12 @@
       "publishedAt": "2026-10-12T22:00:22Z",
       "durationSeconds": 17,
       "studioFolds": 28,
-      "studioSubscribers": 72500,
+      "studioSubscribers": 72900,
       "studioViews": 1460000,
-      "studioRank": 599,
+      "studioRank": 598,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "5lI0Djp_SKQ": {
       "videoId": "5lI0Djp_SKQ",
@@ -1585,10 +1423,10 @@
       "studioFolds": 24,
       "studioSubscribers": 16900,
       "studioViews": 40000,
-      "studioRank": 692,
+      "studioRank": 691,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "BaBiUIbDvjs": {
       "videoId": "BaBiUIbDvjs",
@@ -1601,10 +1439,10 @@
       "studioFolds": 18,
       "studioSubscribers": 34500,
       "studioViews": 270000,
-      "studioRank": 188,
+      "studioRank": 186,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "Q_1ehBU62EM": {
       "videoId": "Q_1ehBU62EM",
@@ -1617,10 +1455,10 @@
       "studioFolds": 16,
       "studioSubscribers": 16900,
       "studioViews": 40000,
-      "studioRank": 187,
+      "studioRank": 185,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 16
     },
     "4rnQ6uc6NfI": {
       "videoId": "4rnQ6uc6NfI",
@@ -1635,8 +1473,8 @@
       "studioViews": 62000,
       "studioRank": 235,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "Xc-H7tY8IXk": {
       "videoId": "Xc-H7tY8IXk",
@@ -1649,10 +1487,10 @@
       "studioFolds": 11,
       "studioSubscribers": 16900,
       "studioViews": 37000,
-      "studioRank": 231,
+      "studioRank": 232,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "sR3gHiP5UNI": {
       "videoId": "sR3gHiP5UNI",
@@ -1665,10 +1503,10 @@
       "studioFolds": 11,
       "studioSubscribers": 16900,
       "studioViews": 41000,
-      "studioRank": 824,
+      "studioRank": 825,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "jZbmrzepnpQ": {
       "videoId": "jZbmrzepnpQ",
@@ -1681,10 +1519,10 @@
       "studioFolds": 10,
       "studioSubscribers": 16900,
       "studioViews": 36000,
-      "studioRank": 791,
+      "studioRank": 793,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "DbCyXoUkMek": {
       "videoId": "DbCyXoUkMek",
@@ -1695,12 +1533,12 @@
       "publishedAt": "2026-10-12T18:00:00Z",
       "durationSeconds": 8,
       "studioFolds": 36,
-      "studioSubscribers": 72500,
+      "studioSubscribers": 72900,
       "studioViews": 2000000,
       "studioRank": 544,
       "firstSeenAt": "2026-11-14T03:28:12.593Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 16
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 17
     },
     "uSbB1E6UvJE": {
       "videoId": "uSbB1E6UvJE",
@@ -1715,8 +1553,8 @@
       "studioViews": 34000,
       "studioRank": 10,
       "firstSeenAt": "2026-11-15T05:20:04.415Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 16
     },
     "81-u37zSNCY": {
       "videoId": "81-u37zSNCY",
@@ -1728,11 +1566,11 @@
       "durationSeconds": 31,
       "studioFolds": 18,
       "studioSubscribers": 1970,
-      "studioViews": 200000,
-      "studioRank": 279,
+      "studioViews": 210000,
+      "studioRank": 278,
       "firstSeenAt": "2026-11-15T16:00:47.541Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 15
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 16
     },
     "R8cDe03BMB0": {
       "videoId": "R8cDe03BMB0",
@@ -1745,10 +1583,10 @@
       "studioFolds": 14,
       "studioSubscribers": 22100,
       "studioViews": 110000,
-      "studioRank": 463,
+      "studioRank": 464,
       "firstSeenAt": "2026-11-16T16:00:38.559Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 14
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 15
     },
     "aJgJgJTwdQw": {
       "videoId": "aJgJgJTwdQw",
@@ -1775,12 +1613,12 @@
       "publishedAt": "2026-11-10T21:45:10Z",
       "durationSeconds": 16,
       "studioFolds": 100,
-      "studioSubscribers": 7200,
-      "studioViews": 3050000,
-      "studioRank": 41,
+      "studioSubscribers": 7380,
+      "studioViews": 3100000,
+      "studioRank": 43,
       "firstSeenAt": "2026-11-18T04:01:46.719Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 12
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 13
     },
     "9xwcJV53ros": {
       "videoId": "9xwcJV53ros",
@@ -1795,8 +1633,8 @@
       "studioViews": 46000,
       "studioRank": 383,
       "firstSeenAt": "2026-11-18T04:01:46.719Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 12
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 13
     },
     "Af7GoZoO94E": {
       "videoId": "Af7GoZoO94E",
@@ -1825,26 +1663,10 @@
       "studioFolds": 12,
       "studioSubscribers": 11400,
       "studioViews": 460000,
-      "studioRank": 366,
+      "studioRank": 368,
       "firstSeenAt": "2026-11-18T04:01:46.719Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 12
-    },
-    "t5aGEEwyzQ8": {
-      "videoId": "t5aGEEwyzQ8",
-      "format": "LONGFORM",
-      "title": "[무조건 한등급은 올린다]27수능 영어 찍기특강(신규 트렌드 완전 반영!)",
-      "channelId": "UCSmXAlImvcPAbkm6C7NSmtA",
-      "channelTitle": "수능박사 한의대생 해서",
-      "publishedAt": "2026-11-10T06:56:28Z",
-      "durationSeconds": 2953,
-      "studioFolds": 23,
-      "studioSubscribers": 16300,
-      "studioViews": 150000,
-      "studioRank": 228,
-      "firstSeenAt": "2026-11-20T04:44:03.630Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 11
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 13
     },
     "nxslOfcccDk": {
       "videoId": "nxslOfcccDk",
@@ -1855,12 +1677,12 @@
       "publishedAt": "2026-09-25T22:00:25Z",
       "durationSeconds": 29,
       "studioFolds": 16,
-      "studioSubscribers": 3530,
+      "studioSubscribers": 3540,
       "studioViews": 110000,
       "studioRank": 356,
       "firstSeenAt": "2026-11-20T04:44:03.630Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 6
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 7
     },
     "q8MoUzkGAwY": {
       "videoId": "q8MoUzkGAwY",
@@ -1872,11 +1694,11 @@
       "durationSeconds": 67,
       "studioFolds": 23,
       "studioSubscribers": 22100,
-      "studioViews": 290000,
-      "studioRank": 221,
+      "studioViews": 300000,
+      "studioRank": 222,
       "firstSeenAt": "2026-11-20T04:44:03.630Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 11
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 12
     },
     "-vmdjsvaSuM": {
       "videoId": "-vmdjsvaSuM",
@@ -1887,28 +1709,12 @@
       "publishedAt": "2026-10-21T10:00:09Z",
       "durationSeconds": 3814,
       "studioFolds": 11,
-      "studioSubscribers": 17700,
+      "studioSubscribers": 17800,
       "studioViews": 69000,
-      "studioRank": 76,
+      "studioRank": 77,
       "firstSeenAt": "2026-11-21T16:00:27.549Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 10
-    },
-    "IltSZ2bOedE": {
-      "videoId": "IltSZ2bOedE",
-      "format": "LONGFORM",
-      "title": "찍기특강 트렌드 싹 바뀜⚠️ 이번 수능은 이렇게 찍으세요! (2027 수능 영어 레전드 찍기특강)",
-      "channelId": "UCXmJ5425GeB-9u3oeRh1FEA",
-      "channelTitle": "꾸준로그",
-      "publishedAt": "2026-11-06T12:03:15Z",
-      "durationSeconds": 1551,
-      "studioFolds": 14,
-      "studioSubscribers": 78600,
-      "studioViews": 150000,
-      "studioRank": 207,
-      "firstSeenAt": "2026-11-21T16:00:27.549Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 10
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 11
     },
     "fVFzfF5iD6U": {
       "videoId": "fVFzfF5iD6U",
@@ -1920,59 +1726,11 @@
       "durationSeconds": 43,
       "studioFolds": 82,
       "studioSubscribers": 76700,
-      "studioViews": 5290000,
+      "studioViews": 5570000,
       "studioRank": 8,
       "firstSeenAt": "2026-11-21T16:00:27.549Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 10
-    },
-    "yaNsmeMzC2A": {
-      "videoId": "yaNsmeMzC2A",
-      "format": "LONGFORM",
-      "title": "[2026년 9월 고2 영어모의고사 지문분석] Part1",
-      "channelId": "UCJzRSmzdImIUGYUj9cvehgA",
-      "channelTitle": "친절한 Jay쌤",
-      "publishedAt": "2026-09-05T04:00:38Z",
-      "durationSeconds": 5523,
-      "studioFolds": 12,
-      "studioSubscribers": 20100,
-      "studioViews": 15000,
-      "studioRank": 351,
-      "firstSeenAt": "2026-11-25T16:00:30.899Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 6
-    },
-    "-XmqGYl523o": {
-      "videoId": "-XmqGYl523o",
-      "format": "LONGFORM",
-      "title": "2026년 10월 모의고사 고2 영어 내신대비용 해설강의",
-      "channelId": "UCUyNNGDZUzy_RoGhWJYxBnw",
-      "channelTitle": "매튜쌤의 영어수업",
-      "publishedAt": "2026-10-24T13:51:42Z",
-      "durationSeconds": 13995,
-      "studioFolds": 15,
-      "studioSubscribers": 66700,
-      "studioViews": 51000,
-      "studioRank": 422,
-      "firstSeenAt": "2026-11-25T16:00:30.899Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 6
-    },
-    "y847em11NfY": {
-      "videoId": "y847em11NfY",
-      "format": "LONGFORM",
-      "title": "\"책 읽는다고 밥이 나오냐?\" 서울대 교수의 소름 돋는 대답 (신종호 교수)",
-      "channelId": "UCM-eG7xyhO5CPnVyr7qQHuA",
-      "channelTitle": "명강의 모음",
-      "publishedAt": "2026-11-12T08:00:17Z",
-      "durationSeconds": 1035,
-      "studioFolds": 20,
-      "studioSubscribers": 48700,
-      "studioViews": 150000,
-      "studioRank": 356,
-      "firstSeenAt": "2026-11-25T16:00:30.899Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 6
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 11
     },
     "_P0VKdmFdqM": {
       "videoId": "_P0VKdmFdqM",
@@ -1984,11 +1742,11 @@
       "durationSeconds": 61,
       "studioFolds": 26,
       "studioSubscribers": 22100,
-      "studioViews": 1680000,
-      "studioRank": 299,
+      "studioViews": 1690000,
+      "studioRank": 298,
       "firstSeenAt": "2026-11-25T16:00:30.899Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 6
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 7
     },
     "vDtyvYu-MB0": {
       "videoId": "vDtyvYu-MB0",
@@ -1999,44 +1757,12 @@
       "publishedAt": "2026-11-18T05:00:13Z",
       "durationSeconds": 43,
       "studioFolds": 34,
-      "studioSubscribers": 11400,
-      "studioViews": 510000,
-      "studioRank": 716,
+      "studioSubscribers": 11500,
+      "studioViews": 570000,
+      "studioRank": 718,
       "firstSeenAt": "2026-11-25T16:00:30.899Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 6
-    },
-    "Tatx4URpfgk": {
-      "videoId": "Tatx4URpfgk",
-      "format": "SHORTS",
-      "title": "이응 받침 피하던 외국인이 결국 포기한 한국 단어",
-      "channelId": "UCvgUAqFqZDhiYwiiVMb4RgA",
-      "channelTitle": "김사원",
-      "publishedAt": "2026-11-15T15:00:20Z",
-      "durationSeconds": 46,
-      "studioFolds": 17,
-      "studioSubscribers": 22000,
-      "studioViews": 690000,
-      "studioRank": 228,
-      "firstSeenAt": "2026-11-25T16:00:30.899Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 6
-    },
-    "tBvtX5_HFP4": {
-      "videoId": "tBvtX5_HFP4",
-      "format": "LONGFORM",
-      "title": "2026년 10월 모의고사 고1 영어 내신대비용 해설강의",
-      "channelId": "UCUyNNGDZUzy_RoGhWJYxBnw",
-      "channelTitle": "매튜쌤의 영어수업",
-      "publishedAt": "2026-10-24T14:15:52Z",
-      "durationSeconds": 14496,
-      "studioFolds": 17,
-      "studioSubscribers": 66700,
-      "studioViews": 66000,
-      "studioRank": 354,
-      "firstSeenAt": "2026-11-27T16:00:26.784Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 4
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 7
     },
     "es5xumKgq50": {
       "videoId": "es5xumKgq50",
@@ -2047,12 +1773,12 @@
       "publishedAt": "2026-11-18T00:01:26Z",
       "durationSeconds": 58,
       "studioFolds": 100,
-      "studioSubscribers": 95400,
-      "studioViews": 670000,
+      "studioSubscribers": 95700,
+      "studioViews": 690000,
       "studioRank": 4,
       "firstSeenAt": "2026-11-27T16:00:26.784Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 4
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 5
     },
     "NBn3NdN5jJk": {
       "videoId": "NBn3NdN5jJk",
@@ -2065,10 +1791,10 @@
       "studioFolds": 13,
       "studioSubscribers": 3890,
       "studioViews": 41000,
-      "studioRank": 78,
+      "studioRank": 77,
       "firstSeenAt": "2026-11-27T16:00:26.784Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 4
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 5
     },
     "P3oCDg6fBzM": {
       "videoId": "P3oCDg6fBzM",
@@ -2097,10 +1823,10 @@
       "studioFolds": 10,
       "studioSubscribers": 17700,
       "studioViews": 480000,
-      "studioRank": 84,
+      "studioRank": 82,
       "firstSeenAt": "2026-11-27T16:00:26.784Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 4
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 5
     },
     "W5id95F-hG0": {
       "videoId": "W5id95F-hG0",
@@ -2112,11 +1838,11 @@
       "durationSeconds": 54,
       "studioFolds": 44,
       "studioSubscribers": 73700,
-      "studioViews": 790000,
-      "studioRank": 329,
+      "studioViews": 810000,
+      "studioRank": 328,
       "firstSeenAt": "2026-11-27T16:00:26.784Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 4
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 5
     },
     "oisfSoTQWFE": {
       "videoId": "oisfSoTQWFE",
@@ -2128,11 +1854,11 @@
       "durationSeconds": 61,
       "studioFolds": 37,
       "studioSubscribers": 22100,
-      "studioViews": 2320000,
+      "studioViews": 2360000,
       "studioRank": 546,
       "firstSeenAt": "2026-11-27T16:00:26.784Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 4
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 5
     },
     "41PceUBP59I": {
       "videoId": "41PceUBP59I",
@@ -2144,11 +1870,11 @@
       "durationSeconds": 522,
       "studioFolds": 10,
       "studioSubscribers": 15000,
-      "studioViews": 49000,
-      "studioRank": 29,
+      "studioViews": 52000,
+      "studioRank": 28,
       "firstSeenAt": "2026-11-29T16:01:01.374Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 3
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 4
     },
     "RbjgxCl9B98": {
       "videoId": "RbjgxCl9B98",
@@ -2159,12 +1885,12 @@
       "publishedAt": "2026-10-30T09:45:09Z",
       "durationSeconds": 516,
       "studioFolds": 12,
-      "studioSubscribers": 7000,
+      "studioSubscribers": 7060,
       "studioViews": 180000,
-      "studioRank": 190,
+      "studioRank": 189,
       "firstSeenAt": "2026-11-29T16:01:01.374Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 3
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 4
     },
     "jMbeqqko6n8": {
       "videoId": "jMbeqqko6n8",
@@ -2176,11 +1902,11 @@
       "durationSeconds": 78,
       "studioFolds": 14,
       "studioSubscribers": 30300,
-      "studioViews": 110000,
+      "studioViews": 120000,
       "studioRank": 382,
       "firstSeenAt": "2026-11-29T16:01:01.374Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 3
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 4
     },
     "mrBMxy-SCLE": {
       "videoId": "mrBMxy-SCLE",
@@ -2191,28 +1917,12 @@
       "publishedAt": "2026-10-30T23:45:36Z",
       "durationSeconds": 1429,
       "studioFolds": 14,
-      "studioSubscribers": 9540,
+      "studioSubscribers": 9560,
       "studioViews": 31000,
       "studioRank": 33,
       "firstSeenAt": "2026-11-30T16:01:08.002Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 2
-    },
-    "VZx_qDUVfcU": {
-      "videoId": "VZx_qDUVfcU",
-      "format": "SHORTS",
-      "title": "#수능 34번 맞춘 사람🙌🏻 자랑스럽게 손 #영어인강 #영어공부 #영어강사 #영어",
-      "channelId": "UCdBe_p4_a3J3M9UySDNYrrQ",
-      "channelTitle": "윤또쌤 yoonddoT",
-      "publishedAt": "2026-11-22T14:37:32Z",
-      "durationSeconds": 59,
-      "studioFolds": 29,
-      "studioSubscribers": 21200,
-      "studioViews": 73000,
-      "studioRank": 314,
-      "firstSeenAt": "2026-11-30T16:01:08.002Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
-      "timesSeen": 2
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 3
     },
     "-FRkwn7x35s": {
       "videoId": "-FRkwn7x35s",
@@ -2223,12 +1933,436 @@
       "publishedAt": "2026-11-11T02:55:09Z",
       "durationSeconds": 36,
       "studioFolds": 59,
-      "studioSubscribers": 7190,
-      "studioViews": 2090000,
+      "studioSubscribers": 7280,
+      "studioViews": 2130000,
       "studioRank": 357,
       "firstSeenAt": "2026-12-01T16:00:43.185Z",
-      "lastSeenAt": "2026-12-01T16:00:43.185Z",
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 2
+    },
+    "4QOF7GxgDTU": {
+      "videoId": "4QOF7GxgDTU",
+      "format": "SHORTS",
+      "title": "내 꿈이 누군가의 꿈이 된다는 것 #영어표현 #박세리",
+      "channelId": "UC8tSGD48uHSMre18zq83QlA",
+      "channelTitle": "카페인영어 CafeInEnglish",
+      "publishedAt": "2026-11-27T12:17:18Z",
+      "durationSeconds": 45,
+      "studioFolds": 94,
+      "studioSubscribers": 26900,
+      "studioViews": 510000,
+      "studioRank": 34,
+      "firstSeenAt": "2026-12-02T16:00:22.536Z",
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
       "timesSeen": 1
     }
-  }
+  },
+  "midTierCandidates": {
+    "Y6u-UKWKFiU": {
+      "videoId": "Y6u-UKWKFiU",
+      "format": "LONGFORM",
+      "title": "영어 100번 들어도 귀 안 뚫리는 이유는 따로 있습니다",
+      "channelId": "UCriPylhJnLG2ZXhgE1I5UpA",
+      "channelTitle": "생각하는 영어",
+      "publishedAt": "2026-10-20T05:55:42Z",
+      "durationSeconds": 786,
+      "studioFolds": 16,
+      "studioSubscribers": 147000,
+      "studioViews": 130000,
+      "studioRank": 4,
+      "firstSeenAt": "2026-12-02T16:00:22.536Z",
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 1
+    },
+    "2rcJGw1HYvE": {
+      "videoId": "2rcJGw1HYvE",
+      "format": "LONGFORM",
+      "title": "영어듣기 방법! 10분 뒤 여러분의 '영어 리스닝' 관점이 완전히 바뀝니다. 안 들리던 영어가 뻥 뚫리는 영어 듣기 공부법",
+      "channelId": "UCrXgigvE_ZiNoVIZsbodA-A",
+      "channelTitle": "영어 루틴",
+      "publishedAt": "2026-11-04T12:00:30Z",
+      "durationSeconds": 552,
+      "studioFolds": 31,
+      "studioSubscribers": 115000,
+      "studioViews": 130000,
+      "studioRank": 6,
+      "firstSeenAt": "2026-12-02T16:00:22.536Z",
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 1
+    },
+    "zR8ZShoP4JY": {
+      "videoId": "zR8ZShoP4JY",
+      "format": "LONGFORM",
+      "title": "99%가 모르는 클로드 영어 공부법. 이거 안하면 아무리 AI 써도 소용없어요",
+      "channelId": "UCk0_b4YlVwHMUJofZTSb3ww",
+      "channelTitle": "영어독립",
+      "publishedAt": "2026-11-09T12:57:13Z",
+      "durationSeconds": 793,
+      "studioFolds": 37,
+      "studioSubscribers": 277000,
+      "studioViews": 350000,
+      "studioRank": 12,
+      "firstSeenAt": "2026-12-02T16:00:22.536Z",
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 1
+    },
+    "OYBU8vK2JE4": {
+      "videoId": "OYBU8vK2JE4",
+      "format": "LONGFORM",
+      "title": "RM 샌프란시스코 현대 미술관 연설, 영어가 또 늘었어? #RM #SFMOMA #RMSFMOMA #BTS",
+      "channelId": "UC8KagrxC6lZ8zUZAOY8Y_1w",
+      "channelTitle": "Bridge TV",
+      "publishedAt": "2026-10-02T14:19:46Z",
+      "durationSeconds": 1161,
+      "studioFolds": 11,
+      "studioSubscribers": 244000,
+      "studioViews": 310000,
+      "studioRank": 23,
+      "firstSeenAt": "2026-12-02T16:00:22.536Z",
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 1
+    },
+    "T95tITwEn44": {
+      "videoId": "T95tITwEn44",
+      "format": "LONGFORM",
+      "title": "뇌과학자들이 말하는 3개월만에 '영어뇌' 로 바꾸는 방법!! 이것만 미친듯이 하세요",
+      "channelId": "UCrXgigvE_ZiNoVIZsbodA-A",
+      "channelTitle": "영어 루틴",
+      "publishedAt": "2026-10-17T12:00:32Z",
+      "durationSeconds": 506,
+      "studioFolds": 14,
+      "studioSubscribers": 115000,
+      "studioViews": 71000,
+      "studioRank": 81,
+      "firstSeenAt": "2026-12-02T16:00:22.536Z",
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 1
+    },
+    "LHZrENoPUTc": {
+      "videoId": "LHZrENoPUTc",
+      "format": "LONGFORM",
+      "title": "영어 회화 3개월 만에 영어 입 트이는 공부법｜원어민처럼 말하는 영어 덩어리 표현 훈련법 ㅣ 영어듣기 영어말하기 영어독학 (업데이트 버전)",
+      "channelId": "UCrXgigvE_ZiNoVIZsbodA-A",
+      "channelTitle": "영어 루틴",
+      "publishedAt": "2026-10-28T12:00:04Z",
+      "durationSeconds": 701,
+      "studioFolds": 11,
+      "studioSubscribers": 115000,
+      "studioViews": 56000,
+      "studioRank": 110,
+      "firstSeenAt": "2026-12-02T16:00:22.536Z",
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 1
+    },
+    "OSzh4uAsg4I": {
+      "videoId": "OSzh4uAsg4I",
+      "format": "LONGFORM",
+      "title": "이 30초가 다 들리면 영어 귀 열린 겁니다 | 덴젤 워싱턴 수상 연설 · 소리 고리 리스닝 03",
+      "channelId": "UCpOF4cuywmc4RH-m4EcX1LA",
+      "channelTitle": "헤일리 영어",
+      "publishedAt": "2026-10-26T10:30:25Z",
+      "durationSeconds": 840,
+      "studioFolds": 10,
+      "studioSubscribers": 155000,
+      "studioViews": 140000,
+      "studioRank": 131,
+      "firstSeenAt": "2026-12-02T16:00:22.536Z",
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 1
+    },
+    "WNJkjvzYVWs": {
+      "videoId": "WNJkjvzYVWs",
+      "format": "LONGFORM",
+      "title": "릴리 라인하트가 털어놓은 우울증｜영어 인터뷰 공부 ♥",
+      "channelId": "UC_10WJehmaIdKIIeEJO_PHQ",
+      "channelTitle": "DoEng두잉",
+      "publishedAt": "2026-09-29T04:08:53Z",
+      "durationSeconds": 641,
+      "studioFolds": 38,
+      "studioSubscribers": 120000,
+      "studioViews": 130000,
+      "studioRank": 510,
+      "firstSeenAt": "2026-12-02T16:00:22.536Z",
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 1
+    },
+    "Au49Z279q-c": {
+      "videoId": "Au49Z279q-c",
+      "format": "SHORTS",
+      "title": "영어로 큰 숫자 읽기1분 컷",
+      "channelId": "UCTt00Rf1ElRJE0ATOkJoluQ",
+      "channelTitle": "창용쌤 글씨교실",
+      "publishedAt": "2026-11-06T12:57:44Z",
+      "durationSeconds": 56,
+      "studioFolds": 44,
+      "studioSubscribers": 135000,
+      "studioViews": 410000,
+      "studioRank": 1,
+      "firstSeenAt": "2026-12-02T16:00:22.536Z",
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 1
+    },
+    "suMtS4DwMtg": {
+      "videoId": "suMtS4DwMtg",
+      "format": "SHORTS",
+      "title": "Can I take you to~ 원어민 영어 발음 #youtubeshorts",
+      "channelId": "UCMT8c849PoMOeN8QIrJA2lQ",
+      "channelTitle": "군인아저씨 영어발음공식",
+      "publishedAt": "2026-10-09T11:45:25Z",
+      "durationSeconds": 13,
+      "studioFolds": 13,
+      "studioSubscribers": 192000,
+      "studioViews": 63000,
+      "studioRank": 14,
+      "firstSeenAt": "2026-12-02T16:00:22.536Z",
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 1
+    },
+    "EI9pusOjBI4": {
+      "videoId": "EI9pusOjBI4",
+      "format": "SHORTS",
+      "title": "한국인 : 아니 왜 몰라?!_한국인 종특 100% 이해 구간 #원어민영어 #스탠드업코미디",
+      "channelId": "UCn_GeYFqvx2xpXx7cJtN15A",
+      "channelTitle": "리핏어게인",
+      "publishedAt": "2026-09-17T23:00:14Z",
+      "durationSeconds": 60,
+      "studioFolds": 96,
+      "studioSubscribers": 213000,
+      "studioViews": 4760000,
+      "studioRank": 51,
+      "firstSeenAt": "2026-12-02T16:00:22.536Z",
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 1
+    },
+    "FypP7usewpE": {
+      "videoId": "FypP7usewpE",
+      "format": "SHORTS",
+      "title": "억만장자 벤처 투자자 차마스가 젊고 야망있는 젊은이들에게 전하는 조언 (한영자막) #영어회화",
+      "channelId": "UC6yUGQNLwNAqb9M8vUhxBlQ",
+      "channelTitle": "스노우볼",
+      "publishedAt": "2026-11-23T08:57:11Z",
+      "durationSeconds": 36,
+      "studioFolds": 14,
+      "studioSubscribers": 294000,
+      "studioViews": 37000,
+      "studioRank": 52,
+      "firstSeenAt": "2026-12-02T16:00:22.536Z",
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 1
+    },
+    "FvG5zYfTZdQ": {
+      "videoId": "FvG5zYfTZdQ",
+      "format": "SHORTS",
+      "title": "\"아무거나 괜찮아\" 영어로? #영어회화",
+      "channelId": "UCqV3Z9kMVQ6efcyfXoX3ljQ",
+      "channelTitle": "가브리엘의 원어민 영어",
+      "publishedAt": "2026-10-11T03:00:34Z",
+      "durationSeconds": 55,
+      "studioFolds": 16,
+      "studioSubscribers": 106000,
+      "studioViews": 85000,
+      "studioRank": 155,
+      "firstSeenAt": "2026-12-02T16:00:22.536Z",
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 1
+    },
+    "x0GuUXA_ql0": {
+      "videoId": "x0GuUXA_ql0",
+      "format": "SHORTS",
+      "title": "자네, 미스터 빈 닮은꼴 해볼 생각 없나?! #영어공부 #영어듣기 #토크쇼",
+      "channelId": "UCn_GeYFqvx2xpXx7cJtN15A",
+      "channelTitle": "리핏어게인",
+      "publishedAt": "2026-11-06T23:02:23Z",
+      "durationSeconds": 69,
+      "studioFolds": 17,
+      "studioSubscribers": 213000,
+      "studioViews": 560000,
+      "studioRank": 178,
+      "firstSeenAt": "2026-12-02T16:00:22.536Z",
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 1
+    },
+    "GU4IQxE5XqA": {
+      "videoId": "GU4IQxE5XqA",
+      "format": "SHORTS",
+      "title": "아이패드 무상 지급 10년 후, 벌어진 충격적인 결말 #영어듣기 #영어팟캐스트 #원어민영어",
+      "channelId": "UCn_GeYFqvx2xpXx7cJtN15A",
+      "channelTitle": "리핏어게인",
+      "publishedAt": "2026-11-01T23:00:12Z",
+      "durationSeconds": 60,
+      "studioFolds": 10,
+      "studioSubscribers": 213000,
+      "studioViews": 430000,
+      "studioRank": 225,
+      "firstSeenAt": "2026-12-02T16:00:22.536Z",
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 1
+    },
+    "wf1jJS4KXk4": {
+      "videoId": "wf1jJS4KXk4",
+      "format": "SHORTS",
+      "title": "주문할 때 제발 이렇게 말하지 마세요!❌ #영어회화",
+      "channelId": "UCqV3Z9kMVQ6efcyfXoX3ljQ",
+      "channelTitle": "가브리엘의 원어민 영어",
+      "publishedAt": "2026-10-12T05:00:10Z",
+      "durationSeconds": 85,
+      "studioFolds": 15,
+      "studioSubscribers": 106000,
+      "studioViews": 96000,
+      "studioRank": 263,
+      "firstSeenAt": "2026-12-02T16:00:22.536Z",
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 1
+    },
+    "Zn13xH4oyU8": {
+      "videoId": "Zn13xH4oyU8",
+      "format": "SHORTS",
+      "title": "아델라가 영어를 잘하게 된 비결",
+      "channelId": "UC_10WJehmaIdKIIeEJO_PHQ",
+      "channelTitle": "DoEng두잉",
+      "publishedAt": "2026-10-25T01:48:58Z",
+      "durationSeconds": 43,
+      "studioFolds": 30,
+      "studioSubscribers": 120000,
+      "studioViews": 410000,
+      "studioRank": 266,
+      "firstSeenAt": "2026-12-02T16:00:22.536Z",
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 1
+    },
+    "TyyfckUxjCU": {
+      "videoId": "TyyfckUxjCU",
+      "format": "SHORTS",
+      "title": "영어 배우러 해외대학 간 김영철",
+      "channelId": "UCc6S1D-Qu_lv2uQ6CfkBriw",
+      "channelTitle": "김영철 오리지널 ",
+      "publishedAt": "2026-10-24T00:00:35Z",
+      "durationSeconds": 58,
+      "studioFolds": 17,
+      "studioSubscribers": 237000,
+      "studioViews": 210000,
+      "studioRank": 325,
+      "firstSeenAt": "2026-12-02T16:00:22.536Z",
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 1
+    },
+    "DjvpIVWcrh8": {
+      "videoId": "DjvpIVWcrh8",
+      "format": "SHORTS",
+      "title": "데이트 앱에 숨겨진 충격적인 진실 #원어민영어 #영어토론",
+      "channelId": "UCn_GeYFqvx2xpXx7cJtN15A",
+      "channelTitle": "리핏어게인",
+      "publishedAt": "2026-09-27T08:34:28Z",
+      "durationSeconds": 87,
+      "studioFolds": 11,
+      "studioSubscribers": 213000,
+      "studioViews": 1290000,
+      "studioRank": 853,
+      "firstSeenAt": "2026-12-02T16:00:22.536Z",
+      "lastSeenAt": "2026-12-02T16:00:22.536Z",
+      "timesSeen": 1
+    }
+  },
+  "excludedLog": [
+    {
+      "videoId": "IT3BR0H95SE",
+      "title": "초1부터 초6까지 영어는 결국 이 순서대로만 하면 됩니다",
+      "reason": "excluded-word"
+    },
+    {
+      "videoId": "w9Hyda2gIqM",
+      "title": "[메가스터디] 영어 윤예은쌤 -[2027 9모해설] 1등급이 '순서삽입' 푸는법",
+      "reason": "excluded-word"
+    },
+    {
+      "videoId": "8Slu_lQ0sgw",
+      "title": "[2026년 9월 고1 영어모의고사 지문분석] Part1",
+      "reason": "excluded-word"
+    },
+    {
+      "videoId": "OcgFevPFPSs",
+      "title": "2026년 9월 고1 모의고사 영어 내신대비용 해설강의",
+      "reason": "excluded-word"
+    },
+    {
+      "videoId": "hHO-A8ti7Ss",
+      "title": "영어 2등급 전략을 세워봤습니다. [수능 D-68]",
+      "reason": "excluded-word"
+    },
+    {
+      "videoId": "mkF6LlbksKg",
+      "title": "[메가스터디] 영어 윤예은쌤 -[2027 9모해설] 1등급이 '2분 만에' 주제 푸는법",
+      "reason": "excluded-word"
+    },
+    {
+      "videoId": "xAyXWGpE91M",
+      "title": "2026년 9월 고2 영어 내신대비용 해설강의",
+      "reason": "excluded-word"
+    },
+    {
+      "videoId": "S9C2Uu2ZcAg",
+      "title": "취직 전 알야야 하는 단어 #취업",
+      "reason": "excluded-word"
+    },
+    {
+      "videoId": "N0LEBxEo0bw",
+      "title": "김영철한테 잘못 걸린 외국인 #김영철회화 #라디오스타 #김영철 #영어회화 #shorts",
+      "reason": "excluded-word"
+    },
+    {
+      "videoId": "c4B0oQdtfgU",
+      "title": "\"EBS 영어 하세요?\" 유해진X장도연의 뜻밖의 EBS 라디오 동창회 결성 현장 [살롱드립]",
+      "reason": "excluded-word"
+    },
+    {
+      "videoId": "J_pQfDuvevg",
+      "title": "메가스터디 김지영T가 알려주는 카투사식 영어 #미미미누",
+      "reason": "excluded-word"
+    },
+    {
+      "videoId": "d4JX6uioj68",
+      "title": "회사에서 잘못 쓰면 무식해 보이는 단어",
+      "reason": "excluded-word"
+    },
+    {
+      "videoId": "t5aGEEwyzQ8",
+      "title": "[무조건 한등급은 올린다]27수능 영어 찍기특강(신규 트렌드 완전 반영!)",
+      "reason": "excluded-word"
+    },
+    {
+      "videoId": "IltSZ2bOedE",
+      "title": "찍기특강 트렌드 싹 바뀜⚠️ 이번 수능은 이렇게 찍으세요! (2027 수능 영어 레전드 찍기특강)",
+      "reason": "excluded-word"
+    },
+    {
+      "videoId": "yaNsmeMzC2A",
+      "title": "[2026년 9월 고2 영어모의고사 지문분석] Part1",
+      "reason": "excluded-word"
+    },
+    {
+      "videoId": "-XmqGYl523o",
+      "title": "2026년 10월 모의고사 고2 영어 내신대비용 해설강의",
+      "reason": "excluded-word"
+    },
+    {
+      "videoId": "y847em11NfY",
+      "title": "\"책 읽는다고 밥이 나오냐?\" 서울대 교수의 소름 돋는 대답 (신종호 교수)",
+      "reason": "excluded-word"
+    },
+    {
+      "videoId": "Tatx4URpfgk",
+      "title": "이응 받침 피하던 외국인이 결국 포기한 한국 단어",
+      "reason": "excluded-word"
+    },
+    {
+      "videoId": "tBvtX5_HFP4",
+      "title": "2026년 10월 모의고사 고1 영어 내신대비용 해설강의",
+      "reason": "excluded-word"
+    },
+    {
+      "videoId": "VZx_qDUVfcU",
+      "title": "#수능 34번 맞춘 사람🙌🏻 자랑스럽게 손 #영어인강 #영어공부 #영어강사 #영어",
+      "reason": "excluded-word"
+    }
+  ]
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-03",
   "note": "썸네일 사례집 새벽 자동 수집용 이웃 분야 개인·팀 유튜버 채널 목록(한국 15 + 해외 5, 75:25 비율) 및 실패 쿨다운 기록(방송국·언론·음원·영화사·게임 제외).",
   "channels": [
     {
@@ -36,14 +36,14 @@
       "title": "진짜꿀팁 Realtips",
       "genre": "살림·생활",
       "region": "kr",
-      "lastScannedAt": null
+      "lastScannedAt": "2026-12-02T16:20:45.782Z"
     },
     {
       "channelId": "UCo-_fR_rfERWOGdVQDbr_Og",
       "title": "정리마켓",
       "genre": "살림·생활",
       "region": "kr",
-      "lastScannedAt": null
+      "lastScannedAt": "2026-12-02T16:20:45.782Z"
     },
     {
       "channelId": "UCVfLNEch9YxD4tX1L-crkMQ",

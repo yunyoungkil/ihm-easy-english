@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "computedAt": "2026-12-01T16:13:41.082Z",
+  "computedAt": "2026-12-02T16:18:48.804Z",
   "confidence": "가설",
   "note": "경쟁 영상 말투 합계와 다채널 실제 말 덩어리(참고용). 품질이 ok인 영상만 더했고, 어색함의 최종 판정은 사용자 귀다. 자막(transcript-api)과 받아쓰기(whisper-small)는 문장 나눠지는 방식이 달라 섞여 있다.",
   "qualityThresholds": {
@@ -10,90 +10,90 @@
     "UNIQUE_WORD_MIN": 0.4,
     "UNIQUE_SENTENCE_MIN": 0.8
   },
-  "excludedLowQuality": 42,
+  "excludedLowQuality": 44,
   "unmeasured": 20,
   "long": {
-    "videoCount": 19,
+    "videoCount": 21,
     "lowSample": false,
     "totals": {
-      "sentences": 999,
-      "lengthSum": 27094,
-      "jointMid": 51,
-      "jointEnd": 25,
+      "sentences": 1092,
+      "lengthSum": 30896,
+      "jointMid": 60,
+      "jointEnd": 30,
       "dictFrameSentences": 1,
       "meaningAfterSentences": 7,
-      "questionSentences": 94,
-      "pastConclusionSentences": 70,
+      "questionSentences": 97,
+      "pastConclusionSentences": 94,
       "endings": {
-        "question": 94,
-        "command": 29,
-        "geodeunyo": 33,
-        "janhayo": 10,
+        "question": 97,
+        "command": 31,
+        "geodeunyo": 37,
+        "janhayo": 12,
         "neyo": 1,
-        "ndeyo": 25,
-        "jyo": 69,
-        "hapsyo": 298,
-        "haeyo": 246,
-        "other": 194
+        "ndeyo": 30,
+        "jyo": 72,
+        "hapsyo": 317,
+        "haeyo": 287,
+        "other": 208
       },
       "fillers": {
         "자": 19,
-        "그래서": 60,
-        "그런데": 16,
-        "근데": 14,
+        "그래서": 69,
+        "그런데": 19,
+        "근데": 18,
         "그러면": 8,
-        "여러분": 30,
-        "이게": 14,
+        "여러분": 32,
+        "이게": 18,
         "그냥": 20,
-        "진짜": 7,
-        "되게": 3,
-        "사실": 11,
-        "우리": 48,
+        "진짜": 10,
+        "되게": 6,
+        "사실": 14,
+        "우리": 55,
         "약간": 4
       }
     },
     "rates": {
-      "sentences": 999,
-      "meanLength": 27.1,
+      "sentences": 1092,
+      "meanLength": 28.3,
       "endingsPct": {
-        "question": 9.4,
-        "command": 2.9,
-        "geodeunyo": 3.3,
-        "janhayo": 1,
+        "question": 8.9,
+        "command": 2.8,
+        "geodeunyo": 3.4,
+        "janhayo": 1.1,
         "neyo": 0.1,
-        "ndeyo": 2.5,
-        "jyo": 6.9,
-        "hapsyo": 29.8,
-        "haeyo": 24.6,
-        "other": 19.4
+        "ndeyo": 2.7,
+        "jyo": 6.6,
+        "hapsyo": 29,
+        "haeyo": 26.3,
+        "other": 19
       },
-      "jointMidPer100": 5.1,
-      "jointEndPer100": 2.5,
+      "jointMidPer100": 5.5,
+      "jointEndPer100": 2.7,
       "fillersPer100": {
-        "자": 1.9,
-        "그래서": 6,
-        "그런데": 1.6,
-        "근데": 1.4,
-        "그러면": 0.8,
-        "여러분": 3,
-        "이게": 1.4,
-        "그냥": 2,
-        "진짜": 0.7,
-        "되게": 0.3,
-        "사실": 1.1,
-        "우리": 4.8,
+        "자": 1.7,
+        "그래서": 6.3,
+        "그런데": 1.7,
+        "근데": 1.6,
+        "그러면": 0.7,
+        "여러분": 2.9,
+        "이게": 1.6,
+        "그냥": 1.8,
+        "진짜": 0.9,
+        "되게": 0.5,
+        "사실": 1.3,
+        "우리": 5,
         "약간": 0.4
       },
-      "fillersTotalPer100": 25.4,
+      "fillersTotalPer100": 26.7,
       "dictFramePct": 0.1,
-      "meaningAfterPct": 0.7,
-      "questionPct": 9.4,
-      "pastConclusionPct": 7
+      "meaningAfterPct": 0.6,
+      "questionPct": 8.9,
+      "pastConclusionPct": 8.6
     },
-    "lengthMedianOfVideos": 25,
+    "lengthMedianOfVideos": 25.5,
     "hangulPerSecMedian": 4.34,
     "bySource": {
-      "transcript-api": 19
+      "transcript-api": 21
     },
     "exemplars": [
       {
@@ -221,6 +221,13 @@
         "hangulPerSec": 4.68
       },
       {
+        "videoId": "RbjgxCl9B98",
+        "channelTitle": "쏘로그 | Tholog",
+        "source": "transcript-api",
+        "sentences": 49,
+        "hangulPerSec": 8.04
+      },
+      {
         "videoId": "t5aGEEwyzQ8",
         "channelTitle": "수능박사 한의대생 해서",
         "source": "transcript-api",
@@ -240,6 +247,13 @@
         "source": "transcript-api",
         "sentences": 45,
         "hangulPerSec": 2.95
+      },
+      {
+        "videoId": "uXzL8aMnzGc",
+        "channelTitle": "윰곰 yumgom",
+        "source": "transcript-api",
+        "sentences": 44,
+        "hangulPerSec": 4.03
       },
       {
         "videoId": "w9Hyda2gIqM",
@@ -279,39 +293,39 @@
     ]
   },
   "short": {
-    "videoCount": 7,
+    "videoCount": 9,
     "lowSample": false,
     "totals": {
-      "sentences": 194,
-      "lengthSum": 3914,
-      "jointMid": 18,
+      "sentences": 234,
+      "lengthSum": 4528,
+      "jointMid": 19,
       "jointEnd": 5,
       "dictFrameSentences": 0,
-      "meaningAfterSentences": 15,
-      "questionSentences": 24,
+      "meaningAfterSentences": 19,
+      "questionSentences": 29,
       "pastConclusionSentences": 7,
       "endings": {
-        "question": 24,
+        "question": 29,
         "command": 6,
         "geodeunyo": 1,
         "janhayo": 3,
         "neyo": 6,
         "ndeyo": 5,
-        "jyo": 11,
-        "hapsyo": 44,
-        "haeyo": 59,
-        "other": 35
+        "jyo": 15,
+        "hapsyo": 47,
+        "haeyo": 63,
+        "other": 59
       },
       "fillers": {
         "자": 1,
         "그래서": 16,
         "그런데": 4,
         "근데": 5,
-        "그러면": 2,
-        "여러분": 6,
-        "이게": 3,
+        "그러면": 3,
+        "여러분": 7,
+        "이게": 4,
         "그냥": 2,
-        "진짜": 2,
+        "진짜": 3,
         "되게": 0,
         "사실": 2,
         "우리": 9,
@@ -319,47 +333,47 @@
       }
     },
     "rates": {
-      "sentences": 194,
-      "meanLength": 20.2,
+      "sentences": 234,
+      "meanLength": 19.4,
       "endingsPct": {
         "question": 12.4,
-        "command": 3.1,
-        "geodeunyo": 0.5,
-        "janhayo": 1.5,
-        "neyo": 3.1,
-        "ndeyo": 2.6,
-        "jyo": 5.7,
-        "hapsyo": 22.7,
-        "haeyo": 30.4,
-        "other": 18
+        "command": 2.6,
+        "geodeunyo": 0.4,
+        "janhayo": 1.3,
+        "neyo": 2.6,
+        "ndeyo": 2.1,
+        "jyo": 6.4,
+        "hapsyo": 20.1,
+        "haeyo": 26.9,
+        "other": 25.2
       },
-      "jointMidPer100": 9.3,
-      "jointEndPer100": 2.6,
+      "jointMidPer100": 8.1,
+      "jointEndPer100": 2.1,
       "fillersPer100": {
-        "자": 0.5,
-        "그래서": 8.2,
-        "그런데": 2.1,
-        "근데": 2.6,
-        "그러면": 1,
-        "여러분": 3.1,
-        "이게": 1.5,
-        "그냥": 1,
-        "진짜": 1,
+        "자": 0.4,
+        "그래서": 6.8,
+        "그런데": 1.7,
+        "근데": 2.1,
+        "그러면": 1.3,
+        "여러분": 3,
+        "이게": 1.7,
+        "그냥": 0.9,
+        "진짜": 1.3,
         "되게": 0,
-        "사실": 1,
-        "우리": 4.6,
-        "약간": 2.1
+        "사실": 0.9,
+        "우리": 3.8,
+        "약간": 1.7
       },
-      "fillersTotalPer100": 28.9,
+      "fillersTotalPer100": 25.6,
       "dictFramePct": 0,
-      "meaningAfterPct": 7.7,
+      "meaningAfterPct": 8.1,
       "questionPct": 12.4,
-      "pastConclusionPct": 3.6
+      "pastConclusionPct": 3
     },
     "lengthMedianOfVideos": 16.5,
     "hangulPerSecMedian": 4.86,
     "bySource": {
-      "transcript-api": 7
+      "transcript-api": 9
     },
     "exemplars": [
       {
@@ -392,18 +406,18 @@
         ]
       },
       {
+        "videoId": "nNWyHFkw1-4",
+        "channelTitle": "밀가루쌤영어",
+        "excerpts": [
+          "비행기 안에서이 종이 받으면 다들 얼어붙죠?이 단어 다섯 개만 하면 3분이면 다 씁니다. 첫 번째 신고서 영어로 declaration. declaration 종이 맨 위에 크게 써 있어요. 두 번째 goods. Goods. 물품이란 뜻이죠. 가방에 뭐 들었냐고 묻는 칸이에요.",
+          "세 번째 currency 화폐 현금이란 뜻이죠. 현금 얼마 갖고 있냐? 만 달러 넘으면 무조건 신고입니다.네 번째 purpose of visit 방문 여행이면 toism 한 단어만 쓰면 끝이죠. 다섯 번째 free 면세라는 뜻이죠. 면세점에서 산 물건이냐라는 뜻입니다."
+        ]
+      },
+      {
         "videoId": "tHDbMAJOZxY",
         "channelTitle": "김주혜 국어",
         "excerpts": [
           "매일 헷갈리는 AOI예요. 오늘 끝내 봅시다... 발른상에 불편한 점이 생깁니다. 우리가 입을 풀고자 할 때... 발음을 뭉개서 하기 시작합니다. 그래서 어쩔 수 없이 사용 빈도가 높은... 딱 두 가지 이다, 아니다만요. 선생님 거기까지 이해했어요..."
-        ]
-      },
-      {
-        "videoId": "YPg-FHROJ5c",
-        "channelTitle": "만다블_국내파통역사의 영어공부법",
-        "excerpts": [
-          "제가 영어를 다시 한다면 저는 무조건 이걸 하는데 온 힘과 시간과 노력을 쓸 겁니다. 그건 바로 이겁니다. 제가 아, 영어 공부하자. 이제 영어 해야겠다라고 마음을 먹은 순간 가장 먼저 어떤 행동을 하는지 어떤 행동을 했는지 제 과거 기억을 따라서가 보니까요.",
-          "또 귀찮하시기도 하고요. 그런데 여러분, 정말 고수들, 정말 잘하는 사람들은 뭔가 칼을 가는데 시간을 많이 쓴다고 하잖아요. 그래서 여러분들이 영어 공부를 하는데 여러분이 메타인지를 파악하는 그 방법을 제가 쉽게 설명을 드리겠습니다. 오늘 제가 다섯 가지 타입으로 나눠서 말씀을 드릴 건데요."
         ]
       }
     ],
@@ -437,6 +451,13 @@
         "hangulPerSec": 3.8
       },
       {
+        "videoId": "nNWyHFkw1-4",
+        "channelTitle": "밀가루쌤영어",
+        "source": "transcript-api",
+        "sentences": 12,
+        "hangulPerSec": 3.34
+      },
+      {
         "videoId": "rjnckcQq97E",
         "channelTitle": "영어 읽어주는 남자",
         "source": "transcript-api",
@@ -449,6 +470,13 @@
         "source": "transcript-api",
         "sentences": 37,
         "hangulPerSec": 4.44
+      },
+      {
+        "videoId": "W5id95F-hG0",
+        "channelTitle": "모트리",
+        "source": "transcript-api",
+        "sentences": 28,
+        "hangulPerSec": 5.52
       },
       {
         "videoId": "YPg-FHROJ5c",

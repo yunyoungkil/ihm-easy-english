@@ -1,0 +1,68 @@
+{
+  "collectedAt": "2026-12-02T16:23:33.394Z",
+  "site": "sc-domain:d40m.com",
+  "host": "english.d40m.com",
+  "range": {
+    "startDate": "2026-11-06",
+    "endDate": "2026-12-03"
+  },
+  "totals": {
+    "clicks": 0,
+    "impressions": 0
+  },
+  "pages": [
+    {
+      "url": "https://english.d40m.com/2026/12/ep37-listen-frozen-questions.html",
+      "topicId": "ep37-listen-frozen-questions",
+      "cluster": null,
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "index": {
+        "verdict": "NEUTRAL",
+        "coverageState": "발견됨 - 현재 색인이 생성되지 않음",
+        "lastCrawlTime": null
+      }
+    },
+    {
+      "url": "https://english.d40m.com/2026/12/ep18-silent-consonants.html",
+      "topicId": "ep18-silent-consonants",
+      "cluster": null,
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "index": {
+        "verdict": "NEUTRAL",
+        "coverageState": "Google에는 아직 알려지지 않은 URL입니다.",
+        "lastCrawlTime": null
+      }
+    },
+    {
+      "url": "https://english.d40m.com/2026/12/ep21-flap-t.html",
+      "topicId": "ep21-flap-t",
+      "cluster": null,
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "index": {
+        "verdict": "NEUTRAL",
+        "coverageState": "Google에는 아직 알려지지 않은 URL입니다.",
+        "lastCrawlTime": null
+      }
+    },
+    {
+      "url": "https://english.d40m.com/2026/12/ep22-ed-ending.html",
+      "topicId": "ep22-ed-ending",
+      "cluster": null,
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "index": {
+        "verdict": "NEUTRAL",
+        "coverageState": "Google에는 아직 알려지지 않은 URL입니다.",
+        "lastCrawlTime": null
+      }
+    }
+  ],
+  "queries": []
+}

@@ -409,7 +409,7 @@ async function run() {
   // nextInput 바로 앞에 두어 오늘의 한국 트렌드가 다음 기획 입력 13절에 바로 들어가게 한다.
   await step('koreanTrends', async () => {
     const {collectKoreanTrends} = await import('./korean-trends.mjs');
-    const r = await collectKoreanTrends({now: new Date()});
+    const r = await collectKoreanTrends({now: new Date(), includeOverseas: false});
     if (!r.ok) throw new Error(`국내 실시간 트렌드 수집 실패(두 소스 모두 실패): GT=${r.sources?.googleTrendsKr?.error}, YT=${r.sources?.youtubePopularKr?.error}`);
     return r;
   });
@@ -426,6 +426,23 @@ async function run() {
       sheetsDir: join(dataDir, 'transform-sheets'),
     });
     return {...collected, fromReports: promoted, usage};
+  });
+
+  // 영어 블로그 구글 서치 콘솔 실측을 먼저 갱신해 키워드 분류기에 반영한다(2026-12-02).
+  await step('englishSearchConsole', async () => {
+    const {collectEnglishSearchConsole} = await import('./blog/search-console.mjs');
+    const r = await collectEnglishSearchConsole({projectDir, now: new Date()});
+    return {pages: r.pages?.length || 0, queries: r.queries?.length || 0, clicks: r.totals?.clicks || 0};
+  });
+
+  // 키워드 다중 소스 수집·3단계 의미 분류·3칸(수확/탐색/휴식)·스튜디오 교차 검증 결과를 만든다(2026-12-02).
+  await step('keywordTriage', async () => {
+    const {runKeywordTriage} = await import('./keyword-triage.mjs');
+    const r = await runKeywordTriage(projectDir, {
+      useAi: Boolean(process.env.GEMINI_API_KEY),
+      fetchNaverVolume: true,
+    });
+    return r.counts;
   });
 
   // 모은 데이터를 다음 기획의 출발점 한 장으로 만든다(2026-11-12, knowledge/data-consumption-map.md).

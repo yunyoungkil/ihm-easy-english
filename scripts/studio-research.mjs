@@ -4,6 +4,7 @@
 export const STUDIO_RESEARCH_PATH = 'data/youtube/studio-research.json';
 export const STUDIO_FOLDS_MIN = 10; // allow-literal: 설계 3절 제안 값(가설)
 export const MAX_SUBSCRIBERS = 100000; // allow-literal: 설계 3절 제안 값(가설), market-demand.mjs와 같은 값
+export const MID_TIER_MAX_SUBSCRIBERS = 300000; // allow-literal: 2026-12-02 사용자 결정(중형 영어 채널 보조 칸 상한)
 export const CANDIDATE_TTL_DAYS = 30; // allow-literal: 설계 3절 제안 값(가설)
 export const ROW_CAP = 1200; // allow-literal: 설계 3절 제안 값(가설)
 export const SCROLL_CAP = 150; // allow-literal: 설계 3절 제안 값(가설)
@@ -13,7 +14,7 @@ export const MIN_PARSE_RATE = 0.9; // allow-literal: 설계 2절 실패 처리 �
 export const RUNS_KEEP = 60; // allow-literal: 설계 2절 runs 최근 60개
 // 출처: scripts/outlier-report.mjs 243줄 RELEVANT_TITLE_RE (export되지 않아 같은 식을 복사)
 const RELEVANT_TITLE_RE = /영어|영단어|english|발음|파닉스|phonics|단어|회화|듣기|리스닝|스피킹|문법|원어민|미드|읽는/i;
-const EXCLUDE_TITLE_RE = /맞춤법|국어|#예능|#유머/;
+const EXCLUDE_TITLE_RE = /맞춤법|국어|#예능|#유머|초[1-6]|초등|중[1-3]|고[1-3]|수능|모의고사|내신|메가스터디|취직\s*전|회사에서\s*잘못\s*쓰면|라디오스타|살롱드립|이응\s*받침|책\s*읽는다고/;
 const HANGUL_RE = /[가-힣]/;
 
 const UNIT = {천: 1e3, 만: 1e4, 억: 1e8};
@@ -49,6 +50,31 @@ export function parseCardText(text) {
 export function passesA(card) {
   return Number.isFinite(card?.studioFolds) && card.studioFolds >= STUDIO_FOLDS_MIN
     && Number.isFinite(card?.studioSubscribers) && card.studioSubscribers < MAX_SUBSCRIBERS;
+}
+
+export function passesMidTier(card) {
+  return Number.isFinite(card?.studioFolds) && card.studioFolds >= STUDIO_FOLDS_MIN
+    && Number.isFinite(card?.studioSubscribers) && card.studioSubscribers >= MAX_SUBSCRIBERS
+    && card.studioSubscribers <= MID_TIER_MAX_SUBSCRIBERS;
+}
+
+export function pruneStudioResearchStore(store = {}, ourChannelId = '') {
+  const excludedLog = Array.isArray(store.excludedLog) ? [...store.excludedLog] : [];
+  const pruneMap = (mapObj) => {
+    const out = {};
+    for (const [id, c] of Object.entries(mapObj || {})) {
+      const check = passesB(c, ourChannelId);
+      if (check.pass) out[id] = c;
+      else excludedLog.push({videoId: id, title: c?.title || '', reason: check.reason || 'excluded'});
+    }
+    return out;
+  };
+  return {
+    ...store,
+    candidates: pruneMap(store.candidates),
+    midTierCandidates: pruneMap(store.midTierCandidates),
+    excludedLog: excludedLog.slice(-50),
+  };
 }
 
 export function passesB(meta, ourChannelId) {
@@ -107,7 +133,7 @@ export function judgeScreen({listed, parsedRate, filterKept, isRecent}) {
 }
 
 export function emptyStore(channelId) {
-  return {schemaVersion: 1, channelId, updatedAt: null, filterVersion: 1, runs: [], candidates: {}};
+  return {schemaVersion: 1, channelId, updatedAt: null, filterVersion: 1, runs: [], candidates: {}, midTierCandidates: {}};
 }
 
 export function appendRun(store, run) {
@@ -233,6 +259,7 @@ export async function collectStudioResearch({now = new Date()} = {}) {
     const prevRaw = readJsonOr(rawPath, {lists: {}, recentFirstSeen: {}});
     const raw = {updatedAt: nowISO, lists: {}, recentFirstSeen: prevRaw.recentFirstSeen || {}, outliersFirstSeen: prevRaw.outliersFirstSeen || {}};
     const incoming = {};
+    const incomingMid = {};
     const date = nowISO.slice(0, 10);
     for (const format of Object.keys(FORMATS)) {
       try {
@@ -240,16 +267,28 @@ export async function collectStudioResearch({now = new Date()} = {}) {
         const verdict = judgeScreen({listed: out.rows.length, parsedRate: out.parsedRate, filterKept: out.filterKept, isRecent: false});
         if (verdict.changed) throw new Error(`${format} 화면이 바뀜(${verdict.reason}) - 이 형식은 저장하지 않음`);
         const passedA = out.rows.filter(passesA);
-        const meta = await fetchMeta(passedA.map((r) => r.videoId));
+        const passedMidA = out.rows.filter(passesMidTier);
+        const meta = await fetchMeta([...passedA, ...passedMidA].map((r) => r.videoId));
         const passed = [];
         for (const r of passedA) {
           const m = meta[r.videoId];
           if (m && passesB(m, OUR_CHANNEL_ID).pass) passed.push({...r, ...m});
         }
+        const passedMid = [];
+        for (const r of passedMidA) {
+          const m = meta[r.videoId];
+          if (m && passesB(m, OUR_CHANNEL_ID).pass) passedMid.push({...r, ...m});
+        }
         const prevIds = new Set((prevRaw.lists[`${format}|outliers`] || []).map((r) => r.videoId));
         const curIds = new Set(out.rows.map((r) => r.videoId));
         for (const r of passed) {
           incoming[r.videoId] = {videoId: r.videoId, format, title: r.title, channelId: r.channelId, channelTitle: r.channelTitle,
+            publishedAt: r.publishedAt, durationSeconds: r.durationSeconds, studioFolds: r.studioFolds,
+            studioSubscribers: r.studioSubscribers, studioViews: r.studioViews, studioRank: r.studioRank,
+            firstSeenAt: nowISO, lastSeenAt: nowISO, timesSeen: 1};
+        }
+        for (const r of passedMid) {
+          incomingMid[r.videoId] = {videoId: r.videoId, format, title: r.title, channelId: r.channelId, channelTitle: r.channelTitle,
             publishedAt: r.publishedAt, durationSeconds: r.durationSeconds, studioFolds: r.studioFolds,
             studioSubscribers: r.studioSubscribers, studioViews: r.studioViews, studioRank: r.studioRank,
             firstSeenAt: nowISO, lastSeenAt: nowISO, timesSeen: 1};
@@ -280,7 +319,8 @@ export async function collectStudioResearch({now = new Date()} = {}) {
     }
     if (result.runs.length) {
       store = {...store, channelId: OUR_CHANNEL_ID, updatedAt: nowISO, filterVersion: 1,
-        candidates: mergeCandidates(store.candidates, incoming, nowISO)};
+        candidates: mergeCandidates(store.candidates, incoming, nowISO),
+        midTierCandidates: mergeCandidates(store.midTierCandidates, incomingMid, nowISO)};
       writeJsonAtomic(storePath, store);
       writeJsonAtomic(rawPath, raw);
     }

@@ -1,7 +1,7 @@
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
 # 00. 채널 전체 운영 큰 그림 (순서도)
 
-> 갱신: 2026-12-02 00:34 KST · 정상 19 · 점검 필요 0 · 끊김/멈춤 0
+> 갱신: 2026-12-03 01:43 KST · 정상 23 · 점검 필요 0 · 끊김/멈춤 0
 
 ```mermaid
 flowchart TB
@@ -19,7 +19,7 @@ flowchart TB
     Y1 --> Y2 --> Y3 --> Y3_REVIEW --> Y4 --> Y4_REVIEW --> Y5_REVIEW --> Y5 --> Y6
     Y6 -. "다음 편 기획 반영" .-> Y2
   end
-  subgraph BL["블로그 흐름 (B1~B4 + 2중 검수)"]
+  subgraph BL["가전 블로그 흐름 (B1~B4 + 2중 검수)"]
     direction TB
   B1["B1 블로그 주제·검색량 보충"]
   B2["B2 블로그 초안·대표 이미지 작성"]
@@ -30,6 +30,14 @@ flowchart TB
     B1 --> B2 --> B2_REVIEW --> B3 --> B4
     B4 -. "색인·실적 반영" .-> B1
     B4 --> B4_REVIEW
+  end
+  subgraph EBL["영어 블로그 흐름 (E1~E3 + 2중 검수)"]
+    direction TB
+  E1["E1 영어 블로그 소재·검색어 선정"]
+  E2["E2 영어 복습 글·미니 과외방 작성"]
+  E2_REVIEW["E2-검수 영어 블로그 2중 검수"]
+  E3["E3 영어 블로그 발행·유튜브 연계"]
+    E1 --> E2 --> E2_REVIEW --> E3
   end
   subgraph CM["커뮤니티 흐름 (C1~C2)"]
     direction TB
@@ -42,9 +50,16 @@ flowchart TB
     direction TB
   S_REVIEW["S-검수 공통 규칙·저장·위키 건강 점검"]
   end
+  Y5 -. "영상 복습 글 소재" .-> E1
+  E3 -. "복습 링크·퀴즈 공유" .-> C1
   B4_REVIEW -. "동일 애드센스 보호" .-> Y5
   S_REVIEW -. "저장·규칙·위키 보호" .-> Y3_REVIEW
   S_REVIEW -. "저장·규칙 보호" .-> B2_REVIEW
+  S_REVIEW -. "저장·규칙 보호" .-> E2_REVIEW
+  Y2 -. "새 인접 주제 투표·쇼츠 선행 시험(예정)" .-> C1
+  Y6 -. "7일 성과 → 수확·휴식 갱신(예정)" .-> Y1
+  E3 -. "검색 터진 주제 유튜브 역제안(예정)" .-> Y2
+  C2 -. "투표·퀴즈 반응 다음 기획 반영(예정)" .-> Y2
   classDef stepOk fill:#eef6ff,stroke:#2b6cb0,color:#1a202c,stroke-width:1.5px
   classDef gateOk fill:#fefcbf,stroke:#b7791f,color:#1a202c,stroke-width:2px
   classDef reviewOk fill:#f0fff4,stroke:#2f855a,color:#1a202c,stroke-width:1.5px
@@ -65,6 +80,10 @@ flowchart TB
   class B3 stepOk
   class B4 stepOk
   class B4_REVIEW gateOk
+  class E1 stepOk
+  class E2 stepOk
+  class E2_REVIEW reviewOk
+  class E3 stepOk
   class C1 stepOk
   class C1_REVIEW gateOk
   class C2 stepOk

@@ -1,9 +1,10 @@
 <!-- 자동 생성 문서: npm run workflow-map (AI 구조 점검·고도화 전용 얇은 요약, 평소 제작 시 미열람) -->
-# AI 워크플로우 연결 요약 (2026-12-02 00:34 KST)
+# AI 워크플로우 연결 요약 (2026-12-03 01:43 KST)
 
-- 단계 요약: 전체 19 / 정상 19 / 점검 필요 0 / 끊김·멈춤 0
+- 단계 요약: 전체 23 / 정상 23 / 점검 필요 0 / 끊김·멈춤 0
+- 반영된 논의 자동 전파: 3건 (연결 단계 19곳)
 - 참고자료 요약: 전체 6 / 연결 2 / 메모함 대기 1 / 미연결 3
-- 미참조 스크립트: 20건 / 블로그 미참조 데이터: 3건
+- 미참조 스크립트: 20건 / 블로그 미참조 데이터: 2건
 
 ## 즉시 확인할 끊김·주의 항목
 - 없음
@@ -11,8 +12,8 @@
 - [data-map-unused] studio-research-raw.json(없음), outlier-comments/(표시만), script-insights/(표시만), snapshots/(없음), studio-browser-profile/(없음), studio-debug.png(없음)
 
 ## 주소 → 핵심 경로 매핑
-- Y1 [ok] 매일 자동 수집 -> `scripts/daily-loop.mjs`, `scripts/next-episode-input.mjs`, `scripts/korean-trends.mjs`
-- Y2 [ok] 기획·소재 고르기 -> `scripts/market-demand.mjs`, `scripts/pitch-log.mjs`, `.agents/skills/episode-planning/SKILL.md`
+- Y1 [ok] 매일 자동 수집 -> `scripts/daily-loop.mjs`, `scripts/keyword-triage.mjs`, `scripts/blog/keyword-volume.mjs`
+- Y2 [ok] 기획·소재 고르기 -> `scripts/market-demand.mjs`, `scripts/keyword-triage.mjs`, `scripts/pitch-log.mjs`
 - Y3 [ok] 비교 시트·대본 작성 -> `scripts/transform-sheet.mjs`, `scripts/packaging-cases.mjs`, `.agents/skills/episode-planning/SKILL.md`
 - Y3-검수 [ok] 시트·대본 검수 (승인 관문 1) -> `scripts/check-banned-terms.mjs`, `scripts/check-narration-naturalness.mjs`, `scripts/narration-tells.mjs`
 - Y4 [ok] 화면·음성·영상 제작 -> `scripts/generate-aistudio-image.mjs`, `scripts/generate-aistudio-speech.mjs`, `scripts/generate-aistudio-music.mjs`
@@ -21,11 +22,15 @@
 - Y5 [ok] 예약·업로드·사후 마무리 -> `scripts/youtube-publisher.mjs`, `scripts/studio-upload.mjs`, `scripts/post-publish-pipeline.mjs`
 - Y6 [ok] 7일·28일 성과 정산 -> `scripts/planning-outcome.mjs`, `scripts/sheet-outcomes.mjs`, `scripts/baseline.mjs`
 - B1 [ok] 블로그 주제·검색량 보충 -> `scripts/blog/keyword-volume.mjs`, `knowledge/playbooks/blog-operations.md`, `knowledge/blog-seo-affiliate-research-2026-11-26.md`
-- B2 [ok] 블로그 초안·대표 이미지 작성 -> `scripts/blog/write-tech-post.mjs`, `scripts/blog/hero-image.mjs`, `scripts/blog/hero-stage.mjs`
+- B2 [ok] 블로그 초안·대표 이미지 작성 -> `scripts/blog/write-tech-post.mjs`, `scripts/keyword-triage.mjs`, `scripts/blog/hero-image.mjs`
 - B2-검수 [ok] 발행 전 2중 검수 -> `scripts/blog/check-post.mjs`, `scripts/blog/reader-review.mjs`, `.agents/skills/slop-rewrite/SKILL.md`
 - B3 [ok] 블로그 자동 발행 -> `scripts/blog/tech-run.mjs`, `scripts/blog/publish-post.mjs`, `scripts/blog/blogger-image-upload.mjs`
 - B4 [ok] 구글 색인·쿠팡 실적 수집 -> `scripts/blog/search-console.mjs`, `scripts/blog/coupang-reports.mjs`, `scripts/blog/blog-status.mjs`
 - B4-검수 [ok] 주간 3대 경고 점검 (승인 관문) -> `scripts/blog/blog-status.mjs`, `scripts/blog/blog-store.mjs`, `knowledge/playbooks/blog-operations.md`
+- E1 [ok] 영어 블로그 소재·검색어 선정 -> `scripts/blog/keyword-volume.mjs`, `knowledge/playbooks/blog-operations.md`
+- E2 [ok] 영어 복습 글·미니 과외방 작성 -> `scripts/keyword-triage.mjs`, `scripts/blog/hero-image.mjs`, `scripts/blog/hero-stage.mjs`
+- E2-검수 [ok] 영어 블로그 2중 검수 -> `scripts/blog/check-post.mjs`, `scripts/blog/reader-review.mjs`, `.agents/skills/slop-rewrite/SKILL.md`
+- E3 [ok] 영어 블로그 발행·유튜브 연계 -> `scripts/blog/publish-post.mjs`, `scripts/blog/blogger-image-upload.mjs`, `scripts/blog/blogger-post-settings.mjs`
 - C1 [ok] 커뮤니티 퀴즈·투표·설문 초안 -> `knowledge/decisions/2026-11-24-community-posts-workflow.md`
 - C1-검수 [ok] 커뮤니티 안전선·일괄 승인 -> `scripts/post-publish-pipeline.mjs`, `scripts/banned-terms.mjs`, `knowledge/decisions/2026-11-24-community-posts-workflow.md`
 - C2 [ok] 커뮤니티 자동 게시·성과 확인 -> `scripts/post-publish-pipeline.mjs`, `knowledge/decisions/2026-11-24-community-posts-workflow.md`

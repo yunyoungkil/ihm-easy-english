@@ -13,16 +13,19 @@ import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {loadEpisodeOutcomes, SMALL_SAMPLE_VIEWS_7D} from './planning-outcome.mjs';
 import {loadReports as loadOutlierReports} from './outlier-report.mjs';
-import {extractTopicEnglishWords, loadSheets, sheetIdOf, sheetStage} from './transform-sheet.mjs';
+import {episodeGroupKey, extractTopicKeywords, loadSheets, sheetIdOf, sheetStage} from './transform-sheet.mjs';
 import {loadCases, recentlyUsedCaseIds} from './packaging-cases.mjs';
 import {formatRatioLabel, ratioTier} from './peer-ratio.mjs';
 import {METRICS, MIN_POINTS_POOL, quantile, RECENT_COUNT, usualBands, usualFor} from './baseline.mjs';
 import {compareTrendVsNonTrend, groupResultsByVariable} from './sheet-outcomes.mjs';
-import {summarizeRollingTrends} from './korean-trends.mjs';
+import {isKoreanTrendNoise, summarizeRollingTrends} from './korean-trends.mjs';
+import {classifyAudienceDnaEntry} from './audience-dna.mjs';
+import {passesB} from './studio-research.mjs';
 import {pickLatestPeriodWithImpressions} from './studio-reach.mjs';
 import {summarizePeriod} from './audience-countries.mjs';
 import {summarizePitchLog} from './pitch-log.mjs';
 import {summarizeCreatorStudy} from './creator-study.mjs';
+import {runYoutubePrePlanFirewall} from './keyword-triage.mjs';
 
 export const MIN_COMPARE_VIDEOS = 6; // 상위 3편과 하위 3편이 겹치지 않는 최소 수
 export const RECENT_POOL = 20; // 같은 형식 최근 20편 안에서 비교한다(오래된 영상이 지금 채널을 대표하지 않게)
@@ -92,24 +95,48 @@ export function compareOurVideos({catalogVideos = [], views7d = {}, reach = {}, 
   };
 }
 
-/** 경쟁 영상 시청자 고민·질문 순위. 대본 분석에서 온 AI 추측(competitorScript)은 시청자 말이 아니라 뺀다. */
+/** 경쟁 영상 시청자 고민·질문 순위. 대본 분석 AI 추측과 잡담·채널 밖 불평(exclude)은 빼고, 구체 영어 소재+원문(💬)을 우선 정렬한다. */
 export function rankAudienceNeeds(entries = [], n = 5) {
   let excludedAiGuesses = 0;
+  let excludedNoise = 0;
+  const empathyMap = new Map();
   const rank = (type) => entries
     .filter((e) => e?.type === type)
     .map((e) => {
       const viewerSources = (e.sources || []).filter((s) => s?.sourceType === 'outlierComment');
       const videoIds = new Set(viewerSources.map((s) => s.videoId).filter(Boolean));
       if (!videoIds.size) { excludedAiGuesses += 1; return null; }
+      const cls = classifyAudienceDnaEntry(e);
+      if (cls.bucket === 'exclude') { excludedNoise += 1; return null; }
       const channels = [...new Set(viewerSources.map((s) => s.channelTitle).filter(Boolean))];
-      return {text: e.text, videoCount: videoIds.size, occurrences: Number(e.occurrences) || 0, channels};
+      const item = {
+        text: e.text,
+        videoCount: videoIds.size,
+        occurrences: Number(e.occurrences) || 0,
+        channels,
+        bucket: cls.bucket,
+        hasQuote: cls.hasQuote,
+      };
+      if (cls.bucket === 'empathy') {
+        if (!empathyMap.has(e.text)) empathyMap.set(e.text, item);
+        return null;
+      }
+      return item;
     })
     .filter(Boolean)
-    .sort((a, b) => b.videoCount - a.videoCount || b.occurrences - a.occurrences)
+    .sort((a, b) =>
+      ((b.bucket === 'specific' ? 1 : 0) - (a.bucket === 'specific' ? 1 : 0))
+      || ((b.hasQuote ? 1 : 0) - (a.hasQuote ? 1 : 0))
+      || (b.videoCount - a.videoCount)
+      || (b.occurrences - a.occurrences)
+    )
     .slice(0, n);
   const painPoint = rank('painPoint');
   const question = rank('question');
-  return {painPoint, question, excludedAiGuesses};
+  const empathyHooks = [...empathyMap.values()]
+    .sort((a, b) => ((b.hasQuote ? 1 : 0) - (a.hasQuote ? 1 : 0)) || (b.videoCount - a.videoCount) || (b.occurrences - a.occurrences))
+    .slice(0, 5);
+  return {painPoint, question, empathyHooks, excludedAiGuesses, excludedNoise};
 }
 
 /** 우리 채널 시청자 댓글(채널 주인 제외), 최근 것부터. */
@@ -348,8 +375,47 @@ function renderComparison(c) {
   return out;
 }
 
+const TRAFFIC_LABELS = {
+  SHORTS: '쇼츠 피드',
+  YT_SEARCH: '유튜브 검색',
+  RELATED_VIDEO: '관련 동영상(추천)',
+  BROWSE: '홈·탐색',
+  YT_BROWSE: '홈·탐색',
+  SUBSCRIBER: '구독 피드',
+  YT_CHANNEL: '채널 페이지',
+  YT_OTHER_PAGE: '기타 유튜브 페이지',
+  EXT_URL: '외부 유입',
+  NOTIFICATION: '알림',
+  PLAYLIST: '재생목록',
+  NO_LINK_OTHER: '직접·기타',
+};
+
+/** 채널 유입 경로(analytics-latest.json trafficSources) 요약. */
+export function summarizeTrafficSources(raw = []) {
+  const rows = (Array.isArray(raw) ? raw : [])
+    .filter((r) => r && Number(r.views) > 0)
+    .map((r) => ({
+      type: String(r.insightTrafficSourceType || 'UNKNOWN'),
+      label: TRAFFIC_LABELS[r.insightTrafficSourceType] || String(r.insightTrafficSourceType || '기타'),
+      views: Number(r.views) || 0,
+      minutes: Number(r.estimatedMinutesWatched) || 0,
+    }))
+    .sort((a, b) => b.views - a.views);
+  const totalViews = rows.reduce((s, r) => s + r.views, 0);
+  const totalMinutes = rows.reduce((s, r) => s + r.minutes, 0);
+  return {
+    totalViews,
+    totalMinutes,
+    items: rows.map((r) => ({
+      ...r,
+      sharePct: totalViews > 0 ? Math.round((r.views / totalViews) * 1000) / 10 : 0,
+      avgMinPerView: r.views > 0 ? Math.round((r.minutes / r.views) * 100) / 100 : 0,
+    })),
+  };
+}
+
 export function renderNextEpisodeInput(input) {
-  const {generatedAt, freshness = {}, comparisons = {}, searchTerms = [], viewerComments = [], allViewerComments = null, audience = {}, reviews = [], outcomes = [], successPatternCount = 0, outlierReports = [], outlierPool = null, transformSheets = [], packagingCases = null, recentTopics = null} = input;
+  const {generatedAt, freshness = {}, comparisons = {}, searchTerms = [], trafficSources = null, viewerComments = [], allViewerComments = null, audience = {}, reviews = [], outcomes = [], successPatternCount = 0, outlierReports = [], outlierPool = null, transformSheets = [], packagingCases = null, recentTopics = null} = input;
   const out = [
     '# 다음 기획 입력',
     '',
@@ -381,6 +447,11 @@ export function renderNextEpisodeInput(input) {
     searchTerms.slice(0, 10).forEach((s) => out.push(`| ${cell(s.insightTrafficSourceDetail)} | ${s.views}회 |`));
   } else out.push('측정 전.');
 
+  if (trafficSources?.items?.length) {
+    out.push('', '### 채널 유입 경로', '', `분석 기간 ${freshness.analyticsRange || '측정 전'} 전체 유입 합계 **${trafficSources.totalViews.toLocaleString('ko-KR')}회** · 총 시청 ${trafficSources.totalMinutes.toLocaleString('ko-KR')}분.`, '', '| 유입 경로 | 조회수 | 비중 | 시청 시간 |', '|---|---|---|---|');
+    trafficSources.items.slice(0, 8).forEach((t) => out.push(`| ${cell(t.label)} | ${t.views.toLocaleString('ko-KR')}회 | ${t.sharePct}% | ${t.minutes.toLocaleString('ko-KR')}분 |`));
+  }
+
   out.push('', `## 4. 우리 시청자 댓글 (최근 ${VIEWER_COMMENT_DAYS}일, 채널 주인 제외)`, '');
   if (viewerComments.length) {
     const qs = viewerComments.filter((c) => c.question).length;
@@ -388,7 +459,7 @@ export function renderNextEpisodeInput(input) {
     viewerComments.forEach((c) => out.push(`- ${day(c.publishedAt)} · ${cut(c.title, 30)}: "${cut(c.text, 120)}"${c.question ? ' (질문)' : ''}${c.replied ? '' : ' (답글 없음)'}`));
   } else out.push(`최근 시청자 댓글 없음${allViewerComments == null ? '' : ` (전체 기간 시청자 댓글 ${allViewerComments}개)`}.`);
 
-  out.push('', '## 5. 경쟁 영상 시청자의 고민과 질문', '', `경쟁 아웃라이어 영상 댓글을 AI가 요약한 문장이다(원문 아님). 여러 경쟁 영상에서 나온 것부터 적는다. 대본 분석에서 AI가 추측한 항목 ${audience.excludedAiGuesses ?? 0}개는 시청자 말이 아니라서 뺐다.`, '');
+  out.push('', '## 5. 경쟁 영상 시청자의 고민과 질문', '', `경쟁 아웃라이어 영상 댓글 요약이다(구체 단어·원문(💬) 우선). 대본 분석 AI 추측 ${audience.excludedAiGuesses ?? 0}개·잡담/채널 밖 불평 ${audience.excludedNoise ?? 0}개는 뺐다.`, '');
   const needs = (label, list = []) => {
     out.push(`**${label}**`, '');
     if (!list.length) { out.push('없음.', ''); return; }
@@ -397,6 +468,11 @@ export function renderNextEpisodeInput(input) {
   };
   needs('고민', audience.painPoint);
   needs('질문', audience.question);
+  if (audience.empathyHooks?.length) {
+    out.push('**3060 도입 공감 참고 (소재 X · 도입 훅용)**', '');
+    audience.empathyHooks.forEach((e, i) => out.push(`${i + 1}. "${cut(e.text, 140)}" — 경쟁 영상 ${e.videoCount}개`));
+    out.push('');
+  }
 
   out.push('## 6. 최근 리뷰의 교훈', '');
   if (reviews.length) {
@@ -418,6 +494,7 @@ export function renderNextEpisodeInput(input) {
     out.push(`- 제목: ${r.titleDevice ?? '측정 전'}`);
     out.push(`- 썸네일 글자: ${r.thumbnailText ? `"${cut(r.thumbnailText, 40)}" (${r.thumbnailWordCount ?? '?'}단어)` : '측정 전'}`);
     if (r.thumbnailVisual) out.push(`- 썸네일 화면: ${cut(r.thumbnailVisual, 140)}`);
+    if (r.thumbnailVsTitle) out.push(`- 제목·썸네일 시너지: ${cut(r.thumbnailVsTitle, 140)}`);
     out.push(`- 첫 15초: ${r.first15s ? cut(r.first15s, 160) : '측정 전'}`);
     out.push(`- 장면 전환 1분에 ${r.cutsPerMinute ?? '측정 전'}번(${r.pacingSource ?? '출처 없음'}), AI가 적은 화면 변화 ${r.visualChanges}개`);
     out.push(`- 가져올 점: ${r.adopt ?? '측정 전'} / 다르게 할 점: ${r.differentiate ?? '측정 전'}`, '');
@@ -471,10 +548,107 @@ export function renderNextEpisodeInput(input) {
   out.push(...renderInsightsVocab(input.insightsVocab));
   out.push(...renderPitchLog(input.pitchLog));
   out.push(...renderSpeechPatterns(input.speechPatterns));
-  out.push(...renderCreatorStudy(input.creatorStudy));
+  out.push(...renderCreatorStudy(input.creatorStudy, input.narrationFixPairs));
   out.push(...renderPackagingCases(packagingCases));
   out.push(...renderRecentTopics(recentTopics));
+  out.push(...renderKeywordTriage(input.keywordTriage, generatedAt ? new Date(generatedAt) : new Date()));
   return `${out.join('\n').replace(/\n{3,}/g, '\n\n').trim()}\n`;
+}
+
+const SOURCE_LABELS = {
+  'market-demand': '시장 수요',
+  'market-demand-discovered': '경쟁 발견',
+  'youtube-analytics': '유튜브 검색',
+  'audience-dna': '댓글 고민',
+  'english-search-console': '블로그 검색',
+  'naver-trends': '네이버 트렌드',
+};
+
+function formatDrawerItemLine(item, crossMap) {
+  const cross = crossMap.get(item.keyword);
+  const match = cross?.match || 'none';
+  const matchLabel = match === 'both' ? '🔥검색+폭발' : match === 'feed_only' ? '⚡폭발전용' : match === 'search_only' ? '💎검색전용' : '후보';
+  const tier = item.tier || cross?.tier || 'explore';
+  const tierLabel = tier === 'harvest' ? '수확' : tier === 'rest' ? '휴식' : '탐색';
+  const srcText = (item.sources || []).map((s) => SOURCE_LABELS[s] || s).join('+') || '미상';
+  const parts = [`출처: ${srcText}`];
+  if ((item.metrics?.views || 0) > 0) parts.push(`조회 ${Number(item.metrics.views).toLocaleString('ko-KR')}`);
+  const nv = item.metrics?.naverVolume;
+  if (nv) {
+    if (typeof nv.total === 'number' && nv.total > 0) {
+      parts.push(`네이버 월 ${nv.total.toLocaleString('ko-KR')}회${nv.lowerBound ? '+' : ''}`);
+    } else if (nv.lowerBound) {
+      parts.push('네이버 월 <10');
+    }
+  }
+  return `- **${item.keyword}** [${tierLabel} · ${matchLabel}] — ${parts.join(' · ')}`;
+}
+
+/** 22절: 다중 소스 키워드 3단계 분류·2서랍(큰 주제/구체 소재)·3칸(수확/탐색/휴식)·네이버 실측 검색량(data/youtube/keyword-triage.json). */
+export function renderKeywordTriage(triage, now = new Date()) {
+  const out = ['## 22. 키워드 3단계 분류 · 2서랍 · 네이버 검색량 (keyword-triage.json)', ''];
+  if (!triage || !triage.updatedAt) {
+    return [...out, '키워드 분류 전(`npm run keyword-triage -- --no-ai`).', ''];
+  }
+  const nowMs = now instanceof Date ? now.getTime() : Number.isFinite(Number(now)) ? Number(now) : Date.now();
+  const fw = runYoutubePrePlanFirewall({ triageData: triage, topic: '기획전점검', now: nowMs });
+  const recentCount = Array.isArray(triage.recentTopics) ? triage.recentTopics.length : (triage.counts?.recentTopics ?? 0);
+  const fwText = fw.ok ? `방화벽: 통과(최신 · 기출 중복 차단 ${recentCount}건)` : `방화벽: 갱신 필요(${fw.errors[0]})`;
+
+  const c = triage.counts || {};
+  const nv = triage.naverVolumeStatus || {};
+  const nvText = nv.enabled
+    ? (nv.error ? `네이버 검색량 조회 실패(${nv.error})` : `네이버 실측 ${nv.matched ?? 0}/${nv.queried ?? 0}건`)
+    : '네이버 검색량 미조회';
+
+  out.push(
+    `갱신: ${day(triage.updatedAt)} · ${fwText} · ${nvText}`,
+    `전체 ${c.total ?? 0}개 (유지 ${c.keep ?? 0} · 보류 ${c.hold ?? 0} · 제외 ${c.exclude ?? 0} / 수확 ${c.harvest ?? 0} · 탐색 ${c.explore ?? 0} · 휴식 ${c.rest ?? 0} / 서랍 A ${c.broadTopic ?? triage.drawers?.broadTopic?.length ?? 0} · 서랍 B ${c.specificMaterial ?? triage.drawers?.specificMaterial?.length ?? 0}).`,
+    ''
+  );
+
+  const crossMap = new Map((Array.isArray(triage.crossCheck) ? triage.crossCheck : []).map((r) => [r.keyword, r]));
+  const broad = Array.isArray(triage.drawers?.broadTopic) ? triage.drawers.broadTopic.slice(0, 10) : [];
+  const allSpecific = Array.isArray(triage.drawers?.specificMaterial) ? triage.drawers.specificMaterial : [];
+  const isPhraseOrTopic = (item) => {
+    const kw = String(item?.keyword || '');
+    return (kw.includes(' ') && /^[A-Za-z'\s\-]+$/.test(kw)) ||
+      !item?.metrics?.naverVolume ||
+      /(연음|축약|안\s*들리|어디서부터|흘려듣기|입근육|버터발음)/.test(kw);
+  };
+  const specificPhrases = allSpecific.filter(isPhraseOrTopic).slice(0, 10);
+  const specificSingle = allSpecific.filter((item) => !isPhraseOrTopic(item)).slice(0, 10);
+
+  if (broad.length || allSpecific.length) {
+    if (broad.length) {
+      out.push('**서랍 A · 큰 주제 (유입 그릇)**', '');
+      for (const item of broad) out.push(formatDrawerItemLine(item, crossMap));
+      out.push('');
+    }
+    if (specificSingle.length) {
+      out.push('**서랍 B-1 · 구체 단어·발음 (검색량 확인)**', '');
+      for (const item of specificSingle) out.push(formatDrawerItemLine(item, crossMap));
+      out.push('');
+    }
+    if (specificPhrases.length) {
+      out.push('**서랍 B-2 · 시청자 구문·고민 표현 (원문 직결)**', '');
+      for (const item of specificPhrases) out.push(formatDrawerItemLine(item, crossMap));
+      out.push('');
+    }
+    return out;
+  }
+
+  const topCross = Array.isArray(triage.crossCheck) ? triage.crossCheck.slice(0, 8) : [];
+  if (topCross.length) {
+    out.push('**스튜디오 교차 검증 상위 후보**', '');
+    for (const row of topCross) {
+      const matchLabel = row.match === 'both' ? '🔥검색+폭발' : row.match === 'feed_only' ? '⚡폭발전용' : row.match === 'search_only' ? '💎검색전용' : '후보';
+      const tierLabel = row.tier === 'harvest' ? '수확' : row.tier === 'explore' ? '탐색' : '휴식';
+      out.push(`- **${row.keyword}** [${tierLabel} · ${matchLabel}] (점수 ${row.priorityScore})`);
+    }
+    out.push('');
+  }
+  return out;
 }
 
 /** 기준선(현재 최고 기록): 형식·지표별로 우리가 지금까지 낸 최고와, 이를 넘으려면 필요한 값. 숫자는 baselines.json(scripts/baseline.mjs)이 계산한 것이다. */
@@ -589,26 +763,37 @@ export function renderKoreanTrends(store, trendComparison = null) {
   const gtSrc = store.sources?.googleTrendsKr;
   const ytSrc = store.sources?.youtubePopularKr;
   const ovSrc = store.sources?.overseasKoreanYt;
-  const statusOf = (s) => (!s ? '없음' : s.ok ? `정상(${s.count}건)` : (s.stale ? `이전 유지(${s.count}건, 실패: ${s.error || '오류'})` : `실패(${s.error || '오류'})`));
+  const statusOf = (s) => (!s ? '없음' : s.disabled ? '수집 중지(메모 보관)' : s.ok ? `정상(${s.count}건)` : (s.stale ? `이전 유지(${s.count}건, 실패: ${s.error || '오류'})` : `실패(${s.error || '오류'})`));
   const rolling = summarizeRollingTrends(store);
   const histNote = rolling.historyDays ? ` · 14일 누적 ${rolling.historyDays}일치(${rolling.firstDate}~${rolling.lastDate})` : '';
+  let trendNoiseExcluded = 0;
+  const keepTrend = (arr = []) => arr.filter((item) => {
+    if (isKoreanTrendNoise(item).noise) { trendNoiseExcluded += 1; return false; }
+    return true;
+  });
+  const recGt = keepTrend(rolling.recurringGoogle).slice(0, 6);
+  const recYt = keepTrend(rolling.recurringYoutube).slice(0, 6);
+  const gt = keepTrend(store.googleTrends || []).slice(0, 10);
+  const yt = keepTrend(store.youtubePopular || []).slice(0, 10);
   out.push(`확인 시각: ${day(store.collectedAt)} (${store.collectedAt || '측정 전'}) · 지역: ${store.region || 'KR'}${histNote} · Google Trends KR: ${statusOf(gtSrc)} · YouTube KR 인기 급상승: ${statusOf(ytSrc)} · 해외 한국 콘텐츠(YouTube US): ${statusOf(ovSrc)}.`);
+  if (trendNoiseExcluded > 0) {
+    out.push(`> 잡음 ${trendNoiseExcluded}건 제외 (게임·음악·스포츠·아이돌·시사 등 비영어 오락).`);
+  }
   out.push('트렌드는 "타거나 안 타거나" 이분법이 아니다. 매 기획 출발선에서 14절(소형 폭발 중기 화제)·계절 흐름과 함께 보며, 순수 본질부터 도입·예문 양념, 트렌드 입구+우리 원리, 트렌드 전면까지 **고정 비율 없이 AI가 유연하게 섞어 시험**한다. 채택·미채택 모두 비교 시트 `trendRef`(선택 자유 서술 `blend` 포함)에 남겨 7일 실측으로 배운다(외부 원본 클립 사용 시 `clipRights` 증빙 필수).', '');
 
-  if (rolling.recurringGoogle.length || rolling.recurringYoutube.length) {
+  if (recGt.length || recYt.length) {
     out.push('**최근 14일 지속·반복 화제 (2일 이상 등장)**', '');
-    for (const item of rolling.recurringGoogle.slice(0, 6)) { // allow-literal: 화면 표시 상한
+    for (const item of recGt) {
       const news = item.newsTitle ? ` — 보도: "${cut(item.newsTitle, 55)}" (${item.newsSource || '출처 없음'})` : '';
       out.push(`- [구글 ${item.daysCount}일 · ${item.firstSeen}~${item.lastSeen}] **${cut(item.keyword, 40)}** (${item.approxTraffic || '규모 미상'})${news}`);
     }
-    for (const v of rolling.recurringYoutube.slice(0, 6)) { // allow-literal: 화면 표시 상한
+    for (const v of recYt) {
       const views = v.viewCount == null ? '조회 미상' : `${Number(v.viewCount).toLocaleString('ko-KR')}회`;
       out.push(`- [유튜브 ${v.daysCount}일 · ${v.firstSeen}~${v.lastSeen}] 「${cut(v.title, 52)}」 (\`${v.videoId}\`) — ${v.channelTitle || '채널 미상'}, ${views}`);
     }
     out.push('');
   }
 
-  const gt = (store.googleTrends || []).slice(0, 10); // allow-literal: 화면 표시 상한
   if (gt.length) {
     out.push('**Google Trends 한국 급상승 검색어 (최신)**', '');
     for (const item of gt) {
@@ -619,7 +804,6 @@ export function renderKoreanTrends(store, trendComparison = null) {
     out.push('');
   }
 
-  const yt = (store.youtubePopular || []).slice(0, 10); // allow-literal: 화면 표시 상한
   if (yt.length) {
     out.push('**YouTube 한국 인기 급상승 동영상 (최신)**', '');
     for (const v of yt) {
@@ -629,7 +813,7 @@ export function renderKoreanTrends(store, trendComparison = null) {
     out.push('');
   }
 
-  const ov = (rolling.recentOverseas.length ? rolling.recentOverseas : (store.overseasKorean || [])).slice(0, 10); // allow-literal: 화면 표시 상한
+  const ov = ovSrc?.disabled ? [] : (rolling.recentOverseas.length ? rolling.recentOverseas : (store.overseasKorean || [])).slice(0, 10); // allow-literal: 화면 표시 상한
   if (ov.length) {
     out.push('**해외에서 뜨는 한국 콘텐츠 (YouTube US 최근 14일)**', '');
     for (const v of ov) {
@@ -665,14 +849,24 @@ export function renderKoreanTrends(store, trendComparison = null) {
   return out;
 }
 
-/** 스튜디오 조사 소형 채널 폭발 사례(data/youtube/studio-research.json) 요약. */
+/** 스튜디오 조사 소형(10만 미만) + 중형 보조(10만~30만) 채널 폭발 사례(data/youtube/studio-research.json) 요약. */
 export function summarizeStudioResearch(store, limitPerFormat = 8) {
   if (!store || !store.candidates || typeof store.candidates !== 'object') return null;
-  const list = Object.values(store.candidates).filter((c) => c && c.videoId && Number.isFinite(Number(c.studioFolds)));
-  const pick = (isShort) => list
+  let excludedCount = 0;
+  const filterPass = (mapObj) => Object.values(mapObj || {}).filter((c) => {
+    if (!c || !c.videoId || !Number.isFinite(Number(c.studioFolds))) return false;
+    if (!passesB({title: c.title, channelId: c.channelId}, store.channelId).pass) {
+      excludedCount += 1;
+      return false;
+    }
+    return true;
+  });
+  const list = filterPass(store.candidates);
+  const midList = filterPass(store.midTierCandidates || {});
+  const pickFrom = (arr, isShort, limit = limitPerFormat) => arr
     .filter((c) => (c.format === 'SHORTS' || c.isShort === true) === isShort)
     .sort((a, b) => (Number(b.studioFolds) - Number(a.studioFolds)) || ((Number(b.studioViews) || 0) - (Number(a.studioViews) || 0)))
-    .slice(0, limitPerFormat)
+    .slice(0, limit)
     .map((c) => ({
       videoId: c.videoId,
       title: c.title || c.videoId,
@@ -684,8 +878,12 @@ export function summarizeStudioResearch(store, limitPerFormat = 8) {
   return {
     updatedAt: store.updatedAt || null,
     totalCandidates: list.length,
-    shorts: pick(true),
-    longform: pick(false),
+    totalMidTier: midList.length,
+    excludedCount,
+    shorts: pickFrom(list, true),
+    longform: pickFrom(list, false),
+    midTierShorts: pickFrom(midList, true, 5),
+    midTierLongform: pickFrom(midList, false, 5),
   };
 }
 
@@ -695,8 +893,9 @@ export function renderStudioResearch(summary) {
     return [...out, '스튜디오 조사 목록 수집 전(`data/youtube/studio-research.json`).', ''];
   }
   const fmtNum = (n) => (n == null ? '측정 전' : Number(n).toLocaleString('ko-KR'));
-  out.push(`수집 시각: ${day(summary.updatedAt)} · 후보 ${summary.totalCandidates}편(유튜브 스튜디오 배수 \`studioFolds\`는 우리 \`outlierRatio\`와 정의가 달라 섞지 않는다).`);
-  out.push('연예인·화제 인물·예능 영어 영상은 원본 클립을 베끼지 않고 **우리 자체 해설·시각화로 재구성할 트렌드 씨앗**으로, 일반 소형 채널 폭발 영상은 **소재·질문·해결법 자체의 힘**을 참고하는 용도로 구분해 살핀다.', '');
+  const exNote = summary.excludedCount ? ` · 잡음 ${summary.excludedCount}편 제외` : '';
+  out.push(`수집 시각: ${day(summary.updatedAt)} · 후보 ${summary.totalCandidates}편(유튜브 스튜디오 배수 \`studioFolds\`는 우리 \`outlierRatio\`와 정의가 달라 섞지 않는다${exNote}).`);
+  out.push('초등·수능·예능 클립은 제외했고, 일반 소형 채널 폭발 영상에서 **소재·질문·해결법 자체의 힘**을 참고한다.', '');
   for (const [label, rows] of [['쇼츠 상위', summary.shorts], ['롱폼 상위', summary.longform]]) {
     if (!rows?.length) continue;
     out.push(`**${label}**`, '', '| 배수 | 구독자 | 조회수 | 채널 | 제목 |', '|---|---|---|---|---|');
@@ -704,6 +903,19 @@ export function renderStudioResearch(summary) {
       out.push(`| ${r.studioFolds}배 | ${fmtNum(r.studioSubscribers)}명 | ${fmtNum(r.studioViews)}회 | ${cell(cut(r.channelTitle, 18))} | ${cell(cut(r.title, 45))} (\`${r.videoId}\`) |`);
     }
     out.push('');
+  }
+  if (summary.totalMidTier > 0) {
+    out.push('**[보조 칸] 중형 영어 채널 폭발 사례 (구독 10만~30만 · 10배 이상)**', '');
+    for (const [label, rows] of [['중형 쇼츠', summary.midTierShorts], ['중형 롱폼', summary.midTierLongform]]) {
+      if (!rows?.length) continue;
+      out.push(`**${label}**`, '', '| 배수 | 구독자 | 조회수 | 채널 | 제목 |', '|---|---|---|---|---|');
+      for (const r of rows) {
+        out.push(`| ${r.studioFolds}배 | ${fmtNum(r.studioSubscribers)}명 | ${fmtNum(r.studioViews)}회 | ${cell(cut(r.channelTitle, 18))} | ${cell(cut(r.title, 45))} (\`${r.videoId}\`) |`);
+      }
+      out.push('');
+    }
+  } else {
+    out.push('**[보조 칸] 중형 영어 채널 (구독 10만~30만)**: 다음 스튜디오 수집(`npm run studio-research`)부터 자동 분리 저장됩니다.', '');
   }
   return out;
 }
@@ -862,35 +1074,44 @@ export function renderSpeechPatterns(patterns) {
   return out;
 }
 
-/** 대표님 1:1 발음 과외방 학습 기록(data/youtube/creator-study/*.json): 순수 개인 학습에서 나온 막힘·궁금증·말투 중 알짜만 슬로건대로 참고(강제 아님). */
-export function renderCreatorStudy(summary) {
+/** 대표님 1:1 발음 과외방 학습 기록(data/youtube/creator-study/*.json) 및 직접 고친 말 짝(narration-fix-pairs.json): 순수 개인 학습·수정에서 나온 알짜만 참고(강제 아님). */
+export function renderCreatorStudy(summary, fixPairs = []) {
+  const pairs = Array.isArray(fixPairs) ? fixPairs : [];
   const out = ['## 19. 대표님 1:1 과외방 학습 기록 (슬로건 참고용 · 강제 아님)', ''];
-  if (!summary || (!summary.fuzzyWords?.length && !summary.curiousQuestions?.length && !summary.openQuestions?.length && !summary.recentEdits?.length)) {
+  if ((!summary || (!summary.fuzzyWords?.length && !summary.curiousQuestions?.length && !summary.openQuestions?.length && !summary.recentEdits?.length)) && !pairs.length) {
     return [...out, '아직 대표님이 과외방에 남긴 질문·헷갈림·수정 기록이 없습니다(참고: `knowledge/creator-voice-card.md`).', ''];
   }
   out.push('기존 제작·승인 흐름과 분리된 개인 학습 기록이다. 매 편 기계적으로 다 넣지 않고, 3060 시청자 이해와 재미를 높이는 알짜만 골라 대본·고정 댓글·다음 편 소재에 녹인다(함께 참고: `knowledge/creator-voice-card.md`).', '');
-  if (summary.fuzzyWords?.length) {
+  if (pairs.length) {
+    out.push('**대표님이 직접 고친 말 짝 (고치기 전 → 고친 뒤 · 어색한 낱말 교체 참고, 전체 호흡·전개는 말하기 결 카드 5절 진행자 스타일 우선)**', '');
+    for (const p of pairs) {
+      const loc = `${p.sheetId || '시트'}${p.cutIndex != null ? ` · ${Number(p.cutIndex) + 1}번 장면` : ''}`;
+      out.push(`- [${loc}] “${cut(p.beforeSentence || p.before || '', 70)}” → **“${cut(p.afterSentence || p.after || '', 70)}”**`);
+    }
+    out.push('');
+  }
+  if (summary?.fuzzyWords?.length) {
     out.push('**대표님이 “아직 헷갈려요”로 남긴 핵심 단어**', '');
     for (const w of summary.fuzzyWords) {
       out.push(`- [${w.sheetId}] **${w.word}**${w.note ? ` — 체감: ${cut(w.note, 80)}` : ''}`);
     }
     out.push('');
   }
-  if (summary.curiousQuestions?.length) {
+  if (summary?.curiousQuestions?.length) {
     out.push('**대표님이 “나도 궁금해”로 고른 시청자 질문 (다음 편·고정 댓글 후보)**', '');
     for (const q of summary.curiousQuestions) {
       out.push(`- [${q.sheetId}] ${cut(q.q, 100)}${q.guess ? ` (대표님 생각: ${cut(q.guess, 60)})` : ''}`);
     }
     out.push('');
   }
-  if (summary.openQuestions?.length) {
+  if (summary?.openQuestions?.length) {
     out.push('**대표님이 직접 남긴 미해결 질문**', '');
     for (const q of summary.openQuestions) {
       out.push(`- [${q.sheetId}] ${cut(q.question, 110)}${q.hasAnswer ? ' (설명 있음)' : ' (선생님 답변 대기)'}`);
     }
     out.push('');
   }
-  if (summary.recentEdits?.length) {
+  if (summary?.recentEdits?.length) {
     out.push('**대표님이 직접 고친 문장 표현 (말투 참고)**', '');
     for (const e of summary.recentEdits) {
       out.push(`- [${e.sheetId} · ${e.cutIndex + 1}번 장면] “${cut(e.text, 90)}”`);
@@ -966,15 +1187,19 @@ export function renderPackagingCases(summary) {
   return out;
 }
 
-/** 21절: 최근 다룬 소재와 핵심 영어 단어(중복 방지용). */
-export function summarizeRecentTopics({historyEntries = [], catalogVideos = [], sheets = [], window = 15} = {}) {
-  const pool = [];
-  const seen = new Set();
-  const push = (key, label, title, sortAt) => {
-    if (!key || seen.has(key)) return;
-    seen.add(key);
-    const words = extractTopicEnglishWords(title);
-    pool.push({key, label: label || key, title: String(title || '').trim(), words, sortAt: String(sortAt || '')});
+/** 21절: 최근 다룬 소재와 핵심 영어·한국어 단어(중복 방지용). */
+export function summarizeRecentTopics({historyEntries = [], catalogVideos = [], sheets = [], videoIdToSlug = {}, window = 15} = {}) {
+  const byKey = new Map();
+  const push = (rawKey, label, title, sortAt) => {
+    if (!rawKey) return;
+    const groupKey = episodeGroupKey(rawKey) || episodeGroupKey(label) || rawKey;
+    const prev = byKey.get(groupKey);
+    const cleanTitle = String(title || '').trim();
+    const mergedText = prev ? `${prev.rawText} ${cleanTitle}` : cleanTitle;
+    const bestSort = prev && prev.sortAt > String(sortAt || '') ? prev.sortAt : String(sortAt || '');
+    const bestTitle = prev?.title?.length >= cleanTitle.length ? prev.title : cleanTitle;
+    const bestLabel = prev?.label || label || rawKey;
+    byKey.set(groupKey, {key: groupKey, label: bestLabel, title: bestTitle, rawText: mergedText, sortAt: bestSort});
   };
   for (const s of sheets || []) {
     const id = sheetIdOf(s);
@@ -988,9 +1213,14 @@ export function summarizeRecentTopics({historyEntries = [], catalogVideos = [], 
   }
   for (const v of catalogVideos || []) {
     if (v?.privacyStatus === 'private' && !v?.scheduledPublishAt) continue;
-    push(v?.videoId, v?.title ? cut(v.title, 20) : v?.videoId, v?.title || '', v?.scheduledPublishAt || v?.publishedAt);
+    const mappedSlug = videoIdToSlug[v?.videoId] || v?.videoFolder;
+    const rawKey = episodeGroupKey(mappedSlug) || v?.videoId;
+    push(rawKey, v?.title ? cut(v.title, 20) : v?.videoId, v?.title || '', v?.scheduledPublishAt || v?.publishedAt);
   }
-  const items = pool.sort((a, b) => b.sortAt.localeCompare(a.sortAt)).slice(0, window);
+  const items = [...byKey.values()]
+    .map((it) => ({...it, words: extractTopicKeywords(it.rawText)}))
+    .sort((a, b) => b.sortAt.localeCompare(a.sortAt))
+    .slice(0, window);
   const wordMap = new Map();
   for (const it of items) {
     for (const w of it.words) {
@@ -1007,17 +1237,17 @@ export function summarizeRecentTopics({historyEntries = [], catalogVideos = [], 
 }
 
 export function renderRecentTopics(summary) {
-  const out = ['## 21. 최근 다룬 소재·핵심 영어 단어 (중복 확인용)', ''];
+  const out = ['## 21. 최근 다룬 소재·핵심 영어 단어 (한글·영어 중복 확인용)', ''];
   if (!summary || !summary.items?.length) {
     return [...out, '최근 소재 이력이 없습니다.', ''];
   }
   if (summary.repeatedWords?.length) {
-    out.push(`**최근 ${summary.items.length}편 중 2회 이상 등장한 핵심 영어 단어**: ${summary.repeatedWords.map((r) => `\`${r.word}\`(${r.hits.length}편: ${r.hits.slice(0, 4).join(', ')})`).join(', ')}`, '');
+    out.push(`**최근 ${summary.items.length}편 중 2회 이상 등장한 핵심 키워드**: ${summary.repeatedWords.map((r) => `\`${r.word}\`(${r.hits.length}편: ${r.hits.slice(0, 4).join(', ')})`).join(', ')}`, '');
   } else {
-    out.push(`최근 ${summary.items.length}편 안에서 2회 이상 겹친 핵심 영어 단어는 없습니다.`, '');
+    out.push(`최근 ${summary.items.length}편 안에서 2회 이상 겹친 핵심 키워드는 없습니다.`, '');
   }
   for (const it of summary.items.slice(0, 10)) {
-    const wText = it.words.length ? ` [단어: ${it.words.slice(0, 6).join(', ')}]` : '';
+    const wText = it.words.length ? ` [키워드: ${it.words.slice(0, 6).join(', ')}]` : '';
     out.push(`- **${it.label}**: ${cut(it.title, 70)}${wText}`);
   }
   out.push('');
@@ -1058,6 +1288,18 @@ export function buildFromProject(projectDir, now = new Date()) {
   const loadedSheets = loadSheets();
   const casesLib = loadCases(join(dataDir, 'packaging-cases.json'));
   const historyEntries = readJson(join(dataDir, 'idea-board-history.json'), {entries: []}).entries || [];
+  const fixPairs = readJson(join(dataDir, 'narration-fix-pairs.json'), {pairs: []}).pairs || [];
+  const videoIdToSlug = {};
+  const pkgRoot = join(projectDir, 'output', 'upload-packages');
+  if (existsSync(pkgRoot)) {
+    for (const d of readdirSync(pkgRoot, {withFileTypes: true})) {
+      if (!d.isDirectory()) continue;
+      for (const sf of ['status.json', 'shorts-status.json']) {
+        const st = readJson(join(pkgRoot, d.name, sf), null);
+        if (st?.videoId) videoIdToSlug[st.videoId] = d.name;
+      }
+    }
+  }
   const caseByVideoId = new Map((casesLib.cases || []).filter((c) => c?.videoId && c?.id).map((c) => [c.videoId, c.id]));
   const range = analytics.range ? `${analytics.range.startDate}~${analytics.range.endDate}` : null;
   return {
@@ -1065,6 +1307,7 @@ export function buildFromProject(projectDir, now = new Date()) {
     freshness: {catalogSyncedAt: catalog.syncedAt || null, analyticsRange: range, audienceDnaUpdatedAt: dna.updatedAt || null},
     comparisons: Object.fromEntries(['LONGFORM', 'SHORTS'].map((format) => [format, compareOurVideos({catalogVideos: videos, views7d, reach, performance, format, now})])),
     searchTerms: analytics.searchTerms || [],
+    trafficSources: summarizeTrafficSources(analytics.trafficSources || []),
     viewerComments: recentViewerComments(comments.commentsByVideo || {}, titles, now),
     allViewerComments,
     audience: rankAudienceNeeds(dna.entries || []),
@@ -1086,8 +1329,10 @@ export function buildFromProject(projectDir, now = new Date()) {
     pitchLog: summarizePitchLog(readJson(join(dataDir, 'pitch-log.json'), null)),
     speechPatterns: readJson(join(dataDir, 'speech-patterns.json'), null),
     creatorStudy: summarizeCreatorStudy(join(dataDir, 'creator-study')),
+    narrationFixPairs: fixPairs.slice(-8).reverse(),
     packagingCases: summarizePackagingCases(casesLib, loadedSheets),
-    recentTopics: summarizeRecentTopics({historyEntries, catalogVideos: videos, sheets: loadedSheets}),
+    recentTopics: summarizeRecentTopics({historyEntries, catalogVideos: videos, sheets: loadedSheets, videoIdToSlug}),
+    keywordTriage: readJson(join(dataDir, 'keyword-triage.json'), null),
     titles,
     transformSheets: loadedSheets.map((t) => ({sheetId: sheetIdOf(t), sourceVideoId: t.sourceVideoId, topic: t.topic, status: t.status, stage: sheetStage(t), resultsCount: (t.results || []).length, format: t.format, borrowedCount: (t.borrowed || []).length + (t.references || []).length, rejectedCount: (t.rejected || []).length, audienceBridge: t.audienceBridge || null, seriesPremise: t.seriesPremise || null})),
   };

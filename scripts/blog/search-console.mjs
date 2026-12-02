@@ -11,7 +11,9 @@ import {getBlogAccessToken} from './google-auth.mjs';
 
 export const SITE = 'sc-domain:d40m.com';
 export const BLOG_HOST = 'tech.d40m.com';
+export const ENGLISH_BLOG_HOST = 'english.d40m.com';
 const OUT_FILE = 'search-console.json';
+export const ENGLISH_OUT_FILE = 'english-search-console.json';
 const RANGE_DAYS = 28; // allow-literal: 서치 콘솔 기본 보고 기간과 같은 28일
 const ROW_LIMIT = 1000; // allow-literal: 한 번에 받을 검색어×주소 줄 수(글이 적은 지금은 충분)
 const DAY_MS = 86_400_000; // allow-literal: 하루 밀리초
@@ -41,7 +43,7 @@ async function postJson(url, body, {token, fetchImpl}) {
   return json;
 }
 
-const pageFilter = [{filters: [{dimension: 'page', operator: 'contains', expression: BLOG_HOST}]}];
+const makePageFilter = (host) => [{filters: [{dimension: 'page', operator: 'contains', expression: host}]}];
 
 /** 검색어×주소 실적 줄을 정리한다. 서치 콘솔이 준 숫자만 쓴다. */
 export function toQueryRows(rows) {
@@ -82,12 +84,15 @@ async function inspect(url, deps) {
   }
 }
 
-/** 수집해서 data/blog/search-console.json에 쓰고 결과를 돌려준다. */
+/** 수집해서 data/blog/search-console.json(또는 지정 파일)에 쓰고 결과를 돌려준다. */
 export async function collectSearchConsole({
   projectDir = process.cwd(),
   now = Date.now(),
   fetchImpl = globalThis.fetch,
   getToken = getBlogAccessToken,
+  host = BLOG_HOST,
+  postsFile = 'tech-posts.json',
+  outFile = OUT_FILE,
 } = {}) {
   const blogDir = path.join(projectDir, 'data', 'blog');
   const tok = await getToken({projectDir, fetchImpl});
@@ -95,7 +100,7 @@ export async function collectSearchConsole({
   if (!token) throw new Error('블로그 구글 토큰을 받지 못했습니다(node scripts/blog/google-auth.mjs login).');
   const deps = {token, fetchImpl};
   const range = rangeFor(now);
-  const base = {...range, dataState: 'all', dimensionFilterGroups: pageFilter, rowLimit: ROW_LIMIT};
+  const base = {...range, dataState: 'all', dimensionFilterGroups: makePageFilter(host), rowLimit: ROW_LIMIT};
 
   const [queryRes, pageRes] = await Promise.all([
     postJson(QUERY_URL, {...base, dimensions: ['query', 'page']}, deps),
@@ -103,7 +108,7 @@ export async function collectSearchConsole({
   ]);
 
   let posts = [];
-  try { posts = JSON.parse(await readFile(path.join(blogDir, 'tech-posts.json'), 'utf8')); } catch { posts = []; }
+  try { posts = JSON.parse(await readFile(path.join(blogDir, postsFile), 'utf8')); } catch { posts = []; }
   const inspections = new Map();
   for (const p of posts) if (p?.url) inspections.set(p.url, await inspect(p.url, deps));
 
@@ -112,7 +117,7 @@ export async function collectSearchConsole({
   const result = {
     collectedAt: new Date(now).toISOString(),
     site: SITE,
-    host: BLOG_HOST,
+    host,
     range,
     totals: {
       clicks: pages.reduce((a, p) => a + p.clicks, 0),
@@ -121,8 +126,18 @@ export async function collectSearchConsole({
     pages,
     queries,
   };
-  await writeFile(path.join(blogDir, OUT_FILE), `${JSON.stringify(result, null, 2)}\n`);
+  await writeFile(path.join(blogDir, outFile), `${JSON.stringify(result, null, 2)}\n`);
   return result;
+}
+
+/** 영어 블로그(english.d40m.com) 서치 콘솔 실적·색인을 수집한다. */
+export function collectEnglishSearchConsole(opts = {}) {
+  return collectSearchConsole({
+    ...opts,
+    host: ENGLISH_BLOG_HOST,
+    postsFile: 'english-posts.json',
+    outFile: ENGLISH_OUT_FILE,
+  });
 }
 
 /** 색인된 글 수(구글 판정 PASS). */
@@ -133,12 +148,20 @@ export function indexedCount(sc) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     if (process.argv[2] !== 'collect') {
-      console.log('사용법: node scripts/blog/search-console.mjs collect');
+      console.log('사용법: node scripts/blog/search-console.mjs collect [--english|--all]');
     } else {
-      const sc = await collectSearchConsole();
-      console.log(`기간 ${sc.range.startDate}~${sc.range.endDate} · 노출 ${sc.totals.impressions} · 클릭 ${sc.totals.clicks} · 색인 ${indexedCount(sc)}/${sc.pages.length}편`);
-      for (const p of sc.pages) console.log(`- ${p.url} | 노출 ${p.impressions} · 클릭 ${p.clicks} | ${p.index?.coverageState || p.index?.error || '색인 상태 없음'}`);
-      for (const q of sc.queries.slice(0, 20)) console.log(`  "${q.query}" → ${q.page} | 노출 ${q.impressions} · 클릭 ${q.clicks} · 순위 ${q.position?.toFixed?.(1) ?? '?'}`); // allow-literal: 보여 줄 줄 수
+      const args = new Set(process.argv.slice(3));
+      const targets = args.has('--all')
+        ? [() => collectSearchConsole(), () => collectEnglishSearchConsole()]
+        : args.has('--english')
+          ? [() => collectEnglishSearchConsole()]
+          : [() => collectSearchConsole()];
+      for (const run of targets) {
+        const sc = await run();
+        console.log(`[${sc.host}] 기간 ${sc.range.startDate}~${sc.range.endDate} · 노출 ${sc.totals.impressions} · 클릭 ${sc.totals.clicks} · 색인 ${indexedCount(sc)}/${sc.pages.length}편`);
+        for (const p of sc.pages) console.log(`- ${p.url} | 노출 ${p.impressions} · 클릭 ${p.clicks} | ${p.index?.coverageState || p.index?.error || '색인 상태 없음'}`);
+        for (const q of sc.queries.slice(0, 20)) console.log(`  "${q.query}" → ${q.page} | 노출 ${q.impressions} · 클릭 ${q.clicks} · 순위 ${q.position?.toFixed?.(1) ?? '?'}`); // allow-literal: 보여 줄 줄 수
+      }
     }
   } catch (err) {
     console.error(`서치 콘솔 수집 실패: ${err.message}`);

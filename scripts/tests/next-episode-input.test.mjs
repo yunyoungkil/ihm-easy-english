@@ -327,7 +327,7 @@ test('14~17절(2026-11-23): 스튜디오 소형 폭발·키워드 포화도·시
 });
 
 test('연결 1·3·4(2026-12-01): 7절 채널 다양화·썸네일 시각과 20절(사례집)·21절(기출 단어)이 렌더링된다', async () => {
-  const {summarizeOutlierPool, summarizePackagingCases, summarizeRecentTopics} = await import('../next-episode-input.mjs');
+  const {summarizeOutlierPool, summarizePackagingCases, summarizeRecentTopics, summarizeTrafficSources} = await import('../next-episode-input.mjs');
   const reports = [
     {videoId: 'USED_CH_A', outlierRatio: 200, ratioMethod: 'peer-median-views-v2', ratioStatus: 'ok', meta: {title: '이미 쓴', channelId: 'CHA', channelTitle: '채널A', durationSeconds: 40}, pacing: {}, analysis: {}},
     {videoId: 'NEW_CHA_1', outlierRatio: 90, ratioMethod: 'peer-median-views-v2', ratioStatus: 'ok', meta: {title: '같은채널A1', channelId: 'CHA', channelTitle: '채널A', durationSeconds: 40}, pacing: {}, analysis: {}},
@@ -351,13 +351,23 @@ test('연결 1·3·4(2026-12-01): 7절 채널 다양화·썸네일 시각과 20�
       {episodeSlug: 'ep40', episodeLabel: 'EP40', topic: '영국식 chocolate 발음', producedAt: '2026-11-30'},
     ],
   });
+  const trafficSources = summarizeTrafficSources([
+    {insightTrafficSourceType: 'SHORTS', views: 7143, estimatedMinutesWatched: 1463},
+    {insightTrafficSourceType: 'YT_SEARCH', views: 633, estimatedMinutesWatched: 139},
+  ]);
   const md = renderNextEpisodeInput({
     generatedAt: now.toISOString(),
     comparisons: {},
+    trafficSources,
     outlierPool: pool,
     packagingCases: casesSum,
     recentTopics: topicsSum,
+    narrationFixPairs: [
+      {sheetId: 'ep40-shorts-uk-us-chocolate', cutIndex: 4, beforeSentence: '넘기고,', afterSentence: '발음하고,'},
+    ],
   });
+  assert.ok(md.includes('### 채널 유입 경로') && md.includes('쇼츠 피드'));
+  assert.ok(md.includes('대표님이 직접 고친 말 짝') && md.includes('발음하고,'));
   assert.ok(md.includes('썸네일 화면: 큰 빨간 화살표와 노란 글자'));
   assert.ok(md.includes('## 20. 썸네일·제목 사례집 현황'));
   assert.ok(md.includes('case:c-new'));

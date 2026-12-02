@@ -30,6 +30,22 @@ const FETCH_TIMEOUT_MS = 15000; // allow-literal: 외부 요청 제한 시간(ms
 const DAY_MS = 24 * 60 * 60 * 1000; // allow-literal: 하루(ms)
 const KST_OFFSET_MS = 9 * 60 * 60 * 1000; // allow-literal: KST UTC+9
 
+const TREND_NOISE_CAT_IDS = new Set(['10', '20', '17']); // 10=음악, 20=게임, 17=스포츠
+const TREND_NOISE_TEXT_RE = /예고편|티저|\b(mv|m\/v|teaser|trailer|official\s*video|kpop|k-pop|bts|lisa|katseye|bigbang|marvel|cosplay|fancam|asmr|vlog|mukbang|nasdaq|fifa|u-17|lol|lck)\b|라이브|직캠|팬캠|하이라이트|월드컵|축구|야구|농구|주가|나스닥|비트코인|건강보험|변리사|법관|주차|공단|로또|먹방|브이로그|코스프레|아이돌|팝콘/i;
+
+/** 국내·해외 트렌드 항목이 영어 학습/3060 연결과 무관한 명백한 잡음인지 판정한다. */
+export function isKoreanTrendNoise(item) {
+  if (!item || typeof item !== 'object') return {noise: true, reason: '빈 항목'};
+  if (item.categoryId && TREND_NOISE_CAT_IDS.has(String(item.categoryId))) {
+    return {noise: true, reason: '게임·음악·스포츠 카테고리'};
+  }
+  const text = `${item.keyword || ''} ${item.title || ''} ${item.channelTitle || ''}`.trim();
+  if (TREND_NOISE_TEXT_RE.test(text)) {
+    return {noise: true, reason: '비영어 오락·스포츠·시사 잡음'};
+  }
+  return {noise: false, reason: null};
+}
+
 export function toKstDate(dateInput = new Date()) {
   const ms = new Date(dateInput).getTime();
   if (!Number.isFinite(ms)) return null;
@@ -307,6 +323,7 @@ export async function collectKoreanTrends({
   maxYoutubeResults = DEFAULT_MAX_YOUTUBE_RESULTS,
   maxOverseasResults = DEFAULT_MAX_OVERSEAS_RESULTS,
   retentionDays = HISTORY_RETENTION_DAYS,
+  includeOverseas = true,
 } = {}) {
   const nowDate = new Date(now);
   const nowIso = nowDate.toISOString();
@@ -379,7 +396,17 @@ export async function collectKoreanTrends({
   // 3) 해외에서 뜨는 한국 콘텐츠 YouTube API (search.list 100 units + videos.list 1 unit)
   let ovResult;
   let ovItems = null;
-  if (!resolvedKey) {
+  if (!includeOverseas) {
+    ovItems = [];
+    ovResult = {
+      ok: false,
+      disabled: true,
+      fetchedAt: prev?.sources?.overseasKoreanYt?.fetchedAt ?? null,
+      count: 0,
+      stale: false,
+      error: '수집 중지(2026-12-02 사용자 결정)',
+    };
+  } else if (!resolvedKey) {
     ovResult = {
       ok: false,
       fetchedAt: prev?.sources?.overseasKoreanYt?.fetchedAt ?? null,
@@ -482,7 +509,7 @@ export async function collectKoreanTrends({
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  const r = await collectKoreanTrends();
+  const r = await collectKoreanTrends({includeOverseas: process.argv.includes('--with-overseas')});
   console.log(JSON.stringify(r, null, 2));
   if (!r.ok) process.exitCode = 1;
 }

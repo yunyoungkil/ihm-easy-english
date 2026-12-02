@@ -1183,3 +1183,24 @@ test('방식 2 상시 3편 버퍼 유지: 3편 차면 buffer-full로 쉬고, 2�
     assert.equal(rSecond.outcome, 'buffer-full');
   });
 });
+
+test('runTechOnce: 글쓰기 전 0.1초 방화벽이 출처 누락 또는 기발행 중복 주제를 runWriter 호출 전에 차단한다', async () => {
+  await withProject(async (projectDir, blogDir) => {
+    const noSourceTopic = { ...makeTopic('missing-source'), sourceHints: [] };
+    await writeFile(path.join(blogDir, 'tech-queue.json'), JSON.stringify([noSourceTopic]));
+    const d1 = makeBaseDeps();
+    const r1 = await runTechOnce({projectDir, now: KST_WED_2AM, deps: d1.deps});
+    assert.equal(r1.outcome, 'firewall-blocked');
+    assert.equal(d1.calls.runWriter, 0);
+
+    await writeFile(
+      path.join(blogDir, 'tech-posts.json'),
+      JSON.stringify([{date: '2026-11-20', topicId: 'dup-topic', title: '중복 주제 테스트', url: 'u1', postId: '1'}]),
+    );
+    await writeFile(path.join(blogDir, 'tech-queue.json'), JSON.stringify([makeTopic('dup-topic')]));
+    const d2 = makeBaseDeps();
+    const r2 = await runTechOnce({projectDir, now: KST_WED_2AM, deps: d2.deps});
+    assert.equal(r2.outcome, 'firewall-blocked');
+    assert.equal(d2.calls.runWriter, 0);
+  });
+});

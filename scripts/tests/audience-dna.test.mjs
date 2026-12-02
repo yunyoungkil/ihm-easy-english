@@ -2,7 +2,7 @@
 // 서버의 댓글 분석과 합친 아웃라이어 리포트가 같은 규칙(scripts/audience-dna.mjs)을 쓴다.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mergeAudienceDna} from '../audience-dna.mjs';
+import {classifyAudienceDnaEntry, cleanAudienceDnaStore, mergeAudienceDna} from '../audience-dna.mjs';
 
 const now = '2026-11-12T00:00:00.000Z';
 const later = '2026-11-13T00:00:00.000Z';
@@ -34,4 +34,22 @@ test('최대 개수를 넘으면 많이 나온 것, 같으면 최근 것을 남�
   store = mergeAudienceDna(store, [e('question', '하나', 'v2')], later, {max: 2});
   store = mergeAudienceDna(store, [e('question', '셋', 'v3')], later, {max: 2});
   assert.deepEqual(store.entries.map((x) => x.text), ['하나', '셋']);
+});
+
+test('classifyAudienceDnaEntry & cleanAudienceDnaStore: 잡담·전화영어·옛 AI 창작 질문은 삭제하고 구체 소재와 도입 공감을 분리한다', () => {
+  assert.equal(classifyAudienceDnaEntry({text: '바탕화면 흰색이라 좋아요를 못찾겠네요'}).bucket, 'exclude');
+  assert.equal(classifyAudienceDnaEntry({text: '전화영어 수다만 떨다가 끝나버려요'}).bucket, 'exclude');
+  assert.equal(classifyAudienceDnaEntry({text: '내 뇌의 한국어 언어팩을 교체하는 1일 10분 루틴'}).bucket, 'exclude');
+  assert.equal(classifyAudienceDnaEntry({text: 'asked 발음에서 ㅋ에서 ㄷ로 넘어가는 게 어려워요 💬'}).bucket, 'specific');
+  assert.equal(classifyAudienceDnaEntry({text: '나이가 들면서 영어가 안 들려 답답해요'}).bucket, 'empathy');
+
+  const cleaned = cleanAudienceDnaStore({
+    entries: [
+      e('question', '바탕화면 흰색이라 좋아요를 못찾겠네요', 'v1'),
+      e('painPoint', '전화영어 수다만 떨다가 끝나버려요', 'v2'),
+      e('painPoint', 'asked 발음 혀 꼬임 💬', 'v3'),
+    ],
+  }, later);
+  assert.deepEqual(cleaned.entries.map((x) => x.text), ['asked 발음 혀 꼬임 💬']);
+  assert.equal(cleaned.excludedLog.length, 2);
 });

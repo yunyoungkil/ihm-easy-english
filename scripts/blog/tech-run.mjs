@@ -19,7 +19,7 @@ import {
   shiftQueue,
   writePause,
 } from './blog-store.mjs';
-import {checkRenderedHtml, checkTechPost} from './check-post.mjs';
+import {checkRenderedHtml, checkTechPost, runBlogPreWriteFirewall} from './check-post.mjs';
 import {produceHero} from './hero-stage.mjs';
 import {deeplink, searchProducts} from './coupang-partners.mjs';
 import {getBlogAccessToken} from './google-auth.mjs';
@@ -272,6 +272,7 @@ function buildDeps(deps = {}) {
     deeplink,
     checkTechPost,
     checkRenderedHtml,
+    runBlogPreWriteFirewall,
     renderPostHtml,
     publishToBlogger,
     publishDraft,
@@ -491,6 +492,22 @@ export async function runTechOnce({
     if (resumed) {
       draft = resumed;
     } else {
+      const fw = d.runBlogPreWriteFirewall({
+        html: topic?.referenceHtml || topic?.referenceText || '',
+        topic: topicId,
+        keyword: topic?.targetKeyword || topic?.searchQuery || topic?.title || '',
+        sourceHints: topic?.sourceHints || [],
+        existingSlugsOrTopics: posts.flatMap((p) => [p?.topicId, p?.title]).filter(Boolean),
+      });
+      if (!fw.ok) {
+        return recordAndReturn({
+          date,
+          startedAt,
+          outcome: 'firewall-blocked',
+          topicId,
+          reasons: fw.errors,
+        });
+      }
       const exe = d.resolveClaudeExe();
       const recentBriefs = posts.slice(-5).map((p) => p?.hero?.brief).filter(Boolean); // allow-literal: 설계 C절 최근 설계도 5개
       const prompt = await d.buildWriterPrompt(topic, {posts, draftPath: relDraftPath, recentBriefs, now});

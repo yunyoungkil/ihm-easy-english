@@ -5,28 +5,38 @@ markmap:
 ---
 
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
-# 전체 운영 연결 지도 (2026-12-02 00:34 KST)
+# 전체 운영 연결 지도 (2026-12-03 01:43 KST)
 
 ## 유튜브 흐름 (Y1~Y6 + 3대 검수)
 ### 🟢 정상 · Y1 매일 자동 수집
 - 언제 켜짐: 매일 새벽 자동 루프(또는 수동 실행) 시 자동 실행
 - 승인·자동: 완전 자동 (실패 시 아침 브리핑 경고)
+- 반영된 논의 결정 (3)
+  - [🟢 가동] ① 네이버·구글 조사 → AI 3칸 잡음 제거(통과·보류·제외) — 유튜브 5소스(네이버 실측 35건·댓글·영어 서치 콘솔 매일 루프 포함)·3단계 분류(유지 39/보류 2/제외 11)·2서랍(A 11/B 28) 가동 중
+  - [🟢 가동] ② 스튜디오 두 갈래 교차 판정(겹침·폭발·검색) → 수확·탐색·휴식 3칸 기획 — 기획 입력 22절(2서랍·네이버 실측) + 기획 지침서 4가지 통과 검증 가동 · 주제 검색 소량 검증/커뮤니티 시험은 자율 적용
+  - [🟢 가동] 경쟁 키워드·시너지 핵심 1줄 전달 — 기획 입력서 자동 출력 가동 중 (검색어 3곳 분담 12/14 대기)
 - 붙는 스킬: 없음 (코드/규칙 직접 실행)
-- 돌아가는 도구 (4)
+- 돌아가는 도구 (6)
   - 매일 자동 루프 (`scripts/daily-loop.mjs`)
+  - 키워드 3칸·2서랍·네이버 실측 (`scripts/keyword-triage.mjs`)
+  - 네이버 월 검색량 실측 (`scripts/blog/keyword-volume.mjs`)
   - 다음 기획 입력 생성 (`scripts/next-episode-input.mjs`)
-  - 트렌드 수집 (`scripts/korean-trends.mjs`)
+  - 국내 트렌드 수집(잡음 차단) (`scripts/korean-trends.mjs`)
   - 사례집 자동 수집 (`scripts/collect-packaging-cases.mjs`)
-- 끌어오는 데이터 (입력 3 · 출력 9)
+- 끌어오는 데이터 (입력 6 · 출력 10)
   - 입력: 채널 영상 목록 (`data/youtube/catalog.json`)
   - 입력: 경쟁 채널·키워드 (`data/youtube/market-demand.json`)
   - 입력: 이웃 채널 사례 출처 (`data/youtube/packaging-case-sources.json`)
+  - 입력: 시청자 댓글 고민 (`data/youtube/audience-dna.json`)
+  - 입력: 채널 검색어·유입 실측 (`data/youtube/analytics-latest.json`)
+  - 입력: 영어 블로그 구글 실측 (`data/blog/english-search-console.json`)
   - 출력: 최신 조회·유입·검색어 (`data/youtube/analytics-latest.json`)
   - 출력: 스튜디오 28일·90일 지표 (`data/youtube/studio-metrics.json`)
   - 출력: 공개 첫 7일 노출·클릭률 (`data/youtube/studio-first7d.json`)
   - 출력: A/B 테스트 실행 목록 (`data/youtube/studio-ab-tests.json`)
   - 출력: 스튜디오 조사 우수 후보 (`data/youtube/studio-research.json`)
-  - 출력: 국내·해외 한국 화제 14일 (`data/youtube/korean-trends.json`)
+  - 출력: 국내 화제 14일(해외 중지·잡음 차단) (`data/youtube/korean-trends.json`)
+  - 출력: 키워드 3칸·2서랍·네이버 실측 (`data/youtube/keyword-triage.json`)
   - 출력: 썸네일·제목 사례집 (`data/youtube/packaging-cases.json`)
   - 출력: 다음 기획 입력 요약 1장 (`data/youtube/next-episode-input.md`)
   - 출력: 매일 루프 실행 기록 (`data/youtube/daily-loop.json`)
@@ -38,16 +48,28 @@ markmap:
 ### 🟢 정상 · Y2 기획·소재 고르기
 - 언제 켜짐: 새 에피소드 기획을 시작할 때
 - 승인·자동: AI 제안 후 대표님 소재 선택
+- 검수 세부 항목 (3)
+  - 기획 전 0.1초 방화벽 (기획 입력 22절 상단 48h 신선도 자동 점검 가동)
+  - 2서랍 자유 조립(서랍 A 큰 주제 · 서랍 B 구체 소재) + 수확·탐색·휴식 3칸 확인
+  - 소재 후보 4가지 통과 검증(2초 포장 · 3층 확장 · 첫 15초 즉각 증명 · 과거 실패 대조)
+- 반영된 논의 결정 (5)
+  - [🟢 가동] ② 스튜디오 두 갈래 교차 판정(겹침·폭발·검색) → 수확·탐색·휴식 3칸 기획 — 기획 입력 22절(2서랍·네이버 실측) + 기획 지침서 4가지 통과 검증 가동 · 주제 검색 소량 검증/커뮤니티 시험은 자율 적용
+  - [🟢 가동] 🛡️ 유튜브 기획 전 0.1초 방화벽(신선도·중복·분류 누락) — 기획 입력 22절 상단 48시간 신선도 + 기출 중복 59건 방화벽 자동 점검 가동 중
+  - [🟢 가동] 경쟁 키워드·시너지 핵심 1줄 전달 — 기획 입력서 자동 출력 가동 중 (검색어 3곳 분담 12/14 대기)
+  - [🟡 예정] 커뮤니티 반응 다음 기획 되먹임 — 투표·댓글 반응 → 다음 기획 되먹임 연결 예정
+  - [🟢 가동] 큰 변경 전 논의 과정 먼저 올리기 — AGENTS.md 반영 · 완료 시 전체 지도 자동 전파
 - 붙는 스킬 (1)
   - episode-planning (`.agents/skills/episode-planning/SKILL.md`)
-- 돌아가는 도구 (2)
+- 돌아가는 도구 (3)
   - 경쟁·시장 수요 (`scripts/market-demand.mjs`)
+  - 기획 전 0.1초 방화벽(22절 신선도 자동 점검) (`scripts/keyword-triage.mjs`)
   - 피치 기록 (`scripts/pitch-log.mjs`)
-- 끌어오는 데이터 (입력 7 · 출력 2)
+- 끌어오는 데이터 (입력 8 · 출력 2)
   - 입력: 다음 기획 입력 1장 (`data/youtube/next-episode-input.md`)
+  - 입력: 키워드 3칸·2서랍·네이버 실측 (`data/youtube/keyword-triage.json`)
   - 입력: 경쟁 채널·기회 점수 (`data/youtube/market-demand.json`)
   - 입력: 시청자 댓글 고민 순위 (`data/youtube/audience-dna.json`)
-  - 입력: 국내·해외 한국 화제 (`data/youtube/korean-trends.json`)
+  - 입력: 국내 화제 14일(잡음 차단) (`data/youtube/korean-trends.json`)
   - 입력: 스튜디오 조사 후보 (`data/youtube/studio-research.json`)
   - 입력: 기출 소재·단어 이력 (`data/youtube/idea-board-history.json`)
   - 입력: 피치 채택·폐기 이력 (`data/youtube/pitch-log.json`)
@@ -61,6 +83,8 @@ markmap:
 ### 🟢 정상 · Y3 비교 시트·대본 작성
 - 언제 켜짐: 소재 확정 후 제목·썸네일·대본을 잡을 때
 - 승인·자동: 초안 작성 (Y3-검수 통과 후 승인 요청)
+- 반영된 논의 결정 (1)
+  - [🟢 가동] 경쟁 키워드·시너지 핵심 1줄 전달 — 기획 입력서 자동 출력 가동 중 (검색어 3곳 분담 12/14 대기)
 - 붙는 스킬 (1)
   - episode-planning (`.agents/skills/episode-planning/SKILL.md`)
 - 돌아가는 도구 (2)
@@ -96,6 +120,8 @@ markmap:
   - 백지 눈 7가지 기준 1회 검수 (blind-review)
   - 트렌드 검토(trendRef) 기록 확인
   - 대표님 비교 시트 최종 승인
+- 반영된 논의 결정 (1)
+  - [🟡 예정] ④ 검수·7일 수확/휴식 되먹임 + 영어 블로그 검색 성과 유튜브 역제안 — 12/07~12/14 정산·색인 축적 후 자동 되먹임 연결 예정
 - 붙는 스킬 (2)
   - slop-rewrite (71규칙) (`.agents/skills/slop-rewrite/SKILL.md`)
   - blind-review (백지 눈 1회) (`.agents/skills/blind-review/SKILL.md`)
@@ -148,6 +174,8 @@ markmap:
   - 금지어·화면 글자 레이아웃 검사
   - HyperFrames 구조 검사 (hyperframes check)
   - 대표님 명시 승인 후 최종 렌더
+- 반영된 논의 결정 (1)
+  - [🟡 예정] ④ 검수·7일 수확/휴식 되먹임 + 영어 블로그 검색 성과 유튜브 역제안 — 12/07~12/14 정산·색인 축적 후 자동 되먹임 연결 예정
 - 붙는 스킬: 없음 (코드/규칙 직접 실행)
 - 돌아가는 도구 (4)
   - 워터마크 4모서리 확인 (`scripts/watermark-crop.mjs`)
@@ -169,6 +197,8 @@ markmap:
   - AI 사용 표시(containsSyntheticMedia: true) 확인
   - 형식별 기본 재생목록 연결 확인
   - 대표님 최종 업로드 승인
+- 반영된 논의 결정 (1)
+  - [🟡 예정] ④ 검수·7일 수확/휴식 되먹임 + 영어 블로그 검색 성과 유튜브 역제안 — 12/07~12/14 정산·색인 축적 후 자동 되먹임 연결 예정
 - 붙는 스킬: 없음 (코드/규칙 직접 실행)
 - 돌아가는 도구 (2)
   - 시트→패키지+목차 시간 대조 (`scripts/package-from-sheet.mjs`)
@@ -200,6 +230,8 @@ markmap:
 ### 🟢 정상 · Y6 7일·28일 성과 정산
 - 언제 켜짐: 영상 공개 후 7일·28일이 지났을 때 (매일 루프·정산 스킬)
 - 승인·자동: 실측 숫자 정산 후 Y2 기획 입력·기준선으로 자동 되먹임
+- 반영된 논의 결정 (1)
+  - [🟡 예정] ④ 검수·7일 수확/휴식 되먹임 + 영어 블로그 검색 성과 유튜브 역제안 — 12/07~12/14 정산·색인 축적 후 자동 되먹임 연결 예정
 - 붙는 스킬 (1)
   - performance-settlement (`.agents/skills/performance-settlement/SKILL.md`)
 - 돌아가는 도구 (4)
@@ -221,10 +253,13 @@ markmap:
   - 규칙 세 층 (`knowledge/rule-tiers.md`)
 - 현재 상태: 정상 연결·가동 중
 
-## 블로그 흐름 (B1~B4 + 2중 검수)
+## 가전 블로그 흐름 (B1~B4 + 2중 검수)
 ### 🟢 정상 · B1 블로그 주제·검색량 보충
 - 언제 켜짐: 블로그 대기열이 6개 미만으로 줄거나 새 주제를 넣을 때
 - 승인·자동: 검색 수요·구글 색인 실측 확인 후 대기열 추가
+- 반영된 논의 결정 (2)
+  - [🟢 가동] ① 네이버·구글 조사 → AI 3칸 잡음 제거(통과·보류·제외) — 유튜브 5소스(네이버 실측 35건·댓글·영어 서치 콘솔 매일 루프 포함)·3단계 분류(유지 39/보류 2/제외 11)·2서랍(A 11/B 28) 가동 중
+  - [🟢 가동] ③ 블로그 상위 글 빈틈 벤치마킹 + 글쓰기 전 0.1초 방화벽 — 가전 블로그 글쓰기 전 0.1초 방화벽 실호출 가동 중 · 12/24 점검 후 빈틈 벤치마킹 본격화
 - 붙는 스킬: 없음 (코드/규칙 직접 실행)
 - 돌아가는 도구 (1)
   - 네이버 월 검색량 조회 (`scripts/blog/keyword-volume.mjs`)
@@ -233,17 +268,24 @@ markmap:
   - 입력: 구글 색인·노출 실측 (`data/blog/search-console.json`)
   - 입력: 기존 발행 글 목록 (`data/blog/tech-posts.json`)
   - 출력: 발행 대기열 (`data/blog/tech-queue.json`)
-- 참고자료·규칙 (2)
+- 참고자료·규칙 (3)
   - 블로그 운영 지침 (`knowledge/playbooks/blog-operations.md`)
   - 블로그 SEO 실증 자료집 (`knowledge/blog-seo-affiliate-research-2026-11-26.md`)
+  - 11/28 블로그 벤치마크 (12/24 대기) (`data/blog/benchmarks/2026-11-28-summary.md`)
 - 현재 상태: 정상 연결·가동 중
 
 ### 🟢 정상 · B2 블로그 초안·대표 이미지 작성
 - 언제 켜짐: 월·수·금 자동 실행(또는 수동 실행) 시 대기열 1건을 꺼낼 때
 - 승인·자동: 초안·쿠팡 링크·대표 이미지 생성 후 B2-검수로 전달
+- 검수 세부 항목 (2)
+  - 글쓰기 전 0.1초 방화벽(본문 복붙 차단·공식 출처·기발행 중복 주제) 실호출 가동 중
+  - [12/24 대기] 상위 글 빈틈 벤치마킹 요약 참고
+- 반영된 논의 결정 (1)
+  - [🟢 가동] ③ 블로그 상위 글 빈틈 벤치마킹 + 글쓰기 전 0.1초 방화벽 — 가전 블로그 글쓰기 전 0.1초 방화벽 실호출 가동 중 · 12/24 점검 후 빈틈 벤치마킹 본격화
 - 붙는 스킬: 없음 (코드/규칙 직접 실행)
-- 돌아가는 도구 (4)
+- 돌아가는 도구 (5)
   - 초안 작성 (`scripts/blog/write-tech-post.mjs`)
+  - 글쓰기 전 0.1초 방화벽(실호출 가동 중) (`scripts/keyword-triage.mjs`)
   - 대표 이미지 생성 (`scripts/blog/hero-image.mjs`)
   - 대표 이미지 합성 (`scripts/blog/hero-stage.mjs`)
   - 쿠팡 링크·대가 문구 (`scripts/blog/coupang-partners.mjs`)
@@ -265,6 +307,8 @@ markmap:
   - AI 티 71규칙 바닥선 검사
   - 3연속 실패 시 자동 발행 즉시 멈춤
   - 독자 눈 검수 (reader-review)
+- 반영된 논의 결정 (1)
+  - [🟡 예정] ④ 검수·7일 수확/휴식 되먹임 + 영어 블로그 검색 성과 유튜브 역제안 — 12/07~12/14 정산·색인 축적 후 자동 되먹임 연결 예정
 - 붙는 스킬 (1)
   - slop-rewrite (71규칙 참고) (`.agents/skills/slop-rewrite/SKILL.md`)
 - 돌아가는 도구 (2)
@@ -299,14 +343,17 @@ markmap:
 ### 🟢 정상 · B4 구글 색인·쿠팡 실적 수집
 - 언제 켜짐: 무인 실행마다 또는 수동 수집 시
 - 승인·자동: 실측 수집 후 아침 브리핑과 B1 주제 선정에 반영
+- 반영된 논의 결정 (1)
+  - [🟢 가동] 영어 블로그 4단계 흐름 연결 — 영어 블로그 4단계·구글 서치 콘솔 수집 도구 연결 완료
 - 붙는 스킬: 없음 (코드/규칙 직접 실행)
 - 돌아가는 도구 (3)
-  - 구글 서치 콘솔 수집 (`scripts/blog/search-console.mjs`)
+  - 구글 서치 콘솔 수집 (가전·영어) (`scripts/blog/search-console.mjs`)
   - 쿠팡 실적 수집 (`scripts/blog/coupang-reports.mjs`)
   - 브리핑 상태 요약 (`scripts/blog/blog-status.mjs`)
-- 끌어오는 데이터 (입력 1 · 출력 2)
+- 끌어오는 데이터 (입력 1 · 출력 3)
   - 입력: 발행 글 주소 목록 (`data/blog/tech-posts.json`)
   - 출력: 구글 색인·노출·클릭 (`data/blog/search-console.json`)
+  - 출력: 영어 블로그 구글 실측 (`data/blog/english-search-console.json`)
   - 출력: 쿠팡 실적 (비공개 드라이브) (`output/blog/private/coupang-reports.json`)
 - 참고자료·규칙 (1)
   - 색인 벽·실적 기준 (`knowledge/playbooks/blog-operations.md`)
@@ -320,6 +367,8 @@ markmap:
   - 구글 애드센스 정책 센터 위반·제한 점검
   - 쿠팡 파트너스 공지·이메일 경고 점검
   - 경고 시 즉시 멈춤 (유튜브 동일 애드센스 보호 · 승인 전 재개 금지)
+- 반영된 논의 결정 (1)
+  - [🟡 예정] ④ 검수·7일 수확/휴식 되먹임 + 영어 블로그 검색 성과 유튜브 역제안 — 12/07~12/14 정산·색인 축적 후 자동 되먹임 연결 예정
 - 붙는 스킬: 없음 (코드/규칙 직접 실행)
 - 돌아가는 도구 (2)
   - 7일 경과·경고 판정 (`scripts/blog/blog-status.mjs`)
@@ -331,14 +380,101 @@ markmap:
   - 유튜브와 동일 애드센스 보호 (`knowledge/playbooks/blog-operations.md`)
 - 현재 상태: 정상 연결·가동 중
 
+## 영어 블로그 흐름 (E1~E3 + 2중 검수)
+### 🟢 정상 · E1 영어 블로그 소재·검색어 선정
+- 언제 켜짐: 유튜브 영상 공개·예약 후 복습 글을 쓸 때
+- 승인·자동: 검색 수요·유튜브 복습 주제 확인 후 초안 대상 선정
+- 반영된 논의 결정 (3)
+  - [🟢 가동] ① 네이버·구글 조사 → AI 3칸 잡음 제거(통과·보류·제외) — 유튜브 5소스(네이버 실측 35건·댓글·영어 서치 콘솔 매일 루프 포함)·3단계 분류(유지 39/보류 2/제외 11)·2서랍(A 11/B 28) 가동 중
+  - [🟢 가동] ③ 블로그 상위 글 빈틈 벤치마킹 + 글쓰기 전 0.1초 방화벽 — 가전 블로그 글쓰기 전 0.1초 방화벽 실호출 가동 중 · 12/24 점검 후 빈틈 벤치마킹 본격화
+  - [🟢 가동] 영어 블로그 4단계 흐름 연결 — 영어 블로그 4단계·구글 서치 콘솔 수집 도구 연결 완료
+- 붙는 스킬: 없음 (코드/규칙 직접 실행)
+- 돌아가는 도구 (1)
+  - 네이버 월 검색량 조회 (`scripts/blog/keyword-volume.mjs`)
+- 끌어오는 데이터 (입력 4 · 출력 1)
+  - 입력: 유튜브 영상 목록 (`data/youtube/catalog.json`)
+  - 입력: 기존 영어 블로그 글 (`data/blog/english-posts.json`)
+  - 입력: 키워드 3칸 분류·교차검증 (`data/youtube/keyword-triage.json`)
+  - 입력: 영어 블로그 구글 실측 (`data/blog/english-search-console.json`)
+  - 출력: 영어 블로그 초안 보관 (`data/blog/english-drafts`)
+- 참고자료·규칙 (1)
+  - 블로그 운영 지침 (`knowledge/playbooks/blog-operations.md`)
+- 현재 상태: 정상 연결·가동 중
+
+### 🟢 정상 · E2 영어 복습 글·미니 과외방 작성
+- 언제 켜짐: E1 소재 확정 후 본문·발음 복습 카드·대표 이미지를 만들 때
+- 승인·자동: 초안·대표 이미지 생성 후 E2-검수로 전달
+- 검수 세부 항목 (1)
+  - [연결 예정] 글쓰기 전 0.1초 방화벽(본문 복붙 차단·출처·중복 주제)
+- 반영된 논의 결정 (1)
+  - [🟢 가동] ③ 블로그 상위 글 빈틈 벤치마킹 + 글쓰기 전 0.1초 방화벽 — 가전 블로그 글쓰기 전 0.1초 방화벽 실호출 가동 중 · 12/24 점검 후 빈틈 벤치마킹 본격화
+- 붙는 스킬: 없음 (코드/규칙 직접 실행)
+- 돌아가는 도구 (3)
+  - 글쓰기 전 0.1초 방화벽(실호출 가동 중) (`scripts/keyword-triage.mjs`)
+  - 대표 이미지 생성 (`scripts/blog/hero-image.mjs`)
+  - 대표 이미지 합성 (`scripts/blog/hero-stage.mjs`)
+- 끌어오는 데이터 (입력 2 · 출력 1)
+  - 입력: 영어 블로그 초안 (`data/blog/english-drafts`)
+  - 입력: 기존 복습 글 연계 (`data/blog/english-posts.json`)
+  - 출력: 검수 대기 영어 초안 (`data/blog/english-drafts`)
+- 참고자료·규칙 (2)
+  - 블로그 운영 지침 (`knowledge/playbooks/blog-operations.md`)
+  - 영어 블로그 테마 (`scripts/blog/english-theme.css`)
+- 현재 상태: 정상 연결·가동 중
+
+### 🟢 정상 · E2-검수 영어 블로그 2중 검수
+- 언제 켜짐: 영어 블로그 초안 작성 직후, 블로거에 올리기 직전
+- 승인·자동: 자동 바닥선 검사 + 독자 눈 검수 통과 시 발행
+- 검수 세부 항목 (4)
+  - 학술 전문용어·금지어 차단
+  - AI 티 71규칙 바닥선 검사
+  - 원본 유튜브 영상 링크·복습 소리 확인
+  - 독자 눈 검수 (reader-review)
+- 반영된 논의 결정 (1)
+  - [🟡 예정] ④ 검수·7일 수확/휴식 되먹임 + 영어 블로그 검색 성과 유튜브 역제안 — 12/07~12/14 정산·색인 축적 후 자동 되먹임 연결 예정
+- 붙는 스킬 (1)
+  - slop-rewrite (71규칙 참고) (`.agents/skills/slop-rewrite/SKILL.md`)
+- 돌아가는 도구 (2)
+  - 금지어·링크·AI 티·출처 검사 (`scripts/blog/check-post.mjs`)
+  - 독자 눈 검수 (`scripts/blog/reader-review.mjs`)
+- 끌어오는 데이터 (입력 1 · 출력 0)
+  - 입력: 검수 대상 영어 초안 (`data/blog/english-drafts`)
+- 참고자료·규칙 (1)
+  - 블로그 정책·안전선 (`knowledge/playbooks/blog-operations.md`)
+- 현재 상태: 정상 연결·가동 중
+
+### 🟢 정상 · E3 영어 블로그 발행·유튜브 연계
+- 언제 켜짐: E2-검수를 통과해 english.d40m.com에 올릴 때
+- 승인·자동: 발행 기록 저장 후 유튜브·커뮤니티 복습 링크와 연결
+- 반영된 논의 결정 (2)
+  - [🟡 예정] ④ 검수·7일 수확/휴식 되먹임 + 영어 블로그 검색 성과 유튜브 역제안 — 12/07~12/14 정산·색인 축적 후 자동 되먹임 연결 예정
+  - [🟢 가동] 영어 블로그 4단계 흐름 연결 — 영어 블로그 4단계·구글 서치 콘솔 수집 도구 연결 완료
+- 붙는 스킬: 없음 (코드/규칙 직접 실행)
+- 돌아가는 도구 (4)
+  - 블로거 API 발행 (`scripts/blog/publish-post.mjs`)
+  - 이미지 업로드 (`scripts/blog/blogger-image-upload.mjs`)
+  - 발행 글 설정 (`scripts/blog/blogger-post-settings.mjs`)
+  - 영어 블로그 구글 실측 수집 (`scripts/blog/search-console.mjs`)
+- 끌어오는 데이터 (입력 2 · 출력 2)
+  - 입력: 블로그 계정·ID 정보 (`data/blog/blogs.json`)
+  - 입력: 승인된 영어 초안 (`data/blog/english-drafts`)
+  - 출력: 영어 블로그 발행 목록 (`data/blog/english-posts.json`)
+  - 출력: 영어 블로그 구글 실측 (`data/blog/english-search-console.json`)
+- 참고자료·규칙 (1)
+  - 블로그 운영 지침 (`knowledge/playbooks/blog-operations.md`)
+- 현재 상태: 정상 연결·가동 중
+
 ## 커뮤니티 흐름 (C1~C2 + 검수)
 ### 🟢 정상 · C1 커뮤니티 퀴즈·투표·설문 초안
 - 언제 켜짐: 주 2~3회 분량 커뮤니티 게시물 초안을 묶어 만들 때
 - 승인·자동: 승인 대기(approved: false) 상태로 보관함에 저장
+- 반영된 논의 결정 (1)
+  - [🟢 가동] ② 스튜디오 두 갈래 교차 판정(겹침·폭발·검색) → 수확·탐색·휴식 3칸 기획 — 기획 입력 22절(2서랍·네이버 실측) + 기획 지침서 4가지 통과 검증 가동 · 주제 검색 소량 검증/커뮤니티 시험은 자율 적용
 - 붙는 스킬: 없음 (코드/규칙 직접 실행)
 - 돌아가는 도구: 없음
-- 끌어오는 데이터 (입력 1 · 출력 1)
+- 끌어오는 데이터 (입력 2 · 출력 1)
   - 입력: 시청자 고민 소재 (`data/youtube/audience-dna.json`)
+  - 입력: 새 인접 주제 시험 후보 (예정) (`data/youtube/keyword-triage.json`)
   - 출력: 커뮤니티 독립 보관함 (`data/youtube/community-posts.json`)
 - 참고자료·규칙 (1)
   - 커뮤니티 독립 운영안 (`knowledge/decisions/2026-11-24-community-posts-workflow.md`)
@@ -367,6 +503,8 @@ markmap:
 ### 🟢 정상 · C2 커뮤니티 자동 게시·성과 확인
 - 언제 켜짐: 승인된 게시물이 있고 예약 시각에 도달했을 때
 - 승인·자동: 스튜디오 크롬 자동 게시 + 실제 노출 확인 (4주 뒤 성과 정산)
+- 반영된 논의 결정 (1)
+  - [🟡 예정] 커뮤니티 반응 다음 기획 되먹임 — 투표·댓글 반응 → 다음 기획 되먹임 연결 예정
 - 붙는 스킬: 없음 (코드/규칙 직접 실행)
 - 돌아가는 도구 (1)
   - 스튜디오 자동 게시 (`scripts/post-publish-pipeline.mjs`)
@@ -381,12 +519,17 @@ markmap:
 ### 🟢 정상 · S-검수 공통 규칙·저장·위키 건강 점검
 - 언제 켜짐: 저장(커밋) 시 · 테스트 시 · 14일 주기 위키 점검 시
 - 승인·자동: 자동 차단(줄 수·깨진 링크·양쪽 스킬 일치·가짜 숫자) + 14일 정리 초안
-- 검수 세부 항목 (5)
+- 검수 세부 항목 (7)
   - AGENTS.md 190줄·22KB·실수 정원 10개 상한
   - 스킬 260줄 이하·양쪽 AI(.agents/.claude) 일치
   - knowledge 깨진 링크·핵심 고아 문서 0건
   - 가짜 성과 숫자·과장 완료 표현 저장 차단
   - 14일 주기 위키 정리 도래 확인
+  - 큰 구조 변경 전 논의 과정(discussions.json) 먼저 올리고 합의 후 반영
+  - 반영됨(applied) 논의의 전체 지도 자동 전파 누락 여부 점검
+- 반영된 논의 결정 (2)
+  - [🟢 가동] 큰 변경 전 논의 과정 먼저 올리기 — AGENTS.md 반영 · 완료 시 전체 지도 자동 전파
+  - [🟢 가동] 데이터 파일 쉬운 카드 보기 우선 — 미리보기 한글 카드 기본 표시 가동 중
 - 붙는 스킬 (1)
   - wiki-maintenance (`.agents/skills/wiki-maintenance/SKILL.md`)
 - 돌아가는 도구 (4)
@@ -394,9 +537,10 @@ markmap:
   - 지식·스킬 거버넌스 검사 (`scripts/lint-knowledge.mjs`)
   - 데이터 소비 지도 시험 (`scripts/tests/data-consumption-map.test.mjs`)
   - 루프·위생 화재경보기 (`scripts/loop-health.mjs`)
-- 끌어오는 데이터 (입력 2 · 출력 1)
+- 끌어오는 데이터 (입력 3 · 출력 1)
   - 입력: 마지막 위키 정리일 (`knowledge/wiki-maintenance-state.json`)
   - 입력: 데이터 소비 지도 (`knowledge/data-consumption-map.md`)
+  - 입력: 설계 논의 과정 기록 (`knowledge/workflow-map/discussions.json`)
   - 출력: 전체 연결 지도 허브 (`knowledge/workflow-map/README.md`)
 - 참고자료·규칙 (2)
   - 공통 운영 지도 (190줄 상한) (`AGENTS.md`)
@@ -420,25 +564,29 @@ markmap:
     - snapshots/(없음)
     - studio-browser-profile/(없음)
     - studio-debug.png(없음)
-  - 블로그 미참조 데이터: benchmarks, english-drafts, english-posts.json
+  - 블로그 미참조 데이터: benchmarks, english-drafts
 - 장기 미참조 스크립트 (20건)
-  - `scripts/analyze-bgm.mjs` (package.json·스크립트·테스트 어디서도 미참조(75일 전 수정))
-  - `scripts/build-ep18-subtitles.mjs` (일회성 과거 에피소드 스크립트(참조 0곳, 74일 전 수정))
-  - `scripts/build-ep19-index-html.mjs` (일회성 과거 에피소드 스크립트(참조 0곳, 72일 전 수정))
-  - `scripts/build-ep19-subtitles.mjs` (일회성 과거 에피소드 스크립트(참조 0곳, 72일 전 수정))
-  - `scripts/build-ep20-index-html.mjs` (일회성 과거 에피소드 스크립트(참조 0곳, 72일 전 수정))
-  - `scripts/build-ep20-subtitles.mjs` (일회성 과거 에피소드 스크립트(참조 0곳, 72일 전 수정))
-  - `scripts/build-ep22-subtitles.mjs` (일회성 과거 에피소드 스크립트(참조 0곳, 46일 전 수정))
-  - `scripts/build-multilingual-subtitles.mjs` (package.json·스크립트·테스트 어디서도 미참조(74일 전 수정))
-  - `scripts/check-youtube-api-key.mjs` (package.json·스크립트·테스트 어디서도 미참조(110일 전 수정))
-  - `scripts/extract-ep16-captions.mjs` (package.json·스크립트·테스트 어디서도 미참조(73일 전 수정))
-  - `scripts/extract-ep17-captions.mjs` (package.json·스크립트·테스트 어디서도 미참조(74일 전 수정))
-  - `scripts/extract-ep18-captions.mjs` (package.json·스크립트·테스트 어디서도 미참조(74일 전 수정))
-  - `scripts/extract-ep19-captions.mjs` (package.json·스크립트·테스트 어디서도 미참조(72일 전 수정))
-  - `scripts/extract-ep20-captions.mjs` (package.json·스크립트·테스트 어디서도 미참조(72일 전 수정))
-  - `scripts/find-syntax-error.mjs` (package.json·스크립트·테스트 어디서도 미참조(94일 전 수정))
-  - `scripts/gen-ep20-translations.mjs` (일회성 과거 에피소드 스크립트(참조 0곳, 72일 전 수정))
-  - `scripts/generate-core-pass-sfx.mjs` (package.json·스크립트·테스트 어디서도 미참조(111일 전 수정))
-  - `scripts/generate-ep18-html.mjs` (package.json·스크립트·테스트 어디서도 미참조(74일 전 수정))
-  - `scripts/sheet-thumbs1.mjs` (package.json·스크립트·테스트 어디서도 미참조(15일 전 수정))
-  - `scripts/sheet-thumbs3.mjs` (package.json·스크립트·테스트 어디서도 미참조(15일 전 수정))
+  - `scripts/analyze-bgm.mjs` (package.json·스크립트·테스트 어디서도 미참조(76일 전 수정))
+  - `scripts/build-ep18-subtitles.mjs` (일회성 과거 에피소드 스크립트(참조 0곳, 75일 전 수정))
+  - `scripts/build-ep19-index-html.mjs` (일회성 과거 에피소드 스크립트(참조 0곳, 73일 전 수정))
+  - `scripts/build-ep19-subtitles.mjs` (일회성 과거 에피소드 스크립트(참조 0곳, 73일 전 수정))
+  - `scripts/build-ep20-index-html.mjs` (일회성 과거 에피소드 스크립트(참조 0곳, 73일 전 수정))
+  - `scripts/build-ep20-subtitles.mjs` (일회성 과거 에피소드 스크립트(참조 0곳, 73일 전 수정))
+  - `scripts/build-ep22-subtitles.mjs` (일회성 과거 에피소드 스크립트(참조 0곳, 47일 전 수정))
+  - `scripts/build-multilingual-subtitles.mjs` (package.json·스크립트·테스트 어디서도 미참조(75일 전 수정))
+  - `scripts/check-youtube-api-key.mjs` (package.json·스크립트·테스트 어디서도 미참조(111일 전 수정))
+  - `scripts/extract-ep16-captions.mjs` (package.json·스크립트·테스트 어디서도 미참조(74일 전 수정))
+  - `scripts/extract-ep17-captions.mjs` (package.json·스크립트·테스트 어디서도 미참조(75일 전 수정))
+  - `scripts/extract-ep18-captions.mjs` (package.json·스크립트·테스트 어디서도 미참조(75일 전 수정))
+  - `scripts/extract-ep19-captions.mjs` (package.json·스크립트·테스트 어디서도 미참조(73일 전 수정))
+  - `scripts/extract-ep20-captions.mjs` (package.json·스크립트·테스트 어디서도 미참조(73일 전 수정))
+  - `scripts/find-syntax-error.mjs` (package.json·스크립트·테스트 어디서도 미참조(95일 전 수정))
+  - `scripts/gen-ep20-translations.mjs` (일회성 과거 에피소드 스크립트(참조 0곳, 73일 전 수정))
+  - `scripts/generate-core-pass-sfx.mjs` (package.json·스크립트·테스트 어디서도 미참조(112일 전 수정))
+  - `scripts/generate-ep18-html.mjs` (package.json·스크립트·테스트 어디서도 미참조(75일 전 수정))
+  - `scripts/sheet-thumbs1.mjs` (package.json·스크립트·테스트 어디서도 미참조(16일 전 수정))
+  - `scripts/sheet-thumbs3.mjs` (package.json·스크립트·테스트 어디서도 미참조(16일 전 수정))
+
+## 💬 진행 중인 논의 과정 (2건)
+- **채널 큰 키워드(네이버) → 배수 경쟁 수집 → 원본 폐기 · 7영역 AI 심층 분석 · 1:1 운영** (2026-12-03) — `knowledge/workflow-map/discussions.json`
+- **전체 데이터 수집 · 거름망 · 4채널 연결 통합 정비** (2026-12-02) — `knowledge/workflow-map/discussions.json`

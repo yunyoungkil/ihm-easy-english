@@ -9,6 +9,7 @@ import {
   evaluateChannelLifecycle,
   syncAllTrackedChannels,
   runD7AutonomousCycle,
+  isEligibleSearchTerm,
 } from '../competitor-lifecycle.mjs';
 
 test('extractKeywords: 불용어를 제거하고 2글자 이상 핵심 키워드를 추출한다', () => {
@@ -378,4 +379,32 @@ test('runD7AutonomousCycle: searchTerms가 비어 있으면 기존 d7_search_ter
   });
   assert.equal(r.marketDemandData.byKeyword.length, 1);
   assert.equal(r.marketDemandData.byKeyword[0].d7OutOfActiveSince, undefined);
+});
+
+test('isEligibleSearchTerm & runD7AutonomousCycle: bts reaction 등 비학습 영문 잡음은 차단되고 기존 유입분도 즉시 퇴장한다', () => {
+  assert.equal(isEligibleSearchTerm('bts reaction'), false);
+  assert.equal(isEligibleSearchTerm('kpop dance challenge'), false);
+  assert.equal(isEligibleSearchTerm('영어 발음'), true);
+
+  const tracked = [ch('UC_TRACKED_1')];
+  const outcomes = [{label: 'EP1', slug: 'ep1', videoId: 'V1', title: '테스트', publishedAt: '2026-11-01T00:00:00Z', verdict: 'hold', ratio: 1, reason: '보류', views: 10, views7d: 10, baselineViews7d: 10, competitors: [], audience: null, hasSources: false}];
+  const r = runD7AutonomousCycle({
+    marketDemandData: {
+      trackedChannels: tracked,
+      byKeyword: [
+        {keyword: 'bts reaction', source: 'd7_search_terms', marketDemandScore: 250, topOutliers: [{videoId: 'BTS_VID_1'}]},
+        {keyword: '영단어', source: 'd7_search_terms', marketDemandScore: 250, topOutliers: [{videoId: 'WORD_VID_1'}]},
+      ],
+    },
+    analyticsData: {searchTerms: []},
+    episodeOutcomes: outcomes,
+    catalogVideos: [],
+    now: new Date('2026-12-02T12:00:00Z'),
+  });
+
+  assert.deepEqual(r.retiredKeywords, ['bts reaction']);
+  assert.deepEqual(r.orphanedVideoIds, ['BTS_VID_1']);
+  assert.deepEqual(r.marketDemandData.byKeyword.map((k) => k.keyword), ['영단어']);
+  assert.equal(r.marketDemandData.trackedChannels.length, 1);
+  assert.equal(r.marketDemandData.episodeOutcomes.length, 1);
 });

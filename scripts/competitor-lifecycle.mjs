@@ -37,14 +37,15 @@ export const LIFECYCLE_CONFIG = {
 const SEARCH_TERM_STOP_WORDS = new Set(['이해하면', '쉬운영어', '이해하면 쉬운영어', 'skidrow277', 'shorts', '구독']);
 const LEARNING_TOPIC_RE = /(영어|발음|듣기|영단어|단어|파닉스|회화|읽기|스펠링|알파벳|원어민|연음|강세|억양)/;
 const normalizeSearchTermKey = (term = '') => String(term).replace(/\s+/g, '').toLowerCase();
-const isEligibleSearchTerm = (term = '') => {
+export const isEligibleSearchTerm = (term = '') => {
   const t = String(term).trim();
   if (!t || t.length < 2 || SEARCH_TERM_STOP_WORDS.has(t.toLowerCase())) return false;
   // 채널/제목 구분자("채널 - 제목", "제목 | 채널"), 핸들(@), URL, 우리 채널 이름은 제외한다.
   if (t.toLowerCase().includes('skidrow') || t.includes('쉬운영어')) return false;
   if (/\s[-–—|]\s/.test(t) || /(?:^|\s)@|https?:\/\/|youtu\.be/i.test(t)) return false;
   if (LEARNING_TOPIC_RE.test(t)) return true;
-  // 영어 학습 한국어가 없는 검색어는 하이픈 슬러그(예: "zlet-kytjly")나 숫자·기호 조합을 빼고 영문 단어만 허용한다.
+  // 영어 학습 한국어가 없는 검색어는 하이픈 슬러그(예: "zlet-kytjly")나 비학습 잡음 영문(예: "bts reaction")을 제외하고 영문 단어만 허용한다.
+  if (/\b(bts|reaction|kpop|k-pop|mukbang|vlog|asmr|cover|fancam|game|minecraft|roblox|idol|mv|teaser|trailer|tiktok|dance|challenge|prank|meme|cosplay|anime|soccer|football|baseball|nba|fifa|stock|bitcoin|crypto|makeup|skincare|diet|recipe|unboxing|live|concert|stage)\b/i.test(t)) return false;
   if (/[a-z0-9]+-[a-z0-9-]+/i.test(t)) return false;
   return /^[a-z][a-z\s']{1,40}$/i.test(t);
 };
@@ -529,23 +530,28 @@ export function runD7AutonomousCycle({
 
   /** @type {any[]} */
   const retiredKeywordObjs = [];
-  if (discoveredKeywords.length > 0) {
-    for (const [kw, entry] of [...keywordMap.entries()]) {
-      if (entry.source !== 'd7_search_terms' || keptWinnerKeywords.has(kw)) continue;
-      const normKey = normalizeSearchTermKey(kw);
-      // 공백 중복 별칭이나 불용어·채널명 유입어는 즉시 정리한다.
-      if (activeSearchMap.has(normKey) || !isEligibleSearchTerm(kw)) {
-        retiredKeywordObjs.push(entry);
-        keywordMap.delete(kw);
-        continue;
-      }
-      const outSinceMs = entry.d7OutOfActiveSince ? new Date(entry.d7OutOfActiveSince).getTime() : NaN;
-      if (!Number.isFinite(outSinceMs)) {
-        keywordMap.set(kw, {...entry, d7OutOfActiveSince: nowIso});
-      } else if (nowMs - outSinceMs >= LIFECYCLE_CONFIG.SEARCH_TERM_GRACE_DAYS * DAY_MS) {
-        retiredKeywordObjs.push(entry);
-        keywordMap.delete(kw);
-      }
+  for (const [kw, entry] of [...keywordMap.entries()]) {
+    if (entry.source !== 'd7_search_terms' || keptWinnerKeywords.has(kw)) continue;
+    const normKey = normalizeSearchTermKey(kw);
+    // 불용어·채널명·비학습 잡음 유입어는 검색어 유무와 무관하게 즉시 정리한다.
+    if (!isEligibleSearchTerm(kw)) {
+      retiredKeywordObjs.push(entry);
+      keywordMap.delete(kw);
+      continue;
+    }
+    if (discoveredKeywords.length === 0) continue;
+    // 공백 중복 별칭은 즉시 정리하고, 유입이 끊긴 정상 검색어는 유예기간 후 퇴장한다.
+    if (activeSearchMap.has(normKey)) {
+      retiredKeywordObjs.push(entry);
+      keywordMap.delete(kw);
+      continue;
+    }
+    const outSinceMs = entry.d7OutOfActiveSince ? new Date(entry.d7OutOfActiveSince).getTime() : NaN;
+    if (!Number.isFinite(outSinceMs)) {
+      keywordMap.set(kw, {...entry, d7OutOfActiveSince: nowIso});
+    } else if (nowMs - outSinceMs >= LIFECYCLE_CONFIG.SEARCH_TERM_GRACE_DAYS * DAY_MS) {
+      retiredKeywordObjs.push(entry);
+      keywordMap.delete(kw);
     }
   }
 

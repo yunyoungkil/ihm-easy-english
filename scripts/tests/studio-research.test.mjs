@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  parseKoreanCount, parseCardText, passesA, passesB, mergeCandidates,
+  parseKoreanCount, parseCardText, passesA, passesB, passesMidTier, pruneStudioResearchStore, mergeCandidates,
   decideEndReason, judgeScreen, emptyStore, appendRun, STUDIO_RESEARCH_PATH,
 } from '../studio-research.mjs';
 
@@ -92,7 +92,7 @@ test('judgeScreen: 0줄, 읽기 성공률 0.9 경계, 필터 유실', () => {
 test('emptyStore와 appendRun: runs 최근 60개', () => {
   assert.equal(STUDIO_RESEARCH_PATH, 'data/youtube/studio-research.json');
   const s = emptyStore('UCour');
-  assert.deepEqual(s, {schemaVersion: 1, channelId: 'UCour', updatedAt: null, filterVersion: 1, runs: [], candidates: {}});
+  assert.deepEqual(s, {schemaVersion: 1, channelId: 'UCour', updatedAt: null, filterVersion: 1, runs: [], candidates: {}, midTierCandidates: {}});
   let cur = s;
   for (let i = 0; i < 65; i++) cur = appendRun(cur, {i});
   assert.equal(cur.runs.length, 60);
@@ -112,4 +112,25 @@ test('appendRun: 같은 날짜·형식·목록의 run은 바꿔 쓴다', () => {
   s = appendRun(s, {date: '2026-11-14', format: 'SHORTS', list: 'outliers', passed: 2});
   assert.equal(s.runs.length, 1);
   assert.equal(s.runs[0].passed, 2);
+});
+
+test('passesB & passesMidTier & pruneStudioResearchStore: 초등·수능·예능 잡음 차단 및 중형(10만~30만) 경계 분리', () => {
+  assert.equal(passesB({title: '초1부터 초6까지 영어', channelId: 'UCx'}, 'UCour').reason, 'excluded-word');
+  assert.equal(passesB({title: '[메가스터디] 영어 모의고사 해설', channelId: 'UCx'}, 'UCour').reason, 'excluded-word');
+  assert.equal(passesB({title: '취직 전 알아야 하는 단어 #취업', channelId: 'UCx'}, 'UCour').reason, 'excluded-word');
+  assert.equal(passesB({title: '원어민이 자주 틀리는 영어 발음', channelId: 'UCx'}, 'UCour').pass, true);
+
+  assert.equal(passesMidTier({studioFolds: 12, studioSubscribers: 99999}), false);
+  assert.equal(passesMidTier({studioFolds: 12, studioSubscribers: 100000}), true);
+  assert.equal(passesMidTier({studioFolds: 12, studioSubscribers: 300000}), true);
+  assert.equal(passesMidTier({studioFolds: 12, studioSubscribers: 300001}), false);
+
+  const pruned = pruneStudioResearchStore({
+    candidates: {
+      bad: {videoId: 'bad', title: '고1 모의고사 영어 내신', channelId: 'UC1'},
+      good: {videoId: 'good', title: '영어 발음 원리 3가지', channelId: 'UC2'},
+    },
+  }, 'UCour');
+  assert.deepEqual(Object.keys(pruned.candidates), ['good']);
+  assert.equal(pruned.excludedLog.length, 1);
 });

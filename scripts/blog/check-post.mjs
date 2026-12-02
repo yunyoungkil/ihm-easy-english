@@ -423,3 +423,5 @@ export function checkRenderedHtml(html, {hero} = {}) {
 
   return problems;
 }
+
+export {runBlogPreWriteFirewall} from '../keyword-triage.mjs';

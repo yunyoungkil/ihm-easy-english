@@ -1,19 +1,20 @@
 // 국내·해외 한국 콘텐츠 실시간 트렌드 수집기(scripts/korean-trends.mjs) 전 분기 테스트 (2026-11-19 · 2026-11-23 14일 누적·해외 확장).
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
-import {tmpdir} from 'node:os';
-import {join} from 'node:path';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import {
   collectKoreanTrends,
   decodeXmlEntities,
+  isKoreanTrendNoise,
   mergeTrendHistory,
   parseGoogleTrendsRss,
   parseOverseasKoreanYoutube,
   parseYoutubePopularKr,
   summarizeRollingTrends,
 } from '../korean-trends.mjs';
-import {renderKoreanTrends, renderNextEpisodeInput} from '../next-episode-input.mjs';
+import { renderKoreanTrends, renderNextEpisodeInput } from '../next-episode-input.mjs';
 
 const SAMPLE_RSS = `<?xml version="1.0" encoding="UTF-8"?>
 <rss xmlns:ht="https://trends.google.com/trending/rss" version="2.0"><channel>
@@ -40,7 +41,7 @@ const SAMPLE_YT = {
         publishedAt: '2026-11-17T09:04:44Z',
         categoryId: '10',
       },
-      statistics: {viewCount: '197747'},
+      statistics: { viewCount: '197747' },
     },
     {
       id: 'NO_VIEWS_01',
@@ -59,7 +60,7 @@ const SAMPLE_YT = {
 const SAMPLE_OVERSEAS_SEARCH = {
   items: [
     {
-      id: {videoId: 'OVS_VID_001'},
+      id: { videoId: 'OVS_VID_001' },
       snippet: {
         title: 'Vocal Coach Reacts to Korean Live Performance &amp; High Notes',
         channelId: 'UCOVS1',
@@ -68,7 +69,7 @@ const SAMPLE_OVERSEAS_SEARCH = {
       },
     },
     {
-      id: {videoId: 'OVS_VID_002'},
+      id: { videoId: 'OVS_VID_002' },
       snippet: {
         title: 'K-Drama Scene Breakdown',
         channelId: 'UCOVS2',
@@ -81,8 +82,8 @@ const SAMPLE_OVERSEAS_SEARCH = {
 
 const SAMPLE_OVERSEAS_STATS = {
   items: [
-    {id: 'OVS_VID_001', snippet: {categoryId: '10'}, statistics: {viewCount: '1420000'}},
-    {id: 'OVS_VID_002', snippet: {categoryId: '24'}, statistics: {}},
+    { id: 'OVS_VID_001', snippet: { categoryId: '10' }, statistics: { viewCount: '1420000' } },
+    { id: 'OVS_VID_002', snippet: { categoryId: '24' }, statistics: {} },
   ],
 };
 
@@ -116,26 +117,26 @@ test('mergeTrendHistory & summarizeRollingTrends: v1 씨앗 보존·14일 초과
   const v1Store = {
     schemaVersion: 1,
     collectedAt: '2026-11-10T01:00:00Z',
-    googleTrends: [{keyword: 'Wicked', approxTraffic: '5000+', newsItems: [{title: '보도1', source: '매체A'}]}],
-    youtubePopular: [{videoId: 'LOLXD85SThc', title: 'Do you know', channelTitle: 'Ch', viewCount: 10000}],
+    googleTrends: [{ keyword: 'Wicked', approxTraffic: '5000+', newsItems: [{ title: '보도1', source: '매체A' }] }],
+    youtubePopular: [{ videoId: 'LOLXD85SThc', title: 'Do you know', channelTitle: 'Ch', viewCount: 10000 }],
   };
   const h1 = mergeTrendHistory(v1Store, {
     date: '2026-11-23',
     collectedAt: '2026-11-23T01:00:00Z',
-    googleTrends: [{keyword: 'wicked', approxTraffic: '20000+', newsItems: [{title: '보도2', source: '매체B'}]}],
-    youtubePopular: [{videoId: 'LOLXD85SThc', title: 'Do you know', channelTitle: 'Ch', viewCount: 25000}],
-    overseasKorean: [{videoId: 'OVS_VID_001', title: 'Vocal Coach', channelTitle: 'Global', viewCount: 1420000}],
-  }, {now: new Date('2026-11-23T01:00:00Z'), retentionDays: 14});
+    googleTrends: [{ keyword: 'wicked', approxTraffic: '20000+', newsItems: [{ title: '보도2', source: '매체B' }] }],
+    youtubePopular: [{ videoId: 'LOLXD85SThc', title: 'Do you know', channelTitle: 'Ch', viewCount: 25000 }],
+    overseasKorean: [{ videoId: 'OVS_VID_001', title: 'Vocal Coach', channelTitle: 'Global', viewCount: 1420000 }],
+  }, { now: new Date('2026-11-23T01:00:00Z'), retentionDays: 14 });
   assert.equal(h1.length, 2, '11-10은 14일 창(11-10~11-23) 안에 포함');
 
   // 15일 전 날짜는 자동 정리
-  const h2 = mergeTrendHistory({history: [{date: '2026-11-01', googleTrends: [{keyword: 'Old'}]}, ...h1]}, null, {
+  const h2 = mergeTrendHistory({ history: [{ date: '2026-11-01', googleTrends: [{ keyword: 'Old' }] }, ...h1] }, null, {
     now: new Date('2026-11-23T01:00:00Z'),
     retentionDays: 14,
   });
   assert.equal(h2.some((x) => x.date === '2026-11-01'), false);
 
-  const summary = summarizeRollingTrends({history: h1});
+  const summary = summarizeRollingTrends({ history: h1 });
   assert.equal(summary.historyDays, 2);
   assert.equal(summary.recurringGoogle.length, 1);
   assert.equal(summary.recurringGoogle[0].daysCount, 2);
@@ -150,14 +151,14 @@ test('collectKoreanTrends: 정상(3소스+14일 누적)·부분 실패(이전 �
   try {
     const okFetch = async (url) => {
       const s = String(url);
-      if (s.includes('trends.google.com')) return {ok: true, status: 200, text: async () => SAMPLE_RSS};
-      if (s.includes('/youtube/v3/search')) return {ok: true, status: 200, json: async () => SAMPLE_OVERSEAS_SEARCH};
-      if (s.includes('chart=mostPopular')) return {ok: true, status: 200, json: async () => SAMPLE_YT};
-      return {ok: true, status: 200, json: async () => SAMPLE_OVERSEAS_STATS};
+      if (s.includes('trends.google.com')) return { ok: true, status: 200, text: async () => SAMPLE_RSS };
+      if (s.includes('/youtube/v3/search')) return { ok: true, status: 200, json: async () => SAMPLE_OVERSEAS_SEARCH };
+      if (s.includes('chart=mostPopular')) return { ok: true, status: 200, json: async () => SAMPLE_YT };
+      return { ok: true, status: 200, json: async () => SAMPLE_OVERSEAS_STATS };
     };
 
     // 1) 정상 분기: 3소스 모두 성공 + history 1일 누적
-    const r1 = await collectKoreanTrends({now: new Date('2026-11-19T01:00:00Z'), fetchImpl: okFetch, apiKey: 'KEY', path: file});
+    const r1 = await collectKoreanTrends({ now: new Date('2026-11-19T01:00:00Z'), fetchImpl: okFetch, apiKey: 'KEY', path: file });
     assert.equal(r1.ok, true);
     assert.equal(r1.googleTrendsCount, 1);
     assert.equal(r1.youtubePopularCount, 2);
@@ -166,10 +167,10 @@ test('collectKoreanTrends: 정상(3소스+14일 누적)·부분 실패(이전 �
 
     // 2) 다음 날 부분 실패 분기: YouTube API 503 실패, Google Trends 성공 -> 이전 항목 보존 + stale:true + history 2일
     const partialFetch = async (url) => {
-      if (String(url).includes('trends.google.com')) return {ok: true, status: 200, text: async () => SAMPLE_RSS};
-      return {ok: false, status: 503, json: async () => ({error: {message: 'Service Unavailable'}})};
+      if (String(url).includes('trends.google.com')) return { ok: true, status: 200, text: async () => SAMPLE_RSS };
+      return { ok: false, status: 503, json: async () => ({ error: { message: 'Service Unavailable' } }) };
     };
-    const r2 = await collectKoreanTrends({now: new Date('2026-11-20T01:00:00Z'), fetchImpl: partialFetch, apiKey: 'KEY', path: file});
+    const r2 = await collectKoreanTrends({ now: new Date('2026-11-20T01:00:00Z'), fetchImpl: partialFetch, apiKey: 'KEY', path: file });
     assert.equal(r2.ok, true);
     assert.equal(r2.sources.googleTrendsKr.ok, true);
     assert.equal(r2.sources.youtubePopularKr.ok, false);
@@ -182,7 +183,7 @@ test('collectKoreanTrends: 정상(3소스+14일 누적)·부분 실패(이전 �
     assert.equal(saved2.overseasKorean.length, 2, '실패한 해외 소스의 이전 정상 항목도 유지한다');
 
     // 3) API 키 없음 분기: Google Trends만으로 성공, YouTube 사유 기록
-    const r3 = await collectKoreanTrends({now: new Date('2026-11-21T01:00:00Z'), fetchImpl: okFetch, apiKey: null, path: file});
+    const r3 = await collectKoreanTrends({ now: new Date('2026-11-21T01:00:00Z'), fetchImpl: okFetch, apiKey: null, path: file });
     assert.equal(r3.ok, true);
     assert.equal(r3.sources.youtubePopularKr.error, 'YOUTUBE_API_KEY 없음');
     assert.equal(r3.sources.overseasKoreanYt.error, 'YOUTUBE_API_KEY 없음');
@@ -190,11 +191,11 @@ test('collectKoreanTrends: 정상(3소스+14일 누적)·부분 실패(이전 �
     // 4) 전체 실패 분기: 전부 실패 -> ok:false이고 디스크 기존 정상 파일을 덮어쓰지 않는다
     const failFetch = async () => { throw new Error('network down'); };
     const beforeFail = readFileSync(file, 'utf8');
-    const r4 = await collectKoreanTrends({now: new Date('2026-11-22T01:00:00Z'), fetchImpl: failFetch, apiKey: 'KEY', path: file});
+    const r4 = await collectKoreanTrends({ now: new Date('2026-11-22T01:00:00Z'), fetchImpl: failFetch, apiKey: 'KEY', path: file });
     assert.equal(r4.ok, false);
     assert.equal(readFileSync(file, 'utf8'), beforeFail, '전체 실패 시 기존 정상 데이터를 덮어쓰지 않는다');
   } finally {
-    rmSync(dir, {recursive: true, force: true});
+    rmSync(dir, { recursive: true, force: true });
   }
 });
 
@@ -211,19 +212,19 @@ test('renderKoreanTrends & renderNextEpisodeInput: 13절에 14일 누적·해외
     retentionDays: 14,
     collectedAt: '2026-11-20T08:00:00.000Z',
     sources: {
-      googleTrendsKr: {ok: true, count: 1, stale: false, error: null},
-      youtubePopularKr: {ok: true, count: 2, stale: false, error: null},
-      overseasKoreanYt: {ok: true, count: 2, stale: false, error: null},
+      googleTrendsKr: { ok: true, count: 1, stale: false, error: null },
+      youtubePopularKr: { ok: true, count: 2, stale: false, error: null },
+      overseasKoreanYt: { ok: true, count: 2, stale: false, error: null },
     },
     googleTrends: gt,
     youtubePopular: yt,
     overseasKorean: ov,
     history: [
-      {date: '2026-11-19', collectedAt: '2026-11-19T08:00:00.000Z', googleTrends: gt, youtubePopular: yt, overseasKorean: ov},
-      {date: '2026-11-20', collectedAt: '2026-11-20T08:00:00.000Z', googleTrends: gt, youtubePopular: yt, overseasKorean: ov},
+      { date: '2026-11-19', collectedAt: '2026-11-19T08:00:00.000Z', googleTrends: gt, youtubePopular: yt, overseasKorean: ov },
+      { date: '2026-11-20', collectedAt: '2026-11-20T08:00:00.000Z', googleTrends: gt, youtubePopular: yt, overseasKorean: ov },
     ],
   };
-  const md = renderNextEpisodeInput({generatedAt: '2026-11-20T08:05:00.000Z', koreanTrends: store});
+  const md = renderNextEpisodeInput({ generatedAt: '2026-11-20T08:05:00.000Z', koreanTrends: store });
   assert.ok(md.includes('## 13. 국내 실시간 트렌드'));
   assert.ok(md.includes('Wicked'));
   assert.ok(md.includes('한국경제'));
@@ -231,4 +232,27 @@ test('renderKoreanTrends & renderNextEpisodeInput: 13절에 14일 누적·해외
   assert.ok(md.includes('조회 미상'));
   assert.ok(md.includes('Vocal Coach Reacts'));
   assert.ok(md.includes('2일'));
+});
+
+test('isKoreanTrendNoise & includeOverseas=false: 게임·음악 잡음을 차단하고 해외 수집을 중지한다', async () => {
+  assert.equal(isKoreanTrendNoise({ categoryId: '20', title: '게임 영상' }).noise, true);
+  assert.equal(isKoreanTrendNoise({ keyword: '국민건강보험공단' }).noise, true);
+  assert.equal(isKoreanTrendNoise({ keyword: '영어 말하기 시험' }).noise, false);
+
+  const dir = mkdtempSync(join(tmpdir(), 'kt-off-'));
+  let searchCalled = false;
+  try {
+    const fetchImpl = async (url) => {
+      const s = String(url);
+      if (s.includes('search')) { searchCalled = true; throw new Error('should not call search'); }
+      if (s.includes('trends.google.com')) return new Response(SAMPLE_RSS, { status: 200 });
+      return new Response(JSON.stringify({ items: [{ id: 'YT1', snippet: { title: '영어 발음 화제', channelTitle: 'Ch', categoryId: '27' }, statistics: { viewCount: '1000' } }] }), { status: 200 });
+    };
+    const r = await collectKoreanTrends({ path: join(dir, 'kt.json'), fetchImpl, apiKey: 'TEST', includeOverseas: false });
+    assert.equal(searchCalled, false);
+    assert.equal(r.sources.overseasKoreanYt.disabled, true);
+    assert.equal(r.overseasKoreanCount, 0);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

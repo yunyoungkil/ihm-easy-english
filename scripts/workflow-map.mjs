@@ -14,7 +14,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const HOUR_MS = 60 * 60 * 1000;
 const COMMUNITY_STALE_DAYS = 14;
 
-/** @typedef {'youtube' | 'blog' | 'community' | 'system'} WorkflowDomain */
+/** @typedef {'youtube' | 'blog' | 'english_blog' | 'community' | 'system'} WorkflowDomain */
 /** @typedef {'step' | 'review' | 'gate'} StageKind */
 
 export const WORKFLOW_STAGES = Object.freeze([
@@ -31,6 +31,9 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'data/youtube/catalog.json', label: '채널 영상 목록'},
       {path: 'data/youtube/market-demand.json', label: '경쟁 채널·키워드'},
       {path: 'data/youtube/packaging-case-sources.json', label: '이웃 채널 사례 출처'},
+      {path: 'data/youtube/audience-dna.json', label: '시청자 댓글 고민'},
+      {path: 'data/youtube/analytics-latest.json', label: '채널 검색어·유입 실측', optional: true},
+      {path: 'data/blog/english-search-console.json', label: '영어 블로그 구글 실측', optional: true},
     ],
     dataOutputs: [
       {path: 'data/youtube/analytics-latest.json', label: '최신 조회·유입·검색어'},
@@ -38,7 +41,8 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'data/youtube/studio-first7d.json', label: '공개 첫 7일 노출·클릭률'},
       {path: 'data/youtube/studio-ab-tests.json', label: 'A/B 테스트 실행 목록'},
       {path: 'data/youtube/studio-research.json', label: '스튜디오 조사 우수 후보'},
-      {path: 'data/youtube/korean-trends.json', label: '국내·해외 한국 화제 14일'},
+      {path: 'data/youtube/korean-trends.json', label: '국내 화제 14일(해외 중지·잡음 차단)'},
+      {path: 'data/youtube/keyword-triage.json', label: '키워드 3칸·2서랍·네이버 실측'},
       {path: 'data/youtube/packaging-cases.json', label: '썸네일·제목 사례집'},
       {path: 'data/youtube/next-episode-input.md', label: '다음 기획 입력 요약 1장'},
       {path: 'data/youtube/daily-loop.json', label: '매일 루프 실행 기록'},
@@ -49,8 +53,10 @@ export const WORKFLOW_STAGES = Object.freeze([
     ],
     scripts: [
       {path: 'scripts/daily-loop.mjs', label: '매일 자동 루프'},
+      {path: 'scripts/keyword-triage.mjs', label: '키워드 3칸·2서랍·네이버 실측'},
+      {path: 'scripts/blog/keyword-volume.mjs', label: '네이버 월 검색량 실측'},
       {path: 'scripts/next-episode-input.mjs', label: '다음 기획 입력 생성'},
-      {path: 'scripts/korean-trends.mjs', label: '트렌드 수집'},
+      {path: 'scripts/korean-trends.mjs', label: '국내 트렌드 수집(잡음 차단)'},
       {path: 'scripts/collect-packaging-cases.mjs', label: '사례집 자동 수집'},
     ],
   },
@@ -67,9 +73,10 @@ export const WORKFLOW_STAGES = Object.freeze([
     ],
     dataInputs: [
       {path: 'data/youtube/next-episode-input.md', label: '다음 기획 입력 1장'},
+      {path: 'data/youtube/keyword-triage.json', label: '키워드 3칸·2서랍·네이버 실측'},
       {path: 'data/youtube/market-demand.json', label: '경쟁 채널·기회 점수'},
       {path: 'data/youtube/audience-dna.json', label: '시청자 댓글 고민 순위'},
-      {path: 'data/youtube/korean-trends.json', label: '국내·해외 한국 화제'},
+      {path: 'data/youtube/korean-trends.json', label: '국내 화제 14일(잡음 차단)'},
       {path: 'data/youtube/studio-research.json', label: '스튜디오 조사 후보'},
       {path: 'data/youtube/idea-board-history.json', label: '기출 소재·단어 이력'},
       {path: 'data/youtube/pitch-log.json', label: '피치 채택·폐기 이력'},
@@ -84,6 +91,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     ],
     scripts: [
       {path: 'scripts/market-demand.mjs', label: '경쟁·시장 수요'},
+      {path: 'scripts/keyword-triage.mjs', label: '기획 전 0.1초 방화벽(22절 신선도 자동 점검)'},
       {path: 'scripts/pitch-log.mjs', label: '피치 기록'},
     ],
   },
@@ -337,6 +345,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     refsAndRules: [
       {path: 'knowledge/playbooks/blog-operations.md', label: '블로그 운영 지침'},
       {path: 'knowledge/blog-seo-affiliate-research-2026-11-26.md', label: '블로그 SEO 실증 자료집'},
+      {path: 'data/blog/benchmarks/2026-11-28-summary.md', label: '11/28 블로그 벤치마크 (12/24 대기)', optional: true},
     ],
     scripts: [
       {path: 'scripts/blog/keyword-volume.mjs', label: '네이버 월 검색량 조회'},
@@ -364,6 +373,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     ],
     scripts: [
       {path: 'scripts/blog/write-tech-post.mjs', label: '초안 작성'},
+      {path: 'scripts/keyword-triage.mjs', label: '글쓰기 전 0.1초 방화벽(실호출 가동 중)'},
       {path: 'scripts/blog/hero-image.mjs', label: '대표 이미지 생성'},
       {path: 'scripts/blog/hero-stage.mjs', label: '대표 이미지 합성'},
       {path: 'scripts/blog/coupang-partners.mjs', label: '쿠팡 링크·대가 문구'},
@@ -443,13 +453,14 @@ export const WORKFLOW_STAGES = Object.freeze([
     ],
     dataOutputs: [
       {path: 'data/blog/search-console.json', label: '구글 색인·노출·클릭'},
+      {path: 'data/blog/english-search-console.json', label: '영어 블로그 구글 실측', optional: true},
       {path: 'output/blog/private/coupang-reports.json', label: '쿠팡 실적 (비공개 드라이브)', optional: true},
     ],
     refsAndRules: [
       {path: 'knowledge/playbooks/blog-operations.md', label: '색인 벽·실적 기준'},
     ],
     scripts: [
-      {path: 'scripts/blog/search-console.mjs', label: '구글 서치 콘솔 수집'},
+      {path: 'scripts/blog/search-console.mjs', label: '구글 서치 콘솔 수집 (가전·영어)'},
       {path: 'scripts/blog/coupang-reports.mjs', label: '쿠팡 실적 수집'},
       {path: 'scripts/blog/blog-status.mjs', label: '브리핑 상태 요약'},
     ],
@@ -484,6 +495,113 @@ export const WORKFLOW_STAGES = Object.freeze([
     ],
   },
   {
+    id: 'E1',
+    code: 'E1',
+    title: '영어 블로그 소재·검색어 선정',
+    domain: 'english_blog',
+    kind: 'step',
+    when: '유튜브 영상 공개·예약 후 복습 글을 쓸 때',
+    approval: '검색 수요·유튜브 복습 주제 확인 후 초안 대상 선정',
+    skills: [],
+    dataInputs: [
+      {path: 'data/youtube/catalog.json', label: '유튜브 영상 목록'},
+      {path: 'data/blog/english-posts.json', label: '기존 영어 블로그 글'},
+      {path: 'data/youtube/keyword-triage.json', label: '키워드 3칸 분류·교차검증'},
+      {path: 'data/blog/english-search-console.json', label: '영어 블로그 구글 실측', optional: true},
+    ],
+    dataOutputs: [
+      {path: 'data/blog/english-drafts', label: '영어 블로그 초안 보관'},
+    ],
+    refsAndRules: [
+      {path: 'knowledge/playbooks/blog-operations.md', label: '블로그 운영 지침'},
+    ],
+    scripts: [
+      {path: 'scripts/blog/keyword-volume.mjs', label: '네이버 월 검색량 조회'},
+    ],
+  },
+  {
+    id: 'E2',
+    code: 'E2',
+    title: '영어 복습 글·미니 과외방 작성',
+    domain: 'english_blog',
+    kind: 'step',
+    when: 'E1 소재 확정 후 본문·발음 복습 카드·대표 이미지를 만들 때',
+    approval: '초안·대표 이미지 생성 후 E2-검수로 전달',
+    skills: [],
+    dataInputs: [
+      {path: 'data/blog/english-drafts', label: '영어 블로그 초안'},
+      {path: 'data/blog/english-posts.json', label: '기존 복습 글 연계'},
+    ],
+    dataOutputs: [
+      {path: 'data/blog/english-drafts', label: '검수 대기 영어 초안'},
+    ],
+    refsAndRules: [
+      {path: 'knowledge/playbooks/blog-operations.md', label: '블로그 운영 지침'},
+      {path: 'scripts/blog/english-theme.css', label: '영어 블로그 테마', optional: true},
+    ],
+    scripts: [
+      {path: 'scripts/keyword-triage.mjs', label: '글쓰기 전 0.1초 방화벽(실호출 가동 중)'},
+      {path: 'scripts/blog/hero-image.mjs', label: '대표 이미지 생성'},
+      {path: 'scripts/blog/hero-stage.mjs', label: '대표 이미지 합성'},
+    ],
+  },
+  {
+    id: 'E2_REVIEW',
+    code: 'E2-검수',
+    title: '영어 블로그 2중 검수',
+    domain: 'english_blog',
+    kind: 'review',
+    when: '영어 블로그 초안 작성 직후, 블로거에 올리기 직전',
+    approval: '자동 바닥선 검사 + 독자 눈 검수 통과 시 발행',
+    skills: [
+      {path: '.agents/skills/slop-rewrite/SKILL.md', label: 'slop-rewrite (71규칙 참고)'},
+    ],
+    dataInputs: [
+      {path: 'data/blog/english-drafts', label: '검수 대상 영어 초안'},
+    ],
+    dataOutputs: [],
+    refsAndRules: [
+      {path: 'knowledge/playbooks/blog-operations.md', label: '블로그 정책·안전선'},
+    ],
+    scripts: [
+      {path: 'scripts/blog/check-post.mjs', label: '금지어·링크·AI 티·출처 검사'},
+      {path: 'scripts/blog/reader-review.mjs', label: '독자 눈 검수'},
+    ],
+    checks: [
+      '학술 전문용어·금지어 차단',
+      'AI 티 71규칙 바닥선 검사',
+      '원본 유튜브 영상 링크·복습 소리 확인',
+      '독자 눈 검수 (reader-review)',
+    ],
+  },
+  {
+    id: 'E3',
+    code: 'E3',
+    title: '영어 블로그 발행·유튜브 연계',
+    domain: 'english_blog',
+    kind: 'step',
+    when: 'E2-검수를 통과해 english.d40m.com에 올릴 때',
+    approval: '발행 기록 저장 후 유튜브·커뮤니티 복습 링크와 연결',
+    skills: [],
+    dataInputs: [
+      {path: 'data/blog/blogs.json', label: '블로그 계정·ID 정보'},
+      {path: 'data/blog/english-drafts', label: '승인된 영어 초안'},
+    ],
+    dataOutputs: [
+      {path: 'data/blog/english-posts.json', label: '영어 블로그 발행 목록'},
+      {path: 'data/blog/english-search-console.json', label: '영어 블로그 구글 실측', optional: true},
+    ],
+    refsAndRules: [
+      {path: 'knowledge/playbooks/blog-operations.md', label: '블로그 운영 지침'},
+    ],
+    scripts: [
+      {path: 'scripts/blog/publish-post.mjs', label: '블로거 API 발행'},
+      {path: 'scripts/blog/blogger-image-upload.mjs', label: '이미지 업로드'},
+      {path: 'scripts/blog/blogger-post-settings.mjs', label: '발행 글 설정'},
+      {path: 'scripts/blog/search-console.mjs', label: '영어 블로그 구글 실측 수집'},
+    ],
+  },
+  {
     id: 'C1',
     code: 'C1',
     title: '커뮤니티 퀴즈·투표·설문 초안',
@@ -494,6 +612,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     skills: [],
     dataInputs: [
       {path: 'data/youtube/audience-dna.json', label: '시청자 고민 소재', optional: true},
+      {path: 'data/youtube/keyword-triage.json', label: '새 인접 주제 시험 후보 (예정)', optional: true},
     ],
     dataOutputs: [
       {path: 'data/youtube/community-posts.json', label: '커뮤니티 독립 보관함'},
@@ -569,6 +688,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     dataInputs: [
       {path: 'knowledge/wiki-maintenance-state.json', label: '마지막 위키 정리일'},
       {path: 'knowledge/data-consumption-map.md', label: '데이터 소비 지도'},
+      {path: 'knowledge/workflow-map/discussions.json', label: '설계 논의 과정 기록', optional: true},
     ],
     dataOutputs: [
       {path: 'knowledge/workflow-map/README.md', label: '전체 연결 지도 허브', optional: true},
@@ -722,6 +842,159 @@ export function scanReferenceBundles(projectDir) {
   });
 }
 
+const VALID_STAGE_IDS = new Set(WORKFLOW_STAGES.map((s) => s.id));
+
+export function formatStateBadge(state) {
+  if (state === 'active') return '🟢 가동';
+  if (state === 'pending') return '🟠 대기';
+  return '🟡 예정';
+}
+
+/**
+ * 반영 완료(status === 'applied')된 논의 목록에서
+ * 단계별 반영 항목(notes), 추가 검수(extraChecks), 순서도 화살표(flowEdges), 미전파 경고를 수집한다.
+ */
+export function collectAppliedDiscussionUpdates(discussions = []) {
+  const byStageId = new Map();
+  const ensureStage = (stageId) => {
+    if (!byStageId.has(stageId)) byStageId.set(stageId, {notes: [], extraChecks: []});
+    return byStageId.get(stageId);
+  };
+
+  const flowEdgeMap = new Map();
+  const unpropagated = [];
+  let appliedCount = 0;
+
+  for (const d of Array.isArray(discussions) ? discussions : []) {
+    if (!d || d.status !== 'applied') continue;
+    appliedCount += 1;
+
+    const itemById = new Map((Array.isArray(d.linkItems) ? d.linkItems : []).map((it) => [it.id, it.label]));
+    const appliedItems = d.appliedItems && typeof d.appliedItems === 'object' ? d.appliedItems : {};
+
+    const combinedLinks = new Map();
+    for (const l of (Array.isArray(d.suggestedLinks) ? d.suggestedLinks : [])) {
+      if (!l?.itemId || !l?.stageId) continue;
+      const key = `${l.itemId}::${l.stageId}`;
+      if (!combinedLinks.has(key)) {
+        combinedLinks.set(key, {itemId: l.itemId, stageId: l.stageId});
+      }
+    }
+
+    let validLinkCount = 0;
+    const invalidStages = [];
+    for (const link of combinedLinks.values()) {
+      if (!VALID_STAGE_IDS.has(link.stageId)) {
+        invalidStages.push(link.stageId);
+        continue;
+      }
+      validLinkCount += 1;
+      const meta = appliedItems[link.itemId] || {};
+      const label = itemById.get(link.itemId) || link.itemId;
+      const bucket = ensureStage(link.stageId);
+      if (!bucket.notes.some((n) => n.discussionId === d.id && n.itemId === link.itemId)) {
+        bucket.notes.push({
+          discussionId: d.id,
+          discussionTitle: d.title || d.id,
+          itemId: link.itemId,
+          label,
+          state: meta.state || 'active',
+          note: meta.note || '',
+        });
+      }
+    }
+
+    if (d.stageChecks && typeof d.stageChecks === 'object') {
+      for (const [stageId, checks] of Object.entries(d.stageChecks)) {
+        if (!VALID_STAGE_IDS.has(stageId)) {
+          invalidStages.push(stageId);
+          continue;
+        }
+        const bucket = ensureStage(stageId);
+        for (const c of Array.isArray(checks) ? checks : []) {
+          if (c && !bucket.extraChecks.includes(c)) bucket.extraChecks.push(c);
+        }
+      }
+    }
+
+    for (const edge of Array.isArray(d.flowEdges) ? d.flowEdges : []) {
+      if (!edge?.from || !edge?.to) continue;
+      if (!VALID_STAGE_IDS.has(edge.from) || !VALID_STAGE_IDS.has(edge.to)) continue;
+      const key = `${edge.from}->${edge.to}`;
+      if (!flowEdgeMap.has(key)) {
+        flowEdgeMap.set(key, {
+          from: edge.from,
+          to: edge.to,
+          label: edge.label || '',
+          style: edge.style === 'dotted' ? 'dotted' : 'solid',
+          scopes: Array.isArray(edge.scopes) && edge.scopes.length ? edge.scopes : ['overview'],
+        });
+      }
+    }
+
+    if (validLinkCount === 0 || invalidStages.length > 0) {
+      unpropagated.push({
+        id: d.id,
+        title: d.title || d.id,
+        reason: validLinkCount === 0
+          ? '반영됨(applied) 논의에 연결된 단계가 0개입니다'
+          : `알 수 없는 단계 ID 포함: ${invalidStages.join(', ')}`,
+      });
+    }
+  }
+
+  return {
+    appliedCount,
+    byStageId,
+    flowEdges: [...flowEdgeMap.values()],
+    unpropagated,
+  };
+}
+
+/**
+ * 실제 저장소의 discussions.json 반영됨 항목이 workflow-mindmap.mm.md 및 viewer.html에
+ * 빠짐없이 전파되었는지 검사한다(커밋 전 검사·테스트 공용).
+ */
+export function auditDiscussionPropagation(projectDir) {
+  const discPath = join(projectDir, 'knowledge', 'workflow-map', 'discussions.json');
+  const mmPath = join(projectDir, 'knowledge', 'workflow-map', 'workflow-mindmap.mm.md');
+  const viewerPath = join(projectDir, 'knowledge', 'workflow-map', 'viewer.html');
+  const discussions = readJsonSafe(discPath, []);
+  const applied = (Array.isArray(discussions) ? discussions : []).filter((d) => d && d.status === 'applied');
+  if (applied.length === 0) return {ok: true, problems: []};
+
+  const problems = [];
+  const prep = collectAppliedDiscussionUpdates(applied);
+  for (const u of prep.unpropagated) {
+    problems.push(`논의 미연결(${u.id}): ${u.reason}`);
+  }
+
+  const mmText = readTextSafe(mmPath);
+  const viewerText = readTextSafe(viewerPath);
+  if (!mmText || !viewerText) {
+    problems.push('생성된 연결 지도 파일(workflow-mindmap.mm.md / viewer.html)이 없습니다. `npm run workflow-map`을 실행하세요.');
+    return {ok: false, problems};
+  }
+
+  for (const [, bucket] of prep.byStageId.entries()) {
+    for (const note of bucket.notes) {
+      const probe = String(note.label || '').slice(0, 16).trim();
+      if (!probe) continue;
+      if (!mmText.includes(probe)) {
+        problems.push(`전체 운영 마인드맵에 반영 안 된 논의 항목: "${probe}" (${note.discussionId})`);
+      }
+      if (!viewerText.includes(probe)) {
+        problems.push(`통합 그림 뷰어(viewer.html)에 반영 안 된 논의 항목: "${probe}" (${note.discussionId})`);
+      }
+    }
+  }
+
+  if (problems.length > 0) {
+    problems.push('해결: `npm run workflow-map` 실행 후 갱신된 지도 파일을 함께 커밋하세요.');
+  }
+  return {ok: problems.length === 0, problems};
+}
+
 /**
  * 순수 판정 함수: 수집된 저장소 스냅샷으로부터 각 단계 상태(ok/stale/broken)와
  * 끊긴 연결·멈춘 구간 요약 목록을 계산한다.
@@ -742,6 +1015,8 @@ export function evaluateWorkflowState(snapshot = {}) {
     governance = {ok: true, blocking: [], cleanup: {due: false}},
     referenceBundles = [],
     dormantScripts = [],
+    discussions = [],
+    researchStats = {},
   } = snapshot;
 
   const nowDate = now instanceof Date ? now : new Date(now);
@@ -846,6 +1121,12 @@ export function evaluateWorkflowState(snapshot = {}) {
     mark('S_REVIEW', 'stale', `14일 주기 위키 정리 도래 (${governance.cleanup.daysSince}일 경과)`);
   }
 
+  // 6-1) 반영됨 논의 자동 전파 검사
+  const appliedPropagation = collectAppliedDiscussionUpdates(discussions);
+  for (const u of appliedPropagation.unpropagated) {
+    mark('S_REVIEW', 'stale', `논의 전파 확인 필요(${u.title}): ${u.reason}`);
+  }
+
   // 7) 참고자료 분류
   const connectedRefs = referenceBundles.filter((r) => r.status === 'connected');
   const pendingRefs = referenceBundles.filter((r) => r.status === 'pending-memo');
@@ -883,6 +1164,9 @@ export function evaluateWorkflowState(snapshot = {}) {
     dataMapAudit: {missingInMap, unusedGrade, missingConsumers: dataYoutubeMissingConsumers},
     blogUnusedData,
     dormantScripts,
+    discussions: Array.isArray(discussions) ? discussions : [],
+    appliedPropagation,
+    researchStats,
   };
 }
 
@@ -980,6 +1264,19 @@ export async function scanWorkflowState(projectDir, {now = new Date()} = {}) {
   const governance = await auditGovernance(projectDir, {now: nowDate});
   const referenceBundles = scanReferenceBundles(projectDir);
   const {dormantFiles} = scanCodebaseHygiene(projectDir, nowDate);
+  const discussionsRaw = readJsonSafe(join(projectDir, 'knowledge', 'workflow-map', 'discussions.json'), []);
+  const discussions = Array.isArray(discussionsRaw) ? discussionsRaw : [];
+
+  const pcRaw = readJsonSafe(join(dataYtDir, 'packaging-cases.json'), null);
+  const engRaw = readJsonSafe(join(blogDir, 'english-posts.json'), []);
+  const reportsDir = join(dataYtDir, 'outlier-reports');
+  const srRaw = readJsonSafe(join(dataYtDir, 'studio-research.json'), null);
+  const researchStats = {
+    packagingCases: Array.isArray(pcRaw) ? pcRaw.length : (Array.isArray(pcRaw?.cases) ? pcRaw.cases.length : 0),
+    englishPosts: Array.isArray(engRaw) ? engRaw.length : 0,
+    outlierReports: existsSync(reportsDir) ? readdirSync(reportsDir).filter((n) => n.endsWith('.json')).length : 0,
+    studioResearch: Array.isArray(srRaw?.candidates) ? srRaw.candidates.length : 0,
+  };
 
   return evaluateWorkflowState({
     now: nowDate,
@@ -996,6 +1293,8 @@ export async function scanWorkflowState(projectDir, {now = new Date()} = {}) {
     governance,
     referenceBundles,
     dormantScripts: dormantFiles,
+    discussions,
+    researchStats,
   });
 }
 
@@ -1032,6 +1331,24 @@ function stageNodeLine(stage, state, detail = '') {
   return `  ${stage.id}["${safeLabel(text)}"]`;
 }
 
+function renderFlowEdges(state, scope, existingPairs = new Set()) {
+  const edges = state.appliedPropagation?.flowEdges || [];
+  const out = [];
+  for (const e of edges) {
+    if (!e.scopes?.includes(scope)) continue;
+    const key = `${e.from}->${e.to}`;
+    if (existingPairs.has(key)) continue;
+    existingPairs.add(key);
+    const lbl = safeLabel(e.label);
+    if (e.style === 'dotted') {
+      out.push(lbl ? `  ${e.from} -. "${lbl}" .-> ${e.to}` : `  ${e.from} -.-> ${e.to}`);
+    } else {
+      out.push(lbl ? `  ${e.from} -- "${lbl}" --> ${e.to}` : `  ${e.from} --> ${e.to}`);
+    }
+  }
+  return out;
+}
+
 export function renderMermaidOverview(state) {
   const header = `<!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->\n# 00. 채널 전체 운영 큰 그림 (순서도)\n\n> 갱신: ${state.generatedAt} · 정상 ${state.counts.stagesOk} · 점검 필요 ${state.counts.stagesStale} · 끊김/멈춤 ${state.counts.stagesBroken}\n\n`;
   const lines = ['```mermaid', 'flowchart TB'];
@@ -1043,12 +1360,18 @@ export function renderMermaidOverview(state) {
   lines.push('    Y6 -. "다음 편 기획 반영" .-> Y2');
   lines.push('  end');
 
-  lines.push('  subgraph BL["블로그 흐름 (B1~B4 + 2중 검수)"]');
+  lines.push('  subgraph BL["가전 블로그 흐름 (B1~B4 + 2중 검수)"]');
   lines.push('    direction TB');
   for (const s of WORKFLOW_STAGES.filter((x) => x.domain === 'blog')) lines.push(stageNodeLine(s, state));
   lines.push('    B1 --> B2 --> B2_REVIEW --> B3 --> B4');
   lines.push('    B4 -. "색인·실적 반영" .-> B1');
   lines.push('    B4 --> B4_REVIEW');
+  lines.push('  end');
+
+  lines.push('  subgraph EBL["영어 블로그 흐름 (E1~E3 + 2중 검수)"]');
+  lines.push('    direction TB');
+  for (const s of WORKFLOW_STAGES.filter((x) => x.domain === 'english_blog')) lines.push(stageNodeLine(s, state));
+  lines.push('    E1 --> E2 --> E2_REVIEW --> E3');
   lines.push('  end');
 
   lines.push('  subgraph CM["커뮤니티 흐름 (C1~C2)"]');
@@ -1062,9 +1385,14 @@ export function renderMermaidOverview(state) {
   for (const s of WORKFLOW_STAGES.filter((x) => x.domain === 'system')) lines.push(stageNodeLine(s, state));
   lines.push('  end');
 
+  const existingPairs = new Set(['Y5->E1', 'E3->C1', 'B4_REVIEW->Y5', 'S_REVIEW->Y3_REVIEW', 'S_REVIEW->B2_REVIEW', 'S_REVIEW->E2_REVIEW', 'Y6->Y2', 'B4->B1', 'B4->B4_REVIEW']);
+  lines.push('  Y5 -. "영상 복습 글 소재" .-> E1');
+  lines.push('  E3 -. "복습 링크·퀴즈 공유" .-> C1');
   lines.push('  B4_REVIEW -. "동일 애드센스 보호" .-> Y5');
   lines.push('  S_REVIEW -. "저장·규칙·위키 보호" .-> Y3_REVIEW');
   lines.push('  S_REVIEW -. "저장·규칙 보호" .-> B2_REVIEW');
+  lines.push('  S_REVIEW -. "저장·규칙 보호" .-> E2_REVIEW');
+  lines.push(...renderFlowEdges(state, 'overview', existingPairs));
 
   lines.push(mermaidClassDefs());
   for (const s of WORKFLOW_STAGES) {
@@ -1091,10 +1419,12 @@ export function renderMermaidYoutube(state) {
     const meta = [skillText, dataText].filter(Boolean).join(' · ');
     lines.push(stageNodeLine(s, state, meta));
   }
+  const existingPairs = new Set(['Y6->Y2', 'Y1->Y2', 'Y1->Y3']);
   lines.push('  Y1 --> Y2 --> Y3 --> Y3_REVIEW --> Y4 --> Y4_REVIEW --> Y5_REVIEW --> Y5 --> Y6');
   lines.push('  Y6 -. "기준선·7일 결과 되먹임" .-> Y2');
-  lines.push('  Y1 -. "다음 기획 입력 1장" .-> Y2');
+  lines.push('  Y1 -. "다음 기획 입력 1장 · 키워드 3칸" .-> Y2');
   lines.push('  Y1 -. "사례집·리포트·말투" .-> Y3');
+  lines.push(...renderFlowEdges(state, 'youtube', existingPairs));
   lines.push(mermaidClassDefs());
   for (const s of ytStages) lines.push(`  class ${s.id} ${nodeClass(s, state)}`);
   lines.push('```');
@@ -1102,16 +1432,16 @@ export function renderMermaidYoutube(state) {
 }
 
 export function renderMermaidBlogCommunity(state) {
-  const stages = WORKFLOW_STAGES.filter((s) => s.domain === 'blog' || s.domain === 'community');
+  const stages = WORKFLOW_STAGES.filter((s) => s.domain === 'blog' || s.domain === 'english_blog' || s.domain === 'community');
   const lines = [
     `<!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->`,
-    `# 02. 블로그 · 커뮤니티 상세 흐름`,
+    `# 02. 블로그(가전·영어) · 커뮤니티 상세 흐름`,
     ``,
     `> 갱신: ${state.generatedAt} · [큰 그림으로 돌아가기](README.md)`,
     ``,
     '```mermaid',
     'flowchart LR',
-    '  subgraph BLOG["블로그 (tech.d40m.com)"]',
+    '  subgraph BLOG["가전 블로그 (tech.d40m.com)"]',
   ];
   for (const s of stages.filter((x) => x.domain === 'blog')) {
     const scriptText = s.scripts.length ? `도구 ${s.scripts.length}개` : '';
@@ -1123,16 +1453,113 @@ export function renderMermaidBlogCommunity(state) {
   lines.push('    B4_REVIEW -. "경고 시 자동 멈춤" .-> B3');
   lines.push('  end');
 
+  lines.push('  subgraph EBLOG["영어 블로그 (english.d40m.com)"]');
+  for (const s of stages.filter((x) => x.domain === 'english_blog')) {
+    const scriptText = s.scripts.length ? `도구 ${s.scripts.length}개` : '';
+    lines.push(stageNodeLine(s, state, scriptText));
+  }
+  lines.push('    E1 --> E2 --> E2_REVIEW --> E3');
+  lines.push('    E3 -. "영어 서치 콘솔 실측" .-> E1');
+  lines.push('  end');
+
   lines.push('  subgraph COMM["유튜브 커뮤니티 (주 2~3회 독립 운영)"]');
   for (const s of stages.filter((x) => x.domain === 'community')) lines.push(stageNodeLine(s, state));
   lines.push('    C1 --> C1_REVIEW --> C2');
   lines.push('  end');
 
-  lines.push('  Y2_REF["유튜브 시청자 고민(audience-dna)"] -. "퀴즈 소재 참고" .-> C1');
+  const existingPairs = new Set(['E3->C1', 'E3->E1']);
+  lines.push('  Y2_REF["유튜브 영상 목록·시청자 고민"] -. "복습 글·퀴즈 소재" .-> E1');
+  lines.push('  Y2_REF -. "퀴즈 소재 참고" .-> C1');
+  lines.push('  E3 -. "복습 링크 공유" .-> C1');
+  lines.push(...renderFlowEdges(state, 'blog', existingPairs).filter((l) => !l.includes('Y2 ') && !l.includes(' Y2')));
   lines.push(mermaidClassDefs());
   lines.push('  class Y2_REF stepOk');
   for (const s of stages) lines.push(`  class ${s.id} ${nodeClass(s, state)}`);
   lines.push('```');
+  return `${lines.join('\n')}\n`;
+}
+
+export function renderMermaidResearchSynergy(state) {
+  const rs = state.researchStats || {};
+  const caseLabel = rs.packagingCases != null ? `${rs.packagingCases}건` : '수집 중';
+  const repLabel = rs.outlierReports != null ? `${rs.outlierReports}편` : '수집 중';
+  const engLabel = rs.englishPosts != null ? `${rs.englishPosts}편` : '발행 중';
+  const lines = [
+    `<!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->`,
+    `# 04. 키워드 · 경쟁 · 제목·썸네일 시너지 흐름`,
+    ``,
+    `> 갱신: ${state.generatedAt} · 4개 채널의 조사→결합 통로와 현재 빈 구멍·대기(주황색) · [큰 그림으로 돌아가기](README.md)`,
+    ``,
+    '```mermaid',
+    'flowchart LR',
+    '  subgraph YT_R["1. 유튜브 (피드 클릭 1순위)"]',
+    '    YT_KW["키워드 조사: 5소스(네이버 실측 35건) -> 3단계 분류 -> 2서랍(A 11/B 28) · 3칸"]',
+    `    YT_COMP["경쟁·스튜디오 조사: 두 갈래 교차 + 리포트 ${repLabel}"]`,
+    `    YT_CASE["사례집: 한국 15+해외 5 (${caseLabel})"]`,
+    '    YT_IN["Y2/Y3 기획 입력서(22절 2서랍·방화벽 가동) + 4가지 통과 검증"]',
+    '    YT_GAP["대기: 검색어 3곳 분담 · 반복 키워드 집계 (12/14 후)"]',
+    '    YT_KW --> YT_IN',
+    '    YT_CASE --> YT_IN',
+    '    YT_COMP -- "교차검증 · 시너지 1줄" --> YT_IN',
+    '    YT_COMP -. "12/14 실측 후 반영" .-> YT_GAP',
+    '  end',
+    '  subgraph BT_R["2. 가전 블로그 (검색 문제 해결)"]',
+    '    BT_GSC["구글 서치 콘솔 실측 + 네이버 월 검색량"]',
+    '    BT_Q["대기열 선정 + 글쓰기 전 0.1초 방화벽(가동 중)"]',
+    '    BT_POST["제목·첫 문단 키워드 + 쿠팡 링크 시너지"]',
+    '    BT_GAP["대기: 상위 글 빈틈 벤치마킹 (12/24 후 · 11/28 자료 보유)"]',
+    '    BT_GSC --> BT_Q --> BT_POST',
+    '    BT_Q -. "12/24 점검 후" .-> BT_GAP',
+    '  end',
+    '  subgraph BE_R["3. 영어 블로그 (영상 복습 + 검색)"]',
+    '    BE_SRC["유튜브 영상 목록 + 구글·네이버 검색량"]',
+    `    BE_POST["복습 글·미니 과외방 (${engLabel}) + 방화벽(예정)"]`,
+    '    BE_SRC --> BE_POST',
+    '  end',
+    '  subgraph CM_R["4. 커뮤니티 (3초 참여 놀이터)"]',
+    '    CM_IN["시청자 고민(audience-dna) + 새 영상 퀴즈"]',
+    '    CM_GAP["연결 예정: 투표·댓글 반응 -> 다음 기획 되먹임"]',
+    '    CM_IN -. "반응 회수 연결 예정" .-> CM_GAP',
+    '  end',
+    '  BE_POST -. "검색 터진 주제 역제안(예정)" .-> YT_IN',
+    mermaidClassDefs(),
+    '  class YT_KW,YT_COMP,YT_CASE,YT_IN,BT_GSC,BT_Q,BT_POST,BE_SRC,BE_POST,CM_IN stepOk',
+    '  class YT_GAP,BT_GAP,CM_GAP stale',
+    '```',
+  ];
+  return `${lines.join('\n')}\n`;
+}
+
+export function renderResearchSynergyMindmap(state) {
+  const rs = state.researchStats || {};
+  const caseLabel = rs.packagingCases != null ? `${rs.packagingCases}건` : '보유분';
+  const repLabel = rs.outlierReports != null ? `${rs.outlierReports}편` : '보유분';
+  const srLabel = rs.studioResearch != null ? `${rs.studioResearch}편` : '보유분';
+  const engLabel = rs.englishPosts != null ? `${rs.englishPosts}편` : '보유분';
+  const lines = [
+    `# 키워드 · 경쟁 · 제목·썸네일 시너지 (${state.generatedAt})`,
+    `## 1. 유튜브 (피드 클릭 1순위 · 문구 규칙은 12/14 실측까지 동결)`,
+    `- 🟢 키워드 조사·잡음 제거: 5소스(시장·유튜브검색·댓글·영어콘솔·네이버실측 35건) → 3단계 분류(유지 39·보류 2·제외 11) → 2서랍(A 11/B 28) · 3칸 (\`data/youtube/keyword-triage.json\`)`,
+    `- 🟢 14일 국내 화제: 매일 자동 수집 · 해외 중지(한도 101 절약) · 잡음 36건 차단 (\`data/youtube/korean-trends.json\`)`,
+    `- 🟢 경쟁·스튜디오 조사: 두 갈래 교차 검증 + 소형 폭발 후보 ${srLabel}(비영어 20편 차단) + 중형(10~30만) 보조 칸 (\`data/youtube/studio-research.json\`)`,
+    `- 🟢 아웃라이어 리포트 ${repLabel}: 경쟁 제목 패턴·왜 눌렸나 1줄 시너지 (\`data/youtube/outlier-reports\`)`,
+    `- 🟢 이웃 분야 사례집 ${caseLabel}: 한국 15+해외 5 (\`data/youtube/packaging-cases.json\`)`,
+    `- 🟢 기획 전 0.1초 방화벽(22절 신선도 + 기출 중복 59건 자동 점검) · 소재 후보 4가지 통과 검증 가동`,
+    `- 🟡 연결 예정: 7일 성과→수확/휴식 자동 전환 · 주제 검색 소량 검증`,
+    `- 🟠 동결 대기(12/14 후): 검색어 3곳 분담(설명🟢·제목🟡·썸네일🔴) · 반복 키워드 집계`,
+    `## 2. 가전 블로그 (검색 문제 해결 · tech.d40m.com)`,
+    `- 🟢 구글 실측 색인·노출·검색어 (\`data/blog/search-console.json\`)`,
+    `- 🟢 네이버 월 검색량 조회 후 대기열 우선순위 결정 (\`data/blog/tech-queue.json\`)`,
+    `- 🟢 글쓰기 전 0.1초 방화벽(본문 복붙·출처 누락·기발행 중복 차단) 실호출 가동 중`,
+    `- 🟠 동결 대기(12/24 후): 상위 글 빈틈 벤치마킹 본격화 (\`data/blog/benchmarks/2026-11-28-summary.md\`)`,
+    `## 3. 영어 블로그 (영상 복습 + 검색 유입 · english.d40m.com)`,
+    `- 🟢 유튜브 공개·예약 영상 → 복습 글·미니 과외방 ${engLabel} (\`data/blog/english-posts.json\`)`,
+    `- 🟢 구글 서치 콘솔 실측 매일 루프 자동 수집 연결 완료 (\`data/blog/english-search-console.json\`)`,
+    `- 🟡 연결 예정: 글쓰기 전 0.1초 방화벽 호출 + 검색 터진 주제 유튜브 역제안`,
+    `## 4. 유튜브 커뮤니티 (3초 참여 놀이터)`,
+    `- 🟢 시청자 고민 소재 (\`data/youtube/audience-dna.json\`) + 독립 보관함 (\`data/youtube/community-posts.json\`)`,
+    `- 🟡 연결 예정: 새 인접 주제 투표·쇼츠 선행 시험 + 투표·댓글 반응 다음 기획 되먹임`,
+  ];
   return `${lines.join('\n')}\n`;
 }
 
@@ -1203,7 +1630,8 @@ export function renderMermaidRulesRefs(state) {
 export function renderMindmap(state) {
   const domainTitles = [
     ['youtube', '유튜브 흐름 (Y1~Y6 + 3대 검수)'],
-    ['blog', '블로그 흐름 (B1~B4 + 2중 검수)'],
+    ['blog', '가전 블로그 흐름 (B1~B4 + 2중 검수)'],
+    ['english_blog', '영어 블로그 흐름 (E1~E3 + 2중 검수)'],
     ['community', '커뮤니티 흐름 (C1~C2 + 검수)'],
     ['system', '공통 시스템 안전선 (S-검수)'],
   ];
@@ -1224,12 +1652,26 @@ export function renderMindmap(state) {
     lines.push(`## ${label}`);
     for (const s of WORKFLOW_STAGES.filter((x) => x.domain === domain)) {
       const st = state.stageStates.get(s.id) || {status: 'ok', reasons: []};
+      const applied = state.appliedPropagation?.byStageId?.get(s.id);
+      const mergedChecks = [...(s.checks || [])];
+      for (const ec of applied?.extraChecks || []) {
+        if (!mergedChecks.includes(ec)) mergedChecks.push(ec);
+      }
       lines.push(`### ${statusTag(st.status)} · ${s.code} ${s.title}`);
       lines.push(`- 언제 켜짐: ${s.when}`);
       lines.push(`- 승인·자동: ${s.approval}`);
-      if (s.checks?.length) {
-        lines.push(`- 검수 세부 항목 (${s.checks.length})`);
-        for (const c of s.checks) lines.push(`  - ${c}`);
+      if (mergedChecks.length) {
+        lines.push(`- 검수 세부 항목 (${mergedChecks.length})`);
+        for (const c of mergedChecks) lines.push(`  - ${String(c).slice(0, 175)}`);
+      }
+      if (applied?.notes?.length) {
+        lines.push(`- 반영된 논의 결정 (${applied.notes.length})`);
+        for (const n of applied.notes) {
+          const prefix = formatStateBadge(n.state);
+          const detail = n.note ? ` — ${n.note}` : '';
+          const row = `  - [${prefix}] ${n.label}${detail}`;
+          lines.push(row.length > 180 ? `${row.slice(0, 177)}...` : row);
+        }
       }
       if (s.skills.length) {
         lines.push(`- 붙는 스킬 (${s.skills.length})`);
@@ -1294,6 +1736,14 @@ export function renderMindmap(state) {
     lines.push(`  - \`${d.file}\` (${d.reason})`);
   }
 
+  const activeDisc = (state.discussions || []).filter((d) => d && d.status !== 'applied');
+  if (activeDisc.length) {
+    lines.push('', `## 💬 진행 중인 논의 과정 (${activeDisc.length}건)`);
+    for (const d of activeDisc) {
+      lines.push(`- **${String(d.title || '').slice(0, 80)}** (${d.date || ''}) — \`knowledge/workflow-map/discussions.json\``);
+    }
+  }
+
   return `${lines.join('\n')}\n`;
 }
 
@@ -1303,6 +1753,7 @@ export function renderAiSummary(state) {
     `# AI 워크플로우 연결 요약 (${state.generatedAt})`,
     ``,
     `- 단계 요약: 전체 ${state.counts.stagesTotal} / 정상 ${state.counts.stagesOk} / 점검 필요 ${state.counts.stagesStale} / 끊김·멈춤 ${state.counts.stagesBroken}`,
+    `- 반영된 논의 자동 전파: ${state.appliedPropagation?.appliedCount ?? 0}건 (연결 단계 ${state.appliedPropagation?.byStageId?.size ?? 0}곳)`,
     `- 참고자료 요약: 전체 ${state.counts.refsTotal} / 연결 ${state.counts.refsConnected} / 메모함 대기 ${state.counts.refsPending} / 미연결 ${state.counts.refsDisconnected}`,
     `- 미참조 스크립트: ${state.counts.dormantScripts}건 / 블로그 미참조 데이터: ${state.counts.blogUnusedData}건`,
     ``,
@@ -1340,21 +1791,23 @@ export function renderReadme(state) {
     `## 1. 바로 열어 보는 법`,
     ``,
     `1. **확장 프로그램 없이 브라우저에서 한눈에 보기 (가장 쉬움)**:`,
-    `   - [통합 그림 뷰어 (viewer.html)](viewer.html)을 브라우저로 열면 순서도 4장 + 접이식 마인드맵을 탭으로 오가며 확대·축소해 볼 수 있습니다.`,
+    `   - [통합 그림 뷰어 (viewer.html)](viewer.html)을 브라우저로 열면 논의 과정 · 키워드/시너지 · 마인드맵 · 순서도 5장을 오가며 볼 수 있습니다.`,
     `2. **접이식 마인드맵 (지금 쓰시는 Markmap 확장 프로그램 전용)**:`,
-    `   - 반드시 [전체 운영 접이식 마인드맵 (workflow-mindmap.mm.md)](workflow-mindmap.mm.md)만 Markmap으로 열어 주세요. (아래 \`00~03\` 순서도 파일은 Markmap용이 아니어서 코드로 보입니다.)`,
+    `   - 반드시 [전체 운영 접이식 마인드맵 (workflow-mindmap.mm.md)](workflow-mindmap.mm.md)만 Markmap으로 열어 주세요. (아래 \`00~04\` 순서도 파일은 Markmap용이 아니어서 코드로 보입니다.)`,
     `3. **편집기 안에서 화살표 순서도 보기 (Mermaid 확장 프로그램 필요)**:`,
-    `   - \`Markdown Preview Mermaid Support\` 설치 후 아래 4장을 열어 미리보기(\`Ctrl+Shift+V\`)를 누르시면 됩니다.`,
-    `   - [00. 전체 큰 그림 (유튜브·블로그·커뮤니티·공통 검수)](00-overview-flow.md)`,
+    `   - \`Markdown Preview Mermaid Support\` 설치 후 아래 5장을 열어 미리보기(\`Ctrl+Shift+V\`)를 누르시면 됩니다.`,
+    `   - [00. 전체 큰 그림 (유튜브·가전/영어 블로그·커뮤니티·공통 검수)](00-overview-flow.md)`,
     `   - [01. 유튜브 상세 흐름 (Y1~Y6 + 3대 검수·승인 관문)](01-youtube-flow.md)`,
-    `   - [02. 블로그 · 커뮤니티 상세 흐름 (B1~B4 · C1~C2 + 검수)](02-blog-community-flow.md)`,
+    `   - [02. 블로그(가전·영어) · 커뮤니티 상세 흐름](02-blog-community-flow.md)`,
     `   - [03. 규칙 · 스킬 · 외부 참고자료 연결 지도](03-rules-skills-refs-flow.md)`,
+    `   - [04. 키워드 · 경쟁 · 제목·썸네일 시너지 흐름](04-research-synergy-flow.md)`,
     `4. **AI 구조 점검 전용 얇은 요약** (평소 제작에는 읽지 않음):`,
-    `   - [AI 연결 요약 (ai-summary.md)](ai-summary.md) · [데이터 소비 지도](../data-consumption-map.md)`,
+    `   - [AI 연결 요약 (ai-summary.md)](ai-summary.md) · [데이터 소비 지도](../data-consumption-map.md) · [논의 과정 기록](discussions.json)`,
     ``,
     `## 2. 현재 상태 요약`,
     ``,
     `- 단계 점검: 전체 **${state.counts.stagesTotal}개** 중 정상 **${state.counts.stagesOk}개** · 점검 필요 **${state.counts.stagesStale}개** · 끊김/멈춤 **${state.counts.stagesBroken}개**`,
+    `- 논의 자동 전파: 완료(applied) **${state.appliedPropagation?.appliedCount ?? 0}건** · 연결된 단계 **${state.appliedPropagation?.byStageId?.size ?? 0}곳**`,
     `- 외부 참고자료: 전체 **${state.counts.refsTotal}개** 중 연결 **${state.counts.refsConnected}개** · 메모함 대기 **${state.counts.refsPending}개** · 미연결 **${state.counts.refsDisconnected}개**`,
     `- 장기 미참조 스크립트: **${state.counts.dormantScripts}개** · 블로그 미참조 데이터: **${state.counts.blogUnusedData}개**`,
     ``,
@@ -1392,23 +1845,64 @@ export function renderViewerHtml(state) {
   const flowTabs = [
     {id: 'overview', label: '00. 전체 큰 그림', code: extractMermaidBody(renderMermaidOverview(state))},
     {id: 'youtube', label: '01. 유튜브 상세', code: extractMermaidBody(renderMermaidYoutube(state))},
-    {id: 'blog', label: '02. 블로그·커뮤니티', code: extractMermaidBody(renderMermaidBlogCommunity(state))},
+    {id: 'blog', label: '02. 블로그(가전·영어)·커뮤니티', code: extractMermaidBody(renderMermaidBlogCommunity(state))},
     {id: 'refs', label: '03. 규칙·스킬·참고자료', code: extractMermaidBody(renderMermaidRulesRefs(state))},
+    {id: 'synergy', label: '04. 키워드·경쟁·시너지', code: extractMermaidBody(renderMermaidResearchSynergy(state))},
   ];
   const mindmapBody = escapeScriptText(renderMindmap(state).replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '').trim());
+  const synergyMindmapBody = escapeScriptText(renderResearchSynergyMindmap(state).trim());
+  const discussions = Array.isArray(state.discussions) ? state.discussions : [];
+  const defaultTab = discussions.length > 0 ? 'discussion' : 'synergy';
+
   const payload = escapeScriptText(JSON.stringify({
     generatedAt: state.generatedAt,
     counts: state.counts,
-    stages: WORKFLOW_STAGES.map((s) => ({
-      ...s,
-      status: state.stageStates.get(s.id)?.status || 'ok',
-      reasons: state.stageStates.get(s.id)?.reasons || [],
-    })),
+    stages: WORKFLOW_STAGES.map((s) => {
+      const applied = state.appliedPropagation?.byStageId?.get(s.id);
+      const mergedChecks = [...(s.checks || [])];
+      for (const ec of applied?.extraChecks || []) {
+        if (!mergedChecks.includes(ec)) mergedChecks.push(ec);
+      }
+      return {
+        ...s,
+        checks: mergedChecks,
+        appliedNotes: applied?.notes || [],
+        status: state.stageStates.get(s.id)?.status || 'ok',
+        reasons: state.stageStates.get(s.id)?.reasons || [],
+      };
+    }),
     refs: [...state.connectedRefs, ...state.pendingRefs, ...state.disconnectedRefs],
     dormantScripts: state.dormantScripts,
     blogUnusedData: state.blogUnusedData,
     dataMapAudit: state.dataMapAudit,
+    discussions: discussions.map((d) => ({
+      id: d.id,
+      date: d.date,
+      status: d.status,
+      title: d.title,
+      summary: d.summary,
+      why: d.why,
+      currentAndGaps: d.currentAndGaps || [],
+      proposal: d.proposal || [],
+      tradeoffs: d.tradeoffs || [],
+      relatedFiles: d.relatedFiles || [],
+      comments: d.comments && typeof d.comments === 'object' ? d.comments : {},
+      linkItems: Array.isArray(d.linkItems) ? d.linkItems : [],
+      suggestedLinks: Array.isArray(d.suggestedLinks) ? d.suggestedLinks : [],
+    })),
   }));
+
+  const discSlotsHtml = discussions.map((d, idx) => {
+    const mm = escapeScriptText(String(d.mindmapMd || `# ${d.title || '논의'}`).trim());
+    return `<div class="disc-mm-slot${idx === 0 ? ' active' : ''}" data-disc-id="${escapeHtmlText(d.id)}"><div class="markmap"><script type="text/template">
+---
+markmap:
+  colorFreezeLevel: 2
+  initialExpandLevel: 3
+---
+${mm}
+          </script></div></div>`;
+  }).join('\n          ');
 
   return `<!doctype html>
 <html lang="ko">
@@ -1424,20 +1918,24 @@ export function renderViewerHtml(state) {
     .tab.active { background: #2563eb; border-color: #60a5fa; color: #fff; font-weight: 700; }
     .controls { display: flex; align-items: center; gap: 8px; font-size: 12px; }
     .btn { border: 1px solid #475569; background: #1e293b; color: #fff; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-size: 12px; }
+    .btn-light { border: 1px solid #cbd5e1; background: #fff; color: #0f172a; padding: 5px 10px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; }
+    .btn-light:hover { background: #eff6ff; border-color: #60a5fa; }
+    .btn-light.active { background: #2563eb; color: #fff; border-color: #2563eb; }
     .badge { padding: 4px 10px; border-radius: 999px; background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
     .workspace { display: flex; height: calc(100% - 56px); position: relative; }
     main { flex: 1; position: relative; overflow: hidden; }
     .panel { position: absolute; inset: 12px; overflow: auto; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 16px; visibility: hidden; pointer-events: none; }
     .panel.active { visibility: visible; pointer-events: auto; }
-    .markmap { width: 100%; height: 100%; min-height: 640px; }
-    .markmap > svg { width: 100%; height: 100%; min-height: 640px; }
+    .panel-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .markmap { width: 100%; height: 100%; min-height: 540px; }
+    .markmap > svg { width: 100%; height: 100%; min-height: 540px; }
     .subbar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0; }
     .subbtn { border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; }
     .subbtn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
     .flow-slot { display: none; }
     .flow-slot.active { display: block; }
     .zoom-wrap { transform-origin: top left; display: inline-block; min-width: 100%; }
-    .board { display: grid; grid-template-columns: repeat(4, minmax(260px, 1fr)); gap: 14px; align-items: start; }
+    .board { display: grid; grid-template-columns: repeat(5, minmax(220px, 1fr)); gap: 12px; align-items: start; }
     .col { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; }
     .col h3 { margin: 0 0 10px 0; font-size: 14px; color: #1e293b; padding-bottom: 6px; border-bottom: 2px solid #cbd5e1; }
     .card { background: #fff; border: 1px solid #cbd5e1; border-left: 5px solid #2563eb; border-radius: 7px; padding: 10px; margin-bottom: 10px; font-size: 12px; }
@@ -1455,8 +1953,61 @@ export function renderViewerHtml(state) {
     .chip.data { background: #dcfce7; border-color: #86efac; }
     .chip.rule { background: #fef3c7; border-color: #fcd34d; }
     .checklist { margin: 6px 0 0 16px; padding: 0; color: #334155; }
+    .applied-notes { margin-top: 7px; padding-top: 6px; border-top: 1px dashed #cbd5e1; display: flex; flex-direction: column; gap: 4px; }
+    .applied-note-item { font-size: 11px; line-height: 1.4; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 5px; padding: 3px 6px; color: #1e293b; }
+    .applied-note-item.active { background: #f0fdf4; border-color: #bbf7d0; }
+    .applied-note-item.pending { background: #fff7ed; border-color: #fed7aa; }
+    .applied-note-item.planned { background: #fefce8; border-color: #fef08a; }
+    /* 논의 과정 탭 */
+    .disc-banner { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; border-radius: 8px; padding: 7px 12px; font-size: 12px; margin-bottom: 8px; line-height: 1.45; }
+    .disc-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .disc-pill { border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 8px; padding: 7px 12px; cursor: pointer; text-align: left; max-width: 420px; }
+    .disc-pill:hover { border-color: #60a5fa; background: #f0f9ff; }
+    .disc-pill.active { border-color: #2563eb; background: #eff6ff; box-shadow: 0 0 0 2px rgba(37,99,235,0.15); }
+    .disc-pill-title { font-weight: 700; font-size: 13px; color: #0f172a; margin-top: 2px; }
+    .disc-pill-meta { font-size: 11px; color: #475569; }
+    .disc-detail-grid { display: grid; grid-template-columns: repeat(2, minmax(260px, 1fr)); gap: 8px; margin-bottom: 10px; }
+    .disc-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 9px 11px; font-size: 12.5px; line-height: 1.5; }
+    .disc-box h4 { margin: 0 0 5px 0; font-size: 13px; color: #0f172a; }
+    .disc-box ul { margin: 0; padding-left: 16px; }
+    .disc-box li { margin-bottom: 3px; }
+    .disc-mm-stage { position: relative; min-height: 380px; border: 1px solid #e2e8f0; border-radius: 8px; background: #fcfcfd; padding: 6px; }
+    .disc-mm-slot { position: absolute; inset: 0; visibility: hidden; pointer-events: none; }
+    .disc-mm-slot.active { position: relative; visibility: visible; pointer-events: auto; }
+    .disc-mm-stage .mm-clickable, #panel-synergy .mm-clickable, #panel-mindmap .mm-clickable { cursor: pointer; text-decoration: underline dotted #60a5fa; text-underline-offset: 3px; }
+    .disc-mm-stage .mm-clickable:hover, #panel-synergy .mm-clickable:hover, #panel-mindmap .mm-clickable:hover { color: #1d4ed8; background: #eff6ff; border-radius: 3px; }
+    /* 인라인 코멘트 */
+    .cmt-row { display: flex; align-items: flex-start; gap: 6px; }
+    .cmt-btn { border: 1px solid transparent; background: transparent; color: #94a3b8; cursor: pointer; font-size: 12px; padding: 1px 4px; border-radius: 4px; line-height: 1.3; flex-shrink: 0; opacity: 0.55; transition: opacity 0.12s, background 0.12s; }
+    .cmt-row:hover .cmt-btn, .cmt-btn:hover { opacity: 1; background: #e2e8f0; color: #1e293b; }
+    .cmt-btn.has-cmt { opacity: 1; color: #2563eb; background: #dbeafe; border-color: #93c5fd; }
+    .cmt-text { flex: 1; min-width: 0; cursor: pointer; border-radius: 4px; padding: 1px 3px; }
+    .cmt-text:hover { background: #eff6ff; }
+    .cmt-saved { margin: 4px 0 6px 24px; background: #eff6ff; border: 1px solid #93c5fd; border-left: 3px solid #2563eb; border-radius: 6px; padding: 5px 9px; font-size: 12px; color: #1e3a8a; cursor: pointer; }
+    .cmt-saved:hover { background: #dbeafe; }
+    .cmt-editor { margin: 5px 0 8px 24px; background: #fff; border: 1px solid #60a5fa; border-radius: 6px; padding: 8px; box-shadow: 0 2px 6px rgba(37,99,235,0.1); }
+    .cmt-editor textarea { width: 100%; min-height: 56px; border: 1px solid #cbd5e1; border-radius: 5px; padding: 6px 8px; font-family: inherit; font-size: 12.5px; resize: vertical; }
+    .cmt-actions { display: flex; gap: 6px; margin-top: 6px; align-items: center; }
+    /* 전체 워크플로우 위치 연결선 지도 */
+    .linker-wrap { border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; padding: 12px; margin-bottom: 10px; }
+    .linker-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .link-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: #475569; align-items: center; }
+    .legend-line { display: inline-block; width: 22px; height: 0; vertical-align: middle; margin-right: 4px; }
+    .legend-ai { border-top: 2px dashed #3b82f6; }
+    .link-board { position: relative; display: grid; grid-template-columns: minmax(220px, 1fr) minmax(360px, 2fr); gap: 80px; align-items: start; }
+    #link-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+    .link-items-col, .link-stages-col { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 8px; }
+    .link-item-btn { text-align: left; border: 1.5px solid #cbd5e1; background: #f8fafc; border-radius: 8px; padding: 9px 11px; cursor: pointer; font-size: 12.5px; font-weight: 600; color: #0f172a; }
+    .link-item-btn:hover { border-color: #60a5fa; background: #eff6ff; }
+    .link-item-btn.selected { border-color: #2563eb; background: #dbeafe; box-shadow: 0 0 0 2px rgba(37,99,235,0.18); }
+    .link-domain-group { border: 1px solid #e2e8f0; border-radius: 7px; padding: 6px 8px; background: #f8fafc; }
+    .link-domain-title { font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 4px; }
+    .link-stage-grid { display: flex; flex-wrap: wrap; gap: 5px; }
+    .link-stage-btn { border: 1px solid #cbd5e1; background: #fff; color: #1e293b; border-radius: 6px; padding: 4px 8px; font-size: 11.5px; cursor: default; }
+    .link-stage-btn.linked-ai { border: 1.5px dashed #3b82f6; background: #eff6ff; color: #1d4ed8; font-weight: 600; }
+    /* 오른쪽 미리보기 서랍 */
     .drawer { width: 0; overflow: hidden; background: #fff; border-left: 1px solid #cbd5e1; transition: width 0.15s ease; display: flex; flex-direction: column; }
-    .drawer.open { width: 460px; min-width: 380px; }
+    .drawer.open { width: 520px; min-width: 400px; }
     .drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: #1e293b; color: #fff; font-size: 13px; gap: 8px; }
     .drawer-body { flex: 1; overflow: auto; padding: 14px; font-size: 13px; line-height: 1.6; }
     .md-preview h1, .md-preview h2, .md-preview h3 { margin-top: 14px; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; }
@@ -1464,14 +2015,33 @@ export function renderViewerHtml(state) {
     .md-preview th, .md-preview td { border: 1px solid #cbd5e1; padding: 5px 7px; text-align: left; }
     .md-preview th { background: #f1f5f9; }
     .md-preview code { background: #f1f5f9; padding: 1px 4px; border-radius: 4px; font-size: 12px; }
-    .json-summary { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 10px; margin-bottom: 10px; font-size: 12px; }
+    .json-summary { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; font-size: 12px; }
+    .json-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .json-view-btns { display: flex; gap: 6px; }
+    .friendly-kpis { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .kpi-pill { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 600; }
+    .f-card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; background: #fff; }
+    .f-card-top { display: flex; gap: 10px; align-items: flex-start; }
+    .f-thumb { width: 96px; height: 54px; object-fit: cover; border-radius: 6px; border: 1px solid #cbd5e1; flex-shrink: 0; background: #f1f5f9; }
+    .f-thumb-fallback { width: 96px; height: 54px; border-radius: 6px; border: 1px dashed #cbd5e1; background: #f8fafc; color: #64748b; font-size: 11px; display: flex; align-items: center; justify-content: center; text-align: center; flex-shrink: 0; line-height: 1.25; padding: 4px; }
+    .f-title { font-weight: 700; font-size: 13px; color: #0f172a; line-height: 1.4; margin-bottom: 4px; }
+    .f-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+    .f-badge { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; }
+    .f-badge.ok { background: #dcfce7; border-color: #86efac; color: #166534; }
+    .f-badge.warn { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
+    .f-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 6px; }
+    .f-table th { width: 32%; text-align: left; color: #475569; font-weight: 600; padding: 4px 6px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+    .f-table td { padding: 4px 6px; color: #0f172a; border-bottom: 1px solid #f1f5f9; word-break: break-word; }
+    .f-more { margin-top: 4px; font-size: 12px; color: #475569; }
+    .f-more summary { cursor: pointer; color: #2563eb; font-weight: 600; }
     .json-tree details { margin-left: 14px; font-family: Consolas, monospace; font-size: 12px; }
     .json-leaf { margin-left: 16px; font-family: Consolas, monospace; font-size: 12px; color: #334155; }
     .dir-item { display: block; width: 100%; text-align: left; border: 1px solid #e2e8f0; background: #f8fafc; padding: 6px 10px; margin-bottom: 4px; border-radius: 5px; cursor: pointer; font-size: 12px; }
     .dir-item:hover { background: #eff6ff; border-color: #93c5fd; }
     .net-wrap { display: flex; flex-direction: column; gap: 10px; }
-    #net-svg { width: 100%; min-height: 620px; border: 1px solid #e2e8f0; border-radius: 8px; background: #fcfcfd; }
-    @media (max-width: 1100px) { .board { grid-template-columns: repeat(2, 1fr); } .drawer.open { width: 340px; } }
+    #net-svg { width: 100%; min-height: 760px; border: 1px solid #e2e8f0; border-radius: 8px; background: #fcfcfd; }
+    @media (max-width: 1280px) { .board { grid-template-columns: repeat(3, minmax(220px, 1fr)); } }
+    @media (max-width: 960px) { .board { grid-template-columns: repeat(2, 1fr); } .disc-detail-grid { grid-template-columns: 1fr; } .drawer.open { width: 360px; } }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
@@ -1481,10 +2051,12 @@ export function renderViewerHtml(state) {
 <body>
   <header>
     <div class="tabs">
-      <button class="tab active" data-tab="mindmap">접이식 마인드맵</button>
-      <button class="tab" data-tab="cards">단계별 카드 보드</button>
-      <button class="tab" data-tab="flow">화살표 순서도 (4장)</button>
-      <button class="tab" data-tab="network">연결 관계망 그래프</button>
+      <button class="tab${defaultTab === 'discussion' ? ' active' : ''}" data-tab="discussion">💬 논의 과정</button>
+      <button class="tab${defaultTab === 'synergy' ? ' active' : ''}" data-tab="synergy">🔍 키워드·경쟁·시너지</button>
+      <button class="tab" data-tab="mindmap">🗺️ 전체 운영 마인드맵</button>
+      <button class="tab" data-tab="cards">📋 단계별 카드 보드</button>
+      <button class="tab" data-tab="flow">🔀 화살표 순서도 (5장)</button>
+      <button class="tab" data-tab="network">🕸️ 연결 관계망</button>
     </div>
     <div class="controls">
       <span class="badge">갱신 ${state.generatedAt} · 정상 ${state.counts.stagesOk} · 점검 ${state.counts.stagesStale} · 끊김 ${state.counts.stagesBroken}</span>
@@ -1495,7 +2067,35 @@ export function renderViewerHtml(state) {
   </header>
   <div class="workspace">
     <main>
-      <section class="panel active" id="panel-mindmap">
+      <section class="panel${defaultTab === 'discussion' ? ' active' : ''}" id="panel-discussion">
+        <div class="disc-banner">
+          <b>큰 변경을 결정하기 전에 쉬운 설명과 그림으로 먼저 확인하는 곳입니다.</b> (합의가 끝나면 본 지도로 옮겨집니다.)
+        </div>
+        <div class="disc-list" id="disc-list"></div>
+        <div id="disc-detail"></div>
+        <div id="disc-linker"></div>
+        <div style="font-size:11.5px;color:#475569;margin:4px 0 6px 0;">💡 마인드맵 항목 글자를 누르면 오른쪽에 실제 데이터가 바로 열립니다. (원형 점 클릭: 가지 접기/펼치기)</div>
+        <div class="disc-mm-stage" id="disc-mm-stage">
+          ${discSlotsHtml || '<div style="padding:20px;color:#64748b;">현재 진행 중인 설계 논의가 없습니다.</div>'}
+        </div>
+      </section>
+      <section class="panel${defaultTab === 'synergy' ? ' active' : ''}" id="panel-synergy">
+        <div class="panel-top">
+          <div style="font-size:12px;color:#475569;">4개 채널(유튜브 · 가전 블로그 · 영어 블로그 · 커뮤니티)에서 키워드·경쟁 채널·제목·썸네일 시너지가 어디서 조사되어 어떻게 연결되는지 봅니다. 파일 이름을 누르면 오른쪽에 읽기 쉬운 요약이 열립니다.</div>
+          <button class="btn-light" id="btn-open-flow-04">🔀 화살표 순서도(04번)로 보기</button>
+        </div>
+        <div class="markmap">
+          <script type="text/template">
+---
+markmap:
+  colorFreezeLevel: 2
+  initialExpandLevel: 3
+---
+${synergyMindmapBody}
+          </script>
+        </div>
+      </section>
+      <section class="panel" id="panel-mindmap">
         <div style="font-size:12px;color:#475569;margin-bottom:6px;">가지를 눌러 끝까지 펼치고, 파일 경로가 적힌 항목을 누르면 오른쪽에 읽기 쉬운 미리보기가 열립니다.</div>
         <div class="markmap">
           <script type="text/template">
@@ -1521,7 +2121,7 @@ ${mindmapBody}
       <section class="panel" id="panel-network">
         <div class="net-wrap">
           <div style="font-size:12px;color:#475569;">단계·데이터·참고자료가 서로 어떻게 이어지는지 한눈에 봅니다. 상자를 누르면 연결된 항목이 강조되고 파일 미리보기가 열립니다.</div>
-          <svg id="net-svg" viewBox="0 0 1200 720"></svg>
+          <svg id="net-svg" viewBox="0 0 1200 880"></svg>
         </div>
       </section>
     </main>
@@ -1537,8 +2137,10 @@ ${mindmapBody}
     const DATA = ${payload};
     mermaid.initialize({ startOnLoad: false, securityLevel: 'loose', theme: 'default' });
     const renderActiveFlow = () => {
-      const activeSlot = document.querySelector('#panel-flow .flow-slot.active pre.mermaid:not([data-processed])');
-      if (activeSlot) mermaid.run({ nodes: [activeSlot] });
+      requestAnimationFrame(() => {
+        const activeSlot = document.querySelector('#panel-flow .flow-slot.active pre.mermaid:not([data-processed])');
+        if (activeSlot) mermaid.run({ nodes: [activeSlot] });
+      });
     };
     let scale = 1;
     const applyZoom = () => document.querySelectorAll('.zoom-wrap').forEach((el) => { el.style.transform = 'scale(' + scale + ')'; });
@@ -1552,6 +2154,221 @@ ${mindmapBody}
     const drawerBody = document.getElementById('drawer-body');
     document.getElementById('drawer-close').onclick = () => drawer.classList.remove('open');
 
+    const FILE_TITLES = {
+      'data/youtube/catalog.json': ['유튜브 채널 영상 목록', '채널에 올라간 롱폼·쇼츠 전체 목록과 조회·설명·날짜 정보'],
+      'data/youtube/community-posts.json': ['커뮤니티 게시글 보관함', '유튜브 커뮤니티 퀴즈·투표·설문 초안과 예약·게시 상태'],
+      'data/youtube/packaging-cases.json': ['제목·썸네일 성공 사례집', '이웃·해외 채널에서 잘 터진 제목·썸네일 조합 모음'],
+      'data/youtube/packaging-case-sources.json': ['사례집 수집 채널 목록', '매일 자동으로 훑어보는 한국·해외 참고 채널 목록'],
+      'data/youtube/market-demand.json': ['경쟁 채널·키워드 수요', '추적 중인 경쟁 채널과 8개 핵심 키워드의 기회 점수'],
+      'data/youtube/korean-trends.json': ['14일 한국·해외 화제', '최근 14일간 국내·해외에서 뜬 주제 흐름'],
+      'data/youtube/keyword-triage.json': ['키워드 3칸 분류·교차검증', '4개 소스에서 모은 키워드의 유지/보류/제외 분류, 수확·탐색·휴식 칸, 스튜디오 교차 검증 결과'],
+      'data/youtube/analytics-latest.json': ['채널 최신 성과 요약', '최근 조회수·구독·유입 경로·검색어 실측 데이터'],
+      'data/youtube/daily-loop.json': ['매일 자동 수집 기록', '새벽 자동 수집 루프가 언제 무엇을 돌렸는지 기록'],
+      'data/youtube/baselines.json': ['형식별 성과 기준선', '롱폼·쇼츠의 평소 기준 조회수와 비교 기준'],
+      'data/youtube/audience-dna.json': ['시청자 댓글 고민 순위', '시청자 댓글에서 자주 나오는 질문·불편 순위'],
+      'data/youtube/studio-research.json': ['스튜디오 소형 폭발 후보', '비슷한 크기의 채널 중 조회수가 크게 터진 영상 후보'],
+      'data/youtube/studio-metrics.json': ['스튜디오 28일·90일 지표', '유튜브 스튜디오에서 가져온 노출·클릭률·시청 시간'],
+      'data/youtube/studio-first7d.json': ['공개 첫 7일 실측 지표', '영상 공개 후 첫 일주일간 노출·클릭률 기록'],
+      'data/youtube/studio-ab-tests.json': ['제목·썸네일 A/B 테스트', '유튜브 스튜디오에서 진행 중인 비교 실험 목록'],
+      'data/youtube/narration-fix-pairs.json': ['대표님 고친 말 짝', 'AI 티를 빼기 위해 대표님이 직접 다듬어 주신 문장 짝'],
+      'data/blog/english-posts.json': ['영어 블로그 발행 목록', 'english.d40m.com에 발행·예약된 복습 글 목록'],
+      'data/blog/tech-posts.json': ['가전 블로그 발행 목록', 'tech.d40m.com에 발행·예약된 글 목록'],
+      'data/blog/tech-queue.json': ['가전 블로그 글감 대기열', '앞으로 쓸 가전·디지털 주제와 월 검색량 순서'],
+      'data/blog/tech-runs.json': ['가전 블로그 실행 기록', '새벽 무인 글쓰기·발행 성공/실패 이력'],
+      'data/blog/search-console.json': ['가전 블로그 구글 실측', 'tech.d40m.com 글별 구글 색인 여부와 검색 노출·클릭'],
+      'data/blog/english-search-console.json': ['영어 블로그 구글 실측', 'english.d40m.com 글별 구글 색인 여부와 검색 노출·클릭'],
+      'data/blog/benchmarks/2026-11-28-summary.md': ['11/28 블로그 벤치마크 요약', '네이버 상위 블로그 22편 구조·빈틈 참고 요약(12/24 점검 후 본격 반영)'],
+      'data/blog/sources/old-sc-queries-2026-11-25.csv': ['옛 블로그 서치 콘솔 검색어', '이전 블로그에서 유입되던 검색어 499개 목록'],
+      'data/youtube/speech-patterns.json': ['경쟁 영상 말투 수치', '롱폼·쇼츠별 말하기 속도와 어미 비율 참고 수치'],
+      'data/youtube/outlier-reports': ['합친 아웃라이어 리포트 폴더', '경쟁 영상 88편의 제목·썸네일·대본·댓글 통합 관찰 기록'],
+      'data/youtube/next-episode-input.md': ['다음 기획 입력 1장', '모든 데이터를 요약해 기획 AI에게 넘기는 핵심 1장 문서'],
+      'data/blog/blogs.json': ['블로그 계정·주소 설정', '운영 중인 3개 블로그(www·tech·english) 기본 정보'],
+      'knowledge/workflow-map/discussions.json': ['설계 논의 과정 기록', '연결 지도 논의 과정 탭에 표시되는 안건 목록'],
+    };
+
+    const KEY_KO = {
+      title: '제목', videoId: '영상 ID', publishedAt: '공개일', scheduledAt: '예약일', updatedAt: '갱신 시각',
+      collectedAt: '수집 시각', syncedAt: '동기화 시각', finishedAt: '완료 시각', date: '날짜', status: '상태',
+      format: '형식', views: '조회수', viewCount: '조회수', subscribers: '구독자', subscriberCount: '구독자',
+      channelTitle: '채널명', channel: '채널', description: '설명', summary: '요약', url: '주소',
+      thumbnail: '썸네일', tags: '태그', approved: '승인 여부', paused: '멈춤 여부', reason: '사유',
+      searchVolume: '월 검색량', targetKeyword: '핵심 검색어', keyword: '검색어', cluster: '분류',
+      topicId: '주제 ID', topic: '주제', name: '이름', id: 'ID', count: '개수', score: '점수',
+      multiplier: '평소 대비 배수', type: '종류', language: '언어', duration: '길이', durationSec: '길이(초)',
+      ctr: '클릭률', impressions: '노출수', avgViewPercentage: '평균 시청률', videos: '영상 목록',
+      posts: '게시글 목록', cases: '사례 목록', sources: '출처 목록', entries: '항목 목록', items: '항목 목록',
+      candidates: '후보 목록', runs: '실행 이력', pairs: '문장 짝', why: '이유',
+      before: '고치기 전', after: '고친 후', note: '메모', category: '분류',
+      counts: '분류 요약', tiers: '3칸 운영', crossCheck: '스튜디오 교차 검증', overrides: '수동 확정',
+      keep: '유지', hold: '보류', exclude: '제외', harvest: '수확', explore: '탐색', rest: '휴식',
+      method: '분류 방식', confidence: '신뢰도', tier: '운영 칸', match: '교차 판정', priorityScore: '우선 점수',
+    };
+
+    const HIDDEN_KEYS = new Set(['schemaVersion', 'uploadsPlaylist', 'channelId', 'filterVersion', 'postId', 'blogId', 'etag', 'kind', 'subscribeUrl', 'blogspot', 'videoId']);
+    window.handleThumbErr = (img) => {
+      if (!img) return;
+      const src = String(img.getAttribute('src') || '');
+      if (src.includes('maxresdefault.jpg') && !img.dataset.triedHq) {
+        img.dataset.triedHq = '1';
+        img.src = src.replace('maxresdefault.jpg', 'hqdefault.jpg');
+        return;
+      }
+      img.outerHTML = '<div class="f-thumb-fallback">예약·비공개<br/>미리보기 없음</div>';
+    };
+    const fmtFormat = (v) => {
+      const s = String(v || '').toLowerCase();
+      if (s === 'shorts') return '쇼츠';
+      if (s === 'longform') return '롱폼';
+      return String(v || '');
+    };
+    const fmtStatusKo = (v) => {
+      const s = String(v || '').toLowerCase();
+      const map = { live: '공개됨', published: '공개됨', scheduled: '예약됨', draft: '초안', discussing: '논의 중', agreed: '합의됨', applied: '반영됨', ok: '정상', connected: '연결됨', approved: '승인됨', success: '성공', stale: '점검 필요', broken: '끊김' };
+      return map[s] || String(v || '');
+    };
+    const labelOfKey = (k) => KEY_KO[k] || k;
+    const isIsoDate = (v) => typeof v === 'string' && /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}/.test(v);
+    const fmtDate = (v) => {
+      if (!isIsoDate(v)) return String(v);
+      const t = Date.parse(v);
+      if (!Number.isFinite(t)) return String(v);
+      const k = new Date(t + 9 * 3600 * 1000);
+      return k.toISOString().slice(0, 16).replace('T', ' ') + ' KST';
+    };
+    const fmtStatusBadge = (v) => {
+      const s = String(v || '').toLowerCase();
+      const label = fmtStatusKo(v);
+      if (['live', 'published', 'ok', 'connected', 'agreed', 'applied', 'success', 'approved'].includes(s)) return '<span class="f-badge ok">' + esc(label) + '</span>';
+      if (['scheduled', 'discussing', 'pending', 'stale'].includes(s)) return '<span class="f-badge warn">' + esc(label) + '</span>';
+      return '<span class="f-badge">' + esc(label) + '</span>';
+    };
+    const fmtVal = (v) => {
+      if (v === null || v === undefined || v === '') return '<span style="color:#94a3b8;">없음</span>';
+      if (typeof v === 'boolean') return v ? '예' : '아니오';
+      if (typeof v === 'number') return v.toLocaleString('ko-KR');
+      if (typeof v === 'string') {
+        if (isIsoDate(v)) return esc(fmtDate(v));
+        if (/^https?:\\/\\//.test(v)) return '<a href="' + esc(v) + '" target="_blank" rel="noopener">링크 열기 ↗</a>';
+        if (v.length > 130) {
+          return esc(v.slice(0, 110)) + '… <details class="f-more"><summary>전체 글 보기</summary><div style="white-space:pre-wrap;margin-top:4px;">' + esc(v) + '</div></details>';
+        }
+        return esc(v);
+      }
+      if (Array.isArray(v)) {
+        if (v.length === 0) return '<span style="color:#94a3b8;">0개</span>';
+        if (v.every((x) => typeof x !== 'object' || x === null)) {
+          const joined = v.slice(0, 8).map((x) => String(x)).join(', ');
+          return esc(joined) + (v.length > 8 ? ' 외 ' + (v.length - 8) + '개' : '');
+        }
+        return '항목 ' + v.length + '개';
+      }
+      const keys = Object.keys(v);
+      return keys.slice(0, 4).map((k) => labelOfKey(k) + ': ' + (typeof v[k] === 'object' ? '…' : String(v[k]))).join(' · ');
+    };
+
+    function renderObjectRows(obj, skipKeys = HIDDEN_KEYS) {
+      const entries = Object.entries(obj || {}).filter(([k]) => !skipKeys.has(k));
+      if (!entries.length) return '';
+      return '<table class="f-table">' + entries.map(([k, v]) => '<tr><th>' + esc(labelOfKey(k)) + '</th><td>' + fmtVal(v) + '</td></tr>').join('') + '</table>';
+    }
+
+    function renderVideoCards(videos, limit = 20) {
+      const list = videos.slice(0, limit);
+      const html = list.map((v) => {
+        const thumb = v.thumbnail ? '<img class="f-thumb" src="' + esc(v.thumbnail) + '" alt="" loading="lazy" onerror="window.handleThumbErr(this)" />' : '<div class="f-thumb-fallback">미리보기<br/>없음</div>';
+        const badges = [
+          v.format ? '<span class="f-badge">' + esc(fmtFormat(v.format)) + '</span>' : '',
+          v.status ? fmtStatusBadge(v.status) : '',
+          v.publishedAt ? '<span class="f-badge">' + esc(fmtDate(v.publishedAt)) + '</span>' : '',
+        ].filter(Boolean).join('');
+        const stats = [
+          v.viewCount != null ? '조회 ' + Number(v.viewCount).toLocaleString('ko-KR') + '회' : '',
+          v.views != null ? '조회 ' + Number(v.views).toLocaleString('ko-KR') + '회' : '',
+        ].filter(Boolean).join(' · ');
+        const desc = v.description
+          ? '<details class="f-more"><summary>영상 설명 펼치기</summary><div style="white-space:pre-wrap;margin-top:4px;">' + esc(v.description) + '</div></details>'
+          : '';
+        return '<div class="f-card"><div class="f-card-top">' + thumb + '<div style="flex:1;min-width:0;"><div class="f-title">' + esc(v.title || '제목 없음') + '</div><div class="f-badges">' + badges + '</div>' + (stats ? '<div style="font-size:12px;color:#475569;">' + esc(stats) + '</div>' : '') + desc + '</div></div></div>';
+      }).join('');
+      const more = videos.length > limit ? '<div style="text-align:center;margin:8px 0;"><button class="btn-light" data-more-limit="' + (limit + 20) + '">나머지 더 보기 (' + (videos.length - limit) + '개 남음)</button></div>' : '';
+      return html + more;
+    }
+
+    function renderArrayCards(arr, limit = 20) {
+      const list = arr.slice(0, limit);
+      const html = list.map((item, idx) => {
+        if (item === null || typeof item !== 'object') {
+          return '<div class="f-card"><b>#' + (idx + 1) + '</b> ' + fmtVal(item) + '</div>';
+        }
+        const title = item.title || item.name || item.topic || item.keyword || item.targetKeyword || item.question || item.id || item.topicId || ('항목 #' + (idx + 1));
+        const thumbUrl = typeof item.thumbnail === 'string' ? item.thumbnail : (item.hero && item.hero.url ? item.hero.url : '');
+        const thumb = thumbUrl ? '<img class="f-thumb" src="' + esc(thumbUrl) + '" alt="" loading="lazy" onerror="window.handleThumbErr(this)" />' : '';
+        const badges = [
+          item.format ? '<span class="f-badge">' + esc(fmtFormat(item.format)) + '</span>' : '',
+          item.status ? fmtStatusBadge(item.status) : '',
+          item.approved === true ? '<span class="f-badge ok">승인됨</span>' : item.approved === false ? '<span class="f-badge warn">승인 대기</span>' : '',
+          item.date ? '<span class="f-badge">' + esc(item.date) + '</span>' : '',
+          item.publishedAt ? '<span class="f-badge">' + esc(fmtDate(item.publishedAt)) + '</span>' : '',
+          item.scheduledAt ? '<span class="f-badge warn">예약 ' + esc(fmtDate(item.scheduledAt)) + '</span>' : '',
+        ].filter(Boolean).join('');
+        const skip = new Set([...HIDDEN_KEYS, 'title', 'name', 'thumbnail', 'hero', 'status', 'format', 'approved', 'date', 'publishedAt', 'scheduledAt']);
+        const entries = Object.entries(item).filter(([k]) => !skip.has(k));
+        const headEntries = entries.slice(0, 6);
+        const tailEntries = entries.slice(6);
+        const headTable = headEntries.length ? '<table class="f-table">' + headEntries.map(([k, v]) => '<tr><th>' + esc(labelOfKey(k)) + '</th><td>' + fmtVal(v) + '</td></tr>').join('') + '</table>' : '';
+        const tailHtml = tailEntries.length ? '<details class="f-more"><summary>세부 항목 ' + tailEntries.length + '개 더 보기</summary><table class="f-table">' + tailEntries.map(([k, v]) => '<tr><th>' + esc(labelOfKey(k)) + '</th><td>' + fmtVal(v) + '</td></tr>').join('') + '</table></details>' : '';
+        return '<div class="f-card"><div class="f-card-top">' + thumb + '<div style="flex:1;min-width:0;"><div class="f-title">' + esc(title) + '</div><div class="f-badges">' + badges + '</div>' + headTable + tailHtml + '</div></div></div>';
+      }).join('');
+      const more = arr.length > limit ? '<div style="text-align:center;margin:8px 0;"><button class="btn-light" data-more-limit="' + (limit + 20) + '">나머지 더 보기 (' + (arr.length - limit) + '개 남음)</button></div>' : '';
+      return html + more;
+    }
+
+    function renderFriendlyJson(relPath, data, summary, limit = 20) {
+      const kpis = [];
+      if (summary && summary.count != null) kpis.push('총 ' + Number(summary.count).toLocaleString('ko-KR') + '건');
+      if (summary && summary.updatedAt) kpis.push('갱신 ' + fmtDate(summary.updatedAt));
+      if (data && typeof data === 'object' && !Array.isArray(data)) {
+        if (data.title || data.channelTitle) kpis.push(String(data.channelTitle || data.title));
+        if (Array.isArray(data.videos)) {
+          const shorts = data.videos.filter((v) => String(v.format || '').toLowerCase() === 'shorts').length;
+          const longf = data.videos.length - shorts;
+          kpis.push('쇼츠 ' + shorts + ' · 롱폼 ' + longf);
+        }
+      }
+      const kpiHtml = kpis.length ? '<div class="friendly-kpis">' + kpis.map((x) => '<span class="kpi-pill">' + esc(x) + '</span>').join('') + '</div>' : '';
+
+      if (Array.isArray(data)) {
+        return kpiHtml + (data.length ? renderArrayCards(data, limit) : '<div class="f-card">비어 있는 목록입니다.</div>');
+      }
+      if (data && typeof data === 'object') {
+        if (Array.isArray(data.videos)) {
+          const topScalar = Object.entries(data).filter(([k, v]) => !HIDDEN_KEYS.has(k) && k !== 'syncedAt' && (v === null || typeof v !== 'object'));
+          const topHtml = topScalar.length ? '<div class="f-card">' + renderObjectRows(Object.fromEntries(topScalar)) + '</div>' : '';
+          return kpiHtml + topHtml + renderVideoCards(data.videos, limit);
+        }
+        const arrayKey = ['posts', 'cases', 'sources', 'entries', 'items', 'candidates', 'runs', 'pairs', 'topics', 'channels'].find((k) => Array.isArray(data[k]));
+        if (arrayKey) {
+          const topScalar = Object.entries(data).filter(([k, v]) => k !== arrayKey && !HIDDEN_KEYS.has(k) && (v === null || typeof v !== 'object'));
+          const topHtml = topScalar.length ? '<div class="f-card">' + renderObjectRows(Object.fromEntries(topScalar)) + '</div>' : '';
+          return kpiHtml + topHtml + renderArrayCards(data[arrayKey], limit);
+        }
+        const scalars = {};
+        const nested = [];
+        for (const [k, v] of Object.entries(data)) {
+          if (HIDDEN_KEYS.has(k)) continue;
+          if (v !== null && typeof v === 'object') nested.push([k, v]);
+          else scalars[k] = v;
+        }
+        let out = kpiHtml;
+        if (Object.keys(scalars).length) out += '<div class="f-card">' + renderObjectRows(scalars) + '</div>';
+        for (const [k, v] of nested) {
+          out += '<div class="f-card"><div class="f-title">' + esc(labelOfKey(k)) + '</div>' + (Array.isArray(v) ? renderArrayCards(v, 10) : renderObjectRows(v)) + '</div>';
+        }
+        return out;
+      }
+      return kpiHtml + '<div class="f-card">' + fmtVal(data) + '</div>';
+    }
+
     function renderJsonNode(val, key, depth) {
       if (val === null || typeof val !== 'object') {
         return '<div class="json-leaf">' + (key !== null ? '<b>' + esc(key) + ':</b> ' : '') + esc(JSON.stringify(val)) + '</div>';
@@ -1564,6 +2381,36 @@ ${mindmapBody}
         + entries.slice(0, 80).map(([k, v]) => renderJsonNode(v, k, depth + 1)).join('')
         + (entries.length > 80 ? '<div class="json-leaf">… 외 ' + (entries.length - 80) + '개 생략</div>' : '')
         + '</details>';
+    }
+
+    function mountJsonDrawer(relPath, info) {
+      const meta = FILE_TITLES[relPath] || [relPath.split('/').pop(), '데이터 파일 요약 보기'];
+      let mode = 'friendly';
+      let limit = 20;
+      const draw = () => {
+        drawerBody.innerHTML =
+          '<div class="json-summary">'
+          + '<div style="font-weight:700;font-size:14px;color:#0f172a;margin-bottom:2px;">' + esc(meta[0]) + '</div>'
+          + '<div style="color:#475569;margin-bottom:8px;">' + esc(meta[1]) + '</div>'
+          + '<div class="json-toolbar">'
+          + '<div class="json-view-btns">'
+          + '<button class="btn-light' + (mode === 'friendly' ? ' active' : '') + '" id="btn-json-friendly">✨ 쉽게 보기</button>'
+          + '<button class="btn-light' + (mode === 'raw' ? ' active' : '') + '" id="btn-json-raw">{} 원본 JSON 보기</button>'
+          + '</div>'
+          + '</div>'
+          + '</div>'
+          + '<div id="json-content-slot">'
+          + (mode === 'friendly'
+            ? renderFriendlyJson(relPath, info.data, info.summary, limit)
+            : '<div class="json-tree">' + renderJsonNode(info.data, null, 0) + '</div>')
+          + '</div>';
+        document.getElementById('btn-json-friendly').onclick = () => { mode = 'friendly'; draw(); };
+        document.getElementById('btn-json-raw').onclick = () => { mode = 'raw'; draw(); };
+        drawerBody.querySelectorAll('[data-more-limit]').forEach((b) => {
+          b.onclick = () => { limit = Number(b.dataset.moreLimit) || 40; draw(); };
+        });
+      };
+      draw();
     }
 
     async function openFilePreview(relPath) {
@@ -1582,9 +2429,7 @@ ${mindmapBody}
           const html = window.marked ? window.marked.parse(info.content || '') : '<pre>' + esc(info.content) + '</pre>';
           drawerBody.innerHTML = '<div class="json-summary">문서 미리보기 · ' + info.lines + '줄</div><div class="md-preview">' + html + '</div>';
         } else if (info.kind === 'json') {
-          const s = info.summary || {};
-          drawerBody.innerHTML = '<div class="json-summary"><b>JSON 요약</b> · 유형: ' + esc(s.type) + (s.count != null ? ' · 항목 ' + s.count + '개' : '') + (s.updatedAt ? ' · 갱신 ' + esc(s.updatedAt) : '') + '</div>'
-            + '<div class="json-tree">' + renderJsonNode(info.data, null, 0) + '</div>';
+          mountJsonDrawer(relPath, info);
         } else if (info.kind === 'dir') {
           drawerBody.innerHTML = '<div class="json-summary">폴더 안 파일 ' + info.entries.length + '개 (누르면 바로 열림)</div>'
             + info.entries.map((e) => '<button class="dir-item" data-path="' + esc(e.path) + '">' + (e.isDir ? '📁 ' : '📄 ') + esc(e.name) + '</button>').join('');
@@ -1597,11 +2442,263 @@ ${mindmapBody}
       }
     }
 
-    // 1) 카드 보드 렌더링
+    // 0) 논의 과정 탭 렌더링 (인라인 코멘트 + 전체 워크플로우 위치 연결선 지도)
+    let redrawCurrentLinks = () => {};
+    (function buildDiscussions() {
+      const listEl = document.getElementById('disc-list');
+      const detailEl = document.getElementById('disc-detail');
+      const linkerEl = document.getElementById('disc-linker');
+      const stageEl = document.getElementById('disc-mm-stage');
+      if (!DATA.discussions || !DATA.discussions.length) {
+        listEl.innerHTML = '';
+        detailEl.innerHTML = '<div class="disc-box">현재 등록된 논의 안건이 없습니다. 큰 구조 변경 논의가 생기면 여기에 상세 설명과 마인드맵이 표시됩니다.</div>';
+        if (linkerEl) linkerEl.innerHTML = '';
+        return;
+      }
+      let activeId = DATA.discussions[0].id;
+      let editingKey = null;
+      let selectedLinkItemId = (DATA.discussions[0].linkItems && DATA.discussions[0].linkItems[0] && DATA.discussions[0].linkItems[0].id) || null;
+      const statusLabel = (s) => s === 'agreed' ? '🟢 합의 완료' : s === 'applied' ? '✅ 반영 완료' : '🟡 논의 중';
+      const formatEasyLine = (txt) => {
+        const s = String(txt || '');
+        const idx = s.indexOf(':');
+        if (idx > 0 && idx < 22) return '<b>' + esc(s.slice(0, idx)) + ':</b>' + esc(s.slice(idx + 1));
+        return esc(s);
+      };
+
+      const saveCommentApi = async (cur, key, targetText, commentVal) => {
+        if (location.protocol === 'file:') {
+          alert('저장은 대시보드 서버(http://localhost:3001/workflow-map)에서 열 때 작동합니다.');
+          return;
+        }
+        try {
+          const res = await fetch('/api/workflow-map/comment', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({discussionId: cur.id, targetKey: key, targetText, comment: commentVal}),
+          });
+          const out = await res.json();
+          if (!res.ok) { alert(out.error || '저장 실패'); return; }
+          cur.comments = (out.discussion && out.discussion.comments) || {};
+          editingKey = null;
+          render();
+        } catch (err) {
+          alert('저장 오류: ' + err.message);
+        }
+      };
+
+      const applyDiscussionApi = async (cur, nextStatus) => {
+        if (location.protocol === 'file:') {
+          alert('전체 지도 자동 반영은 대시보드 서버(http://localhost:3001/workflow-map)에서 열 때 작동합니다.');
+          return;
+        }
+        try {
+          const res = await fetch('/api/workflow-map/apply', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({discussionId: cur.id, status: nextStatus}),
+          });
+          const out = await res.json();
+          if (!res.ok) { alert(out.error || '자동 반영 실패'); return; }
+          location.reload();
+        } catch (err) {
+          alert('자동 반영 오류: ' + err.message);
+        }
+      };
+
+      const renderCommentable = (cur, key, rawText, displayHtml, wrapStyle = '') => {
+        const comments = cur.comments || {};
+        const saved = comments[key];
+        const hasCmt = Boolean(saved && saved.text);
+        const isEditing = editingKey === key;
+        let html = '<div class="cmt-row"' + (wrapStyle ? ' style="' + wrapStyle + '"' : '') + '>'
+          + '<button class="cmt-btn' + (hasCmt ? ' has-cmt' : '') + '" data-cmt-key="' + esc(key) + '" data-cmt-text="' + esc(rawText) + '" title="눌러서 내 코멘트 달기">💬</button>'
+          + '<div class="cmt-text" data-cmt-key="' + esc(key) + '" data-cmt-text="' + esc(rawText) + '">' + displayHtml + '</div>'
+          + '</div>';
+        if (isEditing) {
+          html += '<div class="cmt-editor" data-editor-key="' + esc(key) + '">'
+            + '<textarea id="cmt-input" placeholder="이 문장에 대한 생각이나 지시를 적어 주세요 (Ctrl+Enter 저장)">' + esc(hasCmt ? saved.text : '') + '</textarea>'
+            + '<div class="cmt-actions">'
+            + '<button class="btn-light active" id="cmt-save">저장</button>'
+            + '<button class="btn-light" id="cmt-cancel">취소</button>'
+            + (hasCmt ? '<button class="btn-light" id="cmt-delete" style="color:#dc2626;border-color:#fca5a5;">삭제</button>' : '')
+            + '</div></div>';
+        } else if (hasCmt) {
+          html += '<div class="cmt-saved" data-cmt-key="' + esc(key) + '" data-cmt-text="' + esc(rawText) + '"><b>내 코멘트:</b> ' + esc(saved.text) + ' <span style="color:#64748b;font-size:11px;">(눌러서 수정)</span></div>';
+        }
+        return html;
+      };
+
+      const drawLinkLines = (cur) => {
+        const board = document.getElementById('link-board');
+        const svg = document.getElementById('link-svg');
+        if (!board || !svg) return;
+        const rect = board.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        svg.setAttribute('viewBox', '0 0 ' + rect.width + ' ' + rect.height);
+        svg.innerHTML = '';
+        const ns = 'http://www.w3.org/2000/svg';
+        const drawCurve = (fromEl, toEl, color, width, dash) => {
+          if (!fromEl || !toEl) return;
+          const r1 = fromEl.getBoundingClientRect();
+          const r2 = toEl.getBoundingClientRect();
+          const x1 = r1.right - rect.left;
+          const y1 = r1.top + r1.height / 2 - rect.top;
+          const x2 = r2.left - rect.left;
+          const y2 = r2.top + r2.height / 2 - rect.top;
+          const cx = (x1 + x2) / 2;
+          const path = document.createElementNS(ns, 'path');
+          path.setAttribute('d', 'M ' + x1 + ' ' + y1 + ' C ' + cx + ' ' + y1 + ', ' + cx + ' ' + y2 + ', ' + x2 + ' ' + y2);
+          path.setAttribute('fill', 'none');
+          path.setAttribute('stroke', color);
+          path.setAttribute('stroke-width', String(width));
+          if (dash) path.setAttribute('stroke-dasharray', dash);
+          svg.appendChild(path);
+        };
+        (cur.suggestedLinks || []).forEach((l) => {
+          const fromEl = board.querySelector('[data-link-item="' + l.itemId + '"]');
+          const toEl = board.querySelector('[data-link-stage="' + l.stageId + '"]');
+          drawCurve(fromEl, toEl, '#3b82f6', 1.8, '5,4');
+        });
+      };
+
+      const renderLinkMapper = (cur) => {
+        if (!linkerEl) return;
+        const items = cur.linkItems || [];
+        if (!items.length) { linkerEl.innerHTML = ''; return; }
+        if (!items.some((x) => x.id === selectedLinkItemId)) selectedLinkItemId = items[0].id;
+        const aiSet = new Set((cur.suggestedLinks || []).filter((l) => l.itemId === selectedLinkItemId).map((l) => l.stageId));
+        const domains = [
+          ['youtube', '유튜브'],
+          ['blog', '가전 블로그'],
+          ['english_blog', '영어 블로그'],
+          ['community', '커뮤니티'],
+          ['system', '공통 안전선'],
+        ];
+
+        const leftHtml = items.map((x) =>
+          '<button class="link-item-btn' + (x.id === selectedLinkItemId ? ' selected' : '') + '" data-link-item="' + esc(x.id) + '">' + esc(x.label) + '</button>'
+        ).join('');
+        const rightHtml = domains.map(([dom, domLabel]) => {
+          const stList = DATA.stages.filter((s) => s.domain === dom);
+          return '<div class="link-domain-group"><div class="link-domain-title">' + esc(domLabel) + '</div><div class="link-stage-grid">'
+            + stList.map((s) => {
+              const cls = aiSet.has(s.id) ? ' linked-ai' : '';
+              return '<span class="link-stage-btn' + cls + '" data-link-stage="' + esc(s.id) + '">' + esc(s.code + ' ' + s.title) + '</span>';
+            }).join('')
+            + '</div></div>';
+        }).join('');
+
+        linkerEl.innerHTML =
+          '<div class="linker-wrap">'
+          + '<div class="linker-head">'
+          + '<div><b style="font-size:13.5px;">🔗 전체 워크플로우 반영 위치</b> <span style="font-size:12px;color:#475569;">(왼쪽 항목을 누르면 반영되는 단계가 강조됩니다 · 논의 변경 시 자동 갱신)</span></div>'
+          + '<div class="link-legend"><span><i class="legend-line legend-ai"></i>반영 위치</span></div>'
+          + '</div>'
+          + '<div class="link-board" id="link-board"><svg id="link-svg"></svg>'
+          + '<div class="link-items-col">' + leftHtml + '</div>'
+          + '<div class="link-stages-col">' + rightHtml + '</div>'
+          + '</div>'
+          + '</div>';
+
+        linkerEl.querySelectorAll('[data-link-item]').forEach((b) => {
+          b.onclick = () => { selectedLinkItemId = b.dataset.linkItem; renderLinkMapper(cur); };
+        });
+        requestAnimationFrame(() => drawLinkLines(cur));
+      };
+
+      const render = () => {
+        listEl.innerHTML = DATA.discussions.map((d) =>
+          '<button class="disc-pill' + (d.id === activeId ? ' active' : '') + '" data-disc="' + esc(d.id) + '">'
+          + '<div class="disc-pill-meta">' + statusLabel(d.status) + ' · ' + esc(d.date) + '</div>'
+          + '<div class="disc-pill-title">' + esc(d.title) + '</div>'
+          + '</button>'
+        ).join('');
+        const cur = DATA.discussions.find((d) => d.id === activeId) || DATA.discussions[0];
+        redrawCurrentLinks = () => drawLinkLines(cur);
+        const fileChips = (cur.relatedFiles || []).map((f) =>
+          '<button class="chip data" data-path="' + esc(f.path) + '">' + esc(f.label || f.path) + '</button>'
+        ).join('');
+        const applyBtnHtml = cur.status !== 'applied'
+          ? '<button class="btn-light active" id="btn-disc-apply">✅ 논의 완료 · 전체 지도 자동 반영</button>'
+          : '<button class="btn-light" id="btn-disc-resync">🔄 전체 지도 다시 동기화</button>';
+        detailEl.innerHTML =
+          '<div class="disc-box" style="margin-bottom:8px;background:#fff;border-color:#cbd5e1;">'
+          + '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">'
+          + '<div style="font-weight:700;font-size:14px;">' + statusLabel(cur.status) + ' · ' + esc(cur.title) + '</div>'
+          + '<div style="display:flex;align-items:center;gap:8px;"><span id="disc-sync-note" style="font-size:11.5px;color:#16a34a;"></span>' + applyBtnHtml + '</div>'
+          + '</div>'
+          + renderCommentable(cur, 'summary', cur.summary, '<span style="color:#334155;">' + esc(cur.summary) + '</span>')
+          + (fileChips ? '<div class="chips" style="margin-top:6px;">' + fileChips + '</div>' : '')
+          + '</div>'
+          + '<div class="disc-detail-grid">'
+          + '<div class="disc-box"><h4>' + renderCommentable(cur, 'box.why', '① 왜 논의하나요?', '① 왜 논의하나요?') + '</h4>'
+          + renderCommentable(cur, 'why', cur.why, esc(cur.why)) + '</div>'
+          + '<div class="disc-box"><h4>' + renderCommentable(cur, 'box.currentAndGaps', '② 지금 상태와 빈 곳', '② 지금 상태와 빈 곳') + '</h4>'
+          + (cur.currentAndGaps || []).map((x, i) => renderCommentable(cur, 'currentAndGaps.' + i, x, '• ' + formatEasyLine(x), 'margin-bottom:3px;')).join('') + '</div>'
+          + '<div class="disc-box"><h4>' + renderCommentable(cur, 'box.proposal', '③ 어떻게 바꾸자는 건가요?', '③ 어떻게 바꾸자는 건가요?') + '</h4>'
+          + (cur.proposal || []).map((x, i) => renderCommentable(cur, 'proposal.' + i, x, '• ' + formatEasyLine(x), 'margin-bottom:3px;')).join('') + '</div>'
+          + '<div class="disc-box"><h4>' + renderCommentable(cur, 'box.tradeoffs', '④ 주의할 점·안전장치', '④ 주의할 점·안전장치') + '</h4>'
+          + (cur.tradeoffs || []).map((x, i) => renderCommentable(cur, 'tradeoffs.' + i, x, '• ' + formatEasyLine(x), 'margin-bottom:3px;')).join('') + '</div>'
+          + '</div>';
+        stageEl.querySelectorAll('.disc-mm-slot').forEach((slot) => {
+          slot.classList.toggle('active', slot.dataset.discId === cur.id);
+        });
+        listEl.querySelectorAll('.disc-pill').forEach((b) => {
+          b.onclick = () => { activeId = b.dataset.disc; editingKey = null; render(); };
+        });
+        detailEl.querySelectorAll('button.chip[data-path]').forEach((b) => {
+          b.onclick = () => openFilePreview(b.dataset.path);
+        });
+        detailEl.querySelectorAll('[data-cmt-key]').forEach((el) => {
+          el.onclick = (e) => {
+            e.stopPropagation();
+            const k = el.dataset.cmtKey;
+            editingKey = editingKey === k ? null : k;
+            render();
+          };
+        });
+        const editorInput = document.getElementById('cmt-input');
+        if (editorInput) {
+          editorInput.focus();
+          const curTxt = detailEl.querySelector('[data-cmt-key="' + editingKey + '"]')?.dataset?.cmtText || '';
+          editorInput.onkeydown = (e) => {
+            if (e.ctrlKey && e.key === 'Enter') saveCommentApi(cur, editingKey, curTxt, editorInput.value);
+          };
+          const saveBtn = document.getElementById('cmt-save');
+          const cancelBtn = document.getElementById('cmt-cancel');
+          const delBtn = document.getElementById('cmt-delete');
+          if (saveBtn) saveBtn.onclick = () => saveCommentApi(cur, editingKey, curTxt, editorInput.value);
+          if (cancelBtn) cancelBtn.onclick = () => { editingKey = null; render(); };
+          if (delBtn) delBtn.onclick = () => saveCommentApi(cur, editingKey, curTxt, '');
+        }
+        const applyBtn = document.getElementById('btn-disc-apply');
+        if (applyBtn) applyBtn.onclick = () => applyDiscussionApi(cur, 'applied');
+        const resyncBtn = document.getElementById('btn-disc-resync');
+        if (resyncBtn) resyncBtn.onclick = () => applyDiscussionApi(cur, cur.status || 'applied');
+        renderLinkMapper(cur);
+      };
+      render();
+      window.addEventListener('resize', () => requestAnimationFrame(() => redrawCurrentLinks()));
+      if (location.protocol !== 'file:') {
+        fetch('/api/workflow-map/discussions')
+          .then((r) => r.ok ? r.json() : null)
+          .then((res) => {
+            if (res && Array.isArray(res.discussions) && res.discussions.length) {
+              DATA.discussions = res.discussions;
+              render();
+            }
+          })
+          .catch(() => {});
+      }
+    })();
+
+    // 1) 카드 보드 렌더링 (5열)
     (function buildCards() {
       const cols = [
         ['youtube', '유튜브 흐름 (Y1~Y6 + 3대 검수)'],
-        ['blog', '블로그 흐름 (B1~B4 + 2중 검수)'],
+        ['blog', '가전 블로그 (B1~B4 + 2중 검수)'],
+        ['english_blog', '영어 블로그 (E1~E3 + 2중 검수)'],
         ['community', '커뮤니티 흐름 (C1~C2 + 검수)'],
         ['system', '공통 시스템 안전선 (S-검수)'],
       ];
@@ -1620,9 +2717,16 @@ ${mindmapBody}
           ].join('');
           const checksHtml = s.checks && s.checks.length
             ? '<ul class="checklist">' + s.checks.map((c) => '<li>' + esc(c) + '</li>').join('') + '</ul>' : '';
+          const notesHtml = s.appliedNotes && s.appliedNotes.length
+            ? '<div class="applied-notes">' + s.appliedNotes.map((n) => {
+                const stBadge = n.state === 'active' ? '🟢 가동' : n.state === 'pending' ? '🟠 대기' : '🟡 예정';
+                const clsNote = n.state === 'active' ? 'active' : n.state === 'pending' ? 'pending' : 'planned';
+                return '<div class="applied-note-item ' + clsNote + '"><b>' + stBadge + '</b> ' + esc(n.label)
+                  + (n.note ? '<div style="color:#475569;margin-top:1px;">' + esc(n.note) + '</div>' : '') + '</div>';
+              }).join('') + '</div>' : '';
           return '<div class="card ' + cls + '"><div class="card-head"><span>' + esc(s.code + ' ' + s.title) + '</span><span>' + badge + '</span></div>'
             + '<div class="card-meta"><b>언제:</b> ' + esc(s.when) + '<br/><b>승인:</b> ' + esc(s.approval) + '</div>'
-            + checksHtml + '<div class="chips">' + chipHtml + '</div></div>';
+            + checksHtml + '<div class="chips">' + chipHtml + '</div>' + notesHtml + '</div>';
         }).join('') + '</div>';
       }).join('');
       const orphans = document.getElementById('cards-orphans');
@@ -1636,18 +2740,126 @@ ${mindmapBody}
       });
     })();
 
-    // 2) 마인드맵 내 파일 경로 클릭 → 미리보기 서랍
-    document.getElementById('panel-mindmap').addEventListener('click', (e) => {
-      const target = e.target.closest('code, foreignObject, text, tspan');
-      if (!target) return;
-      const txt = target.textContent || '';
+    // 2) 마인드맵 내 파일 경로 · 한글 개념 클릭 → 미리보기 서랍 (논의·시너지·전체 지도 공통)
+    const NODE_PREVIEW_RULES = [
+      ['영어 블로그 구글 서치 콘솔', 'data/blog/english-search-console.json'],
+      ['영어 서치 콘솔', 'data/blog/english-search-console.json'],
+      ['리디렉션', 'data/blog/search-console.json'],
+      ['가전 블로그 구글', 'data/blog/search-console.json'],
+      ['서치 콘솔', 'data/blog/search-console.json'],
+      ['옛 블로그 검색어', 'data/blog/sources/old-sc-queries-2026-11-25.csv'],
+      ['옛 서치 콘솔', 'data/blog/sources/old-sc-queries-2026-11-25.csv'],
+      ['상위 글 빈틈', 'data/blog/benchmarks/2026-11-28-summary.md'],
+      ['빈틈 벤치마킹', 'data/blog/benchmarks/2026-11-28-summary.md'],
+      ['벤치마킹', 'data/blog/benchmarks/2026-11-28-summary.md'],
+      ['벤치마크', 'data/blog/benchmarks/2026-11-28-summary.md'],
+      ['제조사 공식 출처', 'scripts/blog/prompts/tech-post.md'],
+      ['공식 출처', 'scripts/blog/prompts/tech-post.md'],
+      ['네이버 검색량', 'scripts/blog/keyword-volume.mjs'],
+      ['네이버 월 검색량', 'scripts/blog/keyword-volume.mjs'],
+      ['연관검색어', 'scripts/blog/keyword-volume.mjs'],
+      ['시장 수요', 'data/youtube/market-demand.json'],
+      ['우리 유튜브 검색어', 'data/youtube/analytics-latest.json'],
+      ['채널 검색어', 'data/youtube/analytics-latest.json'],
+      ['시청자 댓글 고민', 'data/youtube/audience-dna.json'],
+      ['댓글 고민', 'data/youtube/audience-dna.json'],
+      ['실시간 트렌드', 'data/youtube/korean-trends.json'],
+      ['해외 한국 콘텐츠', 'data/youtube/korean-trends.json'],
+      ['14일 화제', 'data/youtube/korean-trends.json'],
+      ['AI 3칸', 'data/youtube/keyword-triage.json'],
+      ['키워드 3칸', 'data/youtube/keyword-triage.json'],
+      ['서랍 A', 'data/youtube/keyword-triage.json'],
+      ['서랍 B', 'data/youtube/keyword-triage.json'],
+      ['4가지 통과', '.agents/skills/episode-planning/references/01-topic-and-data.md'],
+      ['분류기', 'data/youtube/keyword-triage.json'],
+      ['3원 교차', 'data/youtube/keyword-triage.json'],
+      ['방화벽', 'scripts/keyword-triage.mjs'],
+      ['폭발 목록', 'data/youtube/studio-research.json'],
+      ['스튜디오 조사', 'data/youtube/studio-research.json'],
+      ['스튜디오 수집', 'data/youtube/studio-research.json'],
+      ['주제 검색', 'data/youtube/studio-research.json'],
+      ['합친 리포트', 'data/youtube/outlier-reports'],
+      ['경쟁 리포트', 'data/youtube/outlier-reports'],
+      ['경쟁 시너지', 'data/youtube/next-episode-input.md'],
+      ['기획서', 'data/youtube/next-episode-input.md'],
+      ['말투 수치', 'data/youtube/speech-patterns.json'],
+      ['이웃 썸네일', 'data/youtube/packaging-cases.json'],
+      ['사례집', 'data/youtube/packaging-cases.json'],
+      ['영어 블로그', 'data/blog/english-posts.json'],
+      ['가전 블로그', 'knowledge/playbooks/blog-operations.md'],
+      ['주간 3대 경고', 'knowledge/playbooks/blog-operations.md'],
+      ['커뮤니티', 'data/youtube/community-posts.json'],
+      ['3대 승인', 'AGENTS.md'],
+      ['개선 메모함', 'knowledge/idea-memo.md'],
+    ];
+
+    function getActiveDiscussionRelatedFiles() {
+      const activePill = document.querySelector('#disc-list .disc-pill.active');
+      const activeId = activePill && activePill.dataset ? activePill.dataset.disc : null;
+      const cur = (DATA.discussions || []).find((d) => d.id === activeId) || (DATA.discussions || [])[0];
+      return (cur && Array.isArray(cur.relatedFiles)) ? cur.relatedFiles : [];
+    }
+
+    function resolveMindmapPreviewPath(txt, relatedFiles) {
+      const s = String(txt || '').trim();
+      if (!s) return null;
       const pathRe = new RegExp('((?:scripts|data|knowledge|\\\\.agents|public/reference)/[^\\\\s)]+|AGENTS\\\\.md)');
-      const m = txt.match(pathRe);
-      if (m) {
-        e.stopPropagation();
-        openFilePreview(m[1]);
+      const m = s.match(pathRe);
+      if (m) return m[1];
+      for (const [kw, relPath] of NODE_PREVIEW_RULES) {
+        if (s.includes(kw)) return relPath;
+      }
+      if (Array.isArray(relatedFiles)) {
+        for (const f of relatedFiles) {
+          if (!f || !f.path || !f.label) continue;
+          const tokens = String(f.label).split(/[\\s·,/()]+/).filter((t) => t.length >= 2);
+          if (tokens.some((t) => s.includes(t))) return f.path;
+        }
+      }
+      return null;
+    }
+
+    function markClickableNodes() {
+      const relatedFiles = getActiveDiscussionRelatedFiles();
+      ['panel-discussion', 'panel-synergy', 'panel-mindmap'].forEach((pid) => {
+        const panelEl = document.getElementById(pid);
+        if (!panelEl) return;
+        panelEl.querySelectorAll('foreignObject > div, foreignObject div').forEach((div) => {
+          if (div.children && div.children.length > 0 && div.querySelector('div')) return;
+          const resolved = resolveMindmapPreviewPath(div.textContent || '', pid === 'panel-discussion' ? relatedFiles : []);
+          if (resolved) {
+            div.classList.add('mm-clickable');
+            div.setAttribute('title', '클릭하여 데이터 보기: ' + resolved);
+          } else {
+            div.classList.remove('mm-clickable');
+            div.removeAttribute('title');
+          }
+        });
+      });
+    }
+
+    ['panel-discussion', 'panel-synergy', 'panel-mindmap'].forEach((pid) => {
+      const panelEl = document.getElementById(pid);
+      if (!panelEl) return;
+      panelEl.addEventListener('click', (e) => {
+        if (e.target.closest('circle')) return;
+        const target = e.target.closest('code, foreignObject, text, tspan');
+        if (!target) return;
+        const txt = target.textContent || '';
+        const relatedFiles = pid === 'panel-discussion' ? getActiveDiscussionRelatedFiles() : [];
+        const resolved = resolveMindmapPreviewPath(txt, relatedFiles);
+        if (resolved) {
+          e.stopPropagation();
+          openFilePreview(resolved);
+        }
+      });
+      if (typeof MutationObserver !== 'undefined') {
+        const obs = new MutationObserver(() => requestAnimationFrame(markClickableNodes));
+        obs.observe(panelEl, {childList: true, subtree: true});
       }
     });
+    setTimeout(markClickableNodes, 400);
+    setTimeout(markClickableNodes, 1200);
 
     // 3) 연결 관계망 그래프 (3열 SVG)
     (function buildNetwork() {
@@ -1666,13 +2878,13 @@ ${mindmapBody}
           edges.push([item.path, s.id]);
         }
       });
-      const leftNodes = [...uniqueFiles.values()].filter((x) => x.kind === 'data').slice(0, 22);
+      const leftNodes = [...uniqueFiles.values()].filter((x) => x.kind === 'data').slice(0, 26);
       const midNodes = DATA.stages;
-      const rightNodes = [...uniqueFiles.values()].filter((x) => x.kind === 'rule').slice(0, 22);
+      const rightNodes = [...uniqueFiles.values()].filter((x) => x.kind === 'rule').slice(0, 26);
       const pos = new Map();
-      leftNodes.forEach((n, i) => pos.set(n.path, {x: 30, y: 24 + i * 30, w: 230, h: 24, label: n.label, path: n.path, fill: '#dcfce7', stroke: '#16a34a'}));
+      leftNodes.forEach((n, i) => pos.set(n.path, {x: 30, y: 24 + i * 31, w: 230, h: 24, label: n.label, path: n.path, fill: '#dcfce7', stroke: '#16a34a'}));
       midNodes.forEach((s, i) => pos.set(s.id, {x: 470, y: 24 + i * 35, w: 250, h: 28, label: s.code + ' ' + s.title, path: s.scripts[0]?.path || '', fill: s.status === 'broken' ? '#fee2e2' : s.kind === 'gate' ? '#fef3c7' : '#dbeafe', stroke: '#2563eb'}));
-      rightNodes.forEach((n, i) => pos.set(n.path, {x: 920, y: 24 + i * 30, w: 250, h: 24, label: n.label, path: n.path, fill: '#fef3c7', stroke: '#d97706'}));
+      rightNodes.forEach((n, i) => pos.set(n.path, {x: 920, y: 24 + i * 31, w: 250, h: 24, label: n.label, path: n.path, fill: '#fef3c7', stroke: '#d97706'}));
 
       const edgeEls = [];
       edges.forEach(([from, to]) => {
@@ -1704,26 +2916,27 @@ ${mindmapBody}
     })();
 
     // 탭 전환
+    const switchTab = (tabName) => {
+      document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === tabName));
+      document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === 'panel-' + tabName));
+      if (tabName === 'flow') renderActiveFlow();
+      if (tabName === 'discussion') requestAnimationFrame(() => redrawCurrentLinks());
+    };
     document.querySelectorAll('.tab').forEach((btn) => {
-      btn.onclick = () => {
-        document.querySelectorAll('.tab').forEach((b) => b.classList.remove('active'));
-        document.querySelectorAll('.panel').forEach((p) => p.classList.remove('active'));
-        btn.classList.add('active');
-        const panel = document.getElementById('panel-' + btn.dataset.tab);
-        if (panel) panel.classList.add('active');
-        if (btn.dataset.tab === 'flow') renderActiveFlow();
-      };
+      btn.onclick = () => switchTab(btn.dataset.tab);
     });
+    const switchFlowSub = (flowId) => {
+      document.querySelectorAll('.subbtn').forEach((b) => b.classList.toggle('active', b.dataset.flow === flowId));
+      document.querySelectorAll('.flow-slot').forEach((s) => s.classList.toggle('active', s.id === 'flow-' + flowId));
+      renderActiveFlow();
+    };
     document.querySelectorAll('.subbtn').forEach((btn) => {
-      btn.onclick = () => {
-        document.querySelectorAll('.subbtn').forEach((b) => b.classList.remove('active'));
-        document.querySelectorAll('.flow-slot').forEach((s) => s.classList.remove('active'));
-        btn.classList.add('active');
-        const slot = document.getElementById('flow-' + btn.dataset.flow);
-        if (slot) slot.classList.add('active');
-        renderActiveFlow();
-      };
+      btn.onclick = () => switchFlowSub(btn.dataset.flow);
     });
+    const btnFlow04 = document.getElementById('btn-open-flow-04');
+    if (btnFlow04) {
+      btnFlow04.onclick = () => { switchTab('flow'); switchFlowSub('synergy'); };
+    }
   </script>
 </body>
 </html>
@@ -1731,7 +2944,7 @@ ${mindmapBody}
 }
 
 /**
- * 전체 워크플로우 연결 지도 8종을 생성해 knowledge/workflow-map/에 저장한다.
+ * 전체 워크플로우 연결 지도 9종을 생성해 knowledge/workflow-map/에 저장한다.
  */
 export async function generateWorkflowMaps(projectDir, {now = new Date(), outDir = join(projectDir, 'knowledge', 'workflow-map')} = {}) {
   const state = await scanWorkflowState(projectDir, {now});
@@ -1743,6 +2956,7 @@ export async function generateWorkflowMaps(projectDir, {now = new Date(), outDir
     ['01-youtube-flow.md', renderMermaidYoutube(state)],
     ['02-blog-community-flow.md', renderMermaidBlogCommunity(state)],
     ['03-rules-skills-refs-flow.md', renderMermaidRulesRefs(state)],
+    ['04-research-synergy-flow.md', renderMermaidResearchSynergy(state)],
     ['workflow-mindmap.mm.md', renderMindmap(state)],
     ['ai-summary.md', renderAiSummary(state)],
     ['viewer.html', renderViewerHtml(state)],

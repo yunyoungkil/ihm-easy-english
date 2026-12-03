@@ -1,0 +1,103 @@
+{
+  "videoId": "_9qeS-JJsfk",
+  "matchedKeyword": "",
+  "sourceTag": "이관핵심(3배↑)",
+  "migratedFrom": "outlier-reports",
+  "format": "쇼츠",
+  "title": "영어 듣기하며 독해 몇번까지 풀어요? | 찾아가는 동니버스 4화",
+  "channelId": "UChY-xl759yNJlsjYepz8i1Q",
+  "channelTitle": "동니버스",
+  "publishedAt": "2024-04-15T07:45:01Z",
+  "durationSec": 20,
+  "stats": {
+    "viewCount": 3710848,
+    "likeCount": 45763,
+    "commentCount": 461
+  },
+  "ratio": {
+    "outlierRatio": 143.01,
+    "ratioMethod": "legacy-outlier-report",
+    "ratioStatus": "ok",
+    "peerMedianViews": null
+  },
+  "pacing": {
+    "count": 8,
+    "medianGapSeconds": 2.2,
+    "perMinute": 24,
+    "times": [
+      1.1,
+      2.8,
+      5,
+      7.2,
+      9.1,
+      10.9,
+      15.9,
+      18.3
+    ],
+    "source": "ffmpeg 장면 전환 감지(코드)"
+  },
+  "adTier": "clean",
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "고등학생에게 영어 듣기평가 시 독해 문제를 몇 번까지 같이 푸는지 질문하며 수험생들의 관심사와 실전 팁에 대한 호기심을 유발한다.",
+        "why": "제목의 질문 주제를 썸네일에 'Q. 모의고사 듣기 중에 몇 번까지 푸나요?'라는 직관적인 자막 형태로 그대로 제시하여 시청 욕구를 자극한다.",
+        "quote": "영어 듣기하며 독해 몇번까지 풀어요? | 찾아가는 동니버스 4화"
+      },
+      "descriptionPattern": {
+        "structure": "Q. 모의고사 듣기 중에 몇 번까지 푸나요?",
+        "tags": [],
+        "quote": ""
+      },
+      "synergy": "제목의 질문 주제를 썸네일에 'Q. 모의고사 듣기 중에 몇 번까지 푸나요?'라는 직관적인 자막 형태로 그대로 제시하여 시청 욕구를 자극한다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "인터뷰어가 학생에게 영어 등급, 하루 순공 시간, 듣기평가 시 함께 푸는 독해 문제 수를 차례대로 묻고 학생이 1등급, 2시간, 8문제라고 구체적으로 답변한다.",
+        "quote": "[00:00] 혹시 영어 몇 등급 나오세요 어 [00:01] 저번에 1등급 나왔어 혹시 영어 승공 [00:03] 시간 몇 시간 정도 나오세요 두시간 [00:05] 매일 평균 두시간 정도 혹시 듣기 할 [00:07] 때 모 어서 몇 번까지 푸세요요 한 [00:09] 여덟 문제 맨 앞에네 개랑 21까지 [00:13] 뒤에 4 3 4 4 45까지네 혹시"
+      },
+      "curiosityOpenClose": {
+        "what": "영어 1등급을 받는 고등학생이 실제 시험 상황에서 듣기평가와 독해를 병행하는 구체적인 요령과 문제를 푸는 번호를 밝혀 끝까지 보게 만든다.",
+        "quote": ""
+      },
+      "flow": [
+        {
+          "start": 0,
+          "end": 2,
+          "what": "영어 등급을 묻고 저번에 1등급이 나왔다는 답변을 듣는다.",
+          "quote": "[00:00] 혹시 영어 몇 등급 나오세요 어 [00:01] 저번에 1등급 나왔어",
+          "quoteVerified": false
+        },
+        {
+          "start": 3,
+          "end": 6,
+          "what": "하루 영어 순공 시간을 묻고 매일 평균 2시간이라는 답변을 듣는다.",
+          "quote": "혹시 영어 승공 [00:03] 시간 몇 시간 정도 나오세요 두시간 [00:05] 매일 평균 두시간 정도",
+          "quoteVerified": false
+        },
+        {
+          "start": 7,
+          "end": 15,
+          "what": "듣기평가 중 독해 문제를 몇 번까지 푸는지 묻고, 맨 앞 4개와 뒤 43~45번 등 총 8문제를 푼다는 답변을 듣는다.",
+          "quote": "혹시 듣기 할 [00:07] 때 모 어서 몇 번까지 푸세요요 한 [00:09] 여덟 문제 맨 앞에네 개랑 21까지 [00:13] 뒤에 4 3 4 4 45까지네",
+          "quoteVerified": false
+        },
+        {
+          "start": 16,
+          "end": 20,
+          "what": "영어 인터넷 강의를 어떤 걸 듣는지 묻고, 학원에 다닌다는 답변을 듣는다.",
+          "quote": "혹시 [00:16] 그 영어 인강 누구 들으세요 저 학원 [00:18] 다녀 학원 다녀요",
+          "quoteVerified": false
+        }
+      ]
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-11-15T05:24:42.287Z"
+}

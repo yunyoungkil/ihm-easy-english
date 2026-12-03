@@ -1,0 +1,94 @@
+{
+  "videoId": "Ux_M00VVmEU",
+  "matchedKeyword": "",
+  "sourceTag": "이관핵심(3배↑)",
+  "migratedFrom": "outlier-reports",
+  "format": "쇼츠",
+  "title": "2개월차 영린이의 영어 발음 챌린지 / 이렇게 쉬워도 도ㅑ?..#영어발음테스트 #발음챌린지 #영린이 #영어발음",
+  "channelId": "UCWbWuplzBt70mWChzBKCApA",
+  "channelTitle": "수키 suekii",
+  "publishedAt": "2025-04-03T15:28:19Z",
+  "durationSec": 25,
+  "stats": {
+    "viewCount": 4180322,
+    "likeCount": 48683,
+    "commentCount": 353
+  },
+  "ratio": {
+    "outlierRatio": 274.19,
+    "ratioMethod": "legacy-outlier-report",
+    "ratioStatus": "ok",
+    "peerMedianViews": null
+  },
+  "pacing": {
+    "count": 0,
+    "medianGapSeconds": null,
+    "perMinute": 0,
+    "times": [],
+    "source": "ffmpeg 장면 전환 감지(코드)"
+  },
+  "adTier": "clean",
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "영어 공부 2개월 차인 초보자가 발음 챌린지를 쉽고 빠르게 성공하는 모습으로 궁금증과 호기심을 유발함",
+        "why": "제목은 2개월 차 영린이의 챌린지 도전 상황을 전하고, 썸네일은 AR 필터 화면과 함께 전생에 미국인이었냐는 유쾌한 문구를 덧붙여 결과에 대한 시각적 기대감을 보완함",
+        "quote": "2개월차 영린이의 영어 발음 챌린지 / 이렇게 쉬워도 도ㅑ?.."
+      },
+      "descriptionPattern": {
+        "structure": "뭐지 나 전생에 미국인이었나",
+        "tags": [],
+        "quote": ""
+      },
+      "synergy": "제목은 2개월 차 영린이의 챌린지 도전 상황을 전하고, 썸네일은 AR 필터 화면과 함께 전생에 미국인이었냐는 유쾌한 문구를 덧붙여 결과에 대한 시각적 기대감을 보완함"
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "출연자가 AR 필터를 통해 도로 위를 통과하는 영어 브랜드 이름(오레오, 코카콜라, 스타벅스, 누텔라, 프링글스)을 원어민 발음으로 차례대로 읽으며 통과하고, 통과할 때마다 놀란 표정을 지음",
+        "quote": "[00:02] Oro\n[00:04] cocacola\n[00:07] Starbucks\n[00:11] Nutella\n[00:13] Pringles sneak"
+      },
+      "curiosityOpenClose": {
+        "what": "오레오부터 누텔라, 프링글스까지 연속해서 깔끔하게 성공하자 끝까지 남은 고난도 브랜드(맥도날드 등)를 통과할 수 있을지 기대하게 만듦",
+        "quote": ""
+      },
+      "flow": [
+        {
+          "start": 0,
+          "end": 6,
+          "what": "오레오와 코카콜라 발음을 명확히 하여 차례로 표지판을 통과함",
+          "quote": "[00:02] Oro\n[00:04] cocacola",
+          "quoteVerified": false
+        },
+        {
+          "start": 6,
+          "end": 12,
+          "what": "스타벅스와 누텔라 발음을 연속 성공하고 숨을 들이쉬며 놀람",
+          "quote": "[00:07] Starbucks\n[00:11] Nutella",
+          "quoteVerified": false
+        },
+        {
+          "start": 12,
+          "end": 16,
+          "what": "프링글스와 스니커즈 발음을 또다시 한 번에 맞혀 통과함",
+          "quote": "[00:13] Pringles sneak\n[00:16] girl",
+          "quoteVerified": false
+        },
+        {
+          "start": 16,
+          "end": 25,
+          "what": "통과하기 어렵기로 유명한 KFC와 맥도날드 발음까지 한 번에 맞춰 폭죽 그래픽과 함께 최종 성공함",
+          "quote": "[00:17] KFC\n[00:20] KFC McDonald's",
+          "quoteVerified": false
+        }
+      ]
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-11-15T05:24:07.230Z"
+}

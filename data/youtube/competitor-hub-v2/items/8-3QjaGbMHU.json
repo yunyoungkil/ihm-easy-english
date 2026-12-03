@@ -1,0 +1,100 @@
+{
+  "videoId": "8-3QjaGbMHU",
+  "matchedKeyword": "",
+  "sourceTag": "이관핵심(3배↑)",
+  "migratedFrom": "outlier-reports",
+  "format": "롱폼",
+  "title": "영어 읽는법 1편 - 자음과 모음, 그리고 파닉스 | 왕초보영어",
+  "channelId": "UCE7K7KI2DVAUxleiclgFukA",
+  "channelTitle": "렉스쌤의 왕초보영어훈련소",
+  "publishedAt": "2021-01-28T15:50:09Z",
+  "durationSec": 943,
+  "stats": {
+    "viewCount": 347473,
+    "likeCount": 7823,
+    "commentCount": 227
+  },
+  "ratio": {
+    "outlierRatio": 51.08,
+    "ratioMethod": "legacy-outlier-report",
+    "ratioStatus": "ok",
+    "peerMedianViews": null
+  },
+  "pacing": {
+    "count": 3,
+    "medianGapSeconds": 77.8,
+    "perMinute": 0.6,
+    "source": "ffmpeg 장면 전환 감지(코드)",
+    "times": [
+      0.8,
+      72.9,
+      156.4
+    ]
+  },
+  "adTier": "clean",
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "영어 읽는법 1편이라는 명확한 시리즈 순서와 '자음과 모음, 파닉스'라는 구체적인 학습 내용을 제시하여 영어를 읽지 못하는 왕초보 시청자에게 기초부터 확실히 가르쳐주겠다고 약속한다.",
+        "why": "제목이 '자음과 모음, 그리고 파닉스'라는 핵심 교육 주제를 전달한다면, 썸네일은 '영포자를 위한', '생각보다 어려운 ABC'라는 문구를 보태어 알파벳조차 읽기 힘들었던 초보 시청자의 공감대와 학습 의역을 자극한다.",
+        "quote": "영어 읽는법 1편 - 자음과 모음, 그리고 파닉스 | 왕초보영어"
+      },
+      "descriptionPattern": {
+        "structure": "영포자를 위한 영어 읽는 법 1. 생각보다 어려운 ABC",
+        "tags": [],
+        "quote": ""
+      },
+      "synergy": "제목이 '자음과 모음, 그리고 파닉스'라는 핵심 교육 주제를 전달한다면, 썸네일은 '영포자를 위한', '생각보다 어려운 ABC'라는 문구를 보태어 알파벳조차 읽기 힘들었던 초보 시청자의 공감대와 학습 의역을 자극한다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "영상 시작 15초 동안 진행자의 손 동작과 함께 깔끔한 글자 그래픽(Lex, 영어 읽는 법, ABCDEFG, 알파벳 26개)이 단계적으로 나타나고, 알파벳 이름은 쉬운데 왜 글자를 합쳐서 단어로 만들면 어려워지는지 시청자에게 질문을 던진다.",
+        "quote": ""
+      },
+      "curiosityOpenClose": {
+        "what": "알파벳 26개의 이름을 다 알아도 막상 단어로 만들어 읽으려 하면 왜 'confusing'(헷갈리는) 상황이 발생하는지 이유를 밝혀주겠다고 유도한다.",
+        "quote": ""
+      },
+      "flow": [
+        {
+          "start": 0,
+          "end": 51,
+          "what": "영어는 소리와 글자가 1:1로 대응하지 않아 원어민도 헷갈려 한다는 점을 설명하고 미국 'Spelling Bee' 대회의 높은 상금 사례를 들어 읽기의 어려움에 공감한다.",
+          "quote": ""
+        },
+        {
+          "start": 51,
+          "end": 115,
+          "what": "한국어의 자음(ㄱㄴㄷ...)과 모음(ㅏㅑㅓㅕ...) 체계를 예시로 들어 소리가 결합하여 완성되는 원리를 설명한다.",
+          "quote": ""
+        },
+        {
+          "start": 115,
+          "end": 157,
+          "what": "영어 모음은 'a, e, i, o, u' 5개뿐이라 알파벳 하나가 여러 가지 소리를 담당할 수밖에 없는 근본적인 이유를 시각적으로 보여준다.",
+          "quote": ""
+        },
+        {
+          "start": 157,
+          "end": 236,
+          "what": "영어 단어를 더 쉽게 익히기 위해 알파벳별 '대표 발음'을 배워야 함을 설명하고, 1번부터 6번까지의 전체 강의 목차 및 심화 커리큘럼을 소개한다.",
+          "quote": ""
+        },
+        {
+          "start": 236,
+          "end": 313,
+          "what": "모음 5개(A, E, I, O, U)의 대표 발음(애, 에, 이, 아, 어)을 정리해 주고, 'A'와 'E' 발음 시의 혀 위치와 입 모양 조작 팁을 설명한다.",
+          "quote": ""
+        }
+      ]
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-11-12T08:20:49.639Z"
+}

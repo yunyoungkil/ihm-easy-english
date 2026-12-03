@@ -1,0 +1,90 @@
+{
+  "videoId": "rooxbEm1oRc",
+  "matchedKeyword": "",
+  "sourceTag": "이관핵심(3배↑)",
+  "migratedFrom": "outlier-reports",
+  "format": "쇼츠",
+  "title": "World 발음 함께 연습해요 ! #dailyconversations #english #konglish #dailyenglish #발음연습 #영어공부",
+  "channelId": "UC-oiPen1gjMeyPDGuDgjtfw",
+  "channelTitle": "Just do English",
+  "publishedAt": "2023-08-06T23:16:35Z",
+  "durationSec": 26,
+  "stats": {
+    "viewCount": 198349,
+    "likeCount": 1990,
+    "commentCount": 36
+  },
+  "ratio": {
+    "outlierRatio": 58.89,
+    "ratioMethod": "legacy-outlier-report",
+    "ratioStatus": "ok",
+    "peerMedianViews": null
+  },
+  "pacing": {
+    "count": 2,
+    "medianGapSeconds": 1,
+    "perMinute": 4.6,
+    "times": [
+      2.8,
+      3.8
+    ],
+    "source": "ffmpeg 장면 전환 감지(코드)"
+  },
+  "adTier": "clean",
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "world 발음을 다르게 하면 못 알아듣는다는 경고로 궁금증을 유발함",
+        "why": "썸네일과 제목 모두 world 발음과 관련된 연습의 필요성을 전달함",
+        "quote": "World 발음 함께 연습해요 ! #dailyconversations #english #konglish #dailyenglish #발음연습 #영어공부"
+      },
+      "descriptionPattern": {
+        "structure": "world 발음 이렇게 하면 못알아 들어요!",
+        "tags": [],
+        "quote": ""
+      },
+      "synergy": "썸네일과 제목 모두 world 발음과 관련된 연습의 필요성을 전달함"
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "외국인과 한국인 출연자가 화상 통화 형식으로 대화하며 word와 world의 발음 차이를 구별하는 대화를 나눔",
+        "quote": "we're going to think you're saying word and then we'll be like what word"
+      },
+      "curiosityOpenClose": {
+        "what": "원어민이 한국인이 흔히 하는 발음 실수를 직접 지적하며 호기심을 유발함",
+        "quote": ""
+      },
+      "flow": [
+        {
+          "start": 0,
+          "end": 3,
+          "what": "word와 world의 발음 혼동 상황 설명",
+          "quote": "we're going to think you're saying word and then we'll be like what word",
+          "quoteVerified": true
+        },
+        {
+          "start": 3,
+          "end": 13,
+          "what": "한국인 출연자가 발음 테스트를 진행하고 외국인이 피드백을 줌",
+          "quote": "can you guess what I'm saying word word",
+          "quoteVerified": true
+        },
+        {
+          "start": 13,
+          "end": 26,
+          "what": "L 발음의 중요성과 올바른 발음법을 정리함",
+          "quote": "you're missing the L I thought you were saying word",
+          "quoteVerified": true
+        }
+      ]
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-11-17T09:18:25.307Z"
+}

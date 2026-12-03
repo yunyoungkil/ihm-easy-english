@@ -1,0 +1,115 @@
+{
+  "videoId": "9CvKyO0SWXA",
+  "matchedKeyword": "",
+  "sourceTag": "이관핵심(3배↑)",
+  "migratedFrom": "outlier-reports",
+  "format": "쇼츠",
+  "title": "파닉스송 | 알파벳 파닉스 | 발음도 배우고 노래도 배우고 | 파닉스 | 영어노래",
+  "channelId": "UCMZYZv53oPgVR-CglbOk8IA",
+  "channelTitle": "비비파닉스",
+  "publishedAt": "2018-11-07T05:19:17Z",
+  "durationSec": 165,
+  "stats": {
+    "viewCount": 2476674,
+    "likeCount": 11114,
+    "commentCount": 928
+  },
+  "ratio": {
+    "outlierRatio": 55.64,
+    "ratioMethod": "legacy-outlier-report",
+    "ratioStatus": "ok",
+    "peerMedianViews": null
+  },
+  "pacing": {
+    "count": 4,
+    "medianGapSeconds": 6.5,
+    "perMinute": 1.5,
+    "times": [
+      3.5,
+      10,
+      10.1,
+      160.9
+    ],
+    "source": "ffmpeg 장면 전환 감지(코드)"
+  },
+  "adTier": "clean",
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "파닉스를 노래와 발음으로 배울 수 있다고 안내하며, 알파벳 파닉스를 다룬다는 점을 명확히 보여준다.",
+        "why": "썸네일은 조회수 성과와 핵심 키워드를 시각적으로 강조하고, 제목은 상세한 학습 내용을 제공하여 서로 보완적인 정보를 더한다.",
+        "quote": "파닉스송 | 알파벳 파닉스 | 발음도 배우고 노래도 배우고 | 파닉스 | 영어노래"
+      },
+      "descriptionPattern": {
+        "structure": "파닉스송 180만",
+        "tags": [],
+        "quote": ""
+      },
+      "synergy": "썸네일은 조회수 성과와 핵심 키워드를 시각적으로 강조하고, 제목은 상세한 학습 내용을 제공하여 서로 보완적인 정보를 더한다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "빨간색 튜브 형태의 유튜브 로고 애니메이션으로 시작해 진행자가 구독, 좋아요, 알림 설정을 안내한 뒤, 'Alphabet Sound song' 타이틀과 함께 알파벳 캐릭터들이 노래에 맞춰 걸어 나오는 애니메이션이 이어진다.",
+        "quote": "This is what the letter say"
+      },
+      "curiosityOpenClose": {
+        "what": "알파벳 캐릭터들이 춤추며 등장하고 흥겨운 노래와 함께 알파벳 고유의 소리를 배울 수 있음을 보여준다.",
+        "quote": ""
+      },
+      "flow": [
+        {
+          "start": 0,
+          "end": 3,
+          "what": "유튜브 로고 애니메이션이 나타나며 영상이 시작된다.",
+          "quote": ""
+        },
+        {
+          "start": 3,
+          "end": 9,
+          "what": "진행자가 등장해 구독, 좋아요, 알림 설정을 직접 손짓으로 유도한다.",
+          "quote": ""
+        },
+        {
+          "start": 9,
+          "end": 14,
+          "what": "Alphabet Sound song 타이틀 화면과 함께 음악이 시작된다.",
+          "quote": ""
+        },
+        {
+          "start": 14,
+          "end": 22,
+          "what": "알파벳 A부터 Z까지의 캐릭터들이 줄지어 걸어가는 애니메이션이 나온다.",
+          "quote": "This is what the letter say",
+          "quoteVerified": false
+        },
+        {
+          "start": 22,
+          "end": 123,
+          "what": "알파벳 대문자와 소문자 캐릭터들이 차례대로 등장하여 각 알파벳의 소리를 반복해서 들려준다.",
+          "quote": ""
+        },
+        {
+          "start": 123,
+          "end": 240,
+          "what": "진행자가 흰색 의상을 입고 노래에 맞춰 율동과 표정을 보여주며 알파벳 소리를 함께 표현한다.",
+          "quote": "This is what the letters say",
+          "quoteVerified": true
+        },
+        {
+          "start": 240,
+          "end": 243,
+          "what": "비비 로고가 나타나며 영상이 마무리된다.",
+          "quote": ""
+        }
+      ]
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-11-17T09:19:15.255Z"
+}

@@ -1,0 +1,86 @@
+{
+  "videoId": "rhjcr61ngHA",
+  "matchedKeyword": "",
+  "sourceTag": "이관핵심(3배↑)",
+  "migratedFrom": "outlier-reports",
+  "format": "쇼츠",
+  "title": "양정화 성우 클라스(feat. 발음 테스트)",
+  "channelId": "UC4FdHvEujcjSjF9z7-iqaRg",
+  "channelTitle": "덕질러",
+  "publishedAt": "2021-02-15T09:15:01Z",
+  "durationSec": 17,
+  "stats": {
+    "viewCount": 295322,
+    "likeCount": 4304,
+    "commentCount": 89
+  },
+  "ratio": {
+    "outlierRatio": 256.07,
+    "ratioMethod": "legacy-outlier-report",
+    "ratioStatus": "ok",
+    "peerMedianViews": null
+  },
+  "pacing": {
+    "count": 7,
+    "medianGapSeconds": 2,
+    "perMinute": 24.7,
+    "times": [
+      1.5,
+      4.4,
+      5.5,
+      10.1,
+      11.1,
+      14.1,
+      14.8
+    ],
+    "source": "ffmpeg 장면 전환 감지(코드)"
+  },
+  "adTier": "clean",
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "유명 성우의 이름과 실력을 뜻하는 '클라스', 발음 테스트라는 소재를 명시하여 성우의 뛰어난 발음 능력을 확인하도록 유도함",
+        "why": "제목은 성우의 발음 테스트 실력이라는 주제를 명시하고, 썸네일은 실제로 애니메이션에 등장한 고난도 발음 테스트 텍스트 푯말 시각 자료를 직접 보여줌",
+        "quote": "양정화 성우 클라스(feat. 발음 테스트)"
+      },
+      "descriptionPattern": {
+        "structure": "저기 있는 말뚝이 말 맬 말뚝이냐 말 못 맬 말뚝이냐",
+        "tags": [],
+        "quote": ""
+      },
+      "synergy": "제목은 성우의 발음 테스트 실력이라는 주제를 명시하고, 썸네일은 실제로 애니메이션에 등장한 고난도 발음 테스트 텍스트 푯말 시각 자료를 직접 보여줌"
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "애니메이션 캐릭터(미소)가 빠른 속도로 고난도 쌕쌕이(발음 테스트) 문장을 목소리를 유지하며 외치고, 이어서 스톱워치 연출 후 케로로 캐릭터가 발음 테스트 문장을 외우는 장면이 나옴",
+        "quote": ""
+      },
+      "curiosityOpenClose": {
+        "what": "캐릭터 보이스를 유지한 채 빠른 속도로 꼬이는 발음 문장을 완벽하게 소화하는 유머러스하고 놀라운 연기 장면으로 시선을 사로잡음",
+        "quote": ""
+      },
+      "flow": [
+        {
+          "start": 0,
+          "end": 10,
+          "what": "'아따아따' 캐릭터 목소리로 까다로운 쌕쌕이 문장을 고속으로 읊는 장면",
+          "quote": ""
+        },
+        {
+          "start": 11,
+          "end": 17,
+          "what": "'개구리 중사 케로로' 캐릭터 목소리로 발음 테스트 대사를 하다가 '모아 최고'를 덧붙이는 장면",
+          "quote": ""
+        }
+      ]
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-11-12T16:01:51.321Z"
+}

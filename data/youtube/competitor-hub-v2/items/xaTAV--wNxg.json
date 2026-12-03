@@ -1,0 +1,107 @@
+{
+  "videoId": "xaTAV--wNxg",
+  "matchedKeyword": "",
+  "sourceTag": "이관핵심(3배↑)",
+  "migratedFrom": "outlier-reports",
+  "format": "롱폼",
+  "title": "외국인이 지하철에서 말 걸 때, 이 영어 10문장이면 끝",
+  "channelId": "UC53Xn-yXH33HsrjRmJOOP6Q",
+  "channelTitle": "밀가루쌤영어",
+  "publishedAt": "2026-10-02T09:00:04Z",
+  "durationSec": 745,
+  "stats": {
+    "viewCount": 289800,
+    "likeCount": 1889,
+    "commentCount": 27
+  },
+  "ratio": {
+    "outlierRatio": 13.92,
+    "ratioMethod": "legacy-outlier-report",
+    "ratioStatus": "ok",
+    "peerMedianViews": null
+  },
+  "pacing": {
+    "count": 12,
+    "medianGapSeconds": 15,
+    "perMinute": 2.4,
+    "source": "AI가 적은 화면 변화(영상을 못 받아 대신 씀)"
+  },
+  "adTier": "clean",
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "지하철에서 외국인이 길을 물어보는 상황을 제시하고 10문장으로 해결할 수 있음을 강조함",
+        "why": "제목은 전체 주제와 10문장 완성을 강조하고, 썸네일은 핵심 예시 문장 4개를 직접 보여주어 내용 호기심을 더함",
+        "quote": "외국인이 지하철에서 말 걸 때, 이 영어 10문장이면 끝"
+      },
+      "descriptionPattern": {
+        "structure": "외국인이 갑자기 말 걸 때 10문장\n2호선 타세요\n3번 출구 나가세요\n두 정거장 더요\n여기서 내리세요",
+        "tags": [],
+        "quote": ""
+      },
+      "synergy": "제목은 전체 주제와 10문장 완성을 강조하고, 썸네일은 핵심 예시 문장 4개를 직접 보여주어 내용 호기심을 더함"
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "강사가 외국인 관광객이 지하철에서 길을 물어볼 때 영어로 대답하지 못해 당황했던 경험을 질문하며 도입함",
+        "quote": "요즘 외국인들 한국에 관광으로 많이 오죠? 지하철을 타고 있는데 갑자기 외국 사람이 excuse me라고 길을 물어봐요. 아는 길인데 여가 안 돼서 그냥 손가락으로만 가르킨 경험 있으신가요?"
+      },
+      "curiosityOpenClose": {
+        "what": "지하철에서 외국인을 영어로 도울 수 있는 10가지 유용한 표현을 가르쳐주겠다고 약속함",
+        "quote": ""
+      },
+      "flow": [
+        {
+          "start": 0,
+          "end": 33,
+          "what": "도입부 및 오늘 배울 10개 문장 목록 안내",
+          "quote": "요즘 외국인들 한국에 관광으로 많이 오죠?... 오늘 끝까지 보시면 되겠어요.",
+          "quoteVerified": false
+        },
+        {
+          "start": 34,
+          "end": 148,
+          "what": "1번 문장 '두 정거장 더 가세요' (Go two more stops) 설명 및 변형 연습",
+          "quote": "81번 가보겠습니다. 두 정거장 더 가세요... Go to more stops.",
+          "quoteVerified": false
+        },
+        {
+          "start": 149,
+          "end": 299,
+          "what": "2번 문장 '2호선을 타세요' (Take Line 2) 설명 및 변형 연습",
+          "quote": "두 번째 2호선을 타세요. 해 볼게요... Take Line 2.",
+          "quoteVerified": false
+        },
+        {
+          "start": 300,
+          "end": 355,
+          "what": "3번 문장 '다음 역에서 내리세요' (Get off at the next station) 설명",
+          "quote": "세 번째 다음 역에서 내리세요 해 볼게요... Get off at the next station.",
+          "quoteVerified": false
+        },
+        {
+          "start": 356,
+          "end": 444,
+          "what": "4번 문장 '여기서 갈아타세요' (Transfer here) 설명",
+          "quote": "네 번째. 여기서 갈아타세요... Transfer here.",
+          "quoteVerified": false
+        },
+        {
+          "start": 445,
+          "end": 500,
+          "what": "5번 문장 '반대편 열차를 타세요' (Take the train on the other side) 설명 시작",
+          "quote": "다섯 번째 반대편 열차를 타세요...",
+          "quoteVerified": true
+        }
+      ]
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-11-25T03:12:03.286Z"
+}

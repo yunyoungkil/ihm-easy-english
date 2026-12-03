@@ -1,0 +1,111 @@
+{
+  "videoId": "qR73bQRt2W4",
+  "matchedKeyword": "",
+  "sourceTag": "이관핵심(3배↑)",
+  "migratedFrom": "outlier-reports",
+  "format": "롱폼",
+  "title": "파닉스, 알파벳 음가 쉽게 암기하는 비법을 정리한 노래1 (3분 만에 단모음으로 영어단어 쉽게 읽기!)",
+  "channelId": "UC12aXz2seVdfkMXKzfft-RQ",
+  "channelTitle": "Jimmy class",
+  "publishedAt": "2023-04-25T05:07:22Z",
+  "durationSec": 220,
+  "stats": {
+    "viewCount": 338538,
+    "likeCount": 4198,
+    "commentCount": 0
+  },
+  "ratio": {
+    "outlierRatio": 585.71,
+    "ratioMethod": "legacy-outlier-report",
+    "ratioStatus": "ok",
+    "peerMedianViews": null
+  },
+  "pacing": {
+    "count": 6,
+    "medianGapSeconds": 15,
+    "perMinute": 1.6,
+    "source": "AI가 적은 화면 변화(영상을 못 받아 대신 씀)"
+  },
+  "adTier": "clean",
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "3분 만에 파닉스와 단모음 단어 읽기를 완료할 수 있다는 간단한 암기 비법을 제시하여 흥미를 끕니다.",
+        "why": "제목의 내용(파닉스/알파벳 음가 암기 비법)을 초등학생도 쉽게 따라 할 수 있다는 쉬운 난이도 강조로 보완합니다.",
+        "quote": "파닉스, 알파벳 음가 쉽게 암기하는 비법을 정리한 노래1 (3분 만에 단모음으로 영어단어 쉽게 읽기!)"
+      },
+      "descriptionPattern": {
+        "structure": "초등학생도 이해하는 파닉스 & 알파벳 음가 한방에 끝내는 노래",
+        "tags": [],
+        "quote": ""
+      },
+      "synergy": "제목의 내용(파닉스/알파벳 음가 암기 비법)을 초등학생도 쉽게 따라 할 수 있다는 쉬운 난이도 강조로 보완합니다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "검은 화면에 핑크색 자막으로 영어 글자를 읽는 방법과 알파벳 이름 속에 답이 있다는 오프닝 안내 메시지가 노래 반주와 함께 나옵니다.",
+        "quote": "얘들아 이제 영어 글자를 읽어보자 알파벳 이름 속에 답이 있어 알파벳 이름만 알면 돼"
+      },
+      "curiosityOpenClose": {
+        "what": "알파벳 이름만 알면 영어를 읽을 수 있다는 쉬운 원리를 제시해 학습 호기심을 유지시킵니다.",
+        "quote": ""
+      },
+      "flow": [
+        {
+          "start": 0,
+          "end": 17,
+          "what": "노래의 오프닝 도입부로, 알파벳 이름에서 소리를 찾는 원리를 가사로 설명합니다.",
+          "quote": "얘들아 이제 영어 글자를 읽어보자 알파벳 이름 속에 답이 있어 알파벳 이름만 알면 돼",
+          "quoteVerified": true
+        },
+        {
+          "start": 18,
+          "end": 127,
+          "what": "Miss A 노래 멜로디에 맞춰 알파벳 자음(b, d, f, j, k, l, m, n, p, q, r, s, t, v, x, y, z)의 대표 음가를 연상 기법 가사로 배웁니다.",
+          "quote": "입술을 깨물고 바람소리 와이 됐어이를 가져와",
+          "quoteVerified": false
+        },
+        {
+          "start": 128,
+          "end": 203,
+          "what": "규칙에서 벗어나는 예외 자음(c, g, h, w)의 소리와 연상법을 가사로 이어서 익히고 확인 구간으로 들어갑니다.",
+          "quote": "지구를 위하지 거울을 불어라 감기에 걸렸다 고우를 불어라 Wow you know 파닉스",
+          "quoteVerified": false
+        },
+        {
+          "start": 204,
+          "end": 221,
+          "what": "자음 알파벳과 음가 한글 자음 표기를 빠른 비트에 맞춰 퀴즈처럼 복습 점검합니다.",
+          "quote": ""
+        },
+        {
+          "start": 222,
+          "end": 253,
+          "what": "단모음 5개(a, e, i, o, u)의 발음 규칙('애, 에, 이, 아, 어')을 노래 리듬에 올려 암기시킵니다.",
+          "quote": "이즈 좋았어 이제 모읍니다 5개만 기억해",
+          "quoteVerified": false
+        },
+        {
+          "start": 254,
+          "end": 336,
+          "what": "앞서 배운 자음과 모음 소리를 조합하여 3글자 단어(bat, red, big, hot, gum, cup)를 실제로 읽는 시범을 보여줍니다.",
+          "quote": ""
+        },
+        {
+          "start": 337,
+          "end": 340,
+          "what": "마무리 자막과 함께 학습이 마무리됩니다.",
+          "quote": ""
+        }
+      ]
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-11-18T04:05:00.706Z"
+}

@@ -1,0 +1,90 @@
+{
+  "videoId": "w8g6-e9yLP4",
+  "matchedKeyword": "",
+  "sourceTag": "이관핵심(3배↑)",
+  "migratedFrom": "outlier-reports",
+  "format": "쇼츠",
+  "title": "종민, 도연의 영어 발음 테스트",
+  "channelId": "UCHVuJ2Hy_1917gvFNhuuv5Q",
+  "channelTitle": "메리고라운드",
+  "publishedAt": "2024-11-15T08:30:18Z",
+  "durationSec": 53,
+  "stats": {
+    "viewCount": 3722449,
+    "likeCount": 60225,
+    "commentCount": 404
+  },
+  "ratio": {
+    "outlierRatio": 241.46,
+    "ratioMethod": "legacy-outlier-report",
+    "ratioStatus": "ok",
+    "peerMedianViews": null
+  },
+  "pacing": {
+    "count": 0,
+    "medianGapSeconds": null,
+    "perMinute": 0,
+    "times": [],
+    "source": "ffmpeg 장면 전환 감지(코드)"
+  },
+  "adTier": "clean",
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "김종민과 김도연이 영어 발음 테스트를 진행하는 모습을 언급해 발음 성적과 반응에 대한 궁금증을 유발한다.",
+        "why": "제목은 발음 테스트라는 주제와 참가자를 알리고, 썸네일은 AR 필터 게임을 진행하는 실제 장면을 시각적으로 보여준다.",
+        "quote": "종민, 도연의 영어 발음 테스트"
+      },
+      "descriptionPattern": {
+        "structure": "00:34 Oval Pentagon 김종민의 연예이슈 대면대면",
+        "tags": [],
+        "quote": ""
+      },
+      "synergy": "제목은 발음 테스트라는 주제와 참가자를 알리고, 썸네일은 AR 필터 게임을 진행하는 실제 장면을 시각적으로 보여준다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "도형 AR 필터 게임이 시작되며 Circle 벽을 도연이 먼저 통과시키고, 뒤이어 나오는 Square 벽을 종민이 '스퀘어'라고 계속 외치다 통과하지 못하자 도연이 'Square'라고 발음해 벽을 깬다.",
+        "quote": ""
+      },
+      "curiosityOpenClose": {
+        "what": "김종민의 독특한 한국식 발음과 김도연의 정확한 발음이 대비되면서 다음 도형을 과연 통과할 수 있을지 기대감을 준다.",
+        "quote": ""
+      },
+      "flow": [
+        {
+          "start": 0,
+          "end": 11,
+          "what": "Circle과 Square 도형 등장. 도연이 Circle을 통과시키고, 종민이 Square를 여러 번 외쳤으나 안 뚫리자 도연이 해결한다.",
+          "quote": ""
+        },
+        {
+          "start": 12,
+          "end": 26,
+          "what": "Triangle과 Rectangle 등장. 종민이 머뭇거리자 도연이 Triangle을 통과시키고, 종민이 당황하는 사이 도연이 Rectangle을 맞춰 벽을 넘긴다.",
+          "quote": ""
+        },
+        {
+          "start": 27,
+          "end": 47,
+          "what": "Oval 등장. 종민이 냅다 '오발'이라고 수차례 크게 외치며 시행착오를 겪다가, 마침내 '오~발' 소리로 Oval 벽이 뚫린다.",
+          "quote": ""
+        },
+        {
+          "start": 48,
+          "end": 53,
+          "what": "Pentagon 등장. 종민이 '펜타곤'이라고 발음하여 마지막 벽을 깨고 도연과 함께 만세를 부르며 환호한다.",
+          "quote": ""
+        }
+      ]
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-11-12T16:04:43.390Z"
+}

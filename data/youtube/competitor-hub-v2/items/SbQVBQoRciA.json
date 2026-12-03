@@ -1,0 +1,136 @@
+{
+  "videoId": "SbQVBQoRciA",
+  "matchedKeyword": "",
+  "sourceTag": "이관핵심(3배↑)",
+  "migratedFrom": "outlier-reports",
+  "format": "쇼츠",
+  "title": "한국인이 자주 틀리는 영어 발음 5개",
+  "channelId": "UCV10iJPWgMrwnbyImNftcAA",
+  "channelTitle": "조밥잉글리쉬 ",
+  "publishedAt": "2026-11-10T11:00:02Z",
+  "durationSec": 53,
+  "stats": {
+    "viewCount": 47699,
+    "likeCount": 1028,
+    "commentCount": 29
+  },
+  "ratio": {
+    "outlierRatio": 569.92,
+    "ratioMethod": "legacy-outlier-report",
+    "ratioStatus": "ok",
+    "peerMedianViews": null
+  },
+  "pacing": {
+    "count": 15,
+    "medianGapSeconds": 2.9,
+    "perMinute": 17,
+    "source": "ffmpeg 장면 전환 감지(코드)",
+    "times": [
+      9.5,
+      15,
+      17.3,
+      20.6,
+      23.8,
+      26.2,
+      29.8,
+      32,
+      35.7,
+      37.9,
+      41.2,
+      43.4,
+      46.5,
+      48.7,
+      51.4
+    ]
+  },
+  "adTier": "clean",
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "한국인들이 흔히 틀리는 영어 발음 5가지라는 주제와 구체적인 개수를 명시하여 궁금증과 학습 의욕을 자극한다.",
+        "why": "제목은 틀리기 쉬운 발음 5개라는 전체 주제를 안내하고, 썸네일은 그중 첫 예시 단어(Comfortable)를 제시하며 시청자에게 직접 발음해보도록 참여를 유도한다.",
+        "quote": "한국인이 자주 틀리는 영어 발음 5개"
+      },
+      "descriptionPattern": {
+        "structure": "Comfortable 발음 한번 해보세요",
+        "tags": [],
+        "quote": ""
+      },
+      "synergy": "제목은 틀리기 쉬운 발음 5개라는 전체 주제를 안내하고, 썸네일은 그중 첫 예시 단어(Comfortable)를 제시하며 시청자에게 직접 발음해보도록 참여를 유도한다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "진행자가 시청자에게 'Comfortable' 단어를 직접 발음해보라고 요청한 뒤, 잘못된 한국식 발음을 짚어준다. 이어 첫 모음에 강세가 올 때 두 번째 모음이 약화되거나 탈락하는 원리를 설명하고 원어민 발음 법을 안내한다.",
+        "quote": ""
+      },
+      "curiosityOpenClose": {
+        "what": "'발음 한번 해보세요', '원어민 만들어 드릴게요!'라는 멘트로 시청자의 참여를 유도하고 학습 기대감을 높인다.",
+        "quote": ""
+      },
+      "flow": [
+        {
+          "start": 0,
+          "end": 11,
+          "what": "시청자에게 발음을 유도하고 첫 모음 강세에 따른 두 번째 모음 탈락 규칙을 설명함",
+          "quote": ""
+        },
+        {
+          "start": 11,
+          "end": 16,
+          "what": "Comfortable 단의 축약 발음법 시연 및 영화 클립 예시 제시",
+          "quote": ""
+        },
+        {
+          "start": 16,
+          "end": 23,
+          "what": "Interest 단의 축약 발음법 시연 및 영화 클립 예시 제시",
+          "quote": ""
+        },
+        {
+          "start": 23,
+          "end": 29,
+          "what": "Temperature 단의 축약 발음법 시연 및 영화 클립 예시 제시",
+          "quote": ""
+        },
+        {
+          "start": 29,
+          "end": 35,
+          "what": "History 단의 축약 발음법 시연 및 영화 클립 예시 제시",
+          "quote": ""
+        },
+        {
+          "start": 35,
+          "end": 40,
+          "what": "Favorite 단의 축약 발음법 시연 및 영화 클립 예시 제시",
+          "quote": ""
+        },
+        {
+          "start": 40,
+          "end": 45,
+          "what": "Family 단의 축약 발음법 시연 및 영화 클립 예시 제시",
+          "quote": ""
+        },
+        {
+          "start": 45,
+          "end": 50,
+          "what": "Camera 단의 축약 발음법 시연 및 영화 클립 예시 제시",
+          "quote": ""
+        },
+        {
+          "start": 50,
+          "end": 53,
+          "what": "채널 로고 일러스트 그래픽을 보여주며 영상 종료",
+          "quote": ""
+        }
+      ]
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-11-12T08:17:04.294Z"
+}

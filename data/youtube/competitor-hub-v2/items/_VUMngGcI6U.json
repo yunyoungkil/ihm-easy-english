@@ -1,0 +1,129 @@
+{
+  "videoId": "_VUMngGcI6U",
+  "matchedKeyword": "",
+  "sourceTag": "이관핵심(3배↑)",
+  "migratedFrom": "outlier-reports",
+  "format": "롱폼",
+  "title": "[1시간 30분 흘려듣기] 영어 대답 40문장이면 충분합니다. 60대도 질문에 바로 대답 나와요",
+  "channelId": "UCQJEHG7bAaZGyoJgHvKhJuQ",
+  "channelTitle": "들려야 말하는 영어",
+  "publishedAt": "2026-11-03T10:00:06Z",
+  "durationSec": 5437,
+  "stats": {
+    "viewCount": 130236,
+    "likeCount": 1661,
+    "commentCount": 64
+  },
+  "ratio": {
+    "outlierRatio": 21.9,
+    "ratioMethod": "legacy-outlier-report",
+    "ratioStatus": "ok",
+    "peerMedianViews": null
+  },
+  "pacing": {
+    "count": 13,
+    "medianGapSeconds": 8.8,
+    "perMinute": 2.6,
+    "times": [
+      75.9,
+      81.9,
+      84.5,
+      148.6,
+      160.1,
+      162.3,
+      199.8,
+      200.5,
+      230.7,
+      233,
+      250.6,
+      251.3,
+      297.5,
+      300.9
+    ],
+    "source": "ffmpeg 장면 전환 감지(코드)"
+  },
+  "adTier": "clean",
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "60대도 질문에 바로 대답이 나온다는 구체적 연령대와 40문장만으로 충분하다는 명확한 수치를 제시해 부담을 줄이고 호기심을 유발한다.",
+        "why": "제목의 '1시간 30분', '40문장' 내용을 보완하여 '대답 30문장 + 리액션 10개'라는 상세 구성을 추가로 설명해 보충한다.",
+        "quote": "[1시간 30분 흘려듣기] 영어 대답 40문장이면 충분합니다. 60대도 질문에 바로 대답 나와요"
+      },
+      "descriptionPattern": {
+        "structure": "1시간 30분 연속 재생 영어 대답 \"40문장\" 이게 전부예요 바로 쓰는 대답 30문장 · 찐 리액션 10개 틀어만 놔도 입에 붙어요",
+        "tags": [],
+        "quote": ""
+      },
+      "synergy": "제목의 '1시간 30분', '40문장' 내용을 보완하여 '대답 30문장 + 리액션 10개'라는 상세 구성을 추가로 설명해 보충한다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "강사가 마이크 앞에서 '어디야?'라는 질문에 영어로 바로 대답이 나오는지 물으며, 입에서 맴도는 원인을 지적한다.",
+        "quote": "누가 영어로 어디야라고 물으면 대답 바로 나오세요. 아마 입에서 맴도는 단어가 있는데 쉽게 입이 떨어지진 않을 거예요. 그건 단어를 몰라서가 아니고요."
+      },
+      "curiosityOpenClose": {
+        "what": "단어를 몰라서가 아니라 원어민의 대답 틀(패턴)에 익숙하지 않아서라며, 매일 듣는 질문에 바로 대답하는 패턴을 다 알려주겠다고 약속한다.",
+        "quote": ""
+      },
+      "flow": [
+        {
+          "start": 0,
+          "end": 38,
+          "what": "강사가 마이크 앞에서 학습자가 영어로 즉각 대답하지 못하는 이유를 진단하고 강의 목적을 소개한다.",
+          "quote": "누가 영어로 어디야라고 물으면 대답 바로 나오세요... 원어민이 대답할 때 쓰는 틀 패턴이 아직 익숙하지 않아서예요.",
+          "quoteVerified": false
+        },
+        {
+          "start": 39,
+          "end": 115,
+          "what": "오늘 배울 5가지 커리큘럼 항목을 화면에 띄워 안내하고 학습 방법에 대해 설명한다.",
+          "quote": "첫 번째 어디야? 두 번째 어땠어? 세 번째 언제 도착해?... '한 번 더'가 나오면 큰 소리로 따라 하기",
+          "quoteVerified": false
+        },
+        {
+          "start": 116,
+          "end": 124,
+          "what": "채널 타이틀 애니메이션과 '1강 어디야? Where are you?' 단원 제목 화면이 나온다.",
+          "quote": ""
+        },
+        {
+          "start": 125,
+          "end": 228,
+          "what": "칠판 앞에서 약속 시간에 가고 있는 상황을 제시하고 콩글리시 표현(I'm going now)의 한계를 지적한다.",
+          "quote": "여러분들이 친구랑 2시에 만나기로 약속을 했어요... I'm going now... 나 안 늦을 거야라는 그 의미를 전달하기에는 뭔가 2%가 부족합니다.",
+          "quoteVerified": false
+        },
+        {
+          "start": 229,
+          "end": 346,
+          "what": "상황 1 '가는 중'에 대해 미드 원어민 소리를 들려주고 'I'm on my way'의 발음 연결 공식과 단어 의미를 해설한다.",
+          "quote": "전화하는 중에 상대가 물어본 거예요. 너 지금 어디야... I'm on my way... 무조건 아임이 아닌 암... way는 길을 의미하는 거예요.",
+          "quoteVerified": false
+        },
+        {
+          "start": 347,
+          "end": 492,
+          "what": "응용 표현으로 'I'm on my way home'을 배우고 home 앞에 to를 붙이지 않는 예외 소리 규칙을 설명한다.",
+          "quote": "나 지금 집에 가는 중이야... I'm on my way home... to를 홈 앞에는 붙이지 않습니다... 예외적인 상황이기 때문에 소리로 기억을 해주세요.",
+          "quoteVerified": false
+        },
+        {
+          "start": 493,
+          "end": 3000,
+          "what": "'I'm on my way to work', 'I'm on my way to you', 'I'm almost there', 'I'm running late' 등 상황별 대답 문장 확장을 계속 해설한다.",
+          "quote": "나 회사로 출근하는 중이야... I'm on my way to work...",
+          "quoteVerified": false
+        }
+      ]
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-11-25T02:37:48.103Z"
+}

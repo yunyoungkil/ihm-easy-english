@@ -1,0 +1,87 @@
+{
+  "videoId": "49VA7-b8oyc",
+  "matchedKeyword": "",
+  "sourceTag": "이관핵심(3배↑)",
+  "migratedFrom": "outlier-reports",
+  "format": "쇼츠",
+  "title": "한국vs미국 발음 차이 #shorts",
+  "channelId": "UCbBYYjUT-zUthyeJ4qZvzig",
+  "channelTitle": "희수 영어",
+  "publishedAt": "2022-11-25T11:24:33Z",
+  "durationSec": 18,
+  "stats": {
+    "viewCount": 2128444,
+    "likeCount": 14961,
+    "commentCount": 1656
+  },
+  "ratio": {
+    "outlierRatio": 273.73,
+    "ratioMethod": "legacy-outlier-report",
+    "ratioStatus": "ok",
+    "peerMedianViews": null
+  },
+  "pacing": {
+    "count": 0,
+    "medianGapSeconds": null,
+    "perMinute": 0,
+    "times": [],
+    "source": "ffmpeg 장면 전환 감지(코드)"
+  },
+  "adTier": "clean",
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "한국과 미국의 발음 차이라는 주제를 제시하여 두 언어 간 고유명사 발음의 차이에 대한 호기심을 유발한다.",
+        "why": "제목은 '발음 차이'라는 주제를 제시하고, 썸네일은 '뮌헨을 모른다고?'라는 특정 지명 예시로 궁금증을 유도하여 보완한다.",
+        "quote": "한국vs미국 발음 차이 #shorts"
+      },
+      "descriptionPattern": {
+        "structure": "뮌헨을 모른다고?🇩🇪",
+        "tags": [],
+        "quote": ""
+      },
+      "synergy": "제목은 '발음 차이'라는 주제를 제시하고, 썸네일은 '뮌헨을 모른다고?'라는 특정 지명 예시로 궁금증을 유도하여 보완한다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "한국어로 독일 도시 '뮌헨'을 알아듣지 못하던 남성이 영어 지명인 'Munich(뮤닉)'이라는 힌트에 맞춰 알아채고 발음 차이에 놀란다.",
+        "quote": "me and him Germany I'm not familiar with us today no you know this city Munich Munich yeah"
+      },
+      "curiosityOpenClose": {
+        "what": "한국식 독일 지명 발음(뮌헨)과 미국식 영어 지명 발음(뮤닉)의 극심한 차이를 확인하려는 기대감을 준다.",
+        "quote": ""
+      },
+      "flow": [
+        {
+          "start": 0,
+          "end": 5,
+          "what": "한국식 발음 '뮌헨'과 '독일에 있는 도시'라는 힌트를 던지지만 남성이 알아듣지 못하고 되묻는다.",
+          "quote": "me and him Germany",
+          "quoteVerified": true
+        },
+        {
+          "start": 6,
+          "end": 11,
+          "what": "여성이 다시 '뮌헨'을 강조하자 남성이 모르는 도시라고 하다가 'Oh, Munich'라며 영어 지명을 깨닫는다.",
+          "quote": "I'm not familiar with us today no you know this city Munich",
+          "quoteVerified": true
+        },
+        {
+          "start": 12,
+          "end": 18,
+          "what": "여성이 '뮤닉?'이라고 되묻고 남성이 'Munich'이라 확정하며 한국식 발음과 영어 발음이 전혀 닮지 않았다고 반응한다.",
+          "quote": "Munich yeah this doesn't sound even close",
+          "quoteVerified": true
+        }
+      ]
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-11-19T16:05:33.172Z"
+}

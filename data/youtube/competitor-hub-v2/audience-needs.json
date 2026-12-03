@@ -1,0 +1,1582 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-03T15:27:09.715Z",
+  "migratedFrom": "audience-dna.json",
+  "entries": [
+    {
+      "id": "question:미국식 영어에서 중간 모음이 씹히는(생략되는) 현상이 영국식 영어에서도 동일하게 적용되나요?",
+      "type": "question",
+      "text": "미국식 영어에서 중간 모음이 씹히는(생략되는) 현상이 영국식 영어에서도 동일하게 적용되나요?",
+      "occurrences": 2,
+      "sources": [
+        {
+          "videoId": "SbQVBQoRciA",
+          "channelTitle": "조밥잉글리쉬 ",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-12T06:28:15.255Z",
+      "lastSeenAt": "2026-11-12T06:28:38.788Z"
+    },
+    {
+      "id": "vocabulary:언어팩",
+      "type": "vocabulary",
+      "text": "언어팩",
+      "occurrences": 2,
+      "sources": [
+        {
+          "videoId": "-o_h1nIiCQM",
+          "channelTitle": "엄마의 브랜딩(Re:Studio)",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-09-07T09:42:20.119Z",
+      "lastSeenAt": "2026-09-07T09:42:23.236Z"
+    },
+    {
+      "id": "painPoint:girlfriend 같은 단어에서 r 발음을 결합해 발음하는 것이 어렵다고 느낌",
+      "type": "painPoint",
+      "text": "girlfriend 같은 단어에서 R 발음을 결합해 발음하는 것이 어렵다고 느낌",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "fVFzfF5iD6U",
+          "channelTitle": "유재미in영어",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-30T16:12:23.308Z",
+      "lastSeenAt": "2026-11-30T16:12:23.308Z"
+    },
+    {
+      "id": "question:다른 어려운 발음 단어(예: rural, brewery 등)도 해달라는 요구",
+      "type": "question",
+      "text": "다른 어려운 발음 단어(예: rural, brewery 등)도 해달라는 요구",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "fVFzfF5iD6U",
+          "channelTitle": "유재미in영어",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-30T16:12:23.308Z",
+      "lastSeenAt": "2026-11-30T16:12:23.308Z"
+    },
+    {
+      "id": "vocabulary:gurl",
+      "type": "vocabulary",
+      "text": "gurl",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "fVFzfF5iD6U",
+          "channelTitle": "유재미in영어",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-30T16:12:23.308Z",
+      "lastSeenAt": "2026-11-30T16:12:23.308Z"
+    },
+    {
+      "id": "painPoint:실제 원어민들이 알아듣는지 여부나 발음 구분의 필요성에 대한 의문",
+      "type": "painPoint",
+      "text": "실제 원어민들이 알아듣는지 여부나 발음 구분의 필요성에 대한 의문",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "npdPnbXy0Ew",
+          "channelTitle": "유캔두잉",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-29T14:21:35.212Z",
+      "lastSeenAt": "2026-11-29T14:21:35.212Z"
+    },
+    {
+      "id": "vocabulary:해피뉴2얼",
+      "type": "vocabulary",
+      "text": "해피뉴2얼",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "npdPnbXy0Ew",
+          "channelTitle": "유캔두잉",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-29T14:21:35.212Z",
+      "lastSeenAt": "2026-11-29T14:21:35.212Z"
+    },
+    {
+      "id": "painPoint:설명을 들어도 두 단어가 완전히 똑같이 들려 구분하기 어려워함",
+      "type": "painPoint",
+      "text": "설명을 들어도 두 단어가 완전히 똑같이 들려 구분하기 어려워함",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "JtIJpSwIDo8",
+          "channelTitle": "주아쌤_소리튠영어",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-29T14:20:31.700Z",
+      "lastSeenAt": "2026-11-29T14:20:31.700Z"
+    },
+    {
+      "id": "question:발음할 때 혀끝을 정확히 어디를 눌러야 하는지 구체적인 위치를 궁금해함",
+      "type": "question",
+      "text": "발음할 때 혀끝을 정확히 어디를 눌러야 하는지 구체적인 위치를 궁금해함",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "JtIJpSwIDo8",
+          "channelTitle": "주아쌤_소리튠영어",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-29T14:20:31.700Z",
+      "lastSeenAt": "2026-11-29T14:20:31.700Z"
+    },
+    {
+      "id": "vocabulary:이얼과 이열",
+      "type": "vocabulary",
+      "text": "이얼과 이열",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "JtIJpSwIDo8",
+          "channelTitle": "주아쌤_소리튠영어",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-29T14:20:31.700Z",
+      "lastSeenAt": "2026-11-29T14:20:31.700Z"
+    },
+    {
+      "id": "vocabulary:진짜 탈탈 털어주셨네요",
+      "type": "vocabulary",
+      "text": "진짜 탈탈 털어주셨네요",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "Wf5t9ww2bFg",
+          "channelTitle": "meji 미지",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-27T16:07:21.054Z",
+      "lastSeenAt": "2026-11-27T16:07:21.054Z"
+    },
+    {
+      "id": "vocabulary:영어정복 헬퍼 사이트 10선",
+      "type": "vocabulary",
+      "text": "영어정복 헬퍼 사이트 10선",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "Wf5t9ww2bFg",
+          "channelTitle": "meji 미지",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-27T16:07:21.054Z",
+      "lastSeenAt": "2026-11-27T16:07:21.054Z"
+    },
+    {
+      "id": "vocabulary:영상에서 배운 10개 핵심 표현을 댓글로 복습해 정리함",
+      "type": "vocabulary",
+      "text": "영상에서 배운 10개 핵심 표현을 댓글로 복습해 정리함",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "xaTAV--wNxg",
+          "channelTitle": "밀가루쌤영어",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-25T03:12:03.559Z",
+      "lastSeenAt": "2026-11-25T03:12:03.559Z"
+    },
+    {
+      "id": "painPoint:나이가 들면서 영어가 잘 늘지 않고 영화나 드라마를 보면 잘 안 들려 답답함을 겪음",
+      "type": "painPoint",
+      "text": "나이가 들면서 영어가 잘 늘지 않고 영화나 드라마를 보면 잘 안 들려 답답함을 겪음",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "4LShGRVrbuQ",
+          "channelTitle": "영어식 사고ㅣ원어민 팟캐스트",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-25T02:41:15.777Z",
+      "lastSeenAt": "2026-11-25T02:41:15.777Z"
+    },
+    {
+      "id": "question:영어 자막 외에 한국어 번역이나 스크립트를 따로 볼 수 있는지 물어봄",
+      "type": "question",
+      "text": "영어 자막 외에 한국어 번역이나 스크립트를 따로 볼 수 있는지 물어봄",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "4LShGRVrbuQ",
+          "channelTitle": "영어식 사고ㅣ원어민 팟캐스트",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-25T02:41:15.777Z",
+      "lastSeenAt": "2026-11-25T02:41:15.777Z"
+    },
+    {
+      "id": "vocabulary:middle ground",
+      "type": "vocabulary",
+      "text": "middle ground",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "4LShGRVrbuQ",
+          "channelTitle": "영어식 사고ㅣ원어민 팟캐스트",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-25T02:41:15.777Z",
+      "lastSeenAt": "2026-11-25T02:41:15.777Z"
+    },
+    {
+      "id": "painPoint:강의가 너무 상세하고 길어서 필기나 완강에 약간 시간이 걸림",
+      "type": "painPoint",
+      "text": "강의가 너무 상세하고 길어서 필기나 완강에 약간 시간이 걸림",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "_VUMngGcI6U",
+          "channelTitle": "들려야 말하는 영어",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-25T02:37:48.174Z",
+      "lastSeenAt": "2026-11-25T02:37:48.174Z"
+    },
+    {
+      "id": "painPoint:화면에 영문 발음을 한글 표기로도 더 써줬으면 하는 니즈",
+      "type": "painPoint",
+      "text": "화면에 영문 발음을 한글 표기로도 더 써줬으면 하는 니즈",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "_VUMngGcI6U",
+          "channelTitle": "들려야 말하는 영어",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-25T02:37:48.174Z",
+      "lastSeenAt": "2026-11-25T02:37:48.174Z"
+    },
+    {
+      "id": "question:실제 현장 강의 위치나 수강 문의",
+      "type": "question",
+      "text": "실제 현장 강의 위치나 수강 문의",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "_VUMngGcI6U",
+          "channelTitle": "들려야 말하는 영어",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-25T02:37:48.174Z",
+      "lastSeenAt": "2026-11-25T02:37:48.174Z"
+    },
+    {
+      "id": "vocabulary:배운 표현을 댓글로 복습함 (i'm almost there. give me five minutes.)",
+      "type": "vocabulary",
+      "text": "배운 표현을 댓글로 복습함 (I'm almost there. Give me five minutes.)",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "_VUMngGcI6U",
+          "channelTitle": "들려야 말하는 영어",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-25T02:37:48.174Z",
+      "lastSeenAt": "2026-11-25T02:37:48.174Z"
+    },
+    {
+      "id": "vocabulary:much better than i expected.",
+      "type": "vocabulary",
+      "text": "Much better than I expected.",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "_VUMngGcI6U",
+          "channelTitle": "들려야 말하는 영어",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-25T02:37:48.174Z",
+      "lastSeenAt": "2026-11-25T02:37:48.174Z"
+    },
+    {
+      "id": "painPoint:특정 자음 연쇄나 빠른 발음 변화(예: asked의 'ㅋ'에서 'ㄷ'로 넘어가는 연결)에서 혀가 꼬이는 어려움",
+      "type": "painPoint",
+      "text": "특정 자음 연쇄나 빠른 발음 변화(예: asked의 'ㅋ'에서 'ㄷ'로 넘어가는 연결)에서 혀가 꼬이는 어려움",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "AAjB95YXQxc",
+          "channelTitle": "이빨파티",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-20T11:19:12.347Z",
+      "lastSeenAt": "2026-11-20T11:19:12.347Z"
+    },
+    {
+      "id": "question:연습할 때 배경으로 깔면 좋은 힙합 비트나 추천 랩 음악 정보 요청",
+      "type": "question",
+      "text": "연습할 때 배경으로 깔면 좋은 힙합 비트나 추천 랩 음악 정보 요청",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "AAjB95YXQxc",
+          "channelTitle": "이빨파티",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-20T11:19:12.347Z",
+      "lastSeenAt": "2026-11-20T11:19:12.347Z"
+    },
+    {
+      "id": "vocabulary:저점매수 시기",
+      "type": "vocabulary",
+      "text": "저점매수 시기",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "AAjB95YXQxc",
+          "channelTitle": "이빨파티",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-20T11:19:12.347Z",
+      "lastSeenAt": "2026-11-20T11:19:12.347Z"
+    },
+    {
+      "id": "painPoint:미드 시청이나 현지 생활 시 빠른 연음 발음을 알아듣지 못해 겪었던 답답함",
+      "type": "painPoint",
+      "text": "미드 시청이나 현지 생활 시 빠른 연음 발음을 알아듣지 못해 겪었던 답답함",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "0VjYs9FE8R0",
+          "channelTitle": "미국인 션쌤 Sean Teacher",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-19T16:22:49.410Z",
+      "lastSeenAt": "2026-11-19T16:22:49.410Z"
+    },
+    {
+      "id": "vocabulary:덩어리발음",
+      "type": "vocabulary",
+      "text": "덩어리발음",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "0VjYs9FE8R0",
+          "channelTitle": "미국인 션쌤 Sean Teacher",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-19T16:22:49.410Z",
+      "lastSeenAt": "2026-11-19T16:22:49.410Z"
+    },
+    {
+      "id": "painPoint:아이에게 파닉스를 가르쳐주다가 힘들어서 좌절했던 경험",
+      "type": "painPoint",
+      "text": "아이에게 파닉스를 가르쳐주다가 힘들어서 좌절했던 경험",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "bzwNIq8TQKw",
+          "channelTitle": "Jimmy class",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-19T16:06:51.526Z",
+      "lastSeenAt": "2026-11-19T16:06:51.526Z"
+    },
+    {
+      "id": "painPoint:해외 여행이나 현지 기차표 예매 시 영어식 도시 발음을 몰라 알아듣지 못하거나 당황했던 경험",
+      "type": "painPoint",
+      "text": "해외 여행이나 현지 기차표 예매 시 영어식 도시 발음을 몰라 알아듣지 못하거나 당황했던 경험",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "49VA7-b8oyc",
+          "channelTitle": "희수 영어",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-19T16:05:33.216Z",
+      "lastSeenAt": "2026-11-19T16:05:33.216Z"
+    },
+    {
+      "id": "question:독일 현지 실제 발음(münchen)이 뮌헨에 가까운지, 영어식 발음에 가까운지에 대한 질문",
+      "type": "question",
+      "text": "독일 현지 실제 발음(München)이 뮌헨에 가까운지, 영어식 발음에 가까운지에 대한 질문",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "49VA7-b8oyc",
+          "channelTitle": "희수 영어",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-19T16:05:33.216Z",
+      "lastSeenAt": "2026-11-19T16:05:33.216Z"
+    },
+    {
+      "id": "vocabulary:발음에 개빡친거",
+      "type": "vocabulary",
+      "text": "발음에 개빡친거",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "49VA7-b8oyc",
+          "channelTitle": "희수 영어",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-19T16:05:33.216Z",
+      "lastSeenAt": "2026-11-19T16:05:33.216Z"
+    },
+    {
+      "id": "vocabulary:한글로 써있으니 더 따라하기 좋네요",
+      "type": "vocabulary",
+      "text": "한글로 써있으니 더 따라하기 좋네요",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "Huym2jJCaV8",
+          "channelTitle": "굿럭영어",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-18T16:07:43.368Z",
+      "lastSeenAt": "2026-11-18T16:07:43.368Z"
+    },
+    {
+      "id": "painPoint:미드나 영화 대본을 보고 하루 종일 들어도 단순 축약 발음을 몰라서 안 들렸던 답답함.",
+      "type": "painPoint",
+      "text": "미드나 영화 대본을 보고 하루 종일 들어도 단순 축약 발음을 몰라서 안 들렸던 답답함.",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "Z6VDb7biKCw",
+          "channelTitle": "이지 액센트 Easy Accent",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-18T16:07:08.652Z",
+      "lastSeenAt": "2026-11-18T16:07:08.652Z"
+    },
+    {
+      "id": "painPoint:미국 현지 생활이나 유학 중에도 문장 첫머리의 축약 발음을 캐치하지 못해 듣기에서 멘붕이 왔던 경험.",
+      "type": "painPoint",
+      "text": "미국 현지 생활이나 유학 중에도 문장 첫머리의 축약 발음을 캐치하지 못해 듣기에서 멘붕이 왔던 경험.",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "Z6VDb7biKCw",
+          "channelTitle": "이지 액센트 Easy Accent",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-18T16:07:08.652Z",
+      "lastSeenAt": "2026-11-18T16:07:08.652Z"
+    },
+    {
+      "id": "vocabulary:효율충",
+      "type": "vocabulary",
+      "text": "효율충",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "Z6VDb7biKCw",
+          "channelTitle": "이지 액센트 Easy Accent",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-18T16:07:08.652Z",
+      "lastSeenAt": "2026-11-18T16:07:08.652Z"
+    },
+    {
+      "id": "vocabulary:킹받네요",
+      "type": "vocabulary",
+      "text": "킹받네요",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "Z6VDb7biKCw",
+          "channelTitle": "이지 액센트 Easy Accent",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-18T16:07:08.652Z",
+      "lastSeenAt": "2026-11-18T16:07:08.652Z"
+    },
+    {
+      "id": "painPoint:모음 뭉치가 단어마다 다르게 발음되어 무작정 외우기가 어렵고 암기 방법에 대해 답답해합니다.",
+      "type": "painPoint",
+      "text": "모음 뭉치가 단어마다 다르게 발음되어 무작정 외우기가 어렵고 암기 방법에 대해 답답해합니다.",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "yUhwIkoPMTc",
+          "channelTitle": "9988영어",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-18T04:19:12.490Z",
+      "lastSeenAt": "2026-11-18T04:19:12.490Z"
+    },
+    {
+      "id": "question:규칙이 복잡한 모음 뭉치들을 어떻게 효과적으로 암기해야 머리에 남는지 질문합니다.",
+      "type": "question",
+      "text": "규칙이 복잡한 모음 뭉치들을 어떻게 효과적으로 암기해야 머리에 남는지 질문합니다.",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "yUhwIkoPMTc",
+          "channelTitle": "9988영어",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-18T04:19:12.490Z",
+      "lastSeenAt": "2026-11-18T04:19:12.490Z"
+    },
+    {
+      "id": "vocabulary:강사가 제시한 퀴즈 정답 어휘를 댓글로 복습한 표현입니다.",
+      "type": "vocabulary",
+      "text": "강사가 제시한 퀴즈 정답 어휘를 댓글로 복습한 표현입니다.",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "yUhwIkoPMTc",
+          "channelTitle": "9988영어",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-18T04:19:12.490Z",
+      "lastSeenAt": "2026-11-18T04:19:12.490Z"
+    },
+    {
+      "id": "painPoint:고령의 나이에 영어를 처음 배우는데 규칙이 자꾸 바뀌어 기억하기 어렵고 답답함",
+      "type": "painPoint",
+      "text": "고령의 나이에 영어를 처음 배우는데 규칙이 자꾸 바뀌어 기억하기 어렵고 답답함",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "duUjpyC60Xs",
+          "channelTitle": "9988영어",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-18T04:13:21.836Z",
+      "lastSeenAt": "2026-11-18T04:13:21.836Z"
+    },
+    {
+      "id": "question:규칙이 계속 바뀌는 영어를 시니어 입장에서 어떻게 기억하면 좋은지 학습 요령 문의",
+      "type": "question",
+      "text": "규칙이 계속 바뀌는 영어를 시니어 입장에서 어떻게 기억하면 좋은지 학습 요령 문의",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "duUjpyC60Xs",
+          "channelTitle": "9988영어",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-18T04:13:21.836Z",
+      "lastSeenAt": "2026-11-18T04:13:21.836Z"
+    },
+    {
+      "id": "vocabulary:콕콕 찝어주셔서 조금씩 읽어진다",
+      "type": "vocabulary",
+      "text": "콕콕 찝어주셔서 조금씩 읽어진다",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "duUjpyC60Xs",
+          "channelTitle": "9988영어",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-18T04:13:21.836Z",
+      "lastSeenAt": "2026-11-18T04:13:21.836Z"
+    },
+    {
+      "id": "painPoint:영어 발음을 읽거나 구분할 때 계속 헷갈리고 어려움을 겪었습니다.",
+      "type": "painPoint",
+      "text": "영어 발음을 읽거나 구분할 때 계속 헷갈리고 어려움을 겪었습니다.",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "FFNfnU_nvHY",
+          "channelTitle": "MagicEnglish 이근철의 마법영어",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-18T04:08:06.379Z",
+      "lastSeenAt": "2026-11-18T04:08:06.379Z"
+    },
+    {
+      "id": "painPoint:한번 잘못 굳어진 발음 습관을 고치기가 쉽지 않았습니다.",
+      "type": "painPoint",
+      "text": "한번 잘못 굳어진 발음 습관을 고치기가 쉽지 않았습니다.",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "FFNfnU_nvHY",
+          "channelTitle": "MagicEnglish 이근철의 마법영어",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-18T04:08:06.379Z",
+      "lastSeenAt": "2026-11-18T04:08:06.379Z"
+    },
+    {
+      "id": "vocabulary:영어발음 세탁해가요",
+      "type": "vocabulary",
+      "text": "영어발음 세탁해가요",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "FFNfnU_nvHY",
+          "channelTitle": "MagicEnglish 이근철의 마법영어",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-18T04:08:06.379Z",
+      "lastSeenAt": "2026-11-18T04:08:06.379Z"
+    },
+    {
+      "id": "painPoint:단어를 읽을 때 유사한 다른 단어로 잘못 읽게 되는 어려움",
+      "type": "painPoint",
+      "text": "단어를 읽을 때 유사한 다른 단어로 잘못 읽게 되는 어려움",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "SF7u3wLKCEM",
+          "channelTitle": "베이비보소 English",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-18T04:06:01.552Z",
+      "lastSeenAt": "2026-11-18T04:06:01.552Z"
+    },
+    {
+      "id": "question:알파벳 o가 반모음인지에 대한 추가적인 질문",
+      "type": "question",
+      "text": "알파벳 O가 반모음인지에 대한 추가적인 질문",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "SF7u3wLKCEM",
+          "channelTitle": "베이비보소 English",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-18T04:06:01.552Z",
+      "lastSeenAt": "2026-11-18T04:06:01.552Z"
+    },
+    {
+      "id": "vocabulary:첫 계단",
+      "type": "vocabulary",
+      "text": "첫 계단",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "SF7u3wLKCEM",
+          "channelTitle": "베이비보소 English",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-18T04:06:01.552Z",
+      "lastSeenAt": "2026-11-18T04:06:01.552Z"
+    },
+    {
+      "id": "painPoint:영어를 원래 잘 못하거나 어려워했던 경험",
+      "type": "painPoint",
+      "text": "영어를 원래 잘 못하거나 어려워했던 경험",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "9CvKyO0SWXA",
+          "channelTitle": "비비파닉스",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-17T09:19:15.275Z",
+      "lastSeenAt": "2026-11-17T09:19:15.275Z"
+    },
+    {
+      "id": "question:음원 파일이나 멜론 같은 음원 사이트에서 노래를 다운로드할 수 있는지에 대한 문의",
+      "type": "question",
+      "text": "음원 파일이나 멜론 같은 음원 사이트에서 노래를 다운로드할 수 있는지에 대한 문의",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "9CvKyO0SWXA",
+          "channelTitle": "비비파닉스",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-17T09:19:15.275Z",
+      "lastSeenAt": "2026-11-17T09:19:15.275Z"
+    },
+    {
+      "id": "vocabulary:중독성 있어",
+      "type": "vocabulary",
+      "text": "중독성 있어",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "9CvKyO0SWXA",
+          "channelTitle": "비비파닉스",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-17T09:19:15.275Z",
+      "lastSeenAt": "2026-11-17T09:19:15.275Z"
+    },
+    {
+      "id": "painPoint:l 소리와 r 소리를 구분하는 것이 여전히 어렵다고 느낌",
+      "type": "painPoint",
+      "text": "L 소리와 R 소리를 구분하는 것이 여전히 어렵다고 느낌",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "rooxbEm1oRc",
+          "channelTitle": "Just do English",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-17T09:18:25.326Z",
+      "lastSeenAt": "2026-11-17T09:18:25.326Z"
+    },
+    {
+      "id": "vocabulary:워을드",
+      "type": "vocabulary",
+      "text": "워을드",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "rooxbEm1oRc",
+          "channelTitle": "Just do English",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-17T09:18:25.326Z",
+      "lastSeenAt": "2026-11-17T09:18:25.326Z"
+    },
+    {
+      "id": "vocabulary:chip away",
+      "type": "vocabulary",
+      "text": "chip away",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "KbNTuH4C9Po",
+          "channelTitle": "시니어 흘려듣는 영어",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-17T09:16:20.935Z",
+      "lastSeenAt": "2026-11-17T09:16:20.935Z"
+    },
+    {
+      "id": "painPoint:나이가 들어 금방 돌아서면 잊어버리거나 그동안 영어를 읽지 못해 자존감이 무너졌던 경험",
+      "type": "painPoint",
+      "text": "나이가 들어 금방 돌아서면 잊어버리거나 그동안 영어를 읽지 못해 자존감이 무너졌던 경험",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "J28QuPqOCyM",
+          "channelTitle": "9988영어",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-17T09:15:57.403Z",
+      "lastSeenAt": "2026-11-17T09:15:57.403Z"
+    },
+    {
+      "id": "vocabulary:대피소 자음, 모음 한뭉치 끊어읽기, 알사탕",
+      "type": "vocabulary",
+      "text": "대피소 자음, 모음 한뭉치 끊어읽기, 알사탕",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "J28QuPqOCyM",
+          "channelTitle": "9988영어",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-17T09:15:57.403Z",
+      "lastSeenAt": "2026-11-17T09:15:57.403Z"
+    },
+    {
+      "id": "painPoint:외국에 있거나 영어를 배울 때 안 들려서 느꼈던 소외감과 자괴감.",
+      "type": "painPoint",
+      "text": "외국에 있거나 영어를 배울 때 안 들려서 느꼈던 소외감과 자괴감.",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "4cBa8D9P96I",
+          "channelTitle": "JJEnglish101",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-16T16:08:25.500Z",
+      "lastSeenAt": "2026-11-16T16:08:25.500Z"
+    },
+    {
+      "id": "question:기초 단어 암기가 우선되어야 한다는 의견 제시.",
+      "type": "question",
+      "text": "기초 단어 암기가 우선되어야 한다는 의견 제시.",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "4cBa8D9P96I",
+          "channelTitle": "JJEnglish101",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-16T16:08:25.500Z",
+      "lastSeenAt": "2026-11-16T16:08:25.500Z"
+    },
+    {
+      "id": "vocabulary:영어가 안 들려 느끼는 슬픔과 답답함을 나타낸 표현.",
+      "type": "vocabulary",
+      "text": "영어가 안 들려 느끼는 슬픔과 답답함을 나타낸 표현.",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "4cBa8D9P96I",
+          "channelTitle": "JJEnglish101",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-16T16:08:25.500Z",
+      "lastSeenAt": "2026-11-16T16:08:25.500Z"
+    },
+    {
+      "id": "painPoint:단어의 뜻은 알지만 영어 스펠링을 외우는 데 어려움을 겪음",
+      "type": "painPoint",
+      "text": "단어의 뜻은 알지만 영어 스펠링을 외우는 데 어려움을 겪음",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "rcjx-VhsFDo",
+          "channelTitle": "굿럭영어",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-15T16:07:12.280Z",
+      "lastSeenAt": "2026-11-15T16:07:12.280Z"
+    },
+    {
+      "id": "question:화면 맨 아래쪽에 위치한 단어가 잘 보이지 않는다는 지적",
+      "type": "question",
+      "text": "화면 맨 아래쪽에 위치한 단어가 잘 보이지 않는다는 지적",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "rcjx-VhsFDo",
+          "channelTitle": "굿럭영어",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-15T16:07:12.280Z",
+      "lastSeenAt": "2026-11-15T16:07:12.280Z"
+    },
+    {
+      "id": "vocabulary:투데이",
+      "type": "vocabulary",
+      "text": "투데이",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "rcjx-VhsFDo",
+          "channelTitle": "굿럭영어",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-15T16:07:12.280Z",
+      "lastSeenAt": "2026-11-15T16:07:12.280Z"
+    },
+    {
+      "id": "painPoint:머리로는 아는데 입으로 발음이 잘 나오지 않아 답답해함",
+      "type": "painPoint",
+      "text": "머리로는 아는데 입으로 발음이 잘 나오지 않아 답답해함",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "Tr4mmY1XtsA",
+          "channelTitle": "쑥쑥 영어(에리카)",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-15T16:06:19.615Z",
+      "lastSeenAt": "2026-11-15T16:06:19.615Z"
+    },
+    {
+      "id": "painPoint:알파벳 g가 상황에 따라 다른 소리가 나는 기준 구분을 어려워함",
+      "type": "painPoint",
+      "text": "알파벳 g가 상황에 따라 다른 소리가 나는 기준 구분을 어려워함",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "Tr4mmY1XtsA",
+          "channelTitle": "쑥쑥 영어(에리카)",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-15T16:06:19.615Z",
+      "lastSeenAt": "2026-11-15T16:06:19.615Z"
+    },
+    {
+      "id": "vocabulary:발음기호",
+      "type": "vocabulary",
+      "text": "발음기호",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "Tr4mmY1XtsA",
+          "channelTitle": "쑥쑥 영어(에리카)",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-15T16:06:19.615Z",
+      "lastSeenAt": "2026-11-15T16:06:19.615Z"
+    },
+    {
+      "id": "vocabulary:알파벳 음가",
+      "type": "vocabulary",
+      "text": "알파벳 음가",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "Tr4mmY1XtsA",
+          "channelTitle": "쑥쑥 영어(에리카)",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-15T16:06:19.615Z",
+      "lastSeenAt": "2026-11-15T16:06:19.615Z"
+    },
+    {
+      "id": "question:영단어가 나타나는 속도가 빨라서 직접 생각할 시간이 부족하다는 피드백",
+      "type": "question",
+      "text": "영단어가 나타나는 속도가 빨라서 직접 생각할 시간이 부족하다는 피드백",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "8syHTCdfkkA",
+          "channelTitle": "영어로켓배송",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-15T16:05:28.342Z",
+      "lastSeenAt": "2026-11-15T16:05:28.342Z"
+    },
+    {
+      "id": "vocabulary:식초 단어를 보고 애사비(애플사이다비네거)를 떠올림",
+      "type": "vocabulary",
+      "text": "식초 단어를 보고 애사비(애플사이다비네거)를 떠올림",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "Bxd1XRx25KQ",
+          "channelTitle": "몬스터잉글리쉬_여행영어",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-15T16:03:52.717Z",
+      "lastSeenAt": "2026-11-15T16:03:52.717Z"
+    },
+    {
+      "id": "painPoint:완벽하게 말해야 한다는 강박 때문에 언어 습득이 어렵다는 답답함",
+      "type": "painPoint",
+      "text": "완벽하게 말해야 한다는 강박 때문에 언어 습득이 어렵다는 답답함",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "wgBELecJdjM",
+          "channelTitle": "미쿡영어",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-15T05:25:32.830Z",
+      "lastSeenAt": "2026-11-15T05:25:32.830Z"
+    },
+    {
+      "id": "painPoint:나이가 들어 영어를 접하려니 습득이 잘 안 되고 혼자 독학하기 어렵다는 고민",
+      "type": "painPoint",
+      "text": "나이가 들어 영어를 접하려니 습득이 잘 안 되고 혼자 독학하기 어렵다는 고민",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "wgBELecJdjM",
+          "channelTitle": "미쿡영어",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-15T05:25:32.830Z",
+      "lastSeenAt": "2026-11-15T05:25:32.830Z"
+    },
+    {
+      "id": "vocabulary:학이 아니고 습",
+      "type": "vocabulary",
+      "text": "학이 아니고 습",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "wgBELecJdjM",
+          "channelTitle": "미쿡영어",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-15T05:25:32.830Z",
+      "lastSeenAt": "2026-11-15T05:25:32.830Z"
+    },
+    {
+      "id": "vocabulary:체득, 체화",
+      "type": "vocabulary",
+      "text": "체득, 체화",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "wgBELecJdjM",
+          "channelTitle": "미쿡영어",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-15T05:25:32.830Z",
+      "lastSeenAt": "2026-11-15T05:25:32.830Z"
+    },
+    {
+      "id": "question:동일한 의미를 가진 다른 영문 표현과 호환되는지 확인하고 싶어함",
+      "type": "question",
+      "text": "동일한 의미를 가진 다른 영문 표현과 호환되는지 확인하고 싶어함",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "_xfBa82OAaw",
+          "channelTitle": "이지톡잉글리쉬",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-15T05:25:06.632Z",
+      "lastSeenAt": "2026-11-15T05:25:06.632Z"
+    },
+    {
+      "id": "painPoint:듣기를 할 때 다른 문제를 병행해서 풀면 듣기를 틀리게 되어 힘들었던 경험",
+      "type": "painPoint",
+      "text": "듣기를 할 때 다른 문제를 병행해서 풀면 듣기를 틀리게 되어 힘들었던 경험",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "_9qeS-JJsfk",
+          "channelTitle": "동니버스",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-15T05:24:42.288Z",
+      "lastSeenAt": "2026-11-15T05:24:42.288Z"
+    },
+    {
+      "id": "question:인터뷰 진행자가 특정 지역으로 찾아와 주기를 요청함",
+      "type": "question",
+      "text": "인터뷰 진행자가 특정 지역으로 찾아와 주기를 요청함",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "_9qeS-JJsfk",
+          "channelTitle": "동니버스",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-15T05:24:42.288Z",
+      "lastSeenAt": "2026-11-15T05:24:42.288Z"
+    },
+    {
+      "id": "vocabulary:막귀, 빡집중, 순공",
+      "type": "vocabulary",
+      "text": "막귀, 빡집중, 순공",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "_9qeS-JJsfk",
+          "channelTitle": "동니버스",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-15T05:24:42.288Z",
+      "lastSeenAt": "2026-11-15T05:24:42.288Z"
+    },
+    {
+      "id": "painPoint:오랫동안 영어를 공부해도 발음이나 억양 감각이 쉽게 늘지 않아 답답함을 느낌",
+      "type": "painPoint",
+      "text": "오랫동안 영어를 공부해도 발음이나 억양 감각이 쉽게 늘지 않아 답답함을 느낌",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "Ux_M00VVmEU",
+          "channelTitle": "수키 suekii",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-15T05:24:07.232Z",
+      "lastSeenAt": "2026-11-15T05:24:07.232Z"
+    },
+    {
+      "id": "question:2개월 만에 발음이 이렇게 좋아진 구체적인 공부 방법이나 팁을 공유해달라고 요청함",
+      "type": "question",
+      "text": "2개월 만에 발음이 이렇게 좋아진 구체적인 공부 방법이나 팁을 공유해달라고 요청함",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "Ux_M00VVmEU",
+          "channelTitle": "수키 suekii",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-15T05:24:07.232Z",
+      "lastSeenAt": "2026-11-15T05:24:07.232Z"
+    },
+    {
+      "id": "vocabulary:재능 지리네요, 통과할 때마다 호옭, 영린이",
+      "type": "vocabulary",
+      "text": "재능 지리네요, 통과할 때마다 호옭, 영린이",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "Ux_M00VVmEU",
+          "channelTitle": "수키 suekii",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-15T05:24:07.232Z",
+      "lastSeenAt": "2026-11-15T05:24:07.232Z"
+    },
+    {
+      "id": "vocabulary:where were we",
+      "type": "vocabulary",
+      "text": "where were we",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "G5unshk12zk",
+          "channelTitle": "분더스토리",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-15T05:23:03.086Z",
+      "lastSeenAt": "2026-11-15T05:23:03.086Z"
+    },
+    {
+      "id": "vocabulary:i didn't catch that",
+      "type": "vocabulary",
+      "text": "I didn't catch that",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "_xfBa82OAaw",
+          "channelTitle": "이지톡잉글리쉬",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-15T05:19:55.323Z",
+      "lastSeenAt": "2026-11-15T05:19:55.323Z"
+    },
+    {
+      "id": "vocabulary:i don't get it",
+      "type": "vocabulary",
+      "text": "I don't get it",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "_xfBa82OAaw",
+          "channelTitle": "이지톡잉글리쉬",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-15T05:19:55.323Z",
+      "lastSeenAt": "2026-11-15T05:19:55.323Z"
+    },
+    {
+      "id": "painPoint:토익 점수나 시험 점수는 높은데 실제 영어 말하기는 너무 못해서 괴리감을 느낌",
+      "type": "painPoint",
+      "text": "토익 점수나 시험 점수는 높은데 실제 영어 말하기는 너무 못해서 괴리감을 느낌",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "jeMIRXw-OT8",
+          "channelTitle": "제나쌤 | 영어독학",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-13T16:05:05.846Z",
+      "lastSeenAt": "2026-11-13T16:05:05.846Z"
+    },
+    {
+      "id": "painPoint:ai 도구를 세팅해 놓고도 매일 꾸준히 실행하고 공부하는 것 자체가 가장 어렵고 끈기가 부족함을 토로함",
+      "type": "painPoint",
+      "text": "AI 도구를 세팅해 놓고도 매일 꾸준히 실행하고 공부하는 것 자체가 가장 어렵고 끈기가 부족함을 토로함",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "jeMIRXw-OT8",
+          "channelTitle": "제나쌤 | 영어독학",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-13T16:05:05.846Z",
+      "lastSeenAt": "2026-11-13T16:05:05.846Z"
+    },
+    {
+      "id": "painPoint:무료 계정으로 클로드를 이용할 때 접속량이 많아 '잠시 후 다시 시도해 주세요' 메시지가 뜨며 사용하기 번거로움을 겪음",
+      "type": "painPoint",
+      "text": "무료 계정으로 클로드를 이용할 때 접속량이 많아 '잠시 후 다시 시도해 주세요' 메시지가 뜨며 사용하기 번거로움을 겪음",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "jeMIRXw-OT8",
+          "channelTitle": "제나쌤 | 영어독학",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-13T16:05:05.846Z",
+      "lastSeenAt": "2026-11-13T16:05:05.846Z"
+    },
+    {
+      "id": "question:토익 점수와 스피킹 수준의 차이가 클 때 프롬프트의 레벨 정보를 어떻게 수정해야 할지 구체적인 방법을 물어봄",
+      "type": "question",
+      "text": "토익 점수와 스피킹 수준의 차이가 클 때 프롬프트의 레벨 정보를 어떻게 수정해야 할지 구체적인 방법을 물어봄",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "jeMIRXw-OT8",
+          "channelTitle": "제나쌤 | 영어독학",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-13T16:05:05.846Z",
+      "lastSeenAt": "2026-11-13T16:05:05.846Z"
+    },
+    {
+      "id": "vocabulary:설정을 다 해놓고 막상 실천하지 않는 것을 꼬집는 표현",
+      "type": "vocabulary",
+      "text": "설정을 다 해놓고 막상 실천하지 않는 것을 꼬집는 표현",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "jeMIRXw-OT8",
+          "channelTitle": "제나쌤 | 영어독학",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-13T16:05:05.846Z",
+      "lastSeenAt": "2026-11-13T16:05:05.846Z"
+    },
+    {
+      "id": "vocabulary:ai의 약점 보강과 반복 출제 기능을 콕 집어 부르는 말",
+      "type": "vocabulary",
+      "text": "AI의 약점 보강과 반복 출제 기능을 콕 집어 부르는 말",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "jeMIRXw-OT8",
+          "channelTitle": "제나쌤 | 영어독학",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-13T16:05:05.846Z",
+      "lastSeenAt": "2026-11-13T16:05:05.846Z"
+    },
+    {
+      "id": "painPoint:oval 발음을 원어민식(/oʊvəl/)으로 하지 않고 콩글리시로 발음해 인식이 잘 안 되는 답답함",
+      "type": "painPoint",
+      "text": "Oval 발음을 원어민식(/oʊvəl/)으로 하지 않고 콩글리시로 발음해 인식이 잘 안 되는 답답함",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "w8g6-e9yLP4",
+          "channelTitle": "메리고라운드",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-12T16:04:43.391Z",
+      "lastSeenAt": "2026-11-12T16:04:43.391Z"
+    },
+    {
+      "id": "question:영상에 나온 ar 숏폼 필터 앱의 이름이 무엇인지 궁금해함",
+      "type": "question",
+      "text": "영상에 나온 AR 숏폼 필터 앱의 이름이 무엇인지 궁금해함",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "w8g6-e9yLP4",
+          "channelTitle": "메리고라운드",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-12T16:04:43.391Z",
+      "lastSeenAt": "2026-11-12T16:04:43.391Z"
+    },
+    {
+      "id": "vocabulary:오발",
+      "type": "vocabulary",
+      "text": "오발",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "w8g6-e9yLP4",
+          "channelTitle": "메리고라운드",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-12T16:04:43.391Z",
+      "lastSeenAt": "2026-11-12T16:04:43.391Z"
+    },
+    {
+      "id": "painPoint:천천히 따라 읽어도 발음이 꼬이는데 빠른 속도로 연기하는 것이 대단하고 어렵게 느껴짐",
+      "type": "painPoint",
+      "text": "천천히 따라 읽어도 발음이 꼬이는데 빠른 속도로 연기하는 것이 대단하고 어렵게 느껴짐",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "rhjcr61ngHA",
+          "channelTitle": "덕질러",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-12T16:01:51.322Z",
+      "lastSeenAt": "2026-11-12T16:01:51.322Z"
+    },
+    {
+      "id": "question:영상 속 '모아 최고' 대사가 어떤 맥락인지 의미를 물어봄",
+      "type": "question",
+      "text": "영상 속 '모아 최고' 대사가 어떤 맥락인지 의미를 물어봄",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "rhjcr61ngHA",
+          "channelTitle": "덕질러",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-12T16:01:51.322Z",
+      "lastSeenAt": "2026-11-12T16:01:51.322Z"
+    },
+    {
+      "id": "vocabulary:킬링 포인트",
+      "type": "vocabulary",
+      "text": "킬링 포인트",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "rhjcr61ngHA",
+          "channelTitle": "덕질러",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-12T16:01:51.322Z",
+      "lastSeenAt": "2026-11-12T16:01:51.322Z"
+    },
+    {
+      "id": "vocabulary:극한직업",
+      "type": "vocabulary",
+      "text": "극한직업",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "rhjcr61ngHA",
+          "channelTitle": "덕질러",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-12T16:01:51.322Z",
+      "lastSeenAt": "2026-11-12T16:01:51.322Z"
+    },
+    {
+      "id": "painPoint:회화를 시작하기 전에 단어를 많이 외워야 할지 고민되는 답답함",
+      "type": "painPoint",
+      "text": "회화를 시작하기 전에 단어를 많이 외워야 할지 고민되는 답답함",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "eGh-AmQzqOc",
+          "channelTitle": "engrit = englishstudy + grit",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-12T16:00:52.102Z",
+      "lastSeenAt": "2026-11-12T16:00:52.102Z"
+    },
+    {
+      "id": "question:제목에는 고정댓글에 순위를 적어두었다고 했으나 댓글이 보이지 않거나 추천 앱이 영상에 없다는 아쉬움",
+      "type": "question",
+      "text": "제목에는 고정댓글에 순위를 적어두었다고 했으나 댓글이 보이지 않거나 추천 앱이 영상에 없다는 아쉬움",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "eGh-AmQzqOc",
+          "channelTitle": "engrit = englishstudy + grit",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-12T16:00:52.102Z",
+      "lastSeenAt": "2026-11-12T16:00:52.102Z"
+    },
+    {
+      "id": "question:영상 안에서 명확한 추천 결과를 찾지 못한 시청자의 질문",
+      "type": "question",
+      "text": "영상 안에서 명확한 추천 결과를 찾지 못한 시청자의 질문",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "eGh-AmQzqOc",
+          "channelTitle": "engrit = englishstudy + grit",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-12T16:00:52.102Z",
+      "lastSeenAt": "2026-11-12T16:00:52.102Z"
+    },
+    {
+      "id": "vocabulary:특정 영어 학습 앱 이름을 언급하며 우선순위를 물어보는 표현",
+      "type": "vocabulary",
+      "text": "특정 영어 학습 앱 이름을 언급하며 우선순위를 물어보는 표현",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "eGh-AmQzqOc",
+          "channelTitle": "engrit = englishstudy + grit",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-12T16:00:52.102Z",
+      "lastSeenAt": "2026-11-12T16:00:52.102Z"
+    },
+    {
+      "id": "painPoint:다른 과목에 비해 영어 기초가 너무 부족해서 전체 입시에서 큰 피해를 보고 있다는 답답함",
+      "type": "painPoint",
+      "text": "다른 과목에 비해 영어 기초가 너무 부족해서 전체 입시에서 큰 피해를 보고 있다는 답답함",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "klRk7F5k2TE",
+          "channelTitle": "연세대 수능영어 - 데니스",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-12T11:57:20.217Z",
+      "lastSeenAt": "2026-11-12T11:57:20.217Z"
+    },
+    {
+      "id": "painPoint:단어를 아무리 외워도 다음 날 까먹고 문제나 리스닝도 전혀 풀 수 없다는 어려움",
+      "type": "painPoint",
+      "text": "단어를 아무리 외워도 다음 날 까먹고 문제나 리스닝도 전혀 풀 수 없다는 어려움",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "klRk7F5k2TE",
+          "channelTitle": "연세대 수능영어 - 데니스",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-12T11:57:20.217Z",
+      "lastSeenAt": "2026-11-12T11:57:20.217Z"
+    },
+    {
+      "id": "question:영어 알파벳이나 읽기조차 못 하는 수준이어도 단어 암기부터 바로 시작해야 하는지 질문함",
+      "type": "question",
+      "text": "영어 알파벳이나 읽기조차 못 하는 수준이어도 단어 암기부터 바로 시작해야 하는지 질문함",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "klRk7F5k2TE",
+          "channelTitle": "연세대 수능영어 - 데니스",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-12T11:57:20.217Z",
+      "lastSeenAt": "2026-11-12T11:57:20.217Z"
+    },
+    {
+      "id": "question:단어 암기 이후에는 어떤 단계의 교재나 공부를 이어가야 하는지 추천을 구함",
+      "type": "question",
+      "text": "단어 암기 이후에는 어떤 단계의 교재나 공부를 이어가야 하는지 추천을 구함",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "klRk7F5k2TE",
+          "channelTitle": "연세대 수능영어 - 데니스",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-12T11:57:20.217Z",
+      "lastSeenAt": "2026-11-12T11:57:20.217Z"
+    },
+    {
+      "id": "vocabulary:성적이 심각하게 하락했거나 기초가 완전히 무너졌음을 뜻하는 표현",
+      "type": "vocabulary",
+      "text": "성적이 심각하게 하락했거나 기초가 완전히 무너졌음을 뜻하는 표현",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "klRk7F5k2TE",
+          "channelTitle": "연세대 수능영어 - 데니스",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-12T11:57:20.217Z",
+      "lastSeenAt": "2026-11-12T11:57:20.217Z"
+    },
+    {
+      "id": "vocabulary:영어를 읽는 기본적인 방법조차 알지 못하는 초보 상태를 나타내는 말",
+      "type": "vocabulary",
+      "text": "영어를 읽는 기본적인 방법조차 알지 못하는 초보 상태를 나타내는 말",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "klRk7F5k2TE",
+          "channelTitle": "연세대 수능영어 - 데니스",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-12T11:57:20.217Z",
+      "lastSeenAt": "2026-11-12T11:57:20.217Z"
+    },
+    {
+      "id": "vocabulary:오발탄 발음",
+      "type": "vocabulary",
+      "text": "오발탄 발음",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "w8g6-e9yLP4",
+          "channelTitle": "메리고라운드",
+          "sourceType": "outlierComment"
+        }
+      ],
+      "firstSeenAt": "2026-11-12T06:35:50.409Z",
+      "lastSeenAt": "2026-11-12T06:35:50.409Z"
+    }
+  ]
+}

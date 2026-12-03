@@ -1,0 +1,108 @@
+{
+  "videoId": "8syHTCdfkkA",
+  "matchedKeyword": "",
+  "sourceTag": "이관핵심(3배↑)",
+  "migratedFrom": "outlier-reports",
+  "format": "쇼츠",
+  "title": "time이 들어간 영어단어 01🌈 | 영단어-반복음절로 쉽게 기억하기 #영어단어 #영단어외우기 #영어공부 #기초영어 #영어듣기 #영단어암기 #반복영어 #반복음절 #shorts",
+  "channelId": "UCdDmuWIMyI2gDFxxi8dGcZA",
+  "channelTitle": "영어로켓배송",
+  "publishedAt": "2024-09-23T10:00:09Z",
+  "durationSec": 34,
+  "stats": {
+    "viewCount": 245732,
+    "likeCount": 4064,
+    "commentCount": 25
+  },
+  "ratio": {
+    "outlierRatio": 206.58,
+    "ratioMethod": "legacy-outlier-report",
+    "ratioStatus": "ok",
+    "peerMedianViews": null
+  },
+  "pacing": {
+    "count": 0,
+    "medianGapSeconds": null,
+    "perMinute": 0,
+    "times": [],
+    "source": "ffmpeg 장면 전환 감지(코드)"
+  },
+  "adTier": "clean",
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "time이 들어간 영단어를 반복 음절 구조로 쉽게 외울 수 있다고 안내함",
+        "why": "제목에서 밝힌 time 관련 영단어 목록의 본문 화면을 그래픽으로 보여줌",
+        "quote": "time이 들어간 영어단어 01🌈 | 영단어-반복음절로 쉽게 기억하기 #영어단어 #영단어외우기 #영어공부 #기초영어 #영어듣기 #영단어암기 #반복영어 #반복음절 #shorts"
+      },
+      "descriptionPattern": {
+        "structure": "",
+        "tags": [],
+        "quote": ""
+      },
+      "synergy": "제목에서 밝힌 time 관련 영단어 목록의 본문 화면을 그래픽으로 보여줌"
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "한국어 단어 뜻이 음성으로 먼저 나온 뒤 Anytime, Sometime, Lifetime, Overtime 단어가 시각 텍스트와 음성 발음으로 순서대로 나옴",
+        "quote": ""
+      },
+      "curiosityOpenClose": {
+        "what": "time이 포함된 주요 영단어 7개를 순차적으로 외울 수 있도록 명확한 리스트 형태를 제시함",
+        "quote": ""
+      },
+      "flow": [
+        {
+          "start": 0,
+          "end": 5,
+          "what": "'언제든지' 뜻과 Anytime 단어 및 발음 제시",
+          "quote": ""
+        },
+        {
+          "start": 5,
+          "end": 9,
+          "what": "'언젠가' 뜻과 Sometime 단어 및 발음 제시",
+          "quote": ""
+        },
+        {
+          "start": 9,
+          "end": 14,
+          "what": "'일생/평생' 뜻과 Lifetime 단어 및 발음 제시",
+          "quote": ""
+        },
+        {
+          "start": 14,
+          "end": 19,
+          "what": "'초과근무' 뜻과 Overtime 단어 및 발음 제시",
+          "quote": ""
+        },
+        {
+          "start": 19,
+          "end": 24,
+          "what": "'취침시간' 뜻과 Bedtime 단어 및 발음 제시",
+          "quote": ""
+        },
+        {
+          "start": 24,
+          "end": 28,
+          "what": "'여가 시간' 뜻과 Spare time 단어 및 발음 제시",
+          "quote": ""
+        },
+        {
+          "start": 28,
+          "end": 34,
+          "what": "'휴식 시간' 뜻과 Break time 단어 및 발음 제시 후 화면 줌아웃 마무리",
+          "quote": ""
+        }
+      ]
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-11-15T16:05:28.325Z"
+}

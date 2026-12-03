@@ -1,0 +1,157 @@
+{
+  "videoId": "huqNK3Mq03M",
+  "matchedKeyword": "",
+  "sourceTag": "이관핵심(3배↑)",
+  "migratedFrom": "outlier-reports",
+  "format": "롱폼",
+  "title": "중급 영어단어 -  숙어 30개 (5)",
+  "channelId": "UC_bOHVqKR_fLAQ6IXJk28WQ",
+  "channelTitle": "영회술법",
+  "publishedAt": "2026-09-28T08:00:37Z",
+  "durationSec": 1312,
+  "stats": {
+    "viewCount": 41899,
+    "likeCount": 385,
+    "commentCount": 1
+  },
+  "ratio": {
+    "outlierRatio": 29.4,
+    "ratioMethod": "legacy-outlier-report",
+    "ratioStatus": "ok",
+    "peerMedianViews": null
+  },
+  "pacing": {
+    "count": 0,
+    "medianGapSeconds": null,
+    "perMinute": 0,
+    "times": [],
+    "source": "ffmpeg 장면 전환 감지(코드)"
+  },
+  "adTier": "clean",
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "중급 영어단어 숙어 30개를 배울 수 있다고 안내한다",
+        "why": "썸네일과 제목 모두 '중급 영어단어'와 '숙어 30개(5)'라는 핵심 정보를 그대로 반복한다.",
+        "quote": "중급 영어단어 -  숙어 30개 (5)"
+      },
+      "descriptionPattern": {
+        "structure": "중급 영어단어 숙어 30개(5) man to man step by step time after time arm in arm sink or swim back and forth",
+        "tags": [],
+        "quote": ""
+      },
+      "synergy": "썸네일과 제목 모두 '중급 영어단어'와 '숙어 30개(5)'라는 핵심 정보를 그대로 반복한다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "하늘색 테두리의 화면 위에 숫자 '1'과 빨간색 한국어 의미, 검은색 영어 표현, 초록색 발음 표기가 나타나고 음성과 함께 원어민 발음이 반복 재생된다.",
+        "quote": "일 대 일로, 개인 대 개인 man to man 맨 투 맨"
+      },
+      "curiosityOpenClose": {
+        "what": "화면 전환과 함께 일상적인 영어 숙어 표현을 차례대로 익힐 수 있도록 구성되어 계속 보게 된다.",
+        "quote": ""
+      },
+      "flow": [
+        {
+          "start": 0,
+          "end": 11,
+          "what": "첫 번째 숙어 man to man을 의미, 영어, 발음 순으로 보여주고 들려준다",
+          "quote": "일 대 일로, 개인 대 개인 man to man 맨 투 맨",
+          "quoteVerified": false
+        },
+        {
+          "start": 12,
+          "end": 26,
+          "what": "두 번째 숙어 face to face를 화면에 띄우고 반복 재생한다",
+          "quote": "얼굴을 맞대고 face to face 페이스 투 페이스",
+          "quoteVerified": false
+        },
+        {
+          "start": 27,
+          "end": 38,
+          "what": "세 번째 숙어 one to one을 화면에 띄우고 반복 재생한다",
+          "quote": "일 대 일 one to one 원 투 원",
+          "quoteVerified": false
+        },
+        {
+          "start": 39,
+          "end": 55,
+          "what": "네 번째 숙어 person to person을 화면에 띄우고 반복 재생한다",
+          "quote": "사람 대 사람, 직접 만나는 person to person 펄슨 투 펄슨",
+          "quoteVerified": false
+        },
+        {
+          "start": 56,
+          "end": 107,
+          "what": "다섯 번째 숙어 day by day를 화면에 띄우고 반복 재생한다",
+          "quote": "나날이 day by day 데이 바이 데이",
+          "quoteVerified": false
+        },
+        {
+          "start": 108,
+          "end": 120,
+          "what": "여섯 번째 숙어 one by one을 화면에 띄우고 반복 재생한다",
+          "quote": "하나씩, 한 명씩 one by one 원 바이 원",
+          "quoteVerified": false
+        },
+        {
+          "start": 121,
+          "end": 134,
+          "what": "일곱 번째 숙어 side by side를 화면에 띄우고 반복 재생한다",
+          "quote": "옆으로 나란히 side by side 사이드 바이 사이드",
+          "quoteVerified": false
+        },
+        {
+          "start": 135,
+          "end": 148,
+          "what": "여덟 번째 숙어 step by step을 화면에 띄우고 반복 재생한다",
+          "quote": "한 발 한 발씩 step by step 스텝 바이 스텝",
+          "quoteVerified": false
+        },
+        {
+          "start": 149,
+          "end": 204,
+          "what": "아홉 번째 숙어 case by case를 화면에 띄우고 반복 재생한다",
+          "quote": "사례별로 case by case 케이스 바이 케이스",
+          "quoteVerified": false
+        },
+        {
+          "start": 205,
+          "end": 217,
+          "what": "열 번째 숙어 little by little을 화면에 띄우고 반복 재생한다",
+          "quote": "조금씩 little by little 리틀 바이 리틀",
+          "quoteVerified": false
+        },
+        {
+          "start": 218,
+          "end": 232,
+          "what": "열한 번째 숙어 day after day를 화면에 띄우고 반복 재생한다",
+          "quote": "매일 매일(싫증, 짜증) day after day 데이 애프터 데이",
+          "quoteVerified": false
+        },
+        {
+          "start": 233,
+          "end": 247,
+          "what": "열두 번째 숙어 time after time을 화면에 띄우고 반복 재생한다",
+          "quote": "몇 번이고 반복해서 time after time 타임 애프터 타임",
+          "quoteVerified": false
+        },
+        {
+          "start": 248,
+          "end": 300,
+          "what": "열세 번째 숙어 arm in arm을 화면에 띄우고 반복 재생한다",
+          "quote": "둘이 팔장을 끼고 arm in arm 암 인 암",
+          "quoteVerified": false
+        }
+      ]
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-11-29T16:13:21.056Z"
+}

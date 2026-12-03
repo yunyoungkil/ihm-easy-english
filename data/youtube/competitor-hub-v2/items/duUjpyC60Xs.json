@@ -1,0 +1,94 @@
+{
+  "videoId": "duUjpyC60Xs",
+  "matchedKeyword": "",
+  "sourceTag": "이관핵심(3배↑)",
+  "migratedFrom": "outlier-reports",
+  "format": "롱폼",
+  "title": "50만명이 시청한! 영어 읽는 법 2편 (카멜레온 모음 & 자음뭉치)",
+  "channelId": "UC52RQtmlcTIb7Dg_L4cdnBw",
+  "channelTitle": "9988영어",
+  "publishedAt": "2026-10-25T03:30:03Z",
+  "durationSec": 4554,
+  "stats": {
+    "viewCount": 36146,
+    "likeCount": 691,
+    "commentCount": 57
+  },
+  "ratio": {
+    "outlierRatio": 40.94,
+    "ratioMethod": "legacy-outlier-report",
+    "ratioStatus": "ok",
+    "peerMedianViews": null
+  },
+  "pacing": {
+    "count": 0,
+    "medianGapSeconds": null,
+    "perMinute": 0,
+    "times": [],
+    "source": "ffmpeg 장면 전환 감지(코드)"
+  },
+  "adTier": "clean",
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "50만 명이 시청했다는 숫자로 신뢰감을 주고 '카멜레온 모음 & 자음뭉치'라는 독창적인 비법 키워드를 제시해 호기심을 유발함.",
+        "why": "썸네일은 '영어 간판 메뉴 읽는 법 2편'이라는 핵심 핵심 주제를 보여주고, 제목에는 조회수(50만명)와 세부 학습 내용(카멜레온 모음 & 자음뭉치) 정보를 보완함.",
+        "quote": "50만명이 시청한! 영어 읽는 법 2편 (카멜레온 모음 & 자음뭉치)"
+      },
+      "descriptionPattern": {
+        "structure": "영어 간판 메뉴 읽는 법 2편",
+        "tags": [],
+        "quote": ""
+      },
+      "synergy": "썸네일은 '영어 간판 메뉴 읽는 법 2편'이라는 핵심 핵심 주제를 보여주고, 제목에는 조회수(50만명)와 세부 학습 내용(카멜레온 모음 & 자음뭉치) 정보를 보완함."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "나무 나이테 배경 위로 '영어 간판 읽는 법 1편'을 본 수십만 시청자에 대한 감사 인사를 차분한 톤으로 전함.",
+        "quote": "수십만 명에 이르는 많은 분들이 영어 간판 읽는 법 1편을 보하셨어요. 1편을 통해서 영어를 읽을 수 있게 됐다.라고 하셔서 진심으로 기쁘고 감사한 마음입니다."
+      },
+      "curiosityOpenClose": {
+        "what": "영어 울렁증을 해소하고 더 잘 읽을 수 있도록 준비한 2편 강의의 시작을 알림.",
+        "quote": ""
+      },
+      "flow": [
+        {
+          "start": 0,
+          "end": 33,
+          "what": "1편 시청 성과에 대한 감사 인사 및 2편 강의 시작 안내",
+          "quote": "수십만 명에 이르는 많은 분들이 영어 간판 읽는 법 1편을 보하셨어요.",
+          "quoteVerified": false
+        },
+        {
+          "start": 33,
+          "end": 136,
+          "what": "1편에서 배운 파닉스 기본 규칙(모음=박자, 자음=초성/받침/으 소리) 요약 복습",
+          "quote": "1편에서 다룬 영어 규칙들 빠르게 되짚어 볼게요.",
+          "quoteVerified": true
+        },
+        {
+          "start": 136,
+          "end": 215,
+          "what": "간판 읽기 실습 1: KIA(기아) 단어의 모음과 자음 분해 및 발음 조합",
+          "quote": "KIA 기아자동차 판매점이나 수리점 간판에서 보셨죠?",
+          "quoteVerified": true
+        },
+        {
+          "start": 216,
+          "end": 300,
+          "what": "간판 읽기 실습 2: cafe(카페) 단어의 모음과 자음 분해 및 발음 조합",
+          "quote": "C A F E 크고 작은 커피숍 간판에서 자주 보셨죠?",
+          "quoteVerified": false
+        }
+      ]
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-11-18T04:13:21.808Z"
+}

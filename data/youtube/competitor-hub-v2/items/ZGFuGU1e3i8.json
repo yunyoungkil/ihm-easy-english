@@ -1,0 +1,89 @@
+{
+  "videoId": "ZGFuGU1e3i8",
+  "matchedKeyword": "",
+  "sourceTag": "이관핵심(3배↑)",
+  "migratedFrom": "outlier-reports",
+  "format": "롱폼",
+  "title": "[영어동요모음] 파닉스송 A부터 Z까지 총 27곡 | 20분 연속듣기 | 계속 듣는 동요 메들리 ♪인기동요 | 신나는 영어동요모음 | 영어동요연속듣기#영어동요#phonics#파닉스",
+  "channelId": "UCvjr8jXW6oo-l_FQ7YtY4aA",
+  "channelTitle": "웅진빅박스",
+  "publishedAt": "2019-07-10T05:00:03Z",
+  "durationSec": 1177,
+  "stats": {
+    "viewCount": 2210701,
+    "likeCount": 11290,
+    "commentCount": 0
+  },
+  "ratio": {
+    "outlierRatio": 145.24,
+    "ratioMethod": "legacy-outlier-report",
+    "ratioStatus": "ok",
+    "peerMedianViews": null
+  },
+  "pacing": {
+    "count": 18,
+    "medianGapSeconds": 8,
+    "perMinute": 3.6,
+    "source": "AI가 적은 화면 변화(영상을 못 받아 대신 씀)"
+  },
+  "adTier": "clean",
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "A부터 Z까지 27곡의 파닉스 동요를 20분 동안 연속으로 들려준다고 강조하여 지속적인 영어 동요 연속 재생을 원하는 시청자의 클릭을 유도함.",
+        "why": "썸네일의 '20분 파닉스영어동요' 문구와 제목의 '20분 연속듣기' 및 '파닉스송 A부터 Z까지'가 핵심 콘텐츠 정보를 동일하게 전달함.",
+        "quote": "[영어동요모음] 파닉스송 A부터 Z까지 총 27곡 | 20분 연속듣기 | 계속 듣는 동요 메들리 ♪인기동요 | 신나는 영어동요모음 | 영어동요연속듣기#영어동요#phonics#파닉스"
+      },
+      "descriptionPattern": {
+        "structure": "웅진빅박스 20분 차근차근 Phonics 파닉스영어동요",
+        "tags": [],
+        "quote": ""
+      },
+      "synergy": "썸네일의 '20분 파닉스영어동요' 문구와 제목의 '20분 연속듣기' 및 '파닉스송 A부터 Z까지'가 핵심 콘텐츠 정보를 동일하게 전달함."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "웅진빅박스 로고 화면이 나온 뒤 'a를 알아봐요!' 타이틀 그래픽이 나타나고, 노란 배경에서 알파벳 'a'의 발음 챈트와 함께 단어 'ant'가 시각적으로 표시됨.",
+        "quote": ""
+      },
+      "curiosityOpenClose": {
+        "what": "경쾌한 챈트 리듬과 알록달록한 자막 및 그림을 배치하여 알파벳 소리와 단어를 지속적으로 흥미롭게 따라 부르도록 만듦.",
+        "quote": ""
+      },
+      "flow": [
+        {
+          "start": 0,
+          "end": 51,
+          "what": "알파벳 a의 대표 소리값과 관련 단어(ant, apple, alligator) 챈트 학습 및 2단계 시각적 복습 진행",
+          "quote": ""
+        },
+        {
+          "start": 52,
+          "end": 136,
+          "what": "알파벳 b의 대표 소리값과 관련 단어(bear, ball, bug) 챈트 학습 및 2단계 시각적 복습 진행",
+          "quote": ""
+        },
+        {
+          "start": 137,
+          "end": 222,
+          "what": "알파벳 c의 대표 소리값과 관련 단어(cat, cake, cup) 챈트 학습 및 2단계 시각적 복습 진행",
+          "quote": ""
+        },
+        {
+          "start": 223,
+          "end": 305,
+          "what": "알파벳 d의 대표 소리값과 관련 단어(dog, duck, doll) 챈트 학습 및 2단계 시각적 복습 진행",
+          "quote": ""
+        }
+      ]
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-11-12T16:05:52.528Z"
+}

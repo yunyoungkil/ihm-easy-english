@@ -1,0 +1,108 @@
+{
+  "videoId": "KbNTuH4C9Po",
+  "matchedKeyword": "",
+  "sourceTag": "이관핵심(3배↑)",
+  "migratedFrom": "outlier-reports",
+  "format": "쇼츠",
+  "title": "~away 영어구동사 쉽게 기억하기 | 영어어휘 익히기 | 영어단어 암기 | 영어회화 #koreanlanguage #koreanspeaking #영어단어",
+  "channelId": "UCioUyF-AZnV4uOnYc_Q6LQA",
+  "channelTitle": "시니어 흘려듣는 영어",
+  "publishedAt": "2025-02-17T02:15:45Z",
+  "durationSec": 26,
+  "stats": {
+    "viewCount": 1034870,
+    "likeCount": 7795,
+    "commentCount": 18
+  },
+  "ratio": {
+    "outlierRatio": 70.86,
+    "ratioMethod": "legacy-outlier-report",
+    "ratioStatus": "ok",
+    "peerMedianViews": null
+  },
+  "pacing": {
+    "count": 0,
+    "medianGapSeconds": null,
+    "perMinute": 0,
+    "times": [],
+    "source": "ffmpeg 장면 전환 감지(코드)"
+  },
+  "adTier": "clean",
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "~away 표현을 쉽게 기억하고 어휘와 단어를 암기해 회화에 쓸 수 있도록 해 준다고 약속합니다.",
+        "why": "썸네일은 화면에 나오는 구동사 목록 전체를 미리 보여 주고, 제목은 '영어구동사 쉽게 기억하기'와 같이 학습 목적을 설명합니다.",
+        "quote": "~away 영어구동사 쉽게 기억하기 | 영어어휘 익히기 | 영어단어 암기 | 영어회화 #koreanlanguage #koreanspeaking #영어단어"
+      },
+      "descriptionPattern": {
+        "structure": "~away 가져가다 take away 버리다 throw away 멀리하다 keep away 나눠주다 give away 도망가다 run away 사라지다 fade away",
+        "tags": [],
+        "quote": ""
+      },
+      "synergy": "썸네일은 화면에 나오는 구동사 목록 전체를 미리 보여 주고, 제목은 '영어구동사 쉽게 기억하기'와 같이 학습 목적을 설명합니다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "'가져가다 take away', '버리다 throw away', '멀리하다 keep away', '나눠주다 give away'까지 네 가지 away 구동사의 뜻과 영어 단어, 발음을 차례대로 보여 주고 들려줍니다.",
+        "quote": "가져가다 take away 버리다 throw away 멀리하다 keep away 나눠주다 give away"
+      },
+      "curiosityOpenClose": {
+        "what": "화면 왼쪽의 한국어 뜻을 보고 오른쪽에 어떤 영어 단어가 빈칸을 채울지 호기심을 느끼게 만듭니다.",
+        "quote": ""
+      },
+      "flow": [
+        {
+          "start": 0,
+          "end": 2,
+          "what": "'가져가다'에 해당하는 'take away'를 보여 주고 발음을 들려줍니다.",
+          "quote": "가져가다 take away",
+          "quoteVerified": false
+        },
+        {
+          "start": 3,
+          "end": 6,
+          "what": "'버리다'에 해당하는 'throw away'를 보여 주고 발음을 들려줍니다.",
+          "quote": "버리다 throw away",
+          "quoteVerified": true
+        },
+        {
+          "start": 7,
+          "end": 10,
+          "what": "'멀리하다'에 해당하는 'keep away'를 보여 주고 발음을 들려줍니다.",
+          "quote": "멀리하다 keep away",
+          "quoteVerified": false
+        },
+        {
+          "start": 12,
+          "end": 15,
+          "what": "'나눠주다'에 해당하는 'give away'를 보여 주고 발음을 들려줍니다.",
+          "quote": "나눠주다 give away",
+          "quoteVerified": false
+        },
+        {
+          "start": 16,
+          "end": 19,
+          "what": "'도망가다'에 해당하는 'run away'를 보여 주고 발음을 들려줍니다.",
+          "quote": "도망가다 run away",
+          "quoteVerified": true
+        },
+        {
+          "start": 20,
+          "end": 26,
+          "what": "'사라지다'에 해당하는 'fade away'를 보여 주고 발음을 들려줍니다.",
+          "quote": "사라지다 fade away",
+          "quoteVerified": true
+        }
+      ]
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-11-17T09:16:20.913Z"
+}

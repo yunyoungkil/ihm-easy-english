@@ -1,0 +1,106 @@
+{
+  "videoId": "4cBa8D9P96I",
+  "matchedKeyword": "",
+  "sourceTag": "이관핵심(3배↑)",
+  "migratedFrom": "outlier-reports",
+  "format": "롱폼",
+  "title": "영어 리스닝 규칙 3가지를 알아야 들립니다! 리스닝이 힘드신분들은 꼭 보세요.",
+  "channelId": "UCueImoAsV8idO83PK0BDx5A",
+  "channelTitle": "JJEnglish101",
+  "publishedAt": "2025-02-19T07:00:38Z",
+  "durationSec": 1038,
+  "stats": {
+    "viewCount": 400580,
+    "likeCount": 11877,
+    "commentCount": 418
+  },
+  "ratio": {
+    "outlierRatio": 155.17,
+    "ratioMethod": "legacy-outlier-report",
+    "ratioStatus": "ok",
+    "peerMedianViews": null
+  },
+  "pacing": {
+    "count": 4,
+    "medianGapSeconds": 53,
+    "perMinute": 0.8,
+    "times": [
+      107.5,
+      165.1,
+      218.1,
+      265
+    ],
+    "source": "ffmpeg 장면 전환 감지(코드)"
+  },
+  "adTier": "clean",
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "영어 리스닝 규칙 3가지를 명확한 숫자로 제시하고, 리스닝이 힘든 시청자의 문제를 해결해 주겠다고 약속함.",
+        "why": "제목은 규칙 3가지와 대상(힘든 사람)을 제시하고, 썸네일은 '반복듣기만으론 안 된다'는 경고와 강사 경력을 추가하여 전문성과 신뢰감을 보탬.",
+        "quote": "영어 리스닝 규칙 3가지를 알아야 들립니다! 리스닝이 힘드신분들은 꼭 보세요."
+      },
+      "descriptionPattern": {
+        "structure": "영어귀뚫기 3가지 규칙 (전)강남해커스 IELTS 리스닝 전담강사 반복듣기로만 귀 안뚫려요, 공부순서 딱정해드림",
+        "tags": [],
+        "quote": ""
+      },
+      "synergy": "제목은 규칙 3가지와 대상(힘든 사람)을 제시하고, 썸네일은 '반복듣기만으론 안 된다'는 경고와 강사 경력을 추가하여 전문성과 신뢰감을 보탬."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "화자가 영어 듣기가 안 돼 답답함과 자괴감을 느낀 적이 있는지 묻고, 자신이 듣기 때문에 흘린 눈물이 3리터는 될 것이라며 경험담을 시작함.",
+        "quote": "여러분 영어 듣기가 안 돼서 막 너무 답답하고 자괴감까지든 적 있으신가요 저는요 듣기 때문에 흘린 눈물이 한 3리는 될 것 같습니다"
+      },
+      "curiosityOpenClose": {
+        "what": "영어 듣기 때문에 겪은 뼈아픈 시련 경험담에 공감하게 만들고, 이를 극복하고 귀가 뚫리게 된 3가지 핵심 포인트를 공개하겠다고 예고함.",
+        "quote": ""
+      },
+      "flow": [
+        {
+          "start": 0,
+          "end": 71,
+          "what": "영어 듣기가 안 돼서 눈물 흘렸던 3가지 경험담(캐나다 모임 소외, 대학 수업 필기 불가, IELTS 만점 압박) 고백",
+          "quote": "여러분 영어 듣기가 안 돼서 막 너무 답답하고 자괴감까지든 적 있으신가요",
+          "quoteVerified": true
+        },
+        {
+          "start": 72,
+          "end": 107,
+          "what": "듣기 문제 극복(IELTS 만점, 해커스 강사) 성과 및 오늘 강의할 3가지 포인트 안내",
+          "quote": "우선 아트 리스닝 만점 받았고요 그리고 대학 졸업도 잘했습니다",
+          "quoteVerified": true
+        },
+        {
+          "start": 108,
+          "end": 164,
+          "what": "첫 번째 포인트: 앞에서부터 차례대로 이해하는 실전 해석 습관 들이기 설명",
+          "quote": "첫 번째! 실전 해석 습관들이기 이게 무슨 말이냐 문장을 앞에서부터 차례 차례대로 읽으며 이해하는 습관을 들이셔야 돼요",
+          "quoteVerified": false
+        },
+        {
+          "start": 165,
+          "end": 244,
+          "what": "프렌즈 미드 예시 문장 청취 및 앞에서부터 순서대로 해석하는 방식 시연",
+          "quote": "자 그럼 예를 들어볼까요? 한번 들어보세요",
+          "quoteVerified": false
+        },
+        {
+          "start": 245,
+          "end": 300,
+          "what": "두 번째 포인트: 연음 학습의 필요성과 대표 연음 법칙 안내 시작",
+          "quote": "자 두 번째 리스닝에 꼭 필요한 포인트 연음학습입니다",
+          "quoteVerified": false
+        }
+      ]
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-11-16T16:08:25.482Z"
+}

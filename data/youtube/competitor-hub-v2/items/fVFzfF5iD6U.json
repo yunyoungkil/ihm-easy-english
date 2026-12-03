@@ -1,0 +1,94 @@
+{
+  "videoId": "fVFzfF5iD6U",
+  "matchedKeyword": "",
+  "sourceTag": "이관핵심(3배↑)",
+  "migratedFrom": "outlier-reports",
+  "format": "쇼츠",
+  "title": "영국인도 발음하기 어려워하는 영어 단어",
+  "channelId": "UCAqesRjY3iCCz5D7UyPTNsg",
+  "channelTitle": "유재미in영어",
+  "publishedAt": "2026-10-05T02:00:27Z",
+  "durationSec": 43,
+  "stats": {
+    "viewCount": 4968724,
+    "likeCount": 99515,
+    "commentCount": 289
+  },
+  "ratio": {
+    "outlierRatio": 88.63,
+    "ratioMethod": "legacy-outlier-report",
+    "ratioStatus": "ok",
+    "peerMedianViews": null
+  },
+  "pacing": {
+    "count": 0,
+    "medianGapSeconds": null,
+    "perMinute": 0,
+    "times": [],
+    "source": "ffmpeg 장면 전환 감지(코드)"
+  },
+  "adTier": "clean",
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "영어 발음에 대한 궁금증과 호기심을 유발함",
+        "why": "썸네일 글자와 제목이 동일한 문구를 반복함",
+        "quote": "영국인도 어려워하는 미국의 R 발음"
+      },
+      "descriptionPattern": {
+        "structure": "영국인도 어려워하는 미국의 R 발음",
+        "tags": [],
+        "quote": ""
+      },
+      "synergy": "썸네일 글자와 제목이 동일한 문구를 반복함"
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "밀리 바비 브라운이 영국식, 호주식, 미국식 억양의 발성 위치 차이를 설명한 뒤, 미국식 억양에서 R 발음이 들어가는 단어를 말하기 어려워하는 상황을 보여줌",
+        "quote": "My English accent is in the back of my throat. The Australian accent's in the middle, and the American accent's all in your mouth. And so, that's how I am able to determine what part of my throat I need to use in order to do an accent. There's a word in an American accent that I cannot say. What was it? I was doing it the other day. Anything with an R is really hard."
+      },
+      "curiosityOpenClose": {
+        "what": "영국 배우가 미국식 R 발음을 어려워하며 직접 발음해보려는 호기심 유발 상황을 제시함",
+        "quote": ""
+      },
+      "flow": [
+        {
+          "start": 0,
+          "end": 3,
+          "what": "영국식과 호주식 억양의 발성 위치를 설명함",
+          "quote": "My English accent is in the back of my throat. The Australian accent's in the middle,",
+          "quoteVerified": true
+        },
+        {
+          "start": 4,
+          "end": 13,
+          "what": "미국식 억양은 입 전체를 사용하며 억양에 따라 목의 어느 부분을 쓸지 결정한다고 설명함",
+          "quote": "and the American accent's all in your mouth. And so, that's how I am able to determine what part of my throat I need to use in order to do an accent.",
+          "quoteVerified": true
+        },
+        {
+          "start": 14,
+          "end": 28,
+          "what": "미국식 억양에서 R 발음이 들어가는 단어를 말하기 어려워하며 'worrying' 발음을 시도함",
+          "quote": "There's a word in an American accent that I cannot say. What was it? I was doing it the other day. Anything with an R is really hard. Like, I'm worrying about you. Worry. I'm worrying. Can't even say it. Worrying. Worrying.",
+          "quoteVerified": false
+        },
+        {
+          "start": 29,
+          "end": 43,
+          "what": "마침내 'girlfriend'라는 단어를 떠올리고 'girl' 발음의 어려움을 직접 시연함",
+          "quote": "Girlfriend. That's it. Girlfriend. Girlfriend. How difficult? Girl friend. Friend is easy. It's the girl. Girl. That's how I feel like people say it. Whereas I'm like, \"Girlfriend.\"",
+          "quoteVerified": true
+        }
+      ]
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-11-30T16:12:23.284Z"
+}

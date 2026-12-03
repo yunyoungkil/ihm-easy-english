@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "note": "썸네일 사례집 새벽 자동 수집용 이웃 분야 개인·팀 유튜버 채널 목록(한국 15 + 해외 5, 75:25 비율) 및 실패 쿨다운 기록(방송국·언론·음원·영화사·게임 제외).",
   "channels": [
     {
@@ -50,14 +50,14 @@
       "title": "닥터프렌즈",
       "genre": "건강·의학",
       "region": "kr",
-      "lastScannedAt": null
+      "lastScannedAt": "2026-12-03T16:01:14.136Z"
     },
     {
       "channelId": "UCMFk5S7g5DY-CZNVh_Kyz_A",
       "title": "약사가 들려주는 약 이야기",
       "genre": "건강·약학",
       "region": "kr",
-      "lastScannedAt": null
+      "lastScannedAt": "2026-12-03T16:01:14.136Z"
     },
     {
       "channelId": "UCedNxnMK3b2-_hzqLyo4stg",

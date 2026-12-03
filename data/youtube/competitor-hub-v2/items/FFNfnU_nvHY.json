@@ -1,0 +1,114 @@
+{
+  "videoId": "FFNfnU_nvHY",
+  "matchedKeyword": "",
+  "sourceTag": "이관핵심(3배↑)",
+  "migratedFrom": "outlier-reports",
+  "format": "롱폼",
+  "title": "영어에서 가장 중요한 발음규칙 15개 -16~50번은 아이원발(이근철tv)에서 들으세요!",
+  "channelId": "UCoGnmCofKnEWH4IIjFEJMEw",
+  "channelTitle": "MagicEnglish 이근철의 마법영어",
+  "publishedAt": "2021-01-04T03:00:01Z",
+  "durationSec": 3578,
+  "stats": {
+    "viewCount": 411895,
+    "likeCount": 9515,
+    "commentCount": 230
+  },
+  "ratio": {
+    "outlierRatio": 41.2,
+    "ratioMethod": "legacy-outlier-report",
+    "ratioStatus": "ok",
+    "peerMedianViews": null
+  },
+  "pacing": {
+    "count": 18,
+    "medianGapSeconds": 0.1,
+    "perMinute": 3.6,
+    "times": [
+      0.1,
+      0.3,
+      0.4,
+      0.4,
+      0.5,
+      1.3,
+      1.4,
+      1.5,
+      1.6,
+      50.1,
+      50.2,
+      50.3,
+      50.4,
+      50.5,
+      50.6,
+      51.4,
+      51.5,
+      51.6,
+      51.7
+    ],
+    "source": "ffmpeg 장면 전환 감지(코드)"
+  },
+  "adTier": "clean",
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "영어 발음 규칙 15개를 알려준다고 제시하면서 추가 회차 시청 경로를 안내해 호기심을 유도합니다.",
+        "why": "제목은 15개 규칙 소개에 집중하고, 썸네일은 50개 규칙을 익히면 원어민 발음이 가능하다는 결과적 혜택을 강조합니다.",
+        "quote": "영어에서 가장 중요한 발음규칙 15개 -16~50번은 아이원발(이근철tv)에서 들으세요!"
+      },
+      "descriptionPattern": {
+        "structure": "마법영어 이근철TV Magic English 영어에서 가장 중요한 발음규칙 50 (규칙 1~15) 규칙 50개면 원어민 발음 할 수 있다!! Class 01",
+        "tags": [],
+        "quote": ""
+      },
+      "synergy": "제목은 15개 규칙 소개에 집중하고, 썸네일은 50개 규칙을 익히면 원어민 발음이 가능하다는 결과적 혜택을 강조합니다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "인상적인 타이틀 그래픽 후 강사가 인사하며 한국어 '발음->[바름]' 예시를 통해 영어에도 발음 규칙이 있음을 설명하기 시작합니다.",
+        "quote": "여러분 안녕하세요 이근철입니다. 영어에서 가장 중요한 발음 규칙은 무엇일까요"
+      },
+      "curiosityOpenClose": {
+        "what": "우리말 '발음'이 [바름]으로 소리 나는 것처럼, 영어 발음 규칙을 알면 정확한 발음과 스펠링을 동시에 잡을 수 있다고 강조합니다.",
+        "quote": ""
+      },
+      "flow": [
+        {
+          "start": 0,
+          "end": 50,
+          "what": "우리말 연음 원리를 예로 들며 영어 발음 규칙 공부의 필요성과 효과를 설명합니다.",
+          "quote": "방금 말씀드린 우리말의 발 음 이라고 써놓은 단어를 우리는 바름 처럼 발음합니다",
+          "quoteVerified": false
+        },
+        {
+          "start": 51,
+          "end": 201,
+          "what": "규칙 #01(c + a/o/u = [ㅋ])의 원리를 설명하고 cat, case, cold, come 등의 예시 단어로 발음을 연습시킵니다.",
+          "quote": "첫 번째 규칙은 여러분 이소리는 볼 때마다 조금씩 엇갈립니다 그런데 c 라는 소리는요",
+          "quoteVerified": true
+        },
+        {
+          "start": 202,
+          "end": 321,
+          "what": "cut, focus 단어 발음을 교정해주며 c 뒤에 a, o, u가 올 때 [ㅋ] 소리가 난다는 규칙 #01을 마무리합니다.",
+          "quote": "포우커스에요 이발음 주의하세요 절대로 포커스 아니에요",
+          "quoteVerified": false
+        },
+        {
+          "start": 322,
+          "end": 3000,
+          "what": "규칙 #02(c + e/i/y = [ㅆ])를 시작으로 다양한 철자 조합별 발음 규칙과 예시 단어들을 차례대로 강의합니다.",
+          "quote": "규칙 두번째 자 c 다음에 금방 나왔던 아 오 우 아니고",
+          "quoteVerified": false
+        }
+      ]
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-11-18T04:08:06.355Z"
+}

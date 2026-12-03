@@ -1,0 +1,90 @@
+{
+  "videoId": "klRk7F5k2TE",
+  "matchedKeyword": "",
+  "sourceTag": "이관핵심(3배↑)",
+  "migratedFrom": "outlier-reports",
+  "format": "쇼츠",
+  "title": "영어 노베이스는 이것부터 하세요",
+  "channelId": "UCQDnnGUzzhP9VqMPH8s1pgQ",
+  "channelTitle": "연세대 수능영어 - 데니스",
+  "publishedAt": "2024-09-07T07:56:16Z",
+  "durationSec": 17,
+  "stats": {
+    "viewCount": 624486,
+    "likeCount": 6357,
+    "commentCount": 66
+  },
+  "ratio": {
+    "outlierRatio": 770.66,
+    "ratioMethod": "legacy-outlier-report",
+    "ratioStatus": "ok",
+    "peerMedianViews": null
+  },
+  "pacing": {
+    "count": 0,
+    "medianGapSeconds": null,
+    "perMinute": 0,
+    "source": "ffmpeg 장면 전환 감지(코드)",
+    "times": []
+  },
+  "adTier": "clean",
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "영어 노베이스 상태에서 가장 먼저 해야 할 핵심 공부법이 무엇인지 지침을 주며 궁금증을 일으킨다.",
+        "why": "제목의 '이것부터 하세요'라는 추상적인 지침을 썸네일에서 '가장 빨리 탈출하는 방법'으로 재구성하여 클릭을 유도한다.",
+        "quote": "영어 노베이스는 이것부터 하세요"
+      },
+      "descriptionPattern": {
+        "structure": "영어 노베이스를 가장 빨리 탈출하는 방법",
+        "tags": [],
+        "quote": ""
+      },
+      "synergy": "제목의 '이것부터 하세요'라는 추상적인 지침을 썸네일에서 '가장 빨리 탈출하는 방법'으로 재구성하여 클릭을 유도한다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "출연자가 영어 노베이스 탈출을 위해 '워드 마스터 고등 베이직' 책을 제시하고, 1타 강사 이명학의 발언 자료화면을 인용하며 영단어 암기가 영어 공부의 70~80% 비중을 차지한다고 강조한다.",
+        "quote": ""
+      },
+      "curiosityOpenClose": {
+        "what": "단어 공부가 80%를 차지한다는 이유를 제시한 뒤, 이 책을 효과적으로 활용하는 방법을 바로 알려주겠다고 예고하여 시청을 이어가게 만든다.",
+        "quote": ""
+      },
+      "flow": [
+        {
+          "start": 0,
+          "end": 3,
+          "what": "영어 노베이스 탈출용 추천 교재로 '워드 마스터 고등 베이직'을 소개함",
+          "quote": ""
+        },
+        {
+          "start": 3,
+          "end": 7,
+          "what": "유명 강사 이명학의 방송 출연 장면을 인용해 영단어 암기가 영어의 70~80% 비중을 차지함을 설명함",
+          "quote": ""
+        },
+        {
+          "start": 7,
+          "end": 14,
+          "what": "단어 공부부터 시작하면 전체의 80%를 확보하고 공부를 시작하는 것과 같다고 강조함",
+          "quote": ""
+        },
+        {
+          "start": 14,
+          "end": 17,
+          "what": "해당 단어장을 효과적으로 활용하는 방법을 알려주겠다고 안내함",
+          "quote": ""
+        }
+      ]
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-11-12T11:57:20.213Z"
+}

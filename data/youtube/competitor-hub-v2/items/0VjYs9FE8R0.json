@@ -1,0 +1,128 @@
+{
+  "videoId": "0VjYs9FE8R0",
+  "matchedKeyword": "",
+  "sourceTag": "이관핵심(3배↑)",
+  "migratedFrom": "outlier-reports",
+  "format": "롱폼",
+  "title": "빠른 영어가 안 들린다면? 이것만 알면 됩니다 - 36가지 축약 표현",
+  "channelId": "UC2CyfFBlwsqhpULbGrLtdkQ",
+  "channelTitle": "미국인 션쌤 Sean Teacher",
+  "publishedAt": "2025-04-21T10:10:12Z",
+  "durationSec": 933,
+  "stats": {
+    "viewCount": 105988,
+    "likeCount": 6374,
+    "commentCount": 730
+  },
+  "ratio": {
+    "outlierRatio": 21.83,
+    "ratioMethod": "legacy-outlier-report",
+    "ratioStatus": "ok",
+    "peerMedianViews": null
+  },
+  "pacing": {
+    "count": 26,
+    "medianGapSeconds": 5.7,
+    "perMinute": 5.2,
+    "times": [
+      2.2,
+      5.3,
+      6.6,
+      17.7,
+      19.8,
+      30.6,
+      37.7,
+      43.4,
+      44.5,
+      53.3,
+      69.6,
+      77.7,
+      80.2,
+      88.8,
+      99.6,
+      101.3,
+      104.3,
+      112.7,
+      117.4,
+      146.7,
+      150.3,
+      152.2,
+      154.8,
+      161.1,
+      252.9,
+      254.2
+    ],
+    "source": "ffmpeg 장면 전환 감지(코드)"
+  },
+  "adTier": "clean",
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "빠른 영어가 들리지 않는 이유와 36가지 축약 표현이라는 구체적 해결책을 제시하며 효과를 약속함",
+        "why": "제목은 안 들리는 이유와 축약 표현 해결책을 제시하고, 썸네일은 10년 차 미국인 프로필과 미드 청취 효과를 강조해 신뢰감을 보태줌",
+        "quote": "빠른 영어가 안 들린다면? 이것만 알면 됩니다 - 36가지 축약 표현"
+      },
+      "descriptionPattern": {
+        "structure": "막막한 영어 스피킹.. 한국 거주 10년차 미국인 미드가 들리기 시작하는 영상!",
+        "tags": [],
+        "quote": ""
+      },
+      "synergy": "제목은 안 들리는 이유와 축약 표현 해결책을 제시하고, 썸네일은 10년 차 미국인 프로필과 미드 청취 효과를 강조해 신뢰감을 보태줌"
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "션쌤이 밝게 인사하며 한국인들이 교과서처럼 영어로 말할 때 느껴지는 딱딱함과 발음 연습의 문제점을 지적함",
+        "quote": "안녕하세요, 여러분. 저는 영어를 가장 쉽고 재밌게 가르쳐 주는 미국은 현샘입니다. 반갑습니다. 반응들이 영어로 말할 때 교과소처럼 말하는 경우가 많아요. 좀 딱딱하고 어색하게 들릴 때가 많죠."
+      },
+      "curiosityOpenClose": {
+        "what": "글자대로 읽는 습관에서 벗어나 원어민이 자연스럽게 말하는 축약 발음 원리를 배우는 지름길을 제공하겠다고 설명함",
+        "quote": ""
+      },
+      "flow": [
+        {
+          "start": 0,
+          "end": 18,
+          "what": "한국인 시청자들의 교과서적인 발음 습관과 잘못된 발음 연습 방식을 짚어냄",
+          "quote": "안녕하세요, 여러분. 저는 영어를 가장 쉽고 재밌게 가르쳐 주는 미국은 현샘입니다. 반갑습니다. 반응들이 영어로 말할 때 교과소처럼 말하는 경우가 많아요. 좀 딱딱하고 어색하게 들릴 때가 많죠. 그리고 바른 연습을 잘못하는 경우도 정말 많습니다.",
+          "quoteVerified": true
+        },
+        {
+          "start": 18,
+          "end": 104,
+          "what": "한국어의 박물관(방물관), 딴데 등의 발음 변화 예시를 들어 영어도 글자와 발음이 다른 편의성 원리가 있음을 설명함",
+          "quote": "가장 큰 문제 중 하나는요. 한국어는 대부분 글자 그대로 읽으면 맞는 경우가 많은데 영어는 그렇지가 않아요. 영어는 절자랑 발음이 완전히 다를 때가 너무 많습니다.",
+          "quoteVerified": true
+        },
+        {
+          "start": 104,
+          "end": 127,
+          "what": "무작정 섀도잉하는 것보다 발음 원리를 먼저 이해하는 방법이 시간과 노력을 아끼는 빠른 길임을 밝힘",
+          "quote": "그냥 섀도잉하고 계속 듣다 보면 자연스럽게 바람이 좋아지겠지. 물론 맞는 말이에요. 섀도잉과 특기 정말 효과 있습니다. 근데 문제는요. 시간이 엄청 걸려요. 그리고 살짝 재미 없어요. 오늘 제가 알려 드릴 방법은 훨씬 더 빠릅니다.",
+          "quoteVerified": true
+        },
+        {
+          "start": 127,
+          "end": 237,
+          "what": "Wouldja 예문과 실제 영화 장면을 보여주고, 표현-원어민 발음-반복 따라하기 순서로 진행되는 영상 구조를 안내함",
+          "quote": "예를 들어서 would you like some보다는 would you like some",
+          "quoteVerified": true
+        },
+        {
+          "start": 237,
+          "end": 300,
+          "what": "그룹 1의 첫 표현인 Want to -> Wanna 축약 발음 원리와 구체적 문장들을 시범 보이며 훈련시킴",
+          "quote": "그룹 1. 자주 쓰이는 주약 표현. 첫 번째 want to. W Do you want to try?",
+          "quoteVerified": true
+        }
+      ]
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-11-19T16:22:49.381Z"
+}

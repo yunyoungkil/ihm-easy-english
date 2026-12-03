@@ -1,0 +1,130 @@
+{
+  "videoId": "bzwNIq8TQKw",
+  "matchedKeyword": "",
+  "sourceTag": "이관핵심(3배↑)",
+  "migratedFrom": "outlier-reports",
+  "format": "쇼츠",
+  "title": "영어 단어를 읽기 위해 반드시 필요한  최중요 파닉스 | 어려운 파닉스 규칙 쉽게 마스터하는 법 |  | 파닉스 3분 만에 끝내는 노래 (feat. 이중자음)",
+  "channelId": "UC12aXz2seVdfkMXKzfft-RQ",
+  "channelTitle": "Jimmy class",
+  "publishedAt": "2025-06-12T01:41:14Z",
+  "durationSec": 165,
+  "stats": {
+    "viewCount": 18352,
+    "likeCount": 187,
+    "commentCount": 24
+  },
+  "ratio": {
+    "outlierRatio": 31.86,
+    "ratioMethod": "legacy-outlier-report",
+    "ratioStatus": "ok",
+    "peerMedianViews": null
+  },
+  "pacing": {
+    "count": 8,
+    "medianGapSeconds": 2.6,
+    "perMinute": 2.9,
+    "times": [
+      104.3,
+      107.1,
+      108.2,
+      110.8,
+      119.1,
+      121.8,
+      122.8,
+      125.3
+    ],
+    "source": "ffmpeg 장면 전환 감지(코드)"
+  },
+  "adTier": "clean",
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "인기 K-POP 노래 멜로디에 맞춰 파닉스를 3분 만에 쉽고 빠르게 마스터할 수 있다고 유혹함.",
+        "why": "제목의 핵심 주제인 '최중요 파닉스 한 방에 끝내는 노래'를 강조하면서 '모르면 읽기가 안돼요!'라는 경각심 유발 문구를 추가함.",
+        "quote": "영어 단어를 읽기 위해 반드시 필요한  최중요 파닉스 | 어려운 파닉스 규칙 쉽게 마스터하는 법 |  | 파닉스 3분 만에 끝내는 노래 (feat. 이중자음)"
+      },
+      "descriptionPattern": {
+        "structure": "모르면 읽기가 안돼요! 최중요 파닉스 한 방에 끝내는 노래",
+        "tags": [],
+        "quote": ""
+      },
+      "synergy": "제목의 핵심 주제인 '최중요 파닉스 한 방에 끝내는 노래'를 강조하면서 '모르면 읽기가 안돼요!'라는 경각심 유발 문구를 추가함."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "아일릿 'Magnetic' 반주에 맞춰 파닉스를 가르쳐주겠다는 오프닝 노래가 흘러나오고 sh 발음 학습이 시작됨.",
+        "quote": "[00:03] Baby, I'm just [00:04] trying to teach [00:05] phonic. If [00:08] me [00:13] sh는"
+      },
+      "curiosityOpenClose": {
+        "what": "익숙하고 신나는 K-POP 멜로디에 맞춰 노래를 따라 부르다 보면 파닉스가 저절로 외워질 것 같은 기대감을 줌.",
+        "quote": ""
+      },
+      "flow": [
+        {
+          "start": 0,
+          "end": 23,
+          "what": "sh 철자의 '쉬' 발음 및 단어(rush, push, fish, dash) 노래 연습",
+          "quote": "sh는 쉬 rush push fish dash",
+          "quoteVerified": false
+        },
+        {
+          "start": 24,
+          "end": 38,
+          "what": "ch 철자의 '취' 발음 및 단어(rich, much, teach, punch) 노래 연습",
+          "quote": "C는 G. C는 치치 리치 마 치ch much teach punch",
+          "quoteVerified": false
+        },
+        {
+          "start": 39,
+          "end": 52,
+          "what": "ing 철자의 '잉' 발음 및 단어(king, sing, wing, ring) 노래 연습",
+          "quote": "in는 잉 in는 잉크잉",
+          "quoteVerified": true
+        },
+        {
+          "start": 53,
+          "end": 107,
+          "what": "ph와 wh 철자의 발음 및 관련 단어 연습",
+          "quote": "P는 F PH는 뿌라 뿌 포그라 W는 우우우 WH는 우우 우",
+          "quoteVerified": false
+        },
+        {
+          "start": 108,
+          "end": 143,
+          "what": "er 철자의 '얼' 발음 및 단어(over, river, poster 등) 연습",
+          "quote": "R은 이은 over Over river never silver letter dinner corner",
+          "quoteVerified": false
+        },
+        {
+          "start": 144,
+          "end": 216,
+          "what": "th 철자의 무성음/유성음 조음 위치 안내 및 단어 연습",
+          "quote": "혀를 살짝 내밀고 바람을 불어 math mouth sck 3 혀를 살짝 내밀고 목을 굴려 this that",
+          "quoteVerified": false
+        },
+        {
+          "start": 217,
+          "end": 239,
+          "what": "l 이중자음(bl, cl, fl, gl, pl, sl) 조합 및 단어 연습",
+          "quote": "black글",
+          "quoteVerified": true
+        },
+        {
+          "start": 240,
+          "end": 245,
+          "what": "학습 완료 인사 및 구독/좋아요 안내",
+          "quote": ""
+        }
+      ]
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-11-19T16:06:51.498Z"
+}

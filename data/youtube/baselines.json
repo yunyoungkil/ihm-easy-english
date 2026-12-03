@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "computedAt": "2026-12-03T11:33:31.041Z",
+  "computedAt": "2026-12-03T16:01:12.836Z",
   "formats": {
     "SHORTS": {
       "metrics": {
@@ -1310,7 +1310,7 @@
           "label": "공개 7일 조회수",
           "meaning": "제목·썸네일·소재(포장)",
           "unit": "회",
-          "n": 31,
+          "n": 32,
           "median": 7,
           "upper": 11,
           "spreadRatio": 1.5714285714285714,
@@ -1348,10 +1348,10 @@
           "label": "공개 7일 평균 시청 시간",
           "meaning": "훅·화면·대본(내용). 영상이 길수록 유리해서 길이를 같이 본다",
           "unit": "초",
-          "n": 16,
+          "n": 17,
           "median": 117,
-          "upper": 195,
-          "spreadRatio": 1.6666666666666667,
+          "upper": 193,
+          "spreadRatio": 1.6495726495726495,
           "promoteRule": "비율",
           "champion": {
             "videoId": "8Ul_lkCkUCI",
@@ -1369,7 +1369,7 @@
             "value": 272,
             "views": 8
           },
-          "promoteAbove": 453.33333333333337,
+          "promoteAbove": 448.6837606837607,
           "lowSample": true,
           "sampleNote": "표본 작음: 기준 영상의 첫 7일 조회가 8회로 100회 미만 — 참고용(가설)",
           "excluded": [],
@@ -1379,7 +1379,7 @@
           "label": "공개 7일 구독 수",
           "meaning": "채널의 가치",
           "unit": "명",
-          "n": 31,
+          "n": 32,
           "median": 0,
           "upper": 0,
           "spreadRatio": null,
@@ -1416,40 +1416,53 @@
           "spreadRatio": 2.9574468085106385,
           "promoteRule": "비율",
           "champion": {
-            "videoId": "UDwLERu-Tu8",
-            "title": "미드에서 Right와 Light가 다르게 들렸던 진짜 이유 | 영어 R L 발음",
-            "publishedAt": "2026-11-16T14:00:08Z",
-            "durationSeconds": 745,
-            "value": 1884,
-            "views": 1884,
-            "impressions": 1884,
-            "clicks": 14,
+            "videoId": "YoaCRYCWpws",
+            "title": "PICTURE를 '픽투어'로 읽으면 외국인이 못 알아듣는 이유",
+            "publishedAt": "2026-08-10T05:51:39Z",
+            "durationSeconds": 367,
+            "value": 443,
+            "views": 443,
+            "impressions": 443,
+            "clicks": 19,
             "abTest": null
           },
           "recent90dChampion": {
-            "videoId": "UDwLERu-Tu8",
-            "title": "미드에서 Right와 Light가 다르게 들렸던 진짜 이유 | 영어 R L 발음",
-            "publishedAt": "2026-11-16T14:00:08Z",
-            "durationSeconds": 745,
-            "value": 1884,
-            "views": 1884,
-            "impressions": 1884,
-            "clicks": 14,
+            "videoId": "--Ajwp-UvIk",
+            "title": "Sheep과 Ship, 둘 다 '쉽'으로 읽으셨나요? | 영어 모음 20쌍 반복 듣기",
+            "publishedAt": "2026-11-09T14:00:32Z",
+            "durationSeconds": 570,
+            "value": 294,
+            "views": 294,
+            "impressions": 294,
+            "clicks": 4,
             "abTest": null
           },
-          "promoteAbove": 5571.829787234043,
-          "lowSample": false,
-          "sampleNote": null,
+          "promoteAbove": 1310.148936170213,
+          "lowSample": true,
+          "sampleNote": "표본 작음: 기준 영상의 첫 7일 노출이 443회로 1000회 미만 — 참고용(가설)",
           "abTestedCount": 16,
           "mixedNote": null,
           "coverage": {
             "have": 31,
             "recorded": 31,
-            "eligible": 31
+            "eligible": 32
           },
-          "catchingUp": false,
-          "catchingUpNote": null,
-          "excluded": [],
+          "catchingUp": true,
+          "catchingUpNote": "스튜디오 값을 아직 31편만 받음(대상 32편) — 다 받을 때까지 기준선 이력을 쓰지 않는다",
+          "excluded": [
+            {
+              "videoId": "UDwLERu-Tu8",
+              "title": "미드에서 Right와 Light가 다르게 들렸던 진짜 이유 | 영어 R L 발음",
+              "value": 1884,
+              "reason": "빈 조회 의심: 평균 시청 38초, 영상 길이의 5.1%"
+            },
+            {
+              "videoId": "4of_mgeLazQ",
+              "title": "분명 똑같이 적힌 -ate 끝소리를 원어민들은 왜 다르게 흘릴까 궁금했습니다 | 영어 발음 원리",
+              "value": 840,
+              "reason": "빈 조회 의심: 평균 시청 0초, 영상 길이의 0%"
+            }
+          ],
           "confidence": "가설"
         },
         "ctr7d": {
@@ -1491,10 +1504,10 @@
           "coverage": {
             "have": 16,
             "recorded": 31,
-            "eligible": 31
+            "eligible": 32
           },
-          "catchingUp": false,
-          "catchingUpNote": null,
+          "catchingUp": true,
+          "catchingUpNote": "스튜디오 값을 아직 31편만 받음(대상 32편) — 다 받을 때까지 기준선 이력을 쓰지 않는다",
           "excluded": [],
           "confidence": "가설"
         }
@@ -1502,6 +1515,12 @@
       "lengthMedianSeconds": 429,
       "recent": {
         "views7d": [
+          {
+            "videoId": "91aunP3N8mQ",
+            "publishedAt": "2026-11-23T14:00:25Z",
+            "durationSeconds": 416,
+            "value": 22
+          },
           {
             "videoId": "a4E6XlTbTW0",
             "publishedAt": "2026-11-19T14:00:23Z",
@@ -1691,6 +1710,12 @@
         ],
         "watchSeconds7d": [
           {
+            "videoId": "91aunP3N8mQ",
+            "publishedAt": "2026-11-23T14:00:25Z",
+            "durationSeconds": 416,
+            "value": 136
+          },
+          {
             "videoId": "a4E6XlTbTW0",
             "publishedAt": "2026-11-19T14:00:23Z",
             "durationSeconds": 500,
@@ -1878,6 +1903,12 @@
           }
         ],
         "subs7d": [
+          {
+            "videoId": "91aunP3N8mQ",
+            "publishedAt": "2026-11-23T14:00:25Z",
+            "durationSeconds": 416,
+            "value": 0
+          },
           {
             "videoId": "a4E6XlTbTW0",
             "publishedAt": "2026-11-19T14:00:23Z",
@@ -2568,18 +2599,18 @@
       },
       "reference": {
         "subsPer1000Views": {
-          "value": 8.639308855291578,
+          "value": 8.247422680412372,
           "totalSubs": 4,
-          "totalViews": 463,
-          "n": 31
+          "totalViews": 485,
+          "n": 32
         },
         "watchRatio": {
-          "median": 0.2146118721461187,
-          "n": 31
+          "median": 0.23492723492723494,
+          "n": 32
         },
         "totalWatchMinutes": {
-          "median": 11.266666666666667,
-          "n": 31
+          "median": 11.9,
+          "n": 32
         },
         "note": "기준선이 아니라 참고 표시다. 유튜브 추천 순위 신호에는 평균 시청 지속 시간과 평균 시청 비율(%)이 모두 들어가고, 썸네일 테스트의 승자는 시청 시간으로 정해진다. 시청률(%)은 아주 짧은 영상이 다시 보기로 100%를 넘겨서 기준선에서는 뺐다."
       }

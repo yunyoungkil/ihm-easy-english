@@ -1,8 +1,9 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T10:11:55.894Z",
+  "updatedAt": "2026-12-03T16:05:35.763Z",
   "dailyUsage": {
-    "2026-12-03": 2
+    "2026-12-03": 2,
+    "2026-12-04": 4
   },
   "cache": {
     "naver-related:영어 발음": {
@@ -504,13 +505,142 @@
         "영어 듣기 파일",
         "영어 듣기 문제집"
       ]
+    },
+    "naver-related:교통카드 안됨": {
+      "fetchedAt": "2026-12-03T15:27:57.507Z",
+      "items": [
+        {
+          "keyword": "교통카드안됨",
+          "pc": "<10",
+          "mobile": 10,
+          "total": 10,
+          "lowerBound": true,
+          "compIdx": "높음"
+        }
+      ]
+    },
+    "google-ac:교통카드 안됨": {
+      "fetchedAt": "2026-12-03T15:27:57.507Z",
+      "items": [
+        "교통카드 안됨",
+        "삼성 페이 교통카드 안됨",
+        "삼성페이 후불 교통카드 안됨",
+        "삼성 월렛 교통카드 안됨",
+        "삼성페이 교통카드 안됨 디시",
+        "토스카드 교통카드 안됨",
+        "나라사랑카드 교통카드 안됨",
+        "nfc 교통카드 안됨",
+        "카카오페이 교통카드 안됨",
+        "트래블 월렛 교통카드 안됨"
+      ]
+    },
+    "youtube-ac:교통카드 안됨": {
+      "fetchedAt": "2026-12-03T15:27:57.507Z",
+      "items": [
+        "갤럭시 교통카드 안됨",
+        "휴대폰 교통카드 안됨",
+        "교통카드 인식 안됨",
+        "교통카드 오류",
+        "교통카드 쓰는법",
+        "교통카드 인식 부분",
+        "교통카드 인식"
+      ]
+    },
+    "naver-related:가전 설치 공간": {
+      "fetchedAt": "2026-12-03T15:27:57.507Z",
+      "items": [
+        {
+          "keyword": "가전설치공간",
+          "pc": "<10",
+          "mobile": "<10",
+          "total": 0,
+          "lowerBound": true,
+          "compIdx": "낮음"
+        }
+      ]
+    },
+    "google-ac:가전 설치 공간": {
+      "fetchedAt": "2026-12-03T15:27:57.507Z",
+      "items": []
+    },
+    "youtube-ac:가전 설치 공간": {
+      "fetchedAt": "2026-12-03T15:27:57.507Z",
+      "items": [
+        "가전 설치"
+      ]
+    },
+    "naver-related:영어 발음 규칙": {
+      "fetchedAt": "2026-12-03T15:27:57.507Z",
+      "items": [
+        {
+          "keyword": "영어발음규칙",
+          "pc": "<10",
+          "mobile": 20,
+          "total": 20,
+          "lowerBound": true,
+          "compIdx": "낮음"
+        }
+      ]
+    },
+    "google-ac:영어 발음 규칙": {
+      "fetchedAt": "2026-12-03T15:27:57.507Z",
+      "items": [
+        "영어 발음 규칙",
+        "영어 발음 규칙 55개",
+        "영어 발음 규칙 표",
+        "영어 모음 발음 규칙",
+        "발음 규칙 영어로"
+      ]
+    },
+    "youtube-ac:영어 발음 규칙": {
+      "fetchedAt": "2026-12-03T15:27:57.507Z",
+      "items": [
+        "영어 발음 규칙",
+        "영어 모음 발음 규칙"
+      ]
+    },
+    "naver-related:영어 묵음": {
+      "fetchedAt": "2026-12-03T15:27:57.507Z",
+      "items": [
+        {
+          "keyword": "영어묵음",
+          "pc": 10,
+          "mobile": 80,
+          "total": 90,
+          "lowerBound": false,
+          "compIdx": "낮음"
+        }
+      ]
+    },
+    "google-ac:영어 묵음": {
+      "fetchedAt": "2026-12-03T15:27:57.507Z",
+      "items": [
+        "영어 묵음",
+        "영어 묵음 규칙",
+        "영어 묵음 이유",
+        "영어 묵음 단어",
+        "영어 묵음 예시",
+        "영어 묵음 디시",
+        "영어 묵음 표시",
+        "영어 묵음 기호",
+        "영어 묵음 정리",
+        "영어 묵음 처리"
+      ]
+    },
+    "youtube-ac:영어 묵음": {
+      "fetchedAt": "2026-12-03T15:27:57.507Z",
+      "items": [
+        "영어 묵음",
+        "영어 묵음 규칙",
+        "영어 묵음 이유"
+      ]
     }
   },
   "seeds": [
     {
       "seed": "영어 발음",
       "tag": "유튜브",
-      "updatedAt": "2026-12-03T10:11:55.894Z",
+      "updatedAt": "2026-12-03T16:00:12.582Z",
       "naverRelatedTop": [
         {
           "keyword": "영어",
@@ -597,6 +727,38 @@
           "pc": 3090,
           "mobile": 4170,
           "total": 7260,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어발음",
+          "pc": 2050,
+          "mobile": 4780,
+          "total": 6830,
+          "lowerBound": false,
+          "compIdx": "낮음"
+        },
+        {
+          "keyword": "영어문장",
+          "pc": 1530,
+          "mobile": 5220,
+          "total": 6750,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "어린이도서관",
+          "pc": 870,
+          "mobile": 5520,
+          "total": 6390,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어공부",
+          "pc": 2320,
+          "mobile": 3870,
+          "total": 6190,
           "lowerBound": false,
           "compIdx": "높음"
         }
@@ -769,12 +931,22 @@
             "compIdx": "중간"
           }
         }
-      ]
+      ],
+      "ourOutcome": {
+        "videoId": "blowoldSorE",
+        "label": "EP27 쇼츠",
+        "category": "true_winner",
+        "categoryLabel": "⭐ 진짜 효자",
+        "views7d": 1171,
+        "ratio": 1,
+        "harvestMode": false,
+        "updatedAt": "2026-12-03T16:05:35.763Z"
+      }
     },
     {
       "seed": "영어 듣기",
       "tag": "유튜브",
-      "updatedAt": "2026-12-03T10:11:55.894Z",
+      "updatedAt": "2026-12-03T16:00:12.582Z",
       "naverRelatedTop": [
         {
           "keyword": "영어",
@@ -861,6 +1033,38 @@
           "pc": 630,
           "mobile": 2350,
           "total": 2980,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "기말고사",
+          "pc": 530,
+          "mobile": 2270,
+          "total": 2800,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "오늘의영어단어",
+          "pc": 470,
+          "mobile": 2180,
+          "total": 2650,
+          "lowerBound": false,
+          "compIdx": "낮음"
+        },
+        {
+          "keyword": "영어듣기",
+          "pc": 390,
+          "mobile": 2050,
+          "total": 2440,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "단어장",
+          "pc": 710,
+          "mobile": 1710,
+          "total": 2420,
           "lowerBound": false,
           "compIdx": "높음"
         }
@@ -1037,6 +1241,749 @@
           }
         }
       ]
+    },
+    {
+      "seed": "교통카드 안됨",
+      "tag": "가전블로그",
+      "updatedAt": "2026-12-03T16:00:12.582Z",
+      "naverRelatedTop": [
+        {
+          "keyword": "교통카드안됨",
+          "pc": "<10",
+          "mobile": 10,
+          "total": 10,
+          "lowerBound": true,
+          "compIdx": "높음"
+        }
+      ],
+      "autocompleteCounts": {
+        "google": 10,
+        "youtube": 7,
+        "naver": 0
+      },
+      "longtails": [
+        {
+          "text": "삼성 페이 교통카드 안됨",
+          "wordCount": 4,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": 10,
+            "mobile": 390,
+            "total": 400,
+            "lowerBound": false,
+            "compIdx": "중간"
+          }
+        },
+        {
+          "text": "삼성페이 후불 교통카드 안됨",
+          "wordCount": 4,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": 50,
+            "total": 50,
+            "lowerBound": true,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "삼성 월렛 교통카드 안됨",
+          "wordCount": 4,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": "<10",
+            "total": 0,
+            "lowerBound": true,
+            "compIdx": "중간"
+          }
+        },
+        {
+          "text": "삼성페이 교통카드 안됨 디시",
+          "wordCount": 4,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": "<10",
+            "total": 0,
+            "lowerBound": true,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "토스카드 교통카드 안됨",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": 20,
+            "total": 20,
+            "lowerBound": true,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "나라사랑카드 교통카드 안됨",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": 20,
+            "total": 20,
+            "lowerBound": true,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "nfc 교통카드 안됨",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": "<10",
+            "total": 0,
+            "lowerBound": true,
+            "compIdx": "중간"
+          }
+        },
+        {
+          "text": "카카오페이 교통카드 안됨",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": 10,
+            "total": 10,
+            "lowerBound": true,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "트래블 월렛 교통카드 안됨",
+          "wordCount": 4,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": "<10",
+            "total": 0,
+            "lowerBound": true,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "갤럭시 교통카드 안됨",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "유튜브"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": 80,
+            "total": 80,
+            "lowerBound": true,
+            "compIdx": "낮음"
+          }
+        }
+      ]
+    },
+    {
+      "seed": "가전 설치 공간",
+      "tag": "가전블로그",
+      "updatedAt": "2026-12-03T16:00:12.582Z",
+      "naverRelatedTop": [
+        {
+          "keyword": "가전설치공간",
+          "pc": "<10",
+          "mobile": "<10",
+          "total": 0,
+          "lowerBound": true,
+          "compIdx": "낮음"
+        }
+      ],
+      "autocompleteCounts": {
+        "google": 0,
+        "youtube": 1,
+        "naver": 0
+      },
+      "longtails": [
+        {
+          "text": "가전 설치",
+          "wordCount": 2,
+          "isLongtail": true,
+          "isCoreLongtail": false,
+          "sources": [
+            "유튜브"
+          ],
+          "volume": {
+            "pc": 20,
+            "mobile": 40,
+            "total": 60,
+            "lowerBound": false,
+            "compIdx": "높음"
+          }
+        }
+      ]
+    },
+    {
+      "seed": "영어 발음 규칙",
+      "tag": "영어블로그",
+      "updatedAt": "2026-12-03T16:00:12.582Z",
+      "naverRelatedTop": [
+        {
+          "keyword": "영어발음규칙",
+          "pc": "<10",
+          "mobile": 20,
+          "total": 20,
+          "lowerBound": true,
+          "compIdx": "낮음"
+        }
+      ],
+      "autocompleteCounts": {
+        "google": 5,
+        "youtube": 2,
+        "naver": 0
+      },
+      "longtails": [
+        {
+          "text": "영어 모음 발음 규칙",
+          "wordCount": 4,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글",
+            "유튜브"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": 10,
+            "total": 10,
+            "lowerBound": true,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "영어 발음 규칙 55개",
+          "wordCount": 4,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": "<10",
+            "total": 0,
+            "lowerBound": true,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "영어 발음 규칙 표",
+          "wordCount": 4,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": "<10",
+            "total": 0,
+            "lowerBound": true,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "발음 규칙 영어로",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": "<10",
+            "total": 0,
+            "lowerBound": true,
+            "compIdx": "낮음"
+          }
+        }
+      ]
+    },
+    {
+      "seed": "영어 묵음",
+      "tag": "영어블로그",
+      "updatedAt": "2026-12-03T16:00:12.582Z",
+      "naverRelatedTop": [
+        {
+          "keyword": "영어묵음",
+          "pc": 10,
+          "mobile": 80,
+          "total": 90,
+          "lowerBound": false,
+          "compIdx": "낮음"
+        }
+      ],
+      "autocompleteCounts": {
+        "google": 10,
+        "youtube": 3,
+        "naver": 0
+      },
+      "longtails": [
+        {
+          "text": "영어 묵음 규칙",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글",
+            "유튜브"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": "<10",
+            "total": 0,
+            "lowerBound": true,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "영어 묵음 이유",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글",
+            "유튜브"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": 20,
+            "total": 20,
+            "lowerBound": true,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "영어 묵음 단어",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": 40,
+            "total": 40,
+            "lowerBound": true,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "영어 묵음 예시",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": "<10",
+            "total": 0,
+            "lowerBound": true,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "영어 묵음 디시",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": "<10",
+            "total": 0,
+            "lowerBound": true,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "영어 묵음 표시",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": "<10",
+            "total": 0,
+            "lowerBound": true,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "영어 묵음 기호",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": "<10",
+            "total": 0,
+            "lowerBound": true,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "영어 묵음 정리",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": "<10",
+            "total": 0,
+            "lowerBound": true,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "영어 묵음 처리",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": "<10",
+            "total": 0,
+            "lowerBound": true,
+            "compIdx": "낮음"
+          }
+        }
+      ]
     }
-  ]
+  ],
+  "outcomeFeedback": {
+    "updatedAt": "2026-12-03T16:05:35.763Z",
+    "recordedCount": 23,
+    "harvestKeywords": [
+      {
+        "keyword": "분명 똑같이 적힌 -ate 끝소리를 원어민들은 왜 다르게 흘릴까 궁금했습니다 | 영어 발음 원리",
+        "videoId": "4of_mgeLazQ",
+        "label": "EP19",
+        "views7d": 203,
+        "ratio": 27.1
+      }
+    ],
+    "byEpisode": [
+      {
+        "videoId": "W7toujk6ER8",
+        "label": "EP11",
+        "format": "LONGFORM",
+        "topic": "원어민은 왜 GOING TO를 교과서처럼 읽지 않을까?",
+        "views7d": 2,
+        "ratio": 0.3,
+        "category": "record_only",
+        "categoryLabel": "기록만 (표본 10회 미만)",
+        "harvestMode": false
+      },
+      {
+        "videoId": "a2VrFQVjImI",
+        "label": "EP12",
+        "format": "LONGFORM",
+        "topic": "Want와 Won't, 미드에서 똑같이 들리는 진짜 이유",
+        "views7d": 6,
+        "ratio": 0.8,
+        "category": "record_only",
+        "categoryLabel": "기록만 (표본 10회 미만)",
+        "harvestMode": false
+      },
+      {
+        "videoId": "AcNSDMpkR_A",
+        "label": "EP13",
+        "format": "LONGFORM",
+        "topic": "영어 노베이스도 첫날부터 단어가 술술 읽히는 혀의 지름길",
+        "views7d": 0,
+        "ratio": 0,
+        "category": "record_only",
+        "categoryLabel": "기록만 (표본 10회 미만)",
+        "harvestMode": false
+      },
+      {
+        "videoId": "beKA35yvxdk",
+        "label": "EP14",
+        "format": "LONGFORM",
+        "topic": "원어민들이 절대로 교과서처럼 똑 부러지게 말하지 않는 진짜 이유",
+        "views7d": 2,
+        "ratio": 0.3,
+        "category": "record_only",
+        "categoryLabel": "기록만 (표본 10회 미만)",
+        "harvestMode": false
+      },
+      {
+        "videoId": "uqmVMRhT_1A",
+        "label": "EP15",
+        "format": "LONGFORM",
+        "topic": "끝소리 '-sion' 하나만 제대로 알면 영단어 100개가 저절로 읽힙니다",
+        "views7d": 2,
+        "ratio": 0.3,
+        "category": "record_only",
+        "categoryLabel": "기록만 (표본 10회 미만)",
+        "harvestMode": false
+      },
+      {
+        "videoId": "MdLjt4zvg8g",
+        "label": "EP16",
+        "format": "LONGFORM",
+        "topic": "여태 두 글자 다 읽었네요... 모음 2개 겹친 단어 소리 원리 | 파닉스 기초",
+        "views7d": 13,
+        "ratio": 1.7,
+        "category": "underperformed_rest",
+        "categoryLabel": "💤 부진 (휴식)",
+        "harvestMode": false
+      },
+      {
+        "videoId": "VwEkIUluszw",
+        "label": "EP17",
+        "format": "LONGFORM",
+        "topic": "HER, BIRD, FUR 철자가 다 다른데 원어민은 왜 똑같이 읽을까?",
+        "views7d": 4,
+        "ratio": 0.5,
+        "category": "record_only",
+        "categoryLabel": "기록만 (표본 10회 미만)",
+        "harvestMode": false
+      },
+      {
+        "videoId": "ROks87qezuU",
+        "label": "EP18",
+        "format": "LONGFORM",
+        "topic": "여태 스펠링 다 읽으셨나요? K, B, W 소리 안 나는 진짜 이유 | 묵음 파닉스",
+        "views7d": 46,
+        "ratio": 6.1,
+        "category": "true_winner",
+        "categoryLabel": "⭐ 진짜 효자",
+        "harvestMode": false
+      },
+      {
+        "videoId": "4of_mgeLazQ",
+        "label": "EP19",
+        "format": "LONGFORM",
+        "topic": "분명 똑같이 적힌 -ate 끝소리를 원어민들은 왜 다르게 흘릴까 궁금했습니다 | 영어 발음 원리",
+        "views7d": 203,
+        "ratio": 27.1,
+        "category": "superstar_harvest",
+        "categoryLabel": "🔥 효자 집중 수확",
+        "harvestMode": true
+      },
+      {
+        "videoId": "-UHrFcMRsEY",
+        "label": "EP20",
+        "format": "LONGFORM",
+        "topic": "외국인이 왜 못 알아듣나 했더니... World 할 때마다 '올드'로 굳는 이유 | 영어 단어 발음법",
+        "views7d": 1,
+        "ratio": 0.1,
+        "category": "record_only",
+        "categoryLabel": "기록만 (표본 10회 미만)",
+        "harvestMode": false
+      },
+      {
+        "videoId": "EDjmQmvGA1o",
+        "label": "EP21",
+        "format": "LONGFORM",
+        "topic": "사전 찾아보고 배신감 느꼈습니다, City를 '시티'로 읽으면 절대 못 알아듣는 이유 | 영어 T 발음 원리",
+        "views7d": 3,
+        "ratio": 0.3,
+        "category": "record_only",
+        "categoryLabel": "기록만 (표본 10회 미만)",
+        "harvestMode": false
+      },
+      {
+        "videoId": "bPTAnjMT7xc",
+        "label": "EP22",
+        "format": "LONGFORM",
+        "topic": "[집중 듣기] 영어 과거형 끝소리 3가지 비밀, 원리 하나로 귀가 뚫립니다 | -ED 발음 규칙",
+        "views7d": 7,
+        "ratio": 0.7,
+        "category": "record_only",
+        "categoryLabel": "기록만 (표본 10회 미만)",
+        "harvestMode": false
+      },
+      {
+        "videoId": "9d9m869BCTI",
+        "label": "EP23",
+        "format": "LONGFORM",
+        "topic": "Coffee, Hello 왜 두 글자인데 한 번만 낼까? 원어민 발음 18분 훈련 | 영어 겹자음 발음",
+        "views7d": 5,
+        "ratio": 0.5,
+        "category": "record_only",
+        "categoryLabel": "기록만 (표본 10회 미만)",
+        "harvestMode": false
+      },
+      {
+        "videoId": "--Ajwp-UvIk",
+        "label": "EP24",
+        "format": "LONGFORM",
+        "topic": "Sheep과 Ship, 둘 다 '쉽'으로 읽으셨나요? | 영어 모음 20쌍 반복 듣기",
+        "views7d": 11,
+        "ratio": 1.5,
+        "category": "underperformed_rest",
+        "categoryLabel": "💤 부진 (휴식)",
+        "harvestMode": false
+      },
+      {
+        "videoId": "oMrCtSBbibc",
+        "label": "EP24 쇼츠",
+        "format": "SHORTS",
+        "topic": "sheep과 ship, 길고 짧게로 구분하면 다 틀립니다 #shorts",
+        "views7d": 676,
+        "ratio": 0.6,
+        "category": "underperformed_rest",
+        "categoryLabel": "💤 부진 (휴식)",
+        "harvestMode": false
+      },
+      {
+        "videoId": "8Ul_lkCkUCI",
+        "label": "EP25",
+        "format": "LONGFORM",
+        "topic": "외국인 앞에서 \"배불러요\" 했는데 '바보'로 들리는 아찔한 이유",
+        "views7d": 8,
+        "ratio": 0.9,
+        "category": "record_only",
+        "categoryLabel": "기록만 (표본 10회 미만)",
+        "harvestMode": false
+      },
+      {
+        "videoId": "ogCglr1VNYE",
+        "label": "EP25 쇼츠",
+        "format": "SHORTS",
+        "topic": "이 네 단어, 한글로 쓰면 전부 '풀'입니다 #영어발음 #shorts",
+        "views7d": 1286,
+        "ratio": 1.1,
+        "category": "true_winner",
+        "categoryLabel": "⭐ 진짜 효자",
+        "harvestMode": false
+      },
+      {
+        "videoId": "UDwLERu-Tu8",
+        "label": "EP26",
+        "format": "LONGFORM",
+        "topic": "미드에서 Right와 Light가 다르게 들렸던 진짜 이유 | 영어 R L 발음",
+        "views7d": 31,
+        "ratio": 4.1,
+        "category": "underperformed_rest",
+        "categoryLabel": "💤 부진 (휴식)",
+        "harvestMode": false
+      },
+      {
+        "videoId": "OnhkMmAE5ZA",
+        "label": "EP26 쇼츠",
+        "format": "SHORTS",
+        "topic": "해외에서 길 물어봤는데 '라이트'가 2번 나오면? #shorts",
+        "views7d": 537,
+        "ratio": 0.4,
+        "category": "underperformed_rest",
+        "categoryLabel": "💤 부진 (휴식)",
+        "harvestMode": false
+      },
+      {
+        "videoId": "a4E6XlTbTW0",
+        "label": "EP27",
+        "format": "LONGFORM",
+        "topic": "영어 -S 끝소리 3가지, 이것만 알면 귀가 뚫립니다 | 24단어 반복 듣기",
+        "views7d": 7,
+        "ratio": 0.7,
+        "category": "record_only",
+        "categoryLabel": "기록만 (표본 10회 미만)",
+        "harvestMode": false
+      },
+      {
+        "videoId": "blowoldSorE",
+        "label": "EP27 쇼츠",
+        "format": "SHORTS",
+        "topic": "강아지 두 마리는 도그스? 끝의 s는 세 가지로 읽습니다 #영어발음 #shorts",
+        "views7d": 1171,
+        "ratio": 1,
+        "category": "true_winner",
+        "categoryLabel": "⭐ 진짜 효자",
+        "harvestMode": false
+      },
+      {
+        "videoId": "91aunP3N8mQ",
+        "label": "EP28",
+        "format": "LONGFORM",
+        "topic": "원어민이 F와 P를 0.1초 만에 구별하는 법 | F vs P 24쌍 반복 듣기",
+        "views7d": 22,
+        "ratio": 2.9,
+        "category": "underperformed_rest",
+        "categoryLabel": "💤 부진 (휴식)",
+        "harvestMode": false
+      },
+      {
+        "videoId": "Ng6amm9qFrI",
+        "label": "EP30 쇼츠",
+        "format": "SHORTS",
+        "topic": "한국 사람이 아는 단어, 빨리 말하면 가운데 소리가 거의 안 들린다 (chocolate 외 4개)",
+        "views7d": 1281,
+        "ratio": 1.1,
+        "category": "true_winner",
+        "categoryLabel": "⭐ 진짜 효자",
+        "harvestMode": false
+      }
+    ]
+  }
 }

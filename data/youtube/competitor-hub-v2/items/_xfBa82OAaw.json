@@ -1,0 +1,73 @@
+{
+  "videoId": "_xfBa82OAaw",
+  "matchedKeyword": "",
+  "sourceTag": "이관핵심(3배↑)",
+  "migratedFrom": "outlier-reports",
+  "format": "쇼츠",
+  "title": "미드영화 빈출표현 You lost me #영어회화 #생활영어 #영어공부",
+  "channelId": "UCWg3oU5TRRs5TVV4S-xQCGg",
+  "channelTitle": "이지톡잉글리쉬",
+  "publishedAt": "2026-11-12T21:14:18Z",
+  "durationSec": 8,
+  "stats": {
+    "viewCount": 43487,
+    "likeCount": 372,
+    "commentCount": 8
+  },
+  "ratio": {
+    "outlierRatio": 134.34,
+    "ratioMethod": "legacy-outlier-report",
+    "ratioStatus": "ok",
+    "peerMedianViews": null
+  },
+  "pacing": {
+    "count": 0,
+    "medianGapSeconds": null,
+    "perMinute": 0,
+    "times": [],
+    "source": "ffmpeg 장면 전환 감지(코드)"
+  },
+  "adTier": "clean",
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "미드와 영화에서 자주 쓰이는 핵심 표현 'You lost me'의 실제 뜻을 알려주겠다고 제안함",
+        "why": "제목에서 제시한 핵심 표현 'You lost me'를 썸네일 상단에 동일하게 시각화하여 강조함",
+        "quote": "미드영화 빈출표현 You lost me #영어회화 #생활영어 #영어공부"
+      },
+      "descriptionPattern": {
+        "structure": "You lost me.",
+        "tags": [],
+        "quote": ""
+      },
+      "synergy": "제목에서 제시한 핵심 표현 'You lost me'를 썸네일 상단에 동일하게 시각화하여 강조함"
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "영상 시작과 동시에 'You lost me'라는 대사가 나오는 여러 영화 및 드라마 장면이 한글 뜻/발음 자막과 함께 빠르게 전환되며 재생됨",
+        "quote": "You lost me."
+      },
+      "curiosityOpenClose": {
+        "what": "다양한 영화 장면 속 원어민들의 실제 발음과 상황을 연속으로 들려주어 흥미를 유발함",
+        "quote": ""
+      },
+      "flow": [
+        {
+          "start": 0,
+          "end": 8,
+          "what": "여러 미드와 영화에서 배우들이 'You lost me'라고 말하는 클립 6개를 연속으로 교차 편집해 들려주고 화면 상하단에 한글 발음, 의미, 부연 설명을 ثابت으로 보여줌",
+          "quote": "You lost me.",
+          "quoteVerified": true
+        }
+      ]
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-11-15T05:25:06.630Z"
+}

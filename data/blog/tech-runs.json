@@ -246,5 +246,36 @@
       "claude 종료 코드 1"
     ],
     "host": "DESKTOP-UA9AKL2"
+  },
+  {
+    "date": "2026-12-03",
+    "startedAt": "2026-12-03T09:18:23.004Z",
+    "outcome": "image-deferred",
+    "topicId": "lg-membership-points-use-and-convert",
+    "reasons": [
+      "고르기 실행 실패: claude 종료 코드 1",
+      "고르기 실행 실패: claude 종료 코드 1"
+    ],
+    "rewrites": 1,
+    "firstReasons": [
+      "출처 페이지에서 인용문을 찾지 못했습니다: \"1포인트 이상 적립 시 현금처럼 사용하실 수 있습니다\" in https://www.lge.co.kr/benefits/membership; \"LGE.COM에서 상품 구매시 현금처럼 사용하실 수 있습니다\" in https://www.lge.co.kr/benefits/membership; \"LG전자 서비스센터 수리 또는 렌탈 구매 시에도 가능\" in https://www.lge.co.kr/benefits/membership; \"백화점, 대형마트 등 입점 매장\" in https://www.lge.co.kr/benefits/membership; \"멤버십포인트의 유효기간은 LGE.COM에 로그인 후\" in https://www.lge.co.kr/benefits/membership"
+    ],
+    "readerReview": {
+      "verdict": "pass",
+      "summary": "제목·첫 그림·첫 문단이 전환 불가와 3년 소멸 전 사용처로 매끄럽게 이어지고, 백화점 입점 매장 제외·제휴카드 할인 방어·선물하기 유효기간 3년 연장 등 실용적인 알짜 정보와 짧은 문단 호흡이 잘 갖춰져 있습니다.",
+      "issueCount": 0,
+      "revised": false,
+      "provider": "gemini",
+      "model": "gemini-4-neon-high"
+    },
+    "host": "DESKTOP-UA9AKL2"
+  },
+  {
+    "date": "2026-12-03",
+    "startedAt": "2026-12-03T09:43:30.254Z",
+    "outcome": "preview",
+    "topicId": "lg-membership-points-use-and-convert",
+    "previewPath": "C:\\Users\\yunyo\\Downloads\\project\\output\\blog\\preview\\lg-membership-points-use-and-convert.html",
+    "host": "DESKTOP-UA9AKL2"
   }
 ]

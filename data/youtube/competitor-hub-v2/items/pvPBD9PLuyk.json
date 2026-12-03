@@ -1,0 +1,92 @@
+{
+  "videoId": "pvPBD9PLuyk",
+  "matchedKeyword": "",
+  "sourceTag": "이관핵심(3배↑)",
+  "migratedFrom": "outlier-reports",
+  "format": "쇼츠",
+  "title": "영어 발음이 어려운이유 😭😭 #영어회화 #영어 #영어발음 #영어공부 #영어단어",
+  "channelId": "UCR8fzJ6zX3HeC2n-agUtyzg",
+  "channelTitle": "다니엘 잉글리시 클럽! 다잉클!",
+  "publishedAt": "2025-09-24T16:40:03Z",
+  "durationSec": 32,
+  "stats": {
+    "viewCount": 5575675,
+    "likeCount": 41480,
+    "commentCount": 1026
+  },
+  "ratio": {
+    "outlierRatio": 2379.74,
+    "ratioMethod": "legacy-outlier-report",
+    "ratioStatus": "ok",
+    "peerMedianViews": null
+  },
+  "pacing": {
+    "count": 1,
+    "medianGapSeconds": null,
+    "perMinute": 1.9,
+    "source": "ffmpeg 장면 전환 감지(코드)",
+    "times": [
+      0.5
+    ]
+  },
+  "adTier": "clean",
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "영어 발음이 어려운 이유라는 궁금증과 공감대를 자극하며 해시태그로 주제를 강조함",
+        "why": "제목은 영어 발음이 어려운 이유라는 주제를 밝히고, 썸네일은 원어민조차 극대노한다는 극적 상황을 덧붙여 관심도를 높임",
+        "quote": "영어 발음이 어려운이유 😭😭 #영어회화 #영어 #영어발음 #영어공부 #영어단어"
+      },
+      "descriptionPattern": {
+        "structure": "원어민도 극대노 하는 영어 발음 기호",
+        "tags": [],
+        "quote": ""
+      },
+      "synergy": "제목은 영어 발음이 어려운 이유라는 주제를 밝히고, 썸네일은 원어민조차 극대노한다는 극적 상황을 덧붙여 관심도를 높임"
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "코미디언이 알파벳 철자 판(BOMB, TOMB, COMB 등)을 차례로 넘기며 유사한 형태의 단어들이 서로 다른 발음으로 읽히는 규칙의 불일치를 코믹하게 연기함",
+        "quote": ""
+      },
+      "curiosityOpenClose": {
+        "what": "철자 판을 넘길 때마다 예상치 못한 발음 차이가 연속해 등장하여 다음 단어는 어떻게 발음될지 기대감을 유지시킴",
+        "quote": ""
+      },
+      "flow": [
+        {
+          "start": 0,
+          "end": 7,
+          "what": "BOMB(밤)과 TOMB(툼) 단어 판을 비교하며 철자 형태는 같지만 발음이 전혀 다른 상황을 묘사함",
+          "quote": ""
+        },
+        {
+          "start": 7,
+          "end": 13,
+          "what": "COMB(콤) 단어를 새로 제시하며 앞선 단어들과 또 다르게 발음되는 불규칙성을 강조함",
+          "quote": ""
+        },
+        {
+          "start": 13,
+          "end": 19,
+          "what": "POMB 대신 POEM(포엠) 구조로 넘어가는 과정을 연기하며 철자 표기의 황당함을 연출함",
+          "quote": ""
+        },
+        {
+          "start": 19,
+          "end": 32,
+          "what": "HOEM/HOME, SOME 등의 단어 판을 연속으로 바꿔 보여주며 영어 표기와 발음 사이의 불일치를 극적으로 연기함",
+          "quote": ""
+        }
+      ]
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-11-12T08:17:32.775Z"
+}

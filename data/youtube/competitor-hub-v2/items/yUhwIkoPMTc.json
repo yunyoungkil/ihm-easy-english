@@ -1,0 +1,101 @@
+{
+  "videoId": "yUhwIkoPMTc",
+  "matchedKeyword": "",
+  "sourceTag": "이관핵심(3배↑)",
+  "migratedFrom": "outlier-reports",
+  "format": "롱폼",
+  "title": "영어 읽는법 실력편 6️⃣ 완결편 - 'W·Y' 반모음뭉치 소리 지도",
+  "channelId": "UC52RQtmlcTIb7Dg_L4cdnBw",
+  "channelTitle": "9988영어",
+  "publishedAt": "2026-10-19T15:00:21Z",
+  "durationSec": 2816,
+  "stats": {
+    "viewCount": 38384,
+    "likeCount": 456,
+    "commentCount": 36
+  },
+  "ratio": {
+    "outlierRatio": 33.26,
+    "ratioMethod": "legacy-outlier-report",
+    "ratioStatus": "ok",
+    "peerMedianViews": null
+  },
+  "pacing": {
+    "count": 0,
+    "medianGapSeconds": null,
+    "perMinute": 0,
+    "times": [],
+    "source": "ffmpeg 장면 전환 감지(코드)"
+  },
+  "adTier": "clean",
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "영어 읽기의 마지막 결합 단계인 반모음 뭉치를 종결해 준다는 완결성과 지도 개념을 제시합니다.",
+        "why": "제목은 완결편 강좌의 주제(W·Y 반모음뭉치)를 명시하고, 썸네일은 강좌에서 다룰 알파벳 뭉치들의 실체를 나열하여 구체적인 학습 내용을 시각화합니다.",
+        "quote": "영어 읽는법 실력편 6️⃣ 완결편 - 'W·Y' 반모음뭉치 소리 지도"
+      },
+      "descriptionPattern": {
+        "structure": "영어, 이렇게 읽어요 wa wai we wha whe whi who wi wo y ya ye yea yi you yu",
+        "tags": [],
+        "quote": ""
+      },
+      "synergy": "제목은 완결편 강좌의 주제(W·Y 반모음뭉치)를 명시하고, 썸네일은 강좌에서 다룰 알파벳 뭉치들의 실체를 나열하여 구체적인 학습 내용을 시각화합니다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "영어 읽기가 까다로운 이유가 모음의 가변적인 소리 때문임을 설명하고 이중모음의 어려움을 짚습니다.",
+        "quote": "영어 읽기가 어렵게 느껴지는 건 모음 때문이죠."
+      },
+      "curiosityOpenClose": {
+        "what": "정리가 어려운 반모음 W와 Y 뭉치 소리 32가지를 완전히 정리해 읽기 궁금증을 해소해 준다고 안내합니다.",
+        "quote": ""
+      },
+      "flow": [
+        {
+          "start": 0,
+          "end": 65,
+          "what": "모음과 이중모음의 가변성 때문에 발생하는 읽기 어려움을 짚고, W와 Y 반모음 뭉치 정리의 필요성을 설명함.",
+          "quote": "영어 읽기가 어렵게 느껴지는 건 모음 때문이죠.",
+          "quoteVerified": true
+        },
+        {
+          "start": 65,
+          "end": 117,
+          "what": "wa와 wai 반모음 뭉치가 만들어 내는 4가지 대표 소리 조합 개요를 정리함.",
+          "quote": "W a Wi 반모음 뭉치의네 가지 소리를 다섯 개 단어로 살펴볼게요.",
+          "quoteVerified": true
+        },
+        {
+          "start": 117,
+          "end": 208,
+          "what": "wa가 '왜' 소리를 내는 단어로 wax를 제시하고 스펠링별 발음 결합과 어휘의 의미를 설명함.",
+          "quote": "WA가 5에 소리를내는 단어. Wx.",
+          "quoteVerified": true
+        },
+        {
+          "start": 208,
+          "end": 239,
+          "what": "wa가 '워' 소리가 나는 첫 번째 단어 want를 제시하고 자모음 조합 발음을 설명함.",
+          "quote": "WA가 워로 읽히는 단어 두 개 살펴볼게요.",
+          "quoteVerified": true
+        },
+        {
+          "start": 239,
+          "end": 300,
+          "what": "wa가 '워' 소리가 나는 두 번째 단어 water를 설명하고, 생수와 수돗물의 영단어 차이를 부연 설명함.",
+          "quote": "W가로 읽히는 두 번째 단어 W.",
+          "quoteVerified": true
+        }
+      ]
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-11-18T04:19:12.454Z"
+}

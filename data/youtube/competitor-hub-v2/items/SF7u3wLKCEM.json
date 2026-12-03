@@ -1,0 +1,101 @@
+{
+  "videoId": "SF7u3wLKCEM",
+  "matchedKeyword": "",
+  "sourceTag": "이관핵심(3배↑)",
+  "migratedFrom": "outlier-reports",
+  "format": "쇼츠",
+  "title": "파닉스 왕초보 영어읽는법 clock 연속자음 배우기",
+  "channelId": "UCSICXo3Ky8vI-ivET5RKJIg",
+  "channelTitle": "베이비보소 English",
+  "publishedAt": "2023-07-18T14:59:45Z",
+  "durationSec": 22,
+  "stats": {
+    "viewCount": 344823,
+    "likeCount": 1924,
+    "commentCount": 14
+  },
+  "ratio": {
+    "outlierRatio": 80.4,
+    "ratioMethod": "legacy-outlier-report",
+    "ratioStatus": "ok",
+    "peerMedianViews": null
+  },
+  "pacing": {
+    "count": 0,
+    "medianGapSeconds": null,
+    "perMinute": 0,
+    "times": [],
+    "source": "ffmpeg 장면 전환 감지(코드)"
+  },
+  "adTier": "clean",
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "파닉스 왕초보를 대상으로 clock 단어의 연속자음과 발음법을 쉽게 익힐 수 있음을 안내함",
+        "why": "제목은 학습 대상과 주제를 제시하고, 썸네일은 실제 영상에서 다루는 단어와 핵심 발음 조합 기호를 시각적으로 보여줌",
+        "quote": "파닉스 왕초보 영어읽는법 clock 연속자음 배우기"
+      },
+      "descriptionPattern": {
+        "structure": "clock ㅋ ㄹ ㄹ ㅏ ㅋ",
+        "tags": [],
+        "quote": ""
+      },
+      "synergy": "제목은 학습 대상과 주제를 제시하고, 썸네일은 실제 영상에서 다루는 단어와 핵심 발음 조합 기호를 시각적으로 보여줌"
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "clock 단어의 c, l, o, ck 발음을 한글 기호로 나열하고 이를 결합하여 '클락' 발음을 만들어내는 과정을 순차적으로 설명함",
+        "quote": "오는 단모음으로 아 소리가나요 ck는 하나의 소리로 크 크와르가 합쳐져서 클 크 발음은 받침으로 와서 lock 한번에 읽으면"
+      },
+      "curiosityOpenClose": {
+        "what": "알파벳 조각들이 어떤 한글 발음 기호로 변하고 합쳐져 최종 발음이 되는지 시각적 기호 변화로 호기심을 유지함",
+        "quote": ""
+      },
+      "flow": [
+        {
+          "start": 0,
+          "end": 3,
+          "what": "알파벳 c와 l의 개별 소리를 한글 ㅋ, ㄹ 기호와 함께 제시함",
+          "quote": "오는",
+          "quoteVerified": true
+        },
+        {
+          "start": 4,
+          "end": 6,
+          "what": "모음 o가 단모음 '아' 소리가 남을 설명하고 ㅏ 기호를 추가함",
+          "quote": "단모음으로 아 소리가나요",
+          "quoteVerified": true
+        },
+        {
+          "start": 7,
+          "end": 11,
+          "what": "ck가 '크' 소리가 남을 알리고 앞선 c와 l 소리가 합쳐져 '클'이 되는 과정을 빨간 원으로 강조함",
+          "quote": "ck는 하나의 소리로 크 크와르가 합쳐져서 클",
+          "quoteVerified": true
+        },
+        {
+          "start": 12,
+          "end": 18,
+          "what": "끝의 '크' 발음이 받침으로 합쳐져 완성된 발음 '클락'을 연속해서 읽어줌",
+          "quote": "크 발음은 받침으로 와서 lock 한번에 읽으면 클럽 클럽",
+          "quoteVerified": true
+        },
+        {
+          "start": 19,
+          "end": 22,
+          "what": "하단에 시계 아이콘이 등장하며 단어 clock의 한국어 뜻인 '시계'를 설명하고 마무리함",
+          "quote": "뜻은 시계라는 뜻이에요",
+          "quoteVerified": true
+        }
+      ]
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-11-18T04:06:01.528Z"
+}

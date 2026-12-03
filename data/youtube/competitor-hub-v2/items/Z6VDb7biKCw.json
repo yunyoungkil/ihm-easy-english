@@ -1,0 +1,131 @@
+{
+  "videoId": "Z6VDb7biKCw",
+  "matchedKeyword": "",
+  "sourceTag": "이관핵심(3배↑)",
+  "migratedFrom": "outlier-reports",
+  "format": "롱폼",
+  "title": "이러니 안 들리지.. 😅 | 영어축약발음",
+  "channelId": "UCbrCn3Bl4Cf9tGCTSa4GCLQ",
+  "channelTitle": "이지 액센트 Easy Accent",
+  "publishedAt": "2026-01-27T11:45:04Z",
+  "durationSec": 631,
+  "stats": {
+    "viewCount": 441490,
+    "likeCount": 18830,
+    "commentCount": 811
+  },
+  "ratio": {
+    "outlierRatio": 44.31,
+    "ratioMethod": "legacy-outlier-report",
+    "ratioStatus": "ok",
+    "peerMedianViews": null
+  },
+  "pacing": {
+    "count": 22,
+    "medianGapSeconds": 12,
+    "perMinute": 4.4,
+    "times": [
+      6.8,
+      26.4,
+      35.1,
+      46.9,
+      66.3,
+      84.2,
+      92.7,
+      103.9,
+      112.1,
+      124.1,
+      133.5,
+      145.7,
+      167.5,
+      185.8,
+      193.8,
+      204.8,
+      224.5,
+      233.1,
+      247.3,
+      255.6,
+      273.5,
+      294.7
+    ],
+    "source": "ffmpeg 장면 전환 감지(코드)"
+  },
+  "adTier": "clean",
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "원어민 영어가 안 들렸던 이유가 축약 발음 때문이라는 점을 지적하며 호기심을 유발한다.",
+        "why": "제목은 안 들리는 이유에 집중하고, 썸네일은 입으로 익히는 영어 축약 발음 30개라는 보충 정보를 전달한다.",
+        "quote": "이러니 안 들리지.. 😅 | 영어축약발음"
+      },
+      "descriptionPattern": {
+        "structure": "입으로 익힌 영어는 배신 안 함 조회수 300만 필수 영어 축약 발음 30",
+        "tags": [],
+        "quote": ""
+      },
+      "synergy": "제목은 안 들리는 이유에 집중하고, 썸네일은 입으로 익히는 영어 축약 발음 30개라는 보충 정보를 전달한다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "채널 로고 화면 후 'How's that ~' 패턴을 '하우젯~'으로 발음하는 방식을 설명하고 예문 세 개를 화면에 차례로 보여준다.",
+        "quote": "How's that, How's that은 하우젯, 하우젯, 하우젯으로 편하게 발음할 수 있어요."
+      },
+      "curiosityOpenClose": {
+        "what": "'How's that'을 '하우젯'으로 편하게 발음할 수 있다는 설명을 제시해 이후 나올 다른 축약 발음 패턴에 대한 기대감을 준다.",
+        "quote": ""
+      },
+      "flow": [
+        {
+          "start": 0,
+          "end": 20,
+          "what": "How's that 패턴을 '하우젯'으로 발음하는 법을 설명하고 예문 및 영화 실전 클립을 보여준다.",
+          "quote": "How's that, How's that은 하우젯, 하우젯, 하우젯으로 편하게 발음할 수 있어요.",
+          "quoteVerified": false
+        },
+        {
+          "start": 21,
+          "end": 40,
+          "what": "Does your 패턴을 '더쥐여'로 발음하는 법을 설명하고 예문 및 미드·영화 장면으로 확인시킨다.",
+          "quote": "Does your, Does your는 더쥐여, 더쥐여, 더쥐여로 편하게 발음할 수 있어요.",
+          "quoteVerified": false
+        },
+        {
+          "start": 41,
+          "end": 60,
+          "what": "Where did you 패턴을 '월쥬'로 발음하는 방식을 알려주고 예문과 실제 대사 영상으로 보여준다.",
+          "quote": "Where did you, Where did you는 월쥬, 월쥬, 월쥬로 편하게 발음할 수 있어요.",
+          "quoteVerified": false
+        },
+        {
+          "start": 61,
+          "end": 117,
+          "what": "Is this 패턴을 '이지스'로 발음하는 법과 How does this 패턴을 '하르지스'로 발음하는 법을 차례로 연이어 설명하고 영화 클립으로 보여준다.",
+          "quote": "Is this, Is this는 이지스, 이지스, 이지스로 편하게 발음할 수 있어요.",
+          "quoteVerified": false
+        },
+        {
+          "start": 118,
+          "end": 197,
+          "what": "How does this('하르지스'), Is that('쌧'), Why are you('와이유') 패턴의 축약 발음과 예문, 실전 연출 영상을 이어 보여준다.",
+          "quote": "How does this, How does this는 하르지스, 하르지스, 하르지스로 편하게 발음할 수 있어요.",
+          "quoteVerified": false
+        },
+        {
+          "start": 198,
+          "end": 300,
+          "what": "Is there any('쎄어니'), When will you('웬으유'), How do you('하리유') 등의 발음 축약을 반복적인 구조로 연속 제시한다.",
+          "quote": "Is there any, Is there any는 세어니, 세어니, 세어니로 편하게 발음할 수 있어요.",
+          "quoteVerified": false
+        }
+      ]
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-11-18T16:07:08.622Z"
+}

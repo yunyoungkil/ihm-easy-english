@@ -1,0 +1,96 @@
+{
+  "videoId": "rcjx-VhsFDo",
+  "matchedKeyword": "",
+  "sourceTag": "이관핵심(3배↑)",
+  "migratedFrom": "outlier-reports",
+  "format": "쇼츠",
+  "title": "'시간' 영어단어4 | 일상생활영어 | 기초영어회화 | 왕초보영어",
+  "channelId": "UCSyomjvhjZ4Qp6Zp3dbXxTA",
+  "channelTitle": "굿럭영어",
+  "publishedAt": "2024-08-05T03:50:00Z",
+  "durationSec": 36,
+  "stats": {
+    "viewCount": 1118227,
+    "likeCount": 12405,
+    "commentCount": 72
+  },
+  "ratio": {
+    "outlierRatio": 18.06,
+    "ratioMethod": "legacy-outlier-report",
+    "ratioStatus": "ok",
+    "peerMedianViews": null
+  },
+  "pacing": {
+    "count": 0,
+    "medianGapSeconds": null,
+    "perMinute": 0,
+    "times": [],
+    "source": "ffmpeg 장면 전환 감지(코드)"
+  },
+  "adTier": "clean",
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "시간 관련 기초 영어 단어 시리즈 중 4번째 편임을 밝혀 일상생활 영어 단어 학습 욕구를 자극함",
+        "why": "제목의 '시간 영어단어 (4)' 문구를 썸네일 상단에 똑같이 배치하고 실제 영상 속 학습 단어 카드를 직관적으로 보여줌",
+        "quote": "'시간' 영어단어4 | 일상생활영어 | 기초영어회화 | 왕초보영어"
+      },
+      "descriptionPattern": {
+        "structure": "시간 영어단어 (4)",
+        "tags": [],
+        "quote": ""
+      },
+      "synergy": "제목의 '시간 영어단어 (4)' 문구를 썸네일 상단에 똑같이 배치하고 실제 영상 속 학습 단어 카드를 직관적으로 보여줌"
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "오늘(Today), 내일(Tomorrow), 지금(Now) 단어가 순서대로 등장하며 여성과 남성 성우가 영어 발음을 반복해 들려줌",
+        "quote": ""
+      },
+      "curiosityOpenClose": {
+        "what": "1번부터 5번까지 번호가 붙은 단어 목록을 하나씩 채워가는 방식으로 구성하여 끝까지 보며 5개 단어를 완성하고 싶게 만듦",
+        "quote": ""
+      },
+      "flow": [
+        {
+          "start": 0,
+          "end": 6,
+          "what": "1번 '오늘 - Today [투데이]' 단어가 제시되고 성우 발음이 반복됨",
+          "quote": ""
+        },
+        {
+          "start": 7,
+          "end": 14,
+          "what": "2번 '내일 - Tomorrow [투마아로우]' 단어가 제시되고 성우 발음이 반복됨",
+          "quote": ""
+        },
+        {
+          "start": 15,
+          "end": 21,
+          "what": "3번 '지금 - Now [나우]' 단어가 제시되고 성우 발음이 반복됨",
+          "quote": ""
+        },
+        {
+          "start": 22,
+          "end": 28,
+          "what": "4번 '과거 - Past [패스트]' 단어가 제시되고 성우 발음이 반복됨",
+          "quote": ""
+        },
+        {
+          "start": 29,
+          "end": 36,
+          "what": "5번 '미래 - Future [퓨처]' 단어 학습 후 완성된 5개 단어 전체 카드가 축소되며 영상이 마무리됨",
+          "quote": ""
+        }
+      ]
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-11-15T16:07:12.262Z"
+}

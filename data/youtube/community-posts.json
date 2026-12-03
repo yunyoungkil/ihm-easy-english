@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-24T06:26:16.870Z",
+  "updatedAt": "2026-12-03T16:00:11.480Z",
   "experiment": {
     "startedAt": "2026-11-24",
     "reviewAfter": "2026-12-22",
@@ -164,6 +164,97 @@
       "companionVideoScheduledAt": "2026-12-12T11:00:00Z",
       "episodeId": "ep34-shorts-consonant-cluster",
       "scheduledAt": "2026-11-24T06:26:16.870Z"
+    },
+    {
+      "id": "cp-cand-0YdM-5SACVw",
+      "format": "quiz",
+      "type": "video-followup-quiz",
+      "topicTrack": "english-fun",
+      "sourceVideoId": "0YdM-5SACVw",
+      "sourceTitle": "외국인이 영어로 말 걸면 머리가 하얘지는 이유 (틀어 두고 듣는 질문 30개)",
+      "approved": false,
+      "status": "candidate",
+      "content": "[자동 후보] 외국인이 영어로 말 걸면 머리가 하얘지는 이유 (틀어 두고 듣는 질문 30개) 기반 3초 퀴즈 초안 작성 대기",
+      "options": [],
+      "createdAt": "2026-12-03T16:00:11.480Z"
+    },
+    {
+      "id": "cp-cand-cW9pREzzrt0",
+      "format": "quiz",
+      "type": "video-followup-quiz",
+      "topicTrack": "english-fun",
+      "sourceVideoId": "cW9pREzzrt0",
+      "sourceTitle": "Best와 Vest, 입술 하나로 뜻이 갈립니다 | B vs V 24쌍 소리 연습",
+      "approved": false,
+      "status": "candidate",
+      "content": "[자동 후보] Best와 Vest, 입술 하나로 뜻이 갈립니다 | B vs V 24쌍 소리 연습 기반 3초 퀴즈 초안 작성 대기",
+      "options": [],
+      "createdAt": "2026-12-03T16:00:11.480Z"
+    },
+    {
+      "id": "cp-cand-91aunP3N8mQ",
+      "format": "quiz",
+      "type": "video-followup-quiz",
+      "topicTrack": "english-fun",
+      "sourceVideoId": "91aunP3N8mQ",
+      "sourceTitle": "원어민이 F와 P를 0.1초 만에 구별하는 법 | F vs P 24쌍 반복 듣기",
+      "approved": false,
+      "status": "candidate",
+      "content": "[자동 후보] 원어민이 F와 P를 0.1초 만에 구별하는 법 | F vs P 24쌍 반복 듣기 기반 3초 퀴즈 초안 작성 대기",
+      "options": [],
+      "createdAt": "2026-12-03T16:00:11.480Z"
+    },
+    {
+      "id": "cp-cand-a4E6XlTbTW0",
+      "format": "quiz",
+      "type": "video-followup-quiz",
+      "topicTrack": "english-fun",
+      "sourceVideoId": "a4E6XlTbTW0",
+      "sourceTitle": "영어 -S 끝소리 3가지, 이것만 알면 귀가 뚫립니다 | 24단어 반복 듣기",
+      "approved": false,
+      "status": "candidate",
+      "content": "[자동 후보] 영어 -S 끝소리 3가지, 이것만 알면 귀가 뚫립니다 | 24단어 반복 듣기 기반 3초 퀴즈 초안 작성 대기",
+      "options": [],
+      "createdAt": "2026-12-03T16:00:11.480Z"
+    },
+    {
+      "id": "cp-cand-UDwLERu-Tu8",
+      "format": "quiz",
+      "type": "video-followup-quiz",
+      "topicTrack": "english-fun",
+      "sourceVideoId": "UDwLERu-Tu8",
+      "sourceTitle": "미드에서 Right와 Light가 다르게 들렸던 진짜 이유 | 영어 R L 발음",
+      "approved": false,
+      "status": "candidate",
+      "content": "[자동 후보] 미드에서 Right와 Light가 다르게 들렸던 진짜 이유 | 영어 R L 발음 기반 3초 퀴즈 초안 작성 대기",
+      "options": [],
+      "createdAt": "2026-12-03T16:00:11.480Z"
+    },
+    {
+      "id": "cp-cand-8Ul_lkCkUCI",
+      "format": "quiz",
+      "type": "video-followup-quiz",
+      "topicTrack": "english-fun",
+      "sourceVideoId": "8Ul_lkCkUCI",
+      "sourceTitle": "외국인 앞에서 \"배불러요\" 했는데 '바보'로 들리는 아찔한 이유",
+      "approved": false,
+      "status": "candidate",
+      "content": "[자동 후보] 외국인 앞에서 \"배불러요\" 했는데 '바보'로 들리는 아찔한 이유 기반 3초 퀴즈 초안 작성 대기",
+      "options": [],
+      "createdAt": "2026-12-03T16:00:11.480Z"
+    },
+    {
+      "id": "cp-cand---Ajwp-UvIk",
+      "format": "quiz",
+      "type": "video-followup-quiz",
+      "topicTrack": "english-fun",
+      "sourceVideoId": "--Ajwp-UvIk",
+      "sourceTitle": "Sheep과 Ship, 둘 다 '쉽'으로 읽으셨나요? | 영어 모음 20쌍 반복 듣기",
+      "approved": false,
+      "status": "candidate",
+      "content": "[자동 후보] Sheep과 Ship, 둘 다 '쉽'으로 읽으셨나요? | 영어 모음 20쌍 반복 듣기 기반 3초 퀴즈 초안 작성 대기",
+      "options": [],
+      "createdAt": "2026-12-03T16:00:11.480Z"
     }
   ]
 }

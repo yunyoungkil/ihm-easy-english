@@ -1,0 +1,90 @@
+{
+  "videoId": "Tr4mmY1XtsA",
+  "matchedKeyword": "",
+  "sourceTag": "이관핵심(3배↑)",
+  "migratedFrom": "outlier-reports",
+  "format": "쇼츠",
+  "title": "각 알파벳 소리 익히기(Learning English letters with Hangl 'Aa~Zz')",
+  "channelId": "UCtdFj2BnAul5lWycpCHMBaw",
+  "channelTitle": "쑥쑥 영어(에리카)",
+  "publishedAt": "2023-05-12T03:45:16Z",
+  "durationSec": 42,
+  "stats": {
+    "viewCount": 1590946,
+    "likeCount": 18041,
+    "commentCount": 223
+  },
+  "ratio": {
+    "outlierRatio": 136.88,
+    "ratioMethod": "legacy-outlier-report",
+    "ratioStatus": "ok",
+    "peerMedianViews": null
+  },
+  "pacing": {
+    "count": 0,
+    "medianGapSeconds": null,
+    "perMinute": 0,
+    "times": [],
+    "source": "ffmpeg 장면 전환 감지(코드)"
+  },
+  "adTier": "clean",
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "알파벳의 개별 소리를 기초부터 직관적으로 배울 수 있음을 안내함",
+        "why": "썸네일은 '음가표'라는 한글 매핑 방식을 시각적으로 보여주어 제목의 내용을 보완함",
+        "quote": "각 알파벳 소리 익히기(Learning English letters with Hangl 'Aa~Zz')"
+      },
+      "descriptionPattern": {
+        "structure": "'음가표' 로 배우는 알파벳 소리 (기초편)",
+        "tags": [],
+        "quote": ""
+      },
+      "synergy": "썸네일은 '음가표'라는 한글 매핑 방식을 시각적으로 보여주어 제목의 내용을 보완함"
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "a부터 i까지 파란색 상자가 알파벳을 순서대로 순회하며 각 알파벳의 기본 소리를 발음함",
+        "quote": ""
+      },
+      "curiosityOpenClose": {
+        "what": "알파벳 표 전체가 한눈에 보여 z까지 끝까지 따라 읽게 만듦",
+        "quote": ""
+      },
+      "flow": [
+        {
+          "start": 0,
+          "end": 11,
+          "what": "a부터 g까지 알파벳 소리를 순서대로 발음함",
+          "quote": ""
+        },
+        {
+          "start": 12,
+          "end": 22,
+          "what": "h부터 n까지 알파벳 소리를 순서대로 발음함",
+          "quote": ""
+        },
+        {
+          "start": 23,
+          "end": 34,
+          "what": "o부터 u까지 알파벳 소리를 순서대로 발음함",
+          "quote": ""
+        },
+        {
+          "start": 35,
+          "end": 42,
+          "what": "v부터 z까지 발음한 뒤 풀영상 안내 화면으로 전환됨",
+          "quote": ""
+        }
+      ]
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-11-15T16:06:19.596Z"
+}

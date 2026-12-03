@@ -1,0 +1,105 @@
+{
+  "videoId": "JtIJpSwIDo8",
+  "matchedKeyword": "",
+  "sourceTag": "이관핵심(3배↑)",
+  "migratedFrom": "outlier-reports",
+  "format": "쇼츠",
+  "title": "한국인 대부분 틀리는 ear과 year 영어 발음 차이!",
+  "channelId": "UCokUZClKh1ZK0TjJgxVK5-g",
+  "channelTitle": "주아쌤_소리튠영어",
+  "publishedAt": "2025-03-24T08:00:14Z",
+  "durationSec": 30,
+  "stats": {
+    "viewCount": 849045,
+    "likeCount": 5551,
+    "commentCount": 153
+  },
+  "ratio": {
+    "outlierRatio": 42.97,
+    "ratioMethod": "legacy-outlier-report",
+    "ratioStatus": "ok",
+    "peerMedianViews": null
+  },
+  "pacing": {
+    "count": 4,
+    "medianGapSeconds": 5.7,
+    "perMinute": 8,
+    "times": [
+      3.4,
+      6.9,
+      14,
+      19.7
+    ],
+    "source": "ffmpeg 장면 전환 감지(코드)"
+  },
+  "adTier": "clean",
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "한국인들이 흔히 헷갈리는 영어 단어 ear와 year의 발음 차이를 짚어주며 호기심을 자극함",
+        "why": "썸네일과 제목 모두 ear와 year의 발음 차이를 다룬다는 핵심 정보를 동일하게 보여줌",
+        "quote": "한국인 대부분 틀리는 ear과 year 영어 발음 차이!"
+      },
+      "descriptionPattern": {
+        "structure": "대부분 틀리는 발음 ear & year ear [ɪr] / year [jɪr]",
+        "tags": [],
+        "quote": ""
+      },
+      "synergy": "썸네일과 제목 모두 ear와 year의 발음 차이를 다룬다는 핵심 정보를 동일하게 보여줌"
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "발표자가 등장해 ear는 모음만 있다고 설명한 뒤 영화 속 등장인물들이 ear를 발음하는 여러 예시를 보여주고, 이어 y가 붙는 year의 발음을 설명하며 미드 속 예시를 이어서 보여줌",
+        "quote": "여러분 귀는 Ear Ear 모만 있어요 그런데 우리 년이라고 하는 거는가 붙었죠 그거는 year"
+      },
+      "curiosityOpenClose": {
+        "what": "한국인들이 헷갈리기 쉬운 발음의 차이를 실제 영화 및 미드 속 원어민 발음 예시를 통해 바로 확인할 수 있도록 구성하여 계속 보게 만듦",
+        "quote": ""
+      },
+      "flow": [
+        {
+          "start": 0,
+          "end": 3,
+          "what": "ear 발음 설명 및 시범",
+          "quote": "여러분 귀는 Ear Ear 모만",
+          "quoteVerified": true
+        },
+        {
+          "start": 3,
+          "end": 9,
+          "what": "영화 속 ear 발음 사례 재생",
+          "quote": ""
+        },
+        {
+          "start": 9,
+          "end": 14,
+          "what": "year 발음의 y 소리 설명",
+          "quote": "있어요 그런데 우리 년이라고 하는 거는가 붙었죠 그거는 year",
+          "quoteVerified": true
+        },
+        {
+          "start": 14,
+          "end": 20,
+          "what": "미드 속 year 발음 사례 재생",
+          "quote": "years years years years year",
+          "quoteVerified": true
+        },
+        {
+          "start": 20,
+          "end": 30,
+          "what": "혀끝을 누르는 발음 요령과 y 사운드의 중요성 강조",
+          "quote": "혀끝으로 꾹 눌러 줘야 돼요 우리가 듣기에는 비슷한 거 아니야라고 느낄 수 있겠지만 그들이 듣기에는 완전 다른 소리예요 그래서 y 사운드 너무너무 중요합니다",
+          "quoteVerified": true
+        }
+      ]
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-11-29T14:20:31.625Z"
+}

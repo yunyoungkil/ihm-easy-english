@@ -1,0 +1,103 @@
+{
+  "videoId": "4LShGRVrbuQ",
+  "matchedKeyword": "",
+  "sourceTag": "이관핵심(3배↑)",
+  "migratedFrom": "outlier-reports",
+  "format": "롱폼",
+  "title": "[6시간 영어 회화 듣기] 원어민 일상 대화는 이걸로 끝내세요 (영어 팟캐스트 흘려듣기)",
+  "channelId": "UCE0Wpy2DlQRkR4LR6wJAbaw",
+  "channelTitle": "영어식 사고ㅣ원어민 팟캐스트",
+  "publishedAt": "2026-09-02T11:14:45Z",
+  "durationSec": 22738,
+  "stats": {
+    "viewCount": 408049,
+    "likeCount": 3193,
+    "commentCount": 113
+  },
+  "ratio": {
+    "outlierRatio": 19.78,
+    "ratioMethod": "legacy-outlier-report",
+    "ratioStatus": "ok",
+    "peerMedianViews": null
+  },
+  "pacing": {
+    "count": 1,
+    "medianGapSeconds": null,
+    "perMinute": 0.2,
+    "times": [
+      17.5
+    ],
+    "source": "ffmpeg 장면 전환 감지(코드)"
+  },
+  "adTier": "clean",
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "6시간 동안 틀어두기만 하면 원어민 일상 대화를 완벽히 끝낼 수 있다는 솔루션과 편의성을 강조함",
+        "why": "제목은 6시간 완성과 회화 듣기 목적을 강조하고, 썸네일은 미국/호주 원어민 출연 및 '그냥 틀어두세요'라는 흘려듣기 편의성을 시각화하여 상호 보완함",
+        "quote": "[6시간 영어 회화 듣기] 원어민 일상 대화는 이걸로 끝내세요 (영어 팟캐스트 흘려듣기)"
+      },
+      "descriptionPattern": {
+        "structure": "6시간 연속 듣기 미국 원어민 호주 원어민 그냥 틀어두세요 영어가 귀에 꽂혀요 Nice to CU",
+        "tags": [],
+        "quote": ""
+      },
+      "synergy": "제목은 6시간 완성과 회화 듣기 목적을 강조하고, 썸네일은 미국/호주 원어민 출연 및 '그냥 틀어두세요'라는 흘려듣기 편의성을 시각화하여 상호 보완함"
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "오프닝 자막 안내와 함께 두 여성 출연자가 화면 2분할로 등장하여 리스닝 실력 향상을 위한 영상 소개 및 미국/호주/프랑스 억양 차이에 대해 안내함",
+        "quote": "This video will help you improve your listening skills. I'm from the U.S., and Amelia has experience living in Australia and France, so you'll get to hear different accents and ways of speaking."
+      },
+      "curiosityOpenClose": {
+        "what": "편하게 앉아서 대화를 즐기며 얼마나 알아들을 수 있는지 테스트해보라는 메시지로 시청 동기를 부여함",
+        "quote": ""
+      },
+      "flow": [
+        {
+          "start": 0,
+          "end": 18,
+          "what": "영상 개요 및 출연진의 국적/거주 경험에 따른 억양 특징 소개",
+          "quote": "This video will help you improve your listening skills. I'm from the U.S., and Amelia has experience living in Australia and France, so you'll get to hear different accents and ways of speaking. Sit back, enjoy the conversation, and see how much you can catch!",
+          "quoteVerified": true
+        },
+        {
+          "start": 18,
+          "end": 54,
+          "what": "Ep.1 시작 안부 인사 및 최근 갑자기 더워진 여름 날씨와 밤에 에어컨 켜기 시작한 이야기",
+          "quote": "Hi Kayla. Hi Amelia, how are you? I'm great, how are you? Good, yes, surviving the heat so far. Right, it's been really hot these days.",
+          "quoteVerified": true
+        },
+        {
+          "start": 54,
+          "end": 146,
+          "what": "밤에 에어컨을 켜고 자는지에 대한 개인/남편 취향 차이 및 한국과 고국의 에어컨 문화 비교",
+          "quote": "Yes, but I like to sleep when it's cold, so I like having the air on. My husband is more comfortable with just a fan, but we have to compromise.",
+          "quoteVerified": false
+        },
+        {
+          "start": 146,
+          "end": 220,
+          "what": "요즘 한국의 높은 습도와 제습기 모드 사용 경험 공유",
+          "quote": "Yeah, well and it's so humid right now. So I think we're using the dehumidifying setting right now because it's like 60% 70% humidity in the house right now.",
+          "quoteVerified": false
+        },
+        {
+          "start": 220,
+          "end": 300,
+          "what": "딸 루엘라의 에어컨 사용 습관 및 한국 유치원/학원의 냉방 온도 기준과 부모들의 컴플레인 문화",
+          "quote": "She has her own air conditioning in her room. So she usually sleeps pretty well at night, but she's always preferred cooler temperatures.",
+          "quoteVerified": false
+        }
+      ]
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-11-25T02:41:15.712Z"
+}

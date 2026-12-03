@@ -1,0 +1,84 @@
+{
+  "videoId": "wgBELecJdjM",
+  "matchedKeyword": "",
+  "sourceTag": "이관핵심(3배↑)",
+  "migratedFrom": "outlier-reports",
+  "format": "쇼츠",
+  "title": "언어천재 타일러가 말하는 영어공부법",
+  "channelId": "UCBrtmaaLVMIZ4nx6Ifuf1SQ",
+  "channelTitle": "미쿡영어",
+  "publishedAt": "2024-08-05T21:00:43Z",
+  "durationSec": 61,
+  "stats": {
+    "viewCount": 1249471,
+    "likeCount": 25381,
+    "commentCount": 555
+  },
+  "ratio": {
+    "outlierRatio": 114.33,
+    "ratioMethod": "legacy-outlier-report",
+    "ratioStatus": "ok",
+    "peerMedianViews": null
+  },
+  "pacing": {
+    "count": 0,
+    "medianGapSeconds": null,
+    "perMinute": 0,
+    "times": [],
+    "source": "ffmpeg 장면 전환 감지(코드)"
+  },
+  "adTier": "clean",
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "언어천재로 알려진 인물이 보편적인 영어 공부법에 대한 통념을 뒤집는 새로운 관점을 제시할 것이라는 기대감을 준다.",
+        "why": "제목은 '영어공부법'이라고 특정하고 썸네일은 '언어 학습법?'이라고 범위를 넓혀 질문을 던지며 호기심을 유발한다.",
+        "quote": "언어천재 타일러가 말하는 영어공부법"
+      },
+      "descriptionPattern": {
+        "structure": "언어천재 타일러가 말하는 언어 학습법?",
+        "tags": [],
+        "quote": ""
+      },
+      "synergy": "제목은 '영어공부법'이라고 특정하고 썸네일은 '언어 학습법?'이라고 범위를 넓혀 질문을 던지며 호기심을 유발한다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "타일러가 언어는 학습하는 것이 아니라 습득하는 것이 가장 큰 부분이라고 말하며, 공부는 배움을 돕는 도구일 뿐이라고 설명한다.",
+        "quote": ""
+      },
+      "curiosityOpenClose": {
+        "what": "일반적인 공부법과 다른 '습득'과 '배움'의 개념 차이를 흥미롭게 풀어내며 시청자의 주의를 끈다.",
+        "quote": ""
+      },
+      "flow": [
+        {
+          "start": 0,
+          "end": 14,
+          "what": "언어는 학습이 아니라 습득이며 공부는 배움을 돕는 도구일 뿐이라고 주장한다.",
+          "quote": ""
+        },
+        {
+          "start": 15,
+          "end": 37,
+          "what": "공부와 배움의 차이를 '배우다'와 '몸에 배다'의 어근 연결로 설명하며 문화가 몸에 배는 것이 곧 '배우는 것'이라고 말한다.",
+          "quote": ""
+        },
+        {
+          "start": 38,
+          "end": 61,
+          "what": "외국어는 공부하고 싶은 것이 아니라 배우고 싶어 해야 하며, 문법을 꼼꼼히 따지기보다 실수를 하더라도 계속 활용하고 갖고 놀아야 습득할 수 있다고 강조한다.",
+          "quote": ""
+        }
+      ]
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-11-15T05:25:32.829Z"
+}

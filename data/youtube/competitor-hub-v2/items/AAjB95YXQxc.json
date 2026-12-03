@@ -1,0 +1,106 @@
+{
+  "videoId": "AAjB95YXQxc",
+  "matchedKeyword": "",
+  "sourceTag": "이관핵심(3배↑)",
+  "migratedFrom": "outlier-reports",
+  "format": "롱폼",
+  "title": "본토 영어 발음, 랩으로 연습하면 됩니다",
+  "channelId": "UCPAoqP-uh-toBBezBnDu5yQ",
+  "channelTitle": "이빨파티",
+  "publishedAt": "2026-08-21T09:41:55Z",
+  "durationSec": 577,
+  "stats": {
+    "viewCount": 250148,
+    "likeCount": 8380,
+    "commentCount": 142
+  },
+  "ratio": {
+    "outlierRatio": 21.31,
+    "ratioMethod": "legacy-outlier-report",
+    "ratioStatus": "ok",
+    "peerMedianViews": null
+  },
+  "pacing": {
+    "count": 4,
+    "medianGapSeconds": 106.2,
+    "perMinute": 0.8,
+    "times": [
+      33.5,
+      34.3,
+      140.5,
+      291
+    ],
+    "source": "ffmpeg 장면 전환 감지(코드)"
+  },
+  "adTier": "clean",
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "영어 발음을 본토인처럼 개선하는 방법으로 '랩 연습'이라는 파격적이고 흥미로운 해결책을 제안한다.",
+        "why": "제목은 '랩으로 발음 연습'이라는 주제를 명시하고, 썸네일은 실제 랩으로 연습할 영어 텅 트위스터 예시 문장과 힙합 연출 스타일을 visual로 보완한다.",
+        "quote": "본토 영어 발음, 랩으로 연습하면 됩니다"
+      },
+      "descriptionPattern": {
+        "structure": "if i put it in my batter it will make my batter bitter",
+        "tags": [],
+        "quote": ""
+      },
+      "synergy": "제목은 '랩으로 발음 연습'이라는 주제를 명시하고, 썸네일은 실제 랩으로 연습할 영어 텅 트위스터 예시 문장과 힙합 연출 스타일을 visual로 보완한다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "보라색 후드를 쓴 출연자가 빠른 템포의 영어 텅 트위스터를 랩처럼 뱉어내고 선글라스를 착용하며 힙합 비트에 맞춰 시범을 보인다.",
+        "quote": "If Peter Piper picked a pack of pickled peppers, where's a pack of pickled peppers?"
+      },
+      "curiosityOpenClose": {
+        "what": "실제로 랩 비트에 맞춰 텅 트위스터를 구현하는 화려한 시범을 보여줌으로써 영어 발음을 흥미롭게 배울 수 있다는 기대감을 준다.",
+        "quote": ""
+      },
+      "flow": [
+        {
+          "start": 0,
+          "end": 33,
+          "what": "힙합 비트에 맞춰 텅 트위스터 문장(Peter Piper, Batter bitter)을 랩처럼 신나게 구사하는 인트로 시범을 선보인다.",
+          "quote": "If Peter Piper picked a pack of pickled peppers... If I put it in my batter it will make my batter bitter",
+          "quoteVerified": false
+        },
+        {
+          "start": 34,
+          "end": 116,
+          "what": "한국어와 영어의 구강 근육 사용 차이를 설명하며 꼼수 없이 매일 훈련해야 발음이 좋아진다는 점을 강조한다.",
+          "quote": "회화는 되는데 발음이 안 된다... shortcut 없습니다. 그냥 존나게 많이 해야 돼요.",
+          "quoteVerified": false
+        },
+        {
+          "start": 117,
+          "end": 224,
+          "what": "첫 번째 팁인 '입 풀기(얼굴 근육 쓰기)'를 소개하며 입술 털기 sound와 과장된 입 모양 시범을 보인다.",
+          "quote": "첫 번째 입 풀기. 입을 풀어야 됩니다. 얼굴 근육을 써야 됩니다.",
+          "quoteVerified": true
+        },
+        {
+          "start": 225,
+          "end": 298,
+          "what": "두 번째 팁인 '텅 트위스터 연습'을 제시하고 챗GPT를 활용해 텅 트위스터 문장을 받아 훈련하는 팁을 안내한다.",
+          "quote": "자 두 번째 tongue twisters... 채집비티한테 영어 tongue twister 한 다섯 개 달라 해 맨날",
+          "quoteVerified": false
+        },
+        {
+          "start": 299,
+          "end": 300,
+          "what": "세 번째 팁인 'Self-awareness(카메라 녹화를 통한 자기 객관화)'를 언급하기 시작한다.",
+          "quote": "자 이제 세 번째 self awareness 객관적인 판단이 중요한데요",
+          "quoteVerified": true
+        }
+      ]
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-11-20T11:19:12.314Z"
+}

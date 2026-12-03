@@ -1,0 +1,101 @@
+{
+  "videoId": "Huym2jJCaV8",
+  "matchedKeyword": "",
+  "sourceTag": "이관핵심(3배↑)",
+  "migratedFrom": "outlier-reports",
+  "format": "쇼츠",
+  "title": "'시간' 영어단어5 | 일상생활영어 | 기초영어회화 | 왕초보영어",
+  "channelId": "UCSyomjvhjZ4Qp6Zp3dbXxTA",
+  "channelTitle": "굿럭영어",
+  "publishedAt": "2024-08-06T03:40:00Z",
+  "durationSec": 37,
+  "stats": {
+    "viewCount": 304815,
+    "likeCount": 3651,
+    "commentCount": 23
+  },
+  "ratio": {
+    "outlierRatio": 32.81,
+    "ratioMethod": "legacy-outlier-report",
+    "ratioStatus": "ok",
+    "peerMedianViews": null
+  },
+  "pacing": {
+    "count": 0,
+    "medianGapSeconds": null,
+    "perMinute": 0,
+    "times": [],
+    "source": "ffmpeg 장면 전환 감지(코드)"
+  },
+  "adTier": "clean",
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "시간에 관련된 기초 영어 단어 5가지를 배울 수 있음을 직관적으로 제시함",
+        "why": "제목의 '시간 영어단어 5'와 썸네일의 '시간 영어단어 (5)'가 정확히 일치하여 단어 학습 내용임을 강조함",
+        "quote": "'시간' 영어단어5 | 일상생활영어 | 기초영어회화 | 왕초보영어"
+      },
+      "descriptionPattern": {
+        "structure": "매일 들으면 나도 영어 고수 시간 영어단어 (5)",
+        "tags": [],
+        "quote": ""
+      },
+      "synergy": "제목의 '시간 영어단어 5'와 썸네일의 '시간 영어단어 (5)'가 정확히 일치하여 단어 학습 내용임을 강조함"
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "시간 단어 목록 중 1번 '현재(Present)', 2번 '평일(Weekday)'의 영어 단어와 한글 발음 표기가 나오며 원어민 음성이 발음함",
+        "quote": "present"
+      },
+      "curiosityOpenClose": {
+        "what": "1번부터 5번까지 번호가 매겨진 시간 관련 단어 목록을 순서대로 완성해 가는 시각적 구조로 몰입감을 줌",
+        "quote": ""
+      },
+      "flow": [
+        {
+          "start": 0,
+          "end": 6,
+          "what": "1번 단어 '현재'의 영어 단어 Present와 한글 발음 '프레전트' 표시 및 음성 반복",
+          "quote": "present",
+          "quoteVerified": true
+        },
+        {
+          "start": 7,
+          "end": 13,
+          "what": "2번 단어 '평일'의 영어 단어 Weekday와 한글 발음 '윅데이' 표시 및 음성 반복",
+          "quote": "weekday",
+          "quoteVerified": true
+        },
+        {
+          "start": 14,
+          "end": 20,
+          "what": "3번 단어 '주말'의 영어 단어 Weekend와 한글 발음 '위켄드' 표시 및 음성 반복",
+          "quote": "weekend",
+          "quoteVerified": true
+        },
+        {
+          "start": 21,
+          "end": 27,
+          "what": "4번 단어 '휴일'의 영어 단어 Holiday와 한글 발음 '할러데이' 표시 및 음성 반복",
+          "quote": "holiday",
+          "quoteVerified": true
+        },
+        {
+          "start": 28,
+          "end": 37,
+          "what": "5번 단어 '기념일'의 영어 단어 Anniversary와 한글 발음 '애너버서리' 표시 후 전체 목록 화면 조망",
+          "quote": "anniversary",
+          "quoteVerified": true
+        }
+      ]
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-11-18T16:07:43.337Z"
+}

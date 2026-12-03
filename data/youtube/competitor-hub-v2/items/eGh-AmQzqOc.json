@@ -1,0 +1,78 @@
+{
+  "videoId": "eGh-AmQzqOc",
+  "matchedKeyword": "",
+  "sourceTag": "이관핵심(3배↑)",
+  "migratedFrom": "outlier-reports",
+  "format": "쇼츠",
+  "title": "지금까지 써본 영어공부 앱/웹 순위 총정리 (내돈내산. 광고X. 고정댓글에 적어둠)",
+  "channelId": "UCgQDwGhGxz09WGrF6SHFwqQ",
+  "channelTitle": "engrit = englishstudy + grit",
+  "publishedAt": "2024-10-01T05:30:43Z",
+  "durationSec": 11,
+  "stats": {
+    "viewCount": 607824,
+    "likeCount": 1317,
+    "commentCount": 25
+  },
+  "ratio": {
+    "outlierRatio": 975.89,
+    "ratioMethod": "legacy-outlier-report",
+    "ratioStatus": "ok",
+    "peerMedianViews": null
+  },
+  "pacing": {
+    "count": 5,
+    "medianGapSeconds": 1.2,
+    "perMinute": 27.3,
+    "times": [
+      0.2,
+      5.1,
+      6.2,
+      7.5,
+      8.7
+    ],
+    "source": "ffmpeg 장면 전환 감지(코드)"
+  },
+  "adTier": "clean",
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "여러 영어공부 앱과 웹사이트를 직접 써보고 순위를 총정리해준다는 솔직 후기(내돈내산, 광고 없음)로 시청자의 호기심과 기대감을 유발함",
+        "why": "제목에서 약속한 다양한 앱 사용 경험을 실제로 조작하는 시각적 장면으로 보여주어 제목의 내용을 보완함",
+        "quote": "지금까지 써본 영어공부 앱/웹 순위 총정리 (내돈내산. 광고X. 고정댓글에 적어둠)"
+      },
+      "descriptionPattern": {
+        "structure": "",
+        "tags": [],
+        "quote": ""
+      },
+      "synergy": "제목에서 약속한 다양한 앱 사용 경험을 실제로 조작하는 시각적 장면으로 보여주어 제목의 내용을 보완함"
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "손가락으로 스마트폰의 다양한 영어 학습 앱을 터치하고 조작하는 모습, 키보드로 타자 치는 모습, 차를 우려내는 모습, 모니터 속 필기 정리 화면, 하늘을 찍은 외경 모습이 빠른 템포의 분할 화면과 전환으로 펼쳐짐",
+        "quote": ""
+      },
+      "curiosityOpenClose": {
+        "what": "여러 학습 앱을 실제로 사용하는 빠른 분할 화면 연출을 통해 공부 팁과 정리 내용이 이어질 것이라는 기대감을 줌",
+        "quote": ""
+      },
+      "flow": [
+        {
+          "start": 0,
+          "end": 11,
+          "what": "스마트폰 거치대에 놓인 폰에서 여러 영어 공부 앱을 터치해 실행하고, 모니터 화면의 정리 노트를 보여준 뒤 야외 하늘 풍경으로 영상을 마무리함",
+          "quote": ""
+        }
+      ]
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-11-12T16:00:52.100Z"
+}

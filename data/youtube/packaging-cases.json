@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "note": "썸네일·문구·제목 사례집. 읽는 법: npm run packaging-cases(목록 전체) → --show로 고른 3~5개 원본과 그림을 직접 연다. 숫자는 유튜브 연동 실측값.",
   "cases": [
     {
@@ -1725,6 +1725,142 @@
         "xMedian": 1,
         "image": "images/packaging-cases/auto-sh-nnwyhfkw14-contrast.jpg",
         "diff": "대조 영상은 구체적 상황(택시)과 2단어 표현을 나열해 다소 평이한 정보형인 반면, 성공 영상은 '해외여행 입국신고서'라는 누구나 겪는 막막함을 정조준하고 '5개', '3분'이라는 즉각적 해결 숫자를 크게 내걸었다."
+      }
+    },
+    {
+      "id": "auto-lf-s3pb1lsit8e",
+      "status": "active",
+      "addedAt": "2026-12-04",
+      "addedBy": "자동 수집 (gemini-3.5-flash)",
+      "source": "trend",
+      "videoId": "s3pb1lsIt8E",
+      "channel": "닥터프렌즈",
+      "genre": "건강·의학",
+      "format": "LONGFORM",
+      "images": [
+        "images/packaging-cases/auto-lf-s3pb1lsit8e-default.jpg"
+      ],
+      "title": "마약을 딱 한번만 해도 뇌에서 벌어지는 일 | 화학자와 의사들",
+      "thumbText": "(정신과의사) / (화학자) / (내과의사) / (이비인후과의사) / 우리가 몰랐던 / 마약의 모든 것",
+      "variants": "",
+      "numbers": {
+        "views": 1910981,
+        "subs": 1430000,
+        "channelMedian": 159224,
+        "xMedian": 12,
+        "checkedAt": "2026-12-04",
+        "note": "같은 채널·형식 최근 17편 중앙값 대비(공개 67일째)."
+      },
+      "credit": "mixed",
+      "creditWhy": "대중의 강한 호기심을 자극하는 '마약과 뇌'라는 파격적인 주제 선정과 함께, 화학자를 포함한 4인 전문가 라인업 및 어둡고 진지한 타이포 그래픽이 시너지를 내어 높은 클릭률을 기록했습니다.",
+      "analysis": {
+        "synergy": "썸네일은 4명 전문가의 직함과 '마약의 모든 것'이라는 웅장한 대주제를 묵직하게 잡아주고, 제목은 '딱 한번만 해도 뇌에서 벌어지는 일'이라는 구체적이고 치명적인 틈새 궁금증을 찔러 클릭을 완성합니다.",
+        "curiosity": "마약을 단 한 번만 해도 뇌가 어떻게 망가지는지, 의사와 화학자는 이를 과학적으로 어떻게 설명할지에 대한 강력한 탐구욕.",
+        "clickDesire": "위험하고 자극적인 금기 소재를 전문 의료진과 과학자의 시선으로 정확히 확인하고 싶다는 지적 호기심과 경각심.",
+        "camera": "전문가 4인의 상반신/얼굴을 정면 및 측면 심각한 표정으로 촘촘히 컷아웃 배치하여 무게감과 전문성을 극대화함.",
+        "graphics": "어두운 흑백톤 배경 위에 노란색과 질감이 느껴지는 굵은 흰색 거친 타이포를 사용해 탐사 보도나 다큐멘터리 같은 중대성을 연출함.",
+        "emotion": "충격, 경각심, 금기에 대한 호기심.",
+        "promise": "전문가들이 풀어주는 마약의 치명적 뇌 작용 메커니즘을 명확히 알 수 있음.",
+        "aiLook": "모바일 화면에서도 하단의 '마약의 모든 것' 텍스트와 상단 직함 괄호가 또렷하게 읽혀 시선을 즉시 사로잡음.",
+        "eyeOrder": {
+          "first": "하단 굵은 거친 텍스트 '마약의 모든 것'",
+          "second": "상단 4인의 인물 얼굴과 (화학자), (정신과의사) 직함",
+          "shrink": "배경의 어둡고 은은한 주사기·실험도구 이미지"
+        }
+      },
+      "transfer": "'단 1번만 잘못 써도 의통 터지는 영어 발음'처럼 금기·위험 요소를 전문가 권위와 조합해 굵은 타이포로 강조하는 구조.",
+      "notTransferable": "마약이라는 파격적 사회적 이슈 소재와 의사 3인 및 화학자로 구성된 채널 특유의 출연진 라인업.",
+      "makeWith": [
+        "knowledge/thumbnail-strategy.md"
+      ],
+      "tags": {
+        "emotion": [
+          "경각심",
+          "호기심"
+        ],
+        "device": [
+          "전문가 배치",
+          "강렬한 타이포"
+        ],
+        "situation": [
+          "파격 주제"
+        ]
+      },
+      "usedIn": [],
+      "contrast": {
+        "videoId": "zti7tYcmK4Q",
+        "title": "낮엔 무기력, 밤엔 불면? 의사들이 꼽은 노화 늦추는 호르몬 4가지 | 롱제비티",
+        "views": 159224,
+        "xMedian": 1,
+        "image": "images/packaging-cases/auto-lf-s3pb1lsit8e-contrast.jpg",
+        "diff": "대조 영상은 흔한 건강·호르몬 정보 주제였던 반면, 본 영상은 사회적으로 뜨겁고 금기시되는 마약 소재를 '딱 한번만 해도 뇌에 생기는 변화'라는 극적 단서와 전문가 4인 썸네일로 직관 배치했습니다."
+      }
+    },
+    {
+      "id": "auto-sh-q9g9xnzvcng",
+      "status": "active",
+      "addedAt": "2026-12-04",
+      "addedBy": "자동 수집 (gemini-3.5-flash-lite)",
+      "source": "trend",
+      "videoId": "q9G9xnzVcng",
+      "channel": "약사가 들려주는 약 이야기",
+      "genre": "건강·약학",
+      "format": "SHORTS",
+      "images": [
+        "images/packaging-cases/auto-sh-q9g9xnzvcng-default.jpg"
+      ],
+      "title": "고약사가 평생 먹을 5가지 영양제?",
+      "thumbText": "평생 끊지 않고 먹을 / 근거 있는 영양제 TOP5",
+      "variants": "",
+      "numbers": {
+        "views": 564476,
+        "subs": 2020000,
+        "channelMedian": 42743.5,
+        "xMedian": 13.21,
+        "checkedAt": "2026-12-04",
+        "note": "같은 채널·형식 최근 20편 중앙값 대비(공개 45일째)."
+      },
+      "credit": "thumbnail",
+      "creditWhy": "평소의 특정 영양제 효능 소개보다 '평생 끊지 않고 먹을 TOP5'라는 종합적이고 확실한 가이드를 제시하여 시청자의 필수 시청 욕구를 자극했기 때문이다.",
+      "analysis": {
+        "synergy": "제목은 '평생 먹을 5가지 영양제'로 궁금증을 유발하고, 썸네일은 '근거 있는 TOP5'라는 타이틀로 신뢰와 구체성을 더해 역할을 분담했다.",
+        "curiosity": "도대체 평생 돈 주고 사 먹어야 할 영양제 5가지가 무엇이며 내 기준에 맞는지 확인하고 싶은 호기심을 자극한다.",
+        "clickDesire": "불필요한 영양제를 거르고 꼭 먹어야 할 알짜배기 영양제 정보를 얻어 시간과 비용을 아끼고 싶어지는 심리",
+        "camera": "전문가인 약사가 상반신을 정면으로 향하고 마이크를 든 채 신뢰감 있는 표정으로 카메라를 응시하는 구도",
+        "graphics": "가독성이 뛰어난 빨간색과 파란색 강조 박스를 활용해 핵심 키워드인 '평생 끊지 않고'와 '영양제 TOP5'를 즉각적으로 인지시킴",
+        "emotion": "건강을 챙기고 싶지만 무엇을 먹어야 할지 모르는 불안감과 확실한 답을 얻었을 때의 안도감",
+        "promise": "이 영상을 보면 평생 챙겨 먹어야 할 근거 있는 영양제 5가지를 확실하게 알 수 있을 것이라는 기대감",
+        "aiLook": "모바일 화면에서 한눈에 들어오는 깔끔한 폰트 크기와 직관적인 색상 대비로 인위적인 느낌 없이 자연스럽고 가독성이 높음",
+        "eyeOrder": {
+          "first": "상단 빨간색 바탕의 '평생 끊지 않고 먹을' 문구",
+          "second": "하단 파란색의 '근거 있는 영양제 TOP5' 문구",
+          "shrink": "배경의 약국 선반과 인물의 손짓"
+        }
+      },
+      "transfer": "모두가 궁금해하는 필수 리스트(TOP5) 형태를 전면에 내세워 클릭을 유도한다.",
+      "notTransferable": "200만 구독자를 보유한 유명 약사라는 브랜드 신뢰도",
+      "makeWith": [
+        "knowledge/thumbnail-strategy.md"
+      ],
+      "tags": {
+        "emotion": [
+          "필수정보"
+        ],
+        "device": [
+          "리스트형"
+        ],
+        "situation": [
+          "건강정보"
+        ]
+      },
+      "usedIn": [],
+      "contrast": {
+        "videoId": "75cNXefbRJY",
+        "title": "유산균 공복에 섭취 할 필요가 없는 이유? (유산균 섭취시점)",
+        "views": 42703,
+        "xMedian": 1,
+        "image": "images/packaging-cases/auto-sh-q9g9xnzvcng-contrast.jpg",
+        "diff": "대조 영상은 특정 유산균의 섭취 시점에 대한 지식 전달형인 반면, 성공 영상은 시청자가 가장 궁금해하는 '평생 먹어야 할 영양제 순위'를 전면에 내세웠다."
       }
     }
   ]

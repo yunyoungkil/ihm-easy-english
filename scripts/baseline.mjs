@@ -16,8 +16,8 @@ import {SMALL_SAMPLE_IMPRESSIONS} from './growth-rules.mjs';
 const dataDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'data', 'youtube');
 export const baselinesPath = join(dataDir, 'baselines.json');
 
-const QUANTILE_MEDIAN = 0.5; // allow-literal: 분위수의 정의(중앙값)
-const QUANTILE_UPPER = 0.75; // allow-literal: 분위수의 정의(상위 25% 경계)
+export const QUANTILE_MEDIAN = 0.5; // allow-literal: 분위수의 정의(중앙값)
+export const QUANTILE_UPPER = 0.75; // allow-literal: 분위수의 정의(상위 25% 경계)
 const QUANTILE_LOWER = 0.25; // allow-literal: 분위수의 정의(하위 25% 경계)
 // 2026-11-13 사용자 결정: 두 단계 판정. 1단계 "좋은 점 후보" = 평소의 1.5배 이상(루프를 자주 돌리는 재료), 2단계 "기준선 갱신"(가끔).
 // "평소" = 같은 형식에서 비슷한 길이 최근 10편의 중앙값. 유튜브도 "일반적인 시청 지속 시간"을 비슷한 길이 최근 10개로 잡는다(고객센터 "콘텐츠 탭 분석 팁").

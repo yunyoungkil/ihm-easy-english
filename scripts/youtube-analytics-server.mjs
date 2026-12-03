@@ -57,7 +57,8 @@ async function writeJsonAtomic(file, data) {
   await rename(tmp, file);
 }
 import { resolveVideoFormat } from './video-format.mjs';
-import { renderReportPage as renderOutlierReportPage, renderReportIndex as renderOutlierReportIndex, renderMarkdownPage, renderVisualLibraryPage, renderTransformSheetPage, renderTransformSheetIndex, renderPackagingCasesPage } from './outlier-report-view.mjs';
+import { renderMarkdownPage, renderTransformSheetPage, renderTransformSheetIndex, renderPackagingCasesPage } from './outlier-report-view.mjs';
+import { renderHubReportIndex, renderHubReportPage, renderMissingReportPage } from './hub-report-view.mjs';
 import { loadCases as loadPackagingCases, loadRecentCaseIds as loadRecentPackagingCaseIds } from './packaging-cases.mjs';
 import { buildFromProject as buildNextEpisodeInput, nextEpisodeInputPath } from './next-episode-input.mjs';
 import { formatRatioLabel, ratioTier } from './peer-ratio.mjs';
@@ -2823,7 +2824,6 @@ function renderNextInputCard() {
     '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px">' +
       '<a class="btn btn-sm btn-cyan" href="/transform-sheets" target="_blank" rel="noopener">📝 비교 시트 →</a>' +
       '<a class="btn btn-sm" href="/next-input" target="_blank" rel="noopener">전체 보기 →</a>' +
-      '<a class="btn btn-sm" href="/visual-library" target="_blank" rel="noopener">📸 연출 자료집 →</a>' +
       '<span class="card-subtext" style="margin-left:auto">' + esc(when) + '</span>' +
     '</div></div>';
 }
@@ -5483,18 +5483,21 @@ const server = createServer(async (req, res) => {
     // 합친 아웃라이어 리포트 화면(읽기 전용, 2026-11-12). 캡처는 2026-11-16부터 깃으로 동기화된다 —
     // 빠진 캡처가 있으면 서버가 뒤에서 하나씩 만들고 화면은 안내를 띄운 뒤 스스로 새로고침한다.
     if (url.pathname === '/outlier-reports') {
-      const hubReports = loadHubItems(projectDir).map(hubItemToReportShape);
       res.writeHead(200, {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store'});
-      res.end(renderOutlierReportIndex(hubReports, {links: sheetLinksByVideo(loadTransformSheets())}));
+      res.end(renderHubReportIndex(loadHubItems(projectDir), {sheetLinks: sheetLinksByVideo(loadTransformSheets()), format: String(url.searchParams.get('format') || '')}));
       return;
     }
     const outlierReportMatch = url.pathname.match(/^\/outlier-report\/([\w-]{11})$/);
     if (outlierReportMatch) {
       const hubItem = loadHubItems(projectDir).find((i) => i.videoId === outlierReportMatch[1]);
-      const report = hubItemToReportShape(hubItem);
-      if (!report) return json(res, 404, {error: '이 영상의 리포트가 없습니다.'});
+      const allSheets = loadTransformSheets();
+      if (!hubItem) {
+        res.writeHead(404, {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store'});
+        res.end(renderMissingReportPage(outlierReportMatch[1], {sheets: allSheets}));
+        return;
+      }
       res.writeHead(200, {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store'});
-      res.end(renderOutlierReportPage(report, {framesPending: 0, hasSheet: loadTransformSheets().some((t) => t.sourceVideoId === outlierReportMatch[1]), sheetLinks: sheetLinksByVideo(loadTransformSheets()).get(outlierReportMatch[1]) || []}));
+      res.end(renderHubReportPage(hubItem, {sheetLinks: sheetLinksByVideo(allSheets).get(outlierReportMatch[1]) || [], sheets: allSheets}));
       return;
     }
     // 비교 시트(2026-11-12): 경쟁 영상과 우리가 만들 콘텐츠를 같은 행에서 좌우로 비교한다. 읽기 전용.
@@ -5913,9 +5916,8 @@ const server = createServer(async (req, res) => {
     }
     // 연출 자료집 페이지(탭은 6개로 두기로 한 결정 때문에 따로 연다): 모든 리포트의 화면 변화. 빠진 캡처는 뒤에서 만든다.
     if (url.pathname === '/visual-library') {
-      const items = loadHubItems(projectDir);
-      res.writeHead(200, {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store'});
-      res.end(renderVisualLibraryPage([], {query: String(url.searchParams.get('q') || '').slice(0, 100), reports: items.length, pendingReports: 0}));
+      res.writeHead(302, {'Location': '/outlier-reports', 'Cache-Control': 'no-store'});
+      res.end();
       return;
     }
     // 다음 기획 입력(매일 루프가 만드는 파일과 같은 계산)을 전체 관제 카드와 전체 페이지로 보여 준다.

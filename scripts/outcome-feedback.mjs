@@ -7,9 +7,10 @@ import {existsSync, readFileSync} from 'node:fs';
 import {mkdir, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {MIN_POINTS_POOL, QUANTILE_MEDIAN, QUANTILE_UPPER, quantile, stayedObservation} from './baseline.mjs';
 import {applyOutcomeFeedbackToPillar1} from './pillar1-keywords.mjs';
 import {LEDGER_REL, loadHubItems} from './pillar2-competitor-hub.mjs';
-import {loadEpisodeOutcomes} from './planning-outcome.mjs';
+import {MIN_VIEWS_7D, loadEpisodeOutcomes} from './planning-outcome.mjs';
 
 export const FLOATING_WIN_MULTIPLIER = 0.8; // allow-literal: 최근 90일 최고 -20% 유동선
 export const FLOATING_BREAKOUT_MULTIPLIER = 1.2; // allow-literal: 최근 90일 최고 +20% 돌파선
@@ -31,45 +32,68 @@ function readJsonSafe(filePath, fallback) {
   }
 }
 
-function getFormatRetentionSignal({format, studioVideo = null, lifetimeVideo = null, analyticsPerf = null, formatBaselines = {}}) {
-  const isShorts = format === 'SHORTS';
-  const metrics = formatBaselines?.metrics || {};
-  const watchMedian = metrics.watchSeconds7d?.median ?? null;
-  const watchUpper = metrics.watchSeconds7d?.upper ?? null;
-  const watchSec = studioVideo?.avgViewSeconds ?? lifetimeVideo?.first7d?.avgViewDuration ?? analyticsPerf?.averageViewDuration ?? null;
+const num = (x) => (x === null || x === undefined || x === '' || !Number.isFinite(Number(x)) ? null : Number(x));
+const PERCENT = 100; // allow-literal: 퍼센트 환산
+const round1 = (x) => Math.round(x * 10) / 10; // allow-literal: 소수 첫째 자리
 
-  if (isShorts) {
-    const stayedMedian = metrics.stayedToWatch?.median ?? null;
-    const stayedUpper = metrics.stayedToWatch?.upper ?? null;
-    const stayed = studioVideo?.stayedToWatchPercent ?? null;
-    if (stayed != null && stayedMedian != null) {
-      return {
-        metric: 'stayedToWatch',
-        value: Number(stayed),
-        median: Number(stayedMedian),
-        upper: stayedUpper != null ? Number(stayedUpper) : null,
-        aboveAvg: Number(stayed) >= Number(stayedMedian),
-        top25: stayedUpper != null ? Number(stayed) >= Number(stayedUpper) : Number(stayed) >= Number(stayedMedian),
-      };
+/**
+ * 공개 첫 7일 평균 시청 시간 ÷ 영상 길이(%)의 같은 형식 기준선. baselines.json의 평균 시청 시간 기준선과 같은 표본 규칙을 쓴다:
+ * 첫 7일 조회가 같은 형식 중앙값 이상인 영상만(적은 조회의 평균은 한 명 차이로 크게 흔들린다), 표본이 MIN_POINTS_POOL 미만이면 판정하지 않는다(null).
+ * 칸 이름은 실제 파일 기준: video-lifetime.json videos[id].first7d.{views, averageViewDuration}, catalog.json videos[].durationSeconds.
+ */
+export function computeWatchPercentBaseline(format, {catalog = [], lifetime = {}} = {}) {
+  const rows = [];
+  for (const v of catalog) {
+    if (v?.format !== format) continue;
+    const f = lifetime?.[v.videoId]?.first7d;
+    const views = num(f?.views);
+    const sec = num(f?.averageViewDuration);
+    const dur = num(v.durationSeconds);
+    if (views === null || sec === null || !dur) continue;
+    rows.push({views, pct: (sec / dur) * PERCENT});
+  }
+  const floor = quantile(rows.map((r) => r.views), QUANTILE_MEDIAN);
+  const used = rows.filter((r) => r.views >= floor).map((r) => r.pct);
+  if (used.length < MIN_POINTS_POOL) return null;
+  return {n: used.length, median: round1(quantile(used, QUANTILE_MEDIAN)), upper: round1(quantile(used, QUANTILE_UPPER))};
+}
+
+const judge = (metric, value, median, upper, extra = {}) => ({
+  metric,
+  value,
+  median,
+  upper,
+  aboveAvg: value >= median,
+  top25: upper != null ? value >= upper : value >= median,
+  ...extra,
+});
+
+/**
+ * 시청 지속 축. 기준선과 같은 정의의 값끼리만 비교한다(기간이 다른 값은 섞지 않는다).
+ * - 쇼츠: 계속 시청함(baseline.mjs stayedObservation, 조회 100회 이상 창) → 없으면 첫 7일 평균 시청 시간.
+ * - 롱폼: 첫 7일 평균 시청 시간 ÷ 영상 길이(%) vs 같은 형식 기준선(길이가 다른 영상을 공정하게) → 없으면 첫 7일 평균 시청 시간.
+ * 비교할 값이나 기준선이 없으면 aboveAvg·top25를 null로 둔다(판정하지 않음).
+ */
+function getFormatRetentionSignal({format, stayedObs = null, studioVideo = null, lifetimeVideo = null, durationSeconds = null, formatBaselines = {}, percentBaseline = null}) {
+  const metrics = formatBaselines?.metrics || {};
+  const watchSec = num(lifetimeVideo?.first7d?.averageViewDuration);
+
+  if (format === 'SHORTS') {
+    const stayedMedian = num(metrics.stayedToWatch?.median);
+    const stayedUpper = num(metrics.stayedToWatch?.upper);
+    const stayed = stayedObs && num(stayedObs.views) !== null && stayedObs.views >= MIN_VIEWS_7D
+      ? num(stayedObs.value)
+      : num(studioVideo?.stayedToWatchPercent);
+    if (stayed !== null && stayedMedian !== null) return judge('stayedToWatch', stayed, stayedMedian, stayedUpper);
+  } else {
+    const dur = num(durationSeconds);
+    if (watchSec !== null && dur && percentBaseline?.median != null) {
+      return judge('watchPercent7d', round1((watchSec / dur) * PERCENT), percentBaseline.median, percentBaseline.upper ?? null, {watchSeconds: watchSec, baselineN: percentBaseline.n});
     }
   }
 
-  if (watchSec != null && watchMedian != null) {
-    return {
-      metric: 'watchSeconds7d',
-      value: Number(watchSec),
-      median: Number(watchMedian),
-      upper: watchUpper != null ? Number(watchUpper) : null,
-      aboveAvg: Number(watchSec) >= Number(watchMedian),
-      top25: watchUpper != null ? Number(watchSec) >= Number(watchUpper) : Number(watchSec) >= Number(watchMedian),
-    };
-  }
-
-  const avgPct = studioVideo?.avgViewPercent ?? lifetimeVideo?.first7d?.avgViewPercentage ?? analyticsPerf?.averageViewPercentage ?? null;
-  if (avgPct != null) {
-    // 평균 조회율은 채널 기준선(baselines.json)이 없어 값만 남기고 높고 낮음은 판정하지 않는다.
-    return {metric: 'avgViewPercentage', value: Number(avgPct), median: null, upper: null, aboveAvg: null, top25: null};
-  }
+  const watchMedian = num(metrics.watchSeconds7d?.median);
+  if (watchSec !== null && watchMedian !== null) return judge('watchSeconds7d', watchSec, watchMedian, num(metrics.watchSeconds7d?.upper));
 
   return {metric: null, value: null, median: null, upper: null, aboveAvg: null, top25: null};
 }
@@ -83,8 +107,10 @@ export function evaluateTwoAxisOutcome({
   outcome = {},
   formatBaselines = {},
   studioVideo = null,
+  stayedObs = null,
   lifetimeVideo = null,
-  analyticsPerf = null,
+  durationSeconds = null,
+  percentBaseline = null,
   peerOutcomesInWindow = [],
 } = {}) {
   const format = outcome.format === 'SHORTS' ? 'SHORTS' : 'LONGFORM';
@@ -122,7 +148,7 @@ export function evaluateTwoAxisOutcome({
 
   const minReliable = MIN_RELIABLE_VIEWS[format] ?? 10;
   const retentionReliable = views7d >= minReliable;
-  const retention = getFormatRetentionSignal({format, studioVideo, lifetimeVideo, analyticsPerf, formatBaselines});
+  const retention = getFormatRetentionSignal({format, stayedObs, studioVideo, lifetimeVideo, durationSeconds, formatBaselines, percentBaseline});
 
   // 같은 시기(±14일) 우리 채널 동반 침체 여부 확인
   const validPeers = (peerOutcomesInWindow || []).filter((p) => p?.views7d != null && p?.baselineViews7d > 0);
@@ -136,13 +162,17 @@ export function evaluateTwoAxisOutcome({
   if (!retentionReliable) {
     category = 'record_only';
     categoryLabel = `기록만 (표본 ${minReliable}회 미만)`;
-  } else if (viewsBreakout && (retention.aboveAvg === null || retention.aboveAvg)) {
+  } else if (viewsBreakout && retention.aboveAvg === true) {
+    // 결정문(12/04 4차): 효자 집중 수확은 시청 지속 축이 채널 평균 이상일 때만. 시청 지속을 모르면 수확하지 않는다.
     category = 'superstar_harvest';
     categoryLabel = '🔥 효자 집중 수확';
     harvestMode = true;
-  } else if (viewsHigh && (retention.aboveAvg === null || retention.aboveAvg)) {
+  } else if (viewsHigh && retention.aboveAvg === true) {
     category = 'true_winner';
     categoryLabel = '⭐ 진짜 효자';
+  } else if (viewsHigh && retention.aboveAvg === null) {
+    category = 'views_only_unverified';
+    categoryLabel = '👀 조회만 높음 (시청 지속 미확인)';
   } else if (viewsHigh && retention.aboveAvg === false) {
     category = 'topic_worked_fix_content';
     categoryLabel = '🎣 주제는 먹힘 (내용 보완)';
@@ -278,11 +308,14 @@ export async function runOutcomeFeedbackSync(projectDir = process.cwd(), now = n
   const dataDir = path.join(projectDir, 'data', 'youtube');
   const outcomes = loadEpisodeOutcomes(projectDir, now);
   const baselines = readJsonSafe(path.join(dataDir, 'baselines.json'), {formats: {}});
-  const studioVideos = readJsonSafe(path.join(dataDir, 'studio-metrics.json'), {periods: {}});
-  const studio28 = studioVideos?.periods?.['28d']?.videos || studioVideos?.videos || {};
+  const studioMetrics = readJsonSafe(path.join(dataDir, 'studio-metrics.json'), {periods: {}});
   const lifetime = readJsonSafe(path.join(dataDir, 'video-lifetime.json'), {videos: {}}).videos || {};
-  const analyticsPerf = readJsonSafe(path.join(dataDir, 'analytics-latest.json'), {performance: []}).performance || [];
-  const perfById = new Map(analyticsPerf.map((p) => [p.video, p]));
+  const catalog = readJsonSafe(path.join(dataDir, 'catalog.json'), {videos: []}).videos || [];
+  const catalogById = new Map(catalog.map((v) => [v.videoId, v]));
+  const percentBaselines = {
+    LONGFORM: computeWatchPercentBaseline('LONGFORM', {catalog, lifetime}),
+    SHORTS: computeWatchPercentBaseline('SHORTS', {catalog, lifetime}),
+  };
 
   const evaluated = outcomes.map((out) => {
     const outMs = out.publishedAt ? Date.parse(out.publishedAt) : NaN;
@@ -293,12 +326,17 @@ export async function runOutcomeFeedbackSync(projectDir = process.cwd(), now = n
           return Number.isFinite(pMs) && Math.abs(pMs - outMs) <= DIP_WINDOW_DAYS * DAY_MS;
         })
       : [];
+    const catalogVideo = out.videoId ? catalogById.get(out.videoId) || null : null;
     return evaluateTwoAxisOutcome({
       outcome: out,
       formatBaselines: baselines?.formats?.[out.format] || {},
-      studioVideo: out.videoId ? studio28[out.videoId] || null : null,
+      // 고정해 둔 계속 시청함 값(baselines가 이미 쓴 값)이 있으면 그것, 없으면 지금 스튜디오 표에서 같은 규칙으로 꺼낸다.
+      stayedObs: out.videoId
+        ? baselines?.formats?.SHORTS?.stayedToWatchObserved?.[out.videoId] || stayedObservation({videoId: out.videoId, publishedAt: out.publishedAt}, studioMetrics)
+        : null,
       lifetimeVideo: out.videoId ? lifetime[out.videoId] || null : null,
-      analyticsPerf: out.videoId ? perfById.get(out.videoId) || null : null,
+      durationSeconds: catalogVideo?.durationSeconds ?? null,
+      percentBaseline: percentBaselines[out.format] || null,
       peerOutcomesInWindow: peers,
     });
   });

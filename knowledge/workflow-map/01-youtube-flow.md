@@ -1,7 +1,7 @@
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
 # 01. 유튜브 상세 흐름 (데이터 · 스킬 · 검수)
 
-> 갱신: 2026-12-04 01:07 KST · [큰 그림으로 돌아가기](README.md)
+> 갱신: 2026-12-04 01:57 KST · [큰 그림으로 돌아가기](README.md)
 
 ```mermaid
 flowchart TD
@@ -16,8 +16,8 @@ flowchart TD
   Y6["Y6 7일·28일 성과 정산<br/>스킬: performance-settlement · 입력 5개"]
   Y1 --> Y2 --> Y3 --> Y3_REVIEW --> Y4 --> Y4_REVIEW --> Y5_REVIEW --> Y5 --> Y6
   Y6 -. "기준선·7일 결과 되먹임" .-> Y2
-  Y1 -. "다음 기획 입력 1장 · 키워드 3칸" .-> Y2
-  Y1 -. "사례집·리포트·말투" .-> Y3
+  Y1 -. "다음 기획 입력 1장 · 기둥 1 키워드" .-> Y2
+  Y1 -. "사례집·경쟁 허브 분석본" .-> Y3
   Y6 -. "7일 성과 → 수확·휴식 갱신(예정)" .-> Y1
   classDef stepOk fill:#eef6ff,stroke:#2b6cb0,color:#1a202c,stroke-width:1.5px
   classDef gateOk fill:#fefcbf,stroke:#b7791f,color:#1a202c,stroke-width:2px

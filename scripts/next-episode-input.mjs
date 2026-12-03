@@ -613,7 +613,7 @@ function formatDrawerItemLine(item, crossMap) {
 export function renderKeywordTriage(triage, now = new Date()) {
   const out = ['## 22. 키워드 3단계 분류 · 2서랍 · 네이버 검색량 (keyword-triage.json)', ''];
   if (!triage || !triage.updatedAt) {
-    return [...out, '키워드 분류 전(`npm run keyword-triage -- --no-ai`).', ''];
+    return [...out, '키워드 분류 전. 옛 분류기는 12/03 정비로 없어졌다 — 키워드는 14-A절 기둥 1(`npm run pillar1`)을 본다.', ''];
   }
   const fw = { ok: true, errors: [] };
   const recentCount = Array.isArray(triage.recentTopics) ? triage.recentTopics.length : (triage.counts?.recentTopics ?? 0);
@@ -1165,7 +1165,7 @@ export function summarizeMarketDemand(store, limit = 10) {
 export function renderMarketDemand(summary) {
   const out = ['## 15. 키워드 수요와 포화도 (market-demand.json)', ''];
   if (!summary || (!summary.byKeyword?.length && !summary.unanalyzedTracked?.length)) {
-    return [...out, '키워드 시장 수요 수집 전(`node scripts/market-demand.mjs`).', ''];
+    return [...out, '키워드 시장 수요 수집 전. 옛 수집기는 12/03 정비로 없어졌다 — 경쟁 영상은 14-B절 기둥 2 허브(`npm run pillar2`)를 본다.', ''];
   }
   const fmtNum = (n) => (n == null ? '측정 전' : Number(n).toLocaleString('ko-KR'));
   out.push(`분석 키워드 ${summary.keywordCount}개 중 기회점수(\`opportunityScore = 수요 ÷ log10(포화도+10)\`) 상위 ${summary.byKeyword.length}개. 포화도(\`totalResults\`)가 낮으면서 수요가 높은 키워드가 빈틈 후보다.`, '');
@@ -1178,7 +1178,7 @@ export function renderMarketDemand(summary) {
   }
   if (summary.unanalyzedTracked?.length) {
     const names = summary.unanalyzedTracked.map((c) => `${c.channelTitle}(구독 ${fmtNum(c.subscriberCount)}명)`).join(', ');
-    out.push(`- 미분석 추적 채널 ${summary.unanalyzedTracked.length}곳(\`node scripts/market-demand.mjs --sync-all-tracked\` 필요): ${names}`, '');
+    out.push(`- 미분석 추적 채널 ${summary.unanalyzedTracked.length}곳(옛 수집기는 없어짐 — \`npm run pillar2 -- --keyword=<검색어>\`로 허브에 채운다): ${names}`, '');
   }
   return out;
 }

@@ -7,8 +7,9 @@
 // 하는 일 (모두 대시보드 서버의 기존 통로를 쓴다 — 같은 파일을 두 곳에서 동시에 쓰지 않기 위해):
 //   1. 대시보드가 꺼져 있으면 켠다.
 //   2. 매일: POST /api/sync (유튜브 동기화 + 7일 조회 받기 + 7일 판정 → 경쟁 채널 상태)
-//   3. 경쟁 채널 데이터가 7일 넘었으면: POST /api/market-demand/run {syncAll} (채널당 약 4 unit)
-//   4. 시청자 고민(audience-dna)이 14일 넘었으면: 아직 분석 안 한 경쟁 아웃라이어 3편 댓글 분석(무료 Gemini 키)
+//   3. 매일: 기둥 1 키워드 갱신(scripts/pillar1-keywords.mjs, 14일 캐시)
+//   4. 매일: 기둥 2 경쟁 허브 수집·댓글 분석(scripts/pillar2-competitor-hub.mjs → data/youtube/competitor-hub-v2/)
+//      (12/03 정비로 옛 경쟁 채널 수집·시청자 고민 댓글 분석 단계는 없어졌다. decideDailySteps의 두 칸은 기록용으로만 남는다.)
 //   5. 대시보드 실제 데이터 통로 5개 점검 + 단위 테스트 + 대시보드 화면 검사(프로그램 전체 점검을 코드가 대신, 토큰 0)
 //   6. 모은 데이터를 깃에 올린다(dataSync, 루프 담당 PC만, scripts/loop-data-sync.mjs).
 //   7. 결과를 data/youtube/daily-loop.json 에 남긴다 → 시작 브리핑의 scripts/loop-health.mjs가 판정한다.

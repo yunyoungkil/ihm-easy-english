@@ -8,15 +8,15 @@
 
 **목적**: 성장 플라이휠 1단계 "경쟁사 결핍 추출"(`knowledge/channel-strategy.md`). 경쟁 영상을 베끼는 게 아니라 **댓글 속에 아직 답이 없는 질문**을 모은다.
 
-**언제**: `audience-dna.json`의 `updatedAt`이 14일을 넘으면 한다(SKILL.md "데이터 되먹임 루프"). 0-B 주간 점검이나 Phase 1에서 이 조건을 보면 묻지 않고 시작하되, Gemini 호출 전에 비용·한도만 알린다.
+**언제**: `data/youtube/competitor-hub-v2/audience-needs.json`의 `updatedAt`이 14일을 넘으면 한다(SKILL.md "데이터 되먹임 루프"). 0-B 주간 점검이나 Phase 1에서 이 조건을 보면 묻지 않고 시작하되, 유료 호출이 있으면 비용·한도만 알린다.
 
-1. **경쟁 채널 아웃라이어 갱신**: `npm run market-demand` (YouTube API 무료 할당량, search.list가 100단위씩 차감되므로 하루 1회). 추적 채널만 갱신하면 되면 `node scripts/market-demand.mjs --sync-all-tracked`.
-2. **댓글 분석**: 대시보드 서버의 `POST /api/insights/analyze`에 `{"videoId":"<아웃라이어 영상 ID>"}` 또는 `{"keyword":"<market-demand 키워드>"}`를 보낸다. 이 통로는 보고서(`output/insights/`)를 쓰고 시청자 고민을 `audience-dna.json`에 바로 쌓는다. `npm run analyze-comments`는 보고서만 쓰고 `audience-dna.json`에는 쌓지 않으므로 이 단계에는 쓰지 않는다(2026-11-11 확인). 대상은 Phase 3 상태가 황금 광산·후보인 채널의 강의형 아웃라이어다.
+1. **경쟁 허브 확인 (2026-12-04 정비 반영)**: 경쟁 영상 수집과 댓글 분석은 허브가 매일 새벽 1시에 자동으로 한다(옛 `market-demand`·`POST /api/insights/analyze`는 12/03 정비로 없어짐). 허브 항목이 비었거나 14일 넘게 새 항목이 없으면 `npm run pillar2 -- --keyword=<검색어> --limit=5 --min-ratio=3`으로 채운다(YouTube API 무료 할당량을 쓰므로 하루 1회 안쪽).
+2. **시청자 고민 읽기**: `audience-needs.json`의 `entries[]`(`type`·`text`·`occurrences`·`sources`)를 읽는다. 원문이 확인된 고민만 들어 있고, 경쟁 댓글은 수집 때 자동으로 거르고 분석된다.
 3. **우리 채널 댓글**: 대시보드 `/api/insights/list`, `data/youtube/comments.json`(동기화 직후 값).
 4. **경쟁 영상 직접 보기 (필요할 때만)**: 아웃라이어 1~2편을 `watch:watch`로 보고 "도입 30초를 어떻게 여는지, 어디서 반복을 거는지"만 메모한다. 대본 복제 금지.
 5. **묶어서 세기 — `design:research-synthesis`**: 질문·불만을 주제별로 묶고 몇 번 나왔는지 센다.
 6. **틈새 판단 — `marketing:competitive-brief`**: 경쟁 채널이 다뤘지만 댓글에 질문이 남은 주제와 아무도 안 다룬 주제를 나눈다. `idea-board-history.json`과 실제 카탈로그에 있는 소재는 뺀다.
-7. **산출물**: `knowledge/growth/insights-YYYY-MM-DD.md`에 상위 주제 5개(근거 댓글 수, 출처 영상 포함). `audience-dna.json`은 2번 통로가 이미 채웠으므로 따로 고치지 않는다.
+7. **산출물**: `knowledge/growth/insights-YYYY-MM-DD.md`에 상위 주제 5개(근거 댓글 수, 출처 영상 포함). `audience-needs.json`은 허브 수집이 이미 채웠으므로 따로 고치지 않는다.
 
 **멈춤 지점**: 없음(2026-11-11 사용자 결정, 자동화 우선). Gemini 호출 전 비용·한도 안내만 한다.
 

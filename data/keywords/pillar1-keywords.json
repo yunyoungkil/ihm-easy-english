@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T16:05:35.763Z",
+  "updatedAt": "2026-12-03T16:48:36.957Z",
   "dailyUsage": {
     "2026-12-03": 2,
     "2026-12-04": 4
@@ -940,7 +940,7 @@
         "views7d": 1171,
         "ratio": 1,
         "harvestMode": false,
-        "updatedAt": "2026-12-03T16:05:35.763Z"
+        "updatedAt": "2026-12-03T16:48:36.957Z"
       }
     },
     {
@@ -1719,17 +1719,9 @@
     }
   ],
   "outcomeFeedback": {
-    "updatedAt": "2026-12-03T16:05:35.763Z",
+    "updatedAt": "2026-12-03T16:48:36.957Z",
     "recordedCount": 23,
-    "harvestKeywords": [
-      {
-        "keyword": "분명 똑같이 적힌 -ate 끝소리를 원어민들은 왜 다르게 흘릴까 궁금했습니다 | 영어 발음 원리",
-        "videoId": "4of_mgeLazQ",
-        "label": "EP19",
-        "views7d": 203,
-        "ratio": 27.1
-      }
-    ],
+    "harvestKeywords": [],
     "byEpisode": [
       {
         "videoId": "W7toujk6ER8",
@@ -1826,9 +1818,9 @@
         "topic": "분명 똑같이 적힌 -ate 끝소리를 원어민들은 왜 다르게 흘릴까 궁금했습니다 | 영어 발음 원리",
         "views7d": 203,
         "ratio": 27.1,
-        "category": "superstar_harvest",
-        "categoryLabel": "🔥 효자 집중 수확",
-        "harvestMode": true
+        "category": "topic_worked_fix_content",
+        "categoryLabel": "🎣 주제는 먹힘 (내용 보완)",
+        "harvestMode": false
       },
       {
         "videoId": "-UHrFcMRsEY",

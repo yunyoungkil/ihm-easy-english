@@ -42,7 +42,7 @@ description: 이해하면 쉬운영어 채널의 기획·성장 통합 워크플
 | 0 | **Phase 0** 막힌 곳 풀기 | 0-A 대청소(쌓였을 때 1회), 0-B 주간 점검(매주), **0-C 시작 브리핑(새 대화 첫 답변)**. `npm run growth-check`, 밀린 리뷰와 오래된 데이터 자동 처리 | [00-unblock-and-weekly.md](references/00-unblock-and-weekly.md) |
 | 1 | **Phase 1** 라이브 데이터 분석 | `/api/sync` 직후 채널 현실 점검, **형식 배분 판정**, 페인포인트 검색 | [01-topic-and-data.md](references/01-topic-and-data.md) |
 | 2 | **Phase 2** 콘텐츠 유형 선택 | 방식 × 형식 결정, **검증 게이트 표**(결과 없는 형식 2편 이상이면 제외) | 01 |
-| 3 | **Phase 3** 경쟁 채널 스캔 & 레이더 | 추천 유입 기반 자동 발굴 + 7일 성과 연동 자율 라이프사이클(수습➔황금광산➔차단➔졸업) | 01 |
+| 3 | **Phase 3** 경쟁 허브 읽기 | 기둥 2 경쟁 허브(영상 단위 배수·포장·나레이션·댓글 분석) 읽기, 비었으면 `npm run pillar2`, 1:1 운영 리듬 (2026-12-04 정비 반영) | 01 |
 | 4 | **Phase 4** 소재 후보 & Kill-First 피치 | 최종 3개(확장 2 + 가설 1), **CCN New 연결 고리(구체적 앵커 + 1개 빈틈)** 점검, 시트 전 **Kill-First 피치(`data/youtube/pitch-log.json`)**로 뻔한 안 자체 폐기·기록 | 01 |
 | 5 | **Phase 5** 분량·포맷·스타일 | 고유 코너, **비주얼 스타일 1차 결정**, 쇼츠 세트와 연결 칸 | 01 |
 | 6 | **Phase 6** 제목 & 썸네일 | **근거 4종 먼저**(클릭률 상·하위, A/B 승자, 아웃라이어, 실제 검색어), 제목 3안, **방향 미리보기 비교**, 프롬프트(글자·색면뿐이면 생략, 서로 다른 컨셉 3개) | [02-title-and-thumbnail.md](references/02-title-and-thumbnail.md) |
@@ -82,8 +82,8 @@ description: 이해하면 쉬운영어 채널의 기획·성장 통합 워크플
 |---|---|---|---|
 | **다음 기획 입력 (`data/youtube/next-episode-input.md`)** | **Phase 1에서 가장 먼저**, 4, 6, 7 | 매일 루프 · `npm run next-input` | Phase 1에서 `/api/sync` 직후 새로 만든다 |
 | 우리 채널 숫자 (`/api/sync` 응답) | Phase 1, 6, 11 | 대시보드 동기화 | 매번 새로 받는다 |
-| 경쟁 채널 (`market-demand.json`) | Phase 3, 4, 6 | `market-demand.mjs` | `updatedAt`이 7일 넘으면 Phase 3에서 `--sync-all-tracked` |
-| 시청자 고민 (`audience-dna.json`) | Phase 1, 4, 7 | 08 인사이트 (`POST /api/insights/analyze`) | `updatedAt`이 14일 넘으면 08 인사이트 1절을 먼저 |
+| 경쟁 허브 (`data/youtube/competitor-hub-v2/` `items/<영상ID>.json`) | Phase 3, 4, 6 | 매일 루프(새벽 1시) · `npm run pillar2` | 14-B절 수집 시각이 오래됐으면 Phase 3에서 `npm run pillar2 -- --keyword=<검색어>` |
+| 시청자 고민 (`competitor-hub-v2/audience-needs.json`) | Phase 1, 4, 7 | 기둥 2 수집 때 경쟁 댓글을 자동으로 거르고 분석 | `updatedAt`이 14일 넘으면 08 인사이트 1절을 먼저 |
 | 만든 소재 (`idea-board-history.json`) | Phase 1, 4 | 기획 확정 `selected` → 예약 `scheduled` → 공개 확인 `published` | 공개됐는데 빠진 영상이 있으면 그 자리에서 채운다 |
 | 기획 근거 (`BRIEF.md` "기획 근거" 칸) | Phase 3, 11 | Phase 4 선택 직후 | — |
 | 예측과 실제 (`REVIEW.md`) | Phase 2, 4, 6 | Phase 4(예측), Phase 11(실제·판정) | 공개 7일·28일이 지나면 Phase 11을 바로 |
@@ -108,7 +108,7 @@ description: 이해하면 쉬운영어 채널의 기획·성장 통합 워크플
 
    - Phase 5(기획)·6(제목·썸네일)·7~8(목차·대본)은 결과와 비교표를 보고하되 멈추지 않고 시트를 채워 갑니다. **음성 제작은 시트 승인 전에는 시작하지 않습니다**(재작업이 드는 단계). 나머지 단계도 결과를 보고하고 계속 진행합니다. 사용자가 "단계마다 멈춰줘"라고 하면 그 대화에서는 매 단계 멈춥니다.
    - 멈춤 지점이 아니어도 아래는 항상 승인을 받습니다: 유료 호출(Gemini 등) 전 비용 안내, 업로드 패키지 파일 수정, 공개 일정 확정.
-   - 데이터 파일(`success-patterns.json`, `audience-dna.json`, `idea-board-history.json`, `REVIEW.md` 실제·판정)은 승인 없이 자동으로 씁니다(위 "데이터 되먹임 루프", 2026-11-11 사용자 결정).
+   - 데이터 파일(`success-patterns.json`, `audience-needs.json`, `idea-board-history.json`, `REVIEW.md` 실제·판정)은 승인 없이 자동으로 씁니다(위 "데이터 되먹임 루프", 2026-11-11 사용자 결정).
    - 같은 틀 반복 비교표(목차·제목)는 `knowledge/legacy/agents-archive-2026-11-27.md` "같은 틀의 영상을 찍어 내지 않는다" 절 방식대로 보고한 뒤에만 다음 단계로 넘어갑니다.
 2. **사전 파일 존재 확인 의무화**:
    - `REVIEW.md`, `thumbnail-prompts.md`, `SCRIPT.md`, `visual-prompts.md` 등을 작성할 때 "내가 새로 만든다"고 가정하지 않고, 반드시 먼저 `view_file`로 기존 파일이 있는지 확인 후 갱신합니다.
@@ -116,7 +116,7 @@ description: 이해하면 쉬운영어 채널의 기획·성장 통합 워크플
    - 컴포지션 구현 완료 후 린터 검증을 통과했더라도 에이전트 임의로 렌더링 명령어를 실행하지 않으며, 사용자의 명시적 승인 후 착수합니다.
    - 승인을 요청하기 전에 `npm run check-terms -- videos/<프로젝트>`로 금지어를 검사해 결과를 함께 보고합니다. 렌더 명령은 훅이 같은 검사로 막습니다.
 4. **데이터와 말하기 공통 원칙**:
-   - **vidIQ 사용 안 함**: 우리 채널 숫자는 대시보드(`npm run analytics`, 포트 3001), 경쟁 채널은 `market-demand.mjs`·`analyze-outlier-comments.mjs`와 `watch:watch`로 본다.
+   - **vidIQ 사용 안 함**: 우리 채널 숫자는 대시보드(`npm run analytics`, 포트 3001), 경쟁 영상은 경쟁 허브(`npm run pillar2`, 대시보드 "키워드·경쟁 허브" 탭)와 `watch:watch`로 본다(2026-12-04 정비 반영).
    - **숫자는 라이브 값만**: 우리 채널 숫자는 `POST /api/sync` 직후 응답만 쓰고 `range`를 같이 적는다. `analytics-latest.json` 같은 우리 채널 스냅샷 숫자를 그대로 인용하지 않는다. 루프 표의 누적 데이터(경쟁 채널, 시청자 고민, 만든 소재, 통한 요소 기록)는 파일을 직접 읽어 근거로 쓰고, 마지막 갱신일을 같이 적는다.
    - **작은 표본은 가설**: 1편에서 본 것은 가설, 같은 방식·형식 2편 이상에서 반복된 것만 확정이다.
    - **작은 표본 규칙 (2026-11-06)**: 같은 형식 최근 3편의 노출 중앙값이 1,000회 미만이면(`npm run growth-check`가 판정) 업로드 전 점검은 필수만 하고, 중단 신호는 참고로만 쓴다. **썸네일은 서로 다른 컨셉 3개를 유튜브 테스트에 건다(2026-11-13 사용자 결정, 이전의 "메인 1장" 대체).** 노출 150회를 시안 3개로 나누면 시안당 50회, 클릭은 1~3번이라 승자를 가릴 수 없으므로 결과는 "가설"로만 기록하고 확정·규칙화하지 않는다.

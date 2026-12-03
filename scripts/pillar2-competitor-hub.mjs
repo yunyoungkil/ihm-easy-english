@@ -223,6 +223,11 @@ async function ytApi(endpoint, params, apiKey, fetchImpl = globalThis.fetch) {
   return res.json();
 }
 
+/** 글자 깨짐 표시(U+FFFD)가 하나라도 있으면 깨진 자막으로 본다. 실제 자막에는 이 글자가 나오지 않는다. */
+export function hasGarbledText(text) {
+  return String(text || '').includes('�');
+}
+
 /** Python youtube_transcript_api v1.x 인스턴스 방식으로 자막을 가져온다. */
 export async function fetchTranscriptPy(videoId) {
   const pyCode = [
@@ -240,14 +245,19 @@ export async function fetchTranscriptPy(videoId) {
     'print(json.dumps({"ok": True, "lang": getattr(fetched, "language_code", ""), "rows": rows}, ensure_ascii=False))',
   ].join('\n');
   try {
-    const {stdout} = await execFileAsync('python', ['-c', pyCode, videoId], {
+    // 한국어 윈도우의 파이썬은 출력이 파이프일 때 cp949로 내보낸다. UTF-8로 읽으면 한글 자막이 전부 깨진다
+    // (2026-12-04 실측: 한글 0자·깨진 글자 131자). -X utf8 + PYTHONIOENCODING으로 UTF-8 출력을 강제한다(production-gate.mjs와 같은 방식).
+    const {stdout} = await execFileAsync('python', ['-X', 'utf8', '-c', pyCode, videoId], {
       timeout: 25_000,
       maxBuffer: 10 * 1024 * 1024,
       encoding: 'utf8',
+      env: {...process.env, PYTHONIOENCODING: 'utf-8', PYTHONUTF8: '1'},
     });
     const parsed = JSON.parse(stdout);
     const text = (parsed.rows || []).map((r) => String(r.text || '').trim()).filter(Boolean).join(' ');
-    return text ? {ok: true, lang: parsed.lang, text} : {ok: false, text: ''};
+    if (!text) return {ok: false, text: ''};
+    if (hasGarbledText(text)) return {ok: false, text: '', error: '자막 글자 깨짐(인코딩) — 분석에 넣지 않음'};
+    return {ok: true, lang: parsed.lang, text};
   } catch (err) {
     return {ok: false, text: '', error: err.message};
   }
@@ -362,11 +372,16 @@ async function analyzeThreeChunks({video, transcriptText, keptComments, agyExe, 
     return JSON.parse(await readFile(outPath, 'utf8'));
   };
 
-  const [packaging, narration, comments] = await Promise.all([
+  // 셋이 모두 끝날 때까지 기다린다. Promise.all은 하나가 실패하면 바로 돌아와서, 나머지 분석기가 임시 폴더를 쥔 채
+  // 폴더 지우기가 실행돼 EBUSY로 새벽 수집 전체가 멈췄다(2026-12-04 매일 루프).
+  const settled = await Promise.allSettled([
     runChunk(pkgPrompt, pkgPath),
     runChunk(narPrompt, narPath),
     runChunk(cmtPrompt, cmtPath),
   ]);
+  const failed = settled.find((s) => s.status === 'rejected');
+  if (failed) throw failed.reason;
+  const [packaging, narration, comments] = settled.map((s) => s.value);
   return {packaging, narration, comments};
 }
 
@@ -916,7 +931,7 @@ export async function runPillar2Hub({
 
     const subRes = await fetchTranscriptPy(cand.videoId);
     if (!subRes.ok || subRes.text.length < 40) {
-      skipped.push({videoId: cand.videoId, reason: '자막 없음/추출 실패'});
+      skipped.push({videoId: cand.videoId, reason: /깨짐/.test(subRes.error || '') ? subRes.error : '자막 없음/추출 실패'});
       continue;
     }
 
@@ -962,13 +977,20 @@ export async function runPillar2Hub({
 
     const tmpDir = await mkdtemp(path.join(os.tmpdir(), `hub-v2-${cand.videoId}-`));
     try {
-      const rawAnalysis = await analyzeThreeChunks({
-        video: {...cand, adTier: adCheck.adTier, ratio},
-        transcriptText: subRes.text,
-        keptComments: kept,
-        agyExe,
-        tmpDir,
-      });
+      let rawAnalysis;
+      try {
+        rawAnalysis = await analyzeThreeChunks({
+          video: {...cand, adTier: adCheck.adTier, ratio},
+          transcriptText: subRes.text,
+          keptComments: kept,
+          agyExe,
+          tmpDir,
+        });
+      } catch (err) {
+        // 영상 한 편의 AI 분석 실패가 새벽 수집 전체를 멈추지 않게 그 편만 건너뛴다(대장에 안 적으므로 다음에 다시 시도된다).
+        skipped.push({videoId: cand.videoId, reason: `AI 분석 실패: ${String(err?.message || err).slice(0, 160)}`});
+        continue;
+      }
       const verified = verifyAnalysisQuotes({
         ...rawAnalysis,
         title: cand.title,
@@ -1015,8 +1037,11 @@ export async function runPillar2Hub({
       };
       analyzed.push(itemDoc);
     } finally {
-      // 결정문 8번: 임시 폴더 및 원본 즉시 폐기
-      await rm(tmpDir, {recursive: true, force: true});
+      // 결정문 8번: 임시 폴더 및 원본 즉시 폐기. 윈도우에서 방금 끝난 프로그램이 폴더를 잠깐 쥐고 있을 수 있어 몇 번 다시 시도하고,
+      // 그래도 못 지우면 경고만 남긴다(지우기 실패가 수집 결과·대장 저장을 날리지 않게).
+      await rm(tmpDir, {recursive: true, force: true, maxRetries: 5, retryDelay: 500}).catch((err) => {
+        skipped.push({videoId: cand.videoId, reason: `임시 폴더 지우기 실패(분석은 저장됨): ${err.code || err.message}`});
+      });
     }
   }
 

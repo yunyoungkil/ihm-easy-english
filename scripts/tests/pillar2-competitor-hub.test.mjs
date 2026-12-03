@@ -5,6 +5,7 @@ import {
   classifyAdTier,
   extractVideoEntriesFromText,
   filterComments,
+  hasGarbledText,
   isNonEducationalClip,
   parseIsoDurationSec,
   selectRatioBalancedCandidates,
@@ -165,4 +166,21 @@ test('syncFrozenReportsToLedger: 동결된 옛 리포트 영상 번호를 대장
   } finally {
     await rm(dir, {recursive: true, force: true});
   }
+});
+
+// 2026-12-04: 한국어 윈도우 파이썬이 cp949로 내보내 한글 자막이 전부 깨진 채(한글 0자·깨짐 131자) 분석기에 들어갔다.
+// 원인: UTF-8 출력 강제 없음 / 하나가 실패하면 나머지 분석기가 돌고 있는데 임시 폴더를 지워 새벽 수집 전체가 EBUSY로 멈춤.
+test('hasGarbledText: 깨짐 표시(U+FFFD)가 있으면 깨진 자막으로 본다', () => {
+  assert.equal(hasGarbledText('요거 발음만 해 보세요'), false);
+  assert.equal(hasGarbledText('��� ��������'), true);
+  assert.equal(hasGarbledText(''), false);
+});
+
+test('자막 가져오기는 파이썬 UTF-8 출력을 강제하고, 분석 3덩어리는 모두 끝난 뒤 폴더를 지운다', async () => {
+  const {readFile} = await import('node:fs/promises');
+  const src = await readFile(new URL('../pillar2-competitor-hub.mjs', import.meta.url), 'utf8');
+  assert.match(src, /execFileAsync\('python', \['-X', 'utf8'/, '파이썬 호출에 -X utf8이 빠지면 한글 자막이 깨진다');
+  assert.match(src, /PYTHONIOENCODING: 'utf-8'/);
+  assert.match(src, /Promise\.allSettled\(\[\s*runChunk/, '분석 3덩어리는 allSettled로 모두 끝난 뒤 넘어가야 임시 폴더가 잠기지 않는다');
+  assert.doesNotMatch(src, /Promise\.all\(\[\s*runChunk/);
 });

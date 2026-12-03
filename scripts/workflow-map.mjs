@@ -1968,6 +1968,9 @@ ${mm}
     .disc-pill-meta { font-size: 11px; color: #475569; }
     .disc-detail-grid { display: grid; grid-template-columns: repeat(2, minmax(260px, 1fr)); gap: 8px; margin-bottom: 10px; }
     .disc-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 9px 11px; font-size: 12.5px; line-height: 1.5; }
+    .disc-decisions-box { background: #f0fdf4; border: 1px solid #86efac; border-left: 4px solid #16a34a; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; font-size: 12.5px; line-height: 1.55; }
+    .disc-decisions-box h4 { margin: 0 0 6px 0; font-size: 13.5px; color: #14532d; display: flex; align-items: center; gap: 6px; }
+    .disc-decisions-empty { color: #64748b; font-size: 12px; }
     .disc-box h4 { margin: 0 0 5px 0; font-size: 13px; color: #0f172a; }
     .disc-box ul { margin: 0; padding-left: 16px; }
     .disc-box li { margin-bottom: 3px; }
@@ -2413,6 +2416,18 @@ ${mindmapBody}
       draw();
     }
 
+    async function parseJsonResponse(res) {
+      const raw = await res.text();
+      try {
+        return JSON.parse(raw);
+      } catch {
+        if (/^\s*<!doctype|^\s*<html/i.test(raw)) {
+          throw new Error('대시보드 서버(포트 3001)가 옛 버전이거나 HTML을 돌려주었습니다. 서버를 재시작한 뒤 Ctrl+Shift+R로 새로고침해 주세요.');
+        }
+        throw new Error('서버 응답이 올바른 JSON이 아닙니다 (HTTP ' + res.status + ').');
+      }
+    }
+
     async function openFilePreview(relPath) {
       drawer.classList.add('open');
       drawerTitle.textContent = relPath;
@@ -2422,8 +2437,8 @@ ${mindmapBody}
         return;
       }
       try {
-        const res = await fetch('/api/workflow-map/file?path=' + encodeURIComponent(relPath));
-        const info = await res.json();
+        const res = await fetch('/api/workflow-map/file?path=' + encodeURIComponent(relPath), {cache: 'no-store'});
+        const info = await parseJsonResponse(res);
         if (!res.ok) { drawerBody.innerHTML = '<div style="color:#dc2626">' + esc(info.error || '열 수 없음') + '</div>'; return; }
         if (info.kind === 'markdown') {
           const html = window.marked ? window.marked.parse(info.content || '') : '<pre>' + esc(info.content) + '</pre>';
@@ -2455,7 +2470,8 @@ ${mindmapBody}
         if (linkerEl) linkerEl.innerHTML = '';
         return;
       }
-      let activeId = DATA.discussions[0].id;
+      const savedDiscId = (() => { try { return sessionStorage.getItem('wf_active_disc'); } catch { return null; } })();
+      let activeId = (savedDiscId && DATA.discussions.some((d) => d.id === savedDiscId)) ? savedDiscId : DATA.discussions[0].id;
       let editingKey = null;
       let selectedLinkItemId = (DATA.discussions[0].linkItems && DATA.discussions[0].linkItems[0] && DATA.discussions[0].linkItems[0].id) || null;
       const statusLabel = (s) => s === 'agreed' ? '🟢 합의 완료' : s === 'applied' ? '✅ 반영 완료' : '🟡 논의 중';
@@ -2477,7 +2493,7 @@ ${mindmapBody}
             headers: {'Content-Type': 'application/json'},
             body: JSON.stringify({discussionId: cur.id, targetKey: key, targetText, comment: commentVal}),
           });
-          const out = await res.json();
+          const out = await parseJsonResponse(res);
           if (!res.ok) { alert(out.error || '저장 실패'); return; }
           cur.comments = (out.discussion && out.discussion.comments) || {};
           editingKey = null;
@@ -2498,7 +2514,7 @@ ${mindmapBody}
             headers: {'Content-Type': 'application/json'},
             body: JSON.stringify({discussionId: cur.id, status: nextStatus}),
           });
-          const out = await res.json();
+          const out = await parseJsonResponse(res);
           if (!res.ok) { alert(out.error || '자동 반영 실패'); return; }
           location.reload();
         } catch (err) {
@@ -2608,12 +2624,15 @@ ${mindmapBody}
       };
 
       const render = () => {
-        listEl.innerHTML = DATA.discussions.map((d) =>
-          '<button class="disc-pill' + (d.id === activeId ? ' active' : '') + '" data-disc="' + esc(d.id) + '">'
-          + '<div class="disc-pill-meta">' + statusLabel(d.status) + ' · ' + esc(d.date) + '</div>'
-          + '<div class="disc-pill-title">' + esc(d.title) + '</div>'
-          + '</button>'
-        ).join('');
+        listEl.innerHTML = DATA.discussions.map((d) => {
+          const cmtCnt = Object.keys(d.comments || {}).length;
+          const decCnt = Array.isArray(d.decisions) ? d.decisions.length : 0;
+          const badges = (cmtCnt ? ' · 💬 ' + cmtCnt : '') + (decCnt ? ' · ✅ ' + decCnt : '');
+          return '<button class="disc-pill' + (d.id === activeId ? ' active' : '') + '" data-disc="' + esc(d.id) + '">'
+            + '<div class="disc-pill-meta">' + statusLabel(d.status) + ' · ' + esc(d.date) + badges + '</div>'
+            + '<div class="disc-pill-title">' + esc(d.title) + '</div>'
+            + '</button>';
+        }).join('');
         const cur = DATA.discussions.find((d) => d.id === activeId) || DATA.discussions[0];
         redrawCurrentLinks = () => drawLinkLines(cur);
         const fileChips = (cur.relatedFiles || []).map((f) =>
@@ -2622,6 +2641,13 @@ ${mindmapBody}
         const applyBtnHtml = cur.status !== 'applied'
           ? '<button class="btn-light active" id="btn-disc-apply">✅ 논의 완료 · 전체 지도 자동 반영</button>'
           : '<button class="btn-light" id="btn-disc-resync">🔄 전체 지도 다시 동기화</button>';
+        const decisions = Array.isArray(cur.decisions) ? cur.decisions : [];
+        const decisionsBodyHtml = decisions.length
+          ? decisions.map((d, i) => {
+            const text = typeof d === 'string' ? d : [d?.date, d?.text].filter(Boolean).join(' · ');
+            return renderCommentable(cur, 'decisions.' + i, text, '<b>' + (i + 1) + '.</b> ' + formatEasyLine(text), 'margin-bottom:4px;');
+          }).join('')
+          : '<div class="disc-decisions-empty">아직 확정된 결정이 없습니다. 의논해서 합의된 내용이 여기 차례대로 모입니다.</div>';
         detailEl.innerHTML =
           '<div class="disc-box" style="margin-bottom:8px;background:#fff;border-color:#cbd5e1;">'
           + '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">'
@@ -2630,6 +2656,10 @@ ${mindmapBody}
           + '</div>'
           + renderCommentable(cur, 'summary', cur.summary, '<span style="color:#334155;">' + esc(cur.summary) + '</span>')
           + (fileChips ? '<div class="chips" style="margin-top:6px;">' + fileChips + '</div>' : '')
+          + '</div>'
+          + '<div class="disc-decisions-box">'
+          + '<h4>✅ 확정된 결정 <span style="font-size:11.5px;font-weight:500;color:#166534;">(' + decisions.length + '건 · 논의가 끝나면 공식 결정문으로 저장)</span></h4>'
+          + decisionsBodyHtml
           + '</div>'
           + '<div class="disc-detail-grid">'
           + '<div class="disc-box"><h4>' + renderCommentable(cur, 'box.why', '① 왜 논의하나요?', '① 왜 논의하나요?') + '</h4>'
@@ -2645,7 +2675,12 @@ ${mindmapBody}
           slot.classList.toggle('active', slot.dataset.discId === cur.id);
         });
         listEl.querySelectorAll('.disc-pill').forEach((b) => {
-          b.onclick = () => { activeId = b.dataset.disc; editingKey = null; render(); };
+          b.onclick = () => {
+            activeId = b.dataset.disc;
+            editingKey = null;
+            try { sessionStorage.setItem('wf_active_disc', activeId); } catch {}
+            render();
+          };
         });
         detailEl.querySelectorAll('button.chip[data-path]').forEach((b) => {
           b.onclick = () => openFilePreview(b.dataset.path);

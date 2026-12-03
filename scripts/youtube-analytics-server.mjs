@@ -6391,7 +6391,10 @@ const server = createServer(async (req, res) => {
     }
     if (url.pathname === '/workflow-map') {
       const viewerPath = join(projectDir, 'knowledge', 'workflow-map', 'viewer.html');
-      if (!existsSync(viewerPath)) {
+      const discussionsPath = join(projectDir, 'knowledge', 'workflow-map', 'discussions.json');
+      const needsRebuild = !existsSync(viewerPath)
+        || (existsSync(discussionsPath) && statSync(discussionsPath).mtimeMs > statSync(viewerPath).mtimeMs);
+      if (needsRebuild) {
         const {generateWorkflowMaps} = await import('./workflow-map.mjs');
         await generateWorkflowMaps(projectDir, {now: new Date()});
       }
@@ -6399,48 +6402,110 @@ const server = createServer(async (req, res) => {
       res.end(await readFile(viewerPath, 'utf8'));
       return;
     }
-    if (url.pathname === '/api/workflow-map/file') {
-      const rawRel = String(url.searchParams.get('path') || '').replace(/\\/g, '/').replace(/^\/+/, '');
-      if (!rawRel || rawRel.includes('..') || /(^\.env|client_secret|oauth-token|voicebox\.db|coupang-reports\.json)/i.test(rawRel)) {
-        return json(res, 403, {error: '열 수 없는 경로입니다.'});
-      }
-      const absPath = resolve(projectDir, rawRel);
-      const relCheck = relative(projectDir, absPath);
-      if (!relCheck || relCheck.startsWith('..')) return json(res, 403, {error: '허용되지 않은 경로입니다.'});
-      if (!existsSync(absPath)) return json(res, 404, {error: '파일 또는 폴더가 없습니다.'});
-      const st = await stat(absPath);
-      if (st.isDirectory()) {
-        const entries = (await readdir(absPath, {withFileTypes: true}))
-          .map((e) => ({name: e.name, isDir: e.isDirectory(), path: `${rawRel.replace(/\/$/, '')}/${e.name}`}))
-          .sort((a, b) => Number(b.isDir) - Number(a.isDir) || a.name.localeCompare(b.name));
-        return json(res, 200, {kind: 'dir', path: rawRel, entries: entries.slice(0, 200)});
-      }
-      const text = await readFile(absPath, 'utf8');
-      const lines = text.split(/\r?\n/).length;
-      if (rawRel.endsWith('.md')) {
-        return json(res, 200, {kind: 'markdown', path: rawRel, content: text, lines});
-      }
-      if (rawRel.endsWith('.json')) {
+    if (url.pathname === '/api/workflow-map/discussions') {
+      const discussionsPath = join(projectDir, 'knowledge', 'workflow-map', 'discussions.json');
+      let discussions = [];
+      if (existsSync(discussionsPath)) {
         try {
-          const parsed = JSON.parse(text.replace(/^\uFEFF/, ''));
-          const isArr = Array.isArray(parsed);
-          const keys = isArr ? [] : (parsed && typeof parsed === 'object' ? Object.keys(parsed) : []);
-          const count = isArr ? parsed.length : (Array.isArray(parsed?.videos) ? parsed.videos.length : Array.isArray(parsed?.entries) ? parsed.entries.length : Array.isArray(parsed?.posts) ? parsed.posts.length : null);
-          const updatedAt = parsed?.updatedAt || parsed?.collectedAt || parsed?.syncedAt || parsed?.finishedAt || null;
-          const slim = isArr && parsed.length > 100 ? parsed.slice(0, 100) : parsed;
-          return json(res, 200, {kind: 'json', path: rawRel, summary: {type: isArr ? '배열' : typeof parsed, count, keys: keys.slice(0, 12), updatedAt}, data: slim});
+          const raw = await readFile(discussionsPath, 'utf8');
+          const parsed = JSON.parse(raw.replace(/^\uFEFF/, ''));
+          if (Array.isArray(parsed)) discussions = parsed;
         } catch {
-          return json(res, 200, {kind: 'code', path: rawRel, description: 'JSON 파싱 실패 — 원문 보기', content: text.split(/\r?\n/).slice(0, 200).join('\n'), lines});
+          discussions = [];
         }
       }
-      const descLines = text.split(/\r?\n/).slice(0, 6).filter((l) => l.trim().startsWith('//')).map((l) => l.replace(/^\/\/\s?/, '').trim());
-      return json(res, 200, {
-        kind: 'code',
-        path: rawRel,
-        description: descLines.join(' ') || '스크립트 파일',
-        content: text.split(/\r?\n/).slice(0, 250).join('\n'),
-        lines,
-      });
+      return json(res, 200, {ok: true, discussions});
+    }
+    if (req.method === 'POST' && url.pathname === '/api/workflow-map/comment') {
+      const body = await readJsonBody(req);
+      const discussionId = String(body?.discussionId || '').trim();
+      const targetKey = String(body?.targetKey || '').trim();
+      if (!discussionId || !targetKey) return json(res, 400, {error: 'discussionId와 targetKey가 필요합니다.'});
+      const discussionsPath = join(projectDir, 'knowledge', 'workflow-map', 'discussions.json');
+      if (!existsSync(discussionsPath)) return json(res, 404, {error: 'discussions.json 파일이 없습니다.'});
+      const list = JSON.parse((await readFile(discussionsPath, 'utf8')).replace(/^\uFEFF/, ''));
+      const target = Array.isArray(list) ? list.find((d) => d && d.id === discussionId) : null;
+      if (!target) return json(res, 404, {error: '해당 논의 안건을 찾지 못했습니다.'});
+      target.comments = target.comments && typeof target.comments === 'object' ? target.comments : {};
+      const trimmed = String(body?.comment || '').trim();
+      if (!trimmed) {
+        delete target.comments[targetKey];
+      } else {
+        target.comments[targetKey] = {
+          text: trimmed,
+          targetText: String(body?.targetText || '').slice(0, 300),
+          updatedAt: new Date().toISOString(),
+        };
+      }
+      await writeFile(discussionsPath, JSON.stringify(list, null, 2) + '\n', 'utf8');
+      const {generateWorkflowMaps} = await import('./workflow-map.mjs');
+      await generateWorkflowMaps(projectDir, {now: new Date()});
+      return json(res, 200, {ok: true, discussion: target});
+    }
+    if (req.method === 'POST' && url.pathname === '/api/workflow-map/apply') {
+      const body = await readJsonBody(req);
+      const discussionId = String(body?.discussionId || '').trim();
+      if (!discussionId) return json(res, 400, {error: 'discussionId가 필요합니다.'});
+      const discussionsPath = join(projectDir, 'knowledge', 'workflow-map', 'discussions.json');
+      if (!existsSync(discussionsPath)) return json(res, 404, {error: 'discussions.json 파일이 없습니다.'});
+      const list = JSON.parse((await readFile(discussionsPath, 'utf8')).replace(/^\uFEFF/, ''));
+      const target = Array.isArray(list) ? list.find((d) => d && d.id === discussionId) : null;
+      if (!target) return json(res, 404, {error: '해당 논의 안건을 찾지 못했습니다.'});
+      const nextStatus = String(body?.status || '').trim();
+      if (['discussing', 'agreed', 'applied'].includes(nextStatus)) {
+        target.status = nextStatus;
+      }
+      await writeFile(discussionsPath, JSON.stringify(list, null, 2) + '\n', 'utf8');
+      const {generateWorkflowMaps} = await import('./workflow-map.mjs');
+      await generateWorkflowMaps(projectDir, {now: new Date()});
+      return json(res, 200, {ok: true, discussion: target});
+    }
+    if (url.pathname === '/api/workflow-map/file') {
+      try {
+        const rawRel = String(url.searchParams.get('path') || '').replace(/\\/g, '/').replace(/^\/+/, '');
+        if (!rawRel || rawRel.includes('..') || /(^\.env|client_secret|oauth-token|voicebox\.db|coupang-reports\.json)/i.test(rawRel)) {
+          return json(res, 403, {error: '열 수 없는 경로입니다.'});
+        }
+        const absPath = resolve(projectDir, rawRel);
+        const relCheck = relative(projectDir, absPath);
+        if (!relCheck || relCheck.startsWith('..')) return json(res, 403, {error: '허용되지 않은 경로입니다.'});
+        if (!existsSync(absPath)) return json(res, 404, {error: '파일 또는 폴더가 없습니다.'});
+        const st = await stat(absPath);
+        if (st.isDirectory()) {
+          const entries = (await readdir(absPath, {withFileTypes: true}))
+            .map((e) => ({name: e.name, isDir: e.isDirectory(), path: `${rawRel.replace(/\/$/, '')}/${e.name}`}))
+            .sort((a, b) => Number(b.isDir) - Number(a.isDir) || a.name.localeCompare(b.name));
+          return json(res, 200, {kind: 'dir', path: rawRel, entries: entries.slice(0, 200)});
+        }
+        const text = await readFile(absPath, 'utf8');
+        const lines = text.split(/\r?\n/).length;
+        if (rawRel.endsWith('.md')) {
+          return json(res, 200, {kind: 'markdown', path: rawRel, content: text, lines});
+        }
+        if (rawRel.endsWith('.json')) {
+          try {
+            const parsed = JSON.parse(text.replace(/^\uFEFF/, ''));
+            const isArr = Array.isArray(parsed);
+            const keys = isArr ? [] : (parsed && typeof parsed === 'object' ? Object.keys(parsed) : []);
+            const count = isArr ? parsed.length : (Array.isArray(parsed?.videos) ? parsed.videos.length : Array.isArray(parsed?.entries) ? parsed.entries.length : Array.isArray(parsed?.posts) ? parsed.posts.length : null);
+            const updatedAt = parsed?.updatedAt || parsed?.collectedAt || parsed?.syncedAt || parsed?.finishedAt || null;
+            const slim = isArr && parsed.length > 100 ? parsed.slice(0, 100) : parsed;
+            return json(res, 200, {kind: 'json', path: rawRel, summary: {type: isArr ? '배열' : typeof parsed, count, keys: keys.slice(0, 12), updatedAt}, data: slim});
+          } catch {
+            return json(res, 200, {kind: 'code', path: rawRel, description: 'JSON 파싱 실패 — 원문 보기', content: text.split(/\r?\n/).slice(0, 200).join('\n'), lines});
+          }
+        }
+        const descLines = text.split(/\r?\n/).slice(0, 6).filter((l) => l.trim().startsWith('//')).map((l) => l.replace(/^\/\/\s?/, '').trim());
+        return json(res, 200, {
+          kind: 'code',
+          path: rawRel,
+          description: descLines.join(' ') || '스크립트 파일',
+          content: text.split(/\r?\n/).slice(0, 250).join('\n'),
+          lines,
+        });
+      } catch (err) {
+        return json(res, 500, {error: err.message || '파일 읽기 오류'});
+      }
     }
     const outlierFrameMatch = url.pathname.match(/^\/outlier-frames\/([\w-]{11})\/((?:cut-)?\d{1,5}\.jpg)$/);
     if (outlierFrameMatch) {

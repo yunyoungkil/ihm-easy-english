@@ -39,6 +39,8 @@ test('데이터를 바꾸는 서버 통로는 허용 목록 안에서만 늘린�
     '/api/creator-study', // 대표님 1:1 발음 과외방 개인 학습 저장(2026-11-26 사용자 요청·승인, 기존 승인 흐름 비차단)
     '/api/creator-study-apply-script', // 초안 시트에서 대표님이 직접 고친 문장 선택 반영(2026-11-26 사용자 요청·승인)
     '/api/creator-study-tutor', // 대표님 1:1 발음 과외방 즉시 AI 답변·맞춤 피드백·꼬리 질문(2026-11-26 사용자 요청·승인)
+    '/api/workflow-map/comment', // 연결 지도 논의 과정 문장별 인라인 코멘트 저장(2026-12-02 사용자 요청)
+    '/api/workflow-map/apply', // 연결 지도 논의 완료·전체 지도 자동 동기화(2026-12-02 사용자 요청)
   ]);
   const posts = new Set();
   for (const line of serverLines) {

@@ -1085,6 +1085,26 @@ const TOPIC_ENGLISH_STOPWORDS = new Set([
   'vs', 'ep',
 ]);
 
+const TOPIC_KO_STOPWORDS = new Set([
+  '영어', '발음', '단어', '소리', '원어민', '이유', '진짜', '한국인', '한국',
+  '미국', '영국', '일상', '생활', '표현', '규칙', '영상', '공부', '연습',
+  '듣기', '말하기', '테스트', '쇼츠', '롱폼', '사람', '말하면', '쓰는데',
+  '매일', '알아듣는', '가운데', '다른', '같은', '하나', '차이', '원리',
+  '비교', '방법', '정리', '훈련', '반복', '집중', '기초', '초보', '왕초보',
+  '이해하면', '쉬운',
+]);
+
+/** 에피소드 슬러그·라벨·제목에서 회차 묶음 키(ep<번호> 또는 ep<번호>-shorts)를 뽑는다. */
+export function episodeGroupKey(raw = '') {
+  const s = String(raw || '').trim().toLowerCase();
+  if (!s) return '';
+  const m = s.match(/(?:^|[^a-z0-9])ep0*(\d+)(?:[^a-z0-9]|$)/i);
+  if (!m) return '';
+  const num = Number(m[1]);
+  const isShorts = /shorts|쇼츠/.test(s);
+  return `ep${num}${isShorts ? '-shorts' : ''}`;
+}
+
 /** 주제·제목 텍스트에서 3글자 이상 핵심 영어 단어(불용어 제외, 소문자 중복 제거)를 뽑는다. */
 export function extractTopicEnglishWords(text = '') {
   const matches = String(text || '').match(/[A-Za-z]{3,}/g) || [];
@@ -1096,15 +1116,32 @@ export function extractTopicEnglishWords(text = '') {
   return [...words];
 }
 
+/** 주제·제목 텍스트에서 영어·한글 핵심 소재 키워드를 함께 뽑는다(불용어 제외, 중복 제거). */
+export function extractTopicKeywords(text = '') {
+  const words = new Set(extractTopicEnglishWords(text));
+  const koMatches = String(text || '').match(/[가-힣]{2,}/g) || [];
+  for (const raw of koMatches) {
+    if (TOPIC_KO_STOPWORDS.has(raw)) continue;
+    let token = raw;
+    if (token.length >= 3) {
+      const stripped = token.replace(/(?:에서|으로|은|는|이|가|을|를|의|에|로|와|과|도|만)$/, '');
+      if (stripped.length >= 2) token = stripped;
+    }
+    if (TOPIC_KO_STOPWORDS.has(token) || token.length < 2) continue;
+    words.add(token);
+  }
+  return [...words];
+}
+
 /**
- * 기출 영어 단어·소재 중복 비차단 경고: 새 시트의 주제·제목 후보에 들어 있는 핵심 영어 단어가
+ * 기출 영어·한글 단어·소재 중복 비차단 경고: 새 시트의 주제·제목 후보에 들어 있는 핵심 키워드가
  * 최근 window편(비교 시트·idea-board-history·카탈로그)에 이미 나왔는지 점검한다.
  */
 export function topicOverlapWarnings(sheet, {historyEntries = [], catalogVideos = [], sheets = [], window = 15} = {}) {
   const sid = sheetIdOf(sheet);
   const titleRow = (sheet?.rows || []).find((r) => r.key === 'title');
   const curText = [sheet?.topic, ...(titleRow?.ours?.titles || [])].filter(filled).join(' ');
-  const curWords = extractTopicEnglishWords(curText);
+  const curWords = extractTopicKeywords(curText);
   if (!curWords.length) return [];
 
   const pool = [];
@@ -1112,7 +1149,7 @@ export function topicOverlapWarnings(sheet, {historyEntries = [], catalogVideos 
   const pushItem = (key, label, text, sortAt) => {
     if (!key || key === sid || seenKey.has(key)) return;
     seenKey.add(key);
-    const words = extractTopicEnglishWords(text);
+    const words = extractTopicKeywords(text);
     if (words.length) pool.push({key, label, words, sortAt: String(sortAt || '')});
   };
 

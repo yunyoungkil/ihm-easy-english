@@ -161,7 +161,7 @@ test('머메이드·마크맵·AI 요약 렌더러가 필수 구조와 안전 �
   assert.ok(mm.includes('## 🔴 미연결·주의 구역'));
   assert.ok(!ai.includes('```mermaid'), 'AI 요약에는 머메이드 코드 펜스가 없다');
   assert.ok(ai.includes('[broken] B3'));
-  for (const token of ['panel-discussion', 'panel-synergy', 'renderFriendlyJson', '원본 JSON 보기', '쉽게 보기', 'E1', 'E2-검수', 'disc-linker', 'cmt-btn', '/api/workflow-map/comment', '/api/workflow-map/apply']) {
+  for (const token of ['panel-discussion', 'panel-synergy', 'renderFriendlyJson', '원본 JSON 보기', '쉽게 보기', 'E1', 'E2-검수', 'disc-linker', 'disc-decisions-box', 'cmt-btn', '/api/workflow-map/comment', '/api/workflow-map/apply']) {
     assert.ok(viewer.includes(token), `viewer.html 필수 요소 누락: ${token}`);
   }
 });

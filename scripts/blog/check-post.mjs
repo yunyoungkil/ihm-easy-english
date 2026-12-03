@@ -433,4 +433,43 @@ export function checkRenderedHtml(html, {hero} = {}) {
   return problems;
 }
 
-export {runBlogPreWriteFirewall} from '../keyword-triage.mjs';
+/**
+ * 블로그 글쓰기 직전 0.1초 기계식 자동 방화벽:
+ * - 본문 복붙/HTML 덩어리/300자 초과 초안 차단
+ * - 공식 출처(sourceHints) 누락 차단
+ * - 기존 발행 슬러그/주제 중복 차단
+ */
+export function runBlogPreWriteFirewall({ html = '', topic = '', keyword = '', sourceHints = [], existingSlugsOrTopics = [] } = {}) {
+  const norm = (s) => String(s || '').trim().replace(/\s+/g, ' ');
+  const errors = [];
+  const warnings = [];
+  const body = String(html || '').trim();
+
+  if (body.length > 300 || /<(article|section|div|p|h[1-6]|script|style)\b/i.test(body)) {
+    errors.push('외부 본문 복붙·HTML 덩어리·300자 초과 텍스트는 반입할 수 없습니다(수치·스펙·공식 출처만 허용).');
+  }
+
+  const hints = Array.isArray(sourceHints) ? sourceHints.filter((h) => norm(h).length > 0) : [];
+  if (hints.length === 0) {
+    errors.push('공식 출처(sourceHints)가 1개 이상 필요합니다.');
+  }
+
+  const cleanTopic = norm(topic).toLowerCase();
+  const cleanKw = norm(keyword).toLowerCase();
+  if (!cleanTopic && !cleanKw) {
+    errors.push('블로그 주제(topic) 또는 키워드(keyword)가 비어 있습니다.');
+  }
+
+  const existing = (Array.isArray(existingSlugsOrTopics) ? existingSlugsOrTopics : [])
+    .map((s) => norm(s).toLowerCase())
+    .filter(Boolean);
+
+  if (cleanTopic && existing.includes(cleanTopic)) {
+    errors.push(`이미 발행/등록된 주제와 중복됩니다: "${topic}"`);
+  }
+  if (cleanKw && existing.includes(cleanKw)) {
+    warnings.push(`기존 목록과 겹치는 키워드입니다: "${keyword}"`);
+  }
+
+  return { ok: errors.length === 0, errors, warnings };
+}

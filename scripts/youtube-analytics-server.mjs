@@ -36,9 +36,11 @@ import {
   OUR_CHANNEL_ID,
 } from './youtube-publisher.mjs';
 import { attachShortsPackages, packageStatusSource, selectPackageVideo, packageStatusLabel, shortsPackageEpisode } from './upload-package-summary.mjs';
-import { syncAllTrackedChannels, runD7AutonomousCycle, loadPlannedSources, loadOutlierReportChannels, LIFECYCLE_STATUS } from './competitor-lifecycle.mjs';
 import { loadEpisodeOutcomes, videosNeedingViews7d, sevenDayWindow, views7dPath } from './planning-outcome.mjs';
 import { recordSuccessPatterns } from './success-patterns.mjs';
+import { loadPillar1Store } from './pillar1-keywords.mjs';
+import { LEDGER_REL, loadHubAudienceNeeds, loadHubItems, runPillar2Hub } from './pillar2-competitor-hub.mjs';
+import { runOutcomeFeedbackSync } from './outcome-feedback.mjs';
 
 // 비교 시트 동시 저장(추천 조합 원클릭 등) 시 파일 깨짐을 막는 시트별 직렬 잠금 + 원자적 저장
 const sheetWriteLocks = new Map();
@@ -55,25 +57,45 @@ async function writeJsonAtomic(file, data) {
   await rename(tmp, file);
 }
 import { resolveVideoFormat } from './video-format.mjs';
-import { loadReports as loadOutlierReports, reportsDir as outlierReportsDir, framesDir as outlierFramesDir, missingFrames as missingOutlierFrames, ensureReportFrames, buildVisualLibrary, pickReportTargetsDetailed } from './outlier-report.mjs';
 import { renderReportPage as renderOutlierReportPage, renderReportIndex as renderOutlierReportIndex, renderMarkdownPage, renderVisualLibraryPage, renderTransformSheetPage, renderTransformSheetIndex, renderPackagingCasesPage } from './outlier-report-view.mjs';
 import { loadCases as loadPackagingCases, loadRecentCaseIds as loadRecentPackagingCaseIds } from './packaging-cases.mjs';
 import { buildFromProject as buildNextEpisodeInput, nextEpisodeInputPath } from './next-episode-input.mjs';
-import { mergeAudienceDna } from './audience-dna.mjs';
 import { formatRatioLabel, ratioTier } from './peer-ratio.mjs';
 import { setThumbnailPick, setTitlePick, loadSheets as loadTransformSheets, validateSheet as validateTransformSheet, classifySheetProblems, approveSheet, sheetImageExists, sheetsDir as transformSheetsDir, sheetLinksByVideo } from './transform-sheet.mjs';
 import { loadCreatorStudy, saveCreatorStudy, loadAllCreatorStudies, collectReviewItems, patchCreatorStudy, applyStudyEditsToSheet, extractCutEnglish, checkApplyGuard, effectiveCutTexts, SAFE_SHEET_ID_RE } from './creator-study.mjs';
 import { answerStudentQuestion, feedbackViewerGuess, feedbackScriptEdit, reviewFullScript, parseFullScriptReview, parseScriptVerdict, stripScriptVerdictLine } from './creator-study-tutor.mjs';
 import { findNarrationTells, extractFixPairs, loadFixPairs, appendFixPairs } from './narration-tells.mjs';
-import {
-  DEFAULT_ON_DEMAND_LIMIT,
-  createSerialReportQueue,
-  executeCommentReport,
-  executeScriptReport,
-  extractReportVideoIds,
-  pickRecentMarketDemandSlice,
-  selectOutlierReportBacklog,
-} from './outlier-report-backlog.mjs';
+
+function hubItemToReportShape(item) {
+  if (!item) return null;
+  const isShort = item.format === '쇼츠';
+  return {
+    videoId: item.videoId,
+    title: item.title,
+    channelId: item.channelId,
+    channelTitle: item.channelTitle,
+    publishedAt: item.publishedAt,
+    isShort,
+    outlierRatio: item.ratio?.outlierRatio ?? null,
+    ratio: item.ratio || null,
+    pacing: item.pacing || null,
+    studioFolds: item.studioFoldsHint ?? null,
+    meta: {
+      videoId: item.videoId,
+      title: item.title,
+      channelId: item.channelId,
+      channelTitle: item.channelTitle,
+      publishedAt: item.publishedAt,
+      durationSeconds: item.durationSec ?? null,
+      viewCount: item.stats?.viewCount ?? 0,
+      likeCount: item.stats?.likeCount ?? 0,
+      commentCount: item.stats?.commentCount ?? 0,
+      thumbnail: `https://i.ytimg.com/vi/${item.videoId}/mqdefault.jpg`,
+    },
+    analysis: item.analysis || {},
+    frames: [],
+  };
+}
 
 const execFileAsync = promisify(execFile);
 const projectDir = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -309,97 +331,6 @@ const withAnalysisStateLock = (fn) => {
   return run;
 };
 const deletedOrphanTimestamps = new Map();
-
-// entries: [{type, text, videoId, channelTitle, sourceType}] — 합치기 규칙은 scripts/audience-dna.mjs 한곳에 있다(2026-11-12).
-const upsertAudienceDna = (newEntries) => withAnalysisStateLock(async () => {
-  if (!newEntries?.length) return;
-  const store = await loadJson(audienceDnaPath, { schemaVersion: 1, entries: [] });
-  await saveJson(audienceDnaPath, mergeAudienceDna(store, newEntries, new Date().toISOString()));
-});
-
-// 댓글/대본 분석이 실패해도 그 사실이 어디에도 안 남아서, 시장 수요 레이더로 돌아가면 버튼이
-// 분석 전과 똑같아 보여 사용자가 (예: 자막이 꺼진 영상인 줄 모르고) 같은 영상을 또 눌러보게
-// 되는 문제가 있었다(2026-09-07, 사용자 지적). 성공 리포트 파일 유무만 보던 것과 별개로,
-// 마지막 실패 사유도 videoId 기준으로 기록해 카드에 경고로 보여준다. 실패가 영구적인지
-// (자막 꺼짐) 일시적인지(API 오류 등) 우리가 단정할 수 없으므로 버튼 자체를 막지는 않고,
-// "이전에 실패했다"는 경고만 얹어서 재시도 여부는 사용자가 판단하게 한다.
-const recordAnalysisFailure = (videoId, kind, message) => withAnalysisStateLock(async () => {
-  if (!videoId || !message) return;
-  const store = await loadJson(analysisFailuresPath, { schemaVersion: 1, entries: {} });
-  store.entries[videoId] = { ...store.entries[videoId], [kind]: { message, failedAt: new Date().toISOString() } };
-  await saveJson(analysisFailuresPath, store);
-});
-
-const clearAnalysisFailure = (videoId, kind) => withAnalysisStateLock(async () => {
-  if (!videoId) return;
-  const store = await loadJson(analysisFailuresPath, { schemaVersion: 1, entries: {} });
-  if (store.entries[videoId]?.[kind]) {
-    delete store.entries[videoId][kind];
-    if (Object.keys(store.entries[videoId]).length === 0) delete store.entries[videoId];
-    await saveJson(analysisFailuresPath, store);
-  }
-});
-
-const outlierReportQueue = createSerialReportQueue();
-
-const RETIRED_SINGLE_REPORT_MSG = '2-② 경쟁 허브(pillar2-competitor-hub)로 통합되어 구식 단일 댓글·대본 분석은 종료되었습니다.';
-
-const runSingleCommentReport = async (vid) => ({
-  ok: true,
-  retired: true,
-  videoId: vid,
-  message: RETIRED_SINGLE_REPORT_MSG,
-});
-
-const runSingleScriptReport = async (vid) => ({
-  ok: true,
-  retired: true,
-  videoId: vid,
-  message: RETIRED_SINGLE_REPORT_MSG,
-});
-
-const enqueueAutoOutlierReports = async (marketDemandSlice) => {
-  const ytKey = process.env.YOUTUBE_API_KEY;
-  const geminiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
-  if (!ytKey || ytKey === 'YOUR_YOUTUBE_API_KEY_HERE') return {comments: [], scripts: []};
-  if (!geminiKey || geminiKey === 'YOUR_GEMINI_API_KEY_HERE') return {comments: [], scripts: []};
-
-  const enqueuedAt = Date.now();
-  const [commentFiles, scriptFiles, failuresStore] = await Promise.all([
-    existsSync(outputInsightsDir) ? readdir(outputInsightsDir).catch(() => []) : [],
-    existsSync(outputScriptInsightsDir) ? readdir(outputScriptInsightsDir).catch(() => []) : [],
-    loadJson(analysisFailuresPath, {schemaVersion: 1, entries: {}}),
-  ]);
-  const {commentTargets, scriptTargets} = selectOutlierReportBacklog(marketDemandSlice, {
-    existingCommentIds: extractReportVideoIds(commentFiles),
-    existingScriptIds: extractReportVideoIds(scriptFiles),
-    failures: failuresStore.entries || {},
-    limit: DEFAULT_ON_DEMAND_LIMIT,
-  });
-
-  const makeShouldAbort = (vid) => () => (deletedOrphanTimestamps.get(vid) || 0) >= enqueuedAt;
-  const schedule = (kind, targets, fn) => {
-    const queued = [];
-    for (const vid of targets) {
-      const {joined, promise} = outlierReportQueue.enqueue(
-        `${kind}:${vid}`,
-        () => fn(vid, makeShouldAbort(vid)),
-        {priority: 'low'},
-      );
-      if (!joined) {
-        queued.push(vid);
-        promise.catch((err) => console.warn(`[Auto-Report] ${kind} 실패 (${vid}):`, err.message));
-      }
-    }
-    return queued;
-  };
-
-  const queuedComments = schedule('comment', commentTargets, (vid, shouldAbort) =>
-    runSingleCommentReport(vid, ytKey, geminiKey, {shouldAbort}));
-  const queuedScripts = schedule('script', scriptTargets, (vid, shouldAbort) =>
-    runSingleScriptReport(vid, {ytKey, geminiKey, shouldAbort}));
-  return {comments: queuedComments, scripts: queuedScripts};
-};
 
 // 시장 수요 레이더에서 키워드 전체(또는 영상 하나)를 지울 때 공통으로 쓰는 "고아 데이터 청소"
 // 로직(2026-09-13). 호출부가 이미 market-demand.json에서 해당 videoId를 뺀 뒤, "이 videoId를
@@ -2405,8 +2336,8 @@ input:disabled, select:disabled {
   <button class="rail-btn" data-tab="tab-studio" title="Studio CSV CTR 트래커">
     📁<span class="label">Studio</span>
   </button>
-  <button class="rail-btn" data-tab="tab-demand" title="경쟁 분석 & 시장 수요 (Market & Competitor)">
-    🎯<span class="label">Market</span>
+  <button class="rail-btn" data-tab="tab-demand" title="키워드·경쟁 허브 (Pillar 1·2)">
+    🎯<span class="label">Hub</span>
   </button>
   <button class="rail-btn" data-tab="tab-ab-simulator" title="실제 검색 피드 & 잘된 썸네일">
     📱<span class="label">Feed A/B</span>
@@ -2437,7 +2368,7 @@ input:disabled, select:disabled {
       <button class="tab-pill active" data-tab="tab-overview">⚡ 전체 관제 (Overview)</button>
       <button class="tab-pill" data-tab="tab-episodes">🎬 에피소드 & 업로드 패키지</button>
       <button class="tab-pill" data-tab="tab-studio">📁 Studio CTR 트래커</button>
-      <button class="tab-pill" data-tab="tab-demand">🎯 경쟁 분석 & 시장 수요</button>
+      <button class="tab-pill" data-tab="tab-demand">🎯 키워드·경쟁 허브</button>
       <button class="tab-pill" data-tab="tab-benchmark">💡 기획 근거 성적표</button>
       <button class="tab-pill" data-tab="tab-ab-simulator">🔍 검색 피드 & 잘된 썸네일</button>
     </nav>
@@ -2472,9 +2403,11 @@ const pickLatestPeriod = (periods) => Object.values(periods || {})
   .sort((a, b) => String(b.endDate || '').localeCompare(String(a.endDate || '')) || periodSpanMs(b) - periodSpanMs(a))[0] || null;
 
 let gDashboard = null;
+let gHubV2 = null;
 let gMarketDemand = null;
-let gStudioResearch = null;
-let gResearchFormatFilter = 'ALL'; // 'ALL' | 'LONGFORM' | 'SHORTS'
+let gHubPillar1Tag = 'ALL'; // 'ALL' | '유튜브' | '가전블로그' | '영어블로그'
+let gHubFormatFilter = 'ALL'; // 'ALL' | '롱폼' | '쇼츠'
+let gHubRatioFilter = 'ALL'; // 'ALL' | 'HIGH' | 'LOW'
 let gEpisodes = null;
 let gEpisodeFilter = 'ALL'; // 'ALL' | 'LONGFORM' | 'SHORTS'
 let gKnowledgeDb = null;
@@ -2732,16 +2665,14 @@ document.addEventListener('click', (e) => {
 
 async function loadAll() {
   try {
-    const [dashRes, demandRes, epRes, kdbRes, researchRes] = await Promise.all([
+    const [dashRes, hubRes, epRes, kdbRes] = await Promise.all([
       fetch('/api/dashboard'),
-      fetch('/api/market-demand'),
+      fetch('/api/hub-v2'),
       fetch('/api/episodes/summary'),
       fetch('/api/knowledge-db'),
-      fetch('/api/studio-research').catch(() => ({ok: false})),
     ]);
 
-    gMarketDemand = demandRes.ok ? await demandRes.json() : null;
-    gStudioResearch = researchRes && researchRes.ok ? await researchRes.json() : null;
+    gHubV2 = hubRes.ok ? await hubRes.json() : null;
     const epJson = epRes.ok ? await epRes.json() : [];
     gEpisodes = Array.isArray(epJson) ? epJson : [];
     gKnowledgeDb = kdbRes.ok ? await kdbRes.json() : null;
@@ -3117,7 +3048,7 @@ function renderOverviewTab() {
         '</div>' +
         '<div style="display:flex;gap:10px">' +
           '<a class="btn btn-magenta" href="' + esc(bestVideo.url) + '" target="_blank">🎬 YouTube 재생</a>' +
-          '<button class="btn btn-sm btn-open-tab" data-target-tab="tab-demand">🎯 시장 수요 & 아웃라이어 열기</button>' +
+          '<button class="btn btn-sm btn-open-tab" data-target-tab="tab-demand">🎯 키워드·경쟁 허브 열기</button>' +
         '</div>' +
       '</div>' : '') +
 
@@ -3175,22 +3106,26 @@ function renderOverviewTab() {
     '</div>' +
   '</div>';
 
-  // 스튜디오 조사 2단계 현황 요약 카드 (2026-11-20: 구 황금광산/후보/졸업/차단 카드 대체)
-  const sr = gStudioResearch;
-  const srSummary = sr && sr.hasData
-    ? '수집 <b style="color:#c4b5fd">' + Number(sr.collectDays || 0) + '/' + Number(sr.targetCollectDays || 12) + '일</b> · ' + // allow-literal: 2단계→3단계 관찰 설계 기준(12일)
-      '조사 출처 리포트 <b style="color:#38bdf8">' + Number(sr.researchReportsCount || 0) + '/' + Number(sr.targetResearchReports || 20) + '편</b> · ' + // allow-literal: 2단계→3단계 관찰 설계 기준(20편)
-      '유효 후보 <b style="color:var(--text-bright)">' + Number(sr.totalCandidates || 0) + '편</b> (롱폼 ' + Number(sr.longformCount || 0) + ' · 쇼츠 ' + Number(sr.shortsCount || 0) + ')'
-    : '수집 데이터 확인 전 — 매일 루프 또는 <code>npm run studio-research</code> 실행 시 자동 갱신';
+  // 새 키워드·경쟁 허브 현황 요약 카드 (3·4차 정비 통합)
+  const hub = gHubV2;
+  const p1Seeds = hub?.pillar1?.seeds || [];
+  const p2Counts = hub?.pillar2?.counts || {};
+  const fbCounts = hub?.outcomeFeedback?.counts || {};
+  const hubSummary = hub
+    ? '3채널 키워드 씨앗 <b style="color:#38bdf8">' + p1Seeds.length + '개</b> · ' +
+      '경쟁 허브 <b style="color:#c4b5fd">' + Number(p2Counts.total || 0) + '편</b> (롱폼 ' + Number(p2Counts.longform || 0) + ' · 쇼츠 ' + Number(p2Counts.shorts || 0) + ' · 저배수 대조 ' + Number(p2Counts.lowRatio || 0) + ') · ' +
+      '시청자 고민 <b style="color:var(--text-bright)">' + Number(p2Counts.audienceNeeds || 0) + '건</b> · ' +
+      '2축 효자 <b style="color:#4ade80">' + Number((fbCounts.superstar_harvest || 0) + (fbCounts.true_winner || 0)) + '편</b>'
+    : '키워드·경쟁 허브 데이터를 불러오는 중입니다';
 
-  html += '<div class="bento-card col-12" style="background:#090d16;border:1px solid rgba(139,92,246,0.32);margin-top:14px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">' +
+  html += '<div class="bento-card col-12" style="background:#090d16;border:1px solid rgba(6,182,212,0.35);margin-top:14px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">' +
     '<div>' +
-      '<div class="card-title" style="color:#c4b5fd;font-size:11px">STUDIO RESEARCH · STAGE 2</div>' +
-      '<div style="font-size:16px;font-weight:800;color:var(--text-bright);margin-top:2px">📡 스튜디오 조사 2단계 현황</div>' +
-      '<div class="card-subtext" style="margin-top:2px">' + srSummary + '</div>' +
+      '<div class="card-title" style="color:var(--accent-cyan);font-size:11px">PILLAR 1 & 2 · KEYWORD & COMPETITOR HUB</div>' +
+      '<div style="font-size:16px;font-weight:800;color:var(--text-bright);margin-top:2px">🎯 키워드·경쟁 허브 현황</div>' +
+      '<div class="card-subtext" style="margin-top:2px">' + hubSummary + '</div>' +
     '</div>' +
     '<div>' +
-      '<button class="btn btn-sm btn-cyan btn-open-tab" data-target-tab="tab-demand" style="padding:6px 14px">📡 조사 현황판 열기 ↗</button>' +
+      '<button class="btn btn-sm btn-cyan btn-open-tab" data-target-tab="tab-demand" style="padding:6px 14px">🎯 키워드·경쟁 허브 열기 ↗</button>' +
     '</div>' +
   '</div>';
 
@@ -3201,523 +3136,242 @@ function bindOverviewEvents() {
   // 2026-11-10: 영상 수동 분류 UI 폐지 (업로드 패키징 개편 시 status.json 기반 자동 연결로 이관 예정)
 }
 
-/* 스튜디오 조사 2단계 읽기 전용 현황판 (2026-11-20) */
-function renderStudioResearchSection() {
-  const sr = gStudioResearch;
-  if (!sr || !sr.hasData) {
-    return '<div class="bento-card col-12" style="background:linear-gradient(135deg, rgba(139,92,246,0.08), rgba(6,182,212,0.06));border:1px solid rgba(139,92,246,0.35);padding:18px 22px">' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">' +
-        '<div>' +
-          '<div class="card-title" style="color:#c4b5fd;font-size:11px;letter-spacing:1px">STUDIO RESEARCH STAGE 2</div>' +
-          '<h3 style="font-family:var(--font-display);font-size:18px;font-weight:800;color:var(--text-bright);margin-top:2px">📡 스튜디오 조사 2단계 현황판</h3>' +
-          '<div class="card-subtext" style="margin-top:4px">아직 수집된 스튜디오 조사 후보가 없습니다. 매일 루프 또는 <code>npm run studio-research</code> 실행 후 자동으로 채워집니다.</div>' +
-        '</div>' +
-        '<a class="btn btn-sm" href="/outlier-reports" target="_blank" rel="noopener">📄 리포트 목록 보기 →</a>' +
+/* TAB 4: 키워드·경쟁 허브 (3·4차 정비 통합 — 기둥 1 3채널 + 기둥 2 쇼츠/롱폼·고/저배수 + 2축 되먹임 + 3중 방어) */
+function renderMarketDemandTab() {
+  const hub = gHubV2;
+  if (!hub) {
+    return '<div class="bento-grid">' +
+      '<div class="bento-card col-12" style="padding:32px;text-align:center;color:var(--text-muted)">' +
+        '키워드·경쟁 허브 데이터를 불러오는 중입니다...' +
       '</div>' +
     '</div>';
   }
 
-  const collectDays = Number(sr.collectDays || 0);
-  const targetDays = Number(sr.targetCollectDays || 12); // allow-literal: 2단계→3단계 관찰 설계 기준(12일)
-  const researchReports = Number(sr.researchReportsCount || 0);
-  const targetReports = Number(sr.targetResearchReports || 20); // allow-literal: 2단계→3단계 관찰 설계 기준(20편)
-  const daysPct = Math.min(100, Math.round((collectDays / Math.max(1, targetDays)) * 100));
-  const reportsPct = Math.min(100, Math.round((researchReports / Math.max(1, targetReports)) * 100));
-  const stage3Ready = collectDays >= targetDays && researchReports >= targetReports;
-  const allCandidates = Array.isArray(sr.candidates) ? sr.candidates : [];
-  const filteredCands = gResearchFormatFilter === 'ALL'
-    ? allCandidates
-    : allCandidates.filter((c) => c.format === gResearchFormatFilter);
-  const nextTargets = Array.isArray(sr.nextTargets) ? sr.nextTargets : [];
-  const updatedDate = sr.updatedAt ? String(sr.updatedAt).slice(0, 16).replace('T', ' ') : '확인 전';
+  const p1 = hub.pillar1 || { seeds: [], outcomeFeedback: null };
+  const p2 = hub.pillar2 || { counts: {}, items: [], channelDefense: {}, audienceNeeds: [] };
+  const fb = hub.outcomeFeedback || { recordedCount: 0, counts: {}, harvestKeywords: [] };
+  const p1Seeds = Array.isArray(p1.seeds) ? p1.seeds : [];
+  const p2Items = Array.isArray(p2.items) ? p2.items : [];
+  const defenseMap = p2.channelDefense || {};
+  const audienceNeeds = Array.isArray(p2.audienceNeeds) ? p2.audienceNeeds : [];
 
-  const fmtCompact = (n) => {
-    const num = Number(n);
-    if (!Number.isFinite(num) || num <= 0) return '확인 전';
-    if (num >= 10000) return (Math.round(num / 1000) / 10) + '만';
-    if (num >= 1000) return (Math.round(num / 100) / 10) + '천';
-    return fmt.format(num);
-  };
+  const tagCounts = { ALL: p1Seeds.length, '유튜브': 0, '가전블로그': 0, '영어블로그': 0 };
+  for (const s of p1Seeds) {
+    const t = s?.tag || '유튜브';
+    tagCounts[t] = (tagCounts[t] || 0) + 1;
+  }
+  const filteredSeeds = gHubPillar1Tag === 'ALL'
+    ? p1Seeds
+    : p1Seeds.filter((s) => (s?.tag || '유튜브') === gHubPillar1Tag);
 
-  let out = '<div class="bento-card col-12" style="background:linear-gradient(135deg, rgba(139,92,246,0.10), rgba(6,182,212,0.06));border:1.5px solid rgba(139,92,246,0.42);padding:18px 22px">' +
-    '<div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:14px">' +
+  const filteredItems = p2Items.filter((it) => {
+    if (gHubFormatFilter !== 'ALL' && it?.format !== gHubFormatFilter) return false;
+    const r = it?.ratio?.outlierRatio != null ? Number(it.ratio.outlierRatio) : null;
+    if (gHubRatioFilter === 'HIGH' && (r == null || r < 3)) return false;
+    if (gHubRatioFilter === 'LOW' && (r == null || r >= 1.5)) return false;
+    return true;
+  });
+
+  const fbCounts = fb.counts || {};
+  const highCount = p2Items.filter((i) => Number(i?.ratio?.outlierRatio || 0) >= 3).length;
+  const lowCount = p2Items.filter((i) => i?.ratio?.outlierRatio != null && Number(i.ratio.outlierRatio) < 1.5).length;
+
+  let html = '<div class="bento-grid">';
+
+  // 1. 상단 통합 요약 배너
+  html += '<div class="bento-card col-12" style="background:linear-gradient(135deg, rgba(6,182,212,0.10), rgba(139,92,246,0.08));border:1.5px solid rgba(6,182,212,0.4);padding:18px 22px">' +
+    '<div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px">' +
       '<div>' +
-        '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
-          '<span class="tag-chip" style="background:rgba(139,92,246,0.22);color:#ddd6fe;border:1px solid #8b5cf6;font-size:11px;padding:3px 10px;font-weight:800">📡 스튜디오 조사 2단계 운영 중</span>' +
-          '<span class="tag-chip" style="background:' + (stage3Ready ? 'rgba(16,185,129,0.2);color:#6ee7b7;border:1px solid #10b981' : 'rgba(245,158,11,0.15);color:#fbbf24;border:1px solid rgba(245,158,11,0.4)') + ';font-size:11px;padding:3px 10px;font-weight:700">' +
-            (stage3Ready ? '✅ 3단계 전환 조건 충족 (사용자 재확인 대기)' : '⏳ 14일 관찰 진행 중 (3단계 전환 전)') +
-          '</span>' +
-        '</div>' +
-        '<h3 style="font-family:var(--font-display);font-size:20px;font-weight:900;color:var(--text-bright);margin-top:6px">유튜브 스튜디오 조사 후보 (리포트 1순위 소스 · 읽기 전용)</h3>' +
-        '<div class="card-subtext" style="margin-top:3px">유튜브가 우리 틈새에서 골라 준 실적 우수 후보(롱폼 1 + 쇼츠 1 우선 선정 · 유튜브 조사 배수와 우리 계산 배수 분리 표시) · 마지막 수집: ' + esc(updatedDate) + ' UTC</div>' +
+        '<div class="card-title" style="color:var(--accent-cyan);font-size:11px">UNIFIED WORKFLOW · PILLAR 1 & 2</div>' +
+        '<h2 style="font-family:var(--font-display);font-size:21px;font-weight:900;color:var(--text-bright);margin-top:4px">🎯 키워드·경쟁 허브</h2>' +
+        '<div class="card-subtext" style="margin-top:4px">4채널 키워드 창고 + 새 경쟁 허브(쇼츠·롱폼 / 고·저배수 대조) + 2축 성과 되먹임 · 3중 방어가 한 화면에 통합되었습니다.</div>' +
       '</div>' +
-      '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">' +
-        '<a class="btn btn-sm" href="/outlier-reports" target="_blank" rel="noopener">📄 리포트 목록 →</a>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
         '<a class="btn btn-sm btn-cyan" href="/transform-sheets" target="_blank" rel="noopener">📝 비교 시트 →</a>' +
       '</div>' +
     '</div>' +
-
-    // 2단계 관찰 지표 3열
-    '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:16px">' +
-      '<div style="background:#090e18;border:1px solid var(--border-subtle);border-radius:10px;padding:12px 14px">' +
-        '<div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted)"><span>수집 일수 (3단계 기준 12일)</span><b style="color:#c4b5fd">' + collectDays + ' / ' + targetDays + '일</b></div>' +
-        '<div style="height:6px;background:#131826;border-radius:99px;overflow:hidden;margin-top:8px"><div style="height:100%;width:' + daysPct + '%;background:linear-gradient(90deg,#8b5cf6,#38bdf8)"></div></div>' +
-      '</div>' +
-      '<div style="background:#090e18;border:1px solid var(--border-subtle);border-radius:10px;padding:12px 14px">' +
-        '<div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted)"><span>조사 출처 리포트 (기준 20편)</span><b style="color:#38bdf8">' + researchReports + ' / ' + targetReports + '편</b></div>' +
-        '<div style="height:6px;background:#131826;border-radius:99px;overflow:hidden;margin-top:8px"><div style="height:100%;width:' + reportsPct + '%;background:linear-gradient(90deg,#06b6d4,#10b981)"></div></div>' +
-      '</div>' +
-      '<div style="background:#090e18;border:1px solid var(--border-subtle);border-radius:10px;padding:12px 14px">' +
-        '<div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted)"><span>유효 조사 후보 풀</span><b style="color:var(--text-bright)">' + Number(sr.totalCandidates || 0) + '편</b></div>' +
-        '<div style="font-size:11.5px;color:var(--text-subtle);margin-top:6px">롱폼 <b>' + Number(sr.longformCount || 0) + '편</b> · 쇼츠 <b>' + Number(sr.shortsCount || 0) + '편</b> · 리포트 완료 <b>' + Number(sr.reportedCandidatesCount || 0) + '편</b></div>' +
-      '</div>' +
-    '</div>';
-
-  // 다음 자동 분석 예정 2편
-  if (nextTargets.length > 0) {
-    out += '<div style="background:rgba(6,182,212,0.06);border:1px solid rgba(6,182,212,0.3);border-radius:10px;padding:12px 14px;margin-bottom:14px">' +
-      '<div style="font-size:12px;font-weight:800;color:var(--accent-cyan);margin-bottom:8px">🎯 다음 자동 루프 분석 예정 (롱폼 1 + 쇼츠 1 · 2단계 선정 규칙 실계산)</div>' +
-      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px">' +
-      nextTargets.map((t) => {
-        const isRes = t.source === 'studio-research';
-        return '<div style="background:#05070c;border:1px solid var(--border-subtle);border-radius:8px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px">' +
-          '<div style="min-width:0;flex:1">' +
-            '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:4px">' +
-              '<span class="badge" style="font-size:10px;background:' + (t.format === 'SHORTS' ? 'rgba(217,70,239,0.16);color:#f0abfc' : 'rgba(56,189,248,0.16);color:#7dd3fc') + '">' + esc(t.format || '폴백') + '</span>' +
-              (t.studioFolds != null ? '<span class="badge" style="font-size:10px;background:rgba(139,92,246,0.2);color:#ddd6fe">유튜브 조사 ' + Number(t.studioFolds) + '배</span>' : '') +
-              '<span style="font-size:10.5px;color:var(--text-muted)">' + (isRes ? '스튜디오 조사' : '기존 목록 폴백') + '</span>' +
-            '</div>' +
-            '<a href="https://youtube.com/watch?v=' + encodeURIComponent(t.videoId) + '" target="_blank" rel="noopener" style="font-weight:700;font-size:13px;color:var(--text-bright);text-decoration:none;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="' + esc(t.title || t.videoId) + '">' + esc(t.title || t.videoId) + '</a>' +
-            '<div style="font-size:11px;color:var(--text-muted);margin-top:2px">' + esc(t.channelTitle || '') + '</div>' +
-          '</div>' +
-        '</div>';
-      }).join('') +
-      '</div>' +
-    '</div>';
-  }
-
-  // 조사 후보 리스트 + 형식 필터
-  out += '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
-    '<div style="font-size:13px;font-weight:800;color:var(--text-bright)">📋 조사 후보 상위 목록 (' + filteredCands.length + '편 중 상위 ' + Math.min(filteredCands.length, 24) + '편 표시)</div>' +
-    '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
-      '<button class="btn btn-sm btn-research-format ' + (gResearchFormatFilter === 'ALL' ? 'btn-cyan' : '') + '" data-format="ALL">전체 (' + allCandidates.length + ')</button>' +
-      '<button class="btn btn-sm btn-research-format ' + (gResearchFormatFilter === 'LONGFORM' ? 'btn-cyan' : '') + '" data-format="LONGFORM">롱폼 (' + Number(sr.longformCount || 0) + ')</button>' +
-      '<button class="btn btn-sm btn-research-format ' + (gResearchFormatFilter === 'SHORTS' ? 'btn-cyan' : '') + '" data-format="SHORTS">쇼츠 (' + Number(sr.shortsCount || 0) + ')</button>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">' +
+      '<span class="tag-chip" style="background:rgba(6,182,212,0.15);color:#38bdf8;border:1px solid rgba(6,182,212,0.4)">키워드 씨앗 ' + p1Seeds.length + '개 (유튜브 ' + tagCounts['유튜브'] + ' · 가전 ' + tagCounts['가전블로그'] + ' · 영어 ' + tagCounts['영어블로그'] + ')</span>' +
+      '<span class="tag-chip" style="background:rgba(139,92,246,0.18);color:#ddd6fe;border:1px solid rgba(139,92,246,0.4)">경쟁 허브 ' + p2Items.length + '편 (고배수 ' + highCount + ' · 저배수 ' + lowCount + ')</span>' +
+      '<span class="tag-chip" style="background:rgba(16,185,129,0.16);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4)">시청자 고민 ' + audienceNeeds.length + '건</span>' +
+      '<span class="tag-chip" style="background:rgba(245,158,11,0.16);color:#fbbf24;border:1px solid rgba(245,158,11,0.4)">2축 기록 ' + Number(fb.recordedCount || 0) + '편 (효자 ' + Number((fbCounts.superstar_harvest || 0) + (fbCounts.true_winner || 0)) + ' · 보석 ' + Number(fbCounts.hidden_gem_repackage || 0) + ')</span>' +
     '</div>' +
   '</div>';
 
-  if (filteredCands.length === 0) {
-    out += '<div style="background:#090e18;border:1px dashed var(--border-subtle);border-radius:8px;padding:18px;text-align:center;color:var(--text-muted);font-size:12.5px">선택한 형식의 조사 후보가 없습니다.</div>';
-  } else {
-    out += '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:10px;max-height:360px;overflow-y:auto;padding-right:4px">' +
-      filteredCands.slice(0, 24).map((c) => {
-        const fmtStyle = c.format === 'SHORTS'
-          ? 'background:rgba(217,70,239,0.16);color:#f0abfc;border:1px solid rgba(217,70,239,0.35)'
-          : 'background:rgba(56,189,248,0.16);color:#7dd3fc;border:1px solid rgba(56,189,248,0.35)';
-        const statusChip = c.hasReport
-          ? '<a class="btn btn-sm" style="padding:3px 9px;font-size:11px" href="/outlier-report/' + encodeURIComponent(c.videoId) + '" target="_blank" rel="noopener">📄 리포트</a>'
-          : (c.isNextTarget
-            ? '<span class="badge" style="font-size:10.5px;background:rgba(6,182,212,0.2);color:#38bdf8;border-color:#06b6d4">🎯 다음 순번</span>'
-            : '<span class="badge" style="font-size:10.5px;color:var(--text-muted)">분석 대기</span>');
-        const sheetChips = (c.sheetLinks || []).map((l) =>
-          '<a class="btn btn-sm" style="padding:3px 8px;font-size:10.5px;border-color:#a855f7;color:#e9d5ff" href="/transform-sheet/' + encodeURIComponent(l.sheetId) + '" target="_blank" rel="noopener">📝 시트</a>'
-        ).join('');
-        return '<div style="background:#090e18;border:1px solid ' + (c.isNextTarget ? 'rgba(6,182,212,0.55)' : 'var(--border-subtle)') + ';border-radius:9px;padding:10px 12px;display:flex;flex-direction:column;gap:6px">' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">' +
-            '<div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">' +
-              '<span class="tag-chip" style="' + fmtStyle + ';font-size:10px;padding:2px 7px;font-weight:800">' + esc(c.format) + '</span>' +
-              '<span class="tag-chip" style="background:rgba(139,92,246,0.2);color:#ddd6fe;border:1px solid rgba(139,92,246,0.45);font-size:10.5px;padding:2px 7px;font-weight:800">유튜브 조사 ' + Number(c.studioFolds || 0) + '배</span>' +
-              (c.hasReport && c.ratioLabel ? '<span class="tag-chip" style="background:rgba(245,158,11,0.16);color:#fbbf24;border:1px solid rgba(245,158,11,0.35);font-size:10px;padding:2px 7px;font-weight:700">우리 계산 ' + esc(c.ratioLabel) + '</span>' : '') +
-            '</div>' +
-            '<div style="display:flex;gap:4px;align-items:center">' + statusChip + sheetChips + '</div>' +
-          '</div>' +
-          '<a href="https://youtube.com/watch?v=' + encodeURIComponent(c.videoId) + '" target="_blank" rel="noopener" style="font-size:13px;font-weight:700;color:var(--text-bright);text-decoration:none;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden" title="' + esc(c.title) + '">' + esc(c.title) + '</a>' +
-          '<div style="font-size:11px;color:var(--text-muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">' +
-            '<span>' + esc(c.channelTitle || '') + '</span>' +
-            '<span>구독 ' + fmtCompact(c.studioSubscribers) + ' · 조회 ' + fmtCompact(c.studioViews) + ' · ' + esc(String(c.publishedAt || '').slice(0, 10)) + '</span>' +
-          '</div>' +
-        '</div>';
-      }).join('') +
-    '</div>';
-  }
-  out += '</div>';
-  return out;
-}
-
-/* TAB 2: MARKET DEMAND RADAR (스튜디오 조사 2단계 현황판 + 기존 손입력 폴백 접기) */
-function renderMarketDemandTab() {
-  const md = gMarketDemand;
-  if (!md || !md.byKeyword) {
-    return '<div class="bento-grid">' +
-      renderStudioResearchSection() +
-      '<div class="bento-card col-12" style="padding:24px;text-align:center;color:var(--text-muted)">' +
-        '기존 손입력 폴백 데이터(<code>market-demand.json</code>)가 없습니다. 스튜디오 조사 2단계 후보만 사용합니다.' +
-      '</div>' +
-    '</div>';
-  }
-
-  const trackedChannels = md.trackedChannels || [];
-  const goldMines = trackedChannels.filter(c => c.status === 'gold_mine');
-  const candidates = trackedChannels.filter(c => c.status === 'candidate');
-  const graduated = trackedChannels.filter(c => c.status === 'graduated');
-  const blocked = trackedChannels.filter(c => c.status === 'blocked');
-
-  const keywords = md.byKeyword || [];
-  // 선택된 키워드가 없거나 유효하지 않으면 첫 번째 키워드를 기본 선택
-  if (!gSelectedDemandKeyword || !keywords.some(k => k.keyword === gSelectedDemandKeyword)) {
-    gSelectedDemandKeyword = keywords.length > 0 ? keywords[0].keyword : '';
-  }
-  const selectedKwObj = keywords.find(k => k.keyword === gSelectedDemandKeyword) || keywords[0] || null;
-
-  const filteredChannels = gDemandFilter === 'ALL'
-    ? trackedChannels
-    : trackedChannels.filter(c => c.status === gDemandFilter);
-
-  // D+7 자율 순환 요약 정보 — 동기화(/api/sync)마다 서버가 자동으로 돌린 결과만 보여 준다.
-  const d7 = md.d7AutonomousCycle || null;
-  const d7Applied = Array.isArray(d7?.applied) ? d7.applied : [];
-  const d7LastRun = d7?.lastRunAt ? d7.lastRunAt.slice(0, 10) : '아직 안 돎';
-
-  let html = '<div class="bento-grid">' +
-    renderStudioResearchSection() +
-    // 2단계 폴백용 기존 손입력 목록은 기본 접힘(읽기 전용, 수동 입력·황금광산 4카드 제거, 2026-11-20)
-    '<details id="legacy-demand-fallback" class="bento-card col-12" style="background:#090e18;border:1px solid var(--border-subtle);padding:14px 20px"' + (gLegacyDemandOpen ? ' open' : '') + '>' +
-      '<summary style="cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">' +
-        '<div>' +
-          '<div class="card-title" style="color:var(--text-muted);font-size:11px;letter-spacing:0.8px">LEGACY FALLBACK · READ-ONLY</div>' +
-          '<div style="font-family:var(--font-display);font-size:16px;font-weight:800;color:var(--text-normal);margin-top:2px">📦 기존 손입력 키워드 & 추적 채널 (2단계 폴백 · 3단계 정리 예정)</div>' +
-          '<div class="card-subtext" style="margin-top:2px">키워드 ' + keywords.length + '개 · 추적 채널 ' + trackedChannels.length + '곳 · 스튜디오 조사 후보가 빈 형식일 때만 대신 사용합니다</div>' +
-        '</div>' +
-        '<span class="btn btn-sm" style="pointer-events:none">' + (gLegacyDemandOpen ? '접기 ▴' : '펼쳐 보기 ▾') + '</span>' +
-      '</summary>' +
-      '<div class="bento-grid" style="margin-top:14px;padding:0">' +
-        // D+7 Autonomous Cycle Live Banner (읽기 전용 보관)
-        '<div class="bento-card col-12" style="background:rgba(245,158,11,0.05);border:1px solid rgba(245,158,11,0.25);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">' +
-          '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
-            '<span style="font-weight:800;color:var(--accent-amber);font-size:12.5px">🔔 D+7 순환 기록:</span>' +
-            (d7Applied.length ?
-              d7Applied.map((a) => '<span class="badge" style="background:#090e18;border-color:var(--accent-cyan);color:var(--accent-cyan);font-size:11px;font-weight:700">' + esc(a.label) + ' ' + esc(a.ratio) + '배 → ' + esc((a.channels || []).join('·') || '근거 채널 없음') + '</span>').join('') :
-              '<span class="badge badge-hold" style="font-size:11px">반영한 판정 없음</span>') +
-            (d7 && d7.holdCount ?
-              '<span class="badge" style="font-size:11px">판정 보류 ' + d7.holdCount + '편 (표본 부족)</span>' : '') +
-          '</div>' +
-          '<div class="card-subtext" style="color:var(--text-muted);font-size:11px">마지막 순환: ' + esc(d7LastRun) + '</div>' +
-        '</div>';
-
-  // ==========================================
-  // [CORE INNOVATION] 2-Column Master-Detail View
-  // 좌측 (col-4): 시장 수요 키워드 풀
-  // 우측 (col-8): 선택된 키워드 장악 채널 & 대표 아웃라이어
-  // ==========================================
-  html += '<div class="bento-card col-4" style="background:#090e18;border:1px solid var(--border-subtle);padding:18px">' +
-    '<div class="card-header" style="margin-bottom:12px">' +
+  // 2. 좌측: 기둥 1 (3채널 키워드 창고)
+  html += '<div class="bento-card col-5" style="background:#090e18;border:1px solid var(--border-subtle);padding:18px">' +
+    '<div class="card-header" style="margin-bottom:10px;flex-wrap:wrap;gap:8px">' +
       '<div>' +
-        '<span style="font-family:var(--font-display);font-size:16px;font-weight:800;color:var(--text-bright)">🎯 핵심 수요 키워드 풀</span>' +
-        '<div class="card-subtext" style="margin-top:2px">클릭 시 우측에 아웃라이어가 즉시 연동됩니다 (' + keywords.length + '개)</div>' +
+        '<span style="font-family:var(--font-display);font-size:16px;font-weight:800;color:var(--text-bright)">🔑 기둥 1 · 3채널 키워드 창고</span>' +
+        '<div class="card-subtext" style="margin-top:2px">효자 수확 주제는 맨 위로 올라옵니다</div>' +
+      '</div>' +
+      '<div style="display:flex;gap:4px;flex-wrap:wrap">' +
+        ['ALL', '유튜브', '가전블로그', '영어블로그'].map((tag) =>
+          '<button class="btn btn-sm btn-hub-p1-tag ' + (gHubPillar1Tag === tag ? 'btn-cyan' : '') + '" data-tag="' + esc(tag) + '">' + (tag === 'ALL' ? '전체' : esc(tag)) + ' (' + Number(tagCounts[tag] || 0) + ')</button>'
+        ).join('') +
       '</div>' +
     '</div>' +
-    '<div class="demand-kw-scroll" style="display:flex;flex-direction:column;gap:8px;max-height:640px;overflow-y:auto;padding-right:4px">';
+    '<div class="demand-kw-scroll" style="display:flex;flex-direction:column;gap:8px;max-height:620px;overflow-y:auto;padding-right:4px">';
 
-  keywords.forEach((k) => {
-    const isSelected = k.keyword === gSelectedDemandKeyword;
-    const hasScore = k.marketDemandScore != null;
-    const score = hasScore ? Math.round(k.marketDemandScore) : 0;
-    const scoreClass = score >= 150 ? 'badge-strong-pass' : score >= 80 ? 'badge-pass' : 'badge-hold';
-    const isD7 = k.source === 'd7_search_terms';
-    const sheetUsed = (k.topOutliers || []).filter(function (o) { return o.sheetLinks && o.sheetLinks.length; }).length;
-    const subtext = !hasScore
-      ? (k.emptyReason
-        ? '우리 채널 검색 유입 ' + (k.searchViews ?? '?') + '회 · ' + esc(k.emptyReason)
-        : '우리 채널 검색 유입 ' + (k.searchViews ?? '?') + '회 · 자동 분석 대기')
-      : '기회 ' + Number(k.opportunityScore || 0).toFixed(1) + '점 · 표본 ' + (k.videoCount || 0) + '개';
-
-    html += '<div class="demand-kw-item" data-keyword="' + esc(k.keyword) + '" style="cursor:pointer;background:' + (isSelected ? 'rgba(6,182,212,0.12)' : '#05070c') + ';border:1.5px solid ' + (isSelected ? 'var(--accent-cyan)' : 'var(--border-subtle)') + ';border-radius:8px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;transition:all 0.15s ease">' +
-      '<div style="min-width:0;flex:1;margin-right:8px">' +
-        '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">' +
-          '<span style="font-weight:800;font-size:13.5px;color:' + (isSelected ? 'var(--accent-cyan)' : 'var(--text-bright)') + ';word-break:keep-all">' + esc(k.keyword) + '</span>' +
-          (sheetUsed ? '<span class="tag-chip" title="이 키워드의 아웃라이어 중 비교 시트에 쓰인 영상 수" style="background:rgba(168,85,247,0.18);color:#d8b4fe;border:1px solid #a855f7;font-size:10px;padding:1px 6px">📝 비교 시트 ' + sheetUsed + '</span>' : '') +
-          (isD7 ? '<span class="tag-chip" style="background:rgba(245,158,11,0.2);color:#fbbf24;border:1px solid #f59e0b;font-size:10px;padding:1px 6px">D+7 유입</span>' : '') +
+  if (filteredSeeds.length === 0) {
+    html += '<div style="padding:24px;text-align:center;color:var(--text-muted)">해당 채널의 키워드가 없습니다.</div>';
+  } else {
+    for (const s of filteredSeeds) {
+      const outcome = s?.ourOutcome || null;
+      const topLts = (s?.longtails || []).slice(0, 4);
+      html += '<div style="background:#05070c;border:1px solid ' + (outcome?.harvestMode ? '#f59e0b' : 'var(--border-subtle)') + ';border-radius:8px;padding:10px 12px">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">' +
+          '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">' +
+            '<span style="font-weight:800;font-size:13.5px;color:var(--text-bright)">' + esc(s.seed) + '</span>' +
+            '<span class="tag-chip" style="font-size:10px;padding:1px 6px">' + esc(s.tag || '유튜브') + '</span>' +
+          '</div>' +
+          (outcome ? '<span class="tag-chip" style="background:rgba(245,158,11,0.18);color:#fbbf24;border:1px solid #f59e0b;font-size:10px;padding:1px 6px">' + esc(outcome.categoryLabel || outcome.label || '기록') + '</span>' : '') +
         '</div>' +
-        // 아직 분석 전이거나 소형 채널 표본이 0개인 키워드는 0점으로 보이지 않게 실제 상태·검색 조회수를 보여 준다.
-        '<div class="card-subtext" style="margin-top:3px;font-size:11px">' + subtext + '</div>' +
-      '</div>' +
-      '<div style="display:flex;gap:4px;align-items:center;flex-shrink:0">' +
-        (!hasScore ? '<span class="badge badge-hold" style="font-size:10px;padding:2px 7px;white-space:nowrap">' + (k.emptyReason ? '표본 부족' : '분석 대기') + '</span>' : '<span class="badge ' + scoreClass + '" style="font-size:10px;padding:2px 7px;white-space:nowrap">수요 ' + score + '</span>') +
-      '</div>' +
-    '</div>';
-  });
-
+        '<div class="card-subtext" style="margin-top:4px;font-size:11px">연관어 ' + (s.naverRelatedTop || []).length + '개 · 롱테일 ' + (s.longtails || []).length + '개</div>' +
+        (topLts.length ? '<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px">' + topLts.map((lt) => {
+          const vol = lt?.volume?.total != null ? ' (' + fmt.format(lt.volume.total) + ')' : '';
+          return '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:#090e18">' + esc(lt.text) + vol + '</span>';
+        }).join('') + '</div>' : '') +
+      '</div>';
+    }
+  }
   html += '</div></div>';
 
-  // 터진 영상 한 줄(키워드 상세와 채널 상세가 같이 쓴다, 2026-11-14). 손으로 제외하는 버튼은 없앴다(자동화 우선 원칙).
-  const outlierCardHtml = (o) => {
-      const thumb = o.thumbnail || (o.videoId ? 'https://i.ytimg.com/vi/' + o.videoId + '/mqdefault.jpg' : '');
-      const watchUrl = o.videoId ? 'https://www.youtube.com/watch?v=' + encodeURIComponent(o.videoId) : '';
-      const ratioText = o.ratioMethod === 'peer-median-views-v2'
-        ? (o.ratioStatus === 'ok' && o.outlierRatio != null ? o.outlierRatio.toFixed(1) + 'x 배수' : (o.ratioStatus === 'measuring' ? '측정 중' : '판정 보류'))
-        : (o.outlierRatio ? '옛 방식 ' + o.outlierRatio.toFixed(1) + 'x(참고용)' : '');
+  // 3. 우측: 기둥 2 (새 경쟁 허브 + 조사탭 붙여넣기 합치기)
+  html += '<div class="bento-card col-7" style="background:#090e18;border:1px solid var(--border-subtle);padding:18px">' +
+    '<div class="card-header" style="margin-bottom:10px;flex-wrap:wrap;gap:8px">' +
+      '<div>' +
+        '<span style="font-family:var(--font-display);font-size:16px;font-weight:800;color:var(--text-bright)">📡 기둥 2 · 새 경쟁 허브 (' + filteredItems.length + '편)</span>' +
+        '<div class="card-subtext" style="margin-top:2px">핵심 3배↑ 이관 + 1시 자동 쇼츠·롱폼 교차 + 조사탭 중복 합치기</div>' +
+      '</div>' +
+      '<div style="display:flex;gap:5px;flex-wrap:wrap">' +
+        ['ALL', '롱폼', '쇼츠'].map((f) =>
+          '<button class="btn btn-sm btn-hub-format ' + (gHubFormatFilter === f ? 'btn-cyan' : '') + '" data-format="' + esc(f) + '">' + (f === 'ALL' ? '전체' : esc(f)) + '</button>'
+        ).join('') +
+        ['ALL', 'HIGH', 'LOW'].map((r) =>
+          '<button class="btn btn-sm btn-hub-ratio ' + (gHubRatioFilter === r ? 'btn-cyan' : '') + '" data-ratio="' + esc(r) + '">' + (r === 'ALL' ? '배수 전체' : (r === 'HIGH' ? '고배수 3배↑' : '저배수 1.5배↓')) + '</button>'
+        ).join('') +
+      '</div>' +
+    '</div>' +
 
-      // 채널 상태 찾기
-      const matchedCh = trackedChannels.find(c => c.channelTitle === o.channelTitle || c.channelId === o.channelId);
-      let chBadge = '';
-      if (matchedCh) {
-        if (matchedCh.status === 'gold_mine') chBadge = '<span class="tag-chip" style="background:rgba(245,158,11,0.2);color:#fbbf24;border:1px solid #f59e0b;font-size:10px;padding:1px 6px">🏆 황금광산</span>';
-        else if (matchedCh.status === 'candidate') chBadge = '<span class="tag-chip" style="background:rgba(6,182,212,0.15);color:#38bdf8;border:1px solid #06b6d4;font-size:10px;padding:1px 6px">🌱 후보</span>';
-      }
+    // 조사탭 링크/텍스트 붙여넣기 보충 상자
+    '<div style="background:#05070c;border:1px solid var(--border-subtle);border-radius:8px;padding:10px 12px;margin-bottom:12px">' +
+      '<div style="font-size:11.5px;font-weight:700;color:var(--accent-cyan);margin-bottom:6px">📋 조사탭 링크·텍스트 보충 (겹치는 영상은 최신 수치로 합칩니다)</div>' +
+      '<div style="display:flex;gap:8px;align-items:flex-start">' +
+        '<textarea id="hub-ingest-text" rows="2" placeholder="유튜브 링크나 크롬 제미나이 조사 결과를 붙여넣으세요..." style="flex:1;background:#090e18;color:var(--text-bright);border:1px solid var(--border-subtle);border-radius:6px;padding:6px 8px;font-size:12px"></textarea>' +
+        '<button class="btn btn-sm btn-cyan" id="btn-hub-ingest" style="white-space:nowrap">보충·합치기</button>' +
+      '</div>' +
+      '<div id="hub-ingest-status" style="font-size:11px;color:var(--text-muted);margin-top:4px"></div>' +
+    '</div>' +
 
-      return '<div style="background:#05070c;border:1px solid var(--border-subtle);border-radius:10px;padding:12px;margin-bottom:10px;display:flex;flex-direction:column;gap:10px">' +
-        '<div style="display:flex;gap:12px;align-items:flex-start">' +
-          (thumb ? (watchUrl ?
-            '<a href="' + esc(watchUrl) + '" target="_blank" rel="noopener" title="유튜브에서 영상 보기"><img class="thumb-mini" style="cursor:pointer;width:120px;height:68px;border-radius:6px;object-fit:cover" src="' + esc(thumb) + '" alt=""></a>' :
-            '<img class="thumb-mini" style="width:120px;height:68px;border-radius:6px;object-fit:cover" src="' + esc(thumb) + '" alt="">') : '') +
-          '<div style="flex:1;min-width:0">' +
-            (watchUrl ?
-              '<a href="' + esc(watchUrl) + '" target="_blank" rel="noopener" style="text-decoration:none"><div style="font-weight:800;font-size:13px;color:var(--text-bright);line-height:1.4;margin-bottom:4px">▶ ' + esc(o.title) + '</div></a>' :
-              '<div style="font-weight:800;font-size:13px;color:var(--text-bright);line-height:1.4;margin-bottom:4px">' + esc(o.title) + '</div>') +
-            '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--text-muted)">' +
-              '<span style="font-weight:700;color:var(--text-normal)">' + esc(o.channelTitle || o.channel) + '</span>' +
-              chBadge +
-              '<span>·</span>' +
-              '<span style="color:var(--accent-amber);font-weight:700">' + ratioText + '</span>' +
-              '<span>·</span>' +
-              '<span>조회수 ' + fmt.format(o.viewCount || (o.viewsPerDay ? o.viewsPerDay * (o.ageDays||1) : 0)) + '회</span>' +
-            '</div>' +
+    '<div style="display:flex;flex-direction:column;gap:8px;max-height:520px;overflow-y:auto;padding-right:4px">';
+
+  if (filteredItems.length === 0) {
+    html += '<div style="padding:24px;text-align:center;color:var(--text-muted)">조건에 맞는 경쟁 영상이 없습니다.</div>';
+  } else {
+    for (const it of filteredItems.slice(0, 40)) {
+      const ratioVal = it?.ratio?.outlierRatio != null ? Number(it.ratio.outlierRatio).toFixed(1) + '배' : '측정 전';
+      const def = it?.channelId ? defenseMap[it.channelId] : null;
+      const defBadge = def && def.rankPenalty > 0
+        ? '<span class="tag-chip" style="background:rgba(239,68,68,0.16);color:#f87171;font-size:10px;padding:1px 6px">순위 1칸 하락</span>'
+        : (def && def.restoredReason
+          ? '<span class="tag-chip" style="background:rgba(16,185,129,0.16);color:#6ee7b7;font-size:10px;padding:1px 6px">' + esc(def.restoredReason) + '</span>'
+          : (def && def.dipExemptCount > 0 ? '<span class="tag-chip" style="background:rgba(245,158,11,0.15);color:#fbbf24;font-size:10px;padding:1px 6px">동반침체 면제</span>' : ''));
+      const hookText = it?.analysis?.narration?.first3sHook?.what || it?.analysis?.packaging?.titleHook?.pattern || '';
+      const mergedBadge = Array.isArray(it?.sourcesMerged) && it.sourcesMerged.length > 1
+        ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;color:#38bdf8">합침 ' + it.sourcesMerged.length + '회</span>'
+        : '';
+
+      html += '<div style="background:#05070c;border:1px solid var(--border-subtle);border-radius:8px;padding:10px 12px">' +
+        '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap">' +
+          '<a href="https://youtube.com/watch?v=' + encodeURIComponent(it.videoId) + '" target="_blank" rel="noopener" style="font-weight:800;font-size:13px;color:var(--text-bright);text-decoration:none;flex:1;min-width:180px">▶ ' + esc(it.title || it.videoId) + '</a>' +
+          '<div style="display:flex;gap:4px;flex-wrap:wrap">' +
+            '<span class="tag-chip" style="font-size:10px;padding:1px 6px">' + esc(it.format || '롱폼') + '</span>' +
+            '<span class="tag-chip" style="background:rgba(245,158,11,0.18);color:#fbbf24;font-size:10px;padding:1px 6px;font-weight:800">' + esc(ratioVal) + '</span>' +
+            mergedBadge +
+            defBadge +
           '</div>' +
         '</div>' +
-
-        // 액션 버튼 바
-        '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding-top:6px;border-top:1px solid rgba(255,255,255,0.05)">' +
-          // 2026-11-12: 손으로 누르는 "댓글/대본 분석" 버튼을 없앴다. 분석은 매일 루프가 한다(합친 리포트 하루 2편, 배수 큰 순).
-          ((o.sheetLinks || []).map(function (l) { return '<a class="btn btn-sm" href="/transform-sheet/' + encodeURIComponent(l.sheetId) + '" target="_blank" rel="noopener" title="' + esc(l.topic) + '" style="font-size:11px;padding:5px 10px;background:rgba(168,85,247,0.18);color:#d8b4fe;border:1px solid #a855f7">📝 비교 시트 · ' + (l.role === 'source' ? '원본' : '가져온 출처') + '</a>'; }).join('')) +
-          (o.outlierReport ?
-            ((o.outlierReport.frame ? '<a href="/outlier-report/' + encodeURIComponent(o.videoId) + '" target="_blank" rel="noopener" title="화면 연출 캡처"><img src="' + esc(o.outlierReport.frame) + '" alt="" style="height:44px;border-radius:4px;border:1px solid var(--border-subtle);display:block"></a>' : '') +
-             '<a class="btn btn-sm btn-cyan" href="/outlier-report/' + encodeURIComponent(o.videoId) + '" target="_blank" rel="noopener" style="font-size:11px;padding:5px 10px">📊 리포트 보기 (화면 변화 ' + (o.outlierReport.visualChanges || 0) + ')</a>') :
-            '<span style="font-size:11px;color:var(--text-muted)">⏳ 자동 분석 대기 — 스튜디오 조사 후보 우선</span>') +
-        '</div>' +
+        '<div class="card-subtext" style="margin-top:3px;font-size:11px">' + esc(it.channelTitle || '') + ' · ' + esc(it.sourceTag || '') + ' · 조회 ' + fmt.format(it?.stats?.viewCount || 0) + '회</div>' +
+        (hookText ? '<div style="font-size:11.5px;color:var(--text-normal);margin-top:5px;line-height:1.45">💡 ' + esc(hookText.slice(0, 140)) + '</div>' : '') +
       '</div>';
-  };
-
-  // 우측 Detail: 선택된 키워드 연계 채널 & 대표 아웃라이어
-  html += '<div class="bento-card col-8" style="background:#090e18;border:1px solid var(--border-subtle);padding:18px">';
-
-  if (selectedKwObj) {
-    const hasScore = selectedKwObj.marketDemandScore != null;
-    const opp = hasScore && selectedKwObj.opportunityScore != null ? Number(selectedKwObj.opportunityScore).toFixed(1) : '측정 전';
-    const score = hasScore ? Math.round(selectedKwObj.marketDemandScore) : '측정 전';
-    const totalResultsText = selectedKwObj.totalResults != null ? fmt.format(selectedKwObj.totalResults) : '측정 전';
-    const outliers = selectedKwObj.topOutliers || [];
-
-    html += '<div class="card-header" style="border-bottom:1px solid var(--border-subtle);padding-bottom:12px;margin-bottom:14px">' +
-      '<div>' +
-        '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
-          '<span class="card-title" style="color:var(--accent-cyan);font-size:11px;margin:0">SELECTED KEYWORD</span>' +
-          (selectedKwObj.source === 'd7_search_terms' ? '<span class="tag-chip" style="background:rgba(245,158,11,0.2);color:#fbbf24;font-size:10px;padding:1px 6px">D+7 시청자 검색 유입</span>' : '') +
-        '</div>' +
-        '<h3 style="font-family:var(--font-display);font-size:20px;font-weight:900;color:#fff;margin-top:4px">' + esc(selectedKwObj.keyword) + '</h3>' +
-      '</div>' +
-      '<div style="display:flex;gap:14px;align-items:center">' +
-        '<div style="text-align:right"><div class="card-title" style="font-size:10px">기회 점수</div><div style="font-size:18px;font-weight:900;color:var(--accent-cyan)">' + opp + '</div></div>' +
-        '<div style="text-align:right"><div class="card-title" style="font-size:10px">수요 점수</div><div style="font-size:18px;font-weight:900;color:var(--text-bright)">' + score + '</div></div>' +
-        '<div style="text-align:right"><div class="card-title" style="font-size:10px">검색 결과수</div><div style="font-size:18px;font-weight:900;color:var(--accent-amber)">' + totalResultsText + '</div></div>' +
-      '</div>' +
-    '</div>';
-
-    // 대표 아웃라이어 영상 목록
-    html += '<div>' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">' +
-        '<span style="font-size:13px;font-weight:800;color:var(--text-bright)">⭐ 이 키워드를 장악한 대표 아웃라이어 영상 (' + outliers.length + '개):</span>' +
-      '</div>';
-
-    if (outliers.length === 0) {
-      html += '<div style="background:#05070c;border:1px dashed var(--border-subtle);border-radius:8px;padding:30px;text-align:center;color:var(--text-muted)">' +
-        (selectedKwObj.emptyReason
-          ? esc(selectedKwObj.emptyReason) + '<br>주기적 자동 재점검(14일) 시 다시 확인합니다.'
-          : '아직 아웃라이어가 분석되지 않았습니다.<br>매일 루프에서 자동으로 순차 분석될 예정입니다.') +
-      '</div>';
-    } else {
-      outliers.forEach((o) => { html += outlierCardHtml(o); });
     }
-
-    html += '</div>';
-  } else {
-    html += '<div style="padding:40px;text-align:center;color:var(--text-muted)">좌측에서 키워드를 선택하세요.</div>';
   }
+  html += '</div></div>';
 
-  html += '</div>';
-
-  // ==========================================
-  // [BOTTOM SECTION] 추적 경쟁 채널 — 키워드와 같은 "목록 + 상세" 구조 (2026-11-14)
-  // 좌측: 채널 목록(상태 필터), 우측: 선택한 채널의 터진 영상 전부. 영상 한 줄은 키워드 쪽과 같은 outlierCardHtml.
-  // 손으로 누르는 재분석·추적 제거 버튼은 없앴다(발굴·판정·차단·졸업은 시스템이 한다, 자동화 우선 원칙).
-  // ==========================================
-  const chBadgeStyle = {
-    gold_mine: ['rgba(245,158,11,0.2)', '#fbbf24', '#f59e0b', '🏆 황금 광산'],
-    candidate: ['rgba(6,182,212,0.15)', '#38bdf8', '#06b6d4', '🌱 발굴 후보'],
-    blocked: ['rgba(239,68,68,0.2)', '#f87171', '#ef4444', '🚫 자동 차단'],
-    graduated: ['rgba(168,85,247,0.2)', '#c084fc', '#a855f7', '🎓 명예 졸업'],
-  };
-  const chStatusBadge = (status) => {
-    const s = chBadgeStyle[status] || chBadgeStyle.candidate;
-    return '<span class="tag-chip" style="background:' + s[0] + ';color:' + s[1] + ';border:1px solid ' + s[2] + ';font-size:10px;padding:2px 8px;font-weight:700;white-space:nowrap">' + s[3] + '</span>';
-  };
-  if (!gSelectedDemandChannel || !filteredChannels.some(c => c.channelId === gSelectedDemandChannel)) {
-    gSelectedDemandChannel = filteredChannels.length > 0 ? filteredChannels[0].channelId : '';
-  }
-  const selectedCh = filteredChannels.find(c => c.channelId === gSelectedDemandChannel) || null;
-
-  html += '<div class="bento-card col-12" style="margin-top:10px;background:#090e18;border:1px solid var(--border-subtle);padding:14px 20px">' +
-    '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">' +
-      '<div>' +
-        '<span style="font-family:var(--font-display);font-size:17px;font-weight:800;color:var(--text-bright)">🏢 추적 경쟁 채널</span>' +
-        '<div class="card-subtext" style="margin-top:2px">우리 영상 성과에 연동되어 자율 순환 중인 채널들입니다. 클릭 시 우측에 그 채널의 터진 영상이 나옵니다</div>' +
-      '</div>' +
-      '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
-        '<button class="btn btn-sm btn-demand-filter ' + (gDemandFilter === 'ALL' ? 'btn-cyan' : '') + '" data-status="ALL">전체 (' + trackedChannels.length + ')</button>' +
-        '<button class="btn btn-sm btn-demand-filter ' + (gDemandFilter === 'gold_mine' ? 'btn-cyan' : '') + '" data-status="gold_mine">🏆 황금 광산 (' + goldMines.length + ')</button>' +
-        '<button class="btn btn-sm btn-demand-filter ' + (gDemandFilter === 'candidate' ? 'btn-cyan' : '') + '" data-status="candidate">🌱 발굴 후보 (' + candidates.length + ')</button>' +
-        '<button class="btn btn-sm btn-demand-filter ' + (gDemandFilter === 'graduated' ? 'btn-cyan' : '') + '" data-status="graduated">🎓 명예 졸업 (' + graduated.length + ')</button>' +
-        '<button class="btn btn-sm btn-demand-filter ' + (gDemandFilter === 'blocked' ? 'btn-cyan' : '') + '" data-status="blocked">🚫 자동 차단 (' + blocked.length + ')</button>' +
-      '</div>' +
+  // 4. 하단: 검증된 시청자 고민·질문 (이관 105건+)
+  html += '<div class="bento-card col-12" style="background:#090e18;border:1px solid var(--border-subtle);padding:16px 20px">' +
+    '<div class="card-header" style="margin-bottom:8px">' +
+      '<span class="card-title">💬 검증된 시청자 고민·질문 (' + audienceNeeds.length + '건)</span>' +
+      '<span class="card-subtext">댓글 원문 확인 기반</span>' +
+    '</div>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+      (audienceNeeds.slice(0, 12).map((n) =>
+        '<span class="tag-chip" style="font-size:11px;padding:4px 9px;background:#05070c">' + esc(n.text || '') + ' (' + Number(n.occurrences || 1) + ')</span>'
+      ).join('') || '<span class="card-subtext">수집된 시청자 고민이 아직 없습니다.</span>') +
     '</div>' +
   '</div>';
 
-  if (filteredChannels.length === 0) {
-    html += '<div class="bento-card col-12" style="background:#090e18;border:1px solid var(--border-subtle);padding:20px;text-align:center;color:var(--text-muted)">해당 상태의 채널이 없습니다.</div>';
-  } else {
-    html += '<div class="bento-card col-4" style="background:#090e18;border:1px solid var(--border-subtle);padding:18px">' +
-      '<div class="demand-kw-scroll" style="display:flex;flex-direction:column;gap:8px;max-height:640px;overflow-y:auto;padding-right:4px">' +
-      filteredChannels.map((c) => {
-        const isSel = c.channelId === gSelectedDemandChannel;
-        const subLabel = c.subscriberCount != null ? fmt.format(c.subscriberCount) + '명' : '비공개';
-        const n = (c.topOutliers || []).length;
-        return '<div class="demand-ch-item" data-channel-id="' + esc(c.channelId) + '" style="cursor:pointer;background:' + (isSel ? 'rgba(6,182,212,0.12)' : '#05070c') + ';border:1.5px solid ' + (isSel ? 'var(--accent-cyan)' : 'var(--border-subtle)') + ';border-radius:8px;padding:10px 12px">' +
-          '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">' +
-            '<span style="font-weight:800;font-size:13.5px;color:' + (isSel ? 'var(--accent-cyan)' : 'var(--text-bright)') + ';word-break:keep-all">' + esc(c.channelTitle || c.handle || '미상 채널') + '</span>' +
-            chStatusBadge(c.status || 'candidate') +
-          '</div>' +
-          '<div class="card-subtext" style="margin-top:3px;font-size:11px">구독자 ' + subLabel + ' · 터진 영상 ' + n + '개</div>' +
-        '</div>';
-      }).join('') +
-      '</div>' +
-    '</div>';
-
-    html += '<div class="bento-card col-8" style="background:#090e18;border:1px solid var(--border-subtle);padding:18px">';
-    if (selectedCh) {
-      const c = selectedCh;
-      const subLabel = c.subscriberCount != null ? fmt.format(c.subscriberCount) + '명' : '비공개';
-      const exhaustionRate = c.exhaustion ? Math.round((c.exhaustion.exhaustionRate || 0) * 100) : 0;
-      const uncoveredCount = c.exhaustion ? c.exhaustion.uncoveredCount : 0;
-      const chOutliers = c.topOutliers || [];
-      html += '<div class="card-header" style="border-bottom:1px solid var(--border-subtle);padding-bottom:12px;margin-bottom:14px">' +
-        '<div>' +
-          '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
-            '<span class="card-title" style="color:var(--accent-cyan);font-size:11px;margin:0">SELECTED CHANNEL</span>' +
-            chStatusBadge(c.status || 'candidate') +
-          '</div>' +
-          '<h3 style="font-family:var(--font-display);font-size:20px;font-weight:900;color:#fff;margin-top:4px">' + esc(c.channelTitle || c.handle || '미상 채널') + '</h3>' +
-          '<div class="card-subtext" style="margin-top:2px">구독자 ' + subLabel + ' · 영상 ' + (c.videoCount || 0) + '개 분석 · ' + esc((c.analyzedAt || '').slice(0, 10)) + '</div>' +
-        '</div>' +
-        '<div style="min-width:160px"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px"><span style="color:var(--text-subtle)">소재 소진율</span><b style="color:' + (uncoveredCount > 0 ? '#38bdf8' : '#a855f7') + '">' + exhaustionRate + '% (잔여 ' + uncoveredCount + '개)</b></div>' +
-          '<div style="height:5px;background:#131826;border-radius:99px;overflow:hidden"><div style="height:100%;width:' + exhaustionRate + '%;background:linear-gradient(90deg,var(--accent-cyan),#a855f7)"></div></div></div>' +
-      '</div>';
-      if (c.subscriberCount != null && c.subscriberCount > 100000) html += '<div class="card-subtext" style="color:var(--accent-amber);margin-bottom:8px">⚠️ 체급 큼 — 패턴 참고용</div>';
-      if (c.statusReason) html += '<div style="font-size:11px;color:var(--accent-cyan);background:rgba(6,182,212,0.06);border-left:2px solid var(--accent-cyan);padding:4px 8px;border-radius:4px;margin-bottom:10px">💡 ' + esc(c.statusReason) + '</div>';
-      if (c.titlePatterns && c.titlePatterns.length > 0) {
-        html += '<div style="margin-bottom:12px">' + c.titlePatterns.slice(0, 6).map(p =>
-          '<span class="tag-chip copy-chip tag-link-kw" data-kw="' + esc(p.word) + '" data-copy="' + esc(p.word) + '" title="클릭 시 이 키워드로 포커스">#' + esc(p.word) + '</span>'
-        ).join('') + '</div>';
-      }
-      html += '<div style="font-size:13px;font-weight:800;color:var(--text-bright);margin-bottom:10px">⭐ 이 채널에서 평소보다 크게 터진 영상 (' + chOutliers.length + '개):</div>';
-      if (chOutliers.length === 0) {
-        html += '<div style="background:#05070c;border:1px dashed var(--border-subtle);border-radius:8px;padding:30px;text-align:center;color:var(--text-muted)">평소보다 크게 터진 영상이 아직 없습니다.</div>';
-      } else {
-        chOutliers.forEach((o) => { html += outlierCardHtml(o); });
-      }
-    }
-    html += '</div>';
-  }
-
-
-  html += '</div></details>'; // End Legacy Fallback Details
-  html += '</div>'; // End Bento Grid
+  html += '</div>';
   return html;
 }
 
 function bindMarketDemandEvents() {
-  const legacyDetails = document.getElementById('legacy-demand-fallback');
-  if (legacyDetails) {
-    legacyDetails.ontoggle = () => {
-      gLegacyDemandOpen = Boolean(legacyDetails.open);
+  document.querySelectorAll('.btn-hub-p1-tag').forEach((btn) => {
+    btn.onclick = () => {
+      gHubPillar1Tag = btn.dataset.tag || 'ALL';
+      renderCurrentTab();
+    };
+  });
+  document.querySelectorAll('.btn-hub-format').forEach((btn) => {
+    btn.onclick = () => {
+      gHubFormatFilter = btn.dataset.format || 'ALL';
+      renderCurrentTab();
+    };
+  });
+  document.querySelectorAll('.btn-hub-ratio').forEach((btn) => {
+    btn.onclick = () => {
+      gHubRatioFilter = btn.dataset.ratio || 'ALL';
+      renderCurrentTab();
+    };
+  });
+  const ingestBtn = document.getElementById('btn-hub-ingest');
+  if (ingestBtn) {
+    ingestBtn.onclick = async () => {
+      const ta = document.getElementById('hub-ingest-text');
+      const st = document.getElementById('hub-ingest-status');
+      const rawText = ta ? ta.value.trim() : '';
+      if (!rawText) {
+        if (st) st.textContent = '링크나 조사 결과를 먼저 붙여넣어 주세요.';
+        return;
+      }
+      if (st) st.textContent = '분석 및 중복 합치기 중...';
+      try {
+        const res = await fetch('/api/hub-v2/ingest', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({rawText, sourceTag: '스튜디오조사'}),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data?.error || '요청 실패');
+        if (st) st.textContent = '완료: 신규 ' + (data.analyzedCount || 0) + '편 · 합치기 ' + (data.mergedCount || 0) + '편';
+        if (ta) ta.value = '';
+        await refreshAnalysisDerivedDataSilently();
+        renderCurrentTab();
+      } catch (err) {
+        if (st) st.textContent = '오류: ' + err.message;
+      }
     };
   }
-
-  document.querySelectorAll('.btn-research-format').forEach((btn) => {
-    btn.onclick = () => {
-      gResearchFormatFilter = btn.dataset.format || 'ALL';
-      renderCurrentTab();
-    };
-  });
-
-  document.querySelectorAll('.btn-demand-filter').forEach((btn) => {
-    btn.onclick = () => {
-      gDemandFilter = btn.dataset.status || 'ALL';
-      try { localStorage.setItem('ihm_demand_filter', gDemandFilter); } catch (_) {}
-      renderCurrentTab();
-    };
-  });
-
-  // 키워드 목록 항목 클릭 시 마스터-디테일 전환
-  document.querySelectorAll('.demand-kw-item').forEach((item) => {
-    item.onclick = () => {
-      const kw = item.dataset.keyword;
-      if (kw && kw !== gSelectedDemandKeyword) {
-        gSelectedDemandKeyword = kw;
-        try { localStorage.setItem('ihm_demand_selected_keyword', kw); } catch (_) {}
-        renderCurrentTab();
-      }
-    };
-  });
-
-  // 채널 목록 항목 클릭 시 우측 상세 전환
-  document.querySelectorAll('.demand-ch-item').forEach((item) => {
-    item.onclick = () => {
-      const id = item.dataset.channelId;
-      if (id && id !== gSelectedDemandChannel) {
-        gSelectedDemandChannel = id;
-        try { localStorage.setItem('ihm_demand_selected_channel', id); } catch (_) {}
-        renderCurrentTab();
-      }
-    };
-  });
-
-  // 채널 패턴 태그 클릭 시 키워드 자동 연동
-  document.querySelectorAll('.tag-link-kw').forEach((chip) => {
-    chip.onclick = (e) => {
-      e.stopPropagation();
-      const kw = chip.dataset.kw;
-      if (!kw) return;
-      const matched = (gMarketDemand?.byKeyword || []).find((k) => k.keyword.includes(kw) || kw.includes(k.keyword));
-      if (matched) {
-        gSelectedDemandKeyword = matched.keyword;
-        try { localStorage.setItem('ihm_demand_selected_keyword', matched.keyword); } catch (_) {}
-        renderCurrentTab();
-      }
-    };
-  });
-
-  document.querySelectorAll('.copy-chip').forEach(chip => {
-    chip.onclick = () => copyToClipboard(chip.dataset.copy, chip);
-  });
 }
 
-/* TAB: 기획 근거 성적표 (보기 전용, 2026-11-11 재작성)
-   전에는 "타겟 장착 → 훅 카드 고르기 → 제목·낭독문·EP30 기획안 복사"를 사람이 하는 작업장이었고,
-   표의 숫자·채널 연결·"검증된 훅 공식"이 코드에 손으로 적혀 있었다. 이제 서버가 동기화마다
-   planning-outcome.mjs로 계산해 market-demand.json episodeOutcomes에 남긴 판정만 보여 준다. */
+/* TAB: 기획 근거 성적표 (보기 전용) */
 function renderBenchmarkTab() {
+  const hubOutcomes = Array.isArray(gHubV2?.outcomeFeedback?.evaluated) ? gHubV2.outcomeFeedback.evaluated : null;
   const md = gMarketDemand || { trackedChannels: [] };
-  const outcomes = Array.isArray(md.episodeOutcomes) ? md.episodeOutcomes : [];
-  const dnaEntries = (gKnowledgeDb && gKnowledgeDb.audienceDna && gKnowledgeDb.audienceDna.entries) || [];
+  const outcomes = hubOutcomes || (Array.isArray(md.episodeOutcomes) ? md.episodeOutcomes : []);
+  const hubAudience = Array.isArray(gHubV2?.pillar2?.audienceNeeds) ? gHubV2.pillar2.audienceNeeds : null;
+  const dnaEntries = hubAudience || (gKnowledgeDb && gKnowledgeDb.audienceDna && gKnowledgeDb.audienceDna.entries) || [];
   const painPoints = dnaEntries.filter(e => e.type === 'painPoint');
   const questions = dnaEntries.filter(e => e.type === 'question');
   let displayedDna = [];
@@ -3846,18 +3500,16 @@ function bindBenchmarkEvents() {
 async function refreshAnalysisDerivedDataSilently() {
   const seqAtStart = gDemandRefreshSeq;
   try {
-    const [demandRes, kdbRes, researchRes] = await Promise.all([
-      fetch('/api/market-demand'),
+    const [hubRes, kdbRes] = await Promise.all([
+      fetch('/api/hub-v2'),
       fetch('/api/knowledge-db'),
-      fetch('/api/studio-research').catch(() => ({ok: false})),
     ]);
     if (seqAtStart !== gDemandRefreshSeq) return false;
-    if (demandRes.ok) gMarketDemand = await demandRes.json();
+    if (hubRes.ok) gHubV2 = await hubRes.json();
     if (kdbRes.ok) gKnowledgeDb = await kdbRes.json();
-    if (researchRes && researchRes.ok) gStudioResearch = await researchRes.json();
     return true;
   } catch (err) {
-    console.warn('Failed to refresh market demand / knowledge DB after analysis:', err);
+    console.warn('Failed to refresh hub v2 / knowledge DB after analysis:', err);
     return false;
   }
 }
@@ -5745,66 +5397,6 @@ let lastMarketDemandTime = 0;
 // 시장 수요 레이더의 아웃라이어 카드에 "이미 분석함" 표시를 하기 위해, 저장된 리포트 파일명에서
 // videoId를 역추출해 인덱스를 만든다. 댓글/대본 리포트 둘 다 파일명이 `..._${videoId}.md`로
 // 끝나는 관례를 따른다(analyze-outlier-comments.mjs/analyze-competitor-script.mjs 공통).
-// 재분석 없이 같은 영상을 또 클릭했을 때 Gemini 호출과 audience-dna.json 중복 누적을 막기 위함
-// (2026-09-07, 사용자 지적으로 추가).
-async function buildOutlierReportFileIndex(dir) {
-  const byVideoId = new Map();
-  try {
-    if (existsSync(dir)) {
-      for (const file of await readdir(dir)) {
-        const m = file.match(/_([A-Za-z0-9_-]{11})\.md$/);
-        if (m) byVideoId.set(m[1], file);
-      }
-    }
-  } catch {}
-  return byVideoId;
-}
-
-async function annotateMarketDemandAnalysisStatus(marketDemand) {
-  if (!marketDemand?.byKeyword) return marketDemand;
-  const [commentFileByVid, scriptFileByVid, failuresStore] = await Promise.all([
-    buildOutlierReportFileIndex(outputInsightsDir),
-    buildOutlierReportFileIndex(outputScriptInsightsDir),
-    loadJson(analysisFailuresPath, { schemaVersion: 1, entries: {} }),
-  ]);
-  const failures = failuresStore.entries || {};
-  // 합친 아웃라이어 리포트(2026-11-12): 있으면 화면이 "리포트 보기"와 첫 캡처를 보여 준다.
-  const unifiedReports = new Map(loadOutlierReports().map((r) => [r.videoId, r]));
-  const unifiedInfo = (videoId) => {
-    const r = unifiedReports.get(videoId);
-    if (!r) return null;
-    const first = (r.frames || []).find((f) => existsSync(join(outlierFramesDir, videoId, f.file)));
-    return {frame: first ? `/outlier-frames/${videoId}/${first.file}` : null, visualChanges: (r.analysis?.visualMoments || []).length};
-  };
-  // 아웃라이어 영상 하나에 댓글/대본 리포트·실패 사유를 붙이는 로직 — byKeyword의
-  // topOutliers와 trackedChannels(2026-09-30 추가)의 topOutliers가 구조가 완전히
-  // 같으므로 함수로 뽑아 양쪽에 재사용한다.
-  const sheetLinks = sheetLinksByVideo(loadTransformSheets());
-  const annotateOutlier = (o) => ({
-    ...o,
-    sheetLinks: (o.videoId && sheetLinks.get(o.videoId)) || [],
-    outlierReport: (o.videoId && unifiedInfo(o.videoId)) || null,
-    commentReportFile: (o.videoId && commentFileByVid.get(o.videoId)) || null,
-    scriptReportFile: (o.videoId && scriptFileByVid.get(o.videoId)) || null,
-    // 성공 리포트가 없는데 마지막 시도가 실패로 끝난 적 있으면 그 사유를 같이 실어 보낸다 —
-    // 버튼은 그대로 눌러서 재시도할 수 있게 두되(자막 꺼짐처럼 영구적인지, API 일시 오류처럼
-    // 다음엔 될지 우리가 단정할 수 없음), 눌러보기 전에 왜 실패했었는지 미리 알려준다.
-    commentError: (!commentFileByVid.get(o.videoId) && o.videoId && failures[o.videoId]?.comment?.message) || null,
-    scriptError: (!scriptFileByVid.get(o.videoId) && o.videoId && failures[o.videoId]?.script?.message) || null,
-  });
-  return {
-    ...marketDemand,
-    byKeyword: marketDemand.byKeyword.map((k) => ({
-      ...k,
-      topOutliers: (k.topOutliers || []).map(annotateOutlier),
-    })),
-    trackedChannels: (marketDemand.trackedChannels || []).map((c) => ({
-      ...c,
-      topOutliers: (c.topOutliers || []).map(annotateOutlier),
-    })),
-  };
-}
-
 async function getFullDashboardData(forceLiveSync = false) {
   if (forceLiveSync) {
     const accessToken = await getAccessToken();
@@ -5875,22 +5467,6 @@ function latestFileMtime(dirs) {
   return latest ? String(Math.floor(latest / 1000)) : '';
 }
 
-// 아웃라이어 리포트 캡처 만들기 줄(한 번에 한 편씩). 같은 영상은 두 번 넣지 않는다.
-// 돌려주는 값: 이 리포트에서 아직 없는 캡처 수(0이면 다 있음).
-const outlierFrameJobs = new Set();
-let outlierFrameChain = Promise.resolve();
-function queueMissingOutlierFrames(report) {
-  const missing = missingOutlierFrames(report).length;
-  if (!missing || outlierFrameJobs.has(report.videoId)) return missing;
-  outlierFrameJobs.add(report.videoId);
-  outlierFrameChain = outlierFrameChain
-    .then(() => ensureReportFrames(report))
-    .then((r) => { if (r.error) console.warn(`[Outlier Frames] ${report.videoId}: ${r.error}`); })
-    .catch((err) => console.warn(`[Outlier Frames] ${report.videoId}: ${err.message}`))
-    .finally(() => outlierFrameJobs.delete(report.videoId));
-  return missing;
-}
-
 const server = createServer(async (req, res) => {
   try {
     const url = new URL(req.url, `http://localhost:${port}`);
@@ -5907,23 +5483,23 @@ const server = createServer(async (req, res) => {
     // 합친 아웃라이어 리포트 화면(읽기 전용, 2026-11-12). 캡처는 2026-11-16부터 깃으로 동기화된다 —
     // 빠진 캡처가 있으면 서버가 뒤에서 하나씩 만들고 화면은 안내를 띄운 뒤 스스로 새로고침한다.
     if (url.pathname === '/outlier-reports') {
+      const hubReports = loadHubItems(projectDir).map(hubItemToReportShape);
       res.writeHead(200, {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store'});
-      res.end(renderOutlierReportIndex(loadOutlierReports(), {links: sheetLinksByVideo(loadTransformSheets())}));
+      res.end(renderOutlierReportIndex(hubReports, {links: sheetLinksByVideo(loadTransformSheets())}));
       return;
     }
     const outlierReportMatch = url.pathname.match(/^\/outlier-report\/([\w-]{11})$/);
     if (outlierReportMatch) {
-      const reportPath = join(outlierReportsDir, `${outlierReportMatch[1]}.json`);
-      const report = existsSync(reportPath) ? await loadJson(reportPath) : null;
+      const hubItem = loadHubItems(projectDir).find((i) => i.videoId === outlierReportMatch[1]);
+      const report = hubItemToReportShape(hubItem);
       if (!report) return json(res, 404, {error: '이 영상의 리포트가 없습니다.'});
-      const framesPending = queueMissingOutlierFrames(report);
       res.writeHead(200, {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store'});
-      res.end(renderOutlierReportPage(report, {framesPending, hasSheet: loadTransformSheets().some((t) => t.sourceVideoId === outlierReportMatch[1]), sheetLinks: sheetLinksByVideo(loadTransformSheets()).get(outlierReportMatch[1]) || []}));
+      res.end(renderOutlierReportPage(report, {framesPending: 0, hasSheet: loadTransformSheets().some((t) => t.sourceVideoId === outlierReportMatch[1]), sheetLinks: sheetLinksByVideo(loadTransformSheets()).get(outlierReportMatch[1]) || []}));
       return;
     }
     // 비교 시트(2026-11-12): 경쟁 영상과 우리가 만들 콘텐츠를 같은 행에서 좌우로 비교한다. 읽기 전용.
     if (url.pathname === '/transform-sheets') {
-      const reports = new Map(loadOutlierReports().map((r) => [r.videoId, r]));
+      const reports = new Map(loadHubItems(projectDir).map((i) => [i.videoId, hubItemToReportShape(i)]));
       res.writeHead(200, {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store'});
       res.end(renderTransformSheetIndex(loadTransformSheets().map((sheet) => ({sheet, report: reports.get(sheet.sourceVideoId) || null}))));
       return;
@@ -5940,30 +5516,24 @@ const server = createServer(async (req, res) => {
       const sheet = loadTransformSheets().find((x) => x.episodeId === sid || x.sourceVideoId === sid);
       if (!sheet) return json(res, 404, {error: '이 영상의 비교 시트가 없습니다.'});
       const srcVid = sheet.sourceVideoId || '';
-      const reportPath = srcVid ? join(outlierReportsDir, srcVid + '.json') : '';
-      const report = reportPath && existsSync(reportPath) ? await loadJson(reportPath) : null;
-      if (report) queueMissingOutlierFrames(report);
+      const hubById = new Map(loadHubItems(projectDir).map((i) => [i.videoId, hubItemToReportShape(i)]));
+      const report = srcVid ? (hubById.get(srcVid) || null) : null;
       res.writeHead(200, {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store'});
-      // 컷 감지가 0번인 영상(화면 안에서 바뀌는 영상)은 AI가 적은 화면 변화 시각의 속도로 우리 컷 수를 비교한다(2026-11-16 사용자: 경쟁 컷 리듬이 빠져 있다)
-      const pacingForCheck = (rep) => { const p = rep?.pacing; if (!p || Number(p.perMinute) > 0) return p; const ts = [...new Set((rep?.analysis?.visualMoments || []).map((m) => Number(m.t)))]; const dur = Number(rep?.windowSeconds) || Number(rep?.meta?.durationSeconds) || 0; return ts.length && dur ? {...p, perMinute: Math.round((ts.length / dur) * 600) / 10} : p; };
-      // 경쟁 화면 캡처: 원본 + 가져온 출처(borrowed + v4 references)의 저장된 캡처를 초 순서로(2026-11-16, 2026-11-19 v4 확장)
+      const pacingForCheck = (rep) => rep?.pacing || null;
       const thumbIds = (sheet.rows || []).flatMap((r) => (r.competitor?.images || []).map((tk) => String(tk).match(/^thumb:([A-Za-z0-9_-]{11})$/)?.[1]).filter(Boolean));
       const refVideoIds = (sheet.references || []).map((r) => r.videoId).filter(Boolean);
       const refIds = [...new Set([srcVid, ...(sheet.borrowed || []).map((b) => b.fromVideoId).filter(Boolean), ...refVideoIds, ...thumbIds].filter(Boolean))];
       const refReports = [];
       for (const rid of refIds) {
-        const rp = join(outlierReportsDir, rid + '.json');
-        const rr = existsSync(rp) ? await loadJson(rp) : null;
+        const rr = hubById.get(rid);
         if (!rr) continue;
-        const frames = (rr.frames || []).filter((fr) => fr && fr.file && existsSync(join(outlierFramesDir, rid, fr.file))).sort((x, y) => Number(x.t) - Number(y.t));
-        const showFrames = rid === srcVid || (sheet.borrowed || []).some((bb) => bb.fromVideoId === rid) || refVideoIds.includes(rid);
-        refReports.push({videoId: rid, label: (rr.meta?.channelTitle || '').trim() + ' · ' + String(rr.meta?.title || rid).slice(0, 26), thumbnail: rr.meta?.thumbnail || '', isLongform: Number(rr.meta?.durationSeconds || 0) > 180, studioFolds: rr.studioFolds ?? null, ratioLabel: formatRatioLabel(rr), duration: Number(rr.windowSeconds) || Number(rr.meta?.durationSeconds) || 0, cutCount: Number(rr.pacing?.count) || 0, moments: [...new Set((rr.analysis?.visualMoments || []).map((m) => Number(m.t)).filter((x) => Number.isFinite(x)))].sort((a, b) => a - b), frames: showFrames ? frames : []});
+        refReports.push({videoId: rid, label: (rr.meta?.channelTitle || '').trim() + ' · ' + String(rr.meta?.title || rid).slice(0, 26), thumbnail: rr.meta?.thumbnail || '', isLongform: !rr.isShort, studioFolds: rr.studioFolds ?? null, ratioLabel: formatRatioLabel(rr), duration: Number(rr.meta?.durationSeconds) || 0, cutCount: Number(rr.pacing?.count) || 0, moments: [], frames: []});
       }
       const allSheets = loadTransformSheets();
       const classified = classifySheetProblems(sheet, {imageExists: sheetImageExists, competitorPacing: pacingForCheck(report), allSheets});
       const study = loadCreatorStudy(sid);
       const reviewItems = collectReviewItems(sid, loadAllCreatorStudies());
-      res.end(renderTransformSheetPage(sheet, report, classified.blockers, {refReports, cases: loadPackagingCases().cases, blockers: classified.blockers, warnings: classified.warnings, study, reviewItems, fixPairs: loadFixPairs(), assetVersion: latestFileMtime([join(transformSheetsDir, 'images', sid), ...(srcVid ? [join(outlierFramesDir, srcVid)] : [])])}));
+      res.end(renderTransformSheetPage(sheet, report, classified.blockers, {refReports, cases: loadPackagingCases().cases, blockers: classified.blockers, warnings: classified.warnings, study, reviewItems, fixPairs: loadFixPairs(), assetVersion: latestFileMtime([join(transformSheetsDir, 'images', sid)])}));
       return;
     }
     if (url.pathname === '/api/creator-study' && req.method === 'POST') {
@@ -6343,11 +5913,9 @@ const server = createServer(async (req, res) => {
     }
     // 연출 자료집 페이지(탭은 6개로 두기로 한 결정 때문에 따로 연다): 모든 리포트의 화면 변화. 빠진 캡처는 뒤에서 만든다.
     if (url.pathname === '/visual-library') {
-      const reports = loadOutlierReports();
-      const pendingReports = reports.filter((r) => queueMissingOutlierFrames(r) > 0).length;
-      const entries = buildVisualLibrary(reports).map((e) => ({...e, frameReady: Boolean(e.frame && existsSync(join(projectDir, e.frame)))}));
+      const items = loadHubItems(projectDir);
       res.writeHead(200, {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store'});
-      res.end(renderVisualLibraryPage(entries, {query: String(url.searchParams.get('q') || '').slice(0, 100), reports: reports.length, pendingReports}));
+      res.end(renderVisualLibraryPage([], {query: String(url.searchParams.get('q') || '').slice(0, 100), reports: items.length, pendingReports: 0}));
       return;
     }
     // 다음 기획 입력(매일 루프가 만드는 파일과 같은 계산)을 전체 관제 카드와 전체 페이지로 보여 준다.
@@ -6481,14 +6049,6 @@ const server = createServer(async (req, res) => {
       } catch (err) {
         return json(res, 500, {error: err.message || '파일 읽기 오류'});
       }
-    }
-    const outlierFrameMatch = url.pathname.match(/^\/outlier-frames\/([\w-]{11})\/((?:cut-)?\d{1,5}\.jpg)$/);
-    if (outlierFrameMatch) {
-      const framePath = join(outlierFramesDir, outlierFrameMatch[1], outlierFrameMatch[2]);
-      if (!existsSync(framePath)) return json(res, 404, {error: '캡처가 이 PC에 없습니다(다른 PC에서 만든 리포트는 다시 분석해야 캡처가 생깁니다).'});
-      res.writeHead(200, {'Content-Type': 'image/jpeg', 'Cache-Control': 'no-cache'});
-      res.end(await readFile(framePath));
-      return;
     }
     if (url.pathname === '/auth') {
       if (requiredMissing.length) return json(res, 500, {error: `.env에 ${requiredMissing.join(', ')} 설정이 필요합니다.`});
@@ -6656,146 +6216,71 @@ const server = createServer(async (req, res) => {
       res.end(data);
       return;
     }
-    if (url.pathname === '/api/studio-research') {
-      const [research, marketDemand] = await Promise.all([
-        loadJson(studioResearchPath, null),
-        loadJson(marketDemandPath, {}),
-      ]);
-      const reports = loadOutlierReports();
-      const reportById = new Map(reports.map((r) => [r.videoId, r]));
-      const sheetLinks = sheetLinksByVideo(loadTransformSheets());
-      const TARGET_COLLECT_DAYS = 12;
-      const TARGET_RESEARCH_REPORTS = 20;
-      if (!research || !research.candidates || typeof research.candidates !== 'object') {
-        return json(res, 200, {
-          stage: 2,
-          hasData: false,
-          updatedAt: null,
-          collectDays: 0,
-          targetCollectDays: TARGET_COLLECT_DAYS,
-          researchReportsCount: reports.filter((r) => r?.source === 'studio-research').length,
-          targetResearchReports: TARGET_RESEARCH_REPORTS,
-          totalCandidates: 0,
-          longformCount: 0,
-          shortsCount: 0,
-          reportedCandidatesCount: 0,
-          nextTargets: [],
-          candidates: [],
-        });
-      }
-      const rawCandidates = Object.values(research.candidates).filter((c) => c && c.videoId);
-      const collectDays = [...new Set((research.runs || []).map((r) => r.date).filter(Boolean))].length;
-      const researchReportsCount = reports.filter((r) => r?.source === 'studio-research').length;
-      const existingIds = new Set(reports.map((r) => r.videoId));
-      const picked = pickReportTargetsDetailed({
-        marketDemand: marketDemand || {},
-        research,
-        existingIds,
-        existingReports: reports,
-        limit: 2,
-      });
-      const nextTargetIds = new Set(picked.map((p) => p.videoId));
-      const nextTargets = picked.map((p) => {
-        const c = p.candidate || research.candidates[p.videoId] || null;
-        return {
-          videoId: p.videoId,
-          source: p.source,
-          format: p.format || c?.format || null,
-          title: c?.title || p.videoId,
-          channelTitle: c?.channelTitle || '',
-          studioFolds: c?.studioFolds ?? null,
-          publishedAt: c?.publishedAt || null,
-        };
-      });
-      const sortedCandidates = [...rawCandidates]
-        .sort((a, b) => (Number(b.studioFolds) || 0) - (Number(a.studioFolds) || 0)
-          || (Date.parse(b.publishedAt || '') || 0) - (Date.parse(a.publishedAt || '') || 0))
-        .map((c) => {
-          const rep = reportById.get(c.videoId) || null;
-          return {
-            videoId: c.videoId,
-            format: c.format,
-            title: c.title,
-            channelId: c.channelId,
-            channelTitle: c.channelTitle,
-            publishedAt: c.publishedAt,
-            studioFolds: c.studioFolds ?? null,
-            studioSubscribers: c.studioSubscribers ?? null,
-            studioViews: c.studioViews ?? null,
-            hasReport: Boolean(rep),
-            ratioLabel: rep ? formatRatioLabel(rep) : null,
-            sheetLinks: sheetLinks.get(c.videoId) || [],
-            isNextTarget: nextTargetIds.has(c.videoId),
-          };
-        });
+    if (url.pathname === '/api/hub-v2' && req.method === 'GET') {
+      const pillar1 = loadPillar1Store(projectDir);
+      const items = loadHubItems(projectDir);
+      const audienceNeeds = loadHubAudienceNeeds(projectDir);
+      const ledger = await loadJson(join(projectDir, LEDGER_REL), {version: 1, entries: {}, channelDefense: {}, outcomeFeedbackSummary: null});
+      const outcomeFeedback = await runOutcomeFeedbackSync(projectDir, new Date()).catch(() => ({
+        ok: false,
+        recordedCount: ledger?.outcomeFeedbackSummary?.recordedCount || 0,
+        counts: ledger?.outcomeFeedbackSummary?.counts || {},
+        harvestKeywords: pillar1?.outcomeFeedback?.harvestKeywords || [],
+        evaluated: [],
+      }));
       return json(res, 200, {
-        stage: 2,
-        hasData: true,
-        updatedAt: research.updatedAt || null,
-        collectDays,
-        targetCollectDays: TARGET_COLLECT_DAYS,
-        researchReportsCount,
-        targetResearchReports: TARGET_RESEARCH_REPORTS,
-        totalCandidates: sortedCandidates.length,
-        longformCount: sortedCandidates.filter((c) => c.format === 'LONGFORM').length,
-        shortsCount: sortedCandidates.filter((c) => c.format === 'SHORTS').length,
-        reportedCandidatesCount: sortedCandidates.filter((c) => c.hasReport).length,
-        nextTargets,
-        candidates: sortedCandidates,
+        generatedAt: new Date().toISOString(),
+        pillar1: {
+          updatedAt: pillar1.updatedAt,
+          seeds: pillar1.seeds || [],
+          outcomeFeedback: pillar1.outcomeFeedback || null,
+        },
+        pillar2: {
+          counts: {
+            total: items.length,
+            longform: items.filter((i) => i.format === '롱폼').length,
+            shorts: items.filter((i) => i.format === '쇼츠').length,
+            highRatio: items.filter((i) => Number(i?.ratio?.outlierRatio || 0) >= 3).length,
+            lowRatio: items.filter((i) => i?.ratio?.outlierRatio != null && Number(i.ratio.outlierRatio) < 1.5).length,
+            audienceNeeds: audienceNeeds.length,
+          },
+          items,
+          channelDefense: ledger.channelDefense || {},
+          audienceNeeds,
+        },
+        outcomeFeedback: {
+          recordedCount: outcomeFeedback.recordedCount || 0,
+          counts: outcomeFeedback.counts || {},
+          harvestKeywords: outcomeFeedback.harvestKeywords || [],
+          evaluated: outcomeFeedback.evaluated || [],
+        },
       });
     }
-    if (url.pathname === '/api/market-demand') {
-      if (memoryMarketDemand && (Date.now() - lastMarketDemandTime < 60_000)) {
-        return json(res, 200, await annotateMarketDemandAnalysisStatus(memoryMarketDemand));
-      }
-      const [marketDemand, catalog] = await Promise.all([
-        loadJson(marketDemandPath),
-        loadJson(catalogPath, { videos: [] }),
-      ]);
-      if (!marketDemand) return json(res, 404, {error: 'market-demand.json 파일이 없습니다.'});
-      const syncedMarketDemand = syncAllTrackedChannels(marketDemand, catalog.videos || catalog);
-      memoryMarketDemand = syncedMarketDemand;
-      lastMarketDemandTime = Date.now();
-      return json(res, 200, await annotateMarketDemandAnalysisStatus(syncedMarketDemand));
-    }
-    if (url.pathname === '/api/market-demand/run' && req.method === 'POST') {
+    if (url.pathname === '/api/hub-v2/ingest' && req.method === 'POST') {
       const body = await readJsonBody(req);
-      // 셸 문자열로 명령어를 합치면(구 코드: `--keyword="${body.keyword}"`를 exec()에 문자열로
-      // 넘김) 윈도우 cmd.exe가 한글을 깨뜨려서, 실제로는 "영어 듣기 안 들리는 이유" 같은 정상
-      // 키워드가 아니라 mojibake 문자열로 저장되는 버그가 있었다(2026-09-13, 사용자가 키워드
-      // 삭제 후 재분석했는데 카드가 안 돌아와서 발견 — 실제로 실행은 됐지만 깨진 이름으로
-      // 저장돼 있었음). execFile은 셸을 거치지 않고 인자를 배열로 그대로 넘기므로 인코딩이
-      // 깨지지 않고, 키워드에 따옴표·세미콜론 등이 들어있어도 셸 인젝션 위험이 없다.
-      // channel과 keyword는 서로 다른 모드다(market-demand.mjs --channel= 참고, 2026-09-30
-      // 추가) — 둘 다 오면 channel을 우선한다(UI가 두 입력을 동시에 못 보내게 만들 것이므로
-      // 실제로는 안 겹치지만, 서버는 방어적으로 우선순위를 명시해둔다).
-      let channel = body.channel;
-      let keyword = body.keyword;
-      if (body.smartInput) {
-        const input = String(body.smartInput).trim();
-        const isChannel = input.startsWith('http://') || input.startsWith('https://') || input.startsWith('@') || input.startsWith('UC');
-        if (isChannel) {
-          channel = input;
-        } else {
-          keyword = input;
-        }
+      const rawText = String(body.rawText || '').trim();
+      const urls = Array.isArray(body.urls) ? body.urls : [];
+      if (!rawText && urls.length === 0) {
+        return json(res, 400, {error: '조사탭 링크 또는 텍스트가 필요합니다.'});
       }
-
-      const args = ['scripts/market-demand.mjs',
-        ...(body.syncAll ? ['--sync-all-tracked'] : (body.d7Sync ? ['--d7-sync'] : (channel ? [`--channel=${channel}`] : (keyword ? [`--keyword=${keyword}`] : []))))];
-      const runStartedAt = Date.now() - 1000;
       try {
-        await execFileAsync('node', args, {cwd: projectDir});
-        const updated = await loadJson(marketDemandPath);
-        memoryMarketDemand = updated;
-        lastMarketDemandTime = Date.now();
-        let queued = {comments: [], scripts: []};
-        if (!body.syncAll && !body.d7Sync && body.autoAnalyze !== false) {
-          queued = await enqueueAutoOutlierReports(pickRecentMarketDemandSlice(updated, runStartedAt));
-        }
-        return json(res, 200, {ok: true, queued, data: await annotateMarketDemandAnalysisStatus(updated)});
+        const resHub = await runPillar2Hub({
+          rawText,
+          urls,
+          sourceTag: String(body.sourceTag || '스튜디오조사').trim() || '스튜디오조사',
+          limit: Number(body.limit) || 10,
+          projectDir,
+          now: new Date(),
+        });
+        notifyClients('analysis-updated', {analyzedCount: resHub.analyzedCount, mergedCount: resHub.mergedCount});
+        return json(res, 200, {
+          ok: true,
+          analyzedCount: resHub.analyzedCount,
+          mergedCount: resHub.mergedCount,
+          skippedCount: resHub.skipped.length,
+        });
       } catch (err) {
-        return json(res, 500, {error: `스크립트 실행 오류: ${err.message}`});
+        return json(res, 500, {error: err.message});
       }
     }
     if (url.pathname === '/api/episodes/summary') {
@@ -6954,58 +6439,6 @@ const server = createServer(async (req, res) => {
       const content = await readFile(filePath, 'utf8');
       return json(res, 200, {ok: true, file, content});
     }
-    if (url.pathname === '/api/insights/analyze' && req.method === 'POST') {
-      const body = await readJsonBody(req);
-      const ytKey = process.env.YOUTUBE_API_KEY;
-      const geminiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
-      if (!ytKey || ytKey === 'YOUR_YOUTUBE_API_KEY_HERE') {
-        return json(res, 400, {error: '.env 파일에 YOUTUBE_API_KEY 설정이 필요합니다.'});
-      }
-      if (!geminiKey || geminiKey === 'YOUR_GEMINI_API_KEY_HERE') {
-        return json(res, 400, {error: '.env 파일에 GEMINI_API_KEY 설정이 필요합니다.'});
-      }
-
-      let targetVideoIds = [];
-      const directId = extractVideoId(body.url || body.videoId);
-      if (directId) {
-        targetVideoIds.push(directId);
-      } else if (body.keyword) {
-        const md = await loadJson(marketDemandPath);
-        const entry = md?.byKeyword?.find((k) => k.keyword.includes(body.keyword) || body.keyword.includes(k.keyword));
-        if (entry?.topOutliers?.length) {
-          targetVideoIds = entry.topOutliers.map((o) => o.videoId).filter(Boolean);
-        }
-        if (!targetVideoIds.length) {
-          return json(res, 404, {error: `'${body.keyword}' 키워드의 아웃라이어 영상을 market-demand.json에서 찾지 못했습니다.`});
-        }
-      }
-
-      if (!targetVideoIds.length) {
-        return json(res, 400, {error: '분석할 영상 URL이나 키워드가 필요합니다.'});
-      }
-
-      const results = [];
-      const failed = [];
-      for (const vid of targetVideoIds.slice(0, 3)) {
-        try {
-          const result = await outlierReportQueue.enqueue(
-            `comment:${vid}`,
-            () => runSingleCommentReport(vid, ytKey, geminiKey),
-            {priority: 'high'},
-          ).promise;
-          if (result) results.push(result);
-        } catch (err) {
-          console.error(`Error analyzing video ${vid}:`, err.message);
-          failed.push({videoId: vid, error: err.message});
-        }
-      }
-
-      // 모두 실패했으면 성공처럼 보이지 않게 오류로 돌려준다.
-      if (results.length === 0 && failed.length > 0) {
-        return json(res, 502, {error: `분석에 실패했습니다: ${failed[0].error}`, failed});
-      }
-      return json(res, 200, {ok: true, results, count: results.length, failed});
-    }
     if (url.pathname === '/api/scripts/list') {
       const reports = [];
       if (existsSync(outputScriptInsightsDir)) {
@@ -7039,29 +6472,6 @@ const server = createServer(async (req, res) => {
       if (!existsSync(filePath)) return json(res, 404, {error: '리포트 파일을 찾을 수 없습니다.'});
       const content = await readFile(filePath, 'utf8');
       return json(res, 200, {ok: true, file, content});
-    }
-    if (url.pathname === '/api/scripts/analyze' && req.method === 'POST') {
-      const body = await readJsonBody(req);
-      const ytKey = process.env.YOUTUBE_API_KEY;
-      const geminiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
-      if (!ytKey || ytKey === 'YOUR_YOUTUBE_API_KEY_HERE') {
-        return json(res, 400, {error: '.env 파일에 YOUTUBE_API_KEY 설정이 필요합니다.'});
-      }
-      if (!geminiKey || geminiKey === 'YOUR_GEMINI_API_KEY_HERE') {
-        return json(res, 400, {error: '.env 파일에 GEMINI_API_KEY 설정이 필요합니다.'});
-      }
-      const vid = extractVideoId(body.url || body.videoId);
-      if (!vid) return json(res, 400, {error: '올바른 유튜브 URL 또는 영상 ID가 필요합니다.'});
-      try {
-        const result = await outlierReportQueue.enqueue(
-          `script:${vid}`,
-          () => runSingleScriptReport(vid, {ytKey, geminiKey}),
-          {priority: 'high'},
-        ).promise;
-        return json(res, 200, {ok: true, result});
-      } catch (err) {
-        return json(res, 500, {error: err.message});
-      }
     }
     if (url.pathname === '/api/sync' && (req.method === 'POST' || req.method === 'GET')) {
       const accessToken = await getAccessToken();
@@ -7100,38 +6510,19 @@ const server = createServer(async (req, res) => {
             views7dStore.updatedAt = new Date().toISOString();
             await saveJson(views7dFile, views7dStore);
           }
-          const marketDemand = await loadJson(marketDemandPath);
-          if (marketDemand) {
-            const catalog = await loadJson(catalogPath, {videos: []});
-            const now = new Date();
-            const outcomes = loadEpisodeOutcomes(projectDir, now);
-            const result = runD7AutonomousCycle({
-              marketDemandData: marketDemand,
-              analyticsData: dashboard,
-              episodeOutcomes: outcomes,
-              catalogVideos: catalog.videos || catalog,
-              plannedSources: loadPlannedSources(projectDir),
-              outlierReports: loadOutlierReportChannels(projectDir),
-              now,
-            });
-            await saveJson(marketDemandPath, result.marketDemandData);
-            if (result.orphanedVideoIds?.length) {
-              await cascadeDeleteOrphanedVideoData(result.orphanedVideoIds);
-            }
-            memoryMarketDemand = null;
-            lastMarketDemandTime = 0;
-            // "통함" 판정은 통한 요소 기록에 자동 기록(2026-11-11). 사람·Claude가 적은 훅·비유는 지우지 않는다.
-            const patterns = recordSuccessPatterns(await loadJson(successPatternsPath, {schemaVersion: 1, entries: []}), outcomes, now);
-            if (patterns.added.length || patterns.changed.length) await saveJson(successPatternsPath, patterns.store);
-            d7 = {
-              applied: result.applied.length,
-              hold: result.marketDemandData.d7AutonomousCycle.holdCount,
-              retiredKeywords: (result.retiredKeywords || []).length,
-              cleanedVideos: (result.orphanedVideoIds || []).length,
-              patternsAdded: patterns.added.length,
-              patternsChanged: patterns.changed.length,
-            };
-          }
+          const now = new Date();
+          const outcomes = loadEpisodeOutcomes(projectDir, now);
+          const fb = await runOutcomeFeedbackSync(projectDir, now);
+          const patterns = recordSuccessPatterns(await loadJson(successPatternsPath, {schemaVersion: 1, entries: []}), outcomes, now);
+          if (patterns.added.length || patterns.changed.length) await saveJson(successPatternsPath, patterns.store);
+          d7 = {
+            applied: fb.recordedCount || 0,
+            hold: outcomes.filter((o) => o.verdict === 'hold').length,
+            harvest: (fb.harvestKeywords || []).length,
+            channelDefense: fb.channelDefenseCount || 0,
+            patternsAdded: patterns.added.length,
+            patternsChanged: patterns.changed.length,
+          };
         } catch (err) {
           d7 = {error: err.message};
         }

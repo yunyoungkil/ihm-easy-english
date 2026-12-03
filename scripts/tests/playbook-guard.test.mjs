@@ -44,9 +44,9 @@ test('항상 읽는 규칙 문서(AGENTS.md)와 스킬 문서가 지침 문서�
 test('지침이 말하는 코드 검사가 실제로 있다(문서와 코드가 어긋나지 않게)', async () => {
   const m = await import('../transform-sheet.mjs');
   for (const name of ['appliedProblems', 'plan2Problems', 'voiceBudget', 'sheetOrigins', 'sheetLinksByVideo']) assert.equal(typeof m[name], 'function', `${name} 함수가 없다`);
-  for (const f of ['scripts/sheet-card-templates2.mjs', 'scripts/sheet-thumbs2.mjs', 'scripts/visual-library-summary.mjs']) assert.ok(existsSync(new URL(`../../${f}`, import.meta.url)), `${f}가 없다`);
+  for (const f of ['scripts/sheet-card-templates2.mjs', 'scripts/sheet-thumbs2.mjs', 'scripts/pillar2-competitor-hub.mjs']) assert.ok(existsSync(new URL(`../../${f}`, import.meta.url)), `${f}가 없다`);
   const pkg = JSON.parse(read('package.json'));
-  assert.ok(pkg.scripts['visual-summary'], 'npm run visual-summary가 없다');
+  assert.ok(pkg.scripts['pillar2'], 'npm run pillar2가 없다');
 });
 
 test('AI 티 검사(slop-rewrite)는 저장소 안 tools/slop-rewrite에서 돌리고, 한 PC에만 있는 다운로드 폴더를 가리키지 않는다 [2026-11-27 감사]', () => {

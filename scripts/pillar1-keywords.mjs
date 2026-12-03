@@ -3,7 +3,7 @@
 // - 채널 대표 큰 키워드(네이버 연관어·월 검색량) + 구글·유튜브·네이버(로그아웃 실제 크롬) 자동완성 통합.
 // - 안전 규칙: 14일 캐시, 하루 20개 시드 상한, 요청 간 1.2~1.8초 지연, 차단/보안문자 시 우회 없이 즉시 중단.
 
-import {existsSync} from 'node:fs';
+import {existsSync, readFileSync} from 'node:fs';
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -171,7 +171,7 @@ export async function fetchNaverBrowserAutocomplete(seeds = [], {delayMs = 120, 
 
 async function readStore(storePath) {
   if (!existsSync(storePath)) {
-    return {version: 1, updatedAt: null, dailyUsage: {}, cache: {}, seeds: []};
+    return {version: 1, updatedAt: null, dailyUsage: {}, cache: {}, seeds: [], outcomeFeedback: null};
   }
   try {
     const data = JSON.parse(await readFile(storePath, 'utf8'));
@@ -181,9 +181,10 @@ async function readStore(storePath) {
       dailyUsage: data?.dailyUsage && typeof data.dailyUsage === 'object' ? data.dailyUsage : {},
       cache: data?.cache && typeof data.cache === 'object' ? data.cache : {},
       seeds: Array.isArray(data?.seeds) ? data.seeds : [],
+      outcomeFeedback: data?.outcomeFeedback && typeof data.outcomeFeedback === 'object' ? data.outcomeFeedback : null,
     };
   } catch {
-    return {version: 1, updatedAt: null, dailyUsage: {}, cache: {}, seeds: []};
+    return {version: 1, updatedAt: null, dailyUsage: {}, cache: {}, seeds: [], outcomeFeedback: null};
   }
 }
 
@@ -393,6 +394,138 @@ export async function runPillar1DailyRefresh({
     ok: results.every((r) => r.ok),
     results,
   };
+}
+
+/** 기둥 1 저장소를 동기식으로 안전하게 읽는다. */
+export function loadPillar1Store(projectDir = process.cwd()) {
+  const storePath = path.join(projectDir, DEFAULT_STORE_REL);
+  if (!existsSync(storePath)) {
+    return {version: 1, updatedAt: null, dailyUsage: {}, cache: {}, seeds: [], outcomeFeedback: null};
+  }
+  try {
+    const raw = readFileSync(storePath, 'utf8').replace(/^\uFEFF/, '');
+    const data = JSON.parse(raw);
+    return {
+      version: 1,
+      updatedAt: data?.updatedAt || null,
+      dailyUsage: data?.dailyUsage && typeof data.dailyUsage === 'object' ? data.dailyUsage : {},
+      cache: data?.cache && typeof data.cache === 'object' ? data.cache : {},
+      seeds: Array.isArray(data?.seeds) ? data.seeds : [],
+      outcomeFeedback: data?.outcomeFeedback && typeof data.outcomeFeedback === 'object' ? data.outcomeFeedback : null,
+    };
+  } catch {
+    return {version: 1, updatedAt: null, dailyUsage: {}, cache: {}, seeds: [], outcomeFeedback: null};
+  }
+}
+
+/** 특정 채널 태그(유튜브·가전블로그·영어블로그)의 시드·롱테일·성과 피드백을 꺼낸다. */
+export function getPillar1ChannelKeywords(projectDir = process.cwd(), tag = '유튜브') {
+  const store = loadPillar1Store(projectDir);
+  const seeds = store.seeds
+    .filter((s) => (s?.tag || '유튜브') === tag)
+    .sort((a, b) => Number(Boolean(b?.ourOutcome?.harvestMode)) - Number(Boolean(a?.ourOutcome?.harvestMode)));
+  const longtails = [];
+  for (const s of seeds) {
+    for (const lt of s.longtails || []) {
+      if (lt?.text) longtails.push({...lt, seed: s.seed, tag});
+    }
+  }
+  return {
+    tag,
+    seeds,
+    longtails,
+    outcomeFeedback: store.outcomeFeedback || null,
+    updatedAt: store.updatedAt,
+  };
+}
+
+/** 2축 성과 판정 결과를 기둥 1 키워드 창고에 자동 기록하고 효자 집중 수확 주제를 최상단으로 올린다. */
+export async function applyOutcomeFeedbackToPillar1(projectDir = process.cwd(), outcomeReport = {}, now = new Date()) {
+  const storePath = path.join(projectDir, DEFAULT_STORE_REL);
+  const store = await readStore(storePath);
+  const evaluated = Array.isArray(outcomeReport?.evaluated) ? outcomeReport.evaluated : [];
+  const harvestKeywords = [];
+  const byEpisode = [];
+
+  for (const item of evaluated) {
+    if (!item?.recorded) continue;
+    const topicText = String(item.topic || item.title || '').trim();
+    byEpisode.push({
+      videoId: item.videoId,
+      label: item.label,
+      format: item.format,
+      topic: topicText,
+      views7d: item.views7d,
+      ratio: item.ratio,
+      category: item.category,
+      categoryLabel: item.categoryLabel,
+      harvestMode: Boolean(item.harvestMode),
+    });
+    if (item.harvestMode && topicText) {
+      harvestKeywords.push({
+        keyword: topicText,
+        videoId: item.videoId,
+        label: item.label,
+        views7d: item.views7d,
+        ratio: item.ratio,
+      });
+    }
+    const normTopic = normalizeKeyword(topicText);
+    for (const s of store.seeds) {
+      const normSeed = normalizeKeyword(s?.seed || '');
+      if (!normSeed || !normTopic) continue;
+      if (normTopic.includes(normSeed) || normSeed.includes(normTopic)) {
+        s.ourOutcome = {
+          videoId: item.videoId,
+          label: item.label,
+          category: item.category,
+          categoryLabel: item.categoryLabel,
+          views7d: item.views7d,
+          ratio: item.ratio,
+          harvestMode: Boolean(item.harvestMode),
+          updatedAt: now.toISOString(),
+        };
+      }
+    }
+  }
+
+  store.outcomeFeedback = {
+    updatedAt: now.toISOString(),
+    recordedCount: byEpisode.length,
+    harvestKeywords,
+    byEpisode,
+  };
+  store.updatedAt = now.toISOString();
+  await mkdir(path.dirname(storePath), {recursive: true});
+  await writeFile(storePath, JSON.stringify(store, null, 2) + '\n', 'utf8');
+  return store.outcomeFeedback;
+}
+
+/** 3채널 기본 시드가 누락되지 않도록 보강한다(이미 있으면 유지). */
+export async function ensureDefaultPillar1Seeds(projectDir = process.cwd(), now = new Date()) {
+  const storePath = path.join(projectDir, DEFAULT_STORE_REL);
+  const store = await readStore(storePath);
+  let added = 0;
+  for (const [tag, seeds] of Object.entries(DEFAULT_CHANNEL_SEEDS)) {
+    for (const seed of seeds) {
+      if (store.seeds.some((s) => s.seed === seed && (s.tag || '유튜브') === tag)) continue;
+      store.seeds.push({
+        seed,
+        tag,
+        updatedAt: now.toISOString(),
+        naverRelatedTop: [],
+        autocompleteCounts: {google: 0, youtube: 0, naver: 0},
+        longtails: [],
+      });
+      added += 1;
+    }
+  }
+  if (added > 0 || !existsSync(storePath)) {
+    store.updatedAt = now.toISOString();
+    await mkdir(path.dirname(storePath), {recursive: true});
+    await writeFile(storePath, JSON.stringify(store, null, 2) + '\n', 'utf8');
+  }
+  return {added, totalSeeds: store.seeds.length};
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

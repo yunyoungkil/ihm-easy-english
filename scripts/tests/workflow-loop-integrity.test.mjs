@@ -2,76 +2,22 @@
 // 출처·배율 분리 → 적합성 격리 → 사분면 기준선 무결성 → 비교 시트 정산·다음 기획 입력 환류까지 검증한다.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {buildVisualLibrary, pickReportTargets} from '../outlier-report.mjs';
+import {selectRatioBalancedCandidates} from '../pillar2-competitor-hub.mjs';
 import {formatRatioLabel, RATIO_METHOD} from '../peer-ratio.mjs';
 import {renderNextEpisodeInput, summarizeOutlierReports} from '../next-episode-input.mjs';
 import {buildMatrixDataset} from '../matrix-diagnosis.mjs';
 import {computeBaselines} from '../baseline.mjs';
 import {groupResultsByVariable, settleSheet} from '../sheet-outcomes.mjs';
 import {sheetStage} from '../transform-sheet.mjs';
-import {renderVisualLibraryPage} from '../outlier-report-view.mjs';
 
-test('buildVisualLibrary: 새 방식 배수(v2)를 옛 방식·보류보다 앞에 두고 ratioMethod/ratioStatus를 보존한다', () => {
-  const reports = [
-    {
-      videoId: 'legacy11111',
-      meta: {title: '옛 영상', channelTitle: '구채널'},
-      outlierRatio: 2380,
-      analysis: {visualMoments: [{t: 1, what: '옛 화면', purpose: '비교'}]},
-      frames: [],
-    },
-    {
-      videoId: 'hold1111111',
-      meta: {title: '보류 영상', channelTitle: '보류채널'},
-      outlierRatio: null,
-      ratioMethod: RATIO_METHOD,
-      ratioStatus: 'hold',
-      ratioReason: '표본 부족',
-      analysis: {visualMoments: [{t: 2, what: '보류 화면', purpose: '비교'}]},
-      frames: [],
-    },
-    {
-      videoId: 'newv2111111',
-      meta: {title: '새 방식 영상', channelTitle: '신채널'},
-      outlierRatio: 12.5,
-      ratioMethod: RATIO_METHOD,
-      ratioStatus: 'ok',
-      analysis: {teachesAdultEnglishSounds: true, visualMoments: [{t: 3, what: '새 화면', purpose: '전환'}]},
-      frames: [],
-    },
+test('selectRatioBalancedCandidates: 고배수 3배↑와 저배수 대조군을 균형 선별한다', () => {
+  const scored = [
+    {videoId: 'H1', format: '쇼츠', ratio: {outlierRatio: 15}},
+    {videoId: 'H2', format: '쇼츠', ratio: {outlierRatio: 8}},
+    {videoId: 'L1', format: '쇼츠', ratio: {outlierRatio: 0.7}},
   ];
-  const lib = buildVisualLibrary(reports);
-  assert.deepEqual(lib.map((e) => e.videoId), ['newv2111111', 'legacy11111', 'hold1111111']);
-  assert.equal(formatRatioLabel(lib[0]), '12.5배');
-  assert.equal(formatRatioLabel(lib[1]), '옛 방식 2380배(참고용)');
-  assert.equal(formatRatioLabel(lib[2]), '판정 보류');
-
-  const html = renderVisualLibraryPage(lib);
-  assert.ok(html.includes('평소의 12.5배'), '연출 자료집 화면이 v2 배수를 옛 방식으로 오표시하지 않는다');
-  assert.ok(html.includes('옛 방식 2380배(참고용)'));
-  assert.ok(html.includes('판정 보류'));
-});
-
-test('pickReportTargets: v2 배수를 옛 방식보다 먼저 고르고 중복 영상에서 옛 방식이 v2를 덮어쓰지 않는다', () => {
-  const marketDemand = {
-    byKeyword: [{
-      keyword: '영어 발음',
-      topOutliers: [
-        {videoId: 'legacyBig11', title: '영어 발음 옛날', outlierRatio: 547.3},
-        {videoId: 'sameVid1111', title: '영어 발음 중복', outlierRatio: 999},
-        {videoId: 'holdVid1111', title: '영어 발음 보류', outlierRatio: null, ratioMethod: RATIO_METHOD, ratioStatus: 'hold'},
-      ],
-    }],
-    trackedChannels: [{
-      status: 'candidate',
-      topOutliers: [
-        {videoId: 'sameVid1111', title: '영어 발음 중복', outlierRatio: 15.2, ratioMethod: RATIO_METHOD, ratioStatus: 'ok'},
-        {videoId: 'v2Top111111', title: '영어 발음 v2 1위', outlierRatio: 32.8, ratioMethod: RATIO_METHOD, ratioStatus: 'ok'},
-      ],
-    }],
-  };
-  const targets = pickReportTargets({marketDemand, limit: 10});
-  assert.deepEqual(targets, ['v2Top111111', 'sameVid1111', 'legacyBig11', 'holdVid1111']);
+  const picked = selectRatioBalancedCandidates(scored, {limit: 2, minOutlierRatio: 3, formatPreference: '쇼츠'});
+  assert.deepEqual(picked.map((x) => x.videoId), ['H1', 'L1']);
 });
 
 test('summarizeOutlierReports: 성인 영어 소리 아님(false)은 제외하고 true·미판정(null/없음)만 남긴다', () => {

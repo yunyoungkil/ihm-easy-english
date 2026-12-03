@@ -31,8 +31,8 @@ test('데이터를 바꾸는 서버 통로는 허용 목록 안에서만 늘린�
   // 허용 이유: 승인 관문(schedule/*), 자동 루프가 부르는 통로(sync, market-demand/run, insights/analyze, scripts/analyze,
   // idea-board/history/register), 스튜디오 파일 읽기(studio-scan).
   const allowed = new Set([
-    '/api/sync', '/api/studio-scan', '/api/insights/analyze', '/api/scripts/analyze', '/api/idea-board/history/register',
-    '/api/market-demand/run',
+    '/api/sync', '/api/studio-scan', '/api/idea-board/history/register',
+    '/api/hub-v2/ingest', // 2026-12-04 3·4차 정비 사용자 확정: 조사탭 링크/텍스트 중복 합치기 보충
     '/api/schedule/approve-thumbnail', '/api/schedule/comment-done', '/api/schedule/resolve', '/api/schedule/rules', '/api/schedule/upload-now',
     '/api/transform-sheet-pick', // 썸네일 시안 고르기 = 사용자 승인 관문(2026-11-12 사용자 제안)
     '/api/transform-sheet-approve', // 비교 시트 승인 잠금 = 사용자 승인 관문(2026-11-24 사용자 승인)
@@ -163,6 +163,8 @@ test('경쟁 영상 소재를 쓰는 새 에피소드는 비교 시트를 가리
     if (sid) sheets.set(sid, s);
     if (s.sourceVideoId && !sheets.has(s.sourceVideoId)) sheets.set(s.sourceVideoId, s);
   }
+  const {loadHubItems} = await import('../pillar2-competitor-hub.mjs');
+  const hubById = new Map(loadHubItems(projectDir).map((i) => [i.videoId, i]));
   const problems = [];
   for (const d of readdirSync(videosDir, {withFileTypes: true})) {
     if (!d.isDirectory() || !/^ep(\d+)-/.test(d.name) || Number(d.name.match(/^ep(\d+)/)[1]) < 30) continue;
@@ -173,15 +175,15 @@ test('경쟁 영상 소재를 쓰는 새 에피소드는 비교 시트를 가리
     if (!src.transformSheet) { problems.push(d.name + ': 경쟁 영상을 근거로 쓰는데 "- 비교 시트:" 줄이 없다'); continue; }
     const sheet = sheets.get(src.transformSheet);
     if (!sheet) { problems.push(d.name + ': 가리킨 비교 시트(' + src.transformSheet + ')가 없다'); continue; }
-    for (const p of validateSheet(sheet, {imageExists: sheetImageExists, competitorPacing: (await import('../outlier-report.mjs')).loadReports().find((r) => r.videoId === sheet.sourceVideoId)?.pacing})) problems.push(d.name + ' 시트: ' + p);
+    for (const p of validateSheet(sheet, {imageExists: sheetImageExists, competitorPacing: hubById.get(sheet.sourceVideoId)?.pacing})) problems.push(d.name + ' 시트: ' + p);
   }
   assert.deepEqual(problems, []);
 });
 
 test('저장된 비교 시트는 모두 규칙(다른 경쟁 영상에서 가져옴, 이유·근거, 뺀 이유, 이미지 파일)을 통과한다 [2026-11-12]', async () => {
   const {loadSheets, sheetIdOf, validateSheet, sheetImageExists} = await import('../transform-sheet.mjs');
-  const {loadReports} = await import('../outlier-report.mjs');
-  const pacing = new Map(loadReports().map((r) => [r.videoId, r.pacing]));
+  const {loadHubItems} = await import('../pillar2-competitor-hub.mjs');
+  const pacing = new Map(loadHubItems(projectDir).map((i) => [i.videoId, i.pacing]));
   // 2026-11-28 사용자 결정: 승인 전(초안) 시트가 백지 눈 검수에서 "아직 미통과"(needs_fix)인 것은 정직한 진행 상태라 여기서 빼고,
   // 검수 칸이 비었거나 형식이 틀린 것은 그대로 잡는다. 승인된 시트는 아래 테스트가 검수 통과를 따로 요구한다(승인 버튼·음성 관문은 그대로 막음).
   const pendingReview = /^백지 눈 검수: (.*미통과 — 수정 후 다시 통과시킨다|판정\(verdict\)이 "pass"가 아니다)/;
@@ -203,7 +205,7 @@ test('다음 기획 입력 파일은 실제 데이터로 만들어지고, 시청
   const md = renderNextEpisodeInput(input);
   assert.doesNotMatch(md, /undefined|NaN|\[object Object\]/, '입력 파일에 빈 값이 그대로 찍힘');
   for (const heading of ['## 1. 실험 결과', '## 2. 우리 영상 비교', '## 5. 경쟁 영상 시청자의 고민과 질문']) assert.ok(md.includes(heading), `${heading} 절이 없음`);
-  const dna = readJson(join(dataDir, 'audience-dna.json')).entries || [];
+  const dna = readJson(join(dataDir, 'competitor-hub-v2', 'audience-needs.json')).entries || [];
   const aiOnly = dna.filter((e) => ['painPoint', 'question'].includes(e.type) && !(e.sources || []).some((s) => s.sourceType === 'outlierComment')).length;
   assert.equal(input.audience.excludedAiGuesses, aiOnly, '시청자 댓글 출처 없이 대본 분석 AI 추측만 있는 항목 수와 걸러낸 수가 다름');
   const listed = [...input.audience.painPoint, ...input.audience.question];
@@ -215,23 +217,14 @@ test('다음 기획 입력 파일은 실제 데이터로 만들어지고, 시청
 
 test('경쟁 영상을 분석하는 프롬프트에 검증 안 된 우리 철학·미리 정한 분류 목록이 없다 [2026-11-12 사용자: 틀에 맞춰 쓰면 영상이 발전하지 않는다]', async () => {
   const BANNED = ['도파민', '게으른 혀', 'Epiphany', '상식 파괴형', '공감 유발형', '손실 회피형', '직관 퀴즈형', '3단계 공식', '이해하면 쉬운영어만의'];
-  const sent = [];
-  const realFetch = globalThis.fetch;
-  globalThis.fetch = async (_url, init) => {
-    sent.push(String(init?.body || ''));
-    return {ok: false, status: 400, json: async () => ({error: {message: '시험용 가짜 응답'}})};
-  };
-  const realWarn = console.warn;
-  console.warn = () => {};
-  try {
-    const meta = {title: '제목', channelTitle: '경쟁 채널', viewCount: 1000, likeCount: 10, commentCount: 5};
-    const {buildReportPrompt} = await import('../outlier-report.mjs');
-    sent.push(buildReportPrompt({meta, transcriptLines: [{start: 0, text: '자막'}], comments: [{text: '댓글'}], windowSeconds: 60}));
-  } finally {
-    globalThis.fetch = realFetch;
-    console.warn = realWarn;
-  }
-  assert.ok(sent.length >= 1, `가로챈 프롬프트가 ${sent.length}개뿐 — 분석 함수가 Gemini를 부르지 않았다`);
+  const {buildHubAnalysisPrompts} = await import('../pillar2-competitor-hub.mjs');
+  const {pkgPrompt, narPrompt, cmtPrompt} = buildHubAnalysisPrompts({
+    video: {title: '제목', format: '롱폼', durationSec: 60, description: '설명', ratio: {outlierRatio: 5}},
+    transcriptText: '자막 원문',
+    keptComments: [{likeCount: 3, text: '댓글'}],
+  });
+  const sent = [pkgPrompt, narPrompt, cmtPrompt];
+  assert.ok(sent.length >= 3, '프롬프트 생성 실패');
   const hits = sent.flatMap((body, i) => BANNED.filter((w) => body.includes(w)).map((w) => `${i}번째 프롬프트: ${w}`));
   assert.deepEqual(hits, [], '분석 프롬프트에 우리 틀이 들어 있다 — knowledge/legacy/agents-archive-2026-11-13.md "AI 분석 프롬프트에 검증 안 된 우리 틀을 넣지 않는다"');
 });

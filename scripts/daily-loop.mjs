@@ -17,28 +17,10 @@ import {execFile, spawn} from 'node:child_process';
 import {existsSync, readFileSync, writeFileSync, openSync} from 'node:fs';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {
-  DEFAULT_BACKFILL_PER_RUN,
-  executeBacklogTargets,
-  hasBatchSystemFailure,
-  loadExistingReportIds,
-  selectOutlierReportBacklog,
-} from './outlier-report-backlog.mjs';
-import {
-  DEFAULT_KEYWORD_REFRESH_DAYS,
-  DEFAULT_KEYWORD_REFRESH_LIMIT,
-  executeKeywordRefreshTargets,
-  selectKeywordRefreshTargets,
-  updateKeywordFailureMap,
-} from './keyword-backlog.mjs';
 
 export const COMPETITOR_REFRESH_DAYS = 7;
 export const AUDIENCE_REFRESH_DAYS = 14;
-export const KEYWORD_REFRESH_DAYS = DEFAULT_KEYWORD_REFRESH_DAYS;
-export const KEYWORD_TARGETS_PER_RUN = DEFAULT_KEYWORD_REFRESH_LIMIT;
-export const RUN_LEGACY_COLLECTORS = false; // 2026-12-03 2차 정비: 구식 45편·105건·시장수요 동결 및 이중 수집 중단
-const COMMENT_TARGETS_PER_RUN = DEFAULT_BACKFILL_PER_RUN;
-const SCRIPT_TARGETS_PER_RUN = DEFAULT_BACKFILL_PER_RUN;
+export const COLD_ARCHIVE_INTERVAL_DAYS = 7; // allow-literal: 주 1회 자동 냉장 보관(3차 정비)
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 const olderThan = (iso, days, now) => !iso || !Number.isFinite(new Date(iso).getTime()) || now - new Date(iso) > days * DAY_MS;
@@ -51,104 +33,17 @@ export function decideDailySteps({now = new Date(), competitorsAnalyzedAt = null
   };
 }
 
-/** 차단·졸업 채널은 빼고, 이미 분석한 영상은 빼고, 평소 대비 배수가 큰 순으로 n개. */
-export function pickCommentTargets(marketDemand = {}, analyzedIds = new Set(), n = COMMENT_TARGETS_PER_RUN) {
-  return selectOutlierReportBacklog(marketDemand, {existingCommentIds: analyzedIds, limit: n}).commentTargets;
-}
-
-/** 키워드·추적 채널 양쪽에서 아직 댓글·대본 리포트가 없는 영상 대상을 고른다. */
-export function decideOutlierBackfill({
-  marketDemand = {},
-  existingCommentIds = new Set(),
-  existingScriptIds = new Set(),
-  failures = {},
-  now = new Date(),
-  commentLimit = COMMENT_TARGETS_PER_RUN,
-  scriptLimit = SCRIPT_TARGETS_PER_RUN,
-} = {}) {
-  const safeCommentLimit = Math.max(0, Number.isFinite(Number(commentLimit)) ? Math.floor(Number(commentLimit)) : COMMENT_TARGETS_PER_RUN);
-  const safeScriptLimit = Math.max(0, Number.isFinite(Number(scriptLimit)) ? Math.floor(Number(scriptLimit)) : SCRIPT_TARGETS_PER_RUN);
-  const {commentTargets, scriptTargets} = selectOutlierReportBacklog(marketDemand, {
-    existingCommentIds,
-    existingScriptIds,
-    failures,
-    limit: Math.max(safeCommentLimit, safeScriptLimit),
-    now,
-  });
-  const pickedComments = commentTargets.slice(0, safeCommentLimit);
-  const pickedScripts = scriptTargets.slice(0, safeScriptLimit);
-  return {
-    commentTargets: pickedComments,
-    scriptTargets: pickedScripts,
-    hasWork: pickedComments.length > 0 || pickedScripts.length > 0,
-  };
-}
-
-/** 댓글·대본 백필 배치를 실행하고 전체 시스템 오류 시 원인을 모아 예외를 던진다. */
-export async function runAudienceBackfillStep(backfill, postFn) {
-  const comment = await executeBacklogTargets(
-    backfill.commentTargets,
-    (videoId) => postFn('/api/insights/analyze', {videoId}, 5 * 60 * 1000),
-  );
-  const script = await executeBacklogTargets(
-    backfill.scriptTargets,
-    (videoId) => postFn('/api/scripts/analyze', {videoId}, 5 * 60 * 1000),
-  );
-  const errors = [];
-  if (hasBatchSystemFailure(comment)) errors.push(`댓글: ${comment.failed[0].error}`);
-  if (hasBatchSystemFailure(script)) errors.push(`대본: ${script.failed[0].error}`);
-  if (errors.length) throw new Error(`리포트 자동 분석 실패 (${errors.join(' / ')})`);
-  return {
-    comment,
-    script,
-    note: backfill.hasWork ? undefined : '분석할 새 아웃라이어 영상이 없음',
-  };
-}
-
-/** 이번 일일 루프에서 분석/재분석할 키워드 대상을 고른다. */
-export function decideKeywordBackfill({
-  marketDemand = {},
-  failedKeywords = {},
-  now = new Date(),
-  limit = KEYWORD_TARGETS_PER_RUN,
-  refreshDays = KEYWORD_REFRESH_DAYS,
-} = {}) {
-  const {targets, skippedCount} = selectKeywordRefreshTargets(marketDemand, {
-    limit,
-    refreshDays,
-    failedKeywords,
-    now,
-  });
-  return {targets, skippedCount, hasWork: targets.length > 0};
-}
-
-/** 키워드 자동 분석·갱신 배치를 실행한다. */
-export async function runKeywordRefreshStep(selection, postFn) {
-  if (!selection?.targets?.length) {
-    return {analyzed: [], failed: [], haltedOnQuota: false, skippedCount: selection?.skippedCount || 0, note: '분석/갱신할 키워드가 없음'};
-  }
-  const result = await executeKeywordRefreshTargets(
-    selection.targets,
-    // autoAnalyze:false: 서버가 예전 형식 댓글·대본 리포트를 자동 예약하지 않는다(합친 리포트가 아래 outlierReports 단계에서 만든다).
-    (keyword) => postFn('/api/market-demand/run', {keyword, autoAnalyze: false}, 10 * 60 * 1000),
-  );
-  return {...result, skippedCount: selection?.skippedCount || 0};
-}
-
 // 대시보드가 실제 데이터를 제대로 내보내는지 — 화면 검사(test-client-syntax)는 연습용 데이터로 그리므로
 // 실제 통로가 오류를 내도 모른다(2026-11-11 사용자 지적: "자동 루프 검사는 대시보드 내용도 포함").
 // 검색(search.list)은 부르지 않아 유튜브 사용량이 들지 않는다.
 export const DASHBOARD_CHECKS = Object.freeze([
   {path: '/api/dashboard', has: (b) => !!b?.channel && Array.isArray(b?.recentVideos) && b.recentVideos.length > 0},
   {path: '/api/episodes/summary', has: (b) => Array.isArray(b) && b.length > 0},
-  {path: '/api/market-demand', has: (b) => Array.isArray(b?.byKeyword) && b.byKeyword.length > 0 && Array.isArray(b?.trackedChannels) && b.trackedChannels.length > 0},
-  {path: '/api/knowledge-db', has: (b) => Array.isArray(b?.audienceDna?.entries) && b.audienceDna.entries.length > 0},
+  {path: '/api/hub-v2', has: (b) => Array.isArray(b?.pillar1?.seeds) && Array.isArray(b?.pillar2?.items)},
   {path: '/api/thumb-feed/packages', has: (b) => Array.isArray(b?.packages) && b.packages.length > 0},
   // 2026-11-12: 다음 기획 입력 카드와 따로 열리는 화면들. HTML 화면은 글자로 받아 제목이 있는지 본다.
   {path: '/api/next-input', has: (b) => Array.isArray(b?.outcomes) && !!b?.comparisons},
   {path: '/next-input', html: true, has: (t) => typeof t === 'string' && t.includes('다음 기획 입력')},
-  {path: '/outlier-reports', html: true, has: (t) => typeof t === 'string' && t.includes('아웃라이어 리포트')},
-  {path: '/visual-library', html: true, has: (t) => typeof t === 'string' && t.includes('연출 자료집')},
   {path: '/transform-sheets', html: true, has: (t) => typeof t === 'string' && t.includes('비교 시트')},
 ]);
 
@@ -218,10 +113,13 @@ async function run() {
     return result;
   });
 
-  const marketDemand = readJson(join(dataDir, 'market-demand.json'), {});
-  const competitorsAnalyzedAt = (marketDemand.trackedChannels || [])
-    .map((c) => c.analyzedAt).filter(Boolean).sort()[0] || null; // 가장 오래된 채널 기준
-  const plan = decideDailySteps({now, competitorsAnalyzedAt, audienceDnaUpdatedAt: readJson(join(dataDir, 'audience-dna.json'), {}).updatedAt || null});
+  const prevLoop = readJson(join(dataDir, 'daily-loop.json'), {});
+  const hubLedger = readJson(join(dataDir, 'competitor-hub-v2', 'ledger.json'), {});
+  const plan = decideDailySteps({
+    now,
+    competitorsAnalyzedAt: hubLedger.updatedAt || null,
+    audienceDnaUpdatedAt: hubLedger.updatedAt || null,
+  });
   report.plan = plan;
 
   await step('sync', async () => {
@@ -229,41 +127,11 @@ async function run() {
     return {d7: r.d7 || null};
   });
 
-  // 공개 후 자동 사후 관리(2026-11-20): 재생목록 오분류/누락 교정 + 신규 영상 고정 댓글 자동 게시 + 쇼츠 관련 동영상 자동 연결
+  // 공개 후 자동 사후 관리(2026-11-20): 재생목록 오분류/누락 교정 + 신규 영상 고정 댓글 자동 게시 + 쇼츠 관련 동영상 자동 연결 + 4채널 후보 등록
   await step('postPublish', async () => {
     const {runPostPublishPipeline} = await import('./post-publish-pipeline.mjs');
     return runPostPublishPipeline({projectDir, now: new Date()});
   });
-
-  if (RUN_LEGACY_COLLECTORS && plan.competitors) {
-    await step('competitors', async () => {
-      const r = await post('/api/market-demand/run', {syncAll: true}, 10 * 60 * 1000);
-      return {channels: (r.data?.trackedChannels || []).length};
-    });
-  }
-
-  let keywordBatchResult = {analyzed: [], failed: [], haltedOnQuota: false};
-  if (RUN_LEGACY_COLLECTORS) {
-    const prevLoop = readJson(join(dataDir, 'daily-loop.json'), {});
-    const keywordSelection = decideKeywordBackfill({
-      marketDemand: readJson(join(dataDir, 'market-demand.json'), {}),
-      failedKeywords: prevLoop.keywordFailures || {},
-      now,
-    });
-    await step('keywords', async () => {
-      keywordBatchResult = await runKeywordRefreshStep(keywordSelection, post);
-      if (keywordBatchResult.haltedOnQuota || (keywordBatchResult.analyzed.length === 0 && keywordBatchResult.failed.length > 0)) {
-        const first = keywordBatchResult.failed[0];
-        throw new Error(`키워드 자동 분석 실패 (${first.keyword}: ${first.error})`);
-      }
-      return keywordBatchResult;
-    });
-    report.keywordFailures = updateKeywordFailureMap(prevLoop.keywordFailures || {}, {
-      analyzed: keywordBatchResult.analyzed,
-      failed: keywordBatchResult.failed,
-      now,
-    });
-  }
 
   // 기둥 1(키워드·롱테일 14일 캐시) 3채널 자동 갱신(정각 안전선 준수: 크롬 자동완성 제외).
   await step('pillar1', async () => {
@@ -271,69 +139,13 @@ async function run() {
     return runPillar1DailyRefresh({projectDir, now: new Date(), skipNaverBrowser: true});
   });
 
-  // 기둥 2(경쟁 허브 v2) 1시 자동 수집(2026-12-03): 기둥 1 유튜브 키워드 순환 + 자체 배수 3배 이상 고배수(+저배수 대조) 선별.
-  // 스튜디오 조사탭+크롬 제미나이 링크 투입(--urls/--text-file)은 아침 브리핑 안내에 따라 대표님이 채팅창으로 보충한다.
+  // 기둥 2(경쟁 허브 v2) 1시 자동 수집(2026-12-03/04): 기둥 1 유튜브 키워드 순환 + 쇼츠·롱폼 일별 교차 + 고배수 3배↑·저배수 대조군 선별.
   await step('pillar2Hub', async () => {
-    const {runPillar2Hub, pickDailyPillar1Keywords} = await import('./pillar2-competitor-hub.mjs');
+    const {runPillar2Hub, pickDailyFormatPreference, pickDailyPillar1Keywords} = await import('./pillar2-competitor-hub.mjs');
     const keywords = pickDailyPillar1Keywords(projectDir, now, 2);
-    return runPillar2Hub({keywords, limit: 2, minOutlierRatio: 3, now: new Date()}); // allow-literal: 1시 자동 고배수 선별 최소 배수 기준(3배)
+    const formatPreference = pickDailyFormatPreference(now);
+    return runPillar2Hub({keywords, limit: 2, minOutlierRatio: 3, formatPreference, now: new Date()}); // allow-literal: 1시 자동 고배수 선별 최소 배수 기준(3배)
   });
-
-  report.outlierReportCatchUp = 0;
-  if (RUN_LEGACY_COLLECTORS) {
-    const prevLoop = readJson(join(dataDir, 'daily-loop.json'), {});
-    const latestMarketDemand = readJson(join(dataDir, 'market-demand.json'), {});
-    const {pickReportTargets, pickReportTargetsDetailed, analyzeOutlierVideo, loadReports, reportsPerDay, isTransientReportError, RESEARCH_STAGE} = await import('./outlier-report.mjs');
-    const keepSince = now.getTime() - 30 * 86400000;
-    report.outlierReportFailures = Object.fromEntries(Object.entries(prevLoop.outlierReportFailures || {}).filter(([, at]) => Date.parse(at) >= keepSince));
-    const existingReports = loadReports();
-    const existingIds = new Set(existingReports.map((r) => r.videoId));
-    const legacyEligibleIds = pickReportTargets({marketDemand: latestMarketDemand, existingIds, failures: report.outlierReportFailures, now, limit: Infinity});
-    const oldReportIds = new Set();
-    report.researchStage = RESEARCH_STAGE;
-    const dailyLimit = reportsPerDay({eligibleIds: legacyEligibleIds, oldReportIds});
-    const detailedTargets = pickReportTargetsDetailed({
-      marketDemand: latestMarketDemand,
-      research: null,
-      existingIds,
-      existingReports,
-      failures: report.outlierReportFailures,
-      now,
-      limit: dailyLimit,
-    });
-    report.outlierReportSources = {
-      research: detailedTargets.filter((t) => t.source === 'studio-research').length,
-      fallback: detailedTargets.filter((t) => t.source !== 'studio-research').length,
-    };
-
-    if (detailedTargets.length) {
-      await step('outlierReports', async () => {
-        const done = [];
-        const failed = [];
-        const transcript = {ok: 0, blocked: 0};
-        for (const target of detailedTargets) {
-          const {videoId, candidate} = target;
-          try {
-            const r = await analyzeOutlierVideo(videoId, {researchCandidate: candidate ?? undefined});
-            done.push(videoId);
-            transcript[r.sources?.transcript?.ok ? 'ok' : 'blocked'] += 1;
-          } catch (err) {
-            failed.push({videoId, error: String(err.message).slice(0, 200)});
-            if (!isTransientReportError(err.message)) report.outlierReportFailures[videoId] = new Date().toISOString();
-          }
-        }
-        if (!done.length) throw new Error(`합친 아웃라이어 리포트 실패: ${failed.map((f) => `${f.videoId}(${f.error})`).join(', ')}`);
-        return {done, failed, transcript, sources: report.outlierReportSources};
-      });
-    }
-
-    await step('outlierFrames', async () => {
-      const {ensureAllFrames} = await import('./outlier-report.mjs');
-      const result = await ensureAllFrames({install: true});
-      if (result.failed.length && !result.made) throw new Error(`캡처 채우기 실패: ${result.failed.map((f) => `${f.videoId}(${f.error})`).join(', ').slice(0, 200)}`);
-      return result;
-    });
-  }
 
   // 영상별 전체 기간 시청률·구독 수치를 받는다(2026-11-13). 기준선이 기간 밖 영상을 못 쓰던 문제를 없앤다. 한 번에 일부씩, 14일마다 새로 받는다.
   await step('lifetime', async () => {
@@ -383,6 +195,27 @@ async function run() {
     return {shortsViews7dBaseline: views.champion?.value ?? null, shortsViews7dN: views.n, history: r.history.length};
   });
 
+  // 2축 성과 되먹임(최근 90일 최고 ±20% 유동선 × 시청 지속) 및 경쟁 허브 3중 방어 갱신(2026-12-04).
+  await step('outcomeFeedback', async () => {
+    const {runOutcomeFeedbackSync} = await import('./outcome-feedback.mjs');
+    const res = await runOutcomeFeedbackSync(projectDir, new Date());
+    return {recordedCount: res.recordedCount, counts: res.counts, channelDefenseCount: res.channelDefenseCount};
+  });
+
+  // 주 1회 자동 냉장 보관(드라이브 연결·용량 검증 유지, 미연결 시 안전하게 건너뜀).
+  await step('coldArchive', async () => {
+    const lastRanAt = prevLoop?.steps?.coldArchive?.result?.ranAt || null;
+    if (!olderThan(lastRanAt, COLD_ARCHIVE_INTERVAL_DAYS, now)) {
+      return {skipped: true, reason: 'within-7d-interval', lastRanAt};
+    }
+    const {archiveColdMedia} = await import('./archive-cold-media.mjs');
+    const res = archiveColdMedia({projectDir, now: new Date()});
+    if (!res.ok && res.reason === 'drive-not-found') {
+      return {skipped: true, reason: 'drive-not-found', targetsCount: res.targetsCount, totalBytes: res.totalBytes};
+    }
+    return {ranAt: now.toISOString(), movedCount: res.movedCount, movedBytes: res.movedBytes, targetsCount: res.targetsCount};
+  });
+
   // 영상별 시청 유지 곡선(이탈 지점)을 받는다(2026-11-13). 조회가 충분한 영상만, 한 번에 일부씩, 14일마다 새로 받는다.
   await step('retention', async () => {
     const {collect} = await import('./retention-curves.mjs');
@@ -404,21 +237,11 @@ async function run() {
     return {...collected, usage};
   });
 
-  // 영어 블로그 구글 서치 콘솔 실측을 먼저 갱신해 키워드 분류기에 반영한다(2026-12-02).
+  // 영어 블로그 구글 서치 콘솔 실측을 먼저 갱신한다(2026-12-02).
   await step('englishSearchConsole', async () => {
     const {collectEnglishSearchConsole} = await import('./blog/search-console.mjs');
     const r = await collectEnglishSearchConsole({projectDir, now: new Date()});
     return {pages: r.pages?.length || 0, queries: r.queries?.length || 0, clicks: r.totals?.clicks || 0};
-  });
-
-  // 키워드 다중 소스 수집·3단계 의미 분류·3칸(수확/탐색/휴식)·스튜디오 교차 검증 결과를 만든다(2026-12-02).
-  await step('keywordTriage', async () => {
-    const {runKeywordTriage} = await import('./keyword-triage.mjs');
-    const r = await runKeywordTriage(projectDir, {
-      useAi: Boolean(process.env.GEMINI_API_KEY),
-      fetchNaverVolume: true,
-    });
-    return r.counts;
   });
 
   // 모은 데이터를 다음 기획의 출발점 한 장으로 만든다(2026-11-12, knowledge/data-consumption-map.md).

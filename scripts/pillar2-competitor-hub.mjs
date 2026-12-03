@@ -18,6 +18,7 @@ const execFileAsync = promisify(execFile);
 export const HUB_DIR_REL = path.posix.join('data', 'youtube', 'competitor-hub-v2');
 export const LEDGER_REL = path.posix.join(HUB_DIR_REL, 'ledger.json');
 export const ITEMS_DIR_REL = path.posix.join(HUB_DIR_REL, 'items');
+export const AUDIENCE_NEEDS_REL = path.posix.join(HUB_DIR_REL, 'audience-needs.json');
 const ANALYSIS_MODELS = ['gemini-4-hydrogen-high', 'gemini-4-neon-high'];
 const COMMENT_TARGET_MAX = 250; // allow-literal: 결정문 7번 인기순 200~300개 상한
 const SHORT_MAX_SECONDS = 180; // allow-literal: 유튜브 쇼츠 길이 기준(초)
@@ -304,19 +305,16 @@ async function fetchChannelRecentVideos(channelId, apiKey, fetchImpl = globalThi
   });
 }
 
-async function analyzeThreeChunks({video, transcriptText, keptComments, agyExe, tmpDir}) {
+/** 7영역 3덩어리 분석 프롬프트를 생성한다(순수 함수, 의도 명세 테스트용으로도 노출). */
+export function buildHubAnalysisPrompts({video = {}, transcriptText = '', keptComments = []} = {}) {
   const sponsorNote = video.adTier === 'partial-sponsor'
     ? '\n[주의: 부분 협찬 영상이므로 홍보·광고 구간은 제외하고 순수 교육 내용만 분석하라.]\n'
     : '';
-  const pkgPath = path.join(tmpDir, 'packaging.json');
-  const narPath = path.join(tmpDir, 'narration.json');
-  const cmtPath = path.join(tmpDir, 'comments.json');
-
   const pkgPrompt = [
     '당신은 유튜브 영어 교육 영상의 포장(제목·설명란·해시태그) 분석가다. 보지 않은 썸네일 그림은 절대 추측하지 마라.',
     sponsorNote,
-    `제목: ${video.title}`,
-    `형식: ${video.format} (${video.durationSec}초) / 배수: ${video.ratio?.outlierRatio ?? '미측정'}배`,
+    `제목: ${video.title || ''}`,
+    `형식: ${video.format || ''} (${video.durationSec ?? ''}초) / 배수: ${video.ratio?.outlierRatio ?? '미측정'}배`,
     `설명란:\n${String(video.description || '').slice(0, 2000)}`,
     '',
     '현재 작업 폴더 안에 파일명 "packaging.json"으로 순수 JSON만 저장하라:',
@@ -326,20 +324,29 @@ async function analyzeThreeChunks({video, transcriptText, keptComments, agyExe, 
   const narPrompt = [
     '당신은 유튜브 영어 교육 영상의 나레이션 9축 분석가다. 모든 quote는 아래 자막 원문에서 글자 그대로 가져와야 한다(지어내면 자동 탈락).',
     sponsorNote,
-    `자막 원문:\n${transcriptText.slice(0, 12000)}`,
+    `자막 원문:\n${String(transcriptText || '').slice(0, 12000)}`,
     '',
     '현재 작업 폴더 안에 파일명 "narration.json"으로 순수 JSON만 저장하라:',
     '{"first3sHook":{"what":"초반 3초 훅","quote":"자막 원문"},"curiosityOpenClose":{"what":"호기심 열기/해소","quote":"자막 원문"},"causality":{"what":"인과 연결","quote":"자막 원문"},"openLoops":[{"what":"오픈 루프","quote":"자막 원문"}],"patternBreaks":[{"what":"전환/변주","quote":"자막 원문"}],"viewerActions":[{"what":"시청자 행동 유도","quote":"자막 원문"}],"evidenceOrAnalogy":{"what":"비유·증거","quote":"자막 원문"},"speechAndPacing":{"what":"말투·호흡 리듬","quote":"자막 원문"},"endingPayoff":{"what":"마무리 회수","quote":"자막 원문"}}',
   ].join('\n');
 
-  const cmtLines = keptComments.slice(0, 80).map((c, idx) => `${idx + 1}. (${c.likeCount}좋) ${c.text}`).join('\n');
+  const cmtLines = (keptComments || []).slice(0, 80).map((c, idx) => `${idx + 1}. (${c.likeCount}좋) ${c.text}`).join('\n');
   const cmtPrompt = [
     '당신은 유튜브 영어 교육 영상의 시청자 댓글 5축 분석가다. 모든 quote는 아래 댓글 원문에서 글자 그대로 가져와야 한다.',
-    `필터 통과 댓글(${keptComments.length}개 중 상위):\n${cmtLines || '(댓글 없음)'}`,
+    `필터 통과 댓글(${(keptComments || []).length}개 중 상위):\n${cmtLines || '(댓글 없음)'}`,
     '',
     '현재 작업 폴더 안에 파일명 "comments.json"으로 순수 JSON만 저장하라:',
     '{"resonated":[{"point":"공감 포인트","quote":"댓글 원문"}],"painPoints":[{"pain":"실제 막힘·고통","quote":"댓글 원문"}],"unanswered":[{"question":"미해결 질문·요청","quote":"댓글 원문"}],"rawVocabulary":[{"word":"시청자 날것 표현","quote":"댓글 원문"}],"sceneToCommentLinks":[{"cause":"영상 장면·설명","reaction":"시청자 반응","quote":"댓글 원문"}]}',
   ].join('\n');
+
+  return {pkgPrompt, narPrompt, cmtPrompt};
+}
+
+async function analyzeThreeChunks({video, transcriptText, keptComments, agyExe, tmpDir}) {
+  const pkgPath = path.join(tmpDir, 'packaging.json');
+  const narPath = path.join(tmpDir, 'narration.json');
+  const cmtPath = path.join(tmpDir, 'comments.json');
+  const {pkgPrompt, narPrompt, cmtPrompt} = buildHubAnalysisPrompts({video, transcriptText, keptComments});
 
   const runChunk = async (prompt, outPath) => {
     const res = await runGeminiCli({
@@ -419,21 +426,53 @@ export function extractVideoEntriesFromText(rawText = '', {sourceTag = '스튜�
   return found;
 }
 
+/** 날짜별로 쇼츠·롱폼을 번갈아 우선 수집하도록 결정한다. */
+export function pickDailyFormatPreference(now = new Date()) {
+  const dayIdx = Math.floor(now.getTime() / 86400000);
+  return dayIdx % 2 === 0 ? '쇼츠' : '롱폼';
+}
+
+/**
+ * 이미 분석된 허브 항목에 최신 수치·스튜디오 배수·출처 태그만 안전하게 합친다(기존 검증 분석은 덮어쓰지 않는다).
+ */
+export function mergeIntoExistingHubItem(existingDoc = {}, incoming = {}, now = new Date()) {
+  const existingSources = Array.isArray(existingDoc?.sourcesMerged)
+    ? existingDoc.sourcesMerged
+    : (existingDoc?.sourceTag ? [existingDoc.sourceTag] : []);
+  const nextSources = [...new Set([...existingSources, incoming?.sourceTag].filter(Boolean))];
+  return {
+    ...existingDoc,
+    stats: incoming?.stats ? {...(existingDoc.stats || {}), ...incoming.stats} : existingDoc.stats,
+    ratio: incoming?.ratio ? {...(existingDoc.ratio || {}), ...incoming.ratio} : existingDoc.ratio,
+    ...(incoming?.studioFoldsHint != null ? {studioFoldsHint: incoming.studioFoldsHint} : {}),
+    ...(incoming?.matchedKeyword && !existingDoc?.matchedKeyword ? {matchedKeyword: incoming.matchedKeyword} : {}),
+    sourcesMerged: nextSources,
+    lastMergedAt: now.toISOString(),
+  };
+}
+
 /**
  * 고배수(>= minOutlierRatio) + 저배수 대조군(< 1.5배) 균형 선별:
+ * formatPreference('쇼츠'|'롱폼')가 주어지면 해당 형식 후보를 우선 고르고,
  * limit >= 2이고 고·저배수가 모두 있으면 고배수 (limit - 1)편 + 저배수 1편을 고른다.
  */
-export function selectRatioBalancedCandidates(scored = [], {limit = 2, minOutlierRatio = 3} = {}) {
-  const high = scored
+export function selectRatioBalancedCandidates(scored = [], {limit = 2, minOutlierRatio = 3, formatPreference = null} = {}) {
+  const preferredPool = formatPreference
+    ? scored.filter((x) => x?.format === formatPreference)
+    : [];
+  const pool = preferredPool.length > 0 ? preferredPool : scored;
+  const high = pool
     .filter((x) => x?.ratio?.outlierRatio != null && Number(x.ratio.outlierRatio) >= minOutlierRatio)
     .sort((a, b) => Number(b.ratio.outlierRatio) - Number(a.ratio.outlierRatio));
-  const low = scored
+  const low = pool
     .filter((x) => x?.ratio?.outlierRatio != null && Number(x.ratio.outlierRatio) < 1.5)
     .sort((a, b) => Number(a.ratio.outlierRatio) - Number(b.ratio.outlierRatio));
   if (limit >= 2 && high.length > 0 && low.length > 0) {
     return [...high.slice(0, limit - 1), low[0]];
   }
-  return high.slice(0, limit);
+  if (high.length > 0) return high.slice(0, limit);
+  if (low.length > 0) return low.slice(0, limit);
+  return [];
 }
 
 /**
@@ -494,6 +533,175 @@ export async function syncFrozenReportsToLedger(projectDir = process.cwd(), now 
   return {ledgerPath, totalFrozen: frozenIds.size, added, totalEntries: Object.keys(ledger.entries).length};
 }
 
+/** 새 경쟁 허브 items/*.json 전체를 배수 내림차순으로 읽는다. */
+export function loadHubItems(projectDir = process.cwd()) {
+  const itemsDir = path.join(projectDir, ITEMS_DIR_REL);
+  if (!existsSync(itemsDir)) return [];
+  const list = [];
+  for (const name of readdirSync(itemsDir)) {
+    if (!name.endsWith('.json')) continue;
+    try {
+      const parsed = JSON.parse(readFileSync(path.join(itemsDir, name), 'utf8').replace(/^\uFEFF/, ''));
+      if (parsed && typeof parsed === 'object' && parsed.videoId) list.push(parsed);
+    } catch { /* ignore broken json */ }
+  }
+  return list.sort((a, b) => {
+    const ra = Number(a?.ratio?.outlierRatio ?? -1);
+    const rb = Number(b?.ratio?.outlierRatio ?? -1);
+    if (rb !== ra) return rb - ra;
+    return String(b?.analyzedAt || '').localeCompare(String(a?.analyzedAt || ''));
+  });
+}
+
+/** 새 경쟁 허브의 검증된 시청자 고민·질문 목록을 읽는다. */
+export function loadHubAudienceNeeds(projectDir = process.cwd()) {
+  const filePath = path.join(projectDir, AUDIENCE_NEEDS_REL);
+  if (!existsSync(filePath)) return [];
+  try {
+    const parsed = JSON.parse(readFileSync(filePath, 'utf8').replace(/^\uFEFF/, ''));
+    return Array.isArray(parsed?.entries) ? parsed.entries : [];
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * 옛 교육 리포트(배수 >= minRatio)와 원문 확인 시청자 고민(outlierComment)을 새 경쟁 허브로 손실 없이 이관한다.
+ */
+export async function migrateLegacyOutliersAndAudience(projectDir = process.cwd(), {minRatio = 3, now = new Date()} = {}) {
+  const ledgerPath = path.join(projectDir, LEDGER_REL);
+  const itemsDir = path.join(projectDir, ITEMS_DIR_REL);
+  const audienceOutPath = path.join(projectDir, AUDIENCE_NEEDS_REL);
+  await mkdir(itemsDir, {recursive: true});
+  const ledger = await readLedger(ledgerPath);
+
+  let migrated = 0;
+  let merged = 0;
+  const reportsDir = path.join(projectDir, 'data', 'youtube', 'outlier-reports');
+  if (existsSync(reportsDir)) {
+    for (const file of readdirSync(reportsDir).filter((f) => f.endsWith('.json'))) {
+      let r;
+      try {
+        r = JSON.parse(readFileSync(path.join(reportsDir, file), 'utf8').replace(/^\uFEFF/, ''));
+      } catch {
+        continue;
+      }
+      const videoId = String(r?.videoId || file.replace(/\.json$/, '')).trim();
+      if (!videoId) continue;
+      const ratioNum = Number(r?.outlierRatio ?? r?.peerRatio?.outlierRatio ?? r?.ratio?.outlierRatio ?? 0);
+      if (!Number.isFinite(ratioNum) || ratioNum < minRatio) continue;
+
+      const itemPath = path.join(itemsDir, `${videoId}.json`);
+      const meta = r?.meta || {};
+      const durSec = r?.durationSeconds ?? meta?.durationSeconds ?? r?.durationSec ?? null;
+      const isShort = Boolean(r?.isShort || r?.format === 'SHORTS' || (durSec != null && Number(durSec) <= SHORT_MAX_SECONDS));
+      const formatLabel = isShort ? '쇼츠' : '롱폼';
+
+      if (existsSync(itemPath)) {
+        try {
+          const existing = JSON.parse(readFileSync(itemPath, 'utf8').replace(/^\uFEFF/, ''));
+          const updated = {
+            ...existing,
+            pacing: existing.pacing || r?.pacing || null,
+            migratedFromLegacy: true,
+          };
+          await writeFile(itemPath, JSON.stringify(updated, null, 2) + '\n', 'utf8');
+          merged += 1;
+        } catch { /* ignore */ }
+        continue;
+      }
+
+      const click = r?.analysis?.click || {};
+      const opening = r?.analysis?.opening || {};
+      const flow = Array.isArray(r?.analysis?.flow) ? r.analysis.flow : [];
+      const cmt = r?.analysis?.comments || {};
+      const itemDoc = {
+        videoId,
+        matchedKeyword: r?.matchedKeyword || '',
+        sourceTag: '이관핵심(3배↑)',
+        migratedFrom: 'outlier-reports',
+        format: formatLabel,
+        title: meta?.title || r?.title || '',
+        channelId: meta?.channelId || r?.channelId || '',
+        channelTitle: meta?.channelTitle || r?.channelTitle || '',
+        publishedAt: meta?.publishedAt || r?.publishedAt || '',
+        durationSec: durSec,
+        stats: {
+          viewCount: Number(meta?.viewCount ?? r?.viewCount ?? 0),
+          likeCount: Number(meta?.likeCount ?? r?.likeCount ?? 0),
+          commentCount: Number(meta?.commentCount ?? r?.commentCount ?? 0),
+        },
+        ratio: {
+          outlierRatio: ratioNum,
+          ratioMethod: r?.peerRatio?.ratioMethod || r?.ratio?.ratioMethod || 'legacy-outlier-report',
+          ratioStatus: r?.peerRatio?.ratioStatus || r?.ratio?.ratioStatus || 'ok',
+          peerMedianViews: r?.peerRatio?.peerMedianViews ?? r?.ratio?.peerMedianViews ?? null,
+        },
+        pacing: r?.pacing || null,
+        adTier: 'clean',
+        analysis: {
+          packaging: {
+            titleHook: {pattern: click.titleDevice || '', why: click.thumbnailVsTitle || '', quote: click.titleQuote || ''},
+            descriptionPattern: {structure: click.thumbnailText || '', tags: [], quote: ''},
+            synergy: click.thumbnailVsTitle || '',
+          },
+          narration: {
+            first3sHook: {what: opening.first15s || '', quote: opening.quote || ''},
+            curiosityOpenClose: {what: opening.reasonToKeepWatching || '', quote: ''},
+            flow,
+          },
+          comments: {
+            resonated: (cmt.emotions || []).map((e) => ({point: e.emotion || e.what || '', quote: e.quote || ''})),
+            painPoints: (cmt.painPoints || []).map((p) => ({pain: p.pain || p.what || '', quote: p.quote || ''})),
+            unanswered: (cmt.questions || []).map((q) => ({question: q.question || q.what || '', quote: q.quote || ''})),
+            rawVocabulary: (cmt.vocabulary || []).map((v) => ({word: v.expression || v.word || '', quote: v.quote || ''})),
+          },
+        },
+        rawPurged: true,
+        analyzedAt: r?.analyzedAt || now.toISOString(),
+      };
+      await writeFile(itemPath, JSON.stringify(itemDoc, null, 2) + '\n', 'utf8');
+      ledger.entries[videoId] = {
+        status: 'analyzed',
+        migratedFrom: 'outlier-reports',
+        format: formatLabel,
+        sourceTag: '이관핵심(3배↑)',
+        outlierRatio: ratioNum,
+        adTier: 'clean',
+        analyzedAt: itemDoc.analyzedAt,
+      };
+      migrated += 1;
+    }
+  }
+
+  let audienceCount = loadHubAudienceNeeds(projectDir).length;
+  const dnaPath = path.join(projectDir, 'data', 'youtube', 'audience-dna.json');
+  if (existsSync(dnaPath)) {
+    try {
+      const dna = JSON.parse(readFileSync(dnaPath, 'utf8').replace(/^\uFEFF/, ''));
+      const verified = (dna?.entries || []).filter((e) => (e?.sources || []).some((s) => s?.sourceType === 'outlierComment'));
+      const existingEntries = loadHubAudienceNeeds(projectDir);
+      const byId = new Map(existingEntries.map((e) => [e.id || `${e.type}:${e.text}`, e]));
+      for (const e of verified) {
+        const key = e.id || `${e.type}:${e.text}`;
+        if (!byId.has(key)) byId.set(key, e);
+      }
+      const mergedEntries = [...byId.values()];
+      audienceCount = mergedEntries.length;
+      await writeFile(audienceOutPath, JSON.stringify({
+        version: 1,
+        updatedAt: now.toISOString(),
+        migratedFrom: 'audience-dna.json',
+        entries: mergedEntries,
+      }, null, 2) + '\n', 'utf8');
+    } catch { /* ignore */ }
+  }
+
+  ledger.updatedAt = now.toISOString();
+  await writeFile(ledgerPath, JSON.stringify(ledger, null, 2) + '\n', 'utf8');
+  return {migrated, merged, totalItems: loadHubItems(projectDir).length, audienceCount};
+}
+
 /**
  * 새 기둥 2(`2-②`) 실행:
  * - 주력 모드(rawText / urls): 스튜디오 조사탭+크롬 제미나이 링크를 받아 search(100) 없이 videos.list(1)로 수집 후 7영역 분석·원본 폐기.
@@ -506,6 +714,7 @@ export async function runPillar2Hub({
   sourceTag = '스튜디오조사',
   limit = 10,
   minOutlierRatio = 0,
+  formatPreference = null,
   projectDir = process.cwd(),
   now = new Date(),
 } = {}) {
@@ -520,34 +729,40 @@ export async function runPillar2Hub({
   const ledger = await readLedger(ledgerPath);
   const frozenIds = loadFrozenOutlierIds(projectDir);
 
-  // 1) 후보 수집: 링크/텍스트 직접 투입(주력) vs 키워드 검색 API(신규 채널 초기용)
+  // 1) 후보 수집: 링크/텍스트 직접 투입(주력, 중복 시 수치·스튜디오 배수 합치기) vs 키워드 검색 API(1시 자동)
   const candidateMap = new Map();
   const directText = [rawText, ...(Array.isArray(urls) ? urls : [])].filter(Boolean).join('\n');
-  if (directText.trim()) {
+  const isDirectLinkMode = Boolean(directText.trim());
+  if (isDirectLinkMode) {
     for (const entry of extractVideoEntriesFromText(directText, {sourceTag})) {
-      if (!ledger.entries[entry.videoId] && !frozenIds.has(entry.videoId) && !candidateMap.has(entry.videoId)) {
-        candidateMap.set(entry.videoId, {
-          videoId: entry.videoId,
-          matchedKeyword: '',
-          sourceTag: entry.sourceTag,
-          studioFoldsHint: entry.studioFoldsHint,
-        });
-      }
+      if (candidateMap.has(entry.videoId)) continue;
+      const existingEntry = ledger.entries[entry.videoId];
+      if (existingEntry && (existingEntry.status === 'excluded-non-edu' || existingEntry.status === 'excluded-ad')) continue;
+      const isExistingItem = existsSync(path.join(itemsDir, `${entry.videoId}.json`));
+      candidateMap.set(entry.videoId, {
+        videoId: entry.videoId,
+        matchedKeyword: '',
+        sourceTag: entry.sourceTag,
+        studioFoldsHint: entry.studioFoldsHint,
+        isMerge: isExistingItem || existingEntry?.status === 'analyzed',
+      });
     }
   } else {
     for (const kw of keywords) {
-      const searchRes = await ytApi('search', {
+      const searchParams = {
         part: 'snippet',
         q: kw,
         type: 'video',
         relevanceLanguage: 'ko',
         regionCode: 'KR',
         maxResults: '15',
-      }, apiKey);
+        ...(formatPreference === '쇼츠' ? {videoDuration: 'short'} : {}),
+      };
+      const searchRes = await ytApi('search', searchParams, apiKey);
       for (const it of searchRes.items || []) {
         const vid = it?.id?.videoId;
         if (!vid || ledger.entries[vid] || frozenIds.has(vid) || candidateMap.has(vid)) continue;
-        candidateMap.set(vid, {videoId: vid, matchedKeyword: kw, sourceTag: '초기키워드검색', studioFoldsHint: null});
+        candidateMap.set(vid, {videoId: vid, matchedKeyword: kw, sourceTag: '초기키워드검색', studioFoldsHint: null, isMerge: false});
       }
     }
   }
@@ -577,6 +792,7 @@ export async function runPillar2Hub({
         durationSec: dur,
         isShort,
         format: isShort ? '쇼츠' : '롱폼',
+        isMerge: Boolean(candMeta.isMerge),
       });
     }
   }
@@ -586,20 +802,81 @@ export async function runPillar2Hub({
   const longs = detailed.filter((d) => !d.isShort);
   const ordered = [];
   for (let i = 0; i < Math.max(shorts.length, longs.length); i += 1) {
-    if (longs[i]) ordered.push(longs[i]);
-    if (shorts[i]) ordered.push(shorts[i]);
+    if (formatPreference === '쇼츠') {
+      if (shorts[i]) ordered.push(shorts[i]);
+      if (longs[i]) ordered.push(longs[i]);
+    } else {
+      if (longs[i]) ordered.push(longs[i]);
+      if (shorts[i]) ordered.push(shorts[i]);
+    }
   }
 
   const channelCache = new Map();
   const analyzed = [];
+  const merged = [];
   const skipped = [];
 
+  // 직접 투입 모드에서 이미 분석된 영상은 동일한 비교육/광고 필터 후 최신 수치·스튜디오 배수만 합친다.
+  const newOrdered = [];
+  for (const cand of ordered) {
+    if (!cand.isMerge) {
+      newOrdered.push(cand);
+      continue;
+    }
+    const preNonEdu = isNonEducationalClip({
+      title: cand.title,
+      description: cand.description,
+      channelTitle: cand.channelTitle,
+    });
+    if (preNonEdu.excluded) {
+      skipped.push({videoId: cand.videoId, reason: preNonEdu.reason});
+      continue;
+    }
+    const adCheck = classifyAdTier({
+      viewCount: cand.viewCount,
+      likeCount: cand.likeCount,
+      commentCount: cand.commentCount,
+      description: cand.description,
+    });
+    if (adCheck.adTier === 'excluded-ad') {
+      skipped.push({videoId: cand.videoId, reason: adCheck.reason});
+      continue;
+    }
+    const itemFile = path.join(itemsDir, `${cand.videoId}.json`);
+    if (existsSync(itemFile)) {
+      if (!channelCache.has(cand.channelId)) {
+        channelCache.set(cand.channelId, await fetchChannelRecentVideos(cand.channelId, apiKey).catch(() => []));
+      }
+      const ratio = computePeerRatio({
+        video: {videoId: cand.videoId, viewCount: cand.viewCount, publishedAt: cand.publishedAt, isShort: cand.isShort},
+        channelVideos: channelCache.get(cand.channelId),
+        now,
+      });
+      const existingDoc = JSON.parse(await readFile(itemFile, 'utf8'));
+      const mergedDoc = mergeIntoExistingHubItem(existingDoc, {
+        stats: {viewCount: cand.viewCount, likeCount: cand.likeCount, commentCount: cand.commentCount},
+        ratio,
+        studioFoldsHint: cand.studioFoldsHint,
+        sourceTag: cand.sourceTag,
+      }, now);
+      await writeFile(itemFile, JSON.stringify(mergedDoc, null, 2) + '\n', 'utf8');
+      ledger.entries[cand.videoId] = {
+        ...(ledger.entries[cand.videoId] || {status: 'analyzed'}),
+        format: mergedDoc.format,
+        sourceTag: mergedDoc.sourceTag,
+        ...(mergedDoc.studioFoldsHint != null ? {studioFoldsHint: mergedDoc.studioFoldsHint} : {}),
+        outlierRatio: mergedDoc.ratio?.outlierRatio ?? ledger.entries[cand.videoId]?.outlierRatio ?? null,
+        lastMergedAt: now.toISOString(),
+      };
+      merged.push(mergedDoc);
+    }
+  }
+
   // 키워드 검색 모드에서 minOutlierRatio > 0 이면, 자막·댓글·AI 호출 전에 채널 배수부터 계산해 고배수+저배수 대조군만 남긴다.
-  const isDirectLinkMode = Boolean(directText.trim());
-  let targets = ordered;
+  let targets = newOrdered;
   if (!isDirectLinkMode && minOutlierRatio > 0) {
     const scored = [];
-    for (const cand of ordered) {
+    for (const cand of newOrdered) {
       const preNonEdu = isNonEducationalClip({
         title: cand.title,
         description: cand.description,
@@ -620,7 +897,7 @@ export async function runPillar2Hub({
       });
       scored.push({...cand, precomputedRatio: ratio, ratio});
     }
-    targets = selectRatioBalancedCandidates(scored, {limit: limit * 2, minOutlierRatio});
+    targets = selectRatioBalancedCandidates(scored, {limit: limit * 2, minOutlierRatio, formatPreference});
   }
 
   for (const cand of targets) {
@@ -751,7 +1028,9 @@ export async function runPillar2Hub({
     ledgerPath,
     itemsDir,
     analyzedCount: analyzed.length,
+    mergedCount: merged.length,
     analyzed,
+    merged,
     skipped,
   };
 }

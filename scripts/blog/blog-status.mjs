@@ -3,6 +3,7 @@ import {existsSync, readdirSync, readFileSync} from 'node:fs';
 import path from 'node:path';
 
 import {findKeywordCannibalization, kstDate} from './blog-store.mjs';
+import {getPillar1ChannelKeywords} from '../pillar1-keywords.mjs';
 
 export const QUEUE_LOW = 6; // allow-literal: 설계 6-2 2주 분량
 export const SIGNAL_CHECK_DAYS = 7; // allow-literal: 설계 6-7 주 1회
@@ -88,6 +89,7 @@ export function summarizeBlogStatus({
   searchConsole = null,
   coupangReports = null,
   benchmarkDate = null,
+  pillar1Count = 0,
   since = null,
   now = new Date(),
   hasAnyFile = undefined,
@@ -146,6 +148,7 @@ export function summarizeBlogStatus({
     t?.targetKeyword && findKeywordCannibalization({targetKeyword: t.targetKeyword, topicId: t.topicId || '', existingPosts: posts || []}).conflict,
   ).length;
   if (dupCount > 0) parts.push(`주 검색어 중복 ${dupCount}건(자기 잠식 차단 필요)`);
+  if (pillar1Count > 0) parts.push(`기둥 1 키워드 씨앗 ${pillar1Count}개 연결`);
   if (benchmarkDate) {
     const bDay = normalizeKstDay(benchmarkDate);
     if (bDay && dayDiffKst(bDay, now) >= BENCHMARK_REFRESH_DAYS) {
@@ -217,6 +220,8 @@ export function loadBlogStatus(projectDir, {since = null, now = new Date()} = {}
   const benchmarkDate = existsSync(benchDir)
     ? readdirSync(benchDir).map((n) => (n.match(/^(\d{4}-\d{2}-\d{2})-summary\./) || [])[1]).filter(Boolean).sort().pop() || null
     : null;
+  const pillar1Count = getPillar1ChannelKeywords(projectDir, '가전블로그').seeds.length
+    + getPillar1ChannelKeywords(projectDir, '영어블로그').seeds.length;
 
   return summarizeBlogStatus({
     runs,
@@ -227,6 +232,7 @@ export function loadBlogStatus(projectDir, {since = null, now = new Date()} = {}
     searchConsole,
     coupangReports,
     benchmarkDate,
+    pillar1Count,
     since,
     now,
     hasAnyFile: true,

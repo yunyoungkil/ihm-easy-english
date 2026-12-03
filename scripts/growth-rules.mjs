@@ -407,6 +407,11 @@ const briefingLines = (check, briefing) => {
   lines.push(
     '- 📌 조사탭 데이터 보충(항상 안내 · 6단계 릴레이): 롱폼 1) `===롱폼=== 주제 검색(수동 키워드) 조사해 주세요((( 기둥1 키워드 )))` → 2) `내 틈새 주제의 실적 우수 동영상` → 3) `최근 업로드 동영상` → 쇼츠 4~6 동일. 한 단계씩 불러 드리면 크롬 제미나이 결과를 복붙해 기둥 2에 누적합니다.',
   );
+  if (briefing.dataWorkflowBoard?.lines?.length) {
+    for (const boardLine of briefing.dataWorkflowBoard.lines) {
+      lines.push(`- 🗂️ 데이터 알림판: ${boardLine}`);
+    }
+  }
   return lines;
 };
 

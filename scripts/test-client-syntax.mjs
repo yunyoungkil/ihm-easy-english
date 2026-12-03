@@ -147,8 +147,61 @@ async function main() {
           },
         },
       ],
-      // renderMarketDemandTab — shape matches data/youtube/market-demand.json
-      // (byKeyword[] + trackedChannels[], see scripts/market-demand.mjs)
+      gHubV2: {
+        generatedAt: '2026-12-04T00:00:00.000Z',
+        pillar1: {
+          updatedAt: '2026-12-04T00:00:00.000Z',
+          seeds: [
+            {
+              seed: 'TEST_HUB_SEED_발음',
+              tag: '유튜브',
+              naverRelatedTop: [{keyword: '영어발음'}],
+              longtails: [{text: '영어 발음 규칙 롱테일', volume: {total: 1200}}],
+              ourOutcome: {categoryLabel: '🔥 효자 집중 수확', harvestMode: true},
+            },
+            {
+              seed: 'TEST_HUB_TECH_SEED',
+              tag: '가전블로그',
+              naverRelatedTop: [],
+              longtails: [],
+            },
+          ],
+          outcomeFeedback: {recordedCount: 1, harvestKeywords: [{keyword: 'TEST_HUB_SEED_발음'}]},
+        },
+        pillar2: {
+          counts: {total: 2, longform: 1, shorts: 1, highRatio: 1, lowRatio: 1, audienceNeeds: 1},
+          items: [
+            {
+              videoId: 'HUBVID001',
+              format: '롱폼',
+              title: 'TEST_HUB_COMPETITOR_VIDEO',
+              channelId: 'UCHUB1',
+              channelTitle: 'TEST_HUB_CHANNEL',
+              sourceTag: '이관핵심(3배↑)',
+              stats: {viewCount: 120000},
+              ratio: {outlierRatio: 12.5},
+              analysis: {narration: {first3sHook: {what: 'TEST_HUB_HOOK'}}},
+            },
+          ],
+          channelDefense: {},
+          audienceNeeds: [
+            {id: 'question:TEST_HUB_NEED', type: 'question', text: 'TEST_HUB_AUDIENCE_NEED', occurrences: 3},
+          ],
+        },
+        outcomeFeedback: {
+          recordedCount: 1,
+          counts: {superstar_harvest: 1},
+          harvestKeywords: [{keyword: 'TEST_HUB_SEED_발음'}],
+          evaluated: [
+            {
+              label: 'TEST_OUTCOME_LABEL', slug: 'ep99-test', videoId: 'TESTVID099', title: '테스트 영상',
+              publishedAt: '2026-10-01T00:00:00Z', verdict: 'hold', ratio: 1.3,
+              views: 10, views7d: 10, competitors: [{channelTitle: 'TEST_OUTCOME_CHANNEL', channelId: 'UCTEST0000000000000000', videoId: 'TESTVID002', sourceRatio: 25.3}],
+            },
+          ],
+        },
+      },
+      // renderMarketDemandTab / renderBenchmarkTab 호환용 최소 객체
       // renderAbSimulatorTab(실제 검색 피드 & 잘된 썸네일) — shape matches /api/thumb-feed/packages, /api/thumb-feed
       gThumbFeedPackages: [{name: 'ep99-test', title: 'TEST_FEED_OUR_TITLE', format: 'LONGFORM', status: 'scheduled', when: null,
         thumbnails: [{file: 'thumbnail.jpg', url: '/api/upload-package-asset/ep99-test/thumbnail.jpg'}], queries: ['test query']}],
@@ -309,9 +362,9 @@ async function main() {
     // branch would also satisfy). Tabs not listed here don't depend on any of the fixtures
     // above (e.g. renderDesignSystemTab is self-contained).
     const expectedMarkers = {
-      renderOverviewTab: ['Top Video', '스튜디오 조사 2단계', 'TEST_NEXT_INPUT_Q', 'TEST_NEXT_INPUT_HOLD', 'TEST_NEXT_INPUT_REPORT'],
-      renderMarketDemandTab: ['스튜디오 조사 2단계', 'TEST_RESEARCH_TITLE', 'TEST_OUTLIER_TITLE', 'TEST_TRACKED_CHANNEL', 'TEST_TRACKED_OUTLIER', 'TEST_D7_APPLIED', '리포트 보기 (화면 변화 7)'],
-      renderBenchmarkTab: ['TEST_OUTCOME_LABEL', 'TEST_OUTCOME_CHANNEL', 'TEST_OUTCOME_AUDIENCE'],
+      renderOverviewTab: ['Top Video', '키워드·경쟁 허브 현황', 'TEST_NEXT_INPUT_Q', 'TEST_NEXT_INPUT_HOLD', 'TEST_NEXT_INPUT_REPORT'],
+      renderMarketDemandTab: ['키워드·경쟁 허브', 'TEST_HUB_SEED_발음', 'TEST_HUB_COMPETITOR_VIDEO', 'TEST_HUB_AUDIENCE_NEED'],
+      renderBenchmarkTab: ['TEST_OUTCOME_LABEL', 'TEST_OUTCOME_CHANNEL', 'TEST_HUB_AUDIENCE_NEED'],
       renderAbSimulatorTab: ['TEST_FEED_OUR_TITLE', 'TEST_FEED_RESULT', 'TEST_FEED_WINNER', 'TEST_FEED_OUTLIER'],
       renderEpisodesTab: ['EP16 Test Title'],
       renderStudioTab: ['Video 1'],
@@ -363,8 +416,8 @@ async function main() {
     fetchedUrls.length = 0;
     new vm.Script('gCurrentTab = "tab-demand";', { filename: 'sse-prep.js' }).runInContext(vmContext);
     await analysisHandler();
-    if (!fetchedUrls.includes('/api/market-demand') || !fetchedUrls.includes('/api/knowledge-db')) {
-      console.error('❌ SSE analysis-updated handler did not refresh /api/market-demand and /api/knowledge-db:', fetchedUrls);
+    if (!fetchedUrls.includes('/api/hub-v2') || !fetchedUrls.includes('/api/knowledge-db')) {
+      console.error('❌ SSE analysis-updated handler did not refresh /api/hub-v2 and /api/knowledge-db:', fetchedUrls);
       process.exit(1);
     }
     console.log('  ✓ SSE analysis-updated listener refreshed derived data cleanly');

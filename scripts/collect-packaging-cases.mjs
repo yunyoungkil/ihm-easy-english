@@ -531,22 +531,23 @@ function collectTrendKeywords(koreanTrends) {
 }
 
 function pickFallbackCompetitorChannels(projectDir, {existingVideoIds, scannedChannelIds, now}) {
-  const reportsDir = join(projectDir, 'data', 'youtube', 'outlier-reports');
-  if (!existsSync(reportsDir)) return [];
+  const itemsDir = join(projectDir, 'data', 'youtube', 'competitor-hub-v2', 'items');
+  if (!existsSync(itemsDir)) return [];
   const items = [];
-  for (const f of readdirSync(reportsDir).filter((x) => x.endsWith('.json'))) {
-    const r = readJson(join(reportsDir, f), null);
+  for (const f of readdirSync(itemsDir).filter((x) => x.endsWith('.json'))) {
+    const r = readJson(join(itemsDir, f), null);
     if (!r || !r.videoId || existingVideoIds.has(r.videoId)) continue;
-    if (r.ratioMethod !== RATIO_METHOD || r.ratioStatus !== 'ok' || (r.outlierRatio ?? 0) < 3) continue;
-    const chId = r.meta?.channelId;
+    const ratioNum = Number(r.ratio?.outlierRatio ?? 0);
+    if (r.ratio?.ratioMethod !== RATIO_METHOD || r.ratio?.ratioStatus !== 'ok' || ratioNum < 3) continue;
+    const chId = r.channelId;
     if (!chId || scannedChannelIds.has(chId)) continue;
-    const isShort = Number(r.meta?.durationSeconds) <= 60 || r.source === 'studio-research' && r.meta?.durationSeconds <= 180;
+    const isShort = r.format === '쇼츠' || Number(r.durationSec) <= 180;
     items.push({
       channelId: chId,
-      title: r.meta?.channelTitle || '영어 채널',
+      title: r.channelTitle || '영어 채널',
       genre: '영어 학습',
       isShort: Boolean(isShort),
-      outlierRatio: Number(r.outlierRatio),
+      outlierRatio: ratioNum,
       analyzedAt: r.analyzedAt || now.toISOString(),
     });
   }
@@ -563,7 +564,7 @@ function pickFallbackCompetitorChannels(projectDir, {existingVideoIds, scannedCh
 }
 
 /**
- * 이미 수집된 경쟁 리포트(data/youtube/outlier-reports/*.json) 중 고배수(v2 3배+)이면서
+ * 새 경쟁 허브(data/youtube/competitor-hub-v2/items/*.json) 중 고배수(v2 3배+)이면서
  * 아직 사례집에 없는 영상을 쇼츠 우선 + 채널 다양성(같은 채널 1편 먼저) 기준으로 고른다.
  */
 export function pickCompetitorReportTargets(projectDir, {
@@ -572,22 +573,38 @@ export function pickCompetitorReportTargets(projectDir, {
   now = new Date(),
   limit = 4,
 } = {}) {
-  const reportsDir = join(projectDir, 'data', 'youtube', 'outlier-reports');
-  if (!existsSync(reportsDir) || limit <= 0) return [];
+  const itemsDir = join(projectDir, 'data', 'youtube', 'competitor-hub-v2', 'items');
+  if (!existsSync(itemsDir) || limit <= 0) return [];
   const nowMs = new Date(now).getTime();
   const cooldownMs = FAILURE_COOLDOWN_DAYS * DAY_MS;
 
   const pool = [];
-  for (const f of readdirSync(reportsDir).filter((x) => x.endsWith('.json'))) {
-    const r = readJson(join(reportsDir, f), null);
+  for (const f of readdirSync(itemsDir).filter((x) => x.endsWith('.json'))) {
+    const r = readJson(join(itemsDir, f), null);
     if (!r || !r.videoId || existingVideoIds.has(r.videoId)) continue;
     const failedAt = Date.parse(failures?.[r.videoId]?.failedAt || failures?.[r.videoId] || '');
     if (Number.isFinite(failedAt) && nowMs - failedAt < cooldownMs) continue;
-    if (r.ratioMethod !== RATIO_METHOD || r.ratioStatus !== 'ok' || Number(r.outlierRatio) < 3) continue;
-    const chId = r.meta?.channelId;
+    const ratioNum = Number(r.ratio?.outlierRatio ?? 0);
+    if (r.ratio?.ratioMethod !== RATIO_METHOD || r.ratio?.ratioStatus !== 'ok' || ratioNum < 3) continue;
+    const chId = r.channelId;
     if (!chId) continue;
-    const dur = Number(r.meta?.durationSeconds);
-    const isShort = (Number.isFinite(dur) && dur <= 60) || (r.source === 'studio-research' && Number.isFinite(dur) && dur <= 180);
+    const dur = Number(r.durationSec);
+    const isShort = r.format === '쇼츠' || (Number.isFinite(dur) && dur <= 180);
+    const wrapped = {
+      ...r,
+      outlierRatio: ratioNum,
+      ratioMethod: r.ratio?.ratioMethod,
+      ratioStatus: r.ratio?.ratioStatus,
+      meta: {
+        videoId: r.videoId,
+        title: r.title,
+        channelId: chId,
+        channelTitle: r.channelTitle,
+        publishedAt: r.publishedAt,
+        viewCount: r.stats?.viewCount ?? 0,
+        durationSeconds: Number.isFinite(dur) ? dur : null,
+      },
+    };
     pool.push({
       videoId: r.videoId,
       channelId: chId,

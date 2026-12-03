@@ -1,7 +1,7 @@
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
 # 02. 블로그(가전·영어) · 커뮤니티 상세 흐름
 
-> 갱신: 2026-12-03 23:23 KST · [큰 그림으로 돌아가기](README.md)
+> 갱신: 2026-12-04 01:07 KST · [큰 그림으로 돌아가기](README.md)
 
 ```mermaid
 flowchart LR
@@ -27,7 +27,7 @@ flowchart LR
   end
   subgraph COMM["유튜브 커뮤니티 (주 2~3회 독립 운영)"]
   C1["C1 커뮤니티 퀴즈·투표·설문 초안"]
-  C1_REVIEW["C1-검수 커뮤니티 안전선·일괄 승인"]
+  C1_REVIEW["🟠 C1-검수 커뮤니티 안전선·일괄 승인"]
   C2["C2 커뮤니티 자동 게시·성과 확인"]
     C1 --> C1_REVIEW --> C2
   end
@@ -51,6 +51,6 @@ flowchart LR
   class E2_REVIEW reviewOk
   class E3 stepOk
   class C1 stepOk
-  class C1_REVIEW gateOk
+  class C1_REVIEW stale
   class C2 stepOk
 ```

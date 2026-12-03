@@ -42,6 +42,7 @@ import {loadBlogStatus} from './blog/blog-status.mjs';
 import {VIEWS_7D_READY_DAYS} from './planning-outcome.mjs';
 import {FIRST28D_READY_DAYS} from './video-lifetime.mjs';
 import {
+  buildDataWorkflowBoard,
   loadCodebaseHygieneDiagnosis,
   loadCodebaseHygieneSignals,
   loadLoopHealth,
@@ -324,6 +325,7 @@ const briefing = {
   // 비대화 방지: 장기 잠적 파일 삭제안 + 불필요 문구 삭제안 + 버그 테스트 1안씩(2026-11-19 사용자 요청)
   hygieneDiagnosis: (() => { try { return loadCodebaseHygieneDiagnosis(projectDir, today); } catch (err) { return null; } })(),
   hygieneSignals: (() => { try { return loadCodebaseHygieneSignals(projectDir, today); } catch { return null; } })(),
+  dataWorkflowBoard: (() => { try { return buildDataWorkflowBoard(projectDir, today); } catch { return null; } })(),
   afterPublish: afterPublishTasks({
     longform: packages.filter((p) => p.kind === '롱폼').map((p) => ({...p, episode: episodeOf(p.name)})),
     shorts: shortsStatuses.map((s) => ({...s, episode: shortsPackageEpisode(s.name)})),

@@ -1,13 +1,13 @@
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
 # 00. 채널 전체 운영 큰 그림 (순서도)
 
-> 갱신: 2026-12-03 23:23 KST · 정상 21 · 점검 필요 0 · 끊김/멈춤 2
+> 갱신: 2026-12-04 01:07 KST · 정상 19 · 점검 필요 1 · 끊김/멈춤 3
 
 ```mermaid
 flowchart TB
   subgraph YT["유튜브 흐름 (Y1~Y6 + 3대 승인 관문)"]
     direction TB
-  Y1["Y1 매일 자동 수집"]
+  Y1["🔴 Y1 매일 자동 수집"]
   Y2["Y2 기획·소재 고르기"]
   Y3["Y3 비교 시트·대본 작성"]
   Y3_REVIEW["Y3-검수 시트·대본 검수 (승인 관문 1)"]
@@ -42,7 +42,7 @@ flowchart TB
   subgraph CM["커뮤니티 흐름 (C1~C2)"]
     direction TB
   C1["C1 커뮤니티 퀴즈·투표·설문 초안"]
-  C1_REVIEW["C1-검수 커뮤니티 안전선·일괄 승인"]
+  C1_REVIEW["🟠 C1-검수 커뮤니티 안전선·일괄 승인"]
   C2["C2 커뮤니티 자동 게시·성과 확인"]
     C1 --> C1_REVIEW --> C2
   end
@@ -65,7 +65,7 @@ flowchart TB
   classDef reviewOk fill:#f0fff4,stroke:#2f855a,color:#1a202c,stroke-width:1.5px
   classDef stale fill:#fffaf0,stroke:#dd6b20,color:#7b341e,stroke-width:2.5px
   classDef broken fill:#fff5f5,stroke:#c53030,color:#742a2a,stroke-width:3px
-  class Y1 stepOk
+  class Y1 broken
   class Y2 stepOk
   class Y3 stepOk
   class Y3_REVIEW gateOk
@@ -85,7 +85,7 @@ flowchart TB
   class E2_REVIEW reviewOk
   class E3 stepOk
   class C1 stepOk
-  class C1_REVIEW gateOk
+  class C1_REVIEW stale
   class C2 stepOk
   class S_REVIEW reviewOk
 ```

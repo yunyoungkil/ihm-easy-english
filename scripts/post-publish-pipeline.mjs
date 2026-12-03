@@ -1035,6 +1035,94 @@ export async function manageCommunityPosts({
   return { ok: true, posted, pending, blocked };
 }
 
+/**
+ * 4채널 배관(2026-12-03 3차 정비):
+ * 유튜브 공개 롱폼(최근 30일)이 올라오면 영어 블로그·커뮤니티 3초 퀴즈 후보를 승인 관문(approved: false)을 유지한 채 자동 등록한다.
+ */
+export function syncCrossChannelCandidates({
+  projectDir: dir = projectDir,
+  catalog = { videos: [] },
+  now = new Date(),
+} = {}) {
+  const nowMs = now.getTime();
+  const recentLongs = (catalog?.videos || []).filter((v) => {
+    if (!v?.videoId || v.format !== 'LONGFORM') return false;
+    if (v.privacyStatus && v.privacyStatus !== 'public') return false;
+    const pubMs = v.publishedAt ? Date.parse(v.publishedAt) : NaN;
+    return Number.isFinite(pubMs) && pubMs <= nowMs && (nowMs - pubMs) <= 30 * DAY_MS;
+  });
+
+  const kstYmd = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Seoul',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(now);
+
+  let englishAdded = 0;
+  const engPath = join(dir, 'data', 'blog', 'english-posts.json');
+  if (existsSync(engPath)) {
+    const engPosts = readJsonSafe(engPath, []);
+    if (Array.isArray(engPosts)) {
+      const existingIds = new Set(engPosts.map((p) => p?.videoId).filter(Boolean));
+      for (const v of recentLongs) {
+        if (existingIds.has(v.videoId)) continue;
+        engPosts.push({
+          date: kstYmd,
+          status: 'candidate',
+          topicId: `yt-${v.videoId}`,
+          videoId: v.videoId,
+          title: v.title || '',
+          source: 'youtube-auto-plumbing',
+          approved: false,
+          createdAt: now.toISOString(),
+        });
+        existingIds.add(v.videoId);
+        englishAdded += 1;
+      }
+      if (englishAdded > 0) {
+        writeFileSync(engPath, JSON.stringify(engPosts, null, 2) + '\n', 'utf8');
+      }
+    }
+  }
+
+  let communityAdded = 0;
+  const commPath = join(dir, 'data', 'youtube', 'community-posts.json');
+  if (existsSync(commPath)) {
+    const commStore = readJsonSafe(commPath, null);
+    if (commStore && Array.isArray(commStore.posts)) {
+      const existingSrcIds = new Set(commStore.posts.map((p) => p?.sourceVideoId).filter(Boolean));
+      const existingIds = new Set(commStore.posts.map((p) => p?.id).filter(Boolean));
+      for (const v of recentLongs) {
+        const candId = `cp-cand-${v.videoId}`;
+        if (existingSrcIds.has(v.videoId) || existingIds.has(candId)) continue;
+        commStore.posts.push({
+          id: candId,
+          format: 'quiz',
+          type: 'video-followup-quiz',
+          topicTrack: 'english-fun',
+          sourceVideoId: v.videoId,
+          sourceTitle: v.title || '',
+          approved: false,
+          status: 'candidate',
+          content: `[자동 후보] ${v.title || v.videoId} 기반 3초 퀴즈 초안 작성 대기`,
+          options: [],
+          createdAt: now.toISOString(),
+        });
+        existingSrcIds.add(v.videoId);
+        existingIds.add(candId);
+        communityAdded += 1;
+      }
+      if (communityAdded > 0) {
+        commStore.updatedAt = now.toISOString();
+        writeFileSync(commPath, JSON.stringify(commStore, null, 2) + '\n', 'utf8');
+      }
+    }
+  }
+
+  return { ok: true, englishAdded, communityAdded };
+}
+
 /** 통합 사후 관리 파이프라인 단일 진입점 */
 export async function runPostPublishPipeline({
   projectDir: dir = projectDir,
@@ -1066,6 +1154,9 @@ export async function runPostPublishPipeline({
 
   // 4. 커뮤니티 예습/복습 게시물 자동 관리
   results.communityPosts = await manageCommunityPosts({ projectDir: dir, catalog, now });
+
+  // 5. 4채널 배관: 공개 롱폼 -> 영어 블로그·커뮤니티 3초 퀴즈 후보 등록
+  results.crossChannel = syncCrossChannelCandidates({ projectDir: dir, catalog, now });
 
   return results;
 }

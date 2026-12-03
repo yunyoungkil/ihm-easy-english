@@ -385,21 +385,29 @@ test('pickCompetitorReportTargets + collectFromOutlierReports: 보유 v2 3배+ �
   const dir = mkdtempSync(join(tmpdir(), 'pc-from-rep-'));
   try {
     const dataDir = join(dir, 'data', 'youtube');
-    const repDir = join(dataDir, 'outlier-reports');
+    const repDir = join(dataDir, 'competitor-hub-v2', 'items');
     mkdirSync(repDir, {recursive: true});
     writeFileSync(join(dataDir, 'packaging-cases.json'), JSON.stringify({schemaVersion: 1, updatedAt: '2026-12-01', cases: []}));
     writeFileSync(join(dataDir, SOURCES_FILENAME), JSON.stringify({schemaVersion: 1, updatedAt: '2026-12-01', channels: [], failures: {}}));
 
-    const writeRep = (videoId, extra) => writeFileSync(join(repDir, `${videoId}.json`), JSON.stringify({
-      videoId,
-      ratioMethod: 'peer-median-views-v2',
-      ratioStatus: 'ok',
-      outlierRatio: 10,
-      ratioDenominator: 10000,
-      ratioPeerCount: 10,
-      meta: {title: `제목 ${videoId}`, channelId: 'UCchA', channelTitle: '채널A', durationSeconds: 45, viewCount: 100000, publishedAt: daysAgoIso(20), thumbnail: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`},
-      ...extra,
-    }));
+    const writeRep = (videoId, extra) => {
+      const m = extra?.meta || {};
+      const dur = m.durationSeconds ?? 45;
+      const ratioMethod = 'ratioMethod' in (extra || {}) ? extra.ratioMethod : 'peer-median-views-v2';
+      const ratioStatus = 'ratioStatus' in (extra || {}) ? extra.ratioStatus : 'ok';
+      const outlierRatio = 'outlierRatio' in (extra || {}) ? extra.outlierRatio : 10;
+      return writeFileSync(join(repDir, `${videoId}.json`), JSON.stringify({
+        videoId,
+        format: dur <= 180 ? '쇼츠' : '롱폼',
+        title: m.title || `제목 ${videoId}`,
+        channelId: m.channelId || 'UCchA',
+        channelTitle: m.channelTitle || '채널A',
+        publishedAt: m.publishedAt || daysAgoIso(20),
+        durationSec: dur,
+        stats: {viewCount: m.viewCount || 100000},
+        ratio: {outlierRatio, ratioMethod, ratioStatus},
+      }));
+    };
 
     writeRep('SH_A1', {outlierRatio: 50, meta: {title: '쇼츠 A1', channelId: 'UCchA', channelTitle: '채널A', durationSeconds: 40, viewCount: 500000, publishedAt: daysAgoIso(20)}});
     writeRep('SH_A2', {outlierRatio: 40, meta: {title: '쇼츠 A2', channelId: 'UCchA', channelTitle: '채널A', durationSeconds: 45, viewCount: 400000, publishedAt: daysAgoIso(25)}});

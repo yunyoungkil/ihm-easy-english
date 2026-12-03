@@ -6,6 +6,9 @@
 import {existsSync, readdirSync, readFileSync, statSync} from 'node:fs';
 import {join} from 'node:path';
 import {loadEpisodeOutcomes, parsePlanningSources, views7dPath} from './planning-outcome.mjs';
+import {findColdArchiveTargets} from './archive-cold-media.mjs';
+import {loadPillar1Store} from './pillar1-keywords.mjs';
+import {loadHubAudienceNeeds, loadHubItems} from './pillar2-competitor-hub.mjs';
 
 const H = 3600 * 1000;
 const D = 24 * H;
@@ -80,8 +83,8 @@ const readJson = (path, fallback) => {
 export function loadLoopHealth(projectDir, now = new Date(), {scheduledLoopEnabled = false} = {}) {
   const dataDir = join(projectDir, 'data', 'youtube');
   const catalog = readJson(join(dataDir, 'catalog.json'), {videos: []});
-  const md = readJson(join(dataDir, 'market-demand.json'), {});
   const patterns = readJson(join(dataDir, 'success-patterns.json'), {entries: []});
+  const pillar2Ledger = readJson(join(dataDir, 'competitor-hub-v2', 'ledger.json'), {});
   const videosDir = join(projectDir, 'videos');
   const newBriefs = existsSync(videosDir)
     ? readdirSync(videosDir, {withFileTypes: true}).filter((d) => d.isDirectory()).map((d) => d.name)
@@ -100,8 +103,8 @@ export function loadLoopHealth(projectDir, now = new Date(), {scheduledLoopEnabl
     analyticsSyncedAt: readJson(join(dataDir, 'analytics-latest.json'), {}).syncedAt || null,
     catalogVideos: catalog.videos || [],
     views7d: readJson(views7dPath(projectDir), {videos: {}}).videos || {},
-    audienceDnaUpdatedAt: readJson(join(dataDir, 'audience-dna.json'), {}).updatedAt || null,
-    competitorsAnalyzedAt: (md.trackedChannels || []).map((c) => c.analyzedAt).filter(Boolean).sort()[0] || null,
+    audienceDnaUpdatedAt: pillar2Ledger.updatedAt || null,
+    competitorsAnalyzedAt: pillar2Ledger.updatedAt || null,
     episodeOutcomes: loadEpisodeOutcomes(projectDir, now),
     successPatternIds: (patterns.entries || []).map((e) => e.videoId || e.id).filter(Boolean),
     episodesMissingSources,
@@ -110,7 +113,7 @@ export function loadLoopHealth(projectDir, now = new Date(), {scheduledLoopEnabl
     studioResearch: null,
     oldReportFiles: 0,
     scheduledLoopEnabled,
-    pillar2UpdatedAt: readJson(join(dataDir, 'competitor-hub-v2', 'ledger.json'), {}).updatedAt || null,
+    pillar2UpdatedAt: pillar2Ledger.updatedAt || null,
   });
 }
 
@@ -483,8 +486,71 @@ export function loadCodebaseHygieneDiagnosis(projectDir, now = new Date()) {
   return diagnoseCodebaseHygiene({now, dormantFiles, staleCopy, untestedActiveScripts});
 }
 
-/** 실제 디스크를 스캔해 코드베이스 위생 신호 풀 전체를 모은다. */
+/**
+ * 실제 디스크를 스캔해 코드베이스 위생 신호 풀 전체를 모은다.
+ */
 export function loadCodebaseHygieneSignals(projectDir, now = new Date()) {
   const {dormantFiles, staleCopy, untestedActiveScripts} = scanCodebaseHygiene(projectDir, now);
   return collectCodebaseHygieneSignals({dormantFiles, staleCopy, untestedActiveScripts});
+}
+
+/**
+ * 아침 브리핑용 데이터 워크플로우 알림판(2026-12-03 3차 정비):
+ * - 할 일이 있을 때만 2~3줄(기둥 1·2 상태·조사탭 차례, 냉장 보관 대기 용량, 영어블로그·커뮤니티 후보)로 띄운다.
+ * - 모두 정상이면 1줄로 접는다.
+ */
+export function buildDataWorkflowBoard(projectDir, now = new Date()) {
+  const p1 = loadPillar1Store(projectDir);
+  const hubItems = loadHubItems(projectDir);
+  const audienceNeeds = loadHubAudienceNeeds(projectDir);
+  const coldTargets = findColdArchiveTargets(projectDir, {now});
+  const coldBytes = coldTargets.reduce((sum, t) => sum + (Number(t.size) || 0), 0);
+  const coldMb = Math.round((coldBytes / (1024 * 1024)) * 10) / 10;
+
+  const ledger = readJson(join(projectDir, 'data', 'youtube', 'competitor-hub-v2', 'ledger.json'), {});
+  const engPosts = readJson(join(projectDir, 'data', 'blog', 'english-posts.json'), []);
+  const engCandidates = Array.isArray(engPosts) ? engPosts.filter((p) => p?.status === 'candidate').length : 0;
+  const commStore = readJson(join(projectDir, 'data', 'youtube', 'community-posts.json'), {posts: []});
+  const commCandidates = (commStore?.posts || []).filter((p) => p?.status === 'candidate').length;
+
+  const shortsCount = hubItems.filter((i) => i?.format === '쇼츠').length;
+  const lowCount = hubItems.filter((i) => i?.ratio?.outlierRatio != null && Number(i.ratio.outlierRatio) < 1.5).length;
+  const p1Tags = new Set((p1.seeds || []).map((s) => s?.tag || '유튜브'));
+  const missingTags = ['유튜브', '가전블로그', '영어블로그'].filter((t) => !p1Tags.has(t));
+
+  const actionItems = [];
+  const p2AgeDays = ledger?.updatedAt ? Math.floor(ageMs(ledger.updatedAt, now) / D) : Infinity;
+  if (missingTags.length > 0 || p2AgeDays > PILLAR2_FRESH_DAYS || shortsCount === 0 || lowCount === 0) {
+    const turn = Math.floor(now.getTime() / D) % 2 === 0 ? '쇼츠' : '롱폼';
+    actionItems.push(
+      `기둥 1·2 보충: 키워드 ${p1.seeds.length}건${missingTags.length ? `(누락: ${missingTags.join('·')})` : ''} · 경쟁 허브 ${hubItems.length}편(쇼츠 ${shortsCount}·저배수 ${lowCount}) — 오늘 조사탭 ${turn} 보충 차례`,
+    );
+  }
+  if (coldTargets.length > 0) {
+    actionItems.push(`냉장 보관 대기: ${coldTargets.length}개 파일(${coldMb}MB) 드라이브 이관 대기 중`);
+  }
+  if (engCandidates > 0 || commCandidates > 0) {
+    actionItems.push(`4채널 후보 대기: 영어 블로그 후보 ${engCandidates}건 · 커뮤니티 3초 퀴즈 후보 ${commCandidates}건 (승인 대기)`);
+  }
+
+  const healthy = actionItems.length === 0;
+  const lines = healthy
+    ? [`데이터 워크플로우 정상 (키워드 ${(p1.seeds || []).length}건 · 경쟁 허브 ${hubItems.length}편 · 시청자 고민 ${audienceNeeds.length}건 · 냉장 보관 대기 0MB)`]
+    : actionItems.slice(0, 3);
+
+  return {
+    healthy,
+    lines,
+    summary: {
+      pillar1Seeds: (p1.seeds || []).length,
+      pillar2Items: hubItems.length,
+      shortsCount,
+      lowCount,
+      audienceNeedsCount: audienceNeeds.length,
+      coldTargetsCount: coldTargets.length,
+      coldMb,
+      engCandidates,
+      commCandidates,
+    },
+  };
 }

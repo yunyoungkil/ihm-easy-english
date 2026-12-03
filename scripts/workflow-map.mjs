@@ -29,9 +29,10 @@ export const WORKFLOW_STAGES = Object.freeze([
     skills: [],
     dataInputs: [
       {path: 'data/youtube/catalog.json', label: '채널 영상 목록'},
-      {path: 'data/youtube/market-demand.json', label: '경쟁 채널·키워드'},
+      {path: 'data/keywords/pillar1-keywords.json', label: '기둥 1 · 3채널 키워드'},
+      {path: 'data/youtube/competitor-hub-v2/ledger.json', label: '기둥 2 · 경쟁 허브 대장'},
+      {path: 'data/youtube/competitor-hub-v2/audience-needs.json', label: '시청자 댓글 고민'},
       {path: 'data/youtube/packaging-case-sources.json', label: '이웃 채널 사례 출처'},
-      {path: 'data/youtube/audience-dna.json', label: '시청자 댓글 고민'},
       {path: 'data/youtube/analytics-latest.json', label: '채널 검색어·유입 실측', optional: true},
       {path: 'data/blog/english-search-console.json', label: '영어 블로그 구글 실측', optional: true},
     ],
@@ -40,7 +41,6 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'data/youtube/studio-metrics.json', label: '스튜디오 28일·90일 지표'},
       {path: 'data/youtube/studio-first7d.json', label: '공개 첫 7일 노출·클릭률'},
       {path: 'data/youtube/studio-ab-tests.json', label: 'A/B 테스트 실행 목록'},
-      {path: 'data/youtube/keyword-triage.json', label: '키워드 3칸·2서랍·네이버 실측'},
       {path: 'data/youtube/packaging-cases.json', label: '썸네일·제목 사례집'},
       {path: 'data/youtube/next-episode-input.md', label: '다음 기획 입력 요약 1장'},
       {path: 'data/youtube/daily-loop.json', label: '매일 루프 실행 기록'},
@@ -53,12 +53,13 @@ export const WORKFLOW_STAGES = Object.freeze([
     ],
     scripts: [
       {path: 'scripts/daily-loop.mjs', label: '매일 자동 루프'},
-      {path: 'scripts/keyword-triage.mjs', label: '키워드 3칸·2서랍·네이버 실측'},
       {path: 'scripts/blog/keyword-volume.mjs', label: '네이버 월 검색량 실측'},
       {path: 'scripts/next-episode-input.mjs', label: '다음 기획 입력 생성'},
       {path: 'scripts/korean-trends.mjs', label: '국내 트렌드 수집(잡음 차단)'},
       {path: 'scripts/collect-packaging-cases.mjs', label: '사례집 자동 수집'},
       {path: 'scripts/pillar1-keywords.mjs', label: '기둥 1 키워드·롱테일 입구'},
+      {path: 'scripts/pillar2-competitor-hub.mjs', label: '기둥 2 경쟁 허브'},
+      {path: 'scripts/outcome-feedback.mjs', label: '2축 성과 되먹임·3중 방어'},
       {path: 'scripts/archive-cold-media.mjs', label: '구글 드라이브 2단 냉장 보관'},
     ],
   },
@@ -75,12 +76,10 @@ export const WORKFLOW_STAGES = Object.freeze([
     ],
     dataInputs: [
       {path: 'data/youtube/next-episode-input.md', label: '다음 기획 입력 1장'},
-      {path: 'data/youtube/keyword-triage.json', label: '키워드 3칸·2서랍·네이버 실측'},
-      {path: 'data/youtube/market-demand.json', label: '경쟁 채널·기회 점수'},
-      {path: 'data/youtube/audience-dna.json', label: '시청자 댓글 고민 순위'},
       {path: 'data/youtube/korean-trends.json', label: '트렌드 양념(1~2주 비정기 참고)', optional: true},
       {path: 'data/keywords/pillar1-keywords.json', label: '기둥 1 · 키워드·롱테일 실측'},
       {path: 'data/youtube/competitor-hub-v2/ledger.json', label: '기둥 2 · 경쟁 허브 대장'},
+      {path: 'data/youtube/competitor-hub-v2/audience-needs.json', label: '시청자 댓글 고민 순위'},
       {path: 'data/youtube/idea-board-history.json', label: '기출 소재·단어 이력'},
       {path: 'data/youtube/pitch-log.json', label: '피치 채택·폐기 이력'},
     ],
@@ -93,8 +92,8 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'knowledge/channel-data-snapshot.md', label: '채널 데이터 현황'},
     ],
     scripts: [
-      {path: 'scripts/market-demand.mjs', label: '경쟁·시장 수요'},
-      {path: 'scripts/keyword-triage.mjs', label: '기획 전 0.1초 방화벽(22절 신선도 자동 점검)'},
+      {path: 'scripts/pillar1-keywords.mjs', label: '기둥 1 · 키워드 창고'},
+      {path: 'scripts/pillar2-competitor-hub.mjs', label: '기둥 2 · 경쟁 허브'},
       {path: 'scripts/pitch-log.mjs', label: '피치 기록'},
     ],
   },
@@ -111,9 +110,8 @@ export const WORKFLOW_STAGES = Object.freeze([
     ],
     dataInputs: [
       {path: 'data/youtube/packaging-cases.json', label: '제목·썸네일 사례집'},
-      {path: 'data/youtube/outlier-reports', label: '합친 아웃라이어 리포트'},
+      {path: 'data/youtube/competitor-hub-v2/items', label: '새 경쟁 허브 분석본'},
       {path: 'data/youtube/narration-fix-pairs.json', label: '대표님 고친 말 짝'},
-      {path: 'data/youtube/speech-patterns.json', label: '한국어 말투 실측'},
       {path: 'data/youtube/creator-study', label: '대표님 발음 과외방'},
       {path: 'data/youtube/thumb-feed-cache.json', label: '검색 피드 비교 캐시'},
     ],
@@ -148,7 +146,6 @@ export const WORKFLOW_STAGES = Object.freeze([
     dataInputs: [
       {path: 'data/youtube/transform-sheets', label: '검수 대상 비교 시트'},
       {path: 'data/youtube/narration-fix-pairs.json', label: '대표님 고친 말 짝'},
-      {path: 'data/youtube/speech-patterns.json', label: '말투 비교 기준'},
     ],
     dataOutputs: [
       {path: 'data/youtube/transform-sheets', label: '시트 blindReview·승인 상태'},
@@ -189,7 +186,6 @@ export const WORKFLOW_STAGES = Object.freeze([
     ],
     dataInputs: [
       {path: 'data/youtube/transform-sheets', label: '승인된 비교 시트'},
-      {path: 'data/youtube/outlier-frames', label: '연출 캡처 참고', optional: true},
     ],
     dataOutputs: [],
     refsAndRules: [
@@ -379,7 +375,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     scripts: [
       {path: 'scripts/blog/write-tech-post.mjs', label: '초안 작성'},
       {path: 'scripts/blog/benchmark-summary.mjs', label: '상위 글 벤치마크 요약 연결'},
-      {path: 'scripts/keyword-triage.mjs', label: '글쓰기 전 0.1초 방화벽(실호출 가동 중)'},
+      {path: 'scripts/pillar1-keywords.mjs', label: '기둥 1 · 가전블로그 키워드 연결'},
       {path: 'scripts/blog/hero-image.mjs', label: '대표 이미지 생성'},
       {path: 'scripts/blog/hero-stage.mjs', label: '대표 이미지 합성'},
       {path: 'scripts/blog/coupang-partners.mjs', label: '쿠팡 링크·대가 문구'},
@@ -512,7 +508,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     dataInputs: [
       {path: 'data/youtube/catalog.json', label: '유튜브 영상 목록'},
       {path: 'data/blog/english-posts.json', label: '기존 영어 블로그 글'},
-      {path: 'data/youtube/keyword-triage.json', label: '키워드 3칸 분류·교차검증'},
+      {path: 'data/keywords/pillar1-keywords.json', label: '기둥 1 · 영어블로그 키워드'},
       {path: 'data/blog/english-search-console.json', label: '영어 블로그 구글 실측', optional: true},
     ],
     dataOutputs: [
@@ -546,7 +542,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/blog/english-theme.css', label: '영어 블로그 테마', optional: true},
     ],
     scripts: [
-      {path: 'scripts/keyword-triage.mjs', label: '글쓰기 전 0.1초 방화벽(실호출 가동 중)'},
+      {path: 'scripts/pillar1-keywords.mjs', label: '기둥 1 · 영어블로그 키워드 연결'},
       {path: 'scripts/blog/hero-image.mjs', label: '대표 이미지 생성'},
       {path: 'scripts/blog/hero-stage.mjs', label: '대표 이미지 합성'},
     ],
@@ -617,8 +613,8 @@ export const WORKFLOW_STAGES = Object.freeze([
     approval: '승인 대기(approved: false) 상태로 보관함에 저장',
     skills: [],
     dataInputs: [
-      {path: 'data/youtube/audience-dna.json', label: '시청자 고민 소재', optional: true},
-      {path: 'data/youtube/keyword-triage.json', label: '새 인접 주제 시험 후보 (예정)', optional: true},
+      {path: 'data/youtube/competitor-hub-v2/audience-needs.json', label: '시청자 고민 소재', optional: true},
+      {path: 'data/keywords/pillar1-keywords.json', label: '기둥 1 · 3채널 키워드', optional: true},
     ],
     dataOutputs: [
       {path: 'data/youtube/community-posts.json', label: '커뮤니티 독립 보관함'},
@@ -1275,13 +1271,12 @@ export async function scanWorkflowState(projectDir, {now = new Date()} = {}) {
 
   const pcRaw = readJsonSafe(join(dataYtDir, 'packaging-cases.json'), null);
   const engRaw = readJsonSafe(join(blogDir, 'english-posts.json'), []);
-  const reportsDir = join(dataYtDir, 'outlier-reports');
   const p2Ledger = readJsonSafe(join(dataYtDir, 'competitor-hub-v2', 'ledger.json'), null);
   const p2Analyzed = Object.values(p2Ledger?.entries || {}).filter((e) => e?.status === 'analyzed').length;
   const researchStats = {
     packagingCases: Array.isArray(pcRaw) ? pcRaw.length : (Array.isArray(pcRaw?.cases) ? pcRaw.cases.length : 0),
     englishPosts: Array.isArray(engRaw) ? engRaw.length : 0,
-    outlierReports: existsSync(reportsDir) ? readdirSync(reportsDir).filter((n) => n.endsWith('.json')).length : 0,
+    outlierReports: p2Analyzed,
     pillar2Analyzed: p2Analyzed,
   };
 
@@ -1524,7 +1519,7 @@ export function renderMermaidResearchSynergy(state) {
     '    BE_SRC --> BE_POST',
     '  end',
     '  subgraph CM_R["4. 커뮤니티 (3초 참여 놀이터)"]',
-    '    CM_IN["시청자 고민(audience-dna) + 새 영상 퀴즈"]',
+    '    CM_IN["시청자 고민(경쟁 허브) + 새 영상 퀴즈"]',
     '    CM_FB["조건부 되먹임: 0건 숨김 · 반응 시 기획서 자동 반영"]',
     '    CM_IN --> CM_FB',
     '  end',
@@ -1548,7 +1543,7 @@ export function renderResearchSynergyMindmap(state) {
     `## 1. 유튜브 (피드 클릭 1순위 · 문구 규칙은 12/14 실측까지 동결)`,
     `- 🟢 기둥 1 · 키워드·롱테일 입구: 네이버 연관어·월 검색량 + 구글·유튜브·네이버(로그아웃 크롬) 자동완성 통합 (\`data/keywords/pillar1-keywords.json\`)`,
     `- 🟢 기둥 2 · 경쟁 통합 허브 v2 (${p2Label}): 1시 공식 API(배수 3배↑+저배수 대조 자동) + 아침 브리핑 '조사탭 데이터 보충' 크롬 제미나이 링크 투입 투트랙 (\`data/youtube/competitor-hub-v2/ledger.json\`)`,
-    `- 🟢 아웃라이어 리포트 ${repLabel}: 교육 45편 보존 · 비교육 49편 정리 (\`data/youtube/outlier-reports\`)`,
+    `- 🟢 핵심 알짜 이관 완료: 옛 45편 중 3배↑ 핵심 영상·시청자 고민 105건 통합 보존 (\`data/youtube/competitor-hub-v2/audience-needs.json\`)`,
     `- 🟢 이웃 분야 사례집 ${caseLabel}: 한국 15+해외 5 (\`data/youtube/packaging-cases.json\`)`,
     `- 🟢 기획 전 0.1초 방화벽(22절 신선도 + 기출 중복 59건 자동 점검) · 소재 후보 4가지 통과 검증 가동`,
     `- 🟡 연결 예정: 7일 성과→수확/휴식 자동 전환 · 주제 검색 소량 검증`,
@@ -1563,7 +1558,7 @@ export function renderResearchSynergyMindmap(state) {
     `- 🟢 구글 서치 콘솔 실측 매일 루프 자동 수집 연결 완료 (\`data/blog/english-search-console.json\`)`,
     `- 🟡 연결 예정: 글쓰기 전 0.1초 방화벽 호출 + 검색 터진 주제 유튜브 역제안`,
     `## 4. 유튜브 커뮤니티 (3초 참여 놀이터)`,
-    `- 🟢 시청자 고민 소재 (\`data/youtube/audience-dna.json\`) + 독립 보관함 (\`data/youtube/community-posts.json\`)`,
+    `- 🟢 시청자 고민 소재 (\`data/youtube/competitor-hub-v2/audience-needs.json\`) + 독립 보관함 (\`data/youtube/community-posts.json\`)`,
     `- 🟢 투표·댓글 반응 조건부 되먹임 연결 완료(0건 숨김 · 반응 시 기획 출발 노트 자동 표시)`,
   ];
   return `${lines.join('\n')}\n`;

@@ -32,6 +32,7 @@ import {collectSearchConsole} from './search-console.mjs';
 import {collectCoupangReports} from './coupang-reports.mjs';
 import {syncPaths} from '../loop-data-sync.mjs';
 import {safePull} from '../safe-pull.mjs';
+import {getPillar1ChannelKeywords} from '../pillar1-keywords.mjs';
 
 export const WRITING_WEEKDAYS = [1, 3, 5]; // allow-literal: 설계 6-2 처음 4주 주 3편 가설
 export const MAX_CONSECUTIVE_REJECTS = 3; // allow-literal: 설계 6-7
@@ -512,7 +513,8 @@ export async function runTechOnce({
       }
       const exe = d.resolveClaudeExe();
       const recentBriefs = posts.slice(-5).map((p) => p?.hero?.brief).filter(Boolean); // allow-literal: 설계 C절 최근 설계도 5개
-      const prompt = await d.buildWriterPrompt(topic, {posts, draftPath: relDraftPath, recentBriefs, now, projectDir});
+      const pillar1Context = (d.getPillar1ChannelKeywords || getPillar1ChannelKeywords)(projectDir, '가전블로그');
+      const prompt = await d.buildWriterPrompt(topic, {posts, draftPath: relDraftPath, recentBriefs, pillar1Context, now, projectDir});
       const writerRes = await d.runWriter({exe, prompt, draftPath: absDraftPath, cwd: projectDir, logPath: await writerLogPath(projectDir, date, topicId)});
       if (!writerRes?.ok) {
         return recordAndReturn({

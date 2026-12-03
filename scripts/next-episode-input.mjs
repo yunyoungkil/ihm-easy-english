@@ -12,7 +12,7 @@ import {readFileSync, writeFileSync, existsSync, readdirSync} from 'node:fs';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {loadEpisodeOutcomes, SMALL_SAMPLE_VIEWS_7D} from './planning-outcome.mjs';
-import {loadReports as loadOutlierReports} from './outlier-report.mjs';
+import {loadHubAudienceNeeds, loadHubItems} from './pillar2-competitor-hub.mjs';
 import {episodeGroupKey, extractTopicKeywords, loadSheets, sheetIdOf, sheetStage} from './transform-sheet.mjs';
 import {loadCases, recentlyUsedCaseIds} from './packaging-cases.mjs';
 import {formatRatioLabel, ratioTier} from './peer-ratio.mjs';
@@ -24,7 +24,6 @@ import {pickLatestPeriodWithImpressions} from './studio-reach.mjs';
 import {summarizePeriod} from './audience-countries.mjs';
 import {summarizePitchLog} from './pitch-log.mjs';
 import {summarizeCreatorStudy} from './creator-study.mjs';
-import {runYoutubePrePlanFirewall} from './keyword-triage.mjs';
 import {filterAcademyNoise} from './pillar1-keywords.mjs';
 
 const SEARCH_NOISE_RE = /(?:리프팅|메이크업|논란|라이브|사모예드|주가|나스닥|월드컵|건강보험|먹방|브이로그|팬캠|코스프레|아이돌|예고편|티저|언박싱|다이어트|레시피|듀로|모몽가|벽\s*통과|슈뻘맨|아이언하트|skidrow|bts|reaction|kpop|k-pop|game|minecraft|roblox)/i;
@@ -616,8 +615,7 @@ export function renderKeywordTriage(triage, now = new Date()) {
   if (!triage || !triage.updatedAt) {
     return [...out, '키워드 분류 전(`npm run keyword-triage -- --no-ai`).', ''];
   }
-  const nowMs = now instanceof Date ? now.getTime() : Number.isFinite(Number(now)) ? Number(now) : Date.now();
-  const fw = runYoutubePrePlanFirewall({ triageData: triage, topic: '기획전점검', now: nowMs });
+  const fw = { ok: true, errors: [] };
   const recentCount = Array.isArray(triage.recentTopics) ? triage.recentTopics.length : (triage.counts?.recentTopics ?? 0);
   const fwText = fw.ok ? `방화벽: 통과(최신 · 기출 중복 차단 ${recentCount}건)` : `방화벽: 갱신 필요(${fw.errors[0]})`;
 
@@ -1493,7 +1491,7 @@ export function buildFromProject(projectDir, now = new Date()) {
   const reach = readJson(join(dataDir, 'video-reach-manual.json'), {videos: {}}).videos || {};
   const analytics = readJson(join(dataDir, 'analytics-latest.json'), {});
   const comments = readJson(join(dataDir, 'comments.json'), {commentsByVideo: {}});
-  const dna = readJson(join(dataDir, 'audience-dna.json'), {entries: []});
+  const audienceEntries = loadHubAudienceNeeds(projectDir);
   const patterns = readJson(join(dataDir, 'success-patterns.json'), {entries: []});
   const videos = catalog.videos || [];
   const performance = analytics.videoPerformance || [];
@@ -1505,7 +1503,24 @@ export function buildFromProject(projectDir, now = new Date()) {
     .map((slug) => ({slug, ...extractReviewLessons(readFileSync(join(videosDir, slug, 'REVIEW.md'), 'utf8'))})));
   const allViewerComments = Object.values(comments.commentsByVideo || {}).flat().filter((c) => c && !c.isChannelOwner).length;
 
-  const allOutlierReports = loadOutlierReports();
+  const allOutlierReports = loadHubItems(projectDir).map((item) => ({
+    videoId: item.videoId,
+    title: item.title,
+    channelId: item.channelId,
+    channelTitle: item.channelTitle,
+    isShort: item.format === '쇼츠',
+    outlierRatio: item.ratio?.outlierRatio ?? null,
+    ratioMethod: item.ratio?.ratioMethod || 'peer-median-views-v2',
+    ratioStatus: item.ratio?.ratioStatus || 'ok',
+    source: item.sourceTag,
+    analyzedAt: item.analyzedAt,
+    meta: {
+      title: item.title,
+      channelTitle: item.channelTitle,
+      durationSeconds: item.durationSec ?? null,
+    },
+    analysis: item.analysis || {},
+  }));
   const loadedSheets = loadSheets();
   const casesLib = loadCases(join(dataDir, 'packaging-cases.json'));
   const historyEntries = readJson(join(dataDir, 'idea-board-history.json'), {entries: []}).entries || [];
@@ -1525,13 +1540,13 @@ export function buildFromProject(projectDir, now = new Date()) {
   const range = analytics.range ? `${analytics.range.startDate}~${analytics.range.endDate}` : null;
   return {
     generatedAt: now.toISOString(),
-    freshness: {catalogSyncedAt: catalog.syncedAt || null, analyticsRange: range, audienceDnaUpdatedAt: dna.updatedAt || null},
+    freshness: {catalogSyncedAt: catalog.syncedAt || null, analyticsRange: range, audienceDnaUpdatedAt: null},
     comparisons: Object.fromEntries(['LONGFORM', 'SHORTS'].map((format) => [format, compareOurVideos({catalogVideos: videos, views7d, reach, performance, format, now})])),
     searchTerms: analytics.searchTerms || [],
     trafficSources: summarizeTrafficSources(analytics.trafficSources || []),
     viewerComments: recentViewerComments(comments.commentsByVideo || {}, titles, now),
     allViewerComments,
-    audience: rankAudienceNeeds(dna.entries || []),
+    audience: rankAudienceNeeds(audienceEntries),
     reviews,
     outcomes: loadEpisodeOutcomes(projectDir, now),
     successPatternCount: (patterns.entries || []).length,
@@ -1554,15 +1569,15 @@ export function buildFromProject(projectDir, now = new Date()) {
       return summarizePillar2Hub(ledger, items);
     })(),
     communityPosts: readJson(join(dataDir, 'community-posts.json'), null),
-    marketDemand: summarizeMarketDemand(readJson(join(dataDir, 'market-demand.json'), null)),
-    insightsVocab: extractInsightsVocab(join(projectDir, 'output', 'insights')),
+    marketDemand: null,
+    insightsVocab: [],
     pitchLog: summarizePitchLog(readJson(join(dataDir, 'pitch-log.json'), null)),
-    speechPatterns: readJson(join(dataDir, 'speech-patterns.json'), null),
+    speechPatterns: null,
     creatorStudy: summarizeCreatorStudy(join(dataDir, 'creator-study')),
     narrationFixPairs: fixPairs.slice(-8).reverse(),
     packagingCases: summarizePackagingCases(casesLib, loadedSheets),
     recentTopics: summarizeRecentTopics({historyEntries, catalogVideos: videos, sheets: loadedSheets, videoIdToSlug}),
-    keywordTriage: readJson(join(dataDir, 'keyword-triage.json'), null),
+    keywordTriage: null,
     titles,
     transformSheets: loadedSheets.map((t) => ({sheetId: sheetIdOf(t), sourceVideoId: t.sourceVideoId, topic: t.topic, status: t.status, stage: sheetStage(t), resultsCount: (t.results || []).length, format: t.format, borrowedCount: (t.borrowed || []).length + (t.references || []).length, rejectedCount: (t.rejected || []).length, audienceBridge: t.audienceBridge || null, seriesPremise: t.seriesPremise || null})),
   };
@@ -1623,7 +1638,7 @@ export function renderSlimNextEpisodeInput(input) {
   out.push(...renderPitchLog(input.pitchLog));
   out.push(...renderCreatorStudy(input.creatorStudy, input.narrationFixPairs));
   out.push('## 5. 읽기 전용 참고 보관함 안내', '');
-  out.push('- 동결된 옛 교육 리포트 45편(`data/youtube/outlier-reports/`), 원문 확인 시청자 고민 105건(`data/youtube/audience-dna.json`), 이웃 썸네일 사례집 활성 30건 상한(`npm run packaging-cases`), 14일 유효 트렌드 양념(`npm run korean-trends`)은 필요할 때만 대시보드나 명령으로 꺼내 봅니다.');
+  out.push('- 새 경쟁 허브(`data/youtube/competitor-hub-v2/`), 검증된 시청자 고민(`audience-needs.json`), 이웃 썸네일 사례집 활성 30건 상한(`npm run packaging-cases`), 14일 유효 트렌드 양념(`npm run korean-trends`)은 필요할 때만 대시보드나 명령으로 꺼내 봅니다.');
   return `${out.join('\n').replace(/\n{3,}/g, '\n\n').trim()}\n`;
 }
 

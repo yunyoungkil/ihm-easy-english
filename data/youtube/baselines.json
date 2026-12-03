@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "computedAt": "2026-12-02T16:20:44.814Z",
+  "computedAt": "2026-12-03T11:33:31.041Z",
   "formats": {
     "SHORTS": {
       "metrics": {
@@ -21,6 +21,14 @@
             "value": 2619,
             "views": 2619
           },
+          "recent90dChampion": {
+            "videoId": "ogCglr1VNYE",
+            "title": "이 네 단어, 한글로 쓰면 전부 '풀'입니다 #영어발음 #shorts",
+            "publishedAt": "2026-11-14T11:00:32Z",
+            "durationSeconds": 43,
+            "value": 1286,
+            "views": 1286
+          },
           "promoteAbove": 2983.6418563922944,
           "lowSample": false,
           "sampleNote": null,
@@ -37,6 +45,14 @@
           "spreadRatio": 1.1333333333333333,
           "promoteRule": "비율",
           "champion": {
+            "videoId": "Ng6amm9qFrI",
+            "title": "초콜릿 영어 발음, 빨리 말하면 가운데 소리가 거의 안 들려요 (아는 단어 5개)",
+            "publishedAt": "2026-11-18T11:00:35Z",
+            "durationSeconds": 72,
+            "value": 44,
+            "views": 1281
+          },
+          "recent90dChampion": {
             "videoId": "Ng6amm9qFrI",
             "title": "초콜릿 영어 발음, 빨리 말하면 가운데 소리가 거의 안 들려요 (아는 단어 5개)",
             "publishedAt": "2026-11-18T11:00:35Z",
@@ -67,6 +83,14 @@
             "value": 10,
             "views": 1647
           },
+          "recent90dChampion": {
+            "videoId": "Ng6amm9qFrI",
+            "title": "초콜릿 영어 발음, 빨리 말하면 가운데 소리가 거의 안 들려요 (아는 단어 5개)",
+            "publishedAt": "2026-11-18T11:00:35Z",
+            "durationSeconds": 72,
+            "value": 5,
+            "views": 1281
+          },
           "promoteAbove": 30,
           "lowSample": false,
           "sampleNote": null,
@@ -85,6 +109,15 @@
           "lower": 33.64,
           "approxNote": "공개 7일 값이 아니라 첫 7일을 온전히 포함한 스튜디오 28일·90일 기간 값(가설)",
           "champion": {
+            "videoId": "ogCglr1VNYE",
+            "title": "이 네 단어, 한글로 쓰면 전부 '풀'입니다 #영어발음 #shorts",
+            "publishedAt": "2026-11-14T11:00:32Z",
+            "durationSeconds": 43,
+            "value": 48.55,
+            "views": 1287,
+            "period": "4_weeks"
+          },
+          "recent90dChampion": {
             "videoId": "ogCglr1VNYE",
             "title": "이 네 단어, 한글로 쓰면 전부 '풀'입니다 #영어발음 #shorts",
             "publishedAt": "2026-11-14T11:00:32Z",
@@ -1290,6 +1323,14 @@
             "value": 46,
             "views": 46
           },
+          "recent90dChampion": {
+            "videoId": "ROks87qezuU",
+            "title": "여태 스펠링 다 읽으셨나요? K, B, W 소리 안 나는 진짜 이유 | 묵음 파닉스",
+            "publishedAt": "2026-09-24T11:00:13Z",
+            "durationSeconds": 415,
+            "value": 46,
+            "views": 46
+          },
           "promoteAbove": 72.28571428571428,
           "lowSample": true,
           "sampleNote": "표본 작음: 기준 영상의 첫 7일 조회가 46회로 100회 미만 — 참고용(가설)",
@@ -1320,6 +1361,14 @@
             "value": 272,
             "views": 8
           },
+          "recent90dChampion": {
+            "videoId": "8Ul_lkCkUCI",
+            "title": "외국인 앞에서 \"배불러요\" 했는데 '바보'로 들리는 아찔한 이유",
+            "publishedAt": "2026-11-12T14:00:25Z",
+            "durationSeconds": 781,
+            "value": 272,
+            "views": 8
+          },
           "promoteAbove": 453.33333333333337,
           "lowSample": true,
           "sampleNote": "표본 작음: 기준 영상의 첫 7일 조회가 8회로 100회 미만 — 참고용(가설)",
@@ -1343,6 +1392,14 @@
             "value": 1,
             "views": 7
           },
+          "recent90dChampion": {
+            "videoId": "a4E6XlTbTW0",
+            "title": "영어 -S 끝소리 3가지, 이것만 알면 귀가 뚫립니다 | 24단어 반복 듣기",
+            "publishedAt": "2026-11-19T14:00:23Z",
+            "durationSeconds": 500,
+            "value": 1,
+            "views": 7
+          },
           "promoteAbove": 1,
           "lowSample": true,
           "sampleNote": "표본 작음: 기준 영상의 첫 7일 조회가 7회로 100회 미만 — 참고용(가설)",
@@ -1359,6 +1416,17 @@
           "spreadRatio": 2.9574468085106385,
           "promoteRule": "비율",
           "champion": {
+            "videoId": "UDwLERu-Tu8",
+            "title": "미드에서 Right와 Light가 다르게 들렸던 진짜 이유 | 영어 R L 발음",
+            "publishedAt": "2026-11-16T14:00:08Z",
+            "durationSeconds": 745,
+            "value": 1884,
+            "views": 1884,
+            "impressions": 1884,
+            "clicks": 14,
+            "abTest": null
+          },
+          "recent90dChampion": {
             "videoId": "UDwLERu-Tu8",
             "title": "미드에서 Right와 Light가 다르게 들렸던 진짜 이유 | 영어 R L 발음",
             "publishedAt": "2026-11-16T14:00:08Z",
@@ -1394,6 +1462,17 @@
           "spreadRatio": 1.5341246290801187,
           "promoteRule": "비율",
           "champion": {
+            "videoId": "ROks87qezuU",
+            "title": "여태 스펠링 다 읽으셨나요? K, B, W 소리 안 나는 진짜 이유 | 묵음 파닉스",
+            "publishedAt": "2026-09-24T11:00:13Z",
+            "durationSeconds": 415,
+            "value": 6.43,
+            "views": 140,
+            "impressions": 140,
+            "clicks": 9,
+            "abTest": "completed"
+          },
+          "recent90dChampion": {
             "videoId": "ROks87qezuU",
             "title": "여태 스펠링 다 읽으셨나요? K, B, W 소리 안 나는 진짜 이유 | 묵음 파닉스",
             "publishedAt": "2026-09-24T11:00:13Z",

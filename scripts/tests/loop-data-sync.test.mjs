@@ -22,7 +22,6 @@ function setup() {
   git(seed, 'config', 'user.email', 't@t'); git(seed, 'config', 'user.name', 't');
   write(seed, '.gitignore', 'data/youtube/outlier-frames/\n');
   write(seed, 'data/youtube/catalog.json', '{"v":1}\n');
-  write(seed, 'data/youtube/outlier-comments/old.json', '{"old":1}\n');
   write(seed, 'src.mjs', 'export const a = 1;\n');
   git(seed, 'add', '-A'); git(seed, 'commit', '-m', 'seed');
   git(seed, 'remote', 'add', 'origin', remote); git(seed, 'push', '-u', 'origin', 'main');
@@ -35,21 +34,21 @@ function setup() {
   return {remote, a: clone('pcA'), b: clone('pcB')};
 }
 
-test('담당 PC가 데이터를 올리고, 코드·무시 파일·은퇴 예정 폴더는 올리지 않는다', async () => {
+test('담당 PC가 데이터를 올리고, 코드·무시 파일은 올리지 않는다', async () => {
   const {remote, a} = setup();
   write(a, 'data/youtube/catalog.json', '{"v":2}\n');               // 수정
   write(a, 'data/youtube/retention/new.json', '{"points":[]}\n');    // 새 파일
+  write(a, 'data/keywords/pillar1-keywords.json', '{"seeds":[]}\n'); // 새 기둥 1
   write(a, 'data/youtube/outlier-frames/f.jpg', 'x');                // 무시됨
-  write(a, 'data/youtube/outlier-comments/new.json', '{"new":1}\n'); // 은퇴 예정
   write(a, 'src.mjs', 'export const a = 2;\n');                      // 코드
   const r = await syncData({projectDir: a, now: new Date('2026-11-16T00:00:00Z'), thisHost: 'PC-A'});
   assert.equal(r.pushed, true);
-  assert.equal(r.committed, 3, '수정 1 + 새 파일 1 + 담당 PC 파일 1');
+  assert.equal(r.committed, 4, '수정 1 + 새 파일 2 + 담당 PC 파일 1');
   const files = git(remote, 'ls-tree', '-r', '--name-only', 'main').split('\n');
   assert.ok(files.includes('data/youtube/retention/new.json'));
+  assert.ok(files.includes('data/keywords/pillar1-keywords.json'));
   assert.ok(files.includes('data/loop-host.json'));
   assert.ok(!files.includes('data/youtube/outlier-frames/f.jpg'));
-  assert.ok(!files.includes('data/youtube/outlier-comments/new.json'));
   assert.equal(git(remote, 'show', 'main:src.mjs'), 'export const a = 1;', '코드는 올라가지 않았다');
   assert.match(git(a, 'status', '--porcelain'), /src\.mjs/, '코드 변경은 그대로 남아 있다');
   assert.equal(readHost(a), 'PC-A');

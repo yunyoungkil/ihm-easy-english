@@ -15,19 +15,17 @@ import {promisify} from 'node:util';
 
 const execFileAsync = promisify(execFile);
 
-/** 올릴 데이터. 은퇴 예정인 예전 댓글·대본 리포트와 PC 전용 파일(.gitignore)은 뺀다. */
+/** 올릴 데이터(새 기둥 1·2 포함, PC 전용 .gitignore 파일은 자동 제외). */
 export const SYNC_INCLUDE = [
   'data/youtube',
+  'data/keywords',
   'data/blog',
   'data/loop-host.json',
   'output/upload-packages/*/status.json',
   'output/upload-packages/*/shorts-status.json',
 ];
-export const SYNC_EXCLUDE = [
-  ':(exclude)data/youtube/outlier-comments',
-  ':(exclude)data/youtube/script-insights',
-];
-export const SYNC_PATHSPECS = [...SYNC_INCLUDE, ...SYNC_EXCLUDE];
+export const SYNC_EXCLUDE = [];
+export const SYNC_PATHSPECS = [...SYNC_INCLUDE];
 
 export const hostFilePath = (projectDir) => join(projectDir, 'data', 'loop-host.json');
 

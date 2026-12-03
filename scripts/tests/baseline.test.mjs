@@ -328,3 +328,20 @@ test('실제 데이터: 빈 조회 의심으로 잡힌 영상은 모두 평균 �
     }
   }
 });
+
+test('recent90dChampion: 전체 최고(champion)와 별도로 최근 90일 내 최고 기록을 함께 계산한다', () => {
+  const DAYS = 86400000; // allow-literal: 하루(ms), 시험용
+  const now = new Date('2026-12-03T00:00:00Z');
+  const catalog = [
+    {videoId: 'old_champ', title: '옛 최고', publishedAt: new Date(now.getTime() - 120 * DAYS).toISOString(), format: 'SHORTS', durationSeconds: 30},
+    {videoId: 'rec_1', title: '최근1', publishedAt: new Date(now.getTime() - 30 * DAYS).toISOString(), format: 'SHORTS', durationSeconds: 30},
+    {videoId: 'rec_2', title: '최근2', publishedAt: new Date(now.getTime() - 10 * DAYS).toISOString(), format: 'SHORTS', durationSeconds: 30},
+  ];
+  const views7d = {old_champ: {views7d: 5000}, rec_1: {views7d: 1200}, rec_2: {views7d: 800}};
+  const lifetime = {old_champ: f7(5000, 20, 10), rec_1: f7(1200, 18, 3), rec_2: f7(800, 15, 2)};
+  const b = computeBaselines({catalog, views7d, lifetime, now});
+  const m = b.formats.SHORTS.metrics.views7d;
+  assert.equal(m.champion.videoId, 'old_champ');
+  assert.equal(m.recent90dChampion.videoId, 'rec_1');
+  assert.equal(m.recent90dChampion.value, 1200);
+});

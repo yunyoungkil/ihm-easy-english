@@ -66,18 +66,6 @@ export function checkLoopHealth({
   }
   if (episodesMissingInputRef.length) add('brief-input', `BRIEF.md 기획 근거에 "다음 기획 입력" 인용이 없는 새 편: ${episodesMissingInputRef.join(', ')}`);
 
-  // 스튜디오 조사 목록 수집(2026-11-14 설계 2절). 파일이 아직 없으면(첫 수집 전) 고장으로 치지 않는다.
-  if (studioResearch) {
-    if (ageMs(studioResearch.updatedAt, now) > RESEARCH_LIMIT_DAYS * D) add('research-stale', `스튜디오 조사 목록 후보(studio-research.json)가 ${RESEARCH_LIMIT_DAYS}일 넘게 갱신되지 않았다(npm run studio-research)`);
-    const runs = Array.isArray(studioResearch.runs) ? studioResearch.runs : [];
-    const thin = ['LONGFORM', 'SHORTS'].filter((format) => {
-      const days = [...new Set(runs.filter((r) => r.format === format).map((r) => r.date))].sort().slice(-RESEARCH_LIMIT_DAYS);
-      if (days.length < RESEARCH_LIMIT_DAYS) return false;
-      return days.every((d) => runs.filter((r) => r.format === format && r.date === d).every((r) => !(r.passed > 0)));
-    });
-    if (thin.length) add('research-thin', `스튜디오 조사 목록에서 ${thin.join('·')} 통과 후보가 ${RESEARCH_LIMIT_DAYS}일 연속 0편이다(화면이 바뀌었는지 확인)`);
-  }
-
   return {ok: problems.length === 0, problems, lastLoopAt: dailyLoop?.finishedAt || null};
 }
 
@@ -116,8 +104,8 @@ export function loadLoopHealth(projectDir, now = new Date(), {scheduledLoopEnabl
     episodesMissingSources,
     nextInputGeneratedAt,
     episodesMissingInputRef,
-    studioResearch: readJson(join(dataDir, 'studio-research.json'), null),
-    oldReportFiles: ['outlier-comments', 'script-insights'].reduce((n, dir) => n + (existsSync(join(dataDir, dir)) ? readdirSync(join(dataDir, dir)).length : 0), 0),
+    studioResearch: null,
+    oldReportFiles: 0,
     scheduledLoopEnabled,
   });
 }
@@ -145,22 +133,6 @@ export function collectWorkflowSignals({
   }
 
   const candidates = [];
-  if (studioResearch) {
-    const okDays = [...new Set((studioResearch.runs || []).map((r) => r.date).filter(Boolean))].length;
-    const candCount = Object.keys(studioResearch.candidates || {}).length;
-    const researchReports = outlierReports.filter((r) => r?.source === 'studio-research').length;
-    if (okDays > 0) {
-      const stage3Ready = okDays >= 12 && researchReports >= 20;
-      candidates.push({
-        area: '조사 데이터 2단계 관찰',
-        severity: 'upgrade',
-        finding: `스튜디오 조사 2단계(조사 후보 우선 선정) 운영 중 — 수집 ${okDays}일치 · 유효 후보 ${candCount}편 · 조사 출처 리포트 ${researchReports}/20편`,
-        proposal: stage3Ready
-          ? '설계 조건(12일+ 수집 · 조사 리포트 20편+) 충족 — 대표님 재확인 후 3단계(구 손입력 목록 정리) 착수'
-          : '2단계 14일 관찰(조사 출처 리포트 20편·수집 12일+)을 쌓으며 조사 후보 품질과 API v2 배수 충실도를 확인',
-      });
-    }
-  }
 
   if (outlierReports.length) {
     const legacy = outlierReports.filter((r) => r?.ratioMethod == null).length;
@@ -186,37 +158,15 @@ export function collectWorkflowSignals({
     });
   }
 
-  if (!koreanTrends) {
-    candidates.push({
-      area: '국내·해외 트렌드 레이더',
-      severity: 'upgrade',
-      finding: '트렌드 파일(data/youtube/korean-trends.json)이 아직 수집되지 않아 기회 포착 레이더가 비어 있음',
-      proposal: 'npm run korean-trends 실행으로 Google Trends KR + YouTube KR + 해외 한국 콘텐츠(14일 누적)를 수집해 next-episode-input 13절에 연결',
-    });
-  } else {
+  // 국내 트렌드는 매일 루프에서 분리(2026-12-03): 파일이 있을 때만 14일 초과 노후 여부만 부드럽게 알린다.
+  if (koreanTrends) {
     const trendAge = koreanTrends.collectedAt ? ageMs(koreanTrends.collectedAt, now) : null;
-    if (trendAge !== null && trendAge > LIMITS.trendHours * H) {
+    if (trendAge !== null && trendAge > 14 * D) {
       candidates.push({
         area: '국내·해외 트렌드 레이더',
         severity: 'upgrade',
-        finding: `트렌드 데이터(korean-trends.json)가 ${Math.round(trendAge / H)}시간째 갱신되지 않음`,
-        proposal: 'npm run korean-trends 실행 또는 매일 루프 koreanTrends 단계 상태를 확인',
-      });
-    }
-    const gt = koreanTrends.sources?.googleTrendsKr;
-    const yt = koreanTrends.sources?.youtubePopularKr;
-    const ov = koreanTrends.sources?.overseasKoreanYt;
-    if (gt?.ok === false || yt?.ok === false || ov?.ok === false) {
-      const broken = [
-        gt?.ok === false ? `Google Trends(${gt.error || '오류'})` : null,
-        yt?.ok === false ? `YouTube KR(${yt.error || '오류'})` : null,
-        ov?.ok === false ? `해외 한국 콘텐츠(${ov.error || '오류'})` : null,
-      ].filter(Boolean).join(', ');
-      candidates.push({
-        area: '국내·해외 트렌드 레이더',
-        severity: 'upgrade',
-        finding: `트렌드 소스 일부 실패(${broken}) — 이전 수집 데이터로 임시 유지 중`,
-        proposal: '실패 소스 응답·API 키 상태를 점검해 모든 소스가 최신으로 갱신되도록 복구',
+        finding: `트렌드 데이터(korean-trends.json)가 ${Math.round(trendAge / D)}일째 갱신되지 않음`,
+        proposal: '필요 시 npm run korean-trends 실행으로 최신화 확인',
       });
     }
   }

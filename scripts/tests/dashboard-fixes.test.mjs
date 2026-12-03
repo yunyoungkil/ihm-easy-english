@@ -6,7 +6,6 @@ import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {pickLatestPeriod, toStoredCtr} from '../studio-reach.mjs';
 import {isDiagnosable} from '../matrix-diagnosis.mjs';
-import {aiAnalysisFailed} from '../analyze-outlier-comments.mjs';
 import {createKeyedDebouncer} from '../studio-auto-ingest.mjs';
 
 // 3번: Studio 내보내기에서 CTR 칸이 비면 0이 아니라 "없음"으로 남긴다.
@@ -54,14 +53,6 @@ test('확정된 Q1~Q4 영상만 AI 처방 대상이다', () => {
   }
   assert.equal(isDiagnosable({quadrant: 'Q4', isVerified: false}), false);
   assert.equal(isDiagnosable(null), false);
-});
-
-// 6번: 키도 있고 댓글도 있는데 AI 결과가 없으면 실패다. 키가 없거나 댓글이 없으면 원래 AI를 부르지 않는다.
-test('AI를 불렀는데 결과가 없으면 실패로 본다', () => {
-  assert.equal(aiAnalysisFailed({hasGeminiKey: true, commentsCount: 40, aiInsights: null}), true);
-  assert.equal(aiAnalysisFailed({hasGeminiKey: true, commentsCount: 40, aiInsights: {painPoints: []}}), false);
-  assert.equal(aiAnalysisFailed({hasGeminiKey: false, commentsCount: 40, aiInsights: null}), false);
-  assert.equal(aiAnalysisFailed({hasGeminiKey: true, commentsCount: 0, aiInsights: null}), false);
 });
 
 // 8번: 1초 안에 서로 다른 파일 두 개가 와도 둘 다 처리한다. 같은 파일 이벤트는 한 번만.

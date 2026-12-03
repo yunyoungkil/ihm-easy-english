@@ -404,6 +404,9 @@ const briefingLines = (check, briefing) => {
   lines.push(
     `- 참고(줄로 쓰지 않음, 할 일에 반영): 형식 판정 — ${check.formatPriority?.verdict ?? '없음'} / 밀린 리뷰 — ${reviews.length ? reviews.join(', ') : '없음'} / 업로드 대기 ${(check.backlog || []).length}개 / 표본 — ${sample.median == null ? '노출 기록 없음' : `노출 중앙값 ${sample.median}회`}${sample.small ? '(작은 표본)' : ''}`,
   );
+  lines.push(
+    '- 📌 조사탭 데이터 보충(항상 안내 · 6단계 릴레이): 롱폼 1) `===롱폼=== 주제 검색(수동 키워드) 조사해 주세요((( 기둥1 키워드 )))` → 2) `내 틈새 주제의 실적 우수 동영상` → 3) `최근 업로드 동영상` → 쇼츠 4~6 동일. 한 단계씩 불러 드리면 크롬 제미나이 결과를 복붙해 기둥 2에 누적합니다.',
+  );
   return lines;
 };
 

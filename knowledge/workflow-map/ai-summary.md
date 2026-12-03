@@ -1,8 +1,8 @@
 <!-- 자동 생성 문서: npm run workflow-map (AI 구조 점검·고도화 전용 얇은 요약, 평소 제작 시 미열람) -->
-# AI 워크플로우 연결 요약 (2026-12-03 20:23 KST)
+# AI 워크플로우 연결 요약 (2026-12-03 21:55 KST)
 
 - 단계 요약: 전체 23 / 정상 21 / 점검 필요 0 / 끊김·멈춤 2
-- 반영된 논의 자동 전파: 3건 (연결 단계 19곳)
+- 반영된 논의 자동 전파: 4건 (연결 단계 19곳)
 - 참고자료 요약: 전체 6 / 연결 2 / 메모함 대기 1 / 미연결 3
 - 미참조 스크립트: 20건 / 블로그 미참조 데이터: 1건
 
@@ -10,7 +10,7 @@
 - [broken] B3 (블로그 자동 발행): 블로그 자동 발행 멈춤 (임시 글 1편(lg-membership-points-use-and-convert) 대표님 확인 전까지 무인 실행 일시 대기(2026-12-03))
 - [broken] B4-검수 (주간 3대 경고 점검 (승인 관문)): 멈춤 상태 — 대표님 승인 전 재개 금지
 - [disconnected-ref] public/reference/anthropic_intro.gif, public/reference/blog-benchmarks-2026-11-28, public/reference/analysis_reference/영상편집에 관한 분석 자료
-- [data-map-unused] studio-research-raw.json(없음), outlier-comments/(표시만), script-insights/(표시만), snapshots/(없음), studio-browser-profile/(없음), studio-debug.png(없음)
+- [data-map-unused] snapshots/(없음), studio-browser-profile/(없음), studio-debug.png(없음)
 
 ## 주소 → 핵심 경로 매핑
 - Y1 [ok] 매일 자동 수집 -> `scripts/daily-loop.mjs`, `scripts/keyword-triage.mjs`, `scripts/blog/keyword-volume.mjs`

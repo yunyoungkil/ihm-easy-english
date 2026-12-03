@@ -263,50 +263,29 @@ async function run() {
   });
 
   const latestMarketDemand = readJson(join(dataDir, 'market-demand.json'), {});
-  const {existingCommentIds, existingScriptIds} = loadExistingReportIds(projectDir);
-  const failures = readJson(join(dataDir, 'analysis-failures.json'), {entries: {}}).entries || {};
-  const backfill = decideOutlierBackfill({
-    marketDemand: latestMarketDemand,
-    existingCommentIds,
-    existingScriptIds,
-    failures,
-    now,
-    // 예전 대본·댓글 리포트 자동 생성은 멈춘다(2026-11-12 사용자 결정). 대본·댓글·화면을 한 번에 보는
-    // 합친 아웃라이어 리포트(아래 outlierReports 단계)가 대신하고, 시청자 고민 데이터도 그 리포트가 채운다.
-    // 예전 코드는 합친 리포트가 예전 리포트 영상을 다 따라잡은 뒤 지운다(knowledge/now.md).
-    scriptLimit: 0,
-    commentLimit: 0,
+
+  // 기둥 2(경쟁 허브 v2) 1시 자동 수집(2026-12-03): 기둥 1 유튜브 키워드 순환 + 자체 배수 3배 이상 고배수(+저배수 대조) 선별.
+  // 스튜디오 조사탭+크롬 제미나이 링크 투입(--urls/--text-file)은 아침 브리핑 안내에 따라 대표님이 채팅창으로 보충한다.
+  await step('pillar2Hub', async () => {
+    const {runPillar2Hub, pickDailyPillar1Keywords} = await import('./pillar2-competitor-hub.mjs');
+    const keywords = pickDailyPillar1Keywords(projectDir, now, 2);
+    return runPillar2Hub({keywords, limit: 2, minOutlierRatio: 3, now: new Date()}); // allow-literal: 1시 자동 고배수 선별 최소 배수 기준(3배)
   });
 
-  if (backfill.hasWork) {
-    await step('audience', () => runAudienceBackfillStep(backfill, post));
-  }
-
-  // 스튜디오 조사 목록 수집(2026-11-14 설계 2절): 2단계에서 오늘 모은 후보를 바로 쓰도록 대상 고르기·outlierReports 앞에 둔다.
-  // acquireLock(studio-export.mjs)은 다른 스튜디오 단계처럼 수집 함수 안에서 건다. 크롬 로그인이 풀리면 오류를 던져 loop-step 점검이 알린다.
-  await step('studioResearch', async () => {
-    const {collectStudioResearch} = await import('./studio-research.mjs');
-    const r = await collectStudioResearch({now: new Date()});
-    if (r && r.ok === false) throw new Error(`스튜디오 조사 목록 수집 실패: ${String(r.error || '').slice(0, 200)}`);
-    return r;
-  });
-
-  // 합친 아웃라이어 리포트(2단계 전환 2026-11-20): 스튜디오 조사 후보(롱폼 1 + 쇼츠 1)를 우선 고르고, 한 형식이 비면 손입력 목록으로 채운다.
-  // 실패한 영상은 7일 동안 다시 하지 않는다(Gemini 과부하·한도 같은 일시적 오류는 제외, 다음 날 다시).
+  // 합친 아웃라이어 리포트: 실패한 영상은 7일 동안 다시 하지 않는다(Gemini 과부하·한도 같은 일시적 오류는 제외, 다음 날 다시).
   const {pickReportTargets, pickReportTargetsDetailed, analyzeOutlierVideo, loadReports, reportsPerDay, isTransientReportError, RESEARCH_STAGE} = await import('./outlier-report.mjs');
   const keepSince = now.getTime() - 30 * 86400000;
   report.outlierReportFailures = Object.fromEntries(Object.entries(prevLoop.outlierReportFailures || {}).filter(([, at]) => Date.parse(at) >= keepSince));
   const existingReports = loadReports();
   const existingIds = new Set(existingReports.map((r) => r.videoId));
-  const latestStudioResearch = readJson(join(projectDir, 'data', 'youtube', 'studio-research.json'), null);
   const legacyEligibleIds = pickReportTargets({marketDemand: latestMarketDemand, existingIds, failures: report.outlierReportFailures, now, limit: Infinity});
-  const oldReportIds = new Set([...existingCommentIds, ...existingScriptIds]);
-  report.outlierReportCatchUp = legacyEligibleIds.filter((id) => oldReportIds.has(id)).length;
+  const oldReportIds = new Set();
+  report.outlierReportCatchUp = 0;
   report.researchStage = RESEARCH_STAGE;
   const dailyLimit = reportsPerDay({eligibleIds: legacyEligibleIds, oldReportIds});
   const detailedTargets = pickReportTargetsDetailed({
     marketDemand: latestMarketDemand,
-    research: latestStudioResearch,
+    research: null,
     existingIds,
     existingReports,
     failures: report.outlierReportFailures,
@@ -402,15 +381,6 @@ async function run() {
     const {collect} = await import('./retention-curves.mjs');
     const r = await collect({now: new Date()});
     if (r.failed.length && !r.saved) throw new Error(`이탈 곡선 수집 실패: ${r.failed[0]}`);
-    return r;
-  });
-
-  // 국내 실시간 트렌드(Google Trends KR RSS + YouTube KR 인기 급상승, 하루 1 unit)를 모은다(2026-11-19).
-  // nextInput 바로 앞에 두어 오늘의 한국 트렌드가 다음 기획 입력 13절에 바로 들어가게 한다.
-  await step('koreanTrends', async () => {
-    const {collectKoreanTrends} = await import('./korean-trends.mjs');
-    const r = await collectKoreanTrends({now: new Date(), includeOverseas: false});
-    if (!r.ok) throw new Error(`국내 실시간 트렌드 수집 실패(두 소스 모두 실패): GT=${r.sources?.googleTrendsKr?.error}, YT=${r.sources?.youtubePopularKr?.error}`);
     return r;
   });
 

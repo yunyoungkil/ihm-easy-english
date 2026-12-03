@@ -260,26 +260,49 @@ test('경쟁 영상 풀 요약(2026-11-25): 미사용 리포트를 형식별로 
   assert.ok(md.includes('재사용 금지 하드코딩 없음'));
 });
 
-test('14~17절(2026-11-23): 스튜디오 소형 폭발·키워드 포화도·시청자 날것 어휘·Kill-First 피치 기록이 빈 값과 실값을 정직하게 렌더링한다', async () => {
+test('14~17절(2026-12-03): 기둥 1·2 요약·조건부 커뮤니티 신호·키워드 포화도·시청자 날것 어휘·Kill-First 피치 기록이 빈 값과 실값을 정직하게 렌더링한다', async () => {
   const {
-    summarizeStudioResearch, renderStudioResearch,
+    summarizePillar1Keywords, renderPillar1Keywords,
+    summarizePillar2Hub, renderPillar2Hub,
+    renderCommunitySignals,
     summarizeMarketDemand, renderMarketDemand,
     parseInsightVocabMarkdown, renderInsightsVocab,
     renderPitchLog,
   } = await import('../next-episode-input.mjs');
   const {validatePitchEntry, summarizePitchLog} = await import('../pitch-log.mjs');
 
-  // 14절: 스튜디오 조사 소형 채널 폭발 사례
-  assert.ok(renderStudioResearch(null).join('\n').includes('수집 전'));
-  const srSum = summarizeStudioResearch({
-    updatedAt: '2026-11-22T16:00:00Z',
-    candidates: {
-      s1: {videoId: 's1', format: 'SHORTS', title: '입국신고서 5개 단어', channelTitle: '여행채널', studioFolds: 100, studioSubscribers: 64700, studioViews: 1530000},
-      l1: {videoId: 'l1', format: 'LONGFORM', title: '랩으로 발음 연습', channelTitle: '발음채널', studioFolds: 33, studioSubscribers: 38100, studioViews: 250000},
-    },
+  // 14-A/B절: 기둥 1·2 + 조건부 커뮤니티 반응
+  assert.ok(renderPillar1Keywords(null).join('\n').includes('수집 전'));
+  const p1Sum = summarizePillar1Keywords({
+    updatedAt: '2026-12-03T10:00:00Z',
+    seeds: [{seed: '영어 발음', tag: '유튜브', naverRelatedTop: [{keyword: '영어학원', total: 41710}]}],
   });
-  const srMd = renderStudioResearch(srSum).join('\n');
-  assert.ok(srMd.includes('100배') && srMd.includes('64,700명') && srMd.includes('랩으로 발음 연습'));
+  assert.ok(renderPillar1Keywords(p1Sum).join('\n').includes('영어학원(월 41,710)'));
+  assert.ok(renderPillar2Hub(null).join('\n').includes('수집 전'));
+  const p2Sum = summarizePillar2Hub(
+    {updatedAt: '2026-12-03T10:00:00Z', entries: {v1: {status: 'analyzed'}, v2: {status: 'excluded-non-edu'}}},
+    [{
+      videoId: 'v1', format: '롱폼', title: '랩으로 발음 연습', channelTitle: '발음채널',
+      ratio: {outlierRatio: 11.71}, stats: {viewCount: 193146},
+      analysis: {
+        packaging: {descriptionPattern: {tags: ['#영어발음']}},
+        narration: {evidenceOrAnalogy: {what: '국밥 비유'}, patternBreaks: [{what: '전환어'}]},
+        comments: {
+          painPoints: [{pain: 'material 발음 어려움', quote: '머떠리얼'}],
+          unanswered: [{question: 'What sort of 발음 요청', quote: 'What sort of'}],
+          rawVocabulary: [{word: '메이쁠 씨이뤕'}],
+          sceneToCommentLinks: [{cause: '강조 시연', reaction: '원어민은 저렇게 과장 안 한다는 반론', quote: 'exaggerated'}],
+        },
+      },
+    }],
+  );
+  const p2Md = renderPillar2Hub(p2Sum).join('\n');
+  assert.ok(p2Md.includes('11.71배') && p2Md.includes('랩으로 발음 연습'));
+  assert.ok(p2Md.includes('#영어발음') && p2Md.includes('material 발음 어려움') && p2Md.includes('반론') && p2Md.includes('메이쁠 씨이뤕') && p2Md.includes('국밥 비유'));
+  const slimMd = renderNextEpisodeInput({generatedAt: '2026-12-03T10:00:00Z', pillar2Hub: p2Sum});
+  assert.ok(slimMd.includes('## 0. 기획 출발 요약 — 핵심 6덩어리') && slimMd.includes('material 발음 어려움'));
+  assert.deepEqual(renderCommunitySignals({posts: [{id: 'c1', content: '투표'}]}), []);
+  assert.ok(renderCommunitySignals({posts: [{id: 'c2', content: '투표', reactions: {votes: 12}}]}).join('\n').includes('커뮤니티 반응 신호'));
 
   // 15절: 키워드 포화도 + 미분석 추적 채널 경고
   assert.ok(renderMarketDemand(null).join('\n').includes('수집 전'));

@@ -230,6 +230,12 @@ export function computeBaselines({catalog, views7d, lifetime, studio = {}, studi
       const candidates = packaging ? rows.filter((r) => !emptyView.has(r.videoId)) : rows;
       const pool = candidates.length ? candidates : rows;
       const champion = pool.reduce((best, r) => (!best || r.value > best.value ? r : best), null);
+      const cutoff90dMs = now.getTime() - 90 * 86400000;
+      const recent90dPool = pool.filter((r) => {
+        const ms = Date.parse(r.publishedAt || '');
+        return Number.isFinite(ms) && ms >= cutoff90dMs;
+      });
+      const recent90dChampion = recent90dPool.reduce((best, r) => (!best || r.value > best.value ? r : best), null);
       const excluded = packaging
         ? rows.filter((r) => emptyView.has(r.videoId) && champion && r.value > champion.value).sort((a, b) => b.value - a.value)
           .map((r) => ({videoId: r.videoId, title: r.title, value: r.value, reason: `빈 조회 의심: 평균 시청 ${Number(emptyView.get(r.videoId).avg.toFixed(1))}초, 영상 길이의 ${Number((emptyView.get(r.videoId).ratio * 100).toFixed(1))}%`})) // allow-literal: 비율을 %로
@@ -269,6 +275,7 @@ export function computeBaselines({catalog, views7d, lifetime, studio = {}, studi
         ...(points ? {lower} : {}),
         ...(METRICS[metric].periodApprox ? {approxNote: '공개 7일 값이 아니라 첫 7일을 온전히 포함한 스튜디오 28일·90일 기간 값(가설)'} : {}),
         champion,
+        recent90dChampion,
         promoteAbove,
         // 표본이 작아도 기준선을 비우지 않는다(사용자 목적: 기준이 있어야 비교와 학습이 돈다). 대신 "참고용"이라고 표시한다.
         lowSample,

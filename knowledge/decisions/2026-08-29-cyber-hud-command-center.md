@@ -46,7 +46,7 @@
 
 1. **대시보드 서버 스크립트**: [`scripts/youtube-analytics-server.mjs`](../../scripts/youtube-analytics-server.mjs)
 2. **브랜드 디자인 시스템 문서**: [`knowledge/brand-dashboard-design-system.md`](../brand-dashboard-design-system.md)
-3. **아웃라이어 댓글 분석 도구**: [`scripts/analyze-outlier-comments.mjs`](../../scripts/analyze-outlier-comments.mjs)
+3. **아웃라이어 댓글 분석 도구**: `scripts/analyze-outlier-comments.mjs` (2026-12-03 기둥 2 경쟁 허브로 통합·폐지)
 4. **시장 수요 점수 산출 도구**: [`scripts/market-demand.mjs`](../../scripts/market-demand.mjs)
 
 ---

@@ -968,11 +968,8 @@ function findRatioEntryOnDisk(videoId) {
   } catch { return null; }
 }
 
-function findResearchCandidateOnDisk(videoId) {
-  try {
-    const sr = JSON.parse(readFileSync(join(projectDir, 'data', 'youtube', 'studio-research.json'), 'utf8'));
-    return sr?.candidates?.[videoId] || null;
-  } catch { return null; }
+function findResearchCandidateOnDisk() {
+  return null;
 }
 
 /**

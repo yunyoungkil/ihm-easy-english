@@ -20,7 +20,6 @@ import {METRICS, MIN_POINTS_POOL, quantile, RECENT_COUNT, usualBands, usualFor} 
 import {compareTrendVsNonTrend, groupResultsByVariable} from './sheet-outcomes.mjs';
 import {isKoreanTrendNoise, summarizeRollingTrends} from './korean-trends.mjs';
 import {classifyAudienceDnaEntry} from './audience-dna.mjs';
-import {passesB} from './studio-research.mjs';
 import {pickLatestPeriodWithImpressions} from './studio-reach.mjs';
 import {summarizePeriod} from './audience-countries.mjs';
 import {summarizePitchLog} from './pitch-log.mjs';
@@ -424,6 +423,7 @@ export function renderNextEpisodeInput(input) {
     '',
     '기획(소재·제목·썸네일·대본)은 이 파일에서 출발한다. `BRIEF.md`의 "기획 근거" 칸에는 여기서 쓴 항목을 그대로 옮긴다. 표본이 작다고 적힌 칸은 결론이 아니라 가설이다.',
     '',
+    ...renderSlimPlanningSummary(input),
     '## 1. 실험 결과 — 지금까지의 판정',
     '',
   ];
@@ -543,7 +543,8 @@ export function renderNextEpisodeInput(input) {
   out.push(...renderStudioMetrics(input.studio, input.titles));
   out.push(...renderAudienceCountries(input.audienceCountries));
   out.push(...renderKoreanTrends(input.koreanTrends, input.trendComparison));
-  out.push(...renderStudioResearch(input.studioResearch));
+  out.push(...renderPillar1Keywords(input.pillar1Keywords));
+  out.push(...renderPillar2Hub(input.pillar2Hub));
   out.push(...renderMarketDemand(input.marketDemand));
   out.push(...renderInsightsVocab(input.insightsVocab));
   out.push(...renderPitchLog(input.pitchLog));
@@ -552,6 +553,7 @@ export function renderNextEpisodeInput(input) {
   out.push(...renderPackagingCases(packagingCases));
   out.push(...renderRecentTopics(recentTopics));
   out.push(...renderKeywordTriage(input.keywordTriage, generatedAt ? new Date(generatedAt) : new Date()));
+  out.push(...renderCommunitySignals(input.communityPosts));
   return `${out.join('\n').replace(/\n{3,}/g, '\n\n').trim()}\n`;
 }
 
@@ -676,7 +678,10 @@ export function renderBaselines(baselines, variableGroups = []) {
       else if (METRICS[key]?.rule === 'points') { const u = usualFor({format, metric: key}, baselines); usual = u ? ` · 평소(최근 ${u.n}편 중앙값) ${num(u.value)}${unit} · 판정 폭 ±${num(u.spread)}%p 이상(우리 편차, 표본이 작으면 우연 폭이 더 크다, 가설)` : ` · 평소 측정 전(값 있는 쇼츠 ${(entry.recent?.[key] || []).length}편, ${MIN_POINTS_POOL}편부터 판정)`; }
       else if (recent.length) usual = ` · 평소(최근 ${recent.length}편 중앙값) ${num(quantile(recent, 0.5))}${unit}`; // allow-literal: 분위수의 정의(중앙값)
       const notes = [m.sampleNote, m.approxNote, m.catchingUpNote, m.mixedNote, m.abTestedCount ? `A/B 테스트가 걸린 영상 ${m.abTestedCount}/${m.n}편(클릭률·노출수는 시안이 섞인 값)` : null, ...(m.excluded || []).map((x) => `기준선 후보에서 뺌: 「${cut(x.title, 24)}」 ${num(x.value)}${unit}(${x.reason})`)].filter(Boolean);
-      out.push(`- ${name} ${m.label}(${m.meaning}): 기준선 ${num(m.champion.value)}${unit}${len} · ${bar} · 중앙값 ${num(m.median)}${unit}${usual} · 표본 ${m.n}편(${m.confidence}) · 「${cut(m.champion.title, 40)}」${notes.length ? ` ※ ${notes.join(' / ')}` : ''}`);
+      const recent90d = m.recent90dChampion && m.recent90dChampion.videoId !== m.champion.videoId
+        ? ` · 최근 90일 최고 ${num(m.recent90dChampion.value)}${unit}(「${cut(m.recent90dChampion.title, 24)}」)`
+        : '';
+      out.push(`- ${name} ${m.label}(${m.meaning}): 기준선 ${num(m.champion.value)}${unit}${len}${recent90d} · ${bar} · 중앙값 ${num(m.median)}${unit}${usual} · 표본 ${m.n}편(${m.confidence}) · 「${cut(m.champion.title, 40)}」${notes.length ? ` ※ ${notes.join(' / ')}` : ''}`);
     }
     const ref = entry.reference;
     if (ref?.firstWeekReach) out.push(`- ${name} 첫 7일 노출·클릭률 참고(기준선 아님, 스튜디오 값): ${ref.firstWeekReach.n}편, 노출 중앙값 ${num(ref.firstWeekReach.medianImpressions)}회, 합산 클릭률 ${ref.firstWeekReach.pooledCtrPercent == null ? '측정 전' : `${num(ref.firstWeekReach.pooledCtrPercent)}%`}`);
@@ -849,74 +854,224 @@ export function renderKoreanTrends(store, trendComparison = null) {
   return out;
 }
 
-/** 스튜디오 조사 소형(10만 미만) + 중형 보조(10만~30만) 채널 폭발 사례(data/youtube/studio-research.json) 요약. */
-export function summarizeStudioResearch(store, limitPerFormat = 8) {
-  if (!store || !store.candidates || typeof store.candidates !== 'object') return null;
-  let excludedCount = 0;
-  const filterPass = (mapObj) => Object.values(mapObj || {}).filter((c) => {
-    if (!c || !c.videoId || !Number.isFinite(Number(c.studioFolds))) return false;
-    if (!passesB({title: c.title, channelId: c.channelId}, store.channelId).pass) {
-      excludedCount += 1;
-      return false;
+/** 기둥 1(키워드 레이더 data/keywords/pillar1-keywords.json) 요약. */
+export function summarizePillar1Keywords(store, limitPerSeed = 6) {
+  if (!store || !Array.isArray(store.seeds) || !store.seeds.length) return null;
+  const seeds = store.seeds.map((s) => ({
+    seed: s.seed,
+    tag: s.tag || '',
+    updatedAt: s.updatedAt || store.updatedAt || null,
+    topRelated: (Array.isArray(s.naverRelatedTop) ? s.naverRelatedTop : [])
+      .filter((k) => k?.keyword && Number(k.total) > 0)
+      .sort((a, b) => Number(b.total) - Number(a.total))
+      .slice(0, limitPerSeed),
+  }));
+  return {updatedAt: store.updatedAt || null, seeds};
+}
+
+export function renderPillar1Keywords(summary) {
+  const out = ['## 14-A. 기둥 1 키워드 레이더 (네이버 검색량 + 연관 키워드)', ''];
+  if (!summary || !summary.seeds?.length) {
+    return [...out, '기둥 1 키워드 수집 전(`data/keywords/pillar1-keywords.json`).', ''];
+  }
+  out.push(`수집 시각: ${day(summary.updatedAt)} · 시드 ${summary.seeds.length}개.`, '');
+  for (const s of summary.seeds) {
+    const kws = s.topRelated.map((k) => `${k.keyword}(월 ${Number(k.total).toLocaleString('ko-KR')})`).join(', ');
+    out.push(`- **${s.seed}**${s.tag ? ` [${s.tag}]` : ''}: ${kws || '연관 키워드 없음'}`);
+  }
+  out.push('');
+  return out;
+}
+
+/** 기둥 2(경쟁 허브 v2 data/youtube/competitor-hub-v2/) 요약 + 7영역 알짜 추출. */
+export function summarizePillar2Hub(ledger, items = [], limit = 8) {
+  const entries = ledger?.entries && typeof ledger.entries === 'object' ? ledger.entries : {};
+  const analyzedIds = Object.entries(entries).filter(([, e]) => e?.status === 'analyzed').map(([id]) => id);
+  const excludedCount = Object.values(entries).filter((e) => String(e?.status || '').startsWith('excluded')).length;
+  if (!analyzedIds.length && !items.length) return null;
+  const analyzedItems = [...items]
+    .filter((it) => it?.videoId && entries[it.videoId]?.status === 'analyzed')
+    .sort((a, b) => (Number(b?.ratio?.outlierRatio) || 0) - (Number(a?.ratio?.outlierRatio) || 0) || (Number(b?.stats?.viewCount) || 0) - (Number(a?.stats?.viewCount) || 0));
+  const sorted = analyzedItems.slice(0, limit).map((it) => ({
+    videoId: it.videoId,
+    format: it.format || '',
+    title: it.title || it.videoId,
+    channelTitle: it.channelTitle || '채널 미상',
+    outlierRatio: it.ratio?.outlierRatio ?? null,
+    viewCount: it.stats?.viewCount ?? null,
+    titleHook: it.analysis?.packaging?.titleHook?.pattern || '',
+  }));
+
+  const hashtags = [];
+  const painAndQuestions = [];
+  const seenPain = new Set();
+  const rebuttalsAndExceptions = [];
+  const rawVocabulary = [];
+  const seenVocab = new Set();
+  const narrationGems = [];
+  const REBUTTAL_RE = /반론|반박|반증|예외|과장|동의하기 힘|비판|아니다|않는다|exaggerated|No /i;
+
+  for (const it of analyzedItems) {
+    const pkg = it.analysis?.packaging;
+    for (const t of pkg?.descriptionPattern?.tags || []) {
+      const cleanTag = String(t || '').trim();
+      if (cleanTag && !hashtags.includes(cleanTag) && hashtags.length < 10) hashtags.push(cleanTag);
     }
-    return true;
-  });
-  const list = filterPass(store.candidates);
-  const midList = filterPass(store.midTierCandidates || {});
-  const pickFrom = (arr, isShort, limit = limitPerFormat) => arr
-    .filter((c) => (c.format === 'SHORTS' || c.isShort === true) === isShort)
-    .sort((a, b) => (Number(b.studioFolds) - Number(a.studioFolds)) || ((Number(b.studioViews) || 0) - (Number(a.studioViews) || 0)))
-    .slice(0, limit)
-    .map((c) => ({
-      videoId: c.videoId,
-      title: c.title || c.videoId,
-      channelTitle: c.channelTitle || '채널 미상',
-      studioFolds: Number(c.studioFolds),
-      studioSubscribers: c.studioSubscribers == null ? null : Number(c.studioSubscribers),
-      studioViews: c.studioViews == null ? null : Number(c.studioViews),
-    }));
+    const c = it.analysis?.comments;
+    for (const p of c?.painPoints || []) {
+      const label = String(p?.pain || '').trim();
+      if (label && !seenPain.has(label) && painAndQuestions.length < 6) {
+        seenPain.add(label);
+        painAndQuestions.push({kind: '막힘', text: label, quote: p?.quote || ''});
+      }
+    }
+    for (const q of c?.unanswered || []) {
+      const label = String(q?.question || '').trim();
+      if (label && !seenPain.has(label) && painAndQuestions.length < 6) {
+        seenPain.add(label);
+        painAndQuestions.push({kind: '질문', text: label, quote: q?.quote || ''});
+      }
+    }
+    for (const lk of c?.sceneToCommentLinks || []) {
+      if (rebuttalsAndExceptions.length >= 5) break;
+      if (REBUTTAL_RE.test(`${lk?.reaction || ''} ${lk?.quote || ''}`)) {
+        rebuttalsAndExceptions.push({cause: lk?.cause || '', reaction: lk?.reaction || '', quote: lk?.quote || ''});
+      }
+    }
+    for (const v of c?.rawVocabulary || []) {
+      const w = String(v?.word || '').trim();
+      if (w && !seenVocab.has(w) && rawVocabulary.length < 10) {
+        seenVocab.add(w);
+        rawVocabulary.push(w);
+      }
+    }
+    const nar = it.analysis?.narration;
+    if (nar && narrationGems.length < 4) {
+      const parts = [nar.evidenceOrAnalogy?.what, nar.patternBreaks?.[0]?.what, nar.openLoops?.[0]?.what].filter(Boolean);
+      if (parts.length) narrationGems.push({title: it.title || it.videoId, summary: parts.slice(0, 2).join(' / ')});
+    }
+  }
+
   return {
-    updatedAt: store.updatedAt || null,
-    totalCandidates: list.length,
-    totalMidTier: midList.length,
+    updatedAt: ledger?.updatedAt || null,
+    analyzedCount: analyzedIds.length,
     excludedCount,
-    shorts: pickFrom(list, true),
-    longform: pickFrom(list, false),
-    midTierShorts: pickFrom(midList, true, 5),
-    midTierLongform: pickFrom(midList, false, 5),
+    topItems: sorted,
+    hashtags,
+    painAndQuestions,
+    rebuttalsAndExceptions,
+    rawVocabulary,
+    narrationGems,
   };
 }
 
-export function renderStudioResearch(summary) {
-  const out = ['## 14. 스튜디오 조사 소형 채널 폭발 사례 (구독 10만 미만 · 10배 이상)', ''];
-  if (!summary || !summary.totalCandidates) {
-    return [...out, '스튜디오 조사 목록 수집 전(`data/youtube/studio-research.json`).', ''];
+export function renderPillar2Hub(summary) {
+  const out = ['## 14-B. 기둥 2 경쟁 허브 v2 (제목·훅·대본·댓글 통합 분석)', ''];
+  if (!summary || !summary.analyzedCount) {
+    return [...out, '기둥 2 경쟁 허브 수집 전(`data/youtube/competitor-hub-v2/`).', ''];
   }
-  const fmtNum = (n) => (n == null ? '측정 전' : Number(n).toLocaleString('ko-KR'));
-  const exNote = summary.excludedCount ? ` · 잡음 ${summary.excludedCount}편 제외` : '';
-  out.push(`수집 시각: ${day(summary.updatedAt)} · 후보 ${summary.totalCandidates}편(유튜브 스튜디오 배수 \`studioFolds\`는 우리 \`outlierRatio\`와 정의가 달라 섞지 않는다${exNote}).`);
-  out.push('초등·수능·예능 클립은 제외했고, 일반 소형 채널 폭발 영상에서 **소재·질문·해결법 자체의 힘**을 참고한다.', '');
-  for (const [label, rows] of [['쇼츠 상위', summary.shorts], ['롱폼 상위', summary.longform]]) {
-    if (!rows?.length) continue;
-    out.push(`**${label}**`, '', '| 배수 | 구독자 | 조회수 | 채널 | 제목 |', '|---|---|---|---|---|');
-    for (const r of rows) {
-      out.push(`| ${r.studioFolds}배 | ${fmtNum(r.studioSubscribers)}명 | ${fmtNum(r.studioViews)}회 | ${cell(cut(r.channelTitle, 18))} | ${cell(cut(r.title, 45))} (\`${r.videoId}\`) |`);
+  out.push(`수집 시각: ${day(summary.updatedAt)} · 유효 분석 ${summary.analyzedCount}편 (비교육 제외 ${summary.excludedCount}편).`, '');
+  if (summary.topItems?.length) {
+    out.push('| 배수 | 형식 | 조회수 | 채널 | 제목 |', '|---|---|---|---|---|');
+    for (const r of summary.topItems) {
+      const ratioStr = r.outlierRatio == null ? '측정 전' : `${r.outlierRatio}배`;
+      const viewStr = r.viewCount == null ? '측정 전' : `${Number(r.viewCount).toLocaleString('ko-KR')}회`;
+      out.push(`| ${ratioStr} | ${cell(r.format)} | ${viewStr} | ${cell(cut(r.channelTitle, 16))} | ${cell(cut(r.title, 42))} (\`${r.videoId}\`) |`);
     }
     out.push('');
   }
-  if (summary.totalMidTier > 0) {
-    out.push('**[보조 칸] 중형 영어 채널 폭발 사례 (구독 10만~30만 · 10배 이상)**', '');
-    for (const [label, rows] of [['중형 쇼츠', summary.midTierShorts], ['중형 롱폼', summary.midTierLongform]]) {
-      if (!rows?.length) continue;
-      out.push(`**${label}**`, '', '| 배수 | 구독자 | 조회수 | 채널 | 제목 |', '|---|---|---|---|---|');
-      for (const r of rows) {
-        out.push(`| ${r.studioFolds}배 | ${fmtNum(r.studioSubscribers)}명 | ${fmtNum(r.studioViews)}회 | ${cell(cut(r.channelTitle, 18))} | ${cell(cut(r.title, 45))} (\`${r.videoId}\`) |`);
-      }
-      out.push('');
+  if (summary.hashtags?.length) out.push(`- **설명란 #태그**: ${summary.hashtags.join(' ')}`);
+  if (summary.painAndQuestions?.length) {
+    out.push(`- **실제 막힘·미해결 질문**: ${summary.painAndQuestions.map((p) => `[${p.kind}] ${cut(p.text, 55)}`).join(' / ')}`);
+  }
+  if (summary.rebuttalsAndExceptions?.length) {
+    out.push(`- **장면↔댓글 반론·예외**: ${summary.rebuttalsAndExceptions.map((r) => `${cut(r.reaction, 65)}`).join(' / ')}`);
+  }
+  if (summary.rawVocabulary?.length) out.push(`- **시청자 날것 어휘**: ${summary.rawVocabulary.join(', ')}`);
+  if (summary.narrationGems?.length) {
+    out.push(`- **나레이션 전환·비유**: ${summary.narrationGems.map((g) => `${cut(g.title, 18)}(${cut(g.summary, 65)})`).join(' / ')}`);
+  }
+  if (summary.hashtags?.length || summary.painAndQuestions?.length || summary.rebuttalsAndExceptions?.length || summary.rawVocabulary?.length || summary.narrationGems?.length) {
+    out.push('');
+  }
+  return out;
+}
+
+/** 12/03 결정문 10번: 기획 시작 시 맨 먼저 읽는 핵심 6덩어리 슬림 요약. */
+export function renderSlimPlanningSummary(input) {
+  const {pillar1Keywords, pillar2Hub, baselines, communityPosts, koreanTrends, recentTopics, narrationFixPairs = [], generatedAt} = input;
+  const out = ['## 0. 기획 출발 요약 — 핵심 6덩어리 (12/03 슬림 본)', ''];
+
+  // 1) 기둥 1 키워드·롱테일
+  if (pillar1Keywords?.seeds?.length) {
+    const seedLine = pillar1Keywords.seeds.map((s) => `${s.seed}(${s.topRelated.slice(0, 3).map((k) => `${k.keyword} ${Number(k.total).toLocaleString('ko-KR')}`).join(', ')})`).join(' · ');
+    out.push(`1. **뽑힌 키워드 · 롱테일(기둥 1)**: ${seedLine}`);
+  } else {
+    out.push('1. **뽑힌 키워드 · 롱테일(기둥 1)**: 수집 전');
+  }
+
+  // 2) 기둥 2 경쟁 허브 핵심 대조 + 7영역 알짜
+  if (pillar2Hub?.analyzedCount) {
+    const topStr = (pillar2Hub.topItems || []).slice(0, 3).map((it) => `「${cut(it.title, 26)}」(${it.outlierRatio != null ? `${it.outlierRatio}배` : '배수 전'})`).join(' · ');
+    out.push(`2. **경쟁 허브 핵심 대조(기둥 2 · ${pillar2Hub.analyzedCount}편)**: ${topStr || '집계 중'}`);
+    if (pillar2Hub.hashtags?.length) out.push(`   - **#태그**: ${pillar2Hub.hashtags.slice(0, 6).join(' ')}`);
+    if (pillar2Hub.painAndQuestions?.length) out.push(`   - **구체 막힘·질문**: ${pillar2Hub.painAndQuestions.slice(0, 4).map((p) => cut(p.text, 50)).join(' / ')}`);
+    if (pillar2Hub.rebuttalsAndExceptions?.length) out.push(`   - **반론·예외 메모**: ${pillar2Hub.rebuttalsAndExceptions.slice(0, 3).map((r) => cut(r.reaction, 55)).join(' / ')}`);
+    if (pillar2Hub.rawVocabulary?.length) out.push(`   - **날것 어휘**: ${pillar2Hub.rawVocabulary.slice(0, 8).join(', ')}`);
+    if (pillar2Hub.narrationGems?.length) out.push(`   - **나레이션 비유·전환**: ${pillar2Hub.narrationGems.slice(0, 2).map((g) => cut(g.summary, 65)).join(' / ')}`);
+  } else {
+    out.push('2. **경쟁 허브 핵심 대조(기둥 2)**: 수집 전');
+  }
+
+  // 3) 우리 채널 7일 성적 · 90일 기준선 + 커뮤니티 반응(있을 때만)
+  const shV = baselines?.formats?.SHORTS?.metrics?.views7d;
+  const lgV = baselines?.formats?.LONGFORM?.metrics?.views7d;
+  const shText = shV?.champion ? `쇼츠 최고 ${Number(shV.champion.value).toLocaleString('ko-KR')}회${shV.recent90dChampion && shV.recent90dChampion.videoId !== shV.champion.videoId ? `(90일 최고 ${Number(shV.recent90dChampion.value).toLocaleString('ko-KR')}회)` : ''}` : '쇼츠 측정 전';
+  const lgText = lgV?.champion ? `롱폼 최고 ${Number(lgV.champion.value).toLocaleString('ko-KR')}회${lgV.recent90dChampion && lgV.recent90dChampion.videoId !== lgV.champion.videoId ? `(90일 최고 ${Number(lgV.recent90dChampion.value).toLocaleString('ko-KR')}회)` : ''}` : '롱폼 측정 전';
+  const commLines = renderCommunitySignals(communityPosts);
+  const commNote = commLines.length ? ` · 커뮤니티 반응 ${commLines.filter((l) => l.startsWith('- ')).length}건` : '';
+  out.push(`3. **우리 7일 성적 · 90일 기준선**: ${shText} · ${lgText}${commNote}`);
+
+  // 4) 1~2주 트렌드 양념 (유효할 때만)
+  const nowMs = generatedAt ? Date.parse(generatedAt) : Date.now();
+  const trendMs = Date.parse(koreanTrends?.collectedAt || '');
+  if (koreanTrends && Number.isFinite(trendMs) && nowMs - trendMs <= 14 * DAY_MS) {
+    out.push(`4. **1~2주 트렌드 양념**: ${day(koreanTrends.collectedAt)} 기준 유효 (13절 참고)`);
+  }
+
+  // 5) 최근 15편 기출 중복 경고
+  const repWords = (recentTopics?.repeatedWords || []).slice(0, 8).map((w) => `\`${w.word}\`(${w.hits.length}편)`).join(', ');
+  out.push(`5. **최근 15편 기출 중복 경고**: ${repWords || '겹침 단어 없음'}`);
+
+  // 6) 대표님 직접 고친 말 짝 (3~5줄)
+  if (narrationFixPairs?.length) {
+    out.push('6. **대표님 직접 고친 말 짝 (최근 5줄)**:');
+    for (const p of narrationFixPairs.slice(0, 5)) {
+      out.push(`   - "${cut(p.beforeSentence || p.before, 35)}" → **"${cut(p.afterSentence || p.after, 35)}"**`);
     }
   } else {
-    out.push('**[보조 칸] 중형 영어 채널 (구독 10만~30만)**: 다음 스튜디오 수집(`npm run studio-research`)부터 자동 분리 저장됩니다.', '');
+    out.push('6. **대표님 직접 고친 말 짝**: 기록 전');
   }
+  out.push('');
+  return out;
+}
+
+/** 커뮤니티 반응 신호(반응 기록이 0건이면 섹션 자체를 숨긴다). */
+export function renderCommunitySignals(communityPosts) {
+  const posts = Array.isArray(communityPosts?.posts) ? communityPosts.posts : [];
+  const withReactions = posts.filter((p) => {
+    const r = p?.reactions || p?.metrics || p?.votes;
+    if (!r) return false;
+    if (typeof r === 'number') return r > 0;
+    if (typeof r === 'object') return Object.values(r).some((v) => Number(v) > 0);
+    return false;
+  });
+  if (!withReactions.length) return [];
+  const out = ['## 23. 커뮤니티 반응 신호', ''];
+  for (const p of withReactions.slice(0, 6)) {
+    out.push(`- **${cut(p.content || p.id, 60)}** (${p.format || 'post'})`);
+  }
+  out.push('');
   return out;
 }
 
@@ -1323,7 +1478,16 @@ export function buildFromProject(projectDir, now = new Date()) {
     studio: readJson(join(dataDir, 'studio-metrics.json'), null),
     audienceCountries: readJson(join(dataDir, 'audience-countries.json'), null),
     koreanTrends: readJson(join(dataDir, 'korean-trends.json'), null),
-    studioResearch: summarizeStudioResearch(readJson(join(dataDir, 'studio-research.json'), null)),
+    pillar1Keywords: summarizePillar1Keywords(readJson(join(projectDir, 'data', 'keywords', 'pillar1-keywords.json'), null)),
+    pillar2Hub: (() => {
+      const ledger = readJson(join(dataDir, 'competitor-hub-v2', 'ledger.json'), null);
+      const itemsDir = join(dataDir, 'competitor-hub-v2', 'items');
+      const items = existsSync(itemsDir)
+        ? readdirSync(itemsDir).filter((f) => f.endsWith('.json')).map((f) => readJson(join(itemsDir, f), null)).filter(Boolean)
+        : [];
+      return summarizePillar2Hub(ledger, items);
+    })(),
+    communityPosts: readJson(join(dataDir, 'community-posts.json'), null),
     marketDemand: summarizeMarketDemand(readJson(join(dataDir, 'market-demand.json'), null)),
     insightsVocab: extractInsightsVocab(join(projectDir, 'output', 'insights')),
     pitchLog: summarizePitchLog(readJson(join(dataDir, 'pitch-log.json'), null)),

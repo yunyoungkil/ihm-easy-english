@@ -378,11 +378,100 @@ async function readLedger(ledgerPath) {
 }
 
 /**
- * 새 기둥 2(`2-②`) 실행: 키워드로 경쟁 영상을 찾아 v2 배수·광고구분·댓글필터·3덩어리 분석·인용대조 후 원본을 즉시 폐기한다.
+ * 크롬 제미나이·채팅 복붙 텍스트나 URL 목록에서 유튜브 videoId와 배수 힌트(예: 100배 초과, 31배)를 뽑는다.
+ */
+export function extractVideoEntriesFromText(rawText = '', {sourceTag = '스튜디오조사'} = {}) {
+  const lines = String(rawText || '').split(/\r?\n/);
+  const found = [];
+  const seen = new Set();
+  const URL_ID_RE = /(?:youtube\.com\/(?:watch\?(?:[^#\s]*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/g;
+  const FOLDS_RE = /(\d+(?:\.\d+)?)\s*배/;
+
+  let prevLineFolds = null;
+  for (const line of lines) {
+    const trimmed = line.trim();
+    const foldsMatch = trimmed.match(FOLDS_RE);
+    const lineFolds = foldsMatch ? Number(foldsMatch[1]) : null;
+    const matches = [...trimmed.matchAll(URL_ID_RE)];
+    if (matches.length) {
+      for (const m of matches) {
+        const videoId = m[1];
+        if (!seen.has(videoId)) {
+          seen.add(videoId);
+          found.push({
+            videoId,
+            sourceTag,
+            studioFoldsHint: lineFolds ?? prevLineFolds ?? null,
+          });
+        }
+      }
+      prevLineFolds = null;
+    } else if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) {
+      if (!seen.has(trimmed)) {
+        seen.add(trimmed);
+        found.push({videoId: trimmed, sourceTag, studioFoldsHint: prevLineFolds ?? null});
+      }
+      prevLineFolds = null;
+    } else if (trimmed) {
+      prevLineFolds = lineFolds;
+    }
+  }
+  return found;
+}
+
+/**
+ * 고배수(>= minOutlierRatio) + 저배수 대조군(< 1.5배) 균형 선별:
+ * limit >= 2이고 고·저배수가 모두 있으면 고배수 (limit - 1)편 + 저배수 1편을 고른다.
+ */
+export function selectRatioBalancedCandidates(scored = [], {limit = 2, minOutlierRatio = 3} = {}) {
+  const high = scored
+    .filter((x) => x?.ratio?.outlierRatio != null && Number(x.ratio.outlierRatio) >= minOutlierRatio)
+    .sort((a, b) => Number(b.ratio.outlierRatio) - Number(a.ratio.outlierRatio));
+  const low = scored
+    .filter((x) => x?.ratio?.outlierRatio != null && Number(x.ratio.outlierRatio) < 1.5)
+    .sort((a, b) => Number(a.ratio.outlierRatio) - Number(b.ratio.outlierRatio));
+  if (limit >= 2 && high.length > 0 && low.length > 0) {
+    return [...high.slice(0, limit - 1), low[0]];
+  }
+  return high.slice(0, limit);
+}
+
+/**
+ * 기둥 1(data/keywords/pillar1-keywords.json)의 유튜브 시드 키워드를 날짜별로 순환 선택한다.
+ */
+export function pickDailyPillar1Keywords(projectDir, now = new Date(), count = 2) {
+  const fallback = ['영어 발음', '영어 듣기'];
+  try {
+    const p1Path = path.join(projectDir, 'data', 'keywords', 'pillar1-keywords.json');
+    if (!existsSync(p1Path)) return fallback.slice(0, count);
+    const p1 = JSON.parse(readFileSync(p1Path, 'utf8'));
+    const allSeeds = Array.isArray(p1?.seeds) ? p1.seeds : [];
+    const ytSeeds = allSeeds.filter((s) => !s?.tag || s.tag === '유튜브').map((s) => String(s.seed || '').trim()).filter(Boolean);
+    const pool = ytSeeds.length ? ytSeeds : fallback;
+    if (pool.length <= count) return pool;
+    const dayIdx = Math.floor(now.getTime() / 86400000);
+    const picked = [];
+    for (let i = 0; i < count; i += 1) {
+      picked.push(pool[(dayIdx + i) % pool.length]);
+    }
+    return picked;
+  } catch {
+    return fallback.slice(0, count);
+  }
+}
+
+/**
+ * 새 기둥 2(`2-②`) 실행:
+ * - 주력 모드(rawText / urls): 스튜디오 조사탭+크롬 제미나이 링크를 받아 search(100) 없이 videos.list(1)로 수집 후 7영역 분석·원본 폐기.
+ * - 자동·초기 모드(keywords): 공식 검색 API + 고배수(>=minOutlierRatio)·저배수 대조 선별 후 분석.
  */
 export async function runPillar2Hub({
   keywords = ['영어 발음', '영어 듣기'],
-  limit = 5,
+  urls = [],
+  rawText = '',
+  sourceTag = '스튜디오조사',
+  limit = 10,
+  minOutlierRatio = 0,
   projectDir = process.cwd(),
   now = new Date(),
 } = {}) {
@@ -396,21 +485,35 @@ export async function runPillar2Hub({
   await mkdir(itemsDir, {recursive: true});
   const ledger = await readLedger(ledgerPath);
 
-  // 1) 키워드 검색
+  // 1) 후보 수집: 링크/텍스트 직접 투입(주력) vs 키워드 검색 API(신규 채널 초기용)
   const candidateMap = new Map();
-  for (const kw of keywords) {
-    const searchRes = await ytApi('search', {
-      part: 'snippet',
-      q: kw,
-      type: 'video',
-      relevanceLanguage: 'ko',
-      regionCode: 'KR',
-      maxResults: '15',
-    }, apiKey);
-    for (const it of searchRes.items || []) {
-      const vid = it?.id?.videoId;
-      if (!vid || ledger.entries[vid] || candidateMap.has(vid)) continue;
-      candidateMap.set(vid, {videoId: vid, matchedKeyword: kw});
+  const directText = [rawText, ...(Array.isArray(urls) ? urls : [])].filter(Boolean).join('\n');
+  if (directText.trim()) {
+    for (const entry of extractVideoEntriesFromText(directText, {sourceTag})) {
+      if (!ledger.entries[entry.videoId] && !candidateMap.has(entry.videoId)) {
+        candidateMap.set(entry.videoId, {
+          videoId: entry.videoId,
+          matchedKeyword: '',
+          sourceTag: entry.sourceTag,
+          studioFoldsHint: entry.studioFoldsHint,
+        });
+      }
+    }
+  } else {
+    for (const kw of keywords) {
+      const searchRes = await ytApi('search', {
+        part: 'snippet',
+        q: kw,
+        type: 'video',
+        relevanceLanguage: 'ko',
+        regionCode: 'KR',
+        maxResults: '15',
+      }, apiKey);
+      for (const it of searchRes.items || []) {
+        const vid = it?.id?.videoId;
+        if (!vid || ledger.entries[vid] || candidateMap.has(vid)) continue;
+        candidateMap.set(vid, {videoId: vid, matchedKeyword: kw, sourceTag: '초기키워드검색', studioFoldsHint: null});
+      }
     }
   }
 
@@ -422,9 +525,12 @@ export async function runPillar2Hub({
     for (const v of vRes.items || []) {
       const dur = parseIsoDurationSec(v?.contentDetails?.duration);
       const isShort = dur != null ? dur <= SHORT_MAX_SECONDS : false;
+      const candMeta = candidateMap.get(v.id) || {};
       detailed.push({
         videoId: v.id,
-        matchedKeyword: candidateMap.get(v.id)?.matchedKeyword || '',
+        matchedKeyword: candMeta.matchedKeyword || '',
+        sourceTag: candMeta.sourceTag || '스튜디오조사',
+        studioFoldsHint: candMeta.studioFoldsHint ?? null,
         title: v?.snippet?.title || '',
         description: v?.snippet?.description || '',
         channelId: v?.snippet?.channelId || '',
@@ -453,7 +559,36 @@ export async function runPillar2Hub({
   const analyzed = [];
   const skipped = [];
 
-  for (const cand of ordered) {
+  // 키워드 검색 모드에서 minOutlierRatio > 0 이면, 자막·댓글·AI 호출 전에 채널 배수부터 계산해 고배수+저배수 대조군만 남긴다.
+  const isDirectLinkMode = Boolean(directText.trim());
+  let targets = ordered;
+  if (!isDirectLinkMode && minOutlierRatio > 0) {
+    const scored = [];
+    for (const cand of ordered) {
+      const preNonEdu = isNonEducationalClip({
+        title: cand.title,
+        description: cand.description,
+        channelTitle: cand.channelTitle,
+      });
+      if (preNonEdu.excluded) {
+        ledger.entries[cand.videoId] = {status: 'excluded-non-edu', format: cand.format, reason: preNonEdu.reason, checkedAt: now.toISOString()};
+        skipped.push({videoId: cand.videoId, reason: preNonEdu.reason});
+        continue;
+      }
+      if (!channelCache.has(cand.channelId)) {
+        channelCache.set(cand.channelId, await fetchChannelRecentVideos(cand.channelId, apiKey).catch(() => []));
+      }
+      const ratio = computePeerRatio({
+        video: {videoId: cand.videoId, viewCount: cand.viewCount, publishedAt: cand.publishedAt, isShort: cand.isShort},
+        channelVideos: channelCache.get(cand.channelId),
+        now,
+      });
+      scored.push({...cand, precomputedRatio: ratio, ratio});
+    }
+    targets = selectRatioBalancedCandidates(scored, {limit: limit * 2, minOutlierRatio});
+  }
+
+  for (const cand of targets) {
     if (analyzed.length >= limit) break;
 
     const preNonEdu = isNonEducationalClip({
@@ -498,14 +633,17 @@ export async function runPillar2Hub({
       continue;
     }
 
-    if (!channelCache.has(cand.channelId)) {
-      channelCache.set(cand.channelId, await fetchChannelRecentVideos(cand.channelId, apiKey).catch(() => []));
+    let ratio = cand.precomputedRatio || null;
+    if (!ratio) {
+      if (!channelCache.has(cand.channelId)) {
+        channelCache.set(cand.channelId, await fetchChannelRecentVideos(cand.channelId, apiKey).catch(() => []));
+      }
+      ratio = computePeerRatio({
+        video: {videoId: cand.videoId, viewCount: cand.viewCount, publishedAt: cand.publishedAt, isShort: cand.isShort},
+        channelVideos: channelCache.get(cand.channelId),
+        now,
+      });
     }
-    const ratio = computePeerRatio({
-      video: {videoId: cand.videoId, viewCount: cand.viewCount, publishedAt: cand.publishedAt, isShort: cand.isShort},
-      channelVideos: channelCache.get(cand.channelId),
-      now,
-    });
 
     const rawComments = await fetchCommentsTop(cand.videoId, apiKey);
     const {kept, filterStats} = filterComments(rawComments, {channelId: cand.channelId});
@@ -530,6 +668,8 @@ export async function runPillar2Hub({
       const itemDoc = {
         videoId: cand.videoId,
         matchedKeyword: cand.matchedKeyword,
+        sourceTag: cand.sourceTag,
+        ...(cand.studioFoldsHint != null ? {studioFoldsHint: cand.studioFoldsHint} : {}),
         format: cand.format,
         title: cand.title,
         channelId: cand.channelId,
@@ -554,6 +694,8 @@ export async function runPillar2Hub({
       ledger.entries[cand.videoId] = {
         status: 'analyzed',
         format: cand.format,
+        sourceTag: cand.sourceTag,
+        ...(cand.studioFoldsHint != null ? {studioFoldsHint: cand.studioFoldsHint} : {}),
         matchedKeyword: cand.matchedKeyword,
         outlierRatio: ratio.outlierRatio,
         adTier: adCheck.adTier,
@@ -582,9 +724,24 @@ export async function runPillar2Hub({
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
   const keywords = args.filter((a) => a.startsWith('--keyword=')).map((a) => a.slice('--keyword='.length)).filter(Boolean);
+  const urlsArg = args.find((a) => a.startsWith('--urls='));
+  const urls = urlsArg ? urlsArg.slice('--urls='.length).split(',').map((s) => s.trim()).filter(Boolean) : [];
+  const textFileArg = args.find((a) => a.startsWith('--text-file='));
+  const rawText = textFileArg ? readFileSync(textFileArg.slice('--text-file='.length), 'utf8') : '';
+  const sourceArg = args.find((a) => a.startsWith('--source='));
+  const sourceTag = sourceArg ? sourceArg.slice('--source='.length).trim() || '스튜디오조사' : '스튜디오조사';
   const limitArg = args.find((a) => a.startsWith('--limit='));
-  const limit = limitArg ? Number(limitArg.slice('--limit='.length)) : 5;
-  const res = await runPillar2Hub({keywords: keywords.length ? keywords : ['영어 발음', '영어 듣기'], limit});
+  const limit = limitArg ? Number(limitArg.slice('--limit='.length)) : (urls.length || rawText ? 15 : 5);
+  const minRatioArg = args.find((a) => a.startsWith('--min-ratio='));
+  const minOutlierRatio = minRatioArg ? Number(minRatioArg.slice('--min-ratio='.length)) : (args.includes('--auto-filter') ? 3 : 0);
+  const res = await runPillar2Hub({
+    keywords: keywords.length ? keywords : ['영어 발음', '영어 듣기'],
+    urls,
+    rawText,
+    sourceTag,
+    limit,
+    minOutlierRatio,
+  });
   console.log(JSON.stringify({
     ok: res.ok,
     analyzedCount: res.analyzedCount,

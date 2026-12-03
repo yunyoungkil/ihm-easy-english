@@ -250,12 +250,12 @@ test('compareTrendVsNonTrend & renderKoreanTrends: 7일 3축(조회수·구독�
   assert.ok(md.includes('측정 전'));
 });
 
-test('collectWorkflowSignals: 트렌드 지연·해외 소스 실패·시트 검토 누락(비강요)·허락 메일 회신 대기 알림', () => {
+test('collectWorkflowSignals: 트렌드 14일 초과 노후·시트 검토 누락(비강요)·허락 메일 회신 대기 알림', () => {
   const now = new Date('2026-11-26T00:00:00Z');
   const signals = collectWorkflowSignals({
     now,
     koreanTrends: {
-      collectedAt: '2026-11-23T00:00:00Z', // 72시간 전 -> 48시간 초과
+      collectedAt: '2026-11-10T00:00:00Z', // 16일 전 -> 14일 초과
       sources: {
         googleTrendsKr: {ok: true, count: 10},
         youtubePopularKr: {ok: true, count: 20},
@@ -279,8 +279,7 @@ test('collectWorkflowSignals: 트렌드 지연·해외 소스 실패·시트 검
       },
     ],
   });
-  assert.ok(signals.some((s) => s.finding.includes('72시간')));
-  assert.ok(signals.some((s) => s.finding.includes('해외 한국 콘텐츠')));
+  assert.ok(signals.some((s) => s.finding.includes('16일')));
   const reviewSignal = signals.find((s) => s.area === '트렌드 검토 기록 누락');
   assert.ok(reviewSignal);
   assert.ok(reviewSignal.finding.includes('ep36-missing-trend'));

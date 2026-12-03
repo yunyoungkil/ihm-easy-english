@@ -17,8 +17,6 @@ import {
   pickRecentMarketDemandSlice,
   selectOutlierReportBacklog,
 } from '../outlier-report-backlog.mjs';
-import {aiAnalysisFailed} from '../analyze-outlier-comments.mjs';
-import {classifyTranscriptError} from '../analyze-competitor-script.mjs';
 
 const projectDir = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
 const marketDemandPath = join(projectDir, 'data', 'youtube', 'market-demand.json');
@@ -299,26 +297,6 @@ test('리포트 큐 우선순위 및 방어 경계: 수동 요청(high)이 자�
   assert.deepEqual(selectOutlierReportBacklog(mdFormatBlocked), {commentTargets: [], scriptTargets: []});
 });
 
-test('자막 오류 분류: RequestBlocked/IP 차단/429는 일시 오류로 남기고 자막 꺼짐·없음·비공개만 영구 실패로 분류한다', () => {
-  const ipBlocked = classifyTranscriptError(
-    'Could not retrieve a transcript for the video abc! YouTube is blocking requests from your IP.',
-    'RequestBlocked',
-  );
-  assert.equal(isPermanentAnalysisFailure(ipBlocked), false);
-
-  const req429 = classifyTranscriptError('Could not retrieve a transcript: Too Many Requests (429)');
-  assert.equal(isPermanentAnalysisFailure(req429), false);
-
-  const disabled = classifyTranscriptError('Subtitles are disabled for this video', 'TranscriptsDisabled');
-  assert.equal(isPermanentAnalysisFailure(disabled), true);
-
-  const missing = classifyTranscriptError('No transcripts were found for any of the requested language codes', 'NoTranscriptFound');
-  assert.equal(isPermanentAnalysisFailure(missing), true);
-
-  const unavail = classifyTranscriptError('The video is no longer available', 'VideoUnavailable');
-  assert.equal(isPermanentAnalysisFailure(unavail), true);
-});
-
 test('executeCommentReport: 비공개·댓글차단·빈댓글은 .md를 쓰지 않고 실패를 던져 배치 시스템 장애 은폐를 막는다', async () => {
   const failures = [];
   const saved = [];
@@ -328,7 +306,7 @@ test('executeCommentReport: 비공개·댓글차단·빈댓글은 .md를 쓰지 
     ytKey: 'yt',
     geminiKey: 'gm',
     analyzeCommentsWithGemini: async () => ({painPoints: ['p1']}),
-    aiAnalysisFailed,
+    aiAnalysisFailed: ({hasGeminiKey, commentsCount, aiInsights}) => Boolean(hasGeminiKey && commentsCount > 0 && !aiInsights),
     generateMarkdownReport: () => '# md',
     formatInsightText: (x) => String(x),
     saveCommentFiles: async (item) => { saved.push(item); },

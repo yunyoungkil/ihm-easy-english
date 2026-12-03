@@ -6,16 +6,12 @@ import {dirname, join, relative, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {exec, execFile} from 'node:child_process';
 import {promisify} from 'node:util';
-import {
-  extractVideoId,
-  fetchVideoDetails,
-  fetchComments,
-  analyzeCommentsWithGemini,
-  aiAnalysisFailed,
-  generateMarkdownReport,
-  formatInsightText,
-} from './analyze-outlier-comments.mjs';
-import { analyzeSingleScript } from './analyze-competitor-script.mjs';
+const extractVideoId = (input) => {
+  const s = String(input || '').trim();
+  if (/^[a-zA-Z0-9_-]{11}$/.test(s)) return s;
+  const m = s.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+  return m ? m[1] : null;
+};
 import { startStudioWatcher } from './studio-auto-ingest.mjs';
 import { pickSearchQueries, rankWinners, fetchSearchFeed } from './thumb-feed.mjs';
 import { buildMatrixDataset, isDiagnosable } from './matrix-diagnosis.mjs';
@@ -346,41 +342,20 @@ const clearAnalysisFailure = (videoId, kind) => withAnalysisStateLock(async () =
 
 const outlierReportQueue = createSerialReportQueue();
 
-const runSingleCommentReport = (vid, ytKey, geminiKey, options = {}) => executeCommentReport(vid, {
-  ytKey,
-  geminiKey,
-  fetchVideoDetails,
-  fetchComments,
-  analyzeCommentsWithGemini,
-  aiAnalysisFailed,
-  generateMarkdownReport,
-  formatInsightText,
-  loadExistingPainPoints: async () => {
-    const existingDna = (await loadJson(audienceDnaPath, {entries: []})).entries || [];
-    return existingDna.filter((e) => e.type === 'painPoint' || e.type === 'question');
-  },
-  saveCommentFiles: async ({videoId, slug, reportMd, meta, aiInsights, comments}) => {
-    if (!existsSync(outputInsightsDir)) await mkdir(outputInsightsDir, {recursive: true});
-    if (!existsSync(outputCommentsDir)) await mkdir(outputCommentsDir, {recursive: true});
-    await writeFile(join(outputInsightsDir, `${slug}.md`), reportMd, 'utf8');
-    await writeFile(join(outputCommentsDir, `${videoId}.json`), JSON.stringify({schemaVersion: 1, analyzedAt: new Date().toISOString(), video: meta, aiInsights, comments}, null, 2), 'utf8');
-  },
-  upsertAudienceDna,
-  recordAnalysisFailure,
-  clearAnalysisFailure,
-  notifyClients,
-  shouldAbort: options.shouldAbort,
+const RETIRED_SINGLE_REPORT_MSG = '2-② 경쟁 허브(pillar2-competitor-hub)로 통합되어 구식 단일 댓글·대본 분석은 종료되었습니다.';
+
+const runSingleCommentReport = async (vid) => ({
+  ok: true,
+  retired: true,
+  videoId: vid,
+  message: RETIRED_SINGLE_REPORT_MSG,
 });
 
-const runSingleScriptReport = (vid, options = {}) => executeScriptReport(vid, {
-  ytKey: options.ytKey,
-  geminiKey: options.geminiKey,
-  analyzeSingleScript,
-  upsertAudienceDna,
-  recordAnalysisFailure,
-  clearAnalysisFailure,
-  notifyClients,
-  shouldAbort: options.shouldAbort,
+const runSingleScriptReport = async (vid) => ({
+  ok: true,
+  retired: true,
+  videoId: vid,
+  message: RETIRED_SINGLE_REPORT_MSG,
 });
 
 const enqueueAutoOutlierReports = async (marketDemandSlice) => {

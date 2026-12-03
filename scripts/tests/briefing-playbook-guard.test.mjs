@@ -44,6 +44,7 @@ test('package.json에 briefing 스크립트가 있고 node scripts/briefing.mjs 
   assert.ok(stdout.length > 0, '브리핑 출력이 비어 있지 않음');
   assert.ok(stdout.length < 6000, `브리핑 출력이 6,000자 미만이어야 함 (실제: ${stdout.length}자)`); // allow-literal: 브리핑 컨텍스트 상한선
   assert.ok(stdout.includes('업데이트를 요약해서 먼저 보고드립니다.'), '시작 문구 일치');
+  assert.ok(stdout.includes('조사탭 데이터 보충'), '항상 안내되는 조사탭 보충 리마인더 포함');
 });
 
 test('.agents/ 00-unblock-and-weekly.md에 구 강제 문구(Gemini 환경: 동일)가 남아 있지 않음', () => {

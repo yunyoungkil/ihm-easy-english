@@ -3,9 +3,11 @@ import assert from 'node:assert/strict';
 
 import {
   classifyAdTier,
+  extractVideoEntriesFromText,
   filterComments,
   isNonEducationalClip,
   parseIsoDurationSec,
+  selectRatioBalancedCandidates,
   verifyAnalysisQuotes,
 } from '../pillar2-competitor-hub.mjs';
 
@@ -105,4 +107,35 @@ test('isNonEducationalClip & filterComments(칭찬형): 예능 클립과 긴 인
   ]);
   assert.equal(filterStats.droppedByRule.praiseOrEmoji, 1);
   assert.equal(kept.length, 1);
+});
+
+test('extractVideoEntriesFromText: 크롬 제미나이 복붙 텍스트에서 링크·배수 힌트·중복을 정확히 뽑는다', () => {
+  const sample = [
+    '1. 100배 초과 — [왕초보 발음](https://www.youtube.com/watch?v=abcdefghijk)',
+    '2. 31배 — https://youtu.be/12345678901',
+    '3. 쇼츠 4.5배',
+    '   https://youtube.com/shorts/ABCDEFGHIJK',
+    '4. 중복 링크 https://www.youtube.com/watch?v=abcdefghijk',
+    '일반 설명 줄은 무시',
+  ].join('\n');
+  const entries = extractVideoEntriesFromText(sample, {sourceTag: '실적우수'});
+  assert.deepEqual(entries, [
+    {videoId: 'abcdefghijk', sourceTag: '실적우수', studioFoldsHint: 100},
+    {videoId: '12345678901', sourceTag: '실적우수', studioFoldsHint: 31},
+    {videoId: 'ABCDEFGHIJK', sourceTag: '실적우수', studioFoldsHint: 4.5},
+  ]);
+});
+
+test('selectRatioBalancedCandidates: 3배 이상 고배수와 1.5배 미만 저배수 대조군을 균형 선별한다', () => {
+  const scored = [
+    {videoId: 'mid', ratio: {outlierRatio: 2.1}},
+    {videoId: 'nullv', ratio: {outlierRatio: null}},
+    {videoId: 'high1', ratio: {outlierRatio: 11.7}},
+    {videoId: 'high2', ratio: {outlierRatio: 4.5}},
+    {videoId: 'low1', ratio: {outlierRatio: 0.7}},
+  ];
+  const picked = selectRatioBalancedCandidates(scored, {limit: 2, minOutlierRatio: 3});
+  assert.deepEqual(picked.map((x) => x.videoId), ['high1', 'low1']);
+  const highOnly = selectRatioBalancedCandidates([{videoId: 'high1', ratio: {outlierRatio: 5.0}}], {limit: 2, minOutlierRatio: 3});
+  assert.deepEqual(highOnly.map((x) => x.videoId), ['high1']);
 });

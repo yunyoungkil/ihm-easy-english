@@ -7,7 +7,10 @@ import path from 'node:path';
 
 import {DISCLOSURE, checkRenderedHtml} from '../blog/check-post.mjs';
 import {
+  GEMINI_FALLBACK_MODELS,
+  buildAgySettings,
   buildWriterPrompt,
+  isClaudeLimitError,
   isPostLive,
   resolveClaudeExe,
   runWriter,
@@ -518,4 +521,89 @@ test('buildWriterPrompt: 미공개 미래 예약 글은 내부 링크 후보에�
   assert.ok(!section.includes('future.html'));
   assert.ok(prompt.includes('공백 포함 25~34자'));
   assert.ok(prompt.includes('프랭키'));
+});
+
+test('isClaudeLimitError & buildAgySettings: 한도 판정과 안전선 설정 생성', () => {
+  assert.equal(isClaudeLimitError('{"api_error":"usage_limit_reached"}'), true);
+  assert.equal(isClaudeLimitError("You've hit your weekly limit"), true);
+  assert.equal(isClaudeLimitError('random network timeout'), false);
+
+  const writerSettings = buildAgySettings({allowWeb: true});
+  assert.equal(writerSettings.agentMode, 'accept-edits');
+  assert.equal(writerSettings.allowNonWorkspaceAccess, false);
+  assert.deepEqual(writerSettings.permissions.allow, ['read_url(*)']);
+  assert.ok(writerSettings.permissions.deny.includes('command(*)'));
+  assert.ok(writerSettings.permissions.deny.includes('mcp(*)'));
+
+  const reviewSettings = buildAgySettings({allowWeb: false});
+  assert.deepEqual(reviewSettings.permissions.allow, []);
+  assert.ok(reviewSettings.permissions.deny.includes('read_url(*)'));
+});
+
+test('runWriter: Claude 한도 도달 시 Gemini 상위 모델 체인(429/503 시 2순위 전환)으로 자동 대체하고, 일반 오류는 대체하지 않는다', async () => {
+  const tmpDir = await mkdtemp(path.join(tmpdir(), 'blog-gemini-fallback-'));
+  const draftPath = path.join(tmpDir, 'draft.json');
+  try {
+    const calls = [];
+    const spawnImpl = (cmd, args) => {
+      calls.push({cmd, args});
+      const child = makeFakeChild();
+      queueMicrotask(async () => {
+        if (cmd === 'claude.exe') {
+          child.stdout.emit('data', '{"api_error":"usage_limit_reached"}\n');
+          child.emit('close', 1);
+          return;
+        }
+        const mIdx = args.indexOf('--model');
+        const model = mIdx >= 0 ? args[mIdx + 1] : '';
+        if (model === GEMINI_FALLBACK_MODELS[0]) {
+          child.stderr.emit('data', 'HTTP 429 quota exceeded\n');
+          child.emit('close', 1);
+          return;
+        }
+        await writeFile(draftPath, JSON.stringify({topicId: 't1', title: '제미나이 작성 제목'}), 'utf8');
+        child.stdout.emit('data', '{"status":"SUCCESS"}\n');
+        child.emit('close', 0);
+      });
+      return child;
+    };
+
+    const res = await runWriter({
+      exe: 'claude.exe',
+      prompt: '작성 지침',
+      draftPath,
+      spawnImpl,
+      resolveGemini: () => 'agy.exe',
+    });
+    assert.equal(res.ok, true);
+    assert.equal(res.provider, 'gemini');
+    assert.equal(res.model, GEMINI_FALLBACK_MODELS[1]);
+    assert.equal(res.draft.title, '제미나이 작성 제목');
+    assert.equal(calls.length, 3);
+    assert.ok(calls[1].args.includes('--settings'));
+    assert.ok(calls[1].args.includes('--disable-slash-commands'));
+    assert.ok(calls[1].args.includes('accept-edits'));
+
+    // 일반 오류는 Gemini로 넘어가지 않아야 한다
+    const nonLimitCalls = [];
+    const failRes = await runWriter({
+      exe: 'claude.exe',
+      prompt: '작성 지침',
+      draftPath,
+      spawnImpl: (cmd) => {
+        nonLimitCalls.push(cmd);
+        const child = makeFakeChild();
+        queueMicrotask(() => {
+          child.stderr.emit('data', 'invalid cli flag');
+          child.emit('close', 2);
+        });
+        return child;
+      },
+      resolveGemini: () => 'agy.exe',
+    });
+    assert.equal(failRes.ok, false);
+    assert.equal(nonLimitCalls.length, 1);
+  } finally {
+    await rm(tmpDir, {recursive: true, force: true});
+  }
 });

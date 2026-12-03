@@ -46,6 +46,8 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'data/youtube/packaging-cases.json', label: '썸네일·제목 사례집'},
       {path: 'data/youtube/next-episode-input.md', label: '다음 기획 입력 요약 1장'},
       {path: 'data/youtube/daily-loop.json', label: '매일 루프 실행 기록'},
+      {path: 'data/keywords/pillar1-keywords.json', label: '새 기둥 1 · 키워드·롱테일 실측', optional: true},
+      {path: 'data/youtube/competitor-hub-v2/ledger.json', label: '새 기둥 2 · 경쟁 허브 대장', optional: true},
     ],
     refsAndRules: [
       {path: 'knowledge/data-consumption-map.md', label: '데이터 소비 지도'},
@@ -2190,6 +2192,9 @@ ${mindmapBody}
       'data/youtube/next-episode-input.md': ['다음 기획 입력 1장', '모든 데이터를 요약해 기획 AI에게 넘기는 핵심 1장 문서'],
       'data/blog/blogs.json': ['블로그 계정·주소 설정', '운영 중인 3개 블로그(www·tech·english) 기본 정보'],
       'knowledge/workflow-map/discussions.json': ['설계 논의 과정 기록', '연결 지도 논의 과정 탭에 표시되는 안건 목록'],
+      'data/keywords/pillar1-keywords.json': ['새 기둥 1 · 키워드·롱테일 입구', '네이버 연관어·월 검색량 + 구글·유튜브·네이버(로그아웃 크롬) 자동완성 통합'],
+      'data/youtube/competitor-hub-v2/ledger.json': ['새 기둥 2 · 경쟁 통합 허브 대장', '분석 완료된 경쟁 영상 목록 (영상을 누르면 3덩어리 7영역 상세 분석본이 바로 열립니다)'],
+      'data/youtube/competitor-hub-v2/items': ['새 기둥 2 · 경쟁 영상 분석본 폴더', '거짓 인용 대조 통과·원본 폐기 후 보존된 영상별 7영역 분석본'],
     };
 
     const KEY_KO = {
@@ -2343,6 +2348,113 @@ ${mindmapBody}
       }
       const kpiHtml = kpis.length ? '<div class="friendly-kpis">' + kpis.map((x) => '<span class="kpi-pill">' + esc(x) + '</span>').join('') + '</div>' : '';
 
+      if (relPath === 'data/keywords/pillar1-keywords.json' && data && Array.isArray(data.seeds)) {
+        const usageEntries = Object.entries(data.dailyUsage || {});
+        const latestUsage = usageEntries.length ? usageEntries[usageEntries.length - 1] : null;
+        const p1Kpis = [
+          '시드 ' + data.seeds.length + '개',
+          latestUsage ? ('오늘 사용량 ' + latestUsage[1] + ' / 20 (' + latestUsage[0] + ')') : null,
+          data.updatedAt ? ('갱신 ' + fmtDate(data.updatedAt)) : null,
+        ].filter(Boolean);
+        const seedCards = data.seeds.map((s) => {
+          const ac = s.autocompleteCounts || {};
+          const ltRows = (s.longtails || []).map((lt) => {
+            const vol = lt.volume && lt.volume.total != null ? Number(lt.volume.total).toLocaleString('ko-KR') + (lt.volume.lowerBound ? '+' : '') : '미조회';
+            const srcBadges = (lt.sources || []).map((src) => '<span class="f-badge">' + esc(src) + '</span>').join(' ');
+            return '<tr><td><b>' + esc(lt.text) + '</b></td><td>' + esc(lt.wordCount || '') + '어절</td><td>' + srcBadges + '</td><td>' + esc(vol) + '</td><td>' + esc((lt.volume && lt.volume.compIdx) || '-') + '</td></tr>';
+          }).join('');
+          const relRows = (s.naverRelatedTop || []).slice(0, 15).map((r) => '<tr><td>' + esc(r.keyword) + '</td><td>' + Number(r.total || 0).toLocaleString('ko-KR') + '</td><td>' + esc(r.compIdx || '-') + '</td></tr>').join('');
+          return '<div class="f-card">'
+            + '<div class="f-title">' + esc(s.seed) + '</div>'
+            + '<div class="f-badges"><span class="f-badge ok">' + esc(s.tag || '유튜브') + '</span>'
+            + '<span class="f-badge">구글 ' + Number(ac.google || 0) + '</span>'
+            + '<span class="f-badge">유튜브 ' + Number(ac.youtube || 0) + '</span>'
+            + '<span class="f-badge">네이버 ' + Number(ac.naver || 0) + '</span></div>'
+            + (ltRows ? '<table class="f-table"><tr><th>롱테일 검색어</th><th>어절</th><th>출처</th><th>월 검색량</th><th>경쟁</th></tr>' + ltRows + '</table>' : '<div>롱테일 후보 없음</div>')
+            + (relRows ? '<details class="f-more"><summary>네이버 연관어 상위 ' + Math.min(15, (s.naverRelatedTop || []).length) + '개 보기</summary><table class="f-table"><tr><th>연관어</th><th>월 검색량</th><th>경쟁</th></tr>' + relRows + '</table></details>' : '')
+            + '</div>';
+        }).join('');
+        return '<div class="friendly-kpis">' + p1Kpis.map((x) => '<span class="kpi-pill">' + esc(x) + '</span>').join('') + '</div>' + (seedCards || '<div class="f-card">수집된 시드가 없습니다.</div>');
+      }
+
+      if (relPath === 'data/youtube/competitor-hub-v2/ledger.json' && data && data.entries && !Array.isArray(data.entries)) {
+        const list = Object.entries(data.entries).map(([vid, e]) => ({videoId: vid, ...e}));
+        const longCnt = list.filter((x) => x.format === '롱폼').length;
+        const shortCnt = list.filter((x) => x.format === '쇼츠').length;
+        const adCnt = list.filter((x) => x.adTier === 'excluded-ad').length;
+        const hKpis = ['총 ' + list.length + '편', '롱폼 ' + longCnt + ' · 쇼츠 ' + shortCnt, '광고 제외 ' + adCnt + '편', data.updatedAt ? ('갱신 ' + fmtDate(data.updatedAt)) : null].filter(Boolean);
+        const cards = list.map((it) => {
+          const ratioText = it.outlierRatio != null ? (Number(it.outlierRatio) + '배') : '배수 보류';
+          const isAd = it.adTier === 'excluded-ad';
+          const openBtn = !isAd
+            ? '<div style="margin-top:8px;"><button class="btn-light" data-open-file="data/youtube/competitor-hub-v2/items/' + esc(it.videoId) + '.json">📄 7영역 상세 분석 열기 →</button></div>'
+            : '';
+          return '<div class="f-card">'
+            + '<div class="f-title">' + esc(it.videoId) + ' · ' + esc(it.matchedKeyword || '') + '</div>'
+            + '<div class="f-badges"><span class="f-badge">' + esc(it.format || '-') + '</span>'
+            + '<span class="f-badge ' + (it.outlierRatio != null ? 'ok' : '') + '">' + esc(ratioText) + '</span>'
+            + '<span class="f-badge ' + (isAd ? 'bad' : 'ok') + '">' + esc(it.adTier || 'clean') + '</span></div>'
+            + (it.analyzedAt ? '<div style="font-size:11px;color:#64748b;">분석 시각: ' + esc(fmtDate(it.analyzedAt)) + '</div>' : '')
+            + openBtn
+            + '</div>';
+        }).join('');
+        return '<div class="friendly-kpis">' + hKpis.map((x) => '<span class="kpi-pill">' + esc(x) + '</span>').join('') + '</div>' + (cards || '<div class="f-card">분석된 영상이 없습니다.</div>');
+      }
+
+      if (relPath.indexOf('data/youtube/competitor-hub-v2/items/') === 0 && data && typeof data === 'object') {
+        const st = data.stats || {};
+        const rt = data.ratio || {};
+        const fs = data.filterStats || {};
+        const dr = fs.droppedByRule || {};
+        const qv = data.quoteVerification || {};
+        const an = data.analysis || {};
+        const backBtn = '<div style="margin-bottom:8px;"><button class="btn-light" data-open-file="data/youtube/competitor-hub-v2/ledger.json">← 경쟁 허브 대장으로 돌아가기</button></div>';
+        const topKpis = [
+          data.format || '-',
+          rt.outlierRatio != null ? (rt.outlierRatio + '배') : ('배수 보류(' + (rt.ratioReason || '표본 부족') + ')'),
+          '조회 ' + Number(st.viewCount || 0).toLocaleString('ko-KR'),
+          '댓글 ' + (fs.rawCount || 0) + '→' + (fs.keptCount || 0),
+          '인용 ' + (qv.verified || 0) + '/' + (qv.total || 0) + ' (' + (qv.passRate ?? 100) + '%)',
+          data.rawPurged ? '원본 폐기 완료' : '원본 확인 필요',
+        ];
+        const metaCard = '<div class="f-card">'
+          + '<div class="f-title">' + esc(data.title || data.videoId) + '</div>'
+          + '<table class="f-table">'
+          + '<tr><th>채널 / 키워드</th><td>' + esc(data.channelTitle || '-') + ' · ' + esc(data.matchedKeyword || '-') + '</td></tr>'
+          + '<tr><th>댓글 5종 필터</th><td>원본 ' + (fs.rawCount || 0) + '개 → 통과 ' + (fs.keptCount || 0) + '개 (단답 ' + (dr.tooShort || 0) + ', 주인/링크 ' + (dr.ownerOrLink || 0) + ', 인사/이모지 ' + (dr.praiseOrEmoji || 0) + ', 상업문의 ' + (dr.commercialInquiry || 0) + ', 음질/자막 ' + (dr.techComplaint || 0) + ')</td></tr>'
+          + '</table></div>';
+
+        const pkg = an.packaging || {};
+        const pkgCard = '<div class="f-card"><div class="f-title">① 포장 분석 (제목·설명·태그)</div><table class="f-table">'
+          + '<tr><th>제목 훅</th><td>' + esc((pkg.titleHook && pkg.titleHook.pattern) || '-') + (pkg.titleHook && pkg.titleHook.why ? ' — ' + esc(pkg.titleHook.why) : '') + '</td></tr>'
+          + '<tr><th>설명·태그</th><td>' + esc((pkg.descriptionPattern && pkg.descriptionPattern.structure) || '-') + ' ' + esc(((pkg.descriptionPattern && pkg.descriptionPattern.tags) || []).join(' ')) + '</td></tr>'
+          + '<tr><th>시너지</th><td>' + esc(pkg.synergy || '-') + '</td></tr>'
+          + '</table></div>';
+
+        const nar = an.narration || {};
+        const narKeys = [['first3sHook','초반 3초 훅'],['curiosityOpenClose','호기심 열기/해소'],['causality','인과 연결'],['openLoops','오픈 루프'],['patternBreaks','전환/변주'],['viewerActions','시청자 행동 유도'],['evidenceOrAnalogy','비유·증거'],['speechAndPacing','말투·호흡 리듬'],['endingPayoff','마무리 회수']];
+        const narRows = narKeys.map(([k, lbl]) => {
+          const val = nar[k];
+          if (!val) return '';
+          const arr = Array.isArray(val) ? val : [val];
+          const txt = arr.map((x) => esc(x.what || '-') + (x.quote ? '<div style="color:#0369a1;font-size:11px;margin-top:2px;">“' + esc(x.quote) + '”</div>' : '')).join('<br/>');
+          return '<tr><th>' + esc(lbl) + '</th><td>' + txt + '</td></tr>';
+        }).join('');
+        const narCard = '<div class="f-card"><div class="f-title">② 나레이션 9축 분석</div><table class="f-table">' + narRows + '</table></div>';
+
+        const cmt = an.comments || {};
+        const cmtKeys = [['resonated','공감 포인트'],['painPoints','실제 막힘·고통'],['unanswered','미해결 질문·요청'],['rawVocabulary','시청자 날것 어휘'],['sceneToCommentLinks','장면↔댓글 연결']];
+        const cmtRows = cmtKeys.map(([k, lbl]) => {
+          const arr = Array.isArray(cmt[k]) ? cmt[k] : [];
+          if (!arr.length) return '';
+          const txt = arr.map((x) => esc(x.point || x.pain || x.question || x.word || x.cause || '-') + (x.reaction ? ' → ' + esc(x.reaction) : '') + (x.quote ? '<div style="color:#047857;font-size:11px;margin-top:2px;">“' + esc(x.quote) + '”</div>' : '')).join('<hr style="border:0;border-top:1px dashed #e2e8f0;margin:4px 0;"/>');
+          return '<tr><th>' + esc(lbl) + '</th><td>' + txt + '</td></tr>';
+        }).join('');
+        const cmtCard = '<div class="f-card"><div class="f-title">③ 댓글 5축 분석</div><table class="f-table">' + (cmtRows || '<tr><td>추출된 항목 없음</td></tr>') + '</table></div>';
+
+        return backBtn + '<div class="friendly-kpis">' + topKpis.map((x) => '<span class="kpi-pill">' + esc(x) + '</span>').join('') + '</div>' + metaCard + pkgCard + narCard + cmtCard;
+      }
+
       if (Array.isArray(data)) {
         return kpiHtml + (data.length ? renderArrayCards(data, limit) : '<div class="f-card">비어 있는 목록입니다.</div>');
       }
@@ -2390,7 +2502,9 @@ ${mindmapBody}
     }
 
     function mountJsonDrawer(relPath, info) {
-      const meta = FILE_TITLES[relPath] || [relPath.split('/').pop(), '데이터 파일 요약 보기'];
+      const meta = relPath.indexOf('data/youtube/competitor-hub-v2/items/') === 0
+        ? ['경쟁 영상 7영역 분석본', '거짓 인용 대조를 통과하고 원본이 폐기된 상세 분석본']
+        : (FILE_TITLES[relPath] || [relPath.split('/').pop(), '데이터 파일 요약 보기']);
       let mode = 'friendly';
       let limit = 20;
       const draw = () => {
@@ -2414,6 +2528,9 @@ ${mindmapBody}
         document.getElementById('btn-json-raw').onclick = () => { mode = 'raw'; draw(); };
         drawerBody.querySelectorAll('[data-more-limit]').forEach((b) => {
           b.onclick = () => { limit = Number(b.dataset.moreLimit) || 40; draw(); };
+        });
+        drawerBody.querySelectorAll('[data-open-file]').forEach((b) => {
+          b.onclick = () => openFilePreview(b.dataset.openFile);
         });
       };
       draw();
@@ -2780,6 +2897,12 @@ ${mindmapBody}
 
     // 2) 마인드맵 내 파일 경로 · 한글 개념 클릭 → 미리보기 서랍 (논의·시너지·전체 지도 공통)
     const NODE_PREVIEW_RULES = [
+      ['기둥 1', 'data/keywords/pillar1-keywords.json'],
+      ['키워드·롱테일', 'data/keywords/pillar1-keywords.json'],
+      ['기둥 2', 'data/youtube/competitor-hub-v2/ledger.json'],
+      ['경쟁 통합', 'data/youtube/competitor-hub-v2/ledger.json'],
+      ['2-②', 'data/youtube/competitor-hub-v2/ledger.json'],
+      ['무손상 1회 실전 시험', 'output/pilot-v2/trial-summary.md'],
       ['영어 블로그 구글 서치 콘솔', 'data/blog/english-search-console.json'],
       ['영어 서치 콘솔', 'data/blog/english-search-console.json'],
       ['리디렉션', 'data/blog/search-console.json'],

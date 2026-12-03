@@ -270,3 +270,19 @@ test('auditDiscussionPropagation: 미반영된 논의가 있으면 ok: false로 
     rmSync(root, {recursive: true, force: true});
   }
 });
+
+test('viewer.html: 새 기둥 1·2 JSON 쉽게 보기 연결 및 인라인 스크립트 문법 오류 없음', () => {
+  const viewer = readFileSync(join(projectDir, 'knowledge', 'workflow-map', 'viewer.html'), 'utf8');
+  assert.ok(viewer.includes('data/keywords/pillar1-keywords.json'));
+  assert.ok(viewer.includes('data/youtube/competitor-hub-v2/ledger.json'));
+  assert.ok(viewer.includes('data-open-file'));
+  const scripts = [...viewer.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+  assert.ok(scripts.length >= 1);
+  for (const m of scripts) {
+    const attrs = m[1] || '';
+    if (/type\s*=\s*["']text\/template["']/i.test(attrs)) continue;
+    const code = m[2].trim();
+    if (!code) continue;
+    new Function(code);
+  }
+});

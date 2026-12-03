@@ -345,42 +345,96 @@ export function checkCandidateFile(probe) {
 
 // ---- 고르기(Opus가 눈으로 본다) ---------------------------------------------------------------
 
-async function defaultRunClaude({prompt, cwd = process.cwd(), timeoutMs = PICKER_TIMEOUT_MS, exe} = {}) {
+export async function defaultRunClaude({
+  prompt,
+  cwd = process.cwd(),
+  verdictPath,
+  timeoutMs = PICKER_TIMEOUT_MS,
+  exe,
+  spawnImpl = spawn,
+  geminiFallback = true,
+  resolveGemini,
+} = {}) {
   // write-tech-post.mjs는 check-post.mjs를 불러오므로 정적으로 가져오면 순환이 생긴다. 호출할 때만 불러온다.
-  const claudeExe = exe || (await import('./write-tech-post.mjs')).resolveClaudeExe();
-  if (!claudeExe) return {ok: false, error: 'claude 실행 파일을 찾을 수 없습니다.'};
-  const args = [
-    '-p',
-    '--model', PICKER_MODEL,
-    '--restricted',
-    '--tools', 'Read,Write',
-    '--allowedTools', 'Read,Write', // 경로 규칙은 윈도우 절대 경로와 맞지 않아 거부됨(2026-11-26 시험). 작업 폴더를 그림 폴더로 해 --restricted가 바깥을 막는다
-    '--permission-mode', 'dontAsk',
-    '--permission-prompts', 'none',
-    '--output-format', 'json',
-    '--no-session-persistence',
-    '--strict-mcp-config',
+  const {
+    isClaudeLimitError,
+    resolveAgyExe,
+    resolveClaudeExe,
+    runGeminiCli,
+  } = await import('./write-tech-post.mjs');
+  const claudeExe = exe || resolveClaudeExe();
+  let claudeError = !claudeExe ? 'claude 실행 파일을 찾을 수 없습니다.' : '';
+
+  if (claudeExe) {
+    const args = [
+      '-p',
+      '--model', PICKER_MODEL,
+      '--restricted',
+      '--tools', 'Read,Write',
+      '--allowedTools', 'Read,Write', // 경로 규칙은 윈도우 절대 경로와 맞지 않아 거부됨(2026-11-26 시험). 작업 폴더를 그림 폴더로 해 --restricted가 바깥을 막는다
+      '--permission-mode', 'dontAsk',
+      '--permission-prompts', 'none',
+      '--output-format', 'json',
+      '--no-session-persistence',
+      '--strict-mcp-config',
+      prompt,
+    ];
+    const claudeRes = await new Promise((resolve) => {
+      let settled = false;
+      let stderr = '';
+      let stdoutTail = '';
+      const child = spawnImpl(claudeExe, args, {cwd, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true});
+      const finish = (res) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        resolve(res);
+      };
+      const timer = setTimeout(() => {
+        try { child.kill('SIGTERM'); } catch { /* ignore */ }
+        finish({ok: false, error: `고르기 제한 시간(${timeoutMs}ms)을 초과했습니다.`});
+      }, timeoutMs);
+      child.stdout?.on?.('data', (c) => { stdoutTail = (stdoutTail + String(c)).slice(-4096); });
+      child.stderr?.on?.('data', (c) => { stderr += String(c); });
+      child.on('error', (err) => finish({ok: false, error: `실행 오류: ${err.message}`}));
+      child.on('close', (code) => {
+        if (code === 0) {
+          finish({ok: true});
+          return;
+        }
+        const detail = stderr.trim() || stdoutTail.trim();
+        finish({ok: false, error: `claude 종료 코드 ${code}${detail ? `: ${detail.slice(-400)}` : ''}`});
+      });
+    });
+    if (claudeRes.ok) {
+      return {ok: true, provider: 'claude', model: PICKER_MODEL};
+    }
+    claudeError = claudeRes.error;
+  }
+
+  const canFallback = geminiFallback !== false && (!claudeExe || isClaudeLimitError(claudeError));
+  if (!canFallback) {
+    return {ok: false, error: claudeError};
+  }
+  const gemEntry = (resolveGemini || resolveAgyExe)();
+  if (!gemEntry) {
+    return {ok: false, error: claudeError};
+  }
+  const targetVerdictPath = verdictPath || path.join(cwd, 'verdict.json');
+  const gemRes = await runGeminiCli({
+    entry: gemEntry,
     prompt,
-  ];
-  return new Promise((resolve) => {
-    let settled = false;
-    let stderr = '';
-    const child = spawn(claudeExe, args, {cwd, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true});
-    const finish = (res) => {
-      if (settled) return;
-      settled = true;
-      clearTimeout(timer);
-      resolve(res);
-    };
-    const timer = setTimeout(() => {
-      try { child.kill('SIGTERM'); } catch { /* ignore */ }
-      finish({ok: false, error: `고르기 제한 시간(${timeoutMs}ms)을 초과했습니다.`});
-    }, timeoutMs);
-    child.stdout?.on?.('data', () => {}); // 출력은 쓰지 않지만 버퍼가 차지 않게 비운다
-    child.stderr?.on?.('data', (c) => { stderr += String(c); });
-    child.on('error', (err) => finish({ok: false, error: `실행 오류: ${err.message}`}));
-    child.on('close', (code) => finish(code === 0 ? {ok: true} : {ok: false, error: `claude 종료 코드 ${code}${stderr ? `: ${stderr.trim()}` : ''}`}));
+    cwd,
+    allowWeb: false,
+    expectedFilePath: targetVerdictPath,
+    timeoutMs,
+    spawnImpl,
+    toolMappingHint: '\n\n참고(제미나이 대체 실행): 현재 작업 폴더 안의 후보 그림과 corners/ 모서리 확대 그림을 직접 열어 눈으로 확인한 뒤, 현재 작업 폴더 안에 파일명 "verdict.json"으로 순수 JSON만 저장하라.',
   });
+  if (!gemRes.ok) {
+    return {ok: false, error: `${claudeError} / Gemini 대체 실패: ${gemRes.error}`};
+  }
+  return {ok: true, provider: 'gemini', model: gemRes.model};
 }
 
 const rel = (projectDir, p) => path.relative(projectDir, p).split(path.sep).join('/');

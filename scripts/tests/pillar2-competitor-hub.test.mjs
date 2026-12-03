@@ -1,0 +1,108 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+import {
+  classifyAdTier,
+  filterComments,
+  isNonEducationalClip,
+  parseIsoDurationSec,
+  verifyAnalysisQuotes,
+} from '../pillar2-competitor-hub.mjs';
+
+test('parseIsoDurationSec & classifyAdTier: 길이 파싱 및 광고·부분협찬 2단 구분', () => {
+  assert.equal(parseIsoDurationSec('PT1M5S'), 65);
+  assert.equal(parseIsoDurationSec('PT12M30S'), 750);
+
+  const ad = classifyAdTier({viewCount: 150_000, likeCount: 50, commentCount: 2, description: '', transcript: ''});
+  assert.equal(ad.adTier, 'excluded-ad');
+
+  const sponsor = classifyAdTier({
+    viewCount: 12_000,
+    likeCount: 400,
+    commentCount: 30,
+    description: '유료 광고 포함 영상입니다. 영어 발음 원리를 설명합니다.',
+    transcript: '오늘은 영어 연음 원리를 봅니다.',
+  });
+  assert.equal(sponsor.adTier, 'partial-sponsor');
+  assert.equal(sponsor.tag, '협찬 포함');
+
+  const clean = classifyAdTier({viewCount: 5_000, likeCount: 200, commentCount: 15, description: '영어 발음', transcript: '발음 연습'});
+  assert.equal(clean.adTier, 'clean');
+});
+
+test('filterComments: 5종 1차 기계 필터 통과·탈락 집계', () => {
+  const raw = [
+    {text: '제가 고정한 링크 https://example.com 보세요', likeCount: 10, authorChannelId: 'CH1'},
+    {text: '감사합니다!! 최고예요 ❤️👍', likeCount: 5, authorChannelId: 'U1'},
+    {text: '혹시 이 영상에서 쓰는 앱 이름이 뭔가요?', likeCount: 2, authorChannelId: 'U2'},
+    {text: '배경음 브금이 너무 커서 목소리가 안 들려요', likeCount: 3, authorChannelId: 'U3'},
+    {text: '굿굿좋아', likeCount: 1, authorChannelId: 'U4'},
+    {text: '한국어 받침처럼 붙여서 읽으니까 정말 귀에 쏙 들어오네요', likeCount: 25, authorChannelId: 'U5'},
+    {text: 'water 발음이 워러로 들리는 이유가 약화 때문이라는 걸 처음 알았어요', likeCount: 18, authorChannelId: 'U6'},
+  ];
+  const {kept, filterStats} = filterComments(raw, {channelId: 'CH1'});
+  assert.equal(filterStats.rawCount, 7);
+  assert.equal(filterStats.keptCount, 2);
+  assert.deepEqual(filterStats.droppedByRule, {
+    ownerOrLink: 1,
+    praiseOrEmoji: 1,
+    commercialInquiry: 1,
+    techComplaint: 1,
+    tooShort: 1,
+  });
+  assert.equal(kept.length, 2);
+});
+
+test('verifyAnalysisQuotes: 거짓 인용 제거 및 통과율 계산', () => {
+  const res = verifyAnalysisQuotes({
+    title: '원어민이 안 들리는 진짜 이유',
+    description: '영어 듣기 핵심',
+    transcriptText: '한국인은 글자 그대로 읽으려 하지만 원어민은 약하게 뭉개서 말합니다.',
+    filteredComments: [{text: '약하게 뭉개서 말한다는 설명이 귀에 딱 꽂히네요'}],
+    packaging: {
+      titleHook: {pattern: '원인 제시', why: '호기심', quote: '원어민이 안 들리는 진짜 이유'},
+      descriptionPattern: {structure: '요약', tags: ['#영어듣기'], quote: '없는 설명 인용'},
+    },
+    narration: {
+      first3sHook: {what: '문제 제기', quote: '글자 그대로 읽으려 하지만'},
+      causality: {what: '원인 연결', quote: '자막에 전혀 없는 가짜 문장입니다'},
+    },
+    comments: {
+      resonated: [
+        {point: '공감', quote: '약하게 뭉개서 말한다는 설명'},
+        {point: '거짓', quote: '댓글에 없는 가짜 인용문'},
+      ],
+    },
+  });
+  assert.equal(res.quoteVerification.total, 6);
+  assert.equal(res.quoteVerification.verified, 3);
+  assert.equal(res.quoteVerification.dropped, 3);
+  assert.equal(res.quoteVerification.passRate, 50);
+  assert.equal(res.packaging.titleHook.quote, '원어민이 안 들리는 진짜 이유');
+  assert.equal(res.packaging.descriptionPattern.quote, '');
+  assert.equal(res.narration.causality.quote, '');
+  assert.equal(res.comments.resonated[1].quote, '');
+});
+
+test('isNonEducationalClip & filterComments(칭찬형): 예능 클립과 긴 인사·칭찬 댓글을 걸러낸다', () => {
+  const nonEdu = isNonEducationalClip({
+    title: '[엔믹스] 영어 말하기 대회 1위 오해원의 영어 발음 ㅋㅋㅋㅋㅋ',
+    channelTitle: '예능클립',
+    description: '오해원 영어 말하기',
+  });
+  assert.equal(nonEdu.excluded, true);
+
+  const edu = isNonEducationalClip({
+    title: '영어 발음 교정 - 입술과 혀 위치 원리',
+    channelTitle: '영어선생님',
+    description: '성인 기초',
+  });
+  assert.equal(edu.excluded, false);
+
+  const {kept, filterStats} = filterComments([
+    {text: '정말 감사합니다 너무 잘 가르쳐 주시네요 항상 응원합니다 건강하세요', likeCount: 3, authorChannelId: 'U1'},
+    {text: '감사합니다 선생님! 그런데 water 발음이 왜 워러로 들리는지 궁금해요?', likeCount: 8, authorChannelId: 'U2'},
+  ]);
+  assert.equal(filterStats.droppedByRule.praiseOrEmoji, 1);
+  assert.equal(kept.length, 1);
+});

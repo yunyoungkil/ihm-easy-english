@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-03T10:12:47.570Z",
+  "entries": {
+    "p_7llCpMpC0": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "matchedKeyword": "영어 발음",
+      "outlierRatio": 11.71,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-03T10:12:47.570Z"
+    },
+    "0TfDOVIkMvA": {
+      "status": "excluded-non-edu",
+      "format": "쇼츠",
+      "reason": "성인 영어 소리 교육이 아닌 예능·아이돌·클립 추정",
+      "checkedAt": "2026-12-03T11:23:28.191Z"
+    },
+    "rTuoEBqjaVg": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "matchedKeyword": "영어 발음",
+      "outlierRatio": null,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-03T10:12:47.570Z"
+    },
+    "6Qkdjrz2d8g": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "matchedKeyword": "영어 발음",
+      "outlierRatio": 4.54,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-03T10:12:47.570Z"
+    },
+    "-CkLcaLi-2Q": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "matchedKeyword": "영어 발음",
+      "outlierRatio": null,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-03T10:12:47.570Z"
+    }
+  }
+}

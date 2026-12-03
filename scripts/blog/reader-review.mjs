@@ -201,43 +201,93 @@ export function buildReaderRevisionPrompt({basePrompt, draft, review} = {}) {
   ].join('\n');
 }
 
-async function defaultRunClaude({prompt, cwd, timeoutMs = REVIEW_TIMEOUT_MS, exe} = {}) {
-  const claudeExe = exe || (await import('./write-tech-post.mjs')).resolveClaudeExe();
-  if (!claudeExe) return {ok: false, error: 'claude 실행 파일을 찾을 수 없습니다.'};
-  const args = [
-    '-p',
-    '--model', READER_REVIEW_MODEL,
-    '--restricted',
-    '--tools', 'Write',
-    '--allowedTools', 'Write',
-    '--permission-mode', 'dontAsk',
-    '--permission-prompts', 'none',
-    '--output-format', 'json',
-    '--no-session-persistence',
-    '--strict-mcp-config',
-    prompt,
-  ];
-  return new Promise((resolve) => {
-    let settled = false;
-    let stderr = '';
-    const child = spawn(claudeExe, args, {cwd, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true});
-    const finish = (res) => {
-      if (settled) return;
-      settled = true;
-      clearTimeout(timer);
-      resolve(res);
-    };
-    const timer = setTimeout(() => {
-      try { child.kill('SIGTERM'); } catch { /* ignore */ }
-      finish({ok: false, error: `독자 눈 검수 제한 시간(${timeoutMs}ms)을 초과했습니다.`});
-    }, timeoutMs);
-    child.stdout?.on?.('data', () => {});
-    child.stderr?.on?.('data', (c) => { stderr += String(c); });
-    child.on('error', (err) => finish({ok: false, error: `독자 눈 검수 실행 오류: ${err.message}`}));
-    child.on('close', (code) => {
-      finish(code === 0 ? {ok: true} : {ok: false, error: `독자 눈 검수 종료 코드 ${code}${stderr ? `: ${stderr.trim()}` : ''}`});
+export async function defaultRunClaude({
+  prompt,
+  cwd,
+  timeoutMs = REVIEW_TIMEOUT_MS,
+  exe,
+  spawnImpl = spawn,
+  geminiFallback = true,
+  resolveGemini,
+} = {}) {
+  const {
+    isClaudeLimitError,
+    resolveAgyExe,
+    resolveClaudeExe,
+    runGeminiCli,
+  } = await import('./write-tech-post.mjs');
+  const claudeExe = exe || resolveClaudeExe();
+  let claudeError = !claudeExe ? 'claude 실행 파일을 찾을 수 없습니다.' : '';
+
+  if (claudeExe) {
+    const args = [
+      '-p',
+      '--model', READER_REVIEW_MODEL,
+      '--restricted',
+      '--tools', 'Write',
+      '--allowedTools', 'Write',
+      '--permission-mode', 'dontAsk',
+      '--permission-prompts', 'none',
+      '--output-format', 'json',
+      '--no-session-persistence',
+      '--strict-mcp-config',
+      prompt,
+    ];
+    const claudeRes = await new Promise((resolve) => {
+      let settled = false;
+      let stderr = '';
+      let stdoutTail = '';
+      const child = spawnImpl(claudeExe, args, {cwd, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true});
+      const finish = (res) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        resolve(res);
+      };
+      const timer = setTimeout(() => {
+        try { child.kill('SIGTERM'); } catch { /* ignore */ }
+        finish({ok: false, error: `독자 눈 검수 제한 시간(${timeoutMs}ms)을 초과했습니다.`});
+      }, timeoutMs);
+      child.stdout?.on?.('data', (c) => { stdoutTail = (stdoutTail + String(c)).slice(-4096); });
+      child.stderr?.on?.('data', (c) => { stderr += String(c); });
+      child.on('error', (err) => finish({ok: false, error: `독자 눈 검수 실행 오류: ${err.message}`}));
+      child.on('close', (code) => {
+        if (code === 0) {
+          finish({ok: true});
+          return;
+        }
+        const detail = stderr.trim() || stdoutTail.trim();
+        finish({ok: false, error: `독자 눈 검수 종료 코드 ${code}${detail ? `: ${detail.slice(-400)}` : ''}`});
+      });
     });
+    if (claudeRes.ok) {
+      return {ok: true, provider: 'claude', model: READER_REVIEW_MODEL};
+    }
+    claudeError = claudeRes.error;
+  }
+
+  const canFallback = geminiFallback !== false && (!claudeExe || isClaudeLimitError(claudeError));
+  if (!canFallback) {
+    return {ok: false, error: claudeError};
+  }
+  const gemEntry = (resolveGemini || resolveAgyExe)();
+  if (!gemEntry) {
+    return {ok: false, error: claudeError};
+  }
+  const gemRes = await runGeminiCli({
+    entry: gemEntry,
+    prompt,
+    cwd,
+    allowWeb: false,
+    expectedFilePath: path.join(cwd, 'verdict.json'),
+    timeoutMs,
+    spawnImpl,
+    toolMappingHint: '\n\n참고(제미나이 대체 실행): 현재 작업 폴더 안에 파일명 "verdict.json"으로 순수 JSON만 저장하라.',
   });
+  if (!gemRes.ok) {
+    return {ok: false, error: `${claudeError} / Gemini 대체 실패: ${gemRes.error}`};
+  }
+  return {ok: true, provider: 'gemini', model: gemRes.model};
 }
 
 /**
@@ -272,7 +322,12 @@ export async function reviewBlogDraft({
     if (!parsed) {
       return {ok: false, error: '독자 눈 검수 결과 형식이 올바르지 않습니다.'};
     }
-    return {ok: true, ...parsed};
+    return {
+      ok: true,
+      ...parsed,
+      ...(res.provider ? {provider: res.provider} : {}),
+      ...(res.model ? {model: res.model} : {}),
+    };
   } finally {
     await rm(reviewDir, {recursive: true, force: true});
   }

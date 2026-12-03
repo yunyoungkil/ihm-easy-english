@@ -1,7 +1,7 @@
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
 # 00. 채널 전체 운영 큰 그림 (순서도)
 
-> 갱신: 2026-12-03 17:19 KST · 정상 23 · 점검 필요 0 · 끊김/멈춤 0
+> 갱신: 2026-12-03 20:23 KST · 정상 21 · 점검 필요 0 · 끊김/멈춤 2
 
 ```mermaid
 flowchart TB
@@ -24,9 +24,9 @@ flowchart TB
   B1["B1 블로그 주제·검색량 보충"]
   B2["B2 블로그 초안·대표 이미지 작성"]
   B2_REVIEW["B2-검수 발행 전 2중 검수"]
-  B3["B3 블로그 자동 발행"]
+  B3["🔴 B3 블로그 자동 발행"]
   B4["B4 구글 색인·쿠팡 실적 수집"]
-  B4_REVIEW["B4-검수 주간 3대 경고 점검 (승인 관문)"]
+  B4_REVIEW["🔴 B4-검수 주간 3대 경고 점검 (승인 관문)"]
     B1 --> B2 --> B2_REVIEW --> B3 --> B4
     B4 -. "색인·실적 반영" .-> B1
     B4 --> B4_REVIEW
@@ -77,9 +77,9 @@ flowchart TB
   class B1 stepOk
   class B2 stepOk
   class B2_REVIEW reviewOk
-  class B3 stepOk
+  class B3 broken
   class B4 stepOk
-  class B4_REVIEW gateOk
+  class B4_REVIEW broken
   class E1 stepOk
   class E2 stepOk
   class E2_REVIEW reviewOk

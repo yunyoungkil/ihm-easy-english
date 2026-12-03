@@ -16,7 +16,7 @@
 
 import {spawn} from 'node:child_process';
 import {createWriteStream, existsSync, readdirSync} from 'node:fs';
-import {mkdir, readFile, rm} from 'node:fs/promises';
+import {mkdir, mkdtemp, readFile, rename, rm, writeFile} from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -31,7 +31,50 @@ const RECENT_POSTS_LIMIT = 20; // allow-literal: 프롬프트에 넣을 최근 �
 const RECENT_BRIEFS_LIMIT = 5; // allow-literal: 프롬프트에 넣을 최근 그림 설계도 최대 개수(설계 C절)
 // 2026-11-25 사용자 결정: 글 작성은 Opus로 고정(기본 모델이 바뀌어도 글 품질이 흔들리지 않게)
 export const WRITER_MODEL = 'claude-opus-5-5';
+export const GEMINI_FALLBACK_MODELS = ['gemini-4-neon-high', 'gemini-4-hydrogen-high'];
 const CLAUDE_EXT_RE = /^anthropic\.claude-code-(\d+(?:\.\d+)*)(?:-|$)/;
+const CLAUDE_LIMIT_RE = /usage_limit_reached|rate_limit_event|hit your weekly limit|hit your 5-hour limit|\brate_limit\b/i;
+const GEMINI_RETRYABLE_RE = /\b503\b|\b429\b|UNAVAILABLE|RESOURCE_EXHAUSTED|quota|capacity|overloaded|rate.?limit|fetch failed/i;
+const GEMINI_STDOUT_TAIL_MAX = 8192; // allow-literal: 오류 진단용 표준출력 꼬리 버퍼 상한
+
+/** Claude 출력·오류 문구가 사용량 한도 도달인지 판정한다. */
+export function isClaudeLimitError(text = '') {
+  return CLAUDE_LIMIT_RE.test(String(text || ''));
+}
+
+/** Antigravity CLI(`agy.exe` / `agy`) 실행 파일 경로를 찾는다. */
+export function resolveAgyExe({
+  home = process.env.USERPROFILE || process.env.HOME || os.homedir(),
+  exists = existsSync,
+  pathEnv = process.env.PATH || '',
+  platform = process.platform,
+} = {}) {
+  const binName = platform === 'win32' ? 'agy.exe' : 'agy';
+  if (home) {
+    const defaultPath = path.join(home, '.gemini', 'bin', binName);
+    if (exists(defaultPath)) return defaultPath;
+  }
+  for (const dir of String(pathEnv).split(path.delimiter).filter(Boolean)) {
+    const fullPath = path.join(dir, binName);
+    if (exists(fullPath)) return fullPath;
+  }
+  return null;
+}
+
+/** Antigravity CLI(--settings) 안전선 설정을 만든다(셸·MCP·브라우저 실행 차단). */
+export function buildAgySettings({allowWeb = true} = {}) {
+  return {
+    agentMode: 'accept-edits',
+    toolPermission: 'request-review',
+    allowNonWorkspaceAccess: false,
+    permissions: {
+      allow: allowWeb ? ['read_url(*)'] : [],
+      deny: allowWeb
+        ? ['command(*)', 'mcp(*)', 'execute_url(*)', 'download_url(*)']
+        : ['command(*)', 'mcp(*)', 'read_url(*)', 'execute_url(*)', 'download_url(*)'],
+    },
+  };
+}
 
 function compareVersionsDesc(a, b) {
   const pa = a.version.split('.').map(Number);
@@ -170,7 +213,131 @@ export async function buildWriterPrompt(
   ].join('\n');
 }
 
-/** Claude Code CLI를 비대화형·도구 제한 모드로 실행해 draftPath 초안 JSON을 읽는다. */
+/** Antigravity CLI(`agy.exe`)를 --settings 안전선으로 실행해 상위 모델 체인을 순차 시도한다. */
+export async function runGeminiCli({
+  entry,
+  models = GEMINI_FALLBACK_MODELS,
+  prompt,
+  cwd,
+  allowWeb = true,
+  expectedFilePath,
+  timeoutMs = DEFAULT_TIMEOUT_MS,
+  logPath,
+  spawnImpl = spawn,
+  toolMappingHint = '',
+} = {}) {
+  const agyExe = typeof entry === 'string' ? entry : entry?.cmd;
+  if (!agyExe) {
+    return {ok: false, error: 'agy 실행 파일을 찾을 수 없습니다.'};
+  }
+  const settingsDir = await mkdtemp(path.join(os.tmpdir(), 'blog-agy-settings-'));
+  const settingsPath = path.join(settingsDir, 'settings.json');
+  await writeFile(settingsPath, JSON.stringify(buildAgySettings({allowWeb}), null, 2) + '\n', 'utf8');
+
+  const fullPrompt = `${String(prompt || '')}${toolMappingHint || ''}`;
+  const modelList = (Array.isArray(models) && models.length ? models : GEMINI_FALLBACK_MODELS);
+  let lastError = 'agy 실행에 실패했습니다.';
+
+  try {
+    for (const model of modelList) {
+      const args = [
+        '--model', model,
+        '--mode', 'accept-edits',
+        '--disable-slash-commands',
+        '--settings', settingsPath,
+        '--output-format', logPath ? 'stream-json' : 'json',
+        '-p', fullPrompt,
+      ];
+      const attempt = await new Promise((resolve) => {
+        let settled = false;
+        let timedOut = false;
+        let stderr = '';
+        let stdoutTail = '';
+        let logStream = null;
+        if (logPath) {
+          try {
+            logStream = createWriteStream(logPath, {flags: 'a'});
+            logStream.on('error', () => { logStream = null; });
+          } catch { logStream = null; }
+        }
+        const child = spawnImpl(agyExe, args, {
+          cwd,
+          stdio: ['ignore', 'pipe', 'pipe'],
+          windowsHide: true,
+        });
+        const finish = (res) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          try { logStream?.end(); } catch { /* ignore */ }
+          resolve(res);
+        };
+        const timer = setTimeout(() => {
+          timedOut = true;
+          try { child.kill('SIGTERM'); } catch { /* ignore */ }
+          finish({ok: false, retryable: true, error: `agy(${model}) 제한 시간(${timeoutMs}ms) 초과`});
+        }, timeoutMs);
+
+        child.stdout?.on?.('data', (chunk) => {
+          const text = String(chunk);
+          logStream?.write(text);
+          stdoutTail = (stdoutTail + text).slice(-GEMINI_STDOUT_TAIL_MAX);
+        });
+        child.stderr?.on?.('data', (chunk) => {
+          const text = String(chunk);
+          logStream?.write(text);
+          stderr += text;
+        });
+        child.on('error', (err) => {
+          finish({ok: false, retryable: false, error: `agy(${model}) 실행 오류: ${err.message}`});
+        });
+        const onDone = (code) => {
+          if (timedOut) return;
+          if (code !== 0) {
+            const detail = stderr.trim() || stdoutTail.trim();
+            const retryable = GEMINI_RETRYABLE_RE.test(detail);
+            finish({ok: false, retryable, error: `agy(${model}) 종료 코드 ${code}${detail ? `: ${detail.slice(-300)}` : ''}`});
+            return;
+          }
+          finish({ok: true, model, stdout: stdoutTail, stderr});
+        };
+        child.on('close', onDone);
+        child.on('exit', (code) => {
+          queueMicrotask(() => onDone(code));
+        });
+      });
+
+      if (attempt.ok) {
+        if (expectedFilePath && !existsSync(expectedFilePath)) {
+          const baseName = path.basename(expectedFilePath);
+          const nestedCandidates = [
+            path.join(cwd, 'data', 'blog', 'drafts', baseName),
+            path.join(cwd, baseName),
+          ];
+          for (const cand of nestedCandidates) {
+            if (cand !== expectedFilePath && existsSync(cand)) {
+              await mkdir(path.dirname(expectedFilePath), {recursive: true});
+              await rename(cand, expectedFilePath);
+              break;
+            }
+          }
+        }
+        if (expectedFilePath && !existsSync(expectedFilePath)) {
+          lastError = `agy(${model}) 실행은 끝났으나 결과 파일(${path.basename(expectedFilePath)})이 저장되지 않았습니다.`;
+          continue;
+        }
+        return {ok: true, model, stdout: attempt.stdout, stderr: attempt.stderr};
+      }
+      lastError = attempt.error;
+      if (!attempt.retryable) break;
+    }
+    return {ok: false, error: lastError};
+  } finally {
+    await rm(settingsDir, {recursive: true, force: true});
+  }
+}
+
+/** Claude Code CLI를 비대화형·도구 제한 모드로 실행해 draftPath 초안 JSON을 읽고, 한도 도달 시 Gemini로 대체한다. */
 export async function runWriter({
   exe,
   prompt,
@@ -179,10 +346,10 @@ export async function runWriter({
   spawnImpl = spawn,
   cwd = process.cwd(),
   logPath, // 주면 글쓰기 과정(stream-json)을 이 파일에 남기고, 시간 초과 때 마지막 도구 호출을 이유에 적는다(2026-11-27: 실패 원인이 안 남았음)
+  geminiFallback = true,
+  resolveGemini = resolveAgyExe,
+  geminiModels = GEMINI_FALLBACK_MODELS,
 } = {}) {
-  if (!exe) {
-    return {ok: false, error: 'claude 실행 파일을 찾을 수 없습니다.'};
-  }
   if (!draftPath) {
     return {ok: false, error: 'draftPath가 필요합니다.'};
   }
@@ -191,89 +358,132 @@ export async function runWriter({
   await mkdir(draftDir, {recursive: true});
   await rm(draftPath, {force: true});
 
-  const args = [
-    '-p',
-    '--model', WRITER_MODEL,
-    '--restricted',
-    '--tools', 'WebSearch,WebFetch,Write',
-    '--allowedTools', 'WebSearch,WebFetch,Write',
-    '--permission-mode', 'dontAsk',
-    '--permission-prompts', 'none',
-    ...(logPath ? ['--output-format', 'stream-json', '--verbose'] : ['--output-format', 'json']),
-    '--no-session-persistence',
-    '--strict-mcp-config',
-    prompt,
-  ];
+  let provider = 'claude';
+  let usedModel = WRITER_MODEL;
+  let claudeError = !exe ? 'claude 실행 파일을 찾을 수 없습니다.' : '';
 
-  const execResult = await new Promise((resolve) => {
-    let settled = false;
-    let timedOut = false;
-    let stderr = '';
-    const child = spawnImpl(exe, args, {
-      cwd: draftDir, // 작업 폴더를 초안 폴더로 해 두면 --restricted가 그 밖의 쓰기를 막는다(2026-11-26 시험)
-      stdio: ['ignore', 'pipe', 'pipe'],
-      windowsHide: true,
-    });
-    let logStream = null;
-    let lastTool = '';
-    if (logPath) {
-      try {
-        logStream = createWriteStream(logPath, {flags: 'a'});
-        logStream.on('error', () => { logStream = null; });
-      } catch { logStream = null; }
+  if (exe) {
+    const args = [
+      '-p',
+      '--model', WRITER_MODEL,
+      '--restricted',
+      '--tools', 'WebSearch,WebFetch,Write',
+      '--allowedTools', 'WebSearch,WebFetch,Write',
+      '--permission-mode', 'dontAsk',
+      '--permission-prompts', 'none',
+      ...(logPath ? ['--output-format', 'stream-json', '--verbose'] : ['--output-format', 'json']),
+      '--no-session-persistence',
+      '--strict-mcp-config',
+      prompt,
+    ];
+
+    const execResult = await new Promise((resolve) => {
+      let settled = false;
+      let timedOut = false;
+      let stderr = '';
+      let stdoutTail = '';
+      const child = spawnImpl(exe, args, {
+        cwd: draftDir, // 작업 폴더를 초안 폴더로 해 두면 --restricted가 그 밖의 쓰기를 막는다(2026-11-26 시험)
+        stdio: ['ignore', 'pipe', 'pipe'],
+        windowsHide: true,
+      });
+      let logStream = null;
+      let lastTool = '';
+      if (logPath) {
+        try {
+          logStream = createWriteStream(logPath, {flags: 'a'});
+          logStream.on('error', () => { logStream = null; });
+        } catch { logStream = null; }
+      }
       let buf = '';
       child.stdout?.on?.('data', (chunk) => {
         const text = String(chunk);
         logStream?.write(text);
-        buf += text;
-        const lines = buf.split(/\r?\n/);
-        buf = lines.pop();
-        for (const line of lines) {
-          try {
-            const ev = JSON.parse(line);
-            for (const c of ev?.message?.content || []) {
-              if (c?.type === 'tool_use') lastTool = `${c.name} ${JSON.stringify(c.input || {}).slice(0, 160)}`; // allow-literal: 이유 줄 길이 제한
-            }
-          } catch { /* 줄이 잘렸거나 JSON이 아님 */ }
+        stdoutTail = (stdoutTail + text).slice(-GEMINI_STDOUT_TAIL_MAX);
+        if (logPath) {
+          buf += text;
+          const lines = buf.split(/\r?\n/);
+          buf = lines.pop();
+          for (const line of lines) {
+            try {
+              const ev = JSON.parse(line);
+              for (const c of ev?.message?.content || []) {
+                if (c?.type === 'tool_use') lastTool = `${c.name} ${JSON.stringify(c.input || {}).slice(0, 160)}`; // allow-literal: 이유 줄 길이 제한
+              }
+            } catch { /* 줄이 잘렸거나 JSON이 아님 */ }
+          }
         }
       });
+
+      const finish = (outcome) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { logStream?.end(); } catch { /* ignore */ }
+        resolve(outcome);
+      };
+
+      const timer = setTimeout(() => {
+        timedOut = true;
+        try { child.kill('SIGTERM'); } catch { /* ignore */ }
+        finish({ok: false, error: `글쓰기 제한 시간(${timeoutMs}ms)을 초과했습니다.${lastTool ? ` 마지막 작업: ${lastTool}` : ''}`});
+      }, timeoutMs);
+
+      child.stderr?.on?.('data', (chunk) => { stderr += String(chunk); });
+      child.on('error', (err) => {
+        finish({ok: false, error: `실행 오류: ${err.message}`});
+      });
+
+      const onDone = (code) => {
+        if (timedOut) return;
+        if (code !== 0) {
+          const detail = stderr.trim() || stdoutTail.trim();
+          finish({ok: false, error: `claude 종료 코드 ${code}${detail ? `: ${detail.slice(-400)}` : ''}`});
+          return;
+        }
+        finish({ok: true});
+      };
+
+      child.on('close', onDone);
+      child.on('exit', (code) => {
+        queueMicrotask(() => onDone(code));
+      });
+    });
+
+    if (!execResult.ok) {
+      claudeError = execResult.error;
     }
+  }
 
-    const finish = (outcome) => {
-      if (settled) return;
-      settled = true;
-      clearTimeout(timer);
-      try { logStream?.end(); } catch { /* ignore */ }
-      resolve(outcome);
-    };
-
-    const timer = setTimeout(() => {
-      timedOut = true;
-      try { child.kill('SIGTERM'); } catch { /* ignore */ }
-      finish({ok: false, error: `글쓰기 제한 시간(${timeoutMs}ms)을 초과했습니다.${lastTool ? ` 마지막 작업: ${lastTool}` : ''}`});
-    }, timeoutMs);
-
-    child.stderr?.on?.('data', (chunk) => { stderr += String(chunk); });
-    child.on('error', (err) => {
-      finish({ok: false, error: `실행 오류: ${err.message}`});
+  if (claudeError) {
+    const canFallback = geminiFallback !== false && (!exe || isClaudeLimitError(claudeError));
+    if (!canFallback) {
+      return {ok: false, error: claudeError};
+    }
+    const gemEntry = resolveGemini();
+    if (!gemEntry) {
+      return {ok: false, error: claudeError};
+    }
+    const baseName = path.basename(draftPath);
+    const toolMappingHint = `\n\n참고(제미나이 대체 실행): 웹 검색·공식 페이지 확인 후, 현재 작업 폴더 안에 파일명 "${baseName}"으로 순수 JSON만 저장하라.`;
+    const gemRes = await runGeminiCli({
+      entry: gemEntry,
+      models: geminiModels,
+      prompt,
+      cwd: draftDir,
+      allowWeb: true,
+      expectedFilePath: draftPath,
+      timeoutMs,
+      logPath,
+      spawnImpl,
+      toolMappingHint,
     });
-
-    const onDone = (code) => {
-      if (timedOut) return;
-      if (code !== 0) {
-        finish({ok: false, error: `claude 종료 코드 ${code}${stderr ? `: ${stderr.trim()}` : ''}`});
-        return;
-      }
-      finish({ok: true});
-    };
-
-    child.on('close', onDone);
-    child.on('exit', (code) => {
-      queueMicrotask(() => onDone(code));
-    });
-  });
-
-  if (!execResult.ok) return execResult;
+    if (!gemRes.ok) {
+      return {ok: false, error: `${claudeError} / Gemini 대체 실패: ${gemRes.error}`};
+    }
+    provider = 'gemini';
+    usedModel = gemRes.model;
+  }
 
   let raw;
   try {
@@ -293,5 +503,5 @@ export async function runWriter({
     return {ok: false, error: '초안 JSON 루트가 객체가 아닙니다.'};
   }
 
-  return {ok: true, draft};
+  return {ok: true, draft, provider, model: usedModel};
 }

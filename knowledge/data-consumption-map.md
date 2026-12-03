@@ -64,6 +64,7 @@
 | `daily-loop.json` | 매일 루프 | `scripts/daily-loop.mjs`, `scripts/loop-health.mjs` | 운영 | 브리핑의 자동 루프 점검 줄 |
 | `daily-loop-server.log` | 매일 루프가 띄운 서버의 기록 | `scripts/daily-loop.mjs` | 운영 | 고장 원인 확인용 |
 | `briefing-state.json` | 시작 브리핑(`scripts/briefing-sync.mjs`, 깃 미추적·PC 로컬) | `scripts/briefing-sync.mjs`, `scripts/briefing.mjs`, `scripts/session-briefing-hook.mjs` | 운영 | 하루 1회(KST) 자동 브리핑·수집 완료 날짜 기록. 같은 날 이어 가는 새 채팅에서 중복 수집과 브리핑 반복을 막는다(2026-11-20 신설) |
+| `competitor-hub-v2/` | 새 기둥 2 통합 허브(`scripts/pillar2-competitor-hub.mjs`, 2026-12-03 무손상 1회 시험) | `scripts/pillar2-competitor-hub.mjs`, `output/pilot-v2/trial-summary.md` | 기획 입력(지시) | 2026-12-03 결정문 기둥 2 통합 허브(재수집 차단 대장 + 3덩어리 7영역 분석본 + 거짓 인용 대조 후 원본 즉시 폐기). 1회 시험 합격 후 기존 4개 수집기 교체 및 `next-episode-input.mjs` 연결 예정 |
 | `snapshots/` | (2026-11-12 저장 멈춤) | 없음 | 없음 | **삭제됨.** 동기화마다 한 장씩 쓰기만 하고 읽는 곳이 없었다(152개, 61MB). 그중 124개는 `.gitignore`에 넣기 전에 깃에 올라가 있어서 깃에서도 지웠다. 다른 PC에 남은 나머지는 지운다 |
 | `studio-browser-profile/` | (옛 스튜디오 자동 브라우저 프로필, 깃에 안 올림) | 없음 | 없음 | **삭제됨**(23MB). 쓰는 코드가 없다. 다른 PC에 남아 있으면 지운다 |
 | `studio-debug.png` | (2026-08-30 옛 디버그 캡처, 깃에 안 올림) | 없음 | 없음 | **삭제됨.** 다른 PC에 남아 있으면 지운다 |

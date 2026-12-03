@@ -522,7 +522,12 @@ export async function runTechOnce({
         });
       }
       draft = writerRes.draft;
-      rewriteCtx = {exe, prompt, topic};
+      rewriteCtx = {
+        exe,
+        prompt,
+        topic,
+        ...(writerRes.provider === 'gemini' ? {writerProvider: 'gemini', writerModel: writerRes.model} : {}),
+      };
     }
     if (draft?.topicId) topicId = draft.topicId;
   }
@@ -556,7 +561,9 @@ export async function runTechOnce({
     return {kind: 'ok', productLink};
   };
 
-  let extra = {};
+  let extra = rewriteCtx?.writerProvider
+    ? {writerProvider: rewriteCtx.writerProvider, writerModel: rewriteCtx.writerModel}
+    : {};
   let evalRes = await evaluateDraft();
   if (evalRes.kind === 'rejected' && rewriteCtx) {
     const firstReasons = evalRes.reasons;
@@ -624,6 +631,9 @@ export async function runTechOnce({
       reviewRes = {ok: false, error: err?.message || String(err)};
     }
 
+    const reviewProviderMeta = reviewRes?.provider === 'gemini'
+      ? {provider: 'gemini', model: reviewRes.model}
+      : {};
     if (!reviewRes?.ok) {
       extra = {
         ...extra,
@@ -654,6 +664,7 @@ export async function runTechOnce({
             issueCount: reviewRes.issues.length,
             revised: false,
             fallbackReason: String(revRes?.error || '독자 눈 수정 실행 실패').slice(0, PULL_ERROR_MAX_CHARS),
+            ...reviewProviderMeta,
           },
         };
       } else {
@@ -669,6 +680,7 @@ export async function runTechOnce({
               summary: reviewRes.summary || '',
               issueCount: reviewRes.issues.length,
               revised: true,
+              ...reviewProviderMeta,
             },
           };
         } else {
@@ -684,6 +696,7 @@ export async function runTechOnce({
               issueCount: reviewRes.issues.length,
               revised: false,
               fallbackReason: (revisedEval.reasons || ['수정본이 기계 검사에서 탈락했습니다.']).join('; ').slice(0, PULL_ERROR_MAX_CHARS),
+              ...reviewProviderMeta,
             },
           };
         }
@@ -696,6 +709,7 @@ export async function runTechOnce({
           summary: reviewRes.summary || '',
           issueCount: 0,
           revised: false,
+          ...reviewProviderMeta,
         },
       };
     }

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {EventEmitter} from 'node:events';
 import {execFileSync} from 'node:child_process';
 import {existsSync} from 'node:fs';
 import {mkdir, mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
@@ -16,6 +17,7 @@ import {
   composeHeroPrompt,
   cornerCrops,
   dHash,
+  defaultRunClaude,
   encodeForUpload,
   generateCandidates,
   hamming,
@@ -346,5 +348,41 @@ test('실제 ffmpeg: 그림 파일이 아니면 probeImage가 던진다', async 
     await mkdir(dir, {recursive: true});
     await writeFile(bad, 'not an image');
     await assert.rejects(() => probeImage(bad));
+  });
+});
+
+test('defaultRunClaude(hero-image): Claude 한도 도달 시 agy.exe(Gemini 4) 안전선 설정으로 자동 대체한다', async () => {
+  await withTmp(async (dir) => {
+    const calls = [];
+    const verdictPath = path.join(dir, 'verdict.json');
+    const res = await defaultRunClaude({
+      prompt: '후보 그림을 고르고 verdict.json에 저장하라.',
+      cwd: dir,
+      verdictPath,
+      exe: 'claude.exe',
+      resolveGemini: () => 'agy.exe',
+      spawnImpl: (cmd, args) => {
+        calls.push({cmd, args});
+        const child = new EventEmitter();
+        child.stdout = new EventEmitter();
+        child.stderr = new EventEmitter();
+        child.kill = () => true;
+        queueMicrotask(async () => {
+          if (cmd === 'claude.exe') {
+            child.stdout.emit('data', '{"api_error":"usage_limit_reached"}\n');
+            child.emit('close', 1);
+            return;
+          }
+          await writeFile(verdictPath, '{"chosen":"cand-1.png","reasons":["적합"],"fixes":[]}', 'utf8');
+          child.stdout.emit('data', '{"status":"SUCCESS"}\n');
+          child.emit('close', 0);
+        });
+        return child;
+      },
+    });
+    assert.equal(res.ok, true);
+    assert.equal(res.provider, 'gemini');
+    assert.equal(calls.length, 2);
+    assert.ok(calls[1].args.includes('--settings'));
   });
 });

@@ -1,7 +1,7 @@
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
 # 02. 블로그(가전·영어) · 커뮤니티 상세 흐름
 
-> 갱신: 2026-12-03 17:19 KST · [큰 그림으로 돌아가기](README.md)
+> 갱신: 2026-12-03 20:23 KST · [큰 그림으로 돌아가기](README.md)
 
 ```mermaid
 flowchart LR
@@ -9,9 +9,9 @@ flowchart LR
   B1["B1 블로그 주제·검색량 보충<br/>도구 2개"]
   B2["B2 블로그 초안·대표 이미지 작성<br/>도구 6개"]
   B2_REVIEW["B2-검수 발행 전 2중 검수<br/>도구 2개"]
-  B3["B3 블로그 자동 발행<br/>도구 4개"]
+  B3["🔴 B3 블로그 자동 발행<br/>도구 4개"]
   B4["B4 구글 색인·쿠팡 실적 수집<br/>도구 3개"]
-  B4_REVIEW["B4-검수 주간 3대 경고 점검 (승인 관문)<br/>도구 2개"]
+  B4_REVIEW["🔴 B4-검수 주간 3대 경고 점검 (승인 관문)<br/>도구 2개"]
     B1 --> B2 --> B2_REVIEW --> B3 --> B4
     B4 -. "색인·쿠팡 실적 반영" .-> B1
     B4 --> B4_REVIEW
@@ -43,9 +43,9 @@ flowchart LR
   class B1 stepOk
   class B2 stepOk
   class B2_REVIEW reviewOk
-  class B3 stepOk
+  class B3 broken
   class B4 stepOk
-  class B4_REVIEW gateOk
+  class B4_REVIEW broken
   class E1 stepOk
   class E2 stepOk
   class E2_REVIEW reviewOk

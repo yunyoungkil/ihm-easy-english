@@ -5,7 +5,7 @@ markmap:
 ---
 
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
-# 전체 운영 연결 지도 (2026-12-03 17:19 KST)
+# 전체 운영 연결 지도 (2026-12-03 20:23 KST)
 
 ## 유튜브 흐름 (Y1~Y6 + 3대 검수)
 ### 🟢 정상 · Y1 매일 자동 수집
@@ -23,7 +23,7 @@ markmap:
   - 다음 기획 입력 생성 (`scripts/next-episode-input.mjs`)
   - 국내 트렌드 수집(잡음 차단) (`scripts/korean-trends.mjs`)
   - 사례집 자동 수집 (`scripts/collect-packaging-cases.mjs`)
-- 끌어오는 데이터 (입력 6 · 출력 10)
+- 끌어오는 데이터 (입력 6 · 출력 12)
   - 입력: 채널 영상 목록 (`data/youtube/catalog.json`)
   - 입력: 경쟁 채널·키워드 (`data/youtube/market-demand.json`)
   - 입력: 이웃 채널 사례 출처 (`data/youtube/packaging-case-sources.json`)
@@ -40,6 +40,8 @@ markmap:
   - 출력: 썸네일·제목 사례집 (`data/youtube/packaging-cases.json`)
   - 출력: 다음 기획 입력 요약 1장 (`data/youtube/next-episode-input.md`)
   - 출력: 매일 루프 실행 기록 (`data/youtube/daily-loop.json`)
+  - 출력: 새 기둥 1 · 키워드·롱테일 실측 (`data/keywords/pillar1-keywords.json`)
+  - 출력: 새 기둥 2 · 경쟁 허브 대장 (`data/youtube/competitor-hub-v2/ledger.json`)
 - 참고자료·규칙 (2)
   - 데이터 소비 지도 (`knowledge/data-consumption-map.md`)
   - 유튜브 운영 지도 (`knowledge/youtube-operations.md`)
@@ -325,7 +327,7 @@ markmap:
   - 블로그 정책·안전선 (`knowledge/playbooks/blog-operations.md`)
 - 현재 상태: 정상 연결·가동 중
 
-### 🟢 정상 · B3 블로그 자동 발행
+### 🔴 끊김/멈춤 · B3 블로그 자동 발행
 - 언제 켜짐: B2-검수 통과 및 멈춤 상태가 아닐 때(월·수·금 무인 실행)
 - 승인·자동: 완전 자동 발행 (멈춤 상태면 즉시 중단)
 - 붙는 스킬: 없음 (코드/규칙 직접 실행)
@@ -341,7 +343,8 @@ markmap:
   - 출력: 실행 결과 이력 (`data/blog/tech-runs.json`)
 - 참고자료·규칙 (1)
   - 블로그 운영 지침 (`knowledge/playbooks/blog-operations.md`)
-- 현재 상태: 정상 연결·가동 중
+- 현재 상태 (1건)
+  - 블로그 자동 발행 멈춤 (임시 글 1편(lg-membership-points-use-and-convert) 대표님 확인 전까지 무인 실행 일시 대기(2026-12-03))
 
 ### 🟢 정상 · B4 구글 색인·쿠팡 실적 수집
 - 언제 켜짐: 무인 실행마다 또는 수동 수집 시
@@ -362,7 +365,7 @@ markmap:
   - 색인 벽·실적 기준 (`knowledge/playbooks/blog-operations.md`)
 - 현재 상태: 정상 연결·가동 중
 
-### 🟢 정상 · B4-검수 주간 3대 경고 점검 (승인 관문)
+### 🔴 끊김/멈춤 · B4-검수 주간 3대 경고 점검 (승인 관문)
 - 언제 켜짐: 주 1회(7일마다) 또는 아침 브리핑 경고 점검 알림 시
 - 승인·자동: 경고 감지 시 자동 발행 즉시 정지 → 대표님 승인 전 재개 금지
 - 검수 세부 항목 (4)
@@ -381,7 +384,8 @@ markmap:
   - 출력: 경고 시 멈춤 상태 기록 (`data/blog/tech-paused.json`)
 - 참고자료·규칙 (1)
   - 유튜브와 동일 애드센스 보호 (`knowledge/playbooks/blog-operations.md`)
-- 현재 상태: 정상 연결·가동 중
+- 현재 상태 (1건)
+  - 멈춤 상태 — 대표님 승인 전 재개 금지
 
 ## 영어 블로그 흐름 (E1~E3 + 2중 검수)
 ### 🟢 정상 · E1 영어 블로그 소재·검색어 선정
@@ -551,8 +555,9 @@ markmap:
 - 현재 상태: 정상 연결·가동 중
 
 ## 🔴 미연결·주의 구역
-- 멈춤·점검 필요 단계 (0건)
-  - 없음
+- 멈춤·점검 필요 단계 (2건)
+  - 🔴 끊김/멈춤 B3 블로그 자동 발행: 블로그 자동 발행 멈춤 (임시 글 1편(lg-membership-points-use-and-convert) 대표님 확인 전까지 무인 실행 일시 대기(2026-12-03))
+  - 🔴 끊김/멈춤 B4-검수 주간 3대 경고 점검 (승인 관문): 멈춤 상태 — 대표님 승인 전 재개 금지
 - 외부 참고자료 미연결 (3건) / 메모함 대기 (1건)
   - 🔴 미연결: `public/reference/anthropic_intro.gif`
   - 🔴 미연결: `public/reference/blog-benchmarks-2026-11-28`
@@ -569,23 +574,23 @@ markmap:
     - studio-debug.png(없음)
   - 블로그 미참조 데이터: english-drafts
 - 장기 미참조 스크립트 (20건)
-  - `scripts/analyze-bgm.mjs` (package.json·스크립트·테스트 어디서도 미참조(76일 전 수정))
+  - `scripts/analyze-bgm.mjs` (package.json·스크립트·테스트 어디서도 미참조(77일 전 수정))
   - `scripts/build-ep18-subtitles.mjs` (일회성 과거 에피소드 스크립트(참조 0곳, 75일 전 수정))
-  - `scripts/build-ep19-index-html.mjs` (일회성 과거 에피소드 스크립트(참조 0곳, 72일 전 수정))
-  - `scripts/build-ep19-subtitles.mjs` (일회성 과거 에피소드 스크립트(참조 0곳, 72일 전 수정))
-  - `scripts/build-ep20-index-html.mjs` (일회성 과거 에피소드 스크립트(참조 0곳, 72일 전 수정))
-  - `scripts/build-ep20-subtitles.mjs` (일회성 과거 에피소드 스크립트(참조 0곳, 72일 전 수정))
-  - `scripts/build-ep22-subtitles.mjs` (일회성 과거 에피소드 스크립트(참조 0곳, 26일 전 수정))
+  - `scripts/build-ep19-index-html.mjs` (일회성 과거 에피소드 스크립트(참조 0곳, 74일 전 수정))
+  - `scripts/build-ep19-subtitles.mjs` (일회성 과거 에피소드 스크립트(참조 0곳, 74일 전 수정))
+  - `scripts/build-ep20-index-html.mjs` (일회성 과거 에피소드 스크립트(참조 0곳, 73일 전 수정))
+  - `scripts/build-ep20-subtitles.mjs` (일회성 과거 에피소드 스크립트(참조 0곳, 73일 전 수정))
+  - `scripts/build-ep22-subtitles.mjs` (일회성 과거 에피소드 스크립트(참조 0곳, 48일 전 수정))
   - `scripts/build-multilingual-subtitles.mjs` (package.json·스크립트·테스트 어디서도 미참조(75일 전 수정))
-  - `scripts/check-youtube-api-key.mjs` (package.json·스크립트·테스트 어디서도 미참조(96일 전 수정))
-  - `scripts/extract-ep16-captions.mjs` (package.json·스크립트·테스트 어디서도 미참조(75일 전 수정))
+  - `scripts/check-youtube-api-key.mjs` (package.json·스크립트·테스트 어디서도 미참조(111일 전 수정))
+  - `scripts/extract-ep16-captions.mjs` (package.json·스크립트·테스트 어디서도 미참조(74일 전 수정))
   - `scripts/extract-ep17-captions.mjs` (package.json·스크립트·테스트 어디서도 미참조(75일 전 수정))
   - `scripts/extract-ep18-captions.mjs` (package.json·스크립트·테스트 어디서도 미참조(75일 전 수정))
-  - `scripts/extract-ep19-captions.mjs` (package.json·스크립트·테스트 어디서도 미참조(72일 전 수정))
-  - `scripts/extract-ep20-captions.mjs` (package.json·스크립트·테스트 어디서도 미참조(72일 전 수정))
+  - `scripts/extract-ep19-captions.mjs` (package.json·스크립트·테스트 어디서도 미참조(74일 전 수정))
+  - `scripts/extract-ep20-captions.mjs` (package.json·스크립트·테스트 어디서도 미참조(73일 전 수정))
   - `scripts/find-syntax-error.mjs` (package.json·스크립트·테스트 어디서도 미참조(95일 전 수정))
-  - `scripts/gen-ep20-translations.mjs` (일회성 과거 에피소드 스크립트(참조 0곳, 72일 전 수정))
-  - `scripts/generate-core-pass-sfx.mjs` (package.json·스크립트·테스트 어디서도 미참조(96일 전 수정))
+  - `scripts/gen-ep20-translations.mjs` (일회성 과거 에피소드 스크립트(참조 0곳, 73일 전 수정))
+  - `scripts/generate-core-pass-sfx.mjs` (package.json·스크립트·테스트 어디서도 미참조(112일 전 수정))
   - `scripts/generate-ep18-html.mjs` (package.json·스크립트·테스트 어디서도 미참조(75일 전 수정))
   - `scripts/sheet-thumbs1.mjs` (package.json·스크립트·테스트 어디서도 미참조(16일 전 수정))
   - `scripts/sheet-thumbs3.mjs` (package.json·스크립트·테스트 어디서도 미참조(16일 전 수정))

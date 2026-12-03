@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {writeFile} from 'node:fs/promises';
+import {EventEmitter} from 'node:events';
+import {mkdtemp, rm, writeFile} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
 import path from 'node:path';
 
 import {
@@ -10,6 +12,7 @@ import {
   TECH_CRITERIA,
   buildReaderReviewPrompt,
   buildReaderRevisionPrompt,
+  defaultRunClaude,
   getBlogReviewCriteria,
   parseVerdict,
   reviewBlogDraft,
@@ -119,4 +122,42 @@ test('reviewBlogDraft: verdict.json을 읽어 pass·revise·실패를 정확히 
   });
   assert.equal(failRes.ok, false);
   assert.ok(failRes.error.includes('시간 초과'));
+});
+
+test('defaultRunClaude: Claude 한도 도달 시 agy.exe(Gemini 4) 안전선 설정으로 자동 대체한다', async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'blog-review-fallback-'));
+  try {
+    const calls = [];
+    const res = await defaultRunClaude({
+      prompt: '검수해',
+      cwd: dir,
+      exe: 'claude.exe',
+      resolveGemini: () => 'agy.exe',
+      spawnImpl: (cmd, args) => {
+        calls.push({cmd, args});
+        const child = new EventEmitter();
+        child.stdout = new EventEmitter();
+        child.stderr = new EventEmitter();
+        child.kill = () => true;
+        queueMicrotask(async () => {
+          if (cmd === 'claude.exe') {
+            child.stdout.emit('data', '{"api_error":"usage_limit_reached"}\n');
+            child.emit('close', 1);
+            return;
+          }
+          await writeFile(path.join(dir, 'verdict.json'), '{"verdict":"pass","summary":"좋음","issues":[]}', 'utf8');
+          child.stdout.emit('data', '{"status":"SUCCESS"}\n');
+          child.emit('close', 0);
+        });
+        return child;
+      },
+    });
+    assert.equal(res.ok, true);
+    assert.equal(res.provider, 'gemini');
+    assert.equal(calls.length, 2);
+    assert.ok(calls[1].args.includes('--settings'));
+    assert.ok(calls[1].args.includes('--disable-slash-commands'));
+  } finally {
+    await rm(dir, {recursive: true, force: true});
+  }
 });

@@ -510,7 +510,7 @@ export async function runTechOnce({
       }
       const exe = d.resolveClaudeExe();
       const recentBriefs = posts.slice(-5).map((p) => p?.hero?.brief).filter(Boolean); // allow-literal: 설계 C절 최근 설계도 5개
-      const prompt = await d.buildWriterPrompt(topic, {posts, draftPath: relDraftPath, recentBriefs, now});
+      const prompt = await d.buildWriterPrompt(topic, {posts, draftPath: relDraftPath, recentBriefs, now, projectDir});
       const writerRes = await d.runWriter({exe, prompt, draftPath: absDraftPath, cwd: projectDir, logPath: await writerLogPath(projectDir, date, topicId)});
       if (!writerRes?.ok) {
         return recordAndReturn({

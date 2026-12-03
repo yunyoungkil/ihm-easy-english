@@ -21,6 +21,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {DISCLOSURE} from './check-post.mjs';
+import {formatBenchmarkPromptSection} from './benchmark-summary.mjs';
 import {formatVolume, normalizeKeyword} from './keyword-volume.mjs';
 
 const MODULE_DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -95,9 +96,19 @@ export function isPostLive(post, now = new Date()) {
 /** 글쓰기 지침 + 주제 + 중복 방지용 기존 글 목록 + 저장 경로를 합친 프롬프트를 만든다. */
 export async function buildWriterPrompt(
   topic,
-  {posts = [], draftPath = `data/blog/drafts/${topic?.topicId || 'draft'}.json`, recentBriefs = [], now = new Date()} = {},
+  {
+    posts = [],
+    draftPath = `data/blog/drafts/${topic?.topicId || 'draft'}.json`,
+    recentBriefs = [],
+    now = new Date(),
+    projectDir = process.cwd(),
+    benchmarkSummary,
+  } = {},
 ) {
   const guide = await readFile(PROMPT_TEMPLATE_PATH, 'utf8');
+  const benchmarkSection = typeof benchmarkSummary === 'string'
+    ? benchmarkSummary
+    : await formatBenchmarkPromptSection({projectDir});
   const recentTitles = (posts || [])
     .slice(-RECENT_POSTS_LIMIT)
     .map((p) => `- [${p.topicId}] ${p.title}`)
@@ -147,6 +158,7 @@ export async function buildWriterPrompt(
     '',
     `## 같은 갈래로 이미 올린 글 (본문 링크 후보, 지침 6절)${topic?.cluster ? ` — 갈래: ${topic.cluster}` : ''}`,
     sameClusterLines || '(없음 — 이번 글에는 다른 글 링크를 넣지 않는다)',
+    ...(benchmarkSection ? ['', benchmarkSection] : []),
     ...(recentHeroLines
       ? [
         '',

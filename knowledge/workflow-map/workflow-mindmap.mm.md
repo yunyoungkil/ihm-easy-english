@@ -5,7 +5,7 @@ markmap:
 ---
 
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
-# 전체 운영 연결 지도 (2026-12-03 16:42 KST)
+# 전체 운영 연결 지도 (2026-12-03 17:19 KST)
 
 ## 유튜브 흐름 (Y1~Y6 + 3대 검수)
 ### 🟢 정상 · Y1 매일 자동 수집
@@ -261,8 +261,9 @@ markmap:
   - [🟢 가동] ① 네이버·구글 조사 → AI 3칸 잡음 제거(통과·보류·제외) — 유튜브 5소스(네이버 실측 35건·댓글·영어 서치 콘솔 매일 루프 포함)·3단계 분류(유지 39/보류 2/제외 11)·2서랍(A 11/B 28) 가동 중
   - [🟢 가동] ③ 블로그 상위 글 빈틈 벤치마킹 + 글쓰기 전 0.1초 방화벽 — 가전 블로그 글쓰기 전 0.1초 방화벽 실호출 가동 중 · 12/24 점검 후 빈틈 벤치마킹 본격화
 - 붙는 스킬: 없음 (코드/규칙 직접 실행)
-- 돌아가는 도구 (1)
+- 돌아가는 도구 (2)
   - 네이버 월 검색량 조회 (`scripts/blog/keyword-volume.mjs`)
+  - 옛 검색어 금융·개발 잡음 자동 차단 (`scripts/blog/old-sc-queries.mjs`)
 - 끌어오는 데이터 (입력 3 · 출력 1)
   - 입력: 옛 서치 콘솔 검색어 (`data/blog/sources`)
   - 입력: 구글 색인·노출 실측 (`data/blog/search-console.json`)
@@ -271,7 +272,7 @@ markmap:
 - 참고자료·규칙 (3)
   - 블로그 운영 지침 (`knowledge/playbooks/blog-operations.md`)
   - 블로그 SEO 실증 자료집 (`knowledge/blog-seo-affiliate-research-2026-11-26.md`)
-  - 11/28 블로그 벤치마크 (12/24 대기) (`data/blog/benchmarks/2026-11-28-summary.md`)
+  - 11/28 블로그 벤치마크 요약 (글쓰기 연결) (`data/blog/benchmarks/2026-11-28-summary.md`)
 - 현재 상태: 정상 연결·가동 중
 
 ### 🟢 정상 · B2 블로그 초안·대표 이미지 작성
@@ -283,8 +284,9 @@ markmap:
 - 반영된 논의 결정 (1)
   - [🟢 가동] ③ 블로그 상위 글 빈틈 벤치마킹 + 글쓰기 전 0.1초 방화벽 — 가전 블로그 글쓰기 전 0.1초 방화벽 실호출 가동 중 · 12/24 점검 후 빈틈 벤치마킹 본격화
 - 붙는 스킬: 없음 (코드/규칙 직접 실행)
-- 돌아가는 도구 (5)
+- 돌아가는 도구 (6)
   - 초안 작성 (`scripts/blog/write-tech-post.mjs`)
+  - 상위 글 벤치마크 요약 연결 (`scripts/blog/benchmark-summary.mjs`)
   - 글쓰기 전 0.1초 방화벽(실호출 가동 중) (`scripts/keyword-triage.mjs`)
   - 대표 이미지 생성 (`scripts/blog/hero-image.mjs`)
   - 대표 이미지 합성 (`scripts/blog/hero-stage.mjs`)
@@ -293,9 +295,10 @@ markmap:
   - 입력: 발행 대기열 (`data/blog/tech-queue.json`)
   - 입력: 같은 갈래 내부 링크 후보 (`data/blog/tech-posts.json`)
   - 출력: 블로그 초안 보관 (`data/blog/drafts`)
-- 참고자료·규칙 (2)
+- 참고자료·규칙 (3)
   - 블로그 글쓰기 지침 (`scripts/blog/prompts/tech-post.md`)
   - 블로그 운영 지침 (`knowledge/playbooks/blog-operations.md`)
+  - 11/28 상위 글 실측 요약 (`data/blog/benchmarks/2026-11-28-summary.md`)
 - 현재 상태: 정상 연결·가동 중
 
 ### 🟢 정상 · B2-검수 발행 전 2중 검수
@@ -564,7 +567,7 @@ markmap:
     - snapshots/(없음)
     - studio-browser-profile/(없음)
     - studio-debug.png(없음)
-  - 블로그 미참조 데이터: benchmarks, english-drafts
+  - 블로그 미참조 데이터: english-drafts
 - 장기 미참조 스크립트 (20건)
   - `scripts/analyze-bgm.mjs` (package.json·스크립트·테스트 어디서도 미참조(76일 전 수정))
   - `scripts/build-ep18-subtitles.mjs` (일회성 과거 에피소드 스크립트(참조 0곳, 75일 전 수정))

@@ -104,6 +104,19 @@ test('buildWriterPrompt: 주제·검색어·DISCLOSURE 금지 안내·draftPath�
   assert.ok(prompt.includes('이 포스팅은 쿠팡 파트너스 활동의 일환으로') || prompt.includes('대가 문구'));
   assert.ok(prompt.includes('절대 직접 쓰지 않는다') || prompt.includes('쓰지 말'));
   assert.ok(prompt.includes('이미 올린 다른 글'));
+  assert.ok(prompt.includes('상위 가전 블로그 실측 참고'));
+
+  const noBenchDir = await mkdtemp(path.join(tmpdir(), 'no-bench-'));
+  try {
+    const promptWithoutBench = await buildWriterPrompt(topic, {
+      posts: [],
+      draftPath,
+      projectDir: noBenchDir,
+    });
+    assert.equal(promptWithoutBench.includes('상위 가전 블로그 실측 참고'), false);
+  } finally {
+    await rm(noBenchDir, {recursive: true, force: true});
+  }
 });
 
 function makeFakeChild() {

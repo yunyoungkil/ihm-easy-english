@@ -345,10 +345,11 @@ export const WORKFLOW_STAGES = Object.freeze([
     refsAndRules: [
       {path: 'knowledge/playbooks/blog-operations.md', label: '블로그 운영 지침'},
       {path: 'knowledge/blog-seo-affiliate-research-2026-11-26.md', label: '블로그 SEO 실증 자료집'},
-      {path: 'data/blog/benchmarks/2026-11-28-summary.md', label: '11/28 블로그 벤치마크 (12/24 대기)', optional: true},
+      {path: 'data/blog/benchmarks/2026-11-28-summary.md', label: '11/28 블로그 벤치마크 요약 (글쓰기 연결)', optional: true},
     ],
     scripts: [
       {path: 'scripts/blog/keyword-volume.mjs', label: '네이버 월 검색량 조회'},
+      {path: 'scripts/blog/old-sc-queries.mjs', label: '옛 검색어 금융·개발 잡음 자동 차단'},
     ],
   },
   {
@@ -370,9 +371,11 @@ export const WORKFLOW_STAGES = Object.freeze([
     refsAndRules: [
       {path: 'scripts/blog/prompts/tech-post.md', label: '블로그 글쓰기 지침'},
       {path: 'knowledge/playbooks/blog-operations.md', label: '블로그 운영 지침'},
+      {path: 'data/blog/benchmarks/2026-11-28-summary.md', label: '11/28 상위 글 실측 요약', optional: true},
     ],
     scripts: [
       {path: 'scripts/blog/write-tech-post.mjs', label: '초안 작성'},
+      {path: 'scripts/blog/benchmark-summary.mjs', label: '상위 글 벤치마크 요약 연결'},
       {path: 'scripts/keyword-triage.mjs', label: '글쓰기 전 0.1초 방화벽(실호출 가동 중)'},
       {path: 'scripts/blog/hero-image.mjs', label: '대표 이미지 생성'},
       {path: 'scripts/blog/hero-stage.mjs', label: '대표 이미지 합성'},
@@ -1551,7 +1554,7 @@ export function renderResearchSynergyMindmap(state) {
     `- 🟢 구글 실측 색인·노출·검색어 (\`data/blog/search-console.json\`)`,
     `- 🟢 네이버 월 검색량 조회 후 대기열 우선순위 결정 (\`data/blog/tech-queue.json\`)`,
     `- 🟢 글쓰기 전 0.1초 방화벽(본문 복붙·출처 누락·기발행 중복 차단) 실호출 가동 중`,
-    `- 🟠 동결 대기(12/24 후): 상위 글 빈틈 벤치마킹 본격화 (\`data/blog/benchmarks/2026-11-28-summary.md\`)`,
+    `- 🟢 즉시 연결(12/03): 상위 22편 실측 요약 글쓰기 연결 (\`data/blog/benchmarks/2026-11-28-summary.md\`) · 옛 검색어 금융 잡음 차단`,
     `## 3. 영어 블로그 (영상 복습 + 검색 유입 · english.d40m.com)`,
     `- 🟢 유튜브 공개·예약 영상 → 복습 글·미니 과외방 ${engLabel} (\`data/blog/english-posts.json\`)`,
     `- 🟢 구글 서치 콘솔 실측 매일 루프 자동 수집 연결 완료 (\`data/blog/english-search-console.json\`)`,
@@ -2180,7 +2183,7 @@ ${mindmapBody}
       'data/blog/tech-runs.json': ['가전 블로그 실행 기록', '새벽 무인 글쓰기·발행 성공/실패 이력'],
       'data/blog/search-console.json': ['가전 블로그 구글 실측', 'tech.d40m.com 글별 구글 색인 여부와 검색 노출·클릭'],
       'data/blog/english-search-console.json': ['영어 블로그 구글 실측', 'english.d40m.com 글별 구글 색인 여부와 검색 노출·클릭'],
-      'data/blog/benchmarks/2026-11-28-summary.md': ['11/28 블로그 벤치마크 요약', '네이버 상위 블로그 22편 구조·빈틈 참고 요약(12/24 점검 후 본격 반영)'],
+      'data/blog/benchmarks/2026-11-28-summary.md': ['11/28 블로그 벤치마크 요약', '네이버 상위 블로그 22편 구조·실측 요약(가전 블로그 글쓰기 연결 완료)'],
       'data/blog/sources/old-sc-queries-2026-11-25.csv': ['옛 블로그 서치 콘솔 검색어', '이전 블로그에서 유입되던 검색어 499개 목록'],
       'data/youtube/speech-patterns.json': ['경쟁 영상 말투 수치', '롱폼·쇼츠별 말하기 속도와 어미 비율 참고 수치'],
       'data/youtube/outlier-reports': ['합친 아웃라이어 리포트 폴더', '경쟁 영상 88편의 제목·썸네일·대본·댓글 통합 관찰 기록'],

@@ -513,14 +513,6 @@
       "updatedAt": "2026-12-03T10:11:55.894Z",
       "naverRelatedTop": [
         {
-          "keyword": "영어학원",
-          "pc": 3110,
-          "mobile": 38600,
-          "total": 41710,
-          "lowerBound": false,
-          "compIdx": "높음"
-        },
-        {
           "keyword": "영어",
           "pc": 7300,
           "mobile": 29600,
@@ -535,22 +527,6 @@
           "total": 15920,
           "lowerBound": false,
           "compIdx": "높음"
-        },
-        {
-          "keyword": "영어이름",
-          "pc": 5970,
-          "mobile": 9910,
-          "total": 15880,
-          "lowerBound": false,
-          "compIdx": "높음"
-        },
-        {
-          "keyword": "해커스인강",
-          "pc": 8560,
-          "mobile": 6890,
-          "total": 15450,
-          "lowerBound": false,
-          "compIdx": "중간"
         },
         {
           "keyword": "영어공부혼자하기",
@@ -615,14 +591,6 @@
           "total": 8630,
           "lowerBound": false,
           "compIdx": "낮음"
-        },
-        {
-          "keyword": "영어회화학원",
-          "pc": 1550,
-          "mobile": 6690,
-          "total": 8240,
-          "lowerBound": false,
-          "compIdx": "높음"
         },
         {
           "keyword": "교육",
@@ -825,14 +793,6 @@
           "compIdx": "높음"
         },
         {
-          "keyword": "해커스인강",
-          "pc": 8560,
-          "mobile": 6890,
-          "total": 15450,
-          "lowerBound": false,
-          "compIdx": "중간"
-        },
-        {
           "keyword": "영어공부혼자하기",
           "pc": 4480,
           "mobile": 9970,
@@ -845,14 +805,6 @@
           "pc": 1800,
           "mobile": 6970,
           "total": 8770,
-          "lowerBound": false,
-          "compIdx": "높음"
-        },
-        {
-          "keyword": "영어학습지",
-          "pc": 770,
-          "mobile": 6880,
-          "total": 7650,
           "lowerBound": false,
           "compIdx": "높음"
         },
@@ -881,14 +833,6 @@
           "compIdx": "높음"
         },
         {
-          "keyword": "해커스영어",
-          "pc": 2680,
-          "mobile": 3510,
-          "total": 6190,
-          "lowerBound": false,
-          "compIdx": "중간"
-        },
-        {
           "keyword": "영어해석",
           "pc": 2570,
           "mobile": 3130,
@@ -909,14 +853,6 @@
           "pc": 660,
           "mobile": 3780,
           "total": 4440,
-          "lowerBound": false,
-          "compIdx": "높음"
-        },
-        {
-          "keyword": "성인영어학습지",
-          "pc": 940,
-          "mobile": 2170,
-          "total": 3110,
           "lowerBound": false,
           "compIdx": "높음"
         },

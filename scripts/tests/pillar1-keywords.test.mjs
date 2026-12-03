@@ -122,3 +122,33 @@ test('runPillar1: 3원천 통합·검색량 병합·14일 캐시 재사용·하�
     await rm(dir, {recursive: true, force: true});
   }
 });
+
+test('filterAcademyNoise 및 runPillar1DailyRefresh: 유튜브·영어블로그 학원 잡음을 거르고 3채널 시드를 갱신한다', async () => {
+  const {filterAcademyNoise, runPillar1DailyRefresh} = await import('../pillar1-keywords.mjs');
+  const filtered = filterAcademyNoise([
+    {keyword: '영어학원', total: 41710},
+    {keyword: '해커스인강', total: 15450},
+    {keyword: '영어발음기호', total: 4350},
+  ], '유튜브');
+  assert.deepEqual(filtered.map((k) => k.keyword), ['영어발음기호']);
+  assert.equal(filterAcademyNoise([{keyword: '영어학원', total: 100}], '가전블로그').length, 1);
+
+  const dir = await mkdtemp(path.join(tmpdir(), 'p1-daily-'));
+  try {
+    const res = await runPillar1DailyRefresh({
+      projectDir: dir,
+      skipNaverBrowser: true,
+      channelSeeds: {'유튜브': ['영어 발음'], '가전블로그': ['교통카드 안됨']},
+      deps: {
+        relatedKeywords: async (s) => [{keyword: s === '영어 발음' ? '영어발음기호' : '삼성페이 교통카드', total: 3000}],
+        lookupVolumes: async () => new Map(),
+        fetchGoogleSuggest: async () => ({ok: true, blocked: false, status: 200, items: []}),
+        sleep: async () => {},
+      },
+    });
+    assert.equal(res.ok, true);
+    assert.equal(res.results.length, 2);
+  } finally {
+    await rm(dir, {recursive: true, force: true});
+  }
+});

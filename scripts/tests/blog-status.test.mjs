@@ -218,3 +218,17 @@ test('쿠팡 실적 수집본이 있으면 블로그 링크 클릭·주문·수�
   assert.match(line, /쿠팡 28일 블로그 링크 클릭 3·주문 1·수수료 360원 · 계정 전체 수수료 27000원\(2026-11-27 수집\)/);
   assert.doesNotMatch(summarizeBlogStatus(base), /쿠팡 28일/);
 });
+
+test('summarizeBlogStatus: 상위 블로그 참고 요약 90일 경과 및 주 검색어 중복 경고를 표시한다', () => {
+  const line = summarizeBlogStatus({
+    runs: [{date: '2026-12-03', outcome: 'published'}],
+    posts: [{topicId: 'p1', targetKeyword: '삼성페이 교통카드'}],
+    queue: [{topicId: 'q2', targetKeyword: '삼성페이 교통카드', searchVolume: {total: 1000}}],
+    pause: {paused: false},
+    signalChecks: [{date: '2026-12-03', searchConsole: 'ok', adsense: 'ok', coupang: 'ok'}],
+    benchmarkDate: '2026-08-01',
+    now: new Date('2026-12-03T09:00:00+09:00'),
+  });
+  assert.match(line, /주 검색어 중복 1건/);
+  assert.match(line, /상위 블로그 참고 요약 90일 경과/);
+});

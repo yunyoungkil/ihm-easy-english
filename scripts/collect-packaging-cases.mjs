@@ -10,10 +10,12 @@ import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {
   CREDITS,
+  enforceActiveCaseCap,
   loadCases,
   validateCases,
   indexLine,
   MAKE_WITH_PREFIXES,
+  MAX_ACTIVE_CASES,
   MAX_ANALYSIS_CHARS,
   MAX_INDEX_LINE_CHARS,
   MAX_TITLE_CHARS,
@@ -867,6 +869,8 @@ export async function collectPackagingCases({
 
   if (!dryRun) {
     if (added.length > 0) {
+      const capped = enforceActiveCaseCap(lib, {maxActive: MAX_ACTIVE_CASES});
+      lib.cases = capped.lib.cases;
       mkdirSync(dirname(casesFile), {recursive: true});
       writeFileSync(casesFile, `${JSON.stringify(lib, null, 2)}\n`, 'utf8');
     }
@@ -996,6 +1000,8 @@ export async function collectFromOutlierReports({
 
   if (!dryRun) {
     if (added.length > 0) {
+      const capped = enforceActiveCaseCap(lib, {maxActive: MAX_ACTIVE_CASES});
+      lib.cases = capped.lib.cases;
       mkdirSync(dirname(casesFile), {recursive: true});
       writeFileSync(casesFile, `${JSON.stringify(lib, null, 2)}\n`, 'utf8');
     }

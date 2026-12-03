@@ -86,3 +86,52 @@ export async function readPause(dir) {
 export async function writePause(dir, reason, now) {
   await writeJson(dir, FILES.pause, {paused: true, since: now.toISOString(), reason});
 }
+
+/** 블로그 주 검색어를 공백·대소문자 무시 형태로 정규화한다. */
+export function normalizeBlogKeyword(kw = '') {
+  return String(kw || '').toLowerCase().replace(/\s+/g, ' ').trim();
+}
+
+/**
+ * 같은 블로그 안에서 핵심 주 검색어(targetKeyword) 중복·자기 잠식을 검사한다.
+ * 정규화 문자열이 완전히 같거나, 2개 이상 핵심 어절의 겹침 비율이 0.8 이상이면 conflict: true.
+ */
+export function findKeywordCannibalization({targetKeyword = '', topicId = '', existingPosts = [], queueItems = []} = {}) {
+  const norm = normalizeBlogKeyword(targetKeyword);
+  if (!norm) return {conflict: false};
+  const tokens = new Set(norm.split(' ').filter((w) => w.length >= 2));
+  const pool = [
+    ...(Array.isArray(existingPosts) ? existingPosts : []).map((p) => ({source: 'post', topicId: p?.topicId || p?.slug || '', kw: p?.targetKeyword || ''})),
+    ...(Array.isArray(queueItems) ? queueItems : []).map((q) => ({source: 'queue', topicId: q?.topicId || '', kw: q?.targetKeyword || ''})),
+  ];
+
+  for (const item of pool) {
+    if (!item.kw) continue;
+    if (topicId && item.topicId && item.topicId === topicId) continue;
+    const otherNorm = normalizeBlogKeyword(item.kw);
+    if (!otherNorm) continue;
+    if (otherNorm === norm) {
+      return {
+        conflict: true,
+        reason: `핵심 주 검색어 중복(자기 잠식): "${targetKeyword}" ↔ "${item.kw}" (${item.topicId || item.source})`,
+        matchedTopicId: item.topicId || null,
+        matchedKeyword: item.kw,
+      };
+    }
+    const otherTokens = new Set(otherNorm.split(' ').filter((w) => w.length >= 2));
+    if (tokens.size >= 2 && otherTokens.size >= 2) {
+      let inter = 0;
+      for (const t of tokens) if (otherTokens.has(t)) inter += 1;
+      const jaccard = inter / (tokens.size + otherTokens.size - inter);
+      if (jaccard >= 0.8) {
+        return {
+          conflict: true,
+          reason: `핵심 주 검색어 유사 중복(자기 잠식): "${targetKeyword}" ↔ "${item.kw}" (${item.topicId || item.source})`,
+          matchedTopicId: item.topicId || null,
+          matchedKeyword: item.kw,
+        };
+      }
+    }
+  }
+  return {conflict: false};
+}

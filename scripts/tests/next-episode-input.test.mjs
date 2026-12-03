@@ -275,9 +275,11 @@ test('14~17절(2026-12-03): 기둥 1·2 요약·조건부 커뮤니티 신호·�
   assert.ok(renderPillar1Keywords(null).join('\n').includes('수집 전'));
   const p1Sum = summarizePillar1Keywords({
     updatedAt: '2026-12-03T10:00:00Z',
-    seeds: [{seed: '영어 발음', tag: '유튜브', naverRelatedTop: [{keyword: '영어학원', total: 41710}]}],
+    seeds: [{seed: '영어 발음', tag: '유튜브', naverRelatedTop: [{keyword: '영어학원', total: 41710}, {keyword: '영어발음기호', total: 4350}]}],
   });
-  assert.ok(renderPillar1Keywords(p1Sum).join('\n').includes('영어학원(월 41,710)'));
+  const p1Md = renderPillar1Keywords(p1Sum).join('\n');
+  assert.ok(!p1Md.includes('영어학원'), '학원 잡음은 기둥 1 요약에서 제외된다');
+  assert.ok(p1Md.includes('영어발음기호(월 4,350)'));
   assert.ok(renderPillar2Hub(null).join('\n').includes('수집 전'));
   const p2Sum = summarizePillar2Hub(
     {updatedAt: '2026-12-03T10:00:00Z', entries: {v1: {status: 'analyzed'}, v2: {status: 'excluded-non-edu'}}},
@@ -397,4 +399,46 @@ test('연결 1·3·4(2026-12-01): 7절 채널 다양화·썸네일 시각과 20�
   assert.ok(md.includes('case:c-used') && md.includes('★최근 3편'));
   assert.ok(md.includes('## 21. 최근 다룬 소재·핵심 영어 단어'));
   assert.ok(md.includes('`chocolate`(2편: EP40, EP30)'));
+});
+
+test('2차 정비 슬림 출력: 비학습 검색어 필터·고/저배수 대조·일반어 불용어 제거·5절 슬림 렌더링', async () => {
+  const {filterLearningSearchTerms, summarizePillar2Hub, renderPillar2Hub, summarizeRecentTopics, renderSlimNextEpisodeInput} = await import('../next-episode-input.mjs');
+  const {kept, droppedCount} = filterLearningSearchTerms([
+    {insightTrafficSourceDetail: '영단어', views: 200},
+    {insightTrafficSourceDetail: '울타이트리프팅', views: 3},
+    {insightTrafficSourceDetail: '모몽가', views: 2},
+  ]);
+  assert.deepEqual(kept.map((k) => k.insightTrafficSourceDetail), ['영단어']);
+  assert.equal(droppedCount, 2);
+
+  const p2 = summarizePillar2Hub(
+    {updatedAt: '2026-12-03T10:00:00Z', entries: {h1: {status: 'analyzed'}, l1: {status: 'analyzed'}}},
+    [
+      {videoId: 'h1', format: '롱폼', title: '고배수 영상', ratio: {outlierRatio: 11.7}, stats: {viewCount: 1000}, analysis: {packaging: {titleHook: {pattern: '반전'}}, narration: {evidenceOrAnalogy: {what: '국밥 비유'}}}},
+      {videoId: 'l1', format: '롱폼', title: '저배수 대조 영상', ratio: {outlierRatio: 0.8}, stats: {viewCount: 100}, analysis: {packaging: {titleHook: {pattern: '평범'}}, narration: {evidenceOrAnalogy: {what: '설명'}}}},
+    ],
+  );
+  assert.equal(p2.ratioContrast.high.length, 1);
+  assert.equal(p2.ratioContrast.low.length, 1);
+  assert.ok(renderPillar2Hub(p2).join('\n').includes('고배수(3배↑) vs 저배수 대조'));
+
+  const topics = summarizeRecentTopics({
+    historyEntries: [
+      {episodeSlug: 'ep31', episodeLabel: 'EP31', topic: 'chocolate 다섯 가지', producedAt: '2026-11-20'},
+      {episodeSlug: 'ep40', episodeLabel: 'EP40', topic: 'chocolate 열 가지', producedAt: '2026-11-30'},
+    ],
+  });
+  const words = topics.repeatedWords.map((w) => w.word);
+  assert.ok(words.includes('chocolate'));
+  assert.ok(!words.includes('가지'));
+
+  const slim = renderSlimNextEpisodeInput({
+    generatedAt: '2026-12-03T13:00:00Z',
+    searchTerms: [{insightTrafficSourceDetail: '영단어', views: 200}, {insightTrafficSourceDetail: '울타이트리프팅', views: 3}],
+    pillar2Hub: p2,
+    recentTopics: topics,
+  });
+  assert.ok(!slim.includes('울타이트리프팅'));
+  assert.ok(!slim.includes('## 13.'));
+  assert.ok(slim.includes('## 5. 읽기 전용 참고 보관함 안내'));
 });

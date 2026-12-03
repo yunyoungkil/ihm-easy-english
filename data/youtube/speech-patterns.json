@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "computedAt": "2026-12-02T16:18:48.804Z",
+  "computedAt": "2026-12-03T13:44:01.586Z",
   "confidence": "가설",
   "note": "경쟁 영상 말투 합계와 다채널 실제 말 덩어리(참고용). 품질이 ok인 영상만 더했고, 어색함의 최종 판정은 사용자 귀다. 자막(transcript-api)과 받아쓰기(whisper-small)는 문장 나눠지는 방식이 달라 섞여 있다.",
   "qualityThresholds": {
@@ -10,112 +10,98 @@
     "UNIQUE_WORD_MIN": 0.4,
     "UNIQUE_SENTENCE_MIN": 0.8
   },
-  "excludedLowQuality": 44,
-  "unmeasured": 20,
+  "excludedLowQuality": 19,
+  "unmeasured": 19,
   "long": {
-    "videoCount": 21,
+    "videoCount": 7,
     "lowSample": false,
     "totals": {
-      "sentences": 1092,
-      "lengthSum": 30896,
-      "jointMid": 60,
-      "jointEnd": 30,
-      "dictFrameSentences": 1,
-      "meaningAfterSentences": 7,
-      "questionSentences": 97,
-      "pastConclusionSentences": 94,
+      "sentences": 332,
+      "lengthSum": 7958,
+      "jointMid": 15,
+      "jointEnd": 3,
+      "dictFrameSentences": 0,
+      "meaningAfterSentences": 3,
+      "questionSentences": 26,
+      "pastConclusionSentences": 29,
       "endings": {
-        "question": 97,
-        "command": 31,
-        "geodeunyo": 37,
-        "janhayo": 12,
+        "question": 26,
+        "command": 15,
+        "geodeunyo": 5,
+        "janhayo": 3,
         "neyo": 1,
-        "ndeyo": 30,
-        "jyo": 72,
-        "hapsyo": 317,
-        "haeyo": 287,
-        "other": 208
+        "ndeyo": 3,
+        "jyo": 43,
+        "hapsyo": 59,
+        "haeyo": 123,
+        "other": 54
       },
       "fillers": {
-        "자": 19,
-        "그래서": 69,
-        "그런데": 19,
-        "근데": 18,
-        "그러면": 8,
-        "여러분": 32,
-        "이게": 18,
-        "그냥": 20,
-        "진짜": 10,
-        "되게": 6,
-        "사실": 14,
-        "우리": 55,
-        "약간": 4
+        "자": 11,
+        "그래서": 17,
+        "그런데": 8,
+        "근데": 2,
+        "그러면": 1,
+        "여러분": 8,
+        "이게": 4,
+        "그냥": 11,
+        "진짜": 6,
+        "되게": 1,
+        "사실": 2,
+        "우리": 21,
+        "약간": 1
       }
     },
     "rates": {
-      "sentences": 1092,
-      "meanLength": 28.3,
+      "sentences": 332,
+      "meanLength": 24,
       "endingsPct": {
-        "question": 8.9,
-        "command": 2.8,
-        "geodeunyo": 3.4,
-        "janhayo": 1.1,
-        "neyo": 0.1,
-        "ndeyo": 2.7,
-        "jyo": 6.6,
-        "hapsyo": 29,
-        "haeyo": 26.3,
-        "other": 19
+        "question": 7.8,
+        "command": 4.5,
+        "geodeunyo": 1.5,
+        "janhayo": 0.9,
+        "neyo": 0.3,
+        "ndeyo": 0.9,
+        "jyo": 13,
+        "hapsyo": 17.8,
+        "haeyo": 37,
+        "other": 16.3
       },
-      "jointMidPer100": 5.5,
-      "jointEndPer100": 2.7,
+      "jointMidPer100": 4.5,
+      "jointEndPer100": 0.9,
       "fillersPer100": {
-        "자": 1.7,
-        "그래서": 6.3,
-        "그런데": 1.7,
-        "근데": 1.6,
-        "그러면": 0.7,
-        "여러분": 2.9,
-        "이게": 1.6,
-        "그냥": 1.8,
-        "진짜": 0.9,
-        "되게": 0.5,
-        "사실": 1.3,
-        "우리": 5,
-        "약간": 0.4
+        "자": 3.3,
+        "그래서": 5.1,
+        "그런데": 2.4,
+        "근데": 0.6,
+        "그러면": 0.3,
+        "여러분": 2.4,
+        "이게": 1.2,
+        "그냥": 3.3,
+        "진짜": 1.8,
+        "되게": 0.3,
+        "사실": 0.6,
+        "우리": 6.3,
+        "약간": 0.3
       },
-      "fillersTotalPer100": 26.7,
-      "dictFramePct": 0.1,
-      "meaningAfterPct": 0.6,
-      "questionPct": 8.9,
-      "pastConclusionPct": 8.6
+      "fillersTotalPer100": 28,
+      "dictFramePct": 0,
+      "meaningAfterPct": 0.9,
+      "questionPct": 7.8,
+      "pastConclusionPct": 8.7
     },
-    "lengthMedianOfVideos": 25.5,
-    "hangulPerSecMedian": 4.34,
+    "lengthMedianOfVideos": 15.5,
+    "hangulPerSecMedian": 3.8,
     "bySource": {
-      "transcript-api": 21
+      "transcript-api": 7
     },
     "exemplars": [
-      {
-        "videoId": "13MTKD2RPqA",
-        "channelTitle": "어션영어BasicEnglish",
-        "excerpts": [
-          "안녕하세요. 기초영어 강사 어입니다. 이번 영상에서는 어 언더를 제대로 쓰는 것이 좋은 이유에 대해 알아보도록 하겠습니다. 사실 어 너를 제대로 쓰는 것은 정말 쉽지 않습니다. 그렇기 때문에 많은 분들이 일을 어려워하시고 심지어 말할 때 아예 쓰지 않는 분들도 계십니다."
-        ]
-      },
       {
         "videoId": "4cBa8D9P96I",
         "channelTitle": "JJEnglish101",
         "excerpts": [
           "여러분 영어 듣기가 안 돼서 막 너무 답답하고 자괴감까지든 적 있으신가요 저는요 듣기 때문에 흘린 눈물이 한 3리는 될 것 같습니다 뭐 첫 번째로 여기 캐나다에서 막 네이티브들이 여러 명이 어울릴 때 그들끼리 막 웃긴 얘기고 박장 돼서 하는데 혼자 맨날 못 알아들어 그래서 그 서러움이 막 쌓여 가지고 어느 날 폭발을 해서 집에 가는 길에 막 엉엉울었어요",
           "모르면 러니 뭐야 러니 단어 뭐 그런 단어가 있나라고 생각하실 수 있잖아요 그래서 연은 법칙은 듣기 트레이닝을 하면서 집중적으로 좀 파야 되는 부분입니다 자이 외에도 요런 단어들이 이런 연은 법칙에 속하죠 clean 업이 아니라 Clean Up Clean Up 한 단어처럼 그리고 come in 아니라 come in come in 운동하다 work out 아니라 요거는 좀 카웃 이라기보다는 키가 좀 된 소리가 나게 돼요"
-        ]
-      },
-      {
-        "videoId": "cPfLsKldido",
-        "channelTitle": "할리노트",
-        "excerpts": [
-          "안녕하세요. 할리노트입니다. 오늘은 저의 영어 공부 루틴과 복습 방법 그리고 구체적인 툴 사용 방법까지 한 번에 말씀드리려고 해요. 그런데 저는 유학을 다녀온 적이 없고요. 특히 업무를 제외한 목적으로 1, 2주 정도 이상 해외를 다녀온 적은 더더욱 없습니다."
         ]
       },
       {
@@ -134,35 +120,29 @@
         ]
       },
       {
-        "videoId": "gN1T27-WhVk",
-        "channelTitle": "영어 왕초보 자책금지 프로젝트",
+        "videoId": "Wf5t9ww2bFg",
+        "channelTitle": "meji 미지",
         "excerpts": [
-          "이 영상 보시는 분들 중에 영어 회원을 독학으로 공부하시는 경우도 많으시죠? 그런데 독학을 하다 보면 생각보다 막막하다고 느끼는 경우가 많습니다. 예를 들어 이런 질문들을 많이 하세요. 단어를 더 외워야 할까요? 문법을 다시 한번 공부해 볼까요? 미드나 유튜브를 많이 보다 보면 영어가 늘지 않을까요?",
-          "저는 이게 영어를 아는 것과 영어를 하는 것의 차이라고 생각합니다. 그래서 저는 평소에 수학생들한테 일기 쓰기를 굉장히 많이 시키는 편이에요."
+          "오늘은 영어 공부하시는 분들을 위해서 제가 영어 공부할 때 정말 많이 활용하는 무료 웹사이트들을 싹 한번 모아봤습니다. 예를 들면 어 내가 배운 표현을 원어민이 진짜 쓰는지 바로 확인할 수 있는 사이트 영화에서 그 표현이 나오는 장면만 쭉 보여 주는 사이트 영어 기사를 원어민 목소리로 읽어 주는 사이트도 있고요.",
+          "이런 질문에 너무 숨은 의미가 있다고 생각하지 말고 그냥 질문 그대로 있는 그대로로 받아들여 줘라는 뜻인 거죠. 그렇게 리드인트를 굉장히 많이 사용하고 있는 모습을 확인할 수 있습니다. 저는 이렇게 새로 배우는 단어나 표현이 어떻게 사람들이 사용하는지 궁금할 때 꼭 한번 사용하는 웹사이트예요."
+        ]
+      },
+      {
+        "videoId": "_VUMngGcI6U",
+        "channelTitle": "들려야 말하는 영어",
+        "excerpts": [
+          "누가 영어로 어디야라고 물으면 대답 바로 나오세요. 아마 입에서 맴도는 단어가 있는데 쉽게 입이 떨어지진 않을 거예요. 그건 단어를 몰라서가 아니고요. 원어민이 대답할 때 쓰는 틀 패턴이 아직 익숙하지 않아서예요. 오늘은 원어민이 매일 물어보는 질문에 바로바로 대답할 수 있는 패턴을 제가 다 알려 드릴게요.",
+          "이런 상황에서 원어민들이 어떻게 얘기하고 있는지 약속 시간 중에 내가 뭐 늦을 때도 있고 가고 있는 중일 때도 있고 여러 가지 상황이 많이 나올 수 있잖아요. 그럴 때 원어민들은 진짜 어떤 말을 써서 얘기하는지 저희가 하나씩 확인해 보도록 하겠습니다."
         ]
       }
     ],
     "videos": [
-      {
-        "videoId": "13MTKD2RPqA",
-        "channelTitle": "어션영어BasicEnglish",
-        "source": "transcript-api",
-        "sentences": 39,
-        "hangulPerSec": 4.35
-      },
       {
         "videoId": "4cBa8D9P96I",
         "channelTitle": "JJEnglish101",
         "source": "transcript-api",
         "sentences": 49,
         "hangulPerSec": 4.56
-      },
-      {
-        "videoId": "cPfLsKldido",
-        "channelTitle": "할리노트",
-        "source": "transcript-api",
-        "sentences": 45,
-        "hangulPerSec": 5.47
       },
       {
         "videoId": "duUjpyC60Xs",
@@ -179,20 +159,6 @@
         "hangulPerSec": 3.8
       },
       {
-        "videoId": "gN1T27-WhVk",
-        "channelTitle": "영어 왕초보 자책금지 프로젝트",
-        "source": "transcript-api",
-        "sentences": 54,
-        "hangulPerSec": 6.34
-      },
-      {
-        "videoId": "IT3BR0H95SE",
-        "channelTitle": "생각하는 원서 읽기, 로사쌤",
-        "source": "transcript-api",
-        "sentences": 46,
-        "hangulPerSec": 5.5
-      },
-      {
         "videoId": "J28QuPqOCyM",
         "channelTitle": "9988영어",
         "source": "transcript-api",
@@ -200,81 +166,11 @@
         "hangulPerSec": 1.93
       },
       {
-        "videoId": "Jdc0kFebXJY",
-        "channelTitle": "만다블_국내파통역사의 영어공부법",
-        "source": "transcript-api",
-        "sentences": 46,
-        "hangulPerSec": 4.19
-      },
-      {
-        "videoId": "OcgFevPFPSs",
-        "channelTitle": "매튜쌤의 영어수업",
-        "source": "transcript-api",
-        "sentences": 55,
-        "hangulPerSec": 4.1
-      },
-      {
-        "videoId": "PUWClTGnxWk",
-        "channelTitle": "생각하는 원서 읽기, 로사쌤",
-        "source": "transcript-api",
-        "sentences": 49,
-        "hangulPerSec": 4.68
-      },
-      {
-        "videoId": "RbjgxCl9B98",
-        "channelTitle": "쏘로그 | Tholog",
-        "source": "transcript-api",
-        "sentences": 49,
-        "hangulPerSec": 8.04
-      },
-      {
-        "videoId": "t5aGEEwyzQ8",
-        "channelTitle": "수능박사 한의대생 해서",
-        "source": "transcript-api",
-        "sentences": 72,
-        "hangulPerSec": 5
-      },
-      {
-        "videoId": "tBvtX5_HFP4",
-        "channelTitle": "매튜쌤의 영어수업",
-        "source": "transcript-api",
-        "sentences": 48,
-        "hangulPerSec": 4.32
-      },
-      {
-        "videoId": "UOxjVjiXyII",
-        "channelTitle": "어션영어BasicEnglish",
-        "source": "transcript-api",
-        "sentences": 45,
-        "hangulPerSec": 2.95
-      },
-      {
-        "videoId": "uXzL8aMnzGc",
-        "channelTitle": "윰곰 yumgom",
-        "source": "transcript-api",
-        "sentences": 44,
-        "hangulPerSec": 4.03
-      },
-      {
-        "videoId": "w9Hyda2gIqM",
-        "channelTitle": "윤글리시",
-        "source": "transcript-api",
-        "sentences": 109,
-        "hangulPerSec": 4.2
-      },
-      {
         "videoId": "Wf5t9ww2bFg",
         "channelTitle": "meji 미지",
         "source": "transcript-api",
         "sentences": 39,
         "hangulPerSec": 4.98
-      },
-      {
-        "videoId": "y847em11NfY",
-        "channelTitle": "명강의 모음",
-        "source": "transcript-api",
-        "sentences": 59,
-        "hangulPerSec": 4.48
       },
       {
         "videoId": "yUhwIkoPMTc",
@@ -293,198 +189,50 @@
     ]
   },
   "short": {
-    "videoCount": 9,
-    "lowSample": false,
+    "videoCount": 0,
+    "lowSample": true,
     "totals": {
-      "sentences": 234,
-      "lengthSum": 4528,
-      "jointMid": 19,
-      "jointEnd": 5,
+      "sentences": 0,
+      "lengthSum": 0,
+      "jointMid": 0,
+      "jointEnd": 0,
       "dictFrameSentences": 0,
-      "meaningAfterSentences": 19,
-      "questionSentences": 29,
-      "pastConclusionSentences": 7,
+      "meaningAfterSentences": 0,
+      "questionSentences": 0,
+      "pastConclusionSentences": 0,
       "endings": {
-        "question": 29,
-        "command": 6,
-        "geodeunyo": 1,
-        "janhayo": 3,
-        "neyo": 6,
-        "ndeyo": 5,
-        "jyo": 15,
-        "hapsyo": 47,
-        "haeyo": 63,
-        "other": 59
+        "question": 0,
+        "command": 0,
+        "geodeunyo": 0,
+        "janhayo": 0,
+        "neyo": 0,
+        "ndeyo": 0,
+        "jyo": 0,
+        "hapsyo": 0,
+        "haeyo": 0,
+        "other": 0
       },
       "fillers": {
-        "자": 1,
-        "그래서": 16,
-        "그런데": 4,
-        "근데": 5,
-        "그러면": 3,
-        "여러분": 7,
-        "이게": 4,
-        "그냥": 2,
-        "진짜": 3,
+        "자": 0,
+        "그래서": 0,
+        "그런데": 0,
+        "근데": 0,
+        "그러면": 0,
+        "여러분": 0,
+        "이게": 0,
+        "그냥": 0,
+        "진짜": 0,
         "되게": 0,
-        "사실": 2,
-        "우리": 9,
-        "약간": 4
+        "사실": 0,
+        "우리": 0,
+        "약간": 0
       }
     },
-    "rates": {
-      "sentences": 234,
-      "meanLength": 19.4,
-      "endingsPct": {
-        "question": 12.4,
-        "command": 2.6,
-        "geodeunyo": 0.4,
-        "janhayo": 1.3,
-        "neyo": 2.6,
-        "ndeyo": 2.1,
-        "jyo": 6.4,
-        "hapsyo": 20.1,
-        "haeyo": 26.9,
-        "other": 25.2
-      },
-      "jointMidPer100": 8.1,
-      "jointEndPer100": 2.1,
-      "fillersPer100": {
-        "자": 0.4,
-        "그래서": 6.8,
-        "그런데": 1.7,
-        "근데": 2.1,
-        "그러면": 1.3,
-        "여러분": 3,
-        "이게": 1.7,
-        "그냥": 0.9,
-        "진짜": 1.3,
-        "되게": 0,
-        "사실": 0.9,
-        "우리": 3.8,
-        "약간": 1.7
-      },
-      "fillersTotalPer100": 25.6,
-      "dictFramePct": 0,
-      "meaningAfterPct": 8.1,
-      "questionPct": 12.4,
-      "pastConclusionPct": 3
-    },
-    "lengthMedianOfVideos": 16.5,
-    "hangulPerSecMedian": 4.86,
-    "bySource": {
-      "transcript-api": 9
-    },
-    "exemplars": [
-      {
-        "videoId": "-FRkwn7x35s",
-        "channelTitle": "결정적한번",
-        "excerpts": [
-          "샤넬: 영국식 발음 할 줄 알아? 예원: 캔 유? 김성원: 혹시 영국식 발음 돼여? 예원: 워터? 김성원: 워우타 김성원: 그 커피 있잖아 김성원: 칸타타… 노우! 김성원: 큰타타~ 샤넬: 큰타타~ 예원: 오오…! 김성원: 지어낸 건데ㅎ 식사 중에 또 의심 샤넬: 진짜 영국인 맞아여?",
-          "김성원: 나 영국인. 너 영국인? 김성원: 영국 어디 살았는데? 김성원: (작게) 버킹엄 팰리스… 예원: 뷔킹엄 펠러쓰!! 김성원: 아 욕처럼 들려가지고ㅎ 김성원: 예원 그건 버킹엄!! 김성원: 낫 F킹엄!! 김성원: 오해했잖아!! 예원: 나 언니 이렇게 웃는 거 예원: 처음 보는데?"
-        ]
-      },
-      {
-        "videoId": "2tvBBqQEoz0",
-        "channelTitle": "라잌셀럽 ",
-        "excerpts": [
-          "거슬린다? 뭐 갭차이 이런 거. 영국 사람들은 뭐든지 극단적으로 얘기를 안 해서 프랑스도 절대 외모 얘기를 안 해요."
-        ]
-      },
-      {
-        "videoId": "78tUY9vymIk",
-        "channelTitle": "영어 읽어주는 남자",
-        "excerpts": [
-          "세 단어 10초 만에 가져갈 수 있습니다. 세 단어 모두 러트가 들어갔습니다. 러트는 뜻이 무너지다라는 뜻입니다. 그래서 은행이 무너졌어요. 은행이 무너지면은 어떤 상황이죠? 그죠? 파산한 상황이죠. 그래서 bankrupt 파산한 이런 뜻입니다. interrupt 여기서 인터는 사이란 뜻이에요."
-        ]
-      },
-      {
-        "videoId": "hVCYrz5leNM",
-        "channelTitle": "영어 키위새",
-        "excerpts": [
-          "get 요게 움직이는 느낌의 그림을 가지고 있었다면 keep 요건 무언가를 계속 붙잡아두는 느낌이 있습니다. 그래서 keep it simple 붙잡아두는 건데 it 그걸 simple 간단한 요 기준 안에 계속 붙잡아두라는 이야기 그래서 간단하게 해 요런 이야기를 keep it simple 이라고 표현을 합니다."
-        ]
-      },
-      {
-        "videoId": "nNWyHFkw1-4",
-        "channelTitle": "밀가루쌤영어",
-        "excerpts": [
-          "비행기 안에서이 종이 받으면 다들 얼어붙죠?이 단어 다섯 개만 하면 3분이면 다 씁니다. 첫 번째 신고서 영어로 declaration. declaration 종이 맨 위에 크게 써 있어요. 두 번째 goods. Goods. 물품이란 뜻이죠. 가방에 뭐 들었냐고 묻는 칸이에요.",
-          "세 번째 currency 화폐 현금이란 뜻이죠. 현금 얼마 갖고 있냐? 만 달러 넘으면 무조건 신고입니다.네 번째 purpose of visit 방문 여행이면 toism 한 단어만 쓰면 끝이죠. 다섯 번째 free 면세라는 뜻이죠. 면세점에서 산 물건이냐라는 뜻입니다."
-        ]
-      },
-      {
-        "videoId": "tHDbMAJOZxY",
-        "channelTitle": "김주혜 국어",
-        "excerpts": [
-          "매일 헷갈리는 AOI예요. 오늘 끝내 봅시다... 발른상에 불편한 점이 생깁니다. 우리가 입을 풀고자 할 때... 발음을 뭉개서 하기 시작합니다. 그래서 어쩔 수 없이 사용 빈도가 높은... 딱 두 가지 이다, 아니다만요. 선생님 거기까지 이해했어요..."
-        ]
-      }
-    ],
-    "videos": [
-      {
-        "videoId": "-FRkwn7x35s",
-        "channelTitle": "결정적한번",
-        "source": "transcript-api",
-        "sentences": 15,
-        "hangulPerSec": 5.25
-      },
-      {
-        "videoId": "2tvBBqQEoz0",
-        "channelTitle": "라잌셀럽 ",
-        "source": "transcript-api",
-        "sentences": 34,
-        "hangulPerSec": 6.64
-      },
-      {
-        "videoId": "78tUY9vymIk",
-        "channelTitle": "영어 읽어주는 남자",
-        "source": "transcript-api",
-        "sentences": 16,
-        "hangulPerSec": 4.88
-      },
-      {
-        "videoId": "hVCYrz5leNM",
-        "channelTitle": "영어 키위새",
-        "source": "transcript-api",
-        "sentences": 12,
-        "hangulPerSec": 3.8
-      },
-      {
-        "videoId": "nNWyHFkw1-4",
-        "channelTitle": "밀가루쌤영어",
-        "source": "transcript-api",
-        "sentences": 12,
-        "hangulPerSec": 3.34
-      },
-      {
-        "videoId": "rjnckcQq97E",
-        "channelTitle": "영어 읽어주는 남자",
-        "source": "transcript-api",
-        "sentences": 41,
-        "hangulPerSec": 4.8
-      },
-      {
-        "videoId": "tHDbMAJOZxY",
-        "channelTitle": "김주혜 국어",
-        "source": "transcript-api",
-        "sentences": 37,
-        "hangulPerSec": 4.44
-      },
-      {
-        "videoId": "W5id95F-hG0",
-        "channelTitle": "모트리",
-        "source": "transcript-api",
-        "sentences": 28,
-        "hangulPerSec": 5.52
-      },
-      {
-        "videoId": "YPg-FHROJ5c",
-        "channelTitle": "만다블_국내파통역사의 영어공부법",
-        "source": "transcript-api",
-        "sentences": 39,
-        "hangulPerSec": 4.86
-      }
-    ]
+    "rates": null,
+    "lengthMedianOfVideos": null,
+    "hangulPerSecMedian": null,
+    "bySource": {},
+    "exemplars": [],
+    "videos": []
   }
 }

@@ -550,7 +550,8 @@ export function runBlogPreWriteFirewall({ html = '', topic = '', keyword = '', s
   return { ok: errors.length === 0, errors, warnings };
 }
 
-const NAVER_CACHE_DAYS = 7;
+export const NAVER_VOLUME_CACHE_DAYS = 14;
+const NAVER_CACHE_DAYS = NAVER_VOLUME_CACHE_DAYS;
 const sleepMs = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function enrichWithNaverVolumes(items, {
@@ -573,6 +574,27 @@ async function enrichWithNaverVolumes(items, {
 
   const existingByKey = new Map();
   const nowMs = new Date(nowIso).getTime();
+  // 기둥 1(14일 캐시)에 이미 조회된 월 검색량도 먼저 재사용해 중복 API 호출을 막는다.
+  const pillar1 = readJsonSafe(join(projectDir, 'data/keywords/pillar1-keywords.json'), {});
+  for (const seed of Array.isArray(pillar1?.seeds) ? pillar1.seeds : []) {
+    const checkedAt = seed?.updatedAt || pillar1?.updatedAt;
+    if (!checkedAt) continue;
+    const ageDays = (nowMs - new Date(checkedAt).getTime()) / (1000 * 60 * 60 * 24);
+    if (!Number.isFinite(ageDays) || ageDays < 0 || ageDays > NAVER_CACHE_DAYS) continue;
+    for (const rel of [...(seed?.naverRelatedTop || []), ...(seed?.longtails || [])]) {
+      const kw = rel?.keyword || rel?.text;
+      const vol = rel?.volume || rel;
+      if (!kw || typeof vol?.total !== 'number') continue;
+      existingByKey.set(normalizeNaverKeyword(kw), {
+        pc: vol.pc ?? 0,
+        mobile: vol.mobile ?? 0,
+        total: vol.total,
+        lowerBound: Boolean(vol.lowerBound),
+        compIdx: vol.compIdx ?? null,
+        checkedAt,
+      });
+    }
+  }
   for (const ex of existingItems) {
     const nv = ex?.metrics?.naverVolume;
     if (!ex?.keyword || !nv?.checkedAt) continue;

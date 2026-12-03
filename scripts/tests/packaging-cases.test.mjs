@@ -219,3 +219,21 @@ test('syncCaseUsage: 비교 시트들의 craft case:<id> 인용을 읽어 usedIn
   assert.deepEqual(next.cases[1].usedIn, []);
   assert.deepEqual(validateCases(next, {imageExists: allExist}), []);
 });
+
+test('enforceActiveCaseCap: 활성 상한(30건)을 넘으면 미사용·오래된·낮은 배수 순으로 archived 전환한다', async () => {
+  const {enforceActiveCaseCap} = await import('../packaging-cases.mjs');
+  const lib = {
+    schemaVersion: 1,
+    updatedAt: '2026-12-03',
+    cases: [
+      {id: 'old-unused-low', status: 'active', addedAt: '2026-11-01', numbers: {xMedian: 2}, usedIn: []},
+      {id: 'old-used-low', status: 'active', addedAt: '2026-11-01', numbers: {xMedian: 2}, usedIn: [{episodeId: 'ep37'}]},
+      {id: 'new-unused-high', status: 'active', addedAt: '2026-12-03', numbers: {xMedian: 20}, usedIn: []},
+    ],
+  };
+  const res = enforceActiveCaseCap(lib, {maxActive: 2});
+  assert.deepEqual(res.archivedIds, ['old-unused-low']);
+  assert.equal(res.lib.cases.find((c) => c.id === 'old-unused-low').status, 'archived');
+  assert.equal(res.lib.cases.find((c) => c.id === 'old-used-low').status, 'active');
+  assert.equal(res.lib.cases.find((c) => c.id === 'new-unused-high').status, 'active');
+});

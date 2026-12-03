@@ -139,3 +139,30 @@ test('selectRatioBalancedCandidates: 3배 이상 고배수와 1.5배 미만 저�
   const highOnly = selectRatioBalancedCandidates([{videoId: 'high1', ratio: {outlierRatio: 5.0}}], {limit: 2, minOutlierRatio: 3});
   assert.deepEqual(highOnly.map((x) => x.videoId), ['high1']);
 });
+
+test('syncFrozenReportsToLedger: 동결된 옛 리포트 영상 번호를 대장에 중복 없이 연동한다', async () => {
+  const {syncFrozenReportsToLedger, loadFrozenOutlierIds} = await import('../pillar2-competitor-hub.mjs');
+  const {mkdtemp, mkdir, writeFile, readFile, rm} = await import('node:fs/promises');
+  const {tmpdir} = await import('node:os');
+  const path = await import('node:path');
+  const dir = await mkdtemp(path.join(tmpdir(), 'p2-frozen-'));
+  try {
+    const orDir = path.join(dir, 'data', 'youtube', 'outlier-reports');
+    await mkdir(orDir, {recursive: true});
+    await writeFile(path.join(orDir, 'VID_FROZEN_1.json'), '{}');
+    await writeFile(path.join(orDir, 'VID_FROZEN_2.json'), '{}');
+    const hubDir = path.join(dir, 'data', 'youtube', 'competitor-hub-v2');
+    await mkdir(hubDir, {recursive: true});
+    await writeFile(path.join(hubDir, 'ledger.json'), JSON.stringify({version: 1, entries: {VID_FROZEN_1: {status: 'analyzed'}}}));
+
+    assert.equal(loadFrozenOutlierIds(dir).size, 2);
+    const res = await syncFrozenReportsToLedger(dir);
+    assert.equal(res.totalFrozen, 2);
+    assert.equal(res.added, 1);
+    const saved = JSON.parse(await readFile(res.ledgerPath, 'utf8'));
+    assert.equal(saved.entries.VID_FROZEN_1.status, 'analyzed');
+    assert.equal(saved.entries.VID_FROZEN_2.status, 'frozen-legacy-report');
+  } finally {
+    await rm(dir, {recursive: true, force: true});
+  }
+});

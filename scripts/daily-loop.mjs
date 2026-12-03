@@ -36,6 +36,7 @@ export const COMPETITOR_REFRESH_DAYS = 7;
 export const AUDIENCE_REFRESH_DAYS = 14;
 export const KEYWORD_REFRESH_DAYS = DEFAULT_KEYWORD_REFRESH_DAYS;
 export const KEYWORD_TARGETS_PER_RUN = DEFAULT_KEYWORD_REFRESH_LIMIT;
+export const RUN_LEGACY_COLLECTORS = false; // 2026-12-03 2차 정비: 구식 45편·105건·시장수요 동결 및 이중 수집 중단
 const COMMENT_TARGETS_PER_RUN = DEFAULT_BACKFILL_PER_RUN;
 const SCRIPT_TARGETS_PER_RUN = DEFAULT_BACKFILL_PER_RUN;
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -234,35 +235,41 @@ async function run() {
     return runPostPublishPipeline({projectDir, now: new Date()});
   });
 
-  if (plan.competitors) {
+  if (RUN_LEGACY_COLLECTORS && plan.competitors) {
     await step('competitors', async () => {
       const r = await post('/api/market-demand/run', {syncAll: true}, 10 * 60 * 1000);
       return {channels: (r.data?.trackedChannels || []).length};
     });
   }
 
-  const prevLoop = readJson(join(dataDir, 'daily-loop.json'), {});
-  const keywordSelection = decideKeywordBackfill({
-    marketDemand: readJson(join(dataDir, 'market-demand.json'), {}),
-    failedKeywords: prevLoop.keywordFailures || {},
-    now,
-  });
   let keywordBatchResult = {analyzed: [], failed: [], haltedOnQuota: false};
-  await step('keywords', async () => {
-    keywordBatchResult = await runKeywordRefreshStep(keywordSelection, post);
-    if (keywordBatchResult.haltedOnQuota || (keywordBatchResult.analyzed.length === 0 && keywordBatchResult.failed.length > 0)) {
-      const first = keywordBatchResult.failed[0];
-      throw new Error(`키워드 자동 분석 실패 (${first.keyword}: ${first.error})`);
-    }
-    return keywordBatchResult;
-  });
-  report.keywordFailures = updateKeywordFailureMap(prevLoop.keywordFailures || {}, {
-    analyzed: keywordBatchResult.analyzed,
-    failed: keywordBatchResult.failed,
-    now,
-  });
+  if (RUN_LEGACY_COLLECTORS) {
+    const prevLoop = readJson(join(dataDir, 'daily-loop.json'), {});
+    const keywordSelection = decideKeywordBackfill({
+      marketDemand: readJson(join(dataDir, 'market-demand.json'), {}),
+      failedKeywords: prevLoop.keywordFailures || {},
+      now,
+    });
+    await step('keywords', async () => {
+      keywordBatchResult = await runKeywordRefreshStep(keywordSelection, post);
+      if (keywordBatchResult.haltedOnQuota || (keywordBatchResult.analyzed.length === 0 && keywordBatchResult.failed.length > 0)) {
+        const first = keywordBatchResult.failed[0];
+        throw new Error(`키워드 자동 분석 실패 (${first.keyword}: ${first.error})`);
+      }
+      return keywordBatchResult;
+    });
+    report.keywordFailures = updateKeywordFailureMap(prevLoop.keywordFailures || {}, {
+      analyzed: keywordBatchResult.analyzed,
+      failed: keywordBatchResult.failed,
+      now,
+    });
+  }
 
-  const latestMarketDemand = readJson(join(dataDir, 'market-demand.json'), {});
+  // 기둥 1(키워드·롱테일 14일 캐시) 3채널 자동 갱신(정각 안전선 준수: 크롬 자동완성 제외).
+  await step('pillar1', async () => {
+    const {runPillar1DailyRefresh} = await import('./pillar1-keywords.mjs');
+    return runPillar1DailyRefresh({projectDir, now: new Date(), skipNaverBrowser: true});
+  });
 
   // 기둥 2(경쟁 허브 v2) 1시 자동 수집(2026-12-03): 기둥 1 유튜브 키워드 순환 + 자체 배수 3배 이상 고배수(+저배수 대조) 선별.
   // 스튜디오 조사탭+크롬 제미나이 링크 투입(--urls/--text-file)은 아침 브리핑 안내에 따라 대표님이 채팅창으로 보충한다.
@@ -272,61 +279,61 @@ async function run() {
     return runPillar2Hub({keywords, limit: 2, minOutlierRatio: 3, now: new Date()}); // allow-literal: 1시 자동 고배수 선별 최소 배수 기준(3배)
   });
 
-  // 합친 아웃라이어 리포트: 실패한 영상은 7일 동안 다시 하지 않는다(Gemini 과부하·한도 같은 일시적 오류는 제외, 다음 날 다시).
-  const {pickReportTargets, pickReportTargetsDetailed, analyzeOutlierVideo, loadReports, reportsPerDay, isTransientReportError, RESEARCH_STAGE} = await import('./outlier-report.mjs');
-  const keepSince = now.getTime() - 30 * 86400000;
-  report.outlierReportFailures = Object.fromEntries(Object.entries(prevLoop.outlierReportFailures || {}).filter(([, at]) => Date.parse(at) >= keepSince));
-  const existingReports = loadReports();
-  const existingIds = new Set(existingReports.map((r) => r.videoId));
-  const legacyEligibleIds = pickReportTargets({marketDemand: latestMarketDemand, existingIds, failures: report.outlierReportFailures, now, limit: Infinity});
-  const oldReportIds = new Set();
   report.outlierReportCatchUp = 0;
-  report.researchStage = RESEARCH_STAGE;
-  const dailyLimit = reportsPerDay({eligibleIds: legacyEligibleIds, oldReportIds});
-  const detailedTargets = pickReportTargetsDetailed({
-    marketDemand: latestMarketDemand,
-    research: null,
-    existingIds,
-    existingReports,
-    failures: report.outlierReportFailures,
-    now,
-    limit: dailyLimit,
-  });
-  report.outlierReportSources = {
-    research: detailedTargets.filter((t) => t.source === 'studio-research').length,
-    fallback: detailedTargets.filter((t) => t.source !== 'studio-research').length,
-  };
+  if (RUN_LEGACY_COLLECTORS) {
+    const prevLoop = readJson(join(dataDir, 'daily-loop.json'), {});
+    const latestMarketDemand = readJson(join(dataDir, 'market-demand.json'), {});
+    const {pickReportTargets, pickReportTargetsDetailed, analyzeOutlierVideo, loadReports, reportsPerDay, isTransientReportError, RESEARCH_STAGE} = await import('./outlier-report.mjs');
+    const keepSince = now.getTime() - 30 * 86400000;
+    report.outlierReportFailures = Object.fromEntries(Object.entries(prevLoop.outlierReportFailures || {}).filter(([, at]) => Date.parse(at) >= keepSince));
+    const existingReports = loadReports();
+    const existingIds = new Set(existingReports.map((r) => r.videoId));
+    const legacyEligibleIds = pickReportTargets({marketDemand: latestMarketDemand, existingIds, failures: report.outlierReportFailures, now, limit: Infinity});
+    const oldReportIds = new Set();
+    report.researchStage = RESEARCH_STAGE;
+    const dailyLimit = reportsPerDay({eligibleIds: legacyEligibleIds, oldReportIds});
+    const detailedTargets = pickReportTargetsDetailed({
+      marketDemand: latestMarketDemand,
+      research: null,
+      existingIds,
+      existingReports,
+      failures: report.outlierReportFailures,
+      now,
+      limit: dailyLimit,
+    });
+    report.outlierReportSources = {
+      research: detailedTargets.filter((t) => t.source === 'studio-research').length,
+      fallback: detailedTargets.filter((t) => t.source !== 'studio-research').length,
+    };
 
-  if (detailedTargets.length) {
-    await step('outlierReports', async () => {
-      const done = [];
-      const failed = [];
-      // 자막을 받았는지도 남긴다(2026-11-12: 낮에 시험하느라 자막 요청이 막혔다 — 다음 브리핑에서 풀렸는지 본다).
-      // 자막이 막혀도 리포트는 만들어진다(Gemini가 영상 소리를 직접 듣는다). 막힌 것만으로 실패 처리하지 않는다.
-      const transcript = {ok: 0, blocked: 0};
-      for (const target of detailedTargets) {
-        const {videoId, candidate} = target;
-        try {
-          const r = await analyzeOutlierVideo(videoId, {researchCandidate: candidate ?? undefined});
-          done.push(videoId);
-          transcript[r.sources?.transcript?.ok ? 'ok' : 'blocked'] += 1;
-        } catch (err) {
-          failed.push({videoId, error: String(err.message).slice(0, 200)});
-          if (!isTransientReportError(err.message)) report.outlierReportFailures[videoId] = new Date().toISOString(); // 일시적 오류는 쉬지 않고 다음 날 다시 시도한다
+    if (detailedTargets.length) {
+      await step('outlierReports', async () => {
+        const done = [];
+        const failed = [];
+        const transcript = {ok: 0, blocked: 0};
+        for (const target of detailedTargets) {
+          const {videoId, candidate} = target;
+          try {
+            const r = await analyzeOutlierVideo(videoId, {researchCandidate: candidate ?? undefined});
+            done.push(videoId);
+            transcript[r.sources?.transcript?.ok ? 'ok' : 'blocked'] += 1;
+          } catch (err) {
+            failed.push({videoId, error: String(err.message).slice(0, 200)});
+            if (!isTransientReportError(err.message)) report.outlierReportFailures[videoId] = new Date().toISOString();
+          }
         }
-      }
-      if (!done.length) throw new Error(`합친 아웃라이어 리포트 실패: ${failed.map((f) => `${f.videoId}(${f.error})`).join(', ')}`);
-      return {done, failed, transcript, sources: report.outlierReportSources};
+        if (!done.length) throw new Error(`합친 아웃라이어 리포트 실패: ${failed.map((f) => `${f.videoId}(${f.error})`).join(', ')}`);
+        return {done, failed, transcript, sources: report.outlierReportSources};
+      });
+    }
+
+    await step('outlierFrames', async () => {
+      const {ensureAllFrames} = await import('./outlier-report.mjs');
+      const result = await ensureAllFrames({install: true});
+      if (result.failed.length && !result.made) throw new Error(`캡처 채우기 실패: ${result.failed.map((f) => `${f.videoId}(${f.error})`).join(', ').slice(0, 200)}`);
+      return result;
     });
   }
-
-  // 다른 PC가 만든 리포트의 캡처가 깃으로 오기 전 리포트 등 빠진 것을 이 PC에서 채운다(Gemini 안 부름).
-  await step('outlierFrames', async () => {
-    const {ensureAllFrames} = await import('./outlier-report.mjs');
-    const result = await ensureAllFrames({install: true});
-    if (result.failed.length && !result.made) throw new Error(`캡처 채우기 실패: ${result.failed.map((f) => `${f.videoId}(${f.error})`).join(', ').slice(0, 200)}`);
-    return result;
-  });
 
   // 영상별 전체 기간 시청률·구독 수치를 받는다(2026-11-13). 기준선이 기간 밖 영상을 못 쓰던 문제를 없앤다. 한 번에 일부씩, 14일마다 새로 받는다.
   await step('lifetime', async () => {
@@ -387,15 +394,14 @@ async function run() {
   // 썸네일·제목 사례집 자동 수집(2026-12-01): 이웃 분야 개인·팀 유튜버 채널에서 평소 대비 크게 터진 영상과
   // 같은 채널 덜 된 대조 영상 짝을 뽑아, 썸네일·시너지 덕인지 인기 주제 덕인지 분석해 사례집에 쌓는다.
   await step('packagingCases', async () => {
-    const {collectPackagingCases, collectFromOutlierReports} = await import('./collect-packaging-cases.mjs');
+    const {collectPackagingCases} = await import('./collect-packaging-cases.mjs');
     const collected = await collectPackagingCases({projectDir, now: new Date()});
-    const promoted = await collectFromOutlierReports({projectDir, now: new Date(), limit: 2});
     const {syncCaseUsageFromDisk} = await import('./packaging-cases.mjs');
     const usage = syncCaseUsageFromDisk({
       casesFile: join(dataDir, 'packaging-cases.json'),
       sheetsDir: join(dataDir, 'transform-sheets'),
     });
-    return {...collected, fromReports: promoted, usage};
+    return {...collected, usage};
   });
 
   // 영어 블로그 구글 서치 콘솔 실측을 먼저 갱신해 키워드 분류기에 반영한다(2026-12-02).

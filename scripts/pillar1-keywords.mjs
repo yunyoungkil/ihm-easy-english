@@ -13,6 +13,22 @@ export const CACHE_TTL_DAYS = 14; // allow-literal: 결정문 1번 14일 캐시
 export const DAILY_SEED_CAP = 20; // allow-literal: 결정문 1번 하루 10~20개 상한
 export const ALLOWED_TAGS = Object.freeze(['유튜브', '가전블로그', '영어블로그']);
 export const DEFAULT_STORE_REL = path.posix.join('data', 'keywords', 'pillar1-keywords.json');
+export const DEFAULT_CHANNEL_SEEDS = Object.freeze({
+  '유튜브': ['영어 발음', '영어 듣기'],
+  '가전블로그': ['교통카드 안됨', '가전 설치 공간'],
+  '영어블로그': ['영어 발음 규칙', '영어 묵음'],
+});
+export const ACADEMY_NOISE_RE = /학원|인강|해커스|시원스쿨|야나두|학습지|과외|영어이름|영어유치원|토익|토플|아이엘츠|오픽/i;
+
+/** 유튜브·영어블로그 시드 연관어에서 학원·인강·시험 상업 잡음을 걸러낸다(가전블로그는 그대로 둔다). */
+export function filterAcademyNoise(items = [], tag = '유튜브') {
+  const list = Array.isArray(items) ? items : [];
+  if (tag === '가전블로그') return list;
+  return list.filter((it) => {
+    const kw = typeof it === 'string' ? it : (it?.keyword || it?.text || '');
+    return kw && !ACADEMY_NOISE_RE.test(String(kw));
+  });
+}
 
 const DAY_MS = 86_400_000;
 const REQUEST_GAP_MS = 1400; // allow-literal: 요청 간 1.2~1.8초 지연
@@ -321,11 +337,12 @@ export async function runPillar1({
       }
     }
 
+    const cleanRelated = filterAcademyNoise(naverRel, tag);
     const record = {
       seed,
       tag,
       updatedAt: now.toISOString(),
-      naverRelatedTop: naverRel.slice(0, 15),
+      naverRelatedTop: cleanRelated.slice(0, 15),
       autocompleteCounts: {
         google: googleItems.length,
         youtube: youtubeItems.length,
@@ -354,6 +371,27 @@ export async function runPillar1({
     dailyCap: DAILY_SEED_CAP,
     blockedSignals,
     seedRecords,
+  };
+}
+
+/** 매일 자동 루프용 3채널(유튜브·가전블로그·영어블로그) 14일 캐시 만료분 자동 갱신. */
+export async function runPillar1DailyRefresh({
+  projectDir = process.cwd(),
+  now = new Date(),
+  skipNaverBrowser = true,
+  channelSeeds = DEFAULT_CHANNEL_SEEDS,
+  deps = {},
+} = {}) {
+  const results = [];
+  for (const [tag, seeds] of Object.entries(channelSeeds || {})) {
+    if (!ALLOWED_TAGS.includes(tag) || !Array.isArray(seeds) || !seeds.length) continue;
+    const res = await runPillar1({seeds, tag, projectDir, now, skipNaverBrowser, deps});
+    results.push({tag, seedCount: res.seedRecords.length, usedToday: res.usedToday, ok: res.ok, blockedSignals: res.blockedSignals});
+    if (!res.ok) break;
+  }
+  return {
+    ok: results.every((r) => r.ok),
+    results,
   };
 }
 

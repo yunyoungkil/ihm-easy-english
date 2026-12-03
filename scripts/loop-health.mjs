@@ -11,6 +11,8 @@ const H = 3600 * 1000;
 const D = 24 * H;
 export const LIMITS = Object.freeze({loopHours: 36, syncHours: 36, views7dDays: 12, audienceDays: 21, competitorDays: 10, trendHours: 48});
 export const RESEARCH_LIMIT_DAYS = 3; // allow-literal: 설계 2절 제안 값(research-stale·research-thin)
+export const COMMUNITY_CHECK_DAYS = 7; // allow-literal: 커뮤니티 주간 반응 확인 주기(일)
+export const PILLAR2_FRESH_DAYS = 14; // allow-literal: 기둥 2 신선도 기준(동결 옛 파일 오경보 방지)
 export const SOURCES_REQUIRED_FROM_EP = 30; // 기획 근거 칸 규칙(2026-11-11)이 처음 적용되는 편
 export const TREND_REVIEW_REQUIRED_AFTER = '2026-11-23T15:00:00Z'; // 트렌드 검토 기록(trendRef) 누락 알림 적용 기준 시각 (2026-11-23 확정)
 
@@ -21,7 +23,7 @@ export function checkLoopHealth({
   now = new Date(), dailyLoop = null, analyticsSyncedAt = null, catalogVideos = [], views7d = {},
   audienceDnaUpdatedAt = null, competitorsAnalyzedAt = null, episodeOutcomes = [], successPatternIds = [],
   episodesMissingSources = [], nextInputGeneratedAt = undefined, episodesMissingInputRef = [], oldReportFiles = 0, studioResearch = null,
-  scheduledLoopEnabled = false,
+  scheduledLoopEnabled = false, pillar2UpdatedAt = null,
 }) {
   const problems = [];
   const add = (id, text) => problems.push({id, text});
@@ -44,8 +46,9 @@ export function checkLoopHealth({
     && ageMs(v.publishedAt, now) >= LIMITS.views7dDays * D && views7d[v.videoId]?.views7d == null);
   if (gap.length) add('views7d-gap', `공개 ${LIMITS.views7dDays}일이 지났는데 첫 7일 조회를 못 받은 영상 ${gap.length}편`);
 
-  if (ageMs(audienceDnaUpdatedAt, now) > LIMITS.audienceDays * D) add('audience-stale', `시청자 고민(audience-dna) 갱신이 ${LIMITS.audienceDays}일보다 오래됐다`);
-  if (ageMs(competitorsAnalyzedAt, now) > LIMITS.competitorDays * D) add('competitors-stale', `경쟁 채널 데이터가 ${LIMITS.competitorDays}일보다 오래됐다`);
+  const pillar2Fresh = Boolean(pillar2UpdatedAt && ageMs(pillar2UpdatedAt, now) <= PILLAR2_FRESH_DAYS * D);
+  if (!pillar2Fresh && ageMs(audienceDnaUpdatedAt, now) > LIMITS.audienceDays * D) add('audience-stale', `시청자 고민(audience-dna) 갱신이 ${LIMITS.audienceDays}일보다 오래됐다`);
+  if (!pillar2Fresh && ageMs(competitorsAnalyzedAt, now) > LIMITS.competitorDays * D) add('competitors-stale', `경쟁 채널 데이터가 ${LIMITS.competitorDays}일보다 오래됐다`);
 
   const known = new Set(successPatternIds);
   const unrecorded = episodeOutcomes.filter((o) => o.verdict === 'worked' && o.videoId && !known.has(o.videoId));
@@ -107,6 +110,7 @@ export function loadLoopHealth(projectDir, now = new Date(), {scheduledLoopEnabl
     studioResearch: null,
     oldReportFiles: 0,
     scheduledLoopEnabled,
+    pillar2UpdatedAt: readJson(join(dataDir, 'competitor-hub-v2', 'ledger.json'), {}).updatedAt || null,
   });
 }
 
@@ -122,6 +126,7 @@ export function collectWorkflowSignals({
   koreanTrends = null,
   outlierReports = [],
   transformSheets = [],
+  communityPosts = null,
 } = {}) {
   if (loopHealth && loopHealth.ok === false && Array.isArray(loopHealth.problems) && loopHealth.problems.length) {
     return loopHealth.problems.map((p) => ({
@@ -207,6 +212,21 @@ export function collectWorkflowSignals({
     });
   }
 
+  // 커뮤니티 주간 반응 확인 알림 (공개된 게시물이 있는데 7일 이상 반응 점검이 없을 때만)
+  const publishedComm = (Array.isArray(communityPosts?.posts) ? communityPosts.posts : [])
+    .filter((p) => p && (p.status === 'posted' || p.status === 'published'));
+  if (publishedComm.length > 0) {
+    const checkedMs = Date.parse(communityPosts?.reactionsCheckedAt || '');
+    if (!Number.isFinite(checkedMs) || now.getTime() - checkedMs > COMMUNITY_CHECK_DAYS * D) {
+      candidates.push({
+        area: '커뮤니티 주간 반응 확인',
+        severity: 'upgrade',
+        finding: `공개된 커뮤니티 게시물 ${publishedComm.length}건의 최근 반응 점검이 ${COMMUNITY_CHECK_DAYS}일 이상 지나거나 비어 있음`,
+        proposal: '주 1회 유튜브 게시물 탭에서 실제 투표·답변 수를 확인해 반영(0건이면 기획서에는 띄우지 않음)',
+      });
+    }
+  }
+
   return candidates;
 }
 
@@ -258,6 +278,7 @@ export function loadWorkflowSignals(projectDir, now = new Date(), loopHealth = n
     koreanTrends: readJson(join(dataDir, 'korean-trends.json'), null),
     outlierReports: readDirJsons(join(dataDir, 'outlier-reports')),
     transformSheets: readDirJsons(join(dataDir, 'transform-sheets')),
+    communityPosts: readJson(join(dataDir, 'community-posts.json'), null),
   });
 }
 
@@ -275,6 +296,7 @@ export function loadWorkflowLoopDiagnosis(projectDir, now = new Date(), loopHeal
     koreanTrends: readJson(join(dataDir, 'korean-trends.json'), null),
     outlierReports: readDirJsons(join(dataDir, 'outlier-reports')),
     transformSheets: readDirJsons(join(dataDir, 'transform-sheets')),
+    communityPosts: readJson(join(dataDir, 'community-posts.json'), null),
   });
 }
 

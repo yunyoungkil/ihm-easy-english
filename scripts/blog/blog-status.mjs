@@ -1,11 +1,12 @@
 // 쿠팡 블로그 운영 상태 요약과 시작 브리핑용 로더.
-import {existsSync, readFileSync} from 'node:fs';
+import {existsSync, readdirSync, readFileSync} from 'node:fs';
 import path from 'node:path';
 
-import {kstDate} from './blog-store.mjs';
+import {findKeywordCannibalization, kstDate} from './blog-store.mjs';
 
 export const QUEUE_LOW = 6; // allow-literal: 설계 6-2 2주 분량
 export const SIGNAL_CHECK_DAYS = 7; // allow-literal: 설계 6-7 주 1회
+export const BENCHMARK_REFRESH_DAYS = 90; // allow-literal: 2차 정비 상위 블로그 참고 요약 분기 1회(90일) 갱신
 
 const OPERATIONAL_FILES = Object.freeze({
   runs: 'tech-runs.json',
@@ -86,6 +87,7 @@ export function summarizeBlogStatus({
   signalChecks,
   searchConsole = null,
   coupangReports = null,
+  benchmarkDate = null,
   since = null,
   now = new Date(),
   hasAnyFile = undefined,
@@ -140,6 +142,16 @@ export function summarizeBlogStatus({
   // 주제는 실제 검색 수를 보고 고른다(2026-11-27 사용자 결정). 숫자를 안 잰 주제가 있으면 알린다.
   const unmeasured = queueList.filter((t) => !t?.searchVolume).length;
   if (unmeasured > 0) parts.push(`검색량 미확인 ${unmeasured}개(keyword-volume.mjs queue)`);
+  const dupCount = queueList.filter((t) =>
+    t?.targetKeyword && findKeywordCannibalization({targetKeyword: t.targetKeyword, topicId: t.topicId || '', existingPosts: posts || []}).conflict,
+  ).length;
+  if (dupCount > 0) parts.push(`주 검색어 중복 ${dupCount}건(자기 잠식 차단 필요)`);
+  if (benchmarkDate) {
+    const bDay = normalizeKstDay(benchmarkDate);
+    if (bDay && dayDiffKst(bDay, now) >= BENCHMARK_REFRESH_DAYS) {
+      parts.push(`상위 블로그 참고 요약 ${BENCHMARK_REFRESH_DAYS}일 경과(분기 갱신 필요)`);
+    }
+  }
   // 구글 실제 성적(서치 콘솔, 무인 실행마다 수집, 2026-11-27). 서치 콘솔이 준 숫자만 쓴다.
   if (searchConsole?.range && Array.isArray(searchConsole.pages)) {
     const indexed = searchConsole.pages.filter((p) => p?.index?.verdict === 'PASS').length;
@@ -201,6 +213,10 @@ export function loadBlogStatus(projectDir, {since = null, now = new Date()} = {}
   const searchConsole = readJsonSync(paths.searchConsole, null);
   // 수익 숫자는 공개 저장소에 두지 않고 드라이브 공유 폴더에 있다(coupang-reports.mjs OUT_REL).
   const coupangReports = readJsonSync(path.join(projectDir, 'output', 'blog', 'private', 'coupang-reports.json'), null);
+  const benchDir = path.join(blogDir, 'benchmarks');
+  const benchmarkDate = existsSync(benchDir)
+    ? readdirSync(benchDir).map((n) => (n.match(/^(\d{4}-\d{2}-\d{2})-summary\./) || [])[1]).filter(Boolean).sort().pop() || null
+    : null;
 
   return summarizeBlogStatus({
     runs,
@@ -210,6 +226,7 @@ export function loadBlogStatus(projectDir, {since = null, now = new Date()} = {}
     signalChecks,
     searchConsole,
     coupangReports,
+    benchmarkDate,
     since,
     now,
     hasAnyFile: true,

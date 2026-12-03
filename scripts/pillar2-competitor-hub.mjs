@@ -4,7 +4,7 @@
 //   + 7영역 3덩어리 분할 분석(agy.exe) + 거짓 인용 자동 대조 직후 원본 즉시 폐기.
 
 import {execFile} from 'node:child_process';
-import {existsSync, readFileSync} from 'node:fs';
+import {existsSync, readdirSync, readFileSync} from 'node:fs';
 import {mkdir, mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -460,6 +460,40 @@ export function pickDailyPillar1Keywords(projectDir, now = new Date(), count = 2
   }
 }
 
+export function loadFrozenOutlierIds(projectDir = process.cwd()) {
+  const dir = path.join(projectDir, 'data', 'youtube', 'outlier-reports');
+  if (!existsSync(dir)) return new Set();
+  return new Set(
+    readdirSync(dir)
+      .filter((f) => f.endsWith('.json'))
+      .map((f) => f.replace(/\.json$/, ''))
+      .filter(Boolean),
+  );
+}
+
+/** 동결된 옛 교육 리포트 45편 영상 번호를 기둥 2 중복 차단 대장에 일괄 등록한다. */
+export async function syncFrozenReportsToLedger(projectDir = process.cwd(), now = new Date()) {
+  const ledgerPath = path.join(projectDir, LEDGER_REL);
+  await mkdir(path.dirname(ledgerPath), {recursive: true});
+  const ledger = await readLedger(ledgerPath);
+  const frozenIds = loadFrozenOutlierIds(projectDir);
+  let added = 0;
+  for (const vid of frozenIds) {
+    if (ledger.entries[vid]) continue;
+    ledger.entries[vid] = {
+      status: 'frozen-legacy-report',
+      source: 'outlier-reports',
+      frozenAt: now.toISOString(),
+    };
+    added += 1;
+  }
+  if (added > 0 || !existsSync(ledgerPath)) {
+    ledger.updatedAt = now.toISOString();
+    await writeFile(ledgerPath, JSON.stringify(ledger, null, 2) + '\n', 'utf8');
+  }
+  return {ledgerPath, totalFrozen: frozenIds.size, added, totalEntries: Object.keys(ledger.entries).length};
+}
+
 /**
  * 새 기둥 2(`2-②`) 실행:
  * - 주력 모드(rawText / urls): 스튜디오 조사탭+크롬 제미나이 링크를 받아 search(100) 없이 videos.list(1)로 수집 후 7영역 분석·원본 폐기.
@@ -484,13 +518,14 @@ export async function runPillar2Hub({
   const itemsDir = path.join(projectDir, ITEMS_DIR_REL);
   await mkdir(itemsDir, {recursive: true});
   const ledger = await readLedger(ledgerPath);
+  const frozenIds = loadFrozenOutlierIds(projectDir);
 
   // 1) 후보 수집: 링크/텍스트 직접 투입(주력) vs 키워드 검색 API(신규 채널 초기용)
   const candidateMap = new Map();
   const directText = [rawText, ...(Array.isArray(urls) ? urls : [])].filter(Boolean).join('\n');
   if (directText.trim()) {
     for (const entry of extractVideoEntriesFromText(directText, {sourceTag})) {
-      if (!ledger.entries[entry.videoId] && !candidateMap.has(entry.videoId)) {
+      if (!ledger.entries[entry.videoId] && !frozenIds.has(entry.videoId) && !candidateMap.has(entry.videoId)) {
         candidateMap.set(entry.videoId, {
           videoId: entry.videoId,
           matchedKeyword: '',
@@ -511,7 +546,7 @@ export async function runPillar2Hub({
       }, apiKey);
       for (const it of searchRes.items || []) {
         const vid = it?.id?.videoId;
-        if (!vid || ledger.entries[vid] || candidateMap.has(vid)) continue;
+        if (!vid || ledger.entries[vid] || frozenIds.has(vid) || candidateMap.has(vid)) continue;
         candidateMap.set(vid, {videoId: vid, matchedKeyword: kw, sourceTag: '초기키워드검색', studioFoldsHint: null});
       }
     }

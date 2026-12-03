@@ -27,6 +27,7 @@ export const MAX_ANALYSIS_CHARS = 400;
 export const MAX_TRANSFER_CHARS = 150;
 export const MAX_TITLE_CHARS = 200;
 export const MAX_INDEX_LINE_CHARS = 320;
+export const MAX_ACTIVE_CASES = 30; // allow-literal: 2차 정비 활성 사례집 상한 교체제
 
 export const ANALYSIS_LABELS = Object.freeze({
   synergy: '시너지·역할',
@@ -280,6 +281,30 @@ export function syncCaseUsage(lib, sheets = []) {
     return {...c, usedIn};
   });
   return {...lib, cases};
+}
+
+/**
+ * 활성 사례가 maxActive를 넘으면 미사용 -> 가장 오래된 addedAt -> 낮은 배수 순으로 archived 전환한다.
+ */
+export function enforceActiveCaseCap(lib, {maxActive = MAX_ACTIVE_CASES} = {}) {
+  const cases = Array.isArray(lib?.cases) ? lib.cases.map((c) => ({...c})) : [];
+  const active = cases.filter((c) => c?.status === 'active');
+  if (active.length <= maxActive) {
+    return {lib: {...lib, cases}, archivedIds: []};
+  }
+  const excess = active.length - maxActive;
+  const rank = [...active].sort((a, b) => {
+    const uA = (a.usedIn?.length || 0) > 0 ? 1 : 0;
+    const uB = (b.usedIn?.length || 0) > 0 ? 1 : 0;
+    if (uA !== uB) return uA - uB;
+    const dA = String(a.addedAt || '');
+    const dB = String(b.addedAt || '');
+    if (dA !== dB) return dA.localeCompare(dB);
+    return (Number(a.numbers?.xMedian) || 0) - (Number(b.numbers?.xMedian) || 0);
+  });
+  const toArchive = new Set(rank.slice(0, excess).map((c) => c.id));
+  const nextCases = cases.map((c) => (toArchive.has(c.id) ? {...c, status: 'archived'} : c));
+  return {lib: {...lib, cases: nextCases}, archivedIds: [...toArchive]};
 }
 
 /** 디스크의 사례집과 비교 시트 폴더를 읽어 `usedIn`을 동기화한다. */

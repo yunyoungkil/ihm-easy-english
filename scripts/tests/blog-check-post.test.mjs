@@ -438,3 +438,24 @@ test('내부 링크: 이미 올린 글 주소만, 2개까지, 내용을 말하�
   const external = '<p><a href="https://support.apple.com/ko-kr/102661">애플 지원 안내 문서</a></p>';
   assert.deepEqual(problemIds(await checkTechPost(withBody(external), okDeps({posts}))), []);
 });
+
+test('checkTechPost: 같은 블로그 핵심 주 검색어 중복(자기 잠식)을 차단한다', async () => {
+  const posts = [{topicId: 'other-post', targetKeyword: '애플페이 교통카드'}];
+  const draft = {
+    topicId: 'new-post',
+    targetKeyword: '애플페이 교통카드',
+    title: '애플페이 교통카드 인식 안됨 해결 순서',
+    notUsedNote: '직접 써 보지 않고 공식 문서를 확인해 정리했습니다.',
+    sources: [{url: 'https://support.apple.com/ko-kr/102661', title: '애플 지원'}],
+    steps: [{text: '익스프레스 교통카드를 확인하세요.', source: {url: 'https://support.apple.com/ko-kr/102661', quote: '익스프레스 교통카드'}}],
+    bodyHtml: '<p>직접 써 보지 않고 공식 문서를 확인해 정리했습니다.</p><p>익스프레스 교통카드를 확인하세요.</p><p>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>',
+    product: {query: '아이폰 맥세이프', mustHave: ['맥세이프']},
+  };
+  const res = await checkTechPost(draft, {
+    posts,
+    fetchImpl: async () => ({ok: true, text: async () => '<html><body>익스프레스 교통카드</body></html>'}),
+    runSlop: async () => ({ok: true, issues: []}),
+  });
+  assert.equal(res.ok, false);
+  assert.ok(res.problems.some((p) => p.id === 'keyword-cannibalization'));
+});

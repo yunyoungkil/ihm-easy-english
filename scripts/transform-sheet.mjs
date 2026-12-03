@@ -947,7 +947,19 @@ export function loadSheets(dir = sheetsDir) {
   }).filter(Boolean);
 }
 
-export const sheetImageExists = (rel) => existsSync(join(sheetsDir, rel));
+export const sheetImageExists = (rel) => {
+  if (existsSync(join(sheetsDir, rel))) return true;
+  const m = String(rel || '').replace(/\\/g, '/').match(/^images\/([^/]+)\/cuts\//);
+  if (!m) return false;
+  try {
+    const logPath = join(dirname(sheetsDir), 'archived-cuts.json');
+    if (!existsSync(logPath)) return false;
+    const archived = JSON.parse(readFileSync(logPath, 'utf8'));
+    return Boolean(archived?.sheets?.[m[1]]);
+  } catch {
+    return false;
+  }
+};
 export const sheetImageMtime = (rel) => { try { return statSync(join(sheetsDir, rel)).mtimeMs; } catch { return null; } };
 
 /** 제목 후보 선택: 시트의 제목 줄 `ours.titles`에 있는 문장만 고를 수 있다. */

@@ -25,6 +25,30 @@ import {summarizePeriod} from './audience-countries.mjs';
 import {summarizePitchLog} from './pitch-log.mjs';
 import {summarizeCreatorStudy} from './creator-study.mjs';
 import {runYoutubePrePlanFirewall} from './keyword-triage.mjs';
+import {filterAcademyNoise} from './pillar1-keywords.mjs';
+
+const SEARCH_NOISE_RE = /(?:리프팅|메이크업|논란|라이브|사모예드|주가|나스닥|월드컵|건강보험|먹방|브이로그|팬캠|코스프레|아이돌|예고편|티저|언박싱|다이어트|레시피|듀로|모몽가|벽\s*통과|슈뻘맨|아이언하트|skidrow|bts|reaction|kpop|k-pop|game|minecraft|roblox)/i;
+const LEARNING_SEARCH_RE = /(?:영어|영단어|영문법|회화|발음|어순|전치사|시제|관사|동사|문장|미드|독해|청해|리스닝|스피킹|원어민|콩글리시|구동사|뉘앙스|표현|파닉스|스펠링|알파벳|억양|연음|강세|묵음|철자|단어|흘려듣기|입근육|버터발음|섀도잉|쉐도잉)/i;
+
+/** 우리 채널 검색 유입 중 비학습 잡음을 걸러낸다. */
+export function filterLearningSearchTerms(searchTerms = []) {
+  const kept = [];
+  let droppedCount = 0;
+  for (const s of Array.isArray(searchTerms) ? searchTerms : []) {
+    const q = String(s?.insightTrafficSourceDetail || '').trim();
+    if (!q) continue;
+    if (SEARCH_NOISE_RE.test(q)) {
+      droppedCount += 1;
+      continue;
+    }
+    if (LEARNING_SEARCH_RE.test(q) || /^[a-zA-Z][a-zA-Z\s'\-]{1,40}$/.test(q)) {
+      kept.push(s);
+    } else {
+      droppedCount += 1;
+    }
+  }
+  return {kept, droppedCount};
+}
 
 export const MIN_COMPARE_VIDEOS = 6; // 상위 3편과 하위 3편이 겹치지 않는 최소 수
 export const RECENT_POOL = 20; // 같은 형식 최근 20편 안에서 비교한다(오래된 영상이 지금 채널을 대표하지 않게)
@@ -861,7 +885,7 @@ export function summarizePillar1Keywords(store, limitPerSeed = 6) {
     seed: s.seed,
     tag: s.tag || '',
     updatedAt: s.updatedAt || store.updatedAt || null,
-    topRelated: (Array.isArray(s.naverRelatedTop) ? s.naverRelatedTop : [])
+    topRelated: filterAcademyNoise(Array.isArray(s.naverRelatedTop) ? s.naverRelatedTop : [], s.tag || '유튜브')
       .filter((k) => k?.keyword && Number(k.total) > 0)
       .sort((a, b) => Number(b.total) - Number(a.total))
       .slice(0, limitPerSeed),
@@ -952,11 +976,27 @@ export function summarizePillar2Hub(ledger, items = [], limit = 8) {
     }
   }
 
+  const toContrastItem = (it) => ({
+    videoId: it.videoId,
+    format: it.format || '',
+    title: it.title || it.videoId,
+    channelTitle: it.channelTitle || '채널 미상',
+    outlierRatio: it.ratio?.outlierRatio ?? null,
+    titleHook: it.analysis?.packaging?.titleHook?.pattern || '',
+    narrationHint: it.analysis?.narration?.evidenceOrAnalogy?.what || '',
+    commentHint: it.analysis?.comments?.painPoints?.[0]?.pain || '',
+  });
+  const ratioContrast = {
+    high: analyzedItems.filter((it) => it?.ratio?.outlierRatio != null && Number(it.ratio.outlierRatio) >= 3).slice(0, 3).map(toContrastItem),
+    low: analyzedItems.filter((it) => it?.ratio?.outlierRatio != null && Number(it.ratio.outlierRatio) < 3).sort((a, b) => Number(a.ratio.outlierRatio) - Number(b.ratio.outlierRatio)).slice(0, 3).map(toContrastItem),
+  };
+
   return {
     updatedAt: ledger?.updatedAt || null,
     analyzedCount: analyzedIds.length,
     excludedCount,
     topItems: sorted,
+    ratioContrast,
     hashtags,
     painAndQuestions,
     rebuttalsAndExceptions,
@@ -979,6 +1019,23 @@ export function renderPillar2Hub(summary) {
       out.push(`| ${ratioStr} | ${cell(r.format)} | ${viewStr} | ${cell(cut(r.channelTitle, 16))} | ${cell(cut(r.title, 42))} (\`${r.videoId}\`) |`);
     }
     out.push('');
+  }
+  out.push('### 고배수(3배↑) vs 저배수 대조', '');
+  const rc = summary.ratioContrast || {high: [], low: []};
+  if (rc.high?.length || rc.low?.length) {
+    for (const h of rc.high || []) {
+      out.push(`- **고배수 ${h.outlierRatio}배** 「${cut(h.title, 34)}」 — 훅: ${cut(h.titleHook || '측정 전', 45)} / 비유: ${cut(h.narrationHint || '측정 전', 45)}`);
+    }
+    if (rc.low?.length) {
+      for (const l of rc.low) {
+        out.push(`- **저배수 ${l.outlierRatio}배** 「${cut(l.title, 34)}」 — 훅: ${cut(l.titleHook || '측정 전', 45)} / 비유: ${cut(l.narrationHint || '측정 전', 45)}`);
+      }
+    } else {
+      out.push('- **저배수 대조군**: 수집 대기 (새벽 1시 자동·조사탭 보충 시 3배 미만 대조 영상 자동 채움)');
+    }
+    out.push('');
+  } else {
+    out.push('배수 대조군 수집 대기.', '');
   }
   if (summary.hashtags?.length) out.push(`- **설명란 #태그**: ${summary.hashtags.join(' ')}`);
   if (summary.painAndQuestions?.length) {
@@ -1012,8 +1069,10 @@ export function renderSlimPlanningSummary(input) {
 
   // 2) 기둥 2 경쟁 허브 핵심 대조 + 7영역 알짜
   if (pillar2Hub?.analyzedCount) {
+    const rc = pillar2Hub.ratioContrast || {high: [], low: []};
     const topStr = (pillar2Hub.topItems || []).slice(0, 3).map((it) => `「${cut(it.title, 26)}」(${it.outlierRatio != null ? `${it.outlierRatio}배` : '배수 전'})`).join(' · ');
-    out.push(`2. **경쟁 허브 핵심 대조(기둥 2 · ${pillar2Hub.analyzedCount}편)**: ${topStr || '집계 중'}`);
+    const contrastNote = `고배수 ${rc.high?.length || 0}편 vs 저배수 ${rc.low?.length || 0}편`;
+    out.push(`2. **경쟁 허브 핵심 대조(기둥 2 · ${pillar2Hub.analyzedCount}편 · ${contrastNote})**: ${topStr || '집계 중'}`);
     if (pillar2Hub.hashtags?.length) out.push(`   - **#태그**: ${pillar2Hub.hashtags.slice(0, 6).join(' ')}`);
     if (pillar2Hub.painAndQuestions?.length) out.push(`   - **구체 막힘·질문**: ${pillar2Hub.painAndQuestions.slice(0, 4).map((p) => cut(p.text, 50)).join(' / ')}`);
     if (pillar2Hub.rebuttalsAndExceptions?.length) out.push(`   - **반론·예외 메모**: ${pillar2Hub.rebuttalsAndExceptions.slice(0, 3).map((r) => cut(r.reaction, 55)).join(' / ')}`);
@@ -1342,6 +1401,13 @@ export function renderPackagingCases(summary) {
   return out;
 }
 
+const GENERIC_TOPIC_STOPWORDS = new Set([
+  '가지', '보면', '글자', '글자인데', '다섯', '세개', '네개', '일곱', '순간', '아예',
+  '한글로', '한글', '영어발음', '영어', '단어', '소리', '이유', '진짜', '방법', '규칙',
+  '구분', '뒤집히', '들리', '뜻이', '빠진다', '세기', '읽는데', '눈으로', '막히', '넘어',
+  '아는', '같이', '심층', '해부', '머리', '하얘지', '물으면', '하는', '되는', '없는', '있는',
+]);
+
 /** 21절: 최근 다룬 소재와 핵심 영어·한국어 단어(중복 방지용). */
 export function summarizeRecentTopics({historyEntries = [], catalogVideos = [], sheets = [], videoIdToSlug = {}, window = 15} = {}) {
   const byKey = new Map();
@@ -1373,7 +1439,7 @@ export function summarizeRecentTopics({historyEntries = [], catalogVideos = [], 
     push(rawKey, v?.title ? cut(v.title, 20) : v?.videoId, v?.title || '', v?.scheduledPublishAt || v?.publishedAt);
   }
   const items = [...byKey.values()]
-    .map((it) => ({...it, words: extractTopicKeywords(it.rawText)}))
+    .map((it) => ({...it, words: extractTopicKeywords(it.rawText).filter((w) => !GENERIC_TOPIC_STOPWORDS.has(w))}))
     .sort((a, b) => b.sortAt.localeCompare(a.sortAt))
     .slice(0, window);
   const wordMap = new Map();
@@ -1502,8 +1568,67 @@ export function buildFromProject(projectDir, now = new Date()) {
   };
 }
 
+/** 2차 정비 슬림 출력: 기획 출발 문서(data/youtube/next-episode-input.md)는 옛 22개 절 대신 핵심 5절만 쓴다. */
+export function renderSlimNextEpisodeInput(input) {
+  const {generatedAt, freshness = {}, searchTerms = [], trafficSources = null, reviews = [], outcomes = [], successPatternCount = 0, recentTopics = null} = input;
+  const out = [
+    '# 다음 기획 입력',
+    '',
+    `만든 때: ${generatedAt} · 만든 코드: \`scripts/next-episode-input.mjs\`(매일 루프가 자동 실행) · 손으로 고치지 않는다.`,
+    `데이터 기준: 카탈로그 동기화 ${day(freshness.catalogSyncedAt)}, 분석 기간 ${freshness.analyticsRange || '측정 전'}.`,
+    '',
+    '기획(소재·제목·썸네일·대본)은 이 파일에서 출발한다. `BRIEF.md`의 "기획 근거" 칸에는 여기서 쓴 항목을 그대로 옮긴다. 표본이 작다고 적힌 칸은 결론이 아니라 가설이다.',
+    '',
+    ...renderSlimPlanningSummary(input),
+    '## 1. 우리 채널 성적 · 기준선 · 검색 유입',
+    '',
+  ];
+  const judged = outcomes.filter((o) => o.verdict !== 'pending');
+  const counts = Object.entries(outcomes.reduce((acc, o) => ({...acc, [o.verdict]: (acc[o.verdict] || 0) + 1}), {}))
+    .map(([k, n]) => `${VERDICT[k] || k} ${n}편`).join(', ');
+  out.push(`판정 대상 ${outcomes.length}편: ${counts || '없음'}. 통한 요소 기록 ${successPatternCount}개.`);
+  if (judged.length) {
+    out.push('', '| 편 | 공개일 | 7일 조회 | 판정 | 이유 |', '|---|---|---|---|---|');
+    judged.sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt))).slice(0, 6)
+      .forEach((o) => out.push(`| ${o.label} | ${day(o.publishedAt)} | ${show(o.views7d, '회')} | ${VERDICT[o.verdict] || o.verdict} | ${cell(o.reason || '')} |`));
+  }
+  out.push('');
+  out.push(...renderBaselines(input.baselines, input.variableGroups || []).slice(1));
+  if (trafficSources?.items?.length) {
+    out.push('### 채널 유입 경로', '', `분석 기간 ${freshness.analyticsRange || '측정 전'} 전체 유입 합계 **${trafficSources.totalViews.toLocaleString('ko-KR')}회** · 총 시청 ${trafficSources.totalMinutes.toLocaleString('ko-KR')}분.`, '', '| 유입 경로 | 조회수 | 비중 | 시청 시간 |', '|---|---|---|---|');
+    trafficSources.items.slice(0, 6).forEach((t) => out.push(`| ${cell(t.label)} | ${t.views.toLocaleString('ko-KR')}회 | ${t.sharePct}% | ${t.minutes.toLocaleString('ko-KR')}분 |`));
+    out.push('');
+  }
+  const {kept: learningTerms, droppedCount} = filterLearningSearchTerms(searchTerms);
+  out.push('### 우리 채널 영어 학습 검색어', '');
+  if (learningTerms.length) {
+    out.push(`비학습 잡음 ${droppedCount}건 제외 후 영어·발음 학습 관련 검색어만 표시합니다.`, '', '| 검색어 | 조회 |', '|---|---|');
+    learningTerms.slice(0, 8).forEach((s) => out.push(`| ${cell(s.insightTrafficSourceDetail)} | ${s.views}회 |`));
+  } else {
+    out.push(`영어 학습 관련 검색 유입 없음 (비학습 잡음 ${droppedCount}건 제외).`);
+  }
+  out.push('');
+  if (reviews.length) {
+    out.push('### 최근 리뷰의 교훈', '');
+    reviews.forEach((r) => {
+      out.push(`**${r.slug}** (공개 ${r.publishedOn || '날짜 없음'})`);
+      r.lessons.forEach((l) => out.push(`- ${l}`));
+      out.push('');
+    });
+  }
+  out.push(...renderCommunitySignals(input.communityPosts));
+  out.push(...renderPillar1Keywords(input.pillar1Keywords));
+  out.push(...renderPillar2Hub(input.pillar2Hub));
+  out.push(...renderRecentTopics(recentTopics));
+  out.push(...renderPitchLog(input.pitchLog));
+  out.push(...renderCreatorStudy(input.creatorStudy, input.narrationFixPairs));
+  out.push('## 5. 읽기 전용 참고 보관함 안내', '');
+  out.push('- 동결된 옛 교육 리포트 45편(`data/youtube/outlier-reports/`), 원문 확인 시청자 고민 105건(`data/youtube/audience-dna.json`), 이웃 썸네일 사례집 활성 30건 상한(`npm run packaging-cases`), 14일 유효 트렌드 양념(`npm run korean-trends`)은 필요할 때만 대시보드나 명령으로 꺼내 봅니다.');
+  return `${out.join('\n').replace(/\n{3,}/g, '\n\n').trim()}\n`;
+}
+
 export function writeNextEpisodeInput(projectDir, now = new Date()) {
-  const markdown = renderNextEpisodeInput(buildFromProject(projectDir, now));
+  const markdown = renderSlimNextEpisodeInput(buildFromProject(projectDir, now));
   writeFileSync(nextEpisodeInputPath(projectDir), markdown, 'utf8');
   return markdown;
 }

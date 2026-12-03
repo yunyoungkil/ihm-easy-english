@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T10:12:47.570Z",
+  "updatedAt": "2026-12-03T13:44:01.525Z",
   "entries": {
     "p_7llCpMpC0": {
       "status": "analyzed",
@@ -39,6 +39,231 @@
       "outlierRatio": null,
       "adTier": "clean",
       "analyzedAt": "2026-12-03T10:12:47.570Z"
+    },
+    "-o_h1nIiCQM": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "0VjYs9FE8R0": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "49VA7-b8oyc": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "4cBa8D9P96I": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "4LShGRVrbuQ": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "8-3QjaGbMHU": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "8syHTCdfkkA": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "9CvKyO0SWXA": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "AAjB95YXQxc": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "Bxd1XRx25KQ": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "bzwNIq8TQKw": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "CfphQuviQVI": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "duUjpyC60Xs": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "eGh-AmQzqOc": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "eTPdrIDHyig": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "FFNfnU_nvHY": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "fVFzfF5iD6U": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "G5unshk12zk": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "huqNK3Mq03M": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "Huym2jJCaV8": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "J28QuPqOCyM": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "jeMIRXw-OT8": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "JtIJpSwIDo8": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "KbNTuH4C9Po": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "klRk7F5k2TE": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "npdPnbXy0Ew": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "pvPBD9PLuyk": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "qR73bQRt2W4": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "rcjx-VhsFDo": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "rhjcr61ngHA": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "rooxbEm1oRc": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "SbQVBQoRciA": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "SF7u3wLKCEM": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "Tr4mmY1XtsA": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "Ux_M00VVmEU": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "w8g6-e9yLP4": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "Wf5t9ww2bFg": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "wgBELecJdjM": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "xaTAV--wNxg": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "yUhwIkoPMTc": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "Z6VDb7biKCw": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "ZGFuGU1e3i8": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "_9qeS-JJsfk": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "_VUMngGcI6U": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
+    },
+    "_xfBa82OAaw": {
+      "status": "frozen-legacy-report",
+      "source": "outlier-reports",
+      "frozenAt": "2026-12-03T13:44:01.525Z"
     }
   }
 }

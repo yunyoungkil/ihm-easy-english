@@ -9,6 +9,7 @@ import {findBannedTerms} from '../banned-terms.mjs';
 import {EXTERNAL_SLOP_SCRIPT} from '../production-gate.mjs';
 import {validateHeroBrief} from './hero-image.mjs';
 import {SEARCH_DESCRIPTION_MAX_BYTES, utf8Bytes} from './blogger-post-settings.mjs';
+import {findKeywordCannibalization} from './blog-store.mjs';
 
 const execFileAsync = promisify(execFile);
 
@@ -172,7 +173,7 @@ function hasResetWithoutBackup(draft, bodyText) {
 /** 쿠팡 블로그 초안을 게시 전 규칙으로 점검한다. */
 export async function checkTechPost(
   draft,
-  {posts = [], fetchImpl = globalThis.fetch, runSlop = defaultRunSlop} = {},
+  {posts = [], topic = null, fetchImpl = globalThis.fetch, runSlop = defaultRunSlop} = {},
 ) {
   const problems = [];
   const title = normalizeWs(draft?.title);
@@ -184,6 +185,14 @@ export async function checkTechPost(
 
   if (draft?.topicId && (posts || []).some((p) => p?.topicId === draft.topicId)) {
     problems.push({id: 'duplicate-topic', text: `이미 쓴 주제입니다: ${draft.topicId}`});
+  }
+
+  const targetKw = normalizeWs(topic?.targetKeyword || draft?.targetKeyword || '');
+  if (targetKw) {
+    const cann = findKeywordCannibalization({targetKeyword: targetKw, topicId: draft?.topicId || topic?.topicId || '', existingPosts: posts});
+    if (cann.conflict) {
+      problems.push({id: 'keyword-cannibalization', text: cann.reason});
+    }
   }
 
   if (!note || !bodyText.includes(note)) {

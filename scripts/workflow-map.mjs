@@ -58,6 +58,8 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/next-episode-input.mjs', label: '다음 기획 입력 생성'},
       {path: 'scripts/korean-trends.mjs', label: '국내 트렌드 수집(잡음 차단)'},
       {path: 'scripts/collect-packaging-cases.mjs', label: '사례집 자동 수집'},
+      {path: 'scripts/pillar1-keywords.mjs', label: '기둥 1 키워드·롱테일 입구'},
+      {path: 'scripts/archive-cold-media.mjs', label: '구글 드라이브 2단 냉장 보관'},
     ],
   },
   {

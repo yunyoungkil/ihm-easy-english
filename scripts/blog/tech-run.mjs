@@ -9,6 +9,7 @@ import {fileURLToPath} from 'node:url';
 import {
   appendPost,
   appendRun,
+  findKeywordCannibalization,
   kstDate,
   kstWeekday,
   readPause,
@@ -497,15 +498,16 @@ export async function runTechOnce({
         topic: topicId,
         keyword: topic?.targetKeyword || topic?.searchQuery || topic?.title || '',
         sourceHints: topic?.sourceHints || [],
-        existingSlugsOrTopics: posts.flatMap((p) => [p?.topicId, p?.title]).filter(Boolean),
+        existingSlugsOrTopics: posts.flatMap((p) => [p?.topicId, p?.title, p?.targetKeyword]).filter(Boolean),
       });
-      if (!fw.ok) {
+      const cann = findKeywordCannibalization({targetKeyword: topic?.targetKeyword || '', topicId, existingPosts: posts});
+      if (!fw.ok || cann.conflict) {
         return recordAndReturn({
           date,
           startedAt,
           outcome: 'firewall-blocked',
           topicId,
-          reasons: fw.errors,
+          reasons: [...(fw.errors || []), ...(cann.conflict ? [cann.reason] : [])],
         });
       }
       const exe = d.resolveClaudeExe();
@@ -540,7 +542,8 @@ export async function runTechOnce({
     }
     const productLink = productRes.productLink;
     // 2026-11-25 사용자 결정: 해결·구매 전 확인 글은 쿠팡 링크 1개 이상, 정보 설명형(info) 글은 링크 없이 게시 가능
-    const topicKind = (await d.readQueue(blogDir)).find((t) => t?.topicId === topicId)?.kind;
+    const queueTopic = (await d.readQueue(blogDir)).find((t) => t?.topicId === topicId) || null;
+    const topicKind = queueTopic?.kind;
     if (!productLink && topicKind !== 'info') {
       return {
         kind: 'deferred',
@@ -548,7 +551,7 @@ export async function runTechOnce({
       };
     }
 
-    const check = await d.checkTechPost(draft, {posts});
+    const check = await d.checkTechPost(draft, {posts, topic: queueTopic});
     const textHtml = d.renderPostHtml(draft, {productLink});
     const textHtmlProblems = d.checkRenderedHtml(textHtml);
     const allProblems = [...(check?.problems || []), ...(textHtmlProblems || [])];

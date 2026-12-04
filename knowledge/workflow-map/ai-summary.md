@@ -1,5 +1,5 @@
 <!-- 자동 생성: npm run workflow-map (매일 새벽 1시 루프·저장할 때 다시 만듦). 손으로 고치지 않는다. -->
-# 워크플로우 지도 — AI 진입점 (2026-12-05 00:12 KST)
+# 워크플로우 지도 — AI 진입점 (2026-12-05 00:21 KST)
 
 > 읽는 법(토큰 절약): 전체를 읽지 않는다. ① 아래 "지금 고칠 곳"만 읽는다 → ② 그 단계는 `### Y1`처럼 주소로 찾아 그 절만 읽는다 → ③ 루프 전체를 따라갈 때는 `### 루프 · 유튜브 영상 루프`처럼 루프 이름으로 찾는다 → ④ 데이터 문제는 "데이터 대장"에서 파일 이름으로 찾는다.
 > 여기 적힌 경로로 바로 가서 고치고, 다른 문서를 뒤지지 않는다. 고친 뒤 `npm run workflow-map`으로 이 파일을 다시 만들어 확인한다. 정책·규칙은 각 단계의 "정책·규칙"과 "반영된 결정"에 있다.
@@ -73,6 +73,7 @@
 
 ## 최근 7일 결정 (논의 과정 원본: `knowledge/workflow-map/discussions.json`)
 
+- 2026-12-05 · 결정·정책·규칙이 지도 단계 본문까지 바꾸게 · 슬로건과 안전선을 지도 맨 위에 (논의 중) · 단계 S-검수 — 지금은 결정을 반영해도 단계 칸 아래에 메모만 붙고 칸 본문(도구·정책 규칙·점검 항목)은 손으로 적은 그대로다. 결정이 본문을 직접 고치게 하고, 슬로건·4대 원칙·고정 안전선을 지도 맨 위에 올려 어느 단계가 어떤 검사로 지키는지 줄로 잇는다.
 - 2026-12-05 · 대화 결정: 연결 지도 읽기 편하게 · 반영 끝난 논의 접기 · 그림 파일 미리보기 · 뒤로 버튼 (반영됨) · 단계 S-검수 — 반영이 끝난 논의는 작은 칩으로 접어 두고 필요할 때 펼친다(최근 7일 결정에서 누르면 자동으로 펼쳐짐). 그림·영상 파일은 깨진 글자 대신 실제 그림으로 보이고, 옆 창에 뒤로 버튼이 생겼다. 코드 설명과 논의 상자는 한 줄씩 큰 글씨로 보인다.
 - 2026-12-04 · 대화 결정: 승인 절차는 코드가 확인 · 워터마크 가운데 기준 · 끝 화면 자리 · 지도 덮어쓰기 원인 · 옛 도구 검사 (반영됨) · 단계 Y3, Y3-검수, Y4-검수, S-검수 — 취향·품질은 대표님 몫이고, 승인 절차(기록·지문·검사 먼저·순서·바뀌면 무효)는 코드가 확인한다. 렌더 승인 도장을 만들고 시트 승인에도 지문을 붙였다. 대시보드 서버가 옛 코드로 지도를 덮어쓰던 원인을 고쳤고, 지운 옛 도구 30개가 다시 불리지 않게 시험을 붙였다.
 - 2026-12-04 · 결정적 검사 중 작업이 큰 4건: 렌더 승인 기록·워터마크 자동 판정·실제 음성 길이·롱폼 끝 화면 비우기 (반영됨) · 단계 Y4-검수, Y6 — 기계로 가릴 수 있지만 만들 일이 큰 4건. 12/04에 대표님 결정대로 4건 모두 만들었다(렌더 승인 도장·워터마크 있을 때만 가운데 기준·실제 음성 길이·끝 화면 자리).
@@ -560,6 +561,7 @@
 - 반영된 결정 — 논의 «큰 변경은 마인드맵으로 먼저 보고 결정하기» (2026-12-02, id 2026-12-02-discussion-first-workflow):
   - [🟢 가동] 큰 변경 전 논의 과정 먼저 올리기 — AGENTS.md 반영 · 완료 시 전체 지도 자동 전파 · 반영 위치: ✅ AGENTS.md
   - [🟢 가동] 데이터 파일 쉬운 카드 보기 우선 — 미리보기 한글 카드 기본 표시 가동 중 · 반영 위치: ✅ scripts/workflow-map.mjs
+- 그 밖의 관련 논의: 2026-12-05 결정·정책·규칙이 지도 단계 본문까지 바꾸게 · 슬로건과 안전선을 지도 맨 위에(논의 중, id 2026-12-05-stage-body-follows-decisions)
 - 루프 위치: 루프 «공통 안전선» · 다음: Y3-검수(저장·규칙·위키 보호), B2-검수(저장·규칙 보호), E2-검수(저장·규칙 보호)
 - 매일 새벽 루프가 하는 이 단계 일: 저장 전 자동 검사 연결(gitHooks)🟢, 오래된 대용량 파일 드라이브 보관(coldArchive)🟢, 연결 지도 갱신(workflowMap)🟢, 대시보드 데이터 통로 검사(dashboard)🟢, 자동 시험(단위·화면)(tests)🟢, 데이터 저장·올리기(dataSync)🟢
 
@@ -615,8 +617,8 @@
 | 🟢 정상 | 영어 블로그 구글 실측(`data/blog/english-search-console.json`) | 매일 · 23시간 전 | B4, E3, 매일 루프 영어 블로그 구글 실측(englishSearchConsole) | 단계 Y1, E1 | - |
 | 🟢 정상 | 선택 소재 등록(`data/youtube/idea-board-history.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 4일 전 | Y2 | 단계 Y2 / 코드 소재·단어 중복 검사(check-sameness.mjs), 다음 기획 입력 생성(next-episode-input.mjs), 대시보드 서버 켜기(youtube-analytics-server.mjs) / 문서 playbooks/2026-11-25-listen-longform-design.md, playbooks/comparison-sheet-playbook.md 외 5 | 기획 입력(자동) — 같은 소재를 다시 고르지 않게 막는 목록. 다음 기획 입력 21절과 시트 반복 검사(`topicOverlapWarnings`)가 최근 15편 기출 영어 단어 중복을 비차단 경고로 알린다(2026-12-01 연결) |
 | 🟢 정상 | 피치 검증 기록(`data/youtube/pitch-log.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 4일 전 | Y2 | 단계 Y2 / 코드 다음 기획 입력 생성(next-episode-input.mjs), 피치 기록(pitch-log.mjs) / 문서 playbooks/2026-11-25-listen-longform-design.md, playbooks/comparison-sheet-playbook.md 외 2 | 기획 입력(자동) — 2026-11-23 신설. 비교 시트 작성 전 AI가 후보를 빠르게 검증해 채택·폐기한 이유(연결 고리·한 줄 요약·핵심 시각·시리즈 축)를 기록. 다음 기획 입력 17절로 되먹임 |
-| 🟢 정상 | 트렌드 양념(수동 1회 조사 · 12/03 매일 수집 중단)(`data/youtube/korean-trends.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 25시간 전 | - | 단계 Y2 / 코드 사례집 자동 수집(collect-packaging-cases.mjs), 국내 인기 급상승 조사(기획 시작 때 비었거나 14일 지나면 1회 · npm run korean-trends)(korean-trends.mjs), 루프·위생 화재경보기(loop-health.mjs), 다음 기획 입력 생성(next-episode-input.mjs) / 문서 episode-planning/SKILL.md | 기획 입력(지시) — 국내·해외 한국 콘텐츠 화제를 최근 14일 누적으로 보관(관련 보도·조회수·확인 시각 포함). 임의 필터·창작 공식을 하드코딩하지 않고 원재료 그대로 제공하며, 매 기획마다 14절(스튜디오 조사)과 함께 살피고 시트 `trendR |
-| 🟢 정상 | 비교 시트 저장소(`data/youtube/transform-sheets`) | 첫 7일 수치가 생긴 영상이 있을 때 · 25시간 전 | Y3, Y3_REVIEW, Y6, 매일 루프 비교 시트에 결과 기록(sheetOutcomes) | 단계 Y3_REVIEW, Y4, Y5_REVIEW / 코드 구글 드라이브 2단 냉장 보관(archive-cold-media.mjs), 소재·단어 중복 검사(check-sameness.mjs), 사례집 자동 수집(collect-packaging-cases.mjs), 저장 전 안전 검사(commit-guard.mjs) 외 9 / 문서 playbooks/comparison-sheet-playbook.md, blind-review/SKILL.md 외 2 | 기획 입력(자동) — 경쟁 소재를 쓰는 편은 대본 전에 이 시트를 만든다(좌우 비교, 항목마다 바꾼 이유, 다른 경쟁 영상에서 가져온 것·뺀 것을 이유·근거와 함께). 정산 끝난 컷 그림은 `scripts/archive-cold-media.mjs`로  |
+| 🟢 정상 | 트렌드 양념(수동 1회 조사 · 12/03 매일 수집 중단)(`data/youtube/korean-trends.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 26시간 전 | - | 단계 Y2 / 코드 사례집 자동 수집(collect-packaging-cases.mjs), 국내 인기 급상승 조사(기획 시작 때 비었거나 14일 지나면 1회 · npm run korean-trends)(korean-trends.mjs), 루프·위생 화재경보기(loop-health.mjs), 다음 기획 입력 생성(next-episode-input.mjs) / 문서 episode-planning/SKILL.md | 기획 입력(지시) — 국내·해외 한국 콘텐츠 화제를 최근 14일 누적으로 보관(관련 보도·조회수·확인 시각 포함). 임의 필터·창작 공식을 하드코딩하지 않고 원재료 그대로 제공하며, 매 기획마다 14절(스튜디오 조사)과 함께 살피고 시트 `trendR |
+| 🟢 정상 | 비교 시트 저장소(`data/youtube/transform-sheets`) | 첫 7일 수치가 생긴 영상이 있을 때 · 26시간 전 | Y3, Y3_REVIEW, Y6, 매일 루프 비교 시트에 결과 기록(sheetOutcomes) | 단계 Y3_REVIEW, Y4, Y5_REVIEW / 코드 구글 드라이브 2단 냉장 보관(archive-cold-media.mjs), 소재·단어 중복 검사(check-sameness.mjs), 사례집 자동 수집(collect-packaging-cases.mjs), 저장 전 안전 검사(commit-guard.mjs) 외 9 / 문서 playbooks/comparison-sheet-playbook.md, blind-review/SKILL.md 외 2 | 기획 입력(자동) — 경쟁 소재를 쓰는 편은 대본 전에 이 시트를 만든다(좌우 비교, 항목마다 바꾼 이유, 다른 경쟁 영상에서 가져온 것·뺀 것을 이유·근거와 함께). 정산 끝난 컷 그림은 `scripts/archive-cold-media.mjs`로  |
 | 🔴 고장: 어젯밤 매일 루프의 기둥 2 경쟁 채널 수집(pillar2Hub) 실패 — 파일·폴더를 다른 프로그램이 잡고 있어 지우거나 옮기지 못함 | 새 경쟁 허브 분석본(`data/youtube/competitor-hub-v2/items`) | 새 경쟁 영상이 들어올 때 · 6시간 전 | 매일 루프 기둥 2 경쟁 채널 수집(pillar2Hub) | 단계 Y3 / 코드 사례집 자동 수집(collect-packaging-cases.mjs), 매일 자동 루프(daily-loop.mjs), hub-report-view.mjs, 🙋 조사탭 결과 가져오기(대표님 손작업, 아침 하루 1회 · npm run studio-import)(import-studio-research.mjs) 외 1 / 문서 playbooks/comparison-sheet-playbook.md, references/01-topic-and-data.md 외 4 | - |
 | 🟢 정상 | 대표님 고친 말 짝(`data/youtube/narration-fix-pairs.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 3일 전 | - | 단계 Y3, Y3_REVIEW / 코드 짚은 티·고침 짝 검사(narration-tells.mjs), 다음 기획 입력 생성(next-episode-input.mjs) / 문서 references/03-script-and-narration.md | 자동 결정 — 대표님이 고친 말 짝(`고치기 전 → 고친 뒤`)을 누적해 다음 편 비교 시트 대본 칸 분홍 형광펜·AI 확인·전체 검수 프롬프트와 기획 출발 문서에 자동 반영한다. |
 | 🟢 정상 | 대표님 발음 과외방(`data/youtube/creator-study`) | 정해 두지 않음(일이 있을 때만 바뀜) · 4일 전 | - | 단계 Y3 / 코드 creator-study-view.mjs, creator-study.mjs, 다음 기획 입력 생성(next-episode-input.mjs), outlier-report-view.mjs 외 1 / 문서 playbooks/comparison-sheet-playbook.md, blind-review/SKILL.md | 기획 입력(자동) — 기존 제작·승인 흐름과 완전 분리된 대표님 개인 발음 학습 기록(시청자 순서 대본 수정·질문·핵심 단어 입모양 과외·시청자 질문 10가지). |

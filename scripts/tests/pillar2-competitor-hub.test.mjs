@@ -212,6 +212,6 @@ test('수집 경로 표시: 조사탭·API·이관을 구분하고 여러 경로
   assert.deepEqual(collectedViaFromTags(['이관핵심(3배↑)', '조사탭-롱폼-키워드']), ['옛 수집 이관', '인사이트 조사탭']);
 });
 
-test('경쟁 영상 분석은 Hydrogen Low 먼저, 한도가 없으면 Sonnet 5.5 Low(무료 API로 보내지 않음)', () => {
-  assert.deepEqual(ANALYSIS_MODELS, ['gemini-4-hydrogen-low', 'claude-sonnet-5-5-low']);
+test('경쟁 영상 분석은 Hydrogen High 먼저, 막히면 Neon High(무료 API로 보내지 않음)', () => {
+  assert.deepEqual(ANALYSIS_MODELS, ['gemini-4-hydrogen-high', 'gemini-4-neon-high']);
 });

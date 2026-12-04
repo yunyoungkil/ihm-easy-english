@@ -37,6 +37,7 @@
     "upload-page": "node scripts/build-upload-package-page.mjs",
     "wiki:lint": "node scripts/lint-knowledge.mjs",
     "workflow-map": "node scripts/workflow-map.mjs",
+    "studio-import": "node scripts/import-studio-research.mjs",
     "pillar1": "node scripts/pillar1-keywords.mjs",
     "pillar2": "node scripts/pillar2-competitor-hub.mjs",
     "outcome-feedback": "node scripts/outcome-feedback.mjs",

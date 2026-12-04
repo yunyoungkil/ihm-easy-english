@@ -19,9 +19,9 @@ export const HUB_DIR_REL = path.posix.join('data', 'youtube', 'competitor-hub-v2
 export const LEDGER_REL = path.posix.join(HUB_DIR_REL, 'ledger.json');
 export const ITEMS_DIR_REL = path.posix.join(HUB_DIR_REL, 'items');
 export const AUDIENCE_NEEDS_REL = path.posix.join(HUB_DIR_REL, 'audience-needs.json');
-// 분석은 설계가 아니라 정해진 틀 채우기라 가벼운 단계로 충분하다(2026-12-04 사용자 확정).
-// 남의 영상 자막·댓글을 무료 API(구글 학습 사용)로 보내지 않는다. Hydrogen 한도가 없으면 Sonnet 5.5 Low로 넘긴다.
-export const ANALYSIS_MODELS = ['gemini-4-hydrogen-low', 'claude-sonnet-5-5-low'];
+// 2026-12-04 시험: Hydrogen Low 한 번 요청은 토큰 87% 절감했지만 댓글 항목이 62→15개로 줄어 사용자가 원래 방식 유지로 결정.
+// 남의 영상 자막·댓글은 무료 API(구글 학습 사용)로 보내지 않는다.
+export const ANALYSIS_MODELS = ['gemini-4-hydrogen-high', 'gemini-4-neon-high'];
 const COMMENT_TARGET_MAX = 250; // allow-literal: 결정문 7번 인기순 200~300개 상한
 const SHORT_MAX_SECONDS = 180; // allow-literal: 유튜브 쇼츠 길이 기준(초)
 const QUOTE_MAX_CHARS = 160; // allow-literal: 짧은 인용 1~2줄 보존 상한
@@ -919,7 +919,7 @@ export async function runPillar2Hub({
       const existingDoc = JSON.parse(await readFile(itemFile, 'utf8'));
       const mergedDoc = mergeIntoExistingHubItem(existingDoc, {
         stats: {viewCount: cand.viewCount, likeCount: cand.likeCount, commentCount: cand.commentCount},
-        ratio,
+        ratio: applyStudioRatio(ratio, cand.studioFoldsHint ?? existingDoc.studioFoldsHint),
         studioFoldsHint: cand.studioFoldsHint,
         sourceTag: cand.sourceTag,
       }, now);

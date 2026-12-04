@@ -190,6 +190,7 @@ async function run() {
     let cropInfo = null;
     if (args.crop) {
       cropInfo = cropWatermarkMedia({
+        source: 'gemini-web-video',
         input: rawPath,
         output: outAbs,
         trimRatio: args.trimRatio,

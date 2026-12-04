@@ -6,12 +6,25 @@
 //     16px 안전 여유를 두고 별 로고가 화면 밖으로 완전히 빠지면서 중앙 구도(87.5%)를 보존한다.
 //   - 가로(16:9)는 우측 12.5%만 자르고 세로를 정중앙 정렬(1120x630, x=0, y=45)한다.
 //   - 정사각(1:1)은 우하단을 비우기 위해 좌상단 기준 12.5% 축소 크롭(x=0, y=0)한다.
-// 2026-12-04 사용자 결정: 모든 비율을 가운데 기준으로 키워 네 변을 같은 비율(trimRatio)만큼 화면 밖으로 뺀다.
+// 2026-12-04 사용자 결정: 워터마크가 찍히는 출처(WATERMARK_SOURCES)만, 모든 비율을 가운데 기준으로 키워 네 변을 같은 비율(trimRatio)만큼 화면 밖으로 뺀다.
 //   워터마크가 어느 모서리에 있든 빠지게 하려는 것. 대가: 9:16 720x1280은 540x960(넓이 56%)만 남아 2배로 늘린다
 //   (예전 한쪽 자르기는 630x1120·77%). 자른 뒤에는 네 모서리 확대 그림으로 사람 눈 검수를 한다.
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync } from 'node:fs';
 import { dirname, extname, resolve } from 'node:path';
+
+// 눈에 보이는 워터마크가 찍히는 출처(실측, 2026-11-23). 여기 없는 출처는 자르지 않는다(2026-12-04 사용자:
+// "워터마크가 있을 때만 자른다. 없는 것도 자르면 안 됨"). AI 스튜디오 그림·영상은 워터마크가 없어 넣지 않는다.
+export const WATERMARK_SOURCES = Object.freeze({
+  'google-flow-video': 'Flow 영상(우하단 별 로고)',
+  'gemini-web-video': 'Gemini 앱 영상(우하단 별 로고)',
+  'gemini-web-image': 'Gemini 앱 그림(우하단 별 로고)',
+});
+
+/** 이 출처를 잘라야 하는가. 모르는 출처·워터마크 없는 출처는 false. */
+export function shouldCropWatermark(source) {
+  return Object.prototype.hasOwnProperty.call(WATERMARK_SOURCES, String(source || ''));
+}
 
 export const DEFAULT_TRIM_RATIO = 0.125; // 실측 11.25% + 안전 여유 1.25%
 const IMAGE_EXTS = new Set(['.png', '.jpg', '.jpeg', '.webp']);
@@ -136,9 +149,12 @@ export function probeDimensions(input, runner = runBin) {
 
 /** 영상 또는 이미지를 가운데 기준으로 키워 네 변(워터마크 포함)을 화면 밖으로 빼고 고화질 스케일한다. */
 export function cropWatermarkMedia(
-  { input, output, trimRatio = DEFAULT_TRIM_RATIO, targetWidth = null, targetHeight = null, mute = false },
+  { input, output, source, trimRatio = DEFAULT_TRIM_RATIO, targetWidth = null, targetHeight = null, mute = false },
   runner = runBin,
 ) {
+  if (!shouldCropWatermark(source)) {
+    throw new Error(`워터마크가 찍히는 출처가 아니라 자르지 않습니다(source=${source || '없음'}). 자르는 출처: ${Object.keys(WATERMARK_SOURCES).join(', ')}`);
+  }
   const absIn = resolve(input);
   if (!output) throw new Error('--output이 필요합니다');
   const absOut = resolve(output);

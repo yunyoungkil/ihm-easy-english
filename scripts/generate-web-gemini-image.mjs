@@ -175,6 +175,7 @@ async function main() {
         let cropInfo = null;
         if (args.crop) {
           cropInfo = cropWatermarkMedia({
+            source: 'gemini-web-image',
             input: rawPath,
             output: outAbs,
             trimRatio: args.trimRatio,

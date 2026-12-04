@@ -14,6 +14,7 @@ import {checkNarration, extractNarration} from './check-narration-naturalness.mj
 import {checkProject as checkTextLayout} from './check-text-layout.mjs';
 import {requiresRenderApproval, verifyRenderApproval} from './render-approval.mjs';
 import {checkEndScreen} from './check-end-screen.mjs';
+import {checkVoiceBudget} from './check-voice-budget.mjs';
 import {PRE_V4_SHEETS, SPOKEN_DIGIT_RE, checkSheetApprovalIntact, classifySheetProblems, loadSheets, sheetIdOf, sheetImageExists, sheetsDir as defaultSheetsDir} from './transform-sheet.mjs';
 
 export const ALLOW_VOICE_GATE = 'ALLOW_VOICE_GATE';
@@ -309,9 +310,9 @@ export function checkVoiceGate({projectDir = null, text = '', sheetsRoot = defau
 /**
  * 문턱 2: 영상 렌더링 직전 자동 검사.
  * 1) 금지어(HTML·대본·프롬프트)  2) FACT-CHECK.md  3) 모바일 최소 글자 34px
- * 4) 배경음 더킹(data-fx-carve)  5) 쇼츠 상단 글자 존재  6) 화면 줄바꿈·넘침(Headless Chrome)  7) 롱폼 끝 화면 자리 비움
+ * 4) 배경음 더킹(data-fx-carve)  5) 쇼츠 상단 글자 존재  6) 화면 줄바꿈·넘침(Headless Chrome)  7) 롱폼 끝 화면 자리 비움  8) 실제 음성 길이
  */
-export async function checkRenderGate({projectDir, runLayoutCheck = true, layoutChecker = checkTextLayout, endScreenChecker = checkEndScreen, skipBannedTerms = false} = {}) {
+export async function checkRenderGate({projectDir, runLayoutCheck = true, layoutChecker = checkTextLayout, endScreenChecker = checkEndScreen, voiceChecker = checkVoiceBudget, skipBannedTerms = false} = {}) {
   const dir = resolve(projectDir);
   const blockers = [];
   const warnings = [];
@@ -347,6 +348,17 @@ export async function checkRenderGate({projectDir, runLayoutCheck = true, layout
       if (duckErr) blockers.push(duckErr);
       const hookErr = checkShortsTopHook(html);
       if (hookErr) blockers.push(hookErr);
+    }
+  }
+
+  // 실제 음성 길이(2026-12-04 사용자): 음성 파일이 잡아 둔 길이·장면·컷을 넘거나 서로 겹치면 막는다.
+  if (existsSync(join(dir, 'index.html'))) {
+    try {
+      const res = voiceChecker(dir);
+      for (const issue of (res?.issues || []).slice(0, 8)) blockers.push(`음성 길이: ${issue.detail}`);
+      if ((res?.issues || []).length > 8) blockers.push(`...외 음성 길이 문제 ${res.issues.length - 8}곳`);
+    } catch (err) {
+      blockers.push(`음성 길이 검사를 실행하지 못했습니다: ${err.message} — node scripts/check-voice-budget.mjs <폴더>`);
     }
   }
 

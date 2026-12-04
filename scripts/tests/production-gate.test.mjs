@@ -369,3 +369,18 @@ test('렌더 관문: 롱폼 끝 화면 자리에 글자·그림이 겹치면 막
     assert.equal(broken.ok, false, '못 돌리면 막는다');
   } finally { rmSync(w.root, {recursive: true, force: true}); }
 });
+
+test('렌더 관문: 실제 음성이 장면·잡아 둔 길이를 넘으면 막고, 검사를 못 돌리면 통과시키지 않는다(2026-12-04)', async () => {
+  const w = makeTempWorkspace({files: {
+    'hyperframes.json': '{}',
+    'FACT-CHECK.md': LONG_FACT_CHECK,
+    'index.html': '<html><style>.sub{font-size:48px}</style><body><div>영어 발음</div><audio id="bgm" src="assets/bgm/a.mp3" data-fx-carve="{}"></audio></body></html>',
+  }});
+  try {
+    const hit = await checkRenderGate({projectDir: w.projectDir, runLayoutCheck: false, voiceChecker: () => ({issues: [{detail: 'v1: 0.8초가 잘립니다'}]})});
+    assert.equal(hit.ok, false);
+    assert.ok(hit.blockers.includes('음성 길이: v1: 0.8초가 잘립니다'), hit.blockers.join('; '));
+    const broken = await checkRenderGate({projectDir: w.projectDir, runLayoutCheck: false, voiceChecker: () => { throw new Error('ffprobe 없음'); }});
+    assert.equal(broken.ok, false);
+  } finally { rmSync(w.root, {recursive: true, force: true}); }
+});

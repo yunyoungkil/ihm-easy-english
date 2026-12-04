@@ -87,3 +87,23 @@ test('generate-web-gemini-image parseArgs defaults and options', () => {
   assert.equal(d.crop, true);
   assert.throws(() => parseGeminiImageArgs(['--prompt', 'Desk', '--aspect', '21:9']), /--aspect/);
 });
+
+test('워터마크가 있을 때만 자른다: 실측으로 워터마크가 찍히는 출처(Flow·Gemini 앱)만 자르고, AI 스튜디오·모르는 출처는 거부한다(2026-12-04 사용자)', async () => {
+  const {WATERMARK_SOURCES, shouldCropWatermark, cropWatermarkMedia} = await import('../watermark-crop.mjs');
+  assert.deepEqual(Object.keys(WATERMARK_SOURCES).sort(), ['gemini-web-image', 'gemini-web-video', 'google-flow-video']);
+  assert.equal(shouldCropWatermark('google-flow-video'), true);
+  assert.equal(shouldCropWatermark('aistudio-image'), false);
+  assert.equal(shouldCropWatermark(undefined), false);
+  let ran = false;
+  assert.throws(() => cropWatermarkMedia({input: 'a.png', output: 'b.png', source: 'aistudio-image'}, () => { ran = true; }), /자르지 않습니다/);
+  assert.throws(() => cropWatermarkMedia({input: 'a.png', output: 'b.png'}, () => { ran = true; }), /자르지 않습니다/);
+  assert.equal(ran, false, '거부하면 ffmpeg를 아예 부르지 않는다');
+  const {readFileSync, readdirSync} = await import('node:fs');
+  const dir = new URL('../', import.meta.url);
+  for (const f of readdirSync(dir).filter((n) => /^generate-aistudio-.*\.mjs$/.test(n))) {
+    assert.equal(/watermark-crop\.mjs|cropWatermarkMedia/.test(readFileSync(new URL(f, dir), 'utf8')), false, `${f}: 워터마크 없는 AI 스튜디오 결과는 자르지 않는다`);
+  }
+  for (const [f, src] of [['generate-flow-video.mjs', 'google-flow-video'], ['generate-web-gemini-video.mjs', 'gemini-web-video'], ['generate-web-gemini-image.mjs', 'gemini-web-image']]) {
+    assert.ok(readFileSync(new URL(f, dir), 'utf8').includes(`source: '${src}'`), `${f}는 출처를 적고 자른다`);
+  }
+});

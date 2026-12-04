@@ -266,6 +266,7 @@ async function run() {
     let cropInfo = null;
     if (args.crop) {
       cropInfo = cropWatermarkMedia({
+        source: 'google-flow-video',
         input: rawPath,
         output: outAbs,
         trimRatio: args.trimRatio,

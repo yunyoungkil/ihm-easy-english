@@ -334,7 +334,9 @@ if (isCli) {
     else if (cmd === 'detect-beats') out = detectBeats({ ...opts, minGapSec: opts.minGap ?? 0.22 });
     else if (cmd === 'compare-visual-metrics') out = compareVisualMetrics(opts);
     else if (cmd === 'crop-watermark') {
+      // 손으로 자를 때도 출처를 적어야 한다(워터마크 없는 그림은 자르지 않는다, 2026-12-04).
       out = cropWatermarkMedia({
+        source: opts.source,
         input: opts.input,
         output: opts.output,
         trimRatio: opts.trimRatio ?? DEFAULT_TRIM_RATIO,

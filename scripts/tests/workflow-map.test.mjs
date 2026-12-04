@@ -673,3 +673,33 @@ test('collectAppliedDiscussionUpdates: 대화 결정(source: chat)은 단계 메
   assert.ok(titles.includes('💬 대화 결정 · 대화'));
   assert.ok(titles.includes('지도 논의'));
 });
+
+test('parseIdeaMemo: 메모함 표에서 대기·완료 항목과 아이디어 전문을 읽고 viewer에 메모함 버튼·전문 보기가 들어간다', async () => {
+  const {parseIdeaMemo, evaluateWorkflowState, renderViewerHtml} = await import('../workflow-map.mjs');
+  const {readFileSync} = await import('node:fs');
+  const sample = [
+    '# 메모함',
+    '## 메모',
+    '| 날짜 | 누가 | 아이디어 | 계기 | 상태 |',
+    '|---|---|---|---|---|',
+    '| 2026-12-01 | 대표님 | **"첫 번째 메모"** — 아주 긴 본문 전문이 그대로 남아야 한다. | 테스트 | 적용 (완료) |',
+    '| 2026-12-05 | 대표님 | **"둘째 대기 메모"** — 끝까지 잘리지 않는 아이디어 전문 | 새벽 대화 | 대기 (다음 논의) |',
+  ].join('\n');
+  const parsed = parseIdeaMemo(sample);
+  assert.equal(parsed.length, 2);
+  assert.equal(parsed[0].pending, true, '최신 메모가 맨 앞');
+  assert.equal(parsed[0].title, '둘째 대기 메모');
+  assert.ok(parsed[0].idea.includes('끝까지 잘리지 않는 아이디어 전문'));
+  assert.equal(parsed[1].pending, false);
+
+  const realMemos = parseIdeaMemo(readFileSync('knowledge/idea-memo.md', 'utf8'));
+  assert.ok(realMemos.length >= 20);
+  assert.equal(realMemos[0].pending, true);
+  assert.ok(realMemos[0].idea.includes('단계별 자료 서랍'));
+
+  const state = evaluateWorkflowState({ideaMemos: parsed});
+  const html = renderViewerHtml(state);
+  assert.ok(html.includes('id="todo-memo-chip"'));
+  assert.ok(html.includes('window.showMemoList'));
+  assert.ok(html.includes('window.showMemoDetail'));
+});

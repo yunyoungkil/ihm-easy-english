@@ -1075,6 +1075,42 @@ export function scanReferenceBundles(projectDir) {
   });
 }
 
+/**
+ * knowledge/idea-memo.md의 '## 메모' 표에서 대기·완료 아이디어 목록과 전문을 파싱한다.
+ */
+export function parseIdeaMemo(md) {
+  const text = String(md || '');
+  const secMatch = text.match(/^##\s+메모\s*$/m);
+  if (!secMatch) return [];
+  const after = text.slice(secMatch.index + secMatch[0].length);
+  const items = [];
+  for (const rawLine of after.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line.startsWith('|')) {
+      if (items.length > 0 && /^##\s+/.test(line)) break;
+      continue;
+    }
+    if (/^\|\s*-{2,}/.test(line)) continue;
+    const trimmed = line.replace(/^\|/, '').replace(/\|$/, '');
+    const cells = trimmed.split('|').map((c) => c.trim());
+    if (cells.length < 5) continue;
+    if (cells[0] === '날짜' && cells[1] === '누가') continue;
+    const date = cells[0];
+    const who = cells[1];
+    const trigger = cells[cells.length - 2];
+    const status = cells[cells.length - 1];
+    const idea = cells.slice(2, cells.length - 2).join(' | ');
+    if (!date || !idea) continue;
+    const pending = /(대기|논의 유지)/.test(status) && !(/^(\*\*)?버림/.test(status) && !/대기/.test(status));
+    const quoted = idea.match(/^\*\*"([^"]+)"\*\*|^"([^"]+)"|^\*\*([^*]+)\*\*/);
+    const rawTitle = (quoted && (quoted[1] || quoted[2] || quoted[3]))
+      || idea.replace(/\*\*/g, '').replace(/~~([^~]+)~~/g, '$1').replace(/`/g, '');
+    const title = rawTitle.length > 90 ? `${rawTitle.slice(0, 89)}…` : rawTitle;
+    items.push({date, who, idea, trigger, status, pending, title});
+  }
+  return items.reverse().map((it, idx) => ({id: `memo-${idx}`, ...it}));
+}
+
 const VALID_STAGE_IDS = new Set(WORKFLOW_STAGES.map((s) => s.id));
 
 export function formatStateBadge(state) {
@@ -1338,6 +1374,7 @@ export function evaluateWorkflowState(snapshot = {}) {
     decisionWiring = {verified: 0, missing: [], unverified: [], status: new Map()},
     researchStats = {},
     dailyLoop = null,
+    ideaMemos = [],
   } = snapshot;
 
   const nowDate = now instanceof Date ? now : new Date(now);
@@ -1527,9 +1564,15 @@ export function evaluateWorkflowState(snapshot = {}) {
     appliedPropagation,
     decisionWiring,
     researchStats,
+    ideaMemos: Array.isArray(ideaMemos) ? ideaMemos : [],
     // 지도 내용 지문: 단계 상태·할 일이 바뀔 때만 달라진다(갱신 시각은 넣지 않음). 열어 둔 화면이 "새 지도 있음"을 알아차리는 데 쓴다(2026-12-04).
     contentSignature: createHash('sha1')
-      .update(JSON.stringify({counts, stages: [...stageStates.entries()], issues}))
+      .update(JSON.stringify({
+        counts,
+        stages: [...stageStates.entries()],
+        issues,
+        ideaMemos: (Array.isArray(ideaMemos) ? ideaMemos : []).map((m) => [m.date, m.pending, m.status]),
+      }))
       .digest('hex')
       .slice(0, 12),
   };
@@ -1655,6 +1698,7 @@ export async function scanWorkflowState(projectDir, {now = new Date()} = {}) {
   const fileInfo = readFileFacts(projectDir, [...dataPaths]);
   const usage = scanUsageEvidence(projectDir, [...dataPaths]);
   const dailyLoop = readJsonSafe(join(dataYtDir, 'daily-loop.json'), null);
+  const ideaMemos = parseIdeaMemo(readTextSafe(join(projectDir, 'knowledge', 'idea-memo.md')));
 
   const evaluated = evaluateWorkflowState({
     now: nowDate,
@@ -1675,6 +1719,7 @@ export async function scanWorkflowState(projectDir, {now = new Date()} = {}) {
     decisionWiring,
     researchStats,
     dailyLoop,
+    ideaMemos,
   });
   evaluated.fileInfo = fileInfo;
   evaluated.usage = usage;
@@ -3145,6 +3190,8 @@ export function renderViewerHtml(state) {
   }
   for (const st of WORKFLOW_STAGES) for (const k of st.skills) fileIndex[k.label] = k.path;
   const todoChip = (key, icon, label) => `<button class="todo-chip ${key}${fixList[key].length ? ' has' : ''}" data-todo="${key}">${icon} ${label} ${fixList[key].length}</button>`;
+  const ideaMemos = Array.isArray(state.ideaMemos) ? state.ideaMemos : [];
+  const pendingMemoCount = ideaMemos.filter((m) => m.pending).length;
   const mindmapBody = escapeScriptText(renderMindmap(state).replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '').trim());
   const synergyMindmapBody = escapeScriptText(renderResearchSynergyMindmap(state).trim());
   const discussions = Array.isArray(state.discussions) ? state.discussions : [];
@@ -3178,6 +3225,7 @@ export function renderViewerHtml(state) {
     dormantScripts: state.dormantScripts,
     blogUnusedData: state.blogUnusedData,
     dataMapAudit: state.dataMapAudit,
+    ideaMemos,
     discussions: discussions.map((d) => ({
       id: d.id,
       date: d.date,
@@ -3269,6 +3317,12 @@ ${mm}
     .todo-chip.stale.has { background: #9a3412; border-color: #fb923c; }
     .todo-chip.cleanup.has { background: #334155; border-color: #94a3b8; }
     .todo-chip.recent.has { background: #1e3a8a; border-color: #93c5fd; }
+    .todo-chip.memo.has { background: #0f766e; border-color: #5eead4; }
+    .memo-item { border: 1px solid #e2e8f0; border-left: 4px solid #0d9488; border-radius: 7px; padding: 9px 11px; margin-bottom: 8px; cursor: pointer; background: #fff; }
+    .memo-item:hover { border-color: #5eead4; background: #f0fdfa; }
+    .memo-item.done { border-left-color: #94a3b8; background: #f8fafc; }
+    .memo-filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; align-items: center; }
+    .memo-full-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 14px; font-size: 13.5px; line-height: 1.75; white-space: pre-wrap; word-break: break-word; color: #0f172a; }
     .todo-item { border: 1px solid #e2e8f0; border-left: 4px solid #94a3b8; border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; }
     .todo-item.broken { border-left-color: #dc2626; }
     .todo-item.waiting { border-left-color: #7c3aed; }
@@ -3432,6 +3486,7 @@ ${mm}
       ${todoChip('stale', '🟠', '점검(AI)')}
       ${todoChip('cleanup', '🧹', '정리 후보')}
       ${todoChip('recent', '🆕', '최근 7일 결정')}
+      <button class="todo-chip memo${pendingMemoCount ? ' has' : ''}" id="todo-memo-chip" data-memo-open="pending">📝 메모함 ${pendingMemoCount}</button>
     </div>
   </header>
   <div class="workspace">
@@ -4662,6 +4717,8 @@ ${mindmapBody}
         drawerBody.querySelectorAll('[data-disc-open]').forEach((el) => { el.onclick = () => openDiscussion(el.dataset.discOpen); });
         drawerBody.querySelectorAll('[data-todo]').forEach((el) => { el.onclick = () => window.showTodo(el.dataset.todo); });
         drawerBody.querySelectorAll('[data-loop-view]').forEach((el) => { el.onclick = () => showLoopView(el.dataset.loopView); });
+        drawerBody.querySelectorAll('[data-memo-open]').forEach((el) => { el.onclick = () => window.showMemoList(el.dataset.memoOpen); });
+        drawerBody.querySelectorAll('[data-memo-idx]').forEach((el) => { el.onclick = () => window.showMemoDetail(Number(el.dataset.memoIdx)); });
       };
       const show = (title, html) => {
         drawerPush();
@@ -4794,7 +4851,53 @@ ${mindmapBody}
         }).join('');
         show(TODO_TITLES[key] + ' (' + items.length + ')', html);
       };
+      const MEMOS = DATA.ideaMemos || [];
+      const cleanMemoText = (s) => String(s || '').split('**').join('').split('~~').join('');
+      window.showMemoDetail = (idx) => {
+        const m = MEMOS[idx];
+        if (!m) return;
+        let html = '<div style="margin-bottom:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">'
+          + '<span class="f-badge ' + (m.pending ? 'warn' : 'ok') + '">' + (m.pending ? '⏳ 대기' : '✅ 완료/적용·버림') + '</span>'
+          + '<span style="font-size:12px;color:#475569;">' + esc(m.date) + ' · ' + esc(m.who) + '</span>'
+          + '</div>';
+        html += sec('아이디어 전문') + '<div class="memo-full-box">' + esc(cleanMemoText(m.idea)) + '</div>';
+        html += sec('계기') + '<div class="memo-full-box">' + esc(m.trigger) + '</div>';
+        html += sec('상태 상세') + '<div class="memo-full-box">' + esc(cleanMemoText(m.status)) + '</div>';
+        html += '<div style="margin-top:10px;"><button class="btn-light" data-open="knowledge/idea-memo.md">📄 메모함 원본 파일 열기</button></div>';
+        show('📝 ' + m.title, html);
+      };
+      window.showMemoList = (mode) => {
+        const curMode = mode || 'pending';
+        const indexed = MEMOS.map((m, idx) => ({ m, idx }));
+        const pendingCnt = indexed.filter((x) => x.m.pending).length;
+        const doneCnt = indexed.length - pendingCnt;
+        const list = curMode === 'all' ? indexed : indexed.filter((x) => (curMode === 'pending' ? x.m.pending : !x.m.pending));
+        let html = '<div class="memo-filter-bar">'
+          + '<button class="btn-light' + (curMode === 'pending' ? ' active' : '') + '" data-memo-open="pending">대기 ' + pendingCnt + '</button>'
+          + '<button class="btn-light' + (curMode === 'all' ? ' active' : '') + '" data-memo-open="all">전체 ' + indexed.length + '</button>'
+          + '<button class="btn-light' + (curMode === 'done' ? ' active' : '') + '" data-memo-open="done">끝남 ' + doneCnt + '</button>'
+          + '<button class="btn-light" data-open="knowledge/idea-memo.md">📄 원본 파일</button>'
+          + '</div>';
+        if (!list.length) html += '<div class="df-sub">해당 메모가 없습니다.</div>';
+        html += list.map((x) => {
+          const m = x.m;
+          const plain = cleanMemoText(m.idea);
+          const preview = plain.length > 110 ? plain.slice(0, 109) + '…' : plain;
+          return '<div class="memo-item' + (m.pending ? '' : ' done') + '" data-memo-idx="' + x.idx + '">'
+            + '<div style="display:flex;justify-content:space-between;gap:6px;align-items:center;margin-bottom:4px;">'
+            + '<span class="f-badge ' + (m.pending ? 'warn' : 'ok') + '">' + (m.pending ? '⏳ 대기' : '✅ 끝남') + '</span>'
+            + '<span style="font-size:11.5px;color:#64748b;">' + esc(m.date) + ' · ' + esc(m.who) + '</span>'
+            + '</div>'
+            + '<div style="font-weight:700;font-size:13px;color:#0f172a;margin-bottom:4px;">' + esc(m.title) + '</div>'
+            + '<div style="font-size:12px;color:#475569;line-height:1.5;">' + esc(preview) + '</div>'
+            + '<div style="font-size:11.5px;color:#0d9488;font-weight:600;margin-top:5px;">눌러서 아이디어 전문 보기 →</div>'
+            + '</div>';
+        }).join('');
+        show('📝 흐름 개선 메모함 (' + list.length + '/' + indexed.length + ')', html);
+      };
       document.querySelectorAll('.todo-chip[data-todo]').forEach((b) => { b.onclick = () => window.showTodo(b.dataset.todo); });
+      const memoChip = document.getElementById('todo-memo-chip');
+      if (memoChip) memoChip.onclick = () => window.showMemoList('pending');
     })();
     // 열어 둔 화면이 낡지 않게: 2분마다 서버에 지금 지도 지문을 물어 다르면 "새 지도" 띠를 띄운다(2026-12-04 사용자: 발행했는데 지도가 그대로).
     (function watchNewerMap() {

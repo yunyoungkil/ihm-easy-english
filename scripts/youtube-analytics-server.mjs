@@ -100,6 +100,24 @@ function hubItemToReportShape(item) {
 
 const execFileAsync = promisify(execFile);
 const projectDir = dirname(dirname(fileURLToPath(import.meta.url)));
+
+// 연결 지도는 데이터(발행·예약·수집 기록)가 바뀌어도 누가 다시 만들기 전엔 그대로였다(2026-12-04 블로그 발행 뒤 "대표님 확인 대기" 남음).
+// 지도를 열거나 열린 화면이 물을 때, 만든 지 1분이 넘었으면 지금 데이터로 다시 만든다. 동시에 여러 번 불려도 한 번만 만든다.
+const WORKFLOW_MAP_MAX_AGE_MS = 60 * 1000;
+let workflowMapBuilding = null;
+async function ensureFreshWorkflowMap() {
+  const viewerPath = join(projectDir, 'knowledge', 'workflow-map', 'viewer.html');
+  const ageMs = existsSync(viewerPath) ? Date.now() - statSync(viewerPath).mtimeMs : Infinity;
+  if (ageMs > WORKFLOW_MAP_MAX_AGE_MS) {
+    if (!workflowMapBuilding) {
+      workflowMapBuilding = import('./workflow-map.mjs')
+        .then(({generateWorkflowMaps}) => generateWorkflowMaps(projectDir, {now: new Date()}))
+        .finally(() => { workflowMapBuilding = null; });
+    }
+    await workflowMapBuilding;
+  }
+  return viewerPath;
+}
 const envPath = join(projectDir, '.env');
 const tokenPath = join(projectDir, '.youtube-oauth-token.json');
 const youtubeDataDir = join(projectDir, 'data', 'youtube');
@@ -5935,17 +5953,17 @@ const server = createServer(async (req, res) => {
       return;
     }
     if (url.pathname === '/workflow-map') {
-      const viewerPath = join(projectDir, 'knowledge', 'workflow-map', 'viewer.html');
-      const discussionsPath = join(projectDir, 'knowledge', 'workflow-map', 'discussions.json');
-      const needsRebuild = !existsSync(viewerPath)
-        || (existsSync(discussionsPath) && statSync(discussionsPath).mtimeMs > statSync(viewerPath).mtimeMs);
-      if (needsRebuild) {
-        const {generateWorkflowMaps} = await import('./workflow-map.mjs');
-        await generateWorkflowMaps(projectDir, {now: new Date()});
-      }
+      const viewerPath = await ensureFreshWorkflowMap();
       res.writeHead(200, {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store'});
       res.end(await readFile(viewerPath, 'utf8'));
       return;
+    }
+    if (url.pathname === '/api/workflow-map/stamp') {
+      // 열어 둔 지도 화면이 2분마다 묻는다: 지금 데이터로 만든 지도의 내용 지문(단계 상태·할 일이 바뀔 때만 달라짐).
+      const viewerPath = await ensureFreshWorkflowMap();
+      const html = await readFile(viewerPath, 'utf8');
+      const sig = (html.match(/const WF_SIG = "([0-9a-f]*)"/) || [])[1] || '';
+      return json(res, 200, {ok: true, sig});
     }
     if (url.pathname === '/api/workflow-map/discussions') {
       const discussionsPath = join(projectDir, 'knowledge', 'workflow-map', 'discussions.json');

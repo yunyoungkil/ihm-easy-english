@@ -616,3 +616,12 @@ test('checkDecisionWiring: 결정마다 붙은 곳을 확인해 빠지면 그 �
   assert.equal(note.wiring, 'ok');
   assert.ok(note.discussionTitle.startsWith('💬 대화 결정'), '대화로 정한 결정도 지도에 같은 자리로 들어간다');
 });
+
+test('contentSignature: 시각만 바뀌면 그대로, 단계 상태가 바뀌면 달라진다(열어 둔 지도 화면의 "새 지도" 알림, 2026-12-04)', () => {
+  const a = flowState({now: new Date('2026-12-04T10:00:00Z')});
+  const b = flowState({now: new Date('2026-12-04T10:01:00Z')});
+  const paused = flowState({now: new Date('2026-12-04T10:00:00Z'), blogStatus: {paused: true, pauseReason: '시험'}});
+  assert.match(a.contentSignature, /^[0-9a-f]{12}$/);
+  assert.equal(a.contentSignature, b.contentSignature, '1분 뒤 같은 데이터면 지문이 같아야 화면에 알림이 안 뜬다');
+  assert.notEqual(a.contentSignature, paused.contentSignature, '블로그 멈춤처럼 단계 상태가 바뀌면 지문이 달라야 한다');
+});

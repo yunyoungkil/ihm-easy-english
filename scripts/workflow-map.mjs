@@ -4,6 +4,7 @@
 // 머메이드(Mermaid) 순서도 5종 + 마크맵(Markmap) 마인드맵 + 허브 README + AI 진입점(ai-summary.md) + 화면(viewer.html)을 만든다.
 // 2026-12-04 개편: 대표님은 한눈에(고장·대표님 확인·점검·정리·최근 결정), AI는 진입점 한 장으로 원인·고칠 곳·정책을 찾는다.
 
+import {createHash} from 'node:crypto';
 import {existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync} from 'node:fs';
 import {basename, dirname, join, relative, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -1471,6 +1472,11 @@ export function evaluateWorkflowState(snapshot = {}) {
     appliedPropagation,
     decisionWiring,
     researchStats,
+    // 지도 내용 지문: 단계 상태·할 일이 바뀔 때만 달라진다(갱신 시각은 넣지 않음). 열어 둔 화면이 "새 지도 있음"을 알아차리는 데 쓴다(2026-12-04).
+    contentSignature: createHash('sha1')
+      .update(JSON.stringify({counts, stages: [...stageStates.entries()], issues}))
+      .digest('hex')
+      .slice(0, 12),
   };
 }
 
@@ -4661,6 +4667,31 @@ ${mindmapBody}
         show(TODO_TITLES[key] + ' (' + items.length + ')', html);
       };
       document.querySelectorAll('.todo-chip[data-todo]').forEach((b) => { b.onclick = () => window.showTodo(b.dataset.todo); });
+    })();
+    // 열어 둔 화면이 낡지 않게: 2분마다 서버에 지금 지도 지문을 물어 다르면 "새 지도" 띠를 띄운다(2026-12-04 사용자: 발행했는데 지도가 그대로).
+    (function watchNewerMap() {
+      const WF_SIG = ${JSON.stringify(state.contentSignature || '')};
+      if (!WF_SIG || !/^https?:/.test(location.protocol)) return;
+      let shown = false;
+      const check = async () => {
+        if (shown || document.hidden) return;
+        try {
+          const r = await fetch('/api/workflow-map/stamp', {cache: 'no-store'});
+          if (!r.ok) return;
+          const j = await r.json();
+          if (j && j.sig && j.sig !== WF_SIG) {
+            shown = true;
+            const bar = document.createElement('button');
+            bar.id = 'wf-newer-bar';
+            bar.textContent = '🔄 지도 내용이 바뀌었습니다 · 눌러서 새로 보기';
+            bar.style.cssText = 'position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:9999;padding:10px 18px;border:0;border-radius:999px;background:#2563eb;color:#fff;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.3)';
+            bar.onclick = () => location.reload();
+            document.body.appendChild(bar);
+          }
+        } catch (e) { /* 서버가 꺼져 있으면 조용히 넘어간다 */ }
+      };
+      setInterval(check, 120000);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
     })();
     const btnFlow04 = document.getElementById('btn-open-flow-04');
     if (btnFlow04) {

@@ -277,5 +277,14 @@
     "topicId": "lg-membership-points-use-and-convert",
     "previewPath": "C:\\Users\\yunyo\\Downloads\\project\\output\\blog\\preview\\lg-membership-points-use-and-convert.html",
     "host": "DESKTOP-UA9AKL2"
+  },
+  {
+    "date": "2026-12-04",
+    "startedAt": "2026-12-04T01:50:01.114Z",
+    "outcome": "paused",
+    "reasons": [
+      "임시 글 1편(lg-membership-points-use-and-convert) 대표님 확인 전까지 무인 실행 일시 대기(2026-12-03)"
+    ],
+    "host": "DESKTOP-GPI3LM1"
   }
 ]

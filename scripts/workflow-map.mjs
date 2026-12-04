@@ -41,6 +41,10 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'data/youtube/studio-metrics.json', label: '스튜디오 28일·90일 지표'},
       {path: 'data/youtube/studio-first7d.json', label: '공개 첫 7일 노출·클릭률'},
       {path: 'data/youtube/studio-ab-tests.json', label: 'A/B 테스트 실행 목록'},
+      {path: 'data/youtube/video-lifetime.json', label: '영상별 전체 기간 시청률·구독'},
+      {path: 'data/youtube/retention', label: '시청 유지 곡선(이탈 지점)'},
+      {path: 'data/youtube/audience-countries.json', label: '나라별 시청 비율'},
+      {path: 'data/youtube/baselines.json', label: '형식별 기준선'},
       {path: 'data/youtube/packaging-cases.json', label: '썸네일·제목 사례집'},
       {path: 'data/youtube/next-episode-input.md', label: '다음 기획 입력 요약 1장'},
       {path: 'data/youtube/daily-loop.json', label: '매일 루프 실행 기록'},
@@ -55,7 +59,14 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/daily-loop.mjs', label: '매일 자동 루프'},
       {path: 'scripts/blog/keyword-volume.mjs', label: '네이버 월 검색량 실측'},
       {path: 'scripts/next-episode-input.mjs', label: '다음 기획 입력 생성'},
-      {path: 'scripts/korean-trends.mjs', label: '국내 트렌드 수집(잡음 차단)'},
+      {path: 'scripts/studio-export.mjs', label: '스튜디오 28일·90일 지표 수집'},
+      {path: 'scripts/studio-first7d.mjs', label: '공개 첫 7일 노출·클릭률 수집'},
+      {path: 'scripts/studio-ab-tests.mjs', label: 'A/B 테스트 표시 수집'},
+      {path: 'scripts/video-lifetime.mjs', label: '전체 기간 시청률·구독 수집'},
+      {path: 'scripts/retention-curves.mjs', label: '시청 유지 곡선 수집'},
+      {path: 'scripts/audience-countries.mjs', label: '나라별 시청 비율 수집'},
+      {path: 'scripts/sheet-outcomes.mjs', label: '비교 시트 첫 7일 결과 채우기'},
+      {path: 'scripts/baseline.mjs', label: '형식별 기준선 계산'},
       {path: 'scripts/collect-packaging-cases.mjs', label: '사례집 자동 수집'},
       {path: 'scripts/pillar1-keywords.mjs', label: '기둥 1 키워드·롱테일 입구'},
       {path: 'scripts/pillar2-competitor-hub.mjs', label: '기둥 2 경쟁 허브'},
@@ -76,7 +87,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     ],
     dataInputs: [
       {path: 'data/youtube/next-episode-input.md', label: '다음 기획 입력 1장'},
-      {path: 'data/youtube/korean-trends.json', label: '트렌드 양념(1~2주 비정기 참고)', optional: true},
+      {path: 'data/youtube/korean-trends.json', label: '트렌드 양념(수동 1회 조사 · 12/03 매일 수집 중단)', optional: true},
       {path: 'data/keywords/pillar1-keywords.json', label: '기둥 1 · 키워드·롱테일 실측'},
       {path: 'data/youtube/competitor-hub-v2/ledger.json', label: '기둥 2 · 경쟁 허브 대장'},
       {path: 'data/youtube/competitor-hub-v2/audience-needs.json', label: '시청자 댓글 고민 순위'},
@@ -95,6 +106,8 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/pillar1-keywords.mjs', label: '기둥 1 · 키워드 창고'},
       {path: 'scripts/pillar2-competitor-hub.mjs', label: '기둥 2 · 경쟁 허브'},
       {path: 'scripts/pitch-log.mjs', label: '피치 기록'},
+      {path: 'scripts/import-studio-research.mjs', label: '조사탭 결과 가져오기(수동 하루 1회)'},
+      {path: 'scripts/korean-trends.mjs', label: '국내 인기 급상승 조사(수동 1회)'},
     ],
   },
   {
@@ -370,11 +383,11 @@ export const WORKFLOW_STAGES = Object.freeze([
     refsAndRules: [
       {path: 'scripts/blog/prompts/tech-post.md', label: '블로그 글쓰기 지침'},
       {path: 'knowledge/playbooks/blog-operations.md', label: '블로그 운영 지침'},
-      {path: 'data/blog/benchmarks/2026-11-28-summary.md', label: '11/28 상위 글 실측 요약', optional: true},
+      {path: 'data/blog/benchmarks/2026-11-28-summary.md', label: '11/28 1회 수동 조사 22편 요약(자동 갱신·상위 글 자동 수집 없음)', optional: true},
     ],
     scripts: [
       {path: 'scripts/blog/write-tech-post.mjs', label: '초안 작성'},
-      {path: 'scripts/blog/benchmark-summary.mjs', label: '상위 글 벤치마크 요약 연결'},
+      {path: 'scripts/blog/benchmark-summary.mjs', label: '11/28 벤치마크 요약을 글쓰기에 넣기'},
       {path: 'scripts/pillar1-keywords.mjs', label: '기둥 1 · 가전블로그 키워드 연결'},
       {path: 'scripts/blog/hero-image.mjs', label: '대표 이미지 생성'},
       {path: 'scripts/blog/hero-stage.mjs', label: '대표 이미지 합성'},
@@ -1080,9 +1093,7 @@ export function evaluateWorkflowState(snapshot = {}) {
     }
   }
 
-  if (koreanTrendsAgeHours != null && koreanTrendsAgeHours > LIMITS.trendHours) {
-    mark('Y1', 'stale', `트렌드 수집 ${Math.round(koreanTrendsAgeHours)}시간 경과 (기준 ${LIMITS.trendHours}시간)`);
-  }
+  // 국내 트렌드는 2026-12-03부터 매일 수집이 아니라 기획 진입 시 수동 1회 조사라, 오래됐다고 Y1(매일 자동 수집)을 경고하지 않는다.
   if (missingTrendRefCount > 0) {
     mark('Y3_REVIEW', 'stale', `트렌드 검토(trendRef) 누락 시트 ${missingTrendRefCount}편`);
   }
@@ -2163,7 +2174,7 @@ ${mindmapBody}
       'data/youtube/community-posts.json': ['커뮤니티 게시글 보관함', '유튜브 커뮤니티 퀴즈·투표·설문 초안과 예약·게시 상태'],
       'data/youtube/packaging-cases.json': ['제목·썸네일 성공 사례집', '이웃·해외 채널에서 잘 터진 제목·썸네일 조합 모음'],
       'data/youtube/packaging-case-sources.json': ['사례집 수집 채널 목록', '매일 자동으로 훑어보는 한국·해외 참고 채널 목록'],
-      'data/youtube/korean-trends.json': ['14일 한국·해외 화제', '최근 14일간 국내·해외에서 뜬 주제 흐름'],
+      'data/youtube/korean-trends.json': ['국내 인기 급상승(수동)', '12/03부터 매일 수집 중단 · 기획 진입 때 필요하면 1회 조사(비어 있으면 아직 조사 전)'],
       'data/youtube/analytics-latest.json': ['채널 최신 성과 요약', '최근 조회수·구독·유입 경로·검색어 실측 데이터'],
       'data/youtube/daily-loop.json': ['매일 자동 수집 기록', '새벽 자동 수집 루프가 언제 무엇을 돌렸는지 기록'],
       'data/youtube/baselines.json': ['형식별 성과 기준선', '롱폼·쇼츠의 평소 기준 조회수와 비교 기준'],
@@ -2177,7 +2188,7 @@ ${mindmapBody}
       'data/blog/tech-runs.json': ['가전 블로그 실행 기록', '새벽 무인 글쓰기·발행 성공/실패 이력'],
       'data/blog/search-console.json': ['가전 블로그 구글 실측', 'tech.d40m.com 글별 구글 색인 여부와 검색 노출·클릭'],
       'data/blog/english-search-console.json': ['영어 블로그 구글 실측', 'english.d40m.com 글별 구글 색인 여부와 검색 노출·클릭'],
-      'data/blog/benchmarks/2026-11-28-summary.md': ['11/28 블로그 벤치마크 요약', '네이버 상위 블로그 22편 구조·실측 요약(가전 블로그 글쓰기 연결 완료)'],
+      'data/blog/benchmarks/2026-11-28-summary.md': ['11/28 블로그 벤치마크 요약', '11/28 1회 수동 조사 · 한국 블로그 22편 말투·구조 숫자(네이버 블로그 0편, 표본 작음 · 가전 블로그 글쓰기에 연결)'],
       'data/blog/sources/old-sc-queries-2026-11-25.csv': ['옛 블로그 서치 콘솔 검색어', '이전 블로그에서 유입되던 검색어 499개 목록'],
       'data/youtube/next-episode-input.md': ['다음 기획 입력 1장', '모든 데이터를 요약해 기획 AI에게 넘기는 핵심 1장 문서'],
       'data/blog/blogs.json': ['블로그 계정·주소 설정', '운영 중인 3개 블로그(www·tech·english) 기본 정보'],

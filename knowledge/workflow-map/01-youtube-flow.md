@@ -1,11 +1,11 @@
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
 # 01. 유튜브 상세 흐름 (데이터 · 스킬 · 검수)
 
-> 갱신: 2026-12-04 01:57 KST · [큰 그림으로 돌아가기](README.md)
+> 갱신: 2026-12-04 17:09 KST · [큰 그림으로 돌아가기](README.md)
 
 ```mermaid
 flowchart TD
-  Y1["🔴 Y1 매일 자동 수집<br/>입력 7개"]
+  Y1["Y1 매일 자동 수집<br/>입력 7개"]
   Y2["Y2 기획·소재 고르기<br/>스킬: episode-planning · 입력 7개"]
   Y3["Y3 비교 시트·대본 작성<br/>스킬: episode-planning · 입력 5개"]
   Y3_REVIEW["Y3-검수 시트·대본 검수 (승인 관문 1)<br/>스킬: slop-rewrite (71규칙), blind-review (백지 눈 1회) · 입력 2개"]
@@ -24,7 +24,7 @@ flowchart TD
   classDef reviewOk fill:#f0fff4,stroke:#2f855a,color:#1a202c,stroke-width:1.5px
   classDef stale fill:#fffaf0,stroke:#dd6b20,color:#7b341e,stroke-width:2.5px
   classDef broken fill:#fff5f5,stroke:#c53030,color:#742a2a,stroke-width:3px
-  class Y1 broken
+  class Y1 stepOk
   class Y2 stepOk
   class Y3 stepOk
   class Y3_REVIEW gateOk

@@ -785,7 +785,7 @@ export function renderAudienceCountries(store) {
 export function renderKoreanTrends(store, trendComparison = null) {
   const out = ['## 13. 국내 실시간 트렌드 & 해외 한국 콘텐츠 (최근 14일 누적 · 기회 포착 레이더)', ''];
   if (!store || (!store.googleTrends?.length && !store.youtubePopular?.length && !store.overseasKorean?.length)) {
-    return [...out, '국내 실시간 트렌드 수집 전(`npm run korean-trends`, 매일 루프 koreanTrends 단계).', ''];
+    return [...out, '국내 실시간 트렌드 수집 전(`npm run korean-trends`, 12/03부터 매일 수집 아님 · 기획 진입 때 수동 1회).', ''];
   }
   const gtSrc = store.sources?.googleTrendsKr;
   const ytSrc = store.sources?.youtubePopularKr;

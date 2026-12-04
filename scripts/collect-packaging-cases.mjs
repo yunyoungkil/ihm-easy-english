@@ -541,7 +541,7 @@ function pickFallbackCompetitorChannels(projectDir, {existingVideoIds, scannedCh
     if (r.ratio?.ratioMethod !== RATIO_METHOD || r.ratio?.ratioStatus !== 'ok' || ratioNum < 3) continue;
     const chId = r.channelId;
     if (!chId || scannedChannelIds.has(chId)) continue;
-    const isShort = r.format === '쇼츠' || Number(r.durationSec) <= 180;
+    const isShort = r.format === '쇼츠'; // 허브 항목은 형식 칸이 늘 있다. 길이(180초) 판정은 3분 이하 롱폼을 쇼츠로 잘못 셈(12/04 실측 1편)
     items.push({
       channelId: chId,
       title: r.channelTitle || '영어 채널',

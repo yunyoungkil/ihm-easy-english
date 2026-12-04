@@ -374,6 +374,36 @@ export function parseHookInput(raw) {
   return {format: isAntigravity ? 'antigravity' : 'claude', command, cwd, raw: input};
 }
 
+/**
+ * 위험한 git 명령이면 이유를, 아니면 null을 돌려준다(AGENTS.md 0번 5항).
+ * - `git add -A` / `--all` / `.` / `-u`(이름 없이 전부 담기)
+ * - 커밋·푸시 검사 건너뛰기(`--no-verify`, `-n`이 붙은 commit)
+ * - 강제 푸시(`--force`, `-f`, `--force-with-lease`, `+브랜치`)
+ */
+export function findDangerousGitCommand(command) {
+  const cmd = String(command || '');
+  // 여러 명령이 이어 붙은 경우(&&, ;, |, 줄바꿈) 하나씩 본다
+  for (const part of cmd.split(/&&|\|\||;|\||\r?\n/)) {
+    const m = part.match(/(?:^|\s)git(?:\s+-c\s+\S+)*\s+(add|commit|push)\b(.*)$/);
+    if (!m) continue;
+    const [, verb, rest] = m;
+    const args = rest.trim().split(/\s+/).filter(Boolean);
+    if (verb === 'add' && args.some((a) => a === '-A' || a === '--all' || a === '.' || a === '-u' || a === '--update' || a === ':/' || a === '*')) {
+      return '`git add -A`·`git add .`처럼 전부 담지 않는다. 바꾼 파일만 이름으로 담는다.';
+    }
+    if ((verb === 'commit' || verb === 'push') && args.includes('--no-verify')) {
+      return '`--no-verify`로 커밋·푸시 검사를 건너뛰지 않는다. 검사가 막으면 원인을 고친다.';
+    }
+    if (verb === 'commit' && args.some((a) => /^-[a-zA-Z]*n[a-zA-Z]*$/.test(a) && !a.startsWith('--'))) {
+      return '`git commit -n`(검사 건너뛰기)은 쓰지 않는다.';
+    }
+    if (verb === 'push' && args.some((a) => a === '--force' || a === '-f' || a.startsWith('--force-with-lease') || a.startsWith('--force-if-includes') || /^\+/.test(a))) {
+      return '강제 푸시는 하지 않는다. 푸시가 거부되면 사용자에게 보고한다.';
+    }
+  }
+  return null;
+}
+
 function formatBlockMessage(title, result, allowEnv) {
   const lines = [
     `❌ ${title} (${result.blockers.length}건) — 실행을 멈췄습니다.`,
@@ -412,6 +442,10 @@ export async function runHook(raw, {sheetsRoot = defaultSheetsDir, runLayoutChec
   // 1) 음성 생성 명령 관문
   // 금지어 예외 표시(ALLOW_BANNED_TERMS)는 렌더 전용이라 음성 관문을 건너뛰게 하지 않는다(2026-11-27 재검수).
   // 음성 도구 안쪽 관문(generate-aistudio-speech.mjs)도 이 표시를 보지 않는다.
+  // 0) 위험한 git 명령(2026-12-04 사용자: 결정적 검사는 코드로) — 클로드·제미나이 같은 훅을 쓴다.
+  const gitProblem = findDangerousGitCommand(parsed.command);
+  if (gitProblem) return deny(`❌ git 안전 규칙 차단 — ${gitProblem}\n(AGENTS.md 0번 5항: 바꾼 파일만 이름으로 담고, 검사를 건너뛰지 않고, 강제 푸시하지 않는다. 푸시가 거부되면 사용자에게 보고한다.)`);
+
   if (isVoiceCommand(parsed.command)) {
     if (parsed.command.includes(ALLOW_VOICE_GATE)) {
       return allow('음성 제작 관문: 사용자 예외 승인 표시가 있어 건너뜁니다.');

@@ -109,6 +109,56 @@ export function preCommitPlan(changed) {
   };
 }
 
+// ---- 담으면 안 되는 파일 (2026-12-04 사용자: 결정적 검사는 코드로) ----------------------------
+// AGENTS.md 0번 5항: 비밀번호·키 파일, 대용량 미디어, 참고자료는 담지 않는다. 전에는 .gitignore만 막아 `git add -f`로 담기면 못 막았다.
+export const MAX_NEW_FILE_BYTES = 10 * 1024 * 1024; // allow-literal: 새로 담는 파일 상한(옛 대용량 미디어 사고 방지)
+const SECRET_PATH_RE = /(^|\/)(\.env(\..*)?|client_secret[^/]*\.json|[^/]*oauth-token[^/]*\.json|coupang-reports\.json|[^/]*\.(pem|key|p12))$/i;
+const REFERENCE_PATH_RE = /^(public\/reference\/|\.playwright-mcp\/)|(^|\/)\.hyperframes\//;
+const MEDIA_EXT_RE = /\.(mp4|mov|webm|mkv|avi|wav|mp3|m4a|flac)$/i;
+
+/**
+ * 담으려는 파일 중 막을 것을 찾는다. added = 새로 추가되는 파일, changed = 추가·수정 전부, sizeOf(path) = 바이트.
+ * 비밀 파일은 수정이어도 막고, 미디어·큰 파일은 새로 추가될 때만 막는다(이미 저장소에 있는 옛 파일은 그대로 둔다).
+ */
+export function findForbiddenStaged({added = [], changed = [], sizeOf = () => 0} = {}) {
+  const problems = [];
+  for (const f of changed) {
+    if (SECRET_PATH_RE.test(f)) problems.push(`${f}: 비밀번호·키가 든 파일은 담지 않는다.`);
+    else if (REFERENCE_PATH_RE.test(f)) problems.push(`${f}: 참고자료·작업 임시 폴더(public/reference, .hyperframes, .playwright-mcp)는 담지 않는다.`);
+  }
+  for (const f of added) {
+    if (SECRET_PATH_RE.test(f) || REFERENCE_PATH_RE.test(f)) continue;
+    if (MEDIA_EXT_RE.test(f)) problems.push(`${f}: 영상·음성 파일은 저장소에 담지 않는다(구글 드라이브 동기화로 나눈다).`);
+    else if (sizeOf(f) > MAX_NEW_FILE_BYTES) problems.push(`${f}: ${Math.round(sizeOf(f) / 1048576)}MB — 10MB 넘는 새 파일은 담지 않는다.`);
+  }
+  return problems;
+}
+
+/** 비교 시트의 예측(testVariables[].hypothesis)만 뽑는다. */
+export const sheetHypotheses = (sheet) => (Array.isArray(sheet?.testVariables) ? sheet.testVariables : []).map((v) => String(v?.hypothesis ?? ''));
+
+/**
+ * 예측 칸은 영상 공개 뒤 고치지 않는다(rule-tiers 1층 11번). before/after = 커밋 전·후 시트, published = 그 편이 공개(또는 예약 시각 지남)됐는지.
+ */
+export function findChangedPredictions({file, before, after, published}) {
+  if (!published || !before || !after) return [];
+  const a = sheetHypotheses(before);
+  const b = sheetHypotheses(after);
+  if (JSON.stringify(a) === JSON.stringify(b)) return [];
+  return [`${file}: 공개된 영상의 예측 칸(testVariables의 hypothesis)을 바꿨다 — 공개 뒤에는 예측을 고치지 않는다(결과는 REVIEW.md·정산에 따로 적는다).`];
+}
+
+/** 패키지 폴더의 status.json(쇼츠는 shorts-status.json)에 videoId가 있고 예약 시각이 지났으면 공개된 것으로 본다. */
+export function isEpisodePublished(episodeId, {readJson, now = new Date()} = {}) {
+  for (const name of ['status.json', 'shorts-status.json']) {
+    const st = readJson(`output/upload-packages/${episodeId}/${name}`);
+    if (!st?.videoId) continue;
+    const at = st.scheduledFor || st.scheduledPublishAt || st.publishAt || st.publishedAt;
+    if (!at || new Date(at) <= now) return true;
+  }
+  return false;
+}
+
 /** 커밋 메시지 검사: 이름만 빌린 서명, 근거 없는 완료 표현. */
 export function checkCommitMessage(message) {
   const body = String(message).split(/\r?\n/).filter((l) => !l.startsWith('#')).join('\n');
@@ -212,6 +262,25 @@ async function preCommit() {
     if (isRecordFile(file)) {
       for (const {lineNo, text} of lines) for (const why of findClaimWords(text)) problems.push(`${file}:${lineNo} ${why}`);
     }
+  }
+
+  // 담으면 안 되는 파일(비밀·참고자료·새 미디어·10MB 넘는 새 파일)
+  const listStaged = (filter) => git(['diff', '--cached', '--name-only', '--no-renames', `--diff-filter=${filter}`]).split(/\r?\n/).filter(Boolean);
+  const stagedSize = (f) => { try { return Number(git(['cat-file', '-s', `:${f}`]).trim()) || 0; } catch { return 0; } };
+  problems.push(...findForbiddenStaged({added: listStaged('A'), changed: listStaged('ACMR'), sizeOf: stagedSize}));
+
+  // 공개된 영상의 예측 칸 수정
+  const readJsonAt = (spec) => { try { return JSON.parse(git(['show', spec])); } catch { return null; } };
+  const readJsonFile = (rel) => { try { return JSON.parse(readFileSync(join(projectDir, rel), 'utf8')); } catch { return null; } };
+  for (const f of listStaged('M')) {
+    const m = f.match(/^data\/youtube\/transform-sheets\/([^/]+)\.json$/);
+    if (!m) continue;
+    problems.push(...findChangedPredictions({
+      file: f,
+      before: readJsonAt(`HEAD:${f}`),
+      after: readJsonAt(`:${f}`),
+      published: isEpisodePublished(m[1], {readJson: readJsonFile}),
+    }));
   }
 
   if (plan.governance) {

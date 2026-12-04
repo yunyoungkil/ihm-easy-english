@@ -81,6 +81,44 @@ const runStudioExportChild = (timeoutMs) =>
     );
   });
 
+/**
+ * 대시보드(3001)가 꺼져 있으면 뒤에서 켠다(AGENTS.md 1절 2번 "대시보드가 안 떠 있으면 띄워 둔다", 2026-12-04 코드로 옮김).
+ * 대화 시작을 막지 않게 대화와 떨어진 프로세스로 띄우고, 뜰 때까지 최대 waitMs만 기다린다.
+ */
+export async function ensureDashboard({
+  port = 3001,
+  waitMs = 20000, // allow-literal: 서버가 뜨기를 기다리는 상한(20초)
+  fetch = globalThis.fetch,
+  start = null,
+  sleep = (ms) => new Promise((r) => setTimeout(r, ms)),
+} = {}) {
+  const up = async () => {
+    try {
+      return (await fetch(`http://localhost:${port}/`, {signal: AbortSignal.timeout(2000)})).ok;
+    } catch {
+      return false;
+    }
+  };
+  if (await up()) return '대시보드 켜져 있음';
+  const launch = start || (async () => {
+    const {spawn} = await import('node:child_process');
+    const child = spawn(process.execPath, [join(projectDir, 'scripts', 'youtube-analytics-server.mjs')], {
+      cwd: projectDir, detached: true, stdio: 'ignore', windowsHide: true,
+    });
+    child.unref();
+  });
+  try {
+    await launch();
+  } catch (err) {
+    return `대시보드를 켜지 못함(${err?.message || '알 수 없음'}) — npm run analytics`;
+  }
+  for (let waited = 0; waited < waitMs; waited += 1000) {
+    await sleep(1000);
+    if (await up()) return '대시보드가 꺼져 있어 새로 켬';
+  }
+  return '대시보드를 켰지만 아직 응답 없음 — 잠시 뒤 다시 확인';
+}
+
 export async function syncIfStale({
   now = new Date(),
   port = 3001,

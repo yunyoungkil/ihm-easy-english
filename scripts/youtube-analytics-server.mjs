@@ -4160,7 +4160,7 @@ function renderStudioTab() {
   const filteredItems = allItems.filter(item => {
     const s = savedReachMap[item.videoId] || {};
     const hasData = Object.keys(s.periods || {}).length > 0 || Object.keys(s.windows || {}).length > 0;
-    const isShort = item.format === 'SHORTS' || (Number(item.durationSeconds || 0) > 0 && Number(item.durationSeconds) <= 60);
+    const isShort = item.format === 'SHORTS'; // 쇼츠 판정은 video.format만(AGENTS.md 1절 8번, 길이 60초 판정은 3분 쇼츠를 롱폼으로 잘못 셈)
 
     if (gStudioFilter === 'HAS_DATA') return hasData;
     if (gStudioFilter === 'LONGFORM') return !isShort;

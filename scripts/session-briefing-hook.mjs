@@ -8,6 +8,7 @@ import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {
   DEFAULT_BRIEFING_STATE_PATH,
+  ensureDashboard,
   hasBriefedToday,
   readBriefingState,
   recordBriefingDone,
@@ -96,7 +97,10 @@ if (checkDaily) {
 const [syncNote, studioSyncNote] = skipSync
   ? ['동기화 생략(테스트)', '스튜디오 수집 생략(테스트)']
   : await Promise.all([
-      syncIfStale({force}).catch((err) => `동기화 확인 실패(${err.message})`),
+      // 대시보드가 꺼져 있으면 먼저 켠다(AGENTS.md 1절 2번, 2026-12-04 코드로 옮김). 12초 안에 안 뜨면 동기화는 마지막 값으로.
+      ensureDashboard({waitMs: 12000}) // allow-literal: SessionStart 훅 60초 한도 안에서 서버 켜기 대기
+        .then(() => syncIfStale({force}))
+        .catch((err) => `동기화 확인 실패(${err.message})`),
       syncStudioMetricsIfStale({timeoutMs: 42000, force}).catch((err) => `스튜디오 지표 확인 실패(${err.message})`), // allow-literal: SessionStart 훅 60초 한도 내 안전 타임아웃
     ]);
 const [check, nextActions, chromeStatus] = await Promise.all([

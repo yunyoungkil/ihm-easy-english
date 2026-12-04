@@ -803,6 +803,20 @@ export const CROSS_LOOP_LINKS = Object.freeze([
   ['S_REVIEW', 'B2_REVIEW', '저장·규칙 보호'],
   ['S_REVIEW', 'E2_REVIEW', '저장·규칙 보호'],
 ]);
+/**
+ * 루프 사이 연결의 근거(2026-12-04 사용자: 지도 운영 규칙도 결정적 검사는 코드로).
+ * 데이터가 실제로 넘어가는 연결은 그 일을 하는 파일과 들어 있어야 할 글을 적고, 시험이 매번 확인한다.
+ * 근거 없이 손으로 그린 연결(12/04 영어 블로그→커뮤니티)이 다시 생기지 않게 한다. 보호 관계(같은 계정·저장 규칙)는 근거 문서를 적는다.
+ */
+export const CROSS_LOOP_EVIDENCE = Object.freeze({
+  'Y5>E1': {path: 'scripts/post-publish-pipeline.mjs', has: 'englishAdded += 1'},
+  'Y5>C1': {path: 'scripts/post-publish-pipeline.mjs', has: 'cp-cand-'},
+  'E3>Y5': {path: 'knowledge/playbooks/blog-operations.md', has: '그 주소를 유튜브 설명란에 연결'},
+  'B4_REVIEW>Y5': {path: 'knowledge/playbooks/blog-operations.md', has: '동일 애드센스 계정 보호'},
+  'S_REVIEW>Y3_REVIEW': {path: 'scripts/commit-guard.mjs', has: 'auditGovernance'},
+  'S_REVIEW>B2_REVIEW': {path: 'scripts/commit-guard.mjs', has: 'auditGovernance'},
+  'S_REVIEW>E2_REVIEW': {path: 'scripts/commit-guard.mjs', has: 'auditGovernance'},
+});
 /** 단계가 속한 루프 */
 export const loopOfStage = (id) => WORKFLOW_LOOPS.find((lp) => lp.chain.includes(id)) || null;
 /** 단계의 앞·뒤(루프 순서·되돌림·다른 루프 연결). 지도·AI 진입점·화면이 같은 답을 쓴다. */

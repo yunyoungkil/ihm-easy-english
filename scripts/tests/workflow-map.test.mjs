@@ -625,3 +625,14 @@ test('contentSignature: 시각만 바뀌면 그대로, 단계 상태가 바뀌�
   assert.equal(a.contentSignature, b.contentSignature, '1분 뒤 같은 데이터면 지문이 같아야 화면에 알림이 안 뜬다');
   assert.notEqual(a.contentSignature, paused.contentSignature, '블로그 멈춤처럼 단계 상태가 바뀌면 지문이 달라야 한다');
 });
+
+test('루프 사이 연결은 모두 근거(파일·들어 있어야 할 글)가 있고, 그 글이 실제 파일에 있다(2026-12-04 지도 운영 규칙 코드화)', async () => {
+  const {CROSS_LOOP_LINKS, CROSS_LOOP_EVIDENCE} = await import('../workflow-map.mjs');
+  for (const [a, b, label] of CROSS_LOOP_LINKS) {
+    const ev = CROSS_LOOP_EVIDENCE[`${a}>${b}`];
+    assert.ok(ev, `${a}→${b}(${label}) 연결에 근거가 없다 — CROSS_LOOP_EVIDENCE에 파일과 글을 적는다(근거가 없으면 연결을 지운다)`);
+    const text = readFileSync(join(projectDir, ev.path), 'utf8');
+    assert.ok(text.includes(ev.has), `${a}→${b} 근거 "${ev.has}"가 ${ev.path}에 없다 — 실제로 그 일이 일어나는지 확인`);
+  }
+  assert.equal(Object.keys(CROSS_LOOP_EVIDENCE).length, CROSS_LOOP_LINKS.length, '없어진 연결의 근거는 같이 지운다');
+});

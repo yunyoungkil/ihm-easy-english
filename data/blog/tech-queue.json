@@ -1,27 +1,5 @@
 [
   {
-    "topicId": "lg-membership-points-use-and-convert",
-    "title": "LG전자 멤버십 포인트 사용처와 전환 방법 한눈에",
-    "kind": "info",
-    "searchQuery": "lg 멤버십 포인트 사용처 전환",
-    "targetKeyword": "LG전자 멤버십 포인트",
-    "sourceHints": [
-      "LG전자 멤버십 혜택·포인트 안내 (https://www.lge.co.kr/benefits/membership)"
-    ],
-    "productHint": null,
-    "cluster": "큰 가전 설치 전 확인",
-    "searchVolume": {
-      "keyword": "LG전자 멤버십 포인트",
-      "pc": 40,
-      "mobile": 130,
-      "total": 170,
-      "lowerBound": false,
-      "compIdx": "중간",
-      "source": "naver-searchad",
-      "checkedAt": "2026-11-27"
-    }
-  },
-  {
     "topicId": "power-bank-in-flight-rules-wh-check",
     "title": "보조배터리 기내반입, 100Wh 용량·절연 기준 정리",
     "kind": "info",

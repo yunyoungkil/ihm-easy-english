@@ -164,5 +164,33 @@
         "medium": "loose watercolor wash with fine black ink linework, soft color bleeds and white paper showing through"
       }
     }
+  },
+  {
+    "date": "2026-12-07",
+    "scheduledAt": "2026-12-07T20:00:00+09:00",
+    "status": "scheduled",
+    "topicId": "lg-membership-points-use-and-convert",
+    "cluster": "큰 가전 설치 전 확인",
+    "title": "LG전자 멤버십 포인트 사용처, 3년 소멸 전 쓰는 곳과 선물하기",
+    "url": "https://tech.d40m.com/2026/12/lg-membership-points-use-and-convert.html",
+    "postId": "4518636848461311761",
+    "sources": [
+      "https://www.lge.co.kr/benefits/membership",
+      "https://www.lge.co.kr/support/solutions-20154517407454",
+      "https://www.lge.co.kr/story/user-guide/care-solutions-faq4"
+    ],
+    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF4472063&subid=techd40m&pageKey=9697786272&itemId=29008412579&vendorItemId=85156507301&traceid=V0-153-3abd12db238747ba&requestid=20261204213745228305691917&token=31850C%7CMIXED&pt=0&slot=7",
+    "description": "LG전자 멤버십 포인트는 LGE.COM·베스트샵·구독료·서비스센터에서 쓰고, 소멸 전 가족에게 선물할 수 있습니다.",
+    "hero": {
+      "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi3D0OVXTJuh4n-bnyh0MudLXBjesSeaUwynAmQuZEHksZGAo7e9Qt8X-EGlYLZ0-IYvmWm0Pc-us7VylFodPucDYk5OKgG4maS7R9jtpXhXvSMsAI9cvCJV4F9rkp_JvupQy1lK8xQ0PY7kNiT-duyzrNcRFMu7rsVbbSpT1eMH3kopUv5qqNMNXcxhuhr/s1600/cand-2-upload.jpg",
+      "hash": "9797b7bf3d5d6c7b",
+      "brief": {
+        "moment": "in a quiet Korean apartment dining area during late afternoon, a person leans over a small wooden table holding a folded blank paper store receipt in one hand and resting the other hand beside a smartphone face-up on the table showing only a minimal amber hourglass icon, pausing with a thoughtful frown while glancing across the room toward a plain white freestanding air purifier as if figuring out where to spend expiring points",
+        "angle": "three-quarter side profile at seated eye level from across the dining table, slightly oblique framing with the person on the left and the plain white air purifier softly visible in the right background",
+        "light": "warm golden late-afternoon sunbeams filtering horizontally through venetian blinds, striping the wooden table surface and the person's sleeve with soft amber bands against cool slate interior shadows",
+        "lens": "35mm slight wide-angle equivalent from about one and a half meters away, moderate depth of field keeping the person, receipt and smartphone crisp while the apartment background softens gently",
+        "medium": "matte gouache painting on thick warm cotton board with visible dry-brush edges, opaque flat color planes and muted earthy tones"
+      }
+    }
   }
 ]

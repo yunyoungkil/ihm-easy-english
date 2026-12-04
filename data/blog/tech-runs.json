@@ -286,5 +286,17 @@
       "임시 글 1편(lg-membership-points-use-and-convert) 대표님 확인 전까지 무인 실행 일시 대기(2026-12-03)"
     ],
     "host": "DESKTOP-GPI3LM1"
+  },
+  {
+    "date": "2026-12-04",
+    "startedAt": "2026-12-04T12:37:43.882Z",
+    "outcome": "published",
+    "topicId": "lg-membership-points-use-and-convert",
+    "postId": "4518636848461311761",
+    "url": "https://tech.d40m.com/2026/12/lg-membership-points-use-and-convert.html",
+    "scheduledAt": "2026-12-07T20:00:00+09:00",
+    "publishDate": "2026-12-07",
+    "liveVerified": false,
+    "host": "DESKTOP-UA9AKL2"
   }
 ]

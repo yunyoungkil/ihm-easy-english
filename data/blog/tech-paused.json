@@ -1,5 +1,5 @@
 {
-  "paused": true,
-  "since": "2026-12-03T09:49:21.251Z",
-  "reason": "임시 글 1편(lg-membership-points-use-and-convert) 대표님 확인 전까지 무인 실행 일시 대기(2026-12-03)"
+  "paused": false,
+  "resumedAt": "2026-12-04T12:37:43Z",
+  "resumedReason": "대표님 명시 승인(2026-12-04): 임시 글 lg-membership-points-use-and-convert 쿠팡 링크 넣어 예약 발행 + 무인 재개"
 }

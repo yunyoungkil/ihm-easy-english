@@ -463,3 +463,13 @@ test('manageCommunityPosts: 독립 보관함 승인된 퀴즈만 통과시키고
   assert.deepEqual(res.blocked, [{ episodeId: 'cp-unapproved-quiz', reason: 'unapproved' }]);
   assert.equal(res.pending.length, 0);
 });
+
+test('커뮤니티 빈 후보(candidate)는 올릴 글 목록에서 빠지고 not-written으로 막힌다(2026-12-04)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'comm-cand-'));
+  mkdirSync(join(dir, 'data', 'youtube'), { recursive: true });
+  writeFileSync(join(dir, 'data', 'youtube', 'community-posts.json'), JSON.stringify({ posts: [
+    { id: 'cp-cand-x', format: 'quiz', status: 'candidate', approved: false, content: '[자동 후보] 초안 작성 대기', options: [] },
+  ] }));
+  assert.equal(loadCommunityPostItems(dir).length, 0);
+  assert.equal(communityPostBlockReason({ status: 'candidate', content: 'x' }), 'not-written');
+});

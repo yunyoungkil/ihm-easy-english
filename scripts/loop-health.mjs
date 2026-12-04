@@ -530,7 +530,7 @@ export function buildDataWorkflowBoard(projectDir, now = new Date()) {
     actionItems.push(`냉장 보관 대기: ${coldTargets.length}개 파일(${coldMb}MB) 드라이브 이관 대기 중`);
   }
   if (engCandidates > 0 || commCandidates > 0) {
-    actionItems.push(`4채널 후보 대기: 영어 블로그 후보 ${engCandidates}건 · 커뮤니티 3초 퀴즈 후보 ${commCandidates}건 (승인 대기)`);
+    actionItems.push(`4채널 후보 대기: 영어 블로그 후보 ${engCandidates}건 · 커뮤니티 3초 퀴즈 후보 ${commCandidates}건 (커뮤니티는 AI가 써서 바로 예약 · 대표님 승인 없음)`);
   }
 
   const healthy = actionItems.length === 0;

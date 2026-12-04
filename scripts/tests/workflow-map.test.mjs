@@ -8,6 +8,7 @@ import {fileURLToPath} from 'node:url';
 import {auditGovernance} from '../lint-knowledge.mjs';
 import {
   CROSS_LOOP_LINKS,
+  checkDecisionWiring,
   DAILY_LOOP_STEPS,
   DF_VIEWS,
   MODE_KINDS,
@@ -91,7 +92,7 @@ test('evaluateWorkflowState: 파일 누락·거버넌스 차단은 broken, 블�
     dataYoutubeMissingConsumers: ['broken.json(소비처 미참조)'],
     blogStatus: {paused: true, pauseReason: '점검 3연속 실패', hasWarning: false, signalCheckStale: true, queueLow: true, queueCount: 2, unmeasuredQueueCount: 1},
     blogUnusedData: ['old-blog.json'],
-    communityState: {missingFile: false, unapprovedCount: 2, staleNoActivity: false},
+    communityState: {missingFile: false, unapprovedCount: 2, unwrittenCount: 7, staleNoActivity: false},
     governance: {ok: false, blocking: ['AGENTS.md 초과'], cleanup: {due: false}},
     referenceBundles: [
       {id: 'memoRef', relPath: 'public/reference/memoRef', status: 'pending-memo', usedIn: []},
@@ -107,9 +108,13 @@ test('evaluateWorkflowState: 파일 누락·거버넌스 차단은 broken, 블�
   assert.equal(state.stageStates.get('B3').status, 'waiting');
   assert.equal(state.stageStates.get('B4_REVIEW').status, 'waiting');
   assert.equal(state.stageStates.get('B1').status, 'stale');
-  assert.equal(state.stageStates.get('C1_REVIEW').status, 'waiting');
+  // 커뮤니티는 대표님 승인 없이 AI가 쓰고 자동 검사 뒤 예약한다(2026-12-04): 빈 후보·검사 표시 없는 글은 AI 할 일
+  assert.equal(state.stageStates.get('C1_REVIEW').status, 'stale');
+  assert.equal(state.stageStates.get('C1').status, 'stale');
+  assert.ok(state.stageStates.get('C1').items.some((it) => it.who === 'AI' && it.text.includes('7건')));
+  assert.ok(!state.stageStates.get('C1_REVIEW').items.some((it) => it.who === '대표님'));
   assert.equal(state.stageStates.get('S_REVIEW').status, 'broken');
-  assert.equal(state.counts.stagesWaiting, 3);
+  assert.equal(state.counts.stagesWaiting, 2);
   assert.equal(state.stageStates.get('B3').items[0].who, '대표님');
   assert.equal(state.stageStates.get('B3').items[0].fix, 'data/blog/tech-paused.json');
   assert.ok(state.stageStates.get('B4_REVIEW').items.some((it) => it.status === 'stale' && it.who === 'AI'), '멈춤과 별개로 주간 점검 지연은 AI 할 일로 남는다');
@@ -585,4 +590,29 @@ test('데이터 흐름 그림: 전체는 루프 묶음+굵은 루프 순서(같�
   for (const d of DAILY_LOOP_STEPS) assert.ok(loop.includes(`L_${d.key}["`), `매일 루프 그림에 ${d.key} 누락`);
   assert.ok(loop.includes('(sync)<br/>⚪ 기록 없음 · 단계 Y1·Y6'), '단계 상자에 그 일이 속한 작업 단계가 있다');
   assert.ok(loop.includes('class L_studioExport broken'));
+});
+
+test('checkDecisionWiring: 결정마다 붙은 곳을 확인해 빠지면 그 단계에 고칠 파일·빠진 글과 함께 표시한다', () => {
+  const discussions = [{
+    id: 'd1', status: 'applied', title: '시험 논의', source: 'chat',
+    linkItems: [{id: 'a', label: '네이버 자동완성 브리핑 때'}, {id: 'b', label: '트렌드 기획 때'}, {id: 'c', label: '위치 안 적음'}],
+    suggestedLinks: [{itemId: 'a', stageId: 'Y1'}, {itemId: 'b', stageId: 'Y2'}, {itemId: 'c', stageId: 'Y6'}],
+    appliedItems: {
+      a: {state: 'active', note: '', wiredIn: [{path: 'brief.md', has: 'npm run pillar1'}]},
+      b: {state: 'active', note: '', wiredIn: [{path: 'skill.md', has: 'npm run korean-trends'}]},
+      c: {state: 'active', note: ''},
+    },
+  }];
+  const files = {'brief.md': '... npm run pillar1 ...', 'skill.md': '트렌드 안내 없음'};
+  const w = checkDecisionWiring(discussions, (p) => files[p] || '');
+  assert.equal(w.verified, 1);
+  assert.equal(w.missing.length, 1);
+  assert.deepEqual(w.missing[0].stages, ['Y2']);
+  assert.equal(w.unverified.length, 1);
+  const state = evaluateWorkflowState({now: new Date('2026-12-04T12:00:00+09:00'), discussions, decisionWiring: w});
+  const y2 = state.stageStates.get('Y2');
+  assert.ok(y2.items.some((it) => it.fix === 'skill.md' && it.text.includes('npm run korean-trends') && it.who === 'AI'));
+  const note = state.appliedPropagation.byStageId.get('Y1').notes[0];
+  assert.equal(note.wiring, 'ok');
+  assert.ok(note.discussionTitle.startsWith('💬 대화 결정'), '대화로 정한 결정도 지도에 같은 자리로 들어간다');
 });

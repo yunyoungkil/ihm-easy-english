@@ -541,7 +541,8 @@ function collectCommunityPostTexts(postData) {
 
 /**
  * 커뮤니티 글을 지금 올리면 안 되는 이유 (2026-11-23, 2026-11-24 확장). 없으면 null.
- * - 이미 올린 글·보관·이관 글, 독립 보관함 미승인(approved !== true)
+ * - 이미 올린 글·보관·이관 글, 아직 안 쓴 후보(candidate), 독립 보관함 자동 검사 미통과(approved !== true)
+ *   (approved는 2026-12-04부터 대표님 승인이 아니라 AI가 자동 검사를 통과시켰다는 표시다)
  * - 시청자에게 보이면 안 되는 내부 에피소드 번호(EP27), 금지어 (본문·보기·해설 전체 검사)
  * - 형식별 필수 조건(quiz·text-poll·image-poll·image 보기 수·글자 수·이미지 파일 존재)
  * - 본 영상이 이미 나온 뒤의 예습 퀴즈("곧 공개될 본 영상"이 거짓말이 된다)
@@ -555,6 +556,7 @@ export function communityPostBlockReason(
   if (postData?.status === 'scheduled') return 'already-scheduled';
   if (postData?.status === 'archived') return 'archived';
   if (postData?.status === 'migrated') return 'migrated';
+  if (postData?.status === 'candidate') return 'not-written';
   if (requireApproved && postData?.approved !== true) return 'unapproved';
 
   const allText = collectCommunityPostTexts(postData);
@@ -664,6 +666,8 @@ export function loadCommunityPostItems(dir = projectDir) {
     for (const postData of queue?.posts || []) {
       if (!postData || !postData.id || !postData.content) continue;
       if (postData.status === 'posted' || postData.status === 'scheduled' || postData.status === 'archived' || postData.status === 'migrated') continue;
+      // 빈 후보(퀴즈를 아직 안 씀)는 올릴 글이 아니라 AI가 써서 예약할 할 일이다(2026-12-04 사용자: 승인 없이 자동 작성·자동 예약)
+      if (postData.status === 'candidate') continue;
       items.push({
         id: postData.id,
         episodeId: postData.id,
@@ -1037,7 +1041,8 @@ export async function manageCommunityPosts({
 
 /**
  * 4채널 배관(2026-12-03 3차 정비):
- * 유튜브 공개 롱폼(최근 30일)이 올라오면 영어 블로그·커뮤니티 3초 퀴즈 후보를 승인 관문(approved: false)을 유지한 채 자동 등록한다.
+ * 유튜브 공개 롱폼(최근 30일)이 올라오면 영어 블로그·커뮤니티 3초 퀴즈 후보를 자동 등록한다(approved: false · status candidate).
+ * 커뮤니티 후보는 대표님 승인 대상이 아니라 AI가 퀴즈를 써서 유튜브에 예약할 할 일이다(2026-12-04 사용자 결정).
  */
 export function syncCrossChannelCandidates({
   projectDir: dir = projectDir,

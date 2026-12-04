@@ -28,7 +28,8 @@
 
 ### 4. 보관함·승인·자동 게시 구조
 - **독립 보관함**: `data/youtube/community-posts.json`이 단일 원본이다. 영상 업로드 폴더(`output/upload-packages/*/community-post.json`)에 종속되지 않는다.
-- **일괄 승인 관문 (`approved: true`)**: AI가 1~2주 치 초안을 `approved: false`로 정리해 보여 주면 사용자가 한 번에 검토·승인한다. `approved !== true`인 독립 큐 게시물은 자동 게시에서 차단(`unapproved`)된다.
+- **~~일괄 승인 관문~~ → 승인 없이 자동 작성·자동 예약 (2026-12-04 사용자 결정으로 바꿈)**: 대표님 승인을 기다리지 않는다. 영상 예약 마무리(`publish-wrapup`) 때 AI가 그 영상의 커뮤니티 글을 쓰고, 아래 안전 가드와 `slop-rewrite` 검사를 통과하면 `approved: true`(= AI 자동 검사 통과 표시)로 두고 유튜브 `게시물 예약`으로 바로 걸어 둔다. 올리는 시각은 영상마다 AI가 정한다(공개 전 예습 / 공개 뒤 복습). 매일 루프가 등록한 빈 후보(`status: candidate`)는 AI 할 일이며, 영상이 없는 날 18:00 근처에 나눠 예약한다. `approved !== true`인 글과 빈 후보는 자동 게시에서 차단된다(`unapproved`·`not-written`).
+- 옛 규칙(11/24): AI가 1~2주 치 초안을 `approved: false`로 보여 주고 사용자가 한 번에 승인 — 12/04에 폐지.
 - **안전 가드**: 본문·보기·해설 전부에 내부 번호(`EP\d+`) 차단, 금지어(`banned-terms.mjs`) 차단, 형식별 글자 수·이미지 파일 존재 검사, 24시간 초과 만료 차단, 중복 게시 방지(`최신순` 확인), 게시 후 실제 노출 확인을 적용한다.
 - **기존 5건 정리**: `ep28-f-vs-p`는 이미 게시 완료(`posted`) 유지, 기한 경과·내부 번호 포함 `ep27-s-ending`은 `archived` 처리, 글 전용이던 `ep32~34`는 `quiz` 형식으로 전환해 `data/youtube/community-posts.json`으로 이관(`migrated`).
 

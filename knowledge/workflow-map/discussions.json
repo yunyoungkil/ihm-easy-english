@@ -1,5 +1,140 @@
 [
   {
+    "id": "2026-12-04-chat-decisions",
+    "date": "2026-12-04",
+    "status": "applied",
+    "source": "chat",
+    "title": "대화 결정: 결정은 바로 루프에 붙이고 확인 · 커뮤니티는 승인 없이 자동 작성·예약",
+    "summary": "마인드맵 없이 대화로 정한 결정도 논의 기록에 올리고, 결정마다 실제로 붙은 곳을 적어 지도가 매번 확인한다. 커뮤니티 글은 대표님 승인 없이 AI가 쓰고 자동 검사 뒤 유튜브에 예약한다.",
+    "why": "12/03에 정한 3건(조사탭 두 갈래 표시·네이버 자동완성 브리핑 때 수집·트렌드 기획 때 조사)이 가동으로 표시돼 있었지만 실제 안내서·지도에 붙지 않아 돌지 않았다. 결정과 실제 사이의 빈틈을 지도가 스스로 잡아야 한다.",
+    "currentAndGaps": [
+      "전: 논의가 끝나면 상태만 가동으로 바꾸고, 실제 어느 파일에 붙었는지는 적지 않았다.",
+      "전: 대화로만 정한 결정은 지도에 남지 않아 다른 PC·다른 AI가 몰랐다.",
+      "전: 커뮤니티 후보 7건이 대표님 승인 대기로 보였지만 실제로는 퀴즈 본문이 없는 빈 후보였다."
+    ],
+    "proposal": [
+      "결정마다 붙은 곳(wiredIn: 파일·들어 있어야 할 글)을 적고, 지도를 만들 때마다 확인해 빠지면 그 단계에 고칠 파일과 함께 표시한다.",
+      "대화 결정은 source: chat으로 같은 기록에 올려 단계마다 \"💬 대화 결정\"으로 보인다.",
+      "커뮤니티: 영상 예약 마무리 때 AI가 그 영상 글을 쓰고 자동 검사 통과 뒤 유튜브 게시물 예약. 시각은 영상마다 AI가 정함. 쌓인 빈 후보도 써서 영상 없는 날에 나눠 예약."
+    ],
+    "tradeoffs": [
+      "붙은 곳을 적는 수고가 늘지만, 적어 두면 빠짐을 사람이 찾지 않아도 된다.",
+      "커뮤니티는 사람 승인이 빠지므로 금지어·내부 번호·형식·AI 티 자동 검사가 마지막 안전선이다."
+    ],
+    "relatedFiles": [
+      {
+        "path": "scripts/workflow-map.mjs",
+        "label": "연결 지도 생성기(결정 붙은 곳 확인)"
+      },
+      {
+        "path": "AGENTS.md",
+        "label": "공통 운영 지도 1절 10번"
+      },
+      {
+        "path": "knowledge/decisions/2026-11-24-community-posts-workflow.md",
+        "label": "커뮤니티 운영안"
+      },
+      {
+        "path": ".claude/skills/publish-wrapup/SKILL.md",
+        "label": "예약 마무리 스킬"
+      }
+    ],
+    "mindmapMd": "# 대화 결정 (12/04)\n## 1. 결정은 바로 루프에\n- 승인 즉시 논의 기록에 올림\n- 결정마다 붙은 곳(파일·글) 기록\n- 지도가 매번 확인 → 빠지면 그 단계 표시\n- 대화 결정도 💬로 같은 자리\n## 2. 커뮤니티 자동화\n- 대표님 승인 없음\n- 예약 마무리 때 AI가 작성\n- 자동 검사 통과 → 유튜브 예약\n- 시각은 영상마다 AI가 정함\n- 빈 후보 7건: 영상 없는 날 나눠 예약",
+    "comments": {},
+    "appliedItems": {
+      "decision-wiring": {
+        "state": "active",
+        "note": "지도가 결정마다 붙은 곳을 확인(확인됨·빠짐·위치 미기록 수를 AI 진입점 맨 위에 표시)",
+        "wiredIn": [
+          {
+            "path": "scripts/workflow-map.mjs",
+            "has": "export function checkDecisionWiring"
+          },
+          {
+            "path": "AGENTS.md",
+            "has": "wiredIn"
+          }
+        ]
+      },
+      "chat-decisions": {
+        "state": "active",
+        "note": "대화 결정은 source: chat으로 같은 기록에 올림",
+        "wiredIn": [
+          {
+            "path": "scripts/workflow-map.mjs",
+            "has": "💬 대화 결정"
+          },
+          {
+            "path": "AGENTS.md",
+            "has": "source: \"chat\""
+          }
+        ]
+      },
+      "community-auto": {
+        "state": "active",
+        "note": "빈 후보는 AI 할 일로 표시, 예약 마무리 때 자동 작성·예약",
+        "wiredIn": [
+          {
+            "path": ".claude/skills/publish-wrapup/SKILL.md",
+            "has": "커뮤니티 글 자동 작성·예약"
+          },
+          {
+            "path": ".agents/skills/publish-wrapup/SKILL.md",
+            "has": "커뮤니티 글 자동 작성·예약"
+          },
+          {
+            "path": "knowledge/decisions/2026-11-24-community-posts-workflow.md",
+            "has": "승인 없이 자동 작성·자동 예약"
+          },
+          {
+            "path": "scripts/post-publish-pipeline.mjs",
+            "has": "return 'not-written'"
+          }
+        ]
+      }
+    },
+    "linkItems": [
+      {
+        "id": "decision-wiring",
+        "label": "① 결정마다 붙은 곳을 적고 지도가 매번 확인"
+      },
+      {
+        "id": "chat-decisions",
+        "label": "② 대화로 정한 결정도 같은 기록에(💬 대화 결정)"
+      },
+      {
+        "id": "community-auto",
+        "label": "③ 커뮤니티 글 승인 없이 자동 작성·자동 예약"
+      }
+    ],
+    "suggestedLinks": [
+      {
+        "itemId": "decision-wiring",
+        "stageId": "S_REVIEW"
+      },
+      {
+        "itemId": "chat-decisions",
+        "stageId": "S_REVIEW"
+      },
+      {
+        "itemId": "community-auto",
+        "stageId": "C1"
+      },
+      {
+        "itemId": "community-auto",
+        "stageId": "C1_REVIEW"
+      },
+      {
+        "itemId": "community-auto",
+        "stageId": "C2"
+      },
+      {
+        "itemId": "community-auto",
+        "stageId": "Y5"
+      }
+    ]
+  },
+  {
     "id": "2026-12-04-outcome-feedback-and-full-unification",
     "date": "2026-12-04",
     "status": "applied",
@@ -526,7 +661,8 @@
     "appliedItems": {
       "naver-seed-and-outlier-collect": {
         "state": "active",
-        "note": "기둥 1·2 구축 및 1시 고/저배수 자동·조사탭 보충 투트랙 가동 완료"
+        "note": "기둥 1·2 구축 및 1시 고/저배수 자동·조사탭 보충 투트랙 가동 완료",
+        "wiredIn": [{"path": "scripts/daily-loop.mjs", "has": "step('pillar2Hub'"}, {"path": "knowledge/playbooks/briefing/00-autonomous-briefing.md", "has": "조사탭 데이터 보충"}, {"path": "scripts/workflow-map.mjs", "has": "아침 조사탭 수동"}]
       },
       "raw-discard-and-dedup": {
         "state": "active",
@@ -781,8 +917,9 @@
         "note": "12/04 실측: 옛 시장 수요·키워드 분류·시청자 고민·경쟁 리포트 파일 모두 삭제 확인 → 경쟁 허브(기둥 2)·댓글 고민(audience-needs)으로 단일화"
       },
       "filter-korean-trends": {
-        "state": "planned",
-        "note": "12/03 결정으로 매일 수집 중단 → 기획 진입 때 수동 1회 조사(npm run korean-trends) · 12/04 현재 파일 비어 있음"
+        "state": "active",
+        "note": "매일 수집 중단(12/03) → 기획 시작 때 파일이 비었거나 14일 지났으면 npm run korean-trends 1회. 12/04 기획 안내서(양쪽 사본) Phase 1에 연결 — 그 전에는 안내서에 없어 파일이 비어 있었음",
+        "wiredIn": [{"path": ".claude/skills/episode-planning/SKILL.md", "has": "npm run korean-trends"}, {"path": ".agents/skills/episode-planning/SKILL.md", "has": "npm run korean-trends"}]
       },
       "triage-and-two-drawers": {
         "state": "pending",
@@ -790,7 +927,8 @@
       },
       "studio-dual-crosscheck": {
         "state": "active",
-        "note": "12/04 실측: 스튜디오 조사탭 결과는 수동 하루 1회 가져오기로 경쟁 허브에 들어감(가동) · 기획 방화벽(22절 신선도 점검)은 22절 삭제로 멈춤"
+        "note": "12/04 실측: 스튜디오 조사탭 결과는 수동 하루 1회 가져오기로 경쟁 허브에 들어감(가동) · 기획 방화벽(22절 신선도 점검)은 22절 삭제로 멈춤",
+        "wiredIn": [{"path": "scripts/import-studio-research.mjs", "has": "사전 검사"}, {"path": "knowledge/playbooks/briefing/00-autonomous-briefing.md", "has": "npm run studio-import"}]
       }
     },
     "linkItems": [
@@ -1001,7 +1139,8 @@
     "appliedItems": {
       "kw-collect-filter": {
         "state": "active",
-        "note": "12/04 실측: 옛 3단계 분류 파일(유지·보류·제외)은 12/03 정비로 삭제 → 기둥 1 키워드 6개(유튜브·가전·영어 각 2) 네이버 연관어·검색량·구글/유튜브 자동완성 매일 자동, 네이버 자동완성은 수동(새벽 제외)"
+        "note": "기둥 1 키워드 6개(유튜브·가전·영어 각 2) 네이버 연관어·검색량·구글/유튜브 자동완성은 새벽 자동. 네이버 자동완성은 12/04부터 아침 첫 브리핑·기획 시작 때 AI가 npm run pillar1(로그아웃 크롬, 14일 캐시) — 12/03 결정이 브리핑·기획 안내서에 빠져 있던 것을 12/04 연결",
+        "wiredIn": [{"path": "knowledge/playbooks/briefing/00-autonomous-briefing.md", "has": "npm run pillar1"}, {"path": ".claude/skills/episode-planning/SKILL.md", "has": "npm run pillar1"}, {"path": ".agents/skills/episode-planning/SKILL.md", "has": "npm run pillar1"}]
       },
       "yt-collect-plan": {
         "state": "active",

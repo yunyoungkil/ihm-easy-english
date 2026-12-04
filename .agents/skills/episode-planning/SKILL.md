@@ -40,7 +40,7 @@ description: 이해하면 쉬운영어 채널의 기획·성장 통합 워크플
 | 순서 | 단계 | 핵심 작업 | 상세 가이드 |
 |---|---|---|---|
 | 0 | **Phase 0** 막힌 곳 풀기 | 0-A 대청소(쌓였을 때 1회), 0-B 주간 점검(매주), **0-C 시작 브리핑(새 대화 첫 답변)**. `npm run growth-check`, 밀린 리뷰와 오래된 데이터 자동 처리 | [00-unblock-and-weekly.md](references/00-unblock-and-weekly.md) |
-| 1 | **Phase 1** 라이브 데이터 분석 | `/api/sync` 직후 채널 현실 점검, **형식 배분 판정**, 페인포인트 검색 | [01-topic-and-data.md](references/01-topic-and-data.md) |
+| 1 | **Phase 1** 라이브 데이터 분석 | `/api/sync` 직후 채널 현실 점검, **형식 배분 판정**, 페인포인트 검색. **기획 시작 때 트렌드 1회(2026-12-03 결정)**: `data/youtube/korean-trends.json`이 비었거나 14일 지났으면 `npm run korean-trends`를 1회 돌리고(유튜브 할당량 약 102), 우리 이야기와 자연스럽게 맞을 때만 쓰고 쓴 편만 시트에 1줄. **네이버 자동완성**: 14일 지났으면 `npm run pillar1`(로그아웃 크롬, 보안문자 뜨면 멈춤) | [01-topic-and-data.md](references/01-topic-and-data.md) |
 | 2 | **Phase 2** 콘텐츠 유형 선택 | 방식 × 형식 결정, **검증 게이트 표**(결과 없는 형식 2편 이상이면 제외) | 01 |
 | 3 | **Phase 3** 경쟁 허브 읽기 | 기둥 2 경쟁 허브(영상 단위 배수·포장·나레이션·댓글 분석) 읽기, 비었으면 `npm run pillar2`, 1:1 운영 리듬 (2026-12-04 정비 반영) | 01 |
 | 4 | **Phase 4** 소재 후보 & Kill-First 피치 | 최종 3개(확장 2 + 가설 1), **CCN New 연결 고리(구체적 앵커 + 1개 빈틈)** 점검, 시트 전 **Kill-First 피치(`data/youtube/pitch-log.json`)**로 뻔한 안 자체 폐기·기록 | 01 |

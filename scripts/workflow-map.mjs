@@ -23,12 +23,12 @@ export const WORKFLOW_STAGES = Object.freeze([
   {
     id: 'Y1',
     code: 'Y1',
-    title: '매일 자동 수집',
+    title: '매일 수집 (새벽 자동 + 아침 조사탭 수동)',
     domain: 'youtube',
     kind: 'step',
-    mode: {kind: 'auto', text: '매일 새벽 1시 자동 실행(작업 예약 IHM-Daily-Growth-Loop)'},
-    when: '매일 새벽 자동 루프(또는 수동 실행) 시 자동 실행',
-    approval: '완전 자동 (실패 시 아침 브리핑 경고)',
+    mode: {kind: 'auto', text: '두 갈래: ⚙️ 새벽 1시 자동 실행(작업 예약 IHM-Daily-Growth-Loop) + 🙋 아침 브리핑 때 대표님이 스튜디오 조사탭 6단계 릴레이(AI가 요청문을 불러 주고 결과 파일을 쌓음, 하루 1회) + 🤖 브리핑 때 AI가 네이버 자동완성(로그아웃 크롬, 14일 캐시)'},
+    when: '매일 새벽 1시 자동 · 아침 첫 브리핑 때 조사탭 보충·네이버 자동완성',
+    approval: '새벽 갈래는 자동(실패 시 아침 브리핑 경고) · 조사탭 갈래는 대표님 손작업(브리핑 지침 1순위 "조사탭 데이터 보충") · 네이버는 보안문자 뜨면 즉시 멈춤',
     skills: [],
     dataInputs: [
       {path: 'data/youtube/studio-metrics.json', label: '스튜디오 지표(기준선·기획 요약 계산용)'},
@@ -61,9 +61,12 @@ export const WORKFLOW_STAGES = Object.freeze([
     refsAndRules: [
       {path: 'knowledge/data-consumption-map.md', label: '데이터 소비 지도'},
       {path: 'knowledge/youtube-operations.md', label: '유튜브 운영 지도'},
+      {path: 'knowledge/playbooks/briefing/00-autonomous-briefing.md', label: '아침 브리핑 지침(조사탭 6단계 릴레이·네이버 자동완성)'},
     ],
     scripts: [
       {path: 'scripts/daily-loop.mjs', label: '매일 자동 루프'},
+      {path: 'scripts/import-studio-research.mjs', label: '🙋 조사탭 결과 가져오기(대표님 손작업, 아침 하루 1회 · npm run studio-import)'},
+      {path: 'scripts/pillar1-keywords.mjs', label: '🤖 네이버 자동완성 포함 키워드 수집(브리핑 때 npm run pillar1)'},
       {path: 'scripts/blog/keyword-volume.mjs', label: '네이버 월 검색량 실측'},
       {path: 'scripts/next-episode-input.mjs', label: '다음 기획 입력 생성'},
       {path: 'scripts/studio-export.mjs', label: '스튜디오 28일·90일 지표 수집'},
@@ -114,8 +117,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/pillar1-keywords.mjs', label: '기둥 1 · 키워드 창고'},
       {path: 'scripts/pillar2-competitor-hub.mjs', label: '기둥 2 · 경쟁 허브'},
       {path: 'scripts/pitch-log.mjs', label: '피치 기록'},
-      {path: 'scripts/import-studio-research.mjs', label: '조사탭 결과 가져오기(수동 하루 1회)'},
-      {path: 'scripts/korean-trends.mjs', label: '국내 인기 급상승 조사(수동 1회)'},
+      {path: 'scripts/korean-trends.mjs', label: '국내 인기 급상승 조사(기획 시작 때 비었거나 14일 지나면 1회 · npm run korean-trends)'},
     ],
   },
   {
@@ -651,9 +653,9 @@ export const WORKFLOW_STAGES = Object.freeze([
     title: '커뮤니티 퀴즈·투표·설문 초안',
     domain: 'community',
     kind: 'step',
-    mode: {kind: 'ai', text: '후보는 매일 루프가 자동 등록, 초안은 AI가 씀'},
-    when: '주 2~3회 분량 커뮤니티 게시물 초안을 묶어 만들 때',
-    approval: '승인 대기(approved: false) 상태로 보관함에 저장',
+    mode: {kind: 'ai', text: '후보는 매일 루프가 자동 등록, 퀴즈는 AI가 씀(대표님 승인 없음, 2026-12-04)'},
+    when: '영상 예약 마무리(publish-wrapup) 때 그 영상 퀴즈를 · 쌓인 후보는 영상 없는 날에 나눠',
+    approval: 'AI가 써서 자동 검사를 통과하면 approved: true로 두고 바로 C1-검수·C2로',
     skills: [],
     dataInputs: [
       {path: 'data/youtube/competitor-hub-v2/audience-needs.json', label: '시청자 고민 소재', optional: true},
@@ -670,18 +672,18 @@ export const WORKFLOW_STAGES = Object.freeze([
   {
     id: 'C1_REVIEW',
     code: 'C1-검수',
-    title: '커뮤니티 안전선·일괄 승인',
+    title: '커뮤니티 자동 안전 검사',
     domain: 'community',
     kind: 'gate',
-    mode: {kind: 'user', text: '자동 차단 검사 뒤 대표님 일괄 승인'},
-    when: '커뮤니티 게시물 초안 묶음이 준비되었을 때',
-    approval: '내부 번호·금지어·글자 수·이미지·중복 자동 차단 → 대표님 일괄 승인',
+    mode: {kind: 'auto', text: '자동 검사만 — 대표님 승인 없음(2026-12-04 사용자 결정)'},
+    when: 'AI가 퀴즈를 쓴 직후, 예약 전에',
+    approval: '내부 번호·금지어·글자 수·이미지·중복·AI 티 자동 검사 → 통과하면 AI가 바로 유튜브 예약',
     skills: [],
     dataInputs: [
-      {path: 'data/youtube/community-posts.json', label: '승인 대기 게시물'},
+      {path: 'data/youtube/community-posts.json', label: 'AI가 쓴 게시물'},
     ],
     dataOutputs: [
-      {path: 'data/youtube/community-posts.json', label: '승인 완료(approved: true)'},
+      {path: 'data/youtube/community-posts.json', label: '검사 통과(approved: true)'},
     ],
     refsAndRules: [
       {path: 'knowledge/decisions/2026-11-24-community-posts-workflow.md', label: '커뮤니티 안전 가드'},
@@ -695,7 +697,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       '금지어·전문용어 차단',
       '형식별 글자 수·이미지 파일 존재 확인',
       '24시간 만료·중복 게시 방지',
-      '대표님 일괄 승인 (approved: true)',
+      'AI 티 검사(slop-rewrite) 통과 뒤 approved: true',
     ],
   },
   {
@@ -704,12 +706,12 @@ export const WORKFLOW_STAGES = Object.freeze([
     title: '커뮤니티 자동 게시·성과 확인',
     domain: 'community',
     kind: 'step',
-    mode: {kind: 'auto', text: '승인된 글을 매일 루프가 자동 게시'},
-    when: '승인된 게시물이 있고 예약 시각에 도달했을 때',
-    approval: '스튜디오 크롬 자동 게시 + 실제 노출 확인 (4주 뒤 성과 정산)',
+    mode: {kind: 'auto', text: 'AI가 유튜브 게시물 예약으로 걸어 두면 그 시각에 유튜브가 공개(예약 못 건 글은 매일 루프가 시각이 되면 게시)'},
+    when: '예약 시각이 되었을 때',
+    approval: '유튜브 예약 공개 + 실제 노출 확인 (4주 뒤 성과 정산)',
     skills: [],
     dataInputs: [
-      {path: 'data/youtube/community-posts.json', label: '승인된 게시물'},
+      {path: 'data/youtube/community-posts.json', label: '검사 통과 게시물'},
     ],
     dataOutputs: [
       {path: 'data/youtube/community-posts.json', label: '게시 완료·상태 기록'},
@@ -788,7 +790,7 @@ export const WORKFLOW_LOOPS = Object.freeze([
   {id: 'youtube', label: '유튜브 영상 루프', start: '새 편 기획을 시작할 때 · 재료는 매일 새벽 1시 자동 수집', chain: ['Y1', 'Y2', 'Y3', 'Y3_REVIEW', 'Y4', 'Y4_REVIEW', 'Y5_REVIEW', 'Y5', 'Y6'], back: [['Y6', 'Y2', '7일 결과·기준선을 다음 편 기획에 반영']]},
   {id: 'blog', label: '가전 블로그 무인 루프', start: '월·수·금 새벽 무인 실행(작업 예약 IHM-Blog-Tech-Writer)', chain: ['B1', 'B2', 'B2_REVIEW', 'B3', 'B4', 'B4_REVIEW'], back: [['B4', 'B1', '색인·쿠팡 실적을 주제 고르기에 반영'], ['B4_REVIEW', 'B3', '경고가 나오면 자동 발행 멈춤']]},
   {id: 'english_blog', label: '영어 블로그 루프', start: '영상 공개 뒤 · 후보는 매일 루프가 자동 등록', chain: ['E1', 'E2', 'E2_REVIEW', 'E3'], back: [['E3', 'E1', '구글 실측을 다음 소재 고르기에 반영']]},
-  {id: 'community', label: '커뮤니티 루프', start: '주 2~3회 분량을 묶어 만들 때 · 후보는 매일 루프가 자동 등록', chain: ['C1', 'C1_REVIEW', 'C2'], back: []},
+  {id: 'community', label: '커뮤니티 루프', start: '영상 예약 마무리 때 AI가 그 영상 퀴즈를 써서 예약 · 후보는 매일 루프가 자동 등록', chain: ['C1', 'C1_REVIEW', 'C2'], back: []},
   {id: 'system', label: '공통 안전선', start: '저장할 때마다 자동 · 14일마다 AI 정리', chain: ['S_REVIEW'], back: []},
 ]);
 export const CROSS_LOOP_LINKS = Object.freeze([
@@ -1111,11 +1113,14 @@ export function collectAppliedDiscussionUpdates(discussions = []) {
       if (!bucket.notes.some((n) => n.discussionId === d.id && n.itemId === link.itemId)) {
         bucket.notes.push({
           discussionId: d.id,
-          discussionTitle: d.title || d.id,
+          discussionTitle: `${d.source === 'chat' ? '💬 대화 결정 · ' : ''}${d.title || d.id}`,
           itemId: link.itemId,
           label,
           state: meta.state || 'active',
           note: meta.note || '',
+          wiredIn: Array.isArray(meta.wiredIn) ? meta.wiredIn : [],
+          wiring: 'unverified',
+          wiringText: '',
         });
       }
     }
@@ -1165,6 +1170,48 @@ export function collectAppliedDiscussionUpdates(discussions = []) {
     flowEdges: [...flowEdgeMap.values()],
     unpropagated,
   };
+}
+
+/**
+ * 결정이 실제로 붙었는지 확인한다(2026-12-04 사용자: "논의가 끝났는데 루프에 반영이 안 되니 이런 문제가 생긴다").
+ * 가동(active) 결정마다 appliedItems[항목].wiredIn = [{path, has}]에 "어느 파일에 무슨 글이 있어야 하는지"를 적고,
+ * 지도를 만들 때마다 그 파일에 그 글이 있는지 본다. 없으면 missing, 위치를 안 적었으면 unverified.
+ * readText(path)는 저장소 기준 상대 경로를 받아 글을 돌려준다(없으면 빈 문자열).
+ */
+export function checkDecisionWiring(discussions = [], readText = () => '') {
+  const missing = [];
+  const unverified = [];
+  const status = new Map(); // `${discussionId}::${itemId}` → {wiring, text}
+  let verified = 0;
+  for (const d of Array.isArray(discussions) ? discussions : []) {
+    if (!d || d.status !== 'applied') continue;
+    const labels = new Map((Array.isArray(d.linkItems) ? d.linkItems : []).map((it) => [it.id, it.label]));
+    const stagesOf = (itemId) => [...new Set((Array.isArray(d.suggestedLinks) ? d.suggestedLinks : [])
+      .filter((l) => l?.itemId === itemId && VALID_STAGE_IDS.has(l.stageId)).map((l) => l.stageId))];
+    for (const [itemId, meta] of Object.entries(d.appliedItems || {})) {
+      if (!meta || (meta.state || 'active') !== 'active') continue;
+      const key = `${d.id}::${itemId}`;
+      const label = labels.get(itemId) || itemId;
+      const wiredIn = Array.isArray(meta.wiredIn) ? meta.wiredIn.filter((w) => w?.path) : [];
+      if (!wiredIn.length) {
+        unverified.push({discussionId: d.id, itemId, label, stages: stagesOf(itemId)});
+        status.set(key, {wiring: 'unverified', text: '반영 위치 미기록'});
+        continue;
+      }
+      const bad = wiredIn.filter((w) => {
+        const text = readText(w.path);
+        return !text || (w.has && !text.includes(w.has));
+      });
+      if (bad.length) {
+        for (const w of bad) missing.push({discussionId: d.id, itemId, label, path: w.path, has: w.has || '', stages: stagesOf(itemId)});
+        status.set(key, {wiring: 'missing', text: bad.map((w) => `❌ ${w.path}${w.has ? `에 "${w.has}" 없음` : ' 없음'}`).join(' / ')});
+      } else {
+        verified += 1;
+        status.set(key, {wiring: 'ok', text: `✅ ${wiredIn.map((w) => w.path).join(', ')}`});
+      }
+    }
+  }
+  return {verified, missing, unverified, status};
 }
 
 /**
@@ -1232,6 +1279,7 @@ export function evaluateWorkflowState(snapshot = {}) {
     referenceBundles = [],
     dormantScripts = [],
     discussions = [],
+    decisionWiring = {verified: 0, missing: [], unverified: [], status: new Map()},
     researchStats = {},
     dailyLoop = null,
   } = snapshot;
@@ -1342,8 +1390,11 @@ export function evaluateWorkflowState(snapshot = {}) {
   if (communityState.missingFile) {
     mark('C1', 'broken', '커뮤니티 보관함(community-posts.json) 없음', {fix: 'data/youtube/community-posts.json'});
   } else {
+    if ((communityState.unwrittenCount || 0) > 0) {
+      mark('C1', 'stale', `커뮤니티 퀴즈 후보 ${communityState.unwrittenCount}건 — AI가 퀴즈를 써서 유튜브에 예약할 차례(대표님 승인 없음)`, {who: 'AI', fix: 'data/youtube/community-posts.json', cause: 'community-unwritten'});
+    }
     if ((communityState.unapprovedCount || 0) > 0) {
-      mark('C1_REVIEW', 'waiting', `커뮤니티 게시물 ${communityState.unapprovedCount}건이 대표님 일괄 승인을 기다림`, {who: '대표님', fix: 'data/youtube/community-posts.json'});
+      mark('C1_REVIEW', 'stale', `커뮤니티 글 ${communityState.unapprovedCount}건이 자동 검사 표시(approved) 없이 남음 — AI가 검사해 예약`, {who: 'AI', fix: 'data/youtube/community-posts.json'});
     }
     if (communityState.staleNoActivity) {
       mark('C2', 'stale', `최근 ${COMMUNITY_STALE_DAYS}일 내 커뮤니티 게시·예약 없음`, {fix: 'data/youtube/community-posts.json'});
@@ -1361,6 +1412,18 @@ export function evaluateWorkflowState(snapshot = {}) {
   const appliedPropagation = collectAppliedDiscussionUpdates(discussions);
   for (const u of appliedPropagation.unpropagated) {
     mark('S_REVIEW', 'stale', `논의 전파 확인 필요(${u.title}): ${u.reason}`);
+  }
+  // 6-2) 결정은 됐는데 실제 파일에 안 붙은 것 → 그 결정이 걸린 단계에 표시(고칠 파일·빠진 글까지)
+  for (const bucket of appliedPropagation.byStageId.values()) {
+    for (const n of bucket.notes) {
+      const s = decisionWiring.status?.get?.(`${n.discussionId}::${n.itemId}`);
+      if (s) { n.wiring = s.wiring; n.wiringText = s.text; }
+    }
+  }
+  for (const m of decisionWiring.missing || []) {
+    for (const stageId of (m.stages.length ? m.stages : ['S_REVIEW'])) {
+      mark(stageId, 'stale', `결정 «${m.label}»이 실제에 없음 — ${m.path}${m.has ? `에 "${m.has}" 없음` : ' 없음'} (논의 ${m.discussionId})`, {who: 'AI', fix: m.path, cause: `decision:${m.discussionId}:${m.itemId}`});
+    }
   }
 
   // 7) 참고자료 분류
@@ -1406,6 +1469,7 @@ export function evaluateWorkflowState(snapshot = {}) {
     dormantScripts,
     discussions: Array.isArray(discussions) ? discussions : [],
     appliedPropagation,
+    decisionWiring,
     researchStats,
   };
 }
@@ -1490,7 +1554,9 @@ export async function scanWorkflowState(projectDir, {now = new Date()} = {}) {
   const commPath = join(projectDir, 'data', 'youtube', 'community-posts.json');
   const commData = readJsonSafe(commPath, null);
   const commPosts = Array.isArray(commData?.posts) ? commData.posts : (Array.isArray(commData) ? commData : []);
-  const unapprovedCount = commPosts.filter((p) => p && p.approved !== true && p.status !== 'posted' && p.status !== 'archived').length;
+  const isOpen = (p) => p && !['posted', 'archived', 'migrated', 'scheduled'].includes(p.status);
+  const unwrittenCount = commPosts.filter((p) => isOpen(p) && p.status === 'candidate').length;
+  const unapprovedCount = commPosts.filter((p) => isOpen(p) && p.status !== 'candidate' && p.approved !== true).length;
   const recentPostedOrScheduled = commPosts.some((p) => {
     const ts = Date.parse(p?.postedAt || p?.scheduledAt || p?.publishedAt || '');
     return Number.isFinite(ts) && (nowDate.getTime() - ts) <= COMMUNITY_STALE_DAYS * DAY_MS;
@@ -1498,7 +1564,8 @@ export async function scanWorkflowState(projectDir, {now = new Date()} = {}) {
   const communityState = {
     missingFile: !existsSync(commPath),
     unapprovedCount,
-    staleNoActivity: commPosts.length > 0 && !recentPostedOrScheduled && unapprovedCount === 0,
+    unwrittenCount,
+    staleNoActivity: commPosts.length > 0 && !recentPostedOrScheduled && unapprovedCount === 0 && unwrittenCount === 0,
   };
 
   const governance = await auditGovernance(projectDir, {now: nowDate});
@@ -1506,6 +1573,7 @@ export async function scanWorkflowState(projectDir, {now = new Date()} = {}) {
   const {dormantFiles} = scanCodebaseHygiene(projectDir, nowDate);
   const discussionsRaw = readJsonSafe(join(projectDir, 'knowledge', 'workflow-map', 'discussions.json'), []);
   const discussions = Array.isArray(discussionsRaw) ? discussionsRaw : [];
+  const decisionWiring = checkDecisionWiring(discussions, (p) => readTextSafe(join(projectDir, p)));
 
   const pcRaw = readJsonSafe(join(dataYtDir, 'packaging-cases.json'), null);
   const engRaw = readJsonSafe(join(blogDir, 'english-posts.json'), []);
@@ -1543,6 +1611,7 @@ export async function scanWorkflowState(projectDir, {now = new Date()} = {}) {
     referenceBundles,
     dormantScripts: dormantFiles,
     discussions,
+    decisionWiring,
     researchStats,
     dailyLoop,
   });
@@ -2000,7 +2069,7 @@ export function renderMindmap(state) {
       if (applied?.notes?.length) {
         lines.push(`- 반영된 논의 결정 (${applied.notes.length})`);
         for (const n of applied.notes) {
-          const prefix = formatStateBadge(n.state);
+          const prefix = `${formatStateBadge(n.state)}${n.wiring === 'missing' ? ' ❌반영 빠짐' : n.wiring === 'ok' ? ' ✅' : ''}`;
           const detail = n.note ? ` — ${n.note}` : '';
           const row = `  - [${prefix}] ${n.label}${detail}`;
           lines.push(row.length > 180 ? `${row.slice(0, 177)}...` : row);
@@ -2107,6 +2176,7 @@ export function renderAiSummary(state) {
     '> 읽는 법(토큰 절약): 전체를 읽지 않는다. ① 아래 "지금 고칠 곳"만 읽는다 → ② 그 단계는 `### Y1`처럼 주소로 찾아 그 절만 읽는다 → ③ 루프 전체를 따라갈 때는 `### 루프 · 유튜브 영상 루프`처럼 루프 이름으로 찾는다 → ④ 데이터 문제는 "데이터 대장"에서 파일 이름으로 찾는다.',
     '> 여기 적힌 경로로 바로 가서 고치고, 다른 문서를 뒤지지 않는다. 고친 뒤 `npm run workflow-map`으로 이 파일을 다시 만들어 확인한다. 정책·규칙은 각 단계의 "정책·규칙"과 "반영된 결정"에 있다.',
     `> 작업 단계 ${c.stagesTotal}개: 정상 ${c.stagesOk} · 점검 필요 ${c.stagesStale} · 대표님 확인 대기 ${c.stagesWaiting ?? 0} · 고장 ${c.stagesBroken} / 데이터 파일 ${model.counts.files}개 / 매일 루프 ${model.counts.loopSteps}단계(마지막 실행 ${model.loop.ageText || '기록 없음'}, 실패 ${model.counts.loopFailed})`,
+    `> 결정 반영 확인: 확인됨 ${state.decisionWiring?.verified ?? 0} · ❌ 빠짐 ${state.decisionWiring?.missing?.length ?? 0} · 반영 위치 미기록 ${state.decisionWiring?.unverified?.length ?? 0} (결정마다 discussions.json appliedItems.wiredIn = [{path, has}]에 붙은 곳을 적으면 지도가 매번 확인한다)`,
     '',
     '## 지금 고칠 곳',
     '',
@@ -2192,7 +2262,7 @@ export function renderAiSummary(state) {
     for (const [key, g] of noteGroups) {
       const r = s.related.find((x) => x.id === key);
       lines.push(`- 반영된 결정 — 논의 «${g.title || key}»${r ? ` (${r.date}, id ${key})` : ''}:`);
-      for (const n of g.items) lines.push(`  - [${formatStateBadge(n.state)}] ${n.label}${n.note ? ` — ${n.note}` : ''}`);
+      for (const n of g.items) lines.push(`  - [${formatStateBadge(n.state)}] ${n.label}${n.note ? ` — ${n.note}` : ''}${n.wiringText ? ` · 반영 위치: ${n.wiringText}` : ''}`);
     }
     const otherRelated = s.related.filter((r) => !noteGroups.has(r.id));
     if (otherRelated.length) lines.push(`- 그 밖의 관련 논의: ${otherRelated.map((r) => `${r.date} ${r.title}(${r.status}, id ${r.id})`).join(' / ')}`);
@@ -2587,7 +2657,7 @@ export function buildDataFlowModel(state) {
       skills: s.skills.map((r) => ({label: r.label, path: r.path, short: short[r.path]})),
       scripts: s.scripts.map((r) => ({label: r.label, path: r.path, short: short[r.path]})),
       checks,
-      notes: (applied?.notes || []).map((n) => ({label: n.label, note: n.note, state: n.state, discussionId: n.discussionId, discussionTitle: n.discussionTitle})),
+      notes: (applied?.notes || []).map((n) => ({label: n.label, note: n.note, state: n.state, discussionId: n.discussionId, discussionTitle: n.discussionTitle, wiring: n.wiring, wiringText: n.wiringText})),
       next: nb.next.map((n) => ({to: n.id, label: n.label, kind: n.kind})),
       prev: nb.prev.map((n) => ({from: n.id, label: n.label, kind: n.kind})),
       loopId: lp?.id || '',
@@ -4547,7 +4617,7 @@ ${mindmapBody}
           }
           html += sec('정책·규칙 문서') + list(it.rules.map((r) => openLink(r.path, r.label) + ' <small>(' + esc(r.short || '') + ')</small>'));
           html += sec('점검 항목') + list(it.checks.map(esc));
-          if (it.notes.length) html += sec('반영된 결정') + list(it.notes.map((n) => esc(n.label) + (n.note ? '<div class="df-sub">' + esc(n.note) + '</div>' : '') + '<div class="df-sub">논의: ' + esc(n.discussionTitle || '') + '</div>'));
+          if (it.notes.length) html += sec('반영된 결정') + list(it.notes.map((n) => esc(n.label) + (n.note ? '<div class="df-sub">' + esc(n.note) + '</div>' : '') + (n.wiringText ? '<div class="df-sub">반영 위치: ' + esc(n.wiringText) + '</div>' : '') + '<div class="df-sub">논의: ' + esc(n.discussionTitle || '') + '</div>'));
           if (it.skills.length) html += sec('붙는 스킬') + list(it.skills.map((r) => openLink(r.path, r.label)));
           html += sec('돌아가는 도구') + list(it.scripts.map((r) => openLink(r.path, r.label) + ' <small>(' + esc(r.short || '') + ')</small>'));
           html += sec('관련 논의') + discList(it.related);

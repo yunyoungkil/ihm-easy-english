@@ -1,9 +1,10 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T04:17:03.608Z",
+  "updatedAt": "2026-12-04T16:06:17.763Z",
   "dailyUsage": {
     "2026-12-03": 2,
-    "2026-12-04": 4
+    "2026-12-04": 4,
+    "2026-12-05": 0
   },
   "cache": {
     "naver-related:영어 발음": {
@@ -640,7 +641,7 @@
     {
       "seed": "영어 발음",
       "tag": "유튜브",
-      "updatedAt": "2026-12-03T16:00:12.582Z",
+      "updatedAt": "2026-12-04T16:00:12.900Z",
       "naverRelatedTop": [
         {
           "keyword": "영어",
@@ -829,8 +830,8 @@
           ],
           "volume": {
             "pc": "<10",
-            "mobile": 10,
-            "total": 10,
+            "mobile": "<10",
+            "total": 0,
             "lowerBound": true,
             "compIdx": "낮음"
           }
@@ -860,9 +861,9 @@
             "구글"
           ],
           "volume": {
-            "pc": 580,
+            "pc": 590,
             "mobile": 1800,
-            "total": 2380,
+            "total": 2390,
             "lowerBound": false,
             "compIdx": "높음"
           }
@@ -933,20 +934,20 @@
         }
       ],
       "ourOutcome": {
-        "videoId": "blowoldSorE",
-        "label": "EP27 쇼츠",
+        "videoId": "bQNoYraxFY8",
+        "label": "EP28 쇼츠",
         "category": "true_winner",
         "categoryLabel": "⭐ 진짜 효자",
-        "views7d": 1171,
+        "views7d": 1221,
         "ratio": 1,
         "harvestMode": false,
-        "updatedAt": "2026-12-04T04:17:03.608Z"
+        "updatedAt": "2026-12-04T16:06:17.763Z"
       }
     },
     {
       "seed": "영어 듣기",
       "tag": "유튜브",
-      "updatedAt": "2026-12-03T16:00:12.582Z",
+      "updatedAt": "2026-12-04T16:00:12.900Z",
       "naverRelatedTop": [
         {
           "keyword": "영어",
@@ -1085,9 +1086,9 @@
             "네이버"
           ],
           "volume": {
-            "pc": 420,
-            "mobile": 3550,
-            "total": 3970,
+            "pc": 410,
+            "mobile": 3470,
+            "total": 3880,
             "lowerBound": false,
             "compIdx": "높음"
           }
@@ -1102,9 +1103,9 @@
             "유튜브"
           ],
           "volume": {
-            "pc": 460,
-            "mobile": 950,
-            "total": 1410,
+            "pc": 450,
+            "mobile": 940,
+            "total": 1390,
             "lowerBound": false,
             "compIdx": "높음"
           }
@@ -1119,9 +1120,9 @@
             "네이버"
           ],
           "volume": {
-            "pc": 40,
-            "mobile": 940,
-            "total": 980,
+            "pc": 30,
+            "mobile": 900,
+            "total": 930,
             "lowerBound": false,
             "compIdx": "중간"
           }
@@ -1202,8 +1203,8 @@
           ],
           "volume": {
             "pc": "<10",
-            "mobile": 10,
-            "total": 10,
+            "mobile": "<10",
+            "total": 0,
             "lowerBound": true,
             "compIdx": "낮음"
           }
@@ -1218,8 +1219,8 @@
           ],
           "volume": {
             "pc": 10,
-            "mobile": 100,
-            "total": 110,
+            "mobile": 90,
+            "total": 100,
             "lowerBound": false,
             "compIdx": "높음"
           }
@@ -1234,8 +1235,8 @@
           ],
           "volume": {
             "pc": 10,
-            "mobile": 60,
-            "total": 70,
+            "mobile": 70,
+            "total": 80,
             "lowerBound": false,
             "compIdx": "중간"
           }
@@ -1245,7 +1246,7 @@
     {
       "seed": "교통카드 안됨",
       "tag": "가전블로그",
-      "updatedAt": "2026-12-03T16:00:12.582Z",
+      "updatedAt": "2026-12-04T16:00:12.900Z",
       "naverRelatedTop": [
         {
           "keyword": "교통카드안됨",
@@ -1272,8 +1273,8 @@
           ],
           "volume": {
             "pc": 10,
-            "mobile": 390,
-            "total": 400,
+            "mobile": 360,
+            "total": 370,
             "lowerBound": false,
             "compIdx": "중간"
           }
@@ -1288,8 +1289,8 @@
           ],
           "volume": {
             "pc": "<10",
-            "mobile": 50,
-            "total": 50,
+            "mobile": 40,
+            "total": 40,
             "lowerBound": true,
             "compIdx": "낮음"
           }
@@ -1427,7 +1428,7 @@
     {
       "seed": "가전 설치 공간",
       "tag": "가전블로그",
-      "updatedAt": "2026-12-03T16:00:12.582Z",
+      "updatedAt": "2026-12-04T16:00:12.900Z",
       "naverRelatedTop": [
         {
           "keyword": "가전설치공간",
@@ -1465,7 +1466,7 @@
     {
       "seed": "영어 발음 규칙",
       "tag": "영어블로그",
-      "updatedAt": "2026-12-03T16:00:12.582Z",
+      "updatedAt": "2026-12-04T16:00:12.900Z",
       "naverRelatedTop": [
         {
           "keyword": "영어발음규칙",
@@ -1552,7 +1553,7 @@
     {
       "seed": "영어 묵음",
       "tag": "영어블로그",
-      "updatedAt": "2026-12-03T16:00:12.582Z",
+      "updatedAt": "2026-12-04T16:00:12.900Z",
       "naverRelatedTop": [
         {
           "keyword": "영어묵음",
@@ -1719,8 +1720,8 @@
     }
   ],
   "outcomeFeedback": {
-    "updatedAt": "2026-12-04T04:17:03.608Z",
-    "recordedCount": 23,
+    "updatedAt": "2026-12-04T16:06:17.763Z",
+    "recordedCount": 24,
     "harvestKeywords": [],
     "byEpisode": [
       {
@@ -1963,6 +1964,17 @@
         "ratio": 2.9,
         "category": "underperformed_rest",
         "categoryLabel": "💤 부진 (휴식)",
+        "harvestMode": false
+      },
+      {
+        "videoId": "bQNoYraxFY8",
+        "label": "EP28 쇼츠",
+        "format": "SHORTS",
+        "topic": "팬, 팬, 팬… 이 중 프라이팬은 몇 번일까요? #영어발음 #shorts",
+        "views7d": 1221,
+        "ratio": 1,
+        "category": "true_winner",
+        "categoryLabel": "⭐ 진짜 효자",
         "harvestMode": false
       },
       {

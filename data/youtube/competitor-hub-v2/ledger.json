@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T04:17:03.608Z",
+  "updatedAt": "2026-12-04T16:06:17.763Z",
   "entries": {
     "p_7llCpMpC0": {
       "status": "analyzed",
@@ -766,6 +766,30 @@
       "outlierRatio": 2,
       "adTier": "clean",
       "analyzedAt": "2026-12-04T04:08:58.514Z"
+    },
+    "ga_hrBCW--A": {
+      "status": "excluded-non-edu",
+      "format": "롱폼",
+      "reason": "성인 영어 소리 교육이 아닌 예능·아이돌·클립 추정",
+      "checkedAt": "2026-12-04T16:00:19.935Z"
+    },
+    "b_lmUnNilBI": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "초기키워드검색",
+      "matchedKeyword": "영어 듣기",
+      "outlierRatio": 301.16,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-04T16:00:19.935Z"
+    },
+    "IyDbJSfXUJo": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "초기키워드검색",
+      "matchedKeyword": "영어 듣기",
+      "outlierRatio": 56.53,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-04T16:00:19.935Z"
     }
   },
   "channelDefense": {
@@ -785,7 +809,7 @@
           "at": "2026-11-18T11:00:35Z"
         }
       ],
-      "updatedAt": "2026-12-04T04:17:03.608Z"
+      "updatedAt": "2026-12-04T16:06:17.763Z"
     },
     "UCR8fzJ6zX3HeC2n-agUtyzg": {
       "channelId": "UCR8fzJ6zX3HeC2n-agUtyzg",
@@ -803,7 +827,7 @@
           "at": "2026-11-18T11:00:35Z"
         }
       ],
-      "updatedAt": "2026-12-04T04:17:03.608Z"
+      "updatedAt": "2026-12-04T16:06:17.763Z"
     },
     "UCE7K7KI2DVAUxleiclgFukA": {
       "channelId": "UCE7K7KI2DVAUxleiclgFukA",
@@ -821,18 +845,18 @@
           "at": "2026-11-18T11:00:35Z"
         }
       ],
-      "updatedAt": "2026-12-04T04:17:03.608Z"
+      "updatedAt": "2026-12-04T16:06:17.763Z"
     }
   },
   "outcomeFeedbackSummary": {
-    "updatedAt": "2026-12-04T04:17:03.608Z",
-    "recordedCount": 23,
+    "updatedAt": "2026-12-04T16:06:17.763Z",
+    "recordedCount": 24,
     "counts": {
       "record_only": 12,
       "underperformed_rest": 6,
-      "true_winner": 4,
+      "true_winner": 5,
       "topic_worked_fix_content": 1,
-      "pending": 13
+      "pending": 12
     }
   }
 }

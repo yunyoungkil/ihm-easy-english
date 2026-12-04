@@ -616,7 +616,14 @@
       "endDate": "2026-11-29",
       "format": "LONGFORM",
       "fetchedAt": "2026-12-03T16:00:11.307Z"
+    },
+    "bQNoYraxFY8": {
+      "views7d": 1221,
+      "startDate": "2026-11-24",
+      "endDate": "2026-11-30",
+      "format": "SHORTS",
+      "fetchedAt": "2026-12-04T16:00:11.688Z"
     }
   },
-  "updatedAt": "2026-12-03T16:00:11.307Z"
+  "updatedAt": "2026-12-04T16:00:11.688Z"
 }

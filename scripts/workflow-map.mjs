@@ -1291,7 +1291,20 @@ export async function scanWorkflowState(projectDir, {now = new Date()} = {}) {
     pillar2Analyzed: p2Analyzed,
   };
 
-  return evaluateWorkflowState({
+  const fileInfo = {};
+  for (const stage of WORKFLOW_STAGES) {
+    for (const item of [...stage.dataInputs, ...stage.dataOutputs]) {
+      if (fileInfo[item.path]) continue;
+      try {
+        const st = statSync(join(projectDir, item.path));
+        fileInfo[item.path] = {exists: true, mtimeMs: st.mtimeMs};
+      } catch {
+        fileInfo[item.path] = {exists: false};
+      }
+    }
+  }
+
+  const evaluated = evaluateWorkflowState({
     now: nowDate,
     existingPaths,
     loopHealth,
@@ -1309,6 +1322,9 @@ export async function scanWorkflowState(projectDir, {now = new Date()} = {}) {
     discussions,
     researchStats,
   });
+  evaluated.fileInfo = fileInfo;
+  evaluated.nowIso = nowDate.toISOString();
+  return evaluated;
 }
 
 function mermaidClassDefs() {
@@ -1813,6 +1829,7 @@ export function renderReadme(state) {
     `   - [02. 블로그(가전·영어) · 커뮤니티 상세 흐름](02-blog-community-flow.md)`,
     `   - [03. 규칙 · 스킬 · 외부 참고자료 연결 지도](03-rules-skills-refs-flow.md)`,
     `   - [04. 키워드 · 경쟁 · 제목·썸네일 시너지 흐름](04-research-synergy-flow.md)`,
+    `   - [05. 데이터 흐름 지도 — 만드는 단계 → 데이터 → 쓰는 단계, 상태·정책·관련 논의](05-data-flow.md)`,
     `4. **AI 구조 점검 전용 얇은 요약** (평소 제작에는 읽지 않음):`,
     `   - [AI 연결 요약 (ai-summary.md)](ai-summary.md) · [데이터 소비 지도](../data-consumption-map.md) · [논의 과정 기록](discussions.json)`,
     ``,
@@ -1835,6 +1852,176 @@ export function renderReadme(state) {
     lines.push(`| **${s.code}** | ${s.title} | ${kindLabel} | ${statusTag(st.status)} | ${note} |`);
   }
   return `${lines.join('\n')}\n`;
+}
+
+// ── 데이터 흐름 지도 (2026-12-04) ─────────────────────────────
+// 원칙: 쉬운 한글 설명(영어명), 자동/수동·동작/고장 표시, 어디서 만들어져 어디로 흘러가는지 화살표.
+export const STAGE_MODES = Object.freeze({
+  Y1: '자동', Y2: 'AI 제안·대표 선택', Y3: 'AI 작업', Y3_REVIEW: '대표 승인', Y4: 'AI 작업', Y4_REVIEW: '대표 승인',
+  Y5_REVIEW: '대표 승인', Y5: '자동', Y6: '자동', B1: '자동', B2: '자동', B2_REVIEW: '자동', B3: '자동', B4: '자동',
+  B4_REVIEW: '자동(경고 시 대표 승인)', E1: 'AI 작업', E2: 'AI 작업', E2_REVIEW: '자동', E3: 'AI 작업', C1: 'AI 작업',
+  C1_REVIEW: '대표 승인', C2: '자동', S_REVIEW: '자동',
+});
+const DISC_STATUS_KO = {applied: '반영됨', discussing: '논의 중', proposed: '제안', agreed: '합의됨', rejected: '보류', open: '논의 중'};
+const DOMAIN_LABELS = {youtube: '유튜브', blog: '가전 블로그', english_blog: '영어 블로그', community: '커뮤니티', system: '공통 규칙'};
+const FILE_STATUS_TEXT = {ok: '✅ 동작', stale: '🟠 오래됨', broken: '🔴 고장(파일 없음)', none: '⚪ 아직 없음(선택)'};
+const STAGE_STATUS_TEXT = {ok: '✅ 동작', stale: '🟠 점검 필요', broken: '🔴 고장'};
+
+const ageText = (ms) => {
+  if (!Number.isFinite(ms)) return '';
+  const h = ms / HOUR_MS;
+  if (h < 1) return '방금';
+  if (h < 48) return `${Math.round(h)}시간 전`;
+  return `${Math.round(h / 24)}일 전`;
+};
+
+/** 단계 정의 + 파일 상태로 데이터 흐름 그래프 모델을 만든다(순수 함수). */
+export function buildDataFlowModel(state) {
+  const fileInfo = state.fileInfo || {};
+  const nowMs = Date.parse(state.nowIso || '') || Date.now();
+  const discussions = Array.isArray(state.discussions) ? state.discussions : [];
+  const files = new Map();
+  const touch = (item) => {
+    if (!files.has(item.path)) files.set(item.path, {path: item.path, label: item.label, optional: Boolean(item.optional), producers: [], consumers: []});
+    const f = files.get(item.path);
+    if (!item.optional) f.optional = false;
+    return f;
+  };
+  for (const s of WORKFLOW_STAGES) {
+    for (const i of s.dataOutputs) touch(i).producers.push(s.id);
+    for (const i of s.dataInputs) touch(i).consumers.push(s.id);
+  }
+  const fileList = [...files.values()].map((f, idx) => {
+    const info = fileInfo[f.path] || {};
+    const ageMs = Number.isFinite(info.mtimeMs) ? nowMs - info.mtimeMs : NaN;
+    const autoProducers = f.producers.filter((id) => String(STAGE_MODES[id] || '').startsWith('자동'));
+    const limitDays = f.producers.includes('Y1') ? 2 : 10;
+    let status = 'ok';
+    const reasons = [];
+    if (!info.exists) {
+      status = f.optional ? 'none' : 'broken';
+      reasons.push(f.optional ? '아직 만들어지지 않음(없어도 흐름은 돎)' : '파일이 없음 — 만드는 단계를 확인');
+    } else if (autoProducers.length && ageMs > limitDays * DAY_MS) {
+      status = 'stale';
+      reasons.push(`자동으로 ${limitDays}일 안에 갱신돼야 하는데 ${ageText(ageMs)} 갱신`);
+    }
+    if (!f.producers.length && !info.exists) reasons.push('만드는 단계가 지도에 없음');
+    if (!f.consumers.length) reasons.push('쓰는 단계가 지도에 없음 — 연결하거나 삭제 후보');
+    const related = discussions
+      .filter((d) => (d.relatedFiles || []).map((r) => (r && typeof r === 'object' ? r.path : r) || '').filter(Boolean).some((p) => String(p).includes(f.path) || f.path.includes(String(p))))
+      .map((d) => ({id: d.id, title: d.title, status: DISC_STATUS_KO[d.status] || d.status, date: d.date}));
+    return {...f, nodeId: `D${idx}`, exists: Boolean(info.exists), ageMs, ageText: ageText(ageMs), status, reasons, related,
+      mode: f.producers.length ? (autoProducers.length === f.producers.length ? '자동' : autoProducers.length ? '자동+수동' : '수동·AI 작업') : '수동'};
+  });
+  const stageList = WORKFLOW_STAGES.map((s) => {
+    const st = state.stageStates?.get?.(s.id) || {status: 'ok', reasons: []};
+    const stagePaths = [...s.scripts, ...s.refsAndRules, ...s.dataInputs, ...s.dataOutputs].map((i) => i.path);
+    const related = discussions
+      .filter((d) => (d.relatedFiles || []).map((r) => (r && typeof r === 'object' ? r.path : r) || '').filter(Boolean).some((p) => stagePaths.some((sp) => String(p).includes(sp) || sp.includes(String(p)))))
+      .map((d) => ({id: d.id, title: d.title, status: DISC_STATUS_KO[d.status] || d.status, date: d.date}));
+    return {id: s.id, nodeId: `S_${s.id}`, code: s.code, title: s.title, domain: s.domain, domainLabel: DOMAIN_LABELS[s.domain] || s.domain,
+      mode: STAGE_MODES[s.id] || '수동', when: s.when, approval: s.approval, status: st.status, reasons: st.reasons || [],
+      rules: s.refsAndRules.map((r) => ({label: r.label, path: r.path})), checks: s.checks || [],
+      scripts: s.scripts.map((r) => ({label: r.label, path: r.path})), skills: s.skills || [], related};
+  });
+  const counts = {
+    files: fileList.length,
+    filesOk: fileList.filter((f) => f.status === 'ok').length,
+    filesStale: fileList.filter((f) => f.status === 'stale').length,
+    filesBroken: fileList.filter((f) => f.status === 'broken').length,
+    filesNone: fileList.filter((f) => f.status === 'none').length,
+    filesUnused: fileList.filter((f) => !f.consumers.length).length,
+  };
+  return {files: fileList, stages: stageList, counts};
+}
+
+const DF_VIEWS = [
+  {id: 'all', label: '전체', domains: null},
+  {id: 'youtube', label: '유튜브', domains: ['youtube']},
+  {id: 'blog', label: '가전 블로그', domains: ['blog']},
+  {id: 'english_blog', label: '영어 블로그', domains: ['english_blog']},
+  {id: 'community', label: '커뮤니티', domains: ['community']},
+  {id: 'system', label: '공통 규칙', domains: ['system']},
+];
+
+const fileShortName = (p) => String(p).split('/').filter(Boolean).at(-1) || p;
+
+/** 한 화면(view)의 머메이드 흐름도: 만드는 단계 → 데이터 → 쓰는 단계 */
+export function renderDataFlowMermaid(model, view = DF_VIEWS[0]) {
+  const inView = (s) => !view.domains || view.domains.includes(s.domain);
+  const coreStages = new Set(model.stages.filter(inView).map((s) => s.id));
+  const files = model.files.filter((f) => [...f.producers, ...f.consumers].some((id) => coreStages.has(id)));
+  const stageIds = new Set(coreStages);
+  for (const f of files) for (const id of [...f.producers, ...f.consumers]) stageIds.add(id);
+  const lines = ['flowchart LR'];
+  lines.push('  classDef sOk fill:#eef6ff,stroke:#2b6cb0,color:#1a202c,stroke-width:1.5px');
+  lines.push('  classDef sOther fill:#f1f5f9,stroke:#94a3b8,color:#64748b,stroke-dasharray:4 3');
+  lines.push('  classDef fOk fill:#f0fff4,stroke:#2f855a,color:#1a202c');
+  lines.push('  classDef stale fill:#fffaf0,stroke:#dd6b20,color:#7b341e,stroke-width:2.5px');
+  lines.push('  classDef broken fill:#fff5f5,stroke:#c53030,color:#742a2a,stroke-width:3px');
+  lines.push('  classDef none fill:#f8fafc,stroke:#cbd5e1,color:#64748b,stroke-dasharray:3 3');
+  const domains = view.domains ? view.domains : Object.keys(DOMAIN_LABELS);
+  for (const d of domains) {
+    const ss = model.stages.filter((s) => s.domain === d && stageIds.has(s.id));
+    if (!ss.length) continue;
+    lines.push(`  subgraph G_${d}["${DOMAIN_LABELS[d] || d}"]`);
+    for (const s of ss) lines.push(`    ${s.nodeId}(["${safeLabel(`${s.code} ${s.title}`)}<br/>${safeLabel(`${s.mode} · ${STAGE_STATUS_TEXT[s.status] || ''}`)}"])`);
+    lines.push('  end');
+  }
+  const others = model.stages.filter((s) => stageIds.has(s.id) && !domains.includes(s.domain));
+  for (const s of others) lines.push(`  ${s.nodeId}(["${safeLabel(`${s.code} ${s.title}`)}<br/>(${s.domainLabel})"])`);
+  for (const f of files) {
+    const sub = [FILE_STATUS_TEXT[f.status], f.ageText].filter(Boolean).join(' · ');
+    lines.push(`  ${f.nodeId}[("${safeLabel(f.label)}<br/>(${safeLabel(fileShortName(f.path))})<br/>${safeLabel(sub)}")]`);
+  }
+  for (const f of files) {
+    for (const p of f.producers) if (stageIds.has(p)) lines.push(`  S_${p} --> ${f.nodeId}`);
+    for (const c of f.consumers) if (stageIds.has(c)) lines.push(`  ${f.nodeId} --> S_${c}`);
+  }
+  for (const s of model.stages.filter((x) => stageIds.has(x.id))) {
+    const cls = !coreStages.has(s.id) || !domains.includes(s.domain) ? 'sOther' : s.status === 'broken' ? 'broken' : s.status === 'stale' ? 'stale' : 'sOk';
+    lines.push(`  class ${s.nodeId} ${cls}`);
+    lines.push(`  click ${s.nodeId} call dfShow("${s.nodeId}")`);
+  }
+  for (const f of files) {
+    lines.push(`  class ${f.nodeId} ${f.status === 'ok' ? 'fOk' : f.status}`);
+    lines.push(`  click ${f.nodeId} call dfShow("${f.nodeId}")`);
+  }
+  return lines.join('\n');
+}
+
+/** AI가 문서를 뒤지지 않고 읽는 데이터 흐름 요약 파일 */
+export function renderDataFlowDoc(state) {
+  const model = buildDataFlowModel(state);
+  const c = model.counts;
+  const out = [
+    '# 데이터 흐름 지도 (자동 생성 — 손으로 고치지 않는다)',
+    '',
+    `> 갱신 ${state.generatedAt} · 갱신 명령 \`npm run workflow-map\` · 화면: viewer.html의 "📊 데이터 흐름" 탭`,
+    `> 데이터 ${c.files}개: 동작 ${c.filesOk} · 오래됨 ${c.filesStale} · 고장 ${c.filesBroken} · 아직 없음 ${c.filesNone} · 쓰는 곳 없음 ${c.filesUnused}`,
+    '',
+    '## 고칠 곳 (고장·오래됨·쓰는 곳 없음)',
+    '',
+  ];
+  const problems = model.files.filter((f) => f.status === 'broken' || f.status === 'stale' || !f.consumers.length);
+  if (!problems.length) out.push('- 없음');
+  for (const f of problems) out.push(`- ${FILE_STATUS_TEXT[f.status]} ${f.label} (\`${f.path}\`): ${f.reasons.join(' / ')}`);
+  out.push('', '## 데이터별 흐름 (만드는 단계 → 데이터 → 쓰는 단계)', '', '| 상태 | 데이터(파일) | 방식 | 마지막 갱신 | 만드는 단계 | 쓰는 단계 | 관련 논의 |', '|---|---|---|---|---|---|---|');
+  for (const f of model.files) {
+    out.push(`| ${FILE_STATUS_TEXT[f.status]} | ${f.label} (\`${f.path}\`) | ${f.mode} | ${f.ageText || '-'} | ${f.producers.join(', ') || '-'} | ${f.consumers.join(', ') || '-'} | ${f.related.map((r) => r.title).join(' / ') || '-'} |`);
+  }
+  out.push('', '## 단계별 정책·규칙', '');
+  for (const s of model.stages) {
+    out.push(`### ${s.code} ${s.title} — ${s.domainLabel} · ${s.mode} · ${STAGE_STATUS_TEXT[s.status]}`);
+    out.push(`- 언제: ${s.when}`, `- 승인·자동: ${s.approval}`);
+    if (s.reasons.length) out.push(`- 지금 문제: ${s.reasons.join(' / ')}`);
+    if (s.rules.length) out.push(`- 정책·규칙 문서: ${s.rules.map((r) => `${r.label}(\`${r.path}\`)`).join(', ')}`);
+    if (s.checks.length) out.push(`- 점검 항목: ${s.checks.slice(0, 8).join(' / ')}`);
+    if (s.scripts.length) out.push(`- 도구: ${s.scripts.map((r) => `${r.label}(\`${r.path}\`)`).join(', ')}`);
+    if (s.related.length) out.push(`- 관련 논의: ${s.related.map((r) => `${r.title}(${r.status})`).join(' / ')}`);
+    out.push('');
+  }
+  return out.join('\n');
 }
 
 const extractMermaidBody = (md) => {
@@ -1861,6 +2048,8 @@ export function renderViewerHtml(state) {
     {id: 'refs', label: '03. 규칙·스킬·참고자료', code: extractMermaidBody(renderMermaidRulesRefs(state))},
     {id: 'synergy', label: '04. 키워드·경쟁·시너지', code: extractMermaidBody(renderMermaidResearchSynergy(state))},
   ];
+  const dfModel = buildDataFlowModel(state);
+  const dfViews = DF_VIEWS.map((v) => ({...v, code: renderDataFlowMermaid(dfModel, v)}));
   const mindmapBody = escapeScriptText(renderMindmap(state).replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '').trim());
   const synergyMindmapBody = escapeScriptText(renderResearchSynergyMindmap(state).trim());
   const discussions = Array.isArray(state.discussions) ? state.discussions : [];
@@ -1884,6 +2073,7 @@ export function renderViewerHtml(state) {
       };
     }),
     refs: [...state.connectedRefs, ...state.pendingRefs, ...state.disconnectedRefs],
+    dataFlow: dfModel,
     dormantScripts: state.dormantScripts,
     blogUnusedData: state.blogUnusedData,
     dataMapAudit: state.dataMapAudit,
@@ -1946,7 +2136,26 @@ ${mm}
     .subbtn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
     .flow-slot { display: none; }
     .flow-slot.active { display: block; }
-    .zoom-wrap { transform-origin: top left; display: inline-block; min-width: 100%; }
+    .zoom-wrap { transform-origin: 0 0; display: inline-block; }
+    .pz-view { height: calc(100vh - 230px); min-height: 480px; overflow: hidden; cursor: grab; border: 1px solid #e2e8f0; border-radius: 8px; background: #fcfcfd; user-select: none; }
+    .pz-view.dragging { cursor: grabbing; }
+    .pz-view svg { max-width: none !important; height: auto; }
+    .df-slot { display: none; }
+    .df-slot.active { display: block; }
+    .df-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; font-size: 13px; }
+    .df-pill { border: 1px solid #cbd5e1; border-radius: 999px; padding: 2px 10px; font-size: 12px; background: #f8fafc; }
+    .df-pill.ok { background: #f0fff4; border-color: #9ae6b4; }
+    .df-pill.stale { background: #fffaf0; border-color: #fbd38d; }
+    .df-pill.broken { background: #fff5f5; border-color: #feb2b2; }
+    .df-help { width: 100%; color: #475569; font-size: 12px; }
+    .df-problems { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; align-items: center; }
+    .df-prob { border: 1px solid #feb2b2; background: #fff5f5; border-radius: 6px; padding: 3px 8px; font-size: 12px; cursor: pointer; }
+    .df-prob.stale { border-color: #fbd38d; background: #fffaf0; }
+    .df-prob.unused { border-color: #cbd5e1; background: #f8fafc; }
+    .df-sec { margin: 10px 0 4px; font-weight: 700; color: #0f172a; }
+    .df-box ul { margin: 2px 0 6px 18px; padding: 0; }
+    .df-box li { margin: 2px 0; }
+    .df-link { color: #2563eb; cursor: pointer; text-decoration: underline; }
     .board { display: grid; grid-template-columns: repeat(5, minmax(220px, 1fr)); gap: 12px; align-items: start; }
     .col { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; }
     .col h3 { margin: 0 0 10px 0; font-size: 14px; color: #1e293b; padding-bottom: 6px; border-bottom: 2px solid #cbd5e1; }
@@ -2070,14 +2279,13 @@ ${mm}
       <button class="tab${defaultTab === 'synergy' ? ' active' : ''}" data-tab="synergy">🔍 키워드·경쟁·시너지</button>
       <button class="tab" data-tab="mindmap">🗺️ 전체 운영 마인드맵</button>
       <button class="tab" data-tab="cards">📋 단계별 카드 보드</button>
+      <button class="tab" data-tab="dataflow">📊 데이터 흐름</button>
       <button class="tab" data-tab="flow">🔀 화살표 순서도 (5장)</button>
       <button class="tab" data-tab="network">🕸️ 연결 관계망</button>
     </div>
     <div class="controls">
       <span class="badge">갱신 ${state.generatedAt} · 정상 ${state.counts.stagesOk} · 점검 ${state.counts.stagesStale} · 끊김 ${state.counts.stagesBroken}</span>
-      <button class="btn" id="zoom-out">축소</button>
-      <button class="btn" id="zoom-reset">원래 크기</button>
-      <button class="btn" id="zoom-in">확대</button>
+      <span class="badge">그림 조작: 마우스 휠=확대·축소 · 끌기=이동 · 두 번 누르기=처음 크기</span>
     </div>
   </header>
   <div class="workspace">
@@ -2127,11 +2335,27 @@ ${mindmapBody}
         <div class="board" id="cards-board"></div>
         <div id="cards-orphans" style="margin-top:14px;"></div>
       </section>
+      <section class="panel" id="panel-dataflow">
+        <div class="df-summary">
+          <b>데이터 ${dfModel.counts.files}개</b>
+          <span class="df-pill ok">✅ 동작 ${dfModel.counts.filesOk}</span>
+          <span class="df-pill stale">🟠 오래됨 ${dfModel.counts.filesStale}</span>
+          <span class="df-pill broken">🔴 고장 ${dfModel.counts.filesBroken}</span>
+          <span class="df-pill none">⚪ 아직 없음 ${dfModel.counts.filesNone}</span>
+          <span class="df-pill none">🗑️ 쓰는 곳 없음 ${dfModel.counts.filesUnused}</span>
+          <span class="df-help">읽는 법: 둥근 상자 = 작업 단계(자동/수동), 원통 = 데이터 파일. 화살표는 "만드는 단계 → 데이터 → 쓰는 단계" 순서입니다. 상자를 누르면 오른쪽에 설명·정책·관련 논의·지금 할 일이 나옵니다.</span>
+        </div>
+        <div class="df-problems" id="df-problems"></div>
+        <div class="subbar">
+          ${dfViews.map((v, idx) => `<button class="dfbtn subbtn${idx === 0 ? ' active' : ''}" data-dfview="${v.id}">${v.label}</button>`).join('')}
+        </div>
+        ${dfViews.map((v, idx) => `<div class="df-slot pz-view${idx === 0 ? ' active' : ''}" id="df-${v.id}"><div class="zoom-wrap"><pre class="mermaid">${escapeHtmlText(v.code)}</pre></div></div>`).join('\n        ')}
+      </section>
       <section class="panel" id="panel-flow">
         <div class="subbar">
           ${flowTabs.map((t, idx) => `<button class="subbtn${idx === 0 ? ' active' : ''}" data-flow="${t.id}">${t.label}</button>`).join('')}
         </div>
-        ${flowTabs.map((t, idx) => `<div class="flow-slot${idx === 0 ? ' active' : ''}" id="flow-${t.id}"><div class="zoom-wrap"><pre class="mermaid">${escapeHtmlText(t.code)}</pre></div></div>`).join('\n        ')}
+        ${flowTabs.map((t, idx) => `<div class="flow-slot pz-view${idx === 0 ? ' active' : ''}" id="flow-${t.id}"><div class="zoom-wrap"><pre class="mermaid">${escapeHtmlText(t.code)}</pre></div></div>`).join('\n        ')}
       </section>
       <section class="panel" id="panel-network">
         <div class="net-wrap">
@@ -2150,18 +2374,43 @@ ${mindmapBody}
   </div>
   <script>
     const DATA = ${payload};
-    mermaid.initialize({ startOnLoad: false, securityLevel: 'loose', theme: 'default' });
+    mermaid.initialize({ startOnLoad: false, securityLevel: 'loose', theme: 'default', maxTextSize: 300000, maxEdges: 3000 });
     const renderActiveFlow = () => {
       requestAnimationFrame(() => {
         const activeSlot = document.querySelector('#panel-flow .flow-slot.active pre.mermaid:not([data-processed])');
-        if (activeSlot) mermaid.run({ nodes: [activeSlot] });
+        if (activeSlot) mermaid.run({ nodes: [activeSlot] }).then(() => document.querySelectorAll('.pz-view svg').forEach((g) => { const vb = g.viewBox && g.viewBox.baseVal; if (vb && vb.width) { g.removeAttribute('width'); g.style.width = vb.width + 'px'; g.style.height = vb.height + 'px'; } }));
       });
     };
-    let scale = 1;
-    const applyZoom = () => document.querySelectorAll('.zoom-wrap').forEach((el) => { el.style.transform = 'scale(' + scale + ')'; });
-    document.getElementById('zoom-in').onclick = () => { scale = Math.min(2.4, +(scale + 0.2).toFixed(1)); applyZoom(); };
-    document.getElementById('zoom-out').onclick = () => { scale = Math.max(0.5, +(scale - 0.2).toFixed(1)); applyZoom(); };
-    document.getElementById('zoom-reset').onclick = () => { scale = 1; applyZoom(); };
+    // 마우스 조작: 휠=확대·축소(커서 기준), 끌기=이동, 두 번 누르기=처음 크기
+    const attachPanZoom = (vp) => {
+      const inner = vp.querySelector('.zoom-wrap');
+      if (!inner) return;
+      let s = 1, x = 0, y = 0, drag = null, moved = false;
+      const apply = () => { inner.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')'; };
+      vp.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const r = vp.getBoundingClientRect();
+        const mx = e.clientX - r.left, my = e.clientY - r.top;
+        const ns = Math.min(4, Math.max(0.15, s * (e.deltaY < 0 ? 1.12 : 1 / 1.12)));
+        x = mx - (mx - x) * (ns / s); y = my - (my - y) * (ns / s); s = ns; apply();
+      }, { passive: false });
+      vp.addEventListener('mousedown', (e) => { if (e.button !== 0) return; drag = { sx: e.clientX - x, sy: e.clientY - y, ox: e.clientX, oy: e.clientY }; moved = false; });
+      window.addEventListener('mousemove', (e) => {
+        if (!drag) return;
+        if (Math.abs(e.clientX - drag.ox) + Math.abs(e.clientY - drag.oy) > 4) { moved = true; vp.classList.add('dragging'); }
+        if (moved) { x = e.clientX - drag.sx; y = e.clientY - drag.sy; apply(); }
+      });
+      window.addEventListener('mouseup', () => { drag = null; vp.classList.remove('dragging'); });
+      vp.addEventListener('click', (e) => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+      vp.addEventListener('dblclick', () => { s = 1; x = 0; y = 0; apply(); });
+    };
+    document.querySelectorAll('.pz-view').forEach(attachPanZoom);
+    const renderActiveDataFlow = () => {
+      requestAnimationFrame(() => {
+        const slot = document.querySelector('#panel-dataflow .df-slot.active pre.mermaid:not([data-processed])');
+        if (slot) mermaid.run({ nodes: [slot] }).then(() => document.querySelectorAll('.pz-view svg').forEach((g) => { const vb = g.viewBox && g.viewBox.baseVal; if (vb && vb.width) { g.removeAttribute('width'); g.style.width = vb.width + 'px'; g.style.height = vb.height + 'px'; } }));
+      });
+    };
 
     const esc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
     const drawer = document.getElementById('preview-drawer');
@@ -3081,6 +3330,7 @@ ${mindmapBody}
       document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === tabName));
       document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === 'panel-' + tabName));
       if (tabName === 'flow') renderActiveFlow();
+      if (tabName === 'dataflow') renderActiveDataFlow();
       if (tabName === 'discussion') requestAnimationFrame(() => redrawCurrentLinks());
     };
     document.querySelectorAll('.tab').forEach((btn) => {
@@ -3091,9 +3341,76 @@ ${mindmapBody}
       document.querySelectorAll('.flow-slot').forEach((s) => s.classList.toggle('active', s.id === 'flow-' + flowId));
       renderActiveFlow();
     };
-    document.querySelectorAll('.subbtn').forEach((btn) => {
+    document.querySelectorAll('.subbtn[data-flow]').forEach((btn) => {
       btn.onclick = () => switchFlowSub(btn.dataset.flow);
     });
+    document.querySelectorAll('.dfbtn').forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll('.dfbtn').forEach((b) => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.df-slot').forEach((sl) => sl.classList.toggle('active', sl.id === 'df-' + btn.dataset.dfview));
+        renderActiveDataFlow();
+      };
+    });
+    // 데이터 흐름: 상자를 누르면 설명·정책·논의·지금 할 일
+    (() => {
+      const DF = DATA.dataFlow || { files: [], stages: [] };
+      const byNode = {};
+      DF.files.forEach((f) => { byNode[f.nodeId] = { kind: 'file', item: f }; });
+      DF.stages.forEach((st) => { byNode[st.nodeId] = { kind: 'stage', item: st }; });
+      const stageName = (id) => { const st = DF.stages.find((x) => x.id === id); return st ? st.code + ' ' + st.title : id; };
+      const list = (arr) => arr.length ? '<ul>' + arr.map((t) => '<li>' + t + '</li>').join('') + '</ul>' : '<ul><li>없음</li></ul>';
+      const statusText = { ok: '✅ 동작', stale: '🟠 오래됨', broken: '🔴 고장', none: '⚪ 아직 없음(선택)' };
+      const discList = (rel) => list(rel.map((r) => esc(r.date || '') + ' ' + esc(r.title) + ' <small>(' + esc(r.status || '') + ')</small>'));
+      window.dfShow = (nodeId) => {
+        const hit = byNode[nodeId];
+        if (!hit) return;
+        const it = hit.item;
+        let html = '<div class="df-box">';
+        if (hit.kind === 'file') {
+          drawerTitle.textContent = it.label + ' (' + it.path.split('/').filter(Boolean).pop() + ')';
+          const todo = it.status === 'broken' ? '만드는 단계(' + (it.producers.map(stageName).join(', ') || '없음') + ')가 돌았는지 확인하고 고친다.'
+            : it.status === 'stale' ? '자동 수집이 멈췄는지 확인하고 다시 돌린다.'
+            : !it.consumers.length ? '쓰는 곳이 없다. 연결하거나 삭제 후보로 올린다.' : '할 일 없음.';
+          html += '<div class="df-sec">무엇인가</div><div>' + esc(it.label) + ' — 파일: <code>' + esc(it.path) + '</code></div>';
+          html += '<div class="df-sec">상태</div><div>' + statusText[it.status] + (it.ageText ? ' · 마지막 갱신 ' + esc(it.ageText) : '') + ' · 방식: ' + esc(it.mode) + '</div>';
+          if (it.reasons.length) html += list(it.reasons.map(esc));
+          html += '<div class="df-sec">지금 할 일</div><div>' + esc(todo) + '</div>';
+          html += '<div class="df-sec">어디서 만들어지나</div>' + list(it.producers.map((id) => '<span class="df-link" data-df="S_' + id + '">' + esc(stageName(id)) + '</span>'));
+          html += '<div class="df-sec">어디로 흘러가나(쓰는 곳)</div>' + list(it.consumers.map((id) => '<span class="df-link" data-df="S_' + id + '">' + esc(stageName(id)) + '</span>'));
+          html += '<div class="df-sec">관련 논의</div>' + discList(it.related);
+          html += '<div class="df-sec">내용 보기</div><div><span class="df-link" data-open="' + esc(it.path) + '">파일 미리보기 열기</span></div>';
+        } else {
+          drawerTitle.textContent = it.code + ' ' + it.title;
+          const ins = DF.files.filter((f) => f.consumers.includes(it.id));
+          const outs = DF.files.filter((f) => f.producers.includes(it.id));
+          html += '<div class="df-sec">어떤 단계인가</div><div>' + esc(it.domainLabel) + ' · ' + esc(it.mode) + ' · ' + (statusText[it.status] || '') + '</div>';
+          if (it.reasons.length) html += '<div class="df-sec">지금 문제(고칠 곳)</div>' + list(it.reasons.map(esc));
+          html += '<div class="df-sec">언제 켜지나</div><div>' + esc(it.when) + '</div>';
+          html += '<div class="df-sec">자동·승인 방식</div><div>' + esc(it.approval) + '</div>';
+          html += '<div class="df-sec">받는 데이터</div>' + list(ins.map((f) => statusText[f.status] + ' <span class="df-link" data-df="' + f.nodeId + '">' + esc(f.label) + '</span>'));
+          html += '<div class="df-sec">내보내는 데이터</div>' + list(outs.map((f) => statusText[f.status] + ' <span class="df-link" data-df="' + f.nodeId + '">' + esc(f.label) + '</span>'));
+          html += '<div class="df-sec">정책·규칙 문서</div>' + list(it.rules.map((r) => '<span class="df-link" data-open="' + esc(r.path) + '">' + esc(r.label) + '</span>'));
+          html += '<div class="df-sec">점검 항목</div>' + list(it.checks.map(esc));
+          html += '<div class="df-sec">돌아가는 도구</div>' + list(it.scripts.map((r) => '<span class="df-link" data-open="' + esc(r.path) + '">' + esc(r.label) + '</span> <small>(' + esc(r.path.split('/').pop()) + ')</small>'));
+          html += '<div class="df-sec">관련 논의</div>' + discList(it.related);
+        }
+        html += '</div>';
+        drawerBody.innerHTML = html;
+        drawer.classList.add('open');
+        drawerBody.querySelectorAll('[data-df]').forEach((el) => { el.onclick = () => window.dfShow(el.dataset.df); });
+        drawerBody.querySelectorAll('[data-open]').forEach((el) => { el.onclick = () => openFilePreview(el.dataset.open); });
+      };
+      const probBox = document.getElementById('df-problems');
+      if (probBox) {
+        const probs = [
+          ...DF.stages.filter((x) => x.status !== 'ok').map((x) => ({ id: x.nodeId, cls: x.status === 'broken' ? '' : 'stale', text: (x.status === 'broken' ? '🔴 ' : '🟠 ') + x.code + ' ' + x.title })),
+          ...DF.files.filter((f) => f.status === 'broken' || f.status === 'stale').map((f) => ({ id: f.nodeId, cls: f.status === 'broken' ? '' : 'stale', text: statusText[f.status] + ' ' + f.label })),
+          ...DF.files.filter((f) => !f.consumers.length).map((f) => ({ id: f.nodeId, cls: 'unused', text: '🗑️ 쓰는 곳 없음: ' + f.label })),
+        ];
+        probBox.innerHTML = probs.length ? '<b style="font-size:12px;">고칠 곳:</b> ' + probs.map((p) => '<span class="df-prob ' + p.cls + '" data-df="' + p.id + '">' + esc(p.text) + '</span>').join('') : '<span style="font-size:12px;color:#2f855a;">고칠 곳 없음</span>';
+        probBox.querySelectorAll('[data-df]').forEach((el) => { el.onclick = () => window.dfShow(el.dataset.df); });
+      }
+    })();
     const btnFlow04 = document.getElementById('btn-open-flow-04');
     if (btnFlow04) {
       btnFlow04.onclick = () => { switchTab('flow'); switchFlowSub('synergy'); };
@@ -3118,6 +3435,7 @@ export async function generateWorkflowMaps(projectDir, {now = new Date(), outDir
     ['02-blog-community-flow.md', renderMermaidBlogCommunity(state)],
     ['03-rules-skills-refs-flow.md', renderMermaidRulesRefs(state)],
     ['04-research-synergy-flow.md', renderMermaidResearchSynergy(state)],
+    ['05-data-flow.md', renderDataFlowDoc(state)],
     ['workflow-mindmap.mm.md', renderMindmap(state)],
     ['ai-summary.md', renderAiSummary(state)],
     ['viewer.html', renderViewerHtml(state)],

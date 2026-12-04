@@ -5,10 +5,10 @@ markmap:
 ---
 
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
-# 전체 운영 연결 지도 (2026-12-04 17:09 KST)
+# 전체 운영 연결 지도 (2026-12-04 18:34 KST)
 
 ## 유튜브 흐름 (Y1~Y6 + 3대 검수)
-### 🟢 정상 · Y1 매일 자동 수집
+### 🔴 끊김/멈춤 · Y1 매일 자동 수집
 - 언제 켜짐: 매일 새벽 자동 루프(또는 수동 실행) 시 자동 실행
 - 승인·자동: 완전 자동 (실패 시 아침 브리핑 경고)
 - 반영된 논의 결정 (20)
@@ -74,7 +74,8 @@ markmap:
 - 참고자료·규칙 (2)
   - 데이터 소비 지도 (`knowledge/data-consumption-map.md`)
   - 유튜브 운영 지도 (`knowledge/youtube-operations.md`)
-- 현재 상태: 정상 연결·가동 중
+- 현재 상태 (1건)
+  - 매일 루프 실패 단계: pillar2Hub(EBUSY: resource busy or locked, rmdir 'C:\Users\yunyo\AppData\Local\Temp\hub-v2-), studioExport(스튜디오 수집이 이미 실행 중임(다른 실행이 끝난 뒤 다시)), studioFirst7d(스튜디오 수집이 이미 실행 중임(다른 실행이 끝난 뒤 다시)), studioAbTests(스튜디오 수집이 이미 실행 중임(다른 실행이 끝난 뒤 다시))
 
 ### 🟢 정상 · Y2 기획·소재 고르기
 - 언제 켜짐: 새 에피소드 기획을 시작할 때
@@ -651,7 +652,8 @@ markmap:
 - 현재 상태: 정상 연결·가동 중
 
 ## 🔴 미연결·주의 구역
-- 멈춤·점검 필요 단계 (3건)
+- 멈춤·점검 필요 단계 (4건)
+  - 🔴 끊김/멈춤 Y1 매일 자동 수집: 매일 루프 실패 단계: pillar2Hub(EBUSY: resource busy or locked, rmdir 'C:\Users\yunyo\AppData\Local\Temp\hub-v2-), studioExport(스튜디오 수집이 이미 실행 중임(다른 실행이 끝난 뒤 다시)), studioFirst7d(스튜디오 수집이 이미 실행 중임(다른 실행이 끝난 뒤 다시)), studioAbTests(스튜디오 수집이 이미 실행 중임(다른 실행이 끝난 뒤 다시))
   - 🔴 끊김/멈춤 B3 블로그 자동 발행: 블로그 자동 발행 멈춤 (임시 글 1편(lg-membership-points-use-and-convert) 대표님 확인 전까지 무인 실행 일시 대기(2026-12-03))
   - 🔴 끊김/멈춤 B4-검수 주간 3대 경고 점검 (승인 관문): 멈춤 상태 — 대표님 승인 전 재개 금지 / 주간 경고 점검 7일 경과 또는 기록 없음
   - 🟠 점검 필요 C1-검수 커뮤니티 안전선·일괄 승인: 일괄 승인 대기 게시물 7건

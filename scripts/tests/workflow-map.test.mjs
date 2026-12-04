@@ -168,7 +168,7 @@ test('머메이드·마크맵·AI 요약 렌더러가 필수 구조와 안전 �
 
 test('실제 저장소에서 generateWorkflowMaps 실행 후 auditGovernance(wiki:lint)가 통과한다', async () => {
   const result = await generateWorkflowMaps(projectDir, {now: new Date()});
-  assert.equal(result.filesWritten.length, 9);
+  assert.equal(result.filesWritten.length, 10);
   assert.ok(result.filesWritten.includes('knowledge/workflow-map/04-research-synergy-flow.md'));
   assert.ok(result.filesWritten.includes('knowledge/workflow-map/viewer.html'));
   for (const rel of result.filesWritten) {

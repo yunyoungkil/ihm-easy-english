@@ -271,5 +271,8 @@
     }
   },
   "rawPurged": true,
-  "analyzedAt": "2026-12-03T10:12:47.570Z"
+  "analyzedAt": "2026-12-03T10:12:47.570Z",
+  "collectedVia": [
+    "API 자동 수집"
+  ]
 }

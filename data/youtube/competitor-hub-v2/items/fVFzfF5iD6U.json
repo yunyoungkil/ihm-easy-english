@@ -10,15 +10,21 @@
   "publishedAt": "2026-10-05T02:00:27Z",
   "durationSec": 43,
   "stats": {
-    "viewCount": 4968724,
-    "likeCount": 99515,
-    "commentCount": 289
+    "viewCount": 5757130,
+    "likeCount": 115853,
+    "commentCount": 362
   },
   "ratio": {
-    "outlierRatio": 88.63,
-    "ratioMethod": "legacy-outlier-report",
+    "outlierRatio": 94,
+    "ratioMethod": "peer-median-views-v2",
     "ratioStatus": "ok",
-    "peerMedianViews": null
+    "peerMedianViews": null,
+    "ratioComputedAt": "2026-12-04T03:59:36.504Z",
+    "ratioDenominator": 63303,
+    "ratioPeerCount": 28,
+    "ratioReason": null,
+    "ratioSource": "유튜브 스튜디오",
+    "computedRatio": 90.95
   },
   "pacing": {
     "count": 0,
@@ -90,5 +96,15 @@
     }
   },
   "rawPurged": true,
-  "analyzedAt": "2026-11-30T16:12:23.284Z"
+  "analyzedAt": "2026-11-30T16:12:23.284Z",
+  "studioFoldsHint": 94,
+  "sourcesMerged": [
+    "이관핵심(3배↑)",
+    "조사탭-쇼츠-키워드"
+  ],
+  "lastMergedAt": "2026-12-04T03:59:36.504Z",
+  "collectedVia": [
+    "옛 수집 이관",
+    "인사이트 조사탭"
+  ]
 }

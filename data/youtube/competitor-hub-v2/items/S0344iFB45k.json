@@ -1,0 +1,175 @@
+{
+  "videoId": "S0344iFB45k",
+  "matchedKeyword": "",
+  "sourceTag": "조사탭-쇼츠-최근",
+  "studioFoldsHint": 69,
+  "format": "쇼츠",
+  "title": "버텼다는 건… 강하다는 증거 #인턴 #theintern",
+  "channelId": "UCd3k9x1UU1zV5tRZi0MoB9A",
+  "channelTitle": "유캔프리 UCANFREE",
+  "publishedAt": "2026-11-13T15:49:21Z",
+  "durationSec": 29,
+  "stats": {
+    "viewCount": 279522,
+    "likeCount": 806,
+    "commentCount": 13
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-04T04:08:58.514Z",
+    "outlierRatio": 69,
+    "ratioDenominator": 4825.5,
+    "ratioPeerCount": 18,
+    "ratioStatus": "ok",
+    "ratioReason": null,
+    "ratioSource": "유튜브 스튜디오",
+    "computedRatio": 57.93
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 6,
+    "keptCount": 4,
+    "droppedByRule": {
+      "ownerOrLink": 1,
+      "praiseOrEmoji": 0,
+      "commercialInquiry": 0,
+      "techComplaint": 0,
+      "tooShort": 1
+    }
+  },
+  "quoteVerification": {
+    "total": 23,
+    "verified": 23,
+    "dropped": 0,
+    "passRate": 100
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "감성적 위로·공감 문구와 말줄임표(…)의 여운에 작품 해시태그를 결합한 비학습형 훅",
+        "why": "영어 공부라는 부담감을 앞세우지 않고 '버팀=강함'이라는 긍정적 재해석으로 시청자의 정서적 공감을 즉각 자극해 29초 쇼츠 이탈을 막고, 뒤따르는 영화 태그가 장면에 대한 친숙함과 호기심을 더한다.",
+        "quote": "버텼다는 건… 강하다는 증거 #인턴 #theintern"
+      },
+      "descriptionPattern": {
+        "structure": "조건부 행동 유도 질문(👇) → 시각 기호(📥, →)를 활용한 PDF 링크 CTA → 학습서 핵심 가치 부연(ㄴ) → 제공 콘텐츠 항목 나열(+)의 4단 전환 구조(해시태그는 설명란 대신 제목에 배치)",
+        "tags": [
+          "#인턴",
+          "#theintern"
+        ],
+        "quote": "인턴, 이 장면 대사 완벽하게 따라하고 싶다면 👇 📥 인턴 PDF → https://ucanfree.com/pdf/?idx=49"
+      },
+      "synergy": "제목에서 보편적 공감과 여운으로 시선을 사로잡아 쇼츠 시청을 유도하고, 영상의 여운이 남은 상태에서 설명란의 '이 장면 대사'라는 지시어와 쉐도잉 PDF 제공 안내로 감상 욕구를 즉각적인 영어 학습 행동으로 전환한다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "은퇴 전 직업을 직접적으로 묻는 오프닝 질문으로 초반부터 대화의 초점과 관심을 즉시 끌어냄",
+        "quote": "What'd you do for work, then, before you retired?"
+      },
+      "curiosityOpenClose": {
+        "what": "'Funbooks?'라는 추측과 'No.'라는 즉각적 부정을 통해 실제 담당 업무가 무엇인지 호기심을 열고 인쇄·영업·광고 총괄 이력으로 해소함",
+        "quote": "Funbooks? >> No. I was in charge of printing. Before that, I ran sales and advertising."
+      },
+      "causality": {
+        "what": "과거 경력(Before that)인 영업·광고 운영에서 이후 인쇄 부문 총괄로 이어지는 시간적·경력적 연결을 제시함",
+        "quote": "I was in charge of printing. Before that, I ran sales and advertising."
+      },
+      "openLoops": [
+        {
+          "what": "과거 'funbooks'를 만들던 공장이 있었는지에 대한 재확인과 부정이 교차하며 상대의 과거 일터에 대한 궁금증을 이어감",
+          "quote": "Wasn't there a factory that used to make funbooks? No."
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "부정('No.') 직후 짧은 반문('What?')이 연달아 나오며 설명 위주의 흐름을 깨고 현장 확인의 놀라움으로 분위기를 전환함",
+          "quote": "No. >> What? >> What? This is where you worked?"
+        }
+      ],
+      "viewerActions": [
+        {
+          "what": "명시적인 구독·댓글 등 행동 유도는 없으나, 질문자의 놀란 반문을 통해 시청자도 같은 시선으로 맥락을 따라가며 몰입하도록 유도함",
+          "quote": "What? This is where you worked?"
+        }
+      ],
+      "evidenceOrAnalogy": {
+        "what": "비유 대신 실제 직책(VP)과 구체적 회사명(Dex One)이라는 사실적 경력 정보를 근거로 제시함",
+        "quote": "I was a VP for Dex One."
+      },
+      "speechAndPacing": {
+        "what": "짧은 의문문과 단호한 부정('Funbooks? >> No.') 뒤에 평서문 설명이 이어지며 자연스러운 구어체 문답 리듬을 형성함",
+        "quote": "Funbooks? >> No. I was in charge of printing."
+      },
+      "endingPayoff": {
+        "what": "근속 기간('almost 40 years')을 밝히고 담백한 긍정('Yeah.')으로 응답하며 직장 생활 회고를 깔끔하게 회수하고 마무리함",
+        "quote": "For almost 40 years. >> Yeah."
+      }
+    },
+    "comments": {
+      "resonated": [
+        {
+          "point": "원작을 명작으로 평가하며 한국 리메이크가 작품을 망쳤다는 반응에 최다 공감(62좋)",
+          "quote": "이 명작을 한국에서 션하게 말아 쳐 드셧네"
+        },
+        {
+          "point": "원작 두 주인공의 투샷과 여주인공(앤 해서웨이)의 매력을 한국 영화가 살리지 못했다는 아쉬움에 높은 공감(54좋)",
+          "quote": "이..투샷을.. 여주를..말아드신 한국영화"
+        },
+        {
+          "point": "뉴욕 저택에 사는 은퇴자라는 설정이 경제적 여유를 보여준다는 해석(5좋)",
+          "quote": "뉴욕에 저택있는 은퇴자면 돈이 아쉬운 사람은 아니지"
+        }
+      ],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": [
+        {
+          "word": "말아드신",
+          "quote": "이..투샷을.. 여주를..말아드신 한국영화"
+        },
+        {
+          "word": "돈이 아쉬운 사람은 아니지",
+          "quote": "뉴욕에 저택있는 은퇴자면 돈이 아쉬운 사람은 아니지"
+        },
+        {
+          "word": "션하게 말아 쳐 드셧네",
+          "quote": "이 명작을 한국에서 션하게 말아 쳐 드셧네"
+        },
+        {
+          "word": "여윽시",
+          "quote": "저렇게 완벽하고 연기에 톱급인 해서웨이 리메이크를, 연기 못하고 스캔들 많은 배우를 데려와? 여윽시 88년생 김지영 감독이시다~ 충무로를 쥑이려고 작정했구나 ㅋㅋㅋ"
+        },
+        {
+          "word": "쥑이려고 작정했구나",
+          "quote": "저렇게 완벽하고 연기에 톱급인 해서웨이 리메이크를, 연기 못하고 스캔들 많은 배우를 데려와? 여윽시 88년생 김지영 감독이시다~ 충무로를 쥑이려고 작정했구나 ㅋㅋㅋ"
+        }
+      ],
+      "sceneToCommentLinks": [
+        {
+          "cause": "영상 속 원작 두 주연의 투샷과 여주인공 모습",
+          "reaction": "원작의 투샷과 여주인공 매력을 한국 리메이크가 망쳤다고 비판",
+          "quote": "이..투샷을.. 여주를..말아드신 한국영화"
+        },
+        {
+          "cause": "뉴욕에 저택을 둔 은퇴자 주인공 설정 및 장면",
+          "reaction": "경제적 이유 때문에 일하는 인물이 아님을 짚으며 캐릭터 배경을 해석",
+          "quote": "뉴욕에 저택있는 은퇴자면 돈이 아쉬운 사람은 아니지"
+        },
+        {
+          "cause": "원작 명작 영화 장면",
+          "reaction": "원작의 완성도를 칭찬하며 한국 리메이크의 실패를 직설적으로 풍자",
+          "quote": "이 명작을 한국에서 션하게 말아 쳐 드셧네"
+        },
+        {
+          "cause": "영상 속 앤 해서웨이의 뛰어난 연기 장면",
+          "reaction": "리메이크 캐스팅과 감독의 선택을 원작 배우와 대조하며 강하게 비판",
+          "quote": "저렇게 완벽하고 연기에 톱급인 해서웨이 리메이크를, 연기 못하고 스캔들 많은 배우를 데려와? 여윽시 88년생 김지영 감독이시다~ 충무로를 쥑이려고 작정했구나 ㅋㅋㅋ"
+        }
+      ]
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-04T04:08:58.514Z",
+  "collectedVia": [
+    "인사이트 조사탭"
+  ]
+}

@@ -1,0 +1,339 @@
+{
+  "videoId": "rMs96hC4okc",
+  "matchedKeyword": "",
+  "sourceTag": "조사탭-롱폼-실적우수",
+  "studioFoldsHint": 100,
+  "format": "롱폼",
+  "title": "💳외국인이 카드 결제 못할 때? 이렇게 도와주세요!",
+  "channelId": "UCfdeEx3HmqVSIFnqrrvtOzg",
+  "channelTitle": "율잉글리쉬 율쌤",
+  "publishedAt": "2026-10-11T11:37:37Z",
+  "durationSec": 677,
+  "stats": {
+    "viewCount": 248778,
+    "likeCount": 1883,
+    "commentCount": 88
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-04T03:44:03.400Z",
+    "outlierRatio": 100,
+    "ratioDenominator": 7074,
+    "ratioPeerCount": 7,
+    "ratioStatus": "ok",
+    "ratioReason": null,
+    "ratioSource": "유튜브 스튜디오",
+    "studioCapped": true,
+    "computedRatio": 35.17
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 44,
+    "keptCount": 23,
+    "droppedByRule": {
+      "ownerOrLink": 1,
+      "praiseOrEmoji": 13,
+      "commercialInquiry": 0,
+      "techComplaint": 0,
+      "tooShort": 7
+    }
+  },
+  "quoteVerification": {
+    "total": 62,
+    "verified": 62,
+    "dropped": 0,
+    "passRate": 100
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "이모지 시각 앵커(💳) + 실생활 돌발 상황 질문형('외국인이 카드 결제 못할 때?') + 즉각 해결책 지시형('이렇게 도와주세요!') 결합",
+        "why": "카페·매장 등 일상에서 실제로 마주칠 수 있는 구체적 상황에서 '도와주고 싶지만 영어가 막혀 당황할 수 있다'는 결핍감과 이타적 효능감('나도 도와줄 수 있다')을 동시에 자극하며, '이렇게'라는 오픈 루프로 실용 스크립트에 대한 호기심을 유발한다.",
+        "quote": "💳외국인이 카드 결제 못할 때? 이렇게 도와주세요!"
+      },
+      "descriptionPattern": {
+        "structure": "전작('외국인 지하철 알려주기') 성과 감사 및 선의 공감 오프닝 → 핵심 혜택(해외 실전 표현·팁) 요약 및 복습용 노션 링크 선제공 → 계층형 타임라인(상황별 3단계 대응·오류 해결·퀴즈·실전 연습) → 연관 영상 추천 및 자체 챌린지(외부 사이트) CTA 순의 4단 구조 (별도 해시태그는 미포함)",
+        "tags": [],
+        "quote": "제가 해외에서 들었던 생생한 표현들, 야무진 팁까지! 끝까지 놓치지 말고 봐주세요 💜"
+      },
+      "synergy": "제목이 '외국인의 카드 결제 난감 상황'과 '도움'이라는 정서적 동기를 앞세워 클릭을 부르면, 설명란은 전작('외국인 지하철 알려주기')과의 시리즈 연속성 및 시청자의 친절함에 대한 칭찬으로 감정적 연결을 이어간다. 여기에 노션 복습 자료와 세분화된 상황별 타임라인(대기·꽂기·긁기→오류 대처→실전 연습)을 제시해 677초 롱폼의 학습 진입 장벽을 낮추고 끝까지 시청할 명분을 완성한다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "외국인의 카드 결제 난감 상황이라는 구체적 장면을 제시하고, 뻔한 표현이 아닌 미국 여행 현지 실전 표현을 예고해 초반 시선을 잡는 훅",
+        "quote": "오늘은 외국인이 카드 결제를 잘 못 하고 있을 때 도와줄 수 있는 다양한 영어 표현들을 영상에서 정리해 보려고 해요. 뻔한 표현만 다루는게 아니라 제가 미국 여행 중에서 실제로 들었던 생생한 표현들까지 담았습니다."
+      },
+      "curiosityOpenClose": {
+        "what": "미국 여행에서 직접 들은 특별한 상황별 표현이 곧 나온다고 호기심을 연 뒤, 카드를 뒤집어 보라는 구체적 해결 표현으로 바로 해소함",
+        "quote": "자, 여기서부터 제가 특별히 알려 드리고 싶었던 표현들이 나옵니다. 알고 보니까 카드를 반대로 꽂았거나 끝까지 밀어넣지 않는 경우도 있잖아요. 이거는 제가 여행 가서 실제로들은 말이에요. >> 충분히 이런 경우가 있을 수 있기 때문에 오늘 표현 싹 정리해 보도록 할게요. 1번 카드를 뒤"
+      },
+      "causality": {
+        "what": "원인 상황(카드를 너무 빨리 떼서 안 읽힘)에서 필요한 표현(Hold it there for a second)을 제시하고, 동사 hold의 핵심 의미(상태·위치 유지)로 논리적 이유를 연결함",
+        "quote": "그리고 카드를 너무 빨리 떼서 안 읽히는 경우에는 거기에 잠깐만 대고 계세요. Hold it there for a second. Hold it there for a second.이 이 표현 쓰시면 됩니다. 여기서 호드는 어떤 상태나 위치를 그대로 유지하다라는 느낌이에요. 그러니까 카드를"
+      },
+      "openLoops": [
+        {
+          "what": "도입부에서 미국 여행 중 실제로 들었던 생생한 표현을 뒤에서 공개하겠다고 예고해 시청 지속 동기를 부여함",
+          "quote": "뻔한 표현만 다루는게 아니라 제가 미국 여행 중에서 실제로 들었던 생생한 표현들까지 담았습니다."
+        },
+        {
+          "what": "영상 마지막에 실전 상황 말하기 연습이 있다고 예고하며 끝까지 시청하도록 루프를 걸어둠",
+          "quote": "마지막에는 실제 상황처럼 말해 보는 연습도 준비했으니까요. 꼭 끝까지 봐 주세요."
+        },
+        {
+          "what": "중반부 핵심 3동작 정리 후 본격적인 현지 특화 표현 파트를 예고하며 다시 기대감을 형성함",
+          "quote": "자, 여기서부터 제가 특별히 알려 드리고 싶었던 표현들이 나옵니다."
+        },
+        {
+          "what": "중후반부에 즉석 영어 작문 퀴즈를 던져 답을 스스로 고민하고 댓글로 확인받게 만드는 미해결 루프",
+          "quote": "자, 여러분, 그러면 퀴즈 하나 드릴게요.이 상황에서 제가 직원에게 물어볼게요라고 말할 수도 있겠죠? 영어로 어떻게 말하면 될까요? 어려운 표현 필요 없고 그냥 생각나는 거 댓글에 남겨 주시면 제가 같이 봐 드릴게요."
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "상황극 설명 도중 외래어 발음 교정 팁을 짧게 끼워 넣어 주의를 환기하는 호흡 변주",
+          "quote": "참고로 키오스크는 영어 발음이 키os스 한번 따라해 보세요."
+        },
+        {
+          "what": "개별 동작 설명을 마친 뒤 세 가지 핵심 표현을 한 번에 압축 요약하며 리듬을 전환함",
+          "quote": "자, 그럼 오늘 세 가지 주요 표현 한번 정리해 볼까요? 카드를 대세요. tab your card 카드를 꽂으세요. Insert your card 카드를 긁으세요. swipe your card."
+        },
+        {
+          "what": "일방적 강의 흐름을 끊고 시청자 참여형 퀴즈 포맷으로 전환해 집중도를 끌어올림",
+          "quote": "자, 여러분, 그러면 퀴즈 하나 드릴게요.이 상황에서 제가 직원에게 물어볼게요라고 말할 수도 있겠죠? 영어로 어떻게 말하면 될까요?"
+        },
+        {
+          "what": "표현 학습 단계에서 한국어 상황 제시 후 시청자가 직접 발화하는 실전 시뮬레이션 코너로 포맷을 전환함",
+          "quote": "그럼 마지막 실전 연습입니다. 오늘 배운 표현들을 실전 상황처럼 연습을 해 볼 건데요. 제가 상황을 한국어로 말씀드리면 여러분들은 오늘 배웠던 영어 표현을 떠올려서 직접 말해 보세요."
+        }
+      ],
+      "viewerActions": [
+        {
+          "what": "영상 끝까지 시청을 직접 요청함",
+          "quote": "꼭 끝까지 봐 주세요."
+        },
+        {
+          "what": "키오스크의 영어식 발음을 소리 내어 따라 하게 유도함",
+          "quote": "참고로 키오스크는 영어 발음이 키os스 한번 따라해 보세요."
+        },
+        {
+          "what": "퀴즈 정답을 부담 없이 댓글로 작성하도록 참여를 유도함",
+          "quote": "어려운 표현 필요 없고 그냥 생각나는 거 댓글에 남겨 주시면 제가 같이 봐 드릴게요."
+        },
+        {
+          "what": "실전 연습 파트에서 한국어 상황을 듣고 영어로 직접 말해 보도록 발화를 유도함",
+          "quote": "제가 상황을 한국어로 말씀드리면 여러분들은 오늘 배웠던 영어 표현을 떠올려서 직접 말해 보세요."
+        },
+        {
+          "what": "마무리 인사에서 좋아요, 댓글, 구독 행동을 유도함",
+          "quote": "영상 도움이 되셨다면 좋아요와 예쁜 댓글 부탁드리고요. 그리고 다음 영상까지 [음악] 물쌤 구독하시고 기다려 주세요."
+        }
+      ],
+      "evidenceOrAnalogy": {
+        "what": "실제 KFC 키오스크 앞에서 줄 서 기다리다 결제에 애먹던 외국인을 목격한 생생한 경험담을 근거로 제시해 학습 상황의 현실감을 높임",
+        "quote": "예전에 KFC에서 키오스를 이제 결제하려고 둘써서 기다리고 있는데 앞에 외국인 분이 결제가 잘 안 되는지 계속 이렇게 두리번 두리번 하면서 도움을 요청하는 신호를 보내고 계셨어요."
+      },
+      "speechAndPacing": {
+        "what": "한국어 상황 질문으로 맥락을 짚은 뒤 핵심 영어 문장을 연달아 두 번씩 반복 낭독해 듣고 따라 하기 좋은 일정한 교육 호흡을 유지함",
+        "quote": "자 이때 할 수 있는 말 도움 필요하세요 지난번에도 배웠었죠. Do you need some help? Do you need some help? 그리고 결제하려고 하세요라고 물어볼 수 있겠죠. Are you trying to pay? Are you trying to pay?"
+      },
+      "endingPayoff": {
+        "what": "도입부에서 예고한 실전 연습(8단계 시뮬레이션)을 완주한 뒤 시뮬레이션 학습법의 의의를 짚고 끝까지 따라온 시청자를 칭찬하며 구독 CTA로 마무리 회수함",
+        "quote": "저는 영어 공부할 때 이렇게 실전 [음악] 상황을 시뮬레이션 돌리듯이 생생하게 그리면서 연습을 하는게 굉장히 중요하다고 [음악] 생각을 합니다. 오늘 끝까지 잘 따라와 주셨다면 너무 잘했다고 칭찬 [음악] 영상 도움이 되셨다면 좋아요와 예쁜 댓글 부탁드리고요. 그리고 다음 영상까지 [음"
+      }
+    },
+    "comments": {
+      "resonated": [
+        {
+          "point": "의류 매장 점원 실무(결제 응대)에 바로 활용할 수 있는 실용성",
+          "quote": "안녕하세요 너무 유용해요! 옷가게 점원인데 결제시 잘 사용할 수 있겠어요"
+        },
+        {
+          "point": "단순 암기 영어가 아닌 입 밖으로 바로 꺼낼 수 있는 실전 말하기 팁과 노션 정리 제공",
+          "quote": "율쌤의 공부 Tip은 진짜 모두 너무 좋아요👍 외우는 영어 말고~ 입 밖으로 꺼낼 수 있는 것 들이라 정말 유용한데, 노션 정리까지.... 항상 감사드립니다~"
+        },
+        {
+          "point": "채널의 유익함과 강사의 목소리에 대한 호감으로 좋아요 및 구독 전환",
+          "quote": "This channel is so helpful that I subscribed!"
+        },
+        {
+          "point": "구어체 영어 학습자에게 실질적으로 도움이 되는 유익한 콘텐츠",
+          "quote": "What a lovely voice, and such helpful content! For the past four months, I've been spending most of my time improving my spoken English. Liked and subscribed!"
+        },
+        {
+          "point": "학습자 본인의 스타일과 잘 맞는 유익한 강의 구성",
+          "quote": "눈뜨자마자 영상에 뜨길래 봤는데, 너무 유익하네요 ㅎ 감사합니다 오늘도 좋은하루 되세요 I think this video really works for me. Thx a lot!!"
+        },
+        {
+          "point": "아름답고 똑부러지며 알아듣기 쉽게 설명하는 전달력",
+          "quote": "아름다운신 분이 똑부르지시기도 하네요 참 알아듣기 싶게 잘 설명해주시네요❤"
+        },
+        {
+          "point": "실전 상황을 가정한 상황극 형식의 학습 방식",
+          "quote": "상황근처럼 해보는거 좋은것 같아요"
+        },
+        {
+          "point": "영상 콘텐츠에 대한 전반적인 감사 반응",
+          "quote": "Thank you!❤"
+        }
+      ],
+      "painPoints": [
+        {
+          "pain": "실제 공항 식당가 키오스크 카드 탭 결제 오류 상황에서 외국인에게 영어로 매끄럽게 설명하고 도와주지 못한 아쉬움",
+          "quote": "6월달에 해외나가는 길에 인천공항 식당가에서 식사하려다 키오스크에서 카드 탭 결재가 안되서 쩔쩔 매던 백인 여성을 보고 도와주었는데, 이런 표현들을 자유롭게 사용할 수 있었다면 훨씬 매끄럽지 않았을까 하는 아쉬움이 있네요. ㅎㅎ"
+        },
+        {
+          "pain": "결제 표현 외에 매장 판매 전 과정(피팅, 품절/타 컬러, 칭찬, 사이즈 제안, 택스프리 안내)에서 필요한 표현 부족",
+          "quote": "“피팅룸에서 옷 한 번 입어보세요”라거나 “이 컬러 옷은 지금 품절이에요 다른 컬러는 있어요”라거나 “너무 잘 어울려요”라거나 “그건 좀 작아보이는데 이 사이즈는 어떠세요?” “택스프리 가능한데 윗층 고객센터에 가보세요”등등 물건판매시 쓸 수 있는 표현들도 한 번 영상으로 모아서 만들어"
+        },
+        {
+          "pain": "4개월 이상 대부분의 시간을 투자해야 할 정도로 영어 말하기 실력 향상에 드는 시간과 노력의 부담",
+          "quote": "For the past four months, I've been spending most of my time improving my spoken English."
+        },
+        {
+          "pain": "직접 영작 시 전치사 오용(ask to), 가산명사 혼동(another staff), 철자 오기(clark) 등 문법·어휘 실수 발생",
+          "quote": "Let me ask the staff / Let me check with the staff / I'll ask to the staff"
+        },
+        {
+          "pain": "번역 기술 등의 발달로 인해 영어로 직접 말하는 학습 필요성 자체에 대한 회의감",
+          "quote": "이젠 영어로 말할 필요가 없음"
+        }
+      ],
+      "unanswered": [
+        {
+          "question": "옷가게 물건 판매 시 쓸 수 있는 표현(피팅룸 안내, 품절·다른 컬러 안내, 어울림 칭찬, 사이즈 변경 제안, 택스프리 고객센터 안내) 모음 영상 제작 요청",
+          "quote": "“피팅룸에서 옷 한 번 입어보세요”라거나 “이 컬러 옷은 지금 품절이에요 다른 컬러는 있어요”라거나 “너무 잘 어울려요”라거나 “그건 좀 작아보이는데 이 사이즈는 어떠세요?” “택스프리 가능한데 윗층 고객센터에 가보세요”등등 물건판매시 쓸 수 있는 표현들도 한 번 영상으로 모아서 만들어"
+        },
+        {
+          "question": "결제 오류 상황에서 자주 쓰이는 '한도초과', '잔액부족이에요' 영어 표현 추가 요청",
+          "quote": "한도초과 잔액부족 예요‘ 도 알려주셈"
+        },
+        {
+          "question": "'let me ask another staff?' 표현의 적절성 여부 및 강사가 실제로 쓰는 표현 질문",
+          "quote": "let me ask another staff? 선생님은 어떤 표현을 쓰시나요?"
+        },
+        {
+          "question": "시청자 영작 중 발생한 비문('I'll ask to the staff') 및 오탈자('I will ask clark.')에 대한 교정 피드백 미제공",
+          "quote": "I will ask clark. You made it! Great work!"
+        }
+      ],
+      "rawVocabulary": [
+        {
+          "word": "키오스크 / 카드 탭 결재 / 쩔쩔 매던",
+          "quote": "6월달에 해외나가는 길에 인천공항 식당가에서 식사하려다 키오스크에서 카드 탭 결재가 안되서 쩔쩔 매던 백인 여성을 보고 도와주었는데, 이런 표현들을 자유롭게 사용할 수 있었다면 훨씬 매끄럽지 않았을까 하는 아쉬움이 있네요. ㅎㅎ"
+        },
+        {
+          "word": "한도초과 잔액부족 예요‘",
+          "quote": "한도초과 잔액부족 예요‘ 도 알려주셈"
+        },
+        {
+          "word": "피팅룸 / 이 컬러 / 품절 / 택스프리 / 고객센터",
+          "quote": "“피팅룸에서 옷 한 번 입어보세요”라거나 “이 컬러 옷은 지금 품절이에요 다른 컬러는 있어요”라거나 “너무 잘 어울려요”라거나 “그건 좀 작아보이는데 이 사이즈는 어떠세요?” “택스프리 가능한데 윗층 고객센터에 가보세요”등등"
+        },
+        {
+          "word": "Push it all the way in. It's not all the way in.",
+          "quote": "Push it all the way in. It's not all the way in."
+        },
+        {
+          "word": "Flip it over",
+          "quote": "Flip it over"
+        },
+        {
+          "word": "I will ask clark.",
+          "quote": "I will ask clark. You made it! Great work!"
+        },
+        {
+          "word": "I'll ask a staff member. / I'll check with a staff member.",
+          "quote": "I'll ask a staff member. I'll check with a staff member."
+        },
+        {
+          "word": "Let me ask the staff / Let me check with the staff / I'll ask to the staff",
+          "quote": "Let me ask the staff / Let me check with the staff / I'll ask to the staff"
+        },
+        {
+          "word": "let me ask another staff?",
+          "quote": "let me ask another staff? 선생님은 어떤 표현을 쓰시나요?"
+        },
+        {
+          "word": "내가 직원에게 물어볼게 / I'll ask the staff",
+          "quote": "내가 직원에게 물어볼게 I'll ask the staff"
+        },
+        {
+          "word": "let me ask the staff.",
+          "quote": "let me ask the staff.^^"
+        },
+        {
+          "word": "상황근 (상황극의 구어적 오기)",
+          "quote": "상황근처럼 해보는거 좋은것 같아요"
+        }
+      ],
+      "sceneToCommentLinks": [
+        {
+          "cause": "카드 단말기 삽입 및 뒤집기 결제 표현('Push it all the way in', 'Flip it over') 설명",
+          "reaction": "시청자들이 핵심 영어 문장을 댓글에 그대로 따라 적으며 복습함",
+          "quote": "Push it all the way in. It's not all the way in."
+        },
+        {
+          "cause": "카드를 뒤집어 달라고 안내하는 표현('Flip it over') 제시",
+          "reaction": "표현을 단독으로 반복 타이핑하며 암기/체화 반응",
+          "quote": "Flip it over"
+        },
+        {
+          "cause": "키오스크·카드 결제 상황 영어 표현 강의",
+          "reaction": "과거 인천공항 식당가에서 키오스크 카드 탭 결제 오류를 돕던 경험을 떠올리며 표현 숙지 필요성을 체감",
+          "quote": "6월달에 해외나가는 길에 인천공항 식당가에서 식사하려다 키오스크에서 카드 탭 결재가 안되서 쩔쩔 매던 백인 여성을 보고 도와주었는데, 이런 표현들을 자유롭게 사용할 수 있었다면 훨씬 매끄럽지 않았을까 하는 아쉬움이 있네요. ㅎㅎ"
+        },
+        {
+          "cause": "결제 시 응대 표현 설명 및 옷가게 점원 실무 연계",
+          "reaction": "실제 매장 결제 시 활용 가능성에 공감하며 판매용 후속 표현 영상 제작을 요청",
+          "quote": "안녕하세요 너무 유용해요! 옷가게 점원인데 결제시 잘 사용할 수 있겠어요 “피팅룸에서 옷 한 번 입어보세요”라거나 “이 컬러 옷은 지금 품절이에요 다른 컬러는 있어요”라거나 “너무 잘 어울려요”라거나 “그건 좀 작아보이는데 이 사이즈는 어떠세요?” “택스프리 가능한데 윗층 고객센터에 가"
+        },
+        {
+          "cause": "'내가 직원에게 물어볼게' 한국어 제시문 및 영작 연습 유도",
+          "reaction": "한국어 문장과 대응하는 영어 표현('I'll ask the staff', 'I'll ask a staff member', 'Let me ask the staff' 등)을 직접 댓글로 출력하며 참여",
+          "quote": "내가 직원에게 물어볼게 I'll ask the staff"
+        },
+        {
+          "cause": "영작 미션 후 강사의 격려 멘트('You made it! Great work!')",
+          "reaction": "영작 문장을 적어보고 강사의 칭찬 멘트를 함께 인용하며 성취감 표현",
+          "quote": "I will ask clark. You made it! Great work!"
+        },
+        {
+          "cause": "직원에게 문의하는 표현 연습 구간",
+          "reaction": "시청자가 변형 표현('let me ask another staff?') 가능 여부를 묻고 강사가 실제로 쓰는 표현을 질문함",
+          "quote": "let me ask another staff? 선생님은 어떤 표현을 쓰시나요?"
+        },
+        {
+          "cause": "상황극 기반의 설명 전개 및 노션 정리 자료 제공",
+          "reaction": "상황극 형식과 입 밖으로 꺼내는 실전 팁, 노션 정리에 높은 만족도 표명",
+          "quote": "율쌤의 공부 Tip은 진짜 모두 너무 좋아요👍 외우는 영어 말고~ 입 밖으로 꺼낼 수 있는 것 들이라 정말 유용한데, 노션 정리까지.... 항상 감사드립니다~ 쉽고 재미있게 잘 가르쳐주시는데 예쁘기까지 하시고... 이건 반칙이라고 봅니다!! 🤗"
+        },
+        {
+          "cause": "영상 속 강사의 외모 및 화면 비주얼 노출",
+          "reaction": "개그우먼 김지유, '나는 솔로' 현숙, 트롯가수 이소나 등 유명인을 닮았다는 반응과 외모 칭찬 다수 발생",
+          "quote": "This channel is so helpful that I subscribed! At first, I thought she was comedian Kim Jiyoo."
+        },
+        {
+          "cause": "강사의 외모 및 추천 영상 노출",
+          "reaction": "'나는 솔로' 시청 중 추천 영상으로 떴다며 현숙 닮은꼴 언급",
+          "quote": "나솔 보는데 추천영상 뜨네요. 현숙님 닮으셔서 그런가 ㅎㅎ"
+        },
+        {
+          "cause": "강사의 외모 클로즈업/진행 모습",
+          "reaction": "트롯가수 이소나 닮은꼴 언급 및 예쁘다는 호감 반응",
+          "quote": "트롯가수 이소나 닮아서 예쁘네!"
+        },
+        {
+          "cause": "강사의 외모 및 수업 진행",
+          "reaction": "강사 외모에 대한 애정 어린 호칭과 이모지 반응",
+          "quote": "이쁜쌤😊😊😊😊❤❤❤"
+        }
+      ]
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-04T03:44:03.400Z",
+  "collectedVia": [
+    "인사이트 조사탭"
+  ]
+}

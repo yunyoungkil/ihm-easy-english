@@ -132,5 +132,8 @@
     }
   },
   "rawPurged": true,
-  "analyzedAt": "2026-11-12T08:17:04.294Z"
+  "analyzedAt": "2026-11-12T08:17:04.294Z",
+  "collectedVia": [
+    "옛 수집 이관"
+  ]
 }

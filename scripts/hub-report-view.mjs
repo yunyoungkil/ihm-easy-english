@@ -58,7 +58,9 @@ const watchUrl = (id) => `https://www.youtube.com/watch?v=${encodeURIComponent(i
 function ratioHtml(item) {
   const r = item.ratio || {};
   if (isNum(r.outlierRatio)) {
-    const legacy = r.ratioMethod === 'legacy-outlier-report' ? ' <span class="faint">(옛 계산)</span>' : '';
+    const legacy = r.ratioMethod === 'legacy-outlier-report' ? ' <span class="faint">(옛 계산)</span>'
+      : r.ratioSource === '유튜브 스튜디오' ? ` <span class="faint">(스튜디오${r.studioCapped ? ' · 100배 초과' : ''})</span>`
+        : r.ratioSource === '우리 계산' ? ' <span class="faint">(우리 계산)</span>' : '';
     return `<span style="color:var(--accent-amber);font-weight:700">평소 대비 ${Math.round(r.outlierRatio * 10) / 10}배</span>${legacy}`;
   }
   if (r.ratioStatus === 'hold') return `<span class="meta">배수 보류${r.ratioReason ? `: ${esc(r.ratioReason)}` : ''}</span>`;
@@ -88,7 +90,7 @@ export function renderHubReportIndex(items = [], { sheetLinks = new Map(), forma
   const filter = (label, f) => `<a href="/outlier-reports${f ? `?format=${encodeURIComponent(f)}` : ''}"${wanted === f ? ' class="active"' : ''}>${label} (${countOf(f)})</a>`;
   const cards = sorted.map((i) => {
     const q = quoteCheckText(i);
-    return `<a class="card item" href="/outlier-report/${encodeURIComponent(i.videoId)}"><img src="${esc(thumbUrl(i.videoId))}" alt="" loading="lazy"><span><b style="font-size:15px">${esc(i.title)}</b><span class="row"><span class="pill-badge">${esc(i.channelTitle)}</span>${i.format ? `<span class="pill-badge">${esc(i.format)}</span>` : ''}${sheetBadgeHtml(links.get(i.videoId))}${adHtml(i)}</span><span class="row meta"><span>조회수 ${countText(i.stats?.viewCount)}</span><span>${ratioHtml(i)}</span>${q ? `<span>${esc(q)}</span>` : ''}${i.analyzedAt ? `<span>분석 ${esc(String(i.analyzedAt).slice(0, 10))}</span>` : ''}</span></span></a>`;
+    return `<a class="card item" href="/outlier-report/${encodeURIComponent(i.videoId)}"><img src="${esc(thumbUrl(i.videoId))}" alt="" loading="lazy"><span><b style="font-size:15px">${esc(i.title)}</b><span class="row"><span class="pill-badge">${esc(i.channelTitle)}</span>${i.format ? `<span class="pill-badge">${esc(i.format)}</span>` : ''}${(i.collectedVia || []).map((v) => `<span class="pill-badge">${esc(v)}</span>`).join('')}${sheetBadgeHtml(links.get(i.videoId))}${adHtml(i)}</span><span class="row meta"><span>조회수 ${countText(i.stats?.viewCount)}</span><span>${ratioHtml(i)}</span>${q ? `<span>${esc(q)}</span>` : ''}${i.analyzedAt ? `<span>분석 ${esc(String(i.analyzedAt).slice(0, 10))}</span>` : ''}</span></span></a>`;
   });
   const linkedCount = sorted.filter(linked).length;
   return page('경쟁 영상 목록', `<h1>경쟁 영상 ${sorted.length}편</h1><div class="meta">경쟁 허브에 모은 영상입니다. 비교 시트에 쓰인 영상이 맨 위(${linkedCount}편), 그다음 평소 대비 배수가 큰 순입니다.</div><div class="filters">${filter('전체', '')}${filter('쇼츠', '쇼츠')}${filter('롱폼', '롱폼')}</div>${cards.length ? `<div class="list">${cards.join('')}</div>` : '<div class="empty">조건에 맞는 영상이 없습니다.</div>'}`);

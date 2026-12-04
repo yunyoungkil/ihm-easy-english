@@ -10,15 +10,22 @@
   "publishedAt": "2026-06-14T10:30:00Z",
   "durationSec": 3327,
   "stats": {
-    "viewCount": 548616,
-    "likeCount": 11405,
-    "commentCount": 1250
+    "viewCount": 593678,
+    "likeCount": 11677,
+    "commentCount": 1282
   },
   "ratio": {
-    "outlierRatio": 80.37,
-    "ratioMethod": "legacy-outlier-report",
+    "outlierRatio": 100,
+    "ratioMethod": "peer-median-views-v2",
     "ratioStatus": "ok",
-    "peerMedianViews": null
+    "peerMedianViews": null,
+    "ratioComputedAt": "2026-12-04T03:36:35.886Z",
+    "ratioDenominator": 7018,
+    "ratioPeerCount": 28,
+    "ratioReason": null,
+    "ratioSource": "유튜브 스튜디오",
+    "studioCapped": true,
+    "computedRatio": 84.59
   },
   "pacing": {
     "count": 0,
@@ -97,5 +104,15 @@
     }
   },
   "rawPurged": true,
-  "analyzedAt": "2026-11-17T09:15:57.383Z"
+  "analyzedAt": "2026-11-17T09:15:57.383Z",
+  "studioFoldsHint": 100,
+  "sourcesMerged": [
+    "이관핵심(3배↑)",
+    "조사탭-롱폼-키워드"
+  ],
+  "lastMergedAt": "2026-12-04T03:36:35.886Z",
+  "collectedVia": [
+    "옛 수집 이관",
+    "인사이트 조사탭"
+  ]
 }

@@ -53,6 +53,50 @@ function loadEnvApiKey(projectDir) {
 }
 
 /** ISO 8601 길이(PT1M30S 등)를 초 단위로 바꾼다. */
+/**
+ * 쇼츠 여부: 조사탭 출처 표시(예: '조사탭-롱폼-키워드')에 형식이 적혀 있으면 그대로 따른다.
+ * 3분 이하 가로 영상도 유튜브에서는 일반 영상이라 길이만으로 판정하면 롱폼이 쇼츠로 잘못 들어간다(2026-12-04).
+ */
+export function resolveIsShort(durationSec, sourceTag = '') {
+  const tag = String(sourceTag || '');
+  if (tag.includes('롱폼')) return false;
+  if (tag.includes('쇼츠')) return true;
+  return durationSec != null ? durationSec <= SHORT_MAX_SECONDS : false;
+}
+
+/**
+ * 조사탭(유튜브 스튜디오) 배수는 유튜브가 준 값이라 우리가 API로 계산한 배수보다 우선한다(2026-12-04 사용자 확정).
+ * 우리 계산값은 computedRatio로 남겨 비교용으로만 쓴다. 스튜디오는 100배 초과를 100으로만 보여 준다.
+ */
+export function applyStudioRatio(ratio, studioFoldsHint) {
+  const hint = Number(studioFoldsHint);
+  if (studioFoldsHint == null || !Number.isFinite(hint) || hint <= 0) {
+    return ratio && ratio.outlierRatio != null && !ratio.ratioSource ? {...ratio, ratioSource: '우리 계산'} : ratio;
+  }
+  return {
+    ...(ratio || {}),
+    outlierRatio: hint,
+    ratioStatus: 'ok',
+    ratioSource: '유튜브 스튜디오',
+    ...(hint >= 100 ? {studioCapped: true} : {}), // allow-literal: 스튜디오 표시 상한 100배 초과
+    computedRatio: ratio?.outlierRatio ?? null,
+  };
+}
+
+/**
+ * 수집 경로 표시(필터용, 2026-12-04 사용자 확정): '인사이트 조사탭'(대표님이 스튜디오 조사탭에서 준 데이터) /
+ * 'API 자동 수집'(새벽 자동 수집) / '옛 수집 이관'. 여러 경로로 들어온 영상은 모두 남긴다.
+ */
+export function collectedViaFromTags(tags = []) {
+  const out = new Set();
+  for (const t of tags.map((x) => String(x || ''))) {
+    if (/조사탭|스튜디오조사/.test(t)) out.add('인사이트 조사탭');
+    else if (t.includes('이관')) out.add('옛 수집 이관');
+    else out.add('API 자동 수집');
+  }
+  return [...out];
+}
+
 export function parseIsoDurationSec(iso = '') {
   const m = /^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/i.exec(String(iso || '').trim());
   if (!m) return null;
@@ -462,6 +506,7 @@ export function mergeIntoExistingHubItem(existingDoc = {}, incoming = {}, now = 
     ...(incoming?.studioFoldsHint != null ? {studioFoldsHint: incoming.studioFoldsHint} : {}),
     ...(incoming?.matchedKeyword && !existingDoc?.matchedKeyword ? {matchedKeyword: incoming.matchedKeyword} : {}),
     sourcesMerged: nextSources,
+    collectedVia: collectedViaFromTags(nextSources),
     lastMergedAt: now.toISOString(),
   };
 }
@@ -789,7 +834,7 @@ export async function runPillar2Hub({
     const vRes = await ytApi('videos', {part: 'snippet,statistics,contentDetails', id: chunk.join(',')}, apiKey);
     for (const v of vRes.items || []) {
       const dur = parseIsoDurationSec(v?.contentDetails?.duration);
-      const isShort = dur != null ? dur <= SHORT_MAX_SECONDS : false;
+      const isShort = resolveIsShort(dur, (candidateMap.get(v.id) || {}).sourceTag);
       const candMeta = candidateMap.get(v.id) || {};
       detailed.push({
         videoId: v.id,
@@ -971,6 +1016,7 @@ export async function runPillar2Hub({
         now,
       });
     }
+    ratio = applyStudioRatio(ratio, cand.studioFoldsHint);
 
     const rawComments = await fetchCommentsTop(cand.videoId, apiKey);
     const {kept, filterStats} = filterComments(rawComments, {channelId: cand.channelId});
@@ -1003,6 +1049,7 @@ export async function runPillar2Hub({
         videoId: cand.videoId,
         matchedKeyword: cand.matchedKeyword,
         sourceTag: cand.sourceTag,
+        collectedVia: collectedViaFromTags([cand.sourceTag]),
         ...(cand.studioFoldsHint != null ? {studioFoldsHint: cand.studioFoldsHint} : {}),
         format: cand.format,
         title: cand.title,

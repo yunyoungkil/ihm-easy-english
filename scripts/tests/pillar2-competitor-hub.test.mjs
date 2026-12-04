@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 
 import {
   classifyAdTier,
+  resolveIsShort,
+  applyStudioRatio,
+  collectedViaFromTags,
   extractVideoEntriesFromText,
   filterComments,
   hasGarbledText,
@@ -183,4 +186,27 @@ test('자막 가져오기는 파이썬 UTF-8 출력을 강제하고, 분석 3덩
   assert.match(src, /PYTHONIOENCODING: 'utf-8'/);
   assert.match(src, /Promise\.allSettled\(\[\s*runChunk/, '분석 3덩어리는 allSettled로 모두 끝난 뒤 넘어가야 임시 폴더가 잠기지 않는다');
   assert.doesNotMatch(src, /Promise\.all\(\[\s*runChunk/);
+});
+
+test('조사탭 출처 표시의 형식이 길이보다 우선한다(3분 이하 가로 영상 오판 방지)', () => {
+  assert.equal(resolveIsShort(126, '조사탭-롱폼-키워드'), false);
+  assert.equal(resolveIsShort(600, '조사탭-쇼츠-최근'), true);
+  assert.equal(resolveIsShort(126, '스튜디오조사'), true);
+  assert.equal(resolveIsShort(600, ''), false);
+});
+
+test('조사탭 스튜디오 배수가 우리 계산 배수보다 우선하고, 계산값은 비교용으로 남는다', () => {
+  const r = applyStudioRatio({outlierRatio: 18.63, ratioStatus: 'ok'}, 100);
+  assert.equal(r.outlierRatio, 100);
+  assert.equal(r.computedRatio, 18.63);
+  assert.equal(r.ratioSource, '유튜브 스튜디오');
+  assert.equal(r.studioCapped, true);
+  assert.deepEqual(applyStudioRatio({outlierRatio: 2}, null), {outlierRatio: 2, ratioSource: '우리 계산'});
+  assert.equal(applyStudioRatio(null, null), null);
+});
+
+test('수집 경로 표시: 조사탭·API·이관을 구분하고 여러 경로를 모두 남긴다', () => {
+  assert.deepEqual(collectedViaFromTags(['조사탭-쇼츠-최근']), ['인사이트 조사탭']);
+  assert.deepEqual(collectedViaFromTags(['']), ['API 자동 수집']);
+  assert.deepEqual(collectedViaFromTags(['이관핵심(3배↑)', '조사탭-롱폼-키워드']), ['옛 수집 이관', '인사이트 조사탭']);
 });

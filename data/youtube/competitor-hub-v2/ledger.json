@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T16:48:36.957Z",
+  "updatedAt": "2026-12-04T04:08:58.514Z",
   "entries": {
     "p_7llCpMpC0": {
       "status": "analyzed",
@@ -185,9 +185,11 @@
       "migratedFrom": "outlier-reports",
       "format": "쇼츠",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": 88.63,
+      "outlierRatio": 90.95,
       "adTier": "clean",
-      "analyzedAt": "2026-11-30T16:12:23.284Z"
+      "analyzedAt": "2026-11-30T16:12:23.284Z",
+      "studioFoldsHint": 94,
+      "lastMergedAt": "2026-12-04T03:59:36.504Z"
     },
     "G5unshk12zk": {
       "status": "analyzed",
@@ -221,9 +223,11 @@
       "migratedFrom": "outlier-reports",
       "format": "롱폼",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": 80.37,
+      "outlierRatio": 84.59,
       "adTier": "clean",
-      "analyzedAt": "2026-11-17T09:15:57.383Z"
+      "analyzedAt": "2026-11-17T09:15:57.383Z",
+      "studioFoldsHint": 100,
+      "lastMergedAt": "2026-12-04T03:36:35.886Z"
     },
     "jeMIRXw-OT8": {
       "status": "analyzed",
@@ -436,73 +440,332 @@
       "outlierRatio": 134.34,
       "adTier": "clean",
       "analyzedAt": "2026-11-15T05:25:06.630Z"
-    }
-  },
-  "channelDefense": {
-    "UCV10iJPWgMrwnbyImNftcAA": {
-      "channelId": "UCV10iJPWgMrwnbyImNftcAA",
-      "channelTitle": "조밥잉글리쉬",
-      "consecutiveUnderperformed": 0,
-      "rankPenalty": 0,
-      "lastUnderperformedAt": null,
-      "dipExemptCount": 0,
-      "restoredReason": null,
-      "history": [
-        {
-          "videoId": "Ng6amm9qFrI",
-          "category": "true_winner",
-          "action": "정상/우대 복구",
-          "at": "2026-11-18T11:00:35Z"
-        }
-      ],
-      "updatedAt": "2026-12-03T16:48:36.957Z"
     },
-    "UCR8fzJ6zX3HeC2n-agUtyzg": {
-      "channelId": "UCR8fzJ6zX3HeC2n-agUtyzg",
-      "channelTitle": "다니엘 잉글리시 클럽! 다잉클!",
-      "consecutiveUnderperformed": 0,
-      "rankPenalty": 0,
-      "lastUnderperformedAt": null,
-      "dipExemptCount": 0,
-      "restoredReason": null,
-      "history": [
-        {
-          "videoId": "Ng6amm9qFrI",
-          "category": "true_winner",
-          "action": "정상/우대 복구",
-          "at": "2026-11-18T11:00:35Z"
-        }
-      ],
-      "updatedAt": "2026-12-03T16:48:36.957Z"
+    "ehPYQ0o0Xuc": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-롱폼-키워드",
+      "studioFoldsHint": 100,
+      "matchedKeyword": "",
+      "outlierRatio": 18.63,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-04T03:36:35.886Z"
     },
-    "UCE7K7KI2DVAUxleiclgFukA": {
-      "channelId": "UCE7K7KI2DVAUxleiclgFukA",
-      "channelTitle": "렉스쌤의 왕초보영어훈련소",
-      "consecutiveUnderperformed": 0,
-      "rankPenalty": 0,
-      "lastUnderperformedAt": null,
-      "dipExemptCount": 0,
-      "restoredReason": null,
-      "history": [
-        {
-          "videoId": "Ng6amm9qFrI",
-          "category": "true_winner",
-          "action": "정상/우대 복구",
-          "at": "2026-11-18T11:00:35Z"
-        }
-      ],
-      "updatedAt": "2026-12-03T16:48:36.957Z"
-    }
-  },
-  "outcomeFeedbackSummary": {
-    "updatedAt": "2026-12-03T16:48:36.957Z",
-    "recordedCount": 23,
-    "counts": {
-      "record_only": 12,
-      "underperformed_rest": 6,
-      "true_winner": 4,
-      "topic_worked_fix_content": 1,
-      "pending": 13
+    "9PwrRn-rOQc": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-키워드",
+      "studioFoldsHint": 62,
+      "matchedKeyword": "",
+      "outlierRatio": 22.26,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-04T03:36:35.886Z"
+    },
+    "Cut19wiY-dA": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-키워드",
+      "studioFoldsHint": 61,
+      "matchedKeyword": "",
+      "outlierRatio": 43.37,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-04T03:36:35.886Z"
+    },
+    "YazFSmDW66w": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-키워드",
+      "studioFoldsHint": 46,
+      "matchedKeyword": "",
+      "outlierRatio": 86.5,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-04T03:36:35.886Z"
+    },
+    "igCOzyiz4QA": {
+      "status": "excluded-non-edu",
+      "format": "롱폼",
+      "reason": "성인 영어 소리 교육이 아닌 예능·아이돌·클립 추정",
+      "checkedAt": "2026-12-04T03:36:35.886Z"
+    },
+    "yiWRwsNfYpc": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-키워드",
+      "studioFoldsHint": 2,
+      "matchedKeyword": "",
+      "outlierRatio": 2.37,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-04T03:36:35.886Z"
+    },
+    "rMs96hC4okc": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-실적우수",
+      "studioFoldsHint": 100,
+      "matchedKeyword": "",
+      "outlierRatio": 35.17,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-04T03:44:03.400Z"
+    },
+    "hrEhKW77p2A": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-실적우수",
+      "studioFoldsHint": 99,
+      "matchedKeyword": "",
+      "outlierRatio": 86.68,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-04T03:44:03.400Z"
+    },
+    "F4-sB6FJWsg": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-실적우수",
+      "studioFoldsHint": 53,
+      "matchedKeyword": "",
+      "outlierRatio": 47.64,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-04T03:44:03.400Z"
+    },
+    "YuAtwyulLjo": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-실적우수",
+      "studioFoldsHint": 38,
+      "matchedKeyword": "",
+      "outlierRatio": 28.79,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-04T03:44:03.400Z"
+    },
+    "zR8ZShoP4JY": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-실적우수",
+      "studioFoldsHint": 38,
+      "matchedKeyword": "",
+      "outlierRatio": null,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-04T03:44:03.400Z"
+    },
+    "aIF0l4RD6F8": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-실적우수",
+      "studioFoldsHint": 2,
+      "matchedKeyword": "",
+      "outlierRatio": 2.28,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-04T03:44:03.400Z",
+      "lastMergedAt": "2026-12-04T03:53:00.210Z"
+    },
+    "3TTp0OqLizo": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-실적우수",
+      "studioFoldsHint": 2,
+      "matchedKeyword": "",
+      "outlierRatio": 3.07,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-04T03:44:03.400Z"
+    },
+    "2rcJGw1HYvE": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-최근",
+      "studioFoldsHint": 28,
+      "matchedKeyword": "",
+      "outlierRatio": 25.86,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-04T03:53:00.210Z"
+    },
+    "qUcIUFaD62U": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-최근",
+      "studioFoldsHint": 12,
+      "matchedKeyword": "",
+      "outlierRatio": 6.58,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-04T03:53:00.210Z"
+    },
+    "41PceUBP59I": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-최근",
+      "studioFoldsHint": 10,
+      "matchedKeyword": "",
+      "outlierRatio": 5.67,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-04T03:53:00.210Z"
+    },
+    "ofBe4GV_8fY": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-최근",
+      "studioFoldsHint": 9,
+      "matchedKeyword": "",
+      "outlierRatio": 7.3,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-04T03:53:00.210Z"
+    },
+    "nXPGqf8ePNc": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-최근",
+      "studioFoldsHint": 8,
+      "matchedKeyword": "",
+      "outlierRatio": null,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-04T03:53:00.210Z"
+    },
+    "y2XGKlOuyuI": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-키워드",
+      "studioFoldsHint": 100,
+      "matchedKeyword": "",
+      "outlierRatio": 332.63,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-04T03:59:36.504Z"
+    },
+    "7pAkiYRYr0E": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-키워드",
+      "studioFoldsHint": 95,
+      "matchedKeyword": "",
+      "outlierRatio": 215.42,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-04T03:59:36.504Z"
+    },
+    "E3t-Cmw5Eqw": {
+      "status": "excluded-non-edu",
+      "format": "쇼츠",
+      "reason": "성인 영어 소리 교육이 아닌 예능·아이돌·클립 추정",
+      "checkedAt": "2026-12-04T03:59:36.504Z"
+    },
+    "zVR4N7YRWQU": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-키워드",
+      "studioFoldsHint": 2,
+      "matchedKeyword": "",
+      "outlierRatio": 20.54,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-04T03:59:36.504Z"
+    },
+    "BdnmaOIBvGc": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-키워드",
+      "studioFoldsHint": 2,
+      "matchedKeyword": "",
+      "outlierRatio": null,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-04T03:59:36.504Z"
+    },
+    "es5xumKgq50": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-실적우수",
+      "studioFoldsHint": 100,
+      "matchedKeyword": "",
+      "outlierRatio": 64.68,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-04T04:03:27.858Z",
+      "lastMergedAt": "2026-12-04T04:08:58.514Z"
+    },
+    "nNWyHFkw1-4": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-실적우수",
+      "studioFoldsHint": 100,
+      "matchedKeyword": "",
+      "outlierRatio": 375.82,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-04T04:03:27.858Z"
+    },
+    "z0hOckehL3A": {
+      "status": "excluded-non-edu",
+      "format": "쇼츠",
+      "reason": "성인 영어 소리 교육이 아닌 예능·아이돌·클립 추정",
+      "checkedAt": "2026-12-04T04:03:27.858Z"
+    },
+    "RSgWzVVq_BQ": {
+      "status": "excluded-non-edu",
+      "format": "쇼츠",
+      "reason": "성인 영어 소리 교육이 아닌 예능·아이돌·클립 추정",
+      "checkedAt": "2026-12-04T04:03:27.858Z"
+    },
+    "r2vy-uBtFRo": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-실적우수",
+      "studioFoldsHint": 100,
+      "matchedKeyword": "",
+      "outlierRatio": 745.24,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-04T04:03:27.858Z"
+    },
+    "K2O12X8oxcQ": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-실적우수",
+      "studioFoldsHint": 3,
+      "matchedKeyword": "",
+      "outlierRatio": 2.09,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-04T04:03:27.858Z"
+    },
+    "DW_r4MQdT0U": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-실적우수",
+      "studioFoldsHint": 2,
+      "matchedKeyword": "",
+      "outlierRatio": null,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-04T04:03:27.858Z"
+    },
+    "95UybYiBX_o": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-최근",
+      "studioFoldsHint": 76,
+      "matchedKeyword": "",
+      "outlierRatio": 76,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-04T04:08:58.514Z"
+    },
+    "S0344iFB45k": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-최근",
+      "studioFoldsHint": 69,
+      "matchedKeyword": "",
+      "outlierRatio": 69,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-04T04:08:58.514Z"
+    },
+    "HMxDkDWD0HA": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-최근",
+      "studioFoldsHint": 2,
+      "matchedKeyword": "",
+      "outlierRatio": 2,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-04T04:08:58.514Z"
+    },
+    "neNPs3AmEeg": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-최근",
+      "studioFoldsHint": 2,
+      "matchedKeyword": "",
+      "outlierRatio": 2,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-04T04:08:58.514Z"
     }
   }
 }

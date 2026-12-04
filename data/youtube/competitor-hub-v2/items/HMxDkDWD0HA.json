@@ -1,0 +1,224 @@
+{
+  "videoId": "HMxDkDWD0HA",
+  "matchedKeyword": "",
+  "sourceTag": "조사탭-쇼츠-최근",
+  "studioFoldsHint": 2,
+  "format": "쇼츠",
+  "title": "원어민이 매일 쓰는 영어패턴#~다 했어 는 영어로? #영어회화가 쑥쑥 느는 마법의 패턴# 영어회화 #shorts",
+  "channelId": "UC1bxKAQhLo6jHyEuEoOAd9Q",
+  "channelTitle": "콩나물영어",
+  "publishedAt": "2026-11-06T02:44:04Z",
+  "durationSec": 87,
+  "stats": {
+    "viewCount": 38067,
+    "likeCount": 441,
+    "commentCount": 11
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-04T04:08:58.514Z",
+    "outlierRatio": 2,
+    "ratioDenominator": 37488,
+    "ratioPeerCount": 17,
+    "ratioStatus": "ok",
+    "ratioReason": null,
+    "ratioSource": "유튜브 스튜디오",
+    "computedRatio": 1.02
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 10,
+    "keptCount": 6,
+    "droppedByRule": {
+      "ownerOrLink": 0,
+      "praiseOrEmoji": 0,
+      "commercialInquiry": 0,
+      "techComplaint": 0,
+      "tooShort": 4
+    }
+  },
+  "quoteVerification": {
+    "total": 35,
+    "verified": 35,
+    "dropped": 0,
+    "passRate": 100
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "원어민 일상 빈도 강조 + 구체적 한국어 표현 질문형 훅 + 효능 과장 카피(# 구분자 활용)",
+        "why": "'원어민이 매일 쓰는'으로 실용성과 학습 시급성을 자극하고, '~다 했어 는 영어로?'라는 구체적인 한국어 발화를 제시해 즉답하지 못하는 순간의 호기심 공백(curiosity gap)을 유발하며, '쑥쑥 느는 마법의 패턴'으로 빠르고 쉬운 성취감을 기대하게 만들어 쇼츠 시청을 유도한다.",
+        "quote": "원어민이 매일 쓰는 영어패턴#~다 했어 는 영어로? #영어회화가 쑥쑥 느는 마법의 패턴# 영어회화 #shorts"
+      },
+      "descriptionPattern": {
+        "structure": "본문 설명 없이 2줄의 '#' 문구로만 구성된 초간단 태그형 구조로, 첫째 줄에 포맷 태그(#shorts)를 두고 둘째 줄에 난이도·주제 키워드와 강사 경력 기반 홍보 문구를 '#' 기호로 연결함(띄어쓰기가 포함되어 실제 해시태그보다는 문구 구분자 역할 겸용).",
+        "tags": [
+          "#shorts",
+          "#기초 생활 영어회화",
+          "#15년차 영어강사가 엄선한 영어회화를 쑥쑥 늘려주는 마법의 영어패턴!"
+        ],
+        "quote": "#shorts #기초 생활 영어회화 #15년차 영어강사가 엄선한 영어회화를 쑥쑥 늘려주는 마법의 영어패턴!"
+      },
+      "synergy": "제목의 핵심 키워드인 '영어회화가 쑥쑥 느는 마법의 패턴'을 설명란에서도 '마법의 영어패턴!'으로 반복해 학습 효능 메시지를 각인시키며, 설명란에 '기초 생활 영어회화'와 '15년차 영어강사가 엄선한'이라는 타깃·권위 정보를 보태 제목의 질문형 훅에 전문성과 신뢰도를 더한다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "채널 소개 직후 '원어민들이 생활속에서 매일 쓰는 마법 영어 패턴'이라는 실용성과 호기심을 자극하는 표현으로 초반 시선을 붙잡는 훅",
+        "quote": "안녕하세요. 콩나물 영어입니다. 원어민들이 생활속에서 매일 쓰는 마법 영어 패턴 공부해보게요."
+      },
+      "curiosityOpenClose": {
+        "what": "일상 한국어 문장을 영어로 묻는 질문으로 호기심을 연 뒤 곧바로 핵심 패턴(I'm done)을 제시해 궁금증을 해소하는 구조",
+        "quote": "나 뭐뭐 다 했어. 영어로 어떻게 말하면 될까요? I'm done 이라는 패턴을 사용해서 표현하실 수 있습니다."
+      },
+      "causality": {
+        "what": "동사 원형(clean)이 'I'm done' 뒤에 결합해 '-ing' 형태(cleaning)로 바뀌는 문법적·형태적 인과 관계를 설명",
+        "quote": "청소하다는 clean 니까 ing를 붙여서 I'm done cleaning 라고 말씀하시면 되죠."
+      },
+      "openLoops": [
+        {
+          "what": "핵심 패턴 공개 전 시청자에게 먼저 번역을 떠올리게 하는 첫 번째 질문형 오픈 루프",
+          "quote": "나 뭐뭐 다 했어. 영어로 어떻게 말하면 될까요?"
+        },
+        {
+          "what": "첫 번째 예문에서 답을 바로 주지 않고 발화를 요구하며 기대감을 거는 오픈 루프",
+          "quote": "짐 다 쌌어. 영어로 어떻게 하면 될까요? 말씀해 보세요."
+        },
+        {
+          "what": "두 번째 예문 제시 직후 시청자가 직접 문장을 완성해 보도록 비워 두는 오픈 루프",
+          "quote": "2번 나 청소 다 했어. 말씀해 보세요."
+        },
+        {
+          "what": "마지막 세 번째 예문에서도 정답 제시 전 스스로 말해 보도록 유도하는 오픈 루프",
+          "quote": "마지막 나 공부 다 했어. 말씀해 보세요."
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "패턴 개념 설명에서 첫 번째 실생활 상황 예문('짐 다 쌌어')으로 전환",
+          "quote": "짐 다 쌌어. 영어로 어떻게 하면 될까요? 말씀해 보세요."
+        },
+        {
+          "what": "번호 표지('2번')를 사용해 새로운 동사 변주('청소하다')로 흐름을 전환",
+          "quote": "2번 나 청소 다 했어. 말씀해 보세요."
+        },
+        {
+          "what": "'마지막'이라는 순번 표지로 최종 예문('공부하다')으로 변주하며 마무리를 예고",
+          "quote": "마지막 나 공부 다 했어. 말씀해 보세요."
+        },
+        {
+          "what": "개별 예문 풀이 흐름에서 최종 발음 훈련 및 마무리 구간으로 전환",
+          "quote": "이 문장까지 발음 연습해 볼게요."
+        }
+      ],
+      "viewerActions": [
+        {
+          "what": "시청자가 머릿속으로만 보지 않고 직접 소리 내어 영작해 보도록 발화 유도",
+          "quote": "말씀해 보세요."
+        },
+        {
+          "what": "정답 확인 후 원어민 패턴의 리듬을 입에 익히도록 섀도잉 발음 따라하기 유도",
+          "quote": "발음 따라해보세요."
+        },
+        {
+          "what": "마지막 예문까지 빠뜨리지 않고 소리 내어 연습하도록 행동 참여 유도",
+          "quote": "이 문장까지 발음 연습해 볼게요."
+        },
+        {
+          "what": "영상 종료 시점에 채널명('콩나물 영어') 유튜브 검색을 직접 요청하는 행동 유도(CTA)",
+          "quote": "영어 회화 실력을 쑥쑥 늘리고 싶다면 유튜브에 콩나물 영어를 검색해보세요."
+        }
+      ],
+      "evidenceOrAnalogy": {
+        "what": "실제 원어민의 매일 사용 빈도를 근거로 제시하면서 학습 패턴을 '마법 영어 패턴'에 비유해 효용감을 강조",
+        "quote": "원어민들이 생활속에서 매일 쓰는 마법 영어 패턴"
+      },
+      "speechAndPacing": {
+        "what": "부드러운 경어체 안내 뒤 한국어 뜻과 영어 예문을 2회 연속 반복 배치해 따라 말하기 좋은 호흡과 리듬을 형성",
+        "quote": "발음 따라해보세요. 나 짐 다 쌌어. I'm done packing. I'm done packing."
+      },
+      "endingPayoff": {
+        "what": "초반 채널 인사('콩나물 영어')를 회화 실력 향상이라는 학습 가치와 함께 마지막 채널 검색 유도로 회수",
+        "quote": "영어 회화 실력을 쑥쑥 늘리고 싶다면 유튜브에 콩나물 영어를 검색해보세요."
+      }
+    },
+    "comments": {
+      "resonated": [
+        {
+          "point": "핵심 패턴 'I'm done + -ing' 3종 예문(packing, cleaning, studying)을 한국어 뜻과 함께 반복 필사하며 즉각 연습함",
+          "quote": "I'm done. 나~ 다 했어. 나 짐 다 쌌어. I'm done packing. 청소 다 했어. I'm done cleaning. 공부 다 했어. I'm done studying."
+        },
+        {
+          "point": "영상의 핵심 예문 3문장을 영어로 깔끔하게 따라 적으며 복습에 적극 참여함(최다 좋아요)",
+          "quote": "I'm done packing. I'm done cleaning. I'm done studying."
+        },
+        {
+          "point": "이모지와 함께 가볍고 즐겁게 문장을 따라 쓰며 학습에 호응함",
+          "quote": "나 짐 다 쌌어 i’m done packibg😊 i’m done cleaning😊"
+        },
+        {
+          "point": "한국어 상황 설명과 영어 문장을 짝지어 정리하며 패턴을 체화함",
+          "quote": "짐 다 쌌어. I'm done packing. 나 청소 다 했어. I'm done cleaning. 나 공부 다 했어. I'm done studying."
+        }
+      ],
+      "painPoints": [
+        {
+          "pain": "배운 'I'm done + 동명사(-ing)' 구조를 일반 명사(my homework)에 그대로 붙여 써도 되는지 헷갈리며 철자·아포스트로피 오류도 동반됨",
+          "quote": "Im done my homewrk 맞나요"
+        },
+        {
+          "pain": "cleaning을 clearing으로 혼동해 적는 등 유사 철자 어휘 및 문장부호 띄어쓰기에서 실수가 발생함",
+          "quote": "I am done packing.i am done clearing .I am done studying."
+        },
+        {
+          "pain": "packing을 packibg으로 오타 내는 등 영어 철자 입력 시 잦은 오탈자가 나타남",
+          "quote": "나 짐 다 쌌어 i’m done packibg😊 i’m done cleaning😊"
+        }
+      ],
+      "unanswered": [
+        {
+          "question": "'I'm done' 뒤에 -ing나 전치사(with) 없이 바로 명사(my homework)를 붙여도 문법적으로 맞는지 여부",
+          "quote": "Im done my homewrk 맞나요"
+        }
+      ],
+      "rawVocabulary": [
+        {
+          "word": "나~ 다 했어",
+          "quote": "I'm done. 나~ 다 했어. 나 짐 다 쌌어. I'm done packing. 청소 다 했어. I'm done cleaning. 공부 다 했어. I'm done studying."
+        },
+        {
+          "word": "나 짐 다 쌌어 / 청소 다 했어 / 공부 다 했어",
+          "quote": "짐 다 쌌어. I'm done packing. 나 청소 다 했어. I'm done cleaning. 나 공부 다 했어. I'm done studying."
+        },
+        {
+          "word": "packibg",
+          "quote": "나 짐 다 쌌어 i’m done packibg😊 i’m done cleaning😊"
+        },
+        {
+          "word": "clearing",
+          "quote": "I am done packing.i am done clearing .I am done studying."
+        },
+        {
+          "word": "Im done my homewrk",
+          "quote": "Im done my homewrk 맞나요"
+        }
+      ],
+      "sceneToCommentLinks": [
+        {
+          "cause": "영상에서 'I'm done.'('나~ 다 했어')과 함께 packing·cleaning·studying 3가지 -ing 예문을 제시한 설명",
+          "reaction": "다수의 시청자가 댓글창을 연습장처럼 활용해 한영 문장을 그대로 받아쓰며 복습함",
+          "quote": "I'm done. 나~ 다 했어. 나 짐 다 쌌어. I'm done packing. 청소 다 했어. I'm done cleaning. 공부 다 했어. I'm done studying."
+        },
+        {
+          "cause": "영상의 'I'm done + -ing' 패턴 연습 흐름",
+          "reaction": "시청자가 자신의 일상 소재('숙제')로 응용 문장을 직접 만들어 보며 정오 확인을 질문함",
+          "quote": "Im done my homewrk 맞나요"
+        }
+      ]
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-04T04:08:58.514Z",
+  "collectedVia": [
+    "인사이트 조사탭"
+  ]
+}

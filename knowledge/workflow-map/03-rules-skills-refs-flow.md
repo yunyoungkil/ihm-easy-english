@@ -1,7 +1,7 @@
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
 # 03. 규칙 · 스킬 · 외부 참고자료 연결 지도
 
-> 갱신: 2026-12-04 18:34 KST · 참고자료 총 6개 (연결 2 · 메모함 대기 1 · 미연결 3) · [큰 그림으로 돌아가기](README.md)
+> 갱신: 2026-12-04 20:05 KST · 참고자료 총 6개 (연결 2 · 메모함 대기 1 · 미연결 3) · [큰 그림으로 돌아가기](README.md)
 
 ```mermaid
 flowchart LR
@@ -47,6 +47,8 @@ flowchart LR
   classDef reviewOk fill:#f0fff4,stroke:#2f855a,color:#1a202c,stroke-width:1.5px
   classDef stale fill:#fffaf0,stroke:#dd6b20,color:#7b341e,stroke-width:2.5px
   classDef broken fill:#fff5f5,stroke:#c53030,color:#742a2a,stroke-width:3px
+  classDef waiting fill:#f5f3ff,stroke:#7c3aed,color:#4c1d95,stroke-width:2.5px
+  classDef otherLoop fill:#f1f5f9,stroke:#94a3b8,color:#64748b,stroke-dasharray:4 3
   class R_AGENTS,SK_PLAN,SK_SLOP,SK_BLIND,SK_PUB,SK_SETTLE,SK_WIKI,T_Y2,T_Y3R,T_Y5,T_Y6,T_B2R,T_SR stepOk
   class REF_0 reviewOk
   class REF_1 reviewOk

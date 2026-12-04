@@ -76,6 +76,7 @@
 
 ## 3. 영역별 지도 (필요한 1장만 꺼내 읽기)
 
+- **워크플로우·데이터 고장 진단과 흐름 찾기 (먼저 여기)**: [`knowledge/workflow-map/ai-summary.md`](knowledge/workflow-map/ai-summary.md) — 맨 위 '지금 고칠 곳'(누가 할 일·고칠 파일·오류 원문)만 읽고, 단계는 `### Y1`, 루프는 `### 루프 · 유튜브 영상 루프`처럼 이름으로 찾아 그 절(정책·규칙·반영된 결정·데이터·앞뒤 단계)만 읽는다. 통째로 읽지 않는다. 루프 정의는 `scripts/workflow-map.mjs`의 `WORKFLOW_LOOPS` 하나. 사람용 화면은 대시보드 연결 지도.
 - **유튜브 운영 전체**: [`knowledge/youtube-operations.md`](knowledge/youtube-operations.md) · 상태/할 일 [`knowledge/now.md`](knowledge/now.md) · 전체 목차 [`knowledge/index.md`](knowledge/index.md)
 - **비교 시트 제작**: [`knowledge/playbooks/comparison-sheet-playbook.md`](knowledge/playbooks/comparison-sheet-playbook.md) (행별 `origin`·`appliedTo`, `clickWhy`, `craft`, `blindReview` 필수)
 - **블로그 운영 전체**: [`knowledge/playbooks/blog-operations.md`](knowledge/playbooks/blog-operations.md) (공통 안전선만 유튜브와 공유, 규칙 완전 분리)

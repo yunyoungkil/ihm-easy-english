@@ -7,10 +7,26 @@ import test from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {auditGovernance} from '../lint-knowledge.mjs';
 import {
+  CROSS_LOOP_LINKS,
+  DAILY_LOOP_STEPS,
+  DF_VIEWS,
+  MODE_KINDS,
+  WORKFLOW_LOOPS,
   WORKFLOW_STAGES,
+  renderDataFlowMermaid,
+  renderDataFlowOverviewMermaid,
+  renderLoopMermaid,
+  renderReadme,
+  stageNeighbors,
   auditDiscussionPropagation,
+  buildDataFlowModel,
+  buildFixList,
   collectAppliedDiscussionUpdates,
+  collectKnownPaths,
   evaluateWorkflowState,
+  explainError,
+  makePathMatcher,
+  summarizeLoopFailures,
   generateWorkflowMaps,
   renderAiSummary,
   renderMermaidBlogCommunity,
@@ -60,7 +76,7 @@ test('evaluateWorkflowState: 모든 요소가 정상일 때 23개 단계 모두 
   assert.equal(state.issues.length, 0);
 });
 
-test('evaluateWorkflowState: 파일 누락·블로그 멈춤·거버넌스 차단은 broken, 지연·대기열 부족은 stale로 판정한다', () => {
+test('evaluateWorkflowState: 파일 누락·거버넌스 차단은 broken, 블로그 멈춤·커뮤니티 승인은 대표님 확인 대기(waiting), 지연·대기열 부족은 stale로 판정한다', () => {
   const paths = allDeclaredPaths();
   paths.delete('scripts/check-banned-terms.mjs');
 
@@ -87,11 +103,17 @@ test('evaluateWorkflowState: 파일 누락·블로그 멈춤·거버넌스 차�
   assert.equal(state.stageStates.get('Y3_REVIEW').status, 'broken');
   assert.equal(state.stageStates.get('Y4_REVIEW').status, 'broken');
   assert.equal(state.stageStates.get('Y1').status, 'broken');
-  assert.equal(state.stageStates.get('B3').status, 'broken');
-  assert.equal(state.stageStates.get('B4_REVIEW').status, 'broken');
+  // 멈춤·승인 대기는 고장이 아니라 대표님 확인을 기다리는 상태(2026-12-04): 점검 지연(stale)보다 순위가 높다
+  assert.equal(state.stageStates.get('B3').status, 'waiting');
+  assert.equal(state.stageStates.get('B4_REVIEW').status, 'waiting');
   assert.equal(state.stageStates.get('B1').status, 'stale');
-  assert.equal(state.stageStates.get('C1_REVIEW').status, 'stale');
+  assert.equal(state.stageStates.get('C1_REVIEW').status, 'waiting');
   assert.equal(state.stageStates.get('S_REVIEW').status, 'broken');
+  assert.equal(state.counts.stagesWaiting, 3);
+  assert.equal(state.stageStates.get('B3').items[0].who, '대표님');
+  assert.equal(state.stageStates.get('B3').items[0].fix, 'data/blog/tech-paused.json');
+  assert.ok(state.stageStates.get('B4_REVIEW').items.some((it) => it.status === 'stale' && it.who === 'AI'), '멈춤과 별개로 주간 점검 지연은 AI 할 일로 남는다');
+  assert.equal(state.stageStates.get('Y3_REVIEW').items[0].fix, 'scripts/check-banned-terms.mjs', '없는 파일은 고칠 곳으로 그 경로를 단다');
   assert.deepEqual(state.dataMapAudit.missingInMap, ['unlisted.json']);
   assert.deepEqual(state.dataMapAudit.unusedGrade, ['unused.json(표시만)']);
   assert.equal(state.counts.refsPending, 1);
@@ -160,7 +182,39 @@ test('머메이드·마크맵·AI 요약 렌더러가 필수 구조와 안전 �
   assert.ok(synMm.split('\n').every((l) => l.length <= 200), '시너지 마인드맵 한 줄이 200자를 넘지 않는다');
   assert.ok(mm.includes('## 🔴 미연결·주의 구역'));
   assert.ok(!ai.includes('```mermaid'), 'AI 요약에는 머메이드 코드 펜스가 없다');
-  assert.ok(ai.includes('[broken] B3'));
+  // AI 진입점: 맨 위 '지금 고칠 곳' → 누가 할 일인지 → 단계 주소(### 코드)로 찾기
+  assert.ok(ai.indexOf('## 지금 고칠 곳') < ai.indexOf('## 단계별 상세'), '고칠 곳이 맨 위에 온다');
+  assert.ok(ai.includes('### ⏸️ 대표님 확인 대기'));
+  assert.ok(ai.split('\n').some((l) => l.startsWith('- B3 ') && l.includes('[대표님]') && l.includes('`data/blog/tech-paused.json`')), 'B3 멈춤이 대표님 할 일과 고칠 파일로 나온다');
+  for (const stage of WORKFLOW_STAGES) {
+    assert.ok(ai.includes(`\n### ${stage.code} `), `AI 진입점에 단계 주소(### ${stage.code}) 누락`);
+  }
+  // 루프 찾아가기: AI는 '### 루프 · 이름', 대표님은 같은 이름의 버튼·가지·묶음으로 찾는다
+  for (const lp of WORKFLOW_LOOPS) {
+    assert.ok(ai.includes(`\n### 루프 · ${lp.label}\n`), `AI 진입점에 루프 제목 누락: ${lp.label}`);
+    assert.ok(mm.includes(`## 🔁 ${lp.label} (`), `마인드맵 가지 제목이 루프 이름이 아님: ${lp.label}`);
+    assert.ok(viewer.includes(`🔁 ${lp.label}</button>`), `데이터 흐름 보기 버튼이 루프 이름이 아님: ${lp.label}`);
+    assert.ok(overview.includes(`["🔁 ${lp.label}"]`), `00 순서도 묶음 이름이 루프 이름이 아님: ${lp.label}`);
+  }
+  assert.ok(ai.includes('\n### 루프 · 매일 자동 루프 (새벽 1시)\n'));
+  const ytLoop = ai.slice(ai.indexOf('### 루프 · 유튜브 영상 루프'));
+  const loopOrder = ytLoop.split('\n').find((l) => l.startsWith('- 순서:'));
+  assert.ok(loopOrder && loopOrder.includes('Y3-검수') && !loopOrder.includes('Y3_REVIEW'), '루프 순서도 제목과 같은 단계 주소를 쓴다');
+  assert.ok(ytLoop.split('\n').some((l) => l.startsWith('- 다른 루프로 나감:') && l.includes('Y5→E1') && l.includes('[영어 블로그 루프]')), '루프 사이 연결은 가는 루프 이름까지 적는다');
+  const y6 = ai.slice(ai.indexOf('\n### Y6 '));
+  assert.ok(y6.split('\n').some((l) => l.startsWith('- 루프 위치:') && l.includes('유튜브 영상 루프') && l.includes('다음: Y2')), '단계 절에 속한 루프와 앞·뒤가 있다');
+  assert.ok(y6.split('\n').some((l) => l.startsWith('- 매일 새벽 루프가 하는 이 단계 일:') && l.includes('sheetOutcomes')), '단계 절에 그 단계 일을 하는 매일 루프 단계가 있다');
+  assert.ok(mm.includes('## ⏰ 매일 자동 루프'), '마인드맵에 매일 자동 루프 가지가 있다');
+  assert.ok(!bc.includes('복습 링크 공유'), '코드·규칙에 없는 "영어 블로그 → 커뮤니티" 연결을 그리지 않는다');
+  assert.ok(bc.includes('REF_Y5') && bc.includes('3초 퀴즈 후보 자동 등록'), '다른 루프 단계는 회색 참고 상자로 그린다');
+  assert.ok(yt.includes('REF_E1') && yt.includes('class REF_E1 otherLoop'));
+  const readme = renderReadme(state);
+  assert.ok(readme.includes('## 3. 루프 목록') && readme.includes('| ⏰ 매일 자동 루프 |'));
+  assert.ok(ai.includes('## 매일 자동 루프') && ai.includes('## 데이터 대장'));
+  for (const token of ['todo-strip', 'data-todo="broken"', 'data-todo="waiting"', 'window.dfShow', 'window.showTodo', 'id="net-view"', 'df-loop']) {
+    assert.ok(viewer.includes(token), `viewer.html 할 일 띠·서랍·관계망 요소 누락: ${token}`);
+  }
+  assert.ok(!/<button[^>]*>[^<]*(축소|원래 크기|확대)[^<]*<\/button>/.test(viewer), '그림 확대·축소는 버튼이 아니라 마우스로 한다');
   for (const token of ['panel-discussion', 'panel-synergy', 'renderFriendlyJson', '원본 JSON 보기', '쉽게 보기', 'E1', 'E2-검수', 'disc-linker', 'disc-decisions-box', 'cmt-btn', '/api/workflow-map/comment', '/api/workflow-map/apply']) {
     assert.ok(viewer.includes(token), `viewer.html 필수 요소 누락: ${token}`);
   }
@@ -168,8 +222,10 @@ test('머메이드·마크맵·AI 요약 렌더러가 필수 구조와 안전 �
 
 test('실제 저장소에서 generateWorkflowMaps 실행 후 auditGovernance(wiki:lint)가 통과한다', async () => {
   const result = await generateWorkflowMaps(projectDir, {now: new Date()});
-  assert.equal(result.filesWritten.length, 10);
+  assert.equal(result.filesWritten.length, 9);
   assert.ok(result.filesWritten.includes('knowledge/workflow-map/04-research-synergy-flow.md'));
+  assert.ok(result.filesWritten.includes('knowledge/workflow-map/ai-summary.md'));
+  assert.ok(!result.filesWritten.some((p) => p.endsWith('05-data-flow.md')), '데이터 흐름 문서는 AI 진입점(ai-summary.md)에 합쳤다');
   assert.ok(result.filesWritten.includes('knowledge/workflow-map/viewer.html'));
   for (const rel of result.filesWritten) {
     assert.ok(existsSync(join(projectDir, rel)), `생성 파일 없음: ${rel}`);
@@ -285,4 +341,248 @@ test('viewer.html: 새 기둥 1·2 JSON 쉽게 보기 연결 및 인라인 스�
     if (!code) continue;
     new Function(code);
   }
+});
+
+// ── 2026-12-04 지도 전면 정비: 매일 루프 결과·쓰는 곳 증거·할 일 목록 ──
+
+/** 모든 지도 파일이 있고 1시간 전에 갱신된 것처럼 만든 상태(매일 루프 결과는 인자로). */
+function flowState({now = new Date('2026-12-04T10:00:00Z'), ageHours = 1, dailyLoop = null, loopProblems = [], blogStatus = {}, discussions = []} = {}) {
+  const all = new Set(collectKnownPaths());
+  const state = evaluateWorkflowState({
+    now,
+    existingPaths: all,
+    loopHealth: {ok: loopProblems.length === 0, problems: loopProblems},
+    governance: {ok: true, blocking: [], cleanup: {due: false}},
+    blogStatus,
+    discussions,
+    dailyLoop,
+  });
+  state.fileInfo = Object.fromEntries([...all].map((p) => [p, {exists: true, mtimeMs: now.getTime() - ageHours * 3600e3, isDir: false, empty: false}]));
+  state.usage = {};
+  return state;
+}
+
+test('DAILY_LOOP_STEPS: 지도 단계표가 실제 매일 루프(daily-loop.mjs)의 단계와 순서까지 같다', () => {
+  const src = readFileSync(join(projectDir, 'scripts', 'daily-loop.mjs'), 'utf8');
+  const keys = [...src.matchAll(/await step\('([^']+)'/g)].map((m) => m[1]);
+  assert.ok(keys.length >= 10, '매일 루프 단계를 읽지 못함');
+  assert.deepEqual(DAILY_LOOP_STEPS.map((d) => d.key), keys, '매일 루프에 단계를 넣거나 뺐으면 workflow-map.mjs의 DAILY_LOOP_STEPS도 같이 고친다');
+  for (const d of DAILY_LOOP_STEPS) {
+    assert.ok(/[가-힣]/.test(d.label), `${d.key} 단계 이름은 쉬운 한글로`);
+    assert.ok(existsSync(join(projectDir, d.script)), `${d.key} 단계 도구 없음: ${d.script}`);
+  }
+});
+
+test('지도 표기 원칙: 단계마다 누가 움직이는지(자동·AI·대표님)가 있고, 스킬·도구·규칙 이름은 한글 기능 설명(영어명)이다', () => {
+  for (const s of WORKFLOW_STAGES) {
+    assert.ok(MODE_KINDS[s.mode?.kind], `${s.id} 단계에 mode.kind(auto/ai/user) 누락`);
+    assert.ok(/[가-힣]/.test(s.mode.text || ''), `${s.id} 단계 mode.text는 한글 설명`);
+    for (const item of [...s.skills, ...s.scripts, ...s.refsAndRules, ...s.dataInputs, ...s.dataOutputs]) {
+      assert.ok(/[가-힣]/.test(item.label), `${s.id}의 "${item.label}" — 영어만 쓰지 말고 "한글 기능 설명(영어명)"으로`);
+    }
+  }
+});
+
+test('explainError·summarizeLoopFailures: 오류 원문을 쉬운 말로 바꾸고 같은 이유의 실패를 한 줄로 묶는다', () => {
+  assert.equal(explainError(''), '이유가 기록되지 않음');
+  assert.equal(explainError("EBUSY: resource busy or locked, rmdir 'C:\\tmp\\x'"), '파일·폴더를 다른 프로그램이 잡고 있어 지우거나 옮기지 못함');
+  assert.equal(explainError('스튜디오 수집이 이미 실행 중임(다른 실행이 끝난 뒤 다시)'), '스튜디오 수집이 이미 실행 중임(다른 실행이 끝난 뒤 다시)', '한글 원문은 그대로 쓴다');
+  assert.equal(explainError('Something odd happened'), '알 수 없는 오류(원문 참고)');
+
+  const busy = '스튜디오 수집이 이미 실행 중임(다른 실행이 끝난 뒤 다시)';
+  const groups = summarizeLoopFailures({steps: {
+    sync: {ok: true},
+    studioExport: {ok: false, error: busy},
+    studioFirst7d: {ok: false, error: busy},
+    pillar2Hub: {ok: false, error: 'EBUSY: resource busy'},
+  }});
+  assert.equal(groups.length, 2);
+  const studio = groups.find((g) => g.keys.includes('studioExport'));
+  assert.deepEqual(studio.keys, ['studioExport', 'studioFirst7d']);
+  assert.deepEqual(studio.scripts, ['scripts/studio-export.mjs', 'scripts/studio-first7d.mjs']);
+  assert.deepEqual(summarizeLoopFailures(null), []);
+});
+
+test('makePathMatcher: 파일 이름 경계를 지켜 비슷한 이름에 잘못 걸리지 않는다', () => {
+  const hit = makePathMatcher('data/youtube/search-console.json');
+  assert.equal(hit('readJson("data/youtube/search-console.json")'), true);
+  assert.equal(hit("join(dir, 'search-console.json')"), true);
+  assert.equal(hit("join(dir, 'english-search-console.json')"), false, 'english-search-console.json은 다른 파일');
+  const ledger = makePathMatcher('data/youtube/competitor-hub-v2/ledger.json');
+  assert.equal(ledger("join(blogDir, 'ledger.json')"), false, '흔한 이름(ledger.json)은 상위 폴더까지 맞아야 한다');
+  assert.equal(ledger("join(dataDir, 'competitor-hub-v2', 'ledger.json')"), true);
+});
+
+test('buildDataFlowModel·buildFixList: 매일 루프 실패는 고칠 도구와 함께 한 번만, 영향 받는 데이터는 그 아래에 묶는다', () => {
+  const busy = '스튜디오 수집이 이미 실행 중임(다른 실행이 끝난 뒤 다시)';
+  const state = flowState({
+    dailyLoop: {startedAt: '2026-12-04T01:00:00+09:00', steps: {
+      sync: {ok: true, result: {videos: 3}},
+      studioExport: {ok: false, error: busy},
+      studioFirst7d: {ok: false, error: busy},
+      pillar2Hub: {ok: false, error: "EBUSY: resource busy or locked, rmdir 'C:\\tmp\\x'"},
+    }},
+    loopProblems: [{id: 'loop-step', text: '매일 루프 단계 실패'}],
+  });
+  assert.equal(state.stageStates.get('Y1').status, 'broken');
+  const model = buildDataFlowModel(state);
+  const metrics = model.files.find((f) => f.path === 'data/youtube/studio-metrics.json');
+  assert.equal(metrics.status, 'broken');
+  assert.equal(metrics.cause, 'step:studioExport');
+  const step = model.loopSteps.find((x) => x.key === 'studioExport');
+  assert.equal(step.ok, false);
+  assert.equal(step.why, busy);
+  assert.equal(model.loopSteps.find((x) => x.key === 'sync').ok, true);
+  assert.equal(model.loopSteps.find((x) => x.key === 'tests').ok, null, '기록이 없는 단계는 성공으로 치지 않는다');
+
+  const fix = buildFixList(state, model);
+  assert.equal(fix.broken.length, 2, '실패 이유 2가지 = 할 일 2줄(파일마다 따로 늘어놓지 않음)');
+  const studio = fix.broken.find((x) => x.text.includes('studioExport'));
+  assert.equal(studio.who, 'AI');
+  assert.ok(studio.fix.includes('scripts/studio-export.mjs'));
+  assert.ok(studio.files.includes(metrics.label), '영향 받는 데이터가 같은 줄에 붙는다');
+  assert.ok(fix.broken.find((x) => x.text.includes('pillar2Hub')).raw.includes('EBUSY'), '오류 원문을 같이 남긴다');
+});
+
+test('buildFixList: 루프가 안 돌면 오래된 파일마다가 아니라 "매일 루프가 안 돎" 한 줄로 알린다', () => {
+  const state = flowState({ageHours: 80});
+  const model = buildDataFlowModel(state);
+  assert.equal(model.loop.notRun, true);
+  const fix = buildFixList(state, model);
+  assert.equal(fix.stale.length, 1, `한 줄이어야 함: ${fix.stale.map((x) => x.where).join(' / ')}`);
+  assert.equal(fix.stale[0].where, '매일 자동 루프');
+  assert.equal(fix.stale[0].fix, 'scripts/daily-loop.mjs');
+  assert.ok(fix.stale[0].files.length > 1);
+});
+
+test('buildDataFlowModel: "쓰는 곳 없음"은 지도·소비 지도·코드·문서 어디에도 증거가 없을 때만 띄운다', () => {
+  const readme = 'knowledge/workflow-map/README.md';
+  const bare = flowState();
+  assert.equal(buildDataFlowModel(bare).files.find((f) => f.path === readme).unused, true);
+
+  const withDoc = flowState();
+  withDoc.usage = {[readme]: {scripts: [], docs: ['knowledge/index.md']}};
+  const f = buildDataFlowModel(withDoc).files.find((x) => x.path === readme);
+  assert.equal(f.unused, false, '목차 문서가 가리키면 쓰는 곳이 있는 것');
+  assert.equal(f.mapGap, false, '문서 파일은 지도 단계 정의 빈칸으로 치지 않는다');
+
+  const graded = flowState();
+  graded.dataMapRows = [{name: 'catalog.json', key: 'catalog.json', consumers: ['scripts/a.mjs'], grade: '없음', note: ''}];
+  assert.equal(buildDataFlowModel(graded).files.find((x) => x.path === 'data/youtube/catalog.json').unused, true, '소비 지도 쓰임 등급 "없음"은 정리 후보');
+});
+
+test('buildFixList: 멈춤은 대표님 확인 대기로, 최근 7일 논의는 "최근 결정"으로 모인다', () => {
+  const state = flowState({
+    blogStatus: {paused: true, pauseReason: '임시 글 확인 대기'},
+    discussions: [
+      {id: 'new-one', date: '2026-12-02', title: '새 결정', status: 'applied'},
+      {id: 'old-one', date: '2026-11-01', title: '옛 결정', status: 'applied'},
+    ],
+  });
+  const fix = buildFixList(state);
+  assert.ok(fix.waiting.some((x) => x.where.startsWith('B3 ') && x.who === '대표님'));
+  assert.ok(!fix.broken.some((x) => x.where.startsWith('B3 ')), '멈춤은 고장 목록에 섞이지 않는다');
+  assert.deepEqual(fix.recent.map((x) => x.target), ['disc:new-one']);
+});
+
+test('루프 정확성: 모든 단계가 정확히 한 루프에 속하고, 되돌림·루프 사이 연결은 있는 단계만 가리키며, 매일 루프 단계는 모두 작업 단계에 붙는다', () => {
+  const ids = new Set(WORKFLOW_STAGES.map((s) => s.id));
+  for (const s of WORKFLOW_STAGES) {
+    const owners = WORKFLOW_LOOPS.filter((lp) => lp.chain.includes(s.id));
+    assert.equal(owners.length, 1, `${s.id} 단계는 루프 하나에만 속해야 함(지금 ${owners.length}개)`);
+    assert.equal(owners[0].id, s.domain, `${s.id} 단계의 루프와 분야가 다름`);
+  }
+  for (const lp of WORKFLOW_LOOPS) {
+    assert.ok(/[가-힣]/.test(lp.label) && /[가-힣]/.test(lp.start || ''), `${lp.id} 루프 이름·시작 설명은 한글`);
+    for (const [a, b, l] of lp.back) {
+      assert.ok(lp.chain.indexOf(b) < lp.chain.indexOf(a), `${lp.id} 되돌림 ${a}→${b}는 순서를 거슬러 올라가야 함`);
+      assert.ok(/[가-힣]/.test(l));
+    }
+  }
+  for (const [a, b, l] of CROSS_LOOP_LINKS) {
+    assert.ok(ids.has(a) && ids.has(b), `루프 사이 연결에 없는 단계: ${a}→${b}`);
+    assert.notEqual(WORKFLOW_LOOPS.find((lp) => lp.chain.includes(a)).id, WORKFLOW_LOOPS.find((lp) => lp.chain.includes(b)).id, `${a}→${b}는 같은 루프 안 연결`);
+    assert.ok(/[가-힣]/.test(l));
+  }
+  for (const d of DAILY_LOOP_STEPS) {
+    assert.ok(d.stages?.length >= 1, `${d.key} 매일 루프 단계에 하는 일의 작업 단계(stages) 누락`);
+    for (const id of d.stages) assert.ok(ids.has(id), `${d.key}의 작업 단계 ${id}가 없음`);
+  }
+  // 실제 코드와 대조한 연결(2026-12-04): 공개 뒤 정리(post-publish-pipeline.mjs)가 영어 블로그·커뮤니티 후보를 등록하고 커뮤니티 글을 게시한다
+  const pp = readFileSync(join(projectDir, 'scripts', 'post-publish-pipeline.mjs'), 'utf8');
+  assert.ok(pp.includes('syncCrossChannelCandidates') && pp.includes('manageCommunityPosts'));
+  assert.deepEqual(DAILY_LOOP_STEPS.find((d) => d.key === 'postPublish').stages, ['Y5', 'C2', 'C1', 'E1']);
+  assert.ok(CROSS_LOOP_LINKS.some(([a, b]) => a === 'Y5' && b === 'C1') && CROSS_LOOP_LINKS.some(([a, b]) => a === 'Y5' && b === 'E1'));
+  assert.ok(!CROSS_LOOP_LINKS.some(([a, b]) => a === 'E3' && b === 'C1'), '영어 블로그 → 커뮤니티 연결은 코드·규칙에 없다');
+});
+
+test('stageNeighbors: 앞·뒤에 루프 순서·되돌림·다른 루프 연결이 종류와 함께 나온다', () => {
+  const y5 = stageNeighbors('Y5');
+  assert.deepEqual(y5.next.map((n) => `${n.id}:${n.kind}`).sort(), ['C1:cross', 'E1:cross', 'Y6:chain']);
+  assert.ok(y5.prev.some((n) => n.id === 'Y5_REVIEW' && n.kind === 'chain'));
+  assert.ok(y5.prev.some((n) => n.id === 'E3' && n.kind === 'cross'));
+  assert.ok(stageNeighbors('Y2').prev.some((n) => n.id === 'Y6' && n.kind === 'back'));
+  assert.ok(stageNeighbors('E3').next.some((n) => n.id === 'E1' && n.kind === 'back'));
+  assert.deepEqual(stageNeighbors('S_REVIEW').prev, []);
+});
+
+test('매일 루프 실패는 그 일이 속한 작업 단계에 고장으로 뜨고, 여러 단계에 걸쳐도 할 일은 한 줄(+단계)이다', () => {
+  const state = flowState({
+    dailyLoop: {startedAt: '2026-12-04T01:00:00+09:00', steps: {
+      postPublish: {ok: false, error: 'ECONNRESET socket hang up'},
+      tests: {ok: false, error: '시험 3개 실패(화면 검사)'},
+    }},
+    loopProblems: [{id: 'loop-step', text: '매일 루프 단계 실패'}],
+  });
+  for (const id of ['Y5', 'C2', 'C1', 'E1', 'S_REVIEW']) assert.equal(state.stageStates.get(id).status, 'broken', `${id}가 고장으로 떠야 함`);
+  assert.equal(state.stageStates.get('Y1').status, 'ok', '다른 단계 일의 실패를 Y1에 몰지 않는다');
+  const model = buildDataFlowModel(state);
+  const fix = buildFixList(state, model);
+  const pp = fix.broken.filter((x) => x.text.includes('postPublish'));
+  assert.equal(pp.length, 1, '같은 실패는 한 줄');
+  assert.equal(pp[0].where.split(' ')[0], 'Y5');
+  assert.deepEqual(pp[0].also, ['E1', 'C1', 'C2'], '나머지 단계는 (+단계)로 붙는다(지도 단계 순서)');
+  assert.ok(pp[0].fix.includes('scripts/post-publish-pipeline.mjs'));
+  assert.ok(fix.broken.some((x) => x.where.startsWith('S-검수 ') && x.text.includes('tests')));
+  const step = model.loopSteps.find((x) => x.key === 'postPublish');
+  assert.deepEqual(step.stages, ['Y5', 'C2', 'C1', 'E1']);
+  const y5 = model.stages.find((s) => s.id === 'Y5');
+  assert.equal(y5.loopId, 'youtube');
+  assert.ok(y5.loopStepKeys.includes('postPublish'));
+  const yt = model.loops.find((l) => l.id === 'youtube');
+  assert.ok(yt.steps.includes('sync') && yt.steps.includes('postPublish') && yt.stepsFailed >= 1);
+  assert.ok(yt.crossOut.some(([a, b, , to]) => a === 'Y5' && b === 'E1' && to === 'english_blog'));
+  assert.ok(yt.problemStages.includes('Y5'));
+  const ai = renderAiSummary(state);
+  assert.ok(ai.split('\n').some((l) => l.startsWith('- Y5 ') && l.includes('(+E1, C1, C2)')), 'AI 진입점에도 (+단계)로 한 줄');
+  assert.ok(ai.includes('| 하는 일의 단계 |'));
+});
+
+test('데이터 흐름 그림: 전체는 루프 묶음+굵은 루프 순서(같은 길의 데이터는 합침), 루프 보기는 순서·되돌림·다른 루프·매일 루프 묶음까지', () => {
+  const state = flowState({
+    dailyLoop: {startedAt: '2026-12-04T01:00:00+09:00', steps: {studioExport: {ok: false, error: '스튜디오 수집이 이미 실행 중임'}}},
+    loopProblems: [{id: 'loop-step', text: '매일 루프 단계 실패'}],
+  });
+  const model = buildDataFlowModel(state);
+  const all = renderDataFlowOverviewMermaid(model);
+  for (const lp of WORKFLOW_LOOPS) assert.ok(all.includes(`subgraph G_${lp.id}["🔁 ${lp.label}"]`));
+  assert.ok(all.includes('S_Y1 ==>'), '루프 순서는 굵은 화살표');
+  const pairs = all.split('\n').map((l) => l.match(/^\s+(S_\w+) (?:==>|-->|-\.->)(?:\|"[^"]*"\|)? (S_\w+)$/)).filter(Boolean).map((m) => `${m[1]}>${m[2]}`);
+  assert.equal(pairs.length, new Set(pairs).size, '같은 두 단계 사이 화살표는 하나만(루프 화살표에 데이터를 합침)');
+  assert.ok(/linkStyle \d+ stroke:#c53030/.test(all), '고장 데이터가 지나는 화살표는 빨강');
+  assert.ok(all.includes('X_LOOP(['));
+  const view = DF_VIEWS.find((v) => v.id === 'youtube');
+  assert.equal(view.label, '🔁 유튜브 영상 루프');
+  const yt = renderDataFlowMermaid(model, view);
+  assert.ok(yt.includes('S_Y1 ==>|"루프 순서"| S_Y2'));
+  assert.ok(yt.includes('S_Y6 -.->|"되돌림: '));
+  assert.ok(yt.includes('S_Y5 -.->|"다른 루프: 공개 롱폼 → 복습 글 후보 자동 등록"| S_E1'));
+  assert.ok(yt.includes('class S_E1 sOther'), '다른 루프 단계는 회색');
+  assert.ok(yt.includes('LH(["⏰ 매일 새벽 루프') && yt.includes('click LH call dfShow("VIEW_loop")') && yt.includes('class LH broken'));
+  const loop = renderLoopMermaid(model);
+  assert.equal((loop.match(/subgraph LP\d/g) || []).length, 4, '매일 루프는 4묶음');
+  assert.equal((loop.match(/direction TB/g) || []).length, 4);
+  for (const d of DAILY_LOOP_STEPS) assert.ok(loop.includes(`L_${d.key}["`), `매일 루프 그림에 ${d.key} 누락`);
+  assert.ok(loop.includes('(sync)<br/>⚪ 기록 없음 · 단계 Y1·Y6'), '단계 상자에 그 일이 속한 작업 단계가 있다');
+  assert.ok(loop.includes('class L_studioExport broken'));
 });

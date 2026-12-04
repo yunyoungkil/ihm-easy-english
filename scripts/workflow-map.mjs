@@ -1,14 +1,16 @@
 #!/usr/bin/env node
 // 전체 워크플로우·데이터·참고자료·검수 연결 지도 자동 생성기 (2026-12-01).
 // 사람 손으로 그림을 고치지 않고, 실제 디스크·루프·거버넌스 상태를 읽어
-// 머메이드(Mermaid) 순서도 4종 + 마크맵(Markmap) 마인드맵 1종 + 허브 README + AI 전용 얇은 요약을 만든다.
+// 머메이드(Mermaid) 순서도 5종 + 마크맵(Markmap) 마인드맵 + 허브 README + AI 진입점(ai-summary.md) + 화면(viewer.html)을 만든다.
+// 2026-12-04 개편: 대표님은 한눈에(고장·대표님 확인·점검·정리·최근 결정), AI는 진입점 한 장으로 원인·고칠 곳·정책을 찾는다.
 
 import {existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync} from 'node:fs';
 import {basename, dirname, join, relative, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {QUEUE_LOW, SIGNAL_CHECK_DAYS} from './blog/blog-status.mjs';
 import {auditGovernance} from './lint-knowledge.mjs';
-import {LIMITS, loadLoopHealth, scanCodebaseHygiene} from './loop-health.mjs';
+import {COUNTRIES_REFRESH_DAYS} from './audience-countries.mjs';
+import {LIMITS, PILLAR2_FRESH_DAYS, loadLoopHealth, scanCodebaseHygiene} from './loop-health.mjs';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const HOUR_MS = 60 * 60 * 1000;
@@ -24,10 +26,15 @@ export const WORKFLOW_STAGES = Object.freeze([
     title: '매일 자동 수집',
     domain: 'youtube',
     kind: 'step',
+    mode: {kind: 'auto', text: '매일 새벽 1시 자동 실행(작업 예약 IHM-Daily-Growth-Loop)'},
     when: '매일 새벽 자동 루프(또는 수동 실행) 시 자동 실행',
     approval: '완전 자동 (실패 시 아침 브리핑 경고)',
     skills: [],
     dataInputs: [
+      {path: 'data/youtube/studio-metrics.json', label: '스튜디오 지표(기준선·기획 요약 계산용)'},
+      {path: 'data/youtube/baselines.json', label: '형식별 기준선(성과 판정·기획 요약용)'},
+      {path: 'data/youtube/audience-countries.json', label: '나라별 시청 비율(기획 요약용)'},
+      {path: 'data/youtube/success-patterns.json', label: '통한 요소 누적(기획 요약용)'},
       {path: 'data/youtube/catalog.json', label: '채널 영상 목록'},
       {path: 'data/keywords/pillar1-keywords.json', label: '기둥 1 · 3채널 키워드'},
       {path: 'data/youtube/competitor-hub-v2/ledger.json', label: '기둥 2 · 경쟁 허브 대장'},
@@ -80,10 +87,11 @@ export const WORKFLOW_STAGES = Object.freeze([
     title: '기획·소재 고르기',
     domain: 'youtube',
     kind: 'step',
+    mode: {kind: 'user', text: 'AI가 소재를 제안하고 대표님이 고름'},
     when: '새 에피소드 기획을 시작할 때',
     approval: 'AI 제안 후 대표님 소재 선택',
     skills: [
-      {path: '.agents/skills/episode-planning/SKILL.md', label: 'episode-planning'},
+      {path: '.agents/skills/episode-planning/SKILL.md', label: '기획 도우미(episode-planning)'},
     ],
     dataInputs: [
       {path: 'data/youtube/next-episode-input.md', label: '다음 기획 입력 1장'},
@@ -116,10 +124,11 @@ export const WORKFLOW_STAGES = Object.freeze([
     title: '비교 시트·대본 작성',
     domain: 'youtube',
     kind: 'step',
+    mode: {kind: 'ai', text: 'AI가 비교 시트·대본 초안을 씀'},
     when: '소재 확정 후 제목·썸네일·대본을 잡을 때',
     approval: '초안 작성 (Y3-검수 통과 후 승인 요청)',
     skills: [
-      {path: '.agents/skills/episode-planning/SKILL.md', label: 'episode-planning'},
+      {path: '.agents/skills/episode-planning/SKILL.md', label: '기획 도우미(episode-planning)'},
     ],
     dataInputs: [
       {path: 'data/youtube/packaging-cases.json', label: '제목·썸네일 사례집'},
@@ -150,18 +159,19 @@ export const WORKFLOW_STAGES = Object.freeze([
     title: '시트·대본 검수 (승인 관문 1)',
     domain: 'youtube',
     kind: 'gate',
+    mode: {kind: 'user', text: '자동 검사·백지 눈 검수 뒤 대표님 시트 승인(관문 1)'},
     when: '비교 시트·대본 초안 직후, 대표님께 승인 올리기 전',
     approval: '자동 바닥선 검사 + 백지 눈 1회 검수 → 대표님 시트 승인',
     skills: [
-      {path: '.agents/skills/slop-rewrite/SKILL.md', label: 'slop-rewrite (71규칙)'},
-      {path: '.agents/skills/blind-review/SKILL.md', label: 'blind-review (백지 눈 1회)'},
+      {path: '.agents/skills/slop-rewrite/SKILL.md', label: 'AI 티 검사 71규칙(slop-rewrite)'},
+      {path: '.agents/skills/blind-review/SKILL.md', label: '백지 눈 1회 검수(blind-review)'},
     ],
     dataInputs: [
       {path: 'data/youtube/transform-sheets', label: '검수 대상 비교 시트'},
       {path: 'data/youtube/narration-fix-pairs.json', label: '대표님 고친 말 짝'},
     ],
     dataOutputs: [
-      {path: 'data/youtube/transform-sheets', label: '시트 blindReview·승인 상태'},
+      {path: 'data/youtube/transform-sheets', label: '시트 백지 눈 검수·승인 상태(blindReview)'},
     ],
     refsAndRules: [
       {path: 'knowledge/playbooks/comparison-sheet-playbook.md', label: '비교 시트 지침'},
@@ -175,7 +185,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/transform-sheet.mjs', label: '시트 규칙·사례 편중 검사'},
     ],
     checks: [
-      'FACT-CHECK.md 표 선행 여부',
+      '사실 확인표를 먼저 썼는지(FACT-CHECK.md)',
       'AI 티 71규칙 (slop-rewrite) 점검',
       '금지어·학술 전문용어 차단',
       '한국어 말투 자연스러움 비교',
@@ -192,10 +202,11 @@ export const WORKFLOW_STAGES = Object.freeze([
     title: '화면·음성·영상 제작',
     domain: 'youtube',
     kind: 'step',
-    when: 'Gate 1(비교 시트) 대표님 승인 완료 직후',
+    mode: {kind: 'ai', text: 'AI가 화면·음성·영상을 만듦'},
+    when: '승인 관문 1(비교 시트) 대표님 승인 직후',
     approval: '제작 완료 후 Y4-검수(승인 관문 2)로 정지',
     skills: [
-      {path: '.agents/skills/episode-planning/SKILL.md', label: 'episode-planning (제작 절)'},
+      {path: '.agents/skills/episode-planning/SKILL.md', label: '기획 도우미 제작 절(episode-planning)'},
     ],
     dataInputs: [
       {path: 'data/youtube/transform-sheets', label: '승인된 비교 시트'},
@@ -203,7 +214,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     dataOutputs: [],
     refsAndRules: [
       {path: 'knowledge/VIDEO_WORKFLOW.md', label: '영상 제작 표준 10단계'},
-      {path: 'knowledge/hyperframes-prompting.md', label: 'HyperFrames 연출 기준'},
+      {path: 'knowledge/hyperframes-prompting.md', label: '영상 연출 기준(HyperFrames)'},
       {path: 'knowledge/composition-rules.md', label: '화면 컴포지션 규칙'},
       {path: 'knowledge/production-rules.md', label: '제작·글자·음성 규칙'},
       {path: 'knowledge/video-effects-toolbox-2026-11-23.md', label: '영상 효과 50가지'},
@@ -211,7 +222,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'knowledge/google-ai-studio-prompting.md', label: '구글 AI 프롬프트 기준'},
     ],
     scripts: [
-      {path: 'scripts/generate-aistudio-image.mjs', label: 'AI Studio 이미지 생성'},
+      {path: 'scripts/generate-aistudio-image.mjs', label: '구글 AI 스튜디오 이미지 생성(aistudio)'},
       {path: 'scripts/generate-aistudio-speech.mjs', label: '음성(TTS) 생성'},
       {path: 'scripts/generate-aistudio-music.mjs', label: '배경음악 생성'},
       {path: 'scripts/generate-aistudio-video.mjs', label: '영상 클립 생성'},
@@ -223,7 +234,8 @@ export const WORKFLOW_STAGES = Object.freeze([
     title: '렌더 전 검수 (승인 관문 2)',
     domain: 'youtube',
     kind: 'gate',
-    when: 'HyperFrames 구성·음성·이미지 완성 후 최종 렌더 직전',
+    mode: {kind: 'user', text: '자동 검사 뒤 대표님 렌더 승인(관문 2)'},
+    when: '영상 구성(HyperFrames)·음성·이미지 완성 후 최종 렌더 직전',
     approval: '자동 4종 검사 통과 후 대표님 명시 승인 시에만 렌더',
     skills: [],
     dataInputs: [],
@@ -244,7 +256,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       '쇼츠 상단 0.5초 훅·아래 정보 띠·글자 34px+',
       '음성 낭독 길이↔컷 길이 예산 일치',
       '금지어·화면 글자 레이아웃 검사',
-      'HyperFrames 구조 검사 (hyperframes check)',
+      '영상 구조 검사(hyperframes check)',
       '대표님 명시 승인 후 최종 렌더',
     ],
   },
@@ -254,6 +266,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     title: '업로드 전 검수 (승인 관문 3)',
     domain: 'youtube',
     kind: 'gate',
+    mode: {kind: 'user', text: '자동 대조 뒤 대표님 업로드 승인(관문 3)'},
     when: '렌더 완료 후 업로드 패키지를 묶고 유튜브에 올리기 직전',
     approval: '목차↔실제 시간 대조 + AI 표시·재생목록 확인 → 대표님 업로드 승인',
     skills: [],
@@ -269,7 +282,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/build-upload-package.mjs', label: '업로드 패키지 조립'},
     ],
     checks: [
-      '설명란 목차 시간↔실제 영상 timeline.json 대조',
+      '설명란 목차 시간과 실제 영상 시간표 대조(timeline.json)',
       'AI 사용 표시(containsSyntheticMedia: true) 확인',
       '형식별 기본 재생목록 연결 확인',
       '대표님 최종 업로드 승인',
@@ -281,10 +294,11 @@ export const WORKFLOW_STAGES = Object.freeze([
     title: '예약·업로드·사후 마무리',
     domain: 'youtube',
     kind: 'step',
-    when: 'Gate 3(업로드) 대표님 최종 승인 직후',
+    mode: {kind: 'ai', text: 'AI가 예약·업로드, 공개 뒤 정리는 매일 루프가 자동'},
+    when: '승인 관문 3(업로드) 대표님 최종 승인 직후',
     approval: '예약·업로드 후 사후 7단계 자동 마무리 (롱폼은 3쌍 A/B 테스트)',
     skills: [
-      {path: '.agents/skills/publish-wrapup/SKILL.md', label: 'publish-wrapup'},
+      {path: '.agents/skills/publish-wrapup/SKILL.md', label: '업로드 뒤 마무리(publish-wrapup)'},
     ],
     dataInputs: [
       {path: 'data/youtube/publish-rules.json', label: '공개 간격 규칙'},
@@ -309,12 +323,15 @@ export const WORKFLOW_STAGES = Object.freeze([
     title: '7일·28일 성과 정산',
     domain: 'youtube',
     kind: 'step',
+    mode: {kind: 'auto', text: '숫자 수집·7일 판정 기록은 매일 루프가 자동, 정산 기록(REVIEW·실험표)은 AI가 정산 스킬로'},
     when: '영상 공개 후 7일·28일이 지났을 때 (매일 루프·정산 스킬)',
     approval: '실측 숫자 정산 후 Y2 기획 입력·기준선으로 자동 되먹임',
     skills: [
-      {path: '.agents/skills/performance-settlement/SKILL.md', label: 'performance-settlement'},
+      {path: '.agents/skills/performance-settlement/SKILL.md', label: '성과 정산(performance-settlement)'},
     ],
     dataInputs: [
+      {path: 'data/youtube/studio-metrics.json', label: '스튜디오 28일·90일 지표(정산용)'},
+      {path: 'data/youtube/baselines.json', label: '형식별 기준선(판정 기준)'},
       {path: 'data/youtube/views-7d.json', label: '공개 첫 7일 조회수'},
       {path: 'data/youtube/video-lifetime.json', label: '전체 기간·구독 수치'},
       {path: 'data/youtube/studio-first7d.json', label: '첫 7일 노출·클릭률'},
@@ -343,6 +360,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     title: '블로그 주제·검색량 보충',
     domain: 'blog',
     kind: 'step',
+    mode: {kind: 'ai', text: '대기열이 6개 밑으로 줄면 AI가 주제를 보충'},
     when: '블로그 대기열이 6개 미만으로 줄거나 새 주제를 넣을 때',
     approval: '검색 수요·구글 색인 실측 확인 후 대기열 추가',
     skills: [],
@@ -356,7 +374,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     ],
     refsAndRules: [
       {path: 'knowledge/playbooks/blog-operations.md', label: '블로그 운영 지침'},
-      {path: 'knowledge/blog-seo-affiliate-research-2026-11-26.md', label: '블로그 SEO 실증 자료집'},
+      {path: 'knowledge/blog-seo-affiliate-research-2026-11-26.md', label: '블로그 검색 노출 실증 자료집(SEO)'},
       {path: 'data/blog/benchmarks/2026-11-28-summary.md', label: '11/28 블로그 벤치마크 요약 (글쓰기 연결)', optional: true},
     ],
     scripts: [
@@ -370,6 +388,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     title: '블로그 초안·대표 이미지 작성',
     domain: 'blog',
     kind: 'step',
+    mode: {kind: 'auto', text: '월·수·금 무인 자동 작성(작업 예약 IHM-Blog-Tech-Writer)'},
     when: '월·수·금 자동 실행(또는 수동 실행) 시 대기열 1건을 꺼낼 때',
     approval: '초안·쿠팡 링크·대표 이미지 생성 후 B2-검수로 전달',
     skills: [],
@@ -400,10 +419,11 @@ export const WORKFLOW_STAGES = Object.freeze([
     title: '발행 전 2중 검수',
     domain: 'blog',
     kind: 'review',
+    mode: {kind: 'auto', text: '무인 자동 규칙 검사 + 독자 눈 검수'},
     when: '블로그 초안 생성 직후, 블로거에 올리기 직전',
     approval: '자동 규칙 검사(3연속 실패 시 자동 멈춤) + 독자 눈 검수',
     skills: [
-      {path: '.agents/skills/slop-rewrite/SKILL.md', label: 'slop-rewrite (71규칙 참고)'},
+      {path: '.agents/skills/slop-rewrite/SKILL.md', label: 'AI 티 검사 71규칙 참고(slop-rewrite)'},
     ],
     dataInputs: [
       {path: 'data/blog/drafts', label: '검수 대상 초안'},
@@ -433,6 +453,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     title: '블로그 자동 발행',
     domain: 'blog',
     kind: 'step',
+    mode: {kind: 'auto', text: '검수를 통과하면 무인 자동 발행'},
     when: 'B2-검수 통과 및 멈춤 상태가 아닐 때(월·수·금 무인 실행)',
     approval: '완전 자동 발행 (멈춤 상태면 즉시 중단)',
     skills: [],
@@ -449,7 +470,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     ],
     scripts: [
       {path: 'scripts/blog/tech-run.mjs', label: '무인 발행 실행기'},
-      {path: 'scripts/blog/publish-post.mjs', label: '블로거 API 발행'},
+      {path: 'scripts/blog/publish-post.mjs', label: '블로거 발행(Blogger API)'},
       {path: 'scripts/blog/blogger-image-upload.mjs', label: '이미지 업로드'},
       {path: 'scripts/blog/blogger-post-settings.mjs', label: '발행 글 설정'},
     ],
@@ -460,6 +481,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     title: '구글 색인·쿠팡 실적 수집',
     domain: 'blog',
     kind: 'step',
+    mode: {kind: 'auto', text: '무인 실행 때마다 자동 수집'},
     when: '무인 실행마다 또는 수동 수집 시',
     approval: '실측 수집 후 아침 브리핑과 B1 주제 선정에 반영',
     skills: [],
@@ -486,10 +508,13 @@ export const WORKFLOW_STAGES = Object.freeze([
     title: '주간 3대 경고 점검 (승인 관문)',
     domain: 'blog',
     kind: 'gate',
+    mode: {kind: 'ai', text: '주 1회 AI가 실제 화면 점검, 경고가 나오면 대표님 승인'},
     when: '주 1회(7일마다) 또는 아침 브리핑 경고 점검 알림 시',
     approval: '경고 감지 시 자동 발행 즉시 정지 → 대표님 승인 전 재개 금지',
     skills: [],
     dataInputs: [
+      {path: 'data/blog/tech-runs.json', label: '무인 실행 결과 이력(멈춤·경고 판단)'},
+      {path: 'output/blog/private/coupang-reports.json', label: '쿠팡 실적(주간 점검)', optional: true},
       {path: 'data/blog/signal-checks.json', label: '서치 콘솔·애드센스·쿠팡 점검표'},
     ],
     dataOutputs: [
@@ -515,12 +540,13 @@ export const WORKFLOW_STAGES = Object.freeze([
     title: '영어 블로그 소재·검색어 선정',
     domain: 'english_blog',
     kind: 'step',
+    mode: {kind: 'ai', text: '후보는 매일 루프가 자동 등록(공개 30일 안 롱폼), 소재 확정은 AI'},
     when: '유튜브 영상 공개·예약 후 복습 글을 쓸 때',
     approval: '검색 수요·유튜브 복습 주제 확인 후 초안 대상 선정',
     skills: [],
     dataInputs: [
       {path: 'data/youtube/catalog.json', label: '유튜브 영상 목록'},
-      {path: 'data/blog/english-posts.json', label: '기존 영어 블로그 글'},
+      {path: 'data/blog/english-posts.json', label: '영어 블로그 글 목록·자동 후보'},
       {path: 'data/keywords/pillar1-keywords.json', label: '기둥 1 · 영어블로그 키워드'},
       {path: 'data/blog/english-search-console.json', label: '영어 블로그 구글 실측', optional: true},
     ],
@@ -540,6 +566,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     title: '영어 복습 글·미니 과외방 작성',
     domain: 'english_blog',
     kind: 'step',
+    mode: {kind: 'ai', text: 'AI가 복습 글·이미지를 씀'},
     when: 'E1 소재 확정 후 본문·발음 복습 카드·대표 이미지를 만들 때',
     approval: '초안·대표 이미지 생성 후 E2-검수로 전달',
     skills: [],
@@ -566,10 +593,11 @@ export const WORKFLOW_STAGES = Object.freeze([
     title: '영어 블로그 2중 검수',
     domain: 'english_blog',
     kind: 'review',
+    mode: {kind: 'auto', text: '자동 바닥선 검사 + 독자 눈 검수'},
     when: '영어 블로그 초안 작성 직후, 블로거에 올리기 직전',
     approval: '자동 바닥선 검사 + 독자 눈 검수 통과 시 발행',
     skills: [
-      {path: '.agents/skills/slop-rewrite/SKILL.md', label: 'slop-rewrite (71규칙 참고)'},
+      {path: '.agents/skills/slop-rewrite/SKILL.md', label: 'AI 티 검사 71규칙 참고(slop-rewrite)'},
     ],
     dataInputs: [
       {path: 'data/blog/english-drafts', label: '검수 대상 영어 초안'},
@@ -595,8 +623,9 @@ export const WORKFLOW_STAGES = Object.freeze([
     title: '영어 블로그 발행·유튜브 연계',
     domain: 'english_blog',
     kind: 'step',
+    mode: {kind: 'ai', text: 'AI가 발행하고 본문 영상 삽입·영상 설명란 링크로 유튜브와 연결'},
     when: 'E2-검수를 통과해 english.d40m.com에 올릴 때',
-    approval: '발행 기록 저장 후 유튜브·커뮤니티 복습 링크와 연결',
+    approval: '발행 기록 저장 · 본문에 우리 영상 삽입 · 새 롱폼은 복습 글 주소를 영상 설명란에 연결',
     skills: [],
     dataInputs: [
       {path: 'data/blog/blogs.json', label: '블로그 계정·ID 정보'},
@@ -610,7 +639,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'knowledge/playbooks/blog-operations.md', label: '블로그 운영 지침'},
     ],
     scripts: [
-      {path: 'scripts/blog/publish-post.mjs', label: '블로거 API 발행'},
+      {path: 'scripts/blog/publish-post.mjs', label: '블로거 발행(Blogger API)'},
       {path: 'scripts/blog/blogger-image-upload.mjs', label: '이미지 업로드'},
       {path: 'scripts/blog/blogger-post-settings.mjs', label: '발행 글 설정'},
       {path: 'scripts/blog/search-console.mjs', label: '영어 블로그 구글 실측 수집'},
@@ -622,6 +651,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     title: '커뮤니티 퀴즈·투표·설문 초안',
     domain: 'community',
     kind: 'step',
+    mode: {kind: 'ai', text: '후보는 매일 루프가 자동 등록, 초안은 AI가 씀'},
     when: '주 2~3회 분량 커뮤니티 게시물 초안을 묶어 만들 때',
     approval: '승인 대기(approved: false) 상태로 보관함에 저장',
     skills: [],
@@ -643,6 +673,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     title: '커뮤니티 안전선·일괄 승인',
     domain: 'community',
     kind: 'gate',
+    mode: {kind: 'user', text: '자동 차단 검사 뒤 대표님 일괄 승인'},
     when: '커뮤니티 게시물 초안 묶음이 준비되었을 때',
     approval: '내부 번호·금지어·글자 수·이미지·중복 자동 차단 → 대표님 일괄 승인',
     skills: [],
@@ -673,6 +704,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     title: '커뮤니티 자동 게시·성과 확인',
     domain: 'community',
     kind: 'step',
+    mode: {kind: 'auto', text: '승인된 글을 매일 루프가 자동 게시'},
     when: '승인된 게시물이 있고 예약 시각에 도달했을 때',
     approval: '스튜디오 크롬 자동 게시 + 실제 노출 확인 (4주 뒤 성과 정산)',
     skills: [],
@@ -695,12 +727,14 @@ export const WORKFLOW_STAGES = Object.freeze([
     title: '공통 규칙·저장·위키 건강 점검',
     domain: 'system',
     kind: 'review',
+    mode: {kind: 'auto', text: '저장할 때마다 자동 검사, 14일마다 AI 정리'},
     when: '저장(커밋) 시 · 테스트 시 · 14일 주기 위키 점검 시',
     approval: '자동 차단(줄 수·깨진 링크·양쪽 스킬 일치·가짜 숫자) + 14일 정리 초안',
     skills: [
-      {path: '.agents/skills/wiki-maintenance/SKILL.md', label: 'wiki-maintenance'},
+      {path: '.agents/skills/wiki-maintenance/SKILL.md', label: '위키 정리(wiki-maintenance)'},
     ],
     dataInputs: [
+      {path: 'data/youtube/daily-loop.json', label: '매일 루프 실행 기록(루프 건강 점검)'},
       {path: 'knowledge/wiki-maintenance-state.json', label: '마지막 위키 정리일'},
       {path: 'knowledge/data-consumption-map.md', label: '데이터 소비 지도'},
       {path: 'knowledge/workflow-map/discussions.json', label: '설계 논의 과정 기록', optional: true},
@@ -719,14 +753,181 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/loop-health.mjs', label: '루프·위생 화재경보기'},
     ],
     checks: [
-      'AGENTS.md 190줄·22KB·실수 정원 10개 상한',
-      '스킬 260줄 이하·양쪽 AI(.agents/.claude) 일치',
-      'knowledge 깨진 링크·핵심 고아 문서 0건',
+      '공통 규칙 문서 190줄·22KB·실수 정원 10개 상한(AGENTS.md)',
+      '스킬 260줄 이하·두 AI 사본 일치(.agents/.claude)',
+      '지식 문서 깨진 링크·목차에서 빠진 핵심 문서 0건(knowledge)',
       '가짜 성과 숫자·과장 완료 표현 저장 차단',
       '14일 주기 위키 정리 도래 확인',
     ],
   },
 ]);
+
+// ── 누가 움직이나(작업 방식) · 상태 이름 (2026-12-04 대표님 지시: 한눈에 자동/수동·고장/대기 구분) ──
+export const MODE_KINDS = Object.freeze({
+  auto: {icon: '⚙️', label: '자동'},
+  ai: {icon: '🤖', label: 'AI 작업'},
+  user: {icon: '🙋', label: '대표님 승인·선택'},
+});
+export const STATUS_INFO = Object.freeze({
+  ok: {icon: '🟢', label: '정상', who: ''},
+  stale: {icon: '🟠', label: '점검 필요', who: 'AI'},
+  waiting: {icon: '⏸️', label: '대표님 확인 대기', who: '대표님'},
+  broken: {icon: '🔴', label: '고장', who: 'AI'},
+});
+const STATUS_RANK = {ok: 0, stale: 1, waiting: 2, broken: 3};
+export const stageModeText = (stage) => {
+  const m = stage?.mode || {};
+  const k = MODE_KINDS[m.kind] || MODE_KINDS.ai;
+  return `${k.icon} ${k.label}`;
+};
+
+// ── 워크플로우 루프(단계 순서). 순서도 5장·데이터 흐름·마인드맵·AI 진입점이 모두 이 정의 하나로 그린다. ──
+// 2026-12-04 실제 코드와 대조: 공개 롱폼 → 영어 블로그·커뮤니티 후보 등록은 매일 루프의 공개 뒤 정리(post-publish-pipeline.mjs)가 한다.
+// "영어 블로그 → 커뮤니티 공유"는 코드·규칙 어디에도 없어 뺐고, 규칙에 있는 "복습 글 주소 → 새 롱폼 설명란"(blog-operations.md 7절 트랙 B)을 넣었다.
+export const WORKFLOW_LOOPS = Object.freeze([
+  {id: 'youtube', label: '유튜브 영상 루프', start: '새 편 기획을 시작할 때 · 재료는 매일 새벽 1시 자동 수집', chain: ['Y1', 'Y2', 'Y3', 'Y3_REVIEW', 'Y4', 'Y4_REVIEW', 'Y5_REVIEW', 'Y5', 'Y6'], back: [['Y6', 'Y2', '7일 결과·기준선을 다음 편 기획에 반영']]},
+  {id: 'blog', label: '가전 블로그 무인 루프', start: '월·수·금 새벽 무인 실행(작업 예약 IHM-Blog-Tech-Writer)', chain: ['B1', 'B2', 'B2_REVIEW', 'B3', 'B4', 'B4_REVIEW'], back: [['B4', 'B1', '색인·쿠팡 실적을 주제 고르기에 반영'], ['B4_REVIEW', 'B3', '경고가 나오면 자동 발행 멈춤']]},
+  {id: 'english_blog', label: '영어 블로그 루프', start: '영상 공개 뒤 · 후보는 매일 루프가 자동 등록', chain: ['E1', 'E2', 'E2_REVIEW', 'E3'], back: [['E3', 'E1', '구글 실측을 다음 소재 고르기에 반영']]},
+  {id: 'community', label: '커뮤니티 루프', start: '주 2~3회 분량을 묶어 만들 때 · 후보는 매일 루프가 자동 등록', chain: ['C1', 'C1_REVIEW', 'C2'], back: []},
+  {id: 'system', label: '공통 안전선', start: '저장할 때마다 자동 · 14일마다 AI 정리', chain: ['S_REVIEW'], back: []},
+]);
+export const CROSS_LOOP_LINKS = Object.freeze([
+  ['Y5', 'E1', '공개 롱폼 → 복습 글 후보 자동 등록'],
+  ['Y5', 'C1', '공개 롱폼 → 3초 퀴즈 후보 자동 등록'],
+  ['E3', 'Y5', '복습 글 주소 → 새 롱폼 설명란'],
+  ['B4_REVIEW', 'Y5', '같은 애드센스 계정 보호'],
+  ['S_REVIEW', 'Y3_REVIEW', '저장·규칙·위키 보호'],
+  ['S_REVIEW', 'B2_REVIEW', '저장·규칙 보호'],
+  ['S_REVIEW', 'E2_REVIEW', '저장·규칙 보호'],
+]);
+/** 단계가 속한 루프 */
+export const loopOfStage = (id) => WORKFLOW_LOOPS.find((lp) => lp.chain.includes(id)) || null;
+/** 단계의 앞·뒤(루프 순서·되돌림·다른 루프 연결). 지도·AI 진입점·화면이 같은 답을 쓴다. */
+export function stageNeighbors(id) {
+  const prev = [];
+  const next = [];
+  for (const lp of WORKFLOW_LOOPS) {
+    const i = lp.chain.indexOf(id);
+    if (i > 0) prev.push({id: lp.chain[i - 1], label: '', kind: 'chain'});
+    if (i >= 0 && i < lp.chain.length - 1) next.push({id: lp.chain[i + 1], label: '', kind: 'chain'});
+    for (const [a, b, l] of lp.back) {
+      if (a === id) next.push({id: b, label: l, kind: 'back'});
+      if (b === id) prev.push({id: a, label: l, kind: 'back'});
+    }
+  }
+  for (const [a, b, l] of CROSS_LOOP_LINKS) {
+    if (a === id) next.push({id: b, label: l, kind: 'cross'});
+    if (b === id) prev.push({id: a, label: l, kind: 'cross'});
+  }
+  return {prev, next};
+}
+
+// ── 매일 자동 루프(scripts/daily-loop.mjs)의 단계표. 단계 이름이 바뀌면 시험이 알려 준다. ──
+// stages: 그 단계가 하는 일이 속한 작업 단계(실패하면 그 단계가 고장으로 뜬다). 결과를 쓰는 단계는 데이터로 따로 계산한다.
+// maxAgeHours: 이 시간보다 오래되면 '오래됨'. 없으면 일이 있을 때만 바뀌는 파일이라 나이로 판정하지 않는다.
+const DAILY_H = LIMITS.loopHours;
+export const DAILY_LOOP_STEPS = Object.freeze([
+  {key: 'server', label: '대시보드 서버 켜기', script: 'scripts/youtube-analytics-server.mjs', stages: ['Y1'], outputs: []},
+  {key: 'gitHooks', label: '저장 전 자동 검사 연결', script: 'scripts/ensure-git-hooks.mjs', stages: ['S_REVIEW'], outputs: []},
+  {key: 'sync', label: '유튜브 성과 동기화 · 7일 판정', script: 'scripts/youtube-analytics-server.mjs', stages: ['Y1', 'Y6'], outputs: [
+    {path: 'data/youtube/analytics-latest.json', maxAgeHours: LIMITS.syncHours, cadence: '매일'},
+    {path: 'data/youtube/catalog.json', maxAgeHours: LIMITS.syncHours, cadence: '매일'},
+    {path: 'data/youtube/views-7d.json', cadence: '공개 7일이 지난 영상이 있을 때'},
+    {path: 'data/youtube/success-patterns.json', cadence: '"통함" 판정이 날 때만'},
+  ]},
+  {key: 'postPublish', label: '공개 뒤 자동 정리 · 재생목록·고정 댓글·커뮤니티 게시·후보 등록', script: 'scripts/post-publish-pipeline.mjs', stages: ['Y5', 'C2', 'C1', 'E1'], outputs: [
+    {path: 'data/youtube/after-publish-done.json', cadence: '새 영상이 공개될 때'},
+    {path: 'data/youtube/community-posts.json', cadence: '후보·게시가 생길 때'},
+    {path: 'data/blog/english-posts.json', cadence: '공개 30일 안 롱폼이 새로 생길 때(복습 글 후보)'},
+  ]},
+  {key: 'pillar1', label: '기둥 1 키워드 창고 갱신', script: 'scripts/pillar1-keywords.mjs', stages: ['Y1'], outputs: [
+    {path: 'data/keywords/pillar1-keywords.json', maxAgeHours: DAILY_H, cadence: '매일'},
+  ]},
+  {key: 'pillar2Hub', label: '기둥 2 경쟁 채널 수집', script: 'scripts/pillar2-competitor-hub.mjs', stages: ['Y1'], outputs: [
+    {path: 'data/youtube/competitor-hub-v2/ledger.json', maxAgeHours: PILLAR2_FRESH_DAYS * 24, cadence: '매일(14일 넘으면 오래됨)'},
+    {path: 'data/youtube/competitor-hub-v2/audience-needs.json', cadence: '새 경쟁 영상이 들어올 때'},
+    {path: 'data/youtube/competitor-hub-v2/items', cadence: '새 경쟁 영상이 들어올 때'},
+  ]},
+  {key: 'lifetime', label: '영상 전체 기간 지표', script: 'scripts/video-lifetime.mjs', stages: ['Y1'], outputs: [
+    {path: 'data/youtube/video-lifetime.json', cadence: '한 번에 일부씩, 14일마다 새로'},
+  ]},
+  {key: 'audienceCountries', label: '나라별 시청 비율', script: 'scripts/audience-countries.mjs', stages: ['Y1'], outputs: [
+    {path: 'data/youtube/audience-countries.json', maxAgeHours: (COUNTRIES_REFRESH_DAYS + 1) * 24, cadence: `${COUNTRIES_REFRESH_DAYS}일마다`},
+  ]},
+  {key: 'studioExport', label: '스튜디오 28일·90일 지표', script: 'scripts/studio-export.mjs', stages: ['Y1'], outputs: [
+    {path: 'data/youtube/studio-metrics.json', maxAgeHours: DAILY_H, cadence: '매일'},
+  ]},
+  {key: 'studioFirst7d', label: '공개 첫 7일 노출·클릭률', script: 'scripts/studio-first7d.mjs', stages: ['Y1'], outputs: [
+    {path: 'data/youtube/studio-first7d.json', cadence: '새로 받을 영상이 있을 때'},
+  ]},
+  {key: 'studioAbTests', label: 'A/B 테스트 목록', script: 'scripts/studio-ab-tests.mjs', stages: ['Y1'], outputs: [
+    {path: 'data/youtube/studio-ab-tests.json', cadence: '확인할 영상이 있을 때'},
+  ]},
+  {key: 'sheetOutcomes', label: '비교 시트에 결과 기록', script: 'scripts/sheet-outcomes.mjs', stages: ['Y6'], outputs: [
+    {path: 'data/youtube/transform-sheets', cadence: '첫 7일 수치가 생긴 영상이 있을 때'},
+  ]},
+  {key: 'baselines', label: '형식별 기준선 계산', script: 'scripts/baseline.mjs', stages: ['Y6'], outputs: [
+    {path: 'data/youtube/baselines.json', maxAgeHours: DAILY_H, cadence: '매일'},
+  ]},
+  {key: 'outcomeFeedback', label: '성과 2축 되먹임', script: 'scripts/outcome-feedback.mjs', stages: ['Y6'], outputs: []},
+  {key: 'coldArchive', label: '오래된 대용량 파일 드라이브 보관', script: 'scripts/archive-cold-media.mjs', stages: ['S_REVIEW'], outputs: []},
+  {key: 'retention', label: '시청 유지 곡선', script: 'scripts/retention-curves.mjs', stages: ['Y1'], outputs: [
+    {path: 'data/youtube/retention', cadence: '한 번에 일부씩, 14일마다 새로'},
+  ]},
+  {key: 'packagingCases', label: '썸네일·제목 사례 수집', script: 'scripts/collect-packaging-cases.mjs', stages: ['Y1'], outputs: [
+    {path: 'data/youtube/packaging-cases.json', cadence: '새 사례가 있을 때'},
+  ]},
+  {key: 'englishSearchConsole', label: '영어 블로그 구글 실측', script: 'scripts/blog/search-console.mjs', stages: ['E3'], outputs: [
+    {path: 'data/blog/english-search-console.json', maxAgeHours: DAILY_H, cadence: '매일'},
+  ]},
+  {key: 'nextInput', label: '다음 기획 입력 요약 만들기', script: 'scripts/next-episode-input.mjs', stages: ['Y1'], outputs: [
+    {path: 'data/youtube/next-episode-input.md', maxAgeHours: DAILY_H, cadence: '매일'},
+  ]},
+  {key: 'workflowMap', label: '연결 지도 갱신', script: 'scripts/workflow-map.mjs', stages: ['S_REVIEW'], outputs: [
+    {path: 'knowledge/workflow-map/README.md', maxAgeHours: DAILY_H, cadence: '매일'},
+  ]},
+  {key: 'dashboard', label: '대시보드 데이터 통로 검사', script: 'scripts/daily-loop.mjs', stages: ['S_REVIEW'], outputs: []},
+  {key: 'tests', label: '자동 시험(단위·화면)', script: 'scripts/daily-loop.mjs', stages: ['S_REVIEW'], outputs: []},
+  {key: 'dataSync', label: '데이터 저장·올리기', script: 'scripts/loop-data-sync.mjs', stages: ['S_REVIEW'], outputs: []},
+]);
+// 루프 실행 기록 자체(루프가 안 돌면 여기서 드러난다)
+const LOOP_RECORD = {path: 'data/youtube/daily-loop.json', maxAgeHours: DAILY_H, cadence: '매일 루프가 끝날 때'};
+
+// 흔한 오류 원문 → 쉬운 말
+const ERROR_HINTS = [
+  [/EBUSY/i, '파일·폴더를 다른 프로그램이 잡고 있어 지우거나 옮기지 못함'],
+  [/ENOENT/i, '필요한 파일·폴더를 찾지 못함'],
+  [/EACCES|EPERM/i, '권한이 없어 막힘'],
+  [/ETIMEDOUT|timed? ?out|시간 초과/i, '응답이 너무 늦어 시간 초과'],
+  [/ECONNREFUSED|ECONNRESET|fetch failed|socket hang up/i, '연결이 끊기거나 서버가 응답하지 않음'],
+  [/quota|\b429\b|rate.?limit/i, '사용 한도를 넘음'],
+  [/\b401\b|\b403\b|invalid_grant|unauthori[sz]ed|login|로그인/i, '로그인·인증이 풀림'],
+];
+export function explainError(raw) {
+  const text = String(raw || '').trim();
+  if (!text) return '이유가 기록되지 않음';
+  const hangul = (text.match(/[가-힣]/g) || []).length;
+  if (hangul >= 6) return text.length > 90 ? `${text.slice(0, 88)}…` : text;
+  for (const [re, ko] of ERROR_HINTS) if (re.test(text)) return ko;
+  return '알 수 없는 오류(원문 참고)';
+}
+
+/** 마지막 매일 루프 실행에서 실패한 단계를 같은 이유끼리 묶어 쉬운 말로 돌려준다. */
+export function summarizeLoopFailures(dailyLoop) {
+  const steps = dailyLoop?.steps && typeof dailyLoop.steps === 'object' ? dailyLoop.steps : {};
+  const groups = new Map();
+  for (const [key, st] of Object.entries(steps)) {
+    if (!st || st.ok !== false) continue;
+    const def = DAILY_LOOP_STEPS.find((d) => d.key === key);
+    const why = explainError(st.error);
+    if (!groups.has(why)) groups.set(why, {why, keys: [], labels: [], scripts: [], raw: String(st.error || '').slice(0, 200)});
+    const g = groups.get(why);
+    g.keys.push(key);
+    g.labels.push(`${def?.label || key}(${key})`);
+    if (def?.script && !g.scripts.includes(def.script)) g.scripts.push(def.script);
+  }
+  return [...groups.values()];
+}
 
 const readTextSafe = (filePath) => {
   try {
@@ -766,7 +967,7 @@ export function parseConsumptionMapRows(markdown) {
       const consumers = [...(cells[2] || '').matchAll(/`([^`]+)`/g)]
         .map((m) => m[1])
         .filter((p) => /[/.]/.test(p) && !p.startsWith('/api/'));
-      return {name, key: name.replace(/\/$/, ''), consumers, grade: cells[3] || ''};
+      return {name, key: name.replace(/\/$/, ''), producer: cells[1] || '', consumers, grade: cells[3] || '', note: cells[4] || ''};
     })
     .filter(Boolean);
 }
@@ -1032,20 +1233,31 @@ export function evaluateWorkflowState(snapshot = {}) {
     dormantScripts = [],
     discussions = [],
     researchStats = {},
+    dailyLoop = null,
   } = snapshot;
 
   const nowDate = now instanceof Date ? now : new Date(now);
   const stageStates = new Map();
   for (const stage of WORKFLOW_STAGES) {
-    stageStates.set(stage.id, {status: 'ok', reasons: []});
+    stageStates.set(stage.id, {status: 'ok', reasons: [], items: []});
   }
 
-  const mark = (stageId, status, reason) => {
+  // 상태 순위: 고장 > 대표님 확인 대기 > 점검 필요 > 정상. 이유마다 누가 할 일인지(who)·고칠 곳(fix)·원문(raw)을 같이 남긴다.
+  const mark = (stageId, status, reason, extra = {}) => {
     const cur = stageStates.get(stageId);
     if (!cur) return;
-    if (reason && !cur.reasons.includes(reason)) cur.reasons.push(reason);
-    if (status === 'broken') cur.status = 'broken';
-    else if (status === 'stale' && cur.status !== 'broken') cur.status = 'stale';
+    if (reason && !cur.reasons.includes(reason)) {
+      cur.reasons.push(reason);
+      cur.items.push({
+        status,
+        text: reason,
+        who: extra.who || STATUS_INFO[status]?.who || 'AI',
+        fix: extra.fix || '',
+        raw: extra.raw || '',
+        cause: extra.cause || '',
+      });
+    }
+    if ((STATUS_RANK[status] ?? 0) > (STATUS_RANK[cur.status] ?? 0)) cur.status = status;
   };
 
   // 1) 단계별 선언 파일 존재 확인 (optional 제외)
@@ -1059,7 +1271,7 @@ export function evaluateWorkflowState(snapshot = {}) {
     ].filter((item) => !item.optional);
     for (const item of required) {
       if (!existingPaths.has(item.path)) {
-        mark(stage.id, 'broken', `필요 파일 없음: ${item.path}`);
+        mark(stage.id, 'broken', `필요 파일 없음: ${item.path}`, {fix: item.path, cause: `missing:${item.path}`});
       }
     }
   }
@@ -1081,7 +1293,17 @@ export function evaluateWorkflowState(snapshot = {}) {
   for (const prob of loopHealth.problems || []) {
     const id = String(prob.id || '');
     const text = String(prob.text || id);
-    if (id === 'loop-step') mark('Y1', 'broken', text);
+    if (id === 'loop-step') {
+      const groups = summarizeLoopFailures(dailyLoop);
+      if (!groups.length) mark('Y1', 'broken', text, {fix: 'data/youtube/daily-loop.json'});
+      for (const g of groups) {
+        // 실패한 일이 속한 작업 단계에 고장을 단다(단계표의 stages). 원문이 쉬운 한글 설명과 같으면 다시 적지 않는다.
+        const owners = [...new Set(g.keys.flatMap((k) => DAILY_LOOP_STEPS.find((d) => d.key === k)?.stages || ['Y1']))];
+        for (const sid of owners) {
+          mark(sid, 'broken', `매일 루프 ${g.labels.join(' · ')} 실패 — ${g.why}`, {fix: g.scripts.join(', '), raw: g.raw && g.raw !== g.why ? g.raw : '', cause: `step:${g.keys.join(',')}`});
+        }
+      }
+    }
     else if (['loop-ran', 'sync-stale', 'audience-stale', 'competitors-stale', 'research-stale', 'research-thin', 'next-input-stale'].includes(id)) {
       mark('Y1', 'stale', text);
     } else if (['brief-sources', 'brief-input'].includes(id)) {
@@ -1099,31 +1321,32 @@ export function evaluateWorkflowState(snapshot = {}) {
   }
 
   // 4) 블로그 상태
+  // 멈춤은 고장이 아니라 대표님 확인을 기다리는 상태다(2026-12-04 검수: 고장과 섞여 보이던 문제).
   if (blogStatus.paused) {
-    mark('B3', 'broken', `블로그 자동 발행 멈춤 (${blogStatus.pauseReason || '사유 확인'})`);
-    mark('B4_REVIEW', 'broken', `멈춤 상태 — 대표님 승인 전 재개 금지`);
+    mark('B3', 'waiting', `블로그 무인 발행 멈춤 — ${blogStatus.pauseReason || '멈춘 이유 확인'}`, {who: '대표님', fix: 'data/blog/tech-paused.json', cause: 'blog-paused'});
+    mark('B4_REVIEW', 'waiting', '멈춤 상태라 대표님이 다시 켜기 전까지 재개 금지', {who: '대표님', fix: 'data/blog/tech-paused.json', cause: 'blog-paused'});
   }
   if (blogStatus.hasWarning) {
-    mark('B4_REVIEW', 'broken', '주간 3대 경고 화면에서 경고 감지');
+    mark('B4_REVIEW', 'broken', '주간 3대 경고 화면(서치 콘솔·애드센스·쿠팡)에서 경고 감지', {who: '대표님·AI', fix: 'data/blog/signal-checks.json'});
   } else if (blogStatus.signalCheckStale) {
-    mark('B4_REVIEW', 'stale', `주간 경고 점검 ${SIGNAL_CHECK_DAYS}일 경과 또는 기록 없음`);
+    mark('B4_REVIEW', 'stale', `주간 경고 점검이 ${SIGNAL_CHECK_DAYS}일 넘게 안 됨(또는 기록 없음)`, {fix: 'data/blog/signal-checks.json'});
   }
   if (blogStatus.queueLow) {
-    mark('B1', 'stale', `블로그 대기열 부족 (${blogStatus.queueCount ?? 0}개 / 최소 ${QUEUE_LOW}개)`);
+    mark('B1', 'stale', `블로그 대기열 부족 (${blogStatus.queueCount ?? 0}개 / 최소 ${QUEUE_LOW}개)`, {fix: 'data/blog/tech-queue.json'});
   }
   if ((blogStatus.unmeasuredQueueCount || 0) > 0) {
-    mark('B1', 'stale', `검색량 미확인 주제 ${blogStatus.unmeasuredQueueCount}개`);
+    mark('B1', 'stale', `검색량 미확인 주제 ${blogStatus.unmeasuredQueueCount}개`, {fix: 'data/blog/tech-queue.json'});
   }
 
   // 5) 커뮤니티 상태
   if (communityState.missingFile) {
-    mark('C1', 'broken', '커뮤니티 보관함(community-posts.json) 없음');
+    mark('C1', 'broken', '커뮤니티 보관함(community-posts.json) 없음', {fix: 'data/youtube/community-posts.json'});
   } else {
     if ((communityState.unapprovedCount || 0) > 0) {
-      mark('C1_REVIEW', 'stale', `일괄 승인 대기 게시물 ${communityState.unapprovedCount}건`);
+      mark('C1_REVIEW', 'waiting', `커뮤니티 게시물 ${communityState.unapprovedCount}건이 대표님 일괄 승인을 기다림`, {who: '대표님', fix: 'data/youtube/community-posts.json'});
     }
     if (communityState.staleNoActivity) {
-      mark('C2', 'stale', `최근 ${COMMUNITY_STALE_DAYS}일 내 커뮤니티 게시·예약 없음`);
+      mark('C2', 'stale', `최근 ${COMMUNITY_STALE_DAYS}일 내 커뮤니티 게시·예약 없음`, {fix: 'data/youtube/community-posts.json'});
     }
   }
 
@@ -1149,7 +1372,7 @@ export function evaluateWorkflowState(snapshot = {}) {
   for (const stage of WORKFLOW_STAGES) {
     const st = stageStates.get(stage.id);
     if (st.status !== 'ok') {
-      issues.push({stageId: stage.id, code: stage.code, title: stage.title, status: st.status, reasons: st.reasons});
+      issues.push({stageId: stage.id, code: stage.code, title: stage.title, status: st.status, reasons: st.reasons, items: st.items});
     }
   }
 
@@ -1158,6 +1381,7 @@ export function evaluateWorkflowState(snapshot = {}) {
     stagesOk: [...stageStates.values()].filter((s) => s.status === 'ok').length,
     stagesStale: [...stageStates.values()].filter((s) => s.status === 'stale').length,
     stagesBroken: [...stageStates.values()].filter((s) => s.status === 'broken').length,
+    stagesWaiting: [...stageStates.values()].filter((s) => s.status === 'waiting').length,
     refsTotal: referenceBundles.length,
     refsConnected: connectedRefs.length,
     refsPending: pendingRefs.length,
@@ -1168,6 +1392,9 @@ export function evaluateWorkflowState(snapshot = {}) {
 
   return {
     generatedAt: toKstStamp(nowDate),
+    nowIso: nowDate.toISOString(),
+    dailyLoop,
+    dataMapRows,
     stageStates,
     issues,
     counts,
@@ -1291,18 +1518,14 @@ export async function scanWorkflowState(projectDir, {now = new Date()} = {}) {
     pillar2Analyzed: p2Analyzed,
   };
 
-  const fileInfo = {};
-  for (const stage of WORKFLOW_STAGES) {
-    for (const item of [...stage.dataInputs, ...stage.dataOutputs]) {
-      if (fileInfo[item.path]) continue;
-      try {
-        const st = statSync(join(projectDir, item.path));
-        fileInfo[item.path] = {exists: true, mtimeMs: st.mtimeMs};
-      } catch {
-        fileInfo[item.path] = {exists: false};
-      }
-    }
-  }
+  // 데이터 흐름 지도용 원자료: 파일 상태 · 실제 코드·문서의 쓰는 곳 증거 · 지난밤 매일 루프 결과
+  const dataPaths = new Set();
+  for (const stage of WORKFLOW_STAGES) for (const item of [...stage.dataInputs, ...stage.dataOutputs]) dataPaths.add(item.path);
+  for (const d of DAILY_LOOP_STEPS) for (const o of d.outputs) dataPaths.add(o.path);
+  dataPaths.add(LOOP_RECORD.path);
+  const fileInfo = readFileFacts(projectDir, [...dataPaths]);
+  const usage = scanUsageEvidence(projectDir, [...dataPaths]);
+  const dailyLoop = readJsonSafe(join(dataYtDir, 'daily-loop.json'), null);
 
   const evaluated = evaluateWorkflowState({
     now: nowDate,
@@ -1321,8 +1544,12 @@ export async function scanWorkflowState(projectDir, {now = new Date()} = {}) {
     dormantScripts: dormantFiles,
     discussions,
     researchStats,
+    dailyLoop,
   });
   evaluated.fileInfo = fileInfo;
+  evaluated.usage = usage;
+  evaluated.dailyLoop = dailyLoop;
+  evaluated.dataMapRows = dataMapRows;
   evaluated.nowIso = nowDate.toISOString();
   return evaluated;
 }
@@ -1334,12 +1561,53 @@ function mermaidClassDefs() {
     '  classDef reviewOk fill:#f0fff4,stroke:#2f855a,color:#1a202c,stroke-width:1.5px',
     '  classDef stale fill:#fffaf0,stroke:#dd6b20,color:#7b341e,stroke-width:2.5px',
     '  classDef broken fill:#fff5f5,stroke:#c53030,color:#742a2a,stroke-width:3px',
+    '  classDef waiting fill:#f5f3ff,stroke:#7c3aed,color:#4c1d95,stroke-width:2.5px',
+    '  classDef otherLoop fill:#f1f5f9,stroke:#94a3b8,color:#64748b,stroke-dasharray:4 3',
   ].join('\n');
+}
+
+/**
+ * 순서도용: 루프의 순서·되돌림 화살표와 다른 루프 단계와 오가는 연결(바깥 단계는 회색 참고 상자 REF_단계).
+ * 모든 순서도가 WORKFLOW_LOOPS·CROSS_LOOP_LINKS 하나에서 그리므로 그림마다 루프가 달라지지 않는다.
+ */
+function loopFlowLines(loopIds, existingPairs = new Set()) {
+  const loops = WORKFLOW_LOOPS.filter((lp) => loopIds.includes(lp.id));
+  const ids = new Set(loops.flatMap((lp) => lp.chain));
+  const lines = [];
+  const refs = [];
+  for (const lp of loops) {
+    lp.chain.forEach((id, i) => {
+      if (i === 0) return;
+      lines.push(`  ${lp.chain[i - 1]} --> ${id}`);
+      existingPairs.add(`${lp.chain[i - 1]}->${id}`);
+    });
+    for (const [a, b, l] of lp.back) {
+      lines.push(`  ${a} -. "${safeLabel(l)}" .-> ${b}`);
+      existingPairs.add(`${a}->${b}`);
+    }
+  }
+  const ref = (id) => {
+    if (ids.has(id)) return id;
+    const rid = `REF_${id}`;
+    if (!refs.includes(rid)) {
+      const s = WORKFLOW_STAGES.find((x) => x.id === id);
+      refs.push(rid);
+      lines.push(`  ${rid}["${safeLabel(`${s?.code || id} ${s?.title || ''}`)}<br/>${safeLabel(`(${loopOfStage(id)?.label || '다른 루프'})`)}"]`);
+    }
+    return rid;
+  };
+  for (const [a, b, l] of CROSS_LOOP_LINKS) {
+    if (!ids.has(a) && !ids.has(b)) continue;
+    lines.push(`  ${ref(a)} -. "${safeLabel(l)}" .-> ${ref(b)}`);
+    existingPairs.add(`${a}->${b}`);
+  }
+  return {lines, refs};
 }
 
 function nodeClass(stage, state) {
   const st = state.stageStates.get(stage.id)?.status || 'ok';
   if (st === 'broken') return 'broken';
+  if (st === 'waiting') return 'waiting';
   if (st === 'stale') return 'stale';
   if (stage.kind === 'gate') return 'gateOk';
   if (stage.kind === 'review') return 'reviewOk';
@@ -1347,16 +1615,15 @@ function nodeClass(stage, state) {
 }
 
 function statusTag(status) {
-  if (status === 'broken') return '🔴 끊김/멈춤';
-  if (status === 'stale') return '🟠 점검 필요';
-  return '🟢 정상';
+  const info = STATUS_INFO[status] || STATUS_INFO.ok;
+  return `${info.icon} ${info.label}`;
 }
 
 function stageNodeLine(stage, state, detail = '') {
   const st = state.stageStates.get(stage.id)?.status || 'ok';
-  const badge = st === 'broken' ? '🔴 ' : st === 'stale' ? '🟠 ' : '';
+  const badge = st === 'ok' ? '' : `${STATUS_INFO[st]?.icon || ''} `;
   const extra = detail ? `<br/>${safeLabel(detail)}` : '';
-  const text = `${badge}${stage.code} ${stage.title}${extra}`;
+  const text = `${badge}${stage.code} ${stage.title}<br/>${stageModeText(stage)}${extra}`;
   return `  ${stage.id}["${safeLabel(text)}"]`;
 }
 
@@ -1379,48 +1646,19 @@ function renderFlowEdges(state, scope, existingPairs = new Set()) {
 }
 
 export function renderMermaidOverview(state) {
-  const header = `<!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->\n# 00. 채널 전체 운영 큰 그림 (순서도)\n\n> 갱신: ${state.generatedAt} · 정상 ${state.counts.stagesOk} · 점검 필요 ${state.counts.stagesStale} · 끊김/멈춤 ${state.counts.stagesBroken}\n\n`;
+  const header = `<!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->\n# 00. 채널 전체 운영 큰 그림 (순서도)\n\n> 갱신: ${state.generatedAt} · 작업 단계 ${state.counts.stagesTotal}개: 정상 ${state.counts.stagesOk} · 점검 필요 ${state.counts.stagesStale} · 대표님 확인 대기 ${state.counts.stagesWaiting ?? 0} · 고장 ${state.counts.stagesBroken}\n\n`;
   const lines = ['```mermaid', 'flowchart TB'];
 
-  lines.push('  subgraph YT["유튜브 흐름 (Y1~Y6 + 3대 승인 관문)"]');
-  lines.push('    direction TB');
-  for (const s of WORKFLOW_STAGES.filter((x) => x.domain === 'youtube')) lines.push(stageNodeLine(s, state));
-  lines.push('    Y1 --> Y2 --> Y3 --> Y3_REVIEW --> Y4 --> Y4_REVIEW --> Y5_REVIEW --> Y5 --> Y6');
-  lines.push('    Y6 -. "다음 편 기획 반영" .-> Y2');
-  lines.push('  end');
-
-  lines.push('  subgraph BL["가전 블로그 흐름 (B1~B4 + 2중 검수)"]');
-  lines.push('    direction TB');
-  for (const s of WORKFLOW_STAGES.filter((x) => x.domain === 'blog')) lines.push(stageNodeLine(s, state));
-  lines.push('    B1 --> B2 --> B2_REVIEW --> B3 --> B4');
-  lines.push('    B4 -. "색인·실적 반영" .-> B1');
-  lines.push('    B4 --> B4_REVIEW');
-  lines.push('  end');
-
-  lines.push('  subgraph EBL["영어 블로그 흐름 (E1~E3 + 2중 검수)"]');
-  lines.push('    direction TB');
-  for (const s of WORKFLOW_STAGES.filter((x) => x.domain === 'english_blog')) lines.push(stageNodeLine(s, state));
-  lines.push('    E1 --> E2 --> E2_REVIEW --> E3');
-  lines.push('  end');
-
-  lines.push('  subgraph CM["커뮤니티 흐름 (C1~C2)"]');
-  lines.push('    direction TB');
-  for (const s of WORKFLOW_STAGES.filter((x) => x.domain === 'community')) lines.push(stageNodeLine(s, state));
-  lines.push('    C1 --> C1_REVIEW --> C2');
-  lines.push('  end');
-
-  lines.push('  subgraph SYS["공통 안전 바닥선"]');
-  lines.push('    direction TB');
-  for (const s of WORKFLOW_STAGES.filter((x) => x.domain === 'system')) lines.push(stageNodeLine(s, state));
-  lines.push('  end');
-
-  const existingPairs = new Set(['Y5->E1', 'E3->C1', 'B4_REVIEW->Y5', 'S_REVIEW->Y3_REVIEW', 'S_REVIEW->B2_REVIEW', 'S_REVIEW->E2_REVIEW', 'Y6->Y2', 'B4->B1', 'B4->B4_REVIEW']);
-  lines.push('  Y5 -. "영상 복습 글 소재" .-> E1');
-  lines.push('  E3 -. "복습 링크·퀴즈 공유" .-> C1');
-  lines.push('  B4_REVIEW -. "동일 애드센스 보호" .-> Y5');
-  lines.push('  S_REVIEW -. "저장·규칙·위키 보호" .-> Y3_REVIEW');
-  lines.push('  S_REVIEW -. "저장·규칙 보호" .-> B2_REVIEW');
-  lines.push('  S_REVIEW -. "저장·규칙 보호" .-> E2_REVIEW');
+  // 루프마다 묶음 하나(이름은 WORKFLOW_LOOPS의 루프 이름). 순서·되돌림·루프 사이 연결도 같은 정의에서 그린다.
+  const SUBGRAPH_IDS = {youtube: 'YT', blog: 'BL', english_blog: 'EBL', community: 'CM', system: 'SYS'};
+  for (const lp of WORKFLOW_LOOPS) {
+    lines.push(`  subgraph ${SUBGRAPH_IDS[lp.id] || lp.id}["🔁 ${safeLabel(lp.label)}"]`);
+    lines.push('    direction TB');
+    for (const id of lp.chain) lines.push(stageNodeLine(WORKFLOW_STAGES.find((x) => x.id === id), state));
+    lines.push('  end');
+  }
+  const existingPairs = new Set();
+  lines.push(...loopFlowLines(WORKFLOW_LOOPS.map((lp) => lp.id), existingPairs).lines);
   lines.push(...renderFlowEdges(state, 'overview', existingPairs));
 
   lines.push(mermaidClassDefs());
@@ -1448,14 +1686,14 @@ export function renderMermaidYoutube(state) {
     const meta = [skillText, dataText].filter(Boolean).join(' · ');
     lines.push(stageNodeLine(s, state, meta));
   }
-  const existingPairs = new Set(['Y6->Y2', 'Y1->Y2', 'Y1->Y3']);
-  lines.push('  Y1 --> Y2 --> Y3 --> Y3_REVIEW --> Y4 --> Y4_REVIEW --> Y5_REVIEW --> Y5 --> Y6');
-  lines.push('  Y6 -. "기준선·7일 결과 되먹임" .-> Y2');
-  lines.push('  Y1 -. "다음 기획 입력 1장 · 기둥 1 키워드" .-> Y2');
+  const existingPairs = new Set(['Y1->Y3']);
+  const flow = loopFlowLines(['youtube'], existingPairs);
+  lines.push(...flow.lines);
   lines.push('  Y1 -. "사례집·경쟁 허브 분석본" .-> Y3');
   lines.push(...renderFlowEdges(state, 'youtube', existingPairs));
   lines.push(mermaidClassDefs());
   for (const s of ytStages) lines.push(`  class ${s.id} ${nodeClass(s, state)}`);
+  for (const rid of flow.refs) lines.push(`  class ${rid} otherLoop`);
   lines.push('```');
   return `${lines.join('\n')}\n`;
 }
@@ -1470,40 +1708,35 @@ export function renderMermaidBlogCommunity(state) {
     ``,
     '```mermaid',
     'flowchart LR',
-    '  subgraph BLOG["가전 블로그 (tech.d40m.com)"]',
+    `  subgraph BLOG["🔁 ${loopOfStage('B1')?.label} (tech.d40m.com)"]`,
   ];
   for (const s of stages.filter((x) => x.domain === 'blog')) {
     const scriptText = s.scripts.length ? `도구 ${s.scripts.length}개` : '';
     lines.push(stageNodeLine(s, state, scriptText));
   }
-  lines.push('    B1 --> B2 --> B2_REVIEW --> B3 --> B4');
-  lines.push('    B4 -. "색인·쿠팡 실적 반영" .-> B1');
-  lines.push('    B4 --> B4_REVIEW');
-  lines.push('    B4_REVIEW -. "경고 시 자동 멈춤" .-> B3');
   lines.push('  end');
 
-  lines.push('  subgraph EBLOG["영어 블로그 (english.d40m.com)"]');
+  lines.push(`  subgraph EBLOG["🔁 ${loopOfStage('E1')?.label} (english.d40m.com)"]`);
   for (const s of stages.filter((x) => x.domain === 'english_blog')) {
     const scriptText = s.scripts.length ? `도구 ${s.scripts.length}개` : '';
     lines.push(stageNodeLine(s, state, scriptText));
   }
-  lines.push('    E1 --> E2 --> E2_REVIEW --> E3');
-  lines.push('    E3 -. "영어 서치 콘솔 실측" .-> E1');
   lines.push('  end');
 
-  lines.push('  subgraph COMM["유튜브 커뮤니티 (주 2~3회 독립 운영)"]');
+  lines.push(`  subgraph COMM["🔁 ${loopOfStage('C1')?.label} (주 2~3회 독립 운영)"]`);
   for (const s of stages.filter((x) => x.domain === 'community')) lines.push(stageNodeLine(s, state));
-  lines.push('    C1 --> C1_REVIEW --> C2');
   lines.push('  end');
 
-  const existingPairs = new Set(['E3->C1', 'E3->E1']);
-  lines.push('  Y2_REF["유튜브 영상 목록·시청자 고민"] -. "복습 글·퀴즈 소재" .-> E1');
-  lines.push('  Y2_REF -. "퀴즈 소재 참고" .-> C1');
-  lines.push('  E3 -. "복습 링크 공유" .-> C1');
+  const existingPairs = new Set();
+  const flow = loopFlowLines(['blog', 'english_blog', 'community'], existingPairs);
+  lines.push(...flow.lines);
+  lines.push('  YT_DATA["유튜브 영상 목록 · 시청자 고민(경쟁 허브)"] -. "지난 영상 복습 글 소재" .-> E1');
+  lines.push('  YT_DATA -. "퀴즈·설문 소재" .-> C1');
   lines.push(...renderFlowEdges(state, 'blog', existingPairs).filter((l) => !l.includes('Y2 ') && !l.includes(' Y2')));
   lines.push(mermaidClassDefs());
-  lines.push('  class Y2_REF stepOk');
+  lines.push('  class YT_DATA stepOk');
   for (const s of stages) lines.push(`  class ${s.id} ${nodeClass(s, state)}`);
+  for (const rid of flow.refs) lines.push(`  class ${rid} otherLoop`);
   lines.push('```');
   return `${lines.join('\n')}\n`;
 }
@@ -1524,7 +1757,7 @@ export function renderMermaidResearchSynergy(state) {
     '  subgraph YT_R["1. 유튜브 (피드 클릭 1순위)"]',
     '    YT_KW["기둥 1 · 키워드·롱테일 입구 (네이버 연관어 + 3사 자동완성)"]',
     `    YT_COMP["기둥 2 · 1시 3배↑ 자동 + 브리핑 조사탭 보충 (교육 ${repLabel})"]`,
-    `    YT_CASE["사례집: 한국 15+해외 5 (${caseLabel})"]`,
+    `    YT_CASE["이웃 분야 썸네일·제목 사례집 (${caseLabel})"]`,
     '    YT_IN["Y2/Y3 기획 출발 요약(핵심 6덩어리 + 7영역 알짜 연결)"]',
     '    YT_GAP["대기: 검색어 3곳 분담 · 반복 키워드 집계 (12/14 후)"]',
     '    YT_KW --> YT_IN',
@@ -1552,11 +1785,62 @@ export function renderMermaidResearchSynergy(state) {
     '  end',
     '  BE_POST -. "검색 터진 주제 역제안(예정)" .-> YT_IN',
     mermaidClassDefs(),
-    '  class YT_KW,YT_COMP,YT_CASE,YT_IN,BT_GSC,BT_Q,BT_POST,BT_BM,BE_SRC,BE_POST,CM_IN,CM_FB stepOk',
+    ...synergyNodeClasses(state),
     '  class YT_GAP stale',
     '```',
   ];
   return `${lines.join('\n')}\n`;
+}
+
+// 순서도 상자 ↔ 실제 파일(상자 색을 파일 상태로 정한다)
+const SYNERGY_NODE_FILES = Object.freeze({
+  YT_KW: 'data/keywords/pillar1-keywords.json',
+  YT_COMP: 'data/youtube/competitor-hub-v2/ledger.json',
+  YT_CASE: 'data/youtube/packaging-cases.json',
+  YT_IN: 'data/youtube/next-episode-input.md',
+  BT_GSC: 'data/blog/search-console.json',
+  BT_Q: 'data/blog/tech-queue.json',
+  BT_POST: 'data/blog/tech-posts.json',
+  BE_SRC: 'data/blog/english-search-console.json',
+  BE_POST: 'data/blog/english-posts.json',
+  CM_IN: 'data/youtube/competitor-hub-v2/audience-needs.json',
+  CM_FB: 'data/youtube/community-posts.json',
+});
+function fileStatusLookup(state) {
+  const model = buildDataFlowModel(state);
+  return new Map(model.files.map((f) => [f.path, f]));
+}
+function synergyNodeClasses(state) {
+  const byPath = fileStatusLookup(state);
+  const groups = new Map();
+  for (const node of ['YT_KW', 'YT_COMP', 'YT_CASE', 'YT_IN', 'BT_GSC', 'BT_Q', 'BT_POST', 'BT_BM', 'BE_SRC', 'BE_POST', 'CM_IN', 'CM_FB']) {
+    const f = byPath.get(SYNERGY_NODE_FILES[node]);
+    const cls = !f || f.status === 'ok' || f.status === 'none' ? 'stepOk' : f.status;
+    if (!groups.has(cls)) groups.set(cls, []);
+    groups.get(cls).push(node);
+  }
+  return [...groups].map(([cls, nodes]) => `  class ${nodes.join(',')} ${cls}`);
+}
+/** 마인드맵 줄의 초록불(🟢)을 그 줄에 적힌 파일의 실제 상태로 바꾸고, 긴 경로는 짧은 이름으로 보인다. 계획 표시(🟡·🟠)는 그대로 둔다. */
+function applyLiveFileStatus(state, lines) {
+  const byPath = fileStatusLookup(state);
+  const rank = {ok: 0, none: 0, stale: 1, waiting: 2, broken: 3};
+  const tick = String.fromCharCode(96);
+  const pathRe = new RegExp(`\(${tick}([^${tick}]+)${tick}\)`, 'g');
+  return lines.map((line) => {
+    const paths = [...line.matchAll(pathRe)].map((m) => m[1]);
+    if (!paths.length) return line;
+    let out = line;
+    let worst = null;
+    for (const p of paths) {
+      const f = byPath.get(p);
+      if (!f) continue;
+      out = out.replace(`${tick}${p}${tick}`, `${tick}${f.short}${tick}`);
+      if (!worst || rank[f.status] > rank[worst.status]) worst = f;
+    }
+    if (worst && out.startsWith('- 🟢')) out = `- ${FILE_STATUS_INFO[worst.status].icon}${out.slice('- 🟢'.length)}`;
+    return out;
+  });
 }
 
 export function renderResearchSynergyMindmap(state) {
@@ -1571,7 +1855,7 @@ export function renderResearchSynergyMindmap(state) {
     `- 🟢 기둥 1 · 키워드·롱테일 입구: 네이버 연관어·월 검색량 + 구글·유튜브·네이버(로그아웃 크롬) 자동완성 통합 (\`data/keywords/pillar1-keywords.json\`)`,
     `- 🟢 기둥 2 · 경쟁 통합 허브 v2 (${p2Label}): 1시 공식 API(배수 3배↑+저배수 대조 자동) + 아침 브리핑 '조사탭 데이터 보충' 크롬 제미나이 링크 투입 투트랙 (\`data/youtube/competitor-hub-v2/ledger.json\`)`,
     `- 🟢 핵심 알짜 이관 완료: 옛 45편 중 3배↑ 핵심 영상·시청자 고민 105건 통합 보존 (\`data/youtube/competitor-hub-v2/audience-needs.json\`)`,
-    `- 🟢 이웃 분야 사례집 ${caseLabel}: 한국 15+해외 5 (\`data/youtube/packaging-cases.json\`)`,
+    `- 🟢 이웃 분야 썸네일·제목 사례집 ${caseLabel} (\`data/youtube/packaging-cases.json\`)`,
     `- 🟢 기획 전 기출 중복 경고(기획 출발 요약 5번, 최근 편과 겹치는 낱말 자동 표시) · 소재 후보 4가지 통과 검증 가동`,
     `- 🟡 연결 예정: 7일 성과→수확/휴식 자동 전환 · 주제 검색 소량 검증`,
     `- 🟠 동결 대기(12/14 후): 검색어 3곳 분담(설명🟢·제목🟡·썸네일🔴) · 반복 키워드 집계`,
@@ -1588,7 +1872,7 @@ export function renderResearchSynergyMindmap(state) {
     `- 🟢 시청자 고민 소재 (\`data/youtube/competitor-hub-v2/audience-needs.json\`) + 독립 보관함 (\`data/youtube/community-posts.json\`)`,
     `- 🟢 투표·댓글 반응 조건부 되먹임 연결 완료(0건 숨김 · 반응 시 기획 출발 노트 자동 표시)`,
   ];
-  return `${lines.join('\n')}\n`;
+  return `${applyLiveFileStatus(state, lines).join('\n')}\n`;
 }
 
 export function renderMermaidRulesRefs(state) {
@@ -1656,14 +1940,6 @@ export function renderMermaidRulesRefs(state) {
 }
 
 export function renderMindmap(state) {
-  const domainTitles = [
-    ['youtube', '유튜브 흐름 (Y1~Y6 + 3대 검수)'],
-    ['blog', '가전 블로그 흐름 (B1~B4 + 2중 검수)'],
-    ['english_blog', '영어 블로그 흐름 (E1~E3 + 2중 검수)'],
-    ['community', '커뮤니티 흐름 (C1~C2 + 검수)'],
-    ['system', '공통 시스템 안전선 (S-검수)'],
-  ];
-
   const lines = [
     '---',
     'markmap:',
@@ -1676,18 +1952,47 @@ export function renderMindmap(state) {
     '',
   ];
 
-  for (const [domain, label] of domainTitles) {
-    lines.push(`## ${label}`);
-    for (const s of WORKFLOW_STAGES.filter((x) => x.domain === domain)) {
+  const shortOf = buildShortNames(collectKnownPaths());
+  const sp = (p) => shortOf[p] || String(p).split('/').pop();
+  const codeOfId = (id) => WORKFLOW_STAGES.find((x) => x.id === id)?.code || id;
+  const runSteps = state.dailyLoop?.steps && typeof state.dailyLoop.steps === 'object' ? state.dailyLoop.steps : {};
+  const stepIcon = (k) => (runSteps[k] ? (runSteps[k].ok === false ? '🔴' : '🟢') : '⚪');
+  // 가지 제목 = 루프 이름(순서도·데이터 흐름·AI 진입점과 같은 이름). 단계는 루프 순서대로.
+  for (const lp of WORKFLOW_LOOPS) {
+    // 마크맵은 '## 제목' 바로 밑 글머리표를 하위 제목과 같이 두면 그리지 않는다 → 루프 정보도 제목 줄(###)로 둔다
+    lines.push(`## 🔁 ${lp.label} (${lp.chain.map(codeOfId).join(' → ')})`);
+    if (lp.start) lines.push(`### 🧭 시작: ${lp.start}`);
+    if (lp.back.length) lines.push(`### ↩️ 되돌림: ${lp.back.map(([a, b, l]) => `${codeOfId(a)}→${codeOfId(b)} ${l}`).join(' / ')}`);
+    const ids = new Set(lp.chain);
+    const crossOut = CROSS_LOOP_LINKS.filter(([a, b]) => ids.has(a) && !ids.has(b));
+    const crossIn = CROSS_LOOP_LINKS.filter(([a, b]) => !ids.has(a) && ids.has(b));
+    if (crossOut.length || crossIn.length) {
+      lines.push(`### 🔗 다른 루프와 연결 (${crossOut.length + crossIn.length})`);
+      for (const [a, b, l] of crossOut) lines.push(`- 나감: ${codeOfId(a)}→${codeOfId(b)} ${l} (${loopOfStage(b)?.label || ''})`);
+      for (const [a, b, l] of crossIn) lines.push(`- 들어옴: ${codeOfId(a)}→${codeOfId(b)} ${l} (${loopOfStage(a)?.label || ''})`);
+    }
+    for (const s of lp.chain.map((id) => WORKFLOW_STAGES.find((x) => x.id === id)).filter(Boolean)) {
       const st = state.stageStates.get(s.id) || {status: 'ok', reasons: []};
       const applied = state.appliedPropagation?.byStageId?.get(s.id);
       const mergedChecks = [...(s.checks || [])];
       for (const ec of applied?.extraChecks || []) {
         if (!mergedChecks.includes(ec)) mergedChecks.push(ec);
       }
-      lines.push(`### ${statusTag(st.status)} · ${s.code} ${s.title}`);
+      lines.push(`### ${statusTag(st.status)} · ${s.code} ${s.title} · ${stageModeText(s)}`);
+      lines.push(`- 누가 움직이나: ${s.mode?.text || stageModeText(s)}`);
       lines.push(`- 언제 켜짐: ${s.when}`);
       lines.push(`- 승인·자동: ${s.approval}`);
+      const nb = stageNeighbors(s.id);
+      const nbText = [
+        nb.prev.length ? `앞 ${nb.prev.map((n) => codeOfId(n.id)).join(', ')}` : '',
+        nb.next.length ? `다음 ${nb.next.map((n) => codeOfId(n.id)).join(', ')}` : '',
+      ].filter(Boolean).join(' · ');
+      if (nbText) lines.push(`- 루프 위치: ${nbText}`);
+      const ownSteps = DAILY_LOOP_STEPS.filter((d) => (d.stages || []).includes(s.id));
+      if (ownSteps.length) {
+        lines.push(`- 매일 새벽 루프가 하는 일 (${ownSteps.length})`);
+        for (const d of ownSteps) lines.push(`  - ${stepIcon(d.key)} ${d.label} (${d.key})`);
+      }
       if (mergedChecks.length) {
         lines.push(`- 검수 세부 항목 (${mergedChecks.length})`);
         for (const c of mergedChecks) lines.push(`  - ${String(c).slice(0, 175)}`);
@@ -1703,32 +2008,35 @@ export function renderMindmap(state) {
       }
       if (s.skills.length) {
         lines.push(`- 붙는 스킬 (${s.skills.length})`);
-        for (const k of s.skills) lines.push(`  - ${k.label} (\`${k.path}\`)`);
+        for (const k of s.skills) lines.push(`  - ${k.label} (\`${sp(k.path)}\`)`);
       } else {
         lines.push('- 붙는 스킬: 없음 (코드/규칙 직접 실행)');
       }
       if (s.scripts.length) {
         lines.push(`- 돌아가는 도구 (${s.scripts.length})`);
-        for (const sc of s.scripts) lines.push(`  - ${sc.label} (\`${sc.path}\`)`);
+        for (const sc of s.scripts) lines.push(`  - ${sc.label} (\`${sp(sc.path)}\`)`);
       } else {
         lines.push('- 돌아가는 도구: 없음');
       }
       if (s.dataInputs.length || s.dataOutputs.length) {
         lines.push(`- 끌어오는 데이터 (입력 ${s.dataInputs.length} · 출력 ${s.dataOutputs.length})`);
-        for (const d of s.dataInputs) lines.push(`  - 입력: ${d.label} (\`${d.path}\`)`);
-        for (const d of s.dataOutputs) lines.push(`  - 출력: ${d.label} (\`${d.path}\`)`);
+        for (const d of s.dataInputs) lines.push(`  - 입력: ${d.label} (\`${sp(d.path)}\`)`);
+        for (const d of s.dataOutputs) lines.push(`  - 출력: ${d.label} (\`${sp(d.path)}\`)`);
       } else {
         lines.push('- 끌어오는 데이터: 없음');
       }
       if (s.refsAndRules.length) {
         lines.push(`- 참고자료·규칙 (${s.refsAndRules.length})`);
-        for (const r of s.refsAndRules) lines.push(`  - ${r.label} (\`${r.path}\`)`);
+        for (const r of s.refsAndRules) lines.push(`  - ${r.label} (\`${sp(r.path)}\`)`);
       } else {
         lines.push('- 참고자료·규칙: 없음');
       }
       if (st.reasons.length) {
         lines.push(`- 현재 상태 (${st.reasons.length}건)`);
-        for (const reason of st.reasons) lines.push(`  - ${reason}`);
+        for (const it of st.items?.length ? st.items : st.reasons.map((text) => ({status: st.status, text, who: ''}))) {
+          const row = `  - ${STATUS_INFO[it.status]?.icon || ''} [${it.who || 'AI'} 할 일] ${it.text}`;
+          lines.push(row.length > 195 ? `${row.slice(0, 192)}...` : row);
+        }
       } else {
         lines.push('- 현재 상태: 정상 연결·가동 중');
       }
@@ -1736,6 +2044,10 @@ export function renderMindmap(state) {
     }
   }
 
+  lines.push('## ⏰ 매일 자동 루프 (새벽 1시 · daily-loop.mjs)');
+  lines.push('- 시작: 작업 예약 IHM-Daily-Growth-Loop · 화살표 뒤는 그 일이 속한 작업 단계');
+  DAILY_LOOP_STEPS.forEach((d, i) => lines.push(`- ${stepIcon(d.key)} ${i + 1}. ${d.label} (${d.key}) → ${(d.stages || []).map(codeOfId).join('·')}`));
+  lines.push('');
   lines.push('## 🔴 미연결·주의 구역');
   lines.push(`- 멈춤·점검 필요 단계 (${state.issues.length}건)`);
   if (state.issues.length === 0) {
@@ -1775,37 +2087,151 @@ export function renderMindmap(state) {
   return `${lines.join('\n')}\n`;
 }
 
+/**
+ * AI 진입점(knowledge/workflow-map/ai-summary.md). Claude·제미나이가 워크플로우·데이터 문제를 볼 때 여기서 시작한다.
+ * 위에서부터: 읽는 법 → 지금 고칠 곳(누가 할 일인지·고칠 파일·오류 원문) → 루프 지도(### 루프 · 이름) → 최근 결정 →
+ * 단계별 상세(`### Y1`로 찾기) → 매일 루프 단계 결과 → 데이터 대장(파일 이름으로 찾기).
+ */
 export function renderAiSummary(state) {
+  const model = buildDataFlowModel(state);
+  const fix = buildFixList(state, model);
+  const stageById = new Map(model.stages.map((s) => [s.id, s]));
+  const fileByPath = new Map(model.files.map((f) => [f.path, f]));
+  const tick = String.fromCharCode(96);
+  const code = (p) => `${tick}${p}${tick}`;
+  const c = state.counts;
   const lines = [
-    `<!-- 자동 생성 문서: npm run workflow-map (AI 구조 점검·고도화 전용 얇은 요약, 평소 제작 시 미열람) -->`,
-    `# AI 워크플로우 연결 요약 (${state.generatedAt})`,
-    ``,
-    `- 단계 요약: 전체 ${state.counts.stagesTotal} / 정상 ${state.counts.stagesOk} / 점검 필요 ${state.counts.stagesStale} / 끊김·멈춤 ${state.counts.stagesBroken}`,
-    `- 반영된 논의 자동 전파: ${state.appliedPropagation?.appliedCount ?? 0}건 (연결 단계 ${state.appliedPropagation?.byStageId?.size ?? 0}곳)`,
-    `- 참고자료 요약: 전체 ${state.counts.refsTotal} / 연결 ${state.counts.refsConnected} / 메모함 대기 ${state.counts.refsPending} / 미연결 ${state.counts.refsDisconnected}`,
-    `- 미참조 스크립트: ${state.counts.dormantScripts}건 / 블로그 미참조 데이터: ${state.counts.blogUnusedData}건`,
-    ``,
-    `## 즉시 확인할 끊김·주의 항목`,
+    '<!-- 자동 생성: npm run workflow-map (매일 새벽 1시 루프·저장할 때 다시 만듦). 손으로 고치지 않는다. -->',
+    `# 워크플로우 지도 — AI 진입점 (${state.generatedAt})`,
+    '',
+    '> 읽는 법(토큰 절약): 전체를 읽지 않는다. ① 아래 "지금 고칠 곳"만 읽는다 → ② 그 단계는 `### Y1`처럼 주소로 찾아 그 절만 읽는다 → ③ 루프 전체를 따라갈 때는 `### 루프 · 유튜브 영상 루프`처럼 루프 이름으로 찾는다 → ④ 데이터 문제는 "데이터 대장"에서 파일 이름으로 찾는다.',
+    '> 여기 적힌 경로로 바로 가서 고치고, 다른 문서를 뒤지지 않는다. 고친 뒤 `npm run workflow-map`으로 이 파일을 다시 만들어 확인한다. 정책·규칙은 각 단계의 "정책·규칙"과 "반영된 결정"에 있다.',
+    `> 작업 단계 ${c.stagesTotal}개: 정상 ${c.stagesOk} · 점검 필요 ${c.stagesStale} · 대표님 확인 대기 ${c.stagesWaiting ?? 0} · 고장 ${c.stagesBroken} / 데이터 파일 ${model.counts.files}개 / 매일 루프 ${model.counts.loopSteps}단계(마지막 실행 ${model.loop.ageText || '기록 없음'}, 실패 ${model.counts.loopFailed})`,
+    '',
+    '## 지금 고칠 곳',
+    '',
   ];
-  if (state.issues.length === 0) {
-    lines.push('- 없음');
-  } else {
-    for (const iss of state.issues) {
-      lines.push(`- [${iss.status}] ${iss.code} (${iss.title}): ${iss.reasons.join(' | ')}`);
+  const section = (title, items, showWho = true) => {
+    lines.push(`### ${title} (${items.length})`);
+    if (!items.length) lines.push('- 없음');
+    for (const it of items) {
+      const who = showWho && it.who ? ` [${it.who}]` : '';
+      const files = it.files?.length ? ` · 영향 받는 데이터: ${it.files.join(', ')}` : '';
+      const where = it.fix ? ` → 고칠 곳 ${it.fix.split(', ').map(code).join(', ')}` : '';
+      const raw = it.raw ? ` · 오류 원문: ${code(it.raw.replace(/`/g, "'"))}` : '';
+      const also = it.also?.length ? ` (+${it.also.join(', ')})` : '';
+      lines.push(`- ${it.where}${also}${who}: ${it.text}${files}${where}${raw}`);
     }
+    lines.push('');
+  };
+  section('🔴 고장 — AI가 고친다', fix.broken);
+  section('⏸️ 대표님 확인 대기 — 대표님께 알린다', fix.waiting);
+  section('🟠 점검·갱신 필요 — AI가 확인한다', fix.stale);
+  section('🧹 정리 후보 — AI가 초안을 만들고 대표님이 확인', fix.cleanup);
+
+  // 단계 주소는 아래 제목(### Y3-검수)과 같은 이름으로 쓴다 — 찾기(grep)가 바로 맞게
+  const codeOf = (id) => stageById.get(id)?.code || id;
+  const loopLabelOf = (id) => model.loops.find((l) => l.id === id)?.label || '';
+  const stepMark = (st) => (st.ok === false ? '🔴' : st.ok ? '🟢' : '⚪');
+  const stepByKey = new Map(model.loopSteps.map((st) => [st.key, st]));
+  const stageMark = (id) => {
+    const st = stageById.get(id);
+    const icon = MODE_KINDS[st?.modeKind]?.icon || '';
+    const bad = st && st.status !== 'ok' ? ` ${STATUS_INFO[st.status].icon}` : '';
+    return `${codeOf(id)}${icon}${bad}`;
+  };
+  lines.push('## 루프 지도 (루프 이름으로 찾기: `### 루프 ·` / ⚙️ 자동 · 🤖 AI 작업 · 🙋 대표님 승인·선택)', '');
+  for (const lp of model.loops) {
+    lines.push(`### 루프 · ${lp.label}`);
+    if (lp.start) lines.push(`- 시작: ${lp.start}`);
+    lines.push(`- 순서: ${lp.chain.map(stageMark).join(' → ')}`);
+    if (lp.back.length) lines.push(`- 되돌림: ${lp.back.map(([a, b, l]) => `${codeOf(a)}→${codeOf(b)}(${l})`).join(', ')}`);
+    if (lp.crossOut.length) lines.push(`- 다른 루프로 나감: ${lp.crossOut.map(([a, b, l, to]) => `${codeOf(a)}→${codeOf(b)}(${l}) [${loopLabelOf(to)}]`).join(', ')}`);
+    if (lp.crossIn.length) lines.push(`- 다른 루프에서 들어옴: ${lp.crossIn.map(([a, b, l, from]) => `${codeOf(a)}→${codeOf(b)}(${l}) [${loopLabelOf(from)}]`).join(', ')}`);
+    if (lp.steps.length) lines.push(`- 매일 새벽 루프가 하는 이 루프 일(${lp.steps.length}단계, 실패 ${lp.stepsFailed}): ${lp.steps.map((k) => `${k}${stepMark(stepByKey.get(k))}`).join(' ')} → 아래 "매일 자동 루프" 표`);
+    lines.push(`- 지금 문제: ${lp.problemStages.length ? `${lp.problemStages.map((id) => `${STATUS_INFO[stageById.get(id).status].icon} ${codeOf(id)}`).join(', ')} → 위 "지금 고칠 곳"` : '없음'}`);
+    lines.push('');
   }
-  if (state.disconnectedRefs.length) {
-    lines.push(`- [disconnected-ref] ${state.disconnectedRefs.map((r) => r.relPath).join(', ')}`);
+  lines.push('### 루프 · 매일 자동 루프 (새벽 1시)');
+  lines.push(`- 시작: 매일 새벽 1시 작업 예약 IHM-Daily-Growth-Loop(${code('scripts/register-daily-loop.ps1')}) → ${code('scripts/daily-loop.mjs')} · 마지막 실행 ${model.loop.ageText || '기록 없음'}`);
+  lines.push(`- 단계별 결과·하는 일의 단계·결과를 쓰는 단계: 아래 "## 매일 자동 루프" 표 (${model.counts.loopSteps}단계, 실패 ${model.counts.loopFailed})`);
+  lines.push('');
+
+  lines.push(`## 최근 ${RECENT_DAYS}일 결정 (논의 과정 원본: ${code('knowledge/workflow-map/discussions.json')})`, '');
+  if (!fix.recent.length) lines.push('- 없음');
+  for (const r of fix.recent) {
+    const d = (state.discussions || []).find((x) => `disc:${x.id}` === r.target);
+    const summary = String(d?.summary || '').replace(/\s+/g, ' ').slice(0, 170);
+    const stagesLinked = model.stages.filter((s) => s.related.some((x) => x.id === d?.id)).map((s) => s.code);
+    lines.push(`- ${r.where} · ${r.text} (${r.who})${stagesLinked.length ? ` · 단계 ${stagesLinked.join(', ')}` : ''}${summary ? ` — ${summary}` : ''}`);
   }
-  if (state.dataMapAudit.unusedGrade.length) {
-    lines.push(`- [data-map-unused] ${state.dataMapAudit.unusedGrade.join(', ')}`);
+  lines.push('');
+
+  lines.push('## 단계별 상세 (주소로 찾기: `### Y1`)', '');
+  for (const s of model.stages) {
+    const st = STATUS_INFO[s.status];
+    lines.push(`### ${s.code} ${s.title} — ${s.domainLabel} · ${s.mode} · ${st.icon} ${st.label}`);
+    lines.push(`- 누가·언제: ${s.modeText} / ${s.when}`);
+    lines.push(`- 승인·자동: ${s.approval}`);
+    for (const it of s.items) lines.push(`- 지금 문제 ${STATUS_INFO[it.status].icon} [${it.who}]: ${it.text}${it.fix ? ` → ${it.fix.split(', ').map(code).join(', ')}` : ''}`);
+    const ins = model.files.filter((f) => f.consumers.includes(s.id));
+    const outs = model.files.filter((f) => f.producers.includes(s.id));
+    if (ins.length) lines.push(`- 받는 데이터: ${ins.map((f) => `${f.label}(${code(f.path)})${f.status === 'ok' ? '' : ` ${FILE_STATUS_INFO[f.status].icon}`}`).join(', ')}`);
+    if (outs.length) lines.push(`- 내보내는 데이터: ${outs.map((f) => `${f.label}(${code(f.path)})${f.status === 'ok' ? '' : ` ${FILE_STATUS_INFO[f.status].icon}`}`).join(', ')}`);
+    if (s.scripts.length) lines.push(`- 도구: ${s.scripts.map((x) => `${x.label}(${code(x.path)})`).join(', ')}`);
+    if (s.skills.length) lines.push(`- 스킬: ${s.skills.map((x) => `${x.label}(${code(x.path)})`).join(', ')}`);
+    if (s.rules.length) lines.push(`- 정책·규칙: ${s.rules.map((x) => `${x.label}(${code(x.path)})`).join(', ')}`);
+    if (s.checks.length) lines.push(`- 점검 항목: ${s.checks.join(' / ')}`);
+    // 반영된 결정은 논의별로 묶어 제목을 한 번만 쓴다(토큰 절약)
+    const noteGroups = new Map();
+    for (const n of s.notes) {
+      const key = n.discussionId || n.discussionTitle || '';
+      if (!noteGroups.has(key)) noteGroups.set(key, {title: n.discussionTitle, items: []});
+      noteGroups.get(key).items.push(n);
+    }
+    for (const [key, g] of noteGroups) {
+      const r = s.related.find((x) => x.id === key);
+      lines.push(`- 반영된 결정 — 논의 «${g.title || key}»${r ? ` (${r.date}, id ${key})` : ''}:`);
+      for (const n of g.items) lines.push(`  - [${formatStateBadge(n.state)}] ${n.label}${n.note ? ` — ${n.note}` : ''}`);
+    }
+    const otherRelated = s.related.filter((r) => !noteGroups.has(r.id));
+    if (otherRelated.length) lines.push(`- 그 밖의 관련 논의: ${otherRelated.map((r) => `${r.date} ${r.title}(${r.status}, id ${r.id})`).join(' / ')}`);
+    const near = [
+      s.loopLabel ? `루프 «${s.loopLabel}»` : '',
+      s.prev.length ? `앞: ${s.prev.map((n) => `${codeOf(n.from)}${n.label ? `(${n.label})` : ''}`).join(', ')}` : '',
+      s.next.length ? `다음: ${s.next.map((n) => `${codeOf(n.to)}${n.label ? `(${n.label})` : ''}`).join(', ')}` : '',
+    ].filter(Boolean).join(' · ');
+    if (near) lines.push(`- 루프 위치: ${near}`);
+    if (s.loopStepKeys.length) {
+      lines.push(`- 매일 새벽 루프가 하는 이 단계 일: ${s.loopStepKeys.map((k) => { const st = stepByKey.get(k); return `${st.label}(${k})${stepMark(st)}${st.ok === false ? ` ${st.why}` : ''}`; }).join(', ')}`);
+    }
+    lines.push('');
   }
-  lines.push('', '## 주소 → 핵심 경로 매핑');
-  for (const s of WORKFLOW_STAGES) {
-    const st = state.stageStates.get(s.id)?.status || 'ok';
-    const keyFiles = [...s.scripts, ...s.skills, ...s.refsAndRules].slice(0, 3).map((x) => `\`${x.path}\``).join(', ');
-    lines.push(`- ${s.code} [${st}] ${s.title} -> ${keyFiles || '내부 보관함/규칙'}`);
+
+  lines.push(`## 매일 자동 루프 (새벽 1시 · ${code('scripts/daily-loop.mjs')} · 마지막 실행 ${model.loop.ageText || '기록 없음'})`, '');
+  lines.push('| 순서 | 단계(영어명) | 결과 | 하는 일의 단계 | 만드는 데이터 → 쓰는 단계 | 고칠 곳 |', '|---|---|---|---|---|---|');
+  for (const st of model.loopSteps) {
+    const result = st.ok === null ? '⚪ 기록 없음' : st.ok ? '🟢 성공' : `🔴 실패: ${st.why}`;
+    const outs = st.outputs.map((p) => fileByPath.get(p)?.label || p.split('/').pop()).join(', ') || '-';
+    const feeds = st.feeds.length ? ` → ${st.feeds.map(codeOf).join(', ')}` : '';
+    lines.push(`| ${st.order} | ${st.label}(${st.key}) | ${result} | ${st.stages.map(codeOf).join(', ') || '-'} | ${outs}${feeds} | ${code(st.script)} |`);
   }
+  if (model.unknownSteps.length) lines.push('', `- 단계표에 없는 새 단계: ${model.unknownSteps.join(', ')} → ${code('scripts/workflow-map.mjs')}의 DAILY_LOOP_STEPS에 더한다.`);
+  lines.push('');
+
+  lines.push('## 데이터 대장 (파일 이름으로 찾기)', '');
+  lines.push('| 상태 | 데이터(파일) | 갱신 주기 · 마지막 | 만드는 곳 | 쓰는 곳(지도 단계 / 코드 / 문서) | 쓰임 등급·메모 |', '|---|---|---|---|---|---|');
+  for (const f of model.files) {
+    const status = `${FILE_STATUS_INFO[f.status].icon} ${FILE_STATUS_INFO[f.status].label}${f.reasons.length ? `: ${f.reasons.join(' / ')}` : ''}`;
+    const users = [
+      f.consumers.length ? `단계 ${f.consumers.join(', ')}` : '',
+      f.codeUsers.length ? `코드 ${f.codeUsers.slice(0, 4).join(', ')}${f.codeUsers.length > 4 ? ` 외 ${f.codeUsers.length - 4}` : ''}` : '',
+      f.docUsers.length ? `문서 ${f.docUsers.slice(0, 2).map((p) => p.split('/').slice(-2).join('/')).join(', ')}${f.docUsers.length > 2 ? ` 외 ${f.docUsers.length - 2}` : ''}` : '',
+    ].filter(Boolean).join(' / ') || '없음';
+    const memo = [f.grade, f.mapNote].filter(Boolean).join(' — ').replace(/\|/g, '/').slice(0, 140);
+    lines.push(`| ${status.replace(/\|/g, '/')} | ${f.label}(${code(f.path)}) | ${f.cadence} · ${f.ageText || '-'} | ${f.producerNames.join(', ') || '-'} | ${users.replace(/\|/g, '/')} | ${memo || '-'} |`);
+  }
+  lines.push('');
   return `${lines.join('\n')}\n`;
 }
 
@@ -1829,43 +2255,62 @@ export function renderReadme(state) {
     `   - [02. 블로그(가전·영어) · 커뮤니티 상세 흐름](02-blog-community-flow.md)`,
     `   - [03. 규칙 · 스킬 · 외부 참고자료 연결 지도](03-rules-skills-refs-flow.md)`,
     `   - [04. 키워드 · 경쟁 · 제목·썸네일 시너지 흐름](04-research-synergy-flow.md)`,
-    `   - [05. 데이터 흐름 지도 — 만드는 단계 → 데이터 → 쓰는 단계, 상태·정책·관련 논의](05-data-flow.md)`,
-    `4. **AI 구조 점검 전용 얇은 요약** (평소 제작에는 읽지 않음):`,
-    `   - [AI 연결 요약 (ai-summary.md)](ai-summary.md) · [데이터 소비 지도](../data-consumption-map.md) · [논의 과정 기록](discussions.json)`,
+    `4. **AI 진입점 (Claude·제미나이가 워크플로우·데이터 문제를 볼 때 여기서 시작)**:`,
+    `   - [워크플로우 지도 — AI 진입점 (ai-summary.md)](ai-summary.md): 지금 고칠 곳(누가 할 일·고칠 파일·오류 원문) → 루프 지도(\`### 루프 · 이름\`) → 최근 결정 → 단계별 상세(\`### Y1\`) → 매일 루프 결과 → 데이터 대장`,
+    `   - 원본: [데이터 소비 지도](../data-consumption-map.md) · [논의 과정 기록](discussions.json)`,
     ``,
     `## 2. 현재 상태 요약`,
     ``,
-    `- 단계 점검: 전체 **${state.counts.stagesTotal}개** 중 정상 **${state.counts.stagesOk}개** · 점검 필요 **${state.counts.stagesStale}개** · 끊김/멈춤 **${state.counts.stagesBroken}개**`,
+    `- 작업 단계: 전체 **${state.counts.stagesTotal}개** 중 정상 **${state.counts.stagesOk}개** · 점검 필요 **${state.counts.stagesStale}개** · 대표님 확인 대기 **${state.counts.stagesWaiting ?? 0}개** · 고장 **${state.counts.stagesBroken}개**`,
     `- 논의 자동 전파: 완료(applied) **${state.appliedPropagation?.appliedCount ?? 0}건** · 연결된 단계 **${state.appliedPropagation?.byStageId?.size ?? 0}곳**`,
     `- 외부 참고자료: 전체 **${state.counts.refsTotal}개** 중 연결 **${state.counts.refsConnected}개** · 메모함 대기 **${state.counts.refsPending}개** · 미연결 **${state.counts.refsDisconnected}개**`,
     `- 장기 미참조 스크립트: **${state.counts.dormantScripts}개** · 블로그 미참조 데이터: **${state.counts.blogUnusedData}개**`,
     ``,
-    `## 3. 주소 번호 일람표 (이 번호로 바로 위치 지시)`,
+    `## 3. 루프 목록 (루프 이름으로 찾기)`,
     ``,
-    `| 주소 | 단계 이름 | 구분 | 현재 상태 | 비고 |`,
-    `|---|---|---|---|---|`,
+    `| 루프 | 시작 | 순서 | 지금 문제 |`,
+    `|---|---|---|---|`,
   ];
+  const codeOfId = (id) => WORKFLOW_STAGES.find((x) => x.id === id)?.code || id;
+  for (const lp of WORKFLOW_LOOPS) {
+    const bad = lp.chain.filter((id) => (state.stageStates.get(id)?.status || 'ok') !== 'ok');
+    const badText = bad.length ? bad.map((id) => `${STATUS_INFO[state.stageStates.get(id).status].icon} ${codeOfId(id)}`).join(', ') : '없음';
+    lines.push(`| 🔁 ${lp.label} | ${lp.start || '-'} | ${lp.chain.map(codeOfId).join(' → ')} | ${badText} |`);
+  }
+  const runSteps = state.dailyLoop?.steps && typeof state.dailyLoop.steps === 'object' ? Object.values(state.dailyLoop.steps) : [];
+  const failedSteps = runSteps.filter((x) => x && x.ok === false).length;
+  lines.push(`| ⏰ 매일 자동 루프 | 매일 새벽 1시(작업 예약 IHM-Daily-Growth-Loop) | ${DAILY_LOOP_STEPS.length}단계 — [AI 진입점](ai-summary.md)의 "매일 자동 루프" 표 | ${failedSteps ? `🔴 실패 ${failedSteps}단계` : '없음'} |`);
+  lines.push(
+    ``,
+    `## 4. 주소 번호 일람표 (이 번호로 바로 위치 지시)`,
+    ``,
+    `| 주소 | 단계 이름 | 구분 | 누가 움직이나 | 현재 상태 | 비고 |`,
+    `|---|---|---|---|---|---|`,
+  );
   for (const s of WORKFLOW_STAGES) {
     const st = state.stageStates.get(s.id) || {status: 'ok', reasons: []};
     const kindLabel = s.kind === 'gate' ? '승인 관문' : s.kind === 'review' ? '자동·눈 검수' : '실행 단계';
     const note = st.reasons.length ? st.reasons.join(' / ') : '-';
-    lines.push(`| **${s.code}** | ${s.title} | ${kindLabel} | ${statusTag(st.status)} | ${note} |`);
+    lines.push(`| **${s.code}** | ${s.title} | ${kindLabel} | ${stageModeText(s)} | ${statusTag(st.status)} | ${note} |`);
   }
   return `${lines.join('\n')}\n`;
 }
 
-// ── 데이터 흐름 지도 (2026-12-04) ─────────────────────────────
-// 원칙: 쉬운 한글 설명(영어명), 자동/수동·동작/고장 표시, 어디서 만들어져 어디로 흘러가는지 화살표.
-export const STAGE_MODES = Object.freeze({
-  Y1: '자동', Y2: 'AI 제안·대표 선택', Y3: 'AI 작업', Y3_REVIEW: '대표 승인', Y4: 'AI 작업', Y4_REVIEW: '대표 승인',
-  Y5_REVIEW: '대표 승인', Y5: '자동', Y6: '자동', B1: '자동', B2: '자동', B2_REVIEW: '자동', B3: '자동', B4: '자동',
-  B4_REVIEW: '자동(경고 시 대표 승인)', E1: 'AI 작업', E2: 'AI 작업', E2_REVIEW: '자동', E3: 'AI 작업', C1: 'AI 작업',
-  C1_REVIEW: '대표 승인', C2: '자동', S_REVIEW: '자동',
-});
-const DISC_STATUS_KO = {applied: '반영됨', discussing: '논의 중', proposed: '제안', agreed: '합의됨', rejected: '보류', open: '논의 중'};
+// ── 데이터 흐름 지도 · 할 일 목록 (2026-12-04 개편) ─────────────────────────────
+// 원칙(대표님 지시): 쉬운 한글(영어명), 자동/수동·정상/고장/대기 표시, 어디서 만들어져 어디로 흐르는지 화살표,
+// 대표님은 한눈에, AI(Claude·제미나이)는 다른 문서를 뒤지지 않고 이 지도만 보고 원인·고칠 곳·정책을 안다.
 const DOMAIN_LABELS = {youtube: '유튜브', blog: '가전 블로그', english_blog: '영어 블로그', community: '커뮤니티', system: '공통 규칙'};
-const FILE_STATUS_TEXT = {ok: '✅ 동작', stale: '🟠 오래됨', broken: '🔴 고장(파일 없음)', none: '⚪ 아직 없음(선택)'};
-const STAGE_STATUS_TEXT = {ok: '✅ 동작', stale: '🟠 점검 필요', broken: '🔴 고장'};
+const DISC_STATUS_KO = {applied: '반영됨', discussing: '논의 중', proposed: '제안', agreed: '합의됨', rejected: '보류', open: '논의 중'};
+export const FILE_STATUS_INFO = Object.freeze({
+  ok: {icon: '🟢', label: '정상'},
+  stale: {icon: '🟠', label: '점검 필요'},
+  waiting: {icon: '⏸️', label: '멈춤 때문에 갱신 안 됨'},
+  broken: {icon: '🔴', label: '고장'},
+  none: {icon: '⚪', label: '아직 없음(없어도 됨)'},
+});
+const LONG_EMPTY_DAYS = 30; // allow-literal: 만든 뒤 이 기간 넘게 비어 있으면 정리 후보로 알린다
+const RECENT_DAYS = 7; // allow-literal: '최근 바뀐 것'으로 보여 줄 논의 기간
+const HUB_SCRIPT_LIMIT = 10; // allow-literal: 지도 파일을 이보다 많이 읽는 도구는 중계 도구로 보고 논의 연결에서 뺀다
 
 const ageText = (ms) => {
   if (!Number.isFinite(ms)) return '';
@@ -1874,112 +2319,591 @@ const ageText = (ms) => {
   if (h < 48) return `${Math.round(h)}시간 전`;
   return `${Math.round(h / 24)}일 전`;
 };
+const relatedFilePaths = (d) => (Array.isArray(d?.relatedFiles) ? d.relatedFiles : [])
+  .map((r) => (r && typeof r === 'object' ? r.path : r) || '')
+  .filter(Boolean)
+  .map(String);
+const discBrief = (d) => ({
+  id: d.id,
+  date: d.date || '',
+  title: d.title || d.id,
+  status: DISC_STATUS_KO[d.status] || d.status || '',
+  summary: String(d.summary || '').replace(/\s+/g, ' ').slice(0, 160),
+});
 
-/** 단계 정의 + 파일 상태로 데이터 흐름 그래프 모델을 만든다(순수 함수). */
+/** 화면에 쓸 짧은 파일 이름(겹치면 상위 폴더를 붙인다). */
+export function buildShortNames(paths) {
+  const byBase = new Map();
+  for (const p of paths) {
+    const base = String(p).split('/').filter(Boolean).at(-1) || p;
+    if (!byBase.has(base)) byBase.set(base, new Set());
+    byBase.get(base).add(p);
+  }
+  const out = {};
+  for (const p of paths) {
+    const parts = String(p).split('/').filter(Boolean);
+    const base = parts.at(-1) || p;
+    out[p] = byBase.get(base).size > 1 && parts.length > 1 ? `${parts.at(-2)}/${base}` : base;
+  }
+  return out;
+}
+
+/** 지도에 나오는 모든 파일 경로(단계 정의 + 매일 루프 단계표). */
+export function collectKnownPaths() {
+  const set = new Set();
+  for (const s of WORKFLOW_STAGES) {
+    for (const i of [...s.skills, ...s.dataInputs, ...s.dataOutputs, ...s.refsAndRules, ...s.scripts]) set.add(i.path);
+  }
+  for (const d of DAILY_LOOP_STEPS) {
+    set.add(d.script);
+    for (const o of d.outputs) set.add(o.path);
+  }
+  set.add(LOOP_RECORD.path);
+  return [...set];
+}
+
+const GENERIC_BASENAMES = new Set(['README.md', 'SKILL.md', 'index.md', 'ledger.json', 'items', 'sources', 'drafts']);
+/** 코드·문서 본문이 이 파일을 가리키는지(파일 이름 경계를 지켜 'search-console.json'이 'english-search-console.json'에 걸리지 않게). */
+export function makePathMatcher(p) {
+  const parts = String(p).split('/').filter(Boolean);
+  const base = parts.at(-1) || p;
+  const parent = parts.at(-2) || '';
+  const escRe = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const baseRe = new RegExp(`(^|[^A-Za-z0-9_\\-])${escRe(base)}($|[^A-Za-z0-9_\\-])`);
+  const generic = GENERIC_BASENAMES.has(base);
+  return (text) => {
+    if (text.includes(p)) return true;
+    if (!text.includes(base) || !baseRe.test(text)) return false;
+    return !generic || (parent && text.includes(parent));
+  };
+}
+
+/** 실제 코드·스킬·플레이북에서 데이터 파일을 언급하는 곳을 찾는다(쓰는 곳 증거). */
+export function scanUsageEvidence(projectDir, paths) {
+  const rel = (abs) => relative(projectDir, abs).replace(/\\/g, '/');
+  const scripts = walkFiles(join(projectDir, 'scripts'), {ext: '.mjs', excludeDirs: new Set(['tests', 'node_modules'])})
+    .filter((abs) => basename(abs) !== 'workflow-map.mjs')
+    .map((abs) => ({path: rel(abs), text: readTextSafe(abs)}));
+  const docFiles = [
+    ...['AGENTS.md', 'CLAUDE.md', 'knowledge/index.md', 'knowledge/youtube-operations.md'].map((p) => join(projectDir, p)).filter((abs) => existsSync(abs)),
+    ...walkFiles(join(projectDir, 'knowledge', 'playbooks'), {ext: '.md'}),
+    ...walkFiles(join(projectDir, '.agents', 'skills'), {ext: '.md'}),
+  ];
+  const docs = docFiles.map((abs) => ({path: rel(abs), text: readTextSafe(abs)}));
+  const out = {};
+  for (const p of paths) {
+    const hit = makePathMatcher(p);
+    out[p] = {
+      scripts: scripts.filter((x) => x.path !== p && hit(x.text)).map((x) => x.path),
+      docs: docs.filter((x) => x.path !== p && hit(x.text)).map((x) => x.path),
+    };
+  }
+  return out;
+}
+
+/** 파일 상태 원자료(있음·고친 때·비어 있음). */
+export function readFileFacts(projectDir, paths) {
+  const out = {};
+  for (const p of paths) {
+    const abs = join(projectDir, p);
+    try {
+      const st = statSync(abs);
+      let empty = false;
+      if (st.isDirectory()) {
+        empty = readdirSync(abs).length === 0;
+      } else if (p.endsWith('.json') && st.size < 4096) {
+        const j = readJsonSafe(abs, null);
+        if (Array.isArray(j)) empty = j.length === 0;
+        else if (j && typeof j === 'object') {
+          const arrays = Object.values(j).filter(Array.isArray);
+          empty = arrays.length > 0 && arrays.every((a) => a.length === 0);
+        }
+      }
+      out[p] = {exists: true, mtimeMs: st.mtimeMs, isDir: st.isDirectory(), empty};
+    } catch {
+      out[p] = {exists: false};
+    }
+  }
+  return out;
+}
+
+/** 단계 정의·파일 상태·매일 루프 결과·쓰는 곳 증거·논의를 묶은 흐름 모델(순수 함수). */
 export function buildDataFlowModel(state) {
   const fileInfo = state.fileInfo || {};
+  const usage = state.usage || {};
+  const rows = Array.isArray(state.dataMapRows) ? state.dataMapRows : [];
   const nowMs = Date.parse(state.nowIso || '') || Date.now();
-  const discussions = Array.isArray(state.discussions) ? state.discussions : [];
+  const dailyLoop = state.dailyLoop || null;
+  const loopRun = dailyLoop?.steps && typeof dailyLoop.steps === 'object' ? dailyLoop.steps : {};
+  const discussions = Array.isArray(state.discussions) ? state.discussions.filter(Boolean) : [];
+  const knownPaths = collectKnownPaths();
+  const short = buildShortNames(knownPaths);
+  const scriptLabel = {};
+  for (const s of WORKFLOW_STAGES) for (const sc of s.scripts) if (!scriptLabel[sc.path]) scriptLabel[sc.path] = sc.label;
+  for (const d of DAILY_LOOP_STEPS) if (!scriptLabel[d.script]) scriptLabel[d.script] = d.label;
+  const nameOf = (p) => (scriptLabel[p] ? `${scriptLabel[p]}(${short[p] || p.split('/').pop()})` : (short[p] || p.split('/').pop()));
+
+  // 중계 도구(지도 파일을 많이 읽는 도구)는 논의 연결에서 뺀다
+  const scriptHits = new Map();
+  for (const ev of Object.values(usage)) for (const sc of ev.scripts || []) scriptHits.set(sc, (scriptHits.get(sc) || 0) + 1);
+  const hubScripts = new Set([...scriptHits].filter(([, n]) => n > HUB_SCRIPT_LIMIT).map(([sc]) => sc));
+
+  // 1) 파일 목록: 단계 정의 + 매일 루프 결과물
   const files = new Map();
-  const touch = (item) => {
-    if (!files.has(item.path)) files.set(item.path, {path: item.path, label: item.label, optional: Boolean(item.optional), producers: [], consumers: []});
-    const f = files.get(item.path);
-    if (!item.optional) f.optional = false;
+  const touch = (path, label, optional) => {
+    if (!files.has(path)) files.set(path, {path, label, optional: Boolean(optional), producers: [], consumers: []});
+    const f = files.get(path);
+    if (!optional) f.optional = false;
     return f;
   };
   for (const s of WORKFLOW_STAGES) {
-    for (const i of s.dataOutputs) touch(i).producers.push(s.id);
-    for (const i of s.dataInputs) touch(i).consumers.push(s.id);
+    for (const i of s.dataOutputs) touch(i.path, i.label, i.optional).producers.push(s.id);
+    for (const i of s.dataInputs) touch(i.path, i.label, i.optional).consumers.push(s.id);
   }
+  const loopDefsByPath = new Map();
+  for (const d of DAILY_LOOP_STEPS) {
+    for (const o of d.outputs) {
+      if (!loopDefsByPath.has(o.path)) loopDefsByPath.set(o.path, []);
+      loopDefsByPath.get(o.path).push({...o, key: d.key, label: d.label, script: d.script});
+      if (!files.has(o.path)) touch(o.path, d.label, false);
+    }
+  }
+  loopDefsByPath.set(LOOP_RECORD.path, [{...LOOP_RECORD, key: 'loopRecord', label: '매일 루프 실행 기록', script: 'scripts/daily-loop.mjs'}]);
+
+  const loopRecordAgeMs = Number.isFinite(fileInfo[LOOP_RECORD.path]?.mtimeMs) ? nowMs - fileInfo[LOOP_RECORD.path].mtimeMs : NaN;
+  const loopNotRun = !Number.isFinite(loopRecordAgeMs) || loopRecordAgeMs > LOOP_RECORD.maxAgeHours * HOUR_MS;
+  const stageStatus = (id) => state.stageStates?.get?.(id)?.status || 'ok';
+
   const fileList = [...files.values()].map((f, idx) => {
     const info = fileInfo[f.path] || {};
     const ageMs = Number.isFinite(info.mtimeMs) ? nowMs - info.mtimeMs : NaN;
-    const autoProducers = f.producers.filter((id) => String(STAGE_MODES[id] || '').startsWith('자동'));
-    const limitDays = f.producers.includes('Y1') ? 2 : 10;
+    const loopDefs = loopDefsByPath.get(f.path) || [];
+    const ages = loopDefs.map((d) => d.maxAgeHours).filter(Number.isFinite);
+    const maxAgeHours = ages.length ? Math.min(...ages) : null;
+    const cadence = loopDefs.find((d) => d.cadence)?.cadence || '';
+    const failed = loopDefs.filter((d) => loopRun[d.key]?.ok === false);
+    const writerScripts = loopDefs.map((d) => d.script);
     let status = 'ok';
+    let cause = '';
     const reasons = [];
     if (!info.exists) {
       status = f.optional ? 'none' : 'broken';
+      cause = `missing:${f.path}`;
       reasons.push(f.optional ? '아직 만들어지지 않음(없어도 흐름은 돎)' : '파일이 없음 — 만드는 단계를 확인');
-    } else if (autoProducers.length && ageMs > limitDays * DAY_MS) {
+    } else if (failed.length) {
+      status = 'broken';
+      cause = `step:${failed.map((d) => d.key).join(',')}`;
+      for (const d of failed) reasons.push(`어젯밤 매일 루프의 ${d.label}(${d.key}) 실패 — ${explainError(loopRun[d.key]?.error)}`);
+    } else if (maxAgeHours && ageMs > maxAgeHours * HOUR_MS) {
       status = 'stale';
-      reasons.push(`자동으로 ${limitDays}일 안에 갱신돼야 하는데 ${ageText(ageMs)} 갱신`);
+      // 루프 실행 기록 자체가 오래된 것도 같은 뿌리(루프가 안 돎)로 묶는다
+      cause = loopNotRun ? 'loop-not-run' : `age:${f.path}`;
+      reasons.push(`${cadence || '정해진 주기'} 갱신돼야 하는데 마지막 갱신이 ${ageText(ageMs)}${cause === 'loop-not-run' ? ' — 매일 루프가 제때 안 돎' : ''}`);
+      if (f.producers.length && f.producers.every((id) => stageStatus(id) === 'waiting')) {
+        status = 'waiting';
+        reasons.push('만드는 단계가 대표님 확인 대기로 멈춰 있음');
+      }
     }
-    if (!f.producers.length && !info.exists) reasons.push('만드는 단계가 지도에 없음');
-    if (!f.consumers.length) reasons.push('쓰는 단계가 지도에 없음 — 연결하거나 삭제 후보');
+    const longEmpty = Boolean(info.exists && info.empty && Number.isFinite(ageMs) && ageMs > LONG_EMPTY_DAYS * DAY_MS);
+    if (longEmpty) reasons.push(`${ageText(ageMs)}부터 비어 있음 — 아직 쓰는지 확인`);
+
+    // 쓰는 곳: 지도 단계 정의 + 데이터 소비 지도 문서 + 실제 코드 + 스킬·플레이북 문서
+    const row = f.path.startsWith('data/youtube/')
+      ? rows.find((r) => r.key === f.path.slice('data/youtube/'.length) || r.name === f.path.slice('data/youtube/'.length))
+      : null;
+    const ev = usage[f.path] || {scripts: [], docs: []};
+    const codeUsers = (ev.scripts || []).filter((p) => !writerScripts.includes(p));
+    const codeEvidence = writerScripts.length ? codeUsers.length > 0 : (ev.scripts || []).length >= 2;
+    const docUsers = ev.docs || [];
+    const isDoc = f.path.startsWith('knowledge/') && f.path.endsWith('.md');
+    const unused = (!f.consumers.length && !(row?.consumers?.length) && !codeEvidence && !docUsers.length) || row?.grade === '없음';
+    if (unused) reasons.push('쓰는 곳을 못 찾음(지도·코드·문서 모두) — 연결하거나 지울지 확인');
+    const mapGap = !unused && !isDoc && !f.consumers.length;
+
+    const scriptRefs = new Set([...(ev.scripts || [])].filter((p) => !hubScripts.has(p)));
     const related = discussions
-      .filter((d) => (d.relatedFiles || []).map((r) => (r && typeof r === 'object' ? r.path : r) || '').filter(Boolean).some((p) => String(p).includes(f.path) || f.path.includes(String(p))))
-      .map((d) => ({id: d.id, title: d.title, status: DISC_STATUS_KO[d.status] || d.status, date: d.date}));
-    return {...f, nodeId: `D${idx}`, exists: Boolean(info.exists), ageMs, ageText: ageText(ageMs), status, reasons, related,
-      mode: f.producers.length ? (autoProducers.length === f.producers.length ? '자동' : autoProducers.length ? '자동+수동' : '수동·AI 작업') : '수동'};
+      .filter((d) => relatedFilePaths(d).some((p) => p === f.path || f.path.startsWith(`${p}/`) || scriptRefs.has(p)))
+      .map(discBrief);
+    const producerNames = [
+      ...f.producers.map((id) => id),
+      ...loopDefs.filter((d) => d.key !== 'loopRecord').map((d) => `매일 루프 ${d.label}(${d.key})`),
+    ];
+    return {
+      ...f,
+      nodeId: `D${idx}`,
+      short: short[f.path] || f.path.split('/').pop(),
+      exists: Boolean(info.exists),
+      ageMs,
+      ageText: ageText(ageMs),
+      cadence: cadence || '정해 두지 않음(일이 있을 때만 바뀜)',
+      loopSteps: loopDefs.filter((d) => d.key !== 'loopRecord').map((d) => ({key: d.key, label: d.label, ok: loopRun[d.key]?.ok ?? null})),
+      producerNames,
+      status,
+      cause,
+      reasons,
+      longEmpty,
+      unused,
+      mapGap,
+      grade: row?.grade || '',
+      mapNote: row?.note ? String(row.note).replace(/\s+/g, ' ').slice(0, 200) : '',
+      codeUsers: codeUsers.map(nameOf),
+      codeUserPaths: codeUsers,
+      docUsers,
+      writers: writerScripts.map(nameOf),
+      related,
+    };
   });
+
+  // 2) 단계 (앞·뒤·속한 루프·그 단계 일을 하는 매일 루프 단계)
   const stageList = WORKFLOW_STAGES.map((s) => {
-    const st = state.stageStates?.get?.(s.id) || {status: 'ok', reasons: []};
-    const stagePaths = [...s.scripts, ...s.refsAndRules, ...s.dataInputs, ...s.dataOutputs].map((i) => i.path);
+    const nb = stageNeighbors(s.id);
+    const lp = loopOfStage(s.id);
+    const st = state.stageStates?.get?.(s.id) || {status: 'ok', reasons: [], items: []};
+    const stagePaths = new Set([...s.scripts, ...s.refsAndRules, ...s.dataInputs, ...s.dataOutputs, ...s.skills].map((i) => i.path));
+    const linked = new Set((state.appliedPropagation?.byStageId?.get?.(s.id)?.notes || []).map((n) => n.discussionId));
     const related = discussions
-      .filter((d) => (d.relatedFiles || []).map((r) => (r && typeof r === 'object' ? r.path : r) || '').filter(Boolean).some((p) => stagePaths.some((sp) => String(p).includes(sp) || sp.includes(String(p)))))
-      .map((d) => ({id: d.id, title: d.title, status: DISC_STATUS_KO[d.status] || d.status, date: d.date}));
-    return {id: s.id, nodeId: `S_${s.id}`, code: s.code, title: s.title, domain: s.domain, domainLabel: DOMAIN_LABELS[s.domain] || s.domain,
-      mode: STAGE_MODES[s.id] || '수동', when: s.when, approval: s.approval, status: st.status, reasons: st.reasons || [],
-      rules: s.refsAndRules.map((r) => ({label: r.label, path: r.path})), checks: s.checks || [],
-      scripts: s.scripts.map((r) => ({label: r.label, path: r.path})), skills: s.skills || [], related};
+      .filter((d) => linked.has(d.id) || relatedFilePaths(d).some((p) => stagePaths.has(p)))
+      .map(discBrief);
+    const applied = state.appliedPropagation?.byStageId?.get?.(s.id);
+    const checks = [...(s.checks || [])];
+    for (const ec of applied?.extraChecks || []) if (!checks.includes(ec)) checks.push(ec);
+    return {
+      id: s.id,
+      nodeId: `S_${s.id}`,
+      code: s.code,
+      title: s.title,
+      kind: s.kind,
+      domain: s.domain,
+      domainLabel: DOMAIN_LABELS[s.domain] || s.domain,
+      modeKind: s.mode?.kind || 'ai',
+      mode: stageModeText(s),
+      modeText: s.mode?.text || '',
+      when: s.when,
+      approval: s.approval,
+      status: st.status,
+      reasons: st.reasons || [],
+      items: st.items || [],
+      rules: s.refsAndRules.map((r) => ({label: r.label, path: r.path, short: short[r.path]})),
+      skills: s.skills.map((r) => ({label: r.label, path: r.path, short: short[r.path]})),
+      scripts: s.scripts.map((r) => ({label: r.label, path: r.path, short: short[r.path]})),
+      checks,
+      notes: (applied?.notes || []).map((n) => ({label: n.label, note: n.note, state: n.state, discussionId: n.discussionId, discussionTitle: n.discussionTitle})),
+      next: nb.next.map((n) => ({to: n.id, label: n.label, kind: n.kind})),
+      prev: nb.prev.map((n) => ({from: n.id, label: n.label, kind: n.kind})),
+      loopId: lp?.id || '',
+      loopLabel: lp?.label || '',
+      loopStepKeys: DAILY_LOOP_STEPS.filter((d) => (d.stages || []).includes(s.id)).map((d) => d.key),
+      related,
+    };
   });
+
+  // 3) 매일 자동 루프 단계 결과
+  const loopSteps = DAILY_LOOP_STEPS.map((d, i) => {
+    const r = loopRun[d.key];
+    let resultText = '';
+    if (r?.ok && r.result !== undefined) {
+      try { resultText = (typeof r.result === 'string' ? r.result : JSON.stringify(r.result)).slice(0, 160); } catch { resultText = ''; }
+    }
+    return {
+      key: d.key,
+      order: i + 1,
+      nodeId: `L_${d.key}`,
+      label: d.label,
+      script: d.script,
+      scriptShort: short[d.script] || d.script.split('/').pop(),
+      ok: r ? r.ok !== false : null,
+      why: r && r.ok === false ? explainError(r.error) : '',
+      raw: r && r.ok === false && String(r.error || '') !== explainError(r.error) ? String(r.error || '').slice(0, 200) : '',
+      resultText,
+      outputs: d.outputs.map((o) => o.path),
+      // 하는 일의 단계(단계표) · 만든 데이터를 쓰는 다른 단계(데이터 정의에서 계산)
+      stages: [...(d.stages || [])],
+      feeds: [...new Set(d.outputs.flatMap((o) => fileList.find((f) => f.path === o.path)?.consumers || []))].filter((id) => !(d.stages || []).includes(id)),
+    };
+  });
+  const unknownSteps = Object.keys(loopRun).filter((k) => !DAILY_LOOP_STEPS.some((d) => d.key === k));
+
+  // 4) 루프 목록: 순서·되돌림·다른 루프와 연결·그 루프 일을 하는 매일 루프 단계·지금 상태
+  const stageById = new Map(stageList.map((s) => [s.id, s]));
+  const loops = WORKFLOW_LOOPS.map((lp) => {
+    const ids = new Set(lp.chain);
+    const members = lp.chain.map((id) => stageById.get(id)).filter(Boolean);
+    const steps = loopSteps.filter((st) => st.stages.some((id) => ids.has(id)));
+    const status = members.reduce((w, s) => ((STATUS_RANK[s.status] ?? 0) > (STATUS_RANK[w] ?? 0) ? s.status : w), 'ok');
+    return {
+      id: lp.id,
+      label: lp.label,
+      start: lp.start || '',
+      chain: [...lp.chain],
+      back: lp.back.map(([a, b, l]) => [a, b, l]),
+      crossOut: CROSS_LOOP_LINKS.filter(([a, b]) => ids.has(a) && !ids.has(b)).map(([a, b, l]) => [a, b, l, loopOfStage(b)?.id || '']),
+      crossIn: CROSS_LOOP_LINKS.filter(([a, b]) => !ids.has(a) && ids.has(b)).map(([a, b, l]) => [a, b, l, loopOfStage(a)?.id || '']),
+      steps: steps.map((st) => st.key),
+      stepsFailed: steps.filter((st) => st.ok === false).length,
+      status,
+      problemStages: members.filter((s) => s.status !== 'ok').map((s) => s.id),
+    };
+  });
+
   const counts = {
     files: fileList.length,
     filesOk: fileList.filter((f) => f.status === 'ok').length,
     filesStale: fileList.filter((f) => f.status === 'stale').length,
+    filesWaiting: fileList.filter((f) => f.status === 'waiting').length,
     filesBroken: fileList.filter((f) => f.status === 'broken').length,
     filesNone: fileList.filter((f) => f.status === 'none').length,
-    filesUnused: fileList.filter((f) => !f.consumers.length).length,
+    filesUnused: fileList.filter((f) => f.unused).length,
+    stages: stageList.length,
+    loopSteps: loopSteps.length,
+    loopFailed: loopSteps.filter((x) => x.ok === false).length,
   };
-  return {files: fileList, stages: stageList, counts};
+  return {
+    files: fileList,
+    stages: stageList,
+    loopSteps,
+    loops,
+    unknownSteps,
+    loop: {
+      startedAt: dailyLoop?.startedAt || '',
+      finishedAt: dailyLoop?.finishedAt || '',
+      ageText: ageText(loopRecordAgeMs),
+      notRun: loopNotRun,
+    },
+    counts,
+  };
 }
 
-const DF_VIEWS = [
-  {id: 'all', label: '전체', domains: null},
-  {id: 'youtube', label: '유튜브', domains: ['youtube']},
-  {id: 'blog', label: '가전 블로그', domains: ['blog']},
-  {id: 'english_blog', label: '영어 블로그', domains: ['english_blog']},
-  {id: 'community', label: '커뮤니티', domains: ['community']},
-  {id: 'system', label: '공통 규칙', domains: ['system']},
+/** 한눈에 보는 할 일 목록: 고장(AI) · 대표님 확인 대기 · 점검(AI) · 정리 후보 · 최근 바뀐 것. 화면 위 띠와 AI 진입점 파일이 같은 목록을 쓴다. */
+export function buildFixList(state, model = buildDataFlowModel(state)) {
+  const out = {broken: [], waiting: [], stale: [], cleanup: [], recent: []};
+  const byCause = new Map();
+  const bucketOf = (status) => (status === 'broken' ? 'broken' : status === 'waiting' ? 'waiting' : 'stale');
+  const stepKeys = (cause) => (String(cause).startsWith('step:') ? String(cause).slice(5).split(',') : []);
+  const findCovering = (cause) => {
+    if (!cause) return null;
+    if (byCause.has(cause)) return byCause.get(cause);
+    const keys = stepKeys(cause);
+    if (!keys.length) return null;
+    for (const [c, entry] of byCause) if (stepKeys(c).some((k) => keys.includes(k))) return entry;
+    return null;
+  };
+  for (const st of model.stages) {
+    for (const it of st.items) {
+      // 같은 뿌리(원인)가 여러 단계에 걸치면 한 줄로 묶고 다른 단계는 "(+단계)"로 붙인다
+      const same = it.cause ? byCause.get(it.cause) : null;
+      if (same && same.bucket === bucketOf(it.status)) {
+        if (same.target !== st.nodeId && !same.also.includes(st.code)) { same.also.push(st.code); same.alsoTargets.push(st.nodeId); }
+        continue;
+      }
+      const entry = {target: st.nodeId, where: `${st.code} ${st.title}`, also: [], alsoTargets: [], bucket: bucketOf(it.status), text: it.text, who: it.who, fix: it.fix, raw: it.raw, cause: it.cause, files: []};
+      out[bucketOf(it.status)].push(entry);
+      if (it.cause && !byCause.has(it.cause)) byCause.set(it.cause, entry);
+    }
+  }
+  for (const f of model.files) {
+    if (!['broken', 'stale', 'waiting'].includes(f.status)) continue;
+    const cover = findCovering(f.cause);
+    if (cover) {
+      if (!cover.files.includes(f.label)) cover.files.push(f.label);
+      continue;
+    }
+    const entry = {
+      target: f.nodeId,
+      where: `${f.label}(${f.short})`,
+      text: f.reasons[0] || FILE_STATUS_INFO[f.status].label,
+      who: f.status === 'waiting' ? '대표님' : 'AI',
+      fix: f.loopSteps.length ? DAILY_LOOP_STEPS.find((d) => d.key === f.loopSteps[0].key)?.script || f.path : f.path,
+      raw: '',
+      cause: f.cause,
+      files: [],
+    };
+    if (f.cause === 'loop-not-run') {
+      entry.where = '매일 자동 루프';
+      entry.text = `매일 루프가 제때 안 돎(마지막 기록 ${model.loop.ageText || '없음'}) — 작업 예약(IHM-Daily-Growth-Loop)·PC 켜짐 확인`;
+      entry.fix = 'scripts/daily-loop.mjs';
+      entry.files.push(f.label);
+    }
+    out[bucketOf(f.status)].push(entry);
+    if (f.cause) byCause.set(f.cause, entry);
+  }
+  const cleanupWho = 'AI 초안 → 대표님 확인';
+  for (const f of model.files) {
+    if (f.unused) out.cleanup.push({target: f.nodeId, where: `${f.label}(${f.short})`, text: '쓰는 곳을 못 찾음(지도·코드·문서 모두) — 연결하거나 지울지 확인', who: cleanupWho, fix: f.path, files: []});
+    else if (f.longEmpty) out.cleanup.push({target: f.nodeId, where: `${f.label}(${f.short})`, text: `${f.ageText}부터 비어 있음 — 아직 쓰는지 확인${f.mapNote ? ` (소비 지도 메모: ${f.mapNote.slice(0, 80)})` : ''}`, who: cleanupWho, fix: f.path, files: []});
+    else if (f.mapGap) out.cleanup.push({target: f.nodeId, where: `${f.label}(${f.short})`, text: `코드는 읽는데 지도 단계 정의에 쓰는 곳이 없음 — 지도 보강(읽는 곳: ${f.codeUsers.slice(0, 3).join(', ') || f.docUsers.slice(0, 2).join(', ')})`, who: 'AI', fix: 'scripts/workflow-map.mjs (WORKFLOW_STAGES)', files: []});
+  }
+  for (const d of state.dormantScripts || []) out.cleanup.push({target: '', where: d.file, text: `오래 안 쓰인 도구 — ${d.reason || '참조 없음'}`, who: cleanupWho, fix: d.file, files: []});
+  for (const n of state.blogUnusedData || []) out.cleanup.push({target: '', where: `data/blog/${n}`, text: '블로그 도구가 읽지 않는 데이터', who: cleanupWho, fix: `data/blog/${n}`, files: []});
+  for (const u of state.dataMapAudit?.unusedGrade || []) out.cleanup.push({target: '', where: u, text: '데이터 소비 지도 쓰임 등급이 "표시만·없음"', who: cleanupWho, fix: 'knowledge/data-consumption-map.md', files: []});
+  for (const r of state.disconnectedRefs || []) out.cleanup.push({target: '', where: r.relPath, text: '어느 규칙·스킬에도 연결 안 된 참고자료', who: cleanupWho, fix: r.relPath, files: []});
+  for (const k of model.unknownSteps || []) out.cleanup.push({target: '', where: `매일 루프 단계 ${k}`, text: '지도 단계표(DAILY_LOOP_STEPS)에 없는 새 단계 — 지도 보강', who: 'AI', fix: 'scripts/workflow-map.mjs (DAILY_LOOP_STEPS)', files: []});
+  const nowMs = Date.parse(state.nowIso || '') || Date.now();
+  out.recent = (state.discussions || [])
+    .filter((d) => d && d.date && nowMs - Date.parse(`${d.date}T00:00:00+09:00`) <= RECENT_DAYS * DAY_MS)
+    .sort((a, b) => String(b.date).localeCompare(String(a.date)))
+    .map((d) => ({target: `disc:${d.id}`, where: d.date, text: d.title || d.id, who: DISC_STATUS_KO[d.status] || d.status || '', fix: 'knowledge/workflow-map/discussions.json', files: []}));
+  return out;
+}
+
+// 보기 버튼 = 루프 이름(순서도·마인드맵·AI 진입점과 같은 이름). 루프 id와 분야(domain) 이름이 같다.
+export const DF_VIEWS = Object.freeze([
+  {id: 'all', label: '전체(루프 다섯 개와 그 사이 데이터)', domains: null},
+  ...WORKFLOW_LOOPS.map((lp) => ({id: lp.id, label: `🔁 ${lp.label}`, domains: [lp.id]})),
+]);
+
+const DF_CLASSDEFS = [
+  '  classDef sOk fill:#eef6ff,stroke:#2b6cb0,color:#1a202c,stroke-width:1.5px',
+  '  classDef sOther fill:#f1f5f9,stroke:#94a3b8,color:#64748b,stroke-dasharray:4 3',
+  '  classDef fOk fill:#f0fff4,stroke:#2f855a,color:#1a202c',
+  '  classDef stale fill:#fffaf0,stroke:#dd6b20,color:#7b341e,stroke-width:2.5px',
+  '  classDef waiting fill:#f5f3ff,stroke:#7c3aed,color:#4c1d95,stroke-width:2.5px',
+  '  classDef broken fill:#fff5f5,stroke:#c53030,color:#742a2a,stroke-width:3px',
+  '  classDef none fill:#f8fafc,stroke:#cbd5e1,color:#64748b,stroke-dasharray:3 3',
+  '  classDef src fill:#fefce8,stroke:#a16207,color:#713f12,stroke-width:1.5px',
 ];
+const FILE_STATUS_RANK = {ok: 0, none: 1, stale: 2, waiting: 3, broken: 4};
+const DF_EDGE_STYLE = {
+  broken: 'stroke:#c53030,stroke-width:3px',
+  waiting: 'stroke:#7c3aed,stroke-width:2.5px',
+  stale: 'stroke:#dd6b20,stroke-width:2.5px',
+  none: 'stroke:#94a3b8,stroke-dasharray:4 3',
+};
+/** 단계 밖에서 들어오는 데이터 묶음: 매일 루프가 만드는 것 / 설정·기록 파일(손·도구로 관리) */
+export const dataSourceGroups = (model) => ({
+  X_LOOP: model.files.filter((f) => !f.producers.length && f.loopSteps.length),
+  X_MANUAL: model.files.filter((f) => !f.producers.length && !f.loopSteps.length),
+});
 
-const fileShortName = (p) => String(p).split('/').filter(Boolean).at(-1) || p;
+/**
+ * 전체 보기: 파일 하나하나 대신 "단계 → 단계"로 오가는 데이터를 묶어 한 화면에 보이게 한다.
+ * 화살표 글씨 = 데이터 이름(1개) 또는 개수, 색 = 그 묶음에서 가장 나쁜 상태. 파일별 상세는 분야별 보기·설명 칸에서.
+ */
+export function renderDataFlowOverviewMermaid(model) {
+  const lines = ['flowchart LR', ...DF_CLASSDEFS];
+  // 루프마다 묶음 하나, 묶음 안은 루프 순서대로
+  for (const lp of model.loops || []) {
+    const ss = lp.chain.map((id) => model.stages.find((s) => s.id === id)).filter(Boolean);
+    if (!ss.length) continue;
+    lines.push(`  subgraph G_${lp.id}["🔁 ${safeLabel(lp.label)}"]`);
+    for (const s of ss) lines.push(`    ${s.nodeId}(["${stageNodeText(s)}"])`);
+    lines.push('  end');
+  }
+  const groups = dataSourceGroups(model);
+  if (groups.X_LOOP.length) lines.push(`  X_LOOP(["⏰ 매일 자동 루프가 만드는 데이터 ${groups.X_LOOP.length}개"])`);
+  if (groups.X_MANUAL.length) lines.push(`  X_MANUAL(["✍️ 설정·기록 파일 ${groups.X_MANUAL.length}개<br/>(단계 밖에서 손·도구로 관리)"])`);
+  const edges = new Map();
+  for (const f of model.files) {
+    const sources = f.producers.length ? f.producers.map((p) => `S_${p}`) : [f.loopSteps.length ? 'X_LOOP' : 'X_MANUAL'];
+    for (const src of sources) {
+      for (const c of f.consumers) {
+        if (src === `S_${c}`) continue;
+        const k = `${src}>S_${c}`;
+        if (!edges.has(k)) edges.set(k, {from: src, to: `S_${c}`, files: []});
+        edges.get(k).files.push(f);
+      }
+    }
+  }
+  // 굵은 화살표 = 루프 순서, 점선 = 되돌림·다른 루프와 연결, 가는 화살표 = 데이터만 오가는 길.
+  // 같은 두 단계 사이의 데이터 화살표는 루프 화살표 하나로 합쳐 글씨에 데이터 이름을 단다(화살표가 겹치지 않게).
+  const all = [];
+  for (const lp of model.loops || []) {
+    lp.chain.forEach((id, i) => { if (i > 0) all.push({from: `S_${lp.chain[i - 1]}`, to: `S_${id}`, kind: 'chain', label: '', files: []}); });
+    for (const [a, b, l] of lp.back) all.push({from: `S_${a}`, to: `S_${b}`, kind: 'back', label: l, files: []});
+  }
+  for (const [a, b, l] of CROSS_LOOP_LINKS) all.push({from: `S_${a}`, to: `S_${b}`, kind: 'cross', label: l, files: []});
+  for (const e of edges.values()) {
+    const same = all.find((x) => x.from === e.from && x.to === e.to);
+    if (same) same.files.push(...e.files);
+    else all.push({...e, kind: 'data', label: ''});
+  }
+  const styles = [];
+  all.forEach((e, idx) => {
+    const worst = e.files.reduce((w, f) => (FILE_STATUS_RANK[f.status] > FILE_STATUS_RANK[w] ? f.status : w), 'ok');
+    const one = e.files.length ? safeLabel(e.files[0].label) : '';
+    const name = !e.files.length ? '' : e.files.length === 1 ? (one.length > 16 ? `${one.slice(0, 15)}…` : one) : `데이터 ${e.files.length}개`;
+    const bad = ['broken', 'waiting', 'stale']
+      .map((st) => {
+        const n = e.files.filter((f) => f.status === st).length;
+        return n ? `${FILE_STATUS_INFO[st].icon}${n}` : '';
+      })
+      .filter(Boolean)
+      .join(' ');
+    const text = [safeLabel(e.label), name ? `${name}${bad ? ` ${bad}` : ''}` : ''].filter(Boolean).join(' · ');
+    const arrow = e.kind === 'chain' ? '==>' : e.kind === 'data' ? '-->' : '-.->';
+    lines.push(text ? `  ${e.from} ${arrow}|"${text}"| ${e.to}` : `  ${e.from} ${arrow} ${e.to}`);
+    if (worst !== 'ok' && DF_EDGE_STYLE[worst]) styles.push(`  linkStyle ${idx} ${DF_EDGE_STYLE[worst]}`);
+    else if (e.kind === 'chain') styles.push(`  linkStyle ${idx} stroke:#1e3a8a,stroke-width:3px`);
+  });
+  lines.push(...styles);
+  for (const s of model.stages) {
+    lines.push(`  class ${s.nodeId} ${s.status === 'ok' ? 'sOk' : s.status}`);
+    lines.push(`  click ${s.nodeId} call dfShow("${s.nodeId}")`);
+  }
+  for (const g of ['X_LOOP', 'X_MANUAL']) {
+    if (!groups[g].length) continue;
+    lines.push(`  class ${g} src`);
+    lines.push(`  click ${g} call dfShow("${g}")`);
+  }
+  return lines.join('\n');
+}
+const fileNodeText = (f) => {
+  const sub = [`${FILE_STATUS_INFO[f.status].icon} ${FILE_STATUS_INFO[f.status].label}`, f.ageText].filter(Boolean).join(' · ');
+  return `${safeLabel(f.label)}<br/>(${safeLabel(f.short)})<br/>${safeLabel(sub)}`;
+};
+const stageNodeText = (s, otherDomain = false) => {
+  const st = STATUS_INFO[s.status] || STATUS_INFO.ok;
+  return otherDomain
+    ? `${safeLabel(`${s.code} ${s.title}`)}<br/>(${safeLabel(s.domainLabel)})`
+    : `${safeLabel(`${s.code} ${s.title}`)}<br/>${safeLabel(`${s.mode} · ${st.icon} ${st.label}`)}`;
+};
 
-/** 한 화면(view)의 머메이드 흐름도: 만드는 단계 → 데이터 → 쓰는 단계 */
+/** 한 화면(view)의 흐름도: 만드는 단계 → 데이터 → 쓰는 단계 (자기 단계로 돌아오는 화살표는 생략) */
 export function renderDataFlowMermaid(model, view = DF_VIEWS[0]) {
+  if (!view.domains) return renderDataFlowOverviewMermaid(model);
   const inView = (s) => !view.domains || view.domains.includes(s.domain);
   const coreStages = new Set(model.stages.filter(inView).map((s) => s.id));
   const files = model.files.filter((f) => [...f.producers, ...f.consumers].some((id) => coreStages.has(id)));
   const stageIds = new Set(coreStages);
   for (const f of files) for (const id of [...f.producers, ...f.consumers]) stageIds.add(id);
-  const lines = ['flowchart LR'];
-  lines.push('  classDef sOk fill:#eef6ff,stroke:#2b6cb0,color:#1a202c,stroke-width:1.5px');
-  lines.push('  classDef sOther fill:#f1f5f9,stroke:#94a3b8,color:#64748b,stroke-dasharray:4 3');
-  lines.push('  classDef fOk fill:#f0fff4,stroke:#2f855a,color:#1a202c');
-  lines.push('  classDef stale fill:#fffaf0,stroke:#dd6b20,color:#7b341e,stroke-width:2.5px');
-  lines.push('  classDef broken fill:#fff5f5,stroke:#c53030,color:#742a2a,stroke-width:3px');
-  lines.push('  classDef none fill:#f8fafc,stroke:#cbd5e1,color:#64748b,stroke-dasharray:3 3');
+  // 루프 순서·되돌림·다른 루프와 연결(바깥 단계는 회색 상자로 같이 그린다)
+  const viewLoops = (model.loops || []).filter((lp) => view.domains.includes(lp.id));
+  const crossLinks = CROSS_LOOP_LINKS.filter(([a, b]) => coreStages.has(a) || coreStages.has(b));
+  for (const [a, b] of crossLinks) { stageIds.add(a); stageIds.add(b); }
+  const lines = ['flowchart LR', ...DF_CLASSDEFS];
   const domains = view.domains ? view.domains : Object.keys(DOMAIN_LABELS);
   for (const d of domains) {
     const ss = model.stages.filter((s) => s.domain === d && stageIds.has(s.id));
     if (!ss.length) continue;
-    lines.push(`  subgraph G_${d}["${DOMAIN_LABELS[d] || d}"]`);
-    for (const s of ss) lines.push(`    ${s.nodeId}(["${safeLabel(`${s.code} ${s.title}`)}<br/>${safeLabel(`${s.mode} · ${STAGE_STATUS_TEXT[s.status] || ''}`)}"])`);
+    const loopName = (model.loops || []).find((lp) => lp.id === d)?.label;
+    lines.push(`  subgraph G_${d}["${loopName ? `🔁 ${safeLabel(loopName)}` : DOMAIN_LABELS[d] || d}"]`);
+    for (const s of ss) lines.push(`    ${s.nodeId}(["${stageNodeText(s)}"])`);
     lines.push('  end');
   }
-  const others = model.stages.filter((s) => stageIds.has(s.id) && !domains.includes(s.domain));
-  for (const s of others) lines.push(`  ${s.nodeId}(["${safeLabel(`${s.code} ${s.title}`)}<br/>(${s.domainLabel})"])`);
-  for (const f of files) {
-    const sub = [FILE_STATUS_TEXT[f.status], f.ageText].filter(Boolean).join(' · ');
-    lines.push(`  ${f.nodeId}[("${safeLabel(f.label)}<br/>(${safeLabel(fileShortName(f.path))})<br/>${safeLabel(sub)}")]`);
+  for (const s of model.stages.filter((x) => stageIds.has(x.id) && !domains.includes(x.domain))) {
+    lines.push(`  ${s.nodeId}(["${stageNodeText(s, true)}"])`);
   }
+  for (const f of files) lines.push(`  ${f.nodeId}[("${fileNodeText(f)}")]`);
+  for (const lp of viewLoops) {
+    lp.chain.forEach((id, i) => { if (i > 0) lines.push(`  S_${lp.chain[i - 1]} ==>|"루프 순서"| S_${id}`); });
+    for (const [a, b, l] of lp.back) lines.push(`  S_${a} -.->|"${safeLabel(`되돌림: ${l}`)}"| S_${b}`);
+  }
+  for (const [a, b, l] of crossLinks) lines.push(`  S_${a} -.->|"${safeLabel(`다른 루프: ${l}`)}"| S_${b}`);
   for (const f of files) {
     for (const p of f.producers) if (stageIds.has(p)) lines.push(`  S_${p} --> ${f.nodeId}`);
-    for (const c of f.consumers) if (stageIds.has(c)) lines.push(`  ${f.nodeId} --> S_${c}`);
+    for (const c of f.consumers) if (stageIds.has(c) && !f.producers.includes(c)) lines.push(`  ${f.nodeId} --> S_${c}`);
+  }
+  // 이 루프 일을 하는 매일 새벽 루프 단계 묶음 → 누르면 매일 자동 루프 그림으로 간다
+  const helpSteps = (model.loopSteps || []).filter((st) => st.stages.some((id) => coreStages.has(id)));
+  if (helpSteps.length) {
+    const failed = helpSteps.filter((st) => st.ok === false).length;
+    lines.push(`  LH(["⏰ 매일 새벽 루프 ${helpSteps.length}단계가 이 루프 일을 함${failed ? ` · 🔴 실패 ${failed}` : ''}<br/>누르면 매일 자동 루프 그림"])`);
+    for (const id of [...new Set(helpSteps.flatMap((st) => st.stages))].filter((x) => coreStages.has(x))) lines.push(`  LH -.-> S_${id}`);
+    lines.push(`  class LH ${failed ? 'broken' : 'src'}`);
+    lines.push('  click LH call dfShow("VIEW_loop")');
   }
   for (const s of model.stages.filter((x) => stageIds.has(x.id))) {
-    const cls = !coreStages.has(s.id) || !domains.includes(s.domain) ? 'sOther' : s.status === 'broken' ? 'broken' : s.status === 'stale' ? 'stale' : 'sOk';
+    const other = !domains.includes(s.domain);
+    const cls = other ? 'sOther' : s.status === 'ok' ? 'sOk' : s.status;
     lines.push(`  class ${s.nodeId} ${cls}`);
     lines.push(`  click ${s.nodeId} call dfShow("${s.nodeId}")`);
   }
@@ -1990,38 +2914,64 @@ export function renderDataFlowMermaid(model, view = DF_VIEWS[0]) {
   return lines.join('\n');
 }
 
-/** AI가 문서를 뒤지지 않고 읽는 데이터 흐름 요약 파일 */
-export function renderDataFlowDoc(state) {
-  const model = buildDataFlowModel(state);
-  const c = model.counts;
-  const out = [
-    '# 데이터 흐름 지도 (자동 생성 — 손으로 고치지 않는다)',
-    '',
-    `> 갱신 ${state.generatedAt} · 갱신 명령 \`npm run workflow-map\` · 화면: viewer.html의 "📊 데이터 흐름" 탭`,
-    `> 데이터 ${c.files}개: 동작 ${c.filesOk} · 오래됨 ${c.filesStale} · 고장 ${c.filesBroken} · 아직 없음 ${c.filesNone} · 쓰는 곳 없음 ${c.filesUnused}`,
-    '',
-    '## 고칠 곳 (고장·오래됨·쓰는 곳 없음)',
-    '',
-  ];
-  const problems = model.files.filter((f) => f.status === 'broken' || f.status === 'stale' || !f.consumers.length);
-  if (!problems.length) out.push('- 없음');
-  for (const f of problems) out.push(`- ${FILE_STATUS_TEXT[f.status]} ${f.label} (\`${f.path}\`): ${f.reasons.join(' / ')}`);
-  out.push('', '## 데이터별 흐름 (만드는 단계 → 데이터 → 쓰는 단계)', '', '| 상태 | 데이터(파일) | 방식 | 마지막 갱신 | 만드는 단계 | 쓰는 단계 | 관련 논의 |', '|---|---|---|---|---|---|---|');
-  for (const f of model.files) {
-    out.push(`| ${FILE_STATUS_TEXT[f.status]} | ${f.label} (\`${f.path}\`) | ${f.mode} | ${f.ageText || '-'} | ${f.producers.join(', ') || '-'} | ${f.consumers.join(', ') || '-'} | ${f.related.map((r) => r.title).join(' / ') || '-'} |`);
+/** 매일 자동 루프 그림의 묶음(시작 단계 이름으로 나눈다. 시작 단계가 바뀌어 없으면 앞 묶음에 붙는다). */
+const LOOP_PHASES = Object.freeze([
+  {from: 'server', label: '① 준비·유튜브 동기화'},
+  {from: 'pillar1', label: '② 키워드·경쟁·스튜디오 수집'},
+  {from: 'sheetOutcomes', label: '③ 성과 판정·정리·사례 수집'},
+  {from: 'nextInput', label: '④ 기획 입력·지도·검사·저장'},
+]);
+
+/**
+ * 매일 자동 루프(새벽 1시) 단위 흐름: 4묶음을 왼쪽→오른쪽으로 세우고, 묶음 안은 위→아래 순서.
+ * 실선 = 실행 순서, 점선 = 그 단계가 만든 데이터. 계단처럼 늘어지지 않게 데이터 상자를 순서 줄에 끼워 넣는다.
+ */
+export function renderLoopMermaid(model) {
+  const lines = ['flowchart LR', ...DF_CLASSDEFS];
+  const fileByPath = new Map(model.files.map((f) => [f.path, f]));
+  const phases = [];
+  for (const st of model.loopSteps) {
+    const ph = LOOP_PHASES.find((p) => p.from === st.key);
+    if (ph || !phases.length) phases.push({label: (ph || LOOP_PHASES[0]).label, steps: []});
+    phases.at(-1).steps.push(st);
   }
-  out.push('', '## 단계별 정책·규칙', '');
-  for (const s of model.stages) {
-    out.push(`### ${s.code} ${s.title} — ${s.domainLabel} · ${s.mode} · ${STAGE_STATUS_TEXT[s.status]}`);
-    out.push(`- 언제: ${s.when}`, `- 승인·자동: ${s.approval}`);
-    if (s.reasons.length) out.push(`- 지금 문제: ${s.reasons.join(' / ')}`);
-    if (s.rules.length) out.push(`- 정책·규칙 문서: ${s.rules.map((r) => `${r.label}(\`${r.path}\`)`).join(', ')}`);
-    if (s.checks.length) out.push(`- 점검 항목: ${s.checks.slice(0, 8).join(' / ')}`);
-    if (s.scripts.length) out.push(`- 도구: ${s.scripts.map((r) => `${r.label}(\`${r.path}\`)`).join(', ')}`);
-    if (s.related.length) out.push(`- 관련 논의: ${s.related.map((r) => `${r.title}(${r.status})`).join(' / ')}`);
-    out.push('');
+  const outNodes = [];
+  phases.forEach((ph, pi) => {
+    lines.push(`  subgraph LP${pi}["${ph.label} · ${ph.steps[0].order}~${ph.steps.at(-1).order}단계"]`);
+    lines.push('    direction TB');
+    let prev = '';
+    if (pi === 0) {
+      lines.push(`    L_START(["⏰ 매일 새벽 1시 자동 시작<br/>마지막 실행 ${safeLabel(model.loop.ageText || '기록 없음')}"])`);
+      prev = 'L_START';
+    }
+    for (const st of ph.steps) {
+      const mark = st.ok === null ? '⚪ 기록 없음' : st.ok ? '🟢 성공' : `🔴 실패 — ${safeLabel(st.why)}`;
+      const owners = (st.stages || []).map((id) => model.stages.find((s) => s.id === id)?.code || id).join('·');
+      lines.push(`    ${st.nodeId}["${st.order}. ${safeLabel(st.label)}(${safeLabel(st.key)})<br/>${mark}${owners ? ` · 단계 ${safeLabel(owners)}` : ''}"]`);
+      if (prev) lines.push(`    ${prev} --> ${st.nodeId}`);
+      prev = st.nodeId;
+      const outs = st.outputs.map((p) => fileByPath.get(p)).filter(Boolean);
+      if (!outs.length) continue;
+      const oid = `O_${st.key}`;
+      const worst = outs.reduce((w, f) => (FILE_STATUS_RANK[f.status] > FILE_STATUS_RANK[w] ? f.status : w), 'ok');
+      lines.push(`    ${oid}[("${outs.map((f) => `${FILE_STATUS_INFO[f.status].icon} ${safeLabel(f.label)}`).join('<br/>')}")]`);
+      lines.push(`    ${st.nodeId} -.-> ${oid}`);
+      prev = oid;
+      outNodes.push({id: oid, worst, target: outs.length === 1 ? outs[0].nodeId : st.nodeId});
+    }
+    lines.push('  end');
+  });
+  for (let i = 0; i < phases.length - 1; i += 1) lines.push(`  LP${i} --> LP${i + 1}`);
+  lines.push('  class L_START src');
+  for (const st of model.loopSteps) {
+    lines.push(`  class ${st.nodeId} ${st.ok === false ? 'broken' : st.ok === null ? 'none' : 'sOk'}`);
+    lines.push(`  click ${st.nodeId} call dfShow("${st.nodeId}")`);
   }
-  return out.join('\n');
+  for (const o of outNodes) {
+    lines.push(`  class ${o.id} ${o.worst === 'ok' ? 'fOk' : o.worst}`);
+    lines.push(`  click ${o.id} call dfShow("${o.target}")`);
+  }
+  return lines.join('\n');
 }
 
 const extractMermaidBody = (md) => {
@@ -2049,7 +2999,20 @@ export function renderViewerHtml(state) {
     {id: 'synergy', label: '04. 키워드·경쟁·시너지', code: extractMermaidBody(renderMermaidResearchSynergy(state))},
   ];
   const dfModel = buildDataFlowModel(state);
-  const dfViews = DF_VIEWS.map((v) => ({...v, code: renderDataFlowMermaid(dfModel, v)}));
+  // anchor: 그림이 화면보다 클 때 처음 보기에서 왼쪽에 둘 상자(그 루프의 첫 단계·매일 루프 시작)
+  const dfViews = [
+    ...DF_VIEWS.map((v) => ({...v, anchor: `S_${(WORKFLOW_LOOPS.find((lp) => lp.id === v.id) || WORKFLOW_LOOPS[0]).chain[0]}`, code: renderDataFlowMermaid(dfModel, v)})),
+    {id: 'loop', label: '⏰ 매일 자동 루프(새벽 1시)', anchor: 'L_START', code: renderLoopMermaid(dfModel)},
+  ];
+  const FLOW_ANCHORS = {overview: 'Y1', youtube: 'Y1', blog: 'B1'};
+  const fixList = buildFixList(state, dfModel);
+  // 마인드맵·카드의 짧은 파일 이름·스킬 이름을 눌러도 미리보기가 열리게 하는 찾아보기 표
+  const fileIndex = {};
+  for (const [p, sn] of Object.entries(buildShortNames(collectKnownPaths()))) {
+    if (sn.includes('.') || sn.includes('/') || sn.length >= 6) fileIndex[sn] = p;
+  }
+  for (const st of WORKFLOW_STAGES) for (const k of st.skills) fileIndex[k.label] = k.path;
+  const todoChip = (key, icon, label) => `<button class="todo-chip ${key}${fixList[key].length ? ' has' : ''}" data-todo="${key}">${icon} ${label} ${fixList[key].length}</button>`;
   const mindmapBody = escapeScriptText(renderMindmap(state).replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '').trim());
   const synergyMindmapBody = escapeScriptText(renderResearchSynergyMindmap(state).trim());
   const discussions = Array.isArray(state.discussions) ? state.discussions : [];
@@ -2070,10 +3033,16 @@ export function renderViewerHtml(state) {
         appliedNotes: applied?.notes || [],
         status: state.stageStates.get(s.id)?.status || 'ok',
         reasons: state.stageStates.get(s.id)?.reasons || [],
+        items: state.stageStates.get(s.id)?.items || [],
       };
     }),
     refs: [...state.connectedRefs, ...state.pendingRefs, ...state.disconnectedRefs],
     dataFlow: dfModel,
+    fix: fixList,
+    statusInfo: STATUS_INFO,
+    fileStatusInfo: FILE_STATUS_INFO,
+    modeKinds: MODE_KINDS,
+    fileIndex,
     dormantScripts: state.dormantScripts,
     blogUnusedData: state.blogUnusedData,
     dataMapAudit: state.dataMapAudit,
@@ -2137,7 +3106,7 @@ ${mm}
     .flow-slot { display: none; }
     .flow-slot.active { display: block; }
     .zoom-wrap { transform-origin: 0 0; display: inline-block; }
-    .pz-view { height: calc(100vh - 230px); min-height: 480px; overflow: hidden; cursor: grab; border: 1px solid #e2e8f0; border-radius: 8px; background: #fcfcfd; user-select: none; }
+    .pz-view { height: calc(100vh - 300px); min-height: 420px; overflow: hidden; cursor: grab; border: 1px solid #e2e8f0; border-radius: 8px; background: #fcfcfd; user-select: none; }
     .pz-view.dragging { cursor: grabbing; }
     .pz-view svg { max-width: none !important; height: auto; }
     .df-slot { display: none; }
@@ -2148,7 +3117,6 @@ ${mm}
     .df-pill.stale { background: #fffaf0; border-color: #fbd38d; }
     .df-pill.broken { background: #fff5f5; border-color: #feb2b2; }
     .df-help { width: 100%; color: #475569; font-size: 12px; }
-    .df-problems { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; align-items: center; }
     .df-prob { border: 1px solid #feb2b2; background: #fff5f5; border-radius: 6px; padding: 3px 8px; font-size: 12px; cursor: pointer; }
     .df-prob.stale { border-color: #fbd38d; background: #fffaf0; }
     .df-prob.unused { border-color: #cbd5e1; background: #f8fafc; }
@@ -2156,6 +3124,27 @@ ${mm}
     .df-box ul { margin: 2px 0 6px 18px; padding: 0; }
     .df-box li { margin: 2px 0; }
     .df-link { color: #2563eb; cursor: pointer; text-decoration: underline; }
+    .df-sub { color: #475569; font-size: 12px; margin-top: 2px; }
+    .df-raw { font-family: Consolas, monospace; font-size: 11px; color: #64748b; word-break: break-all; margin-top: 2px; }
+    .df-pill.waiting { background: #f5f3ff; border-color: #c4b5fd; }
+    .todo-strip { width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .todo-title { font-size: 12px; color: #cbd5e1; font-weight: 700; margin-right: 2px; }
+    .todo-chip { border: 1px solid #334155; background: #1e293b; color: #94a3b8; border-radius: 999px; padding: 4px 11px; font-size: 12px; cursor: pointer; }
+    .todo-chip:hover { border-color: #93c5fd; }
+    .todo-chip.has { color: #fff; font-weight: 700; }
+    .todo-chip.broken.has { background: #991b1b; border-color: #f87171; }
+    .todo-chip.waiting.has { background: #5b21b6; border-color: #a78bfa; }
+    .todo-chip.stale.has { background: #9a3412; border-color: #fb923c; }
+    .todo-chip.cleanup.has { background: #334155; border-color: #94a3b8; }
+    .todo-chip.recent.has { background: #1e3a8a; border-color: #93c5fd; }
+    .todo-item { border: 1px solid #e2e8f0; border-left: 4px solid #94a3b8; border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; }
+    .todo-item.broken { border-left-color: #dc2626; }
+    .todo-item.waiting { border-left-color: #7c3aed; }
+    .todo-item.stale { border-left-color: #ea580c; }
+    .todo-item.recent { border-left-color: #2563eb; }
+    .card.waiting { border-left-color: #7c3aed; background: #f5f3ff; }
+    .card-issue { font-size: 12px; margin: 4px 0; padding: 4px 6px; border-radius: 4px; background: rgba(255,255,255,0.7); }
+    .card-head[data-df-open]:hover { text-decoration: underline; }
     .board { display: grid; grid-template-columns: repeat(5, minmax(220px, 1fr)); gap: 12px; align-items: start; }
     .col { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; }
     .col h3 { margin: 0 0 10px 0; font-size: 14px; color: #1e293b; padding-bottom: 6px; border-bottom: 2px solid #cbd5e1; }
@@ -2263,7 +3252,7 @@ ${mm}
     .dir-item { display: block; width: 100%; text-align: left; border: 1px solid #e2e8f0; background: #f8fafc; padding: 6px 10px; margin-bottom: 4px; border-radius: 5px; cursor: pointer; font-size: 12px; }
     .dir-item:hover { background: #eff6ff; border-color: #93c5fd; }
     .net-wrap { display: flex; flex-direction: column; gap: 10px; }
-    #net-svg { width: 100%; min-height: 760px; border: 1px solid #e2e8f0; border-radius: 8px; background: #fcfcfd; }
+    #net-svg { display: block; background: #fcfcfd; }
     @media (max-width: 1280px) { .board { grid-template-columns: repeat(3, minmax(220px, 1fr)); } }
     @media (max-width: 960px) { .board { grid-template-columns: repeat(2, 1fr); } .disc-detail-grid { grid-template-columns: 1fr; } .drawer.open { width: 360px; } }
   </style>
@@ -2284,8 +3273,16 @@ ${mm}
       <button class="tab" data-tab="network">🕸️ 연결 관계망</button>
     </div>
     <div class="controls">
-      <span class="badge">갱신 ${state.generatedAt} · 정상 ${state.counts.stagesOk} · 점검 ${state.counts.stagesStale} · 끊김 ${state.counts.stagesBroken}</span>
-      <span class="badge">그림 조작: 마우스 휠=확대·축소 · 끌기=이동 · 두 번 누르기=처음 크기</span>
+      <span class="badge">갱신 ${state.generatedAt} · 작업 단계 ${state.counts.stagesTotal}개 · 데이터 파일 ${dfModel.counts.files}개 · 매일 루프 ${dfModel.counts.loopSteps}단계</span>
+      <span class="badge">그림: 휠=확대·축소 · 끌기=이동 · 두 번 누르기=처음 보기로</span>
+    </div>
+    <div class="todo-strip">
+      <span class="todo-title">지금 할 일</span>
+      ${todoChip('broken', '🔴', '고칠 것(AI)')}
+      ${todoChip('waiting', '⏸️', '대표님 확인')}
+      ${todoChip('stale', '🟠', '점검(AI)')}
+      ${todoChip('cleanup', '🧹', '정리 후보')}
+      ${todoChip('recent', '🆕', '최근 7일 결정')}
     </div>
   </header>
   <div class="workspace">
@@ -2337,30 +3334,29 @@ ${mindmapBody}
       </section>
       <section class="panel" id="panel-dataflow">
         <div class="df-summary">
-          <b>데이터 ${dfModel.counts.files}개</b>
-          <span class="df-pill ok">✅ 동작 ${dfModel.counts.filesOk}</span>
-          <span class="df-pill stale">🟠 오래됨 ${dfModel.counts.filesStale}</span>
-          <span class="df-pill broken">🔴 고장 ${dfModel.counts.filesBroken}</span>
+          <b>데이터 파일 ${dfModel.counts.files}개</b>
+          <span class="df-pill ok">🟢 정상 ${dfModel.counts.filesOk}</span>
+          <span class="df-pill broken">🔴 고장·수집 실패 ${dfModel.counts.filesBroken}</span>
+          <span class="df-pill stale">🟠 점검 ${dfModel.counts.filesStale}</span>
+          <span class="df-pill waiting">⏸️ 멈춤 영향 ${dfModel.counts.filesWaiting}</span>
           <span class="df-pill none">⚪ 아직 없음 ${dfModel.counts.filesNone}</span>
-          <span class="df-pill none">🗑️ 쓰는 곳 없음 ${dfModel.counts.filesUnused}</span>
-          <span class="df-help">읽는 법: 둥근 상자 = 작업 단계(자동/수동), 원통 = 데이터 파일. 화살표는 "만드는 단계 → 데이터 → 쓰는 단계" 순서입니다. 상자를 누르면 오른쪽에 설명·정책·관련 논의·지금 할 일이 나옵니다.</span>
+          <span class="df-help">읽는 법: 둥근 상자 = 작업 단계(⚙️ 자동 · 🤖 AI 작업 · 🙋 대표님 승인·선택), 원통 = 데이터 파일. <b>굵은 화살표 = 루프 순서</b>, 점선 = 되돌림·다른 루프와 연결, 가는 화살표 = 데이터가 만들어져 쓰이는 길. 색: 초록 정상 · 주황 점검 · 보라 대표님 확인 대기 · 빨강 고장 · 회색 다른 루프. 상자를 누르면 오른쪽에 설명·누가 할 일·고칠 곳·정책·관련 논의와 "그 루프 그림으로 보기"가 나옵니다. "전체"는 루프 다섯 개와 그 사이 데이터의 큰 줄기(화살표 글씨 = 데이터 이름이나 개수, 화살표 색 = 그중 가장 나쁜 상태), 🔁 루프 이름 버튼은 그 루프의 순서와 데이터 하나하나, "⏰ 매일 자동 루프"는 새벽 1시 루프의 단계별 결과와 그 일이 속한 작업 단계입니다.</span>
         </div>
-        <div class="df-problems" id="df-problems"></div>
         <div class="subbar">
           ${dfViews.map((v, idx) => `<button class="dfbtn subbtn${idx === 0 ? ' active' : ''}" data-dfview="${v.id}">${v.label}</button>`).join('')}
         </div>
-        ${dfViews.map((v, idx) => `<div class="df-slot pz-view${idx === 0 ? ' active' : ''}" id="df-${v.id}"><div class="zoom-wrap"><pre class="mermaid">${escapeHtmlText(v.code)}</pre></div></div>`).join('\n        ')}
+        ${dfViews.map((v, idx) => `<div class="df-slot pz-view${idx === 0 ? ' active' : ''}" id="df-${v.id}" data-anchor="${v.anchor}"${v.id === 'loop' ? ' data-anchor-y="0.2"' : ''}><div class="zoom-wrap"><pre class="mermaid">${escapeHtmlText(v.code)}</pre></div></div>`).join('\n        ')}
       </section>
       <section class="panel" id="panel-flow">
         <div class="subbar">
           ${flowTabs.map((t, idx) => `<button class="subbtn${idx === 0 ? ' active' : ''}" data-flow="${t.id}">${t.label}</button>`).join('')}
         </div>
-        ${flowTabs.map((t, idx) => `<div class="flow-slot pz-view${idx === 0 ? ' active' : ''}" id="flow-${t.id}"><div class="zoom-wrap"><pre class="mermaid">${escapeHtmlText(t.code)}</pre></div></div>`).join('\n        ')}
+        ${flowTabs.map((t, idx) => `<div class="flow-slot pz-view${idx === 0 ? ' active' : ''}" id="flow-${t.id}"${FLOW_ANCHORS[t.id] ? ` data-anchor="${FLOW_ANCHORS[t.id]}"` : ''}><div class="zoom-wrap"><pre class="mermaid">${escapeHtmlText(t.code)}</pre></div></div>`).join('\n        ')}
       </section>
       <section class="panel" id="panel-network">
         <div class="net-wrap">
-          <div style="font-size:12px;color:#475569;">단계·데이터·참고자료가 서로 어떻게 이어지는지 한눈에 봅니다. 상자를 누르면 연결된 항목이 강조되고 파일 미리보기가 열립니다.</div>
-          <svg id="net-svg" viewBox="0 0 1200 880"></svg>
+          <div style="font-size:12px;color:#475569;">왼쪽 데이터 → 가운데 작업 단계(⚙️ 자동 · 🤖 AI · 🙋 대표님) → 오른쪽 규칙·스킬. 상자를 누르면 연결된 선이 파랗게 강조되고 오른쪽에 설명이 열립니다. 색: 빨강 고장 · 보라 대표님 확인 대기 · 주황 점검.</div>
+          <div class="pz-view" id="net-view"><div class="zoom-wrap"><svg id="net-svg"></svg></div></div>
         </div>
       </section>
     </main>
@@ -2378,20 +3374,59 @@ ${mindmapBody}
     const renderActiveFlow = () => {
       requestAnimationFrame(() => {
         const activeSlot = document.querySelector('#panel-flow .flow-slot.active pre.mermaid:not([data-processed])');
-        if (activeSlot) mermaid.run({ nodes: [activeSlot] }).then(() => document.querySelectorAll('.pz-view svg').forEach((g) => { const vb = g.viewBox && g.viewBox.baseVal; if (vb && vb.width) { g.removeAttribute('width'); g.style.width = vb.width + 'px'; g.style.height = vb.height + 'px'; } }));
+        if (activeSlot) mermaid.run({ nodes: [activeSlot] }).then(() => afterDiagramRender(activeSlot));
       });
     };
-    // 마우스 조작: 휠=확대·축소(커서 기준), 끌기=이동, 두 번 누르기=처음 크기
+    // 머메이드 그림을 실제 크기로 고정한 뒤 처음 보기로 맞춘다(다 들어가면 전체, 크면 글씨가 읽히는 크기로 왼쪽 위부터)
+    const afterDiagramRender = (pre) => {
+      document.querySelectorAll('.pz-view svg').forEach((g) => { const vb = g.viewBox && g.viewBox.baseVal; if (vb && vb.width && g.id !== 'net-svg') { g.removeAttribute('width'); g.style.width = vb.width + 'px'; g.style.height = vb.height + 'px'; } });
+      const vp = pre && pre.closest('.pz-view');
+      if (vp && vp.fitView) vp.fitView();
+    };
+    // 마우스 조작: 휠=확대·축소(커서 기준), 끌기=이동, 두 번 누르기=처음 보기로
+    const START_SCALE = 0.6; // allow-literal: 처음 보기 최소 배율(이보다 작으면 글씨를 못 읽는다, 2026-12-04 대표님: 한 화면에 다 안 보여도 됨)
     const attachPanZoom = (vp) => {
       const inner = vp.querySelector('.zoom-wrap');
       if (!inner) return;
       let s = 1, x = 0, y = 0, drag = null, moved = false;
       const apply = () => { inner.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')'; };
+      const fit = () => {
+        const svg = inner.querySelector('svg');
+        // 위쪽 띠 높이가 화면마다 달라서, 그림 칸이 화면 아래 끝까지만 차도록 높이를 맞춘다
+        const top = vp.getBoundingClientRect().top + window.scrollY;
+        if (top > 0) vp.style.height = Math.max(420, window.innerHeight - top - 12) + 'px';
+        const vw = vp.clientWidth, vh = vp.clientHeight;
+        if (!svg || !vw || !vh) return false;
+        const w = parseFloat(svg.style.width) || parseFloat(svg.getAttribute('width')) || 0;
+        const h = parseFloat(svg.style.height) || parseFloat(svg.getAttribute('height')) || 0;
+        if (!w || !h) return false;
+        const whole = Math.min(1, (vw - 16) / w, (vh - 16) / h);
+        s = Math.max(whole, START_SCALE);
+        x = w * s <= vw - 16 ? (vw - w * s) / 2 : 8;
+        y = h * s <= vh - 16 ? (vh - h * s) / 2 : 8;
+        // 그림이 화면보다 크면 루프의 첫 상자(data-anchor)를 왼쪽 1/4·세로 가운데에 둔다(왼쪽 위가 빈 그림이 있어서)
+        const anchorId = vp.dataset.anchor;
+        const node = anchorId && whole < s ? [...svg.querySelectorAll('g.node')].find((g) => (g.id || '').indexOf('-flowchart-' + anchorId + '-') >= 0) : null;
+        const sr = svg.getBoundingClientRect();
+        if (node && sr.width > 0) {
+          const nr = node.getBoundingClientRect();
+          const cur = sr.width / w;
+          const nx = (nr.left - sr.left + nr.width / 2) / cur, ny = (nr.top - sr.top + nr.height / 2) / cur;
+          // 왼쪽·위 끝에 맞춰도 첫 상자가 보이면 끝에 맞추고(잘리는 곳 없게), 안 보일 때만 첫 상자 쪽으로 옮긴다
+          if (w * s > vw - 16 && nx * s + 8 > vw * 0.6) x = Math.max(vw - w * s - 8, Math.min(8, vw * 0.25 - nx * s));
+          const ay = parseFloat(vp.dataset.anchorY || '0.5');
+          if (h * s > vh - 16 && ny * s + 8 > vh * 0.8) y = Math.max(vh - h * s - 8, Math.min(8, vh * ay - ny * s));
+        }
+        apply();
+        vp.dataset.fitted = '1';
+        return true;
+      };
+      vp.fitView = fit;
       vp.addEventListener('wheel', (e) => {
         e.preventDefault();
         const r = vp.getBoundingClientRect();
         const mx = e.clientX - r.left, my = e.clientY - r.top;
-        const ns = Math.min(4, Math.max(0.15, s * (e.deltaY < 0 ? 1.12 : 1 / 1.12)));
+        const ns = Math.min(4, Math.max(0.04, s * (e.deltaY < 0 ? 1.12 : 1 / 1.12)));
         x = mx - (mx - x) * (ns / s); y = my - (my - y) * (ns / s); s = ns; apply();
       }, { passive: false });
       vp.addEventListener('mousedown', (e) => { if (e.button !== 0) return; drag = { sx: e.clientX - x, sy: e.clientY - y, ox: e.clientX, oy: e.clientY }; moved = false; });
@@ -2402,13 +3437,13 @@ ${mindmapBody}
       });
       window.addEventListener('mouseup', () => { drag = null; vp.classList.remove('dragging'); });
       vp.addEventListener('click', (e) => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
-      vp.addEventListener('dblclick', () => { s = 1; x = 0; y = 0; apply(); });
+      vp.addEventListener('dblclick', fit);
     };
     document.querySelectorAll('.pz-view').forEach(attachPanZoom);
     const renderActiveDataFlow = () => {
       requestAnimationFrame(() => {
         const slot = document.querySelector('#panel-dataflow .df-slot.active pre.mermaid:not([data-processed])');
-        if (slot) mermaid.run({ nodes: [slot] }).then(() => document.querySelectorAll('.pz-view svg').forEach((g) => { const vb = g.viewBox && g.viewBox.baseVal; if (vb && vb.width) { g.removeAttribute('width'); g.style.width = vb.width + 'px'; g.style.height = vb.height + 'px'; } }));
+        if (slot) mermaid.run({ nodes: [slot] }).then(() => afterDiagramRender(slot));
       });
     };
 
@@ -3113,7 +4148,10 @@ ${mindmapBody}
         const items = DATA.stages.filter((s) => s.domain === dom);
         return '<div class="col"><h3>' + esc(title) + '</h3>' + items.map((s) => {
           const cls = s.status !== 'ok' ? s.status : s.kind;
-          const badge = s.status === 'broken' ? '🔴 끊김' : s.status === 'stale' ? '🟠 점검' : '🟢 정상';
+          const si = DATA.statusInfo[s.status] || DATA.statusInfo.ok;
+          const badge = si.icon + ' ' + si.label;
+          const mk = DATA.modeKinds[(s.mode || {}).kind] || DATA.modeKinds.ai;
+          const issuesHtml = (s.items || []).map((it) => '<div class="card-issue">' + (DATA.statusInfo[it.status] || si).icon + ' <b>[' + esc(it.who || 'AI') + ' 할 일]</b> ' + esc(it.text) + '</div>').join('');
           const chipHtml = [
             ...s.skills.map((x) => '<button class="chip skill" data-path="' + esc(x.path) + '">스킬: ' + esc(x.label) + '</button>'),
             ...s.scripts.map((x) => '<button class="chip tool" data-path="' + esc(x.path) + '">도구: ' + esc(x.label) + '</button>'),
@@ -3130,8 +4168,9 @@ ${mindmapBody}
                 return '<div class="applied-note-item ' + clsNote + '"><b>' + stBadge + '</b> ' + esc(n.label)
                   + (n.note ? '<div style="color:#475569;margin-top:1px;">' + esc(n.note) + '</div>' : '') + '</div>';
               }).join('') + '</div>' : '';
-          return '<div class="card ' + cls + '"><div class="card-head"><span>' + esc(s.code + ' ' + s.title) + '</span><span>' + badge + '</span></div>'
-            + '<div class="card-meta"><b>언제:</b> ' + esc(s.when) + '<br/><b>승인:</b> ' + esc(s.approval) + '</div>'
+          return '<div class="card ' + cls + '"><div class="card-head" data-df-open="S_' + esc(s.id) + '" title="눌러서 자세히 보기"><span>' + esc(s.code + ' ' + s.title) + '</span><span>' + badge + '</span></div>'
+            + issuesHtml
+            + '<div class="card-meta"><b>누가:</b> ' + mk.icon + ' ' + esc((s.mode || {}).text || mk.label) + '<br/><b>언제:</b> ' + esc(s.when) + '<br/><b>승인:</b> ' + esc(s.approval) + '</div>'
             + checksHtml + '<div class="chips">' + chipHtml + '</div>' + notesHtml + '</div>';
         }).join('') + '</div>';
       }).join('');
@@ -3143,6 +4182,10 @@ ${mindmapBody}
         + '</div></div>';
       document.getElementById('panel-cards').querySelectorAll('button.chip[data-path]').forEach((b) => {
         b.onclick = () => openFilePreview(b.dataset.path);
+      });
+      document.getElementById('panel-cards').querySelectorAll('[data-df-open]').forEach((h) => {
+        h.style.cursor = 'pointer';
+        h.onclick = () => { if (window.dfShow) window.dfShow(h.dataset.dfOpen); };
       });
     })();
 
@@ -3216,6 +4259,11 @@ ${mindmapBody}
       const pathRe = new RegExp('((?:scripts|data|knowledge|\\\\.agents|public/reference)/[^\\\\s)]+|AGENTS\\\\.md)');
       const m = s.match(pathRe);
       if (m) return m[1];
+      const idx = DATA.fileIndex || {};
+      const idxKeys = Object.keys(idx).sort((a, b) => b.length - a.length);
+      for (const k of idxKeys) {
+        if (s.includes(k)) return idx[k];
+      }
       for (const [kw, relPath] of NODE_PREVIEW_RULES) {
         if (s.includes(kw)) return relPath;
       }
@@ -3271,7 +4319,7 @@ ${mindmapBody}
     setTimeout(markClickableNodes, 400);
     setTimeout(markClickableNodes, 1200);
 
-    // 3) 연결 관계망 그래프 (3열 SVG)
+    // 3) 연결 관계망 그래프 (3열 SVG) — 데이터·규칙을 빠짐없이 그린다(개수만큼 높이가 늘고, 마우스로 확대·이동)
     (function buildNetwork() {
       const svg = document.getElementById('net-svg');
       const ns = 'http://www.w3.org/2000/svg';
@@ -3288,13 +4336,31 @@ ${mindmapBody}
           edges.push([item.path, s.id]);
         }
       });
-      const leftNodes = [...uniqueFiles.values()].filter((x) => x.kind === 'data').slice(0, 26);
+      const fileState = {};
+      ((DATA.dataFlow || {}).files || []).forEach((f) => { fileState[f.path] = f; });
+      const leftNodes = [...uniqueFiles.values()].filter((x) => x.kind === 'data');
       const midNodes = DATA.stages;
-      const rightNodes = [...uniqueFiles.values()].filter((x) => x.kind === 'rule').slice(0, 26);
+      const rightNodes = [...uniqueFiles.values()].filter((x) => x.kind === 'rule');
+      const ROW = 31;
+      const tallest = Math.max(leftNodes.length, rightNodes.length) * ROW;
+      const midGap = Math.max(36, Math.floor(tallest / Math.max(1, midNodes.length)));
+      const height = Math.max(tallest, midNodes.length * midGap) + 40;
+      svg.setAttribute('viewBox', '0 0 1200 ' + height);
+      svg.setAttribute('width', '1200');
+      svg.setAttribute('height', String(height));
+      const colorOf = (st, fallback) => st === 'broken' ? ['#fee2e2', '#dc2626'] : st === 'waiting' ? ['#ede9fe', '#7c3aed'] : st === 'stale' ? ['#ffedd5', '#ea580c'] : fallback;
       const pos = new Map();
-      leftNodes.forEach((n, i) => pos.set(n.path, {x: 30, y: 24 + i * 31, w: 230, h: 24, label: n.label, path: n.path, fill: '#dcfce7', stroke: '#16a34a'}));
-      midNodes.forEach((s, i) => pos.set(s.id, {x: 470, y: 24 + i * 35, w: 250, h: 28, label: s.code + ' ' + s.title, path: s.scripts[0]?.path || '', fill: s.status === 'broken' ? '#fee2e2' : s.kind === 'gate' ? '#fef3c7' : '#dbeafe', stroke: '#2563eb'}));
-      rightNodes.forEach((n, i) => pos.set(n.path, {x: 920, y: 24 + i * 31, w: 250, h: 24, label: n.label, path: n.path, fill: '#fef3c7', stroke: '#d97706'}));
+      leftNodes.forEach((n, i) => {
+        const f = fileState[n.path];
+        const c = colorOf(f ? f.status : 'ok', ['#dcfce7', '#16a34a']);
+        pos.set(n.path, {x: 30, y: 20 + i * ROW, w: 230, h: 24, label: n.label, target: f ? f.nodeId : '', path: n.path, fill: c[0], stroke: c[1]});
+      });
+      midNodes.forEach((s, i) => {
+        const c = colorOf(s.status, s.kind === 'gate' ? ['#fef3c7', '#2563eb'] : ['#dbeafe', '#2563eb']);
+        const mk = DATA.modeKinds[(s.mode || {}).kind] || DATA.modeKinds.ai;
+        pos.set(s.id, {x: 470, y: 20 + i * midGap, w: 260, h: 28, label: mk.icon + ' ' + s.code + ' ' + s.title, target: 'S_' + s.id, path: '', fill: c[0], stroke: c[1]});
+      });
+      rightNodes.forEach((n, i) => pos.set(n.path, {x: 920, y: 20 + i * ROW, w: 250, h: 24, label: n.label, target: '', path: n.path, fill: '#fef3c7', stroke: '#d97706'}));
 
       const edgeEls = [];
       edges.forEach(([from, to]) => {
@@ -3309,9 +4375,12 @@ ${mindmapBody}
       });
       for (const [key, n] of pos.entries()) {
         const g = el('g', {style: 'cursor:pointer'});
+        const tip = el('title', {});
+        tip.textContent = n.label + (n.path ? ' (' + n.path + ')' : '');
+        g.appendChild(tip);
         g.appendChild(el('rect', {x: n.x, y: n.y, width: n.w, height: n.h, rx: 6, fill: n.fill, stroke: n.stroke, 'stroke-width': '1.3'}));
         const t = el('text', {x: n.x + 8, y: n.y + n.h / 2 + 4, 'font-size': '11', fill: '#0f172a'});
-        t.textContent = n.label.slice(0, 24);
+        t.textContent = n.label.length > 26 ? n.label.slice(0, 25) + '…' : n.label;
         g.appendChild(t);
         g.onclick = () => {
           edgeEls.forEach((ln) => {
@@ -3319,7 +4388,8 @@ ${mindmapBody}
             ln.setAttribute('stroke', hit ? '#2563eb' : '#e2e8f0');
             ln.setAttribute('stroke-width', hit ? '2.4' : '1');
           });
-          if (n.path) openFilePreview(n.path);
+          if (n.target && window.dfShow) window.dfShow(n.target);
+          else if (n.path) openFilePreview(n.path);
         };
         svg.appendChild(g);
       }
@@ -3331,6 +4401,7 @@ ${mindmapBody}
       document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === 'panel-' + tabName));
       if (tabName === 'flow') renderActiveFlow();
       if (tabName === 'dataflow') renderActiveDataFlow();
+      if (tabName === 'network') requestAnimationFrame(() => { const nv = document.getElementById('net-view'); if (nv && nv.fitView && !nv.dataset.fitted) nv.fitView(); });
       if (tabName === 'discussion') requestAnimationFrame(() => redrawCurrentLinks());
     };
     document.querySelectorAll('.tab').forEach((btn) => {
@@ -3351,65 +4422,175 @@ ${mindmapBody}
         renderActiveDataFlow();
       };
     });
-    // 데이터 흐름: 상자를 누르면 설명·정책·논의·지금 할 일
+    // 데이터 흐름·할 일 서랍: 상자를 누르면 설명·누가 할 일·고칠 곳·정책·관련 논의가 나온다(AI는 같은 내용을 ai-summary.md에서 읽는다)
     (() => {
-      const DF = DATA.dataFlow || { files: [], stages: [] };
+      const DF = DATA.dataFlow || { files: [], stages: [], loopSteps: [] };
+      const FIX = DATA.fix || {};
+      const FST = DATA.fileStatusInfo || {};
+      const SST = DATA.statusInfo || {};
       const byNode = {};
       DF.files.forEach((f) => { byNode[f.nodeId] = { kind: 'file', item: f }; });
       DF.stages.forEach((st) => { byNode[st.nodeId] = { kind: 'stage', item: st }; });
+      (DF.loopSteps || []).forEach((st) => { byNode[st.nodeId] = { kind: 'loop', item: st }; });
       const stageName = (id) => { const st = DF.stages.find((x) => x.id === id); return st ? st.code + ' ' + st.title : id; };
       const list = (arr) => arr.length ? '<ul>' + arr.map((t) => '<li>' + t + '</li>').join('') + '</ul>' : '<ul><li>없음</li></ul>';
-      const statusText = { ok: '✅ 동작', stale: '🟠 오래됨', broken: '🔴 고장', none: '⚪ 아직 없음(선택)' };
-      const discList = (rel) => list(rel.map((r) => esc(r.date || '') + ' ' + esc(r.title) + ' <small>(' + esc(r.status || '') + ')</small>'));
+      const sec = (title) => '<div class="df-sec">' + title + '</div>';
+      const fileBadge = (f) => (FST[f.status] || {}).icon + ' ' + (FST[f.status] || {}).label;
+      const stageLink = (id) => '<span class="df-link" data-df="S_' + esc(id) + '">' + esc(stageName(id)) + '</span>';
+      const fileLink = (f) => fileBadge(f) + ' <span class="df-link" data-df="' + f.nodeId + '">' + esc(f.label) + '</span> <small>(' + esc(f.short) + ')</small>';
+      const openLink = (path, label) => '<span class="df-link" data-open="' + esc(path) + '">' + esc(label || path) + '</span>';
+      const fixLinks = (fix) => String(fix || '').split(', ').filter(Boolean).map((p) => p.indexOf('/') >= 0 || p.indexOf('.') >= 0 ? openLink(p.split(' (')[0], p) : esc(p)).join(', ');
+      const discList = (rel) => list((rel || []).map((r) => '<span class="df-link" data-disc-open="' + esc(r.id) + '">' + esc(r.date || '') + ' ' + esc(r.title) + '</span> <small>(' + esc(r.status || '') + ')</small>' + (r.summary ? '<div class="df-sub">' + esc(r.summary) + '</div>' : '')));
+      // 루프 그림으로 가기: 데이터 흐름 탭으로 옮겨 그 루프 보기 버튼을 누른다('1'·빈 값 = 매일 자동 루프)
+      const showLoopView = (id) => {
+        const target = id && id !== '1' ? id : 'loop';
+        switchTab('dataflow');
+        const lb = document.querySelector('.dfbtn[data-dfview="' + target + '"]');
+        if (lb) lb.click();
+      };
+      const openDiscussion = (id) => {
+        switchTab('discussion');
+        const pills = document.querySelectorAll('#disc-list .disc-pill');
+        pills.forEach((p) => { if (p.dataset.disc === id) p.click(); });
+      };
+      const wire = () => {
+        drawerBody.querySelectorAll('[data-df]').forEach((el) => { el.onclick = () => window.dfShow(el.dataset.df); });
+        drawerBody.querySelectorAll('[data-open]').forEach((el) => { el.onclick = () => openFilePreview(el.dataset.open); });
+        drawerBody.querySelectorAll('[data-disc-open]').forEach((el) => { el.onclick = () => openDiscussion(el.dataset.discOpen); });
+        drawerBody.querySelectorAll('[data-todo]').forEach((el) => { el.onclick = () => window.showTodo(el.dataset.todo); });
+        drawerBody.querySelectorAll('[data-loop-view]').forEach((el) => { el.onclick = () => showLoopView(el.dataset.loopView); });
+      };
+      const show = (title, html) => {
+        drawerTitle.textContent = title;
+        drawerBody.innerHTML = '<div class="df-box">' + html + '</div>';
+        drawer.classList.add('open');
+        wire();
+      };
+      const fileTodo = (f) => {
+        if (f.status === 'broken' && f.loopSteps.some((x) => x.ok === false)) return '어젯밤 매일 루프 단계가 실패했다. 아래 "만드는 곳"의 실패 단계를 눌러 이유와 고칠 도구를 본다.';
+        if (f.status === 'broken') return '파일이 없다. 만드는 단계(' + (f.producers.map(stageName).join(', ') || '없음') + ')가 돌았는지 확인한다.';
+        if (f.status === 'waiting') return '만드는 단계가 대표님 확인 대기로 멈춰 있어 갱신이 멈췄다. 멈춤이 풀리면 다시 돈다.';
+        if (f.status === 'stale') return '정해진 주기보다 오래됐다. 만드는 도구가 돌았는지 확인한다.';
+        if (f.unused) return '쓰는 곳을 못 찾았다. 연결하거나 지울지 정한다(AI 초안 → 대표님 확인).';
+        if (f.longEmpty) return '오래 비어 있다. 아직 필요한지 확인한다.';
+        if (f.mapGap) return '코드는 읽는데 지도 단계 정의에 쓰는 곳이 없다. 지도(WORKFLOW_STAGES)를 보강한다.';
+        return '할 일 없음.';
+      };
+      // 전체 보기의 바깥 입력 묶음(단계가 만들지 않는 데이터)
+      const GROUPS = {
+        X_LOOP: {
+          title: '⏰ 매일 자동 루프가 만드는 데이터',
+          desc: '어느 작업 단계도 만들지 않고, 새벽 1시 매일 자동 루프가 직접 만드는 데이터입니다.',
+          files: DF.files.filter((f) => !f.producers.length && f.loopSteps.length),
+        },
+        X_MANUAL: {
+          title: '✍️ 설정·기록 파일',
+          desc: '작업 단계가 만들지 않고 손이나 별도 도구로 관리하는 설정·기록 파일입니다. 바꾸기 전에 쓰는 단계의 정책·규칙부터 봅니다.',
+          files: DF.files.filter((f) => !f.producers.length && !f.loopSteps.length),
+        },
+      };
       window.dfShow = (nodeId) => {
+        if (String(nodeId).indexOf('VIEW_') === 0) { showLoopView(String(nodeId).slice(5)); return; }
+        if (GROUPS[nodeId]) {
+          const g = GROUPS[nodeId];
+          let gh = sec('무엇인가') + '<div>' + esc(g.desc) + '</div>';
+          if (nodeId === 'X_LOOP') gh += '<div style="margin-top:6px;"><span class="df-link" data-loop-view="1">⏰ 매일 자동 루프 그림으로 보기</span></div>';
+          gh += sec('파일 ' + g.files.length + '개 → 쓰는 단계') + list(g.files.map((f) => fileLink(f) + ' <small>→ ' + esc(f.consumers.map(stageName).join(', ') || '쓰는 단계 없음') + '</small>'));
+          show(g.title, gh);
+          return;
+        }
         const hit = byNode[nodeId];
         if (!hit) return;
         const it = hit.item;
-        let html = '<div class="df-box">';
+        let html = '';
         if (hit.kind === 'file') {
-          drawerTitle.textContent = it.label + ' (' + it.path.split('/').filter(Boolean).pop() + ')';
-          const todo = it.status === 'broken' ? '만드는 단계(' + (it.producers.map(stageName).join(', ') || '없음') + ')가 돌았는지 확인하고 고친다.'
-            : it.status === 'stale' ? '자동 수집이 멈췄는지 확인하고 다시 돌린다.'
-            : !it.consumers.length ? '쓰는 곳이 없다. 연결하거나 삭제 후보로 올린다.' : '할 일 없음.';
-          html += '<div class="df-sec">무엇인가</div><div>' + esc(it.label) + ' — 파일: <code>' + esc(it.path) + '</code></div>';
-          html += '<div class="df-sec">상태</div><div>' + statusText[it.status] + (it.ageText ? ' · 마지막 갱신 ' + esc(it.ageText) : '') + ' · 방식: ' + esc(it.mode) + '</div>';
-          if (it.reasons.length) html += list(it.reasons.map(esc));
-          html += '<div class="df-sec">지금 할 일</div><div>' + esc(todo) + '</div>';
-          html += '<div class="df-sec">어디서 만들어지나</div>' + list(it.producers.map((id) => '<span class="df-link" data-df="S_' + id + '">' + esc(stageName(id)) + '</span>'));
-          html += '<div class="df-sec">어디로 흘러가나(쓰는 곳)</div>' + list(it.consumers.map((id) => '<span class="df-link" data-df="S_' + id + '">' + esc(stageName(id)) + '</span>'));
-          html += '<div class="df-sec">관련 논의</div>' + discList(it.related);
-          html += '<div class="df-sec">내용 보기</div><div><span class="df-link" data-open="' + esc(it.path) + '">파일 미리보기 열기</span></div>';
-        } else {
-          drawerTitle.textContent = it.code + ' ' + it.title;
+          html += sec('무엇인가') + '<div>' + esc(it.label) + ' — 파일 ' + openLink(it.path, it.path) + '</div>';
+          html += sec('상태') + '<div>' + fileBadge(it) + (it.ageText ? ' · 마지막 갱신 ' + esc(it.ageText) : '') + '</div>' + (it.reasons.length ? list(it.reasons.map(esc)) : '');
+          html += sec('지금 할 일') + '<div>' + esc(fileTodo(it)) + '</div>';
+          html += sec('갱신 주기') + '<div>' + esc(it.cadence) + '</div>';
+          html += sec('어디서 만들어지나') + list([
+            ...it.producers.map(stageLink),
+            ...it.loopSteps.map((x) => '<span class="df-link" data-df="L_' + esc(x.key) + '">매일 루프 ' + esc(x.label) + '(' + esc(x.key) + ')</span> ' + (x.ok === false ? '🔴 실패' : x.ok ? '🟢 성공' : '⚪ 기록 없음')),
+          ]);
+          html += sec('어디로 흘러가나(쓰는 단계)') + list(it.consumers.map(stageLink));
+          html += sec('코드에서 읽는 곳') + list(it.codeUserPaths.map((p, i) => openLink(p, it.codeUsers[i] || p)));
+          if (it.docUsers.length) html += sec('규칙·스킬 문서에서 말하는 곳') + list(it.docUsers.map((p) => openLink(p, p)));
+          if (it.grade || it.mapNote) html += sec('데이터 소비 지도 기록') + '<div>' + esc([it.grade, it.mapNote].filter(Boolean).join(' — ')) + '</div>';
+          html += sec('관련 논의') + discList(it.related);
+          show(it.label + ' (' + it.short + ')', html);
+        } else if (hit.kind === 'stage') {
           const ins = DF.files.filter((f) => f.consumers.includes(it.id));
           const outs = DF.files.filter((f) => f.producers.includes(it.id));
-          html += '<div class="df-sec">어떤 단계인가</div><div>' + esc(it.domainLabel) + ' · ' + esc(it.mode) + ' · ' + (statusText[it.status] || '') + '</div>';
-          if (it.reasons.length) html += '<div class="df-sec">지금 문제(고칠 곳)</div>' + list(it.reasons.map(esc));
-          html += '<div class="df-sec">언제 켜지나</div><div>' + esc(it.when) + '</div>';
-          html += '<div class="df-sec">자동·승인 방식</div><div>' + esc(it.approval) + '</div>';
-          html += '<div class="df-sec">받는 데이터</div>' + list(ins.map((f) => statusText[f.status] + ' <span class="df-link" data-df="' + f.nodeId + '">' + esc(f.label) + '</span>'));
-          html += '<div class="df-sec">내보내는 데이터</div>' + list(outs.map((f) => statusText[f.status] + ' <span class="df-link" data-df="' + f.nodeId + '">' + esc(f.label) + '</span>'));
-          html += '<div class="df-sec">정책·규칙 문서</div>' + list(it.rules.map((r) => '<span class="df-link" data-open="' + esc(r.path) + '">' + esc(r.label) + '</span>'));
-          html += '<div class="df-sec">점검 항목</div>' + list(it.checks.map(esc));
-          html += '<div class="df-sec">돌아가는 도구</div>' + list(it.scripts.map((r) => '<span class="df-link" data-open="' + esc(r.path) + '">' + esc(r.label) + '</span> <small>(' + esc(r.path.split('/').pop()) + ')</small>'));
-          html += '<div class="df-sec">관련 논의</div>' + discList(it.related);
+          const st = SST[it.status] || {};
+          html += sec('어떤 단계인가') + '<div>' + esc(it.domainLabel) + ' · ' + esc(it.mode) + ' · ' + st.icon + ' ' + esc(st.label) + '</div>';
+          // 루프 찾아가기: 속한 루프 그림 · 앞 단계 · 다음 단계(되돌림·다른 루프 표시)
+          const KIND_KO = { chain: '', back: '되돌림', cross: '다른 루프' };
+          const nbItem = (id, n) => stageLink(id) + (n.label || KIND_KO[n.kind] ? ' <small>(' + esc([KIND_KO[n.kind], n.label].filter(Boolean).join(' · ')) + ')</small>' : '');
+          html += sec('속한 루프') + '<div>' + (it.loopId ? '<span class="df-link" data-loop-view="' + esc(it.loopId) + '">🔁 ' + esc(it.loopLabel) + ' 그림으로 보기</span>' : '없음') + '</div>';
+          html += sec('앞 단계(들어오는 곳)') + list((it.prev || []).map((n) => nbItem(n.from, n)));
+          html += sec('다음 단계(나가는 곳)') + list((it.next || []).map((n) => nbItem(n.to, n)));
+          if (it.items.length) {
+            html += sec('지금 문제와 할 일') + list(it.items.map((x) => (SST[x.status] || {}).icon + ' <b>[' + esc(x.who || 'AI') + ' 할 일]</b> ' + esc(x.text)
+              + (x.fix ? '<div class="df-sub">고칠 곳: ' + fixLinks(x.fix) + '</div>' : '')
+              + (x.raw ? '<div class="df-raw">오류 원문: ' + esc(x.raw) + '</div>' : '')));
+          }
+          html += sec('누가 움직이나') + '<div>' + esc(it.modeText || it.mode) + '</div>';
+          html += sec('언제 켜지나') + '<div>' + esc(it.when) + '</div>';
+          html += sec('자동·승인 방식') + '<div>' + esc(it.approval) + '</div>';
+          html += sec('받는 데이터') + list(ins.map(fileLink));
+          html += sec('내보내는 데이터') + list(outs.map(fileLink));
+          const own = DF.loopSteps.filter((x) => (x.stages || []).indexOf(it.id) >= 0);
+          if (own.length) {
+            html += sec('매일 새벽 루프가 하는 이 단계 일 (마지막 실행 ' + esc((DF.loop || {}).ageText || '기록 없음') + ')')
+              + list(own.map((x) => (x.ok === false ? '🔴 ' : x.ok ? '🟢 ' : '⚪ ') + '<span class="df-link" data-df="' + x.nodeId + '">' + x.order + '. ' + esc(x.label) + '(' + esc(x.key) + ')</span>' + (x.ok === false ? ' — ' + esc(x.why) : '')))
+              + '<div class="df-sub"><span class="df-link" data-loop-view="loop">⏰ 매일 자동 루프 그림으로 보기</span></div>';
+          }
+          html += sec('정책·규칙 문서') + list(it.rules.map((r) => openLink(r.path, r.label) + ' <small>(' + esc(r.short || '') + ')</small>'));
+          html += sec('점검 항목') + list(it.checks.map(esc));
+          if (it.notes.length) html += sec('반영된 결정') + list(it.notes.map((n) => esc(n.label) + (n.note ? '<div class="df-sub">' + esc(n.note) + '</div>' : '') + '<div class="df-sub">논의: ' + esc(n.discussionTitle || '') + '</div>'));
+          if (it.skills.length) html += sec('붙는 스킬') + list(it.skills.map((r) => openLink(r.path, r.label)));
+          html += sec('돌아가는 도구') + list(it.scripts.map((r) => openLink(r.path, r.label) + ' <small>(' + esc(r.short || '') + ')</small>'));
+          html += sec('관련 논의') + discList(it.related);
+          show(it.code + ' ' + it.title, html);
+        } else {
+          const outs = DF.files.filter((f) => it.outputs.includes(f.path));
+          html += sec('매일 자동 루프 ' + it.order + '번째 단계') + '<div>' + esc(it.label) + ' (' + esc(it.key) + ')</div>';
+          html += sec('어젯밤 결과') + '<div>' + (it.ok === false ? '🔴 실패 — ' + esc(it.why) : it.ok ? '🟢 성공' : '⚪ 기록 없음') + '</div>';
+          if (it.raw) html += '<div class="df-raw">오류 원문: ' + esc(it.raw) + '</div>';
+          if (it.resultText) html += sec('결과 요약(원문)') + '<div class="df-raw">' + esc(it.resultText) + '</div>';
+          html += sec('하는 일이 속한 작업 단계') + list((it.stages || []).map(stageLink));
+          if ((it.feeds || []).length) html += sec('만든 데이터를 쓰는 다른 단계') + list(it.feeds.map(stageLink));
+          html += sec('고칠 곳(이 단계를 돌리는 도구)') + '<div>' + openLink(it.script, it.scriptShort) + ' · 순서는 ' + openLink('scripts/daily-loop.mjs', 'daily-loop.mjs') + '</div>';
+          html += sec('만드는 데이터') + list(outs.map(fileLink));
+          html += '<div class="df-sub" style="margin-top:8px;"><span class="df-link" data-loop-view="loop">⏰ 매일 자동 루프 그림으로 보기</span></div>';
+          show(it.order + '. ' + it.label, html);
         }
-        html += '</div>';
-        drawerBody.innerHTML = html;
-        drawer.classList.add('open');
-        drawerBody.querySelectorAll('[data-df]').forEach((el) => { el.onclick = () => window.dfShow(el.dataset.df); });
-        drawerBody.querySelectorAll('[data-open]').forEach((el) => { el.onclick = () => openFilePreview(el.dataset.open); });
       };
-      const probBox = document.getElementById('df-problems');
-      if (probBox) {
-        const probs = [
-          ...DF.stages.filter((x) => x.status !== 'ok').map((x) => ({ id: x.nodeId, cls: x.status === 'broken' ? '' : 'stale', text: (x.status === 'broken' ? '🔴 ' : '🟠 ') + x.code + ' ' + x.title })),
-          ...DF.files.filter((f) => f.status === 'broken' || f.status === 'stale').map((f) => ({ id: f.nodeId, cls: f.status === 'broken' ? '' : 'stale', text: statusText[f.status] + ' ' + f.label })),
-          ...DF.files.filter((f) => !f.consumers.length).map((f) => ({ id: f.nodeId, cls: 'unused', text: '🗑️ 쓰는 곳 없음: ' + f.label })),
-        ];
-        probBox.innerHTML = probs.length ? '<b style="font-size:12px;">고칠 곳:</b> ' + probs.map((p) => '<span class="df-prob ' + p.cls + '" data-df="' + p.id + '">' + esc(p.text) + '</span>').join('') : '<span style="font-size:12px;color:#2f855a;">고칠 곳 없음</span>';
-        probBox.querySelectorAll('[data-df]').forEach((el) => { el.onclick = () => window.dfShow(el.dataset.df); });
-      }
+      const TODO_TITLES = {
+        broken: '🔴 고칠 것 — AI가 고친다',
+        waiting: '⏸️ 대표님 확인 대기',
+        stale: '🟠 점검·갱신 필요 — AI가 확인한다',
+        cleanup: '🧹 정리 후보 — AI 초안 → 대표님 확인',
+        recent: '🆕 최근 7일 결정(논의 과정)',
+      };
+      window.showTodo = (key) => {
+        const items = FIX[key] || [];
+        let html = '<div class="df-sub" style="margin-bottom:8px;">항목을 누르면 자세한 설명으로 갑니다. 다른 목록: '
+          + Object.keys(TODO_TITLES).map((k) => '<span class="df-link" data-todo="' + k + '">' + esc(TODO_TITLES[k].split(' — ')[0]) + ' ' + (FIX[k] || []).length + '</span>').join(' · ') + '</div>';
+        if (!items.length) html += '<div>없음</div>';
+        html += items.map((x) => {
+          const go = x.target ? (x.target.indexOf('disc:') === 0 ? ' data-disc-open="' + esc(x.target.slice(5)) + '"' : ' data-df="' + esc(x.target) + '"') : '';
+          const also = (x.also || []).map((c, i) => '<span class="df-link" data-df="' + esc((x.alsoTargets || [])[i] || '') + '">' + esc(c) + '</span>').join(', ');
+          return '<div class="todo-item ' + key + '"><div><b' + (go ? ' class="df-link"' + go : '') + '>' + esc(x.where) + '</b>' + (also ? ' <small>(+' + also + ')</small>' : '') + (x.who ? ' <small>[' + esc(x.who) + ']</small>' : '') + '</div>'
+            + '<div>' + esc(x.text) + '</div>'
+            + (x.files && x.files.length ? '<div class="df-sub">영향 받는 데이터: ' + esc(x.files.join(', ')) + '</div>' : '')
+            + (x.fix && key !== 'recent' ? '<div class="df-sub">고칠 곳: ' + fixLinks(x.fix) + '</div>' : '')
+            + (x.raw ? '<div class="df-raw">오류 원문: ' + esc(x.raw) + '</div>' : '')
+            + '</div>';
+        }).join('');
+        show(TODO_TITLES[key] + ' (' + items.length + ')', html);
+      };
+      document.querySelectorAll('.todo-chip[data-todo]').forEach((b) => { b.onclick = () => window.showTodo(b.dataset.todo); });
     })();
     const btnFlow04 = document.getElementById('btn-open-flow-04');
     if (btnFlow04) {
@@ -3435,7 +4616,6 @@ export async function generateWorkflowMaps(projectDir, {now = new Date(), outDir
     ['02-blog-community-flow.md', renderMermaidBlogCommunity(state)],
     ['03-rules-skills-refs-flow.md', renderMermaidRulesRefs(state)],
     ['04-research-synergy-flow.md', renderMermaidResearchSynergy(state)],
-    ['05-data-flow.md', renderDataFlowDoc(state)],
     ['workflow-mindmap.mm.md', renderMindmap(state)],
     ['ai-summary.md', renderAiSummary(state)],
     ['viewer.html', renderViewerHtml(state)],

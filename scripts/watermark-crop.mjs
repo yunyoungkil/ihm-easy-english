@@ -2,10 +2,13 @@
 // 실측 근거(2026-11-23, 20px 격자 실측):
 //   - Flow(Omni 1.2 Flash 720x1280)와 Gemini 앱(Omni 720x1280) 모두 우하단 4각 별 로고 위치가 픽셀 단위로 동일.
 //   - 중심: 우측에서 120px, 하단에서 120px / 크기: 48x48px → 경계: 끝에서 144px(세로 1280px 기준 11.25%).
-//   - 세로(9:16)는 하단 12.5%(160px)만 자르고 가로를 정중앙 정렬(630x1120, x=45, y=0)하면
+//   - (옛 방식, 12/04까지) 세로(9:16)는 하단 12.5%(160px)만 자르고 가로를 정중앙 정렬(630x1120, x=45, y=0)하면
 //     16px 안전 여유를 두고 별 로고가 화면 밖으로 완전히 빠지면서 중앙 구도(87.5%)를 보존한다.
 //   - 가로(16:9)는 우측 12.5%만 자르고 세로를 정중앙 정렬(1120x630, x=0, y=45)한다.
 //   - 정사각(1:1)은 우하단을 비우기 위해 좌상단 기준 12.5% 축소 크롭(x=0, y=0)한다.
+// 2026-12-04 사용자 결정: 모든 비율을 가운데 기준으로 키워 네 변을 같은 비율(trimRatio)만큼 화면 밖으로 뺀다.
+//   워터마크가 어느 모서리에 있든 빠지게 하려는 것. 대가: 9:16 720x1280은 540x960(넓이 56%)만 남아 2배로 늘린다
+//   (예전 한쪽 자르기는 630x1120·77%). 자른 뒤에는 네 모서리 확대 그림으로 사람 눈 검수를 한다.
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync } from 'node:fs';
 import { dirname, extname, resolve } from 'node:path';
@@ -38,14 +41,10 @@ export function appendSafeMarginPrompt(prompt, { aspect = '9:16', enabled = true
   const base = String(prompt || '').trim();
   if (!enabled || !base) return base;
   const a = String(aspect || '9:16').trim();
-  let guide;
-  if (a === '9:16' || a === '3:4' || a === '2:3' || a === '4:5') {
-    guide = 'Framing safety margin: compose the main subject comfortably inside the upper-center 82% of the frame, leaving a clean 15% bottom margin and completely plain empty bottom-right corner so bottom-edge cropping keeps the subject intact.';
-  } else if (a === '16:9' || a === '4:3' || a === '3:2' || a === '21:9') {
-    guide = 'Framing safety margin: compose the main subject comfortably inside the left-center 82% of the frame, leaving a clean 15% right margin and completely plain empty bottom-right corner so right-edge cropping keeps the subject intact.';
-  } else {
-    guide = 'Framing safety margin: compose the main subject slightly toward the upper-left center with generous plain negative space along the right and bottom 15% edges and an empty bottom-right corner.';
-  }
+  // 가운데 기준으로 네 변을 자르므로 주인공은 가운데 70% 안에, 네 변 15%는 비워 둔다(2026-12-04).
+  const guide = (a === '16:9' || a === '4:3' || a === '3:2' || a === '21:9')
+    ? 'Framing safety margin: keep the main subject and any important detail inside the central 70% of the frame, leaving plain, unimportant 15% margins on all four edges (top, bottom, left and right), because every edge will be cropped equally.'
+    : 'Framing safety margin: keep the main subject and any important detail inside the central 70% of the frame, leaving plain, unimportant 15% margins on all four edges (top, bottom, left and right) and empty corners, because every edge will be cropped equally.';
   if (base.includes('Framing safety margin:')) return base;
   return `${base}\n\n${guide}`;
 }
@@ -64,40 +63,16 @@ export function computeWatermarkCrop({
   if (!Number.isFinite(w) || w < 64 || !Number.isFinite(h) || h < 64) {
     throw new Error(`유효하지 않은 해상도입니다: ${width}x${height}`);
   }
-  if (!Number.isFinite(trim) || trim <= 0 || trim >= 0.45) {
-    throw new Error(`trimRatio는 0 초과 0.45 미만이어야 합니다: ${trimRatio}`);
+  if (!Number.isFinite(trim) || trim <= 0 || trim >= 0.25) {
+    throw new Error(`trimRatio는 0 초과 0.25 미만이어야 합니다(네 변을 다 자름): ${trimRatio}`);
   }
 
-  let cropW;
-  let cropH;
-  let x;
-  let y;
-  let strategy;
-
-  if (h > w) {
-    // 세로(9:16 등): 하단 trimRatio 제거 + 가로 정중앙 정렬
-    strategy = 'bottom-trim-center-x';
-    cropH = evenFloor(h * (1 - trim));
-    cropW = evenFloor(cropH * (w / h));
-    if (cropW > w) cropW = evenFloor(w);
-    x = evenFloor((w - cropW) / 2);
-    y = 0;
-  } else if (w > h) {
-    // 가로(16:9 등): 우측 trimRatio 제거 + 세로 정중앙 정렬
-    strategy = 'right-trim-center-y';
-    cropW = evenFloor(w * (1 - trim));
-    cropH = evenFloor(cropW * (h / w));
-    if (cropH > h) cropH = evenFloor(h);
-    x = 0;
-    y = evenFloor((h - cropH) / 2);
-  } else {
-    // 정사각(1:1): 우하단 제거를 위해 좌상단 기준 축소
-    strategy = 'bottom-right-trim';
-    cropW = evenFloor(w * (1 - trim));
-    cropH = cropW;
-    x = 0;
-    y = 0;
-  }
+  // 가운데 기준 확대: 네 변을 각 변 길이의 trimRatio만큼 똑같이 잘라 낸다(비율 유지, 왜곡 없음).
+  const strategy = 'center-zoom';
+  const cropW = evenFloor(w * (1 - 2 * trim));
+  const cropH = evenFloor(h * (1 - 2 * trim));
+  const x = evenFloor((w - cropW) / 2);
+  const y = evenFloor((h - cropH) / 2);
 
   let outW = targetWidth ? evenFloor(Number(targetWidth)) : null;
   let outH = targetHeight ? evenFloor(Number(targetHeight)) : null;
@@ -130,7 +105,7 @@ export function computeWatermarkCrop({
     y,
     outW,
     outH,
-    retainedPercent: Math.round((cropW / w) * 1000) / 10,
+    retainedPercent: Math.round(((cropW * cropH) / (w * h)) * 1000) / 10, // 남는 넓이 비율
     upscaleFactor: Math.round((outW / cropW) * 100) / 100,
     vf: `crop=${cropW}:${cropH}:${x}:${y},scale=${outW}:${outH}:flags=lanczos`,
   };
@@ -159,7 +134,7 @@ export function probeDimensions(input, runner = runBin) {
   };
 }
 
-/** 영상 또는 이미지의 우하단 워터마크 영역을 무왜곡 크롭·고화질 스케일한다. */
+/** 영상 또는 이미지를 가운데 기준으로 키워 네 변(워터마크 포함)을 화면 밖으로 빼고 고화질 스케일한다. */
 export function cropWatermarkMedia(
   { input, output, trimRatio = DEFAULT_TRIM_RATIO, targetWidth = null, targetHeight = null, mute = false },
   runner = runBin,

@@ -9,63 +9,35 @@ import { parseArgs as parseFlowArgs } from '../generate-flow-video.mjs';
 import { parseArgs as parseGeminiVideoArgs } from '../generate-web-gemini-video.mjs';
 import { parseArgs as parseGeminiImageArgs } from '../generate-web-gemini-image.mjs';
 
-test('appendSafeMarginPrompt adds vertical bottom margin guide for 9:16', () => {
+test('appendSafeMarginPrompt: 네 변을 다 자르므로 주인공은 가운데 70%, 네 변 15%는 비우라고 덧붙인다(2026-12-04 가운데 기준)', () => {
   const out = appendSafeMarginPrompt('A ceramic coffee cup on a wooden desk', { aspect: '9:16' });
   assert.match(out, /Framing safety margin:/);
-  assert.match(out, /bottom margin/i);
-  assert.match(out, /bottom-right corner/i);
-  // Idempotent when already present
+  assert.match(out, /central 70%/);
+  assert.match(out, /all four edges/);
   assert.equal(appendSafeMarginPrompt(out, { aspect: '9:16' }), out);
+  assert.match(appendSafeMarginPrompt('Wide classroom scene', { aspect: '16:9' }), /all four edges/);
+  assert.equal(appendSafeMarginPrompt('Keep exact framing', { aspect: '9:16', enabled: false }), 'Keep exact framing');
 });
 
-test('appendSafeMarginPrompt adds right margin guide for 16:9 and respects enabled=false', () => {
-  const wide = appendSafeMarginPrompt('Wide classroom scene', { aspect: '16:9' });
-  assert.match(wide, /right margin/i);
-  const raw = appendSafeMarginPrompt('Keep exact framing', { aspect: '9:16', enabled: false });
-  assert.equal(raw, 'Keep exact framing');
-});
-
-test('computeWatermarkCrop clears measured 144px bottom-right sparkle on 720x1280 vertical clips while preserving horizontal center', () => {
-  const plan = computeWatermarkCrop({ width: 720, height: 1280 });
-  assert.equal(plan.strategy, 'bottom-trim-center-x');
-  assert.equal(plan.trimRatio, DEFAULT_TRIM_RATIO);
-  assert.equal(plan.cropW, 630);
-  assert.equal(plan.cropH, 1120);
-  assert.equal(plan.x, 44); // evenFloor((720-630)/2) = evenFloor(45) = 44
-  assert.equal(plan.y, 0);
-  assert.equal(plan.outW, 1080);
-  assert.equal(plan.outH, 1920);
-  // Measured watermark top edge is at y = 1280 - 144 = 1136; cropH=1120 leaves 16px safety buffer
-  assert.ok(plan.y + plan.cropH <= 1136 - 16, `expected bottom edge <= 1120, got ${plan.y + plan.cropH}`);
-  assert.equal(plan.vf, 'crop=630:1120:44:0,scale=1080:1920:flags=lanczos');
-});
-
-test('computeWatermarkCrop clears right watermark edge on 1280x720 horizontal clips while preserving vertical center', () => {
-  const plan = computeWatermarkCrop({ width: 1280, height: 720 });
-  assert.equal(plan.strategy, 'right-trim-center-y');
-  assert.equal(plan.cropW, 1120);
-  assert.equal(plan.cropH, 630);
-  assert.equal(plan.x, 0);
-  assert.equal(plan.y, 44);
-  assert.equal(plan.outW, 1920);
-  assert.equal(plan.outH, 1080);
-  assert.ok(plan.x + plan.cropW <= 1280 - 144 - 16);
-});
-
-test('computeWatermarkCrop handles 1:1 square images via top-left anchor trim', () => {
-  const plan = computeWatermarkCrop({ width: 1024, height: 1024 });
-  assert.equal(plan.strategy, 'bottom-right-trim');
-  assert.equal(plan.cropW, 896);
-  assert.equal(plan.cropH, 896);
-  assert.equal(plan.x, 0);
-  assert.equal(plan.y, 0);
-  assert.equal(plan.outW, 1024);
-  assert.equal(plan.outH, 1024);
+test('computeWatermarkCrop: 모든 비율을 가운데 기준으로 키워 네 변을 같은 비율만큼 뺀다 — 실측 144px 우하단 별 로고도 16px 여유로 빠진다(2026-12-04 사용자)', () => {
+  const v = computeWatermarkCrop({ width: 720, height: 1280 });
+  assert.equal(v.strategy, 'center-zoom');
+  assert.equal(v.trimRatio, DEFAULT_TRIM_RATIO);
+  assert.deepEqual([v.cropW, v.cropH, v.x, v.y, v.outW, v.outH], [540, 960, 90, 160, 1080, 1920]);
+  assert.ok(v.y + v.cropH <= 1280 - 144 - 16, '세로: 아래 별 로고(위 끝 y=1136)가 16px 여유로 빠진다');
+  assert.ok(v.y >= 144 + 16, '위쪽 모서리 워터마크도 같은 폭으로 빠진다');
+  assert.equal(v.retainedPercent, 56.3);
+  assert.equal(v.vf, 'crop=540:960:90:160,scale=1080:1920:flags=lanczos');
+  const h = computeWatermarkCrop({ width: 1280, height: 720 });
+  assert.deepEqual([h.cropW, h.cropH, h.x, h.y, h.outW, h.outH], [960, 540, 160, 90, 1920, 1080]);
+  assert.ok(h.x + h.cropW <= 1280 - 144 - 16 && h.x >= 144 + 16, '가로: 왼쪽·오른쪽 모서리 모두 빠진다');
+  const sq = computeWatermarkCrop({ width: 1024, height: 1024 });
+  assert.deepEqual([sq.cropW, sq.cropH, sq.x, sq.y], [768, 768, 128, 128]);
 });
 
 test('computeWatermarkCrop rejects invalid dimensions or trim ratios', () => {
   assert.throws(() => computeWatermarkCrop({ width: 32, height: 32 }), /해상도/);
-  assert.throws(() => computeWatermarkCrop({ width: 720, height: 1280, trimRatio: 0.5 }), /trimRatio/);
+  assert.throws(() => computeWatermarkCrop({ width: 720, height: 1280, trimRatio: 0.25 }), /trimRatio/);
 });
 
 test('generate-flow-video parseArgs defaults and flags', () => {

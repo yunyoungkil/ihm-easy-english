@@ -13,6 +13,7 @@ import {findRenderProject, isRenderCommand, scanProject} from './check-banned-te
 import {checkNarration, extractNarration} from './check-narration-naturalness.mjs';
 import {checkProject as checkTextLayout} from './check-text-layout.mjs';
 import {requiresRenderApproval, verifyRenderApproval} from './render-approval.mjs';
+import {checkEndScreen} from './check-end-screen.mjs';
 import {PRE_V4_SHEETS, SPOKEN_DIGIT_RE, checkSheetApprovalIntact, classifySheetProblems, loadSheets, sheetIdOf, sheetImageExists, sheetsDir as defaultSheetsDir} from './transform-sheet.mjs';
 
 export const ALLOW_VOICE_GATE = 'ALLOW_VOICE_GATE';
@@ -308,9 +309,9 @@ export function checkVoiceGate({projectDir = null, text = '', sheetsRoot = defau
 /**
  * 문턱 2: 영상 렌더링 직전 자동 검사.
  * 1) 금지어(HTML·대본·프롬프트)  2) FACT-CHECK.md  3) 모바일 최소 글자 34px
- * 4) 배경음 더킹(data-fx-carve)  5) 쇼츠 상단 글자 존재  6) 화면 줄바꿈·넘침(Headless Chrome)
+ * 4) 배경음 더킹(data-fx-carve)  5) 쇼츠 상단 글자 존재  6) 화면 줄바꿈·넘침(Headless Chrome)  7) 롱폼 끝 화면 자리 비움
  */
-export async function checkRenderGate({projectDir, runLayoutCheck = true, layoutChecker = checkTextLayout, skipBannedTerms = false} = {}) {
+export async function checkRenderGate({projectDir, runLayoutCheck = true, layoutChecker = checkTextLayout, endScreenChecker = checkEndScreen, skipBannedTerms = false} = {}) {
   const dir = resolve(projectDir);
   const blockers = [];
   const warnings = [];
@@ -359,6 +360,16 @@ export async function checkRenderGate({projectDir, runLayoutCheck = true, layout
       if ((res?.issues || []).length > 10) blockers.push(`...외 화면 글자 문제 ${res.issues.length - 10}곳`);
     } catch (err) {
       warnings.push(`화면 글자 자동 검사를 실행하지 못했습니다(직접 확인 필요): ${err.message}`);
+    }
+  }
+
+  // 롱폼 끝 화면 자리(2026-12-04 사용자 결정: 끝 화면 자리 + 바탕 허용). 쇼츠는 검사기가 스스로 건너뛴다.
+  if (blockers.length === 0 && runLayoutCheck && existsSync(join(dir, 'index.html'))) {
+    try {
+      const res = await endScreenChecker(dir);
+      for (const issue of (res?.issues || []).slice(0, 6)) blockers.push(`끝 화면 자리(${issue.time}초): ${issue.detail}`);
+    } catch (err) {
+      blockers.push(`끝 화면 자리 검사를 실행하지 못했습니다: ${err.message} — 고친 뒤 다시 돌리세요(node scripts/check-end-screen.mjs <폴더>)`);
     }
   }
 

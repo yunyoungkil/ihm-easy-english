@@ -1,6 +1,6 @@
 // Gemini 웹 앱 (https://gemini.google.com/app) 영상 생성 3순위 자동화 스크립트(2026-11-23).
 // AI Studio 및 Flow 크레딧을 모두 소진했을 때 Google AI Pro 채팅 컴퓨팅 풀(Gemini Omni, 9:16/16:9 네이티브 10초)로 생성하고,
-// 사전 여백 구도 프롬프트 + 실측 기반 자동 워터마크 크롭(하단/우측 12.5% → 1080p) + 4모서리 검수 시트를 자동 생성한다.
+// 사전 여백 구도 프롬프트 + 실측 기반 자동 워터마크 크롭(가운데 기준 네 변 12.5% → 1080p, 2026-12-04) + 4모서리 검수 시트를 자동 생성한다.
 //
 // 사용:
 //   npm run video:gemini -- --prompt "..." --output "videos/x/assets/clips/c01.mp4"

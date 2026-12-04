@@ -212,6 +212,7 @@ test('문턱 2(렌더링 직전): 34px 미만 글자, 배경음 더킹 누락, �
       projectDir: wGood.projectDir,
       runLayoutCheck: true,
       layoutChecker: async () => ({times: [0.5], issues: []}),
+      endScreenChecker: async () => ({skipped: true, issues: []}),
     });
     assert.equal(res.ok, true, res.blockers.join('; '));
 
@@ -220,6 +221,7 @@ test('문턱 2(렌더링 직전): 34px 미만 글자, 배경음 더킹 누락, �
       projectDir: wGood.projectDir,
       runLayoutCheck: true,
       layoutChecker: async () => ({times: [0.5], issues: [{time: 0.5, kind: 'text-overflow', text: '넘침'}]}),
+      endScreenChecker: async () => ({skipped: true, issues: []}),
     });
     assert.equal(resLayoutFail.ok, false);
     assert.ok(resLayoutFail.blockers.some((b) => b.includes('화면 글자 깨짐')));
@@ -350,4 +352,20 @@ test('안티그래비티(.agents/hooks.json)와 클로드 코드(.claude/setting
   // sync-render-to-package 훅이 안티그래비티 PostToolUse 페이로드에서 오류 없이 동작한다
   const code = runSyncRenderHook(JSON.stringify({hookEventName: 'PostToolUse', toolCall: {name: 'run_command', args: {CommandLine: 'git status'}}}));
   assert.equal(code, 0);
+});
+
+test('렌더 관문: 롱폼 끝 화면 자리에 글자·그림이 겹치면 막고, 검사기를 못 돌리면 통과시키지 않는다(2026-12-04)', async () => {
+  const w = makeTempWorkspace({files: {
+    'hyperframes.json': '{}',
+    'FACT-CHECK.md': LONG_FACT_CHECK,
+    'index.html': '<html><style>.sub{font-size:48px}</style><body><div>영어 발음</div><audio id="bgm" src="assets/bgm/a.mp3" data-fx-carve="{}"></audio></body></html>',
+  }});
+  try {
+    const ok = async () => ({times: [0.5], issues: []});
+    const hit = await checkRenderGate({projectDir: w.projectDir, layoutChecker: ok, endScreenChecker: async () => ({issues: [{time: 410, detail: '글자 "다음 편"가 끝 화면 자리와 겹칩니다'}]})});
+    assert.equal(hit.ok, false);
+    assert.ok(hit.blockers.some((b) => b.startsWith('끝 화면 자리(410초)')), hit.blockers.join('; '));
+    const broken = await checkRenderGate({projectDir: w.projectDir, layoutChecker: ok, endScreenChecker: async () => { throw new Error('브라우저 없음'); }});
+    assert.equal(broken.ok, false, '못 돌리면 막는다');
+  } finally { rmSync(w.root, {recursive: true, force: true}); }
 });

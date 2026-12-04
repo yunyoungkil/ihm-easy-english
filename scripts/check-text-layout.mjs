@@ -140,7 +140,7 @@ export function formatReport(issues, times) {
 
 // ---- 브라우저 쪽 ----
 
-function findHyperframesDist() {
+export function findHyperframesDist() {
   if (process.env.HYPERFRAMES_DIST) return process.env.HYPERFRAMES_DIST;
   const roots = [path.join(os.homedir(), 'AppData', 'Local', 'npm-cache', '_npx'), path.join(os.homedir(), '.npm', '_npx')];
   let best = null;
@@ -160,7 +160,7 @@ function findHyperframesDist() {
   return best.dist;
 }
 
-function findChrome() {
+export function findChrome() {
   const base = path.join(os.homedir(), '.cache', 'hyperframes', 'chrome', 'chrome-headless-shell');
   if (fs.existsSync(base)) {
     for (const v of fs.readdirSync(base).sort().reverse()) {

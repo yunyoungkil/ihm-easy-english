@@ -3316,6 +3316,23 @@ ${mm}
     .disc-box h4 { margin: 0 0 5px 0; font-size: 13px; color: #0f172a; }
     .disc-box ul { margin: 0; padding-left: 16px; }
     .disc-box li { margin-bottom: 3px; }
+    /* 읽기 쉽게(2026-12-05 사용자: 빽빽해서 읽기 힘듦): 한 줄에 한 칸, 글자 키우고 줄 간격·항목 간격 넓힘, 줄바꿈 살림 */
+    .disc-detail-grid { grid-template-columns: 1fr; gap: 12px; }
+    .disc-detail-grid .disc-box { font-size: 14px; line-height: 1.75; padding: 14px 18px; background: #fff; }
+    .disc-detail-grid .disc-box h4 { font-size: 15px; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid #e2e8f0; }
+    .disc-detail-grid .cmt-row { margin-bottom: 10px !important; }
+    .disc-detail-grid .cmt-text { white-space: pre-line; max-width: 75em; }
+    .easy-tag { display: inline-block; font-size: 12px; font-weight: 700; color: #166534; background: #dcfce7; border-radius: 999px; padding: 0 8px; margin-right: 4px; }
+    .disc-applied-toggle { border: 1px dashed #94a3b8; background: #fff; border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 12.5px; color: #334155; }
+    .disc-applied-wrap { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+    .disc-applied-wrap .disc-pill { padding: 4px 9px; max-width: 300px; }
+    .disc-applied-wrap .disc-pill-title { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .disc-applied-wrap .disc-pill-meta { font-size: 10.5px; }
+    .code-desc { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; font-size: 13.5px; line-height: 1.7; color: #1e293b; }
+    .code-desc-head { font-weight: 700; margin-bottom: 6px; }
+    .code-desc-head span { font-weight: 400; color: #64748b; font-size: 12px; }
+    .code-desc-line { padding-left: 2px; }
+    .code-body { white-space: pre-wrap; font-size: 12px; line-height: 1.55; background: #f8fafc; padding: 10px; border-radius: 6px; }
     .disc-mm-stage { position: relative; min-height: 380px; border: 1px solid #e2e8f0; border-radius: 8px; background: #fcfcfd; padding: 6px; }
     .disc-mm-slot { position: absolute; inset: 0; visibility: hidden; pointer-events: none; }
     .disc-mm-slot.active { position: relative; visibility: visible; pointer-events: auto; }
@@ -3495,7 +3512,7 @@ ${mindmapBody}
     <aside class="drawer" id="preview-drawer">
       <div class="drawer-head">
         <span id="drawer-title" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">파일 미리보기</span>
-        <button class="btn" id="drawer-close">닫기</button>
+        <span style="display:flex;gap:6px;flex-shrink:0;"><button class="btn" id="drawer-back" style="display:none" title="앞에 보던 화면으로">← 뒤로</button><button class="btn" id="drawer-close">닫기</button></span>
       </div>
       <div class="drawer-body" id="drawer-body">항목을 누르면 내용이 여기에 표시됩니다.</div>
     </aside>
@@ -3583,7 +3600,28 @@ ${mindmapBody}
     const drawer = document.getElementById('preview-drawer');
     const drawerTitle = document.getElementById('drawer-title');
     const drawerBody = document.getElementById('drawer-body');
-    document.getElementById('drawer-close').onclick = () => drawer.classList.remove('open');
+    // 옆 창 뒤로가기(2026-12-05 사용자: 뒤로가기가 없어 다시 찾아 들어가야 했다). 앞 화면의 요소를 그대로 옮겨 두어 누름 동작도 살아 있다.
+    const drawerStack = [];
+    const drawerBackBtn = document.getElementById('drawer-back');
+    const updateDrawerBack = () => { drawerBackBtn.style.display = drawerStack.length ? '' : 'none'; };
+    function drawerPush() {
+      if (!drawer.classList.contains('open') || !drawerBody.firstChild) return;
+      const frag = document.createDocumentFragment();
+      while (drawerBody.firstChild) frag.appendChild(drawerBody.firstChild);
+      drawerStack.push({title: drawerTitle.textContent, frag, scroll: drawerBody.scrollTop});
+      if (drawerStack.length > 30) drawerStack.shift();
+      updateDrawerBack();
+    }
+    drawerBackBtn.onclick = () => {
+      const prev = drawerStack.pop();
+      if (!prev) return;
+      drawerBody.innerHTML = '';
+      drawerBody.appendChild(prev.frag);
+      drawerTitle.textContent = prev.title;
+      drawerBody.scrollTop = prev.scroll;
+      updateDrawerBack();
+    };
+    document.getElementById('drawer-close').onclick = () => { drawer.classList.remove('open'); drawerStack.length = 0; updateDrawerBack(); };
 
     const FILE_TITLES = {
       'data/youtube/catalog.json': ['유튜브 채널 영상 목록', '채널에 올라간 롱폼·쇼츠 전체 목록과 조회·설명·날짜 정보'],
@@ -3967,6 +4005,7 @@ ${mindmapBody}
     }
 
     async function openFilePreview(relPath) {
+      drawerPush();
       drawer.classList.add('open');
       drawerTitle.textContent = relPath;
       drawerBody.innerHTML = '불러오는 중...';
@@ -3987,8 +4026,22 @@ ${mindmapBody}
           drawerBody.innerHTML = '<div class="json-summary">폴더 안 파일 ' + info.entries.length + '개 (누르면 바로 열림)</div>'
             + info.entries.map((e) => '<button class="dir-item" data-path="' + esc(e.path) + '">' + (e.isDir ? '📁 ' : '📄 ') + esc(e.name) + '</button>').join('');
           drawerBody.querySelectorAll('.dir-item').forEach((b) => { b.onclick = () => openFilePreview(b.dataset.path); });
+        } else if (info.kind === 'image' || info.kind === 'video' || info.kind === 'audio' || info.kind === 'pdf') {
+          // 그림·영상·소리는 그대로 보여 준다(2026-12-05 사용자: GIF가 깨진 글자로 보임)
+          const sizeText = info.size >= 1048576 ? (info.size / 1048576).toFixed(1) + 'MB' : Math.max(1, Math.round(info.size / 1024)) + 'KB';
+          const label = {image: '그림', video: '영상', audio: '소리', pdf: 'PDF'}[info.kind];
+          const view = info.kind === 'image' ? '<img src="' + esc(info.url) + '" alt="" style="max-width:100%;border-radius:8px;border:1px solid #e2e8f0;background:#fff;">'
+            : info.kind === 'video' ? '<video src="' + esc(info.url) + '" controls style="max-width:100%;border-radius:8px;"></video>'
+            : info.kind === 'audio' ? '<audio src="' + esc(info.url) + '" controls style="width:100%;"></audio>'
+            : '<iframe src="' + esc(info.url) + '" style="width:100%;height:70vh;border:1px solid #e2e8f0;border-radius:8px;"></iframe>';
+          drawerBody.innerHTML = '<div class="json-summary">' + label + ' 파일 · ' + sizeText + '</div>' + view;
+        } else if (info.kind === 'binary') {
+          drawerBody.innerHTML = '<div class="json-summary">글자로 볼 수 없는 파일입니다(' + Math.round(info.size / 1024) + 'KB). 탐색기에서 직접 열어 보세요.</div>';
         } else {
-          drawerBody.innerHTML = '<div class="json-summary"><b>코드 요약:</b> ' + esc(info.description || '상단 설명 없음') + ' (' + info.lines + '줄)</div><pre style="white-space:pre-wrap;font-size:11px;background:#f8fafc;padding:8px;border-radius:6px;">' + esc(info.content) + '</pre>';
+          const descLines = Array.isArray(info.descriptionLines) && info.descriptionLines.length ? info.descriptionLines : [info.description || '설명 주석 없음'];
+          drawerBody.innerHTML = '<div class="code-desc"><div class="code-desc-head">이 파일이 하는 일 <span>(' + info.lines + '줄 · 맨 위 설명 주석)</span></div>'
+            + descLines.map((l) => '<div class="code-desc-line">' + esc(l) + '</div>').join('') + '</div>'
+            + '<pre class="code-body">' + esc(info.content) + '</pre>';
         }
       } catch (err) {
         drawerBody.innerHTML = '<div style="color:#dc2626">불러오기 실패: ' + esc(err.message) + '</div>';
@@ -4009,12 +4062,18 @@ ${mindmapBody}
         return;
       }
       const savedDiscId = (() => { try { return sessionStorage.getItem('wf_active_disc'); } catch { return null; } })();
-      let activeId = (savedDiscId && DATA.discussions.some((d) => d.id === savedDiscId)) ? savedDiscId : DATA.discussions[0].id;
+      let activeId = (savedDiscId && DATA.discussions.some((d) => d.id === savedDiscId)) ? savedDiscId : (DATA.discussions.find((d) => d.status !== 'applied') || DATA.discussions[0]).id;
       let editingKey = null;
       let selectedLinkItemId = (DATA.discussions[0].linkItems && DATA.discussions[0].linkItems[0] && DATA.discussions[0].linkItems[0].id) || null;
       const statusLabel = (s) => s === 'agreed' ? '🟢 합의 완료' : s === 'applied' ? '✅ 반영 완료' : '🟡 논의 중';
       const formatEasyLine = (txt) => {
-        const s = String(txt || '');
+        let s = String(txt || '');
+        // 맨 앞 [12/04 해결] 같은 표시는 작은 딱지로
+        let tag = '';
+        if (s.charAt(0) === '[') { const e = s.indexOf(']'); if (e > 0 && e < 16) { tag = '<span class="easy-tag">' + esc(s.slice(1, e)) + '</span>'; s = s.slice(e + 1).trim(); } }
+        return tag + formatEasyLineInner(s);
+      };
+      const formatEasyLineInner = (s) => {
         const idx = s.indexOf(':');
         if (idx > 0 && idx < 22) return '<b>' + esc(s.slice(0, idx)) + ':</b>' + esc(s.slice(idx + 1));
         return esc(s);
@@ -4161,16 +4220,28 @@ ${mindmapBody}
         requestAnimationFrame(() => drawLinkLines(cur));
       };
 
+      // 반영 완료 논의는 접어서 작게(2026-12-05 사용자). 최근 7일 결정 등에서 그 논의를 열면 펼쳐져 다시 보인다.
+      let appliedOpen = false;
+      let lastOpenedId = null;
       const render = () => {
-        listEl.innerHTML = DATA.discussions.map((d) => {
+        const pillHtml = (d) => {
           const cmtCnt = Object.keys(d.comments || {}).length;
           const decCnt = Array.isArray(d.decisions) ? d.decisions.length : 0;
           const badges = (cmtCnt ? ' · 💬 ' + cmtCnt : '') + (decCnt ? ' · ✅ ' + decCnt : '');
           return '<button class="disc-pill' + (d.id === activeId ? ' active' : '') + '" data-disc="' + esc(d.id) + '">'
             + '<div class="disc-pill-meta">' + statusLabel(d.status) + ' · ' + esc(d.date) + badges + '</div>'
-            + '<div class="disc-pill-title">' + esc(d.title) + '</div>'
+            + '<div class="disc-pill-title" title="' + esc(d.title) + '">' + esc(d.title) + '</div>'
             + '</button>';
-        }).join('');
+        };
+        const openOnes = DATA.discussions.filter((d) => d.status !== 'applied');
+        const doneOnes = DATA.discussions.filter((d) => d.status === 'applied');
+        if (activeId !== lastOpenedId && doneOnes.some((d) => d.id === activeId)) appliedOpen = true;
+        lastOpenedId = activeId;
+        listEl.innerHTML = openOnes.map(pillHtml).join('')
+          + (doneOnes.length ? '<button class="disc-applied-toggle" id="disc-applied-toggle">' + (appliedOpen ? '▾ 반영 완료 ' + doneOnes.length + '건 접기' : '▸ 반영 완료 ' + doneOnes.length + '건 보기') + '</button>'
+            + '<div class="disc-applied-wrap" style="' + (appliedOpen ? '' : 'display:none') + '">' + doneOnes.map(pillHtml).join('') + '</div>' : '');
+        const tg = document.getElementById('disc-applied-toggle');
+        if (tg) tg.onclick = () => { appliedOpen = !appliedOpen; render(); };
         const cur = DATA.discussions.find((d) => d.id === activeId) || DATA.discussions[0];
         redrawCurrentLinks = () => drawLinkLines(cur);
         const fileChips = (cur.relatedFiles || []).map((f) =>
@@ -4593,6 +4664,7 @@ ${mindmapBody}
         drawerBody.querySelectorAll('[data-loop-view]').forEach((el) => { el.onclick = () => showLoopView(el.dataset.loopView); });
       };
       const show = (title, html) => {
+        drawerPush();
         drawerTitle.textContent = title;
         drawerBody.innerHTML = '<div class="df-box">' + html + '</div>';
         drawer.classList.add('open');

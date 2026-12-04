@@ -1,5 +1,171 @@
 [
   {
+    "id": "2026-12-05-map-readability",
+    "date": "2026-12-05",
+    "status": "applied",
+    "source": "chat",
+    "title": "대화 결정: 연결 지도 읽기 편하게 · 반영 끝난 논의 접기 · 그림 파일 미리보기 · 뒤로 버튼",
+    "summary": "반영이 끝난 논의는 작은 칩으로 접어 두고 필요할 때 펼친다(최근 7일 결정에서 누르면 자동으로 펼쳐짐). 그림·영상 파일은 깨진 글자 대신 실제 그림으로 보이고, 옆 창에 뒤로 버튼이 생겼다. 코드 설명과 논의 상자는 한 줄씩 큰 글씨로 보인다.",
+    "why": "대표님 지적(12/05): 반영 끝난 논의가 자리를 차지하고, GIF가 깨진 글자로 보였고, 뒤로 갈 수 없어 다시 찾아 들어가야 했고, 코드 설명·논의 상자는 빽빽해서 읽기 어려웠다.",
+    "currentAndGaps": [
+      "반영 완료 논의가 진행 중 논의와 같은 크기로 쌓였다.",
+      "그림 파일을 글자로 읽어 깨져 보였다.",
+      "옆 창에 이전 화면으로 돌아가는 길이 없었다.",
+      "코드 설명이 한 덩어리 글로 붙어 나왔고 논의 상자는 두 칸에 작은 글씨였다."
+    ],
+    "proposal": [
+      "반영 완료는 접힌 칩 목록, 누르면 펼침.",
+      "그림·영상·소리·PDF는 그대로 보여 주고 그 밖의 이진 파일은 \"글자로 볼 수 없는 파일\"로 표시.",
+      "옆 창에 ← 뒤로 버튼(여러 번 가능).",
+      "코드 설명은 주석 한 줄씩, 논의 상자는 한 칸·큰 글씨·줄 간격 넓게."
+    ],
+    "tradeoffs": [
+      "큰 그림 파일(17MB 등)은 여는 데 몇 초 걸릴 수 있다."
+    ],
+    "relatedFiles": [
+      {
+        "path": "scripts/workflow-map.mjs",
+        "label": "연결 지도 화면"
+      },
+      {
+        "path": "scripts/file-preview-kind.mjs",
+        "label": "파일 종류 가르기"
+      },
+      {
+        "path": "scripts/youtube-analytics-server.mjs",
+        "label": "파일 미리보기 서버"
+      }
+    ],
+    "mindmapMd": "# 연결 지도 읽기 편하게 (12/05)\n## 반영 완료 논의\n- 작은 칩으로 접기\n- 최근 7일 결정에서 누르면 펼침\n## 그림 파일\n- GIF·영상은 실제로 보이게\n- 이진 파일은 글자로 안 읽음\n## 뒤로 버튼\n- 옆 창에서 이전 화면으로\n## 가독성\n- 코드 설명 한 줄씩\n- 논의 상자 한 칸·큰 글씨",
+    "comments": {},
+    "appliedItems": {
+      "applied-collapse": {
+        "state": "active",
+        "note": "반영 완료 논의 접기·자동 펼침",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/file-preview-kind.test.mjs",
+              "has": "반영 완료 접기"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/workflow-map.mjs",
+            "has": "disc-applied-toggle"
+          }
+        ]
+      },
+      "media-preview": {
+        "state": "active",
+        "note": "그림·영상 미리보기, 이진 파일 글자 읽기 금지",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/file-preview-kind.test.mjs",
+              "has": "그림·영상·소리·PDF는 종류를 가르고"
+            },
+            {
+              "path": "scripts/tests/file-preview-kind.test.mjs",
+              "has": "앞부분에 0 바이트가 있으면 이진 파일"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/youtube-analytics-server.mjs",
+            "has": "/api/workflow-map/raw"
+          },
+          {
+            "path": "scripts/youtube-analytics-server.mjs",
+            "has": "looksBinary("
+          }
+        ]
+      },
+      "drawer-back": {
+        "state": "active",
+        "note": "옆 창 뒤로 버튼",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/file-preview-kind.test.mjs",
+              "has": "id=\"drawer-back\""
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/workflow-map.mjs",
+            "has": "id=\"drawer-back\""
+          }
+        ]
+      },
+      "readable-text": {
+        "state": "active",
+        "note": "코드 설명 한 줄씩·논의 상자 한 칸 큰 글씨",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/file-preview-kind.test.mjs",
+              "has": "코드 맨 위 설명 주석을 줄마다 꺼낸다"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/workflow-map.mjs",
+            "has": "code-desc-line"
+          },
+          {
+            "path": "scripts/youtube-analytics-server.mjs",
+            "has": "headerCommentLines(text)"
+          }
+        ]
+      }
+    },
+    "linkItems": [
+      {
+        "id": "applied-collapse",
+        "label": "① 반영 끝난 논의는 접어 두기"
+      },
+      {
+        "id": "media-preview",
+        "label": "② 그림·영상 파일은 그대로 보이기"
+      },
+      {
+        "id": "drawer-back",
+        "label": "③ 옆 창 뒤로 버튼"
+      },
+      {
+        "id": "readable-text",
+        "label": "④ 코드 설명·논의 상자 읽기 쉽게"
+      }
+    ],
+    "suggestedLinks": [
+      {
+        "itemId": "applied-collapse",
+        "stageId": "S_REVIEW"
+      },
+      {
+        "itemId": "media-preview",
+        "stageId": "S_REVIEW"
+      },
+      {
+        "itemId": "drawer-back",
+        "stageId": "S_REVIEW"
+      },
+      {
+        "itemId": "readable-text",
+        "stageId": "S_REVIEW"
+      }
+    ]
+  },
+  {
     "id": "2026-12-04-approval-stamps",
     "date": "2026-12-04",
     "status": "applied",

@@ -17,6 +17,7 @@ import { pickSearchQueries, rankWinners, fetchSearchFeed } from './thumb-feed.mj
 import { buildMatrixDataset, isDiagnosable } from './matrix-diagnosis.mjs';
 import { toStoredCtr } from './studio-reach.mjs';
 import { applyYouTubeStatus } from './package-status-sync.mjs';
+import { headerCommentLines, looksBinary, mediaKindOf, mimeOf } from './file-preview-kind.mjs';
 import { getRequestBlockReason } from './request-guard.mjs';
 import {
   loadPublishRules,
@@ -6028,6 +6029,20 @@ const server = createServer(async (req, res) => {
       await regenerateWorkflowMap();
       return json(res, 200, {ok: true, discussion: target});
     }
+    // 미리보기용 원본 파일(그림·영상·소리·PDF만). 경로 검사는 /api/workflow-map/file과 같다(2026-12-05).
+    if (url.pathname === '/api/workflow-map/raw') {
+      const rawRel = String(url.searchParams.get('path') || '').replace(/\\/g, '/').replace(/^\/+/, '');
+      if (!rawRel || rawRel.includes('..') || /(^\.env|client_secret|oauth-token|voicebox\.db|coupang-reports\.json)/i.test(rawRel) || !mimeOf(rawRel)) {
+        return json(res, 403, {error: '열 수 없는 경로입니다.'});
+      }
+      const absPath = resolve(projectDir, rawRel);
+      const relCheck = relative(projectDir, absPath);
+      if (!relCheck || relCheck.startsWith('..') || !existsSync(absPath)) return json(res, 404, {error: '파일이 없습니다.'});
+      const {createReadStream} = await import('node:fs');
+      res.writeHead(200, {'content-type': mimeOf(rawRel), 'cache-control': 'no-store'});
+      createReadStream(absPath).pipe(res);
+      return;
+    }
     if (url.pathname === '/api/workflow-map/file') {
       try {
         const rawRel = String(url.searchParams.get('path') || '').replace(/\\/g, '/').replace(/^\/+/, '');
@@ -6045,7 +6060,12 @@ const server = createServer(async (req, res) => {
             .sort((a, b) => Number(b.isDir) - Number(a.isDir) || a.name.localeCompare(b.name));
           return json(res, 200, {kind: 'dir', path: rawRel, entries: entries.slice(0, 200)});
         }
-        const text = await readFile(absPath, 'utf8');
+        // 그림·영상·소리·PDF는 글자로 읽지 않고 화면에 그대로 보여 준다(2026-12-05 사용자: GIF가 깨진 글자로 보임).
+        const media = mediaKindOf(rawRel);
+        if (media) return json(res, 200, {kind: media, path: rawRel, size: st.size, url: `/api/workflow-map/raw?path=${encodeURIComponent(rawRel)}`});
+        const buf = await readFile(absPath);
+        if (looksBinary(buf)) return json(res, 200, {kind: 'binary', path: rawRel, size: st.size});
+        const text = buf.toString('utf8');
         const lines = text.split(/\r?\n/).length;
         if (rawRel.endsWith('.md')) {
           return json(res, 200, {kind: 'markdown', path: rawRel, content: text, lines});
@@ -6063,11 +6083,12 @@ const server = createServer(async (req, res) => {
             return json(res, 200, {kind: 'code', path: rawRel, description: 'JSON 파싱 실패 — 원문 보기', content: text.split(/\r?\n/).slice(0, 200).join('\n'), lines});
           }
         }
-        const descLines = text.split(/\r?\n/).slice(0, 6).filter((l) => l.trim().startsWith('//')).map((l) => l.replace(/^\/\/\s?/, '').trim());
+        const descLines = headerCommentLines(text);
         return json(res, 200, {
           kind: 'code',
           path: rawRel,
-          description: descLines.join(' ') || '스크립트 파일',
+          descriptionLines: descLines,
+          description: descLines.join(' ') || '설명 주석 없음',
           content: text.split(/\r?\n/).slice(0, 250).join('\n'),
           lines,
         });

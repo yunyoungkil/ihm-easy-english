@@ -1,5 +1,5 @@
 <!-- 자동 생성: npm run workflow-map (매일 새벽 1시 루프·저장할 때 다시 만듦). 손으로 고치지 않는다. -->
-# 워크플로우 지도 — AI 진입점 (2026-12-04 20:05 KST)
+# 워크플로우 지도 — AI 진입점 (2026-12-04 20:13 KST)
 
 > 읽는 법(토큰 절약): 전체를 읽지 않는다. ① 아래 "지금 고칠 곳"만 읽는다 → ② 그 단계는 `### Y1`처럼 주소로 찾아 그 절만 읽는다 → ③ 루프 전체를 따라갈 때는 `### 루프 · 유튜브 영상 루프`처럼 루프 이름으로 찾는다 → ④ 데이터 문제는 "데이터 대장"에서 파일 이름으로 찾는다.
 > 여기 적힌 경로로 바로 가서 고치고, 다른 문서를 뒤지지 않는다. 고친 뒤 `npm run workflow-map`으로 이 파일을 다시 만들어 확인한다. 정책·규칙은 각 단계의 "정책·규칙"과 "반영된 결정"에 있다.
@@ -15,8 +15,8 @@
 - B3 블로그 자동 발행 (+B4-검수) [대표님]: 블로그 무인 발행 멈춤 — 임시 글 1편(lg-membership-points-use-and-convert) 대표님 확인 전까지 무인 실행 일시 대기(2026-12-03) → 고칠 곳 `data/blog/tech-paused.json`
 - C1-검수 커뮤니티 안전선·일괄 승인 [대표님]: 커뮤니티 게시물 7건이 대표님 일괄 승인을 기다림 → 고칠 곳 `data/youtube/community-posts.json`
 
-### 🟠 점검·갱신 필요 — AI가 확인한다 (1)
-- B4-검수 주간 3대 경고 점검 (승인 관문) [AI]: 주간 경고 점검이 7일 넘게 안 됨(또는 기록 없음) → 고칠 곳 `data/blog/signal-checks.json`
+### 🟠 점검·갱신 필요 — AI가 확인한다 (0)
+- 없음
 
 ### 🧹 정리 후보 — AI가 초안을 만들고 대표님이 확인 (4)
 - 통한 요소 누적(기획 요약용)(success-patterns.json) [AI 초안 → 대표님 확인]: 95일 전부터 비어 있음 — 아직 쓰는지 확인 (소비 지도 메모: 2026-11-12 기준 0개. 표본이 작아 판정이 대부분 보류라서 생긴 정직한 빈칸이다. 개수가 다음 기획 입력 1절에 나온다) → 고칠 곳 `data/youtube/success-patterns.json`
@@ -358,7 +358,6 @@
 - 누가·언제: 주 1회 AI가 실제 화면 점검, 경고가 나오면 대표님 승인 / 주 1회(7일마다) 또는 아침 브리핑 경고 점검 알림 시
 - 승인·자동: 경고 감지 시 자동 발행 즉시 정지 → 대표님 승인 전 재개 금지
 - 지금 문제 ⏸️ [대표님]: 멈춤 상태라 대표님이 다시 켜기 전까지 재개 금지 → `data/blog/tech-paused.json`
-- 지금 문제 🟠 [AI]: 주간 경고 점검이 7일 넘게 안 됨(또는 기록 없음) → `data/blog/signal-checks.json`
 - 받는 데이터: 실행 결과 이력(`data/blog/tech-runs.json`), 쿠팡 실적 (비공개 드라이브)(`output/blog/private/coupang-reports.json`), 서치 콘솔·애드센스·쿠팡 점검표(`data/blog/signal-checks.json`)
 - 내보내는 데이터: 3연속 실패 시 멈춤 기록(`data/blog/tech-paused.json`)
 - 도구: 7일 경과·경고 판정(`scripts/blog/blog-status.mjs`), 멈춤 상태 저장(`scripts/blog/blog-store.mjs`)
@@ -588,7 +587,7 @@
 | 🟢 정상 | 실행 결과 이력(`data/blog/tech-runs.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 2시간 전 | B3 | 단계 B4_REVIEW / 코드 브리핑 상태 요약(blog-status.mjs), 멈춤 상태 저장(blog-store.mjs) | - |
 | 🟢 정상 | 블로그 계정·ID 정보(`data/blog/blogs.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 3일 전 | - | 단계 B3, E3 / 코드 브리핑 상태 요약(blog-status.mjs), 무인 발행 실행기(tech-run.mjs) | - |
 | 🟢 정상 | 쿠팡 실적 (비공개 드라이브)(`output/blog/private/coupang-reports.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 9시간 전 | B4 | 단계 B4_REVIEW / 코드 브리핑 상태 요약(blog-status.mjs), 쿠팡 실적 수집(coupang-reports.mjs) / 문서 playbooks/blog-operations.md | - |
-| 🟢 정상 | 서치 콘솔·애드센스·쿠팡 점검표(`data/blog/signal-checks.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 8일 전 | - | 단계 B4_REVIEW / 코드 브리핑 상태 요약(blog-status.mjs) / 문서 playbooks/blog-operations.md | - |
+| 🟢 정상 | 서치 콘솔·애드센스·쿠팡 점검표(`data/blog/signal-checks.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 방금 | - | 단계 B4_REVIEW / 코드 브리핑 상태 요약(blog-status.mjs) / 문서 playbooks/blog-operations.md | - |
 | 🟢 정상 | 영어 블로그 초안 보관(`data/blog/english-drafts`) | 정해 두지 않음(일이 있을 때만 바뀜) · 3일 전 | E1, E2 | 단계 E2, E2_REVIEW, E3 / 코드 구글 드라이브 2단 냉장 보관(archive-cold-media.mjs) | - |
 | 🟢 정상 | 영어 블로그 글 목록·자동 후보(`data/blog/english-posts.json`) | 공개 30일 안 롱폼이 새로 생길 때(복습 글 후보) · 19시간 전 | E3, 매일 루프 공개 뒤 자동 정리 · 재생목록·고정 댓글·커뮤니티 게시·후보 등록(postPublish) | 단계 E1, E2 / 코드 구글 드라이브 2단 냉장 보관(archive-cold-media.mjs), 구글 서치 콘솔 수집 (가전·영어)(search-console.mjs), 루프·위생 화재경보기(loop-health.mjs) | - |
 | 🟢 정상 | 커뮤니티 독립 보관함(`data/youtube/community-posts.json`) | 후보·게시가 생길 때 · 19시간 전 | C1, C1_REVIEW, C2, 매일 루프 공개 뒤 자동 정리 · 재생목록·고정 댓글·커뮤니티 게시·후보 등록(postPublish) | 단계 C1_REVIEW, C2 / 코드 루프·위생 화재경보기(loop-health.mjs), 다음 기획 입력 생성(next-episode-input.mjs) | 자동 결정 — 2026-11-24 신설. 영상 업로드 폴더와 분리된 주 2~3회 퀴즈·이미지 투표·텍스트 설문·이미지 게시물 보관함(`approved: true` 승인 건만 자동 게시) |

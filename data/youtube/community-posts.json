@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-03T16:00:11.480Z",
+  "updatedAt": "2026-12-04T12:29:31.201Z",
   "experiment": {
     "startedAt": "2026-11-24",
     "reviewAfter": "2026-12-22",
@@ -172,11 +172,21 @@
       "topicTrack": "english-fun",
       "sourceVideoId": "0YdM-5SACVw",
       "sourceTitle": "외국인이 영어로 말 걸면 머리가 하얘지는 이유 (틀어 두고 듣는 질문 30개)",
-      "approved": false,
-      "status": "candidate",
-      "content": "[자동 후보] 외국인이 영어로 말 걸면 머리가 하얘지는 이유 (틀어 두고 듣는 질문 30개) 기반 3초 퀴즈 초안 작성 대기",
-      "options": [],
-      "createdAt": "2026-12-03T16:00:11.480Z"
+      "approved": true,
+      "status": "scheduled",
+      "content": "외국인이 \"Did you just move in?\" 하고 물을 때, 앞의 Did you는 보통 어떻게 들릴까요?",
+      "options": [
+        "디드 유",
+        "디쥬",
+        "디유",
+        "드유"
+      ],
+      "createdAt": "2026-12-03T16:00:11.480Z",
+      "targetPublishDate": "2026-12-06T09:00:00Z",
+      "correctIndex": 1,
+      "explanation": "d 소리 뒤에 you가 오면 둘이 섞여서 '디쥬'처럼 붙어 나옵니다. Would you가 '우쥬', Could you가 '쿠쥬'로 들리는 것도 같은 이유예요. 이런 생활 질문 서른 개는 '외국인이 영어로 말 걸면 머리가 하얘지는 이유' 영상에 모아 두었으니 틀어 두고 들어 보세요.",
+      "scheduledAt": "2026-12-04T12:29:31.201Z",
+      "writtenBy": "ai-auto (2026-12-04 대표님 승인 없이 자동 작성·예약 결정)"
     },
     {
       "id": "cp-cand-cW9pREzzrt0",
@@ -185,11 +195,20 @@
       "topicTrack": "english-fun",
       "sourceVideoId": "cW9pREzzrt0",
       "sourceTitle": "Best와 Vest, 입술 하나로 뜻이 갈립니다 | B vs V 24쌍 소리 연습",
-      "approved": false,
-      "status": "candidate",
-      "content": "[자동 후보] Best와 Vest, 입술 하나로 뜻이 갈립니다 | B vs V 24쌍 소리 연습 기반 3초 퀴즈 초안 작성 대기",
-      "options": [],
-      "createdAt": "2026-12-03T16:00:11.480Z"
+      "approved": true,
+      "status": "scheduled",
+      "content": "best(최고)와 vest(조끼). 두 소리를 가르는 건 무엇일까요?",
+      "options": [
+        "윗니가 아랫입술에 닿느냐",
+        "소리를 얼마나 길게 끄느냐",
+        "혀가 입천장에 닿느냐"
+      ],
+      "createdAt": "2026-12-03T16:00:11.480Z",
+      "targetPublishDate": "2026-12-09T09:00:00Z",
+      "correctIndex": 0,
+      "explanation": "B는 두 입술을 닫았다가 공기를 '팡' 터뜨리고, V는 윗니를 아랫입술에 살짝 대고 바람을 밀어냅니다. 윗니가 닿느냐 안 닿느냐, 차이는 그거 하나예요. ban과 van, base와 vase까지 24쌍은 'Best와 Vest, 입술 하나로 뜻이 갈립니다' 영상에서 반복해 들어 보세요.",
+      "scheduledAt": "2026-12-04T12:29:31.201Z",
+      "writtenBy": "ai-auto (2026-12-04 대표님 승인 없이 자동 작성·예약 결정)"
     },
     {
       "id": "cp-cand-91aunP3N8mQ",
@@ -198,11 +217,19 @@
       "topicTrack": "english-fun",
       "sourceVideoId": "91aunP3N8mQ",
       "sourceTitle": "원어민이 F와 P를 0.1초 만에 구별하는 법 | F vs P 24쌍 반복 듣기",
-      "approved": false,
-      "status": "candidate",
-      "content": "[자동 후보] 원어민이 F와 P를 0.1초 만에 구별하는 법 | F vs P 24쌍 반복 듣기 기반 3초 퀴즈 초안 작성 대기",
-      "options": [],
-      "createdAt": "2026-12-03T16:00:11.480Z"
+      "approved": true,
+      "status": "scheduled",
+      "content": "leaf(잎)와 leap(뛰다)는 끝소리 하나만 다릅니다. 끝이 바람처럼 '슥' 이어지는 쪽은 어느 단어일까요?",
+      "options": [
+        "leaf",
+        "leap"
+      ],
+      "createdAt": "2026-12-03T16:00:11.480Z",
+      "targetPublishDate": "2026-12-11T09:00:00Z",
+      "correctIndex": 0,
+      "explanation": "F는 윗니를 아랫입술에 대고 바람을 밀어내서 끝이 '슥' 하고 이어집니다. P는 두 입술을 닫았다가 '팡' 터뜨려서 짧게 끊기고요. coffee와 copy도 같은 차이입니다. 24쌍은 '원어민이 F와 P를 0.1초 만에 구별하는 법' 영상에서 들어 보세요.",
+      "scheduledAt": "2026-12-04T12:29:31.201Z",
+      "writtenBy": "ai-auto (2026-12-04 대표님 승인 없이 자동 작성·예약 결정)"
     },
     {
       "id": "cp-cand-a4E6XlTbTW0",
@@ -211,11 +238,20 @@
       "topicTrack": "english-fun",
       "sourceVideoId": "a4E6XlTbTW0",
       "sourceTitle": "영어 -S 끝소리 3가지, 이것만 알면 귀가 뚫립니다 | 24단어 반복 듣기",
-      "approved": false,
-      "status": "candidate",
-      "content": "[자동 후보] 영어 -S 끝소리 3가지, 이것만 알면 귀가 뚫립니다 | 24단어 반복 듣기 기반 3초 퀴즈 초안 작성 대기",
-      "options": [],
-      "createdAt": "2026-12-03T16:00:11.480Z"
+      "approved": true,
+      "status": "scheduled",
+      "content": "dogs, cats, books. 끝의 -s가 '스'보다 '즈'에 가깝게 들리는 단어는?",
+      "options": [
+        "dogs",
+        "cats",
+        "books"
+      ],
+      "createdAt": "2026-12-03T16:00:11.480Z",
+      "targetPublishDate": "2026-12-13T09:00:00Z",
+      "correctIndex": 0,
+      "explanation": "g처럼 목이 떨리는 소리 뒤에 붙은 -s는 똑같이 떨리는 [z]로 나서 '독즈'에 가깝게 들립니다. t, k처럼 목이 안 떨리는 소리 뒤에서는 그대로 '스'예요. bus, box처럼 끝이 '스' 소리인 단어는 '이즈'가 붙습니다. 24단어는 '영어 -S 끝소리 3가지' 영상에서 들어 보세요.",
+      "scheduledAt": "2026-12-04T12:29:31.201Z",
+      "writtenBy": "ai-auto (2026-12-04 대표님 승인 없이 자동 작성·예약 결정)"
     },
     {
       "id": "cp-cand-UDwLERu-Tu8",
@@ -224,11 +260,20 @@
       "topicTrack": "english-fun",
       "sourceVideoId": "UDwLERu-Tu8",
       "sourceTitle": "미드에서 Right와 Light가 다르게 들렸던 진짜 이유 | 영어 R L 발음",
-      "approved": false,
-      "status": "candidate",
-      "content": "[자동 후보] 미드에서 Right와 Light가 다르게 들렸던 진짜 이유 | 영어 R L 발음 기반 3초 퀴즈 초안 작성 대기",
-      "options": [],
-      "createdAt": "2026-12-03T16:00:11.480Z"
+      "approved": true,
+      "status": "scheduled",
+      "content": "light(전등)를 말할 때 혀끝은 어디에 있을까요?",
+      "options": [
+        "윗니 바로 뒤 잇몸에 닿는다",
+        "어디에도 닿지 않고 떠 있다",
+        "뒤로 동그랗게 만다"
+      ],
+      "createdAt": "2026-12-03T16:00:11.480Z",
+      "targetPublishDate": "2026-12-16T09:00:00Z",
+      "correctIndex": 0,
+      "explanation": "L은 혀끝이 윗니 바로 뒤 잇몸에 닿고, R은 혀끝이 어디에도 닿지 않습니다. 혀를 세게 굴리는 소리가 아니에요. pray와 play, grass와 glass도 같은 차이입니다. 20쌍은 '미드에서 Right와 Light가 다르게 들렸던 진짜 이유' 영상에서 들어 보세요.",
+      "scheduledAt": "2026-12-04T12:29:31.201Z",
+      "writtenBy": "ai-auto (2026-12-04 대표님 승인 없이 자동 작성·예약 결정)"
     },
     {
       "id": "cp-cand-8Ul_lkCkUCI",
@@ -237,11 +282,19 @@
       "topicTrack": "english-fun",
       "sourceVideoId": "8Ul_lkCkUCI",
       "sourceTitle": "외국인 앞에서 \"배불러요\" 했는데 '바보'로 들리는 아찔한 이유",
-      "approved": false,
-      "status": "candidate",
-      "content": "[자동 후보] 외국인 앞에서 \"배불러요\" 했는데 '바보'로 들리는 아찔한 이유 기반 3초 퀴즈 초안 작성 대기",
-      "options": [],
-      "createdAt": "2026-12-03T16:00:11.480Z"
+      "approved": true,
+      "status": "scheduled",
+      "content": "food(음식)와 foot(발). 입술을 동그랗게 앞으로 모으는 쪽은 어느 단어일까요?",
+      "options": [
+        "food",
+        "foot"
+      ],
+      "createdAt": "2026-12-03T16:00:11.480Z",
+      "targetPublishDate": "2026-12-18T09:00:00Z",
+      "correctIndex": 0,
+      "explanation": "food는 촛불을 끄듯 입술을 둥글게 내밀고, foot는 입에 힘을 툭 빼고 냅니다. 길이보다 입술 모양이 먼저예요. fool(바보)과 full(배부른)도 같은 짝이라, '배불러요'가 '바보'로 들리는 일이 생깁니다. 20쌍은 'pool과 pull' 영상에서 들어 보세요.",
+      "scheduledAt": "2026-12-04T12:29:31.201Z",
+      "writtenBy": "ai-auto (2026-12-04 대표님 승인 없이 자동 작성·예약 결정)"
     },
     {
       "id": "cp-cand---Ajwp-UvIk",
@@ -250,11 +303,19 @@
       "topicTrack": "english-fun",
       "sourceVideoId": "--Ajwp-UvIk",
       "sourceTitle": "Sheep과 Ship, 둘 다 '쉽'으로 읽으셨나요? | 영어 모음 20쌍 반복 듣기",
-      "approved": false,
-      "status": "candidate",
-      "content": "[자동 후보] Sheep과 Ship, 둘 다 '쉽'으로 읽으셨나요? | 영어 모음 20쌍 반복 듣기 기반 3초 퀴즈 초안 작성 대기",
-      "options": [],
-      "createdAt": "2026-12-03T16:00:11.480Z"
+      "approved": true,
+      "status": "scheduled",
+      "content": "sheep(양)과 ship(배). 웃을 때처럼 입꼬리를 양옆으로 당기는 쪽은?",
+      "options": [
+        "sheep",
+        "ship"
+      ],
+      "createdAt": "2026-12-03T16:00:11.480Z",
+      "targetPublishDate": "2026-12-20T09:00:00Z",
+      "correctIndex": 0,
+      "explanation": "sheep은 웃듯이 입꼬리를 당기면서 내고, ship은 입에 힘을 빼고 냅니다. 길게 끄느냐보다 입 모양이 먼저예요. seat와 sit, feel과 fill도 같은 차이입니다. 20쌍은 'Sheep과 Ship, 둘 다 쉽으로 읽으셨나요?' 영상에서 들어 보세요.",
+      "scheduledAt": "2026-12-04T12:29:31.201Z",
+      "writtenBy": "ai-auto (2026-12-04 대표님 승인 없이 자동 작성·예약 결정)"
     }
   ]
 }

@@ -217,19 +217,23 @@
     "appliedItems": {
       "outcome-2axis-floating": {
         "state": "active",
-        "note": "공개 7일 완료 23편 창고 기록 · 12/04 시청 지속 연결 수정 후 진짜 효자 4 · 주제는 먹힘(내용 보완) 1 · 부진 6 · 표본 보류 12"
+        "note": "공개 7일 완료 23편 창고 기록 · 12/04 시청 지속 연결 수정 후 진짜 효자 4 · 주제는 먹힘(내용 보완) 1 · 부진 6 · 표본 보류 12",
+        "wiredIn": [{"path": "scripts/outcome-feedback.mjs", "has": "export function evaluateTwoAxisOutcome"}, {"path": "scripts/outcome-feedback.mjs", "has": "FLOATING_WIN_MULTIPLIER = 0.8"}]
       },
       "pillar1-harvest-feedback": {
         "state": "active",
-        "note": "기둥 1 키워드 창고 성적 자동 누적 가동 · 12/04 수정: EP19는 첫 7일 평균 시청 0%(빈 조회)라 효자 집중 수확에서 빠짐, 현재 수확 대상 0건"
+        "note": "기둥 1 키워드 창고 성적 자동 누적 가동 · 12/04 수정: EP19는 첫 7일 평균 시청 0%(빈 조회)라 효자 집중 수확에서 빠짐, 현재 수확 대상 0건",
+        "wiredIn": [{"path": "scripts/pillar1-keywords.mjs", "has": "export async function applyOutcomeFeedbackToPillar1"}, {"path": "scripts/outcome-feedback.mjs", "has": "효자 집중 수확"}]
       },
       "pillar2-3layer-defense": {
         "state": "active",
-        "note": "경쟁 허브 3중 방어(2연속 순위 1칸 하락 · 동반 침체 면제 · 60일/5배 복구) 3개 채널 반영 완료"
+        "note": "경쟁 허브 3중 방어(2연속 순위 1칸 하락 · 동반 침체 면제 · 60일/5배 복구) 3개 채널 반영 완료",
+        "wiredIn": [{"path": "scripts/outcome-feedback.mjs", "has": "export function applyHubThreeLayerDefense"}, {"path": "scripts/outcome-feedback.mjs", "has": "DEFENSE_RECOVERY_DAYS = 60"}]
       },
       "full-legacy-unification": {
         "state": "active",
-        "note": "안 쓰는 옛 도구 20건 + 옛 수집기 7건 + 옛 경쟁/키워드 창고 일괄 청소 및 단일화 완료"
+        "note": "안 쓰는 옛 도구 20건 + 옛 수집기 7건 + 옛 경쟁/키워드 창고 일괄 청소 및 단일화 완료",
+        "wiredIn": [{"path": "scripts/next-episode-input.mjs", "has": "옛 분류기는 12/03 정비로 없어졌다"}, {"path": "scripts/daily-loop.mjs", "has": "12/03 정비로 옛 경쟁 채널 수집"}]
       }
     },
     "linkItems": [
@@ -318,23 +322,28 @@
     "appliedItems": {
       "briefing-data-board": {
         "state": "active",
-        "note": "아침 브리핑 🗂️ 데이터 알림판(할 일 있을 때만 2~3줄 · 정상이면 1줄) 연결 완료"
+        "note": "아침 브리핑 🗂️ 데이터 알림판(할 일 있을 때만 2~3줄 · 정상이면 1줄) 연결 완료",
+        "wiredIn": [{"path": "scripts/growth-rules.mjs", "has": "🗂️ 데이터 알림판"}, {"path": "scripts/loop-health.mjs", "has": "할 일이 있을 때만 2~3줄"}]
       },
       "four-channel-plumbing": {
         "state": "active",
-        "note": "기둥 1 3채널(유튜브2·가전2·영어2) 씨앗 채움 + 블로그 연결 + 유튜브→영어블로그·커뮤니티 후보 자동 등록 완료"
+        "note": "기둥 1 3채널(유튜브2·가전2·영어2) 씨앗 채움 + 블로그 연결 + 유튜브→영어블로그·커뮤니티 후보 자동 등록 완료",
+        "wiredIn": [{"path": "scripts/pillar1-keywords.mjs", "has": "DEFAULT_CHANNEL_SEEDS"}, {"path": "scripts/post-publish-pipeline.mjs", "has": "export function syncCrossChannelCandidates"}]
       },
       "hub-shorts-low-merge": {
         "state": "active",
-        "note": "새벽 루프 쇼츠·롱폼 일별 교차 + 고/저배수 선별 및 조사탭 붙여넣기 중복 합치기 연결 완료"
+        "note": "새벽 루프 쇼츠·롱폼 일별 교차 + 고/저배수 선별 및 조사탭 붙여넣기 중복 합치기 연결 완료",
+        "wiredIn": [{"path": "scripts/pillar2-competitor-hub.mjs", "has": "export function pickDailyFormatPreference"}, {"path": "scripts/pillar2-competitor-hub.mjs", "has": "export function mergeIntoExistingHubItem"}, {"path": "scripts/pillar2-competitor-hub.mjs", "has": "export function selectRatioBalancedCandidates"}]
       },
       "replace-tab4-and-migrate": {
         "state": "active",
-        "note": "옛 3배↑ 43편(총 47편)·시청자 고민 105건 이관 및 대시보드 4번 탭 키워드·경쟁 허브 교체 완료"
+        "note": "옛 3배↑ 43편(총 47편)·시청자 고민 105건 이관 및 대시보드 4번 탭 키워드·경쟁 허브 교체 완료",
+        "wiredIn": [{"path": "scripts/youtube-analytics-server.mjs", "has": "🎯 키워드·경쟁 허브"}, {"path": "scripts/pillar2-competitor-hub.mjs", "has": "export function loadFrozenOutlierIds"}]
       },
       "weekly-cold-archive": {
         "state": "active",
-        "note": "매일 루프 주 1회(7일) 자동 냉장 보관(드라이브 연결·바이트 검증 안전장치 유지) 연결 완료"
+        "note": "매일 루프 주 1회(7일) 자동 냉장 보관(드라이브 연결·바이트 검증 안전장치 유지) 연결 완료",
+        "wiredIn": [{"path": "scripts/daily-loop.mjs", "has": "COLD_ARCHIVE_INTERVAL_DAYS = 7"}, {"path": "scripts/archive-cold-media.mjs", "has": "바이트 크기 검증이 다르면"}]
       }
     },
     "linkItems": [
@@ -467,23 +476,28 @@
     "appliedItems": {
       "dedup-and-freeze": {
         "state": "active",
-        "note": "이중 수집 중단·학원 잡음 8건 제거·45편 대장 연동(50건) 완료"
+        "note": "이중 수집 중단·학원 잡음 8건 제거·45편 대장 연동(50건) 완료",
+        "wiredIn": [{"path": "scripts/pillar2-competitor-hub.mjs", "has": "export async function syncFrozenReportsToLedger"}, {"path": "scripts/pillar1-keywords.mjs", "has": "export function filterAcademyNoise"}]
       },
       "freshness-3tier": {
         "state": "active",
-        "note": "기둥 1 3채널 자동 연결·블로그 90일·커뮤니티 주 1회 점검 반영 완료"
+        "note": "기둥 1 3채널 자동 연결·블로그 90일·커뮤니티 주 1회 점검 반영 완료",
+        "wiredIn": [{"path": "scripts/pillar1-keywords.mjs", "has": "CACHE_TTL_DAYS = 14"}, {"path": "scripts/blog/blog-status.mjs", "has": "BENCHMARK_REFRESH_DAYS = 90"}, {"path": "scripts/loop-health.mjs", "has": "커뮤니티 주간 반응 확인 알림"}]
       },
       "archive-2tier-and-caps": {
         "state": "active",
-        "note": "정산 컷 14장 드라이브 이관·사례집 30건 상한·6편 장부 분리 보호 완료"
+        "note": "정산 컷 14장 드라이브 이관·사례집 30건 상한·6편 장부 분리 보호 완료",
+        "wiredIn": [{"path": "scripts/packaging-cases.mjs", "has": "MAX_ACTIVE_CASES = 30"}, {"path": "scripts/archive-cold-media.mjs", "has": "category: 'settled-sheet-cuts'"}, {"path": "knowledge/data-consumption-map.md", "has": "11/23 교체 6편 V1/V2 기준선"}]
       },
       "slim-input-and-blog-cannibal": {
         "state": "active",
-        "note": "기획서 597→181줄 슬림화·고/저배수 대조·블로그 중복 차단 반영 완료"
+        "note": "기획서 597→181줄 슬림화·고/저배수 대조·블로그 중복 차단 반영 완료",
+        "wiredIn": [{"path": "scripts/next-episode-input.mjs", "has": "export function renderSlimPlanningSummary"}, {"path": "scripts/blog/check-post.mjs", "has": "id: 'keyword-cannibalization'"}]
       },
       "followup-priority-rules": {
         "state": "active",
-        "note": "2단계 발행 비율·쇼츠 역대+90일 병기·댓글 1줄 메모 규칙 반영"
+        "note": "2단계 발행 비율·쇼츠 역대+90일 병기·댓글 1줄 메모 규칙 반영",
+        "wiredIn": [{"path": "scripts/next-episode-input.mjs", "has": "우리 7일 성적 · 90일 기준선"}]
       }
     },
     "linkItems": [
@@ -666,23 +680,28 @@
       },
       "raw-discard-and-dedup": {
         "state": "active",
-        "note": "거짓 인용 대조 후 원본 즉시 폐기 및 고유 번호 대장 적용 완료"
+        "note": "거짓 인용 대조 후 원본 즉시 폐기 및 고유 번호 대장 적용 완료",
+        "wiredIn": [{"path": "scripts/pillar2-competitor-hub.mjs", "has": "원본 즉시 폐기"}, {"path": "scripts/pillar2-competitor-hub.mjs", "has": "export function verifyAnalysisQuotes"}]
       },
       "deep-ai-7-areas": {
         "state": "active",
-        "note": "포장·나레이션 9축·댓글 5축 3덩어리 분할 분석 및 상단 요약 연결 완료"
+        "note": "포장·나레이션 9축·댓글 5축 3덩어리 분할 분석 및 상단 요약 연결 완료",
+        "wiredIn": [{"path": "scripts/pillar2-competitor-hub.mjs", "has": "export function buildHubAnalysisPrompts"}, {"path": "scripts/next-episode-input.mjs", "has": "export function renderPillar2Hub"}]
       },
       "harvest-1to1-rhythm": {
         "state": "active",
-        "note": "발굴기 1:1(저배수 대조 전용)→우리 3배↑ 효자 집중 수확 확정"
+        "note": "발굴기 1:1(저배수 대조 전용)→우리 3배↑ 효자 집중 수확 확정",
+        "wiredIn": [{"path": "scripts/outcome-feedback.mjs", "has": "HARVEST_MEDIAN_RATIO = 3.0"}, {"path": "scripts/pillar2-competitor-hub.mjs", "has": "export function selectRatioBalancedCandidates"}]
       },
       "comment-noise-and-safety": {
         "state": "active",
-        "note": "댓글 250개 상한·5종 잡음 필터 및 로그아웃 크롬·API 분리 적용 완료"
+        "note": "댓글 250개 상한·5종 잡음 필터 및 로그아웃 크롬·API 분리 적용 완료",
+        "wiredIn": [{"path": "scripts/pillar2-competitor-hub.mjs", "has": "export function filterComments"}, {"path": "scripts/pillar2-competitor-hub.mjs", "has": "COMMENT_TARGET_MAX = 250"}]
       },
       "safe-3step-swap": {
         "state": "active",
-        "note": "무손상 시험→복구 커밋→구식 3종·옛 66개 삭제 1차 정비 완료"
+        "note": "무손상 시험→복구 커밋→구식 3종·옛 66개 삭제 1차 정비 완료",
+        "wiredIn": [{"path": "scripts/daily-loop.mjs", "has": "12/03 정비로 옛 경쟁 채널 수집"}]
       }
     },
     "linkItems": [
@@ -914,7 +933,8 @@
     "appliedItems": {
       "unify-sources-and-comments": {
         "state": "active",
-        "note": "12/04 실측: 옛 시장 수요·키워드 분류·시청자 고민·경쟁 리포트 파일 모두 삭제 확인 → 경쟁 허브(기둥 2)·댓글 고민(audience-needs)으로 단일화"
+        "note": "12/04 실측: 옛 시장 수요·키워드 분류·시청자 고민·경쟁 리포트 파일 모두 삭제 확인 → 경쟁 허브(기둥 2)·댓글 고민(audience-needs)으로 단일화",
+        "wiredIn": [{"path": "scripts/pillar2-competitor-hub.mjs", "has": "export function loadHubAudienceNeeds"}, {"path": "scripts/next-episode-input.mjs", "has": "옛 수집기는 12/03 정비로 없어졌다"}]
       },
       "filter-korean-trends": {
         "state": "active",
@@ -1144,7 +1164,8 @@
       },
       "yt-collect-plan": {
         "state": "active",
-        "note": "12/04 실측: 옛 22절은 기획 입력서에서 빠짐 → 14-A(기둥 1 키워드)·14-B(기둥 2 경쟁 허브)로 대체 가동 · 기획 지침서 4가지 통과 검증은 유지"
+        "note": "12/04 실측: 옛 22절은 기획 입력서에서 빠짐 → 14-A(기둥 1 키워드)·14-B(기둥 2 경쟁 허브)로 대체 가동 · 기획 지침서 4가지 통과 검증은 유지",
+        "wiredIn": [{"path": "scripts/next-episode-input.mjs", "has": "## 14-A. 기둥 1 키워드 레이더"}, {"path": "scripts/next-episode-input.mjs", "has": "## 14-B. 기둥 2 경쟁 허브 v2"}]
       },
       "yt-firewall": {
         "state": "pending",
@@ -1152,7 +1173,8 @@
       },
       "blog-bench-run": {
         "state": "active",
-        "note": "가전 블로그 글쓰기 전 0.1초 방화벽 실호출 가동 중 · 12/24 점검 후 빈틈 벤치마킹 본격화"
+        "note": "가전 블로그 글쓰기 전 0.1초 방화벽 실호출 가동 중 · 12/24 점검 후 빈틈 벤치마킹 본격화",
+        "wiredIn": [{"path": "scripts/blog/check-post.mjs", "has": "export function runBlogPreWriteFirewall"}, {"path": "scripts/blog/tech-run.mjs", "has": "const fw = d.runBlogPreWriteFirewall"}]
       },
       "review-and-feedback": {
         "state": "planned",
@@ -1362,11 +1384,13 @@
     "appliedItems": {
       "yt-synergy-1line": {
         "state": "active",
-        "note": "기획 입력서 자동 출력 가동 중 (검색어 3곳 분담 12/14 대기)"
+        "note": "기획 입력서 자동 출력 가동 중 (검색어 3곳 분담 12/14 대기)",
+        "wiredIn": [{"path": "scripts/next-episode-input.mjs", "has": "경쟁 허브 핵심 대조(기둥 2"}]
       },
       "eng-blog-stages": {
         "state": "active",
-        "note": "영어 블로그 4단계·구글 서치 콘솔 수집 도구 연결 완료"
+        "note": "영어 블로그 4단계·구글 서치 콘솔 수집 도구 연결 완료",
+        "wiredIn": [{"path": "scripts/daily-loop.mjs", "has": "collectEnglishSearchConsole"}, {"path": "scripts/post-publish-pipeline.mjs", "has": "export function syncCrossChannelCandidates"}]
       },
       "comm-feedback": {
         "state": "planned",
@@ -1494,11 +1518,13 @@
     "appliedItems": {
       "disc-before-change": {
         "state": "active",
-        "note": "AGENTS.md 반영 · 완료 시 전체 지도 자동 전파"
+        "note": "AGENTS.md 반영 · 완료 시 전체 지도 자동 전파",
+        "wiredIn": [{"path": "AGENTS.md", "has": "큰 구조 논의는 연결 지도('논의 과정')에 먼저 올린다"}]
       },
       "friendly-json": {
         "state": "active",
-        "note": "미리보기 한글 카드 기본 표시 가동 중"
+        "note": "미리보기 한글 카드 기본 표시 가동 중",
+        "wiredIn": [{"path": "scripts/workflow-map.mjs", "has": "friendly-kpis"}]
       }
     },
     "suggestedLinks": [

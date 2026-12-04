@@ -1,7 +1,7 @@
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
 # 00. 채널 전체 운영 큰 그림 (순서도)
 
-> 갱신: 2026-12-04 21:11 KST · 작업 단계 23개: 정상 19 · 점검 필요 1 · 대표님 확인 대기 2 · 고장 1
+> 갱신: 2026-12-04 21:29 KST · 작업 단계 23개: 정상 20 · 점검 필요 0 · 대표님 확인 대기 2 · 고장 1
 
 ```mermaid
 flowchart TB
@@ -35,7 +35,7 @@ flowchart TB
   end
   subgraph CM["🔁 커뮤니티 루프"]
     direction TB
-  C1["🟠 C1 커뮤니티 퀴즈·투표·설문 초안<br/>🤖 AI 작업"]
+  C1["C1 커뮤니티 퀴즈·투표·설문 초안<br/>🤖 AI 작업"]
   C1_REVIEW["C1-검수 커뮤니티 자동 안전 검사<br/>⚙️ 자동"]
   C2["C2 커뮤니티 자동 게시·성과 확인<br/>⚙️ 자동"]
   end
@@ -102,7 +102,7 @@ flowchart TB
   class E2 stepOk
   class E2_REVIEW reviewOk
   class E3 stepOk
-  class C1 stale
+  class C1 stepOk
   class C1_REVIEW gateOk
   class C2 stepOk
   class S_REVIEW reviewOk

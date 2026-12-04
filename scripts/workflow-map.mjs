@@ -1212,6 +1212,10 @@ export function checkDecisionTest(meta, readText) {
     return !text || (w.has && !text.includes(w.has));
   });
   if (bad.length) return {ok: false, text: bad.map((w) => `검사 코드 없음: ${w.path}${w.has ? `에 "${w.has}"` : ''}`).join(' / ')};
+  // 시험 파일은 npm test 목록에 있어야 실제로 돈다(12/04: 오늘 만든 시험 2개가 목록에 없어 커밋 때 안 돌았다).
+  const testScript = (() => { try { return JSON.parse(readText('package.json') || '{}')?.scripts?.test || ''; } catch { return ''; } })();
+  const notRun = by.filter((w) => /^scripts\/tests\/.+\.test\.mjs$/.test(w.path) && !testScript.includes(w.path));
+  if (notRun.length) return {ok: false, text: `시험이 npm test 목록에 없어 안 돎: ${[...new Set(notRun.map((w) => w.path))].join(', ')} — package.json "test"에 넣는다`};
   return {ok: true, kind: 'code', text: `검사 코드 ✅ ${by.map((w) => w.path).join(', ')}`};
 }
 

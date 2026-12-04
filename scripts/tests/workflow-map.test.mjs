@@ -647,6 +647,10 @@ test('checkDecisionTest: 12/04 이후 결정은 검사 코드(check.by)나 판�
   assert.equal(checkDecisionTest({check: {deterministic: true, by: []}}, readText).ok, false, '결정적인데 검사 코드 없음');
   assert.equal(checkDecisionTest({check: {deterministic: true, by: [{path: 't.test.mjs', has: '없는 시험'}]}}, readText).ok, false);
   assert.equal(checkDecisionTest({check: {deterministic: true, by: [{path: 't.test.mjs', has: '기능: 잘 된다'}]}}, readText).kind, 'code');
+  const withPkg = (pkgTest) => (p) => ({'scripts/tests/x.test.mjs': "test('x: 된다')", 'package.json': JSON.stringify({scripts: {test: pkgTest}})})[p] || '';
+  const xCheck = {check: {deterministic: true, by: [{path: 'scripts/tests/x.test.mjs', has: 'x: 된다'}]}};
+  assert.match(checkDecisionTest(xCheck, withPkg('node --test scripts/tests/y.test.mjs')).text, /npm test 목록에 없어/, '시험이 npm test에서 안 돌면 빠짐');
+  assert.equal(checkDecisionTest(xCheck, withPkg('node --test scripts/tests/x.test.mjs')).kind, 'code');
 
   const mk = (date, check) => [{id: 'd', status: 'applied', date, linkItems: [{id: 'x', label: 'X'}], suggestedLinks: [{itemId: 'x', stageId: 'Y1'}],
     appliedItems: {x: {state: 'active', wiredIn: [{path: 'a.mjs', has: 'export function a'}], ...(check ? {check} : {})}}}];

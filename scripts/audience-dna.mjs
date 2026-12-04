@@ -1,5 +1,5 @@
 // 시청자 고민 데이터(data/youtube/audience-dna.json) 합치기 규칙 — 한곳에서만 정한다(2026-11-12).
-// 서버의 댓글 분석(upsertAudienceDna)과 합친 아웃라이어 리포트(outlier-report.mjs)가 같이 쓴다.
+// 서버의 댓글 분석(upsertAudienceDna)과 기획 입력서(next-episode-input.mjs)가 같이 쓴다.
 // 예전에는 서버 안에만 있었고, 같은 영상을 다시 분석하면 출처는 그대로인데 횟수만 또 올라갔다(고침).
 import {readFileSync, writeFileSync, renameSync, existsSync} from 'node:fs';
 

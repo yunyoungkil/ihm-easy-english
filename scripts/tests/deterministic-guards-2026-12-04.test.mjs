@@ -101,3 +101,51 @@ test('findMissingDecisionChecks: 논의 기록을 담을 때 12/04 이후 결정
   assert.equal((await findMissingDecisionChecks(mk({deterministic: false, why: '취향 판단'}), readText)).length, 0);
   assert.equal((await findMissingDecisionChecks(null, readText)).length, 0);
 });
+
+// 12/03 일괄 정리로 지운 옛 도구 30개(2026-12-04 사용자: 일회성 청소도 다시 살아나거나 불리지 않게 코드로 막는다).
+const REMOVED_TOOLS_2026_12_03 = [
+  'analyze-bgm', 'analyze-competitor-script', 'analyze-outlier-comments', 'build-ep18-subtitles', 'build-ep19-index-html',
+  'build-ep19-subtitles', 'build-ep20-index-html', 'build-ep20-subtitles', 'build-ep22-subtitles', 'build-multilingual-subtitles',
+  'check-youtube-api-key', 'competitor-lifecycle', 'extract-ep16-captions', 'extract-ep17-captions', 'extract-ep18-captions',
+  'extract-ep19-captions', 'extract-ep20-captions', 'find-syntax-error', 'gen-ep20-translations', 'generate-core-pass-sfx',
+  'generate-ep18-html', 'keyword-backlog', 'keyword-triage', 'market-demand', 'outlier-report-backlog', 'outlier-report',
+  'sheet-thumbs1', 'sheet-thumbs3', 'studio-research', 'visual-library-summary',
+];
+
+test('옛 도구 일괄 정리: 12/03에 지운 도구 30개는 다시 생기지 않고, 코드·명령·스킬 어디서도 이름으로 부르지 않는다', async () => {
+  const {existsSync, readdirSync, readFileSync} = await import('node:fs');
+  const {join, dirname} = await import('node:path');
+  const {fileURLToPath} = await import('node:url');
+  const root = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
+  const files = [];
+  const walk = (dir, keep) => {
+    for (const e of readdirSync(dir, {withFileTypes: true})) {
+      if (e.name === 'node_modules' || e.name.startsWith('.git')) continue;
+      const p = join(dir, e.name);
+      if (e.isDirectory()) walk(p, keep);
+      else if (keep(e.name)) files.push(p);
+    }
+  };
+  walk(join(root, 'scripts'), (n) => /\.(mjs|cjs|js)$/.test(n));
+  for (const d of ['.claude/skills', '.agents/skills']) if (existsSync(join(root, d))) walk(join(root, d), (n) => n === 'SKILL.md');
+  for (const f of ['package.json', '.claude/settings.json', '.agents/hooks.json']) if (existsSync(join(root, f))) files.push(join(root, f));
+  const self = fileURLToPath(import.meta.url);
+  const hits = [];
+  for (const name of REMOVED_TOOLS_2026_12_03) {
+    assert.equal(existsSync(join(root, 'scripts', `${name}.mjs`)), false, `지운 도구가 다시 생김: scripts/${name}.mjs`);
+    const re = new RegExp(`(^|[^\w-])${name.replace(/-/g, '\-')}\.mjs`);
+    for (const f of files) {
+      if (f === self) continue;
+      if (re.test(readFileSync(f, 'utf8'))) hits.push(`${f.slice(root.length + 1)} → ${name}.mjs`);
+    }
+  }
+  assert.deepEqual(hits, [], `지운 도구를 아직 부르는 곳: ${hits.join(', ')}`);
+});
+
+test('대시보드 서버는 지도를 따로 띄운 node로 만든다: 서버 안에서 불러오면 켠 뒤 고친 지도 코드가 안 먹어 옛 지도가 새 지도를 덮어쓴다(2026-12-04 사고)', async () => {
+  const {readFileSync} = await import('node:fs');
+  const src = readFileSync(new URL('../youtube-analytics-server.mjs', import.meta.url), 'utf8');
+  assert.equal(/import\(\s*['"]\.\/workflow-map\.mjs['"]\s*\)/.test(src), false, '서버 안에서 workflow-map.mjs를 불러오지 않는다');
+  assert.equal(/^import[^;]*from\s+['"]\.\/workflow-map\.mjs['"]/m.test(src), false, '맨 위 import도 안 된다');
+  assert.ok(src.includes("join(projectDir, 'scripts', 'workflow-map.mjs')"), '따로 띄운 node로 만든다(regenerateWorkflowMap)');
+});

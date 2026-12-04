@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto';
 import {copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {classifySheetProblems, sheetImageExists, sheetsDir} from './transform-sheet.mjs';
+import {checkSheetApprovalIntact, classifySheetProblems, sheetImageExists, sheetsDir} from './transform-sheet.mjs';
 
 /** 시트에서 패키지 파일 4개의 내용을 만든다. 제목은 사용자가 고른 것(titlePicks)만 쓴다. */
 export function packageFilesFromSheet(sheet) {
@@ -91,6 +91,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     if (!allowDraft && sheet.status !== 'approved' && sheet.status !== 'published') {
       throw new Error(`비교 시트가 아직 '${sheet.status}' 상태입니다 — 승인 후 패키지를 만드세요.`);
     }
+    const intact = checkSheetApprovalIntact(sheet);
+    if (!allowDraft && !intact.ok) throw new Error(`비교 시트 승인 무효: ${intact.reason}`);
     const {blockers} = classifySheetProblems(sheet, {imageExists: sheetImageExists, expectedId: videoId});
     if (blockers.length) throw new Error(`비교 시트 차단 항목(${blockers.length}건): ${blockers.join('; ')}`);
     const files = packageFilesFromSheet(sheet);

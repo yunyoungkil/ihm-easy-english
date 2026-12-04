@@ -105,13 +105,20 @@ const projectDir = dirname(dirname(fileURLToPath(import.meta.url)));
 // 지도를 열거나 열린 화면이 물을 때, 만든 지 1분이 넘었으면 지금 데이터로 다시 만든다. 동시에 여러 번 불려도 한 번만 만든다.
 const WORKFLOW_MAP_MAX_AGE_MS = 60 * 1000;
 let workflowMapBuilding = null;
+// 지도는 늘 따로 띄운 node로 만든다(2026-12-04): 서버 안에서 불러오면 서버를 켠 뒤 고친 지도 코드가 반영되지 않아,
+// 옛 코드로 만든 지도가 새 지도를 덮어썼다. 따로 띄우면 매번 지금 디스크에 있는 코드로 만든다.
+function regenerateWorkflowMap({run = execFile} = {}) {
+  return new Promise((resolveRun, rejectRun) => {
+    run(process.execPath, [join(projectDir, 'scripts', 'workflow-map.mjs')], {cwd: projectDir, timeout: 120000, windowsHide: true, maxBuffer: 10 * 1024 * 1024}, (err) => (err ? rejectRun(err) : resolveRun())); // allow-literal: 지도 만들기 상한 2분
+  });
+}
+
 async function ensureFreshWorkflowMap() {
   const viewerPath = join(projectDir, 'knowledge', 'workflow-map', 'viewer.html');
   const ageMs = existsSync(viewerPath) ? Date.now() - statSync(viewerPath).mtimeMs : Infinity;
   if (ageMs > WORKFLOW_MAP_MAX_AGE_MS) {
     if (!workflowMapBuilding) {
-      workflowMapBuilding = import('./workflow-map.mjs')
-        .then(({generateWorkflowMaps}) => generateWorkflowMaps(projectDir, {now: new Date()}))
+      workflowMapBuilding = regenerateWorkflowMap()
         .finally(() => { workflowMapBuilding = null; });
     }
     await workflowMapBuilding;
@@ -5414,7 +5421,7 @@ let lastMarketDemandTime = 0;
 
 // 시장 수요 레이더의 아웃라이어 카드에 "이미 분석함" 표시를 하기 위해, 저장된 리포트 파일명에서
 // videoId를 역추출해 인덱스를 만든다. 댓글/대본 리포트 둘 다 파일명이 `..._${videoId}.md`로
-// 끝나는 관례를 따른다(analyze-outlier-comments.mjs/analyze-competitor-script.mjs 공통).
+// 끝나는 관례를 따른다(옛 댓글·대본 분석 도구가 남긴 파일 관례, 도구는 12/03 정리로 없어짐).
 async function getFullDashboardData(forceLiveSync = false) {
   if (forceLiveSync) {
     const accessToken = await getAccessToken();
@@ -6001,8 +6008,7 @@ const server = createServer(async (req, res) => {
         };
       }
       await writeFile(discussionsPath, JSON.stringify(list, null, 2) + '\n', 'utf8');
-      const {generateWorkflowMaps} = await import('./workflow-map.mjs');
-      await generateWorkflowMaps(projectDir, {now: new Date()});
+      await regenerateWorkflowMap();
       return json(res, 200, {ok: true, discussion: target});
     }
     if (req.method === 'POST' && url.pathname === '/api/workflow-map/apply') {
@@ -6019,8 +6025,7 @@ const server = createServer(async (req, res) => {
         target.status = nextStatus;
       }
       await writeFile(discussionsPath, JSON.stringify(list, null, 2) + '\n', 'utf8');
-      const {generateWorkflowMaps} = await import('./workflow-map.mjs');
-      await generateWorkflowMaps(projectDir, {now: new Date()});
+      await regenerateWorkflowMap();
       return json(res, 200, {ok: true, discussion: target});
     }
     if (url.pathname === '/api/workflow-map/file') {

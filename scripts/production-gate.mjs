@@ -12,7 +12,8 @@ import {findBannedTerms} from './banned-terms.mjs';
 import {findRenderProject, isRenderCommand, scanProject} from './check-banned-terms.mjs';
 import {checkNarration, extractNarration} from './check-narration-naturalness.mjs';
 import {checkProject as checkTextLayout} from './check-text-layout.mjs';
-import {PRE_V4_SHEETS, SPOKEN_DIGIT_RE, classifySheetProblems, loadSheets, sheetIdOf, sheetImageExists, sheetsDir as defaultSheetsDir} from './transform-sheet.mjs';
+import {requiresRenderApproval, verifyRenderApproval} from './render-approval.mjs';
+import {PRE_V4_SHEETS, SPOKEN_DIGIT_RE, checkSheetApprovalIntact, classifySheetProblems, loadSheets, sheetIdOf, sheetImageExists, sheetsDir as defaultSheetsDir} from './transform-sheet.mjs';
 
 export const ALLOW_VOICE_GATE = 'ALLOW_VOICE_GATE';
 export const ALLOW_RENDER_GATE = 'ALLOW_RENDER_GATE';
@@ -262,6 +263,8 @@ export function checkVoiceGate({projectDir = null, text = '', sheetsRoot = defau
       if (sheet.status !== 'approved' && sheet.status !== 'published') {
         blockers.push(`비교 시트(${sheetIdOf(sheet)})가 아직 '${sheet.status}' 상태입니다 — 사용자 승인(approved) 후 음성을 만드세요.`);
       }
+      const intact = checkSheetApprovalIntact(sheet);
+      if (!intact.ok) blockers.push(`비교 시트(${sheetIdOf(sheet)}) 승인 무효: ${intact.reason}`);
       // 프로젝트 폴더 이름 = 시트 안 이름이어야 한다(복사한 옛 시트의 이름·승인 상태로 지나가지 않게, 2026-11-27 재검수).
       const {blockers: sheetBlockers, warnings: sheetWarnings} = classifySheetProblems(sheet, {imageExists: checkImg, preV4Sheets, expectedId: basename(resolve(dir))});
       for (const b of sheetBlockers) blockers.push(`비교 시트 차단 항목: ${b}`);
@@ -418,7 +421,7 @@ function formatBlockMessage(title, result, allowEnv) {
 }
 
 /** 훅 실행기: 클로드 코드(exit 2 + stderr)와 안티그래비티(JSON decision: allow|deny + exit 0)를 모두 처리한다. */
-export async function runHook(raw, {sheetsRoot = defaultSheetsDir, runLayoutCheck = true, layoutChecker = checkTextLayout, skipSlop = false, out = console.log, errOut = console.error} = {}) {
+export async function runHook(raw, {sheetsRoot = defaultSheetsDir, runLayoutCheck = true, layoutChecker = checkTextLayout, skipSlop = false, out = console.log, errOut = console.error, renderApproval = verifyRenderApproval} = {}) {
   const parsed = parseHookInput(raw);
   if (!parsed || !parsed.command) {
     if (parsed?.format === 'antigravity') out(JSON.stringify({decision: 'allow'}));
@@ -460,11 +463,16 @@ export async function runHook(raw, {sheetsRoot = defaultSheetsDir, runLayoutChec
 
   // 2) 영상 렌더링 명령 관문
   if (isRenderCommand(parsed.command)) {
+    const projectDir = findRenderProject(parsed.command, parsed.cwd);
+    // 대표님 렌더 승인 도장(2026-12-04 사용자). 품질 예외 표시(ALLOW_RENDER_GATE)로도 건너뛸 수 없다 — 승인은 대표님 몫이다.
+    if (projectDir && requiresRenderApproval(projectDir)) {
+      const ap = renderApproval(projectDir);
+      if (!ap.ok) return deny(`❌ 렌더 승인 도장 없음 — ${ap.reason}`);
+    }
     if (parsed.command.includes(ALLOW_RENDER_GATE)) {
-      return allow('렌더링 안전 관문: 사용자 예외 승인 표시가 있어 건너뜁니다.');
+      return allow('렌더링 안전 관문: 사용자 예외 승인 표시가 있어 품질 검사를 건너뜁니다(렌더 승인 도장은 확인함).');
     }
     const skipBannedTerms = parsed.command.includes(ALLOW_BANNED_TERMS);
-    const projectDir = findRenderProject(parsed.command, parsed.cwd);
     if (!projectDir) {
       return allow('렌더링 안전 관문: 대상 프로젝트 폴더를 찾지 못해 건너뜁니다. `npm run check-gate -- render <폴더>`로 직접 확인하세요.');
     }

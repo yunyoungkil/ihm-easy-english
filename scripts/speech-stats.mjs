@@ -1,7 +1,7 @@
 // 한국어 말투 측정(순수 함수만: 파일·네트워크 접근 없음). 2026-11-15.
 // 목적: 경쟁 영상 진행자의 실제 말투를 숫자로 재서 "글 쓰듯" 들리는 우리 나레이션과 나란히 본다.
 // 시작은 knowledge/narration-speech-patterns.md의 수동 측정(롱폼 5편 문장 243개)이다. 표본이 작아 전부 "가설"이다.
-// 쓰는 곳: scripts/outlier-report.mjs(리포트의 speech 칸, 합계 파일), scripts/check-narration-naturalness.mjs --compare.
+// 쓰는 곳: scripts/check-narration-naturalness.mjs --compare(옛 경쟁 리포트 도구는 12/03 정리로 없어짐).
 
 /**
  * 받아쓰기 글의 품질 문턱. 전부 가설이다(2026-11-15, 수동 측정에 쓴 영상 21편의 받아쓰기 글로 맞췄다).
@@ -250,7 +250,7 @@ const emptyTotals = () => ({
 
 export const SPEECH_LOW_SAMPLE_VIDEOS = 5; // allow-literal: 영상 5편 미만이면 lowSample(2026-11-15 사용자 지시)
 
-const LONG_SPEECH_WINDOW_CAP = 300; // allow-literal: outlier-report.mjs 롱폼 앞 5분(300초) 창과 동일
+const LONG_SPEECH_WINDOW_CAP = 300; // allow-literal: 경쟁 영상 롱폼 앞 5분(300초) 창과 동일
 
 function speechHangulPerSec(report) {
   const sp = report?.speech;

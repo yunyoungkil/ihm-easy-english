@@ -13,7 +13,7 @@ export const RATIO_METHOD = 'peer-median-views-v2';
 
 // 공개 7일 미만이면 "측정 중". 근거: 우리 영상 판정이 같은 7일 창을 쓴다(planning-outcome.mjs). 7일 안에서는 조회가 계속 몰려 숫자가 크게 움직인다.
 export const MIN_AGE_DAYS = 7; // allow-literal: 가설 기준 일수, 근거는 위 주석
-// 같은 형식 비교 영상이 이 수 미만이면 판정하지 않는다. 근거: 중앙값이 한두 편의 값과 같아지는 작은 표본을 막는다(market-demand.mjs LOW_SAMPLE_THRESHOLD 3보다 한 단계 엄격).
+// 같은 형식 비교 영상이 이 수 미만이면 판정하지 않는다. 근거: 중앙값이 한두 편의 값과 같아지는 작은 표본을 막는다(12/03 정리로 없어진 옛 시장 수요 도구의 하한 3보다 한 단계 엄격).
 export const MIN_PEER_VIDEOS = 5; // allow-literal: 가설 최소 표본, 근거는 위 주석
 // 채널의 가장 최근 업로드가 이 일수보다 오래됐으면 기준이 낡았다고 보고 "판정 보류".
 // 근거: 감사 D에서 마지막 업로드 1년 전인 채널(klRk7F5k2TE)의 영상이 771배로 나왔다. 감사 권고값 30일을 그대로 쓴다.

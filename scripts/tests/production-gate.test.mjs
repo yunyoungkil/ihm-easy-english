@@ -70,6 +70,7 @@ const makeTempWorkspace = ({slug = 'ep36-shorts-sample', files = {}, sheet = nul
 };
 
 const LONG_FACT_CHECK = '# 팩트 체크\n\n' + 'Cambridge Dictionary 기준 발음과 예문을 모두 확인했습니다. '.repeat(4);
+const APPROVED = () => ({ok: true, reason: '시험: 렌더 승인 도장 있음'});
 
 test('classifySheetProblems & approveSheet: 1층 차단 항목이 있으면 승인을 막고, 2~3층 참고 경고만 있으면 승인한다', () => {
   const broken = makeValidSheet({borrowed: []});
@@ -244,7 +245,7 @@ test('양쪽 AI 훅 규격(안티그래비티 JSON decision & 클로드 코드 e
       toolCall: {id: 't1', name: 'run_command', args: {CommandLine: `npx hyperframes render videos/ep36-shorts-sample`}},
     });
     assert.equal(parseHookInput(agyPayload).format, 'antigravity');
-    const agyCode = await runHook(agyPayload, {sheetsRoot: w.sheetsDir, runLayoutCheck: false, out: (s) => agyOut.push(s)});
+    const agyCode = await runHook(agyPayload, {renderApproval: APPROVED, sheetsRoot: w.sheetsDir, runLayoutCheck: false, out: (s) => agyOut.push(s)});
     assert.equal(agyCode, 0);
     const agyJson = JSON.parse(agyOut[0]);
     assert.equal(agyJson.decision, 'deny');
@@ -257,7 +258,7 @@ test('양쪽 AI 훅 규격(안티그래비티 JSON decision & 클로드 코드 e
       cwd: w.root,
       tool_input: {command: `npx hyperframes render videos/ep36-shorts-sample`},
     });
-    const claudeCode = await runHook(claudePayload, {sheetsRoot: w.sheetsDir, runLayoutCheck: false, errOut: (s) => claudeErr.push(s)});
+    const claudeCode = await runHook(claudePayload, {renderApproval: APPROVED, sheetsRoot: w.sheetsDir, runLayoutCheck: false, errOut: (s) => claudeErr.push(s)});
     assert.equal(claudeCode, 2);
     assert.match(claudeErr[0], /34px 미만/);
 
@@ -268,7 +269,7 @@ test('양쪽 AI 훅 규격(안티그래비티 JSON decision & 클로드 코드 e
 
     // 4) 명시적 예외 표시(ALLOW_RENDER_GATE=1 / ALLOW_VOICE_GATE=1)는 통과
     const bypassOut = [];
-    await runHook(JSON.stringify({hookEventName: 'PreToolUse', cwd: w.root, toolCall: {name: 'run_command', args: {CommandLine: `${ALLOW_RENDER_GATE}=1 npx hyperframes render videos/ep36-shorts-sample`}}}), {out: (s) => bypassOut.push(s)});
+    await runHook(JSON.stringify({hookEventName: 'PreToolUse', cwd: w.root, toolCall: {name: 'run_command', args: {CommandLine: `${ALLOW_RENDER_GATE}=1 npx hyperframes render videos/ep36-shorts-sample`}}}), {renderApproval: APPROVED, out: (s) => bypassOut.push(s)});
     assert.equal(JSON.parse(bypassOut[0]).decision, 'allow');
     const bypassVoice = [];
     await runHook(JSON.stringify({hookEventName: 'PreToolUse', cwd: w.root, toolCall: {name: 'run_command', args: {CommandLine: `${ALLOW_VOICE_GATE}=1 node scripts/generate-aistudio-speech.mjs --text "안녕" --output videos/ep36-shorts-sample/a.wav`}}}), {out: (s) => bypassVoice.push(s)});
@@ -276,7 +277,7 @@ test('양쪽 AI 훅 규격(안티그래비티 JSON decision & 클로드 코드 e
 
     // 5) 금지어 예외 표시(ALLOW_BANNED_TERMS)는 금지어 검사만 건너뛴다 — 34px 위반은 그대로 막는다 [2026-11-27 재검수: 렌더 관문 전체가 꺼졌다]
     const bannedOnlyOut = [];
-    await runHook(JSON.stringify({hookEventName: 'PreToolUse', cwd: w.root, toolCall: {name: 'run_command', args: {CommandLine: `${ALLOW_BANNED_TERMS}=1 npx hyperframes render videos/ep36-shorts-sample`}}}), {sheetsRoot: w.sheetsDir, runLayoutCheck: false, out: (s) => bannedOnlyOut.push(s)});
+    await runHook(JSON.stringify({hookEventName: 'PreToolUse', cwd: w.root, toolCall: {name: 'run_command', args: {CommandLine: `${ALLOW_BANNED_TERMS}=1 npx hyperframes render videos/ep36-shorts-sample`}}}), {renderApproval: APPROVED, sheetsRoot: w.sheetsDir, runLayoutCheck: false, out: (s) => bannedOnlyOut.push(s)});
     const bannedOnly = JSON.parse(bannedOnlyOut[0]);
     assert.equal(bannedOnly.decision, 'deny');
     assert.match(bannedOnly.reason, /34px 미만/);

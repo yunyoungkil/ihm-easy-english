@@ -169,7 +169,7 @@ test('diagnoseCodebaseHygiene: 장기 잠적 파일·불필요 문구·버그 �
       {file: 'knowledge/now.md', line: 8, label: '끝난 할 일([x]) 미삭제 잔존', snippet: '- [x] 완료 항목'},
     ],
     untestedActiveScripts: [
-      {file: 'scripts/market-demand.mjs', lines: 180},
+      {file: 'scripts/example-untested.mjs', lines: 180},
       {file: 'scripts/narration-lint.mjs', lines: 120},
     ],
   };

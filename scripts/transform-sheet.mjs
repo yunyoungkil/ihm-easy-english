@@ -8,6 +8,7 @@
 //  - 안 맞아서 뺀 것(rejected)도 이유와 함께 남긴다. 실패·기각도 데이터다.
 //  - 우리 정체성은 고정하지 않는다: 시트마다 우리/경쟁 비율을 근거와 함께 정한다(확정 판정이 쌓이기 전에는 경쟁 쪽을 크게).
 //  - 우리 쪽은 출시 수준 이미지로 만든다(경쟁은 이미 출시된 영상이라 비교가 같아야 한다).
+import {createHash} from 'node:crypto';
 import {existsSync, readFileSync, readdirSync, statSync} from 'node:fs';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -914,6 +915,25 @@ export function classifySheetProblems(sheet, {imageExists = () => true, imageMti
  * 비교 시트를 승인(approved) 상태로 전환한다(2026-11-24).
  * 1층 차단 항목이 남아 있거나(금지어·저작권 증빙·필수 항목 누락), 제목·썸네일 후보가 있는데 하나도 고르지 않았으면 승인을 막는다.
  */
+// 시트 승인 지문(2026-12-04 사용자: 승인 뒤에 바뀌면 승인이 무효). 대표님이 고른 제목·썸네일만 본다 —
+// 설명란 목차처럼 승인 뒤 제작하며 채우는 칸은 넣지 않는다(EP38에서 승인 뒤 정상적으로 바뀐 칸).
+export const SHEET_FINGERPRINT_SINCE = '2026-12-05';
+export function sheetApprovalFingerprint(sheet) {
+  const picks = {titlePicks: sheet?.titlePicks || [], thumbnailPicks: sheet?.thumbnailPicks || []};
+  return createHash('sha256').update(JSON.stringify(picks)).digest('hex');
+}
+
+/** 승인된 시트가 승인 그대로인지 본다. 12/05 이후 승인은 대시보드 승인 버튼이 남긴 지문이 꼭 있어야 한다. */
+export function checkSheetApprovalIntact(sheet) {
+  if (sheet?.status !== 'approved') return {ok: true};
+  if (!sheet.approvedFingerprint) {
+    if (String(sheet.approvedAt || '') >= SHEET_FINGERPRINT_SINCE) return {ok: false, reason: '시트가 승인 상태인데 승인 버튼이 남기는 지문이 없습니다 — 대시보드에서 대표님이 승인 버튼으로 승인해야 합니다'};
+    return {ok: true, note: '12/05 전 승인이라 지문 없음(예전 방식)'};
+  }
+  if (sheetApprovalFingerprint(sheet) !== sheet.approvedFingerprint) return {ok: false, reason: '승인 뒤에 고른 제목·썸네일이 바뀌었습니다 — 바뀐 것을 대표님께 다시 보여 드리고 다시 승인받으세요'};
+  return {ok: true};
+}
+
 export function approveSheet(sheet, {imageExists = () => true, imageMtime = null, competitorPacing = null, allSheets = null, requirePicks = true, now = new Date(), preV4Sheets = PRE_V4_SHEETS, expectedId = null} = {}) {
   const {blockers, warnings} = classifySheetProblems(sheet, {imageExists, imageMtime, competitorPacing, allSheets, preV4Sheets, expectedId});
   const finalBlockers = [...blockers];
@@ -935,7 +955,7 @@ export function approveSheet(sheet, {imageExists = () => true, imageMtime = null
     throw err;
   }
   return {
-    sheet: {...sheet, status: 'approved', approvedAt: now.toISOString()},
+    sheet: {...sheet, status: 'approved', approvedAt: now.toISOString(), approvedFingerprint: sheetApprovalFingerprint(sheet)},
     warnings,
   };
 }

@@ -228,7 +228,7 @@ export function checkNarration(markdown) {
 }
 
 // ---- --compare: 경쟁 영상 말투 합계(data/youtube/speech-patterns.json)와 나란히 보기(2026-11-15) ----
-// 합계는 scripts/outlier-report.mjs가 경쟁 영상 리포트를 만들 때마다 자동으로 다시 계산한다(scripts/speech-stats.mjs).
+// 합계 계산은 scripts/speech-stats.mjs가 맡는다(예전에 부르던 옛 경쟁 리포트 도구는 12/03 정리로 없어짐).
 export const COMPARE = Object.freeze({
   MIN_VIDEOS: 3, // allow-literal: 롱폼 영상이 3편 미만이면 비교하지 않는다(2026-11-15 사용자 지시)
   MIN_SENTENCES: 8, // allow-literal: 우리 문장이 이보다 적으면 비율이 흔들려 "참고"만 붙인다(품질 문턱과 같은 값)

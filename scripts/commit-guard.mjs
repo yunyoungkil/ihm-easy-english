@@ -248,6 +248,17 @@ async function runClientCheck() {
   }
 }
 
+/**
+ * 반영된 결정 중 결정적 검사(check)가 빠진 것을 찾는다(2026-12-04 사용자: "논의가 끝나면 결정적 검사 코드도 자동으로 만들어지게").
+ * 기준은 연결 지도와 같은 checkDecisionWiring이 정한다(한 곳에서만 판정).
+ */
+export async function findMissingDecisionChecks(discussions, readText) {
+  if (!Array.isArray(discussions)) return [];
+  const {checkDecisionWiring} = await import('./workflow-map.mjs');
+  const {checks} = checkDecisionWiring(discussions, readText);
+  return checks.missing.map((m) => `[결정적 검사 없음] ${m.discussionId} · ${m.label}: ${m.text} — 시험·검사 코드를 만들고 check.by에 적거나, 사람 판단이면 check = {deterministic: false, why}`);
+}
+
 async function preCommit() {
   // 지운 파일·이름 바꾼 파일까지 넣은 목록으로 판단한다(2026-11-27 재검수, preCommitPlan 설명).
   const plan = preCommitPlan(stagedChanges());
@@ -281,6 +292,13 @@ async function preCommit() {
       after: readJsonAt(`:${f}`),
       published: isEpisodePublished(m[1], {readJson: readJsonFile}),
     }));
+  }
+
+  // 논의 기록에 반영된 결정(2026-12-04 이후)은 결정적 검사 코드나 판단 이유가 있어야 저장된다(2026-12-04 사용자).
+  if (listStaged('ACMR').includes('knowledge/workflow-map/discussions.json')) {
+    const staged = readJsonAt(':knowledge/workflow-map/discussions.json');
+    const readText = (rel) => { try { return readFileSync(join(projectDir, rel), 'utf8'); } catch { return ''; } };
+    problems.push(...await findMissingDecisionChecks(staged, readText));
   }
 
   if (plan.governance) {

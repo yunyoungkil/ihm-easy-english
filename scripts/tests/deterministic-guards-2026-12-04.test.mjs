@@ -89,3 +89,15 @@ test('쇼츠 판정은 format 칸만: 길이(60초·180초 이하)로 쇼츠를 
   }
   assert.deepEqual(hits, [], '쇼츠는 video.format(SHORTS)으로만 판정한다. 길이 판정은 resolveVideoFormat 한 곳에서만');
 });
+
+test('findMissingDecisionChecks: 논의 기록을 담을 때 12/04 이후 결정에 검사 코드·판단 이유가 없으면 커밋을 막는다', async () => {
+  const {findMissingDecisionChecks} = await import('../commit-guard.mjs');
+  const readText = (p) => (p === 'a.mjs' ? 'export function a // test(\'a: 된다\')' : '');
+  const mk = (check) => [{id: 'd', status: 'applied', date: '2026-12-05', linkItems: [{id: 'x', label: 'X'}], suggestedLinks: [],
+    appliedItems: {x: {state: 'active', wiredIn: [{path: 'a.mjs', has: 'export function a'}], ...(check ? {check} : {})}}}];
+  assert.equal((await findMissingDecisionChecks(mk(), readText)).length, 1);
+  assert.match((await findMissingDecisionChecks(mk(), readText))[0], /결정적 검사 없음/);
+  assert.equal((await findMissingDecisionChecks(mk({deterministic: true, by: [{path: 'a.mjs', has: "a: 된다"}]}), readText)).length, 0);
+  assert.equal((await findMissingDecisionChecks(mk({deterministic: false, why: '취향 판단'}), readText)).length, 0);
+  assert.equal((await findMissingDecisionChecks(null, readText)).length, 0);
+});

@@ -636,3 +636,36 @@ test('루프 사이 연결은 모두 근거(파일·들어 있어야 할 글)가
   }
   assert.equal(Object.keys(CROSS_LOOP_EVIDENCE).length, CROSS_LOOP_LINKS.length, '없어진 연결의 근거는 같이 지운다');
 });
+
+test('checkDecisionTest: 12/04 이후 결정은 검사 코드(check.by)나 판단 이유(why)가 있어야 반영 완료로 친다', async () => {
+  const {checkDecisionTest, checkDecisionWiring} = await import('../workflow-map.mjs');
+  const files = {'t.test.mjs': "test('기능: 잘 된다')", 'a.mjs': 'export function a'};
+  const readText = (p) => files[p] || '';
+  assert.equal(checkDecisionTest({}, readText).ok, false, 'check가 없으면 빠짐');
+  assert.equal(checkDecisionTest({check: {deterministic: false}}, readText).ok, false, '판단 항목은 이유가 필요');
+  assert.equal(checkDecisionTest({check: {deterministic: false, why: '취향'}}, readText).kind, 'judgment');
+  assert.equal(checkDecisionTest({check: {deterministic: true, by: []}}, readText).ok, false, '결정적인데 검사 코드 없음');
+  assert.equal(checkDecisionTest({check: {deterministic: true, by: [{path: 't.test.mjs', has: '없는 시험'}]}}, readText).ok, false);
+  assert.equal(checkDecisionTest({check: {deterministic: true, by: [{path: 't.test.mjs', has: '기능: 잘 된다'}]}}, readText).kind, 'code');
+
+  const mk = (date, check) => [{id: 'd', status: 'applied', date, linkItems: [{id: 'x', label: 'X'}], suggestedLinks: [{itemId: 'x', stageId: 'Y1'}],
+    appliedItems: {x: {state: 'active', wiredIn: [{path: 'a.mjs', has: 'export function a'}], ...(check ? {check} : {})}}}];
+  const old = checkDecisionWiring(mk('2026-12-03'), readText);
+  assert.equal(old.verified, 1, '12/04 전 결정은 check 없이도 확인됨');
+  const noCheck = checkDecisionWiring(mk('2026-12-04'), readText);
+  assert.equal(noCheck.verified, 0);
+  assert.equal(noCheck.checks.missing.length, 1);
+  assert.ok(noCheck.missing.some((m) => m.path === 'knowledge/workflow-map/discussions.json'), '빠지면 그 단계에 고칠 곳으로 뜬다');
+  const withCheck = checkDecisionWiring(mk('2026-12-04', {deterministic: true, by: [{path: 't.test.mjs', has: '기능: 잘 된다'}]}), readText);
+  assert.equal(withCheck.verified, 1);
+  assert.equal(withCheck.checks.code, 1);
+});
+
+test('collectAppliedDiscussionUpdates: 대화 결정(source: chat)은 단계 메모 제목에 💬 대화 결정 표시가 붙는다', async () => {
+  const {collectAppliedDiscussionUpdates} = await import('../workflow-map.mjs');
+  const base = {status: 'applied', linkItems: [{id: 'x', label: 'X'}], suggestedLinks: [{itemId: 'x', stageId: 'Y1'}], appliedItems: {x: {state: 'active'}}};
+  const r = collectAppliedDiscussionUpdates([{...base, id: 'c', title: '대화', source: 'chat'}, {...base, id: 'm', title: '지도 논의'}]);
+  const titles = r.byStageId.get('Y1').notes.map((n) => n.discussionTitle);
+  assert.ok(titles.includes('💬 대화 결정 · 대화'));
+  assert.ok(titles.includes('지도 논의'));
+});

@@ -1,10 +1,11 @@
 <!-- 자동 생성: npm run workflow-map (매일 새벽 1시 루프·저장할 때 다시 만듦). 손으로 고치지 않는다. -->
-# 워크플로우 지도 — AI 진입점 (2026-12-04 22:51 KST)
+# 워크플로우 지도 — AI 진입점 (2026-12-04 23:04 KST)
 
 > 읽는 법(토큰 절약): 전체를 읽지 않는다. ① 아래 "지금 고칠 곳"만 읽는다 → ② 그 단계는 `### Y1`처럼 주소로 찾아 그 절만 읽는다 → ③ 루프 전체를 따라갈 때는 `### 루프 · 유튜브 영상 루프`처럼 루프 이름으로 찾는다 → ④ 데이터 문제는 "데이터 대장"에서 파일 이름으로 찾는다.
 > 여기 적힌 경로로 바로 가서 고치고, 다른 문서를 뒤지지 않는다. 고친 뒤 `npm run workflow-map`으로 이 파일을 다시 만들어 확인한다. 정책·규칙은 각 단계의 "정책·규칙"과 "반영된 결정"에 있다.
 > 작업 단계 23개: 정상 22 · 점검 필요 0 · 대표님 확인 대기 0 · 고장 1 / 데이터 파일 46개 / 매일 루프 23단계(마지막 실행 22시간 전, 실패 4)
-> 결정 반영 확인: 확인됨 41 · ❌ 빠짐 0 · 반영 위치 미기록 0 (결정마다 discussions.json appliedItems.wiredIn = [{path, has}]에 붙은 곳을 적으면 지도가 매번 확인한다)
+> 결정 반영 확인: 확인됨 42 · ❌ 빠짐 0 · 반영 위치 미기록 0 (결정마다 discussions.json appliedItems.wiredIn = [{path, has}]에 붙은 곳을 적으면 지도가 매번 확인한다)
+> 결정적 검사: 검사 코드 확인 15 · 판단 항목 1 · ❌ 검사 없음 0 (2026-12-04 이후 결정은 항목마다 check = {deterministic: true, by: [{path, has}]} 또는 {deterministic: false, why}. 결정적이면 시험·검사 코드까지 만들어야 반영 완료)
 
 ## 지금 고칠 곳
 
@@ -96,11 +97,11 @@
 - 도구: 매일 자동 루프(`scripts/daily-loop.mjs`), 🙋 조사탭 결과 가져오기(대표님 손작업, 아침 하루 1회 · npm run studio-import)(`scripts/import-studio-research.mjs`), 🤖 네이버 자동완성 포함 키워드 수집(브리핑 때 npm run pillar1)(`scripts/pillar1-keywords.mjs`), 네이버 월 검색량 실측(`scripts/blog/keyword-volume.mjs`), 다음 기획 입력 생성(`scripts/next-episode-input.mjs`), 스튜디오 28일·90일 지표 수집(`scripts/studio-export.mjs`), 공개 첫 7일 노출·클릭률 수집(`scripts/studio-first7d.mjs`), A/B 테스트 표시 수집(`scripts/studio-ab-tests.mjs`), 전체 기간 시청률·구독 수집(`scripts/video-lifetime.mjs`), 시청 유지 곡선 수집(`scripts/retention-curves.mjs`), 나라별 시청 비율 수집(`scripts/audience-countries.mjs`), 비교 시트 첫 7일 결과 채우기(`scripts/sheet-outcomes.mjs`), 형식별 기준선 계산(`scripts/baseline.mjs`), 사례집 자동 수집(`scripts/collect-packaging-cases.mjs`), 기둥 1 키워드·롱테일 입구(`scripts/pillar1-keywords.mjs`), 기둥 2 경쟁 허브(`scripts/pillar2-competitor-hub.mjs`), 2축 성과 되먹임·3중 방어(`scripts/outcome-feedback.mjs`), 구글 드라이브 2단 냉장 보관(`scripts/archive-cold-media.mjs`)
 - 정책·규칙: 데이터 소비 지도(`knowledge/data-consumption-map.md`), 유튜브 운영 지도(`knowledge/youtube-operations.md`), 아침 브리핑 지침(조사탭 6단계 릴레이·네이버 자동완성)(`knowledge/playbooks/briefing/00-autonomous-briefing.md`)
 - 반영된 결정 — 논의 «💬 대화 결정 · 대화 결정: 결정적 검사는 코드로 · 지도 운영 규칙도 같이» (2026-12-04, id 2026-12-04-deterministic-to-code):
-  - [🟢 가동] ⑤ 대시보드 자동 켜기 — 대화 시작 때 대시보드 자동 켜기 · 반영 위치: ✅ scripts/session-briefing-hook.mjs
+  - [🟢 가동] ⑤ 대시보드 자동 켜기 — 대화 시작 때 대시보드 자동 켜기 · 반영 위치: ✅ scripts/session-briefing-hook.mjs · 검사 코드 ✅ scripts/tests/deterministic-guards-2026-12-04.test.mjs
 - 반영된 결정 — 논의 «성과 2축 자동 되먹임 · 경쟁 허브 3중 방어 · 옛 창고·도구 일괄 단일화 (4차 정비)» (2026-12-04, id 2026-12-04-outcome-feedback-and-full-unification):
-  - [🟢 가동] ① 성과 2축 4분류 자동 판정 (최근 90일 최고 ±20% 유동선 × 시청 지속) — 공개 7일 완료 23편 창고 기록 · 12/04 시청 지속 연결 수정 후 진짜 효자 4 · 주제는 먹힘(내용 보완) 1 · 부진 6 · 표본 보류 12 · 반영 위치: ✅ scripts/outcome-feedback.mjs, scripts/outcome-feedback.mjs
-  - [🟢 가동] ② 키워드 창고 성적 자동 기록 및 효자 집중 수확 모드 전환 — 기둥 1 키워드 창고 성적 자동 누적 가동 · 12/04 수정: EP19는 첫 7일 평균 시청 0%(빈 조회)라 효자 집중 수확에서 빠짐, 현재 수확 대상 0건 · 반영 위치: ✅ scripts/pillar1-keywords.mjs, scripts/outcome-feedback.mjs
-  - [🟢 가동] ④ 옛 경쟁·키워드 데이터 및 안 쓰는 옛 도구 20건 일괄 청소 단일화 — 안 쓰는 옛 도구 20건 + 옛 수집기 7건 + 옛 경쟁/키워드 창고 일괄 청소 및 단일화 완료 · 반영 위치: ✅ scripts/next-episode-input.mjs, scripts/daily-loop.mjs
+  - [🟢 가동] ① 성과 2축 4분류 자동 판정 (최근 90일 최고 ±20% 유동선 × 시청 지속) — 공개 7일 완료 23편 창고 기록 · 12/04 시청 지속 연결 수정 후 진짜 효자 4 · 주제는 먹힘(내용 보완) 1 · 부진 6 · 표본 보류 12 · 반영 위치: ✅ scripts/outcome-feedback.mjs, scripts/outcome-feedback.mjs · 검사 코드 ✅ scripts/tests/outcome-feedback.test.mjs
+  - [🟢 가동] ② 키워드 창고 성적 자동 기록 및 효자 집중 수확 모드 전환 — 기둥 1 키워드 창고 성적 자동 누적 가동 · 12/04 수정: EP19는 첫 7일 평균 시청 0%(빈 조회)라 효자 집중 수확에서 빠짐, 현재 수확 대상 0건 · 반영 위치: ✅ scripts/pillar1-keywords.mjs, scripts/outcome-feedback.mjs · 검사 코드 ✅ scripts/tests/outcome-feedback.test.mjs
+  - [🟢 가동] ④ 옛 경쟁·키워드 데이터 및 안 쓰는 옛 도구 20건 일괄 청소 단일화 — 안 쓰는 옛 도구 20건 + 옛 수집기 7건 + 옛 경쟁/키워드 창고 일괄 청소 및 단일화 완료 · 반영 위치: ✅ scripts/next-episode-input.mjs, scripts/daily-loop.mjs · 판단 항목: 한 번 하고 끝나는 청소 작업. 지운 도구를 다시 부르면 npm test의 불러오기 실패와 깨진 링크 검사가 이미 잡는다
 - 반영된 결정 — 논의 «아침 브리핑 알림판 · 4채널 배관 · 새 키워드·경쟁 허브 탭 교체 (3차 정비)» (2026-12-03, id 2026-12-03-workflow-hub-tab-and-4ch-plumbing):
   - [🟢 가동] ① 아침 브리핑 알림판 (할 일 있을 때만 2~3줄, 정상이면 1줄) — 아침 브리핑 🗂️ 데이터 알림판(할 일 있을 때만 2~3줄 · 정상이면 1줄) 연결 완료 · 반영 위치: ✅ scripts/growth-rules.mjs, scripts/loop-health.mjs
   - [🟢 가동] ② 4채널 데이터 배관 (3채널 키워드 + 유튜브→영어블로그·커뮤니티 연계) — 기둥 1 3채널(유튜브2·가전2·영어2) 씨앗 채움 + 블로그 연결 + 유튜브→영어블로그·커뮤니티 후보 자동 등록 완료 · 반영 위치: ✅ scripts/pillar1-keywords.mjs, scripts/post-publish-pipeline.mjs
@@ -137,10 +138,10 @@
 - 정책·규칙: 유튜브 운영 지도(`knowledge/youtube-operations.md`), 채널 데이터 현황(`knowledge/channel-data-snapshot.md`)
 - 점검 항목: 기획 전 기출 중복 확인 (21절 최근 소재·단어 표 · 자동 신선도 점검은 22절 삭제로 멈춤, 12/04 실측) / 2서랍 자유 조립(서랍 A 큰 주제 · 서랍 B 구체 소재) + 수확·탐색·휴식 3칸 확인 / 소재 후보 4가지 통과 검증(2초 포장 · 3층 확장 · 첫 15초 즉각 증명 · 과거 실패 대조)
 - 반영된 결정 — 논의 «성과 2축 자동 되먹임 · 경쟁 허브 3중 방어 · 옛 창고·도구 일괄 단일화 (4차 정비)» (2026-12-04, id 2026-12-04-outcome-feedback-and-full-unification):
-  - [🟢 가동] ① 성과 2축 4분류 자동 판정 (최근 90일 최고 ±20% 유동선 × 시청 지속) — 공개 7일 완료 23편 창고 기록 · 12/04 시청 지속 연결 수정 후 진짜 효자 4 · 주제는 먹힘(내용 보완) 1 · 부진 6 · 표본 보류 12 · 반영 위치: ✅ scripts/outcome-feedback.mjs, scripts/outcome-feedback.mjs
-  - [🟢 가동] ② 키워드 창고 성적 자동 기록 및 효자 집중 수확 모드 전환 — 기둥 1 키워드 창고 성적 자동 누적 가동 · 12/04 수정: EP19는 첫 7일 평균 시청 0%(빈 조회)라 효자 집중 수확에서 빠짐, 현재 수확 대상 0건 · 반영 위치: ✅ scripts/pillar1-keywords.mjs, scripts/outcome-feedback.mjs
-  - [🟢 가동] ③ 경쟁 허브 3중 방어 (순위 1칸 하락 · 동반 침체 면제 · 60~90일/5배 복구) — 경쟁 허브 3중 방어(2연속 순위 1칸 하락 · 동반 침체 면제 · 60일/5배 복구) 3개 채널 반영 완료 · 반영 위치: ✅ scripts/outcome-feedback.mjs, scripts/outcome-feedback.mjs
-  - [🟢 가동] ④ 옛 경쟁·키워드 데이터 및 안 쓰는 옛 도구 20건 일괄 청소 단일화 — 안 쓰는 옛 도구 20건 + 옛 수집기 7건 + 옛 경쟁/키워드 창고 일괄 청소 및 단일화 완료 · 반영 위치: ✅ scripts/next-episode-input.mjs, scripts/daily-loop.mjs
+  - [🟢 가동] ① 성과 2축 4분류 자동 판정 (최근 90일 최고 ±20% 유동선 × 시청 지속) — 공개 7일 완료 23편 창고 기록 · 12/04 시청 지속 연결 수정 후 진짜 효자 4 · 주제는 먹힘(내용 보완) 1 · 부진 6 · 표본 보류 12 · 반영 위치: ✅ scripts/outcome-feedback.mjs, scripts/outcome-feedback.mjs · 검사 코드 ✅ scripts/tests/outcome-feedback.test.mjs
+  - [🟢 가동] ② 키워드 창고 성적 자동 기록 및 효자 집중 수확 모드 전환 — 기둥 1 키워드 창고 성적 자동 누적 가동 · 12/04 수정: EP19는 첫 7일 평균 시청 0%(빈 조회)라 효자 집중 수확에서 빠짐, 현재 수확 대상 0건 · 반영 위치: ✅ scripts/pillar1-keywords.mjs, scripts/outcome-feedback.mjs · 검사 코드 ✅ scripts/tests/outcome-feedback.test.mjs
+  - [🟢 가동] ③ 경쟁 허브 3중 방어 (순위 1칸 하락 · 동반 침체 면제 · 60~90일/5배 복구) — 경쟁 허브 3중 방어(2연속 순위 1칸 하락 · 동반 침체 면제 · 60일/5배 복구) 3개 채널 반영 완료 · 반영 위치: ✅ scripts/outcome-feedback.mjs, scripts/outcome-feedback.mjs · 검사 코드 ✅ scripts/tests/outcome-feedback.test.mjs
+  - [🟢 가동] ④ 옛 경쟁·키워드 데이터 및 안 쓰는 옛 도구 20건 일괄 청소 단일화 — 안 쓰는 옛 도구 20건 + 옛 수집기 7건 + 옛 경쟁/키워드 창고 일괄 청소 및 단일화 완료 · 반영 위치: ✅ scripts/next-episode-input.mjs, scripts/daily-loop.mjs · 판단 항목: 한 번 하고 끝나는 청소 작업. 지운 도구를 다시 부르면 npm test의 불러오기 실패와 깨진 링크 검사가 이미 잡는다
 - 반영된 결정 — 논의 «아침 브리핑 알림판 · 4채널 배관 · 새 키워드·경쟁 허브 탭 교체 (3차 정비)» (2026-12-03, id 2026-12-03-workflow-hub-tab-and-4ch-plumbing):
   - [🟢 가동] ③ 경쟁 허브 쇼츠·저배수 보강 및 조사 탭 중복 합치기 — 새벽 루프 쇼츠·롱폼 일별 교차 + 고/저배수 선별 및 조사탭 붙여넣기 중복 합치기 연결 완료 · 반영 위치: ✅ scripts/pillar2-competitor-hub.mjs, scripts/pillar2-competitor-hub.mjs, scripts/pillar2-competitor-hub.mjs
   - [🟢 가동] ④ 대시보드 4번 탭 교체(새 허브) + 핵심 알짜 이관 후 옛 경쟁 데이터 폐기 — 옛 3배↑ 43편(총 47편)·시청자 고민 105건 이관 및 대시보드 4번 탭 키워드·경쟁 허브 교체 완료 · 반영 위치: ✅ scripts/youtube-analytics-server.mjs, scripts/pillar2-competitor-hub.mjs
@@ -176,7 +177,7 @@
 - 스킬: 기획 도우미(episode-planning)(`.agents/skills/episode-planning/SKILL.md`)
 - 정책·규칙: 비교 시트 지침(`knowledge/playbooks/comparison-sheet-playbook.md`), 대표님 말하기 결 카드(`knowledge/creator-voice-card.md`), 6개 채널 설명 도구(`knowledge/pedagogy-toolbox-2026-11-26.md`), 대본·나레이션 규칙(`knowledge/script-rules.md`), 썸네일 전략(`knowledge/thumbnail-strategy.md`), 클릭 사례 모음(`knowledge/click-references.md`)
 - 반영된 결정 — 논의 «성과 2축 자동 되먹임 · 경쟁 허브 3중 방어 · 옛 창고·도구 일괄 단일화 (4차 정비)» (2026-12-04, id 2026-12-04-outcome-feedback-and-full-unification):
-  - [🟢 가동] ③ 경쟁 허브 3중 방어 (순위 1칸 하락 · 동반 침체 면제 · 60~90일/5배 복구) — 경쟁 허브 3중 방어(2연속 순위 1칸 하락 · 동반 침체 면제 · 60일/5배 복구) 3개 채널 반영 완료 · 반영 위치: ✅ scripts/outcome-feedback.mjs, scripts/outcome-feedback.mjs
+  - [🟢 가동] ③ 경쟁 허브 3중 방어 (순위 1칸 하락 · 동반 침체 면제 · 60~90일/5배 복구) — 경쟁 허브 3중 방어(2연속 순위 1칸 하락 · 동반 침체 면제 · 60일/5배 복구) 3개 채널 반영 완료 · 반영 위치: ✅ scripts/outcome-feedback.mjs, scripts/outcome-feedback.mjs · 검사 코드 ✅ scripts/tests/outcome-feedback.test.mjs
 - 반영된 결정 — 논의 «아침 브리핑 알림판 · 4채널 배관 · 새 키워드·경쟁 허브 탭 교체 (3차 정비)» (2026-12-03, id 2026-12-03-workflow-hub-tab-and-4ch-plumbing):
   - [🟢 가동] ④ 대시보드 4번 탭 교체(새 허브) + 핵심 알짜 이관 후 옛 경쟁 데이터 폐기 — 옛 3배↑ 43편(총 47편)·시청자 고민 105건 이관 및 대시보드 4번 탭 키워드·경쟁 허브 교체 완료 · 반영 위치: ✅ scripts/youtube-analytics-server.mjs, scripts/pillar2-competitor-hub.mjs
 - 반영된 결정 — 논의 «4채널 데이터 생명주기 · 중복 차단 · 보관 정리 기준 (2차 정비)» (2026-12-03, id 2026-12-03-data-lifecycle-and-dedup):
@@ -244,7 +245,7 @@
 - 스킬: 업로드 뒤 마무리(publish-wrapup)(`.agents/skills/publish-wrapup/SKILL.md`)
 - 정책·규칙: 예약·A/B·AI 표시 규칙(`knowledge/youtube-operations.md`)
 - 반영된 결정 — 논의 «💬 대화 결정 · 대화 결정: 결정은 바로 루프에 붙이고 확인 · 커뮤니티는 승인 없이 자동 작성·예약» (2026-12-04, id 2026-12-04-chat-decisions):
-  - [🟢 가동] ③ 커뮤니티 글 승인 없이 자동 작성·자동 예약 — 빈 후보는 AI 할 일로 표시, 예약 마무리 때 자동 작성·예약 · 반영 위치: ✅ .claude/skills/publish-wrapup/SKILL.md, .agents/skills/publish-wrapup/SKILL.md, knowledge/decisions/2026-11-24-community-posts-workflow.md, scripts/post-publish-pipeline.mjs
+  - [🟢 가동] ③ 커뮤니티 글 승인 없이 자동 작성·자동 예약 — 빈 후보는 AI 할 일로 표시, 예약 마무리 때 자동 작성·예약 · 반영 위치: ✅ .claude/skills/publish-wrapup/SKILL.md, .agents/skills/publish-wrapup/SKILL.md, knowledge/decisions/2026-11-24-community-posts-workflow.md, scripts/post-publish-pipeline.mjs · 검사 코드 ✅ scripts/tests/post-publish-pipeline.test.mjs
 - 반영된 결정 — 논의 «아침 브리핑 알림판 · 4채널 배관 · 새 키워드·경쟁 허브 탭 교체 (3차 정비)» (2026-12-03, id 2026-12-03-workflow-hub-tab-and-4ch-plumbing):
   - [🟢 가동] ⑤ 주간 자동 냉장 보관 (드라이브 연결·용량 검증 유지) — 매일 루프 주 1회(7일) 자동 냉장 보관(드라이브 연결·바이트 검증 안전장치 유지) 연결 완료 · 반영 위치: ✅ scripts/daily-loop.mjs, scripts/archive-cold-media.mjs
 - 그 밖의 관련 논의: 2026-12-03 채널 큰 키워드(네이버) → 배수 경쟁 수집 → 원본 폐기 · 7영역 AI 심층 분석 · 1:1 운영(반영됨, id 2026-12-03-naver-seed-to-deep-benchmark)
@@ -260,11 +261,11 @@
 - 스킬: 성과 정산(performance-settlement)(`.agents/skills/performance-settlement/SKILL.md`)
 - 정책·규칙: 스타일 실험 기록(`knowledge/style-experiments.md`), 규칙 세 층(`knowledge/rule-tiers.md`)
 - 반영된 결정 — 논의 «💬 대화 결정 · 대화 결정: 결정적 검사는 코드로 · 지도 운영 규칙도 같이» (2026-12-04, id 2026-12-04-deterministic-to-code):
-  - [🟢 가동] ④ 공개 뒤 예측 수정 막기 — 공개된 편 예측(hypothesis) 수정 커밋 차단 · 반영 위치: ✅ scripts/commit-guard.mjs
-  - [🟢 가동] ⑦ 쇼츠는 형식 칸으로만 — 쇼츠 판정은 형식 칸만, 길이 판정 재발 시험 · 반영 위치: ✅ scripts/tests/deterministic-guards-2026-12-04.test.mjs
+  - [🟢 가동] ④ 공개 뒤 예측 수정 막기 — 공개된 편 예측(hypothesis) 수정 커밋 차단 · 반영 위치: ✅ scripts/commit-guard.mjs · 검사 코드 ✅ scripts/tests/deterministic-guards-2026-12-04.test.mjs, scripts/tests/deterministic-guards-2026-12-04.test.mjs
+  - [🟢 가동] ⑦ 쇼츠는 형식 칸으로만 — 쇼츠 판정은 형식 칸만, 길이 판정 재발 시험 · 반영 위치: ✅ scripts/tests/deterministic-guards-2026-12-04.test.mjs · 검사 코드 ✅ scripts/tests/deterministic-guards-2026-12-04.test.mjs
 - 반영된 결정 — 논의 «성과 2축 자동 되먹임 · 경쟁 허브 3중 방어 · 옛 창고·도구 일괄 단일화 (4차 정비)» (2026-12-04, id 2026-12-04-outcome-feedback-and-full-unification):
-  - [🟢 가동] ① 성과 2축 4분류 자동 판정 (최근 90일 최고 ±20% 유동선 × 시청 지속) — 공개 7일 완료 23편 창고 기록 · 12/04 시청 지속 연결 수정 후 진짜 효자 4 · 주제는 먹힘(내용 보완) 1 · 부진 6 · 표본 보류 12 · 반영 위치: ✅ scripts/outcome-feedback.mjs, scripts/outcome-feedback.mjs
-  - [🟢 가동] ③ 경쟁 허브 3중 방어 (순위 1칸 하락 · 동반 침체 면제 · 60~90일/5배 복구) — 경쟁 허브 3중 방어(2연속 순위 1칸 하락 · 동반 침체 면제 · 60일/5배 복구) 3개 채널 반영 완료 · 반영 위치: ✅ scripts/outcome-feedback.mjs, scripts/outcome-feedback.mjs
+  - [🟢 가동] ① 성과 2축 4분류 자동 판정 (최근 90일 최고 ±20% 유동선 × 시청 지속) — 공개 7일 완료 23편 창고 기록 · 12/04 시청 지속 연결 수정 후 진짜 효자 4 · 주제는 먹힘(내용 보완) 1 · 부진 6 · 표본 보류 12 · 반영 위치: ✅ scripts/outcome-feedback.mjs, scripts/outcome-feedback.mjs · 검사 코드 ✅ scripts/tests/outcome-feedback.test.mjs
+  - [🟢 가동] ③ 경쟁 허브 3중 방어 (순위 1칸 하락 · 동반 침체 면제 · 60~90일/5배 복구) — 경쟁 허브 3중 방어(2연속 순위 1칸 하락 · 동반 침체 면제 · 60일/5배 복구) 3개 채널 반영 완료 · 반영 위치: ✅ scripts/outcome-feedback.mjs, scripts/outcome-feedback.mjs · 검사 코드 ✅ scripts/tests/outcome-feedback.test.mjs
 - 반영된 결정 — 논의 «아침 브리핑 알림판 · 4채널 배관 · 새 키워드·경쟁 허브 탭 교체 (3차 정비)» (2026-12-03, id 2026-12-03-workflow-hub-tab-and-4ch-plumbing):
   - [🟢 가동] ② 4채널 데이터 배관 (3채널 키워드 + 유튜브→영어블로그·커뮤니티 연계) — 기둥 1 3채널(유튜브2·가전2·영어2) 씨앗 채움 + 블로그 연결 + 유튜브→영어블로그·커뮤니티 후보 자동 등록 완료 · 반영 위치: ✅ scripts/pillar1-keywords.mjs, scripts/post-publish-pipeline.mjs
 - 반영된 결정 — 논의 «4채널 데이터 생명주기 · 중복 차단 · 보관 정리 기준 (2차 정비)» (2026-12-03, id 2026-12-03-data-lifecycle-and-dedup):
@@ -288,7 +289,7 @@
 - 도구: 네이버 월 검색량 조회(`scripts/blog/keyword-volume.mjs`), 옛 검색어 금융·개발 잡음 자동 차단(`scripts/blog/old-sc-queries.mjs`)
 - 정책·규칙: 블로그 운영 지침(`knowledge/playbooks/blog-operations.md`), 블로그 검색 노출 실증 자료집(SEO)(`knowledge/blog-seo-affiliate-research-2026-11-26.md`), 11/28 블로그 벤치마크 요약 (글쓰기 연결)(`data/blog/benchmarks/2026-11-28-summary.md`)
 - 반영된 결정 — 논의 «성과 2축 자동 되먹임 · 경쟁 허브 3중 방어 · 옛 창고·도구 일괄 단일화 (4차 정비)» (2026-12-04, id 2026-12-04-outcome-feedback-and-full-unification):
-  - [🟢 가동] ② 키워드 창고 성적 자동 기록 및 효자 집중 수확 모드 전환 — 기둥 1 키워드 창고 성적 자동 누적 가동 · 12/04 수정: EP19는 첫 7일 평균 시청 0%(빈 조회)라 효자 집중 수확에서 빠짐, 현재 수확 대상 0건 · 반영 위치: ✅ scripts/pillar1-keywords.mjs, scripts/outcome-feedback.mjs
+  - [🟢 가동] ② 키워드 창고 성적 자동 기록 및 효자 집중 수확 모드 전환 — 기둥 1 키워드 창고 성적 자동 누적 가동 · 12/04 수정: EP19는 첫 7일 평균 시청 0%(빈 조회)라 효자 집중 수확에서 빠짐, 현재 수확 대상 0건 · 반영 위치: ✅ scripts/pillar1-keywords.mjs, scripts/outcome-feedback.mjs · 검사 코드 ✅ scripts/tests/outcome-feedback.test.mjs
 - 반영된 결정 — 논의 «아침 브리핑 알림판 · 4채널 배관 · 새 키워드·경쟁 허브 탭 교체 (3차 정비)» (2026-12-03, id 2026-12-03-workflow-hub-tab-and-4ch-plumbing):
   - [🟢 가동] ① 아침 브리핑 알림판 (할 일 있을 때만 2~3줄, 정상이면 1줄) — 아침 브리핑 🗂️ 데이터 알림판(할 일 있을 때만 2~3줄 · 정상이면 1줄) 연결 완료 · 반영 위치: ✅ scripts/growth-rules.mjs, scripts/loop-health.mjs
   - [🟢 가동] ② 4채널 데이터 배관 (3채널 키워드 + 유튜브→영어블로그·커뮤니티 연계) — 기둥 1 3채널(유튜브2·가전2·영어2) 씨앗 채움 + 블로그 연결 + 유튜브→영어블로그·커뮤니티 후보 자동 등록 완료 · 반영 위치: ✅ scripts/pillar1-keywords.mjs, scripts/post-publish-pipeline.mjs
@@ -385,7 +386,7 @@
 - 도구: 네이버 월 검색량 조회(`scripts/blog/keyword-volume.mjs`)
 - 정책·규칙: 블로그 운영 지침(`knowledge/playbooks/blog-operations.md`)
 - 반영된 결정 — 논의 «성과 2축 자동 되먹임 · 경쟁 허브 3중 방어 · 옛 창고·도구 일괄 단일화 (4차 정비)» (2026-12-04, id 2026-12-04-outcome-feedback-and-full-unification):
-  - [🟢 가동] ② 키워드 창고 성적 자동 기록 및 효자 집중 수확 모드 전환 — 기둥 1 키워드 창고 성적 자동 누적 가동 · 12/04 수정: EP19는 첫 7일 평균 시청 0%(빈 조회)라 효자 집중 수확에서 빠짐, 현재 수확 대상 0건 · 반영 위치: ✅ scripts/pillar1-keywords.mjs, scripts/outcome-feedback.mjs
+  - [🟢 가동] ② 키워드 창고 성적 자동 기록 및 효자 집중 수확 모드 전환 — 기둥 1 키워드 창고 성적 자동 누적 가동 · 12/04 수정: EP19는 첫 7일 평균 시청 0%(빈 조회)라 효자 집중 수확에서 빠짐, 현재 수확 대상 0건 · 반영 위치: ✅ scripts/pillar1-keywords.mjs, scripts/outcome-feedback.mjs · 검사 코드 ✅ scripts/tests/outcome-feedback.test.mjs
 - 반영된 결정 — 논의 «아침 브리핑 알림판 · 4채널 배관 · 새 키워드·경쟁 허브 탭 교체 (3차 정비)» (2026-12-03, id 2026-12-03-workflow-hub-tab-and-4ch-plumbing):
   - [🟢 가동] ① 아침 브리핑 알림판 (할 일 있을 때만 2~3줄, 정상이면 1줄) — 아침 브리핑 🗂️ 데이터 알림판(할 일 있을 때만 2~3줄 · 정상이면 1줄) 연결 완료 · 반영 위치: ✅ scripts/growth-rules.mjs, scripts/loop-health.mjs
   - [🟢 가동] ② 4채널 데이터 배관 (3채널 키워드 + 유튜브→영어블로그·커뮤니티 연계) — 기둥 1 3채널(유튜브2·가전2·영어2) 씨앗 채움 + 블로그 연결 + 유튜브→영어블로그·커뮤니티 후보 자동 등록 완료 · 반영 위치: ✅ scripts/pillar1-keywords.mjs, scripts/post-publish-pipeline.mjs
@@ -458,7 +459,7 @@
 - 내보내는 데이터: 커뮤니티 독립 보관함(`data/youtube/community-posts.json`)
 - 정책·규칙: 커뮤니티 독립 운영안(`knowledge/decisions/2026-11-24-community-posts-workflow.md`)
 - 반영된 결정 — 논의 «💬 대화 결정 · 대화 결정: 결정은 바로 루프에 붙이고 확인 · 커뮤니티는 승인 없이 자동 작성·예약» (2026-12-04, id 2026-12-04-chat-decisions):
-  - [🟢 가동] ③ 커뮤니티 글 승인 없이 자동 작성·자동 예약 — 빈 후보는 AI 할 일로 표시, 예약 마무리 때 자동 작성·예약 · 반영 위치: ✅ .claude/skills/publish-wrapup/SKILL.md, .agents/skills/publish-wrapup/SKILL.md, knowledge/decisions/2026-11-24-community-posts-workflow.md, scripts/post-publish-pipeline.mjs
+  - [🟢 가동] ③ 커뮤니티 글 승인 없이 자동 작성·자동 예약 — 빈 후보는 AI 할 일로 표시, 예약 마무리 때 자동 작성·예약 · 반영 위치: ✅ .claude/skills/publish-wrapup/SKILL.md, .agents/skills/publish-wrapup/SKILL.md, knowledge/decisions/2026-11-24-community-posts-workflow.md, scripts/post-publish-pipeline.mjs · 검사 코드 ✅ scripts/tests/post-publish-pipeline.test.mjs
 - 반영된 결정 — 논의 «아침 브리핑 알림판 · 4채널 배관 · 새 키워드·경쟁 허브 탭 교체 (3차 정비)» (2026-12-03, id 2026-12-03-workflow-hub-tab-and-4ch-plumbing):
   - [🟢 가동] ① 아침 브리핑 알림판 (할 일 있을 때만 2~3줄, 정상이면 1줄) — 아침 브리핑 🗂️ 데이터 알림판(할 일 있을 때만 2~3줄 · 정상이면 1줄) 연결 완료 · 반영 위치: ✅ scripts/growth-rules.mjs, scripts/loop-health.mjs
   - [🟢 가동] ② 4채널 데이터 배관 (3채널 키워드 + 유튜브→영어블로그·커뮤니티 연계) — 기둥 1 3채널(유튜브2·가전2·영어2) 씨앗 채움 + 블로그 연결 + 유튜브→영어블로그·커뮤니티 후보 자동 등록 완료 · 반영 위치: ✅ scripts/pillar1-keywords.mjs, scripts/post-publish-pipeline.mjs
@@ -481,7 +482,7 @@
 - 정책·규칙: 커뮤니티 안전 가드(`knowledge/decisions/2026-11-24-community-posts-workflow.md`)
 - 점검 항목: 내부 번호(EP) 노출 차단 / 금지어·전문용어 차단 / 형식별 글자 수·이미지 파일 존재 확인 / 24시간 만료·중복 게시 방지 / AI 티 검사(slop-rewrite) 통과 뒤 approved: true
 - 반영된 결정 — 논의 «💬 대화 결정 · 대화 결정: 결정은 바로 루프에 붙이고 확인 · 커뮤니티는 승인 없이 자동 작성·예약» (2026-12-04, id 2026-12-04-chat-decisions):
-  - [🟢 가동] ③ 커뮤니티 글 승인 없이 자동 작성·자동 예약 — 빈 후보는 AI 할 일로 표시, 예약 마무리 때 자동 작성·예약 · 반영 위치: ✅ .claude/skills/publish-wrapup/SKILL.md, .agents/skills/publish-wrapup/SKILL.md, knowledge/decisions/2026-11-24-community-posts-workflow.md, scripts/post-publish-pipeline.mjs
+  - [🟢 가동] ③ 커뮤니티 글 승인 없이 자동 작성·자동 예약 — 빈 후보는 AI 할 일로 표시, 예약 마무리 때 자동 작성·예약 · 반영 위치: ✅ .claude/skills/publish-wrapup/SKILL.md, .agents/skills/publish-wrapup/SKILL.md, knowledge/decisions/2026-11-24-community-posts-workflow.md, scripts/post-publish-pipeline.mjs · 검사 코드 ✅ scripts/tests/post-publish-pipeline.test.mjs
 - 그 밖의 관련 논의: 2026-12-03 아침 브리핑 알림판 · 4채널 배관 · 새 키워드·경쟁 허브 탭 교체 (3차 정비)(반영됨, id 2026-12-03-workflow-hub-tab-and-4ch-plumbing) / 2026-12-03 4채널 데이터 생명주기 · 중복 차단 · 보관 정리 기준 (2차 정비)(반영됨, id 2026-12-03-data-lifecycle-and-dedup)
 - 루프 위치: 루프 «커뮤니티 루프» · 앞: C1 · 다음: C2
 
@@ -493,7 +494,7 @@
 - 도구: 스튜디오 자동 게시(`scripts/post-publish-pipeline.mjs`)
 - 정책·규칙: 4주 시험 정산 기준(`knowledge/decisions/2026-11-24-community-posts-workflow.md`)
 - 반영된 결정 — 논의 «💬 대화 결정 · 대화 결정: 결정은 바로 루프에 붙이고 확인 · 커뮤니티는 승인 없이 자동 작성·예약» (2026-12-04, id 2026-12-04-chat-decisions):
-  - [🟢 가동] ③ 커뮤니티 글 승인 없이 자동 작성·자동 예약 — 빈 후보는 AI 할 일로 표시, 예약 마무리 때 자동 작성·예약 · 반영 위치: ✅ .claude/skills/publish-wrapup/SKILL.md, .agents/skills/publish-wrapup/SKILL.md, knowledge/decisions/2026-11-24-community-posts-workflow.md, scripts/post-publish-pipeline.mjs
+  - [🟢 가동] ③ 커뮤니티 글 승인 없이 자동 작성·자동 예약 — 빈 후보는 AI 할 일로 표시, 예약 마무리 때 자동 작성·예약 · 반영 위치: ✅ .claude/skills/publish-wrapup/SKILL.md, .agents/skills/publish-wrapup/SKILL.md, knowledge/decisions/2026-11-24-community-posts-workflow.md, scripts/post-publish-pipeline.mjs · 검사 코드 ✅ scripts/tests/post-publish-pipeline.test.mjs
 - 반영된 결정 — 논의 «아침 브리핑 알림판 · 4채널 배관 · 새 키워드·경쟁 허브 탭 교체 (3차 정비)» (2026-12-03, id 2026-12-03-workflow-hub-tab-and-4ch-plumbing):
   - [🟢 가동] ② 4채널 데이터 배관 (3채널 키워드 + 유튜브→영어블로그·커뮤니티 연계) — 기둥 1 3채널(유튜브2·가전2·영어2) 씨앗 채움 + 블로그 연결 + 유튜브→영어블로그·커뮤니티 후보 자동 등록 완료 · 반영 위치: ✅ scripts/pillar1-keywords.mjs, scripts/post-publish-pipeline.mjs
 - 반영된 결정 — 논의 «4채널 데이터 생명주기 · 중복 차단 · 보관 정리 기준 (2차 정비)» (2026-12-03, id 2026-12-03-data-lifecycle-and-dedup):
@@ -515,16 +516,17 @@
 - 정책·규칙: 공통 운영 지도 (190줄 상한)(`AGENTS.md`), 지식 전체 목차(`knowledge/index.md`)
 - 점검 항목: 공통 규칙 문서 190줄·22KB·실수 정원 10개 상한(AGENTS.md) / 스킬 260줄 이하·두 AI 사본 일치(.agents/.claude) / 지식 문서 깨진 링크·목차에서 빠진 핵심 문서 0건(knowledge) / 가짜 성과 숫자·과장 완료 표현 저장 차단 / 14일 주기 위키 정리 도래 확인 / 큰 구조 변경 전 논의 과정(discussions.json) 먼저 올리고 합의 후 반영 / 반영됨(applied) 논의의 전체 지도 자동 전파 누락 여부 점검
 - 반영된 결정 — 논의 «💬 대화 결정 · 대화 결정: 결정적 검사는 코드로 · 지도 운영 규칙도 같이» (2026-12-04, id 2026-12-04-deterministic-to-code):
-  - [🟢 가동] ① 원칙: 결정적 검사는 코드로 — 공통 운영 지도에 원칙 추가 · 반영 위치: ✅ AGENTS.md
-  - [🟢 가동] ② 담으면 안 되는 파일 막기 — 비밀·참고자료·새 미디어·10MB 넘는 새 파일 커밋 차단 · 반영 위치: ✅ scripts/commit-guard.mjs
-  - [🟢 가동] ③ 전부 담기·검사 건너뛰기·강제 푸시 막기 — 전부 담기·검사 건너뛰기·강제 푸시 차단(클로드·제미나이 공용 훅) · 반영 위치: ✅ scripts/production-gate.mjs, .agents/hooks.json, .claude/settings.json
-  - [🟢 가동] ⑥ 루프 연결 근거 확인 — 루프 사이 연결마다 근거를 적고 시험이 확인 · 반영 위치: ✅ scripts/workflow-map.mjs, scripts/tests/workflow-map.test.mjs
-  - [🟢 가동] ⑧ 지도는 늘 최신 — 지도는 열 때 최신 데이터로, 열어 둔 화면은 바뀌면 새로 보기 띠 · 반영 위치: ✅ scripts/youtube-analytics-server.mjs, scripts/workflow-map.mjs
+  - [🟢 가동] ① 원칙: 결정적 검사는 코드로 — 공통 운영 지도에 원칙 추가 · 반영 위치: ✅ AGENTS.md · 검사 코드 ✅ scripts/tests/workflow-map.test.mjs
+  - [🟢 가동] ② 담으면 안 되는 파일 막기 — 비밀·참고자료·새 미디어·10MB 넘는 새 파일 커밋 차단 · 반영 위치: ✅ scripts/commit-guard.mjs · 검사 코드 ✅ scripts/tests/deterministic-guards-2026-12-04.test.mjs
+  - [🟢 가동] ③ 전부 담기·검사 건너뛰기·강제 푸시 막기 — 전부 담기·검사 건너뛰기·강제 푸시 차단(클로드·제미나이 공용 훅) · 반영 위치: ✅ scripts/production-gate.mjs, .agents/hooks.json, .claude/settings.json · 검사 코드 ✅ scripts/tests/deterministic-guards-2026-12-04.test.mjs, scripts/tests/deterministic-guards-2026-12-04.test.mjs
+  - [🟢 가동] ⑥ 루프 연결 근거 확인 — 루프 사이 연결마다 근거를 적고 시험이 확인 · 반영 위치: ✅ scripts/workflow-map.mjs, scripts/tests/workflow-map.test.mjs · 검사 코드 ✅ scripts/tests/workflow-map.test.mjs
+  - [🟢 가동] ⑧ 지도는 늘 최신 — 지도는 열 때 최신 데이터로, 열어 둔 화면은 바뀌면 새로 보기 띠 · 반영 위치: ✅ scripts/youtube-analytics-server.mjs, scripts/workflow-map.mjs · 검사 코드 ✅ scripts/tests/workflow-map.test.mjs
 - 반영된 결정 — 논의 «💬 대화 결정 · 대화 결정: 결정은 바로 루프에 붙이고 확인 · 커뮤니티는 승인 없이 자동 작성·예약» (2026-12-04, id 2026-12-04-chat-decisions):
-  - [🟢 가동] ① 결정마다 붙은 곳을 적고 지도가 매번 확인 — 지도가 결정마다 붙은 곳을 확인(확인됨·빠짐·위치 미기록 수를 AI 진입점 맨 위에 표시) · 반영 위치: ✅ scripts/workflow-map.mjs, AGENTS.md
-  - [🟢 가동] ② 대화로 정한 결정도 같은 기록에(💬 대화 결정) — 대화 결정은 source: chat으로 같은 기록에 올림 · 반영 위치: ✅ scripts/workflow-map.mjs, AGENTS.md
+  - [🟢 가동] ④ 논의가 끝나면 결정적 검사 코드도 같이(없으면 커밋 막힘) — 12/04 이후 반영 결정은 항목마다 검사 코드(check.by) 또는 판단 이유(why)를 적고, 없으면 지도에 빠짐으로 뜨고 논의 기록 커밋이 막힌다 · 반영 위치: ✅ scripts/workflow-map.mjs, scripts/commit-guard.mjs, AGENTS.md · 검사 코드 ✅ scripts/tests/workflow-map.test.mjs, scripts/tests/deterministic-guards-2026-12-04.test.mjs
+  - [🟢 가동] ① 결정마다 붙은 곳을 적고 지도가 매번 확인 — 지도가 결정마다 붙은 곳을 확인(확인됨·빠짐·위치 미기록 수를 AI 진입점 맨 위에 표시) · 반영 위치: ✅ scripts/workflow-map.mjs, AGENTS.md · 검사 코드 ✅ scripts/tests/workflow-map.test.mjs
+  - [🟢 가동] ② 대화로 정한 결정도 같은 기록에(💬 대화 결정) — 대화 결정은 source: chat으로 같은 기록에 올림 · 반영 위치: ✅ scripts/workflow-map.mjs, AGENTS.md · 검사 코드 ✅ scripts/tests/workflow-map.test.mjs
 - 반영된 결정 — 논의 «성과 2축 자동 되먹임 · 경쟁 허브 3중 방어 · 옛 창고·도구 일괄 단일화 (4차 정비)» (2026-12-04, id 2026-12-04-outcome-feedback-and-full-unification):
-  - [🟢 가동] ④ 옛 경쟁·키워드 데이터 및 안 쓰는 옛 도구 20건 일괄 청소 단일화 — 안 쓰는 옛 도구 20건 + 옛 수집기 7건 + 옛 경쟁/키워드 창고 일괄 청소 및 단일화 완료 · 반영 위치: ✅ scripts/next-episode-input.mjs, scripts/daily-loop.mjs
+  - [🟢 가동] ④ 옛 경쟁·키워드 데이터 및 안 쓰는 옛 도구 20건 일괄 청소 단일화 — 안 쓰는 옛 도구 20건 + 옛 수집기 7건 + 옛 경쟁/키워드 창고 일괄 청소 및 단일화 완료 · 반영 위치: ✅ scripts/next-episode-input.mjs, scripts/daily-loop.mjs · 판단 항목: 한 번 하고 끝나는 청소 작업. 지운 도구를 다시 부르면 npm test의 불러오기 실패와 깨진 링크 검사가 이미 잡는다
 - 반영된 결정 — 논의 «아침 브리핑 알림판 · 4채널 배관 · 새 키워드·경쟁 허브 탭 교체 (3차 정비)» (2026-12-03, id 2026-12-03-workflow-hub-tab-and-4ch-plumbing):
   - [🟢 가동] ① 아침 브리핑 알림판 (할 일 있을 때만 2~3줄, 정상이면 1줄) — 아침 브리핑 🗂️ 데이터 알림판(할 일 있을 때만 2~3줄 · 정상이면 1줄) 연결 완료 · 반영 위치: ✅ scripts/growth-rules.mjs, scripts/loop-health.mjs
   - [🟢 가동] ④ 대시보드 4번 탭 교체(새 허브) + 핵심 알짜 이관 후 옛 경쟁 데이터 폐기 — 옛 3배↑ 43편(총 47편)·시청자 고민 105건 이관 및 대시보드 4번 탭 키워드·경쟁 허브 교체 완료 · 반영 위치: ✅ scripts/youtube-analytics-server.mjs, scripts/pillar2-competitor-hub.mjs
@@ -587,7 +589,7 @@
 | 🔴 고장: 어젯밤 매일 루프의 기둥 2 경쟁 채널 수집(pillar2Hub) 실패 — 파일·폴더를 다른 프로그램이 잡고 있어 지우거나 옮기지 못함 | 새 기둥 2 · 경쟁 허브 대장(`data/youtube/competitor-hub-v2/ledger.json`) | 매일(14일 넘으면 오래됨) · 5시간 전 | Y1, 매일 루프 기둥 2 경쟁 채널 수집(pillar2Hub) | 단계 Y1, Y2 / 코드 매일 자동 루프(daily-loop.mjs), 🙋 조사탭 결과 가져오기(대표님 손작업, 아침 하루 1회 · npm run studio-import)(import-studio-research.mjs), 루프·위생 화재경보기(loop-health.mjs), 다음 기획 입력 생성(next-episode-input.mjs) / 문서 references/01-topic-and-data.md | - |
 | 🟢 정상: 95일 전부터 비어 있음 — 아직 쓰는지 확인 | 통한 요소 누적(기획 요약용)(`data/youtube/success-patterns.json`) | "통함" 판정이 날 때만 · 95일 전 | Y6, 매일 루프 유튜브 성과 동기화 · 7일 판정(sync) | 단계 Y1 / 코드 루프·위생 화재경보기(loop-health.mjs), 다음 기획 입력 생성(next-episode-input.mjs), 통한 요소 기록(success-patterns.mjs), test-client-syntax.mjs / 문서 knowledge/youtube-operations.md, references/01-topic-and-data.md 외 6 | 기획 입력(자동) — 2026-11-12 기준 0개. 표본이 작아 판정이 대부분 보류라서 생긴 정직한 빈칸이다. 개수가 다음 기획 입력 1절에 나온다 |
 | 🟢 정상 | 채널 영상 목록(`data/youtube/catalog.json`) | 매일 · 22시간 전 | Y5, 매일 루프 유튜브 성과 동기화 · 7일 판정(sync) | 단계 Y1, E1 / 코드 형식별 기준선 계산(baseline.mjs), 소재·단어 중복 검사(check-sameness.mjs), growth-check.mjs, 루프·위생 화재경보기(loop-health.mjs) 외 11 / 문서 AGENTS.md, knowledge/index.md 외 6 | 자동 결정 — 공개 7일 성적 판정·2축 되먹임의 원천. 충분히 쓰임 |
-| 🔴 고장: 어젯밤 매일 루프의 기둥 2 경쟁 채널 수집(pillar2Hub) 실패 — 파일·폴더를 다른 프로그램이 잡고 있어 지우거나 옮기지 못함 | 시청자 댓글 고민(`data/youtube/competitor-hub-v2/audience-needs.json`) | 새 경쟁 영상이 들어올 때 · 22시간 전 | 매일 루프 기둥 2 경쟁 채널 수집(pillar2Hub) | 단계 Y1, Y2, C1 / 코드 다음 기획 입력 생성(next-episode-input.mjs) / 문서 references/01-topic-and-data.md, references/03-script-and-narration.md 외 3 | - |
+| 🔴 고장: 어젯밤 매일 루프의 기둥 2 경쟁 채널 수집(pillar2Hub) 실패 — 파일·폴더를 다른 프로그램이 잡고 있어 지우거나 옮기지 못함 | 시청자 댓글 고민(`data/youtube/competitor-hub-v2/audience-needs.json`) | 새 경쟁 영상이 들어올 때 · 23시간 전 | 매일 루프 기둥 2 경쟁 채널 수집(pillar2Hub) | 단계 Y1, Y2, C1 / 코드 다음 기획 입력 생성(next-episode-input.mjs) / 문서 references/01-topic-and-data.md, references/03-script-and-narration.md 외 3 | - |
 | 🟢 정상 | 이웃 채널 사례 출처(`data/youtube/packaging-case-sources.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 22시간 전 | - | 단계 Y1 / 코드 사례집 자동 수집(collect-packaging-cases.mjs) | 운영 — 3060 이웃 분야 개인·팀 유튜버 채널 목록(한국 15 + 해외 5, 75:25 비율)과 마지막 스캔 시각·영구 실패 쿨다운 기록(방송국·언론·음원·영화사·게임 제외) |
 | 🟢 정상 | 영어 블로그 구글 실측(`data/blog/english-search-console.json`) | 매일 · 22시간 전 | B4, E3, 매일 루프 영어 블로그 구글 실측(englishSearchConsole) | 단계 Y1, E1 | - |
 | 🟢 정상 | 선택 소재 등록(`data/youtube/idea-board-history.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 4일 전 | Y2 | 단계 Y2 / 코드 소재·단어 중복 검사(check-sameness.mjs), 다음 기획 입력 생성(next-episode-input.mjs), 대시보드 서버 켜기(youtube-analytics-server.mjs) / 문서 playbooks/2026-11-25-listen-longform-design.md, playbooks/comparison-sheet-playbook.md 외 5 | 기획 입력(자동) — 같은 소재를 다시 고르지 않게 막는 목록. 다음 기획 입력 21절과 시트 반복 검사(`topicOverlapWarnings`)가 최근 15편 기출 영어 단어 중복을 비차단 경고로 알린다(2026-12-01 연결) |
@@ -605,7 +607,7 @@
 | 🟢 정상 | 옛 서치 콘솔 검색어(`data/blog/sources`) | 정해 두지 않음(일이 있을 때만 바뀜) · 9일 전 | - | 단계 B1 / 코드 금지어·링크·AI 티·출처 검사(check-post.mjs), 옛 검색어 금융·개발 잡음 자동 차단(old-sc-queries.mjs), 블로거 발행(Blogger API)(publish-post.mjs), 독자 눈 검수(reader-review.mjs) 외 4 / 문서 playbooks/blog-operations.md | - |
 | 🟢 정상 | 구글 색인·노출 실측(`data/blog/search-console.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 5시간 전 | B4 | 단계 B1 / 코드 브리핑 상태 요약(blog-status.mjs), 구글 서치 콘솔 수집 (가전·영어)(search-console.mjs) / 문서 playbooks/blog-operations.md | - |
 | 🟢 정상 | 기존 발행 글 목록(`data/blog/tech-posts.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 1시간 전 | B3 | 단계 B1, B2, B2_REVIEW, B4 / 코드 구글 드라이브 2단 냉장 보관(archive-cold-media.mjs), 브리핑 상태 요약(blog-status.mjs), 멈춤 상태 저장(blog-store.mjs), 구글 서치 콘솔 수집 (가전·영어)(search-console.mjs) / 문서 playbooks/blog-operations.md | - |
-| 🟢 정상 | 블로그 초안 보관(`data/blog/drafts`) | 정해 두지 않음(일이 있을 때만 바뀜) · 28시간 전 | B2 | 단계 B2_REVIEW / 코드 구글 드라이브 2단 냉장 보관(archive-cold-media.mjs), 무인 발행 실행기(tech-run.mjs), 초안 작성(write-tech-post.mjs) | - |
+| 🟢 정상 | 블로그 초안 보관(`data/blog/drafts`) | 정해 두지 않음(일이 있을 때만 바뀜) · 29시간 전 | B2 | 단계 B2_REVIEW / 코드 구글 드라이브 2단 냉장 보관(archive-cold-media.mjs), 무인 발행 실행기(tech-run.mjs), 초안 작성(write-tech-post.mjs) | - |
 | 🟢 정상 | 3연속 실패 시 멈춤 기록(`data/blog/tech-paused.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 1시간 전 | B2_REVIEW, B4_REVIEW | 단계 B3 / 코드 브리핑 상태 요약(blog-status.mjs), 멈춤 상태 저장(blog-store.mjs) / 문서 playbooks/blog-operations.md | - |
 | 🟢 정상 | 실행 결과 이력(`data/blog/tech-runs.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 1시간 전 | B3 | 단계 B4_REVIEW / 코드 브리핑 상태 요약(blog-status.mjs), 멈춤 상태 저장(blog-store.mjs) | - |
 | 🟢 정상 | 블로그 계정·ID 정보(`data/blog/blogs.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 3일 전 | - | 단계 B3, E3 / 코드 브리핑 상태 요약(blog-status.mjs), 무인 발행 실행기(tech-run.mjs) | - |
@@ -613,9 +615,9 @@
 | 🟢 정상 | 서치 콘솔·애드센스·쿠팡 점검표(`data/blog/signal-checks.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 3시간 전 | - | 단계 B4_REVIEW / 코드 브리핑 상태 요약(blog-status.mjs) / 문서 playbooks/blog-operations.md | - |
 | 🟢 정상 | 영어 블로그 초안 보관(`data/blog/english-drafts`) | 정해 두지 않음(일이 있을 때만 바뀜) · 3일 전 | E1, E2 | 단계 E2, E2_REVIEW, E3 / 코드 구글 드라이브 2단 냉장 보관(archive-cold-media.mjs) | - |
 | 🟢 정상 | 영어 블로그 글 목록·자동 후보(`data/blog/english-posts.json`) | 공개 30일 안 롱폼이 새로 생길 때(복습 글 후보) · 22시간 전 | E3, 매일 루프 공개 뒤 자동 정리 · 재생목록·고정 댓글·커뮤니티 게시·후보 등록(postPublish) | 단계 E1, E2 / 코드 구글 드라이브 2단 냉장 보관(archive-cold-media.mjs), 구글 서치 콘솔 수집 (가전·영어)(search-console.mjs), 루프·위생 화재경보기(loop-health.mjs) | - |
-| 🟢 정상 | 커뮤니티 독립 보관함(`data/youtube/community-posts.json`) | 후보·게시가 생길 때 · 1시간 전 | C1, C1_REVIEW, C2, 매일 루프 공개 뒤 자동 정리 · 재생목록·고정 댓글·커뮤니티 게시·후보 등록(postPublish) | 단계 C1_REVIEW, C2 / 코드 루프·위생 화재경보기(loop-health.mjs), 다음 기획 입력 생성(next-episode-input.mjs) / 문서 publish-wrapup/SKILL.md | 자동 결정 — 2026-11-24 신설. 영상 업로드 폴더와 분리된 주 2~3회 퀴즈·이미지 투표·텍스트 설문·이미지 게시물 보관함(`approved: true` 승인 건만 자동 게시) |
+| 🟢 정상 | 커뮤니티 독립 보관함(`data/youtube/community-posts.json`) | 후보·게시가 생길 때 · 2시간 전 | C1, C1_REVIEW, C2, 매일 루프 공개 뒤 자동 정리 · 재생목록·고정 댓글·커뮤니티 게시·후보 등록(postPublish) | 단계 C1_REVIEW, C2 / 코드 루프·위생 화재경보기(loop-health.mjs), 다음 기획 입력 생성(next-episode-input.mjs) / 문서 publish-wrapup/SKILL.md | 자동 결정 — 2026-11-24 신설. 영상 업로드 폴더와 분리된 주 2~3회 퀴즈·이미지 투표·텍스트 설문·이미지 게시물 보관함(`approved: true` 승인 건만 자동 게시) |
 | 🟢 정상 | 전체 연결 지도 허브(`knowledge/workflow-map/README.md`) | 매일 · 방금 | S_REVIEW, 매일 루프 연결 지도 갱신(workflowMap) | 문서 knowledge/index.md | - |
 | 🟢 정상 | 마지막 위키 정리일(`knowledge/wiki-maintenance-state.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 7일 전 | - | 단계 S_REVIEW / 코드 저장 전 안전 검사(commit-guard.mjs), 지식·스킬 거버넌스 검사(lint-knowledge.mjs) / 문서 wiki-maintenance/SKILL.md | - |
 | 🟢 정상 | 데이터 소비 지도(`knowledge/data-consumption-map.md`) | 정해 두지 않음(일이 있을 때만 바뀜) · 5시간 전 | - | 단계 S_REVIEW / 코드 매일 자동 루프(daily-loop.mjs), 다음 기획 입력 생성(next-episode-input.mjs), 대시보드 서버 켜기(youtube-analytics-server.mjs) / 문서 knowledge/index.md, knowledge/youtube-operations.md 외 2 | - |
-| 🟢 정상 | 설계 논의 과정 기록(`knowledge/workflow-map/discussions.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 방금 | - | 단계 S_REVIEW / 코드 대시보드 서버 켜기(youtube-analytics-server.mjs) / 문서 AGENTS.md | - |
+| 🟢 정상 | 설계 논의 과정 기록(`knowledge/workflow-map/discussions.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 방금 | - | 단계 S_REVIEW / 코드 저장 전 안전 검사(commit-guard.mjs), 대시보드 서버 켜기(youtube-analytics-server.mjs) / 문서 AGENTS.md | - |
 

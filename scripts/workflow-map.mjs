@@ -1193,11 +1193,34 @@ export function collectAppliedDiscussionUpdates(discussions = []) {
  * 지도를 만들 때마다 그 파일에 그 글이 있는지 본다. 없으면 missing, 위치를 안 적었으면 unverified.
  * readText(path)는 저장소 기준 상대 경로를 받아 글을 돌려준다(없으면 빈 문자열).
  */
+// 2026-12-04 사용자: 논의가 끝나면 결정적 검사(코드·시험)도 같이 만들어져야 한다.
+// 이 날짜 이후 반영된 결정은 항목마다 check를 적는다:
+//   {deterministic: true, by: [{path, has}]}  → 기계가 가릴 수 있는 결정. by의 파일(시험·검사 코드)에 has 글이 있어야 반영 완료.
+//   {deterministic: false, why: '…'}         → 사람 판단·취향이라 코드로 못 가리는 결정(이유 필수).
+// check가 없거나, 결정적인데 검사 코드가 없으면 "빠짐"으로 그 단계에 AI 할 일이 뜨고, 커밋 검사도 막는다.
+export const DECISION_CHECK_SINCE = '2026-12-04';
+export function checkDecisionTest(meta, readText) {
+  const c = meta?.check;
+  if (!c || typeof c !== 'object') return {ok: false, text: '결정적 검사 여부 미기록(check: 검사 코드 또는 판단 이유)'};
+  if (c.deterministic === false) {
+    return String(c.why || '').trim() ? {ok: true, kind: 'judgment', text: `판단 항목: ${c.why}`} : {ok: false, text: '판단 항목인데 이유(why) 없음'};
+  }
+  const by = Array.isArray(c.by) ? c.by.filter((w) => w?.path) : [];
+  if (!by.length) return {ok: false, text: '결정적 검사 코드(check.by) 없음 — 시험이나 검사 코드를 만들고 적는다'};
+  const bad = by.filter((w) => {
+    const text = readText(w.path);
+    return !text || (w.has && !text.includes(w.has));
+  });
+  if (bad.length) return {ok: false, text: bad.map((w) => `검사 코드 없음: ${w.path}${w.has ? `에 "${w.has}"` : ''}`).join(' / ')};
+  return {ok: true, kind: 'code', text: `검사 코드 ✅ ${by.map((w) => w.path).join(', ')}`};
+}
+
 export function checkDecisionWiring(discussions = [], readText = () => '') {
   const missing = [];
   const unverified = [];
   const status = new Map(); // `${discussionId}::${itemId}` → {wiring, text}
   let verified = 0;
+  const checks = {code: 0, judgment: 0, missing: []};
   for (const d of Array.isArray(discussions) ? discussions : []) {
     if (!d || d.status !== 'applied') continue;
     const labels = new Map((Array.isArray(d.linkItems) ? d.linkItems : []).map((it) => [it.id, it.label]));
@@ -1224,9 +1247,23 @@ export function checkDecisionWiring(discussions = [], readText = () => '') {
         verified += 1;
         status.set(key, {wiring: 'ok', text: `✅ ${wiredIn.map((w) => w.path).join(', ')}`});
       }
+      // 결정적 검사 확인(DECISION_CHECK_SINCE 이후 결정만)
+      if (String(d.date || '') >= DECISION_CHECK_SINCE) {
+        const t = checkDecisionTest(meta, readText);
+        const cur = status.get(key);
+        if (t.ok) {
+          checks[t.kind] += 1;
+          status.set(key, {...cur, text: `${cur.text} · ${t.text}`});
+        } else {
+          checks.missing.push({discussionId: d.id, itemId, label, text: t.text, stages: stagesOf(itemId)});
+          if (cur.wiring === 'ok') verified -= 1;
+          missing.push({discussionId: d.id, itemId, label, path: 'knowledge/workflow-map/discussions.json', has: `check(${t.text})`, stages: stagesOf(itemId)});
+          status.set(key, {wiring: 'missing', text: `${cur.text} · ❌ ${t.text}`});
+        }
+      }
     }
   }
-  return {verified, missing, unverified, status};
+  return {verified, missing, unverified, status, checks};
 }
 
 /**
@@ -2197,6 +2234,7 @@ export function renderAiSummary(state) {
     '> 여기 적힌 경로로 바로 가서 고치고, 다른 문서를 뒤지지 않는다. 고친 뒤 `npm run workflow-map`으로 이 파일을 다시 만들어 확인한다. 정책·규칙은 각 단계의 "정책·규칙"과 "반영된 결정"에 있다.',
     `> 작업 단계 ${c.stagesTotal}개: 정상 ${c.stagesOk} · 점검 필요 ${c.stagesStale} · 대표님 확인 대기 ${c.stagesWaiting ?? 0} · 고장 ${c.stagesBroken} / 데이터 파일 ${model.counts.files}개 / 매일 루프 ${model.counts.loopSteps}단계(마지막 실행 ${model.loop.ageText || '기록 없음'}, 실패 ${model.counts.loopFailed})`,
     `> 결정 반영 확인: 확인됨 ${state.decisionWiring?.verified ?? 0} · ❌ 빠짐 ${state.decisionWiring?.missing?.length ?? 0} · 반영 위치 미기록 ${state.decisionWiring?.unverified?.length ?? 0} (결정마다 discussions.json appliedItems.wiredIn = [{path, has}]에 붙은 곳을 적으면 지도가 매번 확인한다)`,
+    `> 결정적 검사: 검사 코드 확인 ${state.decisionWiring?.checks?.code ?? 0} · 판단 항목 ${state.decisionWiring?.checks?.judgment ?? 0} · ❌ 검사 없음 ${state.decisionWiring?.checks?.missing?.length ?? 0} (${DECISION_CHECK_SINCE} 이후 결정은 항목마다 check = {deterministic: true, by: [{path, has}]} 또는 {deterministic: false, why}. 결정적이면 시험·검사 코드까지 만들어야 반영 완료)`,
     '',
     '## 지금 고칠 곳',
     '',

@@ -182,3 +182,27 @@ test('evaluateTwoAxisOutcome: 롱폼은 길이 대비 시청 비율로 보고, �
   assert.equal(shorts.retention.metric, 'stayedToWatch');
   assert.equal(shorts.category, 'true_winner');
 });
+
+test('applyOutcomeFeedbackToPillar1: 공개 7일 성적을 키워드 창고 주제에 붙이고, 효자 수확 영상만 수확 목록에 올린다', async () => {
+  const {mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync} = await import('node:fs');
+  const {tmpdir} = await import('node:os');
+  const {join} = await import('node:path');
+  const {applyOutcomeFeedbackToPillar1} = await import('../pillar1-keywords.mjs');
+  const dir = mkdtempSync(join(tmpdir(), 'p1-'));
+  try {
+    mkdirSync(join(dir, 'data', 'keywords'), {recursive: true});
+    writeFileSync(join(dir, 'data', 'keywords', 'pillar1-keywords.json'), JSON.stringify({seeds: [{seed: '영어 듣기'}, {seed: '발음'}]}));
+    const result = await applyOutcomeFeedbackToPillar1(dir, {evaluated: [
+      {recorded: true, videoId: 'v1', label: 'EP1', topic: '영어 듣기 연습', views7d: 300, ratio: 4, category: 'superstar_harvest', harvestMode: true},
+      {recorded: true, videoId: 'v2', label: 'EP2', topic: '빈 조회', views7d: 200, ratio: 3, category: 'topic_ok', harvestMode: false},
+      {recorded: false, videoId: 'v3', topic: '발음'},
+    ]}, new Date('2026-12-04T00:00:00Z'));
+    assert.equal(result.recordedCount, 2, '기록 안 된(7일 미완) 영상은 빠진다');
+    assert.deepEqual(result.harvestKeywords.map((h) => h.videoId), ['v1'], '수확은 harvestMode인 영상만');
+    const store = JSON.parse(readFileSync(join(dir, 'data', 'keywords', 'pillar1-keywords.json'), 'utf8'));
+    assert.equal(store.seeds.find((s) => s.seed === '영어 듣기').ourOutcome.videoId, 'v1', '주제가 겹치는 키워드에 우리 성적이 붙는다');
+    assert.equal(store.seeds.find((s) => s.seed === '발음').ourOutcome, undefined);
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
+});

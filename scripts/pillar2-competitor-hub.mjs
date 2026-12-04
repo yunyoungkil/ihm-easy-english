@@ -19,7 +19,9 @@ export const HUB_DIR_REL = path.posix.join('data', 'youtube', 'competitor-hub-v2
 export const LEDGER_REL = path.posix.join(HUB_DIR_REL, 'ledger.json');
 export const ITEMS_DIR_REL = path.posix.join(HUB_DIR_REL, 'items');
 export const AUDIENCE_NEEDS_REL = path.posix.join(HUB_DIR_REL, 'audience-needs.json');
-const ANALYSIS_MODELS = ['gemini-4-hydrogen-high', 'gemini-4-neon-high'];
+// 분석은 설계가 아니라 정해진 틀 채우기라 가벼운 단계로 충분하다(2026-12-04 사용자 확정).
+// 남의 영상 자막·댓글을 무료 API(구글 학습 사용)로 보내지 않는다. Hydrogen 한도가 없으면 Sonnet 5.5 Low로 넘긴다.
+export const ANALYSIS_MODELS = ['gemini-4-hydrogen-low', 'claude-sonnet-5-5-low'];
 const COMMENT_TARGET_MAX = 250; // allow-literal: 결정문 7번 인기순 200~300개 상한
 const SHORT_MAX_SECONDS = 180; // allow-literal: 유튜브 쇼츠 길이 기준(초)
 const QUOTE_MAX_CHARS = 160; // allow-literal: 짧은 인용 1~2줄 보존 상한
@@ -402,6 +404,7 @@ async function analyzeThreeChunks({video, transcriptText, keptComments, agyExe, 
   const cmtPath = path.join(tmpDir, 'comments.json');
   const {pkgPrompt, narPrompt, cmtPrompt} = buildHubAnalysisPrompts({video, transcriptText, keptComments});
 
+  const usedModels = new Set();
   const runChunk = async (prompt, outPath) => {
     const res = await runGeminiCli({
       entry: agyExe,
@@ -413,6 +416,7 @@ async function analyzeThreeChunks({video, transcriptText, keptComments, agyExe, 
       timeoutMs: 240_000,
     });
     if (!res.ok) throw new Error(res.error);
+    usedModels.add(res.model);
     return JSON.parse(await readFile(outPath, 'utf8'));
   };
 
@@ -426,7 +430,7 @@ async function analyzeThreeChunks({video, transcriptText, keptComments, agyExe, 
   const failed = settled.find((s) => s.status === 'rejected');
   if (failed) throw failed.reason;
   const [packaging, narration, comments] = settled.map((s) => s.value);
-  return {packaging, narration, comments};
+  return {packaging, narration, comments, analysisModels: [...usedModels]};
 }
 
 async function readLedger(ledgerPath) {
@@ -1049,6 +1053,7 @@ export async function runPillar2Hub({
         videoId: cand.videoId,
         matchedKeyword: cand.matchedKeyword,
         sourceTag: cand.sourceTag,
+        analysisModels: rawAnalysis.analysisModels || [],
         collectedVia: collectedViaFromTags([cand.sourceTag]),
         ...(cand.studioFoldsHint != null ? {studioFoldsHint: cand.studioFoldsHint} : {}),
         format: cand.format,

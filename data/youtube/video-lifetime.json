@@ -2234,13 +2234,13 @@
       }
     },
     "a4E6XlTbTW0": {
-      "fetchedAt": "2026-11-20T16:10:06.722Z",
+      "fetchedAt": "2026-12-05T16:06:56.189Z",
       "startDate": "2026-06-21",
-      "endDate": "2026-11-19",
-      "views": 0,
-      "averageViewPercentage": 0,
-      "averageViewDuration": 0,
-      "subscribersGained": 0,
+      "endDate": "2026-12-04",
+      "views": 13,
+      "averageViewPercentage": 21.16,
+      "averageViewDuration": 105,
+      "subscribersGained": 1,
       "first7d": {
         "startDate": "2026-11-19",
         "endDate": "2026-11-25",
@@ -2342,5 +2342,5 @@
       "subscribersGained": 0
     }
   },
-  "updatedAt": "2026-12-04T16:03:03.172Z"
+  "updatedAt": "2026-12-05T16:06:56.189Z"
 }

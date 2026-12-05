@@ -1,0 +1,186 @@
+{
+  "videoId": "ZUqEa3tdoLk",
+  "matchedKeyword": "",
+  "sourceTag": "조사탭-쇼츠-최근",
+  "analysisModels": [
+    "claude-sonnet-5-5-low"
+  ],
+  "collectedVia": [
+    "인사이트 조사탭"
+  ],
+  "studioFoldsHint": 9,
+  "format": "쇼츠",
+  "title": "통역사가 평생에 걸쳐 깨달은 영어 못하는 사람들의 3가지 특징",
+  "channelId": "UCk0_b4YlVwHMUJofZTSb3ww",
+  "channelTitle": "영어독립",
+  "publishedAt": "2026-11-24T13:47:05Z",
+  "durationSec": 169,
+  "stats": {
+    "viewCount": 35621,
+    "likeCount": 616,
+    "commentCount": 8
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-05T16:00:40.252Z",
+    "outlierRatio": 9,
+    "ratioDenominator": 3514,
+    "ratioPeerCount": 15,
+    "ratioStatus": "ok",
+    "ratioReason": null,
+    "ratioSource": "유튜브 스튜디오",
+    "computedRatio": 10.14
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 6,
+    "keptCount": 5,
+    "droppedByRule": {
+      "ownerOrLink": 1,
+      "praiseOrEmoji": 0,
+      "commercialInquiry": 0,
+      "techComplaint": 0,
+      "tooShort": 0
+    }
+  },
+  "quoteVerification": {
+    "total": 24,
+    "verified": 24,
+    "dropped": 0,
+    "passRate": 100
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "전문가 권위 + 숫자 리스트(3가지) + 부정적 타깃 지목",
+        "why": "'통역사가 평생에 걸쳐 깨달은'이라는 권위와 경험이 신뢰를 주고, '3가지'라는 구체적 숫자가 짧은 시간 안에 답을 얻을 수 있다는 기대를 만든다. 또한 '영어 못하는 사람들'이라는 표현이 시청자에게 '혹시 나도?'라는 자기점검 욕구와 손실 회피 심리를 자극해 클릭을 유도한다.",
+        "quote": "통역사가 평생에 걸쳐 깨달은 영어 못하는 사람들의 3가지 특징"
+      },
+      "descriptionPattern": {
+        "structure": "검색 유도 CTA → 교재·인강 링크 → 교재 소개와 핵심 메시지(원어민은 쉬운 동사를 쓴다) → 무료 챌린지·할인쿠폰 혜택 안내 → 해시태그",
+        "tags": [
+          "#영어회화",
+          "#김재우",
+          "#기본동사",
+          "#영어공부",
+          "#영어표현",
+          "#원어민영어",
+          "#쇼츠"
+        ],
+        "quote": "원어민은 쉬운 동사를 씁니다."
+      },
+      "synergy": "제목이 '영어를 못하는 사람의 특징'으로 문제의식을 만들면, 설명란이 '원어민은 쉬운 동사를 씁니다'라는 해법과 교재·인강으로 바로 연결해 시청에서 구매·학습 행동으로 이어지게 한다. 쇼츠 해시태그와 기본동사 키워드도 주제를 일관되게 묶어준다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "통념을 정면으로 뒤집는 단정적 선언으로 시작",
+        "quote": "단어 많이 외우면 영어 된다는건 거짓말입니다."
+      },
+      "curiosityOpenClose": {
+        "what": "'딱 하나의 방법'이라는 궁금증을 열고 곧바로 '풀어 말하기'로 해소",
+        "quote": "자 그런데 말이 나오게 하고 입이 트이게 하는데 딱 하나의 방법이 있습니다. 뭐냐? 풀어 말하는 겁니다."
+      },
+      "causality": {
+        "what": "기본 동사의 다양한 의미를 알아야 쓸 수 있다는 인과 연결",
+        "quote": "그래서 이런 기본 동사가 가지고 있는 다양한 의미와 쓰임새를 정확하게 먼저 알고 있어야 나중에 이걸 쓸 수 되겠죠?"
+      },
+      "openLoops": [
+        {
+          "what": "세 가지 팁을 예고해 끝까지 보게 만드는 구조",
+          "quote": "이제 오늘 세 가지만 하시면 되는데 첫 번째 여러분 단어를 찾지 말고 뜻을 풀어야 된다."
+        },
+        {
+          "what": "어려운 문장을 던지고 원어민식 표현 풀이를 뒤로 미룸",
+          "quote": "한번 더 하면 직역을 하면 나를 화나게 만들기 위해서는 많은 게 필요하다는 얘긴데"
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "두 번째 팁으로 넘어가며 주제를 전환",
+          "quote": "두 번째 영어에서 웬만하면은 문장의 주어를 I로 잡는 연습을 많이 하셔야 됩니다."
+        },
+        {
+          "what": "세 번째 팁(동사)으로 전환",
+          "quote": "마지막 세 번째 동사 이제 어려운 거 그만 외우시고 그만 쓰십시오."
+        }
+      ],
+      "viewerActions": [
+        {
+          "what": "검색 및 교재·강의 구매 유도 CTA",
+          "quote": "네이버에서 김재우의 기본 동사 100을 검색해 보십시오."
+        }
+      ],
+      "evidenceOrAnalogy": {
+        "what": "통역사 경험과 구체적 예문으로 근거 제시",
+        "quote": "제가 통역사로서 경험을 되살려보면 단어를 많이 하는 것이 어려운 독해를 빨리 정확하게 하는데 도움이 되고"
+      },
+      "speechAndPacing": {
+        "what": "질문과 짧은 확인형 어미로 대화하듯 리듬을 만듦",
+        "quote": "그럼 어떻게 된다? 라는 깔끔한 문장이 나옵니다."
+      },
+      "endingPayoff": {
+        "what": "100일 뒤 변화라는 기대치로 마무리하고 교재·인강으로 회수",
+        "quote": "하지만 100일 뒤에는 이러한 기본적이고 범용성이 높은 동사로 말을 하려고 하는 자기 자신을 발견하게 될 겁니다."
+      }
+    },
+    "comments": {
+      "resonated": [
+        {
+          "point": "아무도 가르쳐주지 않던 진짜 학습법이라는 느낌과 깨달음으로 이어질 것이라는 기대",
+          "quote": "이건 리얼이다. 아무도 안가르쳐준 것 이걸보면 깨달음으로 발전할것이다."
+        },
+        {
+          "point": "영상 정보 자체가 소중하다는 감사",
+          "quote": "정말 소중한 정보입니다."
+        },
+        {
+          "point": "문법·독해 없이 구어체 위주로 듣고 말하는 학습 방식에 대한 강한 동의",
+          "quote": "문법과 독해를 배우지 말아야 함."
+        }
+      ],
+      "painPoints": [
+        {
+          "pain": "영어를 한국어로 번역하며 독해하는 학습 방식에 대한 의문과 답답함",
+          "quote": "영어를 한국어로 번역하는 것을 왜 하는지 이해를 못하겠음."
+        },
+        {
+          "pain": "미국인처럼 말해야 한다는 부담과 어려운 표현을 외우려는 압박",
+          "quote": "지나치게 미국인처럼 말하려고 노력하지 않아도 됨."
+        }
+      ],
+      "unanswered": [],
+      "rawVocabulary": [
+        {
+          "word": "이건 리얼이다",
+          "quote": "이건 리얼이다."
+        },
+        {
+          "word": "깨달음",
+          "quote": "이걸보면 깨달음으로 발전할것이다."
+        },
+        {
+          "word": "대략 알아들음",
+          "quote": "듀오링고로 2년 정도만 들어도 영어를 대략 알아들음."
+        },
+        {
+          "word": "큰 소리로 연습",
+          "quote": "계속 내 의사를 표현하는 말을 큰 소리로 연습해야함."
+        }
+      ],
+      "sceneToCommentLinks": [
+        {
+          "cause": "영상에서 예문을 반복해 들려주는 구어체 표현 학습 장면",
+          "reaction": "시청자가 영상 속 문장을 그대로 따라 쓰며 연습함",
+          "quote": "I had a weird morning yesterday. It takes a lot to make me angry. It takes a lot to make me laugh. I had a great trip to Mexico."
+        },
+        {
+          "cause": "영상에서 쉬운 구어체 표현으로 말하라는 설명",
+          "reaction": "시청자가 문법·독해 없이 쉬운 표현으로 소통하면 된다고 자신의 학습 단계로 정리함",
+          "quote": "말은 서로간에 의사소통만 되면 아무 문제없으니 자꾸 어려운 표현을 익히려고 하지 말고, 내 의사를 상대방에게 전달하는 쉬운 단어, 쉬운 표현으로 말해도 아무 상관이 없음"
+        }
+      ]
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-05T16:00:40.252Z"
+}

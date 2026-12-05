@@ -1,0 +1,214 @@
+{
+  "videoId": "pHH5m3ZRRsU",
+  "matchedKeyword": "",
+  "sourceTag": "조사탭-쇼츠-최근",
+  "analysisModels": [
+    "claude-sonnet-5-5-low"
+  ],
+  "collectedVia": [
+    "인사이트 조사탭"
+  ],
+  "studioFoldsHint": 2,
+  "format": "쇼츠",
+  "title": "명예영국인의 배운 영어와 현실 영어 TOP3",
+  "channelId": "UCicnKwdmE8erQpt_ZWz8E8w",
+  "channelTitle": "라잌셀럽 ",
+  "publishedAt": "2026-11-21T08:46:44Z",
+  "durationSec": 63,
+  "stats": {
+    "viewCount": 381376,
+    "likeCount": 1038,
+    "commentCount": 21
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-05T16:00:40.252Z",
+    "outlierRatio": 2,
+    "ratioDenominator": 71123,
+    "ratioPeerCount": 23,
+    "ratioStatus": "ok",
+    "ratioReason": null,
+    "ratioSource": "유튜브 스튜디오",
+    "computedRatio": 5.36
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 12,
+    "keptCount": 12,
+    "droppedByRule": {
+      "ownerOrLink": 0,
+      "praiseOrEmoji": 0,
+      "commercialInquiry": 0,
+      "techComplaint": 0,
+      "tooShort": 0
+    }
+  },
+  "quoteVerification": {
+    "total": 31,
+    "verified": 31,
+    "dropped": 0,
+    "passRate": 100
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "대비 구조(배운 영어 vs 현실 영어) + 숫자 리스트(TOP3) + 권위 있는 화자 호명(명예영국인)",
+        "why": "'배운 영어'와 '현실 영어'를 대비시켜 내가 아는 영어가 틀렸을지 모른다는 불안과 호기심(정보 격차)을 자극한다. TOP3라는 숫자는 짧은 쇼츠에서 끝까지 볼 분량을 예고해 이탈을 줄이고, '명예영국인'은 현지 경험자의 신뢰감을 준다.",
+        "quote": "명예영국인의 배운 영어와 현실 영어 TOP3"
+      },
+      "descriptionPattern": {
+        "structure": "한 문장 요약형: 구체적 사례 3가지를 나열(공손한 인사, Bless you 오해, 영국식 말싸움)한 뒤 제목의 키워드로 마무리 → 원본 영상 출처 3건(채널명+링크) → 해시태그 3개",
+        "tags": [
+          "#명예영국인",
+          "#영어",
+          "#영국영어"
+        ],
+        "quote": "너무 공손한 인사부터 Bless you에 얽힌 오해, 영국식 말싸움 실전까지. 명예영국인의 영어 이야기 TOP3"
+      },
+      "synergy": "제목은 '배운 영어 vs 현실 영어'라는 큰 틀만 던지고, 설명란이 인사·Bless you·말싸움이라는 구체적 3가지 예시로 TOP3의 내용을 미리 보여줘 호기심을 확신으로 바꾼다. 또한 제목의 '명예영국인'이 설명란 끝과 해시태그에 반복되어 검색·추천 키워드가 일관된다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "학교에서 배웠지만 실제로는 안 쓰는 표현이라는 의문을 던지며 시작",
+        "quote": "옛날에는 이런거 가르쳐줬잖아요. 그거 안 쓰잖아요."
+      },
+      "curiosityOpenClose": {
+        "what": "재채기하는 사람에게 왜 말해야 하는지 질문을 열고 이유로 해소",
+        "quote": "뭐라고 생각하냐면 나쁜 것들이 나오는 거야. 그래서 당신을 축복합니다."
+      },
+      "causality": {
+        "what": "나쁜 것이 나온다는 원인에서 축복한다는 결과로 연결",
+        "quote": "나쁜 것들이 나오는 거야. 그래서 당신을 축복합니다."
+      },
+      "openLoops": [
+        {
+          "what": "외삼촌이 남편에게 뭐라고 했는지 궁금하게 만드는 미완 에피소드",
+          "quote": "외삼촌이 저희 남편이 처음으로 한국 왔을 때 저희 남편한테 이러시는 거예요."
+        },
+        {
+          "what": "스타벅스에서 아저씨가 뭐라고 했는지 궁금하게 만드는 일화",
+          "quote": "미국에서 스타벅스에서 재채기를 했는데 어떤 아저씨가 이래가지고"
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "표현 설명에서 말싸움 학습법 주제로 전환",
+          "quote": "원어민과의 싸움 그리고 한국분들이 싸우면 정말 빨리 늘어요."
+        },
+        {
+          "what": "시비 걸기 실습 제안으로 분위기 전환",
+          "quote": "한번 시비 걸어보세요. 영어로"
+        }
+      ],
+      "viewerActions": [
+        {
+          "what": "영어로 시비 걸어보라는 직접적 행동 유도",
+          "quote": "한번 시비 걸어보세요. 영어로"
+        }
+      ],
+      "evidenceOrAnalogy": {
+        "what": "본인 미국 생활 경험을 증거로 제시",
+        "quote": "사실은 저도 이걸 모르고 저는 미국도 살았었거든요."
+      },
+      "speechAndPacing": {
+        "what": "짧은 감탄과 맞장구, 웃음으로 대화체 리듬 형성",
+        "quote": "혼나는 거 같은데 >> 아 약간 톤이 올라가네."
+      },
+      "endingPayoff": {
+        "what": "싸울 때 톤과 자세 변화를 보여주며 마무리",
+        "quote": "아 약간 톤이 올라가네. 몸을 좀 앞으로 나오고"
+      }
+    },
+    "comments": {
+      "resonated": [
+        {
+          "point": "화났을 때 평소 안 쓰던 단어가 정확히 튀어나오는 경험에 대한 공감",
+          "quote": "저거 틀린말 아닌게 화났을때 내가 평소에 안쓰던 단어 정확하게 나옴 ㅋㅋㅋ"
+        },
+        {
+          "point": "how do you do가 그렇게 공손한 표현인 줄 몰랐다는 새로운 발견",
+          "quote": "how do you do가 그 정도로 공손한 표현이었구나 ㅋㅋㅋ"
+        },
+        {
+          "point": "학교에서 배운 영어 교육 내용에 대한 분노와 배신감",
+          "quote": "하우두유두 를 가르친 선생님들 이런 내용인지 아셨을까요? 교과서 맨뒤보면 서울대 출신. 고등학교 교사분들 감수하고 그랬잖아요. 진짜 화나네."
+        },
+        {
+          "point": "한국인 전체가 말싸움을 이겨야 한다는 일반화에 대한 반발",
+          "quote": "한국인이 말싸움 이겨야 되는게 아니라, 본인 성격이 그런건뎅... 싸잡아서 한국인 어쩌구 하지말길ㅠ 본인이 그런거뿐이요~"
+        }
+      ],
+      "painPoints": [
+        {
+          "pain": "교과서 표현(I'm fine thank you, and you)이 실제 대화에서 쓰이지 않는 것에 대한 불만",
+          "quote": "I'm fine thank you, and you가 안나오네"
+        },
+        {
+          "pain": "해외에서 불합리한 상황에 처했을 때 따지려면 영어 실력이 필요하다는 부담",
+          "quote": "물론 영어권에서 살면서 불합리한 상황에 처할경우 당연히 따질려면 영어를 잘해야 하는 건 사실임."
+        }
+      ],
+      "unanswered": [
+        {
+          "question": "영상 속 팔에 표시된 것이 무엇인지(등급 표시인지) 설명 요청",
+          "quote": "팔에 몇등급인지 표시해놓은건가"
+        },
+        {
+          "question": "재채기·기침 뒤 축복 표현의 유래가 영상 설명과 다르다는 지적에 대한 검증",
+          "quote": "그게아니지않나 당시 전염병으로 기침하면 사실 죽는거라고봐서 신의가호가있기를...이케하는거가 정설인데"
+        }
+      ],
+      "rawVocabulary": [
+        {
+          "word": "ㅋㅋㅋ",
+          "quote": "저거 틀린말 아닌게 화났을때 내가 평소에 안쓰던 단어 정확하게 나옴 ㅋㅋㅋ"
+        },
+        {
+          "word": "스트롱맨은 ㅋㅋㅋㅋㅋ",
+          "quote": "스트롱맨은 ㅋㅋㅋㅋㅋ"
+        },
+        {
+          "word": "No mercy come on bro",
+          "quote": "No mercy come on bro"
+        },
+        {
+          "word": "극 공손한 인사",
+          "quote": "good afternoon, good morning도 극 공손한 인사임..ㅎㅎ"
+        },
+        {
+          "word": "싸움닭",
+          "quote": "한국사람이 싸움에서 다 이겨야 된다구? 아닌데 뭐 싸움닭도 아니구. 상대방이 말도 안돼게 시비를 건다면 따져서 잘못된걸 알려줘야 하지만 이겨야 한다는 건, 단지 저 분의 성격인듯. 물론 영어권에서 살면서 불합리한 상황에 처할경우 당연히 따질려면 영어를 잘해야 하는 건 사실임."
+        }
+      ],
+      "sceneToCommentLinks": [
+        {
+          "cause": "how do you do 등 공손한 인사 표현 설명",
+          "reaction": "예상보다 공손한 표현이라는 놀라움",
+          "quote": "how do you do가 그 정도로 공손한 표현이었구나 ㅋㅋㅋ"
+        },
+        {
+          "cause": "공손한 인사 표현을 소개하는 장면",
+          "reaction": "good afternoon, good morning도 공손한 인사라고 보충",
+          "quote": "good afternoon, good morning도 극 공손한 인사임..ㅎㅎ"
+        },
+        {
+          "cause": "한국인은 싸움(말싸움)에서 이겨야 한다는 취지의 발언",
+          "reaction": "한국인 일반화에 대한 반박, 개인 성격일 뿐이라는 지적",
+          "quote": "한국인이 말싸움 이겨야 되는게 아니라, 본인 성격이 그런건뎅... 싸잡아서 한국인 어쩌구 하지말길ㅠ 본인이 그런거뿐이요~"
+        },
+        {
+          "cause": "출연자 구성(김영철 출연)",
+          "reaction": "영어 실력 대비 출연이 어울리지 않는다는 평가",
+          "quote": "김영철 영어 실력이 저기 낄 레벨은 아닌데."
+        },
+        {
+          "cause": "강한 단어/표현을 소개하는 장면",
+          "reaction": "스트롱맨이라는 표현에 웃음",
+          "quote": "스트롱맨은 ㅋㅋㅋㅋㅋ"
+        }
+      ]
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-05T16:00:40.252Z"
+}

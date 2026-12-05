@@ -1,0 +1,244 @@
+{
+  "videoId": "EI9pusOjBI4",
+  "matchedKeyword": "",
+  "sourceTag": "조사탭-쇼츠-실적우수",
+  "analysisModels": [
+    "claude-sonnet-5-5-low"
+  ],
+  "collectedVia": [
+    "인사이트 조사탭"
+  ],
+  "studioFoldsHint": 96,
+  "format": "쇼츠",
+  "title": "한국인 : 아니 왜 몰라?!_한국인 종특 100% 이해 구간 #원어민영어 #스탠드업코미디",
+  "channelId": "UCn_GeYFqvx2xpXx7cJtN15A",
+  "channelTitle": "리핏어게인",
+  "publishedAt": "2026-09-17T23:00:14Z",
+  "durationSec": 60,
+  "stats": {
+    "viewCount": 4763931,
+    "likeCount": 63356,
+    "commentCount": 1134
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-05T16:00:40.252Z",
+    "outlierRatio": 96,
+    "ratioDenominator": 56614,
+    "ratioPeerCount": 25,
+    "ratioStatus": "ok",
+    "ratioReason": null,
+    "ratioSource": "유튜브 스튜디오",
+    "computedRatio": 84.15
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 250,
+    "keptCount": 229,
+    "droppedByRule": {
+      "ownerOrLink": 1,
+      "praiseOrEmoji": 5,
+      "commercialInquiry": 0,
+      "techComplaint": 0,
+      "tooShort": 15
+    }
+  },
+  "quoteVerification": {
+    "total": 38,
+    "verified": 38,
+    "dropped": 0,
+    "passRate": 100
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "공감 유도형 질문 + 소속감 자극 + 수치 보장",
+        "why": "'아니 왜 몰라?!'라는 구어체 반문이 시청자의 자기 경험을 떠올리게 해 공감과 호기심을 동시에 만들고, '한국인 종특'이라는 집단 정체성 키워드가 '이건 내 얘기'라는 소속감을 자극한다. 여기에 '100% 이해 구간'이라는 확정적 수치가 보고 나면 공감할 것이라는 보장을 주어 클릭 부담을 낮춘다.",
+        "quote": "한국인 : 아니 왜 몰라?!_한국인 종특 100% 이해 구간"
+      },
+      "descriptionPattern": {
+        "structure": "출처·아티스트 표기 → 페어유즈 면책 문구 → 문의 이메일 → '오늘의 학습' 어휘 목록 → 핵심 표현 1개 심화(뉘앙스+예문 6개, 영·한 병기) → 출처 안내(한/영) → 해시태그",
+        "tags": [
+          "#영어공부",
+          "#영어듣기",
+          "#영어회화",
+          "#기초영어",
+          "#원어민"
+        ],
+        "quote": "🤓 오늘의 학습"
+      },
+      "synergy": "제목은 코미디 영상의 공감 포인트로 클릭을 만들고, 설명란은 같은 클립에서 건진 표현(tip someone off 등)을 학습 자료로 전환해 '웃고 나서 영어도 남는다'는 가치를 완성한다. 제목의 #원어민영어 #스탠드업코미디와 설명란의 학습 해시태그가 엔터테인먼트와 교육 두 검색 흐름을 모두 잡는다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "구체적인 개인 경험 장면으로 바로 시작해 상황을 던진다",
+        "quote": "When I was in college, I lived down the hall from a foreign exchange student from Korea, and she kept asking me if I knew certain people."
+      },
+      "curiosityOpenClose": {
+        "what": "왜 특정 사람들만 묻는지 의문을 열고, 확인 질문으로 이유를 해소한다",
+        "quote": "And I'm not sure what tipped me off, but I started to wonder if she was only asking me if I knew black people."
+      },
+      "causality": {
+        "what": "고정관념이라는 지적에 대해 상대의 반응이 뒤집히며 인과가 연결된다",
+        "quote": "That'd be like if I assumed you knew all the Korean people at this school."
+      },
+      "openLoops": [
+        {
+          "what": "유학생이 계속 사람을 묻는 이유가 무엇인지 궁금증을 유지한다",
+          "quote": "She'd be like, \"Do you know John?\""
+        },
+        {
+          "what": "질문의 의도를 확인하려는 순간으로 긴장을 높인다",
+          "quote": "So, I asked her, \"Are you only asking me if I know black people?\""
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "예상과 달리 상대도 같은 가정을 한다는 반전",
+          "quote": "And she goes, \"I do.\" We all know each other."
+        }
+      ],
+      "viewerActions": [
+        {
+          "what": "명시적 행동 유도는 없고 청중 웃음으로 반응이 일어난다",
+          "quote": ">> [laughter] >>"
+        }
+      ],
+      "evidenceOrAnalogy": {
+        "what": "입장을 뒤집은 비유로 고정관념을 설명한다",
+        "quote": "That'd be like if I assumed you knew all the Korean people at this school."
+      },
+      "speechAndPacing": {
+        "what": "'She'd be like', 'I'd be like'의 반복으로 대화체 리듬을 만든다",
+        "quote": "She'd be like, \"Do you know Shayna?\" And I'd be like, \"No.\""
+      },
+      "endingPayoff": {
+        "what": "대화를 이어간 덕에 오해를 피했다는 교훈으로 회수한다",
+        "quote": "It's a good thing we kept talking."
+      }
+    },
+    "comments": {
+      "resonated": [
+        {
+          "point": "한국식 '누구 알아요?'는 친해지려는 인사라는 문화 설명에 공감",
+          "quote": "한국에서는 \"~누구 알아요?\" 하는게 친해지기 위한 인사로 상당히 많이 쓰이는데 외국에서는 자칫 무례하게 들릴 수도 있겠네"
+        },
+        {
+          "point": "악의 없이 친해지고 싶어 공감대를 찾은 것이라는 해석",
+          "quote": "저거ㅋㅋㅋㅋ 진짜 친해지고 싶어서 공감대 찾으려던거 같은데ㅋㅋㅋㅋ"
+        },
+        {
+          "point": "유학생 사회에서 한국인끼리 서로 알게 되는 경험 공유",
+          "quote": "완전 사실ㅋㅋㅋ교환학생할때 친하게 지내지 않더라도 모든 한국인들은 서로의 이름과 지내는 기숙사까지 다 앎"
+        },
+        {
+          "point": "질문을 받은 외국인 출연자의 성격과 인내심에 대한 호감",
+          "quote": "무례한 질문이긴하지만 저 사람 성격이 좋아서 웃긴 에피로 넘어간듯ㅋㅋㅋㅋㅋ근데 ㄹㅇ악의없이 물어보는것같아서 개웃기네"
+        },
+        {
+          "point": "'예스' 할 때마다 변하는 표정이 웃기다는 반응",
+          "quote": "예스할때마다 눈맑아지는거 왜캐 웃기냐 ㅋㅋㅋ"
+        },
+        {
+          "point": "한국인 대상으로 하면 같은 질문도 쉽게 이해되지만 상대 입장에선 다르다는 역지사지",
+          "quote": "한국인도 외국인이 너희는 같은 동양인이니 어떤 특정 중국인 아냐고 물어보면 싫어할거면서"
+        }
+      ],
+      "painPoints": [
+        {
+          "pain": "악의 없는 질문이 미국 맥락에서는 인종차별로 읽히는 문화 충돌",
+          "quote": "이게 진짜 문화 차이긴 한데, 미국에서 저러면 그냥 인종차별이 되긴 함..."
+        },
+        {
+          "pain": "동양인으로 뭉뚱그려져 '그 사람 아냐'는 질문을 반복해서 받는 피로감",
+          "quote": "저거 반대도 똑같잖아 뭐만하면 한국인 누구아냐고 그게아님 동양인 누구 아냐고 물어봄 ㅅㅂ 모른다그러면 왜 모르냬 그냥 모르는 애니까 라고하면 왜?라고 또 쳐물어봄"
+        },
+        {
+          "pain": "전혀 친하지 않은 한국인 이름을 대며 아냐고 묻는 상황의 당혹감",
+          "quote": "나 들어오기 2주전에 그만뒀다는 한국인 이름, 전에 다니던 곳에서 만난 한국인 이름 말해놓고 대뜸 아냐고 물었을때는 많이 어이 없었음."
+        },
+        {
+          "pain": "한국인끼리 뭉치는 경향 때문에 현지인과 못 어울린다는 지적",
+          "quote": "+ 해외 나가면 항상 받는 질문 \" 왜 한국인들은 한국인들하고만 놀아?\""
+        },
+        {
+          "pain": "한국인 유학생 사회의 험담과 소문 때문에 일부러 한국인을 피하게 되는 상황",
+          "quote": "그래서 공부하러 유학간 사람이나 돈 벌러 워홀하러 간 사람들은 일부러 한국인이랑 어울리지 않고 현지에 동화되려 애쓰는 분위기가 됐는데"
+        }
+      ],
+      "unanswered": [
+        {
+          "question": "출연자의 다른 영상이 더 있는지 궁금함",
+          "quote": "와 말을 맛깔나게 잘하네. 다음 영상있음?"
+        },
+        {
+          "question": "무지에서 나온 무례함과 진짜 인종차별주의자를 어떻게 구분할지",
+          "quote": "서로에게 조금만 더 관대해지면 진짜 인종차볗 주의자들을 구분할수 있겠죠..."
+        },
+        {
+          "question": "모르는 문화를 어떻게 미리 알고 조심해야 하는지",
+          "quote": "무지하니 무엇을 알고 조심해야 하는지도 모르는 겁니다."
+        }
+      ],
+      "rawVocabulary": [
+        {
+          "word": "인싸",
+          "quote": "그와중에 한국인은 존이랑 샤이나도 알고있네 그냥 친해지고싶은 인싸자나 ㅋㅋㅋㅋ"
+        },
+        {
+          "word": "두유노",
+          "quote": "두유노는 DNA에 내재된 본능이다ㅋㅋ"
+        },
+        {
+          "word": "아싸",
+          "quote": "'어떻게해 얘는 아싸인가봐........'"
+        },
+        {
+          "word": "거울치료",
+          "quote": "흑인아라서 물어본거니까 한국인 다 아냐고 물어볼께 아니라 아시아인 다 아냐고 물어보는게 맞을 것 같은데. 중국인 일본인 다 알고 있을리 없으니 거울치료 될 듯"
+        },
+        {
+          "word": "깃털색깔로 모이는",
+          "quote": "대충 깃털색깔로 모이는게 자연스럽다."
+        },
+        {
+          "word": "인간 골든 리트리버",
+          "quote": "그 사람이 정말 악의 없이 천진난만하게 인간 골든 리트리버마냥 물어봤다고 해도"
+        },
+        {
+          "word": "몇다리만 건너면",
+          "quote": "한국은 몇다리만 건너면 연결되는 사회라 ㅋㅋㅋ"
+        }
+      ],
+      "sceneToCommentLinks": [
+        {
+          "cause": "한국인 룸메이트가 흑인 출연자에게 '존이랑 샤이나 아냐'고 물어본 에피소드",
+          "reaction": "친해지려는 한국식 대화 방식이라며 이해",
+          "quote": "보통 친해지고 싶을때 너와 나의 연결고리 만들고 싶어서 너 누구누구 알아? 라고 물어보지ㅎㅎㅎ 저 외국인은 당황해서 좀 무례하게 느껴졌을듯😂"
+        },
+        {
+          "cause": "흑인 출연자가 한국인 룸메이트의 질문을 받은 에피소드",
+          "reaction": "흑인은 범주가 너무 커서 더 어이없었을 것이라는 분석",
+          "quote": "흑인은 범주가 너무 커서 더 어이 없어했던듯."
+        },
+        {
+          "cause": "출연자가 질문에 침착하게 대응한 이야기 방식",
+          "reaction": "성격이 좋아 보이고 갈등을 줄일 현명한 태도라는 칭찬",
+          "quote": "현명한 여자임. 커뮤에서 싸울 때 저 여자처럼 했으면 싸움 현저히 적어질 것임😂"
+        },
+        {
+          "cause": "출연자가 웃으며 'yes'라고 답하는 장면",
+          "reaction": "미소와 표정이 예쁘고 웃기다는 반응",
+          "quote": "이친구 미소 진짜 예쁨 ㅋ \"yes, ahha yes.\""
+        },
+        {
+          "cause": "한국인이 흑인 출연자에게 한국인 지인을 아냐고 물은 상황",
+          "reaction": "반대로 아시아인 전체를 아냐고 물었어야 한다는 역지사지",
+          "quote": "동양인 다 알아? 물어봤어야지. 저 흑인여자와 같은 나라 사람을 물어본게 아니잖아"
+        }
+      ]
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-05T16:00:40.252Z"
+}

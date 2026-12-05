@@ -1,0 +1,238 @@
+{
+  "videoId": "orAgYuNzBkM",
+  "matchedKeyword": "",
+  "sourceTag": "조사탭-쇼츠-최근",
+  "analysisModels": [
+    "claude-sonnet-5-5-low"
+  ],
+  "collectedVia": [
+    "인사이트 조사탭"
+  ],
+  "studioFoldsHint": 2,
+  "format": "쇼츠",
+  "title": "British vs. American English Pronunciation!",
+  "channelId": "UCk0UC_DzBgJNNabBkR98jAQ",
+  "channelTitle": "Speakeasy",
+  "publishedAt": "2026-12-01T11:44:36Z",
+  "durationSec": 19,
+  "stats": {
+    "viewCount": 131013,
+    "likeCount": 2536,
+    "commentCount": 50
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-05T16:00:40.252Z",
+    "outlierRatio": 2,
+    "ratioDenominator": null,
+    "ratioPeerCount": 0,
+    "ratioStatus": "ok",
+    "ratioReason": "공개 7일 미만(4.2일)이라 측정 중",
+    "ratioSource": "유튜브 스튜디오",
+    "computedRatio": null
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 36,
+    "keptCount": 24,
+    "droppedByRule": {
+      "ownerOrLink": 3,
+      "praiseOrEmoji": 0,
+      "commercialInquiry": 0,
+      "techComplaint": 0,
+      "tooShort": 9
+    }
+  },
+  "quoteVerification": {
+    "total": 36,
+    "verified": 36,
+    "dropped": 0,
+    "passRate": 100
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "대결 구도(A vs. B)와 비교 프레임 + 느낌표로 강조한 직관적 주제 제시",
+        "why": "영국식 vs 미국식이라는 양자 대결은 '나는 어느 쪽에 가깝지?', '내 발음이 맞을까?'라는 호기심과 자기 점검 욕구를 자극한다. 19초 쇼츠라 짧은 시간에 답을 얻을 수 있다는 기대도 클릭 부담을 낮춘다.",
+        "quote": "British vs. American English Pronunciation!"
+      },
+      "descriptionPattern": {
+        "structure": "1) 자신감·매일 발음 향상이라는 혜택 문구 + 국기 이모지 2) 계정 팔로우 유도(CTA) 3) 영어 말하기·발음 연습 해시태그 3~4개와 브랜드 태그로 마무리",
+        "tags": [
+          "#englishspeakingpractice",
+          "#englishpronunciationpractice",
+          "#speakeasy",
+          "#speakeasymatyas"
+        ],
+        "quote": "Boost your confidence and improve your English speaking and pronunciation every day!"
+      },
+      "synergy": "제목이 영국식 vs 미국식 발음 비교라는 구체적 호기심을 만들고, 설명란은 매일 발음을 개선한다는 일반적 혜택과 팔로우 CTA로 이어 시청 후 구독·팔로우 행동을 유도한다. 해시태그의 pronunciation practice 키워드가 제목의 Pronunciation과 겹쳐 검색 노출도 강화한다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "초반 3초 훅: 같은 단어를 두 사람이 연이어 발음하며 발음 차이 대결 구도를 바로 제시",
+        "quote": "Often. >> Often. >> Hey, pronounce the T."
+      },
+      "curiosityOpenClose": {
+        "what": "호기심 열기/해소: 누가 맞게 발음하는가라는 질문을 열고 서로 따라 한다는 말로 풀어줌",
+        "quote": "Yes, because you are copying us."
+      },
+      "causality": {
+        "what": "인과 연결: 따라 한다는 이유로 같은 표현을 쓰는 상황을 설명",
+        "quote": "Yes, because you are copying us."
+      },
+      "openLoops": [
+        {
+          "what": "오픈 루프: 한 단어가 끝나면 다음 단어가 이어질 것을 암시하며 궁금증 유지",
+          "quote": "Controversy. >> Controversy."
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "전환/변주: 지적과 반박으로 분위기를 바꾸고 새 단어로 넘어감",
+          "quote": "The same goes for you."
+        }
+      ],
+      "viewerActions": [
+        {
+          "what": "시청자 행동 유도: 직접적 유도는 없고 발음을 따라 말하게 하는 반복 구조",
+          "quote": "Garage. >> Garage. >> Garage."
+        }
+      ],
+      "evidenceOrAnalogy": {
+        "what": "비유·증거: 실제 단어 발음 비교 자체가 증거",
+        "quote": "Hey, we say that sometimes too."
+      },
+      "speechAndPacing": {
+        "what": "말투·호흡 리듬: 짧은 단어를 주고받는 빠른 핑퐁 리듬",
+        "quote": "Often. >> Often. >> Hey, pronounce the T."
+      },
+      "endingPayoff": {
+        "what": "마무리 회수: 마지막 단어 반복 후 놀라움으로 마무리",
+        "quote": "Garage. Garage. Wow."
+      }
+    },
+    "comments": {
+      "resonated": [
+        {
+          "point": "상황·기분에 따라 두 발음을 섞어 쓰는 경험에 공감",
+          "quote": "I use both, depending on my mood"
+        },
+        {
+          "point": "영국 영어에서 often의 t를 발음한다는 지역별 경험 공유",
+          "quote": "We say often with t in the UK"
+        },
+        {
+          "point": "선생님에 따라 garage 발음을 둘 다 배워 혼란스러웠던 학창 시절 경험과 영상에 대한 애정",
+          "quote": "Depending on the teacher I learned both ways of pronouncing \"garage\" in English. We were quite confused ... back in the 80s. I love your videos btw."
+        },
+        {
+          "point": "영상의 유머와 진행자의 모습이 웃겼다는 반응",
+          "quote": "You cracked me up 😂"
+        },
+        {
+          "point": "진행자에 대한 호감 표현",
+          "quote": "Обожаю этого парня 😊"
+        },
+        {
+          "point": "호주 영어에서도 often의 T를 발음한다는 공유",
+          "quote": "We pronounce the T in often in Aussie English even we rnt that lazy lol"
+        }
+      ],
+      "painPoints": [
+        {
+          "pain": "같은 단어(garage)의 영미 발음이 달라 학습 중 혼란을 겪음",
+          "quote": "We were quite confused ... back in the 80s."
+        },
+        {
+          "pain": "영국식 garage 발음이 어색하게 들림",
+          "quote": "British: /ɡəˈrɑːʒ/, sounds so stupid."
+        },
+        {
+          "pain": "영국식 영어가 기준처럼 제시되는 데 대한 불만",
+          "quote": "Why is UK english original - acording to this guy, even if most of the world is using USA english"
+        }
+      ],
+      "unanswered": [
+        {
+          "question": "garage의 영국식·미국식 발음 중 어느 쪽이 맞는지, 어떻게 구분해 쓸지 불명확",
+          "quote": "Depending on the teacher I learned both ways of pronouncing \"garage\" in English."
+        },
+        {
+          "question": "왜 영국 영어를 원조/기준처럼 다루는지에 대한 의문",
+          "quote": "Why is UK english original - acording to this guy, even if most of the world is using USA english"
+        }
+      ],
+      "rawVocabulary": [
+        {
+          "word": "fighting himself 24/7",
+          "quote": "He is fighting himself 24/7😭"
+        },
+        {
+          "word": "cracked me up",
+          "quote": "You cracked me up 😂"
+        },
+        {
+          "word": "lazy",
+          "quote": "even we rnt that lazy lol"
+        },
+        {
+          "word": "sounds so stupid",
+          "quote": "British: /ɡəˈrɑːʒ/, sounds so stupid."
+        },
+        {
+          "word": "don't be silly",
+          "quote": "...and don't be silly"
+        },
+        {
+          "word": "calm down guys",
+          "quote": "Because you are copying us😂 calm down guys 😂😂"
+        }
+      ],
+      "sceneToCommentLinks": [
+        {
+          "cause": "often의 t 발음 여부 설명",
+          "reaction": "영국에서는 t를 발음한다고 보충",
+          "quote": "We say often with t in the UK"
+        },
+        {
+          "cause": "often의 t 발음 여부 설명",
+          "reaction": "호주 영어도 t를 발음한다고 공유",
+          "quote": "We pronounce the T in often in Aussie English even we rnt that lazy lol"
+        },
+        {
+          "cause": "often의 t 발음 여부 설명",
+          "reaction": "'ofTen'이라며 t 발음을 주장",
+          "quote": "What? Its \"ofTen\")"
+        },
+        {
+          "cause": "garage 영미 발음 비교",
+          "reaction": "선생님마다 달랐던 학습 경험 회상",
+          "quote": "Depending on the teacher I learned both ways of pronouncing \"garage\" in English."
+        },
+        {
+          "cause": "garage 영국식 발음 시연",
+          "reaction": "영국식 발음이 우습게 들린다는 반응",
+          "quote": "British: /ɡəˈrɑːʒ/, sounds so stupid."
+        },
+        {
+          "cause": "영국 발음을 기준처럼 소개하는 진행",
+          "reaction": "미국 영어가 더 보편적이라는 반발",
+          "quote": "USA english is original and the best english ever"
+        },
+        {
+          "cause": "진행자가 두 발음 사이에서 갈등하는 연기",
+          "reaction": "스스로와 싸우는 것 같다는 웃음",
+          "quote": "He is fighting himself 24/7😭"
+        },
+        {
+          "cause": "controversy 발음 언급",
+          "reaction": "영국식 발음 표기를 덧붙임",
+          "quote": "In UK we use ˈkɒntrəvɜːsi as well"
+        }
+      ]
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-05T16:00:40.252Z"
+}

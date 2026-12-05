@@ -1,0 +1,347 @@
+{
+  "startedAt": "2026-12-05T16:00:01.946Z",
+  "steps": {
+    "codePull": {
+      "ok": true,
+      "result": {
+        "upToDate": true,
+        "restored": 0,
+        "skipped": null
+      }
+    },
+    "server": {
+      "ok": true,
+      "result": "이미 켜져 있음"
+    },
+    "gitHooks": {
+      "ok": true,
+      "result": "already"
+    },
+    "sync": {
+      "ok": true,
+      "result": {
+        "d7": {
+          "applied": 24,
+          "hold": 18,
+          "harvest": 0,
+          "channelDefense": 3,
+          "patternsAdded": 0,
+          "patternsChanged": 0
+        }
+      }
+    },
+    "postPublish": {
+      "ok": true,
+      "result": {
+        "at": "2026-12-05T16:00:13.352Z",
+        "playlists": {
+          "ok": true,
+          "actions": {
+            "removed": [],
+            "added": []
+          }
+        },
+        "pinnedComments": {
+          "ok": true,
+          "posted": []
+        },
+        "relatedVideos": {
+          "ok": true,
+          "linked": []
+        },
+        "communityPosts": {
+          "ok": true,
+          "posted": [],
+          "pending": [],
+          "blocked": []
+        },
+        "crossChannel": {
+          "ok": true,
+          "englishAdded": 0,
+          "communityAdded": 0
+        }
+      }
+    },
+    "pillar1": {
+      "ok": true,
+      "result": {
+        "ok": true,
+        "results": [
+          {
+            "tag": "유튜브",
+            "seedCount": 5,
+            "usedToday": 3,
+            "ok": true,
+            "blockedSignals": []
+          },
+          {
+            "tag": "가전블로그",
+            "seedCount": 2,
+            "usedToday": 3,
+            "ok": true,
+            "blockedSignals": []
+          },
+          {
+            "tag": "영어블로그",
+            "seedCount": 2,
+            "usedToday": 3,
+            "ok": true,
+            "blockedSignals": []
+          }
+        ]
+      }
+    },
+    "pillar2Hub": {
+      "ok": true,
+      "result": {
+        "ok": true,
+        "ledgerPath": "C:\\Users\\yunyo\\Downloads\\project\\data\\youtube\\competitor-hub-v2\\ledger.json",
+        "itemsDir": "C:\\Users\\yunyo\\Downloads\\project\\data\\youtube\\competitor-hub-v2\\items",
+        "analyzedCount": 0,
+        "mergedCount": 0,
+        "analyzed": [],
+        "merged": [],
+        "skipped": [
+          {
+            "videoId": "IBgak_ej6g8",
+            "reason": "성인 영어 소리 교육이 아닌 예능·아이돌·클립 추정"
+          },
+          {
+            "videoId": "2uFVuwDDQvg",
+            "reason": "성인 영어 소리 교육이 아닌 예능·아이돌·클립 추정"
+          },
+          {
+            "videoId": "dkRkLr7U9LM",
+            "reason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+          },
+          {
+            "videoId": "g-XZpfbPptQ",
+            "reason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+          },
+          {
+            "videoId": "-z-ALdaJ7Ho",
+            "reason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+          },
+          {
+            "videoId": "1dQlx7jsI5o",
+            "reason": "자막 없음/추출 실패"
+          }
+        ],
+        "pendingDone": 11,
+        "pendingDropped": 2,
+        "pendingLeft": 4
+      }
+    },
+    "lifetime": {
+      "ok": true,
+      "result": {
+        "requested": 1,
+        "saved": 1,
+        "first7d": 0,
+        "first28d": 0,
+        "empty": 0,
+        "failed": []
+      }
+    },
+    "audienceCountries": {
+      "ok": true,
+      "result": {
+        "refreshed": false,
+        "periods": [
+          "28d",
+          "90d"
+        ],
+        "fetchedAt": "2026-11-30T16:18:18.499Z"
+      }
+    },
+    "studioExport": {
+      "ok": true,
+      "result": {
+        "done": [
+          {
+            "period": "4_weeks",
+            "startDate": "2026-11-07",
+            "endDate": "2026-12-05",
+            "videos": 95
+          },
+          {
+            "period": "quarter",
+            "startDate": "2026-09-06",
+            "endDate": "2026-12-05",
+            "videos": 95
+          }
+        ],
+        "failed": [],
+        "reachMerged": 95
+      }
+    },
+    "studioFirst7d": {
+      "ok": true,
+      "result": {
+        "pending": 0,
+        "requested": 0,
+        "saved": 0,
+        "unusable": 0,
+        "failed": []
+      }
+    },
+    "studioAbTests": {
+      "ok": true,
+      "result": {
+        "listed": 102,
+        "running": 1,
+        "completed": 17,
+        "scanned": 5,
+        "scanPending": 0
+      }
+    },
+    "sheetOutcomes": {
+      "ok": true,
+      "result": {
+        "settled": 0,
+        "sheets": []
+      }
+    },
+    "baselines": {
+      "ok": true,
+      "result": {
+        "shortsViews7dBaseline": 2619,
+        "shortsViews7dN": 57,
+        "history": 15
+      }
+    },
+    "outcomeFeedback": {
+      "ok": true,
+      "result": {
+        "recordedCount": 24,
+        "counts": {
+          "record_only": 12,
+          "underperformed_rest": 6,
+          "true_winner": 5,
+          "topic_worked_fix_content": 1,
+          "pending": 12
+        },
+        "channelDefenseCount": 3
+      }
+    },
+    "coldArchive": {
+      "ok": true,
+      "result": {
+        "ranAt": "2026-12-05T16:00:01.946Z",
+        "movedCount": 0,
+        "movedBytes": 0,
+        "targetsCount": 0
+      }
+    },
+    "retention": {
+      "ok": true,
+      "result": {
+        "requested": 0,
+        "saved": 0,
+        "empty": 0,
+        "failed": []
+      }
+    },
+    "packagingCases": {
+      "ok": true,
+      "result": {
+        "added": [
+          {
+            "id": "auto-sh-xhzspawx9y",
+            "videoId": "xhzS_pawX9Y",
+            "format": "SHORTS",
+            "genre": "경제·시사",
+            "credit": "mixed",
+            "xMedian": 6.58
+          },
+          {
+            "id": "auto-sh-iaj8l3uaemq",
+            "videoId": "Iaj8L3uaeMQ",
+            "format": "SHORTS",
+            "genre": "지식·교양",
+            "credit": "mixed",
+            "xMedian": 12.38
+          }
+        ],
+        "scannedChannels": 2,
+        "candidatesFound": 2,
+        "rejected": [],
+        "usage": {
+          "totalCases": 30,
+          "usedCases": 8,
+          "totalLinks": 16,
+          "changed": false
+        }
+      }
+    },
+    "englishSearchConsole": {
+      "ok": true,
+      "result": {
+        "pages": 4,
+        "queries": 0,
+        "clicks": 0
+      }
+    },
+    "nextInput": {
+      "ok": true,
+      "result": {
+        "lines": 194
+      }
+    },
+    "workflowMap": {
+      "ok": true,
+      "result": {
+        "ok": true,
+        "generatedAt": "2026-12-06 01:10 KST",
+        "counts": {
+          "stagesTotal": 23,
+          "stagesOk": 22,
+          "stagesStale": 0,
+          "stagesBroken": 0,
+          "stagesWaiting": 1,
+          "refsTotal": 6,
+          "refsConnected": 2,
+          "refsPending": 1,
+          "refsDisconnected": 3,
+          "dormantScripts": 0,
+          "blogUnusedData": 0
+        },
+        "filesWritten": [
+          "knowledge/workflow-map/04-research-synergy-flow.md",
+          "knowledge/workflow-map/ai-summary.md",
+          "knowledge/workflow-map/viewer.html"
+        ],
+        "filesUnchanged": [
+          "knowledge/workflow-map/README.md",
+          "knowledge/workflow-map/00-overview-flow.md",
+          "knowledge/workflow-map/01-youtube-flow.md",
+          "knowledge/workflow-map/02-blog-community-flow.md",
+          "knowledge/workflow-map/03-rules-skills-refs-flow.md",
+          "knowledge/workflow-map/workflow-mindmap.mm.md"
+        ]
+      }
+    },
+    "dashboard": {
+      "ok": true,
+      "result": {
+        "checked": 7
+      }
+    },
+    "tests": {
+      "ok": true,
+      "result": {
+        "unit": "1285/1285",
+        "client": "pass"
+      }
+    }
+  },
+  "plan": {
+    "sync": true,
+    "competitors": false,
+    "audience": false
+  },
+  "host": "DESKTOP-UA9AKL2",
+  "finishedAt": "2026-12-05T16:11:16.141Z",
+  "ok": true,
+  "sharedNote": "루프 담당 PC가 데이터 올리기(dataSync) 직전에 남긴 공유본. 다른 PC는 이 파일로 지난 새벽 실행 결과를 본다(scripts/loop-report.mjs)."
+}

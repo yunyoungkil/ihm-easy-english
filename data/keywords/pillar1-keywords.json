@@ -1,10 +1,11 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T12:38:34.918Z",
+  "updatedAt": "2026-12-05T16:10:10.532Z",
   "dailyUsage": {
     "2026-12-03": 2,
     "2026-12-04": 4,
-    "2026-12-05": 8
+    "2026-12-05": 8,
+    "2026-12-06": 6
   },
   "cache": {
     "naver-related:영어 발음": {
@@ -709,13 +710,742 @@
         "영어 발음 번역기",
         "일본 영어 발음"
       ]
+    },
+    "naver-related:화상영어": {
+      "fetchedAt": "2026-12-05T16:00:14.514Z",
+      "items": [
+        {
+          "keyword": "오픽",
+          "pc": 37300,
+          "mobile": 60400,
+          "total": 97700,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어학원",
+          "pc": 3100,
+          "mobile": 38700,
+          "total": 41800,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어",
+          "pc": 7100,
+          "mobile": 29400,
+          "total": 36500,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어단어",
+          "pc": 3620,
+          "mobile": 12200,
+          "total": 15820,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "화상영어",
+          "pc": 6520,
+          "mobile": 8060,
+          "total": 14580,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어공부혼자하기",
+          "pc": 4370,
+          "mobile": 9960,
+          "total": 14330,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어회화학원",
+          "pc": 1520,
+          "mobile": 6650,
+          "total": 8170,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "전화영어",
+          "pc": 2420,
+          "mobile": 5240,
+          "total": 7660,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어문장",
+          "pc": 1430,
+          "mobile": 5260,
+          "total": 6690,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어발음",
+          "pc": 1940,
+          "mobile": 4680,
+          "total": 6620,
+          "lowerBound": false,
+          "compIdx": "낮음"
+        },
+        {
+          "keyword": "영어공부",
+          "pc": 2350,
+          "mobile": 3780,
+          "total": 6130,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어단어장",
+          "pc": 1190,
+          "mobile": 4400,
+          "total": 5590,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "어학원",
+          "pc": 610,
+          "mobile": 3780,
+          "total": 4390,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "화학",
+          "pc": 870,
+          "mobile": 3070,
+          "total": 3940,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "회화",
+          "pc": 790,
+          "mobile": 3080,
+          "total": 3870,
+          "lowerBound": false,
+          "compIdx": "낮음"
+        },
+        {
+          "keyword": "엄마표영어",
+          "pc": 1290,
+          "mobile": 2230,
+          "total": 3520,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어교재",
+          "pc": 180,
+          "mobile": 3310,
+          "total": 3490,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "수능영어듣기",
+          "pc": 780,
+          "mobile": 2580,
+          "total": 3360,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "강남영어회화학원",
+          "pc": 2440,
+          "mobile": 780,
+          "total": 3220,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "어린이화상영어",
+          "pc": 650,
+          "mobile": 2340,
+          "total": 2990,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "물리학",
+          "pc": 430,
+          "mobile": 2400,
+          "total": 2830,
+          "lowerBound": false,
+          "compIdx": "낮음"
+        },
+        {
+          "keyword": "초등영어",
+          "pc": 870,
+          "mobile": 1810,
+          "total": 2680,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어공부어플",
+          "pc": 1060,
+          "mobile": 1570,
+          "total": 2630,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "초등영어학원",
+          "pc": 270,
+          "mobile": 2300,
+          "total": 2570,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "기하학",
+          "pc": 680,
+          "mobile": 1870,
+          "total": 2550,
+          "lowerBound": false,
+          "compIdx": "낮음"
+        }
+      ]
+    },
+    "google-ac:화상영어": {
+      "fetchedAt": "2026-12-05T16:00:14.514Z",
+      "items": [
+        "화상영어",
+        "화상영어 추천",
+        "화상영어 가격",
+        "화상영어 디시",
+        "화상영어 추천 디시",
+        "화상영어 영어로",
+        "화상영어회화",
+        "화상영어 순위",
+        "화상영어 초등",
+        "화상영어 에듀메이트"
+      ]
+    },
+    "youtube-ac:화상영어": {
+      "fetchedAt": "2026-12-05T16:00:14.514Z",
+      "items": [
+        "화상영어",
+        "화상영어 추천",
+        "화상영어 후기",
+        "화상영어 초등",
+        "화상영어회화",
+        "화상영어 초보",
+        "화상영어 비교",
+        "화상영어 효과",
+        "화상영어 내돈내산",
+        "화상영어 공부법"
+      ]
+    },
+    "naver-related:오늘의회화": {
+      "fetchedAt": "2026-12-05T16:00:14.514Z",
+      "items": [
+        {
+          "keyword": "영어사전",
+          "pc": 64600,
+          "mobile": 148800,
+          "total": 213400,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "듀오링고",
+          "pc": 44300,
+          "mobile": 151600,
+          "total": 195900,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "듀오링고패밀리",
+          "pc": 5270,
+          "mobile": 38100,
+          "total": 43370,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "토익접수",
+          "pc": 9690,
+          "mobile": 31600,
+          "total": 41290,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어",
+          "pc": 7100,
+          "mobile": 29400,
+          "total": 36500,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "시사",
+          "pc": 4710,
+          "mobile": 28700,
+          "total": 33410,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "듀오링고슈퍼",
+          "pc": 2830,
+          "mobile": 21400,
+          "total": 24230,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "듀오링고가격",
+          "pc": 2890,
+          "mobile": 18900,
+          "total": 21790,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "영어공부혼자하기",
+          "pc": 4370,
+          "mobile": 9960,
+          "total": 14330,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "오늘의회화",
+          "pc": 1110,
+          "mobile": 12000,
+          "total": 13110,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "여행영어",
+          "pc": 1310,
+          "mobile": 8170,
+          "total": 9480,
+          "lowerBound": false,
+          "compIdx": "낮음"
+        },
+        {
+          "keyword": "듀오링고맥스",
+          "pc": 1130,
+          "mobile": 6160,
+          "total": 7290,
+          "lowerBound": false,
+          "compIdx": "낮음"
+        },
+        {
+          "keyword": "영어공부",
+          "pc": 2350,
+          "mobile": 3780,
+          "total": 6130,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "슈퍼듀오링고",
+          "pc": 550,
+          "mobile": 4270,
+          "total": 4820,
+          "lowerBound": false,
+          "compIdx": "낮음"
+        },
+        {
+          "keyword": "회화",
+          "pc": 790,
+          "mobile": 3080,
+          "total": 3870,
+          "lowerBound": false,
+          "compIdx": "낮음"
+        },
+        {
+          "keyword": "성인영어학습지",
+          "pc": 950,
+          "mobile": 2160,
+          "total": 3110,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "오늘의영어단어",
+          "pc": 470,
+          "mobile": 2180,
+          "total": 2650,
+          "lowerBound": false,
+          "compIdx": "낮음"
+        },
+        {
+          "keyword": "듀오링고일본어",
+          "pc": 560,
+          "mobile": 2070,
+          "total": 2630,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "일본어공부어플",
+          "pc": 510,
+          "mobile": 2030,
+          "total": 2540,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "입이트이는영어",
+          "pc": 840,
+          "mobile": 1580,
+          "total": 2420,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "성인영어회화",
+          "pc": 590,
+          "mobile": 1800,
+          "total": 2390,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어발음듣기",
+          "pc": 570,
+          "mobile": 1770,
+          "total": 2340,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "성인화상영어",
+          "pc": 560,
+          "mobile": 1720,
+          "total": 2280,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "여행영어회화",
+          "pc": 610,
+          "mobile": 1510,
+          "total": 2120,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어강사",
+          "pc": 250,
+          "mobile": 1470,
+          "total": 1720,
+          "lowerBound": false,
+          "compIdx": "높음"
+        }
+      ]
+    },
+    "google-ac:오늘의회화": {
+      "fetchedAt": "2026-12-05T16:00:14.514Z",
+      "items": [
+        "오늘의회화",
+        "오늘의회화 네이버",
+        "오늘의회화 중국어"
+      ]
+    },
+    "youtube-ac:오늘의회화": {
+      "fetchedAt": "2026-12-05T16:00:14.514Z",
+      "items": [
+        "오늘의회화"
+      ]
+    },
+    "naver-related:로보카폴리": {
+      "fetchedAt": "2026-12-05T16:00:14.514Z",
+      "items": [
+        {
+          "keyword": "영어사전",
+          "pc": 64600,
+          "mobile": 148800,
+          "total": 213400,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "알파벳순서",
+          "pc": 4320,
+          "mobile": 13000,
+          "total": 17320,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "로보카폴리",
+          "pc": 1740,
+          "mobile": 10500,
+          "total": 12240,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "엄마까투리",
+          "pc": 1310,
+          "mobile": 9850,
+          "total": 11160,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "애니추천",
+          "pc": 1990,
+          "mobile": 8750,
+          "total": 10740,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "파닉스",
+          "pc": 1800,
+          "mobile": 6990,
+          "total": 8790,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "일본애니메이션",
+          "pc": 1320,
+          "mobile": 7150,
+          "total": 8470,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어문장",
+          "pc": 1430,
+          "mobile": 5260,
+          "total": 6690,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어공부",
+          "pc": 2350,
+          "mobile": 3780,
+          "total": 6130,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "스마트파닉스",
+          "pc": 710,
+          "mobile": 2800,
+          "total": 3510,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어원서",
+          "pc": 500,
+          "mobile": 2370,
+          "total": 2870,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어파닉스",
+          "pc": 390,
+          "mobile": 2170,
+          "total": 2560,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어동화책",
+          "pc": 850,
+          "mobile": 1700,
+          "total": 2550,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어발음듣기",
+          "pc": 570,
+          "mobile": 1770,
+          "total": 2340,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "문법",
+          "pc": 640,
+          "mobile": 1570,
+          "total": 2210,
+          "lowerBound": false,
+          "compIdx": "낮음"
+        },
+        {
+          "keyword": "한글이야호",
+          "pc": 320,
+          "mobile": 1680,
+          "total": 2000,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "왕초보영어공부혼자하기",
+          "pc": 670,
+          "mobile": 1190,
+          "total": 1860,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "파닉스교재",
+          "pc": 320,
+          "mobile": 1310,
+          "total": 1630,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어교과서",
+          "pc": 110,
+          "mobile": 1470,
+          "total": 1580,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어원서추천",
+          "pc": 310,
+          "mobile": 1200,
+          "total": 1510,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "왕초보영어",
+          "pc": 370,
+          "mobile": 1010,
+          "total": 1380,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "EBS키즈",
+          "pc": 430,
+          "mobile": 910,
+          "total": 1340,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "기초영어",
+          "pc": 260,
+          "mobile": 690,
+          "total": 950,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "어린이만화",
+          "pc": 140,
+          "mobile": 690,
+          "total": 830,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어숙어",
+          "pc": 150,
+          "mobile": 680,
+          "total": 830,
+          "lowerBound": false,
+          "compIdx": "높음"
+        }
+      ]
+    },
+    "google-ac:로보카폴리": {
+      "fetchedAt": "2026-12-05T16:00:14.514Z",
+      "items": [
+        "로보카폴리",
+        "로보카폴리 시즌5",
+        "로보카폴리 등장인물",
+        "로보카폴리 시즌6",
+        "로보카폴리 색칠도안",
+        "로보카폴리 로이",
+        "로보카폴리 시즌2",
+        "로보카폴리 엠버",
+        "로보카폴리 애니키즈",
+        "로보카폴리 헬리"
+      ]
+    },
+    "youtube-ac:로보카폴리": {
+      "fetchedAt": "2026-12-05T16:00:14.514Z",
+      "items": [
+        "로보카폴리",
+        "로보카폴리 노래",
+        "로보카폴리 장난감",
+        "로보카폴리 영어",
+        "로보카폴리 시즌1",
+        "로보카폴리 시즌2",
+        "로보카폴리 시즌3",
+        "로보카폴리 오프닝",
+        "로보카폴리 시즌4",
+        "로보카폴리 안전교육"
+      ]
+    },
+    "naver-ac:화상영어": {
+      "fetchedAt": "2026-12-05T16:00:44.025Z",
+      "items": [
+        "화상영어",
+        "화상영어사이트",
+        "성인화상영어",
+        "어린이화상영어",
+        "원어민화상영어",
+        "화상영어가격",
+        "화상영어회화",
+        "화상영어추천"
+      ]
+    },
+    "naver-ac:오늘의회화": {
+      "fetchedAt": "2026-12-05T16:00:44.025Z",
+      "items": [
+        "오늘의 회화",
+        "네이버 오늘의 회화",
+        "오늘의 회화 영어",
+        "오늘의 회화 중국어",
+        "오늘의 회화 - 영어",
+        "오늘의 회화 일본어",
+        "오늘의 회화 앱"
+      ]
+    },
+    "naver-ac:로보카폴리": {
+      "fetchedAt": "2026-12-05T16:00:44.025Z",
+      "items": [
+        "로보카폴리",
+        "로보카폴리 뮤지컬",
+        "로보카폴리 등장인물",
+        "로보카폴리 장난감",
+        "로보카폴리 로이",
+        "로보카폴리 헬리",
+        "로보카폴리 엠버",
+        "로보카폴리 변신로봇",
+        "로보카폴리 책",
+        "로보카폴리 진"
+      ]
     }
   },
   "seeds": [
     {
       "seed": "영어 발음",
       "tag": "유튜브",
-      "updatedAt": "2026-12-04T16:00:12.900Z",
+      "updatedAt": "2026-12-05T16:00:14.514Z",
       "naverRelatedTop": [
         {
           "keyword": "영어",
@@ -851,7 +1581,8 @@
           "isCoreLongtail": true,
           "sources": [
             "구글",
-            "유튜브"
+            "유튜브",
+            "네이버"
           ],
           "volume": {
             "pc": 90,
@@ -868,12 +1599,13 @@
           "isCoreLongtail": false,
           "sources": [
             "구글",
-            "유튜브"
+            "유튜브",
+            "네이버"
           ],
           "volume": {
-            "pc": 980,
-            "mobile": 3390,
-            "total": 4370,
+            "pc": 970,
+            "mobile": 3320,
+            "total": 4290,
             "lowerBound": false,
             "compIdx": "높음"
           }
@@ -884,7 +1616,8 @@
           "isLongtail": true,
           "isCoreLongtail": true,
           "sources": [
-            "구글"
+            "구글",
+            "네이버"
           ],
           "volume": {
             "pc": 100,
@@ -892,6 +1625,40 @@
             "total": 350,
             "lowerBound": false,
             "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "영어 발음 듣기",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글",
+            "네이버"
+          ],
+          "volume": {
+            "pc": 570,
+            "mobile": 1770,
+            "total": 2340,
+            "lowerBound": false,
+            "compIdx": "높음"
+          }
+        },
+        {
+          "text": "영어 발음기호 읽는법",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "유튜브",
+            "네이버"
+          ],
+          "volume": {
+            "pc": 230,
+            "mobile": 900,
+            "total": 1130,
+            "lowerBound": false,
+            "compIdx": "중간"
           }
         },
         {
@@ -927,22 +1694,6 @@
           }
         },
         {
-          "text": "영어 발음 듣기",
-          "wordCount": 3,
-          "isLongtail": true,
-          "isCoreLongtail": true,
-          "sources": [
-            "구글"
-          ],
-          "volume": {
-            "pc": 590,
-            "mobile": 1800,
-            "total": 2390,
-            "lowerBound": false,
-            "compIdx": "높음"
-          }
-        },
-        {
           "text": "영어 발음 국적 테스트",
           "wordCount": 4,
           "isLongtail": true,
@@ -952,8 +1703,8 @@
           ],
           "volume": {
             "pc": "<10",
-            "mobile": 80,
-            "total": 80,
+            "mobile": 90,
+            "total": 90,
             "lowerBound": true,
             "compIdx": "낮음"
           }
@@ -989,22 +1740,6 @@
             "lowerBound": true,
             "compIdx": "낮음"
           }
-        },
-        {
-          "text": "영어 발음 연습",
-          "wordCount": 3,
-          "isLongtail": true,
-          "isCoreLongtail": true,
-          "sources": [
-            "유튜브"
-          ],
-          "volume": {
-            "pc": 30,
-            "mobile": 220,
-            "total": 250,
-            "lowerBound": false,
-            "compIdx": "중간"
-          }
         }
       ],
       "ourOutcome": {
@@ -1015,13 +1750,13 @@
         "views7d": 1221,
         "ratio": 1,
         "harvestMode": false,
-        "updatedAt": "2026-12-05T12:18:19.452Z"
+        "updatedAt": "2026-12-05T16:10:10.532Z"
       }
     },
     {
       "seed": "영어 듣기",
       "tag": "유튜브",
-      "updatedAt": "2026-12-04T16:00:12.900Z",
+      "updatedAt": "2026-12-05T16:00:14.514Z",
       "naverRelatedTop": [
         {
           "keyword": "영어",
@@ -1161,8 +1896,8 @@
           ],
           "volume": {
             "pc": 410,
-            "mobile": 3470,
-            "total": 3880,
+            "mobile": 3400,
+            "total": 3810,
             "lowerBound": false,
             "compIdx": "높음"
           }
@@ -1177,9 +1912,9 @@
             "유튜브"
           ],
           "volume": {
-            "pc": 450,
-            "mobile": 940,
-            "total": 1390,
+            "pc": 440,
+            "mobile": 910,
+            "total": 1350,
             "lowerBound": false,
             "compIdx": "높음"
           }
@@ -1195,8 +1930,8 @@
           ],
           "volume": {
             "pc": 30,
-            "mobile": 900,
-            "total": 930,
+            "mobile": 870,
+            "total": 900,
             "lowerBound": false,
             "compIdx": "중간"
           }
@@ -1212,8 +1947,8 @@
           ],
           "volume": {
             "pc": 230,
-            "mobile": 530,
-            "total": 760,
+            "mobile": 520,
+            "total": 750,
             "lowerBound": false,
             "compIdx": "중간"
           }
@@ -1320,7 +2055,7 @@
     {
       "seed": "교통카드 안됨",
       "tag": "가전블로그",
-      "updatedAt": "2026-12-04T16:00:12.900Z",
+      "updatedAt": "2026-12-05T16:00:14.514Z",
       "naverRelatedTop": [
         {
           "keyword": "교통카드안됨",
@@ -1343,14 +2078,32 @@
           "isLongtail": true,
           "isCoreLongtail": true,
           "sources": [
-            "구글"
+            "구글",
+            "네이버"
           ],
           "volume": {
             "pc": 10,
-            "mobile": 360,
-            "total": 370,
+            "mobile": 350,
+            "total": 360,
             "lowerBound": false,
             "compIdx": "중간"
+          }
+        },
+        {
+          "text": "갤럭시 교통카드 안됨",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "유튜브",
+            "네이버"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": 70,
+            "total": 70,
+            "lowerBound": true,
+            "compIdx": "낮음"
           }
         },
         {
@@ -1363,8 +2116,8 @@
           ],
           "volume": {
             "pc": "<10",
-            "mobile": 40,
-            "total": 40,
+            "mobile": 50,
+            "total": 50,
             "lowerBound": true,
             "compIdx": "낮음"
           }
@@ -1480,29 +2233,13 @@
             "lowerBound": true,
             "compIdx": "낮음"
           }
-        },
-        {
-          "text": "갤럭시 교통카드 안됨",
-          "wordCount": 3,
-          "isLongtail": true,
-          "isCoreLongtail": true,
-          "sources": [
-            "유튜브"
-          ],
-          "volume": {
-            "pc": "<10",
-            "mobile": 80,
-            "total": 80,
-            "lowerBound": true,
-            "compIdx": "낮음"
-          }
         }
       ]
     },
     {
       "seed": "가전 설치 공간",
       "tag": "가전블로그",
-      "updatedAt": "2026-12-04T16:00:12.900Z",
+      "updatedAt": "2026-12-05T16:00:14.514Z",
       "naverRelatedTop": [
         {
           "keyword": "가전설치공간",
@@ -1519,6 +2256,150 @@
         "naver": 10
       },
       "longtails": [
+        {
+          "text": "가전 설치 시간",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "네이버"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": 10,
+            "total": 10,
+            "lowerBound": true,
+            "compIdx": "중간"
+          }
+        },
+        {
+          "text": "가전 설치 기사",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "네이버"
+          ],
+          "volume": {
+            "pc": 10,
+            "mobile": 110,
+            "total": 120,
+            "lowerBound": false,
+            "compIdx": "중간"
+          }
+        },
+        {
+          "text": "가전 설치 비용",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "네이버"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": "<10",
+            "total": 0,
+            "lowerBound": true,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "가전 설치 소요시간",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "네이버"
+          ],
+          "volume": {
+            "pc": 10,
+            "mobile": 20,
+            "total": 30,
+            "lowerBound": false,
+            "compIdx": "중간"
+          }
+        },
+        {
+          "text": "가전 설치 주말",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "네이버"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": "<10",
+            "total": 0,
+            "lowerBound": true,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "가전 설치 불가",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "네이버"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": "<10",
+            "total": 0,
+            "lowerBound": true,
+            "compIdx": "높음"
+          }
+        },
+        {
+          "text": "가전 설치 전 가격",
+          "wordCount": 4,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "네이버"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": "<10",
+            "total": 0,
+            "lowerBound": true,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "가전 설치 가능 시간",
+          "wordCount": 4,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "네이버"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": "<10",
+            "total": 0,
+            "lowerBound": true,
+            "compIdx": "높음"
+          }
+        },
+        {
+          "text": "가전 설치 방문 시간",
+          "wordCount": 4,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "네이버"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": "<10",
+            "total": 0,
+            "lowerBound": true,
+            "compIdx": "높음"
+          }
+        },
         {
           "text": "가전 설치",
           "wordCount": 2,
@@ -1540,7 +2421,7 @@
     {
       "seed": "영어 발음 규칙",
       "tag": "영어블로그",
-      "updatedAt": "2026-12-04T16:00:12.900Z",
+      "updatedAt": "2026-12-05T16:00:14.514Z",
       "naverRelatedTop": [
         {
           "keyword": "영어발음규칙",
@@ -1627,7 +2508,7 @@
     {
       "seed": "영어 묵음",
       "tag": "영어블로그",
-      "updatedAt": "2026-12-04T16:00:12.900Z",
+      "updatedAt": "2026-12-05T16:00:14.514Z",
       "naverRelatedTop": [
         {
           "keyword": "영어묵음",
@@ -1644,6 +2525,24 @@
         "naver": 5
       },
       "longtails": [
+        {
+          "text": "영어 묵음 이유",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글",
+            "유튜브",
+            "네이버"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": 20,
+            "total": 20,
+            "lowerBound": true,
+            "compIdx": "낮음"
+          }
+        },
         {
           "text": "영어 묵음 규칙",
           "wordCount": 3,
@@ -1662,29 +2561,13 @@
           }
         },
         {
-          "text": "영어 묵음 이유",
-          "wordCount": 3,
-          "isLongtail": true,
-          "isCoreLongtail": true,
-          "sources": [
-            "구글",
-            "유튜브"
-          ],
-          "volume": {
-            "pc": "<10",
-            "mobile": 20,
-            "total": 20,
-            "lowerBound": true,
-            "compIdx": "낮음"
-          }
-        },
-        {
           "text": "영어 묵음 단어",
           "wordCount": 3,
           "isLongtail": true,
           "isCoreLongtail": true,
           "sources": [
-            "구글"
+            "구글",
+            "네이버"
           ],
           "volume": {
             "pc": "<10",
@@ -1700,7 +2583,8 @@
           "isLongtail": true,
           "isCoreLongtail": true,
           "sources": [
-            "구글"
+            "구글",
+            "네이버"
           ],
           "volume": {
             "pc": "<10",
@@ -1789,12 +2673,789 @@
             "lowerBound": true,
             "compIdx": "낮음"
           }
+        },
+        {
+          "text": "영어 묵음 알아내는 법",
+          "wordCount": 4,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "네이버"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": "<10",
+            "total": 0,
+            "lowerBound": true,
+            "compIdx": "낮음"
+          }
         }
       ]
+    },
+    {
+      "seed": "화상영어",
+      "tag": "유튜브",
+      "updatedAt": "2026-12-05T16:00:14.514Z",
+      "naverRelatedTop": [
+        {
+          "keyword": "영어",
+          "pc": 7100,
+          "mobile": 29400,
+          "total": 36500,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어단어",
+          "pc": 3620,
+          "mobile": 12200,
+          "total": 15820,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "화상영어",
+          "pc": 6520,
+          "mobile": 8060,
+          "total": 14580,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어공부혼자하기",
+          "pc": 4370,
+          "mobile": 9960,
+          "total": 14330,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "전화영어",
+          "pc": 2420,
+          "mobile": 5240,
+          "total": 7660,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어문장",
+          "pc": 1430,
+          "mobile": 5260,
+          "total": 6690,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어발음",
+          "pc": 1940,
+          "mobile": 4680,
+          "total": 6620,
+          "lowerBound": false,
+          "compIdx": "낮음"
+        },
+        {
+          "keyword": "영어공부",
+          "pc": 2350,
+          "mobile": 3780,
+          "total": 6130,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어단어장",
+          "pc": 1190,
+          "mobile": 4400,
+          "total": 5590,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "화학",
+          "pc": 870,
+          "mobile": 3070,
+          "total": 3940,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "회화",
+          "pc": 790,
+          "mobile": 3080,
+          "total": 3870,
+          "lowerBound": false,
+          "compIdx": "낮음"
+        },
+        {
+          "keyword": "엄마표영어",
+          "pc": 1290,
+          "mobile": 2230,
+          "total": 3520,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어교재",
+          "pc": 180,
+          "mobile": 3310,
+          "total": 3490,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "수능영어듣기",
+          "pc": 780,
+          "mobile": 2580,
+          "total": 3360,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "어린이화상영어",
+          "pc": 650,
+          "mobile": 2340,
+          "total": 2990,
+          "lowerBound": false,
+          "compIdx": "높음"
+        }
+      ],
+      "autocompleteCounts": {
+        "google": 10,
+        "youtube": 10,
+        "naver": 8
+      },
+      "longtails": [
+        {
+          "text": "화상영어 추천",
+          "wordCount": 2,
+          "isLongtail": true,
+          "isCoreLongtail": false,
+          "sources": [
+            "구글",
+            "유튜브"
+          ],
+          "volume": {
+            "pc": 240,
+            "mobile": 440,
+            "total": 680,
+            "lowerBound": false,
+            "compIdx": "높음"
+          }
+        },
+        {
+          "text": "화상영어회화",
+          "wordCount": 1,
+          "isLongtail": false,
+          "isCoreLongtail": false,
+          "sources": [
+            "구글",
+            "유튜브"
+          ],
+          "volume": {
+            "pc": 160,
+            "mobile": 370,
+            "total": 530,
+            "lowerBound": false,
+            "compIdx": "높음"
+          }
+        },
+        {
+          "text": "화상영어 초등",
+          "wordCount": 2,
+          "isLongtail": true,
+          "isCoreLongtail": false,
+          "sources": [
+            "구글",
+            "유튜브"
+          ],
+          "volume": {
+            "pc": 10,
+            "mobile": 330,
+            "total": 340,
+            "lowerBound": false,
+            "compIdx": "높음"
+          }
+        },
+        {
+          "text": "화상영어 추천 디시",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": "<10",
+            "total": 0,
+            "lowerBound": true,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "화상영어 가격",
+          "wordCount": 2,
+          "isLongtail": true,
+          "isCoreLongtail": false,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": 260,
+            "mobile": 500,
+            "total": 760,
+            "lowerBound": false,
+            "compIdx": "높음"
+          }
+        },
+        {
+          "text": "화상영어 디시",
+          "wordCount": 2,
+          "isLongtail": true,
+          "isCoreLongtail": false,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": "<10",
+            "total": 0,
+            "lowerBound": true,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "화상영어 영어로",
+          "wordCount": 2,
+          "isLongtail": true,
+          "isCoreLongtail": false,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": 10,
+            "mobile": 40,
+            "total": 50,
+            "lowerBound": false,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "화상영어 순위",
+          "wordCount": 2,
+          "isLongtail": true,
+          "isCoreLongtail": false,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": 10,
+            "mobile": 10,
+            "total": 20,
+            "lowerBound": false,
+            "compIdx": "중간"
+          }
+        },
+        {
+          "text": "화상영어 에듀메이트",
+          "wordCount": 2,
+          "isLongtail": true,
+          "isCoreLongtail": false,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": 40,
+            "mobile": 170,
+            "total": 210,
+            "lowerBound": false,
+            "compIdx": "중간"
+          }
+        },
+        {
+          "text": "화상영어 후기",
+          "wordCount": 2,
+          "isLongtail": true,
+          "isCoreLongtail": false,
+          "sources": [
+            "유튜브"
+          ],
+          "volume": {
+            "pc": 40,
+            "mobile": 30,
+            "total": 70,
+            "lowerBound": false,
+            "compIdx": "중간"
+          }
+        }
+      ],
+      "idea": true
+    },
+    {
+      "seed": "오늘의회화",
+      "tag": "유튜브",
+      "updatedAt": "2026-12-05T16:00:14.514Z",
+      "naverRelatedTop": [
+        {
+          "keyword": "영어사전",
+          "pc": 64600,
+          "mobile": 148800,
+          "total": 213400,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "듀오링고",
+          "pc": 44300,
+          "mobile": 151600,
+          "total": 195900,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "듀오링고패밀리",
+          "pc": 5270,
+          "mobile": 38100,
+          "total": 43370,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "영어",
+          "pc": 7100,
+          "mobile": 29400,
+          "total": 36500,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "시사",
+          "pc": 4710,
+          "mobile": 28700,
+          "total": 33410,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "듀오링고슈퍼",
+          "pc": 2830,
+          "mobile": 21400,
+          "total": 24230,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "듀오링고가격",
+          "pc": 2890,
+          "mobile": 18900,
+          "total": 21790,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "영어공부혼자하기",
+          "pc": 4370,
+          "mobile": 9960,
+          "total": 14330,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "오늘의회화",
+          "pc": 1110,
+          "mobile": 12000,
+          "total": 13110,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "여행영어",
+          "pc": 1310,
+          "mobile": 8170,
+          "total": 9480,
+          "lowerBound": false,
+          "compIdx": "낮음"
+        },
+        {
+          "keyword": "듀오링고맥스",
+          "pc": 1130,
+          "mobile": 6160,
+          "total": 7290,
+          "lowerBound": false,
+          "compIdx": "낮음"
+        },
+        {
+          "keyword": "영어공부",
+          "pc": 2350,
+          "mobile": 3780,
+          "total": 6130,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "슈퍼듀오링고",
+          "pc": 550,
+          "mobile": 4270,
+          "total": 4820,
+          "lowerBound": false,
+          "compIdx": "낮음"
+        },
+        {
+          "keyword": "회화",
+          "pc": 790,
+          "mobile": 3080,
+          "total": 3870,
+          "lowerBound": false,
+          "compIdx": "낮음"
+        },
+        {
+          "keyword": "오늘의영어단어",
+          "pc": 470,
+          "mobile": 2180,
+          "total": 2650,
+          "lowerBound": false,
+          "compIdx": "낮음"
+        }
+      ],
+      "autocompleteCounts": {
+        "google": 3,
+        "youtube": 1,
+        "naver": 7
+      },
+      "longtails": [
+        {
+          "text": "오늘의회화 네이버",
+          "wordCount": 2,
+          "isLongtail": true,
+          "isCoreLongtail": false,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": "<10",
+            "total": 0,
+            "lowerBound": true,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "오늘의회화 중국어",
+          "wordCount": 2,
+          "isLongtail": true,
+          "isCoreLongtail": false,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": 130,
+            "mobile": 370,
+            "total": 500,
+            "lowerBound": false,
+            "compIdx": "중간"
+          }
+        }
+      ],
+      "idea": true
+    },
+    {
+      "seed": "로보카폴리",
+      "tag": "유튜브",
+      "updatedAt": "2026-12-05T16:00:14.514Z",
+      "naverRelatedTop": [
+        {
+          "keyword": "영어사전",
+          "pc": 64600,
+          "mobile": 148800,
+          "total": 213400,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "알파벳순서",
+          "pc": 4320,
+          "mobile": 13000,
+          "total": 17320,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "로보카폴리",
+          "pc": 1740,
+          "mobile": 10500,
+          "total": 12240,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "엄마까투리",
+          "pc": 1310,
+          "mobile": 9850,
+          "total": 11160,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "애니추천",
+          "pc": 1990,
+          "mobile": 8750,
+          "total": 10740,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "파닉스",
+          "pc": 1800,
+          "mobile": 6990,
+          "total": 8790,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "일본애니메이션",
+          "pc": 1320,
+          "mobile": 7150,
+          "total": 8470,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어문장",
+          "pc": 1430,
+          "mobile": 5260,
+          "total": 6690,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어공부",
+          "pc": 2350,
+          "mobile": 3780,
+          "total": 6130,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "스마트파닉스",
+          "pc": 710,
+          "mobile": 2800,
+          "total": 3510,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어원서",
+          "pc": 500,
+          "mobile": 2370,
+          "total": 2870,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어파닉스",
+          "pc": 390,
+          "mobile": 2170,
+          "total": 2560,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어동화책",
+          "pc": 850,
+          "mobile": 1700,
+          "total": 2550,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어발음듣기",
+          "pc": 570,
+          "mobile": 1770,
+          "total": 2340,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "문법",
+          "pc": 640,
+          "mobile": 1570,
+          "total": 2210,
+          "lowerBound": false,
+          "compIdx": "낮음"
+        }
+      ],
+      "autocompleteCounts": {
+        "google": 10,
+        "youtube": 10,
+        "naver": 10
+      },
+      "longtails": [
+        {
+          "text": "로보카폴리 시즌2",
+          "wordCount": 2,
+          "isLongtail": true,
+          "isCoreLongtail": false,
+          "sources": [
+            "구글",
+            "유튜브"
+          ],
+          "volume": {
+            "pc": 30,
+            "mobile": 140,
+            "total": 170,
+            "lowerBound": false,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "로보카폴리 시즌5",
+          "wordCount": 2,
+          "isLongtail": true,
+          "isCoreLongtail": false,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": 150,
+            "mobile": 340,
+            "total": 490,
+            "lowerBound": false,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "로보카폴리 등장인물",
+          "wordCount": 2,
+          "isLongtail": true,
+          "isCoreLongtail": false,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": 90,
+            "mobile": 1710,
+            "total": 1800,
+            "lowerBound": false,
+            "compIdx": "중간"
+          }
+        },
+        {
+          "text": "로보카폴리 시즌6",
+          "wordCount": 2,
+          "isLongtail": true,
+          "isCoreLongtail": false,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": 60,
+            "mobile": 220,
+            "total": 280,
+            "lowerBound": false,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "로보카폴리 색칠도안",
+          "wordCount": 2,
+          "isLongtail": true,
+          "isCoreLongtail": false,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": 260,
+            "mobile": 110,
+            "total": 370,
+            "lowerBound": false,
+            "compIdx": "중간"
+          }
+        },
+        {
+          "text": "로보카폴리 로이",
+          "wordCount": 2,
+          "isLongtail": true,
+          "isCoreLongtail": false,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": 70,
+            "mobile": 620,
+            "total": 690,
+            "lowerBound": false,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "로보카폴리 엠버",
+          "wordCount": 2,
+          "isLongtail": true,
+          "isCoreLongtail": false,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": 70,
+            "mobile": 590,
+            "total": 660,
+            "lowerBound": false,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "로보카폴리 애니키즈",
+          "wordCount": 2,
+          "isLongtail": true,
+          "isCoreLongtail": false,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": "<10",
+            "total": 0,
+            "lowerBound": true,
+            "compIdx": "중간"
+          }
+        },
+        {
+          "text": "로보카폴리 헬리",
+          "wordCount": 2,
+          "isLongtail": true,
+          "isCoreLongtail": false,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": 40,
+            "mobile": 390,
+            "total": 430,
+            "lowerBound": false,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "로보카폴리 노래",
+          "wordCount": 2,
+          "isLongtail": true,
+          "isCoreLongtail": false,
+          "sources": [
+            "유튜브"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": 360,
+            "total": 360,
+            "lowerBound": true,
+            "compIdx": "낮음"
+          }
+        }
+      ],
+      "idea": true
     }
   ],
   "outcomeFeedback": {
-    "updatedAt": "2026-12-05T12:18:19.452Z",
+    "updatedAt": "2026-12-05T16:10:10.532Z",
     "recordedCount": 24,
     "harvestKeywords": [],
     "byEpisode": [
@@ -2090,6 +3751,18 @@
       "collected": 1,
       "blocked": false,
       "reason": ""
+    },
+    {
+      "at": "2026-12-05T16:00:44.025Z",
+      "pc": "DESKTOP-UA9AKL2",
+      "seeds": [
+        "화상영어",
+        "오늘의회화",
+        "로보카폴리"
+      ],
+      "collected": 3,
+      "blocked": false,
+      "reason": ""
     }
   ],
   "ideaSeedHistory": [
@@ -2110,6 +3783,24 @@
       "date": "2026-12-05",
       "from": "영어 발음",
       "total": 14450
+    },
+    {
+      "keyword": "화상영어",
+      "date": "2026-12-06",
+      "from": "영어 발음",
+      "total": 14330
+    },
+    {
+      "keyword": "오늘의회화",
+      "date": "2026-12-06",
+      "from": "영어 발음",
+      "total": 13210
+    },
+    {
+      "keyword": "로보카폴리",
+      "date": "2026-12-06",
+      "from": "영어 발음",
+      "total": 12100
     }
   ]
 }

@@ -1,0 +1,179 @@
+{
+  "videoId": "uSbB1E6UvJE",
+  "matchedKeyword": "",
+  "sourceTag": "조사탭-쇼츠-키워드",
+  "analysisModels": [
+    "claude-sonnet-5-5-low"
+  ],
+  "collectedVia": [
+    "인사이트 조사탭"
+  ],
+  "studioFoldsHint": 22,
+  "format": "쇼츠",
+  "title": "“보다” 영어로?",
+  "channelId": "UChnltwbkzYZdyXdhpOAhXpw",
+  "channelTitle": "OREX",
+  "publishedAt": "2026-09-13T12:13:47Z",
+  "durationSec": 41,
+  "stats": {
+    "viewCount": 34945,
+    "likeCount": 405,
+    "commentCount": 7
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-05T16:00:40.252Z",
+    "outlierRatio": 22,
+    "ratioDenominator": 1234,
+    "ratioPeerCount": 20,
+    "ratioStatus": "ok",
+    "ratioReason": null,
+    "ratioSource": "유튜브 스튜디오",
+    "computedRatio": 28.32
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 4,
+    "keptCount": 2,
+    "droppedByRule": {
+      "ownerOrLink": 0,
+      "praiseOrEmoji": 0,
+      "commercialInquiry": 0,
+      "techComplaint": 0,
+      "tooShort": 2
+    }
+  },
+  "quoteVerification": {
+    "total": 23,
+    "verified": 23,
+    "dropped": 0,
+    "passRate": 100
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "일상 단어 한 개를 던지는 질문형 제목(호기심 갭 + 따라 말하기 유도)",
+        "why": "누구나 매일 쓰는 '보다'를 영어로 어떻게 말하느냐는 질문은 정답을 안다고 생각하는 순간 see/look/watch 중 무엇인지 헷갈리게 만든다. 이 작은 지식 공백을 메우려고 끝까지 보게 되고, 41초 쇼츠라 부담도 적다.",
+        "quote": "“보다” 영어로?"
+      },
+      "descriptionPattern": {
+        "structure": "본문 설명 없이 해시태그 3개만 둔 최소 구성이다. 주제(영어책), 상황(영어회화), 목적(영어공부)을 차례로 적어 검색과 분류를 돕는다.",
+        "tags": [
+          "#영어책",
+          "#영어회화",
+          "#영어공부"
+        ],
+        "quote": "#영어책 #영어회화 #영어공부"
+      },
+      "synergy": "제목이 '보다'라는 구체적인 질문으로 호기심을 만들고, 해시태그가 영어 학습 콘텐츠라는 맥락을 알려 알맞은 시청자에게 노출되게 한다. 다만 설명란에 부가 정보가 없어 제목의 훅을 더 키우지는 못한다. 썸네일은 확인하지 않았으므로 분석에서 제외했다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "보다라는 영어 표현에 대한 한국인의 흔한 혼동을 짚으며 시작",
+        "quote": "보다라는 말을 영어로 한국 사람들은 좀 헷갈릴 때가 있습니다."
+      },
+      "curiosityOpenClose": {
+        "what": "보다를 C라고 하는 흔한 답이 왜 틀린지 짚고 기본 단어 look으로 해소",
+        "quote": "그렇지만 보다라는 말의 기본 단어는 look입니다."
+      },
+      "causality": {
+        "what": "C의 뜻을 설명하고 그래서 I see가 이해한다는 뜻이 된다고 연결",
+        "quote": "그래서 I see 이렇게 말하면 I understand 이해한다라는 뜻이고요."
+      },
+      "openLoops": [
+        {
+          "what": "보다 외에 바라보다는 다른 단어를 쓴다고 예고하며 궁금증 유발",
+          "quote": "사랑으로 바라보다는 영어로게라고 합니다."
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "기본 단어 look 설명에서 바라보다라는 다른 뉘앙스의 단어로 전환",
+          "quote": "그런데 뒤에 보이는 이렇게 아름다운 풍경을 바라보다"
+        }
+      ],
+      "viewerActions": [
+        {
+          "what": "자세한 내용은 영어 책을 보라며 이어지는 학습으로 유도",
+          "quote": "이 자세한 내용들은 영어 책에"
+        }
+      ],
+      "evidenceOrAnalogy": {
+        "what": "구체적 예문으로 바라보다의 쓰임을 보여줌",
+        "quote": "gaze at someone을 바라보는 것을 g라고 말합니다."
+      },
+      "speechAndPacing": {
+        "what": "구어체 어미와 짧은 호흡으로 쉽게 설명",
+        "quote": "look at something이 어 보다라는 말의 기본 말이고요."
+      },
+      "endingPayoff": {
+        "what": "gaze의 의미를 지긋이 바라보다로 정리하며 회수",
+        "quote": "그게 지긋이 바라보다예요."
+      }
+    },
+    "comments": {
+      "resonated": [
+        {
+          "point": "see/look 같은 '보다'의 차이를 목적성·집중도 기준으로 이해하고, 뉘앙스는 한국어로 옮기기보다 영영사전으로 확인하자는 학습 관점에 공감",
+          "quote": "'보다'의 목적성, 집중도가 얼마나 비교적 큰가에 따라 나뉘는 것 같네요. 솔직히 우리 말로는 다 '보다'고 그 뉘앙스는 굳이 한국말로 옮기기 보다는 영영사전에서 찾으면 좋을 것 같아요."
+        }
+      ],
+      "painPoints": [
+        {
+          "pain": "한국어로는 모두 '보다'인 동사들(see, look 등)의 뉘앙스 구분이 어려움",
+          "quote": "솔직히 우리 말로는 다 '보다'고 그 뉘앙스는 굳이 한국말로 옮기기 보다는 영영사전에서 찾으면 좋을 것 같아요."
+        },
+        {
+          "pain": "see를 '깊이 보다'로 설명한 것이 직관적으로 납득되지 않고 look과의 경계가 헷갈림",
+          "quote": "see 가 '깊이 보다'라고요. Look은 얕게 보다인가요?"
+        }
+      ],
+      "unanswered": [
+        {
+          "question": "see를 '깊이 보다', look을 '얕게 보다'로 보는 게 맞는지 확인 요청",
+          "quote": "see 가 '깊이 보다'라고요. Look은 얕게 보다인가요?"
+        },
+        {
+          "question": "영상에서 다루지 않은 watch의 의미와 위치",
+          "quote": "그럼 watch 는 뭐죠?"
+        }
+      ],
+      "rawVocabulary": [
+        {
+          "word": "깊이 보다",
+          "quote": "see 가 '깊이 보다'라고요."
+        },
+        {
+          "word": "얕게 보다",
+          "quote": "Look은 얕게 보다인가요?"
+        },
+        {
+          "word": "목적성, 집중도",
+          "quote": "'보다'의 목적성, 집중도가 얼마나 비교적 큰가에 따라 나뉘는 것 같네요."
+        },
+        {
+          "word": "영영사전",
+          "quote": "영영사전에서 찾으면 좋을 것 같아요."
+        },
+        {
+          "word": "그럼 watch 는 뭐죠?",
+          "quote": "그럼 watch 는 뭐죠?"
+        }
+      ],
+      "sceneToCommentLinks": [
+        {
+          "cause": "see를 '깊이 보다'로 설명하고 look과 대비한 장면",
+          "reaction": "설명에 의문을 제기하며 look이 얕게 보는 것인지 되물음",
+          "quote": "see 가 '깊이 보다'라고요. Look은 얕게 보다인가요?"
+        },
+        {
+          "cause": "see/look 중심으로 설명하고 watch는 다루지 않은 구성",
+          "reaction": "빠진 watch의 위치를 궁금해함",
+          "quote": "그럼 watch 는 뭐죠?"
+        }
+      ]
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-05T16:00:40.252Z"
+}

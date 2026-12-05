@@ -14,7 +14,7 @@ import {COUNTRIES_REFRESH_DAYS} from './audience-countries.mjs';
 import {LIMITS, PILLAR2_FRESH_DAYS, loadLoopHealth, scanCodebaseHygiene} from './loop-health.mjs';
 import {SHARED_LOOP_REPORT, readLatestLoopReport} from './loop-report.mjs';
 import {WORKFLOW_MAP_OUTPUT_FILES} from './workflow-map-outputs.mjs';
-import {NEEDS_ANSWER_MARK, WORK_MEMO_KINDS, WORK_MEMO_ROUTES, commentsOf, ideaKeyOf, withCommentLocks, parseIdeaMemo, loadWorkMemos, memoBadgeText, needsAnswer, openMemosByStage, openWorkMemos, summarizeWorkMemos} from './work-memo.mjs';
+import {NEEDS_ANSWER_MARK, WORK_MEMO_KINDS, WORK_MEMO_ROUTES, commentsOf, ideaKeyOf, todoKeyOf, withCommentLocks, parseIdeaMemo, loadWorkMemos, memoBadgeText, needsAnswer, openMemosByStage, openWorkMemos, summarizeWorkMemos} from './work-memo.mjs';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const HOUR_MS = 60 * 60 * 1000;
@@ -1566,6 +1566,7 @@ export function evaluateWorkflowState(snapshot = {}) {
         ideaMemos: (Array.isArray(ideaMemos) ? ideaMemos : []).map((m) => [m.date, m.pending, m.status]),
         workMemos: (workMemos?.items || []).map((m) => [m.id, m.status, m.title, (m.stageIds || []).join(','), (m.comments || []).map((c) => c.editedAt || c.at), m.route || '', m.movedTo || '']),
         ideaComments: Object.entries(workMemos?.ideaComments || {}).map(([k, v]) => [k, commentsOf(v).map((c) => c.editedAt || c.at)]),
+        todoComments: Object.entries(workMemos?.todoComments || {}).map(([k, v]) => [k, commentsOf(v).map((c) => c.editedAt || c.at)]),
       }))
       .digest('hex')
       .slice(0, 12),
@@ -3256,7 +3257,11 @@ export function renderViewerHtml(state) {
     }),
     refs: [...state.connectedRefs, ...state.pendingRefs, ...state.disconnectedRefs],
     dataFlow: dfModel,
-    fix: fixList,
+    // 지금 할 일 줄마다 코멘트 열쇠·코멘트(메모함과 같은 방식, 2026-12-05). 최근 결정은 논의 화면에 코멘트가 있어 뺀다.
+    fix: Object.fromEntries(Object.entries(fixList).map(([bucket, list]) => [bucket, bucket === 'recent' ? list : list.map((x) => {
+      const key = todoKeyOf(bucket, x);
+      return {...x, key, comments: withCommentLocks(commentsOf(state.workMemos?.todoComments?.[key]))};
+    })])),
     statusInfo: STATUS_INFO,
     fileStatusInfo: FILE_STATUS_INFO,
     modeKinds: MODE_KINDS,
@@ -4898,7 +4903,7 @@ ${mindmapBody}
         let html = '<div class="df-sub" style="margin-bottom:8px;">항목을 누르면 자세한 설명으로 갑니다. 다른 목록: '
           + Object.keys(TODO_TITLES).map((k) => '<span class="df-link" data-todo="' + k + '">' + esc(TODO_TITLES[k].split(' — ')[0]) + ' ' + (FIX[k] || []).length + '</span>').join(' · ') + '</div>';
         if (!items.length) html += '<div>없음</div>';
-        html += items.map((x) => {
+        html += items.map((x, i) => {
           const go = x.target ? (x.target.indexOf('disc:') === 0 ? ' data-disc-open="' + esc(x.target.slice(5)) + '"' : ' data-df="' + esc(x.target) + '"') : '';
           const also = (x.also || []).map((c, i) => '<span class="df-link" data-df="' + esc((x.alsoTargets || [])[i] || '') + '">' + esc(c) + '</span>').join(', ');
           return '<div class="todo-item ' + key + '"><div><b' + (go ? ' class="df-link"' + go : '') + '>' + esc(x.where) + '</b>' + (also ? ' <small>(+' + also + ')</small>' : '') + (x.who ? ' <small>[' + esc(x.who) + ']</small>' : '') + '</div>'
@@ -4906,9 +4911,21 @@ ${mindmapBody}
             + (x.files && x.files.length ? '<div class="df-sub">영향 받는 데이터: ' + esc(x.files.join(', ')) + '</div>' : '')
             + (x.fix && key !== 'recent' ? '<div class="df-sub">고칠 곳: ' + fixLinks(x.fix) + '</div>' : '')
             + (x.raw ? '<div class="df-raw">오류 원문: ' + esc(x.raw) + '</div>' : '')
+            + (x.key ? '<div style="margin-top:5px;"><button class="btn-light" data-todo-cmt="' + key + ':' + i + '">💬 코멘트' + (workComments(x).length ? ' ' + workComments(x).length + (workNeedsAnswer(x) ? ' · 답 필요' : '') : '') + '</button></div>' : '')
             + '</div>';
         }).join('');
         show(TODO_TITLES[key] + ' (' + items.length + ')', html);
+        drawerBody.querySelectorAll('[data-todo-cmt]').forEach((el) => { el.onclick = () => { const p = el.dataset.todoCmt.split(':'); showTodoComment(p[0], Number(p[1])); }; });
+      };
+      // 지금 할 일 한 줄의 코멘트 화면(메모함과 같은 방식: 답 전에는 고치기, AI가 답하면 잠김)
+      const showTodoComment = (bucket, i) => {
+        const x = (FIX[bucket] || [])[i];
+        if (!x) return;
+        let html = '<div class="todo-item ' + bucket + '"><div><b>' + esc(x.where) + '</b>' + (x.who ? ' <small>[' + esc(x.who) + ']</small>' : '') + '</div><div>' + esc(x.text) + '</div>'
+          + (x.fix ? '<div class="df-sub">고칠 곳: ' + fixLinks(x.fix) + '</div>' : '') + '</div>';
+        html += commentSectionHtml(x);
+        show('💬 ' + TODO_TITLES[bucket].split(' — ')[0] + ' · ' + x.where, html);
+        wireComments(x, {todoKey: x.key, todoTitle: x.where + ' — ' + String(x.text || '').slice(0, 60)});
       };
       const MEMOS = DATA.ideaMemos || [];
       const cleanMemoText = (s) => String(s || '').split('**').join('').split('~~').join('');

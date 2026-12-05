@@ -10,6 +10,7 @@ import {
   applyOwnerComment,
   commentLockReason,
   ideaKeyOf,
+  todoKeyOf,
   withCommentLocks,
   setWorkMemoRoute,
   countUnanswered,
@@ -302,5 +303,24 @@ test('아이디어 코멘트: 대기 중이면 달고 고치며, 끝난 아이�
   assert.equal(replied.ideaComments[key].comments[1].by, 'AI');
   assert.equal(renderWorkMemoBrief(replied), '');
   assert.match(applyOwnerComment(replied, [idea], edit).error, /AI가 이미/);
+});
+
+test('지금 할 일(고칠 것·점검·정리 후보) 코멘트: 메모함과 같이 달고, 답 전엔 고치고, 답하면 잠기고 브리핑에서 사라진다', () => {
+  const item = {where: '통한 요소 누적', text: '96일 전부터 비어 있음', target: 'D14', fix: 'data/youtube/success-patterns.json'};
+  const key = todoKeyOf('cleanup', item);
+  assert.match(key, /^todo-cleanup-[0-9a-f]{10}$/);
+  assert.equal(todoKeyOf('cleanup', {...item, text: '97일 전부터 비어 있음'}), key, '날짜 숫자가 바뀌어도 같은 열쇠');
+  assert.notEqual(todoKeyOf('stale', item), key);
+  const added = applyOwnerComment({version: 1, items: []}, [], {todoKey: key, todoTitle: '통한 요소 누적', text: '이거 지워도 돼?'}, {now: NOW});
+  assert.equal(added.status, 200);
+  assert.equal(added.store.todoComments[key].title, '통한 요소 누적');
+  assert.ok(renderWorkMemoBrief(added.store).includes(`📋 [지금 할 일] 통한 요소 누적 (${key})`));
+  const edit = {todoKey: key, text: '지우지 말고 이유만', index: 0, at: '2026-12-05T17:30:00+09:00'};
+  assert.equal(applyOwnerComment(added.store, [], edit, {now: LATER}).store.todoComments[key].comments[0].text, '지우지 말고 이유만');
+  assert.equal(applyOwnerComment(added.store, [], {todoKey: key, text: '제목 없음'}).status, 200, '이미 있는 항목엔 제목 없이도 단다');
+  assert.equal(applyOwnerComment({version: 1, items: []}, [], {todoKey: key, text: '가'}).status, 400, '처음 다는데 제목이 없으면 거절');
+  const replied = addWorkMemoComment(added.store, key, {text: '쓰는 곳이 있어 남깁니다', now: LATER});
+  assert.equal(renderWorkMemoBrief(replied), '');
+  assert.match(applyOwnerComment(replied, [], edit).error, /AI가 이미/);
 });
 

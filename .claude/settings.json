@@ -11,6 +11,16 @@
             "timeout": 60
           }
         ]
+      },
+      {
+        "matcher": "compact|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/work-memo.mjs\" brief --hook",
+            "timeout": 20
+          }
+        ]
       }
     ],
     "PreToolUse": [

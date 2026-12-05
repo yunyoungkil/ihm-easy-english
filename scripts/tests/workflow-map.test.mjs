@@ -775,3 +775,65 @@ test('parseIdeaMemo: 메모함 표에서 대기·완료 항목과 아이디어 �
   assert.ok(html.includes('window.showMemoList'));
   assert.ok(html.includes('window.showMemoDetail'));
 });
+
+test('열린 메모(버그·기능·테스트): 메모함 탭·단계 표시·ai-summary 절이 들어가고, 열린 것이 없으면 "없음"이다(2026-12-05)', async () => {
+  const {addWorkMemo} = await import('../work-memo.mjs');
+  const now = new Date('2026-12-05T08:30:00Z');
+  const none = evaluateWorkflowState({});
+  assert.ok(renderAiSummary(none).includes('## 열린 메모 (버그·기능·테스트) (0)'));
+  assert.ok(!renderAiSummary(none).includes('- 열린 메모:'));
+
+  let store = {version: 1, items: []};
+  store = addWorkMemo(store, {kind: 'bug', title: '시험용 버그', detail: '자세한 내용', stageIds: ['Y1'], now, pc: 'T', ai: 'T', source: 'T'});
+  store = addWorkMemo(store, {kind: 'test', title: '시험용 테스트', stageIds: ['Y1'], now, pc: 'T', ai: 'T', source: 'T'});
+  const state = evaluateWorkflowState({workMemos: store});
+  const html = renderViewerHtml(state);
+  assert.ok(html.includes('💡 아이디어'), '아이디어 탭');
+  assert.ok(html.includes('data-memo-open="'), '탭 눌림 연결');
+  assert.ok(html.includes('window.showWorkMemoDetail'));
+  assert.ok(html.includes('📝 메모함 2'), '칩 숫자 = 아이디어 대기 + 열린 메모');
+  assert.ok(html.includes('시험용 버그'), '메모 내용이 화면 자료에 실린다');
+  assert.ok(html.includes('"memoText":"🐞1 🧪1"'), '단계 상자에 붙는 표시');
+
+  const summary = renderAiSummary(state);
+  assert.ok(summary.includes('## 열린 메모 (버그·기능·테스트) (2)'));
+  assert.ok(summary.includes('bug-20261205-1'));
+  const y1 = summary.slice(summary.indexOf('### Y1 '));
+  assert.ok(y1.slice(0, y1.indexOf('\n### ')).includes('- 열린 메모: 🐞 시험용 버그'), 'Y1 절에 열린 메모 줄');
+  assert.ok(!summary.slice(summary.indexOf('### Y2 ')).split('\n### ')[0].includes('- 열린 메모:'), '메모 없는 단계에는 줄이 없다');
+
+  const other = evaluateWorkflowState({workMemos: {version: 1, items: [{...store.items[0], status: 'done'}]}});
+  assert.notEqual(state.contentSignature, other.contentSignature, '메모가 바뀌면 지도 지문도 달라진다');
+});
+
+test('열린 메모 코멘트: 대표님 코멘트에 답하지 않은 메모는 ai-summary에 표시되고, 화면에 코멘트 입력칸이 있다(2026-12-05)', async () => {
+  const {addWorkMemo, addWorkMemoComment} = await import('../work-memo.mjs');
+  const now = new Date('2026-12-05T08:30:00Z');
+  let store = addWorkMemo({version: 1, items: []}, {kind: 'bug', title: '코멘트 시험 버그', stageIds: ['Y1'], now, pc: 'T', ai: 'T', source: 'T'});
+  const quiet = evaluateWorkflowState({workMemos: store});
+  store = addWorkMemoComment(store, 'bug-20261205-1', {text: '먼저 봐 주세요', by: '대표님', now});
+  const state = evaluateWorkflowState({workMemos: store});
+  const summary = renderAiSummary(state);
+  assert.ok(summary.includes('코멘트 시험 버그 (`bug-20261205-1`) · 💬1 · 💬 대표님 코멘트 답 필요'));
+  assert.ok(summary.includes('💬답 필요'), '단계 절의 열린 메모 줄에도 표시');
+  assert.ok(!renderAiSummary(quiet).includes('답 필요'));
+  assert.notEqual(state.contentSignature, quiet.contentSignature);
+  const html = renderViewerHtml(state);
+  assert.ok(html.includes('id="work-cmt-btn"') && html.includes('/api/workflow-map/work-memo-comment') && html.includes('코멘트 달기'));
+});
+
+test('열린 메모 처리 길: ai-summary와 화면 자료에 길 표시가 들어가고, 길이 바뀌면 지도 지문이 달라진다(2026-12-05)', async () => {
+  const {addWorkMemo, setWorkMemoRoute} = await import('../work-memo.mjs');
+  const now = new Date('2026-12-05T08:30:00Z');
+  const plain = addWorkMemo({version: 1, items: []}, {kind: 'test', title: '길 표시 시험', stageIds: ['Y1'], now, pc: 'T', ai: 'T', source: 'T'});
+  const routed = setWorkMemoRoute(plain, 'test-20261205-1', {route: 'discussion', movedTo: 'disc-x'});
+  const a = evaluateWorkflowState({workMemos: plain});
+  const b = evaluateWorkflowState({workMemos: routed});
+  assert.notEqual(a.contentSignature, b.contentSignature);
+  const summary = renderAiSummary(b);
+  assert.ok(summary.includes('💬 논의 과정으로(논의로 옮김: disc-x) · 길 표시 시험'));
+  assert.ok(summary.includes('- 열린 메모: 🧪 💬 길 표시 시험'));
+  assert.ok(!renderAiSummary(a).includes('논의 과정으로'));
+  const html = renderViewerHtml(b);
+  assert.ok(html.includes('처리 길 미정') && html.includes('"route":"discussion"') && html.includes('논의로 옮김: '));
+});

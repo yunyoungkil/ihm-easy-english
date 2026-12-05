@@ -14,6 +14,7 @@ import {COUNTRIES_REFRESH_DAYS} from './audience-countries.mjs';
 import {LIMITS, PILLAR2_FRESH_DAYS, loadLoopHealth, scanCodebaseHygiene} from './loop-health.mjs';
 import {SHARED_LOOP_REPORT, readLatestLoopReport} from './loop-report.mjs';
 import {WORKFLOW_MAP_OUTPUT_FILES} from './workflow-map-outputs.mjs';
+import {NEEDS_ANSWER_MARK, WORK_MEMO_KINDS, WORK_MEMO_ROUTES, commentsOf, loadWorkMemos, memoBadgeText, needsAnswer, openMemosByStage, openWorkMemos, summarizeWorkMemos} from './work-memo.mjs';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const HOUR_MS = 60 * 60 * 1000;
@@ -1380,6 +1381,7 @@ export function evaluateWorkflowState(snapshot = {}) {
     researchStats = {},
     dailyLoop = null,
     ideaMemos = [],
+    workMemos = {version: 1, items: []},
   } = snapshot;
 
   const nowDate = now instanceof Date ? now : new Date(now);
@@ -1570,6 +1572,7 @@ export function evaluateWorkflowState(snapshot = {}) {
     decisionWiring,
     researchStats,
     ideaMemos: Array.isArray(ideaMemos) ? ideaMemos : [],
+    workMemos: workMemos && Array.isArray(workMemos.items) ? workMemos : {version: 1, items: []},
     // 지도 내용 지문: 단계 상태·할 일이 바뀔 때만 달라진다(갱신 시각은 넣지 않음). 열어 둔 화면이 "새 지도 있음"을 알아차리는 데 쓴다(2026-12-04).
     contentSignature: createHash('sha1')
       .update(JSON.stringify({
@@ -1577,6 +1580,7 @@ export function evaluateWorkflowState(snapshot = {}) {
         stages: [...stageStates.entries()],
         issues,
         ideaMemos: (Array.isArray(ideaMemos) ? ideaMemos : []).map((m) => [m.date, m.pending, m.status]),
+        workMemos: (workMemos?.items || []).map((m) => [m.id, m.status, m.title, (m.stageIds || []).join(','), (m.comments || []).length, m.route || '', m.movedTo || '']),
       }))
       .digest('hex')
       .slice(0, 12),
@@ -1706,6 +1710,7 @@ export async function scanWorkflowState(projectDir, {now = new Date()} = {}) {
   const latestLoop = readLatestLoopReport(projectDir);
   const dailyLoop = latestLoop.report;
   const ideaMemos = parseIdeaMemo(readTextSafe(join(projectDir, 'knowledge', 'idea-memo.md')));
+  const workMemos = loadWorkMemos(projectDir);
 
   const evaluated = evaluateWorkflowState({
     now: nowDate,
@@ -1727,6 +1732,7 @@ export async function scanWorkflowState(projectDir, {now = new Date()} = {}) {
     researchStats,
     dailyLoop,
     ideaMemos,
+    workMemos,
   });
   evaluated.fileInfo = fileInfo;
   evaluated.usage = usage;
@@ -1807,7 +1813,9 @@ function stageNodeLine(stage, state, detail = '') {
   const st = state.stageStates.get(stage.id)?.status || 'ok';
   const badge = st === 'ok' ? '' : `${STATUS_INFO[st]?.icon || ''} `;
   const extra = detail ? `<br/>${safeLabel(detail)}` : '';
-  const text = `${badge}${stage.code} ${stage.title}<br/>${stageModeText(stage)}${extra}`;
+  const memoText = memoBadgeText(openMemosByStage(state.workMemos)[stage.id]);
+  const memoLine = memoText ? `<br/>${memoText}` : '';
+  const text = `${badge}${stage.code} ${stage.title}<br/>${stageModeText(stage)}${extra}${memoLine}`;
   return `  ${stage.id}["${safeLabel(text)}"]`;
 }
 
@@ -2315,6 +2323,23 @@ export function renderAiSummary(state) {
   section('🟠 점검·갱신 필요 — AI가 확인한다', fix.stale);
   section('🧹 정리 후보 — AI가 초안을 만들고 대표님이 확인', fix.cleanup);
 
+  // 놓치기 쉬운 일 메모장(2026-12-05): 열린 버그·기능·테스트. 단계 주소는 아래 단계 제목과 같은 이름(코드)으로 쓴다.
+  const openWork = openWorkMemos(state.workMemos);
+  const workCounts = summarizeWorkMemos(state.workMemos);
+  lines.push(`## 열린 메모 (버그·기능·테스트) (${openWork.length})`, '');
+  if (openWork.length) {
+    lines.push(`> ${Object.keys(WORK_MEMO_KINDS).map((k) => `${WORK_MEMO_KINDS[k].icon} ${WORK_MEMO_KINDS[k].label} ${workCounts[k]}`).join(' · ')} — 끝낼 때는 근거를 적는다(${code('npm run memo -- done <id> --evidence="..."')})`);
+    for (const kind of Object.keys(WORK_MEMO_KINDS)) {
+      for (const it of openWork.filter((m) => m.kind === kind)) {
+        const stageCodes = (it.stageIds || []).map((id) => model.stages.find((x) => x.id === id)?.code || id);
+        lines.push(`- ${WORK_MEMO_KINDS[kind].icon} ${WORK_MEMO_KINDS[kind].label}${stageCodes.length ? ` · 단계 ${stageCodes.join(', ')}` : ''}${it.route ? ` · ${WORK_MEMO_ROUTES[it.route]?.icon || ''} ${WORK_MEMO_ROUTES[it.route]?.label || it.route}${it.movedTo ? `(논의로 옮김: ${it.movedTo})` : ''}` : ''} · ${it.title} (${code(it.id)})${commentsOf(it).length ? ` · 💬${commentsOf(it).length}` : ''}${needsAnswer(it) ? NEEDS_ANSWER_MARK : ''}`);
+      }
+    }
+  } else {
+    lines.push('- 없음');
+  }
+  lines.push('');
+
   // 단계 주소는 아래 제목(### Y3-검수)과 같은 이름으로 쓴다 — 찾기(grep)가 바로 맞게
   const codeOf = (id) => stageById.get(id)?.code || id;
   const loopLabelOf = (id) => model.loops.find((l) => l.id === id)?.label || '';
@@ -2360,6 +2385,8 @@ export function renderAiSummary(state) {
     lines.push(`- 누가·언제: ${s.modeText} / ${s.when}`);
     lines.push(`- 승인·자동: ${s.approval}`);
     for (const it of s.items) lines.push(`- 지금 문제 ${STATUS_INFO[it.status].icon} [${it.who}]: ${it.text}${it.fix ? ` → ${it.fix.split(', ').map(code).join(', ')}` : ''}`);
+    const stageOpenWork = openWork.filter((m) => (m.stageIds || []).includes(s.id));
+    if (stageOpenWork.length) lines.push(`- 열린 메모: ${stageOpenWork.map((m) => `${WORK_MEMO_KINDS[m.kind]?.icon || '📝'} ${WORK_MEMO_ROUTES[m.route]?.icon || ''}${WORK_MEMO_ROUTES[m.route] ? ' ' : ''}${m.title}(${code(m.id)})${needsAnswer(m) ? ' 💬답 필요' : ''}`).join(' / ')}`);
     const ins = model.files.filter((f) => f.consumers.includes(s.id));
     const outs = model.files.filter((f) => f.producers.includes(s.id));
     if (ins.length) lines.push(`- 받는 데이터: ${ins.map((f) => `${f.label}(${code(f.path)})${f.status === 'ok' ? '' : ` ${FILE_STATUS_INFO[f.status].icon}`}`).join(', ')}`);
@@ -2751,6 +2778,7 @@ export function buildDataFlowModel(state) {
   });
 
   // 2) 단계 (앞·뒤·속한 루프·그 단계 일을 하는 매일 루프 단계)
+  const memoByStage = openMemosByStage(state.workMemos);
   const stageList = WORKFLOW_STAGES.map((s) => {
     const nb = stageNeighbors(s.id);
     const lp = loopOfStage(s.id);
@@ -2790,6 +2818,8 @@ export function buildDataFlowModel(state) {
       loopLabel: lp?.label || '',
       loopStepKeys: DAILY_LOOP_STEPS.filter((d) => (d.stages || []).includes(s.id)).map((d) => d.key),
       related,
+      memoCounts: memoByStage[s.id] || null,
+      memoText: memoBadgeText(memoByStage[s.id]),
     };
   });
 
@@ -3048,9 +3078,10 @@ const fileNodeText = (f) => {
 };
 const stageNodeText = (s, otherDomain = false) => {
   const st = STATUS_INFO[s.status] || STATUS_INFO.ok;
+  const memoLine = s.memoText ? `<br/>${s.memoText}` : '';
   return otherDomain
-    ? `${safeLabel(`${s.code} ${s.title}`)}<br/>(${safeLabel(s.domainLabel)})`
-    : `${safeLabel(`${s.code} ${s.title}`)}<br/>${safeLabel(`${s.mode} · ${st.icon} ${st.label}`)}`;
+    ? `${safeLabel(`${s.code} ${s.title}`)}<br/>(${safeLabel(s.domainLabel)})${memoLine}`
+    : `${safeLabel(`${s.code} ${s.title}`)}<br/>${safeLabel(`${s.mode} · ${st.icon} ${st.label}`)}${memoLine}`;
 };
 
 /** 한 화면(view)의 흐름도: 만드는 단계 → 데이터 → 쓰는 단계 (자기 단계로 돌아오는 화살표는 생략) */
@@ -3210,7 +3241,9 @@ export function renderViewerHtml(state) {
   for (const st of WORKFLOW_STAGES) for (const k of st.skills) fileIndex[k.label] = k.path;
   const todoChip = (key, icon, label) => `<button class="todo-chip ${key}${fixList[key].length ? ' has' : ''}" data-todo="${key}">${icon} ${label} ${fixList[key].length}</button>`;
   const ideaMemos = Array.isArray(state.ideaMemos) ? state.ideaMemos : [];
-  const pendingMemoCount = ideaMemos.filter((m) => m.pending).length;
+  const workMemoItems = Array.isArray(state.workMemos?.items) ? state.workMemos.items : [];
+  const workMemoByStage = openMemosByStage(state.workMemos);
+  const pendingMemoCount = ideaMemos.filter((m) => m.pending).length + openWorkMemos(state.workMemos).length; // 아이디어 대기 + 열린 버그·기능·테스트
   const mindmapBody = escapeScriptText(renderMindmap(state).replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '').trim());
   const synergyMindmapBody = escapeScriptText(renderResearchSynergyMindmap(state).trim());
   const discussions = Array.isArray(state.discussions) ? state.discussions : [];
@@ -3232,6 +3265,7 @@ export function renderViewerHtml(state) {
         status: state.stageStates.get(s.id)?.status || 'ok',
         reasons: state.stageStates.get(s.id)?.reasons || [],
         items: state.stageStates.get(s.id)?.items || [],
+        memoText: memoBadgeText(workMemoByStage[s.id]),
       };
     }),
     refs: [...state.connectedRefs, ...state.pendingRefs, ...state.disconnectedRefs],
@@ -3245,6 +3279,7 @@ export function renderViewerHtml(state) {
     blogUnusedData: state.blogUnusedData,
     dataMapAudit: state.dataMapAudit,
     ideaMemos,
+    workMemos: {routes: WORK_MEMO_ROUTES, items: workMemoItems, stageCodes: Object.fromEntries(WORKFLOW_STAGES.map((st) => [st.id, st.code]))},
     discussions: discussions.map((d) => ({
       id: d.id,
       date: d.date,
@@ -3340,6 +3375,20 @@ ${mm}
     .memo-item { border: 1px solid #e2e8f0; border-left: 4px solid #0d9488; border-radius: 7px; padding: 9px 11px; margin-bottom: 8px; cursor: pointer; background: #fff; }
     .memo-item:hover { border-color: #5eead4; background: #f0fdfa; }
     .memo-item.done { border-left-color: #94a3b8; background: #f8fafc; }
+    .memo-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #e2e8f0; }
+    .memo-tab { border: 1px solid #cbd5e1; background: #fff; color: #0f172a; padding: 6px 11px; border-radius: 999px; cursor: pointer; font-size: 12.5px; font-weight: 700; }
+    .memo-tab:hover { background: #f0fdfa; border-color: #5eead4; }
+    .memo-tab.active { background: #0f766e; color: #fff; border-color: #0f766e; }
+    .memo-item.work.bug { border-left-color: #dc2626; }
+    .memo-item.work.feature { border-left-color: #7c3aed; }
+    .memo-item.work.test { border-left-color: #0284c7; }
+    .memo-item.work.done { border-left-color: #94a3b8; }
+    .memo-cmt { border: 1px solid #e2e8f0; border-radius: 7px; padding: 6px 9px; margin-bottom: 6px; background: #fff; }
+    .memo-cmt.owner { border-left: 4px solid #0d9488; background: #f0fdfa; }
+    .memo-cmt.ai { border-left: 4px solid #64748b; }
+    .memo-cmt-head { font-size: 11.5px; color: #64748b; margin-bottom: 2px; }
+    .memo-cmt-body { font-size: 13px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; color: #0f172a; }
+    .memo-badge { font-size: 11px; font-weight: 700; margin-left: 4px; padding: 0 5px; border-radius: 999px; background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; white-space: nowrap; }
     .memo-filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; align-items: center; }
     .memo-full-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 14px; font-size: 13.5px; line-height: 1.75; white-space: pre-wrap; word-break: break-word; color: #0f172a; }
     .todo-item { border: 1px solid #e2e8f0; border-left: 4px solid #94a3b8; border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; }
@@ -4446,7 +4495,7 @@ ${mindmapBody}
                 return '<div class="applied-note-item ' + clsNote + '"><b>' + stBadge + '</b> ' + esc(n.label)
                   + (n.note ? '<div style="color:#475569;margin-top:1px;">' + esc(n.note) + '</div>' : '') + '</div>';
               }).join('') + '</div>' : '';
-          return '<div class="card ' + cls + '"><div class="card-head" data-df-open="S_' + esc(s.id) + '" title="눌러서 자세히 보기"><span>' + esc(s.code + ' ' + s.title) + '</span><span>' + badge + '</span></div>'
+          return '<div class="card ' + cls + '"><div class="card-head" data-df-open="S_' + esc(s.id) + '" title="눌러서 자세히 보기"><span>' + esc(s.code + ' ' + s.title) + '</span><span>' + badge + (s.memoText ? '<span class="memo-badge" title="열린 메모(버그·기능·테스트)">' + esc(s.memoText) + '</span>' : '') + '</span></div>'
             + issuesHtml
             + '<div class="card-meta"><b>누가:</b> ' + mk.icon + ' ' + esc((s.mode || {}).text || mk.label) + '<br/><b>언제:</b> ' + esc(s.when) + '<br/><b>승인:</b> ' + esc(s.approval) + '</div>'
             + checksHtml + '<div class="chips">' + chipHtml + '</div>' + notesHtml + '</div>';
@@ -4636,7 +4685,7 @@ ${mindmapBody}
       midNodes.forEach((s, i) => {
         const c = colorOf(s.status, s.kind === 'gate' ? ['#fef3c7', '#2563eb'] : ['#dbeafe', '#2563eb']);
         const mk = DATA.modeKinds[(s.mode || {}).kind] || DATA.modeKinds.ai;
-        pos.set(s.id, {x: 470, y: 20 + i * midGap, w: 260, h: 28, label: mk.icon + ' ' + s.code + ' ' + s.title, target: 'S_' + s.id, path: '', fill: c[0], stroke: c[1]});
+        pos.set(s.id, {x: 470, y: 20 + i * midGap, w: 260, h: 28, label: mk.icon + ' ' + s.code + ' ' + s.title + (s.memoText ? ' ' + s.memoText : ''), target: 'S_' + s.id, path: '', fill: c[0], stroke: c[1]});
       });
       rightNodes.forEach((n, i) => pos.set(n.path, {x: 920, y: 20 + i * ROW, w: 250, h: 24, label: n.label, target: '', path: n.path, fill: '#fef3c7', stroke: '#d97706'}));
 
@@ -4739,6 +4788,7 @@ ${mindmapBody}
         drawerBody.querySelectorAll('[data-loop-view]').forEach((el) => { el.onclick = () => showLoopView(el.dataset.loopView); });
         drawerBody.querySelectorAll('[data-memo-open]').forEach((el) => { el.onclick = () => window.showMemoList(el.dataset.memoOpen); });
         drawerBody.querySelectorAll('[data-memo-idx]').forEach((el) => { el.onclick = () => window.showMemoDetail(Number(el.dataset.memoIdx)); });
+        drawerBody.querySelectorAll('[data-work-memo]').forEach((el) => { el.onclick = () => window.showWorkMemoDetail(Number(el.dataset.workMemo)); });
       };
       const show = (title, html) => {
         drawerPush();
@@ -4886,13 +4936,117 @@ ${mindmapBody}
         html += '<div style="margin-top:10px;"><button class="btn-light" data-open="knowledge/idea-memo.md">📄 메모함 원본 파일 열기</button></div>';
         show('📝 ' + m.title, html);
       };
+      const WORK = (DATA.workMemos && DATA.workMemos.items) || [];
+      const WORK_STAGE_CODES = (DATA.workMemos && DATA.workMemos.stageCodes) || {};
+      const WORK_KINDS = [['bug', '🐞', '버그'], ['feature', '✨', '기능'], ['test', '🧪', '테스트']];
+      const workOpenCount = (kind) => WORK.filter((w) => w.kind === kind && w.status === 'open').length;
+      const workStageText = (w) => (w.stageIds || []).map((id) => WORK_STAGE_CODES[id] || id).join(', ');
+      const WORK_ROUTES = (DATA.workMemos && DATA.workMemos.routes) || {};
+      const workRouteText = (w) => { const r = WORK_ROUTES[w.route]; return r ? r.icon + ' ' + r.label : '❔ 처리 길 미정'; };
+      const workRouteFull = (w) => workRouteText(w) + (w.movedTo ? ' (논의로 옮김: ' + w.movedTo + ')' : '');
+      const workComments = (w) => (Array.isArray(w.comments) ? w.comments : []);
+      const workNeedsAnswer = (w) => { const c = workComments(w); return c.length > 0 && c[c.length - 1].by === '대표님'; };
+      const workThreadHtml = (w) => {
+        const list = workComments(w);
+        if (!list.length) return '<div class="df-sub">아직 코멘트가 없습니다.</div>';
+        return list.map((c) => '<div class="memo-cmt ' + (c.by === '대표님' ? 'owner' : 'ai') + '">'
+          + '<div class="memo-cmt-head">' + esc(c.by) + ' · ' + esc(String(c.at || '').slice(0, 16).replace('T', ' ')) + '</div>'
+          + '<div class="memo-cmt-body">' + esc(c.text) + '</div></div>').join('')
+          + (workNeedsAnswer(w) ? '<div class="df-sub">💬 대표님 코멘트에 AI가 아직 답하지 않았습니다.</div>' : '');
+      };
+      const workDateText = (w) => String(w.createdAt || '').slice(0, 10) + (w.pc ? ' · ' + w.pc : '');
+      const memoTabs = (active) => {
+        const ideaPending = MEMOS.filter((m) => m.pending).length;
+        let h = '<div class="memo-tabs"><button class="memo-tab' + (active === 'idea' ? ' active' : '') + '" data-memo-open="pending">💡 아이디어 ' + ideaPending + '</button>';
+        WORK_KINDS.forEach((k) => {
+          h += '<button class="memo-tab' + (active === k[0] ? ' active' : '') + '" data-memo-open="' + k[0] + '">' + k[1] + ' ' + k[2] + ' ' + workOpenCount(k[0]) + '</button>';
+        });
+        return h + '</div>';
+      };
+      window.showWorkMemoDetail = (idx) => {
+        const w = WORK[idx];
+        if (!w) return;
+        const kind = WORK_KINDS.find((k) => k[0] === w.kind) || ['', '📝', '메모'];
+        const isOpen = w.status === 'open';
+        let html = '<div style="margin-bottom:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">'
+          + '<span class="f-badge ' + (isOpen ? 'warn' : 'ok') + '">' + (isOpen ? '⏳ 열림' : '✅ 끝남') + '</span>'
+          + '<span style="font-size:12px;color:#475569;">' + esc(workDateText(w)) + (w.ai ? ' · ' + esc(w.ai) : '') + '</span>'
+          + '</div>';
+        html += sec('처리 길') + '<div>' + esc(workRouteFull(w)) + '</div>';
+        if (workStageText(w)) html += sec('걸린 단계') + '<div>' + esc(workStageText(w)) + '</div>';
+        html += sec('자세한 내용') + '<div class="memo-full-box">' + esc(w.detail || '(자세한 내용 없음)') + '</div>';
+        if (w.source) html += sec('어디서 나온 이야기') + '<div class="memo-full-box">' + esc(w.source) + '</div>';
+        if (!isOpen) html += sec('끝낸 근거 (' + esc(String(w.doneAt || '').slice(0, 10)) + ')') + '<div class="memo-full-box">' + esc(w.evidence || '') + '</div>';
+        html += sec('코멘트') + '<div id="work-thread">' + workThreadHtml(w) + '</div>'
+          + '<div style="margin-top:8px;"><textarea id="work-cmt-text" rows="3" style="width:100%;box-sizing:border-box;font-size:13px;padding:6px;border:1px solid #cbd5e1;border-radius:6px;" placeholder="이 메모에 남기고 싶은 말을 적어 주세요"></textarea>'
+          + '<div style="margin-top:6px;"><button class="btn-light" id="work-cmt-btn">💬 코멘트 달기</button> <span id="work-cmt-msg" class="df-sub"></span></div></div>';
+        html += '<div style="margin-top:10px;"><button class="btn-light" data-open="knowledge/work-memos.json">📄 메모장 원본 파일 열기</button></div>';
+        show(kind[1] + ' ' + w.title, html);
+        const cmtBtn = drawerBody.querySelector('#work-cmt-btn');
+        if (cmtBtn) cmtBtn.onclick = async () => {
+          const box = drawerBody.querySelector('#work-cmt-text');
+          const msg = drawerBody.querySelector('#work-cmt-msg');
+          const text = box ? box.value.trim() : '';
+          if (!text) { msg.textContent = '코멘트를 먼저 적어 주세요.'; return; }
+          if (location.protocol === 'file:') { alert('코멘트 저장은 대시보드 서버(http://localhost:3001/workflow-map)에서 열 때 작동합니다.'); return; }
+          cmtBtn.disabled = true;
+          msg.textContent = '저장 중…';
+          try {
+            const res = await fetch('/api/workflow-map/work-memo-comment', {
+              method: 'POST',
+              headers: {'Content-Type': 'application/json'},
+              body: JSON.stringify({id: w.id, text}),
+            });
+            const out = await res.json().catch(() => ({}));
+            if (!res.ok) { msg.textContent = out.error || '저장하지 못했습니다.'; cmtBtn.disabled = false; return; }
+            w.comments = (out.item && out.item.comments) || [];
+            drawerBody.querySelector('#work-thread').innerHTML = workThreadHtml(w);
+            box.value = '';
+            msg.textContent = '저장했습니다.';
+          } catch (err) {
+            msg.textContent = '저장 오류: ' + err.message;
+          }
+          cmtBtn.disabled = false;
+        };
+      };
+      const showWorkList = (kind, showAll) => {
+        const info = WORK_KINDS.find((k) => k[0] === kind) || WORK_KINDS[0];
+        const mine = WORK.map((w, idx) => ({ w, idx })).filter((x) => x.w.kind === kind);
+        const openCnt = mine.filter((x) => x.w.status === 'open').length;
+        const list = showAll ? mine : mine.filter((x) => x.w.status === 'open');
+        let html = memoTabs(kind) + '<div class="memo-filter-bar">'
+          + '<button class="btn-light' + (showAll ? '' : ' active') + '" data-memo-open="' + kind + '">열린 것 ' + openCnt + '</button>'
+          + '<button class="btn-light' + (showAll ? ' active' : '') + '" data-memo-open="' + kind + '-all">끝난 것도 보기 ' + mine.length + '</button>'
+          + '<button class="btn-light" data-open="knowledge/work-memos.json">📄 원본 파일</button>'
+          + '</div>';
+        if (!list.length) html += '<div class="df-sub">' + (showAll ? '이 종류의 메모가 아직 없습니다.' : '열린 ' + info[2] + ' 메모가 없습니다.') + '</div>';
+        html += list.map((x) => {
+          const w = x.w;
+          const isOpen = w.status === 'open';
+          const plain = String(w.detail || '');
+          const preview = plain.length > 110 ? plain.slice(0, 109) + '…' : plain;
+          return '<div class="memo-item work ' + kind + (isOpen ? '' : ' done') + '" data-work-memo="' + x.idx + '">'
+            + '<div style="display:flex;justify-content:space-between;gap:6px;align-items:center;margin-bottom:4px;">'
+            + '<span class="f-badge ' + (isOpen ? 'warn' : 'ok') + '">' + (isOpen ? '⏳ 열림' : '✅ 끝남') + (workStageText(w) ? ' · ' + esc(workStageText(w)) : '') + '</span>'
+            + '<span style="font-size:11.5px;color:#64748b;">' + esc(workDateText(w)) + '</span>'
+            + '</div>'
+            + '<div style="font-size:11.5px;color:#475569;margin-bottom:3px;">' + esc(workRouteFull(w)) + '</div>'
+            + '<div style="font-weight:700;font-size:13px;color:#0f172a;margin-bottom:4px;">' + esc(w.title) + (workComments(w).length ? ' <span class="memo-badge">💬' + workComments(w).length + (workNeedsAnswer(w) ? ' 답 필요' : '') + '</span>' : '') + '</div>'
+            + (preview ? '<div style="font-size:12px;color:#475569;line-height:1.5;">' + esc(preview) + '</div>' : '')
+            + (isOpen ? '' : '<div style="font-size:12px;color:#166534;line-height:1.5;margin-top:4px;">근거: ' + esc(String(w.evidence || '').length > 110 ? String(w.evidence).slice(0, 109) + '…' : String(w.evidence || '')) + '</div>')
+            + '<div style="font-size:11.5px;color:#0d9488;font-weight:600;margin-top:5px;">눌러서 자세히 보기 →</div>'
+            + '</div>';
+        }).join('');
+        show(info[1] + ' ' + info[2] + ' 메모 (열린 것 ' + openCnt + ')', html);
+      };
       window.showMemoList = (mode) => {
         const curMode = mode || 'pending';
+        if (WORK_KINDS.some((k) => curMode === k[0] || curMode === k[0] + '-all')) return showWorkList(curMode.replace('-all', ''), curMode.indexOf('-all') > 0);
         const indexed = MEMOS.map((m, idx) => ({ m, idx }));
         const pendingCnt = indexed.filter((x) => x.m.pending).length;
         const doneCnt = indexed.length - pendingCnt;
         const list = curMode === 'all' ? indexed : indexed.filter((x) => (curMode === 'pending' ? x.m.pending : !x.m.pending));
-        let html = '<div class="memo-filter-bar">'
+        let html = memoTabs('idea') + '<div class="memo-filter-bar">'
           + '<button class="btn-light' + (curMode === 'pending' ? ' active' : '') + '" data-memo-open="pending">대기 ' + pendingCnt + '</button>'
           + '<button class="btn-light' + (curMode === 'all' ? ' active' : '') + '" data-memo-open="all">전체 ' + indexed.length + '</button>'
           + '<button class="btn-light' + (curMode === 'done' ? ' active' : '') + '" data-memo-open="done">끝남 ' + doneCnt + '</button>'
@@ -4913,7 +5067,7 @@ ${mindmapBody}
             + '<div style="font-size:11.5px;color:#0d9488;font-weight:600;margin-top:5px;">눌러서 아이디어 전문 보기 →</div>'
             + '</div>';
         }).join('');
-        show('📝 흐름 개선 메모함 (' + list.length + '/' + indexed.length + ')', html);
+        show('📝 메모함 · 아이디어 (' + list.length + '/' + indexed.length + ')', html);
       };
       document.querySelectorAll('.todo-chip[data-todo]').forEach((b) => { b.onclick = () => window.showTodo(b.dataset.todo); });
       const memoChip = document.getElementById('todo-memo-chip');

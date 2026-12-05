@@ -375,6 +375,197 @@
     ]
   },
   {
+    "id": "2026-12-05-work-memo-pads",
+    "date": "2026-12-05",
+    "status": "applied",
+    "source": "chat",
+    "title": "대화 결정: 놓친 일 메모장(버그·기능·테스트) — AI가 바로 적고, AI 첫 코멘트·처리 방식·대표님 코멘트로 메모장만 보면 알 수 있게",
+    "summary": "대화하다 보면 기능 이야기 중 버그를 찾고, 버그를 잡다 기능 이야기를 잊는 일이 잦다(12/05 이 대화만 해도 여러 번). 그래서 연결 지도 📝 메모함 안에 🐞 버그·✨ 기능·🧪 테스트 탭을 두고, AI가 대화 중 그 자리에서 적는다. 메모마다 AI가 어떻게·얼마나·왜를 첫 코멘트로 달고, 처리 방식(⚡ 바로 처리 · 논의 과정으로 · 🙋 대표님 결정)을 표시한다. 대표님은 그 아래 코멘트를 단다. 끝낼 때는 실행 근거가 있어야 한다.",
+    "why": "대표님 12/05: 주제가 버그↔기능 사이로 넘어가며 앞 이야기를 잊고, 고쳤지만 끝단까지 돌려 보지 않은 것도 놓친다. 메모장만 보면 큰 작업이라 논의로 옮길지, 바로 처리할지 알 수 있어야 한다.",
+    "currentAndGaps": [
+      "아이디어 메모함(흐름 개선, 7일 정산 때 꺼냄)만 있었고, 대화 중 놓친 버그·기능·테스트를 적는 자리가 없었다.",
+      "고친 뒤 실제로 끝까지 돌려 보지 못한 것(예: 소네트 대체, 파일 남기기)이 인수인계 글 속에만 묻혀 있었다.",
+      "맥락 압축·새 세션으로 넘어가면 대화 중 남은 일이 사라졌다."
+    ],
+    "proposal": [
+      "메모함 안 탭 3개(🐞 버그·✨ 기능·🧪 테스트), 단계 상자에 개수 표시, AI용 요약 맨 위에 열린 메모 절.",
+      "AI가 대화 중 바로 적고, 처리 방식과 AI 첫 코멘트를 같이 단다. 대표님은 지도에서 코멘트를 단다(답 안 한 대표님 코멘트는 표시가 남음).",
+      "열린 메모는 브리핑 첫머리·맥락 압축 뒤·새 세션 시작·마무리 때 먼저 알린다. 닫을 때는 근거 필수."
+    ],
+    "tradeoffs": [
+      "메모가 쌓이기만 하면 또 하나의 할 일 목록이 된다. 근거 없이는 닫을 수 없게 해 둔 대신, 열린 것이 늘면 브리핑이 길어진다.",
+      "맥락 압축 뒤 알림은 12/05 실제 압축 때 한 번 떴다. 지도에서 대표님 코멘트 저장은 화면으로 확인했고, 빈 글·없는 메모 거절은 시험으로만 확인."
+    ],
+    "relatedFiles": [
+      {
+        "path": "scripts/work-memo.mjs",
+        "label": "메모장 적기·닫기·코멘트·처리 방식"
+      },
+      {
+        "path": "knowledge/work-memos.json",
+        "label": "메모장 내용"
+      },
+      {
+        "path": "scripts/workflow-map.mjs",
+        "label": "지도 메모함 탭·단계 표시"
+      }
+    ],
+    "mindmapMd": "# 놓친 일 메모장 (12/05)\n## 왜\n- 버그↔기능 대화가 넘나들며 앞 이야기를 잊음\n- 끝단까지 안 돌려 본 수리가 묻힘\n## 무엇\n- 🐞 버그 · ✨ 기능 · 🧪 테스트 탭\n- AI가 바로 적음 + AI 첫 코멘트\n- 처리 방식: ⚡ 바로 · 논의로 · 🙋 대표님 결정\n- 대표님 코멘트\n- 닫을 때 근거 필수\n## 알림\n- 브리핑 첫머리\n- 맥락 압축 뒤 · 새 세션\n- 마무리 때\n- 지도 단계 상자",
+    "comments": {},
+    "appliedItems": {
+      "memo-tabs-and-stage-badges": {
+        "state": "active",
+        "note": "메모함 안 🐞·✨·🧪 탭, 단계 상자 개수, AI용 요약 열린 메모 절",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/workflow-map.test.mjs",
+              "has": "열린 메모(버그·기능·테스트): 메모함 탭·단계 표시·ai-summary 절"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/workflow-map.mjs",
+            "has": "workMemos"
+          }
+        ]
+      },
+      "close-needs-evidence": {
+        "state": "active",
+        "note": "메모를 닫을 때는 실행 근거가 있어야 함",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/work-memo.test.mjs",
+              "has": "closeWorkMemo: 근거가 없으면 끝낼 수 없고"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/work-memo.mjs",
+            "has": "export function closeWorkMemo"
+          }
+        ]
+      },
+      "route-and-ai-comment": {
+        "state": "active",
+        "note": "메모마다 처리 방식(바로·논의로·대표님 결정)과 AI 첫 코멘트",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/work-memo.test.mjs",
+              "has": "setWorkMemoRoute: 처리 길을 정하고"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/work-memo.mjs",
+            "has": "export function setWorkMemoRoute"
+          },
+          {
+            "path": "AGENTS.md",
+            "has": "놓친 일 메모장"
+          }
+        ]
+      },
+      "owner-comments": {
+        "state": "active",
+        "note": "대표님이 지도에서 메모에 코멘트를 달고, 답 안 한 코멘트는 표시가 남음",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/work-memo.test.mjs",
+              "has": "addWorkMemoComment: 코멘트가 이어 붙고"
+            },
+            {
+              "path": "scripts/tests/work-memo.test.mjs",
+              "has": "서버 코멘트 통로(2026-12-05)"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/youtube-analytics-server.mjs",
+            "has": "/api/workflow-map/work-memo-comment"
+          }
+        ]
+      },
+      "remind-on-start-and-compact": {
+        "state": "active",
+        "note": "브리핑 첫머리·맥락 압축 뒤·새 세션에서 열린 메모를 먼저 알림",
+        "check": {
+          "deterministic": false,
+          "why": "시작 훅이 실제로 뜨는지는 기계 시험으로 못 본다. 12/05 맥락 압축 뒤 실제로 열린 메모 7개가 떴음을 대화에서 확인."
+        },
+        "wiredIn": [
+          {
+            "path": ".claude/settings.json",
+            "has": "brief --hook"
+          },
+          {
+            "path": "scripts/session-briefing-hook.mjs",
+            "has": "renderWorkMemoSection"
+          },
+          {
+            "path": "knowledge/playbooks/briefing/00-autonomous-briefing.md",
+            "has": "열린 메모장 먼저"
+          }
+        ]
+      }
+    },
+    "linkItems": [
+      {
+        "id": "memo-tabs-and-stage-badges",
+        "label": "① 메모함 탭·단계 표시"
+      },
+      {
+        "id": "close-needs-evidence",
+        "label": "② 닫을 때 근거 필수"
+      },
+      {
+        "id": "route-and-ai-comment",
+        "label": "③ 처리 방식·AI 첫 코멘트"
+      },
+      {
+        "id": "owner-comments",
+        "label": "④ 대표님 코멘트"
+      },
+      {
+        "id": "remind-on-start-and-compact",
+        "label": "⑤ 시작·압축 뒤 알림"
+      }
+    ],
+    "suggestedLinks": [
+      {
+        "itemId": "memo-tabs-and-stage-badges",
+        "stageId": "S_REVIEW"
+      },
+      {
+        "itemId": "close-needs-evidence",
+        "stageId": "S_REVIEW"
+      },
+      {
+        "itemId": "route-and-ai-comment",
+        "stageId": "S_REVIEW"
+      },
+      {
+        "itemId": "owner-comments",
+        "stageId": "S_REVIEW"
+      },
+      {
+        "itemId": "remind-on-start-and-compact",
+        "stageId": "S_REVIEW"
+      }
+    ]
+  },
+  {
     "id": "2026-12-05-studio-import-keep-and-sonnet-fallback",
     "date": "2026-12-05",
     "status": "applied",

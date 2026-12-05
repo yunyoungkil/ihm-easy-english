@@ -67,6 +67,7 @@ import { setThumbnailPick, setTitlePick, loadSheets as loadTransformSheets, vali
 import { loadCreatorStudy, saveCreatorStudy, loadAllCreatorStudies, collectReviewItems, patchCreatorStudy, applyStudyEditsToSheet, extractCutEnglish, checkApplyGuard, effectiveCutTexts, SAFE_SHEET_ID_RE } from './creator-study.mjs';
 import { answerStudentQuestion, feedbackViewerGuess, feedbackScriptEdit, reviewFullScript, parseFullScriptReview, parseScriptVerdict, stripScriptVerdictLine } from './creator-study-tutor.mjs';
 import { findNarrationTells, extractFixPairs, loadFixPairs, appendFixPairs } from './narration-tells.mjs';
+import { addWorkMemoComment, loadWorkMemos, saveWorkMemos } from './work-memo.mjs';
 
 function hubItemToReportShape(item) {
   if (!item) return null;
@@ -6011,6 +6012,21 @@ const server = createServer(async (req, res) => {
       await writeFile(discussionsPath, JSON.stringify(list, null, 2) + '\n', 'utf8');
       await regenerateWorkflowMap();
       return json(res, 200, {ok: true, discussion: target});
+    }
+    // 연결 지도 메모함(버그·기능·테스트) 항목에 대표님이 코멘트를 단다(2026-12-05 사용자 요청). 코멘트 저장 방식은 위 논의 코멘트와 같다.
+    if (req.method === 'POST' && url.pathname === '/api/workflow-map/work-memo-comment') {
+      const body = await readJsonBody(req);
+      const memoId = String(body?.id || '').trim();
+      const text = String(body?.text || '').trim();
+      if (!memoId || !text) return json(res, 400, {error: 'id와 text가 필요합니다.'});
+      const memoPath = join(projectDir, 'knowledge', 'work-memos.json');
+      if (!existsSync(memoPath)) return json(res, 404, {error: 'work-memos.json 파일이 없습니다.'});
+      const store = loadWorkMemos(projectDir);
+      if (!store.items.some((it) => it && it.id === memoId)) return json(res, 404, {error: '해당 메모를 찾지 못했습니다.'});
+      const next = addWorkMemoComment(store, memoId, {text, by: '대표님', now: new Date()});
+      saveWorkMemos(projectDir, next);
+      await regenerateWorkflowMap();
+      return json(res, 200, {ok: true, item: next.items.find((it) => it.id === memoId)});
     }
     if (req.method === 'POST' && url.pathname === '/api/workflow-map/apply') {
       const body = await readJsonBody(req);

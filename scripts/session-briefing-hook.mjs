@@ -27,6 +27,7 @@ import {auditGovernance, wikiHealthLine} from './lint-knowledge.mjs';
 import {startBackgroundSync} from './pc-sync.mjs';
 import {describeResult, safePull} from './safe-pull.mjs';
 import {setupAutomationChrome} from './setup-automation-chrome.mjs';
+import {loadWorkMemos, renderWorkMemoSection} from './work-memo.mjs';
 
 const projectDir = dirname(dirname(fileURLToPath(import.meta.url)));
 
@@ -68,6 +69,18 @@ if (process.env.BRIEFING_NO_SYNC !== '1') {
   if (pullNote) process.stderr.write(`${pullNote}
 `);
 }
+// 놓치기 쉬운 일 메모장(버그·기능·테스트, 2026-12-05): 열린 것이 있으면 안내 첫 줄 바로 아래에 붙여 일찍 보이게 한다. 읽기에 실패해도 대화 시작은 막지 않는다.
+const withWorkMemos = (text) => {
+  let section = '';
+  try {
+    section = renderWorkMemoSection(loadWorkMemos(projectDir));
+  } catch {
+    section = '';
+  }
+  if (!section) return text;
+  const firstBreak = text.indexOf('\n');
+  return firstBreak < 0 ? `${text}\n${section}` : `${text.slice(0, firstBreak)}\n${section}${text.slice(firstBreak)}`;
+};
 const withPullNote = (text) => (pullNote ? `${pullNote}
 ${text}` : text);
 
@@ -88,7 +101,7 @@ if (checkDaily) {
       lastBriefingAt: state?.lastBriefingAt,
       handoffNote: handoffLine(latestHandoff(projectDir)),
     });
-    process.stdout.write(`${renderSessionStartOutput(withPullNote(continuation))}\n`);
+    process.stdout.write(`${renderSessionStartOutput(withPullNote(withWorkMemos(continuation)))}\n`);
     process.exit(0);
   }
 }
@@ -124,4 +137,4 @@ if (check?.briefing) {
 if (!skipSync || Boolean(process.env.BRIEFING_STATE_FILE)) {
   await recordBriefingDone({statePath});
 }
-process.stdout.write(`${renderSessionStartOutput(withPullNote(buildBriefingContext(check, nextActions, handoffLine(latestHandoff(projectDir)))))}\n`);
+process.stdout.write(`${renderSessionStartOutput(withPullNote(withWorkMemos(buildBriefingContext(check, nextActions, handoffLine(latestHandoff(projectDir))))))}\n`);

@@ -41,6 +41,7 @@ test('데이터를 바꾸는 서버 통로는 허용 목록 안에서만 늘린�
     '/api/creator-study-tutor', // 대표님 1:1 발음 과외방 즉시 AI 답변·맞춤 피드백·꼬리 질문(2026-11-26 사용자 요청·승인)
     '/api/workflow-map/comment', // 연결 지도 논의 과정 문장별 인라인 코멘트 저장(2026-12-02 사용자 요청)
     '/api/workflow-map/apply', // 연결 지도 논의 완료·전체 지도 자동 동기화(2026-12-02 사용자 요청)
+    '/api/workflow-map/work-memo-comment', // 연결 지도 메모함(버그·기능·테스트) 항목 코멘트 저장(2026-12-05 사용자 요청)
   ]);
   const posts = new Set();
   for (const line of serverLines) {

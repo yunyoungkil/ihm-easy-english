@@ -39,7 +39,11 @@ import {
   renderResearchSynergyMindmap,
   renderViewerHtml,
   scanReferenceBundles,
+  MAP_STAMP_TOKEN,
+  sameExceptStamp,
+  writeMapOutputs,
 } from '../workflow-map.mjs';
+import {WORKFLOW_MAP_OUTPUT_FILES} from '../workflow-map-outputs.mjs';
 
 const projectDir = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
 
@@ -227,12 +231,15 @@ test('머메이드·마크맵·AI 요약 렌더러가 필수 구조와 안전 �
 
 test('실제 저장소에서 generateWorkflowMaps 실행 후 auditGovernance(wiki:lint)가 통과한다', async () => {
   const result = await generateWorkflowMaps(projectDir, {now: new Date()});
-  assert.equal(result.filesWritten.length, 9);
-  assert.ok(result.filesWritten.includes('knowledge/workflow-map/04-research-synergy-flow.md'));
-  assert.ok(result.filesWritten.includes('knowledge/workflow-map/ai-summary.md'));
-  assert.ok(!result.filesWritten.some((p) => p.endsWith('05-data-flow.md')), '데이터 흐름 문서는 AI 진입점(ai-summary.md)에 합쳤다');
-  assert.ok(result.filesWritten.includes('knowledge/workflow-map/viewer.html'));
-  for (const rel of result.filesWritten) {
+  // 내용이 그대로인 파일은 쓰지 않으므로(2026-12-05) 쓴 것 + 그대로 둔 것이 9종이다.
+  const allFiles = [...result.filesWritten, ...result.filesUnchanged];
+  assert.equal(allFiles.length, 9);
+  assert.equal(WORKFLOW_MAP_OUTPUT_FILES.length, 9);
+  assert.ok(allFiles.includes('knowledge/workflow-map/04-research-synergy-flow.md'));
+  assert.ok(allFiles.includes('knowledge/workflow-map/ai-summary.md'));
+  assert.ok(!allFiles.some((p) => p.endsWith('05-data-flow.md')), '데이터 흐름 문서는 AI 진입점(ai-summary.md)에 합쳤다');
+  assert.ok(allFiles.includes('knowledge/workflow-map/viewer.html'));
+  for (const rel of allFiles) {
     assert.ok(existsSync(join(projectDir, rel)), `생성 파일 없음: ${rel}`);
   }
   const gov = await auditGovernance(projectDir, {now: new Date()});
@@ -376,6 +383,71 @@ test('DAILY_LOOP_STEPS: 지도 단계표가 실제 매일 루프(daily-loop.mjs)
     assert.ok(/[가-힣]/.test(d.label), `${d.key} 단계 이름은 쉬운 한글로`);
     assert.ok(existsSync(join(projectDir, d.script)), `${d.key} 단계 도구 없음: ${d.script}`);
   }
+});
+
+test('지도 다시 그리기(2026-12-05): 시각만 다르면 파일을 쓰지 않고, 내용이 바뀌면 새 시각으로 쓴다', () => {
+  const tpl = `# 지도 (${MAP_STAMP_TOKEN})\n> 갱신: ${MAP_STAMP_TOKEN} · 단계 23개\n`;
+  const old = '# 지도 (2026-12-04 17:09 KST)\n> 갱신: 2026-12-04 17:09 KST · 단계 23개\n';
+  assert.equal(sameExceptStamp(tpl, old), true, '시각만 다른 경우');
+  assert.equal(sameExceptStamp(tpl, old.replace(/\n/g, '\r\n')), true, '받기 뒤 줄바꿈(CRLF)만 다른 경우');
+  assert.equal(sameExceptStamp(tpl, old.replace('23개', '24개')), false, '내용이 바뀐 경우');
+  assert.equal(sameExceptStamp(tpl, '# 지도 (2026-12-04 17:09 KST)\n> 갱신: 2026-12-03 01:00 KST · 단계 23개\n'), false, '한 파일 안 두 시각이 다르면 같은 지도가 아니다');
+  assert.equal(sameExceptStamp(tpl, ''), false, '파일이 없으면 새로 쓴다');
+  assert.equal(sameExceptStamp('시각 없는 내용\n', '시각 없는 내용\n'), true);
+
+  const dir = mkdtempSync(join(tmpdir(), 'wf-map-stamp-'));
+  try {
+    const first = writeMapOutputs(dir, [['a.md', tpl], ['b.md', `내용 B ${MAP_STAMP_TOKEN}\n`]], '2026-12-04 17:09 KST');
+    assert.deepEqual(first.filesWritten.sort(), ['a.md', 'b.md']);
+    // 다시 그렸는데 내용이 그대로 → 아무것도 쓰지 않고, 파일 속 시각도 그대로다
+    const second = writeMapOutputs(dir, [['a.md', tpl], ['b.md', `내용 B ${MAP_STAMP_TOKEN}\n`]], '2026-12-05 14:00 KST');
+    assert.deepEqual(second.filesWritten, []);
+    assert.deepEqual(second.filesUnchanged.sort(), ['a.md', 'b.md']);
+    assert.equal(readFileSync(join(dir, 'a.md'), 'utf8'), old);
+    // 한 파일만 내용이 바뀜 → 그 파일만 새 시각으로 쓴다
+    const third = writeMapOutputs(dir, [['a.md', tpl.replace('23개', '24개')], ['b.md', `내용 B ${MAP_STAMP_TOKEN}\n`]], '2026-12-05 15:00 KST');
+    assert.deepEqual(third.filesWritten, ['a.md']);
+    assert.match(readFileSync(join(dir, 'a.md'), 'utf8'), /2026-12-05 15:00 KST · 단계 24개/);
+    assert.match(readFileSync(join(dir, 'b.md'), 'utf8'), /2026-12-04 17:09 KST/);
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
+});
+
+test('지도 생성기와 받기 도구가 같은 생성 파일 목록을 쓴다(2026-12-05)', () => {
+  const src = readFileSync(join(projectDir, 'scripts', 'workflow-map.mjs'), 'utf8');
+  for (const name of WORKFLOW_MAP_OUTPUT_FILES) {
+    assert.ok(src.includes(`'${name}': render`), `지도 파일 ${name}을 그리는 함수가 MAP_RENDERERS에 없음`);
+  }
+});
+
+test('루프 상태는 파일 시각이 아니라 실행 기록 안의 시각으로 본다(2026-12-05: 노트북 "16일째 안 돎" 오경보)', () => {
+  const nowIso = '2026-12-05T05:00:00.000Z';
+  const base = {nowIso, stageStates: new Map(), discussions: [], dataMapRows: []};
+  // 이 PC 파일은 16일 전 시각이지만, 읽어 온 기록(공유본)은 4시간 전에 끝났다
+  const oldMtime = Date.parse(nowIso) - 16 * 24 * 3600 * 1000;
+  const fresh = buildDataFlowModel({
+    ...base,
+    fileInfo: {'data/youtube/daily-loop.json': {exists: true, mtimeMs: oldMtime}},
+    dailyLoop: {startedAt: '2026-12-04T16:00:00.000Z', finishedAt: '2026-12-05T01:00:00.000Z', steps: {}},
+  });
+  assert.equal(fresh.loop.notRun, false);
+  const loopRow = fresh.files.find((f) => f.path === 'data/youtube/daily-loop.json');
+  assert.ok(loopRow && loopRow.status !== 'stale' && loopRow.status !== 'broken', `실행 기록 줄 상태: ${loopRow?.status}`);
+  // 이 PC에 기록 파일이 없어도 공유본이 있으면 "파일 없음"으로 보지 않는다
+  const noLocal = buildDataFlowModel({
+    ...base,
+    fileInfo: {},
+    dailyLoop: {startedAt: '2026-12-04T16:00:00.000Z', finishedAt: '2026-12-05T01:00:00.000Z', steps: {}},
+  });
+  assert.notEqual(noLocal.files.find((f) => f.path === 'data/youtube/daily-loop.json')?.status, 'broken');
+  // 기록 자체가 정말 오래됐으면 여전히 "안 돎"으로 잡는다
+  const stale = buildDataFlowModel({
+    ...base,
+    fileInfo: {'data/youtube/daily-loop.json': {exists: true, mtimeMs: oldMtime}},
+    dailyLoop: {startedAt: '2026-11-19T02:09:09.447Z', finishedAt: '2026-11-19T02:26:37.592Z', steps: {}},
+  });
+  assert.equal(stale.loop.notRun, true);
 });
 
 test('지도 표기 원칙: 단계마다 누가 움직이는지(자동·AI·대표님)가 있고, 스킬·도구·규칙 이름은 한글 기능 설명(영어명)이다', () => {

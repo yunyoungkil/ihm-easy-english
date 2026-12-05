@@ -5,7 +5,7 @@ import {execFileSync} from 'node:child_process';
 import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, readdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {safePull, isDataPath, describeResult} from '../safe-pull.mjs';
+import {safePull, isDataPath, isRegeneratedPath, describeResult} from '../safe-pull.mjs';
 
 const git = (cwd, ...args) => execFileSync('git', ['-c', 'core.autocrlf=false', ...args], {cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']}).trim();
 const write = (root, rel, text) => { mkdirSync(join(root, rel, '..'), {recursive: true}); writeFileSync(join(root, rel), text, 'utf8'); };
@@ -181,4 +181,61 @@ test('바꿔 끼운 git으로 fetch 실패를 던지지 않고 알린다', async
   };
   const r = await safePull({projectDir: '.', git: git2, backupRoot: join(tmpdir(), 'unused')});
   assert.deepEqual(r, {ok: false, stage: 'fetch', error: 'network down'});
+});
+
+test('⑧ 이 PC가 다시 그린 연결 지도(생성 파일)가 원격 지도와 부딪히면 백업 후 원격 것으로 맞추고 받는다(2026-12-05)', async () => {
+  // 12/05 아침 노트북: 대시보드를 켤 때 시각만 바뀐 지도 9개가 남아, 집 PC가 지도를 올린 뒤 받기가 멈췄다.
+  const {a, b, backupRoot} = setup();
+  pushFromA(a, {'knowledge/workflow-map/viewer.html': '<p>갱신 2026-12-04 17:09 KST</p>\n', 'knowledge/workflow-map/discussions.json': '[]\n'}, 'map v1');
+  const first = await safePull({projectDir: b, backupRoot});
+  assert.equal(first.ok, true);
+  write(b, 'knowledge/workflow-map/viewer.html', '<p>갱신 2026-12-04 17:10 KST</p>\n'); // 노트북이 다시 그림(시각만 다름)
+  pushFromA(a, {'knowledge/workflow-map/viewer.html': '<p>갱신 2026-12-05 01:48 KST · 새 논의</p>\n'}, 'map v2');
+  const r = await safePull({projectDir: b, backupRoot});
+  assert.equal(r.ok, true, describeResult(r));
+  assert.deepEqual(r.restored, ['knowledge/workflow-map/viewer.html']);
+  assert.equal(read(b, 'knowledge/workflow-map/viewer.html'), '<p>갱신 2026-12-05 01:48 KST · 새 논의</p>\n');
+  assert.equal(read(r.backupDir, 'knowledge/workflow-map/viewer.html'), '<p>갱신 2026-12-04 17:10 KST</p>\n');
+  assert.deepEqual(r.conflictsNonData, []);
+});
+
+test('⑧ 지도 원본(논의 기록)이 부딪히면 생성 파일과 달리 건드리지 않고 멈춘다', async () => {
+  const {a, b, backupRoot} = setup();
+  pushFromA(a, {'knowledge/workflow-map/discussions.json': '[]\n'}, 'disc v1');
+  await safePull({projectDir: b, backupRoot});
+  write(b, 'knowledge/workflow-map/discussions.json', '[{"id":"노트북 논의"}]\n');
+  pushFromA(a, {'knowledge/workflow-map/discussions.json': '[{"id":"집 논의"}]\n'}, 'disc v2');
+  const r = await safePull({projectDir: b, backupRoot});
+  assert.equal(r.ok, false);
+  assert.equal(r.stage, 'conflict');
+  assert.deepEqual(r.conflictsNonData, ['knowledge/workflow-map/discussions.json']);
+  assert.equal(read(b, 'knowledge/workflow-map/discussions.json'), '[{"id":"노트북 논의"}]\n');
+});
+
+test('⑧ isRegeneratedPath: 지도 생성 파일 9종만 맞는다', () => {
+  assert.equal(isRegeneratedPath('knowledge/workflow-map/viewer.html'), true);
+  assert.equal(isRegeneratedPath(['knowledge', 'workflow-map', 'ai-summary.md'].join(String.fromCharCode(92))), true, '윈도 경로 구분자도 맞는다');
+  assert.equal(isRegeneratedPath('knowledge/workflow-map/discussions.json'), false);
+  assert.equal(isRegeneratedPath('scripts/workflow-map.mjs'), false);
+  assert.equal(isRegeneratedPath('knowledge/workflow-map/README.md'), true);
+  assert.equal(isRegeneratedPath('README.md'), false);
+});
+
+test('⑨ 지난 받기가 지도 파일에 충돌 표시(UU)를 남겼으면, 원격이 다시 안 바꿨어도 백업 후 맞추고 받는다(2026-12-05)', async () => {
+  // 새벽 데이터 올리기가 거절되면 pull --rebase --autostash가 다시 그린 지도에 충돌 표시를 남길 수 있다(11/27 실측: 종료 코드 0, UU).
+  const {a, b, backupRoot} = setup();
+  pushFromA(a, {'knowledge/workflow-map/viewer.html': 'v1\n'}, 'map v1');
+  await safePull({projectDir: b, backupRoot});
+  write(b, 'knowledge/workflow-map/viewer.html', 'v1 다시 그림\n');
+  pushFromA(a, {'knowledge/workflow-map/viewer.html': 'v2\n'}, 'map v2');
+  try { git(b, 'pull', '--rebase', '--autostash'); } catch { /* 충돌 표시를 남기는 것이 목적 */ }
+  const unmergedBefore = git(b, 'diff', '--name-only', '--diff-filter=U');
+  assert.equal(unmergedBefore, 'knowledge/workflow-map/viewer.html', `UU 상태를 만들지 못함: ${git(b, 'status', '--porcelain')}`);
+  pushFromA(a, {'data/youtube/catalog.json': '{"v":3}\n'}, 'data only');
+  const r = await safePull({projectDir: b, backupRoot});
+  assert.equal(r.ok, true, describeResult(r));
+  assert.ok(r.restored.includes('knowledge/workflow-map/viewer.html'));
+  assert.equal(read(b, 'knowledge/workflow-map/viewer.html'), 'v2\n');
+  assert.equal(read(b, 'data/youtube/catalog.json'), '{"v":3}\n');
+  assert.equal(git(b, 'diff', '--name-only', '--diff-filter=U'), '');
 });

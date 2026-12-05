@@ -4,6 +4,8 @@
 //
 // 규칙:
 //   - 원격에서도 바뀐 자동 데이터 파일(SYNC_INCLUDE 경로)만 백업한 뒤 원격 것으로 맞춘다. 다른 데이터 파일(사람이 정리한 것)은 건드리지 않는다.
+//   - 연결 지도 생성 파일 9종(scripts/workflow-map-outputs.mjs)도 같이 다룬다(2026-12-05): 어느 PC에서나 지금 코드·데이터로 다시
+//     만들 수 있어서, 이 PC가 다시 그린 것이 원격과 부딪히면 백업 뒤 원격 것으로 맞춘다. 지도 원본(discussions.json·생성 코드)은 해당 없음.
 //   - 코드·문서가 부딪히면 아무것도 건드리지 않고 받지 않은 채 {ok:false, stage:'conflict', conflictsNonData}로 알린다.
 //     git이 멈추면 그 오류를 그대로 돌려준다.
 //   - 던지지 않는다. 실패는 {ok:false, stage, error}로 알린다. force 동작은 없다.
@@ -15,6 +17,7 @@ import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {promisify} from 'node:util';
 import {SYNC_INCLUDE} from './loop-data-sync.mjs';
+import {WORKFLOW_MAP_OUTPUT_PATHS} from './workflow-map-outputs.mjs';
 
 const execFileAsync = promisify(execFile);
 
@@ -41,6 +44,15 @@ export function isDataPath(relPath, patterns = SYNC_INCLUDE) {
   const p = toPosix(relPath).replace(/^\.\//, '');
   return buildMatchers(patterns).some((match) => match(p));
 }
+
+/** 어느 PC에서나 다시 만들 수 있는 생성 파일인가(연결 지도 9종). */
+export function isRegeneratedPath(relPath, paths = WORKFLOW_MAP_OUTPUT_PATHS) {
+  const p = toPosix(relPath).replace(/^\.\//, '');
+  return paths.includes(p);
+}
+
+/** 받기 때 부딪히면 백업 뒤 원격 것으로 맞춰도 되는 자동 파일인가(자동 데이터 + 다시 만들 수 있는 생성 파일). */
+export const isAutoResolvable = (relPath) => isDataPath(relPath) || isRegeneratedPath(relPath);
 
 /** 기본 백업 위치: 프로젝트 밖. */
 export function defaultBackupRoot() {
@@ -110,8 +122,12 @@ export async function safePull({
     const localChanged = [...new Set([...splitZ(unstaged.out), ...splitZ(staged.out)].map(toPosix))];
 
     const both = localChanged.filter((f) => remoteSet.has(f));
-    const dataConflicts = both.filter((f) => isDataPath(f));
-    conflictsNonData = both.filter((f) => !isDataPath(f));
+    // 지난 받기(예: 새벽 데이터 올리기의 pull --rebase --autostash)가 자동 파일에 충돌 표시(UU)를 남겼으면
+    // 원격이 다시 안 바꿨어도 같이 맞춘다. 그대로 두면 다음 pull이 "unmerged files"로 멈춘다(2026-12-05).
+    const unmerged = await run('-c', 'core.quotepath=false', 'diff', '--name-only', '--diff-filter=U', '-z');
+    const unmergedAuto = splitZ(unmerged.out).map(toPosix).filter((f) => isAutoResolvable(f));
+    const dataConflicts = [...new Set([...both.filter((f) => isAutoResolvable(f)), ...unmergedAuto])];
+    conflictsNonData = both.filter((f) => !isAutoResolvable(f));
 
     // 코드·문서가 부딪히면 받지 않고 멈춘다. 받으면 autostash가 작업 파일에 충돌 표시(<<<<<<<)를 남긴다
     // (2026-11-27 임시 저장소 실측: 종료 코드 0, 파일은 UU). 데이터 파일도 건드리지 않는다(받지 않을 거라 맞출 필요가 없다).
@@ -148,7 +164,7 @@ export async function safePull({
         restored.push(rel);
       }
       pruneBackups(backupRoot, keep);
-      log(`부딪힌 데이터 파일 ${restored.length}개를 원격 것으로 맞춤: ${restored.join(', ')}`);
+      log(`부딪힌 자동 파일(데이터·연결 지도) ${restored.length}개를 원격 것으로 맞춤: ${restored.join(', ')}`);
     }
     const pulled = await run('pull', '--rebase', '--autostash');
     if (pulled.code !== 0) {
@@ -165,11 +181,11 @@ export function describeResult(r) {
   if (!r) return '';
   if (r.skipped) return `받기 건너뜀: ${r.skipped}`;
   if (!r.ok) {
-    const restored = r.restored?.length ? ` (데이터 파일 ${r.restored.length}개는 원격 것으로 맞춤, 백업: ${r.backupDir})` : '';
+    const restored = r.restored?.length ? ` (자동 파일(데이터·연결 지도) ${r.restored.length}개는 원격 것으로 맞춤, 백업: ${r.backupDir})` : '';
     return `받기 실패(${r.stage}): ${r.error}${restored}`;
   }
   const parts = [r.upToDate ? '받기 완료(이미 최신).' : '받기 완료.'];
-  if (r.restored.length > 0) parts.push(`부딪힌 데이터 파일 ${r.restored.length}개는 원격 것으로 맞추고 백업: ${r.backupDir}`);
+  if (r.restored.length > 0) parts.push(`부딪힌 자동 파일(데이터·연결 지도) ${r.restored.length}개는 원격 것으로 맞추고 백업: ${r.backupDir}`);
   if (r.conflictsNonData.length > 0) parts.push(`주의: 코드·문서 ${r.conflictsNonData.length}개(${r.conflictsNonData.join(', ')})는 원격과 부딪혀 자동으로 손대지 않음. 충돌 표시가 남았는지 직접 확인 필요`);
   return parts.join(' ');
 }

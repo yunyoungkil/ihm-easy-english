@@ -9,6 +9,7 @@ import {loadEpisodeOutcomes, parsePlanningSources, views7dPath} from './planning
 import {findColdArchiveTargets} from './archive-cold-media.mjs';
 import {loadPillar1Store} from './pillar1-keywords.mjs';
 import {loadHubAudienceNeeds, loadHubItems} from './pillar2-competitor-hub.mjs';
+import {readLatestLoopReport} from './loop-report.mjs';
 
 const H = 3600 * 1000;
 const D = 24 * H;
@@ -99,7 +100,7 @@ export function loadLoopHealth(projectDir, now = new Date(), {scheduledLoopEnabl
   } catch { /* 파일이 없으면 null로 두고 문제로 알린다 */ }
   return checkLoopHealth({
     now,
-    dailyLoop: readJson(join(dataDir, 'daily-loop.json'), null),
+    dailyLoop: readLatestLoopReport(projectDir).report, // 이 PC 기록과 담당 PC 공유본 중 더 최근 실행(2026-12-05)
     analyticsSyncedAt: readJson(join(dataDir, 'analytics-latest.json'), {}).syncedAt || null,
     catalogVideos: catalog.videos || [],
     views7d: readJson(views7dPath(projectDir), {videos: {}}).videos || {},
@@ -276,7 +277,7 @@ export function loadWorkflowSignals(projectDir, now = new Date(), loopHealth = n
   return collectWorkflowSignals({
     now,
     loopHealth: loopHealth ?? loadLoopHealth(projectDir, now),
-    dailyLoop: readJson(join(dataDir, 'daily-loop.json'), null),
+    dailyLoop: readLatestLoopReport(projectDir).report, // 이 PC 기록과 담당 PC 공유본 중 더 최근 실행(2026-12-05)
     studioResearch: readJson(join(dataDir, 'studio-research.json'), null),
     koreanTrends: readJson(join(dataDir, 'korean-trends.json'), null),
     outlierReports: readDirJsons(join(dataDir, 'outlier-reports')),
@@ -294,7 +295,7 @@ export function loadWorkflowLoopDiagnosis(projectDir, now = new Date(), loopHeal
   return diagnoseWorkflowLoop({
     now,
     loopHealth: loopHealth ?? loadLoopHealth(projectDir, now),
-    dailyLoop: readJson(join(dataDir, 'daily-loop.json'), null),
+    dailyLoop: readLatestLoopReport(projectDir).report, // 이 PC 기록과 담당 PC 공유본 중 더 최근 실행(2026-12-05)
     studioResearch: readJson(join(dataDir, 'studio-research.json'), null),
     koreanTrends: readJson(join(dataDir, 'korean-trends.json'), null),
     outlierReports: readDirJsons(join(dataDir, 'outlier-reports')),

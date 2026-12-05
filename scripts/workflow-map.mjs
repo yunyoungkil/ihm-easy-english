@@ -5,13 +5,15 @@
 // 2026-12-04 개편: 대표님은 한눈에(고장·대표님 확인·점검·정리·최근 결정), AI는 진입점 한 장으로 원인·고칠 곳·정책을 찾는다.
 
 import {createHash} from 'node:crypto';
-import {existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync} from 'node:fs';
+import {existsSync, mkdirSync, readdirSync, readFileSync, statSync, utimesSync, writeFileSync} from 'node:fs';
 import {basename, dirname, join, relative, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {QUEUE_LOW, SIGNAL_CHECK_DAYS} from './blog/blog-status.mjs';
 import {auditGovernance} from './lint-knowledge.mjs';
 import {COUNTRIES_REFRESH_DAYS} from './audience-countries.mjs';
 import {LIMITS, PILLAR2_FRESH_DAYS, loadLoopHealth, scanCodebaseHygiene} from './loop-health.mjs';
+import {SHARED_LOOP_REPORT, readLatestLoopReport} from './loop-report.mjs';
+import {WORKFLOW_MAP_OUTPUT_FILES} from './workflow-map-outputs.mjs';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const HOUR_MS = 60 * 60 * 1000;
@@ -56,6 +58,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'data/youtube/packaging-cases.json', label: '썸네일·제목 사례집'},
       {path: 'data/youtube/next-episode-input.md', label: '다음 기획 입력 요약 1장'},
       {path: 'data/youtube/daily-loop.json', label: '매일 루프 실행 기록'},
+      {path: SHARED_LOOP_REPORT, label: '매일 루프 실행 기록 PC 공유본(담당 PC가 올림)', optional: true},
       {path: 'data/keywords/pillar1-keywords.json', label: '새 기둥 1 · 키워드·롱테일 실측'},
       {path: 'data/youtube/competitor-hub-v2/ledger.json', label: '새 기둥 2 · 경쟁 허브 대장'},
     ],
@@ -738,6 +741,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     ],
     dataInputs: [
       {path: 'data/youtube/daily-loop.json', label: '매일 루프 실행 기록(루프 건강 점검)'},
+      {path: SHARED_LOOP_REPORT, label: '매일 루프 실행 기록 PC 공유본(다른 PC가 지난 새벽 결과를 봄)', optional: true},
       {path: 'knowledge/wiki-maintenance-state.json', label: '마지막 위키 정리일'},
       {path: 'knowledge/data-consumption-map.md', label: '데이터 소비 지도'},
       {path: 'knowledge/workflow-map/discussions.json', label: '설계 논의 과정 기록', optional: true},
@@ -844,6 +848,7 @@ export function stageNeighbors(id) {
 // maxAgeHours: 이 시간보다 오래되면 '오래됨'. 없으면 일이 있을 때만 바뀌는 파일이라 나이로 판정하지 않는다.
 const DAILY_H = LIMITS.loopHours;
 export const DAILY_LOOP_STEPS = Object.freeze([
+  {key: 'codePull', label: '다른 PC가 고친 코드 먼저 받기', script: 'scripts/safe-pull.mjs', stages: ['S_REVIEW'], outputs: []},
   {key: 'server', label: '대시보드 서버 켜기', script: 'scripts/youtube-analytics-server.mjs', stages: ['Y1'], outputs: []},
   {key: 'gitHooks', label: '저장 전 자동 검사 연결', script: 'scripts/ensure-git-hooks.mjs', stages: ['S_REVIEW'], outputs: []},
   {key: 'sync', label: '유튜브 성과 동기화 · 7일 판정', script: 'scripts/youtube-analytics-server.mjs', stages: ['Y1', 'Y6'], outputs: [
@@ -1697,7 +1702,9 @@ export async function scanWorkflowState(projectDir, {now = new Date()} = {}) {
   dataPaths.add(LOOP_RECORD.path);
   const fileInfo = readFileFacts(projectDir, [...dataPaths]);
   const usage = scanUsageEvidence(projectDir, [...dataPaths]);
-  const dailyLoop = readJsonSafe(join(dataYtDir, 'daily-loop.json'), null);
+  // 이 PC 기록과 담당 PC가 올린 공유본 중 더 최근 실행(2026-12-05: 루프를 안 돌리는 PC가 옛 기록으로 "안 돎"이라 잘못 알리던 것 수리).
+  const latestLoop = readLatestLoopReport(projectDir);
+  const dailyLoop = latestLoop.report;
   const ideaMemos = parseIdeaMemo(readTextSafe(join(projectDir, 'knowledge', 'idea-memo.md')));
 
   const evaluated = evaluateWorkflowState({
@@ -1724,6 +1731,8 @@ export async function scanWorkflowState(projectDir, {now = new Date()} = {}) {
   evaluated.fileInfo = fileInfo;
   evaluated.usage = usage;
   evaluated.dailyLoop = dailyLoop;
+  evaluated.dailyLoopSource = latestLoop.source;
+  evaluated.dailyLoopHost = latestLoop.host;
   evaluated.dataMapRows = dataMapRows;
   evaluated.nowIso = nowDate.toISOString();
   return evaluated;
@@ -2647,13 +2656,23 @@ export function buildDataFlowModel(state) {
   }
   loopDefsByPath.set(LOOP_RECORD.path, [{...LOOP_RECORD, key: 'loopRecord', label: '매일 루프 실행 기록', script: 'scripts/daily-loop.mjs'}]);
 
-  const loopRecordAgeMs = Number.isFinite(fileInfo[LOOP_RECORD.path]?.mtimeMs) ? nowMs - fileInfo[LOOP_RECORD.path].mtimeMs : NaN;
+  // 루프가 언제 돌았는지는 파일 시각이 아니라 실행 기록 안의 시각으로 본다(2026-12-05). 이 PC 기록과 담당 PC 공유본 중 더 최근 것.
+  // 파일 시각으로 보면 루프를 안 돌리는 노트북은 늘 옛 기록 시각을 보고 "안 돎"이라 했다.
+  const loopAtMs = Date.parse(dailyLoop?.finishedAt || dailyLoop?.startedAt || '');
+  const loopRecordAgeMs = Number.isFinite(loopAtMs)
+    ? nowMs - loopAtMs
+    : (Number.isFinite(fileInfo[LOOP_RECORD.path]?.mtimeMs) ? nowMs - fileInfo[LOOP_RECORD.path].mtimeMs : NaN);
   const loopNotRun = !Number.isFinite(loopRecordAgeMs) || loopRecordAgeMs > LOOP_RECORD.maxAgeHours * HOUR_MS;
   const stageStatus = (id) => state.stageStates?.get?.(id)?.status || 'ok';
 
   const fileList = [...files.values()].map((f, idx) => {
-    const info = fileInfo[f.path] || {};
-    const ageMs = Number.isFinite(info.mtimeMs) ? nowMs - info.mtimeMs : NaN;
+    const isLoopRecord = f.path === LOOP_RECORD.path;
+    const rawInfo = fileInfo[f.path] || {};
+    // 이 PC에 실행 기록이 없어도 담당 PC 공유본이 있으면 기록은 있는 것이다.
+    const info = isLoopRecord && dailyLoop && !rawInfo.exists ? {...rawInfo, exists: true} : rawInfo;
+    const ageMs = isLoopRecord && Number.isFinite(loopAtMs)
+      ? loopRecordAgeMs
+      : (Number.isFinite(info.mtimeMs) ? nowMs - info.mtimeMs : NaN);
     const loopDefs = loopDefsByPath.get(f.path) || [];
     const ages = loopDefs.map((d) => d.maxAgeHours).filter(Number.isFinite);
     const maxAgeHours = ages.length ? Math.min(...ages) : null;
@@ -3093,7 +3112,7 @@ export function renderDataFlowMermaid(model, view = DF_VIEWS[0]) {
 
 /** 매일 자동 루프 그림의 묶음(시작 단계 이름으로 나눈다. 시작 단계가 바뀌어 없으면 앞 묶음에 붙는다). */
 const LOOP_PHASES = Object.freeze([
-  {from: 'server', label: '① 준비·유튜브 동기화'},
+  {from: 'codePull', label: '① 준비(최신 코드 받기)·유튜브 동기화'},
   {from: 'pillar1', label: '② 키워드·경쟁·스튜디오 수집'},
   {from: 'sheetOutcomes', label: '③ 성과 판정·정리·사례 수집'},
   {from: 'nextInput', label: '④ 기획 입력·지도·검사·저장'},
@@ -3686,6 +3705,7 @@ ${mindmapBody}
       'data/youtube/korean-trends.json': ['국내 인기 급상승(수동)', '12/03부터 매일 수집 중단 · 기획 진입 때 필요하면 1회 조사(비어 있으면 아직 조사 전)'],
       'data/youtube/analytics-latest.json': ['채널 최신 성과 요약', '최근 조회수·구독·유입 경로·검색어 실측 데이터'],
       'data/youtube/daily-loop.json': ['매일 자동 수집 기록', '새벽 자동 수집 루프가 언제 무엇을 돌렸는지 기록'],
+      'data/youtube/daily-loop-shared.json': ['매일 자동 수집 기록(PC 공유본)', '루프 담당 PC가 새벽 실행 결과를 그날 데이터와 함께 올린 것 — 다른 PC는 이것으로 지난 새벽 결과를 봄'],
       'data/youtube/baselines.json': ['형식별 성과 기준선', '롱폼·쇼츠의 평소 기준 조회수와 비교 기준'],
       'data/youtube/studio-metrics.json': ['스튜디오 28일·90일 지표', '유튜브 스튜디오에서 가져온 노출·클릭률·시청 시간'],
       'data/youtube/studio-first7d.json': ['공개 첫 7일 실측 지표', '영상 공개 후 첫 일주일간 노출·클릭률 기록'],
@@ -4934,37 +4954,83 @@ ${mindmapBody}
 `;
 }
 
+// 파일 이름 → 그리는 함수. 파일 목록은 받기 도구와 같이 쓰는 scripts/workflow-map-outputs.mjs 한 곳에서 온다.
+const MAP_RENDERERS = Object.freeze({
+  'README.md': renderReadme,
+  '00-overview-flow.md': renderMermaidOverview,
+  '01-youtube-flow.md': renderMermaidYoutube,
+  '02-blog-community-flow.md': renderMermaidBlogCommunity,
+  '03-rules-skills-refs-flow.md': renderMermaidRulesRefs,
+  '04-research-synergy-flow.md': renderMermaidResearchSynergy,
+  'workflow-mindmap.mm.md': renderMindmap,
+  'ai-summary.md': renderAiSummary,
+  'viewer.html': renderViewerHtml,
+});
+
+// 지도를 다시 그려도 내용이 그대로면 파일을 건드리지 않는다(2026-12-05 사용자).
+// 전에는 그릴 때마다 맨 위 "갱신" 시각만 바뀐 파일 9개가 남아, 다른 PC가 지도를 올린 다음 날 받기가 멈췄다.
+// 시각 자리를 이 표시로 비워 두고 그린 뒤, 이미 있는 파일과 시각만 다른지 견준다.
+export const MAP_STAMP_TOKEN = '@@WORKFLOW_MAP_STAMP@@';
+const MAP_STAMP_RE = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2} KST/; // toKstStamp 모양
+
+/** 시각 자리를 비워 두고 그린 지도(template)가 이미 있는 파일(previous)과 시각만 다른가. 줄바꿈(CRLF·LF) 차이는 무시한다. */
+export function sameExceptStamp(template, previous, token = MAP_STAMP_TOKEN) {
+  if (typeof template !== 'string' || typeof previous !== 'string' || !previous) return false;
+  const norm = (s) => s.replace(/\r\n/g, '\n');
+  const tpl = norm(template);
+  const prev = norm(previous);
+  const parts = tpl.split(token);
+  if (parts.length === 1) return tpl === prev;
+  if (!prev.startsWith(parts[0])) return false;
+  const found = MAP_STAMP_RE.exec(prev.slice(parts[0].length));
+  if (!found) return false;
+  return parts.join(found[0]) === prev;
+}
+
 /**
- * 전체 워크플로우 연결 지도 9종을 생성해 knowledge/workflow-map/에 저장한다.
+ * 그린 지도들을 쓴다. 시각만 다른 파일은 쓰지 않고(깃에 바뀐 파일로 남지 않게) 파일 시각만 지금으로 둔다
+ * (대시보드 서버는 파일 시각으로 "1분 지난 지도는 다시 그리기"를 판단한다. 깃은 내용만 본다).
+ * @param {string} outDir
+ * @param {Array<[string, string]>} templates [파일 이름, 시각 자리를 MAP_STAMP_TOKEN으로 둔 내용]
+ * @param {string} stamp 이번에 바뀐 파일에 넣을 시각
+ */
+export function writeMapOutputs(outDir, templates, stamp, {projectDir = outDir, touchAt = new Date()} = {}) {
+  mkdirSync(outDir, {recursive: true});
+  const filesWritten = [];
+  const filesUnchanged = [];
+  for (const [name, template] of templates) {
+    const target = join(outDir, name);
+    const rel = relative(projectDir, target).replace(/\\/g, '/');
+    if (sameExceptStamp(template, readTextSafe(target))) {
+      try { utimesSync(target, touchAt, touchAt); } catch { /* 파일 시각을 못 바꿔도 지도는 그대로 쓸 수 있다 */ }
+      filesUnchanged.push(rel);
+      continue;
+    }
+    writeFileSync(target, template.split(MAP_STAMP_TOKEN).join(stamp), 'utf8');
+    filesWritten.push(rel);
+  }
+  return {filesWritten, filesUnchanged};
+}
+
+/**
+ * 전체 워크플로우 연결 지도 9종을 생성해 knowledge/workflow-map/에 저장한다. 내용이 그대로인 파일은 쓰지 않는다.
  */
 export async function generateWorkflowMaps(projectDir, {now = new Date(), outDir = join(projectDir, 'knowledge', 'workflow-map')} = {}) {
   const state = await scanWorkflowState(projectDir, {now});
-  mkdirSync(outDir, {recursive: true});
-
-  const outputs = [
-    ['README.md', renderReadme(state)],
-    ['00-overview-flow.md', renderMermaidOverview(state)],
-    ['01-youtube-flow.md', renderMermaidYoutube(state)],
-    ['02-blog-community-flow.md', renderMermaidBlogCommunity(state)],
-    ['03-rules-skills-refs-flow.md', renderMermaidRulesRefs(state)],
-    ['04-research-synergy-flow.md', renderMermaidResearchSynergy(state)],
-    ['workflow-mindmap.mm.md', renderMindmap(state)],
-    ['ai-summary.md', renderAiSummary(state)],
-    ['viewer.html', renderViewerHtml(state)],
-  ];
-
-  const filesWritten = [];
-  for (const [name, content] of outputs) {
-    const target = join(outDir, name);
-    writeFileSync(target, content, 'utf8');
-    filesWritten.push(relative(projectDir, target).replace(/\\/g, '/'));
-  }
+  const stampFree = {...state, generatedAt: MAP_STAMP_TOKEN};
+  const templates = WORKFLOW_MAP_OUTPUT_FILES.map((name) => {
+    const render = MAP_RENDERERS[name];
+    if (!render) throw new Error(`지도 파일 ${name}을 그리는 함수가 없다(scripts/workflow-map-outputs.mjs와 MAP_RENDERERS를 같이 고친다)`);
+    return [name, render(stampFree)];
+  });
+  const {filesWritten, filesUnchanged} = writeMapOutputs(outDir, templates, state.generatedAt, {projectDir, touchAt: new Date()});
 
   return {
     ok: state.counts.stagesBroken === 0,
     generatedAt: state.generatedAt,
     counts: state.counts,
     filesWritten,
+    filesUnchanged,
   };
 }
 

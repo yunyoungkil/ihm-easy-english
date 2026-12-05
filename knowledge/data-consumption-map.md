@@ -51,7 +51,8 @@
 | `after-publish-done.json` | 공개 후 자동 작업 | `scripts/growth-check.mjs`, `scripts/growth-rules.mjs` | 운영 | 고정 댓글 등 공개 후 할 일 중복 방지 |
 | `community-posts.json` | 커뮤니티 독립 운영 보관함(`knowledge/decisions/2026-11-24-community-posts-workflow.md`) | `scripts/post-publish-pipeline.mjs` | 자동 결정 | 2026-11-24 신설. 영상 업로드 폴더와 분리된 주 2~3회 퀴즈·이미지 투표·텍스트 설문·이미지 게시물 보관함(`approved: true` 승인 건만 자동 게시) |
 | `analysis-failures.json` | 리포트 분석 실패 기록 | `scripts/daily-loop.mjs`, `scripts/youtube-analytics-server.mjs` | 운영 | 영구 실패 영상을 다시 시도하지 않게 막는다 |
-| `daily-loop.json` | 매일 루프 | `scripts/daily-loop.mjs`, `scripts/loop-health.mjs` | 운영 | 브리핑의 자동 루프 점검 줄 |
+| `daily-loop.json` | 매일 루프(PC마다 따로, 깃 미추적) | `scripts/loop-report.mjs` → `scripts/loop-health.mjs`, `scripts/workflow-map.mjs` | 운영 | 브리핑의 자동 루프 점검 줄 · 연결 지도의 루프 상태. 아래 공유본과 견줘 더 최근 실행을 쓴다 |
+| `daily-loop-shared.json` | 매일 루프(루프 담당 PC만, 데이터 올리기 직전 `scripts/loop-report.mjs`, 2026-12-05) | `scripts/loop-report.mjs` → `scripts/loop-health.mjs`, `scripts/workflow-map.mjs` | 운영 | 실행 기록의 PC 공유본. 루프를 안 돌리는 PC도 지난 새벽 결과(단계별 성공·실패·검사 수)를 본다. 전에는 노트북이 옛 기록으로 "16일째 안 돎"이라 잘못 알렸다 |
 | `daily-loop-server.log` | 매일 루프가 띄운 서버의 기록 | `scripts/daily-loop.mjs` | 운영 | 고장 원인 확인용 |
 | `briefing-state.json` | 시작 브리핑(`scripts/briefing-sync.mjs`, 깃 미추적·PC 로컬) | `scripts/briefing-sync.mjs`, `scripts/briefing.mjs`, `scripts/session-briefing-hook.mjs` | 운영 | 하루 1회(KST) 자동 브리핑·수집 완료 날짜 기록. 같은 날 이어 가는 새 채팅에서 중복 수집과 브리핑 반복을 막는다(2026-11-20 신설) |
 | `competitor-hub-v2/` | 새 기둥 2 통합 허브(`scripts/pillar2-competitor-hub.mjs`, 핵심 3배↑ 43편·시청자 고민 105건 이관 통합) | `scripts/pillar2-competitor-hub.mjs`, `scripts/import-studio-research.mjs`(조사탭 파일 사전 검사·투입), `scripts/outcome-feedback.mjs`, `scripts/daily-loop.mjs`, `scripts/next-episode-input.mjs`, `scripts/youtube-analytics-server.mjs` | 기획 입력(자동) | 2026-12-03~04 3·4차 정비 통합 허브(1시 쇼츠·롱폼 교차+고/저배수 짝, 조사탭 중복 합치기, 3중 방어, 거짓 인용 대조 후 원본 즉시 폐기) |

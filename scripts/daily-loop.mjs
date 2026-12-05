@@ -5,6 +5,7 @@
 //   node scripts/daily-loop.mjs
 //
 // 하는 일 (모두 대시보드 서버의 기존 통로를 쓴다 — 같은 파일을 두 곳에서 동시에 쓰지 않기 위해):
+//   0. 다른 PC에서 고친 코드를 먼저 받는다(codePull, scripts/safe-pull.mjs, 2026-12-05). 막히면 지금 코드로 계속 돈다.
 //   1. 대시보드가 꺼져 있으면 켠다.
 //   2. 매일: POST /api/sync (유튜브 동기화 + 7일 조회 받기 + 7일 판정 → 경쟁 채널 상태)
 //   3. 매일: 기둥 1 키워드 갱신(scripts/pillar1-keywords.mjs, 14일 캐시)
@@ -12,7 +13,9 @@
 //      (12/03 정비로 옛 경쟁 채널 수집·시청자 고민 댓글 분석 단계는 없어졌다. decideDailySteps의 두 칸은 기록용으로만 남는다.)
 //   5. 대시보드 실제 데이터 통로 5개 점검 + 단위 테스트 + 대시보드 화면 검사(프로그램 전체 점검을 코드가 대신, 토큰 0)
 //   6. 모은 데이터를 깃에 올린다(dataSync, 루프 담당 PC만, scripts/loop-data-sync.mjs).
-//   7. 결과를 data/youtube/daily-loop.json 에 남긴다 → 시작 브리핑의 scripts/loop-health.mjs가 판정한다.
+//      올리기 직전에 실행 결과 공유본(data/youtube/daily-loop-shared.json, scripts/loop-report.mjs)을 남겨 같이 올린다(2026-12-05).
+//   7. 결과를 data/youtube/daily-loop.json 에 남긴다 → 시작 브리핑의 scripts/loop-health.mjs가 판정한다
+//      (다른 PC는 공유본과 견줘 더 최근 실행을 본다).
 
 import {execFile, spawn} from 'node:child_process';
 import {existsSync, readFileSync, writeFileSync, openSync} from 'node:fs';
@@ -106,6 +109,14 @@ async function run() {
     try { report.steps[name] = {ok: true, result: await fn()}; } catch (err) { report.steps[name] = {ok: false, error: err.message}; }
   };
 
+  // 다른 PC에서 고쳐 올린 코드를 먼저 받아, 오늘 새벽 수집과 자동 검사가 최신 코드로 돌게 한다(2026-12-05).
+  // 전에는 집 PC에서 대화를 열어야만 받아서, 노트북에서 고친 것이 하루 늦게 검사됐다. 받기가 막혀도 루프는 지금 코드로 계속 돈다.
+  await step('codePull', async () => {
+    const {safePull, describeResult} = await import('./safe-pull.mjs');
+    const r = await safePull({projectDir});
+    if (r.ok === false) throw new Error(describeResult(r));
+    return {upToDate: Boolean(r.upToDate), restored: r.restored?.length || 0, skipped: r.skipped || null};
+  });
   await step('server', ensureServer);
   await step('gitHooks', async () => {
     const {ensureGitHooks} = await import('./ensure-git-hooks.mjs');
@@ -302,6 +313,13 @@ async function run() {
 
   // 오늘 모은 데이터를 깃에 올려 다른 PC가 같은 일(Gemini 리포트·곡선)을 또 하지 않게 한다(2026-11-16). 루프 담당 PC 한 곳만 올린다(data/loop-host.json).
   // 테스트가 실패한 날에도 데이터는 올린다(데이터와 코드는 따로다). 푸시가 부딪히면 취소하고 실패로 알린다.
+  // 올리기 직전에 지금까지의 실행 결과 공유본을 남겨 같이 올린다(담당 PC만 씀, 2026-12-05). 다른 PC의 지도·브리핑이 이것으로 지난 새벽 결과를 본다.
+  try {
+    const {writeSharedLoopReport} = await import('./loop-report.mjs');
+    report.shared = writeSharedLoopReport(projectDir, report);
+  } catch (err) {
+    report.shared = {written: false, error: err.message};
+  }
   await step('dataSync', async () => {
     const {syncData} = await import('./loop-data-sync.mjs');
     return syncData({projectDir, now: new Date()});

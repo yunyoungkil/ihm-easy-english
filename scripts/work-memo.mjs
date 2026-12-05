@@ -3,10 +3,11 @@
 //          npm run memo -- route <id> --route=now|discussion|decision [--moved-to=<논의 id>]
 //          (add 에 --route=... --comment="AI 첫 코멘트" 도 쓸 수 있다)
 //          npm run memo -- comment <id> --text="..." [--by=AI]
-// 쓰는 법: npm run memo -- add --kind=bug --title="..." [--detail="..."] [--stage=Y1,S_REVIEW] [--source="..."]
+// 쓰는 법: npm run memo -- add --kind=bug --title="..." --detail="..." [--stage=Y1,S_REVIEW] [--source="..."]
 //          npm run memo -- done <id> --evidence="..."
 //          npm run memo -- list [--all] | brief | brief --hook
 
+import {createHash} from 'node:crypto';
 import {existsSync, readFileSync, writeFileSync} from 'node:fs';
 import {hostname} from 'node:os';
 import {dirname, join} from 'node:path';
@@ -147,14 +148,108 @@ export const needsAnswer = (item) => commentsOf(item).at(-1)?.by === '대표님'
 /** 열린 메모 중 대표님 코멘트에 아직 답하지 않은 개수 */
 export const countUnanswered = (store) => openWorkMemos(store).filter(needsAnswer).length;
 
-/** 코멘트를 더한 새 메모장을 돌려준다. 빈 글·모르는 메모·모르는 글쓴이는 거절한다. */
+/**
+ * knowledge/idea-memo.md의 '## 메모' 표에서 대기·완료 아이디어 목록과 전문을 파싱한다.
+ */
+export function parseIdeaMemo(md) {
+  const text = String(md || '');
+  const secMatch = text.match(/^##\s+메모\s*$/m);
+  if (!secMatch) return [];
+  const after = text.slice(secMatch.index + secMatch[0].length);
+  const items = [];
+  for (const rawLine of after.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line.startsWith('|')) {
+      if (items.length > 0 && /^##\s+/.test(line)) break;
+      continue;
+    }
+    if (/^\|\s*-{2,}/.test(line)) continue;
+    const trimmed = line.replace(/^\|/, '').replace(/\|$/, '');
+    const cells = trimmed.split('|').map((c) => c.trim());
+    if (cells.length < 5) continue;
+    if (cells[0] === '날짜' && cells[1] === '누가') continue;
+    const date = cells[0];
+    const who = cells[1];
+    const trigger = cells[cells.length - 2];
+    const status = cells[cells.length - 1];
+    const idea = cells.slice(2, cells.length - 2).join(' | ');
+    if (!date || !idea) continue;
+    const pending = /(대기|논의 유지)/.test(status) && !(/^(\*\*)?버림/.test(status) && !/대기/.test(status));
+    const quoted = idea.match(/^\*\*"([^"]+)"\*\*|^"([^"]+)"|^\*\*([^*]+)\*\*/);
+    const rawTitle = (quoted && (quoted[1] || quoted[2] || quoted[3]))
+      || idea.replace(/\*\*/g, '').replace(/~~([^~]+)~~/g, '$1').replace(/`/g, '');
+    const title = rawTitle.length > 90 ? `${rawTitle.slice(0, 89)}…` : rawTitle;
+    items.push({date, who, idea, trigger, status, pending, title});
+  }
+  return items.reverse().map((it, idx) => ({id: `memo-${idx}`, ...it}));
+}
+
+/** 아이디어(idea-memo.md 표 한 줄)의 코멘트 열쇠. 상태 칸이 바뀌어도 같도록 날짜·누가·본문 앞부분으로 만든다. */
+export function ideaKeyOf(idea) {
+  const head = String(idea?.idea ?? '').replace(/[*~`]/g, '').trim().slice(0, 40); // allow-literal: 본문이 뒤에 덧붙어도 열쇠가 유지되게 앞부분만
+  return `idea-${idea?.date}-${createHash('sha1').update(`${idea?.date}|${idea?.who}|${head}`).digest('hex').slice(0, 10)}`; // allow-literal: 짧은 지문
+}
+
+const unansweredIdeas = (store) => Object.entries(store?.ideaComments || {}).filter(([, v]) => needsAnswer(v));
+
+/**
+ * 대표님 코멘트를 고칠 수 없는 이유(고칠 수 있으면 ''). 2026-12-05 대표님: 코멘트에 맞춰 진행한 것은 고치지 않고, 아직 실행 안 된 것만 고친다.
+ * "진행했다"의 판정은 AI가 그 뒤에 답했거나 메모·아이디어가 끝난 것이다.
+ */
+export function commentLockReason(comments, index, {closed = false} = {}) {
+  const c = comments?.[index];
+  if (!c) return '해당 코멘트를 찾지 못했습니다.';
+  if (c.by !== '대표님') return '대표님이 단 코멘트만 고칠 수 있습니다.';
+  if (closed) return '끝난 메모의 코멘트는 기록이라 고칠 수 없습니다.';
+  if (comments.slice(index + 1).some((x) => x.by === 'AI')) return 'AI가 이미 이 코멘트를 받아 답했습니다. 바꾸려면 새 코멘트를 달아 주세요.';
+  return '';
+}
+
+/** 화면에 넘길 코멘트: 대표님 코멘트에는 잠긴 이유 lock('' = 고칠 수 있음)을 붙인다. */
+export const withCommentLocks = (comments, {closed = false} = {}) => (comments || []).map((c, i) => (c.by === '대표님' ? {...c, lock: commentLockReason(comments, i, {closed})} : c));
+
+/**
+ * 대시보드에서 대표님이 코멘트를 달거나(index 없음) 고친다(index·at 있음). id = 버그·기능·테스트, ideaKey = 아이디어.
+ * 돌려주는 값: {status: 200, store, comments} 또는 {status: 400|404|409, error}
+ */
+export function applyOwnerComment(store, ideaMemos, body, {now} = {}) {
+  const text = String(body?.text ?? '').trim();
+  const id = String(body?.id ?? '').trim();
+  const ideaKey = String(body?.ideaKey ?? '').trim();
+  if (!text || (!id && !ideaKey)) return {status: 400, error: '메모 번호(id 또는 ideaKey)와 text가 필요합니다.'};
+  const item = id ? (store.items || []).find((it) => it.id === id) : null;
+  const idea = id ? null : (ideaMemos || []).find((m) => ideaKeyOf(m) === ideaKey);
+  if (!item && !idea) return {status: 404, error: '해당 메모를 찾지 못했습니다.'};
+  const comments = commentsOf(item || store.ideaComments?.[ideaKey]);
+  const closed = item ? item.status !== 'open' : !idea.pending;
+  let next;
+  if (body.index === undefined || body.index === null) {
+    next = [...comments, {text, by: '대표님', at: kstIso(now)}];
+  } else {
+    const index = Number(body.index);
+    if (!Number.isInteger(index) || !comments[index]) return {status: 404, error: '해당 코멘트를 찾지 못했습니다.'};
+    if (comments[index].at !== body.at) return {status: 409, error: '그 사이 코멘트가 바뀌었습니다. 새로 고친 뒤 다시 해 주세요.'};
+    const lock = commentLockReason(comments, index, {closed});
+    if (lock) return {status: 409, error: lock};
+    next = comments.map((c, i) => (i === index ? {...c, text, editedAt: kstIso(now)} : c));
+  }
+  const nextStore = item
+    ? {...store, items: store.items.map((it) => (it.id === id ? {...it, comments: next} : it))}
+    : {...store, ideaComments: {...(store.ideaComments || {}), [ideaKey]: {title: idea.title, date: idea.date, comments: next}}};
+  return {status: 200, store: nextStore, comments: withCommentLocks(next, {closed})};
+}
+
+/** 코멘트를 더한 새 메모장을 돌려준다. 빈 글·모르는 메모·모르는 글쓴이는 거절한다. id가 idea-로 시작하면 아이디어 코멘트에 단다. */
 export function addWorkMemoComment(store, id, {text, by = 'AI', now} = {}) {
   const body = String(text ?? '').trim();
   if (!body) throw new Error('코멘트가 비어 있습니다. 하고 싶은 말을 적어 주세요.');
   if (!COMMENT_AUTHORS.includes(by)) throw new Error(`코멘트를 단 사람은 ${COMMENT_AUTHORS.join(' / ')} 중 하나여야 합니다.`);
+  const added = (target) => ({...target, comments: [...commentsOf(target), {text: body, by, at: kstIso(now)}]});
+  const idea = store?.ideaComments?.[id];
+  if (idea) return {...store, ideaComments: {...store.ideaComments, [id]: added(idea)}};
   const idx = (store?.items || []).findIndex((it) => it.id === id);
   if (idx < 0) throw new Error(`메모 ${id}을(를) 찾지 못했습니다.`);
-  const items = store.items.map((it, i) => (i === idx ? {...it, comments: [...commentsOf(it), {text: body, by, at: kstIso(now)}]} : it));
+  const items = store.items.map((it, i) => (i === idx ? added(it) : it));
   return {...store, items};
 }
 
@@ -195,13 +290,14 @@ export function workMemoLine(item, {codeOf = (id) => id} = {}) {
 /** 대화 시작·이어 가기 때 보여 줄 짧은 목록. 열린 것이 없으면 ''. */
 export function renderWorkMemoBrief(store, {max = 8} = {}) { // allow-literal: 한 번에 보여 줄 메모 수
   const open = openWorkMemos(store);
-  if (!open.length) return '';
+  const ideas = unansweredIdeas(store);
+  if (!open.length && !ideas.length) return '';
   const counts = summarizeWorkMemos(store);
-  const unanswered = countUnanswered(store);
+  const unanswered = countUnanswered(store) + ideas.length;
   const head = `열린 메모: ${KIND_ORDER.map((k) => `${WORK_MEMO_KINDS[k].icon} ${WORK_MEMO_KINDS[k].label} ${counts[k]}`).join(' · ')}${unanswered ? ` · 💬 답할 코멘트 ${unanswered}` : ''}`;
   // 대표님 코멘트에 답하지 않은 것을 먼저 보여 줘서 줄 수 제한에 잘리지 않게 한다.
   const sorted = [...open].sort((a, b) => (needsAnswer(b) - needsAnswer(a)) || (KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind)));
-  const lines = sorted.slice(0, max).map((it) => workMemoLine(it));
+  const lines = [...ideas.map(([key, v]) => `💡 [아이디어] ${v.title} (${key})${NEEDS_ANSWER_MARK}`), ...sorted.slice(0, max).map((it) => workMemoLine(it))];
   if (open.length > max) lines.push(`… 그 밖에 ${open.length - max}개 (npm run memo -- list 로 전체 보기)`);
   return [head, ...lines].join('\n');
 }
@@ -235,6 +331,7 @@ function runCli(argv) {
   const {flags, rest} = parseArgs(others);
   const store = loadWorkMemos(projectDir);
   if (cmd === 'add') {
+    if (typeof flags.detail !== 'string' || !flags.detail.trim()) throw new Error('--detail에 무슨 일인지 쉬운 말로 적어 주세요(비우면 화면에 "자세한 내용 없음"이 뜹니다).');
     const next = addWorkMemo(store, {
       kind: flags.kind,
       title: flags.title === true ? '' : flags.title,
@@ -284,7 +381,7 @@ function runCli(argv) {
     console.log(renderWorkMemoBrief(store) || '열린 메모가 없습니다.');
     return;
   }
-  console.log('쓰는 법: add --kind=bug|feature|test --title="..." [--detail=...] [--stage=Y1,S_REVIEW] [--source=...] / route <id> --route=now|discussion|decision [--moved-to=<논의 id>] / comment <id> --text="..." [--by=AI] / done <id> --evidence="..." / list [--all] / brief [--hook]');
+  console.log('쓰는 법: add --kind=bug|feature|test --title="..." --detail="..."  [--stage=Y1,S_REVIEW] [--source=...] / route <id> --route=now|discussion|decision [--moved-to=<논의 id>] / comment <id> --text="..." [--by=AI] / done <id> --evidence="..." / list [--all] / brief [--hook]');
   process.exitCode = 1;
 }
 

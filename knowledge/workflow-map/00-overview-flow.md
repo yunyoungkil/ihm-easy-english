@@ -1,13 +1,13 @@
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
 # 00. 채널 전체 운영 큰 그림 (순서도)
 
-> 갱신: 2026-12-05 01:47 KST · 작업 단계 23개: 정상 23 · 점검 필요 0 · 대표님 확인 대기 0 · 고장 0
+> 갱신: 2026-12-05 22:01 KST · 작업 단계 23개: 정상 22 · 점검 필요 1 · 대표님 확인 대기 0 · 고장 0
 
 ```mermaid
 flowchart TB
   subgraph YT["🔁 유튜브 영상 루프"]
     direction TB
-  Y1["Y1 매일 수집 (새벽 자동 + 아침 조사탭 수동)<br/>⚙️ 자동"]
+  Y1["Y1 매일 수집 (새벽 자동 + 아침 조사탭 수동)<br/>⚙️ 자동<br/>🐞3 ✨1 🧪4"]
   Y2["Y2 기획·소재 고르기<br/>🙋 대표님 승인·선택"]
   Y3["Y3 비교 시트·대본 작성<br/>🤖 AI 작업"]
   Y3_REVIEW["Y3-검수 시트·대본 검수 (승인 관문 1)<br/>🙋 대표님 승인·선택"]
@@ -41,7 +41,7 @@ flowchart TB
   end
   subgraph SYS["🔁 공통 안전선"]
     direction TB
-  S_REVIEW["S-검수 공통 규칙·저장·위키 건강 점검<br/>⚙️ 자동"]
+  S_REVIEW["🟠 S-검수 공통 규칙·저장·위키 건강 점검<br/>⚙️ 자동<br/>🧪1"]
   end
   Y1 --> Y2
   Y2 --> Y3
@@ -105,5 +105,5 @@ flowchart TB
   class C1 stepOk
   class C1_REVIEW gateOk
   class C2 stepOk
-  class S_REVIEW reviewOk
+  class S_REVIEW stale
 ```

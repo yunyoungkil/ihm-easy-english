@@ -7,6 +7,10 @@ import {fileURLToPath} from 'node:url';
 import {
   addWorkMemo,
   addWorkMemoComment,
+  applyOwnerComment,
+  commentLockReason,
+  ideaKeyOf,
+  withCommentLocks,
   setWorkMemoRoute,
   countUnanswered,
   workMemoLine,
@@ -144,7 +148,10 @@ test('CLI: add → list → done 이 실제 파일에 반영된다(근거 없이
       writeFileSync(join(dir, 'scripts', f), readFileSync(join(root, 'scripts', f)));
     }
     const run = (...args) => spawnSync(process.execPath, [join(dir, 'scripts', 'work-memo.mjs'), ...args], {encoding: 'utf8'});
-    const added = run('add', '--kind=test', '--title=끝까지 돌려 보기', '--stage=Y1');
+    const noDetail = run('add', '--kind=test', '--title=설명 없는 메모');
+    assert.notEqual(noDetail.status, 0, '설명 없이 적으면 화면에 (자세한 내용 없음)이 뜬다');
+    assert.ok(noDetail.stderr.includes('--detail'));
+    const added = run('add', '--kind=test', '--title=끝까지 돌려 보기', '--detail=무엇을 어떻게 확인할지', '--stage=Y1');
     assert.equal(added.status, 0, added.stderr);
     const file = join(dir, 'knowledge', 'work-memos.json');
     const id = JSON.parse(readFileSync(file, 'utf8')).items[0].id;
@@ -195,14 +202,13 @@ test('대표님 코멘트에 답하지 않은 메모는 한 줄 끝과 머리줄
   assert.equal(countUnanswered(closed), 0, '끝난 메모는 세지 않는다');
 });
 
-test('서버 코멘트 통로(2026-12-05): 대표님 이름으로 work-memo 함수를 거쳐 저장하고 id·text가 없으면 400을 돌려준다', () => {
+test('서버 코멘트 통로(2026-12-05): 달기·고치기가 applyOwnerComment 한 곳을 거치고, 아이디어 상태는 메모 표에서 읽는다', () => {
   const root = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
   const server = readFileSync(join(root, 'scripts', 'youtube-analytics-server.mjs'), 'utf8');
   const start = server.indexOf("url.pathname === '/api/workflow-map/work-memo-comment'");
   assert.ok(start > 0, '통로가 있어야 한다');
   const block = server.slice(start, start + 1500);
-  assert.ok(block.includes("by: '대표님'") && block.includes('addWorkMemoComment') && block.includes('saveWorkMemos'));
-  assert.ok(block.includes('return json(res, 400') && block.includes('return json(res, 404'));
+  assert.ok(block.includes('applyOwnerComment') && block.includes('parseIdeaMemo') && block.includes('saveWorkMemos'));
 });
 
 test('setWorkMemoRoute: 처리 길을 정하고, 모르는 길·없는 메모는 거절하며, 길을 바꾸면 옛 논의 표시는 지워진다', () => {
@@ -233,3 +239,68 @@ test('addWorkMemo: 처리 길과 AI 첫 코멘트를 한 번에 적을 수 있�
   assert.equal('comments' in plain.items[0], false);
   assert.throws(() => addWorkMemo({items: []}, {...base, kind: 'bug', title: '가', route: 'later'}), /처리 길/);
 });
+
+const LATER = new Date('2026-12-05T09:00:00Z');
+const memoWithOwnerComment = () => {
+  const store = addWorkMemo({version: 1, items: []}, {...base, kind: 'bug', title: '고치기 시험', comment: 'AI 첫 말'});
+  return applyOwnerComment(store, [], {id: 'bug-20261205-1', text: '처음 말'}, {now: NOW}).store;
+};
+
+test('applyOwnerComment: 대표님 이름으로 달리고, 빈 글은 400, 없는 메모는 404', () => {
+  const store = memoWithOwnerComment();
+  assert.deepEqual(store.items[0].comments.at(-1), {text: '처음 말', by: '대표님', at: '2026-12-05T17:30:00+09:00'});
+  assert.equal(applyOwnerComment(store, [], {id: 'bug-20261205-1', text: '  '}).status, 400);
+  assert.equal(applyOwnerComment(store, [], {text: '가'}).status, 400);
+  assert.equal(applyOwnerComment(store, [], {id: 'bug-0', text: '가'}).status, 404);
+});
+
+test('대표님 코멘트 고치기: AI가 아직 받지 않았으면 고쳐지고 원본은 그대로다', () => {
+  const store = memoWithOwnerComment();
+  const out = applyOwnerComment(store, [], {id: 'bug-20261205-1', text: '고친 말', index: 1, at: '2026-12-05T17:30:00+09:00'}, {now: LATER});
+  assert.equal(out.status, 200);
+  assert.equal(out.store.items[0].comments[1].text, '고친 말');
+  assert.equal(out.store.items[0].comments[1].editedAt, '2026-12-05T18:00:00+09:00');
+  assert.equal(out.comments[1].lock, '');
+  assert.equal(store.items[0].comments[1].text, '처음 말');
+});
+
+test('대표님 코멘트 고치기 잠금: AI가 답한 뒤·끝난 메모·AI 코멘트·그 사이 바뀐 경우는 409', () => {
+  const store = memoWithOwnerComment();
+  const req = {id: 'bug-20261205-1', text: '고친 말', index: 1, at: '2026-12-05T17:30:00+09:00'};
+  const answered = addWorkMemoComment(store, req.id, {text: '처리했습니다', now: LATER});
+  const a = applyOwnerComment(answered, [], req);
+  assert.equal(a.status, 409);
+  assert.match(a.error, /AI가 이미/);
+  const closed = closeWorkMemo(store, req.id, {evidence: '확인', now: LATER});
+  assert.match(applyOwnerComment(closed, [], req).error, /끝난/);
+  assert.match(applyOwnerComment(store, [], {...req, index: 0, at: store.items[0].comments[0].at}).error, /대표님이 단/);
+  assert.equal(applyOwnerComment(store, [], {...req, at: '2026-12-05T00:00:00+09:00'}).status, 409);
+  assert.equal(applyOwnerComment(store, [], {...req, index: 9}).status, 404);
+  // 답을 받은 뒤 새로 단 코멘트는 다시 고칠 수 있다
+  const again = applyOwnerComment(answered, [], {id: req.id, text: '새 말'}, {now: LATER}).store;
+  const locks = withCommentLocks(again.items[0].comments, {closed: false}).map((c) => Boolean(c.lock));
+  assert.deepEqual(locks, [false, true, false, false]); // 잠금 표시는 대표님 코멘트에만: 답받은 것은 잠기고 새것은 열림
+  assert.equal(commentLockReason(again.items[0].comments, 3, {closed: false}), '');
+});
+
+test('아이디어 코멘트: 대기 중이면 달고 고치며, 끝난 아이디어는 잠기고, AI가 답할 때까지 브리핑에 뜬다', () => {
+  const idea = {date: '2026-11-28', who: '대표님', idea: '**"댓글 고정 자동화"** 설명', title: '댓글 고정 자동화', pending: true};
+  const key = ideaKeyOf(idea);
+  assert.match(key, /^idea-2026-11-28-[0-9a-f]{10}$/);
+  assert.equal(ideaKeyOf({...idea, status: '적용', pending: false}), key, '상태가 바뀌어도 같은 열쇠');
+  const empty = {version: 1, items: []};
+  const added = applyOwnerComment(empty, [idea], {ideaKey: key, text: '이거 먼저'}, {now: NOW});
+  assert.equal(added.status, 200);
+  assert.equal(added.store.ideaComments[key].comments[0].by, '대표님');
+  const brief = renderWorkMemoBrief(added.store);
+  assert.ok(brief.includes('댓글 고정 자동화') && brief.includes(key) && brief.includes('답 필요'));
+  const edit = {ideaKey: key, text: '이건 나중에', index: 0, at: '2026-12-05T17:30:00+09:00'};
+  assert.equal(applyOwnerComment(added.store, [idea], edit, {now: LATER}).store.ideaComments[key].comments[0].text, '이건 나중에');
+  assert.match(applyOwnerComment(added.store, [{...idea, pending: false}], edit).error, /끝난/);
+  assert.equal(applyOwnerComment(added.store, [], edit).status, 404);
+  const replied = addWorkMemoComment(added.store, key, {text: '알겠습니다', now: LATER});
+  assert.equal(replied.ideaComments[key].comments[1].by, 'AI');
+  assert.equal(renderWorkMemoBrief(replied), '');
+  assert.match(applyOwnerComment(replied, [idea], edit).error, /AI가 이미/);
+});
+

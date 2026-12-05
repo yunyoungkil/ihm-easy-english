@@ -14,7 +14,7 @@ import {COUNTRIES_REFRESH_DAYS} from './audience-countries.mjs';
 import {LIMITS, PILLAR2_FRESH_DAYS, loadLoopHealth, scanCodebaseHygiene} from './loop-health.mjs';
 import {SHARED_LOOP_REPORT, readLatestLoopReport} from './loop-report.mjs';
 import {WORKFLOW_MAP_OUTPUT_FILES} from './workflow-map-outputs.mjs';
-import {NEEDS_ANSWER_MARK, WORK_MEMO_KINDS, WORK_MEMO_ROUTES, commentsOf, loadWorkMemos, memoBadgeText, needsAnswer, openMemosByStage, openWorkMemos, summarizeWorkMemos} from './work-memo.mjs';
+import {NEEDS_ANSWER_MARK, WORK_MEMO_KINDS, WORK_MEMO_ROUTES, commentsOf, ideaKeyOf, withCommentLocks, parseIdeaMemo, loadWorkMemos, memoBadgeText, needsAnswer, openMemosByStage, openWorkMemos, summarizeWorkMemos} from './work-memo.mjs';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const HOUR_MS = 60 * 60 * 1000;
@@ -1081,41 +1081,8 @@ export function scanReferenceBundles(projectDir) {
   });
 }
 
-/**
- * knowledge/idea-memo.md의 '## 메모' 표에서 대기·완료 아이디어 목록과 전문을 파싱한다.
- */
-export function parseIdeaMemo(md) {
-  const text = String(md || '');
-  const secMatch = text.match(/^##\s+메모\s*$/m);
-  if (!secMatch) return [];
-  const after = text.slice(secMatch.index + secMatch[0].length);
-  const items = [];
-  for (const rawLine of after.split(/\r?\n/)) {
-    const line = rawLine.trim();
-    if (!line.startsWith('|')) {
-      if (items.length > 0 && /^##\s+/.test(line)) break;
-      continue;
-    }
-    if (/^\|\s*-{2,}/.test(line)) continue;
-    const trimmed = line.replace(/^\|/, '').replace(/\|$/, '');
-    const cells = trimmed.split('|').map((c) => c.trim());
-    if (cells.length < 5) continue;
-    if (cells[0] === '날짜' && cells[1] === '누가') continue;
-    const date = cells[0];
-    const who = cells[1];
-    const trigger = cells[cells.length - 2];
-    const status = cells[cells.length - 1];
-    const idea = cells.slice(2, cells.length - 2).join(' | ');
-    if (!date || !idea) continue;
-    const pending = /(대기|논의 유지)/.test(status) && !(/^(\*\*)?버림/.test(status) && !/대기/.test(status));
-    const quoted = idea.match(/^\*\*"([^"]+)"\*\*|^"([^"]+)"|^\*\*([^*]+)\*\*/);
-    const rawTitle = (quoted && (quoted[1] || quoted[2] || quoted[3]))
-      || idea.replace(/\*\*/g, '').replace(/~~([^~]+)~~/g, '$1').replace(/`/g, '');
-    const title = rawTitle.length > 90 ? `${rawTitle.slice(0, 89)}…` : rawTitle;
-    items.push({date, who, idea, trigger, status, pending, title});
-  }
-  return items.reverse().map((it, idx) => ({id: `memo-${idx}`, ...it}));
-}
+// 아이디어 표 읽기는 work-memo.mjs에 있다(서버가 지도 코드를 불러오지 않고 쓰려고, 2026-12-05).
+export {parseIdeaMemo};
 
 const VALID_STAGE_IDS = new Set(WORKFLOW_STAGES.map((s) => s.id));
 
@@ -1597,7 +1564,8 @@ export function evaluateWorkflowState(snapshot = {}) {
         stages: [...stageStates.entries()],
         issues,
         ideaMemos: (Array.isArray(ideaMemos) ? ideaMemos : []).map((m) => [m.date, m.pending, m.status]),
-        workMemos: (workMemos?.items || []).map((m) => [m.id, m.status, m.title, (m.stageIds || []).join(','), (m.comments || []).length, m.route || '', m.movedTo || '']),
+        workMemos: (workMemos?.items || []).map((m) => [m.id, m.status, m.title, (m.stageIds || []).join(','), (m.comments || []).map((c) => c.editedAt || c.at), m.route || '', m.movedTo || '']),
+        ideaComments: Object.entries(workMemos?.ideaComments || {}).map(([k, v]) => [k, commentsOf(v).map((c) => c.editedAt || c.at)]),
       }))
       .digest('hex')
       .slice(0, 12),
@@ -3296,8 +3264,11 @@ export function renderViewerHtml(state) {
     dormantScripts: state.dormantScripts,
     blogUnusedData: state.blogUnusedData,
     dataMapAudit: state.dataMapAudit,
-    ideaMemos,
-    workMemos: {routes: WORK_MEMO_ROUTES, items: workMemoItems, stageCodes: Object.fromEntries(WORKFLOW_STAGES.map((st) => [st.id, st.code]))},
+    ideaMemos: ideaMemos.map((m) => {
+      const key = ideaKeyOf(m);
+      return {...m, key, comments: withCommentLocks(commentsOf(state.workMemos?.ideaComments?.[key]), {closed: !m.pending})};
+    }),
+    workMemos: {routes: WORK_MEMO_ROUTES, items: workMemoItems.map((w) => ({...w, comments: withCommentLocks(commentsOf(w), {closed: w.status !== 'open'})})), stageCodes: Object.fromEntries(WORKFLOW_STAGES.map((st) => [st.id, st.code]))},
     discussions: discussions.map((d) => ({
       id: d.id,
       date: d.date,
@@ -4951,8 +4922,10 @@ ${mindmapBody}
         html += sec('아이디어 전문') + '<div class="memo-full-box">' + esc(cleanMemoText(m.idea)) + '</div>';
         html += sec('계기') + '<div class="memo-full-box">' + esc(m.trigger) + '</div>';
         html += sec('상태 상세') + '<div class="memo-full-box">' + esc(cleanMemoText(m.status)) + '</div>';
+        html += commentSectionHtml(m);
         html += '<div style="margin-top:10px;"><button class="btn-light" data-open="knowledge/idea-memo.md">📄 메모함 원본 파일 열기</button></div>';
         show('📝 ' + m.title, html);
+        wireComments(m, {ideaKey: m.key});
       };
       const WORK = (DATA.workMemos && DATA.workMemos.items) || [];
       const WORK_STAGE_CODES = (DATA.workMemos && DATA.workMemos.stageCodes) || {};
@@ -4967,10 +4940,79 @@ ${mindmapBody}
       const workThreadHtml = (w) => {
         const list = workComments(w);
         if (!list.length) return '<div class="df-sub">아직 코멘트가 없습니다.</div>';
-        return list.map((c) => '<div class="memo-cmt ' + (c.by === '대표님' ? 'owner' : 'ai') + '">'
-          + '<div class="memo-cmt-head">' + esc(c.by) + ' · ' + esc(String(c.at || '').slice(0, 16).replace('T', ' ')) + '</div>'
-          + '<div class="memo-cmt-body">' + esc(c.text) + '</div></div>').join('')
+        return list.map((c, i) => {
+          const mine = c.by === '대표님';
+          return '<div class="memo-cmt ' + (mine ? 'owner' : 'ai') + '" data-cmt="' + i + '">'
+            + '<div class="memo-cmt-head">' + esc(c.by) + ' · ' + esc(String(c.at || '').slice(0, 16).replace('T', ' ')) + (c.editedAt ? ' · 고침' : '') + '</div>'
+            + '<div class="memo-cmt-body">' + esc(c.text) + '</div>'
+            + (mine && !c.lock ? '<button class="btn-light" style="margin-top:5px;" data-cmt-edit="' + i + '">✏️ 수정</button>' : '')
+            + (mine && c.lock ? '<div class="df-sub">🔒 ' + esc(c.lock) + '</div>' : '')
+            + '</div>';
+        }).join('')
           + (workNeedsAnswer(w) ? '<div class="df-sub">💬 대표님 코멘트에 AI가 아직 답하지 않았습니다.</div>' : '');
+      };
+      const commentInputStyle = 'width:100%;box-sizing:border-box;font-size:13px;padding:6px;border:1px solid #cbd5e1;border-radius:6px;';
+      const commentSectionHtml = (item) => sec('코멘트') + '<div id="work-thread">' + workThreadHtml(item) + '</div>'
+        + '<div style="margin-top:8px;"><textarea id="work-cmt-text" rows="3" style="' + commentInputStyle + '" placeholder="이 메모에 남기고 싶은 말을 적어 주세요"></textarea>'
+        + '<div style="margin-top:6px;"><button class="btn-light" id="work-cmt-btn">💬 코멘트 달기</button> <span id="work-cmt-msg" class="df-sub"></span></div></div>';
+      // 코멘트 달기·고치기(버그·기능·테스트·아이디어 공통). ref = {id} 또는 {ideaKey}
+      const sendComment = async (payload) => {
+        if (location.protocol === 'file:') return {error: '코멘트 저장은 대시보드 서버(http://localhost:3001/workflow-map)에서 열 때 작동합니다.'};
+        try {
+          const res = await fetch('/api/workflow-map/work-memo-comment', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload)});
+          const out = await res.json().catch(() => ({}));
+          return res.ok && out.comments ? out : {error: out.error || '저장하지 못했습니다.'};
+        } catch (err) {
+          return {error: '저장 오류: ' + err.message};
+        }
+      };
+      const wireComments = (item, ref) => {
+        const thread = drawerBody.querySelector('#work-thread');
+        const addBtn = drawerBody.querySelector('#work-cmt-btn');
+        const box = drawerBody.querySelector('#work-cmt-text');
+        const msg = drawerBody.querySelector('#work-cmt-msg');
+        if (!thread || !addBtn || !box || !msg) return;
+        const draw = () => {
+          thread.innerHTML = workThreadHtml(item);
+          thread.querySelectorAll('[data-cmt-edit]').forEach((btn) => { btn.onclick = () => openEditor(Number(btn.dataset.cmtEdit)); });
+        };
+        const openEditor = (i) => {
+          draw(); // 고치기 칸은 한 번에 하나
+          const c = item.comments[i];
+          const row = thread.querySelector('[data-cmt="' + i + '"]');
+          row.innerHTML = '<textarea rows="3" style="' + commentInputStyle + '"></textarea>'
+            + '<div style="margin-top:5px;"><button class="btn-light" data-act="save">저장</button> <button class="btn-light" data-act="cancel">취소</button> <span class="df-sub"></span></div>';
+          const input = row.querySelector('textarea');
+          const rowMsg = row.querySelector('span');
+          const saveBtn = row.querySelector('[data-act="save"]');
+          input.value = c.text;
+          input.focus();
+          row.querySelector('[data-act="cancel"]').onclick = draw;
+          saveBtn.onclick = async () => {
+            const text = input.value.trim();
+            if (!text) { rowMsg.textContent = '내용을 적어 주세요.'; return; }
+            saveBtn.disabled = true;
+            rowMsg.textContent = '저장 중…';
+            const out = await sendComment(Object.assign({}, ref, {text, index: i, at: c.at}));
+            if (out.error) { rowMsg.textContent = out.error; saveBtn.disabled = false; return; }
+            item.comments = out.comments;
+            draw();
+          };
+        };
+        addBtn.onclick = async () => {
+          const text = box.value.trim();
+          if (!text) { msg.textContent = '코멘트를 먼저 적어 주세요.'; return; }
+          addBtn.disabled = true;
+          msg.textContent = '저장 중…';
+          const out = await sendComment(Object.assign({}, ref, {text}));
+          addBtn.disabled = false;
+          if (out.error) { msg.textContent = out.error; return; }
+          item.comments = out.comments;
+          draw();
+          box.value = '';
+          msg.textContent = '저장했습니다.';
+        };
+        draw();
       };
       const workDateText = (w) => String(w.createdAt || '').slice(0, 10) + (w.pc ? ' · ' + w.pc : '');
       const memoTabs = (active) => {
@@ -4995,37 +5037,10 @@ ${mindmapBody}
         html += sec('자세한 내용') + '<div class="memo-full-box">' + esc(w.detail || '(자세한 내용 없음)') + '</div>';
         if (w.source) html += sec('어디서 나온 이야기') + '<div class="memo-full-box">' + esc(w.source) + '</div>';
         if (!isOpen) html += sec('끝낸 근거 (' + esc(String(w.doneAt || '').slice(0, 10)) + ')') + '<div class="memo-full-box">' + esc(w.evidence || '') + '</div>';
-        html += sec('코멘트') + '<div id="work-thread">' + workThreadHtml(w) + '</div>'
-          + '<div style="margin-top:8px;"><textarea id="work-cmt-text" rows="3" style="width:100%;box-sizing:border-box;font-size:13px;padding:6px;border:1px solid #cbd5e1;border-radius:6px;" placeholder="이 메모에 남기고 싶은 말을 적어 주세요"></textarea>'
-          + '<div style="margin-top:6px;"><button class="btn-light" id="work-cmt-btn">💬 코멘트 달기</button> <span id="work-cmt-msg" class="df-sub"></span></div></div>';
+        html += commentSectionHtml(w);
         html += '<div style="margin-top:10px;"><button class="btn-light" data-open="knowledge/work-memos.json">📄 메모장 원본 파일 열기</button></div>';
         show(kind[1] + ' ' + w.title, html);
-        const cmtBtn = drawerBody.querySelector('#work-cmt-btn');
-        if (cmtBtn) cmtBtn.onclick = async () => {
-          const box = drawerBody.querySelector('#work-cmt-text');
-          const msg = drawerBody.querySelector('#work-cmt-msg');
-          const text = box ? box.value.trim() : '';
-          if (!text) { msg.textContent = '코멘트를 먼저 적어 주세요.'; return; }
-          if (location.protocol === 'file:') { alert('코멘트 저장은 대시보드 서버(http://localhost:3001/workflow-map)에서 열 때 작동합니다.'); return; }
-          cmtBtn.disabled = true;
-          msg.textContent = '저장 중…';
-          try {
-            const res = await fetch('/api/workflow-map/work-memo-comment', {
-              method: 'POST',
-              headers: {'Content-Type': 'application/json'},
-              body: JSON.stringify({id: w.id, text}),
-            });
-            const out = await res.json().catch(() => ({}));
-            if (!res.ok) { msg.textContent = out.error || '저장하지 못했습니다.'; cmtBtn.disabled = false; return; }
-            w.comments = (out.item && out.item.comments) || [];
-            drawerBody.querySelector('#work-thread').innerHTML = workThreadHtml(w);
-            box.value = '';
-            msg.textContent = '저장했습니다.';
-          } catch (err) {
-            msg.textContent = '저장 오류: ' + err.message;
-          }
-          cmtBtn.disabled = false;
-        };
+        wireComments(w, {id: w.id});
       };
       const showWorkList = (kind, showAll) => {
         const info = WORK_KINDS.find((k) => k[0] === kind) || WORK_KINDS[0];
@@ -5080,7 +5095,7 @@ ${mindmapBody}
             + '<span class="f-badge ' + (m.pending ? 'warn' : 'ok') + '">' + (m.pending ? '⏳ 대기' : '✅ 끝남') + '</span>'
             + '<span style="font-size:11.5px;color:#64748b;">' + esc(m.date) + ' · ' + esc(m.who) + '</span>'
             + '</div>'
-            + '<div style="font-weight:700;font-size:13px;color:#0f172a;margin-bottom:4px;">' + esc(m.title) + '</div>'
+            + '<div style="font-weight:700;font-size:13px;color:#0f172a;margin-bottom:4px;">' + esc(m.title) + (workComments(m).length ? ' <span class="memo-badge">💬' + workComments(m).length + (workNeedsAnswer(m) ? ' 답 필요' : '') + '</span>' : '') + '</div>'
             + '<div style="font-size:12px;color:#475569;line-height:1.5;">' + esc(preview) + '</div>'
             + '<div style="font-size:11.5px;color:#0d9488;font-weight:600;margin-top:5px;">눌러서 아이디어 전문 보기 →</div>'
             + '</div>';

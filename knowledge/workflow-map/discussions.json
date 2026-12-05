@@ -4156,5 +4156,80 @@
         "반영됨(applied) 논의의 전체 지도 자동 전파 누락 여부 점검"
       ]
     }
+  },
+  {
+    "id": "2026-12-05-chat-memo-comment-edit",
+    "date": "2026-12-05",
+    "status": "applied",
+    "source": "chat",
+    "title": "대화 결정: 메모함에서 아직 처리 안 한 대표님 코멘트는 고칠 수 있다",
+    "summary": "아이디어·버그·기능·테스트 메모에 단 대표님 코멘트를 화면에서 고친다. AI가 그 코멘트를 받아 답했거나 메모가 끝났으면 잠긴다.",
+    "why": "코멘트를 잘못 쓰거나 생각이 바뀌어도 고칠 수 없었다. 이미 그 말에 맞춰 진행한 것까지 바뀌면 기록이 어긋나므로 아직 처리 안 한 것만 연다.",
+    "currentAndGaps": [
+      "전: 코멘트는 달기만 되고 고칠 수 없었다.",
+      "전: 아이디어 메모에는 코멘트 칸이 없었다.",
+      "전: AI가 설명 칸을 비우고 적어 화면에 \"자세한 내용 없음\"이 떴다."
+    ],
+    "proposal": [
+      "AI 답이 달리기 전이고 메모가 열려 있으면 대표님 코멘트에 ✏️ 수정 단추",
+      "아이디어 메모에도 코멘트 칸. 답이 필요하면 대화 시작 때 알림",
+      "메모를 적을 때 설명 칸이 비면 거절"
+    ],
+    "tradeoffs": [
+      "AI가 되묻기만 해도 그 앞 코멘트는 잠긴다. 바꾸려면 새 코멘트를 단다."
+    ],
+    "relatedFiles": [
+      {
+        "path": "scripts/work-memo.mjs",
+        "label": "메모 도구(잠금 판정)"
+      },
+      {
+        "path": "knowledge/work-memos.json",
+        "label": "메모장"
+      }
+    ],
+    "mindmapMd": "# 메모 코멘트 고치기 (12/05)\n## 고칠 수 있음\n- 내가 단 코멘트\n- AI 답 전\n- 메모가 열려 있음\n## 잠김\n- AI가 답함\n- 메모 끝남\n## 함께\n- 아이디어에도 코멘트 칸\n- 설명 빈 메모는 거절",
+    "comments": {},
+    "appliedItems": {
+      "memo-comment-edit": {
+        "state": "active",
+        "note": "아직 AI가 답하지 않은 대표님 코멘트만 화면에서 수정(아이디어 포함)",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/work-memo.test.mjs",
+              "has": "대표님 코멘트 고치기 잠금"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/work-memo.mjs",
+            "has": "export function commentLockReason"
+          },
+          {
+            "path": "scripts/workflow-map.mjs",
+            "has": "data-cmt-edit"
+          },
+          {
+            "path": "AGENTS.md",
+            "has": "답하기 전까지만 대표님이 자기 코멘트를 고칠 수 있다"
+          }
+        ]
+      }
+    },
+    "linkItems": [
+      {
+        "id": "memo-comment-edit",
+        "label": "① 처리 전 대표님 코멘트는 고칠 수 있다"
+      }
+    ],
+    "suggestedLinks": [
+      {
+        "itemId": "memo-comment-edit",
+        "stageId": "S_REVIEW"
+      }
+    ]
   }
 ]

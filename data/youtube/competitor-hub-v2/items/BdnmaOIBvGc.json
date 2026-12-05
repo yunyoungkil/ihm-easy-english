@@ -157,5 +157,23 @@
   "analyzedAt": "2026-12-04T03:59:36.504Z",
   "collectedVia": [
     "인사이트 조사탭"
-  ]
+  ],
+  "studioSnapshots": {
+    "first": {
+      "date": "2026-12-05",
+      "views": 32000,
+      "viewsText": "3.2만회",
+      "multiplier": 2,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-키워드"
+    },
+    "latest": {
+      "date": "2026-12-05",
+      "views": 32000,
+      "viewsText": "3.2만회",
+      "multiplier": 2,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-키워드"
+    }
+  }
 }

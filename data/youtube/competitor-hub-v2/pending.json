@@ -1,0 +1,175 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "videoId": "uSbB1E6UvJE",
+      "multiplier": 22,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-키워드",
+      "query": "영어 읽기",
+      "addedAt": "2026-12-05T12:30:38.550Z",
+      "attempts": 0,
+      "lastReason": "분석 대기(두 모델 한도): 다음 새벽 매일 루프가 먼저 분석"
+    },
+    {
+      "videoId": "VqiYQNDLnWg",
+      "multiplier": 2,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-키워드",
+      "query": "영어 읽기",
+      "addedAt": "2026-12-05T12:30:38.550Z",
+      "attempts": 0,
+      "lastReason": "분석 대기(두 모델 한도): 다음 새벽 매일 루프가 먼저 분석"
+    },
+    {
+      "videoId": "gQsLD-m-_FU",
+      "multiplier": 2,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-키워드",
+      "query": "영어 읽기",
+      "addedAt": "2026-12-05T12:30:38.550Z",
+      "attempts": 0,
+      "lastReason": "분석 대기(두 모델 한도): 다음 새벽 매일 루프가 먼저 분석"
+    },
+    {
+      "videoId": "Au49Z279q-c",
+      "multiplier": 46,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-최근",
+      "query": "",
+      "addedAt": "2026-12-05T12:30:38.856Z",
+      "attempts": 0,
+      "lastReason": "분석 대기(두 모델 한도): 다음 새벽 매일 루프가 먼저 분석"
+    },
+    {
+      "videoId": "GN3QbSAF4FI",
+      "multiplier": 38,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-최근",
+      "query": "",
+      "addedAt": "2026-12-05T12:30:38.856Z",
+      "attempts": 0,
+      "lastReason": "분석 대기(두 모델 한도): 다음 새벽 매일 루프가 먼저 분석"
+    },
+    {
+      "videoId": "FypP7usewpE",
+      "multiplier": 15,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-최근",
+      "query": "",
+      "addedAt": "2026-12-05T12:30:38.856Z",
+      "attempts": 0,
+      "lastReason": "분석 대기(두 모델 한도): 다음 새벽 매일 루프가 먼저 분석"
+    },
+    {
+      "videoId": "ZUqEa3tdoLk",
+      "multiplier": 9,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-최근",
+      "query": "",
+      "addedAt": "2026-12-05T12:30:38.856Z",
+      "attempts": 0,
+      "lastReason": "분석 대기(두 모델 한도): 다음 새벽 매일 루프가 먼저 분석"
+    },
+    {
+      "videoId": "yo41-j6C31w",
+      "multiplier": 8,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-최근",
+      "query": "",
+      "addedAt": "2026-12-05T12:30:38.856Z",
+      "attempts": 0,
+      "lastReason": "분석 대기(두 모델 한도): 다음 새벽 매일 루프가 먼저 분석"
+    },
+    {
+      "videoId": "pHH5m3ZRRsU",
+      "multiplier": 2,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-최근",
+      "query": "",
+      "addedAt": "2026-12-05T12:30:38.856Z",
+      "attempts": 0,
+      "lastReason": "분석 대기(두 모델 한도): 다음 새벽 매일 루프가 먼저 분석"
+    },
+    {
+      "videoId": "orAgYuNzBkM",
+      "multiplier": 2,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-최근",
+      "query": "",
+      "addedAt": "2026-12-05T12:30:38.856Z",
+      "attempts": 0,
+      "lastReason": "분석 대기(두 모델 한도): 다음 새벽 매일 루프가 먼저 분석"
+    },
+    {
+      "videoId": "EI9pusOjBI4",
+      "multiplier": 96,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-실적우수",
+      "query": "",
+      "addedAt": "2026-12-05T12:30:39.012Z",
+      "attempts": 0,
+      "lastReason": "분석 대기(두 모델 한도): 다음 새벽 매일 루프가 먼저 분석"
+    },
+    {
+      "videoId": "YPg-FHROJ5c",
+      "multiplier": 83,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-실적우수",
+      "query": "",
+      "addedAt": "2026-12-05T12:30:39.012Z",
+      "attempts": 0,
+      "lastReason": "분석 대기(두 모델 한도): 다음 새벽 매일 루프가 먼저 분석"
+    },
+    {
+      "videoId": "xV9ERoTGGCY",
+      "multiplier": 78,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-실적우수",
+      "query": "",
+      "addedAt": "2026-12-05T12:30:39.012Z",
+      "attempts": 0,
+      "lastReason": "분석 대기(두 모델 한도): 다음 새벽 매일 루프가 먼저 분석"
+    },
+    {
+      "videoId": "TAqRBlzm_MM",
+      "multiplier": 63,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-실적우수",
+      "query": "",
+      "addedAt": "2026-12-05T12:30:39.012Z",
+      "attempts": 0,
+      "lastReason": "분석 대기(두 모델 한도): 다음 새벽 매일 루프가 먼저 분석"
+    },
+    {
+      "videoId": "xLp3relYxgg",
+      "multiplier": 29,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-실적우수",
+      "query": "",
+      "addedAt": "2026-12-05T12:30:39.012Z",
+      "attempts": 0,
+      "lastReason": "분석 대기(두 모델 한도): 다음 새벽 매일 루프가 먼저 분석"
+    },
+    {
+      "videoId": "k8uH12Kb1XM",
+      "multiplier": 4,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-실적우수",
+      "query": "",
+      "addedAt": "2026-12-05T12:30:39.012Z",
+      "attempts": 0,
+      "lastReason": "분석 대기(두 모델 한도): 다음 새벽 매일 루프가 먼저 분석"
+    },
+    {
+      "videoId": "sm-kUvLzFeE",
+      "multiplier": 3,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-실적우수",
+      "query": "",
+      "addedAt": "2026-12-05T12:30:39.012Z",
+      "attempts": 0,
+      "lastReason": "분석 대기(두 모델 한도): 다음 새벽 매일 루프가 먼저 분석"
+    }
+  ]
+}

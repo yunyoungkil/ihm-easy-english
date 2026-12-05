@@ -321,5 +321,23 @@
   "analyzedAt": "2026-12-04T04:03:27.858Z",
   "collectedVia": [
     "인사이트 조사탭"
-  ]
+  ],
+  "studioSnapshots": {
+    "first": {
+      "date": "2026-12-05",
+      "views": 1530000,
+      "viewsText": "153만회",
+      "multiplier": 100,
+      "capped": true,
+      "sourceTag": "조사탭-쇼츠-실적우수"
+    },
+    "latest": {
+      "date": "2026-12-05",
+      "views": 1530000,
+      "viewsText": "153만회",
+      "multiplier": 100,
+      "capped": true,
+      "sourceTag": "조사탭-쇼츠-실적우수"
+    }
+  }
 }

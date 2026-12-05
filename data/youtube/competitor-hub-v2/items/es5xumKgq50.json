@@ -331,5 +331,23 @@
   "lastMergedAt": "2026-12-04T04:08:58.514Z",
   "collectedVia": [
     "인사이트 조사탭"
-  ]
+  ],
+  "studioSnapshots": {
+    "first": {
+      "date": "2026-12-05",
+      "views": 740000,
+      "viewsText": "74만회",
+      "multiplier": 100,
+      "capped": true,
+      "sourceTag": "조사탭-쇼츠-최근"
+    },
+    "latest": {
+      "date": "2026-12-05",
+      "views": 740000,
+      "viewsText": "74만회",
+      "multiplier": 100,
+      "capped": true,
+      "sourceTag": "조사탭-쇼츠-최근"
+    }
+  }
 }

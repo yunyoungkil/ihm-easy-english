@@ -106,5 +106,23 @@
   "collectedVia": [
     "옛 수집 이관",
     "인사이트 조사탭"
-  ]
+  ],
+  "studioSnapshots": {
+    "first": {
+      "date": "2026-12-05",
+      "views": 5880000,
+      "viewsText": "588만회",
+      "multiplier": 99,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-실적우수"
+    },
+    "latest": {
+      "date": "2026-12-05",
+      "views": 5880000,
+      "viewsText": "588만회",
+      "multiplier": 99,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-실적우수"
+    }
+  }
 }

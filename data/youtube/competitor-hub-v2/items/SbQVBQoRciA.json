@@ -135,5 +135,23 @@
   "analyzedAt": "2026-11-12T08:17:04.294Z",
   "collectedVia": [
     "옛 수집 이관"
-  ]
+  ],
+  "studioSnapshots": {
+    "first": {
+      "date": "2026-12-05",
+      "views": 410000,
+      "viewsText": "41만회",
+      "multiplier": null,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-최근"
+    },
+    "latest": {
+      "date": "2026-12-05",
+      "views": 410000,
+      "viewsText": "41만회",
+      "multiplier": null,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-최근"
+    }
+  }
 }

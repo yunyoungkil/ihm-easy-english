@@ -124,6 +124,67 @@ export function closeWorkMemo(store, id, {evidence, now} = {}) {
   return {...store, items};
 }
 
+// 시간 짐작 기록(2026-12-06 대표님): 대표님은 AI가 말한 예상 시간으로 큰 일·작은 일을 판단한다. 그런데 짐작이 맞는지
+// 잰 적이 없었다. 일을 시작할 때 예상(분, "30-90"처럼 범위도 됨)을 적고 끝날 때 실제 걸린 분을 남겨, 짐작이 얼마나 빗나가는지 쌓는다.
+/** "40" → [40, 40], "30-90" → [30, 90]. 숫자가 아니면 오류. */
+export function parseEstimate(raw) {
+  const m = /^\s*(\d+)\s*(?:[-~]\s*(\d+))?\s*$/.exec(String(raw ?? ''));
+  if (!m) throw new Error('--estimate에 예상 시간을 분으로 적어 주세요(예: 40 또는 30-90).');
+  const lo = Number(m[1]);
+  const hi = m[2] === undefined ? lo : Number(m[2]);
+  if (lo <= 0 || hi < lo) throw new Error(`예상 시간 범위가 이상합니다: ${raw}`);
+  return [lo, hi];
+}
+
+/** 일을 시작할 때 예상 시간을 적는다. 돌려주는 id로 끝낼 때 time-end를 부른다. */
+export function startTimeLog(store, {task, estimate, now, memoId = '', pc = '', ai = ''} = {}) {
+  const name = String(task ?? '').trim();
+  if (!name) throw new Error('--task에 무슨 일인지 한 줄로 적어 주세요.');
+  const [lo, hi] = parseEstimate(estimate);
+  const when = toDate(now);
+  const p = kstParts(when);
+  const prefix = `time-${p.y}${p.mo}${p.da}-`;
+  const used = (store?.timeLog || []).map((t) => (String(t.id).startsWith(prefix) ? Number(String(t.id).slice(prefix.length)) : 0)).filter(Number.isFinite);
+  const entry = {id: `${prefix}${(used.length ? Math.max(...used) : 0) + 1}`, task: name, estimateMin: [lo, hi], startedAt: kstIso(when), endedAt: null, actualMin: null, memoId: String(memoId || ''), pc: String(pc || ''), ai: String(ai || '')};
+  return {...store, timeLog: [...(store?.timeLog || []), entry]};
+}
+
+/** 일이 끝나면 실제 걸린 분을 남긴다. 대표님 답을 기다린 시간처럼 일하지 않은 시간은 --pause로 빼고 note에 적는다. */
+export function endTimeLog(store, id, {now, pauseMin = 0, note = ''} = {}) {
+  const idx = (store?.timeLog || []).findIndex((t) => t.id === id);
+  if (idx < 0) throw new Error(`시간 기록 ${id}을(를) 찾지 못했습니다.`);
+  const t = store.timeLog[idx];
+  if (t.endedAt) throw new Error(`시간 기록 ${id}은(는) 이미 끝났습니다.`);
+  const when = toDate(now);
+  const pause = Math.max(0, Number(pauseMin) || 0);
+  const actual = Math.max(1, Math.round((when.getTime() - Date.parse(t.startedAt)) / 60000 - pause));
+  const timeLog = store.timeLog.map((x, i) => (i === idx ? {...x, endedAt: kstIso(when), actualMin: actual, pauseMin: pause, note: String(note || '')} : x));
+  return {...store, timeLog};
+}
+
+/** 끝난 기록으로 짐작이 얼마나 맞는지 센다. ratio = 실제 ÷ 예상 범위의 가운데. */
+export function summarizeTimeLog(store) {
+  const all = store?.timeLog || [];
+  const done = all.filter((t) => t.actualMin != null);
+  const running = all.filter((t) => t.actualMin == null);
+  const ratios = done.map((t) => t.actualMin / ((t.estimateMin[0] + t.estimateMin[1]) / 2)).sort((a, b) => a - b);
+  const mid = ratios.length ? (ratios.length % 2 ? ratios[(ratios.length - 1) / 2] : (ratios[ratios.length / 2 - 1] + ratios[ratios.length / 2]) / 2) : null;
+  const inRange = done.filter((t) => t.actualMin >= t.estimateMin[0] && t.actualMin <= t.estimateMin[1]).length;
+  return {doneCount: done.length, runningCount: running.length, running, medianRatio: mid, inRange};
+}
+
+const estimateText = (e) => (e[0] === e[1] ? `${e[0]}분` : `${e[0]}~${e[1]}분`);
+
+/** 브리핑 머리에 붙일 한 줄. 기록이 없으면 ''. */
+export function timeLogLine(store) {
+  const s = summarizeTimeLog(store);
+  if (!s.doneCount && !s.runningCount) return '';
+  const parts = [];
+  if (s.doneCount) parts.push(`⏱️ 시간 짐작 ${s.doneCount}건: 실제는 예상의 ${s.medianRatio.toFixed(1)}배(중간값) · 예상 범위 안 ${s.inRange}/${s.doneCount}건${s.doneCount < 5 ? ' · 아직 건수가 적어 참고만' : ''}`);
+  for (const t of s.running) parts.push(`⏱️ 끝내지 않은 시간 기록: ${t.task} (예상 ${estimateText(t.estimateMin)}, ${t.startedAt.slice(5, 16).replace('T', ' ')} 시작 · npm run memo -- time-end ${t.id})`);
+  return parts.join('\n');
+}
+
 /** 처리 길을 정한다. 모르는 길은 거절하고, 논의로 옮긴 곳(movedTo)은 길을 바꾸면 지운다. */
 export function setWorkMemoRoute(store, id, {route, movedTo} = {}) {
   if (!(route in WORK_MEMO_ROUTES)) throw new Error(`처리 길은 ${Object.keys(WORK_MEMO_ROUTES).join(' / ')} 중 하나여야 합니다(받은 값: ${route ?? '없음'}).`);
@@ -403,7 +464,8 @@ export function renderWorkMemoBrief(store, {max = 8, discussions = []} = {}) { /
   const open = openWorkMemos(store);
   const ideas = unansweredExtras(store);
   const disc = unansweredDiscussionComments(discussions);
-  if (!open.length && !ideas.length && !disc.length) return '';
+  const timeLine = timeLogLine(store);
+  if (!open.length && !ideas.length && !disc.length) return timeLine;
   const counts = summarizeWorkMemos(store);
   const unanswered = countUnanswered(store) + ideas.length + disc.length;
   const head = `열린 메모: ${KIND_ORDER.map((k) => `${WORK_MEMO_KINDS[k].icon} ${WORK_MEMO_KINDS[k].label} ${counts[k]}`).join(' · ')}${unanswered ? ` · 💬 답할 코멘트 ${unanswered}` : ''}`;
@@ -412,7 +474,7 @@ export function renderWorkMemoBrief(store, {max = 8, discussions = []} = {}) { /
   const discLines = disc.map((x) => `🗂️ [논의] ${String(x.title).slice(0, 60)} — ${x.key === DISCUSSION_WHOLE_KEY ? '논의 전체' : String(x.targetText || x.key).slice(0, 40)} (npm run memo -- discuss ${x.id} --key=${x.key})${NEEDS_ANSWER_MARK}`); // allow-literal: 한 줄 길이
   const lines = [...discLines, ...ideas.map(([key, v, label]) => `${label} ${v.title} (${key})${NEEDS_ANSWER_MARK}`), ...sorted.slice(0, max).map((it) => workMemoLine(it))];
   if (open.length > max) lines.push(`… 그 밖에 ${open.length - max}개 (npm run memo -- list 로 전체 보기)`);
-  return [head, ...lines].join('\n');
+  return [head, ...(timeLine ? [timeLine] : []), ...lines].join('\n');
 }
 
 /** 대화 시작 때 앞에 붙일 안내문. 열린 것이 없으면 ''. */
@@ -493,6 +555,30 @@ function runCli(argv) {
     console.log(`논의 코멘트를 달았습니다: ${rest[0]} · ${typeof flags.key === 'string' ? flags.key : DISCUSSION_WHOLE_KEY} (지도는 npm run workflow-map으로 다시 만든다)`);
     return;
   }
+  if (cmd === 'time-start') {
+    // 예상 시간을 말한 일을 시작할 때(2026-12-06): npm run memo -- time-start --task="..." --estimate=30-90 [--memo=<메모 id>]
+    const next = startTimeLog(store, {task: flags.task === true ? '' : flags.task, estimate: flags.estimate === true ? '' : flags.estimate, now: new Date(), memoId: typeof flags.memo === 'string' ? flags.memo : '', pc: hostname(), ai: typeof flags.ai === 'string' ? flags.ai : 'Claude Opus 5.5'});
+    saveWorkMemos(projectDir, next);
+    const t = next.timeLog.at(-1);
+    console.log(`시간 기록을 시작했습니다: ${t.id} · ${t.task} · 예상 ${estimateText(t.estimateMin)} (끝나면 npm run memo -- time-end ${t.id})`);
+    return;
+  }
+  if (cmd === 'time-end') {
+    const next = endTimeLog(store, rest[0], {now: new Date(), pauseMin: typeof flags.pause === 'string' ? Number(flags.pause) : 0, note: typeof flags.note === 'string' ? flags.note : ''});
+    saveWorkMemos(projectDir, next);
+    const t = next.timeLog.find((x) => x.id === rest[0]);
+    console.log(`시간 기록을 끝냈습니다: ${t.task} · 예상 ${estimateText(t.estimateMin)} → 실제 ${t.actualMin}분`);
+    console.log(timeLogLine(next));
+    return;
+  }
+  if (cmd === 'time-report') {
+    const log = store.timeLog || [];
+    if (!log.length) console.log('시간 기록이 아직 없습니다.');
+    for (const t of log) console.log(`${t.id} · ${t.task} · 예상 ${estimateText(t.estimateMin)} → ${t.actualMin == null ? '진행 중' : `실제 ${t.actualMin}분`}${t.note ? ` (${t.note})` : ''}`);
+    const line = timeLogLine(store);
+    if (line) console.log(line);
+    return;
+  }
   if (cmd === 'list') {
     const items = flags.all ? store.items : openWorkMemos(store);
     if (!items.length) console.log('열린 메모가 없습니다.');
@@ -507,7 +593,7 @@ function runCli(argv) {
     console.log(renderWorkMemoBrief(store, {discussions: loadDiscussions(projectDir)}) || '열린 메모가 없습니다.');
     return;
   }
-  console.log('쓰는 법: add --kind=bug|feature|test --title="..." --detail="..."  [--stage=Y1,S_REVIEW] [--source=...] / route <id> --route=now|discussion|decision [--moved-to=<논의 id>] / comment <id> --text="..." [--by=AI] / done <id> --evidence="..." / list [--all] / brief [--hook]');
+  console.log('쓰는 법: add --kind=bug|feature|test --title="..." --detail="..."  [--stage=Y1,S_REVIEW] [--source=...] / route <id> --route=now|discussion|decision [--moved-to=<논의 id>] / comment <id> --text="..." [--by=AI] / done <id> --evidence="..." / list [--all] / brief [--hook] / time-start --task="..." --estimate=30-90 [--memo=<id>] / time-end <time id> [--pause=분] [--note=...] / time-report');
   process.exitCode = 1;
 }
 

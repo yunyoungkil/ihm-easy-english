@@ -371,3 +371,30 @@ test('논의 과정 코멘트: 메모함과 같이 줄마다 쌓이고, 답 전�
   assert.equal(whole.discussion.comments._전체.targetText, '논의 전체');
   assert.equal(applyDiscussionComment(out.discussions, {discussionId: '없음', text: 'x'}, {now: NOW}).status, 404);
 });
+
+test('시간 짐작 기록: 예상과 실제를 쌓아 짐작이 얼마나 빗나가는지 보여 준다 (12/06 대표님)', async () => {
+  const {parseEstimate, startTimeLog, endTimeLog, summarizeTimeLog, timeLogLine} = await import('../work-memo.mjs');
+  assert.deepEqual(parseEstimate('40'), [40, 40]);
+  assert.deepEqual(parseEstimate('30-90'), [30, 90]);
+  assert.throws(() => parseEstimate('한 시간'), /분으로/);
+  assert.throws(() => startTimeLog({items: []}, {task: '', estimate: '30', now: NOW}), /--task/);
+
+  let store = startTimeLog({items: []}, {task: '옛 시장 수요표 정리', estimate: '30-90', now: NOW});
+  const id = store.timeLog[0].id;
+  assert.equal(id, 'time-20261205-1');
+  assert.match(timeLogLine(store), /끝내지 않은 시간 기록: 옛 시장 수요표 정리 \(예상 30~90분/);
+  assert.match(renderWorkMemoBrief(store), /끝내지 않은 시간 기록/, '열린 메모가 없어도 끝내지 않은 시간 기록은 브리핑에 뜬다');
+
+  // 2시간 지났지만 대표님 답을 20분 기다림 → 실제 100분
+  store = endTimeLog(store, id, {now: new Date(NOW.getTime() + 120 * 60000), pauseMin: 20, note: '대표님 답 대기 20분'});
+  assert.equal(store.timeLog[0].actualMin, 100);
+  assert.throws(() => endTimeLog(store, id, {now: NOW}), /이미 끝났습니다/);
+
+  store = startTimeLog(store, {task: '작은 수정', estimate: '10', now: NOW});
+  store = endTimeLog(store, store.timeLog[1].id, {now: new Date(NOW.getTime() + 10 * 60000)});
+  const s = summarizeTimeLog(store);
+  assert.equal(s.doneCount, 2);
+  assert.equal(s.inRange, 1, '100분은 30~90분 밖, 10분은 안');
+  assert.equal(s.medianRatio, (100 / 60 + 1) / 2);
+  assert.match(timeLogLine(store), /시간 짐작 2건: 실제는 예상의 1\.3배\(중간값\) · 예상 범위 안 1\/2건 · 아직 건수가 적어 참고만/);
+});

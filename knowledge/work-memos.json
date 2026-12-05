@@ -531,5 +531,21 @@
         }
       ]
     }
-  }
+  },
+  "timeLog": [
+    {
+      "id": "time-20261206-1",
+      "task": "시간 짐작 기록: 규칙 한 줄·결정 기록·지도·전체 시험·커밋(도구 만들기는 이미 끝난 뒤부터 잼)",
+      "estimateMin": [
+        15,
+        30
+      ],
+      "startedAt": "2026-12-06T01:16:52+09:00",
+      "endedAt": null,
+      "actualMin": null,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5"
+    }
+  ]
 }

@@ -138,7 +138,6 @@ const videoReachManualPath = join(youtubeDataDir, 'video-reach-manual.json');
 const outputCommentsDir = join(youtubeDataDir, 'outlier-comments');
 const outputInsightsDir = join(projectDir, 'output', 'insights');
 const outputScriptInsightsDir = join(projectDir, 'output', 'script-insights');
-const marketDemandPath = join(youtubeDataDir, 'market-demand.json');
 const studioResearchPath = join(youtubeDataDir, 'studio-research.json');
 const audienceDnaPath = join(youtubeDataDir, 'audience-dna.json');
 const analysisFailuresPath = join(youtubeDataDir, 'analysis-failures.json');
@@ -5270,7 +5269,7 @@ function renderAbSimulatorTab() {
   const outs = d.competitorOutliers || [];
   html += '<div class="bento-card col-12"><div class="card-header"><div>' +
       '<span class="card-title" style="color:var(--accent-magenta)">📈 경쟁 채널에서 평소보다 크게 터진 썸네일</span>' +
-      '<div class="card-subtext">추적 중인 경쟁 채널에서 그 채널 평소 조회의 몇 배가 나온 영상입니다(차단 채널 제외, ' + (isShorts ? '쇼츠' : '롱폼') + '만).</div>' +
+      '<div class="card-subtext">경쟁 허브에 모은 영상 중 그 채널 평소 조회보다 많이 나온 영상입니다(새 계산 배수 먼저, 옛 계산은 뒤, ' + (isShorts ? '쇼츠' : '롱폼') + '만).</div>' +
     '</div></div>' +
     (outs.length ? '<div class="bento-grid" style="padding:0;margin-top:8px">' + outs.map(x => winnerCard(x, '평소 대비 ' + (x.ratioLabel || '측정 전'))).join('') + '</div>'
       : '<div style="padding:20px;text-align:center;color:var(--text-muted)">해당 형식의 경쟁 아웃라이어가 없습니다.</div>') +
@@ -6468,11 +6467,9 @@ const server = createServer(async (req, res) => {
           } catch {}
         }
       }
-      const marketDemand = await loadJson(marketDemandPath);
       return json(res, 200, {
         ok: true,
         reports: reports.reverse(),
-        marketDemandKeywords: marketDemand?.byKeyword || [],
       });
     }
     if (url.pathname === '/api/insights/report') {
@@ -6625,11 +6622,11 @@ const server = createServer(async (req, res) => {
       const format = url.searchParams.get('format') === 'SHORTS' ? 'SHORTS' : 'LONGFORM';
       try {
         const feed = await fetchSearchFeed({query, format, apiKey: process.env.YOUTUBE_API_KEY, cachePath: join(youtubeDataDir, 'thumb-feed-cache.json')});
-        const md = await loadJson(marketDemandPath, {trackedChannels: []});
-        const outliers = (md.trackedChannels || [])
-          .filter((c) => c.status !== 'blocked')
-          .flatMap((c) => (c.topOutliers || []).map((o) => ({...o, channelTitle: o.channelTitle || c.channelTitle})))
-          .filter((o) => o.videoId && (format === 'SHORTS') === (o.isShort === true))
+        // 2026-12-06: 옛 시장 수요표(market-demand.json)가 12/03에 지워져 이 칸이 늘 비었다 → 새 경쟁 허브 영상에서 평소보다 많이 나온 것을 고른다.
+        // 새 계산 배수가 먼저, 옛 계산(legacy)은 뒤(ratioTier). 배수 값이 없는 영상은 "크게 터진" 칸에 넣지 않는다.
+        const outliers = loadHubItems(projectDir)
+          .map((it) => ({...(it.ratio || {}), videoId: it.videoId, title: it.title, channelTitle: it.channelTitle, isShort: it.format === '쇼츠', viewCount: it.stats?.viewCount ?? null}))
+          .filter((o) => o.videoId && (format === 'SHORTS') === o.isShort && Number.isFinite(Number(o.outlierRatio)) && Number(o.outlierRatio) > 1)
           .sort((a, b) => ratioTier(a) - ratioTier(b) || (Number(b.outlierRatio) || 0) - (Number(a.outlierRatio) || 0))
           .slice(0, 12)
           .map((o) => ({videoId: o.videoId, title: o.title, channelTitle: o.channelTitle, views: o.viewCount || null, outlierRatio: o.outlierRatio, ratioLabel: formatRatioLabel(o),

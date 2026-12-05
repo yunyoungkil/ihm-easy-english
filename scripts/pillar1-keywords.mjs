@@ -27,6 +27,12 @@ export const NAVER_AUTO_MAX_MS = 10 * 60 * 1000; // allow-literal: 네이버 자
 export const NAVER_AUTO_LOCK_STALE_MS = 30 * 60 * 1000; // allow-literal: 잠금 파일이 30분 넘으면 죽은 것으로 본다
 export const ACADEMY_NOISE_RE = /학원|인강|해커스|시원스쿨|야나두|학습지|과외|영어이름|영어유치원|토익|토플|아이엘츠|오픽/i;
 
+// 아이디어 씨앗 거르기(2026-12-06): 12/06 새벽 '영어 발음' 연관어에서 어린이 만화 '로보카폴리'가 씨앗으로 뽑혀 자동완성 잡음이 창고에 들어갔다.
+// 씨앗은 영어 소리 공부와 이어지는 말이어야 하고(IDEA_SEED_TOPIC_RE), 어린이·만화 쪽 말은 뺀다(IDEA_SEED_KIDS_RE, 타깃은 3060 성인).
+export const IDEA_SEED_TOPIC_RE = /영어|발음|회화|단어|문장|듣기|리스닝|스피킹|원어민|철자|알파벳|억양|파닉스|[a-z]{2,}/i;
+export const IDEA_SEED_KIDS_RE = /어린이|유아|아기|초등|키즈|동요|만화|애니|장난감|색칠/;
+export const isIdeaSeedOnTopic = (keyword) => IDEA_SEED_TOPIC_RE.test(String(keyword || '')) && !IDEA_SEED_KIDS_RE.test(String(keyword || ''));
+
 /** 유튜브·영어블로그 시드 연관어에서 학원·인강·시험 상업 잡음을 걸러낸다(가전블로그는 그대로 둔다). */
 export function filterAcademyNoise(items = [], tag = '유튜브') {
   const list = Array.isArray(items) ? items : [];
@@ -242,7 +248,7 @@ export function pickIdeaSeeds(store, {
       const keyword = String(typeof it === 'string' ? it : (it?.keyword || '')).trim();
       const total = typeof it === 'object' && it ? Number(it.total) : NaN;
       const key = normalizeKeyword(keyword);
-      if (!keyword || !Number.isFinite(total) || total <= 0 || banned.has(key) || rested.has(key)) continue;
+      if (!keyword || !Number.isFinite(total) || total <= 0 || banned.has(key) || rested.has(key) || !isIdeaSeedOnTopic(keyword)) continue;
       if (!best.has(key) || best.get(key).total < total) best.set(key, {keyword, total, from: seed});
     }
   }

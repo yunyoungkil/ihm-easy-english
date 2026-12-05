@@ -333,6 +333,7 @@ function main() {
       if (r.compare) for (const line of formatComparison(r.compare)) console.log(line);
     }
   }
-  process.exit(hasError ? 1 : 0);
+  // process.exit()는 파이프로 나가는 출력을 다 내보내기 전에 끝낼 수 있다(바쁠 때 뒷줄이 잘림 → 12/05 시험 흔들림 후보). 종료 코드만 정하고 자연스럽게 끝낸다.
+  process.exitCode = hasError ? 1 : 0;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();

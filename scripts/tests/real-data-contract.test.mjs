@@ -52,22 +52,18 @@ test('7일 조회 저장소: 값이 숫자이고 형식 이름이 맞다', {skip
   assert.deepEqual(bad.map(([id]) => id), []);
 });
 
-test('경쟁 채널 상태: 황금 광산·차단은 실제 판정(BRIEF 기획 근거 + 7일 판정)이 있어야 한다', {skip: !has('market-demand.json') && 'market-demand.json 없음'}, () => {
-  // 2026-11-11 커밋 a99fc13이 "EP24 7일 성과 1.8배로 황금 광산 승격"을 손으로 적었다(그때 EP24는 공개 2일째).
-  const channels = readJson(join(dataDir, 'market-demand.json')).trackedChannels || [];
-  const outcomes = loadEpisodeOutcomes(projectDir);
-  const judgedFor = (channelId, verdicts) => outcomes.some((o) => verdicts.includes(o.verdict)
-    && (o.sources?.competitors || []).some((c) => c.channelId === channelId));
-  for (const ch of channels) {
-    if (ch.status === 'gold_mine') assert.ok(judgedFor(ch.channelId, ['worked']), `${ch.channelTitle}: 황금 광산인데 "통함" 판정을 받은 편이 없음 (${ch.statusReason})`);
-    if (ch.status === 'blocked') assert.ok(judgedFor(ch.channelId, ['failed']), `${ch.channelTitle}: 차단인데 "안 통함" 판정을 받은 편이 없음 (${ch.statusReason})`);
-    if (ch.status === 'graduated') {
-      assert.ok(ch.exhaustion && ch.exhaustion.totalOutliers > 0 && ch.exhaustion.uncoveredCount === 0,
-        `${ch.channelTitle}: 졸업인데 소재 소진 계산 결과가 없음 (${ch.statusReason})`);
+// 2026-12-06: 옛 시장 수요표(market-demand.json, 황금 광산·차단 상태)는 12/03 4차 정비로 지워져 이 자리 검사가 매번 건너뛰어졌다.
+// 같은 뜻(채널 순위를 깎으려면 실제 공개 영상의 판정이 있어야 한다, 손으로 적은 상태 금지)을 새 경쟁 허브 3중 방어 기록에 건다.
+test('경쟁 허브 채널 방어: 기록마다 실제 공개 영상이 있고, 순위를 깎은 채널은 실제 부진 판정이 있어야 한다', {skip: !existsSync(join(dataDir, 'competitor-hub-v2', 'ledger.json')) && '경쟁 허브 기록 없음'}, () => {
+  const defense = readJson(join(dataDir, 'competitor-hub-v2', 'ledger.json')).channelDefense || {};
+  const published = new Set(catalogVideos().map((v) => v.videoId));
+  for (const [cid, d] of Object.entries(defense)) {
+    for (const h of d.history || []) assert.ok(published.has(h.videoId), `${d.channelTitle || cid}: 방어 기록의 영상 ${h.videoId}가 우리 공개 영상 목록에 없음`);
+    if (Number(d.rankPenalty) > 0) {
+      assert.ok((d.history || []).some((h) => h.category === 'underperformed_rest'), `${d.channelTitle || cid}: 순위를 깎았는데 실제 부진 판정 기록이 없음`);
     }
   }
 });
-
 test('통한 요소 기록: 항목마다 실제 공개 영상과 "통함" 판정이 있다', {skip: !has('success-patterns.json') && 'success-patterns.json 없음'}, () => {
   const entries = readJson(join(dataDir, 'success-patterns.json')).entries || [];
   const ids = new Set(catalogVideos().map((v) => v.videoId));

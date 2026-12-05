@@ -390,3 +390,14 @@ test('acquireNaverAutoLock: 이미 돌고 있으면 못 잡고, 30분 넘은 잠
     await rm(dir, {recursive: true, force: true});
   }
 });
+
+test('pickIdeaSeeds: 영어 소리 공부와 상관없는 말·어린이 쪽 말은 씨앗으로 고르지 않는다 (12/06 로보카폴리 사고)', async () => {
+  const {pickIdeaSeeds, isIdeaSeedOnTopic} = await import('../pillar1-keywords.mjs');
+  const store = {cache: {'naver-related:영어 발음': {fetchedAt: iso(1), items: [
+    relItem('화상영어', 14330), relItem('오늘의회화', 13210), relItem('로보카폴리', 12100), relItem('어린이도서관', 6390),
+    relItem('어린이영어', 6000), relItem('교육', 7260), relItem('여행영어', 9520), relItem('파닉스', 8770),
+  ]}}};
+  assert.deepEqual(pickIdeaSeeds(store, {count: 10, now: NOW}).map((p) => p.keyword), ['화상영어', '오늘의회화', '여행영어', '파닉스']);
+  assert.equal(isIdeaSeedOnTopic('pronunciation'), true);
+  assert.equal(isIdeaSeedOnTopic('영어 동요'), false);
+});

@@ -122,13 +122,15 @@ test('--compare CLI: 옵션이 없으면 비교 줄이 없고, 있으면 기준�
     const file = join(dir, 'SCRIPT.md');
     writeFileSync(file, OURS_MD, 'utf8');
     const script = fileURLToPath(new URL('../check-narration-naturalness.mjs', import.meta.url));
+    // 12/05 전체 시험 때만 가끔 실패해서, 실패하면 원인을 볼 수 있게 종료 코드·신호·출력 원문을 같이 보여 준다(메모 bug-20261205-6).
+    const why = (r) => `status=${r.status} signal=${r.signal} error=${r.error?.message || ''}\nstdout:\n${r.stdout}\nstderr:\n${r.stderr}`;
     const plain = spawnSync(process.execPath, [script, file], { encoding: 'utf8' });
-    assert.equal(plain.status, 0);
-    assert.ok(!plain.stdout.includes('[비교]'));
+    assert.equal(plain.status, 0, why(plain));
+    assert.ok(!plain.stdout.includes('[비교]'), why(plain));
     const withCompare = spawnSync(process.execPath, [script, file, '--compare'], { encoding: 'utf8' });
-    assert.equal(withCompare.status, 0);
-    assert.match(withCompare.stdout, /\[비교\]/);
-    assert.ok(withCompare.stdout.startsWith(plain.stdout.trimEnd().split('\n')[0])); // 기본 출력 첫 줄은 같다
+    assert.equal(withCompare.status, 0, why(withCompare));
+    assert.match(withCompare.stdout, /\[비교\]/, why(withCompare));
+    assert.ok(withCompare.stdout.startsWith(plain.stdout.trimEnd().split('\n')[0]), `${why(plain)}\n---\n${why(withCompare)}`); // 기본 출력 첫 줄은 같다
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

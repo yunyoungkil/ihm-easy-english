@@ -419,6 +419,11 @@
           "text": "원인 후보: 시험이 도구를 두 번 따로 띄워 출력 첫 줄을 맞춰 보는데, 한꺼번에 돌 때 느려지거나 출력이 달라지는 것. 실패 때 출력 원문을 남기게 해서 원인부터 잡는다. 어림 20분. 지금은 커밋을 막을 뿐 결과는 안 바뀐다.",
           "by": "AI",
           "at": "2026-12-05T22:38:55+09:00"
+        },
+        {
+          "text": "12/06 처리: 따로 16번 동시에 돌려도 재현 안 됨. 가장 유력한 원인(도구가 출력을 다 내보내기 전에 끝날 수 있는 끝내기 방식)을 막았고, 시험이 실패하면 종료 코드·출력 원문을 같이 보여 주게 함. 원인을 확인한 것은 아니라 메모는 열어 둔다: 앞으로 전체 시험·커밋 검사에서 다시 실패하면 원문으로 바로 원인을 잡고, 12/13까지 실패가 없으면 근거를 적고 닫는다.",
+          "by": "AI",
+          "at": "2026-12-06T01:29:03+09:00"
         }
       ]
     },
@@ -512,9 +517,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-06T01:31:56+09:00",
+      "evidence": "건너뛰던 검사를 새 경쟁 허브 방어 기록 검사로 옮김(real-data-contract pass 8 skipped 0). 썸네일 비교의 경쟁 잘된 영상 칸을 허브 영상에서 읽게 바꿈(새 계산 먼저): 서버 재시작 뒤 쇼츠·롱폼 각 12개, 브라우저에서 12장 그림 모두 뜸. 안 쓰던 키워드 칸 삭제. npm test 1288 pass 0 fail 0 skipped.",
       "route": "now",
       "comments": [
         {
@@ -536,9 +541,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-06T01:27:48+09:00",
+      "evidence": "씨앗 고르기에 영어 소리 공부 관련 말만 통과·어린이 쪽 말 제외(scripts/pillar1-keywords.mjs isIdeaSeedOnTopic), 시험 추가 pass 15 fail 0. 창고에서 로보카폴리 씨앗 기록·씨앗 1개·받은 결과 4개 지움(원래 연관어 목록과 실행 기록은 남김).",
       "route": "now",
       "comments": [
         {
@@ -577,6 +582,54 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": "전체 시험·서버 재시작·화면 검사·커밋 포함. 시계 확인 결과 도구 만들기부터 치면 약 5분(01:15~01:19). 처음 적은 \"시험 약 3분씩\"은 틀린 짐작이라 고침"
+    },
+    {
+      "id": "time-20261206-2",
+      "task": "어린이 만화 씨앗 막기(bug-20261206-3)",
+      "estimateMin": [
+        5,
+        15
+      ],
+      "startedAt": "2026-12-06T01:26:46+09:00",
+      "endedAt": "2026-12-06T01:27:48+09:00",
+      "actualMin": 1,
+      "memoId": "bug-20261206-3",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
+    },
+    {
+      "id": "time-20261206-3",
+      "task": "커밋 전 검사 나레이션 비교 시험 가끔 실패(bug-20261205-6)",
+      "estimateMin": [
+        5,
+        15
+      ],
+      "startedAt": "2026-12-06T01:27:49+09:00",
+      "endedAt": "2026-12-06T01:29:04+09:00",
+      "actualMin": 1,
+      "memoId": "bug-20261205-6",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
+    },
+    {
+      "id": "time-20261206-4",
+      "task": "지운 옛 시장 수요표를 읽는 곳 정리(bug-20261206-2)",
+      "estimateMin": [
+        10,
+        30
+      ],
+      "startedAt": "2026-12-06T01:29:04+09:00",
+      "endedAt": "2026-12-06T01:31:56+09:00",
+      "actualMin": 3,
+      "memoId": "bug-20261206-2",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": "서버 재시작·브라우저 확인·전체 시험 포함"
     }
   ]
 }

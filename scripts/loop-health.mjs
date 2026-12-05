@@ -7,7 +7,9 @@ import {existsSync, readdirSync, readFileSync, statSync} from 'node:fs';
 import {join} from 'node:path';
 import {loadEpisodeOutcomes, parsePlanningSources, views7dPath} from './planning-outcome.mjs';
 import {findColdArchiveTargets} from './archive-cold-media.mjs';
-import {loadPillar1Store} from './pillar1-keywords.mjs';
+import {DEFAULT_CHANNEL_SEEDS, isCacheFresh, loadPillar1Store} from './pillar1-keywords.mjs';
+import {loadPending} from './hub-pending.mjs';
+import {STUDIO_IMPORT_LOG_REL} from './import-studio-research.mjs';
 import {loadHubAudienceNeeds, loadHubItems} from './pillar2-competitor-hub.mjs';
 import {readLatestLoopReport} from './loop-report.mjs';
 
@@ -20,6 +22,95 @@ export const PILLAR2_FRESH_DAYS = 14; // allow-literal: 기둥 2 신선도 기�
 export const SOURCES_REQUIRED_FROM_EP = 30; // 기획 근거 칸 규칙(2026-11-11)이 처음 적용되는 편
 export const TREND_REVIEW_REQUIRED_AFTER = '2026-11-23T15:00:00Z'; // 트렌드 검토 기록(trendRef) 누락 알림 적용 기준 시각 (2026-11-23 확정)
 
+// 매일 수집(Y1)의 갈래별 "오늘 돌았나" 점검(2026-12-05 대표님 결정). 새벽 루프 한 줄만 보던 점검이 조사탭 손작업·네이버 자동완성이 안 돈 것을 놓쳤다(12/05).
+export const DAWN_LOOP_START_HOUR_KST = 1; // allow-literal: 작업 스케줄러 새벽 1시(register-daily-loop.ps1)
+export const DAWN_GRACE_HOURS = 2; // allow-literal: 새벽 루프가 끝날 여유 시간
+export const NAVER_AUTO_GRACE_MIN = 15; // allow-literal: 첫 대화를 연 뒤 네이버 자동 수집이 끝날 여유(분)
+export const PENDING_MAX_DAYS = 2; // allow-literal: 분석 대기 영상이 이 날수를 넘기면 알린다
+const KST_OFFSET_MS = 9 * H; // allow-literal: 한국 표준시 UTC+9
+
+const kstDayOf = (d) => (Number.isFinite(new Date(d).getTime()) ? new Date(new Date(d).getTime() + KST_OFFSET_MS).toISOString().slice(0, 10) : null);
+const kstHourOf = (d) => new Date(new Date(d).getTime() + KST_OFFSET_MS).getUTCHours();
+const isSameKstDay = (iso, now) => Boolean(iso) && kstDayOf(iso) !== null && kstDayOf(iso) === kstDayOf(now);
+const MAIN_SEEDS = () => Object.values(DEFAULT_CHANNEL_SEEDS).flat();
+
+/** 1) 새벽 경쟁 분석: 새벽 루프의 pillar2Hub 단계가 오늘(한국 날짜) 돌았나. 새벽 1시 + 여유 전에는 아직 이르다. 단계가 실패했으면 loop-step이 알리므로 여기서는 안 돈 경우만. */
+export function checkDawnCompetitor({now = new Date(), dailyLoop = null} = {}) {
+  if (kstHourOf(now) < DAWN_LOOP_START_HOUR_KST + DAWN_GRACE_HOURS) return null;
+  const last = dailyLoop?.startedAt;
+  if (!dailyLoop?.steps) return {id: 'y1-dawn-competitor', text: '새벽 경쟁 분석: 매일 루프 실행 기록이 없어 오늘 돌았는지 알 수 없다(data/youtube/daily-loop.json)'};
+  if (!isSameKstDay(last, now) || !dailyLoop.steps.pillar2Hub) {
+    return {id: 'y1-dawn-competitor', text: `새벽 경쟁 분석이 오늘(${kstDayOf(now)}) 안 돌았다 — 마지막 실행 ${kstDayOf(last) || '기록 없음'}`};
+  }
+  return null;
+}
+
+/** 2) 키워드(네이버 연관어·구글·유튜브 자동완성): 오늘 새벽 루프가 돌았는데도 큰 시드의 캐시가 14일 넘게 묵었으면 "받을 때가 됐는데 안 받음". 판정 기준은 오늘 루프가 시작한 시각이다. */
+export function checkKeywordFreshness({now = new Date(), dailyLoop = null, store = null, seeds = MAIN_SEEDS()} = {}) {
+  if (!dailyLoop?.steps?.pillar1 || dailyLoop.steps.pillar1.ok === false || !isSameKstDay(dailyLoop.startedAt, now)) return null; // 오늘 안 돌았거나 실패면 loop-ran·loop-step이 알린다
+  const at = Date.parse(dailyLoop.startedAt);
+  const late = [];
+  for (const seed of seeds) {
+    for (const [key, label] of [['naver-related', '네이버 연관어'], ['google-ac', '구글 자동완성'], ['youtube-ac', '유튜브 자동완성']]) {
+      const entry = store?.cache?.[`${key}:${seed}`];
+      if (!isCacheFresh(entry, at)) late.push(`${seed} ${label}(${entry?.fetchedAt ? `${Math.floor((at - Date.parse(entry.fetchedAt)) / D)}일` : '없음'})`);
+    }
+  }
+  if (!late.length) return null;
+  return {id: 'y1-keywords-stale', text: `키워드 ${late.length}건이 받을 때가 지났는데 오늘 새벽에 안 받았다: ${late.slice(0, 3).join(', ')}${late.length > 3 ? ' 외' : ''}`};
+}
+
+/**
+ * 3) 네이버 자동완성: 큰 시드의 naver-ac가 없거나 14일이 지났고, 오늘 첫 대화가 이미 있었는데(firstConversationAt) 오늘 자동 수집 기록이 없거나 막힘·실패면 알린다.
+ * 첫 대화를 연 직후 15분은 뒤에서 도는 중일 수 있어 기다린다. 첫 대화가 아직 없으면(null) 시킬 때가 아니라 통과.
+ */
+export function checkNaverAuto({now = new Date(), store = null, firstConversationAt = null, seeds = MAIN_SEEDS()} = {}) {
+  const missing = seeds.filter((s) => !isCacheFresh(store?.cache?.[`naver-ac:${s}`], now.getTime()));
+  if (!missing.length) return null;
+  if (!isSameKstDay(firstConversationAt, now)) return null;
+  const todays = (store?.naverAutoRuns || []).filter((r) => isSameKstDay(r?.at, now));
+  const lastRun = todays[todays.length - 1];
+  const list = `${missing.slice(0, 3).join(', ')}${missing.length > 3 ? ` 외 ${missing.length - 3}개` : ''}`;
+  if (!lastRun) {
+    if (now.getTime() - Date.parse(firstConversationAt) < NAVER_AUTO_GRACE_MIN * 60000) return null;
+    return {id: 'y1-naver-auto', text: `네이버 자동완성 ${missing.length}개(${list})를 받을 때가 됐는데 오늘 첫 대화의 자동 수집 기록이 없다`};
+  }
+  return {id: 'y1-naver-auto', text: `네이버 자동완성 ${missing.length}개(${list})를 아직 못 받았다 — 오늘 자동 수집 ${lastRun.blocked ? '막힘' : '결과 부족'}: ${lastRun.reason || '이유 기록 없음'}`};
+}
+
+/** 4) 조사탭(대표님 손작업): 오늘 가져오기 실행 기록이 없으면 고장이 아니라 대표님을 기다리는 일이다. 기록 파일이 없어도 같다(한 번도 안 한 것). */
+export function checkStudioImport({now = new Date(), log = null} = {}) {
+  const runs = Array.isArray(log?.runs) ? log.runs : [];
+  if (runs.some((r) => isSameKstDay(r?.at, now))) return null;
+  const lastAt = runs.map((r) => r?.at).filter((a) => kstDayOf(a)).sort().pop();
+  return {id: 'y1-studio-import', who: '대표님', text: `조사탭 가져오기가 오늘(${kstDayOf(now)}) 아직 없다 — 마지막 ${lastAt ? kstDayOf(lastAt) : '기록 없음'}`};
+}
+
+/** 5) 분석 대기: 가장 오래된 영상이 PENDING_MAX_DAYS일을 넘기면 알린다. 목록을 못 읽으면(error) 그것도 알린다. 파일이 없으면 대기 0편이라 통과. */
+export function checkPendingAge({now = new Date(), pending = null} = {}) {
+  if (pending?.error) return {id: 'y1-pending-old', text: `분석 대기 목록을 읽지 못했다: ${pending.error}`};
+  const items = Array.isArray(pending?.items) ? pending.items : [];
+  if (!items.length) return null;
+  const times = items.map((it) => Date.parse(it?.addedAt || ''));
+  if (times.some((t) => !Number.isFinite(t))) return {id: 'y1-pending-old', text: `분석 대기 ${items.length}편 중 대기 시작 날짜를 읽을 수 없는 영상이 있다(pending.json)`};
+  const oldest = Math.min(...times);
+  const days = Math.floor((now.getTime() - oldest) / D);
+  if (days < PENDING_MAX_DAYS) return null;
+  return {id: 'y1-pending-old', text: `분석 대기 ${items.length}편 중 가장 오래된 영상이 ${days}일째 분석을 못 받고 있다(${kstDayOf(oldest)}부터)`};
+}
+
+/** Y1 다섯 갈래 점검을 한꺼번에. problems는 AI가 고칠 것, waiting은 대표님을 기다리는 일(고장 아님). */
+export function checkY1Branches({now = new Date(), dailyLoop = null, store = null, importLog = null, pending = null, firstConversationAt = null} = {}) {
+  const problems = [
+    checkDawnCompetitor({now, dailyLoop}),
+    checkKeywordFreshness({now, dailyLoop, store}),
+    checkNaverAuto({now, store, firstConversationAt}),
+    checkPendingAge({now, pending}),
+  ].filter(Boolean);
+  const waiting = [checkStudioImport({now, log: importLog})].filter(Boolean);
+  return {problems, waiting};
+}
+
 const ageMs = (iso, now) => (iso && Number.isFinite(new Date(iso).getTime()) ? now - new Date(iso) : Infinity);
 
 /** 순수 판정. problems: [{id, text}] — text는 브리핑에 그대로 쓰는 쉬운 말. */
@@ -28,6 +119,7 @@ export function checkLoopHealth({
   audienceDnaUpdatedAt = null, competitorsAnalyzedAt = null, episodeOutcomes = [], successPatternIds = [],
   episodesMissingSources = [], nextInputGeneratedAt = undefined, episodesMissingInputRef = [], oldReportFiles = 0, studioResearch = null,
   scheduledLoopEnabled = false, pillar2UpdatedAt = null,
+  y1 = undefined, // 있으면 매일 수집 갈래별 점검(checkY1Branches 재료)을 함께 한다. 없으면 건너뛴다.
 }) {
   const problems = [];
   const add = (id, text) => problems.push({id, text});
@@ -73,7 +165,14 @@ export function checkLoopHealth({
   }
   if (episodesMissingInputRef.length) add('brief-input', `BRIEF.md 기획 근거에 "다음 기획 입력" 인용이 없는 새 편: ${episodesMissingInputRef.join(', ')}`);
 
-  return {ok: problems.length === 0, problems, lastLoopAt: dailyLoop?.finishedAt || null};
+  let waiting = [];
+  if (y1) {
+    const branches = checkY1Branches({now, dailyLoop, ...y1});
+    for (const p of branches.problems) add(p.id, p.text);
+    waiting = branches.waiting;
+  }
+
+  return {ok: problems.length === 0, problems, waiting, lastLoopAt: dailyLoop?.finishedAt || null};
 }
 
 const readJson = (path, fallback) => {
@@ -98,9 +197,15 @@ export function loadLoopHealth(projectDir, now = new Date(), {scheduledLoopEnabl
   try {
     nextInputGeneratedAt = (readFileSync(join(dataDir, 'next-episode-input.md'), 'utf8').match(/^만든 때: (\S+)/m) || [])[1] || null;
   } catch { /* 파일이 없으면 null로 두고 문제로 알린다 */ }
+  // 매일 수집 갈래별 재료(2026-12-05). 대기 목록이 깨졌으면 그 사실을 알린다. 첫 대화 시각은 이 PC의 브리핑 기록에서 읽는다(오늘 날짜일 때만).
+  let pending;
+  try { pending = loadPending(projectDir); } catch (err) { pending = {error: err.message}; }
+  const briefing = readJson(join(dataDir, 'briefing-state.json'), null);
+  const firstConversationAt = briefing?.lastBriefingAt || null; // 오늘 날짜인지는 checkNaverAuto가 본다
   return checkLoopHealth({
     now,
     dailyLoop: readLatestLoopReport(projectDir).report, // 이 PC 기록과 담당 PC 공유본 중 더 최근 실행(2026-12-05)
+    y1: {store: loadPillar1Store(projectDir), importLog: readJson(join(projectDir, ...STUDIO_IMPORT_LOG_REL.split('/')), null), pending, firstConversationAt},
     analyticsSyncedAt: readJson(join(dataDir, 'analytics-latest.json'), {}).syncedAt || null,
     catalogVideos: catalog.videos || [],
     views7d: readJson(views7dPath(projectDir), {videos: {}}).videos || {},

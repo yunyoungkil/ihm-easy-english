@@ -34,7 +34,8 @@ export function shouldFallbackToClaude(error = '') {
   return GEMINI_QUOTA_RE.test(String(error));
 }
 
-/** 소네트 분석 실행 인자. 지시문은 표준 입력으로 넘긴다(명령줄 길이 제한). 쓰기만 허용하고 작업 폴더 밖은 못 쓴다. */
+/** 소네트 분석 실행 인자. 지시문은 표준 입력으로 넘긴다(명령줄 길이 제한). 쓰기만 허용하고 작업 폴더 밖은 못 쓴다.
+ * 출력은 줄 단위 JSON(stream-json)으로 받아, 5시간 사용량 줄(rate_limit_event)을 추가 비용 없이 읽는다(2026-12-05). */
 export function buildClaudeAnalysisArgs() {
   return [
     '-p',
@@ -45,29 +46,152 @@ export function buildClaudeAnalysisArgs() {
     '--allowedTools', 'Write',
     '--permission-mode', 'dontAsk',
     '--permission-prompts', 'none',
-    '--output-format', 'json',
+    '--output-format', 'stream-json',
+    '--verbose',
     '--no-session-persistence',
     '--strict-mcp-config',
   ];
 }
 
-/** 소네트로 분석 한 덩어리를 돌려 결과 파일이 생겼는지 본다. 던지지 않는다. */
+// 클로드 쪽 한도 문구(이용 한도 도달·429·rate limit). rate_limit_event 줄은 매번 나오므로 이 검사에서 뺀다.
+const CLAUDE_QUOTA_RE = /usage limit|limit reached|hit your limit|rate.?limit|사용\s*한도|\b429\b|quota|overloaded/i;
+
+/**
+ * 클로드 stream-json 출력에서 마지막 rate_limit_event 줄을 읽어 5시간 사용량을 돌려준다(2026-12-05 실측).
+ * 예: {"type":"rate_limit_event","rate_limit_info":{"status":"allowed","resetsAt":1796479800,"rateLimitType":"five_hour",
+ *      "unifiedWindows":{"five_hour":{"utilization":0.09,"resetsAt":1796479800,"status":"allowed"},...}}}
+ * utilization은 쓴 비율(0.09 = 9%). 줄이 없으면 null, 줄은 있는데 5시간 칸이 없으면 fiveHourUsed만 null.
+ */
+export function parseClaudeRateLimit(text = '') {
+  let last = null;
+  for (const line of String(text || '').split(/\r?\n/)) {
+    if (!line.includes('rate_limit_event')) continue;
+    try {
+      const j = JSON.parse(line);
+      if (j?.type === 'rate_limit_event' && j.rate_limit_info) last = j.rate_limit_info;
+    } catch { /* 깨진 줄은 건너뜀 */ }
+  }
+  if (!last) return null;
+  const w = last.unifiedWindows?.five_hour;
+  const fromInfo = last.rateLimitType === 'five_hour' ? last : null;
+  const used = [w?.utilization, fromInfo?.utilization].find((v) => typeof v === 'number' && Number.isFinite(v));
+  return {
+    fiveHourUsed: used ?? null,
+    resetsAt: w?.resetsAt ?? last.resetsAt ?? null,
+    status: w?.status ?? last.status ?? null,
+  };
+}
+
+/**
+ * 클로드 5시간 사용량을 아주 작은 호출(하이쿠 5.5, 도구 없음) 한 번으로 알아낸다. 던지지 않고, 못 알아내면 null.
+ * 분석 시작 때 한 번만 부른다(그 뒤는 분석 호출 출력에서 공짜로 갱신).
+ */
+export async function probeClaudeUsage({exe, spawnImpl = spawn, timeoutMs = 60_000} = {}) { // allow-literal: 사용량 확인 한도 1분
+  if (!exe) return null;
+  return new Promise((resolve) => {
+    let done = false;
+    let stdout = '';
+    const finish = (v) => { if (done) return; done = true; clearTimeout(timer); resolve(v); };
+    let child;
+    const timer = setTimeout(() => { try { child?.kill('SIGTERM'); } catch { /* ignore */ } finish(null); }, timeoutMs);
+    try {
+      child = spawnImpl(exe, ['-p', '--model', 'claude-haiku-5-5', '--output-format', 'stream-json', '--verbose', '--tools', '', '--no-session-persistence'], {stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true});
+      child.stdout?.on?.('data', (c) => { stdout += String(c); });
+      child.on('error', () => finish(null));
+      child.on('close', () => finish(parseClaudeRateLimit(stdout)));
+      child.stdin?.end?.('reply with just ok');
+    } catch {
+      finish(null);
+    }
+  });
+}
+
+/**
+ * 분석 모델 길잡이(순수 함수, 2026-12-05 대표님 결정). 영상마다 제미나이·클로드를 번갈아 쓰되 클로드 5시간 사용량이 maxClaudeUsed 미만일 때만 쓴다.
+ * - 사용량을 알고 미만이면 짝수 번째 영상은 제미나이 먼저, 홀수 번째는 클로드 먼저(나머지 하나는 한도 때 대체)
+ * - 사용량을 모르면(확인 실패) 제미나이 먼저, 한도 때만 클로드(12/04 결정 유지)
+ * - 클로드가 못 쓰는 상태(실행 파일 없음·한도·사용량 50% 이상)면 제미나이만
+ * - 한도에 걸린 모델은 이번 실행 동안 쓰지 않는다. 둘 다 막히면 allBlocked()가 참이 되어 낮춰 돌리지 않고 분석 대기로 넘긴다.
+ */
+export function createAnalysisRouter({claudeAvailable = false, claudeUsage = null, maxClaudeUsed = 0.5} = {}) {
+  const exhausted = new Set();
+  let usage = claudeUsage && typeof claudeUsage === 'object' ? {...claudeUsage} : null;
+  const usageKnown = () => typeof usage?.fiveHourUsed === 'number' && Number.isFinite(usage.fiveHourUsed);
+  const claudeAllowed = () => Boolean(claudeAvailable) && !exhausted.has('claude') && (!usageKnown() || usage.fiveHourUsed < maxClaudeUsed);
+  const isAllowed = (model) => (model === 'claude' ? claudeAllowed() : !exhausted.has(model));
+  return {
+    claudeAllowed,
+    isAllowed,
+    allBlocked: () => !isAllowed('gemini') && !claudeAllowed(),
+    markExhausted: (model) => { exhausted.add(model); },
+    updateClaudeUsage(rateLimit) {
+      if (!rateLimit) return;
+      usage = {...(usage || {}), ...rateLimit, fiveHourUsed: rateLimit.fiveHourUsed ?? usage?.fiveHourUsed ?? null};
+      if (rateLimit.status === 'rejected') exhausted.add('claude');
+    },
+    claudeUsed: () => (usageKnown() ? usage.fiveHourUsed : null),
+    orderFor(videoIndex = 0) {
+      const g = isAllowed('gemini');
+      const c = claudeAllowed();
+      if (g && c) return usageKnown() && videoIndex % 2 === 1 ? ['claude', 'gemini'] : ['gemini', 'claude'];
+      if (g) return ['gemini'];
+      if (c) return ['claude'];
+      return [];
+    },
+  };
+}
+
+/** 라우터 상태를 한 줄로(분석 시작 때 한 번 남김). */
+export function describeAnalysisPlan(router) {
+  const used = router.claudeUsed();
+  if (used == null) return router.claudeAllowed() ? '분석 모델: 클로드 사용량 모름 → 제미나이 먼저, 한도 때 클로드' : '분석 모델: 클로드 쓸 수 없음 → 제미나이만';
+  const pct = Math.round(used * 100);
+  return router.claudeAllowed() ? `분석 모델: 클로드 5시간 사용 ${pct}% → 제미나이·클로드 번갈아` : `분석 모델: 클로드 사용 ${pct}% → 제미나이만`;
+}
+
+/** 클로드 사용량을 한 번 확인해 길잡이를 만든다(실행 파일이 없으면 확인 생략). 분석 시작 때 한 번만 부른다. */
+export async function prepareAnalysisRouter({claudeExe = resolveClaudeExe(), probe = probeClaudeUsage, log = (m) => console.error(m)} = {}) {
+  const usage = claudeExe ? await probe({exe: claudeExe}).catch(() => null) : null;
+  const router = createAnalysisRouter({claudeAvailable: Boolean(claudeExe), claudeUsage: usage});
+  log(describeAnalysisPlan(router));
+  return router;
+}
+
+/** 두 모델이 모두 막혀 분석을 미룬 영상의 건너뜀 사유(다음 새벽 매일 루프가 먼저 분석한다). */
+export const ANALYSIS_WAIT_REASON = '분석 대기(두 모델 한도): 다음 새벽 매일 루프가 먼저 분석';
+
+/** 소네트로 분석 한 덩어리를 돌려 결과 파일이 생겼는지 본다. 던지지 않는다. 출력의 사용량 줄은 rateLimit으로 돌려준다. */
 export async function runClaudeAnalysisChunk({exe, prompt, cwd, expectedFilePath, timeoutMs = CLAUDE_ANALYSIS_TIMEOUT_MS, spawnImpl = spawn} = {}) {
   if (!exe) return {ok: false, error: 'claude 실행 파일을 찾을 수 없습니다.'};
   return new Promise((resolve) => {
     let done = false;
     let stderr = '';
     let stdoutTail = '';
+    let lineBuf = '';
+    let lastRateLine = '';
+    const takeLine = (line) => {
+      if (line.includes('rate_limit_event')) lastRateLine = line;
+      else stdoutTail = (stdoutTail + line + '\n').slice(-2000);
+    };
     const finish = (r) => { if (done) return; done = true; clearTimeout(timer); resolve(r); };
     const child = spawnImpl(exe, buildClaudeAnalysisArgs(), {cwd, stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true});
-    const timer = setTimeout(() => { try { child.kill('SIGTERM'); } catch { /* ignore */ } finish({ok: false, error: `소네트 분석 시간 초과(${timeoutMs}ms)`}); }, timeoutMs);
-    child.stdout?.on?.('data', (c) => { stdoutTail = (stdoutTail + String(c)).slice(-2000); });
+    const timer = setTimeout(() => { try { child.kill('SIGTERM'); } catch { /* ignore */ } finish({ok: false, error: `소네트 분석 시간 초과(${timeoutMs}ms)`, rateLimit: parseClaudeRateLimit(lastRateLine)}); }, timeoutMs);
+    child.stdout?.on?.('data', (c) => {
+      lineBuf += String(c);
+      const lines = lineBuf.split('\n');
+      lineBuf = lines.pop();
+      lines.forEach(takeLine);
+    });
     child.stderr?.on?.('data', (c) => { stderr += String(c); });
     child.on('error', (err) => finish({ok: false, error: `소네트 실행 오류: ${err.message}`}));
     child.on('close', (code) => {
-      if (code !== 0) return finish({ok: false, error: `소네트 종료 코드 ${code}: ${(stderr.trim() || stdoutTail.trim()).slice(-300)}`});
-      if (expectedFilePath && !existsSync(expectedFilePath)) return finish({ok: false, error: `소네트가 결과 파일(${path.basename(expectedFilePath)})을 만들지 않음`});
-      finish({ok: true, model: `${CLAUDE_FALLBACK_MODEL}-${CLAUDE_FALLBACK_EFFORT}`});
+      if (lineBuf) takeLine(lineBuf);
+      const rateLimit = parseClaudeRateLimit(lastRateLine);
+      const detail = (stderr.trim() || stdoutTail.trim()).slice(-300);
+      const quotaExhausted = rateLimit?.status === 'rejected' || (code !== 0 && CLAUDE_QUOTA_RE.test(`${stderr}\n${stdoutTail}`));
+      if (code !== 0) return finish({ok: false, error: `소네트 종료 코드 ${code}: ${detail}`, rateLimit, quotaExhausted});
+      if (expectedFilePath && !existsSync(expectedFilePath)) return finish({ok: false, error: `소네트가 결과 파일(${path.basename(expectedFilePath)})을 만들지 않음${detail ? `: ${detail}` : ''}`, rateLimit, quotaExhausted});
+      finish({ok: true, model: `${CLAUDE_FALLBACK_MODEL}-${CLAUDE_FALLBACK_EFFORT}`, rateLimit});
     });
     try { child.stdin?.end?.(String(prompt || '')); } catch { /* 실행 오류에서 처리 */ }
   });
@@ -465,7 +589,12 @@ export function buildHubAnalysisPrompts({video = {}, transcriptText = '', keptCo
   return {pkgPrompt, narPrompt, cmtPrompt};
 }
 
-async function analyzeThreeChunks({video, transcriptText, keptComments, agyExe, claudeExe, tmpDir}) {
+/**
+ * 영상 한 편의 3덩어리 분석. order(['gemini','claude'] 순서)는 영상 한 편 안에서 같고, 덩어리가 첫 모델에서 한도에 걸리면
+ * 그 모델을 이번 실행 동안 못 쓰게 표시하고 다음 모델로 넘긴다(2026-12-05). 쓸 수 있는 모델이 없으면 던진다(호출한 쪽이 분석 대기로 넘긴다).
+ * runGemini·runClaude는 시험에서 가짜로 바꿀 수 있게 열어 둔 자리다.
+ */
+export async function analyzeThreeChunks({video, transcriptText, keptComments, agyExe, claudeExe, tmpDir, router, order = ['gemini', 'claude'], runGemini = runGeminiCli, runClaude = runClaudeAnalysisChunk}) {
   const pkgPath = path.join(tmpDir, 'packaging.json');
   const narPath = path.join(tmpDir, 'narration.json');
   const cmtPath = path.join(tmpDir, 'comments.json');
@@ -473,21 +602,26 @@ async function analyzeThreeChunks({video, transcriptText, keptComments, agyExe, 
 
   const usedModels = new Set();
   const runChunk = async (prompt, outPath) => {
-    const res = await runGeminiCli({
-      entry: agyExe,
-      models: ANALYSIS_MODELS,
-      prompt,
-      cwd: tmpDir,
-      allowWeb: false,
-      expectedFilePath: outPath,
-      timeoutMs: 240_000,
-    });
-    let result = res;
-    if (!res.ok && shouldFallbackToClaude(res.error) && claudeExe) {
-      const c = await runClaudeAnalysisChunk({exe: claudeExe, prompt, cwd: tmpDir, expectedFilePath: outPath});
-      result = c.ok ? c : {ok: false, error: `소네트 대체도 실패: ${c.error} (제미나이: ${String(res.error).slice(0, 120)})`};
+    let lastError = '';
+    let result = null;
+    for (const model of order) {
+      if (router && !router.isAllowed(model)) continue; // 다른 덩어리가 먼저 한도에 걸렸으면 건너뜀
+      if (model === 'gemini') {
+        const res = await runGemini({entry: agyExe, models: ANALYSIS_MODELS, prompt, cwd: tmpDir, allowWeb: false, expectedFilePath: outPath, timeoutMs: 240_000}); // allow-literal: 분석 한 덩어리 4분
+        if (res.ok) { result = res; break; }
+        if (!shouldFallbackToClaude(res.error)) throw new Error(res.error); // 한도가 아닌 실패는 다른 모델로 넘기지 않는다
+        router?.markExhausted('gemini');
+        lastError = `제미나이 한도: ${String(res.error).slice(0, 160)}`;
+      } else {
+        const res = await runClaude({exe: claudeExe, prompt, cwd: tmpDir, expectedFilePath: outPath});
+        router?.updateClaudeUsage(res.rateLimit); // 사용량 줄은 호출마다 공짜로 따라온다
+        if (res.ok) { result = res; break; }
+        if (!res.quotaExhausted) throw new Error(`소네트 분석 실패: ${res.error}${lastError ? ` (${lastError})` : ''}`);
+        router?.markExhausted('claude');
+        lastError = `클로드 한도: ${String(res.error).slice(0, 160)}${lastError ? ` / ${lastError}` : ''}`;
+      }
     }
-    if (!result.ok) throw new Error(result.error);
+    if (!result) throw new Error(lastError || '쓸 수 있는 분석 모델이 없음(두 모델 한도 또는 클로드 사용 50% 이상)');
     usedModels.add(result.model);
     return parseAnalysisJson(await readFile(outPath, 'utf8'));
   };
@@ -621,7 +755,7 @@ export function pickDailyPillar1Keywords(projectDir, now = new Date(), count = 2
     if (!existsSync(p1Path)) return fallback.slice(0, count);
     const p1 = JSON.parse(readFileSync(p1Path, 'utf8'));
     const allSeeds = Array.isArray(p1?.seeds) ? p1.seeds : [];
-    const ytSeeds = allSeeds.filter((s) => !s?.tag || s.tag === '유튜브').map((s) => String(s.seed || '').trim()).filter(Boolean);
+    const ytSeeds = allSeeds.filter((s) => (!s?.tag || s.tag === '유튜브') && !s?.idea).map((s) => String(s.seed || '').trim()).filter(Boolean);
     const pool = ytSeeds.length ? ytSeeds : fallback;
     if (pool.length <= count) return pool;
     const dayIdx = Math.floor(now.getTime() / 86400000);
@@ -853,12 +987,13 @@ export async function runPillar2Hub({
   formatPreference = null,
   projectDir = process.cwd(),
   now = new Date(),
+  analysisRouter = null, // 여러 번 부를 때 같은 길잡이를 나눠 쓰려고 열어 둔 자리(없으면 처음 분석할 때 만든다)
 } = {}) {
   const apiKey = loadEnvApiKey(projectDir);
   if (!apiKey) throw new Error('.env에 YOUTUBE_API_KEY가 없습니다.');
   const agyExe = resolveAgyExe();
   if (!agyExe) throw new Error('agy.exe를 찾을 수 없습니다.');
-  const claudeExe = resolveClaudeExe(); // 제미나이 한도 때 소네트 대체용(없으면 대체 없이 건너뜀)
+  const claudeExe = resolveClaudeExe(); // 제미나이와 번갈아 쓰거나 한도 때 대체하는 소네트용(없으면 제미나이만)
 
   const ledgerPath = path.join(projectDir, LEDGER_REL);
   const itemsDir = path.join(projectDir, ITEMS_DIR_REL);
@@ -1037,6 +1172,10 @@ export async function runPillar2Hub({
     targets = selectRatioBalancedCandidates(scored, {limit: limit * 2, minOutlierRatio, formatPreference});
   }
 
+  // 분석 모델 길잡이: 처음 분석할 영상이 나올 때 한 번만 클로드 사용량을 확인한다(분석할 게 없으면 확인하지 않는다).
+  let router = analysisRouter;
+  let analysisIndex = 0;
+
   for (const cand of targets) {
     if (analyzed.length >= limit) break;
 
@@ -1048,6 +1187,13 @@ export async function runPillar2Hub({
     if (preNonEdu.excluded) {
       ledger.entries[cand.videoId] = {status: 'excluded-non-edu', format: cand.format, reason: preNonEdu.reason, checkedAt: now.toISOString()};
       skipped.push({videoId: cand.videoId, reason: preNonEdu.reason});
+      continue;
+    }
+
+    router ||= await prepareAnalysisRouter({claudeExe});
+    if (router.allBlocked()) {
+      // 두 모델이 다 막혔으면 자막·댓글도 받지 않고 대기로 넘긴다(작은 모델로 낮춰 돌리지 않는다, 2026-12-05).
+      skipped.push({videoId: cand.videoId, reason: ANALYSIS_WAIT_REASON});
       continue;
     }
 
@@ -1101,6 +1247,12 @@ export async function runPillar2Hub({
     const tmpDir = await mkdtemp(path.join(os.tmpdir(), `hub-v2-${cand.videoId}-`));
     try {
       let rawAnalysis;
+      const order = router.orderFor(analysisIndex);
+      if (!order.length) {
+        skipped.push({videoId: cand.videoId, reason: ANALYSIS_WAIT_REASON});
+        continue;
+      }
+      analysisIndex += 1;
       try {
         rawAnalysis = await analyzeThreeChunks({
           video: {...cand, adTier: adCheck.adTier, ratio},
@@ -1109,6 +1261,8 @@ export async function runPillar2Hub({
           agyExe,
           claudeExe,
           tmpDir,
+          router,
+          order,
         });
       } catch (err) {
         // 영상 한 편의 AI 분석 실패가 새벽 수집 전체를 멈추지 않게 그 편만 건너뛴다(대장에 안 적으므로 다음에 다시 시도된다).
@@ -1183,6 +1337,7 @@ export async function runPillar2Hub({
     analyzed,
     merged,
     skipped,
+    analysisRouter: router, // 다음 호출이 이어서 쓸 수 있게(분석할 영상이 없었으면 null)
   };
 }
 

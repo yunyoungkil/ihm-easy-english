@@ -3,8 +3,10 @@
 // - 채널 대표 큰 키워드(네이버 연관어·월 검색량) + 구글·유튜브·네이버(로그아웃 실제 크롬) 자동완성 통합.
 // - 안전 규칙: 14일 캐시, 하루 20개 시드 상한, 요청 간 1.2~1.8초 지연, 차단/보안문자 시 우회 없이 즉시 중단.
 
-import {existsSync, readFileSync} from 'node:fs';
+import {spawn} from 'node:child_process';
+import {existsSync, readFileSync, statSync, unlinkSync, writeFileSync as writeFileSyncRaw} from 'node:fs';
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {lookupVolumes, normalizeKeyword, relatedKeywords} from './blog/keyword-volume.mjs';
@@ -18,6 +20,11 @@ export const DEFAULT_CHANNEL_SEEDS = Object.freeze({
   '가전블로그': ['교통카드 안됨', '가전 설치 공간'],
   '영어블로그': ['영어 발음 규칙', '영어 묵음'],
 });
+export const IDEA_SEED_COUNT = 3; // allow-literal: 2026-12-05 대표님 결정, 하루 아이디어 키워드 2~3개(최대 3)
+export const IDEA_SEED_REST_DAYS = 14; // allow-literal: 같은 아이디어 키워드는 14일 쉬었다가 다시 쓴다
+export const NAVER_AUTO_KEEP = 14; // allow-literal: 네이버 자동 수집 시도 기록은 최근 14번만
+export const NAVER_AUTO_MAX_MS = 10 * 60 * 1000; // allow-literal: 네이버 자동 수집이 10분을 넘으면 스스로 끝낸다
+export const NAVER_AUTO_LOCK_STALE_MS = 30 * 60 * 1000; // allow-literal: 잠금 파일이 30분 넘으면 죽은 것으로 본다
 export const ACADEMY_NOISE_RE = /학원|인강|해커스|시원스쿨|야나두|학습지|과외|영어이름|영어유치원|토익|토플|아이엘츠|오픽/i;
 
 /** 유튜브·영어블로그 시드 연관어에서 학원·인강·시험 상업 잡음을 걸러낸다(가전블로그는 그대로 둔다). */
@@ -39,6 +46,12 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const kstToday = (now = new Date()) =>
   new Intl.DateTimeFormat('en-CA', {timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit'}).format(now);
+
+/** ISO 시각이 한국 날짜 today와 같은 날인가(읽을 수 없는 시각은 아니다). */
+export const isKstDay = (iso, today) => {
+  const t = Date.parse(iso || '');
+  return Number.isFinite(t) && kstToday(new Date(t)) === today;
+};
 
 /** 공백 기준 어절 수를 센다. */
 export function countWords(text = '') {
@@ -169,23 +182,93 @@ export async function fetchNaverBrowserAutocomplete(seeds = [], {delayMs = 120, 
   }
 }
 
+const emptyStore = () => ({version: 1, updatedAt: null, dailyUsage: {}, cache: {}, seeds: [], outcomeFeedback: null, naverAutoRuns: [], ideaSeedHistory: []});
+
+// 저장소 한 벌을 안전한 모양으로 맞춘다. 모르는 칸을 버리면 다음 저장 때 기록이 사라지므로 새 칸(네이버 자동 수집 기록·아이디어 키워드 기록)도 여기서 지킨다.
+function normalizeStore(data) {
+  return {
+    version: 1,
+    updatedAt: data?.updatedAt || null,
+    dailyUsage: data?.dailyUsage && typeof data.dailyUsage === 'object' ? data.dailyUsage : {},
+    cache: data?.cache && typeof data.cache === 'object' ? data.cache : {},
+    seeds: Array.isArray(data?.seeds) ? data.seeds : [],
+    outcomeFeedback: data?.outcomeFeedback && typeof data.outcomeFeedback === 'object' ? data.outcomeFeedback : null,
+    naverAutoRuns: Array.isArray(data?.naverAutoRuns) ? data.naverAutoRuns : [],
+    ideaSeedHistory: Array.isArray(data?.ideaSeedHistory) ? data.ideaSeedHistory : [],
+  };
+}
+
 async function readStore(storePath) {
-  if (!existsSync(storePath)) {
-    return {version: 1, updatedAt: null, dailyUsage: {}, cache: {}, seeds: [], outcomeFeedback: null};
-  }
+  if (!existsSync(storePath)) return emptyStore();
   try {
-    const data = JSON.parse(await readFile(storePath, 'utf8'));
-    return {
-      version: 1,
-      updatedAt: data?.updatedAt || null,
-      dailyUsage: data?.dailyUsage && typeof data.dailyUsage === 'object' ? data.dailyUsage : {},
-      cache: data?.cache && typeof data.cache === 'object' ? data.cache : {},
-      seeds: Array.isArray(data?.seeds) ? data.seeds : [],
-      outcomeFeedback: data?.outcomeFeedback && typeof data.outcomeFeedback === 'object' ? data.outcomeFeedback : null,
-    };
+    return normalizeStore(JSON.parse(await readFile(storePath, 'utf8')));
   } catch {
-    return {version: 1, updatedAt: null, dailyUsage: {}, cache: {}, seeds: [], outcomeFeedback: null};
+    return emptyStore();
   }
+}
+
+async function writeStore(storePath, store) {
+  await mkdir(path.dirname(storePath), {recursive: true});
+  await writeFile(storePath, JSON.stringify(store, null, 2) + '\n', 'utf8');
+}
+
+const totalSeedCount = (channelSeeds = {}) => Object.values(channelSeeds || {}).reduce((n, seeds) => n + (Array.isArray(seeds) ? seeds.length : 0), 0);
+
+/**
+ * 아이디어 키워드 고르기(순수, 2026-12-05 대표님 결정). 유튜브 큰 시드의 네이버 연관어 캐시에서 학원·시험 잡음을 거르고
+ * 월 검색량(total)이 큰 순으로 count개를 돌려준다. 큰 시드 자신과 최근 restDays일 안에 쓴 것은 뺀다.
+ * 검색량 칸이 숫자가 아니거나 0 이하인 것은 값이 없는 것이라 고르지 않는다(빈 값을 숫자로 대신하지 않음).
+ * @returns {{keyword: string, total: number, from: string}[]}
+ */
+export function pickIdeaSeeds(store, {
+  count = IDEA_SEED_COUNT,
+  now = new Date(),
+  mainSeeds = DEFAULT_CHANNEL_SEEDS['유튜브'],
+  restDays = IDEA_SEED_REST_DAYS,
+  excludeSeeds = Object.values(DEFAULT_CHANNEL_SEEDS).flat(),
+} = {}) {
+  if (!(count > 0)) return [];
+  const todayStartMs = Date.parse(`${kstToday(now)}T00:00:00+09:00`);
+  const rested = new Set();
+  for (const h of store?.ideaSeedHistory || []) {
+    const usedMs = Date.parse(`${h?.date}T00:00:00+09:00`);
+    if (!h?.keyword || !Number.isFinite(usedMs)) continue;
+    if (Math.floor((todayStartMs - usedMs) / DAY_MS) < restDays) rested.add(normalizeKeyword(h.keyword));
+  }
+  const banned = new Set([...excludeSeeds, ...mainSeeds].map(normalizeKeyword));
+  const best = new Map();
+  for (const seed of mainSeeds) {
+    for (const it of filterAcademyNoise(store?.cache?.[`naver-related:${seed}`]?.items, '유튜브')) {
+      const keyword = String(typeof it === 'string' ? it : (it?.keyword || '')).trim();
+      const total = typeof it === 'object' && it ? Number(it.total) : NaN;
+      const key = normalizeKeyword(keyword);
+      if (!keyword || !Number.isFinite(total) || total <= 0 || banned.has(key) || rested.has(key)) continue;
+      if (!best.has(key) || best.get(key).total < total) best.set(key, {keyword, total, from: seed});
+    }
+  }
+  return [...best.values()].sort((a, b) => b.total - a.total || a.keyword.localeCompare(b.keyword, 'ko')).slice(0, count);
+}
+
+/**
+ * 오늘 쓸 아이디어 키워드를 정한다. 오늘 이미 정했으면(새벽 루프) 같은 것을 돌려줘 네이버 자동완성이 같은 키워드로 돈다.
+ * 새로 고르면 ideaSeedHistory에 오늘 날짜로 적어 저장한다. 하루 시드 상한(20)을 넘지 않게 큰 시드 수와 오늘 쓴 수를 뺀 만큼만 쓴다.
+ */
+export async function resolveTodayIdeaSeeds({projectDir = process.cwd(), now = new Date(), mainSeeds = DEFAULT_CHANNEL_SEEDS['유튜브'], count = IDEA_SEED_COUNT, totalMainSeeds = totalSeedCount(DEFAULT_CHANNEL_SEEDS)} = {}) {
+  const storePath = path.join(projectDir, DEFAULT_STORE_REL);
+  const store = await readStore(storePath);
+  const today = kstToday(now);
+  const already = store.ideaSeedHistory.filter((h) => h?.date === today && h?.keyword).map((h) => h.keyword);
+  if (already.length) return already.slice(0, count);
+  const room = Math.max(0, DAILY_SEED_CAP - Number(store.dailyUsage[today] || 0) - totalMainSeeds);
+  const picked = pickIdeaSeeds(store, {count: Math.min(count, room), now, mainSeeds});
+  if (!picked.length) return [];
+  const keepFromMs = Date.parse(`${today}T00:00:00+09:00`) - IDEA_SEED_REST_DAYS * 2 * DAY_MS;
+  store.ideaSeedHistory = [
+    ...store.ideaSeedHistory.filter((h) => Date.parse(`${h?.date}T00:00:00+09:00`) >= keepFromMs),
+    ...picked.map((p) => ({keyword: p.keyword, date: today, from: p.from, total: p.total})),
+  ];
+  await writeStore(storePath, store);
+  return picked.map((p) => p.keyword);
 }
 
 /**
@@ -197,12 +280,14 @@ export async function runPillar1({
   projectDir = process.cwd(),
   now = new Date(),
   skipNaverBrowser = false,
+  ideaSeeds = [], // 아이디어 키워드(큰 시드 연관어에서 고른 것): 시드 기록에 idea: true를 단다
   deps = {},
 } = {}) {
   if (!ALLOWED_TAGS.includes(tag)) {
     throw new Error(`허용되지 않은 채널 태그입니다: ${tag} (허용: ${ALLOWED_TAGS.join(', ')})`);
   }
   const cleanSeeds = [...new Set((seeds || []).map((s) => String(s || '').trim()).filter(Boolean))];
+  const ideaSet = new Set((ideaSeeds || []).map((s) => String(s || '').trim()).filter(Boolean));
   if (!cleanSeeds.length) throw new Error('최소 1개 이상의 시드 키워드가 필요합니다.');
 
   const d = {
@@ -350,6 +435,7 @@ export async function runPillar1({
         naver: naverAcItems.length,
       },
       longtails: candidates,
+      ...(ideaSet.has(seed) ? {idea: true} : {}),
     };
     seedRecords.push(record);
 
@@ -381,12 +467,20 @@ export async function runPillar1DailyRefresh({
   now = new Date(),
   skipNaverBrowser = true,
   channelSeeds = DEFAULT_CHANNEL_SEEDS,
+  ideaCount = IDEA_SEED_COUNT,
   deps = {},
 } = {}) {
   const results = [];
   for (const [tag, seeds] of Object.entries(channelSeeds || {})) {
     if (!ALLOWED_TAGS.includes(tag) || !Array.isArray(seeds) || !seeds.length) continue;
-    const res = await runPillar1({seeds, tag, projectDir, now, skipNaverBrowser, deps});
+    // 유튜브는 큰 시드 외에 아이디어 키워드 2~3개를 더한다(2026-12-05). 큰 시드 연관어 캐시가 아직 없으면 0개라 다음 날부터 붙는다.
+    let ideaSeeds = [];
+    if (tag === '유튜브' && ideaCount > 0) {
+      try {
+        ideaSeeds = await resolveTodayIdeaSeeds({projectDir, now, mainSeeds: seeds, count: ideaCount, totalMainSeeds: totalSeedCount(channelSeeds)});
+      } catch { ideaSeeds = []; /* 아이디어 고르기 실패가 평소 수집을 막으면 안 됨 */ }
+    }
+    const res = await runPillar1({seeds: [...seeds, ...ideaSeeds], tag, projectDir, now, skipNaverBrowser, ideaSeeds, deps});
     results.push({tag, seedCount: res.seedRecords.length, usedToday: res.usedToday, ok: res.ok, blockedSignals: res.blockedSignals});
     if (!res.ok) break;
   }
@@ -396,25 +490,125 @@ export async function runPillar1DailyRefresh({
   };
 }
 
+/**
+ * 네이버 자동완성 자동 수집(2026-12-05 대표님 결정): 그날 첫 대화를 열 때 시작 훅이 뒤에서 이 일을 띄운다(정각 예약은 봇처럼 보여 쓰지 않음).
+ * 로그아웃 실제 크롬 창으로 네이버 자동완성이 없거나 14일이 지난 시드를 받는다(큰 시드 6개 + 오늘 아이디어 키워드, 하루 상한 20개 안, 보안문자 감지 시 즉시 중단).
+ * 시도마다 결과를 naverAutoRuns에 적는다(최근 14번) — 연결 지도·브리핑 점검이 "받을 때가 됐는데 안 받았나"를 이 기록으로 본다.
+ * 크롬·playwright가 없거나 어떤 이유로 실패해도 던지지 않고 실패 이유를 기록한다. 항목이 0개인 시드는 14일 캐시로 굳히지 않는다.
+ */
+export async function runNaverAuto({
+  projectDir = process.cwd(),
+  now = new Date(),
+  pc = os.hostname(),
+  channelSeeds = DEFAULT_CHANNEL_SEEDS,
+  ideaCount = IDEA_SEED_COUNT,
+  force = false,
+  deps = {},
+} = {}) {
+  const d = {fetchNaverBrowserAutocomplete, ...deps};
+  const storePath = path.join(projectDir, DEFAULT_STORE_REL);
+  const today = kstToday(now);
+  const nowMs = now.getTime();
+
+  let store = await readStore(storePath);
+  const blockedToday = store.naverAutoRuns.some((r) => r?.blocked && isKstDay(r?.at, today));
+  if (blockedToday && !force) return {ok: true, skipped: true, reason: '오늘 이미 네이버가 막아서 다시 시도하지 않음'};
+
+  const youtubeMain = channelSeeds['유튜브'] || [];
+  let ideaSeeds = [];
+  if (ideaCount > 0 && youtubeMain.length) {
+    try {
+      ideaSeeds = await resolveTodayIdeaSeeds({projectDir, now, mainSeeds: youtubeMain, count: ideaCount, totalMainSeeds: totalSeedCount(channelSeeds)});
+    } catch { ideaSeeds = []; }
+  }
+  const others = Object.entries(channelSeeds).filter(([tag]) => tag !== '유튜브').flatMap(([, seeds]) => seeds || []);
+  const ordered = [...new Set([...youtubeMain, ...ideaSeeds, ...others].map((s) => String(s || '').trim()).filter(Boolean))];
+
+  store = await readStore(storePath); // 아이디어 키워드를 적은 뒤의 최신
+  const need = ordered.filter((seed) => !isCacheFresh(store.cache[`naver-ac:${seed}`], nowMs));
+  if (!need.length) return {ok: true, skipped: true, reason: '받을 것 없음(네이버 자동완성이 모두 14일 안)'};
+
+  const room = Math.max(0, DAILY_SEED_CAP - Number(store.dailyUsage[today] || 0));
+  const seeds = need.slice(0, room);
+  let results = new Map();
+  let blocked = false;
+  let failure = '';
+  let reason = '';
+  if (!seeds.length) {
+    reason = `하루 시드 상한(${DAILY_SEED_CAP}개)에 도달해 받지 않음`;
+  } else {
+    try {
+      const res = await d.fetchNaverBrowserAutocomplete(seeds, {gapMs: REQUEST_GAP_MS});
+      results = res?.results instanceof Map ? res.results : new Map();
+      blocked = Boolean(res?.blocked);
+      if (blocked) reason = String(res?.reason || '네이버 자동완성 보안문자 감지');
+    } catch (err) {
+      failure = `네이버 자동완성 실패: ${String(err?.message || err).split('\n')[0].slice(0, 160)}`;
+      reason = failure;
+    }
+  }
+  const got = seeds.filter((s) => (results.get(s) || []).length > 0);
+  const empty = seeds.filter((s) => results.has(s) && !(results.get(s) || []).length);
+  if (!reason && empty.length) reason = `자동완성 항목이 0개라 저장하지 않은 시드: ${empty.join(', ')}`;
+  if (!reason && seeds.length < need.length) reason = `하루 상한으로 ${need.length - seeds.length}개는 다음에 받음`;
+
+  store = await readStore(storePath); // 브라우저가 도는 동안 다른 곳이 쓴 것을 지우지 않게 저장 직전에 다시 읽는다
+  for (const seed of got) {
+    const items = results.get(seed);
+    store.cache[`naver-ac:${seed}`] = {fetchedAt: now.toISOString(), items};
+    for (const rec of store.seeds) {
+      if (rec?.seed === seed) rec.autocompleteCounts = {...(rec.autocompleteCounts || {}), naver: items.length};
+    }
+  }
+  store.dailyUsage[today] = Number(store.dailyUsage[today] || 0) + results.size;
+  const record = {at: now.toISOString(), pc, seeds, collected: got.length, blocked, reason};
+  store.naverAutoRuns = [...store.naverAutoRuns, record].slice(-NAVER_AUTO_KEEP);
+  store.updatedAt = now.toISOString();
+  await writeStore(storePath, store);
+  return {ok: !blocked && !failure, skipped: false, ...record};
+}
+
+/** 같은 PC에서 네이버 자동 수집이 두 번 동시에 돌지 않게 잠금 파일을 만든다. 만들었으면 true. */
+export function acquireNaverAutoLock(lockPath, {nowMs = Date.now(), staleMs = NAVER_AUTO_LOCK_STALE_MS} = {}) {
+  try {
+    if (nowMs - statSync(lockPath).mtimeMs < staleMs) return false;
+    unlinkSync(lockPath);
+  } catch { /* 잠금 파일이 없으면 그대로 만든다 */ }
+  try {
+    writeFileSyncRaw(lockPath, String(process.pid), {flag: 'wx'});
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * 시작 훅이 그날 첫 대화에서 부른다: 네이버 자동 수집(--naver-auto)을 뒤에서 따로 띄우고 바로 돌아온다(훅 60초 한도, 기다리지 않음).
+ * 띄우다 실패해도 던지지 않는다. IHM_NO_NAVER_AUTO=1이면 띄우지 않는다(시험·수동 확인용). 띄웠으면 true.
+ */
+export function startNaverAutoInBackground({projectDir = process.cwd(), env = process.env, spawnImpl = spawn} = {}) {
+  if (env.IHM_NO_NAVER_AUTO === '1') return false;
+  try {
+    const child = spawnImpl(process.execPath, [path.join(projectDir, 'scripts', 'pillar1-keywords.mjs'), '--naver-auto'], {
+      cwd: projectDir, detached: true, stdio: 'ignore', windowsHide: true,
+    });
+    child.on?.('error', () => {}); // 실행 파일을 못 찾는 등의 오류가 훅을 죽이지 않게
+    child.unref?.();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /** 기둥 1 저장소를 동기식으로 안전하게 읽는다. */
 export function loadPillar1Store(projectDir = process.cwd()) {
   const storePath = path.join(projectDir, DEFAULT_STORE_REL);
-  if (!existsSync(storePath)) {
-    return {version: 1, updatedAt: null, dailyUsage: {}, cache: {}, seeds: [], outcomeFeedback: null};
-  }
+  if (!existsSync(storePath)) return emptyStore();
   try {
     const raw = readFileSync(storePath, 'utf8').replace(/^\uFEFF/, '');
-    const data = JSON.parse(raw);
-    return {
-      version: 1,
-      updatedAt: data?.updatedAt || null,
-      dailyUsage: data?.dailyUsage && typeof data.dailyUsage === 'object' ? data.dailyUsage : {},
-      cache: data?.cache && typeof data.cache === 'object' ? data.cache : {},
-      seeds: Array.isArray(data?.seeds) ? data.seeds : [],
-      outcomeFeedback: data?.outcomeFeedback && typeof data.outcomeFeedback === 'object' ? data.outcomeFeedback : null,
-    };
+    return normalizeStore(JSON.parse(raw));
   } catch {
-    return {version: 1, updatedAt: null, dailyUsage: {}, cache: {}, seeds: [], outcomeFeedback: null};
+    return emptyStore();
   }
 }
 
@@ -530,6 +724,26 @@ export async function ensureDefaultPillar1Seeds(projectDir = process.cwd(), now 
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
+  if (args.includes('--naver-auto')) {
+    // 시작 훅이 그날 첫 대화에서 뒤에 띄우는 모드. 어떤 경우에도 정상 종료한다(기록은 저장소 naverAutoRuns에 남는다).
+    const lockPath = path.join(os.tmpdir(), 'ihm-naver-auto.lock');
+    if (!acquireNaverAutoLock(lockPath)) {
+      console.log('네이버 자동 수집이 이미 돌고 있어 건너뜀');
+      process.exit(0);
+    }
+    const release = () => { try { unlinkSync(lockPath); } catch { /* 이미 없음 */ } };
+    const watchdog = setTimeout(() => { release(); process.exit(0); }, NAVER_AUTO_MAX_MS);
+    watchdog.unref();
+    try {
+      const res = await runNaverAuto({projectDir: path.dirname(path.dirname(fileURLToPath(import.meta.url)))});
+      console.log(JSON.stringify(res));
+    } catch (err) {
+      console.log(`네이버 자동 수집 오류: ${err.message}`);
+    } finally {
+      release();
+    }
+    process.exit(0);
+  }
   const seeds = args.filter((a) => a.startsWith('--seed=')).map((a) => a.slice('--seed='.length)).filter(Boolean);
   const tagArg = args.find((a) => a.startsWith('--tag='));
   const tag = tagArg ? tagArg.slice('--tag='.length) : '유튜브';

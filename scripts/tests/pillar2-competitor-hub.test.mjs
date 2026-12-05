@@ -228,6 +228,7 @@ test('제미나이 한도 실패만 소네트 5.5 Low로 넘기고, 쓰기만 �
   assert.deepEqual(args.slice(args.indexOf('--model'), args.indexOf('--model') + 2), ['--model', 'claude-sonnet-5-5']);
   assert.deepEqual(args.slice(args.indexOf('--effort'), args.indexOf('--effort') + 2), ['--effort', 'low']);
   assert.ok(args.includes('--restricted'));
+  assert.deepEqual(args.slice(args.indexOf('--output-format'), args.indexOf('--output-format') + 3), ['--output-format', 'stream-json', '--verbose']); // 사용량 줄을 공짜로 받으려고
   assert.equal(args[args.indexOf('--tools') + 1], 'Write');
   assert.ok(!args.some((a) => /WebSearch|WebFetch|Bash/.test(a)));
 });
@@ -253,7 +254,7 @@ test('소네트 분석 실행: 결과 파일이 생겨야 성공, 지시문은 �
   };
   try {
     const okRes = await hub.runClaudeAnalysisChunk({exe: 'claude.exe', prompt: '분석해', cwd: dir, expectedFilePath: out, spawnImpl: fakeSpawn(true)});
-    assert.deepEqual(okRes, {ok: true, model: 'claude-sonnet-5-5-low'});
+    assert.deepEqual(okRes, {ok: true, model: 'claude-sonnet-5-5-low', rateLimit: null});
     assert.deepEqual(hub.parseAnalysisJson('```json\n{"ok":1}\n```'), {ok: 1});
     rmSync(out, {force: true});
     const noFile = await hub.runClaudeAnalysisChunk({exe: 'claude.exe', prompt: 'x', cwd: dir, expectedFilePath: out, spawnImpl: fakeSpawn(false)});
@@ -272,4 +273,23 @@ test('유튜브가 자막 요청을 막은 것은 "자막 없음"과 따로 적�
   assert.match(describeTranscriptSkip('IpBlocked Could not retrieve a transcript... YouTube is blocking requests from your IP'), /^자막 받기 막힘/);
   assert.equal(describeTranscriptSkip('TranscriptsDisabled'), '자막 없음/추출 실패');
   assert.equal(describeTranscriptSkip('자막 글자 깨짐 의심'), '자막 글자 깨짐 의심');
+});
+
+test('새벽 경쟁 허브 키워드 순환에서 아이디어 키워드(idea: true)는 빼고 큰 시드만 돈다(2026-12-05)', async () => {
+  const {mkdtempSync, mkdirSync, writeFileSync} = await import('node:fs');
+  const {tmpdir} = await import('node:os');
+  const {join} = await import('node:path');
+  const {pickDailyPillar1Keywords} = await import('../pillar2-competitor-hub.mjs');
+  const dir = mkdtempSync(join(tmpdir(), 'p1-idea-'));
+  mkdirSync(join(dir, 'data', 'keywords'), {recursive: true});
+  writeFileSync(join(dir, 'data', 'keywords', 'pillar1-keywords.json'), JSON.stringify({seeds: [
+    {seed: '영어 발음', tag: '유튜브'},
+    {seed: '영어 듣기', tag: '유튜브'},
+    {seed: '영어 발음 연습', tag: '유튜브', idea: true},
+    {seed: '영어 리스닝', tag: '유튜브', idea: true},
+  ]}));
+  for (let d = 0; d < 6; d += 1) {
+    const picked = pickDailyPillar1Keywords(dir, new Date(Date.UTC(2026, 11, 1 + d)), 2);
+    assert.deepEqual([...picked].sort(), ['영어 듣기', '영어 발음']);
+  }
 });

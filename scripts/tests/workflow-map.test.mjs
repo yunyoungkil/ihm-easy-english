@@ -837,3 +837,31 @@ test('열린 메모 처리 길: ai-summary와 화면 자료에 길 표시가 들
   const html = renderViewerHtml(b);
   assert.ok(html.includes('처리 길 미정') && html.includes('"route":"discussion"') && html.includes('논의로 옮김: '));
 });
+
+test('evaluateWorkflowState: 매일 수집(Y1) 갈래별 점검 결과를 고칠 곳과 함께 Y1에 달고, 조사탭 대기는 대표님 확인 대기로 단다(2026-12-05)', () => {
+  const state = evaluateWorkflowState({
+    now: new Date('2026-12-05T03:00:00Z'),
+    existingPaths: allDeclaredPaths(),
+    loopHealth: {
+      ok: false,
+      problems: [
+        {id: 'y1-naver-auto', text: '네이버 자동완성 2개(영어 묵음)를 받을 때가 됐는데 오늘 자동 수집 기록이 없다'},
+        {id: 'y1-pending-old', text: '분석 대기 3편 중 가장 오래된 영상이 3일째 분석을 못 받고 있다'},
+      ],
+      waiting: [{id: 'y1-studio-import', who: '대표님', text: '조사탭 가져오기가 오늘(2026-12-05) 아직 없다 — 마지막 2026-12-04'}],
+    },
+  });
+  const y1 = state.stageStates.get('Y1');
+  assert.equal(y1.status, 'waiting'); // 대기가 점검 지연(stale)보다 순위가 높다
+  const byCause = Object.fromEntries(y1.items.map((i) => [i.cause, i]));
+  assert.equal(byCause['y1-naver-auto'].status, 'stale');
+  assert.match(byCause['y1-naver-auto'].fix, /pillar1-keywords\.mjs/);
+  assert.match(byCause['y1-pending-old'].fix, /pending\.json/);
+  assert.equal(byCause['y1-studio-import'].status, 'waiting');
+  assert.equal(byCause['y1-studio-import'].who, '대표님');
+  assert.match(byCause['y1-studio-import'].fix, /import-studio-research\.mjs/);
+  // 대기만 있고 고장이 없으면 Y1은 고장이 아니다
+  const only = evaluateWorkflowState({now: new Date('2026-12-05T03:00:00Z'), existingPaths: allDeclaredPaths(), loopHealth: {ok: true, problems: [], waiting: [{id: 'y1-studio-import', text: '조사탭 가져오기가 오늘 아직 없다'}]}});
+  assert.equal(only.stageStates.get('Y1').status, 'waiting');
+  assert.equal(only.stageStates.get('Y1').items[0].who, '대표님');
+});

@@ -1356,6 +1356,15 @@ export function auditDiscussionPropagation(projectDir) {
   return {ok: problems.length === 0, problems};
 }
 
+// 매일 수집(Y1) 갈래별 점검(loop-health checkY1Branches)의 문제 id → 고칠 곳(2026-12-05).
+const Y1_BRANCH_FIX = Object.freeze({
+  'y1-dawn-competitor': 'data/youtube/daily-loop.json · scripts/pillar2-competitor-hub.mjs',
+  'y1-keywords-stale': 'scripts/pillar1-keywords.mjs',
+  'y1-naver-auto': 'scripts/pillar1-keywords.mjs(--naver-auto) · scripts/session-briefing-hook.mjs',
+  'y1-studio-import': 'scripts/import-studio-research.mjs',
+  'y1-pending-old': 'data/youtube/competitor-hub-v2/pending.json',
+});
+
 /**
  * 순수 판정 함수: 수집된 저장소 스냅샷으로부터 각 단계 상태(ok/stale/broken)와
  * 끊긴 연결·멈춘 구간 요약 목록을 계산한다.
@@ -1452,7 +1461,10 @@ export function evaluateWorkflowState(snapshot = {}) {
         }
       }
     }
-    else if (['loop-ran', 'sync-stale', 'audience-stale', 'competitors-stale', 'research-stale', 'research-thin', 'next-input-stale'].includes(id)) {
+    else if (Y1_BRANCH_FIX[id]) {
+      // 매일 수집 갈래별 점검(2026-12-05): 갈래마다 따로 판정한 결과를 그 갈래의 고칠 곳과 함께 Y1에 단다.
+      mark('Y1', 'stale', text, {fix: Y1_BRANCH_FIX[id], cause: id});
+    } else if (['loop-ran', 'sync-stale', 'audience-stale', 'competitors-stale', 'research-stale', 'research-thin', 'next-input-stale'].includes(id)) {
       mark('Y1', 'stale', text);
     } else if (['brief-sources', 'brief-input'].includes(id)) {
       mark('Y2', 'stale', text);
@@ -1461,6 +1473,11 @@ export function evaluateWorkflowState(snapshot = {}) {
     } else {
       mark('Y1', 'stale', text);
     }
+  }
+
+  // 대표님 손작업을 기다리는 일(조사탭 가져오기 등)은 고장이 아니라 확인 대기로 단다.
+  for (const w of loopHealth.waiting || []) {
+    mark('Y1', 'waiting', String(w.text || w.id), {who: w.who || '대표님', fix: Y1_BRANCH_FIX[w.id] || '', cause: String(w.id || '')});
   }
 
   // 국내 트렌드는 2026-12-03부터 매일 수집이 아니라 기획 진입 시 수동 1회 조사라, 오래됐다고 Y1(매일 자동 수집)을 경고하지 않는다.
@@ -2722,7 +2739,8 @@ export function buildDataFlowModel(state) {
       // 루프 실행 기록 자체가 오래된 것도 같은 뿌리(루프가 안 돎)로 묶는다
       cause = loopNotRun ? 'loop-not-run' : `age:${f.path}`;
       reasons.push(`${cadence || '정해진 주기'} 갱신돼야 하는데 마지막 갱신이 ${ageText(ageMs)}${cause === 'loop-not-run' ? ' — 매일 루프가 제때 안 돎' : ''}`);
-      if (f.producers.length && f.producers.every((id) => stageStatus(id) === 'waiting')) {
+      // Y1(매일 수집)은 조사탭 대기(대표님 손작업)가 거의 매일 아침 떠도 새벽 자동 수집은 멈추지 않으므로, 오래된 파일을 '대표님 대기로 멈춤'으로 덮지 않는다(2026-12-05).
+      if (f.producers.length && !f.producers.includes('Y1') && f.producers.every((id) => stageStatus(id) === 'waiting')) {
         status = 'waiting';
         reasons.push('만드는 단계가 대표님 확인 대기로 멈춰 있음');
       }

@@ -152,3 +152,241 @@ test('filterAcademyNoise 및 runPillar1DailyRefresh: 유튜브·영어블로그 
     await rm(dir, {recursive: true, force: true});
   }
 });
+
+// ---- 아이디어 키워드·네이버 자동 수집 (2026-12-05) ----
+const NOW = new Date('2026-12-05T03:00:00Z'); // 한국 12/05 12시
+const iso = (daysAgo) => new Date(NOW.getTime() - daysAgo * 86_400_000).toISOString();
+const relItem = (keyword, total) => ({keyword, pc: 1, mobile: 1, total, lowerBound: false, compIdx: '높음'});
+const makeStore = (extra = {}) => ({
+  version: 1, updatedAt: null, dailyUsage: {}, seeds: [], outcomeFeedback: null,
+  cache: {
+    'naver-related:영어 발음': {fetchedAt: iso(2), items: [relItem('영어학원', 41710), relItem('영어단어', 15920), relItem('영어회화', 9000), relItem('영어 발음', 99999), relItem('영어듣기', 7000), relItem('영어공부', 5000), {keyword: '값없음', total: null}, {keyword: '영', total: '<10'}]},
+    'naver-related:영어 듣기': {fetchedAt: iso(2), items: [relItem('영어', 36900), relItem('영어단어', 15000), relItem('토익듣기', 20000)]},
+  },
+  ...extra,
+});
+const writeStoreFile = async (dir, store) => {
+  const {mkdir, writeFile} = await import('node:fs/promises');
+  await mkdir(path.join(dir, 'data', 'keywords'), {recursive: true});
+  await writeFile(path.join(dir, 'data', 'keywords', 'pillar1-keywords.json'), JSON.stringify(store, null, 2));
+};
+const readStoreFile = async (dir) => JSON.parse(await readFile(path.join(dir, 'data', 'keywords', 'pillar1-keywords.json'), 'utf8'));
+
+test('pickIdeaSeeds: 학원·시험 잡음과 큰 시드 자신을 빼고 월 검색량 큰 순으로 고른다(값 없는 칸은 고르지 않음)', async () => {
+  const {pickIdeaSeeds} = await import('../pillar1-keywords.mjs');
+  const picked = pickIdeaSeeds(makeStore(), {count: 3, now: NOW});
+  // 영어학원·토익듣기는 잡음, 영어 발음은 큰 시드(공백 무시), 영어단어는 두 시드에 있어 큰 값(15920) 하나로
+  assert.deepEqual(picked.map((p) => p.keyword), ['영어', '영어단어', '영어회화']);
+  assert.deepEqual(picked.map((p) => p.total), [36900, 15920, 9000]);
+  assert.equal(picked[1].from, '영어 발음');
+  assert.equal(pickIdeaSeeds(makeStore(), {count: 1, now: NOW}).length, 1);
+  assert.deepEqual(pickIdeaSeeds(makeStore(), {count: 0, now: NOW}), []);
+  assert.deepEqual(pickIdeaSeeds({cache: {}}, {now: NOW}), []); // 연관어 캐시가 없으면 빈 목록(빈 값을 지어내지 않음)
+  assert.deepEqual(pickIdeaSeeds(null, {now: NOW}), []);
+});
+
+test('pickIdeaSeeds: 14일 안에 쓴 것은 건너뛰고 14일째부터 다시 쓴다', async () => {
+  const {pickIdeaSeeds} = await import('../pillar1-keywords.mjs');
+  const store = makeStore({ideaSeedHistory: [
+    {keyword: '영어', date: '2026-11-22'}, // 13일 전: 아직 쉬는 중
+    {keyword: '영어단어', date: '2026-11-21'}, // 14일 전: 다시 쓸 수 있음
+  ]});
+  assert.deepEqual(pickIdeaSeeds(store, {count: 3, now: NOW}).map((p) => p.keyword), ['영어단어', '영어회화', '영어공부']); // 영어듣기는 다른 채널 큰 시드('영어 듣기')와 같아 뺌
+  const today = makeStore({ideaSeedHistory: [{keyword: '영어', date: '2026-12-05'}]});
+  assert.ok(!pickIdeaSeeds(today, {count: 3, now: NOW}).some((p) => p.keyword === '영어'));
+});
+
+test('resolveTodayIdeaSeeds: 오늘 정한 것은 기록해 두고 같은 날 다시 부르면 같은 것을 돌려준다, 하루 상한 남은 만큼만', async () => {
+  const {resolveTodayIdeaSeeds} = await import('../pillar1-keywords.mjs');
+  const dir = await mkdtemp(path.join(tmpdir(), 'p1-idea-'));
+  try {
+    await writeStoreFile(dir, makeStore({naverAutoRuns: [{at: iso(1), pc: 'X', seeds: [], collected: 0, blocked: false, reason: ''}]}));
+    const first = await resolveTodayIdeaSeeds({projectDir: dir, now: NOW, count: 2, totalMainSeeds: 6});
+    assert.deepEqual(first, ['영어', '영어단어']);
+    const after = await readStoreFile(dir);
+    assert.deepEqual(after.ideaSeedHistory.map((h) => [h.keyword, h.date]), [['영어', '2026-12-05'], ['영어단어', '2026-12-05']]);
+    assert.equal(after.naverAutoRuns.length, 1); // 다른 칸은 지켜진다
+    assert.deepEqual(await resolveTodayIdeaSeeds({projectDir: dir, now: new Date(NOW.getTime() + 3600_000), count: 3, totalMainSeeds: 6}), ['영어', '영어단어']);
+    // 하루 상한: 20 - 오늘 쓴 15 - 큰 시드 6 < 0 이면 새로 고르지 않는다
+    await writeStoreFile(dir, makeStore({dailyUsage: {'2026-12-05': 15}}));
+    assert.deepEqual(await resolveTodayIdeaSeeds({projectDir: dir, now: NOW, count: 3, totalMainSeeds: 6}), []);
+    // 저장소가 없으면 빈 목록(던지지 않음)
+    const empty = await mkdtemp(path.join(tmpdir(), 'p1-idea-empty-'));
+    try { assert.deepEqual(await resolveTodayIdeaSeeds({projectDir: empty, now: NOW}), []); } finally { await rm(empty, {recursive: true, force: true}); }
+  } finally {
+    await rm(dir, {recursive: true, force: true});
+  }
+});
+
+test('runPillar1DailyRefresh: 유튜브에 아이디어 키워드를 더하고 기록에 idea: true를 달며, 모르는 칸(네이버 기록)을 지우지 않는다', async () => {
+  const {runPillar1DailyRefresh} = await import('../pillar1-keywords.mjs');
+  const dir = await mkdtemp(path.join(tmpdir(), 'p1-daily-idea-'));
+  try {
+    const runs = [{at: iso(1), pc: 'PC-A', seeds: ['영어 발음'], collected: 1, blocked: false, reason: ''}];
+    await writeStoreFile(dir, makeStore({naverAutoRuns: runs}));
+    const fetched = [];
+    const res = await runPillar1DailyRefresh({
+      projectDir: dir, now: NOW, channelSeeds: {'유튜브': ['영어 발음']}, ideaCount: 2,
+      deps: {
+        relatedKeywords: async (s) => { fetched.push(s); return [relItem(`${s}연관`, 1000)]; },
+        lookupVolumes: async () => new Map(),
+        fetchGoogleSuggest: async () => ({ok: true, blocked: false, status: 200, items: []}),
+        sleep: async () => {},
+      },
+    });
+    assert.equal(res.ok, true);
+    assert.equal(res.results.length, 1);
+    assert.equal(res.results[0].seedCount, 3); // 큰 시드 1 + 아이디어 2
+    assert.deepEqual(fetched, ['영어단어', '영어회화']); // 큰 시드는 연관어 캐시가 신선해 다시 받지 않음
+    const store = await readStoreFile(dir);
+    const ideas = store.seeds.filter((s) => s.idea);
+    assert.deepEqual(ideas.map((s) => s.seed), ['영어단어', '영어회화']);
+    assert.ok(ideas.every((s) => s.tag === '유튜브'));
+    assert.equal(store.seeds.find((s) => s.seed === '영어 발음').idea, undefined);
+    assert.deepEqual(store.naverAutoRuns, runs);
+    assert.equal(store.ideaSeedHistory.length, 2);
+    assert.equal(store.dailyUsage['2026-12-05'], 3); // 큰 시드는 구글·유튜브 캐시가 비어 받았고 아이디어 2개도 받음
+  } finally {
+    await rm(dir, {recursive: true, force: true});
+  }
+});
+
+const fakeNaver = (impl) => ({deps: {fetchNaverBrowserAutocomplete: impl}});
+
+test('runNaverAuto: 없거나 만료된 시드만 받아 14일 캐시에 넣고 시도 기록을 남긴다(0개 항목은 굳히지 않음)', async () => {
+  const {runNaverAuto} = await import('../pillar1-keywords.mjs');
+  const dir = await mkdtemp(path.join(tmpdir(), 'p1-naver-'));
+  try {
+    const store = makeStore({seeds: [{seed: '영어 발음', tag: '유튜브', autocompleteCounts: {google: 1, youtube: 1, naver: 0}}]});
+    store.cache['naver-ac:영어 발음'] = {fetchedAt: iso(20), items: ['옛것']}; // 만료
+    store.cache['naver-ac:영어 듣기'] = {fetchedAt: iso(3), items: ['최신']}; // 신선: 받지 않음
+    await writeStoreFile(dir, store);
+    let asked = null;
+    const channelSeeds = {'유튜브': ['영어 발음', '영어 듣기'], '가전블로그': ['교통카드 안됨']};
+    const res = await runNaverAuto({projectDir: dir, now: NOW, pc: 'PC-A', channelSeeds, ideaCount: 1, ...fakeNaver(async (seeds) => {
+      asked = seeds;
+      return {blocked: false, results: new Map([['영어 발음', ['영어 발음 기호', '영어 발음 연습']], ['영어', []], ['교통카드 안됨', ['교통카드 안됨 해결']]])};
+    })});
+    assert.deepEqual(asked, ['영어 발음', '영어', '교통카드 안됨']); // 큰 시드(만료) → 오늘 아이디어 → 다른 채널, 신선한 '영어 듣기'는 뺌
+    assert.equal(res.ok, true);
+    assert.equal(res.collected, 2);
+    assert.match(res.reason, /영어/); // 0개 항목 시드 이유가 남음
+    const after = await readStoreFile(dir);
+    assert.deepEqual(after.cache['naver-ac:영어 발음'].items, ['영어 발음 기호', '영어 발음 연습']);
+    assert.equal(after.cache['naver-ac:영어 발음'].fetchedAt, NOW.toISOString());
+    assert.equal(after.cache['naver-ac:영어'], undefined); // 빈 결과는 14일 캐시로 굳히지 않는다
+    assert.deepEqual(after.cache['naver-ac:영어 듣기'].items, ['최신']);
+    assert.equal(after.seeds[0].autocompleteCounts.naver, 2);
+    assert.equal(after.naverAutoRuns.length, 1);
+    assert.deepEqual(Object.keys(after.naverAutoRuns[0]), ['at', 'pc', 'seeds', 'collected', 'blocked', 'reason']);
+    assert.equal(after.naverAutoRuns[0].pc, 'PC-A');
+    assert.equal(after.dailyUsage['2026-12-05'], 3);
+    // 이어서 다시 돌리면 아이디어 '영어'만 남아 있어 그것만 요청한다
+    let asked2 = null;
+    await runNaverAuto({projectDir: dir, now: new Date(NOW.getTime() + 60_000), channelSeeds, ideaCount: 1, ...fakeNaver(async (seeds) => { asked2 = seeds; return {blocked: false, results: new Map()}; })});
+    assert.deepEqual(asked2, ['영어']);
+  } finally {
+    await rm(dir, {recursive: true, force: true});
+  }
+});
+
+test('runNaverAuto: 보안문자로 막히면 받은 것까지만 저장하고 막힘을 기록하며, 같은 날 다시 시도하지 않는다', async () => {
+  const {runNaverAuto} = await import('../pillar1-keywords.mjs');
+  const dir = await mkdtemp(path.join(tmpdir(), 'p1-naver-block-'));
+  try {
+    await writeStoreFile(dir, makeStore());
+    const channelSeeds = {'유튜브': ['영어 발음', '영어 듣기']};
+    const res = await runNaverAuto({projectDir: dir, now: NOW, channelSeeds, ideaCount: 0, ...fakeNaver(async () => ({blocked: true, reason: '네이버 자동완성 중 보안문자 감지(영어 듣기)', results: new Map([['영어 발음', ['가']]])}))});
+    assert.equal(res.ok, false);
+    assert.equal(res.blocked, true);
+    assert.equal(res.collected, 1);
+    const after = await readStoreFile(dir);
+    assert.deepEqual(after.cache['naver-ac:영어 발음'].items, ['가']);
+    assert.equal(after.cache['naver-ac:영어 듣기'], undefined);
+    assert.equal(after.naverAutoRuns[0].blocked, true);
+    assert.match(after.naverAutoRuns[0].reason, /보안문자/);
+    let called = false;
+    const again = await runNaverAuto({projectDir: dir, now: new Date(NOW.getTime() + 60_000), channelSeeds, ideaCount: 0, ...fakeNaver(async () => { called = true; return {blocked: false, results: new Map()}; })});
+    assert.equal(again.skipped, true);
+    assert.equal(called, false);
+    assert.equal((await readStoreFile(dir)).naverAutoRuns.length, 1);
+  } finally {
+    await rm(dir, {recursive: true, force: true});
+  }
+});
+
+test('runNaverAuto: 크롬·playwright가 없어 던져도 훅으로 번지지 않고 실패 이유를 기록하며, 받을 것이 없으면 기록 없이 끝난다, 기록은 14번만', async () => {
+  const {runNaverAuto, NAVER_AUTO_KEEP} = await import('../pillar1-keywords.mjs');
+  const dir = await mkdtemp(path.join(tmpdir(), 'p1-naver-fail-'));
+  try {
+    const old = Array.from({length: NAVER_AUTO_KEEP}, (_, i) => ({at: iso(30 - i), pc: 'X', seeds: [], collected: 0, blocked: false, reason: `r${i}`}));
+    await writeStoreFile(dir, makeStore({naverAutoRuns: old}));
+    const channelSeeds = {'유튜브': ['영어 발음']};
+    const res = await runNaverAuto({projectDir: dir, now: NOW, channelSeeds, ideaCount: 0, ...fakeNaver(async () => { throw new Error("Cannot find package 'playwright'\n at x"); })});
+    assert.equal(res.ok, false);
+    assert.equal(res.collected, 0);
+    assert.match(res.reason, /^네이버 자동완성 실패: Cannot find package 'playwright'$/);
+    const after = await readStoreFile(dir);
+    assert.equal(after.naverAutoRuns.length, NAVER_AUTO_KEEP);
+    assert.equal(after.naverAutoRuns.at(-1).reason, res.reason);
+    assert.equal(after.naverAutoRuns[0].reason, 'r1'); // 가장 오래된 것부터 밀려남
+    assert.equal(after.dailyUsage['2026-12-05'], 0); // 요청이 못 나갔으니 하루 상한을 쓰지 않음
+    // 모두 최신이면 브라우저를 열지 않고 기록도 늘리지 않는다
+    after.cache['naver-ac:영어 발음'] = {fetchedAt: iso(1), items: ['a']};
+    await writeStoreFile(dir, after);
+    let called = false;
+    const none = await runNaverAuto({projectDir: dir, now: NOW, channelSeeds, ideaCount: 0, ...fakeNaver(async () => { called = true; return {results: new Map()}; })});
+    assert.equal(none.skipped, true);
+    assert.equal(called, false);
+    assert.equal((await readStoreFile(dir)).naverAutoRuns.length, NAVER_AUTO_KEEP);
+  } finally {
+    await rm(dir, {recursive: true, force: true});
+  }
+});
+
+test('runNaverAuto: 하루 시드 상한이 다 찼으면 받지 않고 이유를 기록한다', async () => {
+  const {runNaverAuto} = await import('../pillar1-keywords.mjs');
+  const dir = await mkdtemp(path.join(tmpdir(), 'p1-naver-cap-'));
+  try {
+    await writeStoreFile(dir, makeStore({dailyUsage: {'2026-12-05': DAILY_SEED_CAP}}));
+    let called = false;
+    const res = await runNaverAuto({projectDir: dir, now: NOW, channelSeeds: {'유튜브': ['영어 발음']}, ideaCount: 0, ...fakeNaver(async () => { called = true; return {results: new Map()}; })});
+    assert.equal(called, false);
+    assert.match(res.reason, /상한/);
+    assert.deepEqual((await readStoreFile(dir)).naverAutoRuns.at(-1).seeds, []);
+  } finally {
+    await rm(dir, {recursive: true, force: true});
+  }
+});
+
+test('startNaverAutoInBackground: 뒤에서 따로 띄우고 바로 돌아온다, IHM_NO_NAVER_AUTO=1이면 띄우지 않고, 띄우다 실패해도 던지지 않는다', async () => {
+  const {startNaverAutoInBackground} = await import('../pillar1-keywords.mjs');
+  const calls = [];
+  let unref = 0;
+  const spawnImpl = (cmd, args, opts) => { calls.push({cmd, args, opts}); return {on() {}, unref() { unref += 1; }}; };
+  assert.equal(startNaverAutoInBackground({projectDir: '/p', env: {}, spawnImpl}), true);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].cmd, process.execPath);
+  assert.ok(calls[0].args[0].endsWith(path.join('scripts', 'pillar1-keywords.mjs')));
+  assert.equal(calls[0].args[1], '--naver-auto');
+  assert.equal(calls[0].opts.detached, true);
+  assert.equal(calls[0].opts.stdio, 'ignore');
+  assert.equal(calls[0].opts.windowsHide, true); // 2026-12-05: 빈 콘솔 창은 숨긴다(크롬 창은 headless:false라 그대로 뜸)
+  assert.equal(unref, 1);
+  assert.equal(startNaverAutoInBackground({projectDir: '/p', env: {IHM_NO_NAVER_AUTO: '1'}, spawnImpl}), false);
+  assert.equal(calls.length, 1);
+  assert.equal(startNaverAutoInBackground({projectDir: '/p', env: {}, spawnImpl: () => { throw new Error('ENOENT'); }}), false);
+});
+
+test('acquireNaverAutoLock: 이미 돌고 있으면 못 잡고, 30분 넘은 잠금은 죽은 것으로 보고 새로 잡는다', async () => {
+  const {acquireNaverAutoLock} = await import('../pillar1-keywords.mjs');
+  const dir = await mkdtemp(path.join(tmpdir(), 'p1-lock-'));
+  try {
+    const lock = path.join(dir, 'x.lock');
+    assert.equal(acquireNaverAutoLock(lock), true);
+    assert.equal(acquireNaverAutoLock(lock), false);
+    assert.equal(acquireNaverAutoLock(lock, {nowMs: Date.now() + 31 * 60_000}), true);
+  } finally {
+    await rm(dir, {recursive: true, force: true});
+  }
+});

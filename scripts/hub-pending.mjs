@@ -1,0 +1,156 @@
+// 경쟁 영상 "분석 대기" 목록 (2026-12-05 대표님 결정: 제미나이·클로드가 모두 막히면 작은 모델로 낮춰 돌리지 않고 줄 세워 둔다)
+// 파일: data/youtube/competitor-hub-v2/pending.json = {version:1, items:[{videoId, multiplier, capped, sourceTag, query, addedAt, attempts, lastReason}]}
+// 다운로드 파일을 남겨 두던 일을 이 목록이 대신한다. 다음 새벽 매일 루프(daily-loop.mjs)가 먼저 분석한다.
+import {existsSync, mkdirSync, readFileSync, renameSync, writeFileSync} from 'node:fs';
+import path from 'node:path';
+
+export const PENDING_REL = path.posix.join('data', 'youtube', 'competitor-hub-v2', 'pending.json');
+
+// 다시 돌리면 될 수 있는 건너뜀: AI 분석 실패(한도·시간 초과), 유튜브가 자막 요청을 잠시 막음, 두 모델 한도로 분석을 미룸.
+// 교육 영상 아님·광고·자막 없음은 다시 돌려도 같아 여기 넣지 않는다.
+export const RETRYABLE_SKIP_RE = /^AI 분석 실패|^자막 받기 막힘|^분석 대기/;
+
+export const isRetryableReason = (reason) => RETRYABLE_SKIP_RE.test(String(reason || ''));
+
+export function pendingPath(projectDir = process.cwd()) {
+  return path.join(projectDir, ...PENDING_REL.split('/'));
+}
+
+// 같은 영상을 이만큼 시도해도 안 되면 목록에서 빼 dropped에 사유와 함께 남긴다(영원히 쌓이는 것 방지, 2026-12-05).
+export const MAX_PENDING_ATTEMPTS = 5; // allow-literal: 2026-12-05 대표님 결정, 5번 시도 뒤 포기
+export const DROPPED_KEEP = 50; // allow-literal: 포기 목록은 최근 50건만 남김
+
+const emptyDoc = () => ({version: 1, items: []});
+// dropped는 있을 때만 적는다(없는 파일·옛 파일과 같은 모양 유지).
+const makeDoc = (items, dropped) => {
+  const d = Array.isArray(dropped) ? dropped.slice(-DROPPED_KEEP) : [];
+  return d.length ? {version: 1, items, dropped: d} : {version: 1, items};
+};
+
+/** 목록을 읽는다. 파일이 없으면 빈 목록, 깨졌으면 던진다(깨진 파일을 빈 목록으로 덮어쓰지 않으려고). */
+export function loadPending(projectDir = process.cwd()) {
+  const file = pendingPath(projectDir);
+  if (!existsSync(file)) return emptyDoc();
+  const json = JSON.parse(readFileSync(file, 'utf8'));
+  return makeDoc(Array.isArray(json?.items) ? json.items : [], json?.dropped);
+}
+
+/** 임시 파일에 쓴 뒤 바꿔 끼운다(쓰다 끊겨도 옛 목록이 남게). 실패하면 던진다. */
+export function savePending(projectDir, doc) {
+  const file = pendingPath(projectDir);
+  mkdirSync(path.dirname(file), {recursive: true});
+  const tmp = `${file}.tmp`;
+  writeFileSync(tmp, JSON.stringify(makeDoc(doc.items, doc.dropped), null, 2) + '\n', 'utf8');
+  renameSync(tmp, file);
+}
+
+/**
+ * 목록에 영상을 더한다(원본은 바꾸지 않고 새 목록을 돌려준다). 같은 영상번호는 한 줄만 두고,
+ * 가장 이른 addedAt과 시도 횟수는 지키며 나머지 칸은 새 값으로 갱신한다.
+ */
+export function addPending(doc, entries, {now = new Date()} = {}) {
+  const byId = new Map((doc?.items || []).map((it) => [it.videoId, it]));
+  for (const e of [].concat(entries || [])) {
+    if (!e?.videoId) continue;
+    const prev = byId.get(e.videoId);
+    const addedAt = [prev?.addedAt, e.addedAt, now.toISOString()].filter(Boolean).sort()[0];
+    byId.set(e.videoId, {
+      videoId: e.videoId,
+      multiplier: e.multiplier ?? prev?.multiplier ?? null,
+      capped: Boolean(e.capped ?? prev?.capped),
+      sourceTag: e.sourceTag || prev?.sourceTag || '스튜디오조사',
+      query: e.query ?? prev?.query ?? '',
+      addedAt,
+      attempts: prev?.attempts ?? e.attempts ?? 0,
+      lastReason: e.lastReason ?? prev?.lastReason ?? '',
+    });
+  }
+  return makeDoc([...byId.values()], doc?.dropped);
+}
+
+/** 영상번호 목록을 뺀 새 목록. */
+export function removePending(doc, videoIds) {
+  const drop = new Set([].concat(videoIds || []));
+  return makeDoc((doc?.items || []).filter((it) => !drop.has(it.videoId)), doc?.dropped);
+}
+
+/** 가장 오래 기다린 날짜(저장된 addedAt의 날짜 부분, YYYY-MM-DD). 없으면 null. */
+export function oldestPendingDate(doc) {
+  const dates = (doc?.items || []).map((it) => String(it.addedAt || '').slice(0, 10)).filter(Boolean).sort();
+  return dates[0] || null;
+}
+
+/** 시작 브리핑용 한 줄. 대기가 없으면 빈 문자열. */
+export function pendingBriefingLine(doc) {
+  const n = doc?.items?.length || 0;
+  if (!n) return '';
+  const oldest = oldestPendingDate(doc);
+  return `경쟁 영상 분석 대기 ${n}편${oldest ? `(가장 오래된 날짜 ${oldest})` : ''}`;
+}
+
+/**
+ * 분석 대기 목록을 먼저 처리한다(매일 새벽 루프, 2026-12-05). 출처 표시(sourceTag)가 같은 영상끼리 묶어 허브를 돌리고,
+ * 결과 항목이 생겼거나 다시 돌려도 같은 이유로 건너뛴 영상은 목록에서 빼며, 나머지는 시도 횟수와 마지막 사유를 갱신한다.
+ * 어떤 오류도 던지지 않는다(뒤의 평소 수집이 멈추면 안 됨). runHub는 runPillar2Hub, 시험에서는 가짜로 바꾼다.
+ */
+export async function processPending({projectDir, runHub, analysisRouter = null, now = new Date()} = {}) {
+  const out = {pendingDone: 0, pendingDropped: [], pendingGaveUp: [], pendingLeft: 0, router: analysisRouter, error: null};
+  let doc;
+  try { doc = loadPending(projectDir); } catch (err) { return {...out, pendingLeft: null, error: `분석 대기 목록 읽기 실패: ${err.message}`}; }
+  const itemsDir = path.join(projectDir, 'data', 'youtube', 'competitor-hub-v2', 'items');
+  const ledgerFile = path.join(projectDir, 'data', 'youtube', 'competitor-hub-v2', 'ledger.json');
+  const groups = new Map();
+  for (const it of doc.items) groups.set(it.sourceTag, [...(groups.get(it.sourceTag) || []), it]);
+
+  for (const [sourceTag, items] of groups) {
+    let skippedById = new Map();
+    let batchError = null;
+    try {
+      const rawText = items.map((it) => `${it.multiplier != null ? `${it.multiplier}배 ` : ''}https://www.youtube.com/watch?v=${it.videoId}`).join('\n');
+      const keywords = [...new Set(items.map((it) => it.query).filter(Boolean))];
+      const res = await runHub({keywords, rawText, sourceTag, limit: items.length, minOutlierRatio: 0, projectDir, now, analysisRouter: out.router});
+      if (res?.analysisRouter) out.router = res.analysisRouter;
+      skippedById = new Map((res?.skipped || []).map((s) => [s.videoId, String(s.reason || '')]));
+    } catch (err) {
+      batchError = `묶음 실패: ${String(err?.message || err).split('\n')[0].slice(0, 160)}`;
+    }
+    let ledgerEntries = {};
+    try { ledgerEntries = JSON.parse(readFileSync(ledgerFile, 'utf8'))?.entries || {}; } catch { /* 대장이 없으면 항목 파일만 본다 */ }
+    const dropIds = [];
+    const gaveUp = [];
+    const updated = new Map();
+    for (const it of items) {
+      const hasItem = existsSync(path.join(itemsDir, `${it.videoId}.json`));
+      const skipReason = skippedById.get(it.videoId);
+      const excluded = String(ledgerEntries[it.videoId]?.status || '').startsWith('excluded');
+      if (!batchError && hasItem) {
+        dropIds.push(it.videoId);
+        out.pendingDone += 1;
+      } else if (!batchError && (excluded || (skipReason && !isRetryableReason(skipReason)))) {
+        dropIds.push(it.videoId); // 다시 돌려도 같은 이유(교육 영상 아님·광고·자막 없음)라 목록에서 뺀다
+        out.pendingDropped.push({videoId: it.videoId, reason: skipReason || ledgerEntries[it.videoId]?.reason || ''});
+      } else {
+        const attempts = (it.attempts || 0) + 1;
+        const lastReason = (batchError || skipReason || '결과 없음(영상 정보를 받지 못함)').slice(0, 200);
+        if (attempts >= MAX_PENDING_ATTEMPTS) {
+          // 여러 번 시도해도 안 되는 영상은 목록에서 빼고 포기 목록에 사유와 함께 남긴다.
+          dropIds.push(it.videoId);
+          gaveUp.push({videoId: it.videoId, sourceTag: it.sourceTag, addedAt: it.addedAt, attempts, droppedAt: now.toISOString(), reason: lastReason});
+          out.pendingGaveUp.push({videoId: it.videoId, attempts, reason: lastReason});
+          console.error(`[분석 대기] ${it.videoId} ${attempts}번 시도해도 안 돼 목록에서 뺐다: ${lastReason}`);
+        } else {
+          updated.set(it.videoId, {...it, attempts, lastReason});
+        }
+      }
+    }
+    try {
+      const rest = removePending(doc, dropIds);
+      doc = makeDoc(rest.items.map((it) => updated.get(it.videoId) || it), [...(doc.dropped || []), ...gaveUp]);
+      savePending(projectDir, doc);
+    } catch (err) {
+      out.error = `분석 대기 목록 저장 실패: ${err.message}`;
+    }
+  }
+  out.pendingLeft = doc.items.length;
+  return out;
+}

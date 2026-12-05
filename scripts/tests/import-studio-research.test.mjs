@@ -5,7 +5,8 @@ import {normalizeVideo, parseResearchFile, selectNewVideos} from '../import-stud
 
 test('칸 이름이 달라도 영상번호·배수를 같은 모양으로 읽는다(100배 초과 포함)', () => {
   assert.deepEqual(normalizeVideo({title: 'a', url: 'https://www.youtube.com/watch?v=J28QuPqOCyM', performance_multiplier: '100배 초과'}),
-    {videoId: 'J28QuPqOCyM', title: 'a', multiplier: 100, capped: true});
+    {videoId: 'J28QuPqOCyM', title: 'a', multiplier: 100, capped: true, viewsText: null});
+  assert.equal(normalizeVideo({link: 'https://www.youtube.com/watch?v=J28QuPqOCyM', views: '5.1만회'}).viewsText, '5.1만회');
   assert.equal(normalizeVideo({link: 'https://www.youtube.com/shorts/GN3QbSAF4FI', multiplier: '26배'}).multiplier, 26);
   assert.equal(normalizeVideo({link: 'https://www.youtube.com/watch?v=z3mlQus3MqQ', performance_multiplier: null}).multiplier, null);
 });
@@ -26,22 +27,158 @@ test('사전 검사: 이미 있는 영상·노이즈·배수 없는 영상을 �
 });
 
 // 2026-12-05: 제미나이 한도로 영상 분석이 실패했는데 묶음 실패로 안 세어 다운로드 파일 7개가 지워졌다.
-// 대표님 규칙(12/04): 확인 후 옮겼으면 삭제 → 다시 돌려야 할 분석 실패가 하나라도 있으면 남긴다.
-test('분석 실패 영상이 있으면 다운로드 파일을 지우지 않는다(교육 아님·광고·자막 없음은 다시 돌려도 같아 지워도 됨)', async () => {
+// 12/05 개정: 다시 돌릴 영상을 분석 대기 목록(pending.json)에 다 적었으면 파일은 필요 없어 지운다. 못 적은 것이 하나라도 있으면 남긴다.
+test('분석 실패 영상은 분석 대기 목록에 다 적었을 때만 다운로드 파일을 지운다(교육 아님·광고·자막 없음은 다시 돌려도 같아 세지 않음)', async () => {
   const {countRetryableSkips, canDeleteDownloads} = await import('../import-studio-research.mjs');
   const skipped = [
     {videoId: 'a', reason: 'AI 분석 실패: agy(gemini-4-neon-high) 종료 코드 3: RESOURCE_EXHAUSTED'},
     {videoId: 'b', reason: '교육 영상 아님(예능 클립)'},
     {videoId: 'c', reason: '자막 없음/추출 실패'},
+    {videoId: 'd', reason: '분석 대기(두 모델 한도): 다음 새벽 매일 루프가 먼저 분석'},
   ];
-  assert.equal(countRetryableSkips(skipped), 1);
-  assert.equal(canDeleteDownloads({failedBatches: 0, retryableSkips: 1}), false);
-  assert.equal(canDeleteDownloads({failedBatches: 1, retryableSkips: 0}), false);
-  assert.equal(canDeleteDownloads({failedBatches: 0, retryableSkips: countRetryableSkips(skipped.slice(1))}), true);
-  assert.equal(canDeleteDownloads({failedBatches: 0, retryableSkips: 0, keepFiles: true}), false);
+  assert.equal(countRetryableSkips(skipped), 2);
+  assert.equal(countRetryableSkips(skipped.slice(1, 3)), 0);
+  assert.equal(canDeleteDownloads({unsavedRetryables: 0}), true); // 다 적었거나 다시 돌릴 게 없음
+  assert.equal(canDeleteDownloads({unsavedRetryables: 2}), false); // 목록 저장에 실패하면 파일을 남김
+  assert.equal(canDeleteDownloads({unsavedRetryables: 0, keepFiles: true}), false);
+  assert.equal(canDeleteDownloads({}), false); // 숫자를 안 넘기면 지우지 않음
 });
 
 test('자막 받기 막힘(유튜브 IP 차단)도 다시 돌릴 일로 세어 파일을 남긴다', async () => {
   const {countRetryableSkips} = await import('../import-studio-research.mjs');
   assert.equal(countRetryableSkips([{videoId: 'a', reason: '자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)'}]), 1);
+});
+
+test('조회수 글자를 숫자로: 만·천·억·쉼표를 읽고 읽을 수 없으면 null', async () => {
+  const {parseKoreanViews} = await import('../import-studio-research.mjs');
+  assert.equal(parseKoreanViews('5.1만회'), 51000);
+  assert.equal(parseKoreanViews('1.2천회'), 1200);
+  assert.equal(parseKoreanViews('3,456회'), 3456);
+  assert.equal(parseKoreanViews('12억회'), 1200000000);
+  assert.equal(parseKoreanViews('조회수 7.4만회'), 74000);
+  assert.equal(parseKoreanViews(820), 820);
+  assert.equal(parseKoreanViews('1.2K'), null);
+  assert.equal(parseKoreanViews('조회수 없음'), null);
+  assert.equal(parseKoreanViews(null), null);
+  assert.equal(parseKoreanViews(''), null);
+});
+
+test('스튜디오 숫자 기록: first는 비어 있을 때만, latest는 조회수·배수가 달라질 때만(파일이 괜히 바뀌지 않음)', async () => {
+  const {applyStudioSnapshot, buildStudioSnapshot} = await import('../import-studio-research.mjs');
+  const item = {videoId: 'x', analysis: {a: 1}, ratio: {outlierRatio: 3}, stats: {viewCount: 10}};
+  const snap1 = buildStudioSnapshot({viewsText: '5.1만회', multiplier: 12.5, capped: false}, {date: '2026-12-05', sourceTag: '조사탭-롱폼-키워드'});
+  assert.deepEqual(snap1, {date: '2026-12-05', views: 51000, viewsText: '5.1만회', multiplier: 12.5, capped: false, sourceTag: '조사탭-롱폼-키워드'});
+  const r1 = applyStudioSnapshot(item, snap1);
+  assert.equal(r1.changed, true);
+  assert.deepEqual(r1.item.studioSnapshots, {first: snap1, latest: snap1});
+  assert.deepEqual({...r1.item, studioSnapshots: undefined}, {...item, studioSnapshots: undefined}); // 분석·배수·통계는 그대로
+  // 같은 숫자를 다른 날 다시 받아도 바뀌지 않는다
+  const snapSame = {...snap1, date: '2026-12-06', sourceTag: '조사탭-롱폼-최근'};
+  const r2 = applyStudioSnapshot(r1.item, snapSame);
+  assert.equal(r2.changed, false);
+  assert.equal(r2.item, r1.item);
+  // 조회수가 달라지면 latest만 바뀐다
+  const snapNew = {...snap1, date: '2026-12-07', views: 60000, viewsText: '6만회'};
+  const r3 = applyStudioSnapshot(r1.item, snapNew);
+  assert.equal(r3.changed, true);
+  assert.deepEqual(r3.item.studioSnapshots.first, snap1);
+  assert.deepEqual(r3.item.studioSnapshots.latest, snapNew);
+  // 배수만 달라져도 latest가 바뀐다
+  assert.equal(applyStudioSnapshot(r1.item, {...snap1, multiplier: 13}).changed, true);
+});
+
+test('있던 영상 숫자 갱신: 노이즈 제외·항목 있는 영상만, dry-run은 아무것도 쓰지 않는다', async () => {
+  const {updateExistingItems, kstDate} = await import('../import-studio-research.mjs');
+  const {mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync} = await import('node:fs');
+  const os = await import('node:os');
+  const p = await import('node:path');
+  const dir = mkdtempSync(p.join(os.tmpdir(), 'studio-snap-'));
+  const itemsDir = p.join(dir, 'data', 'youtube', 'competitor-hub-v2', 'items');
+  mkdirSync(itemsDir, {recursive: true});
+  const itemFile = (id) => p.join(itemsDir, `${id}.json`);
+  const original = JSON.stringify({videoId: 'EXISTING001', analysis: {x: 1}, ratio: {outlierRatio: 2}}, null, 2) + '\n';
+  writeFileSync(itemFile('EXISTING001'), original);
+  writeFileSync(itemFile('NOISEITEM01'), original);
+  const batches = [{sourceTag: '조사탭-롱폼-키워드', videos: [
+    {videoId: 'EXISTING001', title: '영어 발음 교정', multiplier: 12.5, capped: false, viewsText: '5.1만회'},
+    {videoId: 'NOISEITEM01', title: '초등 영어 순서', multiplier: 9, capped: false, viewsText: '1만회'},
+    {videoId: 'NEWVIDEO001', title: '새 영상', multiplier: 8, capped: false, viewsText: '2만회'},
+    {videoId: 'EXISTING001', title: '영어 발음 교정', multiplier: 12.5, capped: false, viewsText: '5.1만회'}, // 같은 영상이 한 파일에 두 번
+  ]}];
+  try {
+    const now = new Date('2026-12-05T20:00:00Z'); // 한국은 12/06 05시
+    assert.equal(kstDate(now), '2026-12-06');
+    const dry = updateExistingItems({projectDir: dir, batches, now, dryRun: true});
+    assert.equal(dry.updated, 1);
+    assert.equal(readFileSync(itemFile('EXISTING001'), 'utf8'), original);
+    const real = updateExistingItems({projectDir: dir, batches, now});
+    assert.equal(real.updated, 1);
+    const doc = JSON.parse(readFileSync(itemFile('EXISTING001'), 'utf8'));
+    assert.equal(doc.studioSnapshots.first.date, '2026-12-06');
+    assert.equal(doc.studioSnapshots.latest.views, 51000);
+    assert.deepEqual(doc.analysis, {x: 1});
+    assert.equal(readFileSync(itemFile('NOISEITEM01'), 'utf8'), original); // 노이즈는 건드리지 않음
+    // 다시 돌려도 바뀌는 것이 없다
+    assert.equal(updateExistingItems({projectDir: dir, batches, now: new Date('2026-12-07T01:00:00Z')}).updated, 0);
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
+});
+
+test('실행 기록: 최근 30번만 남기고, 없거나 깨진 기록에서도 새로 시작한다', async () => {
+  const {appendImportRun, recordStudioImportRun, STUDIO_IMPORT_LOG_KEEP, STUDIO_IMPORT_LOG_REL} = await import('../import-studio-research.mjs');
+  const {mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} = await import('node:fs');
+  const os = await import('node:os');
+  const path = await import('node:path');
+  const run = (i) => ({at: `2026-12-${String(i % 28 + 1).padStart(2, '0')}T01:00:00.000Z`, pc: 'PC-A', files: 7, saved: i, updated: 1, pending: 0, deleted: 7});
+  let doc = null;
+  for (let i = 0; i < STUDIO_IMPORT_LOG_KEEP + 3; i += 1) doc = appendImportRun(doc, run(i));
+  assert.equal(doc.runs.length, STUDIO_IMPORT_LOG_KEEP);
+  assert.equal(doc.runs[0].saved, 3);
+  assert.deepEqual(Object.keys(doc.runs[0]), ['at', 'pc', 'files', 'saved', 'updated', 'pending', 'deleted']);
+  assert.equal(appendImportRun({runs: '깨짐'}, run(1)).runs.length, 1);
+
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'studio-import-log-'));
+  try {
+    const file = path.join(dir, ...STUDIO_IMPORT_LOG_REL.split('/'));
+    assert.deepEqual(recordStudioImportRun(dir, run(1)), {ok: true}); // 폴더·파일이 없어도 만든다
+    assert.equal(JSON.parse(readFileSync(file, 'utf8')).runs.length, 1);
+    assert.deepEqual(recordStudioImportRun(dir, run(2)), {ok: true});
+    assert.equal(JSON.parse(readFileSync(file, 'utf8')).runs.length, 2);
+    writeFileSync(file, '{깨짐');
+    assert.deepEqual(recordStudioImportRun(dir, run(3)), {ok: true}); // 깨진 기록은 새로 시작
+    assert.equal(JSON.parse(readFileSync(file, 'utf8')).runs.length, 1);
+    // 폴더 자리에 파일이 있어 쓸 수 없으면 던지지 않고 실패를 돌려준다
+    const blocked = path.join(dir, 'blocked');
+    writeFileSync(blocked, 'x');
+    const res = recordStudioImportRun(path.join(blocked, 'sub'), run(4));
+    assert.equal(res.ok, false);
+    assert.ok(res.error);
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
+});
+
+test('분석 길잡이는 가져오기 한 번에 하나만 만들어 매 묶음에 이어 쓴다', async () => {
+  const {shareAnalysisRouter} = await import('../import-studio-research.mjs');
+  const seen = [];
+  let made = 0;
+  const runHub = async (opts) => {
+    seen.push(opts.analysisRouter);
+    if (!opts.analysisRouter) made += 1; // 길잡이가 없을 때만 새로 만든다(실제 허브와 같은 동작)
+    return {analysisRouter: opts.analysisRouter || {id: made}, skipped: [], analyzedCount: 0, sourceTag: opts.sourceTag};
+  };
+  const shared = shareAnalysisRouter(runHub);
+  await shared({sourceTag: 'a'});
+  await shared({sourceTag: 'b'});
+  await shared({sourceTag: 'c'});
+  assert.equal(made, 1);
+  assert.equal(seen[0], null);
+  assert.deepEqual(seen[1], {id: 1});
+  assert.equal(seen[2], seen[1]);
+  // 허브가 길잡이를 돌려주지 않아도(분석할 영상 없음) 앞서 만든 것을 지우지 않는다
+  const seen2 = [];
+  const probe = shareAnalysisRouter(async (o) => { seen2.push(o.analysisRouter); return {analysisRouter: o.sourceTag === 'x' ? {id: 9} : null}; });
+  await probe({sourceTag: 'x'}); await probe({sourceTag: 'y'}); await probe({sourceTag: 'z'});
+  assert.deepEqual(seen2, [null, {id: 9}, {id: 9}]);
 });

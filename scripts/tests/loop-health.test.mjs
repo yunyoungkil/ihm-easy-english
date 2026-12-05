@@ -224,3 +224,126 @@ test('buildBriefingContext: 워크플로우 신호가 시스템 건강 고장 �
   const other = buildBriefingContext({briefing: {data: {}, loopHealth: {ok: true, problems: []}, workflowSignals: [{finding: '다른 신호'}]}}, []);
   assert.ok(other.includes('워크플로우 1건: 다른 신호'));
 });
+
+// ---- 매일 수집(Y1) 갈래별 "오늘 돌았나" 점검 (2026-12-05) ----
+import {
+  checkDawnCompetitor,
+  checkKeywordFreshness,
+  checkNaverAuto,
+  checkPendingAge,
+  checkStudioImport,
+  checkY1Branches,
+  loadLoopHealth,
+} from '../loop-health.mjs';
+import {mkdirSync, mkdtempSync, rmSync, writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+
+const KST_NOON = new Date('2026-12-05T03:00:00Z'); // 한국 12/05 12시
+const kstMorning = new Date('2026-12-04T17:30:00Z'); // 한국 12/05 02시 30분(새벽 1시 + 여유 2시간 전)
+const at = (d, h = 1) => new Date(`${d}T${String(h).padStart(2, '0')}:00:00+09:00`).toISOString();
+const MAIN = ['영어 발음', '영어 듣기', '교통카드 안됨', '가전 설치 공간', '영어 발음 규칙', '영어 묵음'];
+const freshCache = (iso, kinds = ['naver-related', 'google-ac', 'youtube-ac']) => Object.fromEntries(MAIN.flatMap((s) => kinds.map((k) => [`${k}:${s}`, {fetchedAt: iso, items: ['a']}])));
+const loopToday = (extra = {}) => ({startedAt: at('2026-12-05'), steps: {pillar1: {ok: true}, pillar2Hub: {ok: true}}, ...extra});
+
+test('새벽 경쟁 분석: 오늘 돌았으면 통과, 어제 기록뿐이면 안 돎, 기록이 없으면 알 수 없다고 알린다, 새벽 3시 전은 이르다', () => {
+  assert.equal(checkDawnCompetitor({now: KST_NOON, dailyLoop: loopToday()}), null);
+  const old = checkDawnCompetitor({now: KST_NOON, dailyLoop: loopToday({startedAt: at('2026-12-04')})});
+  assert.equal(old.id, 'y1-dawn-competitor');
+  assert.match(old.text, /오늘\(2026-12-05\) 안 돌았다.*2026-12-04/);
+  assert.match(checkDawnCompetitor({now: KST_NOON, dailyLoop: null}).text, /실행 기록이 없어/);
+  assert.equal(checkDawnCompetitor({now: KST_NOON, dailyLoop: {startedAt: at('2026-12-05'), steps: {sync: {ok: true}}}}).id, 'y1-dawn-competitor'); // 오늘 돌았어도 이 단계가 없으면
+  assert.equal(checkDawnCompetitor({now: kstMorning, dailyLoop: null}), null);
+});
+
+test('키워드: 오늘 새벽 루프가 돌았는데 큰 시드 캐시가 14일 넘게 묵었으면 알리고, 루프가 오늘 안 돌았으면 이 점검은 말하지 않는다', () => {
+  const fresh = {cache: freshCache(at('2026-12-03'))};
+  assert.equal(checkKeywordFreshness({now: KST_NOON, dailyLoop: loopToday(), store: fresh}), null);
+  // 루프가 시작한 시각 기준 14일이 안 된 것은 오늘 낮에 14일이 넘어도 오경보가 아니다
+  assert.equal(checkKeywordFreshness({now: KST_NOON, dailyLoop: loopToday(), store: {cache: freshCache(at('2026-11-21', 2))}}), null);
+  const stale = {cache: {...freshCache(at('2026-12-03')), 'google-ac:영어 듣기': {fetchedAt: at('2026-11-10'), items: []}}};
+  const p = checkKeywordFreshness({now: KST_NOON, dailyLoop: loopToday(), store: stale});
+  assert.equal(p.id, 'y1-keywords-stale');
+  assert.match(p.text, /영어 듣기 구글 자동완성\(25일\)/);
+  const missing = checkKeywordFreshness({now: KST_NOON, dailyLoop: loopToday(), store: {cache: {}}});
+  assert.match(missing.text, /없음/); // 저장소가 비어 있으면 통과가 아니다
+  assert.equal(checkKeywordFreshness({now: KST_NOON, dailyLoop: loopToday({startedAt: at('2026-12-04')}), store: stale}), null);
+  assert.equal(checkKeywordFreshness({now: KST_NOON, dailyLoop: loopToday({steps: {pillar1: {ok: false, error: 'x'}}}), store: stale}), null); // 실패는 loop-step이 알림
+  assert.equal(checkKeywordFreshness({now: KST_NOON, dailyLoop: null, store: stale}), null);
+});
+
+test('네이버 자동완성: 받을 때가 됐고 오늘 첫 대화가 있었는데 기록이 없거나 막힘·실패면 알린다', () => {
+  const ac = (iso) => Object.fromEntries(MAIN.map((s) => [`naver-ac:${s}`, {fetchedAt: iso, items: ['a']}]));
+  const base = {now: KST_NOON, firstConversationAt: at('2026-12-05', 9)}; // 한국 9시에 첫 대화(12시 현재 3시간 전)
+  assert.equal(checkNaverAuto({...base, store: {cache: ac(at('2026-12-04')), naverAutoRuns: []}}), null); // 모두 신선
+  const missing = {cache: {...ac(at('2026-12-04')), 'naver-ac:영어 묵음': undefined}};
+  delete missing.cache['naver-ac:영어 묵음'];
+  const none = checkNaverAuto({...base, store: {...missing, naverAutoRuns: [{at: at('2026-12-04', 9)}]}});
+  assert.equal(none.id, 'y1-naver-auto');
+  assert.match(none.text, /영어 묵음.*자동 수집 기록이 없다/); // 어제 기록은 오늘 것이 아니다
+  const blocked = checkNaverAuto({...base, store: {...missing, naverAutoRuns: [{at: at('2026-12-05', 9), blocked: true, reason: '네이버 자동완성 중 보안문자 감지(영어 묵음)', collected: 0}]}});
+  assert.match(blocked.text, /막힘: 네이버 자동완성 중 보안문자 감지/);
+  const failed = checkNaverAuto({...base, store: {...missing, naverAutoRuns: [{at: at('2026-12-05', 9), blocked: false, reason: "네이버 자동완성 실패: Cannot find package 'playwright'", collected: 0}]}});
+  assert.match(failed.text, /결과 부족: 네이버 자동완성 실패: Cannot find package/);
+  // 첫 대화가 아직 없으면(새벽·오전 첫 브리핑 점검 중) 통과, 첫 대화를 연 지 15분 안이면 뒤에서 도는 중일 수 있어 통과
+  assert.equal(checkNaverAuto({now: KST_NOON, firstConversationAt: null, store: {...missing, naverAutoRuns: []}}), null);
+  assert.equal(checkNaverAuto({now: KST_NOON, firstConversationAt: at('2026-12-04', 9), store: {...missing, naverAutoRuns: []}}), null);
+  assert.equal(checkNaverAuto({now: KST_NOON, firstConversationAt: new Date(KST_NOON.getTime() - 5 * 60000).toISOString(), store: {...missing, naverAutoRuns: []}}), null);
+  // 저장소가 아예 없으면 큰 시드 전부가 없는 것
+  assert.match(checkNaverAuto({...base, store: null}).text, /6개/);
+});
+
+test('조사탭(대표님 손작업): 오늘 가져오기 기록이 없으면 고장이 아니라 대표님 대기, 기록이 없어도 대기', () => {
+  const run = (d) => ({at: at(d, 14), pc: 'PC-A', files: 7, saved: 5, updated: 2, pending: 0, deleted: 7});
+  assert.equal(checkStudioImport({now: KST_NOON, log: {runs: [run('2026-12-04'), run('2026-12-05')]}}), null);
+  const notToday = checkStudioImport({now: KST_NOON, log: {runs: [run('2026-12-03'), run('2026-12-04')]}});
+  assert.equal(notToday.id, 'y1-studio-import');
+  assert.equal(notToday.who, '대표님');
+  assert.match(notToday.text, /조사탭.*오늘\(2026-12-05\) 아직 없다.*마지막 2026-12-04/);
+  assert.match(checkStudioImport({now: KST_NOON, log: null}).text, /마지막 기록 없음/);
+  assert.match(checkStudioImport({now: KST_NOON, log: {runs: '깨짐'}}).text, /마지막 기록 없음/);
+});
+
+test('분석 대기: 가장 오래된 영상이 2일을 넘기면 알린다, 목록이 없으면 대기 0이라 통과, 깨졌거나 날짜를 못 읽으면 알린다', () => {
+  const item = (id, addedAt) => ({videoId: id, addedAt});
+  assert.equal(checkPendingAge({now: KST_NOON, pending: {items: [item('a', at('2026-12-04'))]}}), null);
+  assert.equal(checkPendingAge({now: KST_NOON, pending: {items: []}}), null);
+  assert.equal(checkPendingAge({now: KST_NOON, pending: null}), null);
+  const old = checkPendingAge({now: KST_NOON, pending: {items: [item('a', at('2026-12-04')), item('b', at('2026-12-02', 20))]}});
+  assert.equal(old.id, 'y1-pending-old');
+  assert.match(old.text, /분석 대기 2편.*2일째/);
+  assert.match(checkPendingAge({now: KST_NOON, pending: {items: [{videoId: 'a'}]}}).text, /날짜를 읽을 수 없는/);
+  assert.match(checkPendingAge({now: KST_NOON, pending: {error: 'Unexpected token'}}).text, /읽지 못했다/);
+});
+
+test('checkLoopHealth: y1 재료를 줬을 때만 갈래 점검을 하고, 대표님 대기는 고장(problems)에 섞지 않는다', () => {
+  const h = healthy(); // 기준 시각은 11/20 한국 21시
+  const base = {...h, dailyLoop: {...h.dailyLoop, startedAt: at('2026-11-20'), steps: {...h.dailyLoop.steps, pillar1: {ok: true}, pillar2Hub: {ok: true}}}};
+  assert.deepEqual(checkLoopHealth(base).waiting, []); // 재료 없으면 건너뜀(기존 동작)
+  const y1 = {store: {cache: freshCache(at('2026-11-19')), naverAutoRuns: []}, importLog: null, pending: {items: []}, firstConversationAt: null};
+  const r = checkLoopHealth({...base, y1});
+  assert.equal(r.ok, true);
+  assert.deepEqual(r.problems, []);
+  assert.deepEqual(r.waiting.map((w) => w.id), ['y1-studio-import']);
+  const bad = checkLoopHealth({...base, y1: {...y1, pending: {items: [{videoId: 'a', addedAt: at('2026-11-15')}]}}});
+  assert.equal(bad.ok, false);
+  assert.deepEqual(bad.problems.map((p) => p.id), ['y1-pending-old']);
+  assert.deepEqual(checkY1Branches({now: kstMorning}).problems.map((p) => p.id), []); // 인자가 없어도 던지지 않음
+});
+
+test('loadLoopHealth: 데이터가 하나도 없는 빈 저장소에서도 던지지 않고 갈래 점검 결과를 낸다', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'lh-empty-'));
+  try {
+    const r = loadLoopHealth(dir, KST_NOON);
+    assert.ok(Array.isArray(r.problems));
+    assert.ok(r.problems.some((p) => p.id === 'y1-dawn-competitor')); // 기록이 없는 것은 통과로 치지 않는다
+    assert.ok(r.problems.some((p) => p.id === 'y1-keywords-stale') === false); // 루프가 안 돌았으면 키워드 점검은 말하지 않음
+    assert.deepEqual(r.waiting.map((w) => w.id), ['y1-studio-import']);
+    // 대기 목록 파일이 깨졌으면 그 사실을 알린다(빈 목록으로 통과시키지 않음)
+    mkdirSync(join(dir, 'data', 'youtube', 'competitor-hub-v2'), {recursive: true});
+    writeFileSync(join(dir, 'data', 'youtube', 'competitor-hub-v2', 'pending.json'), '{깨짐');
+    assert.ok(loadLoopHealth(dir, KST_NOON).problems.some((p) => p.id === 'y1-pending-old' && /읽지 못했다/.test(p.text)));
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
+});

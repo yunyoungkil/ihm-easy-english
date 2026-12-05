@@ -23,8 +23,10 @@ import {
   renderSessionStartOutput,
 } from './growth-rules.mjs';
 import {handoffLine, latestHandoff} from './handoff.mjs';
+import {loadPending, pendingBriefingLine} from './hub-pending.mjs';
 import {auditGovernance, wikiHealthLine} from './lint-knowledge.mjs';
 import {startBackgroundSync} from './pc-sync.mjs';
+import {startNaverAutoInBackground} from './pillar1-keywords.mjs';
 import {describeResult, safePull} from './safe-pull.mjs';
 import {setupAutomationChrome} from './setup-automation-chrome.mjs';
 import {loadWorkMemos, renderWorkMemoSection} from './work-memo.mjs';
@@ -81,6 +83,18 @@ const withWorkMemos = (text) => {
   const firstBreak = text.indexOf('\n');
   return firstBreak < 0 ? `${text}\n${section}` : `${text.slice(0, firstBreak)}\n${section}${text.slice(firstBreak)}`;
 };
+// 경쟁 영상 분석 대기(2026-12-05): 두 모델 한도로 못 한 영상이 있으면 안내 첫 줄 아래에 한 줄만 붙인다. 읽기에 실패해도 대화 시작은 막지 않는다.
+const withPendingLine = (text) => {
+  let line = '';
+  try {
+    line = pendingBriefingLine(loadPending(projectDir));
+  } catch {
+    line = '';
+  }
+  if (!line) return text;
+  const firstBreak = text.indexOf('\n');
+  return firstBreak < 0 ? `${text}\n${line}` : `${text.slice(0, firstBreak)}\n${line}${text.slice(firstBreak)}`;
+};
 const withPullNote = (text) => (pullNote ? `${pullNote}
 ${text}` : text);
 
@@ -101,9 +115,11 @@ if (checkDaily) {
       lastBriefingAt: state?.lastBriefingAt,
       handoffNote: handoffLine(latestHandoff(projectDir)),
     });
-    process.stdout.write(`${renderSessionStartOutput(withPullNote(withWorkMemos(continuation)))}\n`);
+    process.stdout.write(`${renderSessionStartOutput(withPullNote(withPendingLine(withWorkMemos(continuation))))}\n`);
     process.exit(0);
   }
+  // 여기까지 왔으면 오늘 첫 대화다(브리핑 기록은 끝에서 남긴다). 점검·동기화와 나란히 네이버 자동 수집을 뒤에서 띄운다(기다리지 않음, 2026-12-05).
+  if (!skipSync) startNaverAutoInBackground({projectDir});
 }
 
 // 오늘(KST) 아직 동기화하지 않았으면 하루 1회 먼저 동기화한다(2026-11-20 개정). 실패해도 대화 시작은 막지 않는다.
@@ -137,4 +153,4 @@ if (check?.briefing) {
 if (!skipSync || Boolean(process.env.BRIEFING_STATE_FILE)) {
   await recordBriefingDone({statePath});
 }
-process.stdout.write(`${renderSessionStartOutput(withPullNote(withWorkMemos(buildBriefingContext(check, nextActions, handoffLine(latestHandoff(projectDir))))))}\n`);
+process.stdout.write(`${renderSessionStartOutput(withPullNote(withPendingLine(withWorkMemos(buildBriefingContext(check, nextActions, handoffLine(latestHandoff(projectDir)))))))}\n`);

@@ -14,6 +14,22 @@ export const NOISE_TITLE_RE = /초등|초[1-6]|어린이|아이\s*영어|유아|
 
 const pick = (o, keys) => keys.map((k) => o?.[k]).find((v) => v != null && v !== '');
 
+// 다시 돌리면 될 수 있는 건너뜀(AI 분석 실패: 한도·시간 초과 등). 교육 영상 아님·광고·자막 없음은 다시 돌려도 같아 실패로 세지 않는다.
+const RETRYABLE_SKIP_RE = /^AI 분석 실패|^자막 받기 막힘/;
+
+/**
+ * 한 묶음 결과에서 다시 돌려야 할 영상을 센다(2026-12-05: 제미나이 한도로 18편 이상이 분석 실패했는데
+ * 묶음 실패로 안 세어 대표님 다운로드 파일 7개가 지워졌다. 대표님 규칙 "확인 후 옮겼으면 삭제").
+ */
+export function countRetryableSkips(skipped = []) {
+  return (skipped || []).filter((s) => RETRYABLE_SKIP_RE.test(String(s?.reason || ''))).length;
+}
+
+/** 파일을 지워도 되는가: 묶음이 멈추지 않았고, 다시 돌려야 할 영상도 없을 때만. */
+export function canDeleteDownloads({failedBatches = 0, retryableSkips = 0, keepFiles = false} = {}) {
+  return !keepFiles && failedBatches === 0 && retryableSkips === 0;
+}
+
 /** 칸 이름이 파일마다 달라도(link/url, performance_multiplier/multiplier/배수) 같은 모양으로 맞춘다. */
 export function normalizeVideo(v = {}) {
   const link = String(pick(v, ['link', 'url', '링크']) || '');
@@ -97,14 +113,17 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const {runPillar2Hub} = await import('./pillar2-competitor-hub.mjs');
   let saved = 0;
   let failedBatches = 0;
+  let retryableSkips = 0;
   for (const b of batches) {
     if (!b.picked.length) continue;
     const rawText = b.picked.map((v) => `${v.multiplier}배 https://www.youtube.com/watch?v=${v.videoId}`).join('\n');
     try {
       const res = await runPillar2Hub({keywords: b.query ? [b.query] : [], rawText, sourceTag: b.sourceTag, limit: b.picked.length, minOutlierRatio: 0});
       saved += res.analyzedCount || 0;
-      console.log(`  ${b.sourceTag}: 저장 ${res.analyzedCount} · 건너뜀 ${res.skipped.length}`);
-      for (const s of res.skipped) console.log(`    건너뜀 ${s.videoId}: ${s.reason}`);
+      const retry = countRetryableSkips(res.skipped);
+      retryableSkips += retry;
+      console.log(`  ${b.sourceTag}: 저장 ${res.analyzedCount} · 건너뜀 ${res.skipped.length}${retry ? ` (그중 다시 돌릴 분석 실패 ${retry})` : ''}`);
+      for (const s of res.skipped) console.log(`    건너뜀 ${s.videoId}: ${String(s.reason).split('\n')[0].slice(0, 200)}`);
     } catch (err) {
       failedBatches += 1;
       console.log(`  ${b.sourceTag}: 실패 — ${err.message}`);
@@ -112,10 +131,11 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   }
   console.log(`새로 저장 ${saved}편`);
   // 사용자 규칙(12/04): 확인 후 옮겼으면 파일 삭제. 한 묶음이라도 실패하면 다시 돌릴 수 있게 남긴다.
-  if (!keepFiles && failedBatches === 0) {
+  if (canDeleteDownloads({failedBatches, retryableSkips, keepFiles})) {
     for (const f of files) unlinkSync(path.join(dir, f));
     console.log(`다운로드 파일 ${files.length}개 삭제`);
-  } else {
-    console.log('실패한 묶음이 있어 다운로드 파일을 지우지 않았습니다.');
+  } else if (!keepFiles) {
+    // 다시 돌리면 이미 저장된 영상은 사전 검사에서 빠지고, 실패한 영상만 다시 분석된다.
+    console.log(`다시 돌려야 할 것이 있어 다운로드 파일을 지우지 않았습니다(묶음 실패 ${failedBatches} · 분석 실패 영상 ${retryableSkips}). 한도가 풀리면 다시 돌리세요.`);
   }
 }

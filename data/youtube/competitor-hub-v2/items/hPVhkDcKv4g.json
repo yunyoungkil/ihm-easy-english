@@ -1,0 +1,183 @@
+{
+  "videoId": "hPVhkDcKv4g",
+  "matchedKeyword": "",
+  "sourceTag": "조사탭-쇼츠-키워드",
+  "analysisModels": [
+    "gemini-4-hydrogen-high"
+  ],
+  "collectedVia": [
+    "인사이트 조사탭"
+  ],
+  "studioFoldsHint": 2,
+  "format": "쇼츠",
+  "title": "영어 소리 변화 훈련 (98) - 원어민 말이 안들리는 이유는 이것! #영어듣기 #영어소리변화훈련 #영어귀뚫기",
+  "channelId": "UCfQ_CincgqKEURr7mYUdvkw",
+  "channelTitle": "US English Talk",
+  "publishedAt": "2026-01-06T16:30:33Z",
+  "durationSec": 9,
+  "stats": {
+    "viewCount": 50520,
+    "likeCount": 586,
+    "commentCount": 6
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-05T07:37:46.372Z",
+    "outlierRatio": 2,
+    "ratioDenominator": 3904,
+    "ratioPeerCount": 23,
+    "ratioStatus": "ok",
+    "ratioReason": null,
+    "ratioSource": "유튜브 스튜디오",
+    "computedRatio": 12.94
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 3,
+    "keptCount": 3,
+    "droppedByRule": {
+      "ownerOrLink": 0,
+      "praiseOrEmoji": 0,
+      "commercialInquiry": 0,
+      "techComplaint": 0,
+      "tooShort": 0
+    }
+  },
+  "quoteVerification": {
+    "total": 22,
+    "verified": 22,
+    "dropped": 0,
+    "passRate": 100
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "연작 시리즈 넘버링((98))으로 전문성과 연속성을 부여하고, 학습자의 고질적 페인 포인트('원어민 말이 안들리는 이유')를 짚은 뒤 지시대명사('이것!')로 호기심 공백(Curiosity Gap)을 유발하는 문제-해답 암시형 후킹",
+        "why": "영어 단어를 알아도 들리지 않아 좌절하는 학습자의 자책감을 '소리 변화'라는 외부 원인으로 전환해 심리적 저항을 낮추고, 98회차까지 이어진 검증된 시리즈라는 신뢰감과 '이것'이 무엇인지 확인하고 싶은 정보 결핍 심리를 동시에 자극한다.",
+        "quote": "원어민 말이 안들리는 이유는 이것!"
+      },
+      "descriptionPattern": {
+        "structure": "도입 공감 및 원인 제시(단어는 아는데 안 들리는 이유=소리 변화) → 오늘의 핵심 표현 및 뉘앙스 해설(She’s out of my league.) → 강세와 리듬 규칙(내용어/기능어 구분) → 연음 및 플랩핑(Flapping) 원리 심화 해설 → 최종 청취 결과 요약([쉬즈 아러 마이 리:그]) → 검색 노출용 해시태그 묶음 순의 6단계 마이크로 강의형 구조",
+        "tags": [
+          "#영어발음교정",
+          "#영어리스닝",
+          "#영어청취",
+          "#영어듣기연습",
+          "#영어리스닝훈련",
+          "#영어회화",
+          "#실전영어",
+          "#미드영어",
+          "#넷플릭스영어",
+          "#미국식영어표현"
+        ],
+        "quote": "단어는 아는데, 영어! 왜 안들리지? 이유는 바로 소리 변화 때문입니다."
+      },
+      "synergy": "9초짜리 2배속 쇼츠로 빠르게 감각을 자극하고 제목의 '이것!'으로 궁금증을 열어둔 뒤, 설명란에 체계적인 강세·연음·플랩핑 이론과 한글 발음 변환을 배치해 반복 시청과 설명란 정독(체류 시간 증가)을 유도한다. 또한 제목과 설명란의 해시태그가 리스닝·발음·실전 미드 영어 키워드를 빈틈없이 분담해 쇼츠 알고리즘과 검색 유입을 함께 극대화한다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "별도의 인사나 서론 없이 핵심 영어 표현을 곧바로 제시하며 초반 시선을 끄는 직관적 훅",
+        "quote": "She's out of my league."
+      },
+      "curiosityOpenClose": {
+        "what": "자막 원문에는 뜻 풀이나 설명 없이 표현만 반복 제시되어, 의미나 쓰임에 대한 호기심을 자막 외 화면·연출에 맡기는 구조",
+        "quote": "She's out of my league."
+      },
+      "causality": {
+        "what": "서사적 인과 문장 대신 동일 문장의 연속 반복을 통해 청각적 익힘으로 이어지는 단순 반복 구조",
+        "quote": "She's out of my league. >> She's out of my league."
+      },
+      "openLoops": [
+        {
+          "what": "화자 전환 기호(>>)와 함께 문장이 이어지며 다음 발화·억양 확인을 유도하는 반복 루프(명시적 질문형 루프는 자막에 없음)",
+          "quote": "She's out of my league. >> She's out of my league."
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "어휘 변화는 없으나 화자 전환(>>) 단위로 반복되며 장면·화자별 발음과 억양의 변주를 형성",
+          "quote": "She's out of my league. >> She's out of my league. >> She's out of my league."
+        }
+      ],
+      "viewerActions": [
+        {
+          "what": "자막상 직접적인 구독·댓글·따라 말하기 요청 문구는 없으나, 동일 문장의 연속 제시를 통해 자연스러운 청취 및 쉐도잉을 유도",
+          "quote": "She's out of my league."
+        }
+      ],
+      "evidenceOrAnalogy": {
+        "what": "자막에 별도의 설명적 비유나 근거 문장은 없으며, 'out of my league'라는 관용적 비유 표현 자체를 반복 제시",
+        "quote": "She's out of my league."
+      },
+      "speechAndPacing": {
+        "what": "짧은 5단어 단문을 '>>' 구분자로 끊어 5회 연속 배치한 빠르고 리드미컬한 반복 호흡",
+        "quote": "She's out of my league. >> She's out of my league. >> She's out of my league. >> She's out of my league. >> She's out of my league."
+      },
+      "endingPayoff": {
+        "what": "별도의 마무리 멘트 없이 처음 제시한 핵심 표현을 마지막까지 동일하게 반복하며 각인시키고 종결",
+        "quote": "She's out of my league."
+      }
+    },
+    "comments": {
+      "resonated": [
+        {
+          "point": "표현의 의미를 한국어 관용어('넘사벽')로 직관적으로 연결해 이해·공감하려 함",
+          "quote": "그녀는 내게 넘사벽이야... ??"
+        },
+        {
+          "point": "영상의 핵심 영어 문장을 그대로 따라 적으며 학습 내용을 확인함",
+          "quote": "She is out of my league"
+        }
+      ],
+      "painPoints": [
+        {
+          "pain": "빠른 연음(She's out of my league) 청취가 불명확해 한국어 음차와 말줄임표로 더듬거리며 받아 적음",
+          "quote": "쉬 쟈러 / 마이 리..그....."
+        },
+        {
+          "pain": "해석('그녀는 내게 넘사벽이야')이 맞는지 확신하지 못해 의문을 남김",
+          "quote": "그녀는 내게 넘사벽이야... ??"
+        }
+      ],
+      "unanswered": [
+        {
+          "question": "'그녀는 내게 넘사벽이야'라는 해석이 맞는지 확인을 구하는 질문",
+          "quote": "그녀는 내게 넘사벽이야... ??"
+        }
+      ],
+      "rawVocabulary": [
+        {
+          "word": "넘사벽",
+          "quote": "그녀는 내게 넘사벽이야... ??"
+        },
+        {
+          "word": "쉬 쟈러 / 마이 리..그.....",
+          "quote": "쉬 쟈러 / 마이 리..그....."
+        },
+        {
+          "word": "She is out of my league",
+          "quote": "She is out of my league"
+        }
+      ],
+      "sceneToCommentLinks": [
+        {
+          "cause": "영상에서 다룬 'She is out of my league'의 원어민 발음 및 연음 구간(댓글 기반 추정, 영상 본문 미제공)",
+          "reaction": "들리는 발음을 한글 음차('쉬 쟈러 / 마이 리..그.....')로 받아 적으며 청취 시도를 남김",
+          "quote": "쉬 쟈러 / 마이 리..그....."
+        },
+        {
+          "cause": "영상에서 제시된 'She is out of my league' 표현 및 의미 맥락(댓글 기반 추정, 영상 본문 미제공)",
+          "reaction": "한국어 의역('넘사벽')을 떠올려 맞는지 확인 질문을 남김",
+          "quote": "그녀는 내게 넘사벽이야... ??"
+        },
+        {
+          "cause": "영상에서 제시된 핵심 문장 'She is out of my league'(댓글 기반 추정, 영상 본문 미제공)",
+          "reaction": "정확한 영어 원문 철자를 그대로 댓글로 복기함",
+          "quote": "She is out of my league"
+        }
+      ]
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-05T07:37:46.372Z"
+}

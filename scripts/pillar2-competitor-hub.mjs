@@ -3,14 +3,14 @@
 // - 공식 검색 + peer-ratio v2 배수 + 광고/협찬 2단 구분 + 댓글 5종 1차 기계 필터
 //   + 7영역 3덩어리 분할 분석(agy.exe) + 거짓 인용 자동 대조 직후 원본 즉시 폐기.
 
-import {execFile} from 'node:child_process';
+import {execFile, spawn} from 'node:child_process';
 import {existsSync, readdirSync, readFileSync} from 'node:fs';
 import {mkdir, mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {promisify} from 'node:util';
-import {resolveAgyExe, runGeminiCli} from './blog/write-tech-post.mjs';
+import {resolveAgyExe, resolveClaudeExe, runGeminiCli} from './blog/write-tech-post.mjs';
 import {computePeerRatio} from './peer-ratio.mjs';
 
 const execFileAsync = promisify(execFile);
@@ -22,6 +22,73 @@ export const AUDIENCE_NEEDS_REL = path.posix.join(HUB_DIR_REL, 'audience-needs.j
 // 2026-12-04 시험: Hydrogen Low 한 번 요청은 토큰 87% 절감했지만 댓글 항목이 62→15개로 줄어 사용자가 원래 방식 유지로 결정.
 // 남의 영상 자막·댓글은 무료 API(구글 학습 사용)로 보내지 않는다.
 export const ANALYSIS_MODELS = ['gemini-4-hydrogen-high', 'gemini-4-neon-high'];
+// 대표님 결정(12/04, 12/05 바로잡음): 제미나이 두 모델이 모두 한도에 걸리면 소네트 5.5 Low가 분석한다
+// ("설계가 아니라 분석이라 작은 모델로 해도 된다"). 12/04 "원래 하던 대로"는 Hydrogen Low 한 번 요청 시험을 접은 것이지 이 대체를 뺀 것이 아니었다.
+export const CLAUDE_FALLBACK_MODEL = 'claude-sonnet-5-5';
+export const CLAUDE_FALLBACK_EFFORT = 'low';
+const GEMINI_QUOTA_RE = /RESOURCE_EXHAUSTED|\b429\b|quota|rate.?limit|사용\s*한도/i;
+const CLAUDE_ANALYSIS_TIMEOUT_MS = 300_000; // allow-literal: 분석 한 덩어리 5분
+
+/** 제미나이 실패가 한도 때문이라 소네트로 넘길 일인가. */
+export function shouldFallbackToClaude(error = '') {
+  return GEMINI_QUOTA_RE.test(String(error));
+}
+
+/** 소네트 분석 실행 인자. 지시문은 표준 입력으로 넘긴다(명령줄 길이 제한). 쓰기만 허용하고 작업 폴더 밖은 못 쓴다. */
+export function buildClaudeAnalysisArgs() {
+  return [
+    '-p',
+    '--model', CLAUDE_FALLBACK_MODEL,
+    '--effort', CLAUDE_FALLBACK_EFFORT,
+    '--restricted',
+    '--tools', 'Write',
+    '--allowedTools', 'Write',
+    '--permission-mode', 'dontAsk',
+    '--permission-prompts', 'none',
+    '--output-format', 'json',
+    '--no-session-persistence',
+    '--strict-mcp-config',
+  ];
+}
+
+/** 소네트로 분석 한 덩어리를 돌려 결과 파일이 생겼는지 본다. 던지지 않는다. */
+export async function runClaudeAnalysisChunk({exe, prompt, cwd, expectedFilePath, timeoutMs = CLAUDE_ANALYSIS_TIMEOUT_MS, spawnImpl = spawn} = {}) {
+  if (!exe) return {ok: false, error: 'claude 실행 파일을 찾을 수 없습니다.'};
+  return new Promise((resolve) => {
+    let done = false;
+    let stderr = '';
+    let stdoutTail = '';
+    const finish = (r) => { if (done) return; done = true; clearTimeout(timer); resolve(r); };
+    const child = spawnImpl(exe, buildClaudeAnalysisArgs(), {cwd, stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true});
+    const timer = setTimeout(() => { try { child.kill('SIGTERM'); } catch { /* ignore */ } finish({ok: false, error: `소네트 분석 시간 초과(${timeoutMs}ms)`}); }, timeoutMs);
+    child.stdout?.on?.('data', (c) => { stdoutTail = (stdoutTail + String(c)).slice(-2000); });
+    child.stderr?.on?.('data', (c) => { stderr += String(c); });
+    child.on('error', (err) => finish({ok: false, error: `소네트 실행 오류: ${err.message}`}));
+    child.on('close', (code) => {
+      if (code !== 0) return finish({ok: false, error: `소네트 종료 코드 ${code}: ${(stderr.trim() || stdoutTail.trim()).slice(-300)}`});
+      if (expectedFilePath && !existsSync(expectedFilePath)) return finish({ok: false, error: `소네트가 결과 파일(${path.basename(expectedFilePath)})을 만들지 않음`});
+      finish({ok: true, model: `${CLAUDE_FALLBACK_MODEL}-${CLAUDE_FALLBACK_EFFORT}`});
+    });
+    try { child.stdin?.end?.(String(prompt || '')); } catch { /* 실행 오류에서 처리 */ }
+  });
+}
+
+/**
+ * 자막을 못 받은 이유. 유튜브가 이 PC의 요청을 잠시 막은 것(IpBlocked·요청 과다)은 영상 탓이 아니라
+ * 다시 돌리면 되는 일이라 '자막 받기 막힘'으로 따로 적는다(2026-12-05 실측: 하루 수집 뒤 저장됐던 영상도 IpBlocked).
+ */
+export function describeTranscriptSkip(error = '') {
+  const e = String(error || '');
+  if (/깨짐/.test(e)) return e;
+  if (/IpBlocked|RequestBlocked|blocking requests|Too Many Requests|\b429\b/i.test(e)) return '자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)';
+  return '자막 없음/추출 실패';
+}
+
+/** 모델이 코드 울타리를 붙여 저장해도 JSON으로 읽는다. */
+export function parseAnalysisJson(text = '') {
+  const s = String(text).trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
+  return JSON.parse(s);
+}
 const COMMENT_TARGET_MAX = 250; // allow-literal: 결정문 7번 인기순 200~300개 상한
 const SHORT_MAX_SECONDS = 180; // allow-literal: 유튜브 쇼츠 길이 기준(초)
 const QUOTE_MAX_CHARS = 160; // allow-literal: 짧은 인용 1~2줄 보존 상한
@@ -398,7 +465,7 @@ export function buildHubAnalysisPrompts({video = {}, transcriptText = '', keptCo
   return {pkgPrompt, narPrompt, cmtPrompt};
 }
 
-async function analyzeThreeChunks({video, transcriptText, keptComments, agyExe, tmpDir}) {
+async function analyzeThreeChunks({video, transcriptText, keptComments, agyExe, claudeExe, tmpDir}) {
   const pkgPath = path.join(tmpDir, 'packaging.json');
   const narPath = path.join(tmpDir, 'narration.json');
   const cmtPath = path.join(tmpDir, 'comments.json');
@@ -415,9 +482,14 @@ async function analyzeThreeChunks({video, transcriptText, keptComments, agyExe, 
       expectedFilePath: outPath,
       timeoutMs: 240_000,
     });
-    if (!res.ok) throw new Error(res.error);
-    usedModels.add(res.model);
-    return JSON.parse(await readFile(outPath, 'utf8'));
+    let result = res;
+    if (!res.ok && shouldFallbackToClaude(res.error) && claudeExe) {
+      const c = await runClaudeAnalysisChunk({exe: claudeExe, prompt, cwd: tmpDir, expectedFilePath: outPath});
+      result = c.ok ? c : {ok: false, error: `소네트 대체도 실패: ${c.error} (제미나이: ${String(res.error).slice(0, 120)})`};
+    }
+    if (!result.ok) throw new Error(result.error);
+    usedModels.add(result.model);
+    return parseAnalysisJson(await readFile(outPath, 'utf8'));
   };
 
   // 셋이 모두 끝날 때까지 기다린다. Promise.all은 하나가 실패하면 바로 돌아와서, 나머지 분석기가 임시 폴더를 쥔 채
@@ -786,6 +858,7 @@ export async function runPillar2Hub({
   if (!apiKey) throw new Error('.env에 YOUTUBE_API_KEY가 없습니다.');
   const agyExe = resolveAgyExe();
   if (!agyExe) throw new Error('agy.exe를 찾을 수 없습니다.');
+  const claudeExe = resolveClaudeExe(); // 제미나이 한도 때 소네트 대체용(없으면 대체 없이 건너뜀)
 
   const ledgerPath = path.join(projectDir, LEDGER_REL);
   const itemsDir = path.join(projectDir, ITEMS_DIR_REL);
@@ -980,7 +1053,7 @@ export async function runPillar2Hub({
 
     const subRes = await fetchTranscriptPy(cand.videoId);
     if (!subRes.ok || subRes.text.length < 40) {
-      skipped.push({videoId: cand.videoId, reason: /깨짐/.test(subRes.error || '') ? subRes.error : '자막 없음/추출 실패'});
+      skipped.push({videoId: cand.videoId, reason: describeTranscriptSkip(subRes.error)});
       continue;
     }
 
@@ -1034,6 +1107,7 @@ export async function runPillar2Hub({
           transcriptText: subRes.text,
           keptComments: kept,
           agyExe,
+          claudeExe,
           tmpDir,
         });
       } catch (err) {

@@ -215,3 +215,61 @@ test('수집 경로 표시: 조사탭·API·이관을 구분하고 여러 경로
 test('경쟁 영상 분석은 Hydrogen High 먼저, 막히면 Neon High(무료 API로 보내지 않음)', () => {
   assert.deepEqual(ANALYSIS_MODELS, ['gemini-4-hydrogen-high', 'gemini-4-neon-high']);
 });
+
+// 2026-12-05: 제미나이 두 모델이 모두 한도에 걸리면 소네트 5.5 Low가 분석(대표님 12/04 결정, 12/05 바로잡음)
+test('제미나이 한도 실패만 소네트 5.5 Low로 넘기고, 쓰기만 허용해 작업 폴더 밖은 못 쓴다', async () => {
+  const hub = await import('../pillar2-competitor-hub.mjs');
+  assert.equal(hub.shouldFallbackToClaude('agy(gemini-4-neon-high) 종료 코드 3: AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached."}'), true);
+  assert.equal(hub.shouldFallbackToClaude('agy 실행 파일을 찾을 수 없습니다.'), false);
+  assert.equal(hub.shouldFallbackToClaude('결과 파일(packaging.json)이 저장되지 않았습니다.'), false);
+  assert.equal(hub.CLAUDE_FALLBACK_MODEL, 'claude-sonnet-5-5');
+  assert.equal(hub.CLAUDE_FALLBACK_EFFORT, 'low');
+  const args = hub.buildClaudeAnalysisArgs();
+  assert.deepEqual(args.slice(args.indexOf('--model'), args.indexOf('--model') + 2), ['--model', 'claude-sonnet-5-5']);
+  assert.deepEqual(args.slice(args.indexOf('--effort'), args.indexOf('--effort') + 2), ['--effort', 'low']);
+  assert.ok(args.includes('--restricted'));
+  assert.equal(args[args.indexOf('--tools') + 1], 'Write');
+  assert.ok(!args.some((a) => /WebSearch|WebFetch|Bash/.test(a)));
+});
+
+test('소네트 분석 실행: 결과 파일이 생겨야 성공, 지시문은 표준 입력으로 넘김', async () => {
+  const {EventEmitter} = await import('node:events');
+  const {mkdtempSync, writeFileSync, rmSync} = await import('node:fs');
+  const os = await import('node:os');
+  const p = await import('node:path');
+  const hub = await import('../pillar2-competitor-hub.mjs');
+  const dir = mkdtempSync(p.join(os.tmpdir(), 'hub-claude-test-'));
+  const out = p.join(dir, 'packaging.json');
+  const fakeSpawn = (writeFile, code = 0) => () => {
+    const child = new EventEmitter();
+    child.stdout = new EventEmitter();
+    child.stderr = new EventEmitter();
+    child.kill = () => {};
+    child.stdin = {end: (text) => {
+      child.received = text;
+      setImmediate(() => { if (writeFile) writeFileSync(out, '```json\n{"ok":1}\n```'); child.emit('close', code); });
+    }};
+    return child;
+  };
+  try {
+    const okRes = await hub.runClaudeAnalysisChunk({exe: 'claude.exe', prompt: '분석해', cwd: dir, expectedFilePath: out, spawnImpl: fakeSpawn(true)});
+    assert.deepEqual(okRes, {ok: true, model: 'claude-sonnet-5-5-low'});
+    assert.deepEqual(hub.parseAnalysisJson('```json\n{"ok":1}\n```'), {ok: 1});
+    rmSync(out, {force: true});
+    const noFile = await hub.runClaudeAnalysisChunk({exe: 'claude.exe', prompt: 'x', cwd: dir, expectedFilePath: out, spawnImpl: fakeSpawn(false)});
+    assert.equal(noFile.ok, false);
+    const badExit = await hub.runClaudeAnalysisChunk({exe: 'claude.exe', prompt: 'x', cwd: dir, expectedFilePath: out, spawnImpl: fakeSpawn(false, 1)});
+    assert.match(badExit.error, /종료 코드 1/);
+    const noExe = await hub.runClaudeAnalysisChunk({exe: '', prompt: 'x', cwd: dir, expectedFilePath: out});
+    assert.equal(noExe.ok, false);
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
+});
+
+test('유튜브가 자막 요청을 막은 것은 "자막 없음"과 따로 적는다(다시 돌리면 되는 일)', async () => {
+  const {describeTranscriptSkip} = await import('../pillar2-competitor-hub.mjs');
+  assert.match(describeTranscriptSkip('IpBlocked Could not retrieve a transcript... YouTube is blocking requests from your IP'), /^자막 받기 막힘/);
+  assert.equal(describeTranscriptSkip('TranscriptsDisabled'), '자막 없음/추출 실패');
+  assert.equal(describeTranscriptSkip('자막 글자 깨짐 의심'), '자막 글자 깨짐 의심');
+});

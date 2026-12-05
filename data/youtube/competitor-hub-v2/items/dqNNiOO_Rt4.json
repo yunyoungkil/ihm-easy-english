@@ -1,0 +1,168 @@
+{
+  "videoId": "dqNNiOO_Rt4",
+  "matchedKeyword": "",
+  "sourceTag": "조사탭-쇼츠-키워드",
+  "analysisModels": [
+    "gemini-4-hydrogen-high"
+  ],
+  "collectedVia": [
+    "인사이트 조사탭"
+  ],
+  "studioFoldsHint": 34,
+  "format": "쇼츠",
+  "title": "집에서 미국 발음 들리면 생기는 일",
+  "channelId": "UCMoL_FElW_wVazm5rRa4GUQ",
+  "channelTitle": "더잉클 the.eng.club_",
+  "publishedAt": "2026-01-07T11:01:15Z",
+  "durationSec": 21,
+  "stats": {
+    "viewCount": 42334,
+    "likeCount": 373,
+    "commentCount": 4
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-05T07:37:46.372Z",
+    "outlierRatio": 34,
+    "ratioDenominator": 1934,
+    "ratioPeerCount": 18,
+    "ratioStatus": "ok",
+    "ratioReason": null,
+    "ratioSource": "유튜브 스튜디오",
+    "computedRatio": 21.89
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 4,
+    "keptCount": 2,
+    "droppedByRule": {
+      "ownerOrLink": 0,
+      "praiseOrEmoji": 0,
+      "commercialInquiry": 0,
+      "techComplaint": 0,
+      "tooShort": 2
+    }
+  },
+  "quoteVerification": {
+    "total": 19,
+    "verified": 19,
+    "dropped": 0,
+    "passRate": 100
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "일상 공간과 이질적 요소의 결합 + 결말 생략형 호기심 훅('~하면 생기는 일')",
+        "why": "'집'이라는 친숙한 생활 공간에서 '미국 발음'이 들리는 의외의 상황을 제시하고 결과는 비워 둠으로써 정보 격차(Information Gap)를 만들고, 딱딱한 학습 영상이 아닌 흥미로운 에피소드·리액션을 기대하게 해 21초 쇼츠의 클릭과 초기 시청을 유도한다.",
+        "quote": "집에서 미국 발음 들리면 생기는 일"
+      },
+      "descriptionPattern": {
+        "structure": "① 인기 주제('억양 관련 콘텐츠 릴레이') 언급으로 시리즈 맥락 제시 → ② '미국 발음 vs 영국 발음' 양자택일 질문으로 댓글 참여 유도 → ③ 타임스탬프(t=15s) 포함 풀영상 링크로 롱폼 전환 → ④ 멤버십 가입 안내 및 링크 배치 → ⑤ 채널명·학습 주제·쇼츠 포맷·한영 병기 해시태그 10개 정리",
+        "tags": [
+          "#그릿영어",
+          "#gritenglish",
+          "#영어표현",
+          "#englishexpression",
+          "#1분영어",
+          "#1minutesenglish",
+          "#리얼영어",
+          "#realenglish",
+          "#영어인터뷰",
+          "#englishinterview"
+        ],
+        "quote": "여러분은 미국 발음 vs 영국 발음 어떤 발음을 더 선호하시나요?"
+      },
+      "synergy": "제목에서 '집에서 미국 발음 들리면 생기는 일'이라는 상황극형 호기심 훅으로 21초 쇼츠 유입을 극대화(34배)한 뒤, 설명란에서 '억양 관련 콘텐츠 릴레이' 맥락과 '미국 발음 vs 영국 발음' 비교 질문을 제시해 댓글 토론과 타임스탬프가 찍힌 풀영상 시청으로 자연스럽게 이어지게 만든다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "초반부터 엄마와 남편(아빠) 중 아이들이 누구의 억양을 닮아가고 있는지 묻는 양자택일 질문으로 흥미를 즉각 유발함",
+        "quote": "Is uh is your kids getting your accent or are they getting your husband's accent?"
+      },
+      "curiosityOpenClose": {
+        "what": "아이가 오랫동안 엄마의 억양을 따라 했다는 배경으로 기대감을 만든 뒤, 어느 날 갑자기 다른 억양으로 말하기 시작한 반전 일화로 호기심을 해소함",
+        "quote": "Well, Hazel had my accent for a really long time and would say things like water which I was really proud of and >> and then the other day she goes, \"Can I have"
+      },
+      "causality": {
+        "what": "아이가 오랫동안 엄마의 억양으로 'water' 같은 단어를 발음했기 때문에 엄마가 매우 자랑스러워했다는 원인과 감정 결과의 연결",
+        "quote": "Hazel had my accent for a really long time and would say things like water which I was really proud of"
+      },
+      "openLoops": [
+        {
+          "what": "아이들이 두 부모 중 어느 쪽 억양을 갖게 되는지 묻는 오프닝 질문으로 결말에 대한 궁금증을 형성함",
+          "quote": "Is uh is your kids getting your accent or are they getting your husband's accent?"
+        },
+        {
+          "what": "엄마 억양을 유지하던 흐름 뒤에 '그러던 어느 날'을 배치해 뒤이어 나올 발음 변화의 순간을 기대하게 함",
+          "quote": "and >> and then the other day she goes, \"Can I have some water?\""
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "지속적인 과거 상태 설명에서 특정 시점('the other day')과 직접 인용 대사, 웃음으로 장면과 말투를 급전환함",
+          "quote": "and >> and then the other day she goes, \"Can I have some water?\" [laughter]"
+        },
+        {
+          "what": "서술형 나레이션에서 엄마와 아이의 짧은 1인칭 대화 티키타카('It's water.' / 'No, it's water.')로 변주를 줌",
+          "quote": "And I went, \"It's water.\" And she was like, \"No, it's water.\" [laughter]"
+        }
+      ],
+      "viewerActions": [],
+      "evidenceOrAnalogy": {
+        "what": "추상적인 억양 차이를 설명하는 대신 실제 단어('water') 발음과 모녀의 대화 재연을 구체적 사례이자 증거로 제시함",
+        "quote": "would say things like water which I was really proud of and >> and then the other day she goes, \"Can I have some water?\""
+      },
+      "speechAndPacing": {
+        "what": "구어체 인용 표지('went', 'was like'), 짧은 직설 대사의 빠른 주고받기, 웃음('[laughter]')과 짧은 감탄('I know.')이 경쾌한 대화 리듬을 형성함",
+        "quote": "And I went, \"It's water.\" And she was like, \"No, it's water.\" [laughter] I know."
+      },
+      "endingPayoff": {
+        "what": "엄마의 정정에 아이가 굴하지 않고 바뀐 억양을 고수하는 귀여운 대립과 웃음, 'I know.'라는 공감으로 앞선 질문을 유쾌하게 회수하며 마무리함",
+        "quote": "And I went, \"It's water.\" And she was like, \"No, it's water.\" [laughter] I know."
+      }
+    },
+    "comments": {
+      "resonated": [
+        {
+          "point": "영상 내용에 100% 공감하며 웃음으로 호응함",
+          "quote": "💯. Lol. Anglish"
+        }
+      ],
+      "painPoints": [
+        {
+          "pain": "억양(accent)에 대한 지나친 집착에 대한 문제의식·반감",
+          "quote": "What an obsession with the accent!"
+        }
+      ],
+      "unanswered": [],
+      "rawVocabulary": [
+        {
+          "word": "Anglish",
+          "quote": "💯. Lol. Anglish"
+        },
+        {
+          "word": "Lol",
+          "quote": "💯. Lol. Anglish"
+        },
+        {
+          "word": "obsession with the accent",
+          "quote": "What an obsession with the accent!"
+        }
+      ],
+      "sceneToCommentLinks": [
+        {
+          "cause": "영상에서 억양(accent)을 중심 소재로 다루거나 강조한 내용",
+          "reaction": "억양에 대한 집착이 과하다고 비판적·감탄조로 반응함",
+          "quote": "What an obsession with the accent!"
+        },
+        {
+          "cause": "영상에서 영어 발음·억양 또는 관련 표현을 유머러스하게 짚은 대목",
+          "reaction": "강한 공감(💯)과 웃음(Lol)을 표하며 'Anglish'라는 표현으로 호응함",
+          "quote": "💯. Lol. Anglish"
+        }
+      ]
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-05T07:37:46.372Z"
+}

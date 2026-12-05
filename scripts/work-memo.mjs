@@ -3,6 +3,7 @@
 //          npm run memo -- route <id> --route=now|discussion|decision [--moved-to=<논의 id>]
 //          (add 에 --route=... --comment="AI 첫 코멘트" 도 쓸 수 있다)
 //          npm run memo -- comment <id> --text="..." [--by=AI]   (지금 할 일 todo-·아이디어 idea- 열쇠에 처음 달 때는 --title="줄 제목")
+//          npm run memo -- discuss <논의 id> --text="..." [--key=_전체|proposal.2] [--target="그 문장"] [--by=AI]   (논의 과정 코멘트, 12/05)
 // 쓰는 법: npm run memo -- add --kind=bug --title="..." --detail="..." [--stage=Y1,S_REVIEW] [--source="..."]
 //          npm run memo -- done <id> --evidence="..."
 //          npm run memo -- list [--all] | brief | brief --hook
@@ -287,6 +288,82 @@ export function addWorkMemoComment(store, id, {text, by = 'AI', now, title} = {}
   return {...store, items};
 }
 
+// ---- 논의 과정 코멘트 (2026-12-05 대표님: 메모함과 같은 방식이어야 대표님·클로드·제미나이가 한 곳에서 맥락을 안다) ----
+// discussions.json 각 논의의 comments = { [줄 열쇠]: {targetText, comments: [{text, by, at, editedAt?}]} }.
+// 줄 열쇠는 'summary'·'proposal.2'처럼 논의 화면의 문장 자리, 논의 전체에 다는 말은 DISCUSSION_WHOLE_KEY.
+// 12/05 전 옛 모양 {text, targetText, updatedAt}(대표님 글 하나)은 legacy로 읽고, 답할 목록에는 넣지 않는다(이미 처리된 옛 논의).
+export const DISCUSSION_WHOLE_KEY = '_전체';
+export const DISCUSSIONS_REL = 'knowledge/workflow-map/discussions.json';
+
+export function discussionThreadOf(entry) {
+  if (Array.isArray(entry?.comments)) return entry.comments;
+  if (entry && typeof entry.text === 'string' && entry.text.trim()) return [{text: entry.text, by: '대표님', at: entry.updatedAt || '', legacy: true}];
+  return [];
+}
+
+/** 화면에 넘길 논의 코멘트: 줄마다 {targetText, comments(잠금 표시 포함)}. 반영 끝난 논의는 대표님 글도 고칠 수 없다. */
+export function discussionThreadsForView(discussion) {
+  const closed = discussion?.status === 'applied';
+  return Object.fromEntries(Object.entries(discussion?.comments || {}).map(([key, entry]) => {
+    const thread = discussionThreadOf(entry);
+    return [key, {targetText: entry?.targetText || '', comments: withCommentLocks(thread, {closed}).map((c) => (c.legacy && c.by === '대표님' ? {...c, lock: c.lock || '12/05 전 옛 코멘트라 고칠 수 없습니다. 새 코멘트를 달아 주세요.'} : c))}];
+  }));
+}
+
+/**
+ * 논의 줄에 코멘트를 달거나(index 없음) 대표님 글을 고친다(index·at 있음). by='AI'는 언제든 먼저 달 수 있다(대화 결론 남기기).
+ * 돌려주는 값: {status: 200, discussions, discussion, comments} 또는 {status, error}
+ */
+export function applyDiscussionComment(discussions, body, {now, by = '대표님'} = {}) {
+  const id = String(body?.discussionId ?? '').trim();
+  const key = String(body?.targetKey ?? '').trim() || DISCUSSION_WHOLE_KEY;
+  const text = String(body?.text ?? body?.comment ?? '').trim();
+  if (!id || !text) return {status: 400, error: '논의 번호(discussionId)와 코멘트(text)가 필요합니다.'};
+  if (!COMMENT_AUTHORS.includes(by)) return {status: 400, error: `코멘트를 단 사람은 ${COMMENT_AUTHORS.join(' / ')} 중 하나여야 합니다.`};
+  const list = Array.isArray(discussions) ? discussions : [];
+  const target = list.find((d) => d?.id === id);
+  if (!target) return {status: 404, error: '해당 논의 안건을 찾지 못했습니다.'};
+  const prev = target.comments?.[key];
+  const thread = discussionThreadOf(prev);
+  const closed = target.status === 'applied';
+  let next;
+  if (by === '대표님') {
+    if (body.index !== undefined && body.index !== null && thread[Number(body.index)]?.legacy) return {status: 409, error: '12/05 전 옛 코멘트라 고칠 수 없습니다. 새 코멘트를 달아 주세요.'};
+    const edited = editComments(thread, text, body, {closed, now});
+    if (edited.error) return edited;
+    next = edited.next;
+  } else {
+    next = [...thread, {text, by, at: kstIso(now)}];
+  }
+  const targetText = String(body?.targetText ?? prev?.targetText ?? (key === DISCUSSION_WHOLE_KEY ? '논의 전체' : '')).slice(0, 300); // allow-literal: 화면에 보일 원문 길이
+  const discussion = {...target, comments: {...(target.comments || {}), [key]: {targetText, comments: next}}};
+  return {status: 200, discussions: list.map((d) => (d?.id === id ? discussion : d)), discussion, comments: discussionThreadsForView(discussion)[key].comments};
+}
+
+/** AI가 아직 답하지 않은 논의 코멘트(옛 모양 제외): [{id, title, key, targetText}] */
+export function unansweredDiscussionComments(discussions) {
+  const out = [];
+  for (const d of Array.isArray(discussions) ? discussions : []) {
+    for (const [key, entry] of Object.entries(d?.comments || {})) {
+      const thread = discussionThreadOf(entry);
+      const last = thread.at(-1);
+      if (last && last.by === '대표님' && !last.legacy) out.push({id: d.id, title: d.title, key, targetText: entry?.targetText || ''});
+    }
+  }
+  return out;
+}
+
+export function loadDiscussions(projectDir) {
+  const file = join(projectDir, ...DISCUSSIONS_REL.split('/'));
+  if (!existsSync(file)) return [];
+  const parsed = JSON.parse(readFileSync(file, 'utf8').replace(/^﻿/, ''));
+  return Array.isArray(parsed) ? parsed : [];
+}
+
+export function saveDiscussions(projectDir, discussions) {
+  writeFileSync(join(projectDir, ...DISCUSSIONS_REL.split('/')), JSON.stringify(discussions, null, 2) + '\n', 'utf8');
+}
+
 /** 열린 메모를 종류별로 센다. 모르는 종류는 세지 않는다. */
 export function summarizeWorkMemos(store) {
   const counts = Object.fromEntries(KIND_ORDER.map((k) => [k, 0]));
@@ -322,23 +399,25 @@ export function workMemoLine(item, {codeOf = (id) => id} = {}) {
 }
 
 /** 대화 시작·이어 가기 때 보여 줄 짧은 목록. 열린 것이 없으면 ''. */
-export function renderWorkMemoBrief(store, {max = 8} = {}) { // allow-literal: 한 번에 보여 줄 메모 수
+export function renderWorkMemoBrief(store, {max = 8, discussions = []} = {}) { // allow-literal: 한 번에 보여 줄 메모 수
   const open = openWorkMemos(store);
   const ideas = unansweredExtras(store);
-  if (!open.length && !ideas.length) return '';
+  const disc = unansweredDiscussionComments(discussions);
+  if (!open.length && !ideas.length && !disc.length) return '';
   const counts = summarizeWorkMemos(store);
-  const unanswered = countUnanswered(store) + ideas.length;
+  const unanswered = countUnanswered(store) + ideas.length + disc.length;
   const head = `열린 메모: ${KIND_ORDER.map((k) => `${WORK_MEMO_KINDS[k].icon} ${WORK_MEMO_KINDS[k].label} ${counts[k]}`).join(' · ')}${unanswered ? ` · 💬 답할 코멘트 ${unanswered}` : ''}`;
   // 대표님 코멘트에 답하지 않은 것을 먼저 보여 줘서 줄 수 제한에 잘리지 않게 한다.
   const sorted = [...open].sort((a, b) => (needsAnswer(b) - needsAnswer(a)) || (KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind)));
-  const lines = [...ideas.map(([key, v, label]) => `${label} ${v.title} (${key})${NEEDS_ANSWER_MARK}`), ...sorted.slice(0, max).map((it) => workMemoLine(it))];
+  const discLines = disc.map((x) => `🗂️ [논의] ${String(x.title).slice(0, 60)} — ${x.key === DISCUSSION_WHOLE_KEY ? '논의 전체' : String(x.targetText || x.key).slice(0, 40)} (npm run memo -- discuss ${x.id} --key=${x.key})${NEEDS_ANSWER_MARK}`); // allow-literal: 한 줄 길이
+  const lines = [...discLines, ...ideas.map(([key, v, label]) => `${label} ${v.title} (${key})${NEEDS_ANSWER_MARK}`), ...sorted.slice(0, max).map((it) => workMemoLine(it))];
   if (open.length > max) lines.push(`… 그 밖에 ${open.length - max}개 (npm run memo -- list 로 전체 보기)`);
   return [head, ...lines].join('\n');
 }
 
 /** 대화 시작 때 앞에 붙일 안내문. 열린 것이 없으면 ''. */
-export function renderWorkMemoSection(store, {max = 8} = {}) { // allow-literal: 한 번에 보여 줄 메모 수
-  const brief = renderWorkMemoBrief(store, {max});
+export function renderWorkMemoSection(store, {max = 8, discussions = []} = {}) { // allow-literal: 한 번에 보여 줄 메모 수
+  const brief = renderWorkMemoBrief(store, {max, discussions});
   if (!brief) return '';
   return `[놓치기 쉬운 일 메모장 — 대화를 이어 가기 전에 먼저 알린다. 끝난 일은 근거를 적고 닫는다: npm run memo -- done <id> --evidence="..."]\n${brief}`;
 }
@@ -401,6 +480,19 @@ function runCli(argv) {
     console.log(`코멘트를 달았습니다: ${rest[0]}`);
     return;
   }
+  if (cmd === 'discuss') {
+    // 논의 과정 코멘트(2026-12-05): 대화에서 정한 것·답을 그 논의(또는 그 문장)에 남긴다.
+    const out = applyDiscussionComment(loadDiscussions(projectDir), {
+      discussionId: rest[0],
+      targetKey: typeof flags.key === 'string' ? flags.key : DISCUSSION_WHOLE_KEY,
+      targetText: typeof flags.target === 'string' ? flags.target : undefined,
+      text: flags.text === true ? '' : flags.text,
+    }, {now: new Date(), by: typeof flags.by === 'string' ? flags.by : 'AI'});
+    if (out.status !== 200) throw new Error(out.error);
+    saveDiscussions(projectDir, out.discussions);
+    console.log(`논의 코멘트를 달았습니다: ${rest[0]} · ${typeof flags.key === 'string' ? flags.key : DISCUSSION_WHOLE_KEY} (지도는 npm run workflow-map으로 다시 만든다)`);
+    return;
+  }
   if (cmd === 'list') {
     const items = flags.all ? store.items : openWorkMemos(store);
     if (!items.length) console.log('열린 메모가 없습니다.');
@@ -409,10 +501,10 @@ function runCli(argv) {
   }
   if (cmd === 'brief') {
     if (flags.hook) {
-      console.log(renderWorkMemoHook(store));
+      console.log(renderWorkMemoHook(store, {discussions: loadDiscussions(projectDir)}));
       return;
     }
-    console.log(renderWorkMemoBrief(store) || '열린 메모가 없습니다.');
+    console.log(renderWorkMemoBrief(store, {discussions: loadDiscussions(projectDir)}) || '열린 메모가 없습니다.');
     return;
   }
   console.log('쓰는 법: add --kind=bug|feature|test --title="..." --detail="..."  [--stage=Y1,S_REVIEW] [--source=...] / route <id> --route=now|discussion|decision [--moved-to=<논의 id>] / comment <id> --text="..." [--by=AI] / done <id> --evidence="..." / list [--all] / brief [--hook]');

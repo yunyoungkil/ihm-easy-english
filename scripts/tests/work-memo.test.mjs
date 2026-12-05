@@ -7,6 +7,10 @@ import {fileURLToPath} from 'node:url';
 import {
   addWorkMemo,
   addWorkMemoComment,
+  applyDiscussionComment,
+  discussionThreadsForView,
+  renderWorkMemoBrief as renderBriefWithDiscussions,
+  unansweredDiscussionComments,
   applyOwnerComment,
   commentLockReason,
   ideaKeyOf,
@@ -335,4 +339,35 @@ test('AI가 먼저 다는 코멘트: 대표님 코멘트가 없는 지금 할 �
   const idea = addWorkMemoComment(store, 'idea-2026-12-05-abcdef0123', {text: '메모', by: 'AI', now: NOW, title: '아이디어 한 줄'});
   assert.equal(idea.ideaComments['idea-2026-12-05-abcdef0123'].comments.length, 1);
   assert.throws(() => addWorkMemoComment(store, 'bug-없음', {text: 'x', by: 'AI', now: NOW, title: 't'}), /찾지 못했습니다/);
+});
+
+test('논의 과정 코멘트: 메모함과 같이 줄마다 쌓이고, 답 전엔 고치고, AI가 먼저 달 수 있고, 답할 것은 브리핑에 뜬다', () => {
+  const discussions = [
+    {id: 'd-open', title: '열린 논의', status: 'discussing', comments: {}},
+    {id: 'd-old', title: '옛 논의', status: 'applied', comments: {'proposal.1': {text: '옛 대표님 글', targetText: '옛 문장', updatedAt: '2026-12-02T00:00:00Z'}}},
+  ];
+  // 옛 모양은 대표님 글 하나로 읽고, 고칠 수 없고, 답할 목록에도 안 뜬다
+  const oldView = discussionThreadsForView(discussions[1])['proposal.1'];
+  assert.equal(oldView.comments[0].by, '대표님');
+  assert.ok(oldView.comments[0].lock);
+  assert.deepEqual(unansweredDiscussionComments(discussions), []);
+  // 대표님 코멘트 → 답할 목록 · 브리핑
+  let out = applyDiscussionComment(discussions, {discussionId: 'd-open', targetKey: 'proposal.0', targetText: '첫 제안', text: '이건 어떻게?'}, {now: NOW});
+  assert.equal(out.status, 200);
+  assert.equal(unansweredDiscussionComments(out.discussions)[0].key, 'proposal.0');
+  assert.match(renderBriefWithDiscussions({version: 1, items: []}, {discussions: out.discussions}), /\[논의\] 열린 논의/);
+  // 답 전에는 고칠 수 있다
+  const at = out.comments[0].at;
+  out = applyDiscussionComment(out.discussions, {discussionId: 'd-open', targetKey: 'proposal.0', text: '이건 왜?', index: 0, at}, {now: NOW});
+  assert.equal(out.comments[0].text, '이건 왜?');
+  // AI가 답하면 잠기고 답할 목록에서 빠진다
+  out = applyDiscussionComment(out.discussions, {discussionId: 'd-open', targetKey: 'proposal.0', text: '이유는 이렇습니다'}, {now: NOW, by: 'AI'});
+  assert.ok(out.comments[0].lock);
+  assert.deepEqual(unansweredDiscussionComments(out.discussions), []);
+  const locked = applyDiscussionComment(out.discussions, {discussionId: 'd-open', targetKey: 'proposal.0', text: '바꿈', index: 0, at: out.comments[0].at}, {now: NOW});
+  assert.equal(locked.status, 409);
+  // AI가 논의 전체에 먼저 대화 결론을 남길 수 있다(줄 열쇠 없으면 전체)
+  const whole = applyDiscussionComment(out.discussions, {discussionId: 'd-open', text: '대화 결론'}, {now: NOW, by: 'AI'});
+  assert.equal(whole.discussion.comments._전체.targetText, '논의 전체');
+  assert.equal(applyDiscussionComment(out.discussions, {discussionId: '없음', text: 'x'}, {now: NOW}).status, 404);
 });

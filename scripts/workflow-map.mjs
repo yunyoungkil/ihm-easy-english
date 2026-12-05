@@ -14,7 +14,7 @@ import {COUNTRIES_REFRESH_DAYS} from './audience-countries.mjs';
 import {LIMITS, PILLAR2_FRESH_DAYS, loadLoopHealth, scanCodebaseHygiene} from './loop-health.mjs';
 import {SHARED_LOOP_REPORT, readLatestLoopReport} from './loop-report.mjs';
 import {WORKFLOW_MAP_OUTPUT_FILES} from './workflow-map-outputs.mjs';
-import {NEEDS_ANSWER_MARK, WORK_MEMO_KINDS, WORK_MEMO_ROUTES, commentsOf, ideaKeyOf, todoKeyOf, withCommentLocks, parseIdeaMemo, loadWorkMemos, memoBadgeText, needsAnswer, openMemosByStage, openWorkMemos, summarizeWorkMemos} from './work-memo.mjs';
+import {DISCUSSION_WHOLE_KEY, NEEDS_ANSWER_MARK, WORK_MEMO_KINDS, WORK_MEMO_ROUTES, commentsOf, discussionThreadsForView, unansweredDiscussionComments, ideaKeyOf, todoKeyOf, withCommentLocks, parseIdeaMemo, loadWorkMemos, memoBadgeText, needsAnswer, openMemosByStage, openWorkMemos, summarizeWorkMemos} from './work-memo.mjs';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const HOUR_MS = 60 * 60 * 1000;
@@ -2329,6 +2329,13 @@ export function renderAiSummary(state) {
     lines.push('- 없음');
   }
   lines.push('');
+  // 논의 과정 코멘트 중 AI가 아직 답하지 않은 것(2026-12-05): 클로드·제미나이가 대화를 다시 찾지 않고 여기서 바로 본다.
+  const discWaiting = unansweredDiscussionComments(state.discussions);
+  lines.push(`## 논의 과정 · AI가 답할 대표님 코멘트 (${discWaiting.length})`, '');
+  lines.push(`> 답은 ${code('npm run memo -- discuss <논의 id> --key=<줄 열쇠> --text="..."')}로 같은 줄에 단다. 대화에서 정한 것도 그 논의에 ${code(`--key=${DISCUSSION_WHOLE_KEY}`)}로 남긴다.`);
+  if (!discWaiting.length) lines.push('- 없음');
+  for (const x of discWaiting) lines.push(`- ${x.title} (${code(x.id)}) · 줄 ${code(x.key)}: ${String(x.targetText || '').slice(0, 80)}`); // allow-literal: 한 줄 길이
+  lines.push('');
 
   // 단계 주소는 아래 제목(### Y3-검수)과 같은 이름으로 쓴다 — 찾기(grep)가 바로 맞게
   const codeOf = (id) => stageById.get(id)?.code || id;
@@ -3289,7 +3296,7 @@ export function renderViewerHtml(state) {
       proposal: d.proposal || [],
       tradeoffs: d.tradeoffs || [],
       relatedFiles: d.relatedFiles || [],
-      comments: d.comments && typeof d.comments === 'object' ? d.comments : {},
+      comments: discussionThreadsForView(d), // 줄마다 {targetText, comments[]}: 메모함과 같은 방식(2026-12-05)
       linkItems: Array.isArray(d.linkItems) ? d.linkItems : [],
       suggestedLinks: Array.isArray(d.suggestedLinks) ? d.suggestedLinks : [],
     })),
@@ -4201,26 +4208,47 @@ ${mindmapBody}
         return esc(s);
       };
 
-      const saveCommentApi = async (cur, key, targetText, commentVal) => {
+      // 논의 코멘트는 메모함과 같은 방식(2026-12-05 대표님): 줄마다 대표님·AI 글이 쌓이고, AI가 답하기 전 대표님 글만 고친다.
+      const DISC_WHOLE_KEY = ${JSON.stringify(DISCUSSION_WHOLE_KEY)};
+      let editingIndex = null; // 고치는 중인 코멘트 번호(한 번에 하나)
+      const discThread = (cur, key) => { const t = (cur.comments || {})[key]; return t && Array.isArray(t.comments) ? t.comments : []; };
+      const discNeedsAnswer = (list) => list.length > 0 && list[list.length - 1].by === '대표님' && !list[list.length - 1].legacy;
+      const saveCommentApi = async (cur, key, targetText, text, index, at) => {
         if (location.protocol === 'file:') {
           alert('저장은 대시보드 서버(http://localhost:3001/workflow-map)에서 열 때 작동합니다.');
           return;
         }
+        if (!String(text || '').trim()) { alert('코멘트를 먼저 적어 주세요.'); return; }
         try {
+          const payload = {discussionId: cur.id, targetKey: key, targetText, text};
+          if (index !== undefined && index !== null) { payload.index = index; payload.at = at; }
           const res = await fetch('/api/workflow-map/comment', {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
-            body: JSON.stringify({discussionId: cur.id, targetKey: key, targetText, comment: commentVal}),
+            body: JSON.stringify(payload),
           });
           const out = await parseJsonResponse(res);
           if (!res.ok) { alert(out.error || '저장 실패'); return; }
-          cur.comments = (out.discussion && out.discussion.comments) || {};
-          editingKey = null;
+          cur.comments = out.threads || cur.comments;
+          editingIndex = null;
           render();
         } catch (err) {
           alert('저장 오류: ' + err.message);
         }
       };
+      const discThreadHtml = (list) => list.map((c, i) => {
+        const mine = c.by === '대표님';
+        if (editingIndex === i) {
+          return '<div class="memo-cmt owner"><textarea id="cmt-edit-input">' + esc(c.text) + '</textarea>'
+            + '<div class="cmt-actions"><button class="btn-light active" id="cmt-edit-save" data-i="' + i + '">저장</button><button class="btn-light" id="cmt-edit-cancel">취소</button></div></div>';
+        }
+        return '<div class="memo-cmt ' + (mine ? 'owner' : 'ai') + '">'
+          + '<div class="memo-cmt-head">' + esc(c.by) + ' · ' + esc(String(c.at || '').slice(0, 16).replace('T', ' ')) + (c.editedAt ? ' · 고침' : '') + '</div>'
+          + '<div class="memo-cmt-body">' + esc(c.text) + '</div>'
+          + (mine && !c.lock ? '<button class="btn-light" style="margin-top:4px;" data-dcmt-edit="' + i + '">✏️ 수정</button>' : '')
+          + (mine && c.lock ? '<div class="df-sub">🔒 ' + esc(c.lock) + '</div>' : '')
+          + '</div>';
+      }).join('');
 
       const applyDiscussionApi = async (cur, nextStatus) => {
         if (location.protocol === 'file:') {
@@ -4242,24 +4270,26 @@ ${mindmapBody}
       };
 
       const renderCommentable = (cur, key, rawText, displayHtml, wrapStyle = '') => {
-        const comments = cur.comments || {};
-        const saved = comments[key];
-        const hasCmt = Boolean(saved && saved.text);
+        const list = discThread(cur, key);
+        const n = list.length;
         const isEditing = editingKey === key;
         let html = '<div class="cmt-row"' + (wrapStyle ? ' style="' + wrapStyle + '"' : '') + '>'
-          + '<button class="cmt-btn' + (hasCmt ? ' has-cmt' : '') + '" data-cmt-key="' + esc(key) + '" data-cmt-text="' + esc(rawText) + '" title="눌러서 내 코멘트 달기">💬</button>'
+          + '<button class="cmt-btn' + (n ? ' has-cmt' : '') + '" data-cmt-key="' + esc(key) + '" data-cmt-text="' + esc(rawText) + '" title="눌러서 코멘트 보기·달기">💬' + (n ? ' ' + n : '') + '</button>'
           + '<div class="cmt-text" data-cmt-key="' + esc(key) + '" data-cmt-text="' + esc(rawText) + '">' + displayHtml + '</div>'
           + '</div>';
         if (isEditing) {
           html += '<div class="cmt-editor" data-editor-key="' + esc(key) + '">'
-            + '<textarea id="cmt-input" placeholder="이 문장에 대한 생각이나 지시를 적어 주세요 (Ctrl+Enter 저장)">' + esc(hasCmt ? saved.text : '') + '</textarea>'
+            + discThreadHtml(list)
+            + '<textarea id="cmt-input" placeholder="이 문장에 대한 생각이나 지시를 적어 주세요 (Ctrl+Enter 저장)"></textarea>'
             + '<div class="cmt-actions">'
-            + '<button class="btn-light active" id="cmt-save">저장</button>'
-            + '<button class="btn-light" id="cmt-cancel">취소</button>'
-            + (hasCmt ? '<button class="btn-light" id="cmt-delete" style="color:#dc2626;border-color:#fca5a5;">삭제</button>' : '')
+            + '<button class="btn-light active" id="cmt-save">💬 코멘트 달기</button>'
+            + '<button class="btn-light" id="cmt-cancel">닫기</button>'
             + '</div></div>';
-        } else if (hasCmt) {
-          html += '<div class="cmt-saved" data-cmt-key="' + esc(key) + '" data-cmt-text="' + esc(rawText) + '"><b>내 코멘트:</b> ' + esc(saved.text) + ' <span style="color:#64748b;font-size:11px;">(눌러서 수정)</span></div>';
+        } else if (n) {
+          const last = list[n - 1];
+          html += '<div class="cmt-saved" data-cmt-key="' + esc(key) + '" data-cmt-text="' + esc(rawText) + '"><b>' + esc(last.by) + ':</b> ' + esc(last.text)
+            + ' <span style="color:#64748b;font-size:11px;">(' + (n > 1 ? '코멘트 ' + n + '개 · ' : '') + '눌러서 보기)</span>'
+            + (discNeedsAnswer(list) ? ' <span style="color:#b45309;font-size:11px;">💬 AI 답 대기</span>' : '') + '</div>';
         }
         return html;
       };
@@ -4349,7 +4379,8 @@ ${mindmapBody}
         const pillHtml = (d) => {
           const cmtCnt = Object.keys(d.comments || {}).length;
           const decCnt = Array.isArray(d.decisions) ? d.decisions.length : 0;
-          const badges = (cmtCnt ? ' · 💬 ' + cmtCnt : '') + (decCnt ? ' · ✅ ' + decCnt : '');
+          const waitCnt = Object.keys(d.comments || {}).filter((k) => discNeedsAnswer(discThread(d, k))).length;
+          const badges = (cmtCnt ? ' · 💬 ' + cmtCnt : '') + (waitCnt ? ' · ⏳ AI 답 대기 ' + waitCnt : '') + (decCnt ? ' · ✅ ' + decCnt : '');
           return '<button class="disc-pill' + (d.id === activeId ? ' active' : '') + '" data-disc="' + esc(d.id) + '">'
             + '<div class="disc-pill-meta">' + statusLabel(d.status) + ' · ' + esc(d.date) + badges + '</div>'
             + '<div class="disc-pill-title" title="' + esc(d.title) + '">' + esc(d.title) + '</div>'
@@ -4387,6 +4418,9 @@ ${mindmapBody}
           + '</div>'
           + renderCommentable(cur, 'summary', cur.summary, '<span style="color:#334155;">' + esc(cur.summary) + '</span>')
           + (fileChips ? '<div class="chips" style="margin-top:6px;">' + fileChips + '</div>' : '')
+          + '<div style="margin-top:8px;border-top:1px dashed #cbd5e1;padding-top:6px;">'
+          + renderCommentable(cur, DISC_WHOLE_KEY, '논의 전체', '<b>💬 이 논의 전체 코멘트</b> <span style="color:#64748b;font-size:12px;">대표님·클로드·제미나이가 대화에서 정한 것을 여기에 남깁니다</span>')
+          + '</div>'
           + '</div>'
           + '<div class="disc-decisions-box">'
           + '<h4>✅ 확정된 결정 <span style="font-size:11.5px;font-weight:500;color:#166534;">(' + decisions.length + '건 · 논의가 끝나면 공식 결정문으로 저장)</span></h4>'
@@ -4409,6 +4443,7 @@ ${mindmapBody}
           b.onclick = () => {
             activeId = b.dataset.disc;
             editingKey = null;
+            editingIndex = null;
             try { sessionStorage.setItem('wf_active_disc', activeId); } catch {}
             render();
           };
@@ -4421,22 +4456,37 @@ ${mindmapBody}
             e.stopPropagation();
             const k = el.dataset.cmtKey;
             editingKey = editingKey === k ? null : k;
+            editingIndex = null;
             render();
           };
         });
         const editorInput = document.getElementById('cmt-input');
         if (editorInput) {
-          editorInput.focus();
           const curTxt = detailEl.querySelector('[data-cmt-key="' + editingKey + '"]')?.dataset?.cmtText || '';
           editorInput.onkeydown = (e) => {
             if (e.ctrlKey && e.key === 'Enter') saveCommentApi(cur, editingKey, curTxt, editorInput.value);
           };
           const saveBtn = document.getElementById('cmt-save');
           const cancelBtn = document.getElementById('cmt-cancel');
-          const delBtn = document.getElementById('cmt-delete');
           if (saveBtn) saveBtn.onclick = () => saveCommentApi(cur, editingKey, curTxt, editorInput.value);
-          if (cancelBtn) cancelBtn.onclick = () => { editingKey = null; render(); };
-          if (delBtn) delBtn.onclick = () => saveCommentApi(cur, editingKey, curTxt, '');
+          if (cancelBtn) cancelBtn.onclick = () => { editingKey = null; editingIndex = null; render(); };
+          detailEl.querySelectorAll('[data-dcmt-edit]').forEach((b) => {
+            b.onclick = (e) => { e.stopPropagation(); editingIndex = Number(b.dataset.dcmtEdit); render(); };
+          });
+          const editInput = document.getElementById('cmt-edit-input');
+          const editSave = document.getElementById('cmt-edit-save');
+          const editCancel = document.getElementById('cmt-edit-cancel');
+          if (editInput && editSave) {
+            editInput.focus();
+            editSave.onclick = () => {
+              const i = Number(editSave.dataset.i);
+              const c = discThread(cur, editingKey)[i];
+              if (c) saveCommentApi(cur, editingKey, curTxt, editInput.value, i, c.at);
+            };
+          } else {
+            editorInput.focus();
+          }
+          if (editCancel) editCancel.onclick = () => { editingIndex = null; render(); };
         }
         const applyBtn = document.getElementById('btn-disc-apply');
         if (applyBtn) applyBtn.onclick = () => applyDiscussionApi(cur, 'applied');

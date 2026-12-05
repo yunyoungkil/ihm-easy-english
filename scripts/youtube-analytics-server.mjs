@@ -67,7 +67,7 @@ import { setThumbnailPick, setTitlePick, loadSheets as loadTransformSheets, vali
 import { loadCreatorStudy, saveCreatorStudy, loadAllCreatorStudies, collectReviewItems, patchCreatorStudy, applyStudyEditsToSheet, extractCutEnglish, checkApplyGuard, effectiveCutTexts, SAFE_SHEET_ID_RE } from './creator-study.mjs';
 import { answerStudentQuestion, feedbackViewerGuess, feedbackScriptEdit, reviewFullScript, parseFullScriptReview, parseScriptVerdict, stripScriptVerdictLine } from './creator-study-tutor.mjs';
 import { findNarrationTells, extractFixPairs, loadFixPairs, appendFixPairs } from './narration-tells.mjs';
-import { applyOwnerComment, loadWorkMemos, parseIdeaMemo, saveWorkMemos } from './work-memo.mjs';
+import { applyDiscussionComment, applyOwnerComment, discussionThreadsForView, loadDiscussions, loadWorkMemos, parseIdeaMemo, saveDiscussions, saveWorkMemos } from './work-memo.mjs';
 
 function hubItemToReportShape(item) {
   if (!item) return null;
@@ -5989,29 +5989,13 @@ const server = createServer(async (req, res) => {
       return json(res, 200, {ok: true, discussions});
     }
     if (req.method === 'POST' && url.pathname === '/api/workflow-map/comment') {
+      // 논의 과정 코멘트는 메모함과 같은 방식(2026-12-05): 대표님·AI 글이 줄마다 쌓이고, AI가 답하기 전 대표님 글만 고친다. 판정은 work-memo.mjs 한 곳.
       const body = await readJsonBody(req);
-      const discussionId = String(body?.discussionId || '').trim();
-      const targetKey = String(body?.targetKey || '').trim();
-      if (!discussionId || !targetKey) return json(res, 400, {error: 'discussionId와 targetKey가 필요합니다.'});
-      const discussionsPath = join(projectDir, 'knowledge', 'workflow-map', 'discussions.json');
-      if (!existsSync(discussionsPath)) return json(res, 404, {error: 'discussions.json 파일이 없습니다.'});
-      const list = JSON.parse((await readFile(discussionsPath, 'utf8')).replace(/^\uFEFF/, ''));
-      const target = Array.isArray(list) ? list.find((d) => d && d.id === discussionId) : null;
-      if (!target) return json(res, 404, {error: '해당 논의 안건을 찾지 못했습니다.'});
-      target.comments = target.comments && typeof target.comments === 'object' ? target.comments : {};
-      const trimmed = String(body?.comment || '').trim();
-      if (!trimmed) {
-        delete target.comments[targetKey];
-      } else {
-        target.comments[targetKey] = {
-          text: trimmed,
-          targetText: String(body?.targetText || '').slice(0, 300),
-          updatedAt: new Date().toISOString(),
-        };
-      }
-      await writeFile(discussionsPath, JSON.stringify(list, null, 2) + '\n', 'utf8');
+      const out = applyDiscussionComment(loadDiscussions(projectDir), body, {now: new Date(), by: '대표님'});
+      if (out.status !== 200) return json(res, out.status, {error: out.error});
+      saveDiscussions(projectDir, out.discussions);
       await regenerateWorkflowMap();
-      return json(res, 200, {ok: true, discussion: target});
+      return json(res, 200, {ok: true, comments: out.comments, threads: discussionThreadsForView(out.discussion)});
     }
     // 연결 지도 메모함(아이디어·버그·기능·테스트)에 대표님이 코멘트를 달거나 고친다(2026-12-05 사용자 요청). 잠금 판정은 work-memo.mjs 한 곳.
     if (req.method === 'POST' && url.pathname === '/api/workflow-map/work-memo-comment') {

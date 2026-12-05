@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import {normalizeVideo, parseResearchFile, selectNewVideos} from '../import-studio-research.mjs';
+import {describeBrokenFile, normalizeVideo, parseResearchFile, selectNewVideos} from '../import-studio-research.mjs';
 
 test('칸 이름이 달라도 영상번호·배수를 같은 모양으로 읽는다(100배 초과 포함)', () => {
   assert.deepEqual(normalizeVideo({title: 'a', url: 'https://www.youtube.com/watch?v=J28QuPqOCyM', performance_multiplier: '100배 초과'}),
@@ -181,4 +181,50 @@ test('분석 길잡이는 가져오기 한 번에 하나만 만들어 매 묶음
   const probe = shareAnalysisRouter(async (o) => { seen2.push(o.analysisRouter); return {analysisRouter: o.sourceTag === 'x' ? {id: 9} : null}; });
   await probe({sourceTag: 'x'}); await probe({sourceTag: 'y'}); await probe({sourceTag: 'z'});
   assert.deepEqual(seen2, [null, {id: 9}, {id: 9}]);
+});
+
+test('못 읽은 파일: 제목 속 따옴표면 어느 조사 설정인지·깨진 제목을 알려 준다(12/05 실제 깨진 줄)', () => {
+  const raw = [
+    '{',
+    '  "search_query": "영어 읽기",',
+    '  "filter_buttons": [',
+    '    {',
+    '      "name": "Shorts",',
+    '      "status": "선택됨"',
+    '    },',
+    '    {',
+    '      "name": "지난 365일",',
+    '      "status": "선택됨"',
+    '    },',
+    '    {',
+    '      "name": "제목 패턴 분석",',
+    '      "status": "선택 안됨"',
+    '    }',
+    '  ],',
+    '  "videos": [',
+    '    {',
+    '      "title": "한국인이 가장 많이 하는 영어 발음 실수! \\"His" vs "He\'s" 😱",',
+    '      "link": "https://www.youtube.com/watch?v=FX2rP9j7mXQ"',
+    '    }',
+    '  ]',
+    '}',
+  ].join('\n');
+  let message = '';
+  try { JSON.parse(raw); } catch (err) { message = err.message; }
+  assert.ok(message, '이 줄은 실제로 깨져야 한다');
+  const d = describeBrokenFile(raw, message);
+  assert.equal(d.kind, 'quote');
+  assert.equal(d.query, '영어 읽기');
+  assert.deepEqual(d.selected, ['Shorts', '지난 365일']);
+  assert.equal(d.line, 19);
+  assert.match(d.title, /His/);
+  assert.equal(d.label, "쇼츠 · 검색어 '영어 읽기' · 지난 365일");
+});
+
+test('못 읽은 파일: 제목이 아닌 곳이 깨지면 형식 깨짐, 줄 번호가 없어도 위치로 찾는다', () => {
+  const raw = '{\n  "search_query": "",\n  "videos": [ { "title": "a" } ,, ]\n}';
+  const d = describeBrokenFile(raw, 'Unexpected token , in JSON at position 50');
+  assert.equal(d.kind, 'json');
+  assert.equal(d.line, 3);
+  assert.equal(d.label, '롱폼');
 });

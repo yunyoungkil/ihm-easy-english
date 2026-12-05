@@ -1,5 +1,102 @@
 [
   {
+    "id": "2026-12-05-chat-studio-quote-keep",
+    "date": "2026-12-05",
+    "status": "applied",
+    "source": "chat",
+    "title": "대화 결정: 조사탭 요청문에 따옴표 규칙을 넣어 항상 쓰고, 못 읽은 파일은 남겨 어느 조사 설정인지 알린다(5일 시험)",
+    "summary": "제목 속 큰따옴표 때문에 조사탭 파일이 깨지던 문제. 대표님은 표준 요청문(따옴표 앞에 역슬래시 붙이기)을 항상 쓰고, 가져오기는 못 읽은 파일을 지우지 않고 그 파일의 조사 설정·깨진 제목을 알려 대표님이 다시 받는다. 12/06~12/10 5일 동안 깨짐이 없으면 시험 통과.",
+    "why": "12/05 밤 쇼츠 \"영어 읽기\" 파일 97편이 제목 속 따옴표 5곳 때문에 통째로 안 읽혔고, 가져오기가 못 읽은 파일까지 지울 뻔했다. 대표님: 쓸모 있는 자료일 수 있으니 버리지 말고, 어느 설정 파일인지 알려 주면 다시 받겠다. 요청문을 고쳐 같은 화면을 다시 받으니 95편 모두 읽혔다.",
+    "currentAndGaps": [
+      "전: 못 읽은 파일도 다른 파일과 함께 지워졌다.",
+      "전: 크롬 제미나이 요청문 예시 양식에 따옴표 없는 칸이 있었고, 제목 속 따옴표 규칙이 없었다.",
+      "전: 요청문이 저장소에 없어 다른 PC·AI가 몰랐다."
+    ],
+    "proposal": [
+      "요청문 10·11번 추가(제목 속 큰따옴표 앞에 역슬래시, 내기 전 스스로 점검) · 예시 양식 바로잡음 · 저장소에 표준으로 저장",
+      "가져오기: 못 읽은 파일은 남기고 형식·검색어·선택 버튼과 깨진 제목을 알림 · 기록에 남김",
+      "5일 시험(12/06~12/10) 뒤 메모 test-20261205-5로 판정"
+    ],
+    "tradeoffs": [
+      "제미나이가 가끔 규칙을 빠뜨리면 대표님이 그 설정으로 한 번 더 받아야 한다(자동 복구는 넣지 않음, 5일 결과를 보고 다시 정함)."
+    ],
+    "relatedFiles": [
+      {
+        "path": "scripts/import-studio-research.mjs",
+        "label": "조사탭 가져오기"
+      },
+      {
+        "path": "knowledge/playbooks/briefing/studio-research-gemini-prompt.md",
+        "label": "크롬 제미나이 요청문 표준"
+      }
+    ],
+    "mindmapMd": "# 조사탭 따옴표 (12/05)\n## 원인\n- 제목 속 큰따옴표\n- 파일 통째로 못 읽음\n## 요청문\n- 따옴표 앞에 \\\n- 스스로 점검\n- 저장소에 표준\n## 가져오기\n- 못 읽은 파일 남김\n- 어느 조사 설정인지 알림\n## 시험\n- 12/06~12/10 5일\n- 깨짐 0이면 통과",
+    "comments": {},
+    "appliedItems": {
+      "studio-broken-file-keep": {
+        "state": "active",
+        "note": "못 읽은 조사탭 파일은 남기고 조사 설정·깨진 제목을 알림",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/import-studio-research.test.mjs",
+              "has": "못 읽은 파일: 제목 속 따옴표면 어느 조사 설정인지"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/import-studio-research.mjs",
+            "has": "export function describeBrokenFile"
+          },
+          {
+            "path": "scripts/import-studio-research.mjs",
+            "has": "못 읽은 파일 ${keepSet.size}개는 남김"
+          }
+        ]
+      },
+      "studio-gemini-prompt": {
+        "state": "active",
+        "note": "크롬 제미나이 요청문 표준(따옴표 규칙) 저장·브리핑 안내서 연결",
+        "check": {
+          "deterministic": false,
+          "why": "제미나이가 규칙을 지키는지는 코드로 막을 수 없어 5일 실전 기록(가져오기 기록의 broken)으로 판정"
+        },
+        "wiredIn": [
+          {
+            "path": "knowledge/playbooks/briefing/studio-research-gemini-prompt.md",
+            "has": "바로 앞에 역슬래시"
+          },
+          {
+            "path": "knowledge/playbooks/briefing/00-autonomous-briefing.md",
+            "has": "studio-research-gemini-prompt.md"
+          }
+        ]
+      }
+    },
+    "linkItems": [
+      {
+        "id": "studio-broken-file-keep",
+        "label": "① 못 읽은 파일 남기고 설정 알림"
+      },
+      {
+        "id": "studio-gemini-prompt",
+        "label": "② 요청문 표준(따옴표 규칙)·5일 시험"
+      }
+    ],
+    "suggestedLinks": [
+      {
+        "itemId": "studio-broken-file-keep",
+        "stageId": "Y1"
+      },
+      {
+        "itemId": "studio-gemini-prompt",
+        "stageId": "Y1"
+      }
+    ]
+  },
+  {
     "id": "2026-12-05-chat-todo-comments",
     "date": "2026-12-05",
     "status": "applied",

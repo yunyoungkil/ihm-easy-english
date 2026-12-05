@@ -1,6 +1,6 @@
 // 조사탭(유튜브 스튜디오) 제미나이 결과 파일 → 기둥 2 허브 (2026-12-04 사용자 확정: 하루 1회, 겹친 영상은 사전 검사로 빼고 새 영상만 분석)
 // 순서: 다운로드 폴더의 gemini-code-*.json 전부 읽기 → 노이즈 제목 빼기 → 허브에 이미 있는 영상은 스튜디오 숫자만 갱신(토큰 0, 12/05)
-//      → 새 영상 중 배수 높은 5편 + 낮은 2편 → 허브 저장(분석 못 한 영상은 분석 대기 목록으로) → 확인 뒤 읽은 파일 전부 삭제(빈 파일 포함)
+//      → 새 영상 중 배수 높은 5편 + 낮은 2편 → 허브 저장(분석 못 한 영상은 분석 대기 목록으로) → 확인 뒤 읽은 파일 전부 삭제(빈 파일 포함 · 깨진 파일은 남기고 어느 조사 설정인지 알림, 12/05)
 // 사용: node scripts/import-studio-research.mjs [--dry-run] [--keep-files] [--dir=다운로드폴더]
 import {existsSync, mkdirSync, readdirSync, readFileSync, renameSync, unlinkSync, writeFileSync} from 'node:fs';
 import os from 'node:os';
@@ -16,7 +16,7 @@ export const NOISE_TITLE_RE = /초등|초[1-6]|어린이|아이\s*영어|유아|
 const pick = (o, keys) => keys.map((k) => o?.[k]).find((v) => v != null && v !== '');
 
 // 실행 기록(2026-12-05): 대표님이 낮에 손으로 하는 조사탭 가져오기가 오늘 돌았는지 연결 지도·브리핑이 보게 한다.
-// data/youtube/studio-import-log.json = {runs:[{at, pc, files, saved, updated, pending, deleted}]} 최근 30번만. --dry-run과 파일 0개인 날은 적지 않는다.
+// data/youtube/studio-import-log.json = {runs:[{at, pc, files, saved, updated, pending, deleted, broken:[{file, kind, label, title}]}]} 최근 30번만. --dry-run과 파일 0개인 날은 적지 않는다.
 export const STUDIO_IMPORT_LOG_REL = path.posix.join('data', 'youtube', 'studio-import-log.json');
 export const STUDIO_IMPORT_LOG_KEEP = 30; // allow-literal: 가져오기 기록은 최근 30번만 남김
 
@@ -181,6 +181,28 @@ export function parseResearchFile(json) {
   return {format, step, query, sourceTag: `조사탭-${format}-${step}`, videos};
 }
 
+/**
+ * 못 읽은 파일 설명(2026-12-05 대표님): 어느 조사 설정에서 받은 파일인지 알려 주면 대표님이 같은 설정으로 다시 받는다.
+ * 파일이 깨져 있어도 검색어·선택된 버튼은 글자 그대로 찾아낸다. 깨진 줄이 제목이고 그 안에 큰따옴표가 있으면 kind='quote'.
+ */
+export function describeBrokenFile(raw, errMessage = '') {
+  const text = String(raw || '');
+  const query = (text.match(/"search_query"\s*:\s*"([^"\n]*)"/) || [])[1] ?? '';
+  const selected = [...text.matchAll(/"name"\s*:\s*"([^"\n]*)"\s*,\s*"status"\s*:\s*"선택됨"/g)].map((m) => m[1]);
+  const lines = text.split(/\r?\n/);
+  let lineNo = Number((String(errMessage).match(/line (\d+)/) || [])[1]) || 0;
+  if (!lineNo) {
+    const pos = Number((String(errMessage).match(/position (\d+)/) || [])[1]);
+    if (Number.isFinite(pos) && pos > 0) lineNo = text.slice(0, pos).split('\n').length;
+  }
+  const badLine = lineNo ? (lines[lineNo - 1] || '') : '';
+  const titleM = badLine.match(/^\s*"(?:title|제목)"\s*:\s*"(.*)",?\s*$/);
+  const kind = titleM && /(^|[^\\])"/.test(titleM[1]) ? 'quote' : 'json';
+  const format = selected.some((s) => /shorts|쇼츠/i.test(s)) ? '쇼츠' : '롱폼';
+  const label = [format, query ? `검색어 '${query}'` : '', ...selected.filter((s) => !/^(shorts|동영상)$/i.test(s))].filter(Boolean).join(' · ');
+  return {kind, query, selected, line: lineNo || null, title: titleM ? titleM[1] : null, label};
+}
+
 /** 노이즈·이미 있는 영상·배수 없는 영상을 뺀 뒤 높은 5편 + 낮은 2편. */
 export function selectNewVideos(videos, knownIds, {high = HIGH_PICK, low = LOW_PICK} = {}) {
   const seen = new Set();
@@ -219,11 +241,17 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const known = loadKnownIds(projectDir);
   const batches = [];
   const broken = [];
+  const unreadable = []; // 깨진 파일은 지우지 않고 남긴다(12/05 대표님: 쓸모 있는 자료일 수 있다, 같은 설정으로 다시 받는다)
   for (const f of files) {
-    const raw = readFileSync(path.join(dir, f), 'utf8');
+    const raw = readFileSync(path.join(dir, f), 'utf8').replace(/^﻿/, '');
     if (!raw.trim()) { broken.push(`${f}(빈 파일)`); continue; }
     let json;
-    try { json = JSON.parse(raw); } catch { broken.push(`${f}(JSON 아님)`); continue; }
+    try { json = JSON.parse(raw); } catch (err) {
+      const d = describeBrokenFile(raw, err.message);
+      unreadable.push({file: f, ...d});
+      broken.push(`${f}(${d.kind === 'quote' ? '제목 속 따옴표' : '형식 깨짐'})`);
+      continue;
+    }
     const parsed = parseResearchFile(json);
     const picked = selectNewVideos(parsed.videos, known);
     picked.forEach((v) => known.add(v.videoId)); // 다른 단계 파일과 겹쳐도 한 번만
@@ -231,6 +259,11 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     console.log(`- ${f}: ${parsed.sourceTag}${parsed.query ? `(${parsed.query})` : ''} · 전체 ${parsed.videos.length} → 새 영상 선택 ${picked.length}`);
   }
   if (broken.length) console.log(`  읽지 못한 파일: ${broken.join(', ')}`);
+  for (const u of unreadable) {
+    console.log(`⚠️ 다시 받아 주세요 — ${u.kind === 'quote' ? '제목 속 따옴표 때문에' : '형식이 깨져'} 못 읽은 파일(지우지 않고 남김): ${u.file}`);
+    console.log(`   조사 설정: ${u.label || '설정을 찾지 못함'}`);
+    if (u.title) console.log(`   깨진 제목(${u.line}째 줄): ${u.title.slice(0, 120)}`);
+  }
 
   // 허브에 이미 있는 영상은 새로 분석하지 않고 스튜디오 숫자만 기록한다(토큰 0). dry-run이면 쓰지 않는다.
   const upd = updateExistingItems({projectDir, batches, now: new Date(), dryRun});
@@ -279,13 +312,17 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (queued) console.log(`분석 대기로 넘김 ${queued}편(다음 새벽 매일 루프가 먼저 분석)`);
   // 사용자 규칙(12/04): 확인 후 옮겼으면 파일 삭제. 다시 돌릴 영상을 분석 대기 목록에 다 적었으면 파일은 필요 없다(12/05).
   let deleted = 0;
+  const keepSet = new Set(unreadable.map((u) => u.file));
+  const deletable = files.filter((f) => !keepSet.has(f));
   if (canDeleteDownloads({unsavedRetryables, keepFiles})) {
-    for (const f of files) unlinkSync(path.join(dir, f));
-    deleted = files.length;
-    console.log(`다운로드 파일 ${files.length}개 삭제`);
+    for (const f of deletable) unlinkSync(path.join(dir, f));
+    deleted = deletable.length;
+    console.log(`다운로드 파일 ${deleted}개 삭제${keepSet.size ? ` · 못 읽은 파일 ${keepSet.size}개는 남김` : ''}`);
   } else if (!keepFiles) {
     console.log(`분석 대기 목록에 못 적은 영상이 ${unsavedRetryables}편 있어 다운로드 파일을 지우지 않았습니다. 다시 돌리세요.`);
   }
-  const rec = recordStudioImportRun(projectDir, {at: new Date().toISOString(), pc: os.hostname(), files: files.length, saved, updated: upd.updated, pending: queued, deleted});
+  // 깨진 파일 기록(12/05~ 5일 시험: 새 요청문으로 따옴표 깨짐이 다시 나오는지 이 기록으로 판정한다)
+  const brokenLog = unreadable.map((u) => ({file: u.file, kind: u.kind, label: u.label, title: u.title}));
+  const rec = recordStudioImportRun(projectDir, {at: new Date().toISOString(), pc: os.hostname(), files: files.length, saved, updated: upd.updated, pending: queued, deleted, broken: brokenLog});
   if (!rec.ok) console.log(`가져오기 기록을 못 남김: ${rec.error}`);
 }

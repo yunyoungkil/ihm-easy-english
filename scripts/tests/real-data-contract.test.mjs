@@ -107,3 +107,13 @@ test('나라별 시청 비율: 기간마다 칸 이름이 맞고 점유율 합�
     assert.ok(Math.abs(p.rows.reduce((s, r) => s + r.viewsShare, 0) - 1) < 0.01, `${key} 점유율 합이 1 근처`);
   }
 });
+
+// 2026-12-06: EP39는 시트가 승인됐는데 BRIEF "기획 근거"에 "비교 시트:" 줄이 없어, 7일 결과가 시트(재료 기록)에 붙지 않을 뻔했다.
+// 승인·공개된 시트와 같은 이름의 편이 있으면 그 편의 BRIEF가 시트를 가리켜야 한다.
+test('비교 시트: 승인된 시트와 같은 이름의 편은 BRIEF가 그 시트를 가리킨다 (7일 결과가 재료 기록에 붙게)', async () => {
+  const {loadSheets, sheetIdOf} = await import('../transform-sheet.mjs');
+  const sheets = loadSheets().filter((s) => ['approved', 'published'].includes(s.status));
+  const bySlug = new Map(loadEpisodeOutcomes(projectDir).map((o) => [o.slug, o]));
+  const missing = sheets.map((s) => sheetIdOf(s)).filter((id) => bySlug.has(id) && !bySlug.get(id).sources?.transformSheet);
+  assert.deepEqual(missing, [], `BRIEF.md "## 기획 근거"에 "- 비교 시트: \`<시트 이름>\`" 줄을 넣는다: ${missing.join(', ')}`);
+});

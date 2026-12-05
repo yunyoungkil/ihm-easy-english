@@ -470,6 +470,30 @@
         }
       ],
       "movedTo": "2026-12-05-plan-episode-ingredient-ledger"
+    },
+    {
+      "id": "bug-20261206-1",
+      "kind": "bug",
+      "title": "EP39 기획 메모가 비교 시트를 가리키지 않아 7일 결과가 시트에 안 붙음",
+      "detail": "videos/ep39-shorts-happy-new-year/BRIEF.md에 '비교 시트:' 줄이 없다(상태 줄도 '시트 작성 전'에 멈춤). 시트 파일 ep39-shorts-happy-new-year.json은 승인됨. 7일 결과 자동 붙이기가 이 줄로 시트를 찾는다.",
+      "stageIds": [
+        "Y6"
+      ],
+      "createdAt": "2026-12-06T00:51:03+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "done",
+      "doneAt": "2026-12-06T00:52:11+09:00",
+      "evidence": "EP39 BRIEF 기획 근거에 비교 시트 줄 추가 → loadEpisodeOutcomes가 ep39-shorts-happy-new-year 시트를 찾음. 같은 빠짐을 잡는 실제 데이터 검사 추가(줄을 빼면 실패, 넣으면 pass 7 fail 0)",
+      "route": "now",
+      "comments": [
+        {
+          "text": "BRIEF에 한 줄 넣으면 끝나지만 EP39 폴더가 아직 저장소에 안 올라가 있어 그 폴더를 올릴 때 같이 고친다. 같은 일이 다시 없게, 승인된 시트를 가리키는 기획 메모가 없으면 알리는 검사를 붙이는 것이 좋다.",
+          "by": "AI",
+          "at": "2026-12-06T00:51:03+09:00"
+        }
+      ]
     }
   ],
   "todoComments": {

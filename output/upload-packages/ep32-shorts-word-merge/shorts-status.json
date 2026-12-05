@@ -1,16 +1,20 @@
 {
-  "status": "scheduled",
+  "status": "published",
   "episodeId": "ep32-shorts-word-merge",
   "format": "shorts",
   "createdAt": "2026-11-20T09:18:00Z",
   "scheduledFor": "2026-12-05T11:00:00Z",
   "scheduledPublishAt": "2026-12-05T11:00:00Z",
-  "lastSyncedAt": "2026-11-23T16:10:55.420Z",
+  "lastSyncedAt": "2026-12-05T12:18:18.313Z",
   "videoId": "YKaokru2ugg",
-  "pinnedCommentPending": true,
+  "pinnedCommentPending": false,
   "containsSyntheticMedia": true,
   "playlistId": "PLCbnHG8SDRes",
   "playlistTitle": "이해하면 쉬운 영어 | 영어 읽는 법 테스트 시즌1 (30초 퀴즈)",
   "categoryId": "27",
-  "language": "ko"
+  "language": "ko",
+  "publishedAt": "2026-12-05T11:00:41Z",
+  "publishedAtSource": "youtube",
+  "pinnedCommentAt": "2026-12-05T12:19:37.253Z",
+  "pinnedCommentId": "Ugwh4k3XJA9dGEeSsfB4AaABAg"
 }

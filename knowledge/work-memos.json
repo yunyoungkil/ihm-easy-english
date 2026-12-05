@@ -14,9 +14,9 @@
       "pc": "DESKTOP-GPI3LM1",
       "ai": "Claude Opus 5.5",
       "source": "대화 eee92324-56ef-43a3-99da-14e9978dc64d",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-05T20:31:27+09:00",
+      "evidence": "27c409fa: 매일 수집 갈래별 판정. 12/05 지도 ai-summary에 '조사탭 가져오기가 오늘 아직 없다'·'네이버 자동완성 4개 받을 때가 됐는데 기록이 없다'가 실제로 뜸. 시험 1275 통과",
       "route": "now",
       "comments": [
         {
@@ -201,9 +201,9 @@
       "pc": "DESKTOP-GPI3LM1",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-05T20:31:28+09:00",
+      "evidence": "27c409fa: 있던 영상 숫자만·번갈아 분석·분석 대기 구현, 실제 사용률 확인 fiveHourUsed 0.2, 순서 gemini>claude|claude>gemini 확인. 실전 확인은 test 메모로 넘김",
       "route": "now",
       "comments": [
         {
@@ -220,6 +220,30 @@
           "text": "12/05 대표님 '이렇게 테스트 해보자'로 확정: 있던 영상은 처음·최근 숫자 둘 다 남김, 영상마다 제미나이·클로드 번갈아, 클로드는 5시간 사용 50% 넘으면 안 씀, 둘 다 막히면 분석 대기 목록으로. 클로드 사용률은 클로드 호출 결과에 실제로 찍히는 것을 확인함(12/05 9% 사용). 제미나이 남은 양은 읽을 공식 통로가 없어 한도에 걸리면 넘기는 방식. 만드는 중.",
           "by": "AI",
           "at": "2026-12-05T18:32:34+09:00"
+        }
+      ]
+    },
+    {
+      "id": "test-20261205-4",
+      "kind": "test",
+      "title": "네이버 자동완성 첫 대화 자동 실행·새벽 분석 대기 처리가 실제로 도는지",
+      "detail": "27c409fa. 가짜 실행 시험만 통과. 다음 첫 대화 때 크롬 창이 떠서 받는지(pillar1-keywords.json naverAutoRuns), 분석 대기가 생기면 다음 새벽 집 PC가 먼저 처리하는지(daily-loop 결과 pendingDone).",
+      "stageIds": [
+        "Y1"
+      ],
+      "createdAt": "2026-12-05T20:31:28+09:00",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "어떻게: 다음 첫 대화 뒤 네이버 자동 수집 기록과 지도 경고가 사라졌는지 봅니다. 대기 처리는 대기가 처음 생긴 다음 날 아침 확인. 얼마나: 각 5분.",
+          "by": "AI",
+          "at": "2026-12-05T20:31:28+09:00"
         }
       ]
     }

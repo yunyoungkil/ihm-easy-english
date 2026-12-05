@@ -324,3 +324,15 @@ test('지금 할 일(고칠 것·점검·정리 후보) 코멘트: 메모함과 
   assert.match(applyOwnerComment(replied, [], edit).error, /AI가 이미/);
 });
 
+
+test('AI가 먼저 다는 코멘트: 대표님 코멘트가 없는 지금 할 일·아이디어 줄에도 제목을 주면 AI가 먼저 단다', () => {
+  const store = {version: 1, items: []};
+  const key = todoKeyOf('cleanup', {cause: '통한 요소 누적 96일째 비어 있음'});
+  assert.throws(() => addWorkMemoComment(store, key, {text: '대화 결론', by: 'AI', now: NOW}), /--title/);
+  const next = addWorkMemoComment(store, key, {text: '대화 결론', by: 'AI', now: NOW, title: '통한 요소 누적'});
+  assert.equal(next.todoComments[key].title, '통한 요소 누적');
+  assert.deepEqual(next.todoComments[key].comments.map((c) => c.by), ['AI']);
+  const idea = addWorkMemoComment(store, 'idea-2026-12-05-abcdef0123', {text: '메모', by: 'AI', now: NOW, title: '아이디어 한 줄'});
+  assert.equal(idea.ideaComments['idea-2026-12-05-abcdef0123'].comments.length, 1);
+  assert.throws(() => addWorkMemoComment(store, 'bug-없음', {text: 'x', by: 'AI', now: NOW, title: 't'}), /찾지 못했습니다/);
+});

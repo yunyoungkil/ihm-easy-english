@@ -2291,23 +2291,27 @@ export function renderAiSummary(state) {
     '## 지금 고칠 곳',
     '',
   ];
-  const section = (title, items, showWho = true) => {
+  // 줄마다 코멘트 열쇠(2026-12-05 대표님): 대화에서 정한 것을 AI가 그 줄에 먼저 코멘트로 단다
+  // (npm run memo -- comment <열쇠> --title="줄 제목" --text="..."). 대표님이 먼저 달지 않아도 된다.
+  const section = (title, items, bucket) => {
     lines.push(`### ${title} (${items.length})`);
     if (!items.length) lines.push('- 없음');
     for (const it of items) {
-      const who = showWho && it.who ? ` [${it.who}]` : '';
+      const who = it.who ? ` [${it.who}]` : '';
       const files = it.files?.length ? ` · 영향 받는 데이터: ${it.files.join(', ')}` : '';
       const where = it.fix ? ` → 고칠 곳 ${it.fix.split(', ').map(code).join(', ')}` : '';
       const raw = it.raw ? ` · 오류 원문: ${code(it.raw.replace(/`/g, "'"))}` : '';
       const also = it.also?.length ? ` (+${it.also.join(', ')})` : '';
-      lines.push(`- ${it.where}${also}${who}: ${it.text}${files}${where}${raw}`);
+      const key = todoKeyOf(bucket, it);
+      const n = commentsOf(state.workMemos?.todoComments?.[key]).length;
+      lines.push(`- ${it.where}${also}${who}: ${it.text}${files}${where}${raw} · 💬 ${n ? `코멘트 ${n}개 · ` : ''}열쇠 ${code(key)}`);
     }
     lines.push('');
   };
-  section('🔴 고장 — AI가 고친다', fix.broken);
-  section('⏸️ 대표님 확인 대기 — 대표님께 알린다', fix.waiting);
-  section('🟠 점검·갱신 필요 — AI가 확인한다', fix.stale);
-  section('🧹 정리 후보 — AI가 초안을 만들고 대표님이 확인', fix.cleanup);
+  section('🔴 고장 — AI가 고친다', fix.broken, 'broken');
+  section('⏸️ 대표님 확인 대기 — 대표님께 알린다', fix.waiting, 'waiting');
+  section('🟠 점검·갱신 필요 — AI가 확인한다', fix.stale, 'stale');
+  section('🧹 정리 후보 — AI가 초안을 만들고 대표님이 확인', fix.cleanup, 'cleanup');
 
   // 놓치기 쉬운 일 메모장(2026-12-05): 열린 버그·기능·테스트. 단계 주소는 아래 단계 제목과 같은 이름(코드)으로 쓴다.
   const openWork = openWorkMemos(state.workMemos);

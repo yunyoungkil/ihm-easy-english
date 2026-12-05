@@ -1,5 +1,79 @@
 [
   {
+    "id": "2026-12-05-chat-ai-first-line-comments",
+    "date": "2026-12-05",
+    "status": "applied",
+    "source": "chat",
+    "title": "대화 결정: 지도 맨 위 할 일·아이디어 줄을 대화에서 다뤘으면 AI가 먼저 그 줄에 결론을 코멘트로 단다",
+    "summary": "대표님이 그 줄에 먼저 코멘트를 달지 않아도, 대화에서 다룬 할 일·아이디어 줄에는 AI가 결론을 코멘트로 남긴다. AI용 지도 요약의 줄마다 코멘트 열쇠를 붙였다.",
+    "why": "12/05 밤 대표님 질문: 여기에 코멘트를 달아야 대화에서 나눈 걸 코멘트로 달아 주나? 지금까지는 대표님이 먼저 단 줄에만 AI가 답할 수 있었다. 대화로만 정하면 다른 PC·다음 대화에서 그 줄을 볼 때 무슨 이야기가 있었는지 모른다.",
+    "currentAndGaps": [
+      "전: AI는 대표님이 먼저 단 할 일·아이디어 줄에만 코멘트를 달 수 있었다.",
+      "전: AI가 읽는 지도 요약에 줄마다 코멘트 열쇠가 없어 어느 줄에 달아야 할지 몰랐다."
+    ],
+    "proposal": [
+      "AI가 처음 다는 코멘트도 받는다(줄 제목을 같이 적음).",
+      "AI용 지도 요약의 할 일 줄 끝에 코멘트 수와 열쇠를 붙인다.",
+      "공통 규칙 메모장 절에 한 줄 추가."
+    ],
+    "tradeoffs": [
+      "AI가 단 코멘트는 대표님이 고칠 수 없다(대표님 코멘트만 고침). 바꾸고 싶으면 대표님이 새 코멘트를 단다."
+    ],
+    "relatedFiles": [
+      {
+        "path": "scripts/work-memo.mjs",
+        "label": "메모 도구"
+      },
+      {
+        "path": "scripts/workflow-map.mjs",
+        "label": "지도 요약(열쇠 표시)"
+      }
+    ],
+    "mindmapMd": "# AI가 먼저 다는 줄 코멘트 (12/05)\n## 어디\n- 고칠 것·점검·정리 후보\n- 아이디어\n## 어떻게\n- 대화에서 다루면 결론을 코멘트로\n- 열쇠는 지도 요약 줄 끝\n## 첫 사례\n- 통한 요소 누적 → 성적 장부 논의로",
+    "comments": {},
+    "appliedItems": {
+      "ai-first-line-comment": {
+        "state": "active",
+        "note": "AI가 할 일·아이디어 줄에 먼저 코멘트를 달 수 있음 + 지도 요약 줄마다 열쇠",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/work-memo.test.mjs",
+              "has": "AI가 먼저 다는 코멘트"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/work-memo.mjs",
+            "has": "AI가 먼저 달 수 있다"
+          },
+          {
+            "path": "scripts/workflow-map.mjs",
+            "has": "열쇠 ${code(key)}"
+          },
+          {
+            "path": "AGENTS.md",
+            "has": "대표님이 먼저 달지 않아도 AI가 그 줄에 결론을 코멘트로 단다"
+          }
+        ]
+      }
+    },
+    "linkItems": [
+      {
+        "id": "ai-first-line-comment",
+        "label": "① 대화 결론을 AI가 그 줄에 먼저 코멘트"
+      }
+    ],
+    "suggestedLinks": [
+      {
+        "itemId": "ai-first-line-comment",
+        "stageId": "S_REVIEW"
+      }
+    ]
+  },
+  {
     "id": "2026-12-05-plan-episode-ingredient-ledger",
     "date": "2026-12-05",
     "status": "discussing",

@@ -2,7 +2,7 @@
 // AI가 대화 중에 바로 적고, 끝낼 때는 근거(evidence)를 적어야 한다. 데이터는 knowledge/work-memos.json.
 //          npm run memo -- route <id> --route=now|discussion|decision [--moved-to=<논의 id>]
 //          (add 에 --route=... --comment="AI 첫 코멘트" 도 쓸 수 있다)
-//          npm run memo -- comment <id> --text="..." [--by=AI]
+//          npm run memo -- comment <id> --text="..." [--by=AI]   (지금 할 일 todo-·아이디어 idea- 열쇠에 처음 달 때는 --title="줄 제목")
 // 쓰는 법: npm run memo -- add --kind=bug --title="..." --detail="..." [--stage=Y1,S_REVIEW] [--source="..."]
 //          npm run memo -- done <id> --evidence="..."
 //          npm run memo -- list [--all] | brief | brief --hook
@@ -266,13 +266,20 @@ export function applyOwnerComment(store, ideaMemos, body, {now} = {}) {
 }
 
 /** 코멘트를 더한 새 메모장을 돌려준다. 빈 글·모르는 메모·모르는 글쓴이는 거절한다. id가 아이디어(idea-)·지금 할 일(todo-) 열쇠면 그 코멘트에 단다. */
-export function addWorkMemoComment(store, id, {text, by = 'AI', now} = {}) {
+export function addWorkMemoComment(store, id, {text, by = 'AI', now, title} = {}) {
   const body = String(text ?? '').trim();
   if (!body) throw new Error('코멘트가 비어 있습니다. 하고 싶은 말을 적어 주세요.');
   if (!COMMENT_AUTHORS.includes(by)) throw new Error(`코멘트를 단 사람은 ${COMMENT_AUTHORS.join(' / ')} 중 하나여야 합니다.`);
   const added = (target) => ({...target, comments: [...commentsOf(target), {text: body, by, at: kstIso(now)}]});
   for (const bag of ['ideaComments', 'todoComments']) {
     if (store?.[bag]?.[id]) return {...store, [bag]: {...store[bag], [id]: added(store[bag][id])}};
+  }
+  // 아직 코멘트가 없는 지금 할 일·아이디어 줄에도 AI가 먼저 달 수 있다(2026-12-05 대표님: 대화에서 정한 것을 그 줄에 남긴다). 줄 제목이 필요하다.
+  const bag = /^todo-/.test(String(id)) ? 'todoComments' : /^idea-/.test(String(id)) ? 'ideaComments' : '';
+  if (bag) {
+    const head = String(title ?? '').trim();
+    if (!head) throw new Error(`${id}에 처음 코멘트를 달 때는 --title에 그 줄의 제목을 적어 주세요.`);
+    return {...store, [bag]: {...(store?.[bag] || {}), [id]: added({title: head})}};
   }
   const idx = (store?.items || []).findIndex((it) => it.id === id);
   if (idx < 0) throw new Error(`메모 ${id}을(를) 찾지 못했습니다.`);
@@ -389,7 +396,7 @@ function runCli(argv) {
     return;
   }
   if (cmd === 'comment') {
-    const next = addWorkMemoComment(store, rest[0], {text: flags.text === true ? '' : flags.text, by: typeof flags.by === 'string' ? flags.by : 'AI', now: new Date()});
+    const next = addWorkMemoComment(store, rest[0], {text: flags.text === true ? '' : flags.text, by: typeof flags.by === 'string' ? flags.by : 'AI', now: new Date(), title: typeof flags.title === 'string' ? flags.title : undefined});
     saveWorkMemos(projectDir, next);
     console.log(`코멘트를 달았습니다: ${rest[0]}`);
     return;

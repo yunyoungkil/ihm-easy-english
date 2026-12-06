@@ -1,0 +1,27 @@
+{
+  "pc": "DESKTOP-UA9AKL2",
+  "checkedAt": "2026-12-06T09:12:37.939Z",
+  "items": {
+    "desktop-icon": {
+      "ok": true,
+      "note": ""
+    },
+    "ffmpeg": {
+      "ok": true,
+      "note": "ffmpeg version 9.0-full_build-www.gyan.dev Copyright (c) 200"
+    },
+    "git-hooks": {
+      "ok": true,
+      "note": "지금 .githooks"
+    },
+    "yt-dlp": {
+      "ok": true,
+      "note": "2026.10.21"
+    },
+    "scenedetect": {
+      "ok": true,
+      "note": "[PySceneDetect] PySceneDetect 0.7.4",
+      "optional": true
+    }
+  }
+}

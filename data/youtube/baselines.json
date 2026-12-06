@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "computedAt": "2026-12-05T16:08:31.935Z",
+  "computedAt": "2026-12-06T16:03:33.158Z",
   "formats": {
     "SHORTS": {
       "metrics": {
@@ -1328,7 +1328,7 @@
           "label": "공개 7일 조회수",
           "meaning": "제목·썸네일·소재(포장)",
           "unit": "회",
-          "n": 32,
+          "n": 33,
           "median": 7,
           "upper": 11,
           "spreadRatio": 1.5714285714285714,
@@ -1366,7 +1366,7 @@
           "label": "공개 7일 평균 시청 시간",
           "meaning": "훅·화면·대본(내용). 영상이 길수록 유리해서 길이를 같이 본다",
           "unit": "초",
-          "n": 17,
+          "n": 18,
           "median": 117,
           "upper": 193,
           "spreadRatio": 1.6495726495726495,
@@ -1397,7 +1397,7 @@
           "label": "공개 7일 구독 수",
           "meaning": "채널의 가치",
           "unit": "명",
-          "n": 32,
+          "n": 33,
           "median": 0,
           "upper": 0,
           "spreadRatio": null,
@@ -1428,7 +1428,7 @@
           "label": "공개 7일 썸네일 노출수",
           "meaning": "유튜브가 얼마나 보여 줬는가(포장의 앞 단계). 스튜디오 값",
           "unit": "회",
-          "n": 32,
+          "n": 33,
           "median": 50,
           "upper": 140,
           "spreadRatio": 2.8,
@@ -1461,9 +1461,9 @@
           "abTestedCount": 16,
           "mixedNote": null,
           "coverage": {
-            "have": 32,
-            "recorded": 32,
-            "eligible": 32
+            "have": 33,
+            "recorded": 33,
+            "eligible": 33
           },
           "catchingUp": false,
           "catchingUpNote": null,
@@ -1487,10 +1487,10 @@
           "label": "공개 7일 썸네일 클릭률",
           "meaning": "제목·썸네일이 눌러 보게 했는가(포장). 클릭 수 합 ÷ 노출 합. 스튜디오 값",
           "unit": "%",
-          "n": 16,
-          "median": 2.82,
-          "upper": 5.04,
-          "spreadRatio": 1.7872340425531916,
+          "n": 17,
+          "median": 1.82,
+          "upper": 4.8,
+          "spreadRatio": 2.6373626373626373,
           "promoteRule": "비율",
           "champion": {
             "videoId": "ROks87qezuU",
@@ -1514,15 +1514,15 @@
             "clicks": 9,
             "abTest": "completed"
           },
-          "promoteAbove": 11.491914893617022,
+          "promoteAbove": 16.95824175824176,
           "lowSample": true,
           "sampleNote": "표본 작음: 기준 영상의 첫 7일 노출이 140회로 1000회 미만 — 참고용(가설)",
           "abTestedCount": 6,
           "mixedNote": "기준 영상에 제목·썸네일 A/B 테스트가 걸려 있어 시안이 섞인 값(어느 제목·썸네일 덕인지 가릴 수 없다)",
           "coverage": {
-            "have": 16,
-            "recorded": 32,
-            "eligible": 32
+            "have": 17,
+            "recorded": 33,
+            "eligible": 33
           },
           "catchingUp": false,
           "catchingUpNote": null,
@@ -1530,9 +1530,15 @@
           "confidence": "가설"
         }
       },
-      "lengthMedianSeconds": 429,
+      "lengthMedianSeconds": 420,
       "recent": {
         "views7d": [
+          {
+            "videoId": "cW9pREzzrt0",
+            "publishedAt": "2026-11-26T14:00:13Z",
+            "durationSeconds": 413,
+            "value": 20
+          },
           {
             "videoId": "91aunP3N8mQ",
             "publishedAt": "2026-11-23T14:00:25Z",
@@ -1728,6 +1734,12 @@
         ],
         "watchSeconds7d": [
           {
+            "videoId": "cW9pREzzrt0",
+            "publishedAt": "2026-11-26T14:00:13Z",
+            "durationSeconds": 413,
+            "value": 82
+          },
+          {
             "videoId": "91aunP3N8mQ",
             "publishedAt": "2026-11-23T14:00:25Z",
             "durationSeconds": 416,
@@ -1922,6 +1934,12 @@
         ],
         "subs7d": [
           {
+            "videoId": "cW9pREzzrt0",
+            "publishedAt": "2026-11-26T14:00:13Z",
+            "durationSeconds": 413,
+            "value": 0
+          },
+          {
             "videoId": "91aunP3N8mQ",
             "publishedAt": "2026-11-23T14:00:25Z",
             "durationSeconds": 416,
@@ -2115,6 +2133,14 @@
           }
         ],
         "impressions7d": [
+          {
+            "videoId": "cW9pREzzrt0",
+            "publishedAt": "2026-11-26T14:00:13Z",
+            "durationSeconds": 413,
+            "value": 225,
+            "impressions": 225,
+            "clicks": 3
+          },
           {
             "videoId": "91aunP3N8mQ",
             "publishedAt": "2026-11-23T14:00:25Z",
@@ -2373,6 +2399,14 @@
           }
         ],
         "ctr7d": [
+          {
+            "videoId": "cW9pREzzrt0",
+            "publishedAt": "2026-11-26T14:00:13Z",
+            "durationSeconds": 413,
+            "value": 1.33,
+            "impressions": 225,
+            "clicks": 3
+          },
           {
             "videoId": "91aunP3N8mQ",
             "publishedAt": "2026-11-23T14:00:25Z",
@@ -2633,18 +2667,18 @@
       },
       "reference": {
         "subsPer1000Views": {
-          "value": 8.247422680412372,
+          "value": 7.920792079207921,
           "totalSubs": 4,
-          "totalViews": 485,
-          "n": 32
+          "totalViews": 505,
+          "n": 33
         },
         "watchRatio": {
-          "median": 0.23492723492723494,
-          "n": 32
+          "median": 0.2146118721461187,
+          "n": 33
         },
         "totalWatchMinutes": {
           "median": 11.9,
-          "n": 32
+          "n": 33
         },
         "note": "기준선이 아니라 참고 표시다. 유튜브 추천 순위 신호에는 평균 시청 지속 시간과 평균 시청 비율(%)이 모두 들어가고, 썸네일 테스트의 승자는 시청 시간으로 정해진다. 시청률(%)은 아주 짧은 영상이 다시 보기로 100%를 넘겨서 기준선에서는 뺐다."
       }

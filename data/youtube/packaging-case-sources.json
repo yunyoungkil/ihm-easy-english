@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-06",
+  "updatedAt": "2026-12-07",
   "note": "썸네일 사례집 새벽 자동 수집용 이웃 분야 개인·팀 유튜버 채널 목록(한국 15 + 해외 5, 75:25 비율) 및 실패 쿨다운 기록(방송국·언론·음원·영화사·게임 제외).",
   "channels": [
     {
@@ -99,14 +99,14 @@
       "title": "원지의하루",
       "genre": "여행·일상",
       "region": "kr",
-      "lastScannedAt": null
+      "lastScannedAt": "2026-12-06T16:03:34.471Z"
     },
     {
       "channelId": "UCwuxqcbYx1x3bC10C00a1qQ",
       "title": "코리아원정대",
       "genre": "해외반응",
       "region": "kr",
-      "lastScannedAt": null
+      "lastScannedAt": "2026-12-06T16:03:34.471Z"
     },
     {
       "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA",

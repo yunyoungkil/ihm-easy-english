@@ -1,9 +1,887 @@
 {
   "schemaVersion": 2,
-  "collectedAt": null,
-  "mode": "on-demand-14d",
-  "note": "매일 수집 중단 — 기획 진입 시 필요할 때만 1회 조사",
-  "googleTrends": [],
-  "youtubeTrending": [],
-  "history": []
+  "region": "KR",
+  "retentionDays": 14,
+  "collectedAt": "2026-12-06T07:28:24.835Z",
+  "lastAttemptAt": "2026-12-06T07:28:24.835Z",
+  "sources": {
+    "googleTrendsKr": {
+      "ok": true,
+      "fetchedAt": "2026-12-06T07:28:24.835Z",
+      "count": 10,
+      "stale": false,
+      "error": null
+    },
+    "youtubePopularKr": {
+      "ok": true,
+      "fetchedAt": "2026-12-06T07:28:24.835Z",
+      "count": 20,
+      "stale": false,
+      "error": null
+    },
+    "overseasKoreanYt": {
+      "ok": false,
+      "disabled": true,
+      "fetchedAt": null,
+      "count": 0,
+      "stale": false,
+      "error": "수집 중지(2026-12-02 사용자 결정)"
+    }
+  },
+  "googleTrends": [
+    {
+      "source": "google-trends-kr",
+      "keyword": "정기예금",
+      "approxTraffic": "500+",
+      "publishedAt": "2026-12-06T06:20:00.000Z",
+      "newsItems": [
+        {
+          "title": "은행 정기예금 금리 줄줄이 인상…연 4%대 상품 속속 등장",
+          "source": "연합뉴스",
+          "url": "https://www.yna.co.kr/view/AKR20261205042600002"
+        },
+        {
+          "title": "은행권 수신금리 경쟁 치열…KB·우리 이어 하나도 인상",
+          "source": "머니투데이",
+          "url": "https://www.mt.co.kr/finance/2026/12/06/2026120610275532872"
+        },
+        {
+          "title": "대기업·금융기관 뭉칫돈 유입…5대 은행 정기예금 7조원 늘어",
+          "source": "매일경제",
+          "url": "https://www.mk.co.kr/news/economy/12227000"
+        }
+      ]
+    },
+    {
+      "source": "google-trends-kr",
+      "keyword": "hd한국조선해양",
+      "approxTraffic": "100+",
+      "publishedAt": "2026-12-06T06:20:00.000Z",
+      "newsItems": [
+        {
+          "title": "국내 조선업 내년 수주 17% 감소 전망",
+          "source": "연합뉴스TV",
+          "url": "https://www.yonhapnewstv.co.kr/news/MYH20261206154723BRc"
+        },
+        {
+          "title": "선박 발주량 줄고, 中 경쟁 심화… 내년 조선 수주 17% 감소 전망",
+          "source": "서울경제",
+          "url": "https://www.sedaily.com/article/20123245"
+        },
+        {
+          "title": "K-조선, 수주는 늘었는데 점유율은 하락…중국과 격차 확대",
+          "source": "지디넷코리아",
+          "url": "https://zdnet.co.kr/view/?no=20261204175244"
+        }
+      ]
+    },
+    {
+      "source": "google-trends-kr",
+      "keyword": "이정현",
+      "approxTraffic": "200+",
+      "publishedAt": "2026-12-06T06:10:00.000Z",
+      "newsItems": [
+        {
+          "title": "이정현, 27일 비연예인 연인과 결혼한다",
+          "source": "뉴시스",
+          "url": "https://www.newsis.com/view/NISX20261206_0003897294"
+        },
+        {
+          "title": "'미스터션샤인' 속 그 일본군…배우 이정현 27일 결혼한다",
+          "source": "머니투데이",
+          "url": "https://www.mt.co.kr/entertainment/2026/12/06/2026120609042191586"
+        },
+        {
+          "title": "'신병' 이정현, 12월 27일 비연예인 연인과 결혼 [공식]",
+          "source": "Chosunbiz",
+          "url": "https://biz.chosun.com/entertainment/enter_general/2026/12/06/GMYGCODCMNSDIMLBGQZWGNTDGY/"
+        }
+      ]
+    },
+    {
+      "source": "google-trends-kr",
+      "keyword": "비건뉴스",
+      "approxTraffic": "500+",
+      "publishedAt": "2026-12-06T05:40:00.000Z",
+      "newsItems": [
+        {
+          "title": "포르투갈 치즈 응고제는 식물성…양젖 쓰면 비건 아냐",
+          "source": "비건뉴스",
+          "url": "https://www.vegannews.co.kr/news/article.html?no=417408"
+        },
+        {
+          "title": "강원 환경교육 강사 워크숍, 7일까지 신청",
+          "source": "비건뉴스",
+          "url": "https://www.vegannews.co.kr/news/article.html?no=417413"
+        },
+        {
+          "title": "“왜 복층창 가장자리부터 젖을까?” 낮은 표면온도와 실내 습도 때문",
+          "source": "비건뉴스",
+          "url": "https://www.vegannews.co.kr/news/article.html?no=417410"
+        }
+      ]
+    },
+    {
+      "source": "google-trends-kr",
+      "keyword": "광산",
+      "approxTraffic": "200+",
+      "publishedAt": "2026-12-06T05:40:00.000Z",
+      "newsItems": [
+        {
+          "title": "파키스탄, 무장단체 광산 인질극 진압…인질 8명·군인 1명 숨져",
+          "source": "KBS 뉴스",
+          "url": "https://news.kbs.co.kr/news/view.do?ncd=8731186"
+        },
+        {
+          "title": "파키스탄 무장단체, 광산 공격 5명 사망…20여명 붙잡고 인질극(종합)",
+          "source": "연합뉴스",
+          "url": "https://www.yna.co.kr/view/AKR20261205041251084"
+        },
+        {
+          "title": "파키스탄 무장단체, 광산 습격 인질극...외국인 등 8명 살해",
+          "source": "YTN",
+          "url": "https://www.ytn.co.kr/_ln/0104_202612061019092310"
+        }
+      ]
+    },
+    {
+      "source": "google-trends-kr",
+      "keyword": "앤 트로픽",
+      "approxTraffic": "1000+",
+      "publishedAt": "2026-12-06T05:20:00.000Z",
+      "newsItems": [
+        {
+          "title": "AI로 인터넷 암호 약점 찾아내고 ‘깜짝’···오픈AI·앤트로픽 “내년 초까지 암호체계 전환”",
+          "source": "경향신문",
+          "url": "https://www.khan.co.kr/article/202612061122001"
+        },
+        {
+          "title": "비트코인, 4만달러 붕괴서 회복…앤트로픽·오픈AI “차세대 암호 전환 내년 상반기로 앞당겨”",
+          "source": "서울경제",
+          "url": "https://www.sedaily.com/article/20123255"
+        },
+        {
+          "title": "최근 암호학 발전에 관한 Anthropic과 OpenAI의 공동 성명",
+          "source": "GeekNews",
+          "url": "https://news.hada.io/topic?id=38430"
+        }
+      ]
+    },
+    {
+      "source": "google-trends-kr",
+      "keyword": "대구 한국가스공사 대 썬더스",
+      "approxTraffic": "500+",
+      "publishedAt": "2026-12-06T05:00:00.000Z",
+      "newsItems": [
+        {
+          "title": "정관장 유도훈 감독 \"연패를 타지 않는 게 중요하다\"",
+          "source": "rookie.co.kr",
+          "url": "https://www.rookie.co.kr/news/articleView.html?idxno=131729"
+        }
+      ]
+    },
+    {
+      "source": "google-trends-kr",
+      "keyword": "골프",
+      "approxTraffic": "2000+",
+      "publishedAt": "2026-12-06T05:00:00.000Z",
+      "newsItems": [
+        {
+          "title": "김시우, 히어로 월드 챌린지 3R 공동 6위…셰플러 공동 선두",
+          "source": "연합뉴스",
+          "url": "https://www.yna.co.kr/view/AKR20261206016400007"
+        },
+        {
+          "title": "‘1.85m 스리 퍼트’ 우즈, 2R도 75타… 드라이버는 4위인데 퍼트·쇼트 게임 극심한 난조",
+          "source": "조선일보",
+          "url": "https://www.chosun.com/international/international_general/2026/12/05/6BQFZPWK7ZC6VFFD4CTO2R5PD4/"
+        },
+        {
+          "title": "김주형, 히어로 월드 챌린지 3R 공동 13위",
+          "source": "뉴시스",
+          "url": "https://www.newsis.com/view/NISI20261206_0002311790"
+        }
+      ]
+    },
+    {
+      "source": "google-trends-kr",
+      "keyword": "수원 kt 대 부산 kcc",
+      "approxTraffic": "1000+",
+      "publishedAt": "2026-12-06T04:40:00.000Z",
+      "newsItems": [
+        {
+          "title": "'1순위' 신인 이동근 데뷔한 프로농구 kt, 현대모비스에 완승",
+          "source": "연합뉴스",
+          "url": "https://www.yna.co.kr/view/AKR20261204172600007"
+        },
+        {
+          "title": "[AI상보] '배스 30점' KT, 현대모비스 85-69 완파…전체 1순위 신인 이동근 데뷔",
+          "source": "뉴스핌",
+          "url": "https://www.newspim.com/news/view/20261204001164"
+        },
+        {
+          "title": "프로 데뷔전 치른 1순위 신인 이동근 “아직도 꿈같아…득점 보탬되겠다”",
+          "source": "한겨레",
+          "url": "https://www.hani.co.kr/arti/sports/basketball/1290627.html"
+        }
+      ]
+    },
+    {
+      "source": "google-trends-kr",
+      "keyword": "경제",
+      "approxTraffic": "1000+",
+      "publishedAt": "2026-12-06T04:40:00.000Z",
+      "newsItems": [
+        {
+          "title": "한은은 4.1%·노무라는 2.9%…엇갈리는 내년 한국 경제 전망",
+          "source": "연합뉴스",
+          "url": "https://www.yna.co.kr/view/AKR20261205040600002"
+        },
+        {
+          "title": "한은 4.1%·노무라 2.9%… 엇갈리는 내년 韓 성장률 전망",
+          "source": "Chosunbiz",
+          "url": "https://biz.chosun.com/policy/policy_sub/2026/12/06/TVQDPGHOCJFORFVJKAP4YAOUZ4/"
+        },
+        {
+          "title": "OECD, 올해 한국 경제 성장률 3.8%로 올려…내년엔 3.1%",
+          "source": "대한민국 정책브리핑",
+          "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977271"
+        }
+      ]
+    }
+  ],
+  "youtubePopular": [
+    {
+      "source": "youtube-popular-kr",
+      "videoId": "12s3TIigzeI",
+      "title": "Love is Blind (Feat. Jung Kook of BTS)",
+      "channelId": "UCuO7_otWgte9BU9yIvxWUFQ",
+      "channelTitle": "CODE KUNST - Topic",
+      "publishedAt": "2026-12-03T09:02:33.000Z",
+      "categoryId": "10",
+      "viewCount": 5790336
+    },
+    {
+      "source": "youtube-popular-kr",
+      "videoId": "WsSSjE8uPKo",
+      "title": "마블 아이언맨 | 공식 공개 트레일러",
+      "channelId": "UC5v6Nru_u2uDfY7p_8IGypA",
+      "channelTitle": "ElectronicArtsKorea",
+      "publishedAt": "2026-12-03T16:06:29.000Z",
+      "categoryId": "20",
+      "viewCount": 727422
+    },
+    {
+      "source": "youtube-popular-kr",
+      "videoId": "gLMO4QQWw0c",
+      "title": "이 병원엔 충격적인 진실이 숨겨져있었다. (나빠 종합병원 2화)",
+      "channelId": "UCNOYTSGiu9bV6VjqnJa4ojw",
+      "channelTitle": "멜로우TV",
+      "publishedAt": "2026-12-05T03:00:10.000Z",
+      "categoryId": "20",
+      "viewCount": 451125
+    },
+    {
+      "source": "youtube-popular-kr",
+      "videoId": "3ojUPaBrsOI",
+      "title": "One Love Heals Another",
+      "channelId": "UCDLnXahUsKws6j-ENDsGbqg",
+      "channelTitle": "Jung Yi Han - Topic",
+      "publishedAt": "2026-11-29T03:04:22.000Z",
+      "categoryId": "10",
+      "viewCount": 140099
+    },
+    {
+      "source": "youtube-popular-kr",
+      "videoId": "za6HL_YiM7Y",
+      "title": "[어벤져스: 둠스데이] 마침내 시작된 예매 전쟁",
+      "channelId": "UCSB5FOwUVnAhGo_o99IhxYA",
+      "channelTitle": "MarvelKorea",
+      "publishedAt": "2026-12-03T07:56:14.000Z",
+      "categoryId": "24",
+      "viewCount": 563160
+    },
+    {
+      "source": "youtube-popular-kr",
+      "videoId": "q9M8APpl7iQ",
+      "title": "결승까지 \"단 두대\" | 멸망전 4강 | 멸망전 EP.15",
+      "channelId": "UCyoSQyaCrZHro6F_nBiXIYg",
+      "channelTitle": "클리드",
+      "publishedAt": "2026-12-05T10:50:38.000Z",
+      "categoryId": "20",
+      "viewCount": 364020
+    },
+    {
+      "source": "youtube-popular-kr",
+      "videoId": "EWLIVoDJ26s",
+      "title": "BIGBANG - ‘기립 (GiiiRIP)’ PERFORMANCE VIDEO",
+      "channelId": "UCzw-C7fNfs018R1FzIKnlaA",
+      "channelTitle": "BIGBANG",
+      "publishedAt": "2026-12-04T09:00:02.000Z",
+      "categoryId": "10",
+      "viewCount": 1459474
+    },
+    {
+      "source": "youtube-popular-kr",
+      "videoId": "k6xDu0E5_aw",
+      "title": "토르가 진짜 미쳤습니다.. ≪어벤져스: 둠스데이≫ 메인 예고편 나노 분석 4탄 & 댓글 떡밥 총정리",
+      "channelId": "UCKBzr20577Xcn0LJoRVES_A",
+      "channelTitle": "무비띵크_Movie Think",
+      "publishedAt": "2026-12-01T07:05:26.000Z",
+      "categoryId": "1",
+      "viewCount": 1051952
+    },
+    {
+      "source": "youtube-popular-kr",
+      "videoId": "_ZEB_lcRONs",
+      "title": "아니 이게 뭐라고 300명이 지원함?",
+      "channelId": "UCta_NRwnsUaew0t3VNxBNyg",
+      "channelTitle": "김재원의 즐거운 세상",
+      "publishedAt": "2026-12-05T07:00:23.000Z",
+      "categoryId": "20",
+      "viewCount": 550789
+    },
+    {
+      "source": "youtube-popular-kr",
+      "videoId": "k7dKLYE_NaY",
+      "title": "Spring After Winter",
+      "channelId": "UCRXXC1rD5QLcU1af4cafscA",
+      "channelTitle": "Blin - Topic",
+      "publishedAt": "2026-11-29T03:02:46.000Z",
+      "categoryId": "10",
+      "viewCount": 60870
+    },
+    {
+      "source": "youtube-popular-kr",
+      "videoId": "jvnKh_znwuE",
+      "title": "Spider-Man: Beyond the Spider-Verse - Official Location Found Teaser Trailer (2027)",
+      "channelId": "UCKy1dAqELo0zrOtPkf0eTMw",
+      "channelTitle": "IGN",
+      "publishedAt": "2026-12-04T23:59:06.000Z",
+      "categoryId": "24",
+      "viewCount": 7251121
+    },
+    {
+      "source": "youtube-popular-kr",
+      "videoId": "n049ExL9zdM",
+      "title": "'모먼트 13카 강화' AC밀란 종결팀 완성해버린 김민교 ㄷㄷ..",
+      "channelId": "UCBA9XaL5wCdHnC5EmEzwrqw",
+      "channelTitle": "튜브김민교",
+      "publishedAt": "2026-12-06T03:00:26.000Z",
+      "categoryId": "20",
+      "viewCount": 162033
+    },
+    {
+      "source": "youtube-popular-kr",
+      "videoId": "Vt-iCfowxfI",
+      "title": "유령열차 (Ghost Train) / 하츠네 미쿠・카사네 테토",
+      "channelId": "UCWf4-qM-qqC6qefImjklAYg",
+      "channelTitle": "TRAP CHICK 트랩칙",
+      "publishedAt": "2026-12-05T11:00:11.000Z",
+      "categoryId": "10",
+      "viewCount": 670596
+    },
+    {
+      "source": "youtube-popular-kr",
+      "videoId": "SjiN0breocw",
+      "title": "청소 게임 처음하는 친구와 *1,000,000*개 건초를 치우는 스토리 게임",
+      "channelId": "UCJGww2K__Q3y-MtDi0XWH2w",
+      "channelTitle": "YouTube지누",
+      "publishedAt": "2026-12-05T07:00:40.000Z",
+      "categoryId": "20",
+      "viewCount": 378480
+    },
+    {
+      "source": "youtube-popular-kr",
+      "videoId": "XDZgfLuslXI",
+      "title": "I Tried to Unlove You",
+      "channelId": "UCu90gJfilAG-rj7M5AngKaA",
+      "channelTitle": "DOKO - Topic",
+      "publishedAt": "2026-11-30T09:02:46.000Z",
+      "categoryId": "10",
+      "viewCount": 194313
+    },
+    {
+      "source": "youtube-popular-kr",
+      "videoId": "0VM7TU9URIs",
+      "title": "전설",
+      "channelId": "UCrRp1aQsImkBqbO5FwZTA_w",
+      "channelTitle": "전설",
+      "publishedAt": "2026-12-05T15:16:38.000Z",
+      "categoryId": "20",
+      "viewCount": 2296646
+    },
+    {
+      "source": "youtube-popular-kr",
+      "videoId": "tvNRE7SfBSQ",
+      "title": "A Beautiful Farewell",
+      "channelId": "UCsFiaGDJg1uGS6Kt9k_ytDw",
+      "channelTitle": "John Park - Topic",
+      "publishedAt": "2026-12-05T09:02:33.000Z",
+      "categoryId": "10",
+      "viewCount": 13501
+    },
+    {
+      "source": "youtube-popular-kr",
+      "videoId": "JaqpQie_9ao",
+      "title": "교도소가 생긴 마인크래프트 서버 생존기",
+      "channelId": "UCIigIgtZ65TiGQSmnVJaUCQ",
+      "channelTitle": "코마",
+      "publishedAt": "2026-12-04T07:24:10.000Z",
+      "categoryId": "20",
+      "viewCount": 777324
+    },
+    {
+      "source": "youtube-popular-kr",
+      "videoId": "nVf33gA_rMk",
+      "title": "White Winter(2027)",
+      "channelId": "UCqL8UzFdTqCy7aV1tdSKD6g",
+      "channelTitle": "Ashatree - Topic",
+      "publishedAt": "2026-12-04T09:00:27.000Z",
+      "categoryId": "10",
+      "viewCount": 62790
+    },
+    {
+      "source": "youtube-popular-kr",
+      "videoId": "JLZyrScA-4U",
+      "title": "\"최강팀 탄생\" 이번 SLL 우승 노려보겠습니다｜2026 SLL EP.01",
+      "channelId": "UC1dG3vI9FfHnH3YgyeKUz_A",
+      "channelTitle": "저라뎃 JUSTLIKETHAT",
+      "publishedAt": "2026-12-04T13:43:56.000Z",
+      "categoryId": "20",
+      "viewCount": 529235
+    }
+  ],
+  "overseasKorean": [],
+  "history": [
+    {
+      "date": "2026-12-06",
+      "collectedAt": "2026-12-06T07:28:24.835Z",
+      "googleTrends": [
+        {
+          "source": "google-trends-kr",
+          "keyword": "정기예금",
+          "approxTraffic": "500+",
+          "publishedAt": "2026-12-06T06:20:00.000Z",
+          "newsItems": [
+            {
+              "title": "은행 정기예금 금리 줄줄이 인상…연 4%대 상품 속속 등장",
+              "source": "연합뉴스",
+              "url": "https://www.yna.co.kr/view/AKR20261205042600002"
+            },
+            {
+              "title": "은행권 수신금리 경쟁 치열…KB·우리 이어 하나도 인상",
+              "source": "머니투데이",
+              "url": "https://www.mt.co.kr/finance/2026/12/06/2026120610275532872"
+            },
+            {
+              "title": "대기업·금융기관 뭉칫돈 유입…5대 은행 정기예금 7조원 늘어",
+              "source": "매일경제",
+              "url": "https://www.mk.co.kr/news/economy/12227000"
+            }
+          ]
+        },
+        {
+          "source": "google-trends-kr",
+          "keyword": "hd한국조선해양",
+          "approxTraffic": "100+",
+          "publishedAt": "2026-12-06T06:20:00.000Z",
+          "newsItems": [
+            {
+              "title": "국내 조선업 내년 수주 17% 감소 전망",
+              "source": "연합뉴스TV",
+              "url": "https://www.yonhapnewstv.co.kr/news/MYH20261206154723BRc"
+            },
+            {
+              "title": "선박 발주량 줄고, 中 경쟁 심화… 내년 조선 수주 17% 감소 전망",
+              "source": "서울경제",
+              "url": "https://www.sedaily.com/article/20123245"
+            },
+            {
+              "title": "K-조선, 수주는 늘었는데 점유율은 하락…중국과 격차 확대",
+              "source": "지디넷코리아",
+              "url": "https://zdnet.co.kr/view/?no=20261204175244"
+            }
+          ]
+        },
+        {
+          "source": "google-trends-kr",
+          "keyword": "이정현",
+          "approxTraffic": "200+",
+          "publishedAt": "2026-12-06T06:10:00.000Z",
+          "newsItems": [
+            {
+              "title": "이정현, 27일 비연예인 연인과 결혼한다",
+              "source": "뉴시스",
+              "url": "https://www.newsis.com/view/NISX20261206_0003897294"
+            },
+            {
+              "title": "'미스터션샤인' 속 그 일본군…배우 이정현 27일 결혼한다",
+              "source": "머니투데이",
+              "url": "https://www.mt.co.kr/entertainment/2026/12/06/2026120609042191586"
+            },
+            {
+              "title": "'신병' 이정현, 12월 27일 비연예인 연인과 결혼 [공식]",
+              "source": "Chosunbiz",
+              "url": "https://biz.chosun.com/entertainment/enter_general/2026/12/06/GMYGCODCMNSDIMLBGQZWGNTDGY/"
+            }
+          ]
+        },
+        {
+          "source": "google-trends-kr",
+          "keyword": "비건뉴스",
+          "approxTraffic": "500+",
+          "publishedAt": "2026-12-06T05:40:00.000Z",
+          "newsItems": [
+            {
+              "title": "포르투갈 치즈 응고제는 식물성…양젖 쓰면 비건 아냐",
+              "source": "비건뉴스",
+              "url": "https://www.vegannews.co.kr/news/article.html?no=417408"
+            },
+            {
+              "title": "강원 환경교육 강사 워크숍, 7일까지 신청",
+              "source": "비건뉴스",
+              "url": "https://www.vegannews.co.kr/news/article.html?no=417413"
+            },
+            {
+              "title": "“왜 복층창 가장자리부터 젖을까?” 낮은 표면온도와 실내 습도 때문",
+              "source": "비건뉴스",
+              "url": "https://www.vegannews.co.kr/news/article.html?no=417410"
+            }
+          ]
+        },
+        {
+          "source": "google-trends-kr",
+          "keyword": "광산",
+          "approxTraffic": "200+",
+          "publishedAt": "2026-12-06T05:40:00.000Z",
+          "newsItems": [
+            {
+              "title": "파키스탄, 무장단체 광산 인질극 진압…인질 8명·군인 1명 숨져",
+              "source": "KBS 뉴스",
+              "url": "https://news.kbs.co.kr/news/view.do?ncd=8731186"
+            },
+            {
+              "title": "파키스탄 무장단체, 광산 공격 5명 사망…20여명 붙잡고 인질극(종합)",
+              "source": "연합뉴스",
+              "url": "https://www.yna.co.kr/view/AKR20261205041251084"
+            },
+            {
+              "title": "파키스탄 무장단체, 광산 습격 인질극...외국인 등 8명 살해",
+              "source": "YTN",
+              "url": "https://www.ytn.co.kr/_ln/0104_202612061019092310"
+            }
+          ]
+        },
+        {
+          "source": "google-trends-kr",
+          "keyword": "앤 트로픽",
+          "approxTraffic": "1000+",
+          "publishedAt": "2026-12-06T05:20:00.000Z",
+          "newsItems": [
+            {
+              "title": "AI로 인터넷 암호 약점 찾아내고 ‘깜짝’···오픈AI·앤트로픽 “내년 초까지 암호체계 전환”",
+              "source": "경향신문",
+              "url": "https://www.khan.co.kr/article/202612061122001"
+            },
+            {
+              "title": "비트코인, 4만달러 붕괴서 회복…앤트로픽·오픈AI “차세대 암호 전환 내년 상반기로 앞당겨”",
+              "source": "서울경제",
+              "url": "https://www.sedaily.com/article/20123255"
+            },
+            {
+              "title": "최근 암호학 발전에 관한 Anthropic과 OpenAI의 공동 성명",
+              "source": "GeekNews",
+              "url": "https://news.hada.io/topic?id=38430"
+            }
+          ]
+        },
+        {
+          "source": "google-trends-kr",
+          "keyword": "대구 한국가스공사 대 썬더스",
+          "approxTraffic": "500+",
+          "publishedAt": "2026-12-06T05:00:00.000Z",
+          "newsItems": [
+            {
+              "title": "정관장 유도훈 감독 \"연패를 타지 않는 게 중요하다\"",
+              "source": "rookie.co.kr",
+              "url": "https://www.rookie.co.kr/news/articleView.html?idxno=131729"
+            }
+          ]
+        },
+        {
+          "source": "google-trends-kr",
+          "keyword": "골프",
+          "approxTraffic": "2000+",
+          "publishedAt": "2026-12-06T05:00:00.000Z",
+          "newsItems": [
+            {
+              "title": "김시우, 히어로 월드 챌린지 3R 공동 6위…셰플러 공동 선두",
+              "source": "연합뉴스",
+              "url": "https://www.yna.co.kr/view/AKR20261206016400007"
+            },
+            {
+              "title": "‘1.85m 스리 퍼트’ 우즈, 2R도 75타… 드라이버는 4위인데 퍼트·쇼트 게임 극심한 난조",
+              "source": "조선일보",
+              "url": "https://www.chosun.com/international/international_general/2026/12/05/6BQFZPWK7ZC6VFFD4CTO2R5PD4/"
+            },
+            {
+              "title": "김주형, 히어로 월드 챌린지 3R 공동 13위",
+              "source": "뉴시스",
+              "url": "https://www.newsis.com/view/NISI20261206_0002311790"
+            }
+          ]
+        },
+        {
+          "source": "google-trends-kr",
+          "keyword": "수원 kt 대 부산 kcc",
+          "approxTraffic": "1000+",
+          "publishedAt": "2026-12-06T04:40:00.000Z",
+          "newsItems": [
+            {
+              "title": "'1순위' 신인 이동근 데뷔한 프로농구 kt, 현대모비스에 완승",
+              "source": "연합뉴스",
+              "url": "https://www.yna.co.kr/view/AKR20261204172600007"
+            },
+            {
+              "title": "[AI상보] '배스 30점' KT, 현대모비스 85-69 완파…전체 1순위 신인 이동근 데뷔",
+              "source": "뉴스핌",
+              "url": "https://www.newspim.com/news/view/20261204001164"
+            },
+            {
+              "title": "프로 데뷔전 치른 1순위 신인 이동근 “아직도 꿈같아…득점 보탬되겠다”",
+              "source": "한겨레",
+              "url": "https://www.hani.co.kr/arti/sports/basketball/1290627.html"
+            }
+          ]
+        },
+        {
+          "source": "google-trends-kr",
+          "keyword": "경제",
+          "approxTraffic": "1000+",
+          "publishedAt": "2026-12-06T04:40:00.000Z",
+          "newsItems": [
+            {
+              "title": "한은은 4.1%·노무라는 2.9%…엇갈리는 내년 한국 경제 전망",
+              "source": "연합뉴스",
+              "url": "https://www.yna.co.kr/view/AKR20261205040600002"
+            },
+            {
+              "title": "한은 4.1%·노무라 2.9%… 엇갈리는 내년 韓 성장률 전망",
+              "source": "Chosunbiz",
+              "url": "https://biz.chosun.com/policy/policy_sub/2026/12/06/TVQDPGHOCJFORFVJKAP4YAOUZ4/"
+            },
+            {
+              "title": "OECD, 올해 한국 경제 성장률 3.8%로 올려…내년엔 3.1%",
+              "source": "대한민국 정책브리핑",
+              "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977271"
+            }
+          ]
+        }
+      ],
+      "youtubePopular": [
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "12s3TIigzeI",
+          "title": "Love is Blind (Feat. Jung Kook of BTS)",
+          "channelId": "UCuO7_otWgte9BU9yIvxWUFQ",
+          "channelTitle": "CODE KUNST - Topic",
+          "publishedAt": "2026-12-03T09:02:33.000Z",
+          "categoryId": "10",
+          "viewCount": 5790336
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "WsSSjE8uPKo",
+          "title": "마블 아이언맨 | 공식 공개 트레일러",
+          "channelId": "UC5v6Nru_u2uDfY7p_8IGypA",
+          "channelTitle": "ElectronicArtsKorea",
+          "publishedAt": "2026-12-03T16:06:29.000Z",
+          "categoryId": "20",
+          "viewCount": 727422
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "gLMO4QQWw0c",
+          "title": "이 병원엔 충격적인 진실이 숨겨져있었다. (나빠 종합병원 2화)",
+          "channelId": "UCNOYTSGiu9bV6VjqnJa4ojw",
+          "channelTitle": "멜로우TV",
+          "publishedAt": "2026-12-05T03:00:10.000Z",
+          "categoryId": "20",
+          "viewCount": 451125
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "3ojUPaBrsOI",
+          "title": "One Love Heals Another",
+          "channelId": "UCDLnXahUsKws6j-ENDsGbqg",
+          "channelTitle": "Jung Yi Han - Topic",
+          "publishedAt": "2026-11-29T03:04:22.000Z",
+          "categoryId": "10",
+          "viewCount": 140099
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "za6HL_YiM7Y",
+          "title": "[어벤져스: 둠스데이] 마침내 시작된 예매 전쟁",
+          "channelId": "UCSB5FOwUVnAhGo_o99IhxYA",
+          "channelTitle": "MarvelKorea",
+          "publishedAt": "2026-12-03T07:56:14.000Z",
+          "categoryId": "24",
+          "viewCount": 563160
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "q9M8APpl7iQ",
+          "title": "결승까지 \"단 두대\" | 멸망전 4강 | 멸망전 EP.15",
+          "channelId": "UCyoSQyaCrZHro6F_nBiXIYg",
+          "channelTitle": "클리드",
+          "publishedAt": "2026-12-05T10:50:38.000Z",
+          "categoryId": "20",
+          "viewCount": 364020
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "EWLIVoDJ26s",
+          "title": "BIGBANG - ‘기립 (GiiiRIP)’ PERFORMANCE VIDEO",
+          "channelId": "UCzw-C7fNfs018R1FzIKnlaA",
+          "channelTitle": "BIGBANG",
+          "publishedAt": "2026-12-04T09:00:02.000Z",
+          "categoryId": "10",
+          "viewCount": 1459474
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "k6xDu0E5_aw",
+          "title": "토르가 진짜 미쳤습니다.. ≪어벤져스: 둠스데이≫ 메인 예고편 나노 분석 4탄 & 댓글 떡밥 총정리",
+          "channelId": "UCKBzr20577Xcn0LJoRVES_A",
+          "channelTitle": "무비띵크_Movie Think",
+          "publishedAt": "2026-12-01T07:05:26.000Z",
+          "categoryId": "1",
+          "viewCount": 1051952
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "_ZEB_lcRONs",
+          "title": "아니 이게 뭐라고 300명이 지원함?",
+          "channelId": "UCta_NRwnsUaew0t3VNxBNyg",
+          "channelTitle": "김재원의 즐거운 세상",
+          "publishedAt": "2026-12-05T07:00:23.000Z",
+          "categoryId": "20",
+          "viewCount": 550789
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "k7dKLYE_NaY",
+          "title": "Spring After Winter",
+          "channelId": "UCRXXC1rD5QLcU1af4cafscA",
+          "channelTitle": "Blin - Topic",
+          "publishedAt": "2026-11-29T03:02:46.000Z",
+          "categoryId": "10",
+          "viewCount": 60870
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "jvnKh_znwuE",
+          "title": "Spider-Man: Beyond the Spider-Verse - Official Location Found Teaser Trailer (2027)",
+          "channelId": "UCKy1dAqELo0zrOtPkf0eTMw",
+          "channelTitle": "IGN",
+          "publishedAt": "2026-12-04T23:59:06.000Z",
+          "categoryId": "24",
+          "viewCount": 7251121
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "n049ExL9zdM",
+          "title": "'모먼트 13카 강화' AC밀란 종결팀 완성해버린 김민교 ㄷㄷ..",
+          "channelId": "UCBA9XaL5wCdHnC5EmEzwrqw",
+          "channelTitle": "튜브김민교",
+          "publishedAt": "2026-12-06T03:00:26.000Z",
+          "categoryId": "20",
+          "viewCount": 162033
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "Vt-iCfowxfI",
+          "title": "유령열차 (Ghost Train) / 하츠네 미쿠・카사네 테토",
+          "channelId": "UCWf4-qM-qqC6qefImjklAYg",
+          "channelTitle": "TRAP CHICK 트랩칙",
+          "publishedAt": "2026-12-05T11:00:11.000Z",
+          "categoryId": "10",
+          "viewCount": 670596
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "SjiN0breocw",
+          "title": "청소 게임 처음하는 친구와 *1,000,000*개 건초를 치우는 스토리 게임",
+          "channelId": "UCJGww2K__Q3y-MtDi0XWH2w",
+          "channelTitle": "YouTube지누",
+          "publishedAt": "2026-12-05T07:00:40.000Z",
+          "categoryId": "20",
+          "viewCount": 378480
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "XDZgfLuslXI",
+          "title": "I Tried to Unlove You",
+          "channelId": "UCu90gJfilAG-rj7M5AngKaA",
+          "channelTitle": "DOKO - Topic",
+          "publishedAt": "2026-11-30T09:02:46.000Z",
+          "categoryId": "10",
+          "viewCount": 194313
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "0VM7TU9URIs",
+          "title": "전설",
+          "channelId": "UCrRp1aQsImkBqbO5FwZTA_w",
+          "channelTitle": "전설",
+          "publishedAt": "2026-12-05T15:16:38.000Z",
+          "categoryId": "20",
+          "viewCount": 2296646
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "tvNRE7SfBSQ",
+          "title": "A Beautiful Farewell",
+          "channelId": "UCsFiaGDJg1uGS6Kt9k_ytDw",
+          "channelTitle": "John Park - Topic",
+          "publishedAt": "2026-12-05T09:02:33.000Z",
+          "categoryId": "10",
+          "viewCount": 13501
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "JaqpQie_9ao",
+          "title": "교도소가 생긴 마인크래프트 서버 생존기",
+          "channelId": "UCIigIgtZ65TiGQSmnVJaUCQ",
+          "channelTitle": "코마",
+          "publishedAt": "2026-12-04T07:24:10.000Z",
+          "categoryId": "20",
+          "viewCount": 777324
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "nVf33gA_rMk",
+          "title": "White Winter(2027)",
+          "channelId": "UCqL8UzFdTqCy7aV1tdSKD6g",
+          "channelTitle": "Ashatree - Topic",
+          "publishedAt": "2026-12-04T09:00:27.000Z",
+          "categoryId": "10",
+          "viewCount": 62790
+        },
+        {
+          "source": "youtube-popular-kr",
+          "videoId": "JLZyrScA-4U",
+          "title": "\"최강팀 탄생\" 이번 SLL 우승 노려보겠습니다｜2026 SLL EP.01",
+          "channelId": "UC1dG3vI9FfHnH3YgyeKUz_A",
+          "channelTitle": "저라뎃 JUSTLIKETHAT",
+          "publishedAt": "2026-12-04T13:43:56.000Z",
+          "categoryId": "20",
+          "viewCount": 529235
+        }
+      ],
+      "overseasKorean": []
+    }
+  ]
 }

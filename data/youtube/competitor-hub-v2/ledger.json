@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T13:48:48.594Z",
+  "updatedAt": "2026-12-06T16:04:39.050Z",
   "entries": {
     "p_7llCpMpC0": {
       "status": "analyzed",
@@ -1058,7 +1058,7 @@
           "at": "2026-11-18T11:00:35Z"
         }
       ],
-      "updatedAt": "2026-12-06T12:40:23.064Z"
+      "updatedAt": "2026-12-06T16:04:39.050Z"
     },
     "UCR8fzJ6zX3HeC2n-agUtyzg": {
       "channelId": "UCR8fzJ6zX3HeC2n-agUtyzg",
@@ -1076,7 +1076,7 @@
           "at": "2026-11-18T11:00:35Z"
         }
       ],
-      "updatedAt": "2026-12-06T12:40:23.064Z"
+      "updatedAt": "2026-12-06T16:04:39.050Z"
     },
     "UCE7K7KI2DVAUxleiclgFukA": {
       "channelId": "UCE7K7KI2DVAUxleiclgFukA",
@@ -1094,18 +1094,18 @@
           "at": "2026-11-18T11:00:35Z"
         }
       ],
-      "updatedAt": "2026-12-06T12:40:23.064Z"
+      "updatedAt": "2026-12-06T16:04:39.050Z"
     }
   },
   "outcomeFeedbackSummary": {
-    "updatedAt": "2026-12-06T12:40:23.064Z",
-    "recordedCount": 24,
+    "updatedAt": "2026-12-06T16:04:39.050Z",
+    "recordedCount": 25,
     "counts": {
       "record_only": 12,
-      "underperformed_rest": 6,
+      "underperformed_rest": 7,
       "true_winner": 5,
       "topic_worked_fix_content": 1,
-      "pending": 12
+      "pending": 11
     }
   }
 }

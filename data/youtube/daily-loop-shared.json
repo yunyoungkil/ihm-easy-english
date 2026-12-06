@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-05T16:00:01.946Z",
+  "startedAt": "2026-12-06T16:00:01.960Z",
   "steps": {
     "codePull": {
       "ok": true,
@@ -21,8 +21,8 @@
       "ok": true,
       "result": {
         "d7": {
-          "applied": 24,
-          "hold": 18,
+          "applied": 25,
+          "hold": 19,
           "harvest": 0,
           "channelDefense": 3,
           "patternsAdded": 0,
@@ -33,7 +33,7 @@
     "postPublish": {
       "ok": true,
       "result": {
-        "at": "2026-12-05T16:00:13.352Z",
+        "at": "2026-12-06T16:00:11.613Z",
         "playlists": {
           "ok": true,
           "actions": {
@@ -48,6 +48,10 @@
         "relatedVideos": {
           "ok": true,
           "linked": []
+        },
+        "pinClicks": {
+          "ok": true,
+          "results": []
         },
         "communityPosts": {
           "ok": true,
@@ -103,41 +107,39 @@
         "merged": [],
         "skipped": [
           {
-            "videoId": "IBgak_ej6g8",
-            "reason": "성인 영어 소리 교육이 아닌 예능·아이돌·클립 추정"
-          },
-          {
-            "videoId": "2uFVuwDDQvg",
-            "reason": "성인 영어 소리 교육이 아닌 예능·아이돌·클립 추정"
-          },
-          {
-            "videoId": "dkRkLr7U9LM",
+            "videoId": "G1auCO9lEU4",
             "reason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
           },
           {
-            "videoId": "g-XZpfbPptQ",
-            "reason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+            "videoId": "U5KuW7efLro",
+            "reason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)",
+            "notRequested": true
           },
           {
-            "videoId": "-z-ALdaJ7Ho",
-            "reason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+            "videoId": "A7695NrFEu0",
+            "reason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)",
+            "notRequested": true
           },
           {
-            "videoId": "1dQlx7jsI5o",
-            "reason": "자막 없음/추출 실패"
+            "videoId": "KRkw4km1Wzc",
+            "reason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)",
+            "notRequested": true
           }
         ],
-        "pendingDone": 11,
-        "pendingDropped": 2,
-        "pendingLeft": 4
+        "transcriptBlocked": true,
+        "pendingDone": 0,
+        "pendingDropped": 0,
+        "pendingLeft": 38,
+        "blocked": true,
+        "pendingSkipped": "쉬는 중"
       }
     },
     "lifetime": {
       "ok": true,
       "result": {
-        "requested": 1,
+        "requested": 2,
         "saved": 1,
-        "first7d": 0,
+        "first7d": 1,
         "first28d": 0,
         "empty": 0,
         "failed": []
@@ -160,27 +162,27 @@
         "done": [
           {
             "period": "4_weeks",
-            "startDate": "2026-11-07",
-            "endDate": "2026-12-05",
-            "videos": 95
+            "startDate": "2026-11-08",
+            "endDate": "2026-12-06",
+            "videos": 96
           },
           {
             "period": "quarter",
-            "startDate": "2026-09-06",
-            "endDate": "2026-12-05",
-            "videos": 95
+            "startDate": "2026-09-07",
+            "endDate": "2026-12-06",
+            "videos": 96
           }
         ],
         "failed": [],
-        "reachMerged": 95
+        "reachMerged": 96
       }
     },
     "studioFirst7d": {
       "ok": true,
       "result": {
-        "pending": 0,
-        "requested": 0,
-        "saved": 0,
+        "pending": 1,
+        "requested": 1,
+        "saved": 1,
         "unusable": 0,
         "failed": []
       }
@@ -191,7 +193,7 @@
         "listed": 102,
         "running": 1,
         "completed": 17,
-        "scanned": 5,
+        "scanned": 1,
         "scanPending": 0
       }
     },
@@ -213,31 +215,40 @@
     "outcomeFeedback": {
       "ok": true,
       "result": {
-        "recordedCount": 24,
+        "recordedCount": 25,
         "counts": {
           "record_only": 12,
-          "underperformed_rest": 6,
+          "underperformed_rest": 7,
           "true_winner": 5,
           "topic_worked_fix_content": 1,
-          "pending": 12
+          "pending": 11
         },
         "channelDefenseCount": 3
+      }
+    },
+    "episodeLedger": {
+      "ok": true,
+      "result": {
+        "videos": 94,
+        "withIngredients": 4,
+        "withResults": 90,
+        "disagree": 4,
+        "wrote": true
       }
     },
     "coldArchive": {
       "ok": true,
       "result": {
-        "ranAt": "2026-12-05T16:00:01.946Z",
-        "movedCount": 0,
-        "movedBytes": 0,
-        "targetsCount": 0
+        "skipped": true,
+        "reason": "within-7d-interval",
+        "lastRanAt": "2026-12-05T16:00:01.946Z"
       }
     },
     "retention": {
       "ok": true,
       "result": {
-        "requested": 0,
-        "saved": 0,
+        "requested": 1,
+        "saved": 1,
         "empty": 0,
         "failed": []
       }
@@ -247,27 +258,27 @@
       "result": {
         "added": [
           {
-            "id": "auto-sh-xhzspawx9y",
-            "videoId": "xhzS_pawX9Y",
-            "format": "SHORTS",
-            "genre": "경제·시사",
+            "id": "auto-lf-fz5sbsbzxo",
+            "videoId": "fZ5s-bsbzxo",
+            "format": "LONGFORM",
+            "genre": "여행·일상",
             "credit": "mixed",
-            "xMedian": 6.58
+            "xMedian": 2.96
           },
           {
-            "id": "auto-sh-iaj8l3uaemq",
-            "videoId": "Iaj8L3uaeMQ",
-            "format": "SHORTS",
-            "genre": "지식·교양",
+            "id": "auto-lf-oakn2jdqkx8",
+            "videoId": "oaKN2JdqkX8",
+            "format": "LONGFORM",
+            "genre": "해외반응",
             "credit": "mixed",
-            "xMedian": 12.38
+            "xMedian": 51.73
           }
         ],
         "scannedChannels": 2,
         "candidatesFound": 2,
         "rejected": [],
         "usage": {
-          "totalCases": 30,
+          "totalCases": 32,
           "usedCases": 8,
           "totalLinks": 16,
           "changed": false
@@ -285,22 +296,22 @@
     "nextInput": {
       "ok": true,
       "result": {
-        "lines": 194
+        "lines": 260
       }
     },
     "workflowMap": {
       "ok": true,
       "result": {
         "ok": true,
-        "generatedAt": "2026-12-06 01:10 KST",
+        "generatedAt": "2026-12-07 01:04 KST",
         "counts": {
           "stagesTotal": 23,
           "stagesOk": 22,
           "stagesStale": 0,
           "stagesBroken": 0,
           "stagesWaiting": 1,
-          "refsTotal": 6,
-          "refsConnected": 2,
+          "refsTotal": 7,
+          "refsConnected": 3,
           "refsPending": 1,
           "refsDisconnected": 3,
           "dormantScripts": 0,
@@ -318,7 +329,36 @@
           "knowledge/workflow-map/02-blog-community-flow.md",
           "knowledge/workflow-map/03-rules-skills-refs-flow.md",
           "knowledge/workflow-map/workflow-mindmap.mm.md"
-        ]
+        ],
+        "stageStatuses": {
+          "Y1": "waiting",
+          "Y2": "ok",
+          "Y3": "ok",
+          "Y3_REVIEW": "ok",
+          "Y4": "ok",
+          "Y4_REVIEW": "ok",
+          "Y5_REVIEW": "ok",
+          "Y5": "ok",
+          "Y6": "ok",
+          "B1": "ok",
+          "B2": "ok",
+          "B2_REVIEW": "ok",
+          "B3": "ok",
+          "B4": "ok",
+          "B4_REVIEW": "ok",
+          "E1": "ok",
+          "E2": "ok",
+          "E2_REVIEW": "ok",
+          "E3": "ok",
+          "C1": "ok",
+          "C1_REVIEW": "ok",
+          "C2": "ok",
+          "S_REVIEW": "ok"
+        },
+        "stageHistory": {
+          "written": true,
+          "changed": 1
+        }
       }
     },
     "dashboard": {
@@ -330,7 +370,7 @@
     "tests": {
       "ok": true,
       "result": {
-        "unit": "1285/1285",
+        "unit": "1429/1429",
         "client": "pass"
       }
     }
@@ -341,7 +381,7 @@
     "audience": false
   },
   "host": "DESKTOP-UA9AKL2",
-  "finishedAt": "2026-12-05T16:11:16.141Z",
+  "finishedAt": "2026-12-06T16:05:52.544Z",
   "ok": true,
   "sharedNote": "루프 담당 PC가 데이터 올리기(dataSync) 직전에 남긴 공유본. 다른 PC는 이 파일로 지난 새벽 실행 결과를 본다(scripts/loop-report.mjs)."
 }

@@ -1,11 +1,12 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T16:30:32.409Z",
+  "updatedAt": "2026-12-06T16:04:39.050Z",
   "dailyUsage": {
     "2026-12-03": 2,
     "2026-12-04": 4,
     "2026-12-05": 8,
-    "2026-12-06": 6
+    "2026-12-06": 6,
+    "2026-12-07": 7
   },
   "cache": {
     "naver-related:영어 발음": {
@@ -665,21 +666,6 @@
         "갤럭시 교통카드 안됨"
       ]
     },
-    "naver-ac:가전 설치 공간": {
-      "fetchedAt": "2026-12-05T12:37:55.818Z",
-      "items": [
-        "가전 설치 시간",
-        "가전 설치 기사",
-        "가전 설치 비용",
-        "가전 설치 소요시간",
-        "가전 설치 주말",
-        "가전 설치 불가",
-        "가전 설치 전 가격",
-        "가전 설치 가능 시간",
-        "가전 설치 방문 시간",
-        "가전설치 보양"
-      ]
-    },
     "naver-ac:영어 발음 규칙": {
       "fetchedAt": "2026-12-05T12:37:55.818Z",
       "items": [
@@ -1189,13 +1175,759 @@
         "오늘의 회화 일본어",
         "오늘의 회화 앱"
       ]
+    },
+    "naver-related:영어도서관": {
+      "fetchedAt": "2026-12-06T16:00:12.743Z",
+      "items": [
+        {
+          "keyword": "영어사전",
+          "pc": 62800,
+          "mobile": 146300,
+          "total": 209100,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어해석기",
+          "pc": 6840,
+          "mobile": 37300,
+          "total": 44140,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "어린이박물관",
+          "pc": 4520,
+          "mobile": 21900,
+          "total": 26420,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "알파벳순서",
+          "pc": 4240,
+          "mobile": 13000,
+          "total": 17240,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어단어",
+          "pc": 3540,
+          "mobile": 12200,
+          "total": 15740,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어이름",
+          "pc": 5690,
+          "mobile": 9850,
+          "total": 15540,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어공부혼자하기",
+          "pc": 4290,
+          "mobile": 9960,
+          "total": 14250,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "로보카폴리",
+          "pc": 1690,
+          "mobile": 10700,
+          "total": 12390,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어도서관",
+          "pc": 1760,
+          "mobile": 9030,
+          "total": 10790,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "파닉스",
+          "pc": 1750,
+          "mobile": 6980,
+          "total": 8730,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "형용사",
+          "pc": 1570,
+          "mobile": 6970,
+          "total": 8540,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어학습지",
+          "pc": 750,
+          "mobile": 6680,
+          "total": 7430,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "오늘의영단어",
+          "pc": 1510,
+          "mobile": 5830,
+          "total": 7340,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어문장",
+          "pc": 1400,
+          "mobile": 5320,
+          "total": 6720,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어발음",
+          "pc": 1900,
+          "mobile": 4680,
+          "total": 6580,
+          "lowerBound": false,
+          "compIdx": "낮음"
+        },
+        {
+          "keyword": "어린이도서관",
+          "pc": 820,
+          "mobile": 5670,
+          "total": 6490,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "명사",
+          "pc": 1190,
+          "mobile": 4540,
+          "total": 5730,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "전자도서관",
+          "pc": 2010,
+          "mobile": 3670,
+          "total": 5680,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "EBOOK",
+          "pc": 1480,
+          "mobile": 4150,
+          "total": 5630,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어단어장",
+          "pc": 1180,
+          "mobile": 4350,
+          "total": 5530,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "전래동화",
+          "pc": 1070,
+          "mobile": 4460,
+          "total": 5530,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어해석",
+          "pc": 2430,
+          "mobile": 3050,
+          "total": 5480,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "디지털교과서",
+          "pc": 1630,
+          "mobile": 3640,
+          "total": 5270,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "어린이체험",
+          "pc": 3620,
+          "mobile": 1510,
+          "total": 5130,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어문제집",
+          "pc": 70,
+          "mobile": 4310,
+          "total": 4380,
+          "lowerBound": false,
+          "compIdx": "높음"
+        }
+      ]
+    },
+    "google-ac:영어도서관": {
+      "fetchedAt": "2026-12-06T16:00:12.743Z",
+      "items": [
+        "영어도서관",
+        "영어도서관 프로그램",
+        "영어도서관 알바",
+        "영어도서관 학원",
+        "영어도서관 알바 후기",
+        "영어도서관 사이트",
+        "영어도서관 비용",
+        "영어도서관 창업",
+        "영어도서관 채용",
+        "영어도서관 의정부"
+      ]
+    },
+    "youtube-ac:영어도서관": {
+      "fetchedAt": "2026-12-06T16:00:12.743Z",
+      "items": [
+        "영어도서관",
+        "영어도서관 효과",
+        "영어도서관 수업",
+        "영어도서관 영어학원",
+        "영어도서관 창업",
+        "영어도서관 비교",
+        "영어도서관 알바",
+        "영어도서관 에픽",
+        "영어도서관 어학원",
+        "온라인 영어도서관"
+      ]
+    },
+    "naver-related:여행영어": {
+      "fetchedAt": "2026-12-06T16:00:12.743Z",
+      "items": [
+        {
+          "keyword": "영어사전",
+          "pc": 62800,
+          "mobile": 146300,
+          "total": 209100,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "국어사전",
+          "pc": 72500,
+          "mobile": 133200,
+          "total": 205700,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "영어",
+          "pc": 6950,
+          "mobile": 29400,
+          "total": 36350,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어단어",
+          "pc": 3540,
+          "mobile": 12200,
+          "total": 15740,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "화상영어",
+          "pc": 6450,
+          "mobile": 8070,
+          "total": 14520,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어공부혼자하기",
+          "pc": 4290,
+          "mobile": 9960,
+          "total": 14250,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "토익시험접수",
+          "pc": 3290,
+          "mobile": 10600,
+          "total": 13890,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "오늘의회화",
+          "pc": 1090,
+          "mobile": 11900,
+          "total": 12990,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "여행영어",
+          "pc": 1280,
+          "mobile": 8330,
+          "total": 9610,
+          "lowerBound": false,
+          "compIdx": "낮음"
+        },
+        {
+          "keyword": "영어회화학원",
+          "pc": 1480,
+          "mobile": 6630,
+          "total": 8110,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어문장",
+          "pc": 1400,
+          "mobile": 5320,
+          "total": 6720,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어발음",
+          "pc": 1900,
+          "mobile": 4680,
+          "total": 6580,
+          "lowerBound": false,
+          "compIdx": "낮음"
+        },
+        {
+          "keyword": "오늘의영어회화",
+          "pc": 580,
+          "mobile": 5960,
+          "total": 6540,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어공부",
+          "pc": 2320,
+          "mobile": 3780,
+          "total": 6100,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영단어",
+          "pc": 1500,
+          "mobile": 4570,
+          "total": 6070,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어회화책",
+          "pc": 3960,
+          "mobile": 1700,
+          "total": 5660,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어단어장",
+          "pc": 1180,
+          "mobile": 4350,
+          "total": 5530,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "어학연수",
+          "pc": 960,
+          "mobile": 4390,
+          "total": 5350,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "무역영어",
+          "pc": 2020,
+          "mobile": 3140,
+          "total": 5160,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어로",
+          "pc": 990,
+          "mobile": 3100,
+          "total": 4090,
+          "lowerBound": false,
+          "compIdx": "낮음"
+        },
+        {
+          "keyword": "공무원영어",
+          "pc": 950,
+          "mobile": 2910,
+          "total": 3860,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "회화",
+          "pc": 770,
+          "mobile": 3090,
+          "total": 3860,
+          "lowerBound": false,
+          "compIdx": "낮음"
+        },
+        {
+          "keyword": "AI강의",
+          "pc": 1470,
+          "mobile": 1830,
+          "total": 3300,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "성인영어학습지",
+          "pc": 920,
+          "mobile": 2170,
+          "total": 3090,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "토익스피킹등급",
+          "pc": 1130,
+          "mobile": 1740,
+          "total": 2870,
+          "lowerBound": false,
+          "compIdx": "높음"
+        }
+      ]
+    },
+    "google-ac:여행영어": {
+      "fetchedAt": "2026-12-06T16:00:12.743Z",
+      "items": [
+        "여행영어로",
+        "여행영어 필수 회화 180문장",
+        "여행영어 필수 회화 180문장 pdf",
+        "여행영어회화 625 개 pdf",
+        "여행영어 100문장",
+        "여행영어 100일의 기적",
+        "여행영어회화 pdf",
+        "여행영어 무작정 따라하기",
+        "여행영어회화",
+        "여행영어 단어 pdf"
+      ]
+    },
+    "youtube-ac:여행영어": {
+      "fetchedAt": "2026-12-06T16:00:12.743Z",
+      "items": [
+        "여행영어",
+        "여행영어회화",
+        "여행영어단어",
+        "여행영어 중급",
+        "여행영어 필수회화",
+        "여행영어듣기",
+        "여행영어 공항",
+        "여행영어 패턴",
+        "여행영어 입국심사",
+        "여행영어 쉐도잉"
+      ]
+    },
+    "naver-related:파닉스": {
+      "fetchedAt": "2026-12-06T16:00:12.743Z",
+      "items": [
+        {
+          "keyword": "영어사전",
+          "pc": 62800,
+          "mobile": 146300,
+          "total": 209100,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "국어사전",
+          "pc": 72500,
+          "mobile": 133200,
+          "total": 205700,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "알파벳순서",
+          "pc": 4240,
+          "mobile": 13000,
+          "total": 17240,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어단어",
+          "pc": 3540,
+          "mobile": 12200,
+          "total": 15740,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "화상영어",
+          "pc": 6450,
+          "mobile": 8070,
+          "total": 14520,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어공부혼자하기",
+          "pc": 4290,
+          "mobile": 9960,
+          "total": 14250,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "로보카폴리",
+          "pc": 1690,
+          "mobile": 10700,
+          "total": 12390,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어도서관",
+          "pc": 1760,
+          "mobile": 9030,
+          "total": 10790,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "윔피키드",
+          "pc": 4340,
+          "mobile": 5650,
+          "total": 9990,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "여행영어",
+          "pc": 1280,
+          "mobile": 8330,
+          "total": 9610,
+          "lowerBound": false,
+          "compIdx": "낮음"
+        },
+        {
+          "keyword": "파닉스",
+          "pc": 1750,
+          "mobile": 6980,
+          "total": 8730,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "형용사",
+          "pc": 1570,
+          "mobile": 6970,
+          "total": 8540,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어학습지",
+          "pc": 750,
+          "mobile": 6680,
+          "total": 7430,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어문장",
+          "pc": 1400,
+          "mobile": 5320,
+          "total": 6720,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "러닝리소스",
+          "pc": 590,
+          "mobile": 6060,
+          "total": 6650,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어발음",
+          "pc": 1900,
+          "mobile": 4680,
+          "total": 6580,
+          "lowerBound": false,
+          "compIdx": "낮음"
+        },
+        {
+          "keyword": "어린이도서관",
+          "pc": 820,
+          "mobile": 5670,
+          "total": 6490,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어공부",
+          "pc": 2320,
+          "mobile": 3780,
+          "total": 6100,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영단어",
+          "pc": 1500,
+          "mobile": 4570,
+          "total": 6070,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "명사",
+          "pc": 1190,
+          "mobile": 4540,
+          "total": 5730,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "전자도서관",
+          "pc": 2010,
+          "mobile": 3670,
+          "total": 5680,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "EBOOK",
+          "pc": 1480,
+          "mobile": 4150,
+          "total": 5630,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어단어장",
+          "pc": 1180,
+          "mobile": 4350,
+          "total": 5530,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "전치사",
+          "pc": 920,
+          "mobile": 4240,
+          "total": 5160,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "영어문제집",
+          "pc": 70,
+          "mobile": 4310,
+          "total": 4380,
+          "lowerBound": false,
+          "compIdx": "높음"
+        }
+      ]
+    },
+    "google-ac:파닉스": {
+      "fetchedAt": "2026-12-06T16:00:12.743Z",
+      "items": [
+        "파닉스",
+        "파닉스 뜻",
+        "파닉스 워크시트",
+        "파닉스 영어",
+        "파닉스 정리 pdf",
+        "파닉스 교재",
+        "파닉스 자료",
+        "파닉스 발음기호",
+        "파닉스송",
+        "파닉스랜드"
+      ]
+    },
+    "youtube-ac:파닉스": {
+      "fetchedAt": "2026-12-06T16:00:12.743Z",
+      "items": [
+        "파닉스송",
+        "파닉스",
+        "파닉스 한글",
+        "파닉스영어",
+        "파닉스 음가송",
+        "파닉스 발음",
+        "파닉스 노래",
+        "파닉스 모음",
+        "파닉스송2",
+        "파닉스 동요"
+      ]
+    },
+    "naver-ac:영어도서관": {
+      "fetchedAt": "2026-12-06T16:01:26.846Z",
+      "items": [
+        "영어도서관",
+        "어린이영어도서관",
+        "영어도서관학원",
+        "부산영어도서관",
+        "온라인영어도서관",
+        "영어도서관창업"
+      ]
+    },
+    "naver-ac:여행영어": {
+      "fetchedAt": "2026-12-06T16:01:26.846Z",
+      "items": [
+        "여행 영어",
+        "여행 영어로",
+        "여행영어회화",
+        "신혼여행 영어로",
+        "해외여행 영어로",
+        "가족여행 영어로",
+        "수학여행 영어로",
+        "국내여행 영어로",
+        "태교여행 영어로",
+        "해외여행 영어"
+      ]
+    },
+    "naver-ac:파닉스": {
+      "fetchedAt": "2026-12-06T16:01:26.846Z",
+      "items": [
+        "파닉스 뜻",
+        "파닉스",
+        "영어 파닉스",
+        "파닉스 교재",
+        "슈퍼파닉스 한글",
+        "파닉스 발음",
+        "슈퍼파닉스",
+        "한글파닉스",
+        "기적의 파닉스",
+        "스마트파닉스"
+      ]
     }
   },
   "seeds": [
     {
       "seed": "영어 발음",
       "tag": "유튜브",
-      "updatedAt": "2026-12-05T16:00:14.514Z",
+      "updatedAt": "2026-12-06T16:00:12.743Z",
       "naverRelatedTop": [
         {
           "keyword": "영어",
@@ -1353,9 +2085,9 @@
             "네이버"
           ],
           "volume": {
-            "pc": 970,
-            "mobile": 3320,
-            "total": 4290,
+            "pc": 960,
+            "mobile": 3300,
+            "total": 4260,
             "lowerBound": false,
             "compIdx": "높음"
           }
@@ -1370,9 +2102,9 @@
             "네이버"
           ],
           "volume": {
-            "pc": 100,
-            "mobile": 250,
-            "total": 350,
+            "pc": 90,
+            "mobile": 240,
+            "total": 330,
             "lowerBound": false,
             "compIdx": "낮음"
           }
@@ -1387,9 +2119,9 @@
             "네이버"
           ],
           "volume": {
-            "pc": 570,
-            "mobile": 1770,
-            "total": 2340,
+            "pc": 560,
+            "mobile": 1750,
+            "total": 2310,
             "lowerBound": false,
             "compIdx": "높음"
           }
@@ -1469,10 +2201,10 @@
           ],
           "volume": {
             "pc": 30,
-            "mobile": 80,
-            "total": 110,
+            "mobile": 90,
+            "total": 120,
             "lowerBound": false,
-            "compIdx": "중간"
+            "compIdx": "높음"
           }
         },
         {
@@ -1500,13 +2232,13 @@
         "views7d": 1221,
         "ratio": 1,
         "harvestMode": false,
-        "updatedAt": "2026-12-05T16:30:32.409Z"
+        "updatedAt": "2026-12-06T16:04:39.050Z"
       }
     },
     {
       "seed": "영어 듣기",
       "tag": "유튜브",
-      "updatedAt": "2026-12-05T16:00:14.514Z",
+      "updatedAt": "2026-12-06T16:00:12.743Z",
       "naverRelatedTop": [
         {
           "keyword": "영어",
@@ -1645,9 +2377,9 @@
             "네이버"
           ],
           "volume": {
-            "pc": 410,
-            "mobile": 3400,
-            "total": 3810,
+            "pc": 400,
+            "mobile": 3280,
+            "total": 3680,
             "lowerBound": false,
             "compIdx": "높음"
           }
@@ -1663,8 +2395,8 @@
           ],
           "volume": {
             "pc": 440,
-            "mobile": 910,
-            "total": 1350,
+            "mobile": 880,
+            "total": 1320,
             "lowerBound": false,
             "compIdx": "높음"
           }
@@ -1680,8 +2412,8 @@
           ],
           "volume": {
             "pc": 30,
-            "mobile": 870,
-            "total": 900,
+            "mobile": 830,
+            "total": 860,
             "lowerBound": false,
             "compIdx": "중간"
           }
@@ -1696,9 +2428,9 @@
             "네이버"
           ],
           "volume": {
-            "pc": 230,
-            "mobile": 520,
-            "total": 750,
+            "pc": 220,
+            "mobile": 510,
+            "total": 730,
             "lowerBound": false,
             "compIdx": "중간"
           }
@@ -1714,8 +2446,8 @@
           ],
           "volume": {
             "pc": 20,
-            "mobile": 100,
-            "total": 120,
+            "mobile": 90,
+            "total": 110,
             "lowerBound": false,
             "compIdx": "중간"
           }
@@ -1730,8 +2462,8 @@
           ],
           "volume": {
             "pc": 20,
-            "mobile": 120,
-            "total": 140,
+            "mobile": 110,
+            "total": 130,
             "lowerBound": false,
             "compIdx": "중간"
           }
@@ -1778,8 +2510,8 @@
           ],
           "volume": {
             "pc": 10,
-            "mobile": 90,
-            "total": 100,
+            "mobile": 80,
+            "total": 90,
             "lowerBound": false,
             "compIdx": "높음"
           }
@@ -1805,7 +2537,7 @@
     {
       "seed": "교통카드 안됨",
       "tag": "가전블로그",
-      "updatedAt": "2026-12-05T16:00:14.514Z",
+      "updatedAt": "2026-12-06T16:00:12.743Z",
       "naverRelatedTop": [
         {
           "keyword": "교통카드안됨",
@@ -1833,8 +2565,8 @@
           ],
           "volume": {
             "pc": 10,
-            "mobile": 350,
-            "total": 360,
+            "mobile": 330,
+            "total": 340,
             "lowerBound": false,
             "compIdx": "중간"
           }
@@ -1850,8 +2582,8 @@
           ],
           "volume": {
             "pc": "<10",
-            "mobile": 70,
-            "total": 70,
+            "mobile": 60,
+            "total": 60,
             "lowerBound": true,
             "compIdx": "낮음"
           }
@@ -1866,8 +2598,8 @@
           ],
           "volume": {
             "pc": "<10",
-            "mobile": 50,
-            "total": 50,
+            "mobile": 40,
+            "total": 40,
             "lowerBound": true,
             "compIdx": "낮음"
           }
@@ -1885,7 +2617,7 @@
             "mobile": "<10",
             "total": 0,
             "lowerBound": true,
-            "compIdx": "중간"
+            "compIdx": "낮음"
           }
         },
         {
@@ -1989,7 +2721,7 @@
     {
       "seed": "가전 설치 공간",
       "tag": "가전블로그",
-      "updatedAt": "2026-12-05T16:00:14.514Z",
+      "updatedAt": "2026-12-06T16:00:12.743Z",
       "naverRelatedTop": [
         {
           "keyword": "가전설치공간",
@@ -2003,153 +2735,9 @@
       "autocompleteCounts": {
         "google": 0,
         "youtube": 1,
-        "naver": 10
+        "naver": 0
       },
       "longtails": [
-        {
-          "text": "가전 설치 시간",
-          "wordCount": 3,
-          "isLongtail": true,
-          "isCoreLongtail": true,
-          "sources": [
-            "네이버"
-          ],
-          "volume": {
-            "pc": "<10",
-            "mobile": 10,
-            "total": 10,
-            "lowerBound": true,
-            "compIdx": "중간"
-          }
-        },
-        {
-          "text": "가전 설치 기사",
-          "wordCount": 3,
-          "isLongtail": true,
-          "isCoreLongtail": true,
-          "sources": [
-            "네이버"
-          ],
-          "volume": {
-            "pc": 10,
-            "mobile": 110,
-            "total": 120,
-            "lowerBound": false,
-            "compIdx": "중간"
-          }
-        },
-        {
-          "text": "가전 설치 비용",
-          "wordCount": 3,
-          "isLongtail": true,
-          "isCoreLongtail": true,
-          "sources": [
-            "네이버"
-          ],
-          "volume": {
-            "pc": "<10",
-            "mobile": "<10",
-            "total": 0,
-            "lowerBound": true,
-            "compIdx": "낮음"
-          }
-        },
-        {
-          "text": "가전 설치 소요시간",
-          "wordCount": 3,
-          "isLongtail": true,
-          "isCoreLongtail": true,
-          "sources": [
-            "네이버"
-          ],
-          "volume": {
-            "pc": 10,
-            "mobile": 20,
-            "total": 30,
-            "lowerBound": false,
-            "compIdx": "중간"
-          }
-        },
-        {
-          "text": "가전 설치 주말",
-          "wordCount": 3,
-          "isLongtail": true,
-          "isCoreLongtail": true,
-          "sources": [
-            "네이버"
-          ],
-          "volume": {
-            "pc": "<10",
-            "mobile": "<10",
-            "total": 0,
-            "lowerBound": true,
-            "compIdx": "낮음"
-          }
-        },
-        {
-          "text": "가전 설치 불가",
-          "wordCount": 3,
-          "isLongtail": true,
-          "isCoreLongtail": true,
-          "sources": [
-            "네이버"
-          ],
-          "volume": {
-            "pc": "<10",
-            "mobile": "<10",
-            "total": 0,
-            "lowerBound": true,
-            "compIdx": "높음"
-          }
-        },
-        {
-          "text": "가전 설치 전 가격",
-          "wordCount": 4,
-          "isLongtail": true,
-          "isCoreLongtail": true,
-          "sources": [
-            "네이버"
-          ],
-          "volume": {
-            "pc": "<10",
-            "mobile": "<10",
-            "total": 0,
-            "lowerBound": true,
-            "compIdx": "낮음"
-          }
-        },
-        {
-          "text": "가전 설치 가능 시간",
-          "wordCount": 4,
-          "isLongtail": true,
-          "isCoreLongtail": true,
-          "sources": [
-            "네이버"
-          ],
-          "volume": {
-            "pc": "<10",
-            "mobile": "<10",
-            "total": 0,
-            "lowerBound": true,
-            "compIdx": "높음"
-          }
-        },
-        {
-          "text": "가전 설치 방문 시간",
-          "wordCount": 4,
-          "isLongtail": true,
-          "isCoreLongtail": true,
-          "sources": [
-            "네이버"
-          ],
-          "volume": {
-            "pc": "<10",
-            "mobile": "<10",
-            "total": 0,
-            "lowerBound": true,
-            "compIdx": "높음"
-          }
-        },
         {
           "text": "가전 설치",
           "wordCount": 2,
@@ -2159,9 +2747,9 @@
             "유튜브"
           ],
           "volume": {
-            "pc": 20,
+            "pc": 10,
             "mobile": 40,
-            "total": 60,
+            "total": 50,
             "lowerBound": false,
             "compIdx": "높음"
           }
@@ -2171,7 +2759,7 @@
     {
       "seed": "영어 발음 규칙",
       "tag": "영어블로그",
-      "updatedAt": "2026-12-05T16:00:14.514Z",
+      "updatedAt": "2026-12-06T16:00:12.743Z",
       "naverRelatedTop": [
         {
           "keyword": "영어발음규칙",
@@ -2258,7 +2846,7 @@
     {
       "seed": "영어 묵음",
       "tag": "영어블로그",
-      "updatedAt": "2026-12-05T16:00:14.514Z",
+      "updatedAt": "2026-12-06T16:00:12.743Z",
       "naverRelatedTop": [
         {
           "keyword": "영어묵음",
@@ -2906,11 +3494,911 @@
         }
       ],
       "idea": true
+    },
+    {
+      "seed": "영어도서관",
+      "tag": "유튜브",
+      "updatedAt": "2026-12-06T16:00:12.743Z",
+      "naverRelatedTop": [
+        {
+          "keyword": "영어사전",
+          "pc": 62800,
+          "mobile": 146300,
+          "total": 209100,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어해석기",
+          "pc": 6840,
+          "mobile": 37300,
+          "total": 44140,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "어린이박물관",
+          "pc": 4520,
+          "mobile": 21900,
+          "total": 26420,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "알파벳순서",
+          "pc": 4240,
+          "mobile": 13000,
+          "total": 17240,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어단어",
+          "pc": 3540,
+          "mobile": 12200,
+          "total": 15740,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어공부혼자하기",
+          "pc": 4290,
+          "mobile": 9960,
+          "total": 14250,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "로보카폴리",
+          "pc": 1690,
+          "mobile": 10700,
+          "total": 12390,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어도서관",
+          "pc": 1760,
+          "mobile": 9030,
+          "total": 10790,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "파닉스",
+          "pc": 1750,
+          "mobile": 6980,
+          "total": 8730,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "형용사",
+          "pc": 1570,
+          "mobile": 6970,
+          "total": 8540,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "오늘의영단어",
+          "pc": 1510,
+          "mobile": 5830,
+          "total": 7340,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어문장",
+          "pc": 1400,
+          "mobile": 5320,
+          "total": 6720,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어발음",
+          "pc": 1900,
+          "mobile": 4680,
+          "total": 6580,
+          "lowerBound": false,
+          "compIdx": "낮음"
+        },
+        {
+          "keyword": "어린이도서관",
+          "pc": 820,
+          "mobile": 5670,
+          "total": 6490,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "명사",
+          "pc": 1190,
+          "mobile": 4540,
+          "total": 5730,
+          "lowerBound": false,
+          "compIdx": "중간"
+        }
+      ],
+      "autocompleteCounts": {
+        "google": 10,
+        "youtube": 10,
+        "naver": 6
+      },
+      "longtails": [
+        {
+          "text": "영어도서관 알바",
+          "wordCount": 2,
+          "isLongtail": true,
+          "isCoreLongtail": false,
+          "sources": [
+            "구글",
+            "유튜브"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": 20,
+            "total": 20,
+            "lowerBound": true,
+            "compIdx": "높음"
+          }
+        },
+        {
+          "text": "영어도서관 창업",
+          "wordCount": 2,
+          "isLongtail": true,
+          "isCoreLongtail": false,
+          "sources": [
+            "구글",
+            "유튜브"
+          ],
+          "volume": {
+            "pc": 20,
+            "mobile": 60,
+            "total": 80,
+            "lowerBound": false,
+            "compIdx": "높음"
+          }
+        },
+        {
+          "text": "영어도서관 알바 후기",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": "<10",
+            "total": 0,
+            "lowerBound": true,
+            "compIdx": "높음"
+          }
+        },
+        {
+          "text": "영어도서관 프로그램",
+          "wordCount": 2,
+          "isLongtail": true,
+          "isCoreLongtail": false,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": 10,
+            "mobile": 60,
+            "total": 70,
+            "lowerBound": false,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "영어도서관 학원",
+          "wordCount": 2,
+          "isLongtail": true,
+          "isCoreLongtail": false,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": 30,
+            "mobile": 150,
+            "total": 180,
+            "lowerBound": false,
+            "compIdx": "높음"
+          }
+        },
+        {
+          "text": "영어도서관 사이트",
+          "wordCount": 2,
+          "isLongtail": true,
+          "isCoreLongtail": false,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": "<10",
+            "total": 0,
+            "lowerBound": true,
+            "compIdx": "높음"
+          }
+        },
+        {
+          "text": "영어도서관 비용",
+          "wordCount": 2,
+          "isLongtail": true,
+          "isCoreLongtail": false,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": 40,
+            "total": 40,
+            "lowerBound": true,
+            "compIdx": "높음"
+          }
+        },
+        {
+          "text": "영어도서관 채용",
+          "wordCount": 2,
+          "isLongtail": true,
+          "isCoreLongtail": false,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": 10,
+            "total": 10,
+            "lowerBound": true,
+            "compIdx": "높음"
+          }
+        },
+        {
+          "text": "영어도서관 의정부",
+          "wordCount": 2,
+          "isLongtail": true,
+          "isCoreLongtail": false,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": 40,
+            "total": 40,
+            "lowerBound": true,
+            "compIdx": "중간"
+          }
+        },
+        {
+          "text": "영어도서관 효과",
+          "wordCount": 2,
+          "isLongtail": true,
+          "isCoreLongtail": false,
+          "sources": [
+            "유튜브"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": 30,
+            "total": 30,
+            "lowerBound": true,
+            "compIdx": "높음"
+          }
+        }
+      ],
+      "idea": true
+    },
+    {
+      "seed": "여행영어",
+      "tag": "유튜브",
+      "updatedAt": "2026-12-06T16:00:12.743Z",
+      "naverRelatedTop": [
+        {
+          "keyword": "영어사전",
+          "pc": 62800,
+          "mobile": 146300,
+          "total": 209100,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "국어사전",
+          "pc": 72500,
+          "mobile": 133200,
+          "total": 205700,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "영어",
+          "pc": 6950,
+          "mobile": 29400,
+          "total": 36350,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어단어",
+          "pc": 3540,
+          "mobile": 12200,
+          "total": 15740,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "화상영어",
+          "pc": 6450,
+          "mobile": 8070,
+          "total": 14520,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어공부혼자하기",
+          "pc": 4290,
+          "mobile": 9960,
+          "total": 14250,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "오늘의회화",
+          "pc": 1090,
+          "mobile": 11900,
+          "total": 12990,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "여행영어",
+          "pc": 1280,
+          "mobile": 8330,
+          "total": 9610,
+          "lowerBound": false,
+          "compIdx": "낮음"
+        },
+        {
+          "keyword": "영어문장",
+          "pc": 1400,
+          "mobile": 5320,
+          "total": 6720,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어발음",
+          "pc": 1900,
+          "mobile": 4680,
+          "total": 6580,
+          "lowerBound": false,
+          "compIdx": "낮음"
+        },
+        {
+          "keyword": "오늘의영어회화",
+          "pc": 580,
+          "mobile": 5960,
+          "total": 6540,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어공부",
+          "pc": 2320,
+          "mobile": 3780,
+          "total": 6100,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영단어",
+          "pc": 1500,
+          "mobile": 4570,
+          "total": 6070,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어회화책",
+          "pc": 3960,
+          "mobile": 1700,
+          "total": 5660,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어단어장",
+          "pc": 1180,
+          "mobile": 4350,
+          "total": 5530,
+          "lowerBound": false,
+          "compIdx": "높음"
+        }
+      ],
+      "autocompleteCounts": {
+        "google": 10,
+        "youtube": 10,
+        "naver": 10
+      },
+      "longtails": [
+        {
+          "text": "여행영어회화",
+          "wordCount": 1,
+          "isLongtail": false,
+          "isCoreLongtail": false,
+          "sources": [
+            "구글",
+            "유튜브"
+          ],
+          "volume": {
+            "pc": 600,
+            "mobile": 1520,
+            "total": 2120,
+            "lowerBound": false,
+            "compIdx": "높음"
+          }
+        },
+        {
+          "text": "여행영어 필수 회화 180문장",
+          "wordCount": 4,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": "<10",
+            "total": 0,
+            "lowerBound": true,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "여행영어 필수 회화 180문장 pdf",
+          "wordCount": 5,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": "<10",
+            "total": 0,
+            "lowerBound": true,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "여행영어회화 625 개 pdf",
+          "wordCount": 4,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": "<10",
+            "total": 0,
+            "lowerBound": true,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "여행영어 100일의 기적",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": 60,
+            "mobile": 230,
+            "total": 290,
+            "lowerBound": false,
+            "compIdx": "높음"
+          }
+        },
+        {
+          "text": "여행영어 무작정 따라하기",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": 10,
+            "mobile": 30,
+            "total": 40,
+            "lowerBound": false,
+            "compIdx": "중간"
+          }
+        },
+        {
+          "text": "여행영어 단어 pdf",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": "<10",
+            "total": 0,
+            "lowerBound": true,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "여행영어로",
+          "wordCount": 1,
+          "isLongtail": false,
+          "isCoreLongtail": false,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": 850,
+            "mobile": 6580,
+            "total": 7430,
+            "lowerBound": false,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "여행영어 100문장",
+          "wordCount": 2,
+          "isLongtail": true,
+          "isCoreLongtail": false,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": 10,
+            "total": 10,
+            "lowerBound": true,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "여행영어회화 pdf",
+          "wordCount": 2,
+          "isLongtail": true,
+          "isCoreLongtail": false,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": "<10",
+            "total": 0,
+            "lowerBound": true,
+            "compIdx": "중간"
+          }
+        }
+      ],
+      "idea": true
+    },
+    {
+      "seed": "파닉스",
+      "tag": "유튜브",
+      "updatedAt": "2026-12-06T16:00:12.743Z",
+      "naverRelatedTop": [
+        {
+          "keyword": "영어사전",
+          "pc": 62800,
+          "mobile": 146300,
+          "total": 209100,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "국어사전",
+          "pc": 72500,
+          "mobile": 133200,
+          "total": 205700,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "알파벳순서",
+          "pc": 4240,
+          "mobile": 13000,
+          "total": 17240,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어단어",
+          "pc": 3540,
+          "mobile": 12200,
+          "total": 15740,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "화상영어",
+          "pc": 6450,
+          "mobile": 8070,
+          "total": 14520,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어공부혼자하기",
+          "pc": 4290,
+          "mobile": 9960,
+          "total": 14250,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "로보카폴리",
+          "pc": 1690,
+          "mobile": 10700,
+          "total": 12390,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어도서관",
+          "pc": 1760,
+          "mobile": 9030,
+          "total": 10790,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "윔피키드",
+          "pc": 4340,
+          "mobile": 5650,
+          "total": 9990,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "여행영어",
+          "pc": 1280,
+          "mobile": 8330,
+          "total": 9610,
+          "lowerBound": false,
+          "compIdx": "낮음"
+        },
+        {
+          "keyword": "파닉스",
+          "pc": 1750,
+          "mobile": 6980,
+          "total": 8730,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "형용사",
+          "pc": 1570,
+          "mobile": 6970,
+          "total": 8540,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어문장",
+          "pc": 1400,
+          "mobile": 5320,
+          "total": 6720,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "러닝리소스",
+          "pc": 590,
+          "mobile": 6060,
+          "total": 6650,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어발음",
+          "pc": 1900,
+          "mobile": 4680,
+          "total": 6580,
+          "lowerBound": false,
+          "compIdx": "낮음"
+        }
+      ],
+      "autocompleteCounts": {
+        "google": 10,
+        "youtube": 10,
+        "naver": 10
+      },
+      "longtails": [
+        {
+          "text": "파닉스 영어",
+          "wordCount": 2,
+          "isLongtail": true,
+          "isCoreLongtail": false,
+          "sources": [
+            "구글",
+            "유튜브"
+          ],
+          "volume": {
+            "pc": 100,
+            "mobile": 350,
+            "total": 450,
+            "lowerBound": false,
+            "compIdx": "높음"
+          }
+        },
+        {
+          "text": "파닉스송",
+          "wordCount": 1,
+          "isLongtail": false,
+          "isCoreLongtail": false,
+          "sources": [
+            "구글",
+            "유튜브"
+          ],
+          "volume": {
+            "pc": 10,
+            "mobile": 120,
+            "total": 130,
+            "lowerBound": false,
+            "compIdx": "높음"
+          }
+        },
+        {
+          "text": "파닉스 정리 pdf",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": "<10",
+            "total": 0,
+            "lowerBound": true,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "파닉스 뜻",
+          "wordCount": 2,
+          "isLongtail": true,
+          "isCoreLongtail": false,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": 460,
+            "mobile": 4530,
+            "total": 4990,
+            "lowerBound": false,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "파닉스 워크시트",
+          "wordCount": 2,
+          "isLongtail": true,
+          "isCoreLongtail": false,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": 30,
+            "mobile": 30,
+            "total": 60,
+            "lowerBound": false,
+            "compIdx": "중간"
+          }
+        },
+        {
+          "text": "파닉스 교재",
+          "wordCount": 2,
+          "isLongtail": true,
+          "isCoreLongtail": false,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": 310,
+            "mobile": 1290,
+            "total": 1600,
+            "lowerBound": false,
+            "compIdx": "높음"
+          }
+        },
+        {
+          "text": "파닉스 자료",
+          "wordCount": 2,
+          "isLongtail": true,
+          "isCoreLongtail": false,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": 40,
+            "mobile": 30,
+            "total": 70,
+            "lowerBound": false,
+            "compIdx": "높음"
+          }
+        },
+        {
+          "text": "파닉스 발음기호",
+          "wordCount": 2,
+          "isLongtail": true,
+          "isCoreLongtail": false,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": 30,
+            "mobile": 40,
+            "total": 70,
+            "lowerBound": false,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "파닉스랜드",
+          "wordCount": 1,
+          "isLongtail": false,
+          "isCoreLongtail": false,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": "<10",
+            "total": 0,
+            "lowerBound": true,
+            "compIdx": "중간"
+          }
+        },
+        {
+          "text": "파닉스 한글",
+          "wordCount": 2,
+          "isLongtail": true,
+          "isCoreLongtail": false,
+          "sources": [
+            "유튜브"
+          ],
+          "volume": {
+            "pc": 90,
+            "mobile": 310,
+            "total": 400,
+            "lowerBound": false,
+            "compIdx": "높음"
+          }
+        }
+      ],
+      "idea": true,
+      "ourOutcome": {
+        "videoId": "ROks87qezuU",
+        "label": "EP18",
+        "category": "true_winner",
+        "categoryLabel": "⭐ 진짜 효자",
+        "views7d": 46,
+        "ratio": 6.1,
+        "harvestMode": false,
+        "updatedAt": "2026-12-06T16:04:39.050Z"
+      }
     }
   ],
   "outcomeFeedback": {
-    "updatedAt": "2026-12-05T16:30:32.409Z",
-    "recordedCount": 24,
+    "updatedAt": "2026-12-06T16:04:39.050Z",
+    "recordedCount": 25,
     "harvestKeywords": [],
     "byEpisode": [
       {
@@ -3167,6 +4655,17 @@
         "harvestMode": false
       },
       {
+        "videoId": "cW9pREzzrt0",
+        "label": "EP29",
+        "format": "LONGFORM",
+        "topic": "Best와 Vest, 입술 하나로 뜻이 갈립니다 | B vs V 24쌍 소리 연습",
+        "views7d": 20,
+        "ratio": 2.7,
+        "category": "underperformed_rest",
+        "categoryLabel": "💤 부진 (휴식)",
+        "harvestMode": false
+      },
+      {
         "videoId": "Ng6amm9qFrI",
         "label": "EP30 쇼츠",
         "format": "SHORTS",
@@ -3217,6 +4716,19 @@
       "collected": 3,
       "blocked": false,
       "reason": ""
+    },
+    {
+      "at": "2026-12-06T16:01:26.846Z",
+      "pc": "DESKTOP-UA9AKL2",
+      "seeds": [
+        "영어도서관",
+        "여행영어",
+        "파닉스",
+        "가전 설치 공간"
+      ],
+      "collected": 3,
+      "blocked": false,
+      "reason": "자동완성 항목이 0개라 저장하지 않은 시드: 가전 설치 공간"
     }
   ],
   "ideaSeedHistory": [
@@ -3249,6 +4761,24 @@
       "date": "2026-12-06",
       "from": "영어 발음",
       "total": 13210
+    },
+    {
+      "keyword": "영어도서관",
+      "date": "2026-12-07",
+      "from": "영어 발음",
+      "total": 10700
+    },
+    {
+      "keyword": "여행영어",
+      "date": "2026-12-07",
+      "from": "영어 발음",
+      "total": 9520
+    },
+    {
+      "keyword": "파닉스",
+      "date": "2026-12-07",
+      "from": "영어 발음",
+      "total": 8770
     }
   ]
 }

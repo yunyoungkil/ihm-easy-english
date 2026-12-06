@@ -2312,7 +2312,16 @@
       "views": 0,
       "averageViewPercentage": 0,
       "averageViewDuration": 0,
-      "subscribersGained": 0
+      "subscribersGained": 0,
+      "first7d": {
+        "startDate": "2026-11-26",
+        "endDate": "2026-12-02",
+        "fetchedAt": "2026-12-06T16:02:00.819Z",
+        "views": 20,
+        "averageViewDuration": 82,
+        "subscribersGained": 0,
+        "estimatedMinutesWatched": 5
+      }
     },
     "JL_yQNB7TWY": {
       "fetchedAt": "2026-11-29T16:14:45.962Z",
@@ -2340,7 +2349,16 @@
       "averageViewPercentage": 0,
       "averageViewDuration": 0,
       "subscribersGained": 0
+    },
+    "YKaokru2ugg": {
+      "fetchedAt": "2026-12-06T16:02:00.819Z",
+      "startDate": "2026-06-21",
+      "endDate": "2026-12-05",
+      "views": 0,
+      "averageViewPercentage": 0,
+      "averageViewDuration": 0,
+      "subscribersGained": 0
     }
   },
-  "updatedAt": "2026-12-05T16:06:56.189Z"
+  "updatedAt": "2026-12-06T16:02:00.819Z"
 }

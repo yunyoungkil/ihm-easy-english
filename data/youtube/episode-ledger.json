@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T09:45:46.338Z",
+  "generatedAt": "2026-12-06T16:03:33.285Z",
   "note": "공개한 영상 한 편 = 한 줄. 넣은 재료(비교 시트·기획 근거), 공개 후 7일 결과, 판정 두 가지(기획 성적표와 2축 자동 판정)와 이유를 같은 칸으로 나란히 둔다. 찾을 수 없는 칸은 \"기록 없음\"이고 짐작으로 채우지 않는다. 두 판정은 합치지 않고 엇갈리면 표시만 한다. 매일 새벽 루프가 만든다(손으로 고치지 않는다).",
   "rows": [
     {
@@ -28,7 +28,8 @@
           "quote": false,
           "chars": 18
         },
-        "thumbnail": "https://i.ytimg.com/vi/LgEmfyQ41NI/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/LgEmfyQ41NI/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -73,7 +74,8 @@
           "quote": false,
           "chars": 32
         },
-        "thumbnail": "https://i.ytimg.com/vi/qf38zv-SVNo/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/qf38zv-SVNo/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -118,7 +120,8 @@
           "quote": false,
           "chars": 31
         },
-        "thumbnail": "https://i.ytimg.com/vi/xVXqGbOHpbM/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/xVXqGbOHpbM/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -163,7 +166,8 @@
           "quote": false,
           "chars": 23
         },
-        "thumbnail": "https://i.ytimg.com/vi/pghOYvcjpIg/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/pghOYvcjpIg/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -208,7 +212,8 @@
           "quote": false,
           "chars": 31
         },
-        "thumbnail": "https://i.ytimg.com/vi/c7Mp5L8HSXE/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/c7Mp5L8HSXE/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -253,7 +258,8 @@
           "quote": true,
           "chars": 13
         },
-        "thumbnail": "https://i.ytimg.com/vi/4EGKRM-m77w/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/4EGKRM-m77w/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -298,7 +304,8 @@
           "quote": false,
           "chars": 23
         },
-        "thumbnail": "https://i.ytimg.com/vi/l8w3SlUnm3Y/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/l8w3SlUnm3Y/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -343,7 +350,8 @@
           "quote": true,
           "chars": 13
         },
-        "thumbnail": "https://i.ytimg.com/vi/GlOrcx3y1rE/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/GlOrcx3y1rE/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -388,7 +396,8 @@
           "quote": false,
           "chars": 13
         },
-        "thumbnail": "https://i.ytimg.com/vi/7GJ6Iiy_THk/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/7GJ6Iiy_THk/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -433,7 +442,8 @@
           "quote": false,
           "chars": 12
         },
-        "thumbnail": "https://i.ytimg.com/vi/51fLblzetS0/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/51fLblzetS0/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -478,7 +488,8 @@
           "quote": false,
           "chars": 12
         },
-        "thumbnail": "https://i.ytimg.com/vi/dwe9WPIHi5k/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/dwe9WPIHi5k/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -523,7 +534,8 @@
           "quote": false,
           "chars": 12
         },
-        "thumbnail": "https://i.ytimg.com/vi/_TEGdCgLmYE/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/_TEGdCgLmYE/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -568,7 +580,8 @@
           "quote": false,
           "chars": 11
         },
-        "thumbnail": "https://i.ytimg.com/vi/r7QQlVQtA1Y/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/r7QQlVQtA1Y/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -613,7 +626,8 @@
           "quote": false,
           "chars": 11
         },
-        "thumbnail": "https://i.ytimg.com/vi/KpVpLURLtzo/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/KpVpLURLtzo/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -658,7 +672,8 @@
           "quote": false,
           "chars": 11
         },
-        "thumbnail": "https://i.ytimg.com/vi/XrjSTAggQc8/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/XrjSTAggQc8/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -703,7 +718,8 @@
           "quote": false,
           "chars": 14
         },
-        "thumbnail": "https://i.ytimg.com/vi/oZUhK2YKW8w/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/oZUhK2YKW8w/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -748,7 +764,8 @@
           "quote": false,
           "chars": 14
         },
-        "thumbnail": "https://i.ytimg.com/vi/yu9jZesTwYs/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/yu9jZesTwYs/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -793,7 +810,8 @@
           "quote": false,
           "chars": 11
         },
-        "thumbnail": "https://i.ytimg.com/vi/1BslXwjEbOI/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/1BslXwjEbOI/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -838,7 +856,8 @@
           "quote": false,
           "chars": 12
         },
-        "thumbnail": "https://i.ytimg.com/vi/kfVJAJTmLpU/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/kfVJAJTmLpU/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -883,7 +902,8 @@
           "quote": false,
           "chars": 11
         },
-        "thumbnail": "https://i.ytimg.com/vi/qb-vO3Qubec/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/qb-vO3Qubec/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -928,7 +948,8 @@
           "quote": false,
           "chars": 12
         },
-        "thumbnail": "https://i.ytimg.com/vi/d7lre1PlsEo/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/d7lre1PlsEo/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -973,7 +994,8 @@
           "quote": false,
           "chars": 12
         },
-        "thumbnail": "https://i.ytimg.com/vi/w0xvwLiOX1U/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/w0xvwLiOX1U/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -1018,7 +1040,8 @@
           "quote": false,
           "chars": 12
         },
-        "thumbnail": "https://i.ytimg.com/vi/a1d1lxLd68k/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/a1d1lxLd68k/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -1063,7 +1086,8 @@
           "quote": false,
           "chars": 12
         },
-        "thumbnail": "https://i.ytimg.com/vi/Zh8_xYi_Gu0/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/Zh8_xYi_Gu0/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -1108,7 +1132,8 @@
           "quote": false,
           "chars": 12
         },
-        "thumbnail": "https://i.ytimg.com/vi/l_9PYWiORjE/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/l_9PYWiORjE/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -1153,7 +1178,8 @@
           "quote": false,
           "chars": 20
         },
-        "thumbnail": "https://i.ytimg.com/vi/6ojF8F0dJ2E/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/6ojF8F0dJ2E/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -1198,7 +1224,8 @@
           "quote": false,
           "chars": 21
         },
-        "thumbnail": "https://i.ytimg.com/vi/hsqsL6vneCk/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/hsqsL6vneCk/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -1243,7 +1270,8 @@
           "quote": false,
           "chars": 25
         },
-        "thumbnail": "https://i.ytimg.com/vi/dqUv-iFpy2g/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/dqUv-iFpy2g/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -1288,7 +1316,8 @@
           "quote": false,
           "chars": 21
         },
-        "thumbnail": "https://i.ytimg.com/vi/2lae1vhl53s/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/2lae1vhl53s/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -1333,7 +1362,8 @@
           "quote": false,
           "chars": 24
         },
-        "thumbnail": "https://i.ytimg.com/vi/2xir5cjFcsg/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/2xir5cjFcsg/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -1378,7 +1408,8 @@
           "quote": false,
           "chars": 33
         },
-        "thumbnail": "https://i.ytimg.com/vi/1EtmmvExoLg/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/1EtmmvExoLg/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -1423,7 +1454,8 @@
           "quote": false,
           "chars": 12
         },
-        "thumbnail": "https://i.ytimg.com/vi/-oEAORG6oYE/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/-oEAORG6oYE/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -1468,7 +1500,8 @@
           "quote": false,
           "chars": 26
         },
-        "thumbnail": "https://i.ytimg.com/vi/JOyI0DWGzEM/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/JOyI0DWGzEM/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -1513,7 +1546,8 @@
           "quote": false,
           "chars": 28
         },
-        "thumbnail": "https://i.ytimg.com/vi/u2WOzu-0Hxc/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/u2WOzu-0Hxc/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -1558,7 +1592,8 @@
           "quote": false,
           "chars": 43
         },
-        "thumbnail": "https://i.ytimg.com/vi/jRoYudL30DE/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/jRoYudL30DE/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -1603,7 +1638,8 @@
           "quote": true,
           "chars": 52
         },
-        "thumbnail": "https://i.ytimg.com/vi/-V1lwpEF7Ik/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/-V1lwpEF7Ik/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -1648,7 +1684,8 @@
           "quote": true,
           "chars": 55
         },
-        "thumbnail": "https://i.ytimg.com/vi/cu3EB5OJdMM/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/cu3EB5OJdMM/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -1693,7 +1730,8 @@
           "quote": false,
           "chars": 24
         },
-        "thumbnail": "https://i.ytimg.com/vi/FK-JWJ_7vq4/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/FK-JWJ_7vq4/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -1738,7 +1776,8 @@
           "quote": false,
           "chars": 29
         },
-        "thumbnail": "https://i.ytimg.com/vi/7LrJxl9Mzi0/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/7LrJxl9Mzi0/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -1783,7 +1822,8 @@
           "quote": false,
           "chars": 29
         },
-        "thumbnail": "https://i.ytimg.com/vi/4LQ9epVVahA/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/4LQ9epVVahA/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -1828,7 +1868,8 @@
           "quote": false,
           "chars": 34
         },
-        "thumbnail": "https://i.ytimg.com/vi/wHoTmrRbf6k/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/wHoTmrRbf6k/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -1873,7 +1914,8 @@
           "quote": false,
           "chars": 34
         },
-        "thumbnail": "https://i.ytimg.com/vi/r2dDUxflF0Y/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/r2dDUxflF0Y/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -1918,7 +1960,8 @@
           "quote": false,
           "chars": 41
         },
-        "thumbnail": "https://i.ytimg.com/vi/BsyRH8GWYJ4/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/BsyRH8GWYJ4/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -1963,7 +2006,8 @@
           "quote": false,
           "chars": 31
         },
-        "thumbnail": "https://i.ytimg.com/vi/F-o7EmQL3zY/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/F-o7EmQL3zY/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -2008,7 +2052,8 @@
           "quote": false,
           "chars": 27
         },
-        "thumbnail": "https://i.ytimg.com/vi/k8T7chDCj3Q/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/k8T7chDCj3Q/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -2053,7 +2098,8 @@
           "quote": false,
           "chars": 51
         },
-        "thumbnail": "https://i.ytimg.com/vi/BLinHY3p4yc/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/BLinHY3p4yc/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -2098,7 +2144,8 @@
           "quote": false,
           "chars": 32
         },
-        "thumbnail": "https://i.ytimg.com/vi/6nANjHxy2Lc/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/6nANjHxy2Lc/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -2143,7 +2190,8 @@
           "quote": false,
           "chars": 54
         },
-        "thumbnail": "https://i.ytimg.com/vi/Ha_7wdnFNmo/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/Ha_7wdnFNmo/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -2188,7 +2236,8 @@
           "quote": true,
           "chars": 34
         },
-        "thumbnail": "https://i.ytimg.com/vi/f4wkmIvplCc/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/f4wkmIvplCc/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -2233,7 +2282,8 @@
           "quote": false,
           "chars": 48
         },
-        "thumbnail": "https://i.ytimg.com/vi/hu4GNC7peTY/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/hu4GNC7peTY/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -2278,7 +2328,8 @@
           "quote": false,
           "chars": 35
         },
-        "thumbnail": "https://i.ytimg.com/vi/FwBboz1jenA/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/FwBboz1jenA/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -2323,7 +2374,8 @@
           "quote": false,
           "chars": 29
         },
-        "thumbnail": "https://i.ytimg.com/vi/ewv3GcXNLsE/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/ewv3GcXNLsE/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -2368,7 +2420,8 @@
           "quote": true,
           "chars": 56
         },
-        "thumbnail": "https://i.ytimg.com/vi/tFe-cB__uns/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/tFe-cB__uns/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -2413,7 +2466,8 @@
           "quote": true,
           "chars": 38
         },
-        "thumbnail": "https://i.ytimg.com/vi/M9ru03p3QoE/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/M9ru03p3QoE/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -2458,7 +2512,8 @@
           "quote": true,
           "chars": 42
         },
-        "thumbnail": "https://i.ytimg.com/vi/dijhGjxOQOw/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/dijhGjxOQOw/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -2503,7 +2558,8 @@
           "quote": true,
           "chars": 34
         },
-        "thumbnail": "https://i.ytimg.com/vi/YoaCRYCWpws/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/YoaCRYCWpws/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -2548,7 +2604,8 @@
           "quote": true,
           "chars": 42
         },
-        "thumbnail": "https://i.ytimg.com/vi/h-UUbuWQuag/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/h-UUbuWQuag/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -2593,7 +2650,8 @@
           "quote": true,
           "chars": 26
         },
-        "thumbnail": "https://i.ytimg.com/vi/5MiM1tIpQQk/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/5MiM1tIpQQk/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -2638,7 +2696,8 @@
           "quote": false,
           "chars": 28
         },
-        "thumbnail": "https://i.ytimg.com/vi/IfK4Itzgt6o/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/IfK4Itzgt6o/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -2683,7 +2742,8 @@
           "quote": true,
           "chars": 40
         },
-        "thumbnail": "https://i.ytimg.com/vi/sNNufVhkjT8/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/sNNufVhkjT8/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -2728,7 +2788,8 @@
           "quote": true,
           "chars": 26
         },
-        "thumbnail": "https://i.ytimg.com/vi/7qSWJZqV14o/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/7qSWJZqV14o/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -2773,7 +2834,8 @@
           "quote": true,
           "chars": 24
         },
-        "thumbnail": "https://i.ytimg.com/vi/Si88xXt-EQc/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/Si88xXt-EQc/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -2818,7 +2880,8 @@
           "quote": false,
           "chars": 37
         },
-        "thumbnail": "https://i.ytimg.com/vi/3PkSwrFIcRE/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/3PkSwrFIcRE/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -2863,7 +2926,8 @@
           "quote": false,
           "chars": 27
         },
-        "thumbnail": "https://i.ytimg.com/vi/LdiZKCzKf0c/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/LdiZKCzKf0c/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -2908,7 +2972,8 @@
           "quote": false,
           "chars": 28
         },
-        "thumbnail": "https://i.ytimg.com/vi/nVrCk8IZFGA/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/nVrCk8IZFGA/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -2953,7 +3018,8 @@
           "quote": true,
           "chars": 31
         },
-        "thumbnail": "https://i.ytimg.com/vi/a2VrFQVjImI/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/a2VrFQVjImI/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -3005,7 +3071,8 @@
           "quote": false,
           "chars": 30
         },
-        "thumbnail": "https://i.ytimg.com/vi/W7toujk6ER8/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/W7toujk6ER8/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -3057,7 +3124,8 @@
           "quote": false,
           "chars": 31
         },
-        "thumbnail": "https://i.ytimg.com/vi/AcNSDMpkR_A/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/AcNSDMpkR_A/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -3112,7 +3180,8 @@
           "quote": false,
           "chars": 35
         },
-        "thumbnail": "https://i.ytimg.com/vi/beKA35yvxdk/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/beKA35yvxdk/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -3167,7 +3236,8 @@
           "quote": true,
           "chars": 41
         },
-        "thumbnail": "https://i.ytimg.com/vi/uqmVMRhT_1A/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/uqmVMRhT_1A/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -3222,7 +3292,8 @@
           "quote": false,
           "chars": 44
         },
-        "thumbnail": "https://i.ytimg.com/vi/MdLjt4zvg8g/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/MdLjt4zvg8g/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -3277,7 +3348,8 @@
           "quote": false,
           "chars": 40
         },
-        "thumbnail": "https://i.ytimg.com/vi/VwEkIUluszw/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/VwEkIUluszw/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -3332,7 +3404,8 @@
           "quote": false,
           "chars": 46
         },
-        "thumbnail": "https://i.ytimg.com/vi/ROks87qezuU/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/ROks87qezuU/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -3387,7 +3460,8 @@
           "quote": false,
           "chars": 53
         },
-        "thumbnail": "https://i.ytimg.com/vi/4of_mgeLazQ/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/4of_mgeLazQ/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -3403,7 +3477,7 @@
         "planning": {
           "label": "보류",
           "verdict": "hold",
-          "why": "작은 표본 — 같은 형식 최근 3편 7일 조회 중앙값 22회(300회 미만), 배수는 참고만"
+          "why": "작은 표본 — 같은 형식 최근 3편 7일 조회 중앙값 20회(300회 미만), 배수는 참고만"
         },
         "twoAxis": {
           "category": "topic_worked_fix_content",
@@ -3442,7 +3516,8 @@
           "quote": true,
           "chars": 56
         },
-        "thumbnail": "https://i.ytimg.com/vi/-UHrFcMRsEY/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/-UHrFcMRsEY/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -3497,7 +3572,8 @@
           "quote": true,
           "chars": 60
         },
-        "thumbnail": "https://i.ytimg.com/vi/EDjmQmvGA1o/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/EDjmQmvGA1o/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -3552,7 +3628,8 @@
           "quote": false,
           "chars": 53
         },
-        "thumbnail": "https://i.ytimg.com/vi/bPTAnjMT7xc/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/bPTAnjMT7xc/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -3607,7 +3684,8 @@
           "quote": false,
           "chars": 57
         },
-        "thumbnail": "https://i.ytimg.com/vi/9d9m869BCTI/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/9d9m869BCTI/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -3662,7 +3740,8 @@
           "quote": true,
           "chars": 47
         },
-        "thumbnail": "https://i.ytimg.com/vi/--Ajwp-UvIk/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/--Ajwp-UvIk/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -3717,7 +3796,8 @@
           "quote": false,
           "chars": 31
         },
-        "thumbnail": "https://i.ytimg.com/vi/oMrCtSBbibc/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/oMrCtSBbibc/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -3772,7 +3852,8 @@
           "quote": true,
           "chars": 35
         },
-        "thumbnail": "https://i.ytimg.com/vi/8Ul_lkCkUCI/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/8Ul_lkCkUCI/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -3827,7 +3908,8 @@
           "quote": true,
           "chars": 24
         },
-        "thumbnail": "https://i.ytimg.com/vi/ogCglr1VNYE/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/ogCglr1VNYE/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -3882,7 +3964,8 @@
           "quote": false,
           "chars": 44
         },
-        "thumbnail": "https://i.ytimg.com/vi/UDwLERu-Tu8/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/UDwLERu-Tu8/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -3937,7 +4020,8 @@
           "quote": true,
           "chars": 27
         },
-        "thumbnail": "https://i.ytimg.com/vi/OnhkMmAE5ZA/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/OnhkMmAE5ZA/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -4050,7 +4134,8 @@
           "quote": false,
           "chars": 45
         },
-        "thumbnail": "https://i.ytimg.com/vi/Ng6amm9qFrI/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/Ng6amm9qFrI/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -4105,7 +4190,8 @@
           "quote": false,
           "chars": 42
         },
-        "thumbnail": "https://i.ytimg.com/vi/a4E6XlTbTW0/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/a4E6XlTbTW0/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -4160,7 +4246,8 @@
           "quote": false,
           "chars": 31
         },
-        "thumbnail": "https://i.ytimg.com/vi/blowoldSorE/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/blowoldSorE/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -4215,7 +4302,8 @@
           "quote": false,
           "chars": 44
         },
-        "thumbnail": "https://i.ytimg.com/vi/91aunP3N8mQ/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/91aunP3N8mQ/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -4270,7 +4358,8 @@
           "quote": false,
           "chars": 26
         },
-        "thumbnail": "https://i.ytimg.com/vi/bQNoYraxFY8/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/bQNoYraxFY8/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": true,
@@ -4308,7 +4397,7 @@
         "time": "23:00"
       },
       "ingredients": {
-        "topic": "기록 없음",
+        "topic": "Best와 Vest, 입술 하나로 뜻이 갈립니다 | B vs V 24쌍 소리 연습",
         "sourcesFromBrief": "기록 없음",
         "sheetRows": "기록 없음",
         "testVariables": "기록 없음",
@@ -4325,25 +4414,29 @@
           "quote": false,
           "chars": 45
         },
-        "thumbnail": "https://i.ytimg.com/vi/cW9pREzzrt0/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/cW9pREzzrt0/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
-        "ready": false,
-        "views7d": null,
-        "impressions7d": null,
-        "ctr7d": null,
-        "avgViewSec": null,
-        "avgViewPct": null,
+        "ready": true,
+        "views7d": 20,
+        "impressions7d": 225,
+        "ctr7d": 1.33,
+        "avgViewSec": 82,
+        "avgViewPct": 19.9,
         "stayedPct": null,
-        "subs7d": null
+        "subs7d": 0
       },
       "verdicts": {
         "planning": {
-          "label": "집계 전",
-          "verdict": "pending",
-          "why": "7일 조회 집계 전(공개 10일 뒤 자동으로 받음)"
+          "label": "보류",
+          "verdict": "hold",
+          "why": "7일 조회 20회 — 100회 미만이라 운과 실력을 가릴 수 없음"
         },
-        "twoAxis": "기록 없음",
+        "twoAxis": {
+          "category": "underperformed_rest",
+          "label": "💤 부진 (휴식)"
+        },
         "disagree": false
       },
       "reason": "예측과 실제: 대기 중\n클러스터 판정(Phase 3): 대기 중\n맞았던 가정: 대기 중"
@@ -4377,7 +4470,8 @@
           "quote": true,
           "chars": 27
         },
-        "thumbnail": "https://i.ytimg.com/vi/JL_yQNB7TWY/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/JL_yQNB7TWY/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": false,
@@ -4468,7 +4562,8 @@
           "quote": false,
           "chars": 43
         },
-        "thumbnail": "https://i.ytimg.com/vi/0YdM-5SACVw/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/0YdM-5SACVw/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": false,
@@ -4589,7 +4684,8 @@
           "quote": false,
           "chars": 39
         },
-        "thumbnail": "https://i.ytimg.com/vi/AkDKw4o_C58/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/AkDKw4o_C58/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": false,
@@ -4680,7 +4776,8 @@
           "quote": false,
           "chars": 34
         },
-        "thumbnail": "https://i.ytimg.com/vi/YKaokru2ugg/maxresdefault.jpg"
+        "thumbnail": "https://i.ytimg.com/vi/YKaokru2ugg/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
       },
       "results": {
         "ready": false,

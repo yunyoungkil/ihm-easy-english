@@ -23,6 +23,8 @@ import {
   buildDataFlowModel,
   buildFixList,
   findStaleStageBodies,
+  checkDecisionStageBody,
+  DECISION_STAGEBODY_SINCE,
   charterSloganLinksByStage,
   checkCharter,
   collectAppliedDiscussionUpdates,
@@ -1010,4 +1012,28 @@ test('실제 지도: 23단계 본문에 낡은 본문(빠진 도구·없는 명�
   const npmScripts = JSON.parse(readFileSync(join(projectDir, 'package.json'), 'utf8')).scripts;
   const r = findStaleStageBodies({discussions, npmScripts});
   assert.deepEqual(r.map((x) => x.text), [], '결정을 반영했으면 단계 본문(도구·점검 글)도 같이 고친다');
+});
+
+test('checkDecisionStageBody(2-1·2-2): 결정이 적은 "단계 본문에 있어야 할 글"을 실제 단계에서 확인하고, 기준일 뒤 결정은 둘 중 하나를 꼭 적는다', () => {
+  const stages = [{id: 'Y5', title: '업로드', checks: ['AI 표시 확인'], scripts: [{path: 'scripts/pin-comment.mjs', label: '고정 댓글 확인'}]}];
+  assert.equal(checkDecisionStageBody({stageBody: [{stage: 'Y5', has: '고정 댓글'}]}, {stages}).ok, true);
+  assert.equal(checkDecisionStageBody({stageBody: [{stage: 'Y5', has: 'scripts/pin-comment.mjs'}]}, {stages}).ok, true, '도구 경로로도 찾는다');
+  assert.match(checkDecisionStageBody({stageBody: [{stage: 'Y5', has: '끝 화면'}]}, {stages}).text, /Y5 본문에 "끝 화면" 없음/);
+  assert.match(checkDecisionStageBody({stageBody: [{stage: 'Y9', has: 'x'}]}, {stages}).text, /없는 단계 Y9/);
+  assert.equal(checkDecisionStageBody({stageBodyNone: '데이터만 고침'}, {stages, required: true}).ok, true);
+  assert.match(checkDecisionStageBody({}, {stages, required: true}).text, /단계 본문 변경 미기록/);
+  assert.equal(checkDecisionStageBody({}, {stages, required: false}).ok, true, '기준일 전 결정은 안 막는다');
+  assert.equal(DECISION_STAGEBODY_SINCE, '2026-12-07');
+});
+
+test('checkDecisionWiring: 기준일 뒤 반영 결정에 단계 본문 기록이 없으면 빠짐으로 잡고 커밋 검사 문구도 단계 본문 안내를 낸다', async () => {
+  const mk = (extra) => [{id: 'd', date: '2026-12-07', status: 'applied', suggestedLinks: [{itemId: 'a', stageId: 'Y5'}], appliedItems: {a: {state: 'active', wiredIn: [{path: 'x.mjs', has: 'X'}], check: {deterministic: false, why: '판단'}, verify: {evidence: '됨'}, ...extra}}}];
+  const readText = (p) => (p === 'x.mjs' ? 'X' : '');
+  const miss = checkDecisionWiring(mk({}), readText);
+  assert.equal(miss.checks.missing.length, 1);
+  assert.match(miss.checks.missing[0].text, /단계 본문 변경 미기록/);
+  assert.equal(checkDecisionWiring(mk({stageBodyNone: '본문 그대로'}), readText).checks.missing.length, 0);
+  const {findMissingDecisionChecks} = await import('../commit-guard.mjs');
+  const msgs = await findMissingDecisionChecks(mk({}), readText);
+  assert.match(msgs[0], /^\[단계 본문 빠짐\]/);
 });

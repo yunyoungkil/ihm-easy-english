@@ -1432,12 +1432,37 @@ export function checkDecisionVerify(meta, readText) {
   return {ok: true, kind: 'pending', text: `🧪 실전 확인 대기(${memoId})`};
 }
 
+// 2026-12-06(논의 2026-12-05-stage-body-follows-decisions 2-1·2-2): 결정이 단계 본문(도구·점검 글)까지 바꾸게.
+// 원안(결정 기록이 단계 본문을 직접 합성)은 단계 정의가 코드와 결정 두 곳에 생겨 "한 곳에서만 정의"와 부딪혀,
+// 결정에는 "이 단계 본문에 이 글이 있어야 한다"만 적고 지도가 실제 본문(WORKFLOW_STAGES)에 있는지 확인한다.
+//   stageBody: [{stage: 'Y5', has: '고정 댓글'}]  → 그 단계의 이름·점검·도구 이름·도구 경로 어딘가에 has 글이 있어야 한다
+//   stageBodyNone: '이유'                        → 단계 본문이 안 바뀌는 결정(예: 데이터만 고침)
+// 이 날짜 이후 반영된 결정은 둘 중 하나를 꼭 적는다(없으면 빠짐 + 커밋 막힘). stageBody는 날짜와 상관없이 적혀 있으면 확인한다.
+export const DECISION_STAGEBODY_SINCE = '2026-12-07';
+export function checkDecisionStageBody(meta, {required = false, stages = WORKFLOW_STAGES} = {}) {
+  const wants = Array.isArray(meta?.stageBody) ? meta.stageBody.filter((w) => w && (w.stage || w.has)) : [];
+  if (!wants.length) {
+    if (String(meta?.stageBodyNone || '').trim()) return {ok: true, kind: 'none', text: `단계 본문 그대로: ${meta.stageBodyNone}`};
+    return required ? {ok: false, text: '단계 본문 변경 미기록(stageBody: [{stage, has}] 또는 stageBodyNone: 이유)'} : {ok: true, kind: 'skip', text: ''};
+  }
+  const byId = new Map(stages.map((st) => [st.id, st]));
+  const bad = [];
+  for (const w of wants) {
+    const st = byId.get(w.stage);
+    if (!st) { bad.push(`없는 단계 ${w.stage || '(비어 있음)'}`); continue; }
+    if (!String(w.has || '').trim()) { bad.push(`${w.stage}: 들어 있어야 할 글(has)이 비어 있음`); continue; }
+    const body = [...stageTexts(st), ...['scripts', 'refsAndRules', 'rules', 'skills'].flatMap((k) => (st[k] || []).map((r) => r.path))].join(' ');
+    if (!body.includes(w.has)) bad.push(`${w.stage} 본문에 "${w.has}" 없음`);
+  }
+  return bad.length ? {ok: false, text: `단계 본문이 결정을 못 따라감: ${bad.join(' / ')}`} : {ok: true, kind: 'body', text: `단계 본문 ✅ ${wants.map((w) => w.stage).join('·')}`};
+}
+
 export function checkDecisionWiring(discussions = [], readText = () => '') {
   const missing = [];
   const unverified = [];
   const status = new Map(); // `${discussionId}::${itemId}` → {wiring, text}
   let verified = 0;
-  const checks = {code: 0, judgment: 0, missing: [], verify: {done: 0, pending: 0}};
+  const checks = {code: 0, judgment: 0, missing: [], verify: {done: 0, pending: 0}, stageBody: {body: 0, none: 0}};
   for (const d of Array.isArray(discussions) ? discussions : []) {
     if (!d || d.status !== 'applied') continue;
     const labels = new Map((Array.isArray(d.linkItems) ? d.linkItems : []).map((it) => [it.id, it.label]));
@@ -1476,6 +1501,22 @@ export function checkDecisionWiring(discussions = [], readText = () => '') {
           if (cur.wiring === 'ok') verified -= 1;
           missing.push({discussionId: d.id, itemId, label, path: 'knowledge/workflow-map/discussions.json', has: `check(${t.text})`, stages: stagesOf(itemId)});
           status.set(key, {wiring: 'missing', text: `${cur.text} · ❌ ${t.text}`});
+        }
+      }
+      // 단계 본문(2-1·2-2): 적혀 있으면 늘 확인, DECISION_STAGEBODY_SINCE 이후 결정은 꼭 적는다
+      {
+        const b = checkDecisionStageBody(meta, {required: String(d.date || '') >= DECISION_STAGEBODY_SINCE});
+        const cur = status.get(key);
+        if (b.ok) {
+          if (b.kind !== 'skip') {
+            checks.stageBody[b.kind] += 1;
+            status.set(key, {...cur, text: `${cur.text} · ${b.text}`});
+          }
+        } else {
+          checks.missing.push({discussionId: d.id, itemId, label, text: b.text, stages: stagesOf(itemId)});
+          if (cur.wiring === 'ok') verified -= 1;
+          missing.push({discussionId: d.id, itemId, label, path: 'scripts/workflow-map.mjs', has: `stageBody(${b.text})`, stages: stagesOf(itemId)});
+          status.set(key, {...cur, wiring: 'missing', text: `${cur.text} · ❌ ${b.text}`});
         }
       }
       // 실전 확인(DECISION_VERIFY_SINCE 이후 결정만): 끝까지 돌려 본 근거 또는 열린 시험 메모

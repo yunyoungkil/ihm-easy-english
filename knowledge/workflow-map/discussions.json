@@ -1537,6 +1537,11 @@
             "text": "12/06 1-1·1-2 끝(Claude). 설계 조정: 단계마다 \"결정이 붙인 파일이 이 단계 목록에 있나\"로 보면 지도·서버 같은 공용 도구가 걸려 208건이 나와 쓸모가 없어서 \"어느 단계 목록에도 없는 도구\" 한 줄씩으로 좁힘(16건). 16건은 바로 알맞은 단계에 넣어 0건. 옛 문구는 기계가 추측하지 않고 결정 항목에 replacesText(옛 문구 배열)를 적으면 잡게 함. 다음: 2-1(결정이 단계 본문을 직접 바꾸는 칸) — 이번 감지로 2-1의 필요가 줄었는지 보고 가볍게 간다.",
             "by": "AI",
             "at": "2026-12-06T23:11:59+09:00"
+          },
+          {
+            "text": "12/06 2-1·2-2 끝(Claude). 설계 조정(대표님 12/06 \"적정선 점검\" 규칙대로 1줄 제안 후 반영): 원안은 결정 기록이 단계 본문을 직접 합성하는 것이었는데, 그러면 단계 정의가 코드와 결정 두 곳에 생겨 마인드맵 원칙 ①(한 곳에서만 정의)과 부딪힌다. 그래서 결정에는 \"이 단계 본문에 이 글이 있어야 한다\"(stageBody)만 적고 지도가 실제 본문에서 확인하게 했다. 12/07 이후 반영 결정은 stageBody 또는 stageBodyNone(이유)이 없으면 지도에 빠짐·커밋 막힘.",
+            "by": "AI",
+            "at": "2026-12-06T23:14:47+09:00"
           }
         ]
       }
@@ -1568,11 +1573,11 @@
       },
       {
         "id": "step2-1-stage-patch-engine",
-        "label": "🔄 2-1 · 결정이 단계 본문을 직접 바꾸는 합성 규칙 (30분) (12/06 23시 Claude 시작)"
+        "label": "✅ 2-1 · 결정이 단계 본문에 있어야 할 글(stageBody)을 적고 지도가 실제 본문에서 확인 (12/06 완료: 합성 대신 확인으로 가볍게)"
       },
       {
         "id": "step2-2-stage-patch-guard",
-        "label": "🔄 2-2 · 본문 변경 미기록 시 저장 차단 관문 (25분) (12/06 23시 Claude 시작)"
+        "label": "✅ 2-2 · 12/07 이후 결정은 stageBody 또는 stageBodyNone 없으면 빠짐·저장 차단 (12/06 완료)"
       },
       {
         "id": "stepD3-repair-record",
@@ -1811,6 +1816,10 @@
       {
         "itemId": "step1-stale-body-detect",
         "stageId": "S_REVIEW"
+      },
+      {
+        "itemId": "step2-stage-body-expect",
+        "stageId": "S_REVIEW"
       }
     ],
     "appliedItems": {
@@ -1877,6 +1886,52 @@
         ],
         "verify": {
           "evidence": "12/06 실제 결정 기록으로 돌림: 단계마다 따지면 208건(공용 도구까지)이라 \"어느 단계에도 없는 도구\"로 좁혀 16건 → Y1(분석 대기·조금씩 분석·성장 점검)·Y5(고정 댓글 확인)·S-검수(지도·서버·메모장·훅 등 12개)에 채워 0건. 없는 명령·옛 문구 0건. 시험 2개 추가(39 통과)."
+        },
+        "stageBody": [
+          {
+            "stage": "S_REVIEW",
+            "has": "scripts/workflow-map.mjs"
+          }
+        ]
+      },
+      "step2-stage-body-expect": {
+        "state": "active",
+        "note": "결정의 단계 본문 기대 글(stageBody) 확인 + 12/07 이후 미기록 저장 차단",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/workflow-map.test.mjs",
+              "has": "checkDecisionStageBody(2-1·2-2)"
+            },
+            {
+              "path": "scripts/tests/workflow-map.test.mjs",
+              "has": "커밋 검사 문구도 단계 본문 안내를 낸다"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/workflow-map.mjs",
+            "has": "export function checkDecisionStageBody"
+          },
+          {
+            "path": "scripts/commit-guard.mjs",
+            "has": "[단계 본문 빠짐]"
+          },
+          {
+            "path": "AGENTS.md",
+            "has": "stageBodyNone"
+          }
+        ],
+        "stageBody": [
+          {
+            "stage": "S_REVIEW",
+            "has": "저장 전 안전 검사"
+          }
+        ],
+        "verify": {
+          "evidence": "12/06 실제 결정 기록 전체로 돌려 빠짐 0건(기준일 12/07 전이라 기존 결정은 안 막힘), 1-1 결정에 stageBody를 적어 실제 S-검수 본문에서 확인됨(단계 본문 ✅ 1건). 시험 2개 추가(41 통과)."
         }
       }
     }

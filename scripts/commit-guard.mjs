@@ -257,9 +257,35 @@ export async function findMissingDecisionChecks(discussions, readText) {
   if (!Array.isArray(discussions)) return [];
   const {checkDecisionWiring} = await import('./workflow-map.mjs');
   const {checks} = checkDecisionWiring(discussions, readText);
-  return checks.missing.map((m) => (/실전 확인|시험 메모/.test(m.text)
+  return checks.missing.map((m) => (/단계 본문/.test(m.text)
+    ? `[단계 본문 빠짐] ${m.discussionId} · ${m.label}: ${m.text} — 단계 본문(scripts/workflow-map.mjs WORKFLOW_STAGES)을 고치고 appliedItems.stageBody = [{stage, has}]로 적거나, 본문이 안 바뀌면 stageBodyNone: '이유'`
+    : /실전 확인|시험 메모/.test(m.text)
     ? `[실전 확인 없음] ${m.discussionId} · ${m.label}: ${m.text} — 끝까지 돌려 봤으면 appliedItems.verify = {evidence: '결과'}, 아직이면 npm run memo -- add --kind=test --check-on=YYYY-MM-DD로 시험 메모를 만들고 verify = {memo: '그 id'}`
     : `[결정적 검사 없음] ${m.discussionId} · ${m.label}: ${m.text} — 시험·검사 코드를 만들고 check.by에 적거나, 사람 판단이면 check = {deterministic: false, why}`));
+}
+
+/**
+ * 새로 올라오는 큰 구조 논의(status === 'discussing', source !== 'chat')에
+ * ① 세부 단계(1-1 등) ② 예상 시간(분·시간) ③ 우선순위·실행 순서 ④ 시험·검증 방법이 모두 있는지 검사한다(2026-12-06 대표님).
+ */
+export function findMissingDiscussionPlans(staged, before = []) {
+  if (!Array.isArray(staged)) return [];
+  const prevIds = new Set((Array.isArray(before) ? before : []).map((d) => d?.id).filter(Boolean));
+  const problems = [];
+  for (const d of staged) {
+    if (!d || d.status !== 'discussing' || d.source === 'chat') continue;
+    if (String(d.date || '') < '2026-12-06' || prevIds.has(d.id)) continue;
+    const text = Array.isArray(d.proposal) ? d.proposal.join('\n') : String(d.proposal || '');
+    const missing = [];
+    if (!/(?:^|[\s\[(])(?:\d+-\d+|[①-⑩]-\d+)/m.test(text)) missing.push('세부 단계(1-1 등)');
+    if (!/\d+\s*(?:분|시간)/.test(text)) missing.push('단계별 예상 시간');
+    if (!/순서|우선순위|1순위/.test(text)) missing.push('우선순위·실행 순서');
+    if (!/시험|검증/.test(text)) missing.push('시험·검증 방법');
+    if (missing.length) {
+      problems.push(`[논의 실행 계획 누락] ${d.id} · ${d.title}: ${missing.join('·')} 없음 — 세부 단계(1-1 등)·예상 시간·실행 순서·자동 시험/검증 방법을 proposal에 포함한다`);
+    }
+  }
+  return problems;
 }
 
 async function preCommit() {
@@ -300,8 +326,10 @@ async function preCommit() {
   // 논의 기록에 반영된 결정(2026-12-04 이후)은 결정적 검사 코드나 판단 이유가 있어야 저장된다(2026-12-04 사용자).
   if (listStaged('ACMR').includes('knowledge/workflow-map/discussions.json')) {
     const staged = readJsonAt(':knowledge/workflow-map/discussions.json');
+    const before = readJsonAt('HEAD:knowledge/workflow-map/discussions.json') || [];
     const readText = (rel) => { try { return readFileSync(join(projectDir, rel), 'utf8'); } catch { return ''; } };
     problems.push(...await findMissingDecisionChecks(staged, readText));
+    problems.push(...findMissingDiscussionPlans(staged, before));
   }
 
   if (plan.governance) {

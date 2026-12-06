@@ -12,6 +12,12 @@ export const DRIP_INTERVAL_MIN = 20; // allow-literal: 서버가 켜져 있는 �
 export const DRIP_BATCH = 3; // allow-literal: 서버 drip은 한 번에 3편
 export const DAWN_BATCH = 10; // allow-literal: 새벽 루프는 한 번에 10편
 export const BLOCK_REST_HOURS = 3; // allow-literal: 막히면 이 PC는 3시간 쉰다
+export const LONG_BLOCK_REST_HOURS = 24; // allow-literal: 쉬고 나서도 또 막히면(연속 2번째부터) 하루 쉰다
+/**
+ * 연속 막힘 횟수 → 쉬는 시간(2026-12-06 feature-20261206-1). 유튜브가 이 집 주소 자체를 막은 상태(IpBlocked)에서는
+ * 3시간마다 1편씩 두드려도 계속 막혔다(12/06 실측: 13:11·17:25 모두 첫 편에서 막힘). 2번째 연속부터는 하루 동안 아예 요청하지 않는다.
+ */
+export const restHoursFor = (streak) => (Number(streak) >= 2 ? LONG_BLOCK_REST_HOURS : BLOCK_REST_HOURS);
 export const DRIP_LOCK_STALE_MS = 60 * 60 * 1000; // allow-literal: 잠금 파일이 1시간 넘으면 죽은 것으로 본다
 
 /** PC 로컬 폴더(저장소 밖). 시험은 IHM_HUB_DRIP_DIR로 바꾼다. */
@@ -94,8 +100,9 @@ export function dripStatusLine(state, pendingCount, now = new Date()) {
 /** 자막이 막혔다고 알게 됐을 때(허브 수집 등) 이 PC를 쉬게 한다. 쓰기 실패는 false. */
 export function recordDripBlock({statePath = dripStatePath(), now = new Date()} = {}) {
   const prev = readDripState(statePath);
-  const blockedUntil = new Date(now.getTime() + BLOCK_REST_HOURS * 3600 * 1000).toISOString(); // allow-literal: 시간 → 초
-  return writeDripState(statePath, {...prev, blockedUntil});
+  const blockStreak = (Number(prev?.blockStreak) || 0) + 1;
+  const blockedUntil = new Date(now.getTime() + restHoursFor(blockStreak) * 3600 * 1000).toISOString(); // allow-literal: 시간 → 초
+  return writeDripState(statePath, {...prev, blockedUntil, blockStreak});
 }
 
 /**
@@ -117,9 +124,12 @@ export async function runHubDrip({projectDir = process.cwd(), maxItems = DRIP_BA
     if (!run) ({runPillar2Hub: run} = await import('./pillar2-competitor-hub.mjs'));
     const result = await processPending({projectDir, runHub: run, now, maxItems});
     const blocked = Boolean(result.transcriptBlocked);
-    const blockedUntil = blocked ? new Date(now.getTime() + BLOCK_REST_HOURS * 3600 * 1000).toISOString() : null; // allow-literal: 시간 → 초
+    // 막힘이 이어지면 횟수를 올리고(2번째부터 하루 쉼), 한 번이라도 막히지 않으면 0으로 돌린다.
+    // 횟수 칸이 생기기 전 기록은 지난 결과가 막힘이었으면 1로 본다.
+    const blockStreak = blocked ? (Number(state?.blockStreak) || (state?.lastResult?.blocked ? 1 : 0)) + 1 : 0;
+    const blockedUntil = blocked ? new Date(now.getTime() + restHoursFor(blockStreak) * 3600 * 1000).toISOString() : null; // allow-literal: 시간 → 초
     const summary = {done: result.pendingDone, dropped: result.pendingDropped.length, gaveUp: result.pendingGaveUp.length, left: result.pendingLeft, blocked};
-    writeDripState(statePath, {blockedUntil, lastRunAt: now.toISOString(), lastResult: summary});
+    writeDripState(statePath, {blockedUntil, blockStreak, lastRunAt: now.toISOString(), lastResult: summary});
     return {...base, ran: true, done: result.pendingDone, left: result.pendingLeft, blocked, blockedUntil, result, error: result.error || null};
   } catch (err) {
     return {...base, error: `분석 대기 처리 실패: ${err.message}`, left: countLeft()};

@@ -118,6 +118,38 @@ test('runHubDrip: 자막이 막히면 이 PC를 3시간 쉬게 하고, 쉬는 �
   } finally { rmSync(t.root, {recursive: true, force: true}); }
 });
 
+test('runHubDrip: 쉬고 나서 또 막히면(연속 2번째) 하루 쉬고, 한 번이라도 풀리면 다시 3시간부터 [2026-12-06 feature-20261206-1: 3시간마다 두드려도 계속 막힘]', async () => {
+  const t = setup();
+  try {
+    savePending(t.projectDir, addPending({version: 1, items: []}, [entry('aaaaaaaaaaa', 50), entry('bbbbbbbbbbb', 40)], {now: new Date('2026-12-05T01:00:00Z')}));
+    const blockedHub = async () => ({transcriptBlocked: true, skipped: [{videoId: 'aaaaaaaaaaa', reason: BLOCK}]});
+    const run = (at, runHub) => runHubDrip({projectDir: t.projectDir, now: at, runHub, statePath: t.statePath, lockPath: t.lockPath});
+    const H = 3600 * 1000;
+    const r1 = await run(NOW, blockedHub);
+    assert.equal(r1.blockedUntil, new Date(NOW.getTime() + 3 * H).toISOString(), '첫 막힘은 3시간');
+    assert.equal(readDripState(t.statePath).blockStreak, 1);
+    const t2 = new Date(NOW.getTime() + 3 * H + 1000);
+    const r2 = await run(t2, blockedHub);
+    assert.equal(r2.blockedUntil, new Date(t2.getTime() + 24 * H).toISOString(), '연속 2번째는 하루');
+    assert.equal(readDripState(t.statePath).blockStreak, 2);
+    const t3 = new Date(t2.getTime() + 24 * H + 1000);
+    await run(t3, async () => ({skipped: []}));
+    assert.equal(readDripState(t.statePath).blockStreak, 0, '풀리면 0');
+    const t4 = new Date(t3.getTime() + 1000);
+    const r4 = await run(t4, blockedHub);
+    assert.equal(r4.blockedUntil, new Date(t4.getTime() + 3 * H).toISOString(), '다시 3시간부터');
+  } finally { rmSync(t.root, {recursive: true, force: true}); }
+  // 횟수 칸이 없던 옛 상태: 지난 결과가 막힘이면 이번이 연속 2번째
+  const u = setup();
+  try {
+    savePending(u.projectDir, addPending({version: 1, items: []}, [entry('aaaaaaaaaaa', 50)], {now: new Date('2026-12-05T01:00:00Z')}));
+    mkdirSync(path.dirname(u.statePath), {recursive: true});
+    writeFileSync(u.statePath, JSON.stringify({blockedUntil: '2026-12-06T00:00:00.000Z', lastResult: {blocked: true}}));
+    const r = await runHubDrip({projectDir: u.projectDir, now: NOW, runHub: async () => ({transcriptBlocked: true, skipped: []}), statePath: u.statePath, lockPath: u.lockPath});
+    assert.equal(r.blockedUntil, new Date(NOW.getTime() + 24 * 3600 * 1000).toISOString());
+  } finally { rmSync(u.root, {recursive: true, force: true}); }
+});
+
 test('runHubDrip: 다른 실행이 잠금을 잡고 있으면 건너뛰고 pending.json을 건드리지 않는다', async () => {
   const t = setup();
   try {

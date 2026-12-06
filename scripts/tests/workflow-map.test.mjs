@@ -827,6 +827,10 @@ test('열린 메모(버그·기능·테스트): 메모함 탭·단계 표시·ai
   assert.ok(html.includes('💡 아이디어'), '아이디어 탭');
   assert.ok(html.includes('data-memo-open="'), '탭 눌림 연결');
   assert.ok(html.includes('window.showWorkMemoDetail'));
+  // 메모함 거름(2026-12-06 대표님): 한 목록(전체 탭)·열린/끝난·내가 정할 것·처리 방식·단계·낱말 찾기
+  for (const hook of ['data-mf-kind', 'data-mf-status', 'data-mf-mine', 'data-mf-select="route"', 'data-mf-select="stage"', 'data-mf-search', "showMemoList('everything')"]) {
+    assert.ok(html.includes(hook), `메모함 거름 자리: ${hook}`);
+  }
   assert.ok(html.includes('📝 메모함 2'), '칩 숫자 = 아이디어 대기 + 열린 메모');
   assert.ok(html.includes('시험용 버그'), '메모 내용이 화면 자료에 실린다');
   assert.ok(html.includes('"memoText":"🐞1 🧪1"'), '단계 상자에 붙는 표시');

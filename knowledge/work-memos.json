@@ -1395,6 +1395,22 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": ""
+    },
+    {
+      "id": "time-20261206-21",
+      "task": "메모함 거름(전체 목록·내가 정할 것·처리 방식·단계·낱말 찾기)",
+      "estimateMin": [
+        40,
+        90
+      ],
+      "startedAt": "2026-12-06T18:59:30+09:00",
+      "endedAt": "2026-12-06T19:04:11+09:00",
+      "actualMin": 5,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
     }
   ],
   "ideaComments": {

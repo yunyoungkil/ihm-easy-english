@@ -5998,5 +5998,72 @@
       }
     ],
     "comments": {}
+  },
+  {
+    "id": "2026-12-06-chat-memo-filter",
+    "date": "2026-12-06",
+    "status": "applied",
+    "source": "chat",
+    "title": "대화 결정: 메모함을 한 목록에 모아 거른다 — 전체 탭 + 열린/끝난 · 내가 정할 것 · 처리 방식 · 단계 · 낱말 찾기",
+    "summary": "대표님이 메모가 쌓이기만 해서 한눈에 못 찾는다고 해 거를 기준 4가지(내가 정할 것·처리 방식·단계·낱말 찾기)와 한 목록에 모아 거르기를 골랐다. 메모함 단추는 이제 전체 탭(열린 것)으로 열린다.",
+    "why": "12/06 대표님: 메모는 앞으로 쌓이면 쌓였지 줄지 않는다. 종류 탭과 열린/끝난만으로는 원하는 메모를 찾기 어렵다.",
+    "currentAndGaps": [
+      "전: 종류 탭(아이디어·버그·기능·테스트)마다 따로 보고 열린/끝난만 고를 수 있었다. 열린 메모 25개·아이디어 18개를 한꺼번에 볼 수 없었다."
+    ],
+    "proposal": [
+      "전체 탭에서 모든 종류를 새것부터 한 목록으로. 종류 탭은 그대로 둔다.",
+      "거름: 열린 것/끝난 것/전부 · 🙋 내가 정할 것(처리 방식이 대표님 결정 필요인 열린 메모) · 처리 방식 · 단계 · 낱말 찾기. 탭 숫자는 지금 거름이 걸린 상태의 수."
+    ],
+    "tradeoffs": [
+      "아이디어는 단계·처리 방식 칸이 없어서 그 거름을 걸면 목록에서 빠진다.",
+      "거름은 탭을 바꿔도 남고, 지도 위 메모함 단추로 새로 열면 지워진다(오래된 거름 때문에 메모가 사라진 것처럼 보이지 않게)."
+    ],
+    "relatedFiles": [
+      {
+        "path": "scripts/workflow-map.mjs",
+        "label": "지도 화면(메모함)"
+      }
+    ],
+    "appliedItems": {
+      "memo-filter": {
+        "state": "active",
+        "note": "메모함 한 목록 + 거름 5가지",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/workflow-map.test.mjs",
+              "has": "메모함 거름 자리"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/workflow-map.mjs",
+            "has": "const mfPass = (r, skip)"
+          },
+          {
+            "path": "scripts/workflow-map.mjs",
+            "has": "showMemoList('everything')"
+          }
+        ],
+        "verify": {
+          "evidence": "12/06 지도 화면을 브라우저로 열어 확인: 전체 43 · 내가 정할 것 3개 · 단계 Y5 1개 · 처리 방식 대표님 결정 필요 3개 · 낱말 \"고정 댓글\" 2개 · 버그 탭 직접 쓰기 칸 · 자세히 보기 뒤 뒤로 가기 후에도 거름 동작, 콘솔 오류 0."
+        }
+      }
+    },
+    "linkItems": [
+      {
+        "id": "memo-filter",
+        "label": "✅ 메모함 한 목록 + 거름(내가 정할 것·처리 방식·단계·낱말)"
+      }
+    ],
+    "suggestedLinks": [
+      {
+        "itemId": "memo-filter",
+        "stageId": "S_REVIEW"
+      }
+    ],
+    "comments": {}
   }
 ]

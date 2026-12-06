@@ -9,6 +9,7 @@ import {dirname, join} from 'node:path';
 import {
   findHardcodedMetrics, findClaimWords, checkCommitMessage, addedLinesByFile, parseTestCounts,
   isMetricName, isCheckedCodeFile, isRecordFile, touchesGovernance, preCommitPlan, stagedChanges,
+  findMissingDiscussionPlans,
 } from '../commit-guard.mjs';
 
 test('실제로 들어왔던 지어낸 성과 숫자를 잡는다', () => {
@@ -138,4 +139,33 @@ test('지우기만 한 커밋도 검사한다: 실제 git 저장소에서 지운
   } finally {
     rmSync(root, {recursive: true, force: true});
   }
+});
+
+test('findMissingDiscussionPlans: 새로 올리는 큰 구조 논의에 4요소(세부 단계·예상 시간·순서·시험)가 빠지면 막는다', () => {
+  const good = {
+    id: '2026-12-06-plan-x',
+    date: '2026-12-06',
+    status: 'discussing',
+    title: '좋은 논의',
+    proposal: [
+      '1-1 (10분) 틀 만들기',
+      '[순서] 1-1 → 1-2',
+      '[검증] 단위 시험 통과',
+    ],
+  };
+  assert.deepEqual(findMissingDiscussionPlans([good], []), []);
+
+  const bad = {
+    id: '2026-12-06-plan-bad',
+    date: '2026-12-06',
+    status: 'discussing',
+    title: '추상 논의',
+    proposal: ['나중에 잘 만들자'],
+  };
+  const problems = findMissingDiscussionPlans([bad], []);
+  assert.equal(problems.length, 1);
+  assert.match(problems[0], /세부 단계.*단계별 예상 시간.*우선순위·실행 순서.*시험·검증 방법/);
+
+  assert.deepEqual(findMissingDiscussionPlans([bad], [{id: '2026-12-06-plan-bad'}]), []);
+  assert.deepEqual(findMissingDiscussionPlans([{...bad, source: 'chat'}], []), []);
 });

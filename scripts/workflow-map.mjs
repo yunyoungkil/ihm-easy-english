@@ -19,7 +19,7 @@ import {COUNTRIES_REFRESH_DAYS} from './audience-countries.mjs';
 import {LIMITS, PILLAR2_FRESH_DAYS, loadLoopHealth, scanCodebaseHygiene} from './loop-health.mjs';
 import {SHARED_LOOP_REPORT, readLatestLoopReport} from './loop-report.mjs';
 import {WORKFLOW_MAP_OUTPUT_FILES} from './workflow-map-outputs.mjs';
-import {DISCUSSION_WHOLE_KEY, NEEDS_ANSWER_MARK, OWNER, ownerBugLockReason, ownerIdeaLockReason, WORK_MEMO_KINDS, WORK_MEMO_ROUTES, commentsOf, discussionThreadsForView, unansweredDiscussionComments, ideaKeyOf, todoKeyOf, withCommentLocks, parseIdeaMemo, unansweredOwnerIdeas, loadWorkMemos, memoBadgeText, needsAnswer, openMemosByStage, openWorkMemos, summarizeWorkMemos} from './work-memo.mjs';
+import {DISCUSSION_WHOLE_KEY, NEEDS_ANSWER_MARK, OWNER, ownerBugLockReason, ownerIdeaLockReason, WORK_MEMO_KINDS, WORK_MEMO_ROUTES, commentsOf, discussionThreadsForView, unansweredDiscussionComments, ideaKeyOf, todoKeyOf, withCommentLocks, parseIdeaMemo, unansweredOwnerIdeas, loadWorkMemos, memoBadgeText, needsAnswer, openMemosByStage, openWorkMemos, summarizeWorkMemos, dueWorkMemos, kstDayOf} from './work-memo.mjs';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const HOUR_MS = 60 * 60 * 1000;
@@ -3122,6 +3122,10 @@ export function buildFixList(state, model = buildDataFlowModel(state)) {
   // 대표님 글이 다른 PC로 안 올라갔으면 맨 위 고장에 띄운다(2026-12-06 대표님: 지도는 대표님과 AI의 머리, 두 PC가 같아야 한다).
   const ownerLine = ownerWritesPendingLine(state.ownerWritesPending);
   if (ownerLine) out.broken.unshift({target: '', where: '대표님 글 올리기', also: [], alsoTargets: [], bucket: 'broken', text: ownerLine, who: 'AI', fix: 'scripts/owner-write-push.mjs', raw: '', cause: 'owner-writes-pending', files: []});
+  // 확인할 날짜가 지난 열린 확인 메모(2026-12-06 feature-20261206-2): 날짜는 메모장 checkOn, 지도 '점검'에 한 줄씩.
+  for (const it of dueWorkMemos(state.workMemos, new Date(state.nowIso || Date.now())).overdue) {
+    out.stale.push({target: '', where: `확인 기한 지남(${it.checkOn.slice(5).replace('-', '/')})`, also: [], alsoTargets: [], bucket: 'stale', text: `${it.title} (${it.id}) — 확인하고 근거와 함께 닫거나(npm run memo -- done) 날짜를 다시 잡는다(npm run memo -- due ${it.id} --on=YYYY-MM-DD)`, who: 'AI', fix: 'knowledge/work-memos.json', raw: '', cause: 'memo-overdue', files: []});
+  }
   if (state.dripHealth) {
     const item = {target: '', where: '경쟁 분석 20분마다(Y1)', also: [], alsoTargets: [], bucket: state.dripHealth.level, text: state.dripHealth.text, who: 'AI', fix: 'scripts/hub-drip.mjs, scripts/pillar2-competitor-hub.mjs', raw: '', cause: 'hub-drip-zero', files: []};
     out[state.dripHealth.level === 'broken' ? 'broken' : 'stale'].push(item);
@@ -3488,7 +3492,7 @@ export function renderViewerHtml(state) {
       const key = ideaKeyOf(m);
       return {...m, key, ownerLock: ownerIdeaLockReason(m), comments: withCommentLocks(commentsOf(state.workMemos?.ideaComments?.[key]), {closed: !m.pending})};
     }),
-    workMemos: {routes: WORK_MEMO_ROUTES, items: workMemoItems.map((w) => ({...w, ownerLock: ownerBugLockReason(w), comments: withCommentLocks(commentsOf(w), {closed: w.status !== 'open'})})), stageCodes: Object.fromEntries(WORKFLOW_STAGES.map((st) => [st.id, st.code])), stageTitles: Object.fromEntries(WORKFLOW_STAGES.map((st) => [st.id, String(st.title || '').split(' (')[0]]))},
+    workMemos: {routes: WORK_MEMO_ROUTES, items: workMemoItems.map((w) => ({...w, ownerLock: ownerBugLockReason(w), comments: withCommentLocks(commentsOf(w), {closed: w.status !== 'open'})})), stageCodes: Object.fromEntries(WORKFLOW_STAGES.map((st) => [st.id, st.code])), stageTitles: Object.fromEntries(WORKFLOW_STAGES.map((st) => [st.id, String(st.title || '').split(' (')[0]])), today: kstDayOf(new Date(state.nowIso || Date.now()))},
     discussions: discussions.map((d) => ({
       id: d.id,
       date: d.date,
@@ -5400,6 +5404,10 @@ ${mindmapBody}
         draw();
       };
       const workDateText = (w) => String(w.createdAt || '').slice(0, 10) + (w.pc ? ' · ' + w.pc : '');
+      // 확인할 날짜(2026-12-06): 오늘이면 '오늘', 지났으면 '기한 지남'
+      const MEMO_TODAY = (DATA.workMemos && DATA.workMemos.today) || '';
+      const dueState = (w) => (!w.checkOn || w.status !== 'open' ? '' : (w.checkOn < MEMO_TODAY ? 'over' : (w.checkOn === MEMO_TODAY ? 'today' : 'later')));
+      const dueText = (w) => (w.checkOn ? '📅 확인 ' + w.checkOn.slice(5).replace('-', '/') + ({over: ' · ⏰ 기한 지남', today: ' · 오늘'}[dueState(w)] || '') : '');
       window.showWorkMemoDetail = (idx) => {
         const w = WORK[idx];
         if (!w) return;
@@ -5410,6 +5418,7 @@ ${mindmapBody}
           + '<span style="font-size:12px;color:#475569;">' + esc(workDateText(w)) + (w.ai ? ' · ' + esc(w.ai) : '') + '</span>'
           + '</div>';
         html += sec('처리 길') + '<div>' + esc(workRouteFull(w)) + '</div>';
+        if (w.checkOn) html += sec('확인할 날짜') + '<div>' + esc(dueText(w)) + '</div>';
         if (workStageText(w)) html += sec('걸린 단계') + '<div>' + esc(workStageText(w)) + '</div>';
         html += sec('자세한 내용') + '<div class="memo-full-box">' + esc(w.detail || '(자세한 내용 없음)') + '</div>';
         if (w.source) html += sec('어디서 나온 이야기') + '<div class="memo-full-box">' + esc(w.source) + '</div>';
@@ -5424,7 +5433,7 @@ ${mindmapBody}
       // 메모함 거름(2026-12-06 대표님: 메모가 쌓이기만 해서 한눈에 못 찾는다 → 한 목록에 모아 거르기).
       // 종류 탭(전체·아이디어·버그·기능·테스트) 위에 열린/끝난 · 내가 정할 것 · 처리 방식 · 단계 · 낱말 찾기를 겹쳐 건다.
       // 탭을 바꿔도 거름은 남고, 지도 위 메모함 단추로 새로 열면 지운다. 아이디어는 단계·처리 방식이 없어 그 거름을 걸면 빠진다.
-      const MF_DEFAULT = {kind: 'all', status: 'open', mine: false, route: '', stage: '', q: ''};
+      const MF_DEFAULT = {kind: 'all', status: 'open', mine: false, due: false, route: '', stage: '', q: ''};
       const MF = Object.assign({}, MF_DEFAULT);
       const MF_KIND_INFO = {all: ['📋', '전체'], idea: ['💡', '아이디어']};
       WORK_KINDS.forEach((k) => { MF_KIND_INFO[k[0]] = [k[1], k[2]]; });
@@ -5443,10 +5452,11 @@ ${mindmapBody}
       const mfPass = (r, skip) => (skip === 'kind' || MF.kind === 'all' || r.type === MF.kind)
         && (skip === 'status' || MF.status === 'all' || (MF.status === 'open') === r.isOpen)
         && (!MF.mine || mfIsMine(r))
+        && (!MF.due || (r.item && (dueState(r.item) === 'over' || dueState(r.item) === 'today')))
         && (skip === 'route' || !MF.route || r.route === MF.route)
         && (!MF.stage || r.stageIds.indexOf(MF.stage) >= 0)
         && mfWords().every((t) => r.text.indexOf(t) >= 0);
-      const mfExtraCount = () => (MF.mine ? 1 : 0) + (MF.route ? 1 : 0) + (MF.stage ? 1 : 0) + (mfWords().length ? 1 : 0);
+      const mfExtraCount = () => (MF.mine ? 1 : 0) + (MF.due ? 1 : 0) + (MF.route ? 1 : 0) + (MF.stage ? 1 : 0) + (mfWords().length ? 1 : 0);
       const memoCardHtml = (r, showKind) => {
         const kindTag = showKind ? '<span class="memo-kind-tag">' + MF_KIND_INFO[r.type][0] + ' ' + MF_KIND_INFO[r.type][1] + '</span>' : '';
         if (r.type === 'idea') {
@@ -5473,7 +5483,7 @@ ${mindmapBody}
           + '<span>' + kindTag + '<span class="f-badge ' + (isOpen ? 'warn' : 'ok') + '">' + (isOpen ? '⏳ 열림' : '✅ 끝남') + (workStageText(w) ? ' · ' + esc(workStageText(w)) : '') + '</span></span>'
           + '<span style="font-size:11.5px;color:#64748b;">' + esc(workDateText(w)) + '</span>'
           + '</div>'
-          + '<div style="font-size:11.5px;color:#475569;margin-bottom:3px;">' + esc(workRouteFull(w)) + '</div>'
+          + '<div style="font-size:11.5px;color:#475569;margin-bottom:3px;">' + esc(workRouteFull(w)) + (dueText(w) ? ' · <span style="' + (dueState(w) === 'over' ? 'color:#b91c1c;font-weight:700;' : dueState(w) === 'today' ? 'color:#b45309;font-weight:700;' : '') + '">' + esc(dueText(w)) + '</span>' : '') + '</div>'
           + '<div style="font-weight:700;font-size:13px;color:#0f172a;margin-bottom:4px;">' + esc(w.title) + (workComments(w).length ? ' <span class="memo-badge">💬' + workComments(w).length + (workNeedsAnswer(w) ? ' 답 필요' : '') + '</span>' : '') + '</div>'
           + (preview ? '<div style="font-size:12px;color:#475569;line-height:1.5;">' + esc(preview) + '</div>' : '')
           + (isOpen ? '' : '<div style="font-size:12px;color:#166534;line-height:1.5;margin-top:4px;">근거: ' + esc(ev.length > 110 ? ev.slice(0, 109) + '…' : ev) + '</div>')
@@ -5499,6 +5509,7 @@ ${mindmapBody}
         const mineN = rows.filter(mfIsMine).length;
         h += '<div class="memo-filter-bar">'
           + [['open', '열린 것 ' + openN], ['done', '끝난 것 ' + (base.length - openN)], ['all', '전부 ' + base.length]].map((s) => '<button class="btn-light' + (MF.status === s[0] ? ' active' : '') + '" data-mf-status="' + s[0] + '">' + s[1] + '</button>').join('')
+          + '<button class="btn-light' + (MF.due ? ' active' : '') + '" data-mf-due="1" title="확인할 날짜가 오늘이거나 지난 열린 메모">📅 오늘·기한 지남 ' + WORK.filter((w) => dueState(w) === 'over' || dueState(w) === 'today').length + '</button>'
           + '<button class="btn-light' + (MF.mine ? ' active' : '') + '" data-mf-mine="1" title="처리 방식이 대표님 결정 필요인 열린 메모">🙋 내가 정할 것 ' + mineN + '</button>'
           + '</div>';
         const stageIds = [];
@@ -5530,9 +5541,10 @@ ${mindmapBody}
         };
         drawerBody.querySelectorAll('[data-mf-kind]').forEach((el) => { el.onclick = () => { MF.kind = el.dataset.mfKind; redraw(); }; });
         drawerBody.querySelectorAll('[data-mf-status]').forEach((el) => { el.onclick = () => { MF.status = el.dataset.mfStatus; redraw(); }; });
+        drawerBody.querySelectorAll('[data-mf-due]').forEach((el) => { el.onclick = () => { MF.due = !MF.due; if (MF.due) MF.status = 'open'; redraw(); }; });
         drawerBody.querySelectorAll('[data-mf-mine]').forEach((el) => { el.onclick = () => { MF.mine = !MF.mine; if (MF.mine) MF.status = 'open'; redraw(); }; });
         drawerBody.querySelectorAll('[data-mf-select]').forEach((el) => { el.onchange = () => { MF[el.dataset.mfSelect] = el.value; redraw(); }; });
-        drawerBody.querySelectorAll('[data-mf-clear]').forEach((el) => { el.onclick = () => { MF.mine = false; MF.route = ''; MF.stage = ''; MF.q = ''; redraw(); }; });
+        drawerBody.querySelectorAll('[data-mf-clear]').forEach((el) => { el.onclick = () => { MF.mine = false; MF.due = false; MF.route = ''; MF.stage = ''; MF.q = ''; redraw(); }; });
         const search = drawerBody.querySelector('[data-mf-search]');
         if (search) {
           // 글자를 칠 때는 목록만 바꿔 입력 칸이 커서를 잃지 않게 한다

@@ -801,7 +801,7 @@ test('parseIdeaMemo: 메모함 표에서 대기·완료 항목과 아이디어 �
 
   const realMemos = parseIdeaMemo(readFileSync('knowledge/idea-memo.md', 'utf8'));
   assert.ok(realMemos.length >= 20);
-  assert.equal(realMemos[0].pending, true);
+  assert.ok(realMemos.some((m) => m.pending), '대기 중 아이디어를 읽는다(맨 위 줄은 적용되면 바뀌므로 위치로 보지 않는다)');
   // 대표님이 새 아이디어를 쓰면 맨 위가 바뀌므로(12/06 17:47 실제로 바뀜) 알려진 항목이 목록 안에 있는지로 본다
   assert.ok(realMemos.some((m) => m.idea.includes('단계별 자료 서랍')));
 
@@ -821,7 +821,7 @@ test('열린 메모(버그·기능·테스트): 메모함 탭·단계 표시·ai
 
   let store = {version: 1, items: []};
   store = addWorkMemo(store, {kind: 'bug', title: '시험용 버그', detail: '자세한 내용', stageIds: ['Y1'], now, pc: 'T', ai: 'T', source: 'T'});
-  store = addWorkMemo(store, {kind: 'test', title: '시험용 테스트', stageIds: ['Y1'], now, pc: 'T', ai: 'T', source: 'T'});
+  store = addWorkMemo(store, {kind: 'test', checkOn: '2026-12-07', title: '시험용 테스트', stageIds: ['Y1'], now, pc: 'T', ai: 'T', source: 'T'});
   const state = evaluateWorkflowState({workMemos: store});
   const html = renderViewerHtml(state);
   assert.ok(html.includes('💡 아이디어'), '아이디어 탭');
@@ -865,7 +865,7 @@ test('열린 메모 코멘트: 대표님 코멘트에 답하지 않은 메모는
 test('열린 메모 처리 길: ai-summary와 화면 자료에 길 표시가 들어가고, 길이 바뀌면 지도 지문이 달라진다(2026-12-05)', async () => {
   const {addWorkMemo, setWorkMemoRoute} = await import('../work-memo.mjs');
   const now = new Date('2026-12-05T08:30:00Z');
-  const plain = addWorkMemo({version: 1, items: []}, {kind: 'test', title: '길 표시 시험', stageIds: ['Y1'], now, pc: 'T', ai: 'T', source: 'T'});
+  const plain = addWorkMemo({version: 1, items: []}, {kind: 'test', checkOn: '2026-12-07', title: '길 표시 시험', stageIds: ['Y1'], now, pc: 'T', ai: 'T', source: 'T'});
   const routed = setWorkMemoRoute(plain, 'test-20261205-1', {route: 'discussion', movedTo: 'disc-x'});
   const a = evaluateWorkflowState({workMemos: plain});
   const b = evaluateWorkflowState({workMemos: routed});
@@ -904,4 +904,19 @@ test('evaluateWorkflowState: 매일 수집(Y1) 갈래별 점검 결과를 고칠
   const only = evaluateWorkflowState({now: new Date('2026-12-05T03:00:00Z'), existingPaths: allDeclaredPaths(), loopHealth: {ok: true, problems: [], waiting: [{id: 'y1-studio-import', text: '조사탭 가져오기가 오늘 아직 없다'}]}});
   assert.equal(only.stageStates.get('Y1').status, 'waiting');
   assert.equal(only.stageStates.get('Y1').items[0].who, '대표님');
+});
+
+test('buildFixList: 확인할 날짜가 지난 열린 메모는 지도 점검에 한 줄씩 뜨고, 오늘·나중 것과 닫힌 것은 안 뜬다(feature-20261206-2)', () => {
+  const state = flowState({now: new Date('2026-12-06T03:00:00Z')}); // 한국 12/06 12시
+  state.workMemos = {version: 1, items: [
+    {id: 'test-1', kind: 'test', title: '지난 확인', status: 'open', checkOn: '2026-12-05'},
+    {id: 'test-2', kind: 'test', title: '오늘 확인', status: 'open', checkOn: '2026-12-06'},
+    {id: 'test-3', kind: 'test', title: '닫힌 확인', status: 'done', checkOn: '2026-12-01'},
+  ]};
+  const over = buildFixList(state).stale.filter((x) => x.cause === 'memo-overdue');
+  assert.equal(over.length, 1);
+  assert.match(over[0].where, /확인 기한 지남\(12\/05\)/);
+  assert.match(over[0].text, /지난 확인 \(test-1\).*npm run memo -- due test-1/);
+  const html = readFileSync(join(projectDir, 'scripts', 'workflow-map.mjs'), 'utf8');
+  assert.ok(html.includes('data-mf-due') && html.includes("sec('확인할 날짜')"), '메모함에 오늘·기한 지남 거름과 상세 날짜 칸이 있다');
 });

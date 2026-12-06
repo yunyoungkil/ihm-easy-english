@@ -258,7 +258,7 @@ export async function findMissingDecisionChecks(discussions, readText) {
   const {checkDecisionWiring} = await import('./workflow-map.mjs');
   const {checks} = checkDecisionWiring(discussions, readText);
   return checks.missing.map((m) => (/실전 확인|시험 메모/.test(m.text)
-    ? `[실전 확인 없음] ${m.discussionId} · ${m.label}: ${m.text} — 끝까지 돌려 봤으면 appliedItems.verify = {evidence: '결과'}, 아직이면 npm run memo -- add --kind=test로 시험 메모를 만들고 verify = {memo: '그 id'}`
+    ? `[실전 확인 없음] ${m.discussionId} · ${m.label}: ${m.text} — 끝까지 돌려 봤으면 appliedItems.verify = {evidence: '결과'}, 아직이면 npm run memo -- add --kind=test --check-on=YYYY-MM-DD로 시험 메모를 만들고 verify = {memo: '그 id'}`
     : `[결정적 검사 없음] ${m.discussionId} · ${m.label}: ${m.text} — 시험·검사 코드를 만들고 check.by에 적거나, 사람 판단이면 check = {deterministic: false, why}`));
 }
 

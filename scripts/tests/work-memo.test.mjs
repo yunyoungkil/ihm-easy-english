@@ -6,6 +6,9 @@ import test from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {
   addWorkMemo,
+  dueWorkMemos,
+  normalizeCheckOn,
+  setWorkMemoCheckOn,
   addWorkMemoComment,
   applyDiscussionComment,
   discussionThreadsForView,
@@ -72,7 +75,7 @@ test('addWorkMemo: 번호는 종류·날짜별로 이어서 붙고 원본은 바
   const empty = {version: 1, items: []};
   const a = addWorkMemo(empty, {...base, kind: 'bug', title: '첫 버그', stageIds: ['Y1', 'Y1', 'S_REVIEW']});
   const b = addWorkMemo(a, {...base, kind: 'bug', title: '둘째 버그'});
-  const c = addWorkMemo(b, {...base, kind: 'test', title: '첫 테스트'});
+  const c = addWorkMemo(b, {...base, kind: 'test', checkOn: '2026-12-07', title: '첫 테스트'});
   assert.equal(empty.items.length, 0, '원본은 그대로');
   assert.deepEqual(b.items.map((i) => i.id), ['bug-20261205-1', 'bug-20261205-2']);
   assert.equal(c.items[2].id, 'test-20261205-1');
@@ -91,7 +94,7 @@ test('addWorkMemo: 모르는 종류와 빈 제목은 쉬운 말로 거절한다'
 });
 
 test('closeWorkMemo: 근거가 없으면 끝낼 수 없고, 근거가 있으면 끝남·시각·근거가 적힌다', () => {
-  const store = addWorkMemo({version: 1, items: []}, {...base, kind: 'test', title: '끝단까지 돌려 보기'});
+  const store = addWorkMemo({version: 1, items: []}, {...base, kind: 'test', checkOn: '2026-12-07', title: '끝단까지 돌려 보기'});
   const id = store.items[0].id;
   assert.throws(() => closeWorkMemo(store, id, {evidence: '', now: NOW}), /근거/);
   assert.throws(() => closeWorkMemo(store, id, {evidence: '   ', now: NOW}), /근거/);
@@ -108,8 +111,8 @@ test('closeWorkMemo: 근거가 없으면 끝낼 수 없고, 근거가 있으면 
 test('summarize·openMemosByStage·memoBadgeText: 열린 것만 종류별로 센다', () => {
   let store = {version: 1, items: []};
   store = addWorkMemo(store, {...base, kind: 'bug', title: 'a', stageIds: ['Y1']});
-  store = addWorkMemo(store, {...base, kind: 'test', title: 'b', stageIds: ['Y1', 'S_REVIEW']});
-  store = addWorkMemo(store, {...base, kind: 'test', title: 'c', stageIds: ['Y1']});
+  store = addWorkMemo(store, {...base, kind: 'test', checkOn: '2026-12-07', title: 'b', stageIds: ['Y1', 'S_REVIEW']});
+  store = addWorkMemo(store, {...base, kind: 'test', checkOn: '2026-12-07', title: 'c', stageIds: ['Y1']});
   store = closeWorkMemo(store, 'bug-20261205-1', {evidence: '확인', now: NOW});
   assert.deepEqual(summarizeWorkMemos(store), {bug: 0, feature: 0, test: 2});
   assert.equal(openWorkMemos(store).length, 2);
@@ -125,7 +128,7 @@ test('renderWorkMemoBrief: 개수 줄과 열린 메모 한 줄씩, 열린 것이
   store = addWorkMemo(store, {...base, kind: 'bug', title: '버그 하나', stageIds: ['Y1']});
   store = addWorkMemo(store, {...base, kind: 'bug', title: '버그 둘'});
   store = addWorkMemo(store, {...base, kind: 'feature', title: '기능 하나'});
-  store = addWorkMemo(store, {...base, kind: 'test', title: '테스트 하나', stageIds: ['S_REVIEW']});
+  store = addWorkMemo(store, {...base, kind: 'test', checkOn: '2026-12-07', title: '테스트 하나', stageIds: ['S_REVIEW']});
   const brief = renderWorkMemoBrief(store, {max: 8});
   const lines = brief.split('\n');
   assert.equal(lines[0], '열린 메모: 🐞 버그 2 · ✨ 기능 1 · 🧪 테스트 1');
@@ -162,7 +165,7 @@ test('CLI: add → list → done 이 실제 파일에 반영된다(근거 없이
     const noDetail = run('add', '--kind=test', '--title=설명 없는 메모');
     assert.notEqual(noDetail.status, 0, '설명 없이 적으면 화면에 (자세한 내용 없음)이 뜬다');
     assert.ok(noDetail.stderr.includes('--detail'));
-    const added = run('add', '--kind=test', '--title=끝까지 돌려 보기', '--detail=무엇을 어떻게 확인할지', '--stage=Y1');
+    const added = run('add', '--kind=test', '--check-on=2026-12-07', '--title=끝까지 돌려 보기', '--detail=무엇을 어떻게 확인할지', '--stage=Y1');
     assert.equal(added.status, 0, added.stderr);
     const file = join(dir, 'knowledge', 'work-memos.json');
     const id = JSON.parse(readFileSync(file, 'utf8')).items[0].id;
@@ -241,11 +244,11 @@ test('setWorkMemoRoute: 처리 길을 정하고, 모르는 길·없는 메모는
 });
 
 test('addWorkMemo: 처리 길과 AI 첫 코멘트를 한 번에 적을 수 있고, 모르는 길은 거절한다', () => {
-  const s = addWorkMemo({version: 1, items: []}, {...base, kind: 'test', title: '한 번에', route: 'decision', comment: '  이 방향이 맞는지 봐 주세요 '});
+  const s = addWorkMemo({version: 1, items: []}, {...base, kind: 'test', checkOn: '2026-12-07', title: '한 번에', route: 'decision', comment: '  이 방향이 맞는지 봐 주세요 '});
   assert.equal(s.items[0].route, 'decision');
   assert.deepEqual(s.items[0].comments, [{text: '이 방향이 맞는지 봐 주세요', by: 'AI', at: '2026-12-05T17:30:00+09:00'}]);
   assert.equal(countUnanswered(s), 0, 'AI가 먼저 단 코멘트는 답할 것으로 세지 않는다');
-  const plain = addWorkMemo({version: 1, items: []}, {...base, kind: 'test', title: '그냥'});
+  const plain = addWorkMemo({version: 1, items: []}, {...base, kind: 'test', checkOn: '2026-12-07', title: '그냥'});
   assert.equal('route' in plain.items[0], false);
   assert.equal('comments' in plain.items[0], false);
   assert.throws(() => addWorkMemo({items: []}, {...base, kind: 'bug', title: '가', route: 'later'}), /처리 길/);
@@ -568,4 +571,27 @@ test('대표님이 새로 쓴 아이디어는 AI가 답하기 전까지 시작 �
   assert.match(brief, /💡 \[대표님 새 아이디어\] 연결 고리 한 줄 \(idea-2026-12-06-/);
   assert.match(brief, /답할 코멘트 1/);
   assert.equal(renderWorkMemoBrief(store, {ideaMemos: ideas.slice(1)}), '');
+});
+
+test('확인할 날짜(feature-20261206-2): 테스트 메모는 날짜가 있어야 하고, 오늘·기한 지남을 골라 브리핑 첫머리에 띄운다', () => {
+  assert.equal(normalizeCheckOn(' 2026-12-07 '), '2026-12-07');
+  assert.equal(normalizeCheckOn(''), '');
+  assert.throws(() => normalizeCheckOn('12/07'), /2026-12-07처럼/);
+  assert.throws(() => addWorkMemo({version: 1, items: []}, {...base, kind: 'test', title: '날짜 없음'}), /--check-on/);
+  let s = {version: 1, items: []};
+  s = addWorkMemo(s, {...base, kind: 'test', checkOn: '2026-12-04', title: '지난 것'});
+  s = addWorkMemo(s, {...base, kind: 'test', checkOn: '2026-12-05', title: '오늘 것'});
+  s = addWorkMemo(s, {...base, kind: 'test', checkOn: '2026-12-09', title: '나중 것'});
+  s = addWorkMemo(s, {...base, kind: 'bug', title: '날짜 없는 버그'});
+  const d = dueWorkMemos(s, NOW); // 한국 12/05
+  assert.deepEqual(d.today.map((x) => x.title), ['오늘 것']);
+  assert.deepEqual(d.overdue.map((x) => x.title), ['지난 것']);
+  const moved = setWorkMemoCheckOn(s, 'test-20261205-1', '2026-12-10');
+  assert.equal(dueWorkMemos(moved, NOW).overdue.length, 0, '날짜를 다시 잡으면 기한 지남에서 빠진다');
+  assert.throws(() => setWorkMemoCheckOn(s, 'test-20261205-1', ''), /--on=/);
+  assert.throws(() => setWorkMemoCheckOn(s, 'nope', '2026-12-10'), /찾지 못했/);
+  const brief = renderBriefWithDiscussions(s, {now: NOW});
+  assert.match(brief, /⏰ 확인 기한 지남 1: 지난 것/);
+  assert.match(brief, /📅 오늘 확인할 것 1: 오늘 것/);
+  assert.match(brief, /📅 12\/09 확인/, '메모 한 줄에도 날짜가 붙는다');
 });

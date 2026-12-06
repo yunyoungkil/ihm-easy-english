@@ -79,8 +79,42 @@ export function saveWorkMemos(projectDir, store) {
 }
 
 /** 새 메모를 더한 새 메모장을 돌려준다(원본은 바꾸지 않는다). */
-export function addWorkMemo(store, {kind, title, detail = '', stageIds = [], now, pc = '', ai = '', source = '', route, movedTo, comment} = {}) {
+/**
+ * 확인할 날짜(2026-12-06 feature-20261206-2): 테스트(확인) 메모는 "언제 확인하는지"가 글 속에만 있어 그날 알림·기한 지남 표시가 없었다.
+ * checkOn = 'YYYY-MM-DD'(한국 날짜). 테스트 메모는 반드시 적는다. 브리핑에 '오늘 확인할 것', 지나면 지도 '점검'에 뜬다.
+ */
+const CHECK_ON_RE = /^\d{4}-\d{2}-\d{2}$/;
+export function normalizeCheckOn(raw) {
+  const v = String(raw ?? '').trim();
+  if (!v) return '';
+  if (!CHECK_ON_RE.test(v) || Number.isNaN(Date.parse(`${v}T00:00:00+09:00`))) throw new Error(`확인할 날짜는 2026-12-07처럼 적어 주세요(받은 값: ${v}).`);
+  return v;
+}
+export const kstDayOf = (now) => { const p = kstParts(now); return `${p.y}-${p.mo}-${p.da}`; };
+
+/** 열린 메모 중 오늘 확인할 것·기한 지난 것. 반환: {today: [...], overdue: [...]} */
+export function dueWorkMemos(store, now = new Date()) {
+  const day = kstDayOf(now);
+  const open = openWorkMemos(store).filter((it) => it.checkOn);
+  return {
+    today: open.filter((it) => it.checkOn === day),
+    overdue: open.filter((it) => it.checkOn < day).sort((a, b) => a.checkOn.localeCompare(b.checkOn)),
+  };
+}
+
+export function setWorkMemoCheckOn(store, id, on) {
+  const checkOn = normalizeCheckOn(on);
+  if (!checkOn) throw new Error('--on=2026-12-07처럼 확인할 날짜를 적어 주세요.');
+  let found = false;
+  const items = (store?.items || []).map((it) => (it.id === id ? (found = true, {...it, checkOn}) : it));
+  if (!found) throw new Error(`메모 ${id}를 찾지 못했습니다.`);
+  return {...store, items};
+}
+
+export function addWorkMemo(store, {kind, title, detail = '', stageIds = [], now, pc = '', ai = '', source = '', route, movedTo, comment, checkOn} = {}) {
   if (!KIND_ORDER.includes(kind)) throw new Error(`메모 종류는 ${KIND_ORDER.join(' / ')} 중 하나여야 합니다(받은 값: ${kind ?? '없음'}).`);
+  const due = normalizeCheckOn(checkOn);
+  if (kind === 'test' && !due) throw new Error('테스트(확인) 메모는 언제 확인할지 --check-on=2026-12-07처럼 날짜를 적어야 합니다(그날 브리핑에 뜨고, 지나면 지도에 기한 지남으로 뜬다).');
   const cleanTitle = String(title ?? '').trim();
   if (!cleanTitle) throw new Error('메모 제목이 비어 있습니다. 한 줄로 무슨 일인지 적어 주세요.');
   if (route !== undefined && route !== '' && !(route in WORK_MEMO_ROUTES)) throw new Error(`처리 길은 ${Object.keys(WORK_MEMO_ROUTES).join(' / ')} 중 하나여야 합니다(받은 값: ${route}).`);
@@ -106,6 +140,7 @@ export function addWorkMemo(store, {kind, title, detail = '', stageIds = [], now
     doneAt: null,
     evidence: null,
   };
+  if (due) item.checkOn = due;
   if (route) item.route = route;
   if (route && movedTo) item.movedTo = String(movedTo).trim();
   const firstComment = String(comment ?? '').trim();
@@ -625,12 +660,18 @@ export function workMemoLine(item, {codeOf = (id) => id} = {}) {
   const icon = WORK_MEMO_KINDS[item.kind]?.icon || '📝';
   const stages = (item.stageIds || []).map(codeOf).join(',');
   const routeIcon = routeIconOf(item);
-  return `${icon}${stages ? ` [${stages}]` : ''} ${routeIcon ? `${routeIcon} ` : ''}${item.title} (${item.id})${needsAnswer(item) ? NEEDS_ANSWER_MARK : ''}`;
+  const due = item.checkOn ? ` · 📅 ${item.checkOn.slice(5).replace('-', '/')} 확인` : '';
+  return `${icon}${stages ? ` [${stages}]` : ''} ${routeIcon ? `${routeIcon} ` : ''}${item.title} (${item.id})${due}${needsAnswer(item) ? NEEDS_ANSWER_MARK : ''}`;
 }
 
 /** 대화 시작·이어 가기 때 보여 줄 짧은 목록. 열린 것이 없으면 ''. */
-export function renderWorkMemoBrief(store, {max = 8, discussions = [], ideaMemos = []} = {}) { // allow-literal: 한 번에 보여 줄 메모 수
+export function renderWorkMemoBrief(store, {max = 8, discussions = [], ideaMemos = [], now = new Date()} = {}) { // allow-literal: 한 번에 보여 줄 메모 수
   const open = openWorkMemos(store);
+  const due = dueWorkMemos(store, now);
+  const dueLines = [
+    ...(due.overdue.length ? [`⏰ 확인 기한 지남 ${due.overdue.length}: ${due.overdue.map((it) => `${it.title} (${it.id}, ${it.checkOn.slice(5).replace('-', '/')})`).join(' · ')}`] : []),
+    ...(due.today.length ? [`📅 오늘 확인할 것 ${due.today.length}: ${due.today.map((it) => `${it.title} (${it.id})`).join(' · ')}`] : []),
+  ];
   const extras = unansweredExtras(store);
   const seen = new Set(extras.map(([k]) => k));
   const ideas = [...unansweredOwnerIdeas(ideaMemos, store).filter(([k]) => !seen.has(k)), ...extras];
@@ -645,7 +686,7 @@ export function renderWorkMemoBrief(store, {max = 8, discussions = [], ideaMemos
   const discLines = disc.map((x) => `🗂️ [논의] ${String(x.title).slice(0, 60)} — ${x.key === DISCUSSION_WHOLE_KEY ? '논의 전체' : String(x.targetText || x.key).slice(0, 40)} (npm run memo -- discuss ${x.id} --key=${x.key})${NEEDS_ANSWER_MARK}`); // allow-literal: 한 줄 길이
   const lines = [...discLines, ...ideas.map(([key, v, label]) => `${label} ${v.title} (${key})${NEEDS_ANSWER_MARK}`), ...sorted.slice(0, max).map((it) => workMemoLine(it))];
   if (open.length > max) lines.push(`… 그 밖에 ${open.length - max}개 (npm run memo -- list 로 전체 보기)`);
-  return [head, ...(timeLine ? [timeLine] : []), ...lines].join('\n');
+  return [head, ...dueLines, ...(timeLine ? [timeLine] : []), ...lines].join('\n');
 }
 
 /** 대화 시작 때 앞에 붙일 안내문. 열린 것이 없으면 ''. */
@@ -690,6 +731,7 @@ function runCli(argv) {
       route: typeof flags.route === 'string' ? flags.route : undefined,
       movedTo: typeof flags['moved-to'] === 'string' ? flags['moved-to'] : undefined,
       comment: typeof flags.comment === 'string' ? flags.comment : undefined,
+      checkOn: typeof flags['check-on'] === 'string' ? flags['check-on'] : undefined,
     });
     saveWorkMemos(projectDir, next);
     console.log(`메모를 적었습니다: ${workMemoLine(next.items.at(-1))}`);
@@ -699,6 +741,12 @@ function runCli(argv) {
     const next = closeWorkMemo(store, rest[0], {evidence: flags.evidence === true ? '' : flags.evidence, now: new Date()});
     saveWorkMemos(projectDir, next);
     console.log(`메모를 끝냈습니다: ${rest[0]}`);
+    return;
+  }
+  if (cmd === 'due') {
+    const next = setWorkMemoCheckOn(store, rest[0], typeof flags.on === 'string' ? flags.on : '');
+    saveWorkMemos(projectDir, next);
+    console.log(`확인할 날짜를 정했습니다: ${workMemoLine(next.items.find((it) => it.id === rest[0]))}`);
     return;
   }
   if (cmd === 'route') {
@@ -764,7 +812,7 @@ function runCli(argv) {
     console.log(renderWorkMemoBrief(store, {discussions: loadDiscussions(projectDir)}) || '열린 메모가 없습니다.');
     return;
   }
-  console.log('쓰는 법: add --kind=bug|feature|test --title="..." --detail="..."  [--stage=Y1,S_REVIEW] [--source=...] / route <id> --route=now|discussion|decision [--moved-to=<논의 id>] / comment <id> --text="..." [--by=AI] / done <id> --evidence="..." / list [--all] / brief [--hook] / time-start --task="..." --estimate=30-90 [--memo=<id>] / time-end <time id> [--pause=분] [--note=...] / time-report');
+  console.log('쓰는 법: add --kind=bug|feature|test --title="..." --detail="..."  [--stage=Y1,S_REVIEW] [--source=...] [--check-on=2026-12-07(테스트는 필수)] / due <id> --on=2026-12-07 / route <id> --route=now|discussion|decision [--moved-to=<논의 id>] / comment <id> --text="..." [--by=AI] / done <id> --evidence="..." / list [--all] / brief [--hook] / time-start --task="..." --estimate=30-90 [--memo=<id>] / time-end <time id> [--pause=분] [--note=...] / time-report');
   process.exitCode = 1;
 }
 

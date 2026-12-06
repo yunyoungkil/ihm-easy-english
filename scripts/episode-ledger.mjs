@@ -8,7 +8,7 @@
 //  - 숫자 계산은 기존 코드를 다시 쓴다(metricsFromFirst7d·stayedObservation·parsePlanningSources·loadEpisodeOutcomes). 성과 숫자를 손으로 적거나 빈 값을 숫자로 대신하지 않는다.
 //
 // 결과 파일: data/youtube/episode-ledger.json (바뀐 것이 생성 시각뿐이면 다시 쓰지 않는다)
-import {existsSync, readFileSync, writeFileSync} from 'node:fs';
+import {existsSync, readdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {loadEpisodeOutcomes} from './planning-outcome.mjs';
@@ -18,6 +18,63 @@ import {loadSheets, sheetIdOf} from './transform-sheet.mjs';
 
 export const NO_RECORD = '기록 없음';
 export const LEDGER_FILE = join('data', 'youtube', 'episode-ledger.json');
+export const HOOK_SECONDS = 8; // allow-literal: '첫 훅'으로 보는 앞부분 길이(초). 실제로 말한 것만 옮긴다
+
+/**
+ * 제목 방식(3묶음, 2026-12-06): 제목에서 기계적으로 읽을 수 있는 것만. 해시태그는 빼고 센다. 좋다/나쁘다는 판단하지 않는다.
+ */
+export function titleShapeOf(title) {
+  const t = String(title || '').replace(/#\S+/g, '').trim();
+  if (!t) return NO_RECORD;
+  return {question: /[?？]/.test(t), number: /\d/.test(t), quote: /['"‘’“”]/.test(t), chars: [...t].length};
+}
+
+/** 받아쓰기 낱말 [{word, from}] → 앞 HOOK_SECONDS초에 실제로 말한 글 */
+export function hookFromWords(words, maxSec = HOOK_SECONDS) {
+  const list = (Array.isArray(words) ? words : []).filter((w) => w && typeof w.word === 'string' && Number(w.from) < maxSec);
+  return list.length ? list.map((w) => w.word.trim()).join(' ').replace(/\s+/g, ' ').trim() : '';
+}
+
+/** 자막(srt) → 앞 HOOK_SECONDS초 안에 시작한 자막 줄 */
+export function hookFromSrt(text, maxSec = HOOK_SECONDS) {
+  const out = [];
+  for (const block of String(text || '').replace(/\r/g, '').split(/\n\s*\n/)) {
+    const lines = block.split('\n').map((l) => l.trim()).filter(Boolean);
+    const ti = lines.findIndex((l) => l.includes('-->'));
+    if (ti < 0) continue;
+    const m = /^(\d+):(\d+):(\d+)[,.](\d+)/.exec(lines[ti]);
+    if (!m) continue;
+    const start = Number(m[1]) * 3600 + Number(m[2]) * 60 + Number(m[3]) + Number(m[4]) / 1000; // allow-literal: 시·분 → 초
+    if (start >= maxSec) break;
+    out.push(lines.slice(ti + 1).join(' '));
+  }
+  return out.join(' ').replace(/\s+/g, ' ').trim();
+}
+
+/**
+ * 영상 폴더에서 첫 훅을 읽는다(3묶음): 롱폼은 실제 녹음 받아쓰기(assets/voice/*.words.json 첫 파일), 쇼츠는 한글 자막(subtitles/subtitles-ko.srt).
+ * 둘 다 없으면 null(장부에는 기록 없음). 대본 초안은 실제와 다를 수 있어 쓰지 않는다.
+ */
+export function readHook(projectDir, folder) {
+  if (!folder) return null;
+  const base = join(projectDir, 'videos', folder);
+  const voiceDir = join(base, 'assets', 'voice');
+  if (existsSync(voiceDir)) {
+    const first = readdirSync(voiceDir).filter((f) => f.endsWith('.words.json')).sort()[0];
+    if (first) {
+      try {
+        const text = hookFromWords(JSON.parse(readFileSync(join(voiceDir, first), 'utf8')));
+        if (text) return {text, source: `videos/${folder}/assets/voice/${first}`};
+      } catch { /* 깨진 파일은 다음 자료로 */ }
+    }
+  }
+  const srt = join(base, 'subtitles', 'subtitles-ko.srt');
+  if (existsSync(srt)) {
+    const text = hookFromSrt(readFileSync(srt, 'utf8'));
+    if (text) return {text, source: `videos/${folder}/subtitles/subtitles-ko.srt`};
+  }
+  return null;
+}
 
 const KST_OFFSET_MS = 9 * 60 * 60 * 1000; // allow-literal: 한국 표준시는 UTC보다 9시간 빠르다
 const WHY_MAX_CHARS = 200; // allow-literal: 시트 근거 설명을 장부에 담는 길이 상한
@@ -182,7 +239,7 @@ export function judgeDisagree(planningVerdict, twoAxisCategory) {
  */
 export function buildEpisodeLedger({
   catalogVideos = [], episodes = [], sheetsByEpisode = {}, first7d = {}, lifetime = {}, views7d = {},
-  twoAxisByEpisode = {}, reviewTextByFolder = {}, stayedByVideo = {}, now = new Date(),
+  twoAxisByEpisode = {}, reviewTextByFolder = {}, stayedByVideo = {}, hooksByFolder = {}, now = new Date(),
 }) {
   const episodeByVideo = new Map(episodes.filter((e) => e?.videoId).map((e) => [e.videoId, e]));
   const twoAxisList = Array.isArray(twoAxisByEpisode) ? twoAxisByEpisode : Object.values(twoAxisByEpisode || {});
@@ -222,6 +279,10 @@ export function buildEpisodeLedger({
         lengthSec: numOrNull(video.durationSeconds) ?? NO_RECORD,
         narrationTone: firstText(sheet?.ingredients?.narrationTone), // 시트 ingredients(2026-12-06 이후 시트)에 적은 말투만. 없으면 짐작하지 않는다.
         publishSlot: published.weekday === NO_RECORD ? NO_RECORD : `${published.weekday} ${published.time}`,
+        // 3묶음(2026-12-06): 옛 영상도 남아 있는 파일에서 읽을 수 있는 칸만
+        hook: (folder && hooksByFolder[folder]) || NO_RECORD,
+        titleShape: titleShapeOf(video.title),
+        thumbnail: firstText(video.thumbnail),
       },
       results: resultsOf({
         video,
@@ -293,7 +354,13 @@ export function loadAndWriteEpisodeLedger(projectDir, now = new Date()) {
     if (obs) stayedByVideo[v.videoId] = obs;
   }
 
-  const ledger = buildEpisodeLedger({catalogVideos, episodes, sheetsByEpisode, first7d, lifetime, views7d, twoAxisByEpisode, reviewTextByFolder, stayedByVideo, now});
+  const hooksByFolder = {};
+  for (const ep of episodes) {
+    const hook = ep?.slug ? readHook(projectDir, ep.slug) : null;
+    if (hook) hooksByFolder[ep.slug] = hook;
+  }
+
+  const ledger = buildEpisodeLedger({catalogVideos, episodes, sheetsByEpisode, first7d, lifetime, views7d, twoAxisByEpisode, reviewTextByFolder, stayedByVideo, hooksByFolder, now});
   const path = join(projectDir, LEDGER_FILE);
   const prev = readJson(path, null);
   const body = (l) => JSON.stringify({...l, generatedAt: null});

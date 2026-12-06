@@ -266,6 +266,11 @@
             "text": "✅ 1·2묶음 끝(12/06 오후 · DESKTOP-UA9AKL2 · 실제 12분, 짐작 15~40분). 성적 장부 data/youtube/episode-ledger.json: 공개 영상 94편 한 줄씩(재료 · 7일 결과 7가지 · 판정 두 가지 나란히 · 이유는 REVIEW 판정 절). 실측: 재료 기록 있는 편 4(EP30·31·32·37 — EP33~36·38~40은 아직 예약이라 공개되면 생김), 7일 결과 있는 편 89, 판정 엇갈림 4(EP25·27·28·30 모두 기획 성적표 '보통' vs 새벽 2축 '진짜 효자'). 못 찾은 칸은 '기록 없음'(지어내지 않음). 매일 새벽 루프 2축 판정 뒤에 다시 만들어 두 PC가 같이 본다. 다음 기획부터 시트에 나레이션 말투·목표 길이·공개 시각(ingredients) 칸, 비면 경고만(승인 안 막음). 남은 것: 3묶음(옛 영상 칸), 4·7묶음은 12/14 숫자 뒤 AI 초안, 5묶음에서 기획이 장부를 읽게. 새벽 루프 실전 확인은 test-20261206-4.",
             "by": "AI",
             "at": "2026-12-06T15:30:22+09:00"
+          },
+          {
+            "text": "✅ ③ 끝(12/06 19:0x · UA9AKL2). 옛 영상 줄에 짐작 없이 읽을 수 있는 칸 3개를 더했습니다: 첫 훅(실제 녹음 받아쓰기·한글 자막의 앞 8초 — 대본 초안은 실제와 다를 수 있어 안 씀), 제목 방식(질문형·숫자·따옴표·글자 수만, 좋다 나쁘다 판단 없음), 썸네일 주소. 결과: 첫 훅 23편(EP14~29), 썸네일·제목 방식 94편 전부. EP11~13과 EP 번호 전(6~9월) 영상은 녹음·자막 파일이 없어 첫 훅은 기록 없음. 근거 경쟁 영상·시청자 고민 같은 당시 기록이 없는 칸은 그대로 기록 없음. 다음 ④·⑤는 12/14 정산 숫자를 보고.",
+            "by": "AI",
+            "at": "2026-12-06T19:05:00+09:00"
           }
         ]
       },
@@ -296,7 +301,7 @@
       },
       {
         "id": "ledger-old-episodes",
-        "label": "③ 옛 영상 읽을 수 있는 칸만"
+        "label": "✅ ③ 옛 영상 읽을 수 있는 칸만 (12/06 완료: 첫 훅 23편·썸네일 94편·제목 방식 94편)"
       },
       {
         "id": "ledger-one-verdict",
@@ -328,7 +333,35 @@
         "itemId": "ledger-new-episodes",
         "stageId": "Y3"
       }
-    ]
+    ],
+    "appliedItems": {
+      "ledger-old-episodes": {
+        "state": "active",
+        "note": "모든 줄에 첫 훅(실제 녹음 받아쓰기 assets/voice 첫 파일 또는 한글 자막 앞 8초, 대본 초안은 안 씀)·제목 방식(질문·숫자·따옴표·글자 수, 판단 없음)·썸네일 주소(유튜브 목록)를 채운다. 근거 파일이 없으면 기록 없음.",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/episode-ledger.test.mjs",
+              "has": "3묶음: 옛 영상도 실제 녹음·자막에서 첫 훅을"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/episode-ledger.mjs",
+            "has": "export function readHook"
+          },
+          {
+            "path": "scripts/episode-ledger.mjs",
+            "has": "titleShape: titleShapeOf(video.title)"
+          }
+        ],
+        "verify": {
+          "evidence": "12/06 npm run ledger 실제 실행: 94편 중 첫 훅 23편(EP14~29 롱폼·쇼츠, EP11~13은 녹음·자막 파일 없어 기록 없음), 썸네일 94편, 제목 방식 94편. EP15 훅 \"DECISION, TELEVISION, EXPANSION… 이렇게 좀 긴 영단어 보면\" 등 실제 녹음과 일치 확인. 새벽 루프 장부 단계는 같은 함수(loadAndWriteEpisodeLedger)를 부름."
+        }
+      }
+    }
   },
   {
     "id": "2026-12-05-chat-studio-quote-keep",

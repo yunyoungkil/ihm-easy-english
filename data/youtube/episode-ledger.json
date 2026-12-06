@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T06:28:24.495Z",
+  "generatedAt": "2026-12-06T09:45:46.338Z",
   "note": "공개한 영상 한 편 = 한 줄. 넣은 재료(비교 시트·기획 근거), 공개 후 7일 결과, 판정 두 가지(기획 성적표와 2축 자동 판정)와 이유를 같은 칸으로 나란히 둔다. 찾을 수 없는 칸은 \"기록 없음\"이고 짐작으로 채우지 않는다. 두 판정은 합치지 않고 엇갈리면 표시만 한다. 매일 새벽 루프가 만든다(손으로 고치지 않는다).",
   "rows": [
     {
@@ -20,7 +20,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 34,
         "narrationTone": "기록 없음",
-        "publishSlot": "월 00:52"
+        "publishSlot": "월 00:52",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": false,
+          "number": true,
+          "quote": false,
+          "chars": 18
+        },
+        "thumbnail": "https://i.ytimg.com/vi/LgEmfyQ41NI/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -57,7 +65,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 46,
         "narrationTone": "기록 없음",
-        "publishSlot": "월 10:03"
+        "publishSlot": "월 10:03",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": true,
+          "number": false,
+          "quote": false,
+          "chars": 32
+        },
+        "thumbnail": "https://i.ytimg.com/vi/qf38zv-SVNo/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -94,7 +110,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 48,
         "narrationTone": "기록 없음",
-        "publishSlot": "월 15:19"
+        "publishSlot": "월 15:19",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": true,
+          "number": false,
+          "quote": false,
+          "chars": 31
+        },
+        "thumbnail": "https://i.ytimg.com/vi/xVXqGbOHpbM/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -131,7 +155,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 51,
         "narrationTone": "기록 없음",
-        "publishSlot": "월 18:31"
+        "publishSlot": "월 18:31",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": false,
+          "number": false,
+          "quote": false,
+          "chars": 23
+        },
+        "thumbnail": "https://i.ytimg.com/vi/pghOYvcjpIg/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -168,7 +200,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 51,
         "narrationTone": "기록 없음",
-        "publishSlot": "월 20:08"
+        "publishSlot": "월 20:08",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": false,
+          "number": true,
+          "quote": false,
+          "chars": 31
+        },
+        "thumbnail": "https://i.ytimg.com/vi/c7Mp5L8HSXE/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -205,7 +245,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 42,
         "narrationTone": "기록 없음",
-        "publishSlot": "월 21:00"
+        "publishSlot": "월 21:00",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": true,
+          "number": false,
+          "quote": true,
+          "chars": 13
+        },
+        "thumbnail": "https://i.ytimg.com/vi/4EGKRM-m77w/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -242,7 +290,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 42,
         "narrationTone": "기록 없음",
-        "publishSlot": "월 22:00"
+        "publishSlot": "월 22:00",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": false,
+          "number": false,
+          "quote": false,
+          "chars": 23
+        },
+        "thumbnail": "https://i.ytimg.com/vi/l8w3SlUnm3Y/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -279,7 +335,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 34,
         "narrationTone": "기록 없음",
-        "publishSlot": "화 19:11"
+        "publishSlot": "화 19:11",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": true,
+          "number": false,
+          "quote": true,
+          "chars": 13
+        },
+        "thumbnail": "https://i.ytimg.com/vi/GlOrcx3y1rE/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -316,7 +380,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 29,
         "narrationTone": "기록 없음",
-        "publishSlot": "화 21:19"
+        "publishSlot": "화 21:19",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": true,
+          "number": false,
+          "quote": false,
+          "chars": 13
+        },
+        "thumbnail": "https://i.ytimg.com/vi/7GJ6Iiy_THk/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -353,7 +425,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 29,
         "narrationTone": "기록 없음",
-        "publishSlot": "화 22:00"
+        "publishSlot": "화 22:00",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": true,
+          "number": false,
+          "quote": false,
+          "chars": 12
+        },
+        "thumbnail": "https://i.ytimg.com/vi/51fLblzetS0/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -390,7 +470,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 33,
         "narrationTone": "기록 없음",
-        "publishSlot": "화 23:00"
+        "publishSlot": "화 23:00",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": true,
+          "number": false,
+          "quote": false,
+          "chars": 12
+        },
+        "thumbnail": "https://i.ytimg.com/vi/dwe9WPIHi5k/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -427,7 +515,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 33,
         "narrationTone": "기록 없음",
-        "publishSlot": "수 13:53"
+        "publishSlot": "수 13:53",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": true,
+          "number": false,
+          "quote": false,
+          "chars": 12
+        },
+        "thumbnail": "https://i.ytimg.com/vi/_TEGdCgLmYE/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -464,7 +560,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 33,
         "narrationTone": "기록 없음",
-        "publishSlot": "수 15:00"
+        "publishSlot": "수 15:00",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": true,
+          "number": false,
+          "quote": false,
+          "chars": 11
+        },
+        "thumbnail": "https://i.ytimg.com/vi/r7QQlVQtA1Y/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -501,7 +605,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 33,
         "narrationTone": "기록 없음",
-        "publishSlot": "수 17:00"
+        "publishSlot": "수 17:00",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": true,
+          "number": false,
+          "quote": false,
+          "chars": 11
+        },
+        "thumbnail": "https://i.ytimg.com/vi/KpVpLURLtzo/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -538,7 +650,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 33,
         "narrationTone": "기록 없음",
-        "publishSlot": "수 18:30"
+        "publishSlot": "수 18:30",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": true,
+          "number": false,
+          "quote": false,
+          "chars": 11
+        },
+        "thumbnail": "https://i.ytimg.com/vi/XrjSTAggQc8/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -575,7 +695,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 23,
         "narrationTone": "기록 없음",
-        "publishSlot": "수 20:42"
+        "publishSlot": "수 20:42",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": true,
+          "number": false,
+          "quote": false,
+          "chars": 14
+        },
+        "thumbnail": "https://i.ytimg.com/vi/oZUhK2YKW8w/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -612,7 +740,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 23,
         "narrationTone": "기록 없음",
-        "publishSlot": "수 21:29"
+        "publishSlot": "수 21:29",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": true,
+          "number": false,
+          "quote": false,
+          "chars": 14
+        },
+        "thumbnail": "https://i.ytimg.com/vi/yu9jZesTwYs/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -649,7 +785,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 23,
         "narrationTone": "기록 없음",
-        "publishSlot": "수 22:32"
+        "publishSlot": "수 22:32",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": false,
+          "number": false,
+          "quote": false,
+          "chars": 11
+        },
+        "thumbnail": "https://i.ytimg.com/vi/1BslXwjEbOI/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -686,7 +830,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 23,
         "narrationTone": "기록 없음",
-        "publishSlot": "수 23:30"
+        "publishSlot": "수 23:30",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": true,
+          "number": false,
+          "quote": false,
+          "chars": 12
+        },
+        "thumbnail": "https://i.ytimg.com/vi/kfVJAJTmLpU/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -723,7 +875,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 23,
         "narrationTone": "기록 없음",
-        "publishSlot": "목 18:57"
+        "publishSlot": "목 18:57",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": false,
+          "number": false,
+          "quote": false,
+          "chars": 11
+        },
+        "thumbnail": "https://i.ytimg.com/vi/qb-vO3Qubec/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -760,7 +920,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 23,
         "narrationTone": "기록 없음",
-        "publishSlot": "목 21:00"
+        "publishSlot": "목 21:00",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": true,
+          "number": false,
+          "quote": false,
+          "chars": 12
+        },
+        "thumbnail": "https://i.ytimg.com/vi/d7lre1PlsEo/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -797,7 +965,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 23,
         "narrationTone": "기록 없음",
-        "publishSlot": "목 22:00"
+        "publishSlot": "목 22:00",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": true,
+          "number": false,
+          "quote": false,
+          "chars": 12
+        },
+        "thumbnail": "https://i.ytimg.com/vi/w0xvwLiOX1U/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -834,7 +1010,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 23,
         "narrationTone": "기록 없음",
-        "publishSlot": "목 23:00"
+        "publishSlot": "목 23:00",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": true,
+          "number": false,
+          "quote": false,
+          "chars": 12
+        },
+        "thumbnail": "https://i.ytimg.com/vi/a1d1lxLd68k/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -871,7 +1055,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 23,
         "narrationTone": "기록 없음",
-        "publishSlot": "금 18:31"
+        "publishSlot": "금 18:31",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": true,
+          "number": false,
+          "quote": false,
+          "chars": 12
+        },
+        "thumbnail": "https://i.ytimg.com/vi/Zh8_xYi_Gu0/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -908,7 +1100,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 23,
         "narrationTone": "기록 없음",
-        "publishSlot": "금 20:00"
+        "publishSlot": "금 20:00",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": true,
+          "number": false,
+          "quote": false,
+          "chars": 12
+        },
+        "thumbnail": "https://i.ytimg.com/vi/l_9PYWiORjE/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -945,7 +1145,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 23,
         "narrationTone": "기록 없음",
-        "publishSlot": "금 21:00"
+        "publishSlot": "금 21:00",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": true,
+          "number": false,
+          "quote": false,
+          "chars": 20
+        },
+        "thumbnail": "https://i.ytimg.com/vi/6ojF8F0dJ2E/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -982,7 +1190,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 23,
         "narrationTone": "기록 없음",
-        "publishSlot": "금 22:00"
+        "publishSlot": "금 22:00",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": false,
+          "number": false,
+          "quote": false,
+          "chars": 21
+        },
+        "thumbnail": "https://i.ytimg.com/vi/hsqsL6vneCk/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -1019,7 +1235,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 23,
         "narrationTone": "기록 없음",
-        "publishSlot": "금 23:00"
+        "publishSlot": "금 23:00",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": false,
+          "number": false,
+          "quote": false,
+          "chars": 25
+        },
+        "thumbnail": "https://i.ytimg.com/vi/dqUv-iFpy2g/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -1056,7 +1280,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 23,
         "narrationTone": "기록 없음",
-        "publishSlot": "금 23:45"
+        "publishSlot": "금 23:45",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": true,
+          "number": false,
+          "quote": false,
+          "chars": 21
+        },
+        "thumbnail": "https://i.ytimg.com/vi/2lae1vhl53s/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -1093,7 +1325,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 23,
         "narrationTone": "기록 없음",
-        "publishSlot": "토 01:00"
+        "publishSlot": "토 01:00",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": true,
+          "number": false,
+          "quote": false,
+          "chars": 24
+        },
+        "thumbnail": "https://i.ytimg.com/vi/2xir5cjFcsg/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -1130,7 +1370,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 25,
         "narrationTone": "기록 없음",
-        "publishSlot": "토 02:00"
+        "publishSlot": "토 02:00",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": true,
+          "number": false,
+          "quote": false,
+          "chars": 33
+        },
+        "thumbnail": "https://i.ytimg.com/vi/1EtmmvExoLg/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -1167,7 +1415,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 25,
         "narrationTone": "기록 없음",
-        "publishSlot": "토 03:00"
+        "publishSlot": "토 03:00",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": true,
+          "number": false,
+          "quote": false,
+          "chars": 12
+        },
+        "thumbnail": "https://i.ytimg.com/vi/-oEAORG6oYE/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -1204,7 +1460,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 276,
         "narrationTone": "기록 없음",
-        "publishSlot": "수 06:00"
+        "publishSlot": "수 06:00",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": true,
+          "number": false,
+          "quote": false,
+          "chars": 26
+        },
+        "thumbnail": "https://i.ytimg.com/vi/JOyI0DWGzEM/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -1241,7 +1505,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 351,
         "narrationTone": "기록 없음",
-        "publishSlot": "금 06:00"
+        "publishSlot": "금 06:00",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": true,
+          "number": false,
+          "quote": false,
+          "chars": 28
+        },
+        "thumbnail": "https://i.ytimg.com/vi/u2WOzu-0Hxc/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -1278,7 +1550,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 435,
         "narrationTone": "기록 없음",
-        "publishSlot": "월 23:29"
+        "publishSlot": "월 23:29",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": true,
+          "number": false,
+          "quote": false,
+          "chars": 43
+        },
+        "thumbnail": "https://i.ytimg.com/vi/jRoYudL30DE/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -1315,7 +1595,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 535,
         "narrationTone": "기록 없음",
-        "publishSlot": "수 21:57"
+        "publishSlot": "수 21:57",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": true,
+          "number": false,
+          "quote": true,
+          "chars": 52
+        },
+        "thumbnail": "https://i.ytimg.com/vi/-V1lwpEF7Ik/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -1352,7 +1640,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 575,
         "narrationTone": "기록 없음",
-        "publishSlot": "토 02:00"
+        "publishSlot": "토 02:00",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": true,
+          "number": false,
+          "quote": true,
+          "chars": 55
+        },
+        "thumbnail": "https://i.ytimg.com/vi/cu3EB5OJdMM/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -1389,7 +1685,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 56,
         "narrationTone": "기록 없음",
-        "publishSlot": "일 00:14"
+        "publishSlot": "일 00:14",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": false,
+          "number": true,
+          "quote": false,
+          "chars": 24
+        },
+        "thumbnail": "https://i.ytimg.com/vi/FK-JWJ_7vq4/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -1426,7 +1730,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 57,
         "narrationTone": "기록 없음",
-        "publishSlot": "일 11:38"
+        "publishSlot": "일 11:38",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": false,
+          "number": true,
+          "quote": false,
+          "chars": 29
+        },
+        "thumbnail": "https://i.ytimg.com/vi/7LrJxl9Mzi0/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -1463,7 +1775,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 60,
         "narrationTone": "기록 없음",
-        "publishSlot": "일 12:33"
+        "publishSlot": "일 12:33",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": false,
+          "number": true,
+          "quote": false,
+          "chars": 29
+        },
+        "thumbnail": "https://i.ytimg.com/vi/4LQ9epVVahA/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -1500,7 +1820,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 86,
         "narrationTone": "기록 없음",
-        "publishSlot": "일 16:00"
+        "publishSlot": "일 16:00",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": false,
+          "number": true,
+          "quote": false,
+          "chars": 34
+        },
+        "thumbnail": "https://i.ytimg.com/vi/wHoTmrRbf6k/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -1537,7 +1865,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 86,
         "narrationTone": "기록 없음",
-        "publishSlot": "월 20:42"
+        "publishSlot": "월 20:42",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": false,
+          "number": true,
+          "quote": false,
+          "chars": 34
+        },
+        "thumbnail": "https://i.ytimg.com/vi/r2dDUxflF0Y/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -1574,7 +1910,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 420,
         "narrationTone": "기록 없음",
-        "publishSlot": "일 22:15"
+        "publishSlot": "일 22:15",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": false,
+          "number": false,
+          "quote": false,
+          "chars": 41
+        },
+        "thumbnail": "https://i.ytimg.com/vi/BsyRH8GWYJ4/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -1611,7 +1955,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 30,
         "narrationTone": "기록 없음",
-        "publishSlot": "월 20:29"
+        "publishSlot": "월 20:29",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": true,
+          "number": true,
+          "quote": false,
+          "chars": 31
+        },
+        "thumbnail": "https://i.ytimg.com/vi/F-o7EmQL3zY/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -1648,7 +2000,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 59,
         "narrationTone": "기록 없음",
-        "publishSlot": "월 21:06"
+        "publishSlot": "월 21:06",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": false,
+          "number": true,
+          "quote": false,
+          "chars": 27
+        },
+        "thumbnail": "https://i.ytimg.com/vi/k8T7chDCj3Q/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -1685,7 +2045,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 281,
         "narrationTone": "기록 없음",
-        "publishSlot": "수 22:47"
+        "publishSlot": "수 22:47",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": true,
+          "number": true,
+          "quote": false,
+          "chars": 51
+        },
+        "thumbnail": "https://i.ytimg.com/vi/BLinHY3p4yc/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -1722,7 +2090,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 21,
         "narrationTone": "기록 없음",
-        "publishSlot": "수 23:49"
+        "publishSlot": "수 23:49",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": true,
+          "number": true,
+          "quote": false,
+          "chars": 32
+        },
+        "thumbnail": "https://i.ytimg.com/vi/6nANjHxy2Lc/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -1759,7 +2135,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 481,
         "narrationTone": "기록 없음",
-        "publishSlot": "일 22:08"
+        "publishSlot": "일 22:08",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": false,
+          "number": true,
+          "quote": false,
+          "chars": 54
+        },
+        "thumbnail": "https://i.ytimg.com/vi/Ha_7wdnFNmo/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -1796,7 +2180,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 438,
         "narrationTone": "기록 없음",
-        "publishSlot": "수 22:27"
+        "publishSlot": "수 22:27",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": true,
+          "number": true,
+          "quote": true,
+          "chars": 34
+        },
+        "thumbnail": "https://i.ytimg.com/vi/f4wkmIvplCc/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -1833,7 +2225,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 411,
         "narrationTone": "기록 없음",
-        "publishSlot": "화 22:29"
+        "publishSlot": "화 22:29",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": false,
+          "number": true,
+          "quote": false,
+          "chars": 48
+        },
+        "thumbnail": "https://i.ytimg.com/vi/hu4GNC7peTY/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -1870,7 +2270,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 21,
         "narrationTone": "기록 없음",
-        "publishSlot": "토 21:53"
+        "publishSlot": "토 21:53",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": true,
+          "number": true,
+          "quote": false,
+          "chars": 35
+        },
+        "thumbnail": "https://i.ytimg.com/vi/FwBboz1jenA/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -1907,7 +2315,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 19,
         "narrationTone": "기록 없음",
-        "publishSlot": "토 21:57"
+        "publishSlot": "토 21:57",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": false,
+          "number": true,
+          "quote": false,
+          "chars": 29
+        },
+        "thumbnail": "https://i.ytimg.com/vi/ewv3GcXNLsE/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -1944,7 +2360,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 407,
         "narrationTone": "기록 없음",
-        "publishSlot": "일 19:16"
+        "publishSlot": "일 19:16",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": true,
+          "number": true,
+          "quote": true,
+          "chars": 56
+        },
+        "thumbnail": "https://i.ytimg.com/vi/tFe-cB__uns/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -1981,7 +2405,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 55,
         "narrationTone": "기록 없음",
-        "publishSlot": "일 19:16"
+        "publishSlot": "일 19:16",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": true,
+          "number": false,
+          "quote": true,
+          "chars": 38
+        },
+        "thumbnail": "https://i.ytimg.com/vi/M9ru03p3QoE/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -2018,7 +2450,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 64,
         "narrationTone": "기록 없음",
-        "publishSlot": "일 22:24"
+        "publishSlot": "일 22:24",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": false,
+          "number": false,
+          "quote": true,
+          "chars": 42
+        },
+        "thumbnail": "https://i.ytimg.com/vi/dijhGjxOQOw/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -2055,7 +2495,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 367,
         "narrationTone": "기록 없음",
-        "publishSlot": "월 14:51"
+        "publishSlot": "월 14:51",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": false,
+          "number": false,
+          "quote": true,
+          "chars": 34
+        },
+        "thumbnail": "https://i.ytimg.com/vi/YoaCRYCWpws/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -2092,7 +2540,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 52,
         "narrationTone": "기록 없음",
-        "publishSlot": "월 23:10"
+        "publishSlot": "월 23:10",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": true,
+          "number": false,
+          "quote": true,
+          "chars": 42
+        },
+        "thumbnail": "https://i.ytimg.com/vi/h-UUbuWQuag/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -2129,7 +2585,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 53,
         "narrationTone": "기록 없음",
-        "publishSlot": "목 22:55"
+        "publishSlot": "목 22:55",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": false,
+          "number": false,
+          "quote": true,
+          "chars": 26
+        },
+        "thumbnail": "https://i.ytimg.com/vi/5MiM1tIpQQk/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -2166,7 +2630,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 53,
         "narrationTone": "기록 없음",
-        "publishSlot": "금 20:39"
+        "publishSlot": "금 20:39",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": false,
+          "number": false,
+          "quote": false,
+          "chars": 28
+        },
+        "thumbnail": "https://i.ytimg.com/vi/IfK4Itzgt6o/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -2203,7 +2675,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 284,
         "narrationTone": "기록 없음",
-        "publishSlot": "일 20:00"
+        "publishSlot": "일 20:00",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": true,
+          "number": false,
+          "quote": true,
+          "chars": 40
+        },
+        "thumbnail": "https://i.ytimg.com/vi/sNNufVhkjT8/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -2240,7 +2720,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 45,
         "narrationTone": "기록 없음",
-        "publishSlot": "화 20:00"
+        "publishSlot": "화 20:00",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": false,
+          "number": false,
+          "quote": true,
+          "chars": 26
+        },
+        "thumbnail": "https://i.ytimg.com/vi/7qSWJZqV14o/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -2277,7 +2765,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 51,
         "narrationTone": "기록 없음",
-        "publishSlot": "목 20:00"
+        "publishSlot": "목 20:00",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": false,
+          "number": false,
+          "quote": true,
+          "chars": 24
+        },
+        "thumbnail": "https://i.ytimg.com/vi/Si88xXt-EQc/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -2314,7 +2810,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 211,
         "narrationTone": "기록 없음",
-        "publishSlot": "토 20:00"
+        "publishSlot": "토 20:00",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": false,
+          "number": true,
+          "quote": false,
+          "chars": 37
+        },
+        "thumbnail": "https://i.ytimg.com/vi/3PkSwrFIcRE/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -2351,7 +2855,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 55,
         "narrationTone": "기록 없음",
-        "publishSlot": "월 20:00"
+        "publishSlot": "월 20:00",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": false,
+          "number": true,
+          "quote": false,
+          "chars": 27
+        },
+        "thumbnail": "https://i.ytimg.com/vi/LdiZKCzKf0c/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -2388,7 +2900,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 21,
         "narrationTone": "기록 없음",
-        "publishSlot": "수 20:00"
+        "publishSlot": "수 20:00",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": false,
+          "number": false,
+          "quote": false,
+          "chars": 28
+        },
+        "thumbnail": "https://i.ytimg.com/vi/nVrCk8IZFGA/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -2425,7 +2945,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 195,
         "narrationTone": "기록 없음",
-        "publishSlot": "토 20:00"
+        "publishSlot": "토 20:00",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": false,
+          "number": false,
+          "quote": true,
+          "chars": 31
+        },
+        "thumbnail": "https://i.ytimg.com/vi/a2VrFQVjImI/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -2469,7 +2997,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 215,
         "narrationTone": "기록 없음",
-        "publishSlot": "화 20:00"
+        "publishSlot": "화 20:00",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": true,
+          "number": false,
+          "quote": false,
+          "chars": 30
+        },
+        "thumbnail": "https://i.ytimg.com/vi/W7toujk6ER8/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -2513,7 +3049,15 @@
         "testVariables": "기록 없음",
         "lengthSec": 474,
         "narrationTone": "기록 없음",
-        "publishSlot": "금 20:00"
+        "publishSlot": "금 20:00",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": false,
+          "number": false,
+          "quote": false,
+          "chars": 31
+        },
+        "thumbnail": "https://i.ytimg.com/vi/AcNSDMpkR_A/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -2557,7 +3101,18 @@
         "testVariables": "기록 없음",
         "lengthSec": 429,
         "narrationTone": "기록 없음",
-        "publishSlot": "월 20:00"
+        "publishSlot": "월 20:00",
+        "hook": {
+          "text": "단어는 분명 다 아는 건데, 원어민이 문장으로 말하면 하나도 안 들리신 적 있으시죠?",
+          "source": "videos/ep14-connected-speech/assets/voice/01.words.json"
+        },
+        "titleShape": {
+          "question": false,
+          "number": false,
+          "quote": false,
+          "chars": 35
+        },
+        "thumbnail": "https://i.ytimg.com/vi/beKA35yvxdk/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -2601,7 +3156,18 @@
         "testVariables": "기록 없음",
         "lengthSec": 396,
         "narrationTone": "기록 없음",
-        "publishSlot": "목 20:00"
+        "publishSlot": "목 20:00",
+        "hook": {
+          "text": "DECISION, TELEVISION, EXPANSION… 이렇게 좀 긴 영단어 보면, 나도 모르게",
+          "source": "videos/ep15-sion-words/assets/voice/01.words.json"
+        },
+        "titleShape": {
+          "question": false,
+          "number": true,
+          "quote": true,
+          "chars": 41
+        },
+        "thumbnail": "https://i.ytimg.com/vi/uqmVMRhT_1A/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -2645,7 +3211,18 @@
         "testVariables": "기록 없음",
         "lengthSec": 406,
         "narrationTone": "기록 없음",
-        "publishSlot": "일 20:00"
+        "publishSlot": "일 20:00",
+        "hook": {
+          "text": "BOAT, RAIN, MEAT... 저도 이런 쉬운 단어 앞에서 순간 멈칫했던 적이",
+          "source": "videos/ep16-double-vowels/assets/voice/01.words.json"
+        },
+        "titleShape": {
+          "question": false,
+          "number": true,
+          "quote": false,
+          "chars": 44
+        },
+        "thumbnail": "https://i.ytimg.com/vi/MdLjt4zvg8g/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -2689,7 +3266,18 @@
         "testVariables": "기록 없음",
         "lengthSec": 391,
         "narrationTone": "기록 없음",
-        "publishSlot": "화 20:00"
+        "publishSlot": "화 20:00",
+        "hook": {
+          "text": "A는 '애', I는 '이', O는 '아'. 우리 분명 이렇게",
+          "source": "videos/ep17-bossy-r/assets/voice/01.words.json"
+        },
+        "titleShape": {
+          "question": true,
+          "number": false,
+          "quote": false,
+          "chars": 40
+        },
+        "thumbnail": "https://i.ytimg.com/vi/VwEkIUluszw/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -2733,7 +3321,18 @@
         "testVariables": "기록 없음",
         "lengthSec": 415,
         "narrationTone": "기록 없음",
-        "publishSlot": "목 20:00"
+        "publishSlot": "목 20:00",
+        "hook": {
+          "text": "k, n, e, e. 알파벳을 배운 대로라면 분명 '크니'여야 합니다. climb도",
+          "source": "videos/ep18-silent-consonants/assets/voice/01.words.json"
+        },
+        "titleShape": {
+          "question": true,
+          "number": false,
+          "quote": false,
+          "chars": 46
+        },
+        "thumbnail": "https://i.ytimg.com/vi/ROks87qezuU/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -2777,7 +3376,18 @@
         "testVariables": "기록 없음",
         "lengthSec": 456,
         "narrationTone": "기록 없음",
-        "publishSlot": "토 20:00"
+        "publishSlot": "토 20:00",
+        "hook": {
+          "text": "동사로 움직일 때 to estimate는 '에스티메이트'인데, 명사 서류 an estimate는",
+          "source": "videos/ep19-ate-suffix/assets/voice/01.words.json"
+        },
+        "titleShape": {
+          "question": false,
+          "number": false,
+          "quote": false,
+          "chars": 53
+        },
+        "thumbnail": "https://i.ytimg.com/vi/4of_mgeLazQ/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -2821,7 +3431,18 @@
         "testVariables": "기록 없음",
         "lengthSec": 506,
         "narrationTone": "기록 없음",
-        "publishSlot": "월 23:00"
+        "publishSlot": "월 23:00",
+        "hook": {
+          "text": "스마트폰 영어 학습 앱이나 번역기 켜놓고 혼자 발음 연습해 보신 적 있으시죠? 다른 단어는",
+          "source": "videos/ep20-world-rl/assets/voice/01.words.json"
+        },
+        "titleShape": {
+          "question": false,
+          "number": false,
+          "quote": true,
+          "chars": 56
+        },
+        "thumbnail": "https://i.ytimg.com/vi/-UHrFcMRsEY/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -2865,7 +3486,18 @@
         "testVariables": "기록 없음",
         "lengthSec": 507,
         "narrationTone": "기록 없음",
-        "publishSlot": "금 23:00"
+        "publishSlot": "금 23:00",
+        "hook": {
+          "text": "City, 사전에서 배운 대로 또박또박 \"시티\"라고 읽으셨다면, 사실 완벽하게 속으신 겁니다.",
+          "source": "videos/ep21-flap-t/assets/voice/01.words.json"
+        },
+        "titleShape": {
+          "question": false,
+          "number": false,
+          "quote": true,
+          "chars": 60
+        },
+        "thumbnail": "https://i.ytimg.com/vi/EDjmQmvGA1o/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -2909,7 +3541,18 @@
         "testVariables": "기록 없음",
         "lengthSec": 503,
         "narrationTone": "기록 없음",
-        "publishSlot": "월 20:30"
+        "publishSlot": "월 20:30",
+        "hook": {
+          "text": "솔직히 과거형 단어 뒤에 붙은 이디, 우리 다 그냥 '드'로 읽고 있었잖아요. 그런데 외국인 앞에서",
+          "source": "videos/ep22-ed-ending/assets/voice/01_f01_hook.words.json"
+        },
+        "titleShape": {
+          "question": false,
+          "number": true,
+          "quote": false,
+          "chars": 53
+        },
+        "thumbnail": "https://i.ytimg.com/vi/bPTAnjMT7xc/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -2953,7 +3596,18 @@
         "testVariables": "기록 없음",
         "lengthSec": 1085,
         "narrationTone": "기록 없음",
-        "publishSlot": "수 22:00"
+        "publishSlot": "수 22:00",
+        "hook": {
+          "text": "coffee나 hello처럼 같은 자음이 두 개씩 적힌 단어들, 소리도 두 번 내야 할까요? 아닙니다.",
+          "source": "videos/ep23-double-consonant/assets/voice/01_f01_hook.words.json"
+        },
+        "titleShape": {
+          "question": true,
+          "number": true,
+          "quote": false,
+          "chars": 57
+        },
+        "thumbnail": "https://i.ytimg.com/vi/9d9m869BCTI/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -2997,7 +3651,18 @@
         "testVariables": "기록 없음",
         "lengthSec": 570,
         "narrationTone": "기록 없음",
-        "publishSlot": "월 23:00"
+        "publishSlot": "월 23:00",
+        "hook": {
+          "text": "솔직히 쉬잎이랑 쉽, 둘 다 그냥 똑같이 '쉽'으로 읽고 계셨죠? 학교 다닐 때 장모음은",
+          "source": "videos/ep24-long-short-i/assets/voice/01_f01_hook.words.json"
+        },
+        "titleShape": {
+          "question": true,
+          "number": true,
+          "quote": true,
+          "chars": 47
+        },
+        "thumbnail": "https://i.ytimg.com/vi/--Ajwp-UvIk/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -3041,7 +3706,18 @@
         "testVariables": "기록 없음",
         "lengthSec": 45,
         "narrationTone": "기록 없음",
-        "publishSlot": "화 20:00"
+        "publishSlot": "화 20:00",
+        "hook": {
+          "text": "방금 들으신 단어, 양일까요, 배일까요? 정답은 양입니다. 흔히 둘 다 쉽이라고 읽지만, 소리는 이렇게 다릅니다.",
+          "source": "videos/ep24-shorts-sheep-ship/subtitles/subtitles-ko.srt"
+        },
+        "titleShape": {
+          "question": false,
+          "number": false,
+          "quote": false,
+          "chars": 31
+        },
+        "thumbnail": "https://i.ytimg.com/vi/oMrCtSBbibc/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -3085,7 +3761,18 @@
         "testVariables": "기록 없음",
         "lengthSec": 781,
         "narrationTone": "기록 없음",
-        "publishSlot": "목 23:00"
+        "publishSlot": "목 23:00",
+        "hook": {
+          "text": "솔직히 수영장 푸울이랑 잡아당기다 풀, 둘 다 그냥 똑같이 풀이라고 읽고 계셨죠?",
+          "source": "videos/ep25-pool-pull/assets/voice/01_f01_hook.words.json"
+        },
+        "titleShape": {
+          "question": false,
+          "number": false,
+          "quote": true,
+          "chars": 35
+        },
+        "thumbnail": "https://i.ytimg.com/vi/8Ul_lkCkUCI/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -3129,7 +3816,18 @@
         "testVariables": "기록 없음",
         "lengthSec": 43,
         "narrationTone": "기록 없음",
-        "publishSlot": "토 20:00"
+        "publishSlot": "토 20:00",
+        "hook": {
+          "text": "한글로 쓰면 전부 풀입니다. pool pull fool full 그런데 영어로 들으면 네 단어가 다 다릅니다.",
+          "source": "videos/ep25-shorts-pool-pull/subtitles/subtitles-ko.srt"
+        },
+        "titleShape": {
+          "question": false,
+          "number": false,
+          "quote": true,
+          "chars": 24
+        },
+        "thumbnail": "https://i.ytimg.com/vi/ogCglr1VNYE/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -3173,7 +3871,18 @@
         "testVariables": "기록 없음",
         "lengthSec": 745,
         "narrationTone": "기록 없음",
-        "publishSlot": "월 23:00"
+        "publishSlot": "월 23:00",
+        "hook": {
+          "text": "오른쪽을 뜻하는 롸이트와 전등을 뜻하는 라이트, 학창 시절 우리 둘 다 똑같이 '라이트'로 배웠잖아요.",
+          "source": "videos/ep26-r-vs-l/assets/voice/01_f01_hook.words.json"
+        },
+        "titleShape": {
+          "question": false,
+          "number": false,
+          "quote": false,
+          "chars": 44
+        },
+        "thumbnail": "https://i.ytimg.com/vi/UDwLERu-Tu8/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -3217,7 +3926,18 @@
         "testVariables": "기록 없음",
         "lengthSec": 45,
         "narrationTone": "기록 없음",
-        "publishSlot": "화 20:00"
+        "publishSlot": "화 20:00",
+        "hook": {
+          "text": "길을 알려 줄 때 쓰는 문장인데, 라이트가 두 번 나옵니다. 앞의 라이트와 뒤의 라이트, 같은 소리일까요?",
+          "source": "videos/ep26-shorts-right-light/subtitles/subtitles-ko.srt"
+        },
+        "titleShape": {
+          "question": true,
+          "number": true,
+          "quote": true,
+          "chars": 27
+        },
+        "thumbnail": "https://i.ytimg.com/vi/OnhkMmAE5ZA/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -3319,7 +4039,18 @@
         ],
         "lengthSec": 72,
         "narrationTone": "기록 없음",
-        "publishSlot": "수 20:00"
+        "publishSlot": "수 20:00",
+        "hook": {
+          "text": "여러분, 초콜릿 어떻게 읽으세요?",
+          "source": "videos/ep30-shorts-chocolate/assets/voice/n01.words.json"
+        },
+        "titleShape": {
+          "question": false,
+          "number": true,
+          "quote": false,
+          "chars": 45
+        },
+        "thumbnail": "https://i.ytimg.com/vi/Ng6amm9qFrI/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -3363,7 +4094,18 @@
         "testVariables": "기록 없음",
         "lengthSec": 500,
         "narrationTone": "기록 없음",
-        "publishSlot": "목 23:00"
+        "publishSlot": "목 23:00",
+        "hook": {
+          "text": "고양이들은 캣츠, 개들은 독스, 버스들은 버시스. 단어 끝에",
+          "source": "videos/ep27-s-ending/assets/voice/01_f01_hook.words.json"
+        },
+        "titleShape": {
+          "question": false,
+          "number": true,
+          "quote": false,
+          "chars": 42
+        },
+        "thumbnail": "https://i.ytimg.com/vi/a4E6XlTbTW0/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -3407,7 +4149,18 @@
         "testVariables": "기록 없음",
         "lengthSec": 44,
         "narrationTone": "기록 없음",
-        "publishSlot": "토 20:00"
+        "publishSlot": "토 20:00",
+        "hook": {
+          "text": "강아지 두 마리, 끝에 붙은 에스를 그냥 스로 읽으면 도그스가 됩니다. 그런데 실제로는 도그즈에 가깝게 들립니다.",
+          "source": "videos/ep27-shorts-dogs-cats/subtitles/subtitles-ko.srt"
+        },
+        "titleShape": {
+          "question": true,
+          "number": false,
+          "quote": false,
+          "chars": 31
+        },
+        "thumbnail": "https://i.ytimg.com/vi/blowoldSorE/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -3451,7 +4204,18 @@
         "testVariables": "기록 없음",
         "lengthSec": 416,
         "narrationTone": "기록 없음",
-        "publishSlot": "월 23:00"
+        "publishSlot": "월 23:00",
+        "hook": {
+          "text": "커피를 뜻하는 커피와 복사를 뜻하는 카피. 학창 시절에 배울 때나 한글로 적을 때나, 우리 둘",
+          "source": "videos/ep28-f-vs-p/assets/voice/01_f01_hook.words.json"
+        },
+        "titleShape": {
+          "question": false,
+          "number": true,
+          "quote": false,
+          "chars": 44
+        },
+        "thumbnail": "https://i.ytimg.com/vi/91aunP3N8mQ/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -3495,7 +4259,18 @@
         "testVariables": "기록 없음",
         "lengthSec": 43,
         "narrationTone": "기록 없음",
-        "publishSlot": "화 20:00"
+        "publishSlot": "화 20:00",
+        "hook": {
+          "text": "아이돌 팬도 팬, 프라이팬도 팬, 한글로는 똑같이 적습니다. 다섯 번 들려 드릴 테니, 프라이팬이 몇 번인지 세어 보세요.",
+          "source": "videos/ep28-shorts-fan-pan/subtitles/subtitles-ko.srt"
+        },
+        "titleShape": {
+          "question": true,
+          "number": false,
+          "quote": false,
+          "chars": 26
+        },
+        "thumbnail": "https://i.ytimg.com/vi/bQNoYraxFY8/maxresdefault.jpg"
       },
       "results": {
         "ready": true,
@@ -3539,7 +4314,18 @@
         "testVariables": "기록 없음",
         "lengthSec": 413,
         "narrationTone": "기록 없음",
-        "publishSlot": "목 23:00"
+        "publishSlot": "목 23:00",
+        "hook": {
+          "text": "학창 시절부터 지금까지, 우리는 베스트셀러도 베스트, 입는 조끼도 베스트라고 똑같이 읽어왔습니다.",
+          "source": "videos/ep29-b-vs-v/assets/voice/01_f01_hook.words.json"
+        },
+        "titleShape": {
+          "question": false,
+          "number": true,
+          "quote": false,
+          "chars": 45
+        },
+        "thumbnail": "https://i.ytimg.com/vi/cW9pREzzrt0/maxresdefault.jpg"
       },
       "results": {
         "ready": false,
@@ -3580,7 +4366,18 @@
         "testVariables": "기록 없음",
         "lengthSec": 37,
         "narrationTone": "기록 없음",
-        "publishSlot": "토 20:00"
+        "publishSlot": "토 20:00",
+        "hook": {
+          "text": "Thank you very much. 학교에서 누구나 배운 영어 인사, 땡큐 베리 머치. 여기서 베리를 과일 베리랑 같은 소리로 읽고 계셨나요?",
+          "source": "videos/ep29-shorts-very-berry/subtitles/subtitles-ko.srt"
+        },
+        "titleShape": {
+          "question": false,
+          "number": false,
+          "quote": true,
+          "chars": 27
+        },
+        "thumbnail": "https://i.ytimg.com/vi/JL_yQNB7TWY/maxresdefault.jpg"
       },
       "results": {
         "ready": false,
@@ -3663,7 +4460,15 @@
         ],
         "lengthSec": 1810,
         "narrationTone": "기록 없음",
-        "publishSlot": "월 23:00"
+        "publishSlot": "월 23:00",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": false,
+          "number": true,
+          "quote": false,
+          "chars": 43
+        },
+        "thumbnail": "https://i.ytimg.com/vi/0YdM-5SACVw/maxresdefault.jpg"
       },
       "results": {
         "ready": false,
@@ -3776,7 +4581,15 @@
         ],
         "lengthSec": 41,
         "narrationTone": "기록 없음",
-        "publishSlot": "화 20:00"
+        "publishSlot": "화 20:00",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": false,
+          "number": false,
+          "quote": false,
+          "chars": 39
+        },
+        "thumbnail": "https://i.ytimg.com/vi/AkDKw4o_C58/maxresdefault.jpg"
       },
       "results": {
         "ready": false,
@@ -3859,7 +4672,15 @@
         ],
         "lengthSec": 41,
         "narrationTone": "기록 없음",
-        "publishSlot": "토 20:00"
+        "publishSlot": "토 20:00",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": true,
+          "number": false,
+          "quote": false,
+          "chars": 34
+        },
+        "thumbnail": "https://i.ytimg.com/vi/YKaokru2ugg/maxresdefault.jpg"
       },
       "results": {
         "ready": false,

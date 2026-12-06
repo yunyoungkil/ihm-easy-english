@@ -237,3 +237,37 @@ test('파일로 쓰기: 바뀐 것이 생성 시각뿐이면 다시 쓰지 않�
     rmSync(dir, {recursive: true, force: true});
   }
 });
+
+test('3묶음: 옛 영상도 실제 녹음·자막에서 첫 훅을, 제목에서 제목 방식을, 목록에서 썸네일을 채운다(짐작 없음)', async () => {
+  const {hookFromSrt, hookFromWords, readHook, titleShapeOf, buildEpisodeLedger: build, NO_RECORD: NR} = await import('../episode-ledger.mjs');
+  const {mkdirSync, mkdtempSync, rmSync, writeFileSync} = await import('node:fs');
+  const {tmpdir} = await import('node:os');
+  const {join} = await import('node:path');
+  assert.deepEqual(titleShapeOf('왜 CAT은 "캣"일까? 3초 #영어 #shorts'), {question: true, number: true, quote: true, chars: 16});
+  assert.equal(titleShapeOf(''), NR);
+  assert.equal(hookFromWords([{word: '단어는', from: 0.5}, {word: '분명', from: 1.2}, {word: '늦은 말', from: 9}]), '단어는 분명');
+  const srt = '1\r\n00:00:00,100 --> 00:00:05,590\r\n강아지 두 마리.\r\n\r\n2\r\n00:00:05,770 --> 00:00:08,810\r\n그런데 실제로는\r\n\r\n3\r\n00:00:08,830 --> 00:00:09,591\r\ndogs\r\n';
+  assert.equal(hookFromSrt(srt), '강아지 두 마리. 그런데 실제로는');
+  const dir = mkdtempSync(join(tmpdir(), 'ledger-hook-'));
+  try {
+    mkdirSync(join(dir, 'videos', 'ep20-x', 'assets', 'voice'), {recursive: true});
+    writeFileSync(join(dir, 'videos', 'ep20-x', 'assets', 'voice', '02.words.json'), JSON.stringify([{word: '둘째', from: 0}]));
+    writeFileSync(join(dir, 'videos', 'ep20-x', 'assets', 'voice', '01.words.json'), JSON.stringify([{word: '첫', from: 0}, {word: '줄', from: 1}]));
+    mkdirSync(join(dir, 'videos', 'ep27-shorts-y', 'subtitles'), {recursive: true});
+    writeFileSync(join(dir, 'videos', 'ep27-shorts-y', 'subtitles', 'subtitles-ko.srt'), srt);
+    assert.deepEqual(readHook(dir, 'ep20-x'), {text: '첫 줄', source: 'videos/ep20-x/assets/voice/01.words.json'});
+    assert.equal(readHook(dir, 'ep27-shorts-y').source, 'videos/ep27-shorts-y/subtitles/subtitles-ko.srt');
+    assert.equal(readHook(dir, 'ep11-none'), null);
+  } finally { rmSync(dir, {recursive: true, force: true}); }
+  const ledger = build({
+    catalogVideos: [{videoId: 'v1', publishedAt: '2026-10-01T11:00:00Z', privacyStatus: 'public', title: '제목?', format: 'LONGFORM', thumbnail: 'https://i.ytimg.com/vi/v1/hq.jpg'}],
+    episodes: [{videoId: 'v1', slug: 'ep20-x'}],
+    hooksByFolder: {'ep20-x': {text: '첫 줄', source: 's'}},
+    now: new Date('2026-12-06T00:00:00Z'),
+  });
+  const ing = ledger.rows[0].ingredients;
+  assert.deepEqual(ing.hook, {text: '첫 줄', source: 's'});
+  assert.equal(ing.titleShape.question, true);
+  assert.equal(ing.thumbnail, 'https://i.ytimg.com/vi/v1/hq.jpg');
+  assert.equal(build({catalogVideos: [{videoId: 'v2', publishedAt: '2026-10-01T11:00:00Z', privacyStatus: 'public', title: 't'}], now: new Date('2026-12-06T00:00:00Z')}).rows[0].ingredients.hook, NR);
+});

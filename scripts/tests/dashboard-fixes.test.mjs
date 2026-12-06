@@ -96,3 +96,14 @@ test('디자인 서랍 넣기: 빈 칸은 빨간 테두리로 짚고, 넣는 중
   // 성공 글은 화면을 다시 그린 뒤에 써야 사라지지 않는다
   assert.ok(block.indexOf("setDrawerStatus('ok'") > block.indexOf('renderCurrentTab();'), '성공 글은 다시 그린 뒤에');
 });
+
+// bug-20261207-3(2026-12-07 대표님: "내가 보는 크롬에서 분명 안됐어"): 서랍 카드가 세 탭에 있는데 키워드·경쟁 허브 탭에서만 버튼이 연결됐다.
+test('디자인 서랍 카드 버튼은 어느 탭을 그리든 연결된다', () => {
+  const src = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'youtube-analytics-server.mjs'), 'utf8');
+  const dispatch = src.slice(src.indexOf('function renderCurrentTab()'), src.indexOf('function renderOverviewTab()'));
+  assert.ok(dispatch.includes('bindDesignDrawerEvents();'), 'renderCurrentTab이 탭을 그린 뒤 서랍 버튼을 연결해야 한다');
+  const cards = src.split("id=\"btn-drawer-add\"").length - 1;
+  assert.ok(cards >= 1);
+  const marketBind = src.slice(src.indexOf('function bindMarketDemandEvents()'), src.indexOf('function bindDesignDrawerEvents()'));
+  assert.ok(!marketBind.includes("getElementById('btn-drawer-add')"), '서랍 연결이 한 탭 전용 함수에 다시 들어가면 다른 탭에서 버튼이 죽는다');
+});

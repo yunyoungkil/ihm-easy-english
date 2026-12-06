@@ -2833,6 +2833,7 @@ function renderCurrentTab() {
         root.innerHTML = renderOverviewTab();
         bindOverviewEvents();
     }
+    bindDesignDrawerEvents(); // 서랍 카드가 있는 탭이면 버튼을 연결한다(없으면 아무 일도 안 함)
   } catch (err) {
     console.error('Tab render error:', err);
     root.innerHTML = '<div class="bento-card" style="padding:40px; color:var(--accent-magenta); text-align:center;">' +
@@ -3468,6 +3469,12 @@ function bindMarketDemandEvents() {
       }
     };
   }
+
+}
+
+// 디자인 재료 서랍 카드(키워드·경쟁 허브·에피소드·검색 피드 세 탭에 같은 카드가 있다)의 버튼 연결.
+// 2026-12-07 bug-20261207-3: 키워드·경쟁 허브 탭에서만 연결돼 다른 두 탭의 '서랍에 넣기'는 눌러도 아무 일도 없었다 → 어느 탭을 그리든 renderCurrentTab이 부른다.
+function bindDesignDrawerEvents() {
   document.querySelectorAll('.btn-drawer-cat').forEach((btn) => {
     btn.onclick = () => {
       gDrawerCatFilter = btn.dataset.cat || 'ALL';

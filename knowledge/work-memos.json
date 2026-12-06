@@ -815,6 +815,30 @@
           "at": "2026-12-06T15:37:04+09:00"
         }
       ]
+    },
+    {
+      "id": "test-20261206-6",
+      "kind": "test",
+      "title": "다른 PC에서도 디자인 서랍 넣기가 도는지",
+      "detail": "12/06 UA9AKL2에서만 장면 찾기 도구(PySceneDetect 0.7.4)를 설치하고 돌려 봄. 다른 PC(GPI3LM1)는 도구가 없으면 영상 편집 도구로 대신 찾는다. 확인: 그 PC에서 pip install --user \"scenedetect[opencv]\" 뒤 npm run drawer -- add <대표님이 준 링크> 한 번.",
+      "stageIds": [
+        "Y1"
+      ],
+      "createdAt": "2026-12-06T15:55:35+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "다른 PC 대화가 열리면 AI가 설치하고 대표님이 처음 주시는 링크로 확인합니다. 대표님이 따로 할 일은 없습니다.",
+          "by": "AI",
+          "at": "2026-12-06T15:55:35+09:00"
+        }
+      ]
     }
   ],
   "todoComments": {
@@ -968,6 +992,22 @@
       "startedAt": "2026-12-06T15:31:47+09:00",
       "endedAt": "2026-12-06T15:39:56+09:00",
       "actualMin": 8,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
+    },
+    {
+      "id": "time-20261206-10",
+      "task": "디자인 서랍 1묶음 받기·장면 따기·프롬프트",
+      "estimateMin": [
+        30,
+        90
+      ],
+      "startedAt": "2026-12-06T15:50:21+09:00",
+      "endedAt": "2026-12-06T15:56:56+09:00",
+      "actualMin": 7,
       "memoId": "",
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",

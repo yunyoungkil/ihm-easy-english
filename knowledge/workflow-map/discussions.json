@@ -5177,6 +5177,11 @@
             "text": "12/06 대표님 질문 '어떤 루프에 연결하면 좋을까' → AI 추천: 새 루프 없이 유튜브 영상 루프의 Y1(넣기)·Y3(시트 화면 줄 출처)·Y3-검수(빈칸 알림)·Y4(제작 때 원리만)·Y6(시청 결과 쌓기)에 꽂고, 되돌아가는 화살표 Y6→Y3을 더한다. Y2·블로그·커뮤니티는 연결 안 함. 대표님 반응 대기.",
             "by": "AI",
             "at": "2026-12-06T01:48:04+09:00"
+          },
+          {
+            "text": "12/06 대표님 '그렇게 만들어' → ① 넣기 끝. 쓰는 법: 대표님이 링크나 파일을 주시면 AI가 서랍에 넣고(로그인 없이 받기, 장면마다 그림, 장면 전환이 없는 긴 장면은 5초마다), 대표님이 '몇 번 장면, 자막이 좋아서' 또는 '12초~15초, 모션이 좋아서'라고 말하면 그 구간을 초당 8장으로 땁니다. 그다음 AI가 그림을 보고 프롬프트를 '가져올 기법 / 두고 올 것 / 프레임 단위 구현' 세 칸으로 씁니다(두고 올 것이 비면 저장이 안 됨). 실측: 7분 영상 넣기 약 1분 13초, 쇼츠 주소 받기 9초. 남은 것: ③ 시트 화면 줄 ↔ 성적 장부, ④ 기획이 꺼내 보게 하는 고리(이게 없으면 옛 연출 자료집처럼 안 쓰임). 다른 PC는 장면 찾기 도구가 없으면 영상 편집 도구로 대신 찾습니다(정확도는 낮을 수 있음).",
+            "by": "AI",
+            "at": "2026-12-06T15:55:28+09:00"
           }
         ]
       },
@@ -5199,7 +5204,7 @@
     "linkItems": [
       {
         "id": "drawer-intake",
-        "label": "① 넣기(파일·주소 → 장면 그림)"
+        "label": "✅ ① 넣기(링크·파일 → 로그인 없이 받기·장면 그림·고른 구간 촘촘히·프롬프트 두 칸) (12/06 완료)"
       },
       {
         "id": "drawer-tags",
@@ -5235,7 +5240,43 @@
         "itemId": "drawer-ledger",
         "stageId": "Y6"
       }
-    ]
+    ],
+    "appliedItems": {
+      "drawer-intake": {
+        "state": "active",
+        "note": "npm run drawer -- add/pick/prompt/show. 그림은 public/reference/design-drawer(git 제외·드라이브), 글은 data/youtube/design-drawer.json",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/design-drawer.test.mjs",
+              "has": "받기 명령은 로그인·쿠키 없이"
+            },
+            {
+              "path": "scripts/tests/design-drawer.test.mjs",
+              "has": "세 칸이 모두 있어야"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/workflow-map.mjs",
+            "has": "scripts/design-drawer.mjs"
+          },
+          {
+            "path": "knowledge/data-consumption-map.md",
+            "has": "design-drawer.json"
+          },
+          {
+            "path": "package.json",
+            "has": "\"drawer\""
+          }
+        ],
+        "verify": {
+          "evidence": "12/06 임시 폴더에서 끝까지 실행: 우리 EP38 파일 넣기 73초·장면 20개·그림 20장, 2.5초 움직임 구간 그림 20장, 우리 쇼츠 주소(로그인 없이) 받기 9초·한글 제목 정상·장면 1개 안에서 5초마다 7장, 그림 1장 직접 열어 화질 확인."
+        }
+      }
+    }
   },
   {
     "id": "2026-12-06-chat-owner-memo-and-launcher",

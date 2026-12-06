@@ -63,6 +63,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: SHARED_LOOP_REPORT, label: '매일 루프 실행 기록 PC 공유본(담당 PC가 올림)', optional: true},
       {path: 'data/keywords/pillar1-keywords.json', label: '새 기둥 1 · 키워드·롱테일 실측'},
       {path: 'data/youtube/competitor-hub-v2/ledger.json', label: '새 기둥 2 · 경쟁 허브 대장'},
+      {path: 'data/youtube/design-drawer.json', label: '🙋 디자인 재료 서랍(대표님이 준 영상의 장면·고른 이유·프레임 단위 프롬프트, 그림은 public/reference/design-drawer)', optional: true},
     ],
     refsAndRules: [
       {path: 'knowledge/data-consumption-map.md', label: '데이터 소비 지도'},
@@ -71,6 +72,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     ],
     scripts: [
       {path: 'scripts/daily-loop.mjs', label: '매일 자동 루프'},
+      {path: 'scripts/design-drawer.mjs', label: '🙋 디자인 재료 서랍 넣기(대표님이 링크·파일을 줄 때 · npm run drawer -- add/pick/prompt)'},
       {path: 'scripts/import-studio-research.mjs', label: '🙋 조사탭 결과 가져오기(대표님 손작업, 아침 하루 1회 · npm run studio-import)'},
       {path: 'scripts/pillar1-keywords.mjs', label: '🤖 네이버 자동완성 포함 키워드 수집(브리핑 때 npm run pillar1)'},
       {path: 'scripts/blog/keyword-volume.mjs', label: '네이버 월 검색량 실측'},

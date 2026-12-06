@@ -19,7 +19,7 @@ export const HUB_DIR_REL = path.posix.join('data', 'youtube', 'competitor-hub-v2
 export const LEDGER_REL = path.posix.join(HUB_DIR_REL, 'ledger.json');
 export const ITEMS_DIR_REL = path.posix.join(HUB_DIR_REL, 'items');
 /** 허브에서 뺀 예능·화제 인물 클립의 분석본(지우지 않고 옮김) — 배수 비교 대신 '트렌드 섞기' 재료(12/06 대표님: 채널 성격과 맞으면 쓸 수 있지 않나). */
-export const TREND_CLIPS_DIR_REL = path.posix.join(HUB_DIR_REL, 'trend-clips');
+export const TREND_CLIPS_DIR_REL = 'data/youtube/competitor-hub-v2/trend-clips';
 export const AUDIENCE_NEEDS_REL = path.posix.join(HUB_DIR_REL, 'audience-needs.json');
 // 2026-12-04 시험: Hydrogen Low 한 번 요청은 토큰 87% 절감했지만 댓글 항목이 62→15개로 줄어 사용자가 원래 방식 유지로 결정.
 // 남의 영상 자막·댓글은 무료 API(구글 학습 사용)로 보내지 않는다.

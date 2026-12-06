@@ -3430,6 +3430,97 @@ const escapeHtmlText = (s) => String(s || '')
   .replace(/</g, '&lt;')
   .replace(/>/g, '&gt;');
 
+/** 화면 표시용 쉬운 말 치환(원본 파일·데이터는 바꾸지 않는다, idea-2026-12-06-549c222122). */
+export function easyUiText(text) {
+  return String(text || '')
+    .replace(/렌더 관문/g, '영상 만들기 전 검사')
+    .replace(/지도 지문/g, '변경 확인값')
+    .replace(/결정적 검사/g, '자동 코드 검사')
+    .replace(/\bwiredIn\b/g, '연결된 위치')
+    .replace(/폴백/g, '대체 방식')
+    .replace(/\bpayload\b/gi, '전달 내용');
+}
+
+/**
+ * 카드·할 일 항목에서 실제로 연결된 개별 출처(파일·논의·단계)만 추출한다(idea-2026-12-06-c60cb4580e).
+ * 거대한 덩어리 파일(work-memos.json, idea-memo.md)은 빼고, 연결된 것이 없으면 빈 배열([])을 반환한다.
+ */
+export function extractSourceLinks(item, {discussionIds = [], stageCodes = {}} = {}) {
+  if (!item || typeof item !== 'object') return [];
+  const BULK = new Set(['knowledge/work-memos.json', 'knowledge/idea-memo.md']);
+  const chunks = [
+    item.detail, item.source, item.evidence, item.idea, item.trigger, item.status,
+    item.text, item.fix, item.why,
+    ...(Array.isArray(item.files) ? item.files : []),
+  ].filter(Boolean).map((x) => String(x));
+  const joined = chunks.join(' ');
+  const out = [];
+  const seen = new Set();
+  const push = (kind, target, label) => {
+    const k = `${kind}:${target}`;
+    if (!target || seen.has(k)) return;
+    seen.add(k);
+    out.push({kind, target, label});
+  };
+  const fileRe = /(?:scripts|knowledge|data|\.githooks|\.claude|\.agents|videos)\/[A-Za-z0-9_./-]+\.(?:mjs|js|py|md|json|html|css|ps1)\b|\b(?:AGENTS\.md|CLAUDE\.md|package\.json)\b/g;
+  const files = joined.match(fileRe) || [];
+  for (const raw of files) {
+    const p = raw.replace(/[),.;:'"]+$/, '');
+    if (BULK.has(p)) continue;
+    push('file', p, p.split('/').pop());
+    if (out.filter((x) => x.kind === 'file').length >= 5) break;
+  }
+  const discList = Array.isArray(discussionIds) ? discussionIds : [];
+  if (item.movedTo && (!discList.length || discList.includes(item.movedTo))) {
+    push('disc', item.movedTo, '관련 논의 열기');
+  }
+  if (typeof item.target === 'string' && item.target.startsWith('disc:')) {
+    push('disc', item.target.slice(5), '관련 논의 열기');
+  }
+  for (const id of discList) {
+    if (id && joined.includes(id)) push('disc', id, '관련 논의 열기');
+  }
+  if (Array.isArray(item.stageIds)) {
+    for (const sid of item.stageIds) {
+      if (sid) push('stage', `S_${sid}`, `${stageCodes[sid] || sid} 단계`);
+    }
+  }
+  return out;
+}
+
+/**
+ * 한 줄 문장을 역할 배지([이전]/[바뀐 것]/[할 일]/[근거])와 핵심 숫자 강조 HTML로 바꾼다(idea-2026-12-06-549c222122).
+ */
+export function formatReadableLineHtml(text) {
+  const raw = easyUiText(text);
+  const escFn = (s) => String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+  const pillRules = [
+    [/^(?:전|이전)\s*:\s*/, 'prev', '이전'],
+    [/^(?:바뀐 것|후|변경|구현)\s*:\s*/, 'changed', '바뀐 것'],
+    [/^(?:할 일|다음|해결|결정)\s*:\s*/, 'todo', '할 일'],
+    [/^(?:이유|근거|실측)\s*:\s*/, 'why', '근거'],
+  ];
+  let prefix = '';
+  let body = raw.trim();
+  for (const [re, cls, label] of pillRules) {
+    if (re.test(body)) {
+      prefix = `<span class="ui-pill ${cls}">${label}</span> `;
+      body = body.replace(re, '');
+      break;
+    }
+  }
+  const escaped = escFn(body);
+  const highlighted = escaped.replace(
+    /(^|[\s(·])((?:\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)(?:\s*(?:개|건|편|회|명|일|시간|분|초|배|줄|종|장|px|%|KB|MB)|\/\d+))/g,
+    '$1<strong class="ui-num">$2</strong>',
+  );
+  return prefix + highlighted;
+}
+
 const escapeScriptText = (s) => String(s || '').replace(/<\/script>/gi, '<\\/script>');
 
 /**
@@ -3444,9 +3535,13 @@ export function renderCharterBoardHtml(charter, check) {
   const fileBtn = (w) => (w?.path ? `<button class="charter-file" data-path="${e(w.path)}">${e(w.path.split('/').pop())}</button>` : '');
   const draft = charter.mindmapSlogan?.status === 'agreed' ? '' : ' <span class="cb-draft">(초안 · 대표님 확인 전)</span>';
   const rows = (check?.lines || []).map((l) => {
-    const how = (l.kind === 'code' ? (l.check.by || []).map(fileBtn).join('') : l.kind === 'human' ? e(l.check.why) : e(l.check.gap))
-      + (l.kind === 'code' && l.check.gap ? `<br>⚠️ 일부 빈틈: ${e(l.check.gap)}` : '') + (l.check.human ? `<br>👤 ${e(l.check.human)}` : '');
-    return `<tr><td>${e(l.n)}</td><td>${e(l.group)}</td><td><b>${e(l.name)}</b><br>${e(l.line)} ${fileBtn(l.source)}</td><td>${e((l.stages || []).join(' · '))}</td><td>${CHARTER_KIND_INFO[l.kind].icon} ${how}</td></tr>`;
+    const howFull = (l.kind === 'code' ? (l.check.by || []).map(fileBtn).join('') : l.kind === 'human' ? formatReadableLineHtml(l.check.why) : formatReadableLineHtml(l.check.gap))
+      + (l.kind === 'code' && l.check.gap ? `<br>⚠️ 일부 빈틈: ${formatReadableLineHtml(l.check.gap)}` : '') + (l.check.human ? `<br>👤 ${formatReadableLineHtml(l.check.human)}` : '');
+    const needFold = (l.kind === 'human' || Boolean(l.check?.gap) || (l.check?.by || []).length > 2);
+    const howHtml = needFold
+      ? `<details class="ui-more"><summary>자세히 보기</summary><div style="margin-top:4px;line-height:1.55;">${howFull}</div></details>`
+      : howFull;
+    return `<tr><td>${e(l.n)}</td><td>${e(l.group)}</td><td><b>${e(l.name)}</b><br>${formatReadableLineHtml(l.line)} ${fileBtn(l.source)}</td><td>${e((l.stages || []).join(' · '))}</td><td>${CHARTER_KIND_INFO[l.kind].icon} ${howHtml}</td></tr>`;
   }).join('');
   const warn = check?.problems?.length ? ` · ⚠️ 대장 어긋남 ${check.problems.length}` : '';
   return `<details class="charter-board" id="charter-board"><summary>🧭 지키는 것 — 채널 슬로건 · 마인드맵 슬로건 · 고정 안전선 ${(check?.lines || []).length}개 (✅ 검사 코드 ${c.code} · 👤 사람 판단 ${c.human} · ❌ 빈틈 ${c.gap}${c.partial ? ` · ⚠️ 일부만 막음 ${c.partial}` : ''}${warn})</summary><div class="cb-body">`
@@ -3681,6 +3776,20 @@ ${mm}
     .card-head { font-weight: 700; font-size: 13px; margin-bottom: 4px; display: flex; justify-content: space-between; gap: 6px; }
     .card-meta { color: #475569; margin: 4px 0; line-height: 1.45; }
     .card-slogan { font-size: 11.5px; color: #78350f; background: #fffbeb; border: 1px solid #fde68a; border-radius: 5px; padding: 4px 6px; margin: 4px 0; line-height: 1.4; }
+    .ui-pill { display: inline-block; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 1px 8px; vertical-align: middle; }
+    .ui-pill.prev { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    .ui-pill.changed { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .ui-pill.todo { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .ui-pill.why { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
+    .ui-pill.owner { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
+    .ui-pill.ai { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+    .ui-num { color: #0f172a; font-weight: 800; background: #fef9c3; padding: 0 3px; border-radius: 3px; }
+    .ui-summary-card { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0d9488; border-radius: 8px; padding: 10px 13px; margin-bottom: 10px; line-height: 1.65; font-size: 13px; }
+    .ui-more { margin-top: 6px; border: 1px solid #e2e8f0; border-radius: 7px; padding: 5px 9px; background: #f8fafc; }
+    .ui-more > summary { cursor: pointer; font-weight: 700; font-size: 12px; color: #0f766e; list-style: none; }
+    .ui-more[open] > summary { margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px dashed #cbd5e1; }
+    .ui-source-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; padding-top: 6px; border-top: 1px dashed #cbd5e1; align-items: center; }
+    .memo-full-box, .todo-item { line-height: 1.65; }
     .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
     .chip { border: 1px solid #cbd5e1; background: #f1f5f9; color: #1e293b; padding: 2px 7px; border-radius: 999px; font-size: 11px; cursor: pointer; }
     .chip:hover { background: #dbeafe; border-color: #60a5fa; }
@@ -3996,6 +4105,22 @@ ${mindmapBody}
     };
 
     const esc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    ${easyUiText.toString()}
+    ${extractSourceLinks.toString()}
+    ${formatReadableLineHtml.toString()}
+    const DISC_IDS_ALL = (DATA.discussions || []).map((d) => d.id);
+    const STAGE_CODE_MAP = Object.fromEntries((DATA.stages || []).map((s) => [s.id, s.code || s.id]));
+    const renderSourceLinksHtml = (item, skipStage) => {
+      let links = extractSourceLinks(item, {discussionIds: DISC_IDS_ALL, stageCodes: STAGE_CODE_MAP});
+      if (skipStage) links = links.filter((l) => l.kind !== 'stage');
+      if (!links.length) return '';
+      return '<div class="ui-source-links"><span class="df-sub" style="margin:0;">원본 보기:</span>' + links.map((l) => {
+        if (l.kind === 'file') return '<button class="btn-light" data-open="' + esc(l.target) + '">📄 ' + esc(l.label) + '</button>';
+        if (l.kind === 'disc') return '<button class="btn-light" data-disc-open="' + esc(l.target) + '">💬 ' + esc(l.label) + '</button>';
+        return '<button class="btn-light" data-df="' + esc(l.target) + '">🧭 ' + esc(l.label) + '</button>';
+      }).join('') + '</div>';
+    };
+    const rolePillHtml = (who) => (who === '대표님' ? '<span class="ui-pill owner">대표님 할 일</span>' : '<span class="ui-pill ai">AI 할 일</span>');
     const drawer = document.getElementById('preview-drawer');
     const drawerTitle = document.getElementById('drawer-title');
     const drawerBody = document.getElementById('drawer-body');
@@ -4475,12 +4600,7 @@ ${mindmapBody}
         // 맨 앞 [12/04 해결] 같은 표시는 작은 딱지로
         let tag = '';
         if (s.charAt(0) === '[') { const e = s.indexOf(']'); if (e > 0 && e < 16) { tag = '<span class="easy-tag">' + esc(s.slice(1, e)) + '</span>'; s = s.slice(e + 1).trim(); } }
-        return tag + formatEasyLineInner(s);
-      };
-      const formatEasyLineInner = (s) => {
-        const idx = s.indexOf(':');
-        if (idx > 0 && idx < 22) return '<b>' + esc(s.slice(0, idx)) + ':</b>' + esc(s.slice(idx + 1));
-        return esc(s);
+        return tag + formatReadableLineHtml(s);
       };
 
       // 논의 코멘트는 메모함과 같은 방식(2026-12-05 대표님): 줄마다 대표님·AI 글이 쌓이고, AI가 답하기 전 대표님 글만 고친다.
@@ -4691,7 +4811,7 @@ ${mindmapBody}
           + '<div style="font-weight:700;font-size:14px;">' + statusLabel(cur.status) + ' · ' + esc(cur.title) + '</div>'
           + '<div style="display:flex;align-items:center;gap:8px;"><span id="disc-sync-note" style="font-size:11.5px;color:#16a34a;"></span>' + applyBtnHtml + '</div>'
           + '</div>'
-          + renderCommentable(cur, 'summary', cur.summary, '<span style="color:#334155;">' + esc(cur.summary) + '</span>')
+          + renderCommentable(cur, 'summary', cur.summary, '<span style="color:#334155;">' + formatReadableLineHtml(cur.summary) + '</span>')
           + (fileChips ? '<div class="chips" style="margin-top:6px;">' + fileChips + '</div>' : '')
           + '<div style="margin-top:8px;border-top:1px dashed #cbd5e1;padding-top:6px;">'
           + renderCommentable(cur, DISC_WHOLE_KEY, '논의 전체', '<b>💬 이 논의 전체 코멘트</b> <span style="color:#64748b;font-size:12px;">대표님·클로드·제미나이가 대화에서 정한 것을 여기에 남깁니다</span>')
@@ -4702,14 +4822,23 @@ ${mindmapBody}
           + decisionsBodyHtml
           + '</div>'
           + '<div class="disc-detail-grid">'
-          + '<div class="disc-box"><h4>' + renderCommentable(cur, 'box.why', '① 왜 논의하나요?', '① 왜 논의하나요?') + '</h4>'
-          + renderCommentable(cur, 'why', cur.why, esc(cur.why)) + '</div>'
-          + '<div class="disc-box"><h4>' + renderCommentable(cur, 'box.currentAndGaps', '② 지금 상태와 빈 곳', '② 지금 상태와 빈 곳') + '</h4>'
-          + (cur.currentAndGaps || []).map((x, i) => renderCommentable(cur, 'currentAndGaps.' + i, x, '• ' + formatEasyLine(x), 'margin-bottom:3px;')).join('') + '</div>'
-          + '<div class="disc-box"><h4>' + renderCommentable(cur, 'box.proposal', '③ 어떻게 바꾸자는 건가요?', '③ 어떻게 바꾸자는 건가요?') + '</h4>'
-          + (cur.proposal || []).map((x, i) => renderCommentable(cur, 'proposal.' + i, x, '• ' + formatEasyLine(x), 'margin-bottom:3px;')).join('') + '</div>'
-          + '<div class="disc-box"><h4>' + renderCommentable(cur, 'box.tradeoffs', '④ 주의할 점·안전장치', '④ 주의할 점·안전장치') + '</h4>'
-          + (cur.tradeoffs || []).map((x, i) => renderCommentable(cur, 'tradeoffs.' + i, x, '• ' + formatEasyLine(x), 'margin-bottom:3px;')).join('') + '</div>'
+          + (() => {
+              const foldItems = (prefix, arr) => {
+                const list = arr || [];
+                const head = list.slice(0, 3).map((x, i) => renderCommentable(cur, prefix + '.' + i, x, '• ' + formatEasyLine(x), 'margin-bottom:3px;')).join('');
+                if (list.length <= 3) return head;
+                const rest = list.slice(3).map((x, i) => renderCommentable(cur, prefix + '.' + (i + 3), x, '• ' + formatEasyLine(x), 'margin-bottom:3px;')).join('');
+                return head + '<details class="ui-more"><summary>자세히 보기 (나머지 ' + (list.length - 3) + '개)</summary><div style="margin-top:4px;">' + rest + '</div></details>';
+              };
+              return '<div class="disc-box"><h4>' + renderCommentable(cur, 'box.why', '① 왜 논의하나요?', '① 왜 논의하나요?') + '</h4>'
+                + renderCommentable(cur, 'why', cur.why, formatReadableLineHtml(cur.why)) + '</div>'
+                + '<div class="disc-box"><h4>' + renderCommentable(cur, 'box.currentAndGaps', '② 지금 상태와 빈 곳', '② 지금 상태와 빈 곳') + '</h4>'
+                + foldItems('currentAndGaps', cur.currentAndGaps) + '</div>'
+                + '<div class="disc-box"><h4>' + renderCommentable(cur, 'box.proposal', '③ 어떻게 바꾸자는 건가요?', '③ 어떻게 바꾸자는 건가요?') + '</h4>'
+                + foldItems('proposal', cur.proposal) + '</div>'
+                + '<div class="disc-box"><h4>' + renderCommentable(cur, 'box.tradeoffs', '④ 주의할 점·안전장치', '④ 주의할 점·안전장치') + '</h4>'
+                + foldItems('tradeoffs', cur.tradeoffs) + '</div>';
+            })()
           + '</div>';
         stageEl.querySelectorAll('.disc-mm-slot').forEach((slot) => {
           slot.classList.toggle('active', slot.dataset.discId === cur.id);
@@ -4801,7 +4930,7 @@ ${mindmapBody}
           const si = DATA.statusInfo[s.status] || DATA.statusInfo.ok;
           const badge = si.icon + ' ' + si.label;
           const mk = DATA.modeKinds[(s.mode || {}).kind] || DATA.modeKinds.ai;
-          const issuesHtml = (s.items || []).map((it) => '<div class="card-issue">' + (DATA.statusInfo[it.status] || si).icon + ' <b>[' + esc(it.who || 'AI') + ' 할 일]</b> ' + esc(it.text) + '</div>').join('');
+          const issuesHtml = (s.items || []).map((it) => '<div class="card-issue">' + (DATA.statusInfo[it.status] || si).icon + ' ' + rolePillHtml(it.who || 'AI') + ' ' + formatReadableLineHtml(it.text) + '</div>').join('');
           const chipHtml = [
             ...s.skills.map((x) => '<button class="chip skill" data-path="' + esc(x.path) + '">스킬: ' + esc(x.label) + '</button>'),
             ...s.scripts.map((x) => '<button class="chip tool" data-path="' + esc(x.path) + '">도구: ' + esc(x.label) + '</button>'),
@@ -4820,10 +4949,14 @@ ${mindmapBody}
                 return '<div class="applied-note-item ' + clsNote + '"><b>' + stBadge + '</b> ' + esc(n.label)
                   + (n.note ? '<div style="color:#475569;margin-top:1px;">' + esc(n.note) + '</div>' : '') + '</div>';
               }).join('') + '</div>' : '';
+          const detailCount = (s.checks ? s.checks.length : 0) + (s.appliedNotes ? s.appliedNotes.length : 0) + s.skills.length + s.scripts.length + s.dataInputs.length + s.dataOutputs.length + s.refsAndRules.length;
+          const cardMoreHtml = detailCount
+            ? '<details class="ui-more"><summary>자세히 보기 (점검·도구·결정 ' + detailCount + '개)</summary>' + checksHtml + '<div class="chips" style="margin-top:4px;">' + chipHtml + '</div>' + notesHtml + '</details>'
+            : '';
           return '<div class="card ' + cls + '"><div class="card-head" data-df-open="S_' + esc(s.id) + '" title="눌러서 자세히 보기"><span>' + esc(s.code + ' ' + s.title) + '</span><span>' + badge + (s.memoText ? '<span class="memo-badge" title="열린 메모(버그·기능·테스트)">' + esc(s.memoText) + '</span>' : '') + '</span></div>'
             + issuesHtml
-            + '<div class="card-meta"><b>누가:</b> ' + mk.icon + ' ' + esc((s.mode || {}).text || mk.label) + '<br/><b>언제:</b> ' + esc(s.when) + '<br/><b>승인:</b> ' + esc(s.approval) + '</div>'
-            + sloganHtml + checksHtml + '<div class="chips">' + chipHtml + '</div>' + notesHtml + '</div>';
+            + '<div class="card-meta"><b>누가:</b> ' + mk.icon + ' ' + esc((s.mode || {}).text || mk.label) + '<br/><b>승인:</b> ' + esc(easyUiText(s.approval)) + '</div>'
+            + sloganHtml + cardMoreHtml + '</div>';
         }).join('') + '</div>';
       }).join('');
       const orphans = document.getElementById('cards-orphans');
@@ -5178,39 +5311,43 @@ ${mindmapBody}
           const ins = DF.files.filter((f) => f.consumers.includes(it.id));
           const outs = DF.files.filter((f) => f.producers.includes(it.id));
           const st = SST[it.status] || {};
-          html += sec('어떤 단계인가') + '<div>' + esc(it.domainLabel) + ' · ' + esc(it.mode) + ' · ' + st.icon + ' ' + esc(st.label) + '</div>';
-          // 루프 찾아가기: 속한 루프 그림 · 앞 단계 · 다음 단계(되돌림·다른 루프 표시)
-          const KIND_KO = { chain: '', back: '되돌림', cross: '다른 루프' };
-          const nbItem = (id, n) => stageLink(id) + (n.label || KIND_KO[n.kind] ? ' <small>(' + esc([KIND_KO[n.kind], n.label].filter(Boolean).join(' · ')) + ')</small>' : '');
-          html += sec('속한 루프') + '<div>' + (it.loopId ? '<span class="df-link" data-loop-view="' + esc(it.loopId) + '">🔁 ' + esc(it.loopLabel) + ' 그림으로 보기</span>' : '없음') + '</div>';
-          html += sec('앞 단계(들어오는 곳)') + list((it.prev || []).map((n) => nbItem(n.from, n)));
-          html += sec('다음 단계(나가는 곳)') + list((it.next || []).map((n) => nbItem(n.to, n)));
+          html += '<div class="ui-summary-card">'
+            + '<div><b>' + esc(it.domainLabel) + ' · ' + esc(it.mode) + ' · ' + st.icon + ' ' + esc(st.label) + '</b></div>'
+            + '<div style="margin-top:4px;"><b>언제:</b> ' + esc(easyUiText(it.when)) + ' · <b>승인:</b> ' + esc(easyUiText(it.approval)) + '</div>'
+            + (it.sloganLinks && it.sloganLinks.length ? '<div style="margin-top:4px;">🧭 ' + it.sloganLinks.map((x) => formatReadableLineHtml(x.line)).join('<br>') + '</div>' : '')
+            + '</div>';
           if (it.items.length) {
-            html += sec('지금 문제와 할 일') + list(it.items.map((x) => (SST[x.status] || {}).icon + ' <b>[' + esc(x.who || 'AI') + ' 할 일]</b> ' + esc(x.text)
+            html += sec('지금 문제와 할 일') + list(it.items.map((x) => (SST[x.status] || {}).icon + ' ' + rolePillHtml(x.who || 'AI') + ' ' + formatReadableLineHtml(x.text)
               + (x.fix ? '<div class="df-sub">고칠 곳: ' + fixLinks(x.fix) + '</div>' : '')
               + (x.raw ? '<div class="df-raw">오류 원문: ' + esc(x.raw) + '</div>' : '')));
           }
-          html += sec('누가 움직이나') + '<div>' + esc(it.modeText || it.mode) + '</div>';
-          html += sec('언제 켜지나') + '<div>' + esc(it.when) + '</div>';
-          html += sec('자동·승인 방식') + '<div>' + esc(it.approval) + '</div>';
-          html += sec('받는 데이터') + list(ins.map(fileLink));
-          html += sec('내보내는 데이터') + list(outs.map(fileLink));
+          // 루프 찾아가기: 속한 루프 그림 · 앞 단계 · 다음 단계(되돌림·다른 루프 표시)
+          const KIND_KO = { chain: '', back: '되돌림', cross: '다른 루프' };
+          const nbItem = (id, n) => stageLink(id) + (n.label || KIND_KO[n.kind] ? ' <small>(' + esc([KIND_KO[n.kind], n.label].filter(Boolean).join(' · ')) + ')</small>' : '');
+          let moreHtml = '';
+          moreHtml += sec('속한 루프') + '<div>' + (it.loopId ? '<span class="df-link" data-loop-view="' + esc(it.loopId) + '">🔁 ' + esc(it.loopLabel) + ' 그림으로 보기</span>' : '없음') + '</div>';
+          moreHtml += sec('앞 단계(들어오는 곳)') + list((it.prev || []).map((n) => nbItem(n.from, n)));
+          moreHtml += sec('다음 단계(나가는 곳)') + list((it.next || []).map((n) => nbItem(n.to, n)));
+          moreHtml += sec('누가 움직이나') + '<div>' + esc(it.modeText || it.mode) + '</div>';
+          moreHtml += sec('받는 데이터') + list(ins.map(fileLink));
+          moreHtml += sec('내보내는 데이터') + list(outs.map(fileLink));
           const own = DF.loopSteps.filter((x) => (x.stages || []).indexOf(it.id) >= 0);
           if (own.length) {
-            html += sec('매일 새벽 루프가 하는 이 단계 일 (마지막 실행 ' + esc((DF.loop || {}).ageText || '기록 없음') + ')')
+            moreHtml += sec('매일 새벽 루프가 하는 이 단계 일 (마지막 실행 ' + esc((DF.loop || {}).ageText || '기록 없음') + ')')
               + list(own.map((x) => (x.ok === false ? '🔴 ' : x.ok ? '🟢 ' : '⚪ ') + '<span class="df-link" data-df="' + x.nodeId + '">' + x.order + '. ' + esc(x.label) + '(' + esc(x.key) + ')</span>' + (x.ok === false ? ' — ' + esc(x.why) : '')))
               + '<div class="df-sub"><span class="df-link" data-loop-view="loop">⏰ 매일 자동 루프 그림으로 보기</span></div>';
           }
-          html += sec('정책·규칙 문서') + list(it.rules.map((r) => openLink(r.path, r.label) + ' <small>(' + esc(r.short || '') + ')</small>'));
+          moreHtml += sec('정책·규칙 문서') + list(it.rules.map((r) => openLink(r.path, r.label) + ' <small>(' + esc(r.short || '') + ')</small>'));
           if (it.sloganLinks && it.sloganLinks.length) {
-            html += sec('슬로건 연결 고리') + list(it.sloganLinks.map((x) => esc(x.line)
+            moreHtml += sec('슬로건 연결 고리') + list(it.sloganLinks.map((x) => formatReadableLineHtml(x.line)
               + ((x.refs || []).length ? '<div class="df-sub">' + x.refs.map((r) => openLink(r.path, r.label)).join(' · ') + '</div>' : '')));
           }
-          html += sec('점검 항목') + list(it.checks.map(esc));
-          if (it.notes.length) html += sec('반영된 결정') + list(it.notes.map((n) => esc(n.label) + (n.note ? '<div class="df-sub">' + esc(n.note) + '</div>' : '') + (n.wiringText ? '<div class="df-sub">반영 위치: ' + esc(n.wiringText) + '</div>' : '') + '<div class="df-sub">논의: ' + esc(n.discussionTitle || '') + '</div>'));
-          if (it.skills.length) html += sec('붙는 스킬') + list(it.skills.map((r) => openLink(r.path, r.label)));
-          html += sec('돌아가는 도구') + list(it.scripts.map((r) => openLink(r.path, r.label) + ' <small>(' + esc(r.short || '') + ')</small>'));
-          html += sec('관련 논의') + discList(it.related);
+          moreHtml += sec('점검 항목') + list(it.checks.map((c) => formatReadableLineHtml(c)));
+          if (it.notes.length) moreHtml += sec('반영된 결정') + list(it.notes.map((n) => formatReadableLineHtml(n.label) + (n.note ? '<div class="df-sub">' + formatReadableLineHtml(n.note) + '</div>' : '') + (n.wiringText ? '<div class="df-sub">연결된 위치: ' + esc(n.wiringText) + '</div>' : '') + '<div class="df-sub">논의: ' + esc(n.discussionTitle || '') + '</div>'));
+          if (it.skills.length) moreHtml += sec('붙는 스킬') + list(it.skills.map((r) => openLink(r.path, r.label)));
+          moreHtml += sec('돌아가는 도구') + list(it.scripts.map((r) => openLink(r.path, r.label) + ' <small>(' + esc(r.short || '') + ')</small>'));
+          moreHtml += sec('관련 논의') + discList(it.related);
+          html += '<details class="ui-more"><summary>자세히 보기 (데이터·규칙·도구·결정)</summary><div style="margin-top:6px;">' + moreHtml + '</div></details>';
           show(it.code + ' ' + it.title, html);
         } else {
           const outs = DF.files.filter((f) => it.outputs.includes(f.path));
@@ -5241,12 +5378,18 @@ ${mindmapBody}
         html += items.map((x, i) => {
           const go = x.target ? (x.target.indexOf('disc:') === 0 ? ' data-disc-open="' + esc(x.target.slice(5)) + '"' : ' data-df="' + esc(x.target) + '"') : '';
           const also = (x.also || []).map((c, i) => '<span class="df-link" data-df="' + esc((x.alsoTargets || [])[i] || '') + '">' + esc(c) + '</span>').join(', ');
-          return '<div class="todo-item ' + key + '"><div><b' + (go ? ' class="df-link"' + go : '') + '>' + esc(x.where) + '</b>' + (also ? ' <small>(+' + also + ')</small>' : '') + (x.who ? ' <small>[' + esc(x.who) + ']</small>' : '') + '</div>'
-            + '<div>' + esc(x.text) + '</div>'
-            + (x.files && x.files.length ? '<div class="df-sub">영향 받는 데이터: ' + esc(x.files.join(', ')) + '</div>' : '')
+          const srcHtml = renderSourceLinksHtml(x);
+          const extra = (x.files && x.files.length ? '<div class="df-sub">영향 받는 데이터: ' + esc(x.files.join(', ')) + '</div>' : '')
             + (x.fix && key !== 'recent' ? '<div class="df-sub">고칠 곳: ' + fixLinks(x.fix) + '</div>' : '')
             + (x.raw ? '<div class="df-raw">오류 원문: ' + esc(x.raw) + '</div>' : '')
-            + (x.key ? '<div style="margin-top:5px;"><button class="btn-light" data-todo-cmt="' + key + ':' + i + '">💬 코멘트' + (workComments(x).length ? ' ' + workComments(x).length + (workNeedsAnswer(x) ? ' · 답 필요' : '') : '') + '</button></div>' : '')
+            + srcHtml;
+          return '<div class="todo-item ' + key + '">'
+            + '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px;">'
+            + (x.who ? rolePillHtml(x.who) : '') + '<b' + (go ? ' class="df-link"' + go : '') + '>' + esc(x.where) + '</b>' + (also ? ' <small>(+' + also + ')</small>' : '')
+            + '</div>'
+            + '<div style="line-height:1.6;">' + formatReadableLineHtml(x.text) + '</div>'
+            + (extra ? '<details class="ui-more"><summary>자세히 보기 (원본·상세)</summary>' + extra + '</details>' : '')
+            + (x.key ? '<div style="margin-top:6px;"><button class="btn-light" data-todo-cmt="' + key + ':' + i + '">💬 코멘트' + (workComments(x).length ? ' ' + workComments(x).length + (workNeedsAnswer(x) ? ' · 답 필요' : '') : '') + '</button></div>' : '')
             + '</div>';
         }).join('');
         show(TODO_TITLES[key] + ' (' + items.length + ')', html);
@@ -5267,16 +5410,24 @@ ${mindmapBody}
       window.showMemoDetail = (idx) => {
         const m = MEMOS[idx];
         if (!m) return;
-        let html = '<div style="margin-bottom:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">'
+        const plainIdea = cleanMemoText(m.idea);
+        const firstLine = plainIdea.split(String.fromCharCode(10))[0].trim().slice(0, 140);
+        const srcHtml = renderSourceLinksHtml(m);
+        let html = '<div class="ui-summary-card">'
+          + '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:5px;">'
           + '<span class="f-badge ' + (m.pending ? 'warn' : 'ok') + '">' + (m.pending ? '⏳ 대기' : '✅ 완료/적용·버림') + '</span>'
           + '<span style="font-size:12px;color:#475569;">' + esc(m.date) + ' · ' + esc(m.who) + '</span>'
+          + '</div>'
+          + '<div>' + formatReadableLineHtml(firstLine) + '</div>'
           + '</div>';
-        html += sec('아이디어 전문') + '<div class="memo-full-box">' + esc(cleanMemoText(m.idea)) + '</div>';
-        html += sec('계기') + '<div class="memo-full-box">' + esc(m.trigger) + '</div>';
-        html += sec('상태 상세') + '<div class="memo-full-box">' + esc(cleanMemoText(m.status)) + '</div>';
+        html += '<details class="ui-more"><summary>자세히 보기 (전문·계기·상태)</summary>'
+          + sec('아이디어 전문') + '<div class="memo-full-box">' + formatReadableLineHtml(plainIdea) + '</div>'
+          + sec('계기') + '<div class="memo-full-box">' + formatReadableLineHtml(m.trigger) + '</div>'
+          + sec('상태 상세') + '<div class="memo-full-box">' + formatReadableLineHtml(cleanMemoText(m.status)) + '</div>'
+          + srcHtml
+          + '</details>';
         if (m.who === OWNER_NAME) html += ownerActHtml(m.ownerLock);
         html += commentSectionHtml(m);
-        html += '<div style="margin-top:10px;"><button class="btn-light" data-open="knowledge/idea-memo.md">📄 메모함 원본 파일 열기</button></div>';
         show('📝 ' + m.title, html);
         wireComments(m, {ideaKey: m.key});
         if (m.who === OWNER_NAME && !m.ownerLock) wireOwnerAct({path: '/api/workflow-map/owner-idea', base: {ideaKey: m.key}, reopen: 'pending', askDelete: '이 아이디어를 지울까요? 되돌릴 수 없습니다.', askEdit: '이 아이디어를 고칠까요?', fields: [['text', '아이디어', m.idea, true], ['trigger', '계기', m.trigger, false]]});
@@ -5460,19 +5611,25 @@ ${mindmapBody}
         if (!w) return;
         const kind = WORK_KINDS.find((k) => k[0] === w.kind) || ['', '📝', '메모'];
         const isOpen = w.status === 'open';
-        let html = '<div style="margin-bottom:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">'
+        const srcHtml = renderSourceLinksHtml(w, true);
+        let html = '<div class="ui-summary-card">'
+          + '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:5px;">'
           + '<span class="f-badge ' + (isOpen ? 'warn' : 'ok') + '">' + (isOpen ? '⏳ 열림' : '✅ 끝남') + '</span>'
+          + (w.route === 'decision' ? '<span class="ui-pill owner">대표님 결정</span>' : '<span class="ui-pill ai">' + esc(workRouteText(w)) + '</span>')
           + '<span style="font-size:12px;color:#475569;">' + esc(workDateText(w)) + (w.ai ? ' · ' + esc(w.ai) : '') + '</span>'
+          + '</div>'
+          + '<div style="font-weight:700;color:#0f172a;">' + formatReadableLineHtml(w.title) + '</div>'
+          + (w.checkOn ? sec('확인할 날짜') + '<div>' + esc(dueText(w)) + '</div>' : '')
+          + (workStageText(w) ? sec('걸린 단계') + '<div>' + (w.stageIds || []).map((id) => '<span class="df-link" data-df="S_' + esc(id) + '">' + esc(WORK_STAGE_CODES[id] || id) + '</span>').join(', ') + '</div>' : '')
           + '</div>';
-        html += sec('처리 길') + '<div>' + esc(workRouteFull(w)) + '</div>';
-        if (w.checkOn) html += sec('확인할 날짜') + '<div>' + esc(dueText(w)) + '</div>';
-        if (workStageText(w)) html += sec('걸린 단계') + '<div>' + esc(workStageText(w)) + '</div>';
-        html += sec('자세한 내용') + '<div class="memo-full-box">' + esc(w.detail || '(자세한 내용 없음)') + '</div>';
-        if (w.source) html += sec('어디서 나온 이야기') + '<div class="memo-full-box">' + esc(w.source) + '</div>';
-        if (!isOpen) html += sec('끝낸 근거 (' + esc(String(w.doneAt || '').slice(0, 10)) + ')') + '<div class="memo-full-box">' + esc(w.evidence || '') + '</div>';
+        let moreWork = sec('처리 길') + '<div>' + esc(workRouteFull(w)) + '</div>'
+          + sec('자세한 내용') + '<div class="memo-full-box">' + formatReadableLineHtml(w.detail || '(자세한 내용 없음)') + '</div>';
+        if (w.source) moreWork += sec('어디서 나온 이야기') + '<div class="memo-full-box">' + formatReadableLineHtml(w.source) + '</div>';
+        if (!isOpen) moreWork += sec('끝낸 근거 (' + esc(String(w.doneAt || '').slice(0, 10)) + ')') + '<div class="memo-full-box">' + formatReadableLineHtml(w.evidence || '') + '</div>';
+        moreWork += srcHtml;
+        html += '<details class="ui-more"><summary>자세히 보기 (내용·근거' + (srcHtml ? '·원본' : '') + ')</summary>' + moreWork + '</details>';
         if (w.createdBy === OWNER_NAME) html += ownerActHtml(w.ownerLock);
         html += commentSectionHtml(w);
-        html += '<div style="margin-top:10px;"><button class="btn-light" data-open="knowledge/work-memos.json">📄 메모장 원본 파일 열기</button></div>';
         show(kind[1] + ' ' + w.title, html);
         wireComments(w, {id: w.id});
         if (w.createdBy === OWNER_NAME && !w.ownerLock) wireOwnerAct({path: '/api/workflow-map/owner-bug', base: {id: w.id}, reopen: 'bug', askDelete: '이 버그 메모를 지울까요? 되돌릴 수 없습니다.', askEdit: '이 버그 메모를 고칠까요?', fields: [['title', '제목', w.title, false], ['detail', '자세한 내용', w.detail || '', true]]});
@@ -5515,9 +5672,9 @@ ${mindmapBody}
             + '<span>' + kindTag + '<span class="f-badge ' + (m.pending ? 'warn' : 'ok') + '">' + (m.pending ? '⏳ 대기' : '✅ 끝남') + '</span></span>'
             + '<span style="font-size:11.5px;color:#64748b;">' + esc(m.date) + ' · ' + esc(m.who) + '</span>'
             + '</div>'
-            + '<div style="font-weight:700;font-size:13px;color:#0f172a;margin-bottom:4px;">' + esc(m.title) + (workComments(m).length ? ' <span class="memo-badge">💬' + workComments(m).length + (workNeedsAnswer(m) ? ' 답 필요' : '') + '</span>' : '') + '</div>'
-            + '<div style="font-size:12px;color:#475569;line-height:1.5;">' + esc(preview) + '</div>'
-            + '<div style="font-size:11.5px;color:#0d9488;font-weight:600;margin-top:5px;">눌러서 아이디어 전문 보기 →</div>'
+            + '<div style="font-weight:700;font-size:13.5px;color:#0f172a;margin-bottom:5px;line-height:1.45;">' + formatReadableLineHtml(m.title) + (workComments(m).length ? ' <span class="memo-badge">💬' + workComments(m).length + (workNeedsAnswer(m) ? ' 답 필요' : '') + '</span>' : '') + '</div>'
+            + '<div style="font-size:12.5px;color:#475569;line-height:1.6;">' + formatReadableLineHtml(preview) + '</div>'
+            + '<div style="font-size:11.5px;color:#0d9488;font-weight:600;margin-top:6px;">눌러서 자세히 보기 →</div>'
             + '</div>';
         }
         const w = r.item;
@@ -5525,16 +5682,17 @@ ${mindmapBody}
         const plain = String(w.detail || '');
         const preview = plain.length > 110 ? plain.slice(0, 109) + '…' : plain;
         const ev = String(w.evidence || '');
+        const routePill = w.route === 'decision' ? '<span class="ui-pill owner">대표님 결정</span>' : '<span class="ui-pill ai">' + esc(workRouteFull(w)) + '</span>';
         return '<div class="memo-item work ' + esc(w.kind) + (isOpen ? '' : ' done') + '" data-work-memo="' + r.idx + '">'
           + '<div style="display:flex;justify-content:space-between;gap:6px;align-items:center;margin-bottom:4px;">'
           + '<span>' + kindTag + '<span class="f-badge ' + (isOpen ? 'warn' : 'ok') + '">' + (isOpen ? '⏳ 열림' : '✅ 끝남') + (workStageText(w) ? ' · ' + esc(workStageText(w)) : '') + '</span></span>'
           + '<span style="font-size:11.5px;color:#64748b;">' + esc(workDateText(w)) + '</span>'
           + '</div>'
-          + '<div style="font-size:11.5px;color:#475569;margin-bottom:3px;">' + esc(workRouteFull(w)) + (dueText(w) ? ' · <span style="' + (dueState(w) === 'over' ? 'color:#b91c1c;font-weight:700;' : dueState(w) === 'today' ? 'color:#b45309;font-weight:700;' : '') + '">' + esc(dueText(w)) + '</span>' : '') + '</div>'
-          + '<div style="font-weight:700;font-size:13px;color:#0f172a;margin-bottom:4px;">' + esc(w.title) + (workComments(w).length ? ' <span class="memo-badge">💬' + workComments(w).length + (workNeedsAnswer(w) ? ' 답 필요' : '') + '</span>' : '') + '</div>'
-          + (preview ? '<div style="font-size:12px;color:#475569;line-height:1.5;">' + esc(preview) + '</div>' : '')
-          + (isOpen ? '' : '<div style="font-size:12px;color:#166534;line-height:1.5;margin-top:4px;">근거: ' + esc(ev.length > 110 ? ev.slice(0, 109) + '…' : ev) + '</div>')
-          + '<div style="font-size:11.5px;color:#0d9488;font-weight:600;margin-top:5px;">눌러서 자세히 보기 →</div>'
+          + '<div style="font-size:11.5px;color:#475569;margin-bottom:4px;">' + routePill + (dueText(w) ? ' · <span style="' + (dueState(w) === 'over' ? 'color:#b91c1c;font-weight:700;' : dueState(w) === 'today' ? 'color:#b45309;font-weight:700;' : '') + '">' + esc(dueText(w)) + '</span>' : '') + '</div>'
+          + '<div style="font-weight:700;font-size:13.5px;color:#0f172a;margin-bottom:5px;line-height:1.45;">' + formatReadableLineHtml(w.title) + (workComments(w).length ? ' <span class="memo-badge">💬' + workComments(w).length + (workNeedsAnswer(w) ? ' 답 필요' : '') + '</span>' : '') + '</div>'
+          + (preview ? '<div style="font-size:12.5px;color:#475569;line-height:1.6;">' + formatReadableLineHtml(preview) + '</div>' : '')
+          + (isOpen ? '' : '<div style="font-size:12px;color:#166534;line-height:1.55;margin-top:4px;"><span class="ui-pill changed">근거</span> ' + formatReadableLineHtml(ev.length > 110 ? ev.slice(0, 109) + '…' : ev) + '</div>')
+          + '<div style="font-size:11.5px;color:#0d9488;font-weight:600;margin-top:6px;">눌러서 자세히 보기 →</div>'
           + '</div>';
       };
       const memoListHtml = (rows) => {

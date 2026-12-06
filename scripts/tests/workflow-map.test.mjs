@@ -25,6 +25,9 @@ import {
   charterSloganLinksByStage,
   checkCharter,
   collectAppliedDiscussionUpdates,
+  easyUiText,
+  extractSourceLinks,
+  formatReadableLineHtml,
   collectKnownPaths,
   evaluateWorkflowState,
   explainError,
@@ -951,4 +954,31 @@ test('checkCharter·charterSloganLinksByStage: 슬로건 연결 고리를 검증
   const viewer = renderViewerHtml(state);
   assert.match(viewer, /슬로건 연결 고리/);
   assert.match(viewer, /명작의 맛 흡수 = 디자인 재료 서랍/);
+});
+
+test('easyUiText · extractSourceLinks · formatReadableLineHtml: 쉬운 말, 조건부 원본 링크, 역할 배지·숫자 강조(idea-2026-12-06-c60cb4580e·549c222122)', () => {
+  assert.equal(easyUiText('렌더 관문의 지도 지문·폴백'), '영상 만들기 전 검사의 변경 확인값·대체 방식');
+
+  // 덩어리 파일(work-memos.json, idea-memo.md)은 빼고, 연결된 개별 파일·논의가 없으면 빈 배열
+  assert.deepEqual(extractSourceLinks({title: '단순 아이디어', idea: '내용만 있음', source: 'knowledge/idea-memo.md'}), []);
+  const linked = extractSourceLinks(
+    {detail: 'scripts/workflow-map.mjs 수정과 2026-12-06-plan-design-reference-drawer 참고', source: 'knowledge/work-memos.json'},
+    {discussionIds: ['2026-12-06-plan-design-reference-drawer'], stageCodes: {Y2: 'Y2'}},
+  );
+  assert.ok(linked.some((x) => x.kind === 'file' && x.target === 'scripts/workflow-map.mjs'));
+  assert.ok(linked.some((x) => x.kind === 'disc' && x.target === '2026-12-06-plan-design-reference-drawer'));
+  assert.ok(!linked.some((x) => x.target === 'knowledge/work-memos.json'));
+
+  const html = formatReadableLineHtml('바뀐 것: 총 23개 단계와 <script> 렌더 관문 정리');
+  assert.match(html, /class="ui-pill changed">바뀐 것<\/span>/);
+  assert.match(html, /<strong class="ui-num">23개<\/strong>/);
+  assert.match(html, /&lt;script&gt;/);
+  assert.match(html, /영상 만들기 전 검사/);
+
+  const state = evaluateWorkflowState({now: new Date('2026-12-06T03:00:00Z'), existingPaths: allDeclaredPaths()});
+  const viewer = renderViewerHtml(state);
+  assert.ok(viewer.includes('ui-more'));
+  assert.ok(viewer.includes('renderSourceLinksHtml'));
+  assert.ok(!viewer.includes('메모함 원본 파일 열기'));
+  assert.ok(!viewer.includes('메모장 원본 파일 열기'));
 });

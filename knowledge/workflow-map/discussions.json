@@ -1,5 +1,99 @@
 [
   {
+    "id": "2026-12-06-chat-viewer-readability-and-source-links",
+    "date": "2026-12-06",
+    "status": "applied",
+    "source": "chat",
+    "title": "대화 결정: 적정선 점검 규칙 + 지도 화면 6곳 2단 접기·역할 배지·쉬운 말·조건부 원본 링크 개편",
+    "summary": "AGENTS.md 0번 9항에 아이디어 실행 전 적정선 점검 규칙을 넣고, 기존 데이터·기능은 유지한 채 연결 지도 화면 6곳(안전선 판·지금 할 일·메모함 4종·논의 과정·단계 카드 보드·상세 서랍)에 2단 자세히 보기 접기, 역할 배지·숫자 강조, 쉬운 말 치환, 조건부 원본 링크(덩어리 파일 제외)를 적용했다.",
+    "why": "12/06 대표님 새 아이디어 3건(idea-2026-12-06-52da69acce, c60cb4580e, 549c222122): 줄글이 뭉쳐 한눈에 판단하기 어렵고, 단순 메모에도 덩어리 파일 버튼이 떠서 화면이 지저분해지는 문제를 해소한다.",
+    "currentAndGaps": [
+      "전: 상세 설명과 긴 목록이 한꺼번에 펼쳐지고, 모든 메모 상세 끝에 work-memos.json / idea-memo.md 버튼이 무조건 떴다."
+    ],
+    "proposal": [
+      "AGENTS.md 적정선 점검 규칙 1줄 + workflow-map.mjs 공용 표시 헬퍼 3개(easyUiText, extractSourceLinks, formatReadableLineHtml)로 6곳 화면 표시만 개편"
+    ],
+    "tradeoffs": [
+      "원본 JSON·API·ai-summary.md·기존 클릭/코멘트 기능은 건드리지 않았다."
+    ],
+    "relatedFiles": [
+      {
+        "path": "AGENTS.md",
+        "label": "공통 운영 지도"
+      },
+      {
+        "path": "scripts/workflow-map.mjs",
+        "label": "지도 화면 생성기"
+      }
+    ],
+    "comments": {},
+    "appliedItems": {
+      "idea-fit-check-rule": {
+        "state": "active",
+        "note": "AGENTS.md 0번 9항에 아이디어 실행 전 의도·적정선 점검 규칙 추가",
+        "check": {
+          "deterministic": false,
+          "why": "아이디어 세부 방법이 과잉 구축인지 적정선인지 판단하는 것은 맥락과 균형의 문제라 기계가 가릴 수 없고, 공통 규칙 문서(AGENTS.md)에 두어 AI가 코멘트로 먼저 1줄 제안한 뒤 적용한다."
+        },
+        "wiredIn": [
+          {
+            "path": "AGENTS.md",
+            "has": "아이디어 카드 실행 전 의도·적정선 점검"
+          }
+        ],
+        "verify": {
+          "evidence": "npm run wiki:lint 통과(AGENTS.md 96/190줄·20,808B) 및 같은 날 새 아이디어 2건에 적정선 코멘트 선행 적용"
+        }
+      },
+      "viewer-readability-and-source-links": {
+        "state": "active",
+        "note": "지도 6곳 2단 자세히 보기 접기·역할 배지·숫자 강조·쉬운 말·조건부 원본 링크",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/workflow-map.test.mjs",
+              "has": "easyUiText · extractSourceLinks · formatReadableLineHtml"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/workflow-map.mjs",
+            "has": "export function extractSourceLinks"
+          },
+          {
+            "path": "scripts/workflow-map.mjs",
+            "has": "export function formatReadableLineHtml"
+          }
+        ],
+        "verify": {
+          "evidence": "npm run workflow-map 23단계 ok, workflow-map.test.mjs·workflow-charter.test.mjs 통과, 브라우저 실화면 확인"
+        }
+      }
+    },
+    "linkItems": [
+      {
+        "id": "idea-fit-check-rule",
+        "label": "① 아이디어 실행 전 적정선 점검 규칙(AGENTS.md)"
+      },
+      {
+        "id": "viewer-readability-and-source-links",
+        "label": "② 지도 6곳 가독성·조건부 원본 링크 개편"
+      }
+    ],
+    "suggestedLinks": [
+      {
+        "itemId": "idea-fit-check-rule",
+        "stageId": "S_REVIEW"
+      },
+      {
+        "itemId": "viewer-readability-and-source-links",
+        "stageId": "S_REVIEW"
+      }
+    ]
+  },
+  {
     "id": "2026-12-06-chat-dual-verdict-table",
     "date": "2026-12-06",
     "status": "applied",

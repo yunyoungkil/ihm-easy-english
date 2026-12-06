@@ -4,8 +4,10 @@
 // 다음 대화 시작 때(받기 뒤) 다시 올린다. 남은 기록은 .git 안에 둔다(PC마다 따로, 절대 커밋되지 않음).
 import {execFile} from 'node:child_process';
 import {existsSync, readFileSync, writeFileSync} from 'node:fs';
+import {hostname} from 'node:os';
 import {join} from 'node:path';
 import {promisify} from 'node:util';
+import {activityFileRel} from './pc-activity.mjs';
 
 const execFileAsync = promisify(execFile);
 const GIT_TIMEOUT_MS = 2 * 60 * 1000; // allow-literal: 커밋 전 검사·푸시 한 번 상한 2분
@@ -17,6 +19,20 @@ export const OWNER_WRITE_FILES = Object.freeze([
   'knowledge/work-memos.json',
   'knowledge/idea-memo.md',
 ]);
+
+/**
+ * 이 PC가 스스로 쓰는 기록(2026-12-06 PC 맥락 잇기 ④·⑤): 한 일 기록·PC 준비 상태. PC마다 자기 파일에만 써서 두 PC가 부딪히지 않고,
+ * 대표님 글과 같은 길로 올라간다.
+ */
+export const pcOwnFiles = (pc = hostname()) => [activityFileRel(pc), activityFileRel(pc).replace(/[.]jsonl$/, '.setup.json')];
+/** 자동으로 올리는 파일 전부 */
+export const autoPushFiles = (pc = hostname()) => [...OWNER_WRITE_FILES, ...pcOwnFiles(pc)];
+
+/** 이 PC 기록 파일이 아직 안 올라갔나(바뀌었거나 처음 생김). 대화 시작 때 받은 뒤 올릴지 정한다. 실패하면 false. */
+export async function pcOwnFilesDirty(projectDir, {git = defaultGit, pc = hostname()} = {}) {
+  const r = await git(['-c', 'core.quotepath=false', 'status', '--porcelain', '--untracked-files=all', '--', ...pcOwnFiles(pc)], projectDir);
+  return r.code === 0 && r.out.trim() !== '';
+}
 
 export const PENDING_FILE = 'owner-writes-pending.json';
 export const pendingPath = (projectDir) => join(projectDir, '.git', PENDING_FILE);
@@ -55,8 +71,9 @@ function writePending(projectDir, items, lastError) {
  * entry: {kind: '논의 코멘트'|'메모 코멘트'|'아이디어'|'버그', file} — 실패하면 남은 기록에 쌓인다.
  * 반환: {ok:true, pushed:boolean, committed:boolean} | {ok:false, stage:'commit'|'push', error}
  */
-export async function pushOwnerWrites({projectDir, entry = null, now = new Date(), git = defaultGit} = {}) {
+export async function pushOwnerWrites({projectDir, entry = null, now = new Date(), git = defaultGit, pc = hostname()} = {}) {
   const run = (...args) => git(args, projectDir);
+  const files = autoPushFiles(pc);
   const before = readOwnerWritesPending(projectDir).items;
   const items = entry ? [...before, {...entry, at: now.toISOString()}] : before;
 
@@ -66,13 +83,17 @@ export async function pushOwnerWrites({projectDir, entry = null, now = new Date(
   }
 
   // 바뀐 대표님 파일만(다른 파일은 손대지 않는다). 경로를 주고 커밋하면 그 파일만 담기고 다른 담김은 그대로 남는다.
-  const status = await run('-c', 'core.quotepath=false', 'status', '--porcelain', '--', ...OWNER_WRITE_FILES);
-  const changed = status.out.split(/\r?\n/).map((l) => l.slice(3).trim()).filter((f) => OWNER_WRITE_FILES.includes(f));
+  const status = await run('-c', 'core.quotepath=false', 'status', '--porcelain', '--untracked-files=all', '--', ...files);
+  const changed = status.out.split(/\r?\n/).map((l) => l.slice(3).trim()).filter((f) => files.includes(f));
   let committed = false;
   if (changed.length) {
     const label = entry?.kind || '대표님 글';
-    const msg = `대표님 글 자동 올림: ${label} (${changed.map((f) => f.split('/').pop()).join(', ')})`;
-    const c = await run('commit', '-m', msg, '--', ...changed);
+    const ownerChanged = changed.some((f) => OWNER_WRITE_FILES.includes(f));
+    const msg = ownerChanged
+      ? `대표님 글 자동 올림: ${label} (${changed.map((f) => f.split('/').pop()).join(', ')})`
+      : `PC 기록 자동 올림: ${label === '대표님 글' ? '한 일·준비 상태' : label} (${changed.map((f) => f.split('/').pop()).join(', ')})`;
+    const added = await run('add', '--', ...changed); // 처음 생긴 PC 기록 파일은 담아야 경로 커밋이 된다
+    const c = added.code !== 0 ? added : await run('commit', '-m', msg, '--', ...changed);
     if (c.code !== 0) {
       writePending(projectDir, items, `커밋 실패: ${c.out}`);
       return {ok: false, stage: 'commit', error: c.out};

@@ -5,6 +5,8 @@
 // 2026-12-04 개편: 대표님은 한눈에(고장·대표님 확인·점검·정리·최근 결정), AI는 진입점 한 장으로 원인·고칠 곳·정책을 찾는다.
 
 import {ownerWritesPendingLine, readOwnerWritesPending} from './owner-write-push.mjs';
+import {activitiesByStage, collectActivities, kstShort, renderActivityHtml, renderActivitySummary} from './pc-activity.mjs';
+import {loadPcSetup, readSetupStatuses, renderSetupHtml, renderSetupSummary} from './pc-setup.mjs';
 import {createHash} from 'node:crypto';
 import {existsSync, mkdirSync, readdirSync, readFileSync, statSync, utimesSync, writeFileSync} from 'node:fs';
 import {basename, dirname, join, relative, resolve} from 'node:path';
@@ -1097,6 +1099,9 @@ const VALID_STAGE_IDS = new Set(WORKFLOW_STAGES.map((s) => s.id));
 // ---- 지도 맨 위 판: 슬로건·원칙·고정 안전선 대장(논의 2026-12-05-stage-body-follows-decisions 4-1·4-2, 2026-12-06) ----
 // 원문은 각 원본 문서(AGENTS.md 등)가 갖고, 대장은 이름·핵심 1줄·지키는 단계·검사 코드(또는 사람 판단 이유)만 잇는다.
 // 붙은 곳({path, has})이 실제로 있는지 매번 확인해서, 원본 문구가 바뀌거나 검사 코드가 사라지면 맨 위 '고칠 것'에 뜬다.
+/** 지도에 보이는 '최근 한 일' 기간(시간) */
+export const ACTIVITY_HOURS = 48; // allow-literal: 이틀이면 두 PC를 오간 흐름이 보인다
+
 export const CHARTER_REL = 'knowledge/workflow-map/charter.json';
 export const CHARTER_KIND_INFO = Object.freeze({
   code: {icon: '✅', label: '검사 코드'},
@@ -1846,6 +1851,10 @@ export async function scanWorkflowState(projectDir, {now = new Date()} = {}) {
   evaluated.ownerWritesPending = readOwnerWritesPending(projectDir); // 안 올린 대표님 글(2026-12-06, PC마다 따로)
   evaluated.charter = readJsonSafe(join(projectDir, ...CHARTER_REL.split('/')), null); // 지도 맨 위 판 대장(2026-12-06)
   evaluated.charterCheck = checkCharter(evaluated.charter, (p) => readTextSafe(join(projectDir, p)));
+  // 최근 한 일(PC별, 2026-12-06 PC 맥락 잇기 ④): 커밋 끝 'PC: 이름'·조사탭 쌓기 기록·knowledge/activity/<PC>.jsonl
+  evaluated.activities = collectActivities(projectDir, {sinceIso: new Date(nowDate.getTime() - ACTIVITY_HOURS * 3600 * 1000).toISOString(), stages: WORKFLOW_STAGES}); // allow-literal: 시간 → 밀리초
+  evaluated.pcSetupItems = loadPcSetup(projectDir); // PC마다 할 일(⑤)
+  evaluated.pcSetupStatuses = readSetupStatuses(projectDir);
   return evaluated;
 }
 
@@ -2412,6 +2421,7 @@ export function renderCharterSummary(charter, check) {
 export function renderAiSummary(state) {
   const model = buildDataFlowModel(state);
   const charterByStage = charterLinesByStage(state.charterCheck);
+  const actByStage = activitiesByStage(state.activities);
   const fix = buildFixList(state, model);
   const stageById = new Map(model.stages.map((s) => [s.id, s]));
   const fileByPath = new Map(model.files.map((f) => [f.path, f]));
@@ -2429,6 +2439,8 @@ export function renderAiSummary(state) {
     `> 결정적 검사: 검사 코드 확인 ${state.decisionWiring?.checks?.code ?? 0} · 판단 항목 ${state.decisionWiring?.checks?.judgment ?? 0} · ❌ 검사 없음 ${state.decisionWiring?.checks?.missing?.length ?? 0} (${DECISION_CHECK_SINCE} 이후 결정은 항목마다 check = {deterministic: true, by: [{path, has}]} 또는 {deterministic: false, why}. 결정적이면 시험·검사 코드까지 만들어야 반영 완료)`,
     '',
     ...renderCharterSummary(state.charter, state.charterCheck),
+    ...renderActivitySummary(state.activities, {hours: ACTIVITY_HOURS, codeOf: (id) => stageById.get(id)?.code || id}),
+    ...renderSetupSummary(state.pcSetupStatuses, state.pcSetupItems),
     '## 지금 고칠 곳',
     '',
   ];
@@ -2534,6 +2546,8 @@ export function renderAiSummary(state) {
     if (s.rules.length) lines.push(`- 정책·규칙: ${s.rules.map((x) => `${x.label}(${code(x.path)})`).join(', ')}`);
     const guards = charterByStage.get(s.id) || [];
     if (guards.length) lines.push(`- 지키는 안전선: ${guards.map((l) => `${l.n} ${l.name} ${CHARTER_KIND_INFO[l.kind].icon}`).join(' · ')} (맨 위 "지키는 것" 참고)`);
+    const acts = actByStage.get(s.id) || [];
+    if (acts.length) lines.push(`- 최근 한 일(${ACTIVITY_HOURS}시간 ${acts.length}건): ${acts.slice(0, 2).map((a) => `${kstShort(a.at)} ${a.pc || 'PC 기록 없음'} ${a.kind}: ${a.text}`).join(' / ')}`); // allow-literal: 단계마다 2줄
     if (s.checks.length) lines.push(`- 점검 항목: ${s.checks.join(' / ')}`);
     // 반영된 결정은 논의별로 묶어 제목을 한 번만 쓴다(토큰 절약)
     const noteGroups = new Map();
@@ -3542,6 +3556,14 @@ ${mm}
     .df-pill.waiting { background: #f5f3ff; border-color: #c4b5fd; }
     .charter-board { width: 100%; font-size: 12.5px; color: #1f2937; background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 4px 10px; box-sizing: border-box; }
     .charter-board > summary { cursor: pointer; font-weight: 700; color: #78350f; }
+    .activity-board { width: 100%; font-size: 12.5px; color: #1f2937; background: #f0f9ff; border: 1px solid #7dd3fc; border-radius: 8px; padding: 4px 10px; box-sizing: border-box; }
+    .activity-board > summary { cursor: pointer; font-weight: 700; color: #075985; }
+    .activity-board ul { max-height: 40vh; overflow: auto; margin: 6px 0; padding-left: 18px; line-height: 1.5; }
+    .activity-board .act-pc { color: #0369a1; font-weight: 600; }
+    .activity-board .act-stage { background: #e0f2fe; border-radius: 4px; padding: 0 4px; }
+    .pc-setup-table { border-collapse: collapse; margin: 6px 0; }
+    .pc-setup-table th, .pc-setup-table td { border: 1px solid #bae6fd; padding: 2px 8px; text-align: center; }
+    .pc-setup-table td:first-child { text-align: left; }
     .charter-board .cb-body { max-height: 55vh; overflow: auto; padding: 6px 0; line-height: 1.55; }
     .charter-board .cb-slogan { margin: 4px 0; }
     .charter-board .cb-draft { color: #b45309; font-weight: 700; }
@@ -3736,6 +3758,8 @@ ${mm}
       <span class="badge">그림: 휠=확대·축소 · 끌기=이동 · 두 번 누르기=처음 보기로</span>
     </div>
     ${renderCharterBoardHtml(state.charter, state.charterCheck)}
+    ${renderActivityHtml(state.activities, {hours: ACTIVITY_HOURS, codeOf: (id) => WORKFLOW_STAGES.find((x) => x.id === id)?.code || id})}
+    ${renderSetupHtml(state.pcSetupStatuses, state.pcSetupItems)}
     <div class="todo-strip">
       <span class="todo-title">지금 할 일</span>
       ${todoChip('broken', '🔴', '고칠 것(AI)')}

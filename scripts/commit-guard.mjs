@@ -11,10 +11,11 @@
 // 규칙 글(AGENTS.md)만으로는 막지 못해서, 커밋 자체를 막는다.
 
 import {execFileSync, execFile, spawn} from 'node:child_process';
-import {readFileSync} from 'node:fs';
+import {readFileSync, writeFileSync} from 'node:fs';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {auditGovernance} from './lint-knowledge.mjs';
+import {addPcTrailer} from './pc-activity.mjs';
 
 const projectDir = dirname(dirname(fileURLToPath(import.meta.url)));
 
@@ -335,7 +336,11 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   if (mode === '--pre-commit') {
     process.exit(report('커밋 전 검사', await preCommit()));
   } else if (mode === '--commit-msg') {
-    process.exit(report('커밋 메시지 검사', checkCommitMessage(readFileSync(msgFile, 'utf8'))));
+    const message = readFileSync(msgFile, 'utf8');
+    const code = report('커밋 메시지 검사', checkCommitMessage(message));
+    // 통과한 커밋에는 끝에 "PC: 컴퓨터 이름"을 붙인다(2026-12-06 PC 맥락 잇기 ④): 다른 PC의 브리핑·지도가 누가 한 일인지 안다.
+    if (code === 0) { try { writeFileSync(msgFile, addPcTrailer(message), 'utf8'); } catch { /* 못 붙여도 커밋은 막지 않는다 */ } }
+    process.exit(code);
   } else {
     console.error('사용법: node scripts/commit-guard.mjs --pre-commit | --commit-msg <파일>');
     process.exit(2);

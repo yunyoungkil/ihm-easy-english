@@ -1,0 +1,53 @@
+{
+  "about": "PC마다 할 일 목록(2026-12-06 PC 맥락 잇기 ⑤, 논의 2026-12-06-plan-pc-context-relay). 대화를 시작할 때마다 scripts/pc-setup.mjs가 이 PC에서 항목마다 확인한다. auto=true(되돌리기 쉬운 것)는 없으면 바로 하고 한 줄로 알리고, auto=false(설치·로그인)는 브리핑 할 일로 띄운다. PC별 상태는 knowledge/activity/<PC>.setup.json에 남아 지도 '최근 한 일' 판과 요약 'PC별 준비 상태'에 보인다. 새 도구에 'PC마다 한 번'이라고 쓰면 여기 sources에도 그 파일을 올려야 시험이 통과한다(scripts/tests/pc-setup.test.mjs).",
+  "items": [
+    {
+      "id": "git-hooks",
+      "name": "커밋 전 검사 켜기",
+      "why": "커밋 전·커밋 메시지 검사(.githooks)는 PC마다 git 설정이라 받기만으로는 안 켜진다. 커밋 끝 'PC: 이름'도 여기서 붙는다.",
+      "check": {"type": "git-config", "key": "core.hooksPath", "value": ".githooks"},
+      "auto": true,
+      "fix": {"cmd": "git", "args": ["config", "core.hooksPath", ".githooks"]},
+      "how": "git config core.hooksPath .githooks",
+      "sources": ["scripts/ensure-git-hooks.mjs"]
+    },
+    {
+      "id": "desktop-icon",
+      "name": "바탕화면 대시보드 아이콘",
+      "why": "아이콘 하나로 서버 켜기·검사·대시보드 열기(12/06 대표님 요청). 다른 PC가 만들어도 이 PC 바탕화면에는 없다.",
+      "check": {"type": "desktop-file", "name": "이해하면 쉬운영어 대시보드.lnk"},
+      "auto": true,
+      "fix": {"cmd": "powershell", "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "scripts/make-desktop-icon.ps1"]},
+      "how": "npm run desktop-icon",
+      "sources": ["scripts/make-desktop-icon.ps1", "scripts/open-dashboard.mjs"]
+    },
+    {
+      "id": "ffmpeg",
+      "name": "영상 편집 도구(ffmpeg)",
+      "why": "영상 제작·디자인 서랍 장면 그림·움직임 구간 따기에 쓴다.",
+      "check": {"type": "command", "cmd": "ffmpeg", "args": ["-version"]},
+      "auto": false,
+      "how": "winget install Gyan.FFmpeg (설치 뒤 새 터미널)",
+      "sources": ["scripts/design-drawer.mjs"]
+    },
+    {
+      "id": "yt-dlp",
+      "name": "영상 받기 도구(yt-dlp)",
+      "why": "디자인 서랍에 링크로 영상을 넣을 때 로그인 없이 받는다.",
+      "check": {"type": "command", "cmd": "yt-dlp", "args": ["--version"]},
+      "auto": false,
+      "how": "python -m pip install --user yt-dlp",
+      "sources": ["scripts/design-drawer.mjs"]
+    },
+    {
+      "id": "scenedetect",
+      "name": "장면 찾기 도구(PySceneDetect)",
+      "why": "디자인 서랍이 장면 전환을 찾는다. 없으면 영상 편집 도구로 대신 찾지만 덜 정확하다.",
+      "check": {"type": "command", "cmd": "python", "args": ["-m", "scenedetect", "version"]},
+      "auto": false,
+      "optional": true,
+      "how": "python -m pip install --user \"scenedetect[opencv]\"",
+      "sources": ["scripts/design-drawer.mjs"]
+    }
+  ]
+}

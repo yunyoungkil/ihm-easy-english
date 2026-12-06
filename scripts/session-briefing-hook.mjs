@@ -28,10 +28,13 @@ import {loadPending, pendingBriefingLine} from './hub-pending.mjs';
 import {auditGovernance, wikiHealthLine} from './lint-knowledge.mjs';
 import {startBackgroundSync} from './pc-sync.mjs';
 import {startNaverAutoInBackground} from './pillar1-keywords.mjs';
-import {ownerWritesPendingLine, pushOwnerWrites, readOwnerWritesPending} from './owner-write-push.mjs';
+import {ownerWritesPendingLine, pcOwnFilesDirty, pushOwnerWrites, readOwnerWritesPending} from './owner-write-push.mjs';
+import {collectActivities, markSeen, readLastSeen, renderOtherPcLines} from './pc-activity.mjs';
+import {renderSetupBriefing, runPcSetup, saveSetupStatus} from './pc-setup.mjs';
 import {describeResult, redrawWorkflowMap, safePull} from './safe-pull.mjs';
 import {setupAutomationChrome} from './setup-automation-chrome.mjs';
 import {loadWorkMemos, renderWorkMemoSection} from './work-memo.mjs';
+import {WORKFLOW_STAGES} from './workflow-map.mjs';
 
 const projectDir = dirname(dirname(fileURLToPath(import.meta.url)));
 
@@ -62,6 +65,17 @@ ensureGitHooks();
 
 // 대화 시작 때 원격 최신을 안전하게 받는다(2026-11-27): 담당 PC가 올린 자동 데이터 파일이 이 PC의 미커밋 변경과 부딪히면 백업 후 원격 것으로 맞춘다.
 // 실패해도 대화 시작은 막지 않는다. 알릴 만한 일(실패·부딪힘)이 있을 때만 브리핑 맨 앞에 한 줄 붙인다.
+// PC마다 할 일(2026-12-06 PC 맥락 잇기 ⑤): 받기 전에 이 PC 상태를 확인하고 되돌리기 쉬운 것은 바로 한다. 상태 파일은 이 PC만 쓰므로 받기와 부딪히지 않고, 아래에서 함께 올라간다.
+let setupNote = '';
+if (process.env.BRIEFING_NO_SYNC !== '1') {
+  try {
+    const setup = await runPcSetup({projectDir});
+    saveSetupStatus(projectDir, setup);
+    setupNote = renderSetupBriefing(setup);
+  } catch {
+    setupNote = '';
+  }
+}
 let pullNote = '';
 if (process.env.BRIEFING_NO_SYNC !== '1') {
   try {
@@ -70,7 +84,7 @@ if (process.env.BRIEFING_NO_SYNC !== '1') {
     if (pulled.map === undefined) await redrawWorkflowMap(projectDir); // 받기가 막혀도 지금 상태로는 그린다
     if (pulled.ok === false || pulled.skipped === undefined && (pulled.restored.length > 0 || pulled.conflictsNonData.length > 0)) pullNote = `[git 받기] ${describeResult(pulled)}`;
     // 지난번에 못 올린 대표님 글(지도·메모함)은 받은 뒤 바로 올린다(2026-12-06 대표님: 두 PC 지도가 같아야 한다).
-    if (pulled.ok !== false && readOwnerWritesPending(projectDir).count > 0) {
+    if (pulled.ok !== false && (readOwnerWritesPending(projectDir).count > 0 || await pcOwnFilesDirty(projectDir))) {
       const sent = await pushOwnerWrites({projectDir});
       await redrawWorkflowMap(projectDir);
       const left = ownerWritesPendingLine(readOwnerWritesPending(projectDir));
@@ -110,6 +124,24 @@ const withPendingLine = (text) => {
 const withPullNote = (text) => (pullNote ? `${pullNote}
 ${text}` : text);
 
+// 다른 PC가 한 일(2026-12-06 PC 맥락 잇기 ④): 이 PC의 마지막 대화 이후 다른 PC의 커밋·조사탭 쌓기·업로드 등을 몇 줄로.
+// 같은 날 두 번째 대화에도 보인다. 처음 쓰는 PC는 최근 24시간을 본다. 읽기에 실패해도 대화 시작은 막지 않는다.
+let otherPcNote = '';
+try {
+  const lastSeen = readLastSeen(projectDir);
+  const sinceIso = lastSeen || new Date(Date.now() - 24 * 3600 * 1000).toISOString(); // allow-literal: 첫 대화는 최근 하루
+  const codeOf = (id) => WORKFLOW_STAGES.find((s) => s.id === id)?.code || id;
+  otherPcNote = [renderOtherPcLines(collectActivities(projectDir, {sinceIso, stages: WORKFLOW_STAGES}), {sinceIso: lastSeen, codeOf}), setupNote].filter(Boolean).join('\n');
+  if (process.env.BRIEFING_NO_SYNC !== '1') markSeen(projectDir);
+} catch {
+  otherPcNote = '';
+}
+const withOtherPc = (text) => {
+  if (!otherPcNote) return text;
+  const firstBreak = text.indexOf('\n');
+  return firstBreak < 0 ? `${text}\n${otherPcNote}` : `${text.slice(0, firstBreak)}\n${otherPcNote}${text.slice(firstBreak)}`;
+};
+
 // 다른 PC가 만든 그림·영상·음성과 대화 사본을 구글 드라이브에서 받고 이 PC 것을 올린다(2026-11-24 사용자).
 // 같은 날 이어 가는 대화에도 매번 돈다. 뒤에서 돌아 대화 시작을 막지 않는다. 테스트(BRIEFING_NO_SYNC)에서는 끈다.
 if (process.env.BRIEFING_NO_SYNC !== '1') startBackgroundSync(projectDir);
@@ -129,7 +161,7 @@ if (checkDaily) {
       lastBriefingAt: state?.lastBriefingAt,
       handoffNote: handoffLine(latestHandoff(projectDir)),
     });
-    process.stdout.write(`${renderSessionStartOutput(withPullNote(withPendingLine(withWorkMemos(continuation))))}\n`);
+    process.stdout.write(`${renderSessionStartOutput(withPullNote(withOtherPc(withPendingLine(withWorkMemos(continuation)))))}\n`);
     process.exit(0);
   }
   // 여기까지 왔으면 오늘 첫 대화다(브리핑 기록은 끝에서 남긴다). 점검·동기화와 나란히 네이버 자동 수집을 뒤에서 띄운다(기다리지 않음, 2026-12-05).
@@ -167,4 +199,4 @@ if (check?.briefing) {
 if (!skipSync || Boolean(process.env.BRIEFING_STATE_FILE)) {
   await recordBriefingDone({statePath});
 }
-process.stdout.write(`${renderSessionStartOutput(withPullNote(withPendingLine(withWorkMemos(buildBriefingContext(check, nextActions, handoffLine(latestHandoff(projectDir)))))))}\n`);
+process.stdout.write(`${renderSessionStartOutput(withPullNote(withOtherPc(withPendingLine(withWorkMemos(buildBriefingContext(check, nextActions, handoffLine(latestHandoff(projectDir))))))))}\n`);

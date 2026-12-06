@@ -14,6 +14,7 @@ import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from '
 import { dirname, isAbsolute, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { findBannedTerms } from './banned-terms.mjs';
+import { recordActivity } from './pc-activity.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const projectDir = dirname(dirname(__filename));
@@ -324,6 +325,7 @@ export async function postPendingPinnedComments({
 
           doneMap[postedKey] = new Date().toISOString().slice(0, 10); // 올림만. 고정함(':pinned')은 고정을 확인했을 때만 적는다
           writeFileSync(donePath, JSON.stringify(doneMap, null, 2), 'utf8');
+          recordActivity(dir, { kind: '고정 댓글 올림', stage: 'Y5', text: `${epFolder || vid} 댓글 올림(고정은 화면에서 1번 눌러야 함)` }); // PC 맥락 잇기 ④(2026-12-06)
         }
       } catch (err) {
         console.warn(`[PostPublish] 고정 댓글 등록 실패 (${vid}):`, err.message);

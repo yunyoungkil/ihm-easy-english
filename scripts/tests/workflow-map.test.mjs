@@ -802,7 +802,8 @@ test('parseIdeaMemo: 메모함 표에서 대기·완료 항목과 아이디어 �
   const realMemos = parseIdeaMemo(readFileSync('knowledge/idea-memo.md', 'utf8'));
   assert.ok(realMemos.length >= 20);
   assert.equal(realMemos[0].pending, true);
-  assert.ok(realMemos[0].idea.includes('단계별 자료 서랍'));
+  // 대표님이 새 아이디어를 쓰면 맨 위가 바뀌므로(12/06 17:47 실제로 바뀜) 알려진 항목이 목록 안에 있는지로 본다
+  assert.ok(realMemos.some((m) => m.idea.includes('단계별 자료 서랍')));
 
   const state = evaluateWorkflowState({ideaMemos: parsed});
   const html = renderViewerHtml(state);

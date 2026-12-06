@@ -105,3 +105,19 @@ test('서버의 대표님 글 저장 자리 다섯 곳과 대화 시작 훅이 �
   const hook = readFileSync(join(root, 'scripts', 'session-briefing-hook.mjs'), 'utf8');
   assert.ok(hook.indexOf('pushOwnerWrites({projectDir})') > hook.indexOf('await safePull('), '받은 뒤에 남은 대표님 글을 올려야 한다');
 });
+
+test('PC 기록 파일(한 일·준비 상태)은 처음 생겨도 그 파일만 올라가고 다른 새 파일은 남는다(PC 맥락 잇기 ④·⑤)', async () => {
+  const t = setup();
+  try {
+    mkdirSync(join(t.a, 'knowledge/activity'), {recursive: true});
+    writeFileSync(join(t.a, 'knowledge/activity/PC-X.jsonl'), '{"at":"2026-12-06T09:00:00Z","kind":"업로드·예약"}\n');
+    writeFileSync(join(t.a, 'knowledge/activity/PC-X.setup.json'), '{}\n');
+    writeFileSync(join(t.a, 'knowledge/activity/PC-Y.jsonl'), 'other pc file\n');
+    const r = await pushOwnerWrites({projectDir: t.a, pc: 'PC-X'});
+    assert.deepEqual([r.ok, r.committed, r.pushed], [true, true, true]);
+    const files = git(t.remote, 'show', '--name-only', '--format=%s', 'main').trim().split(/\r?\n/);
+    assert.match(files[0], /^PC 기록 자동 올림: 한 일·준비 상태/);
+    assert.deepEqual(files.slice(1).filter(Boolean).sort(), ['knowledge/activity/PC-X.jsonl', 'knowledge/activity/PC-X.setup.json']);
+    assert.match(git(t.a, 'status', '--porcelain', '--untracked-files=all'), /PC-Y\.jsonl/);
+  } finally { t.cleanup(); }
+});

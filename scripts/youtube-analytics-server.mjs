@@ -70,6 +70,7 @@ import { loadCreatorStudy, saveCreatorStudy, loadAllCreatorStudies, collectRevie
 import { answerStudentQuestion, feedbackViewerGuess, feedbackScriptEdit, reviewFullScript, parseFullScriptReview, parseScriptVerdict, stripScriptVerdictLine } from './creator-study-tutor.mjs';
 import { findNarrationTells, extractFixPairs, loadFixPairs, appendFixPairs } from './narration-tells.mjs';
 import { queueOwnerWritePush } from './owner-write-push.mjs';
+import { recordActivity } from './pc-activity.mjs';
 import { pinnedDoneKey } from './post-publish-pipeline.mjs';
 import { applyDiscussionComment, applyOwnerBug, applyOwnerComment, applyOwnerIdea, discussionThreadsForView, loadDiscussions, loadWorkMemos, parseIdeaMemo, saveDiscussions, saveWorkMemos } from './work-memo.mjs';
 
@@ -6446,6 +6447,7 @@ const server = createServer(async (req, res) => {
         doneMap[pinKey] = new Date().toISOString().slice(0, 10);
         await writeFile(donePath, JSON.stringify(doneMap, null, 2), 'utf8');
       }
+      recordPcActivity({ kind: '고정 댓글 등록함', stage: 'Y5', text: `${episodeId} 고정 댓글 고정까지 함(대표님 확인)` });
       return json(res, 200, { ok: true });
     }
     if (url.pathname === '/api/schedule/resolve' && req.method === 'POST') {
@@ -6855,7 +6857,13 @@ async function getConnectedChannel(accessToken, { fresh = false } = {}) {
 }
 
 // 영상은 이미 올라간 뒤다. 여기서 오류가 나도 업로드 실패로 보고하면 사람이 다시 누르게 되므로 삼키고 기록만 한다.
+// 커밋이 안 남는 실제 작업을 이 PC 기록에 남기고 올린다(2026-12-06 PC 맥락 잇기 ④): 다른 PC 브리핑·지도 '최근 한 일'에 보인다.
+function recordPcActivity(entry) {
+  if (recordActivity(projectDir, entry)) queueOwnerWritePush(projectDir, { kind: `한 일: ${entry.kind}` });
+}
+
 async function finishSuccessfulUpload(episodeId, videoId) {
+  recordPcActivity({ kind: '업로드·예약', stage: 'Y5', text: `${episodeId} 올림(영상 ${videoId || '?'})` });
   try {
     await getEpisodesSummary(true);
     await syncIdeaBoardHistoryFromPackages();
@@ -6936,6 +6944,7 @@ async function runHubDripTick() {
   try {
     const r = await runHubDrip({ projectDir, maxItems: DRIP_BATCH, now: new Date(), runHub: runPillar2Hub });
     if (r.ran) console.log(`[분석 대기] ${r.done}편 분석 · 남음 ${r.left}편${r.blocked ? ' · 유튜브 막힘, 3시간 쉼' : ''}`);
+    if (r.ran) recordPcActivity({ kind: '경쟁 분석(20분마다)', stage: 'Y1', text: `${r.done}편 분석 · 남음 ${r.left}편${r.blocked ? ' · 자막 막힘으로 3시간 쉼' : ''}` });
     if (r.error) console.error('[분석 대기] 오류:', r.error);
   } catch (err) {
     console.error('[분석 대기] 오류:', err.message);

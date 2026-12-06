@@ -551,3 +551,21 @@ test('아이디어 직접 고치기: "대표님 · AI 이름" 줄도 대표님 �
   assert.match(ownerIdeaLockReason({who: '대표님님', pending: true}), /대표님인 아이디어만/);
   assert.match(ownerIdeaLockReason({who: '대표님 · Gemini 4 Neon', pending: false}), /끝났거나/);
 });
+
+test('대표님이 새로 쓴 아이디어는 AI가 답하기 전까지 시작 안내에 뜬다(bug-20261206-8)', async () => {
+  const {unansweredOwnerIdeas, ideaKeyOf} = await import('../work-memo.mjs');
+  const ideas = [
+    {date: '2026-12-06', who: '대표님', idea: '연결 고리 한 줄 비평해줘', title: '연결 고리 한 줄', pending: true},
+    {date: '2026-12-06', who: '대표님', idea: '이미 답한 것', title: '이미 답한 것', pending: true},
+    {date: '2026-12-01', who: '대표님', idea: '끝난 것', title: '끝난 것', pending: false},
+    {date: '2026-12-06', who: 'AI', idea: 'AI가 적은 것', title: 'AI가 적은 것', pending: true},
+  ];
+  const answeredKey = ideaKeyOf(ideas[1]);
+  const store = {items: [], ideaComments: {[answeredKey]: {title: '이미 답한 것', comments: [{by: 'AI', text: '답', at: '2026-12-06T18:00:00+09:00'}]}}};
+  const left = unansweredOwnerIdeas(ideas, store);
+  assert.deepEqual(left.map(([, v]) => v.title), ['연결 고리 한 줄']);
+  const brief = renderWorkMemoBrief(store, {ideaMemos: ideas});
+  assert.match(brief, /💡 \[대표님 새 아이디어\] 연결 고리 한 줄 \(idea-2026-12-06-/);
+  assert.match(brief, /답할 코멘트 1/);
+  assert.equal(renderWorkMemoBrief(store, {ideaMemos: ideas.slice(1)}), '');
+});

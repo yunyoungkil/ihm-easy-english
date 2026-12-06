@@ -3,6 +3,7 @@
 // 점검이 실패해도 대화 시작을 막으면 안 되므로 항상 정상 종료한다.
 
 import {execFile} from 'node:child_process';
+import {readFileSync} from 'node:fs';
 import {readFile} from 'node:fs/promises';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -33,7 +34,7 @@ import {collectActivities, markSeen, readLastSeen, renderOtherPcLines} from './p
 import {renderSetupBriefing, runPcSetup, saveSetupStatus} from './pc-setup.mjs';
 import {describeResult, redrawWorkflowMap, safePull} from './safe-pull.mjs';
 import {setupAutomationChrome} from './setup-automation-chrome.mjs';
-import {loadWorkMemos, renderWorkMemoSection} from './work-memo.mjs';
+import {loadDiscussions, loadWorkMemos, parseIdeaMemo, renderWorkMemoSection} from './work-memo.mjs';
 import {WORKFLOW_STAGES} from './workflow-map.mjs';
 
 const projectDir = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -100,7 +101,9 @@ if (process.env.BRIEFING_NO_SYNC !== '1') {
 const withWorkMemos = (text) => {
   let section = '';
   try {
-    section = renderWorkMemoSection(loadWorkMemos(projectDir));
+    // 대표님 논의 코멘트·새 아이디어도 같이 넘긴다(2026-12-06 bug-20261206-8: 코멘트 없는 새 아이디어·논의 코멘트가 안내에 안 떴다)
+    const ideaMemos = parseIdeaMemo(readFileSync(join(projectDir, 'knowledge', 'idea-memo.md'), 'utf8'));
+    section = renderWorkMemoSection(loadWorkMemos(projectDir), {discussions: loadDiscussions(projectDir), ideaMemos});
   } catch {
     section = '';
   }

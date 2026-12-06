@@ -1,5 +1,5 @@
 <!-- 자동 생성: npm run workflow-map (매일 새벽 1시 루프·저장할 때 다시 만듦). 손으로 고치지 않는다. -->
-# 워크플로우 지도 — AI 진입점 (2026-12-06 18:18 KST)
+# 워크플로우 지도 — AI 진입점 (2026-12-06 18:25 KST)
 
 > 읽는 법(토큰 절약): 전체를 읽지 않는다. ① 아래 "지금 고칠 곳"만 읽는다 → ② 그 단계는 `### Y1`처럼 주소로 찾아 그 절만 읽는다 → ③ 루프 전체를 따라갈 때는 `### 루프 · 유튜브 영상 루프`처럼 루프 이름으로 찾는다 → ④ 데이터 문제는 "데이터 대장"에서 파일 이름으로 찾는다.
 > 여기 적힌 경로로 바로 가서 고치고, 다른 문서를 뒤지지 않는다. 고친 뒤 `npm run workflow-map`으로 이 파일을 다시 만들어 확인한다. 정책·규칙은 각 단계의 "정책·규칙"과 "반영된 결정"에 있다.
@@ -39,10 +39,12 @@
   - ㉓ 커뮤니티 · 커뮤니티 자동 게시 안전 가드 — 내부 번호·금지어·글자 수·24시간 만료·중복·빈 후보를 막은 뒤에만 자동 예약한다 [C1, C1_REVIEW, C2] ✅ `scripts/tests/post-publish-pipeline.test.mjs`, `scripts/tests/post-publish-pipeline.test.mjs`, `scripts/tests/post-publish-pipeline.test.mjs` · ⚠️ 일부 빈틈: AI 티 검사(slop-rewrite)는 코드가 아니라 예약 마무리 스킬(publish-wrapup)이 AI에게 시키는 단계다. communityPostBlockReason에는 AI 티 검사가 없어서, 통과 표시(approved: true)를 AI가 달 때 실제로 검사했는지 코드가 확인하지 않는다.
 - 자유 영역(고정 금지): 템플릿 고정 금지 · 비율 고정 금지 · 단어 수 고정 금지 · 기법 메뉴판 고정 금지 · 창작은 금지 규칙 나열 대신 정예 예시 3~5개(말하기 결 카드·사례집)로 자유 초안 · 백지 눈 검수 1회로 AI 티를 뺀다
 
-## 최근 한 일 (PC별 · 48시간 · 80건)
+## 최근 한 일 (PC별 · 48시간 · 82건)
 
 > 어느 PC가 몇 시에 어느 단계에서 무엇을 했는지. 커밋(끝의 "PC: 이름")·조사탭 쌓기 기록·knowledge/activity/<PC>.jsonl에서 모은다. PC 기록 없음 = 이 기능(12/06) 전 커밋.
-- PC별: DESKTOP-UA9AKL2 3 · PC 기록 없음 75 · DESKTOP-GPI3LM1 2
+- PC별: DESKTOP-UA9AKL2 5 · PC 기록 없음 75 · DESKTOP-GPI3LM1 2
+- 12/06 18:21 DESKTOP-UA9AKL2 대표님 글: 대표님 글 자동 올림: 아이디어 (idea-memo.md) (b348834a)
+- 12/06 18:18 DESKTOP-UA9AKL2 [Y5·C1-검수·C2·S-검수] 저장: PC 맥락 잇기 4·5묶음: 커밋 끝에 PC 이름, 업로드·고정 댓글·20분 분석은 PC별 기록 파일로 남겨 대화 시작 안내 '다른 PC가 한 일'과 지도 '최근… (84376f76)
 - 12/06 18:17 DESKTOP-UA9AKL2 대표님 글: 대표님 글 자동 올림: 아이디어 (idea-memo.md, work-memos.json, discussions.json) (916b64ad)
 - 12/06 18:14 DESKTOP-UA9AKL2 저장: PC 기록 자동 올림: 한 일·준비 상태 (DESKTOP-UA9AKL2.setup.json) (09d435be)
 - 12/06 18:00 PC 기록 없음 저장: 메모장: 대표님 아이디어(확인 못 한 것 5건)에 답, 대표님 글 자동 올림 실전 확인으로 닫기, 경쟁 분석 3번째 0편 기록, 새 아이디어가 AI 안내에 안 뜨… (9a824984)
@@ -61,9 +63,7 @@
 - 12/06 15:04 PC 기록 없음 저장: 🔄 PC 맥락 잇기 1·2·6묶음 시작 (fb7693a3)
 - 12/06 14:57 PC 기록 없음 저장: 논의 보강: PC 사이 맥락 잇기 6묶음(반영 완료 전 실전 확인·시험 메모 필수) · 대표님 큰 그림(마인드맵=대표님과 AI의 머리) 코멘트 (f23662cb)
 - 12/06 14:33 PC 기록 없음 저장: 논의 올림: PC 사이 작업 맥락 잇기 5묶음(지도 다시 그리기·브리핑이 지도 판정 따르기·대표님 글 바로 올리기·한 일 기록·PC마다 할 일) · 메모 3건 이… (0399b5fd)
-- 12/06 14:21 PC 기록 없음 저장: 메모 3건: PC 사이 공유 구멍(브리핑이 지도 판정 무시·대표님 코멘트 미공유·받은 뒤 지도 안 그림) · 지도 다시 그림 (fd2a4447)
-- 12/06 14:09 PC 기록 없음 저장: 메모: 조사탭 1일째 깨진 파일 다시 받아 넣음(대표님 확인) (0bda5692)
-- … 그 밖에 60건
+- … 그 밖에 62건
 
 ## PC별 준비 상태
 
@@ -96,15 +96,14 @@
 - public/reference/blog-benchmarks-2026-11-28 [AI 초안 → 대표님 확인]: 어느 규칙·스킬에도 연결 안 된 참고자료 → 고칠 곳 `public/reference/blog-benchmarks-2026-11-28` · 💬 열쇠 `todo-cleanup-0e1285ad3a`
 - public/reference/analysis_reference/영상편집에 관한 분석 자료 [AI 초안 → 대표님 확인]: 어느 규칙·스킬에도 연결 안 된 참고자료 → 고칠 곳 `public/reference/analysis_reference/영상편집에 관한 분석 자료` · 💬 열쇠 `todo-cleanup-1f85f4f859`
 
-## 열린 메모 (버그·기능·테스트) (22)
+## 열린 메모 (버그·기능·테스트) (21)
 
-> 🐞 버그 6 · ✨ 기능 3 · 🧪 테스트 13 — 끝낼 때는 근거를 적는다(`npm run memo -- done <id> --evidence="..."`)
+> 🐞 버그 5 · ✨ 기능 3 · 🧪 테스트 13 — 끝낼 때는 근거를 적는다(`npm run memo -- done <id> --evidence="..."`)
 - 🐞 버그 · 단계 Y1 · 💬 논의 과정으로(논의로 옮김: 2026-12-05-plan-pinned-comment-truth) · 고정 댓글은 게시만 됐는데 '상단 고정 완료'로 기록됨 (`bug-20261205-3`) · 💬4
 - 🐞 버그 · 단계 Y1 · 💬 논의 과정으로(논의로 옮김: 2026-12-05-plan-naver-autocomplete-guard) · 네이버 자동완성에 검색어와 상관없는 결과가 저장될 수 있음 (`bug-20261205-5`) · 💬4
 - 🐞 버그 · 단계 S-검수 · ⚡ 바로 처리 · 커밋 전 검사에서 나레이션 비교 시험이 가끔 실패함 (`bug-20261205-6`) · 💬2
 - 🐞 버그 · 단계 Y6 · 💬 논의 과정으로(논의로 옮김: 2026-12-05-plan-episode-ingredient-ledger) · 우리 영상 판정이 두 가지라 서로 엇갈리고, 하나는 영상별 결과가 저장되지 않음 (`bug-20261205-7`) · 💬2
 - 🐞 버그 · 단계 Y1 · ⚡ 바로 처리 · 경쟁 허브에 예능 클립이 섞여 썸네일 비교 화면에도 보임 (`bug-20261206-4`) · 💬1
-- 🐞 버그 · 단계 S-검수 · ⚡ 바로 처리 · 대표님이 지도에 새로 쓴 아이디어가 AI 시작 안내·지도 요약에 안 나옴 (`bug-20261206-8`) · 💬1
 - ✨ 기능 · 단계 Y1 · 💬 논의 과정으로(논의로 옮김: 2026-12-05-plan-hub-legacy-ratio) · 경쟁 영상 목록에서 옛 계산 배수(570배 등)가 위를 차지함 (`feature-20261205-1`) · 💬4
 - ✨ 기능 · 💬 논의 과정으로(논의로 옮김: 2026-12-05-plan-revive-stopped-three) · 멈춘 기능 3개를 되살릴지(기획 방화벽·국내 트렌드·블로그 상위 글 수집) (`feature-20261205-2`) · 💬4
 - ✨ 기능 · 단계 Y1 · 🙋 대표님 결정 필요 · 자막으로 못 받아 왔을 때 다음 처리는 어떻게 됨?(대표님 12/06) (`feature-20261206-1`) · 💬2
@@ -125,6 +124,11 @@
 ## 논의 과정 · AI가 답할 대표님 코멘트 (0)
 
 > 답은 `npm run memo -- discuss <논의 id> --key=<줄 열쇠> --text="..."`로 같은 줄에 단다. 대화에서 정한 것도 그 논의에 `--key=_전체`로 남긴다.
+- 없음
+
+## 대표님 새 아이디어 · AI가 아직 답 안 한 것 (0)
+
+> 대화에서 다루고 `npm run memo -- comment <열쇠> --title="줄 제목" --text="..."`로 그 줄에 답한다. 원본 `knowledge/idea-memo.md`.
 - 없음
 
 ## 루프 지도 (루프 이름으로 찾기: `### 루프 ·` / ⚙️ 자동 · 🤖 AI 작업 · 🙋 대표님 승인·선택)
@@ -419,7 +423,7 @@
 - 스킬: 업로드 뒤 마무리(publish-wrapup)(`.agents/skills/publish-wrapup/SKILL.md`)
 - 정책·규칙: 예약·A/B·AI 표시 규칙(`knowledge/youtube-operations.md`)
 - 지키는 안전선: ② 구글·애드센스 계정 보호 ✅ · ⑰ 업로드는 한 길로만 ✅ (맨 위 "지키는 것" 참고)
-- 최근 한 일(48시간 5건): 12/06 16:10 PC 기록 없음 저장: 지도 맨 위 판: 슬로건·원칙·고정 안전선 23개 대장(지키는 단계·검사 코드 확인, 빈틈 6건 점검에 표시) + 고정 댓글은 올림·고정함 기록 나누기 / 12/06 01:11 PC 기록 없음 저장: chore(data): 매일 루프 데이터 자동 동기화 2026-12-05 (31개, DESKTOP-UA9AKL2)
+- 최근 한 일(48시간 6건): 12/06 18:18 DESKTOP-UA9AKL2 저장: PC 맥락 잇기 4·5묶음: 커밋 끝에 PC 이름, 업로드·고정 댓글·20분 분석은 PC별 기록 파일로 남겨 대화 시작 안내 '다른 PC가 한 일'과 지도 '최근… / 12/06 16:10 PC 기록 없음 저장: 지도 맨 위 판: 슬로건·원칙·고정 안전선 23개 대장(지키는 단계·검사 코드 확인, 빈틈 6건 점검에 표시) + 고정 댓글은 올림·고정함 기록 나누기
 - 반영된 결정 — 논의 «💬 대화 결정 · 대화 결정: 결정은 바로 루프에 붙이고 확인 · 커뮤니티는 승인 없이 자동 작성·예약» (2026-12-04, id 2026-12-04-chat-decisions):
   - [🟢 가동] ③ 커뮤니티 글 승인 없이 자동 작성·자동 예약 — 빈 후보는 AI 할 일로 표시, 예약 마무리 때 자동 작성·예약 · 반영 위치: ✅ .claude/skills/publish-wrapup/SKILL.md, .agents/skills/publish-wrapup/SKILL.md, knowledge/decisions/2026-11-24-community-posts-workflow.md, scripts/post-publish-pipeline.mjs · 검사 코드 ✅ scripts/tests/post-publish-pipeline.test.mjs
 - 반영된 결정 — 논의 «아침 브리핑 알림판 · 4채널 배관 · 새 키워드·경쟁 허브 탭 교체 (3차 정비)» (2026-12-03, id 2026-12-03-workflow-hub-tab-and-4ch-plumbing):
@@ -677,7 +681,7 @@
 - 도구: 게시 전 안전 가드 검사(`scripts/post-publish-pipeline.mjs`), 금지어 검사(`scripts/banned-terms.mjs`)
 - 정책·규칙: 커뮤니티 안전 가드(`knowledge/decisions/2026-11-24-community-posts-workflow.md`)
 - 지키는 안전선: ⑪ 학술 전문용어 금지 ✅ · ㉓ 커뮤니티 자동 게시 안전 가드 ✅ (맨 위 "지키는 것" 참고)
-- 최근 한 일(48시간 3건): 12/06 16:10 PC 기록 없음 저장: 지도 맨 위 판: 슬로건·원칙·고정 안전선 23개 대장(지키는 단계·검사 코드 확인, 빈틈 6건 점검에 표시) + 고정 댓글은 올림·고정함 기록 나누기 / 12/04 21:31 PC 기록 없음 저장: 커뮤니티 퀴즈 7건 자동 작성·유튜브 예약(12/06~12/20 18:00), 결정 33건에 붙은 곳 기록
+- 최근 한 일(48시간 4건): 12/06 18:18 DESKTOP-UA9AKL2 저장: PC 맥락 잇기 4·5묶음: 커밋 끝에 PC 이름, 업로드·고정 댓글·20분 분석은 PC별 기록 파일로 남겨 대화 시작 안내 '다른 PC가 한 일'과 지도 '최근… / 12/06 16:10 PC 기록 없음 저장: 지도 맨 위 판: 슬로건·원칙·고정 안전선 23개 대장(지키는 단계·검사 코드 확인, 빈틈 6건 점검에 표시) + 고정 댓글은 올림·고정함 기록 나누기
 - 점검 항목: 내부 번호(EP) 노출 차단 / 금지어·전문용어 차단 / 형식별 글자 수·이미지 파일 존재 확인 / 24시간 만료·중복 게시 방지 / AI 티 검사(slop-rewrite) 통과 뒤 approved: true
 - 반영된 결정 — 논의 «💬 대화 결정 · 대화 결정: 결정은 바로 루프에 붙이고 확인 · 커뮤니티는 승인 없이 자동 작성·예약» (2026-12-04, id 2026-12-04-chat-decisions):
   - [🟢 가동] ③ 커뮤니티 글 승인 없이 자동 작성·자동 예약 — 빈 후보는 AI 할 일로 표시, 예약 마무리 때 자동 작성·예약 · 반영 위치: ✅ .claude/skills/publish-wrapup/SKILL.md, .agents/skills/publish-wrapup/SKILL.md, knowledge/decisions/2026-11-24-community-posts-workflow.md, scripts/post-publish-pipeline.mjs · 검사 코드 ✅ scripts/tests/post-publish-pipeline.test.mjs
@@ -692,7 +696,7 @@
 - 도구: 스튜디오 자동 게시(`scripts/post-publish-pipeline.mjs`)
 - 정책·규칙: 4주 시험 정산 기준(`knowledge/decisions/2026-11-24-community-posts-workflow.md`)
 - 지키는 안전선: ㉓ 커뮤니티 자동 게시 안전 가드 ✅ (맨 위 "지키는 것" 참고)
-- 최근 한 일(48시간 3건): 12/06 16:10 PC 기록 없음 저장: 지도 맨 위 판: 슬로건·원칙·고정 안전선 23개 대장(지키는 단계·검사 코드 확인, 빈틈 6건 점검에 표시) + 고정 댓글은 올림·고정함 기록 나누기 / 12/04 21:31 PC 기록 없음 저장: 커뮤니티 퀴즈 7건 자동 작성·유튜브 예약(12/06~12/20 18:00), 결정 33건에 붙은 곳 기록
+- 최근 한 일(48시간 4건): 12/06 18:18 DESKTOP-UA9AKL2 저장: PC 맥락 잇기 4·5묶음: 커밋 끝에 PC 이름, 업로드·고정 댓글·20분 분석은 PC별 기록 파일로 남겨 대화 시작 안내 '다른 PC가 한 일'과 지도 '최근… / 12/06 16:10 PC 기록 없음 저장: 지도 맨 위 판: 슬로건·원칙·고정 안전선 23개 대장(지키는 단계·검사 코드 확인, 빈틈 6건 점검에 표시) + 고정 댓글은 올림·고정함 기록 나누기
 - 반영된 결정 — 논의 «💬 대화 결정 · 대화 결정: 결정은 바로 루프에 붙이고 확인 · 커뮤니티는 승인 없이 자동 작성·예약» (2026-12-04, id 2026-12-04-chat-decisions):
   - [🟢 가동] ③ 커뮤니티 글 승인 없이 자동 작성·자동 예약 — 빈 후보는 AI 할 일로 표시, 예약 마무리 때 자동 작성·예약 · 반영 위치: ✅ .claude/skills/publish-wrapup/SKILL.md, .agents/skills/publish-wrapup/SKILL.md, knowledge/decisions/2026-11-24-community-posts-workflow.md, scripts/post-publish-pipeline.mjs · 검사 코드 ✅ scripts/tests/post-publish-pipeline.test.mjs
 - 반영된 결정 — 논의 «아침 브리핑 알림판 · 4채널 배관 · 새 키워드·경쟁 허브 탭 교체 (3차 정비)» (2026-12-03, id 2026-12-03-workflow-hub-tab-and-4ch-plumbing):
@@ -710,14 +714,14 @@
 ### S-검수 공통 규칙·저장·위키 건강 점검 — 공통 규칙 · ⚙️ 자동 · 🟢 정상
 - 누가·언제: 저장할 때마다 자동 검사, 14일마다 AI 정리 / 저장(커밋) 시 · 테스트 시 · 14일 주기 위키 점검 시
 - 승인·자동: 자동 차단(줄 수·깨진 링크·양쪽 스킬 일치·가짜 숫자) + 14일 정리 초안
-- 열린 메모: 🧪 ⚡ PC 사이 받기 막힘·새벽 결과 공유·최신 코드 받기 수리 실전 확인(`test-20261205-1`) / 🐞 ⚡ 커밋 전 검사에서 나레이션 비교 시험이 가끔 실패함(`bug-20261205-6`) / 🧪 ⚡ 대표님이 메모함에 직접 쓴 아이디어·버그가 다른 PC 브리핑에 뜨는지(`test-20261206-1`) / 🧪 ⚡ 다른 PC에서 대화를 열 때 1·2묶음이 실제로 도는지(`test-20261206-3`) / 🐞 ⚡ 대표님이 지도에 새로 쓴 아이디어가 AI 시작 안내·지도 요약에 안 나옴(`bug-20261206-8`) / 🧪 ⚡ 다른 PC에서 대화를 열 때 'UA9AKL2가 한 일'과 PC 준비 확인이 실제로 뜨는지(`test-20261206-9`)
+- 열린 메모: 🧪 ⚡ PC 사이 받기 막힘·새벽 결과 공유·최신 코드 받기 수리 실전 확인(`test-20261205-1`) / 🐞 ⚡ 커밋 전 검사에서 나레이션 비교 시험이 가끔 실패함(`bug-20261205-6`) / 🧪 ⚡ 대표님이 메모함에 직접 쓴 아이디어·버그가 다른 PC 브리핑에 뜨는지(`test-20261206-1`) / 🧪 ⚡ 다른 PC에서 대화를 열 때 1·2묶음이 실제로 도는지(`test-20261206-3`) / 🧪 ⚡ 다른 PC에서 대화를 열 때 'UA9AKL2가 한 일'과 PC 준비 확인이 실제로 뜨는지(`test-20261206-9`)
 - 받는 데이터: 매일 루프 실행 기록(`data/youtube/daily-loop.json`), 매일 루프 실행 기록 PC 공유본(담당 PC가 올림)(`data/youtube/daily-loop-shared.json`), 마지막 위키 정리일(`knowledge/wiki-maintenance-state.json`), 데이터 소비 지도(`knowledge/data-consumption-map.md`), 설계 논의 과정 기록(`knowledge/workflow-map/discussions.json`)
 - 내보내는 데이터: 전체 연결 지도 허브(`knowledge/workflow-map/README.md`)
 - 도구: 저장 전 안전 검사(`scripts/commit-guard.mjs`), 지식·스킬 거버넌스 검사(`scripts/lint-knowledge.mjs`), 데이터 소비 지도 시험(`scripts/tests/data-consumption-map.test.mjs`), 루프·위생 화재경보기(`scripts/loop-health.mjs`)
 - 스킬: 위키 정리(wiki-maintenance)(`.agents/skills/wiki-maintenance/SKILL.md`)
 - 정책·규칙: 공통 운영 지도 (190줄 상한)(`AGENTS.md`), 지식 전체 목차(`knowledge/index.md`)
 - 지키는 안전선: ④ 성과 숫자 진실성 ✅ · ⑤ 공개 뒤 예측 고정 ✅ · ⑧ 비밀·참고자료·큰 파일·위험 명령 차단 ✅ (맨 위 "지키는 것" 참고)
-- 최근 한 일(48시간 29건): 12/06 15:30 PC 기록 없음 저장: 성적 장부 1·2묶음: 공개 영상 한 편 = 한 줄(넣은 재료·7일 결과·판정 두 가지·이유), 매일 새벽 루프에서 갱신, 시트 재료 칸(말투·목표 길이·공개 시… / 12/06 15:16 PC 기록 없음 저장: PC 맥락 잇기 1·2·6묶음: 받은 뒤·대화 시작 때 지도 다시 그리기, 두 번째 대화도 대시보드 켜기, 브리핑 조사탭 줄·알림판이 지도와 같은 판정, 정산 끝…
+- 최근 한 일(48시간 30건): 12/06 18:18 DESKTOP-UA9AKL2 저장: PC 맥락 잇기 4·5묶음: 커밋 끝에 PC 이름, 업로드·고정 댓글·20분 분석은 PC별 기록 파일로 남겨 대화 시작 안내 '다른 PC가 한 일'과 지도 '최근… / 12/06 15:30 PC 기록 없음 저장: 성적 장부 1·2묶음: 공개 영상 한 편 = 한 줄(넣은 재료·7일 결과·판정 두 가지·이유), 매일 새벽 루프에서 갱신, 시트 재료 칸(말투·목표 길이·공개 시…
 - 점검 항목: 공통 규칙 문서 190줄·22KB·실수 정원 10개 상한(AGENTS.md) / 스킬 260줄 이하·두 AI 사본 일치(.agents/.claude) / 지식 문서 깨진 링크·목차에서 빠진 핵심 문서 0건(knowledge) / 가짜 성과 숫자·과장 완료 표현 저장 차단 / 14일 주기 위키 정리 도래 확인 / 큰 구조 변경 전 논의 과정(discussions.json) 먼저 올리고 합의 후 반영 / 반영됨(applied) 논의의 전체 지도 자동 전파 누락 여부 점검
 - 반영된 결정 — 논의 «💬 대화 결정 · 대화 결정: 논의 과정 코멘트도 메모함과 같은 방식(대표님·AI 글이 쌓이고, 답 전엔 고치고, AI가 대화 결론을 먼저 남김)» (2026-12-05, id 2026-12-05-chat-discussion-threads):
   - [🟢 가동] ① 논의 과정 코멘트를 메모함 방식으로 — 논의 코멘트 줄(대표님·AI), 답 전 고치기, AI 먼저 남기기, 답할 것 알림 · 반영 위치: ✅ scripts/work-memo.mjs, scripts/youtube-analytics-server.mjs, scripts/workflow-map.mjs, AGENTS.md · 검사 코드 ✅ scripts/tests/work-memo.test.mjs
@@ -864,6 +868,6 @@
 | 🟢 정상 | 커뮤니티 독립 보관함(`data/youtube/community-posts.json`) | 후보·게시가 생길 때 · 45시간 전 | C1, C1_REVIEW, C2, 매일 루프 공개 뒤 자동 정리 · 재생목록·고정 댓글·커뮤니티 게시·후보 등록(postPublish) | 단계 C1_REVIEW, C2 / 코드 루프·위생 화재경보기(loop-health.mjs), 다음 기획 입력 생성(next-episode-input.mjs) / 문서 publish-wrapup/SKILL.md | 자동 결정 — 2026-11-24 신설. 영상 업로드 폴더와 분리된 주 2~3회 퀴즈·이미지 투표·텍스트 설문·이미지 게시물 보관함(`approved: true` 승인 건만 자동 게시) |
 | 🟢 정상 | 전체 연결 지도 허브(`knowledge/workflow-map/README.md`) | 매일 · 방금 | S_REVIEW, 매일 루프 연결 지도 갱신(workflowMap) | 코드 workflow-map-outputs.mjs / 문서 knowledge/index.md | - |
 | 🟢 정상 | 마지막 위키 정리일(`knowledge/wiki-maintenance-state.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 9일 전 | - | 단계 S_REVIEW / 코드 저장 전 안전 검사(commit-guard.mjs), 지식·스킬 거버넌스 검사(lint-knowledge.mjs) / 문서 wiki-maintenance/SKILL.md | - |
-| 🟢 정상 | 데이터 소비 지도(`knowledge/data-consumption-map.md`) | 정해 두지 않음(일이 있을 때만 바뀜) · 2시간 전 | - | 단계 S_REVIEW / 코드 매일 자동 루프(daily-loop.mjs), 다음 기획 입력 생성(next-episode-input.mjs), 대시보드 서버 켜기(youtube-analytics-server.mjs) / 문서 knowledge/index.md, knowledge/youtube-operations.md 외 2 | - |
+| 🟢 정상 | 데이터 소비 지도(`knowledge/data-consumption-map.md`) | 정해 두지 않음(일이 있을 때만 바뀜) · 3시간 전 | - | 단계 S_REVIEW / 코드 매일 자동 루프(daily-loop.mjs), 다음 기획 입력 생성(next-episode-input.mjs), 대시보드 서버 켜기(youtube-analytics-server.mjs) / 문서 knowledge/index.md, knowledge/youtube-operations.md 외 2 | - |
 | 🟢 정상 | 설계 논의 과정 기록(`knowledge/workflow-map/discussions.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 방금 | - | 단계 S_REVIEW / 코드 저장 전 안전 검사(commit-guard.mjs), owner-write-push.mjs, 다른 PC가 고친 코드 먼저 받기(safe-pull.mjs), work-memo.mjs 외 1 / 문서 AGENTS.md | - |
 

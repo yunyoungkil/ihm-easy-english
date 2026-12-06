@@ -258,6 +258,19 @@ export function todoKeyOf(bucket, item) {
   return `todo-${bucket}-${createHash('sha1').update(String(basis)).digest('hex').slice(0, 10)}`; // allow-literal: 짧은 지문
 }
 
+/**
+ * 대표님이 새로 쓴 아이디어 중 AI가 아직 한 번도 답하지 않은 것(2026-12-06 bug-20261206-8: 코멘트가 없는 새 아이디어는
+ * 시작 안내·지도 요약 어디에도 안 떠서, 대화 중인 AI가 대표님이 말할 때까지 몰랐다). 대기 중인 대표님 아이디어만 본다.
+ * 반환: [열쇠, {title, idea, date}, 표시 이름]
+ */
+export function unansweredOwnerIdeas(ideaMemos, store) {
+  return (ideaMemos || [])
+    .filter((m) => m?.who === OWNER && m.pending)
+    .map((m) => [ideaKeyOf(m), m])
+    .filter(([key]) => !commentsOf(store?.ideaComments?.[key]).some((c) => c.by === 'AI'))
+    .map(([key, m]) => [key, {title: m.title, idea: m.idea, date: m.date}, '💡 [대표님 새 아이디어]']);
+}
+
 // 아이디어·지금 할 일 코멘트 중 AI가 아직 답하지 않은 것: [열쇠, {title, comments}, 표시 이름]
 const unansweredExtras = (store) => [
   ...Object.entries(store?.ideaComments || {}).map(([k, v]) => [k, v, '💡 [아이디어]']),
@@ -616,9 +629,11 @@ export function workMemoLine(item, {codeOf = (id) => id} = {}) {
 }
 
 /** 대화 시작·이어 가기 때 보여 줄 짧은 목록. 열린 것이 없으면 ''. */
-export function renderWorkMemoBrief(store, {max = 8, discussions = []} = {}) { // allow-literal: 한 번에 보여 줄 메모 수
+export function renderWorkMemoBrief(store, {max = 8, discussions = [], ideaMemos = []} = {}) { // allow-literal: 한 번에 보여 줄 메모 수
   const open = openWorkMemos(store);
-  const ideas = unansweredExtras(store);
+  const extras = unansweredExtras(store);
+  const seen = new Set(extras.map(([k]) => k));
+  const ideas = [...unansweredOwnerIdeas(ideaMemos, store).filter(([k]) => !seen.has(k)), ...extras];
   const disc = unansweredDiscussionComments(discussions);
   const timeLine = timeLogLine(store);
   if (!open.length && !ideas.length && !disc.length) return timeLine;
@@ -634,8 +649,8 @@ export function renderWorkMemoBrief(store, {max = 8, discussions = []} = {}) { /
 }
 
 /** 대화 시작 때 앞에 붙일 안내문. 열린 것이 없으면 ''. */
-export function renderWorkMemoSection(store, {max = 8, discussions = []} = {}) { // allow-literal: 한 번에 보여 줄 메모 수
-  const brief = renderWorkMemoBrief(store, {max, discussions});
+export function renderWorkMemoSection(store, {max = 8, discussions = [], ideaMemos = []} = {}) { // allow-literal: 한 번에 보여 줄 메모 수
+  const brief = renderWorkMemoBrief(store, {max, discussions, ideaMemos});
   if (!brief) return '';
   return `[놓치기 쉬운 일 메모장 — 대화를 이어 가기 전에 먼저 알린다. 끝난 일은 근거를 적고 닫는다: npm run memo -- done <id> --evidence="..."]\n${brief}`;
 }

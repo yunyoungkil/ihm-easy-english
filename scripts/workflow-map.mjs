@@ -17,7 +17,7 @@ import {COUNTRIES_REFRESH_DAYS} from './audience-countries.mjs';
 import {LIMITS, PILLAR2_FRESH_DAYS, loadLoopHealth, scanCodebaseHygiene} from './loop-health.mjs';
 import {SHARED_LOOP_REPORT, readLatestLoopReport} from './loop-report.mjs';
 import {WORKFLOW_MAP_OUTPUT_FILES} from './workflow-map-outputs.mjs';
-import {DISCUSSION_WHOLE_KEY, NEEDS_ANSWER_MARK, OWNER, ownerBugLockReason, ownerIdeaLockReason, WORK_MEMO_KINDS, WORK_MEMO_ROUTES, commentsOf, discussionThreadsForView, unansweredDiscussionComments, ideaKeyOf, todoKeyOf, withCommentLocks, parseIdeaMemo, loadWorkMemos, memoBadgeText, needsAnswer, openMemosByStage, openWorkMemos, summarizeWorkMemos} from './work-memo.mjs';
+import {DISCUSSION_WHOLE_KEY, NEEDS_ANSWER_MARK, OWNER, ownerBugLockReason, ownerIdeaLockReason, WORK_MEMO_KINDS, WORK_MEMO_ROUTES, commentsOf, discussionThreadsForView, unansweredDiscussionComments, ideaKeyOf, todoKeyOf, withCommentLocks, parseIdeaMemo, unansweredOwnerIdeas, loadWorkMemos, memoBadgeText, needsAnswer, openMemosByStage, openWorkMemos, summarizeWorkMemos} from './work-memo.mjs';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const HOUR_MS = 60 * 60 * 1000;
@@ -2488,6 +2488,13 @@ export function renderAiSummary(state) {
   lines.push(`> 답은 ${code('npm run memo -- discuss <논의 id> --key=<줄 열쇠> --text="..."')}로 같은 줄에 단다. 대화에서 정한 것도 그 논의에 ${code(`--key=${DISCUSSION_WHOLE_KEY}`)}로 남긴다.`);
   if (!discWaiting.length) lines.push('- 없음');
   for (const x of discWaiting) lines.push(`- ${x.title} (${code(x.id)}) · 줄 ${code(x.key)}: ${String(x.targetText || '').slice(0, 80)}`); // allow-literal: 한 줄 길이
+  lines.push('');
+  // 대표님이 새로 쓴 아이디어 중 AI가 아직 답 안 한 것(2026-12-06 bug-20261206-8)
+  const ownerIdeas = unansweredOwnerIdeas(state.ideaMemos, state.workMemos);
+  lines.push(`## 대표님 새 아이디어 · AI가 아직 답 안 한 것 (${ownerIdeas.length})`, '');
+  lines.push(`> 대화에서 다루고 ${code('npm run memo -- comment <열쇠> --title="줄 제목" --text="..."')}로 그 줄에 답한다. 원본 ${code('knowledge/idea-memo.md')}.`);
+  if (!ownerIdeas.length) lines.push('- 없음');
+  for (const [key, v] of ownerIdeas) lines.push(`- ${v.date} · ${String(v.idea).replace(/s+/g, ' ').slice(0, 200)} · 열쇠 ${code(key)}`); // allow-literal: 한 줄 길이
   lines.push('');
 
   // 단계 주소는 아래 제목(### Y3-검수)과 같은 이름으로 쓴다 — 찾기(grep)가 바로 맞게

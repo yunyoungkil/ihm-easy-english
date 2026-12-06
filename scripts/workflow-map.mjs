@@ -78,6 +78,9 @@ export const WORKFLOW_STAGES = Object.freeze([
     ],
     scripts: [
       {path: 'scripts/daily-loop.mjs', label: '매일 자동 루프'},
+      {path: 'scripts/hub-pending.mjs', label: '경쟁 영상 분석 대기 목록(가져오기는 줄만 쌓음)'},
+      {path: 'scripts/hub-drip.mjs', label: '경쟁 영상 조금씩 분석(대시보드 켜져 있는 동안 20분마다 · 막히면 쉼)'},
+      {path: 'scripts/growth-check.mjs', label: '성장 점검(npm run growth-check)'},
       {path: 'scripts/design-drawer.mjs', label: '🙋 디자인 재료 서랍 넣기(대표님이 링크·파일을 줄 때 · npm run drawer -- add/pick/prompt)'},
       {path: 'scripts/import-studio-research.mjs', label: '🙋 조사탭 결과 가져오기(대표님 손작업, 아침 하루 1회 · npm run studio-import)'},
       {path: 'scripts/pillar1-keywords.mjs', label: '🤖 네이버 자동완성 포함 키워드 수집(브리핑 때 npm run pillar1)'},
@@ -338,6 +341,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/youtube-publisher.mjs', label: '자동 예약 단일 경로'},
       {path: 'scripts/studio-upload.mjs', label: '쇼츠 단건 업로드'},
       {path: 'scripts/post-publish-pipeline.mjs', label: '사후 고정 댓글·연결'},
+      {path: 'scripts/pin-comment.mjs', label: '고정 댓글 실제 고정 확인·누르기(새벽 루프 1편씩 · npm run pin-comment)'},
     ],
   },
   {
@@ -777,6 +781,18 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/lint-knowledge.mjs', label: '지식·스킬 거버넌스 검사'},
       {path: 'scripts/tests/data-consumption-map.test.mjs', label: '데이터 소비 지도 시험'},
       {path: 'scripts/loop-health.mjs', label: '루프·위생 화재경보기'},
+      {path: 'scripts/workflow-map.mjs', label: '연결 지도 만들기(npm run workflow-map)'},
+      {path: 'scripts/workflow-map-outputs.mjs', label: '지도 출력 파일 목록'},
+      {path: 'scripts/youtube-analytics-server.mjs', label: '대시보드 서버(포트 3001)'},
+      {path: 'scripts/open-dashboard.mjs', label: '대시보드 켜기·바탕화면 아이콘'},
+      {path: 'scripts/work-memo.mjs', label: '놓친 일 메모장(npm run memo)'},
+      {path: 'scripts/owner-comment-watch.mjs', label: '대표님 글 알림(대화 중)'},
+      {path: 'scripts/owner-write-push.mjs', label: '대표님 글 바로 올리기'},
+      {path: 'scripts/session-briefing-hook.mjs', label: '대화 시작 훅(브리핑·메모 알림)'},
+      {path: 'scripts/handoff-auto.mjs', label: 'AI 작업 인수인계 자동 기록(커밋 직후·압축 직전)'},
+      {path: 'scripts/safe-pull.mjs', label: '안전하게 받기(npm run pull)'},
+      {path: 'scripts/loop-report.mjs', label: '새벽 루프 결과 PC 공유본'},
+      {path: 'scripts/growth-rules.mjs', label: '성장 규칙·시작 안내 문구'},
     ],
     checks: [
       '공통 규칙 문서 190줄·22KB·실수 정원 10개 상한(AGENTS.md)',
@@ -1189,6 +1205,57 @@ export function charterSloganLinksByStage(charterCheck) {
     map.get(st).push(sl);
   }
   return map;
+}
+
+/**
+ * 낡은 본문 감지(2026-12-06, 논의 2026-12-05-stage-body-follows-decisions 1-1·1-2): 결정은 반영됐는데 단계 본문(도구·규칙·점검 글)이 못 따라간 곳.
+ *  ① 빠진 도구(1-1): 반영된 결정이 단계에 붙인 실행 도구(scripts/*.mjs)·운영 문서(knowledge/playbooks/*.md)가 어느 단계 목록에도 없음.
+ *     단계마다 따지면 공용 도구(지도·서버)까지 208건이 잡혀 쓸모가 없어서, "어느 단계에도 없는 도구"만 한 줄씩 잡는다(12/06 실측).
+ *  ② 없는 명령(1-2): 단계 글에 적힌 'npm run X'가 package.json에 없음(지운 옛 도구 이름 포함).
+ *  ③ 옛 문구(1-2): 결정이 appliedItems[*].replacesText(옛 문구 배열)로 "이 말은 바뀌었다"고 적은 문구가 단계 글에 남음.
+ * 반환: [{kind: 'missing-tool'|'dead-command'|'old-text', stageIds, text, path?, from?}]
+ */
+export function findStaleStageBodies({stages = WORKFLOW_STAGES, discussions = [], npmScripts = {}} = {}) {
+  const out = [];
+  const listKeys = ['scripts', 'refsAndRules', 'rules', 'skills'];
+  const listed = new Set(stages.flatMap((st) => listKeys.flatMap((k) => (st[k] || []).map((r) => r.path))));
+  const toolRe = /^scripts\/(?!tests\/)[^/]+\.mjs$|^knowledge\/playbooks\/[^/]+\.md$/;
+  const orphan = new Map();
+  for (const d of discussions || []) {
+    for (const [id, it] of Object.entries(d?.appliedItems || {})) {
+      if (it?.state && it.state !== 'active') continue;
+      const stageIds = (d.suggestedLinks || []).filter((l) => l.itemId === id).map((l) => l.stageId).filter((x) => VALID_STAGE_IDS.has(x));
+      if (!stageIds.length) continue;
+      for (const path of new Set((it.wiredIn || []).map((w) => w?.path).filter((x) => x && toolRe.test(x)))) {
+        if (listed.has(path)) continue;
+        const o = orphan.get(path) || {stageIds: new Set(), from: []};
+        stageIds.forEach((x) => o.stageIds.add(x));
+        o.from.push(`${d.id}#${id}`);
+        orphan.set(path, o);
+      }
+      for (const old of (Array.isArray(it.replacesText) ? it.replacesText : [])) {
+        const phrase = String(old || '').trim();
+        if (!phrase) continue;
+        for (const st of stages) {
+          if (stageTexts(st).some((t) => t.includes(phrase))) out.push({kind: 'old-text', stageIds: [st.id], text: `옛 문구 "${phrase}"가 남음(결정 ${d.id}에서 바뀜)`, from: [`${d.id}#${id}`]});
+        }
+      }
+    }
+  }
+  for (const [path, o] of orphan) out.push({kind: 'missing-tool', stageIds: [...o.stageIds], path, text: `결정이 붙인 도구 ${path}가 어느 단계 목록에도 없음(${[...o.stageIds].join('·')}에 넣는다)`, from: o.from});
+  for (const st of stages) {
+    for (const t of stageTexts(st)) {
+      for (const m of t.matchAll(/npm run ([a-z0-9][a-z0-9:-]*)/gi)) {
+        if (!(m[1] in (npmScripts || {}))) out.push({kind: 'dead-command', stageIds: [st.id], text: `없는 명령 "npm run ${m[1]}"이 단계 글에 남음`});
+      }
+    }
+  }
+  return out;
+}
+function stageTexts(st) {
+  return [st.title, st.mode?.text, st.when, st.approval, ...(st.checks || []),
+    ...['scripts', 'refsAndRules', 'rules', 'skills', 'dataInputs', 'dataOutputs'].flatMap((k) => (st[k] || []).map((r) => r.label))]
+    .filter(Boolean).map(String);
 }
 
 /** 단계별로 그 단계가 지키는 안전선. */
@@ -1882,6 +1949,7 @@ export async function scanWorkflowState(projectDir, {now = new Date()} = {}) {
   evaluated.ownerWritesPending = readOwnerWritesPending(projectDir); // 안 올린 대표님 글(2026-12-06, PC마다 따로)
   evaluated.charter = readJsonSafe(join(projectDir, ...CHARTER_REL.split('/')), null); // 지도 맨 위 판 대장(2026-12-06)
   evaluated.charterCheck = checkCharter(evaluated.charter, (p) => readTextSafe(join(projectDir, p)));
+  evaluated.staleBodies = findStaleStageBodies({discussions, npmScripts: (readJsonSafe(join(projectDir, 'package.json'), {}) || {}).scripts || {}}); // 낡은 본문(12/06 1-1·1-2)
   // 최근 한 일(PC별, 2026-12-06 PC 맥락 잇기 ④): 커밋 끝 'PC: 이름'·조사탭 쌓기 기록·knowledge/activity/<PC>.jsonl
   evaluated.activities = collectActivities(projectDir, {sinceIso: new Date(nowDate.getTime() - ACTIVITY_HOURS * 3600 * 1000).toISOString(), stages: WORKFLOW_STAGES}); // allow-literal: 시간 → 밀리초
   evaluated.pcSetupItems = loadPcSetup(projectDir); // PC마다 할 일(⑤)
@@ -3160,6 +3228,9 @@ export function buildFixList(state, model = buildDataFlowModel(state)) {
   const ownerLine = ownerWritesPendingLine(state.ownerWritesPending);
   if (ownerLine) out.broken.unshift({target: '', where: '대표님 글 올리기', also: [], alsoTargets: [], bucket: 'broken', text: ownerLine, who: 'AI', fix: 'scripts/owner-write-push.mjs', raw: '', cause: 'owner-writes-pending', files: []});
   // 확인할 날짜가 지난 열린 확인 메모(2026-12-06 feature-20261206-2): 날짜는 메모장 checkOn, 지도 '점검'에 한 줄씩.
+  for (const sb of state.staleBodies || []) {
+    out.stale.push({target: sb.stageIds[0] ? `S_${sb.stageIds[0]}` : '', where: `낡은 본문 · ${sb.stageIds.join('·')}`, also: [], alsoTargets: [], bucket: 'stale', text: `${sb.text} — 단계 본문(WORKFLOW_STAGES)을 결정에 맞춘다`, who: 'AI', fix: 'scripts/workflow-map.mjs', raw: '', cause: `stale-body:${sb.kind}`, files: []});
+  }
   for (const it of dueWorkMemos(state.workMemos, new Date(state.nowIso || Date.now())).overdue) {
     out.stale.push({target: '', where: `확인 기한 지남(${it.checkOn.slice(5).replace('-', '/')})`, also: [], alsoTargets: [], bucket: 'stale', text: `${it.title} (${it.id}) — 확인하고 근거와 함께 닫거나(npm run memo -- done) 날짜를 다시 잡는다(npm run memo -- due ${it.id} --on=YYYY-MM-DD)`, who: 'AI', fix: 'knowledge/work-memos.json', raw: '', cause: 'memo-overdue', files: []});
   }

@@ -1532,6 +1532,11 @@
             "text": "12/06 밤: 안전선 빈틈 6→4. ② 블로그 멈춤 해제는 대표님 말 도장으로만(npm run blog-resume), ⑯ 71규칙 실제 차단 시험 + 관문이 나레이션을 안 읽던 구멍(bug-20261206-9) 고침. 남은 빈틈 4: 영상 길이 표기·쇼츠 띠 실제 화면·블로그 글말 진단·커뮤니티 AI 티. 기록 2026-12-06-chat-safety-gaps-l02-l16.",
             "by": "AI",
             "at": "2026-12-06T19:27:48+09:00"
+          },
+          {
+            "text": "12/06 1-1·1-2 끝(Claude). 설계 조정: 단계마다 \"결정이 붙인 파일이 이 단계 목록에 있나\"로 보면 지도·서버 같은 공용 도구가 걸려 208건이 나와 쓸모가 없어서 \"어느 단계 목록에도 없는 도구\" 한 줄씩으로 좁힘(16건). 16건은 바로 알맞은 단계에 넣어 0건. 옛 문구는 기계가 추측하지 않고 결정 항목에 replacesText(옛 문구 배열)를 적으면 잡게 함. 다음: 2-1(결정이 단계 본문을 직접 바꾸는 칸) — 이번 감지로 2-1의 필요가 줄었는지 보고 가볍게 간다.",
+            "by": "AI",
+            "at": "2026-12-06T23:11:59+09:00"
           }
         ]
       }
@@ -1555,11 +1560,11 @@
       },
       {
         "id": "step1-1-missing-tool-detect",
-        "label": "🔄 1-1 · 낡은 본문 감지①: 도구·규칙 누락 빨간불 (20분) (12/06 23시 Claude 시작)"
+        "label": "✅ 1-1 · 낡은 본문 감지①: 결정이 붙인 도구가 어느 단계에도 없으면 빨간불 (12/06 완료: 16건 찾아 모두 채움)"
       },
       {
         "id": "step1-2-stale-text-list",
-        "label": "🔄 1-2 · 낡은 본문 감지②: 옛 문구 잔존 + 작업표 출력 (20분) (12/06 23시 Claude 시작)"
+        "label": "✅ 1-2 · 낡은 본문 감지②: 없는 명령·바뀐 옛 문구(replacesText) + 점검 목록에 단계별 표시 (12/06 완료: 현재 0건)"
       },
       {
         "id": "step2-1-stage-patch-engine",
@@ -1802,6 +1807,10 @@
       {
         "itemId": "stepD9-ai-order-close",
         "stageId": "S_REVIEW"
+      },
+      {
+        "itemId": "step1-stale-body-detect",
+        "stageId": "S_REVIEW"
       }
     ],
     "appliedItems": {
@@ -1838,6 +1847,36 @@
         "verify": {
           "memo": "test-20261206-11",
           "evidence": "12/06 이 PC(루프 담당)에서 실제 지도로 첫 줄 쌓음: written true, 23단계 모두 정상(source first-seed). 새벽 루프 줄은 test-20261206-11."
+        }
+      },
+      "step1-stale-body-detect": {
+        "state": "active",
+        "note": "낡은 본문 감지: 빠진 도구·없는 명령·옛 문구 → 지도 점검 목록(낡은 본문 · 단계)",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/workflow-map.test.mjs",
+              "has": "findStaleStageBodies(1-1·1-2)"
+            },
+            {
+              "path": "scripts/tests/workflow-map.test.mjs",
+              "has": "실제 지도: 23단계 본문에 낡은 본문"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/workflow-map.mjs",
+            "has": "export function findStaleStageBodies"
+          },
+          {
+            "path": "scripts/workflow-map.mjs",
+            "has": "stale-body:"
+          }
+        ],
+        "verify": {
+          "evidence": "12/06 실제 결정 기록으로 돌림: 단계마다 따지면 208건(공용 도구까지)이라 \"어느 단계에도 없는 도구\"로 좁혀 16건 → Y1(분석 대기·조금씩 분석·성장 점검)·Y5(고정 댓글 확인)·S-검수(지도·서버·메모장·훅 등 12개)에 채워 0건. 없는 명령·옛 문구 0건. 시험 2개 추가(39 통과)."
         }
       }
     }

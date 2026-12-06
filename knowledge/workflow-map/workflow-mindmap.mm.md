@@ -5,7 +5,7 @@ markmap:
 ---
 
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
-# 전체 운영 연결 지도 (2026-12-06 22:55 KST)
+# 전체 운영 연결 지도 (2026-12-06 23:11 KST)
 
 ## 🔁 유튜브 영상 루프 (Y1 → Y2 → Y3 → Y3-검수 → Y4 → Y4-검수 → Y5-검수 → Y5 → Y6)
 ### 🧭 시작: 새 편 기획을 시작할 때 · 재료는 매일 새벽 1시 자동 수집
@@ -75,8 +75,11 @@ markmap:
   - [🟢 가동 ✅] ① 경쟁 영상 조금씩 분석·막히면 쉼 — 가져오기는 줄만, 서버 20분마다 3편·새벽 10편, 막히면 멈추고 3시간 쉼, 중요한 순
   - [🟢 가동 ✅] ✅ 예능 클립 → 트렌드 섞기 재료 — 예능 클립: 허브 배수 비교에서 빼고 트렌드 섞기 재료로
 - 붙는 스킬: 없음 (코드/규칙 직접 실행)
-- 돌아가는 도구 (19)
+- 돌아가는 도구 (22)
   - 매일 자동 루프 (`daily-loop.mjs`)
+  - 경쟁 영상 분석 대기 목록(가져오기는 줄만 쌓음) (`hub-pending.mjs`)
+  - 경쟁 영상 조금씩 분석(대시보드 켜져 있는 동안 20분마다 · 막히면 쉼) (`hub-drip.mjs`)
+  - 성장 점검(npm run growth-check) (`growth-check.mjs`)
   - 🙋 디자인 재료 서랍 넣기(대표님이 링크·파일을 줄 때 · npm run drawer -- add/pick/prompt) (`design-drawer.mjs`)
   - 🙋 조사탭 결과 가져오기(대표님 손작업, 아침 하루 1회 · npm run studio-import) (`import-studio-research.mjs`)
   - 🤖 네이버 자동완성 포함 키워드 수집(브리핑 때 npm run pillar1) (`pillar1-keywords.mjs`)
@@ -361,10 +364,11 @@ markmap:
   - [🟢 가동 ✅] ⑤ 주간 자동 냉장 보관 (드라이브 연결·용량 검증 유지) — 매일 루프 주 1회(7일) 자동 냉장 보관(드라이브 연결·바이트 검증 안전장치 유지) 연결 완료
 - 붙는 스킬 (1)
   - 업로드 뒤 마무리(publish-wrapup) (`publish-wrapup/SKILL.md`)
-- 돌아가는 도구 (3)
+- 돌아가는 도구 (4)
   - 자동 예약 단일 경로 (`youtube-publisher.mjs`)
   - 쇼츠 단건 업로드 (`studio-upload.mjs`)
   - 사후 고정 댓글·연결 (`post-publish-pipeline.mjs`)
+  - 고정 댓글 실제 고정 확인·누르기(새벽 루프 1편씩 · npm run pin-comment) (`pin-comment.mjs`)
 - 끌어오는 데이터 (입력 2 · 출력 2)
   - 입력: 공개 간격 규칙 (`publish-rules.json`)
   - 입력: 사후 처리 중복 방지 (`after-publish-done.json`)
@@ -850,11 +854,23 @@ markmap:
   - [🟢 가동 ✅] ✅ 확인 메모 날짜 칸 — 확인 메모 날짜 칸·오늘 확인할 것·기한 지남 점검
 - 붙는 스킬 (1)
   - 위키 정리(wiki-maintenance) (`wiki-maintenance/SKILL.md`)
-- 돌아가는 도구 (4)
+- 돌아가는 도구 (16)
   - 저장 전 안전 검사 (`commit-guard.mjs`)
   - 지식·스킬 거버넌스 검사 (`lint-knowledge.mjs`)
   - 데이터 소비 지도 시험 (`data-consumption-map.test.mjs`)
   - 루프·위생 화재경보기 (`loop-health.mjs`)
+  - 연결 지도 만들기(npm run workflow-map) (`workflow-map.mjs`)
+  - 지도 출력 파일 목록 (`workflow-map-outputs.mjs`)
+  - 대시보드 서버(포트 3001) (`youtube-analytics-server.mjs`)
+  - 대시보드 켜기·바탕화면 아이콘 (`open-dashboard.mjs`)
+  - 놓친 일 메모장(npm run memo) (`work-memo.mjs`)
+  - 대표님 글 알림(대화 중) (`owner-comment-watch.mjs`)
+  - 대표님 글 바로 올리기 (`owner-write-push.mjs`)
+  - 대화 시작 훅(브리핑·메모 알림) (`session-briefing-hook.mjs`)
+  - AI 작업 인수인계 자동 기록(커밋 직후·압축 직전) (`handoff-auto.mjs`)
+  - 안전하게 받기(npm run pull) (`safe-pull.mjs`)
+  - 새벽 루프 결과 PC 공유본 (`loop-report.mjs`)
+  - 성장 규칙·시작 안내 문구 (`growth-rules.mjs`)
 - 끌어오는 데이터 (입력 5 · 출력 1)
   - 입력: 매일 루프 실행 기록(루프 건강 점검) (`daily-loop.json`)
   - 입력: 매일 루프 실행 기록 PC 공유본(다른 PC가 지난 새벽 결과를 봄) (`daily-loop-shared.json`)

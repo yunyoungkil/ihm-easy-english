@@ -22,6 +22,7 @@ import {
   auditDiscussionPropagation,
   buildDataFlowModel,
   buildFixList,
+  findStaleStageBodies,
   charterSloganLinksByStage,
   checkCharter,
   collectAppliedDiscussionUpdates,
@@ -981,4 +982,32 @@ test('easyUiText · extractSourceLinks · formatReadableLineHtml: 쉬운 말, �
   assert.ok(viewer.includes('renderSourceLinksHtml'));
   assert.ok(!viewer.includes('메모함 원본 파일 열기'));
   assert.ok(!viewer.includes('메모장 원본 파일 열기'));
+});
+
+test('findStaleStageBodies(1-1·1-2): 결정이 붙인 도구가 어느 단계에도 없거나, 없는 명령·바뀐 옛 문구가 단계 글에 남으면 잡고, 고치면 사라진다', () => {
+  const stages = [
+    {id: 'Y1', title: '수집', scripts: [{path: 'scripts/a.mjs', label: 'A(npm run a)'}], checks: ['워터마크 4모서리 0px']},
+    {id: 'Y5', title: '업로드', scripts: [], checks: ['npm run gone 으로 확인']},
+  ];
+  const discussions = [{id: 'd1', suggestedLinks: [{itemId: 'x', stageId: 'Y5'}, {itemId: 'y', stageId: 'Y1'}], appliedItems: {
+    x: {state: 'active', wiredIn: [{path: 'scripts/pin.mjs'}, {path: 'scripts/a.mjs'}, {path: 'knowledge/work-memos.json'}]},
+    y: {state: 'active', wiredIn: [], replacesText: ['4모서리 0px']},
+    z: {state: 'retired', wiredIn: [{path: 'scripts/old.mjs'}]},
+  }}];
+  const r = findStaleStageBodies({stages, discussions, npmScripts: {a: 'node a'}});
+  const by = (k) => r.filter((x) => x.kind === k);
+  assert.deepEqual(by('missing-tool').map((x) => [x.path, x.stageIds]), [['scripts/pin.mjs', ['Y5']]], '어느 단계에든 있는 도구(a.mjs)·데이터 파일·꺼진 결정은 안 잡는다');
+  assert.deepEqual(by('dead-command').map((x) => x.stageIds[0]), ['Y5']);
+  assert.match(by('old-text')[0].text, /옛 문구 "4모서리 0px"/);
+  stages[1].scripts.push({path: 'scripts/pin.mjs', label: '핀'});
+  stages[1].checks = ['npm run a 로 확인'];
+  stages[0].checks = ['워터마크 있을 때만 가운데 기준'];
+  assert.deepEqual(findStaleStageBodies({stages, discussions, npmScripts: {a: 'node a'}}), []);
+});
+
+test('실제 지도: 23단계 본문에 낡은 본문(빠진 도구·없는 명령·옛 문구)이 0건이다(12/06 16건 채움)', () => {
+  const discussions = JSON.parse(readFileSync(join(projectDir, 'knowledge', 'workflow-map', 'discussions.json'), 'utf8'));
+  const npmScripts = JSON.parse(readFileSync(join(projectDir, 'package.json'), 'utf8')).scripts;
+  const r = findStaleStageBodies({discussions, npmScripts});
+  assert.deepEqual(r.map((x) => x.text), [], '결정을 반영했으면 단계 본문(도구·점검 글)도 같이 고친다');
 });

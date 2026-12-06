@@ -1906,6 +1906,20 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": ""
+    },
+    {
+      "id": "time-20261206-35",
+      "task": "지도 본문 1-1·1-2 낡은 본문 감지",
+      "estimateMin": [
+        30,
+        60
+      ],
+      "startedAt": "2026-12-06T23:09:17+09:00",
+      "endedAt": null,
+      "actualMin": null,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5"
     }
   ],
   "ideaComments": {

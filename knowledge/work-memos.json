@@ -936,6 +936,30 @@
           "at": "2026-12-06T18:00:43+09:00"
         }
       ]
+    },
+    {
+      "id": "test-20261206-9",
+      "kind": "test",
+      "title": "다른 PC에서 대화를 열 때 'UA9AKL2가 한 일'과 PC 준비 확인이 실제로 뜨는지",
+      "detail": "12/06 PC 맥락 잇기 ④·⑤. 이 PC(UA9AKL2)에서는 실제 대화 시작 훅으로 끝까지 확인: 다른 PC(GPI3LM1)의 조사탭 쌓기 2건이 안내 맨 위에 뜸, 준비 상태 파일이 저절로 커밋(끝에 PC: DESKTOP-UA9AKL2)·푸시됨(09d435be), 아이콘을 치우면 저절로 다시 만들고 '방금 저절로 함'으로 알림. 남은 끝단: GPI3LM1이 받은 뒤 대화를 열면 ① 안내에 'DESKTOP-UA9AKL2'가 한 커밋들이 뜨는지 ② 그 PC 준비 상태 파일(DESKTOP-GPI3LM1.setup.json)이 생겨 지도 'PC별 준비 상태'에 두 대가 보이는지 ③ 그 PC에 없는 도구(yt-dlp·장면 찾기 등)가 '사람이 할 것'으로 뜨는지.",
+      "stageIds": [
+        "S_REVIEW"
+      ],
+      "createdAt": "2026-12-06T18:16:49+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "GPI3LM1에서 다음 대화를 열 때 그 PC의 AI가 확인하고 닫습니다.",
+          "by": "AI",
+          "at": "2026-12-06T18:16:49+09:00"
+        }
+      ]
     }
   ],
   "todoComments": {
@@ -1199,11 +1223,13 @@
         30
       ],
       "startedAt": "2026-12-06T17:52:09+09:00",
-      "endedAt": null,
-      "actualMin": null,
+      "endedAt": "2026-12-06T18:17:18+09:00",
+      "actualMin": 17,
       "memoId": "",
       "pc": "DESKTOP-UA9AKL2",
-      "ai": "Claude Opus 5.5"
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 8,
+      "note": ""
     }
   ],
   "ideaComments": {

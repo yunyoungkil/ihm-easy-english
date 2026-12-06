@@ -5696,6 +5696,11 @@
             "text": "③ 끝(12/06 15:31~). 이제 대표님이 지도·메모함에 코멘트·아이디어·버그를 쓰거나 논의 상태를 바꾸면, 서버가 그 파일만 골라 바로 올립니다(AI가 하던 다른 일은 같이 안 올라감). 다른 PC가 먼저 올려서 막히면 지도 맨 위 고장에 '안 올린 대표님 글 N건'이 뜨고, 다음 대화 시작 때 받은 뒤 다시 올립니다. 실제 저장소 두 개로 끝까지 돌려 본 시험 4개 통과. 남은 확인: 대표님이 다음에 실제로 쓴 글이 다른 PC 지도에 뜨는지(test 메모).",
             "by": "AI",
             "at": "2026-12-06T15:36:56+09:00"
+          },
+          {
+            "text": "✅ ④·⑤ 끝(12/06 17:52~18:25 · DESKTOP-UA9AKL2, 짐작 10~30분). ④ 이제 모든 커밋 끝에 \"PC: 컴퓨터 이름\"이 저절로 붙고, 업로드·고정 댓글·20분 경쟁 분석처럼 커밋이 안 남는 일은 PC별 기록 파일에 남아 저절로 올라갑니다. 대화를 열면 \"이 PC 마지막 대화 이후 다른 PC가 한 일\"이 맨 위에 뜨고(같은 날 두 번째 대화도), 지도 맨 위에 \"🖥️ 최근 한 일\" 판과 단계마다 \"최근 한 일\" 줄이 생겼습니다. ⑤ PC마다 할 일 목록 한 장(검사 켜기·아이콘·영상 도구 3개)을 대화 시작 때 확인해, 아이콘·검사 켜기는 저절로 하고 설치는 할 일로 알립니다. 지도에 \"🧰 PC별 준비 상태\" 표. 실제 훅으로 끝까지 확인(다른 PC 조사탭 2건 표시, 아이콘 치웠다 저절로 다시 만듦, 상태 파일 저절로 올림). 남은 끝단: 다른 PC가 열 때(test-20261206-9). 덤: 대표님이 새로 쓴 아이디어가 AI 안내에 안 뜨는 버그(bug-20261206-8)는 따로 고침 예정.",
+            "by": "AI",
+            "at": "2026-12-06T18:25:00+09:00"
           }
         ]
       }
@@ -5715,11 +5720,11 @@
       },
       {
         "id": "relay-activity-log",
-        "label": "⬜ ④ 한 일 기록(PC·시각·단계) → 지도·브리핑"
+        "label": "✅ ④ 한 일 기록(PC·시각·단계) → 지도·브리핑 (12/06 완료)"
       },
       {
         "id": "relay-per-pc",
-        "label": "⬜ ⑤ PC마다 할 일 넘겨주기"
+        "label": "✅ ⑤ PC마다 할 일 넘겨주기 (12/06 완료)"
       },
       {
         "id": "relay-verify-gate",
@@ -5755,7 +5760,95 @@
         "itemId": "relay-verify-gate",
         "stageId": "S_REVIEW"
       }
-    ]
+    ],
+    "appliedItems": {
+      "relay-activity-log": {
+        "state": "active",
+        "note": "커밋 끝 \"PC: 이름\"(커밋 메시지 검사가 붙임)·조사탭 쌓기 기록·knowledge/activity/<PC>.jsonl(업로드·고정 댓글·20분 경쟁 분석)을 모아, 대화 시작 안내 \"다른 PC가 한 일\"(이 PC 마지막 대화 이후)과 지도 \"최근 한 일\"(48시간, 단계별 줄 포함)에 보인다. PC 기록 파일은 대표님 글과 같은 길로 저절로 올라간다.",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/pc-activity.test.mjs",
+              "has": "실제 커밋 검사 훅이 PC 이름을 붙이고"
+            },
+            {
+              "path": "scripts/tests/pc-activity.test.mjs",
+              "has": "다른 PC가 한 일만 안내에 띄우고"
+            },
+            {
+              "path": "scripts/tests/owner-write-push.test.mjs",
+              "has": "PC 기록 파일(한 일·준비 상태)은 처음 생겨도"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/commit-guard.mjs",
+            "has": "addPcTrailer(message)"
+          },
+          {
+            "path": "scripts/session-briefing-hook.mjs",
+            "has": "withOtherPc"
+          },
+          {
+            "path": "scripts/workflow-map.mjs",
+            "has": "renderActivitySummary(state.activities"
+          },
+          {
+            "path": "scripts/youtube-analytics-server.mjs",
+            "has": "function recordPcActivity"
+          },
+          {
+            "path": "scripts/post-publish-pipeline.mjs",
+            "has": "kind: '고정 댓글 올림'"
+          },
+          {
+            "path": "scripts/owner-write-push.mjs",
+            "has": "export const pcOwnFiles"
+          }
+        ],
+        "verify": {
+          "memo": "test-20261206-9",
+          "evidence": "12/06 18:14 이 PC에서 실제 대화 시작 훅: 안내 맨 위에 \"[다른 PC가 한 일 …] DESKTOP-GPI3LM1 2건(조사탭 쌓기 12:16·12:19)\", 저절로 올린 커밋 09d435be 끝에 \"PC: DESKTOP-UA9AKL2\", 원격에 있음. 다른 PC 쪽 끝단은 test-20261206-9."
+        }
+      },
+      "relay-per-pc": {
+        "state": "active",
+        "note": "목록 knowledge/pc-setup.json(검사 켜기·바탕화면 아이콘·ffmpeg·yt-dlp·장면 찾기). 대화 시작 때 확인해 되돌리기 쉬운 것(검사 켜기·아이콘)만 바로 하고 \"방금 저절로 함\", 설치는 \"사람이 할 것\"으로 안내. PC별 결과 knowledge/activity/<PC>.setup.json(바뀔 때만 씀) → 지도 \"PC별 준비 상태\". 도구에 \"PC마다 한 번\"을 쓰고 목록에 안 올리면 시험이 막는다.",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/pc-setup.test.mjs",
+              "has": "'PC마다 한 번'이라고 적었으면"
+            },
+            {
+              "path": "scripts/tests/pc-setup.test.mjs",
+              "has": "auto 아닌 것은 할 일로만 남긴다"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "knowledge/pc-setup.json",
+            "has": "\"id\": \"desktop-icon\""
+          },
+          {
+            "path": "scripts/session-briefing-hook.mjs",
+            "has": "runPcSetup({projectDir})"
+          },
+          {
+            "path": "scripts/workflow-map.mjs",
+            "has": "renderSetupSummary(state.pcSetupStatuses"
+          }
+        ],
+        "verify": {
+          "memo": "test-20261206-9",
+          "evidence": "12/06 18:12 이 PC에서 바탕화면 아이콘을 치우고 확인을 돌리자 아이콘을 다시 만들고 \"방금 저절로 함: 바탕화면 대시보드 아이콘\"(3.4초, 다섯 항목 모두 갖춤). 상태 파일 DESKTOP-UA9AKL2.setup.json 저절로 커밋·푸시(09d435be)."
+        }
+      }
+    }
   },
   {
     "id": "2026-12-06-chat-mindmap-slogan",

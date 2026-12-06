@@ -1,5 +1,86 @@
 [
   {
+    "id": "2026-12-06-chat-auto-handoff-3col",
+    "date": "2026-12-06",
+    "status": "applied",
+    "source": "chat",
+    "title": "대화 결정: 커밋 직후·맥락 압축 직전마다 오늘 인수인계 문서에 3칸(끝낸 일·남은 일·주의) 자동 기록",
+    "summary": "한도 도달 직전 수동 기록 대신, 커밋 직후(.githooks/post-commit)와 맥락 압축 직전(PreCompact 훅)마다 오늘 인수인계 파일 하단 표에 ① 끝낸 파일·단계, ② 이어서 할 파일·남은 일, ③ 주의(안전선·중복) 1줄을 자동으로 남긴다.",
+    "why": "12/06 대표님 아이디어(idea-2026-12-06-7721d1566d): AI는 한도 직전을 미리 알 수 없어 끊기기 직전에 쓰지 못한다. 끊겨도 남도록 커밋·압축 시점마다 계속 남긴다.",
+    "currentAndGaps": [
+      "전: 대화가 한도로 끊기면 인수인계 파일이 마지막 대화 중간 상태를 못 남겼다."
+    ],
+    "proposal": [
+      "scripts/handoff-auto.mjs(--post-commit / --pre-compact) + .githooks/post-commit + PreCompact 훅 + 시작 훅 직전 줄 연결"
+    ],
+    "tradeoffs": [
+      "자동 올림 커밋이나 handoff 단독 커밋은 무한 반복을 막기 위해 건너뛴다."
+    ],
+    "relatedFiles": [
+      {
+        "path": "scripts/handoff-auto.mjs",
+        "label": "자동 인수인계 기록기"
+      },
+      {
+        "path": ".githooks/post-commit",
+        "label": "커밋 직후 훅"
+      },
+      {
+        "path": ".claude/settings.json",
+        "label": "압축 직전 훅"
+      }
+    ],
+    "comments": {},
+    "appliedItems": {
+      "auto-handoff-3col": {
+        "state": "active",
+        "note": "커밋 직후·압축 직전 자동 3칸 표 기록 + 시작 훅 연결",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/handoff-auto.test.mjs",
+              "has": "저장소 훅: .githooks/post-commit과 .claude/settings.json PreCompact 훅이 연결돼 있다"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/handoff-auto.mjs",
+            "has": "export function appendHandoffLog"
+          },
+          {
+            "path": ".githooks/post-commit",
+            "has": "handoff-auto.mjs --post-commit"
+          },
+          {
+            "path": ".claude/settings.json",
+            "has": "\"PreCompact\""
+          },
+          {
+            "path": "scripts/session-briefing-hook.mjs",
+            "has": "latestAutoHandoff"
+          }
+        ],
+        "verify": {
+          "evidence": "handoff-auto.test.mjs 5개·handoff.test.mjs 5개 통과 + 실제 커밋 후 knowledge/handoff/2026-12-06.md 자동 기록 확인"
+        }
+      }
+    },
+    "linkItems": [
+      {
+        "id": "auto-handoff-3col",
+        "label": "① 커밋·압축 시점 자동 3칸 인수인계 기록"
+      }
+    ],
+    "suggestedLinks": [
+      {
+        "itemId": "auto-handoff-3col",
+        "stageId": "S_REVIEW"
+      }
+    ]
+  },
+  {
     "id": "2026-12-06-chat-slogan-stage-links",
     "date": "2026-12-06",
     "status": "applied",

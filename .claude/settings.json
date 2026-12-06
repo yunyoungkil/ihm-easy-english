@@ -77,6 +77,17 @@
           }
         ]
       }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/handoff-auto.mjs\" --pre-compact",
+            "timeout": 15
+          }
+        ]
+      }
     ]
   },
   "enabledPlugins": {

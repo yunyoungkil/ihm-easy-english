@@ -24,6 +24,7 @@ import {
   renderSessionStartOutput,
 } from './growth-rules.mjs';
 import {handoffLine, latestHandoff} from './handoff.mjs';
+import {latestAutoHandoff} from './handoff-auto.mjs';
 import {dripRestSuffix, readDripState} from './hub-drip.mjs';
 import {loadPending, pendingBriefingLine} from './hub-pending.mjs';
 import {auditGovernance, wikiHealthLine} from './lint-knowledge.mjs';
@@ -126,6 +127,14 @@ const withPendingLine = (text) => {
 };
 const withPullNote = (text) => (pullNote ? `${pullNote}
 ${text}` : text);
+const withAutoHandoff = (text) => {
+  try {
+    const h = latestAutoHandoff(projectDir);
+    return h ? `${text}\n🔁 직전 자동 인수인계(${h.when}): ${h.done} → 다음: ${h.next}` : text;
+  } catch {
+    return text;
+  }
+};
 
 // 다른 PC가 한 일(2026-12-06 PC 맥락 잇기 ④): 이 PC의 마지막 대화 이후 다른 PC의 커밋·조사탭 쌓기·업로드 등을 몇 줄로.
 // 같은 날 두 번째 대화에도 보인다. 처음 쓰는 PC는 최근 24시간을 본다. 읽기에 실패해도 대화 시작은 막지 않는다.
@@ -164,7 +173,7 @@ if (checkDaily) {
       lastBriefingAt: state?.lastBriefingAt,
       handoffNote: handoffLine(latestHandoff(projectDir)),
     });
-    process.stdout.write(`${renderSessionStartOutput(withPullNote(withOtherPc(withPendingLine(withWorkMemos(continuation)))))}\n`);
+    process.stdout.write(`${renderSessionStartOutput(withAutoHandoff(withPullNote(withOtherPc(withPendingLine(withWorkMemos(continuation))))))}\n`);
     process.exit(0);
   }
   // 여기까지 왔으면 오늘 첫 대화다(브리핑 기록은 끝에서 남긴다). 점검·동기화와 나란히 네이버 자동 수집을 뒤에서 띄운다(기다리지 않음, 2026-12-05).
@@ -202,4 +211,4 @@ if (check?.briefing) {
 if (!skipSync || Boolean(process.env.BRIEFING_STATE_FILE)) {
   await recordBriefingDone({statePath});
 }
-process.stdout.write(`${renderSessionStartOutput(withPullNote(withOtherPc(withPendingLine(withWorkMemos(buildBriefingContext(check, nextActions, handoffLine(latestHandoff(projectDir))))))))}\n`);
+process.stdout.write(`${renderSessionStartOutput(withAutoHandoff(withPullNote(withOtherPc(withPendingLine(withWorkMemos(buildBriefingContext(check, nextActions, handoffLine(latestHandoff(projectDir)))))))))}\n`);

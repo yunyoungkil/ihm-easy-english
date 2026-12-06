@@ -1,0 +1,3 @@
+#!/bin/sh
+# 커밋 직후 자동 인수인계 3칸 기록 (scripts/handoff-auto.mjs). 실패해도 커밋은 막지 않는다.
+node scripts/handoff-auto.mjs --post-commit || true

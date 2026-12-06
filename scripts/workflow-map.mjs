@@ -5610,6 +5610,7 @@ export async function generateWorkflowMaps(projectDir, {now = new Date(), outDir
     counts: state.counts,
     filesWritten,
     filesUnchanged,
+    stageStatuses: Object.fromEntries([...state.stageStates.entries()].map(([id, v]) => [id, v.status])), // 단계 불 색깔(D-2 이력 재료)
   };
 }
 

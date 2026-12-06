@@ -299,7 +299,11 @@ async function run() {
   // 전체 워크플로우·데이터·참고자료·검수 연결 지도를 최신 상태로 자동 갱신한다(2026-12-01).
   await step('workflowMap', async () => {
     const {generateWorkflowMaps} = await import('./workflow-map.mjs');
-    return generateWorkflowMaps(projectDir, {now: new Date()});
+    const r = await generateWorkflowMaps(projectDir, {now: new Date()});
+    // 단계 불 색깔 이력 한 줄(D-2, 2026-12-06): 루프 담당 PC만 쓰고 데이터 올리기로 같이 올라간다
+    const {appendStageHistory} = await import('./stage-history.mjs');
+    r.stageHistory = appendStageHistory(projectDir, r.stageStatuses, {now: new Date()});
+    return r;
   });
 
   await step('dashboard', async () => {

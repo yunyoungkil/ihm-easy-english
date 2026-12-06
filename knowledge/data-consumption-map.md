@@ -55,6 +55,7 @@
 | `analysis-failures.json` | 리포트 분석 실패 기록 | `scripts/daily-loop.mjs`, `scripts/youtube-analytics-server.mjs` | 운영 | 영구 실패 영상을 다시 시도하지 않게 막는다 |
 | `daily-loop.json` | 매일 루프(PC마다 따로, 깃 미추적) | `scripts/loop-report.mjs` → `scripts/loop-health.mjs`, `scripts/workflow-map.mjs` | 운영 | 브리핑의 자동 루프 점검 줄 · 연결 지도의 루프 상태. 아래 공유본과 견줘 더 최근 실행을 쓴다 |
 | `daily-loop-shared.json` | 매일 루프(루프 담당 PC만, 데이터 올리기 직전 `scripts/loop-report.mjs`, 2026-12-05) | `scripts/loop-report.mjs` → `scripts/loop-health.mjs`, `scripts/workflow-map.mjs` | 운영 | 실행 기록의 PC 공유본. 루프를 안 돌리는 PC도 지난 새벽 결과(단계별 성공·실패·검사 수)를 본다. 전에는 노트북이 옛 기록으로 "16일째 안 돎"이라 잘못 알렸다 |
+| `stage-status-history.json` | 매일 루프 지도 그리기 단계(루프 담당 PC만, `scripts/stage-history.mjs`, 2026-12-06 지도 본문 D-2) | `scripts/stage-history.mjs`(지난 줄과 비교해 바뀐 단계 기록) · 다음 묶음 D-7(상태 확인 시각)·D-8(근거 없음 표시)도 읽을 예정 | 운영 | 단계별 불 색깔(정상·점검·대기·고장) 최근 30회와 바뀐 단계 |
 | `studio-import-log.json` | 조사탭 파일 가져오기(`scripts/import-studio-research.mjs`, 2026-12-05) | `scripts/import-studio-research.mjs`(같은 파일의 `STUDIO_IMPORT_LOG_REL`을 연결 지도·브리핑 점검이 불러 조사탭 갈래 판정) | 운영 | 가져오기 실행 기록(최근 30번: 파일·저장·갱신·대기·삭제 수). 오늘 조사탭을 했는지 판정한다. |
 | `daily-loop-server.log` | 매일 루프가 띄운 서버의 기록 | `scripts/daily-loop.mjs` | 운영 | 고장 원인 확인용 |
 | `briefing-state.json` | 시작 브리핑(`scripts/briefing-sync.mjs`, 깃 미추적·PC 로컬) | `scripts/briefing-sync.mjs`, `scripts/briefing.mjs`, `scripts/session-briefing-hook.mjs` | 운영 | 하루 1회(KST) 자동 브리핑·수집 완료 날짜 기록. 같은 날 이어 가는 새 채팅에서 중복 수집과 브리핑 반복을 막는다(2026-11-20 신설) |

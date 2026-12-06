@@ -48,7 +48,9 @@ import {
   loadLoopHealth,
   loadWorkflowLoopDiagnosis,
   loadWorkflowSignals,
+  studioImportToday,
 } from './loop-health.mjs';
+import {STUDIO_IMPORT_LOG_REL} from './import-studio-research.mjs';
 import {loadPublishRules} from './youtube-publisher.mjs';
 import {pickDailyPillar1Keywords} from './pillar2-competitor-hub.mjs';
 
@@ -215,6 +217,11 @@ const sample = decideSampleSize(liveLong.slice(0, 3).map((v) => latestImpression
 const shortsStatuses = (existsSync(packagesDir) ? readdirSync(packagesDir, {withFileTypes: true}) : [])
   .filter((d) => d.isDirectory() && shortsPackageEpisode(d.name) && existsSync(join(packagesDir, d.name, 'shorts-status.json')))
   .map((d) => ({name: d.name, ...readJson(join(packagesDir, d.name, 'shorts-status.json'), {})}));
+// 영상별로 7일 정산을 며칠 차까지 적었나(롱폼은 패키지, 쇼츠는 같은 이름의 제작 폴더 REVIEW.md, 2026-12-06).
+const reviewedDaysById = new Map([
+  ...packages.filter((p) => p.videoId).map((p) => [p.videoId, p.review?.reviewedDays || 0]),
+  ...shortsStatuses.filter((s) => s.videoId).map((s) => [s.videoId, reviewState(findVideoFolder(s.name)).reviewedDays || 0]),
+]);
 const longformStatuses = packages.map((p) => ({name: p.name, status: p.status, scheduledFor: p.scheduledFor}));
 const traffic7d = analytics.trafficSources7d;
 const comments = readJson(join(projectDir, 'data', 'youtube', 'comments.json'), {commentsByVideo: {}});
@@ -248,11 +255,13 @@ function collectRecentChanges(dir) {
   }
 }
 
-function collectGrowthPulse({catalogVideos = [], backlog = [], shortsStatuses = [], reviewsDue = [], packages = [], today = new Date()}) {
+function collectGrowthPulse({catalogVideos = [], backlog = [], shortsStatuses = [], reviewsDue = [], packages = [], reviewedDaysById = new Map(), today = new Date()}) {
   const reviews = reviewsDue.map((r) => ({name: r.name, kind: r.kind, age: r.age, due: r.due}));
 
+  // 이미 7일 정산을 적은 영상(REVIEW.md "## 실제" 7일 이상)은 뺀다(2026-12-06: EP28을 12/05에 정산했는데 "지금 정산"으로 떴다).
   const upcomingSettlements = catalogVideos
     .filter((v) => isPublic(v) && v.publishedAt)
+    .filter((v) => (reviewedDaysById.get(v.videoId) || 0) < 7)
     .map((v) => {
       const age = daysSince(v.publishedAt);
       const pubDate = new Date(v.publishedAt);
@@ -307,7 +316,7 @@ const briefing = {
   },
   weekly: weeklyComparison(analytics.daily || []),
   recent: recentPublished(catalogVideos, analytics.videoPerformance || [], today, 7, studioRecentVideos),
-  growthPulse: collectGrowthPulse({catalogVideos, backlog, shortsStatuses, reviewsDue, packages, today}),
+  growthPulse: collectGrowthPulse({catalogVideos, backlog, shortsStatuses, reviewsDue, packages, reviewedDaysById, today}),
   recentChanges: collectRecentChanges(projectDir),
   shortsLink: shortsLinkLive(shortsStatuses, today)
     ? traffic7d?.rows?.length
@@ -329,6 +338,8 @@ const briefing = {
   dataWorkflowBoard: (() => { try { return buildDataWorkflowBoard(projectDir, today); } catch { return null; } })(),
   // 조사탭 1단계 요청문에 넣을 오늘 기둥 1 키워드(2026-12-06, 매일 루프와 같은 고르기)
   studioResearchKeywords: (() => { try { return pickDailyPillar1Keywords(projectDir, today, 2); } catch { return []; } })(),
+  // 조사탭 오늘 했나 — 지도와 같은 판정(2026-12-06)
+  studioImportToday: (() => { try { return studioImportToday({now: today, log: readJson(join(projectDir, ...STUDIO_IMPORT_LOG_REL.split('/')), null)}); } catch { return null; } })(),
   afterPublish: afterPublishTasks({
     longform: packages.filter((p) => p.kind === '롱폼').map((p) => ({...p, episode: episodeOf(p.name)})),
     shorts: shortsStatuses.map((s) => ({...s, episode: shortsPackageEpisode(s.name)})),

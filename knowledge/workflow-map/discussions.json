@@ -5097,7 +5097,10 @@
             "path": "AGENTS.md",
             "has": "예상 시간은 재서 쌓는다"
           }
-        ]
+        ],
+        "verify": {
+          "evidence": "12/06 시간 기록 7건이 실제로 쌓였고(time-start/time-end), 브리핑·시작 훅 메모장 줄에 \"실제는 예상의 0.1배(중간값)\"가 떴다."
+        }
       }
     },
     "linkItems": [
@@ -5298,7 +5301,10 @@
             "path": "scripts/workflow-map.mjs",
             "has": "💡 아이디어 직접 쓰기"
           }
-        ]
+        ],
+        "verify": {
+          "memo": "test-20261206-1"
+        }
       },
       "desktop-launcher": {
         "state": "active",
@@ -5329,7 +5335,10 @@
             "path": "scripts/workflow-map.mjs",
             "has": "id=\"back-to-dashboard\""
           }
-        ]
+        ],
+        "verify": {
+          "evidence": "12/06 낮 DESKTOP-GPI3LM1 아이콘 실행기 끝까지 통과. 12/06 오후 DESKTOP-UA9AKL2에서 npm run desktop-icon 설치 뒤 아이콘이 하는 일(open-dashboard.mjs) 실행: 대시보드 켜져 있음 → 화면 검사 ALL CLIENT TABS AND FUNCTIONS VERIFIED → 연결 지도 응답 정상."
+        }
       },
       "studio-research-relay-line": {
         "state": "active",
@@ -5352,7 +5361,10 @@
             "path": "scripts/growth-check.mjs",
             "has": "studioResearchKeywords"
           }
-        ]
+        ],
+        "verify": {
+          "evidence": "12/06 오후 DESKTOP-UA9AKL2 npm run briefing -- --force: 다른 PC가 12:19에 쌓은 날이라 \"오늘은 이미 쌓음 — DESKTOP-GPI3LM1 12:19 (오늘 2번)\"만 나오고 요청문은 안 나옴, 알림판도 같은 판정. 안 쌓은 날의 요청문(오늘 키워드)은 시험으로 확인."
+        }
       }
     },
     "linkItems": [
@@ -5474,7 +5486,10 @@
             "path": "scripts/youtube-analytics-server.mjs",
             "has": "/api/hub-drip/status"
           }
-        ]
+        ],
+        "verify": {
+          "memo": "test-20261206-2"
+        }
       }
     },
     "linkItems": [
@@ -5565,6 +5580,11 @@
             "text": "12/06 오후 대표님이 밝힌 큰 그림(뜻 그대로 정리): 마인드맵은 대표님과 AI가 같이 쓰는 머리다. 어느 PC에서든 지도를 열면 작업 흐름과 대표님 생각을 한 번에 알고, 루프 첫 단계부터 단계마다 걸린 파일·규칙·정책을 찾아 가장 짧은 길로 끝 단계까지 가서 고치기·보완·업그레이드·기능 추가를 하고, 시험하고, 기록을 남기고, 바로 루프에 잇는다. 이 모든 것이 마인드맵 슬로건대로 돌아야 한다. 이 논의(PC 사이 맥락 잇기)는 그 그림의 한 조각이고, 6묶음(끝까지 돌려 봤는지 저장이 확인)을 대표님 지시로 넣음.",
             "by": "AI",
             "at": "2026-12-06T14:57:30+09:00"
+          },
+          {
+            "text": "✅ 1·2·6묶음 끝(12/06 15:04~15:15 실제 11분, 짐작 30~60분 · DESKTOP-UA9AKL2). ① 받기 뒤 지도 다시 그리기(받을 게 없어도 대화 시작 때는 그림, 받기가 막혀도 그림) + 같은 날 두 번째 대화도 대시보드 켜기 → 대화 시작 훅을 실제로 돌려 지도 요약에 방금 만든 시험 메모가 들어간 것 확인, 대시보드 200. ② 조사탭 요청문 줄·알림판이 지도와 같은 판정(오늘 어느 PC든 쌓았나) → 브리핑 실제 실행: '오늘은 이미 쌓음 — DESKTOP-GPI3LM1 12:19 (오늘 2번)'. 정산 끝난 EP28 롱폼·쇼츠는 정산 예정에서 빠짐. 덤으로 찾은 고장: 요청문 키워드를 엉뚱한 곳에서 읽어 늘 기본값 '영어 발음'만 나갔음 → 고침. ⑥ 12/06 이후 반영 결정은 verify(끝까지 돌려 본 근거 또는 열린 시험 메모) 없으면 지도 빠짐·커밋 막힘. 오늘 반영 결정 5개에 적용: 확인 끝 3, 시험 대기 2(test-20261206-1 메모함 직접 쓰기가 다른 PC에 뜨는지, test-20261206-2 20분마다 분석이 실제로 되는지). 시험 전체 1324 통과. 다른 PC 쪽 끝단(그 PC가 받은 뒤 지도·브리핑)은 그 PC가 대화를 열 때 확인.",
+            "by": "AI",
+            "at": "2026-12-06T15:15:45+09:00"
           }
         ]
       }
@@ -5572,11 +5592,11 @@
     "linkItems": [
       {
         "id": "relay-map-refresh",
-        "label": "🔄 ① 받은 뒤 지도 다시 그리기·대화마다 대시보드 켜기"
+        "label": "✅ ① 받은 뒤 지도 다시 그리기·대화마다 대시보드 켜기 (12/06 완료)"
       },
       {
         "id": "relay-briefing-follows-map",
-        "label": "🔄 ② 브리핑은 지도 판정을 따른다(조사탭·정산)"
+        "label": "✅ ② 브리핑은 지도 판정을 따른다(조사탭·정산) (12/06 완료)"
       },
       {
         "id": "relay-owner-push",
@@ -5592,7 +5612,7 @@
       },
       {
         "id": "relay-verify-gate",
-        "label": "🔄 ⑥ 반영 완료 전에 실전 확인 또는 시험 메모 필수"
+        "label": "✅ ⑥ 반영 완료 전에 실전 확인 또는 시험 메모 필수 (12/06 완료)"
       }
     ],
     "suggestedLinks": [

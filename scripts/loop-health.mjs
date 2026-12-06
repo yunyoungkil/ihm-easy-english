@@ -78,10 +78,26 @@ export function checkNaverAuto({now = new Date(), store = null, firstConversatio
   return {id: 'y1-naver-auto', text: `네이버 자동완성 ${missing.length}개(${list})를 아직 못 받았다 — 오늘 자동 수집 ${lastRun.blocked ? '막힘' : '결과 부족'}: ${lastRun.reason || '이유 기록 없음'}`};
 }
 
+/**
+ * 조사탭을 오늘(KST) 어느 PC에서든 쌓았나 — 지도·브리핑 요청문 줄·데이터 알림판이 모두 이 판정 하나를 쓴다(2026-12-06:
+ * 다른 PC가 낮에 쌓았는데 브리핑 줄만 지도 판정을 안 보고 또 달라고 했다). 가져오기 기록은 저장소로 두 PC가 같이 본다.
+ * 반환: {done, runs:[{at, pc, files, broken}], last:{at, pc, time:'HH:MM', broken}|null}
+ */
+export function studioImportToday({now = new Date(), log = null} = {}) {
+  const runs = (Array.isArray(log?.runs) ? log.runs : []).filter((r) => isSameKstDay(r?.at, now)).sort((a, b) => String(a.at).localeCompare(String(b.at)));
+  const lastRun = runs.at(-1);
+  const kstTime = (iso) => new Date(new Date(iso).getTime() + KST_OFFSET_MS).toISOString().slice(11, 16);
+  return {
+    done: runs.length > 0,
+    runs,
+    last: lastRun ? {at: lastRun.at, pc: lastRun.pc || 'PC 기록 없음', time: kstTime(lastRun.at), broken: Array.isArray(lastRun.broken) ? lastRun.broken.length : 0} : null,
+  };
+}
+
 /** 4) 조사탭(대표님 손작업): 오늘 가져오기 실행 기록이 없으면 고장이 아니라 대표님을 기다리는 일이다. 기록 파일이 없어도 같다(한 번도 안 한 것). */
 export function checkStudioImport({now = new Date(), log = null} = {}) {
   const runs = Array.isArray(log?.runs) ? log.runs : [];
-  if (runs.some((r) => isSameKstDay(r?.at, now))) return null;
+  if (studioImportToday({now, log}).done) return null;
   const lastAt = runs.map((r) => r?.at).filter((a) => kstDayOf(a)).sort().pop();
   return {id: 'y1-studio-import', who: '대표님', text: `조사탭 가져오기가 오늘(${kstDayOf(now)}) 아직 없다 — 마지막 ${lastAt ? kstDayOf(lastAt) : '기록 없음'}`};
 }
@@ -627,9 +643,11 @@ export function buildDataWorkflowBoard(projectDir, now = new Date()) {
   const actionItems = [];
   const p2AgeDays = ledger?.updatedAt ? Math.floor(ageMs(ledger.updatedAt, now) / D) : Infinity;
   if (missingTags.length > 0 || p2AgeDays > PILLAR2_FRESH_DAYS || shortsCount === 0 || lowCount === 0) {
-    const turn = Math.floor(now.getTime() / D) % 2 === 0 ? '쇼츠' : '롱폼';
+    // 조사탭 상태는 지도와 같은 판정(studioImportToday)을 쓴다(2026-12-06: 날짜 홀짝으로 "오늘 ○○ 차례"를 띄워 다른 PC가 이미 쌓은 날에도 또 하라고 했다).
+    const today = studioImportToday({now, log: readJson(join(projectDir, ...STUDIO_IMPORT_LOG_REL.split('/')), null)});
+    const studioState = today.done ? `오늘 조사탭은 ${today.last.pc}가 ${today.last.time}에 쌓음` : '오늘 조사탭 아직(대표님 차례)';
     actionItems.push(
-      `기둥 1·2 보충: 키워드 ${p1.seeds.length}건${missingTags.length ? `(누락: ${missingTags.join('·')})` : ''} · 경쟁 허브 ${hubItems.length}편(쇼츠 ${shortsCount}·저배수 ${lowCount}) — 오늘 조사탭 ${turn} 보충 차례`,
+      `기둥 1·2 보충: 키워드 ${p1.seeds.length}건${missingTags.length ? `(누락: ${missingTags.join('·')})` : ''} · 경쟁 허브 ${hubItems.length}편(쇼츠 ${shortsCount}·저배수 ${lowCount}) — ${studioState}`,
     );
   }
   if (coldTargets.length > 0) {

@@ -28,7 +28,7 @@ import {loadPending, pendingBriefingLine} from './hub-pending.mjs';
 import {auditGovernance, wikiHealthLine} from './lint-knowledge.mjs';
 import {startBackgroundSync} from './pc-sync.mjs';
 import {startNaverAutoInBackground} from './pillar1-keywords.mjs';
-import {describeResult, safePull} from './safe-pull.mjs';
+import {describeResult, redrawWorkflowMap, safePull} from './safe-pull.mjs';
 import {setupAutomationChrome} from './setup-automation-chrome.mjs';
 import {loadWorkMemos, renderWorkMemoSection} from './work-memo.mjs';
 
@@ -64,7 +64,9 @@ ensureGitHooks();
 let pullNote = '';
 if (process.env.BRIEFING_NO_SYNC !== '1') {
   try {
-    const pulled = await safePull({projectDir});
+    // 받을 게 없어도 지도를 다시 그린다(2026-12-06): 이 PC에만 있는 변경·다른 PC가 올린 것이 AI가 읽는 지도 요약에 바로 보이게.
+    const pulled = await safePull({projectDir, redrawMap: 'always'});
+    if (pulled.map === undefined) await redrawWorkflowMap(projectDir); // 받기가 막혀도 지금 상태로는 그린다
     if (pulled.ok === false || pulled.skipped === undefined && (pulled.restored.length > 0 || pulled.conflictsNonData.length > 0)) pullNote = `[git 받기] ${describeResult(pulled)}`;
   } catch (err) {
     pullNote = `[git 받기] 받기 실패: ${err.message}`;
@@ -113,6 +115,8 @@ const checkDaily = !force && (!skipSync || Boolean(process.env.BRIEFING_STATE_FI
 if (checkDaily) {
   const state = await readBriefingState(statePath);
   if (await hasBriefedToday({state})) {
+    // 같은 날 두 번째 대화도 대시보드가 꺼져 있으면 켠다(2026-12-06: 오후 대화에 꺼져 있었고 20분마다 경쟁 분석도 멈춰 있었음).
+    if (!skipSync) await ensureDashboard({waitMs: 12000}).catch(() => null); // allow-literal: SessionStart 훅 60초 한도 안에서 서버 켜기 대기
     const continuation = buildContinuationContext({
       lastBriefingAt: state?.lastBriefingAt,
       handoffNote: handoffLine(latestHandoff(projectDir)),

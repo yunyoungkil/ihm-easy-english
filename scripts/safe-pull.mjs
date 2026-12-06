@@ -26,6 +26,24 @@ const GIT_TIMEOUT_MS = 2 * 60 * 1000; // allow-literal: 받기 한 번에 2분(�
 const ERROR_MAX_CHARS = 400; // allow-literal: 오류 문구 길이 제한
 
 const toPosix = (p) => String(p).replace(/\\/g, '/');
+const MAP_TIMEOUT_MS = 2 * 60 * 1000; // allow-literal: 지도 다시 그리기 상한 2분(실측 1초 남짓)
+
+/**
+ * 연결 지도 다시 그리기(2026-12-06 대표님: 다른 PC가 한 일이 이 PC 지도에 바로 보여야 한다).
+ * 지도는 지도 화면을 열 때만 다시 그려져서, 받은 뒤 AI가 읽는 지도 요약이 다른 PC가 마지막으로 올린 그림 그대로였다.
+ * 지도 코드가 없는 저장소(시험용 임시 저장소)에서는 아무것도 하지 않는다. 던지지 않는다.
+ * 반환: 'redrawn' | 'no-map-script' | '실패 이유'
+ */
+export async function redrawWorkflowMap(projectDir) {
+  const script = join(projectDir, 'scripts', 'workflow-map.mjs');
+  if (!existsSync(script)) return 'no-map-script';
+  try {
+    await execFileAsync(process.execPath, [script], {cwd: projectDir, timeout: MAP_TIMEOUT_MS, windowsHide: true, maxBuffer: 20 * 1024 * 1024}); // allow-literal: 지도 출력 상한 20MB
+    return 'redrawn';
+  } catch (err) {
+    return `지도 다시 그리기 실패: ${errText(err?.message || err)}`;
+  }
+}
 
 // SYNC_INCLUDE 항목을 판정 함수로 바꾼다. `*`는 한 단계 폴더 이름 하나, 별표 없는 항목은 그 파일이거나 그 폴더 아래.
 function buildMatchers(patterns) {
@@ -82,7 +100,8 @@ function pruneBackups(backupRoot, keep) {
 /**
  * 원격 최신을 받는다. 반환:
  *   {skipped:'원격 없음'} | {ok:false, stage:'fetch'|'conflict'|'pull', error, restored?, backupDir?, conflictsNonData?}
- *   | {ok:true, restored:[경로], backupDir:string|null, conflictsNonData:[경로], upToDate:boolean}
+ *   | {ok:true, restored:[경로], backupDir:string|null, conflictsNonData:[경로], upToDate:boolean, map?:'redrawn'|'no-map-script'|실패 이유}
+ * redrawMap: 'auto'(새로 받은 것이 있을 때만 지도 다시 그리기, 기본) | 'always'(받을 게 없어도 그리기: 대화 시작) | false
  */
 export async function safePull({
   projectDir,
@@ -91,6 +110,8 @@ export async function safePull({
   now = new Date(),
   log = () => {},
   keep = BACKUP_KEEP,
+  redrawMap = 'auto',
+  redraw = redrawWorkflowMap,
 } = {}) {
   const run = (...args) => git(args, projectDir);
 
@@ -173,7 +194,9 @@ export async function safePull({
     }
   }
 
-  return {ok: true, restored, backupDir, conflictsNonData, upToDate};
+  const result = {ok: true, restored, backupDir, conflictsNonData, upToDate};
+  if (redrawMap === 'always' || (redrawMap === 'auto' && !upToDate)) result.map = await redraw(projectDir);
+  return result;
 }
 
 /** 사람이 읽는 한 줄 요약. */
@@ -186,6 +209,7 @@ export function describeResult(r) {
   }
   const parts = [r.upToDate ? '받기 완료(이미 최신).' : '받기 완료.'];
   if (r.restored.length > 0) parts.push(`부딪힌 자동 파일(데이터·연결 지도) ${r.restored.length}개는 원격 것으로 맞추고 백업: ${r.backupDir}`);
+  if (r.map && r.map !== 'redrawn' && r.map !== 'no-map-script') parts.push(r.map);
   if (r.conflictsNonData.length > 0) parts.push(`주의: 코드·문서 ${r.conflictsNonData.length}개(${r.conflictsNonData.join(', ')})는 원격과 부딪혀 자동으로 손대지 않음. 충돌 표시가 남았는지 직접 확인 필요`);
   return parts.join(' ');
 }

@@ -1228,12 +1228,34 @@ export function checkDecisionTest(meta, readText) {
   return {ok: true, kind: 'code', text: `검사 코드 ✅ ${by.map((w) => w.path).join(', ')}`};
 }
 
+// 2026-12-06 대표님(PC 맥락 잇기 6묶음): 고쳐 놓고 끝까지 돌려 보지 않은 것이 "반영 완료"로 묻혀 다른 PC가 몰랐다.
+// 이 날짜 이후 반영된 결정은 항목마다 verify를 적는다:
+//   {evidence: '끝까지 돌려 본 결과'}  → 실전 확인 끝
+//   {memo: 'test-…'}                   → 아직 확인 전. 메모함에 그 시험 메모가 있어야 한다(열려 있으면 "🧪 실전 확인 대기",
+//                                         근거와 함께 닫혔으면 확인 끝).
+// 없으면 검사 코드 빠짐과 똑같이 그 단계에 빠짐으로 뜨고 커밋도 막힌다.
+export const DECISION_VERIFY_SINCE = '2026-12-06';
+export function checkDecisionVerify(meta, readText) {
+  const v = meta?.verify;
+  if (!v || typeof v !== 'object') return {ok: false, text: '실전 확인 미기록(verify: 끝까지 돌려 본 결과 evidence 또는 열린 시험 메모 memo)'};
+  if (String(v.evidence || '').trim()) return {ok: true, kind: 'done', text: '실전 확인 ✅'};
+  const memoId = String(v.memo || '').trim();
+  if (!memoId) return {ok: false, text: '실전 확인 미기록(evidence도 memo도 비어 있음)'};
+  const store = (() => { try { return JSON.parse(readText('knowledge/work-memos.json') || '{}'); } catch { return {}; } })();
+  const memo = (Array.isArray(store?.items) ? store.items : []).find((m) => m?.id === memoId);
+  if (!memo) return {ok: false, text: `실전 확인 시험 메모 ${memoId}가 메모함에 없음`};
+  if (memo.status === 'done') {
+    return String(memo.evidence || '').trim() ? {ok: true, kind: 'done', text: `실전 확인 ✅(${memoId})`} : {ok: false, text: `시험 메모 ${memoId}가 근거 없이 닫힘`};
+  }
+  return {ok: true, kind: 'pending', text: `🧪 실전 확인 대기(${memoId})`};
+}
+
 export function checkDecisionWiring(discussions = [], readText = () => '') {
   const missing = [];
   const unverified = [];
   const status = new Map(); // `${discussionId}::${itemId}` → {wiring, text}
   let verified = 0;
-  const checks = {code: 0, judgment: 0, missing: []};
+  const checks = {code: 0, judgment: 0, missing: [], verify: {done: 0, pending: 0}};
   for (const d of Array.isArray(discussions) ? discussions : []) {
     if (!d || d.status !== 'applied') continue;
     const labels = new Map((Array.isArray(d.linkItems) ? d.linkItems : []).map((it) => [it.id, it.label]));
@@ -1272,6 +1294,20 @@ export function checkDecisionWiring(discussions = [], readText = () => '') {
           if (cur.wiring === 'ok') verified -= 1;
           missing.push({discussionId: d.id, itemId, label, path: 'knowledge/workflow-map/discussions.json', has: `check(${t.text})`, stages: stagesOf(itemId)});
           status.set(key, {wiring: 'missing', text: `${cur.text} · ❌ ${t.text}`});
+        }
+      }
+      // 실전 확인(DECISION_VERIFY_SINCE 이후 결정만): 끝까지 돌려 본 근거 또는 열린 시험 메모
+      if (String(d.date || '') >= DECISION_VERIFY_SINCE) {
+        const v = checkDecisionVerify(meta, readText);
+        const cur = status.get(key);
+        if (v.ok) {
+          checks.verify[v.kind] += 1;
+          status.set(key, {...cur, text: `${cur.text} · ${v.text}`});
+        } else {
+          checks.missing.push({discussionId: d.id, itemId, label, text: v.text, stages: stagesOf(itemId)});
+          if (cur.wiring === 'ok') verified -= 1;
+          missing.push({discussionId: d.id, itemId, label, path: 'knowledge/workflow-map/discussions.json', has: `verify(${v.text})`, stages: stagesOf(itemId)});
+          status.set(key, {wiring: 'missing', text: `${cur.text} · ❌ ${v.text}`});
         }
       }
     }

@@ -60,3 +60,16 @@ test('조사탭 재료 줄: 오늘 키워드를 넣은 1단계 요청문과 "그
   assert.ok(line.includes('그대로'), '브리핑 끝에 그대로 붙이라는 지시');
   assert.ok(studioResearchRelayLine([]).includes('((( 영어 발음 )))'), '키워드가 없으면 기본 키워드');
 });
+
+test('조사탭 재료 줄: 오늘 어느 PC든 쌓았으면 요청문 대신 누가 언제 쌓았는지만, 키워드는 briefing에서 읽는다(2026-12-06)', async () => {
+  const {studioResearchRelayLine, buildBriefingContext} = await import('../growth-rules.mjs');
+  const done = {done: true, runs: [{}, {}], last: {pc: 'DESKTOP-GPI3LM1', time: '12:19', broken: 1}};
+  const line = studioResearchRelayLine(['영어 듣기'], done);
+  assert.match(line, /오늘은 이미 쌓음 — DESKTOP-GPI3LM1 12:19 \(오늘 2번\)/);
+  assert.match(line, /못 읽은 파일 1개/);
+  assert.ok(!line.includes('((('), '이미 쌓은 날에는 요청문을 주지 않는다');
+  assert.ok(studioResearchRelayLine(['영어 듣기'], {done: false, runs: [], last: null}).includes('((( 영어 듣기 )))'));
+  const ctx = (today) => buildBriefingContext({briefing: {studioResearchKeywords: ['영어 듣기'], studioImportToday: today}}).split(/\r?\n/).filter((l) => l.includes('조사탭 데이터 보충')).join(' / ');
+  assert.ok(ctx(null).includes('((( 영어 듣기 )))'), '브리핑은 briefing 안의 오늘 키워드를 쓴다(예전엔 늘 기본 키워드)');
+  assert.match(ctx(done), /오늘은 이미 쌓음/);
+});

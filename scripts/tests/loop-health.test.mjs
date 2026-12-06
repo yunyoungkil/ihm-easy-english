@@ -234,6 +234,8 @@ import {
   checkStudioImport,
   checkY1Branches,
   loadLoopHealth,
+  studioImportToday,
+  buildDataWorkflowBoard,
 } from '../loop-health.mjs';
 import {mkdirSync, mkdtempSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -343,6 +345,39 @@ test('loadLoopHealth: 데이터가 하나도 없는 빈 저장소에서도 던�
     mkdirSync(join(dir, 'data', 'youtube', 'competitor-hub-v2'), {recursive: true});
     writeFileSync(join(dir, 'data', 'youtube', 'competitor-hub-v2', 'pending.json'), '{깨짐');
     assert.ok(loadLoopHealth(dir, KST_NOON).problems.some((p) => p.id === 'y1-pending-old' && /읽지 못했다/.test(p.text)));
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
+});
+
+// 2026-12-06 대표님: 다른 PC가 쌓은 조사탭을 이 PC 브리핑이 또 달라고 했다. 지도·알림판·브리핑 줄이 같은 판정 하나를 쓴다.
+test('조사탭 오늘 판정 하나: 어느 PC든 오늘 쌓았으면 done, 마지막 PC·시각·남은 깨진 파일 수, 지도 판정과 같다', () => {
+  const log = {runs: [
+    {at: at('2026-12-04', 14), pc: 'PC-A', files: 6},
+    {at: '2026-12-05T03:16:33Z', pc: 'PC-B', files: 6, broken: [{file: 'x'}]},
+    {at: '2026-12-05T03:19:28Z', pc: 'PC-B', files: 2, broken: [{file: 'x'}]},
+  ]};
+  const t = studioImportToday({now: KST_NOON, log});
+  assert.equal(t.done, true);
+  assert.equal(t.runs.length, 2);
+  assert.deepEqual({pc: t.last.pc, time: t.last.time, broken: t.last.broken}, {pc: 'PC-B', time: '12:19', broken: 1});
+  assert.equal(checkStudioImport({now: KST_NOON, log}), null, '지도 판정도 오늘 했음');
+  const none = studioImportToday({now: KST_NOON, log: {runs: [log.runs[0]]}});
+  assert.equal(none.done, false);
+  assert.equal(none.last, null);
+  assert.notEqual(checkStudioImport({now: KST_NOON, log: {runs: [log.runs[0]]}}), null, '지도 판정도 아직');
+  assert.equal(studioImportToday({now: KST_NOON, log: null}).done, false);
+});
+
+test('데이터 알림판: 조사탭 줄은 날짜 홀짝이 아니라 오늘 판정을 따른다', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'board-'));
+  try {
+    mkdirSync(join(dir, 'data', 'youtube'), {recursive: true});
+    const board = () => buildDataWorkflowBoard(dir, KST_NOON).lines.join(' / ');
+    assert.match(board(), /오늘 조사탭 아직\(대표님 차례\)/);
+    writeFileSync(join(dir, 'data', 'youtube', 'studio-import-log.json'), JSON.stringify({runs: [{at: '2026-12-05T02:00:00Z', pc: 'PC-B', files: 6}]}));
+    assert.match(board(), /오늘 조사탭은 PC-B가 11:00에 쌓음/);
+    assert.doesNotMatch(board(), /보충 차례/);
   } finally {
     rmSync(dir, {recursive: true, force: true});
   }

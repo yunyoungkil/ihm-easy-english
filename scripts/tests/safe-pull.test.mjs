@@ -5,7 +5,7 @@ import {execFileSync} from 'node:child_process';
 import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, readdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {safePull, isDataPath, isRegeneratedPath, describeResult} from '../safe-pull.mjs';
+import {safePull, isDataPath, isRegeneratedPath, describeResult, redrawWorkflowMap} from '../safe-pull.mjs';
 
 const git = (cwd, ...args) => execFileSync('git', ['-c', 'core.autocrlf=false', ...args], {cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']}).trim();
 const write = (root, rel, text) => { mkdirSync(join(root, rel, '..'), {recursive: true}); writeFileSync(join(root, rel), text, 'utf8'); };
@@ -238,4 +238,43 @@ test('⑨ 지난 받기가 지도 파일에 충돌 표시(UU)를 남겼으면, �
   assert.equal(read(b, 'knowledge/workflow-map/viewer.html'), 'v2\n');
   assert.equal(read(b, 'data/youtube/catalog.json'), '{"v":3}\n');
   assert.equal(git(b, 'diff', '--name-only', '--diff-filter=U'), '');
+});
+
+// 2026-12-06 대표님: 다른 PC가 한 일이 이 PC 지도에 바로 보여야 한다(PC 맥락 잇기 1묶음). 받은 뒤 지도를 다시 그린다.
+test('지도: 새로 받은 것이 있으면 지도를 다시 그리고, 받을 게 없으면 그리지 않는다(기본 auto)', async () => {
+  const {a, b, backupRoot} = setup();
+  pushFromA(a, {'README.md': 'hello map\n'});
+  const calls = [];
+  const redraw = async (dir) => { calls.push(dir); return 'redrawn'; };
+  const r = await safePull({projectDir: b, backupRoot, redraw});
+  assert.equal(r.ok, true);
+  assert.equal(r.map, 'redrawn');
+  assert.deepEqual(calls, [b]);
+  const again = await safePull({projectDir: b, backupRoot, redraw});
+  assert.equal(again.upToDate, true);
+  assert.equal(again.map, undefined);
+  assert.equal(calls.length, 1);
+});
+
+test('지도: 대화 시작(always)은 받을 게 없어도 다시 그리고, 실패하면 받기 요약에 알린다', async () => {
+  const {b, backupRoot} = setup();
+  const r = await safePull({projectDir: b, backupRoot, redrawMap: 'always', redraw: async () => '지도 다시 그리기 실패: 시험'});
+  assert.equal(r.upToDate, true);
+  assert.equal(r.map, '지도 다시 그리기 실패: 시험');
+  assert.match(describeResult(r), /지도 다시 그리기 실패/);
+  const off = await safePull({projectDir: b, backupRoot, redrawMap: false, redraw: async () => { throw new Error('불리면 안 됨'); }});
+  assert.equal(off.map, undefined);
+});
+
+test('지도: 지도 코드가 없는 저장소에서는 아무것도 하지 않는다', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'safe-pull-nomap-'));
+  assert.equal(await redrawWorkflowMap(dir), 'no-map-script');
+});
+
+test('대화 시작 훅은 받을 게 없어도 지도를 그리고, 같은 날 두 번째 대화도 대시보드를 켠다', () => {
+  const hook = readFileSync(new URL('../session-briefing-hook.mjs', import.meta.url), 'utf8');
+  assert.match(hook, /safePull\(\{projectDir, redrawMap: 'always'\}\)/);
+  assert.match(hook, /if \(pulled\.map === undefined\) await redrawWorkflowMap\(projectDir\)/);
+  const cont = hook.slice(hook.indexOf('if (await hasBriefedToday({state})) {'));
+  assert.ok(cont.indexOf('ensureDashboard(') > -1 && cont.indexOf('ensureDashboard(') < cont.indexOf('buildContinuationContext'), '이어 가는 대화 경로에서 출력 전에 대시보드를 켜야 한다');
 });

@@ -737,6 +737,41 @@ test('checkDecisionTest: 12/04 이후 결정은 검사 코드(check.by)나 판�
   assert.equal(withCheck.checks.code, 1);
 });
 
+// 2026-12-06 대표님(PC 맥락 잇기 6묶음): 끝까지 돌려 보지 않은 것이 "반영 완료"로 묻히지 않게.
+test('checkDecisionVerify: 12/06 이후 결정은 실전 확인 근거나 열린 시험 메모가 있어야 반영 완료로 친다', async () => {
+  const {checkDecisionVerify, checkDecisionWiring} = await import('../workflow-map.mjs');
+  const memos = {items: [
+    {id: 'test-open', kind: 'test', status: 'open'},
+    {id: 'test-done', kind: 'test', status: 'done', evidence: '새벽 실행 결과 확인'},
+    {id: 'test-bare', kind: 'test', status: 'done', evidence: ''},
+  ]};
+  const files = {'t.test.mjs': "test('기능: 잘 된다')", 'a.mjs': 'export function a', 'knowledge/work-memos.json': JSON.stringify(memos)};
+  const readText = (p) => files[p] || '';
+  assert.equal(checkDecisionVerify({}, readText).ok, false, 'verify가 없으면 빠짐');
+  assert.equal(checkDecisionVerify({verify: {}}, readText).ok, false, '근거도 메모도 없으면 빠짐');
+  assert.equal(checkDecisionVerify({verify: {evidence: '끝까지 돌려 봄'}}, readText).kind, 'done');
+  assert.equal(checkDecisionVerify({verify: {memo: 'test-open'}}, readText).kind, 'pending', '열린 시험 메모면 실전 확인 대기');
+  assert.equal(checkDecisionVerify({verify: {memo: 'test-done'}}, readText).kind, 'done', '근거와 함께 닫힌 메모면 확인 끝');
+  assert.equal(checkDecisionVerify({verify: {memo: 'test-bare'}}, readText).ok, false, '근거 없이 닫힌 메모는 인정 안 함');
+  assert.match(checkDecisionVerify({verify: {memo: 'test-none'}}, readText).text, /메모함에 없음/);
+
+  const check = {deterministic: true, by: [{path: 't.test.mjs', has: '기능: 잘 된다'}]};
+  const mk = (date, verify) => [{id: 'd', status: 'applied', date, linkItems: [{id: 'x', label: 'X'}], suggestedLinks: [{itemId: 'x', stageId: 'S_REVIEW'}],
+    appliedItems: {x: {state: 'active', wiredIn: [{path: 'a.mjs', has: 'export function a'}], check, ...(verify ? {verify} : {})}}}];
+  assert.equal(checkDecisionWiring(mk('2026-12-05'), readText).verified, 1, '12/06 전 결정은 verify 없이도 확인됨');
+  const none = checkDecisionWiring(mk('2026-12-06'), readText);
+  assert.equal(none.verified, 0);
+  assert.ok(none.checks.missing.some((m) => /실전 확인 미기록/.test(m.text)), '빠지면 그 단계에 고칠 곳으로 뜨고 커밋도 막힌다');
+  const pending = checkDecisionWiring(mk('2026-12-06', {memo: 'test-open'}), readText);
+  assert.equal(pending.verified, 1);
+  assert.equal(pending.checks.verify.pending, 1);
+  assert.match(pending.status.get('d::x').text, /🧪 실전 확인 대기\(test-open\)/);
+
+  const {findMissingDecisionChecks} = await import('../commit-guard.mjs');
+  const msgs = await findMissingDecisionChecks(mk('2026-12-06'), readText);
+  assert.ok(msgs.some((m) => m.startsWith('[실전 확인 없음]') && m.includes('verify = {memo')), '커밋 검사가 고치는 법을 알려 준다');
+});
+
 test('collectAppliedDiscussionUpdates: 대화 결정(source: chat)은 단계 메모 제목에 💬 대화 결정 표시가 붙는다', async () => {
   const {collectAppliedDiscussionUpdates} = await import('../workflow-map.mjs');
   const base = {status: 'applied', linkItems: [{id: 'x', label: 'X'}], suggestedLinks: [{itemId: 'x', stageId: 'Y1'}], appliedItems: {x: {state: 'active'}}};

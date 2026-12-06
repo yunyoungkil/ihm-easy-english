@@ -893,6 +893,20 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": ""
+    },
+    {
+      "id": "time-20261206-8",
+      "task": "성적 장부 1·2묶음(장부 틀·EP30~40 채우기·다음 기획 재료 칸 알림)",
+      "estimateMin": [
+        15,
+        40
+      ],
+      "startedAt": "2026-12-06T15:18:21+09:00",
+      "endedAt": null,
+      "actualMin": null,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5"
     }
   ]
 }

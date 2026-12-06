@@ -283,11 +283,11 @@
     "linkItems": [
       {
         "id": "ledger-frame",
-        "label": "① 장부 틀(재료·결과·이유)"
+        "label": "🔄 ① 장부 틀(재료·결과·이유)"
       },
       {
         "id": "ledger-new-episodes",
-        "label": "② EP30~40부터 채우기 + 다음 기획 재료 칸"
+        "label": "🔄 ② EP30~40부터 채우기 + 다음 기획 재료 칸"
       },
       {
         "id": "ledger-old-episodes",

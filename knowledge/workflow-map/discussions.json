@@ -6523,5 +6523,81 @@
       }
     ],
     "comments": {}
+  },
+  {
+    "id": "2026-12-06-chat-variety-clips-trend-material",
+    "date": "2026-12-06",
+    "status": "applied",
+    "source": "chat",
+    "title": "대화 결정: 예능·화제 인물 클립은 경쟁 허브 배수 비교에서 빼되, 버리지 않고 \"트렌드 섞기 재료\"로 기획 입력에 보인다",
+    "summary": "경쟁 허브 맨 위에 예능 클립(짤막엔터 #백진경 #명예영국인, 745배)이 섞여 썸네일 비교에도 떴다. 대표님: \"예능적인 것도 우리 채널 성격과 맞다면 사용할 수 있지 않을까?\"(bug-20261206-4 코멘트)",
+    "why": "허브는 제목·썸네일 힘을 배수로 비교하는 곳인데 이런 영상은 출연자 힘이라 배수가 부풀어 기획 재료를 잘못 고르게 한다(12/03 정리 때 허브 94편 중 52%). 반면 주제(콩글리시)는 우리와 맞고, 11/23에 화제 인물·예능 파도를 우리 원리와 섞는 \"트렌드 섞기\"를 정해 두었다.",
+    "currentAndGaps": [
+      "전: 예능 거르기는 낱말 목록뿐이라 클립 채널 이름(엔터·짤막)을 못 잡음.",
+      "전: 걸린 영상은 장부에 사유만 남고 제목이 없어 다시 쓸 수 없었음."
+    ],
+    "proposal": [
+      "거르는 낱말에 클립 채널 이름(엔터·짤막·짤방·명장면) 추가(가르치는 말이 있으면 그대로 남김).",
+      "걸린 영상은 장부에 제목·채널·조회를 남기고, 이미 분석된 것은 trend-clips 폴더로 옮김(지우지 않음).",
+      "기획 입력 13절 다음에 \"트렌드 섞기 재료\" 목록."
+    ],
+    "tradeoffs": [
+      "출연자 이름만 있고 채널 이름에 표시가 없는 클립은 여전히 못 잡을 수 있다: 보이면 같은 방식으로 옮긴다."
+    ],
+    "relatedFiles": [
+      {
+        "path": "scripts/pillar2-competitor-hub.mjs",
+        "label": "경쟁 허브"
+      },
+      {
+        "path": "scripts/next-episode-input.mjs",
+        "label": "기획 입력"
+      }
+    ],
+    "appliedItems": {
+      "variety-clips-trend-material": {
+        "state": "active",
+        "note": "예능 클립: 허브 배수 비교에서 빼고 트렌드 섞기 재료로",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/pillar2-competitor-hub.test.mjs",
+              "has": "예능 클립(bug-20261206-4)"
+            },
+            {
+              "path": "scripts/tests/next-episode-input.test.mjs",
+              "has": "renderTrendClips"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/pillar2-competitor-hub.mjs",
+            "has": "export function loadTrendClipMaterial"
+          },
+          {
+            "path": "scripts/next-episode-input.mjs",
+            "has": "renderTrendClips(input.trendClips)"
+          }
+        ],
+        "verify": {
+          "evidence": "12/06 실제 허브 102편에 새 거르기를 돌려 1편(r2vy-uBtFRo 짤막엔터)만 걸림(다른 교육 영상 오탐 0) → trend-clips로 옮김, 기획 입력에 \"트렌드 섞기 재료\" 1줄로 보임. 시험 43개 통과."
+        }
+      }
+    },
+    "linkItems": [
+      {
+        "id": "variety-clips-trend-material",
+        "label": "✅ 예능 클립 → 트렌드 섞기 재료"
+      }
+    ],
+    "suggestedLinks": [
+      {
+        "itemId": "variety-clips-trend-material",
+        "stageId": "Y1"
+      }
+    ],
+    "comments": {}
   }
 ]

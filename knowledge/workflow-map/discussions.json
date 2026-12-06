@@ -1568,11 +1568,11 @@
       },
       {
         "id": "step2-1-stage-patch-engine",
-        "label": "⬜ 2-1 · 결정이 단계 본문을 직접 바꾸는 합성 규칙 (30분)"
+        "label": "🔄 2-1 · 결정이 단계 본문을 직접 바꾸는 합성 규칙 (30분) (12/06 23시 Claude 시작)"
       },
       {
         "id": "step2-2-stage-patch-guard",
-        "label": "⬜ 2-2 · 본문 변경 미기록 시 저장 차단 관문 (25분)"
+        "label": "🔄 2-2 · 본문 변경 미기록 시 저장 차단 관문 (25분) (12/06 23시 Claude 시작)"
       },
       {
         "id": "stepD3-repair-record",

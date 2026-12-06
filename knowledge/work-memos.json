@@ -1743,6 +1743,20 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": ""
+    },
+    {
+      "id": "time-20261206-27",
+      "task": "슬로건 연결 고리: 대장 한 줄 → 지도 Y2·Y3·Y4 자동 표시(feature-20261206-3)",
+      "estimateMin": [
+        15,
+        40
+      ],
+      "startedAt": "2026-12-06T20:38:40+09:00",
+      "endedAt": null,
+      "actualMin": null,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5"
     }
   ],
   "ideaComments": {

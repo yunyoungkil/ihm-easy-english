@@ -44,6 +44,7 @@ test('데이터를 바꾸는 서버 통로는 허용 목록 안에서만 늘린�
     '/api/workflow-map/work-memo-comment', // 연결 지도 메모함(버그·기능·테스트) 항목 코멘트 저장(2026-12-05 사용자 요청)
     '/api/workflow-map/owner-idea', // 연결 지도 메모함에서 대표님이 아이디어를 직접 쓰기·고치기·지우기(2026-12-06 대표님 확정, 대표님 글만)
     '/api/workflow-map/owner-bug', // 같은 곳에서 버그를 직접 쓰기·고치기·지우기(2026-12-06 대표님 확정, AI 답 전까지만)
+    '/api/design-drawer/add', // 디자인 재료 서랍 링크+의도 입력·자동 분류·원본 자동 삭제(2026-12-06 19:38 대표님 논의 코멘트 확정)
   ]);
   const posts = new Set();
   for (const line of serverLines) {

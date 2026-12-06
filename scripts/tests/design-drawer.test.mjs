@@ -1,14 +1,19 @@
 // 디자인 재료 서랍 1묶음(2026-12-06 대표님 확정). 받기·장면 찾기 도구 자체는 실제 영상으로 따로 돌려 봤고(EP38 파일·우리 쇼츠 주소),
 // 여기서는 지킬 선(로그인 없이 받기, 이유 필수, 두고 올 것 필수)과 글 처리만 시험한다.
 import assert from 'node:assert/strict';
-import {mkdtempSync, rmSync} from 'node:fs';
+import {existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
-import {join} from 'node:path';
+import {dirname, join} from 'node:path';
 import test from 'node:test';
+import {fileURLToPath} from 'node:url';
 import {
-  addPick, checkMotionRange, hasLoginArgs, isUrl, loadDrawer, nextDrawerId, parseSceneCsv, parseShowinfoTimes,
-  picksWaitingPrompt, renderList, renderShow, saveDrawer, sceneBrowseTimes, sceneFrameTime, scenesFromCutTimes, setPickPrompt, ytDlpArgs,
+  DRAWER_CATALOG_REL, DRAWER_MEDIA_REL, DRAWER_POLICY_REL,
+  addPick, checkMotionRange, classifyIntentCategories, cleanupDownloadedVideo, hasLoginArgs, isUrl, loadDrawer, nextDrawerId,
+  parseSceneCsv, parseShowinfoTimes, picksWaitingPrompt, renderDrawerCatalog, renderList, renderShow, saveDrawer,
+  sceneBrowseTimes, sceneFrameTime, scenesFromCutTimes, setPickPrompt, verifyDrawerSafety, ytDlpArgs,
 } from '../design-drawer.mjs';
+
+const projectDir = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
 test('받기 명령은 로그인·쿠키 없이, 재생목록 없이, 1080 이하로 받는다', () => {
   const args = ytDlpArgs('https://www.youtube.com/watch?v=abc', '/tmp/x');
@@ -76,7 +81,42 @@ test('새 항목 번호는 같은 날 순번, 저장하고 다시 읽으면 같�
   const dir = mkdtempSync(join(tmpdir(), 'drawer-'));
   try {
     assert.deepEqual(loadDrawer(dir), {items: []});
-    saveDrawer(dir, {items: [{id: 'dd-20261206-1', picks: []}]});
+    saveDrawer(dir, {items: [{id: 'dd-20261206-1', title: '테스트', intent: '모션 전환 참고', categories: ['모션그래픽'], mediaDir: `${DRAWER_MEDIA_REL}/dd-20261206-1`, scenes: [], picks: []}]});
     assert.equal(loadDrawer(dir).items[0].id, 'dd-20261206-1');
+    const catMd = readFileSync(join(dir, DRAWER_CATALOG_REL), 'utf8');
+    assert.match(catMd, /## 모션그래픽/);
+    assert.match(catMd, /dd-20261206-1/);
   } finally { rmSync(dir, {recursive: true, force: true}); }
+});
+
+test('의도 자동 분류 · URL 원본 자동 삭제 · 로컬 보존 · 저장 위치 안전선을 지킨다', () => {
+  assert.deepEqual(classifyIntentCategories('도입 3초 모션그래픽과 노란 자막 굵기·화면 배치'), ['화면 구성', '모션그래픽', '자막 모양', '글자 모양']);
+  assert.deepEqual(classifyIntentCategories('노란 컬러 톤 대비'), ['색']);
+  assert.deepEqual(classifyIntentCategories(''), ['기타']);
+
+  const dir = mkdtempSync(join(tmpdir(), 'drawer-safe-'));
+  try {
+    const dlFile = join(dir, 'downloaded.mp4');
+    const localFile = join(dir, 'owner-local.mp4');
+    writeFileSync(dlFile, 'x');
+    writeFileSync(localFile, 'y');
+    assert.equal(cleanupDownloadedVideo(localFile, {isDownloaded: false}), false, '로컬 파일은 절대 삭제하지 않는다');
+    assert.equal(existsSync(localFile), true);
+    assert.equal(cleanupDownloadedVideo(dlFile, {isDownloaded: true}), true, 'URL 임시 다운로드 파일은 삭제한다');
+    assert.equal(existsSync(dlFile), false);
+
+    const mediaDir = `${DRAWER_MEDIA_REL}/dd-20261206-1`;
+    mkdirSync(join(dir, mediaDir, 'scenes'), {recursive: true});
+    writeFileSync(join(dir, mediaDir, 'scenes', '001.jpg'), 'img');
+    const good = {items: [{id: 'dd-20261206-1', source: 'https://youtu.be/abc', sourceKind: 'url', mediaDir, scenes: [{image: `${mediaDir}/scenes/001.jpg`}], picks: []}]};
+    assert.equal(verifyDrawerSafety(dir, good).ok, true);
+
+    writeFileSync(join(dir, mediaDir, 'source.mp4'), 'leftover');
+    const bad = verifyDrawerSafety(dir, good);
+    assert.equal(bad.ok, false);
+    assert.match(bad.problems[0], /삭제되지 않고 남아 있습니다/);
+  } finally { rmSync(dir, {recursive: true, force: true}); }
+
+  assert.equal(existsSync(join(projectDir, DRAWER_POLICY_REL)), true, '정책 문서(.md)가 존재한다');
+  assert.match(renderDrawerCatalog({items: []}), /서랍이 비어 있습니다/);
 });

@@ -5620,6 +5620,11 @@
             "text": "세 가지 모두 그대로 갑니다. 1) 넣는 칸: 대시보드에 '링크 + 왜 가져오는지(의도)' 입력란을 만들고, 의도 글에서 꼬리표(화면 구성·모션그래픽·자막 모양·글자 모양·색)를 자동으로 붙여 서랍에 넣습니다. 루프는 이미 정한 자리(Y1 넣기 → Y3 시트 화면 줄 → Y4 제작 → Y6 장부 → Y3)로 잇습니다. 2) 원본 자동 삭제: 받은 영상은 장면 그림·프롬프트를 뽑는 즉시 지웁니다. 다만 나중에 '이 구간 모션 촘촘히'를 고르면 그때만 다시 잠깐 받아 따고 또 지웁니다(대표님이 가진 파일은 지우지 않음). 3) 저장 위치: 운영 기준은 정책 문서(.md), 분석·프롬프트는 data/youtube/design-drawer.json + 요약 목록(.md), 장면 그림은 저장소가 아닌 구글 드라이브 외부 자료 폴더에만(안전선 ⑧). 시점: 오늘 밤 순서는 ① 대표님 글 알림 장치·자막 막힘 → ② 확인 날짜 칸 → ③ 슬로건 고리 → ④ 인수인계 자동 기록 → ⑤ 이 서랍 넣는 칸·자동 삭제·저장 위치. 대표님 첫 영상을 넣으실 수 있게 하는 일이라 12/14까지 미루지 않습니다.",
             "by": "AI",
             "at": "2026-12-06T20:10:19+09:00"
+          },
+          {
+            "text": "구현했습니다: 대시보드 '키워드·경쟁 허브' 탭에 링크+의도 입력란(5대 카테고리 자동 분류 미리보기), URL 임시 다운로드 후 장면 추출 즉시 원본 영구 삭제(로컬 파일 보존), 정책(.md)·요약 카탈로그(.md)·그림(구글 드라이브 전용) 3분리 및 유튜브 루프(Y1→Y3→Y4→Y6→Y3) 연결까지 반영했습니다.",
+            "by": "AI",
+            "at": "2026-12-06T21:33:43+09:00"
           }
         ]
       }
@@ -5628,6 +5633,10 @@
       {
         "id": "drawer-intake",
         "label": "✅ ① 넣기(링크·파일 → 로그인 없이 받기·장면 그림·고른 구간 촘촘히·프롬프트 두 칸) (12/06 완료)"
+      },
+      {
+        "id": "drawer-intent-cleanup",
+        "label": "✅ ①-2 의도 입력·자동 분류·원본 자동 삭제·3분리 저장 (12/06 완료)"
       },
       {
         "id": "drawer-tags",
@@ -5661,6 +5670,22 @@
       },
       {
         "itemId": "drawer-ledger",
+        "stageId": "Y6"
+      },
+      {
+        "itemId": "drawer-intent-cleanup",
+        "stageId": "Y1"
+      },
+      {
+        "itemId": "drawer-intent-cleanup",
+        "stageId": "Y3"
+      },
+      {
+        "itemId": "drawer-intent-cleanup",
+        "stageId": "Y4"
+      },
+      {
+        "itemId": "drawer-intent-cleanup",
         "stageId": "Y6"
       }
     ],
@@ -5697,6 +5722,44 @@
         ],
         "verify": {
           "evidence": "12/06 임시 폴더에서 끝까지 실행: 우리 EP38 파일 넣기 73초·장면 20개·그림 20장, 2.5초 움직임 구간 그림 20장, 우리 쇼츠 주소(로그인 없이) 받기 9초·한글 제목 정상·장면 1개 안에서 5초마다 7장, 그림 1장 직접 열어 화질 확인."
+        }
+      },
+      "drawer-intent-cleanup": {
+        "state": "active",
+        "note": "대시보드 링크+의도 입력·5대 카테고리 자동 분류·URL 원본 추출 직후 영구 삭제·정책(.md)·카탈로그(.md)·그림 드라이브 전용 분리·Y6→Y3 루프 연결",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/design-drawer.test.mjs",
+              "has": "의도 자동 분류 · URL 원본 자동 삭제"
+            },
+            {
+              "path": "scripts/tests/intent-spec.test.mjs",
+              "has": "/api/design-drawer/add"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "knowledge/playbooks/design-drawer-policy.md",
+            "has": "원본 자동 삭제와 계정 보호"
+          },
+          {
+            "path": "scripts/design-drawer.mjs",
+            "has": "export function classifyIntentCategories"
+          },
+          {
+            "path": "scripts/youtube-analytics-server.mjs",
+            "has": "/api/design-drawer/add"
+          },
+          {
+            "path": "scripts/workflow-map.mjs",
+            "has": "통한 화면 원리(디자인 서랍)를 다음 편 시트 화면 줄에 반영"
+          }
+        ],
+        "verify": {
+          "evidence": "design-drawer.test.mjs·intent-spec.test.mjs·workflow-map.test.mjs 통과 + 대시보드 키워드·경쟁 허브 탭에서 입력·미리보기 실화면 확인"
         }
       }
     }

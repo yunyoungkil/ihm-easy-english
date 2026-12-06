@@ -1775,6 +1775,22 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": ""
+    },
+    {
+      "id": "time-20261206-29",
+      "task": "디자인 서랍 입력란·자동 분류·원본 자동 삭제·저장 위치 분리",
+      "estimateMin": [
+        15,
+        40
+      ],
+      "startedAt": "2026-12-06T21:31:30+09:00",
+      "endedAt": "2026-12-06T21:34:26+09:00",
+      "actualMin": 3,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
     }
   ],
   "ideaComments": {

@@ -16,17 +16,21 @@
 //   list                                      서랍 목록과 AI가 프롬프트를 쓸 차례인 것
 //   show <id>                                 기획용 글(고른 장면·이유·프롬프트)
 import {execFile} from 'node:child_process';
-import {copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync} from 'node:fs';
+import {existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {basename, dirname, extname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {hostname} from 'node:os';
+import {hostname, tmpdir} from 'node:os';
 import {promisify} from 'node:util';
 
 const execFileAsync = promisify(execFile);
 
 export const DRAWER_INDEX_REL = 'data/youtube/design-drawer.json';
+export const DRAWER_CATALOG_REL = 'data/youtube/design-drawer-catalog.md';
+export const DRAWER_POLICY_REL = 'knowledge/playbooks/design-drawer-policy.md';
 export const DRAWER_MEDIA_REL = 'public/reference/design-drawer';
+export const DRAWER_CATEGORIES = Object.freeze(['화면 구성', '모션그래픽', '자막 모양', '글자 모양', '색']);
 export const PICK_KINDS = Object.freeze(['scene', 'motion']);
+const VIDEO_EXT_RE = /\.(mp4|mov|webm|mkv|avi|m4v)$/i;
 const FRAME_WIDTH = 960; // allow-literal: 그림 가로 960px(글자 모양이 읽히고 파일은 작게)
 const MOTION_FPS_DEFAULT = 8; // allow-literal: 움직임 구간은 초당 8장(0.125초 간격이면 튀어나오기·밀기 순서가 보인다)
 const MOTION_MAX_SECONDS = 10; // allow-literal: 움직임 구간 상한 10초(그 이상은 장면을 나눠 고른다)
@@ -55,6 +59,103 @@ export function saveDrawer(projectDir, drawer) {
   const p = join(projectDir, DRAWER_INDEX_REL);
   mkdirSync(dirname(p), {recursive: true});
   writeFileSync(p, `${JSON.stringify({items: drawer.items}, null, 2)}\n`, 'utf8');
+  const catPath = join(projectDir, DRAWER_CATALOG_REL);
+  writeFileSync(catPath, `${renderDrawerCatalog(drawer)}\n`, 'utf8');
+}
+
+const CATEGORY_RULES = [
+  ['화면 구성', /구성|배치|레이아웃|구도|분할|프레임|여백|카드|시선|화면/],
+  ['모션그래픽', /모션|움직임|애니|전환|트랜지션|박자|속도|줌|슬라이드|등장|사라/],
+  ['자막 모양', /자막|캡션|말풍선|강조띠|하단|띠/],
+  ['글자 모양', /글자|폰트|글꼴|타이포|굵기|크기|제목|문구/],
+  ['색', /색|컬러|톤|대비|배경색|형광|팔레트|명암/],
+];
+
+/** 가져오는 의도 문장에서 5대 카테고리를 자동 분류한다(해당 없으면 ['기타']). */
+export function classifyIntentCategories(intent) {
+  const text = String(intent || '').trim();
+  if (!text) return ['기타'];
+  const hits = CATEGORY_RULES.filter(([, re]) => re.test(text)).map(([cat]) => cat);
+  return hits.length ? hits : ['기타'];
+}
+
+/** 요약 카탈로그 마크다운 생성(data/youtube/design-drawer-catalog.md). */
+export function renderDrawerCatalog(drawer) {
+  const items = Array.isArray(drawer?.items) ? drawer.items : [];
+  const out = [
+    '# 디자인 재료 서랍 카탈로그',
+    '',
+    `> 자동 생성: \`scripts/design-drawer.mjs\` · 항목 ${items.length}건 · 그림 저장소: \`${DRAWER_MEDIA_REL}/\`(Git 제외 · 구글 드라이브 전용)`,
+    '',
+  ];
+  if (!items.length) {
+    out.push('서랍이 비어 있습니다.');
+    return out.join('\n');
+  }
+  const byCat = new Map();
+  for (const cat of [...DRAWER_CATEGORIES, '기타']) byCat.set(cat, []);
+  for (const it of items) {
+    const cats = Array.isArray(it.categories) && it.categories.length ? it.categories : classifyIntentCategories(it.intent);
+    for (const c of cats) {
+      if (!byCat.has(c)) byCat.set(c, []);
+      byCat.get(c).push(it);
+    }
+  }
+  for (const [cat, list] of byCat) {
+    if (!list.length) continue;
+    out.push(`## ${cat} (${list.length}건)`, '');
+    out.push('| ID | 제목 | 의도 | 장면 | 프롬프트 | 그림 폴더 |', '|---|---|---|---|---|---|');
+    for (const it of list) {
+      const picks = Array.isArray(it.picks) ? it.picks : [];
+      const done = picks.filter((p) => p.prompt).length;
+      const cell = (v) => String(v || '-').replace(/\r?\n+/g, ' ').replace(/\|/g, '/').trim();
+      out.push(`| ${cell(it.id)} | ${cell(it.title || it.source)} | ${cell(it.intent)} | ${(it.scenes || []).length}개 | ${done}/${picks.length} | \`${cell(it.mediaDir)}\` |`);
+    }
+    out.push('');
+  }
+  return out.join('\n').trim();
+}
+
+/**
+ * URL에서 임시로 내려받은 원본 영상만 영구 삭제한다(로컬 파일은 절대 삭제하지 않음).
+ */
+export function cleanupDownloadedVideo(filePath, {isDownloaded = false} = {}) {
+  if (!isDownloaded || !filePath) return false;
+  if (!existsSync(filePath)) return false;
+  rmSync(filePath, {force: true});
+  return true;
+}
+
+/**
+ * 저장 위치·원본 삭제 안전선(⑧번)을 검사한다.
+ */
+export function verifyDrawerSafety(projectDir, drawer) {
+  const problems = [];
+  const items = Array.isArray(drawer?.items) ? drawer.items : [];
+  for (const it of items) {
+    const mediaRel = String(it.mediaDir || '');
+    if (mediaRel && !toPosix(mediaRel).startsWith(`${DRAWER_MEDIA_REL}/`)) {
+      problems.push(`${it.id}: 그림 폴더(${mediaRel})가 ${DRAWER_MEDIA_REL}/ 밖입니다.`);
+    }
+    const mediaAbs = mediaRel ? join(projectDir, mediaRel) : '';
+    if ((it.sourceKind === 'url' || isUrl(it.source)) && mediaAbs && existsSync(mediaAbs)) {
+      const leftover = readdirSync(mediaAbs).filter((f) => VIDEO_EXT_RE.test(f));
+      if (leftover.length) problems.push(`${it.id}: URL 원본 영상 파일(${leftover.join(', ')})이 삭제되지 않고 남아 있습니다.`);
+    }
+    for (const sc of it.scenes || []) {
+      if (sc.image && !toPosix(sc.image).startsWith(`${DRAWER_MEDIA_REL}/`)) {
+        problems.push(`${it.id}: 장면 그림(${sc.image})이 ${DRAWER_MEDIA_REL}/ 밖입니다.`);
+      }
+    }
+    for (const pk of it.picks || []) {
+      for (const fr of pk.frames || []) {
+        if (fr && !toPosix(fr).startsWith(`${DRAWER_MEDIA_REL}/`)) {
+          problems.push(`${it.id}: 모션 그림(${fr})이 ${DRAWER_MEDIA_REL}/ 밖입니다.`);
+        }
+      }
+    }
+  }
+  return {ok: problems.length === 0, problems};
 }
 
 /** 새 항목 id: dd-YYYYMMDD-N(KST 날짜, 같은 날 순번). */
@@ -231,62 +332,76 @@ async function grabFrame(file, t, out) {
 
 const toPosix = (p) => String(p).replace(/\\/g, '/');
 
-export async function addToDrawer(projectDir, source, {title = '', now = new Date(), log = console.log} = {}) {
+export async function addToDrawer(projectDir, source, {title = '', intent = '', now = new Date(), log = console.log} = {}) {
   const drawer = loadDrawer(projectDir);
   const id = nextDrawerId(drawer.items, now);
   const mediaRel = `${DRAWER_MEDIA_REL}/${id}`;
   const dir = join(projectDir, mediaRel);
   mkdirSync(dir, {recursive: true});
+  const fromUrl = isUrl(source);
+  const categories = classifyIntentCategories(intent);
   let file;
+  let tmpDlDir = '';
   let meta = {title, uploader: ''};
-  if (isUrl(source)) {
-    const args = ytDlpArgs(source, dir);
-    if (hasLoginArgs(args)) throw new Error('로그인·쿠키 옵션은 쓰지 않습니다.');
-    log(`받는 중(로그인 없이): ${source}`);
-    const r = await run('yt-dlp', args, {env: {...process.env, PYTHONIOENCODING: 'utf-8'}});
-    const found = readdirSync(dir).find((f) => f.startsWith('source.') && !f.endsWith('.part'));
-    if (r.code !== 0 || !found) throw new Error(`받기 실패: ${(r.stderr || r.stdout).trim().slice(-400)}`);
-    file = join(dir, found);
-    const [t, , up] = r.stdout.trim().split(/\r?\n/).pop().split('\t');
-    meta = {title: title || t || '', uploader: up || ''};
-  } else {
-    const abs = resolve(source);
-    if (!existsSync(abs)) throw new Error(`파일이 없습니다: ${abs}`);
-    file = join(dir, `source${extname(abs).toLowerCase() || '.mp4'}`);
-    copyFileSync(abs, file);
-    meta.title = title || basename(abs, extname(abs));
-  }
-  const duration = await probeDuration(file);
-  log(`장면 찾는 중(${duration}초 영상)…`);
-  const {scenes, tool} = await detectScenes(file, dir, duration);
-  for (const s of scenes) {
-    const times = sceneBrowseTimes(s);
-    const mid = times.indexOf(sceneFrameTime(s));
-    s.images = [];
-    for (const [k, t] of times.entries()) {
-      const rel = `${mediaRel}/scenes/${String(s.n).padStart(3, '0')}${times.length > 1 ? `-${String(k + 1).padStart(2, '0')}` : ''}.jpg`;
-      const r = await grabFrame(file, t, join(projectDir, rel));
-      if (r.code === 0) s.images.push({t, path: rel});
+  try {
+    if (fromUrl) {
+      tmpDlDir = mkdtempSync(join(tmpdir(), 'design-drawer-dl-'));
+      const args = ytDlpArgs(source, tmpDlDir);
+      if (hasLoginArgs(args)) throw new Error('로그인·쿠키 옵션은 쓰지 않습니다.');
+      log(`받는 중(로그인 없이 임시 저장): ${source}`);
+      const r = await run('yt-dlp', args, {env: {...process.env, PYTHONIOENCODING: 'utf-8'}});
+      const found = readdirSync(tmpDlDir).find((f) => f.startsWith('source.') && !f.endsWith('.part'));
+      if (r.code !== 0 || !found) throw new Error(`받기 실패: ${(r.stderr || r.stdout).trim().slice(-400)}`);
+      file = join(tmpDlDir, found);
+      const [t, , up] = r.stdout.trim().split(/\r?\n/).pop().split('\t');
+      meta = {title: title || t || '', uploader: up || ''};
+    } else {
+      const abs = resolve(source);
+      if (!existsSync(abs)) throw new Error(`파일이 없습니다: ${abs}`);
+      file = abs;
+      meta.title = title || basename(abs, extname(abs));
     }
-    s.image = s.images.find((im) => im.t === times[mid])?.path || s.images[0]?.path || ''; // 대표 그림(가운데)
+    const duration = await probeDuration(file);
+    log(`장면 찾는 중(${duration}초 영상)…`);
+    const {scenes, tool} = await detectScenes(file, dir, duration);
+    for (const s of scenes) {
+      const times = sceneBrowseTimes(s);
+      const mid = times.indexOf(sceneFrameTime(s));
+      s.images = [];
+      for (const [k, t] of times.entries()) {
+        const rel = `${mediaRel}/scenes/${String(s.n).padStart(3, '0')}${times.length > 1 ? `-${String(k + 1).padStart(2, '0')}` : ''}.jpg`;
+        const r = await grabFrame(file, t, join(projectDir, rel));
+        if (r.code === 0) s.images.push({t, path: rel});
+      }
+      s.image = s.images.find((im) => im.t === times[mid])?.path || s.images[0]?.path || ''; // 대표 그림(가운데)
+    }
+    const item = {
+      id,
+      source: fromUrl ? source.trim() : `파일: ${basename(source)}`,
+      sourceKind: fromUrl ? 'url' : 'local',
+      ...(fromUrl ? {} : {localSourcePath: file}),
+      sourceDeleted: fromUrl,
+      title: meta.title,
+      uploader: meta.uploader,
+      intent: String(intent || '').trim(),
+      categories,
+      loopLink: 'Y1→Y3→Y4→Y6',
+      addedAt: now.toISOString(),
+      pc: hostname(),
+      duration,
+      sceneTool: tool,
+      mediaDir: mediaRel,
+      video: '',
+      scenes,
+      picks: [],
+    };
+    drawer.items.push(item);
+    saveDrawer(projectDir, drawer);
+    return item;
+  } finally {
+    if (fromUrl && file) cleanupDownloadedVideo(file, {isDownloaded: true});
+    if (tmpDlDir && existsSync(tmpDlDir)) rmSync(tmpDlDir, {recursive: true, force: true});
   }
-  const item = {
-    id,
-    source: isUrl(source) ? source.trim() : `파일: ${basename(source)}`,
-    title: meta.title,
-    uploader: meta.uploader,
-    addedAt: now.toISOString(),
-    pc: hostname(),
-    duration,
-    sceneTool: tool,
-    mediaDir: mediaRel,
-    video: toPosix(`${mediaRel}/${basename(file)}`),
-    scenes,
-    picks: [],
-  };
-  drawer.items.push(item);
-  saveDrawer(projectDir, drawer);
-  return item;
 }
 
 export async function pickInDrawer(projectDir, id, opts) {
@@ -298,15 +413,31 @@ export async function pickInDrawer(projectDir, id, opts) {
   if (opts.from !== undefined || opts.to !== undefined) {
     const bad = checkMotionRange(opts.from, opts.to, item.duration);
     if (bad) return {error: bad};
-    const video = join(projectDir, item.video);
-    if (!existsSync(video)) return {error: `영상 파일이 이 PC에 없습니다(${item.video}). 구글 드라이브 동기화(npm run pc-sync)를 먼저 해 주세요.`};
     const fps = Number(opts.fps) || MOTION_FPS_DEFAULT;
     const tag = `${String(opts.from).replace('.', '_')}-${String(opts.to).replace('.', '_')}`;
     const rel = `${item.mediaDir}/motion/${tag}`;
     mkdirSync(join(projectDir, rel), {recursive: true});
-    const r = await run('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-ss', String(opts.from), '-i', video, '-t', String(round2(opts.to - opts.from)), '-vf', `fps=${fps},scale=${FRAME_WIDTH}:-2`, '-q:v', '3', join(projectDir, rel, 'f%03d.jpg')]);
-    if (r.code !== 0) return {error: `움직임 그림 따기 실패: ${r.stderr.slice(-300)}`};
-    frames = readdirSync(join(projectDir, rel)).filter((f) => f.endsWith('.jpg')).sort().map((f) => `${rel}/${f}`);
+    let video = item.localSourcePath || (item.video ? join(projectDir, item.video) : '');
+    let tmpDlDir = '';
+    const needTempUrlDl = (!video || !existsSync(video)) && isUrl(item.source);
+    try {
+      if (needTempUrlDl) {
+        tmpDlDir = mkdtempSync(join(tmpdir(), 'design-drawer-motion-'));
+        const args = ytDlpArgs(item.source, tmpDlDir);
+        if (hasLoginArgs(args)) return {error: '로그인·쿠키 옵션은 쓰지 않습니다.'};
+        const dl = await run('yt-dlp', args, {env: {...process.env, PYTHONIOENCODING: 'utf-8'}});
+        const found = readdirSync(tmpDlDir).find((f) => f.startsWith('source.') && !f.endsWith('.part'));
+        if (dl.code !== 0 || !found) return {error: `모션 추출용 임시 받기 실패: ${(dl.stderr || dl.stdout).trim().slice(-300)}`};
+        video = join(tmpDlDir, found);
+      }
+      if (!video || !existsSync(video)) return {error: `영상 파일이 이 PC에 없습니다(${item.localSourcePath || item.video || item.source}).`};
+      const r = await run('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-ss', String(opts.from), '-i', video, '-t', String(round2(opts.to - opts.from)), '-vf', `fps=${fps},scale=${FRAME_WIDTH}:-2`, '-q:v', '3', join(projectDir, rel, 'f%03d.jpg')]);
+      if (r.code !== 0) return {error: `움직임 그림 따기 실패: ${r.stderr.slice(-300)}`};
+      frames = readdirSync(join(projectDir, rel)).filter((f) => f.endsWith('.jpg')).sort().map((f) => `${rel}/${f}`);
+    } finally {
+      if (needTempUrlDl && video) cleanupDownloadedVideo(video, {isDownloaded: true});
+      if (tmpDlDir && existsSync(tmpDlDir)) rmSync(tmpDlDir, {recursive: true, force: true});
+    }
   }
   const out = addPick(item, {...opts, frames});
   if (out.error) return out;
@@ -335,9 +466,9 @@ if (process.argv[1] && process.argv[1].endsWith('design-drawer.mjs')) {
   const fail = (msg) => { console.error(msg); process.exit(1); };
   try {
     if (cmd === 'add') {
-      if (!a) fail('넣을 주소나 파일을 주세요: npm run drawer -- add <주소|파일>');
-      const item = await addToDrawer(projectDir, a, {title: opt.title});
-      console.log(`서랍에 넣었습니다: ${item.id} · ${item.title} · ${item.duration}초 · 장면 ${item.scenes.length}개(${item.sceneTool}) · 그림 ${item.mediaDir}/scenes/`);
+      if (!a) fail('넣을 주소나 파일을 주세요: npm run drawer -- add <주소|파일> --intent="가져오는 의도"');
+      const item = await addToDrawer(projectDir, a, {title: opt.title, intent: opt.intent});
+      console.log(`서랍에 넣었습니다: ${item.id} · ${item.title} · [${(item.categories || []).join(', ')}] · ${item.duration}초 · 장면 ${item.scenes.length}개(${item.sceneTool}) · 그림 ${item.mediaDir}/scenes/${item.sourceDeleted ? ' · 원본 자동 삭제됨' : ''}`);
       console.log(`다음: 대표님이 고른 장면과 이유 → npm run drawer -- pick ${item.id} --scene=N --why="..."  (움직임은 --from=초 --to=초)`);
     } else if (cmd === 'pick') {
       const out = await pickInDrawer(projectDir, a, {scene: opt.scene, from: opt.from, to: opt.to, why: opt.why, fps: opt.fps});

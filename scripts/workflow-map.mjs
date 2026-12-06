@@ -68,11 +68,13 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'data/keywords/pillar1-keywords.json', label: '새 기둥 1 · 키워드·롱테일 실측'},
       {path: 'data/youtube/competitor-hub-v2/ledger.json', label: '새 기둥 2 · 경쟁 허브 대장'},
       {path: 'data/youtube/design-drawer.json', label: '🙋 디자인 재료 서랍(대표님이 준 영상의 장면·고른 이유·프레임 단위 프롬프트, 그림은 public/reference/design-drawer)', optional: true},
+      {path: 'data/youtube/design-drawer-catalog.md', label: '디자인 재료 서랍 요약 카탈로그', optional: true},
     ],
     refsAndRules: [
       {path: 'knowledge/data-consumption-map.md', label: '데이터 소비 지도'},
       {path: 'knowledge/youtube-operations.md', label: '유튜브 운영 지도'},
       {path: 'knowledge/playbooks/briefing/00-autonomous-briefing.md', label: '아침 브리핑 지침(조사탭 6단계 릴레이·네이버 자동완성)'},
+      {path: 'knowledge/playbooks/design-drawer-policy.md', label: '디자인 재료 서랍 운영 정책'},
     ],
     scripts: [
       {path: 'scripts/daily-loop.mjs', label: '매일 자동 루프'},
@@ -151,12 +153,15 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'data/youtube/narration-fix-pairs.json', label: '대표님 고친 말 짝'},
       {path: 'data/youtube/creator-study', label: '대표님 발음 과외방'},
       {path: 'data/youtube/thumb-feed-cache.json', label: '검색 피드 비교 캐시'},
+      {path: 'data/youtube/design-drawer.json', label: '디자인 재료 서랍', optional: true},
+      {path: 'data/youtube/design-drawer-catalog.md', label: '디자인 재료 서랍 요약 카탈로그', optional: true},
     ],
     dataOutputs: [
       {path: 'data/youtube/transform-sheets', label: '비교 시트 저장소'},
     ],
     refsAndRules: [
       {path: 'knowledge/playbooks/comparison-sheet-playbook.md', label: '비교 시트 지침'},
+      {path: 'knowledge/playbooks/design-drawer-policy.md', label: '디자인 재료 서랍 운영 정책'},
       {path: 'knowledge/creator-voice-card.md', label: '대표님 말하기 결 카드'},
       {path: 'knowledge/pedagogy-toolbox-2026-11-26.md', label: '6개 채널 설명 도구'},
       {path: 'knowledge/script-rules.md', label: '대본·나레이션 규칙'},
@@ -225,10 +230,12 @@ export const WORKFLOW_STAGES = Object.freeze([
     ],
     dataInputs: [
       {path: 'data/youtube/transform-sheets', label: '승인된 비교 시트'},
+      {path: 'data/youtube/design-drawer.json', label: '디자인 재료 서랍', optional: true},
     ],
     dataOutputs: [],
     refsAndRules: [
       {path: 'knowledge/VIDEO_WORKFLOW.md', label: '영상 제작 표준 10단계'},
+      {path: 'knowledge/playbooks/design-drawer-policy.md', label: '디자인 재료 서랍 운영 정책'},
       {path: 'knowledge/hyperframes-prompting.md', label: '영상 연출 기준(HyperFrames)'},
       {path: 'knowledge/composition-rules.md', label: '화면 컴포지션 규칙'},
       {path: 'knowledge/production-rules.md', label: '제작·글자·음성 규칙'},
@@ -803,7 +810,7 @@ export const stageModeText = (stage) => {
 // 2026-12-04 실제 코드와 대조: 공개 롱폼 → 영어 블로그·커뮤니티 후보 등록은 매일 루프의 공개 뒤 정리(post-publish-pipeline.mjs)가 한다.
 // "영어 블로그 → 커뮤니티 공유"는 코드·규칙 어디에도 없어 뺐고, 규칙에 있는 "복습 글 주소 → 새 롱폼 설명란"(blog-operations.md 7절 트랙 B)을 넣었다.
 export const WORKFLOW_LOOPS = Object.freeze([
-  {id: 'youtube', label: '유튜브 영상 루프', start: '새 편 기획을 시작할 때 · 재료는 매일 새벽 1시 자동 수집', chain: ['Y1', 'Y2', 'Y3', 'Y3_REVIEW', 'Y4', 'Y4_REVIEW', 'Y5_REVIEW', 'Y5', 'Y6'], back: [['Y6', 'Y2', '7일 결과·기준선을 다음 편 기획에 반영']]},
+  {id: 'youtube', label: '유튜브 영상 루프', start: '새 편 기획을 시작할 때 · 재료는 매일 새벽 1시 자동 수집', chain: ['Y1', 'Y2', 'Y3', 'Y3_REVIEW', 'Y4', 'Y4_REVIEW', 'Y5_REVIEW', 'Y5', 'Y6'], back: [['Y6', 'Y2', '7일 결과·기준선을 다음 편 기획에 반영'], ['Y6', 'Y3', '통한 화면 원리(디자인 서랍)를 다음 편 시트 화면 줄에 반영']]},
   {id: 'blog', label: '가전 블로그 무인 루프', start: '월·수·금 새벽 무인 실행(작업 예약 IHM-Blog-Tech-Writer)', chain: ['B1', 'B2', 'B2_REVIEW', 'B3', 'B4', 'B4_REVIEW'], back: [['B4', 'B1', '색인·쿠팡 실적을 주제 고르기에 반영'], ['B4_REVIEW', 'B3', '경고가 나오면 자동 발행 멈춤']]},
   {id: 'english_blog', label: '영어 블로그 루프', start: '영상 공개 뒤 · 후보는 매일 루프가 자동 등록', chain: ['E1', 'E2', 'E2_REVIEW', 'E3'], back: [['E3', 'E1', '구글 실측을 다음 소재 고르기에 반영']]},
   {id: 'community', label: '커뮤니티 루프', start: '영상 예약 마무리 때 AI가 그 영상 퀴즈를 써서 예약 · 후보는 매일 루프가 자동 등록', chain: ['C1', 'C1_REVIEW', 'C2'], back: []},

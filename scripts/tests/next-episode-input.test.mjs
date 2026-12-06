@@ -442,3 +442,25 @@ test('2차 정비 슬림 출력: 비학습 검색어 필터·고/저배수 대�
   assert.ok(!slim.includes('## 13.'));
   assert.ok(slim.includes('## 5. 읽기 전용 참고 보관함 안내'));
 });
+
+test('기획 시작 명령: 국내 트렌드가 비었거나 14일 지났을 때만 1번 받는다(2026-12-06), 해외는 끄고 부른다', async () => {
+  const {koreanTrendsNeedRefresh} = await import('../next-episode-input.mjs');
+  const now = new Date('2026-12-06T10:00:00Z');
+  assert.equal(koreanTrendsNeedRefresh(null, {now}), true);
+  assert.equal(koreanTrendsNeedRefresh({collectedAt: '2026-12-05T00:00:00Z', googleTrends: [], youtubePopular: []}, {now}), true); // 비어 있음(12/03~12/06 실제 상태)
+  assert.equal(koreanTrendsNeedRefresh({collectedAt: '2026-12-05T00:00:00Z', googleTrends: [{}], youtubePopular: []}, {now}), false);
+  assert.equal(koreanTrendsNeedRefresh({collectedAt: '2026-11-20T00:00:00Z', googleTrends: [{}], youtubePopular: [{}]}, {now}), true);
+  const {readFileSync} = await import('node:fs');
+  const src = readFileSync(new URL('../next-episode-input.mjs', import.meta.url), 'utf8');
+  assert.match(src, /collectKoreanTrends\(\{includeOverseas: false\}\)/);
+  assert.ok(src.includes('if (!koreanTrendsNeedRefresh(input.koreanTrends)) out.push(...renderKoreanTrends('), '요약 0절이 가리키는 13절(트렌드)이 줄인 본에도 실려야 한다');
+  const loop = readFileSync(new URL('../daily-loop.mjs', import.meta.url), 'utf8');
+  assert.ok(!loop.includes('collectKoreanTrends'), '매일 새벽 루프는 국내 트렌드를 받지 않는다(12/03 잡음 판정)');
+});
+
+test('기획 방화벽: 점검 코드가 없으면 "통과"라고 쓰지 않고 "점검 안 함"이라고 쓴다(거짓 통과 걷어 냄, 2026-12-06)', async () => {
+  const {renderKeywordTriage} = await import('../next-episode-input.mjs');
+  const md = renderKeywordTriage({updatedAt: '2026-12-06T00:00:00Z', recentTopics: ['a', 'b'], counts: {}}).join('\n');
+  assert.match(md, /방화벽: 점검 안 함/);
+  assert.ok(!md.includes('방화벽: 통과'));
+});

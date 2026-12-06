@@ -615,9 +615,10 @@ export function renderKeywordTriage(triage, now = new Date()) {
   if (!triage || !triage.updatedAt) {
     return [...out, '키워드 분류 전. 옛 분류기는 12/03 정비로 없어졌다 — 키워드는 14-A절 기둥 1(`npm run pillar1`)을 본다.', ''];
   }
-  const fw = { ok: true, errors: [] };
+  // 예전엔 점검 없이 {ok: true}로 박아 늘 '통과'라고 썼다(거짓 통과, 2026-12-06 걷어 냄 · 논의 2026-12-05-plan-revive-stopped-three ①-1).
+  // 기출 중복·재료 신선도 점검 코드(①-2·3)가 생기기 전까지는 점검하지 않는다는 사실을 그대로 쓴다.
   const recentCount = Array.isArray(triage.recentTopics) ? triage.recentTopics.length : (triage.counts?.recentTopics ?? 0);
-  const fwText = fw.ok ? `방화벽: 통과(최신 · 기출 중복 차단 ${recentCount}건)` : `방화벽: 갱신 필요(${fw.errors[0]})`;
+  const fwText = `방화벽: 점검 안 함(기출 중복·재료 신선도 점검 코드가 아직 없음 — 최근 소재 ${recentCount}건은 21절에서 직접 대조)`;
 
   const c = triage.counts || {};
   const nv = triage.naverVolumeStatus || {};
@@ -1632,6 +1633,8 @@ export function renderSlimNextEpisodeInput(input) {
     });
   }
   out.push(...renderCommunitySignals(input.communityPosts));
+  // 요약 0절이 '13절 참고'라고 가리키는데 12/03 줄인 본에서 13절이 빠져 있었다(2026-12-06). 14일 안의 트렌드가 있을 때만 싣는다.
+  if (!koreanTrendsNeedRefresh(input.koreanTrends)) out.push(...renderKoreanTrends(input.koreanTrends, input.trendComparison));
   out.push(...renderPillar1Keywords(input.pillar1Keywords));
   out.push(...renderPillar2Hub(input.pillar2Hub));
   out.push(...renderRecentTopics(recentTopics));
@@ -1648,8 +1651,25 @@ export function writeNextEpisodeInput(projectDir, now = new Date()) {
   return markdown;
 }
 
+/**
+ * 기획 시작 때 국내 트렌드가 비었거나 14일 지났으면 1번 받을지(2026-12-06, 논의 2026-12-05-plan-revive-stopped-three ②).
+ * 안내서 글로만 있어 AI가 잊을 수 있었다. 매일 새벽 루프는 이 명령이 아니라 함수를 직접 불러서 매일 수집은 되살아나지 않는다.
+ */
+export function koreanTrendsNeedRefresh(store, {now = new Date(), maxAgeDays = 14} = {}) { // allow-literal: 기획 시작 때 트렌드 유효 기간 14일(2026-12-03 결정)
+  const at = Date.parse(store?.collectedAt || '');
+  const hasItems = (store?.googleTrends?.length || 0) + (store?.youtubePopular?.length || 0) > 0;
+  if (!hasItems || !Number.isFinite(at)) return true;
+  return now.getTime() - at > maxAgeDays * DAY_MS;
+}
+
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const projectDir = dirname(dirname(fileURLToPath(import.meta.url)));
+  if (koreanTrendsNeedRefresh(readJson(join(projectDir, 'data', 'youtube', 'korean-trends.json'), null))) {
+    const {collectKoreanTrends} = await import('./korean-trends.mjs');
+    // 해외 한국 콘텐츠는 12/02 결정(한국 시청자만)으로 끈다
+    const r = await collectKoreanTrends({includeOverseas: false}).catch((err) => ({ok: false, error: err.message}));
+    console.log(r.ok ? `국내 트렌드가 비었거나 14일 지나 1번 받았습니다(구글 ${r.googleTrendsCount}·유튜브 ${r.youtubePopularCount})` : `국내 트렌드 받기 실패: ${r.error || '모든 출처 실패'} — 지난 값으로 진행`);
+  }
   const md = writeNextEpisodeInput(projectDir);
   console.log(`다음 기획 입력 파일을 만들었습니다: data/youtube/next-episode-input.md (${md.split('\n').length}줄)`);
 }

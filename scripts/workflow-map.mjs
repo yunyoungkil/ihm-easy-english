@@ -349,6 +349,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'data/youtube/baselines.json', label: '형식·지표별 기준선'},
       {path: 'data/youtube/success-patterns.json', label: '통한 요소 누적'},
       {path: 'data/youtube/transform-sheets', label: '시트 근거 기록 갱신'},
+      {path: 'data/youtube/episode-ledger.json', label: '성적 장부(영상 한 편 = 한 줄: 재료·7일 결과·판정)'},
     ],
     refsAndRules: [
       {path: 'knowledge/style-experiments.md', label: '스타일 실험 기록'},
@@ -359,6 +360,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/sheet-outcomes.mjs', label: '비교 시트 정산'},
       {path: 'scripts/baseline.mjs', label: '기준선 갱신'},
       {path: 'scripts/success-patterns.mjs', label: '통한 요소 기록'},
+      {path: 'scripts/episode-ledger.mjs', label: '성적 장부 만들기'},
     ],
   },
   {
@@ -893,6 +895,9 @@ export const DAILY_LOOP_STEPS = Object.freeze([
     {path: 'data/youtube/baselines.json', maxAgeHours: DAILY_H, cadence: '매일'},
   ]},
   {key: 'outcomeFeedback', label: '성과 2축 되먹임', script: 'scripts/outcome-feedback.mjs', stages: ['Y6'], outputs: []},
+  {key: 'episodeLedger', label: '성적 장부(넣은 재료·7일 결과·판정)', script: 'scripts/episode-ledger.mjs', stages: ['Y6'], outputs: [
+    {path: 'data/youtube/episode-ledger.json', cadence: '공개 영상이나 결과·판정이 바뀔 때'},
+  ]},
   {key: 'coldArchive', label: '오래된 대용량 파일 드라이브 보관', script: 'scripts/archive-cold-media.mjs', stages: ['S_REVIEW'], outputs: []},
   {key: 'retention', label: '시청 유지 곡선', script: 'scripts/retention-curves.mjs', stages: ['Y1'], outputs: [
     {path: 'data/youtube/retention', cadence: '한 번에 일부씩, 14일마다 새로'},

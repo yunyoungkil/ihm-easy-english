@@ -1,0 +1,3886 @@
+{
+  "generatedAt": "2026-12-06T06:28:24.495Z",
+  "note": "공개한 영상 한 편 = 한 줄. 넣은 재료(비교 시트·기획 근거), 공개 후 7일 결과, 판정 두 가지(기획 성적표와 2축 자동 판정)와 이유를 같은 칸으로 나란히 둔다. 찾을 수 없는 칸은 \"기록 없음\"이고 짐작으로 채우지 않는다. 두 판정은 합치지 않고 엇갈리면 표시만 한다. 매일 새벽 루프가 만든다(손으로 고치지 않는다).",
+  "rows": [
+    {
+      "videoId": "LgEmfyQ41NI",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "50대, 영어를 다시 시작했습니다",
+      "published": {
+        "date": "2026-06-22",
+        "weekday": "월",
+        "time": "00:52"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 34,
+        "narrationTone": "기록 없음",
+        "publishSlot": "월 00:52"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 343,
+        "impressions7d": 90,
+        "ctr7d": 13.33,
+        "avgViewSec": 19,
+        "avgViewPct": 55.9,
+        "stayedPct": null,
+        "subs7d": 1
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "qf38zv-SVNo",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "A는 에이가 아닙니다? | Apple로 배우는 영어 첫걸음 #50대영어 #영어공부 #영어독학 #영어초보 #파닉스",
+      "published": {
+        "date": "2026-06-22",
+        "weekday": "월",
+        "time": "10:03"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 46,
+        "narrationTone": "기록 없음",
+        "publishSlot": "월 10:03"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 1212,
+        "impressions7d": 129,
+        "ctr7d": 10.08,
+        "avgViewSec": 30,
+        "avgViewPct": 65.2,
+        "stayedPct": null,
+        "subs7d": 4
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "xVXqGbOHpbM",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "B는 무슨 소리일까요? | Ball로 배우는 영어 첫걸음 #50대영어 #영어공부 #영어독학 #50대영어 #영어공부 #영어독학 #영어초보 #파닉스 #영어초보 #파닉스",
+      "published": {
+        "date": "2026-06-22",
+        "weekday": "월",
+        "time": "15:19"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 48,
+        "narrationTone": "기록 없음",
+        "publishSlot": "월 15:19"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 803,
+        "impressions7d": 128,
+        "ctr7d": 4.69,
+        "avgViewSec": 17,
+        "avgViewPct": 35.4,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "pghOYvcjpIg",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "C 발음 배우기 | Cat으로 배우는 영어 #50대영어 #영어공부 #영어독학 #50대영어 #영어공부 #영어독학 #영어초보 #파닉스 #영어초보 #파닉스",
+      "published": {
+        "date": "2026-06-22",
+        "weekday": "월",
+        "time": "18:31"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 51,
+        "narrationTone": "기록 없음",
+        "publishSlot": "월 18:31"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 1021,
+        "impressions7d": 132,
+        "ctr7d": 2.27,
+        "avgViewSec": 28,
+        "avgViewPct": 54.9,
+        "stayedPct": null,
+        "subs7d": 2
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "c7Mp5L8HSXE",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "50대에 처음부터 다시 시작한 영어, 딱 한 글자 D부터 #shorts",
+      "published": {
+        "date": "2026-06-22",
+        "weekday": "월",
+        "time": "20:08"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 51,
+        "narrationTone": "기록 없음",
+        "publishSlot": "월 20:08"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 18,
+        "impressions7d": 114,
+        "ctr7d": 2.63,
+        "avgViewSec": 42,
+        "avgViewPct": 82.4,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "4EGKRM-m77w",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "E는 '이'가 아닙니다? #50대영어 #영어공부 #영어독학 #50대영어 #영어공부 #영어독학 #영어초보 #파닉스 #영어초보 #파닉스",
+      "published": {
+        "date": "2026-06-22",
+        "weekday": "월",
+        "time": "21:00"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 42,
+        "narrationTone": "기록 없음",
+        "publishSlot": "월 21:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 20,
+        "impressions7d": 132,
+        "ctr7d": 1.52,
+        "avgViewSec": 42,
+        "avgViewPct": 100,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "l8w3SlUnm3Y",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "F 발음 배우기 | Fish로 배우는 영어 #50대영어 #영어공부 #영어독학 #50대영어 #영어공부 #영어독학 #영어초보 #파닉스 #영어초보 #파닉스",
+      "published": {
+        "date": "2026-06-22",
+        "weekday": "월",
+        "time": "22:00"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 42,
+        "narrationTone": "기록 없음",
+        "publishSlot": "월 22:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 21,
+        "impressions7d": 135,
+        "ctr7d": 2.96,
+        "avgViewSec": 30,
+        "avgViewPct": 71.4,
+        "stayedPct": null,
+        "subs7d": 1
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "GlOrcx3y1rE",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "G는 '지'가 아닙니다? #50대영어 #영어공부 #영어독학 #50대영어 #영어공부 #영어독학 #영어초보 #파닉스 #영어초보 #파닉스",
+      "published": {
+        "date": "2026-06-23",
+        "weekday": "화",
+        "time": "19:11"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 34,
+        "narrationTone": "기록 없음",
+        "publishSlot": "화 19:11"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 1298,
+        "impressions7d": 155,
+        "ctr7d": 2.58,
+        "avgViewSec": 32,
+        "avgViewPct": 94.1,
+        "stayedPct": null,
+        "subs7d": 7
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "7GJ6Iiy_THk",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "H는 에이치가 아닙니다? #50대영어 #영어공부 #영어독학 #50대영어 #영어공부 #영어독학 #영어초보 #파닉스 #영어초보 #파닉스",
+      "published": {
+        "date": "2026-06-23",
+        "weekday": "화",
+        "time": "21:19"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 29,
+        "narrationTone": "기록 없음",
+        "publishSlot": "화 21:19"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 1301,
+        "impressions7d": 142,
+        "ctr7d": 2.11,
+        "avgViewSec": 21,
+        "avgViewPct": 72.4,
+        "stayedPct": null,
+        "subs7d": 3
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "51fLblzetS0",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "I는 아이가 아닙니다? #50대영어 #영어공부 #영어독학 #50대영어 #영어공부 #영어독학 #영어초보 #파닉스 #영어초보 #파닉스",
+      "published": {
+        "date": "2026-06-23",
+        "weekday": "화",
+        "time": "22:00"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 29,
+        "narrationTone": "기록 없음",
+        "publishSlot": "화 22:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 512,
+        "impressions7d": 148,
+        "ctr7d": 2.7,
+        "avgViewSec": 97,
+        "avgViewPct": 334.5,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "dwe9WPIHi5k",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "J는 제이가 아닙니다? #50대영어 #영어공부 #영어독학 #영어초보 #파닉스 #영어초보 #파닉스",
+      "published": {
+        "date": "2026-06-23",
+        "weekday": "화",
+        "time": "23:00"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 33,
+        "narrationTone": "기록 없음",
+        "publishSlot": "화 23:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 1034,
+        "impressions7d": 189,
+        "ctr7d": 1.59,
+        "avgViewSec": 23,
+        "avgViewPct": 69.7,
+        "stayedPct": null,
+        "subs7d": 5
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "_TEGdCgLmYE",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "K는 케이가 아닙니다? #영어초보 #파닉스 #50대영어 #영어초보 #파닉스 #50대영어 #영어공부 #영어독학 #영어공부 #영어독학",
+      "published": {
+        "date": "2026-06-24",
+        "weekday": "수",
+        "time": "13:53"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 33,
+        "narrationTone": "기록 없음",
+        "publishSlot": "수 13:53"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 27,
+        "impressions7d": 136,
+        "ctr7d": 2.94,
+        "avgViewSec": 77,
+        "avgViewPct": 233.3,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "r7QQlVQtA1Y",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "L은 엘이 아닙니다? #영어초보 #파닉스 #50대영어 #영어초보 #파닉스 #50대영어 #영어공부 #영어독학 #영어공부 #영어독학",
+      "published": {
+        "date": "2026-06-24",
+        "weekday": "수",
+        "time": "15:00"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 33,
+        "narrationTone": "기록 없음",
+        "publishSlot": "수 15:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 1070,
+        "impressions7d": 143,
+        "ctr7d": 2.1,
+        "avgViewSec": 29,
+        "avgViewPct": 87.9,
+        "stayedPct": null,
+        "subs7d": 1
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "KpVpLURLtzo",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "M은 엠이 아닙니다? #영어초보 #파닉스 #50대영어 #영어초보 #파닉스 #50대영어 #영어공부 #영어독학 #영어공부 #영어독학",
+      "published": {
+        "date": "2026-06-24",
+        "weekday": "수",
+        "time": "17:00"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 33,
+        "narrationTone": "기록 없음",
+        "publishSlot": "수 17:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 1271,
+        "impressions7d": 146,
+        "ctr7d": 3.42,
+        "avgViewSec": 38,
+        "avgViewPct": 115.2,
+        "stayedPct": null,
+        "subs7d": 2
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "XrjSTAggQc8",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "N은 엔이 아닙니다? #영어초보 #파닉스 #50대영어 #영어초보 #파닉스 #50대영어 #영어공부 #영어독학 #영어공부 #영어독학",
+      "published": {
+        "date": "2026-06-24",
+        "weekday": "수",
+        "time": "18:30"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 33,
+        "narrationTone": "기록 없음",
+        "publishSlot": "수 18:30"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 1261,
+        "impressions7d": 137,
+        "ctr7d": 2.19,
+        "avgViewSec": 23,
+        "avgViewPct": 69.7,
+        "stayedPct": null,
+        "subs7d": 6
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "oZUhK2YKW8w",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "O는 어떤 소리가 날까요? #영어초보 #파닉스 #50대영어 #영어초보 #파닉스 #50대영어 #영어공부 #영어독학 #영어공부 #영어독학",
+      "published": {
+        "date": "2026-06-24",
+        "weekday": "수",
+        "time": "20:42"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 23,
+        "narrationTone": "기록 없음",
+        "publishSlot": "수 20:42"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 2252,
+        "impressions7d": 109,
+        "ctr7d": 1.83,
+        "avgViewSec": 13,
+        "avgViewPct": 56.5,
+        "stayedPct": null,
+        "subs7d": 5
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "yu9jZesTwYs",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "I는 어떤 소리가 날까요? #영어초보 #파닉스 #50대영어 #영어초보 #파닉스 #50대영어 #영어공부 #영어독학 #영어공부 #영어독학",
+      "published": {
+        "date": "2026-06-24",
+        "weekday": "수",
+        "time": "21:29"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 23,
+        "narrationTone": "기록 없음",
+        "publishSlot": "수 21:29"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 2187,
+        "impressions7d": 73,
+        "ctr7d": 2.74,
+        "avgViewSec": 13,
+        "avgViewPct": 56.5,
+        "stayedPct": null,
+        "subs7d": 3
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "1BslXwjEbOI",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "P는 어떻게 읽을까요 #영어초보 #파닉스 #50대영어 #영어초보 #파닉스 #50대영어 #영어공부 #영어독학 #영어공부 #영어독학",
+      "published": {
+        "date": "2026-06-24",
+        "weekday": "수",
+        "time": "22:32"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 23,
+        "narrationTone": "기록 없음",
+        "publishSlot": "수 22:32"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 734,
+        "impressions7d": 100,
+        "ctr7d": 3,
+        "avgViewSec": 13,
+        "avgViewPct": 56.5,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "kfVJAJTmLpU",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "Q는 어떻게 읽을까요? #영어초보 #파닉스 #영어공부 #영어초보 #파닉스 #영어공부 #영어독학 #50대영어 #영포자 #영어독학 #50대영어 #영포자",
+      "published": {
+        "date": "2026-06-24",
+        "weekday": "수",
+        "time": "23:30"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 23,
+        "narrationTone": "기록 없음",
+        "publishSlot": "수 23:30"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 2371,
+        "impressions7d": 110,
+        "ctr7d": 3.64,
+        "avgViewSec": 20,
+        "avgViewPct": 87,
+        "stayedPct": null,
+        "subs7d": 2
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "qb-vO3Qubec",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "R은 어떻게 읽을까요 #영어초보 #파닉스 #영어공부 #영어초보 #파닉스 #영어공부 #영어독학 #50대영어 #영포자 #영어독학 #50대영어 #영포자",
+      "published": {
+        "date": "2026-06-25",
+        "weekday": "목",
+        "time": "18:57"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 23,
+        "narrationTone": "기록 없음",
+        "publishSlot": "목 18:57"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 2619,
+        "impressions7d": 51,
+        "ctr7d": 1.96,
+        "avgViewSec": 12,
+        "avgViewPct": 52.2,
+        "stayedPct": null,
+        "subs7d": 2
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "d7lre1PlsEo",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "S는 어떻게 읽을까요? #영어초보 #파닉스 #영어공부 #영어초보 #파닉스 #영어공부 #영어독학 #50대영어 #영포자 #영어독학 #50대영어 #영포자",
+      "published": {
+        "date": "2026-06-25",
+        "weekday": "목",
+        "time": "21:00"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 23,
+        "narrationTone": "기록 없음",
+        "publishSlot": "목 21:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 495,
+        "impressions7d": 33,
+        "ctr7d": 0,
+        "avgViewSec": 11,
+        "avgViewPct": 47.8,
+        "stayedPct": null,
+        "subs7d": 1
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "w0xvwLiOX1U",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "T는 어떻게 읽을까요? #영어초보 #파닉스 #영어공부 #영어초보 #파닉스 #영어공부 #영어독학 #50대영어 #영포자 #영어독학 #50대영어 #영포자",
+      "published": {
+        "date": "2026-06-25",
+        "weekday": "목",
+        "time": "22:00"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 23,
+        "narrationTone": "기록 없음",
+        "publishSlot": "목 22:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 313,
+        "impressions7d": 48,
+        "ctr7d": 0,
+        "avgViewSec": 7,
+        "avgViewPct": 30.4,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "a1d1lxLd68k",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "U는 어떻게 읽을까요? #영어초보 #파닉스 #영어공부 #영어초보 #파닉스 #영어공부 #영어독학 #50대영어 #영포자 #영어독학 #50대영어 #영포자",
+      "published": {
+        "date": "2026-06-25",
+        "weekday": "목",
+        "time": "23:00"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 23,
+        "narrationTone": "기록 없음",
+        "publishSlot": "목 23:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 305,
+        "impressions7d": 46,
+        "ctr7d": 2.17,
+        "avgViewSec": 269,
+        "avgViewPct": 1169.6,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "Zh8_xYi_Gu0",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "V는 어떻게 읽을까요? #영어초보 #영어 #파닉스 #영어초보 #영어 #파닉스  #영어공부 #영어독학 #영어회화  #50대영어",
+      "published": {
+        "date": "2026-06-26",
+        "weekday": "금",
+        "time": "18:31"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 23,
+        "narrationTone": "기록 없음",
+        "publishSlot": "금 18:31"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 1739,
+        "impressions7d": 45,
+        "ctr7d": 0,
+        "avgViewSec": 15,
+        "avgViewPct": 65.2,
+        "stayedPct": null,
+        "subs7d": 2
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "l_9PYWiORjE",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "W는 어떻게 읽을까요? #영어초보 #영어 #파닉스 #영어초보 #영어 #파닉스 #영어공부 #영어공부 #영어독학 #영어독학 #50대영어 #웃긴짤 #50대영어 #영어회화",
+      "published": {
+        "date": "2026-06-26",
+        "weekday": "금",
+        "time": "20:00"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 23,
+        "narrationTone": "기록 없음",
+        "publishSlot": "금 20:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 364,
+        "impressions7d": 39,
+        "ctr7d": 0,
+        "avgViewSec": 10,
+        "avgViewPct": 43.5,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "6ojF8F0dJ2E",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "X는 어떻게 읽을까요? | 뒤에 올때 #영어초보 #영어 #파닉스 #영어초보 #영어 #파닉스 #영어공부",
+      "published": {
+        "date": "2026-06-26",
+        "weekday": "금",
+        "time": "21:00"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 23,
+        "narrationTone": "기록 없음",
+        "publishSlot": "금 21:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 251,
+        "impressions7d": 38,
+        "ctr7d": 0,
+        "avgViewSec": 9,
+        "avgViewPct": 39.1,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "hsqsL6vneCk",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "X는 어떻게 읽을까요 X가 앞에 올 때 #영어초보 #영어 #파닉스 #영어초보 #영어 #파닉스 #영어공부",
+      "published": {
+        "date": "2026-06-26",
+        "weekday": "금",
+        "time": "22:00"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 23,
+        "narrationTone": "기록 없음",
+        "publishSlot": "금 22:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 1173,
+        "impressions7d": 30,
+        "ctr7d": 0,
+        "avgViewSec": 22,
+        "avgViewPct": 95.7,
+        "stayedPct": null,
+        "subs7d": 1
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "dqUv-iFpy2g",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "X는 어떻게 읽을까요 | 이름 그대로 읽을 때 #영어초보 #영어 #파닉스 #웃긴영상 #영어공부 #유머 #영어공부",
+      "published": {
+        "date": "2026-06-26",
+        "weekday": "금",
+        "time": "23:00"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 23,
+        "narrationTone": "기록 없음",
+        "publishSlot": "금 23:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 343,
+        "impressions7d": 69,
+        "ctr7d": 2.9,
+        "avgViewSec": 13,
+        "avgViewPct": 56.5,
+        "stayedPct": null,
+        "subs7d": 1
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "2lae1vhl53s",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "Y는 어떻게 읽을까요? | 앞에 올 때 #영어초보 #영어 #파닉스 #영어초보 #영어 #파닉스 #영어공부",
+      "published": {
+        "date": "2026-06-26",
+        "weekday": "금",
+        "time": "23:45"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 23,
+        "narrationTone": "기록 없음",
+        "publishSlot": "금 23:45"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 197,
+        "impressions7d": 57,
+        "ctr7d": 3.51,
+        "avgViewSec": 10,
+        "avgViewPct": 43.5,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "2xir5cjFcsg",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "Y는 어떻게 읽을까요? | Y가 뒤에 올 때 #영어초보 #영어 #영어인강 #영어초보 #영어 #영어인강",
+      "published": {
+        "date": "2026-06-27",
+        "weekday": "토",
+        "time": "01:00"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 23,
+        "narrationTone": "기록 없음",
+        "publishSlot": "토 01:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 171,
+        "impressions7d": 43,
+        "ctr7d": 2.33,
+        "avgViewSec": 264,
+        "avgViewPct": 1147.8,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "1EtmmvExoLg",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "Y가 뒤에 올 때 (앞에 모음이 있을 때) 어떻게 읽을까요? #영어공부 #영어초보 #영포자 #50대영어 #파닉스 #영어독학 #알파벳공부 #영어발음 #영어쇼츠 #하루1분영어",
+      "published": {
+        "date": "2026-06-27",
+        "weekday": "토",
+        "time": "02:00"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 25,
+        "narrationTone": "기록 없음",
+        "publishSlot": "토 02:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 8,
+        "impressions7d": 45,
+        "ctr7d": 2.22,
+        "avgViewSec": 23,
+        "avgViewPct": 92,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "-oEAORG6oYE",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "Z는 어떻게 읽을까요? #영어초보 #영어 #영어인강 #영어초보 #영어 #영어인강 #파닉스",
+      "published": {
+        "date": "2026-06-27",
+        "weekday": "토",
+        "time": "03:00"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 25,
+        "narrationTone": "기록 없음",
+        "publishSlot": "토 03:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 195,
+        "impressions7d": 44,
+        "ctr7d": 2.27,
+        "avgViewSec": 7,
+        "avgViewPct": 28,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "JOyI0DWGzEM",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "LONGFORM",
+      "title": "영어 기초 배우기 | 왜 CAKE는 케이크일까? #영어기초,#영어읽기,#영어공부,#알파벳소리,#영어발음,#영어왕초보,#기초영어,#중년영어,#영어배우기,#영어독학",
+      "published": {
+        "date": "2026-07-01",
+        "weekday": "수",
+        "time": "06:00"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 276,
+        "narrationTone": "기록 없음",
+        "publishSlot": "수 06:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 4,
+        "impressions7d": 15,
+        "ctr7d": 13.33,
+        "avgViewSec": 211,
+        "avgViewPct": 76.4,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "u2WOzu-0Hxc",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "LONGFORM",
+      "title": "영어 기초 배우기 | 왜 C도 K도 크 소리일까요? #영어기초 #영어기초배우기 #영어읽는법 #파닉스 #영어공부 #성인영어 #기초영어 #영어발음",
+      "published": {
+        "date": "2026-07-03",
+        "weekday": "금",
+        "time": "06:00"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 351,
+        "narrationTone": "기록 없음",
+        "publishSlot": "금 06:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 8,
+        "impressions7d": 139,
+        "ctr7d": 5.04,
+        "avgViewSec": 204,
+        "avgViewPct": 58.1,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "jRoYudL30DE",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "LONGFORM",
+      "title": "왜 영어 단어는 마지막 E를 무음으로 만들까? (영어 읽는 법, 성인 파닉스) #파닉스규칙,#영어단어읽는법,#영어공부법,#영어기초발음,#영어발음,#영어공부",
+      "published": {
+        "date": "2026-07-06",
+        "weekday": "월",
+        "time": "23:29"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 435,
+        "narrationTone": "기록 없음",
+        "publishSlot": "월 23:29"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 11,
+        "impressions7d": 71,
+        "ctr7d": 2.82,
+        "avgViewSec": 193,
+        "avgViewPct": 44.4,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "-V1lwpEF7Ik",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "LONGFORM",
+      "title": "왜 CAT은 '캣'인데 KING은 '킹'일까? C와 K의 비밀 | 영어 읽기 잘하는법 | 영어 #영어기초 #C와K의차이 #이해하면쉬운영어",
+      "published": {
+        "date": "2026-07-08",
+        "weekday": "수",
+        "time": "21:57"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 535,
+        "narrationTone": "기록 없음",
+        "publishSlot": "수 21:57"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 6,
+        "impressions7d": 44,
+        "ctr7d": 2.27,
+        "avgViewSec": 354,
+        "avgViewPct": 66.2,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "cu3EB5OJdMM",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "LONGFORM",
+      "title": "왜 GO는 '고'인데 GENTLE은 '젠틀'일까? 알파벳 G의 두 가지 소리 | 영어 읽기 잘하는법  #파닉스규칙,#영어단어읽는법,,#영어기초발음,#영어발음,#영어공부",
+      "published": {
+        "date": "2026-07-11",
+        "weekday": "토",
+        "time": "02:00"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 575,
+        "narrationTone": "기록 없음",
+        "publishSlot": "토 02:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 7,
+        "impressions7d": 47,
+        "ctr7d": 6.38,
+        "avgViewSec": 102,
+        "avgViewPct": 17.7,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "FK-JWJ_7vq4",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "영어 읽기 실력, 10초 만에 확인하기 ⏱️ #영어공부 #테스트 #쇼츠 #파닉스",
+      "published": {
+        "date": "2026-07-12",
+        "weekday": "일",
+        "time": "00:14"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 56,
+        "narrationTone": "기록 없음",
+        "publishSlot": "일 00:14"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 1396,
+        "impressions7d": 93,
+        "ctr7d": 4.3,
+        "avgViewSec": 30,
+        "avgViewPct": 53.6,
+        "stayedPct": null,
+        "subs7d": 1
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "7LrJxl9Mzi0",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "영어 읽기 실력, G 소리 10초 만에 확인하기 ⏱️ #영어공부 #테스트 #쇼츠 #파닉스",
+      "published": {
+        "date": "2026-07-12",
+        "weekday": "일",
+        "time": "11:38"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 57,
+        "narrationTone": "기록 없음",
+        "publishSlot": "일 11:38"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 1104,
+        "impressions7d": 59,
+        "ctr7d": 5.08,
+        "avgViewSec": 24,
+        "avgViewPct": 42.1,
+        "stayedPct": null,
+        "subs7d": 2
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "4LQ9epVVahA",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "영어 읽기 실력, C와 K 10초 만에 확인하기 ⏱️ #영어공부 #테스트 #쇼츠 #파닉스",
+      "published": {
+        "date": "2026-07-12",
+        "weekday": "일",
+        "time": "12:33"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 60,
+        "narrationTone": "기록 없음",
+        "publishSlot": "일 12:33"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 1141,
+        "impressions7d": 62,
+        "ctr7d": 3.23,
+        "avgViewSec": 27,
+        "avgViewPct": 45,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "wHoTmrRbf6k",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "영어 읽기 실력, 연습 01 - 6개 단어 스피드 테스트 ⏱️ #영어공부 #챌린지 #쇼츠 #파닉스",
+      "published": {
+        "date": "2026-07-12",
+        "weekday": "일",
+        "time": "16:00"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 86,
+        "narrationTone": "기록 없음",
+        "publishSlot": "일 16:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 1002,
+        "impressions7d": 51,
+        "ctr7d": 0,
+        "avgViewSec": 29,
+        "avgViewPct": 33.7,
+        "stayedPct": null,
+        "subs7d": 1
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "r2dDUxflF0Y",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "영어 읽기 실력 테스트 | 초보 | 원리 알면 1초 컷! ⏱️ #영어공부 #챌린지 #쇼츠 #파닉스",
+      "published": {
+        "date": "2026-07-13",
+        "weekday": "월",
+        "time": "20:42"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 86,
+        "narrationTone": "기록 없음",
+        "publishSlot": "월 20:42"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 1142,
+        "impressions7d": 52,
+        "ctr7d": 0,
+        "avgViewSec": 41,
+        "avgViewPct": 47.7,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "BsyRH8GWYJ4",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "LONGFORM",
+      "title": "원어민 발음이 유독 빠르게 들리는 진짜 이유 (게으른 소리 슈와) | 영어 #쉬운영어 #영어학습  #영어읽는방법 #원어민영어 #영어",
+      "published": {
+        "date": "2026-07-19",
+        "weekday": "일",
+        "time": "22:15"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 420,
+        "narrationTone": "기록 없음",
+        "publishSlot": "일 22:15"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 8,
+        "impressions7d": 89,
+        "ctr7d": 3.37,
+        "avgViewSec": 117,
+        "avgViewPct": 27.9,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "F-o7EmQL3zY",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "영어 읽기가 안 된다면? 10초 슈와 소리 테스트! ⏱️ #영어회화 #쇼츠 #영어공부 #영어읽기 #영어읽는방법",
+      "published": {
+        "date": "2026-07-20",
+        "weekday": "월",
+        "time": "20:29"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 30,
+        "narrationTone": "기록 없음",
+        "publishSlot": "월 20:29"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 1920,
+        "impressions7d": 52,
+        "ctr7d": 1.92,
+        "avgViewSec": 29,
+        "avgViewPct": 96.7,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "k8T7chDCj3Q",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "영어 읽기 실력, 슈와 소리 10초 만에 확인하기 #쇼츠 #영어듣기 #영어말하기 #영어학습 #챌린지",
+      "published": {
+        "date": "2026-07-20",
+        "weekday": "월",
+        "time": "21:06"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 59,
+        "narrationTone": "기록 없음",
+        "publishSlot": "월 21:06"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 1157,
+        "impressions7d": 55,
+        "ctr7d": 3.64,
+        "avgViewSec": 32,
+        "avgViewPct": 54.2,
+        "stayedPct": null,
+        "subs7d": 7
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "BLinHY3p4yc",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "LONGFORM",
+      "title": "영어 읽는 법 | HEROIC은 왜 히로익일까? -IC만 알면 끝! (영어기초배우기 EP5)",
+      "published": {
+        "date": "2026-07-22",
+        "weekday": "수",
+        "time": "22:47"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 281,
+        "narrationTone": "기록 없음",
+        "publishSlot": "수 22:47"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 9,
+        "impressions7d": 131,
+        "ctr7d": 5.34,
+        "avgViewSec": 73,
+        "avgViewPct": 26,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "6nANjHxy2Lc",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "왜 HEROIC은 히로익일까? 영어 읽는 법 30초 테스트 #영어기초 #영어읽는법",
+      "published": {
+        "date": "2026-07-22",
+        "weekday": "수",
+        "time": "23:49"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 21,
+        "narrationTone": "기록 없음",
+        "publishSlot": "수 23:49"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 1645,
+        "impressions7d": 24,
+        "ctr7d": 4.17,
+        "avgViewSec": 36,
+        "avgViewPct": 171.4,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "Ha_7wdnFNmo",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "LONGFORM",
+      "title": "원어민이 매일 쓰는 초급 영어 20문장 | 읽다 보면 저절로 들리는 기초 영어 회화 (7분 완성)  #기초영어회화 #왕초보영어",
+      "published": {
+        "date": "2026-07-26",
+        "weekday": "일",
+        "time": "22:08"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 481,
+        "narrationTone": "기록 없음",
+        "publishSlot": "일 22:08"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 5,
+        "impressions7d": 17,
+        "ctr7d": 17.65,
+        "avgViewSec": 113,
+        "avgViewPct": 23.5,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "f4wkmIvplCc",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "LONGFORM",
+      "title": "\"보고 싶어요\"를 영어로? 초급 영어 필수 문장 20개 EP2",
+      "published": {
+        "date": "2026-07-29",
+        "weekday": "수",
+        "time": "22:27"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 438,
+        "narrationTone": "기록 없음",
+        "publishSlot": "수 22:27"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 3,
+        "impressions7d": 67,
+        "ctr7d": 1.49,
+        "avgViewSec": 94,
+        "avgViewPct": 21.5,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "hu4GNC7peTY",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "LONGFORM",
+      "title": "영어 강세 규칙, 이것만 알면 끝 | -TION 단어 읽는 법 (영어기초배우기 EP6)",
+      "published": {
+        "date": "2026-08-04",
+        "weekday": "화",
+        "time": "22:29"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 411,
+        "narrationTone": "기록 없음",
+        "publishSlot": "화 22:29"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 7,
+        "impressions7d": 34,
+        "ctr7d": 11.76,
+        "avgViewSec": 176,
+        "avgViewPct": 42.8,
+        "stayedPct": null,
+        "subs7d": 1
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "FwBboz1jenA",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "CELEBRATE, 강세 위치 1초 안에 맞힐 수 있나요? ⏱️ #shorts #영어공부 #영어발음",
+      "published": {
+        "date": "2026-08-08",
+        "weekday": "토",
+        "time": "21:53"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 21,
+        "narrationTone": "기록 없음",
+        "publishSlot": "토 21:53"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 454,
+        "impressions7d": 64,
+        "ctr7d": 1.56,
+        "avgViewSec": 14,
+        "avgViewPct": 66.7,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "ewv3GcXNLsE",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "STATION 발음 테스트, 10초 안에 도전! ⏱️ #shorts #영어공부",
+      "published": {
+        "date": "2026-08-08",
+        "weekday": "토",
+        "time": "21:57"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 19,
+        "narrationTone": "기록 없음",
+        "publishSlot": "토 21:57"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 428,
+        "impressions7d": 45,
+        "ctr7d": 4.44,
+        "avgViewSec": 16,
+        "avgViewPct": 84.2,
+        "stayedPct": null,
+        "subs7d": 1
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "tFe-cB__uns",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "LONGFORM",
+      "title": "-sion은 '션'일까 '전'일까? 99%가 모르는 영어 발음의 숨겨진 과학적 원리 (시즌1 EP7)",
+      "published": {
+        "date": "2026-08-09",
+        "weekday": "일",
+        "time": "19:16"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 407,
+        "narrationTone": "기록 없음",
+        "publishSlot": "일 19:16"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 12,
+        "impressions7d": 125,
+        "ctr7d": 4.8,
+        "avgViewSec": 106,
+        "avgViewPct": 26,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "M9ru03p3QoE",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "틀리기 쉬운 영어 발음 테스트! 혹시 '디시션'이라고 읽으셨나요? ❌",
+      "published": {
+        "date": "2026-08-09",
+        "weekday": "일",
+        "time": "19:16"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 55,
+        "narrationTone": "기록 없음",
+        "publishSlot": "일 19:16"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 1647,
+        "impressions7d": 164,
+        "ctr7d": 2.44,
+        "avgViewSec": 30,
+        "avgViewPct": 54.5,
+        "stayedPct": null,
+        "subs7d": 10
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "dijhGjxOQOw",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "틀리기 쉬운 영어 발음 테스트! 텔레비'션'이 아니라 텔레비'전'인 이유 ❌",
+      "published": {
+        "date": "2026-08-09",
+        "weekday": "일",
+        "time": "22:24"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 64,
+        "narrationTone": "기록 없음",
+        "publishSlot": "일 22:24"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 1980,
+        "impressions7d": 72,
+        "ctr7d": 2.78,
+        "avgViewSec": 30,
+        "avgViewPct": 46.9,
+        "stayedPct": null,
+        "subs7d": 5
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "YoaCRYCWpws",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "LONGFORM",
+      "title": "PICTURE를 '픽투어'로 읽으면 외국인이 못 알아듣는 이유",
+      "published": {
+        "date": "2026-08-10",
+        "weekday": "월",
+        "time": "14:51"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 367,
+        "narrationTone": "기록 없음",
+        "publishSlot": "월 14:51"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 26,
+        "impressions7d": 443,
+        "ctr7d": 4.29,
+        "avgViewSec": 61,
+        "avgViewPct": 16.6,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "h-UUbuWQuag",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "틀리기 쉬운 영어 발음 테스트! 픽처는 '처'인데 메저는 왜 '저'일까? ❌",
+      "published": {
+        "date": "2026-08-10",
+        "weekday": "월",
+        "time": "23:10"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 52,
+        "narrationTone": "기록 없음",
+        "publishSlot": "월 23:10"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 1805,
+        "impressions7d": 28,
+        "ctr7d": 10.71,
+        "avgViewSec": 30,
+        "avgViewPct": 57.7,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "5MiM1tIpQQk",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "TREASURE를 ‘트레처’라고 읽으면 틀립니다 #영어발음 #shorts",
+      "published": {
+        "date": "2026-08-13",
+        "weekday": "목",
+        "time": "22:55"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 53,
+        "narrationTone": "기록 없음",
+        "publishSlot": "목 22:55"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 1584,
+        "impressions7d": 26,
+        "ctr7d": 7.69,
+        "avgViewSec": 34,
+        "avgViewPct": 64.2,
+        "stayedPct": null,
+        "subs7d": 2
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "IfK4Itzgt6o",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "원어민 영어가 빠르게 들리는 이유, 속도가 아닙니다 #영어발음 #shorts",
+      "published": {
+        "date": "2026-08-14",
+        "weekday": "금",
+        "time": "20:39"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 53,
+        "narrationTone": "기록 없음",
+        "publishSlot": "금 20:39"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 2164,
+        "impressions7d": 39,
+        "ctr7d": 5.13,
+        "avgViewSec": 37,
+        "avgViewPct": 69.8,
+        "stayedPct": null,
+        "subs7d": 5
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "sNNufVhkjT8",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "LONGFORM",
+      "title": "SPECIAL은 왜 ‘스페시알’이 아닐까? | -CIAL 영어 발음 규칙",
+      "published": {
+        "date": "2026-08-23",
+        "weekday": "일",
+        "time": "20:00"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 284,
+        "narrationTone": "기록 없음",
+        "publishSlot": "일 20:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 5,
+        "impressions7d": 14,
+        "ctr7d": 0,
+        "avgViewSec": 53,
+        "avgViewPct": 18.7,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "7qSWJZqV14o",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "OFFICIAL을 ‘오피시알’로 읽으면 틀립니다 #영어발음 #shorts",
+      "published": {
+        "date": "2026-08-25",
+        "weekday": "화",
+        "time": "20:00"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 45,
+        "narrationTone": "기록 없음",
+        "publishSlot": "화 20:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 1197,
+        "impressions7d": 47,
+        "ctr7d": 4.26,
+        "avgViewSec": 34,
+        "avgViewPct": 75.6,
+        "stayedPct": 36.33,
+        "subs7d": 2
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "Si88xXt-EQc",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "COMMERCIAL, ‘커머시알’이 아닙니다 #영어발음 #shorts",
+      "published": {
+        "date": "2026-08-27",
+        "weekday": "목",
+        "time": "20:00"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 51,
+        "narrationTone": "기록 없음",
+        "publishSlot": "목 20:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 1258,
+        "impressions7d": 41,
+        "ctr7d": 0,
+        "avgViewSec": 20,
+        "avgViewPct": 39.2,
+        "stayedPct": 36.71,
+        "subs7d": 4
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "3PkSwrFIcRE",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "LONGFORM",
+      "title": "익-션-전-천-처-저-셜, 사실 한 규칙이었습니다 | 시즌1 총정리",
+      "published": {
+        "date": "2026-08-29",
+        "weekday": "토",
+        "time": "20:00"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 211,
+        "narrationTone": "기록 없음",
+        "publishSlot": "토 20:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 1,
+        "impressions7d": 5,
+        "ctr7d": 0,
+        "avgViewSec": 0,
+        "avgViewPct": 0,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "LdiZKCzKf0c",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "시즌1 발음 테스트, 4문제 다 맞히면 진짜 실력 #영어발음 #shorts",
+      "published": {
+        "date": "2026-08-31",
+        "weekday": "월",
+        "time": "20:00"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 55,
+        "narrationTone": "기록 없음",
+        "publishSlot": "월 20:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 1151,
+        "impressions7d": 60,
+        "ctr7d": 1.67,
+        "avgViewSec": 20,
+        "avgViewPct": 36.4,
+        "stayedPct": 10.48,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "nVrCk8IZFGA",
+      "episode": "기록 없음",
+      "folder": "기록 없음",
+      "format": "SHORTS",
+      "title": "매일 쓰는 SOCIAL, 사실 발음 규칙 그대로였다 #영어발음 #shorts",
+      "published": {
+        "date": "2026-09-02",
+        "weekday": "수",
+        "time": "20:00"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 21,
+        "narrationTone": "기록 없음",
+        "publishSlot": "수 20:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 1155,
+        "impressions7d": 9,
+        "ctr7d": 0,
+        "avgViewSec": 17,
+        "avgViewPct": 81,
+        "stayedPct": 33.64,
+        "subs7d": 1
+      },
+      "verdicts": {
+        "planning": "기록 없음",
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "a2VrFQVjImI",
+      "episode": "EP12",
+      "folder": "ep12-want-wont",
+      "format": "LONGFORM",
+      "title": "Want와 Won't, 미드에서 똑같이 들리는 진짜 이유",
+      "published": {
+        "date": "2026-09-05",
+        "weekday": "토",
+        "time": "20:00"
+      },
+      "ingredients": {
+        "topic": "Want와 Won't, 미드에서 똑같이 들리는 진짜 이유",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 195,
+        "narrationTone": "기록 없음",
+        "publishSlot": "토 20:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 6,
+        "impressions7d": 14,
+        "ctr7d": 7.14,
+        "avgViewSec": 47,
+        "avgViewPct": 24.1,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": {
+          "label": "보류",
+          "verdict": "hold",
+          "why": "7일 조회 6회 — 100회 미만이라 운과 실력을 가릴 수 없음"
+        },
+        "twoAxis": {
+          "category": "record_only",
+          "label": "기록만 (표본 10회 미만)"
+        },
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "W7toujk6ER8",
+      "episode": "EP11",
+      "folder": "ep11-gonna",
+      "format": "LONGFORM",
+      "title": "원어민은 왜 GOING TO를 교과서처럼 읽지 않을까?",
+      "published": {
+        "date": "2026-09-08",
+        "weekday": "화",
+        "time": "20:00"
+      },
+      "ingredients": {
+        "topic": "원어민은 왜 GOING TO를 교과서처럼 읽지 않을까?",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 215,
+        "narrationTone": "기록 없음",
+        "publishSlot": "화 20:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 2,
+        "impressions7d": 12,
+        "ctr7d": 8.33,
+        "avgViewSec": 13,
+        "avgViewPct": 6,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": {
+          "label": "보류",
+          "verdict": "hold",
+          "why": "7일 조회 2회 — 100회 미만이라 운과 실력을 가릴 수 없음"
+        },
+        "twoAxis": {
+          "category": "record_only",
+          "label": "기록만 (표본 10회 미만)"
+        },
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "AcNSDMpkR_A",
+      "episode": "EP13",
+      "folder": "ep13-tongue-shortcut",
+      "format": "LONGFORM",
+      "title": "영어 노베이스도 첫날부터 단어가 술술 읽히는 혀의 지름길",
+      "published": {
+        "date": "2026-09-11",
+        "weekday": "금",
+        "time": "20:00"
+      },
+      "ingredients": {
+        "topic": "영어 노베이스도 첫날부터 단어가 술술 읽히는 혀의 지름길",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 474,
+        "narrationTone": "기록 없음",
+        "publishSlot": "금 20:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 0,
+        "impressions7d": 14,
+        "ctr7d": 0,
+        "avgViewSec": 0,
+        "avgViewPct": 0,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": {
+          "label": "보류",
+          "verdict": "hold",
+          "why": "7일 조회 0회 — 100회 미만이라 운과 실력을 가릴 수 없음"
+        },
+        "twoAxis": {
+          "category": "record_only",
+          "label": "기록만 (표본 10회 미만)"
+        },
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "beKA35yvxdk",
+      "episode": "EP14",
+      "folder": "ep14-connected-speech",
+      "format": "LONGFORM",
+      "title": "원어민들이 절대로 교과서처럼 똑 부러지게 말하지 않는 진짜 이유",
+      "published": {
+        "date": "2026-09-14",
+        "weekday": "월",
+        "time": "20:00"
+      },
+      "ingredients": {
+        "topic": "원어민들이 절대로 교과서처럼 똑 부러지게 말하지 않는 진짜 이유",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 429,
+        "narrationTone": "기록 없음",
+        "publishSlot": "월 20:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 2,
+        "impressions7d": 13,
+        "ctr7d": 0,
+        "avgViewSec": 7,
+        "avgViewPct": 1.6,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": {
+          "label": "보류",
+          "verdict": "hold",
+          "why": "7일 조회 2회 — 100회 미만이라 운과 실력을 가릴 수 없음"
+        },
+        "twoAxis": {
+          "category": "record_only",
+          "label": "기록만 (표본 10회 미만)"
+        },
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "uqmVMRhT_1A",
+      "episode": "EP15",
+      "folder": "ep15-sion-words",
+      "format": "LONGFORM",
+      "title": "끝소리 '-sion' 하나만 제대로 알면 영단어 100개가 저절로 읽힙니다",
+      "published": {
+        "date": "2026-09-17",
+        "weekday": "목",
+        "time": "20:00"
+      },
+      "ingredients": {
+        "topic": "끝소리 '-sion' 하나만 제대로 알면 영단어 100개가 저절로 읽힙니다",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 396,
+        "narrationTone": "기록 없음",
+        "publishSlot": "목 20:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 2,
+        "impressions7d": 19,
+        "ctr7d": 5.26,
+        "avgViewSec": 49,
+        "avgViewPct": 12.4,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": {
+          "label": "보류",
+          "verdict": "hold",
+          "why": "7일 조회 2회 — 100회 미만이라 운과 실력을 가릴 수 없음"
+        },
+        "twoAxis": {
+          "category": "record_only",
+          "label": "기록만 (표본 10회 미만)"
+        },
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "MdLjt4zvg8g",
+      "episode": "EP16",
+      "folder": "ep16-double-vowels",
+      "format": "LONGFORM",
+      "title": "여태 두 글자 다 읽었네요... 모음 2개 겹친 단어 소리 원리 | 파닉스 기초",
+      "published": {
+        "date": "2026-09-20",
+        "weekday": "일",
+        "time": "20:00"
+      },
+      "ingredients": {
+        "topic": "여태 두 글자 다 읽었네요... 모음 2개 겹친 단어 소리 원리 | 파닉스 기초",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 406,
+        "narrationTone": "기록 없음",
+        "publishSlot": "일 20:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 13,
+        "impressions7d": 26,
+        "ctr7d": 3.85,
+        "avgViewSec": 52,
+        "avgViewPct": 12.8,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": {
+          "label": "보류",
+          "verdict": "hold",
+          "why": "7일 조회 13회 — 100회 미만이라 운과 실력을 가릴 수 없음"
+        },
+        "twoAxis": {
+          "category": "underperformed_rest",
+          "label": "💤 부진 (휴식)"
+        },
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "VwEkIUluszw",
+      "episode": "EP17",
+      "folder": "ep17-bossy-r",
+      "format": "LONGFORM",
+      "title": "HER, BIRD, FUR 철자가 다 다른데 원어민은 왜 똑같이 읽을까?",
+      "published": {
+        "date": "2026-09-22",
+        "weekday": "화",
+        "time": "20:00"
+      },
+      "ingredients": {
+        "topic": "HER, BIRD, FUR 철자가 다 다른데 원어민은 왜 똑같이 읽을까?",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 391,
+        "narrationTone": "기록 없음",
+        "publishSlot": "화 20:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 4,
+        "impressions7d": 39,
+        "ctr7d": 2.56,
+        "avgViewSec": 139,
+        "avgViewPct": 35.5,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": {
+          "label": "보류",
+          "verdict": "hold",
+          "why": "7일 조회 4회 — 100회 미만이라 운과 실력을 가릴 수 없음"
+        },
+        "twoAxis": {
+          "category": "record_only",
+          "label": "기록만 (표본 10회 미만)"
+        },
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "ROks87qezuU",
+      "episode": "EP18",
+      "folder": "ep18-silent-consonants",
+      "format": "LONGFORM",
+      "title": "여태 스펠링 다 읽으셨나요? K, B, W 소리 안 나는 진짜 이유 | 묵음 파닉스",
+      "published": {
+        "date": "2026-09-24",
+        "weekday": "목",
+        "time": "20:00"
+      },
+      "ingredients": {
+        "topic": "여태 스펠링 다 읽으셨나요? K, B, W 소리 안 나는 진짜 이유 | 묵음 파닉스",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 415,
+        "narrationTone": "기록 없음",
+        "publishSlot": "목 20:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 46,
+        "impressions7d": 140,
+        "ctr7d": 6.43,
+        "avgViewSec": 124,
+        "avgViewPct": 29.9,
+        "stayedPct": null,
+        "subs7d": 1
+      },
+      "verdicts": {
+        "planning": {
+          "label": "보류",
+          "verdict": "hold",
+          "why": "7일 조회 46회 — 100회 미만이라 운과 실력을 가릴 수 없음"
+        },
+        "twoAxis": {
+          "category": "true_winner",
+          "label": "⭐ 진짜 효자"
+        },
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "4of_mgeLazQ",
+      "episode": "EP19",
+      "folder": "ep19-ate-suffix",
+      "format": "LONGFORM",
+      "title": "분명 똑같이 적힌 -ate 끝소리를 원어민들은 왜 다르게 흘릴까 궁금했습니다 | 영어 발음 원리",
+      "published": {
+        "date": "2026-09-26",
+        "weekday": "토",
+        "time": "20:00"
+      },
+      "ingredients": {
+        "topic": "분명 똑같이 적힌 -ate 끝소리를 원어민들은 왜 다르게 흘릴까 궁금했습니다 | 영어 발음 원리",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 456,
+        "narrationTone": "기록 없음",
+        "publishSlot": "토 20:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 203,
+        "impressions7d": 840,
+        "ctr7d": 0,
+        "avgViewSec": 0,
+        "avgViewPct": 0,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": {
+          "label": "보류",
+          "verdict": "hold",
+          "why": "작은 표본 — 같은 형식 최근 3편 7일 조회 중앙값 22회(300회 미만), 배수는 참고만"
+        },
+        "twoAxis": {
+          "category": "topic_worked_fix_content",
+          "label": "🎣 주제는 먹힘 (내용 보완)"
+        },
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "-UHrFcMRsEY",
+      "episode": "EP20",
+      "folder": "ep20-world-rl",
+      "format": "LONGFORM",
+      "title": "외국인이 왜 못 알아듣나 했더니... World 할 때마다 '올드'로 굳는 이유 | 영어 단어 발음법",
+      "published": {
+        "date": "2026-09-28",
+        "weekday": "월",
+        "time": "23:00"
+      },
+      "ingredients": {
+        "topic": "외국인이 왜 못 알아듣나 했더니... World 할 때마다 '올드'로 굳는 이유 | 영어 단어 발음법",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 506,
+        "narrationTone": "기록 없음",
+        "publishSlot": "월 23:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 1,
+        "impressions7d": 12,
+        "ctr7d": 0,
+        "avgViewSec": 0,
+        "avgViewPct": 0,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": {
+          "label": "보류",
+          "verdict": "hold",
+          "why": "7일 조회 1회 — 100회 미만이라 운과 실력을 가릴 수 없음"
+        },
+        "twoAxis": {
+          "category": "record_only",
+          "label": "기록만 (표본 10회 미만)"
+        },
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "EDjmQmvGA1o",
+      "episode": "EP21",
+      "folder": "ep21-flap-t",
+      "format": "LONGFORM",
+      "title": "사전 찾아보고 배신감 느꼈습니다, City를 '시티'로 읽으면 절대 못 알아듣는 이유 | 영어 T 발음 원리",
+      "published": {
+        "date": "2026-10-02",
+        "weekday": "금",
+        "time": "23:00"
+      },
+      "ingredients": {
+        "topic": "사전 찾아보고 배신감 느꼈습니다, City를 '시티'로 읽으면 절대 못 알아듣는 이유 | 영어 T 발음 원리",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 507,
+        "narrationTone": "기록 없음",
+        "publishSlot": "금 23:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 3,
+        "impressions7d": 50,
+        "ctr7d": 0,
+        "avgViewSec": 0,
+        "avgViewPct": 0,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": {
+          "label": "보류",
+          "verdict": "hold",
+          "why": "7일 조회 3회 — 100회 미만이라 운과 실력을 가릴 수 없음"
+        },
+        "twoAxis": {
+          "category": "record_only",
+          "label": "기록만 (표본 10회 미만)"
+        },
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "bPTAnjMT7xc",
+      "episode": "EP22",
+      "folder": "ep22-ed-ending",
+      "format": "LONGFORM",
+      "title": "[집중 듣기] 영어 과거형 끝소리 3가지 비밀, 원리 하나로 귀가 뚫립니다 | -ED 발음 규칙",
+      "published": {
+        "date": "2026-10-12",
+        "weekday": "월",
+        "time": "20:30"
+      },
+      "ingredients": {
+        "topic": "[집중 듣기] 영어 과거형 끝소리 3가지 비밀, 원리 하나로 귀가 뚫립니다 | -ED 발음 규칙",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 503,
+        "narrationTone": "기록 없음",
+        "publishSlot": "월 20:30"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 7,
+        "impressions7d": 58,
+        "ctr7d": 5.17,
+        "avgViewSec": 195,
+        "avgViewPct": 38.8,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": {
+          "label": "보류",
+          "verdict": "hold",
+          "why": "7일 조회 7회 — 100회 미만이라 운과 실력을 가릴 수 없음"
+        },
+        "twoAxis": {
+          "category": "record_only",
+          "label": "기록만 (표본 10회 미만)"
+        },
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "9d9m869BCTI",
+      "episode": "EP23",
+      "folder": "ep23-double-consonant",
+      "format": "LONGFORM",
+      "title": "Coffee, Hello 왜 두 글자인데 한 번만 낼까? 원어민 발음 18분 훈련 | 영어 겹자음 발음",
+      "published": {
+        "date": "2026-10-28",
+        "weekday": "수",
+        "time": "22:00"
+      },
+      "ingredients": {
+        "topic": "Coffee, Hello 왜 두 글자인데 한 번만 낼까? 원어민 발음 18분 훈련 | 영어 겹자음 발음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 1085,
+        "narrationTone": "기록 없음",
+        "publishSlot": "수 22:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 5,
+        "impressions7d": 45,
+        "ctr7d": 2.22,
+        "avgViewSec": 21,
+        "avgViewPct": 1.9,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": {
+          "label": "보류",
+          "verdict": "hold",
+          "why": "7일 조회 5회 — 100회 미만이라 운과 실력을 가릴 수 없음"
+        },
+        "twoAxis": {
+          "category": "record_only",
+          "label": "기록만 (표본 10회 미만)"
+        },
+        "disagree": false
+      },
+      "reason": "예측과 실제: 판단 보류(방향은 예측 하단) — 30일 예측 5~30회에 9일 만에 하단(5회)에 닿았다. 노출 70회는 진단 최소 기준(30회)은 넘지만, 채널이 작은 표본 규칙(최근 롱폼 노출 중앙값 94회, 1,000회 미만)에 해당해 신호는 참고로만 쓴다.\n클러스터 판정(Phase 3): 판단 보류 — 근거 클러스터가 \"간접 참고, 근거 약함\"이었고 노출이 70회뿐이라 검증할 수 없다.\n기획 근거 (2026-11-11 추가): 경쟁 영상 봄날영어학교 \"긴 단어를 쉽고 빠르게 읽는법\"(30.8배) → 보류, 본즈 기초 영어 \"영어 간판 읽는 법\"(14.4배) → 보류. 둘 다 같은 주제가 아닌 간접 참고였고, 노출 70회로 작은 표본 규칙에 해당한다. 시청자 고민 근거는 기록이 없다. `success-patterns.json`에 넣을 것도 없다."
+    },
+    {
+      "videoId": "--Ajwp-UvIk",
+      "episode": "EP24",
+      "folder": "ep24-long-short-i",
+      "format": "LONGFORM",
+      "title": "Sheep과 Ship, 둘 다 '쉽'으로 읽으셨나요? | 영어 모음 20쌍 반복 듣기",
+      "published": {
+        "date": "2026-11-09",
+        "weekday": "월",
+        "time": "23:00"
+      },
+      "ingredients": {
+        "topic": "Sheep과 Ship, 둘 다 '쉽'으로 읽으셨나요? | 영어 모음 20쌍 반복 듣기",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 570,
+        "narrationTone": "기록 없음",
+        "publishSlot": "월 23:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 11,
+        "impressions7d": 294,
+        "ctr7d": 1.36,
+        "avgViewSec": 83,
+        "avgViewPct": 14.6,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": {
+          "label": "보류",
+          "verdict": "hold",
+          "why": "7일 조회 11회 — 100회 미만이라 운과 실력을 가릴 수 없음"
+        },
+        "twoAxis": {
+          "category": "underperformed_rest",
+          "label": "💤 부진 (휴식)"
+        },
+        "disagree": false
+      },
+      "reason": "예측과 실제: 틀림 (가설) — 예측(중앙값 대비 4.0~6.5배)과 달리 7일 조회수는 11회로 LONGFORM 중앙값(6회, n=28) 대비 1.83배(상위 25% 경계), 듣기형 롱폼 3편(EP22·EP23·EP24) 중앙값(7회) 대비 1.57배에 그쳤다. 7일 노출이 294회(첫날 194회)로 LONGFORM 노출 중앙값(45회) 대비 6.53배 높았으나, 클릭률과 시청 지속 시간이 뒷받침되지 않았다.\n배수 (LONGFORM 기준선 대비, `baselines.json`):\n7일 조회수 11회: 중앙값 6회(n=28) 대비 1.83배 (노출 294회 < 1,000회 작은 표본 — 참고용 가설)"
+    },
+    {
+      "videoId": "oMrCtSBbibc",
+      "episode": "EP24",
+      "folder": "ep24-shorts-sheep-ship",
+      "format": "SHORTS",
+      "title": "sheep과 ship, 길고 짧게로 구분하면 다 틀립니다 #shorts",
+      "published": {
+        "date": "2026-11-10",
+        "weekday": "화",
+        "time": "20:00"
+      },
+      "ingredients": {
+        "topic": "sheep과 ship, 길고 짧게로 구분하면 다 틀립니다 #shorts",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 45,
+        "narrationTone": "기록 없음",
+        "publishSlot": "화 20:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 676,
+        "impressions7d": 44,
+        "ctr7d": 4.55,
+        "avgViewSec": 31,
+        "avgViewPct": 68.9,
+        "stayedPct": 37.28,
+        "subs7d": 1
+      },
+      "verdicts": {
+        "planning": {
+          "label": "보통",
+          "verdict": "neutral",
+          "why": "7일 조회 676회, 같은 형식 중앙값 1209회의 0.6배"
+        },
+        "twoAxis": {
+          "category": "underperformed_rest",
+          "label": "💤 부진 (휴식)"
+        },
+        "disagree": false
+      },
+      "reason": "예측과 실제: **시험 기준(7일 500회) 달성 (가설)** — 65일 공백 후 재개 첫 쇼츠로 676회를 기록해 500회 문턱을 넘겼다. 다만 SHORTS 기준선(`baselines.json`) 대비 조회수는 중앙값 1,141회(n=51)의 **0.59배**(하단), 평균 시청 시간은 31초(중앙값 30초, n=26)로 **1.03배**(평소 수준), 계속 시청함은 37.28%(중앙값 36.33%, n=4)로 **+0.95%p**(평소 수준, 소표본 가설), 구독 +1명(중앙값 1명 동일)이다.\n확정 vs 가설:\n확정(2편 이상에서 확인): 없음"
+    },
+    {
+      "videoId": "8Ul_lkCkUCI",
+      "episode": "EP25",
+      "folder": "ep25-pool-pull",
+      "format": "LONGFORM",
+      "title": "외국인 앞에서 \"배불러요\" 했는데 '바보'로 들리는 아찔한 이유",
+      "published": {
+        "date": "2026-11-12",
+        "weekday": "목",
+        "time": "23:00"
+      },
+      "ingredients": {
+        "topic": "외국인 앞에서 \"배불러요\" 했는데 '바보'로 들리는 아찔한 이유",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 781,
+        "narrationTone": "기록 없음",
+        "publishSlot": "목 23:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 8,
+        "impressions7d": 220,
+        "ctr7d": 1.82,
+        "avgViewSec": 272,
+        "avgViewPct": 34.8,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": {
+          "label": "보류",
+          "verdict": "hold",
+          "why": "7일 조회 8회 — 100회 미만이라 운과 실력을 가릴 수 없음"
+        },
+        "twoAxis": {
+          "category": "record_only",
+          "label": "기록만 (표본 10회 미만)"
+        },
+        "disagree": false
+      },
+      "reason": "예측과 실제: **틀림 (가설)** — 예측(3,000~5,000회)과 달리 공개 8일 차 조회수 10회로 크게 못 미쳤다. LONGFORM 기준선(`baselines.json`) 대비 노출수 243회(중앙값 45회 대비 5.40배), 조회수 10회(중앙값 6회 대비 1.67배)였으나 **CTR 2.06%가 중앙값 4.29%(n=14) 대비 0.48배로 낮아** 포장 단계에서 막혔다(노출 243회 < 1,000회 작은 표본 가설).\n중단 규칙 점검 (`05-performance-review.md` 4절): 듣기형 롱폼 **3편 연속(EP23 CTR 2.22% · EP24 CTR 1.36% · EP25 CTR 2.06%)** 포장(CTR) 기준선(4.29%) 미달. 모두 노출 1,000회 미만의 작은 표본이므로 참고용(가설)으로 기록하되, 기존 교과서식 단어 쌍 반복 듣기 롱폼 신규 기획은 보류를 유지한다.\n클러스터 판정(Phase 3): 판단 보류 (노출 243회 작은 표본)"
+    },
+    {
+      "videoId": "ogCglr1VNYE",
+      "episode": "EP25",
+      "folder": "ep25-shorts-pool-pull",
+      "format": "SHORTS",
+      "title": "이 네 단어, 한글로 쓰면 전부 '풀'입니다 #영어발음 #shorts",
+      "published": {
+        "date": "2026-11-14",
+        "weekday": "토",
+        "time": "20:00"
+      },
+      "ingredients": {
+        "topic": "이 네 단어, 한글로 쓰면 전부 '풀'입니다 #영어발음 #shorts",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 43,
+        "narrationTone": "기록 없음",
+        "publishSlot": "토 20:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 1286,
+        "impressions7d": 229,
+        "ctr7d": 3.06,
+        "avgViewSec": 19,
+        "avgViewPct": 44.2,
+        "stayedPct": 48.55,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": {
+          "label": "보통",
+          "verdict": "neutral",
+          "why": "7일 조회 1286회, 같은 형식 중앙값 1184회의 1.1배"
+        },
+        "twoAxis": {
+          "category": "true_winner",
+          "label": "⭐ 진짜 효자"
+        },
+        "disagree": true
+      },
+      "reason": "공식 판정(`planning-outcome.mjs`): **보통** — 7일 조회 1,286회, 같은 형식 중앙값 1,227.5회의 1배.\n예측과 실제: 기준(500회) 넘음, 조회는 평소 수준.\n세 쇼츠 비교(7일 평균 시청률): EP24 69% · **EP25 44%** · EP26 40%. 계속 시청함은 EP25 48.55% · EP26 20.53%(EP24는 기간 값 없음)."
+    },
+    {
+      "videoId": "UDwLERu-Tu8",
+      "episode": "EP26",
+      "folder": "ep26-r-vs-l",
+      "format": "LONGFORM",
+      "title": "미드에서 Right와 Light가 다르게 들렸던 진짜 이유 | 영어 R L 발음",
+      "published": {
+        "date": "2026-11-16",
+        "weekday": "월",
+        "time": "23:00"
+      },
+      "ingredients": {
+        "topic": "미드에서 Right와 Light가 다르게 들렸던 진짜 이유 | 영어 R L 발음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 745,
+        "narrationTone": "기록 없음",
+        "publishSlot": "월 23:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 31,
+        "impressions7d": 1884,
+        "ctr7d": 0.74,
+        "avgViewSec": 38,
+        "avgViewPct": 5.1,
+        "stayedPct": null,
+        "subs7d": 1
+      },
+      "verdicts": {
+        "planning": {
+          "label": "보류",
+          "verdict": "hold",
+          "why": "7일 조회 31회 — 100회 미만이라 운과 실력을 가릴 수 없음"
+        },
+        "twoAxis": {
+          "category": "underperformed_rest",
+          "label": "💤 부진 (휴식)"
+        },
+        "disagree": false
+      },
+      "reason": "공식 판정(`planning-outcome.mjs`): **보류** — 7일 조회 31회, 100회 미만이라 운과 실력을 가릴 수 없음(같은 형식 중앙값 대비 4.1배).\n예측과 실제: **판단 보류(방향은 예측대로)** — 예측 \"최근 조회 중앙값 대비 2.0~3.0배\" → 롱폼 7일 조회 중앙값 7회(30편) 대비 4.4배, 평소(최근 10편 길이 보정 5회) 대비 6.2배. 다만 조회 31회는 작은 표본이다.\n무엇이 달랐나: 조회·시청 시간·구독·노출 4개 지표가 모두 \"평소보다 확실히 높음\". 그중 **노출 1,884회가 평소(58회)의 32배로 롱폼 최고 기록**이고, 클릭률 0.74%는 평소(0.81%) 수준이다 → 늘어난 조회는 포장(눌러 보게 함)이 아니라 유튜브가 많이 보여 준 데서 나왔다."
+    },
+    {
+      "videoId": "OnhkMmAE5ZA",
+      "episode": "EP26",
+      "folder": "ep26-shorts-right-light",
+      "format": "SHORTS",
+      "title": "해외에서 길 물어봤는데 '라이트'가 2번 나오면? #shorts",
+      "published": {
+        "date": "2026-11-17",
+        "weekday": "화",
+        "time": "20:00"
+      },
+      "ingredients": {
+        "topic": "해외에서 길 물어봤는데 '라이트'가 2번 나오면? #shorts",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 45,
+        "narrationTone": "기록 없음",
+        "publishSlot": "화 20:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 537,
+        "impressions7d": 25,
+        "ctr7d": 4,
+        "avgViewSec": 18,
+        "avgViewPct": 40,
+        "stayedPct": 20.53,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": {
+          "label": "안 통함",
+          "verdict": "failed",
+          "why": "7일 조회 537회, 같은 형식 중앙값 1209회의 0.4배"
+        },
+        "twoAxis": {
+          "category": "underperformed_rest",
+          "label": "💤 부진 (휴식)"
+        },
+        "disagree": false
+      },
+      "reason": "공식 판정(`planning-outcome.mjs`): **안 통함** — 7일 조회 537회, 같은 형식 중앙값 1,272회의 0.4배.\n예측과 실제: **기준(500회)은 넘음, 평소보다는 낮음** — 500회 기준은 쇼츠 공백 뒤 첫 편들용으로 낮게 잡은 값이었고, 지금 평소(1,584회)보다 3분의 1 수준이다.\n세 쇼츠 구성 비교(7일 평균 시청률, API 평균 시청 시간 ÷ 길이):"
+    },
+    {
+      "videoId": "Ng6amm9qFrI",
+      "episode": "EP30",
+      "folder": "ep30-shorts-chocolate",
+      "format": "SHORTS",
+      "title": "초콜릿 영어 발음, 빨리 말하면 가운데 소리가 거의 안 들려요 (아는 단어 5개)",
+      "published": {
+        "date": "2026-11-18",
+        "weekday": "수",
+        "time": "20:00"
+      },
+      "ingredients": {
+        "topic": "한국 사람이 아는 단어, 빨리 말하면 가운데 소리가 거의 안 들린다 (chocolate 외 4개)",
+        "sourcesFromBrief": {
+          "competitors": [
+            {
+              "channelTitle": "조밥잉글리쉬",
+              "videoId": "SbQVBQoRciA",
+              "sourceRatio": 570
+            },
+            {
+              "channelTitle": "다니엘 잉글리시 클럽! 다잉클!",
+              "videoId": "pvPBD9PLuyk",
+              "sourceRatio": 2380
+            },
+            {
+              "channelTitle": "렉스쌤의 왕초보영어훈련소",
+              "videoId": "8-3QjaGbMHU",
+              "sourceRatio": 51
+            }
+          ],
+          "audience": "기록 없음",
+          "track": "Track B 반전·발견형 (마지막 한 단어만 퀴즈)"
+        },
+        "sheetRows": {
+          "title": {
+            "origin": "기록 없음",
+            "why": "기록 없음"
+          },
+          "thumbnail": {
+            "origin": "기록 없음",
+            "why": "기록 없음"
+          },
+          "opening": {
+            "origin": "기록 없음",
+            "why": "기록 없음"
+          },
+          "flow": {
+            "origin": "기록 없음",
+            "why": "기록 없음"
+          },
+          "visual": {
+            "origin": "기록 없음",
+            "why": "기록 없음"
+          },
+          "reaction": {
+            "origin": "기록 없음",
+            "why": "기록 없음"
+          },
+          "ending": {
+            "origin": "기록 없음",
+            "why": "기록 없음"
+          },
+          "package": {
+            "origin": "기록 없음",
+            "why": "기록 없음"
+          }
+        },
+        "testVariables": [
+          {
+            "variable": "장면 안 움직임(카드가 순서대로 등장하고, 단어별로 강조되고, 확대·이동하는 연출)을 늘린다. 소재·대본·제목·썸네일은 그대로 둔다.",
+            "hypothesis": "가설(근거 약함): 사용자가 고른 레퍼런스 5편은 나레이션에 맞춰 그림이 움직여 정보 전달이 잘 되고, 화면이 실제로 바뀐 프레임이 초당 15~25개인데 우리 EP24는 2.7개였다(knowledge/reference-measurements.md). 다만 레퍼런스는 AI·개발 도구 영상이고 조회수가 연출 때문인지는 아직 모른다."
+          }
+        ],
+        "lengthSec": 72,
+        "narrationTone": "기록 없음",
+        "publishSlot": "수 20:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 1281,
+        "impressions7d": 87,
+        "ctr7d": 0,
+        "avgViewSec": 44,
+        "avgViewPct": 61.1,
+        "stayedPct": 47.39,
+        "subs7d": 5
+      },
+      "verdicts": {
+        "planning": {
+          "label": "보통",
+          "verdict": "neutral",
+          "why": "7일 조회 1281회, 같은 형식 중앙값 1184회의 1.1배"
+        },
+        "twoAxis": {
+          "category": "true_winner",
+          "label": "⭐ 진짜 효자"
+        },
+        "disagree": true
+      },
+      "reason": "공식 판정(`planning-outcome.mjs`): **보통** — 7일 조회 1,281회, 같은 형식 중앙값 1,227.5회의 1배.\n예측과 실제: 배수 예측이 없어 맞고 틀림을 가를 수 없다. 시험 기준(우리 쇼츠 중앙값 1,141회, n=51)과 견주면 1.12배로 평소 수준이다.\n시험 변수(장면 안 움직임)와 비교: 1차 지표 계속 시청함은 평소 수준(+11.06%p, 판정 폭 16.75%p 안) → `style-experiments.md` 규칙대로 **보류**. 이 편은 소재(아는 단어 5개)·길이(72초, 이전 쇼츠 45초 안팎)·움직임이 한꺼번에 달라서 움직임 하나의 효과로 읽을 수 없다."
+    },
+    {
+      "videoId": "a4E6XlTbTW0",
+      "episode": "EP27",
+      "folder": "ep27-s-ending",
+      "format": "LONGFORM",
+      "title": "영어 -S 끝소리 3가지, 이것만 알면 귀가 뚫립니다 | 24단어 반복 듣기",
+      "published": {
+        "date": "2026-11-19",
+        "weekday": "목",
+        "time": "23:00"
+      },
+      "ingredients": {
+        "topic": "영어 -S 끝소리 3가지, 이것만 알면 귀가 뚫립니다 | 24단어 반복 듣기",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 500,
+        "narrationTone": "기록 없음",
+        "publishSlot": "목 23:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 7,
+        "impressions7d": 202,
+        "ctr7d": 0.5,
+        "avgViewSec": 211,
+        "avgViewPct": 42.2,
+        "stayedPct": null,
+        "subs7d": 1
+      },
+      "verdicts": {
+        "planning": {
+          "label": "보류",
+          "verdict": "hold",
+          "why": "7일 조회 7회 — 100회 미만이라 운과 실력을 가릴 수 없음"
+        },
+        "twoAxis": {
+          "category": "record_only",
+          "label": "기록만 (표본 10회 미만)"
+        },
+        "disagree": false
+      },
+      "reason": "공식 판정(`planning-outcome.mjs`): **보류** — 7일 조회 7회, 100회 미만이라 운과 실력을 가릴 수 없음(같은 형식 7일 조회 중앙값 7.5회 대비 0.9배)\n기준선·평소 대비(`baseline.mjs` `judgeVideoMetrics`):\n7일 조회 7회: 평소 7회(n=10, 길이 보정) → **평소 수준** (기준선 46회 이하)"
+    },
+    {
+      "videoId": "blowoldSorE",
+      "episode": "EP27",
+      "folder": "ep27-shorts-dogs-cats",
+      "format": "SHORTS",
+      "title": "강아지 두 마리는 도그스? 끝의 s는 세 가지로 읽습니다 #영어발음 #shorts",
+      "published": {
+        "date": "2026-11-21",
+        "weekday": "토",
+        "time": "20:00"
+      },
+      "ingredients": {
+        "topic": "강아지 두 마리는 도그스? 끝의 s는 세 가지로 읽습니다 #영어발음 #shorts",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 44,
+        "narrationTone": "기록 없음",
+        "publishSlot": "토 20:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 1171,
+        "impressions7d": 9,
+        "ctr7d": 0,
+        "avgViewSec": 32,
+        "avgViewPct": 72.7,
+        "stayedPct": 38.41,
+        "subs7d": 3
+      },
+      "verdicts": {
+        "planning": {
+          "label": "보통",
+          "verdict": "neutral",
+          "why": "7일 조회 1171회, 같은 형식 중앙값 1209회의 1배"
+        },
+        "twoAxis": {
+          "category": "true_winner",
+          "label": "⭐ 진짜 효자"
+        },
+        "disagree": true
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "91aunP3N8mQ",
+      "episode": "EP28",
+      "folder": "ep28-f-vs-p",
+      "format": "LONGFORM",
+      "title": "원어민이 F와 P를 0.1초 만에 구별하는 법 | F vs P 24쌍 반복 듣기",
+      "published": {
+        "date": "2026-11-23",
+        "weekday": "월",
+        "time": "23:00"
+      },
+      "ingredients": {
+        "topic": "원어민이 F와 P를 0.1초 만에 구별하는 법 | F vs P 24쌍 반복 듣기",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 416,
+        "narrationTone": "기록 없음",
+        "publishSlot": "월 23:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 22,
+        "impressions7d": 433,
+        "ctr7d": 1.15,
+        "avgViewSec": 136,
+        "avgViewPct": 32.7,
+        "stayedPct": null,
+        "subs7d": 0
+      },
+      "verdicts": {
+        "planning": {
+          "label": "보류",
+          "verdict": "hold",
+          "why": "7일 조회 22회 — 100회 미만이라 운과 실력을 가릴 수 없음"
+        },
+        "twoAxis": {
+          "category": "underperformed_rest",
+          "label": "💤 부진 (휴식)"
+        },
+        "disagree": false
+      },
+      "reason": "예측과 실제: **틀림** — 예상 3,000~6,000회, 실제 7일 22회.\n클러스터 판정(Phase 3): 판단 보류\n기획 근거: 경쟁 영상 9988영어(62.89배) → 안 통함(예상 크기 근거로는), 웹 1위 헷갈리는 발음 → 보류"
+    },
+    {
+      "videoId": "bQNoYraxFY8",
+      "episode": "EP28",
+      "folder": "ep28-shorts-fan-pan",
+      "format": "SHORTS",
+      "title": "팬, 팬, 팬… 이 중 프라이팬은 몇 번일까요? #영어발음 #shorts",
+      "published": {
+        "date": "2026-11-24",
+        "weekday": "화",
+        "time": "20:00"
+      },
+      "ingredients": {
+        "topic": "팬, 팬, 팬… 이 중 프라이팬은 몇 번일까요? #영어발음 #shorts",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 43,
+        "narrationTone": "기록 없음",
+        "publishSlot": "화 20:00"
+      },
+      "results": {
+        "ready": true,
+        "views7d": 1221,
+        "impressions7d": 14,
+        "ctr7d": 0,
+        "avgViewSec": 29,
+        "avgViewPct": 67.4,
+        "stayedPct": 39.97,
+        "subs7d": 2
+      },
+      "verdicts": {
+        "planning": {
+          "label": "보통",
+          "verdict": "neutral",
+          "why": "7일 조회 1221회, 같은 형식 중앙값 1184회의 1배"
+        },
+        "twoAxis": {
+          "category": "true_winner",
+          "label": "⭐ 진짜 효자"
+        },
+        "disagree": true
+      },
+      "reason": "공식 판정: **보통** — 조회 1.07배, 평균 시청 0.97배.\n예측과 실제: 예측이 없어 가를 수 없다.\n기획 근거: 퀴즈형 vs 반전형 비교(EP24~29) → 이 편은 평소 수준, 한 편으로는 보류"
+    },
+    {
+      "videoId": "cW9pREzzrt0",
+      "episode": "EP29",
+      "folder": "ep29-b-vs-v",
+      "format": "LONGFORM",
+      "title": "Best와 Vest, 입술 하나로 뜻이 갈립니다 | B vs V 24쌍 소리 연습",
+      "published": {
+        "date": "2026-11-26",
+        "weekday": "목",
+        "time": "23:00"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 413,
+        "narrationTone": "기록 없음",
+        "publishSlot": "목 23:00"
+      },
+      "results": {
+        "ready": false,
+        "views7d": null,
+        "impressions7d": null,
+        "ctr7d": null,
+        "avgViewSec": null,
+        "avgViewPct": null,
+        "stayedPct": null,
+        "subs7d": null
+      },
+      "verdicts": {
+        "planning": {
+          "label": "집계 전",
+          "verdict": "pending",
+          "why": "7일 조회 집계 전(공개 10일 뒤 자동으로 받음)"
+        },
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "예측과 실제: 대기 중\n클러스터 판정(Phase 3): 대기 중\n맞았던 가정: 대기 중"
+    },
+    {
+      "videoId": "JL_yQNB7TWY",
+      "episode": "EP29",
+      "folder": "ep29-shorts-very-berry",
+      "format": "SHORTS",
+      "title": "땡큐 베리 머치의 '베리', 과일 베리가 아닙니다 #영어발음 #shorts",
+      "published": {
+        "date": "2026-11-28",
+        "weekday": "토",
+        "time": "20:00"
+      },
+      "ingredients": {
+        "topic": "기록 없음",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": "기록 없음",
+        "testVariables": "기록 없음",
+        "lengthSec": 37,
+        "narrationTone": "기록 없음",
+        "publishSlot": "토 20:00"
+      },
+      "results": {
+        "ready": false,
+        "views7d": null,
+        "impressions7d": null,
+        "ctr7d": null,
+        "avgViewSec": null,
+        "avgViewPct": null,
+        "stayedPct": null,
+        "subs7d": null
+      },
+      "verdicts": {
+        "planning": {
+          "label": "집계 전",
+          "verdict": "pending",
+          "why": "7일 조회 집계 전(공개 10일 뒤 자동으로 받음)"
+        },
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "0YdM-5SACVw",
+      "episode": "EP37",
+      "folder": "ep37-listen-frozen-questions",
+      "format": "LONGFORM",
+      "title": "외국인이 영어로 말 걸면 머리가 하얘지는 이유 (틀어 두고 듣는 질문 30개)",
+      "published": {
+        "date": "2026-11-30",
+        "weekday": "월",
+        "time": "23:00"
+      },
+      "ingredients": {
+        "topic": "외국인이 영어로 물으면 머리가 하얘지는 순간 — 다 아는 단어로 된 생활 질문 서른 개를 장소 다섯 장 × 소리 규칙 다섯 가지(작아지고·붙고·섞이고·구르고·빠진다)로 귀로 푸는 틀어 놓고 듣는 롱폼(1부 배우며 듣기 + 2부 몰아 듣기, 약 30분 추정)",
+        "sourcesFromBrief": {
+          "competitors": [],
+          "audience": "미드나 영화 대본을 보고 하루 종일 들어도 단순 축약 발음을 몰라서 안 들렸던 답답함",
+          "track": "기록 없음"
+        },
+        "sheetRows": {
+          "title": {
+            "origin": "mixed",
+            "why": "장면(xaTAV--wNxg)과 시청자 말 \"머리가 하얘짐\"(audience-dna) + 쓰는 법 표시(_VUMngGcI6U)를 1안에, 자기 발견 호기심(Z6VDb7biKCw)을 2안에, 흘려듣기 회의론(_qitwNPW4zA·audience-dna)을 3안에 썼다. 2026-11-27 v5 백지 눈 수정: 기호 2종(|, [ ]) 겹침을 없애 36~42자…"
+          },
+          "thumbnail": {
+            "origin": "mixed",
+            "why": "2026-11-27 v5 백지 눈 수정: A안 상단 영어 띠 노란 밑줄 스포일러와 하단 해설 용어(\"들린 건 두 덩어리\")를 속마음 의문(\"왜 하나도 안 들리지?\")으로 교체, B안 \"몇 단어 들리세요?\" 퀴즈·답 동시 노출 모순 해소(\"눈엔 7단어인데\"), C안 취소선 위치 오류 삭제·글자 덩어리 4→3개 압축·시트 문구 일치. 200px·흑백 미리보기…"
+          },
+          "opening": {
+            "origin": "mixed",
+            "why": "ROks87qezuU(30초 73.9%)의 충돌 → 왜 → 원리 약속 뼈대를 귀로 바꾸고, _VUMngGcI6U 첫 문장(\"누가 영어로 어디야라고 물으면…\")은 베끼지 않았다. 2026-11-27 백지 눈 수정: 00-B 설명서·목차 낭독을 줄여 1장 진입을 1:48 → 1:16으로 앞당겼다."
+          },
+          "flow": {
+            "origin": "mixed",
+            "why": "2부 두 번 듣기는 4LShGRVrbuQ, 질문-대답 짝은 _VUMngGcI6U에서 원리만. 장 구성·원리 다섯·문항 모양 섞기·넓히기는 우리 설계(설계서 3절) + 독립 비평가 구조 제안 3건."
+          },
+          "visual": {
+            "origin": "ours",
+            "why": "소리가 주인공인 시네마틱 오디오-에디토리얼 화면(2026-11-25 밤 컷 시안 18장 전면 개편): 단색 PPT 슬라이드와 기본 고딕 1종을 벗어나 1~5장 모두 서로 다른 카메라 구도·조명의 실사 장면 5장(scene-ch1~5-v2-bg.jpg)과 구글 폰트 공용 서랍(Black Han Sans·Gothic A1 Black·IBM Plex Sans …"
+          },
+          "reaction": {
+            "origin": "ours",
+            "why": "귀 시험 다섯 문항(힌트 없이 듣기 → \"무슨 뜻이었을까요?\" 고정 신호 → 뜻 공개), 따라 말하기 신호음, 끝 질문 — 우리 설계 + 독립 비평가 제안(고정 신호 문장)."
+          },
+          "ending": {
+            "origin": "ours",
+            "why": "구독·좋아요 하드 CTA 없이, 고정 댓글 문장표 안내와 장 이름 하나를 묻는 넛지로 닫는다."
+          },
+          "package": {
+            "origin": "ours",
+            "why": "2026-11-25 유튜브 검색(지역 KR, 한국어) 실측 11개 태그 중 맞는 10개. 시간표는 대본 추정이라 음성 실측 뒤 다시 맞춘다."
+          }
+        },
+        "testVariables": [
+          {
+            "variable": "롱폼 갈래 ② \"틀어 놓고 듣는 영상\" 형식 자체 — 약 30분, 화면 없이 소리로 이해(신호음 약속·첫 듣기 글자 숨김), 생활 질문 30 + 대답 30, 들을 곳 먼저 → 듣기 → 확인 → 왜 → 다시 듣기, 2부 몰아 듣기 2회",
+            "hypothesis": "경쟁 듣기 폭발작(_VUMngGcI6U 21.9배, 4LShGRVrbuQ 19.78배)은 모두 문장 묶음을 길게 틀어 두는 모양이고, 우리 롱폼 시청 시간은 \"관련 동영상\" 유입에서 가장 길게 나온다(analytics 90일 145회·428분). 같은 \"긴 듣기\" 모양에 \"왜 안 들리는지\" 해설을 더하면 7일 노출 클릭률이 롱폼 중앙값 3.37% 이상, 평균 시청 시간이 롱폼 중앙값 117초를 넘을 것이다(작은 표본 가설, 설계서 7-2절)."
+          }
+        ],
+        "lengthSec": 1810,
+        "narrationTone": "기록 없음",
+        "publishSlot": "월 23:00"
+      },
+      "results": {
+        "ready": false,
+        "views7d": null,
+        "impressions7d": null,
+        "ctr7d": null,
+        "avgViewSec": null,
+        "avgViewPct": null,
+        "stayedPct": null,
+        "subs7d": null
+      },
+      "verdicts": {
+        "planning": {
+          "label": "집계 전",
+          "verdict": "pending",
+          "why": "7일 조회 집계 전(공개 10일 뒤 자동으로 받음)"
+        },
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "AkDKw4o_C58",
+      "episode": "EP31",
+      "folder": "ep31-shorts-stress-shift",
+      "format": "SHORTS",
+      "title": "똑같은 영어 단어, 앞을 세게 읽느냐 뒤를 세게 읽느냐로 뜻이 바뀝니다",
+      "published": {
+        "date": "2026-12-01",
+        "weekday": "화",
+        "time": "20:00"
+      },
+      "ingredients": {
+        "topic": "철자 하나 안 바뀌는데 힘주는 자리 하나로 뜻이 뒤집히는 영어 단어 세 개 (present · record · object)",
+        "sourcesFromBrief": {
+          "competitors": [
+            {
+              "channelTitle": "다니엘 잉글리시 클럽! 다잉클!",
+              "videoId": "pvPBD9PLuyk",
+              "sourceRatio": 2379
+            },
+            {
+              "channelTitle": "분더스토리",
+              "videoId": "G5unshk12zk",
+              "sourceRatio": 489
+            },
+            {
+              "channelTitle": "Just do English",
+              "videoId": "rooxbEm1oRc",
+              "sourceRatio": 58.9
+            },
+            {
+              "channelTitle": "수키 suekii",
+              "videoId": "Ux_M00VVmEU",
+              "sourceRatio": 274
+            },
+            {
+              "channelTitle": "몬스터잉글리쉬_여행영어",
+              "videoId": "Bxd1XRx25KQ",
+              "sourceRatio": 667
+            }
+          ],
+          "audience": "기록 없음",
+          "track": "Track B 반전·발견 + 후반부 참여형 퀴즈"
+        },
+        "sheetRows": {
+          "title": {
+            "origin": "mixed",
+            "why": "경쟁(pvPBD9PLuyk·rooxbEm1oRc·Ux_M00VVmEU)의 반전·오해·퀴즈 앵글을 가져오되, 우리 쇼츠 상위 3편 데이터(영어로 시작 0/3 vs 하위 3/3)에 맞춰 100% 한글 우선 제목으로 재설계했다."
+          },
+          "thumbnail": {
+            "origin": "mixed",
+            "why": "경쟁 3편(pvPBD9PLuyk 컬러 훅, G5unshk12zk 대비 구도, rooxbEm1oRc 경고 타이포)의 시선 강탈 구조를 흡수하고, 3060이 한눈에 알아보는 커스텀 실사 3종 컨셉으로 제작했다."
+          },
+          "opening": {
+            "origin": "mixed",
+            "why": "rooxbEm1oRc·pvPBD9PLuyk의 0.5초 직격 훅 구조를 가져오되, 3060이 즉시 공감하는 '선물 vs 발표' 한 문장(3.6초)으로 압축했다."
+          },
+          "flow": {
+            "origin": "ours",
+            "why": "충격(0~3.6초) → 한 줄 원리(3.6~6.7초) → 1번 PRESENT 실사 대비+2.5초 무나레이션 귀 충격(6.7~16.4초) → 2번 RECORD 실사 대비+2.5초 귀 충격(16.4~28.7초) → 3번 OBJECT 1.5초 퀴즈 참여(28.7~38.2초) → 3단 체크리스트 CTA(38.2~42.0초)로 직접 설계했다."
+          },
+          "visual": {
+            "origin": "ours",
+            "why": "EP30의 네모 카드 템플릿을 전면 폐기하고, 6가지 에디토리얼 실사 사진과 6가지 서로 다른 레이아웃(대각선 2분할, 강세 파형 기둥, 풀블리드 스포트라이트, 듀얼 밴드 플래시, 카운트다운 퀴즈 2분할, 3단 요약 체크리스트)을 컷마다 독자 설계했다."
+          },
+          "reaction": {
+            "origin": "mixed",
+            "why": "Ux_M00VVmEU의 참여형 챌린지 몰입과 Bxd1XRx25KQ의 고정 댓글 확인 행동을 결합해 시청자가 직접 맞히고 댓글을 열게 만들었다."
+          },
+          "ending": {
+            "origin": "mixed",
+            "why": "Bxd1XRx25KQ의 깔끔한 체크리스트 마감과 고정 댓글 유도 구조를 가져와 3.8초 초압축 엔딩으로 다듬었다."
+          },
+          "package": {
+            "origin": "ours",
+            "why": "유튜브 한국 검색창에서 직접 확인한 9개 적중 태그만 선별하고, 한국어 3종 스킬(humanizer·style-guide·grammar-checker)로 설명글과 고정 댓글을 다듬었다."
+          }
+        },
+        "testVariables": [
+          {
+            "variable": "실사 이미지 2분할·풀블리드 탈템플릿 화면 + 검은 띠 없는 상단 타이포 훅",
+            "hypothesis": "기존 EP30의 타이포 전용 크림 카드 대비, 0.5초 안에 '선물 vs 발표'가 직관적 실사로 대비되면 피드 스크롤 정지율(계속 시청함)이 평소 쇼츠 중앙값보다 판정 폭 이상 오를 것이다(가설, style-experiments.md 대기열 '화면 체계 비교' 실전 첫 시험)."
+          },
+          {
+            "variable": "후반부 원리 적용 실전 소리 퀴즈(object, 1.5초 생각 창) + 무나레이션 2.5초 원어민 대비 플래시",
+            "hypothesis": "설명을 듣기만 하는 구성보다 2.5초 순수 소리 비교와 마지막 1.5초 퀴즈 참여가 반복 시청과 완주율을 끌어올릴 것이다(가설, 우리 쇼츠 상위 3편 중 2편이 테스트·비교형)."
+          }
+        ],
+        "lengthSec": 41,
+        "narrationTone": "기록 없음",
+        "publishSlot": "화 20:00"
+      },
+      "results": {
+        "ready": false,
+        "views7d": null,
+        "impressions7d": null,
+        "ctr7d": null,
+        "avgViewSec": null,
+        "avgViewPct": null,
+        "stayedPct": null,
+        "subs7d": null
+      },
+      "verdicts": {
+        "planning": {
+          "label": "집계 전",
+          "verdict": "pending",
+          "why": "7일 조회 집계 전(공개 10일 뒤 자동으로 받음)"
+        },
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "YKaokru2ugg",
+      "episode": "EP32",
+      "folder": "ep32-shorts-word-merge",
+      "format": "SHORTS",
+      "title": "김미? 렘미? 원어민이 두 단어를 하나로 합쳐 먹는 진짜 이유",
+      "published": {
+        "date": "2026-12-05",
+        "weekday": "토",
+        "time": "20:00"
+      },
+      "ingredients": {
+        "topic": "눈으로 보면 다 아는데 원어민이 말하면 안 들리는 영어 합체 소리 네 가지 (give me · let me · kind of · out of)",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": {
+          "title": {
+            "origin": "mixed",
+            "why": "Z6VDb7biKCw의 '이러니 안 들리지' 공감 각도와 49VA7-b8oyc의 오해 대화 반전을 흡수하되, 우리 쇼츠 데이터(영어로 시작 0/3 vs 한글 질문·반전 상위)에 맞춰 100% 한글 시작 3안으로 설계했다."
+          },
+          "thumbnail": {
+            "origin": "mixed",
+            "why": "SF7u3wLKCEM의 밝은 대비 구조, 49VA7-b8oyc의 1:1 오해 말풍선, dYrD_e1aLCw의 2색 고대비 타이포를 흡수해 서로 다른 컨셉 3종(자석 합체 / 카페 오해 대화 / 리스닝 퀴즈 도발)으로 제작했다."
+          },
+          "opening": {
+            "origin": "mixed",
+            "why": "49VA7-b8oyc의 0.5초 오해 대화 핑퐁과 SF7u3wLKCEM의 밝은 결합 도해를 합쳐, 7.3초 안에 '오해 공감 → 한 줄 자석 원리'를 완결했다."
+          },
+          "flow": {
+            "origin": "ours",
+            "why": "오해 훅(3.8s) → 자석 원리(3.5s) → 1번 give me→gimme(2.9s+3.8s) → 2번 let me→lemme(2.9s+3.8s) → 3번 kind of→kinda(2.9s+3.8s) → 무나레이션 3연속 귀 트임 플래시(3.7s) → 4번 outta 1.5초 리스닝 퀴즈(5.4s) → 정답 스매시(3.7s) → 4단 체크리스트 CTA…"
+          },
+          "visual": {
+            "origin": "ours",
+            "why": "EP31의 다크 룩과 완전히 다른 브라이트 에디토리얼 실사 5장 + 7가지 서로 다른 레이아웃 + 가로 정중앙 대칭으로 탈템플릿을 구현했고, 합체 순간 4곳에 0.3초 청각 시그니처 음파 연출을 배치했다."
+          },
+          "reaction": {
+            "origin": "mixed",
+            "why": "49VA7-b8oyc의 '나도 저렇게 착각했다'는 댓글 공감과 리스닝 퀴즈('outta') 참여, 고정 댓글 보너스 5개 확인 행동을 결합했다."
+          },
+          "ending": {
+            "origin": "ours",
+            "why": "구독 구걸 아웃로를 빼고 40.2~44.0초(3.8초) 동안 4단 체크리스트를 밝은 바탕에 한눈에 띄워 자연스러운 재시청 루프를 유도한다."
+          },
+          "package": {
+            "origin": "ours",
+            "why": "유튜브 한국 검색 결과(oEmbed 실측)로 확인된 10개 적중 태그만 채택하고, 한국어 3종 스킬(humanizer·grammar-checker·style-guide) 기준으로 설명글과 고정 댓글을 다듬었다."
+          }
+        },
+        "testVariables": [
+          {
+            "variable": "비레이아웃 0.3초 청각 시그니처 (Audio Anchor) 4회 적용",
+            "hypothesis": "시각 템플릿을 고정하지 않고도 두 단어가 원어민 소리로 합체되는 카타르시스 순간(컷 3·5·7·10)에만 동일한 0.3초 고유 효과음을 울리면, 시청 몰입과 채널 기억도가 높아져 평균 시청 시간과 7일 구독 전환이 오를 것이다(가설, 2026-11-20 style-experiments.md 신규 대기열 첫 시험)."
+          },
+          {
+            "variable": "브라이트 에디토리얼 실사 + 1:1 오해 대화 핑퐁 훅 + 가로 정중앙 대칭",
+            "hypothesis": "EP31의 다크 네온 룩과 차별화된 낮 햇살 에디토리얼 실사와 0.5초 'Gimme a minute → 김미?' 오해 대화 훅을 가로 정중앙 대칭으로 배치하면, 피드 이탈이 줄어 계속 시청함이 평소 쇼츠 중앙값(36.33%)보다 판정 폭 이상 오를 것이다(가설)."
+          }
+        ],
+        "lengthSec": 41,
+        "narrationTone": "기록 없음",
+        "publishSlot": "토 20:00"
+      },
+      "results": {
+        "ready": false,
+        "views7d": null,
+        "impressions7d": null,
+        "ctr7d": null,
+        "avgViewSec": null,
+        "avgViewPct": null,
+        "stayedPct": null,
+        "subs7d": null
+      },
+      "verdicts": {
+        "planning": {
+          "label": "집계 전",
+          "verdict": "pending",
+          "why": "7일 조회 집계 전(공개 10일 뒤 자동으로 받음)"
+        },
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    }
+  ]
+}

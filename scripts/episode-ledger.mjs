@@ -1,0 +1,311 @@
+// 성적 장부(2026-12-06, 1묶음): 공개한 영상 한 편 = 한 줄.
+// "넣은 재료" · "공개 후 7일 결과" · "판정(두 가지)과 이유"를 같은 칸으로 나란히 두어, 잘된 영상과 안 된 영상을 비교할 수 있게 한다.
+//
+// 원칙
+//  - 이미 있는 파일에서만 채운다. 찾을 수 없는 칸은 짐작하지 않고 '기록 없음'(NO_RECORD)으로 둔다. 숫자 칸은 null(화면에서 기록 없음으로 보인다).
+//  - 판정은 지금 두 가지가 따로 있다: 기획 성적표(planning-outcome.mjs, 같은 형식 평소의 1.5배 기준)와 2축 자동 판정(outcome-feedback.mjs, 조회×시청 지속).
+//    이 장부는 둘을 하나로 합치지 않고 나란히 적고, 한쪽은 "통했다", 다른 쪽은 "아니다"라고 하면 disagree 표시만 한다(합치는 일은 다음 묶음).
+//  - 숫자 계산은 기존 코드를 다시 쓴다(metricsFromFirst7d·stayedObservation·parsePlanningSources·loadEpisodeOutcomes). 성과 숫자를 손으로 적거나 빈 값을 숫자로 대신하지 않는다.
+//
+// 결과 파일: data/youtube/episode-ledger.json (바뀐 것이 생성 시각뿐이면 다시 쓰지 않는다)
+import {existsSync, readFileSync, writeFileSync} from 'node:fs';
+import {dirname, join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {loadEpisodeOutcomes} from './planning-outcome.mjs';
+import {metricsFromFirst7d} from './sheet-outcomes.mjs';
+import {stayedObservation} from './baseline.mjs';
+import {loadSheets, sheetIdOf} from './transform-sheet.mjs';
+
+export const NO_RECORD = '기록 없음';
+export const LEDGER_FILE = join('data', 'youtube', 'episode-ledger.json');
+
+const KST_OFFSET_MS = 9 * 60 * 60 * 1000; // allow-literal: 한국 표준시는 UTC보다 9시간 빠르다
+const WHY_MAX_CHARS = 200; // allow-literal: 시트 근거 설명을 장부에 담는 길이 상한
+const REASON_LINES = 3; // allow-literal: REVIEW.md "실제" 절에서 이유로 가져오는 줄 수(대표님 결정)
+const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
+
+// 기획 성적표 판정 이름(next-episode-input.mjs의 VERDICT와 같은 말)
+const PLANNING_LABEL = {worked: '통함', neutral: '보통', failed: '안 통함', hold: '보류', pending: '집계 전'};
+// 2축 자동 판정에서 "잘 통했다"로 보는 분류(outcome-feedback.mjs의 category). 판정을 내리지 않은 분류는 아래 UNJUDGED.
+const TWO_AXIS_HIT = new Set(['true_winner', 'superstar_harvest']);
+const TWO_AXIS_UNJUDGED = new Set(['record_only', 'pending']);
+const PLANNING_JUDGED = new Set(['worked', 'neutral', 'failed']);
+
+const numOrNull = (v) => (v === null || v === undefined || v === '' || !Number.isFinite(Number(v)) ? null : Number(v));
+const round1 = (n) => Math.round(n * 10) / 10;
+const text = (v) => (typeof v === 'string' && v.trim() ? v.trim() : null);
+const firstText = (...values) => {
+  for (const v of values) { const t = text(v); if (t) return t; }
+  return NO_RECORD;
+};
+
+/** 공개 시각(UTC ISO)을 한국 시간 날짜·요일·시각으로 바꾼다. */
+export function kstParts(publishedAt) {
+  const ms = Date.parse(publishedAt);
+  if (!Number.isFinite(ms)) return {date: NO_RECORD, weekday: NO_RECORD, time: NO_RECORD};
+  const d = new Date(ms + KST_OFFSET_MS);
+  const pad = (n) => String(n).padStart(2, '0');
+  return {
+    date: `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`,
+    weekday: WEEKDAYS[d.getUTCDay()],
+    time: `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`,
+  };
+}
+
+/**
+ * REVIEW.md의 "## 실제" 절에서 앞 3줄(빈 줄·자리표시 줄 제외)을 이유로 꺼낸다.
+ * "(미기록)"·"*(공개 7일 후 …)*"처럼 괄호로만 된 줄과 "측정 전"은 아직 안 채웠다는 표시라 건너뛴다. 남는 줄이 없으면 NO_RECORD.
+ */
+export function extractReviewReason(markdown) {
+  if (!markdown) return NO_RECORD;
+  const lines = String(markdown).replace(/^﻿/, '').split(/\r?\n/);
+  const isPlaceholder = (line) => /^\*?\(.*\)\*?$/.test(line) || /미기록/.test(line) || /^측정 전$/.test(line);
+  // 이유는 "## 판정" 절을 먼저 본다(2026-12-06 메인 대조: "## 실제" 절은 숫자 줄이라 결과 칸과 겹치고 첫 줄이 긴 출처 줄이었다).
+  // 판정 절이 없으면 "## 실제" 절에서 출처 줄을 빼고 가져온다.
+  const pick = (heading) => {
+    for (let i = 0; i < lines.length; i += 1) {
+      if (!heading.test(lines[i])) continue;
+      const picked = [];
+      for (const raw of lines.slice(i + 1)) {
+        if (/^#{1,2}\s/.test(raw)) break;
+        const line = raw.trim().replace(/^[-*]\s+/, '').trim();
+        if (!line || isPlaceholder(line) || /^출처[:：]/.test(line)) continue;
+        picked.push(line);
+        if (picked.length >= REASON_LINES) break;
+      }
+      if (picked.length) return picked.join('\n');
+    }
+    return null;
+  };
+  return pick(/^##\s+판정/) || pick(/^##\s+실제/) || NO_RECORD;
+}
+
+/**
+ * 영상 폴더 이름(videos/<폴더>)마다 비교 시트를 찾아 묶는다.
+ * 1) BRIEF.md "비교 시트:" 줄이 가리키는 id(시트 episodeId, 또는 옛 시트의 sourceVideoId — 한 시트만 쓸 때만) 2) 폴더 이름이 시트 episodeId와 같을 때.
+ */
+export function resolveSheetsByFolder({episodes = [], sheets = []}) {
+  const byId = new Map();
+  const sourceCounts = new Map();
+  for (const s of sheets) {
+    const sid = sheetIdOf(s);
+    if (!sid) continue;
+    byId.set(sid, s);
+    if (s.sourceVideoId) sourceCounts.set(s.sourceVideoId, (sourceCounts.get(s.sourceVideoId) || 0) + 1);
+  }
+  const sourceAlias = new Map();
+  for (const s of sheets) {
+    const sid = sheetIdOf(s);
+    if (sid && s.sourceVideoId && s.sourceVideoId !== sid && sourceCounts.get(s.sourceVideoId) === 1 && !byId.has(s.sourceVideoId)) {
+      sourceAlias.set(s.sourceVideoId, s);
+    }
+  }
+  const out = {};
+  for (const ep of episodes) {
+    if (!ep?.slug) continue;
+    const raw = ep.sources?.transformSheet;
+    const sheet = (raw && (byId.get(raw) || sourceAlias.get(raw))) || byId.get(ep.slug) || null;
+    if (sheet) out[ep.slug] = sheet;
+  }
+  return out;
+}
+
+const truncate = (s, max) => (s.length > max ? `${s.slice(0, max - 1)}…` : s);
+
+/** 비교 시트 8행 → {행 이름: {origin, why}}. 행이 없으면 NO_RECORD. */
+function sheetRowsOf(sheet) {
+  if (!Array.isArray(sheet?.rows) || !sheet.rows.length) return NO_RECORD;
+  const out = {};
+  for (const r of sheet.rows) {
+    if (!text(r?.key)) continue;
+    const why = text(r.originReason);
+    out[r.key] = {origin: firstText(r.origin), why: why ? truncate(why, WHY_MAX_CHARS) : NO_RECORD};
+  }
+  return Object.keys(out).length ? out : NO_RECORD;
+}
+
+function testVariablesOf(sheet) {
+  if (!Array.isArray(sheet?.testVariables) || !sheet.testVariables.length) return NO_RECORD;
+  return sheet.testVariables.map((v) => ({variable: firstText(v?.variable), hypothesis: firstText(v?.hypothesis)}));
+}
+
+/** BRIEF.md "기획 근거" 절(parsePlanningSources 결과) → 장부 칸. 절이 없으면 NO_RECORD. */
+function sourcesOf(sources) {
+  if (!sources) return NO_RECORD;
+  const competitors = (sources.competitors || []).map((c) => ({channelTitle: c.channelTitle, videoId: c.videoId, sourceRatio: c.sourceRatio ?? null}));
+  const audience = firstText(sources.audience);
+  const track = firstText(sources.track);
+  // 절은 있어도 경쟁 영상·시청자 고민·형식이 하나도 읽히지 않으면 재료 기록이 아니다.
+  if (!competitors.length && audience === NO_RECORD && track === NO_RECORD) return NO_RECORD;
+  return {competitors, audience, track};
+}
+
+/** 7일 결과 칸. 값이 없으면 null(짐작해 채우지 않는다). */
+function resultsOf({video, studio, lifetimeVideo, views7dRow, stayed}) {
+  // lifetime에 첫 7일 값이 없어도 스튜디오 노출·클릭률을 받을 수 있게 빈 객체를 넘긴다(없는 칸은 null로 남는다).
+  const m = metricsFromFirst7d(lifetimeVideo?.first7d ?? {}, studio ?? null, stayed ?? null);
+  // 조회수는 기획 성적표가 쓰는 views-7d.json을 먼저 본다(두 판정과 같은 숫자). 없으면 전체 기간 파일의 첫 7일 값.
+  const views7d = numOrNull(views7dRow?.views7d) ?? numOrNull(m.views7d);
+  const avgViewSec = numOrNull(m.watchSeconds7d);
+  const duration = numOrNull(video.durationSeconds);
+  return {
+    ready: views7d !== null,
+    views7d,
+    impressions7d: numOrNull(m.impressions7d),
+    ctr7d: numOrNull(m.ctr7d),
+    avgViewSec,
+    // 첫 7일 평균 시청 시간 ÷ 영상 길이(outcome-feedback.mjs가 롱폼 시청 지속에 쓰는 계산과 같다)
+    avgViewPct: avgViewSec !== null && duration !== null && duration > 0 ? round1((avgViewSec / duration) * 100) : null, // allow-literal: 비율을 %로 바꾸는 100
+    stayedPct: numOrNull(m.stayedToWatch),
+    subs7d: numOrNull(m.subs7d),
+  };
+}
+
+/** 두 판정이 엇갈리는지: 둘 다 판정을 냈고 한쪽만 "통했다"일 때만 true. 한쪽이 기록 없음·보류·집계 전이면 의견이 없는 것이라 false. */
+export function judgeDisagree(planningVerdict, twoAxisCategory) {
+  if (!PLANNING_JUDGED.has(planningVerdict)) return false;
+  if (!twoAxisCategory || TWO_AXIS_UNJUDGED.has(twoAxisCategory)) return false;
+  return (planningVerdict === 'worked') !== TWO_AXIS_HIT.has(twoAxisCategory);
+}
+
+/**
+ * 장부를 만든다(순수 함수, 파일을 읽지 않는다).
+ * @param catalogVideos 카탈로그 영상 목록
+ * @param episodes loadEpisodeOutcomes 결과(slug·videoId·sources·verdict·reason)
+ * @param sheetsByEpisode 영상 폴더 이름 → 비교 시트(resolveSheetsByFolder)
+ * @param first7d studio-first7d.json의 videos (영상별 노출·클릭률)
+ * @param lifetime video-lifetime.json의 videos
+ * @param views7d views-7d.json의 videos
+ * @param twoAxisByEpisode pillar1-keywords.json outcomeFeedback.byEpisode (배열 또는 객체)
+ * @param reviewTextByFolder 영상 폴더 이름 → REVIEW.md 본문
+ * @param stayedByVideo 쇼츠 영상별 계속 시청함 관측값({value, ...})
+ */
+export function buildEpisodeLedger({
+  catalogVideos = [], episodes = [], sheetsByEpisode = {}, first7d = {}, lifetime = {}, views7d = {},
+  twoAxisByEpisode = {}, reviewTextByFolder = {}, stayedByVideo = {}, now = new Date(),
+}) {
+  const episodeByVideo = new Map(episodes.filter((e) => e?.videoId).map((e) => [e.videoId, e]));
+  const twoAxisList = Array.isArray(twoAxisByEpisode) ? twoAxisByEpisode : Object.values(twoAxisByEpisode || {});
+  const twoAxisByVideo = new Map(twoAxisList.filter((t) => t?.videoId).map((t) => [t.videoId, t]));
+
+  const live = catalogVideos
+    .filter((v) => v?.videoId && v.publishedAt && v.privacyStatus === 'public' && Date.parse(v.publishedAt) <= now.getTime())
+    .sort((a, b) => String(a.publishedAt).localeCompare(String(b.publishedAt)));
+
+  const rows = live.map((video) => {
+    const ep = episodeByVideo.get(video.videoId) || null;
+    const folder = ep?.slug || null;
+    const sheet = folder ? sheetsByEpisode[folder] || null : null;
+    const axis = twoAxisByVideo.get(video.videoId) || null;
+    const published = kstParts(video.publishedAt);
+    const folderNum = folder ? (folder.match(/^ep(\d+)/i) || [])[1] : null;
+    const axisNum = axis?.label ? (String(axis.label).match(/^EP(\d+)/i) || [])[1] : null;
+    const episodeNum = folderNum || axisNum || null;
+
+    const planning = ep && ep.verdict
+      ? {label: PLANNING_LABEL[ep.verdict] || firstText(ep.verdict), verdict: ep.verdict, why: firstText(ep.reason)}
+      : NO_RECORD;
+    const twoAxis = axis && axis.category ? {category: axis.category, label: firstText(axis.categoryLabel)} : NO_RECORD;
+
+    return {
+      videoId: video.videoId,
+      episode: episodeNum ? `EP${Number(episodeNum)}` : NO_RECORD,
+      folder: folder || NO_RECORD,
+      format: firstText(video.format, ep?.format),
+      title: firstText(video.title),
+      published,
+      ingredients: {
+        topic: firstText(sheet?.topic, ep?.sources?.topic, axis?.topic),
+        sourcesFromBrief: sourcesOf(ep?.sources),
+        sheetRows: sheetRowsOf(sheet),
+        testVariables: testVariablesOf(sheet),
+        lengthSec: numOrNull(video.durationSeconds) ?? NO_RECORD,
+        narrationTone: firstText(sheet?.ingredients?.narrationTone), // 시트 ingredients(2026-12-06 이후 시트)에 적은 말투만. 없으면 짐작하지 않는다.
+        publishSlot: published.weekday === NO_RECORD ? NO_RECORD : `${published.weekday} ${published.time}`,
+      },
+      results: resultsOf({
+        video,
+        studio: first7d[video.videoId] ?? null,
+        lifetimeVideo: lifetime[video.videoId] ?? null,
+        views7dRow: views7d[video.videoId] ?? null,
+        stayed: video.format === 'SHORTS' ? stayedByVideo[video.videoId] ?? null : null,
+      }),
+      verdicts: {
+        planning,
+        twoAxis,
+        disagree: judgeDisagree(ep?.verdict, axis?.category),
+      },
+      reason: folder ? extractReviewReason(reviewTextByFolder[folder]) : NO_RECORD,
+    };
+  });
+
+  return {
+    generatedAt: now.toISOString(),
+    note: '공개한 영상 한 편 = 한 줄. 넣은 재료(비교 시트·기획 근거), 공개 후 7일 결과, 판정 두 가지(기획 성적표와 2축 자동 판정)와 이유를 같은 칸으로 나란히 둔다. 찾을 수 없는 칸은 "기록 없음"이고 짐작으로 채우지 않는다. 두 판정은 합치지 않고 엇갈리면 표시만 한다. 매일 새벽 루프가 만든다(손으로 고치지 않는다).',
+    rows,
+  };
+}
+
+/** 한 줄이라도 재료(비교 시트·시험 변수·기획 근거)가 적혀 있는지 */
+export const hasIngredients = (row) => row.ingredients.sheetRows !== NO_RECORD
+  || row.ingredients.testVariables !== NO_RECORD
+  || row.ingredients.sourcesFromBrief !== NO_RECORD;
+
+export function summarizeLedger(rows) {
+  const counts = {
+    videos: rows.length,
+    withIngredients: rows.filter(hasIngredients).length,
+    withResults: rows.filter((r) => r.results.ready).length,
+    disagree: rows.filter((r) => r.verdicts.disagree).length,
+  };
+  return {...counts, line: `성적 장부: 공개 영상 ${counts.videos}편 · 재료 기록 있음 ${counts.withIngredients}편 · 7일 결과 있음 ${counts.withResults}편 · 판정 엇갈림 ${counts.disagree}편`};
+}
+
+const readJson = (path, fallback) => {
+  try { return JSON.parse(readFileSync(path, 'utf8').replace(/^﻿/, '')); } catch { return fallback; }
+};
+
+/** 파일을 읽어 장부를 만들고 data/youtube/episode-ledger.json에 쓴다. 생성 시각만 달라졌으면 다시 쓰지 않는다. */
+export function loadAndWriteEpisodeLedger(projectDir, now = new Date()) {
+  const dataDir = join(projectDir, 'data', 'youtube');
+  const catalog = readJson(join(dataDir, 'catalog.json'), {videos: []});
+  const catalogVideos = Array.isArray(catalog?.videos) ? catalog.videos : (Array.isArray(catalog) ? catalog : []);
+  const episodes = loadEpisodeOutcomes(projectDir, now);
+  const sheetsByEpisode = resolveSheetsByFolder({episodes, sheets: loadSheets(join(dataDir, 'transform-sheets'))});
+  const first7d = readJson(join(dataDir, 'studio-first7d.json'), {videos: {}}).videos || {};
+  const lifetime = readJson(join(dataDir, 'video-lifetime.json'), {videos: {}}).videos || {};
+  const views7d = readJson(join(dataDir, 'views-7d.json'), {videos: {}}).videos || {};
+  const twoAxisByEpisode = readJson(join(projectDir, 'data', 'keywords', 'pillar1-keywords.json'), {})?.outcomeFeedback?.byEpisode || {};
+  const baselines = readJson(join(dataDir, 'baselines.json'), null);
+  const studioMetrics = readJson(join(dataDir, 'studio-metrics.json'), null);
+
+  const reviewTextByFolder = {};
+  for (const ep of episodes) {
+    const path = join(projectDir, 'videos', ep.slug, 'REVIEW.md');
+    if (existsSync(path)) reviewTextByFolder[ep.slug] = readFileSync(path, 'utf8');
+  }
+
+  // 쇼츠 계속 시청함: 기준선 파일에 고정해 둔 값이 있으면 그것, 없으면 지금 스튜디오 기간 표에서 쓸 수 있는 값(sheet-outcomes.mjs와 같은 순서).
+  const stayedByVideo = {};
+  const frozen = baselines?.formats?.SHORTS?.stayedToWatchObserved || {};
+  for (const v of catalogVideos.filter((x) => x?.format === 'SHORTS' && x.videoId)) {
+    const obs = frozen[v.videoId] ?? stayedObservation({videoId: v.videoId, publishedAt: v.publishedAt}, studioMetrics);
+    if (obs) stayedByVideo[v.videoId] = obs;
+  }
+
+  const ledger = buildEpisodeLedger({catalogVideos, episodes, sheetsByEpisode, first7d, lifetime, views7d, twoAxisByEpisode, reviewTextByFolder, stayedByVideo, now});
+  const path = join(projectDir, LEDGER_FILE);
+  const prev = readJson(path, null);
+  const body = (l) => JSON.stringify({...l, generatedAt: null});
+  const changed = !prev || body(prev) !== body(ledger);
+  if (changed) writeFileSync(path, `${JSON.stringify(ledger, null, 2)}\n`);
+  const summary = summarizeLedger(ledger.rows);
+  return {...summary, wrote: changed, file: LEDGER_FILE.replace(/\\/g, '/')};
+}
+
+if (process.argv[1] && process.argv[1].endsWith('episode-ledger.mjs')) {
+  const projectDir = join(dirname(fileURLToPath(import.meta.url)), '..');
+  const res = loadAndWriteEpisodeLedger(projectDir, new Date());
+  console.log(res.line);
+  console.log(res.wrote ? `${res.file}에 썼습니다.` : '바뀐 것이 없어 다시 쓰지 않았습니다.');
+}

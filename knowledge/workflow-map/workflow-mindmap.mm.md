@@ -5,7 +5,7 @@ markmap:
 ---
 
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
-# 전체 운영 연결 지도 (2026-12-06 15:13 KST)
+# 전체 운영 연결 지도 (2026-12-06 15:28 KST)
 
 ## 🔁 유튜브 영상 루프 (Y1 → Y2 → Y3 → Y3-검수 → Y4 → Y4-검수 → Y5-검수 → Y5 → Y6)
 ### 🧭 시작: 새 편 기획을 시작할 때 · 재료는 매일 새벽 1시 자동 수집
@@ -356,11 +356,12 @@ markmap:
 - 언제 켜짐: 영상 공개 후 7일·28일이 지났을 때 (매일 루프·정산 스킬)
 - 승인·자동: 실측 숫자 정산 후 Y2 기획 입력·기준선으로 자동 되먹임
 - 루프 위치: 앞 Y5 · 다음 Y2
-- 매일 새벽 루프가 하는 일 (4)
+- 매일 새벽 루프가 하는 일 (5)
   - 🟢 유튜브 성과 동기화 · 7일 판정 (sync)
   - 🟢 비교 시트에 결과 기록 (sheetOutcomes)
   - 🟢 형식별 기준선 계산 (baselines)
   - 🟢 성과 2축 되먹임 (outcomeFeedback)
+  - ⚪ 성적 장부(넣은 재료·7일 결과·판정) (episodeLedger)
 - 반영된 논의 결정 (10)
   - [🟢 가동 ✅] ④ 공개 뒤 예측 수정 막기 — 공개된 편 예측(hypothesis) 수정 커밋 차단
   - [🟢 가동 ✅] ⑦ 쇼츠는 형식 칸으로만 — 쇼츠 판정은 형식 칸만, 길이 판정 재발 시험
@@ -374,12 +375,13 @@ markmap:
   - [🟡 예정] ④ 검수·7일 수확/휴식 되먹임 + 영어 블로그 검색 성과 유튜브 역제안 — 12/07~12/14 정산·색인 축적 후 자동 되먹임 연결 예정
 - 붙는 스킬 (1)
   - 성과 정산(performance-settlement) (`performance-settlement/SKILL.md`)
-- 돌아가는 도구 (4)
+- 돌아가는 도구 (5)
   - 7일 성적 판정 (`planning-outcome.mjs`)
   - 비교 시트 정산 (`sheet-outcomes.mjs`)
   - 기준선 갱신 (`baseline.mjs`)
   - 통한 요소 기록 (`success-patterns.mjs`)
-- 끌어오는 데이터 (입력 7 · 출력 3)
+  - 성적 장부 만들기 (`episode-ledger.mjs`)
+- 끌어오는 데이터 (입력 7 · 출력 4)
   - 입력: 스튜디오 28일·90일 지표(정산용) (`studio-metrics.json`)
   - 입력: 형식별 기준선(판정 기준) (`baselines.json`)
   - 입력: 공개 첫 7일 조회수 (`views-7d.json`)
@@ -390,6 +392,7 @@ markmap:
   - 출력: 형식·지표별 기준선 (`baselines.json`)
   - 출력: 통한 요소 누적 (`success-patterns.json`)
   - 출력: 시트 근거 기록 갱신 (`transform-sheets`)
+  - 출력: 성적 장부(영상 한 편 = 한 줄: 재료·7일 결과·판정) (`episode-ledger.json`)
 - 참고자료·규칙 (2)
   - 스타일 실험 기록 (`style-experiments.md`)
   - 규칙 세 층 (`rule-tiers.md`)
@@ -848,15 +851,16 @@ markmap:
 - 🟢 13. 비교 시트에 결과 기록 (sheetOutcomes) → Y6
 - 🟢 14. 형식별 기준선 계산 (baselines) → Y6
 - 🟢 15. 성과 2축 되먹임 (outcomeFeedback) → Y6
-- 🟢 16. 오래된 대용량 파일 드라이브 보관 (coldArchive) → S-검수
-- 🟢 17. 시청 유지 곡선 (retention) → Y1
-- 🟢 18. 썸네일·제목 사례 수집 (packagingCases) → Y1
-- 🟢 19. 영어 블로그 구글 실측 (englishSearchConsole) → E3
-- 🟢 20. 다음 기획 입력 요약 만들기 (nextInput) → Y1
-- 🟢 21. 연결 지도 갱신 (workflowMap) → S-검수
-- 🟢 22. 대시보드 데이터 통로 검사 (dashboard) → S-검수
-- 🟢 23. 자동 시험(단위·화면) (tests) → S-검수
-- 🟢 24. 데이터 저장·올리기 (dataSync) → S-검수
+- ⚪ 16. 성적 장부(넣은 재료·7일 결과·판정) (episodeLedger) → Y6
+- 🟢 17. 오래된 대용량 파일 드라이브 보관 (coldArchive) → S-검수
+- 🟢 18. 시청 유지 곡선 (retention) → Y1
+- 🟢 19. 썸네일·제목 사례 수집 (packagingCases) → Y1
+- 🟢 20. 영어 블로그 구글 실측 (englishSearchConsole) → E3
+- 🟢 21. 다음 기획 입력 요약 만들기 (nextInput) → Y1
+- 🟢 22. 연결 지도 갱신 (workflowMap) → S-검수
+- 🟢 23. 대시보드 데이터 통로 검사 (dashboard) → S-검수
+- 🟢 24. 자동 시험(단위·화면) (tests) → S-검수
+- 🟢 25. 데이터 저장·올리기 (dataSync) → S-검수
 
 ## 🔴 미연결·주의 구역
 - 멈춤·점검 필요 단계 (0건)
@@ -868,7 +872,8 @@ markmap:
   - 🟠 12/15 이후 반영 대기(메모함): `public/reference/analysis_reference/분석완료/Kallaway_유튜브성장_스토리텔링_연출벤치마킹`
 - 데이터 소비 지도 빈틈
   - 미등록: 없음
-  - 표시만/없음 등급: 없음
+  - 표시만/없음 등급 (1건)
+    - episode-ledger.json(없음)
   - 블로그 미참조 데이터: 없음
 - 장기 미참조 스크립트 (0건)
 

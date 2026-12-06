@@ -897,6 +897,25 @@ export function sheetIdentityProblems(sheet, expectedId) {
   return [`시트 파일 이름(${want})과 시트 안 이름(${got || '없음'})이 다르다 — 옛 시트를 복사했다면 episodeId를 새 이름으로 바꾼다(다르면 잠금 전 시트로 잘못 취급될 수 있다)`];
 }
 
+/**
+ * 성적 장부 재료 칸(2026-12-06 대표님 · 논의 2026-12-05-plan-episode-ingredient-ledger 2묶음).
+ * 8줄(제목·썸네일·첫 장면·흐름·화면·반응·마무리·묶음)과 시험 변수로 못 담는 재료 세 가지를 시트에 같이 적어
+ * 7일 결과와 나란히 비교한다. 비면 승인을 막지 않고 알리기만 한다(쓸 말이 없으면 "정하지 않음 + 이유"도 된다).
+ */
+export const LEDGER_INGREDIENTS_SINCE = '2026-12-06';
+export const LEDGER_INGREDIENT_FIELDS = Object.freeze([
+  ['narrationTone', '나레이션 말투(예: 친구에게 말하듯 반말 섞기, 차분한 설명)'],
+  ['targetLength', '목표 길이와 이유'],
+  ['publishSlot', '공개 요일·시각과 이유'],
+]);
+export function ledgerIngredientWarnings(sheet) {
+  if (String(sheet?.createdAt || '').slice(0, 10) < LEDGER_INGREDIENTS_SINCE) return [];
+  const ing = sheet?.ingredients && typeof sheet.ingredients === 'object' ? sheet.ingredients : {};
+  const missing = LEDGER_INGREDIENT_FIELDS.filter(([key]) => !filled(ing[key]));
+  if (!missing.length) return [];
+  return [`성적 장부 재료 칸이 비었다: ${missing.map(([, label]) => label).join(' / ')} — 시트 ingredients에 적으면 7일 결과와 나란히 비교된다(승인은 막지 않음)`];
+}
+
 export function classifySheetProblems(sheet, {imageExists = () => true, imageMtime = null, competitorPacing = null, allSheets = null, preV4Sheets = PRE_V4_SHEETS, expectedId = null} = {}) {
   const allProblems = validateSheet(sheet, {imageExists, imageMtime, competitorPacing});
   const blockers = [...sheetIdentityProblems(sheet, expectedId), ...schemaVersionProblems(sheet, {preV4Sheets})];
@@ -908,6 +927,7 @@ export function classifySheetProblems(sheet, {imageExists = () => true, imageMti
   if (Array.isArray(allSheets) && allSheets.length) {
     for (const w of referenceBiasWarnings(sheet, allSheets)) warnings.push(w.message);
   }
+  warnings.push(...ledgerIngredientWarnings(sheet));
   return {blockers, warnings, all: [...blockers, ...warnings]};
 }
 

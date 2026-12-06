@@ -239,6 +239,13 @@ async function run() {
     return {recordedCount: res.recordedCount, counts: res.counts, channelDefenseCount: res.channelDefenseCount};
   });
 
+  // 성적 장부(2026-12-06): 공개한 영상 한 편 = 한 줄로 넣은 재료·7일 결과·판정 두 가지를 나란히 적는다. 2축 판정(위 단계)이 새로 써진 뒤에 돌려야 어제 판정이 안 남는다.
+  await step('episodeLedger', async () => {
+    const {loadAndWriteEpisodeLedger} = await import('./episode-ledger.mjs');
+    const {videos, withIngredients, withResults, disagree, wrote} = loadAndWriteEpisodeLedger(projectDir, new Date());
+    return {videos, withIngredients, withResults, disagree, wrote};
+  });
+
   // 주 1회 자동 냉장 보관(드라이브 연결·용량 검증 유지, 미연결 시 안전하게 건너뜀).
   await step('coldArchive', async () => {
     const lastRanAt = prevLoop?.steps?.coldArchive?.result?.ranAt || null;

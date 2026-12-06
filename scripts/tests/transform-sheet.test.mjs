@@ -802,3 +802,17 @@ test('caseBiasWarnings + extractTopicEnglishWords + topicOverlapWarnings: 사례
   const tWarn = topicOverlapWarnings(cur, {historyEntries, sheets: [prev1, prev2, cur]});
   assert.ok(tWarn.some((w) => w.word === 'chocolate' && w.hits.includes('EP30')));
 });
+
+// 2026-12-06 대표님(성적 장부 2묶음): 8줄로 못 담는 재료(말투·길이·공개 시각)가 비면 승인은 막지 않고 경고만.
+test('ledgerIngredientWarnings: 12/06 이후 시트에서 재료 칸이 비면 경고, 승인 차단에는 넣지 않는다', async () => {
+  const {ledgerIngredientWarnings, classifySheetProblems} = await import('../transform-sheet.mjs');
+  assert.deepEqual(ledgerIngredientWarnings({createdAt: '2026-12-05T10:00:00+09:00'}), [], '12/06 전 시트는 보지 않는다');
+  const w = ledgerIngredientWarnings({createdAt: '2026-12-06T10:00:00+09:00', ingredients: {narrationTone: '차분한 설명'}});
+  assert.equal(w.length, 1);
+  assert.match(w[0], /목표 길이와 이유 \/ 공개 요일·시각과 이유/);
+  assert.doesNotMatch(w[0], /나레이션 말투/);
+  assert.deepEqual(ledgerIngredientWarnings({createdAt: '2026-12-07', ingredients: {narrationTone: 'a', targetLength: '40초, 이유', publishSlot: '화 20:00, 이유'}}), []);
+  const r = classifySheetProblems({createdAt: '2026-12-07', schemaVersion: 4});
+  assert.ok(r.warnings.some((m) => m.startsWith('성적 장부 재료 칸이 비었다')), '경고로 보인다');
+  assert.ok(!r.blockers.some((m) => m.startsWith('성적 장부 재료 칸이 비었다')), '승인은 막지 않는다');
+});

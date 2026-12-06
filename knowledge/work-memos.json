@@ -767,6 +767,30 @@
           "at": "2026-12-06T15:16:08+09:00"
         }
       ]
+    },
+    {
+      "id": "test-20261206-4",
+      "kind": "test",
+      "title": "새벽 루프에서 성적 장부가 돌고 EP37부터 7일 결과가 장부 줄에 붙는지",
+      "detail": "12/06 성적 장부 1·2묶음(scripts/episode-ledger.mjs, 매일 루프 episodeLedger 단계). npm run ledger로는 94편 확인했지만 새벽 루프 단계로는 아직 안 돌았다. 12/07 새벽 뒤 집 PC 공유본에 episodeLedger 성공이 있는지, 12/10 뒤 EP37 줄의 results.ready가 true가 되고 숫자가 들어오는지 본다.",
+      "stageIds": [
+        "Y6"
+      ],
+      "createdAt": "2026-12-06T15:29:58+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "12/07 새벽 확인(D-0와 같이), 12/10 EP37 정산 때 다시 본다.",
+          "by": "AI",
+          "at": "2026-12-06T15:29:58+09:00"
+        }
+      ]
     }
   ],
   "todoComments": {
@@ -902,11 +926,13 @@
         40
       ],
       "startedAt": "2026-12-06T15:18:21+09:00",
-      "endedAt": null,
-      "actualMin": null,
+      "endedAt": "2026-12-06T15:29:59+09:00",
+      "actualMin": 12,
       "memoId": "",
       "pc": "DESKTOP-UA9AKL2",
-      "ai": "Claude Opus 5.5"
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
     }
   ]
 }

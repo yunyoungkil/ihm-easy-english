@@ -94,6 +94,8 @@ test('새 항목 번호는 같은 날 순번, 저장하고 다시 읽으면 같�
 test('의도 자동 분류 · URL 원본 자동 삭제 · 로컬 보존 · 저장 위치 안전선을 지킨다', () => {
   assert.deepEqual(classifyIntentCategories('도입 3초 모션그래픽과 노란 자막 굵기·화면 배치'), ['화면 구성', '모션그래픽', '자막 모양', '글자 모양']);
   assert.deepEqual(classifyIntentCategories('노란 컬러 톤 대비'), ['색']);
+  // 대표님이 실제로 적은 표기(2026-12-07): '트렌지션'도 모션그래픽으로
+  assert.deepEqual(classifyIntentCategories('트렌지션'), ['모션그래픽']);
   assert.deepEqual(classifyIntentCategories(''), ['기타']);
 
   const dir = mkdtempSync(join(tmpdir(), 'drawer-safe-'));

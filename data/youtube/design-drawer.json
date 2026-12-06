@@ -1,0 +1,1112 @@
+{
+  "items": [
+    {
+      "id": "dd-20261207-1",
+      "source": "http://www.youtube.com/watch?v=XNkV6m4fosw",
+      "sourceKind": "url",
+      "sourceDeleted": true,
+      "title": "ADVANCED Colour Theory Makes Designs SUPERIOR! (With Real Examples)",
+      "uploader": "Satori Graphics",
+      "intent": "자막,모션그래,트렌지션,색감,강의 내용",
+      "categories": [
+        "모션그래픽",
+        "자막 모양",
+        "색"
+      ],
+      "loopLink": "Y1→Y3→Y4→Y6",
+      "addedAt": "2026-12-06T15:57:02.929Z",
+      "pc": "DESKTOP-UA9AKL2",
+      "duration": 432.95,
+      "sceneTool": "PySceneDetect(adaptive)",
+      "mediaDir": "public/reference/design-drawer/dd-20261207-1",
+      "video": "",
+      "scenes": [
+        {
+          "n": 1,
+          "start": 0,
+          "end": 3.27,
+          "images": [
+            {
+              "t": 1.64,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/001.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/001.jpg"
+        },
+        {
+          "n": 2,
+          "start": 3.27,
+          "end": 4.71,
+          "images": [
+            {
+              "t": 3.99,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/002.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/002.jpg"
+        },
+        {
+          "n": 3,
+          "start": 4.71,
+          "end": 6.01,
+          "images": [
+            {
+              "t": 5.36,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/003.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/003.jpg"
+        },
+        {
+          "n": 4,
+          "start": 6.01,
+          "end": 10.01,
+          "images": [
+            {
+              "t": 8.01,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/004.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/004.jpg"
+        },
+        {
+          "n": 5,
+          "start": 10.01,
+          "end": 12.41,
+          "images": [
+            {
+              "t": 11.21,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/005.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/005.jpg"
+        },
+        {
+          "n": 6,
+          "start": 12.41,
+          "end": 15.68,
+          "images": [
+            {
+              "t": 14.05,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/006.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/006.jpg"
+        },
+        {
+          "n": 7,
+          "start": 15.68,
+          "end": 20.62,
+          "images": [
+            {
+              "t": 18.15,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/007.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/007.jpg"
+        },
+        {
+          "n": 8,
+          "start": 20.62,
+          "end": 28.66,
+          "images": [
+            {
+              "t": 24.64,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/008.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/008.jpg"
+        },
+        {
+          "n": 9,
+          "start": 28.66,
+          "end": 29.83,
+          "images": [
+            {
+              "t": 29.24,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/009.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/009.jpg"
+        },
+        {
+          "n": 10,
+          "start": 29.83,
+          "end": 32.5,
+          "images": [
+            {
+              "t": 31.17,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/010.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/010.jpg"
+        },
+        {
+          "n": 11,
+          "start": 32.5,
+          "end": 34.53,
+          "images": [
+            {
+              "t": 33.52,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/011.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/011.jpg"
+        },
+        {
+          "n": 12,
+          "start": 34.53,
+          "end": 36.37,
+          "images": [
+            {
+              "t": 35.45,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/012.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/012.jpg"
+        },
+        {
+          "n": 13,
+          "start": 36.37,
+          "end": 43.74,
+          "images": [
+            {
+              "t": 40.06,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/013.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/013.jpg"
+        },
+        {
+          "n": 14,
+          "start": 43.74,
+          "end": 51.52,
+          "images": [
+            {
+              "t": 47.63,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/014.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/014.jpg"
+        },
+        {
+          "n": 15,
+          "start": 51.52,
+          "end": 54.69,
+          "images": [
+            {
+              "t": 53.11,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/015.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/015.jpg"
+        },
+        {
+          "n": 16,
+          "start": 54.69,
+          "end": 65.13,
+          "images": [
+            {
+              "t": 54.91,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/016-01.jpg"
+            },
+            {
+              "t": 59.91,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/016-02.jpg"
+            },
+            {
+              "t": 64.91,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/016-03.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/016-02.jpg"
+        },
+        {
+          "n": 17,
+          "start": 65.13,
+          "end": 65.77,
+          "images": [
+            {
+              "t": 65.45,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/017.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/017.jpg"
+        },
+        {
+          "n": 18,
+          "start": 65.77,
+          "end": 72.81,
+          "images": [
+            {
+              "t": 69.29,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/018.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/018.jpg"
+        },
+        {
+          "n": 19,
+          "start": 72.81,
+          "end": 73.51,
+          "images": [
+            {
+              "t": 73.16,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/019.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/019.jpg"
+        },
+        {
+          "n": 20,
+          "start": 73.51,
+          "end": 76.38,
+          "images": [
+            {
+              "t": 74.94,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/020.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/020.jpg"
+        },
+        {
+          "n": 21,
+          "start": 76.38,
+          "end": 79.45,
+          "images": [
+            {
+              "t": 77.91,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/021.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/021.jpg"
+        },
+        {
+          "n": 22,
+          "start": 79.45,
+          "end": 81.11,
+          "images": [
+            {
+              "t": 80.28,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/022.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/022.jpg"
+        },
+        {
+          "n": 23,
+          "start": 81.11,
+          "end": 86.49,
+          "images": [
+            {
+              "t": 83.8,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/023.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/023.jpg"
+        },
+        {
+          "n": 24,
+          "start": 86.49,
+          "end": 89.69,
+          "images": [
+            {
+              "t": 88.09,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/024.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/024.jpg"
+        },
+        {
+          "n": 25,
+          "start": 89.69,
+          "end": 92.59,
+          "images": [
+            {
+              "t": 91.14,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/025.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/025.jpg"
+        },
+        {
+          "n": 26,
+          "start": 92.59,
+          "end": 96.56,
+          "images": [
+            {
+              "t": 94.58,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/026.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/026.jpg"
+        },
+        {
+          "n": 27,
+          "start": 96.56,
+          "end": 109.74,
+          "images": [
+            {
+              "t": 98.15,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/027-01.jpg"
+            },
+            {
+              "t": 103.15,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/027-02.jpg"
+            },
+            {
+              "t": 108.15,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/027-03.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/027-02.jpg"
+        },
+        {
+          "n": 28,
+          "start": 109.74,
+          "end": 112.75,
+          "images": [
+            {
+              "t": 111.25,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/028.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/028.jpg"
+        },
+        {
+          "n": 29,
+          "start": 112.75,
+          "end": 114.68,
+          "images": [
+            {
+              "t": 113.72,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/029.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/029.jpg"
+        },
+        {
+          "n": 30,
+          "start": 114.68,
+          "end": 117.12,
+          "images": [
+            {
+              "t": 115.9,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/030.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/030.jpg"
+        },
+        {
+          "n": 31,
+          "start": 117.12,
+          "end": 126.63,
+          "images": [
+            {
+              "t": 121.88,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/031.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/031.jpg"
+        },
+        {
+          "n": 32,
+          "start": 126.63,
+          "end": 129,
+          "images": [
+            {
+              "t": 127.82,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/032.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/032.jpg"
+        },
+        {
+          "n": 33,
+          "start": 129,
+          "end": 133.47,
+          "images": [
+            {
+              "t": 131.24,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/033.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/033.jpg"
+        },
+        {
+          "n": 34,
+          "start": 133.47,
+          "end": 137.1,
+          "images": [
+            {
+              "t": 135.29,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/034.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/034.jpg"
+        },
+        {
+          "n": 35,
+          "start": 137.1,
+          "end": 140.54,
+          "images": [
+            {
+              "t": 138.82,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/035.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/035.jpg"
+        },
+        {
+          "n": 36,
+          "start": 140.54,
+          "end": 141.27,
+          "images": [
+            {
+              "t": 140.91,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/036.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/036.jpg"
+        },
+        {
+          "n": 37,
+          "start": 141.27,
+          "end": 147.21,
+          "images": [
+            {
+              "t": 144.24,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/037.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/037.jpg"
+        },
+        {
+          "n": 38,
+          "start": 147.21,
+          "end": 148.45,
+          "images": [
+            {
+              "t": 147.83,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/038.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/038.jpg"
+        },
+        {
+          "n": 39,
+          "start": 148.45,
+          "end": 149.85,
+          "images": [
+            {
+              "t": 149.15,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/039.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/039.jpg"
+        },
+        {
+          "n": 40,
+          "start": 149.85,
+          "end": 156.49,
+          "images": [
+            {
+              "t": 153.17,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/040.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/040.jpg"
+        },
+        {
+          "n": 41,
+          "start": 156.49,
+          "end": 159.69,
+          "images": [
+            {
+              "t": 158.09,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/041.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/041.jpg"
+        },
+        {
+          "n": 42,
+          "start": 159.69,
+          "end": 167.7,
+          "images": [
+            {
+              "t": 163.7,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/042.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/042.jpg"
+        },
+        {
+          "n": 43,
+          "start": 167.7,
+          "end": 170.64,
+          "images": [
+            {
+              "t": 169.17,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/043.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/043.jpg"
+        },
+        {
+          "n": 44,
+          "start": 170.64,
+          "end": 172.17,
+          "images": [
+            {
+              "t": 171.4,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/044.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/044.jpg"
+        },
+        {
+          "n": 45,
+          "start": 172.17,
+          "end": 176.94,
+          "images": [
+            {
+              "t": 174.56,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/045.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/045.jpg"
+        },
+        {
+          "n": 46,
+          "start": 176.94,
+          "end": 179.61,
+          "images": [
+            {
+              "t": 178.28,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/046.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/046.jpg"
+        },
+        {
+          "n": 47,
+          "start": 179.61,
+          "end": 180.28,
+          "images": [
+            {
+              "t": 179.95,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/047.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/047.jpg"
+        },
+        {
+          "n": 48,
+          "start": 180.28,
+          "end": 182.28,
+          "images": [
+            {
+              "t": 181.28,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/048.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/048.jpg"
+        },
+        {
+          "n": 49,
+          "start": 182.28,
+          "end": 186.09,
+          "images": [
+            {
+              "t": 184.19,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/049.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/049.jpg"
+        },
+        {
+          "n": 50,
+          "start": 186.09,
+          "end": 187.79,
+          "images": [
+            {
+              "t": 186.94,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/050.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/050.jpg"
+        },
+        {
+          "n": 51,
+          "start": 187.79,
+          "end": 193.66,
+          "images": [
+            {
+              "t": 190.73,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/051.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/051.jpg"
+        },
+        {
+          "n": 52,
+          "start": 193.66,
+          "end": 196.06,
+          "images": [
+            {
+              "t": 194.86,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/052.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/052.jpg"
+        },
+        {
+          "n": 53,
+          "start": 196.06,
+          "end": 202.14,
+          "images": [
+            {
+              "t": 199.1,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/053.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/053.jpg"
+        },
+        {
+          "n": 54,
+          "start": 202.14,
+          "end": 204.47,
+          "images": [
+            {
+              "t": 203.31,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/054.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/054.jpg"
+        },
+        {
+          "n": 55,
+          "start": 204.47,
+          "end": 208.14,
+          "images": [
+            {
+              "t": 206.31,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/055.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/055.jpg"
+        },
+        {
+          "n": 56,
+          "start": 208.14,
+          "end": 208.74,
+          "images": [
+            {
+              "t": 208.44,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/056.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/056.jpg"
+        },
+        {
+          "n": 57,
+          "start": 208.74,
+          "end": 211.78,
+          "images": [
+            {
+              "t": 210.26,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/057.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/057.jpg"
+        },
+        {
+          "n": 58,
+          "start": 211.78,
+          "end": 216.12,
+          "images": [
+            {
+              "t": 213.95,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/058.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/058.jpg"
+        },
+        {
+          "n": 59,
+          "start": 216.12,
+          "end": 219.22,
+          "images": [
+            {
+              "t": 217.67,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/059.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/059.jpg"
+        },
+        {
+          "n": 60,
+          "start": 219.22,
+          "end": 221.72,
+          "images": [
+            {
+              "t": 220.47,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/060.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/060.jpg"
+        },
+        {
+          "n": 61,
+          "start": 221.72,
+          "end": 222.89,
+          "images": [
+            {
+              "t": 222.31,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/061.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/061.jpg"
+        },
+        {
+          "n": 62,
+          "start": 222.89,
+          "end": 225.13,
+          "images": [
+            {
+              "t": 224.01,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/062.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/062.jpg"
+        },
+        {
+          "n": 63,
+          "start": 225.13,
+          "end": 228.26,
+          "images": [
+            {
+              "t": 226.7,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/063.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/063.jpg"
+        },
+        {
+          "n": 64,
+          "start": 228.26,
+          "end": 229.1,
+          "images": [
+            {
+              "t": 228.68,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/064.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/064.jpg"
+        },
+        {
+          "n": 65,
+          "start": 229.1,
+          "end": 232.5,
+          "images": [
+            {
+              "t": 230.8,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/065.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/065.jpg"
+        },
+        {
+          "n": 66,
+          "start": 232.5,
+          "end": 236.47,
+          "images": [
+            {
+              "t": 234.49,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/066.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/066.jpg"
+        },
+        {
+          "n": 67,
+          "start": 236.47,
+          "end": 237.77,
+          "images": [
+            {
+              "t": 237.12,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/067.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/067.jpg"
+        },
+        {
+          "n": 68,
+          "start": 237.77,
+          "end": 240.71,
+          "images": [
+            {
+              "t": 239.24,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/068.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/068.jpg"
+        },
+        {
+          "n": 69,
+          "start": 240.71,
+          "end": 245.21,
+          "images": [
+            {
+              "t": 242.96,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/069.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/069.jpg"
+        },
+        {
+          "n": 70,
+          "start": 245.21,
+          "end": 247.95,
+          "images": [
+            {
+              "t": 246.58,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/070.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/070.jpg"
+        },
+        {
+          "n": 71,
+          "start": 247.95,
+          "end": 249.82,
+          "images": [
+            {
+              "t": 248.89,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/071.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/071.jpg"
+        },
+        {
+          "n": 72,
+          "start": 249.82,
+          "end": 255.02,
+          "images": [
+            {
+              "t": 252.42,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/072.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/072.jpg"
+        },
+        {
+          "n": 73,
+          "start": 255.02,
+          "end": 258.69,
+          "images": [
+            {
+              "t": 256.86,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/073.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/073.jpg"
+        },
+        {
+          "n": 74,
+          "start": 258.69,
+          "end": 261.26,
+          "images": [
+            {
+              "t": 259.98,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/074.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/074.jpg"
+        },
+        {
+          "n": 75,
+          "start": 261.26,
+          "end": 262.93,
+          "images": [
+            {
+              "t": 262.1,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/075.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/075.jpg"
+        },
+        {
+          "n": 76,
+          "start": 262.93,
+          "end": 270.97,
+          "images": [
+            {
+              "t": 266.95,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/076.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/076.jpg"
+        },
+        {
+          "n": 77,
+          "start": 270.97,
+          "end": 282.08,
+          "images": [
+            {
+              "t": 271.52,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/077-01.jpg"
+            },
+            {
+              "t": 276.52,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/077-02.jpg"
+            },
+            {
+              "t": 281.52,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/077-03.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/077-02.jpg"
+        },
+        {
+          "n": 78,
+          "start": 282.08,
+          "end": 284.52,
+          "images": [
+            {
+              "t": 283.3,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/078.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/078.jpg"
+        },
+        {
+          "n": 79,
+          "start": 284.52,
+          "end": 432.93,
+          "images": [
+            {
+              "t": 288.73,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/079-01.jpg"
+            },
+            {
+              "t": 293.73,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/079-02.jpg"
+            },
+            {
+              "t": 298.73,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/079-03.jpg"
+            },
+            {
+              "t": 303.73,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/079-04.jpg"
+            },
+            {
+              "t": 308.73,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/079-05.jpg"
+            },
+            {
+              "t": 313.73,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/079-06.jpg"
+            },
+            {
+              "t": 318.73,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/079-07.jpg"
+            },
+            {
+              "t": 323.73,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/079-08.jpg"
+            },
+            {
+              "t": 328.73,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/079-09.jpg"
+            },
+            {
+              "t": 333.73,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/079-10.jpg"
+            },
+            {
+              "t": 338.73,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/079-11.jpg"
+            },
+            {
+              "t": 343.73,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/079-12.jpg"
+            },
+            {
+              "t": 348.73,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/079-13.jpg"
+            },
+            {
+              "t": 353.73,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/079-14.jpg"
+            },
+            {
+              "t": 358.73,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/079-15.jpg"
+            },
+            {
+              "t": 363.73,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/079-16.jpg"
+            },
+            {
+              "t": 368.73,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/079-17.jpg"
+            },
+            {
+              "t": 373.73,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/079-18.jpg"
+            },
+            {
+              "t": 378.73,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/079-19.jpg"
+            },
+            {
+              "t": 383.73,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/079-20.jpg"
+            },
+            {
+              "t": 388.73,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/079-21.jpg"
+            },
+            {
+              "t": 393.73,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/079-22.jpg"
+            },
+            {
+              "t": 398.73,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/079-23.jpg"
+            },
+            {
+              "t": 403.73,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/079-24.jpg"
+            },
+            {
+              "t": 408.73,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/079-25.jpg"
+            },
+            {
+              "t": 413.73,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/079-26.jpg"
+            },
+            {
+              "t": 418.73,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/079-27.jpg"
+            },
+            {
+              "t": 423.73,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/079-28.jpg"
+            },
+            {
+              "t": 428.73,
+              "path": "public/reference/design-drawer/dd-20261207-1/scenes/079-29.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261207-1/scenes/079-15.jpg"
+        }
+      ],
+      "picks": []
+    }
+  ]
+}

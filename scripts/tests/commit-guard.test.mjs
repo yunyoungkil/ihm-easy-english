@@ -7,7 +7,7 @@ import {mkdirSync, mkdtempSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {dirname, join} from 'node:path';
 import {
-  findHardcodedMetrics, findClaimWords, checkCommitMessage, addedLinesByFile, parseTestCounts,
+  findHardcodedMetrics, findClaimWords, findClaimWordsForFile, checkCommitMessage, addedLinesByFile, parseTestCounts,
   isMetricName, isCheckedCodeFile, isRecordFile, touchesGovernance, preCommitPlan, stagedChanges,
   findMissingDiscussionPlans,
 } from '../commit-guard.mjs';
@@ -168,4 +168,20 @@ test('findMissingDiscussionPlans: 새로 올리는 큰 구조 논의에 4요소(
 
   assert.deepEqual(findMissingDiscussionPlans([bad], [{id: '2026-12-06-plan-bad'}]), []);
   assert.deepEqual(findMissingDiscussionPlans([{...bad, source: 'chat'}], []), []);
+});
+
+test('findClaimWordsForFile: idea-memo.md 대표님 단독 줄의 원문만 오탐에서 빼고 상태 칸·AI 줄·다른 문서는 막는다(bug-20261206-10)', () => {
+  const ownerRow = '| 2026-12-06 | 대표님 | 완벽하게 작동하는 흐름 아이디어 | 직접 입력 | 대기 |';
+  assert.deepEqual(findClaimWordsForFile('knowledge/idea-memo.md', ownerRow), []);
+
+  const ownerStatusClaim = '| 2026-12-06 | 대표님 | 아이디어 | 계기 | 완벽히 끝냄 |';
+  assert.ok(findClaimWordsForFile('knowledge/idea-memo.md', ownerStatusClaim).length > 0);
+
+  const coauthoredRow = '| 2026-12-06 | 대표님 · Claude Opus 5.5 | 완벽하게 끝냄 | 대화 | 대기 |';
+  assert.ok(findClaimWordsForFile('knowledge/idea-memo.md', coauthoredRow).length > 0);
+
+  const aiRow = '| 2026-12-06 | Claude Opus 5.5 | 완벽하게 끝냄 | 대화 | 대기 |';
+  assert.ok(findClaimWordsForFile('knowledge/idea-memo.md', aiRow).length > 0);
+
+  assert.ok(findClaimWordsForFile('knowledge/logs/2026-12.md', ownerRow).length > 0);
 });

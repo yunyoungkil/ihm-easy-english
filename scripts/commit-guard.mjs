@@ -79,6 +79,22 @@ export function findClaimWords(line) {
   return m ? [`근거 없는 완료 표현: "${m[0]}" — 실행한 명령과 결과 숫자로 쓴다`] : [];
 }
 
+/**
+ * 파일별 완료 표현 검사(2026-12-06 bug-20261206-10):
+ * `knowledge/idea-memo.md`에서 `누가` 칸이 `대표님` 단독인 줄은 대표님이 적은 아이디어·계기 원문 오탐을 막기 위해
+ * 5번째 칸(상태 칸)만 검사한다. AI가 작성·합작한 줄이나 다른 문서는 전체 줄을 그대로 검사한다.
+ */
+export function findClaimWordsForFile(file, line) {
+  const s = String(line);
+  if (file === 'knowledge/idea-memo.md' && s.trim().startsWith('|')) {
+    const cells = s.trim().replace(/^\|/, '').replace(/\|$/, '').split('|');
+    if (cells.length >= 5 && cells[1].trim() === '대표님') {
+      return findClaimWords(cells.slice(4).join('|'));
+    }
+  }
+  return findClaimWords(s);
+}
+
 /** 작업 기록·규칙 문서. 대본(SCRIPT.md 등)은 내용이라 뺀다. */
 export const isRecordFile = (path) => /^(AGENTS|CLAUDE)\.md$/.test(path)
   // knowledge/legacy/는 옛 문서를 그대로 보관하는 곳이라 원문의 표현을 검사하지 않는다(2026-11-13)
@@ -300,7 +316,7 @@ async function preCommit() {
       for (const {lineNo, text} of lines) for (const why of findHardcodedMetrics(text)) problems.push(`${file}:${lineNo} ${why}`);
     }
     if (isRecordFile(file)) {
-      for (const {lineNo, text} of lines) for (const why of findClaimWords(text)) problems.push(`${file}:${lineNo} ${why}`);
+      for (const {lineNo, text} of lines) for (const why of findClaimWordsForFile(file, text)) problems.push(`${file}:${lineNo} ${why}`);
     }
   }
 

@@ -458,10 +458,10 @@ test('기획 시작 명령: 국내 트렌드가 비었거나 14일 지났을 때
   assert.ok(!loop.includes('collectKoreanTrends'), '매일 새벽 루프는 국내 트렌드를 받지 않는다(12/03 잡음 판정)');
 });
 
-test('기획 방화벽: 점검 코드가 없으면 "통과"라고 쓰지 않고 "점검 안 함"이라고 쓴다(거짓 통과 걷어 냄, 2026-12-06)', async () => {
+test('기획 방화벽: 점검 없이 "통과"라고 쓰지 않고, 실제 점검 명령(plan-check)을 가리킨다(거짓 통과 걷어 냄 ①-1 → 점검 코드 ①-2·3, 2026-12-06)', async () => {
   const {renderKeywordTriage} = await import('../next-episode-input.mjs');
   const md = renderKeywordTriage({updatedAt: '2026-12-06T00:00:00Z', recentTopics: ['a', 'b'], counts: {}}).join('\n');
-  assert.match(md, /방화벽: 점검 안 함/);
+  assert.match(md, /방화벽: 후보가 정해지면 npm run plan-check로 점검/);
   assert.ok(!md.includes('방화벽: 통과'));
 });
 

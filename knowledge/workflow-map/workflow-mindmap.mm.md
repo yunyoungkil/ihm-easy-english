@@ -5,7 +5,7 @@ markmap:
 ---
 
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
-# 전체 운영 연결 지도 (2026-12-06 22:49 KST)
+# 전체 운영 연결 지도 (2026-12-06 22:53 KST)
 
 ## 🔁 유튜브 영상 루프 (Y1 → Y2 → Y3 → Y3-검수 → Y4 → Y4-검수 → Y5-검수 → Y5 → Y6)
 ### 🧭 시작: 새 편 기획을 시작할 때 · 재료는 매일 새벽 1시 자동 수집
@@ -164,11 +164,12 @@ markmap:
   - [🟢 가동 ✅] 큰 변경 전 논의 과정 먼저 올리기 — AGENTS.md 반영 · 완료 시 전체 지도 자동 전파
 - 붙는 스킬 (1)
   - 기획 도우미(episode-planning) (`episode-planning/SKILL.md`)
-- 돌아가는 도구 (4)
+- 돌아가는 도구 (5)
   - 기둥 1 · 키워드 창고 (`pillar1-keywords.mjs`)
   - 기둥 2 · 경쟁 허브 (`pillar2-competitor-hub.mjs`)
   - 피치 기록 (`pitch-log.mjs`)
   - 국내 인기 급상승 조사(기획 시작 때 비었거나 14일 지나면 1회 · npm run korean-trends) (`korean-trends.mjs`)
+  - 기획 방화벽(후보가 최근 영상과 겹치면 막고 재료 신선도 확인 · npm run plan-check) (`planning-firewall.mjs`)
 - 끌어오는 데이터 (입력 7 · 출력 2)
   - 입력: 다음 기획 입력 1장 (`next-episode-input.md`)
   - 입력: 트렌드 양념(수동 1회 조사 · 12/03 매일 수집 중단) (`korean-trends.json`)

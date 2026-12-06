@@ -132,6 +132,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/pillar2-competitor-hub.mjs', label: '기둥 2 · 경쟁 허브'},
       {path: 'scripts/pitch-log.mjs', label: '피치 기록'},
       {path: 'scripts/korean-trends.mjs', label: '국내 인기 급상승 조사(기획 시작 때 비었거나 14일 지나면 1회 · npm run korean-trends)'},
+      {path: 'scripts/planning-firewall.mjs', label: '기획 방화벽(후보가 최근 영상과 겹치면 막고 재료 신선도 확인 · npm run plan-check)'},
     ],
   },
   {

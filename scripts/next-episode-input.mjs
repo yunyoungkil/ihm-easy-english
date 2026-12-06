@@ -620,7 +620,7 @@ export function renderKeywordTriage(triage, now = new Date()) {
   // 예전엔 점검 없이 {ok: true}로 박아 늘 '통과'라고 썼다(거짓 통과, 2026-12-06 걷어 냄 · 논의 2026-12-05-plan-revive-stopped-three ①-1).
   // 기출 중복·재료 신선도 점검 코드(①-2·3)가 생기기 전까지는 점검하지 않는다는 사실을 그대로 쓴다.
   const recentCount = Array.isArray(triage.recentTopics) ? triage.recentTopics.length : (triage.counts?.recentTopics ?? 0);
-  const fwText = `방화벽: 점검 안 함(기출 중복·재료 신선도 점검 코드가 아직 없음 — 최근 소재 ${recentCount}건은 21절에서 직접 대조)`;
+  const fwText = `방화벽: 후보가 정해지면 npm run plan-check로 점검(기출 중복·재료 신선도, 최근 소재 ${recentCount}건)`;
 
   const c = triage.counts || {};
   const nv = triage.naverVolumeStatus || {};
@@ -1489,6 +1489,7 @@ export function renderRecentTopics(summary) {
     const wText = it.words.length ? ` [키워드: ${it.words.slice(0, 6).join(', ')}]` : '';
     out.push(`- **${it.label}**: ${cut(it.title, 70)}${wText}`);
   }
+  out.push('', '기획 방화벽: 후보 소재·영어 낱말이 정해지면 `npm run plan-check -- --topic="소재 한 줄" --words=낱말1,낱말2`로 최근 영상과의 겹침(영어 낱말이면 막힘)과 재료 신선도를 본다(일부러 다시 다루면 `--allow-repeat="이유"`).');
   out.push('');
   return out;
 }

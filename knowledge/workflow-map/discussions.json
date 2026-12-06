@@ -1331,6 +1331,11 @@
             "text": "② 끝(12/06): 국내 트렌드를 1번 받아 봄(구글 급상승 10·유튜브 인기 20, 해외는 12/02 결정대로 끔. '어벤져스: 둠스데이 예고편'처럼 영어 듣기 소재 후보 있음). 이제 기획 시작 명령(npm run next-input)이 트렌드가 비었거나 14일 지났으면 스스로 1번 받습니다. 매일 새벽 루프는 받지 않습니다(시험으로 막음). 함께 찾은 구멍: 기획 입력 요약이 '13절 참고'라고 가리키는데 12/03 줄인 본에 13절이 빠져 있어서, 14일 안의 트렌드가 있으면 싣게 고침. ①-1 끝: 기획 방화벽은 점검 없이 늘 '통과'라고 쓰게 박혀 있었음(지금은 그 줄이 화면에 안 나오는 상태였음). '점검 안 함'으로 사실대로 바꿈. 남은 것: ①-2·3 기출 중복·신선도 점검(12/14 정산 뒤), ③ 블로그 상위 글(12/24 블로그 점검 뒤).",
             "by": "AI",
             "at": "2026-12-06T16:30:45+09:00"
+          },
+          {
+            "text": "12/06 ①-2·3·4 끝(Claude): npm run plan-check. 막는 것은 영어 낱말 겹침뿐(우리 채널의 단위가 가르치는 낱말이라). 한글 낱말은 말 조각(읽기·듣고)이 많이 잡혀 참고로만 보임. 같은 낱말을 일부러 다시 다룰 때는 --allow-repeat=\"이유\"로 통과(방법 비고정). 신선도 기준은 새로 만들지 않고 이미 있는 14일 3개를 그대로 씀. 남은 것: ③ 블로그 상위 글(12/24 블로그 점검 뒤).",
+            "by": "AI",
+            "at": "2026-12-06T22:53:46+09:00"
           }
         ]
       }
@@ -1342,7 +1347,7 @@
       },
       {
         "id": "revive-firewall-dup",
-        "label": "🔄 ①-2·3 기출 중복·신선도 점검 (12/06 22시대 Claude 시작)"
+        "label": "✅ ①-2·3 기출 중복·신선도 점검 (12/06 완료: npm run plan-check)"
       },
       {
         "id": "revive-trends-auto",
@@ -1366,7 +1371,43 @@
         "itemId": "revive-trends-auto",
         "stageId": "Y2"
       }
-    ]
+    ],
+    "appliedItems": {
+      "revive-firewall-dup": {
+        "state": "active",
+        "note": "기획 방화벽: 최근 15편과 영어 낱말이 겹치면 막고, 재료 3가지가 14일 넘게 묵으면 갱신 필요",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/planning-firewall.test.mjs",
+              "has": "최근 영상에서 가르친 영어 낱말은 막고"
+            },
+            {
+              "path": "scripts/tests/planning-firewall.test.mjs",
+              "has": "이미 정해 둔 14일을 넘긴 재료만 갱신 필요"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/planning-firewall.mjs",
+            "has": "export function findTopicOverlaps"
+          },
+          {
+            "path": ".claude/skills/episode-planning/references/01-topic-and-data.md",
+            "has": "npm run plan-check"
+          },
+          {
+            "path": "scripts/next-episode-input.mjs",
+            "has": "npm run plan-check -- --topic="
+          }
+        ],
+        "verify": {
+          "evidence": "12/06 실제 데이터로 돌림: chocolate·water → ep40 겹침으로 막힘(끝 코드 1), vegetable → 통과, 재료 3가지 모두 0일(기준 14일). --allow-repeat 이유 적으면 통과와 이유가 남음. 시험 4개 통과."
+        }
+      }
+    }
   },
   {
     "id": "2026-12-05-stage-body-follows-decisions",

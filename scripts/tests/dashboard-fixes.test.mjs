@@ -82,3 +82,17 @@ test('대시보드 화면에서 폐기된 수동 관리 UI와 호출처 없는 �
     assert.ok(!src.includes(dead), `제거된 구형 UI/죽은 코드가 남아 있음: ${dead}`);
   }
 });
+
+// bug-20261207-2(2026-12-07 대표님: "서랍에 넣기 클릭해봤는데 아무 변화가 없었다"): 안내가 흐린 회색 작은 글씨라 안 보였다.
+test('디자인 서랍 넣기: 빈 칸은 빨간 테두리로 짚고, 넣는 중·실패·성공을 색 있는 글씨로 보인다', () => {
+  const src = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'youtube-analytics-server.mjs'), 'utf8');
+  const start = src.indexOf("const drawerAddBtn = document.getElementById('btn-drawer-add');");
+  assert.ok(start > 0, '서랍에 넣기 버튼 처리 코드를 찾지 못함');
+  const block = src.slice(start, src.indexOf('/* TAB:', start));
+  assert.match(block, /srcEl\.style\.borderColor = '#f87171'/, '빈 주소 칸 빨간 테두리');
+  assert.match(block, /intEl\.style\.borderColor = '#f87171'/, '빈 의도 칸 빨간 테두리');
+  for (const kind of ['warn', 'busy', 'error', 'ok']) assert.ok(block.includes("setDrawerStatus('" + kind + "'"), '상태 글 누락: ' + kind);
+  assert.match(block, /font-weight:700/, '상태 글은 굵게(흐린 회색 작은 글씨 금지)');
+  // 성공 글은 화면을 다시 그린 뒤에 써야 사라지지 않는다
+  assert.ok(block.indexOf("setDrawerStatus('ok'") > block.indexOf('renderCurrentTab();'), '성공 글은 다시 그린 뒤에');
+});

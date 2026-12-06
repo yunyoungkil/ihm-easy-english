@@ -3495,21 +3495,37 @@ function bindMarketDemandEvents() {
     };
   }
   const drawerAddBtn = document.getElementById('btn-drawer-add');
+  // 눌렀을 때 결과가 눈에 띄게(2026-12-07 대표님 bug-20261207-2: "클릭해봤는데 아무 변화가 없었다" — 안내가 흐린 회색 작은 글씨라 안 보였다).
+  // 빈 칸은 빨간 테두리로 짚고, 넣는 중·실패·성공을 색 있는 큰 글씨로 버튼 아래에 보인다. 성공 글은 화면을 다시 그린 뒤에도 남긴다.
+  const setDrawerStatus = (kind, text) => {
+    const el = document.getElementById('drawer-add-status');
+    if (!el) return;
+    const colors = {warn: '#fbbf24', busy: '#22d3ee', error: '#f87171', ok: '#4ade80'};
+    el.textContent = text;
+    el.style.cssText = 'color:' + (colors[kind] || 'inherit') + ';font-size:13.5px;font-weight:700';
+  };
   if (drawerAddBtn) {
     drawerAddBtn.onclick = async () => {
       const srcEl = document.getElementById('drawer-source-input');
       const intEl = document.getElementById('drawer-intent-input');
       const titEl = document.getElementById('drawer-title-input');
-      const stEl = document.getElementById('drawer-add-status');
       const source = srcEl ? srcEl.value.trim() : '';
       const intent = intEl ? intEl.value.trim() : '';
       const title = titEl ? titEl.value.trim() : '';
+      [srcEl, intEl].forEach((el) => { if (el) el.style.borderColor = ''; });
       if (!source || !intent) {
-        if (stEl) stEl.textContent = '참고 영상 주소(또는 경로)와 가져오는 의도를 모두 적어 주세요.';
+        const missing = [];
+        if (!source && srcEl) { srcEl.style.borderColor = '#f87171'; missing.push('참고 영상 주소'); }
+        if (!intent && intEl) { intEl.style.borderColor = '#f87171'; missing.push('가져오는 의도'); }
+        setDrawerStatus('warn', '⚠️ ' + missing.join('와 ') + ' 칸을 채워 주세요(빨간 테두리 칸).');
+        const first = !source ? srcEl : intEl;
+        if (first) first.focus();
         return;
       }
       drawerAddBtn.disabled = true;
-      if (stEl) stEl.textContent = '장면 그림 추출 및 원본 정리 중...';
+      const btnLabel = drawerAddBtn.textContent;
+      drawerAddBtn.textContent = '넣는 중…';
+      setDrawerStatus('busy', '⏳ 영상을 받아 장면 그림을 뽑는 중입니다(쇼츠 20초쯤, 긴 영상은 몇 분). 이 화면을 닫지 마세요.');
       try {
         const res = await fetch('/api/design-drawer/add', {
           method: 'POST',
@@ -3524,9 +3540,13 @@ function bindMarketDemandEvents() {
         if (intEl) intEl.value = '';
         if (titEl) titEl.value = '';
         renderCurrentTab();
+        const it = data.item || {};
+        const sceneCount = Array.isArray(it.scenes) ? it.scenes.length : 0;
+        setDrawerStatus('ok', '✅ 서랍에 넣었습니다: ' + (it.title || it.id || '') + ' · 장면 ' + sceneCount + '개 · ' + ((it.categories || []).join(', ') || '기타') + ' (아래 목록 맨 앞)');
       } catch (err) {
-        if (stEl) stEl.textContent = '오류: ' + err.message;
+        setDrawerStatus('error', '❌ 넣지 못했습니다: ' + err.message);
         drawerAddBtn.disabled = false;
+        drawerAddBtn.textContent = btnLabel;
       }
     };
   }

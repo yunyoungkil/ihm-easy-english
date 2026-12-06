@@ -859,6 +859,54 @@
           "at": "2026-12-06T15:55:35+09:00"
         }
       ]
+    },
+    {
+      "id": "test-20261206-7",
+      "kind": "test",
+      "title": "고정 댓글 '올림'만 기록하고 '고정 1번 누르기'를 알리는지 실전 확인",
+      "detail": "12/06 커밋 44d3e227(고정 댓글 1묶음). 시험만 통과. 다음 공개 영상의 사후 마무리 때 data/youtube/after-publish-done.json에 ':posted'가 남고(':pinned' 아님), 브리핑에 '그 댓글 고정 1번 누른 뒤 등록함'이 뜨는지, 대시보드 '등록함'을 누르면 ':pinned'가 생기는지 본다.",
+      "stageIds": [
+        "Y5"
+      ],
+      "createdAt": "2026-12-06T17:56:28+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "다음 공개 영상(12/07 EP36) 사후 마무리 때 확인합니다. 시험 파일로는 확인했지만 실제 유튜브 댓글로는 아직 돌리지 않았습니다.",
+          "by": "AI",
+          "at": "2026-12-06T17:56:28+09:00"
+        }
+      ]
+    },
+    {
+      "id": "test-20261206-8",
+      "kind": "test",
+      "title": "경쟁 영상 보고서 목록에서 새 계산 배수가 옛 계산(570배 등)보다 위에 보이는지 화면 확인",
+      "detail": "12/06 커밋 9984c3b0(옛 계산 배수 1묶음). 정렬 시험만 통과, 대시보드 경쟁 영상 보고서 목록을 브라우저로 열어 보지는 않았음.",
+      "stageIds": [
+        "Y1"
+      ],
+      "createdAt": "2026-12-06T17:56:29+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "대시보드 화면을 브라우저로 열어 첫 줄들이 새 계산인지 보면 바로 닫을 수 있습니다(5분 안팎).",
+          "by": "AI",
+          "at": "2026-12-06T17:56:29+09:00"
+        }
+      ]
     }
   ],
   "todoComments": {
@@ -1113,6 +1161,20 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": ""
+    },
+    {
+      "id": "time-20261206-16",
+      "task": "PC 맥락 잇기 ④⑤ 한 일 기록·PC마다 할 일",
+      "estimateMin": [
+        10,
+        30
+      ],
+      "startedAt": "2026-12-06T17:52:09+09:00",
+      "endedAt": null,
+      "actualMin": null,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5"
     }
   ]
 }

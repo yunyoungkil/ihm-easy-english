@@ -631,7 +631,7 @@
       "status": "open",
       "doneAt": null,
       "evidence": null,
-      "route": "now",
+      "route": "discussion",
       "comments": [
         {
           "text": "조사탭은 오늘 쌓은 기록(PC 공유 파일)을, 정산은 REVIEW.md의 '실제 (공개 7일' 절 유무를 보고 판정하게 고치면 됨. 영상 일 뒤 짬날 때 20분 안팎(짐작).",
@@ -643,7 +643,8 @@
           "by": "AI",
           "at": "2026-12-06T14:11:39+09:00"
         }
-      ]
+      ],
+      "movedTo": "2026-12-06-plan-pc-context-relay"
     },
     {
       "id": "bug-20261206-6",
@@ -660,14 +661,15 @@
       "status": "open",
       "doneAt": null,
       "evidence": null,
-      "route": "now",
+      "route": "discussion",
       "comments": [
         {
           "text": "대표님이 지도에서 글을 쓰면 서버가 그 파일만 바로 커밋·올리게 하거나, 적어도 시작 훅이 '안 올린 대표님 글 있음'을 먼저 알리게. 30~60분 짐작.",
           "by": "AI",
           "at": "2026-12-06T14:21:26+09:00"
         }
-      ]
+      ],
+      "movedTo": "2026-12-06-plan-pc-context-relay"
     },
     {
       "id": "bug-20261206-7",
@@ -684,14 +686,15 @@
       "status": "open",
       "doneAt": null,
       "evidence": null,
-      "route": "now",
+      "route": "discussion",
       "comments": [
         {
           "text": "받기 끝에(또는 시작 훅에서) 지도를 한 번 다시 그리게. 10~20분 짐작.",
           "by": "AI",
           "at": "2026-12-06T14:21:27+09:00"
         }
-      ]
+      ],
+      "movedTo": "2026-12-06-plan-pc-context-relay"
     }
   ],
   "todoComments": {
@@ -786,6 +789,22 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": "보조 구현 9분 + 대조·실서버 확인"
+    },
+    {
+      "id": "time-20261206-6",
+      "task": "PC 사이 작업 맥락 잇기 세부 플랜 짜서 논의 과정에 올리기",
+      "estimateMin": [
+        20,
+        45
+      ],
+      "startedAt": "2026-12-06T14:30:32+09:00",
+      "endedAt": "2026-12-06T14:33:14+09:00",
+      "actualMin": 3,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
     }
   ]
 }

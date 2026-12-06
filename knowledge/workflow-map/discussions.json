@@ -5572,27 +5572,27 @@
     "linkItems": [
       {
         "id": "relay-map-refresh",
-        "label": "① 받은 뒤 지도 다시 그리기·대화마다 대시보드 켜기"
+        "label": "🔄 ① 받은 뒤 지도 다시 그리기·대화마다 대시보드 켜기"
       },
       {
         "id": "relay-briefing-follows-map",
-        "label": "② 브리핑은 지도 판정을 따른다(조사탭·정산)"
+        "label": "🔄 ② 브리핑은 지도 판정을 따른다(조사탭·정산)"
       },
       {
         "id": "relay-owner-push",
-        "label": "③ 대표님 글 바로 올리기"
+        "label": "⬜ ③ 대표님 글 바로 올리기"
       },
       {
         "id": "relay-activity-log",
-        "label": "④ 한 일 기록(PC·시각·단계) → 지도·브리핑"
+        "label": "⬜ ④ 한 일 기록(PC·시각·단계) → 지도·브리핑"
       },
       {
         "id": "relay-per-pc",
-        "label": "⑤ PC마다 할 일 넘겨주기"
+        "label": "⬜ ⑤ PC마다 할 일 넘겨주기"
       },
       {
         "id": "relay-verify-gate",
-        "label": "⑥ 반영 완료 전에 실전 확인 또는 시험 메모 필수"
+        "label": "🔄 ⑥ 반영 완료 전에 실전 확인 또는 시험 메모 필수"
       }
     ],
     "suggestedLinks": [

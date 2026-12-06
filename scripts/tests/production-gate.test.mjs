@@ -118,6 +118,28 @@ test('새 비교 시트는 4판이어야 한다: 판 번호를 빼거나 낮추�
   } finally { rmSync(w.root, {recursive: true, force: true}); }
 });
 
+test('AI 티 71규칙(안전선 L16): 실제 검사기를 돌려 코드 블록 안 나레이션의 AI 티 문장은 막고, 사람 말투 나레이션은 통과시킨다 [2026-12-06 bug-20261206-9: 파일 통째로 넘겨 나레이션을 안 읽었다]', () => {
+  const aiTells = '결론적으로, 영어 듣기는 매우 중요합니다. 다양한 방법을 통해 효과적으로 실력을 향상시킬 수 있습니다. 이를 통해 여러분은 새로운 여정을 시작하게 될 것입니다.';
+  const human = '커피 주문할 때 점원이 뭐라고 했는지 못 알아들은 적 있으시죠. 그 말, 사실 아는 단어였습니다. 소리가 붙어서 안 들렸을 뿐이에요.';
+  const run = (narration) => {
+    const w = makeTempWorkspace({
+      files: {'FACT-CHECK.md': LONG_FACT_CHECK, 'SCRIPT.md': `# 대본\n\n## 여는 장\n\n\`\`\`text\n${narration}\n\`\`\`\n`},
+      sheet: makeValidSheet({status: 'approved'}),
+    });
+    try {
+      return checkVoiceGate({projectDir: w.projectDir, sheetsRoot: w.sheetsDir, imageExists: () => true, preV4Sheets: PRE_V4_FIXTURE});
+    } finally { rmSync(w.root, {recursive: true, force: true}); }
+  };
+  const bad = run(aiTells);
+  const slopBlock = bad.blockers.find((b) => b.includes('외부 AI 말투 검사(slop-rewrite) 실패'));
+  assert.ok(slopBlock, `AI 티 나레이션이 71규칙 검사에서 막혀야 한다 — 받은 차단: ${bad.blockers.join('; ') || '(없음)'}`);
+  assert.match(slopBlock, /AT-07/, '요약 마무리(결론적으로) 규칙으로 막힌다');
+
+  const good = run(human);
+  assert.equal(good.blockers.filter((b) => b.includes('slop-rewrite')).length, 0, good.blockers.join('; '));
+  assert.ok(good.notes.some((n) => n.includes('71규칙) 통과') && n.includes('나레이션 1덩어리')), `통과 기록: ${good.notes.join('; ')}`);
+});
+
 test('renderTransformSheetPage: 차단 항목과 참고 경고를 분리하고 승인 버튼 잠금 상태를 표시한다', () => {
   const s = makeValidSheet();
   const lockedHtml = renderTransformSheetPage(s, null, [], {blockers: ['금지어 발견'], warnings: ['컷 간격 일정']});

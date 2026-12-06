@@ -49,6 +49,7 @@
 - `tech.d40m.com`은 **유튜브 채널과 같은 애드센스 계정**을 쓴다.
 - 따라서 어떤 사유로든(`점검 실패 3회 연속` 또는 `경고 감지`) `data/blog/tech-paused.json`의 `paused`가 `true`가 된 뒤에는, **반드시 사용자의 명시적 승인을 받은 뒤에만** `paused`를 `false`로 바꾸고 다시 켠다.
 - AI나 자동화 스크립트가 임의로 멈춤 상태를 해제하지 않는다.
+- **다시 켜는 길은 하나뿐이다 (2026-12-06, 안전선 L02)**: 대표님이 대화에서 말로 승인하면 `npm run blog-resume -- --said="대표님이 한 말 그대로"`. 멈출 때마다 `data/blog/tech-pause-log.json`에 한 줄이 쌓이고, 다시 켤 때 그 마지막 멈춤을 가리키는 승인 도장(`approval`)이 `tech-paused.json`에 남는다. 파일을 손으로 `paused: false`로 바꾸면 도장이 없어 글 올리기·상태판·지도가 계속 멈춘 것으로 본다(`scripts/blog/blog-store.mjs`의 `unapprovedResume`, 시험 `blog-tech-run.test.mjs` 1-2).
 
 ---
 

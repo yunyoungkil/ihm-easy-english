@@ -7,7 +7,9 @@ const FILES = {
   posts: 'tech-posts.json',
   runs: 'tech-runs.json',
   pause: 'tech-paused.json',
+  pauseLog: 'tech-pause-log.json',
 };
+export const PAUSE_LOG_MAX = 50; // allow-literal: 멈춤 기록은 최근 50번만
 
 const WEEKDAYS = {Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6};
 
@@ -79,12 +81,59 @@ export async function appendRun(dir, record) {
   await writeJson(dir, FILES.runs, runs);
 }
 
+/**
+ * 멈춤 해제 보호(안전선 L02, 2026-12-06). 블로그는 유튜브와 같은 애드센스 계정이라 멈춤은 대표님이 말로 승인할 때만 푼다.
+ * 멈출 때마다 멈춤 기록(tech-pause-log.json)에 한 줄을 남기고, 다시 켤 때는 그 마지막 멈춤을 가리키는 대표님 승인 도장
+ * (approval.said · approval.pauseSince = 마지막 멈춤 시각)을 멈춤 파일에 적는다. 멈춤 파일을 손으로 paused:false로 바꿔
+ * 도장이 없으면 여기서 "멈춤"으로 되돌려 읽는다 → 글 올리기·상태판·지도가 모두 멈춘 것으로 본다.
+ * 반환: 문제 없으면 null, 승인 없이 풀렸으면 {since, reason}
+ */
+export function unapprovedResume(pause, log) {
+  if (pause?.paused) return null;
+  const last = Array.isArray(log) ? log.at(-1) : null;
+  if (!last?.at) return null; // 멈춘 적이 없다(멈춤 기록을 남기기 전 옛 멈춤은 그때 승인으로 본다)
+  const ap = pause?.approval;
+  if (ap && String(ap.said || '').trim() && ap.pauseSince === last.at) return null;
+  return {
+    since: last.at,
+    reason: `멈춤(${String(last.at).slice(0, 10)} · ${last.reason || '이유 미기록'})을 대표님 승인 없이 풀어서 멈춘 것으로 봅니다 — 대표님이 말로 승인하면 npm run blog-resume -- --said="대표님이 한 말"로만 다시 켭니다`,
+  };
+}
+
+/** 멈춤 파일 + 멈춤 기록 → 실제로 따를 멈춤 상태(승인 없이 풀렸으면 멈춤) */
+export function effectivePause(pause, log) {
+  const bad = unapprovedResume(pause, log);
+  return bad ? {...(pause || {}), paused: true, since: bad.since, reason: bad.reason, unapprovedResume: true} : (pause || {paused: false});
+}
+
 export async function readPause(dir) {
-  return readJson(dir, FILES.pause, {paused: false});
+  const pause = await readJson(dir, FILES.pause, {paused: false});
+  return effectivePause(pause, await readJson(dir, FILES.pauseLog, []));
 }
 
 export async function writePause(dir, reason, now) {
-  await writeJson(dir, FILES.pause, {paused: true, since: now.toISOString(), reason});
+  const at = now.toISOString();
+  await writeJson(dir, FILES.pause, {paused: true, since: at, reason});
+  const log = await readJson(dir, FILES.pauseLog, []);
+  await writeJson(dir, FILES.pauseLog, [...(Array.isArray(log) ? log : []), {at, reason}].slice(-PAUSE_LOG_MAX));
+}
+
+/** 대표님이 말로 승인했을 때만 다시 켠다. said = 대표님이 한 말 그대로. 마지막 멈춤을 가리키는 도장을 남긴다. */
+export async function resumePause(dir, said, now) {
+  const text = String(said || '').trim();
+  if (!text) throw new Error('대표님이 한 말(--said)이 없으면 다시 켜지 않습니다.');
+  const log = await readJson(dir, FILES.pauseLog, []);
+  const last = Array.isArray(log) ? log.at(-1) : null;
+  const cur = await readJson(dir, FILES.pause, {paused: false});
+  const at = now.toISOString();
+  const next = {
+    paused: false,
+    resumedAt: at,
+    resumedReason: text,
+    approval: {by: '대표님', said: text, at, pauseSince: last?.at || cur.since || null, pausedReason: last?.reason || cur.reason || null},
+  };
+  await writeJson(dir, FILES.pause, next);
+  return next;
 }
 
 /** 블로그 주 검색어를 공백·대소문자 무시 형태로 정규화한다. */

@@ -994,6 +994,11 @@
             "text": "✅ D-2 끝(12/06 18:5x · UA9AKL2). 새벽마다 지도를 그린 뒤 23단계 불 색깔을 이력 파일에 한 줄씩 쌓습니다(최근 30번, 루프 담당 PC만). 오늘 첫 줄을 실제 지도로 쌓음(모두 정상). D-1의 슬로건 한 마디·원칙 ③은 오늘 확정한 새 슬로건·5대 원칙에 이미 들어갔고, 수리 기록 규칙은 D-3에서 수리 기록 파일과 함께 넣습니다(규칙만 먼저 적으면 지킬 자리가 없어서). 다음 묶음은 D-0(12/07 새벽 뒤) 확인 뒤 D-3.",
             "by": "AI",
             "at": "2026-12-06T18:55:00+09:00"
+          },
+          {
+            "text": "12/06 밤: 안전선 빈틈 6→4. ② 블로그 멈춤 해제는 대표님 말 도장으로만(npm run blog-resume), ⑯ 71규칙 실제 차단 시험 + 관문이 나레이션을 안 읽던 구멍(bug-20261206-9) 고침. 남은 빈틈 4: 영상 길이 표기·쇼츠 띠 실제 화면·블로그 글말 진단·커뮤니티 AI 티. 기록 2026-12-06-chat-safety-gaps-l02-l16.",
+            "by": "AI",
+            "at": "2026-12-06T19:27:48+09:00"
           }
         ]
       }
@@ -6062,6 +6067,129 @@
       {
         "itemId": "memo-filter",
         "stageId": "S_REVIEW"
+      }
+    ],
+    "comments": {}
+  },
+  {
+    "id": "2026-12-06-chat-safety-gaps-l02-l16",
+    "date": "2026-12-06",
+    "status": "applied",
+    "source": "chat",
+    "title": "대화 결정: 안전선 빈틈 2개를 코드로 막는다 — ② 블로그 멈춤은 대표님 말 도장으로만 풀고, ⑯ AI 티 71규칙은 실제 검사기로 막히는지 시험한다",
+    "summary": "대표님이 오늘 아침 순서(안전선 빈틈 L02·L16)를 그대로 진행하라고 했다. ⑯ 시험을 만들다 음성 관문의 71규칙 검사가 실제 나레이션을 한 번도 안 읽던 구멍(bug-20261206-9)을 찾아 같이 고쳤다.",
+    "why": "블로그는 유튜브와 같은 애드센스 계정이라 멈춤을 승인 없이 풀면 계정이 위험하다. 71규칙은 고정 안전선인데 관문 시험이 모두 검사기를 끄고 돌아 실제로 막는지 아무도 몰랐다.",
+    "currentAndGaps": [
+      "전: 멈춤 파일을 손으로 paused:false로 바꾸면 그대로 글이 올라갔다(문서 약속뿐).",
+      "전: 음성 관문이 SCRIPT.md를 통째로 검사기에 넘겼는데 검사기는 코드 블록을 건너뛰고, 나레이션은 text 코드 블록 안에 있어서 AI 티 문장도 통과했다."
+    ],
+    "proposal": [
+      "멈출 때마다 data/blog/tech-pause-log.json에 한 줄. 다시 켤 때는 npm run blog-resume -- --said=\"대표님이 한 말\"로 마지막 멈춤을 가리키는 도장. 도장 없으면 글 올리기·상태판·지도가 멈춤으로 읽는다.",
+      "음성 관문은 나레이션만 뽑아 임시 파일로 검사기에 넘긴다. 실제 검사기로 AI 티 문장은 막히고 사람 말투는 통과하는지 시험."
+    ],
+    "tradeoffs": [
+      "멈춤 기록을 남기기 전(12/04 이전)의 옛 멈춤은 그때 승인으로 본다.",
+      "파일 두 개(멈춤·멈춤 기록)를 모두 손으로 지우면 못 막는다. 사고로 푸는 것을 막는 장치다.",
+      "지난 영상 18편 나레이션을 새 검사로 돌려 모두 통과(진행 중 EP38·EP39 포함) — 제작이 갑자기 막히지 않는다."
+    ],
+    "relatedFiles": [
+      {
+        "path": "scripts/blog/blog-store.mjs",
+        "label": "블로그 멈춤 저장"
+      },
+      {
+        "path": "scripts/blog/blog-resume.mjs",
+        "label": "다시 켜기 명령"
+      },
+      {
+        "path": "scripts/production-gate.mjs",
+        "label": "음성 관문"
+      },
+      {
+        "path": "knowledge/workflow-map/charter.json",
+        "label": "지키는 것 대장"
+      }
+    ],
+    "appliedItems": {
+      "blog-pause-resume-stamp": {
+        "state": "active",
+        "note": "② 블로그 멈춤 해제는 대표님 말 도장으로만",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/blog-tech-run.test.mjs",
+              "has": "안전선 L02: 멈춤 파일을 손으로 paused:false로 바꿔도"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/blog/blog-store.mjs",
+            "has": "export function unapprovedResume"
+          },
+          {
+            "path": "scripts/blog/blog-status.mjs",
+            "has": "effectivePause("
+          },
+          {
+            "path": "scripts/workflow-map.mjs",
+            "has": "effectivePause(readJsonSafe"
+          },
+          {
+            "path": "package.json",
+            "has": "\"blog-resume\""
+          },
+          {
+            "path": "knowledge/playbooks/blog-operations.md",
+            "has": "npm run blog-resume"
+          }
+        ],
+        "verify": {
+          "evidence": "12/06 시험: 멈춘 뒤 손으로 풀면 글쓰기 0회·발행 0회, 다른 멈춤 도장 거부, 말 없이 blog-resume은 1로 끝나고 멈춤 유지, 말을 적으면 도장이 찍히고 풀림. 실제 data/blog 상태(12/04 승인 재개)는 그대로 풀림으로 읽힘. 블로그 시험 64개 통과."
+        }
+      },
+      "slop-gate-reads-narration": {
+        "state": "active",
+        "note": "⑯ 71규칙이 실제 나레이션을 읽고 막는지 시험",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/production-gate.test.mjs",
+              "has": "AI 티 71규칙(안전선 L16): 실제 검사기를 돌려"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/production-gate.mjs",
+            "has": "나레이션만 뽑아 임시 파일로 검사한다"
+          }
+        ],
+        "verify": {
+          "evidence": "12/06: 고친 코드에서 시험 통과(AI 티 문장은 AT-07로 막힘, 사람 말투 통과). 고치기 전 코드로 돌리면 같은 시험이 \"받은 차단: (없음)\"으로 실패. EP26~EP39 나레이션 18편 실제 검사기로 모두 통과."
+        }
+      }
+    },
+    "linkItems": [
+      {
+        "id": "blog-pause-resume-stamp",
+        "label": "✅ 블로그 멈춤 해제는 대표님 말 도장으로만"
+      },
+      {
+        "id": "slop-gate-reads-narration",
+        "label": "✅ AI 티 71규칙이 실제 나레이션을 읽고 막음"
+      }
+    ],
+    "suggestedLinks": [
+      {
+        "itemId": "blog-pause-resume-stamp",
+        "stageId": "B4_REVIEW"
+      },
+      {
+        "itemId": "slop-gate-reads-narration",
+        "stageId": "Y3_REVIEW"
       }
     ],
     "comments": {}

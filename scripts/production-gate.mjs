@@ -5,7 +5,8 @@
 //
 // 1층(불변)만 차단하고 2~3층(창작·연출·반복 참고)은 경고로만 알려 탈템플릿 원칙을 해치지 않는다.
 import {execFileSync} from 'node:child_process';
-import {existsSync, readFileSync, readdirSync} from 'node:fs';
+import {existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
 import {basename, dirname, join, resolve} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {findBannedTerms} from './banned-terms.mjs';
@@ -180,7 +181,12 @@ function walkHtml(dir) {
   return files.filter((f) => existsSync(f));
 }
 
-function runOptionalExternalSlop(scriptPath) {
+/**
+ * AI 티 71규칙 검사기(tools/slop-rewrite)를 돌린다. 막히면 blockers에 이유가 들어간다.
+ * 넘기는 파일은 나레이션만 뽑은 글이어야 한다: 검사기는 코드 블록을 건너뛰는데 SCRIPT.md 나레이션은 ```text 블록 안에 있어서,
+ * 파일 통째로 넘기면 나레이션을 한 번도 읽지 않았다(2026-12-06 bug-20261206-9, 안전선 L16 시험을 만들다 발견).
+ */
+export function runOptionalExternalSlop(scriptPath) {
   if (!existsSync(EXTERNAL_SLOP_SCRIPT)) {
     return {available: false, blockers: ['필수 AI 티 검사기(slop-rewrite)를 찾을 수 없습니다. tools/slop-rewrite 설치를 확인하세요.'], note: ''};
   }
@@ -294,12 +300,20 @@ export function checkVoiceGate({projectDir = null, text = '', sheetsRoot = defau
         else warnings.push(`SCRIPT.md 참고(줄 ${issue.line}): "${issue.match}" — ${issue.note}`);
       }
       if (!skipSlop) {
-        const slop = runOptionalExternalSlop(scriptPath);
-        blockers.push(...slop.blockers);
-        if (slop.note) notes.push(slop.note);
-        const taste = runTasteCheck(scriptPath);
-        warnings.push(...taste.warnings);
-        if (taste.note) notes.push(taste.note);
+        // 나레이션만 뽑아 임시 파일로 검사한다(블록 하나 = 문단 하나). 위 runOptionalExternalSlop 설명 참고.
+        const tmp = mkdtempSync(join(tmpdir(), 'voice-gate-slop-'));
+        const narPath = join(tmp, 'narration.md');
+        try {
+          writeFileSync(narPath, `${lines.map((l) => l.text).join('\n\n')}\n`, 'utf8');
+          const slop = runOptionalExternalSlop(narPath);
+          blockers.push(...slop.blockers);
+          if (slop.note) notes.push(`${slop.note} (나레이션 ${lines.length}덩어리)`);
+          const taste = runTasteCheck(narPath);
+          warnings.push(...taste.warnings);
+          if (taste.note) notes.push(taste.note);
+        } finally {
+          rmSync(tmp, {recursive: true, force: true});
+        }
       }
     }
   }

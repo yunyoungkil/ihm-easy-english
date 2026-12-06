@@ -149,10 +149,17 @@
           {
             "path": "scripts/tests/blog-tech-run.test.mjs",
             "has": "1) 멈춤 상태이면 outcome=paused이고 글쓰기를 부르지 않는다"
+          },
+          {
+            "path": "scripts/tests/blog-tech-run.test.mjs",
+            "has": "안전선 L02: 멈춤 파일을 손으로 paused:false로 바꿔도"
+          },
+          {
+            "path": "scripts/blog/blog-store.mjs",
+            "has": "export function unapprovedResume"
           }
         ],
-        "human": "애드센스·서치 콘솔 경고가 떴는지는 사람(주 1회 AI 화면 점검)이 본다. 멈춤을 푸는 승인은 대표님 말로만 한다.",
-        "gap": "멈춤 해제 보호가 없다: data/blog/tech-paused.json의 paused를 손으로 false로 바꿔도 막는 코드·시험이 없다(문서 약속뿐, blog-operations.md 3절). 멈춤을 켜고(3연속 실패) 멈춘 동안 안 도는 것만 시험이 있다."
+        "human": "애드센스·서치 콘솔 경고가 떴는지는 사람(주 1회 AI 화면 점검)이 본다. 다시 켜기 승인은 대표님 말로만 하고, 코드는 그 말이 도장으로 남았는지만 본다(npm run blog-resume -- --said=...)."
       }
     },
     {
@@ -574,9 +581,12 @@
           {
             "path": "scripts/tests/playbook-guard.test.mjs",
             "has": "AI 티 검사(slop-rewrite)는 저장소 안 tools/slop-rewrite에서 돌리고"
+          },
+          {
+            "path": "scripts/tests/production-gate.test.mjs",
+            "has": "AI 티 71규칙(안전선 L16): 실제 검사기를 돌려"
           }
-        ],
-        "gap": "71규칙으로 실제로 막히는지는 자동 시험이 없다. 음성 관문 시험은 모두 AI 티 검사기를 끄고(skipSlop: true) 돌린다. 검사기는 외부 파이썬 도구(tools/slop-rewrite)라 시험은 그 파일이 저장소에 있는지만 본다. 숫자 입말 차단(고유어)은 시험이 있다."
+        ]
       }
     },
     {

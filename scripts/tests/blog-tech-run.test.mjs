@@ -13,6 +13,7 @@ import {
   readRuns,
   writePause,
 } from '../blog/blog-store.mjs';
+import {main as blogResumeMain} from '../blog/blog-resume.mjs';
 import {DISCLOSURE} from '../blog/check-post.mjs';
 import {
   DEFAULT_PUBLISH_HOUR_KST,
@@ -233,6 +234,39 @@ test('1) 멈춤 상태이면 outcome=paused이고 글쓰기를 부르지 않는�
     assert.equal(calls.publishToBlogger, 0);
     const runs = await readRuns(blogDir);
     assert.equal(runs.at(-1).outcome, 'paused');
+  });
+});
+
+test('1-2) 안전선 L02: 멈춤 파일을 손으로 paused:false로 바꿔도 대표님 승인 도장이 없으면 글을 쓰지 않고, blog-resume에 대표님 말을 적어야 다시 돈다(2026-12-06)', async () => {
+  await withProject(async (projectDir, blogDir) => {
+    await writePause(blogDir, '연속 실패', KST_WED_2AM);
+    await writeFile(path.join(blogDir, 'tech-queue.json'), JSON.stringify([makeTopic()]));
+    // 손으로 푼 경우(도장 없음)
+    await writeFile(path.join(blogDir, 'tech-paused.json'), JSON.stringify({paused: false, resumedReason: '그냥 풀었음'}));
+    const pause = await readPause(blogDir);
+    assert.equal(pause.paused, true, '도장 없이 풀린 멈춤은 멈춤으로 읽는다');
+    assert.match(pause.reason, /대표님 승인 없이/);
+    const {deps, calls} = makeBaseDeps();
+    const res = await runTechOnce({projectDir, now: KST_WED_2AM, deps});
+    assert.equal(res.outcome, 'paused');
+    assert.equal(calls.runWriter, 0);
+    assert.equal(calls.publishToBlogger, 0);
+
+    // 옛 멈춤을 가리키는 도장으로는 새 멈춤을 못 푼다
+    await writeFile(path.join(blogDir, 'tech-paused.json'), JSON.stringify({paused: false, approval: {said: '켜', pauseSince: '2026-01-01T00:00:00.000Z'}}));
+    assert.equal((await readPause(blogDir)).paused, true, '다른 멈춤의 도장은 통하지 않는다');
+
+    // 대표님 말이 없으면 다시 켜지 않는다
+    const logs = [];
+    assert.equal(await blogResumeMain([], {dir: blogDir, now: KST_WED_2AM, log: (m) => logs.push(m)}), 1);
+    assert.equal((await readPause(blogDir)).paused, true);
+
+    // 대표님 말을 적으면 마지막 멈춤을 가리키는 도장이 찍히고 다시 돈다
+    assert.equal(await blogResumeMain(['--said=블로그 다시 켜도 돼'], {dir: blogDir, now: KST_WED_2AM, log: (m) => logs.push(m)}), 0);
+    const resumed = await readPause(blogDir);
+    assert.equal(resumed.paused, false);
+    assert.equal(resumed.approval.said, '블로그 다시 켜도 돼');
+    assert.equal(resumed.approval.pauseSince, KST_WED_2AM.toISOString());
   });
 });
 

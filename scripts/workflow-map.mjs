@@ -13,6 +13,7 @@ import {existsSync, mkdirSync, readdirSync, readFileSync, statSync, utimesSync, 
 import {basename, dirname, join, relative, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {QUEUE_LOW, SIGNAL_CHECK_DAYS} from './blog/blog-status.mjs';
+import {effectivePause} from './blog/blog-store.mjs';
 import {auditGovernance} from './lint-knowledge.mjs';
 import {COUNTRIES_REFRESH_DAYS} from './audience-countries.mjs';
 import {LIMITS, PILLAR2_FRESH_DAYS, loadLoopHealth, scanCodebaseHygiene} from './loop-health.mjs';
@@ -1744,7 +1745,8 @@ export async function scanWorkflowState(projectDir, {now = new Date()} = {}) {
 
   // 블로그 상태
   const blogDir = join(projectDir, 'data', 'blog');
-  const pause = readJsonSafe(join(blogDir, 'tech-paused.json'), {paused: false});
+  // 승인 없이 풀린 멈춤은 멈춤으로 본다(안전선 L02, blog-store.mjs unapprovedResume)
+  const pause = effectivePause(readJsonSafe(join(blogDir, 'tech-paused.json'), {paused: false}), readJsonSafe(join(blogDir, 'tech-pause-log.json'), []));
   const queue = readJsonSafe(join(blogDir, 'tech-queue.json'), []);
   const signalChecks = readJsonSafe(join(blogDir, 'signal-checks.json'), []);
   const latestSignal = Array.isArray(signalChecks) && signalChecks.length

@@ -2,7 +2,7 @@
 import {existsSync, readdirSync, readFileSync} from 'node:fs';
 import path from 'node:path';
 
-import {findKeywordCannibalization, kstDate} from './blog-store.mjs';
+import {effectivePause, findKeywordCannibalization, kstDate} from './blog-store.mjs';
 import {getPillar1ChannelKeywords} from '../pillar1-keywords.mjs';
 
 export const QUEUE_LOW = 6; // allow-literal: 설계 6-2 2주 분량
@@ -211,7 +211,8 @@ export function loadBlogStatus(projectDir, {since = null, now = new Date()} = {}
   const runs = readJsonSync(paths.runs, []);
   const posts = readJsonSync(paths.posts, []);
   const queue = readJsonSync(paths.queue, []);
-  const pause = readJsonSync(paths.pause, {paused: false});
+  // 승인 없이 풀린 멈춤은 멈춤으로 본다(안전선 L02, blog-store.mjs unapprovedResume)
+  const pause = effectivePause(readJsonSync(paths.pause, {paused: false}), readJsonSync(path.join(blogDir, 'tech-pause-log.json'), []));
   const signalChecks = readJsonSync(paths.signalChecks, []);
   const searchConsole = readJsonSync(paths.searchConsole, null);
   // 수익 숫자는 공개 저장소에 두지 않고 드라이브 공유 폴더에 있다(coupang-reports.mjs OUT_REL).

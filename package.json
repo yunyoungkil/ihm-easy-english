@@ -65,6 +65,7 @@
     "check-terms": "node scripts/check-banned-terms.mjs",
     "check-gate": "node scripts/production-gate.mjs",
     "approve-render": "node scripts/render-approval.mjs",
+    "blog-resume": "node scripts/blog/blog-resume.mjs",
     "check-layout": "node scripts/check-text-layout.mjs",
     "check-narration": "node scripts/check-narration-naturalness.mjs",
     "check-sameness": "node scripts/check-sameness.mjs",

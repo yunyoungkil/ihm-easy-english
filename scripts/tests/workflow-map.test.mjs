@@ -237,6 +237,35 @@ test('머메이드·마크맵·AI 요약 렌더러가 필수 구조와 안전 �
   }
 });
 
+test('지도 화면: 새로 보기·F5·저장 뒤 다시 불러와도 보던 탭·옆 창·쓰던 글을 되살린다(bug-20261207-1)', () => {
+  const viewer = renderViewerHtml(evaluateWorkflowState({
+    now: new Date('2026-12-07T00:00:00Z'),
+    existingPaths: allDeclaredPaths(),
+    loopHealth: {ok: true, problems: []},
+    governance: {ok: true, blocking: [], cleanup: {due: false}},
+  }));
+  // 떠나기 직전에 화면 상태를 저장하고(새로 보기 띠·F5 모두 같은 길), 뜨면 되살린다
+  assert.ok(viewer.includes("window.addEventListener('beforeunload', save);"), '떠나기 직전 저장 누락');
+  for (const token of ['tab: tabBtn', 'flow: flowBtn', 'dfview: dfBtn', 'open: drawer.classList.contains', 'editorKey: editor', 'drafts: drafts']) {
+    assert.ok(viewer.includes(token), `저장할 화면 상태 누락: ${token}`);
+  }
+  assert.ok(viewer.includes('if (st.tab && document.querySelector') && viewer.includes('switchTab(st.tab)'), '탭 되살리기 누락');
+  // 옆 창은 번호가 아니라 바뀌지 않는 열쇠로 기억한다
+  assert.ok(viewer.includes("track('showMemoDetail', (i) => (ideaList()[i] || {}).key || null);"));
+  assert.ok(viewer.includes("track('showWorkMemoDetail', (i) => (workList()[i] || {}).id || null);"));
+  // 닫힌 옆 창 글은 모으지 않고, 자리를 못 찾은 글은 버리지 않고 보여 준다
+  assert.ok(viewer.includes('if (drawerShut && drawer.contains(el)) return;'));
+  assert.ok(viewer.includes("box.id = 'wf-lost-drafts';"));
+  // 저장 버튼으로 다시 불러오는 두 길은 방금 저장한 글을 칸에 되살리지 않는다
+  const reloads = viewer.split('location.reload()').length - 1;
+  const skips = viewer.split('window.wfSkipDrafts = true;').length - 1;
+  assert.equal(reloads, 3, '다시 불러오기 자리 수가 바뀌었으면 쓰던 글 처리도 확인한다');
+  assert.equal(skips, 2, '저장 뒤 다시 불러오기 두 곳에 wfSkipDrafts가 있어야 한다');
+  // 논의 과정은 뜬 직후 최신 논의를 받아 다시 그려도 쓰던 문장 코멘트를 남긴다
+  assert.ok(viewer.includes('if (editorInput && keepDraft && !editorInput.value) editorInput.value = keepDraft;'));
+  assert.ok(viewer.includes("if (savedInput) savedInput.value = '';"), '저장한 코멘트가 칸에 다시 남지 않게');
+});
+
 test('실제 저장소에서 generateWorkflowMaps 실행 후 auditGovernance(wiki:lint)가 통과한다', async () => {
   const result = await generateWorkflowMaps(projectDir, {now: new Date()});
   // 내용이 그대로인 파일은 쓰지 않으므로(2026-12-05) 쓴 것 + 그대로 둔 것이 9종이다.

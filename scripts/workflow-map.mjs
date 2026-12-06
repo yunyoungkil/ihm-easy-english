@@ -4904,6 +4904,8 @@ ${mindmapBody}
           if (!res.ok) { alert(out.error || '저장 실패'); return; }
           cur.comments = out.threads || cur.comments;
           editingIndex = null;
+          const savedInput = document.getElementById('cmt-input');
+          if (savedInput) savedInput.value = ''; // 저장한 글은 다시 그릴 때 칸에 남기지 않는다
           render();
         } catch (err) {
           alert('저장 오류: ' + err.message);
@@ -4936,6 +4938,7 @@ ${mindmapBody}
           });
           const out = await parseJsonResponse(res);
           if (!res.ok) { alert(out.error || '자동 반영 실패'); return; }
+          window.wfSkipDrafts = true; // 저장한 글이 칸에 다시 들어가지 않게(화면 위치만 되살림)
           location.reload();
         } catch (err) {
           alert('자동 반영 오류: ' + err.message);
@@ -5048,7 +5051,13 @@ ${mindmapBody}
       // 반영 완료 논의는 접어서 작게(2026-12-05 사용자). 최근 7일 결정 등에서 그 논의를 열면 펼쳐져 다시 보인다.
       let appliedOpen = false;
       let lastOpenedId = null;
+      let lastRenderedDiscId = null;
       const render = () => {
+        // 다시 그려도 같은 논의·같은 문장에 쓰던 코멘트는 남긴다(2026-12-07 bug-20261207-1: 지도가 뜬 직후 최신 논의를 받아 다시 그리면 쓰던 글이 지워졌다).
+        const prevEditor = document.querySelector('.cmt-editor');
+        const prevInput = document.getElementById('cmt-input');
+        const keepDraft = prevEditor && prevInput && prevEditor.dataset.editorKey === editingKey && lastRenderedDiscId === activeId ? prevInput.value : '';
+        lastRenderedDiscId = activeId;
         const pillHtml = (d) => {
           const cmtCnt = Object.keys(d.comments || {}).length;
           const decCnt = Array.isArray(d.decisions) ? d.decisions.length : 0;
@@ -5143,6 +5152,7 @@ ${mindmapBody}
           };
         });
         const editorInput = document.getElementById('cmt-input');
+        if (editorInput && keepDraft && !editorInput.value) editorInput.value = keepDraft;
         if (editorInput) {
           const curTxt = detailEl.querySelector('[data-cmt-key="' + editingKey + '"]')?.dataset?.cmtText || '';
           editorInput.onkeydown = (e) => {
@@ -5772,6 +5782,7 @@ ${mindmapBody}
         const out = await ownerPost(path, payload);
         if (out.error) { msgEl.textContent = out.error; btns.forEach((b) => { b.disabled = false; }); return; }
         try { sessionStorage.setItem('wf-reopen-memo', reopen); } catch (e) { /* 저장소를 못 쓰면 목록은 다시 열지 못하지만 저장은 끝난 것 */ }
+        window.wfSkipDrafts = true; // 저장한 글이 칸에 다시 들어가지 않게(화면 위치만 되살림)
         location.reload();
       };
       const ownerBoxStyle = 'margin:0 0 10px;padding:10px;border:1px dashed #94a3b8;border-radius:8px;background:#f8fafc;';
@@ -6086,6 +6097,105 @@ ${mindmapBody}
         const reopenMemo = sessionStorage.getItem('wf-reopen-memo');
         if (reopenMemo) { sessionStorage.removeItem('wf-reopen-memo'); window.showMemoList(reopenMemo); }
       } catch (e) { /* 저장소를 못 쓰면 목록은 다시 열지 않는다 */ }
+    })();
+    // 다시 불러와도 보던 화면과 쓰던 글을 잃지 않게(2026-12-07 대표님 bug-20261207-1: 새로 보기를 누르면 전부 초기화되고 논의 과정으로 넘어감).
+    // 페이지를 떠나기 직전(새로 보기 띠·F5·저장 뒤 다시 불러오기 모두)에 탭·하위 탭·옆 창(마지막으로 연 것)·문장 코멘트 칸·쓰던 글·스크롤을
+    // 세션 저장소에 두고, 새 화면이 뜨면 되살린다. 옆 창은 번호가 아니라 바뀌지 않는 열쇠(아이디어 key·메모 id)로 기억한다(새 메모가 생겨도 엉뚱한 줄이 열리지 않게).
+    // 저장 버튼으로 다시 불러올 때는 방금 저장한 글이 칸에 다시 들어가지 않게 쓰던 글은 빼고(window.wfSkipDrafts) 화면 위치만 되살린다.
+    (function keepViewAcrossReload() {
+      const KEY = 'wf-view-state';
+      const MAX_AGE_MS = 10 * 60 * 1000; // allow-literal: 10분 넘게 지난 화면 상태는 되살리지 않는다(같은 탭에서 한참 뒤 다시 열 때)
+      let lastOpen = null;
+      const track = (name, toKey) => {
+        const fn = window[name];
+        if (typeof fn !== 'function') return;
+        window[name] = function (arg) {
+          lastOpen = {name: name, arg: toKey ? toKey(arg) : arg};
+          return fn.apply(this, arguments);
+        };
+      };
+      const ideaList = () => DATA.ideaMemos || [];
+      const workList = () => (DATA.workMemos && DATA.workMemos.items) || [];
+      track('showTodo'); track('showMemoList'); track('dfShow'); track('openFilePreview');
+      track('showMemoDetail', (i) => (ideaList()[i] || {}).key || null);
+      track('showWorkMemoDetail', (i) => (workList()[i] || {}).id || null);
+      const fields = () => Array.prototype.slice.call(document.querySelectorAll('textarea, input[type="text"]'));
+      const fieldKey = (el) => {
+        if (el.id) return el.id;
+        const box = el.closest('[id]');
+        const list = box ? box.querySelectorAll('textarea, input[type="text"]') : [];
+        return (box ? box.id : 'doc') + '#' + Array.prototype.indexOf.call(list, el);
+      };
+      const save = () => {
+        try {
+          const drafts = {};
+          const drawerShut = !drawer.classList.contains('open'); // 닫힌 옆 창에 남은 글은 이미 버린 글이라 모으지 않는다
+          if (!window.wfSkipDrafts) fields().forEach((el) => { if (drawerShut && drawer.contains(el)) return; if (el.value && el.value.trim()) drafts[fieldKey(el)] = el.value; });
+          const tabBtn = document.querySelector('.tab.active');
+          const flowBtn = document.querySelector('.subbtn[data-flow].active');
+          const dfBtn = document.querySelector('.dfbtn.active');
+          const editor = document.querySelector('.cmt-editor');
+          sessionStorage.setItem(KEY, JSON.stringify({
+            at: Date.now(),
+            tab: tabBtn ? tabBtn.dataset.tab : '',
+            flow: flowBtn ? flowBtn.dataset.flow : '',
+            dfview: dfBtn ? dfBtn.dataset.dfview : '',
+            open: drawer.classList.contains('open') ? lastOpen : null,
+            editorKey: editor ? editor.dataset.editorKey : '',
+            drafts: drafts,
+            scrollY: window.scrollY,
+            drawerScroll: drawerBody.scrollTop,
+          }));
+        } catch (e) { /* 저장소를 못 쓰면 되살리지 못할 뿐 다시 불러오기는 그대로 */ }
+      };
+      window.wfSaveView = save;
+      window.addEventListener('beforeunload', save);
+      let st = null;
+      try { st = JSON.parse(sessionStorage.getItem(KEY) || 'null'); sessionStorage.removeItem(KEY); } catch (e) { st = null; }
+      if (!st || !(Date.now() - st.at < MAX_AGE_MS)) return;
+      if (st.tab && document.querySelector('.tab[data-tab="' + st.tab + '"]')) switchTab(st.tab);
+      if (st.flow && document.querySelector('.subbtn[data-flow="' + st.flow + '"]')) switchFlowSub(st.flow);
+      if (st.dfview) { const b = document.querySelector('.dfbtn[data-dfview="' + st.dfview + '"]'); if (b) b.click(); }
+      // 저장 뒤 메모 목록을 다시 여는 길(wf-reopen-memo)이 이미 옆 창을 열었으면 그쪽을 따른다.
+      if (st.open && st.open.name && !drawer.classList.contains('open')) {
+        let arg = st.open.arg;
+        if (st.open.name === 'showMemoDetail') arg = ideaList().findIndex((m) => m.key === arg);
+        if (st.open.name === 'showWorkMemoDetail') arg = workList().findIndex((w) => w.id === arg);
+        if (typeof window[st.open.name] === 'function' && arg !== -1 && arg != null) {
+          try { window[st.open.name](arg); } catch (e) { /* 되살리지 못한 옆 창은 닫힌 채로 둔다 */ }
+        }
+      }
+      if (st.editorKey) {
+        const b = Array.prototype.find.call(document.querySelectorAll('.cmt-btn[data-cmt-key]'), (x) => x.dataset.cmtKey === st.editorKey);
+        if (b) b.click();
+      }
+      setTimeout(() => {
+        const left = [];
+        Object.keys(st.drafts || {}).forEach((k) => {
+          const el = fields().find((f) => fieldKey(f) === k);
+          if (el && !el.value) el.value = st.drafts[k];
+          else if (!el) left.push(st.drafts[k]);
+        });
+        window.scrollTo(0, st.scrollY || 0);
+        drawerBody.scrollTop = st.drawerScroll || 0;
+        if (!left.length) return;
+        // 자리를 못 찾은 글도 버리지 않는다: 화면 아래에 모아 보여 준다.
+        const box = document.createElement('div');
+        box.id = 'wf-lost-drafts';
+        box.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:9999;max-width:420px;padding:12px;border-radius:10px;background:#fff7ed;border:1px solid #fb923c;box-shadow:0 4px 16px rgba(0,0,0,.25);font-size:14px;color:#111';
+        const head = document.createElement('div');
+        head.textContent = '새로 보기 전에 쓰던 글입니다. 원래 칸을 찾지 못해 여기 둡니다(복사해서 다시 붙여 넣으세요).';
+        const ta = document.createElement('textarea');
+        ta.readOnly = true;
+        ta.style.cssText = 'width:100%;min-height:80px;margin-top:6px';
+        ta.value = left.join(String.fromCharCode(10, 10));
+        const close = document.createElement('button');
+        close.textContent = '닫기';
+        close.style.marginTop = '6px';
+        close.onclick = () => box.remove();
+        box.appendChild(head); box.appendChild(ta); box.appendChild(close);
+        document.body.appendChild(box);
+      }, 400); // allow-literal: 옆 창 파일 미리보기처럼 늦게 그려지는 칸이 생길 때까지 잠깐 기다린다
     })();
     // 열어 둔 화면이 낡지 않게: 2분마다 서버에 지금 지도 지문을 물어 다르면 "새 지도" 띠를 띄운다(2026-12-04 사용자: 발행했는데 지도가 그대로).
     (function watchNewerMap() {

@@ -2,7 +2,7 @@ import {createServer} from 'node:http';
 import {readFile, writeFile, unlink, mkdir, readdir, rename, stat} from 'node:fs/promises';
 import {existsSync, readdirSync, statSync} from 'node:fs';
 import {randomBytes} from 'node:crypto';
-import {dirname, join, relative, resolve} from 'node:path';
+import {basename, dirname, join, relative, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {exec, execFile} from 'node:child_process';
 import {promisify} from 'node:util';
@@ -70,6 +70,7 @@ import { loadCreatorStudy, saveCreatorStudy, loadAllCreatorStudies, collectRevie
 import { answerStudentQuestion, feedbackViewerGuess, feedbackScriptEdit, reviewFullScript, parseFullScriptReview, parseScriptVerdict, stripScriptVerdictLine } from './creator-study-tutor.mjs';
 import { findNarrationTells, extractFixPairs, loadFixPairs, appendFixPairs } from './narration-tells.mjs';
 import { queueOwnerWritePush } from './owner-write-push.mjs';
+import { pinnedDoneKey } from './post-publish-pipeline.mjs';
 import { applyDiscussionComment, applyOwnerBug, applyOwnerComment, applyOwnerIdea, discussionThreadsForView, loadDiscussions, loadWorkMemos, parseIdeaMemo, saveDiscussions, saveWorkMemos } from './work-memo.mjs';
 
 function hubItemToReportShape(item) {
@@ -6436,6 +6437,15 @@ const server = createServer(async (req, res) => {
       const target = notices.find((p) => p.episodeId === episodeId);
       if (!target) return json(res, 404, { error: `고정 댓글 안내가 있는 패키지(${episodeId})를 찾을 수 없습니다.` });
       await dismissCommentNotice(target.pkgDir);
+      // 대표님이 '등록함'을 누르면 고정까지 한 것으로 적는다(2026-12-06: 자동 도구는 올림만 적고 고정은 못 한다).
+      const pinKey = pinnedDoneKey(basename(target.pkgDir));
+      if (pinKey) {
+        const donePath = join(projectDir, 'data', 'youtube', 'after-publish-done.json');
+        let doneMap = {};
+        try { doneMap = JSON.parse(await readFile(donePath, 'utf8')); } catch { doneMap = {}; }
+        doneMap[pinKey] = new Date().toISOString().slice(0, 10);
+        await writeFile(donePath, JSON.stringify(doneMap, null, 2), 'utf8');
+      }
       return json(res, 200, { ok: true });
     }
     if (url.pathname === '/api/schedule/resolve' && req.method === 'POST') {

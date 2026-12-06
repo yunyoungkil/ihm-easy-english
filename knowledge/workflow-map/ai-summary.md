@@ -1,11 +1,43 @@
 <!-- 자동 생성: npm run workflow-map (매일 새벽 1시 루프·저장할 때 다시 만듦). 손으로 고치지 않는다. -->
-# 워크플로우 지도 — AI 진입점 (2026-12-06 15:55 KST)
+# 워크플로우 지도 — AI 진입점 (2026-12-06 16:09 KST)
 
 > 읽는 법(토큰 절약): 전체를 읽지 않는다. ① 아래 "지금 고칠 곳"만 읽는다 → ② 그 단계는 `### Y1`처럼 주소로 찾아 그 절만 읽는다 → ③ 루프 전체를 따라갈 때는 `### 루프 · 유튜브 영상 루프`처럼 루프 이름으로 찾는다 → ④ 데이터 문제는 "데이터 대장"에서 파일 이름으로 찾는다.
 > 여기 적힌 경로로 바로 가서 고치고, 다른 문서를 뒤지지 않는다. 고친 뒤 `npm run workflow-map`으로 이 파일을 다시 만들어 확인한다. 정책·규칙은 각 단계의 "정책·규칙"과 "반영된 결정"에 있다.
 > 작업 단계 23개: 정상 23 · 점검 필요 0 · 대표님 확인 대기 0 · 고장 0 / 데이터 파일 49개 / 매일 루프 25단계(마지막 실행 15시간 전, 실패 0)
 > 결정 반영 확인: 확인됨 87 · ❌ 빠짐 0 · 반영 위치 미기록 0 (결정마다 discussions.json appliedItems.wiredIn = [{path, has}]에 붙은 곳을 적으면 지도가 매번 확인한다)
 > 결정적 검사: 검사 코드 확인 58 · 판단 항목 3 · ❌ 검사 없음 0 (2026-12-04 이후 결정은 항목마다 check = {deterministic: true, by: [{path, has}]} 또는 {deterministic: false, why}. 결정적이면 시험·검사 코드까지 만들어야 반영 완료)
+
+## 지키는 것 (슬로건·원칙·고정 안전선 · 원본 대장 `knowledge/workflow-map/charter.json`)
+
+- 채널 슬로건: 사명은 고정하되 방법은 고정하지 않는다. 여러 명작의 원리·호흡·심리·연출의 맛을 흡수해 우리 강점과 융합하고, AI 템플릿 냄새와 AI 평균값을 완전히 벗어나 매 편 기존 영상을 넘어선다. 그리고 이 모든 과정은 AI가 주도적으로 생각하고, 결과로 배우며, 채널을 성장시킨다.
+- 채널 원칙: 1. 탈템플릿·탈평균 · 2. 사명·안전선 고정 / 방법 비고정 · 3. 결과 학습·본질 집중(시스템 과잉 구축 경계) · 4. 역할 경계(시스템=안전·진실, AI=주도 사고·제작, 사용자=3대 승인 관문에서 안전 확인·취향 반응)
+- 마인드맵 슬로건(초안, 대표님 확인 전): 지도는 보여 주기용 그림이 아니라, 실제 그대로 살아 움직이는 우리 워크플로우의 단 하나의 설계도다. 사람은 한눈에 흐름과 고장을 보고, AI는 문서를 헤매지 않고 지도 한 장으로 원인과 규칙을 찾아 고치며, 모든 결정은 곧바로 루프와 자동 검사로 이어져 스스로 빈틈을 막고, 고친 흔적은 고친 자리에 남아 다음 고장을 더 빨리 고친다.
+- 마인드맵 원칙: 1. 실제 일치 최우선 · 2. 사람은 한눈에, AI는 지도 한 장으로 · 3. 결정·수리 즉시 반영·흔적 검증 · 4. 기계가 가릴 수 있는 건 코드로 · 5. 큰 구조는 논의 먼저, 작은 수정은 바로·항상 최신 유지
+- 고정 안전선 23개: ✅ 검사 코드 20 · 👤 사람 판단 3 · ❌ 검사 빈틈 0 · ⚠️ 일부만 막음 6
+  - ① 공통 · 3060 국내파 고정 — 한국에 사는 3060 보통 성인을 위한 영상·글만 만든다(방향은 대표님만 바꾼다) [Y2, Y3, E2_REVIEW] 👤 사람 판단: 누구를 위한 영상·글인지는 방향과 취향의 문제라 기계가 맞다 틀리다를 가릴 수 없다. 시청자 나라 비율은 숫자로 재서 보여 주지만 그 숫자로 방향을 바꾸지 않는다(바꾸는 사람은 대표님뿐). 영어 블로그 독자 눈 검수가 3060 눈높이를 AI 판단으로 묻는다.
+  - ② 공통 · 구글·애드센스 계정 보호 — 계정이 위험해질 일은 하지 않고, 멈춤을 푸는 것은 대표님이 말로 승인할 때만 한다 [Y4, Y5, B3, B4_REVIEW] ✅ `scripts/tests/youtube-publisher.test.mjs`, `scripts/tests/design-drawer.test.mjs`, `scripts/tests/blog-tech-run.test.mjs` · ⚠️ 일부 빈틈: 멈춤 해제 보호가 없다: data/blog/tech-paused.json의 paused를 손으로 false로 바꿔도 막는 코드·시험이 없다(문서 약속뿐, blog-operations.md 3절). 멈춤을 켜고(3연속 실패) 멈춘 동안 안 도는 것만 시험이 있다. · 👤 애드센스·서치 콘솔 경고가 떴는지는 사람(주 1회 AI 화면 점검)이 본다. 멈춤을 푸는 승인은 대표님 말로만 한다.
+  - ③ 공통 · 경험·일화·댓글 날조 금지 — 하지 않은 경험, 지어낸 지인 대화·해외 일화, 가짜 댓글을 쓰지 않는다 [Y3, Y3_REVIEW, B2_REVIEW] ✅ `scripts/tests/blog-check-post.test.mjs`, `scripts/tests/check-narration-naturalness.test.mjs` · 👤 지어낸 지인 대화·해외 일화·가짜 댓글인지는 실제로 있었던 일인지 알아야 가려진다. 코드는 "써 본 척" 문구와 의심스러운 1인칭 문장만 잡고(영상 쪽은 확인필요 경고만), 나머지는 사실 확인표와 백지 눈 검수에서 사람·AI가 본다.
+  - ④ 공통 · 성과 숫자 진실성 — 성과 숫자는 실제 데이터로 계산한 것만 쓰고, 작은 표본은 가설로 표시한다 [Y3_REVIEW, Y5_REVIEW, Y6, S_REVIEW] ✅ `scripts/tests/commit-guard.test.mjs`, `scripts/tests/real-data-contract.test.mjs`, `scripts/tests/audience-countries.test.mjs` · ⚠️ 일부 빈틈: 제목·썸네일의 길이 표기("30분 듣기" 등)가 실제 영상 길이와 같은지는 코드가 막지 않는다. 업로드 점검은 이 경고를 일부러 끈다(build-upload-package-page.mjs의 ignoreLengthHint, youtube-publisher.mjs가 true로 넘김).
+  - ⑤ 공통 · 공개 뒤 예측 고정 — 영상이 공개된 뒤에는 그 편의 예측 칸을 고치지 않는다 [Y3, Y6, S_REVIEW] ✅ `scripts/tests/deterministic-guards-2026-12-04.test.mjs`, `scripts/tests/deterministic-guards-2026-12-04.test.mjs`
+  - ⑥ 공통 · 저작권 지키기·찍어내기 금지 — 남의 클립은 권리 증빙 없이 쓰지 않고, 같은 틀을 반복해 찍어 내지 않는다 [Y3, Y3_REVIEW] ✅ `scripts/tests/trend-loop-and-clip-rights.test.mjs`, `scripts/tests/check-sameness.test.mjs` · 👤 같은 틀 점검은 숫자만 보여 주고 막지 않는다(종료 코드 0). 매 편 그 소재에만 있는 고유 코너가 있는지, 경쟁 영상의 대본·그림을 베끼지 않았는지는 사람(기획·백지 눈 검수)이 본다.
+  - ⑦ 공통 · 돈 드는 호출은 원화 견적 먼저 — 돈이 드는 호출은 원화 견적을 먼저 알리고 대표님 승인을 받는다 [Y3, Y4, B2] 👤 사람 판단: 승인을 받았는지는 대화 안에서만 오가는 일이라 기계가 알 수 없다. 음성 만들기 도구(generate-tts.mjs)는 견적과 누적 금액을 원화로 찍어 주지만, 승인 없이는 못 부르게 막는 코드나 시험은 없다.
+  - ⑧ 공통 · 비밀·참고자료·큰 파일·위험 명령 차단 — 비밀번호 파일·참고자료·큰 미디어는 저장하지 않고, 전부 담기·강제 푸시 같은 위험 명령을 막는다 [S_REVIEW] ✅ `scripts/tests/deterministic-guards-2026-12-04.test.mjs`, `scripts/tests/deterministic-guards-2026-12-04.test.mjs`, `scripts/tests/deterministic-guards-2026-12-04.test.mjs`
+  - ⑨ 유튜브 · 3대 승인 관문과 지문 — 시트·렌더·업로드는 승인 없이 못 넘고, 승인 뒤 바뀐 제목·썸네일·화면은 승인이 풀린다 [Y3_REVIEW, Y4_REVIEW, Y5_REVIEW] ✅ `scripts/tests/render-approval.test.mjs`, `scripts/tests/render-approval.test.mjs`, `scripts/tests/youtube-publisher.test.mjs` · 👤 업로드 최종 승인(관문 3)은 대표님이 하는 일이다. 코드는 썸네일 승인 지문과 자동 점검만 확인하고, 대표님이 올려도 된다고 말했는지는 알 수 없다.
+  - ⑩ 유튜브 · 사실 확인표 먼저 — 사실 확인표(FACT-CHECK.md)가 채워지기 전에는 음성을 만들지 않는다 [Y3_REVIEW, Y4] ✅ `scripts/tests/production-gate.test.mjs`, `scripts/tests/production-gate.test.mjs` · 👤 코드는 표가 있는지와 100자 이상인지만 본다. 적힌 사실이 맞는지는 사람·AI가 본다.
+  - ⑪ 유튜브 · 학술 전문용어 금지 — 시청자가 보는 곳에 학술 전문용어(조음·유성음 등)를 쓰지 않는다 [Y3_REVIEW, Y4_REVIEW, Y5_REVIEW, B2_REVIEW, E2_REVIEW, C1_REVIEW] ✅ `scripts/tests/banned-terms.test.mjs`, `scripts/tests/youtube-publisher.test.mjs`, `scripts/tests/blog-check-post.test.mjs` · 👤 금지어 목록(banned-terms.mjs)에 없는 새 전문용어는 코드가 못 잡는다. 백지 눈 검수에서 사람·AI가 본다.
+  - ⑫ 유튜브 · 워터마크 0px — 워터마크가 찍히는 출처는 네 변을 같은 비율로 잘라 내고, 네 모서리를 눈으로 확인한다 [Y4, Y4_REVIEW] ✅ `scripts/tests/watermark-crop-and-fallback.test.mjs`, `scripts/tests/watermark-crop-and-fallback.test.mjs` · 👤 자른 뒤 네 모서리 확대 그림으로 워터마크가 0px인지 사람이 눈으로 확인한다. 코드는 자르기까지만 하고 남았는지 판정하지 않는다.
+  - ⑬ 유튜브 · 쇼츠 위 훅·아래 정보 띠 — 쇼츠는 위쪽 0.5초 훅 글자와 아래 정보 띠가 항상 있고 글자는 34px 이상이다 [Y3_REVIEW, Y4_REVIEW] ✅ `scripts/tests/production-gate.test.mjs`, `scripts/tests/transform-sheet.test.mjs` · ⚠️ 일부 빈틈: 렌더된 화면에서 위 훅이 0.5초 안에 위쪽에 보이는지, 아래 정보 띠가 실제로 그려졌는지, 가로 정중앙 대칭인지는 코드가 재지 않는다. 렌더 관문은 34px 미만 글자와 글자가 전혀 없는 빈 화면만 막고, 시트 단계는 훅·아래 띠에 넣을 글이 적혔는지만 본다.
+  - ⑭ 유튜브 · 실제 음성 길이 일치 — 낭독 음성이 컷·장면 길이를 넘지 않는다(실제 음성 파일 길이를 재서 막는다) [Y3_REVIEW, Y4_REVIEW] ✅ `scripts/tests/check-voice-budget.test.mjs`, `scripts/tests/production-gate.test.mjs`, `scripts/tests/transform-sheet.test.mjs`
+  - ⑮ 유튜브 · 롱폼 끝 화면 자리 비우기 — 롱폼 마지막 구간은 유튜브 끝 화면 자리를 비워 둔다(화면 전체 바탕은 허용) [Y4_REVIEW] ✅ `scripts/tests/check-end-screen.test.mjs`, `scripts/tests/production-gate.test.mjs`
+  - ⑯ 유튜브 · AI 티 71규칙·고유어 입말 — 나레이션은 AI 티 71규칙 최소 바닥선을 통과하고, 숫자는 고유어 입말로 쓴다 [Y3_REVIEW, Y4] ✅ `scripts/production-gate.mjs`, `scripts/tests/production-gate.test.mjs`, `scripts/tests/playbook-guard.test.mjs` · ⚠️ 일부 빈틈: 71규칙으로 실제로 막히는지는 자동 시험이 없다. 음성 관문 시험은 모두 AI 티 검사기를 끄고(skipSlop: true) 돌린다. 검사기는 외부 파이썬 도구(tools/slop-rewrite)라 시험은 그 파일이 저장소에 있는지만 본다. 숫자 입말 차단(고유어)은 시험이 있다.
+  - ⑰ 유튜브 · 업로드는 한 길로만 — 자동 업로드는 한 길만 통과하고, AI 표시·기본 재생목록·예약 일정을 확인한다 [Y5_REVIEW, Y5] ✅ `scripts/tests/intent-spec.test.mjs`, `scripts/tests/youtube-publisher.test.mjs`, `scripts/tests/studio-upload.test.mjs`
+  - ⑱ 블로그 · 대가 문구·광고 표시·쿠팡 이미지 금지 — 글 맨 위 대가 문구와 쿠팡 링크 광고 표시를 넣고, 쿠팡 상품 이미지는 쓰지 않는다 [B2_REVIEW, B3] ✅ `scripts/tests/blog-check-post.test.mjs`, `scripts/tests/blog-check-post.test.mjs`, `scripts/tests/blog-write-publish.test.mjs`
+  - ⑲ 블로그 · 공식 출처 1:1 대조 — 글 속 인용문이 공식 출처 페이지에 글자 그대로 있어야만 발행한다 [B2_REVIEW] ✅ `scripts/tests/blog-check-post.test.mjs`, `scripts/tests/blog-check-post.test.mjs`, `scripts/tests/blog-check-post.test.mjs`
+  - ⑳ 블로그 · 주 검색어 중복·위험 주제 차단 — 같은 블로그 안 핵심 검색어 중복(자기 잠식)과 글 속 위험 단계를 막는다 [B1, B2, B2_REVIEW] ✅ `scripts/tests/blog-check-post.test.mjs`, `scripts/tests/blog-check-post.test.mjs`, `scripts/tests/blog-tech-run.test.mjs` · 👤 대기열에 위험한 주제를 넣지 않는 일은 주제를 보충할 때 사람·AI가 판단한다. 코드는 쓰인 글 속의 위험 단계(분해·초기화 등)만 잡는다.
+  - ㉑ 블로그 · 애드센스 보호 — 영상·버튼 근처에 광고를 두지 않고, 광고를 임의로 숨기거나 저단가 광고를 막지 않는다 [B3, B4_REVIEW, E3] 👤 사람 판단: 광고가 영상·버튼 가까이에 붙었는지는 화면을 눈으로 봐야 알 수 있고, 광고 코드를 임의로 숨기거나 저단가 광고를 막지 않는 것은 사람·AI가 지킬 약속이다. 영어 블로그 독자 눈 검수가 광고 거리를 질문으로 묻고(reader-review.mjs) 주 1회 점검이 애드센스 경고를 알리지만, 광고 위치를 재거나 광고 코드를 숨기는 변경을 막는 시험은 없다.
+  - ㉒ 블로그 · AI 티·글말 진단·독자 눈 검수 — 발행 전 AI 티 검사, 번역투·글말 진단, 독자 눈 1회 검수를 거친다 [B2_REVIEW, E2_REVIEW] ✅ `scripts/tests/blog-check-post.test.mjs`, `scripts/tests/blog-reader-review.test.mjs`, `scripts/tests/blog-tech-run.test.mjs` · ⚠️ 일부 빈틈: 글말 진단(번역투·문법·용어 통일, Korean Skills)은 자동 발행 흐름에 아직 안 붙어 있다. blog-operations.md 5절 1항이 "연결은 아직 안 됨"이라고 적어 두었다. 독자 눈 검수 판정은 AI가 한다.
+  - ㉓ 커뮤니티 · 커뮤니티 자동 게시 안전 가드 — 내부 번호·금지어·글자 수·24시간 만료·중복·빈 후보를 막은 뒤에만 자동 예약한다 [C1, C1_REVIEW, C2] ✅ `scripts/tests/post-publish-pipeline.test.mjs`, `scripts/tests/post-publish-pipeline.test.mjs`, `scripts/tests/post-publish-pipeline.test.mjs` · ⚠️ 일부 빈틈: AI 티 검사(slop-rewrite)는 코드가 아니라 예약 마무리 스킬(publish-wrapup)이 AI에게 시키는 단계다. communityPostBlockReason에는 AI 티 검사가 없어서, 통과 표시(approved: true)를 AI가 달 때 실제로 검사했는지 코드가 확인하지 않는다.
+- 자유 영역(고정 금지): 템플릿 고정 금지 · 비율 고정 금지 · 단어 수 고정 금지 · 기법 메뉴판 고정 금지 · 창작은 금지 규칙 나열 대신 정예 예시 3~5개(말하기 결 카드·사례집)로 자유 초안 · 백지 눈 검수 1회로 AI 티를 뺀다
 
 ## 지금 고칠 곳
 
@@ -15,8 +47,13 @@
 ### ⏸️ 대표님 확인 대기 — 대표님께 알린다 (0)
 - 없음
 
-### 🟠 점검·갱신 필요 — AI가 확인한다 (0)
-- 없음
+### 🟠 점검·갱신 필요 — AI가 확인한다 (6)
+- 안전선 ② 구글·애드센스 계정 보호 [AI]: 검사 코드가 일부만 막음 — 멈춤 해제 보호가 없다: data/blog/tech-paused.json의 paused를 손으로 false로 바꿔도 막는 코드·시험이 없다(문서 약속뿐, blog-operations.md 3절). 멈춤을 켜고(3연속 실패) 멈춘 동안 안 도는 것만 시험이 있다. → 고칠 곳 `knowledge/workflow-map/charter.json` · 💬 열쇠 `todo-stale-c2a4e2177f`
+- 안전선 ④ 성과 숫자 진실성 [AI]: 검사 코드가 일부만 막음 — 제목·썸네일의 길이 표기("30분 듣기" 등)가 실제 영상 길이와 같은지는 코드가 막지 않는다. 업로드 점검은 이 경고를 일부러 끈다(build-upload-package-page.mjs의 ignoreLengthHint, youtube-publisher.mjs가 true로 넘김). → 고칠 곳 `knowledge/workflow-map/charter.json` · 💬 열쇠 `todo-stale-b500359d6b`
+- 안전선 ⑬ 쇼츠 위 훅·아래 정보 띠 [AI]: 검사 코드가 일부만 막음 — 렌더된 화면에서 위 훅이 0.5초 안에 위쪽에 보이는지, 아래 정보 띠가 실제로 그려졌는지, 가로 정중앙 대칭인지는 코드가 재지 않는다. 렌더 관문은 34px 미만 글자와 글자가 전혀 없는 빈 화면만 막고, 시트 단계는 훅·아래 띠에 넣을 글이 적혔는지만 본다. → 고칠 곳 `knowledge/workflow-map/charter.json` · 💬 열쇠 `todo-stale-d9cd34d835`
+- 안전선 ⑯ AI 티 71규칙·고유어 입말 [AI]: 검사 코드가 일부만 막음 — 71규칙으로 실제로 막히는지는 자동 시험이 없다. 음성 관문 시험은 모두 AI 티 검사기를 끄고(skipSlop: true) 돌린다. 검사기는 외부 파이썬 도구(tools/slop-rewrite)라 시험은 그 파일이 저장소에 있는지만 본다. 숫자 입말 차단(고유어)은 시험이 있다. → 고칠 곳 `knowledge/workflow-map/charter.json` · 💬 열쇠 `todo-stale-162e592f16`
+- 안전선 ㉒ AI 티·글말 진단·독자 눈 검수 [AI]: 검사 코드가 일부만 막음 — 글말 진단(번역투·문법·용어 통일, Korean Skills)은 자동 발행 흐름에 아직 안 붙어 있다. blog-operations.md 5절 1항이 "연결은 아직 안 됨"이라고 적어 두었다. 독자 눈 검수 판정은 AI가 한다. → 고칠 곳 `knowledge/workflow-map/charter.json` · 💬 열쇠 `todo-stale-3ebb5142c3`
+- 안전선 ㉓ 커뮤니티 자동 게시 안전 가드 [AI]: 검사 코드가 일부만 막음 — AI 티 검사(slop-rewrite)는 코드가 아니라 예약 마무리 스킬(publish-wrapup)이 AI에게 시키는 단계다. communityPostBlockReason에는 AI 티 검사가 없어서, 통과 표시(approved: true)를 AI가 달 때 실제로 검사했는지 코드가 확인하지 않는다. → 고칠 곳 `knowledge/workflow-map/charter.json` · 💬 열쇠 `todo-stale-479be8bc47`
 
 ### 🧹 정리 후보 — AI가 초안을 만들고 대표님이 확인 (8)
 - 🙋 디자인 재료 서랍(대표님이 준 영상의 장면·고른 이유·프레임 단위 프롬프트, 그림은 public/reference/design-drawer)(design-drawer.json) [AI 초안 → 대표님 확인]: 쓰는 곳을 못 찾음(지도·코드·문서 모두) — 연결하거나 지울지 확인 → 고칠 곳 `data/youtube/design-drawer.json` · 💬 열쇠 `todo-cleanup-468f761ecc`
@@ -31,7 +68,7 @@
 ## 열린 메모 (버그·기능·테스트) (19)
 
 > 🐞 버그 5 · ✨ 기능 3 · 🧪 테스트 11 — 끝낼 때는 근거를 적는다(`npm run memo -- done <id> --evidence="..."`)
-- 🐞 버그 · 단계 Y1 · 💬 논의 과정으로(논의로 옮김: 2026-12-05-plan-pinned-comment-truth) · 고정 댓글은 게시만 됐는데 '상단 고정 완료'로 기록됨 (`bug-20261205-3`) · 💬3
+- 🐞 버그 · 단계 Y1 · 💬 논의 과정으로(논의로 옮김: 2026-12-05-plan-pinned-comment-truth) · 고정 댓글은 게시만 됐는데 '상단 고정 완료'로 기록됨 (`bug-20261205-3`) · 💬4
 - 🐞 버그 · 단계 Y1 · 💬 논의 과정으로(논의로 옮김: 2026-12-05-plan-naver-autocomplete-guard) · 네이버 자동완성에 검색어와 상관없는 결과가 저장될 수 있음 (`bug-20261205-5`) · 💬3
 - 🐞 버그 · 단계 S-검수 · ⚡ 바로 처리 · 커밋 전 검사에서 나레이션 비교 시험이 가끔 실패함 (`bug-20261205-6`) · 💬2
 - 🐞 버그 · 단계 Y6 · 💬 논의 과정으로(논의로 옮김: 2026-12-05-plan-episode-ingredient-ledger) · 우리 영상 판정이 두 가지라 서로 엇갈리고, 하나는 영상별 결과가 저장되지 않음 (`bug-20261205-7`) · 💬2
@@ -212,6 +249,7 @@
 - 도구: 기둥 1 · 키워드 창고(`scripts/pillar1-keywords.mjs`), 기둥 2 · 경쟁 허브(`scripts/pillar2-competitor-hub.mjs`), 피치 기록(`scripts/pitch-log.mjs`), 국내 인기 급상승 조사(기획 시작 때 비었거나 14일 지나면 1회 · npm run korean-trends)(`scripts/korean-trends.mjs`)
 - 스킬: 기획 도우미(episode-planning)(`.agents/skills/episode-planning/SKILL.md`)
 - 정책·규칙: 유튜브 운영 지도(`knowledge/youtube-operations.md`), 채널 데이터 현황(`knowledge/channel-data-snapshot.md`)
+- 지키는 안전선: ① 3060 국내파 고정 👤 (맨 위 "지키는 것" 참고)
 - 점검 항목: 기획 전 기출 중복 확인 (21절 최근 소재·단어 표 · 자동 신선도 점검은 22절 삭제로 멈춤, 12/04 실측) / 2서랍 자유 조립(서랍 A 큰 주제 · 서랍 B 구체 소재) + 수확·탐색·휴식 3칸 확인 / 소재 후보 4가지 통과 검증(2초 포장 · 3층 확장 · 첫 15초 즉각 증명 · 과거 실패 대조)
 - 반영된 결정 — 논의 «성과 2축 자동 되먹임 · 경쟁 허브 3중 방어 · 옛 창고·도구 일괄 단일화 (4차 정비)» (2026-12-04, id 2026-12-04-outcome-feedback-and-full-unification):
   - [🟢 가동] ① 성과 2축 4분류 자동 판정 (최근 90일 최고 ±20% 유동선 × 시청 지속) — 공개 7일 완료 23편 창고 기록 · 12/04 시청 지속 연결 수정 후 진짜 효자 4 · 주제는 먹힘(내용 보완) 1 · 부진 6 · 표본 보류 12 · 반영 위치: ✅ scripts/outcome-feedback.mjs, scripts/outcome-feedback.mjs · 검사 코드 ✅ scripts/tests/outcome-feedback.test.mjs
@@ -253,6 +291,7 @@
 - 도구: 비교 시트 생성·검사(`scripts/transform-sheet.mjs`), 사례집 조회(`scripts/packaging-cases.mjs`)
 - 스킬: 기획 도우미(episode-planning)(`.agents/skills/episode-planning/SKILL.md`)
 - 정책·규칙: 비교 시트 지침(`knowledge/playbooks/comparison-sheet-playbook.md`), 대표님 말하기 결 카드(`knowledge/creator-voice-card.md`), 6개 채널 설명 도구(`knowledge/pedagogy-toolbox-2026-11-26.md`), 대본·나레이션 규칙(`knowledge/script-rules.md`), 썸네일 전략(`knowledge/thumbnail-strategy.md`), 클릭 사례 모음(`knowledge/click-references.md`)
+- 지키는 안전선: ① 3060 국내파 고정 👤 · ③ 경험·일화·댓글 날조 금지 ✅ · ⑤ 공개 뒤 예측 고정 ✅ · ⑥ 저작권 지키기·찍어내기 금지 ✅ · ⑦ 돈 드는 호출은 원화 견적 먼저 👤 (맨 위 "지키는 것" 참고)
 - 반영된 결정 — 논의 «성과 2축 자동 되먹임 · 경쟁 허브 3중 방어 · 옛 창고·도구 일괄 단일화 (4차 정비)» (2026-12-04, id 2026-12-04-outcome-feedback-and-full-unification):
   - [🟢 가동] ③ 경쟁 허브 3중 방어 (순위 1칸 하락 · 동반 침체 면제 · 60~90일/5배 복구) — 경쟁 허브 3중 방어(2연속 순위 1칸 하락 · 동반 침체 면제 · 60일/5배 복구) 3개 채널 반영 완료 · 반영 위치: ✅ scripts/outcome-feedback.mjs, scripts/outcome-feedback.mjs · 검사 코드 ✅ scripts/tests/outcome-feedback.test.mjs
 - 반영된 결정 — 논의 «아침 브리핑 알림판 · 4채널 배관 · 새 키워드·경쟁 허브 탭 교체 (3차 정비)» (2026-12-03, id 2026-12-03-workflow-hub-tab-and-4ch-plumbing):
@@ -274,6 +313,7 @@
 - 도구: 금지어·전문용어 검사(`scripts/check-banned-terms.mjs`), 말투 자연스러움 비교(`scripts/check-narration-naturalness.mjs`), 짚은 티·고침 짝 검사(`scripts/narration-tells.mjs`), 소재·단어 중복 검사(`scripts/check-sameness.mjs`), 시트 규칙·사례 편중 검사(`scripts/transform-sheet.mjs`)
 - 스킬: AI 티 검사 71규칙(slop-rewrite)(`.agents/skills/slop-rewrite/SKILL.md`), 백지 눈 1회 검수(blind-review)(`.agents/skills/blind-review/SKILL.md`)
 - 정책·규칙: 비교 시트 지침(`knowledge/playbooks/comparison-sheet-playbook.md`), 대표님 말하기 결 카드(`knowledge/creator-voice-card.md`)
+- 지키는 안전선: ③ 경험·일화·댓글 날조 금지 ✅ · ④ 성과 숫자 진실성 ✅ · ⑥ 저작권 지키기·찍어내기 금지 ✅ · ⑨ 3대 승인 관문과 지문 ✅ · ⑩ 사실 확인표 먼저 ✅ · ⑪ 학술 전문용어 금지 ✅ · ⑬ 쇼츠 위 훅·아래 정보 띠 ✅ · ⑭ 실제 음성 길이 일치 ✅ · ⑯ AI 티 71규칙·고유어 입말 ✅ (맨 위 "지키는 것" 참고)
 - 점검 항목: 사실 확인표를 먼저 썼는지(FACT-CHECK.md) / AI 티 71규칙 (slop-rewrite) 점검 / 금지어·학술 전문용어 차단 / 한국어 말투 자연스러움 비교 / 짚은 티 7기준·대표님 고침 짝 대조 / 기출 소재·단어·사례집 편중 경고 / 백지 눈 7가지 기준 1회 검수 (blind-review) / 트렌드 검토(trendRef) 기록 확인 / 대표님 비교 시트 최종 승인
 - 반영된 결정 — 논의 «💬 대화 결정 · 대화 결정: 승인 절차는 코드가 확인 · 워터마크 가운데 기준 · 끝 화면 자리 · 지도 덮어쓰기 원인 · 옛 도구 검사» (2026-12-04, id 2026-12-04-approval-stamps):
   - [🟢 가동] ② 시트 승인 지문(승인 뒤 제목·썸네일 바뀌면 무효) — 승인 버튼이 고른 제목·썸네일 지문을 남기고 음성 관문·패키지 만들기가 확인 · 반영 위치: ✅ scripts/transform-sheet.mjs, scripts/production-gate.mjs, scripts/package-from-sheet.mjs · 검사 코드 ✅ scripts/tests/render-approval.test.mjs
@@ -290,6 +330,7 @@
 - 도구: 구글 AI 스튜디오 이미지 생성(aistudio)(`scripts/generate-aistudio-image.mjs`), 음성(TTS) 생성(`scripts/generate-aistudio-speech.mjs`), 배경음악 생성(`scripts/generate-aistudio-music.mjs`), 영상 클립 생성(`scripts/generate-aistudio-video.mjs`)
 - 스킬: 기획 도우미 제작 절(episode-planning)(`.agents/skills/episode-planning/SKILL.md`)
 - 정책·규칙: 영상 제작 표준 10단계(`knowledge/VIDEO_WORKFLOW.md`), 영상 연출 기준(HyperFrames)(`knowledge/hyperframes-prompting.md`), 화면 컴포지션 규칙(`knowledge/composition-rules.md`), 제작·글자·음성 규칙(`knowledge/production-rules.md`), 영상 효과 50가지(`knowledge/video-effects-toolbox-2026-11-23.md`), 무료 생성 도구·우선순위(`knowledge/free-generation-tools.md`), 구글 AI 프롬프트 기준(`knowledge/google-ai-studio-prompting.md`)
+- 지키는 안전선: ② 구글·애드센스 계정 보호 ✅ · ⑦ 돈 드는 호출은 원화 견적 먼저 👤 · ⑩ 사실 확인표 먼저 ✅ · ⑫ 워터마크 0px ✅ · ⑯ AI 티 71규칙·고유어 입말 ✅ (맨 위 "지키는 것" 참고)
 - 그 밖의 관련 논의: 2026-12-06 디자인 재료 서랍: 대표님이 본 영상·가진 영상에서 장면을 따 화면 구성·모션·자막·글자 모양을 모아 두고, 성적 장부와 이어 쓴다(논의 중, id 2026-12-06-plan-design-reference-drawer)
 - 루프 위치: 루프 «유튜브 영상 루프» · 앞: Y3-검수 · 다음: Y4-검수
 
@@ -298,6 +339,7 @@
 - 승인·자동: 자동 4종 검사 통과 후 대표님 명시 승인 시에만 렌더
 - 도구: 워터마크 4모서리 확인(`scripts/watermark-crop.mjs`), 화면 글자·여백 검사(`scripts/check-text-layout.mjs`), 음성·컷 싱크 관문(`scripts/production-gate.mjs`), 금지어 검사(`scripts/check-banned-terms.mjs`)
 - 정책·규칙: 영상 제작 표준 9단계(`knowledge/VIDEO_WORKFLOW.md`), 쇼츠 34px·상하 띠 기준(`knowledge/composition-rules.md`), 워터마크 0px·금지어 안전선(`knowledge/youtube-operations.md`)
+- 지키는 안전선: ⑨ 3대 승인 관문과 지문 ✅ · ⑪ 학술 전문용어 금지 ✅ · ⑫ 워터마크 0px ✅ · ⑬ 쇼츠 위 훅·아래 정보 띠 ✅ · ⑭ 실제 음성 길이 일치 ✅ · ⑮ 롱폼 끝 화면 자리 비우기 ✅ (맨 위 "지키는 것" 참고)
 - 점검 항목: AI 이미지·영상 4모서리 워터마크 0px / 쇼츠 상단 0.5초 훅·아래 정보 띠·글자 34px+ / 음성 낭독 길이↔컷 길이 예산 일치 / 금지어·화면 글자 레이아웃 검사 / 영상 구조 검사(hyperframes check) / 대표님 명시 승인 후 최종 렌더
 - 반영된 결정 — 논의 «💬 대화 결정 · 대화 결정: 승인 절차는 코드가 확인 · 워터마크 가운데 기준 · 끝 화면 자리 · 지도 덮어쓰기 원인 · 옛 도구 검사» (2026-12-04, id 2026-12-04-approval-stamps):
   - [🟢 가동] ① 렌더 승인 도장(지문·자동 검사 먼저·바뀌면 무효) — 렌더 승인 도장(render-approval.json) — 렌더 훅이 확인 · 반영 위치: ✅ scripts/production-gate.mjs, package.json, knowledge/VIDEO_WORKFLOW.md · 검사 코드 ✅ scripts/tests/render-approval.test.mjs, scripts/tests/render-approval.test.mjs, scripts/tests/render-approval.test.mjs
@@ -319,6 +361,7 @@
 - 받는 데이터: 비교 시트 저장소(`data/youtube/transform-sheets`)
 - 도구: 시트→패키지+목차 시간 대조(`scripts/package-from-sheet.mjs`), 업로드 패키지 조립(`scripts/build-upload-package.mjs`)
 - 정책·규칙: 업로드 안전선(`knowledge/youtube-operations.md`)
+- 지키는 안전선: ④ 성과 숫자 진실성 ✅ · ⑨ 3대 승인 관문과 지문 ✅ · ⑪ 학술 전문용어 금지 ✅ · ⑰ 업로드는 한 길로만 ✅ (맨 위 "지키는 것" 참고)
 - 점검 항목: 설명란 목차 시간과 실제 영상 시간표 대조(timeline.json) / AI 사용 표시(containsSyntheticMedia: true) 확인 / 형식별 기본 재생목록 연결 확인 / 대표님 최종 업로드 승인
 - 반영된 결정 — 논의 «키워드 조사 → 잡음 제거 → 유튜브·블로그 전체 연결» (2026-12-02, id 2026-12-02-keyword-pool-expansion):
   - [🟡 예정] ④ 검수·7일 수확/휴식 되먹임 + 영어 블로그 검색 성과 유튜브 역제안 — 12/07~12/14 정산·색인 축적 후 자동 되먹임 연결 예정
@@ -333,6 +376,7 @@
 - 도구: 자동 예약 단일 경로(`scripts/youtube-publisher.mjs`), 쇼츠 단건 업로드(`scripts/studio-upload.mjs`), 사후 고정 댓글·연결(`scripts/post-publish-pipeline.mjs`)
 - 스킬: 업로드 뒤 마무리(publish-wrapup)(`.agents/skills/publish-wrapup/SKILL.md`)
 - 정책·규칙: 예약·A/B·AI 표시 규칙(`knowledge/youtube-operations.md`)
+- 지키는 안전선: ② 구글·애드센스 계정 보호 ✅ · ⑰ 업로드는 한 길로만 ✅ (맨 위 "지키는 것" 참고)
 - 반영된 결정 — 논의 «💬 대화 결정 · 대화 결정: 결정은 바로 루프에 붙이고 확인 · 커뮤니티는 승인 없이 자동 작성·예약» (2026-12-04, id 2026-12-04-chat-decisions):
   - [🟢 가동] ③ 커뮤니티 글 승인 없이 자동 작성·자동 예약 — 빈 후보는 AI 할 일로 표시, 예약 마무리 때 자동 작성·예약 · 반영 위치: ✅ .claude/skills/publish-wrapup/SKILL.md, .agents/skills/publish-wrapup/SKILL.md, knowledge/decisions/2026-11-24-community-posts-workflow.md, scripts/post-publish-pipeline.mjs · 검사 코드 ✅ scripts/tests/post-publish-pipeline.test.mjs
 - 반영된 결정 — 논의 «아침 브리핑 알림판 · 4채널 배관 · 새 키워드·경쟁 허브 탭 교체 (3차 정비)» (2026-12-03, id 2026-12-03-workflow-hub-tab-and-4ch-plumbing):
@@ -350,6 +394,7 @@
 - 도구: 7일 성적 판정(`scripts/planning-outcome.mjs`), 비교 시트 정산(`scripts/sheet-outcomes.mjs`), 기준선 갱신(`scripts/baseline.mjs`), 통한 요소 기록(`scripts/success-patterns.mjs`), 성적 장부 만들기(`scripts/episode-ledger.mjs`)
 - 스킬: 성과 정산(performance-settlement)(`.agents/skills/performance-settlement/SKILL.md`)
 - 정책·규칙: 스타일 실험 기록(`knowledge/style-experiments.md`), 규칙 세 층(`knowledge/rule-tiers.md`)
+- 지키는 안전선: ④ 성과 숫자 진실성 ✅ · ⑤ 공개 뒤 예측 고정 ✅ (맨 위 "지키는 것" 참고)
 - 반영된 결정 — 논의 «💬 대화 결정 · 대화 결정: 결정적 검사는 코드로 · 지도 운영 규칙도 같이» (2026-12-04, id 2026-12-04-deterministic-to-code):
   - [🟢 가동] ④ 공개 뒤 예측 수정 막기 — 공개된 편 예측(hypothesis) 수정 커밋 차단 · 반영 위치: ✅ scripts/commit-guard.mjs · 검사 코드 ✅ scripts/tests/deterministic-guards-2026-12-04.test.mjs, scripts/tests/deterministic-guards-2026-12-04.test.mjs
   - [🟢 가동] ⑦ 쇼츠는 형식 칸으로만 — 쇼츠 판정은 형식 칸만, 길이 판정 재발 시험 · 반영 위치: ✅ scripts/tests/deterministic-guards-2026-12-04.test.mjs · 검사 코드 ✅ scripts/tests/deterministic-guards-2026-12-04.test.mjs
@@ -378,6 +423,7 @@
 - 내보내는 데이터: 발행 대기열(`data/blog/tech-queue.json`)
 - 도구: 네이버 월 검색량 조회(`scripts/blog/keyword-volume.mjs`), 옛 검색어 금융·개발 잡음 자동 차단(`scripts/blog/old-sc-queries.mjs`)
 - 정책·규칙: 블로그 운영 지침(`knowledge/playbooks/blog-operations.md`), 블로그 검색 노출 실증 자료집(SEO)(`knowledge/blog-seo-affiliate-research-2026-11-26.md`), 11/28 블로그 벤치마크 요약 (글쓰기 연결)(`data/blog/benchmarks/2026-11-28-summary.md`)
+- 지키는 안전선: ⑳ 주 검색어 중복·위험 주제 차단 ✅ (맨 위 "지키는 것" 참고)
 - 반영된 결정 — 논의 «성과 2축 자동 되먹임 · 경쟁 허브 3중 방어 · 옛 창고·도구 일괄 단일화 (4차 정비)» (2026-12-04, id 2026-12-04-outcome-feedback-and-full-unification):
   - [🟢 가동] ② 키워드 창고 성적 자동 기록 및 효자 집중 수확 모드 전환 — 기둥 1 키워드 창고 성적 자동 누적 가동 · 12/04 수정: EP19는 첫 7일 평균 시청 0%(빈 조회)라 효자 집중 수확에서 빠짐, 현재 수확 대상 0건 · 반영 위치: ✅ scripts/pillar1-keywords.mjs, scripts/outcome-feedback.mjs · 검사 코드 ✅ scripts/tests/outcome-feedback.test.mjs
 - 반영된 결정 — 논의 «아침 브리핑 알림판 · 4채널 배관 · 새 키워드·경쟁 허브 탭 교체 (3차 정비)» (2026-12-03, id 2026-12-03-workflow-hub-tab-and-4ch-plumbing):
@@ -403,6 +449,7 @@
 - 내보내는 데이터: 블로그 초안 보관(`data/blog/drafts`)
 - 도구: 초안 작성(`scripts/blog/write-tech-post.mjs`), 11/28 벤치마크 요약을 글쓰기에 넣기(`scripts/blog/benchmark-summary.mjs`), 기둥 1 · 가전블로그 키워드 연결(`scripts/pillar1-keywords.mjs`), 대표 이미지 생성(`scripts/blog/hero-image.mjs`), 대표 이미지 합성(`scripts/blog/hero-stage.mjs`), 쿠팡 링크·대가 문구(`scripts/blog/coupang-partners.mjs`)
 - 정책·규칙: 블로그 글쓰기 지침(`scripts/blog/prompts/tech-post.md`), 블로그 운영 지침(`knowledge/playbooks/blog-operations.md`), 11/28 1회 수동 조사 22편 요약(자동 갱신·상위 글 자동 수집 없음)(`data/blog/benchmarks/2026-11-28-summary.md`)
+- 지키는 안전선: ⑦ 돈 드는 호출은 원화 견적 먼저 👤 · ⑳ 주 검색어 중복·위험 주제 차단 ✅ (맨 위 "지키는 것" 참고)
 - 점검 항목: 글쓰기 전 0.1초 방화벽(본문 복붙 차단·공식 출처·기발행 중복 주제) 실호출 가동 중 / [12/24 대기] 상위 글 빈틈 벤치마킹 요약 참고
 - 반영된 결정 — 논의 «아침 브리핑 알림판 · 4채널 배관 · 새 키워드·경쟁 허브 탭 교체 (3차 정비)» (2026-12-03, id 2026-12-03-workflow-hub-tab-and-4ch-plumbing):
   - [🟢 가동] ② 4채널 데이터 배관 (3채널 키워드 + 유튜브→영어블로그·커뮤니티 연계) — 기둥 1 3채널(유튜브2·가전2·영어2) 씨앗 채움 + 블로그 연결 + 유튜브→영어블로그·커뮤니티 후보 자동 등록 완료 · 반영 위치: ✅ scripts/pillar1-keywords.mjs, scripts/post-publish-pipeline.mjs
@@ -423,6 +470,7 @@
 - 도구: 금지어·링크·AI 티·출처 검사(`scripts/blog/check-post.mjs`), 독자 눈 검수(`scripts/blog/reader-review.mjs`)
 - 스킬: AI 티 검사 71규칙 참고(slop-rewrite)(`.agents/skills/slop-rewrite/SKILL.md`)
 - 정책·규칙: 블로그 정책·안전선(`knowledge/playbooks/blog-operations.md`)
+- 지키는 안전선: ③ 경험·일화·댓글 날조 금지 ✅ · ⑪ 학술 전문용어 금지 ✅ · ⑱ 대가 문구·광고 표시·쿠팡 이미지 금지 ✅ · ⑲ 공식 출처 1:1 대조 ✅ · ⑳ 주 검색어 중복·위험 주제 차단 ✅ · ㉒ AI 티·글말 진단·독자 눈 검수 ✅ (맨 위 "지키는 것" 참고)
 - 점검 항목: 금지어·대가성 문구·출처 유효성 검사 / 같은 갈래 내부 링크 존재·개수 검사 / AI 티 71규칙 바닥선 검사 / 3연속 실패 시 자동 발행 즉시 멈춤 / 독자 눈 검수 (reader-review)
 - 반영된 결정 — 논의 «키워드 조사 → 잡음 제거 → 유튜브·블로그 전체 연결» (2026-12-02, id 2026-12-02-keyword-pool-expansion):
   - [🟡 예정] ④ 검수·7일 수확/휴식 되먹임 + 영어 블로그 검색 성과 유튜브 역제안 — 12/07~12/14 정산·색인 축적 후 자동 되먹임 연결 예정
@@ -436,6 +484,7 @@
 - 내보내는 데이터: 기존 발행 글 목록(`data/blog/tech-posts.json`), 실행 결과 이력(`data/blog/tech-runs.json`)
 - 도구: 무인 발행 실행기(`scripts/blog/tech-run.mjs`), 블로거 발행(Blogger API)(`scripts/blog/publish-post.mjs`), 이미지 업로드(`scripts/blog/blogger-image-upload.mjs`), 발행 글 설정(`scripts/blog/blogger-post-settings.mjs`)
 - 정책·규칙: 블로그 운영 지침(`knowledge/playbooks/blog-operations.md`)
+- 지키는 안전선: ② 구글·애드센스 계정 보호 ✅ · ⑱ 대가 문구·광고 표시·쿠팡 이미지 금지 ✅ · ㉑ 애드센스 보호 👤 (맨 위 "지키는 것" 참고)
 - 그 밖의 관련 논의: 2026-12-05 결정·정책·규칙이 지도 단계 본문까지 바꾸게 · 마인드맵 슬로건/5대 원칙 · 채널 안전선·정책을 지도 맨 위에 · 수리 근거는 고친 단계에(안건 D)(논의 중, id 2026-12-05-stage-body-follows-decisions) / 2026-12-02 4개 채널 키워드·경쟁 분석 연결하기(반영됨, id 2026-12-02-keyword-competitor-synergy)
 - 루프 위치: 루프 «가전 블로그 무인 루프» · 앞: B2-검수, B4-검수(경고가 나오면 자동 발행 멈춤) · 다음: B4
 
@@ -462,6 +511,7 @@
 - 내보내는 데이터: 3연속 실패 시 멈춤 기록(`data/blog/tech-paused.json`)
 - 도구: 7일 경과·경고 판정(`scripts/blog/blog-status.mjs`), 멈춤 상태 저장(`scripts/blog/blog-store.mjs`)
 - 정책·규칙: 유튜브와 동일 애드센스 보호(`knowledge/playbooks/blog-operations.md`)
+- 지키는 안전선: ② 구글·애드센스 계정 보호 ✅ · ㉑ 애드센스 보호 👤 (맨 위 "지키는 것" 참고)
 - 점검 항목: 구글 서치 콘솔 직접 조치·보안 문제 점검 / 구글 애드센스 정책 센터 위반·제한 점검 / 쿠팡 파트너스 공지·이메일 경고 점검 / 경고 시 즉시 멈춤 (유튜브 동일 애드센스 보호 · 승인 전 재개 금지)
 - 반영된 결정 — 논의 «키워드 조사 → 잡음 제거 → 유튜브·블로그 전체 연결» (2026-12-02, id 2026-12-02-keyword-pool-expansion):
   - [🟡 예정] ④ 검수·7일 수확/휴식 되먹임 + 영어 블로그 검색 성과 유튜브 역제안 — 12/07~12/14 정산·색인 축적 후 자동 되먹임 연결 예정
@@ -519,6 +569,7 @@
 - 도구: 금지어·링크·AI 티·출처 검사(`scripts/blog/check-post.mjs`), 독자 눈 검수(`scripts/blog/reader-review.mjs`)
 - 스킬: AI 티 검사 71규칙 참고(slop-rewrite)(`.agents/skills/slop-rewrite/SKILL.md`)
 - 정책·규칙: 블로그 정책·안전선(`knowledge/playbooks/blog-operations.md`)
+- 지키는 안전선: ① 3060 국내파 고정 👤 · ⑪ 학술 전문용어 금지 ✅ · ㉒ AI 티·글말 진단·독자 눈 검수 ✅ (맨 위 "지키는 것" 참고)
 - 점검 항목: 학술 전문용어·금지어 차단 / AI 티 71규칙 바닥선 검사 / 원본 유튜브 영상 링크·복습 소리 확인 / 독자 눈 검수 (reader-review)
 - 반영된 결정 — 논의 «키워드 조사 → 잡음 제거 → 유튜브·블로그 전체 연결» (2026-12-02, id 2026-12-02-keyword-pool-expansion):
   - [🟡 예정] ④ 검수·7일 수확/휴식 되먹임 + 영어 블로그 검색 성과 유튜브 역제안 — 12/07~12/14 정산·색인 축적 후 자동 되먹임 연결 예정
@@ -532,6 +583,7 @@
 - 내보내는 데이터: 영어 블로그 구글 실측(`data/blog/english-search-console.json`), 영어 블로그 글 목록·자동 후보(`data/blog/english-posts.json`)
 - 도구: 블로거 발행(Blogger API)(`scripts/blog/publish-post.mjs`), 이미지 업로드(`scripts/blog/blogger-image-upload.mjs`), 발행 글 설정(`scripts/blog/blogger-post-settings.mjs`), 영어 블로그 구글 실측 수집(`scripts/blog/search-console.mjs`)
 - 정책·규칙: 블로그 운영 지침(`knowledge/playbooks/blog-operations.md`)
+- 지키는 안전선: ㉑ 애드센스 보호 👤 (맨 위 "지키는 것" 참고)
 - 반영된 결정 — 논의 «전체 데이터 수집 · 거름망 · 4채널 연결 통합 정비» (2026-12-02, id 2026-12-02-data-filter-overhaul):
   - [🟢 가동] ⑥ [4] 옛 검색어 금융 차단 + 4채널(커뮤니티·영어·7일) 되먹임
 - 반영된 결정 — 논의 «키워드 조사 → 잡음 제거 → 유튜브·블로그 전체 연결» (2026-12-02, id 2026-12-02-keyword-pool-expansion):
@@ -548,6 +600,7 @@
 - 받는 데이터: 새 기둥 1 · 키워드·롱테일 실측(`data/keywords/pillar1-keywords.json`), 시청자 댓글 고민(`data/youtube/competitor-hub-v2/audience-needs.json`)
 - 내보내는 데이터: 커뮤니티 독립 보관함(`data/youtube/community-posts.json`)
 - 정책·규칙: 커뮤니티 독립 운영안(`knowledge/decisions/2026-11-24-community-posts-workflow.md`)
+- 지키는 안전선: ㉓ 커뮤니티 자동 게시 안전 가드 ✅ (맨 위 "지키는 것" 참고)
 - 반영된 결정 — 논의 «💬 대화 결정 · 대화 결정: 결정은 바로 루프에 붙이고 확인 · 커뮤니티는 승인 없이 자동 작성·예약» (2026-12-04, id 2026-12-04-chat-decisions):
   - [🟢 가동] ③ 커뮤니티 글 승인 없이 자동 작성·자동 예약 — 빈 후보는 AI 할 일로 표시, 예약 마무리 때 자동 작성·예약 · 반영 위치: ✅ .claude/skills/publish-wrapup/SKILL.md, .agents/skills/publish-wrapup/SKILL.md, knowledge/decisions/2026-11-24-community-posts-workflow.md, scripts/post-publish-pipeline.mjs · 검사 코드 ✅ scripts/tests/post-publish-pipeline.test.mjs
 - 반영된 결정 — 논의 «아침 브리핑 알림판 · 4채널 배관 · 새 키워드·경쟁 허브 탭 교체 (3차 정비)» (2026-12-03, id 2026-12-03-workflow-hub-tab-and-4ch-plumbing):
@@ -570,6 +623,7 @@
 - 내보내는 데이터: 커뮤니티 독립 보관함(`data/youtube/community-posts.json`)
 - 도구: 게시 전 안전 가드 검사(`scripts/post-publish-pipeline.mjs`), 금지어 검사(`scripts/banned-terms.mjs`)
 - 정책·규칙: 커뮤니티 안전 가드(`knowledge/decisions/2026-11-24-community-posts-workflow.md`)
+- 지키는 안전선: ⑪ 학술 전문용어 금지 ✅ · ㉓ 커뮤니티 자동 게시 안전 가드 ✅ (맨 위 "지키는 것" 참고)
 - 점검 항목: 내부 번호(EP) 노출 차단 / 금지어·전문용어 차단 / 형식별 글자 수·이미지 파일 존재 확인 / 24시간 만료·중복 게시 방지 / AI 티 검사(slop-rewrite) 통과 뒤 approved: true
 - 반영된 결정 — 논의 «💬 대화 결정 · 대화 결정: 결정은 바로 루프에 붙이고 확인 · 커뮤니티는 승인 없이 자동 작성·예약» (2026-12-04, id 2026-12-04-chat-decisions):
   - [🟢 가동] ③ 커뮤니티 글 승인 없이 자동 작성·자동 예약 — 빈 후보는 AI 할 일로 표시, 예약 마무리 때 자동 작성·예약 · 반영 위치: ✅ .claude/skills/publish-wrapup/SKILL.md, .agents/skills/publish-wrapup/SKILL.md, knowledge/decisions/2026-11-24-community-posts-workflow.md, scripts/post-publish-pipeline.mjs · 검사 코드 ✅ scripts/tests/post-publish-pipeline.test.mjs
@@ -583,6 +637,7 @@
 - 내보내는 데이터: 커뮤니티 독립 보관함(`data/youtube/community-posts.json`)
 - 도구: 스튜디오 자동 게시(`scripts/post-publish-pipeline.mjs`)
 - 정책·규칙: 4주 시험 정산 기준(`knowledge/decisions/2026-11-24-community-posts-workflow.md`)
+- 지키는 안전선: ㉓ 커뮤니티 자동 게시 안전 가드 ✅ (맨 위 "지키는 것" 참고)
 - 반영된 결정 — 논의 «💬 대화 결정 · 대화 결정: 결정은 바로 루프에 붙이고 확인 · 커뮤니티는 승인 없이 자동 작성·예약» (2026-12-04, id 2026-12-04-chat-decisions):
   - [🟢 가동] ③ 커뮤니티 글 승인 없이 자동 작성·자동 예약 — 빈 후보는 AI 할 일로 표시, 예약 마무리 때 자동 작성·예약 · 반영 위치: ✅ .claude/skills/publish-wrapup/SKILL.md, .agents/skills/publish-wrapup/SKILL.md, knowledge/decisions/2026-11-24-community-posts-workflow.md, scripts/post-publish-pipeline.mjs · 검사 코드 ✅ scripts/tests/post-publish-pipeline.test.mjs
 - 반영된 결정 — 논의 «아침 브리핑 알림판 · 4채널 배관 · 새 키워드·경쟁 허브 탭 교체 (3차 정비)» (2026-12-03, id 2026-12-03-workflow-hub-tab-and-4ch-plumbing):
@@ -606,6 +661,7 @@
 - 도구: 저장 전 안전 검사(`scripts/commit-guard.mjs`), 지식·스킬 거버넌스 검사(`scripts/lint-knowledge.mjs`), 데이터 소비 지도 시험(`scripts/tests/data-consumption-map.test.mjs`), 루프·위생 화재경보기(`scripts/loop-health.mjs`)
 - 스킬: 위키 정리(wiki-maintenance)(`.agents/skills/wiki-maintenance/SKILL.md`)
 - 정책·규칙: 공통 운영 지도 (190줄 상한)(`AGENTS.md`), 지식 전체 목차(`knowledge/index.md`)
+- 지키는 안전선: ④ 성과 숫자 진실성 ✅ · ⑤ 공개 뒤 예측 고정 ✅ · ⑧ 비밀·참고자료·큰 파일·위험 명령 차단 ✅ (맨 위 "지키는 것" 참고)
 - 점검 항목: 공통 규칙 문서 190줄·22KB·실수 정원 10개 상한(AGENTS.md) / 스킬 260줄 이하·두 AI 사본 일치(.agents/.claude) / 지식 문서 깨진 링크·목차에서 빠진 핵심 문서 0건(knowledge) / 가짜 성과 숫자·과장 완료 표현 저장 차단 / 14일 주기 위키 정리 도래 확인 / 큰 구조 변경 전 논의 과정(discussions.json) 먼저 올리고 합의 후 반영 / 반영됨(applied) 논의의 전체 지도 자동 전파 누락 여부 점검
 - 반영된 결정 — 논의 «💬 대화 결정 · 대화 결정: 논의 과정 코멘트도 메모함과 같은 방식(대표님·AI 글이 쌓이고, 답 전엔 고치고, AI가 대화 결론을 먼저 남김)» (2026-12-05, id 2026-12-05-chat-discussion-threads):
   - [🟢 가동] ① 논의 과정 코멘트를 메모함 방식으로 — 논의 코멘트 줄(대표님·AI), 답 전 고치기, AI 먼저 남기기, 답할 것 알림 · 반영 위치: ✅ scripts/work-memo.mjs, scripts/youtube-analytics-server.mjs, scripts/workflow-map.mjs, AGENTS.md · 검사 코드 ✅ scripts/tests/work-memo.test.mjs
@@ -730,24 +786,24 @@
 | 🟢 정상 | 새 경쟁 허브 분석본(`data/youtube/competitor-hub-v2/items`) | 새 경쟁 영상이 들어올 때 · 2시간 전 | 매일 루프 기둥 2 경쟁 채널 수집(pillar2Hub) | 단계 Y3 / 코드 사례집 자동 수집(collect-packaging-cases.mjs), 매일 자동 루프(daily-loop.mjs), hub-pending.mjs, hub-report-view.mjs 외 3 / 문서 playbooks/comparison-sheet-playbook.md, references/01-topic-and-data.md 외 4 | - |
 | 🟢 정상 | 대표님 고친 말 짝(`data/youtube/narration-fix-pairs.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 5일 전 | - | 단계 Y3, Y3_REVIEW / 코드 짚은 티·고침 짝 검사(narration-tells.mjs), 다음 기획 입력 생성(next-episode-input.mjs) / 문서 references/03-script-and-narration.md | 자동 결정 — 대표님이 고친 말 짝(`고치기 전 → 고친 뒤`)을 누적해 다음 편 비교 시트 대본 칸 분홍 형광펜·AI 확인·전체 검수 프롬프트와 기획 출발 문서에 자동 반영한다. |
 | 🟢 정상 | 대표님 발음 과외방(`data/youtube/creator-study`) | 정해 두지 않음(일이 있을 때만 바뀜) · 6일 전 | - | 단계 Y3 / 코드 creator-study-view.mjs, creator-study.mjs, 다음 기획 입력 생성(next-episode-input.mjs), outlier-report-view.mjs 외 1 / 문서 playbooks/comparison-sheet-playbook.md, blind-review/SKILL.md | 기획 입력(자동) — 기존 제작·승인 흐름과 완전 분리된 대표님 개인 발음 학습 기록(시청자 순서 대본 수정·질문·핵심 단어 입모양 과외·시청자 질문 10가지). |
-| 🟢 정상 | 검색 피드 비교 캐시(`data/youtube/thumb-feed-cache.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 14시간 전 | - | 단계 Y3 / 코드 대시보드 서버 켜기(youtube-analytics-server.mjs) | 기획 입력(지시) — 실제 검색 결과 캐시. 썸네일 정할 때 사람이 눈으로 본다. 그대로 둔다 |
-| 🟢 정상 | 고정 댓글 게시 기록(`data/youtube/after-publish-done.json`) | 새 영상이 공개될 때 · 19시간 전 | Y5, 매일 루프 공개 뒤 자동 정리 · 재생목록·고정 댓글·커뮤니티 게시·후보 등록(postPublish) | 단계 Y5 / 코드 growth-check.mjs, growth-rules.mjs / 문서 briefing/01-implementation-spec.md | 운영 — 고정 댓글 등 공개 후 할 일 중복 방지 |
+| 🟢 정상 | 검색 피드 비교 캐시(`data/youtube/thumb-feed-cache.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 15시간 전 | - | 단계 Y3 / 코드 대시보드 서버 켜기(youtube-analytics-server.mjs) | 기획 입력(지시) — 실제 검색 결과 캐시. 썸네일 정할 때 사람이 눈으로 본다. 그대로 둔다 |
+| 🟢 정상 | 고정 댓글 게시 기록(`data/youtube/after-publish-done.json`) | 새 영상이 공개될 때 · 19시간 전 | Y5, 매일 루프 공개 뒤 자동 정리 · 재생목록·고정 댓글·커뮤니티 게시·후보 등록(postPublish) | 단계 Y5 / 코드 growth-check.mjs, growth-rules.mjs, 대시보드 서버 켜기(youtube-analytics-server.mjs) / 문서 briefing/01-implementation-spec.md | 운영 — 고정 댓글 등 공개 후 할 일 중복 방지 |
 | 🟢 정상 | 공개 간격 규칙(`data/youtube/publish-rules.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 30일 전 | - | 단계 Y5 / 코드 growth-check.mjs, 대시보드 서버 켜기(youtube-analytics-server.mjs) / 문서 references/00-unblock-and-weekly.md | 운영 — 공개 간격 점검에 쓰임 |
 | 🟢 정상: 쓰는 곳을 못 찾음(지도·코드·문서 모두) — 연결하거나 지울지 확인 | 성적 장부(영상 한 편 = 한 줄: 재료·7일 결과·판정)(`data/youtube/episode-ledger.json`) | 공개 영상이나 결과·판정이 바뀔 때 · 방금 | Y6, 매일 루프 성적 장부(넣은 재료·7일 결과·판정)(episodeLedger) | 문서 playbooks/comparison-sheet-playbook.md | 없음 — 성적 장부(2026-12-06): 공개한 영상 한 편 = 한 줄로 넣은 재료(비교 시트 8줄·시험 변수·기획 근거)·7일 결과·판정 두 가지·이유(REVIEW 판정 절). 아직 읽어 쓰는 단계가 없다 → 논의 `2026-12-05-plan-e |
 | 🟢 정상 | 공개 첫 7일 조회수(`data/youtube/views-7d.json`) | 공개 7일이 지난 영상이 있을 때 · 39시간 전 | 매일 루프 유튜브 성과 동기화 · 7일 판정(sync) | 단계 Y6 / 코드 형식별 기준선 계산(baseline.mjs), 성적 장부 만들기(episode-ledger.mjs), 다음 기획 입력 생성(next-episode-input.mjs), 7일 성적 판정(planning-outcome.mjs) 외 2 | 자동 결정 — 공개 첫 7일 조회수 판정. 충분히 쓰임 |
-| 🟢 정상 | 발행 대기열(`data/blog/tech-queue.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 42시간 전 | B1 | 단계 B2 / 코드 브리핑 상태 요약(blog-status.mjs), 멈춤 상태 저장(blog-store.mjs), 네이버 월 검색량 실측(keyword-volume.mjs) / 문서 playbooks/blog-operations.md | - |
+| 🟢 정상 | 발행 대기열(`data/blog/tech-queue.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 43시간 전 | B1 | 단계 B2 / 코드 브리핑 상태 요약(blog-status.mjs), 멈춤 상태 저장(blog-store.mjs), 네이버 월 검색량 실측(keyword-volume.mjs) / 문서 playbooks/blog-operations.md | - |
 | 🟢 정상 | 옛 서치 콘솔 검색어(`data/blog/sources`) | 정해 두지 않음(일이 있을 때만 바뀜) · 11일 전 | - | 단계 B1 / 코드 금지어·링크·AI 티·출처 검사(check-post.mjs), 옛 검색어 금융·개발 잡음 자동 차단(old-sc-queries.mjs), 블로거 발행(Blogger API)(publish-post.mjs), 독자 눈 검수(reader-review.mjs) 외 4 / 문서 playbooks/blog-operations.md | - |
 | 🟢 정상 | 구글 색인·노출 실측(`data/blog/search-console.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 46시간 전 | B4 | 단계 B1 / 코드 브리핑 상태 요약(blog-status.mjs), 구글 서치 콘솔 수집 (가전·영어)(search-console.mjs) / 문서 playbooks/blog-operations.md | - |
-| 🟢 정상 | 기존 발행 글 목록(`data/blog/tech-posts.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 42시간 전 | B3 | 단계 B1, B2, B2_REVIEW, B4 / 코드 구글 드라이브 2단 냉장 보관(archive-cold-media.mjs), 브리핑 상태 요약(blog-status.mjs), 멈춤 상태 저장(blog-store.mjs), 구글 서치 콘솔 수집 (가전·영어)(search-console.mjs) / 문서 playbooks/blog-operations.md | - |
+| 🟢 정상 | 기존 발행 글 목록(`data/blog/tech-posts.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 43시간 전 | B3 | 단계 B1, B2, B2_REVIEW, B4 / 코드 구글 드라이브 2단 냉장 보관(archive-cold-media.mjs), 브리핑 상태 요약(blog-status.mjs), 멈춤 상태 저장(blog-store.mjs), 구글 서치 콘솔 수집 (가전·영어)(search-console.mjs) / 문서 playbooks/blog-operations.md | - |
 | 🟢 정상 | 블로그 초안 보관(`data/blog/drafts`) | 정해 두지 않음(일이 있을 때만 바뀜) · 3일 전 | B2 | 단계 B2_REVIEW / 코드 구글 드라이브 2단 냉장 보관(archive-cold-media.mjs), 무인 발행 실행기(tech-run.mjs), 초안 작성(write-tech-post.mjs) | - |
-| 🟢 정상 | 3연속 실패 시 멈춤 기록(`data/blog/tech-paused.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 42시간 전 | B2_REVIEW, B4_REVIEW | 단계 B3 / 코드 브리핑 상태 요약(blog-status.mjs), 멈춤 상태 저장(blog-store.mjs) / 문서 playbooks/blog-operations.md | - |
-| 🟢 정상 | 실행 결과 이력(`data/blog/tech-runs.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 42시간 전 | B3 | 단계 B4_REVIEW / 코드 브리핑 상태 요약(blog-status.mjs), 멈춤 상태 저장(blog-store.mjs) | - |
+| 🟢 정상 | 3연속 실패 시 멈춤 기록(`data/blog/tech-paused.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 43시간 전 | B2_REVIEW, B4_REVIEW | 단계 B3 / 코드 브리핑 상태 요약(blog-status.mjs), 멈춤 상태 저장(blog-store.mjs) / 문서 playbooks/blog-operations.md | - |
+| 🟢 정상 | 실행 결과 이력(`data/blog/tech-runs.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 43시간 전 | B3 | 단계 B4_REVIEW / 코드 브리핑 상태 요약(blog-status.mjs), 멈춤 상태 저장(blog-store.mjs) | - |
 | 🟢 정상 | 블로그 계정·ID 정보(`data/blog/blogs.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 5일 전 | - | 단계 B3, E3 / 코드 브리핑 상태 요약(blog-status.mjs), 무인 발행 실행기(tech-run.mjs) | - |
 | 🟢 정상 | 쿠팡 실적 (비공개 드라이브)(`output/blog/private/coupang-reports.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 2일 전 | B4 | 단계 B4_REVIEW / 코드 브리핑 상태 요약(blog-status.mjs), 쿠팡 실적 수집(coupang-reports.mjs) / 문서 playbooks/blog-operations.md | - |
 | 🟢 정상 | 서치 콘솔·애드센스·쿠팡 점검표(`data/blog/signal-checks.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 44시간 전 | - | 단계 B4_REVIEW / 코드 브리핑 상태 요약(blog-status.mjs) / 문서 playbooks/blog-operations.md | - |
 | 🟢 정상 | 영어 블로그 초안 보관(`data/blog/english-drafts`) | 정해 두지 않음(일이 있을 때만 바뀜) · 5일 전 | E1, E2 | 단계 E2, E2_REVIEW, E3 / 코드 구글 드라이브 2단 냉장 보관(archive-cold-media.mjs) | - |
 | 🟢 정상 | 영어 블로그 글 목록·자동 후보(`data/blog/english-posts.json`) | 공개 30일 안 롱폼이 새로 생길 때(복습 글 후보) · 3일 전 | E3, 매일 루프 공개 뒤 자동 정리 · 재생목록·고정 댓글·커뮤니티 게시·후보 등록(postPublish) | 단계 E1, E2 / 코드 구글 드라이브 2단 냉장 보관(archive-cold-media.mjs), 구글 서치 콘솔 수집 (가전·영어)(search-console.mjs), 루프·위생 화재경보기(loop-health.mjs) | - |
-| 🟢 정상 | 커뮤니티 독립 보관함(`data/youtube/community-posts.json`) | 후보·게시가 생길 때 · 42시간 전 | C1, C1_REVIEW, C2, 매일 루프 공개 뒤 자동 정리 · 재생목록·고정 댓글·커뮤니티 게시·후보 등록(postPublish) | 단계 C1_REVIEW, C2 / 코드 루프·위생 화재경보기(loop-health.mjs), 다음 기획 입력 생성(next-episode-input.mjs) / 문서 publish-wrapup/SKILL.md | 자동 결정 — 2026-11-24 신설. 영상 업로드 폴더와 분리된 주 2~3회 퀴즈·이미지 투표·텍스트 설문·이미지 게시물 보관함(`approved: true` 승인 건만 자동 게시) |
+| 🟢 정상 | 커뮤니티 독립 보관함(`data/youtube/community-posts.json`) | 후보·게시가 생길 때 · 43시간 전 | C1, C1_REVIEW, C2, 매일 루프 공개 뒤 자동 정리 · 재생목록·고정 댓글·커뮤니티 게시·후보 등록(postPublish) | 단계 C1_REVIEW, C2 / 코드 루프·위생 화재경보기(loop-health.mjs), 다음 기획 입력 생성(next-episode-input.mjs) / 문서 publish-wrapup/SKILL.md | 자동 결정 — 2026-11-24 신설. 영상 업로드 폴더와 분리된 주 2~3회 퀴즈·이미지 투표·텍스트 설문·이미지 게시물 보관함(`approved: true` 승인 건만 자동 게시) |
 | 🟢 정상 | 전체 연결 지도 허브(`knowledge/workflow-map/README.md`) | 매일 · 방금 | S_REVIEW, 매일 루프 연결 지도 갱신(workflowMap) | 코드 workflow-map-outputs.mjs / 문서 knowledge/index.md | - |
 | 🟢 정상 | 마지막 위키 정리일(`knowledge/wiki-maintenance-state.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 9일 전 | - | 단계 S_REVIEW / 코드 저장 전 안전 검사(commit-guard.mjs), 지식·스킬 거버넌스 검사(lint-knowledge.mjs) / 문서 wiki-maintenance/SKILL.md | - |
 | 🟢 정상 | 데이터 소비 지도(`knowledge/data-consumption-map.md`) | 정해 두지 않음(일이 있을 때만 바뀜) · 방금 | - | 단계 S_REVIEW / 코드 매일 자동 루프(daily-loop.mjs), 다음 기획 입력 생성(next-episode-input.mjs), 대시보드 서버 켜기(youtube-analytics-server.mjs) / 문서 knowledge/index.md, knowledge/youtube-operations.md 외 2 | - |

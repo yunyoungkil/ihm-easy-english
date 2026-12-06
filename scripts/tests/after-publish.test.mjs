@@ -49,3 +49,14 @@ test('업로드하지 않은 쇼츠 패키지(상태 packaged)는 관련 동영�
   const tasks = afterPublishTasks({longform: [long({pinnedCommentPending: false})], shorts: [shorts({status: 'packaged', scheduledFor: null})], done: {}, now: NOW});
   assert.deepEqual(tasks, []);
 });
+
+test('자동 도구가 고정 댓글을 올리기만 했으면(:posted) 고정 1번 누르기 할 일로 남는다(2026-12-06, 12/05 EP32 사고)', () => {
+  const at = new Date('2026-11-14T12:00:00Z');
+  const done = {'EP25-long:posted': '2026-11-13', 'EP25-shorts:related': '2026-11-13', 'EP25-shorts:posted': '2026-11-14'};
+  const tasks = afterPublishTasks({longform: [long({pinnedCommentPending: false})], shorts: [shorts()], done, now: at});
+  assert.deepEqual(tasks.map((t) => t.key), ['EP25-long:pinned', 'EP25-shorts:pinned']);
+  assert.match(tasks[0].text, /올라감.*고정.*1번/);
+  assert.match(tasks[1].text, /올라감.*고정.*1번/);
+  const pinned = {...done, 'EP25-long:pinned': '2026-11-14', 'EP25-shorts:pinned': '2026-11-14'};
+  assert.deepEqual(afterPublishTasks({longform: [long({pinnedCommentPending: false})], shorts: [shorts()], done: pinned, now: at}), []);
+});

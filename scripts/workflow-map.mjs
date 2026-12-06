@@ -1094,6 +1094,77 @@ export {parseIdeaMemo};
 
 const VALID_STAGE_IDS = new Set(WORKFLOW_STAGES.map((s) => s.id));
 
+// ---- 지도 맨 위 판: 슬로건·원칙·고정 안전선 대장(논의 2026-12-05-stage-body-follows-decisions 4-1·4-2, 2026-12-06) ----
+// 원문은 각 원본 문서(AGENTS.md 등)가 갖고, 대장은 이름·핵심 1줄·지키는 단계·검사 코드(또는 사람 판단 이유)만 잇는다.
+// 붙은 곳({path, has})이 실제로 있는지 매번 확인해서, 원본 문구가 바뀌거나 검사 코드가 사라지면 맨 위 '고칠 것'에 뜬다.
+export const CHARTER_REL = 'knowledge/workflow-map/charter.json';
+export const CHARTER_KIND_INFO = Object.freeze({
+  code: {icon: '✅', label: '검사 코드'},
+  human: {icon: '👤', label: '사람 판단'},
+  gap: {icon: '❌', label: '검사 빈틈'},
+});
+
+/** 대장 확인. 반환 {ok, problems:[글], gaps:[{line, text}], counts:{code, human, gap}, lines:[{...안전선, kind}]} */
+export function checkCharter(charter, readText) {
+  const problems = [];
+  const gaps = [];
+  const counts = {code: 0, human: 0, gap: 0};
+  if (!charter || !Array.isArray(charter.safetyLines)) {
+    return {ok: false, problems: [`대장 파일(${CHARTER_REL})이 없거나 깨짐`], gaps, counts, lines: []};
+  }
+  const cache = new Map();
+  const textOf = (path) => {
+    if (!cache.has(path)) cache.set(path, readText(path) || '');
+    return cache.get(path);
+  };
+  const hasText = (w, ctx) => {
+    if (!w?.path) { problems.push(`${ctx}: 원본 위치 없음`); return; }
+    const t = textOf(w.path);
+    if (!t) problems.push(`${ctx}: 파일이 없음 ${w.path}`);
+    else if (w.has && !t.includes(w.has)) problems.push(`${ctx}: ${w.path}에 "${String(w.has).slice(0, 40)}" 글이 없음(원본이 바뀌었으면 대장도 고친다)`);
+  };
+  hasText(charter.channelSlogan?.source, '채널 슬로건');
+  (charter.channelPrinciples || []).forEach((pr, i) => hasText(pr.source, `채널 원칙 ${pr.n ?? i + 1}`));
+  if (charter.mindmapSlogan?.source) hasText(charter.mindmapSlogan.source, '마인드맵 슬로건');
+  const lines = charter.safetyLines.map((l) => {
+    const name = `${l.n || ''} ${l.name || l.id}`.trim();
+    hasText(l.source, `안전선 ${name} 원본`);
+    const stages = Array.isArray(l.stages) ? l.stages : [];
+    if (!stages.length) problems.push(`안전선 ${name}: 지키는 단계가 비어 있음`);
+    for (const st of stages) if (!VALID_STAGE_IDS.has(st)) problems.push(`안전선 ${name}: 없는 단계 ${st}`);
+    const c = l.check || {};
+    // 검사 코드가 일부만 막으면 by와 gap을 같이 적는다(코드로 세고 빈틈도 따로 띄운다).
+    const by = Array.isArray(c.by) ? c.by : [];
+    let kind = 'code';
+    if (c.deterministic === false) {
+      kind = 'human';
+      if (!String(c.why || '').trim()) problems.push(`안전선 ${name}: 사람 판단이면 이유(why)를 적는다`);
+    } else if (!by.length && c.gap) {
+      kind = 'gap';
+    } else if (!by.length) {
+      problems.push(`안전선 ${name}: 검사 코드 위치(by)가 비어 있음`);
+    }
+    by.forEach((b) => hasText(b, `안전선 ${name} 검사 코드`));
+    if (c.gap) {
+      gaps.push({line: l, text: `${by.length ? '검사 코드가 일부만 막음' : '지키는 검사 코드 없음'} — ${c.gap}`});
+      if (kind === 'code') counts.partial = (counts.partial || 0) + 1;
+    }
+    counts[kind] += 1;
+    return {...l, kind};
+  });
+  return {ok: problems.length === 0, problems, gaps, counts, lines};
+}
+
+/** 단계별로 그 단계가 지키는 안전선. */
+export function charterLinesByStage(charterCheck) {
+  const map = new Map();
+  for (const l of charterCheck?.lines || []) for (const st of l.stages || []) {
+    if (!map.has(st)) map.set(st, []);
+    map.get(st).push(l);
+  }
+  return map;
+}
+
 export function formatStateBadge(state) {
   if (state === 'active') return '🟢 가동';
   if (state === 'pending') return '🟠 대기';
@@ -1772,6 +1843,8 @@ export async function scanWorkflowState(projectDir, {now = new Date()} = {}) {
   evaluated.dataMapRows = dataMapRows;
   evaluated.nowIso = nowDate.toISOString();
   evaluated.ownerWritesPending = readOwnerWritesPending(projectDir); // 안 올린 대표님 글(2026-12-06, PC마다 따로)
+  evaluated.charter = readJsonSafe(join(projectDir, ...CHARTER_REL.split('/')), null); // 지도 맨 위 판 대장(2026-12-06)
+  evaluated.charterCheck = checkCharter(evaluated.charter, (p) => readTextSafe(join(projectDir, p)));
   return evaluated;
 }
 
@@ -2310,6 +2383,26 @@ export function renderMindmap(state) {
   return `${lines.join('\n')}\n`;
 }
 
+/** AI 진입점 맨 위 '지키는 것' 절(2026-12-06). 대장이 없으면 빈 배열. 안전선은 한 줄씩(토큰 절약). */
+export function renderCharterSummary(charter, check) {
+  if (!charter) return [];
+  const c = check?.counts || {code: 0, human: 0, gap: 0};
+  const out = [`## 지키는 것 (슬로건·원칙·고정 안전선 · 원본 대장 \`${CHARTER_REL}\`)`, ''];
+  if (charter.channelSlogan?.text) out.push(`- 채널 슬로건: ${charter.channelSlogan.text}`);
+  if (charter.channelPrinciples?.length) out.push(`- 채널 원칙: ${charter.channelPrinciples.map((p) => `${p.n}. ${p.text}`).join(' · ')}`);
+  if (charter.mindmapSlogan?.text) out.push(`- 마인드맵 슬로건${charter.mindmapSlogan.status === 'agreed' ? '' : '(초안, 대표님 확인 전)'}: ${charter.mindmapSlogan.text}`);
+  if (charter.mindmapPrinciples?.length) out.push(`- 마인드맵 원칙: ${charter.mindmapPrinciples.map((p) => `${p.n}. ${p.text}`).join(' · ')}`);
+  out.push(`- 고정 안전선 ${check?.lines?.length || 0}개: ${CHARTER_KIND_INFO.code.icon} 검사 코드 ${c.code} · ${CHARTER_KIND_INFO.human.icon} 사람 판단 ${c.human} · ${CHARTER_KIND_INFO.gap.icon} 검사 빈틈 ${c.gap}${c.partial ? ` · ⚠️ 일부만 막음 ${c.partial}` : ''}${check?.problems?.length ? ` · ⚠️ 대장 어긋남 ${check.problems.length}(아래 '고칠 것')` : ''}`);
+  for (const l of check?.lines || []) {
+    const how = (l.kind === 'code' ? (l.check.by || []).map((b) => `\`${b.path}\``).join(', ') : l.kind === 'human' ? `사람 판단: ${l.check.why}` : `빈틈: ${l.check.gap}`)
+      + (l.kind === 'code' && l.check.gap ? ` · ⚠️ 일부 빈틈: ${l.check.gap}` : '') + (l.check.human ? ` · 👤 ${l.check.human}` : '');
+    out.push(`  - ${l.n} ${l.group} · ${l.name} — ${l.line} [${(l.stages || []).join(', ')}] ${CHARTER_KIND_INFO[l.kind].icon} ${how}`);
+  }
+  if (charter.freeZone?.length) out.push(`- 자유 영역(고정 금지): ${charter.freeZone.join(' · ')}`);
+  out.push('');
+  return out;
+}
+
 /**
  * AI 진입점(knowledge/workflow-map/ai-summary.md). Claude·제미나이가 워크플로우·데이터 문제를 볼 때 여기서 시작한다.
  * 위에서부터: 읽는 법 → 지금 고칠 곳(누가 할 일인지·고칠 파일·오류 원문) → 루프 지도(### 루프 · 이름) → 최근 결정 →
@@ -2317,6 +2410,7 @@ export function renderMindmap(state) {
  */
 export function renderAiSummary(state) {
   const model = buildDataFlowModel(state);
+  const charterByStage = charterLinesByStage(state.charterCheck);
   const fix = buildFixList(state, model);
   const stageById = new Map(model.stages.map((s) => [s.id, s]));
   const fileByPath = new Map(model.files.map((f) => [f.path, f]));
@@ -2333,6 +2427,7 @@ export function renderAiSummary(state) {
     `> 결정 반영 확인: 확인됨 ${state.decisionWiring?.verified ?? 0} · ❌ 빠짐 ${state.decisionWiring?.missing?.length ?? 0} · 반영 위치 미기록 ${state.decisionWiring?.unverified?.length ?? 0} (결정마다 discussions.json appliedItems.wiredIn = [{path, has}]에 붙은 곳을 적으면 지도가 매번 확인한다)`,
     `> 결정적 검사: 검사 코드 확인 ${state.decisionWiring?.checks?.code ?? 0} · 판단 항목 ${state.decisionWiring?.checks?.judgment ?? 0} · ❌ 검사 없음 ${state.decisionWiring?.checks?.missing?.length ?? 0} (${DECISION_CHECK_SINCE} 이후 결정은 항목마다 check = {deterministic: true, by: [{path, has}]} 또는 {deterministic: false, why}. 결정적이면 시험·검사 코드까지 만들어야 반영 완료)`,
     '',
+    ...renderCharterSummary(state.charter, state.charterCheck),
     '## 지금 고칠 곳',
     '',
   ];
@@ -2436,6 +2531,8 @@ export function renderAiSummary(state) {
     if (s.scripts.length) lines.push(`- 도구: ${s.scripts.map((x) => `${x.label}(${code(x.path)})`).join(', ')}`);
     if (s.skills.length) lines.push(`- 스킬: ${s.skills.map((x) => `${x.label}(${code(x.path)})`).join(', ')}`);
     if (s.rules.length) lines.push(`- 정책·규칙: ${s.rules.map((x) => `${x.label}(${code(x.path)})`).join(', ')}`);
+    const guards = charterByStage.get(s.id) || [];
+    if (guards.length) lines.push(`- 지키는 안전선: ${guards.map((l) => `${l.n} ${l.name} ${CHARTER_KIND_INFO[l.kind].icon}`).join(' · ')} (맨 위 "지키는 것" 참고)`);
     if (s.checks.length) lines.push(`- 점검 항목: ${s.checks.join(' / ')}`);
     // 반영된 결정은 논의별로 묶어 제목을 한 번만 쓴다(토큰 절약)
     const noteGroups = new Map();
@@ -2998,6 +3095,11 @@ export function buildFixList(state, model = buildDataFlowModel(state)) {
   // 대표님 글이 다른 PC로 안 올라갔으면 맨 위 고장에 띄운다(2026-12-06 대표님: 지도는 대표님과 AI의 머리, 두 PC가 같아야 한다).
   const ownerLine = ownerWritesPendingLine(state.ownerWritesPending);
   if (ownerLine) out.broken.unshift({target: '', where: '대표님 글 올리기', also: [], alsoTargets: [], bucket: 'broken', text: ownerLine, who: 'AI', fix: 'scripts/owner-write-push.mjs', raw: '', cause: 'owner-writes-pending', files: []});
+  // 지도 맨 위 판 대장: 붙은 곳이 사라졌으면 고칠 것, 검사 코드가 없는 안전선은 점검(2026-12-06).
+  if (state.charterCheck) {
+    for (const pr of state.charterCheck.problems || []) out.broken.push({target: '', where: '지도 맨 위 판(슬로건·안전선 대장)', also: [], alsoTargets: [], bucket: 'broken', text: pr, who: 'AI', fix: CHARTER_REL, raw: '', cause: '', files: []});
+    for (const g of state.charterCheck.gaps || []) out.stale.push({target: '', where: `안전선 ${g.line.n || ''} ${g.line.name || ''}`.trim(), also: [], alsoTargets: [], bucket: 'stale', text: g.text, who: 'AI', fix: CHARTER_REL, raw: '', cause: '', files: []});
+  }
   const cleanupWho = 'AI 초안 → 대표님 확인';
   for (const f of model.files) {
     if (f.unused) out.cleanup.push({target: f.nodeId, where: `${f.label}(${f.short})`, text: '쓰는 곳을 못 찾음(지도·코드·문서 모두) — 연결하거나 지울지 확인', who: cleanupWho, fix: f.path, files: []});
@@ -3263,6 +3365,29 @@ const escapeScriptText = (s) => String(s || '').replace(/<\/script>/gi, '<\\/scr
  * 확장 프로그램 없이 브라우저에서 순서도 4종 + 접이식 마인드맵을
  * 탭으로 오가며 확대·축소해 볼 수 있는 독립 HTML 뷰어를 생성한다.
  */
+/** 지도 화면 맨 위 판(접힘). 누르면 슬로건·원칙·안전선 표, 원본·검사 코드는 눌러서 미리보기. */
+export function renderCharterBoardHtml(charter, check) {
+  if (!charter) return '';
+  const e = escapeHtmlText;
+  const c = check?.counts || {code: 0, human: 0, gap: 0};
+  const fileBtn = (w) => (w?.path ? `<button class="charter-file" data-path="${e(w.path)}">${e(w.path.split('/').pop())}</button>` : '');
+  const draft = charter.mindmapSlogan?.status === 'agreed' ? '' : ' <span class="cb-draft">(초안 · 대표님 확인 전)</span>';
+  const rows = (check?.lines || []).map((l) => {
+    const how = (l.kind === 'code' ? (l.check.by || []).map(fileBtn).join('') : l.kind === 'human' ? e(l.check.why) : e(l.check.gap))
+      + (l.kind === 'code' && l.check.gap ? `<br>⚠️ 일부 빈틈: ${e(l.check.gap)}` : '') + (l.check.human ? `<br>👤 ${e(l.check.human)}` : '');
+    return `<tr><td>${e(l.n)}</td><td>${e(l.group)}</td><td><b>${e(l.name)}</b><br>${e(l.line)} ${fileBtn(l.source)}</td><td>${e((l.stages || []).join(' · '))}</td><td>${CHARTER_KIND_INFO[l.kind].icon} ${how}</td></tr>`;
+  }).join('');
+  const warn = check?.problems?.length ? ` · ⚠️ 대장 어긋남 ${check.problems.length}` : '';
+  return `<details class="charter-board" id="charter-board"><summary>🧭 지키는 것 — 채널 슬로건 · 마인드맵 슬로건 · 고정 안전선 ${(check?.lines || []).length}개 (✅ 검사 코드 ${c.code} · 👤 사람 판단 ${c.human} · ❌ 빈틈 ${c.gap}${c.partial ? ` · ⚠️ 일부만 막음 ${c.partial}` : ''}${warn})</summary><div class="cb-body">`
+    + `<div class="cb-slogan"><b>채널 슬로건</b> ${e(charter.channelSlogan?.text)} ${fileBtn(charter.channelSlogan?.source)}</div>`
+    + `<div class="cb-slogan"><b>채널 원칙</b> ${(charter.channelPrinciples || []).map((p) => `${e(p.n)}. ${e(p.text)}`).join(' · ')}</div>`
+    + (charter.mindmapSlogan?.text ? `<div class="cb-slogan"><b>마인드맵 슬로건</b>${draft} ${e(charter.mindmapSlogan.text)}</div>` : '')
+    + (charter.mindmapPrinciples?.length ? `<div class="cb-slogan"><b>마인드맵 원칙</b> ${charter.mindmapPrinciples.map((p) => `${e(p.n)}. ${e(p.text)}`).join(' · ')}</div>` : '')
+    + `<table><tr><th>번호</th><th>갈래</th><th>안전선</th><th>지키는 단계</th><th>어떻게 지키나</th></tr>${rows}</table>`
+    + (charter.freeZone?.length ? `<div class="cb-slogan"><b>자유 영역(고정 금지)</b> ${charter.freeZone.map(e).join(' · ')}</div>` : '')
+    + '</div></details>';
+}
+
 export function renderViewerHtml(state) {
   const flowTabs = [
     {id: 'overview', label: '00. 전체 큰 그림', code: extractMermaidBody(renderMermaidOverview(state))},
@@ -3414,6 +3539,14 @@ ${mm}
     .df-sub { color: #475569; font-size: 12px; margin-top: 2px; }
     .df-raw { font-family: Consolas, monospace; font-size: 11px; color: #64748b; word-break: break-all; margin-top: 2px; }
     .df-pill.waiting { background: #f5f3ff; border-color: #c4b5fd; }
+    .charter-board { width: 100%; font-size: 12.5px; color: #1f2937; background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 4px 10px; box-sizing: border-box; }
+    .charter-board > summary { cursor: pointer; font-weight: 700; color: #78350f; }
+    .charter-board .cb-body { max-height: 55vh; overflow: auto; padding: 6px 0; line-height: 1.55; }
+    .charter-board .cb-slogan { margin: 4px 0; }
+    .charter-board .cb-draft { color: #b45309; font-weight: 700; }
+    .charter-board table { border-collapse: collapse; width: 100%; margin-top: 6px; }
+    .charter-board td, .charter-board th { border-top: 1px solid #fde68a; padding: 3px 6px; vertical-align: top; text-align: left; }
+    .charter-board .charter-file { border: 0; background: #fef3c7; border-radius: 4px; padding: 0 4px; margin: 1px; cursor: pointer; font-size: 11.5px; }
     .todo-strip { width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .todo-title { font-size: 12px; color: #cbd5e1; font-weight: 700; margin-right: 2px; }
     .todo-chip { border: 1px solid #334155; background: #1e293b; color: #94a3b8; border-radius: 999px; padding: 4px 11px; font-size: 12px; cursor: pointer; }
@@ -3601,6 +3734,7 @@ ${mm}
       <span class="badge">갱신 ${state.generatedAt} · 작업 단계 ${state.counts.stagesTotal}개 · 데이터 파일 ${dfModel.counts.files}개 · 매일 루프 ${dfModel.counts.loopSteps}단계</span>
       <span class="badge">그림: 휠=확대·축소 · 끌기=이동 · 두 번 누르기=처음 보기로</span>
     </div>
+    ${renderCharterBoardHtml(state.charter, state.charterCheck)}
     <div class="todo-strip">
       <span class="todo-title">지금 할 일</span>
       ${todoChip('broken', '🔴', '고칠 것(AI)')}
@@ -4225,6 +4359,9 @@ ${mindmapBody}
         drawerBody.innerHTML = '<div style="color:#dc2626">불러오기 실패: ' + esc(err.message) + '</div>';
       }
     }
+
+    // 맨 위 판(슬로건·안전선)의 원본·검사 코드 이름을 누르면 미리보기가 열린다(2026-12-06)
+    document.querySelectorAll('.charter-file').forEach((b) => { b.onclick = () => openFilePreview(b.dataset.path); });
 
     // 0) 논의 과정 탭 렌더링 (인라인 코멘트 + 전체 워크플로우 위치 연결선 지도)
     let redrawCurrentLinks = () => {};

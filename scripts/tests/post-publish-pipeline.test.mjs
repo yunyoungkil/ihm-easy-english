@@ -6,6 +6,7 @@ import {
   auditAndFixPlaylists,
   postPendingPinnedComments,
   pinnedDoneKey,
+  postedDoneKey,
   manageCommunityPosts,
   communityPostBlockReason,
   loadCommunityPostItems,
@@ -107,7 +108,7 @@ async function pinnedFixture({ done = {} } = {}) {
   return { dir, catalog, calls, fetchFn };
 }
 
-test('postPendingPinnedComments: 게시 후 브리핑이 읽는 키로 끝낸 일을 기록한다', async () => {
+test('postPendingPinnedComments: 올리면 "올림"(:posted)만 적고 "고정함"(:pinned)은 적지 않는다(2026-12-06, 자동 도구는 고정을 못 함)', async () => {
   const { readFileSync } = await import('node:fs');
   const { join } = await import('node:path');
   const { dir, catalog, calls, fetchFn } = await pinnedFixture();
@@ -115,7 +116,21 @@ test('postPendingPinnedComments: 게시 후 브리핑이 읽는 키로 끝낸 �
   assert.equal(res.posted.length, 1);
   assert.equal(calls.length, 1);
   const done = JSON.parse(readFileSync(join(dir, 'data', 'youtube', 'after-publish-done.json'), 'utf8'));
-  assert.ok(done['EP27-shorts:pinned'], JSON.stringify(done));
+  assert.ok(done['EP27-shorts:posted'], JSON.stringify(done));
+  assert.equal(done['EP27-shorts:pinned'], undefined, '올리기만 했는데 고정 완료로 적으면 안 된다(12/05 EP32 사고)');
+});
+
+test('postPendingPinnedComments: 이미 올린 편(:posted)은 채널 댓글이 목록에 아직 없어도 다시 올리지 않는다', async () => {
+  const { dir, catalog, calls, fetchFn } = await pinnedFixture({ done: { 'EP27-shorts:posted': '2026-12-06' } });
+  const res = await postPendingPinnedComments({ accessToken: 't', projectDir: dir, catalog, fetchFn });
+  assert.equal(res.posted.length, 0);
+  assert.equal(calls.length, 0);
+});
+
+test('postedDoneKey: 고정함 키와 짝인 올림 키를 만든다', () => {
+  assert.equal(postedDoneKey('ep27-shorts-dogs-cats'), 'EP27-shorts:posted');
+  assert.equal(postedDoneKey('ep28-f-vs-p'), 'EP28-long:posted');
+  assert.equal(postedDoneKey('misc-folder'), null);
 });
 
 test('postPendingPinnedComments: 이미 기록된 편은 채널 댓글이 목록에 없어도 다시 게시하지 않는다', async () => {

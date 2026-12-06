@@ -210,6 +210,11 @@ export function pinnedDoneKey(folder = '') {
   return long ? `EP${long[1]}-long:pinned` : null;
 }
 
+// 고정 댓글은 "올림"과 "고정함"을 나눠 적는다(2026-12-06, 논의 2026-12-05-plan-pinned-comment-truth 1묶음).
+// 유튜브 공개 기능(Data API)은 댓글을 올릴 수만 있고 상단 고정은 못 한다. 예전엔 올리기만 해도 ':pinned'(끝)를 적어
+// 고정이 안 된 채 할 일에서 사라졌다(12/05 EP32 쇼츠 실측). 이제 자동 도구는 ':posted'만 적고, ':pinned'는 고정을 확인했을 때만.
+export const postedDoneKey = (folder = '') => pinnedDoneKey(folder)?.replace(/:pinned$/, ':posted') ?? null;
+
 /** 2. 누락된 고정 댓글 자동 게시 */
 export async function postPendingPinnedComments({
   accessToken,
@@ -274,7 +279,8 @@ export async function postPendingPinnedComments({
     const pkgInfo = pkgByVideoId.get(vid);
     const epFolder = pkgInfo ? pkgInfo.epFolder : (v.videoFolder || '').toLowerCase();
     const doneKey = pinnedDoneKey(epFolder) || `${vid}:pinned`;
-    const isRecorded = Boolean(doneMap[doneKey]);
+    const postedKey = postedDoneKey(epFolder) || `${vid}:posted`;
+    const isRecorded = Boolean(doneMap[doneKey] || doneMap[postedKey]); // 올렸거나 고정했으면 다시 올리지 않는다
     const pkgDir = pkgInfo ? pkgInfo.pkgDir : join(pkgRoot, epFolder);
     const statusFile = pkgInfo ? pkgInfo.statusFile : join(pkgDir, 'status.json');
     const status = pkgInfo ? pkgInfo.status : readJsonSafe(statusFile, null);
@@ -316,7 +322,7 @@ export async function postPendingPinnedComments({
             writeFileSync(statusFile, JSON.stringify(status, null, 2), 'utf8');
           }
 
-          doneMap[doneKey] = new Date().toISOString().slice(0, 10);
+          doneMap[postedKey] = new Date().toISOString().slice(0, 10); // 올림만. 고정함(':pinned')은 고정을 확인했을 때만 적는다
           writeFileSync(donePath, JSON.stringify(doneMap, null, 2), 'utf8');
         }
       } catch (err) {

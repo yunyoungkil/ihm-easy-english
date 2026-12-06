@@ -8,6 +8,40 @@
       "updated": 14,
       "pending": 17,
       "deleted": 3
+    },
+    {
+      "at": "2026-12-06T03:16:33.980Z",
+      "pc": "DESKTOP-GPI3LM1",
+      "files": 6,
+      "saved": 0,
+      "updated": 43,
+      "pending": 33,
+      "deleted": 5,
+      "broken": [
+        {
+          "file": "gemini-code-1796526260096.json",
+          "kind": "quote",
+          "label": "쇼츠 · 검색어 '영어 발음' · 지난 365일 · 실적 우수 점수 · 구독자: 1만~10만 · 언어: 한국어",
+          "title": "[패턴영어 374] \\\"While you're at it~\" 패턴으로 배우는 영어 표현!"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-06T03:19:28.229Z",
+      "pc": "DESKTOP-GPI3LM1",
+      "files": 2,
+      "saved": 0,
+      "updated": 2,
+      "pending": 3,
+      "deleted": 1,
+      "broken": [
+        {
+          "file": "gemini-code-1796526260096.json",
+          "kind": "quote",
+          "label": "쇼츠 · 검색어 '영어 발음' · 지난 365일 · 실적 우수 점수 · 구독자: 1만~10만 · 언어: 한국어",
+          "title": "[패턴영어 374] \\\"While you're at it~\" 패턴으로 배우는 영어 표현!"
+        }
+      ]
     }
   ]
 }

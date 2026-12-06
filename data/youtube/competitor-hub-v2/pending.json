@@ -40,6 +40,346 @@
       "addedAt": "2026-12-05T12:30:39.012Z",
       "attempts": 1,
       "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+    },
+    {
+      "videoId": "69RRB4pazVA",
+      "multiplier": 82,
+      "capped": false,
+      "sourceTag": "조사탭-롱폼-키워드",
+      "query": "영어 발음",
+      "addedAt": "2026-12-06T03:15:04.516Z",
+      "attempts": 0,
+      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+    },
+    {
+      "videoId": "8Z-5Zs-yQnw",
+      "multiplier": 73,
+      "capped": false,
+      "sourceTag": "조사탭-롱폼-키워드",
+      "query": "영어 발음",
+      "addedAt": "2026-12-06T03:15:04.516Z",
+      "attempts": 0,
+      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+    },
+    {
+      "videoId": "_U3PIEr9ASY",
+      "multiplier": 42,
+      "capped": false,
+      "sourceTag": "조사탭-롱폼-키워드",
+      "query": "영어 발음",
+      "addedAt": "2026-12-06T03:15:04.516Z",
+      "attempts": 0,
+      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+    },
+    {
+      "videoId": "jPPyTLIzf5k",
+      "multiplier": 25,
+      "capped": false,
+      "sourceTag": "조사탭-롱폼-키워드",
+      "query": "영어 발음",
+      "addedAt": "2026-12-06T03:15:04.516Z",
+      "attempts": 0,
+      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+    },
+    {
+      "videoId": "doO7Nlr6pcc",
+      "multiplier": 21,
+      "capped": false,
+      "sourceTag": "조사탭-롱폼-키워드",
+      "query": "영어 발음",
+      "addedAt": "2026-12-06T03:15:04.516Z",
+      "attempts": 0,
+      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+    },
+    {
+      "videoId": "VzqcliGT2lU",
+      "multiplier": 2,
+      "capped": false,
+      "sourceTag": "조사탭-롱폼-키워드",
+      "query": "영어 발음",
+      "addedAt": "2026-12-06T03:15:04.516Z",
+      "attempts": 0,
+      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+    },
+    {
+      "videoId": "rrWC3oWkRgI",
+      "multiplier": 2,
+      "capped": false,
+      "sourceTag": "조사탭-롱폼-키워드",
+      "query": "영어 발음",
+      "addedAt": "2026-12-06T03:15:04.516Z",
+      "attempts": 0,
+      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+    },
+    {
+      "videoId": "-2byT3Z2mKY",
+      "multiplier": 100,
+      "capped": true,
+      "sourceTag": "조사탭-쇼츠-실적우수",
+      "query": "",
+      "addedAt": "2026-12-06T03:15:28.566Z",
+      "attempts": 1,
+      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+    },
+    {
+      "videoId": "IZKC4vyJPn8",
+      "multiplier": 46,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-실적우수",
+      "query": "",
+      "addedAt": "2026-12-06T03:15:28.566Z",
+      "attempts": 0,
+      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+    },
+    {
+      "videoId": "4nxgwOIKeVk",
+      "multiplier": 36,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-실적우수",
+      "query": "",
+      "addedAt": "2026-12-06T03:15:28.566Z",
+      "attempts": 0,
+      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+    },
+    {
+      "videoId": "2qwRTBJUwA8",
+      "multiplier": 4,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-실적우수",
+      "query": "",
+      "addedAt": "2026-12-06T03:15:28.566Z",
+      "attempts": 0,
+      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+    },
+    {
+      "videoId": "NBn3NdN5jJk",
+      "multiplier": 13,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-최근",
+      "query": "",
+      "addedAt": "2026-12-06T03:15:47.260Z",
+      "attempts": 0,
+      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+    },
+    {
+      "videoId": "PKE4nSkkGQw",
+      "multiplier": 8,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-최근",
+      "query": "",
+      "addedAt": "2026-12-06T03:15:47.260Z",
+      "attempts": 0,
+      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+    },
+    {
+      "videoId": "qog146KaPeI",
+      "multiplier": 8,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-최근",
+      "query": "",
+      "addedAt": "2026-12-06T03:15:47.260Z",
+      "attempts": 0,
+      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+    },
+    {
+      "videoId": "BUR2LfYSuDc",
+      "multiplier": 7,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-최근",
+      "query": "",
+      "addedAt": "2026-12-06T03:15:47.260Z",
+      "attempts": 0,
+      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+    },
+    {
+      "videoId": "fPtiZ3uzXGA",
+      "multiplier": 2,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-최근",
+      "query": "",
+      "addedAt": "2026-12-06T03:15:47.260Z",
+      "attempts": 0,
+      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+    },
+    {
+      "videoId": "NVy56DKe2So",
+      "multiplier": 2,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-최근",
+      "query": "",
+      "addedAt": "2026-12-06T03:15:47.260Z",
+      "attempts": 0,
+      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+    },
+    {
+      "videoId": "UVWcNUd8lpE",
+      "multiplier": 8,
+      "capped": false,
+      "sourceTag": "조사탭-롱폼-최근",
+      "query": "",
+      "addedAt": "2026-12-06T03:16:10.177Z",
+      "attempts": 0,
+      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+    },
+    {
+      "videoId": "Fx0-692r-3s",
+      "multiplier": 7,
+      "capped": false,
+      "sourceTag": "조사탭-롱폼-최근",
+      "query": "",
+      "addedAt": "2026-12-06T03:16:10.177Z",
+      "attempts": 0,
+      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+    },
+    {
+      "videoId": "u_LE7y5tZMY",
+      "multiplier": 5,
+      "capped": false,
+      "sourceTag": "조사탭-롱폼-최근",
+      "query": "",
+      "addedAt": "2026-12-06T03:16:10.177Z",
+      "attempts": 0,
+      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+    },
+    {
+      "videoId": "fk7A3jCXgIg",
+      "multiplier": 4,
+      "capped": false,
+      "sourceTag": "조사탭-롱폼-최근",
+      "query": "",
+      "addedAt": "2026-12-06T03:16:10.177Z",
+      "attempts": 0,
+      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+    },
+    {
+      "videoId": "DokbgU_dMJw",
+      "multiplier": 3,
+      "capped": false,
+      "sourceTag": "조사탭-롱폼-최근",
+      "query": "",
+      "addedAt": "2026-12-06T03:16:10.177Z",
+      "attempts": 0,
+      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+    },
+    {
+      "videoId": "66-gkU_gvq4",
+      "multiplier": 2,
+      "capped": false,
+      "sourceTag": "조사탭-롱폼-최근",
+      "query": "",
+      "addedAt": "2026-12-06T03:16:10.177Z",
+      "attempts": 0,
+      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+    },
+    {
+      "videoId": "BVP1-adgb2w",
+      "multiplier": 2,
+      "capped": false,
+      "sourceTag": "조사탭-롱폼-최근",
+      "query": "",
+      "addedAt": "2026-12-06T03:16:10.177Z",
+      "attempts": 0,
+      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+    },
+    {
+      "videoId": "4_bhzE1r3Lw",
+      "multiplier": 28,
+      "capped": false,
+      "sourceTag": "조사탭-롱폼-실적우수",
+      "query": "",
+      "addedAt": "2026-12-06T03:16:33.963Z",
+      "attempts": 0,
+      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+    },
+    {
+      "videoId": "Y6u-UKWKFiU",
+      "multiplier": 16,
+      "capped": false,
+      "sourceTag": "조사탭-롱폼-실적우수",
+      "query": "",
+      "addedAt": "2026-12-06T03:16:33.963Z",
+      "attempts": 0,
+      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+    },
+    {
+      "videoId": "mrBMxy-SCLE",
+      "multiplier": 14,
+      "capped": false,
+      "sourceTag": "조사탭-롱폼-실적우수",
+      "query": "",
+      "addedAt": "2026-12-06T03:16:33.963Z",
+      "attempts": 0,
+      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+    },
+    {
+      "videoId": "T95tITwEn44",
+      "multiplier": 14,
+      "capped": false,
+      "sourceTag": "조사탭-롱폼-실적우수",
+      "query": "",
+      "addedAt": "2026-12-06T03:16:33.963Z",
+      "attempts": 0,
+      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+    },
+    {
+      "videoId": "UWfgU5QHt_0",
+      "multiplier": 13,
+      "capped": false,
+      "sourceTag": "조사탭-롱폼-실적우수",
+      "query": "",
+      "addedAt": "2026-12-06T03:16:33.963Z",
+      "attempts": 0,
+      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+    },
+    {
+      "videoId": "GrfbopSRlfM",
+      "multiplier": 2,
+      "capped": false,
+      "sourceTag": "조사탭-롱폼-실적우수",
+      "query": "",
+      "addedAt": "2026-12-06T03:16:33.963Z",
+      "attempts": 0,
+      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+    },
+    {
+      "videoId": "6R_vi2Mwmuo",
+      "multiplier": 2,
+      "capped": false,
+      "sourceTag": "조사탭-롱폼-실적우수",
+      "query": "",
+      "addedAt": "2026-12-06T03:16:33.963Z",
+      "attempts": 0,
+      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+    },
+    {
+      "videoId": "7TwWNKJeGsg",
+      "multiplier": 59,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-키워드",
+      "query": "영어 발음",
+      "addedAt": "2026-12-06T03:19:28.225Z",
+      "attempts": 0,
+      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+    },
+    {
+      "videoId": "urBVNBzViU4",
+      "multiplier": 55,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-키워드",
+      "query": "영어 발음",
+      "addedAt": "2026-12-06T03:19:28.225Z",
+      "attempts": 0,
+      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+    },
+    {
+      "videoId": "yYE1QzcY6jw",
+      "multiplier": 2,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-키워드",
+      "query": "영어 발음",
+      "addedAt": "2026-12-06T03:19:28.225Z",
+      "attempts": 0,
+      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
     }
   ]
 }

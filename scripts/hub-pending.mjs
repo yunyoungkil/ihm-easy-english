@@ -68,6 +68,38 @@ export function addPending(doc, entries, {now = new Date()} = {}) {
   return makeDoc([...byId.values()], doc?.dropped);
 }
 
+const isStudioItem = (it) => String(it?.sourceTag || '').startsWith('조사탭');
+const byAddedAt = (a, b) => String(a.addedAt || '').localeCompare(String(b.addedAt || ''));
+
+/** 한 묶음을 중요한 순으로: 배수 높은 순(같으면 addedAt 오래된 것), 매 3번째 자리는 남은 것 중 배수가 가장 낮은 것(비교용), 배수 없음(null)은 맨 뒤. */
+function orderGroup(group) {
+  const withMult = group.filter((it) => it.multiplier != null).sort((a, b) => (b.multiplier - a.multiplier) || byAddedAt(a, b));
+  const nulls = group.filter((it) => it.multiplier == null).sort(byAddedAt);
+  const out = [];
+  while (withMult.length || nulls.length) {
+    if (!withMult.length) { out.push(nulls.shift()); continue; }
+    if ((out.length + 1) % 3 === 0 && withMult.length > 1) { // allow-literal: 매 3번째 자리는 저배수 대조(2026-12-06 대표님 결정)
+      // 가장 낮은 배수, 같으면 가장 오래된 것(withMult는 배수 높은 순·같으면 오래된 순이라 같은 최저 배수 중 맨 앞을 찾는다)
+      const lowMult = withMult[withMult.length - 1].multiplier;
+      const lowAt = withMult.findIndex((it) => it.multiplier === lowMult);
+      out.push(withMult.splice(lowAt, 1)[0]);
+    } else {
+      out.push(withMult.shift());
+    }
+  }
+  return out;
+}
+
+/**
+ * 분석할 차례(2026-12-06 대표님 결정): ① sourceTag가 '조사탭'으로 시작하는 것(대표님이 준 것)이 먼저 ② 그 안에서 배수 높은 순,
+ * 단 비교용 저배수도 섞이게 매 3번째 자리는 남은 것 중 배수가 가장 낮은 것 ③ 같으면 addedAt 오래된 것 먼저. 배수 없음(null)은 각 묶음 맨 뒤.
+ * 원본은 바꾸지 않고 새 배열을 돌려준다.
+ */
+export function prioritizePending(items = []) {
+  const list = [].concat(items || []);
+  return [...orderGroup(list.filter(isStudioItem)), ...orderGroup(list.filter((it) => !isStudioItem(it)))];
+}
+
 /** 영상번호 목록을 뺀 새 목록. */
 export function removePending(doc, videoIds) {
   const drop = new Set([].concat(videoIds || []));
@@ -93,24 +125,31 @@ export function pendingBriefingLine(doc) {
  * 결과 항목이 생겼거나 다시 돌려도 같은 이유로 건너뛴 영상은 목록에서 빼며, 나머지는 시도 횟수와 마지막 사유를 갱신한다.
  * 어떤 오류도 던지지 않는다(뒤의 평소 수집이 멈추면 안 됨). runHub는 runPillar2Hub, 시험에서는 가짜로 바꾼다.
  */
-export async function processPending({projectDir, runHub, analysisRouter = null, now = new Date()} = {}) {
-  const out = {pendingDone: 0, pendingDropped: [], pendingGaveUp: [], pendingLeft: 0, router: analysisRouter, error: null};
+export async function processPending({projectDir, runHub, analysisRouter = null, now = new Date(), maxItems = null} = {}) {
+  const out = {pendingDone: 0, pendingDropped: [], pendingGaveUp: [], pendingLeft: 0, router: analysisRouter, transcriptBlocked: false, error: null};
   let doc;
   try { doc = loadPending(projectDir); } catch (err) { return {...out, pendingLeft: null, error: `분석 대기 목록 읽기 실패: ${err.message}`}; }
   const itemsDir = path.join(projectDir, 'data', 'youtube', 'competitor-hub-v2', 'items');
   const ledgerFile = path.join(projectDir, 'data', 'youtube', 'competitor-hub-v2', 'ledger.json');
+  // 중요한 순으로 줄 세워 위에서 maxItems편만 처리한다(나머지는 손대지 않음, 시도 횟수도 안 올림).
+  const ordered = prioritizePending(doc.items);
+  const target = Number.isFinite(maxItems) && maxItems >= 0 ? ordered.slice(0, maxItems) : ordered;
   const groups = new Map();
-  for (const it of doc.items) groups.set(it.sourceTag, [...(groups.get(it.sourceTag) || []), it]);
+  for (const it of target) groups.set(it.sourceTag, [...(groups.get(it.sourceTag) || []), it]);
 
   for (const [sourceTag, items] of groups) {
+    if (out.transcriptBlocked) break; // 앞 묶음에서 자막 받기가 막혔으면 뒤 묶음은 요청조차 하지 않고 그대로 둔다
     let skippedById = new Map();
+    let notRequested = new Set();
     let batchError = null;
     try {
       const rawText = items.map((it) => `${it.multiplier != null ? `${it.multiplier}배 ` : ''}https://www.youtube.com/watch?v=${it.videoId}`).join('\n');
       const keywords = [...new Set(items.map((it) => it.query).filter(Boolean))];
-      const res = await runHub({keywords, rawText, sourceTag, limit: items.length, minOutlierRatio: 0, projectDir, now, analysisRouter: out.router});
+      const res = await runHub({keywords, rawText, sourceTag, limit: items.length, minOutlierRatio: 0, projectDir, now, analysisRouter: out.router, stopOnTranscriptBlock: true});
       if (res?.analysisRouter) out.router = res.analysisRouter;
+      if (res?.transcriptBlocked) out.transcriptBlocked = true;
       skippedById = new Map((res?.skipped || []).map((s) => [s.videoId, String(s.reason || '')]));
+      notRequested = new Set((res?.skipped || []).filter((s) => s.notRequested).map((s) => s.videoId));
     } catch (err) {
       batchError = `묶음 실패: ${String(err?.message || err).split('\n')[0].slice(0, 160)}`;
     }
@@ -129,6 +168,8 @@ export async function processPending({projectDir, runHub, analysisRouter = null,
       } else if (!batchError && (excluded || (skipReason && !isRetryableReason(skipReason)))) {
         dropIds.push(it.videoId); // 다시 돌려도 같은 이유(교육 영상 아님·광고·자막 없음)라 목록에서 뺀다
         out.pendingDropped.push({videoId: it.videoId, reason: skipReason || ledgerEntries[it.videoId]?.reason || ''});
+      } else if (!batchError && notRequested.has(it.videoId)) {
+        continue; // 막혀서 자막을 요청조차 하지 않은 영상은 시도로 세지 않는다(실제로 요청해 막힌 첫 영상만 +1)
       } else {
         const attempts = (it.attempts || 0) + 1;
         const lastReason = (batchError || skipReason || '결과 없음(영상 정보를 받지 못함)').slice(0, 200);

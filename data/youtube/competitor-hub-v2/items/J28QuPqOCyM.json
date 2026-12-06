@@ -114,5 +114,23 @@
   "collectedVia": [
     "옛 수집 이관",
     "인사이트 조사탭"
-  ]
+  ],
+  "studioSnapshots": {
+    "first": {
+      "date": "2026-12-06",
+      "views": 590000,
+      "viewsText": "59만회",
+      "multiplier": 100,
+      "capped": true,
+      "sourceTag": "조사탭-롱폼-키워드"
+    },
+    "latest": {
+      "date": "2026-12-06",
+      "views": 590000,
+      "viewsText": "59만회",
+      "multiplier": 100,
+      "capped": true,
+      "sourceTag": "조사탭-롱폼-키워드"
+    }
+  }
 }

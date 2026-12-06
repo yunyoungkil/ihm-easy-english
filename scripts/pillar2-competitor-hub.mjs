@@ -197,6 +197,21 @@ export async function runClaudeAnalysisChunk({exe, prompt, cwd, expectedFilePath
   });
 }
 
+export const TRANSCRIPT_BLOCK_REASON = '자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)';
+
+/**
+ * 자막 받기가 막히면(켜 둔 경우) 그 회차의 남은 후보는 자막을 요청하지 않고 같은 사유로 건너뛰게 하는 문(2026-12-06).
+ * notRequested 표시는 분석 대기 목록이 "요청조차 안 한 영상"의 시도 횟수를 올리지 않게 한다.
+ */
+export function createTranscriptGate(enabled = false) {
+  let blocked = false;
+  return {
+    isBlocked: () => blocked,
+    skipEntry: (videoId) => ({videoId, reason: TRANSCRIPT_BLOCK_REASON, notRequested: true}),
+    observe: (reason) => { if (enabled && reason === TRANSCRIPT_BLOCK_REASON) blocked = true; },
+  };
+}
+
 /**
  * 자막을 못 받은 이유. 유튜브가 이 PC의 요청을 잠시 막은 것(IpBlocked·요청 과다)은 영상 탓이 아니라
  * 다시 돌리면 되는 일이라 '자막 받기 막힘'으로 따로 적는다(2026-12-05 실측: 하루 수집 뒤 저장됐던 영상도 IpBlocked).
@@ -204,7 +219,7 @@ export async function runClaudeAnalysisChunk({exe, prompt, cwd, expectedFilePath
 export function describeTranscriptSkip(error = '') {
   const e = String(error || '');
   if (/깨짐/.test(e)) return e;
-  if (/IpBlocked|RequestBlocked|blocking requests|Too Many Requests|\b429\b/i.test(e)) return '자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)';
+  if (/IpBlocked|RequestBlocked|blocking requests|Too Many Requests|\b429\b/i.test(e)) return TRANSCRIPT_BLOCK_REASON;
   return '자막 없음/추출 실패';
 }
 
@@ -988,6 +1003,7 @@ export async function runPillar2Hub({
   projectDir = process.cwd(),
   now = new Date(),
   analysisRouter = null, // 여러 번 부를 때 같은 길잡이를 나눠 쓰려고 열어 둔 자리(없으면 처음 분석할 때 만든다)
+  stopOnTranscriptBlock = false, // 켜면 자막 받기가 '막힘'으로 판정된 순간부터 남은 후보는 자막을 요청하지 않고 같은 사유로 건너뜀(2026-12-06)
 } = {}) {
   const apiKey = loadEnvApiKey(projectDir);
   if (!apiKey) throw new Error('.env에 YOUTUBE_API_KEY가 없습니다.');
@@ -1175,6 +1191,7 @@ export async function runPillar2Hub({
   // 분석 모델 길잡이: 처음 분석할 영상이 나올 때 한 번만 클로드 사용량을 확인한다(분석할 게 없으면 확인하지 않는다).
   let router = analysisRouter;
   let analysisIndex = 0;
+  const transcriptGate = createTranscriptGate(stopOnTranscriptBlock);
 
   for (const cand of targets) {
     if (analyzed.length >= limit) break;
@@ -1197,9 +1214,15 @@ export async function runPillar2Hub({
       continue;
     }
 
+    if (transcriptGate.isBlocked()) {
+      skipped.push(transcriptGate.skipEntry(cand.videoId)); // 이미 막혔으니 자막을 요청하지 않는다
+      continue;
+    }
     const subRes = await fetchTranscriptPy(cand.videoId);
     if (!subRes.ok || subRes.text.length < 40) {
-      skipped.push({videoId: cand.videoId, reason: describeTranscriptSkip(subRes.error)});
+      const reason = describeTranscriptSkip(subRes.error);
+      transcriptGate.observe(reason);
+      skipped.push({videoId: cand.videoId, reason});
       continue;
     }
 
@@ -1338,6 +1361,7 @@ export async function runPillar2Hub({
     merged,
     skipped,
     analysisRouter: router, // 다음 호출이 이어서 쓸 수 있게(분석할 영상이 없었으면 null)
+    transcriptBlocked: transcriptGate.isBlocked(), // stopOnTranscriptBlock이 켜진 채 자막 받기가 막혔으면 true
   };
 }
 

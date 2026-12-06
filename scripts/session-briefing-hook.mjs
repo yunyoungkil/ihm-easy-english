@@ -23,6 +23,7 @@ import {
   renderSessionStartOutput,
 } from './growth-rules.mjs';
 import {handoffLine, latestHandoff} from './handoff.mjs';
+import {dripRestSuffix, readDripState} from './hub-drip.mjs';
 import {loadPending, pendingBriefingLine} from './hub-pending.mjs';
 import {auditGovernance, wikiHealthLine} from './lint-knowledge.mjs';
 import {startBackgroundSync} from './pc-sync.mjs';
@@ -88,6 +89,7 @@ const withPendingLine = (text) => {
   let line = '';
   try {
     line = pendingBriefingLine(loadPending(projectDir));
+    if (line) line += dripRestSuffix(readDripState(), new Date()); // 이 PC가 유튜브에 막혀 쉬는 중이면 끝에 붙인다(2026-12-06)
   } catch {
     line = '';
   }

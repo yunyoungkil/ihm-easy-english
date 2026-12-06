@@ -42,6 +42,8 @@ import { recordSuccessPatterns } from './success-patterns.mjs';
 import { loadPillar1Store } from './pillar1-keywords.mjs';
 import { LEDGER_REL, loadHubAudienceNeeds, loadHubItems, runPillar2Hub } from './pillar2-competitor-hub.mjs';
 import { runOutcomeFeedbackSync } from './outcome-feedback.mjs';
+import { DRIP_BATCH, DRIP_INTERVAL_MIN, dripStatusLine, readDripState, runHubDrip } from './hub-drip.mjs';
+import { loadPending } from './hub-pending.mjs';
 
 // 비교 시트 동시 저장(추천 조합 원클릭 등) 시 파일 깨짐을 막는 시트별 직렬 잠금 + 원자적 저장
 const sheetWriteLocks = new Map();
@@ -2380,6 +2382,7 @@ input:disabled, select:disabled {
       </div>
       <h1 class="hero-greeting" id="hero-greeting">Good day, Creator.</h1>
       <div class="card-subtext" id="channel-meta-subtext">데이터를 불러오는 중...</div>
+      <div class="card-subtext" id="hub-drip-line" style="font-size:11px;opacity:.75;"></div>
     </div>
     <div class="header-right" id="header-right-container">
       <div class="live-clock" id="live-clock">--:--:-- KST</div>
@@ -2691,7 +2694,16 @@ document.addEventListener('click', (e) => {
   }
 });
 
+// 경쟁 영상 분석 대기 한 줄(2026-12-06): 서버가 20분마다 조금씩 분석하는 상태를 헤더 아래에 작은 글로 보인다.
+function loadHubDripLine() {
+  fetch('/api/hub-drip/status').then(function(r) { return r.ok ? r.json() : null; }).then(function(j) {
+    var el = document.getElementById('hub-drip-line');
+    if (el && j && j.line) el.textContent = '🧪 경쟁 영상 ' + j.line;
+  }).catch(function() {});
+}
+
 async function loadAll() {
+  loadHubDripLine();
   try {
     const [dashRes, hubRes, epRes, kdbRes] = await Promise.all([
       fetch('/api/dashboard'),
@@ -6280,6 +6292,13 @@ const server = createServer(async (req, res) => {
       res.end(data);
       return;
     }
+    // 경쟁 영상 분석 대기 상태(2026-12-06): 읽기만 한다.
+    if (url.pathname === '/api/hub-drip/status' && req.method === 'GET') {
+      let pending = null;
+      try { pending = loadPending(projectDir).items.length; } catch { pending = null; }
+      const state = { ...readDripState(), nextRunAt: hubDripNextAt ? new Date(hubDripNextAt).toISOString() : null };
+      return json(res, 200, { pending, line: pending == null ? '' : dripStatusLine(state, pending, new Date()), state });
+    }
     if (url.pathname === '/api/hub-v2' && req.method === 'GET') {
       const pillar1 = loadPillar1Store(projectDir);
       const items = loadHubItems(projectDir);
@@ -6890,6 +6909,31 @@ async function runAutoUploadCheck() {
   }
 }
 setInterval(runAutoUploadCheck, 5 * 60 * 1000).unref();
+
+// 경쟁 영상 분석 대기를 서버가 켜져 있는 동안 20분마다 3편씩 분석한다(2026-12-06 대표님 결정: 한꺼번에 요청하면 유튜브가 이 PC를 막는다).
+// 시작 약 2분 뒤 첫 실행. 이 PC가 막혀 쉬는 중이거나 새벽 루프가 돌고 있으면 runHubDrip이 알아서 건너뛴다. 오류는 로그만. IHM_HUB_DRIP_OFF=1이면 켜지 않는다(검사용 서버).
+let hubDripRunning = false;
+let hubDripNextAt = null;
+async function runHubDripTick() {
+  if (hubDripRunning) return;
+  hubDripRunning = true;
+  try {
+    const r = await runHubDrip({ projectDir, maxItems: DRIP_BATCH, now: new Date(), runHub: runPillar2Hub });
+    if (r.ran) console.log(`[분석 대기] ${r.done}편 분석 · 남음 ${r.left}편${r.blocked ? ' · 유튜브 막힘, 3시간 쉼' : ''}`);
+    if (r.error) console.error('[분석 대기] 오류:', r.error);
+  } catch (err) {
+    console.error('[분석 대기] 오류:', err.message);
+  } finally {
+    hubDripRunning = false;
+    hubDripNextAt = Date.now() + DRIP_INTERVAL_MIN * 60 * 1000; // allow-literal: 분 → 밀리초
+  }
+}
+if (process.env.IHM_HUB_DRIP_OFF !== '1') {
+  const firstDelayMs = 2 * 60 * 1000; // allow-literal: 서버를 켠 뒤 2분 뒤 첫 실행
+  hubDripNextAt = Date.now() + firstDelayMs;
+  setTimeout(runHubDripTick, firstDelayMs).unref();
+  setInterval(runHubDripTick, DRIP_INTERVAL_MIN * 60 * 1000).unref(); // allow-literal: 분 → 밀리초
+}
 
 server.listen(port, '127.0.0.1', () => {
   console.log(`YouTube Channel Lab: http://localhost:${port}`);

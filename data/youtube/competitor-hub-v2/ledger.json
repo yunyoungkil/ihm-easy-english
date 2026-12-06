@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T16:10:10.532Z",
+  "updatedAt": "2026-12-06T04:11:36.785Z",
   "entries": {
     "p_7llCpMpC0": {
       "status": "analyzed",
@@ -1032,73 +1032,12 @@
       "format": "쇼츠",
       "reason": "성인 영어 소리 교육이 아닌 예능·아이돌·클립 추정",
       "checkedAt": "2026-12-05T16:06:24.993Z"
-    }
-  },
-  "channelDefense": {
-    "UCV10iJPWgMrwnbyImNftcAA": {
-      "channelId": "UCV10iJPWgMrwnbyImNftcAA",
-      "channelTitle": "조밥잉글리쉬",
-      "consecutiveUnderperformed": 0,
-      "rankPenalty": 0,
-      "lastUnderperformedAt": null,
-      "dipExemptCount": 0,
-      "restoredReason": null,
-      "history": [
-        {
-          "videoId": "Ng6amm9qFrI",
-          "category": "true_winner",
-          "action": "정상/우대 복구",
-          "at": "2026-11-18T11:00:35Z"
-        }
-      ],
-      "updatedAt": "2026-12-05T16:10:10.532Z"
     },
-    "UCR8fzJ6zX3HeC2n-agUtyzg": {
-      "channelId": "UCR8fzJ6zX3HeC2n-agUtyzg",
-      "channelTitle": "다니엘 잉글리시 클럽! 다잉클!",
-      "consecutiveUnderperformed": 0,
-      "rankPenalty": 0,
-      "lastUnderperformedAt": null,
-      "dipExemptCount": 0,
-      "restoredReason": null,
-      "history": [
-        {
-          "videoId": "Ng6amm9qFrI",
-          "category": "true_winner",
-          "action": "정상/우대 복구",
-          "at": "2026-11-18T11:00:35Z"
-        }
-      ],
-      "updatedAt": "2026-12-05T16:10:10.532Z"
-    },
-    "UCE7K7KI2DVAUxleiclgFukA": {
-      "channelId": "UCE7K7KI2DVAUxleiclgFukA",
-      "channelTitle": "렉스쌤의 왕초보영어훈련소",
-      "consecutiveUnderperformed": 0,
-      "rankPenalty": 0,
-      "lastUnderperformedAt": null,
-      "dipExemptCount": 0,
-      "restoredReason": null,
-      "history": [
-        {
-          "videoId": "Ng6amm9qFrI",
-          "category": "true_winner",
-          "action": "정상/우대 복구",
-          "at": "2026-11-18T11:00:35Z"
-        }
-      ],
-      "updatedAt": "2026-12-05T16:10:10.532Z"
-    }
-  },
-  "outcomeFeedbackSummary": {
-    "updatedAt": "2026-12-05T16:10:10.532Z",
-    "recordedCount": 24,
-    "counts": {
-      "record_only": 12,
-      "underperformed_rest": 6,
-      "true_winner": 5,
-      "topic_worked_fix_content": 1,
-      "pending": 12
+    "U8mCVAwqhyw": {
+      "status": "excluded-non-edu",
+      "format": "쇼츠",
+      "reason": "성인 영어 소리 교육이 아닌 예능·아이돌·클립 추정",
+      "checkedAt": "2026-12-06T03:15:28.570Z"
     }
   }
 }

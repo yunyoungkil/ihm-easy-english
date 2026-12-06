@@ -13,6 +13,7 @@ import {
   oldestPendingDate,
   pendingBriefingLine,
   pendingPath,
+  prioritizePending,
   processPending,
   removePending,
   savePending,
@@ -159,6 +160,87 @@ test('processPending: 5번째 시도에도 안 되면 목록에서 빼 dropped�
     const kept = loadPending(dir).dropped;
     assert.equal(kept.length, DROPPED_KEEP);
     assert.equal(kept.at(-1).videoId, `v${DROPPED_KEEP + 4}`);
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
+});
+
+// 2026-12-06: 조금씩 분석한다. 중요한 순서, 위에서 N편만, 막히면 멈춤.
+const prio = (id, multiplier, extra = {}) => ({videoId: id, multiplier, sourceTag: '조사탭-롱폼-키워드', addedAt: '2026-12-05T01:00:00.000Z', ...extra});
+
+test('중요한 순서: 조사탭 먼저 → 배수 높은 순 → 매 3번째는 남은 것 중 가장 낮은 배수 → 배수 없음은 맨 뒤', () => {
+  const items = [
+    prio('o1', 50, {sourceTag: '키워드수집'}), // 조사탭이 아니면 배수가 높아도 뒤
+    prio('a5', 5), prio('a50', 50), prio('a20', 20), prio('a1', 1), prio('a10', 10), prio('a30', 30),
+    prio('anull', null),
+  ];
+  const got = prioritizePending(items).map((i) => i.videoId);
+  // 조사탭 묶음: 50, 30, (3번째=가장 낮은 1), 20, 10, (6번째=남은 중 가장 낮은 5)... 배수 없음 맨 뒤, 그 뒤 조사탭 아닌 것
+  assert.deepEqual(got, ['a50', 'a30', 'a1', 'a20', 'a10', 'a5', 'anull', 'o1']);
+  assert.equal(items[0].videoId, 'o1'); // 원본은 안 바뀐다
+});
+
+test('중요한 순서: 같은 배수는 addedAt 오래된 것 먼저, 3번째 자리 저배수도 같은 배수면 오래된 것', () => {
+  const got = prioritizePending([
+    prio('new20', 20, {addedAt: '2026-12-06T01:00:00.000Z'}), prio('old20', 20, {addedAt: '2026-12-04T01:00:00.000Z'}),
+    prio('new2', 2, {addedAt: '2026-12-06T01:00:00.000Z'}), prio('old2', 2, {addedAt: '2026-12-04T01:00:00.000Z'}),
+  ]).map((i) => i.videoId);
+  assert.deepEqual(got, ['old20', 'new20', 'old2', 'new2']);
+  assert.deepEqual(prioritizePending([]), []);
+});
+
+test('processPending maxItems: 중요한 순 위에서 N편만 처리하고 나머지는 손대지 않는다(시도 횟수도 그대로)', async () => {
+  const dir = tmpProject();
+  try {
+    savePending(dir, addPending({version: 1, items: []}, [
+      entry('low00000000', {multiplier: 3}), entry('high0000000', {multiplier: 40}), entry('mid00000000', {multiplier: 15}),
+    ], {now: new Date('2026-12-05T01:00:00Z')}));
+    const asked = [];
+    const runHub = async (opts) => { asked.push(opts.rawText); return {skipped: [{videoId: 'high0000000', reason: 'AI 분석 실패: 한도'}]}; };
+    const res = await processPending({projectDir: dir, runHub, maxItems: 2, now: new Date('2026-12-06T01:00:00Z')});
+    assert.equal(asked.length, 1);
+    assert.equal(asked[0], ['40배 https://www.youtube.com/watch?v=high0000000', '15배 https://www.youtube.com/watch?v=mid00000000'].join('\n'));
+    const left = loadPending(dir).items;
+    assert.equal(left.find((i) => i.videoId === 'high0000000').attempts, 1);
+    assert.equal(left.find((i) => i.videoId === 'mid00000000').attempts, 1); // 결과 없음 → 실제로 돌렸으니 +1
+    assert.equal(left.find((i) => i.videoId === 'low00000000').attempts, 0); // 손대지 않음
+    assert.equal(left.find((i) => i.videoId === 'low00000000').lastReason, '분석 대기(두 모델 한도)');
+    assert.equal(res.pendingLeft, 3);
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
+});
+
+test('processPending: 자막 받기가 막히면 허브에 stopOnTranscriptBlock을 켜 부르고, 요청조차 안 한 영상은 시도 횟수를 올리지 않으며, 뒤 묶음은 부르지 않는다', async () => {
+  const dir = tmpProject();
+  try {
+    const block = '자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)';
+    savePending(dir, addPending({version: 1, items: []}, [
+      entry('first000000', {multiplier: 30}), entry('second00000', {multiplier: 20}), entry('third000000', {multiplier: 10}),
+      entry('other000000', {multiplier: 5, sourceTag: '조사탭-쇼츠-최근'}),
+    ], {now: new Date('2026-12-05T01:00:00Z')}));
+    const calls = [];
+    const runHub = async (opts) => {
+      calls.push(opts);
+      return {transcriptBlocked: true, skipped: [
+        {videoId: 'first000000', reason: block},
+        {videoId: 'second00000', reason: block, notRequested: true},
+        {videoId: 'third000000', reason: block, notRequested: true},
+      ]};
+    };
+    const res = await processPending({projectDir: dir, runHub, now: new Date('2026-12-06T01:00:00Z')});
+    assert.equal(calls.length, 1); // 쇼츠 묶음은 부르지 않음
+    assert.equal(calls[0].stopOnTranscriptBlock, true);
+    assert.equal(res.transcriptBlocked, true);
+    const left = loadPending(dir).items;
+    assert.equal(left.find((i) => i.videoId === 'first000000').attempts, 1); // 실제로 요청해 막힌 첫 영상만 +1
+    assert.equal(left.find((i) => i.videoId === 'second00000').attempts, 0);
+    assert.equal(left.find((i) => i.videoId === 'third000000').attempts, 0);
+    assert.equal(left.find((i) => i.videoId === 'other000000').attempts, 0);
+    assert.equal(res.pendingLeft, 4);
+    // 안 막힌 호출은 transcriptBlocked가 false
+    const ok = await processPending({projectDir: dir, runHub: async () => ({skipped: []}), now: new Date('2026-12-06T02:00:00Z')});
+    assert.equal(ok.transcriptBlocked, false);
   } finally {
     rmSync(dir, {recursive: true, force: true});
   }

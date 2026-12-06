@@ -130,5 +130,23 @@
   "analyzedAt": "2026-11-18T16:07:08.622Z",
   "collectedVia": [
     "옛 수집 이관"
-  ]
+  ],
+  "studioSnapshots": {
+    "first": {
+      "date": "2026-12-06",
+      "views": 460000,
+      "viewsText": "46만회",
+      "multiplier": null,
+      "capped": false,
+      "sourceTag": "조사탭-롱폼-키워드"
+    },
+    "latest": {
+      "date": "2026-12-06",
+      "views": 460000,
+      "viewsText": "46만회",
+      "multiplier": null,
+      "capped": false,
+      "sourceTag": "조사탭-롱폼-키워드"
+    }
+  }
 }

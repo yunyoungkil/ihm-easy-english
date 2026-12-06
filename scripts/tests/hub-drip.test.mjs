@@ -1,0 +1,171 @@
+// 경쟁 영상 분석 대기를 조금씩 분석하는 PC별 쉬기 상태 (2026-12-06 대표님 결정)
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync} from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+
+import {
+  BLOCK_REST_HOURS,
+  DAWN_BATCH,
+  DRIP_BATCH,
+  DRIP_INTERVAL_MIN,
+  acquireDripLock,
+  dripDir,
+  dripRestSuffix,
+  dripStatusLine,
+  readDripState,
+  recordDripBlock,
+  runHubDrip,
+} from '../hub-drip.mjs';
+import {addPending, loadPending, savePending} from '../hub-pending.mjs';
+
+const setup = () => {
+  const root = mkdtempSync(path.join(os.tmpdir(), 'hub-drip-'));
+  const projectDir = path.join(root, 'project');
+  mkdirSync(path.join(projectDir, 'data', 'youtube', 'competitor-hub-v2', 'items'), {recursive: true});
+  const local = path.join(root, 'local');
+  return {root, projectDir, statePath: path.join(local, 'hub-drip-state.json'), lockPath: path.join(local, 'hub-drip.lock')};
+};
+const entry = (id, multiplier) => ({videoId: id, multiplier, capped: false, sourceTag: '조사탭-롱폼-키워드', query: '영어', lastReason: '자막 받기 막힘(…)'});
+const BLOCK = '자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)';
+const NOW = new Date('2026-12-06T03:00:00.000Z');
+
+test('상수: 20분마다 3편, 새벽 10편, 막히면 3시간', () => {
+  assert.deepEqual([DRIP_INTERVAL_MIN, DRIP_BATCH, DAWN_BATCH, BLOCK_REST_HOURS], [20, 3, 10, 3]);
+});
+
+test('상태 파일 위치: 저장소 밖 PC 로컬 폴더(LOCALAPPDATA), 시험은 IHM_HUB_DRIP_DIR로 바꾼다', () => {
+  assert.equal(dripDir({LOCALAPPDATA: 'C:\\Users\\x\\AppData\\Local'}), path.join('C:\\Users\\x\\AppData\\Local', 'ihm-easy-english'));
+  assert.equal(dripDir({IHM_HUB_DRIP_DIR: '/tmp/z', LOCALAPPDATA: 'C:\\a'}), '/tmp/z');
+});
+
+test('readDripState: 없거나 깨진 파일은 빈 상태', () => {
+  const t = setup();
+  try {
+    assert.deepEqual(readDripState(t.statePath), {});
+    mkdirSync(path.dirname(t.statePath), {recursive: true});
+    writeFileSync(t.statePath, '{깨짐');
+    assert.deepEqual(readDripState(t.statePath), {});
+  } finally { rmSync(t.root, {recursive: true, force: true}); }
+});
+
+test('잠금: 처음은 잡고 두 번째는 못 잡고, 1시간 지난 잠금은 무시한다', () => {
+  const t = setup();
+  try {
+    assert.equal(acquireDripLock(t.lockPath), true);
+    assert.equal(acquireDripLock(t.lockPath), false);
+    const old = new Date(Date.now() - 61 * 60 * 1000);
+    utimesSync(t.lockPath, old, old);
+    assert.equal(acquireDripLock(t.lockPath), true);
+  } finally { rmSync(t.root, {recursive: true, force: true}); }
+});
+
+test('runHubDrip: 대기가 없으면 허브를 부르지 않는다', async () => {
+  const t = setup();
+  try {
+    let called = 0;
+    const r = await runHubDrip({projectDir: t.projectDir, now: NOW, runHub: async () => { called += 1; return {skipped: []}; }, statePath: t.statePath, lockPath: t.lockPath});
+    assert.equal(r.ran, false);
+    assert.equal(r.skippedReason, '대기 없음');
+    assert.equal(called, 0);
+    assert.equal(existsSync(t.lockPath), false); // 잠금은 풀린다
+  } finally { rmSync(t.root, {recursive: true, force: true}); }
+});
+
+test('runHubDrip: 중요한 순 위에서 maxItems편만 돌리고 상태에 마지막 실행을 적는다', async () => {
+  const t = setup();
+  try {
+    savePending(t.projectDir, addPending({version: 1, items: []}, [entry('aaaaaaaaaaa', 5), entry('bbbbbbbbbbb', 50), entry('ccccccccccc', 20), entry('ddddddddddd', 30)], {now: new Date('2026-12-05T01:00:00Z')}));
+    const asked = [];
+    const runHub = async (o) => { asked.push(o.rawText); return {skipped: []}; };
+    const r = await runHubDrip({projectDir: t.projectDir, maxItems: 3, now: NOW, runHub, statePath: t.statePath, lockPath: t.lockPath});
+    assert.equal(r.ran, true);
+    assert.equal(r.blocked, false);
+    assert.equal(r.blockedUntil, null);
+    assert.equal(r.left, 4); // 가짜 허브는 아무것도 저장하지 않아 모두 남음(시도 +1)
+    assert.match(asked[0], /^50배 .*bbbbbbbbbbb\n30배 .*ddddddddddd\n5배 .*aaaaaaaaaaa$/); // 50, 30, 3번째는 가장 낮은 5
+    assert.equal(loadPending(t.projectDir).items.find((i) => i.videoId === 'ccccccccccc').attempts, 0); // 손대지 않음
+    const st = readDripState(t.statePath);
+    assert.equal(st.lastRunAt, NOW.toISOString());
+    assert.equal(st.blockedUntil, null);
+    assert.equal(st.lastResult.left, 4);
+  } finally { rmSync(t.root, {recursive: true, force: true}); }
+});
+
+test('runHubDrip: 자막이 막히면 이 PC를 3시간 쉬게 하고, 쉬는 동안은 허브를 부르지 않는다', async () => {
+  const t = setup();
+  try {
+    savePending(t.projectDir, addPending({version: 1, items: []}, [entry('aaaaaaaaaaa', 50), entry('bbbbbbbbbbb', 40)], {now: new Date('2026-12-05T01:00:00Z')}));
+    let called = 0;
+    const runHub = async () => { called += 1; return {transcriptBlocked: true, skipped: [{videoId: 'aaaaaaaaaaa', reason: BLOCK}, {videoId: 'bbbbbbbbbbb', reason: BLOCK, notRequested: true}]}; };
+    const r = await runHubDrip({projectDir: t.projectDir, now: NOW, runHub, statePath: t.statePath, lockPath: t.lockPath});
+    assert.equal(r.blocked, true);
+    const until = new Date(NOW.getTime() + 3 * 3600 * 1000).toISOString();
+    assert.equal(r.blockedUntil, until);
+    assert.equal(readDripState(t.statePath).blockedUntil, until);
+    // 1시간 뒤: 쉬는 중
+    const r2 = await runHubDrip({projectDir: t.projectDir, now: new Date(NOW.getTime() + 3600 * 1000), runHub, statePath: t.statePath, lockPath: t.lockPath});
+    assert.equal(r2.ran, false);
+    assert.equal(r2.skippedReason, '쉬는 중');
+    assert.equal(r2.blockedUntil, until);
+    assert.equal(r2.left, 2);
+    assert.equal(called, 1);
+    // 3시간 뒤: 다시 돈다
+    const r3 = await runHubDrip({projectDir: t.projectDir, now: new Date(NOW.getTime() + 3 * 3600 * 1000 + 1000), runHub: async () => ({skipped: []}), statePath: t.statePath, lockPath: t.lockPath});
+    assert.equal(r3.ran, true);
+    assert.equal(readDripState(t.statePath).blockedUntil, null);
+  } finally { rmSync(t.root, {recursive: true, force: true}); }
+});
+
+test('runHubDrip: 다른 실행이 잠금을 잡고 있으면 건너뛰고 pending.json을 건드리지 않는다', async () => {
+  const t = setup();
+  try {
+    savePending(t.projectDir, addPending({version: 1, items: []}, [entry('aaaaaaaaaaa', 50)], {now: new Date('2026-12-05T01:00:00Z')}));
+    const before = readFileSync(path.join(t.projectDir, 'data', 'youtube', 'competitor-hub-v2', 'pending.json'), 'utf8');
+    assert.equal(acquireDripLock(t.lockPath), true);
+    let called = 0;
+    const r = await runHubDrip({projectDir: t.projectDir, now: NOW, runHub: async () => { called += 1; return {skipped: []}; }, statePath: t.statePath, lockPath: t.lockPath});
+    assert.equal(r.skippedReason, '다른 실행 중');
+    assert.equal(r.ran, false);
+    assert.equal(called, 0);
+    assert.equal(existsSync(t.lockPath), true); // 남의 잠금은 풀지 않는다
+    assert.equal(readFileSync(path.join(t.projectDir, 'data', 'youtube', 'competitor-hub-v2', 'pending.json'), 'utf8'), before);
+  } finally { rmSync(t.root, {recursive: true, force: true}); }
+});
+
+test('runHubDrip: 허브가 던져도 던지지 않고 잠금을 푼다', async () => {
+  const t = setup();
+  try {
+    savePending(t.projectDir, addPending({version: 1, items: []}, [entry('aaaaaaaaaaa', 50)], {now: new Date('2026-12-05T01:00:00Z')}));
+    const r = await runHubDrip({projectDir: t.projectDir, now: NOW, runHub: async () => { throw new Error('API 키 없음'); }, statePath: t.statePath, lockPath: t.lockPath});
+    assert.equal(r.ran, true); // processPending이 묶음 실패로 잡아 시도 +1
+    assert.equal(existsSync(t.lockPath), false);
+    assert.equal(loadPending(t.projectDir).items[0].attempts, 1);
+  } finally { rmSync(t.root, {recursive: true, force: true}); }
+});
+
+test('화면·브리핑 한 줄: 쉬는 중/다음 분석/곧 분석/대기 없음', () => {
+  const at = (h, m) => new Date(2026, 11, 6, h, m, 0); // 이 PC 시계 기준
+  assert.equal(dripStatusLine({blockedUntil: at(15, 20).toISOString()}, 38, at(12, 0)), '분석 대기 38편 · 유튜브 막힘으로 15:20까지 쉬는 중');
+  assert.equal(dripStatusLine({lastRunAt: at(12, 20).toISOString()}, 38, at(12, 30)), '분석 대기 38편 · 다음 분석 12:40');
+  assert.equal(dripStatusLine({nextRunAt: at(12, 45).toISOString(), lastRunAt: at(12, 20).toISOString()}, 5, at(12, 30)), '분석 대기 5편 · 다음 분석 12:45'); // 서버가 아는 시각이 우선
+  assert.equal(dripStatusLine({}, 38, at(12, 30)), '분석 대기 38편 · 곧 분석');
+  assert.equal(dripStatusLine({blockedUntil: at(9, 0).toISOString()}, 3, at(12, 0)), '분석 대기 3편 · 곧 분석'); // 쉬는 시간이 지났다
+  assert.equal(dripStatusLine({}, 0, at(12, 0)), '분석 대기 없음');
+  assert.equal(dripRestSuffix({blockedUntil: at(15, 20).toISOString()}, at(12, 0)), ' · 유튜브 막힘으로 15:20까지 쉬는 중');
+  assert.equal(dripRestSuffix({blockedUntil: at(9, 0).toISOString()}, at(12, 0)), '');
+  assert.equal(dripRestSuffix({}, at(12, 0)), '');
+});
+
+test('recordDripBlock: 다른 칸은 지키고 blockedUntil만 지금 + 3시간으로 적는다', () => {
+  const t = setup();
+  try {
+    mkdirSync(path.dirname(t.statePath), {recursive: true});
+    writeFileSync(t.statePath, JSON.stringify({lastRunAt: 'x', lastResult: {done: 1}}));
+    assert.equal(recordDripBlock({statePath: t.statePath, now: NOW}), true);
+    const st = readDripState(t.statePath);
+    assert.equal(st.blockedUntil, new Date(NOW.getTime() + 3 * 3600 * 1000).toISOString());
+    assert.equal(st.lastRunAt, 'x');
+  } finally { rmSync(t.root, {recursive: true, force: true}); }
+});

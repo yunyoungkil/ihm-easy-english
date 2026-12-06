@@ -250,3 +250,18 @@ test('분석 3덩어리: 한도가 아닌 실패는 다른 모델로 넘기지 �
     rmSync(dir, {recursive: true, force: true});
   }
 });
+
+test('자막 막힘 문: 켜 두면 막힌 뒤 후보는 요청하지 않는 표시(notRequested)로 건너뛰고, 꺼 두면 막혀도 계속 요청한다', async () => {
+  const {createTranscriptGate, describeTranscriptSkip, TRANSCRIPT_BLOCK_REASON} = await import('../pillar2-competitor-hub.mjs');
+  assert.equal(describeTranscriptSkip('IpBlocked: YouTube is blocking requests from your IP'), TRANSCRIPT_BLOCK_REASON);
+  const on = createTranscriptGate(true);
+  assert.equal(on.isBlocked(), false);
+  on.observe(describeTranscriptSkip('자막 없음')); // 막힘이 아니면 그대로
+  assert.equal(on.isBlocked(), false);
+  on.observe(TRANSCRIPT_BLOCK_REASON);
+  assert.equal(on.isBlocked(), true);
+  assert.deepEqual(on.skipEntry('vvvvvvvvvvv'), {videoId: 'vvvvvvvvvvv', reason: TRANSCRIPT_BLOCK_REASON, notRequested: true});
+  const off = createTranscriptGate(false);
+  off.observe(TRANSCRIPT_BLOCK_REASON);
+  assert.equal(off.isBlocked(), false);
+});

@@ -1,12 +1,15 @@
 // 조사탭(유튜브 스튜디오) 제미나이 결과 파일 → 기둥 2 허브 (2026-12-04 사용자 확정: 하루 1회, 겹친 영상은 사전 검사로 빼고 새 영상만 분석)
 // 순서: 다운로드 폴더의 gemini-code-*.json 전부 읽기 → 노이즈 제목 빼기 → 허브에 이미 있는 영상은 스튜디오 숫자만 갱신(토큰 0, 12/05)
-//      → 새 영상 중 배수 높은 5편 + 낮은 2편 → 허브 저장(분석 못 한 영상은 분석 대기 목록으로) → 확인 뒤 읽은 파일 전부 삭제(빈 파일 포함 · 깨진 파일은 남기고 어느 조사 설정인지 알림, 12/05)
+//      → 새 영상 중 배수 높은 5편 + 낮은 2편 → 분석 대기 목록에 줄만 세움(AI 분석·자막 요청은 안 함, 12/06: 한꺼번에 요청하면 유튜브가 이 PC를 막는다)
+//      → 확인 뒤 읽은 파일 전부 삭제(빈 파일 포함 · 깨진 파일은 남기고 어느 조사 설정인지 알림, 12/05)
+// 분석은 서버가 켜져 있는 동안 20분마다 3편씩, 새벽 루프가 10편씩 한다(scripts/hub-drip.mjs).
 // 사용: node scripts/import-studio-research.mjs [--dry-run] [--keep-files] [--dir=다운로드폴더]
 import {existsSync, mkdirSync, readdirSync, readFileSync, renameSync, unlinkSync, writeFileSync} from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {addPending, isRetryableReason, loadPending, removePending, savePending} from './hub-pending.mjs';
+import {addPending, isRetryableReason, loadPending, savePending} from './hub-pending.mjs';
+import {DRIP_BATCH, DRIP_INTERVAL_MIN} from './hub-drip.mjs';
 
 export const HIGH_PICK = 5; // allow-literal: 단계별 고배수 5편(브리핑 지침 6단계 릴레이)
 export const LOW_PICK = 2; // allow-literal: 단계별 저배수 대조 2편
@@ -270,46 +273,27 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   console.log(`있던 영상 숫자 갱신 ${upd.updated}편${dryRun ? '(dry-run: 쓰지 않음)' : ''}${upd.failed.length ? ` · 읽기 실패 ${upd.failed.join(', ')}` : ''}`);
   if (dryRun) process.exit(0);
 
-  const {runPillar2Hub: rawRunHub} = await import('./pillar2-competitor-hub.mjs');
-  const runPillar2Hub = shareAnalysisRouter(rawRunHub); // 이번 가져오기 안에서 분석 길잡이는 한 번만 만든다
-  let saved = 0;
+  // 줄만 세운다(12/06 대표님): 고른 새 영상은 AI 분석 없이 분석 대기 목록에 넣고, 분석은 조금씩 따로 한다.
   let queued = 0; // 분석 대기 목록에 적은 영상 수
   let unsavedRetryables = 0; // 목록에 못 적은 영상 수(있으면 다운로드 파일을 남긴다)
   let pendingDoc = null;
-  try { pendingDoc = loadPending(projectDir); } catch (err) { console.log(`분석 대기 목록을 읽지 못했습니다(${err.message}). 다시 돌릴 영상이 생기면 다운로드 파일을 남깁니다.`); }
-  const toPending = (entries, doneIds = []) => {
-    if (!entries.length && !doneIds.length) return;
+  try { pendingDoc = loadPending(projectDir); } catch (err) { console.log(`분석 대기 목록을 읽지 못했습니다(${err.message}). 새 영상은 줄 세울 수 없어 다운로드 파일을 남깁니다.`); }
+  for (const b of batches) {
+    if (!b.picked.length) continue;
+    const entries = b.picked.map((v) => ({videoId: v.videoId, multiplier: v.multiplier, capped: v.capped, sourceTag: b.sourceTag, query: b.query}));
     try {
       if (!pendingDoc) throw new Error('목록을 읽지 못함');
-      const next = removePending(addPending(pendingDoc, entries), doneIds);
+      const next = addPending(pendingDoc, entries);
       savePending(projectDir, next);
       pendingDoc = next;
       queued += entries.length;
+      console.log(`  ${b.sourceTag}: 분석 대기로 ${entries.length}편`);
     } catch (err) {
       unsavedRetryables += entries.length;
-      console.log(`  분석 대기 목록에 못 적음(${entries.length}편): ${err.message}`);
-    }
-  };
-  for (const b of batches) {
-    if (!b.picked.length) continue;
-    const rawText = b.picked.map((v) => `${v.multiplier}배 https://www.youtube.com/watch?v=${v.videoId}`).join('\n');
-    const asEntry = (v, lastReason) => ({videoId: v.videoId, multiplier: v.multiplier, capped: v.capped, sourceTag: b.sourceTag, query: b.query, lastReason: String(lastReason).split('\n')[0].slice(0, 200)});
-    try {
-      const res = await runPillar2Hub({keywords: b.query ? [b.query] : [], rawText, sourceTag: b.sourceTag, limit: b.picked.length, minOutlierRatio: 0});
-      saved += res.analyzedCount || 0;
-      const retry = countRetryableSkips(res.skipped);
-      console.log(`  ${b.sourceTag}: 저장 ${res.analyzedCount} · 건너뜀 ${res.skipped.length}${retry ? ` (그중 다시 돌릴 영상 ${retry})` : ''}`);
-      for (const s of res.skipped) console.log(`    건너뜀 ${s.videoId}: ${String(s.reason).split('\n')[0].slice(0, 200)}`);
-      const byId = new Map(b.picked.map((v) => [v.videoId, v]));
-      const entries = res.skipped.filter((s) => isRetryableReason(s.reason) && byId.has(s.videoId)).map((s) => asEntry(byId.get(s.videoId), s.reason));
-      toPending(entries, (res.analyzed || []).map((a) => a.videoId)); // 분석이 끝난 영상은 대기 목록에서 뺀다
-    } catch (err) {
-      console.log(`  ${b.sourceTag}: 실패 — ${err.message}`);
-      toPending(b.picked.map((v) => asEntry(v, `묶음 실패: ${err.message}`)));
+      console.log(`  ${b.sourceTag}: 분석 대기 목록에 못 적음(${entries.length}편): ${err.message}`);
     }
   }
-  console.log(`새로 저장 ${saved}편`);
-  if (queued) console.log(`분석 대기로 넘김 ${queued}편(다음 새벽 매일 루프가 먼저 분석)`);
+  console.log(`분석 대기로 넣음 ${queued}편 — 서버가 켜져 있는 동안 ${DRIP_INTERVAL_MIN}분마다 ${DRIP_BATCH}편씩 분석`);
   // 사용자 규칙(12/04): 확인 후 옮겼으면 파일 삭제. 다시 돌릴 영상을 분석 대기 목록에 다 적었으면 파일은 필요 없다(12/05).
   let deleted = 0;
   const keepSet = new Set(unreadable.map((u) => u.file));
@@ -323,6 +307,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   }
   // 깨진 파일 기록(12/05~ 5일 시험: 새 요청문으로 따옴표 깨짐이 다시 나오는지 이 기록으로 판정한다)
   const brokenLog = unreadable.map((u) => ({file: u.file, kind: u.kind, label: u.label, title: u.title}));
-  const rec = recordStudioImportRun(projectDir, {at: new Date().toISOString(), pc: os.hostname(), files: files.length, saved, updated: upd.updated, pending: queued, deleted, broken: brokenLog});
+  const rec = recordStudioImportRun(projectDir, {at: new Date().toISOString(), pc: os.hostname(), files: files.length, saved: 0, updated: upd.updated, pending: queued, deleted, broken: brokenLog});
   if (!rec.ok) console.log(`가져오기 기록을 못 남김: ${rec.error}`);
 }

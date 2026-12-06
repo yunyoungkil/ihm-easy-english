@@ -278,5 +278,23 @@
   "analyzedAt": "2026-12-03T10:12:47.570Z",
   "collectedVia": [
     "API 자동 수집"
-  ]
+  ],
+  "studioSnapshots": {
+    "first": {
+      "date": "2026-12-06",
+      "views": 400000,
+      "viewsText": "40만회",
+      "multiplier": 3,
+      "capped": false,
+      "sourceTag": "조사탭-롱폼-실적우수"
+    },
+    "latest": {
+      "date": "2026-12-06",
+      "views": 400000,
+      "viewsText": "40만회",
+      "multiplier": 3,
+      "capped": false,
+      "sourceTag": "조사탭-롱폼-실적우수"
+    }
+  }
 }

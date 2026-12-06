@@ -228,5 +228,23 @@
   "analyzedAt": "2026-12-04T03:53:00.210Z",
   "collectedVia": [
     "인사이트 조사탭"
-  ]
+  ],
+  "studioSnapshots": {
+    "first": {
+      "date": "2026-12-06",
+      "views": 110000,
+      "viewsText": "11만회",
+      "multiplier": 9,
+      "capped": false,
+      "sourceTag": "조사탭-롱폼-최근"
+    },
+    "latest": {
+      "date": "2026-12-06",
+      "views": 110000,
+      "viewsText": "11만회",
+      "multiplier": 9,
+      "capped": false,
+      "sourceTag": "조사탭-롱폼-최근"
+    }
+  }
 }

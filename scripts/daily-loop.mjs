@@ -154,18 +154,34 @@ async function run() {
   // 기둥 2(경쟁 허브 v2) 1시 자동 수집(2026-12-03/04): 기둥 1 유튜브 키워드 순환 + 쇼츠·롱폼 일별 교차 + 고배수 3배↑·저배수 대조군 선별.
   await step('pillar2Hub', async () => {
     const {runPillar2Hub, pickDailyFormatPreference, pickDailyPillar1Keywords} = await import('./pillar2-competitor-hub.mjs');
-    // 분석 대기 목록(대표님이 낮에 넣은 조사탭 영상 중 두 모델 한도로 못 한 것)을 평소 수집보다 먼저 분석한다(2026-12-05). 오류가 나도 평소 수집은 계속한다.
-    let pending = {pendingDone: 0, pendingDropped: [], pendingLeft: 0, router: null, error: null};
+    // 분석 대기 목록(대표님이 낮에 넣은 조사탭 영상)을 평소 수집보다 먼저 중요한 순으로 10편만 분석한다(2026-12-05, 12/06 조금씩).
+    // 이 PC가 유튜브에 막혀 쉬는 중이면 건너뛰고, 자막 받기가 막히면 이 PC를 3시간 쉬게 한다. 오류가 나도 평소 수집은 계속한다.
+    let pending = {pendingDone: 0, pendingDropped: [], pendingLeft: 0, router: null, blocked: false, error: null};
+    let restingBlocked = false;
     try {
-      const {processPending} = await import('./hub-pending.mjs');
-      pending = await processPending({projectDir, runHub: runPillar2Hub, now: new Date()});
+      const {runHubDrip, DAWN_BATCH} = await import('./hub-drip.mjs');
+      const drip = await runHubDrip({projectDir, maxItems: DAWN_BATCH, now: new Date(), runHub: runPillar2Hub});
+      restingBlocked = drip.skippedReason === '쉬는 중' || drip.blocked;
+      pending = {
+        pendingDone: drip.done,
+        pendingDropped: drip.result?.pendingDropped || [],
+        pendingLeft: drip.left,
+        router: drip.result?.router || null,
+        blocked: drip.blocked,
+        error: drip.error,
+      };
+      if (drip.skippedReason) pending.skippedReason = drip.skippedReason;
     } catch (err) {
       pending.error = `분석 대기 처리 실패: ${err.message}`;
     }
     const keywords = pickDailyPillar1Keywords(projectDir, now, 2);
     const formatPreference = pickDailyFormatPreference(now);
-    const {analysisRouter, ...res} = await runPillar2Hub({keywords, limit: 2, minOutlierRatio: 3, formatPreference, now: new Date(), analysisRouter: pending.router}); // allow-literal: 1시 자동 고배수 선별 최소 배수 기준(3배)
-    return {...res, pendingDone: pending.pendingDone, pendingDropped: pending.pendingDropped.length, pendingLeft: pending.pendingLeft, ...(pending.error ? {pendingError: pending.error} : {})};
+    const {analysisRouter, ...res} = await runPillar2Hub({keywords, limit: 2, minOutlierRatio: 3, formatPreference, now: new Date(), analysisRouter: pending.router, stopOnTranscriptBlock: true}); // allow-literal: 1시 자동 고배수 선별 최소 배수 기준(3배)
+    // 평소 수집에서 자막이 막혔다면 이 PC를 쉬게 해 낮 동안 서버 drip이 곧바로 또 요청하지 않게 한다.
+    if (res.transcriptBlocked && !restingBlocked) {
+      try { (await import('./hub-drip.mjs')).recordDripBlock({now: new Date()}); } catch { /* 쉬기 기록 실패는 수집 결과에 영향 없음 */ }
+    }
+    return {...res, pendingDone: pending.pendingDone, pendingDropped: pending.pendingDropped.length, pendingLeft: pending.pendingLeft, blocked: Boolean(pending.blocked || res.transcriptBlocked), ...(pending.skippedReason ? {pendingSkipped: pending.skippedReason} : {}), ...(pending.error ? {pendingError: pending.error} : {})};
   });
 
   // 영상별 전체 기간 시청률·구독 수치를 받는다(2026-11-13). 기준선이 기간 밖 영상을 못 쓰던 문제를 없앤다. 한 번에 일부씩, 14일마다 새로 받는다.

@@ -1,5 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+import {existsSync, mkdirSync, mkdtempSync, readFileSync as readFileSyncFs, rmSync as rmSyncFs, writeFileSync as writeFileSyncFs} from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
 
 import {describeBrokenFile, normalizeVideo, parseResearchFile, selectNewVideos} from '../import-studio-research.mjs';
 
@@ -227,4 +232,33 @@ test('못 읽은 파일: 제목이 아닌 곳이 깨지면 형식 깨짐, 줄 �
   assert.equal(d.kind, 'json');
   assert.equal(d.line, 3);
   assert.equal(d.label, '롱폼');
+});
+
+// 2026-12-06: 가져오기는 줄만 세운다. 고른 새 영상은 AI 분석·자막 요청 없이 분석 대기 목록에만 넣는다(유튜브가 한꺼번에 요청하면 이 PC를 막는다).
+test('가져오기 실행: 새 영상은 분석 대기 목록에 넣고(분석 안 함), 안내 한 줄을 내고, 다운로드 파일을 지운다', () => {
+  const root = mkdtempSync(path.join(os.tmpdir(), 'import-queue-'));
+  try {
+    const project = path.join(root, 'project');
+    const downloads = path.join(root, 'downloads');
+    mkdirSync(path.join(project, 'data', 'youtube', 'competitor-hub-v2', 'items'), {recursive: true});
+    mkdirSync(downloads, {recursive: true});
+    const videos = [
+      {title: '영어 발음 비법', link: 'https://www.youtube.com/watch?v=AAAAAAAAAAA', performance_multiplier: '12배', views: '5.1만회'},
+      {title: '영어 듣기 비법', link: 'https://www.youtube.com/watch?v=BBBBBBBBBBB', performance_multiplier: '3배', views: '1천회'},
+    ];
+    writeFileSyncFs(path.join(downloads, 'gemini-code-1.json'), JSON.stringify({search_query: '영어 발음', filter_buttons: [{name: '동영상', status: '선택됨'}], videos}));
+    const script = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'import-studio-research.mjs');
+    const r = spawnSync(process.execPath, [script, `--dir=${downloads}`], {cwd: project, encoding: 'utf8'});
+    assert.equal(r.status, 0, r.stderr);
+    assert.match(r.stdout, /분석 대기로 넣음 2편 — 서버가 켜져 있는 동안 20분마다 3편씩 분석/);
+    const pending = JSON.parse(readFileSyncFs(path.join(project, 'data', 'youtube', 'competitor-hub-v2', 'pending.json'), 'utf8'));
+    assert.deepEqual(pending.items.map((i) => [i.videoId, i.multiplier, i.sourceTag, i.query, i.attempts]).sort(),
+      [['AAAAAAAAAAA', 12, '조사탭-롱폼-키워드', '영어 발음', 0], ['BBBBBBBBBBB', 3, '조사탭-롱폼-키워드', '영어 발음', 0]]);
+    assert.equal(existsSync(path.join(downloads, 'gemini-code-1.json')), false); // 목록에 다 적었으니 파일 삭제
+    const log = JSON.parse(readFileSyncFs(path.join(project, 'data', 'youtube', 'studio-import-log.json'), 'utf8'));
+    assert.equal(log.runs[0].pending, 2);
+    assert.equal(log.runs[0].saved, 0);
+  } finally {
+    rmSyncFs(root, {recursive: true, force: true});
+  }
 });

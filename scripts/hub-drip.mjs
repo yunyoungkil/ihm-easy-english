@@ -1,0 +1,129 @@
+// 경쟁 영상 분석 대기를 "조금씩" 분석하는 PC별 쉬기 상태 (2026-12-06 대표님 결정)
+// 배경: 한 번에 많이 요청하면 유튜브가 이 PC의 자막 요청을 막는다(12/05~06 조사탭 가져오기 35편 중 33편 막힘).
+// 그래서 서버가 켜져 있는 동안 20분마다 3편, 새벽 루프는 10편만 분석하고, 막히면 이 PC만 3시간 쉰다.
+// 상태 파일은 저장소 밖 PC 로컬(%LOCALAPPDATA%\ihm-easy-english\hub-drip-state.json) = {blockedUntil, lastRunAt, lastResult}.
+// PC마다 막힘이 다르므로 git·구글 드라이브로 공유하지 않는다.
+import {mkdirSync, readFileSync, renameSync, statSync, unlinkSync, writeFileSync} from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {loadPending, processPending} from './hub-pending.mjs';
+
+export const DRIP_INTERVAL_MIN = 20; // allow-literal: 서버가 켜져 있는 동안 20분마다(2026-12-06 대표님 결정)
+export const DRIP_BATCH = 3; // allow-literal: 서버 drip은 한 번에 3편
+export const DAWN_BATCH = 10; // allow-literal: 새벽 루프는 한 번에 10편
+export const BLOCK_REST_HOURS = 3; // allow-literal: 막히면 이 PC는 3시간 쉰다
+export const DRIP_LOCK_STALE_MS = 60 * 60 * 1000; // allow-literal: 잠금 파일이 1시간 넘으면 죽은 것으로 본다
+
+/** PC 로컬 폴더(저장소 밖). 시험은 IHM_HUB_DRIP_DIR로 바꾼다. */
+export function dripDir(env = process.env) {
+  if (env.IHM_HUB_DRIP_DIR) return env.IHM_HUB_DRIP_DIR;
+  const base = env.LOCALAPPDATA || path.join(os.homedir(), '.local', 'share');
+  return path.join(base, 'ihm-easy-english');
+}
+export const dripStatePath = (env = process.env) => path.join(dripDir(env), 'hub-drip-state.json');
+export const dripLockPath = (env = process.env) => path.join(dripDir(env), 'hub-drip.lock');
+
+/** 상태를 읽는다. 없거나 깨졌으면 빈 상태(쉬는 중 아님). */
+export function readDripState(statePath = dripStatePath()) {
+  try {
+    const j = JSON.parse(readFileSync(statePath, 'utf8').replace(/^﻿/, ''));
+    return j && typeof j === 'object' ? j : {};
+  } catch {
+    return {};
+  }
+}
+
+/** 상태를 쓴다. 실패해도 던지지 않고 false(분석 자체를 막지 않으려고). */
+export function writeDripState(statePath, state) {
+  try {
+    mkdirSync(path.dirname(statePath), {recursive: true});
+    const tmp = `${statePath}.tmp`;
+    writeFileSync(tmp, JSON.stringify(state, null, 2) + '\n', 'utf8');
+    renameSync(tmp, statePath);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** 같은 PC에서 서버 drip과 새벽 루프가 동시에 pending.json을 쓰지 않게 하는 잠금(pillar1-keywords의 acquireNaverAutoLock과 같은 방식). */
+export function acquireDripLock(lockPath, {nowMs = Date.now(), staleMs = DRIP_LOCK_STALE_MS} = {}) {
+  try {
+    if (nowMs - statSync(lockPath).mtimeMs < staleMs) return false;
+    unlinkSync(lockPath);
+  } catch { /* 잠금 파일이 없으면 그대로 만든다 */ }
+  try {
+    mkdirSync(path.dirname(lockPath), {recursive: true});
+    writeFileSync(lockPath, String(process.pid), {flag: 'wx'});
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+const pad2 = (n) => String(n).padStart(2, '0');
+/** 이 PC 시계의 HH:MM. */
+export const clockText = (date) => `${pad2(date.getHours())}:${pad2(date.getMinutes())}`;
+
+const restUntil = (state, now) => {
+  const t = state?.blockedUntil ? new Date(state.blockedUntil) : null;
+  return t && Number.isFinite(t.getTime()) && t.getTime() > now.getTime() ? t : null;
+};
+
+/** 쉬는 중이면 " · 유튜브 막힘으로 HH:MM까지 쉬는 중", 아니면 빈 글자(시작 브리핑 줄 뒤에 붙인다). */
+export function dripRestSuffix(state, now = new Date()) {
+  const t = restUntil(state, now);
+  return t ? ` · 유튜브 막힘으로 ${clockText(t)}까지 쉬는 중` : '';
+}
+
+/**
+ * 화면용 한 줄. 예: "분석 대기 38편 · 다음 분석 12:40" / "분석 대기 38편 · 유튜브 막힘으로 15:20까지 쉬는 중".
+ * 서버가 다음 실행 시각을 알면 state.nextRunAt으로 넘기고, 없으면 마지막 실행 + 20분으로 본다.
+ */
+export function dripStatusLine(state, pendingCount, now = new Date()) {
+  if (!pendingCount) return '분석 대기 없음';
+  const head = `분석 대기 ${pendingCount}편`;
+  const rest = restUntil(state, now);
+  if (rest) return `${head} · 유튜브 막힘으로 ${clockText(rest)}까지 쉬는 중`;
+  const nextRaw = state?.nextRunAt || (state?.lastRunAt ? new Date(new Date(state.lastRunAt).getTime() + DRIP_INTERVAL_MIN * 60 * 1000).toISOString() : null); // allow-literal: 분 → 밀리초
+  const next = nextRaw ? new Date(nextRaw) : null;
+  if (next && Number.isFinite(next.getTime()) && next.getTime() > now.getTime()) return `${head} · 다음 분석 ${clockText(next)}`;
+  return `${head} · 곧 분석`;
+}
+
+/** 자막이 막혔다고 알게 됐을 때(허브 수집 등) 이 PC를 쉬게 한다. 쓰기 실패는 false. */
+export function recordDripBlock({statePath = dripStatePath(), now = new Date()} = {}) {
+  const prev = readDripState(statePath);
+  const blockedUntil = new Date(now.getTime() + BLOCK_REST_HOURS * 3600 * 1000).toISOString(); // allow-literal: 시간 → 초
+  return writeDripState(statePath, {...prev, blockedUntil});
+}
+
+/**
+ * 분석 대기를 최대 maxItems편만 분석한다(중요한 순). 쉬는 중이거나 대기가 없거나 다른 실행이 돌고 있으면 건너뛴다.
+ * 자막 받기가 막히면 이 PC를 BLOCK_REST_HOURS시간 쉬게 한다. 어떤 오류도 던지지 않는다.
+ * 돌려주는 값: {ran, skippedReason('쉬는 중'|'대기 없음'|'다른 실행 중'), done, left, blocked, blockedUntil, result(processPending 결과), error}
+ */
+export async function runHubDrip({projectDir = process.cwd(), maxItems = DRIP_BATCH, now = new Date(), runHub = null, statePath = dripStatePath(), lockPath = dripLockPath()} = {}) {
+  const base = {ran: false, skippedReason: null, done: 0, left: null, blocked: false, blockedUntil: null, result: null, error: null};
+  const state = readDripState(statePath);
+  const rest = restUntil(state, now);
+  const countLeft = () => { try { return loadPending(projectDir).items.length; } catch { return null; } };
+  if (rest) return {...base, skippedReason: '쉬는 중', left: countLeft(), blockedUntil: rest.toISOString()};
+  if (!acquireDripLock(lockPath, {nowMs: now.getTime()})) return {...base, skippedReason: '다른 실행 중', left: countLeft()};
+  try {
+    const left0 = countLeft();
+    if (left0 === 0) return {...base, skippedReason: '대기 없음', left: 0};
+    let run = runHub;
+    if (!run) ({runPillar2Hub: run} = await import('./pillar2-competitor-hub.mjs'));
+    const result = await processPending({projectDir, runHub: run, now, maxItems});
+    const blocked = Boolean(result.transcriptBlocked);
+    const blockedUntil = blocked ? new Date(now.getTime() + BLOCK_REST_HOURS * 3600 * 1000).toISOString() : null; // allow-literal: 시간 → 초
+    const summary = {done: result.pendingDone, dropped: result.pendingDropped.length, gaveUp: result.pendingGaveUp.length, left: result.pendingLeft, blocked};
+    writeDripState(statePath, {blockedUntil, lastRunAt: now.toISOString(), lastResult: summary});
+    return {...base, ran: true, done: result.pendingDone, left: result.pendingLeft, blocked, blockedUntil, result, error: result.error || null};
+  } catch (err) {
+    return {...base, error: `분석 대기 처리 실패: ${err.message}`, left: countLeft()};
+  } finally {
+    try { unlinkSync(lockPath); } catch { /* 이미 없음 */ }
+  }
+}

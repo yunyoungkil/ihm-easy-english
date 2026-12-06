@@ -742,8 +742,8 @@
       "id": "L22",
       "n": "㉒",
       "group": "블로그",
-      "name": "AI 티·글말 진단·독자 눈 검수",
-      "line": "발행 전 AI 티 검사, 번역투·글말 진단, 독자 눈 1회 검수를 거친다",
+      "name": "AI 티·독자 눈 1회 검수",
+      "line": "발행 전 AI 티 71규칙 바닥선 검사와 독자 눈 1회 검수를 거친다(추가 글말 진단은 선택)",
       "source": {
         "path": "knowledge/playbooks/blog-operations.md",
         "has": "블로그 전용 독자 눈 1회 검수"
@@ -768,7 +768,7 @@
             "has": "독자 눈 1회 검수: revise가 나오면 1번 다듬고 기계 검사 재통과 후 수정본을 게시한다(2026-11-28)"
           }
         ],
-        "gap": "글말 진단(번역투·문법·용어 통일, Korean Skills)은 자동 발행 흐름에 아직 안 붙어 있다. blog-operations.md 5절 1항이 \"연결은 아직 안 됨\"이라고 적어 두었다. 독자 눈 검수 판정은 AI가 한다."
+        "human": "독자 눈 검수 판정은 AI가 한다(글말 진단 Korean Skills는 12/06 대표님 확정으로 선택 사항)."
       }
     },
     {
@@ -776,7 +776,7 @@
       "n": "㉓",
       "group": "커뮤니티",
       "name": "커뮤니티 자동 게시 안전 가드",
-      "line": "내부 번호·금지어·글자 수·24시간 만료·중복·빈 후보를 막은 뒤에만 자동 예약한다",
+      "line": "내부 번호·금지어·AI 티·글자 수·24시간 만료·중복·빈 후보를 막은 뒤에만 자동 예약한다",
       "source": {
         "path": "knowledge/decisions/2026-11-24-community-posts-workflow.md",
         "has": "본문·보기·해설 전부에 내부 번호(`EP\\d+`) 차단"
@@ -800,9 +800,12 @@
           {
             "path": "scripts/tests/post-publish-pipeline.test.mjs",
             "has": "communityPostBlockReason: 목표 시각에서 24시간 넘게 지난 글은 expired"
+          },
+          {
+            "path": "scripts/tests/post-publish-pipeline.test.mjs",
+            "has": "communityPostBlockReason: AI 티(slop-rewrite)에 걸리면 approved: true라도 자동 예약을 막는다(안전선 L23)"
           }
-        ],
-        "gap": "AI 티 검사(slop-rewrite)는 코드가 아니라 예약 마무리 스킬(publish-wrapup)이 AI에게 시키는 단계다. communityPostBlockReason에는 AI 티 검사가 없어서, 통과 표시(approved: true)를 AI가 달 때 실제로 검사했는지 코드가 확인하지 않는다."
+        ]
       }
     }
   ],

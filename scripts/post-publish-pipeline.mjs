@@ -10,10 +10,12 @@
 // 실행 결과를 data/youtube/after-publish-done.json에 기록하여 중복 실행을 방지하고
 // 아침 시작 브리핑에서 한 줄로 완료 결과를 보고한다.
 
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, isAbsolute, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { findBannedTerms } from './banned-terms.mjs';
+import { runOptionalExternalSlop } from './production-gate.mjs';
 import { recordActivity } from './pc-activity.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -548,6 +550,26 @@ function collectCommunityPostTexts(postData) {
 }
 
 /**
+ * 커뮤니티 글 전체(본문·보기·해설)에 AI 티 71규칙 바닥선 검사(slop-rewrite --strict)를 돌린다.
+ * 2026-12-06 대표님: 커뮤니티는 승인 없이 자동 예약되니, AI가 검사를 빼먹어도 approved: true만으로 올라가면 안 된다.
+ * 검사기를 못 찾으면 통과시키지 않는다(missing: true). 반환: {ok, missing, why}
+ */
+export function checkCommunitySlop(text, { run = runOptionalExternalSlop } = {}) {
+  const body = String(text ?? '').trim();
+  if (!body) return { ok: true, missing: false, why: '' };
+  const tmp = mkdtempSync(join(tmpdir(), 'community-slop-'));
+  try {
+    const file = join(tmp, 'post.md');
+    writeFileSync(file, `${body}\n`, 'utf8');
+    const r = run(file) || {};
+    const blockers = r.blockers || [];
+    return { ok: blockers.length === 0, missing: r.available === false, why: blockers.join(' ') };
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+}
+
+/**
  * 커뮤니티 글을 지금 올리면 안 되는 이유 (2026-11-23, 2026-11-24 확장). 없으면 null.
  * - 이미 올린 글·보관·이관 글, 아직 안 쓴 후보(candidate), 독립 보관함 자동 검사 미통과(approved !== true)
  *   (approved는 2026-12-04부터 대표님 승인이 아니라 AI가 자동 검사를 통과시켰다는 표시다)
@@ -555,10 +577,11 @@ function collectCommunityPostTexts(postData) {
  * - 형식별 필수 조건(quiz·text-poll·image-poll·image 보기 수·글자 수·이미지 파일 존재)
  * - 본 영상이 이미 나온 뒤의 예습 퀴즈("곧 공개될 본 영상"이 거짓말이 된다)
  * - 목표 시각에서 24시간 넘게 지난 글(늦게 올리면 시기가 맞지 않는다)
+ * - AI 티 71규칙 바닥선 미통과(approved: true여도 막는다, 2026-12-06 대표님). 다른 이유가 없을 때 마지막에 본다(검사기 실행이 가장 느려서).
  */
 export function communityPostBlockReason(
   postData,
-  { now = new Date(), catalog, projectDir: dir = null, requireApproved = false } = {},
+  { now = new Date(), catalog, projectDir: dir = null, requireApproved = false, slopCheck = checkCommunitySlop } = {},
 ) {
   if (postData?.status === 'posted') return 'already-posted';
   if (postData?.status === 'scheduled') return 'already-scheduled';
@@ -654,6 +677,9 @@ export function communityPostBlockReason(
     const target = new Date(postData.targetPublishDate);
     if (!Number.isNaN(target.getTime()) && now - target > DAY_MS) return 'expired';
   }
+
+  const slop = slopCheck(allText);
+  if (!slop.ok) return slop.missing ? 'ai-slop-checker-missing' : 'ai-slop';
   return null;
 }
 

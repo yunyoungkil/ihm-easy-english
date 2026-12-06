@@ -129,16 +129,16 @@ test('renderWorkMemoBrief: 개수 줄과 열린 메모 한 줄씩, 열린 것이
   store = addWorkMemo(store, {...base, kind: 'bug', title: '버그 둘'});
   store = addWorkMemo(store, {...base, kind: 'feature', title: '기능 하나'});
   store = addWorkMemo(store, {...base, kind: 'test', checkOn: '2026-12-07', title: '테스트 하나', stageIds: ['S_REVIEW']});
-  const brief = renderWorkMemoBrief(store, {max: 8});
+  const brief = renderWorkMemoBrief(store, {max: 8, now: NOW});
   const lines = brief.split('\n');
   assert.equal(lines[0], '열린 메모: 🐞 버그 2 · ✨ 기능 1 · 🧪 테스트 1');
   assert.equal(lines[1], '🐞 [Y1] 버그 하나 (bug-20261205-1)');
   assert.ok(lines.includes('✨ 기능 하나 (feature-20261205-1)'));
   assert.equal(lines.length, 5);
-  const short = renderWorkMemoBrief(store, {max: 2});
+  const short = renderWorkMemoBrief(store, {max: 2, now: NOW});
   assert.ok(short.includes('그 밖에 2개'));
   const done = closeWorkMemo(store, 'bug-20261205-1', {evidence: '확인', now: NOW});
-  assert.ok(!renderWorkMemoBrief(done).includes('버그 하나'));
+  assert.ok(!renderWorkMemoBrief(done, {now: NOW}).includes('버그 하나'));
 });
 
 test('renderWorkMemoHook: 대화 시작 훅 JSON 모양이고 열린 메모가 안내문에 들어간다', () => {

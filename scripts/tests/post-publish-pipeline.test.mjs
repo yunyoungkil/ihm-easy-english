@@ -8,6 +8,7 @@ import {
   pinnedDoneKey,
   postedDoneKey,
   manageCommunityPosts,
+  checkCommunitySlop,
   communityPostBlockReason,
   loadCommunityPostItems,
   contentSnippet,
@@ -195,6 +196,30 @@ test('communityPostBlockReason: 내부 에피소드 번호, 금지어, 이미 �
   assert.equal(communityPostBlockReason(okPost({ content: '채널 최신 영상(EP27)에서 확인하세요' }), { now: NOW }), 'internal-episode-number');
   assert.equal(communityPostBlockReason(okPost({ content: '조음 원리를 알아봅니다' }), { now: NOW }), 'banned-terms');
   assert.equal(communityPostBlockReason(okPost({ status: 'posted' }), { now: NOW }), 'already-posted');
+});
+
+test('communityPostBlockReason: AI 티(slop-rewrite)에 걸리면 approved: true라도 자동 예약을 막는다(안전선 L23)', () => {
+  const fail = () => ({ ok: false, missing: false, why: 'AT-01 S2' });
+  assert.equal(communityPostBlockReason(okPost({ approved: true }), { now: NOW, requireApproved: true, slopCheck: fail }), 'ai-slop');
+  // 검사기를 못 찾으면 통과시키지 않는다
+  const missing = () => ({ ok: false, missing: true, why: '검사기 없음' });
+  assert.equal(communityPostBlockReason(okPost({ approved: true }), { now: NOW, requireApproved: true, slopCheck: missing }), 'ai-slop-checker-missing');
+  // 검사기에는 본문·보기·해설 전체가 넘어간다
+  let seen = '';
+  const spy = (t) => { seen = t; return { ok: true, missing: false, why: '' }; };
+  const quiz = okPost({ format: 'quiz', content: '본문 글', options: ['보기 가', '보기 나'], correctIndex: 0, explanation: '해설 글' });
+  assert.equal(communityPostBlockReason(quiz, { now: NOW, slopCheck: spy }), null);
+  for (const part of ['본문 글', '보기 가', '보기 나', '해설 글']) assert.ok(seen.includes(part), part);
+});
+
+test('checkCommunitySlop: 실제 71규칙 검사기가 AI 티 글은 막고 평범한 글은 통과시킨다', () => {
+  const bad = checkCommunitySlop('단순한 발음이 아니라 소통의 열쇠입니다. 단순한 규칙이 아니라 습관입니다. 이는 매우 중요합니다 — 정말로 — 그리고 핵심입니다.');
+  assert.equal(bad.ok, false, '이항 대구 연쇄(AT-01)를 막아야 한다');
+  assert.equal(bad.missing, false);
+  assert.equal(checkCommunitySlop(okPost().content).ok, true);
+  assert.deepEqual(checkCommunitySlop('   '), { ok: true, missing: false, why: '' });
+  // 검사기 실행 결과(available:false)를 그대로 missing으로 옮긴다
+  assert.equal(checkCommunitySlop('글', { run: () => ({ available: false, blockers: ['없음'] }) }).missing, true);
 });
 
 test('communityPostBlockReason: 목표 시각이 1시간 전인 정상 글은 null', () => {

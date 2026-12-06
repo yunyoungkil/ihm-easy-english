@@ -989,6 +989,78 @@
           "at": "2026-12-06T18:30:21+09:00"
         }
       ]
+    },
+    {
+      "id": "feature-20261206-2",
+      "kind": "feature",
+      "title": "확인 메모에 '확인할 날짜' 칸 + 브리핑 '오늘 확인할 것' + 기한 지난 것 지도 점검",
+      "detail": "12/06 대표님 질문(메모에 넣은 다음엔?)에서 나온 빈틈: 확인 시점이 메모 글 속에만 있어 그날 알림·기한 지남 표시가 없음. 열린 확인 메모 14개(하루 9개 늘어남).",
+      "stageIds": [
+        "S_REVIEW"
+      ],
+      "createdAt": "2026-12-06T18:35:50+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "decision",
+      "comments": [
+        {
+          "text": "제안만 드렸고 대표님 답 전. 10~20분 짐작, 기계로 가릴 수 있는 일이라 승인되면 바로 만듦.",
+          "by": "AI",
+          "at": "2026-12-06T18:35:50+09:00"
+        }
+      ]
+    },
+    {
+      "id": "feature-20261206-3",
+      "kind": "feature",
+      "title": "슬로건 '명작의 맛 흡수' 연결 고리 한 줄을 대장에 적고 지도가 Y2·Y3·Y4 단계에 자동으로 찍기",
+      "detail": "12/06 대표님 아이디어(추상 지침에 연결 고리 한 줄) 비평의 ①. ②기획 입력에 서랍·장부 재료 싣기 ③시트 화면 줄마다 서랍 항목 또는 맞는 것 없음+이유 는 서랍 ④·장부 ⑤ 묶음(12/14 뒤).",
+      "stageIds": [
+        "Y2"
+      ],
+      "createdAt": "2026-12-06T18:35:51+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "decision",
+      "comments": [
+        {
+          "text": "대표님께 지금 만들지 여쭘(답 전). 흐름 안 바뀜, 15분 안팎 짐작.",
+          "by": "AI",
+          "at": "2026-12-06T18:35:51+09:00"
+        }
+      ]
+    },
+    {
+      "id": "test-20261206-11",
+      "kind": "test",
+      "title": "새벽 루프가 단계 불 색깔 이력을 실제로 한 줄 쌓는지(D-2)",
+      "detail": "12/06 D-2: scripts/stage-history.mjs, 매일 루프 지도 그리기 단계 끝에서 쌓음. 이 PC에서 실제 지도로 첫 줄(first-seed, 23단계 모두 정상) 확인. 남은 것: 12/07 01:00 새벽 루프가 source 'daily-loop' 줄을 쌓고 데이터 올리기로 원격에 올라가는지(data/youtube/stage-status-history.json).",
+      "stageIds": [
+        "S_REVIEW"
+      ],
+      "createdAt": "2026-12-06T18:37:24+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "12/07 아침 D-0 확인 때 같이 봅니다.",
+          "by": "AI",
+          "at": "2026-12-06T18:37:24+09:00"
+        }
+      ]
     }
   ],
   "todoComments": {
@@ -1286,6 +1358,22 @@
       "startedAt": "2026-12-06T18:26:43+09:00",
       "endedAt": "2026-12-06T18:27:36+09:00",
       "actualMin": 1,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
+    },
+    {
+      "id": "time-20261206-19",
+      "task": "지도 본문 D-2 단계 불 색깔 이력 + D-1 기준 등재",
+      "estimateMin": [
+        5,
+        20
+      ],
+      "startedAt": "2026-12-06T18:35:59+09:00",
+      "endedAt": "2026-12-06T18:37:45+09:00",
+      "actualMin": 2,
       "memoId": "",
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",

@@ -956,6 +956,11 @@
             "text": "12/06 4-1·4-2 끝. 대장 knowledge/workflow-map/charter.json: 채널 슬로건·원칙 4·마인드맵 슬로건·원칙 5(초안)·고정 안전선 23개(이름·핵심 1줄·지키는 단계·검사 코드 또는 사람 판단 이유)·자유 영역. 지도가 그릴 때마다 원본 문구와 검사 코드가 실제로 있는지 확인하고, 어긋나면 맨 위 '고칠 것', 빈틈은 '점검'에 띄움. 지도 화면 맨 위에 접히는 '🧭 지키는 것' 판, AI 진입점 맨 위 '지키는 것' 절과 단계마다 '지키는 안전선' 줄. 실측: 검사 코드 20·사람 판단 3(3060 국내파·원화 견적·애드센스 광고 위치)·일부만 막음 6(계정 보호의 멈춤 해제, 영상 길이 표기, 쇼츠 띠 실제 화면, AI 티 71규칙 실제 차단 시험, 블로그 글말 진단, 커뮤니티 AI 티). 0-1(마인드맵 슬로건 확정)은 대표님 확인 대기, 4-3(원본↔대장 잠금)은 지금 지도가 어긋남을 '고칠 것'으로 띄우는 데까지 됐고 커밋 차단은 아직.",
             "by": "AI",
             "at": "2026-12-06T16:09:07+09:00"
+          },
+          {
+            "text": "✅ D-2 끝(12/06 18:5x · UA9AKL2). 새벽마다 지도를 그린 뒤 23단계 불 색깔을 이력 파일에 한 줄씩 쌓습니다(최근 30번, 루프 담당 PC만). 오늘 첫 줄을 실제 지도로 쌓음(모두 정상). D-1의 슬로건 한 마디·원칙 ③은 오늘 확정한 새 슬로건·5대 원칙에 이미 들어갔고, 수리 기록 규칙은 D-3에서 수리 기록 파일과 함께 넣습니다(규칙만 먼저 적으면 지킬 자리가 없어서). 다음 묶음은 D-0(12/07 새벽 뒤) 확인 뒤 D-3.",
+            "by": "AI",
+            "at": "2026-12-06T18:55:00+09:00"
           }
         ]
       }
@@ -971,11 +976,11 @@
       },
       {
         "id": "stepD1-charter-repair-rules",
-        "label": "⬜ D-1 · 슬로건 한 마디·원칙 ③·수리 기록 규칙 5개 등재, 0-1과 함께 (5분)"
+        "label": "🔄 D-1 · 슬로건 한 마디·원칙 ③은 0-1 새 슬로건·5대 원칙에 들어감(12/06), 수리 기록 규칙 5개는 D-3 수리 기록 파일과 함께"
       },
       {
         "id": "stepD2-status-history",
-        "label": "⬜ D-2 · 단계 불 색깔 이력 쌓기, 일찍 할수록 좋음 (20분)"
+        "label": "✅ D-2 · 단계 불 색깔 이력 쌓기 (12/06 완료)"
       },
       {
         "id": "step1-1-missing-tool-detect",
@@ -1227,7 +1232,44 @@
         "itemId": "stepD9-ai-order-close",
         "stageId": "S_REVIEW"
       }
-    ]
+    ],
+    "appliedItems": {
+      "stepD2-status-history": {
+        "state": "active",
+        "note": "루프 담당 PC가 새벽 지도 그리기 단계 끝에서 단계별 불 색깔을 data/youtube/stage-status-history.json에 한 줄씩(최근 30회, 바뀐 단계 changed). 담당 PC가 아니면 안 씀. D-7·D-8 재료.",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/stage-history.test.mjs",
+              "has": "루프 담당 PC만 쓰고, 다른 PC는 쓰지 않는다"
+            },
+            {
+              "path": "scripts/tests/stage-history.test.mjs",
+              "has": "30회 넘으면 오래된 줄을 지우고"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/daily-loop.mjs",
+            "has": "appendStageHistory(projectDir, r.stageStatuses"
+          },
+          {
+            "path": "scripts/workflow-map.mjs",
+            "has": "stageStatuses: Object.fromEntries"
+          },
+          {
+            "path": "knowledge/data-consumption-map.md",
+            "has": "stage-status-history.json"
+          }
+        ],
+        "verify": {
+          "memo": "test-20261206-11",
+          "evidence": "12/06 이 PC(루프 담당)에서 실제 지도로 첫 줄 쌓음: written true, 23단계 모두 정상(source first-seed). 새벽 루프 줄은 test-20261206-11."
+        }
+      }
+    }
   },
   {
     "id": "2026-12-05-hub-routing-and-y1-branches",

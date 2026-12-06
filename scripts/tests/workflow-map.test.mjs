@@ -22,6 +22,8 @@ import {
   auditDiscussionPropagation,
   buildDataFlowModel,
   buildFixList,
+  charterSloganLinksByStage,
+  checkCharter,
   collectAppliedDiscussionUpdates,
   collectKnownPaths,
   evaluateWorkflowState,
@@ -919,4 +921,34 @@ test('buildFixList: 확인할 날짜가 지난 열린 메모는 지도 점검에
   assert.match(over[0].text, /지난 확인 \(test-1\).*npm run memo -- due test-1/);
   const html = readFileSync(join(projectDir, 'scripts', 'workflow-map.mjs'), 'utf8');
   assert.ok(html.includes('data-mf-due') && html.includes("sec('확인할 날짜')"), '메모함에 오늘·기한 지남 거름과 상세 날짜 칸이 있다');
+});
+
+test('checkCharter·charterSloganLinksByStage: 슬로건 연결 고리를 검증하고 Y2·Y3·Y4 단계에 자동 표시한다(feature-20261206-3)', () => {
+  const realCharter = JSON.parse(readFileSync(join(projectDir, 'knowledge', 'workflow-map', 'charter.json'), 'utf8'));
+  const readText = (rel) => readFileSync(join(projectDir, rel), 'utf8');
+  const res = checkCharter(realCharter, readText);
+  assert.equal(res.ok, true, `실제 대장 오류: ${res.problems.join(', ')}`);
+  const byStage = charterSloganLinksByStage(res);
+  assert.equal((byStage.get('Y2') || []).length, 1);
+  assert.equal((byStage.get('Y3') || []).length, 1);
+  assert.equal((byStage.get('Y4') || []).length, 1);
+  assert.equal((byStage.get('B1') || []).length, 0);
+
+  const badCharter = {
+    ...realCharter,
+    sloganLinks: [{id: 'SL_BAD', phrase: 'x', line: '', stages: ['NO_SUCH_STAGE'], source: {path: 'AGENTS.md', has: '없는글'}}],
+  };
+  const bad = checkCharter(badCharter, readText);
+  assert.equal(bad.ok, false);
+  assert.ok(bad.problems.some((p) => p.includes('문장(line)이 비어 있음')));
+  assert.ok(bad.problems.some((p) => p.includes('없는 단계 NO_SUCH_STAGE')));
+
+  const state = evaluateWorkflowState({now: new Date('2026-12-06T03:00:00Z'), existingPaths: allDeclaredPaths()});
+  state.charter = realCharter;
+  state.charterCheck = res;
+  const aiMd = renderAiSummary(state);
+  assert.match(aiMd, /- 슬로건 연결 고리:[\s\S]*명작의 맛 흡수/);
+  const viewer = renderViewerHtml(state);
+  assert.match(viewer, /슬로건 연결 고리/);
+  assert.match(viewer, /명작의 맛 흡수 = 디자인 재료 서랍/);
 });

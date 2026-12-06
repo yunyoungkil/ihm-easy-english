@@ -813,5 +813,22 @@
     "기법 메뉴판 고정 금지",
     "창작은 금지 규칙 나열 대신 정예 예시 3~5개(말하기 결 카드·사례집)로 자유 초안",
     "백지 눈 검수 1회로 AI 티를 뺀다"
+  ],
+  "sloganLinks": [
+    {
+      "id": "SL01",
+      "phrase": "명작의 맛 흡수",
+      "line": "명작의 맛 흡수 = 디자인 재료 서랍(화면·모션 기법) · 성적 장부(통한 재료 패턴) · 이웃 썸네일 사례집·경쟁 허브를 꺼내 원리만 우리 내용에 녹인다",
+      "stages": ["Y2", "Y3", "Y4"],
+      "refs": [
+        {"path": "data/youtube/design-drawer.json", "label": "디자인 재료 서랍"},
+        {"path": "data/youtube/episode-ledger.json", "label": "성적 장부"},
+        {"path": "data/youtube/packaging-cases.json", "label": "이웃 썸네일 사례집"}
+      ],
+      "source": {
+        "path": "AGENTS.md",
+        "has": "여러 명작의 원리·호흡·심리·연출의 맛을 흡수해"
+      }
+    }
   ]
 }

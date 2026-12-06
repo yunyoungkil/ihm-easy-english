@@ -1,5 +1,82 @@
 [
   {
+    "id": "2026-12-06-chat-slogan-stage-links",
+    "date": "2026-12-06",
+    "status": "applied",
+    "source": "chat",
+    "title": "대화 결정: 슬로건 \"명작의 맛 흡수\" 연결 고리 한 줄을 대장에 적고 지도가 Y2·Y3·Y4에 자동 표시",
+    "summary": "고정 대장(charter.json) 한 곳에 슬로건 연결 고리를 적으면, 연결 지도 생성기가 Y2(소재)·Y3(비교 시트)·Y4(제작)의 AI 요약, 상단 지키는 것 판, 단계 카드, 상세 서랍에 자동으로 표시한다.",
+    "why": "12/06 대표님 아이디어(추상 지침에 연결 고리 한 줄) 및 feature-20261206-3 위임: 여러 문서에 손으로 복사하면 어긋나므로 대장 한 곳에서 자동으로 찍게 한다.",
+    "currentAndGaps": [
+      "전: 채널 슬로건은 지도 맨 위 판에만 있고 기획·대본·제작 단계에는 구체 연결 고리가 안 보였다."
+    ],
+    "proposal": [
+      "charter.json sloganLinks에 한 줄 정의 → Y2·Y3·Y4 단계 카드·상세 서랍·AI 요약 자동 표시 및 checkCharter 검증"
+    ],
+    "tradeoffs": [
+      "지금은 한 줄 연결과 검증만 먼저 붙이고, 실제 재료 싣기·시트 줄 확인은 서랍·장부 다음 묶음(12/14 뒤)에 잇는다."
+    ],
+    "relatedFiles": [
+      {
+        "path": "knowledge/workflow-map/charter.json",
+        "label": "지키는 것 대장"
+      },
+      {
+        "path": "scripts/workflow-map.mjs",
+        "label": "지도 생성기"
+      }
+    ],
+    "comments": {},
+    "appliedItems": {
+      "slogan-stage-links": {
+        "state": "active",
+        "note": "charter.json sloganLinks → Y2·Y3·Y4 자동 표시 + checkCharter 검증",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/workflow-map.test.mjs",
+              "has": "checkCharter·charterSloganLinksByStage"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "knowledge/workflow-map/charter.json",
+            "has": "\"sloganLinks\""
+          },
+          {
+            "path": "scripts/workflow-map.mjs",
+            "has": "charterSloganLinksByStage"
+          }
+        ],
+        "verify": {
+          "evidence": "npm run workflow-map 실행 및 workflow-map.test.mjs 36개 통과(ai-summary·viewer.html Y2·Y3·Y4 표시 확인)"
+        }
+      }
+    },
+    "linkItems": [
+      {
+        "id": "slogan-stage-links",
+        "label": "① 대장 슬로건 연결 고리 → Y2·Y3·Y4 자동 표시"
+      }
+    ],
+    "suggestedLinks": [
+      {
+        "itemId": "slogan-stage-links",
+        "stageId": "Y2"
+      },
+      {
+        "itemId": "slogan-stage-links",
+        "stageId": "Y3"
+      },
+      {
+        "itemId": "slogan-stage-links",
+        "stageId": "Y4"
+      }
+    ]
+  },
+  {
     "id": "2026-12-05-chat-discussion-threads",
     "date": "2026-12-05",
     "status": "applied",

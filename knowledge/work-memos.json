@@ -1115,9 +1115,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-06T21:24:51+09:00",
+      "evidence": "charter.json sloganLinks 추가 및 Y2·Y3·Y4 자동 표시·checkCharter 검증, workflow-map.test.mjs 36개 통과",
       "route": "now",
       "comments": [
         {
@@ -1752,11 +1752,13 @@
         40
       ],
       "startedAt": "2026-12-06T20:38:40+09:00",
-      "endedAt": null,
-      "actualMin": null,
+      "endedAt": "2026-12-06T21:24:51+09:00",
+      "actualMin": 11,
       "memoId": "",
       "pc": "DESKTOP-UA9AKL2",
-      "ai": "Claude Opus 5.5"
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 35,
+      "note": ""
     }
   ],
   "ideaComments": {

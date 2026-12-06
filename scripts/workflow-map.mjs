@@ -1161,7 +1161,26 @@ export function checkCharter(charter, readText) {
     counts[kind] += 1;
     return {...l, kind};
   });
-  return {ok: problems.length === 0, problems, gaps, counts, lines};
+  const sloganLinks = (Array.isArray(charter.sloganLinks) ? charter.sloganLinks : []).map((sl, i) => {
+    const label = sl.phrase || sl.id || `#${i + 1}`;
+    if (!String(sl.line || '').trim()) problems.push(`슬로건 연결 고리 ${label}: 문장(line)이 비어 있음`);
+    const stages = Array.isArray(sl.stages) ? sl.stages : [];
+    if (!stages.length) problems.push(`슬로건 연결 고리 ${label}: 연결할 단계(stages)가 비어 있음`);
+    for (const st of stages) if (!VALID_STAGE_IDS.has(st)) problems.push(`슬로건 연결 고리 ${label}: 없는 단계 ${st}`);
+    if (sl.source) hasText(sl.source, `슬로건 연결 고리 ${label} 원본`);
+    return sl;
+  });
+  return {ok: problems.length === 0, problems, gaps, counts, lines, sloganLinks};
+}
+
+/** 단계별로 그 단계에 붙은 슬로건 연결 고리. */
+export function charterSloganLinksByStage(charterCheck) {
+  const map = new Map();
+  for (const sl of charterCheck?.sloganLinks || []) for (const st of sl.stages || []) {
+    if (!map.has(st)) map.set(st, []);
+    map.get(st).push(sl);
+  }
+  return map;
 }
 
 /** 단계별로 그 단계가 지키는 안전선. */
@@ -2415,6 +2434,10 @@ export function renderCharterSummary(charter, check) {
     out.push(`  - ${l.n} ${l.group} · ${l.name} — ${l.line} [${(l.stages || []).join(', ')}] ${CHARTER_KIND_INFO[l.kind].icon} ${how}`);
   }
   if (charter.freeZone?.length) out.push(`- 자유 영역(고정 금지): ${charter.freeZone.join(' · ')}`);
+  if (charter.sloganLinks?.length) {
+    out.push('- 슬로건 연결 고리:');
+    for (const sl of charter.sloganLinks) out.push(`  - ${sl.line} [${(sl.stages || []).join(', ')}]`);
+  }
   out.push('');
   return out;
 }
@@ -2427,6 +2450,7 @@ export function renderCharterSummary(charter, check) {
 export function renderAiSummary(state) {
   const model = buildDataFlowModel(state);
   const charterByStage = charterLinesByStage(state.charterCheck);
+  const sloganByStage = charterSloganLinksByStage(state.charterCheck);
   const actByStage = activitiesByStage(state.activities);
   const fix = buildFixList(state, model);
   const stageById = new Map(model.stages.map((s) => [s.id, s]));
@@ -2559,6 +2583,8 @@ export function renderAiSummary(state) {
     if (s.rules.length) lines.push(`- 정책·규칙: ${s.rules.map((x) => `${x.label}(${code(x.path)})`).join(', ')}`);
     const guards = charterByStage.get(s.id) || [];
     if (guards.length) lines.push(`- 지키는 안전선: ${guards.map((l) => `${l.n} ${l.name} ${CHARTER_KIND_INFO[l.kind].icon}`).join(' · ')} (맨 위 "지키는 것" 참고)`);
+    const slinks = sloganByStage.get(s.id) || [];
+    if (slinks.length) lines.push(`- 슬로건 연결 고리: ${slinks.map((x) => x.line).join(' / ')}`);
     const acts = actByStage.get(s.id) || [];
     if (acts.length) lines.push(`- 최근 한 일(${ACTIVITY_HOURS}시간 ${acts.length}건): ${acts.slice(0, 2).map((a) => `${kstShort(a.at)} ${a.pc || 'PC 기록 없음'} ${a.kind}: ${a.text}`).join(' / ')}`); // allow-literal: 단계마다 2줄
     if (s.checks.length) lines.push(`- 점검 항목: ${s.checks.join(' / ')}`);
@@ -2947,6 +2973,7 @@ export function buildDataFlowModel(state) {
 
   // 2) 단계 (앞·뒤·속한 루프·그 단계 일을 하는 매일 루프 단계)
   const memoByStage = openMemosByStage(state.workMemos);
+  const sloganByStage = charterSloganLinksByStage(state.charterCheck);
   const stageList = WORKFLOW_STAGES.map((s) => {
     const nb = stageNeighbors(s.id);
     const lp = loopOfStage(s.id);
@@ -2988,6 +3015,7 @@ export function buildDataFlowModel(state) {
       related,
       memoCounts: memoByStage[s.id] || null,
       memoText: memoBadgeText(memoByStage[s.id]),
+      sloganLinks: sloganByStage.get(s.id) || [],
     };
   });
 
@@ -3421,6 +3449,7 @@ export function renderCharterBoardHtml(charter, check) {
     + (charter.mindmapPrinciples?.length ? `<div class="cb-slogan"><b>마인드맵 원칙</b> ${charter.mindmapPrinciples.map((p) => `${e(p.n)}. ${e(p.text)}`).join(' · ')}</div>` : '')
     + `<table><tr><th>번호</th><th>갈래</th><th>안전선</th><th>지키는 단계</th><th>어떻게 지키나</th></tr>${rows}</table>`
     + (charter.freeZone?.length ? `<div class="cb-slogan"><b>자유 영역(고정 금지)</b> ${charter.freeZone.map(e).join(' · ')}</div>` : '')
+    + (charter.sloganLinks?.length ? `<div class="cb-slogan"><b>슬로건 연결 고리</b> ${charter.sloganLinks.map((sl) => `${e(sl.line)} [${e((sl.stages || []).join(' · '))}] ${(sl.refs || []).map(fileBtn).join('')}`).join(' / ')}</div>` : '')
     + '</div></details>';
 }
 
@@ -3455,6 +3484,7 @@ export function renderViewerHtml(state) {
   const synergyMindmapBody = escapeScriptText(renderResearchSynergyMindmap(state).trim());
   const discussions = Array.isArray(state.discussions) ? state.discussions : [];
   const defaultTab = discussions.length > 0 ? 'discussion' : 'synergy';
+  const sloganByStage = charterSloganLinksByStage(state.charterCheck);
 
   const payload = escapeScriptText(JSON.stringify({
     generatedAt: state.generatedAt,
@@ -3473,6 +3503,7 @@ export function renderViewerHtml(state) {
         reasons: state.stageStates.get(s.id)?.reasons || [],
         items: state.stageStates.get(s.id)?.items || [],
         memoText: memoBadgeText(workMemoByStage[s.id]),
+        sloganLinks: sloganByStage.get(s.id) || [],
       };
     }),
     refs: [...state.connectedRefs, ...state.pendingRefs, ...state.disconnectedRefs],
@@ -3642,6 +3673,7 @@ ${mm}
     .card.broken { border-left-color: #dc2626; background: #fef2f2; }
     .card-head { font-weight: 700; font-size: 13px; margin-bottom: 4px; display: flex; justify-content: space-between; gap: 6px; }
     .card-meta { color: #475569; margin: 4px 0; line-height: 1.45; }
+    .card-slogan { font-size: 11.5px; color: #78350f; background: #fffbeb; border: 1px solid #fde68a; border-radius: 5px; padding: 4px 6px; margin: 4px 0; line-height: 1.4; }
     .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
     .chip { border: 1px solid #cbd5e1; background: #f1f5f9; color: #1e293b; padding: 2px 7px; border-radius: 999px; font-size: 11px; cursor: pointer; }
     .chip:hover { background: #dbeafe; border-color: #60a5fa; }
@@ -4772,6 +4804,8 @@ ${mindmapBody}
           ].join('');
           const checksHtml = s.checks && s.checks.length
             ? '<ul class="checklist">' + s.checks.map((c) => '<li>' + esc(c) + '</li>').join('') + '</ul>' : '';
+          const sloganHtml = s.sloganLinks && s.sloganLinks.length
+            ? '<div class="card-slogan">🧭 ' + s.sloganLinks.map((x) => esc(x.line)).join('<br>') + '</div>' : '';
           const notesHtml = s.appliedNotes && s.appliedNotes.length
             ? '<div class="applied-notes">' + s.appliedNotes.map((n) => {
                 const stBadge = n.state === 'active' ? '🟢 가동' : n.state === 'pending' ? '🟠 대기' : '🟡 예정';
@@ -4782,7 +4816,7 @@ ${mindmapBody}
           return '<div class="card ' + cls + '"><div class="card-head" data-df-open="S_' + esc(s.id) + '" title="눌러서 자세히 보기"><span>' + esc(s.code + ' ' + s.title) + '</span><span>' + badge + (s.memoText ? '<span class="memo-badge" title="열린 메모(버그·기능·테스트)">' + esc(s.memoText) + '</span>' : '') + '</span></div>'
             + issuesHtml
             + '<div class="card-meta"><b>누가:</b> ' + mk.icon + ' ' + esc((s.mode || {}).text || mk.label) + '<br/><b>언제:</b> ' + esc(s.when) + '<br/><b>승인:</b> ' + esc(s.approval) + '</div>'
-            + checksHtml + '<div class="chips">' + chipHtml + '</div>' + notesHtml + '</div>';
+            + sloganHtml + checksHtml + '<div class="chips">' + chipHtml + '</div>' + notesHtml + '</div>';
         }).join('') + '</div>';
       }).join('');
       const orphans = document.getElementById('cards-orphans');
@@ -5161,6 +5195,10 @@ ${mindmapBody}
               + '<div class="df-sub"><span class="df-link" data-loop-view="loop">⏰ 매일 자동 루프 그림으로 보기</span></div>';
           }
           html += sec('정책·규칙 문서') + list(it.rules.map((r) => openLink(r.path, r.label) + ' <small>(' + esc(r.short || '') + ')</small>'));
+          if (it.sloganLinks && it.sloganLinks.length) {
+            html += sec('슬로건 연결 고리') + list(it.sloganLinks.map((x) => esc(x.line)
+              + ((x.refs || []).length ? '<div class="df-sub">' + x.refs.map((r) => openLink(r.path, r.label)).join(' · ') + '</div>' : '')));
+          }
           html += sec('점검 항목') + list(it.checks.map(esc));
           if (it.notes.length) html += sec('반영된 결정') + list(it.notes.map((n) => esc(n.label) + (n.note ? '<div class="df-sub">' + esc(n.note) + '</div>' : '') + (n.wiringText ? '<div class="df-sub">반영 위치: ' + esc(n.wiringText) + '</div>' : '') + '<div class="df-sub">논의: ' + esc(n.discussionTitle || '') + '</div>'));
           if (it.skills.length) html += sec('붙는 스킬') + list(it.skills.map((r) => openLink(r.path, r.label)));

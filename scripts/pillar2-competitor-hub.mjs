@@ -18,6 +18,8 @@ const execFileAsync = promisify(execFile);
 export const HUB_DIR_REL = path.posix.join('data', 'youtube', 'competitor-hub-v2');
 export const LEDGER_REL = path.posix.join(HUB_DIR_REL, 'ledger.json');
 export const ITEMS_DIR_REL = path.posix.join(HUB_DIR_REL, 'items');
+/** 허브에서 뺀 예능·화제 인물 클립의 분석본(지우지 않고 옮김) — 배수 비교 대신 '트렌드 섞기' 재료(12/06 대표님: 채널 성격과 맞으면 쓸 수 있지 않나). */
+export const TREND_CLIPS_DIR_REL = path.posix.join(HUB_DIR_REL, 'trend-clips');
 export const AUDIENCE_NEEDS_REL = path.posix.join(HUB_DIR_REL, 'audience-needs.json');
 // 2026-12-04 시험: Hydrogen Low 한 번 요청은 토큰 87% 절감했지만 댓글 항목이 62→15개로 줄어 사용자가 원래 방식 유지로 결정.
 // 남의 영상 자막·댓글은 무료 API(구글 학습 사용)로 보내지 않는다.
@@ -238,7 +240,8 @@ const URL_RE = /https?:\/\/|www\./i;
 const PRAISE_ONLY_RE = /^(?:감사(?:합니다|해요|드려요)?|고맙(?:습니다|다)?|응원(?:합니다|해요)?|최고(?:예요|입니다)?|화이팅|파이팅|잘\s*보고\s*(?:갑니다|있어요)|잘\s*듣고\s*(?:갑니다|있어요)|좋아요|구독(?:하고|눌렀|완료)?|굿+|짱+|대박|멋져요|유익해요|도움(?:이|되|됐|됩니다)|[ㅋㅎㅠㅜ]+)+$/i;
 const PRAISE_SENTENCE_RE = /(?:감사|고맙|응원|잘\s*보고|잘\s*듣고|잘\s*가르쳐|최고|화이팅|파이팅|건강하세요|사랑합니다|좋아요|구독)/i;
 const LEARNING_CUE_RE = /안\s*들|발음|어렵|헷갈|궁금|차이|이유|규칙|받침|된소리|연음|강세|원어민|표기|목소리|입모양|혀|모음|자음|억양/;
-const NON_EDU_CLIP_RE = /엔믹스|아이돌|예능|팬캠|직캠|시트콤|먹방|브이로그|오해원|유퀴즈|런닝맨|동요|어린이\s*영어|키즈|말하기\s*대회|ㅋㅋㅋ|ㅎㅎㅎ/i;
+// 엔터·짤막·짤방·명장면: 예능 클립 채널 이름(12/06 bug-20261206-4: '짤막엔터'의 #백진경 #명예영국인 쇼츠가 745배로 허브 맨 위에 섞임 — 출연자 힘이라 배수 비교를 흐림)
+const NON_EDU_CLIP_RE = /엔믹스|아이돌|예능|엔터|짤막|짤방|명장면|팬캠|직캠|시트콤|먹방|브이로그|오해원|유퀴즈|런닝맨|동요|어린이\s*영어|키즈|말하기\s*대회|ㅋㅋㅋ|ㅎㅎㅎ/i;
 const EDU_TEACHING_CUE_RE = /입술|혀\s*위치|강세|연음|파닉스|법칙|자음|모음|원리|교정|발성/;
 const COMMERCIAL_INQUIRY_RE = /앱\s*이름|무슨\s*앱|어플|교재\s*(?:이름|추천|뭐)|책\s*(?:이름|추천)|학원\s*(?:어디|추천)|수강료|가격이|구매처|링크\s*어디|무슨\s*강의/i;
 const TECH_COMPLAINT_RE = /화질|음질|볼륨|소리가\s*(?:작|안)|자막\s*(?:오타|이\s*안|깨)|싱크|편집이|브금|bgm|배경음|모자이크/i;
@@ -329,6 +332,41 @@ export function classifyAdTier({viewCount = 0, likeCount = 0, commentCount = 0, 
     return {adTier: 'partial-sponsor', tag: '협찬 포함', reason: '본문 내 협찬/광고 표기 감지(홍보 구간 제외 분석)'};
   }
   return {adTier: 'clean', reason: null};
+}
+
+/**
+ * 예능·클립으로 걸러진 영상의 장부 줄. 버리지 않고 제목·채널·조회를 남겨 '트렌드 섞기' 재료로 쓴다
+ * (2026-12-06 대표님: 예능도 우리 채널 성격과 맞으면 쓸 수 있지 않나 → 허브 배수 비교에서는 빼고 기획 입력 '트렌드 섞기 재료'로 보낸다).
+ */
+export function nonEduLedgerEntry(cand = {}, reason, now = new Date()) {
+  const views = Number(cand.viewCount ?? cand.stats?.viewCount);
+  return {
+    status: 'excluded-non-edu', format: cand.format, reason, checkedAt: now.toISOString(),
+    trendMaterial: true, title: String(cand.title || ''), channelTitle: String(cand.channelTitle || ''),
+    ...(Number.isFinite(views) ? {viewCount: views} : {}),
+  };
+}
+
+/** 트렌드 섞기 재료: 장부의 예능·클립 줄(제목이 남은 것) + 허브에서 옮긴 분석본. 최근 확인 순. */
+export function loadTrendClipMaterial(projectDir = process.cwd()) {
+  const out = new Map();
+  const dir = path.join(projectDir, TREND_CLIPS_DIR_REL);
+  if (existsSync(dir)) {
+    for (const name of readdirSync(dir).filter((x) => x.endsWith('.json'))) {
+      try {
+        const it = JSON.parse(readFileSync(path.join(dir, name), 'utf8').replace(/^﻿/, ''));
+        if (it?.videoId) out.set(it.videoId, {videoId: it.videoId, title: it.title || '', channelTitle: it.channelTitle || '', format: it.format || '', viewCount: Number(it.stats?.viewCount) || null, checkedAt: it.movedToTrendClipsAt || it.analyzedAt || '', analyzed: true});
+      } catch { /* 깨진 파일은 건너뜀 */ }
+    }
+  }
+  try {
+    const ledger = JSON.parse(readFileSync(path.join(projectDir, LEDGER_REL), 'utf8').replace(/^﻿/, ''));
+    for (const [videoId, e] of Object.entries(ledger?.entries || {})) {
+      if (e?.status !== 'excluded-non-edu' || !e.title || out.has(videoId)) continue;
+      out.set(videoId, {videoId, title: e.title, channelTitle: e.channelTitle || '', format: e.format || '', viewCount: Number.isFinite(e.viewCount) ? e.viewCount : null, checkedAt: e.checkedAt || '', analyzed: false});
+    }
+  } catch { /* 장부가 없으면 분석본만 */ }
+  return [...out.values()].sort((a, b) => String(b.checkedAt).localeCompare(String(a.checkedAt)));
 }
 
 /** 성인 영어 소리 교육 원본이 아닌 아이돌·예능·동요·클립 여부를 판정한다. */
@@ -1171,7 +1209,7 @@ export async function runPillar2Hub({
         channelTitle: cand.channelTitle,
       });
       if (preNonEdu.excluded) {
-        ledger.entries[cand.videoId] = {status: 'excluded-non-edu', format: cand.format, reason: preNonEdu.reason, checkedAt: now.toISOString()};
+        ledger.entries[cand.videoId] = nonEduLedgerEntry(cand, preNonEdu.reason, now);
         skipped.push({videoId: cand.videoId, reason: preNonEdu.reason});
         continue;
       }
@@ -1202,7 +1240,7 @@ export async function runPillar2Hub({
       channelTitle: cand.channelTitle,
     });
     if (preNonEdu.excluded) {
-      ledger.entries[cand.videoId] = {status: 'excluded-non-edu', format: cand.format, reason: preNonEdu.reason, checkedAt: now.toISOString()};
+      ledger.entries[cand.videoId] = nonEduLedgerEntry(cand, preNonEdu.reason, now);
       skipped.push({videoId: cand.videoId, reason: preNonEdu.reason});
       continue;
     }
@@ -1233,7 +1271,7 @@ export async function runPillar2Hub({
       transcript: subRes.text,
     });
     if (postNonEdu.excluded) {
-      ledger.entries[cand.videoId] = {status: 'excluded-non-edu', format: cand.format, reason: postNonEdu.reason, checkedAt: now.toISOString()};
+      ledger.entries[cand.videoId] = nonEduLedgerEntry(cand, postNonEdu.reason, now);
       skipped.push({videoId: cand.videoId, reason: postNonEdu.reason});
       continue;
     }

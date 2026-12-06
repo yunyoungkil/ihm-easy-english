@@ -11,6 +11,8 @@ import {
   filterComments,
   hasGarbledText,
   isNonEducationalClip,
+  loadTrendClipMaterial,
+  nonEduLedgerEntry,
   parseIsoDurationSec,
   selectRatioBalancedCandidates,
   verifyAnalysisQuotes,
@@ -292,4 +294,30 @@ test('새벽 경쟁 허브 키워드 순환에서 아이디어 키워드(idea: t
     const picked = pickDailyPillar1Keywords(dir, new Date(Date.UTC(2026, 11, 1 + d)), 2);
     assert.deepEqual([...picked].sort(), ['영어 듣기', '영어 발음']);
   }
+});
+
+test('예능 클립(bug-20261206-4): 클립 채널 이름도 걸러지고, 걸린 영상은 버리지 않고 트렌드 섞기 재료로 남는다', async () => {
+  const {mkdtempSync, mkdirSync, writeFileSync, rmSync} = await import('node:fs');
+  const {tmpdir} = await import('node:os');
+  const {join} = await import('node:path');
+  const clip = {title: "한국인이 콩글리쉬로사용하는 '차이차이' #백진경 #명예영국인", channelTitle: '짤막엔터'};
+  assert.equal(isNonEducationalClip(clip).excluded, true, '채널 이름 "엔터"·"짤막"으로 걸린다');
+  assert.equal(isNonEducationalClip({title: '영어 연음 원리 #엔터키', channelTitle: '발음교실'}).excluded, false, '가르치는 말(연음·원리)이 있으면 남긴다');
+  const now = new Date('2026-12-06T11:00:00Z');
+  const e = nonEduLedgerEntry({...clip, format: '쇼츠', viewCount: 2293834}, '예능 추정', now);
+  assert.deepEqual([e.status, e.trendMaterial, e.title, e.channelTitle, e.viewCount], ['excluded-non-edu', true, clip.title, '짤막엔터', 2293834]);
+  const dir = mkdtempSync(join(tmpdir(), 'trend-clips-'));
+  try {
+    const hub = join(dir, 'data', 'youtube', 'competitor-hub-v2');
+    mkdirSync(join(hub, 'trend-clips'), {recursive: true});
+    writeFileSync(join(hub, 'trend-clips', 'a.json'), JSON.stringify({videoId: 'a', title: '옮긴 분석본', channelTitle: 'X', stats: {viewCount: 10}, movedToTrendClipsAt: '2026-12-06T10:00:00Z'}));
+    writeFileSync(join(hub, 'ledger.json'), JSON.stringify({entries: {
+      b: {...e},
+      c: {status: 'excluded-non-edu', reason: '옛 줄(제목 없음)', checkedAt: '2026-12-01T00:00:00Z'},
+      d: {status: 'analyzed', title: '교육 영상'},
+    }}));
+    const list = loadTrendClipMaterial(dir);
+    assert.deepEqual(list.map((x) => x.videoId), ['b', 'a'], '제목이 남은 예능 줄과 옮긴 분석본만, 최근 순');
+    assert.equal(list[1].analyzed, true);
+  } finally { rmSync(dir, {recursive: true, force: true}); }
 });

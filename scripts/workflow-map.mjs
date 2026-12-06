@@ -147,6 +147,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     dataInputs: [
       {path: 'data/youtube/packaging-cases.json', label: '제목·썸네일 사례집'},
       {path: 'data/youtube/competitor-hub-v2/items', label: '새 경쟁 허브 분석본'},
+      {path: 'data/youtube/competitor-hub-v2/trend-clips', label: '트렌드 섞기 재료(허브에서 뺀 예능 클립)'},
       {path: 'data/youtube/narration-fix-pairs.json', label: '대표님 고친 말 짝'},
       {path: 'data/youtube/creator-study', label: '대표님 발음 과외방'},
       {path: 'data/youtube/thumb-feed-cache.json', label: '검색 피드 비교 캐시'},
@@ -4010,6 +4011,7 @@ ${mindmapBody}
       'data/keywords/pillar1-keywords.json': ['새 기둥 1 · 키워드·롱테일 입구', '네이버 연관어·월 검색량 + 구글·유튜브·네이버(로그아웃 크롬) 자동완성 통합'],
       'data/youtube/competitor-hub-v2/ledger.json': ['새 기둥 2 · 경쟁 통합 허브 대장', '분석 완료된 경쟁 영상 목록 (영상을 누르면 3덩어리 7영역 상세 분석본이 바로 열립니다)'],
       'data/youtube/competitor-hub-v2/items': ['새 기둥 2 · 경쟁 영상 분석본 폴더', '거짓 인용 대조 통과·원본 폐기 후 보존된 영상별 7영역 분석본'],
+      'data/youtube/competitor-hub-v2/trend-clips': ['트렌드 섞기 재료 · 허브에서 뺀 예능 클립', '조회가 출연자 힘에서 나와 배수 비교에서는 뺀 예능·화제 인물 클립(지우지 않고 옮김). 주제가 맞으면 기획 때 트렌드 섞기에 쓴다(12/06 대표님)'],
       'data/youtube/competitor-hub-v2/audience-needs.json': ['시청자 댓글 고민 (원문 확인분)', '경쟁 영상 댓글에서 원문을 확인한 시청자 질문·막힘 모음 (12/03 옛 고민 순위에서 이관)'],
     };
 

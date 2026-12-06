@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T04:11:36.785Z",
+  "updatedAt": "2026-12-06T11:28:49.211Z",
   "entries": {
     "p_7llCpMpC0": {
       "status": "analyzed",
@@ -698,13 +698,14 @@
       "checkedAt": "2026-12-04T04:03:27.858Z"
     },
     "r2vy-uBtFRo": {
-      "status": "analyzed",
+      "status": "excluded-non-edu",
       "format": "쇼츠",
-      "sourceTag": "조사탭-쇼츠-실적우수",
-      "studioFoldsHint": 100,
-      "matchedKeyword": "",
-      "outlierRatio": 745.24,
-      "adTier": "clean",
+      "reason": "성인 영어 소리 교육이 아닌 예능·아이돌·클립 추정",
+      "checkedAt": "2026-12-06T11:28:49.211Z",
+      "trendMaterial": true,
+      "title": "한국인이 콩글리쉬로사용하는 '차이차이' #백진경 #명예영국인",
+      "channelTitle": "짤막엔터",
+      "viewCount": 2293834,
       "analyzedAt": "2026-12-04T04:03:27.858Z"
     },
     "K2O12X8oxcQ": {

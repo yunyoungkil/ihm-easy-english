@@ -12,7 +12,7 @@ import {readFileSync, writeFileSync, existsSync, readdirSync} from 'node:fs';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {loadEpisodeOutcomes, SMALL_SAMPLE_VIEWS_7D} from './planning-outcome.mjs';
-import {loadHubAudienceNeeds, loadHubItems} from './pillar2-competitor-hub.mjs';
+import {loadHubAudienceNeeds, loadHubItems, loadTrendClipMaterial} from './pillar2-competitor-hub.mjs';
 import {episodeGroupKey, extractTopicKeywords, loadSheets, sheetIdOf, sheetStage} from './transform-sheet.mjs';
 import {loadCases, recentlyUsedCaseIds} from './packaging-cases.mjs';
 import {formatRatioLabel, ratioTier} from './peer-ratio.mjs';
@@ -566,6 +566,7 @@ export function renderNextEpisodeInput(input) {
   out.push(...renderStudioMetrics(input.studio, input.titles));
   out.push(...renderAudienceCountries(input.audienceCountries));
   out.push(...renderKoreanTrends(input.koreanTrends, input.trendComparison));
+  out.push(...renderTrendClips(input.trendClips));
   out.push(...renderPillar1Keywords(input.pillar1Keywords));
   out.push(...renderPillar2Hub(input.pillar2Hub));
   out.push(...renderMarketDemand(input.marketDemand));
@@ -779,6 +780,23 @@ export function renderAudienceCountries(store) {
   out.push(`시청 국가(최근 28일 ${s.startDate}~${s.endDate}, 조회수 기준 ${s.totalViews}회): 한국 ${pct(s.homeShare)}, 그 외 ${pct(s.otherShare)} (상위 ${s.top.length}개국 ${top}). 유튜브가 나라를 알려 준 조회만 센 값이다.`, '');
   const s90 = summarizePeriod(store?.periods?.['90d']);
   if (s90) out.push(`참고 최근 90일(${s90.totalViews}회): 한국 ${pct(s90.homeShare)}, 그 외 ${pct(s90.otherShare)}.`, '');
+  return out;
+}
+
+/**
+ * 트렌드 섞기 재료: 경쟁 허브에서 뺀 예능·화제 인물 클립(2026-12-06 대표님: 채널 성격과 맞으면 쓸 수 있지 않나).
+ * 배수는 출연자 힘이 섞여 비교에 쓰지 않으므로 조회수만 보이고, 주제가 우리 원리와 맞는지는 기획 때 AI가 고른다.
+ */
+export function renderTrendClips(list = [], {max = 8} = {}) { // allow-literal: 한 번에 보일 재료 수
+  if (!Array.isArray(list) || list.length === 0) return [];
+  const out = ['### 트렌드 섞기 재료: 경쟁 허브에서 뺀 예능·화제 인물 클립', ''];
+  out.push('조회가 출연자 힘에서 나와 배수 비교(허브)에서는 뺐다. 주제가 우리 원리와 맞으면 13절 "트렌드 섞기"의 입구·예문 양념으로 쓸 수 있다(원본 클립을 화면에 쓰면 `clipRights` 증빙 필수, 제목·썸네일 말은 우리 말로).', '');
+  for (const c of list.slice(0, max)) {
+    const views = Number.isFinite(c.viewCount) && c.viewCount > 0 ? ` · 조회 ${c.viewCount.toLocaleString('ko-KR')}회` : '';
+    out.push(`- ${c.format ? c.format + ' · ' : ''}${c.title} (${c.channelTitle || '채널 모름'}${views}) · https://youtu.be/${c.videoId}${c.analyzed ? ' · 분석본 있음' : ''}`);
+  }
+  if (list.length > max) out.push(`- … 그 밖에 ${list.length - max}편`);
+  out.push('');
   return out;
 }
 
@@ -1560,6 +1578,7 @@ export function buildFromProject(projectDir, now = new Date()) {
     studio: readJson(join(dataDir, 'studio-metrics.json'), null),
     audienceCountries: readJson(join(dataDir, 'audience-countries.json'), null),
     koreanTrends: readJson(join(dataDir, 'korean-trends.json'), null),
+    trendClips: loadTrendClipMaterial(projectDir),
     pillar1Keywords: summarizePillar1Keywords(readJson(join(projectDir, 'data', 'keywords', 'pillar1-keywords.json'), null)),
     pillar2Hub: (() => {
       const ledger = readJson(join(dataDir, 'competitor-hub-v2', 'ledger.json'), null);

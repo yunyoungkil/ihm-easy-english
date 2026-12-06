@@ -61,6 +61,7 @@
 | `daily-loop-server.log` | 매일 루프가 띄운 서버의 기록 | `scripts/daily-loop.mjs` | 운영 | 고장 원인 확인용 |
 | `briefing-state.json` | 시작 브리핑(`scripts/briefing-sync.mjs`, 깃 미추적·PC 로컬) | `scripts/briefing-sync.mjs`, `scripts/briefing.mjs`, `scripts/session-briefing-hook.mjs` | 운영 | 하루 1회(KST) 자동 브리핑·수집 완료 날짜 기록. 같은 날 이어 가는 새 채팅에서 중복 수집과 브리핑 반복을 막는다(2026-11-20 신설) |
 | `competitor-hub-v2/` | 새 기둥 2 통합 허브(`scripts/pillar2-competitor-hub.mjs`, 핵심 3배↑ 43편·시청자 고민 105건 이관 통합) | `scripts/pillar2-competitor-hub.mjs`, `scripts/import-studio-research.mjs`(조사탭 파일 사전 검사·투입), `scripts/outcome-feedback.mjs`, `scripts/daily-loop.mjs`, `scripts/next-episode-input.mjs`, `scripts/youtube-analytics-server.mjs` | 기획 입력(자동) | 2026-12-03~04 3·4차 정비 통합 허브(1시 쇼츠·롱폼 교차+고/저배수 짝, 조사탭 중복 합치기, 3중 방어, 거짓 인용 대조 후 원본 즉시 폐기) |
+| `competitor-hub-v2/trend-clips/` | 허브에서 뺀 예능·화제 인물 클립 분석본(지우지 않고 옮김, 장부 `excluded-non-edu` 줄의 제목·조회와 함께 트렌드 섞기 재료) | `scripts/pillar2-competitor-hub.mjs`(`loadTrendClipMaterial`), `scripts/next-episode-input.mjs` | 기획 입력(자동) | 2026-12-06 대표님: 예능도 채널 성격과 맞으면 쓸 수 있다 → 배수 비교에서는 빼고 트렌드 섞기 재료로 |
 | `archived-cuts.json` | `scripts/archive-cold-media.mjs` | `scripts/archive-cold-media.mjs`, `scripts/transform-sheet.mjs` | 운영 | 정산 완료 비교 시트 컷 그림의 구글 드라이브 냉장 보관 이력 |
 
 ## 지운 것 (2026-11-12 사용자 승인 "전부 지우고 쭉 진행해")

@@ -464,3 +464,12 @@ test('기획 방화벽: 점검 코드가 없으면 "통과"라고 쓰지 않고 
   assert.match(md, /방화벽: 점검 안 함/);
   assert.ok(!md.includes('방화벽: 통과'));
 });
+
+test('renderTrendClips: 허브에서 뺀 예능 클립을 기획 입력의 트렌드 섞기 재료로 보이고, 없으면 절 자체를 안 쓴다(bug-20261206-4)', async () => {
+  const {renderTrendClips} = await import('../next-episode-input.mjs');
+  assert.deepEqual(renderTrendClips([]), []);
+  const md = renderTrendClips([{videoId: 'v1', title: '콩글리시 클립', channelTitle: '짤막엔터', format: '쇼츠', viewCount: 2293834, analyzed: true}]).join('\n');
+  assert.match(md, /트렌드 섞기 재료/);
+  assert.match(md, /콩글리시 클립 \(짤막엔터 · 조회 2,293,834회\) · https:\/\/youtu\.be\/v1 · 분석본 있음/);
+  assert.match(md, /clipRights/, '원본 클립을 쓰면 권리 증빙이 필요하다고 같이 적는다');
+});

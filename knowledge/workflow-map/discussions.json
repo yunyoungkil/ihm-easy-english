@@ -6203,7 +6203,7 @@
   {
     "id": "2026-12-06-plan-design-reference-drawer",
     "date": "2026-12-06",
-    "status": "discussing",
+    "status": "applied",
     "source": "chat",
     "title": "디자인 재료 서랍: 대표님이 본 영상·가진 영상에서 장면을 따 화면 구성·모션·자막·글자 모양을 모아 두고, 성적 장부와 이어 쓴다",
     "summary": "대표님이 영상을 보다가 좋은 화면이 있거나 가진 영상 파일이 있으면, 장면이 바뀌는 곳마다 그림을 자동으로 따서 서랍에 넣는다. 넣을 때 한 번만 AI가 \"화면 구성·모션그래픽·자막 모양·글자 모양·색\"과 \"우리 것으로 옮길 원리\"를 꼬리표로 단다. 기획 때는 영상을 다시 보지 않고 꼬리표와 고른 그림 몇 장만 본다. 비교 시트의 화면·첫 장면·흐름 줄이 서랍 항목을 출처로 적으면, 성적 장부가 그 재료와 결과를 나란히 남긴다.",
@@ -6311,15 +6311,15 @@
       },
       {
         "id": "drawer-tags",
-        "label": "② 꼬리표 한 번(구성·모션·자막·글자·색·옮길 원리)"
+        "label": "✅ ② 꼬리표 한 번(구성·모션·자막·글자·색·옮길 원리·두고 올 것) (12/06 반영)"
       },
       {
         "id": "drawer-ledger",
-        "label": "③ 시트 화면 줄 ↔ 성적 장부 연결"
+        "label": "✅ ③ 시트 화면 줄 ↔ 성적 장부 연결(시청 지속 실측 동기화) (12/06 반영)"
       },
       {
         "id": "drawer-pull",
-        "label": "④ 기획이 꺼내 보게 하는 고리"
+        "label": "✅ ④ 기획이 꺼내 보게 하는 고리(기획 입력 요약 + 12/07 이후 시트 비면 차단) (12/06 반영)"
       }
     ],
     "suggestedLinks": [
@@ -6432,6 +6432,100 @@
         "verify": {
           "evidence": "design-drawer.test.mjs·intent-spec.test.mjs·workflow-map.test.mjs 통과 + 대시보드 키워드·경쟁 허브 탭에서 입력·미리보기 실화면 확인"
         }
+      },
+      "drawer-tags": {
+        "state": "active",
+        "note": "② 5대 카테고리 꼬리표 + 옮길 원리(take)/두고 올 것(leave) 필수 기록 및 필터·CLI tag 명령",
+        "wiredIn": [
+          {
+            "path": "scripts/design-drawer.mjs",
+            "has": "export function setItemTags"
+          },
+          {
+            "path": "scripts/design-drawer.mjs",
+            "has": "export function filterDrawerItems"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/design-drawer.test.mjs",
+              "has": "② 꼬리표 한 번(setItemTags·filterDrawerItems)과 ③ 성적 장부 연결(extractSheetDrawerRefs·syncDrawerOutcomes)"
+            }
+          ]
+        },
+        "verify": {
+          "evidence": "12/06 design-drawer.test.mjs setItemTags·filterDrawerItems 통과 확인"
+        },
+        "stageBodyNone": "Y1·Y4의 디자인 재료 서랍 정책·도구는 이미 단계 본문에 연결됨"
+      },
+      "drawer-ledger": {
+        "state": "active",
+        "note": "③ 시트 화면 줄에서 참조한 서랍 ID를 성적 장부(designDrawerRefs)에 기록하고 시청 지속 실측(avgViewPct·stayedPct)을 서랍 항목에 자동 동기화",
+        "wiredIn": [
+          {
+            "path": "scripts/design-drawer.mjs",
+            "has": "export function syncDrawerOutcomes"
+          },
+          {
+            "path": "scripts/episode-ledger.mjs",
+            "has": "extractSheetDrawerRefs"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/episode-ledger.test.mjs",
+              "has": "성적 장부 ③: 시트 화면 줄에서 참조한 디자인 서랍 ID(designDrawerRefs)를 장부에 기록한다"
+            },
+            {
+              "path": "scripts/tests/design-drawer.test.mjs",
+              "has": "② 꼬리표 한 번(setItemTags·filterDrawerItems)과 ③ 성적 장부 연결(extractSheetDrawerRefs·syncDrawerOutcomes)"
+            }
+          ]
+        },
+        "verify": {
+          "evidence": "12/06 episode-ledger.test.mjs · design-drawer.test.mjs 통과 및 npm run ledger 실행 확인"
+        },
+        "stageBodyNone": "Y6 성적 장부 만들기(episode-ledger.mjs)와 Y6→Y3 화살표가 이미 단계 본문에 있음"
+      },
+      "drawer-pull": {
+        "state": "active",
+        "note": "④ 기획 입력에 디자인 재료 서랍·7일 시청 지속 요약을 싣고, 12/07 이후 새 시트의 화면·첫 장면·흐름 줄에 서랍 번호(drawerRef) 또는 맞는 것 없음 이유(drawerNoneReason)가 비면 승인 전 검사 차단",
+        "wiredIn": [
+          {
+            "path": "scripts/transform-sheet.mjs",
+            "has": "export function designDrawerRefProblems"
+          },
+          {
+            "path": "scripts/next-episode-input.mjs",
+            "has": "export function renderDesignDrawerSection"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/transform-sheet.test.mjs",
+              "has": "④ 디자인 재료 서랍 고리(designDrawerRefProblems): 12/07 이후 시트에서 화면·첫 장면·흐름 줄이 비면 막고"
+            },
+            {
+              "path": "scripts/tests/next-episode-input.test.mjs",
+              "has": "renderDesignDrawerSection: 디자인 재료 서랍 항목과 7일 시청 지속 실측을 기획 입력에 표시한다"
+            }
+          ]
+        },
+        "verify": {
+          "evidence": "12/06 transform-sheet.test.mjs · next-episode-input.test.mjs 통과 및 npm run next-input 실행 확인"
+        },
+        "stageBody": [
+          {
+            "stage": "Y3",
+            "has": "디자인 재료 서랍"
+          }
+        ]
       }
     }
   },

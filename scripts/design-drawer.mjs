@@ -12,6 +12,7 @@
 //   add <주소|파일> [--title=제목]           받기 + 장면 찾기 + 장면마다 그림 1장
 //   pick <id> --scene=N --why="스타일이 좋아서"           장면 하나 고르기
 //   pick <id> --from=12.3 --to=15 --why="모션이 좋아서" [--fps=8]   움직임 구간 촘촘히
+//   tag <id> --cats="화면 구성,모션그래픽" --take="옮길 원리" --leave="두고 올 것"   ② 꼬리표 한 번
 //   prompt <id> <고른 번호> --take="가져올 기법" --leave="두고 올 것" --prompt="프레임 단위 구현 프롬프트"
 //   list                                      서랍 목록과 AI가 프롬프트를 쓸 차례인 것
 //   show <id>                                 기획용 글(고른 장면·이유·프롬프트)
@@ -109,7 +110,9 @@ export function renderDrawerCatalog(drawer) {
       const picks = Array.isArray(it.picks) ? it.picks : [];
       const done = picks.filter((p) => p.prompt).length;
       const cell = (v) => String(v || '-').replace(/\r?\n+/g, ' ').replace(/\|/g, '/').trim();
-      out.push(`| ${cell(it.id)} | ${cell(it.title || it.source)} | ${cell(it.intent)} | ${(it.scenes || []).length}개 | ${done}/${picks.length} | \`${cell(it.mediaDir)}\` |`);
+      const tagHint = it.tags?.take ? ` (원리: ${it.tags.take})` : '';
+      const outHint = it.outcomes?.usedCount ? ` · ${it.outcomes.usedCount}편 사용` : '';
+      out.push(`| ${cell(it.id)} | ${cell((it.title || it.source) + outHint)} | ${cell((it.intent || '-') + tagHint)} | ${(it.scenes || []).length}개 | ${done}/${picks.length} | \`${cell(it.mediaDir)}\` |`);
     }
     out.push('');
   }
@@ -252,6 +255,126 @@ export function addPick(item, {scene, from, to, why, fps, frames = []}) {
   return {item: {...item, picks}, index: picks.length};
 }
 
+/**
+ * ② 꼬리표 한 번(2026-12-06): 5대 카테고리(화면 구성·모션그래픽·자막 모양·글자 모양·색) +
+ * "우리 것으로 옮길 원리(take)"와 "옮기면 안 되는 것(leave)"을 항목에 단다.
+ */
+export function setItemTags(item, {categories = [], take = '', leave = '', sceneTags = []} = {}) {
+  const cats = (Array.isArray(categories) ? categories : String(categories || '').split(','))
+    .map((c) => String(c || '').trim())
+    .filter(Boolean);
+  if (!cats.length) return {error: `--cats로 5대 카테고리(${DRAWER_CATEGORIES.join('·')}) 중 1개 이상 골라 주세요.`};
+  const unknown = cats.filter((c) => !DRAWER_CATEGORIES.includes(c));
+  if (unknown.length) return {error: `지원하지 않는 카테고리(${unknown.join(', ')}): ${DRAWER_CATEGORIES.join('·')} 중 하나여야 합니다.`};
+  const t = String(take || '').trim();
+  const l = String(leave || '').trim();
+  if (!t || !l) return {error: '--take(우리 것으로 옮길 원리)와 --leave(옮기면 안 되는 것)를 모두 적어 주세요.'};
+  const tags = {
+    categories: [...new Set(cats)],
+    take: t,
+    leave: l,
+    sceneTags: Array.isArray(sceneTags) ? sceneTags.filter(Boolean) : [],
+    taggedAt: nowIso(),
+  };
+  return {item: {...item, categories: tags.categories, tags}};
+}
+
+/** 카테고리 또는 꼬리표 완료 여부로 서랍 항목을 거른다. */
+export function filterDrawerItems(drawer, {category = '', taggedOnly = false} = {}) {
+  const items = Array.isArray(drawer?.items) ? drawer.items : [];
+  return items.filter((it) => {
+    if (taggedOnly && !it.tags?.take) return false;
+    if (category && !(it.categories || []).includes(category)) return false;
+    return true;
+  });
+}
+
+const DRAWER_ID_RE = /\bdd-\d{8}-\d+\b/g;
+
+/**
+ * ③ 시트(화면·첫 장면·흐름 줄 또는 sheet.designDrawerRefs)에서 참조한 디자인 서랍 ID(dd-YYYYMMDD-N)를 뽑는다.
+ */
+export function extractSheetDrawerRefs(sheet) {
+  const ids = new Set();
+  const collect = (val) => {
+    if (!val) return;
+    if (typeof val === 'string') {
+      for (const m of val.matchAll(DRAWER_ID_RE)) ids.add(m[0]);
+    } else if (Array.isArray(val)) {
+      for (const x of val) collect(x);
+    } else if (typeof val === 'object') {
+      collect(val.id);
+      collect(val.ref);
+    }
+  };
+  collect(sheet?.designDrawerRefs);
+  for (const r of sheet?.rows || []) {
+    if (!['visual', 'opening', 'flow'].includes(r?.key)) continue;
+    collect(r.drawerRef);
+    collect(r.drawerRefs);
+  }
+  return [...ids];
+}
+
+/**
+ * ③ 성적 장부 행(ingredients.designDrawerRefs)에서 서랍 항목별 시청 단계 결과(평균 시청 비율·계속 시청함)를 모은다.
+ * 실제 숫자가 있는 편만 평균내고, 없으면 null(가짜 숫자 금지).
+ */
+export function buildDrawerOutcomeStats(ledgerRows = []) {
+  const stats = {};
+  const round1 = (n) => Math.round(n * 10) / 10;
+  for (const row of Array.isArray(ledgerRows) ? ledgerRows : []) {
+    const refs = Array.isArray(row?.ingredients?.designDrawerRefs) ? row.ingredients.designDrawerRefs : [];
+    if (!refs.length) continue;
+    const avgViewPct = row?.results?.avgViewPct != null && row?.results?.avgViewPct !== '' && Number.isFinite(Number(row.results.avgViewPct)) ? Number(row.results.avgViewPct) : null;
+    const stayedPct = row?.results?.stayedPct != null && row?.results?.stayedPct !== '' && Number.isFinite(Number(row.results.stayedPct)) ? Number(row.results.stayedPct) : null;
+    const ep = row.episode || row.videoId || '';
+    for (const id of refs) {
+      if (!stats[id]) stats[id] = {usedCount: 0, episodes: [], avgViewPctList: [], stayedPctList: [], avgViewPct: null, stayedPct: null};
+      stats[id].usedCount += 1;
+      if (ep && !stats[id].episodes.includes(ep)) stats[id].episodes.push(ep);
+      if (avgViewPct !== null) stats[id].avgViewPctList.push(avgViewPct);
+      if (stayedPct !== null) stats[id].stayedPctList.push(stayedPct);
+    }
+  }
+  for (const s of Object.values(stats)) {
+    if (s.avgViewPctList.length) s.avgViewPct = round1(s.avgViewPctList.reduce((a, b) => a + b, 0) / s.avgViewPctList.length);
+    if (s.stayedPctList.length) s.stayedPct = round1(s.stayedPctList.reduce((a, b) => a + b, 0) / s.stayedPctList.length);
+  }
+  return stats;
+}
+
+/**
+ * ③ 성적 장부 결과를 data/youtube/design-drawer.json 각 항목의 outcomes에 반영한다.
+ * 바뀐 것이 있을 때만 파일을 쓴다.
+ */
+export function syncDrawerOutcomes(projectDir, ledgerRows = []) {
+  const p = join(projectDir, DRAWER_INDEX_REL);
+  if (!existsSync(p)) return {updated: 0, skipped: true};
+  const drawer = loadDrawer(projectDir);
+  if (!drawer.items.length) return {updated: 0, skipped: false};
+  const stats = buildDrawerOutcomeStats(ledgerRows);
+  let updated = 0;
+  const nextItems = drawer.items.map((it) => {
+    const st = stats[it.id];
+    const nextOut = st
+      ? {usedCount: st.usedCount, episodes: st.episodes, avgViewPct: st.avgViewPct, stayedPct: st.stayedPct}
+      : null;
+    const prevStr = JSON.stringify(it.outcomes || null);
+    const nextStr = JSON.stringify(nextOut);
+    if (prevStr === nextStr) return it;
+    updated += 1;
+    if (!nextOut) {
+      const copy = {...it};
+      delete copy.outcomes;
+      return copy;
+    }
+    return {...it, outcomes: nextOut};
+  });
+  if (updated > 0) saveDrawer(projectDir, {items: nextItems});
+  return {updated, skipped: false};
+}
+
 /** AI가 프롬프트를 쓴다. 두 칸(가져올 기법·두고 올 것)과 프롬프트가 모두 있어야 한다. */
 export function setPickPrompt(item, index, {take, leave, prompt}) {
   const i = Number(index) - 1;
@@ -286,6 +409,12 @@ export function renderList(drawer) {
 /** 기획용 글: 영상을 다시 보지 않고 이것과 대표 그림 1장만 본다. */
 export function renderShow(item) {
   const out = [`# ${item.id} · ${item.title || item.source}`, `출처: ${item.source} · 길이 ${item.duration ?? '?'}초 · 장면 ${(item.scenes || []).length}개 · 넣은 PC ${item.pc || '?'}`];
+  if (item.tags?.take) {
+    out.push(`꼬리표: [${(item.tags.categories || []).join(', ')}] · 옮길 원리: ${item.tags.take} · 옮기면 안 되는 것: ${item.tags.leave}`);
+  }
+  if (item.outcomes?.usedCount) {
+    out.push(`성과(7일): ${item.outcomes.usedCount}편(${item.outcomes.episodes.join(', ')}) · 평균 시청 비율 ${item.outcomes.avgViewPct ?? '기록 없음'}% · 계속 시청함 ${item.outcomes.stayedPct ?? '기록 없음'}%`);
+  }
   (item.picks || []).forEach((p, i) => {
     const where = p.kind === 'motion' ? `${p.from}~${p.to}초 움직임(초당 ${p.fps}장, ${p.frames?.length || 0}장)` : `장면 ${p.scene} (${p.from}~${p.to}초)`;
     out.push('', `## ${i + 1}. ${where} — 대표님: ${p.why}`);
@@ -476,6 +605,15 @@ if (process.argv[1] && process.argv[1].endsWith('design-drawer.mjs')) {
       const p = out.item.picks[out.index - 1];
       console.log(`골랐습니다: ${a} #${out.index} · ${p.kind === 'motion' ? `${p.from}~${p.to}초 그림 ${p.frames.length}장` : `장면 ${p.scene}`} · 이유: ${p.why}`);
       console.log(`다음(AI): 그림을 보고 npm run drawer -- prompt ${a} ${out.index} --take="..." --leave="..." --prompt="..."`);
+    } else if (cmd === 'tag') {
+      const drawer = loadDrawer(projectDir);
+      const idx = drawer.items.findIndex((it) => it.id === a);
+      if (idx < 0) fail(`서랍에 ${a}가 없습니다.`);
+      const out = setItemTags(drawer.items[idx], {categories: opt.cats, take: opt.take, leave: opt.leave});
+      if (out.error) fail(out.error);
+      drawer.items[idx] = out.item;
+      saveDrawer(projectDir, drawer);
+      console.log(`꼬리표를 달았습니다: ${a} · [${out.item.tags.categories.join(', ')}]`);
     } else if (cmd === 'prompt') {
       const drawer = loadDrawer(projectDir);
       const idx = drawer.items.findIndex((it) => it.id === a);

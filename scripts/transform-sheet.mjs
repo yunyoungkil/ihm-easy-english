@@ -409,6 +409,39 @@ export const CLIP_RIGHTS_PATHWAYS = Object.freeze([
 ]);
 export const PERMISSION_EMAIL_STATUSES = Object.freeze(['draft', 'sent', 'approved', 'denied']);
 
+export const DRAWER_REF_SINCE = '2026-12-07';
+
+/**
+ * ④ 기획이 디자인 재료 서랍을 꺼내 보게 하는 고리(2026-12-06, 2026-12-07 이후 새 시트부터 적용).
+ * 화면(visual)·첫 장면(opening)·흐름(flow) 줄마다 서랍 항목 번호(drawerRef/drawerRefs) 또는
+ * "맞는 것 없음 + 이유"(drawerNoneReason)가 적혀 있어야 승인 전 검사를 통과한다.
+ */
+export function designDrawerRefProblems(sheet, {requireDrawerRef = false, knownDrawerIds = null} = {}) {
+  const out = [];
+  const created = String(sheet?.createdAt || '');
+  if (!requireDrawerRef && (!created || created < DRAWER_REF_SINCE)) return out;
+  const rows = Array.isArray(sheet?.rows) ? sheet.rows : [];
+  for (const key of ['visual', 'opening', 'flow']) {
+    const r = rows.find((x) => x?.key === key);
+    if (!r) continue;
+    const refs = Array.isArray(r.drawerRefs) ? r.drawerRefs.filter(filled) : (filled(r.drawerRef?.id || r.drawerRef) ? [r.drawerRef?.id || r.drawerRef] : []);
+    const noneReason = r.drawerNoneReason || (r.drawerRef?.none ? r.drawerRef.reason : '');
+    if (!refs.length && !filled(noneReason)) {
+      out.push(`${ROW_LABELS[key]}: 디자인 재료 서랍 항목 번호(drawerRef) 또는 맞는 것 없음 이유(drawerNoneReason)를 적는다`);
+      continue;
+    }
+    if (knownDrawerIds instanceof Set) {
+      for (const ref of refs) {
+        const cleanId = String(ref).split('#')[0].trim();
+        if (cleanId && !knownDrawerIds.has(cleanId)) {
+          out.push(`${ROW_LABELS[key]}: 디자인 재료 서랍에 없는 항목(${cleanId})을 적었다`);
+        }
+      }
+    }
+  }
+  return out;
+}
+
 /**
  * 외부 원본 클립 권리 기록(clipRights, 2026-11-23 확정) 하드 가드레일 검사.
  * - 컷 계획(cutPlan.cuts[])에 externalClip: true가 있는데 clipRights 기록이 없거나 usesExternalClip!==true면 차단.
@@ -731,7 +764,7 @@ export function preview200Problems(sheet, {imageExists = () => true, imageMtime 
   return out;
 }
 
-export function validateSheet(sheet, {imageExists = () => true, imageMtime = null, competitorPacing = null, knownCaseIds = null} = {}) {
+export function validateSheet(sheet, {imageExists = () => true, imageMtime = null, competitorPacing = null, knownCaseIds = null, knownDrawerIds = null} = {}) {
   const resolvedMtime = imageMtime ?? (imageExists === sheetImageExists ? sheetImageMtime : null);
   const problems = [];
   const v4 = isSloganV4(sheet);
@@ -809,6 +842,7 @@ export function validateSheet(sheet, {imageExists = () => true, imageMtime = nul
     ...aiRecommendationProblems(sheet, {imageExists}),
     ...trendRefProblems(sheet),
     ...clipRightsProblems(sheet),
+    ...designDrawerRefProblems(sheet, {knownDrawerIds}),
     ...v4ShortsProblems(sheet, {imageExists}),
     ...v4LongformScriptProblems(sheet),
     ...plan2Problems(sheet),

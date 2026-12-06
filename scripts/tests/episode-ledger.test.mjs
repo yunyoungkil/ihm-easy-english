@@ -271,3 +271,20 @@ test('3묶음: 옛 영상도 실제 녹음·자막에서 첫 훅을, 제목에�
   assert.equal(ing.thumbnail, 'https://i.ytimg.com/vi/v1/hq.jpg');
   assert.equal(build({catalogVideos: [{videoId: 'v2', publishedAt: '2026-10-01T11:00:00Z', privacyStatus: 'public', title: 't'}], now: new Date('2026-12-06T00:00:00Z')}).rows[0].ingredients.hook, NR);
 });
+
+test('성적 장부 ③: 시트 화면 줄에서 참조한 디자인 서랍 ID(designDrawerRefs)를 장부에 기록한다', () => {
+  const sWithDrawer = {
+    ...sheet,
+    rows: [
+      ...sheet.rows.filter((r) => r.key !== 'visual'),
+      {key: 'visual', origin: 'competitor', originReason: '참조', drawerRef: 'dd-20261206-1'},
+    ],
+  };
+  const {rows} = buildEpisodeLedger({
+    catalogVideos: [video()],
+    episodes: [episode()],
+    sheetsByEpisode: {'ep99-shorts-sample': sWithDrawer},
+    now: NOW,
+  });
+  assert.deepEqual(rows[0].ingredients.designDrawerRefs, ['dd-20261206-1']);
+});

@@ -513,3 +513,15 @@ test('renderDualVerdictComparison: 두 판정(옛 1.5배 vs 새벽 2축)을 나�
   assert.match(lines[ep21Idx], /\| 2026-11-21 \| 600회 \| 통함 \| ⭐ 진짜 효자 \| 일치 \|/);
   assert.match(lines[ep20Idx], /\| 2026-11-20 \| 50회 \| 보류 \| 💤 부진 \(휴식\) \| 보류·기록만 \|/);
 });
+
+test('renderDesignDrawerSection: 디자인 재료 서랍 항목과 7일 시청 지속 실측을 기획 입력에 표시한다', async () => {
+  const {renderDesignDrawerSection} = await import('../next-episode-input.mjs');
+  const md = renderDesignDrawerSection(
+    {items: [{id: 'dd-20261206-1', title: '인트로 컷', categories: ['모션그래픽'], tags: {take: '0.2초 탄성'}}]},
+    {rows: [{episode: 'EP38', ingredients: {designDrawerRefs: ['dd-20261206-1']}, results: {avgViewPct: 55.0, stayedPct: 70.0}}]},
+  ).join('\n');
+  assert.match(md, /### 디자인 재료 서랍/);
+  assert.match(md, /dd-20261206-1/);
+  assert.match(md, /0\.2초 탄성/);
+  assert.match(md, /1편 \(평균 시청 55% · 계속 시청 70%\)/);
+});

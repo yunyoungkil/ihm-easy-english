@@ -8,9 +8,11 @@ import test from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {
   DRAWER_CATALOG_REL, DRAWER_MEDIA_REL, DRAWER_POLICY_REL,
-  addPick, checkMotionRange, classifyIntentCategories, cleanupDownloadedVideo, hasLoginArgs, isUrl, loadDrawer, nextDrawerId,
+  addPick, buildDrawerOutcomeStats, checkMotionRange, classifyIntentCategories, cleanupDownloadedVideo,
+  extractSheetDrawerRefs, filterDrawerItems, hasLoginArgs, isUrl, loadDrawer, nextDrawerId,
   parseSceneCsv, parseShowinfoTimes, picksWaitingPrompt, renderDrawerCatalog, renderList, renderShow, saveDrawer,
-  sceneBrowseTimes, sceneFrameTime, scenesFromCutTimes, setPickPrompt, verifyDrawerSafety, ytDlpArgs,
+  sceneBrowseTimes, sceneFrameTime, scenesFromCutTimes, setItemTags, setPickPrompt, syncDrawerOutcomes,
+  verifyDrawerSafety, ytDlpArgs,
 } from '../design-drawer.mjs';
 
 const projectDir = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -119,4 +121,41 @@ test('의도 자동 분류 · URL 원본 자동 삭제 · 로컬 보존 · 저�
 
   assert.equal(existsSync(join(projectDir, DRAWER_POLICY_REL)), true, '정책 문서(.md)가 존재한다');
   assert.match(renderDrawerCatalog({items: []}), /서랍이 비어 있습니다/);
+});
+
+test('② 꼬리표 한 번(setItemTags·filterDrawerItems)과 ③ 성적 장부 연결(extractSheetDrawerRefs·syncDrawerOutcomes)', () => {
+  const item = {id: 'dd-20261206-1', title: '샘플', mediaDir: `${DRAWER_MEDIA_REL}/dd-20261206-1`, scenes: [], picks: []};
+  assert.match(setItemTags(item, {categories: [], take: 'a', leave: 'b'}).error, /5대 카테고리/);
+  assert.match(setItemTags(item, {categories: ['없는분류'], take: 'a', leave: 'b'}).error, /지원하지 않는 카테고리/);
+  assert.match(setItemTags(item, {categories: ['모션그래픽'], take: 'a', leave: ''}).error, /--leave/);
+
+  const tagged = setItemTags(item, {categories: ['화면 구성', '모션그래픽'], take: '0.2초 탄성 등장', leave: '캐릭터·문구'}).item;
+  assert.equal(tagged.tags.take, '0.2초 탄성 등장');
+  assert.deepEqual(filterDrawerItems({items: [tagged, {id: 'dd-20261206-2', categories: ['색']}]}, {category: '모션그래픽', taggedOnly: true}).map((x) => x.id), ['dd-20261206-1']);
+
+  const sheet = {
+    rows: [
+      {key: 'visual', drawerRef: 'dd-20261206-1#pick-1'},
+      {key: 'opening', drawerRefs: ['dd-20261206-2']},
+      {key: 'flow', drawerNoneReason: '독립 구성'},
+    ],
+  };
+  assert.deepEqual(extractSheetDrawerRefs(sheet), ['dd-20261206-1', 'dd-20261206-2']);
+
+  const dir = mkdtempSync(join(tmpdir(), 'drawer-sync-'));
+  try {
+    saveDrawer(dir, {items: [tagged]});
+    const res = syncDrawerOutcomes(dir, [
+      {episode: 'EP38', ingredients: {designDrawerRefs: ['dd-20261206-1']}, results: {avgViewPct: 54.2, stayedPct: 68.5}},
+      {episode: 'EP39', ingredients: {designDrawerRefs: ['dd-20261206-1']}, results: {avgViewPct: 60.0, stayedPct: null}},
+    ]);
+    assert.equal(res.updated, 1);
+    const loaded = loadDrawer(dir);
+    assert.equal(loaded.items[0].outcomes.usedCount, 2);
+    assert.equal(loaded.items[0].outcomes.avgViewPct, 57.1);
+    assert.equal(loaded.items[0].outcomes.stayedPct, 68.5);
+    assert.match(renderShow(loaded.items[0]), /성과\(7일\): 2편\(EP38, EP39\)/);
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
 });

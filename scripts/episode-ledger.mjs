@@ -14,6 +14,7 @@ import {fileURLToPath} from 'node:url';
 import {loadEpisodeOutcomes} from './planning-outcome.mjs';
 import {metricsFromFirst7d} from './sheet-outcomes.mjs';
 import {stayedObservation} from './baseline.mjs';
+import {extractSheetDrawerRefs, syncDrawerOutcomes} from './design-drawer.mjs';
 import {loadSheets, sheetIdOf} from './transform-sheet.mjs';
 
 export const NO_RECORD = '기록 없음';
@@ -283,6 +284,7 @@ export function buildEpisodeLedger({
         hook: (folder && hooksByFolder[folder]) || NO_RECORD,
         titleShape: titleShapeOf(video.title),
         thumbnail: firstText(video.thumbnail),
+        designDrawerRefs: sheet && extractSheetDrawerRefs(sheet).length ? extractSheetDrawerRefs(sheet) : NO_RECORD,
       },
       results: resultsOf({
         video,
@@ -366,6 +368,7 @@ export function loadAndWriteEpisodeLedger(projectDir, now = new Date()) {
   const body = (l) => JSON.stringify({...l, generatedAt: null});
   const changed = !prev || body(prev) !== body(ledger);
   if (changed) writeFileSync(path, `${JSON.stringify(ledger, null, 2)}\n`);
+  syncDrawerOutcomes(projectDir, ledger.rows);
   const summary = summarizeLedger(ledger.rows);
   return {...summary, wrote: changed, file: LEDGER_FILE.replace(/\\/g, '/')};
 }

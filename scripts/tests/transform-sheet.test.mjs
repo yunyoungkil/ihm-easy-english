@@ -816,3 +816,38 @@ test('ledgerIngredientWarnings: 12/06 이후 시트에서 재료 칸이 비면 �
   assert.ok(r.warnings.some((m) => m.startsWith('성적 장부 재료 칸이 비었다')), '경고로 보인다');
   assert.ok(!r.blockers.some((m) => m.startsWith('성적 장부 재료 칸이 비었다')), '승인은 막지 않는다');
 });
+
+test('④ 디자인 재료 서랍 고리(designDrawerRefProblems): 12/07 이후 시트에서 화면·첫 장면·흐름 줄이 비면 막고, 서랍 번호 또는 이유를 적으면 통과한다', async () => {
+  const {designDrawerRefProblems, DRAWER_REF_SINCE} = await import('../transform-sheet.mjs');
+  assert.equal(DRAWER_REF_SINCE, '2026-12-07');
+  const rows = [
+    {key: 'visual'},
+    {key: 'opening'},
+    {key: 'flow'},
+  ];
+  // 12/06 이전 시트는 면제
+  assert.deepEqual(designDrawerRefProblems({createdAt: '2026-12-06T23:59:00+09:00', rows}), []);
+
+  // 12/07 이후 시트에서 비어 있으면 3건 차단
+  const bad = designDrawerRefProblems({createdAt: '2026-12-07T01:00:00+09:00', rows});
+  assert.equal(bad.length, 3);
+  assert.match(bad[0], /화면 연출: 디자인 재료 서랍 항목 번호/);
+
+  // 서랍 ID 또는 맞는 것 없음 이유를 적으면 통과
+  const good = designDrawerRefProblems({
+    createdAt: '2026-12-07T01:00:00+09:00',
+    rows: [
+      {key: 'visual', drawerRef: 'dd-20261206-1'},
+      {key: 'opening', drawerNoneReason: '자체 실측 화면으로 구성'},
+      {key: 'flow', drawerRef: {none: true, reason: '기존 문답 흐름 유지'}},
+    ],
+  }, {knownDrawerIds: new Set(['dd-20261206-1'])});
+  assert.deepEqual(good, []);
+
+  // 서랍에 없는 ID를 적으면 차단
+  const missing = designDrawerRefProblems({
+    createdAt: '2026-12-07T01:00:00+09:00',
+    rows: [{key: 'visual', drawerRef: 'dd-20261206-99'}],
+  }, {knownDrawerIds: new Set(['dd-20261206-1'])});
+  assert.match(missing[0], /없는 항목\(dd-20261206-99\)/);
+});

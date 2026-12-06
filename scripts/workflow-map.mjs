@@ -1126,6 +1126,7 @@ export function checkCharter(charter, readText) {
   hasText(charter.channelSlogan?.source, '채널 슬로건');
   (charter.channelPrinciples || []).forEach((pr, i) => hasText(pr.source, `채널 원칙 ${pr.n ?? i + 1}`));
   if (charter.mindmapSlogan?.source) hasText(charter.mindmapSlogan.source, '마인드맵 슬로건');
+  (charter.mindmapPrinciples || []).forEach((pr, i) => { if (pr.source) hasText(pr.source, `마인드맵 원칙 ${pr.n ?? i + 1}`); });
   const lines = charter.safetyLines.map((l) => {
     const name = `${l.n || ''} ${l.name || l.id}`.trim();
     hasText(l.source, `안전선 ${name} 원본`);

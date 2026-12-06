@@ -67,4 +67,10 @@ test('실제 대장: 고정 안전선 23개가 모두 있고, 원본 문구·검
   assert.deepEqual(check.lines.map((l) => l.id), Array.from({length: 23}, (_, i) => `L${String(i + 1).padStart(2, '0')}`));
   assert.ok(charter.channelSlogan.text.includes('사명은 고정하되 방법은 고정하지 않는다'));
   assert.equal(charter.channelPrinciples.length, 4);
+  // 0-1(12/06 대표님 확정): 마인드맵 슬로건·5대 원칙은 공통 운영 지도에 있고 대장이 그 글을 가리킨다
+  assert.equal(charter.mindmapSlogan.status, 'agreed');
+  assert.equal(charter.mindmapSlogan.source.path, 'AGENTS.md');
+  assert.ok(readText('AGENTS.md').includes('지도는 대표님과 AI가 함께 쓰는 하나의 머리다'));
+  assert.equal(charter.mindmapPrinciples.length, 5);
+  assert.ok(charter.mindmapPrinciples.every((p) => p.source?.path === 'AGENTS.md'));
 });

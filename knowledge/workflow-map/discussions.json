@@ -934,7 +934,7 @@
       },
       {
         "id": "step0-1-mindmap-charter",
-        "label": "⬜ 0-1 · 마인드맵 운영 슬로건·5대 원칙 문서 등재 (15분)"
+        "label": "✅ 0-1 · 마인드맵 운영 슬로건·5대 원칙 문서 등재 (12/06 대표님 새 안 확정)"
       },
       {
         "id": "stepD1-charter-repair-rules",
@@ -5723,5 +5723,79 @@
         "stageId": "S_REVIEW"
       }
     ]
+  },
+  {
+    "id": "2026-12-06-chat-mindmap-slogan",
+    "date": "2026-12-06",
+    "status": "applied",
+    "source": "chat",
+    "title": "대화 결정: 마인드맵 슬로건은 \"지도는 대표님과 AI가 함께 쓰는 하나의 머리다\"로 확정, 지도 맨 위에 슬로건·원칙·안전선 23개를 단계·검사 코드와 이어 보인다",
+    "summary": "대표님이 12/05 옛 초안 대신 오늘 말씀하신 \"마인드맵은 나·AI의 머리\" 뜻을 넣은 새 안을 골랐다. 공통 운영 지도에 슬로건·5대 원칙을 올리고, 지도 맨 위 판 대장(charter.json)이 그 글을 원본으로 가리킨다.",
+    "why": "12/06 대표님: 두 PC가 지도를 열면 작업 흐름과 대표님 생각을 한 번에 알고, 루프 첫 단계부터 가장 짧은 길로 끝까지 가서 고치고 시험하고 기록하고 루프에 잇기를 원함. 논의 2026-12-05-stage-body-follows-decisions 0-1.",
+    "currentAndGaps": [
+      "전: 마인드맵 슬로건·원칙이 논의 초안에만 있었고, 채널 슬로건·안전선이 지도 어디에도 없었다."
+    ],
+    "proposal": [
+      "AGENTS.md 채널 슬로건 아래에 마인드맵 슬로건·5대 원칙.",
+      "지도 맨 위 판·AI 진입점이 charter.json으로 슬로건·원칙·안전선 23개와 지키는 단계·검사 코드를 보인다."
+    ],
+    "tradeoffs": [
+      "수리 기록 규칙 5개(D-1)는 수리 기록 틀(D-3)을 만들 때 같이 올린다(코드 없이 규칙만 먼저 쓰지 않음)."
+    ],
+    "relatedFiles": [
+      {
+        "path": "AGENTS.md",
+        "label": "공통 운영 지도"
+      },
+      {
+        "path": "knowledge/workflow-map/charter.json",
+        "label": "지도 맨 위 판 대장"
+      }
+    ],
+    "appliedItems": {
+      "mindmap-slogan": {
+        "state": "active",
+        "note": "슬로건·5대 원칙 확정 + 맨 위 판",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/workflow-charter.test.mjs",
+              "has": "마인드맵 슬로건·5대 원칙은 공통 운영 지도에 있고"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "AGENTS.md",
+            "has": "지도는 대표님과 AI가 함께 쓰는 하나의 머리다"
+          },
+          {
+            "path": "knowledge/workflow-map/charter.json",
+            "has": "\"status\": \"agreed\""
+          },
+          {
+            "path": "scripts/workflow-map.mjs",
+            "has": "export function renderCharterBoardHtml"
+          }
+        ],
+        "verify": {
+          "evidence": "12/06 지도 화면을 브라우저로 열어 맨 위 \"🧭 지키는 것\" 판(23줄 표, 파일 이름 누르면 미리보기)을 확인, 콘솔 오류 0. AI 진입점 맨 위에 마인드맵 슬로건(확정) 줄 확인."
+        }
+      }
+    },
+    "linkItems": [
+      {
+        "id": "mindmap-slogan",
+        "label": "✅ 마인드맵 슬로건·5대 원칙 확정과 지도 맨 위 판"
+      }
+    ],
+    "suggestedLinks": [
+      {
+        "itemId": "mindmap-slogan",
+        "stageId": "S_REVIEW"
+      }
+    ],
+    "comments": {}
   }
 ]

@@ -43,38 +43,59 @@
     }
   ],
   "mindmapSlogan": {
-    "status": "draft",
-    "text": "지도는 보여 주기용 그림이 아니라, 실제 그대로 살아 움직이는 우리 워크플로우의 단 하나의 설계도다. 사람은 한눈에 흐름과 고장을 보고, AI는 문서를 헤매지 않고 지도 한 장으로 원인과 규칙을 찾아 고치며, 모든 결정은 곧바로 루프와 자동 검사로 이어져 스스로 빈틈을 막고, 고친 흔적은 고친 자리에 남아 다음 고장을 더 빨리 고친다.",
+    "status": "agreed",
+    "agreedAt": "2026-12-06",
+    "text": "지도는 대표님과 AI가 함께 쓰는 하나의 머리다. 어느 PC에서 열든 지금 흐름과 대표님 생각이 한 번에 보이고, AI는 루프 첫 단계부터 파일·규칙·정책을 따라 가장 짧은 길로 끝까지 가서 고치고·시험하고·기록하고 곧바로 루프에 잇는다. 모든 결정은 자동 검사로 이어져 스스로 빈틈을 막고, 고친 흔적은 고친 자리에 남아 다음 고장을 더 빨리 고친다.",
     "source": {
-      "path": "knowledge/workflow-map/discussions.json",
-      "has": "지도는 보여 주기용 그림이 아니라, 실제 그대로 살아 움직이는 우리 워크플로우의 단 하나의 설계도다."
+      "path": "AGENTS.md",
+      "has": "지도는 대표님과 AI가 함께 쓰는 하나의 머리다"
     }
   },
   "mindmapPrinciples": [
     {
       "n": 1,
       "text": "실제 일치 최우선",
-      "status": "draft"
+      "status": "agreed",
+      "source": {
+        "path": "AGENTS.md",
+        "has": "실제 일치 최우선"
+      }
     },
     {
       "n": 2,
       "text": "사람은 한눈에, AI는 지도 한 장으로",
-      "status": "draft"
+      "status": "agreed",
+      "source": {
+        "path": "AGENTS.md",
+        "has": "사람은 한눈에, AI는 지도 한 장으로"
+      }
     },
     {
       "n": 3,
       "text": "결정·수리 즉시 반영·흔적 검증",
-      "status": "draft"
+      "status": "agreed",
+      "source": {
+        "path": "AGENTS.md",
+        "has": "결정·수리 즉시 반영·흔적 검증"
+      }
     },
     {
       "n": 4,
       "text": "기계가 가릴 수 있는 건 코드로",
-      "status": "draft"
+      "status": "agreed",
+      "source": {
+        "path": "AGENTS.md",
+        "has": "기계가 가릴 수 있는 건 코드로"
+      }
     },
     {
       "n": 5,
       "text": "큰 구조는 논의 먼저, 작은 수정은 바로·항상 최신 유지",
-      "status": "draft"
+      "status": "agreed",
+      "source": {
+        "path": "AGENTS.md",
+        "has": "큰 구조는 논의 먼저, 작은 수정은 바로·항상 최신 유지"
+      }
     }
   ],
   "safetyLines": [

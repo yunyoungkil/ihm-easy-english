@@ -327,6 +327,162 @@ export function applyOwnerComment(store, ideaMemos, body, {now} = {}) {
   return {status: 200, store: nextStore, comments: withCommentLocks(next, {closed})};
 }
 
+// ---- 대표님이 지도 메모함에서 직접 쓰는 아이디어·버그 (2026-12-06 대표님 확정) ----
+// 아이디어와 버그 두 종류만 직접 새로 쓰고·고치고·지운다(기능·테스트는 직접 쓰지 않는다).
+// 허용 여부와 글 처리는 모두 여기 한 곳에서 판정하고, 서버·지도 화면은 이 결과만 쓴다.
+export const OWNER = '대표님';
+export const OWNER_IDEA_TRIGGER = '대시보드 직접 입력';
+export const OWNER_BUG_SOURCE = '대표님 대시보드 직접 입력';
+const OWNER_TEXT_MAX = 2000; // allow-literal: 한 번에 쓸 수 있는 글 길이 상한(표 한 줄이 끝없이 길어지는 것을 막는다)
+
+/** 표 칸에 넣을 글: 줄바꿈은 공백 하나로, 표 칸 구분 글자 | 는 / 로 바꾼다. */
+export function cleanIdeaCell(raw) {
+  return String(raw ?? '').replace(/\s*[\r\n]+\s*/g, ' ').replace(/\|/g, '/').trim();
+}
+
+/** 대표님이 쓴 대기 아이디어만 고치고 지울 수 있다. 고칠 수 있으면 '', 아니면 이유. */
+export function ownerIdeaLockReason(idea) {
+  if (!idea) return '해당 아이디어를 찾지 못했습니다.';
+  // '대표님 · Gemini 4 Neon'처럼 대표님 말을 AI가 받아 적은 줄도 대표님 글이다(2026-12-06).
+  const who = String(idea.who ?? '').trim();
+  if (who !== OWNER && !who.startsWith(`${OWNER} ·`)) return `'누가' 칸이 ${OWNER}인 아이디어만 직접 고치거나 지울 수 있습니다.`;
+  if (!idea.pending) return '이미 끝났거나 버린 아이디어는 고칠 수 없습니다. 기록으로 남깁니다.';
+  return '';
+}
+
+/** idea-memo.md 의 '## 메모' 표 줄들의 위치: {lines, eol, rows: [{index, idea}]} (idea = parseIdeaMemo 가 읽은 한 줄). 표가 없으면 null. */
+function ideaTableRows(md) {
+  const text = String(md ?? '');
+  const eol = text.includes('\r\n') ? '\r\n' : '\n';
+  const lines = text.split(/\r?\n/);
+  const start = lines.findIndex((l) => /^##\s+메모\s*$/.test(l));
+  if (start < 0) return null;
+  const rows = [];
+  let lastTable = -1;
+  for (let i = start + 1; i < lines.length; i += 1) {
+    const line = lines[i];
+    if (/^##\s+/.test(line.trim())) break;
+    if (!line.trim().startsWith('|')) continue;
+    lastTable = i;
+    const [idea] = parseIdeaMemo(`## 메모\n${line}`); // 같은 읽기 규칙을 쓰려고 한 줄짜리 표로 읽는다(제목·구분선 줄은 빈 목록)
+    if (idea) rows.push({index: i, idea});
+  }
+  return {lines, eol, rows, lastTable};
+}
+
+const ideaRowLine = (date, who, idea, trigger, status) => `| ${date} | ${who} | ${idea} | ${trigger} | ${status} |`;
+
+/**
+ * 아이디어 직접 쓰기·고치기·지우기. body = {action: 'add'|'edit'|'delete', ideaKey?, text?, trigger?}
+ * 돌려주는 값: {status: 200, md, store?(바뀐 경우만), ideaKey?} 또는 {status: 400|403|404|409, error}
+ */
+export function applyOwnerIdea(md, store, body, {now} = {}) {
+  const action = String(body?.action ?? '');
+  const table = ideaTableRows(md);
+  if (!table) return {status: 404, error: "아이디어 메모 파일에서 '## 메모' 표를 찾지 못했습니다."};
+  const text = cleanIdeaCell(body?.text);
+  if (text.length > OWNER_TEXT_MAX) return {status: 400, error: `글이 너무 깁니다(${OWNER_TEXT_MAX}자까지).`};
+  const triggerRaw = body?.trigger;
+  const trigger = cleanIdeaCell(triggerRaw);
+  if (trigger.length > OWNER_TEXT_MAX) return {status: 400, error: `계기가 너무 깁니다(${OWNER_TEXT_MAX}자까지).`};
+  const write = (lines) => lines.join(table.eol);
+
+  if (action === 'add') {
+    if (!text) return {status: 400, error: '아이디어 내용을 적어 주세요.'};
+    if (table.lastTable < 0) return {status: 404, error: "'## 메모' 아래에서 표를 찾지 못했습니다."};
+    const p = kstParts(now);
+    const date = `${p.y}-${p.mo}-${p.da}`;
+    const key = ideaKeyOf({date, who: OWNER, idea: text});
+    if (table.rows.some((r) => ideaKeyOf(r.idea) === key)) return {status: 409, error: '오늘 같은 내용의 아이디어를 이미 적으셨습니다.'};
+    const line = ideaRowLine(date, OWNER, text, trigger || OWNER_IDEA_TRIGGER, '대기');
+    const lines = [...table.lines];
+    lines.splice(table.lastTable + 1, 0, line);
+    return {status: 200, md: write(lines), ideaKey: key};
+  }
+
+  if (action !== 'edit' && action !== 'delete') return {status: 400, error: 'action 은 add / edit / delete 중 하나여야 합니다.'};
+  const ideaKey = String(body?.ideaKey ?? '').trim();
+  if (!ideaKey) return {status: 400, error: '아이디어 열쇠(ideaKey)가 필요합니다.'};
+  const hits = table.rows.filter((r) => ideaKeyOf(r.idea) === ideaKey);
+  if (!hits.length) return {status: 404, error: '해당 아이디어를 찾지 못했습니다. 새로 고친 뒤 다시 해 주세요.'};
+  if (hits.length > 1) return {status: 409, error: '같은 열쇠의 아이디어가 둘 이상이라 고르지 못했습니다. 원본 파일에서 직접 고쳐 주세요.'};
+  const row = hits[0];
+  const lock = ownerIdeaLockReason(row.idea);
+  if (lock) return {status: 403, error: lock};
+
+  const lines = [...table.lines];
+  const ideaComments = {...(store?.ideaComments || {})};
+  if (action === 'delete') {
+    lines.splice(row.index, 1);
+    const had = ideaKey in ideaComments;
+    delete ideaComments[ideaKey];
+    return {status: 200, md: write(lines), ...(had ? {store: {...store, ideaComments}} : {})};
+  }
+  if (!text) return {status: 400, error: '아이디어 내용을 적어 주세요.'};
+  const prev = row.idea;
+  const nextTrigger = triggerRaw === undefined || triggerRaw === null ? prev.trigger : (trigger || OWNER_IDEA_TRIGGER);
+  const newLine = ideaRowLine(prev.date, prev.who, text, nextTrigger, prev.status);
+  const [edited] = parseIdeaMemo(`## 메모\n${newLine}`);
+  const newKey = ideaKeyOf(edited);
+  if (newKey !== ideaKey && table.rows.some((r) => ideaKeyOf(r.idea) === newKey)) return {status: 409, error: '같은 날 같은 시작 글의 아이디어가 이미 있습니다. 앞부분을 조금 다르게 적어 주세요.'};
+  lines[row.index] = newLine;
+  let nextStore;
+  if (ideaKey in ideaComments) {
+    const thread = {...ideaComments[ideaKey], title: edited.title};
+    delete ideaComments[ideaKey];
+    ideaComments[newKey] = thread;
+    nextStore = {...store, ideaComments};
+  }
+  return {status: 200, md: write(lines), ideaKey: newKey, ...(nextStore ? {store: nextStore} : {})};
+}
+
+/** 대표님이 쓴 버그만, 열려 있고 AI가 아직 답하지 않았을 때만 고치고 지울 수 있다. 고칠 수 있으면 '', 아니면 이유. */
+export function ownerBugLockReason(item) {
+  if (!item) return '해당 버그를 찾지 못했습니다.';
+  if (item.kind !== 'bug' || item.createdBy !== OWNER) return `${OWNER}이 직접 쓴 버그만 고치거나 지울 수 있습니다.`;
+  if (item.status !== 'open') return '끝난 버그는 기록이라 고칠 수 없습니다.';
+  if (commentsOf(item).some((c) => c.by === 'AI')) return 'AI가 이미 답하기 시작해 고칠 수 없습니다. 바꾸려면 코멘트를 달아 주세요.';
+  return '';
+}
+
+/**
+ * 버그 직접 쓰기·고치기·지우기. body = {action: 'add'|'edit'|'delete', id?, title?, detail?}
+ * 돌려주는 값: {status: 200, store, id} 또는 {status: 400|403|404, error}
+ */
+export function applyOwnerBug(store, body, {now, pc = hostname()} = {}) {
+  const action = String(body?.action ?? '');
+  const title = cleanIdeaCell(body?.title);
+  const detail = String(body?.detail ?? '').trim();
+  if (title.length > OWNER_TEXT_MAX || detail.length > OWNER_TEXT_MAX) return {status: 400, error: `글이 너무 깁니다(${OWNER_TEXT_MAX}자까지).`};
+
+  if (action === 'add') {
+    if (!title) return {status: 400, error: '버그 제목을 적어 주세요.'};
+    const added = addWorkMemo(store, {kind: 'bug', title, detail, now, pc, ai: '', source: OWNER_BUG_SOURCE});
+    const item = added.items.at(-1);
+    // 첫 코멘트를 대표님 글로 넣어, 다음 브리핑에 '대표님 코멘트 답 필요'로 뜨게 한다.
+    const items = added.items.map((it) => (it === item ? {...it, createdBy: OWNER, comments: [{by: OWNER, text: detail || title, at: it.createdAt}]} : it));
+    return {status: 200, store: {...added, items}, id: item.id};
+  }
+
+  if (action !== 'edit' && action !== 'delete') return {status: 400, error: 'action 은 add / edit / delete 중 하나여야 합니다.'};
+  const id = String(body?.id ?? '').trim();
+  if (!id) return {status: 400, error: '버그 번호(id)가 필요합니다.'};
+  const item = (store?.items || []).find((it) => it.id === id);
+  if (!item) return {status: 404, error: '해당 버그를 찾지 못했습니다. 새로 고친 뒤 다시 해 주세요.'};
+  const lock = ownerBugLockReason(item);
+  if (lock) return {status: 403, error: lock};
+  if (action === 'delete') return {status: 200, store: {...store, items: store.items.filter((it) => it.id !== id)}, id};
+
+  if (!title) return {status: 400, error: '버그 제목을 적어 주세요.'};
+  const comments = commentsOf(item);
+  const firstText = detail || title;
+  const nextComments = comments.length
+    ? comments.map((c, i) => (i === 0 ? {...c, text: firstText, editedAt: kstIso(now)} : c))
+    : [{by: OWNER, text: firstText, at: kstIso(now)}];
+  const items = store.items.map((it) => (it.id === id ? {...it, title, detail, comments: nextComments} : it));
+  return {status: 200, store: {...store, items}, id};
+}
+
 /** 코멘트를 더한 새 메모장을 돌려준다. 빈 글·모르는 메모·모르는 글쓴이는 거절한다. id가 아이디어(idea-)·지금 할 일(todo-) 열쇠면 그 코멘트에 단다. */
 export function addWorkMemoComment(store, id, {text, by = 'AI', now, title} = {}) {
   const body = String(text ?? '').trim();

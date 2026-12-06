@@ -14,7 +14,7 @@ import {COUNTRIES_REFRESH_DAYS} from './audience-countries.mjs';
 import {LIMITS, PILLAR2_FRESH_DAYS, loadLoopHealth, scanCodebaseHygiene} from './loop-health.mjs';
 import {SHARED_LOOP_REPORT, readLatestLoopReport} from './loop-report.mjs';
 import {WORKFLOW_MAP_OUTPUT_FILES} from './workflow-map-outputs.mjs';
-import {DISCUSSION_WHOLE_KEY, NEEDS_ANSWER_MARK, WORK_MEMO_KINDS, WORK_MEMO_ROUTES, commentsOf, discussionThreadsForView, unansweredDiscussionComments, ideaKeyOf, todoKeyOf, withCommentLocks, parseIdeaMemo, loadWorkMemos, memoBadgeText, needsAnswer, openMemosByStage, openWorkMemos, summarizeWorkMemos} from './work-memo.mjs';
+import {DISCUSSION_WHOLE_KEY, NEEDS_ANSWER_MARK, OWNER, ownerBugLockReason, ownerIdeaLockReason, WORK_MEMO_KINDS, WORK_MEMO_ROUTES, commentsOf, discussionThreadsForView, unansweredDiscussionComments, ideaKeyOf, todoKeyOf, withCommentLocks, parseIdeaMemo, loadWorkMemos, memoBadgeText, needsAnswer, openMemosByStage, openWorkMemos, summarizeWorkMemos} from './work-memo.mjs';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const HOUR_MS = 60 * 60 * 1000;
@@ -1563,8 +1563,8 @@ export function evaluateWorkflowState(snapshot = {}) {
         counts,
         stages: [...stageStates.entries()],
         issues,
-        ideaMemos: (Array.isArray(ideaMemos) ? ideaMemos : []).map((m) => [m.date, m.pending, m.status]),
-        workMemos: (workMemos?.items || []).map((m) => [m.id, m.status, m.title, (m.stageIds || []).join(','), (m.comments || []).map((c) => c.editedAt || c.at), m.route || '', m.movedTo || '']),
+        ideaMemos: (Array.isArray(ideaMemos) ? ideaMemos : []).map((m) => [m.date, m.pending, m.status, m.idea, m.trigger]),
+        workMemos: (workMemos?.items || []).map((m) => [m.id, m.status, m.title, m.detail || '', (m.stageIds || []).join(','), (m.comments || []).map((c) => c.editedAt || c.at), m.route || '', m.movedTo || '']),
         ideaComments: Object.entries(workMemos?.ideaComments || {}).map(([k, v]) => [k, commentsOf(v).map((c) => c.editedAt || c.at)]),
         todoComments: Object.entries(workMemos?.todoComments || {}).map(([k, v]) => [k, commentsOf(v).map((c) => c.editedAt || c.at)]),
       }))
@@ -3282,9 +3282,9 @@ export function renderViewerHtml(state) {
     dataMapAudit: state.dataMapAudit,
     ideaMemos: ideaMemos.map((m) => {
       const key = ideaKeyOf(m);
-      return {...m, key, comments: withCommentLocks(commentsOf(state.workMemos?.ideaComments?.[key]), {closed: !m.pending})};
+      return {...m, key, ownerLock: ownerIdeaLockReason(m), comments: withCommentLocks(commentsOf(state.workMemos?.ideaComments?.[key]), {closed: !m.pending})};
     }),
-    workMemos: {routes: WORK_MEMO_ROUTES, items: workMemoItems.map((w) => ({...w, comments: withCommentLocks(commentsOf(w), {closed: w.status !== 'open'})})), stageCodes: Object.fromEntries(WORKFLOW_STAGES.map((st) => [st.id, st.code]))},
+    workMemos: {routes: WORK_MEMO_ROUTES, items: workMemoItems.map((w) => ({...w, ownerLock: ownerBugLockReason(w), comments: withCommentLocks(commentsOf(w), {closed: w.status !== 'open'})})), stageCodes: Object.fromEntries(WORKFLOW_STAGES.map((st) => [st.id, st.code]))},
     discussions: discussions.map((d) => ({
       id: d.id,
       date: d.date,
@@ -3549,6 +3549,7 @@ ${mm}
       <button class="tab" data-tab="network">🕸️ 연결 관계망</button>
     </div>
     <div class="controls">
+      <a class="badge" id="back-to-dashboard" href="/" style="font-weight:800;text-decoration:none;">📊 대시보드로</a>
       <span class="badge">갱신 ${state.generatedAt} · 작업 단계 ${state.counts.stagesTotal}개 · 데이터 파일 ${dfModel.counts.files}개 · 매일 루프 ${dfModel.counts.loopSteps}단계</span>
       <span class="badge">그림: 휠=확대·축소 · 끌기=이동 · 두 번 누르기=처음 보기로</span>
     </div>
@@ -4993,10 +4994,12 @@ ${mindmapBody}
         html += sec('아이디어 전문') + '<div class="memo-full-box">' + esc(cleanMemoText(m.idea)) + '</div>';
         html += sec('계기') + '<div class="memo-full-box">' + esc(m.trigger) + '</div>';
         html += sec('상태 상세') + '<div class="memo-full-box">' + esc(cleanMemoText(m.status)) + '</div>';
+        if (m.who === OWNER_NAME) html += ownerActHtml(m.ownerLock);
         html += commentSectionHtml(m);
         html += '<div style="margin-top:10px;"><button class="btn-light" data-open="knowledge/idea-memo.md">📄 메모함 원본 파일 열기</button></div>';
         show('📝 ' + m.title, html);
         wireComments(m, {ideaKey: m.key});
+        if (m.who === OWNER_NAME && !m.ownerLock) wireOwnerAct({path: '/api/workflow-map/owner-idea', base: {ideaKey: m.key}, reopen: 'pending', askDelete: '이 아이디어를 지울까요? 되돌릴 수 없습니다.', askEdit: '이 아이디어를 고칠까요?', fields: [['text', '아이디어', m.idea, true], ['trigger', '계기', m.trigger, false]]});
       };
       const WORK = (DATA.workMemos && DATA.workMemos.items) || [];
       const WORK_STAGE_CODES = (DATA.workMemos && DATA.workMemos.stageCodes) || {};
@@ -5026,6 +5029,89 @@ ${mindmapBody}
       const commentSectionHtml = (item) => sec('코멘트') + '<div id="work-thread">' + workThreadHtml(item) + '</div>'
         + '<div style="margin-top:8px;"><textarea id="work-cmt-text" rows="3" style="' + commentInputStyle + '" placeholder="이 메모에 남기고 싶은 말을 적어 주세요"></textarea>'
         + '<div style="margin-top:6px;"><button class="btn-light" id="work-cmt-btn">💬 코멘트 달기</button> <span id="work-cmt-msg" class="df-sub"></span></div></div>';
+      // 대표님이 직접 쓰는 아이디어·버그(2026-12-06): 쓰기·고치기·지우기는 서버(work-memo.mjs 판정)에 맡기고, 성공하면 지도를 다시 불러와 그 목록을 다시 연다.
+      const OWNER_NAME = ${JSON.stringify(OWNER)};
+      const ownerPost = async (path, payload) => {
+        if (location.protocol === 'file:') return {error: '직접 쓰기는 대시보드 서버(http://localhost:3001/workflow-map)에서 열 때 작동합니다.'};
+        try {
+          const res = await fetch(path, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload)});
+          const out = await res.json().catch(() => ({}));
+          return res.ok && out.ok ? out : {error: out.error || '저장하지 못했습니다.'};
+        } catch (err) {
+          return {error: '저장 오류: ' + err.message};
+        }
+      };
+      const ownerSend = async (path, payload, reopen, msgEl, btns) => {
+        msgEl.textContent = '저장 중…';
+        btns.forEach((b) => { b.disabled = true; });
+        const out = await ownerPost(path, payload);
+        if (out.error) { msgEl.textContent = out.error; btns.forEach((b) => { b.disabled = false; }); return; }
+        try { sessionStorage.setItem('wf-reopen-memo', reopen); } catch (e) { /* 저장소를 못 쓰면 목록은 다시 열지 못하지만 저장은 끝난 것 */ }
+        location.reload();
+      };
+      const ownerBoxStyle = 'margin:0 0 10px;padding:10px;border:1px dashed #94a3b8;border-radius:8px;background:#f8fafc;';
+      const ideaWriteHtml = () => '<div style="' + ownerBoxStyle + '"><div style="font-weight:700;font-size:13px;margin-bottom:6px;">💡 아이디어 직접 쓰기</div>'
+        + '<textarea id="owner-idea-text" rows="3" style="' + commentInputStyle + '" placeholder="떠오른 아이디어를 편하게 적어 주세요"></textarea>'
+        + '<input id="owner-idea-trigger" type="text" style="' + commentInputStyle + 'margin-top:6px;" placeholder="어떤 일을 하다 떠올랐는지 (적지 않아도 됩니다)">'
+        + '<div style="margin-top:6px;"><button class="btn-light" id="owner-idea-add">💡 아이디어 저장</button> <span id="owner-idea-msg" class="df-sub"></span></div></div>';
+      const wireIdeaWrite = (reopen) => {
+        const btn = drawerBody.querySelector('#owner-idea-add');
+        if (!btn) return;
+        btn.onclick = () => {
+          const text = drawerBody.querySelector('#owner-idea-text').value.trim();
+          const msg = drawerBody.querySelector('#owner-idea-msg');
+          if (!text) { msg.textContent = '아이디어를 먼저 적어 주세요.'; return; }
+          ownerSend('/api/workflow-map/owner-idea', {action: 'add', text, trigger: drawerBody.querySelector('#owner-idea-trigger').value.trim()}, reopen, msg, [btn]);
+        };
+      };
+      const bugWriteHtml = () => '<div style="' + ownerBoxStyle + '"><div style="font-weight:700;font-size:13px;margin-bottom:6px;">🐞 버그 직접 쓰기</div>'
+        + '<input id="owner-bug-title" type="text" style="' + commentInputStyle + '" placeholder="무엇이 잘못됐는지 한 줄로 적어 주세요">'
+        + '<textarea id="owner-bug-detail" rows="3" style="' + commentInputStyle + 'margin-top:6px;" placeholder="자세한 내용 (적지 않아도 됩니다)"></textarea>'
+        + '<div class="df-sub" style="margin-top:4px;">저장하면 AI가 다음 대화에서 이 글을 보고 답합니다.</div>'
+        + '<div style="margin-top:6px;"><button class="btn-light" id="owner-bug-add">🐞 버그 저장</button> <span id="owner-bug-msg" class="df-sub"></span></div></div>';
+      const wireBugWrite = () => {
+        const btn = drawerBody.querySelector('#owner-bug-add');
+        if (!btn) return;
+        btn.onclick = () => {
+          const title = drawerBody.querySelector('#owner-bug-title').value.trim();
+          const msg = drawerBody.querySelector('#owner-bug-msg');
+          if (!title) { msg.textContent = '무엇이 잘못됐는지 먼저 적어 주세요.'; return; }
+          ownerSend('/api/workflow-map/owner-bug', {action: 'add', title, detail: drawerBody.querySelector('#owner-bug-detail').value.trim()}, 'bug', msg, [btn]);
+        };
+      };
+      // 대표님이 쓴 줄의 고치기·지우기 단추 자리. spec = {path, base(보낼 값), fields: [[칸 이름, 안내, 현재 값, 여러 줄 여부]], reopen, askDelete}
+      const ownerActHtml = (lockText) => '<div id="owner-act" style="margin-top:10px;">'
+        + (lockText ? '<div class="df-sub">🔒 ' + esc(lockText) + '</div>' : '<button class="btn-light" data-owner-edit="1">✏️ 고치기</button> <button class="btn-light" data-owner-del="1">🗑️ 지우기</button> <span class="df-sub" id="owner-act-msg"></span>')
+        + '</div>';
+      const wireOwnerAct = (spec) => {
+        const box = drawerBody.querySelector('#owner-act');
+        if (!box) return;
+        const editBtn = box.querySelector('[data-owner-edit]');
+        const delBtn = box.querySelector('[data-owner-del]');
+        if (!editBtn || !delBtn) return;
+        const msg = box.querySelector('#owner-act-msg');
+        delBtn.onclick = () => {
+          if (!confirm(spec.askDelete)) return;
+          ownerSend(spec.path, Object.assign({}, spec.base, {action: 'delete'}), spec.reopen, msg, [editBtn, delBtn]);
+        };
+        editBtn.onclick = () => {
+          box.innerHTML = spec.fields.map((fd, i) => '<div style="margin-bottom:6px;"><div class="df-sub">' + esc(fd[1]) + '</div>'
+            + (fd[3] ? '<textarea rows="4" data-owner-field="' + i + '" style="' + commentInputStyle + '"></textarea>' : '<input type="text" data-owner-field="' + i + '" style="' + commentInputStyle + '">') + '</div>').join('')
+            + '<button class="btn-light" data-act="save">저장</button> <button class="btn-light" data-act="cancel">취소</button> <span class="df-sub" id="owner-act-msg"></span>';
+          const inputs = Array.from(box.querySelectorAll('[data-owner-field]'));
+          inputs.forEach((el, i) => { el.value = spec.fields[i][2]; });
+          const saveBtn = box.querySelector('[data-act="save"]');
+          const cancelBtn = box.querySelector('[data-act="cancel"]');
+          const editMsg = box.querySelector('#owner-act-msg');
+          cancelBtn.onclick = () => { box.outerHTML = ownerActHtml(''); wireOwnerAct(spec); };
+          saveBtn.onclick = () => {
+            const payload = Object.assign({}, spec.base, {action: 'edit'});
+            inputs.forEach((el, i) => { payload[spec.fields[i][0]] = el.value.trim(); });
+            if (!confirm(spec.askEdit)) return;
+            ownerSend(spec.path, payload, spec.reopen, editMsg, [saveBtn, cancelBtn]);
+          };
+        };
+      };
       // 코멘트 달기·고치기(버그·기능·테스트·아이디어 공통). ref = {id} 또는 {ideaKey}
       const sendComment = async (payload) => {
         if (location.protocol === 'file:') return {error: '코멘트 저장은 대시보드 서버(http://localhost:3001/workflow-map)에서 열 때 작동합니다.'};
@@ -5108,10 +5194,12 @@ ${mindmapBody}
         html += sec('자세한 내용') + '<div class="memo-full-box">' + esc(w.detail || '(자세한 내용 없음)') + '</div>';
         if (w.source) html += sec('어디서 나온 이야기') + '<div class="memo-full-box">' + esc(w.source) + '</div>';
         if (!isOpen) html += sec('끝낸 근거 (' + esc(String(w.doneAt || '').slice(0, 10)) + ')') + '<div class="memo-full-box">' + esc(w.evidence || '') + '</div>';
+        if (w.createdBy === OWNER_NAME) html += ownerActHtml(w.ownerLock);
         html += commentSectionHtml(w);
         html += '<div style="margin-top:10px;"><button class="btn-light" data-open="knowledge/work-memos.json">📄 메모장 원본 파일 열기</button></div>';
         show(kind[1] + ' ' + w.title, html);
         wireComments(w, {id: w.id});
+        if (w.createdBy === OWNER_NAME && !w.ownerLock) wireOwnerAct({path: '/api/workflow-map/owner-bug', base: {id: w.id}, reopen: 'bug', askDelete: '이 버그 메모를 지울까요? 되돌릴 수 없습니다.', askEdit: '이 버그 메모를 고칠까요?', fields: [['title', '제목', w.title, false], ['detail', '자세한 내용', w.detail || '', true]]});
       };
       const showWorkList = (kind, showAll) => {
         const info = WORK_KINDS.find((k) => k[0] === kind) || WORK_KINDS[0];
@@ -5123,6 +5211,7 @@ ${mindmapBody}
           + '<button class="btn-light' + (showAll ? ' active' : '') + '" data-memo-open="' + kind + '-all">끝난 것도 보기 ' + mine.length + '</button>'
           + '<button class="btn-light" data-open="knowledge/work-memos.json">📄 원본 파일</button>'
           + '</div>';
+        if (kind === 'bug') html += bugWriteHtml();
         if (!list.length) html += '<div class="df-sub">' + (showAll ? '이 종류의 메모가 아직 없습니다.' : '열린 ' + info[2] + ' 메모가 없습니다.') + '</div>';
         html += list.map((x) => {
           const w = x.w;
@@ -5142,6 +5231,7 @@ ${mindmapBody}
             + '</div>';
         }).join('');
         show(info[1] + ' ' + info[2] + ' 메모 (열린 것 ' + openCnt + ')', html);
+        if (kind === 'bug') wireBugWrite();
       };
       window.showMemoList = (mode) => {
         const curMode = mode || 'pending';
@@ -5156,6 +5246,7 @@ ${mindmapBody}
           + '<button class="btn-light' + (curMode === 'done' ? ' active' : '') + '" data-memo-open="done">끝남 ' + doneCnt + '</button>'
           + '<button class="btn-light" data-open="knowledge/idea-memo.md">📄 원본 파일</button>'
           + '</div>';
+        html += ideaWriteHtml();
         if (!list.length) html += '<div class="df-sub">해당 메모가 없습니다.</div>';
         html += list.map((x) => {
           const m = x.m;
@@ -5172,10 +5263,16 @@ ${mindmapBody}
             + '</div>';
         }).join('');
         show('📝 메모함 · 아이디어 (' + list.length + '/' + indexed.length + ')', html);
+        wireIdeaWrite('pending');
       };
       document.querySelectorAll('.todo-chip[data-todo]').forEach((b) => { b.onclick = () => window.showTodo(b.dataset.todo); });
       const memoChip = document.getElementById('todo-memo-chip');
       if (memoChip) memoChip.onclick = () => window.showMemoList('pending');
+      // 직접 쓰기·고치기·지우기 저장 뒤 지도를 다시 불러왔으면 그 메모 목록을 다시 연다.
+      try {
+        const reopenMemo = sessionStorage.getItem('wf-reopen-memo');
+        if (reopenMemo) { sessionStorage.removeItem('wf-reopen-memo'); window.showMemoList(reopenMemo); }
+      } catch (e) { /* 저장소를 못 쓰면 목록은 다시 열지 않는다 */ }
     })();
     // 열어 둔 화면이 낡지 않게: 2분마다 서버에 지금 지도 지문을 물어 다르면 "새 지도" 띠를 띄운다(2026-12-04 사용자: 발행했는데 지도가 그대로).
     (function watchNewerMap() {

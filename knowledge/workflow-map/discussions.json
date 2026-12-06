@@ -5213,5 +5213,165 @@
         "stageId": "Y6"
       }
     ]
+  },
+  {
+    "id": "2026-12-06-chat-owner-memo-and-launcher",
+    "date": "2026-12-06",
+    "status": "applied",
+    "source": "chat",
+    "title": "대화 결정: 메모함에 대표님이 아이디어·버그를 직접 쓰기·고치기·지우기 · 바탕화면 아이콘 하나로 서버 켜기+검사+열기 · 조사탭 1단계 요청문을 브리핑 끝에 그대로",
+    "summary": "대표님이 AI를 거치지 않고 연결 지도 메모함에 아이디어와 버그를 바로 쓴다(고치기·지우기는 대표님 글만, 버그는 AI가 답하기 전까지만). 대표님이 쓴 버그는 다음 브리핑에 \"답 필요\"로 뜬다. 바탕화면 아이콘 하나로 서버를 켜고(옛 코드면 다시 켬) 화면 검사·지도 응답을 확인한 뒤 대시보드를 연다. 검사가 실패해도 화면은 열고 알림 창을 띄운다. 대시보드와 지도는 위쪽 버튼으로 오간다. 브리핑 재료 줄에 오늘 키워드를 넣은 조사탭 1단계 요청문을 완성해 넣는다.",
+    "why": "12/06 대표님: 아이디어가 있으면 지금은 AI에게 \"입력해 줘\"라고 해야 해서 불편하다. 대시보드·지도를 아이콘으로 바로 열고 싶다(두 개 말고 하나로, 서로 오가게). 오늘도 조사탭 데이터를 달라는 말이 없었다 — 재료 줄에 키워드 자리 표시만 있어 AI가 할 일 한 줄로 줄였다.",
+    "currentAndGaps": [
+      "메모함은 이미 있는 줄에 코멘트만 달 수 있었다.",
+      "서버는 대화 시작 훅만 켰고, 대표님이 혼자 열 방법이 없었다.",
+      "조사탭 재료 줄에 \"기둥1 키워드\" 자리 표시만 있었다."
+    ],
+    "proposal": [
+      "테스트 메모는 AI 숙제라 직접 쓰기에서 뺌, 기능 요청은 아이디어 칸으로(대표님이 AI 추천을 받아들임).",
+      "\"대표님 · AI 이름\"으로 받아 적은 아이디어도 대표님 글로 본다."
+    ],
+    "tradeoffs": [
+      "득: 아이디어·버그를 잊기 전에 바로 남긴다. 실: 대표님 버그에는 단계·처리 길이 비어 있어 AI가 다음 대화에 채운다."
+    ],
+    "relatedFiles": [
+      {
+        "path": "scripts/work-memo.mjs",
+        "label": "직접 쓰기 판정"
+      },
+      {
+        "path": "scripts/workflow-map.mjs",
+        "label": "메모함 화면·대시보드로 버튼"
+      },
+      {
+        "path": "scripts/youtube-analytics-server.mjs",
+        "label": "저장 통로·연결 지도 버튼"
+      },
+      {
+        "path": "scripts/open-dashboard.mjs",
+        "label": "바탕화면 실행기"
+      },
+      {
+        "path": "scripts/growth-rules.mjs",
+        "label": "조사탭 재료 줄"
+      }
+    ],
+    "mindmapMd": "# 12/06 대화 결정\n## 메모함 직접 쓰기\n- 아이디어·버그만\n- 고치기·지우기는 대표님 글만\n- 대표님 버그 → 브리핑 답 필요\n## 바탕화면 아이콘 하나\n- 서버 켜기(옛 코드면 다시)\n- 화면 검사·지도 응답\n- 실패해도 열고 알림\n- 대시보드 ↔ 지도 버튼\n## 조사탭\n- 오늘 키워드 넣은 1단계 요청문\n- 브리핑 끝에 그대로",
+    "comments": {},
+    "appliedItems": {
+      "owner-memo-input": {
+        "state": "active",
+        "note": "메모함 아이디어·버그 직접 쓰기·고치기·지우기(대표님 글만)",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/work-memo.test.mjs",
+              "has": "applyOwnerBug edit·delete"
+            },
+            {
+              "path": "scripts/tests/intent-spec.test.mjs",
+              "has": "'/api/workflow-map/owner-idea'"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/work-memo.mjs",
+            "has": "export function applyOwnerIdea"
+          },
+          {
+            "path": "scripts/youtube-analytics-server.mjs",
+            "has": "'/api/workflow-map/owner-bug'"
+          },
+          {
+            "path": "scripts/workflow-map.mjs",
+            "has": "💡 아이디어 직접 쓰기"
+          }
+        ]
+      },
+      "desktop-launcher": {
+        "state": "active",
+        "note": "바탕화면 아이콘 하나: 서버 켜기 → 화면 검사 → 지도 응답 → 열기, 대시보드 ↔ 지도 버튼",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/open-dashboard.test.mjs",
+              "has": "끝 코드 0과 통과 문구"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/open-dashboard.mjs",
+            "has": "export function isServerStale"
+          },
+          {
+            "path": "package.json",
+            "has": "\"desktop-icon\""
+          },
+          {
+            "path": "scripts/youtube-analytics-server.mjs",
+            "has": "id=\"btn-open-workflow-map\""
+          },
+          {
+            "path": "scripts/workflow-map.mjs",
+            "has": "id=\"back-to-dashboard\""
+          }
+        ]
+      },
+      "studio-research-relay-line": {
+        "state": "active",
+        "note": "브리핑 재료 줄에 오늘 키워드를 넣은 조사탭 1단계 요청문 + 그대로 붙이라는 지시",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/briefing-playbook-guard.test.mjs",
+              "has": "조사탭 재료 줄: 오늘 키워드"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/growth-rules.mjs",
+            "has": "export function studioResearchRelayLine"
+          },
+          {
+            "path": "scripts/growth-check.mjs",
+            "has": "studioResearchKeywords"
+          }
+        ]
+      }
+    },
+    "linkItems": [
+      {
+        "id": "owner-memo-input",
+        "label": "① 메모함 직접 쓰기(아이디어·버그)"
+      },
+      {
+        "id": "desktop-launcher",
+        "label": "② 바탕화면 아이콘 하나로 열기"
+      },
+      {
+        "id": "studio-research-relay-line",
+        "label": "③ 조사탭 1단계 요청문 그대로"
+      }
+    ],
+    "suggestedLinks": [
+      {
+        "itemId": "owner-memo-input",
+        "stageId": "S_REVIEW"
+      },
+      {
+        "itemId": "desktop-launcher",
+        "stageId": "S_REVIEW"
+      },
+      {
+        "itemId": "studio-research-relay-line",
+        "stageId": "Y1"
+      }
+    ]
   }
 ]

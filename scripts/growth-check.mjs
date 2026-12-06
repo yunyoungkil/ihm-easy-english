@@ -50,6 +50,7 @@ import {
   loadWorkflowSignals,
 } from './loop-health.mjs';
 import {loadPublishRules} from './youtube-publisher.mjs';
+import {pickDailyPillar1Keywords} from './pillar2-competitor-hub.mjs';
 
 const projectDir = dirname(dirname(fileURLToPath(import.meta.url)));
 const args = Object.fromEntries(
@@ -326,6 +327,8 @@ const briefing = {
   hygieneDiagnosis: (() => { try { return loadCodebaseHygieneDiagnosis(projectDir, today); } catch (err) { return null; } })(),
   hygieneSignals: (() => { try { return loadCodebaseHygieneSignals(projectDir, today); } catch { return null; } })(),
   dataWorkflowBoard: (() => { try { return buildDataWorkflowBoard(projectDir, today); } catch { return null; } })(),
+  // 조사탭 1단계 요청문에 넣을 오늘 기둥 1 키워드(2026-12-06, 매일 루프와 같은 고르기)
+  studioResearchKeywords: (() => { try { return pickDailyPillar1Keywords(projectDir, today, 2); } catch { return []; } })(),
   afterPublish: afterPublishTasks({
     longform: packages.filter((p) => p.kind === '롱폼').map((p) => ({...p, episode: episodeOf(p.name)})),
     shorts: shortsStatuses.map((s) => ({...s, episode: shortsPackageEpisode(s.name)})),

@@ -281,6 +281,16 @@ const formatRecentItem = (v) => {
   return `${v.title} (${kind} ${v.daysSince}일째, ${statText})`;
 };
 
+/**
+ * 조사탭 6단계 릴레이 재료 줄. 2026-12-06 대표님 지적("왜 오늘도 조사탭 데이터 달라는 말을 안 하지?"):
+ * 키워드 자리 표시만 있으면 AI가 할 일 한 줄로 줄여 버렸다 → 오늘 키워드를 넣은 1단계 요청문을 완성해 주고, 브리핑 끝에 그대로 붙이라고 적는다.
+ */
+export function studioResearchRelayLine(keywords) {
+  const list = (Array.isArray(keywords) ? keywords : []).map((k) => String(k).trim()).filter(Boolean);
+  const kw = list[0] || '영어 발음';
+  return `- 📌 조사탭 데이터 보충(6단계 릴레이 · 브리핑 맨 끝에 아래 1단계 요청문과 필터를 **그대로** 붙여 대표님께 드린다. 할 일 한 줄로 줄이지 않는다): 1단계 \`===롱폼=== 주제 검색(수동 키워드) 조사해 주세요((( ${kw} )))\` + 필터(기간 최근 1년 · 실적 우수 점수 높음 · 조회수 지정 안 함 · 구독자 10만 이하 · 언어 한국어) → 2) \`===롱폼=== 내 틈새 주제의 실적 우수 동영상 조사해 주세요.\` → 3) \`===롱폼=== 내 틈새 주제의 최근 업로드 동영상 조사해 주세요.\` → 쇼츠 4~6 같은 순서. 결과를 받으면 쌓고 바로 다음 단계를 부른다.`;
+}
+
 const briefingLines = (check, briefing) => {
   const {
     data = {},
@@ -404,9 +414,7 @@ const briefingLines = (check, briefing) => {
   lines.push(
     `- 참고(줄로 쓰지 않음, 할 일에 반영): 형식 판정 — ${check.formatPriority?.verdict ?? '없음'} / 밀린 리뷰 — ${reviews.length ? reviews.join(', ') : '없음'} / 업로드 대기 ${(check.backlog || []).length}개 / 표본 — ${sample.median == null ? '노출 기록 없음' : `노출 중앙값 ${sample.median}회`}${sample.small ? '(작은 표본)' : ''}`,
   );
-  lines.push(
-    '- 📌 조사탭 데이터 보충(항상 안내 · 6단계 릴레이): 롱폼 1) `===롱폼=== 주제 검색(수동 키워드) 조사해 주세요((( 기둥1 키워드 )))` + 필터(기간 최근 1년·실적 우수 점수 높음·조회수 지정 안 함·구독자 10만 이하·언어 한국어) → 2) `내 틈새 주제의 실적 우수 동영상` → 3) `최근 업로드 동영상` → 쇼츠 4~6 동일. 한 단계씩 불러 드리면 크롬 제미나이 결과를 복붙해 기둥 2에 누적합니다.',
-  );
+  lines.push(studioResearchRelayLine(check?.studioResearchKeywords));
   if (briefing.dataWorkflowBoard?.lines?.length) {
     for (const boardLine of briefing.dataWorkflowBoard.lines) {
       lines.push(`- 🗂️ 데이터 알림판: ${boardLine}`);

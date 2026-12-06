@@ -11,7 +11,13 @@ import {
   discussionThreadsForView,
   renderWorkMemoBrief as renderBriefWithDiscussions,
   unansweredDiscussionComments,
+  applyOwnerBug,
   applyOwnerComment,
+  applyOwnerIdea,
+  needsAnswer,
+  ownerBugLockReason,
+  ownerIdeaLockReason,
+  parseIdeaMemo,
   commentLockReason,
   ideaKeyOf,
   todoKeyOf,
@@ -397,4 +403,151 @@ test('시간 짐작 기록: 예상과 실제를 쌓아 짐작이 얼마나 빗�
   assert.equal(s.inRange, 1, '100분은 30~90분 밖, 10분은 안');
   assert.equal(s.medianRatio, (100 / 60 + 1) / 2);
   assert.match(timeLogLine(store), /시간 짐작 2건: 실제는 예상의 1\.3배\(중간값\) · 예상 범위 안 1\/2건 · 아직 건수가 적어 참고만/);
+});
+
+// ---- 대표님이 지도에서 직접 쓰는 아이디어·버그 (2026-12-06) ----
+const IDEA_DOC = ['# 아이디어 메모', '', '## 쓰는 법', '', '- 설명 줄', '', '## 메모', '', '| 날짜 | 누가 | 아이디어 | 계기 | 상태 |', '|---|---|---|---|---|',
+  '| 2026-11-28 | Claude Opus 5.5 | AI가 쓴 아이디어 | 시험 계기 | 대기 |',
+  '| 2026-12-01 | 대표님 | 끝난 대표님 아이디어 | 시험 | 적용 |',
+  '| 2026-12-02 | 대표님 | 고칠 수 있는 아이디어 | 시험 | 대기 |', '', '## 다음 절', '', '| 날짜 | 누가 | 아이디어 | 계기 | 상태 |', '|---|---|---|---|---|', '| x | y | 다른 표 | z | 대기 |', ''].join('\r\n');
+const rows = (md) => parseIdeaMemo(md);
+const keyOfWho = (md, who, head) => ideaKeyOf(rows(md).find((r) => r.who === who && r.idea.startsWith(head)));
+
+test('applyOwnerIdea add: 오늘 날짜(KST) 줄이 메모 표 마지막 줄 바로 뒤에 붙고, 줄바꿈은 공백·| 는 /로 바뀌며, 표 밖은 그대로다', () => {
+  const out = applyOwnerIdea(IDEA_DOC, {version: 1, items: []}, {action: 'add', text: '첫 줄\n둘째 | 줄', trigger: ''}, {now: NOW});
+  assert.equal(out.status, 200);
+  const lines = out.md.split('\r\n');
+  const at = lines.indexOf('| 2026-12-02 | 대표님 | 고칠 수 있는 아이디어 | 시험 | 대기 |');
+  assert.equal(lines[at + 1], '| 2026-12-05 | 대표님 | 첫 줄 둘째 / 줄 | 대시보드 직접 입력 | 대기 |');
+  assert.equal(out.md.replace(lines[at + 1] + '\r\n', ''), IDEA_DOC, '추가된 한 줄 말고는 글자 하나도 바뀌지 않는다(줄 끝 CRLF 포함)');
+  assert.ok(!out.md.includes('\n') || out.md.split('\n').length === out.md.split('\r\n').length, 'LF 만 있는 줄이 생기지 않는다');
+  assert.equal(out.ideaKey, ideaKeyOf(rows(out.md)[0]), '돌려준 열쇠가 새 줄의 열쇠다');
+  assert.equal(rows(out.md)[0].pending, true);
+  const own = applyOwnerIdea(IDEA_DOC, {}, {action: 'add', text: '계기 있는 글', trigger: '직접 만든 계기'}, {now: NOW});
+  assert.match(own.md, /\| 2026-12-05 \| 대표님 \| 계기 있는 글 \| 직접 만든 계기 \| 대기 \|/);
+  assert.equal(applyOwnerIdea(IDEA_DOC, {}, {action: 'add', text: '  \n '}, {now: NOW}).status, 400);
+  assert.equal(applyOwnerIdea(out.md, {}, {action: 'add', text: '첫 줄\n둘째 | 줄'}, {now: NOW}).status, 409, '같은 날 같은 글을 또 넣으면 코멘트 열쇠가 겹치므로 거절');
+  assert.equal(applyOwnerIdea('# 표 없음', {}, {action: 'add', text: '가'}, {now: NOW}).status, 404);
+});
+
+test('applyOwnerIdea edit·delete: 누가=대표님·대기인 줄만 되고, 나머지는 403 + 이유이며 파일은 바뀌지 않는다', () => {
+  const aiKey = keyOfWho(IDEA_DOC, 'Claude Opus 5.5', 'AI가');
+  const doneKey = keyOfWho(IDEA_DOC, '대표님', '끝난');
+  for (const action of ['edit', 'delete']) {
+    const a = applyOwnerIdea(IDEA_DOC, {}, {action, ideaKey: aiKey, text: '고침'}, {now: NOW});
+    assert.equal(a.status, 403);
+    assert.match(a.error, /대표님/);
+    const d = applyOwnerIdea(IDEA_DOC, {}, {action, ideaKey: doneKey, text: '고침'}, {now: NOW});
+    assert.equal(d.status, 403);
+    assert.match(d.error, /끝났거나 버린/);
+    assert.equal(a.md, undefined);
+  }
+  assert.equal(applyOwnerIdea(IDEA_DOC, {}, {action: 'edit', ideaKey: 'idea-없음', text: '가'}, {now: NOW}).status, 404);
+  assert.equal(applyOwnerIdea(IDEA_DOC, {}, {action: 'edit', text: '가'}, {now: NOW}).status, 400);
+  assert.equal(applyOwnerIdea(IDEA_DOC, {}, {action: 'zzz'}, {now: NOW}).status, 400);
+  assert.equal(ownerIdeaLockReason(rows(IDEA_DOC).find((r) => r.idea.startsWith('고칠'))), '');
+  assert.match(ownerIdeaLockReason(undefined), /찾지 못/);
+});
+
+test('applyOwnerIdea edit: 본문이 바뀌어 열쇠가 바뀌면 코멘트 묶음과 제목을 새 열쇠로 옮기고, 날짜·상태·계기는 유지한다', () => {
+  const oldKey = keyOfWho(IDEA_DOC, '대표님', '고칠');
+  const store = {version: 1, items: [], ideaComments: {[oldKey]: {title: '옛 제목', date: '2026-12-02', comments: [{text: '대표님 말', by: '대표님', at: 'x'}]}, other: {title: '다른 줄', comments: []}}};
+  const out = applyOwnerIdea(IDEA_DOC, store, {action: 'edit', ideaKey: oldKey, text: '새로 고친\n내용'}, {now: NOW});
+  assert.equal(out.status, 200);
+  assert.ok(out.md.includes('| 2026-12-02 | 대표님 | 새로 고친 내용 | 시험 | 대기 |'), '계기를 안 보내면 옛 계기를 유지');
+  assert.notEqual(out.ideaKey, oldKey);
+  assert.equal(out.store.ideaComments[oldKey], undefined);
+  assert.equal(out.store.ideaComments[out.ideaKey].title, '새로 고친 내용');
+  assert.equal(out.store.ideaComments[out.ideaKey].comments[0].text, '대표님 말');
+  assert.deepEqual(out.store.ideaComments.other, store.ideaComments.other);
+  assert.ok(store.ideaComments[oldKey], '원본 store 는 바뀌지 않는다');
+  assert.equal(out.md.split('\r\n').length, IDEA_DOC.split('\r\n').length, '줄 수는 같다');
+  const withTrigger = applyOwnerIdea(IDEA_DOC, {}, {action: 'edit', ideaKey: oldKey, text: '다른 글', trigger: '새 계기'}, {now: NOW});
+  assert.ok(withTrigger.md.includes('| 2026-12-02 | 대표님 | 다른 글 | 새 계기 | 대기 |'));
+  assert.equal(withTrigger.store, undefined, '코멘트가 없으면 store 는 건드리지 않는다');
+  assert.equal(applyOwnerIdea(IDEA_DOC, {}, {action: 'edit', ideaKey: oldKey, text: ' '}, {now: NOW}).status, 400);
+});
+
+test('applyOwnerIdea delete: 그 줄과 코멘트 묶음만 지운다', () => {
+  const key = keyOfWho(IDEA_DOC, '대표님', '고칠');
+  const store = {version: 1, items: [], ideaComments: {[key]: {title: 't', comments: []}, keep: {title: 'k', comments: []}}};
+  const out = applyOwnerIdea(IDEA_DOC, store, {action: 'delete', ideaKey: key}, {now: NOW});
+  assert.equal(out.status, 200);
+  assert.ok(!out.md.includes('고칠 수 있는 아이디어'));
+  assert.equal(out.md.split('\r\n').length, IDEA_DOC.split('\r\n').length - 1);
+  assert.deepEqual(Object.keys(out.store.ideaComments), ['keep']);
+  assert.ok(out.md.includes('| x | y | 다른 표 | z | 대기 |'), '다른 표는 그대로');
+});
+
+const BUG_BASE = {version: 1, items: []};
+test('applyOwnerBug add: 대표님이 쓴 버그가 첫 코멘트와 함께 생기고, 브리핑에 답 필요로 뜬다', () => {
+  const out = applyOwnerBug(BUG_BASE, {action: 'add', title: '지도가 안 열려요', detail: '새로 고쳐도 그대로'}, {now: NOW, pc: 'TEST-PC'});
+  assert.equal(out.status, 200);
+  const it = out.store.items[0];
+  assert.equal(it.id, out.id);
+  assert.equal(it.kind, 'bug');
+  assert.equal(it.createdBy, '대표님');
+  assert.equal(it.source, '대표님 대시보드 직접 입력');
+  assert.equal(it.pc, 'TEST-PC');
+  assert.equal(it.ai, '');
+  assert.equal(it.detail, '새로 고쳐도 그대로');
+  assert.deepEqual(it.comments, [{by: '대표님', text: '새로 고쳐도 그대로', at: it.createdAt}]);
+  assert.equal(needsAnswer(it), true);
+  assert.equal(countUnanswered(out.store), 1);
+  assert.ok(renderWorkMemoBrief(out.store).includes('💬 대표님 코멘트 답 필요'));
+  const noDetail = applyOwnerBug(BUG_BASE, {action: 'add', title: '제목만'}, {now: NOW});
+  assert.equal(noDetail.store.items[0].comments[0].text, '제목만', '자세한 내용이 없으면 제목이 첫 코멘트');
+  assert.equal(applyOwnerBug(BUG_BASE, {action: 'add', title: ' '}, {now: NOW}).status, 400);
+  assert.equal(BUG_BASE.items.length, 0, '원본은 바뀌지 않는다');
+});
+
+test('applyOwnerBug edit·delete: 대표님이 쓴 열린 버그에 AI 코멘트가 없을 때만 되고, 나머지는 403 + 이유', () => {
+  const made = applyOwnerBug(BUG_BASE, {action: 'add', title: '처음', detail: '처음 내용'}, {now: NOW}).store;
+  const id = made.items[0].id;
+  const edited = applyOwnerBug(made, {action: 'edit', id, title: '고침', detail: '고친 내용'}, {now: NOW});
+  assert.equal(edited.status, 200);
+  assert.equal(edited.store.items[0].title, '고침');
+  assert.equal(edited.store.items[0].detail, '고친 내용');
+  assert.equal(edited.store.items[0].comments[0].text, '고친 내용');
+  assert.ok(edited.store.items[0].comments[0].editedAt);
+  assert.equal(edited.store.items.length, 1);
+  assert.equal(applyOwnerBug(made, {action: 'edit', id, title: ' '}, {now: NOW}).status, 400);
+  assert.equal(applyOwnerBug(made, {action: 'edit', id: 'bug-없음', title: 'a'}, {now: NOW}).status, 404);
+  assert.equal(applyOwnerBug(made, {action: 'delete', id}, {now: NOW}).store.items.length, 0);
+
+  // AI가 답하기 시작하면 잠긴다
+  const answered = addWorkMemoComment(made, id, {text: 'AI 답', by: 'AI', now: NOW});
+  for (const action of ['edit', 'delete']) {
+    const r = applyOwnerBug(answered, {action, id, title: 'x'}, {now: NOW});
+    assert.equal(r.status, 403);
+    assert.match(r.error, /AI가 이미 답/);
+  }
+  // 끝난 버그
+  const closed = closeWorkMemo(made, id, {evidence: '확인', now: NOW});
+  assert.match(applyOwnerBug(closed, {action: 'delete', id}, {now: NOW}).error, /끝난 버그/);
+  // AI가 쓴 버그·다른 종류는 대표님이 지울 수 없다
+  const aiBug = addWorkMemo(BUG_BASE, {...base, kind: 'bug', title: 'AI가 쓴 버그'});
+  assert.equal(applyOwnerBug(aiBug, {action: 'delete', id: aiBug.items[0].id}, {now: NOW}).status, 403);
+  const feat = addWorkMemo(BUG_BASE, {...base, kind: 'feature', title: '기능'});
+  assert.equal(applyOwnerBug(feat, {action: 'edit', id: feat.items[0].id, title: 'x'}, {now: NOW}).status, 403);
+  assert.equal(ownerBugLockReason(made.items[0]), '');
+});
+
+test('직접 쓰기 통로: 서버 라우트는 판정 함수 한 곳만 거치고, 지도 화면은 서버가 준 잠금 이유만 쓴다', () => {
+  const root = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
+  const server = readFileSync(join(root, 'scripts', 'youtube-analytics-server.mjs'), 'utf8');
+  const idea = server.slice(server.indexOf("url.pathname === '/api/workflow-map/owner-idea'"));
+  assert.ok(idea.slice(0, 1200).includes('applyOwnerIdea') && idea.slice(0, 1200).includes('regenerateWorkflowMap'));
+  const bug = server.slice(server.indexOf("url.pathname === '/api/workflow-map/owner-bug'"));
+  assert.ok(bug.slice(0, 900).includes('applyOwnerBug') && bug.slice(0, 900).includes('saveWorkMemos'));
+  const map = readFileSync(join(root, 'scripts', 'workflow-map.mjs'), 'utf8');
+  assert.ok(map.includes('ownerLock: ownerIdeaLockReason(m)') && map.includes('ownerLock: ownerBugLockReason(w)'));
+});
+
+test('아이디어 직접 고치기: "대표님 · AI 이름" 줄도 대표님 글, AI만 쓴 줄은 잠김(2026-12-06)', () => {
+  assert.equal(ownerIdeaLockReason({who: '대표님 · Gemini 4 Neon', pending: true}), '');
+  assert.equal(ownerIdeaLockReason({who: '대표님 · Antigravity(Claude Sonnet 5.5)', pending: true}), '');
+  assert.match(ownerIdeaLockReason({who: 'Claude Opus 5.5', pending: true}), /대표님인 아이디어만/);
+  assert.match(ownerIdeaLockReason({who: '대표님님', pending: true}), /대표님인 아이디어만/);
+  assert.match(ownerIdeaLockReason({who: '대표님 · Gemini 4 Neon', pending: false}), /끝났거나/);
 });

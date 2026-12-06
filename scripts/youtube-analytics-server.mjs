@@ -67,7 +67,7 @@ import { setThumbnailPick, setTitlePick, loadSheets as loadTransformSheets, vali
 import { loadCreatorStudy, saveCreatorStudy, loadAllCreatorStudies, collectReviewItems, patchCreatorStudy, applyStudyEditsToSheet, extractCutEnglish, checkApplyGuard, effectiveCutTexts, SAFE_SHEET_ID_RE } from './creator-study.mjs';
 import { answerStudentQuestion, feedbackViewerGuess, feedbackScriptEdit, reviewFullScript, parseFullScriptReview, parseScriptVerdict, stripScriptVerdictLine } from './creator-study-tutor.mjs';
 import { findNarrationTells, extractFixPairs, loadFixPairs, appendFixPairs } from './narration-tells.mjs';
-import { applyDiscussionComment, applyOwnerComment, discussionThreadsForView, loadDiscussions, loadWorkMemos, parseIdeaMemo, saveDiscussions, saveWorkMemos } from './work-memo.mjs';
+import { applyDiscussionComment, applyOwnerBug, applyOwnerComment, applyOwnerIdea, discussionThreadsForView, loadDiscussions, loadWorkMemos, parseIdeaMemo, saveDiscussions, saveWorkMemos } from './work-memo.mjs';
 
 function hubItemToReportShape(item) {
   if (!item) return null;
@@ -2383,6 +2383,7 @@ input:disabled, select:disabled {
     </div>
     <div class="header-right" id="header-right-container">
       <div class="live-clock" id="live-clock">--:--:-- KST</div>
+      <a class="btn btn-sm btn-cyan" id="btn-open-workflow-map" href="/workflow-map" style="font-weight:800;">🗺️ 연결 지도·메모함</a>
       <button class="btn btn-magenta btn-sm" id="btn-open-studio-rpa" style="font-weight:800;">⚡ Studio 실측 데이터 가져오기</button>
       <button class="btn btn-cyan btn-sm" id="btn-sync-global">↻ 데이터 동기화</button>
       <a class="btn btn-sm btn-amber" id="btn-reauth" href="/auth" style="display:none">🔗 채널 재연결</a>
@@ -6008,6 +6009,26 @@ const server = createServer(async (req, res) => {
       saveWorkMemos(projectDir, out.store);
       await regenerateWorkflowMap();
       return json(res, 200, {ok: true, comments: out.comments});
+    }
+    // 대표님이 지도 메모함에서 아이디어·버그를 직접 쓰고 고치고 지운다(2026-12-06 대표님 확정). 허용 여부·글 처리는 work-memo.mjs 한 곳.
+    if (req.method === 'POST' && url.pathname === '/api/workflow-map/owner-idea') {
+      const body = await readJsonBody(req);
+      const ideaPath = join(projectDir, 'knowledge', 'idea-memo.md');
+      if (!existsSync(ideaPath)) return json(res, 404, {error: 'idea-memo.md 파일이 없습니다.'});
+      const out = applyOwnerIdea(await readFile(ideaPath, 'utf8'), loadWorkMemos(projectDir), body, {now: new Date()});
+      if (out.status !== 200) return json(res, out.status, {error: out.error});
+      await writeFile(ideaPath, out.md, 'utf8');
+      if (out.store) saveWorkMemos(projectDir, out.store);
+      await regenerateWorkflowMap();
+      return json(res, 200, {ok: true, ideaKey: out.ideaKey || ''});
+    }
+    if (req.method === 'POST' && url.pathname === '/api/workflow-map/owner-bug') {
+      const body = await readJsonBody(req);
+      const out = applyOwnerBug(loadWorkMemos(projectDir), body, {now: new Date()});
+      if (out.status !== 200) return json(res, out.status, {error: out.error});
+      saveWorkMemos(projectDir, out.store);
+      await regenerateWorkflowMap();
+      return json(res, 200, {ok: true, id: out.id});
     }
     if (req.method === 'POST' && url.pathname === '/api/workflow-map/apply') {
       const body = await readJsonBody(req);

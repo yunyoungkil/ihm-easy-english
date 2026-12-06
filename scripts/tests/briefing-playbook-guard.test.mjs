@@ -51,3 +51,12 @@ test('.agents/ 00-unblock-and-weekly.md에 구 강제 문구(Gemini 환경: 동�
   const agentsRef = readFileSync(join(projectDir, '.agents', 'skills', 'episode-planning', 'references', '00-unblock-and-weekly.md'), 'utf8');
   assert.ok(!agentsRef.includes('Gemini 환경: 동일'), '구 강제 문구 남아있음');
 });
+
+test('조사탭 재료 줄: 오늘 키워드를 넣은 1단계 요청문과 "그대로 붙인다" 지시가 있다(2026-12-06)', async () => {
+  const {studioResearchRelayLine} = await import('../growth-rules.mjs');
+  const line = studioResearchRelayLine(['영어 듣기', '영어 발음']);
+  assert.ok(line.includes('((( 영어 듣기 )))'), '오늘 키워드가 요청문에 들어간다');
+  assert.ok(!line.includes('기둥1 키워드'), '자리 표시가 남지 않는다');
+  assert.ok(line.includes('그대로'), '브리핑 끝에 그대로 붙이라는 지시');
+  assert.ok(studioResearchRelayLine([]).includes('((( 영어 발음 )))'), '키워드가 없으면 기본 키워드');
+});

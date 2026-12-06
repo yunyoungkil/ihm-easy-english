@@ -42,6 +42,8 @@ test('데이터를 바꾸는 서버 통로는 허용 목록 안에서만 늘린�
     '/api/workflow-map/comment', // 연결 지도 논의 과정 문장별 인라인 코멘트 저장(2026-12-02 사용자 요청)
     '/api/workflow-map/apply', // 연결 지도 논의 완료·전체 지도 자동 동기화(2026-12-02 사용자 요청)
     '/api/workflow-map/work-memo-comment', // 연결 지도 메모함(버그·기능·테스트) 항목 코멘트 저장(2026-12-05 사용자 요청)
+    '/api/workflow-map/owner-idea', // 연결 지도 메모함에서 대표님이 아이디어를 직접 쓰기·고치기·지우기(2026-12-06 대표님 확정, 대표님 글만)
+    '/api/workflow-map/owner-bug', // 같은 곳에서 버그를 직접 쓰기·고치기·지우기(2026-12-06 대표님 확정, AI 답 전까지만)
   ]);
   const posts = new Set();
   for (const line of serverLines) {

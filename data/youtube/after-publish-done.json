@@ -5,10 +5,8 @@
   "EP25-shorts:pinned": "2026-11-14",
   "EP26-shorts:pinned": "2026-11-19",
   "EP30-shorts:pinned": "2026-11-19",
-  "EP27-long:pinned": "2026-11-19",
   "EP26-shorts:related": "2026-11-19",
   "EP27-shorts:related": "2026-11-19",
-  "EP27-shorts:pinned": "2026-11-21",
   "EP28-long:pinned": "2026-11-23",
   "EP28-shorts:related": "2026-11-23",
   "ep28-f-vs-p:community-post": "2026-11-23",
@@ -19,5 +17,9 @@
   "EP37-long:pinned": "2026-11-30",
   "EP31-shorts:comment-posted": "2026-12-01",
   "EP32-shorts:pinned": "2026-12-05",
-  "EP31-shorts:pinned": "2026-12-05"
+  "EP31-shorts:pinned": "2026-12-05",
+  "EP27-long:posted": "2026-11-19",
+  "EP27-shorts:posted": "2026-11-21",
+  "EP27-long:pinned": "2026-12-06",
+  "EP27-shorts:pinned": "2026-12-06"
 }

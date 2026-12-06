@@ -203,14 +203,14 @@ export function afterPublishTasks({longform = [], shorts = [], done = {}, now = 
   for (const l of longform) {
     if (!l.isPublished || !fresh(l.publishedAt)) continue;
     if (l.pinnedCommentPending) add(`${l.episode}-long:pinned`, `${l.episode} 롱폼 고정 댓글 등록 후 대시보드 "등록함"`);
-    else if (done[`${l.episode}-long:posted`]) add(`${l.episode}-long:pinned`, `${l.episode} 롱폼 고정 댓글은 자동으로 올라감 — 영상 화면에서 그 댓글 "고정" 1번 누른 뒤 대시보드 "등록함"(자동 도구는 고정을 못 함)`);
+    else if (done[`${l.episode}-long:posted`]) add(`${l.episode}-long:pinned`, `${l.episode} 롱폼 고정 댓글은 자동으로 올라감 — 영상 화면에서 그 댓글 "고정" 1번 누른 뒤 대시보드 "등록함"(새벽 루프가 하루 1편씩 고정을 눌러 보고, 화면에 "고정함"이 보여야 이 줄이 사라짐 · npm run pin-comment -- --yes)`);
     for (const s of shorts.filter((x) => x.episode === l.episode && shortsUploaded(x))) {
       add(`${s.episode}-shorts:related`, `${s.episode} 쇼츠 "관련 동영상"에 ${l.episode} 롱폼 지정`);
     }
   }
   for (const s of shorts) {
     const at = s.status === 'published' ? s.publishedAt || s.scheduledFor : s.scheduledFor;
-    if (shortsLive(s) && fresh(at)) add(`${s.episode}-shorts:pinned`, done[`${s.episode}-shorts:posted`] ? `${s.episode} 쇼츠 고정 댓글은 자동으로 올라감 — 영상 화면에서 그 댓글 "고정" 1번 누르기(자동 도구는 고정을 못 함)` : `${s.episode} 쇼츠 고정 댓글 등록`);
+    if (shortsLive(s) && fresh(at)) add(`${s.episode}-shorts:pinned`, done[`${s.episode}-shorts:posted`] ? `${s.episode} 쇼츠 고정 댓글은 자동으로 올라감 — 영상 화면에서 그 댓글 "고정" 1번 누르기(새벽 루프가 하루 1편씩 고정을 눌러 보고, 화면에 "고정함"이 보여야 이 줄이 사라짐 · npm run pin-comment -- --yes)` : `${s.episode} 쇼츠 고정 댓글 등록`);
   }
   return tasks;
 }

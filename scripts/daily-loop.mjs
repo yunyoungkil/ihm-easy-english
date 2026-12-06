@@ -142,7 +142,7 @@ async function run() {
   // 공개 후 자동 사후 관리(2026-11-20): 재생목록 오분류/누락 교정 + 신규 영상 고정 댓글 자동 게시 + 쇼츠 관련 동영상 자동 연결 + 4채널 후보 등록
   await step('postPublish', async () => {
     const {runPostPublishPipeline} = await import('./post-publish-pipeline.mjs');
-    return runPostPublishPipeline({projectDir, now: new Date()});
+    return runPostPublishPipeline({projectDir, now: new Date(), pinComments: true}); // 고정 댓글 고정 누르기는 새벽 루프에서만(1편씩)
   });
 
   // 기둥 1(키워드·롱테일 14일 캐시) 3채널 자동 갱신(정각 안전선 준수: 크롬 자동완성 제외).

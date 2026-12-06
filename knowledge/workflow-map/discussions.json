@@ -544,7 +544,7 @@
   {
     "id": "2026-12-05-plan-pinned-comment-truth",
     "date": "2026-12-05",
-    "status": "discussing",
+    "status": "applied",
     "source": "chat",
     "title": "고정 댓글: \"올림\"과 \"고정함\"을 나눠 적고, 고정까지 자동으로 하고 눈으로 확인한 것만 완료로 (메모 bug-20261205-3)",
     "summary": "지금은 고정 댓글을 올리기만 해도 \"고정 완료\"로 적혀, 실제로 고정 안 된 채 넘어간다. 기록을 둘로 나누고, 고정 단추 누르기를 자동으로 하고, 화면에 \"고정함\" 표시가 보일 때만 완료로 적는다. 시간·토큰 날 때 4묶음으로 진행(어림 1시간 40분).",
@@ -596,38 +596,153 @@
             "text": "① 끝(12/06). 자동 도구가 고정 댓글을 올리면 이제 '올림'만 적고, 브리핑에 '댓글은 올라감 — 영상에서 고정 1번 누르기'로 남습니다. 대시보드 '등록함'을 누르면 '고정함'으로 적힙니다. 이미 올린 편은 다시 올리지 않습니다. 시험 39개 통과. 남은 것: ② 고정 자동 누르기 ③ '고정함' 표시 눈 확인 ④ 지난 13편 바로잡기.",
             "by": "AI",
             "at": "2026-12-06T16:03:57+09:00"
+          },
+          {
+            "text": "12/06 ②~④ 끝. 새 명령 npm run pin-comment(확인만) / --yes(고정 누르기) / --audit(옛 기록 감사) / --video=ID(한 편 다시 확인). 새벽 루프가 하루 1편 고정을 누르고 다시 열어 '고정함'을 읽어야만 고정함으로 적고 사진을 남김. 실측 감사: 옛 '고정 완료' 13편 중 11편은 실제로 고정돼 있었고(처음 생각보다 많음), EP27 롱폼·쇼츠 2편만 아니어서 고정을 눌러 확인. 지금 13편 모두 고정. 새 편 실전은 test-20261206-12.",
+            "by": "AI",
+            "at": "2026-12-06T19:54:03+09:00"
           }
         ]
       }
     },
     "linkItems": [
       {
-        "id": "pin-split-record",
-        "label": "✅ ① 올림·고정함 기록 나누기 (12/06 완료)"
+        "id": "pin-posted-vs-pinned",
+        "label": "✅ ① 올림/고정함 나눠 적기"
       },
       {
         "id": "pin-auto-click",
-        "label": "② 고정 자동 누르기 + 실패 시 안내"
+        "label": "✅ ② 새벽 루프 하루 1편 고정 누르기"
       },
       {
-        "id": "pin-verify-badge",
-        "label": "③ \"고정함\" 표시 확인"
+        "id": "pin-eye-check",
+        "label": "✅ ③ 고정함 표시 화면 확인·사진"
       },
       {
-        "id": "pin-backfill-13",
-        "label": "④ 지난 13편 바로잡기"
+        "id": "pin-audit-past",
+        "label": "✅ ④ 지난 13편 바로잡기"
       }
     ],
     "suggestedLinks": [
       {
-        "itemId": "pin-split-record",
+        "itemId": "pin-posted-vs-pinned",
         "stageId": "Y5"
       },
       {
         "itemId": "pin-auto-click",
         "stageId": "Y5"
+      },
+      {
+        "itemId": "pin-eye-check",
+        "stageId": "Y5"
+      },
+      {
+        "itemId": "pin-audit-past",
+        "stageId": "Y5"
       }
-    ]
+    ],
+    "appliedItems": {
+      "pin-posted-vs-pinned": {
+        "state": "active",
+        "note": "① 올림과 고정함을 나눠 적기",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/post-publish-pipeline.test.mjs",
+              "has": "올리면 \"올림\"(:posted)만 적고"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/post-publish-pipeline.mjs",
+            "has": "export const postedDoneKey"
+          }
+        ],
+        "verify": {
+          "evidence": "12/06 ① 끝(논의 코멘트). 시험 통과."
+        }
+      },
+      "pin-auto-click": {
+        "state": "active",
+        "note": "② 새벽 루프가 하루 1편 고정 누르기",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/pin-comment.test.mjs",
+              "has": "고정 누르기는 새벽 루프가 켤 때만(pinComments)"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/pin-comment.mjs",
+            "has": "async function clickPin"
+          },
+          {
+            "path": "scripts/post-publish-pipeline.mjs",
+            "has": "pinComments = false"
+          },
+          {
+            "path": "scripts/daily-loop.mjs",
+            "has": "pinComments: true"
+          }
+        ],
+        "verify": {
+          "memo": "test-20261206-12"
+        }
+      },
+      "pin-eye-check": {
+        "state": "active",
+        "note": "③ 다시 열어 고정함 표시를 읽고 사진",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/pin-comment.test.mjs",
+              "has": "고정함\" 표시를 읽었을 때만 고정으로 본다"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/pin-comment.mjs",
+            "has": "export function judgePinState"
+          },
+          {
+            "path": "knowledge/data-consumption-map.md",
+            "has": "pinned-comment-checks.json"
+          }
+        ],
+        "verify": {
+          "evidence": "12/06 EP27 롱폼·쇼츠: 고정 누름 → 다시 열어 \"@이해하면쉬운영어님이 고정함\" 읽음, output/pin-checks 사진 2장 눈으로 확인(첫 사진이 맨 위 막대에 가려 가운데로 옮겨 찍게 고침)."
+        }
+      },
+      "pin-audit-past": {
+        "state": "active",
+        "note": "④ 지난 고정 완료 13편 화면으로 바로잡기",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/pin-comment.test.mjs",
+              "has": "감사에서 고정이 아니면"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/pin-comment.mjs",
+            "has": "--audit"
+          }
+        ],
+        "verify": {
+          "evidence": "12/06 npm run pin-comment -- --audit --max=13: 11편 실제 고정, EP27 롱폼·쇼츠 2편 아님 → 올림으로 되돌리고 고정 누름 → 13편 모두 pinned(data/youtube/pinned-comment-checks.json). 처음 날짜는 그대로."
+        }
+      }
+    }
   },
   {
     "id": "2026-12-05-plan-naver-autocomplete-guard",

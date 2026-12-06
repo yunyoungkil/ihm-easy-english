@@ -1141,6 +1141,8 @@ export async function runPostPublishPipeline({
   projectDir: dir = projectDir,
   now = new Date(),
   fetchFn = globalThis.fetch,
+  pinComments = false,
+  pinRunner = null,
 } = {}) {
   const catalog = readJsonSafe(join(dir, 'data', 'youtube', 'catalog.json'), { videos: [] });
   const accessToken = await getYouTubeAccessToken(dir, fetchFn);
@@ -1160,6 +1162,17 @@ export async function runPostPublishPipeline({
   // 2. 고정 댓글 자동 게시
   if (accessToken) {
     results.pinnedComments = await postPendingPinnedComments({ accessToken, projectDir: dir, catalog, fetchFn, now });
+  }
+
+  // 2-2. 올린 고정 댓글을 화면에서 고정 누르고 "고정함" 표시 확인(2026-12-06, 논의 2026-12-05-plan-pinned-comment-truth 2·3묶음).
+  // 새벽 루프만 켠다(pinComments). 계정 안전을 위해 한 번에 1편. 실패하면 브리핑 할 일 줄(고정 1번 누르기)이 그대로 남는다.
+  if (pinComments) {
+    try {
+      const run = pinRunner || (await import('./pin-comment.mjs')).runPinComments;
+      results.pinClicks = await run({ dir, mode: 'pin', yes: true, max: 1, now });
+    } catch (err) {
+      results.pinClicks = { ok: false, reason: err.message, results: [] };
+    }
   }
 
   // 3. 쇼츠 관련 동영상 자동 연결

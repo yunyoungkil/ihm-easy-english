@@ -306,9 +306,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-06T19:53:46+09:00",
+      "evidence": "12/06: 올림(:posted)과 고정함(:pinned) 분리(①). 화면 감사(npm run pin-comment -- --audit)로 옛 '고정 완료' 13편을 열어 보니 11편은 실제 고정, EP27 롱폼·쇼츠 2편은 아니어서 '올림'으로 되돌린 뒤 고정을 눌러 다시 열어 '고정함' 표시와 사진(output/pin-checks) 확인. 기록 data/youtube/pinned-comment-checks.json 13편 모두 pinned. 시험 pin-comment.test 5개.",
       "route": "discussion",
       "comments": [
         {
@@ -1100,6 +1100,30 @@
           "at": "2026-12-06T19:23:52+09:00"
         }
       ]
+    },
+    {
+      "id": "test-20261206-12",
+      "kind": "test",
+      "title": "새 쇼츠 공개 뒤 새벽 루프가 고정 댓글을 올리고 고정까지 누르는지",
+      "detail": "EP33·34·35·39·40 쇼츠 중 다음 공개 편에서: 새벽 루프가 댓글을 올리고(:posted), 같은 날 또는 다음 새벽에 pin-comment가 고정을 누르고 화면에서 '고정함'을 읽어 :pinned와 output/pin-checks/<영상ID>.png를 남기는지. 브리핑 '고정 1번 누르기' 줄이 사라지는지.",
+      "stageIds": [
+        "Y5"
+      ],
+      "createdAt": "2026-12-06T19:53:45+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "12/06 손으로 돌린 실전: EP27 롱폼·쇼츠 2편 고정 누름 → 다시 열어 '고정함' 읽음, 사진 확인. 새벽 루프 안에서 도는 것은 아직이라 시험 메모로 둡니다. 확인 방법: data/youtube/pinned-comment-checks.json에 clicked:true · state:pinned 줄.",
+          "by": "AI",
+          "at": "2026-12-06T19:53:45+09:00"
+        }
+      ]
     }
   ],
   "todoComments": {
@@ -1481,6 +1505,22 @@
       "startedAt": "2026-12-06T19:23:01+09:00",
       "endedAt": "2026-12-06T19:28:01+09:00",
       "actualMin": 5,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
+    },
+    {
+      "id": "time-20261206-23",
+      "task": "고정 댓글 ②~④",
+      "estimateMin": [
+        10,
+        40
+      ],
+      "startedAt": "2026-12-06T19:40:52+09:00",
+      "endedAt": "2026-12-06T19:54:10+09:00",
+      "actualMin": 13,
       "memoId": "",
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",

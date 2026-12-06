@@ -473,3 +473,43 @@ test('renderTrendClips: 허브에서 뺀 예능 클립을 기획 입력의 트�
   assert.match(md, /콩글리시 클립 \(짤막엔터 · 조회 2,293,834회\) · https:\/\/youtu\.be\/v1 · 분석본 있음/);
   assert.match(md, /clipRights/, '원본 클립을 쓰면 권리 증빙이 필요하다고 같이 적는다');
 });
+
+test('renderDualVerdictComparison: 두 판정(옛 1.5배 vs 새벽 2축)을 나란히 보이고 엇갈림을 상단에 표시한다(feature-20261206-4)', async () => {
+  const {renderDualVerdictComparison} = await import('../next-episode-input.mjs');
+  assert.deepEqual(renderDualVerdictComparison(null), []);
+  const ledger = {
+    rows: [
+      {
+        episode: 'EP20',
+        format: 'LONGFORM',
+        published: {date: '2026-11-20'},
+        results: {views7d: 50},
+        verdicts: {planning: {label: '보류', verdict: 'hold'}, twoAxis: {label: '💤 부진 (휴식)', category: 'underperformed_rest'}, disagree: false},
+      },
+      {
+        episode: 'EP21',
+        format: 'LONGFORM',
+        published: {date: '2026-11-21'},
+        results: {views7d: 600},
+        verdicts: {planning: {label: '통함', verdict: 'worked'}, twoAxis: {label: '⭐ 진짜 효자', category: 'true_winner'}, disagree: false},
+      },
+      {
+        episode: 'EP25',
+        format: 'SHORTS',
+        published: {date: '2026-11-10'},
+        results: {views7d: 1286},
+        verdicts: {planning: {label: '보통', verdict: 'neutral'}, twoAxis: {label: '⭐ 진짜 효자', category: 'true_winner'}, disagree: true},
+      },
+    ],
+  };
+  const lines = renderDualVerdictComparison(ledger);
+  const md = lines.join('\n');
+  assert.match(md, /두 판정 모두 있음 3편 · 엇갈림 1편/);
+  const ep25Idx = lines.findIndex((l) => l.includes('| EP25 |'));
+  const ep21Idx = lines.findIndex((l) => l.includes('| EP21 |'));
+  const ep20Idx = lines.findIndex((l) => l.includes('| EP20 |'));
+  assert.ok(ep25Idx > 0 && ep21Idx > ep25Idx && ep20Idx > ep21Idx, '엇갈림 행(EP25) → 최신 일치 행(EP21) → 옛 보류 행(EP20) 순');
+  assert.match(lines[ep25Idx], /\| 2026-11-10 \| 1286회 \| 보통 \| ⭐ 진짜 효자 \| ⚠️ 엇갈림 \|/);
+  assert.match(lines[ep21Idx], /\| 2026-11-21 \| 600회 \| 통함 \| ⭐ 진짜 효자 \| 일치 \|/);
+  assert.match(lines[ep20Idx], /\| 2026-11-20 \| 50회 \| 보류 \| 💤 부진 \(휴식\) \| 보류·기록만 \|/);
+});

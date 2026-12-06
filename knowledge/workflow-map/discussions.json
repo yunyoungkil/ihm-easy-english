@@ -1,5 +1,74 @@
 [
   {
+    "id": "2026-12-06-chat-dual-verdict-table",
+    "date": "2026-12-06",
+    "status": "applied",
+    "source": "chat",
+    "title": "대화 결정: 정산 기간(12/07~12/14) 동안 옛 1.5배·새벽 2축 두 판정을 기획 입력 요약에 나란히 표시",
+    "summary": "판정 공식은 바꾸지 않고, 성적 장부(episode-ledger.json)의 옛 1.5배 판정과 새벽 2축 판정을 다음 기획 입력(next-episode-input.md) 1절에 한 표로 나란히 보여 주며 엇갈린 편(⚠️ 엇갈림)을 상단에 표시한다.",
+    "why": "12/06 대표님 bug-20261205-7 답(feature-20261206-4): 12/14 정산 뒤 하나로 통합하기 전에 어디서 두 판정이 엇갈리는지 한눈에 비교하기 위함.",
+    "currentAndGaps": [
+      "전: 두 판정이 따로 있어 기획 입력 문서에서 엇갈림을 바로 대조하기 어려웠다."
+    ],
+    "proposal": [
+      "scripts/next-episode-input.mjs renderDualVerdictComparison 추가 및 data-consumption-map.md 연결"
+    ],
+    "tradeoffs": [
+      "판정 기준 자체는 12/14 정산 후 통합할 때까지 그대로 둔다."
+    ],
+    "relatedFiles": [
+      {
+        "path": "scripts/next-episode-input.mjs",
+        "label": "다음 기획 입력 생성기"
+      },
+      {
+        "path": "data/youtube/episode-ledger.json",
+        "label": "성적 장부"
+      }
+    ],
+    "comments": {},
+    "appliedItems": {
+      "dual-verdict-table": {
+        "state": "active",
+        "note": "next-episode-input.md 1절에 두 판정 나란히 표 + 엇갈림 상단 표시",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/next-episode-input.test.mjs",
+              "has": "renderDualVerdictComparison: 두 판정(옛 1.5배 vs 새벽 2축)"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/next-episode-input.mjs",
+            "has": "export function renderDualVerdictComparison"
+          },
+          {
+            "path": "knowledge/data-consumption-map.md",
+            "has": "두 판정 나란히 표"
+          }
+        ],
+        "verify": {
+          "evidence": "node scripts/next-episode-input.mjs 실행 후 next-episode-input.md에 24편·엇갈림 4편(EP28·27·30·25) 출력 확인 및 next-episode-input.test.mjs 통과"
+        }
+      }
+    },
+    "linkItems": [
+      {
+        "id": "dual-verdict-table",
+        "label": "① 정산 기간 두 판정 나란히 표(next-episode-input.md)"
+      }
+    ],
+    "suggestedLinks": [
+      {
+        "itemId": "dual-verdict-table",
+        "stageId": "Y6"
+      }
+    ]
+  },
+  {
     "id": "2026-12-06-chat-auto-handoff-3col",
     "date": "2026-12-06",
     "status": "applied",

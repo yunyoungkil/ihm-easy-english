@@ -1,7 +1,7 @@
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
 # 01. 유튜브 상세 흐름 (데이터 · 스킬 · 검수)
 
-> 갱신: 2026-12-06 21:33 KST · [큰 그림으로 돌아가기](README.md)
+> 갱신: 2026-12-06 21:37 KST · [큰 그림으로 돌아가기](README.md)
 
 ```mermaid
 flowchart TD
@@ -13,7 +13,7 @@ flowchart TD
   Y4_REVIEW["Y4-검수 렌더 전 검수 (승인 관문 2)<br/>🙋 대표님 승인·선택"]
   Y5_REVIEW["Y5-검수 업로드 전 검수 (승인 관문 3)<br/>🙋 대표님 승인·선택<br/>입력 1개"]
   Y5["Y5 예약·업로드·사후 마무리<br/>🤖 AI 작업<br/>스킬: 업로드 뒤 마무리(publish-wrapup) · 입력 2개<br/>🧪2"]
-  Y6["Y6 7일·28일 성과 정산<br/>⚙️ 자동<br/>스킬: 성과 정산(performance-settlement) · 입력 7개<br/>🐞1 ✨1 🧪1"]
+  Y6["Y6 7일·28일 성과 정산<br/>⚙️ 자동<br/>스킬: 성과 정산(performance-settlement) · 입력 7개<br/>🐞1 🧪1"]
   Y1 --> Y2
   Y2 --> Y3
   Y3 --> Y3_REVIEW

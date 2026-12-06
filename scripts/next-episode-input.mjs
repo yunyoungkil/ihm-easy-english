@@ -460,6 +460,7 @@ export function renderNextEpisodeInput(input) {
     judged.sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt))).slice(0, 8)
       .forEach((o) => out.push(`| ${o.label} | ${day(o.publishedAt)} | ${show(o.views7d, '회')} | ${VERDICT[o.verdict] || o.verdict} | ${cell(o.reason || '')} |`));
   }
+  out.push(...renderDualVerdictComparison(input.episodeLedger));
   out.push('', '## 2. 우리 영상 비교 — 잘된 편과 안된 편', '', '같은 형식끼리만 비교한다. 노출 클릭률은 스튜디오 내보내기의 가장 최근 기간, 평균 시청 비율은 분석 기간 값이다. 쇼츠는 반복 재생 때문에 평균 시청 비율이 100%를 넘을 수 있다.', '');
   for (const key of ['LONGFORM', 'SHORTS']) if (comparisons[key]) out.push(...renderComparison(comparisons[key]));
 
@@ -1597,6 +1598,7 @@ export function buildFromProject(projectDir, now = new Date()) {
     narrationFixPairs: fixPairs.slice(-8).reverse(),
     packagingCases: summarizePackagingCases(casesLib, loadedSheets),
     recentTopics: summarizeRecentTopics({historyEntries, catalogVideos: videos, sheets: loadedSheets, videoIdToSlug}),
+    episodeLedger: readJson(join(dataDir, 'episode-ledger.json'), null),
     keywordTriage: null,
     titles,
     transformSheets: loadedSheets.map((t) => ({sheetId: sheetIdOf(t), sourceVideoId: t.sourceVideoId, topic: t.topic, status: t.status, stage: sheetStage(t), resultsCount: (t.results || []).length, format: t.format, borrowedCount: (t.borrowed || []).length + (t.references || []).length, rejectedCount: (t.rejected || []).length, audienceBridge: t.audienceBridge || null, seriesPremise: t.seriesPremise || null})),
@@ -1627,6 +1629,7 @@ export function renderSlimNextEpisodeInput(input) {
     judged.sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt))).slice(0, 6)
       .forEach((o) => out.push(`| ${o.label} | ${day(o.publishedAt)} | ${show(o.views7d, '회')} | ${VERDICT[o.verdict] || o.verdict} | ${cell(o.reason || '')} |`));
   }
+  out.push(...renderDualVerdictComparison(input.episodeLedger));
   out.push('');
   out.push(...renderBaselines(input.baselines, input.variableGroups || []).slice(1));
   if (trafficSources?.items?.length) {
@@ -1662,6 +1665,50 @@ export function renderSlimNextEpisodeInput(input) {
   out.push('## 5. 읽기 전용 참고 보관함 안내', '');
   out.push('- 새 경쟁 허브(`data/youtube/competitor-hub-v2/`), 검증된 시청자 고민(`audience-needs.json`), 이웃 썸네일 사례집 활성 30건 상한(`npm run packaging-cases`), 14일 유효 트렌드 양념(`npm run korean-trends`)은 필요할 때만 대시보드나 명령으로 꺼내 봅니다.');
   return `${out.join('\n').replace(/\n{3,}/g, '\n\n').trim()}\n`;
+}
+
+/**
+ * 정산 기간(12/07~12/14) 동안 두 판정(옛 1.5배 vs 새벽 2축)을 나란히 표로 보여 준다(판정 공식은 바꾸지 않는다, feature-20261206-4).
+ */
+export function renderDualVerdictComparison(episodeLedger, {limit = 12} = {}) {
+  const rows = Array.isArray(episodeLedger?.rows) ? episodeLedger.rows : [];
+  const hasVal = (v) => Boolean(v && typeof v === 'object' && v.label);
+  const pubDate = (r) => r?.published?.date || r?.publishedAt || '';
+  const PLANNING_JUDGED = new Set(['worked', 'neutral', 'failed']);
+  const TWO_AXIS_UNJUDGED = new Set(['record_only', 'pending', 'insufficient']);
+  const judgedRows = rows.filter((r) => hasVal(r?.verdicts?.planning) || hasVal(r?.verdicts?.twoAxis));
+  if (!judgedRows.length) return [];
+  const bothCount = judgedRows.filter((r) => hasVal(r?.verdicts?.planning) && hasVal(r?.verdicts?.twoAxis)).length;
+  const disagreeCount = judgedRows.filter((r) => r?.verdicts?.disagree === true).length;
+  const sorted = [...judgedRows].sort((a, b) => {
+    const da = a?.verdicts?.disagree ? 1 : 0;
+    const db = b?.verdicts?.disagree ? 1 : 0;
+    if (da !== db) return db - da;
+    return String(pubDate(b)).localeCompare(String(pubDate(a)));
+  }).slice(0, limit);
+  const out = [
+    '',
+    '### 두 판정 나란히 보기 (12/07~12/14 정산 비교용 · 판정 기준 유지)',
+    '',
+    `두 판정 모두 있음 ${bothCount}편 · 엇갈림 ${disagreeCount}편 (12/14 정산 뒤 하나로 통합 예정).`,
+    '',
+    '| 편 | 형식 | 공개일 | 7일 조회 | 옛 1.5배 | 새벽 2축 | 비교 |',
+    '|---|---|---|---|---|---|---|',
+  ];
+  for (const r of sorted) {
+    const ep = cell(r.episode || cut(r.title, 20) || r.videoId || '-');
+    const fmt = r.format === 'SHORTS' ? '쇼츠' : r.format === 'LONGFORM' ? '롱폼' : cell(r.format || '-');
+    const hasPlan = hasVal(r?.verdicts?.planning);
+    const hasAxis = hasVal(r?.verdicts?.twoAxis);
+    const planText = hasPlan ? cell(r.verdicts.planning.label) : '기록 없음';
+    const axisText = hasAxis ? cell(r.verdicts.twoAxis.label) : '기록 없음';
+    const bothReal = hasPlan && hasAxis
+      && PLANNING_JUDGED.has(r.verdicts.planning.verdict)
+      && !TWO_AXIS_UNJUDGED.has(r.verdicts.twoAxis.category);
+    const cmp = r?.verdicts?.disagree ? '⚠️ 엇갈림' : (!hasPlan || !hasAxis ? '한쪽만' : (bothReal ? '일치' : '보류·기록만'));
+    out.push(`| ${ep} | ${fmt} | ${day(pubDate(r))} | ${show(r.results?.views7d, '회')} | ${planText} | ${axisText} | ${cmp} |`);
+  }
+  return out;
 }
 
 export function writeNextEpisodeInput(projectDir, now = new Date()) {

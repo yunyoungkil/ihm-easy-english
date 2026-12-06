@@ -1282,9 +1282,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-06T21:37:28+09:00",
+      "evidence": "next-episode-input.mjs renderDualVerdictComparison 추가 및 실데이터 24편(엇갈림 4편) 표 출력·next-episode-input.test.mjs 통과",
       "route": "now",
       "comments": [
         {
@@ -1786,6 +1786,22 @@
       "startedAt": "2026-12-06T21:31:30+09:00",
       "endedAt": "2026-12-06T21:34:26+09:00",
       "actualMin": 3,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
+    },
+    {
+      "id": "time-20261206-30",
+      "task": "정산 기간 두 판정 나란히 보이기(feature-20261206-4)",
+      "estimateMin": [
+        10,
+        25
+      ],
+      "startedAt": "2026-12-06T21:35:43+09:00",
+      "endedAt": "2026-12-06T21:37:28+09:00",
+      "actualMin": 2,
       "memoId": "",
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",

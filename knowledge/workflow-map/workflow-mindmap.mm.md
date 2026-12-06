@@ -5,11 +5,11 @@ markmap:
 ---
 
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
-# 전체 운영 연결 지도 (2026-12-06 21:30 KST)
+# 전체 운영 연결 지도 (2026-12-06 21:37 KST)
 
 ## 🔁 유튜브 영상 루프 (Y1 → Y2 → Y3 → Y3-검수 → Y4 → Y4-검수 → Y5-검수 → Y5 → Y6)
 ### 🧭 시작: 새 편 기획을 시작할 때 · 재료는 매일 새벽 1시 자동 수집
-### ↩️ 되돌림: Y6→Y2 7일 결과·기준선을 다음 편 기획에 반영
+### ↩️ 되돌림: Y6→Y2 7일 결과·기준선을 다음 편 기획에 반영 / Y6→Y3 통한 화면 원리(디자인 서랍)를 다음 편 시트 화면 줄에 반영
 ### 🔗 다른 루프와 연결 (5)
 - 나감: Y5→E1 공개 롱폼 → 복습 글 후보 자동 등록 (영어 블로그 루프)
 - 나감: Y5→C1 공개 롱폼 → 3초 퀴즈 후보 자동 등록 (커뮤니티 루프)
@@ -94,7 +94,7 @@ markmap:
   - 기둥 2 경쟁 허브 (`pillar2-competitor-hub.mjs`)
   - 2축 성과 되먹임·3중 방어 (`outcome-feedback.mjs`)
   - 구글 드라이브 2단 냉장 보관 (`archive-cold-media.mjs`)
-- 끌어오는 데이터 (입력 11 · 출력 15)
+- 끌어오는 데이터 (입력 11 · 출력 16)
   - 입력: 스튜디오 지표(기준선·기획 요약 계산용) (`studio-metrics.json`)
   - 입력: 형식별 기준선(성과 판정·기획 요약용) (`baselines.json`)
   - 입력: 나라별 시청 비율(기획 요약용) (`audience-countries.json`)
@@ -121,10 +121,12 @@ markmap:
   - 출력: 새 기둥 1 · 키워드·롱테일 실측 (`pillar1-keywords.json`)
   - 출력: 새 기둥 2 · 경쟁 허브 대장 (`ledger.json`)
   - 출력: 🙋 디자인 재료 서랍(대표님이 준 영상의 장면·고른 이유·프레임 단위 프롬프트, 그림은 public/reference/design-drawer) (`design-drawer.json`)
-- 참고자료·규칙 (3)
+  - 출력: 디자인 재료 서랍 요약 카탈로그 (`design-drawer-catalog.md`)
+- 참고자료·규칙 (4)
   - 데이터 소비 지도 (`data-consumption-map.md`)
   - 유튜브 운영 지도 (`youtube-operations.md`)
   - 아침 브리핑 지침(조사탭 6단계 릴레이·네이버 자동완성) (`00-autonomous-briefing.md`)
+  - 디자인 재료 서랍 운영 정책 (`design-drawer-policy.md`)
 - 현재 상태: 정상 연결·가동 중
 
 ### 🟢 정상 · Y2 기획·소재 고르기 · 🙋 대표님 승인·선택
@@ -185,7 +187,7 @@ markmap:
 - 누가 움직이나: AI가 비교 시트·대본 초안을 씀
 - 언제 켜짐: 소재 확정 후 제목·썸네일·대본을 잡을 때
 - 승인·자동: 초안 작성 (Y3-검수 통과 후 승인 요청)
-- 루프 위치: 앞 Y2 · 다음 Y3-검수
+- 루프 위치: 앞 Y2, Y6 · 다음 Y3-검수
 - 반영된 논의 결정 (6)
   - [🟢 가동 ✅] ① 대장 슬로건 연결 고리 → Y2·Y3·Y4 자동 표시 — charter.json sloganLinks → Y2·Y3·Y4 자동 표시 + checkCharter 검증
   - [🟢 가동 ✅] ③ 경쟁 허브 3중 방어 (순위 1칸 하락 · 동반 침체 면제 · 60~90일/5배 복구) — 경쟁 허브 3중 방어(2연속 순위 1칸 하락 · 동반 침체 면제 · 60일/5배 복구) 3개 채널 반영 완료
@@ -198,16 +200,19 @@ markmap:
 - 돌아가는 도구 (2)
   - 비교 시트 생성·검사 (`transform-sheet.mjs`)
   - 사례집 조회 (`packaging-cases.mjs`)
-- 끌어오는 데이터 (입력 6 · 출력 1)
+- 끌어오는 데이터 (입력 8 · 출력 1)
   - 입력: 제목·썸네일 사례집 (`packaging-cases.json`)
   - 입력: 새 경쟁 허브 분석본 (`items`)
   - 입력: 트렌드 섞기 재료(허브에서 뺀 예능 클립) (`trend-clips`)
   - 입력: 대표님 고친 말 짝 (`narration-fix-pairs.json`)
   - 입력: 대표님 발음 과외방 (`creator-study`)
   - 입력: 검색 피드 비교 캐시 (`thumb-feed-cache.json`)
+  - 입력: 디자인 재료 서랍 (`design-drawer.json`)
+  - 입력: 디자인 재료 서랍 요약 카탈로그 (`design-drawer-catalog.md`)
   - 출력: 비교 시트 저장소 (`transform-sheets`)
-- 참고자료·규칙 (6)
+- 참고자료·규칙 (7)
   - 비교 시트 지침 (`comparison-sheet-playbook.md`)
+  - 디자인 재료 서랍 운영 정책 (`design-drawer-policy.md`)
   - 대표님 말하기 결 카드 (`creator-voice-card.md`)
   - 6개 채널 설명 도구 (`pedagogy-toolbox-2026-11-26.md`)
   - 대본·나레이션 규칙 (`script-rules.md`)
@@ -267,10 +272,12 @@ markmap:
   - 음성(TTS) 생성 (`generate-aistudio-speech.mjs`)
   - 배경음악 생성 (`generate-aistudio-music.mjs`)
   - 영상 클립 생성 (`generate-aistudio-video.mjs`)
-- 끌어오는 데이터 (입력 1 · 출력 0)
+- 끌어오는 데이터 (입력 2 · 출력 0)
   - 입력: 승인된 비교 시트 (`transform-sheets`)
-- 참고자료·규칙 (7)
+  - 입력: 디자인 재료 서랍 (`design-drawer.json`)
+- 참고자료·규칙 (8)
   - 영상 제작 표준 10단계 (`VIDEO_WORKFLOW.md`)
+  - 디자인 재료 서랍 운영 정책 (`design-drawer-policy.md`)
   - 영상 연출 기준(HyperFrames) (`hyperframes-prompting.md`)
   - 화면 컴포지션 규칙 (`composition-rules.md`)
   - 제작·글자·음성 규칙 (`production-rules.md`)
@@ -368,14 +375,15 @@ markmap:
 - 누가 움직이나: 숫자 수집·7일 판정 기록은 매일 루프가 자동, 정산 기록(REVIEW·실험표)은 AI가 정산 스킬로
 - 언제 켜짐: 영상 공개 후 7일·28일이 지났을 때 (매일 루프·정산 스킬)
 - 승인·자동: 실측 숫자 정산 후 Y2 기획 입력·기준선으로 자동 되먹임
-- 루프 위치: 앞 Y5 · 다음 Y2
+- 루프 위치: 앞 Y5 · 다음 Y2, Y3
 - 매일 새벽 루프가 하는 일 (5)
   - 🟢 유튜브 성과 동기화 · 7일 판정 (sync)
   - 🟢 비교 시트에 결과 기록 (sheetOutcomes)
   - 🟢 형식별 기준선 계산 (baselines)
   - 🟢 성과 2축 되먹임 (outcomeFeedback)
   - ⚪ 성적 장부(넣은 재료·7일 결과·판정) (episodeLedger)
-- 반영된 논의 결정 (10)
+- 반영된 논의 결정 (11)
+  - [🟢 가동 ✅] ① 정산 기간 두 판정 나란히 표(next-episode-input.md) — next-episode-input.md 1절에 두 판정 나란히 표 + 엇갈림 상단 표시
   - [🟢 가동 ✅] ④ 공개 뒤 예측 수정 막기 — 공개된 편 예측(hypothesis) 수정 커밋 차단
   - [🟢 가동 ✅] ⑦ 쇼츠는 형식 칸으로만 — 쇼츠 판정은 형식 칸만, 길이 판정 재발 시험
   - [🟢 가동 ✅] ① 성과 2축 4분류 자동 판정 (최근 90일 최고 ±20% 유동선 × 시청 지속) — 공개 7일 완료 23편 창고 기록 · 12/04 시청 지속 연결 수정 후 진짜 효자 4 · 주제는 먹힘(내용 보완) 1 · 부진 6 · 표본 보류 12
@@ -892,9 +900,10 @@ markmap:
   - 🟠 12/15 이후 반영 대기(메모함): `public/reference/analysis_reference/분석완료/Kallaway_유튜브성장_스토리텔링_연출벤치마킹`
 - 데이터 소비 지도 빈틈
   - 미등록: 없음
-  - 표시만/없음 등급 (2건)
+  - 표시만/없음 등급 (3건)
     - episode-ledger.json(없음)
     - design-drawer.json(없음)
+    - design-drawer-catalog.md(없음)
   - 블로그 미참조 데이터: 없음
 - 장기 미참조 스크립트 (0건)
 

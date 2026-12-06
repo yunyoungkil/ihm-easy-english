@@ -1,5 +1,5 @@
 <!-- 자동 생성: npm run workflow-map (매일 새벽 1시 루프·저장할 때 다시 만듦). 손으로 고치지 않는다. -->
-# 워크플로우 지도 — AI 진입점 (2026-12-06 18:25 KST)
+# 워크플로우 지도 — AI 진입점 (2026-12-06 18:27 KST)
 
 > 읽는 법(토큰 절약): 전체를 읽지 않는다. ① 아래 "지금 고칠 곳"만 읽는다 → ② 그 단계는 `### Y1`처럼 주소로 찾아 그 절만 읽는다 → ③ 루프 전체를 따라갈 때는 `### 루프 · 유튜브 영상 루프`처럼 루프 이름으로 찾는다 → ④ 데이터 문제는 "데이터 대장"에서 파일 이름으로 찾는다.
 > 여기 적힌 경로로 바로 가서 고치고, 다른 문서를 뒤지지 않는다. 고친 뒤 `npm run workflow-map`으로 이 파일을 다시 만들어 확인한다. 정책·규칙은 각 단계의 "정책·규칙"과 "반영된 결정"에 있다.
@@ -39,10 +39,11 @@
   - ㉓ 커뮤니티 · 커뮤니티 자동 게시 안전 가드 — 내부 번호·금지어·글자 수·24시간 만료·중복·빈 후보를 막은 뒤에만 자동 예약한다 [C1, C1_REVIEW, C2] ✅ `scripts/tests/post-publish-pipeline.test.mjs`, `scripts/tests/post-publish-pipeline.test.mjs`, `scripts/tests/post-publish-pipeline.test.mjs` · ⚠️ 일부 빈틈: AI 티 검사(slop-rewrite)는 코드가 아니라 예약 마무리 스킬(publish-wrapup)이 AI에게 시키는 단계다. communityPostBlockReason에는 AI 티 검사가 없어서, 통과 표시(approved: true)를 AI가 달 때 실제로 검사했는지 코드가 확인하지 않는다.
 - 자유 영역(고정 금지): 템플릿 고정 금지 · 비율 고정 금지 · 단어 수 고정 금지 · 기법 메뉴판 고정 금지 · 창작은 금지 규칙 나열 대신 정예 예시 3~5개(말하기 결 카드·사례집)로 자유 초안 · 백지 눈 검수 1회로 AI 티를 뺀다
 
-## 최근 한 일 (PC별 · 48시간 · 82건)
+## 최근 한 일 (PC별 · 48시간 · 83건)
 
 > 어느 PC가 몇 시에 어느 단계에서 무엇을 했는지. 커밋(끝의 "PC: 이름")·조사탭 쌓기 기록·knowledge/activity/<PC>.jsonl에서 모은다. PC 기록 없음 = 이 기능(12/06) 전 커밋.
-- PC별: DESKTOP-UA9AKL2 5 · PC 기록 없음 75 · DESKTOP-GPI3LM1 2
+- PC별: DESKTOP-UA9AKL2 6 · PC 기록 없음 75 · DESKTOP-GPI3LM1 2
+- 12/06 18:25 DESKTOP-UA9AKL2 저장: 대표님이 새로 쓴 아이디어가 AI 시작 안내·지도 요약에 안 뜨던 버그: AI가 아직 답 안 한 대표님 아이디어를 '답 필요'로 띄우고, 시작 안내에 대표님 논의… (7e241af5)
 - 12/06 18:21 DESKTOP-UA9AKL2 대표님 글: 대표님 글 자동 올림: 아이디어 (idea-memo.md) (b348834a)
 - 12/06 18:18 DESKTOP-UA9AKL2 [Y5·C1-검수·C2·S-검수] 저장: PC 맥락 잇기 4·5묶음: 커밋 끝에 PC 이름, 업로드·고정 댓글·20분 분석은 PC별 기록 파일로 남겨 대화 시작 안내 '다른 PC가 한 일'과 지도 '최근… (84376f76)
 - 12/06 18:17 DESKTOP-UA9AKL2 대표님 글: 대표님 글 자동 올림: 아이디어 (idea-memo.md, work-memos.json, discussions.json) (916b64ad)
@@ -62,8 +63,7 @@
 - 12/06 15:16 PC 기록 없음 [S-검수] 저장: PC 맥락 잇기 1·2·6묶음: 받은 뒤·대화 시작 때 지도 다시 그리기, 두 번째 대화도 대시보드 켜기, 브리핑 조사탭 줄·알림판이 지도와 같은 판정, 정산 끝… (8aa54277)
 - 12/06 15:04 PC 기록 없음 저장: 🔄 PC 맥락 잇기 1·2·6묶음 시작 (fb7693a3)
 - 12/06 14:57 PC 기록 없음 저장: 논의 보강: PC 사이 맥락 잇기 6묶음(반영 완료 전 실전 확인·시험 메모 필수) · 대표님 큰 그림(마인드맵=대표님과 AI의 머리) 코멘트 (f23662cb)
-- 12/06 14:33 PC 기록 없음 저장: 논의 올림: PC 사이 작업 맥락 잇기 5묶음(지도 다시 그리기·브리핑이 지도 판정 따르기·대표님 글 바로 올리기·한 일 기록·PC마다 할 일) · 메모 3건 이… (0399b5fd)
-- … 그 밖에 62건
+- … 그 밖에 63건
 
 ## PC별 준비 상태
 
@@ -78,7 +78,8 @@
 ### ⏸️ 대표님 확인 대기 — 대표님께 알린다 (0)
 - 없음
 
-### 🟠 점검·갱신 필요 — AI가 확인한다 (6)
+### 🟠 점검·갱신 필요 — AI가 확인한다 (7)
+- 경쟁 분석 20분마다(Y1) [AI]: 20분 경쟁 분석 마지막 실행(17:25 이 PC)이 자막 막힘으로 0편 — 20:25까지 쉼 · 최근 24시간 1번 중 분석 0편 → 고칠 곳 `scripts/hub-drip.mjs`, `scripts/pillar2-competitor-hub.mjs` · 💬 열쇠 `todo-stale-8bfbdb7493`
 - 안전선 ② 구글·애드센스 계정 보호 [AI]: 검사 코드가 일부만 막음 — 멈춤 해제 보호가 없다: data/blog/tech-paused.json의 paused를 손으로 false로 바꿔도 막는 코드·시험이 없다(문서 약속뿐, blog-operations.md 3절). 멈춤을 켜고(3연속 실패) 멈춘 동안 안 도는 것만 시험이 있다. → 고칠 곳 `knowledge/workflow-map/charter.json` · 💬 열쇠 `todo-stale-c2a4e2177f`
 - 안전선 ④ 성과 숫자 진실성 [AI]: 검사 코드가 일부만 막음 — 제목·썸네일의 길이 표기("30분 듣기" 등)가 실제 영상 길이와 같은지는 코드가 막지 않는다. 업로드 점검은 이 경고를 일부러 끈다(build-upload-package-page.mjs의 ignoreLengthHint, youtube-publisher.mjs가 true로 넘김). → 고칠 곳 `knowledge/workflow-map/charter.json` · 💬 열쇠 `todo-stale-b500359d6b`
 - 안전선 ⑬ 쇼츠 위 훅·아래 정보 띠 [AI]: 검사 코드가 일부만 막음 — 렌더된 화면에서 위 훅이 0.5초 안에 위쪽에 보이는지, 아래 정보 띠가 실제로 그려졌는지, 가로 정중앙 대칭인지는 코드가 재지 않는다. 렌더 관문은 34px 미만 글자와 글자가 전혀 없는 빈 화면만 막고, 시트 단계는 훅·아래 띠에 넣을 글이 적혔는지만 본다. → 고칠 곳 `knowledge/workflow-map/charter.json` · 💬 열쇠 `todo-stale-d9cd34d835`
@@ -113,7 +114,7 @@
 - 🧪 테스트 · 단계 Y1 · ⚡ 바로 처리 · 네이버 자동완성 첫 대화 자동 실행·새벽 분석 대기 처리가 실제로 도는지 (`test-20261205-4`) · 💬4
 - 🧪 테스트 · 단계 Y1 · ⚡ 바로 처리 · 새 조사탭 요청문으로 5일 동안 따옴표 깨짐이 안 나오는지 (`test-20261205-5`) · 💬3
 - 🧪 테스트 · 단계 S-검수 · ⚡ 바로 처리 · 대표님이 메모함에 직접 쓴 아이디어·버그가 다른 PC 브리핑에 뜨는지 (`test-20261206-1`) · 💬1
-- 🧪 테스트 · 단계 Y1 · ⚡ 바로 처리 · 서버 20분마다 3편 경쟁 분석이 실제로 분석까지 되는지 (`test-20261206-2`) · 💬2
+- 🧪 테스트 · 단계 Y1 · ⚡ 바로 처리 · 서버 20분마다 3편 경쟁 분석이 실제로 분석까지 되는지 (`test-20261206-2`) · 💬3
 - 🧪 테스트 · 단계 S-검수 · ⚡ 바로 처리 · 다른 PC에서 대화를 열 때 1·2묶음이 실제로 도는지 (`test-20261206-3`) · 💬1
 - 🧪 테스트 · 단계 Y6 · ⚡ 바로 처리 · 새벽 루프에서 성적 장부가 돌고 EP37부터 7일 결과가 장부 줄에 붙는지 (`test-20261206-4`) · 💬1
 - 🧪 테스트 · 단계 Y1 · ⚡ 바로 처리 · 다른 PC에서도 디자인 서랍 넣기가 도는지 (`test-20261206-6`) · 💬1
@@ -834,7 +835,7 @@
 | 🟢 정상 | 매일 루프 실행 기록(`data/youtube/daily-loop.json`) | 매일 루프가 끝날 때 · 17시간 전 | Y1 | 단계 S_REVIEW / 코드 루프·위생 화재경보기(loop-health.mjs), loop-report.mjs | 운영 — 브리핑의 자동 루프 점검 줄 · 연결 지도의 루프 상태. 아래 공유본과 견줘 더 최근 실행을 쓴다 |
 | 🟢 정상 | 매일 루프 실행 기록 PC 공유본(담당 PC가 올림)(`data/youtube/daily-loop-shared.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 17시간 전 | Y1 | 단계 S_REVIEW / 코드 매일 자동 루프(daily-loop.mjs), loop-report.mjs | 운영 — 실행 기록의 PC 공유본. 루프를 안 돌리는 PC도 지난 새벽 결과(단계별 성공·실패·검사 수)를 본다. 전에는 노트북이 옛 기록으로 "16일째 안 돎"이라 잘못 알렸다 |
 | 🟢 정상 | 새 기둥 1 · 키워드·롱테일 실측(`data/keywords/pillar1-keywords.json`) | 매일 · 3시간 전 | Y1, 매일 루프 기둥 1 키워드 창고 갱신(pillar1) | 단계 Y1, Y2, E1, C1 / 코드 성적 장부 만들기(episode-ledger.mjs), 다음 기획 입력 생성(next-episode-input.mjs), 기둥 2 경쟁 허브(pillar2-competitor-hub.mjs) / 문서 references/07-packaging-check.md | - |
-| 🟢 정상 | 새 기둥 2 · 경쟁 허브 대장(`data/youtube/competitor-hub-v2/ledger.json`) | 매일(14일 넘으면 오래됨) · 방금 | Y1, 매일 루프 기둥 2 경쟁 채널 수집(pillar2Hub) | 단계 Y1, Y2 / 코드 매일 자동 루프(daily-loop.mjs), hub-pending.mjs, 🙋 조사탭 결과 가져오기(대표님 손작업, 아침 하루 1회 · npm run studio-import)(import-studio-research.mjs), 루프·위생 화재경보기(loop-health.mjs) 외 1 / 문서 references/01-topic-and-data.md | - |
+| 🟢 정상 | 새 기둥 2 · 경쟁 허브 대장(`data/youtube/competitor-hub-v2/ledger.json`) | 매일(14일 넘으면 오래됨) · 1시간 전 | Y1, 매일 루프 기둥 2 경쟁 채널 수집(pillar2Hub) | 단계 Y1, Y2 / 코드 매일 자동 루프(daily-loop.mjs), hub-pending.mjs, 🙋 조사탭 결과 가져오기(대표님 손작업, 아침 하루 1회 · npm run studio-import)(import-studio-research.mjs), 루프·위생 화재경보기(loop-health.mjs) 외 1 / 문서 references/01-topic-and-data.md | - |
 | ⚪ 아직 없음(없어도 됨): 아직 만들어지지 않음(없어도 흐름은 돎) / 쓰는 곳을 못 찾음(지도·코드·문서 모두) — 연결하거나 지울지 확인 | 🙋 디자인 재료 서랍(대표님이 준 영상의 장면·고른 이유·프레임 단위 프롬프트, 그림은 public/reference/design-drawer)(`data/youtube/design-drawer.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · - | Y1 | 코드 🙋 디자인 재료 서랍 넣기(대표님이 링크·파일을 줄 때 · npm run drawer -- add/pick/prompt)(design-drawer.mjs) | 없음 — 디자인 재료 서랍(2026-12-06 대표님): 영상마다 장면 목록·대표님이 고른 장면과 이유·프레임 단위 프롬프트(가져올 기법 / 두고 올 것). 받은 영상·그림은 `public/reference/design-drawer/`(git 제외·드 |
 | 🟢 정상: 97일 전부터 비어 있음 — 아직 쓰는지 확인 | 통한 요소 누적(기획 요약용)(`data/youtube/success-patterns.json`) | "통함" 판정이 날 때만 · 97일 전 | Y6, 매일 루프 유튜브 성과 동기화 · 7일 판정(sync) | 단계 Y1 / 코드 루프·위생 화재경보기(loop-health.mjs), 다음 기획 입력 생성(next-episode-input.mjs), 통한 요소 기록(success-patterns.mjs), test-client-syntax.mjs / 문서 knowledge/youtube-operations.md, references/01-topic-and-data.md 외 6 | 기획 입력(자동) — 2026-11-12 기준 0개. 표본이 작아 판정이 대부분 보류라서 생긴 정직한 빈칸이다. 개수가 다음 기획 입력 1절에 나온다 |
 | 🟢 정상 | 채널 영상 목록(`data/youtube/catalog.json`) | 매일 · 3시간 전 | Y5, 매일 루프 유튜브 성과 동기화 · 7일 판정(sync) | 단계 Y1, E1 / 코드 형식별 기준선 계산(baseline.mjs), 소재·단어 중복 검사(check-sameness.mjs), 성적 장부 만들기(episode-ledger.mjs), growth-check.mjs 외 12 / 문서 AGENTS.md, knowledge/index.md 외 6 | 자동 결정 — 공개 7일 성적 판정·2축 되먹임의 원천. 충분히 쓰임 |

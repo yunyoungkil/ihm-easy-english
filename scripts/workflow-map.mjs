@@ -7,6 +7,7 @@
 import {ownerWritesPendingLine, readOwnerWritesPending} from './owner-write-push.mjs';
 import {activitiesByStage, collectActivities, kstShort, renderActivityHtml, renderActivitySummary} from './pc-activity.mjs';
 import {loadPcSetup, readSetupStatuses, renderSetupHtml, renderSetupSummary} from './pc-setup.mjs';
+import {dripHealth, readDripState} from './hub-drip.mjs';
 import {createHash} from 'node:crypto';
 import {existsSync, mkdirSync, readdirSync, readFileSync, statSync, utimesSync, writeFileSync} from 'node:fs';
 import {basename, dirname, join, relative, resolve} from 'node:path';
@@ -1854,6 +1855,8 @@ export async function scanWorkflowState(projectDir, {now = new Date()} = {}) {
   // 최근 한 일(PC별, 2026-12-06 PC 맥락 잇기 ④): 커밋 끝 'PC: 이름'·조사탭 쌓기 기록·knowledge/activity/<PC>.jsonl
   evaluated.activities = collectActivities(projectDir, {sinceIso: new Date(nowDate.getTime() - ACTIVITY_HOURS * 3600 * 1000).toISOString(), stages: WORKFLOW_STAGES}); // allow-literal: 시간 → 밀리초
   evaluated.pcSetupItems = loadPcSetup(projectDir); // PC마다 할 일(⑤)
+  // 20분 경쟁 분석이 실제로 분석하나(2026-12-06): 두 PC 한 일 기록 + 이 PC 상태
+  evaluated.dripHealth = dripHealth({activities: evaluated.activities, state: readDripState(), now: nowDate});
   evaluated.pcSetupStatuses = readSetupStatuses(projectDir);
   return evaluated;
 }
@@ -3117,6 +3120,10 @@ export function buildFixList(state, model = buildDataFlowModel(state)) {
   // 대표님 글이 다른 PC로 안 올라갔으면 맨 위 고장에 띄운다(2026-12-06 대표님: 지도는 대표님과 AI의 머리, 두 PC가 같아야 한다).
   const ownerLine = ownerWritesPendingLine(state.ownerWritesPending);
   if (ownerLine) out.broken.unshift({target: '', where: '대표님 글 올리기', also: [], alsoTargets: [], bucket: 'broken', text: ownerLine, who: 'AI', fix: 'scripts/owner-write-push.mjs', raw: '', cause: 'owner-writes-pending', files: []});
+  if (state.dripHealth) {
+    const item = {target: '', where: '경쟁 분석 20분마다(Y1)', also: [], alsoTargets: [], bucket: state.dripHealth.level, text: state.dripHealth.text, who: 'AI', fix: 'scripts/hub-drip.mjs, scripts/pillar2-competitor-hub.mjs', raw: '', cause: 'hub-drip-zero', files: []};
+    out[state.dripHealth.level === 'broken' ? 'broken' : 'stale'].push(item);
+  }
   // 지도 맨 위 판 대장: 붙은 곳이 사라졌으면 고칠 것, 검사 코드가 없는 안전선은 점검(2026-12-06).
   if (state.charterCheck) {
     for (const pr of state.charterCheck.problems || []) out.broken.push({target: '', where: '지도 맨 위 판(슬로건·안전선 대장)', also: [], alsoTargets: [], bucket: 'broken', text: pr, who: 'AI', fix: CHARTER_REL, raw: '', cause: '', files: []});

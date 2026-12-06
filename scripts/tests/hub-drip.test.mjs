@@ -169,3 +169,22 @@ test('recordDripBlock: 다른 칸은 지키고 blockedUntil만 지금 + 3시간�
     assert.equal(st.lastRunAt, 'x');
   } finally { rmSync(t.root, {recursive: true, force: true}); }
 });
+
+test('20분 경쟁 분석이 하루 3번 넘게 돌고도 0편이면 지도 고장, 마지막이 막힘 0편이면 점검(2026-12-06)', async () => {
+  const {dripHealth} = await import('../hub-drip.mjs');
+  const now = new Date('2026-12-06T18:30:00+09:00');
+  const act = (at, text, pc = 'PC-B') => ({at, pc, kind: '경쟁 분석(20분마다)', text});
+  const blocked = '0편 분석 · 남음 38편 · 자막 막힘으로 3시간 쉼';
+  const three = [act('2026-12-06T13:11:00+09:00', blocked), act('2026-12-06T14:07:00+09:00', blocked, 'PC-A')];
+  const state = {lastRunAt: '2026-12-06T08:25:36Z', blockedUntil: '2026-12-06T11:25:36Z', lastResult: {done: 0, left: 38, blocked: true}};
+  const broken = dripHealth({activities: three, state, now});
+  assert.equal(broken.level, 'broken');
+  assert.match(broken.text, /최근 24시간 3번 돌았는데 0편\(자막 막힘 3번\) — 분석 대기 38편이 안 줄어듦/);
+  // 같은 실행이 한 일 기록과 이 PC 상태에 둘 다 있으면 한 번만 센다
+  assert.equal(dripHealth({activities: [act('2026-12-06T17:25:36+09:00', blocked, 'PC-A')], state, now}).level, 'stale');
+  const stale = dripHealth({activities: [], state, now});
+  assert.match(stale.text, /마지막 실행\(17:25 이 PC\)이 자막 막힘으로 0편 — 20:25까지 쉼/);
+  // 한 번이라도 분석했으면 고장이 아니다
+  assert.equal(dripHealth({activities: [...three, act('2026-12-06T18:00:00+09:00', '3편 분석 · 남음 35편')], state: {}, now}), null);
+  assert.equal(dripHealth({activities: [], state: {}, now}), null);
+});

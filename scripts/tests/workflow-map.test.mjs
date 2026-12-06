@@ -1037,3 +1037,34 @@ test('checkDecisionWiring: 기준일 뒤 반영 결정에 단계 본문 기록�
   const msgs = await findMissingDecisionChecks(mk({}), readText);
   assert.match(msgs[0], /^\[단계 본문 빠짐\]/);
 });
+
+test('D-5·D-7·D-9: AI 진입점 수리 순서·지난 수리 줄·시각 2개·수리 규칙 5개가 연결된다', () => {
+  const charter = JSON.parse(readFileSync(join(projectDir, 'knowledge', 'workflow-map', 'charter.json'), 'utf8'));
+  const readText = (p) => readFileSync(join(projectDir, p), 'utf8');
+  const check = checkCharter(charter, readText);
+  assert.equal(check.repairRules.length, 5);
+  assert.deepEqual(check.problems, [], check.problems.join('\n'));
+
+  const state = evaluateWorkflowState({now: new Date('2026-12-06T03:00:00Z'), existingPaths: allDeclaredPaths()});
+  state.charter = charter;
+  state.charterCheck = check;
+  state.lastRepairAt = '2026-12-06 01:00 KST';
+  state.lastStatusChangeAt = '2026-12-06 18:37 KST';
+  state.repairsByStage = new Map([['Y1', {own: [{stage: 'Y1', statusLabel: '수리 완료', symptom: '임시 폴더 잠김', cause: '예외 미처리', fix: {commits: ['a610ff36']}, verifyDetail: '통과'}], linked: []}]]);
+  state.stageGitHistory = new Map([['Y1', [{hash: 'a610ff36', date: '2026-12-04', subject: '임시 폴더 잠김 수정'}]]]);
+
+  const aiMd = renderAiSummary(state);
+  assert.match(aiMd, /문제 수정 2026-12-06 01:00 KST · 상태 확인 2026-12-06 18:37 KST/);
+  assert.match(aiMd, /> 수리 순서: 빨간불이면 그 단계 지난 수리 근거부터 읽고/);
+  assert.match(aiMd, /- 지난 수리\(수리 완료\): 임시 폴더 잠김 → 예외 미처리 \(같은 원인인지 먼저 확인\)/);
+  assert.match(aiMd, /- 수리 기록 규칙 5개:/);
+
+  const html = renderViewerHtml(state);
+  assert.match(html, /문제 수정 2026-12-06 01:00 KST · 상태 확인 2026-12-06 18:37 KST/);
+  assert.match(html, /수리 기록 규칙 5개/);
+  const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+  for (const m of scripts) {
+    if (/type\s*=\s*["']text\/template["']/i.test(m[1] || '')) continue;
+    if (m[2].trim()) new Function(m[2]);
+  }
+});

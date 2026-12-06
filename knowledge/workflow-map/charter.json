@@ -806,6 +806,91 @@
       }
     }
   ],
+  "repairRules": [
+    {
+      "id": "R01",
+      "n": "①",
+      "name": "수리 근거 4칸 필수",
+      "line": "증상·원인·고친 것(커밋·파일)·정상 확인 4칸이 다 차고 확인되어야 수리 완료다",
+      "source": {
+        "path": "AGENTS.md",
+        "has": "고치고·시험하고·기록하고"
+      },
+      "stages": ["S_REVIEW"],
+      "check": {
+        "deterministic": true,
+        "by": [
+          {"path": "scripts/tests/repair-records.test.mjs", "has": "validateRepairRecords: 빈 칸·없는 단계·없는 저장 번호를 막는다"}
+        ]
+      }
+    },
+    {
+      "id": "R02",
+      "n": "②",
+      "name": "시각 2개 분리",
+      "line": "문제 수정 시각은 수리 완료가 확인될 때만, 상태 확인 시각은 불 색깔이 실제로 바뀔 때만 바뀐다",
+      "source": {
+        "path": "AGENTS.md",
+        "has": "실제 일치 최우선"
+      },
+      "stages": ["S_REVIEW"],
+      "check": {
+        "deterministic": true,
+        "by": [
+          {"path": "scripts/tests/repair-records.test.mjs", "has": "computeMapTimestamps: 문제 수정 시각과 상태 확인 시각을 분리한다"}
+        ]
+      }
+    },
+    {
+      "id": "R03",
+      "n": "③",
+      "name": "원인 단계에 원본·나머지 연결",
+      "line": "원인이 있던 단계 상자에 수리 원본을 두고, 여러 단계에 걸치면 나머지 단계엔 연결만 건다",
+      "source": {
+        "path": "AGENTS.md",
+        "has": "고친 흔적은 고친 자리에 남아"
+      },
+      "stages": ["S_REVIEW"],
+      "check": {
+        "deterministic": true,
+        "by": [
+          {"path": "scripts/tests/repair-records.test.mjs", "has": "repairsByStage: 원인 단계에 원본을, 걸친 단계에 연결을 둔다"}
+        ]
+      }
+    },
+    {
+      "id": "R04",
+      "n": "④",
+      "name": "AI 수리 순서 규칙",
+      "line": "빨간불이면 그 단계 지난 수리 근거부터 읽고, 같은 원인이 두 번째면 자동 검사 승격을 제안한다",
+      "source": {
+        "path": "AGENTS.md",
+        "has": "결정·수리 즉시 반영·흔적 검증"
+      },
+      "stages": ["S_REVIEW"],
+      "check": {
+        "deterministic": false,
+        "why": "같은 원인인지 여부는 기계가 못 가리고 AI·사람이 지난 수리 근거를 읽고 판단한다"
+      }
+    },
+    {
+      "id": "R05",
+      "n": "⑤",
+      "name": "분량 3건·근거 없음 표시",
+      "line": "상자엔 최근 수리 3건만 보이고 나머지는 접으며, 고장→정상인데 수리 기록이 없으면 경고한다",
+      "source": {
+        "path": "AGENTS.md",
+        "has": "결정·수리 즉시 반영·흔적 검증"
+      },
+      "stages": ["S_REVIEW"],
+      "check": {
+        "deterministic": true,
+        "by": [
+          {"path": "scripts/tests/repair-records.test.mjs", "has": "findUnrecordedRecoveries: 고장→정상인데 수리 기록이 없으면 근거 없음을 띄운다"}
+        ]
+      }
+    }
+  ],
   "freeZone": [
     "템플릿 고정 금지",
     "비율 고정 금지",

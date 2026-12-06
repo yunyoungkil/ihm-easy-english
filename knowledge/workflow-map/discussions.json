@@ -1732,7 +1732,7 @@
       },
       {
         "id": "stepD1-charter-repair-rules",
-        "label": "🔄 D-1 · 슬로건 한 마디·원칙 ③은 0-1 새 슬로건·5대 원칙에 들어감(12/06), 수리 기록 규칙 5개는 D-3 수리 기록 파일과 함께"
+        "label": "✅ D-1 · 슬로건 한 마디·원칙 ③·수리 기록 규칙 5개 대장 등재 (12/06 완료)"
       },
       {
         "id": "stepD2-status-history",
@@ -1756,27 +1756,27 @@
       },
       {
         "id": "stepD3-repair-record",
-        "label": "⬜ D-3 · 수리 기록 틀 + 첫 기록 4건 (25분)"
+        "label": "✅ D-3 · 수리 기록 틀(repairs.json) + 첫 기록 4건 + 저장 전 검사 연결 (12/06 완료)"
       },
       {
         "id": "stepD4-auto-verify",
-        "label": "⬜ D-4 · 정상 확인 자동 판정 (25분)"
+        "label": "✅ D-4 · 정상 확인 자동 판정(새벽 루프·시험·사람 확인) (12/06 완료)"
       },
       {
         "id": "stepD5-stage-repair-view",
-        "label": "⬜ D-5 · 단계 상자 수리 이력 + AI 진입점 한 줄 (30분)"
+        "label": "✅ D-5 · 단계 상자 수리 이력 + AI 진입점 한 줄 (12/06 완료)"
       },
       {
         "id": "stepD6-git-history-link",
-        "label": "⬜ D-6 · 지난 저장 기록 자동 연결 (25분)"
+        "label": "✅ D-6 · 지난 저장 기록 최근 5건 자동 연결 (12/06 완료)"
       },
       {
         "id": "stepD7-two-timestamps",
-        "label": "⬜ D-7 · 시각 2개로 나누기: 문제 수정·상태 확인 (25분)"
+        "label": "✅ D-7 · 시각 2개로 나누기: 문제 수정 시각·상태 확인 시각 (12/06 완료)"
       },
       {
         "id": "stepD8-no-evidence-flag",
-        "label": "⬜ D-8 · 근거 없음 표시 (20분)"
+        "label": "✅ D-8 · 고장→정상인데 수리 기록 없으면 근거 없음 표시 (12/06 완료)"
       },
       {
         "id": "step3-1-youtube-front",
@@ -1808,7 +1808,7 @@
       },
       {
         "id": "stepD9-ai-order-close",
-        "label": "⬜ D-9 · AI 순서 규칙 연결·안건 D 마감, 4-1과 함께 (15분)"
+        "label": "✅ D-9 · AI 수리 순서 규칙 연결 및 안건 D 마감 (12/06 완료)"
       },
       {
         "id": "step4-2-top-board-ui",
@@ -1995,6 +1995,11 @@
       {
         "itemId": "step2-stage-body-expect",
         "stageId": "S_REVIEW"
+      },
+      {
+        "itemId": "stepD-repair-records-and-history",
+        "stageId": "S_REVIEW",
+        "targetLabel": "안건 D 수리 근거 기록·자동 판정·이력"
       }
     ],
     "appliedItems": {
@@ -2108,6 +2113,58 @@
         "verify": {
           "evidence": "12/06 실제 결정 기록 전체로 돌려 빠짐 0건(기준일 12/07 전이라 기존 결정은 안 막힘), 1-1 결정에 stageBody를 적어 실제 S-검수 본문에서 확인됨(단계 본문 ✅ 1건). 시험 2개 추가(41 통과)."
         }
+      },
+      "stepD-repair-records-and-history": {
+        "state": "active",
+        "note": "안건 D(D-1·D-3~D-9): 수리 근거 기록(repairs.json)·자동 판정·단계별 최근 수정 5건·시각 2개 분리·근거 없음 표시·AI 수리 순서 규칙 연결",
+        "wiredIn": [
+          {
+            "path": "scripts/repair-records.mjs",
+            "has": "export function evaluateRepairRecords"
+          },
+          {
+            "path": "knowledge/workflow-map/repairs.json",
+            "has": "rep-20261204-hub-tmp-lock"
+          },
+          {
+            "path": "scripts/commit-guard.mjs",
+            "has": "findRepairRecordProblems"
+          },
+          {
+            "path": "knowledge/workflow-map/charter.json",
+            "has": "repairRules"
+          },
+          {
+            "path": "scripts/workflow-map.mjs",
+            "has": "수리 순서: 빨간불이면 그 단계 지난 수리 근거부터"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/repair-records.test.mjs",
+              "has": "validateRepairRecords: 빈 칸·없는 단계·없는 저장 번호를 막는다(D-3)"
+            },
+            {
+              "path": "scripts/tests/repair-records.test.mjs",
+              "has": "evaluateRepairRecords: 성공·실패·실행 전·시험·사람 확인을 자동 판정한다(D-4)"
+            },
+            {
+              "path": "scripts/tests/workflow-map.test.mjs",
+              "has": "D-5·D-7·D-9: AI 진입점 수리 순서·지난 수리 줄·시각 2개·수리 규칙 5개가 연결된다"
+            }
+          ]
+        },
+        "verify": {
+          "evidence": "12/06 repair-records.test.mjs + workflow-map.test.mjs + workflow-charter.test.mjs 51/51 통과, 실제 repairs.json 4건 자동 판정(모두 수리 완료) 및 ai-summary/viewer 생성 확인"
+        },
+        "stageBody": [
+          {
+            "stage": "S_REVIEW",
+            "has": "scripts/repair-records.mjs"
+          }
+        ]
       }
     }
   },

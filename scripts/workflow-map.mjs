@@ -8,6 +8,12 @@ import {ownerWritesPendingLine, readOwnerWritesPending} from './owner-write-push
 import {activitiesByStage, collectActivities, kstShort, renderActivityHtml, renderActivitySummary} from './pc-activity.mjs';
 import {loadPcSetup, readSetupStatuses, renderSetupHtml, renderSetupSummary} from './pc-setup.mjs';
 import {dripHealth, readDripState} from './hub-drip.mjs';
+import {
+  REPAIRS_REL, collectStageGitHistory, computeMapTimestamps, evaluateRepairRecords,
+  findUnrecordedRecoveries, loadRepairRecords, repairsByStage, validateRepairRecords,
+} from './repair-records.mjs';
+import {STAGE_HISTORY_REL, readStageHistory} from './stage-history.mjs';
+import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {existsSync, mkdirSync, readdirSync, readFileSync, statSync, utimesSync, writeFileSync} from 'node:fs';
 import {basename, dirname, join, relative, resolve} from 'node:path';
@@ -793,6 +799,8 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/safe-pull.mjs', label: '안전하게 받기(npm run pull)'},
       {path: 'scripts/loop-report.mjs', label: '새벽 루프 결과 PC 공유본'},
       {path: 'scripts/growth-rules.mjs', label: '성장 규칙·시작 안내 문구'},
+      {path: 'scripts/repair-records.mjs', label: '수리 근거 기록·자동 판정'},
+      {path: 'scripts/stage-history.mjs', label: '단계 불 색깔 이력(30회)'},
     ],
     checks: [
       '공통 규칙 문서 190줄·22KB·실수 정원 10개 상한(AGENTS.md)',
@@ -1194,7 +1202,23 @@ export function checkCharter(charter, readText) {
     if (sl.source) hasText(sl.source, `슬로건 연결 고리 ${label} 원본`);
     return sl;
   });
-  return {ok: problems.length === 0, problems, gaps, counts, lines, sloganLinks};
+  const repairRules = (Array.isArray(charter.repairRules) ? charter.repairRules : []).map((rr, i) => {
+    const name = `${rr.n || ''} ${rr.name || rr.id || `#${i + 1}`}`.trim();
+    if (rr.source) hasText(rr.source, `수리 규칙 ${name} 원본`);
+    const stages = Array.isArray(rr.stages) ? rr.stages : [];
+    if (!stages.length) problems.push(`수리 규칙 ${name}: 지키는 단계가 비어 있음`);
+    for (const st of stages) if (!VALID_STAGE_IDS.has(st)) problems.push(`수리 규칙 ${name}: 없는 단계 ${st}`);
+    const c = rr.check || {};
+    const by = Array.isArray(c.by) ? c.by : [];
+    if (c.deterministic === false) {
+      if (!String(c.why || '').trim()) problems.push(`수리 규칙 ${name}: 사람 판단이면 이유(why)를 적는다`);
+    } else if (!by.length) {
+      problems.push(`수리 규칙 ${name}: 검사 코드 위치(by)가 비어 있음`);
+    }
+    by.forEach((b) => hasText(b, `수리 규칙 ${name} 검사 코드`));
+    return rr;
+  });
+  return {ok: problems.length === 0, problems, gaps, counts, lines, sloganLinks, repairRules};
 }
 
 /** 단계별로 그 단계에 붙은 슬로건 연결 고리. */
@@ -1997,6 +2021,41 @@ export async function scanWorkflowState(projectDir, {now = new Date()} = {}) {
   // 20분 경쟁 분석이 실제로 분석하나(2026-12-06): 두 PC 한 일 기록 + 이 PC 상태
   evaluated.dripHealth = dripHealth({activities: evaluated.activities, state: readDripState(), now: nowDate});
   evaluated.pcSetupStatuses = readSetupStatuses(projectDir);
+
+  // 안건 D(D-3~D-8): 수리 근거 기록·자동 판정·최근 수정 5건·시각 2개 분리·근거 없음 감지
+  const stageHistory = readStageHistory(projectDir);
+  const repairsDoc = loadRepairRecords(projectDir);
+  const gitCommitExists = (hash) => {
+    try {
+      execFileSync('git', ['cat-file', '-e', `${hash}^{commit}`], {cwd: projectDir, stdio: 'ignore'});
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  const gitCommitDateIso = (hash) => {
+    try {
+      return execFileSync('git', ['show', '-s', '--format=%cI', hash], {cwd: projectDir, encoding: 'utf8'}).trim();
+    } catch {
+      return '';
+    }
+  };
+  evaluated.repairProblems = validateRepairRecords(repairsDoc, {validStageIds: VALID_STAGE_IDS, commitExists: gitCommitExists});
+  evaluated.evaluatedRepairs = evaluateRepairRecords(repairsDoc, {
+    dailyLoop,
+    getCommitDateIso: gitCommitDateIso,
+    readText: (p) => readTextSafe(join(projectDir, p)),
+  });
+  evaluated.repairsByStage = repairsByStage(evaluated.evaluatedRepairs);
+  evaluated.stageGitHistory = collectStageGitHistory(projectDir, WORKFLOW_STAGES, {limit: 5});
+  const ts = computeMapTimestamps({
+    evaluatedRepairs: evaluated.evaluatedRepairs,
+    stageHistory,
+    formatStamp: (iso) => toKstStamp(new Date(iso)),
+  });
+  evaluated.lastRepairAt = ts.lastRepairAt;
+  evaluated.lastStatusChangeAt = ts.lastStatusChangeAt;
+  evaluated.unrecordedRecoveries = findUnrecordedRecoveries({stageHistory, evaluatedRepairs: evaluated.evaluatedRepairs});
   return evaluated;
 }
 
@@ -2555,6 +2614,15 @@ export function renderCharterSummary(charter, check) {
     out.push('- 슬로건 연결 고리:');
     for (const sl of charter.sloganLinks) out.push(`  - ${sl.line} [${(sl.stages || []).join(', ')}]`);
   }
+  if (check?.repairRules?.length) {
+    out.push(`- 수리 기록 규칙 ${check.repairRules.length}개:`);
+    for (const rr of check.repairRules) {
+      const how = rr.check?.deterministic === false
+        ? `👤 사람 판단: ${rr.check.why}`
+        : `✅ ${(rr.check?.by || []).map((b) => `\`${b.path}\``).join(', ')}`;
+      out.push(`  - ${rr.n || ''} ${rr.name} — ${rr.line} [${(rr.stages || []).join(', ')}] ${how}`);
+    }
+  }
   out.push('');
   return out;
 }
@@ -2577,9 +2645,10 @@ export function renderAiSummary(state) {
   const c = state.counts;
   const lines = [
     '<!-- 자동 생성: npm run workflow-map (매일 새벽 1시 루프·저장할 때 다시 만듦). 손으로 고치지 않는다. -->',
-    `# 워크플로우 지도 — AI 진입점 (${state.generatedAt})`,
+    `# 워크플로우 지도 — AI 진입점 (문제 수정 ${state.lastRepairAt || state.generatedAt} · 상태 확인 ${state.lastStatusChangeAt || state.generatedAt})`,
     '',
     '> 읽는 법(토큰 절약): 전체를 읽지 않는다. ① 아래 "지금 고칠 곳"만 읽는다 → ② 그 단계는 `### Y1`처럼 주소로 찾아 그 절만 읽는다 → ③ 루프 전체를 따라갈 때는 `### 루프 · 유튜브 영상 루프`처럼 루프 이름으로 찾는다 → ④ 데이터 문제는 "데이터 대장"에서 파일 이름으로 찾는다.',
+    '> 수리 순서: 빨간불이면 그 단계 지난 수리 근거부터 읽고 → 같은 원인인지 확인한 뒤 고친다 → 같은 원인이 두 번째면 자동 검사로 올릴지 대표님께 제안한다.',
     '> 여기 적힌 경로로 바로 가서 고치고, 다른 문서를 뒤지지 않는다. 고친 뒤 `npm run workflow-map`으로 이 파일을 다시 만들어 확인한다. 정책·규칙은 각 단계의 "정책·규칙"과 "반영된 결정"에 있다.',
     `> 작업 단계 ${c.stagesTotal}개: 정상 ${c.stagesOk} · 점검 필요 ${c.stagesStale} · 대표님 확인 대기 ${c.stagesWaiting ?? 0} · 고장 ${c.stagesBroken} / 데이터 파일 ${model.counts.files}개 / 매일 루프 ${model.counts.loopSteps}단계(마지막 실행 ${model.loop.ageText || '기록 없음'}, 실패 ${model.counts.loopFailed})`,
     `> 결정 반영 확인: 확인됨 ${state.decisionWiring?.verified ?? 0} · ❌ 빠짐 ${state.decisionWiring?.missing?.length ?? 0} · 반영 위치 미기록 ${state.decisionWiring?.unverified?.length ?? 0} (결정마다 discussions.json appliedItems.wiredIn = [{path, has}]에 붙은 곳을 적으면 지도가 매번 확인한다)`,
@@ -2704,6 +2773,10 @@ export function renderAiSummary(state) {
     if (slinks.length) lines.push(`- 슬로건 연결 고리: ${slinks.map((x) => x.line).join(' / ')}`);
     const acts = actByStage.get(s.id) || [];
     if (acts.length) lines.push(`- 최근 한 일(${ACTIVITY_HOURS}시간 ${acts.length}건): ${acts.slice(0, 2).map((a) => `${kstShort(a.at)} ${a.pc || 'PC 기록 없음'} ${a.kind}: ${a.text}`).join(' / ')}`); // allow-literal: 단계마다 2줄
+    if (s.unrecordedRecovery) lines.push(`- ⚠️ 근거 없음: ${s.unrecordedRecovery.text}`);
+    const latestRep = (s.repairs?.own || [])[0];
+    if (latestRep) lines.push(`- 지난 수리(${latestRep.statusLabel}): ${latestRep.symptom} → ${latestRep.cause} (같은 원인인지 먼저 확인)`);
+    else if ((s.repairs?.linked || []).length) lines.push(`- 지난 수리(연결): ${s.repairs.linked[0].stage} 단계 수리와 연결 (${s.repairs.linked[0].symptom})`);
     if (s.checks.length) lines.push(`- 점검 항목: ${s.checks.join(' / ')}`);
     // 반영된 결정은 논의별로 묶어 제목을 한 번만 쓴다(토큰 절약)
     const noteGroups = new Map();
@@ -3133,6 +3206,9 @@ export function buildDataFlowModel(state) {
       memoCounts: memoByStage[s.id] || null,
       memoText: memoBadgeText(memoByStage[s.id]),
       sloganLinks: sloganByStage.get(s.id) || [],
+      repairs: state.repairsByStage?.get?.(s.id) || {own: [], linked: []},
+      recentCommits: state.stageGitHistory?.get?.(s.id) || [],
+      unrecordedRecovery: (state.unrecordedRecoveries || []).find((u) => u.stageId === s.id) || null,
     };
   });
 
@@ -3283,6 +3359,12 @@ export function buildFixList(state, model = buildDataFlowModel(state)) {
   if (state.charterCheck) {
     for (const pr of state.charterCheck.problems || []) out.broken.push({target: '', where: '지도 맨 위 판(슬로건·안전선 대장)', also: [], alsoTargets: [], bucket: 'broken', text: pr, who: 'AI', fix: CHARTER_REL, raw: '', cause: '', files: []});
     for (const g of state.charterCheck.gaps || []) out.stale.push({target: '', where: `안전선 ${g.line.n || ''} ${g.line.name || ''}`.trim(), also: [], alsoTargets: [], bucket: 'stale', text: g.text, who: 'AI', fix: CHARTER_REL, raw: '', cause: '', files: []});
+  }
+  for (const rp of state.repairProblems || []) {
+    out.broken.push({target: '', where: '수리 근거 기록', also: [], alsoTargets: [], bucket: 'broken', text: rp, who: 'AI', fix: REPAIRS_REL, raw: '', cause: 'repair-invalid', files: []});
+  }
+  for (const u of state.unrecordedRecoveries || []) {
+    out.stale.push({target: `S_${u.stageId}`, where: `근거 없음 · ${u.stageId}`, also: [], alsoTargets: [], bucket: 'stale', text: u.text, who: 'AI', fix: REPAIRS_REL, raw: '', cause: 'unrecorded-recovery', files: []});
   }
   const cleanupWho = 'AI 초안 → 대표님 확인';
   for (const f of model.files) {
@@ -3665,6 +3747,7 @@ export function renderCharterBoardHtml(charter, check) {
     + `<table><tr><th>번호</th><th>갈래</th><th>안전선</th><th>지키는 단계</th><th>어떻게 지키나</th></tr>${rows}</table>`
     + (charter.freeZone?.length ? `<div class="cb-slogan"><b>자유 영역(고정 금지)</b> ${charter.freeZone.map(e).join(' · ')}</div>` : '')
     + (charter.sloganLinks?.length ? `<div class="cb-slogan"><b>슬로건 연결 고리</b> ${charter.sloganLinks.map((sl) => `${e(sl.line)} [${e((sl.stages || []).join(' · '))}] ${(sl.refs || []).map(fileBtn).join('')}`).join(' / ')}</div>` : '')
+    + (check?.repairRules?.length ? `<div class="cb-slogan"><b>수리 기록 규칙 5개</b> ${check.repairRules.map((rr) => `${e(rr.n)} ${e(rr.name)}(${rr.check?.deterministic === false ? '👤' : '✅'})`).join(' · ')}</div>` : '')
     + '</div></details>';
 }
 
@@ -3719,6 +3802,9 @@ export function renderViewerHtml(state) {
         items: state.stageStates.get(s.id)?.items || [],
         memoText: memoBadgeText(workMemoByStage[s.id]),
         sloganLinks: sloganByStage.get(s.id) || [],
+        repairs: state.repairsByStage?.get?.(s.id) || {own: [], linked: []},
+        recentCommits: state.stageGitHistory?.get?.(s.id) || [],
+        unrecordedRecovery: (state.unrecordedRecoveries || []).find((u) => u.stageId === s.id) || null,
       };
     }),
     refs: [...state.connectedRefs, ...state.pendingRefs, ...state.disconnectedRefs],
@@ -4039,7 +4125,7 @@ ${mm}
     </div>
     <div class="controls">
       <a class="badge" id="back-to-dashboard" href="/" style="font-weight:800;text-decoration:none;">📊 대시보드로</a>
-      <span class="badge">갱신 ${state.generatedAt} · 작업 단계 ${state.counts.stagesTotal}개 · 데이터 파일 ${dfModel.counts.files}개 · 매일 루프 ${dfModel.counts.loopSteps}단계</span>
+      <span class="badge">문제 수정 ${state.lastRepairAt || state.generatedAt} · 상태 확인 ${state.lastStatusChangeAt || state.generatedAt} · 작업 단계 ${state.counts.stagesTotal}개 · 데이터 파일 ${dfModel.counts.files}개 · 매일 루프 ${dfModel.counts.loopSteps}단계</span>
       <span class="badge">그림: 휠=확대·축소 · 끌기=이동 · 두 번 누르기=처음 보기로</span>
     </div>
     ${renderCharterBoardHtml(state.charter, state.charterCheck)}
@@ -5066,7 +5152,7 @@ ${mindmapBody}
           const cardMoreHtml = detailCount
             ? '<details class="ui-more"><summary>자세히 보기 (점검·도구·결정 ' + detailCount + '개)</summary>' + checksHtml + '<div class="chips" style="margin-top:4px;">' + chipHtml + '</div>' + notesHtml + '</details>'
             : '';
-          return '<div class="card ' + cls + '"><div class="card-head" data-df-open="S_' + esc(s.id) + '" title="눌러서 자세히 보기"><span>' + esc(s.code + ' ' + s.title) + '</span><span>' + badge + (s.memoText ? '<span class="memo-badge" title="열린 메모(버그·기능·테스트)">' + esc(s.memoText) + '</span>' : '') + '</span></div>'
+          return '<div class="card ' + cls + '"><div class="card-head" data-df-open="S_' + esc(s.id) + '" title="눌러서 자세히 보기"><span>' + esc(s.code + ' ' + s.title) + '</span><span>' + badge + (s.unrecordedRecovery ? '<span class="memo-badge" title="고장→정상 전환 수리 기록 없음">⚠️ 근거 없음</span>' : '') + (s.memoText ? '<span class="memo-badge" title="열린 메모(버그·기능·테스트)">' + esc(s.memoText) + '</span>' : '') + '</span></div>'
             + issuesHtml
             + '<div class="card-meta"><b>누가:</b> ' + mk.icon + ' ' + esc((s.mode || {}).text || mk.label) + '<br/><b>승인:</b> ' + esc(easyUiText(s.approval)) + '</div>'
             + sloganHtml + cardMoreHtml + '</div>';
@@ -5429,6 +5515,20 @@ ${mindmapBody}
             + '<div style="margin-top:4px;"><b>언제:</b> ' + esc(easyUiText(it.when)) + ' · <b>승인:</b> ' + esc(easyUiText(it.approval)) + '</div>'
             + (it.sloganLinks && it.sloganLinks.length ? '<div style="margin-top:4px;">🧭 ' + it.sloganLinks.map((x) => formatReadableLineHtml(x.line)).join('<br>') + '</div>' : '')
             + '</div>';
+          if (it.unrecordedRecovery) {
+            html += sec('⚠️ 근거 없음') + '<div class="ui-summary-card">' + esc(it.unrecordedRecovery.text) + '</div>';
+          }
+          const repOwn = (it.repairs && it.repairs.own) || [];
+          const repLinked = (it.repairs && it.repairs.linked) || [];
+          if (repOwn.length || repLinked.length) {
+            const renderRepItem = (r) => '<div><b>[' + esc(r.statusLabel || r.status) + ']</b> ' + esc(r.symptom) + '<div class="df-sub">원인: ' + esc(r.cause) + ' · 고친 것: ' + esc((r.fix && r.fix.commits || []).join(', ')) + ' · 확인: ' + esc(r.verifyDetail || '') + '</div></div>';
+            const top3 = repOwn.slice(0, 3);
+            const rest = repOwn.slice(3);
+            let repHtml = top3.length ? list(top3.map(renderRepItem)) : '';
+            if (rest.length) repHtml += '<details class="ui-more"><summary>이전 수리 ' + rest.length + '건 더 보기</summary>' + list(rest.map(renderRepItem)) + '</details>';
+            if (repLinked.length) repHtml += list(repLinked.map((r) => '🔗 ' + stageLink(r.stage) + ' 단계 수리와 연결 — ' + esc(r.symptom)));
+            html += sec('최근 수리') + repHtml;
+          }
           if (it.items.length) {
             html += sec('지금 문제와 할 일') + list(it.items.map((x) => (SST[x.status] || {}).icon + ' ' + rolePillHtml(x.who || 'AI') + ' ' + formatReadableLineHtml(x.text)
               + (x.fix ? '<div class="df-sub">고칠 곳: ' + fixLinks(x.fix) + '</div>' : '')
@@ -5458,6 +5558,9 @@ ${mindmapBody}
           moreHtml += sec('점검 항목') + list(it.checks.map((c) => formatReadableLineHtml(c)));
           if (it.notes.length) moreHtml += sec('반영된 결정') + list(it.notes.map((n) => formatReadableLineHtml(n.label) + (n.note ? '<div class="df-sub">' + formatReadableLineHtml(n.note) + '</div>' : '') + (n.wiringText ? '<div class="df-sub">연결된 위치: ' + esc(n.wiringText) + '</div>' : '') + '<div class="df-sub">논의: ' + esc(n.discussionTitle || '') + '</div>'));
           if (it.skills.length) moreHtml += sec('붙는 스킬') + list(it.skills.map((r) => openLink(r.path, r.label)));
+          if (it.recentCommits && it.recentCommits.length) {
+            moreHtml += sec('최근 수정 (코드 저장 기록)') + list(it.recentCommits.map((c) => '<small>' + esc(c.date) + ' (' + esc(c.hash) + ')</small> ' + esc(c.subject)));
+          }
           moreHtml += sec('돌아가는 도구') + list(it.scripts.map((r) => openLink(r.path, r.label) + ' <small>(' + esc(r.short || '') + ')</small>'));
           moreHtml += sec('관련 논의') + discList(it.related);
           html += '<details class="ui-more"><summary>자세히 보기 (데이터·규칙·도구·결정)</summary><div style="margin-top:6px;">' + moreHtml + '</div></details>';

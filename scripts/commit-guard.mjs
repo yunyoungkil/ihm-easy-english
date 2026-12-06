@@ -304,6 +304,26 @@ export function findMissingDiscussionPlans(staged, before = []) {
   return problems;
 }
 
+/**
+ * 수리 기록(D-3)을 저장하기 전에 빈 칸·없는 단계·없는 저장 번호가 있는지 확인한다.
+ */
+export async function findRepairRecordProblems(repairsDoc, {commitExists} = {}) {
+  if (!repairsDoc) return ['[수리 기록 오류] knowledge/workflow-map/repairs.json을 JSON으로 읽을 수 없음'];
+  const {WORKFLOW_STAGES} = await import('./workflow-map.mjs');
+  const {validateRepairRecords} = await import('./repair-records.mjs');
+  const validStageIds = new Set(WORKFLOW_STAGES.map((s) => s.id));
+  const checkCommit = commitExists || ((hash) => {
+    try {
+      git(['cat-file', '-e', `${hash}^{commit}`]);
+      return true;
+    } catch {
+      return false;
+    }
+  });
+  return validateRepairRecords(repairsDoc, {validStageIds, commitExists: checkCommit})
+    .map((p) => `[수리 기록 누락] ${p}`);
+}
+
 async function preCommit() {
   // 지운 파일·이름 바꾼 파일까지 넣은 목록으로 판단한다(2026-11-27 재검수, preCommitPlan 설명).
   const plan = preCommitPlan(stagedChanges());
@@ -346,6 +366,12 @@ async function preCommit() {
     const readText = (rel) => { try { return readFileSync(join(projectDir, rel), 'utf8'); } catch { return ''; } };
     problems.push(...await findMissingDecisionChecks(staged, readText));
     problems.push(...findMissingDiscussionPlans(staged, before));
+  }
+
+  // 수리 기록(D-3): 빈 칸·없는 단계·없는 저장 번호가 있으면 저장을 막는다.
+  if (listStaged('ACMR').includes('knowledge/workflow-map/repairs.json')) {
+    const stagedRepairs = readJsonAt(':knowledge/workflow-map/repairs.json');
+    problems.push(...await findRepairRecordProblems(stagedRepairs));
   }
 
   if (plan.governance) {

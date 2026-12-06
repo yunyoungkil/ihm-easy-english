@@ -1,10 +1,10 @@
 {
-  "collectedAt": "2026-12-04T01:50:01.114Z",
+  "collectedAt": "2026-12-06T17:00:00.747Z",
   "site": "sc-domain:d40m.com",
   "host": "tech.d40m.com",
   "range": {
-    "startDate": "2026-11-07",
-    "endDate": "2026-12-04"
+    "startDate": "2026-11-10",
+    "endDate": "2026-12-07"
   },
   "totals": {
     "clicks": 0,
@@ -80,6 +80,19 @@
       "url": "https://tech.d40m.com/2026/11/iphone-apple-pay-transit-not-working.html",
       "topicId": "iphone-apple-pay-transit-not-working",
       "cluster": "휴대폰 결제·교통카드·액세서리",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "index": {
+        "verdict": "PASS",
+        "coverageState": "제출되고 색인이 생성되었습니다.",
+        "lastCrawlTime": "2026-12-04T11:32:55Z"
+      }
+    },
+    {
+      "url": "https://tech.d40m.com/2026/12/lg-membership-points-use-and-convert.html",
+      "topicId": "lg-membership-points-use-and-convert",
+      "cluster": "큰 가전 설치 전 확인",
       "clicks": 0,
       "impressions": 0,
       "position": null,

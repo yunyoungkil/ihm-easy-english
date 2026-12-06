@@ -298,5 +298,21 @@
     "publishDate": "2026-12-07",
     "liveVerified": false,
     "host": "DESKTOP-UA9AKL2"
+  },
+  {
+    "date": "2026-12-07",
+    "startedAt": "2026-12-06T17:00:00.747Z",
+    "outcome": "image-deferred",
+    "topicId": "power-bank-in-flight-rules-wh-check",
+    "reasons": [
+      "그림 올리기 실패(find/draft-timeout)"
+    ],
+    "readerReview": {
+      "verdict": "revise",
+      "summary": "제목·첫 그림·첫 문단은 '몇 개까지?'라는 한 장면으로 잘 이어지고 답도 첫 문장에 나오지만, 30,000mAh급 사용자가 가장 궁금한 100~160Wh 구간의 지금 규정이 흐릿하고, 미사용 안내가 본문 한가운데에서 흐름을 끊으며, 글이 FAQ로 끝나 다음 행동이 약하다.",
+      "issueCount": 3,
+      "revised": true
+    },
+    "host": "DESKTOP-UA9AKL2"
   }
 ]

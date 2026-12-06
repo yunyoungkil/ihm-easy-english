@@ -1,0 +1,135 @@
+{
+  "topicId": "power-bank-in-flight-rules-wh-check",
+  "title": "보조배터리 기내반입, 5개에서 2개로 줄고 기내 충전 금지",
+  "labels": [
+    "보조배터리",
+    "항공 여행",
+    "기내 반입"
+  ],
+  "notUsedNote": "이 글은 특정 제품을 사용한 경험 없이, 국토교통부·한국공항공사 안내와 여행객들이 자주 묻는 내용을 바탕으로 정리했습니다.",
+  "description": "보조배터리는 1인 2개·개당 160Wh 이하만 기내 반입되고 위탁은 안 됩니다.",
+  "bodyHtml": "<p>공항 가기 전에 보조배터리를 몇 개까지 챙겨도 되는지 헷갈린다면, 지금 기준은 1인 2개, 개당 160Wh 이하입니다.</p><p>보조배터리 기내반입 규정은 2026년 4월 20일부터 이렇게 바뀌었고, 비행 중에는 충전도 사용도 할 수 없습니다. 예전 글에 남아 있는 '100Wh 이하 5개'는 이제 맞지 않아요.</p><h2>4월 20일부터 바뀐 기준</h2><p>보조배터리는 1인당 최대 2개, 개당 160Wh(약 4만 3000mAh) 이하까지만 들고 탈 수 있습니다.</p><p>그전에는 국내 기준으로 100Wh 이하를 1인 5개까지 허용했습니다. 100Wh를 넘는 제품은 그동안 항공사 승인이 있어야 2개까지 가져갈 수 있었습니다.</p><p>국제민간항공기구(ICAO) 지침에 반입 수량과 충전·사용 금지 규정이 새로 생기면서 숫자가 줄었습니다.</p><table><thead><tr><th>구분</th><th>2026년 4월 19일까지</th><th>2026년 4월 20일부터</th></tr></thead><tbody><tr><td>100Wh 이하</td><td>1인 5개(6개부터 항공사 승인)</td><td>160Wh 이하 제품 합쳐 1인 2개</td></tr><tr><td>100Wh 초과 160Wh 이하</td><td>항공사 승인 시 2개</td><td>1인 2개 안에 포함, 항공사 승인 여부는 예약 항공사에 확인</td></tr><tr><td>160Wh 초과</td><td>반입 불가</td><td>반입 불가</td></tr><tr><td>부치는 짐(위탁)</td><td>불가</td><td>불가</td></tr><tr><td>기내 충전·사용</td><td>선반 보관 금지</td><td>충전·사용 모두 금지</td></tr></tbody></table><p>※ 2026년 4월 국토교통부 발표(정책브리핑·언론 보도) 기준</p><p>지금은 100Wh를 넘고 160Wh 이하인 제품도 1인 2개 안에 들어갑니다. 다만 항공사가 따로 승인 절차를 두는지는 항공사마다 다를 수 있어, 이런 제품을 가져간다면 예약한 항공사에 미리 확인합니다.</p><h2>비행기 안에서 못 하는 것</h2><p>기내에서는 보조배터리로 휴대폰을 충전하는 것도, 보조배터리 자체를 충전하는 것도 안 됩니다.</p><p>보조배터리는 용량과 상관없이 부치는 짐(위탁수하물)에 넣을 수 없습니다. 캐리어에 넣어 두었다면 카운터에 가기 전에 꺼내 손가방으로 옮깁니다.</p><p>탑승 뒤에는 선반 대신 몸에 지니거나 좌석 앞주머니에 넣어 둡니다.</p><p>국토교통부는 선반 바깥에 안쪽 온도가 40도를 넘으면 빨갛게 변하는 스티커까지 붙이도록 했습니다. 그만큼 선반 속 배터리를 위험하게 봅니다.</p><h2>내 보조배터리가 몇 Wh인지 보는 법</h2><p>제품에 Wh가 적혀 있으면 그 숫자를 그대로 봅니다.</p><p>Wh 표기가 없으면 배터리에 적힌 mAh와 V 숫자로 계산할 수 있습니다. 계산식은 mAh × V ÷ 1000입니다.</p><p>표시 전압이 3.7V인 20,000mAh 제품은 약 74Wh가 나옵니다. 흔히 쓰는 보조배터리는 대부분 100Wh 이하입니다.</p><table><thead><tr><th>표시 용량</th><th>Wh(3.7V 기준 계산)</th><th>기내 반입</th></tr></thead><tbody><tr><td>10,000mAh</td><td>약 37Wh</td><td>가능(2개 안에서)</td></tr><tr><td>20,000mAh</td><td>약 74Wh</td><td>가능(2개 안에서)</td></tr><tr><td>27,000mAh</td><td>약 100Wh</td><td>가능(2개 안에서)</td></tr><tr><td>30,000mAh</td><td>약 111Wh</td><td>2개 안에서 가능, 항공사 승인 여부 확인</td></tr><tr><td>50,000mAh</td><td>약 185Wh</td><td>반입 불가(160Wh 초과)</td></tr></tbody></table><p>※ mAh × 3.7V ÷ 1000으로 계산한 값입니다. 제품에 적힌 Wh가 있으면 그 숫자를 따릅니다.</p><h2>단자 절연은 테이프 한 조각이면 됩니다</h2><p>단자에 절연테이프를 붙이거나 하나씩 비닐봉투나 보호 파우치에 넣어, 단자가 금속에 닿지 않게 합니다.</p><p>열쇠나 동전이 든 주머니에 같이 넣지 않는 것도 같은 이유입니다.</p><p>테이프를 못 챙겼어도 방법이 있습니다. 국토교통부는 2025년 9월부터 항공사 수속 카운터, 보안검색대, 탑승구, 기내에서 필요한 승객에게 절연테이프를 주기로 했습니다.</p><h2>자주 묻는 질문</h2><h3>일행 것과 합쳐서 세나요?</h3><p>기준은 1인당입니다. 시행 뒤 공항에서는 개수를 넘긴 배터리를 함께 가는 가족에게 맡기거나 공항 보관함을 쓰는 여행객도 있었습니다.</p><h3>예전처럼 공항에서 비닐봉투를 나눠 주나요?</h3><p>공항과 기내에서 주던 비닐봉투는 2025년 9월부터 주지 않습니다. 절연테이프나 파우치를 집에서 챙겨 가면 검색대 앞에서 덜 바쁩니다.</p><h2>공항 가기 전 체크리스트</h2><ol><li>보조배터리가 2개 이하인지 셉니다. 세 개 이상이면 하나는 집에 둡니다.</li><li>제품에 적힌 Wh를 봅니다. 160Wh를 넘는 50,000mAh급 캠핑용은 가져가지 않고, 100Wh를 넘으면 항공사에 먼저 물어봅니다.</li><li>단자에 절연테이프를 붙이거나 파우치에 하나씩 넣습니다.</li><li>캐리어가 아니라 손가방에 넣습니다.</li></ol><p>흔한 20,000mAh 이하 제품 두 개라면 이 순서만 지켜도 검색대에서 걸릴 일이 없습니다.</p><p>이 글은 특정 제품을 사용한 경험 없이, 국토교통부·한국공항공사 안내와 여행객들이 자주 묻는 내용을 바탕으로 정리했습니다.</p><p>가져갈 물건이 헷갈리면 카카오톡 챗봇 물어보안이나 항공보안365 누리집에서 미리 찾아볼 수 있습니다. 나라와 항공사마다 따로 정한 규정이 있을 수 있으니, 해외로 나간다면 이용할 항공사 안내도 한 번 더 봅니다.</p>",
+  "steps": [
+    {
+      "text": "보조배터리는 1인당 최대 2개, 개당 160Wh(약 4만 3000mAh) 이하까지만 들고 탈 수 있습니다.",
+      "source": {
+        "url": "https://m.korea.kr/news/policyNewsView.do?newsId=148962298",
+        "quote": "보조배터리는 1인당 최대 2개(160Wh/4만 3000mAh 이하)로 반입을 제한한다"
+      }
+    },
+    {
+      "text": "기내에서는 보조배터리로 휴대폰을 충전하는 것도, 보조배터리 자체를 충전하는 것도 안 됩니다.",
+      "source": {
+        "url": "https://m.korea.kr/news/policyNewsView.do?newsId=148962298",
+        "quote": "보조배터리 자체를 충전하는 행위는 물론, 보조배터리를 이용해 스마트폰 등 다른 전자기기를 연결해 충전하는 행위를 전면 금지한다"
+      }
+    },
+    {
+      "text": "보조배터리는 용량과 상관없이 부치는 짐(위탁수하물)에 넣을 수 없습니다.",
+      "source": {
+        "url": "https://www.sentv.co.kr/article/view/sentv202604080018",
+        "quote": "보조배터리는 용량과 상관없이 위탁 수하물로는 보낼 수 없고 기내 반입만 허용한다"
+      }
+    },
+    {
+      "text": "탑승 뒤에는 선반 대신 몸에 지니거나 좌석 앞주머니에 넣어 둡니다.",
+      "source": {
+        "url": "https://m.korea.kr/news/reporterView.do?newsId=148940437",
+        "quote": "몸에 지니거나 좌석 앞주머니에 넣어 보관해야 한다"
+      }
+    },
+    {
+      "text": "Wh 표기가 없으면 배터리에 적힌 mAh와 V 숫자로 계산할 수 있습니다.",
+      "source": {
+        "url": "https://m.korea.kr/news/reporterView.do?newsId=148940437",
+        "quote": "배터리에 표시된 mAh, V 정보를 통해서 쉽게 확인할 수 있다"
+      }
+    },
+    {
+      "text": "표시 전압이 3.7V인 20,000mAh 제품은 약 74Wh가 나옵니다.",
+      "source": {
+        "url": "https://m.korea.kr/news/reporterView.do?newsId=148940437",
+        "quote": "20,000mAh & 3.7V 제품 기준 약 74Wh"
+      }
+    },
+    {
+      "text": "100Wh를 넘는 제품은 그동안 항공사 승인이 있어야 2개까지 가져갈 수 있었습니다.",
+      "source": {
+        "url": "https://www.sentv.co.kr/article/view/sentv202604080018",
+        "quote": "항공사 승인이 있을 경우 2개까지 허용해 왔다"
+      }
+    },
+    {
+      "text": "단자에 절연테이프를 붙이거나 하나씩 비닐봉투나 보호 파우치에 넣어, 단자가 금속에 닿지 않게 합니다.",
+      "source": {
+        "url": "https://www.segye.com/newsView/20260728509592",
+        "quote": "단자가 금속과 접촉하지 않도록 절연테이프를 붙이거나 개별 비닐봉투 또는 보호 파우치에"
+      }
+    },
+    {
+      "text": "국토교통부는 2025년 9월부터 항공사 수속 카운터, 보안검색대, 탑승구, 기내에서 필요한 승객에게 절연테이프를 주기로 했습니다.",
+      "source": {
+        "url": "https://www.newsis.com/view/NISX20250827_0003304801",
+        "quote": "항공사 수속카운터, 보안검색대, 탑승구, 기내 등에서 필요한 승객에게 절연테이프를 제공할 예정이다"
+      }
+    },
+    {
+      "text": "가져갈 물건이 헷갈리면 카카오톡 챗봇 물어보안이나 항공보안365 누리집에서 미리 찾아볼 수 있습니다.",
+      "source": {
+        "url": "https://www.segye.com/newsView/20260728509592",
+        "quote": "항공보안365 누리집"
+      }
+    },
+    {
+      "text": "시행 뒤 공항에서는 개수를 넘긴 배터리를 함께 가는 가족에게 맡기거나 공항 보관함을 쓰는 여행객도 있었습니다.",
+      "source": {
+        "url": "https://m.korea.kr/news/reporterView.do?newsId=148963470",
+        "quote": "추가로 소지한 배터리를 가족에게 맡기거나 공항 내 보관함을 이용하는 모습도 볼 수 있었다"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://m.korea.kr/news/policyNewsView.do?newsId=148962298",
+      "title": "보조배터리 여객기 반입, 20일부터 1인당 2개까지만 허용 (정책브리핑)"
+    },
+    {
+      "url": "https://m.korea.kr/news/reporterView.do?newsId=148963470",
+      "title": "4월 20일부터 시행된 보조배터리 기내 반입 기준 (정책브리핑 정책기자단, 2026.05.08)"
+    },
+    {
+      "url": "https://m.korea.kr/news/reporterView.do?newsId=148940437",
+      "title": "보조배터리 기내 반입 단락 방지 조치와 용량 확인 (정책브리핑 정책기자단, 2025.03.18)"
+    },
+    {
+      "url": "https://www.sentv.co.kr/article/view/sentv202604080018",
+      "title": "20일부터 기내 160Wh 이하 보조배터리 2개로 제한…사용·충전 금지 (서울경제TV)"
+    },
+    {
+      "url": "https://www.segye.com/newsView/20260728509592",
+      "title": "캐리어 싸기 전에 꼭 기내반입금지물품 꼭 확인하세요 (세계일보, 한국공항공사 안내)"
+    },
+    {
+      "url": "https://www.newsis.com/view/NISX20250827_0003304801",
+      "title": "보조배터리용 비닐봉투 대신 기내 선반에 온도감응형 스티커 붙인다 (뉴시스)"
+    }
+  ],
+  "product": null,
+  "heroImage": {
+    "moment": "at a security screening lane in a Korean airport, a person has just laid three plain power banks side by side in a gray plastic screening tray and freezes with a fourth cable still in hand, looking down at the tray as if suddenly unsure how many are allowed, while the conveyor belt waits",
+    "subject": "a Korean traveler's hands and upper body over a plastic screening tray holding three plain unbranded power banks, one with a small strip of tape over its port",
+    "setting": "a domestic airport security checkpoint in Korea, with a stainless steel roller conveyor, stacked gray trays and a low X-ray tunnel entrance, other Korean travelers softly blurred in line behind",
+    "light": "cool bluish pre-dawn light from tall glass windows behind the person mixed with a soft warm spill from the checkpoint ceiling, gentle rim light on the person's shoulders",
+    "lens": "100mm macro lens equivalent, close on the tray from under one meter, the three power banks sharp and the person's face falling softly out of focus",
+    "angle": "over-the-shoulder view from slightly above and behind the person, looking down past their shoulder into the tray",
+    "texture": "matte scuffed plastic tray, brushed steel rollers, soft knit sleeve, smooth rounded power bank shells",
+    "medium": "two-color risograph print in teal and coral ink with visible halftone dots, slight misregistration and grainy paper texture",
+    "avoid": [
+      "readable text, numbers or logos on any device, tray or sign",
+      "security officers confiscating items or any confrontation",
+      "awkward extreme close-up of fingers",
+      "Western airport signage or non-Korean setting"
+    ],
+    "alt": "공항 보안검색대 바구니에 보조배터리 세 개를 올려놓고 몇 개까지 되는지 멈칫하는 순간."
+  }
+}

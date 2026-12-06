@@ -79,11 +79,13 @@ export function renderHubReportIndex(items = [], { sheetLinks = new Map(), forma
   const links = sheetLinks instanceof Map ? sheetLinks : new Map();
   const linked = (i) => (links.get(i.videoId) || []).length > 0;
   const hasRatio = (i) => isNum(i.ratio?.outlierRatio);
+  // 옛 계산(이관분) 배수는 기준이 달라 570배처럼 부풀어 있다 → 새 계산 배수 아래에 둔다(지우지 않음, 2026-12-06 논의 2026-12-05-plan-hub-legacy-ratio 1묶음).
+  const ratioRank = (i) => (!hasRatio(i) ? 2 : i.ratio?.ratioMethod === 'legacy-outlier-report' ? 1 : 0);
   const views = (i) => (isNum(i.stats?.viewCount) ? i.stats.viewCount : 0);
   const wanted = format === '쇼츠' || format === '롱폼' ? format : '';
   const shown = items.filter((i) => !wanted || i.format === wanted);
   const sorted = [...shown].sort((a, b) => Number(linked(b)) - Number(linked(a))
-    || Number(hasRatio(b)) - Number(hasRatio(a))
+    || ratioRank(a) - ratioRank(b)
     || (hasRatio(a) && hasRatio(b) ? b.ratio.outlierRatio - a.ratio.outlierRatio : 0)
     || views(b) - views(a));
   const countOf = (f) => items.filter((i) => !f || i.format === f).length;

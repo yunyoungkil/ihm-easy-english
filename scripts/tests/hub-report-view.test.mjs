@@ -111,6 +111,14 @@ test('목록: 시트 연결 먼저, 다음 배수 큰 순, 배수 없는 건 조
   clean(html);
 });
 
+test('목록: 옛 계산 배수(570배)는 시트에 안 쓰였으면 새 계산 배수(1.2배) 아래로 간다(2026-12-06)', () => {
+  const low = { ...full, videoId: 'EEEEEEEEEEE', title: '낮은 배수', ratio: { outlierRatio: 1.2, ratioStatus: 'ok', ratioMethod: 'peer-median-views-v2' } };
+  const html = renderHubReportIndex([legacy, noRatio, low], {});
+  const order = ['EEEEEEEEEEE', 'DDDDDDDDDDD', 'CCCCCCCCCCC'].map((id) => html.indexOf(`/outlier-report/${id}`));
+  assert.ok(order.every((p) => p >= 0));
+  assert.deepEqual([...order].sort((a, b) => a - b), order, '새 계산 → 옛 계산 → 배수 없음');
+});
+
 test('목록: 형식 거르기(?format=쇼츠)', () => {
   const html = renderHubReportIndex([full, sparse], { format: '쇼츠' });
   assert.ok(html.includes('/outlier-report/BBBBBBBBBBB') && !html.includes('/outlier-report/AAAAAAAAAAA'));

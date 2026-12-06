@@ -102,6 +102,31 @@ export async function fetchGoogleSuggest(seed, {ds = '', fetchImpl = globalThis.
   return {ok: true, blocked: false, status: res.status, items};
 }
 
+// 네이버 자동완성 답 맞춰 보기(2026-12-06, 논의 2026-12-05-plan-naver-autocomplete-guard ①②).
+// 글자를 한 자씩 치면 네이버가 글자마다 답을 보내는데, 예전 코드는 마지막에 도착한 답을 그대로 썼다.
+// 12/03 '영어 발음' 결과가 '영화·영화순위·개봉영화'로 저장된 원인 추정: '영' 한 글자에 대한 늦은 답이 마지막에 도착.
+const squash = (s) => String(s ?? '').replace(/\s+/g, '').toLowerCase();
+
+/** 자동완성 답 주소의 검색 글자(q)가 지금 검색어 전체와 같은가(띄어쓰기 무시). 주소에서 못 읽으면 false. */
+export function naverAcAnswerMatches(url, seed) {
+  try {
+    const q = new URL(url).searchParams.get('q');
+    return q != null && squash(q) === squash(seed);
+  } catch {
+    return false;
+  }
+}
+
+/** 결과가 검색어와 상관있는가: 검색어(띄어쓰기 빼고)를 품은 결과가 절반 이상. 반환 {ok, share, related, total}. */
+export function naverAcRelevance(items, seed) {
+  const list = Array.isArray(items) ? items : [];
+  if (!list.length) return {ok: true, share: 0, related: 0, total: 0}; // 빈 결과는 거를 것이 없다
+  const key = squash(seed);
+  const related = list.filter((it) => squash(it).includes(key)).length;
+  const share = related / list.length;
+  return {ok: share >= 0.5, share: Math.round(share * 100) / 100, related, total: list.length}; // allow-literal: 절반 이상이 검색어를 품어야 상관있는 결과로 본다(논의 ③)
+}
+
 /** 로그아웃 상태의 실제 크롬 창으로 네이버 검색 자동완성 수집(보안문자 시 즉시 중단). */
 export async function fetchNaverBrowserAutocomplete(seeds = [], {delayMs = 120, waitMs = 1600, gapMs = REQUEST_GAP_MS} = {}) {
   const out = new Map();
@@ -118,9 +143,11 @@ export async function fetchNaverBrowserAutocomplete(seeds = [], {delayMs = 120, 
     const page = await context.newPage();
 
     let latestAcItems = [];
+    let currentSeed = '';
     page.on('response', async (resp) => {
       try {
         if (!resp.url().includes('ac.search.naver.com')) return;
+        if (!naverAcAnswerMatches(resp.url(), currentSeed)) return; // 검색어 중간 글자('영')에 대한 늦은 답은 버린다
         const txt = await resp.text();
         const jsonStr = txt.replace(/^[^(]*\(/, '').replace(/\);?\s*$/, '');
         const parsed = JSON.parse(jsonStr);
@@ -146,6 +173,7 @@ export async function fetchNaverBrowserAutocomplete(seeds = [], {delayMs = 120, 
     for (let i = 0; i < seeds.length; i += 1) {
       const seed = seeds[i];
       latestAcItems = [];
+      currentSeed = seed;
       const input = page.locator('input#query').first();
       await input.click({timeout: 10_000});
       await input.fill('');
@@ -314,6 +342,7 @@ export async function runPillar1({
 
   const blockedSignals = [];
   const needNaverBrowser = [];
+  const naverAcRejected = []; // 상관없는 결과라 저장하지 않은 네이버 자동완성(2026-12-06)
   let newSeedsProcessed = 0;
 
   // 1) 네이버 연관어 + 구글/유튜브 자동완성 수집 (캐시 확인)
@@ -377,6 +406,12 @@ export async function runPillar1({
       blockedSignals.push(navRes.reason || '네이버 자동완성 보안문자 감지');
     }
     for (const [seed, items] of navRes.results.entries()) {
+      // 검색어와 상관없는 결과(12/03 '영어 발음' → 영화·영화순위)는 저장하지 않고 이유를 남긴다. 지난 값은 그대로 둔다.
+      const rel = naverAcRelevance(items, seed);
+      if (!rel.ok) {
+        naverAcRejected.push({seed, share: rel.share, sample: items.slice(0, 3)});
+        continue;
+      }
       store.cache[`naver-ac:${seed}`] = {fetchedAt: now.toISOString(), items};
     }
   }
@@ -464,6 +499,7 @@ export async function runPillar1({
     dailyCap: DAILY_SEED_CAP,
     blockedSignals,
     seedRecords,
+    naverAcRejected,
   };
 }
 
@@ -553,8 +589,11 @@ export async function runNaverAuto({
       reason = failure;
     }
   }
-  const got = seeds.filter((s) => (results.get(s) || []).length > 0);
+  // 검색어와 상관없는 결과(12/03 '영어 발음' → 영화·영화순위)는 저장하지 않는다(2026-12-06). 지난 값은 그대로 두고 다음에 다시 받는다.
+  const unrelated = seeds.filter((s) => (results.get(s) || []).length > 0 && !naverAcRelevance(results.get(s), s).ok);
+  const got = seeds.filter((s) => (results.get(s) || []).length > 0 && !unrelated.includes(s));
   const empty = seeds.filter((s) => results.has(s) && !(results.get(s) || []).length);
+  if (!reason && unrelated.length) reason = `검색어와 상관없는 결과라 저장하지 않은 시드: ${unrelated.map((s) => `${s}(${(results.get(s) || []).slice(0, 2).join('·')})`).join(', ')}`;
   if (!reason && empty.length) reason = `자동완성 항목이 0개라 저장하지 않은 시드: ${empty.join(', ')}`;
   if (!reason && seeds.length < need.length) reason = `하루 상한으로 ${need.length - seeds.length}개는 다음에 받음`;
 

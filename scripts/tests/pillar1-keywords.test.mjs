@@ -253,6 +253,34 @@ test('runPillar1DailyRefresh: 유튜브에 아이디어 키워드를 더하고 �
 
 const fakeNaver = (impl) => ({deps: {fetchNaverBrowserAutocomplete: impl}});
 
+test('네이버 자동완성: 검색어 중간 글자에 대한 답은 버리고, 상관없는 결과는 걸러 낸다(12/03 영어 발음 → 영화 사고, 2026-12-06)', async () => {
+  const {naverAcAnswerMatches, naverAcRelevance} = await import('../pillar1-keywords.mjs');
+  assert.equal(naverAcAnswerMatches('https://ac.search.naver.com/nx/ac?q=%EC%98%81&st=100', '영어 발음'), false); // '영' 한 글자 답
+  assert.equal(naverAcAnswerMatches('https://ac.search.naver.com/nx/ac?q=%EC%98%81%EC%96%B4+%EB%B0%9C%EC%9D%8C&st=100', '영어 발음'), true);
+  assert.equal(naverAcAnswerMatches('https://ac.search.naver.com/nx/ac?q=%EC%98%81%EC%96%B4%EB%B0%9C%EC%9D%8C', '영어 발음'), true); // 띄어쓰기 무시
+  assert.equal(naverAcAnswerMatches('not a url', '영어'), false);
+  assert.equal(naverAcRelevance(['영화', '영화순위', '개봉영화'], '영어 발음').ok, false);
+  assert.equal(naverAcRelevance(['영어 발음 기호', '영어발음 연습', '영화'], '영어 발음').ok, true);
+  assert.equal(naverAcRelevance([], '영어 발음').ok, true);
+});
+
+test('runNaverAuto: 검색어와 상관없는 결과는 저장하지 않고 지난 값을 남기며 이유를 적는다', async () => {
+  const {runNaverAuto} = await import('../pillar1-keywords.mjs');
+  const dir = await mkdtemp(path.join(tmpdir(), 'p1-naver-bad-'));
+  try {
+    const store = makeStore({seeds: [{seed: '영어 발음', tag: '유튜브'}]});
+    store.cache['naver-ac:영어 발음'] = {fetchedAt: iso(20), items: ['영어 발음 기호']};
+    await writeStoreFile(dir, store);
+    const res = await runNaverAuto({projectDir: dir, now: NOW, pc: 'PC-A', channelSeeds: {'유튜브': ['영어 발음']}, ideaCount: 0, ...fakeNaver(async () => ({blocked: false, results: new Map([['영어 발음', ['영화', '영화순위', '개봉영화']]])}))});
+    assert.equal(res.collected, 0);
+    assert.match(res.reason, /상관없는 결과.*영어 발음\(영화·영화순위\)/);
+    const after = await readStoreFile(dir);
+    assert.deepEqual(after.cache['naver-ac:영어 발음'].items, ['영어 발음 기호']);
+  } finally {
+    await rm(dir, {recursive: true, force: true});
+  }
+});
+
 test('runNaverAuto: 없거나 만료된 시드만 받아 14일 캐시에 넣고 시도 기록을 남긴다(0개 항목은 굳히지 않음)', async () => {
   const {runNaverAuto} = await import('../pillar1-keywords.mjs');
   const dir = await mkdtemp(path.join(tmpdir(), 'p1-naver-'));
@@ -296,12 +324,12 @@ test('runNaverAuto: 보안문자로 막히면 받은 것까지만 저장하고 �
   try {
     await writeStoreFile(dir, makeStore());
     const channelSeeds = {'유튜브': ['영어 발음', '영어 듣기']};
-    const res = await runNaverAuto({projectDir: dir, now: NOW, channelSeeds, ideaCount: 0, ...fakeNaver(async () => ({blocked: true, reason: '네이버 자동완성 중 보안문자 감지(영어 듣기)', results: new Map([['영어 발음', ['가']]])}))});
+    const res = await runNaverAuto({projectDir: dir, now: NOW, channelSeeds, ideaCount: 0, ...fakeNaver(async () => ({blocked: true, reason: '네이버 자동완성 중 보안문자 감지(영어 듣기)', results: new Map([['영어 발음', ['영어 발음 기호']]])}))});
     assert.equal(res.ok, false);
     assert.equal(res.blocked, true);
     assert.equal(res.collected, 1);
     const after = await readStoreFile(dir);
-    assert.deepEqual(after.cache['naver-ac:영어 발음'].items, ['가']);
+    assert.deepEqual(after.cache['naver-ac:영어 발음'].items, ['영어 발음 기호']);
     assert.equal(after.cache['naver-ac:영어 듣기'], undefined);
     assert.equal(after.naverAutoRuns[0].blocked, true);
     assert.match(after.naverAutoRuns[0].reason, /보안문자/);

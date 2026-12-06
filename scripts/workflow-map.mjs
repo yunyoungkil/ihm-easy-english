@@ -106,6 +106,11 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/outcome-feedback.mjs', label: '2축 성과 되먹임·3중 방어'},
       {path: 'scripts/archive-cold-media.mjs', label: '구글 드라이브 2단 냉장 보관'},
     ],
+    checks: [
+      '두 갈래 수집(새벽 자동 루프 + 아침 조사탭 6단계 릴레이 + 네이버 자동완성)',
+      '기둥 1·2 신선도 유지 및 2축 성과 되먹임(outcome-feedback)',
+      '디자인 재료 서랍(npm run drawer) 분류·카탈로그 최신화',
+    ],
   },
   {
     id: 'Y2',
@@ -142,6 +147,11 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/pitch-log.mjs', label: '피치 기록'},
       {path: 'scripts/korean-trends.mjs', label: '국내 인기 급상승 조사(기획 시작 때 비었거나 14일 지나면 1회 · npm run korean-trends)'},
       {path: 'scripts/planning-firewall.mjs', label: '기획 방화벽(후보가 최근 영상과 겹치면 막고 재료 신선도 확인 · npm run plan-check)'},
+    ],
+    checks: [
+      '기둥 1·2 및 성과 2축 되먹임 기준 반영',
+      '기획 방화벽(npm run plan-check) 중복·재료 신선도 통과',
+      '국내 인기 급상승(14일 주기) 확인',
     ],
   },
   {
@@ -181,6 +191,10 @@ export const WORKFLOW_STAGES = Object.freeze([
     scripts: [
       {path: 'scripts/transform-sheet.mjs', label: '비교 시트 생성·검사'},
       {path: 'scripts/packaging-cases.mjs', label: '사례집 조회'},
+    ],
+    checks: [
+      'FACT-CHECK.md 선행 확인',
+      '이웃 썸네일 사례집·디자인 재료 서랍·성적 장부 참조(명작의 맛 흡수)',
     ],
   },
   {
@@ -223,6 +237,8 @@ export const WORKFLOW_STAGES = Object.freeze([
       '기출 소재·단어·사례집 편중 경고',
       '백지 눈 7가지 기준 1회 검수 (blind-review)',
       '트렌드 검토(trendRef) 기록 확인',
+      '시트 승인 지문 확인(승인 뒤 제목·썸네일 바뀌면 무효)',
+      '성과 2축 되먹임 기준 반영 확인',
       '대표님 비교 시트 최종 승인',
     ],
   },
@@ -259,6 +275,11 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/generate-aistudio-music.mjs', label: '배경음악 생성'},
       {path: 'scripts/generate-aistudio-video.mjs', label: '영상 클립 생성'},
     ],
+    checks: [
+      '워터마크 출처별 자르기(Flow·Gemini 앱만 가운데 기준 12.5% 자르기)',
+      '실제 음성 길이와 컷 길이 예산 일치',
+      '롱폼 마지막 10초 끝 화면 자리(end-slot) 확보(바탕 허용)',
+    ],
   },
   {
     id: 'Y4_REVIEW',
@@ -278,18 +299,22 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'knowledge/youtube-operations.md', label: '워터마크 0px·금지어 안전선'},
     ],
     scripts: [
-      {path: 'scripts/watermark-crop.mjs', label: '워터마크 4모서리 확인'},
+      {path: 'scripts/watermark-crop.mjs', label: '워터마크 출처별 자르기(찍히는 출처만 가운데 12.5%)'},
       {path: 'scripts/check-text-layout.mjs', label: '화면 글자·여백 검사'},
+      {path: 'scripts/check-end-screen.mjs', label: '끝 화면 자리 겹침 차단'},
+      {path: 'scripts/check-voice-budget.mjs', label: '실제 음성 길이 일치 검사'},
       {path: 'scripts/production-gate.mjs', label: '음성·컷 싱크 관문'},
+      {path: 'scripts/render-approval.mjs', label: '렌더 승인 도장(npm run approve-render)'},
       {path: 'scripts/check-banned-terms.mjs', label: '금지어 검사'},
     ],
     checks: [
-      'AI 이미지·영상 4모서리 워터마크 0px',
+      '워터마크 출처별 자르기(찍히는 출처만 가운데 12.5% 자르기, 나머지 0px 확인)',
       '쇼츠 상단 0.5초 훅·아래 정보 띠·글자 34px+',
-      '음성 낭독 길이↔컷 길이 예산 일치',
+      '실제 음성 길이↔컷 길이 예산 일치(check-voice-budget)',
+      '롱폼 마지막 10초 끝 화면 자리 겹침 차단(check-end-screen)',
       '금지어·화면 글자 레이아웃 검사',
       '영상 구조 검사(hyperframes check)',
-      '대표님 명시 승인 후 최종 렌더',
+      '렌더 승인 도장(npm run approve-render) · 대표님 명시 승인 후 최종 렌더',
     ],
   },
   {
@@ -317,6 +342,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       '설명란 목차 시간과 실제 영상 시간표 대조(timeline.json)',
       'AI 사용 표시(containsSyntheticMedia: true) 확인',
       '형식별 기본 재생목록 연결 확인',
+      '공개 뒤 예측 칸(hypothesis) 수정 금지 확인',
       '대표님 최종 업로드 승인',
     ],
   },
@@ -348,6 +374,10 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/studio-upload.mjs', label: '쇼츠 단건 업로드'},
       {path: 'scripts/post-publish-pipeline.mjs', label: '사후 고정 댓글·연결'},
       {path: 'scripts/pin-comment.mjs', label: '고정 댓글 실제 고정 확인·누르기(새벽 루프 1편씩 · npm run pin-comment)'},
+    ],
+    checks: [
+      '자동 예약 단일 경로(decideNextUpload) · AI 표시 · 기본 재생목록 확인',
+      '예약·업로드 직후 사후 7단계 마무리 및 고정 댓글 실제 고정 확인(npm run pin-comment)',
     ],
   },
   {
@@ -388,6 +418,11 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/success-patterns.mjs', label: '통한 요소 기록'},
       {path: 'scripts/episode-ledger.mjs', label: '성적 장부 만들기'},
     ],
+    checks: [
+      '공개 뒤 예측 칸(hypothesis) 고정 확인',
+      '2축 성과 정산(클릭+시청지속, 시청지속 모르면 효자·수확 제외)',
+      '성적 장부(npm run ledger)·이중 판정 대조표 갱신 → Y2 되먹임',
+    ],
   },
   {
     id: 'B1',
@@ -415,6 +450,10 @@ export const WORKFLOW_STAGES = Object.freeze([
     scripts: [
       {path: 'scripts/blog/keyword-volume.mjs', label: '네이버 월 검색량 조회'},
       {path: 'scripts/blog/old-sc-queries.mjs', label: '옛 검색어 금융·개발 잡음 자동 차단'},
+    ],
+    checks: [
+      '핵심 주 검색어 중복(자기 잠식) 차단',
+      '대기열 6개 이상 유지 및 3편 버퍼 예약 준비',
     ],
   },
   {
@@ -447,6 +486,11 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/blog/hero-stage.mjs', label: '대표 이미지 합성'},
       {path: 'scripts/blog/coupang-partners.mjs', label: '쿠팡 링크·대가 문구'},
     ],
+    checks: [
+      '제조사 공식 출처 1:1 프로그램 대조',
+      '쿠팡 이미지 금지·공정위 대가 문구·광고 속성 포함',
+      '11/28 블로그 벤치마크 요약 참고',
+    ],
   },
   {
     id: 'B2_REVIEW',
@@ -475,11 +519,12 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/blog/reader-review.mjs', label: '독자 눈 검수'},
     ],
     checks: [
-      '금지어·대가성 문구·출처 유효성 검사',
+      '핵심 주 검색어 중복(자기 잠식) 차단',
+      '금지어·대가성 문구·쿠팡 이미지 금지·공식 출처 1:1 대조',
       '같은 갈래 내부 링크 존재·개수 검사',
       'AI 티 71규칙 바닥선 검사',
       '3연속 실패 시 자동 발행 즉시 멈춤',
-      '독자 눈 검수 (reader-review)',
+      '독자 눈 1회 검수 (reader-review)',
     ],
   },
   {
@@ -509,6 +554,10 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/blog/blogger-image-upload.mjs', label: '이미지 업로드'},
       {path: 'scripts/blog/blogger-post-settings.mjs', label: '발행 글 설정'},
     ],
+    checks: [
+      '3편 버퍼 예약 발행 유지',
+      '멈춤 상태 시 즉시 중단(npm run blog-resume 승인 도장 전 재개 금지)',
+    ],
   },
   {
     id: 'B4',
@@ -536,6 +585,9 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/blog/coupang-reports.mjs', label: '쿠팡 실적 수집'},
       {path: 'scripts/blog/blog-status.mjs', label: '브리핑 상태 요약'},
     ],
+    checks: [
+      '구글 서치 콘솔·쿠팡 실적 실측 수집 → 아침 브리핑·B1 주제 선정 반영',
+    ],
   },
   {
     id: 'B4_REVIEW',
@@ -561,12 +613,13 @@ export const WORKFLOW_STAGES = Object.freeze([
     scripts: [
       {path: 'scripts/blog/blog-status.mjs', label: '7일 경과·경고 판정'},
       {path: 'scripts/blog/blog-store.mjs', label: '멈춤 상태 저장'},
+      {path: 'scripts/blog/blog-resume.mjs', label: '멈춤 해제 대표님 명시 승인 도장(npm run blog-resume)'},
     ],
     checks: [
       '구글 서치 콘솔 직접 조치·보안 문제 점검',
       '구글 애드센스 정책 센터 위반·제한 점검',
       '쿠팡 파트너스 공지·이메일 경고 점검',
-      '경고 시 즉시 멈춤 (유튜브 동일 애드센스 보호 · 승인 전 재개 금지)',
+      '경고 시 즉시 멈춤 → 대표님 명시 승인 도장(npm run blog-resume) 전 재개 금지',
     ],
   },
   {
@@ -593,6 +646,10 @@ export const WORKFLOW_STAGES = Object.freeze([
     ],
     scripts: [
       {path: 'scripts/blog/keyword-volume.mjs', label: '네이버 월 검색량 조회'},
+    ],
+    checks: [
+      '100% 발음 원리 통일(공개 30일 안 롱폼 복습 후보)',
+      '검색 수요·구글 실측 확인',
     ],
   },
   {
@@ -621,6 +678,10 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/blog/hero-image.mjs', label: '대표 이미지 생성'},
       {path: 'scripts/blog/hero-stage.mjs', label: '대표 이미지 합성'},
     ],
+    checks: [
+      '100% 발음 원리 통일·하단 미니 과외방 구성',
+      '영상·버튼 근처 광고 금지(애드센스 보호)',
+    ],
   },
   {
     id: 'E2_REVIEW',
@@ -648,7 +709,8 @@ export const WORKFLOW_STAGES = Object.freeze([
     checks: [
       '학술 전문용어·금지어 차단',
       'AI 티 71규칙 바닥선 검사',
-      '원본 유튜브 영상 링크·복습 소리 확인',
+      '100% 발음 원리·원본 유튜브 영상 링크·하단 미니 과외방 확인',
+      '영상·버튼 근처 광고 금지(애드센스 보호)',
       '독자 눈 검수 (reader-review)',
     ],
   },
@@ -679,6 +741,10 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/blog/blogger-post-settings.mjs', label: '발행 글 설정'},
       {path: 'scripts/blog/search-console.mjs', label: '영어 블로그 구글 실측 수집'},
     ],
+    checks: [
+      '구글 서치 콘솔 실측(data/blog/english-search-console.json) 수집',
+      '본문 우리 영상 삽입 및 새 롱폼 설명란에 복습 글 주소 연결',
+    ],
   },
   {
     id: 'C1',
@@ -701,6 +767,10 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'knowledge/decisions/2026-11-24-community-posts-workflow.md', label: '커뮤니티 독립 운영안'},
     ],
     scripts: [],
+    checks: [
+      '12/04 확정: 대표님 승인 없이 AI 자동 작성·자동 검사·자동 예약',
+      '매일 루프 후보 자동 등록 + 예약 마무리 때 영상 퀴즈 작성',
+    ],
   },
   {
     id: 'C1_REVIEW',
@@ -755,6 +825,10 @@ export const WORKFLOW_STAGES = Object.freeze([
     scripts: [
       {path: 'scripts/post-publish-pipeline.mjs', label: '스튜디오 자동 게시'},
     ],
+    checks: [
+      '유튜브 자동 예약 게시·24시간 만료·중복 게시 방지',
+      '4주 뒤 커뮤니티 성과 정산',
+    ],
   },
   {
     id: 'S_REVIEW',
@@ -806,7 +880,9 @@ export const WORKFLOW_STAGES = Object.freeze([
       '공통 규칙 문서 190줄·22KB·실수 정원 10개 상한(AGENTS.md)',
       '스킬 260줄 이하·두 AI 사본 일치(.agents/.claude)',
       '지식 문서 깨진 링크·목차에서 빠진 핵심 문서 0건(knowledge)',
-      '가짜 성과 숫자·과장 완료 표현 저장 차단',
+      '저장 안전선(비밀·참고자료·10MB+·미디어·위험 git 명령·가짜 성과 숫자·과장 완료 표현 차단)',
+      '결정 반영(wiredIn)·결정적 검사(check)·단계 본문(stageBody)·원본↔대장 동기화 잠금(charter.json)',
+      '옛 도구 30개 재발 차단 및 지도 최신 생성(npm run workflow-map)·수리 근거 기록(repairs.json)',
       '14일 주기 위키 정리 도래 확인',
     ],
   },
@@ -2673,7 +2749,10 @@ export function renderAiSummary(state) {
       const also = it.also?.length ? ` (+${it.also.join(', ')})` : '';
       const key = todoKeyOf(bucket, it);
       const n = commentsOf(state.workMemos?.todoComments?.[key]).length;
-      lines.push(`- ${it.where}${also}${who}: ${it.text}${files}${where}${raw} · 💬 ${n ? `코멘트 ${n}개 · ` : ''}열쇠 ${code(key)}`);
+      const stId = bucket === 'broken' && String(it.target || '').startsWith('S_') ? String(it.target).slice(2) : '';
+      const lastRep = stId ? (state.repairsByStage?.get?.(stId)?.own?.[0] || null) : null;
+      const repHint = lastRep ? ` · 지난 수리(${lastRep.statusLabel}): ${lastRep.symptom} → ${lastRep.cause} (같은 원인인지 먼저 확인)` : '';
+      lines.push(`- ${it.where}${also}${who}: ${it.text}${files}${where}${raw}${repHint} · 💬 ${n ? `코멘트 ${n}개 · ` : ''}열쇠 ${code(key)}`);
     }
     lines.push('');
   };

@@ -1059,6 +1059,11 @@ test('D-5·D-7·D-9: AI 진입점 수리 순서·지난 수리 줄·시각 2개�
   assert.match(aiMd, /- 지난 수리\(수리 완료\): 임시 폴더 잠김 → 예외 미처리 \(같은 원인인지 먼저 확인\)/);
   assert.match(aiMd, /- 수리 기록 규칙 5개:/);
 
+  const brokenState = evaluateWorkflowState({now: new Date('2026-12-06T03:00:00Z'), existingPaths: new Set()});
+  brokenState.repairsByStage = state.repairsByStage;
+  const brokenMd = renderAiSummary(brokenState);
+  assert.match(brokenMd, /지난 수리\(수리 완료\): 임시 폴더 잠김 → 예외 미처리 \(같은 원인인지 먼저 확인\)/);
+
   const html = renderViewerHtml(state);
   assert.match(html, /문제 수정 2026-12-06 01:00 KST · 상태 확인 2026-12-06 18:37 KST/);
   assert.match(html, /수리 기록 규칙 5개/);
@@ -1067,4 +1072,26 @@ test('D-5·D-7·D-9: AI 진입점 수리 순서·지난 수리 줄·시각 2개�
     if (/type\s*=\s*["']text\/template["']/i.test(m[1] || '')) continue;
     if (m[2].trim()) new Function(m[2]);
   }
+});
+
+test('3-1~3-6: 23개 단계 본문이 6개 묶음의 최신 결정과 일치하고 낡은 본문 0건이다', () => {
+  const byId = Object.fromEntries(WORKFLOW_STAGES.map((s) => [s.id, s]));
+  const textOf = (id) => [
+    ...(byId[id].checks || []),
+    ...(byId[id].scripts || []).map((x) => `${x.label} ${x.path}`),
+  ].join('\n');
+  assert.match(textOf('Y3_REVIEW'), /시트 승인 지문/);
+  assert.match(textOf('Y4_REVIEW'), /워터마크 출처별 자르기/);
+  assert.match(textOf('Y4_REVIEW'), /scripts\/render-approval\.mjs/);
+  assert.doesNotMatch(textOf('Y4_REVIEW'), /4모서리 워터마크 0px/);
+  assert.match(textOf('Y5_REVIEW'), /예측 칸\(hypothesis\) 수정 금지/);
+  assert.match(textOf('B1'), /핵심 주 검색어 중복/);
+  assert.match(textOf('B4_REVIEW'), /scripts\/blog\/blog-resume\.mjs/);
+  assert.match(textOf('E2'), /100% 발음 원리/);
+  assert.match(textOf('C1'), /대표님 승인 없이 AI 자동 작성/);
+  assert.match(textOf('S_REVIEW'), /원본↔대장 동기화 잠금/);
+
+  const discussions = JSON.parse(readFileSync(join(projectDir, 'knowledge', 'workflow-map', 'discussions.json'), 'utf8'));
+  const npmScripts = JSON.parse(readFileSync(join(projectDir, 'package.json'), 'utf8')).scripts;
+  assert.deepEqual(findStaleStageBodies({discussions, npmScripts}), []);
 });

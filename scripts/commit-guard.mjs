@@ -324,6 +324,35 @@ export async function findRepairRecordProblems(repairsDoc, {commitExists} = {}) 
     .map((p) => `[수리 기록 누락] ${p}`);
 }
 
+/**
+ * 원본 문서↔지도 대장 동기화 잠금(4-3, 2026-12-06):
+ * 공통 운영 지도·블로그·유튜브·커뮤니티 등 대장(charter.json)이 가리키는 원본 문서가 바뀌었는데
+ * 대장 문구·연결이 그대로여서 어긋나면 커밋을 막는다.
+ */
+export async function findCharterSyncProblems(stagedFiles, readText) {
+  const files = Array.isArray(stagedFiles) ? stagedFiles : [];
+  const {CHARTER_REL, checkCharter} = await import('./workflow-map.mjs');
+  let charter;
+  try {
+    charter = JSON.parse(readText(CHARTER_REL) || 'null');
+  } catch {
+    return [`[원본↔지도 대장 어긋남] ${CHARTER_REL}을 JSON으로 읽을 수 없음`];
+  }
+  if (!charter) return [];
+  const watched = new Set([CHARTER_REL]);
+  const addSrc = (s) => { if (s?.path) watched.add(s.path); };
+  addSrc(charter.channelSlogan?.source);
+  for (const p of charter.channelPrinciples || []) addSrc(p?.source);
+  addSrc(charter.mindmapSlogan?.source);
+  for (const p of charter.mindmapPrinciples || []) addSrc(p?.source);
+  for (const l of charter.safetyLines || []) addSrc(l?.source);
+  for (const sl of charter.sloganLinks || []) addSrc(sl?.source);
+  for (const rr of charter.repairRules || []) addSrc(rr?.source);
+  if (!files.some((f) => watched.has(f))) return [];
+  const {problems} = checkCharter(charter, readText);
+  return problems.map((p) => `[원본↔지도 대장 어긋남] ${p} — 원본 문서와 ${CHARTER_REL}을 함께 맞춘다`);
+}
+
 async function preCommit() {
   // 지운 파일·이름 바꾼 파일까지 넣은 목록으로 판단한다(2026-11-27 재검수, preCommitPlan 설명).
   const plan = preCommitPlan(stagedChanges());
@@ -373,6 +402,16 @@ async function preCommit() {
     const stagedRepairs = readJsonAt(':knowledge/workflow-map/repairs.json');
     problems.push(...await findRepairRecordProblems(stagedRepairs));
   }
+
+  // 원본 문서↔지도 대장 동기화 잠금(4-3): 대장이 가리키는 원본 문서나 대장 자체를 바꿀 때 문구 어긋남을 막는다.
+  const stagedAcmr = listStaged('ACMR');
+  const readStagedOrDisk = (rel) => {
+    if (stagedAcmr.includes(rel)) {
+      try { return git(['show', `:${rel}`]); } catch { /* fallback */ }
+    }
+    try { return readFileSync(join(projectDir, rel), 'utf8'); } catch { return ''; }
+  };
+  problems.push(...await findCharterSyncProblems(stagedAcmr, readStagedOrDisk));
 
   if (plan.governance) {
     const gov = await auditGovernance(projectDir);

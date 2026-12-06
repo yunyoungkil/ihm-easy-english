@@ -73,4 +73,30 @@ test('실제 대장: 고정 안전선 23개가 모두 있고, 원본 문구·검
   assert.ok(readText('AGENTS.md').includes('지도는 대표님과 AI가 함께 쓰는 하나의 머리다'));
   assert.equal(charter.mindmapPrinciples.length, 5);
   assert.ok(charter.mindmapPrinciples.every((p) => p.source?.path === 'AGENTS.md'));
+  assert.equal(charter.repairRules.length, 5);
+});
+
+test('findCharterSyncProblems(4-3): 원본 문서 문구가 바뀌었는데 대장이 그대로면 커밋을 막고, 같이 맞추면 통과한다', async () => {
+  const {findCharterSyncProblems} = await import('../commit-guard.mjs');
+  const charterObj = sample();
+  const disk = {
+    [CHARTER_REL]: JSON.stringify(charterObj),
+    'a.md': '사명은 고정 · 탈평균 · 3060 · 날조 · 워터마크',
+    't.mjs': 'function guard() {}',
+    'other.md': '무관한 문서',
+  };
+
+  // 무관한 파일만 staged면 건너뜀
+  assert.deepEqual(await findCharterSyncProblems(['other.md'], (p) => disk[p] || ''), []);
+
+  // a.md에서 '사명은 고정'을 바꾸고 charter.json은 그대로면 차단
+  const brokenFiles = {...disk, 'a.md': '바뀐 슬로건 · 탈평균 · 3060 · 날조 · 워터마크'};
+  const msgs = await findCharterSyncProblems(['a.md'], (p) => brokenFiles[p] || '');
+  assert.ok(msgs.some((m) => m.startsWith('[원본↔지도 대장 어긋남]')));
+
+  // charter.json도 같이 맞추면 통과
+  const syncedCharter = sample();
+  syncedCharter.channelSlogan = {text: '바뀐 슬로건', source: {path: 'a.md', has: '바뀐 슬로건'}};
+  const syncedFiles = {...brokenFiles, [CHARTER_REL]: JSON.stringify(syncedCharter)};
+  assert.deepEqual(await findCharterSyncProblems(['a.md', CHARTER_REL], (p) => syncedFiles[p] || ''), []);
 });

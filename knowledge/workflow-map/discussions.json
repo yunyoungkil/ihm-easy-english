@@ -56,7 +56,18 @@
         "label": "위키 전체 목차"
       }
     ],
-    "comments": {},
+    "comments": {
+      "_전체": {
+        "targetText": "논의 전체",
+        "comments": [
+          {
+            "text": "기록 확인(12/06, Claude): 옛 연출 자료집은 고리가 아예 없던 게 아니라 글로만 이어져 있었다. 11/12 만들 때 기획 입력 7절·자료집 찾기 명령·기획 스킬 04 안내·대시보드 페이지 네 곳에 연결했고, 11/14엔 '화면 설계 전에 자료집부터 본다' 규칙(3-0)까지 넣었다. 그래도 11/16 대표님 지적대로 안 봤다. 빠진 것은 '꺼냈는지 확인하는 장치'(시트 화면 줄마다 어느 장면을 썼는지 적게 하고 비면 막는 검사)였고, 11/19엔 옛 계산 배수(2,380배)가 위로 오르고 우리 채널과 안 맞는 영상이 섞이는 품질 문제도 있었다. 12/03 옛 수집기와 함께 지움. 그래서 이 서랍은 연결 문구가 아니라 시트 화면 줄 출처 칸 + 비면 막는 검사가 핵심이다.",
+            "by": "AI",
+            "at": "2026-12-06T23:40:05+09:00"
+          }
+        ]
+      }
+    },
     "appliedItems": {},
     "linkItems": [
       {
@@ -1587,7 +1598,7 @@
   {
     "id": "2026-12-05-stage-body-follows-decisions",
     "date": "2026-12-05",
-    "status": "discussing",
+    "status": "applied",
     "source": "chat",
     "title": "결정·정책·규칙이 지도 단계 본문까지 바꾸게 · 마인드맵 슬로건/5대 원칙 · 채널 안전선·정책을 지도 맨 위에 · 수리 근거는 고친 단계에(안건 D)",
     "summary": "지금은 결정을 반영해도 단계 칸 아래에 메모만 늘고 본문(도구·정책 규칙·점검 항목)은 손으로 적은 낡은 글 그대로이며, 채널 슬로건·4대 원칙·고정 안전선과 마인드맵 운영 슬로건·5대 원칙이 지도 맨 위에 연결돼 있지 않다. 마인드맵 운영 슬로건과 5대 원칙을 먼저 확정하고, 결정이 단계 본문을 직접 고치게 바꾼 뒤, 현재 정해진 정책·규칙·고정 안전선 23개 전체를 지도 맨 위에서 지키는 단계·검사 코드와 줄로 잇는다(시간·토큰 날 때 한 단계씩 진행할 수 있도록 5단계 24개 묶음으로 세분화). (12/05 오후 추가 · 안건 D) 고장·수리 근거도 글로만 흩어 두지 않고 고친 단계 상자에 붙여, 같은 단계가 다시 고장 나면 AI가 지난 수리 근거부터 보고 고치게 한다. 지도 맨 위 시각은 '그린 시각' 대신 '문제 수정 시각'(근거 있는 수리가 확인됐을 때만 바뀜)과 '상태 확인 시각'(단계 불 색깔이 실제로 바뀐 때만 바뀜) 두 개로 나눈다. 수리 기록 규칙 5개와 '근거 없음' 표시를 만들고, 지난 저장 기록은 자동으로 잇는다. 안건 D는 10개 묶음(어림 3시간 15분)이고, 앞서 꼭 필요한 수리 3건은 12/05에 먼저 끝냈다.",
@@ -1724,7 +1735,7 @@
     "linkItems": [
       {
         "id": "stepD0-verify-shared-loop",
-        "label": "⬜ D-0 · 선행 수리 실전 확인: 12/07 새벽 뒤 노트북에서 (5분)"
+        "label": "🔄 D-0 · 선행 수리 실전 확인: 12/07 새벽 뒤 노트북에서 (메모 test-20261205-1 추적)"
       },
       {
         "id": "step0-1-mindmap-charter",
@@ -1780,27 +1791,27 @@
       },
       {
         "id": "step3-1-youtube-front",
-        "label": "⬜ 3-1 · 낡은 본문 정리: 유튜브 앞단 Y1~Y3-검수 (25분)"
+        "label": "✅ 3-1 · 낡은 본문 정리: 유튜브 앞단 Y1~Y3-검수 (12/06 완료)"
       },
       {
         "id": "step3-2-youtube-back",
-        "label": "⬜ 3-2 · 낡은 본문 정리: 유튜브 뒷단 Y4~Y6 (25분)"
+        "label": "✅ 3-2 · 낡은 본문 정리: 유튜브 뒷단 Y4~Y6 (12/06 완료)"
       },
       {
         "id": "step3-3-tech-blog",
-        "label": "⬜ 3-3 · 낡은 본문 정리: 가전 블로그 B1~B4-검수 (20분)"
+        "label": "✅ 3-3 · 낡은 본문 정리: 가전 블로그 B1~B4-검수 (12/06 완료)"
       },
       {
         "id": "step3-4-english-blog",
-        "label": "⬜ 3-4 · 낡은 본문 정리: 영어 블로그 E1~E3 (15분)"
+        "label": "✅ 3-4 · 낡은 본문 정리: 영어 블로그 E1~E3 (12/06 완료)"
       },
       {
         "id": "step3-5-community",
-        "label": "⬜ 3-5 · 낡은 본문 정리: 커뮤니티 C1~C2 (15분)"
+        "label": "✅ 3-5 · 낡은 본문 정리: 커뮤니티 C1~C2 (12/06 완료)"
       },
       {
         "id": "step3-6-common",
-        "label": "⬜ 3-6 · 낡은 본문 정리: 공통 안전선·지도 S-검수 (20분)"
+        "label": "✅ 3-6 · 낡은 본문 정리: 공통 안전선·지도 S-검수 (12/06 완료)"
       },
       {
         "id": "step4-1-charter-registry",
@@ -1816,7 +1827,7 @@
       },
       {
         "id": "step4-3-source-sync-lock",
-        "label": "⬜ 4-3 · 원본 문서↔지도 자동 동기화 잠금 및 마감 (25분)"
+        "label": "✅ 4-3 · 원본 문서↔지도 대장 자동 동기화 잠금 및 마감 (12/06 완료)"
       }
     ],
     "suggestedLinks": [
@@ -2000,6 +2011,16 @@
         "itemId": "stepD-repair-records-and-history",
         "stageId": "S_REVIEW",
         "targetLabel": "안건 D 수리 근거 기록·자동 판정·이력"
+      },
+      {
+        "itemId": "step3-stage-body-cleanup",
+        "stageId": "Y4_REVIEW",
+        "targetLabel": "3-1~3-6 단계 본문 6묶음 정리"
+      },
+      {
+        "itemId": "step4-3-charter-sync-lock",
+        "stageId": "S_REVIEW",
+        "targetLabel": "4-3 원본↔지도 대장 동기화 잠금"
       }
     ],
     "appliedItems": {
@@ -2163,6 +2184,70 @@
           {
             "stage": "S_REVIEW",
             "has": "scripts/repair-records.mjs"
+          }
+        ]
+      },
+      "step3-stage-body-cleanup": {
+        "state": "active",
+        "note": "3-1~3-6: 23개 단계(유튜브 앞·뒷단, 가전·영어 블로그, 커뮤니티, 공통 S-검수) 본문·도구·점검 항목을 최신 결정에 맞춤",
+        "wiredIn": [
+          {
+            "path": "scripts/workflow-map.mjs",
+            "has": "워터마크 출처별 자르기(찍히는 출처만 가운데 12.5% 자르기, 나머지 0px 확인)"
+          },
+          {
+            "path": "scripts/workflow-map.mjs",
+            "has": "scripts/blog/blog-resume.mjs"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/workflow-map.test.mjs",
+              "has": "3-1~3-6: 23개 단계 본문이 6개 묶음의 최신 결정과 일치하고 낡은 본문 0건이다"
+            }
+          ]
+        },
+        "verify": {
+          "evidence": "12/06 workflow-map.test.mjs 3-1~3-6 일치 및 findStaleStageBodies 0건 확인"
+        },
+        "stageBody": [
+          {
+            "stage": "Y4_REVIEW",
+            "has": "워터마크 출처별 자르기"
+          },
+          {
+            "stage": "B4_REVIEW",
+            "has": "scripts/blog/blog-resume.mjs"
+          }
+        ]
+      },
+      "step4-3-charter-sync-lock": {
+        "state": "active",
+        "note": "4-3: 원본 문서(AGENTS.md 등)의 슬로건·원칙·안전선 문구가 바뀌었는데 charter.json이 그대로면 커밋을 차단",
+        "wiredIn": [
+          {
+            "path": "scripts/commit-guard.mjs",
+            "has": "export async function findCharterSyncProblems"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/workflow-charter.test.mjs",
+              "has": "findCharterSyncProblems(4-3): 원본 문서 문구가 바뀌었는데 대장이 그대로면 커밋을 막고, 같이 맞추면 통과한다"
+            }
+          ]
+        },
+        "verify": {
+          "evidence": "12/06 workflow-charter.test.mjs findCharterSyncProblems 통과 확인"
+        },
+        "stageBody": [
+          {
+            "stage": "S_REVIEW",
+            "has": "원본↔대장 동기화 잠금"
           }
         ]
       }

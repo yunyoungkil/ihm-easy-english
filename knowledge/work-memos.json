@@ -77,9 +77,9 @@
       "pc": "DESKTOP-GPI3LM1",
       "ai": "Claude Opus 5.5",
       "source": "대화 eee92324-56ef-43a3-99da-14e9978dc64d",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-06T22:49:34+09:00",
+      "evidence": "허브 101편 모두 새 계산(정상 83·보류 18), 옛 계산 0편. 경쟁 영상 목록 화면에서 '(옛 계산)' 0건 확인. 시험 3개 통과",
       "route": "discussion",
       "comments": [
         {
@@ -106,6 +106,11 @@
           "text": "12/06 화면 확인: 시트에 안 쓰인 영상은 새 계산이 위·옛 계산이 아래로 정상. 남은 착시는 맨 위 '시트에 쓰인 23편' 안에 옛 계산이 22편이라 2,379배가 2번째 줄에 보이는 것입니다. 이건 ②(옛 41편을 새 계산으로 다시 셈)를 하면 같이 풀립니다. 12/14 정산 뒤 순서대로 하겠습니다.",
           "by": "AI",
           "at": "2026-12-06T20:27:23+09:00"
+        },
+        {
+          "text": "12/06 ②③ 끝: 옛 41편을 새 계산으로 다시 셌습니다. 25편은 새 배수, 16편은 '판정 보류'(채널이 오래 쉬었거나 비교 영상 부족). 경쟁 영상 목록에서 '(옛 계산)'은 0건입니다. 옛 값은 지우지 않고 남겼습니다.",
+          "by": "AI",
+          "at": "2026-12-06T22:49:33+09:00"
         }
       ],
       "movedTo": "2026-12-05-plan-hub-legacy-ratio"
@@ -1832,11 +1837,29 @@
         30
       ],
       "startedAt": "2026-12-06T22:41:51+09:00",
-      "endedAt": null,
-      "actualMin": null,
+      "endedAt": "2026-12-06T22:46:21+09:00",
+      "actualMin": 5,
       "memoId": "",
       "pc": "DESKTOP-UA9AKL2",
-      "ai": "Claude Opus 5.5"
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
+    },
+    {
+      "id": "time-20261206-33",
+      "task": "옛 계산 배수 41편 새 계산으로 다시 셈(논의 hub-legacy-ratio ②)",
+      "estimateMin": [
+        30,
+        60
+      ],
+      "startedAt": "2026-12-06T22:46:32+09:00",
+      "endedAt": "2026-12-06T22:49:38+09:00",
+      "actualMin": 3,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
     }
   ],
   "ideaComments": {

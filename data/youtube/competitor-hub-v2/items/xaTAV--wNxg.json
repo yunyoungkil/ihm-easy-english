@@ -10,15 +10,23 @@
   "publishedAt": "2026-10-02T09:00:04Z",
   "durationSec": 745,
   "stats": {
-    "viewCount": 289800,
-    "likeCount": 1889,
+    "viewCount": 292736,
+    "likeCount": 1895,
     "commentCount": 27
   },
   "ratio": {
-    "outlierRatio": 13.92,
-    "ratioMethod": "legacy-outlier-report",
-    "ratioStatus": "ok",
-    "peerMedianViews": null
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-06T13:48:23.392Z",
+    "outlierRatio": null,
+    "ratioDenominator": null,
+    "ratioPeerCount": 3,
+    "ratioStatus": "hold",
+    "ratioReason": "같은 형식 비교 영상이 3편뿐이라(최소 5편) 표본 부족으로 판정 보류",
+    "legacyOutlierRatio": 13.92,
+    "legacyRecheck": {
+      "at": "2026-12-06T13:48:23.392Z",
+      "result": "hold"
+    }
   },
   "pacing": {
     "count": 12,

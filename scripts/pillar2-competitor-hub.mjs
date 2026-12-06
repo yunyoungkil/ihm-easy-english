@@ -231,7 +231,7 @@ export function parseAnalysisJson(text = '') {
   return JSON.parse(s);
 }
 const COMMENT_TARGET_MAX = 250; // allow-literal: 결정문 7번 인기순 200~300개 상한
-const SHORT_MAX_SECONDS = 180; // allow-literal: 유튜브 쇼츠 길이 기준(초)
+export const SHORT_MAX_SECONDS = 180; // allow-literal: 유튜브 쇼츠 길이 기준(초)
 const QUOTE_MAX_CHARS = 160; // allow-literal: 짧은 인용 1~2줄 보존 상한
 
 const SPONSOR_RE = /유료\s*광고|협찬|제공받아|소정의\s*원고료|할인\s*코드|쿠폰\s*코드|광고\s*포함/i;
@@ -246,7 +246,7 @@ const EDU_TEACHING_CUE_RE = /입술|혀\s*위치|강세|연음|파닉스|법칙|
 const COMMERCIAL_INQUIRY_RE = /앱\s*이름|무슨\s*앱|어플|교재\s*(?:이름|추천|뭐)|책\s*(?:이름|추천)|학원\s*(?:어디|추천)|수강료|가격이|구매처|링크\s*어디|무슨\s*강의/i;
 const TECH_COMPLAINT_RE = /화질|음질|볼륨|소리가\s*(?:작|안)|자막\s*(?:오타|이\s*안|깨)|싱크|편집이|브금|bgm|배경음|모자이크/i;
 
-function loadEnvApiKey(projectDir) {
+export function loadEnvApiKey(projectDir) {
   if (process.env.YOUTUBE_API_KEY?.trim()) return process.env.YOUTUBE_API_KEY.trim();
   const envPath = path.join(projectDir, '.env');
   if (existsSync(envPath)) {
@@ -502,7 +502,7 @@ export function verifyAnalysisQuotes({packaging = {}, narration = {}, comments =
   };
 }
 
-async function ytApi(endpoint, params, apiKey, fetchImpl = globalThis.fetch) {
+export async function ytApi(endpoint, params, apiKey, fetchImpl = globalThis.fetch) {
   const url = new URL(`https://www.googleapis.com/youtube/v3/${endpoint}`);
   url.search = new URLSearchParams({...params, key: apiKey});
   const res = await fetchImpl(url, {signal: AbortSignal.timeout(20_000)});
@@ -586,7 +586,7 @@ async function fetchCommentsTop(videoId, apiKey, fetchImpl = globalThis.fetch) {
   return items.slice(0, COMMENT_TARGET_MAX);
 }
 
-async function fetchChannelRecentVideos(channelId, apiKey, fetchImpl = globalThis.fetch) {
+export async function fetchChannelRecentVideos(channelId, apiKey, fetchImpl = globalThis.fetch) {
   const ch = await ytApi('channels', {part: 'contentDetails', id: channelId}, apiKey, fetchImpl);
   const uploadsId = ch?.items?.[0]?.contentDetails?.relatedPlaylists?.uploads;
   if (!uploadsId) return [];

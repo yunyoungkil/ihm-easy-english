@@ -10,15 +10,24 @@
   "publishedAt": "2026-10-11T03:35:41Z",
   "durationSec": 868,
   "stats": {
-    "viewCount": 364882,
-    "likeCount": 10386,
-    "commentCount": 103
+    "viewCount": 371788,
+    "likeCount": 10596,
+    "commentCount": 106
   },
   "ratio": {
-    "outlierRatio": 38.75,
-    "ratioMethod": "legacy-outlier-report",
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-06T13:48:23.392Z",
+    "outlierRatio": 53.42,
+    "ratioDenominator": 6960,
+    "ratioPeerCount": 13,
     "ratioStatus": "ok",
-    "peerMedianViews": null
+    "ratioReason": null,
+    "ratioSource": "우리 계산",
+    "legacyOutlierRatio": 38.75,
+    "legacyRecheck": {
+      "at": "2026-12-06T13:48:23.392Z",
+      "result": "ok"
+    }
   },
   "pacing": {
     "count": 29,

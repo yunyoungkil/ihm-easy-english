@@ -10,15 +10,23 @@
   "publishedAt": "2024-08-06T03:40:00Z",
   "durationSec": 37,
   "stats": {
-    "viewCount": 304815,
-    "likeCount": 3651,
+    "viewCount": 315709,
+    "likeCount": 3708,
     "commentCount": 23
   },
   "ratio": {
-    "outlierRatio": 32.81,
-    "ratioMethod": "legacy-outlier-report",
-    "ratioStatus": "ok",
-    "peerMedianViews": null
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-06T13:48:23.392Z",
+    "outlierRatio": null,
+    "ratioDenominator": null,
+    "ratioPeerCount": 0,
+    "ratioStatus": "hold",
+    "ratioReason": "채널의 가장 최근 업로드가 48일 전이라 비교 기준이 낡아 판정 보류",
+    "legacyOutlierRatio": 32.81,
+    "legacyRecheck": {
+      "at": "2026-12-06T13:48:23.392Z",
+      "result": "hold"
+    }
   },
   "pacing": {
     "count": 0,

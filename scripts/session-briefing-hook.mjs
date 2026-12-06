@@ -28,6 +28,7 @@ import {loadPending, pendingBriefingLine} from './hub-pending.mjs';
 import {auditGovernance, wikiHealthLine} from './lint-knowledge.mjs';
 import {startBackgroundSync} from './pc-sync.mjs';
 import {startNaverAutoInBackground} from './pillar1-keywords.mjs';
+import {ownerWritesPendingLine, pushOwnerWrites, readOwnerWritesPending} from './owner-write-push.mjs';
 import {describeResult, redrawWorkflowMap, safePull} from './safe-pull.mjs';
 import {setupAutomationChrome} from './setup-automation-chrome.mjs';
 import {loadWorkMemos, renderWorkMemoSection} from './work-memo.mjs';
@@ -68,6 +69,13 @@ if (process.env.BRIEFING_NO_SYNC !== '1') {
     const pulled = await safePull({projectDir, redrawMap: 'always'});
     if (pulled.map === undefined) await redrawWorkflowMap(projectDir); // 받기가 막혀도 지금 상태로는 그린다
     if (pulled.ok === false || pulled.skipped === undefined && (pulled.restored.length > 0 || pulled.conflictsNonData.length > 0)) pullNote = `[git 받기] ${describeResult(pulled)}`;
+    // 지난번에 못 올린 대표님 글(지도·메모함)은 받은 뒤 바로 올린다(2026-12-06 대표님: 두 PC 지도가 같아야 한다).
+    if (pulled.ok !== false && readOwnerWritesPending(projectDir).count > 0) {
+      const sent = await pushOwnerWrites({projectDir});
+      await redrawWorkflowMap(projectDir);
+      const left = ownerWritesPendingLine(readOwnerWritesPending(projectDir));
+      if (!sent.ok && left) pullNote = [pullNote, `[대표님 글 올리기] ${left}`].filter(Boolean).join(' / ');
+    }
   } catch (err) {
     pullNote = `[git 받기] 받기 실패: ${err.message}`;
   }

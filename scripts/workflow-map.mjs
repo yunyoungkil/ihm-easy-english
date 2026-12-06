@@ -4,6 +4,7 @@
 // 머메이드(Mermaid) 순서도 5종 + 마크맵(Markmap) 마인드맵 + 허브 README + AI 진입점(ai-summary.md) + 화면(viewer.html)을 만든다.
 // 2026-12-04 개편: 대표님은 한눈에(고장·대표님 확인·점검·정리·최근 결정), AI는 진입점 한 장으로 원인·고칠 곳·정책을 찾는다.
 
+import {ownerWritesPendingLine, readOwnerWritesPending} from './owner-write-push.mjs';
 import {createHash} from 'node:crypto';
 import {existsSync, mkdirSync, readdirSync, readFileSync, statSync, utimesSync, writeFileSync} from 'node:fs';
 import {basename, dirname, join, relative, resolve} from 'node:path';
@@ -1768,6 +1769,7 @@ export async function scanWorkflowState(projectDir, {now = new Date()} = {}) {
   evaluated.dailyLoopHost = latestLoop.host;
   evaluated.dataMapRows = dataMapRows;
   evaluated.nowIso = nowDate.toISOString();
+  evaluated.ownerWritesPending = readOwnerWritesPending(projectDir); // 안 올린 대표님 글(2026-12-06, PC마다 따로)
   return evaluated;
 }
 
@@ -2991,6 +2993,9 @@ export function buildFixList(state, model = buildDataFlowModel(state)) {
     out[bucketOf(f.status)].push(entry);
     if (f.cause) byCause.set(f.cause, entry);
   }
+  // 대표님 글이 다른 PC로 안 올라갔으면 맨 위 고장에 띄운다(2026-12-06 대표님: 지도는 대표님과 AI의 머리, 두 PC가 같아야 한다).
+  const ownerLine = ownerWritesPendingLine(state.ownerWritesPending);
+  if (ownerLine) out.broken.unshift({target: '', where: '대표님 글 올리기', also: [], alsoTargets: [], bucket: 'broken', text: ownerLine, who: 'AI', fix: 'scripts/owner-write-push.mjs', raw: '', cause: 'owner-writes-pending', files: []});
   const cleanupWho = 'AI 초안 → 대표님 확인';
   for (const f of model.files) {
     if (f.unused) out.cleanup.push({target: f.nodeId, where: `${f.label}(${f.short})`, text: '쓰는 곳을 못 찾음(지도·코드·문서 모두) — 연결하거나 지울지 확인', who: cleanupWho, fix: f.path, files: []});

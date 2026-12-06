@@ -69,6 +69,7 @@ import { setThumbnailPick, setTitlePick, loadSheets as loadTransformSheets, vali
 import { loadCreatorStudy, saveCreatorStudy, loadAllCreatorStudies, collectReviewItems, patchCreatorStudy, applyStudyEditsToSheet, extractCutEnglish, checkApplyGuard, effectiveCutTexts, SAFE_SHEET_ID_RE } from './creator-study.mjs';
 import { answerStudentQuestion, feedbackViewerGuess, feedbackScriptEdit, reviewFullScript, parseFullScriptReview, parseScriptVerdict, stripScriptVerdictLine } from './creator-study-tutor.mjs';
 import { findNarrationTells, extractFixPairs, loadFixPairs, appendFixPairs } from './narration-tells.mjs';
+import { queueOwnerWritePush } from './owner-write-push.mjs';
 import { applyDiscussionComment, applyOwnerBug, applyOwnerComment, applyOwnerIdea, discussionThreadsForView, loadDiscussions, loadWorkMemos, parseIdeaMemo, saveDiscussions, saveWorkMemos } from './work-memo.mjs';
 
 function hubItemToReportShape(item) {
@@ -6007,6 +6008,7 @@ const server = createServer(async (req, res) => {
       if (out.status !== 200) return json(res, out.status, {error: out.error});
       saveDiscussions(projectDir, out.discussions);
       await regenerateWorkflowMap();
+      queueOwnerWritePush(projectDir, {kind: '논의 코멘트', file: 'knowledge/workflow-map/discussions.json'}); // 다른 PC 지도에 바로 보이게(2026-12-06)
       return json(res, 200, {ok: true, comments: out.comments, threads: discussionThreadsForView(out.discussion)});
     }
     // 연결 지도 메모함(아이디어·버그·기능·테스트)에 대표님이 코멘트를 달거나 고친다(2026-12-05 사용자 요청). 잠금 판정은 work-memo.mjs 한 곳.
@@ -6020,6 +6022,7 @@ const server = createServer(async (req, res) => {
       if (out.status !== 200) return json(res, out.status, {error: out.error});
       saveWorkMemos(projectDir, out.store);
       await regenerateWorkflowMap();
+      queueOwnerWritePush(projectDir, {kind: '메모 코멘트', file: 'knowledge/work-memos.json'});
       return json(res, 200, {ok: true, comments: out.comments});
     }
     // 대표님이 지도 메모함에서 아이디어·버그를 직접 쓰고 고치고 지운다(2026-12-06 대표님 확정). 허용 여부·글 처리는 work-memo.mjs 한 곳.
@@ -6032,6 +6035,7 @@ const server = createServer(async (req, res) => {
       await writeFile(ideaPath, out.md, 'utf8');
       if (out.store) saveWorkMemos(projectDir, out.store);
       await regenerateWorkflowMap();
+      queueOwnerWritePush(projectDir, {kind: '아이디어', file: 'knowledge/idea-memo.md'});
       return json(res, 200, {ok: true, ideaKey: out.ideaKey || ''});
     }
     if (req.method === 'POST' && url.pathname === '/api/workflow-map/owner-bug') {
@@ -6040,6 +6044,7 @@ const server = createServer(async (req, res) => {
       if (out.status !== 200) return json(res, out.status, {error: out.error});
       saveWorkMemos(projectDir, out.store);
       await regenerateWorkflowMap();
+      queueOwnerWritePush(projectDir, {kind: '버그', file: 'knowledge/work-memos.json'});
       return json(res, 200, {ok: true, id: out.id});
     }
     if (req.method === 'POST' && url.pathname === '/api/workflow-map/apply') {
@@ -6057,6 +6062,7 @@ const server = createServer(async (req, res) => {
       }
       await writeFile(discussionsPath, JSON.stringify(list, null, 2) + '\n', 'utf8');
       await regenerateWorkflowMap();
+      queueOwnerWritePush(projectDir, {kind: '논의 상태', file: 'knowledge/workflow-map/discussions.json'});
       return json(res, 200, {ok: true, discussion: target});
     }
     // 미리보기용 원본 파일(그림·영상·소리·PDF만). 경로 검사는 /api/workflow-map/file과 같다(2026-12-05).

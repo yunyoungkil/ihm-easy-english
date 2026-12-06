@@ -658,9 +658,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-06T15:37:04+09:00",
+      "evidence": "12/06 3묶음: scripts/owner-write-push.mjs + 서버 대표님 글 저장 5곳(논의 코멘트·메모 코멘트·아이디어·버그·논의 상태)에서 그 파일만 바로 커밋·푸시, 실패 시 지도 맨 위 '안 올린 대표님 글 N건'·다음 대화 시작 때 다시 올림. owner-write-push.test.mjs 실제 git 저장소 시험 # pass 4 # fail 0. 실제 대표님 글 확인은 새 test 메모로.",
       "route": "discussion",
       "comments": [
         {
@@ -789,6 +789,30 @@
           "text": "12/07 새벽 확인(D-0와 같이), 12/10 EP37 정산 때 다시 본다.",
           "by": "AI",
           "at": "2026-12-06T15:29:58+09:00"
+        }
+      ]
+    },
+    {
+      "id": "test-20261206-5",
+      "kind": "test",
+      "title": "대표님이 지도에 쓴 글이 저절로 올라가 다른 PC 지도에 뜨는지",
+      "detail": "12/06 3묶음: 서버가 대표님 글 저장 직후 그 파일만 커밋·푸시. 시험은 임시 저장소로만 돌렸고, 실제 대표님 글로는 아직 안 돌려 봄. 확인: 대표님 다음 코멘트 뒤 git log에 '대표님 글 자동 올림' 커밋이 있고 다른 PC 지도에 보이는지.",
+      "stageIds": [
+        "S_REVIEW"
+      ],
+      "createdAt": "2026-12-06T15:37:04+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "대표님이 다음에 지도에 글을 쓰면 AI가 커밋 기록과 다른 PC 화면으로 확인하고 닫습니다. 대표님이 따로 할 일은 없습니다.",
+          "by": "AI",
+          "at": "2026-12-06T15:37:04+09:00"
         }
       ]
     }
@@ -928,6 +952,22 @@
       "startedAt": "2026-12-06T15:18:21+09:00",
       "endedAt": "2026-12-06T15:29:59+09:00",
       "actualMin": 12,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
+    },
+    {
+      "id": "time-20261206-9",
+      "task": "PC 맥락 3묶음 대표님 글 바로 올리기",
+      "estimateMin": [
+        15,
+        40
+      ],
+      "startedAt": "2026-12-06T15:31:47+09:00",
+      "endedAt": "2026-12-06T15:39:56+09:00",
+      "actualMin": 8,
       "memoId": "",
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",

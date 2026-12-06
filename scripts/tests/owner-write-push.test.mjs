@@ -1,0 +1,107 @@
+// 대표님 글 바로 올리기(2026-12-06, bug-20261206-6): 실제 git 임시 저장소 두 개와 원격 하나로 끝까지 돌려 본다.
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {dirname, join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import test from 'node:test';
+import {OWNER_WRITE_FILES, ownerWritesPendingLine, pushOwnerWrites, readOwnerWritesPending} from '../owner-write-push.mjs';
+import {buildFixList} from '../workflow-map.mjs';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const git = (cwd, ...args) => execFileSync('git', args, {cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']});
+
+function setup() {
+  const base = mkdtempSync(join(tmpdir(), 'owner-push-'));
+  const remote = join(base, 'remote.git');
+  git(base, 'init', '--bare', '-b', 'main', remote);
+  const clone = (name) => {
+    const dir = join(base, name);
+    git(base, 'clone', '-q', remote, dir);
+    git(dir, 'config', 'user.name', 'test');
+    git(dir, 'config', 'user.email', 'test@example.com');
+    git(dir, 'config', 'core.hooksPath', join(base, 'no-hooks'));
+    return dir;
+  };
+  const a = clone('a');
+  git(a, 'checkout', '-q', '-b', 'main');
+  for (const f of [...OWNER_WRITE_FILES, 'scripts/other.mjs']) {
+    mkdirSync(join(a, dirname(f)), {recursive: true});
+    writeFileSync(join(a, f), 'v1\n');
+  }
+  git(a, 'add', '.');
+  git(a, 'commit', '-q', '-m', 'init');
+  git(a, 'push', '-q', '-u', 'origin', 'main');
+  const b = clone('b');
+  return {base, remote, a, b, cleanup: () => rmSync(base, {recursive: true, force: true})};
+}
+
+test('대표님 글 파일만 커밋·푸시하고 다른 바뀐 파일은 그대로 둔다', async () => {
+  const t = setup();
+  try {
+    writeFileSync(join(t.a, 'knowledge/workflow-map/discussions.json'), 'owner comment\n');
+    writeFileSync(join(t.a, 'scripts/other.mjs'), 'ai half-done work\n');
+    const r = await pushOwnerWrites({projectDir: t.a, entry: {kind: '논의 코멘트', file: 'knowledge/workflow-map/discussions.json'}});
+    assert.deepEqual([r.ok, r.committed, r.pushed], [true, true, true]);
+    const files = git(t.remote, 'show', '--name-only', '--format=%s', 'main').trim().split(/\r?\n/);
+    assert.match(files[0], /대표님 글 자동 올림: 논의 코멘트/);
+    assert.deepEqual(files.slice(1).filter(Boolean), ['knowledge/workflow-map/discussions.json']);
+    assert.match(git(t.a, 'status', '--porcelain'), /scripts\/other\.mjs/); // AI가 하던 일은 커밋되지 않고 남는다
+    assert.equal(readOwnerWritesPending(t.a).count, 0);
+    // 다른 PC는 받으면 바로 대표님 글을 본다
+    git(t.b, 'pull', '-q');
+    assert.equal(readFileSync(join(t.b, 'knowledge/workflow-map/discussions.json'), 'utf8').replace(/\r\n/g, '\n'), 'owner comment\n'); // 이 PC는 줄끝을 CRLF로 받는다
+  } finally { t.cleanup(); }
+});
+
+test('푸시가 막히면 안 올린 글로 남고, 받은 뒤 다시 올리면 비워진다', async () => {
+  const t = setup();
+  try {
+    // 다른 PC가 먼저 올려서 원격이 앞서 있다
+    writeFileSync(join(t.b, 'scripts/other.mjs'), 'other pc\n');
+    git(t.b, 'commit', '-q', '-am', 'other pc work');
+    git(t.b, 'push', '-q');
+
+    writeFileSync(join(t.a, 'knowledge/work-memos.json'), 'owner memo comment\n');
+    const r = await pushOwnerWrites({projectDir: t.a, entry: {kind: '메모 코멘트', file: 'knowledge/work-memos.json'}});
+    assert.equal(r.ok, false);
+    assert.equal(r.stage, 'push');
+    const pending = readOwnerWritesPending(t.a);
+    assert.equal(pending.count, 1);
+    assert.match(ownerWritesPendingLine(pending), /^안 올린 대표님 글 1건/);
+    // 지도 맨 위 고장 목록에 뜬다
+    const fix = buildFixList({ownerWritesPending: pending}, {stages: [], files: [], loop: {}});
+    assert.equal(fix.broken[0].where, '대표님 글 올리기');
+
+    // 다음 대화 시작: 받은 뒤 다시 올린다
+    git(t.a, 'pull', '-q', '--rebase');
+    const again = await pushOwnerWrites({projectDir: t.a});
+    assert.deepEqual([again.ok, again.pushed], [true, true]);
+    assert.equal(readOwnerWritesPending(t.a).count, 0);
+    assert.equal(ownerWritesPendingLine(readOwnerWritesPending(t.a)), '');
+    assert.match(git(t.remote, 'log', '--format=%s', '-1', 'main'), /메모 코멘트/);
+  } finally { t.cleanup(); }
+});
+
+test('바뀐 대표님 글이 없고 앞선 커밋도 없으면 아무것도 하지 않는다', async () => {
+  const t = setup();
+  try {
+    const head = git(t.a, 'rev-parse', 'HEAD');
+    const r = await pushOwnerWrites({projectDir: t.a});
+    assert.deepEqual([r.ok, r.committed, r.pushed], [true, false, false]);
+    assert.equal(git(t.a, 'rev-parse', 'HEAD'), head);
+  } finally { t.cleanup(); }
+});
+
+test('서버의 대표님 글 저장 자리 다섯 곳과 대화 시작 훅이 바로 올리기를 부른다', () => {
+  const server = readFileSync(join(root, 'scripts', 'youtube-analytics-server.mjs'), 'utf8');
+  for (const route of ['/api/workflow-map/comment', '/api/workflow-map/work-memo-comment', '/api/workflow-map/owner-idea', '/api/workflow-map/owner-bug', '/api/workflow-map/apply']) {
+    const start = server.indexOf(`url.pathname === '${route}'`);
+    assert.ok(start > 0, route);
+    const block = server.slice(start, server.indexOf('return json(res, 200', start));
+    assert.match(block, /queueOwnerWritePush\(projectDir/, `${route}에 바로 올리기 없음`);
+  }
+  const hook = readFileSync(join(root, 'scripts', 'session-briefing-hook.mjs'), 'utf8');
+  assert.ok(hook.indexOf('pushOwnerWrites({projectDir})') > hook.indexOf('await safePull('), '받은 뒤에 남은 대표님 글을 올려야 한다');
+});

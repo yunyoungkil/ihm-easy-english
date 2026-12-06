@@ -1,0 +1,114 @@
+// 대표님 글 바로 올리기(2026-12-06 대표님: 이 PC 지도·메모함에 쓴 글이 다른 PC 지도에도 바로 보여야 한다).
+// 예전에는 대표님 코멘트가 AI가 커밋할 때까지 이 PC에만 남아서, 다른 PC의 AI가 대표님 생각을 모른 채 일했다(bug-20261206-6).
+// 서버가 대표님 글을 저장하면 그 파일만 골라 커밋·푸시한다. 실패하면 '안 올린 대표님 글'로 남겨 지도 맨 위에 보이고,
+// 다음 대화 시작 때(받기 뒤) 다시 올린다. 남은 기록은 .git 안에 둔다(PC마다 따로, 절대 커밋되지 않음).
+import {execFile} from 'node:child_process';
+import {existsSync, readFileSync, writeFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {promisify} from 'node:util';
+
+const execFileAsync = promisify(execFile);
+const GIT_TIMEOUT_MS = 2 * 60 * 1000; // allow-literal: 커밋 전 검사·푸시 한 번 상한 2분
+const ERROR_MAX_CHARS = 300; // allow-literal: 실패 이유 길이 제한
+
+/** 대표님이 화면에서 쓰는 파일(이것만 자동으로 올린다). */
+export const OWNER_WRITE_FILES = Object.freeze([
+  'knowledge/workflow-map/discussions.json',
+  'knowledge/work-memos.json',
+  'knowledge/idea-memo.md',
+]);
+
+export const PENDING_FILE = 'owner-writes-pending.json';
+export const pendingPath = (projectDir) => join(projectDir, '.git', PENDING_FILE);
+
+const errText = (e) => String(e?.stderr || e?.stdout || e?.message || e).replace(/\s+/g, ' ').trim().slice(0, ERROR_MAX_CHARS);
+
+async function defaultGit(args, cwd) {
+  try {
+    const {stdout, stderr} = await execFileAsync('git', args, {cwd, timeout: GIT_TIMEOUT_MS, windowsHide: true, maxBuffer: 16 * 1024 * 1024}); // allow-literal: git 출력 상한 16MB
+    return {code: 0, out: `${stdout}${stderr}`};
+  } catch (err) {
+    return {code: typeof err?.code === 'number' ? err.code : 1, out: errText(err)};
+  }
+}
+
+/** 안 올린 대표님 글 기록을 읽는다. 없거나 깨졌으면 빈 기록. */
+export function readOwnerWritesPending(projectDir) {
+  const p = pendingPath(projectDir);
+  if (!existsSync(p)) return {count: 0, items: [], lastError: ''};
+  try {
+    const j = JSON.parse(readFileSync(p, 'utf8'));
+    const items = Array.isArray(j?.items) ? j.items : [];
+    return {count: items.length, items, lastError: String(j?.lastError || '')};
+  } catch {
+    return {count: 0, items: [], lastError: ''};
+  }
+}
+
+function writePending(projectDir, items, lastError) {
+  if (!existsSync(join(projectDir, '.git'))) return; // 저장소가 아니면 남길 곳이 없다
+  writeFileSync(pendingPath(projectDir), `${JSON.stringify({items, lastError}, null, 2)}\n`, 'utf8');
+}
+
+/**
+ * 대표님 글 파일을 커밋·푸시한다. 던지지 않는다.
+ * entry: {kind: '논의 코멘트'|'메모 코멘트'|'아이디어'|'버그', file} — 실패하면 남은 기록에 쌓인다.
+ * 반환: {ok:true, pushed:boolean, committed:boolean} | {ok:false, stage:'commit'|'push', error}
+ */
+export async function pushOwnerWrites({projectDir, entry = null, now = new Date(), git = defaultGit} = {}) {
+  const run = (...args) => git(args, projectDir);
+  const before = readOwnerWritesPending(projectDir).items;
+  const items = entry ? [...before, {...entry, at: now.toISOString()}] : before;
+
+  const upstream = await run('rev-parse', '--abbrev-ref', '--symbolic-full-name', '@{u}');
+  if (upstream.code !== 0) { // 원격이 없는 저장소(시험용): 올릴 곳이 없으니 기록하지 않는다
+    return {ok: true, pushed: false, committed: false, skipped: '원격 없음'};
+  }
+
+  // 바뀐 대표님 파일만(다른 파일은 손대지 않는다). 경로를 주고 커밋하면 그 파일만 담기고 다른 담김은 그대로 남는다.
+  const status = await run('-c', 'core.quotepath=false', 'status', '--porcelain', '--', ...OWNER_WRITE_FILES);
+  const changed = status.out.split(/\r?\n/).map((l) => l.slice(3).trim()).filter((f) => OWNER_WRITE_FILES.includes(f));
+  let committed = false;
+  if (changed.length) {
+    const label = entry?.kind || '대표님 글';
+    const msg = `대표님 글 자동 올림: ${label} (${changed.map((f) => f.split('/').pop()).join(', ')})`;
+    const c = await run('commit', '-m', msg, '--', ...changed);
+    if (c.code !== 0) {
+      writePending(projectDir, items, `커밋 실패: ${c.out}`);
+      return {ok: false, stage: 'commit', error: c.out};
+    }
+    committed = true;
+  }
+
+  const ahead = await run('rev-list', '--count', '@{u}..HEAD');
+  if (ahead.code === 0 && Number(ahead.out.trim()) === 0) {
+    writePending(projectDir, [], '');
+    return {ok: true, pushed: false, committed};
+  }
+  const pushed = await run('push');
+  if (pushed.code !== 0) {
+    writePending(projectDir, items, `푸시 실패: ${pushed.out}`);
+    return {ok: false, stage: 'push', error: pushed.out};
+  }
+  writePending(projectDir, [], '');
+  return {ok: true, pushed: true, committed};
+}
+
+// 서버에서 글이 연달아 들어와도 커밋이 겹치지 않게 한 줄로 세운다.
+let chain = Promise.resolve();
+/** 서버용: 응답을 기다리게 하지 않고 뒤에서 올린다. 결과는 log로만 남긴다. */
+export function queueOwnerWritePush(projectDir, entry, {log = console.log, push = pushOwnerWrites} = {}) {
+  chain = chain.then(async () => {
+    const r = await push({projectDir, entry});
+    if (!r.ok) log(`[대표님 글 올리기] ${r.stage} 실패 — 지도에 '안 올린 대표님 글'로 남김: ${r.error}`);
+    else if (r.pushed) log(`[대표님 글 올리기] ${entry?.kind || ''} 올림`);
+    return r;
+  }).catch((err) => log(`[대표님 글 올리기] 예외: ${errText(err)}`));
+  return chain;
+}
+
+/** 지도·브리핑용 한 줄. 남은 글이 없으면 빈 문자열. */
+export function ownerWritesPendingLine(pending) {
+  if (!pending?.count) return '';
+  return `안 올린 대표님 글 ${pending.count}건 — 다른 PC 지도에 아직 안 보임${pending.lastError ? ` (${pending.lastError.slice(0, 120)})` : ''}`;
+}

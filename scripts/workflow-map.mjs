@@ -3432,7 +3432,7 @@ export function buildFixList(state, model = buildDataFlowModel(state)) {
     out.stale.push({target: '', where: `확인 기한 지남(${it.checkOn.slice(5).replace('-', '/')})`, also: [], alsoTargets: [], bucket: 'stale', text: `${it.title} (${it.id}) — 확인하고 근거와 함께 닫거나(npm run memo -- done) 날짜를 다시 잡는다(npm run memo -- due ${it.id} --on=YYYY-MM-DD)`, who: 'AI', fix: 'knowledge/work-memos.json', raw: '', cause: 'memo-overdue', files: []});
   }
   if (state.dripHealth) {
-    const item = {target: '', where: '경쟁 분석 20분마다(Y1)', also: [], alsoTargets: [], bucket: state.dripHealth.level, text: state.dripHealth.text, who: 'AI', fix: 'scripts/hub-drip.mjs, scripts/pillar2-competitor-hub.mjs', raw: '', cause: 'hub-drip-zero', files: []};
+    const item = {target: '', where: '경쟁 분석(45~90분 랜덤)(Y1)', also: [], alsoTargets: [], bucket: state.dripHealth.level, text: state.dripHealth.text, who: 'AI', fix: 'scripts/hub-drip.mjs, scripts/pillar2-competitor-hub.mjs', raw: '', cause: 'hub-drip-zero', files: []};
     out[state.dripHealth.level === 'broken' ? 'broken' : 'stale'].push(item);
   }
   // 지도 맨 위 판 대장: 붙은 곳이 사라졌으면 고칠 것, 검사 코드가 없는 안전선은 점검(2026-12-06).

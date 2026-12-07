@@ -44,7 +44,7 @@ import { recordSuccessPatterns } from './success-patterns.mjs';
 import { loadPillar1Store } from './pillar1-keywords.mjs';
 import { LEDGER_REL, loadHubAudienceNeeds, loadHubItems, runPillar2Hub } from './pillar2-competitor-hub.mjs';
 import { runOutcomeFeedbackSync } from './outcome-feedback.mjs';
-import { DRIP_BATCH, DRIP_INTERVAL_MIN, dripStatusLine, nextRandomDripMs, readDripState, runHubDrip } from './hub-drip.mjs';
+import { DRIP_ACTIVITY_KIND, DRIP_BATCH, DRIP_INTERVAL_MIN, dripStatusLine, nextRandomDripMs, readDripState, runHubDrip } from './hub-drip.mjs';
 import { loadPending } from './hub-pending.mjs';
 import {
   DRAWER_CATALOG_REL,
@@ -2713,7 +2713,7 @@ document.addEventListener('click', (e) => {
   }
 });
 
-// 경쟁 영상 분석 대기 한 줄(2026-12-06): 서버가 20분마다 조금씩 분석하는 상태를 헤더 아래에 작은 글로 보인다.
+// 경쟁 영상 분석 대기 한 줄(2026-12-06): 서버가 45~90분 랜덤으로 1편씩 분석하는 상태를 헤더 아래에 작은 글로 보인다.
 function loadHubDripLine() {
   fetch('/api/hub-drip/status').then(function(r) { return r.ok ? r.json() : null; }).then(function(j) {
     var el = document.getElementById('hub-drip-line');
@@ -7289,7 +7289,7 @@ async function runHubDripTick() {
   try {
     const r = await runHubDrip({ projectDir, maxItems: DRIP_BATCH, now: new Date(), runHub: runPillar2Hub });
     if (r.ran) console.log(`[분석 대기] ${r.done}편 분석 · 남음 ${r.left}편${r.blocked ? ' · 유튜브 막힘, 쉼' : ''}`);
-    if (r.ran) recordPcActivity({ kind: '경쟁 분석(20분마다)', stage: 'Y1', text: `${r.done}편 분석 · 남음 ${r.left}편${r.blocked ? ' · 자막 막힘으로 쉼' : ''}` });
+    if (r.ran) recordPcActivity({ kind: DRIP_ACTIVITY_KIND, stage: 'Y1', text: `${r.done}편 분석 · 남음 ${r.left}편${r.blocked ? ' · 자막 막힘으로 쉼' : ''}` });
     if (r.error) console.error('[분석 대기] 오류:', r.error);
   } catch (err) {
     console.error('[분석 대기] 오류:', err.message);

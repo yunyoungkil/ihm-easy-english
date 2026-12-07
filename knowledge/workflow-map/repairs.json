@@ -65,6 +65,51 @@
         "type": "daily-loop",
         "steps": ["codePull"]
       }
+    },
+    {
+      "id": "rep-20261207-pc-sync-revive",
+      "stage": "S_REVIEW",
+      "relatedStages": ["Y1"],
+      "symptom": "12/07 한 PC에서 폐기한 디자인 서랍 시험 이미지(114개)가 구글 드라이브 동기화 때 다시 살아남",
+      "cause": "pc-sync.mjs에 공식 폐기 명부가 없어 드라이브에 남은 사본이 동기화 시 재다운로드됨",
+      "fix": {
+        "commits": ["b9a3cd07"],
+        "files": ["scripts/pc-sync.mjs", "package.json"]
+      },
+      "verify": {
+        "type": "test",
+        "files": ["scripts/tests/pc-sync.test.mjs"]
+      }
+    },
+    {
+      "id": "rep-20261207-lint-prose-paren",
+      "stage": "S_REVIEW",
+      "relatedStages": [],
+      "symptom": "12/07 대표님이 아이디어 카드에 적은 괄호 예시 문장([실전 학습 메모 1줄](예: ...))이 깨진 링크로 오탐되어 S-검수 고장 및 대표님 글 자동 올림이 막힘",
+      "cause": "lint-knowledge.mjs가 마크다운 링크 검사 시 파일 경로가 아닌 예시·설명 괄호까지 로컬 파일 경로로 해석함",
+      "fix": {
+        "commits": ["b0657cdf"],
+        "files": ["scripts/lint-knowledge.mjs", "scripts/tests/governance-locks.test.mjs"]
+      },
+      "verify": {
+        "type": "test",
+        "files": ["scripts/tests/governance-locks.test.mjs", "scripts/tests/workflow-map.test.mjs"]
+      }
+    },
+    {
+      "id": "rep-20261207-whisper-duplicate-unify",
+      "stage": "Y1",
+      "relatedStages": ["S_REVIEW"],
+      "symptom": "12/07 프로젝트에 이미 .whisper/main.exe와 모델이 있는데 중복 파이썬 패키지(faster-whisper, 1.5GB 캐시)를 설치해 과잉 구축과 지도 불일치가 발생함",
+      "cause": "기존 .whisper 폴더와 지도 준비 목록을 먼저 확인하지 않고 새 패키지를 설치함",
+      "fix": {
+        "commits": ["b0657cdf"],
+        "files": ["scripts/pillar2-competitor-hub.mjs", "knowledge/pc-setup.json"]
+      },
+      "verify": {
+        "type": "test",
+        "files": ["scripts/tests/pillar2-competitor-hub.test.mjs", "scripts/tests/pc-setup.test.mjs"]
+      }
     }
   ]
 }

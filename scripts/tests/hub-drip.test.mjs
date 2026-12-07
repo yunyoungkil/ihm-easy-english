@@ -233,12 +233,12 @@ test('recordDripBlock: 다른 칸은 지키고 blockedUntil만 지금 + 3시간�
   } finally { rmSync(t.root, {recursive: true, force: true}); }
 });
 
-test('20분 경쟁 분석이 하루 3번 넘게 돌고도 0편이면 지도 고장, 마지막이 막힘 0편이면 점검(2026-12-06)', async () => {
-  const {dripHealth} = await import('../hub-drip.mjs');
+test('경쟁 분석(45~90분 랜덤)이 하루 3번 넘게 돌고도 0편이면 지도 고장, 마지막이 막힘 0편이면 점검(옛 이름 하위 호환 포함)', async () => {
+  const {DRIP_ACTIVITY_KIND, dripHealth} = await import('../hub-drip.mjs');
   const now = new Date('2026-12-06T18:30:00+09:00');
-  const act = (at, text, pc = 'PC-B') => ({at, pc, kind: '경쟁 분석(20분마다)', text});
+  const act = (at, text, pc = 'PC-B', kind = DRIP_ACTIVITY_KIND) => ({at, pc, kind, text});
   const blocked = '0편 분석 · 남음 38편 · 자막 막힘으로 3시간 쉼';
-  const three = [act('2026-12-06T13:11:00+09:00', blocked), act('2026-12-06T14:07:00+09:00', blocked, 'PC-A')];
+  const three = [act('2026-12-06T13:11:00+09:00', blocked, 'PC-B', '경쟁 분석(20분마다)'), act('2026-12-06T14:07:00+09:00', blocked, 'PC-A')];
   const state = {lastRunAt: '2026-12-06T08:25:36Z', blockedUntil: '2026-12-06T11:25:36Z', lastResult: {done: 0, left: 38, blocked: true}};
   const broken = dripHealth({activities: three, state, now});
   assert.equal(broken.level, 'broken');

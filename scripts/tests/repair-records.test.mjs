@@ -55,9 +55,9 @@ test('validateRepairRecords: 빈 칸·없는 단계·없는 저장 번호를 막
   const guardMsgs = await findRepairRecordProblems(badDoc, {commitExists: () => false});
   assert.ok(guardMsgs.some((m) => m.startsWith('[수리 기록 누락]')));
 
-  // 실제 repairs.json 첫 4건 검증
+  // 실제 repairs.json 전체(최초 4건 이상) 검증
   const realDoc = JSON.parse(readFileSync(join(projectDir, ...REPAIRS_REL.split('/')), 'utf8'));
-  assert.equal(realDoc.repairs.length, 4);
+  assert.ok(realDoc.repairs.length >= 4);
   const realProblems = await findRepairRecordProblems(realDoc);
   assert.deepEqual(realProblems, []);
 });

@@ -1,6 +1,6 @@
 // 경쟁 영상 분석 대기를 "조금씩" 분석하는 PC별 쉬기 상태 (2026-12-06 대표님 결정)
 // 배경: 한 번에 많이 요청하면 유튜브가 이 PC의 자막 요청을 막는다(12/05~06 조사탭 가져오기 35편 중 33편 막힘).
-// 그래서 서버가 켜져 있는 동안 20분마다 3편, 새벽 루프는 10편만 분석하고, 막히면 이 PC만 3시간 쉰다.
+// 그래서 서버가 켜져 있는 동안 45~90분 랜덤 1편, 새벽 루프는 최대 2편(하루 최대 6편)만 분석하고, 막히면 이 PC만 쉰다.
 // 상태 파일은 저장소 밖 PC 로컬(%LOCALAPPDATA%\ihm-easy-english\hub-drip-state.json) = {blockedUntil, lastRunAt, lastResult}.
 // PC마다 막힘이 다르므로 git·구글 드라이브로 공유하지 않는다.
 import {mkdirSync, readFileSync, renameSync, statSync, unlinkSync, writeFileSync} from 'node:fs';
@@ -156,17 +156,18 @@ export async function runHubDrip({projectDir = process.cwd(), maxItems = DRIP_BA
   }
 }
 
-export const DRIP_ACTIVITY_KIND = '경쟁 분석(20분마다)'; // 서버가 PC 한 일 기록에 남기는 이름(PC 맥락 잇기 ④)
+export const DRIP_ACTIVITY_KIND = '경쟁 분석(45~90분 랜덤)'; // 서버가 PC 한 일 기록에 남기는 이름(PC 맥락 잇기 ④)
+const DRIP_ACTIVITY_KINDS = new Set([DRIP_ACTIVITY_KIND, '경쟁 분석(20분마다)']); // 예전 기록 하위 호환
 const HEALTH_WINDOW_HOURS = 24; // allow-literal: 하루 동안의 실행을 본다
 const HEALTH_MIN_RUNS = 3; // allow-literal: 세 번 넘게 돌고도 0편이면 우연이 아니라 고장
 /**
- * 20분 경쟁 분석이 실제로 분석을 하고 있나(2026-12-06: 두 PC에서 3번 연속 0편인데 지도는 '가동'으로만 보였다).
+ * 경쟁 분석(45~90분 랜덤)이 실제로 분석을 하고 있나(2026-12-06: 두 PC에서 3번 연속 0편인데 지도는 '가동'으로만 보였다).
  * 두 PC가 공유하는 한 일 기록(activities)과 이 PC 상태(state)를 함께 본다.
  * 반환: null(문제 없음) | {level: 'broken'|'stale', text}
  */
 export function dripHealth({activities = [], state = {}, now = new Date(), windowHours = HEALTH_WINDOW_HOURS, minRuns = HEALTH_MIN_RUNS} = {}) {
   const since = now.getTime() - windowHours * 3600 * 1000; // allow-literal: 시간 → 밀리초
-  const runs = activities.filter((a) => a?.kind === DRIP_ACTIVITY_KIND && Date.parse(a.at) >= since).map((a) => ({
+  const runs = activities.filter((a) => DRIP_ACTIVITY_KINDS.has(a?.kind) && Date.parse(a.at) >= since).map((a) => ({
     at: a.at, pc: a.pc || '', done: Number(/(\d+)편 분석/.exec(a.text || '')?.[1] ?? 0), blocked: /막힘/.test(a.text || ''),
   }));
   const last = state?.lastResult && state?.lastRunAt && Date.parse(state.lastRunAt) >= since
@@ -180,11 +181,11 @@ export function dripHealth({activities = [], state = {}, now = new Date(), windo
   const tail = runs.at(-1);
   const left = state?.lastResult?.left;
   if (runs.length >= minRuns && done === 0) {
-    return {level: 'broken', text: `20분 경쟁 분석이 최근 ${windowHours}시간 ${runs.length}번 돌았는데 0편(자막 막힘 ${blockedN}번)${left != null ? ` — 분석 대기 ${left}편이 안 줄어듦` : ''}. 자막 못 받을 때의 다음 처리가 필요(feature-20261206-1)`};
+    return {level: 'broken', text: `경쟁 분석(45~90분 랜덤)이 최근 ${windowHours}시간 ${runs.length}번 돌았는데 0편(자막 막힘 ${blockedN}번)${left != null ? ` — 분석 대기 ${left}편이 안 줄어듦` : ''}. 자막 못 받을 때의 다음 처리가 필요(feature-20261206-1)`};
   }
   if (tail.done === 0 && tail.blocked) {
     const rest = restUntil(state, now);
-    return {level: 'stale', text: `20분 경쟁 분석 마지막 실행(${clockText(new Date(tail.at))} ${tail.pc})이 자막 막힘으로 0편${rest ? ` — ${clockText(rest)}까지 쉼` : ''} · 최근 ${windowHours}시간 ${runs.length}번 중 분석 ${done}편`};
+    return {level: 'stale', text: `경쟁 분석(45~90분 랜덤) 마지막 실행(${clockText(new Date(tail.at))} ${tail.pc})이 자막 막힘으로 0편${rest ? ` — ${clockText(rest)}까지 쉼` : ''} · 최근 ${windowHours}시간 ${runs.length}번 중 분석 ${done}편`};
   }
   return null;
 }

@@ -559,6 +559,7 @@ export function addWorkMemoComment(store, id, {text, by = 'AI', now, title} = {}
 // 12/05 전 옛 모양 {text, targetText, updatedAt}(대표님 글 하나)은 legacy로 읽고, 답할 목록에는 넣지 않는다(이미 처리된 옛 논의).
 export const DISCUSSION_WHOLE_KEY = '_전체';
 export const DISCUSSIONS_REL = 'knowledge/workflow-map/discussions.json';
+const DUPLICATE_COMMENT_WINDOW_MS = 15 * 1000; // allow-literal: 15초 내 같은 작성자·같은 문장 중복 등록 방지
 
 export function discussionThreadOf(entry) {
   if (Array.isArray(entry?.comments)) return entry.comments;
@@ -592,7 +593,12 @@ export function applyDiscussionComment(discussions, body, {now, by = '대표님'
   const thread = discussionThreadOf(prev);
   const closed = target.status === 'applied';
   let next;
-  if (by === '대표님') {
+  const nowMs = new Date(now || Date.now()).getTime();
+  const isNew = body.index === undefined || body.index === null;
+  const last = thread.at(-1);
+  if (isNew && last && !last.legacy && last.by === by && last.text === text && Number.isFinite(nowMs) && Math.abs(nowMs - Date.parse(last.at || '')) <= DUPLICATE_COMMENT_WINDOW_MS) {
+    next = thread;
+  } else if (by === '대표님') {
     if (body.index !== undefined && body.index !== null && thread[Number(body.index)]?.legacy) return {status: 409, error: '12/05 전 옛 코멘트라 고칠 수 없습니다. 새 코멘트를 달아 주세요.'};
     const edited = editComments(thread, text, body, {closed, now});
     if (edited.error) return edited;

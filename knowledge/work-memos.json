@@ -2154,6 +2154,22 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": ""
+    },
+    {
+      "id": "time-20261207-1",
+      "task": "논의 코멘트 중복 버그 수정 + 지식서랍 1-1 대시보드 3초 입력 구현 및 테스트 플랜 정리",
+      "estimateMin": [
+        25,
+        40
+      ],
+      "startedAt": "2026-12-07T18:22:53+09:00",
+      "endedAt": "2026-12-07T18:28:27+09:00",
+      "actualMin": 6,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
     }
   ],
   "ideaComments": {

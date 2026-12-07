@@ -375,6 +375,11 @@ test('논의 과정 코멘트: 메모함과 같이 줄마다 쌓이고, 답 전�
   assert.deepEqual(unansweredDiscussionComments(out.discussions), []);
   const locked = applyDiscussionComment(out.discussions, {discussionId: 'd-open', targetKey: 'proposal.0', text: '바꿈', index: 0, at: out.comments[0].at}, {now: NOW});
   assert.equal(locked.status, 409);
+  // 같은 작성자·같은 문장이 15초 안에 다시 들어오면 중복 추가하지 않고, 15초 뒤에는 정상 추가한다
+  const dup = applyDiscussionComment(out.discussions, {discussionId: 'd-open', targetKey: 'proposal.0', text: '이유는 이렇습니다'}, {now: new Date(NOW.getTime() + 3000), by: 'AI'});
+  assert.equal(dup.comments.length, 2);
+  const later = applyDiscussionComment(dup.discussions, {discussionId: 'd-open', targetKey: 'proposal.0', text: '이유는 이렇습니다'}, {now: new Date(NOW.getTime() + 20000), by: 'AI'});
+  assert.equal(later.comments.length, 3);
   // AI가 논의 전체에 먼저 대화 결론을 남길 수 있다(줄 열쇠 없으면 전체)
   const whole = applyDiscussionComment(out.discussions, {discussionId: 'd-open', text: '대화 결론'}, {now: NOW, by: 'AI'});
   assert.equal(whole.discussion.comments._전체.targetText, '논의 전체');

@@ -4886,14 +4886,21 @@ ${mindmapBody}
       // 논의 코멘트는 메모함과 같은 방식(2026-12-05 대표님): 줄마다 대표님·AI 글이 쌓이고, AI가 답하기 전 대표님 글만 고친다.
       const DISC_WHOLE_KEY = ${JSON.stringify(DISCUSSION_WHOLE_KEY)};
       let editingIndex = null; // 고치는 중인 코멘트 번호(한 번에 하나)
+      let commentSaving = false; // 중복 클릭·Ctrl+Enter 연속 저장 방지
       const discThread = (cur, key) => { const t = (cur.comments || {})[key]; return t && Array.isArray(t.comments) ? t.comments : []; };
       const discNeedsAnswer = (list) => list.length > 0 && list[list.length - 1].by === '대표님' && !list[list.length - 1].legacy;
       const saveCommentApi = async (cur, key, targetText, text, index, at) => {
+        if (commentSaving) return;
         if (location.protocol === 'file:') {
           alert('저장은 대시보드 서버(http://localhost:3001/workflow-map)에서 열 때 작동합니다.');
           return;
         }
         if (!String(text || '').trim()) { alert('코멘트를 먼저 적어 주세요.'); return; }
+        commentSaving = true;
+        const saveBtn = document.getElementById('cmt-save');
+        const editSaveBtn = document.getElementById('cmt-edit-save');
+        const btnOrig = new Map();
+        [saveBtn, editSaveBtn].forEach((b) => { if (b) { btnOrig.set(b, b.textContent); b.disabled = true; b.textContent = '저장 중…'; } });
         try {
           const payload = {discussionId: cur.id, targetKey: key, targetText, text};
           if (index !== undefined && index !== null) { payload.index = index; payload.at = at; }
@@ -4911,6 +4918,9 @@ ${mindmapBody}
           render();
         } catch (err) {
           alert('저장 오류: ' + err.message);
+        } finally {
+          commentSaving = false;
+          btnOrig.forEach((lbl, b) => { b.disabled = false; b.textContent = lbl; });
         }
       };
       const discThreadHtml = (list) => list.map((c, i) => {

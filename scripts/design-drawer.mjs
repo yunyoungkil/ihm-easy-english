@@ -80,6 +80,75 @@ export function classifyIntentCategories(intent) {
   return hits.length ? hits : ['기타'];
 }
 
+// ---- 지식서랍 1-1: 수시 입력 4종(영상·이미지·블로그/웹·붙여넣기) + 의도 버튼 2줄 ----
+export const KNOWLEDGE_INPUT_KINDS = Object.freeze(['video', 'image', 'web', 'paste']);
+export const KNOWLEDGE_INTENT_LINE1 = Object.freeze(['강의·노하우']);
+export const KNOWLEDGE_INTENT_LINE2 = Object.freeze(['색·배색', '자막·타이포', '모션·전환', '편집 호흡', '썸네일·후킹']);
+const IMAGE_EXT_RE = /\.(png|jpe?g|webp|gif|avif|svg)(?:[?#].*)?$/i;
+const VIDEO_HOST_RE = /(?:youtube\.com\/|youtu\.be\/|vimeo\.com\/|tiktok\.com\/|shorts\/)/i;
+const INTENT_TAG_CAT_MAP = Object.freeze({
+  '강의·노하우': ['강의·노하우'],
+  '색·배색': ['색'],
+  '자막·타이포': ['자막 모양', '글자 모양'],
+  '모션·전환': ['모션그래픽'],
+  '편집 호흡': ['모션그래픽'],
+  '썸네일·후킹': ['화면 구성'],
+});
+const WEB_EXCERPT_MAX_CHARS = 6000; // allow-literal: 웹 본문 요약 상한
+const PASTE_TITLE_MAX_CHARS = 40; // allow-literal: 붙여넣기 자동 제목 길이
+const SCRAPE_MIN_TEXT_CHARS = 80; // allow-literal: 이보다 짧으면 본문 수집 막힘(네이버 등)으로 본다
+const MAX_IMAGE_DATA_BYTES = 10 * 1024 * 1024; // allow-literal: 이미지 업로드 상한 10MB
+const OEMBED_TIMEOUT_MS = 5000; // allow-literal: 유튜브 제목 조회 상한 5초
+const FETCH_TIMEOUT_MS = 8000; // allow-literal: 웹·이미지 주소 조회 상한 8초
+
+/** 주소·붙여넣기 내용으로 입력 유형(video/image/web/paste)을 판별한다. */
+export function detectInputKind({source = '', pastedText = '', inputKind = ''} = {}) {
+  if (KNOWLEDGE_INPUT_KINDS.includes(inputKind)) return inputKind;
+  const src = String(source || '').trim();
+  const paste = String(pastedText || '').trim();
+  if (!src && paste) return 'paste';
+  if (/^data:image\//i.test(src) || IMAGE_EXT_RE.test(src)) return 'image';
+  if (VIDEO_HOST_RE.test(src) || VIDEO_EXT_RE.test(src)) return 'video';
+  if (/^https?:\/\//i.test(src)) return 'web';
+  if (paste) return 'paste';
+  return 'video';
+}
+
+/** 의도 버튼 2줄과 선택 메모를 카테고리로 묶는다(비면 ['기타']). */
+export function mapIntentTagsToCategories(intentTags = [], memo = '') {
+  const tags = Array.isArray(intentTags) ? intentTags : [intentTags].filter(Boolean);
+  const out = new Set();
+  for (const t of tags) {
+    const mapped = INTENT_TAG_CAT_MAP[String(t || '').trim()];
+    if (mapped) mapped.forEach((c) => out.add(c));
+  }
+  const memoText = String(memo || '').trim();
+  if (memoText) {
+    for (const c of classifyIntentCategories(memoText)) {
+      if (c !== '기타') out.add(c);
+    }
+  }
+  return out.size ? [...out] : ['기타'];
+}
+
+/** HTML에서 제목과 본문 텍스트를 가볍게 뽑는다(태그·스크립트 제거). */
+export function extractHtmlTitleAndText(html = '') {
+  const raw = String(html || '');
+  const titleMatch = raw.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+  const title = (titleMatch ? titleMatch[1] : '').replace(/\s+/g, ' ').trim();
+  const body = raw
+    .replace(/<(script|style|noscript|svg)[^>]*>[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, WEB_EXCERPT_MAX_CHARS);
+  return {title, text: body};
+}
+
 /** 요약 카탈로그 마크다운 생성(data/youtube/design-drawer-catalog.md). */
 export function renderDrawerCatalog(drawer) {
   const items = Array.isArray(drawer?.items) ? drawer.items : [];
@@ -576,6 +645,116 @@ export async function pickInDrawer(projectDir, id, opts) {
 }
 
 // ---- 명령줄 ------------------------------------------------------------------------------
+
+/**
+ * 지식서랍 1-1: 대표님 수시 입력 4종(영상·이미지·블로그/웹·직접 붙여넣기)을 3초 컷으로 대기열에 저장한다.
+ * 영상은 여기서 내려받지 않고(원본 없음) 제목만 가볍게 확인하며, 이미지는 구글 드라이브 참고 폴더에만 둔다.
+ */
+export async function queueKnowledgeItem(projectDir, payload = {}, {fetchImpl = globalThis.fetch, now = new Date()} = {}) {
+  const inputKind = detectInputKind(payload);
+  const source = String(payload.source || '').trim();
+  const pastedText = String(payload.pastedText || '').trim();
+  const imageDataUrl = String(payload.imageDataUrl || '').trim();
+  const intentTags = Array.isArray(payload.intentTags) ? payload.intentTags.map((x) => String(x || '').trim()).filter(Boolean) : [];
+  const memo = String(payload.memo ?? payload.intent ?? '').trim();
+  if (!intentTags.length && !memo) throw new Error('의도 버튼을 고르거나 선택 메모를 적어 주세요.');
+  if (inputKind === 'video' && !source) throw new Error('유튜브·영상 주소나 파일 경로를 적어 주세요.');
+  if (inputKind === 'web' && !source) throw new Error('블로그·웹사이트 주소를 적어 주세요.');
+  if (inputKind === 'image' && !source && !imageDataUrl) throw new Error('이미지 주소나 이미지 파일을 넣어 주세요.');
+  if (inputKind === 'paste' && !pastedText) throw new Error('붙여넣을 본문 내용을 적어 주세요.');
+
+  const drawer = loadDrawer(projectDir);
+  const id = nextDrawerId(drawer.items, now);
+  const mediaRel = `${DRAWER_MEDIA_REL}/${id}`;
+  let title = String(payload.title || '').trim();
+  let imagePath = '';
+  let imageFetchFailed = false;
+  let webExcerpt = '';
+  let scrapeBlocked = false;
+
+  if (inputKind === 'video' && isUrl(source) && /(?:youtube\.com|youtu\.be)/i.test(source) && !title && typeof fetchImpl === 'function') {
+    try {
+      const oRes = await fetchImpl(`https://www.youtube.com/oembed?url=${encodeURIComponent(source)}&format=json`, {signal: AbortSignal.timeout(OEMBED_TIMEOUT_MS)});
+      if (oRes?.ok) {
+        const oj = await oRes.json();
+        if (oj?.title) title = String(oj.title).trim();
+      }
+    } catch { /* 제목 조회 실패 시 source 유지 */ }
+  } else if (inputKind === 'image') {
+    const mediaAbs = join(projectDir, mediaRel);
+    const dataMatch = imageDataUrl.match(/^data:image\/(png|jpe?g|webp|gif);base64,([A-Za-z0-9+/=]+)$/i);
+    if (dataMatch) {
+      const ext = dataMatch[1].toLowerCase() === 'jpeg' ? 'jpg' : dataMatch[1].toLowerCase();
+      const buf = Buffer.from(dataMatch[2], 'base64');
+      if (buf.length > MAX_IMAGE_DATA_BYTES) throw new Error('이미지 파일이 10MB를 넘습니다.');
+      mkdirSync(mediaAbs, {recursive: true});
+      imagePath = `${mediaRel}/ref.${ext}`;
+      writeFileSync(join(projectDir, imagePath), buf);
+      if (!title && payload.imageName) title = String(payload.imageName).trim();
+    } else if (isUrl(source) && typeof fetchImpl === 'function') {
+      try {
+        const iRes = await fetchImpl(source, {signal: AbortSignal.timeout(FETCH_TIMEOUT_MS)});
+        const ct = String(iRes?.headers?.get?.('content-type') || '').toLowerCase();
+        if (iRes?.ok && ct.startsWith('image/')) {
+          const extRaw = ct.split('/')[1]?.split(';')[0] || 'png';
+          const ext = extRaw === 'jpeg' ? 'jpg' : /^(png|jpg|webp|gif)$/.test(extRaw) ? extRaw : 'png';
+          const buf = Buffer.from(await iRes.arrayBuffer());
+          if (buf.length <= MAX_IMAGE_DATA_BYTES) {
+            mkdirSync(mediaAbs, {recursive: true});
+            imagePath = `${mediaRel}/ref.${ext}`;
+            writeFileSync(join(projectDir, imagePath), buf);
+          }
+        } else {
+          imageFetchFailed = true;
+        }
+      } catch {
+        imageFetchFailed = true;
+      }
+    }
+  } else if (inputKind === 'web') {
+    if (!isUrl(source)) throw new Error('블로그·웹사이트는 http:// 또는 https:// 주소를 적어 주세요.');
+    if (typeof fetchImpl === 'function') {
+      try {
+        const wRes = await fetchImpl(source, {signal: AbortSignal.timeout(FETCH_TIMEOUT_MS)});
+        if (wRes?.ok) {
+          const parsed = extractHtmlTitleAndText(await wRes.text());
+          if (!title && parsed.title) title = parsed.title;
+          webExcerpt = parsed.text;
+        }
+      } catch { /* 수집 막힘 */ }
+    }
+    if (webExcerpt.length < SCRAPE_MIN_TEXT_CHARS) scrapeBlocked = true;
+  } else if (inputKind === 'paste') {
+    if (!title) {
+      const firstLine = pastedText.split(/\r?\n/).map((l) => l.trim()).find(Boolean) || '';
+      title = firstLine.slice(0, PASTE_TITLE_MAX_CHARS);
+    }
+  }
+
+  const intentText = [...intentTags, memo].filter(Boolean).join(' · ');
+  const item = {
+    id,
+    inputKind,
+    source: source || (inputKind === 'image' ? String(payload.imageName || 'uploaded-image') : '직접 붙여넣기'),
+    title: title || source || id,
+    intentTags,
+    intent: intentText,
+    categories: mapIntentTagsToCategories(intentTags, memo),
+    status: 'queued',
+    mediaDir: mediaRel,
+    ...(imagePath ? {imagePath} : {}),
+    ...(imageFetchFailed ? {imageFetchFailed: true} : {}),
+    ...(webExcerpt ? {webExcerpt} : {}),
+    ...(inputKind === 'paste' ? {pastedText: pastedText.slice(0, WEB_EXCERPT_MAX_CHARS)} : {}),
+    ...(scrapeBlocked ? {scrapeBlocked: true} : {}),
+    scenes: [],
+    picks: [],
+    createdAt: now.toISOString(),
+  };
+  drawer.items.push(item);
+  saveDrawer(projectDir, drawer);
+  return item;
+}
 
 function parseArgs(argv) {
   const pos = [];

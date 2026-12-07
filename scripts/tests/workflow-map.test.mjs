@@ -264,6 +264,8 @@ test('지도 화면: 새로 보기·F5·저장 뒤 다시 불러와도 보던 �
   // 논의 과정은 뜬 직후 최신 논의를 받아 다시 그려도 쓰던 문장 코멘트를 남긴다
   assert.ok(viewer.includes('if (editorInput && keepDraft && !editorInput.value) editorInput.value = keepDraft;'));
   assert.ok(viewer.includes("if (savedInput) savedInput.value = '';"), '저장한 코멘트가 칸에 다시 남지 않게');
+  // 논의 코멘트 저장 중 중복 클릭·연속 전송 방지 잠금
+  assert.ok(viewer.includes('if (commentSaving) return;') && viewer.includes("b.textContent = '저장 중…'"), '코멘트 중복 저장 방지 잠금 누락');
 });
 
 test('실제 저장소에서 generateWorkflowMaps 실행 후 auditGovernance(wiki:lint)가 통과한다', async () => {

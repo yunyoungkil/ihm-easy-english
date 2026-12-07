@@ -51,9 +51,14 @@ import {
   DRAWER_CATEGORIES,
   DRAWER_MEDIA_REL,
   DRAWER_POLICY_REL,
+  KNOWLEDGE_INPUT_KINDS,
+  KNOWLEDGE_INTENT_LINE1,
+  KNOWLEDGE_INTENT_LINE2,
   addToDrawer,
   classifyIntentCategories,
   loadDrawer,
+  mapIntentTagsToCategories,
+  queueKnowledgeItem,
 } from './design-drawer.mjs';
 
 // 비교 시트 동시 저장(추천 조합 원클릭 등) 시 파일 깨짐을 막는 시트별 직렬 잠금 + 원자적 저장
@@ -2454,6 +2459,10 @@ let gDashboard = null;
 let gHubV2 = null;
 let gDesignDrawer = null;
 let gDrawerCatFilter = 'ALL';
+let gDrawerInputKind = 'video';
+let gDrawerIntentTags = [];
+let gDrawerImageDataUrl = '';
+let gDrawerImageName = '';
 let gMarketDemand = null;
 let gHubPillar1Tag = 'ALL'; // 'ALL' | '유튜브' | '가전블로그' | '영어블로그'
 let gHubFormatFilter = 'ALL'; // 'ALL' | '롱폼' | '쇼츠'
@@ -3373,55 +3382,8 @@ function renderMarketDemandTab() {
     '</div>' +
   '</div>';
 
-  // 5. 하단: 🎨 디자인 재료 서랍 (Y1 넣기 → Y3·Y4·Y6 연결)
-  const drawerItems = Array.isArray(gDesignDrawer?.items) ? gDesignDrawer.items : [];
-  const drawerCats = ['ALL', ...(Array.isArray(gDesignDrawer?.categories) ? gDesignDrawer.categories : ['화면 구성', '모션그래픽', '자막 모양', '글자 모양', '색']), '기타'];
-  const filteredDrawer = gDrawerCatFilter === 'ALL'
-    ? drawerItems
-    : drawerItems.filter((it) => Array.isArray(it.categories) && it.categories.includes(gDrawerCatFilter));
-  html += '<div class="bento-card col-12" style="background:#090e18;border:1px solid rgba(56,189,248,0.28);padding:16px 20px">' +
-    '<div class="card-header" style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">' +
-      '<div>' +
-        '<span class="card-title">🎨 디자인 재료 서랍 (' + drawerItems.length + '건 · Y1→Y3→Y4→Y6)</span>' +
-        '<div class="card-subtext" style="font-size:11.5px;margin-top:2px">외부 링크는 로그인 없이 장면 그림만 뽑고 원본 영상은 즉시 영구 삭제됩니다 · 그림 저장소: 구글 드라이브 전용</div>' +
-      '</div>' +
-      '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
-        drawerCats.map((c) => {
-          const active = gDrawerCatFilter === c;
-          return '<button class="btn btn-sm btn-drawer-cat" data-cat="' + esc(c) + '" style="font-size:11px;padding:3px 9px;' + (active ? 'background:var(--accent-cyan);color:#030712;font-weight:700;' : '') + '">' + esc(c === 'ALL' ? '전체' : c) + '</button>';
-        }).join('') +
-      '</div>' +
-    '</div>' +
-    '<div style="display:grid;grid-template-columns:2fr 2fr 1fr auto;gap:8px;align-items:center;margin-bottom:8px">' +
-      '<input id="drawer-source-input" type="text" placeholder="참고 영상 주소(유튜브 등) 또는 PC 파일 경로" style="padding:8px 10px;border-radius:8px;border:1px solid var(--border-subtle);background:#05070c;color:var(--text-bright);font-size:12.5px">' +
-      '<input id="drawer-intent-input" type="text" placeholder="가져오는 의도 (예: 도입 3초 모션그래픽·노란 자막 굵기 참고)" style="padding:8px 10px;border-radius:8px;border:1px solid var(--border-subtle);background:#05070c;color:var(--text-bright);font-size:12.5px">' +
-      '<input id="drawer-title-input" type="text" placeholder="제목 (선택)" style="padding:8px 10px;border-radius:8px;border:1px solid var(--border-subtle);background:#05070c;color:var(--text-bright);font-size:12.5px">' +
-      '<button id="btn-drawer-add" class="btn btn-sm btn-cyan" style="padding:8px 14px;white-space:nowrap">서랍에 넣기</button>' +
-    '</div>' +
-    '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font-size:11.5px">' +
-      '<span id="drawer-cat-preview" style="color:var(--accent-cyan)">자동 분류 미리보기: 의도를 적으면 카테고리가 자동으로 붙습니다</span>' +
-      '<span id="drawer-add-status" class="card-subtext"></span>' +
-    '</div>' +
-    '<div id="drawer-items-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px">' +
-      (filteredDrawer.length ? filteredDrawer.slice().reverse().map((it) => {
-        const cats = Array.isArray(it.categories) && it.categories.length ? it.categories : ['기타'];
-        const thumb = it.scenes && it.scenes[0] && it.scenes[0].image ? it.scenes[0].image : '';
-        return '<div style="border:1px solid var(--border-subtle);border-radius:8px;padding:10px 12px;background:#05070c">' +
-          '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px">' +
-            '<div style="font-weight:700;font-size:12.5px;color:var(--text-bright)">' + esc(it.title || it.source || it.id) + '</div>' +
-            '<span class="tag-chip" style="font-size:10px;padding:1px 6px">' + esc(it.id) + '</span>' +
-          '</div>' +
-          (it.intent ? '<div style="font-size:11.5px;color:var(--text-normal);margin-top:4px">의도: ' + esc(it.intent) + '</div>' : '') +
-          '<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px">' +
-            cats.map((c) => '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(56,189,248,0.14);color:#7dd3fc">' + esc(c) + '</span>').join('') +
-            '<span class="tag-chip" style="font-size:10px;padding:1px 6px">장면 ' + ((it.scenes || []).length) + '개</span>' +
-            (it.sourceDeleted ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(16,185,129,0.15);color:#6ee7b7">원본 자동 삭제됨</span>' : '') +
-          '</div>' +
-          (thumb ? '<div class="card-subtext" style="font-size:10.5px;margin-top:5px">그림 폴더: ' + esc(it.mediaDir || '') + '</div>' : '') +
-        '</div>';
-      }).join('') : '<div class="card-subtext">아직 저장된 디자인 재료가 없습니다. 위 입력란에 링크와 의도를 적어 추가해 보세요.</div>') +
-    '</div>' +
-  '</div>';
+  // 5. 하단: 📚 지식서랍 (수시 입력 4종 · Y1→Y2~Y4·B2·E2→Y6)
+  html += renderKnowledgeDrawerCardHtml();
 
   html += '</div>';
   return html;
@@ -3477,7 +3439,98 @@ function bindMarketDemandEvents() {
 
 }
 
-// 디자인 재료 서랍 카드(키워드·경쟁 허브·에피소드·검색 피드 세 탭에 같은 카드가 있다)의 버튼 연결.
+// 지식서랍 카드(세 탭에서 같은 함수를 불러 씀 — 수시 입력 4종 + 의도 버튼 2줄)
+function renderKnowledgeDrawerCardHtml() {
+  const drawerItems = Array.isArray(gDesignDrawer?.items) ? gDesignDrawer.items : [];
+  const drawerCats = ['ALL', '강의·노하우', ...(Array.isArray(gDesignDrawer?.categories) ? gDesignDrawer.categories : ['화면 구성', '모션그래픽', '자막 모양', '글자 모양', '색']), '기타'];
+  const filteredDrawer = gDrawerCatFilter === 'ALL'
+    ? drawerItems
+    : drawerItems.filter((it) => Array.isArray(it.categories) && it.categories.includes(gDrawerCatFilter));
+  const kindMeta = [
+    ['video', '🎬 유튜브·영상', '유튜브·영상 링크 또는 PC 파일 경로'],
+    ['image', '🖼️ 이미지', '이미지 링크 입력 또는 아래 파일 선택'],
+    ['web', '🌐 블로그·웹', '블로그·웹사이트 주소(http:// 또는 https://)'],
+    ['paste', '📋 직접 붙여넣기', '제목(선택) — 본문은 아래 칸에 붙여넣어 주세요'],
+  ];
+  const curKindMeta = kindMeta.find((x) => x[0] === gDrawerInputKind) || kindMeta[0];
+  const line1 = Array.isArray(gDesignDrawer?.intentLine1) ? gDesignDrawer.intentLine1 : ['강의·노하우'];
+  const line2 = Array.isArray(gDesignDrawer?.intentLine2) ? gDesignDrawer.intentLine2 : ['색·배색', '자막·타이포', '모션·전환', '편집 호흡', '썸네일·후킹'];
+  const kindBadge = (k) => k === 'image' ? '🖼️ 이미지' : k === 'web' ? '🌐 웹' : k === 'paste' ? '📋 붙여넣기' : '🎬 영상';
+  return '<div class="bento-card col-12" style="background:#090e18;border:1px solid rgba(56,189,248,0.28);padding:16px 20px">' +
+    '<div class="card-header" style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">' +
+      '<div>' +
+        '<span class="card-title">📚 지식서랍 (' + drawerItems.length + '건 · 수시 입력 · Y1→Y2~Y4·B2·E2→Y6)</span>' +
+        '<div class="card-subtext" style="font-size:11.5px;margin-top:2px">매일 수집이 아니라 원할 때 수시 입력 · 영상은 필요한 시점만 캡처 후 원본 삭제 · 이미지는 구글 드라이브 공용 폴더 전용</div>' +
+      '</div>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
+        drawerCats.map((c) => {
+          const active = gDrawerCatFilter === c;
+          return '<button class="btn btn-sm btn-drawer-cat" data-cat="' + esc(c) + '" style="font-size:11px;padding:3px 9px;' + (active ? 'background:var(--accent-cyan);color:#030712;font-weight:700;' : '') + '">' + esc(c === 'ALL' ? '전체' : c) + '</button>';
+        }).join('') +
+      '</div>' +
+    '</div>' +
+    '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">' +
+      kindMeta.map((km) => {
+        const active = gDrawerInputKind === km[0];
+        return '<button type="button" class="btn btn-sm btn-drawer-kind" data-kind="' + esc(km[0]) + '" style="font-size:12px;padding:5px 11px;' + (active ? 'background:var(--accent-cyan);color:#030712;font-weight:700;' : '') + '">' + esc(km[1]) + '</button>';
+      }).join('') +
+    '</div>' +
+    '<div style="display:grid;grid-template-columns:2fr 1.6fr 1fr auto;gap:8px;align-items:center;margin-bottom:8px">' +
+      '<input id="drawer-source-input" type="text" placeholder="' + esc(curKindMeta[2]) + '" style="padding:8px 10px;border-radius:8px;border:1px solid var(--border-subtle);background:#05070c;color:var(--text-bright);font-size:12.5px">' +
+      '<input id="drawer-intent-input" type="text" placeholder="선택 메모 (예: 03:12 전환 시점, 예외 의도)" style="padding:8px 10px;border-radius:8px;border:1px solid var(--border-subtle);background:#05070c;color:var(--text-bright);font-size:12.5px">' +
+      '<input id="drawer-title-input" type="text" placeholder="제목 (선택)" style="padding:8px 10px;border-radius:8px;border:1px solid var(--border-subtle);background:#05070c;color:var(--text-bright);font-size:12.5px">' +
+      '<button id="btn-drawer-add" type="button" class="btn btn-sm btn-cyan" style="padding:8px 14px;white-space:nowrap">서랍에 넣기</button>' +
+    '</div>' +
+    '<div id="drawer-image-wrap" style="display:' + (gDrawerInputKind === 'image' ? 'flex' : 'none') + ';align-items:center;gap:10px;margin-bottom:8px;font-size:12px">' +
+      '<input id="drawer-image-file" type="file" accept="image/*" style="color:var(--text-normal)">' +
+      '<span id="drawer-image-name" class="card-subtext">' + esc(gDrawerImageName ? '선택됨: ' + gDrawerImageName : '이미지 링크 대신 PC 이미지 파일을 올릴 수도 있습니다') + '</span>' +
+    '</div>' +
+    '<div id="drawer-paste-wrap" style="display:' + (gDrawerInputKind === 'paste' || gDrawerInputKind === 'web' ? 'block' : 'none') + ';margin-bottom:8px">' +
+      '<textarea id="drawer-paste-input" rows="3" placeholder="' + (gDrawerInputKind === 'paste' ? '글·강의 본문을 그대로 붙여넣어 주세요' : '네이버 블로그처럼 링크 읽기가 막힌 사이트면 여기에 본문을 붙여넣어도 됩니다') + '" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border-subtle);background:#05070c;color:var(--text-bright);font-size:12px;resize:vertical"></textarea>' +
+    '</div>' +
+    '<div style="display:flex;flex-direction:column;gap:5px;margin-bottom:8px">' +
+      '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">' +
+        '<span class="card-subtext" style="font-size:11px;min-width:86px">1줄 (자동 분류):</span>' +
+        line1.map((t) => {
+          const on = gDrawerIntentTags.includes(t);
+          return '<button type="button" class="btn btn-sm btn-drawer-intent" data-intent="' + esc(t) + '" style="font-size:11.5px;padding:3px 10px;' + (on ? 'background:#38bdf8;color:#030712;font-weight:700;' : '') + '">' + esc(t) + '</button>';
+        }).join('') +
+      '</div>' +
+      '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">' +
+        '<span class="card-subtext" style="font-size:11px;min-width:86px">2줄 (시각 연출):</span>' +
+        line2.map((t) => {
+          const on = gDrawerIntentTags.includes(t);
+          return '<button type="button" class="btn btn-sm btn-drawer-intent" data-intent="' + esc(t) + '" style="font-size:11.5px;padding:3px 10px;' + (on ? 'background:#a78bfa;color:#030712;font-weight:700;' : '') + '">' + esc(t) + '</button>';
+        }).join('') +
+      '</div>' +
+    '</div>' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font-size:11.5px">' +
+      '<span id="drawer-cat-preview" style="color:var(--accent-cyan)">선택된 의도: ' + esc(gDrawerIntentTags.length ? gDrawerIntentTags.join(' · ') : '버튼을 누르거나 메모를 적어 주세요') + '</span>' +
+      '<span id="drawer-add-status" class="card-subtext"></span>' +
+    '</div>' +
+    '<div id="drawer-items-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px">' +
+      (filteredDrawer.length ? filteredDrawer.slice().reverse().map((it) => {
+        const cats = Array.isArray(it.categories) && it.categories.length ? it.categories : ['기타'];
+        const thumb = it.imagePath || (it.scenes && it.scenes[0] && it.scenes[0].image ? it.scenes[0].image : '');
+        return '<div style="border:1px solid var(--border-subtle);border-radius:8px;padding:10px 12px;background:#05070c">' +
+          '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px">' +
+            '<div style="font-weight:700;font-size:12.5px;color:var(--text-bright)">' + esc(kindBadge(it.inputKind) + ' · ' + (it.title || it.source || it.id)) + '</div>' +
+            '<span class="tag-chip" style="font-size:10px;padding:1px 6px">' + esc(it.id) + '</span>' +
+          '</div>' +
+          (it.intent ? '<div style="font-size:11.5px;color:var(--text-normal);margin-top:4px">의도: ' + esc(it.intent) + '</div>' : '') +
+          '<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px">' +
+            cats.map((c) => '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(56,189,248,0.14);color:#7dd3fc">' + esc(c) + '</span>').join('') +
+            (it.status === 'queued' ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(251,191,36,0.16);color:#fcd34d">분석 대기</span>' : '<span class="tag-chip" style="font-size:10px;padding:1px 6px">장면 ' + ((it.scenes || []).length) + '개</span>') +
+            (it.scrapeBlocked ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(248,113,113,0.16);color:#fca5a5">직접 붙여넣기 필요</span>' : '') +
+          '</div>' +
+          (thumb ? '<div class="card-subtext" style="font-size:10.5px;margin-top:5px">그림 경로: ' + esc(thumb) + '</div>' : '') +
+        '</div>';
+      }).join('') : '<div class="card-subtext">아직 저장된 지식 자료가 없습니다. 위에서 유형을 고르고 링크나 글을 넣어 보세요.</div>') +
+    '</div>' +
+  '</div>';
+}
+
+// 지식서랍 카드(키워드·경쟁 허브·에피소드·검색 피드 세 탭에 같은 카드가 있다)의 버튼 연결.
 // 2026-12-07 bug-20261207-3: 키워드·경쟁 허브 탭에서만 연결돼 다른 두 탭의 '서랍에 넣기'는 눌러도 아무 일도 없었다 → 어느 탭을 그리든 renderCurrentTab이 부른다.
 function bindDesignDrawerEvents() {
   document.querySelectorAll('.btn-drawer-cat').forEach((btn) => {
@@ -3486,24 +3539,64 @@ function bindDesignDrawerEvents() {
       renderCurrentTab();
     };
   });
+  document.querySelectorAll('.btn-drawer-kind').forEach((btn) => {
+    btn.onclick = () => {
+      gDrawerInputKind = btn.dataset.kind || 'video';
+      renderCurrentTab();
+    };
+  });
+  document.querySelectorAll('.btn-drawer-intent').forEach((btn) => {
+    btn.onclick = () => {
+      const t = btn.dataset.intent || '';
+      if (!t) return;
+      if (gDrawerIntentTags.includes(t)) gDrawerIntentTags = gDrawerIntentTags.filter((x) => x !== t);
+      else gDrawerIntentTags = [...gDrawerIntentTags, t];
+      renderCurrentTab();
+    };
+  });
+  const imgFileEl = document.getElementById('drawer-image-file');
+  if (imgFileEl) {
+    imgFileEl.onchange = () => {
+      const f = imgFileEl.files && imgFileEl.files[0];
+      if (!f) { gDrawerImageDataUrl = ''; gDrawerImageName = ''; return; }
+      const reader = new FileReader();
+      reader.onload = () => {
+        gDrawerImageDataUrl = String(reader.result || '');
+        gDrawerImageName = f.name || 'image';
+        const nmEl = document.getElementById('drawer-image-name');
+        if (nmEl) nmEl.textContent = '선택됨: ' + gDrawerImageName;
+      };
+      reader.readAsDataURL(f);
+    };
+  }
+  const drawerSourceEl = document.getElementById('drawer-source-input');
   const drawerIntentEl = document.getElementById('drawer-intent-input');
   const drawerPreviewEl = document.getElementById('drawer-cat-preview');
-  const previewCats = (txt) => {
-    const t = String(txt || '').trim();
-    if (!t) return '의도를 적으면 카테고리가 자동으로 붙습니다';
-    const rules = [
-      ['화면 구성', /구성|배치|레이아웃|구도|분할|프레임|여백|카드|시선|화면/],
-      ['모션그래픽', /모션|움직임|애니|전환|트랜지션|트렌지션|박자|속도|줌|슬라이드|등장|사라/],
-      ['자막 모양', /자막|캡션|말풍선|강조띠|하단|띠/],
-      ['글자 모양', /글자|폰트|글꼴|타이포|굵기|크기|제목|문구/],
-      ['색', /색|컬러|톤|대비|배경색|형광|팔레트|명암/],
-    ];
-    const hits = rules.filter((r) => r[1].test(t)).map((r) => r[0]);
-    return '자동 분류: ' + (hits.length ? hits.join(' · ') : '기타');
+  const refreshPreview = () => {
+    if (!drawerPreviewEl) return;
+    const memo = drawerIntentEl ? drawerIntentEl.value.trim() : '';
+    const parts = [...gDrawerIntentTags, ...(memo ? [memo] : [])];
+    drawerPreviewEl.textContent = parts.length ? '선택된 의도: ' + parts.join(' · ') : '선택된 의도: 버튼을 누르거나 메모를 적어 주세요';
   };
-  if (drawerIntentEl && drawerPreviewEl) {
-    drawerIntentEl.oninput = () => {
-      drawerPreviewEl.textContent = previewCats(drawerIntentEl.value);
+  if (drawerIntentEl) drawerIntentEl.oninput = refreshPreview;
+  if (drawerSourceEl) {
+    drawerSourceEl.oninput = () => {
+      const v = drawerSourceEl.value.trim();
+      if (/^https?:\\/\\//i.test(v)) {
+        if (/\\.(png|jpe?g|webp|gif|avif|svg)(?:[?#].*)?$/i.test(v)) gDrawerInputKind = 'image';
+        else if (/(?:youtube\\.com\\/|youtu\\.be\\/|vimeo\\.com\\/|tiktok\\.com\\/|shorts\\/)/i.test(v)) gDrawerInputKind = 'video';
+        else gDrawerInputKind = 'web';
+        document.querySelectorAll('.btn-drawer-kind').forEach((b) => {
+          const active = b.dataset.kind === gDrawerInputKind;
+          b.style.background = active ? 'var(--accent-cyan)' : '';
+          b.style.color = active ? '#030712' : '';
+          b.style.fontWeight = active ? '700' : '';
+        });
+        const imgWrap = document.getElementById('drawer-image-wrap');
+        const pasteWrap = document.getElementById('drawer-paste-wrap');
+        if (imgWrap) imgWrap.style.display = gDrawerInputKind === 'image' ? 'flex' : 'none';
+        if (pasteWrap) pasteWrap.style.display = (gDrawerInputKind === 'paste' || gDrawerInputKind === 'web') ? 'block' : 'none';
+      }
     };
   }
   const drawerAddBtn = document.getElementById('btn-drawer-add');
@@ -3521,28 +3614,48 @@ function bindDesignDrawerEvents() {
       const srcEl = document.getElementById('drawer-source-input');
       const intEl = document.getElementById('drawer-intent-input');
       const titEl = document.getElementById('drawer-title-input');
+      const pasteEl = document.getElementById('drawer-paste-input');
       const source = srcEl ? srcEl.value.trim() : '';
-      const intent = intEl ? intEl.value.trim() : '';
+      const memo = intEl ? intEl.value.trim() : '';
       const title = titEl ? titEl.value.trim() : '';
-      [srcEl, intEl].forEach((el) => { if (el) el.style.borderColor = ''; });
-      if (!source || !intent) {
+      const pastedText = pasteEl ? pasteEl.value.trim() : '';
+      const hasSource = gDrawerInputKind === 'paste' ? Boolean(pastedText) : gDrawerInputKind === 'image' ? Boolean(source || gDrawerImageDataUrl) : Boolean(source);
+      const hasIntent = gDrawerIntentTags.length > 0 || Boolean(memo);
+      [srcEl, intEl, pasteEl].forEach((el) => { if (el) el.style.borderColor = ''; });
+      if (!hasSource || !hasIntent) {
         const missing = [];
-        if (!source && srcEl) { srcEl.style.borderColor = '#f87171'; missing.push('참고 영상 주소'); }
-        if (!intent && intEl) { intEl.style.borderColor = '#f87171'; missing.push('가져오는 의도'); }
-        setDrawerStatus('warn', '⚠️ ' + missing.join('와 ') + ' 칸을 채워 주세요(빨간 테두리 칸).');
-        const first = !source ? srcEl : intEl;
+        if (!hasSource) {
+          if (gDrawerInputKind === 'paste' && pasteEl) pasteEl.style.borderColor = '#f87171';
+          else if (srcEl) srcEl.style.borderColor = '#f87171';
+          missing.push(gDrawerInputKind === 'paste' ? '본문 내용' : '주소(또는 파일)');
+        }
+        if (!hasIntent) {
+          if (intEl) intEl.style.borderColor = '#f87171';
+          missing.push('의도 버튼 또는 메모');
+        }
+        setDrawerStatus('warn', '⚠️ ' + missing.join('와 ') + '을(를) 채워 주세요(빨간 테두리 칸).');
+        const first = !hasSource ? (gDrawerInputKind === 'paste' ? pasteEl : srcEl) : intEl;
         if (first) first.focus();
         return;
       }
       drawerAddBtn.disabled = true;
       const btnLabel = drawerAddBtn.textContent;
       drawerAddBtn.textContent = '넣는 중…';
-      setDrawerStatus('busy', '⏳ 영상을 받아 장면 그림을 뽑는 중입니다(쇼츠 20초쯤, 긴 영상은 몇 분). 이 화면을 닫지 마세요.');
+      setDrawerStatus('busy', '⏳ 지식서랍에 저장하는 중입니다(약 1~3초)…');
       try {
         const res = await fetch('/api/design-drawer/add', {
           method: 'POST',
           headers: {'Content-Type': 'application/json'},
-          body: JSON.stringify({source, intent, title}),
+          body: JSON.stringify({
+            inputKind: gDrawerInputKind,
+            source,
+            pastedText,
+            title,
+            intentTags: gDrawerIntentTags,
+            memo,
+            imageDataUrl: gDrawerImageDataUrl,
+            imageName: gDrawerImageName,
+          }),
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data?.error || '추가 실패');
@@ -3551,10 +3664,14 @@ function bindDesignDrawerEvents() {
         if (srcEl) srcEl.value = '';
         if (intEl) intEl.value = '';
         if (titEl) titEl.value = '';
+        if (pasteEl) pasteEl.value = '';
+        gDrawerIntentTags = [];
+        gDrawerImageDataUrl = '';
+        gDrawerImageName = '';
         renderCurrentTab();
         const it = data.item || {};
-        const sceneCount = Array.isArray(it.scenes) ? it.scenes.length : 0;
-        setDrawerStatus('ok', '✅ 서랍에 넣었습니다: ' + (it.title || it.id || '') + ' · 장면 ' + sceneCount + '개 · ' + ((it.categories || []).join(', ') || '기타') + ' (아래 목록 맨 앞)');
+        const extra = it.scrapeBlocked ? ' · 웹 수집 막힘(본문 붙여넣기 권장)' : '';
+        setDrawerStatus('ok', '✅ 서랍에 넣었습니다: ' + (it.title || it.id || '') + ' · ' + ((it.categories || []).join(', ') || '기타') + extra + ' (아래 목록 맨 앞)');
       } catch (err) {
         setDrawerStatus('error', '❌ 넣지 못했습니다: ' + err.message);
         drawerAddBtn.disabled = false;
@@ -3816,55 +3933,8 @@ function renderEpisodesTab() {
     '</div>';
   });
 
-  // 5. 하단: 🎨 디자인 재료 서랍 (Y1 넣기 → Y3·Y4·Y6 연결)
-  const drawerItems = Array.isArray(gDesignDrawer?.items) ? gDesignDrawer.items : [];
-  const drawerCats = ['ALL', ...(Array.isArray(gDesignDrawer?.categories) ? gDesignDrawer.categories : ['화면 구성', '모션그래픽', '자막 모양', '글자 모양', '색']), '기타'];
-  const filteredDrawer = gDrawerCatFilter === 'ALL'
-    ? drawerItems
-    : drawerItems.filter((it) => Array.isArray(it.categories) && it.categories.includes(gDrawerCatFilter));
-  html += '<div class="bento-card col-12" style="background:#090e18;border:1px solid rgba(56,189,248,0.28);padding:16px 20px">' +
-    '<div class="card-header" style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">' +
-      '<div>' +
-        '<span class="card-title">🎨 디자인 재료 서랍 (' + drawerItems.length + '건 · Y1→Y3→Y4→Y6)</span>' +
-        '<div class="card-subtext" style="font-size:11.5px;margin-top:2px">외부 링크는 로그인 없이 장면 그림만 뽑고 원본 영상은 즉시 영구 삭제됩니다 · 그림 저장소: 구글 드라이브 전용</div>' +
-      '</div>' +
-      '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
-        drawerCats.map((c) => {
-          const active = gDrawerCatFilter === c;
-          return '<button class="btn btn-sm btn-drawer-cat" data-cat="' + esc(c) + '" style="font-size:11px;padding:3px 9px;' + (active ? 'background:var(--accent-cyan);color:#030712;font-weight:700;' : '') + '">' + esc(c === 'ALL' ? '전체' : c) + '</button>';
-        }).join('') +
-      '</div>' +
-    '</div>' +
-    '<div style="display:grid;grid-template-columns:2fr 2fr 1fr auto;gap:8px;align-items:center;margin-bottom:8px">' +
-      '<input id="drawer-source-input" type="text" placeholder="참고 영상 주소(유튜브 등) 또는 PC 파일 경로" style="padding:8px 10px;border-radius:8px;border:1px solid var(--border-subtle);background:#05070c;color:var(--text-bright);font-size:12.5px">' +
-      '<input id="drawer-intent-input" type="text" placeholder="가져오는 의도 (예: 도입 3초 모션그래픽·노란 자막 굵기 참고)" style="padding:8px 10px;border-radius:8px;border:1px solid var(--border-subtle);background:#05070c;color:var(--text-bright);font-size:12.5px">' +
-      '<input id="drawer-title-input" type="text" placeholder="제목 (선택)" style="padding:8px 10px;border-radius:8px;border:1px solid var(--border-subtle);background:#05070c;color:var(--text-bright);font-size:12.5px">' +
-      '<button id="btn-drawer-add" class="btn btn-sm btn-cyan" style="padding:8px 14px;white-space:nowrap">서랍에 넣기</button>' +
-    '</div>' +
-    '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font-size:11.5px">' +
-      '<span id="drawer-cat-preview" style="color:var(--accent-cyan)">자동 분류 미리보기: 의도를 적으면 카테고리가 자동으로 붙습니다</span>' +
-      '<span id="drawer-add-status" class="card-subtext"></span>' +
-    '</div>' +
-    '<div id="drawer-items-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px">' +
-      (filteredDrawer.length ? filteredDrawer.slice().reverse().map((it) => {
-        const cats = Array.isArray(it.categories) && it.categories.length ? it.categories : ['기타'];
-        const thumb = it.scenes && it.scenes[0] && it.scenes[0].image ? it.scenes[0].image : '';
-        return '<div style="border:1px solid var(--border-subtle);border-radius:8px;padding:10px 12px;background:#05070c">' +
-          '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px">' +
-            '<div style="font-weight:700;font-size:12.5px;color:var(--text-bright)">' + esc(it.title || it.source || it.id) + '</div>' +
-            '<span class="tag-chip" style="font-size:10px;padding:1px 6px">' + esc(it.id) + '</span>' +
-          '</div>' +
-          (it.intent ? '<div style="font-size:11.5px;color:var(--text-normal);margin-top:4px">의도: ' + esc(it.intent) + '</div>' : '') +
-          '<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px">' +
-            cats.map((c) => '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(56,189,248,0.14);color:#7dd3fc">' + esc(c) + '</span>').join('') +
-            '<span class="tag-chip" style="font-size:10px;padding:1px 6px">장면 ' + ((it.scenes || []).length) + '개</span>' +
-            (it.sourceDeleted ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(16,185,129,0.15);color:#6ee7b7">원본 자동 삭제됨</span>' : '') +
-          '</div>' +
-          (thumb ? '<div class="card-subtext" style="font-size:10.5px;margin-top:5px">그림 폴더: ' + esc(it.mediaDir || '') + '</div>' : '') +
-        '</div>';
-      }).join('') : '<div class="card-subtext">아직 저장된 디자인 재료가 없습니다. 위 입력란에 링크와 의도를 적어 추가해 보세요.</div>') +
-    '</div>' +
-  '</div>';
+  // 5. 하단: 📚 지식서랍 (수시 입력 4종 · Y1→Y2~Y4·B2·E2→Y6)
+  html += renderKnowledgeDrawerCardHtml();
 
   html += '</div>';
   return html;
@@ -5498,55 +5568,8 @@ function renderAbSimulatorTab() {
       : '<div style="padding:20px;text-align:center;color:var(--text-muted)">해당 형식의 경쟁 아웃라이어가 없습니다.</div>') +
   '</div>';
 
-  // 5. 하단: 🎨 디자인 재료 서랍 (Y1 넣기 → Y3·Y4·Y6 연결)
-  const drawerItems = Array.isArray(gDesignDrawer?.items) ? gDesignDrawer.items : [];
-  const drawerCats = ['ALL', ...(Array.isArray(gDesignDrawer?.categories) ? gDesignDrawer.categories : ['화면 구성', '모션그래픽', '자막 모양', '글자 모양', '색']), '기타'];
-  const filteredDrawer = gDrawerCatFilter === 'ALL'
-    ? drawerItems
-    : drawerItems.filter((it) => Array.isArray(it.categories) && it.categories.includes(gDrawerCatFilter));
-  html += '<div class="bento-card col-12" style="background:#090e18;border:1px solid rgba(56,189,248,0.28);padding:16px 20px">' +
-    '<div class="card-header" style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">' +
-      '<div>' +
-        '<span class="card-title">🎨 디자인 재료 서랍 (' + drawerItems.length + '건 · Y1→Y3→Y4→Y6)</span>' +
-        '<div class="card-subtext" style="font-size:11.5px;margin-top:2px">외부 링크는 로그인 없이 장면 그림만 뽑고 원본 영상은 즉시 영구 삭제됩니다 · 그림 저장소: 구글 드라이브 전용</div>' +
-      '</div>' +
-      '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
-        drawerCats.map((c) => {
-          const active = gDrawerCatFilter === c;
-          return '<button class="btn btn-sm btn-drawer-cat" data-cat="' + esc(c) + '" style="font-size:11px;padding:3px 9px;' + (active ? 'background:var(--accent-cyan);color:#030712;font-weight:700;' : '') + '">' + esc(c === 'ALL' ? '전체' : c) + '</button>';
-        }).join('') +
-      '</div>' +
-    '</div>' +
-    '<div style="display:grid;grid-template-columns:2fr 2fr 1fr auto;gap:8px;align-items:center;margin-bottom:8px">' +
-      '<input id="drawer-source-input" type="text" placeholder="참고 영상 주소(유튜브 등) 또는 PC 파일 경로" style="padding:8px 10px;border-radius:8px;border:1px solid var(--border-subtle);background:#05070c;color:var(--text-bright);font-size:12.5px">' +
-      '<input id="drawer-intent-input" type="text" placeholder="가져오는 의도 (예: 도입 3초 모션그래픽·노란 자막 굵기 참고)" style="padding:8px 10px;border-radius:8px;border:1px solid var(--border-subtle);background:#05070c;color:var(--text-bright);font-size:12.5px">' +
-      '<input id="drawer-title-input" type="text" placeholder="제목 (선택)" style="padding:8px 10px;border-radius:8px;border:1px solid var(--border-subtle);background:#05070c;color:var(--text-bright);font-size:12.5px">' +
-      '<button id="btn-drawer-add" class="btn btn-sm btn-cyan" style="padding:8px 14px;white-space:nowrap">서랍에 넣기</button>' +
-    '</div>' +
-    '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font-size:11.5px">' +
-      '<span id="drawer-cat-preview" style="color:var(--accent-cyan)">자동 분류 미리보기: 의도를 적으면 카테고리가 자동으로 붙습니다</span>' +
-      '<span id="drawer-add-status" class="card-subtext"></span>' +
-    '</div>' +
-    '<div id="drawer-items-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px">' +
-      (filteredDrawer.length ? filteredDrawer.slice().reverse().map((it) => {
-        const cats = Array.isArray(it.categories) && it.categories.length ? it.categories : ['기타'];
-        const thumb = it.scenes && it.scenes[0] && it.scenes[0].image ? it.scenes[0].image : '';
-        return '<div style="border:1px solid var(--border-subtle);border-radius:8px;padding:10px 12px;background:#05070c">' +
-          '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px">' +
-            '<div style="font-weight:700;font-size:12.5px;color:var(--text-bright)">' + esc(it.title || it.source || it.id) + '</div>' +
-            '<span class="tag-chip" style="font-size:10px;padding:1px 6px">' + esc(it.id) + '</span>' +
-          '</div>' +
-          (it.intent ? '<div style="font-size:11.5px;color:var(--text-normal);margin-top:4px">의도: ' + esc(it.intent) + '</div>' : '') +
-          '<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px">' +
-            cats.map((c) => '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(56,189,248,0.14);color:#7dd3fc">' + esc(c) + '</span>').join('') +
-            '<span class="tag-chip" style="font-size:10px;padding:1px 6px">장면 ' + ((it.scenes || []).length) + '개</span>' +
-            (it.sourceDeleted ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(16,185,129,0.15);color:#6ee7b7">원본 자동 삭제됨</span>' : '') +
-          '</div>' +
-          (thumb ? '<div class="card-subtext" style="font-size:10.5px;margin-top:5px">그림 폴더: ' + esc(it.mediaDir || '') + '</div>' : '') +
-        '</div>';
-      }).join('') : '<div class="card-subtext">아직 저장된 디자인 재료가 없습니다. 위 입력란에 링크와 의도를 적어 추가해 보세요.</div>') +
-    '</div>' +
-  '</div>';
+  // 5. 하단: 📚 지식서랍 (수시 입력 4종 · Y1→Y2~Y4·B2·E2→Y6)
+  html += renderKnowledgeDrawerCardHtml();
 
   html += '</div>';
   return html;
@@ -6689,6 +6712,9 @@ const server = createServer(async (req, res) => {
       return json(res, 200, {
         items: drawer.items || [],
         categories: DRAWER_CATEGORIES,
+        inputKinds: KNOWLEDGE_INPUT_KINDS,
+        intentLine1: KNOWLEDGE_INTENT_LINE1,
+        intentLine2: KNOWLEDGE_INTENT_LINE2,
         catalogPath: DRAWER_CATALOG_REL,
         policyPath: DRAWER_POLICY_REL,
         mediaDir: DRAWER_MEDIA_REL,
@@ -6696,23 +6722,27 @@ const server = createServer(async (req, res) => {
     }
     if (url.pathname === '/api/design-drawer/add' && req.method === 'POST') {
       const body = await readJsonBody(req);
-      const source = String(body.source || '').trim();
-      const intent = String(body.intent || '').trim();
-      const title = String(body.title || '').trim();
-      if (!source || !intent) {
-        return json(res, 400, {error: '참고 영상 주소(또는 파일 경로)와 가져오는 의도를 모두 적어 주세요.'});
-      }
       try {
-        const item = await addToDrawer(projectDir, source, {title, intent});
+        if (body?.legacyExtract === true) {
+          const source = String(body.source || '').trim();
+          const intent = String(body.intent || '').trim();
+          const title = String(body.title || '').trim();
+          if (!source || !intent) return json(res, 400, {error: '참고 영상 주소(또는 파일 경로)와 가져오는 의도를 모두 적어 주세요.'});
+          const item = await addToDrawer(projectDir, source, {title, intent});
+          recordActivity(projectDir, {kind: '지식서랍', stage: 'Y1', text: `${item.title || item.id} (${(item.categories || []).join(', ')})`, ref: item.id});
+          return json(res, 200, {ok: true, item, categories: classifyIntentCategories(intent)});
+        }
+        const item = await queueKnowledgeItem(projectDir, body);
         recordActivity(projectDir, {
-          kind: '디자인 서랍',
+          kind: '지식서랍',
           stage: 'Y1',
-          text: `${item.title || item.id} (${(item.categories || []).join(', ')})`,
+          text: `${item.title || item.id} [${item.inputKind}] (${(item.categories || []).join(', ')})`,
           ref: item.id,
         });
-        return json(res, 200, {ok: true, item, categories: classifyIntentCategories(intent)});
+        return json(res, 200, {ok: true, item, categories: item.categories || mapIntentTagsToCategories(item.intentTags, item.intent)});
       } catch (err) {
-        return json(res, 500, {error: err.message});
+        const isClientErr = /적어 주세요|넣어 주세요|넘습니다/.test(String(err?.message || ''));
+        return json(res, isClientErr ? 400 : 500, {error: err.message});
       }
     }
     if (url.pathname === '/api/episodes/summary') {

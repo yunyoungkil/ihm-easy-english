@@ -8,9 +8,10 @@ import test from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {
   DRAWER_CATALOG_REL, DRAWER_MEDIA_REL, DRAWER_POLICY_REL,
+  KNOWLEDGE_INPUT_KINDS, KNOWLEDGE_INTENT_LINE1, KNOWLEDGE_INTENT_LINE2,
   addPick, buildDrawerOutcomeStats, checkMotionRange, classifyIntentCategories, cleanupDownloadedVideo,
-  extractSheetDrawerRefs, filterDrawerItems, hasLoginArgs, isUrl, loadDrawer, nextDrawerId,
-  parseSceneCsv, parseShowinfoTimes, picksWaitingPrompt, renderDrawerCatalog, renderList, renderShow, saveDrawer,
+  detectInputKind, extractHtmlTitleAndText, extractSheetDrawerRefs, filterDrawerItems, hasLoginArgs, isUrl, loadDrawer, mapIntentTagsToCategories, nextDrawerId,
+  parseSceneCsv, parseShowinfoTimes, picksWaitingPrompt, queueKnowledgeItem, renderDrawerCatalog, renderList, renderShow, saveDrawer,
   sceneBrowseTimes, sceneFrameTime, scenesFromCutTimes, setItemTags, setPickPrompt, syncDrawerOutcomes,
   verifyDrawerSafety, ytDlpArgs,
 } from '../design-drawer.mjs';
@@ -157,6 +158,80 @@ test('② 꼬리표 한 번(setItemTags·filterDrawerItems)과 ③ 성적 장부
     assert.equal(loaded.items[0].outcomes.avgViewPct, 57.1);
     assert.equal(loaded.items[0].outcomes.stayedPct, 68.5);
     assert.match(renderShow(loaded.items[0]), /성과\(7일\): 2편\(EP38, EP39\)/);
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
+});
+
+test('지식서랍 1-1: 수시 입력 4종(영상·이미지·웹·붙여넣기) 판별, 의도 2줄 매핑, 3초 저장 및 안전선 검증', async () => {
+  assert.deepEqual(KNOWLEDGE_INPUT_KINDS, ['video', 'image', 'web', 'paste']);
+  assert.deepEqual(KNOWLEDGE_INTENT_LINE1, ['강의·노하우']);
+  assert.equal(KNOWLEDGE_INTENT_LINE2.length, 5);
+
+  assert.equal(detectInputKind({source: 'https://youtu.be/abc123'}), 'video');
+  assert.equal(detectInputKind({source: 'https://example.com/a.png?w=800'}), 'image');
+  assert.equal(detectInputKind({source: 'https://blog.naver.com/post/1'}), 'web');
+  assert.equal(detectInputKind({pastedText: '강의 핵심 요약입니다.'}), 'paste');
+
+  assert.deepEqual(mapIntentTagsToCategories(['강의·노하우', '색·배색', '자막·타이포']), ['강의·노하우', '색', '자막 모양', '글자 모양']);
+
+  const dir = mkdtempSync(join(tmpdir(), 'kdrawer-1-1-'));
+  try {
+    // 의도 누락 차단
+    await assert.rejects(() => queueKnowledgeItem(dir, {source: 'https://youtu.be/abc'}), /의도/);
+
+    // 1) 영상(유튜브 oEmbed 목)
+    const videoFetch = async () => ({ok: true, json: async () => ({title: '색 이론 강의 테스트'})});
+    const vItem = await queueKnowledgeItem(dir, {
+      inputKind: 'video',
+      source: 'https://www.youtube.com/watch?v=abc123',
+      intentTags: ['색·배색'],
+      memo: '03:12 대비 강조',
+    }, {fetchImpl: videoFetch, now: new Date('2026-12-07T09:00:00Z')});
+    assert.equal(vItem.inputKind, 'video');
+    assert.equal(vItem.title, '색 이론 강의 테스트');
+    assert.equal(vItem.status, 'queued');
+    assert.ok(vItem.categories.includes('색'));
+
+    // 2) 이미지(dataUrl → 구글 드라이브 참고 폴더에만 저장)
+    const tinyPng = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=';
+    const iItem = await queueKnowledgeItem(dir, {
+      inputKind: 'image',
+      imageDataUrl: tinyPng,
+      imageName: 'sample.png',
+      intentTags: ['썸네일·후킹'],
+    }, {now: new Date('2026-12-07T09:01:00Z')});
+    assert.equal(iItem.inputKind, 'image');
+    assert.ok(iItem.imagePath.startsWith(`${DRAWER_MEDIA_REL}/`));
+    assert.equal(existsSync(join(dir, iItem.imagePath)), true);
+    assert.equal(verifyDrawerSafety(dir, iItem).ok, true);
+
+    // 3) 웹(본문 충분 → 추출, 짧은 본문 → scrapeBlocked)
+    const longHtml = `<html><head><title>블로그 글</title></head><body><p>${'긴 본문 내용입니다. '.repeat(10)}</p></body></html>`;
+    const wOk = await queueKnowledgeItem(dir, {
+      inputKind: 'web',
+      source: 'https://example.com/article',
+      intentTags: ['강의·노하우'],
+    }, {fetchImpl: async () => ({ok: true, text: async () => longHtml})});
+    assert.equal(wOk.title, '블로그 글');
+    assert.equal(Boolean(wOk.scrapeBlocked), false);
+
+    const wBlocked = await queueKnowledgeItem(dir, {
+      inputKind: 'web',
+      source: 'https://blog.naver.com/blocked',
+      intentTags: ['강의·노하우'],
+    }, {fetchImpl: async () => ({ok: true, text: async () => '<html><body>짧음</body></html>'})});
+    assert.equal(wBlocked.scrapeBlocked, true);
+
+    // 4) 직접 붙여넣기
+    const pItem = await queueKnowledgeItem(dir, {
+      inputKind: 'paste',
+      pastedText: '첫 줄이 자동 제목이 됩니다\n두 번째 줄 설명입니다.',
+      intentTags: ['편집 호흡'],
+    });
+    assert.equal(pItem.inputKind, 'paste');
+    assert.equal(pItem.title, '첫 줄이 자동 제목이 됩니다');
+    assert.equal(loadDrawer(dir).items.length, 5);
   } finally {
     rmSync(dir, {recursive: true, force: true});
   }

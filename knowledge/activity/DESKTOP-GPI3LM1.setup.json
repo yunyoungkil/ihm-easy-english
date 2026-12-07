@@ -1,0 +1,27 @@
+{
+  "pc": "DESKTOP-GPI3LM1",
+  "checkedAt": "2026-12-07T02:45:04.098Z",
+  "items": {
+    "desktop-icon": {
+      "ok": true,
+      "note": ""
+    },
+    "yt-dlp": {
+      "ok": false,
+      "note": "설치 안 됨(명령이 안 돎)"
+    },
+    "git-hooks": {
+      "ok": true,
+      "note": "지금 .githooks"
+    },
+    "ffmpeg": {
+      "ok": true,
+      "note": "ffmpeg version 9.0.1-full_build-www.gyan.dev Copyright (c) 2"
+    },
+    "scenedetect": {
+      "ok": false,
+      "note": "설치 안 됨(명령이 안 돎)",
+      "optional": true
+    }
+  }
+}

@@ -13,9 +13,10 @@
    - **23개 안전선 자동 격리**: 학술 전문용어·경험 날조·과장 숫자·저작권 복제 등 안전선에 걸리는 기법은 `버릴 점(discardPoints)`으로 자동 분리한다.
    - **중복 원리 카드 보강**: 같은 원리 카드가 이미 있으면 기존 원문을 보존한 채 아래에 사례·그림을 덧붙여 보강하고, 들어온 항목은 `merged`로 마감한다.
 4. **기존 위키·외부 참고자료 경로 색인 (원문 복사 없음)**: 기존 위키 핵심 문서 7건(`knowledge/creator-voice-card.md`, `knowledge/pedagogy-toolbox-2026-11-26.md`, `knowledge/video-effects-toolbox-2026-11-23.md`, `knowledge/click-references.md`, `knowledge/ai-craft-research-2026-11-21.md`, `knowledge/visual-reference-analysis.md`, `knowledge/blog-seo-affiliate-research-2026-11-26.md`)과 외부 참고자료 3건(`public/reference/anthropic_intro.gif`, `public/reference/blog-benchmarks-2026-11-28`, `public/reference/analysis_reference/영상편집에 관한 분석 자료`)을 원문 복사 없이 경로 색인으로 연결한다.
-5. **루프 연결**:
+5. **루프 연결 및 4기준 자동 선별·사전 차단 (`4-1`~`4-3`)**:
    - **Y1(재료 모으기)**: 대표님이 준 자료만 수시 입력한다(새벽 자동 수집에는 넣지 않는다).
-   - **Y2·Y3·Y4 / B2·E2(기획·시트·제작·블로그)**: 적용 단계가 맞는 항목과 색인 자료를 꺼내 원리만 반영한다.
+   - **Y2·Y3·Y4 / B2·E2(기획·시트·제작·블로그) 4기준 자동 선별**: ① 현재 단계·의도 일치, ② 직전 2~3편 중복 배제(탈템플릿), ③ 보류(`hold`) 제외 + 잘 맞음 1~2장 & 새 카드 1장 조합, ④ 충돌·같은 원리 중복 제거 및 억지 적용 금지(맞는 카드 없으면 `해당 없음`).
+   - **사전 차단 & 시트 5초 확인**: 비교 시트(`transform-sheet.mjs`)와 블로그 초안(`check-post.mjs`)에서 단계 불일치·직전 3편 중복·보류 카드·`[어디에 왜 쓰는지 1줄]` 누락을 코드로 자동 차단한다. 시트 승인 화면(`#sec-approve`)과 각 행에서 대표님이 5초 안에 확인한다.
    - **Y6(성과 정산) → Y3**: 통한 화면 원리는 다음 편 시트 화면 줄로 되돌려 이어 쓴다.
 
 ---

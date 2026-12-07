@@ -11,9 +11,10 @@ import {
   KNOWLEDGE_INPUT_KINDS, KNOWLEDGE_INTENT_LINE1, KNOWLEDGE_INTENT_LINE2, KNOWLEDGE_QUEUE_BATCH_SIZE, KNOWLEDGE_SOURCE_INDEX, KNOWLEDGE_STAGES,
   addCustomIntent, addPick, applyKnowledgeAnalysis, buildCaptureTimestamps, buildDrawerOutcomeStats, buildKnowledgeSourceIndex, checkMotionRange, classifyIntentCategories, cleanupDownloadedVideo,
   detectInputKind, extractCapturePointFrames, extractHtmlTitleAndText, extractSheetDrawerRefs, filterDrawerItems, findSimilarPrincipleCard, grabOriginalFrameArgs, hasLoginArgs, inferTargetStages, isUrl, isolateSafetyConflicts, loadDrawer, mapIntentTagsToCategories, nextDrawerId, normalizeDrawerItem, normalizeDrawerUrl,
-  parseSceneCsv, parseShowinfoTimes, pickQueuedBatch, picksWaitingPrompt, prepareKnowledgeAnalysisBatch, queueKnowledgeItem, removeCustomIntent, renderDrawerCatalog, renderList, renderShow, saveDrawer,
-  sceneBrowseTimes, sceneFrameTime, scenesFromCutTimes, setItemTags, setPickPrompt, syncDrawerOutcomes, toCommonRelativeMediaPath,
-  validateKnowledgeAnalysis, verifyDrawerSafety, ytDlpArgs,
+  parseSceneCsv, parseShowinfoTimes, pickQueuedBatch, picksWaitingPrompt, prepareKnowledgeAnalysisBatch, queueKnowledgeItem, removeCustomIntent, renderDrawerCatalog, renderList, renderSelectedKnowledgePrompt, renderShow, saveDrawer,
+  sceneBrowseTimes, sceneFrameTime, scenesFromCutTimes, selectKnowledgeCards, setItemTags, setPickPrompt, syncDrawerOutcomes, toCommonRelativeMediaPath,
+  validateKnowledgeAnalysis, validateKnowledgeSelection, verifyDrawerSafety, ytDlpArgs,
+  cardPerformanceTier, collectRecentUsedDrawerIds,
 } from '../design-drawer.mjs';
 
 const projectDir = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -631,4 +632,113 @@ test('지식서랍 3-1~3-3: 공용 상대 경로 강제·지정 시점 원본 �
   } finally {
     rmSync(dir, {recursive: true, force: true});
   }
+});
+
+test('지식서랍 4-1~4-3: 4기준 자동 선별(단계·의도·직전3편 중복배제·잘맞음+새카드·해당없음) 및 사전 차단', () => {
+  const drawer = {
+    items: [
+      {
+        id: 'dd-20261207-1',
+        title: '잘 맞음 Y3 카드 A',
+        status: 'ready',
+        targetStages: ['Y3', 'Y4'],
+        intentTags: ['색·배색'],
+        categories: ['색'],
+        outcomes: {usedCount: 2, avgViewPct: 58, stayedPct: 72},
+        analysis: {principleKey: 'key-a', principles: ['원리 A1', '원리 A2', '원리 A3'], translation3060: '3060 번역 A'},
+      },
+      {
+        id: 'dd-20261207-2',
+        title: '직전 편 중복 카드',
+        status: 'ready',
+        targetStages: ['Y3'],
+        intentTags: ['색·배색'],
+        categories: ['색'],
+        outcomes: {usedCount: 3, avgViewPct: 60, stayedPct: 75},
+        analysis: {principleKey: 'key-dup', principles: ['원리 B1', '원리 B2', '원리 B3'], translation3060: '3060 번역 B'},
+      },
+      {
+        id: 'dd-20261207-3',
+        title: '보류(hold) 카드',
+        status: 'hold',
+        targetStages: ['Y3'],
+        intentTags: ['색·배색'],
+        categories: ['색'],
+        analysis: {principleKey: 'key-hold', principles: ['원리 H1', '원리 H2', '원리 H3'], translation3060: '3060 번역 H'},
+      },
+      {
+        id: 'dd-20261207-4',
+        title: '새 Y3 카드 C',
+        status: 'ready',
+        targetStages: ['Y3'],
+        intentTags: ['자막·타이포'],
+        categories: ['자막 모양'],
+        analysis: {principleKey: 'key-c', principles: ['원리 C1', '원리 C2', '원리 C3'], translation3060: '3060 번역 C'},
+      },
+      {
+        id: 'dd-20261207-5',
+        title: '같은 원리키 충돌 카드',
+        status: 'ready',
+        targetStages: ['Y3'],
+        intentTags: ['색·배색'],
+        categories: ['색'],
+        analysis: {principleKey: 'key-a', principles: ['원리 A1', '원리 A2', '원리 A3'], translation3060: '중복 원리'},
+      },
+      {
+        id: 'dd-20261207-6',
+        title: '블로그 전용 B2 카드',
+        status: 'ready',
+        targetStages: ['B2'],
+        intentTags: ['강의·노하우'],
+        categories: ['강의·노하우'],
+        analysis: {principleKey: 'key-b2', principles: ['블로그 원리 1', '블로그 원리 2', '블로그 원리 3'], translation3060: '블로그 번역'},
+      },
+      {
+        id: 'dd-20261207-7',
+        title: '합쳐진 카드',
+        status: 'merged',
+        mergedInto: 'dd-20261207-1',
+        targetStages: ['Y3'],
+      },
+    ],
+  };
+
+  assert.equal(cardPerformanceTier(drawer.items[0]), 'good');
+  assert.equal(cardPerformanceTier(drawer.items[2]), 'hold');
+  assert.equal(cardPerformanceTier(drawer.items[3]), 'new');
+
+  // 직전 3편 이력 수집
+  const sheets = [
+    {episodeId: 'ep35', createdAt: '2026-12-01', rows: [{key: 'visual', drawerRef: 'dd-20261207-99'}]},
+    {episodeId: 'ep36', createdAt: '2026-12-03', rows: [{key: 'visual', drawerRef: 'dd-20261207-2'}]},
+    {episodeId: 'ep37', createdAt: '2026-12-05', rows: [{key: 'opening', drawerRef: 'dd-20261207-88'}]},
+    {episodeId: 'ep38', createdAt: '2026-12-07', rows: [{key: 'flow', drawerRef: 'dd-20261207-77'}]},
+  ];
+  const recent = collectRecentUsedDrawerIds(sheets, {window: 3, excludeSheetId: 'ep38'});
+  assert.equal(recent.ids.has('dd-20261207-2'), true);
+  assert.equal(recent.ids.has('dd-20261207-99'), true);
+  assert.equal(recent.ids.has('dd-20261207-77'), false);
+
+  // 4기준 자동 선별: 잘 맞음(1) + 새 카드(4) 조합, 중복(2)·보류(3)·충돌(5)·타단계(6)·병합(7) 제외
+  const sel = selectKnowledgeCards(drawer, {stage: 'Y3', recentUsedIds: recent.ids});
+  assert.deepEqual(sel.selected.map((s) => s.item.id), ['dd-20261207-1', 'dd-20261207-4']);
+  assert.equal(sel.goodCount, 1);
+  assert.equal(sel.newCount, 1);
+  assert.match(renderSelectedKnowledgePrompt(sel, {stage: 'Y3'}), /dd-20261207-1/);
+
+  // 맞는 카드 없으면 억지 적용 금지 (해당 없음)
+  const emptySel = selectKnowledgeCards(drawer, {stage: 'E2'});
+  assert.equal(emptySel.selected.length, 0);
+  assert.match(emptySel.noneReason, /억지 적용/);
+  assert.match(renderSelectedKnowledgePrompt(emptySel, {stage: 'E2'}), /해당 없음/);
+
+  // 사전 검증 코드 차단: 단계 불일치, 최근 중복, 보류, 합쳐짐, 이유 누락
+  assert.equal(validateKnowledgeSelection(drawer, {stage: 'Y3', refs: [{id: 'dd-20261207-6', whereWhy: '이유'}]}).ok, false);
+  assert.equal(validateKnowledgeSelection(drawer, {stage: 'Y3', refs: [{id: 'dd-20261207-2', whereWhy: '이유'}], recentUsedIds: recent.ids}).ok, false);
+  assert.equal(validateKnowledgeSelection(drawer, {stage: 'Y3', refs: [{id: 'dd-20261207-3', whereWhy: '이유'}]}).ok, false);
+  assert.equal(validateKnowledgeSelection(drawer, {stage: 'Y3', refs: [{id: 'dd-20261207-7', whereWhy: '이유'}]}).ok, false);
+  assert.equal(validateKnowledgeSelection(drawer, {stage: 'Y3', refs: ['dd-20261207-1']}).ok, false);
+  // 정상 통과: 카드+1줄 이유, 또는 해당 없음+이유
+  assert.equal(validateKnowledgeSelection(drawer, {stage: 'Y3', refs: [{id: 'dd-20261207-1', whereWhy: '도입 대비 자막 배치'}], recentUsedIds: recent.ids}).ok, true);
+  assert.equal(validateKnowledgeSelection(drawer, {stage: 'Y3', refs: [], noneReason: '이번 편 주제와 맞는 카드 없음'}).ok, true);
 });

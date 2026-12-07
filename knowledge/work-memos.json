@@ -2243,6 +2243,22 @@
       "ai": "Gemini 4 Neon",
       "pauseMin": 0,
       "note": ""
+    },
+    {
+      "id": "time-20261207-5",
+      "task": "지식서랍 묶음 4(4-1~4-3): 단계별 AI 자동 선별·사전 차단·5초 확인",
+      "estimateMin": [
+        45,
+        75
+      ],
+      "startedAt": "2026-12-07T21:56:25+09:00",
+      "endedAt": "2026-12-07T22:01:21+09:00",
+      "actualMin": 5,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Gemini 4 Neon",
+      "pauseMin": 0,
+      "note": ""
     }
   ],
   "ideaComments": {

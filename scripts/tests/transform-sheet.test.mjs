@@ -851,3 +851,49 @@ test('④ 디자인 재료 서랍 고리(designDrawerRefProblems): 12/07 이후 
   }, {knownDrawerIds: new Set(['dd-20261206-1'])});
   assert.match(missing[0], /없는 항목\(dd-20261206-99\)/);
 });
+
+test('④-2 지식서랍 묶음 4(4-2): 단계 불일치·직전3편 중복·보류·이유 누락 차단 + 5초 확인 렌더링', async () => {
+  const {designDrawerRefProblems} = await import('../transform-sheet.mjs');
+  const {renderTransformSheetPage} = await import('../outlier-report-view.mjs');
+  const drawer = {
+    items: [
+      {id: 'dd-20261207-1', status: 'ready', targetStages: ['Y3'], categories: ['색']},
+      {id: 'dd-20261207-2', status: 'ready', targetStages: ['B2'], categories: ['강의·노하우']},
+      {id: 'dd-20261207-3', status: 'hold', targetStages: ['Y3'], categories: ['모션그래픽']},
+      {id: 'dd-20261207-4', status: 'ready', targetStages: ['Y3'], categories: ['자막 모양']},
+    ],
+  };
+  const allSheets = [
+    {episodeId: 'ep36', createdAt: '2026-12-05', rows: [{key: 'visual', drawerRef: {id: 'dd-20261207-4', whereWhy: '직전 편 사용'}}]},
+  ];
+  const badSheet = {
+    episodeId: 'ep38',
+    createdAt: '2026-12-07T02:00:00+09:00',
+    rows: [
+      {key: 'visual', drawerRef: {id: 'dd-20261207-2', whereWhy: '블로그용 카드 오용'}},
+      {key: 'opening', drawerRef: {id: 'dd-20261207-4', whereWhy: '직전 편과 중복'}},
+      {key: 'flow', drawerRef: 'dd-20261207-3'},
+    ],
+  };
+  const problems = designDrawerRefProblems(badSheet, {drawer, allSheets});
+  assert.ok(problems.some((p) => /단계 불일치/.test(p)));
+  assert.ok(problems.some((p) => /중복 배제/.test(p)));
+  assert.ok(problems.some((p) => /보류\(hold\)/.test(p)));
+
+  const okSheet = {
+    episodeId: 'ep38',
+    sourceVideoId: 'vid-ep38',
+    topic: '테스트 주제',
+    status: 'draft',
+    createdAt: '2026-12-07T02:00:00+09:00',
+    rows: [
+      {key: 'visual', drawerRef: {id: 'dd-20261207-1', whereWhy: '첫 3초 노란 키워드 대비'}, competitor: {text: 'a'}, ours: {text: 'b'}, why: 'w'},
+      {key: 'opening', drawerNoneReason: '질문 1문장 직입 구성', competitor: {text: 'a'}, ours: {text: 'b'}, why: 'w'},
+      {key: 'flow', drawerNoneReason: '기존 설명 호흡 유지', competitor: {text: 'a'}, ours: {text: 'b'}, why: 'w'},
+    ],
+  };
+  assert.deepEqual(designDrawerRefProblems(okSheet, {drawer, allSheets}), []);
+  const html = renderTransformSheetPage(okSheet, null, []);
+  assert.match(html, /지식서랍 5초 확인/);
+  assert.match(html, /첫 3초 노란 키워드 대비/);
+});

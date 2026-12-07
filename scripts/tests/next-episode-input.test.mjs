@@ -524,4 +524,19 @@ test('renderDesignDrawerSection: 디자인 재료 서랍 항목과 7일 시청 �
   assert.match(md, /dd-20261206-1/);
   assert.match(md, /0\.2초 탄성/);
   assert.match(md, /1편 \(평균 시청 55% · 계속 시청 70%\)/);
+
+  // 묶음 4(4-1): 직전 3편에 쓰인 카드는 자동 선별 추천에서 제외된다
+  const mdWithRecent = renderDesignDrawerSection(
+    {
+      items: [
+        {id: 'dd-20261207-1', title: '최근 쓴 카드', status: 'ready', targetStages: ['Y3'], categories: ['색'], analysis: {principles: ['p1', 'p2', 'p3'], translation3060: '최근 카드 원리'}},
+        {id: 'dd-20261207-2', title: '이번 편 추천 카드', status: 'ready', targetStages: ['Y3'], categories: ['모션그래픽'], analysis: {principles: ['m1', 'm2', 'm3'], translation3060: '새 모션 원리'}},
+      ],
+    },
+    {rows: []},
+    {sheets: [{episodeId: 'ep37', createdAt: '2026-12-07', rows: [{key: 'visual', drawerRef: 'dd-20261207-1'}]}]},
+  ).join('\n');
+  assert.match(mdWithRecent, /이번 편 AI 자동 선별 추천/);
+  assert.match(mdWithRecent, /dd-20261207-2/);
+  assert.match(mdWithRecent, /직전 3편 중복 제외됨: dd-20261207-1/);
 });

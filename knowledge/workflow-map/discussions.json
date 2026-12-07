@@ -243,6 +243,21 @@
             "text": "3-3 검증 마침: design-drawer.test.mjs(모의 URL·실패 시 finally 삭제·로컬 ffmpeg 실측 스모크·안전선 위반 차단) 추가, npm test 1449/1449 통과, test-client-syntax.mjs 및 브라우저 실화면 점검 오류 0건.",
             "by": "AI",
             "at": "2026-12-07T21:48:47+09:00"
+          },
+          {
+            "text": "4-1 구현 마침: design-drawer.mjs(selectKnowledgeCards·collectRecentUsedDrawerIds·cardPerformanceTier·renderSelectedKnowledgePrompt)와 next-episode-input.mjs·write-tech-post.mjs·tech-run.mjs에 4기준 자동 선별(단계/의도 일치, 직전 3편 중복 배제, 보류 제외+잘맞음/새카드 조합, 충돌 제거 및 억지 적용 금지) 연결.",
+            "by": "AI",
+            "at": "2026-12-07T22:01:19+09:00"
+          },
+          {
+            "text": "4-2 구현 마침: transform-sheet.mjs(designDrawerRefProblems)·check-post.mjs(checkBlogKnowledgeRefs)·production-gate.mjs·youtube-analytics-server.mjs에 단계 불일치·직전 3편 중복·보류 카드·이유 누락 코드 차단 연결 및 outlier-report-view.mjs 시트 5초 확인 표시 추가.",
+            "by": "AI",
+            "at": "2026-12-07T22:01:19+09:00"
+          },
+          {
+            "text": "4-3 검증 마침: design-drawer.test.mjs·transform-sheet.test.mjs·next-episode-input.test.mjs·blog-write-publish.test.mjs 시험 추가, npm test 1452/1452 통과, test-client-syntax.mjs 및 브라우저 실화면 점검 오류 0건.",
+            "by": "AI",
+            "at": "2026-12-07T22:01:20+09:00"
           }
         ]
       },

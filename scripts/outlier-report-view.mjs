@@ -764,11 +764,27 @@ export function renderTransformSheetPage(sheet, report, problems = [], { assetVe
       ? fold('📱 200px 작은 화면 · 흑백 대비 확인', `<img loading="lazy" src="${oursUrl(r.ours.preview200)}" alt="200px 작은 화면·흑백 미리보기" style="max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block">`)
       : '';
     const picksHtml = `${thumbs.length ? `${thumbs2.length ? '<div class="tl-label">1안 (처음 만든 시안, 위)</div>' : ''}${pickRow(thumbs)}` : ''}${thumbs2.length ? `<div class="tl-label">2안 (같은 칸 아래, 1안과 1:1 비교)</div>${pickRow(thumbs2)}` : ''}${preview200Html}`;
+    const drawerBadge = (() => {
+      if (!['visual', 'opening', 'flow'].includes(r.key)) return '';
+      const rawRefs = Array.isArray(r.drawerRefs) ? r.drawerRefs : (r.drawerRef ? [r.drawerRef] : []);
+      const refTexts = rawRefs.map((ref) => {
+        if (typeof ref === 'string') return `${ref}${r.drawerWhy ? ` — ${r.drawerWhy}` : ''}`;
+        if (ref && typeof ref === 'object' && (ref.id || ref.ref)) {
+          const w = ref.whereWhy || ref.why || ref.reason || r.drawerWhy || '';
+          return `[${ref.id || ref.ref}]${w ? ` ${w}` : ''}`;
+        }
+        return '';
+      }).filter(Boolean);
+      const noneTxt = r.drawerNoneReason || (r.drawerRef?.none ? r.drawerRef.reason : '');
+      if (refTexts.length) return `<div class="meta" style="margin-top:6px;color:#38bdf8">📚 <b>지식서랍 5초 확인:</b> ${escapeHtml(refTexts.join(' / '))}</div>`;
+      if (noneTxt) return `<div class="meta" style="margin-top:6px">📚 <b>지식서랍 5초 확인:</b> 해당 없음 — ${escapeHtml(noneTxt)}</div>`;
+      return '';
+    })();
     return `<div class="sheet-label" id="row-${escapeHtml(r.key)}">${label}</div>${picksHtml}
 <div class="sheet-row">
   <div class="sheet-col"><h4>경쟁</h4>${comp ? `<div class="imgs">${comp}</div>` : ''}<div>${escapeHtml(r.competitor?.text)}</div>${r.key === 'package' ? packageCompetitor(report) : ''}${r.competitor?.quote ? `<div class="q">“${escapeHtml(r.competitor.quote)}”</div>` : ''}</div>
   <div class="sheet-col ours"><h4>우리</h4>${ours ? `<div class="imgs">${ours}</div>` : ''}<div>${escapeHtml(r.ours?.text)}</div>${titleBox}${r.key === 'package' ? packageOurs(r.ours) : ''}</div>
-  <div class="sheet-why">${r.origin ? `출처: <b>${{ competitor: '경쟁 구조를 가져옴', mixed: '섞음', ours: '우리가 새로 만듦' }[r.origin] || escapeHtml(r.origin)}</b> — ${escapeHtml(r.originReason || '')}<br>` : ''}왜 바꿨나: ${escapeHtml(r.why)}${evFold}</div>
+  <div class="sheet-why">${r.origin ? `출처: <b>${{ competitor: '경쟁 구조를 가져옴', mixed: '섞음', ours: '우리가 새로 만듦' }[r.origin] || escapeHtml(r.origin)}</b> — ${escapeHtml(r.originReason || '')}<br>` : ''}왜 바꿨나: ${escapeHtml(r.why)}${drawerBadge}${evFold}</div>
 </div>${r.key === 'visual' ? cutRhythm(r, report, oursUrl, ver, refReports, { isWide, study, isDraft, fixPairs }) : ''}`;
   };
 
@@ -801,6 +817,21 @@ export function renderTransformSheetPage(sheet, report, problems = [], { assetVe
   if (sheet.blindReview && typeof sheet.blindReview === 'object') {
     toc.push({ href: '#sec-blind-review', label: '👁 백지 눈 검수' });
     parts.push(renderBlindReviewCard(sheet.blindReview, blindReviewChecksFor(sheet)));
+  }
+  const drawerQuickBits = (sheet.rows || [])
+    .filter((r) => ['visual', 'opening', 'flow'].includes(r?.key))
+    .map((r) => {
+      const label = ROW_LABELS_VIEW[r.key] || r.key;
+      const rawRefs = Array.isArray(r.drawerRefs) ? r.drawerRefs : (r.drawerRef ? [r.drawerRef] : []);
+      const hits = rawRefs.map((ref) => (typeof ref === 'object' ? (ref.id || ref.ref ? `[${ref.id || ref.ref}] ${ref.whereWhy || ref.why || ref.reason || r.drawerWhy || ''}` : '') : `${ref}${r.drawerWhy ? ` ${r.drawerWhy}` : ''}`)).filter(Boolean);
+      const noneTxt = r.drawerNoneReason || (r.drawerRef?.none ? r.drawerRef.reason : '');
+      if (hits.length) return `${label}: ${hits.join(', ')}`;
+      if (noneTxt) return `${label}: 해당 없음(${noneTxt})`;
+      return '';
+    })
+    .filter(Boolean);
+  if (drawerQuickBits.length) {
+    parts.push(`<div class="card" style="border-left:3px solid #38bdf8;margin:10px 0;padding:10px 12px"><div style="font-size:13.5px;font-weight:800;color:#38bdf8">📚 지식서랍 5초 확인</div><div class="meta" style="margin-top:4px;color:var(--ink)">${escapeHtml(drawerQuickBits.join(' · '))}</div></div>`);
   }
   if (isDraft) {
     const canApproveNow = blockerList.length === 0;

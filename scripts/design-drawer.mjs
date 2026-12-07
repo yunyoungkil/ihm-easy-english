@@ -98,6 +98,8 @@ export const KNOWLEDGE_QUEUE_BATCH_SIZE = 3; // allow-literal: 대기열 1회 �
 export const KNOWLEDGE_PRINCIPLES_COUNT = 3; // allow-literal: 핵심 원리 3줄 고정(지식서랍 2-1 확정)
 export const KNOWLEDGE_CAPTURE_MAX = 3; // allow-literal: 영상 캡처 시점 상한 3곳(지식서랍 2-1 확정)
 export const KNOWLEDGE_CAPTURE_WINDOW_SEC = 1; // allow-literal: 2-0 사전 실측 기반 앞뒤 오차 보정 1초
+export const KNOWLEDGE_RECENT_WINDOW = 3; // allow-literal: 직전 2~3편 중복 배제 기본값 3편(지식서랍 4-1 확정)
+export const KNOWLEDGE_SELECT_MAX = 3; // allow-literal: 단계별 1회 자동 선별 상한 3장(지식서랍 4-1 확정)
 export const KNOWLEDGE_SOURCE_INDEX = Object.freeze([
   {id: 'wiki-voice-card', kind: 'wiki', title: '대표님 말하기 결 카드', path: 'knowledge/creator-voice-card.md', stages: ['Y2', 'Y3'], categories: ['강의·노하우'], note: '담백한 입말·진행자 전개 무기 예시'},
   {id: 'wiki-pedagogy', kind: 'wiki', title: '쉽게 이해시키는 설명 도구 서랍', path: 'knowledge/pedagogy-toolbox-2026-11-26.md', stages: ['Y2', 'Y3'], categories: ['강의·노하우'], note: '6개 영어 채널 실측 설명 무기 5종'},
@@ -1410,6 +1412,248 @@ export async function queueKnowledgeItem(projectDir, payload = {}, {fetchImpl = 
   return item;
 }
 
+// ---- 묶음 4(4-1~4-3): 단계별 AI 자동 선별 · 사전 차단 · 5초 확인 ----------------------------
+
+/** 카드의 성과 등급을 'good'(잘 맞음), 'hold'(보류), 'new'(새 카드) 중 하나로 판정한다. */
+export function cardPerformanceTier(item, statsById = {}) {
+  if (!item) return 'new';
+  if (item.status === 'hold' || item.verdict === 'hold') return 'hold';
+  const st = statsById[item.id] || item.outcomes || null;
+  if (item.verdict === 'good' || (st && Number(st.usedCount) >= 1)) return 'good';
+  return 'new';
+}
+
+/** 비교 시트·성적 장부·블로그 글 목록에서 직전 N편(기본 3편)에 쓰인 서랍 ID를 모은다. */
+export function collectRecentUsedDrawerIds(recentEntries = [], {window = KNOWLEDGE_RECENT_WINDOW, excludeSheetId = ''} = {}) {
+  const list = Array.isArray(recentEntries) ? recentEntries : [];
+  const collectIdsFromVal = (val, out) => {
+    if (!val) return;
+    if (typeof val === 'string') {
+      for (const m of val.matchAll(DRAWER_ID_RE)) out.add(m[0]);
+    } else if (Array.isArray(val)) {
+      for (const x of val) collectIdsFromVal(x, out);
+    } else if (typeof val === 'object') {
+      collectIdsFromVal(val.id || val.ref, out);
+    }
+  };
+  const normalized = [];
+  list.forEach((entry, idx) => {
+    if (!entry || typeof entry !== 'object') return;
+    const entryKey = String(entry.episodeId || entry.sourceVideoId || entry.topicId || entry.episode || entry.id || idx);
+    if (excludeSheetId && (entry.episodeId === excludeSheetId || entry.sourceVideoId === excludeSheetId || entry.id === excludeSheetId)) {
+      return;
+    }
+    const idSet = new Set();
+    if (Array.isArray(entry.rows) || entry.designDrawerRefs) {
+      for (const id of extractSheetDrawerRefs(entry)) idSet.add(id);
+    }
+    collectIdsFromVal(entry.ingredients?.designDrawerRefs, idSet);
+    collectIdsFromVal(entry.knowledgeCardIds, idSet);
+    collectIdsFromVal(entry.knowledgeCardRefs, idSet);
+    collectIdsFromVal(entry.drawerRefs, idSet);
+    const dateKey = String(entry.approvedAt || entry.updatedAt || entry.createdAt || entry.scheduledAt || entry.date || '');
+    normalized.push({key: entryKey, date: dateKey, idx, ids: [...idSet]});
+  });
+  normalized.sort((a, b) => {
+    if (a.date && b.date && a.date !== b.date) return b.date.localeCompare(a.date);
+    if (a.date !== b.date) return a.date ? -1 : 1;
+    return b.idx - a.idx;
+  });
+  const recentHistory = normalized.slice(0, Math.max(0, Number(window) || 0));
+  const ids = new Set();
+  for (const h of recentHistory) {
+    for (const id of h.ids) ids.add(id);
+  }
+  return {ids, recentHistory};
+}
+
+/**
+ * 4기준 자동 선별(4-1):
+ * ① 현재 단계·의도 일치 ② 직전 2~3편 중복 배제 ③ 보류 제외 + 잘 맞음 1~2장 & 새 카드 1장 조합 ④ 충돌·같은 원리 중복 제거(맞는 카드 없으면 해당 없음).
+ */
+export function selectKnowledgeCards(drawer, {stage = '', intentTags = [], recentUsedIds = new Set(), statsById = {}, limit = KNOWLEDGE_SELECT_MAX} = {}) {
+  const items = Array.isArray(drawer?.items) ? drawer.items : [];
+  const excluded = [];
+  const cleanTags = Array.isArray(intentTags) ? intentTags.map((t) => String(t || '').trim()).filter(Boolean) : [];
+  const wantCats = cleanTags.length ? mapIntentTagsToCategories(cleanTags) : [];
+  const candidates = [];
+
+  for (const raw of items) {
+    const it = normalizeDrawerItem(raw);
+    if (it.status === 'hold' || it.verdict === 'hold') {
+      excluded.push({id: it.id, reason: '보류(hold) 상태'});
+      continue;
+    }
+    if (it.status === 'merged') {
+      excluded.push({id: it.id, reason: `기존 카드(${it.mergedInto || '?'})에 합쳐짐`});
+      continue;
+    }
+    const usable = it.status === 'ready' || Boolean(it.tags?.take);
+    if (!usable) {
+      excluded.push({id: it.id, reason: `분석 미완료(${it.status})`});
+      continue;
+    }
+    if (stage && !(it.targetStages || []).includes(stage)) {
+      excluded.push({id: it.id, reason: `단계 불일치(${it.targetStages.join('/') || '없음'})`});
+      continue;
+    }
+    if (cleanTags.length) {
+      const itTags = new Set([...(it.intentTags || []), ...(it.categories || []), ...(it.tags?.categories || [])]);
+      const tagHit = cleanTags.some((t) => itTags.has(t) || String(it.intent || '').includes(t))
+        || wantCats.some((c) => itTags.has(c));
+      if (!tagHit) {
+        excluded.push({id: it.id, reason: '의도 불일치'});
+        continue;
+      }
+    }
+    if (recentUsedIds instanceof Set && recentUsedIds.has(it.id)) {
+      excluded.push({id: it.id, reason: '직전 편 중복'});
+      continue;
+    }
+    const tier = cardPerformanceTier(it, statsById);
+    if (tier === 'hold') {
+      excluded.push({id: it.id, reason: '보류(hold) 상태'});
+      continue;
+    }
+    candidates.push({item: it, tier, stats: statsById[it.id] || it.outcomes || null});
+  }
+
+  // 기준 ④ 충돌/같은 원리(principleKey) 중복 제거: 성과·보강 수 우선
+  const scoreOf = (c) => {
+    const stayed = Number(c.stats?.stayedPct);
+    const avg = Number(c.stats?.avgViewPct);
+    const used = Number(c.stats?.usedCount) || 0;
+    const reinf = Array.isArray(c.item.reinforcements) ? c.item.reinforcements.length : 0;
+    return (Number.isFinite(stayed) ? stayed * 100 : 0) + (Number.isFinite(avg) ? avg * 10 : 0) + used * 5 + reinf * 2;
+  };
+  candidates.sort((a, b) => scoreOf(b) - scoreOf(a) || String(b.item.createdAt || '').localeCompare(String(a.item.createdAt || '')));
+
+  const deduped = [];
+  const seenKeys = new Set();
+  for (const c of candidates) {
+    const pKey = String(c.item.analysis?.principleKey || '').trim().toLowerCase();
+    if (pKey && seenKeys.has(pKey)) {
+      excluded.push({id: c.item.id, reason: `같은 원리(${pKey}) 중복`});
+      continue;
+    }
+    if (pKey) seenKeys.add(pKey);
+    deduped.push(c);
+  }
+
+  // 기준 ③ 잘 맞음 1~2장 + 새 카드 1장 조합
+  const goodPool = deduped.filter((c) => c.tier === 'good');
+  const newPool = deduped.filter((c) => c.tier === 'new');
+  const maxPick = Math.max(0, Number(limit) || KNOWLEDGE_SELECT_MAX);
+  const selected = [];
+  const pickedIds = new Set();
+
+  const goodQuota = Math.min(goodPool.length, Math.max(1, maxPick - 1));
+  for (let i = 0; i < goodQuota && selected.length < maxPick; i += 1) {
+    selected.push(goodPool[i]);
+    pickedIds.add(goodPool[i].item.id);
+  }
+  if (newPool.length && selected.length < maxPick) {
+    selected.push(newPool[0]);
+    pickedIds.add(newPool[0].item.id);
+  }
+  for (const c of [...goodPool, ...newPool]) {
+    if (selected.length >= maxPick) break;
+    if (!pickedIds.has(c.item.id)) {
+      selected.push(c);
+      pickedIds.add(c.item.id);
+    }
+  }
+
+  return {
+    selected,
+    goodCount: selected.filter((c) => c.tier === 'good').length,
+    newCount: selected.filter((c) => c.tier === 'new').length,
+    excluded,
+    noneReason: selected.length === 0 ? '현재 단계·의도·중복 배제 기준에 맞는 카드가 없어 억지 적용하지 않음' : '',
+  };
+}
+
+/**
+ * 사전 검증 코드 자동 차단(4-2):
+ * 단계 불일치 · 최근 2~3편 중복 · 보류(hold)/합쳐진(merged)/미완료 카드 호출 차단 + [카드 번호]+[어디에 왜 쓰는지 1줄] 확인.
+ * 카드가 없으면 noneReason(해당 없음+이유)이 있어야 통과한다.
+ */
+export function validateKnowledgeSelection(drawer, {stage = '', refs = [], noneReason = '', recentUsedIds = new Set(), requireReason = true} = {}) {
+  const problems = [];
+  const rawRefs = Array.isArray(refs) ? refs : (refs ? [refs] : []);
+  const normRefs = rawRefs
+    .map((r) => {
+      if (typeof r === 'string') return {id: r.split('#')[0].trim(), whereWhy: ''};
+      if (r && typeof r === 'object') {
+        return {
+          id: String(r.id || r.ref || '').split('#')[0].trim(),
+          whereWhy: String(r.whereWhy || r.why || r.reason || '').trim(),
+        };
+      }
+      return null;
+    })
+    .filter((r) => r && r.id);
+
+  if (normRefs.length === 0) {
+    if (String(noneReason || '').trim()) return {ok: true, problems: []};
+    return {ok: false, problems: ['지식서랍 카드 번호 또는 해당 없음 이유(noneReason)를 적어야 합니다.']};
+  }
+
+  const byId = new Map((Array.isArray(drawer?.items) ? drawer.items : []).map((it) => [it.id, it]));
+  for (const {id, whereWhy} of normRefs) {
+    const rawItem = byId.get(id);
+    if (!rawItem) {
+      problems.push(`${id}: 디자인 재료 서랍에 없는 카드입니다.`);
+      continue;
+    }
+    const item = normalizeDrawerItem(rawItem);
+    if (item.status === 'hold' || item.verdict === 'hold') {
+      problems.push(`${id}: 보류(hold) 상태 카드라 호출할 수 없습니다.`);
+      continue;
+    }
+    if (item.status === 'merged') {
+      problems.push(`${id}: 기존 카드(${item.mergedInto || '?'})에 합쳐진 카드입니다 — 본 카드를 사용하세요.`);
+      continue;
+    }
+    if ((item.status === 'queued' || item.status === 'analyzing') && !item.tags?.take) {
+      problems.push(`${id}: 원리 분석이 끝나지 않은(${item.status}) 카드입니다.`);
+      continue;
+    }
+    if (stage && !(item.targetStages || []).includes(stage)) {
+      problems.push(`${id}: 단계 불일치(현재 ${stage}, 카드 적용 단계 ${(item.targetStages || []).join('/') || '없음'})입니다.`);
+    }
+    if (recentUsedIds instanceof Set && recentUsedIds.has(id)) {
+      problems.push(`${id}: 직전 편에 이미 쓰여 중복 배제 대상입니다.`);
+    }
+    if (requireReason && !whereWhy) {
+      problems.push(`${id}: [어디에 왜 쓰는지 1줄] 설명이 빠졌습니다.`);
+    }
+  }
+  return {ok: problems.length === 0, problems};
+}
+
+/** 선별 결과를 기획·블로그 작성 프롬프트에 넣기 좋은 짧은 텍스트로 만든다. */
+export function renderSelectedKnowledgePrompt(selection, {stage = '', title = '지식서랍 참고 카드 (자동 선별 · 4기준)'} = {}) {
+  const lines = [`## ${title}${stage ? ` [${stage}]` : ''}`];
+  const sel = selection?.selected || [];
+  if (!sel.length) {
+    lines.push(`- 해당 없음 (${selection?.noneReason || '맞는 카드 없음'}) — 억지 적용 금지.`);
+    return lines.join('\n');
+  }
+  for (const {item, tier} of sel) {
+    const tierLabel = tier === 'good' ? '잘 맞음' : '새 카드';
+    const an = item.analysis || {};
+    const takeText = an.translation3060 || (an.principles || []).join(' / ') || item.tags?.take || item.intent || '-';
+    const discardText = (an.discardPoints || []).map((d) => d.text || d.reason || '').filter(Boolean).join(', ');
+    const thumb = item.imagePath || an.capturePoints?.[0]?.frames?.[0]?.path || item.scenes?.[0]?.image || '';
+    lines.push(`- [${item.id}] (${tierLabel} · ${(item.categories || []).join(', ')}) ${item.title || item.source}`);
+    lines.push(`  · 적용 원리: ${takeText}`);
+    if (discardText) lines.push(`  · 버릴 점(안전선): ${discardText}`);
+    if (thumb) lines.push(`  · 참고 그림: ${thumb}`);
+  }
+  return lines.join('\n');
+}
+
 function parseArgs(argv) {
   const pos = [];
   const opt = {};
@@ -1475,6 +1719,11 @@ if (process.argv[1] && process.argv[1].endsWith('design-drawer.mjs')) {
       if (!a) fail('사용법: npm run drawer -- capture <id>');
       const res = await extractCapturePointFrames(projectDir, a);
       console.log(`지정 시점 원본 캡처 완료: ${res.item.id} (총 ${res.totalFrames}장 · 임시 원본 삭제됨)`);
+    } else if (cmd === 'select') {
+      const stage = String(opt.stage || 'Y3').trim();
+      const intentTags = opt.intent ? String(opt.intent).split(',').map((s) => s.trim()).filter(Boolean) : [];
+      const res = selectKnowledgeCards(loadDrawer(projectDir), {stage, intentTags});
+      console.log(renderSelectedKnowledgePrompt(res, {stage}));
     } else {
       console.log(renderList(loadDrawer(projectDir)));
     }

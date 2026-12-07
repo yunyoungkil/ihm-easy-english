@@ -821,6 +821,10 @@ export async function runTechOnce({
 
   // 갈래는 다음 글이 같은 갈래 옛 글로 링크할 후보를 고르는 데 쓴다(2026-11-27 사용자: 새 글에서만 옛 글로 잇기).
   const cluster = (await d.readQueue(blogDir)).find((t) => t?.topicId === topicId)?.cluster || null;
+  const knowledgeCardIds = [
+    ...(Array.isArray(draft.knowledgeCardRefs) ? draft.knowledgeCardRefs : []),
+    ...(Array.isArray(draft.drawerRefs) ? draft.drawerRefs : []),
+  ].map((r) => (typeof r === 'string' ? r : r?.id)).filter(Boolean);
   await d.appendPost(blogDir, {
     date: postDate,
     ...(scheduledAt ? {scheduledAt, status: 'scheduled'} : {}),
@@ -833,6 +837,7 @@ export async function runTechOnce({
     productUrl: productLink?.shortenUrl || null,
     description: draft.description || null,
     hero: {url: hero.url, hash: hero.hash, brief: hero.brief},
+    ...(knowledgeCardIds.length ? {knowledgeCardIds} : {}),
   });
   await d.shiftQueue(blogDir, topicId);
 

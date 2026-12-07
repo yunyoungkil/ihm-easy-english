@@ -23,6 +23,12 @@ import {fileURLToPath} from 'node:url';
 import {DISCLOSURE} from './check-post.mjs';
 import {formatBenchmarkPromptSection} from './benchmark-summary.mjs';
 import {formatVolume, normalizeKeyword} from './keyword-volume.mjs';
+import {
+  collectRecentUsedDrawerIds,
+  loadDrawer,
+  renderSelectedKnowledgePrompt,
+  selectKnowledgeCards,
+} from '../design-drawer.mjs';
 
 const MODULE_DIR = path.dirname(fileURLToPath(import.meta.url));
 const PROMPT_TEMPLATE_PATH = path.join(MODULE_DIR, 'prompts', 'tech-post.md');
@@ -146,6 +152,8 @@ export async function buildWriterPrompt(
     now = new Date(),
     projectDir = process.cwd(),
     benchmarkSummary,
+    stage = 'B2',
+    drawer = null,
   } = {},
 ) {
   const guide = await readFile(PROMPT_TEMPLATE_PATH, 'utf8');
@@ -175,6 +183,18 @@ export async function buildWriterPrompt(
   const sourceHints = Array.isArray(topic?.sourceHints) && topic.sourceHints.length
     ? topic.sourceHints.join(', ')
     : '(직접 공식 지원 페이지 검색)';
+
+  const drawerData = drawer || loadDrawer(projectDir);
+  let drawerSection = '';
+  if (drawer !== null || (drawerData?.items || []).length > 0) {
+    const {ids: recentUsedIds} = collectRecentUsedDrawerIds(posts);
+    const selection = selectKnowledgeCards(drawerData, {stage, recentUsedIds, limit: 3});
+    drawerSection = [
+      '',
+      renderSelectedKnowledgePrompt(selection, {stage}),
+      '- 위 카드 중 실제로 쓴 것만 JSON에 `knowledgeCardRefs: [{id, whereWhy}]`로 남기고, 맞는 카드가 없으면 `knowledgeNoneReason`에 이유를 적는다(억지 적용 금지).',
+    ].join('\n');
+  }
 
   return [
     guide.trim(),
@@ -210,6 +230,7 @@ export async function buildWriterPrompt(
         '이 구도·빛·렌즈·화풍과 겹치지 않게 이번 글의 heroImage를 새로 정한다.',
       ]
       : []),
+    ...(drawerSection ? [drawerSection] : []),
   ].join('\n');
 }
 

@@ -6199,7 +6199,7 @@ const server = createServer(async (req, res) => {
         refReports.push({videoId: rid, label: (rr.meta?.channelTitle || '').trim() + ' · ' + String(rr.meta?.title || rid).slice(0, 26), thumbnail: rr.meta?.thumbnail || '', isLongform: !rr.isShort, studioFolds: rr.studioFolds ?? null, ratioLabel: formatRatioLabel(rr), duration: Number(rr.meta?.durationSeconds) || 0, cutCount: Number(rr.pacing?.count) || 0, moments: [], frames: []});
       }
       const allSheets = loadTransformSheets();
-      const classified = classifySheetProblems(sheet, {imageExists: sheetImageExists, competitorPacing: pacingForCheck(report), allSheets});
+      const classified = classifySheetProblems(sheet, {imageExists: sheetImageExists, competitorPacing: pacingForCheck(report), allSheets, drawer: loadDrawer(projectDir)});
       const study = loadCreatorStudy(sid);
       const reviewItems = collectReviewItems(sid, loadAllCreatorStudies());
       res.end(renderTransformSheetPage(sheet, report, classified.blockers, {refReports, cases: loadPackagingCases().cases, blockers: classified.blockers, warnings: classified.warnings, study, reviewItems, fixPairs: loadFixPairs(), assetVersion: latestFileMtime([join(transformSheetsDir, 'images', sid)])}));
@@ -6547,7 +6547,7 @@ const server = createServer(async (req, res) => {
         const result = await withSheetLock(vid, async () => {
           const sheet = await loadJson(file);
           const allSheets = loadTransformSheets();
-          const {sheet: next, warnings} = approveSheet(sheet, {imageExists: sheetImageExists, allSheets, requirePicks: true, expectedId: vid});
+          const {sheet: next, warnings} = approveSheet(sheet, {imageExists: sheetImageExists, allSheets, requirePicks: true, expectedId: vid, drawer: loadDrawer(projectDir)});
           await writeJsonAtomic(file, next);
           return {ok: true, status: next.status, approvedAt: next.approvedAt, warnings};
         });

@@ -607,3 +607,42 @@ test('runWriter: Claude 한도 도달 시 Gemini 상위 모델 체인(429/503 �
     await rm(tmpDir, {recursive: true, force: true});
   }
 });
+
+test('지식서랍 묶음 4(4-1·4-2): 블로그 buildWriterPrompt 자동 선별·중복 배제·해당 없음 허용 및 checkBlogKnowledgeRefs 사전 차단', async () => {
+  const {checkBlogKnowledgeRefs} = await import('../blog/check-post.mjs');
+  const drawer = {
+    items: [
+      {id: 'dd-20261207-10', title: '블로그 B2 카드', status: 'ready', targetStages: ['B2'], categories: ['강의·노하우'], analysis: {principles: ['원리 1', '원리 2', '원리 3'], translation3060: '도입 요약 3줄'}},
+      {id: 'dd-20261207-11', title: '최근 블로그 쓴 카드', status: 'ready', targetStages: ['B2'], categories: ['강의·노하우'], analysis: {principles: ['중복 1', '중복 2', '중복 3'], translation3060: '중복 원리'}},
+      {id: 'dd-20261207-12', title: '유튜브 Y3 전용 카드', status: 'ready', targetStages: ['Y3'], categories: ['색'], analysis: {principles: ['유튜브 1', '유튜브 2', '유튜브 3'], translation3060: '유튜브 전용'}},
+      {id: 'dd-20261207-13', title: '보류 블로그 카드', status: 'hold', targetStages: ['B2'], categories: ['강의·노하우']},
+    ],
+  };
+  const posts = [
+    {topicId: 'p1', date: '2026-12-06', title: '이전 글', url: 'https://t.com/1', knowledgeCardIds: ['dd-20261207-11']},
+  ];
+  const prompt = await buildWriterPrompt({topicId: 'p2', title: '새 글', kind: 'fix', searchQuery: '테스트'}, {
+    posts,
+    draftPath: 'd.json',
+    drawer,
+    stage: 'B2',
+  });
+  assert.match(prompt, /dd-20261207-10/);
+  assert.equal(prompt.includes('dd-20261207-11'), false);
+  assert.equal(prompt.includes('dd-20261207-12'), false);
+
+  const emptyPrompt = await buildWriterPrompt({topicId: 'p3', title: '빈 단계', kind: 'fix', searchQuery: '테스트'}, {
+    posts: [],
+    draftPath: 'd.json',
+    drawer: {items: [drawer.items[2]]},
+    stage: 'B2',
+  });
+  assert.match(emptyPrompt, /해당 없음/);
+
+  // 사전 차단 검증
+  assert.equal(checkBlogKnowledgeRefs({knowledgeCardRefs: [{id: 'dd-20261207-12', whereWhy: '유튜브 카드 오용'}]}, {drawer, posts}).ok, false);
+  assert.equal(checkBlogKnowledgeRefs({knowledgeCardRefs: [{id: 'dd-20261207-11', whereWhy: '직전 글 중복'}]}, {drawer, posts}).ok, false);
+  assert.equal(checkBlogKnowledgeRefs({knowledgeCardRefs: [{id: 'dd-20261207-13', whereWhy: '보류 카드'}]}, {drawer, posts}).ok, false);
+  assert.equal(checkBlogKnowledgeRefs({knowledgeCardRefs: [{id: 'dd-20261207-10', whereWhy: '도입 요약 박스에 적용'}]}, {drawer, posts}).ok, true);
+  assert.equal(checkBlogKnowledgeRefs({knowledgeNoneReason: '이번 글은 단순 공지라 서랍 카드 해당 없음'}, {drawer, posts, requireIfDrawerHasCards: true}).ok, true);
+});

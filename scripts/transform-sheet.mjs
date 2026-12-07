@@ -14,6 +14,7 @@ import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {findBannedTerms} from './banned-terms.mjs';
 import {USUAL_RESULTS} from './baseline.mjs';
+import {collectRecentUsedDrawerIds, validateKnowledgeSelection} from './design-drawer.mjs';
 import {loadCases} from './packaging-cases.mjs';
 
 export const ROW_KEYS = Object.freeze(['title', 'thumbnail', 'opening', 'flow', 'visual', 'reaction', 'ending']);
@@ -416,16 +417,42 @@ export const DRAWER_REF_SINCE = '2026-12-07';
  * 화면(visual)·첫 장면(opening)·흐름(flow) 줄마다 서랍 항목 번호(drawerRef/drawerRefs) 또는
  * "맞는 것 없음 + 이유"(drawerNoneReason)가 적혀 있어야 승인 전 검사를 통과한다.
  */
-export function designDrawerRefProblems(sheet, {requireDrawerRef = false, knownDrawerIds = null} = {}) {
+export function designDrawerRefProblems(sheet, {requireDrawerRef = false, knownDrawerIds = null, drawer = null, allSheets = null, stage = 'Y3', requireWhy = null} = {}) {
   const out = [];
   const created = String(sheet?.createdAt || '');
   if (!requireDrawerRef && (!created || created < DRAWER_REF_SINCE)) return out;
   const rows = Array.isArray(sheet?.rows) ? sheet.rows : [];
+  const recentUsedIds = drawer && Array.isArray(allSheets)
+    ? collectRecentUsedDrawerIds(allSheets, {excludeSheetId: sheetIdOf(sheet)}).ids
+    : new Set();
   for (const key of ['visual', 'opening', 'flow']) {
     const r = rows.find((x) => x?.key === key);
     if (!r) continue;
-    const refs = Array.isArray(r.drawerRefs) ? r.drawerRefs.filter(filled) : (filled(r.drawerRef?.id || r.drawerRef) ? [r.drawerRef?.id || r.drawerRef] : []);
+    const rawRefs = Array.isArray(r.drawerRefs)
+      ? r.drawerRefs.filter((x) => (typeof x === 'object' ? filled(x?.id || x?.ref) : filled(x)))
+      : (filled(r.drawerRef?.id || r.drawerRef) ? [r.drawerRef] : []);
     const noneReason = r.drawerNoneReason || (r.drawerRef?.none ? r.drawerRef.reason : '');
+    if (drawer && Array.isArray(drawer.items)) {
+      const refObjs = rawRefs.map((ref) => (typeof ref === 'object'
+        ? {
+          id: String(ref.id || ref.ref || '').split('#')[0].trim(),
+          whereWhy: String(ref.whereWhy || ref.why || ref.reason || r.drawerWhy || '').trim(),
+        }
+        : {
+          id: String(ref).split('#')[0].trim(),
+          whereWhy: String(r.drawerWhy || '').trim(),
+        })).filter((x) => x.id);
+      const check = validateKnowledgeSelection(drawer, {
+        stage,
+        refs: refObjs,
+        noneReason,
+        recentUsedIds,
+        requireReason: requireWhy ?? true,
+      });
+      for (const p of check.problems) out.push(`${ROW_LABELS[key]}: ${p}`);
+      continue;
+    }
+    const refs = rawRefs.map((x) => (typeof x === 'object' ? (x.id || x.ref) : x)).filter(filled);
     if (!refs.length && !filled(noneReason)) {
       out.push(`${ROW_LABELS[key]}: 디자인 재료 서랍 항목 번호(drawerRef) 또는 맞는 것 없음 이유(drawerNoneReason)를 적는다`);
       continue;
@@ -764,7 +791,7 @@ export function preview200Problems(sheet, {imageExists = () => true, imageMtime 
   return out;
 }
 
-export function validateSheet(sheet, {imageExists = () => true, imageMtime = null, competitorPacing = null, knownCaseIds = null, knownDrawerIds = null} = {}) {
+export function validateSheet(sheet, {imageExists = () => true, imageMtime = null, competitorPacing = null, knownCaseIds = null, knownDrawerIds = null, drawer = null, allSheets = null, requireDrawerWhy = null} = {}) {
   const resolvedMtime = imageMtime ?? (imageExists === sheetImageExists ? sheetImageMtime : null);
   const problems = [];
   const v4 = isSloganV4(sheet);
@@ -842,7 +869,7 @@ export function validateSheet(sheet, {imageExists = () => true, imageMtime = nul
     ...aiRecommendationProblems(sheet, {imageExists}),
     ...trendRefProblems(sheet),
     ...clipRightsProblems(sheet),
-    ...designDrawerRefProblems(sheet, {knownDrawerIds}),
+    ...designDrawerRefProblems(sheet, {knownDrawerIds, drawer, allSheets, requireWhy: requireDrawerWhy}),
     ...v4ShortsProblems(sheet, {imageExists}),
     ...v4LongformScriptProblems(sheet),
     ...plan2Problems(sheet),
@@ -950,8 +977,8 @@ export function ledgerIngredientWarnings(sheet) {
   return [`성적 장부 재료 칸이 비었다: ${missing.map(([, label]) => label).join(' / ')} — 시트 ingredients에 적으면 7일 결과와 나란히 비교된다(승인은 막지 않음)`];
 }
 
-export function classifySheetProblems(sheet, {imageExists = () => true, imageMtime = null, competitorPacing = null, allSheets = null, preV4Sheets = PRE_V4_SHEETS, expectedId = null} = {}) {
-  const allProblems = validateSheet(sheet, {imageExists, imageMtime, competitorPacing});
+export function classifySheetProblems(sheet, {imageExists = () => true, imageMtime = null, competitorPacing = null, allSheets = null, preV4Sheets = PRE_V4_SHEETS, expectedId = null, drawer = null, requireDrawerWhy = null} = {}) {
+  const allProblems = validateSheet(sheet, {imageExists, imageMtime, competitorPacing, drawer, allSheets, requireDrawerWhy});
   const blockers = [...sheetIdentityProblems(sheet, expectedId), ...schemaVersionProblems(sheet, {preV4Sheets})];
   const warnings = [];
   for (const p of allProblems) {
@@ -988,8 +1015,8 @@ export function checkSheetApprovalIntact(sheet) {
   return {ok: true};
 }
 
-export function approveSheet(sheet, {imageExists = () => true, imageMtime = null, competitorPacing = null, allSheets = null, requirePicks = true, now = new Date(), preV4Sheets = PRE_V4_SHEETS, expectedId = null} = {}) {
-  const {blockers, warnings} = classifySheetProblems(sheet, {imageExists, imageMtime, competitorPacing, allSheets, preV4Sheets, expectedId});
+export function approveSheet(sheet, {imageExists = () => true, imageMtime = null, competitorPacing = null, allSheets = null, requirePicks = true, now = new Date(), preV4Sheets = PRE_V4_SHEETS, expectedId = null, drawer = null, requireDrawerWhy = null} = {}) {
+  const {blockers, warnings} = classifySheetProblems(sheet, {imageExists, imageMtime, competitorPacing, allSheets, preV4Sheets, expectedId, drawer, requireDrawerWhy});
   const finalBlockers = [...blockers];
   if (requirePicks) {
     const titles = ((sheet?.rows || []).find((r) => r.key === 'title')?.ours?.titles || []).filter(Boolean);

@@ -25,7 +25,13 @@ import {summarizePeriod} from './audience-countries.mjs';
 import {summarizePitchLog} from './pitch-log.mjs';
 import {summarizeCreatorStudy} from './creator-study.mjs';
 import {filterAcademyNoise} from './pillar1-keywords.mjs';
-import {DRAWER_CATALOG_REL, buildDrawerOutcomeStats, loadDrawer} from './design-drawer.mjs';
+import {
+  DRAWER_CATALOG_REL,
+  buildDrawerOutcomeStats,
+  collectRecentUsedDrawerIds,
+  loadDrawer,
+  selectKnowledgeCards,
+} from './design-drawer.mjs';
 
 const SEARCH_NOISE_RE = /(?:리프팅|메이크업|논란|라이브|사모예드|주가|나스닥|월드컵|건강보험|먹방|브이로그|팬캠|코스프레|아이돌|예고편|티저|언박싱|다이어트|레시피|듀로|모몽가|벽\s*통과|슈뻘맨|아이언하트|skidrow|bts|reaction|kpop|k-pop|game|minecraft|roblox)/i;
 const LEARNING_SEARCH_RE = /(?:영어|영단어|영문법|회화|발음|어순|전치사|시제|관사|동사|문장|미드|독해|청해|리스닝|스피킹|원어민|콩글리시|구동사|뉘앙스|표현|파닉스|스펠링|알파벳|억양|연음|강세|묵음|철자|단어|흘려듣기|입근육|버터발음|섀도잉|쉐도잉)/i;
@@ -1665,7 +1671,7 @@ export function renderSlimNextEpisodeInput(input) {
   out.push(...renderRecentTopics(recentTopics));
   out.push(...renderPitchLog(input.pitchLog));
   out.push(...renderCreatorStudy(input.creatorStudy, input.narrationFixPairs));
-  out.push(...renderDesignDrawerSection(input.designDrawer, input.episodeLedger));
+  out.push(...renderDesignDrawerSection(input.designDrawer, input.episodeLedger, {sheets: input.sheets}));
   out.push('## 5. 읽기 전용 참고 보관함 안내', '');
   out.push('- 새 경쟁 허브(`data/youtube/competitor-hub-v2/`), 검증된 시청자 고민(`audience-needs.json`), 이웃 썸네일 사례집 활성 30건 상한(`npm run packaging-cases`), 14일 유효 트렌드 양념(`npm run korean-trends`)은 필요할 때만 대시보드나 명령으로 꺼내 봅니다.');
   return `${out.join('\n').replace(/\n{3,}/g, '\n\n').trim()}\n`;
@@ -1719,7 +1725,7 @@ export function renderDualVerdictComparison(episodeLedger, {limit = 12} = {}) {
  * ④ 기획이 디자인 재료 서랍을 꺼내 보게 하는 요약 절(2026-12-06).
  * 꼬리표(옮길 원리)·7일 시청 지속 실측을 한눈에 보여 주고, 시트 화면·첫 장면·흐름 줄에 서랍 번호(또는 drawerNoneReason) 기입을 안내한다.
  */
-export function renderDesignDrawerSection(drawer, episodeLedger) {
+export function renderDesignDrawerSection(drawer, episodeLedger, {sheets = [], stage = 'Y3'} = {}) {
   const items = Array.isArray(drawer?.items) ? drawer.items : [];
   const out = ['### 디자인 재료 서랍 (화면·모션·자막·글자·색)', ''];
   if (!items.length) {
@@ -1727,6 +1733,22 @@ export function renderDesignDrawerSection(drawer, episodeLedger) {
     return out;
   }
   const stats = buildDrawerOutcomeStats(episodeLedger?.rows || []);
+  const {ids: recentUsedIds} = collectRecentUsedDrawerIds([...(sheets || []), ...(episodeLedger?.rows || [])]);
+  const selection = selectKnowledgeCards(drawer, {stage, recentUsedIds, statsById: stats, limit: 3});
+  out.push(`#### 이번 편 AI 자동 선별 추천 (4기준 · ${stage} · 최대 3장)`);
+  if (selection.selected.length) {
+    for (const {item: selItem, tier} of selection.selected) {
+      const tierLabel = tier === 'good' ? '잘 맞음' : '새 카드';
+      const principle = selItem.analysis?.translation3060 || (selItem.analysis?.principles || [])[0] || selItem.tags?.take || selItem.intent || '-';
+      out.push(`- **${selItem.id}** (${tierLabel} · ${(selItem.categories || []).join(', ')}) ${selItem.title || selItem.source} — ${principle}`);
+    }
+  } else {
+    out.push(`- 해당 없음 (${selection.noneReason}) — 억지 적용 금지.`);
+  }
+  if (recentUsedIds.size) {
+    out.push(`- 직전 3편 중복 제외됨: ${[...recentUsedIds].join(', ')}`);
+  }
+  out.push('');
   const tagged = items.filter((it) => it.tags?.take);
   out.push(`등록 ${items.length}건(꼬리표 완료 ${tagged.length}건 · 카탈로그 \`${DRAWER_CATALOG_REL}\`). 시트 작성 시 화면·첫 장면·흐름 줄에 \`drawerRef\`(또는 맞는 것 없음 \`drawerNoneReason\`)를 적는다.`, '');
   out.push('| ID | 제목 | 카테고리 | 옮길 원리 | 7일 시청 지속 |', '|---|---|---|---|---|');

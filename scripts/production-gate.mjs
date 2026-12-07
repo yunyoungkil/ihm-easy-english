@@ -17,6 +17,7 @@ import {requiresRenderApproval, verifyRenderApproval} from './render-approval.mj
 import {checkEndScreen} from './check-end-screen.mjs';
 import {checkVoiceBudget} from './check-voice-budget.mjs';
 import {PRE_V4_SHEETS, SPOKEN_DIGIT_RE, checkSheetApprovalIntact, classifySheetProblems, loadSheets, sheetIdOf, sheetImageExists, sheetsDir as defaultSheetsDir} from './transform-sheet.mjs';
+import {DRAWER_INDEX_REL, loadDrawer} from './design-drawer.mjs';
 
 export const ALLOW_VOICE_GATE = 'ALLOW_VOICE_GATE';
 export const ALLOW_RENDER_GATE = 'ALLOW_RENDER_GATE';
@@ -274,7 +275,10 @@ export function checkVoiceGate({projectDir = null, text = '', sheetsRoot = defau
       const intact = checkSheetApprovalIntact(sheet);
       if (!intact.ok) blockers.push(`비교 시트(${sheetIdOf(sheet)}) 승인 무효: ${intact.reason}`);
       // 프로젝트 폴더 이름 = 시트 안 이름이어야 한다(복사한 옛 시트의 이름·승인 상태로 지나가지 않게, 2026-11-27 재검수).
-      const {blockers: sheetBlockers, warnings: sheetWarnings} = classifySheetProblems(sheet, {imageExists: checkImg, preV4Sheets, expectedId: basename(resolve(dir))});
+      const drawerFile = join(dirname(dirname(sheetsRoot)), DRAWER_INDEX_REL);
+      const drawerData = existsSync(drawerFile) ? loadDrawer(dirname(dirname(sheetsRoot))) : null;
+      const allSheetsForDrawer = drawerData ? loadSheets(sheetsRoot) : null;
+      const {blockers: sheetBlockers, warnings: sheetWarnings} = classifySheetProblems(sheet, {imageExists: checkImg, preV4Sheets, expectedId: basename(resolve(dir)), drawer: drawerData, allSheets: allSheetsForDrawer});
       for (const b of sheetBlockers) blockers.push(`비교 시트 차단 항목: ${b}`);
       for (const w of sheetWarnings) warnings.push(`비교 시트 참고: ${w}`);
     } else if (isEpisodeRequiringSheet(dir)) {

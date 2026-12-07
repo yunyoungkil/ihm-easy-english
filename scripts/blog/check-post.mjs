@@ -6,6 +6,7 @@ import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {promisify} from 'node:util';
 import {findBannedTerms} from '../banned-terms.mjs';
+import {collectRecentUsedDrawerIds, validateKnowledgeSelection} from '../design-drawer.mjs';
 import {EXTERNAL_SLOP_SCRIPT} from '../production-gate.mjs';
 import {validateHeroBrief} from './hero-image.mjs';
 import {SEARCH_DESCRIPTION_MAX_BYTES, utf8Bytes} from './blogger-post-settings.mjs';
@@ -472,4 +473,29 @@ export function runBlogPreWriteFirewall({ html = '', topic = '', keyword = '', s
   }
 
   return { ok: errors.length === 0, errors, warnings };
+}
+
+/**
+ * 블로그(B2·E2) 초안의 지식서랍 참조 사전 차단(4-2):
+ * 단계 불일치 · 보류(hold) · 직전 3편 중복 · 적용 이유 누락을 막고 knowledgeNoneReason(해당 없음+이유)을 허용한다.
+ */
+export function checkBlogKnowledgeRefs(
+  draft = {},
+  {drawer = null, stage = 'B2', posts = [], recentUsedIds = null, requireIfDrawerHasCards = false} = {},
+) {
+  if (!drawer || !Array.isArray(drawer.items)) return {ok: true, problems: []};
+  const refs = [
+    ...(Array.isArray(draft?.knowledgeCardRefs) ? draft.knowledgeCardRefs : []),
+    ...(Array.isArray(draft?.drawerRefs) ? draft.drawerRefs : []),
+  ];
+  const noneReason = String(draft?.knowledgeNoneReason || draft?.drawerNoneReason || '').trim();
+  if (!refs.length && !noneReason && !requireIfDrawerHasCards) return {ok: true, problems: []};
+  const usedIds = recentUsedIds instanceof Set ? recentUsedIds : collectRecentUsedDrawerIds(posts).ids;
+  return validateKnowledgeSelection(drawer, {
+    stage,
+    refs,
+    noneReason,
+    recentUsedIds: usedIds,
+    requireReason: true,
+  });
 }

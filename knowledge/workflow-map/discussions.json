@@ -285,6 +285,36 @@
             "at": "2026-12-07T21:27:57+09:00"
           }
         ]
+      },
+      "proposal.5": {
+        "targetText": "",
+        "comments": [
+          {
+            "text": "2-0 사전 실측 완료: ① 강의 영상(dd-20261207-1, w4DqFZN8uhw)은 로그인·쿠키 없이 yt-dlp로 한국어 VTT 자막(152KB) 타임스탬프 추출 확인(임시 파일 즉시 삭제). ② 시각 연출 영상(anthropic_intro.mp4)은 ffmpeg 장면 전환(47.67초, 55.63초)과 46~50초 1fps 검증(47초 암전→48초 새 장면)으로 앞뒤 ±1초(windowSec: 1) 버퍼 시 전환 프레임을 정확히 포착함을 확인. 모션그래픽 구간(3초·11초)은 2초 간격 프레임으로 포착 가능해 2-1 capturePoints 기본 windowSec=1로 확정.",
+            "by": "AI",
+            "at": "2026-12-07T21:37:38+09:00"
+          }
+        ]
+      },
+      "proposal.6": {
+        "targetText": "",
+        "comments": [
+          {
+            "text": "2-1 구현 완료: 핵심 원리 3줄·3060 적용 번역 1줄·시각 연출 시점 최대 3곳(±1초 버퍼)·23개 고정 안전선 충돌 자동 격리(isolateSafetyConflicts → discardPoints)·대기열 최대 3편 무료 분석 준비(prepareKnowledgeAnalysisBatch) 및 정책 문서(design-drawer-policy.md) 반영.",
+            "by": "AI",
+            "at": "2026-12-07T21:40:11+09:00"
+          }
+        ]
+      },
+      "proposal.7": {
+        "targetText": "",
+        "comments": [
+          {
+            "text": "2-2 구현 완료: 같은 원리 카드(findSimilarPrincipleCard) 발견 시 기존 원리 3줄·3060 번역 원문은 그대로 보존하고 reinforcements[]에 새 사례·그림·시점을 보강하며 들어온 대기 항목은 status='merged'로 마감(applyKnowledgeAnalysis). 대시보드 카드 UI(원리 준비됨·사례 보강·접이식 상세) 반영, npm test 1448/1448, test-client-syntax ALL VERIFIED, 크롬 실화면 3/3 통과.",
+            "by": "AI",
+            "at": "2026-12-07T21:40:11+09:00"
+          }
+        ]
       }
     },
     "appliedItems": {},

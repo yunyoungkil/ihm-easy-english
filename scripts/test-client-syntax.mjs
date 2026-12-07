@@ -360,8 +360,15 @@ async function main() {
             intent: '썸네일·후킹 · 스토리보드 예시',
             categories: ['화면 구성', '이미지'],
             targetStages: ['Y2', 'Y3', 'Y4'],
-            status: 'queued',
+            status: 'ready',
             imagePath: 'public/reference/design-drawer/dd-20261207-99/ref.jpg',
+            analysis: {
+              principles: ['어두운 배경에 노란 핵심 글자 대비', '한 컷에 단어 1개만 강조', '전환 전 0.5초 정지'],
+              translation3060: 'TEST_3060_TRANSLATION',
+              discardPoints: [{ruleId: 'L11', text: '유성음 설명'}],
+              capturePoints: [{atSec: 12.5, windowSec: 1, reason: '대비 전환'}],
+            },
+            reinforcements: [{fromId: 'dd-20261207-97', title: '추가 사례 영상', extraNote: '보강 메모'}],
           },
           {
             id: 'dd-20261207-98',
@@ -405,7 +412,7 @@ async function main() {
       renderAbSimulatorTab: ['TEST_FEED_OUR_TITLE', 'TEST_FEED_RESULT', 'TEST_FEED_WINNER', 'TEST_FEED_OUTLIER'],
       renderEpisodesTab: ['EP16 Test Title'],
       renderStudioTab: ['Video 1'],
-      renderKnowledgeDrawerTab: ['TEST_DRAWER_IMAGE_TITLE', 'TEST_DRAWER_WEB_TITLE', '블로그 노하우', '이미지', 'Y3', '연결된 기존 위키·외부 참고자료 색인'],
+      renderKnowledgeDrawerTab: ['TEST_DRAWER_IMAGE_TITLE', 'TEST_DRAWER_WEB_TITLE', '블로그 노하우', '이미지', 'Y3', '연결된 기존 위키·외부 참고자료 색인', '원리 준비됨', '사례 보강', 'TEST_3060_TRANSLATION'],
     };
 
     // Test rendering every active tab!

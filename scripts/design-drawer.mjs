@@ -22,6 +22,7 @@ import {basename, dirname, extname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {hostname, tmpdir} from 'node:os';
 import {promisify} from 'node:util';
+import {findBannedTerms} from './banned-terms.mjs';
 
 const execFileAsync = promisify(execFile);
 
@@ -92,8 +93,11 @@ export const KNOWLEDGE_INTENT_LINE2 = Object.freeze(['색·배색', '자막·타
 
 // ---- 지식서랍 1-2: 적용 단계·대기열 묶음(최대 3편)·위키/외부 참고자료 경로 색인 ----
 export const KNOWLEDGE_STAGES = Object.freeze(['Y2', 'Y3', 'Y4', 'B2', 'E2']);
-export const KNOWLEDGE_STATUSES = Object.freeze(['queued', 'analyzing', 'ready', 'hold']);
+export const KNOWLEDGE_STATUSES = Object.freeze(['queued', 'analyzing', 'ready', 'hold', 'merged']);
 export const KNOWLEDGE_QUEUE_BATCH_SIZE = 3; // allow-literal: 대기열 1회 분석 묶음 상한 3편(지식서랍 1-2 확정)
+export const KNOWLEDGE_PRINCIPLES_COUNT = 3; // allow-literal: 핵심 원리 3줄 고정(지식서랍 2-1 확정)
+export const KNOWLEDGE_CAPTURE_MAX = 3; // allow-literal: 영상 캡처 시점 상한 3곳(지식서랍 2-1 확정)
+export const KNOWLEDGE_CAPTURE_WINDOW_SEC = 1; // allow-literal: 2-0 사전 실측 기반 앞뒤 오차 보정 1초
 export const KNOWLEDGE_SOURCE_INDEX = Object.freeze([
   {id: 'wiki-voice-card', kind: 'wiki', title: '대표님 말하기 결 카드', path: 'knowledge/creator-voice-card.md', stages: ['Y2', 'Y3'], categories: ['강의·노하우'], note: '담백한 입말·진행자 전개 무기 예시'},
   {id: 'wiki-pedagogy', kind: 'wiki', title: '쉽게 이해시키는 설명 도구 서랍', path: 'knowledge/pedagogy-toolbox-2026-11-26.md', stages: ['Y2', 'Y3'], categories: ['강의·노하우'], note: '6개 영어 채널 실측 설명 무기 5종'},
@@ -169,6 +173,274 @@ export function buildKnowledgeSourceIndex(projectDir) {
     ...entry,
     exists: existsSync(join(projectDir, ...entry.path.split('/'))),
   }));
+}
+
+// ---- 지식서랍 2-1 · 2-2: 핵심 원리 3줄 · 3060 적용 번역 1줄 · 23개 안전선 자동 격리 · 중복 보강 ----
+const SAFETY_CONFLICT_RULES = [
+  {id: 'L03', name: '경험·일화·댓글 날조 금지', re: /(?:직접\s*써\s*보니|내\s*경험담|외국인\s*친구가|지인이\s*말하길|가짜\s*댓글)/},
+  {id: 'L04', name: '성과 숫자 진실성', re: /(?:0\.1초\s*만에|100%\s*(?:보장|효과|성공)|99%\s*(?:가|는)\s*모르는)/},
+  {id: 'L06', name: '저작권 지키기·찍어내기 금지', re: /(?:그대로\s*(?:복사|따라\s*쓰|베끼)|템플릿\s*고정|매\s*편\s*같은\s*틀|무단\s*클립)/},
+  {id: 'L12', name: '워터마크 0px', re: /(?:워터마크\s*(?:그대로|유지|방치)|로고\s*가리지\s*않)/},
+  {id: 'L18', name: '쿠팡 상품 이미지·광고 누락 금지', re: /(?:쿠팡\s*(?:상품\s*)?이미지|대가\s*문구\s*생략|광고\s*표시\s*없이)/},
+  {id: 'L21', name: '애드센스 보호', re: /(?:광고\s*숨기|저단가\s*광고\s*차단|광고\s*클릭\s*유도)/},
+];
+
+function detectSafetyMatches(text = '') {
+  const line = String(text || '').trim();
+  if (!line) return [];
+  const hits = [];
+  for (const r of SAFETY_CONFLICT_RULES) {
+    if (r.re.test(line)) hits.push({ruleId: r.id, ruleName: r.name, reason: `${r.id} ${r.name} 충돌`, text: line});
+  }
+  const banned = findBannedTerms(line);
+  if (banned.length) {
+    hits.push({
+      ruleId: 'L11',
+      ruleName: '학술 전문용어 금지',
+      reason: `L11 금지 전문용어(${banned.map((b) => b.term).join(', ')}) 포함`,
+      text: line,
+    });
+  }
+  return hits;
+}
+
+/** 23개 고정 안전선 충돌 기법을 '버릴 점(discardPoints)'으로 자동 격리한다. */
+export function isolateSafetyConflicts(rawAnalysis = {}) {
+  const principles = Array.isArray(rawAnalysis?.principles)
+    ? rawAnalysis.principles.map((p) => String(p || '').trim()).filter(Boolean)
+    : [];
+  const safePrinciples = [];
+  const autoDiscards = [];
+  for (const p of principles) {
+    const hits = detectSafetyMatches(p);
+    if (hits.length) {
+      autoDiscards.push({
+        ruleId: hits.map((h) => h.ruleId).join('+'),
+        ruleName: hits.map((h) => h.ruleName).join(' · '),
+        reason: hits.map((h) => h.reason).join(' / '),
+        text: p,
+      });
+    } else {
+      safePrinciples.push(p);
+    }
+  }
+  const manualDiscards = Array.isArray(rawAnalysis?.discardPoints)
+    ? rawAnalysis.discardPoints.map((d) => {
+        if (typeof d === 'string') {
+          const t = d.trim();
+          return t ? {ruleId: 'MANUAL', ruleName: '버릴 점', reason: '분석 제외', text: t} : null;
+        }
+        const t = String(d?.text || d?.reason || '').trim();
+        return t ? {ruleId: String(d?.ruleId || 'MANUAL'), ruleName: String(d?.ruleName || '버릴 점'), reason: String(d?.reason || '분석 제외'), text: t} : null;
+      }).filter(Boolean)
+    : [];
+  const seen = new Set();
+  const discardPoints = [...autoDiscards, ...manualDiscards].filter((d) => {
+    const k = `${d.ruleId}:${d.text}`;
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+  const translationConflicts = detectSafetyMatches(rawAnalysis?.translation3060 || '');
+  return {safePrinciples, discardPoints, translationConflicts};
+}
+
+const VISUAL_INTENT_TAGS = new Set(['색·배색', '자막·타이포', '모션·전환', '편집 호흡', '썸네일·후킹']);
+
+/** 2-1 분석 형식(원리 3줄·3060 번역 1줄·안전선 통과·시점 0~3곳)을 검증하고 정규화한다. */
+export function validateKnowledgeAnalysis(rawAnalysis = {}, {
+  inputKind = 'video',
+  intentTags = [],
+  categories = [],
+  now = new Date(),
+  analyzedBy = 'Gemini 4 Neon',
+} = {}) {
+  const {safePrinciples, discardPoints, translationConflicts} = isolateSafetyConflicts(rawAnalysis);
+  if (safePrinciples.length !== KNOWLEDGE_PRINCIPLES_COUNT) {
+    throw new Error(`핵심 원리는 안전선 통과 기준 정확히 ${KNOWLEDGE_PRINCIPLES_COUNT}줄이어야 합니다(현재 ${safePrinciples.length}줄).`);
+  }
+  const translation3060 = String(rawAnalysis?.translation3060 || '').trim();
+  if (!translation3060) {
+    throw new Error('우리 식 적용 번역 1줄(3060 국내파 기준)을 적어 주세요.');
+  }
+  if (translationConflicts.length) {
+    throw new Error(`우리 식 적용 번역 1줄에 고정 안전선 충돌 표현이 있습니다: ${translationConflicts.map((c) => c.reason).join(', ')}`);
+  }
+
+  const rawPoints = Array.isArray(rawAnalysis?.capturePoints) ? rawAnalysis.capturePoints : [];
+  if (rawPoints.length > KNOWLEDGE_CAPTURE_MAX) {
+    throw new Error(`캡처 시점은 최대 ${KNOWLEDGE_CAPTURE_MAX}곳까지만 지정할 수 있습니다.`);
+  }
+  if (inputKind !== 'video' && rawPoints.length > 0) {
+    throw new Error('영상 자료가 아니면 캡처 시점을 지정하지 않습니다.');
+  }
+  const capturePoints = rawPoints.map((pt, i) => {
+    const atSec = Number(pt?.atSec);
+    const reason = String(pt?.reason || '').trim();
+    if (!Number.isFinite(atSec) || atSec < 0) {
+      throw new Error(`캡처 시점 #${i + 1}의 초(atSec)가 올바르지 않습니다.`);
+    }
+    if (!reason) {
+      throw new Error(`캡처 시점 #${i + 1}(${atSec}초)의 캡처 이유(reason)를 적어 주세요.`);
+    }
+    const windowSec = Number.isFinite(Number(pt?.windowSec)) && Number(pt.windowSec) >= 0
+      ? round2(pt.windowSec)
+      : KNOWLEDGE_CAPTURE_WINDOW_SEC;
+    return {atSec: round2(atSec), windowSec, reason};
+  });
+
+  const isVisualVideo = inputKind === 'video' && (
+    (Array.isArray(intentTags) && intentTags.some((t) => VISUAL_INTENT_TAGS.has(t)))
+    || (Array.isArray(categories) && categories.some((c) => VISUAL_CATS.has(c)))
+  );
+  const noCaptureReason = String(rawAnalysis?.noCaptureReason || '').trim();
+  if (isVisualVideo && capturePoints.length === 0 && !noCaptureReason) {
+    throw new Error('시각 연출 영상은 캡처 시점 1~3곳 또는 생략 이유(noCaptureReason)를 적어 주세요.');
+  }
+
+  const principleKey = normalizePrincipleKey(rawAnalysis?.principleKey || safePrinciples[0]);
+  return {
+    principles: safePrinciples,
+    translation3060,
+    discardPoints,
+    capturePoints,
+    principleKey,
+    ...(noCaptureReason ? {noCaptureReason} : {}),
+    analyzedAt: now.toISOString(),
+    analyzedBy,
+  };
+}
+
+/** 대기열 최대 3편을 무료 대화 세션·로컬 도구 분석용 프롬프트와 함께 꺼낸다(유료 API·웹 봇 클릭 없음). */
+export function prepareKnowledgeAnalysisBatch(projectDir, {limit = KNOWLEDGE_QUEUE_BATCH_SIZE, stage = ''} = {}) {
+  const drawer = loadDrawer(projectDir);
+  const picked = pickQueuedBatch(drawer, {limit, stage});
+  const prompt = [
+    '아래 지식서랍 대기 자료를 3060 국내파 눈높이로 분석해 항목마다 JSON으로 정리한다(유료 호출·웹 봇 클릭 없음).',
+    '필수 형식: { "principles": ["원리1", "원리2", "원리3"], "translation3060": "우리 채널 적용 번역 1줄", "discardPoints": ["안전선 충돌·버릴 점"], "capturePoints": [{"atSec": 12.5, "windowSec": 1, "reason": "시각 예시 필요한 이유"}], "principleKey": "핵심 원리 요약 1줄" }',
+    '주의: 23개 고정 안전선(학술 전문용어·경험 날조·저작권 복제·과장 숫자 등)에 걸리는 기법은 discardPoints로 격리한다.',
+    '',
+    ...picked.batch.map((it, idx) => `${idx + 1}. [${it.id}] (${it.inputKind} · ${it.targetStages.join('/')}) ${it.title || it.source}\n   의도: ${it.intent || '-'}\n   출처: ${it.source}`),
+  ].join('\n');
+  return {...picked, prompt};
+}
+
+const STOP_WORDS = new Set(['하는', '있는', '되는', '한다', '이다', '있는가', '통해', '위해', '대한', '에서', '으로', '그리고', '또는', '사용', '적용', '방식', '효과']);
+
+/** 원리 비교용 정규화 키를 만든다. */
+export function normalizePrincipleKey(text = '') {
+  return String(text || '')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function principleTokens(analysis = {}) {
+  const full = [
+    ...(Array.isArray(analysis.principles) ? analysis.principles : []),
+    String(analysis.principleKey || ''),
+  ].join(' ');
+  const tokens = normalizePrincipleKey(full).split(' ').filter((w) => w.length >= 2 && !STOP_WORDS.has(w));
+  return new Set(tokens);
+}
+
+/** 기존 ready 카드 중 같은 원리를 다룬 카드를 찾는다(2-2 중복 보강). */
+export function findSimilarPrincipleCard(items = [], candidateAnalysis = {}, {excludeId = ''} = {}) {
+  const candKey = normalizePrincipleKey(candidateAnalysis?.principleKey || candidateAnalysis?.principles?.[0] || '');
+  const candTokens = principleTokens(candidateAnalysis);
+  for (const raw of Array.isArray(items) ? items : []) {
+    const it = normalizeDrawerItem(raw);
+    if (!it || it.id === excludeId || it.status !== 'ready' || !it.analysis) continue;
+    const existKey = normalizePrincipleKey(it.analysis.principleKey || it.analysis.principles?.[0] || '');
+    if (candKey && existKey && candKey === existKey) return raw;
+    const existTokens = principleTokens(it.analysis);
+    if (!candTokens.size || !existTokens.size) continue;
+    let common = 0;
+    for (const tok of candTokens) if (existTokens.has(tok)) common += 1;
+    const union = candTokens.size + existTokens.size - common;
+    const jaccard = union > 0 ? common / union : 0;
+    const minRatio = common / Math.min(candTokens.size, existTokens.size);
+    if (jaccard >= 0.5 || (common >= 4 && minRatio >= 0.45)) return raw;
+  }
+  return null;
+}
+
+/**
+ * 2-2: 분석 결과를 서랍에 반영한다.
+ * 같은 원리 카드가 이미 있으면 기존 원문(analysis.principles·translation3060)은 보존한 채 사례·그림만 보강한다.
+ */
+export function applyKnowledgeAnalysis(projectDir, itemId, rawAnalysis, {now = new Date(), analyzedBy = 'Gemini 4 Neon'} = {}) {
+  const drawer = loadDrawer(projectDir);
+  const idx = drawer.items.findIndex((it) => it.id === itemId);
+  if (idx < 0) throw new Error(`서랍에 ${itemId}가 없습니다.`);
+  const item = normalizeDrawerItem(drawer.items[idx]);
+  const validated = validateKnowledgeAnalysis(rawAnalysis, {
+    inputKind: item.inputKind,
+    intentTags: item.intentTags,
+    categories: item.categories,
+    now,
+    analyzedBy,
+  });
+
+  const existing = findSimilarPrincipleCard(drawer.items, validated, {excludeId: item.id});
+  if (existing) {
+    const exIdx = drawer.items.findIndex((it) => it.id === existing.id);
+    const exNorm = normalizeDrawerItem(drawer.items[exIdx]);
+    const reinforcement = {
+      fromId: item.id,
+      source: item.source,
+      title: item.title || item.source,
+      inputKind: item.inputKind,
+      intent: item.intent || '',
+      imagePath: item.imagePath || '',
+      capturePoints: validated.capturePoints,
+      extraNote: validated.translation3060,
+      addedAt: now.toISOString(),
+    };
+    const mergedDiscards = [...(exNorm.analysis?.discardPoints || []), ...validated.discardPoints];
+    const seenD = new Set();
+    const uniqDiscards = mergedDiscards.filter((d) => {
+      const k = `${d.ruleId}:${d.text}`;
+      if (seenD.has(k)) return false;
+      seenD.add(k);
+      return true;
+    });
+    const mergedStages = KNOWLEDGE_STAGES.filter((s) => new Set([...(exNorm.targetStages || []), ...(item.targetStages || [])]).has(s));
+    const mergedCats = [...new Set([...(exNorm.categories || []), ...(item.categories || [])])];
+    const updatedTarget = {
+      ...exNorm,
+      categories: mergedCats,
+      targetStages: mergedStages,
+      analysis: {
+        ...exNorm.analysis,
+        discardPoints: uniqDiscards,
+      },
+      reinforcements: [...(Array.isArray(exNorm.reinforcements) ? exNorm.reinforcements : []), reinforcement],
+      updatedAt: now.toISOString(),
+    };
+    const mergedItem = {
+      ...item,
+      status: 'merged',
+      mergedInto: exNorm.id,
+      mergedAt: now.toISOString(),
+    };
+    drawer.items[exIdx] = updatedTarget;
+    drawer.items[idx] = mergedItem;
+    saveDrawer(projectDir, drawer);
+    return {action: 'reinforced', target: updatedTarget, mergedItem};
+  }
+
+  const readyItem = {
+    ...item,
+    status: 'ready',
+    analysis: validated,
+    reinforcements: Array.isArray(item.reinforcements) ? item.reinforcements : [],
+    updatedAt: now.toISOString(),
+  };
+  drawer.items[idx] = readyItem;
+  saveDrawer(projectDir, drawer);
+  return {action: 'created', target: readyItem};
 }
 const IMAGE_EXT_RE = /(?:\.(png|jpe?g|webp|gif|avif|svg)(?:[?#].*)?$|[?&]format=(?:png|jpe?g|webp|gif|avif)(?:&|$))/i;
 const VIDEO_HOST_RE = /(?:youtube\.com\/|youtu\.be\/|vimeo\.com\/|tiktok\.com\/|shorts\/)/i;
@@ -318,13 +590,17 @@ export function renderDrawerCatalog(drawer) {
     out.push('| ID | 제목 | 의도 | 적용 단계 | 장면 | 프롬프트 | 그림 폴더 |', '|---|---|---|---|---|---|---|');
     for (const rawIt of list) {
       const it = normalizeDrawerItem(rawIt);
+      if (it.status === 'merged') continue;
       const picks = Array.isArray(it.picks) ? it.picks : [];
       const done = picks.filter((p) => p.prompt).length;
       const cell = (v) => String(v || '-').replace(/\r?\n+/g, ' ').replace(/\|/g, '/').trim();
-      const tagHint = it.tags?.take ? ` (원리: ${it.tags.take})` : '';
+      const tagHint = it.analysis?.translation3060
+        ? ` (적용: ${it.analysis.translation3060})`
+        : (it.tags?.take ? ` (원리: ${it.tags.take})` : '');
+      const reinfHint = Array.isArray(it.reinforcements) && it.reinforcements.length ? ` · 보강 +${it.reinforcements.length}` : '';
       const outHint = it.outcomes?.usedCount ? ` · ${it.outcomes.usedCount}편 사용` : '';
       const stageText = (it.targetStages || []).join('/') || '-';
-      out.push(`| ${cell(it.id)} | ${cell((it.title || it.source) + outHint)} | ${cell((it.intent || '-') + tagHint)} | ${cell(stageText)} | ${(it.scenes || []).length}개 | ${done}/${picks.length} | \`${cell(it.mediaDir)}\` |`);
+      out.push(`| ${cell(it.id)} | ${cell((it.title || it.source) + reinfHint + outHint)} | ${cell((it.intent || '-') + tagHint)} | ${cell(stageText)} | ${(it.scenes || []).length}개 | ${done}/${picks.length} | \`${cell(it.mediaDir)}\` |`);
     }
     out.push('');
   }
@@ -1036,6 +1312,17 @@ if (process.argv[1] && process.argv[1].endsWith('design-drawer.mjs')) {
       const item = loadDrawer(projectDir).items.find((it) => it.id === a);
       if (!item) fail(`서랍에 ${a}가 없습니다.`);
       console.log(renderShow(item));
+    } else if (cmd === 'batch') {
+      const res = prepareKnowledgeAnalysisBatch(projectDir, {limit: opt.limit, stage: opt.stage});
+      console.log(`대기 ${res.totalQueued}건 중 ${res.batch.length}편 준비(남음 ${res.remaining}건):\n`);
+      console.log(res.prompt);
+    } else if (cmd === 'analyze') {
+      if (!a || !opt.file) fail('사용법: npm run drawer -- analyze <id> --file=<분석결과.json>');
+      const raw = JSON.parse(readFileSync(resolve(opt.file), 'utf8').replace(/^﻿/, ''));
+      const res = applyKnowledgeAnalysis(projectDir, a, raw);
+      console.log(res.action === 'reinforced'
+        ? `기존 원리 카드(${res.target.id})에 사례 보강 완료(+1, 총 ${res.target.reinforcements.length}건) · ${a}는 merged 처리됨`
+        : `원리 분석 저장 완료: ${res.target.id} (원리 ${res.target.analysis.principles.length}줄 · 버릴 점 ${res.target.analysis.discardPoints.length}건 · 시점 ${res.target.analysis.capturePoints.length}곳)`);
     } else {
       console.log(renderList(loadDrawer(projectDir)));
     }

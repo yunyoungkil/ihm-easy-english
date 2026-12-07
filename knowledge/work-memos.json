@@ -2211,6 +2211,22 @@
       "ai": "Gemini 4 Neon",
       "pauseMin": 0,
       "note": "지식서랍 1-2 구현·정책갱신·대시보드·실화면검증 완료"
+    },
+    {
+      "id": "time-20261207-3",
+      "task": "지식서랍 묶음 2(2-0~2-2): 시점 실측·분석/격리 형식·중복 사례 보강",
+      "estimateMin": [
+        40,
+        70
+      ],
+      "startedAt": "2026-12-07T21:35:22+09:00",
+      "endedAt": "2026-12-07T21:40:11+09:00",
+      "actualMin": 5,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Gemini 4 Neon",
+      "pauseMin": 0,
+      "note": "지식서랍 묶음 2(2-0~2-2) 완료"
     }
   ],
   "ideaComments": {

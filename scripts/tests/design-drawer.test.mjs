@@ -9,11 +9,11 @@ import {fileURLToPath} from 'node:url';
 import {
   DRAWER_CATALOG_REL, DRAWER_MEDIA_REL, DRAWER_POLICY_REL,
   KNOWLEDGE_INPUT_KINDS, KNOWLEDGE_INTENT_LINE1, KNOWLEDGE_INTENT_LINE2, KNOWLEDGE_QUEUE_BATCH_SIZE, KNOWLEDGE_SOURCE_INDEX, KNOWLEDGE_STAGES,
-  addCustomIntent, addPick, buildDrawerOutcomeStats, buildKnowledgeSourceIndex, checkMotionRange, classifyIntentCategories, cleanupDownloadedVideo,
-  detectInputKind, extractHtmlTitleAndText, extractSheetDrawerRefs, filterDrawerItems, hasLoginArgs, inferTargetStages, isUrl, loadDrawer, mapIntentTagsToCategories, nextDrawerId, normalizeDrawerItem, normalizeDrawerUrl,
-  parseSceneCsv, parseShowinfoTimes, pickQueuedBatch, picksWaitingPrompt, queueKnowledgeItem, removeCustomIntent, renderDrawerCatalog, renderList, renderShow, saveDrawer,
+  addCustomIntent, addPick, applyKnowledgeAnalysis, buildDrawerOutcomeStats, buildKnowledgeSourceIndex, checkMotionRange, classifyIntentCategories, cleanupDownloadedVideo,
+  detectInputKind, extractHtmlTitleAndText, extractSheetDrawerRefs, filterDrawerItems, findSimilarPrincipleCard, hasLoginArgs, inferTargetStages, isUrl, isolateSafetyConflicts, loadDrawer, mapIntentTagsToCategories, nextDrawerId, normalizeDrawerItem, normalizeDrawerUrl,
+  parseSceneCsv, parseShowinfoTimes, pickQueuedBatch, picksWaitingPrompt, prepareKnowledgeAnalysisBatch, queueKnowledgeItem, removeCustomIntent, renderDrawerCatalog, renderList, renderShow, saveDrawer,
   sceneBrowseTimes, sceneFrameTime, scenesFromCutTimes, setItemTags, setPickPrompt, syncDrawerOutcomes,
-  verifyDrawerSafety, ytDlpArgs,
+  validateKnowledgeAnalysis, verifyDrawerSafety, ytDlpArgs,
 } from '../design-drawer.mjs';
 
 const projectDir = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -389,6 +389,130 @@ test('지식서랍 1-2: 적용 단계(Y2/Y3/Y4/B2/E2)·대기열 최대 3편·�
     assert.match(cat, /적용 단계/);
     assert.match(cat, /연결된 위키·외부 참고자료 색인/);
     assert.match(cat, /public\/reference\/anthropic_intro\.gif/);
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
+});
+
+test('지식서랍 2-1·2-2: 핵심 원리 3줄·3060 번역·23개 안전선 자동 격리·시점 상한·중복 원리 카드 보강', async () => {
+  // 1) 안전선 자동 격리(L03·L04·L11·L18·L21)
+  const isolated = isolateSafetyConflicts({
+    principles: [
+      '유성음과 무성음을 비교해 설명한다',
+      '직접 써 보니 정말 편했다는 1인칭 경험을 넣는다',
+      '도입 3초에 질문 하나로 호기심을 연다',
+      '화면 글자는 44px 이상 굵은 고딕으로 둔다',
+      '대사 한 줄에 그림 1장씩 맞춘다',
+    ],
+    translation3060: '3060 시청자가 따라 읽기 쉽게 큰 글자와 질문 1개로 시작한다',
+  });
+  assert.equal(isolated.safePrinciples.length, 3);
+  assert.equal(isolated.discardPoints.length, 2);
+  assert.ok(isolated.discardPoints.some((d) => d.ruleId === 'L11'));
+  assert.ok(isolated.discardPoints.some((d) => d.ruleId === 'L03'));
+  assert.equal(isolated.translationConflicts.length, 0);
+
+  // 2) 필수 칸 누락 및 안전선 위반 차단
+  assert.throws(() => validateKnowledgeAnalysis({
+    principles: ['원리 1', '원리 2'],
+    translation3060: '적용 번역',
+  }, {inputKind: 'paste'}), /정확히 3줄/);
+  assert.throws(() => validateKnowledgeAnalysis({
+    principles: ['원리 1', '원리 2', '원리 3'],
+    translation3060: '',
+  }, {inputKind: 'paste'}), /적용 번역 1줄/);
+  assert.throws(() => validateKnowledgeAnalysis({
+    principles: ['원리 1', '원리 2', '원리 3'],
+    translation3060: '쿠팡 상품 이미지를 그대로 넣는다',
+  }, {inputKind: 'paste'}), /L18/);
+  assert.throws(() => validateKnowledgeAnalysis({
+    principles: ['원리 1', '원리 2', '원리 3'],
+    translation3060: '적용 번역',
+    capturePoints: [{atSec: 1, reason: 'a'}, {atSec: 2, reason: 'b'}, {atSec: 3, reason: 'c'}, {atSec: 4, reason: 'd'}],
+  }, {inputKind: 'video'}), /최대 3곳/);
+  assert.throws(() => validateKnowledgeAnalysis({
+    principles: ['원리 1', '원리 2', '원리 3'],
+    translation3060: '적용 번역',
+    capturePoints: [{atSec: 5, reason: '장면'}],
+  }, {inputKind: 'image'}), /영상 자료가 아니면/);
+  assert.throws(() => validateKnowledgeAnalysis({
+    principles: ['원리 1', '원리 2', '원리 3'],
+    translation3060: '적용 번역',
+    capturePoints: [],
+  }, {inputKind: 'video', intentTags: ['색·배색']}), /캡처 시점 1~3곳/);
+
+  // 3) 중복 원리 카드 보강 (원문 보존 + reinforcements 누적 + merged 마감 + 대기열 제외)
+  const dir = mkdtempSync(join(tmpdir(), 'kdrawer-2-'));
+  try {
+    const first = await queueKnowledgeItem(dir, {
+      inputKind: 'video',
+      source: 'https://youtu.be/vid1',
+      title: '첫 번째 참고 영상',
+      intentTags: ['색·배색'],
+    }, {fetchImpl: async () => ({ok: false})});
+    const second = await queueKnowledgeItem(dir, {
+      inputKind: 'video',
+      source: 'https://youtu.be/vid2',
+      title: '두 번째 참고 영상',
+      intentTags: ['썸네일·후킹'],
+    }, {fetchImpl: async () => ({ok: false})});
+    const third = await queueKnowledgeItem(dir, {
+      inputKind: 'paste',
+      pastedText: '세 번째 글 자료 본문입니다.',
+      intentTags: ['강의·노하우'],
+    });
+    const fourth = await queueKnowledgeItem(dir, {
+      inputKind: 'paste',
+      pastedText: '네 번째 글 자료 본문입니다.',
+      intentTags: ['강의·노하우'],
+    });
+
+    const batch = prepareKnowledgeAnalysisBatch(dir);
+    assert.equal(batch.batch.length, 3);
+    assert.equal(batch.totalQueued, 4);
+    assert.equal(batch.remaining, 1);
+    assert.match(batch.prompt, /3060 국내파/);
+
+    const r1 = applyKnowledgeAnalysis(dir, first.id, {
+      principles: [
+        '어두운 배경 위에 밝은 노란 글자 대비를 쓴다',
+        '한 화면에 핵심 단어 1개만 크게 띄운다',
+        '전환 직전 0.5초 정지로 시선을 모은다',
+        '0.1초 만에 귀가 뚫리는 과장 문구를 쓴다',
+      ],
+      translation3060: '짙은 남색 바탕에 노란 핵심 단어 1개만 크게 띄운다',
+      capturePoints: [{atSec: 12.5, reason: '배색 대비 전환 순간'}],
+      principleKey: '어두운 배경 밝은 노란 글자 대비',
+    });
+    assert.equal(r1.action, 'created');
+    assert.equal(r1.target.status, 'ready');
+    assert.equal(r1.target.analysis.discardPoints.length, 1);
+
+    // 같은 원리를 가진 두 번째 영상 적용 → 기존 원문 100% 보존 + 사례 보강
+    const r2 = applyKnowledgeAnalysis(dir, second.id, {
+      principles: [
+        '어두운 배경 위에 밝은 노란 글자 대비를 쓴다',
+        '한 화면에 핵심 단어 1개만 크게 띄운다',
+        '시선을 모으는 정지 호흡을 둔다',
+      ],
+      translation3060: '썸네일에서도 같은 2색 대비만 쓴다',
+      capturePoints: [{atSec: 3.2, reason: '도입 대비 카드'}],
+      principleKey: '어두운 배경 밝은 노란 글자 대비',
+    });
+    assert.equal(r2.action, 'reinforced');
+    assert.equal(r2.target.id, first.id);
+    assert.deepEqual(r2.target.analysis.principles, r1.target.analysis.principles);
+    assert.equal(r2.target.analysis.translation3060, r1.target.analysis.translation3060);
+    assert.equal(r2.target.reinforcements.length, 1);
+    assert.equal(r2.target.reinforcements[0].fromId, second.id);
+    assert.equal(r2.mergedItem.status, 'merged');
+    assert.equal(r2.mergedItem.mergedInto, first.id);
+    assert.ok(r2.target.targetStages.includes('Y2'));
+
+    // 대기열에서 ready(first)와 merged(second)는 제외되고 third, fourth만 남는다
+    const afterBatch = pickQueuedBatch(loadDrawer(dir));
+    assert.deepEqual(afterBatch.batch.map((x) => x.id), [third.id, fourth.id]);
+    assert.ok(findSimilarPrincipleCard(loadDrawer(dir).items, r1.target.analysis, {excludeId: third.id}));
   } finally {
     rmSync(dir, {recursive: true, force: true});
   }

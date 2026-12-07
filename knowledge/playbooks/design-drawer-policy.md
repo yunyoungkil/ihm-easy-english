@@ -7,9 +7,13 @@
 ## 1. 입력과 자동 분류 (Y1 → Y3 → Y4 → Y6 → Y3)
 
 1. **대시보드 수시 입력 (`📚 지식서랍` 탭)**: 유튜브·영상, 이미지(링크/파일), 블로그·웹(링크/본문 붙여넣기), 직접 붙여넣기 4종과 의도 버튼 2줄(1줄 `강의·노하우`, 2줄 `색·배색`, `자막·타이포`, `모션·전환`, `편집 호흡`, `썸네일·후킹`, 3줄 사용자 추가) + 선택 메모로 넣는다.
-2. **적용 단계·대기열(최대 3편씩)**: 항목마다 적용 단계(`Y2`·`Y3`·`Y4`·`B2`·`E2`)와 대기 상태(`queued`·`analyzing`·`ready`·`hold`)를 기록하며, 대기열은 1회 최대 3편씩 차례로 분석한다.
-3. **기존 위키·외부 참고자료 경로 색인 (원문 복사 없음)**: 기존 위키 핵심 문서 7건(`knowledge/creator-voice-card.md`, `knowledge/pedagogy-toolbox-2026-11-26.md`, `knowledge/video-effects-toolbox-2026-11-23.md`, `knowledge/click-references.md`, `knowledge/ai-craft-research-2026-11-21.md`, `knowledge/visual-reference-analysis.md`, `knowledge/blog-seo-affiliate-research-2026-11-26.md`)과 외부 참고자료 3건(`public/reference/anthropic_intro.gif`, `public/reference/blog-benchmarks-2026-11-28`, `public/reference/analysis_reference/영상편집에 관한 분석 자료`)을 원문 복사 없이 경로 색인으로 연결한다.
-4. **루프 연결**:
+2. **적용 단계·대기열(최대 3편씩)**: 항목마다 적용 단계(`Y2`·`Y3`·`Y4`·`B2`·`E2`)와 대기 상태(`queued`·`analyzing`·`ready`·`hold`·`merged`)를 기록하며, 대기열은 1회 최대 3편씩 차례로 분석한다.
+3. **분석 형식 고정·안전선 격리·중복 보강 (`2-1`~`2-2`)**:
+   - **고정 형식**: 핵심 원리 **3줄** + 우리 식 적용 번역 **1줄**(3060 국내파 기준) + 시각 연출 영상 시점 지정(**최대 3곳**, 앞뒤 ±1초 버퍼)으로 정리한다(유료 호출·웹 봇 클릭 없음).
+   - **23개 안전선 자동 격리**: 학술 전문용어·경험 날조·과장 숫자·저작권 복제 등 안전선에 걸리는 기법은 `버릴 점(discardPoints)`으로 자동 분리한다.
+   - **중복 원리 카드 보강**: 같은 원리 카드가 이미 있으면 기존 원문을 보존한 채 아래에 사례·그림을 덧붙여 보강하고, 들어온 항목은 `merged`로 마감한다.
+4. **기존 위키·외부 참고자료 경로 색인 (원문 복사 없음)**: 기존 위키 핵심 문서 7건(`knowledge/creator-voice-card.md`, `knowledge/pedagogy-toolbox-2026-11-26.md`, `knowledge/video-effects-toolbox-2026-11-23.md`, `knowledge/click-references.md`, `knowledge/ai-craft-research-2026-11-21.md`, `knowledge/visual-reference-analysis.md`, `knowledge/blog-seo-affiliate-research-2026-11-26.md`)과 외부 참고자료 3건(`public/reference/anthropic_intro.gif`, `public/reference/blog-benchmarks-2026-11-28`, `public/reference/analysis_reference/영상편집에 관한 분석 자료`)을 원문 복사 없이 경로 색인으로 연결한다.
+5. **루프 연결**:
    - **Y1(재료 모으기)**: 대표님이 준 자료만 수시 입력한다(새벽 자동 수집에는 넣지 않는다).
    - **Y2·Y3·Y4 / B2·E2(기획·시트·제작·블로그)**: 적용 단계가 맞는 항목과 색인 자료를 꺼내 원리만 반영한다.
    - **Y6(성과 정산) → Y3**: 통한 화면 원리는 다음 편 시트 화면 줄로 되돌려 이어 쓴다.

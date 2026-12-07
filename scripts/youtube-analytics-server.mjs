@@ -3645,6 +3645,25 @@ function renderKnowledgeDrawerCardHtml() {
       (filteredDrawer.length ? filteredDrawer.slice().reverse().map((it) => {
         const cats = Array.isArray(it.categories) && it.categories.length ? it.categories : ['기타'];
         const thumb = it.imagePath || (it.scenes && it.scenes[0] && it.scenes[0].image ? it.scenes[0].image : '');
+        const reinf = Array.isArray(it.reinforcements) ? it.reinforcements : [];
+        const an = it.analysis && typeof it.analysis === 'object' ? it.analysis : null;
+        const statusChip = it.status === 'ready'
+          ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(34,197,94,0.16);color:#86efac">원리 준비됨</span>'
+          : (it.status === 'merged'
+            ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(148,163,184,0.16);color:#cbd5e1">기존 카드 보강(→ ' + esc(it.mergedInto || '') + ')</span>'
+            : (it.status === 'queued'
+              ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(251,191,36,0.16);color:#fcd34d">분석 대기</span>'
+              : '<span class="tag-chip" style="font-size:10px;padding:1px 6px">장면 ' + ((it.scenes || []).length) + '개</span>'));
+        const anDetails = an ? '<details style="margin-top:6px;font-size:11px;color:#cbd5e1">' +
+          '<summary style="cursor:pointer;color:#93c5fd;font-weight:700">핵심 원리 ' + ((an.principles || []).length) + '줄 · 3060 적용 번역' + (reinf.length ? ' · 사례 +' + reinf.length : '') + '</summary>' +
+          '<div style="margin-top:5px;padding:6px 8px;border-radius:6px;background:rgba(15,23,42,0.7);display:flex;flex-direction:column;gap:4px">' +
+            (an.principles || []).map((p, idx) => '<div>' + (idx + 1) + '. ' + esc(p) + '</div>').join('') +
+            (an.translation3060 ? '<div style="color:#86efac"><b>3060 적용 번역:</b> ' + esc(an.translation3060) + '</div>' : '') +
+            ((an.discardPoints || []).length ? '<div style="color:#fca5a5"><b>버릴 점(안전선 격리):</b> ' + esc(an.discardPoints.map((d) => (d.ruleId ? '[' + d.ruleId + '] ' : '') + (d.text || d.reason || '')).join(' / ')) + '</div>' : '') +
+            ((an.capturePoints || []).length ? '<div style="color:#fcd34d"><b>캡처 시점:</b> ' + esc(an.capturePoints.map((pt) => pt.atSec + '초(±' + (pt.windowSec ?? 1) + 's · ' + pt.reason + ')').join(' · ')) + '</div>' : '') +
+            (reinf.length ? '<div style="color:#c4b5fd"><b>추가 사례(' + reinf.length + '건):</b> ' + esc(reinf.map((r) => (r.title || r.fromId) + (r.extraNote ? ' — ' + r.extraNote : '')).join(' / ')) + '</div>' : '') +
+          '</div>' +
+        '</details>' : '';
         return '<div class="drawer-item-card">' +
           '<div class="drawer-item-head">' +
             '<div class="drawer-item-title">' + esc(kindBadge(it.inputKind) + ' · ' + (it.title || it.source || it.id)) + '</div>' +
@@ -3654,10 +3673,12 @@ function renderKnowledgeDrawerCardHtml() {
           '<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px">' +
             cats.map((c) => '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(56,189,248,0.14);color:#7dd3fc">' + esc(c) + '</span>').join('') +
             (Array.isArray(it.targetStages) ? it.targetStages : []).map((st) => '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(167,139,250,0.15);color:#c4b5fd">' + esc(st) + '</span>').join('') +
-            (it.status === 'queued' ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(251,191,36,0.16);color:#fcd34d">분석 대기</span>' : '<span class="tag-chip" style="font-size:10px;padding:1px 6px">장면 ' + ((it.scenes || []).length) + '개</span>') +
+            statusChip +
+            (reinf.length ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(192,132,252,0.18);color:#e9d5ff">사례 보강 +' + reinf.length + '</span>' : '') +
             (it.scrapeBlocked ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(248,113,113,0.16);color:#fca5a5">직접 붙여넣기 필요</span>' : '') +
             (it.imageFetchFailed ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(248,113,113,0.16);color:#fca5a5">이미지 저장 실패</span>' : '') +
           '</div>' +
+          anDetails +
           (thumb ? '<div class="drawer-item-path">그림 경로: ' + esc(thumb) + '</div>' : '') +
         '</div>';
       }).join('') : '<div class="card-subtext">아직 저장된 지식 자료가 없습니다. 위에서 유형을 고르고 링크나 글을 넣어 보세요.</div>') +

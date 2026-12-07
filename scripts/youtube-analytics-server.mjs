@@ -54,11 +54,16 @@ import {
   KNOWLEDGE_INPUT_KINDS,
   KNOWLEDGE_INTENT_LINE1,
   KNOWLEDGE_INTENT_LINE2,
+  KNOWLEDGE_QUEUE_BATCH_SIZE,
+  KNOWLEDGE_STAGES,
   addCustomIntent,
   addToDrawer,
+  buildKnowledgeSourceIndex,
   classifyIntentCategories,
   loadDrawer,
   mapIntentTagsToCategories,
+  normalizeDrawerItem,
+  pickQueuedBatch,
   queueKnowledgeItem,
   removeCustomIntent,
 } from './design-drawer.mjs';
@@ -3564,12 +3569,16 @@ function renderKnowledgeDrawerCardHtml() {
   const line1 = Array.isArray(gDesignDrawer?.intentLine1) ? gDesignDrawer.intentLine1 : ['강의·노하우'];
   const line2 = Array.isArray(gDesignDrawer?.intentLine2) ? gDesignDrawer.intentLine2 : ['색·배색', '자막·타이포', '모션·전환', '편집 호흡', '썸네일·후킹'];
   const kindBadge = (k) => k === 'image' ? '🖼️ 이미지' : k === 'web' ? '🌐 웹' : k === 'paste' ? '📋 붙여넣기' : '🎬 영상';
+  const queueBatchSize = Number(gDesignDrawer?.queueBatchSize) || 3;
+  const queuedCount = gDesignDrawer?.queueSummary?.totalQueued ?? drawerItems.filter((x) => (x.status || 'queued') === 'queued').length;
+  const sourceIndex = Array.isArray(gDesignDrawer?.sourceIndex) ? gDesignDrawer.sourceIndex : [];
   return '<div class="bento-card col-12" style="background:#090e18;border:1px solid rgba(56,189,248,0.28);padding:16px 20px">' +
     '<div class="card-header" style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">' +
       '<div>' +
         '<span class="card-title">📚 지식서랍 (' + drawerItems.length + '건 · 수시 입력 · Y1→Y2~Y4·B2·E2→Y6)</span>' +
         '<div class="card-subtext" style="font-size:12px;margin-top:2px;color:#94a3b8">매일 수집이 아니라 원할 때 수시 입력 · 영상은 필요한 시점만 캡처 후 원본 삭제 · 이미지는 구글 드라이브 공용 폴더 전용</div>' +
       '</div>' +
+      '<span class="tag-chip" style="font-size:11px;padding:3px 9px;background:rgba(251,191,36,0.14);color:#fcd34d;white-space:nowrap">대기 ' + queuedCount + '건 (1회 최대 ' + queueBatchSize + '편 처리)</span>' +
     '</div>' +
     '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">' +
       kindMeta.map((km) => {
@@ -3644,6 +3653,7 @@ function renderKnowledgeDrawerCardHtml() {
           (it.intent ? '<div style="font-size:11.5px;color:var(--text-normal);margin-top:4px;overflow-wrap:anywhere">의도: ' + esc(it.intent) + '</div>' : '') +
           '<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px">' +
             cats.map((c) => '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(56,189,248,0.14);color:#7dd3fc">' + esc(c) + '</span>').join('') +
+            (Array.isArray(it.targetStages) ? it.targetStages : []).map((st) => '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(167,139,250,0.15);color:#c4b5fd">' + esc(st) + '</span>').join('') +
             (it.status === 'queued' ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(251,191,36,0.16);color:#fcd34d">분석 대기</span>' : '<span class="tag-chip" style="font-size:10px;padding:1px 6px">장면 ' + ((it.scenes || []).length) + '개</span>') +
             (it.scrapeBlocked ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(248,113,113,0.16);color:#fca5a5">직접 붙여넣기 필요</span>' : '') +
             (it.imageFetchFailed ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(248,113,113,0.16);color:#fca5a5">이미지 저장 실패</span>' : '') +
@@ -3652,6 +3662,18 @@ function renderKnowledgeDrawerCardHtml() {
         '</div>';
       }).join('') : '<div class="card-subtext">아직 저장된 지식 자료가 없습니다. 위에서 유형을 고르고 링크나 글을 넣어 보세요.</div>') +
       '</div>' +
+      (sourceIndex.length ? '<details id="drawer-source-index-details" style="margin-top:12px;border-top:1px solid var(--border-subtle);padding-top:10px">' +
+        '<summary style="cursor:pointer;font-size:12px;font-weight:700;color:#94a3b8">📚 연결된 기존 위키·외부 참고자료 색인 (' + sourceIndex.length + '건 · 원문 복사 없음)</summary>' +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;margin-top:8px">' +
+          sourceIndex.map((s) => '<div class="drawer-item-card" style="padding:8px 10px">' +
+            '<div class="drawer-item-head">' +
+              '<div class="drawer-item-title" style="font-size:12px">' + esc((s.kind === 'wiki' ? '📖 위키' : '📎 외부 참고') + ' · ' + s.title) + '</div>' +
+              '<span class="tag-chip drawer-item-id">' + esc((s.stages || []).join('/')) + '</span>' +
+            '</div>' +
+            '<div class="drawer-item-path" style="margin-top:4px">' + esc(s.path) + (s.exists === false ? ' (이 PC에 없음)' : '') + '</div>' +
+          '</div>').join('') +
+        '</div>' +
+      '</details>' : '') +
     '</div>' +
   '</div>';
 }
@@ -6980,9 +7002,19 @@ const server = createServer(async (req, res) => {
     }
     if (url.pathname === '/api/design-drawer' && req.method === 'GET') {
       const drawer = loadDrawer(projectDir);
+      const items = (drawer.items || []).map(normalizeDrawerItem);
+      const qBatch = pickQueuedBatch(drawer);
       return json(res, 200, {
-        items: drawer.items || [],
+        items,
         categories: DRAWER_CATEGORIES,
+        stages: KNOWLEDGE_STAGES,
+        queueBatchSize: KNOWLEDGE_QUEUE_BATCH_SIZE,
+        queueSummary: {
+          totalQueued: qBatch.totalQueued,
+          nextBatchIds: qBatch.batch.map((x) => x.id),
+          remaining: qBatch.remaining,
+        },
+        sourceIndex: buildKnowledgeSourceIndex(projectDir),
         inputKinds: KNOWLEDGE_INPUT_KINDS,
         intentLine1: KNOWLEDGE_INTENT_LINE1,
         intentLine2: KNOWLEDGE_INTENT_LINE2,

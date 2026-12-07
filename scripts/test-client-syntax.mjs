@@ -359,6 +359,7 @@ async function main() {
             intentTags: ['썸네일·후킹'],
             intent: '썸네일·후킹 · 스토리보드 예시',
             categories: ['화면 구성', '이미지'],
+            targetStages: ['Y2', 'Y3', 'Y4'],
             status: 'queued',
             imagePath: 'public/reference/design-drawer/dd-20261207-99/ref.jpg',
           },
@@ -370,9 +371,16 @@ async function main() {
             intentTags: ['블로그 노하우'],
             intent: '블로그 노하우',
             categories: ['블로그 노하우'],
+            targetStages: ['B2', 'E2'],
             status: 'queued',
             scrapeBlocked: true,
           },
+        ],
+        queueBatchSize: 3,
+        queueSummary: {totalQueued: 2, nextBatchIds: ['dd-20261207-99', 'dd-20261207-98'], remaining: 0},
+        sourceIndex: [
+          {id: 'wiki-voice-card', kind: 'wiki', title: '대표님 말하기 결 카드', path: 'knowledge/creator-voice-card.md', stages: ['Y2', 'Y3'], exists: true},
+          {id: 'ref-anthropic-intro', kind: 'reference', title: '모션·타이포 인트로 레퍼런스', path: 'public/reference/anthropic_intro.gif', stages: ['Y3', 'Y4'], exists: true},
         ],
         intentLine1: ['강의·노하우'],
         intentLine2: ['색·배색', '자막·타이포', '모션·전환', '편집 호흡', '썸네일·후킹'],
@@ -397,7 +405,7 @@ async function main() {
       renderAbSimulatorTab: ['TEST_FEED_OUR_TITLE', 'TEST_FEED_RESULT', 'TEST_FEED_WINNER', 'TEST_FEED_OUTLIER'],
       renderEpisodesTab: ['EP16 Test Title'],
       renderStudioTab: ['Video 1'],
-      renderKnowledgeDrawerTab: ['TEST_DRAWER_IMAGE_TITLE', 'TEST_DRAWER_WEB_TITLE', '블로그 노하우', '이미지'],
+      renderKnowledgeDrawerTab: ['TEST_DRAWER_IMAGE_TITLE', 'TEST_DRAWER_WEB_TITLE', '블로그 노하우', '이미지', 'Y3', '연결된 기존 위키·외부 참고자료 색인'],
     };
 
     // Test rendering every active tab!

@@ -275,6 +275,16 @@
             "at": "2026-12-07T21:12:03+09:00"
           }
         ]
+      },
+      "proposal.2": {
+        "targetText": "",
+        "comments": [
+          {
+            "text": "지식서랍 1-2 구현 완료: ① 항목별 적용 단계(Y2/Y3/Y4/B2/E2) 자동 추론 및 대기열 1회 최대 3편 묶음(pickQueuedBatch) 추가, ② 기존 위키 핵심 문서 7건 + 미연결 외부 참고자료 3건(anthropic_intro.gif, blog-benchmarks-2026-11-28, 영상편집에 관한 분석 자료)을 원문 복사 없이 경로 색인(buildKnowledgeSourceIndex)으로 연결, ③ 대시보드 지식서랍 탭에 대기 8건(1회 최대 3편 처리) 배지·카드별 적용 단계 칩·접이식 색인 목록 반영. npm run workflow-map(미연결 참고자료 3→0), npm test 1447/1447, test-client-syntax ALL VERIFIED 및 크롬 실화면 4/4 통과.",
+            "by": "AI",
+            "at": "2026-12-07T21:27:57+09:00"
+          }
+        ]
       }
     },
     "appliedItems": {},

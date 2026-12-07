@@ -136,4 +136,5 @@ test('지식서랍 1-1: 전용 탭(tab-knowledge-drawer)으로 분리하고 입�
   assert.ok(src.includes('이미지 저장 실패') && src.includes('btn-drawer-clear-image'), '이미지 내려받기 실패 배지와 이미지 파일 해제 버튼이 있어야 한다');
   assert.ok(src.includes('gDrawerSourceDraft') && src.includes('gDrawerMemoDraft') && src.includes('gDrawerPasteDraft') && src.includes('syncDrawerDrafts()'), '버튼 클릭 후 다시 그릴 때 입력 중인 링크·메모·본문이 지워지면 안 된다');
   assert.ok(cardFn.includes('value="\' + esc(gDrawerSourceDraft) + \'"'), '다시 그릴 때 주소 입력란 값이 보존되어야 한다');
+  assert.ok(src.includes('buildKnowledgeSourceIndex(projectDir)') && src.includes('queueSummary') && cardFn.includes('drawer-source-index-details'), '지식서랍 1-2: 적용 단계·대기열 요약·위키/참고자료 색인 UI가 있어야 한다');
 });

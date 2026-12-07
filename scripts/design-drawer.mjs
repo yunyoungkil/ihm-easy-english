@@ -89,6 +89,87 @@ export function classifyIntentCategories(intent) {
 export const KNOWLEDGE_INPUT_KINDS = Object.freeze(['video', 'image', 'web', 'paste']);
 export const KNOWLEDGE_INTENT_LINE1 = Object.freeze(['강의·노하우']);
 export const KNOWLEDGE_INTENT_LINE2 = Object.freeze(['색·배색', '자막·타이포', '모션·전환', '편집 호흡', '썸네일·후킹']);
+
+// ---- 지식서랍 1-2: 적용 단계·대기열 묶음(최대 3편)·위키/외부 참고자료 경로 색인 ----
+export const KNOWLEDGE_STAGES = Object.freeze(['Y2', 'Y3', 'Y4', 'B2', 'E2']);
+export const KNOWLEDGE_STATUSES = Object.freeze(['queued', 'analyzing', 'ready', 'hold']);
+export const KNOWLEDGE_QUEUE_BATCH_SIZE = 3; // allow-literal: 대기열 1회 분석 묶음 상한 3편(지식서랍 1-2 확정)
+export const KNOWLEDGE_SOURCE_INDEX = Object.freeze([
+  {id: 'wiki-voice-card', kind: 'wiki', title: '대표님 말하기 결 카드', path: 'knowledge/creator-voice-card.md', stages: ['Y2', 'Y3'], categories: ['강의·노하우'], note: '담백한 입말·진행자 전개 무기 예시'},
+  {id: 'wiki-pedagogy', kind: 'wiki', title: '쉽게 이해시키는 설명 도구 서랍', path: 'knowledge/pedagogy-toolbox-2026-11-26.md', stages: ['Y2', 'Y3'], categories: ['강의·노하우'], note: '6개 영어 채널 실측 설명 무기 5종'},
+  {id: 'wiki-effects', kind: 'wiki', title: '영상 효과 50가지 참고 도구 상자', path: 'knowledge/video-effects-toolbox-2026-11-23.md', stages: ['Y3', 'Y4'], categories: ['모션그래픽', '화면 구성'], note: '촬영·편집·빛·색 연출 기법 서랍'},
+  {id: 'wiki-click-refs', kind: 'wiki', title: '클릭 사례 모음', path: 'knowledge/click-references.md', stages: ['Y2', 'Y3'], categories: ['화면 구성'], note: '타 분야 클릭 심리·제목·썸네일 사례'},
+  {id: 'wiki-ai-craft', kind: 'wiki', title: 'AI 티 제거 제작 공예·레퍼런스 5축', path: 'knowledge/ai-craft-research-2026-11-21.md', stages: ['Y3', 'Y4'], categories: ['화면 구성', '색'], note: '실사·영상·이미지 공예 및 5축 분석'},
+  {id: 'wiki-visual-refs', kind: 'wiki', title: '레퍼런스 영상 비주얼 분석 기록', path: 'knowledge/visual-reference-analysis.md', stages: ['Y3', 'Y4'], categories: ['화면 구성', '모션그래픽'], note: '경쟁/레퍼런스 화면 구성·모션 누적'},
+  {id: 'wiki-blog-seo', kind: 'wiki', title: '블로그 SEO·키워드·제휴 실증 자료집', path: 'knowledge/blog-seo-affiliate-research-2026-11-26.md', stages: ['B2', 'E2'], categories: ['강의·노하우'], note: '구글·네이버·제휴 블로그 실증 근거'},
+  {id: 'ref-anthropic-intro', kind: 'reference', title: '모션·타이포 인트로 레퍼런스', path: 'public/reference/anthropic_intro.gif', stages: ['Y3', 'Y4'], categories: ['모션그래픽', '글자 모양'], note: '미연결 외부 참고자료 · 인트로 모션 참고'},
+  {id: 'ref-blog-benchmarks', kind: 'reference', title: '블로그 상위 글 벤치마크 22편 참고 폴더', path: 'public/reference/blog-benchmarks-2026-11-28', stages: ['B2', 'E2'], categories: ['강의·노하우'], note: '미연결 외부 참고자료 · 상위 글 호흡 참고'},
+  {id: 'ref-video-editing-8', kind: 'reference', title: '영상 스토리텔링·호흡·색감·편집 분석 8편', path: 'public/reference/analysis_reference/영상편집에 관한 분석 자료', stages: ['Y2', 'Y3', 'Y4'], categories: ['화면 구성', '모션그래픽', '색'], note: '미연결 외부 참고자료 · 편집 분석 문서 8편'},
+]);
+
+const BLOG_STAGE_RE = /블로그|SEO|서치콘솔|애드센스|쿠팡|가전|포스팅|글쓰기/i;
+const YOUTUBE_STAGE_RE = /유튜브|조회수|구독|기획|소재|대본|스토리|후킹|편집/i;
+const VISUAL_CATS = new Set(['화면 구성', '모션그래픽', '자막 모양', '글자 모양', '색', '이미지']);
+
+/** 입력 유형·의도·카테고리로 적용 단계(Y2/Y3/Y4/B2/E2)를 추론한다. */
+export function inferTargetStages({inputKind = 'video', intentTags = [], memo = '', categories = []} = {}) {
+  const tags = Array.isArray(intentTags) ? intentTags : [];
+  const cats = Array.isArray(categories) ? categories : [];
+  const text = [...tags, String(memo || ''), ...cats].join(' ');
+  const picked = new Set();
+
+  if (inputKind === 'image' || cats.some((c) => VISUAL_CATS.has(c))) {
+    picked.add('Y3');
+    picked.add('Y4');
+    if (tags.includes('썸네일·후킹') || /썸네일|후킹|스토리보드|제목/i.test(text)) picked.add('Y2');
+  }
+  if (BLOG_STAGE_RE.test(text)) {
+    picked.add('B2');
+    picked.add('E2');
+  }
+  if (tags.includes('강의·노하우') || cats.includes('강의·노하우') || YOUTUBE_STAGE_RE.test(text)) {
+    picked.add('Y2');
+    picked.add('Y3');
+  }
+  if (!picked.size) {
+    const fallback = (inputKind === 'web' || inputKind === 'paste') ? ['Y2', 'Y3', 'B2', 'E2'] : ['Y2', 'Y3', 'Y4'];
+    fallback.forEach((s) => picked.add(s));
+  }
+  return KNOWLEDGE_STAGES.filter((s) => picked.has(s));
+}
+
+/** 구형 서랍 항목도 1-2 통합 스키마(inputKind·status·targetStages)로 정규화한다. */
+export function normalizeDrawerItem(item) {
+  if (!item || typeof item !== 'object') return item;
+  const inputKind = KNOWLEDGE_INPUT_KINDS.includes(item.inputKind)
+    ? item.inputKind
+    : (item.imagePath ? 'image' : (item.pastedText ? 'paste' : (item.webExcerpt ? 'web' : 'video')));
+  const status = KNOWLEDGE_STATUSES.includes(item.status)
+    ? item.status
+    : ((Array.isArray(item.picks) && item.picks.some((p) => p?.prompt)) || item.tags?.take ? 'ready' : 'queued');
+  const rawStages = Array.isArray(item.targetStages) ? item.targetStages.filter((s) => KNOWLEDGE_STAGES.includes(s)) : [];
+  const targetStages = rawStages.length
+    ? KNOWLEDGE_STAGES.filter((s) => rawStages.includes(s))
+    : inferTargetStages({inputKind, intentTags: item.intentTags, memo: item.intent, categories: item.categories});
+  return {...item, inputKind, status, targetStages};
+}
+
+/** 대기열(status === 'queued')에서 1회 최대 3편씩 오래된 순으로 꺼낸다. */
+export function pickQueuedBatch(drawer, {limit = KNOWLEDGE_QUEUE_BATCH_SIZE, stage = ''} = {}) {
+  const items = (Array.isArray(drawer?.items) ? drawer.items : []).map(normalizeDrawerItem);
+  const queued = items.filter((it) => it.status === 'queued' && (!stage || it.targetStages.includes(stage)));
+  const cap = Math.max(1, Number(limit) || KNOWLEDGE_QUEUE_BATCH_SIZE);
+  const batch = queued.slice(0, cap);
+  return {batch, totalQueued: queued.length, remaining: Math.max(0, queued.length - batch.length)};
+}
+
+/** 위키 핵심 문서 + 미연결 외부 참고자료 3건의 경로 색인(원문 복사 없이 존재 여부만 확인). */
+export function buildKnowledgeSourceIndex(projectDir) {
+  return KNOWLEDGE_SOURCE_INDEX.map((entry) => ({
+    ...entry,
+    exists: existsSync(join(projectDir, ...entry.path.split('/'))),
+  }));
+}
 const IMAGE_EXT_RE = /(?:\.(png|jpe?g|webp|gif|avif|svg)(?:[?#].*)?$|[?&]format=(?:png|jpe?g|webp|gif|avif)(?:&|$))/i;
 const VIDEO_HOST_RE = /(?:youtube\.com\/|youtu\.be\/|vimeo\.com\/|tiktok\.com\/|shorts\/)/i;
 const INTENT_TAG_CAT_MAP = Object.freeze({
@@ -234,17 +315,26 @@ export function renderDrawerCatalog(drawer) {
   for (const [cat, list] of byCat) {
     if (!list.length) continue;
     out.push(`## ${cat} (${list.length}건)`, '');
-    out.push('| ID | 제목 | 의도 | 장면 | 프롬프트 | 그림 폴더 |', '|---|---|---|---|---|---|');
-    for (const it of list) {
+    out.push('| ID | 제목 | 의도 | 적용 단계 | 장면 | 프롬프트 | 그림 폴더 |', '|---|---|---|---|---|---|---|');
+    for (const rawIt of list) {
+      const it = normalizeDrawerItem(rawIt);
       const picks = Array.isArray(it.picks) ? it.picks : [];
       const done = picks.filter((p) => p.prompt).length;
       const cell = (v) => String(v || '-').replace(/\r?\n+/g, ' ').replace(/\|/g, '/').trim();
       const tagHint = it.tags?.take ? ` (원리: ${it.tags.take})` : '';
       const outHint = it.outcomes?.usedCount ? ` · ${it.outcomes.usedCount}편 사용` : '';
-      out.push(`| ${cell(it.id)} | ${cell((it.title || it.source) + outHint)} | ${cell((it.intent || '-') + tagHint)} | ${(it.scenes || []).length}개 | ${done}/${picks.length} | \`${cell(it.mediaDir)}\` |`);
+      const stageText = (it.targetStages || []).join('/') || '-';
+      out.push(`| ${cell(it.id)} | ${cell((it.title || it.source) + outHint)} | ${cell((it.intent || '-') + tagHint)} | ${cell(stageText)} | ${(it.scenes || []).length}개 | ${done}/${picks.length} | \`${cell(it.mediaDir)}\` |`);
     }
     out.push('');
   }
+  out.push('## 연결된 위키·외부 참고자료 색인 (원문 복사 없음)', '');
+  out.push('| 유형 | 제목 | 적용 단계 | 경로 |', '|---|---|---|---|');
+  for (const s of KNOWLEDGE_SOURCE_INDEX) {
+    const kindLabel = s.kind === 'wiki' ? '위키' : '외부 참고';
+    out.push(`| ${kindLabel} | ${s.title} | ${s.stages.join('/')} | \`${s.path}\` |`);
+  }
+  out.push('');
   return out.join('\n').trim();
 }
 
@@ -833,6 +923,12 @@ export async function queueKnowledgeItem(projectDir, payload = {}, {fetchImpl = 
     }
   }
 
+  const rawPayloadStages = Array.isArray(payload.targetStages) ? payload.targetStages.filter((s) => KNOWLEDGE_STAGES.includes(s)) : [];
+  const categories = mapIntentTagsToCategories(intentTags, memo, {inputKind});
+  const targetStages = rawPayloadStages.length
+    ? KNOWLEDGE_STAGES.filter((s) => rawPayloadStages.includes(s))
+    : inferTargetStages({inputKind, intentTags, memo, categories});
+
   if (existingItem) {
     const mergedTags = [...new Set([...(existingItem.intentTags || []), ...intentTags])];
     const existingMemoParts = String(existingItem.intent || '').split(' · ').map((x) => x.trim()).filter((x) => x && !mergedTags.includes(x));
@@ -842,12 +938,14 @@ export async function queueKnowledgeItem(projectDir, payload = {}, {fetchImpl = 
       ...(Array.isArray(existingItem.categories) ? existingItem.categories.filter((c) => c !== '기타') : []),
       ...mapIntentTagsToCategories(mergedTags, mergedMemos.join(' '), {inputKind}),
     ])];
+    const mergedStages = KNOWLEDGE_STAGES.filter((s) => new Set([...(existingItem.targetStages || []), ...targetStages]).has(s));
     const updatedItem = {
       ...existingItem,
       title: title || existingItem.title || source || id,
       intentTags: mergedTags,
       intent: mergedIntentText || existingItem.intent || '',
       categories: mergedCats.length ? mergedCats : ['기타'],
+      targetStages: mergedStages.length ? mergedStages : targetStages,
       ...(imagePath ? {imagePath} : {}),
       ...(webExcerpt ? {webExcerpt} : {}),
       ...(pastedText ? {pastedText: pastedText.slice(0, WEB_EXCERPT_MAX_CHARS)} : {}),
@@ -870,7 +968,8 @@ export async function queueKnowledgeItem(projectDir, payload = {}, {fetchImpl = 
     title: title || source || id,
     intentTags,
     intent: intentText,
-    categories: mapIntentTagsToCategories(intentTags, memo, {inputKind}),
+    categories,
+    targetStages,
     status: 'queued',
     mediaDir: mediaRel,
     ...(imagePath ? {imagePath} : {}),

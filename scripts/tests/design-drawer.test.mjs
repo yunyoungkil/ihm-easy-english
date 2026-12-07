@@ -8,10 +8,10 @@ import test from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {
   DRAWER_CATALOG_REL, DRAWER_MEDIA_REL, DRAWER_POLICY_REL,
-  KNOWLEDGE_INPUT_KINDS, KNOWLEDGE_INTENT_LINE1, KNOWLEDGE_INTENT_LINE2,
-  addCustomIntent, addPick, buildDrawerOutcomeStats, checkMotionRange, classifyIntentCategories, cleanupDownloadedVideo,
-  detectInputKind, extractHtmlTitleAndText, extractSheetDrawerRefs, filterDrawerItems, hasLoginArgs, isUrl, loadDrawer, mapIntentTagsToCategories, nextDrawerId, normalizeDrawerUrl,
-  parseSceneCsv, parseShowinfoTimes, picksWaitingPrompt, queueKnowledgeItem, removeCustomIntent, renderDrawerCatalog, renderList, renderShow, saveDrawer,
+  KNOWLEDGE_INPUT_KINDS, KNOWLEDGE_INTENT_LINE1, KNOWLEDGE_INTENT_LINE2, KNOWLEDGE_QUEUE_BATCH_SIZE, KNOWLEDGE_SOURCE_INDEX, KNOWLEDGE_STAGES,
+  addCustomIntent, addPick, buildDrawerOutcomeStats, buildKnowledgeSourceIndex, checkMotionRange, classifyIntentCategories, cleanupDownloadedVideo,
+  detectInputKind, extractHtmlTitleAndText, extractSheetDrawerRefs, filterDrawerItems, hasLoginArgs, inferTargetStages, isUrl, loadDrawer, mapIntentTagsToCategories, nextDrawerId, normalizeDrawerItem, normalizeDrawerUrl,
+  parseSceneCsv, parseShowinfoTimes, pickQueuedBatch, picksWaitingPrompt, queueKnowledgeItem, removeCustomIntent, renderDrawerCatalog, renderList, renderShow, saveDrawer,
   sceneBrowseTimes, sceneFrameTime, scenesFromCutTimes, setItemTags, setPickPrompt, syncDrawerOutcomes,
   verifyDrawerSafety, ytDlpArgs,
 } from '../design-drawer.mjs';
@@ -327,6 +327,68 @@ test('지식서랍 버그 회귀: 이미지 태그(기타 방지)·customIntents
     assert.equal(imgFail.imageFetchFailed, true);
     assert.ok(imgFail.categories.includes('이미지'));
     assert.ok(imgFail.categories.includes('화면 구성'));
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
+});
+
+test('지식서랍 1-2: 적용 단계(Y2/Y3/Y4/B2/E2)·대기열 최대 3편·위키 및 외부 참고자료 3건 경로 색인', async () => {
+  assert.deepEqual(KNOWLEDGE_STAGES, ['Y2', 'Y3', 'Y4', 'B2', 'E2']);
+  assert.equal(KNOWLEDGE_QUEUE_BATCH_SIZE, 3);
+
+  // 1) 적용 단계 추론(시각/이미지→Y3·Y4, 블로그→B2·E2, 강의→Y2·Y3)
+  assert.deepEqual(inferTargetStages({inputKind: 'image', categories: ['화면 구성', '이미지']}), ['Y3', 'Y4']);
+  assert.deepEqual(inferTargetStages({inputKind: 'image', intentTags: ['썸네일·후킹'], categories: ['화면 구성', '이미지']}), ['Y2', 'Y3', 'Y4']);
+  assert.deepEqual(inferTargetStages({inputKind: 'web', intentTags: ['블로그 노하우'], memo: 'SEO 글쓰기'}), ['B2', 'E2']);
+  assert.deepEqual(inferTargetStages({inputKind: 'video', intentTags: ['강의·노하우']}), ['Y2', 'Y3']);
+
+  // 2) 구형 항목 호환 정규화 + 대기열 최대 3편 FIFO
+  const oldItem = normalizeDrawerItem({id: 'dd-20261206-1', source: 'https://youtu.be/old', intent: '모션 전환', categories: ['모션그래픽'], scenes: [{n: 1}], picks: []});
+  assert.equal(oldItem.inputKind, 'video');
+  assert.equal(oldItem.status, 'queued');
+  assert.deepEqual(oldItem.targetStages, ['Y3', 'Y4']);
+
+  const qDrawer = {
+    items: [
+      {id: 'q1', status: 'ready', targetStages: ['Y3']},
+      {id: 'q2', status: 'queued', targetStages: ['Y2', 'Y3']},
+      {id: 'q3', status: 'queued', targetStages: ['B2', 'E2']},
+      {id: 'q4', status: 'queued', targetStages: ['Y3', 'Y4']},
+      {id: 'q5', status: 'queued', targetStages: ['Y2']},
+    ],
+  };
+  const b1 = pickQueuedBatch(qDrawer);
+  assert.deepEqual(b1.batch.map((x) => x.id), ['q2', 'q3', 'q4']);
+  assert.equal(b1.totalQueued, 4);
+  assert.equal(b1.remaining, 1);
+  const bBlog = pickQueuedBatch(qDrawer, {stage: 'B2'});
+  assert.deepEqual(bBlog.batch.map((x) => x.id), ['q3']);
+
+  // 3) 위키 7건 + 미연결 외부 참고자료 3건 경로 색인 (원문 복사 없음)
+  const index = buildKnowledgeSourceIndex(projectDir);
+  assert.equal(index.length, KNOWLEDGE_SOURCE_INDEX.length);
+  const refs = index.filter((x) => x.kind === 'reference').map((x) => x.path);
+  assert.deepEqual(refs, [
+    'public/reference/anthropic_intro.gif',
+    'public/reference/blog-benchmarks-2026-11-28',
+    'public/reference/analysis_reference/영상편집에 관한 분석 자료',
+  ]);
+  assert.ok(index.filter((x) => x.kind === 'wiki').every((x) => x.exists));
+
+  // 4) 저장 및 카탈로그에 targetStages와 색인 표가 남는다
+  const dir = mkdtempSync(join(tmpdir(), 'kdrawer-1-2-'));
+  try {
+    const item = await queueKnowledgeItem(dir, {
+      inputKind: 'paste',
+      pastedText: '블로그 SEO 글쓰기 핵심 요약입니다.',
+      intentTags: ['강의·노하우'],
+      memo: '블로그 포스팅 참고',
+    });
+    assert.deepEqual(item.targetStages, ['Y2', 'Y3', 'B2', 'E2']);
+    const cat = renderDrawerCatalog(loadDrawer(dir));
+    assert.match(cat, /적용 단계/);
+    assert.match(cat, /연결된 위키·외부 참고자료 색인/);
+    assert.match(cat, /public\/reference\/anthropic_intro\.gif/);
   } finally {
     rmSync(dir, {recursive: true, force: true});
   }

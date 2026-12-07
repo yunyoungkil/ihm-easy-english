@@ -9,9 +9,9 @@ import {fileURLToPath} from 'node:url';
 import {
   DRAWER_CATALOG_REL, DRAWER_MEDIA_REL, DRAWER_POLICY_REL,
   KNOWLEDGE_INPUT_KINDS, KNOWLEDGE_INTENT_LINE1, KNOWLEDGE_INTENT_LINE2,
-  addPick, buildDrawerOutcomeStats, checkMotionRange, classifyIntentCategories, cleanupDownloadedVideo,
+  addCustomIntent, addPick, buildDrawerOutcomeStats, checkMotionRange, classifyIntentCategories, cleanupDownloadedVideo,
   detectInputKind, extractHtmlTitleAndText, extractSheetDrawerRefs, filterDrawerItems, hasLoginArgs, isUrl, loadDrawer, mapIntentTagsToCategories, nextDrawerId,
-  parseSceneCsv, parseShowinfoTimes, picksWaitingPrompt, queueKnowledgeItem, renderDrawerCatalog, renderList, renderShow, saveDrawer,
+  parseSceneCsv, parseShowinfoTimes, picksWaitingPrompt, queueKnowledgeItem, removeCustomIntent, renderDrawerCatalog, renderList, renderShow, saveDrawer,
   sceneBrowseTimes, sceneFrameTime, scenesFromCutTimes, setItemTags, setPickPrompt, syncDrawerOutcomes,
   verifyDrawerSafety, ytDlpArgs,
 } from '../design-drawer.mjs';
@@ -232,6 +232,15 @@ test('지식서랍 1-1: 수시 입력 4종(영상·이미지·웹·붙여넣기)
     assert.equal(pItem.inputKind, 'paste');
     assert.equal(pItem.title, '첫 줄이 자동 제목이 됩니다');
     assert.equal(loadDrawer(dir).items.length, 5);
+
+    // 5) 사용자 추가 의도 버튼 생성·중복 차단·카테고리 반영·삭제
+    assert.deepEqual(addCustomIntent(dir, '오프닝 훅'), ['오프닝 훅']);
+    assert.throws(() => addCustomIntent(dir, '오프닝 훅'), /이미 있는/);
+    assert.throws(() => addCustomIntent(dir, '색·배색'), /이미 있는/);
+    assert.deepEqual(loadDrawer(dir).customIntents, ['오프닝 훅']);
+    assert.deepEqual(mapIntentTagsToCategories(['오프닝 훅']), ['오프닝 훅']);
+    assert.deepEqual(removeCustomIntent(dir, '오프닝 훅'), []);
+    assert.equal(loadDrawer(dir).customIntents, undefined);
   } finally {
     rmSync(dir, {recursive: true, force: true});
   }

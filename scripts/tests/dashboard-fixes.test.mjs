@@ -119,10 +119,11 @@ test('대시보드·연결 지도 상단 다른 PC 내용 받기 버튼과 /api/
   assert.ok(mapSrc.includes("fetch('/api/remote-pull'"), '연결 지도 버튼이 /api/remote-pull을 호출해야 한다');
 });
 
-test('지식서랍 1-1: 단일 카드 함수(renderKnowledgeDrawerCardHtml)로 3탭 공용 렌더링하고 입력 4종·의도 2줄 버튼을 제공한다', () => {
+test('지식서랍 1-1: 단일 카드 함수(renderKnowledgeDrawerCardHtml)로 3탭 공용 렌더링하고 입력 4종·의도 2줄·새 의도 버튼 생성을 제공한다', () => {
   const src = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'youtube-analytics-server.mjs'), 'utf8');
   assert.equal(src.split('html += renderKnowledgeDrawerCardHtml();').length - 1, 3, '3개 탭 모두 단일 카드 함수를 호출해야 한다');
-  for (const token of ['btn-drawer-kind', 'btn-drawer-intent', 'drawer-image-file', 'drawer-paste-input', '강의·노하우', '색·배색', '썸네일·후킹']) {
+  assert.equal(src.includes('drawer-title-input'), false, '제목 입력란은 제거되어 있어야 한다');
+  for (const token of ['btn-drawer-kind', 'btn-drawer-intent', 'drawer-image-file', 'drawer-paste-input', 'drawer-new-intent-input', 'btn-drawer-add-intent', '/api/design-drawer/intent', '강의·노하우', '색·배색', '썸네일·후킹']) {
     assert.ok(src.includes(token), `지식서랍 1-1 UI 요소 누락: ${token}`);
   }
 });

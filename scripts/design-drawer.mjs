@@ -50,7 +50,9 @@ export function loadDrawer(projectDir) {
   if (!existsSync(p)) return {items: []};
   try {
     const j = JSON.parse(readFileSync(p, 'utf8').replace(/^﻿/, ''));
-    return {items: Array.isArray(j?.items) ? j.items : []};
+    const items = Array.isArray(j?.items) ? j.items : [];
+    const customIntents = Array.isArray(j?.customIntents) ? j.customIntents.map((x) => String(x || '').trim()).filter(Boolean) : [];
+    return customIntents.length ? {items, customIntents} : {items};
   } catch {
     return {items: []};
   }
@@ -59,7 +61,10 @@ export function loadDrawer(projectDir) {
 export function saveDrawer(projectDir, drawer) {
   const p = join(projectDir, DRAWER_INDEX_REL);
   mkdirSync(dirname(p), {recursive: true});
-  writeFileSync(p, `${JSON.stringify({items: drawer.items}, null, 2)}\n`, 'utf8');
+  const payload = Array.isArray(drawer.customIntents) && drawer.customIntents.length
+    ? {items: drawer.items, customIntents: drawer.customIntents}
+    : {items: drawer.items};
+  writeFileSync(p, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
   const catPath = join(projectDir, DRAWER_CATALOG_REL);
   writeFileSync(catPath, `${renderDrawerCatalog(drawer)}\n`, 'utf8');
 }
@@ -114,13 +119,16 @@ export function detectInputKind({source = '', pastedText = '', inputKind = ''} =
   return 'video';
 }
 
-/** 의도 버튼 2줄과 선택 메모를 카테고리로 묶는다(비면 ['기타']). */
+/** 의도 버튼 2줄과 사용자 추가 버튼·선택 메모를 카테고리로 묶는다(비면 ['기타']). */
 export function mapIntentTagsToCategories(intentTags = [], memo = '') {
   const tags = Array.isArray(intentTags) ? intentTags : [intentTags].filter(Boolean);
   const out = new Set();
   for (const t of tags) {
-    const mapped = INTENT_TAG_CAT_MAP[String(t || '').trim()];
+    const label = String(t || '').trim();
+    if (!label) continue;
+    const mapped = INTENT_TAG_CAT_MAP[label];
     if (mapped) mapped.forEach((c) => out.add(c));
+    else out.add(label);
   }
   const memoText = String(memo || '').trim();
   if (memoText) {
@@ -129,6 +137,33 @@ export function mapIntentTagsToCategories(intentTags = [], memo = '') {
     }
   }
   return out.size ? [...out] : ['기타'];
+}
+
+const CUSTOM_INTENT_MAX_CHARS = 20; // allow-literal: 의도 버튼 이름 상한 20자
+
+/** 지식서랍에 사용자가 자주 쓰는 의도 버튼을 추가한다. */
+export function addCustomIntent(projectDir, rawLabel) {
+  const label = String(rawLabel || '').replace(/\s+/g, ' ').trim();
+  if (!label) throw new Error('추가할 의도 이름을 적어 주세요.');
+  if ([...label].length > CUSTOM_INTENT_MAX_CHARS) throw new Error(`의도 버튼 이름은 ${CUSTOM_INTENT_MAX_CHARS}자 이하로 적어 주세요.`);
+  const drawer = loadDrawer(projectDir);
+  const prev = Array.isArray(drawer.customIntents) ? drawer.customIntents : [];
+  if (KNOWLEDGE_INTENT_LINE1.includes(label) || KNOWLEDGE_INTENT_LINE2.includes(label) || prev.includes(label)) {
+    throw new Error('이미 있는 의도 버튼입니다.');
+  }
+  const next = [...prev, label];
+  saveDrawer(projectDir, {...drawer, customIntents: next});
+  return next;
+}
+
+/** 지식서랍에서 사용자가 추가한 의도 버튼을 지운다. */
+export function removeCustomIntent(projectDir, rawLabel) {
+  const label = String(rawLabel || '').replace(/\s+/g, ' ').trim();
+  const drawer = loadDrawer(projectDir);
+  const prev = Array.isArray(drawer.customIntents) ? drawer.customIntents : [];
+  const next = prev.filter((x) => x !== label);
+  saveDrawer(projectDir, {...drawer, customIntents: next});
+  return next;
 }
 
 /** HTML에서 제목과 본문 텍스트를 가볍게 뽑는다(태그·스크립트 제거). */

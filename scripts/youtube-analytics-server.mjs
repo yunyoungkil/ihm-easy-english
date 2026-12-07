@@ -54,11 +54,13 @@ import {
   KNOWLEDGE_INPUT_KINDS,
   KNOWLEDGE_INTENT_LINE1,
   KNOWLEDGE_INTENT_LINE2,
+  addCustomIntent,
   addToDrawer,
   classifyIntentCategories,
   loadDrawer,
   mapIntentTagsToCategories,
   queueKnowledgeItem,
+  removeCustomIntent,
 } from './design-drawer.mjs';
 
 // 비교 시트 동시 저장(추천 조합 원클릭 등) 시 파일 깨짐을 막는 시트별 직렬 잠금 + 원자적 저장
@@ -3442,7 +3444,8 @@ function bindMarketDemandEvents() {
 // 지식서랍 카드(세 탭에서 같은 함수를 불러 씀 — 수시 입력 4종 + 의도 버튼 2줄)
 function renderKnowledgeDrawerCardHtml() {
   const drawerItems = Array.isArray(gDesignDrawer?.items) ? gDesignDrawer.items : [];
-  const drawerCats = ['ALL', '강의·노하우', ...(Array.isArray(gDesignDrawer?.categories) ? gDesignDrawer.categories : ['화면 구성', '모션그래픽', '자막 모양', '글자 모양', '색']), '기타'];
+  const customIntents = Array.isArray(gDesignDrawer?.customIntents) ? gDesignDrawer.customIntents : [];
+  const drawerCats = ['ALL', '강의·노하우', ...(Array.isArray(gDesignDrawer?.categories) ? gDesignDrawer.categories : ['화면 구성', '모션그래픽', '자막 모양', '글자 모양', '색']), ...customIntents, '기타'];
   const filteredDrawer = gDrawerCatFilter === 'ALL'
     ? drawerItems
     : drawerItems.filter((it) => Array.isArray(it.categories) && it.categories.includes(gDrawerCatFilter));
@@ -3450,7 +3453,7 @@ function renderKnowledgeDrawerCardHtml() {
     ['video', '🎬 유튜브·영상', '유튜브·영상 링크 또는 PC 파일 경로'],
     ['image', '🖼️ 이미지', '이미지 링크 입력 또는 아래 파일 선택'],
     ['web', '🌐 블로그·웹', '블로그·웹사이트 주소(http:// 또는 https://)'],
-    ['paste', '📋 직접 붙여넣기', '제목(선택) — 본문은 아래 칸에 붙여넣어 주세요'],
+    ['paste', '📋 직접 붙여넣기', '제목 자동 추출 — 본문은 아래 칸에 붙여넣어 주세요'],
   ];
   const curKindMeta = kindMeta.find((x) => x[0] === gDrawerInputKind) || kindMeta[0];
   const line1 = Array.isArray(gDesignDrawer?.intentLine1) ? gDesignDrawer.intentLine1 : ['강의·노하우'];
@@ -3475,10 +3478,13 @@ function renderKnowledgeDrawerCardHtml() {
         return '<button type="button" class="btn btn-sm btn-drawer-kind" data-kind="' + esc(km[0]) + '" style="font-size:12px;padding:5px 11px;' + (active ? 'background:var(--accent-cyan);color:#030712;font-weight:700;' : '') + '">' + esc(km[1]) + '</button>';
       }).join('') +
     '</div>' +
-    '<div style="display:grid;grid-template-columns:2fr 1.6fr 1fr auto;gap:8px;align-items:center;margin-bottom:8px">' +
+    '<div style="display:grid;grid-template-columns:2fr 1.4fr 1.3fr auto;gap:8px;align-items:center;margin-bottom:8px">' +
       '<input id="drawer-source-input" type="text" placeholder="' + esc(curKindMeta[2]) + '" style="padding:8px 10px;border-radius:8px;border:1px solid var(--border-subtle);background:#05070c;color:var(--text-bright);font-size:12.5px">' +
       '<input id="drawer-intent-input" type="text" placeholder="선택 메모 (예: 03:12 전환 시점, 예외 의도)" style="padding:8px 10px;border-radius:8px;border:1px solid var(--border-subtle);background:#05070c;color:var(--text-bright);font-size:12.5px">' +
-      '<input id="drawer-title-input" type="text" placeholder="제목 (선택)" style="padding:8px 10px;border-radius:8px;border:1px solid var(--border-subtle);background:#05070c;color:var(--text-bright);font-size:12.5px">' +
+      '<div style="display:flex;gap:4px">' +
+        '<input id="drawer-new-intent-input" type="text" placeholder="새 의도 버튼 만들기 (예: 오프닝 훅)" style="flex:1;min-width:0;padding:8px 10px;border-radius:8px;border:1px solid var(--border-subtle);background:#05070c;color:var(--text-bright);font-size:12px">' +
+        '<button id="btn-drawer-add-intent" type="button" class="btn btn-sm" style="padding:8px 10px;white-space:nowrap">+ 추가</button>' +
+      '</div>' +
       '<button id="btn-drawer-add" type="button" class="btn btn-sm btn-cyan" style="padding:8px 14px;white-space:nowrap">서랍에 넣기</button>' +
     '</div>' +
     '<div id="drawer-image-wrap" style="display:' + (gDrawerInputKind === 'image' ? 'flex' : 'none') + ';align-items:center;gap:10px;margin-bottom:8px;font-size:12px">' +
@@ -3503,6 +3509,16 @@ function renderKnowledgeDrawerCardHtml() {
           return '<button type="button" class="btn btn-sm btn-drawer-intent" data-intent="' + esc(t) + '" style="font-size:11.5px;padding:3px 10px;' + (on ? 'background:#a78bfa;color:#030712;font-weight:700;' : '') + '">' + esc(t) + '</button>';
         }).join('') +
       '</div>' +
+      (customIntents.length ? '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">' +
+        '<span class="card-subtext" style="font-size:11px;min-width:86px">3줄 (내가 추가):</span>' +
+        customIntents.map((t) => {
+          const on = gDrawerIntentTags.includes(t);
+          return '<span style="display:inline-flex;align-items:center;gap:2px">' +
+            '<button type="button" class="btn btn-sm btn-drawer-intent" data-intent="' + esc(t) + '" style="font-size:11.5px;padding:3px 10px;' + (on ? 'background:#34d399;color:#030712;font-weight:700;' : '') + '">' + esc(t) + '</button>' +
+            '<button type="button" class="btn btn-sm btn-drawer-del-intent" data-intent="' + esc(t) + '" title="이 의도 버튼 지우기" style="font-size:10px;padding:2px 6px;opacity:.7">×</button>' +
+          '</span>';
+        }).join('') +
+      '</div>' : '') +
     '</div>' +
     '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font-size:11.5px">' +
       '<span id="drawer-cat-preview" style="color:var(--accent-cyan)">선택된 의도: ' + esc(gDrawerIntentTags.length ? gDrawerIntentTags.join(' · ') : '버튼을 누르거나 메모를 적어 주세요') + '</span>' +
@@ -3609,15 +3625,62 @@ function bindDesignDrawerEvents() {
     el.textContent = text;
     el.style.cssText = 'color:' + (colors[kind] || 'inherit') + ';font-size:13.5px;font-weight:700';
   };
+  const addIntentBtn = document.getElementById('btn-drawer-add-intent');
+  const newIntentEl = document.getElementById('drawer-new-intent-input');
+  const submitNewIntent = async () => {
+    const label = newIntentEl ? newIntentEl.value.trim() : '';
+    if (!label) {
+      if (newIntentEl) { newIntentEl.style.borderColor = '#f87171'; newIntentEl.focus(); }
+      setDrawerStatus('warn', '⚠️ 추가할 새 의도 버튼 이름을 적어 주세요.');
+      return;
+    }
+    if (newIntentEl) newIntentEl.style.borderColor = '';
+    try {
+      const res = await fetch('/api/design-drawer/intent', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({action: 'add', label}),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data?.error || '추가 실패');
+      if (gDesignDrawer) gDesignDrawer.customIntents = data.customIntents || [];
+      if (!gDrawerIntentTags.includes(label)) gDrawerIntentTags = [...gDrawerIntentTags, label];
+      renderCurrentTab();
+      setDrawerStatus('ok', '✅ 새 의도 버튼을 추가했습니다: ' + label);
+    } catch (err) {
+      setDrawerStatus('error', '❌ ' + err.message);
+    }
+  };
+  if (addIntentBtn) addIntentBtn.onclick = submitNewIntent;
+  if (newIntentEl) newIntentEl.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); submitNewIntent(); } };
+  document.querySelectorAll('.btn-drawer-del-intent').forEach((btn) => {
+    btn.onclick = async () => {
+      const label = btn.dataset.intent || '';
+      if (!label) return;
+      try {
+        const res = await fetch('/api/design-drawer/intent', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({action: 'remove', label}),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data?.error || '삭제 실패');
+        if (gDesignDrawer) gDesignDrawer.customIntents = data.customIntents || [];
+        gDrawerIntentTags = gDrawerIntentTags.filter((x) => x !== label);
+        renderCurrentTab();
+        setDrawerStatus('ok', '🗑️ 의도 버튼을 지웠습니다: ' + label);
+      } catch (err) {
+        setDrawerStatus('error', '❌ ' + err.message);
+      }
+    };
+  });
   if (drawerAddBtn) {
     drawerAddBtn.onclick = async () => {
       const srcEl = document.getElementById('drawer-source-input');
       const intEl = document.getElementById('drawer-intent-input');
-      const titEl = document.getElementById('drawer-title-input');
       const pasteEl = document.getElementById('drawer-paste-input');
       const source = srcEl ? srcEl.value.trim() : '';
       const memo = intEl ? intEl.value.trim() : '';
-      const title = titEl ? titEl.value.trim() : '';
       const pastedText = pasteEl ? pasteEl.value.trim() : '';
       const hasSource = gDrawerInputKind === 'paste' ? Boolean(pastedText) : gDrawerInputKind === 'image' ? Boolean(source || gDrawerImageDataUrl) : Boolean(source);
       const hasIntent = gDrawerIntentTags.length > 0 || Boolean(memo);
@@ -3650,7 +3713,6 @@ function bindDesignDrawerEvents() {
             inputKind: gDrawerInputKind,
             source,
             pastedText,
-            title,
             intentTags: gDrawerIntentTags,
             memo,
             imageDataUrl: gDrawerImageDataUrl,
@@ -3663,7 +3725,6 @@ function bindDesignDrawerEvents() {
         if (drRes.ok) gDesignDrawer = await drRes.json();
         if (srcEl) srcEl.value = '';
         if (intEl) intEl.value = '';
-        if (titEl) titEl.value = '';
         if (pasteEl) pasteEl.value = '';
         gDrawerIntentTags = [];
         gDrawerImageDataUrl = '';
@@ -6715,10 +6776,23 @@ const server = createServer(async (req, res) => {
         inputKinds: KNOWLEDGE_INPUT_KINDS,
         intentLine1: KNOWLEDGE_INTENT_LINE1,
         intentLine2: KNOWLEDGE_INTENT_LINE2,
+        customIntents: Array.isArray(drawer.customIntents) ? drawer.customIntents : [],
         catalogPath: DRAWER_CATALOG_REL,
         policyPath: DRAWER_POLICY_REL,
         mediaDir: DRAWER_MEDIA_REL,
       });
+    }
+    if (url.pathname === '/api/design-drawer/intent' && req.method === 'POST') {
+      const body = await readJsonBody(req);
+      try {
+        const action = String(body?.action || 'add').trim();
+        const customIntents = action === 'remove'
+          ? removeCustomIntent(projectDir, body?.label)
+          : addCustomIntent(projectDir, body?.label);
+        return json(res, 200, {ok: true, customIntents});
+      } catch (err) {
+        return json(res, 400, {error: err.message});
+      }
     }
     if (url.pathname === '/api/design-drawer/add' && req.method === 'POST') {
       const body = await readJsonBody(req);

@@ -1,6 +1,6 @@
 {
   "pc": "DESKTOP-UA9AKL2",
-  "checkedAt": "2026-12-07T06:25:23.275Z",
+  "checkedAt": "2026-12-07T07:03:38.049Z",
   "items": {
     "desktop-icon": {
       "ok": true,
@@ -14,14 +14,14 @@
       "ok": true,
       "note": "지금 .githooks"
     },
-    "yt-dlp": {
-      "ok": true,
-      "note": "2026.10.21"
-    },
-    "faster-whisper": {
+    "whisper-cpp": {
       "ok": true,
       "note": "",
       "optional": true
+    },
+    "yt-dlp": {
+      "ok": true,
+      "note": "2026.10.21"
     },
     "scenedetect": {
       "ok": true,

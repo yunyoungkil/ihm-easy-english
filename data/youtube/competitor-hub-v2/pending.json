@@ -2,26 +2,6 @@
   "version": 1,
   "items": [
     {
-      "videoId": "TAqRBlzm_MM",
-      "multiplier": 63,
-      "capped": false,
-      "sourceTag": "조사탭-쇼츠-실적우수",
-      "query": "",
-      "addedAt": "2026-12-07T03:11:56.100Z",
-      "attempts": 0,
-      "lastReason": ""
-    },
-    {
-      "videoId": "7TwWNKJeGsg",
-      "multiplier": 59,
-      "capped": false,
-      "sourceTag": "조사탭-쇼츠-키워드",
-      "query": "영어 발음",
-      "addedAt": "2026-12-06T03:19:28.225Z",
-      "attempts": 0,
-      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
-    },
-    {
       "videoId": "NVy56DKe2So",
       "multiplier": 2,
       "capped": false,

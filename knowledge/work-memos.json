@@ -833,9 +833,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-07T15:13:23+09:00",
+      "evidence": "2026-12-07 runHubDrip(maxItems:1)로 대기열 쇼츠 7TwWNKJeGsg(쇼츠프레소·조회 452.8만·59배) 1편 실제 분석·저장(data/youtube/competitor-hub-v2/items/7TwWNKJeGsg.json) 완료, 대기열 12→10편.",
       "route": "now",
       "comments": [
         {
@@ -1233,9 +1233,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-07T15:13:23+09:00",
+      "evidence": "2026-12-06 20:40 연속 차단 뒤 2026-12-07 15:05 MJiQFNp-k10 자막 8,333자 정상 수신, 이어 15:12 7TwWNKJeGsg 실제 분석·저장까지 완료해 해제 확인.",
       "route": "now",
       "comments": [
         {

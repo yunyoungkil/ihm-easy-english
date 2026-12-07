@@ -73,7 +73,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: SHARED_LOOP_REPORT, label: '매일 루프 실행 기록 PC 공유본(담당 PC가 올림)', optional: true},
       {path: 'data/keywords/pillar1-keywords.json', label: '새 기둥 1 · 키워드·롱테일 실측'},
       {path: 'data/youtube/competitor-hub-v2/ledger.json', label: '새 기둥 2 · 경쟁 허브 대장'},
-      {path: 'data/youtube/design-drawer.json', label: '🙋 디자인 재료 서랍(대표님이 준 영상의 장면·고른 이유·프레임 단위 프롬프트, 그림은 public/reference/design-drawer)', optional: true},
+      {path: 'data/youtube/design-drawer.json', label: '🙋 지식서랍(영상·이미지·웹·글 4종 수시 입력 · 원리 3줄·3060 번역·지정 시점 캡처, 그림은 public/reference/design-drawer)', optional: true},
       {path: 'data/youtube/design-drawer-catalog.md', label: '디자인 재료 서랍 요약 카탈로그', optional: true},
     ],
     refsAndRules: [
@@ -87,7 +87,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/hub-pending.mjs', label: '경쟁 영상 분석 대기 목록(가져오기는 줄만 쌓음)'},
       {path: 'scripts/hub-drip.mjs', label: '경쟁 영상 조금씩 분석(45~90분 랜덤 · 1회 1편 · 하루 최대 6편 · 막히면 쉼)'},
       {path: 'scripts/growth-check.mjs', label: '성장 점검(npm run growth-check)'},
-      {path: 'scripts/design-drawer.mjs', label: '🙋 디자인 재료 서랍 넣기(대표님이 링크·파일을 줄 때 · npm run drawer -- add/pick/prompt)'},
+      {path: 'scripts/design-drawer.mjs', label: '🙋 지식서랍 4종 입력·대기열(3편씩)·원리 분석·지정 시점 원본 캡처·자동 선별(npm run drawer -- batch/analyze/capture/select)'},
       {path: 'scripts/import-studio-research.mjs', label: '🙋 조사탭 결과 가져오기(대표님 손작업, 아침 하루 1회 · npm run studio-import)'},
       {path: 'scripts/pillar1-keywords.mjs', label: '🤖 네이버 자동완성 포함 키워드 수집(브리핑 때 npm run pillar1)'},
       {path: 'scripts/blog/keyword-volume.mjs', label: '네이버 월 검색량 실측'},
@@ -109,7 +109,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     checks: [
       '두 갈래 수집(새벽 자동 루프 + 아침 조사탭 6단계 릴레이 + 네이버 자동완성)',
       '기둥 1·2 신선도 유지 및 2축 성과 되먹임(outcome-feedback)',
-      '디자인 재료 서랍(npm run drawer) 분류·카탈로그 최신화',
+      '지식서랍(📚 대시보드 탭·npm run drawer) 4종 입력·원리 분석·임시 영상 자동 삭제·공용 상대 경로 안전선',
     ],
   },
   {
@@ -132,6 +132,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'data/youtube/competitor-hub-v2/audience-needs.json', label: '시청자 댓글 고민 순위'},
       {path: 'data/youtube/idea-board-history.json', label: '기출 소재·단어 이력'},
       {path: 'data/youtube/pitch-log.json', label: '피치 채택·폐기 이력'},
+      {path: 'data/youtube/design-drawer.json', label: '지식서랍 4기준 자동 선별(단계·의도·직전 3편 중복 배제·잘맞음+새카드)', optional: true},
     ],
     dataOutputs: [
       {path: 'data/youtube/idea-board-history.json', label: '선택 소재 등록'},
@@ -152,6 +153,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       '기둥 1·2 및 성과 2축 되먹임 기준 반영',
       '기획 방화벽(npm run plan-check) 중복·재료 신선도 통과',
       '국내 인기 급상승(14일 주기) 확인',
+      '지식서랍 4기준 자동 선별(최대 3장 · 직전 3편 중복·보류 제외 · 억지 적용 금지)',
     ],
   },
   {
@@ -173,7 +175,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'data/youtube/narration-fix-pairs.json', label: '대표님 고친 말 짝'},
       {path: 'data/youtube/creator-study', label: '대표님 발음 과외방'},
       {path: 'data/youtube/thumb-feed-cache.json', label: '검색 피드 비교 캐시'},
-      {path: 'data/youtube/design-drawer.json', label: '디자인 재료 서랍', optional: true},
+      {path: 'data/youtube/design-drawer.json', label: '지식서랍(4기준 자동 선별 2~3장 · 시트 [카드 번호]+[어디에 왜 쓰는지 1줄] 기록)', optional: true},
       {path: 'data/youtube/design-drawer-catalog.md', label: '디자인 재료 서랍 요약 카탈로그', optional: true},
     ],
     dataOutputs: [
@@ -191,10 +193,12 @@ export const WORKFLOW_STAGES = Object.freeze([
     scripts: [
       {path: 'scripts/transform-sheet.mjs', label: '비교 시트 생성·검사'},
       {path: 'scripts/packaging-cases.mjs', label: '사례집 조회'},
+      {path: 'scripts/design-drawer.mjs', label: '지식서랍 4기준 자동 선별·사전 차단(selectKnowledgeCards·validateKnowledgeSelection)'},
     ],
     checks: [
       'FACT-CHECK.md 선행 확인',
       '이웃 썸네일 사례집·디자인 재료 서랍·성적 장부 참조(명작의 맛 흡수)',
+      '지식서랍 [카드 번호]+[어디에 왜 쓰는지 1줄] (또는 해당 없음 이유) 기록',
     ],
   },
   {
@@ -227,6 +231,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/narration-tells.mjs', label: '짚은 티·고침 짝 검사'},
       {path: 'scripts/check-sameness.mjs', label: '소재·단어 중복 검사'},
       {path: 'scripts/transform-sheet.mjs', label: '시트 규칙·사례 편중 검사'},
+      {path: 'scripts/outlier-report-view.mjs', label: '비교 시트 승인 화면·지식서랍 5초 확인 표시'},
     ],
     checks: [
       '사실 확인표를 먼저 썼는지(FACT-CHECK.md)',
@@ -240,6 +245,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       '시트 승인 지문 확인(승인 뒤 제목·썸네일 바뀌면 무효)',
       '성과 2축 되먹임 기준 반영 확인',
       '대표님 비교 시트 최종 승인',
+      '지식서랍 사전 차단(단계 불일치·직전 3편 중복·보류·이유 누락 차단) 및 시트 5초 확인',
     ],
   },
   {
@@ -256,7 +262,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     ],
     dataInputs: [
       {path: 'data/youtube/transform-sheets', label: '승인된 비교 시트'},
-      {path: 'data/youtube/design-drawer.json', label: '디자인 재료 서랍', optional: true},
+      {path: 'data/youtube/design-drawer.json', label: '지식서랍(지정 시점 원본 캡처·공용 상대 경로 · 저작권 안전선 ⑥ 원리 참고 전용)', optional: true},
     ],
     dataOutputs: [],
     refsAndRules: [
@@ -315,6 +321,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       '금지어·화면 글자 레이아웃 검사',
       '영상 구조 검사(hyperframes check)',
       '렌더 승인 도장(npm run approve-render) · 대표님 명시 승인 후 최종 렌더',
+      '지식서랍 시트 참조 사전 차단(production-gate 연계)',
     ],
   },
   {
@@ -469,6 +476,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     dataInputs: [
       {path: 'data/blog/tech-queue.json', label: '발행 대기열'},
       {path: 'data/blog/tech-posts.json', label: '같은 갈래 내부 링크 후보'},
+      {path: 'data/youtube/design-drawer.json', label: '지식서랍 B2 자동 선별(직전 3편 중복 배제·해당 없음 허용)', optional: true},
     ],
     dataOutputs: [
       {path: 'data/blog/drafts', label: '블로그 초안 보관'},
@@ -490,6 +498,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       '제조사 공식 출처 1:1 프로그램 대조',
       '쿠팡 이미지 금지·공정위 대가 문구·광고 속성 포함',
       '11/28 블로그 벤치마크 요약 참고',
+      '지식서랍 B2 4기준 자동 선별 및 발행 기록(knowledgeCardIds) 연결',
     ],
   },
   {
@@ -525,6 +534,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       'AI 티 71규칙 바닥선 검사',
       '3연속 실패 시 자동 발행 즉시 멈춤',
       '독자 눈 1회 검수 (reader-review)',
+      '지식서랍 참조 사전 차단(checkBlogKnowledgeRefs: 단계 불일치·직전 3편 중복·보류 차단)',
     ],
   },
   {
@@ -665,6 +675,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     dataInputs: [
       {path: 'data/blog/english-drafts', label: '영어 블로그 초안'},
       {path: 'data/blog/english-posts.json', label: '기존 복습 글 연계'},
+      {path: 'data/youtube/design-drawer.json', label: '지식서랍 E2 자동 선별(해당 없음 허용)', optional: true},
     ],
     dataOutputs: [
       {path: 'data/blog/english-drafts', label: '검수 대기 영어 초안'},
@@ -681,6 +692,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     checks: [
       '100% 발음 원리 통일·하단 미니 과외방 구성',
       '영상·버튼 근처 광고 금지(애드센스 보호)',
+      '지식서랍 E2 자동 선별·사전 차단(억지 적용 금지)',
     ],
   },
   {

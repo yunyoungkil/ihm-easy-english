@@ -228,36 +228,6 @@
             "text": "대표님 요청(18:10)으로 5개 묶음 단계별 실행 계획(1-1~5-3)·예상 시간·우선순위(1차 ①~④ 실전 검증 → 2차 ⑤ 사후 진화/블로그 30일)·자동 시험/검증 방법과 마인드맵을 본문에 최신 반영했습니다. 보시고 착수 순서를 승인해 주시면 1순위(수시 입력 4종 & 그릇 통합)부터 시작하겠습니다.",
             "by": "AI",
             "at": "2026-12-07T18:12:17+09:00"
-          },
-          {
-            "text": "3-1 구현 마침: buildCaptureTimestamps·grabOriginalFrameArgs·extractCapturePointFrames·capture CLI로 2-3단계 지정 시점(±1초)만 원본 해상도 캡처하고 URL 임시 영상은 finally에서 즉시 영구 삭제(로그인·쿠키 없음, 로컬 파일 보존).",
-            "by": "AI",
-            "at": "2026-12-07T21:48:46+09:00"
-          },
-          {
-            "text": "3-2 구현 마침: toCommonRelativeMediaPath·verifyDrawerSafety 강화로 모든 이미지·지정 시점 캡처 경로를 public/reference/design-drawer/ PC 2대 공용 POSIX 상대 경로로 강제(절대 경로·..·동기화 밖 차단) 및 renderShow 저작권 안전선 ⑥ 표시.",
-            "by": "AI",
-            "at": "2026-12-07T21:48:46+09:00"
-          },
-          {
-            "text": "3-3 검증 마침: design-drawer.test.mjs(모의 URL·실패 시 finally 삭제·로컬 ffmpeg 실측 스모크·안전선 위반 차단) 추가, npm test 1449/1449 통과, test-client-syntax.mjs 및 브라우저 실화면 점검 오류 0건.",
-            "by": "AI",
-            "at": "2026-12-07T21:48:47+09:00"
-          },
-          {
-            "text": "4-1 구현 마침: design-drawer.mjs(selectKnowledgeCards·collectRecentUsedDrawerIds·cardPerformanceTier·renderSelectedKnowledgePrompt)와 next-episode-input.mjs·write-tech-post.mjs·tech-run.mjs에 4기준 자동 선별(단계/의도 일치, 직전 3편 중복 배제, 보류 제외+잘맞음/새카드 조합, 충돌 제거 및 억지 적용 금지) 연결.",
-            "by": "AI",
-            "at": "2026-12-07T22:01:19+09:00"
-          },
-          {
-            "text": "4-2 구현 마침: transform-sheet.mjs(designDrawerRefProblems)·check-post.mjs(checkBlogKnowledgeRefs)·production-gate.mjs·youtube-analytics-server.mjs에 단계 불일치·직전 3편 중복·보류 카드·이유 누락 코드 차단 연결 및 outlier-report-view.mjs 시트 5초 확인 표시 추가.",
-            "by": "AI",
-            "at": "2026-12-07T22:01:19+09:00"
-          },
-          {
-            "text": "4-3 검증 마침: design-drawer.test.mjs·transform-sheet.test.mjs·next-episode-input.test.mjs·blog-write-publish.test.mjs 시험 추가, npm test 1452/1452 통과, test-client-syntax.mjs 및 브라우저 실화면 점검 오류 0건.",
-            "by": "AI",
-            "at": "2026-12-07T22:01:20+09:00"
           }
         ]
       },
@@ -345,9 +315,242 @@
             "at": "2026-12-07T21:40:11+09:00"
           }
         ]
+      },
+      "proposal.9": {
+        "targetText": "  3-1 (10~20분) 영상 입력 건은 2단계에서 지정된 시점 2~3곳만 로그인 없이(채널 계정 분리) 로컬 yt-dlp + ffmpeg로 원본 화질 캡처하고, 임시 영상 파일은 즉시 영구 삭제(안전선 ⑧, 1차는 yt-dlp가 있는 집 PC 전담).",
+        "comments": [
+          {
+            "text": "3-1 구현 마침: buildCaptureTimestamps·grabOriginalFrameArgs·extractCapturePointFrames·capture CLI로 2-3단계 지정 시점(±1초)만 원본 해상도 캡처하고 URL 임시 영상은 finally에서 즉시 영구 삭제(로그인·쿠키 없음, 로컬 파일 보존).",
+            "by": "AI",
+            "at": "2026-12-07T21:48:46+09:00"
+          }
+        ]
+      },
+      "proposal.10": {
+        "targetText": "  3-2 (10~15분) 이미지 링크·파일 입력 건은 구글 드라이브 공용 참고 폴더(public/reference/design-drawer/, Git 제외)에만 저장하고, 카드(.md/.json)에는 PC 2대 공통 상대 경로로 연결(저작권 안전선 ⑥: 원리 참고 전용).",
+        "comments": [
+          {
+            "text": "3-2 구현 마침: toCommonRelativeMediaPath·verifyDrawerSafety 강화로 모든 이미지·지정 시점 캡처 경로를 public/reference/design-drawer/ PC 2대 공용 POSIX 상대 경로로 강제(절대 경로·..·동기화 밖 차단) 및 renderShow 저작권 안전선 ⑥ 표시.",
+            "by": "AI",
+            "at": "2026-12-07T21:48:46+09:00"
+          }
+        ]
+      },
+      "proposal.11": {
+        "targetText": "  3-3 (10~15분) 자동 시험·검증: 임시 영상 잔류 0건, 그림 경로가 구글 드라이브 참고 폴더 밖을 벗어나면 차단, 로그인 쿠키 옵션 금지 단위 시험 통과.",
+        "comments": [
+          {
+            "text": "3-3 검증 마침: design-drawer.test.mjs(모의 URL·실패 시 finally 삭제·로컬 ffmpeg 실측 스모크·안전선 위반 차단) 추가, npm test 1449/1449 통과, test-client-syntax.mjs 및 브라우저 실화면 점검 오류 0건.",
+            "by": "AI",
+            "at": "2026-12-07T21:48:47+09:00"
+          }
+        ]
+      },
+      "proposal.13": {
+        "targetText": "  4-1 (15~25분) 기획 입력 생성기(next-episode-input.mjs)와 블로그 작성 흐름(B2·E2)에 4기준 자동 선별(2~3장) 연결: ① 현재 단계·의도 일치, ② 직전 2~3편 중복 배제(탈템플릿), ③ 보류 제외 + 잘 맞음 1~2장 & 새 카드 1장 조합, ④ 충돌 제거·억지 적용 금지(해당 없음 허용).",
+        "comments": [
+          {
+            "text": "4-1 구현 마침: design-drawer.mjs(selectKnowledgeCards·collectRecentUsedDrawerIds·cardPerformanceTier·renderSelectedKnowledgePrompt)와 next-episode-input.mjs·write-tech-post.mjs·tech-run.mjs에 4기준 자동 선별(단계/의도 일치, 직전 3편 중복 배제, 보류 제외+잘맞음/새카드 조합, 충돌 제거 및 억지 적용 금지) 연결.",
+            "by": "AI",
+            "at": "2026-12-07T22:01:19+09:00"
+          }
+        ]
+      },
+      "proposal.14": {
+        "targetText": "  4-2 (15~25분) 사전 검증: 코드 자동 차단(단계 불일치·최근 2~3편 중복·보류 카드 호출 방지) + 시트에 [카드 번호] + [어디에 왜 쓰는지 1줄] 기록해 기존 승인 관문(Y3·Y4-검수)에서 대표님 5초 확인.",
+        "comments": [
+          {
+            "text": "4-2 구현 마침: transform-sheet.mjs(designDrawerRefProblems)·check-post.mjs(checkBlogKnowledgeRefs)·production-gate.mjs·youtube-analytics-server.mjs에 단계 불일치·직전 3편 중복·보류 카드·이유 누락 코드 차단 연결 및 outlier-report-view.mjs 시트 5초 확인 표시 추가.",
+            "by": "AI",
+            "at": "2026-12-07T22:01:19+09:00"
+          }
+        ]
+      },
+      "proposal.15": {
+        "targetText": "  4-3 (15~25분) 자동 시험·검증: 단계 불일치·최근 중복·보류 카드 차단 시험, '해당 없음+이유' 허용 시험, 시트·기획 입력 연결 무결성 시험 통과.",
+        "comments": [
+          {
+            "text": "4-3 검증 마침: design-drawer.test.mjs·transform-sheet.test.mjs·next-episode-input.test.mjs·blog-write-publish.test.mjs 시험 추가, npm test 1452/1452 통과, test-client-syntax.mjs 및 브라우저 실화면 점검 오류 0건.",
+            "by": "AI",
+            "at": "2026-12-07T22:01:20+09:00"
+          }
+        ]
       }
     },
-    "appliedItems": {},
+    "appliedItems": {
+      "kd-1-input": {
+        "state": "active",
+        "note": "수시 입력 4종(영상·이미지·웹·붙여넣기) + 의도 2줄·사용자 3줄 + 적용 단계·대기열 3편 + 위키·외부 3건 색인",
+        "wiredIn": [
+          {
+            "path": "scripts/design-drawer.mjs",
+            "has": "export async function queueKnowledgeItem"
+          },
+          {
+            "path": "scripts/youtube-analytics-server.mjs",
+            "has": "tab-knowledge-drawer"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/design-drawer.test.mjs",
+              "has": "지식서랍 1-2: 적용 단계"
+            }
+          ]
+        },
+        "stageBody": [
+          {
+            "stage": "Y1",
+            "has": "지식서랍 4종 입력"
+          }
+        ],
+        "verify": {
+          "evidence": "2026-12-07 커밋 b6963b89 · 단위 테스트 및 대시보드 지식서랍 탭 실화면 확인 통과."
+        }
+      },
+      "kd-2-analyze": {
+        "state": "active",
+        "note": "2-0 시점 실측(±1초) + 원리 3줄·3060 번역·23개 안전선 자동 격리·중복 원리 카드 사례 보강(merged)",
+        "wiredIn": [
+          {
+            "path": "scripts/design-drawer.mjs",
+            "has": "export function applyKnowledgeAnalysis"
+          },
+          {
+            "path": "scripts/design-drawer.mjs",
+            "has": "export function isolateSafetyConflicts"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/design-drawer.test.mjs",
+              "has": "지식서랍 2-1·2-2: 핵심 원리 3줄"
+            }
+          ]
+        },
+        "stageBody": [
+          {
+            "stage": "Y1",
+            "has": "원리 3줄·3060 번역"
+          }
+        ],
+        "verify": {
+          "evidence": "2026-12-07 커밋 d4177cfb · 2-0 사전 실측(VTT 자막·ffmpeg 47~48초 전환) 및 npm test 1448/1448·브라우저 확인 통과."
+        }
+      },
+      "kd-3-capture": {
+        "state": "active",
+        "note": "지정 시점(±1초) 원본 화질 캡처 + URL 임시 영상 finally 즉시 영구 삭제 + PC 2대 공용 상대 경로 강제 + 저작권 안전선 ⑥",
+        "wiredIn": [
+          {
+            "path": "scripts/design-drawer.mjs",
+            "has": "export async function extractCapturePointFrames"
+          },
+          {
+            "path": "scripts/design-drawer.mjs",
+            "has": "export function toCommonRelativeMediaPath"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/design-drawer.test.mjs",
+              "has": "지식서랍 3-1~3-3: 공용 상대 경로 강제"
+            }
+          ]
+        },
+        "stageBody": [
+          {
+            "stage": "Y1",
+            "has": "임시 영상 자동 삭제·공용 상대 경로 안전선"
+          },
+          {
+            "stage": "Y4",
+            "has": "저작권 안전선 ⑥ 원리 참고 전용"
+          }
+        ],
+        "verify": {
+          "evidence": "2026-12-07 커밋 34ff4fdb · 로컬 ffmpeg 실측 스모크·npm test 1449/1449·브라우저 확인 통과."
+        }
+      },
+      "kd-4-pull-gate": {
+        "state": "active",
+        "note": "Y2~Y4·B2·E2 4기준 자동 선별 + 비교 시트·블로그 초안 사전 차단 + 시트 승인 화면 5초 확인",
+        "wiredIn": [
+          {
+            "path": "scripts/design-drawer.mjs",
+            "has": "export function selectKnowledgeCards"
+          },
+          {
+            "path": "scripts/design-drawer.mjs",
+            "has": "export function validateKnowledgeSelection"
+          },
+          {
+            "path": "scripts/next-episode-input.mjs",
+            "has": "이번 편 AI 자동 선별 추천"
+          },
+          {
+            "path": "scripts/blog/write-tech-post.mjs",
+            "has": "renderSelectedKnowledgePrompt"
+          },
+          {
+            "path": "scripts/transform-sheet.mjs",
+            "has": "validateKnowledgeSelection"
+          },
+          {
+            "path": "scripts/outlier-report-view.mjs",
+            "has": "지식서랍 5초 확인"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/design-drawer.test.mjs",
+              "has": "지식서랍 4-1~4-3: 4기준 자동 선별"
+            },
+            {
+              "path": "scripts/tests/transform-sheet.test.mjs",
+              "has": "지식서랍 묶음 4(4-2)"
+            },
+            {
+              "path": "scripts/tests/blog-write-publish.test.mjs",
+              "has": "지식서랍 묶음 4(4-1·4-2)"
+            }
+          ]
+        },
+        "stageBody": [
+          {
+            "stage": "Y2",
+            "has": "지식서랍 4기준 자동 선별"
+          },
+          {
+            "stage": "Y3",
+            "has": "시트 [카드 번호]+[어디에 왜 쓰는지 1줄]"
+          },
+          {
+            "stage": "Y3_REVIEW",
+            "has": "지식서랍 사전 차단"
+          },
+          {
+            "stage": "B2",
+            "has": "지식서랍 B2 4기준 자동 선별"
+          },
+          {
+            "stage": "E2",
+            "has": "지식서랍 E2 자동 선별"
+          }
+        ],
+        "verify": {
+          "evidence": "2026-12-07 커밋 5f3250f4 · 단위 시험 107건·npm test 1452/1452·브라우저 확인 통과."
+        }
+      }
+    },
     "linkItems": [
       {
         "id": "kd-1-input",
@@ -416,7 +619,7 @@
         "stageId": "E3"
       }
     ],
-    "mindmapMd": "# 지식서랍 통합 설계 (수시 입력)\n## 1차: 실전 핵심 (①→④)\n### ① 수시 입력 4종 & 그릇 (40~60분)\n- 영상 · 이미지 · 블로그/웹 · 본문 붙여넣기\n- 의도 2줄 버튼 + 위키·참고자료 3건 색인\n### ② 분석·번역·중복 보강 (40~70분)\n- 2-0 강의 1편+시각 1편 시점 실측(10분)\n- 원리 3줄 + 3060 번역 1줄 + 버릴 점 격리\n- 중복은 아래 '사례·그림 추가'\n### ③ 시점 그림 & 공용 저장 (30~50분)\n- 지정 시점 2~3곳만 캡처 → 임시 영상 즉시 삭제\n- 이미지는 구글 드라이브 공용 폴더 전용 (안전선 ⑥·⑧)\n### ④ 자동 선별 & 5초 확인 (45~75분)\n- Y2~Y4 · B2·E2 2~3장 선별 (최근 중복·보류 차단)\n- 시트 카드번호+이유 1줄 → 대표님 5초 확인\n## 2차: 결과 학습 (실측 2~3편 뒤)\n### ⑤ 사후 검증 & 카드 진화 (40~65분)\n- Y6 7일 누적 판정 + [실전 학습 메모 1줄]\n- 통한 조합 시너지 + 블로그 B4·E3 30일 검증"
+    "mindmapMd": "# 지식서랍 통합 설계 (수시 입력)\n## 1차: 실전 핵심 (①→④ ✅ 완료)\n### ① ✅ 완료 · 수시 입력 4종 & 그릇 (실제 6분 · b6963b89)\n- 영상 · 이미지 · 블로그/웹 · 본문 붙여넣기\n- 의도 2줄 버튼 + 위키·참고자료 3건 색인\n### ② ✅ 완료 · 분석·번역·중복 보강 (실제 10분 · d4177cfb)\n- 2-0 강의 1편+시각 1편 시점 실측\n- 원리 3줄 + 3060 번역 1줄 + 버릴 점 격리\n- 중복은 아래 사례·그림 추가\n### ③ ✅ 완료 · 시점 그림 & 공용 저장 (실제 5분 · 34ff4fdb)\n- 지정 시점 2~3곳만 캡처 → 임시 영상 즉시 삭제\n- 이미지는 구글 드라이브 공용 폴더 전용 (안전선 ⑥·⑧)\n### ④ ✅ 완료 · 자동 선별 & 5초 확인 (실제 5분 · 5f3250f4)\n- Y2~Y4 · B2·E2 2~3장 선별 (최근 중복·보류 차단)\n- 시트 카드번호+이유 1줄 → 대표님 5초 확인\n## 2차: 결과 학습 (⏳ 다음 예정 · 실측 2~3편 뒤)\n### ⑤ ⏳ 다음 예정 · 사후 검증 & 카드 진화 (예상 40~65분)\n- Y6 7일 누적 판정 + [실전 학습 메모 1줄]\n- 통한 조합 시너지 + 블로그 B4·E3 30일 검증"
   },
   {
     "id": "2026-12-06-chat-discussion-plan-rule",

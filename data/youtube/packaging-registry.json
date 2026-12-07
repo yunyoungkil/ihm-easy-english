@@ -40,6 +40,15 @@
         "day14": "2026-12-07",
         "day28": "2026-12-21"
       },
+      "day14Check": {
+        "checkedAt": "2026-12-08",
+        "lifetimeViews": 39,
+        "viewsDelta": 0,
+        "views4w": 1,
+        "imp4w": 42,
+        "ctr4w": 0,
+        "note": "교체 후 14일간 누적 조회 변동 없음(39→39), 4주 노출 42회·CTR 0%"
+      },
       "baselineBeforeChange": {
         "lifetimeViews": 39,
         "views28d": 1,
@@ -86,6 +95,15 @@
       "reviewSchedule": {
         "day14": "2026-12-07",
         "day28": "2026-12-21"
+      },
+      "day14Check": {
+        "checkedAt": "2026-12-08",
+        "lifetimeViews": 33,
+        "viewsDelta": 2,
+        "views4w": 3,
+        "imp4w": 47,
+        "ctr4w": 4.26,
+        "note": "누적 조회 +2(31→33), 4주 노출 47회·CTR 4.26%"
       },
       "baselineBeforeChange": {
         "lifetimeViews": 31,
@@ -134,6 +152,15 @@
         "day14": "2026-12-07",
         "day28": "2026-12-21"
       },
+      "day14Check": {
+        "checkedAt": "2026-12-08",
+        "lifetimeViews": 14,
+        "viewsDelta": 1,
+        "views4w": 15,
+        "imp4w": 356,
+        "ctr4w": 1.69,
+        "note": "누적 조회 +1(13→14), 4주 노출 356회·CTR 1.69%"
+      },
       "baselineBeforeChange": {
         "lifetimeViews": 13,
         "views28d": 10,
@@ -180,6 +207,16 @@
       "reviewSchedule": {
         "day14": "2026-12-07",
         "day28": "2026-12-21"
+      },
+      "day14Check": {
+        "checkedAt": "2026-12-08",
+        "lifetimeViews": 678,
+        "viewsDelta": 1,
+        "views4w": 678,
+        "imp4w": 78,
+        "ctr4w": 2.56,
+        "stayed4w": 37.28,
+        "note": "누적 조회 +1(677→678), 4주 노출 78회·CTR 2.56%·계속 시청함 37.28%"
       },
       "baselineBeforeChange": {
         "lifetimeViews": 677,
@@ -228,6 +265,16 @@
         "day14": "2026-12-07",
         "day28": "2026-12-21"
       },
+      "day14Check": {
+        "checkedAt": "2026-12-08",
+        "lifetimeViews": 537,
+        "viewsDelta": 0,
+        "views4w": 537,
+        "imp4w": 39,
+        "ctr4w": 2.56,
+        "stayed4w": 20.53,
+        "note": "누적 조회 변동 없음(537→537), 4주 노출 39회·CTR 2.56%·계속 시청함 20.53%"
+      },
       "baselineBeforeChange": {
         "lifetimeViews": 537,
         "views28d": 533,
@@ -274,6 +321,15 @@
       "reviewSchedule": {
         "day14": "2026-12-07",
         "day28": "2026-12-21"
+      },
+      "day14Check": {
+        "checkedAt": "2026-12-08",
+        "lifetimeViews": 25,
+        "viewsDelta": 0,
+        "views4w": 0,
+        "imp4w": 2,
+        "ctr4w": 0,
+        "note": "누적 조회 변동 없음(25→25), 4주 노출 2회·CTR 0% (쇼츠 피드 재유입 없음)"
       },
       "baselineBeforeChange": {
         "lifetimeViews": 25,

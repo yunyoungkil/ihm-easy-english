@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-04T12:29:31.201Z",
+  "updatedAt": "2026-12-07T15:11:00.372Z",
   "experiment": {
     "startedAt": "2026-11-24",
     "reviewAfter": "2026-12-22",
@@ -316,6 +316,19 @@
       "explanation": "sheep은 웃듯이 입꼬리를 당기면서 내고, ship은 입에 힘을 빼고 냅니다. 길게 끄느냐보다 입 모양이 먼저예요. seat와 sit, feel과 fill도 같은 차이입니다. 20쌍은 'Sheep과 Ship, 둘 다 쉽으로 읽으셨나요?' 영상에서 들어 보세요.",
       "scheduledAt": "2026-12-04T12:29:31.201Z",
       "writtenBy": "ai-auto (2026-12-04 대표님 승인 없이 자동 작성·예약 결정)"
+    },
+    {
+      "id": "cp-cand-d9ywtP-2i2U",
+      "format": "quiz",
+      "type": "video-followup-quiz",
+      "topicTrack": "english-fun",
+      "sourceVideoId": "d9ywtP-2i2U",
+      "sourceTitle": "평생 초콜릿·비타민이라 읽었는데… 원어민 영어 발음은 아예 딴 단어",
+      "approved": false,
+      "status": "candidate",
+      "content": "[자동 후보] 평생 초콜릿·비타민이라 읽었는데… 원어민 영어 발음은 아예 딴 단어 기반 3초 퀴즈 초안 작성 대기",
+      "options": [],
+      "createdAt": "2026-12-07T15:11:00.372Z"
     }
   ]
 }

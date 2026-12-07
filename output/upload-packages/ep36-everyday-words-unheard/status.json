@@ -1,5 +1,5 @@
 {
-  "status": "scheduled",
+  "status": "published",
   "episodeId": "ep36-everyday-words-unheard",
   "format": "LONGFORM",
   "videoId": "d9ywtP-2i2U",
@@ -20,11 +20,15 @@
   "subtitlesPublished": true,
   "uploadedAt": "2026-11-24T15:29:53.183Z",
   "renderedAt": "2026-11-24T15:29:53.183Z",
-  "lastSyncedAt": "2026-11-24T15:29:53.183Z",
+  "lastSyncedAt": "2026-12-07T14:03:24.551Z",
   "thumbnailApproval": {
     "file": "thumbnail.jpg",
     "sha256": "bf0f59397076dac7aa80940268d82b8953cb22c02258fa55deaf1a5e38369730",
     "approvedAt": "2026-11-24T15:29:53.183Z"
   },
-  "pinnedCommentPending": true
+  "pinnedCommentPending": false,
+  "publishedAt": "2026-12-07T14:00:21Z",
+  "publishedAtSource": "youtube",
+  "pinnedCommentAt": "2026-12-07T15:11:02.223Z",
+  "pinnedCommentId": "UgxxJMGTKwtYG3X6lIJ4AaABAg"
 }

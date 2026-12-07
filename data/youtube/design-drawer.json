@@ -224,111 +224,6 @@
       "sourceDeleted": true
     },
     {
-      "id": "dd-20261207-9",
-      "inputKind": "video",
-      "source": "https://www.youtube.com/shorts/fjgR1YW_Llk",
-      "title": "벨트맨이 먹방 중간에 하는짓ㅋㅋㅋ #로테이트링스  #RotateRings",
-      "intentTags": [
-        "모션·전환"
-      ],
-      "intent": "모션·전환 · 12초에서 22초",
-      "categories": [
-        "모션그래픽"
-      ],
-      "targetStages": [
-        "Y3",
-        "Y4"
-      ],
-      "status": "ready",
-      "mediaDir": "public/reference/design-drawer/dd-20261207-9",
-      "scenes": [],
-      "picks": [],
-      "createdAt": "2026-12-07T13:37:58.823Z",
-      "analysis": {
-        "principles": [
-          "정면 인물 컷에서 상단 큰 노란 자막과 함께 손에 든 화면 그래픽을 앞으로 들이밀어 2초 만에 시선을 전환한다",
-          "정면 구도에서 위→아래 1인칭 손 시점(POV)으로 앵글을 확 바꿔 10초 안에 지루함을 끊는다",
-          "시점 전환 뒤 다시 정면으로 돌아오며 라면 뚜껑 열기 같은 물리적 행동(보상)으로 다음 컷 박자를 맞춘다"
-        ],
-        "translation3060": "쇼츠·롱폼에서도 설명 화면(입모양·단어 카드)을 앞으로 들이미는 컷과 위에서 내려다보는 손글씨·화면 시점을 교차해 2~3초마다 시선을 환기한다",
-        "discardPoints": [
-          {
-            "ruleId": "L01",
-            "ruleName": "버릴 점",
-            "reason": "분석 제외",
-            "text": "먹방·게임 과장 리액션 및 장난스러운 코믹 톤은 3060 영어 학습 채널과 맞지 않아 제외"
-          }
-        ],
-        "capturePoints": [
-          {
-            "atSec": 14,
-            "windowSec": 1,
-            "reason": "상단 노란 자막과 화면 그래픽 돌출 전환",
-            "frames": [
-              {
-                "t": 13,
-                "path": "public/reference/design-drawer/dd-20261207-9/captures/p01-t13.jpg"
-              },
-              {
-                "t": 14,
-                "path": "public/reference/design-drawer/dd-20261207-9/captures/p01-t14.jpg"
-              },
-              {
-                "t": 15,
-                "path": "public/reference/design-drawer/dd-20261207-9/captures/p01-t15.jpg"
-              }
-            ]
-          },
-          {
-            "atSec": 18,
-            "windowSec": 1,
-            "reason": "1인칭 손·화면 위→아래 시점(POV) 전환",
-            "frames": [
-              {
-                "t": 17,
-                "path": "public/reference/design-drawer/dd-20261207-9/captures/p02-t17.jpg"
-              },
-              {
-                "t": 18,
-                "path": "public/reference/design-drawer/dd-20261207-9/captures/p02-t18.jpg"
-              },
-              {
-                "t": 19,
-                "path": "public/reference/design-drawer/dd-20261207-9/captures/p02-t19.jpg"
-              }
-            ]
-          },
-          {
-            "atSec": 22,
-            "windowSec": 1,
-            "reason": "정면 복귀 및 행동 전환 마무리",
-            "frames": [
-              {
-                "t": 21,
-                "path": "public/reference/design-drawer/dd-20261207-9/captures/p03-t21.jpg"
-              },
-              {
-                "t": 22,
-                "path": "public/reference/design-drawer/dd-20261207-9/captures/p03-t22.jpg"
-              },
-              {
-                "t": 23,
-                "path": "public/reference/design-drawer/dd-20261207-9/captures/p03-t23.jpg"
-              }
-            ]
-          }
-        ],
-        "principleKey": "정면 그래픽 돌출과 1인칭 시점 교차 전환",
-        "analyzedAt": "2026-12-07T14:27:22.465Z",
-        "analyzedBy": "Gemini 4 Neon"
-      },
-      "reinforcements": [],
-      "updatedAt": "2026-12-07T14:27:30.927Z",
-      "duration": 56.29,
-      "capturedAt": "2026-12-07T14:27:30.927Z",
-      "sourceDeleted": true
-    },
-    {
       "id": "dd-20261207-10",
       "inputKind": "video",
       "source": "https://www.youtube.com/watch?v=w4DqFZN8uhw&t=25s",
@@ -425,13 +320,129 @@
         ],
         "principleKey": "구독자 1000명 전 5대 핵심 공식과 3대 지표",
         "analyzedAt": "2026-12-07T14:44:31.291Z",
-        "analyzedBy": "Gemini 4 Neon"
+        "analyzedBy": "Gemini 4 Neon",
+        "fullInsights": [
+          {
+            "timestamp": "00:55",
+            "title": "하나. 롱폼은 10분 이상 알맹이로 채우기",
+            "detail": "쇼츠(1분 이하)와 롱폼 기대가 완전히 분리됨. 좋은 롱폼은 1명이 여러 번 돌려봐 조회수가 쌓임(사례: 41분짜리 32만 뷰). \"이 장면 없으면 내용이 안 통하나?\" 기준으로 자기애 컷·초반 브이로그 제거.",
+            "ourGap": "현재 롱폼이 6~10분대인데, 불필요한 잡담 없이 반복 청취가 일어나는 10분+ 밀도 설계 참고"
+          },
+          {
+            "timestamp": "03:45",
+            "title": "둘. 타겟을 한 명으로 좁히기",
+            "detail": "모두를 위한 채널은 아무도 보지 않음. 연령·성별·취미와 채널 성격(킬링타임 vs 정보성)을 \"누가 보고 무엇을 얻어가는지\" 한 문장으로 못 박아야 노출이 바깥으로 퍼짐.",
+            "ourGap": "우리 3060 타겟은 이미 고정 — 기획 시 한 줄(\"누가 보고 무엇을 얻는지\")만 더 날카롭게 확인"
+          },
+          {
+            "timestamp": "05:14",
+            "title": "셋. 썸네일이 간판, 첫 30초가 문턱 (시간 절반 이상 투입)",
+            "detail": "썸네일·제목을 먼저 만들고, 대본 작업 시간의 절반 이상을 첫 30초에 투입(2시간 중 1시간 반). 인사·잡담 빼고 ① 증거 먼저 깔기 ② 이득과 손실 못 박기.",
+            "ourGap": "첫 30초에 \"지금 안 바꾸면 계속 못 듣는 손실 + 바로 달라지는 소리 증거\"를 썸네일 기대와 1:1 연결"
+          },
+          {
+            "timestamp": "07:37",
+            "title": "넷. 끝이 보이는 과정형 시리즈 만들기",
+            "detail": "구독은 다음 편이 기대될 때 눌림. 5편·10편처럼 끝이 보이는 회차와 결과보다 바뀌어 가는 과정을 보여 주어야 다음 편을 기다림(사례: 창업 다마고치).",
+            "ourGap": "단발 롱폼 위주에서 \"왕초보 귀 뚫기 5편/10편\" 같은 끝이 보이는 과정형 시리즈 실험 여지"
+          },
+          {
+            "timestamp": "09:14",
+            "title": "다섯. 조회수 대신 통제 가능한 3대 숫자 + 유튜브 새 기능 예외",
+            "detail": "클릭률·30초 유지율·시청 지속 3가지만 10편쯤 기록하면 내 병목이 클릭인지 초반 이탈인지 하나로 좁혀짐. 태그·업로드 시간 집착은 금물이지만, 유튜브 새 기능은 초반 밀어 주기가 있으므로 바로 챙겨 씀.",
+            "ourGap": "유튜브 신기능(A/B 테스트 등) 출시 직후 적극 활용 원칙과 정산 3대 지표 집중 재확인"
+          },
+          {
+            "timestamp": "11:19",
+            "title": "보너스 1. 매일 업로드 금지 (소재 100개 비축 원칙)",
+            "detail": "주당 시간을 7개로 쪼개면 전부 부실해짐. 한 달 1편이라도 터지는 편이 낫고, 자주 올리려면 시작 전 소재 100개를 쌓아 둔 뒤 시작.",
+            "ourGap": "주 2회 공개 시 1편당 훅·첫 30초 완성도를 떨어뜨리지 않기"
+          },
+          {
+            "timestamp": "12:15",
+            "title": "보너스 2. 초반 5편은 고칠 재료를 만드는 연습",
+            "detail": "강의만 100개 들어도 올리지 않으면 고칠 숫자가 없음. 직접 올려야 데이터가 나옴.",
+            "ourGap": "완성 강박으로 발행을 미루지 말고 공개 후 7일 실측으로 고치는 현재 루프 유지"
+          },
+          {
+            "timestamp": "12:48",
+            "title": "보너스 3. 구독자 1,000명은 끝이 아니라 출발선",
+            "detail": "2,000명 채널도 조회수 수익 18,000원 수준이므로 1,000명 달성 자체보다 3대 지표 개선이 본질.",
+            "ourGap": "초기 채널 구간에서 구독자 수 일희일비 대신 클릭률·30초 유지율 개선에만 집중"
+          }
+        ]
       },
       "reinforcements": [],
-      "updatedAt": "2026-12-07T14:44:42.010Z",
+      "updatedAt": "2026-12-07T15:45:46.901Z",
       "duration": 811.01,
       "capturedAt": "2026-12-07T14:44:42.010Z",
       "sourceDeleted": true
+    },
+    {
+      "id": "dd-20261208-1",
+      "inputKind": "video",
+      "source": "https://pin.it/ISc736NQF",
+      "title": "https://pin.it/ISc736NQF",
+      "intentTags": [],
+      "intent": "대부분의 사람들은 AI 비디오 제작이 클립 생성부터 시작된다고 생각합니다. 하지만 그렇지 않습니다. AI 시대에는 사전 제작이 그 어느 때보다 중요해졌습니다. 최종 비디오의 품질은 모델뿐만 아니라 첫 프레임을 생성하기 전에 프로젝트를 얼마나 잘 계획했는지에 달려 있습니다. VFXaddART의 워크플로는 다음과 같습니다. • 크리에이티브 브리프 및 프로젝트 목표 • 조사 및 시각적 참고 자료 • 스크립트 및 스토리보드 • 캐릭터, 환경 및 키프레임 디자인 • 스타일 검증(시각적 효과 포함)",
+      "categories": [
+        "화면 구성"
+      ],
+      "targetStages": [
+        "Y2",
+        "Y3",
+        "Y4"
+      ],
+      "status": "queued",
+      "mediaDir": "public/reference/design-drawer/dd-20261208-1",
+      "scenes": [],
+      "picks": [],
+      "createdAt": "2026-12-07T15:27:45.131Z"
+    },
+    {
+      "id": "dd-20261208-2",
+      "inputKind": "image",
+      "source": "https://pin.it/UehDXNYcq",
+      "title": "https://pin.it/UehDXNYcq",
+      "intentTags": [],
+      "intent": "정면, 측면, 후면 턴어라운드, 세 가지 표정, 세 가지 역동적인 포즈, 재질 설명 등을 포함하는 체계적인 애니메이션 시트 레이아웃입니다.",
+      "categories": [
+        "화면 구성",
+        "모션그래픽",
+        "이미지"
+      ],
+      "targetStages": [
+        "Y3",
+        "Y4"
+      ],
+      "status": "queued",
+      "mediaDir": "public/reference/design-drawer/dd-20261208-2",
+      "imageFetchFailed": true,
+      "scenes": [],
+      "picks": [],
+      "createdAt": "2026-12-07T15:30:13.632Z"
+    },
+    {
+      "id": "dd-20261208-3",
+      "inputKind": "image",
+      "source": "https://pin.it/415qsWowq",
+      "title": "https://pin.it/415qsWowq",
+      "intentTags": [],
+      "intent": "달리인, 오빗, 트래킹 샷, 크레인 움직임, 줌 등 AI 비디오 프롬프트에서 설명할 수 있는 10가지 영화적 카메라 움직임을 배워보세요. 다음 AI 비디오 프로젝트를 위해 이 시각적 참고 자료를 저장해 두세요.",
+      "categories": [
+        "모션그래픽",
+        "이미지"
+      ],
+      "targetStages": [
+        "Y3",
+        "Y4"
+      ],
+      "status": "queued",
+      "mediaDir": "public/reference/design-drawer/dd-20261208-3",
+      "imageFetchFailed": true,
+      "scenes": [],
+      "picks": [],
+      "createdAt": "2026-12-07T15:36:45.386Z"
     }
   ],
   "customIntents": [

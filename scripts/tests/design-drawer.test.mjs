@@ -9,9 +9,9 @@ import {fileURLToPath} from 'node:url';
 import {
   DRAWER_CATALOG_REL, DRAWER_MEDIA_REL, DRAWER_POLICY_REL,
   KNOWLEDGE_INPUT_KINDS, KNOWLEDGE_INTENT_LINE1, KNOWLEDGE_INTENT_LINE2, KNOWLEDGE_QUEUE_BATCH_SIZE, KNOWLEDGE_SOURCE_INDEX, KNOWLEDGE_STAGES,
-  addCustomIntent, addPick, appendLearningNote, applyKnowledgeAnalysis, buildBlogDrawerOutcomes, buildCaptureTimestamps, buildCardComboSynergies, buildDrawerOutcomeStats, buildKnowledgeSourceIndex, checkMotionRange, classifyIntentCategories, cleanupDownloadedVideo, collectUsedDrawerIds, computeDrawerDeleteLock, deleteDrawerItem,
-  detectInputKind, evaluateCumulativeCardVerdict, extractCapturePointFrames, extractHtmlTitleAndText, extractSheetDrawerRefs, filterDrawerItems, findSimilarPrincipleCard, grabOriginalFrameArgs, hasLoginArgs, inferTargetStages, isUrl, isolateSafetyConflicts, loadDrawer, mapIntentTagsToCategories, mergeLearningNote, nextDrawerId, normalizeDrawerItem, normalizeDrawerUrl,
-  parseSceneCsv, parseShowinfoTimes, pickQueuedBatch, picksWaitingPrompt, prepareKnowledgeAnalysisBatch, queueKnowledgeItem, removeCustomIntent, renderDrawerCatalog, renderList, renderSelectedKnowledgePrompt, renderShow, saveDrawer,
+  addCustomIntent, addPick, appendLearningNote, applyKnowledgeAnalysis, buildBlogDrawerOutcomes, buildCaptureTimestamps, buildCardComboSynergies, buildDrawerOutcomeStats, buildKnowledgeSourceIndex, buildRangeCaptureTimestamps, checkMotionRange, classifyIntentCategories, cleanupDownloadedVideo, collectUsedDrawerIds, computeDrawerDeleteLock, deleteDrawerItem,
+  detectInputKind, evaluateCumulativeCardVerdict, extractCapturePointFrames, extractHtmlTitleAndText, extractSheetDrawerRefs, filterDrawerItems, findSimilarPrincipleCard, formatSelectedCardFullInsights, grabOriginalFrameArgs, hasLoginArgs, inferTargetStages, isInsightDrawerItem, isUrl, isolateSafetyConflicts, loadDrawer, mapIntentTagsToCategories, mergeLearningNote, nextDrawerId, normalizeDrawerItem, normalizeDrawerUrl,
+  parseCaptureRangeFromText, parseSceneCsv, parseShowinfoTimes, pickQueuedBatch, picksWaitingPrompt, prepareKnowledgeAnalysisBatch, queueKnowledgeItem, removeCustomIntent, renderDrawerCatalog, renderList, renderSelectedKnowledgePrompt, renderShow, saveDrawer,
   sceneBrowseTimes, sceneFrameTime, scenesFromCutTimes, selectKnowledgeCards, setDrawerItemHidden, setItemTags, setPickPrompt, syncBlogDrawerOutcomes, syncDrawerOutcomes, toCommonRelativeMediaPath,
   validateKnowledgeAnalysis, validateKnowledgeSelection, verifyDrawerSafety, ytDlpArgs,
   cardPerformanceTier, collectRecentUsedDrawerIds,
@@ -959,6 +959,119 @@ test('지식서랍 삭제·숨김·자동잠금·성적연동(2026-12-07): 미�
     assert.equal(delLow.wasUsed, true);
     assert.equal(loadDrawer(dir).deletedLog.length, 1);
     assert.match(loadDrawer(dir).deletedLog[0].reason, /숨겼던 자료/);
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
+});
+
+test('지식서랍 구간 정확 캡처: 12초~22초 파싱·시작끝 포함·구간 밖 0장·잔여 파일 정리', async () => {
+  assert.deepEqual(parseCaptureRangeFromText('모션·전환 · 12초에서 22초'), {fromSec: 12, toSec: 22});
+  assert.deepEqual(parseCaptureRangeFromText('0:12~0:22 구간'), {fromSec: 12, toSec: 22});
+  assert.deepEqual(parseCaptureRangeFromText('1분 5초~1분 15초'), {fromSec: 65, toSec: 75});
+  assert.equal(parseCaptureRangeFromText('유튜브 운영 강의'), null);
+
+  assert.deepEqual(buildRangeCaptureTimestamps(12, 22, 56), [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]);
+  const longRange = buildRangeCaptureTimestamps(0, 100, 120);
+  assert.equal(longRange.length, 12);
+  assert.equal(longRange[0], 0);
+  assert.equal(longRange[longRange.length - 1], 100);
+
+  const dir = mkdtempSync(join(tmpdir(), 'drawer-range-'));
+  try {
+    const it = await queueKnowledgeItem(dir, {
+      inputKind: 'video',
+      source: 'https://www.youtube.com/shorts/range123',
+      title: '구간 캡처 시험',
+      intentTags: ['모션·전환'],
+      intent: '모션·전환 · 12초에서 22초',
+    });
+    applyKnowledgeAnalysis(dir, it.id, {
+      principles: ['시점 전환을 1초 단위로 끊는다', '손 시점을 정면과 교차한다', '자막 위치를 상단으로 고정한다'],
+      translation3060: '3060 쇼츠에서 2초마다 화면 각도를 바꾼다',
+      principleKey: '구간 전환 시험 키',
+      capturePoints: [{atSec: 14, windowSec: 1, reason: '초기 시점'}],
+    });
+    const oldCapDir = join(dir, DRAWER_MEDIA_REL, it.id, 'captures');
+    mkdirSync(oldCapDir, {recursive: true});
+    writeFileSync(join(oldCapDir, 'p03-t23.jpg'), 'stale-23');
+
+    const cap = await extractCapturePointFrames(dir, it.id, {
+      runImpl: async (cmd, args) => {
+        if (cmd === 'yt-dlp') {
+          const outOpt = args[args.indexOf('-o') + 1];
+          writeFileSync(join(dirname(outOpt), 'source.mp4'), 'fake');
+          return {code: 0, stdout: '', stderr: ''};
+        }
+        if (cmd === 'ffprobe') return {code: 0, stdout: '56.29\n', stderr: ''};
+        if (cmd === 'ffmpeg') {
+          writeFileSync(args[args.length - 1], 'jpg');
+          return {code: 0, stdout: '', stderr: ''};
+        }
+        return {code: 1, stdout: '', stderr: ''};
+      },
+    });
+    assert.equal(cap.totalFrames, 11);
+    const frameSecs = cap.item.analysis.capturePoints[0].frames.map((f) => f.t);
+    assert.deepEqual(frameSecs, [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]);
+    assert.equal(existsSync(join(oldCapDir, 'p03-t23.jpg')), false);
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
+});
+
+test('지식서랍 강의·노하우 2층 인사이트: 대상 구분·fullInsights 보존·채택 카드만 2층 자동 투입', async () => {
+  assert.equal(isInsightDrawerItem({intent: '유튜브 운영 강의', categories: ['유튜브 운영 강의']}), true);
+  assert.equal(isInsightDrawerItem({intent: '블로그 노하우', categories: ['블로그 노하우']}), true);
+  assert.equal(isInsightDrawerItem({intent: '모션·전환', categories: ['모션그래픽']}), false);
+  assert.equal(isInsightDrawerItem({intent: '스토리보드 참고 이미지', categories: ['화면 구성']}), false);
+
+  const dir = mkdtempSync(join(tmpdir(), 'drawer-2tier-'));
+  try {
+    const lec = await queueKnowledgeItem(dir, {
+      inputKind: 'video',
+      source: 'https://www.youtube.com/watch?v=lec123',
+      title: '유튜브 운영 5가지 공식',
+      intent: '유튜브 운영 강의',
+    });
+    applyKnowledgeAnalysis(dir, lec.id, {
+      principles: ['10분 이상 알맹이로 채운다', '첫 30초에 증거를 먼저 깐다', '3대 숫자만 추적한다'],
+      translation3060: '3060 롱폼 첫 30초에 변화 증거를 먼저 둔다',
+      principleKey: '강의 2층 시험 키',
+      fullInsights: [
+        {timestamp: '00:55', title: '10분+ 롱폼', detail: '불필요한 컷 제거', ourGap: '반복 청취 밀도 보강'},
+        {timestamp: '11:19', title: '보너스 1', detail: '매일 업로드 금지', ourGap: '주 2회 완성도 유지'},
+      ],
+    });
+    const vis = await queueKnowledgeItem(dir, {
+      inputKind: 'video',
+      source: 'https://www.youtube.com/shorts/vis123',
+      title: '자막 모션 참고',
+      intentTags: ['모션·전환'],
+    });
+    applyKnowledgeAnalysis(dir, vis.id, {
+      principles: ['상단 노란 자막을 2초 유지한다', '1인칭 손 시점으로 바꾼다', '리액션 컷을 짧게 끊는다'],
+      translation3060: '설명 화면과 손글씨 시점을 교차한다',
+      principleKey: '시각 1층 시험 키',
+      capturePoints: [{atSec: 4, windowSec: 1, reason: '시점 전환'}],
+      fullInsights: [{timestamp: '00:04', title: '무시될 항목', detail: '시각 자료는 2층 미출력'}],
+    });
+
+    const loaded = loadDrawer(dir);
+    const lecLoaded = loaded.items.find((x) => x.id === lec.id);
+    const visLoaded = loaded.items.find((x) => x.id === vis.id);
+    assert.equal(lecLoaded.analysis.fullInsights.length, 2);
+    assert.equal(formatSelectedCardFullInsights(lecLoaded).length, 2);
+    assert.equal(formatSelectedCardFullInsights(visLoaded).length, 0);
+
+    const promptText = renderSelectedKnowledgePrompt({
+      selected: [
+        {item: lecLoaded, tier: 'new'},
+        {item: visLoaded, tier: 'new'},
+      ],
+    }, {stage: 'Y2'});
+    assert.match(promptText, /2층 전체 인사이트 2개 — 채택 카드 전용/);
+    assert.match(promptText, /\[11:19\] 보너스 1/);
+    assert.doesNotMatch(promptText, /무시될 항목/);
   } finally {
     rmSync(dir, {recursive: true, force: true});
   }

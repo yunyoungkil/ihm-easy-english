@@ -261,6 +261,34 @@ export function isolateSafetyConflicts(rawAnalysis = {}) {
 }
 
 const VISUAL_INTENT_TAGS = new Set(['색·배색', '자막·타이포', '모션·전환', '편집 호흡', '썸네일·후킹']);
+export const KNOWLEDGE_RANGE_MAX_FRAMES = 12;
+export const INSIGHT_KEYWORDS_RE = /(강의|노하우|운영|방법|전략|공식|가이드)/;
+
+/** 강의·노하우·운영·방법 등 전체 인사이트(2층) 추출 대상인지 판별한다(시각 자료는 1층만 유지). */
+export function isInsightDrawerItem(item = {}) {
+  const texts = [
+    ...(Array.isArray(item?.intentTags) ? item.intentTags : []),
+    ...(Array.isArray(item?.categories) ? item.categories : []),
+    item?.intent,
+    item?.title,
+  ].map((v) => String(v || '').trim()).filter(Boolean);
+  return texts.some((t) => INSIGHT_KEYWORDS_RE.test(t));
+}
+
+function normalizeFullInsights(rawList) {
+  if (!Array.isArray(rawList)) return [];
+  return rawList
+    .map((entry) => {
+      if (!entry || typeof entry !== 'object') return null;
+      const timestamp = String(entry.timestamp || entry.time || '').trim();
+      const title = String(entry.title || entry.topic || '').trim();
+      const detail = String(entry.detail || entry.summary || entry.text || '').trim();
+      const ourGap = String(entry.ourGap || entry.gap || '').trim();
+      if (!title && !detail) return null;
+      return {timestamp, title, detail, ...(ourGap ? {ourGap} : {})};
+    })
+    .filter(Boolean);
+}
 
 /** 2-1 분석 형식(원리 3줄·3060 번역 1줄·안전선 통과·시점 0~3곳)을 검증하고 정규화한다. */
 export function validateKnowledgeAnalysis(rawAnalysis = {}, {
@@ -301,7 +329,15 @@ export function validateKnowledgeAnalysis(rawAnalysis = {}, {
     const windowSec = Number.isFinite(Number(pt?.windowSec)) && Number(pt.windowSec) >= 0
       ? round2(pt.windowSec)
       : KNOWLEDGE_CAPTURE_WINDOW_SEC;
-    return {atSec: round2(atSec), windowSec, reason};
+    const isRange = pt?.mode === 'range' || (Number.isFinite(Number(pt?.fromSec)) && Number.isFinite(Number(pt?.toSec)));
+    const prevFrames = Array.isArray(pt?.frames) ? pt.frames : null;
+    return {
+      ...(isRange ? {mode: 'range', fromSec: round2(Number(pt.fromSec)), toSec: round2(Number(pt.toSec))} : {}),
+      atSec: round2(atSec),
+      windowSec,
+      reason,
+      ...(prevFrames ? {frames: prevFrames} : {}),
+    };
   });
 
   const isVisualVideo = inputKind === 'video' && (
@@ -314,12 +350,20 @@ export function validateKnowledgeAnalysis(rawAnalysis = {}, {
   }
 
   const principleKey = normalizePrincipleKey(rawAnalysis?.principleKey || safePrinciples[0]);
+  const fullInsights = normalizeFullInsights(rawAnalysis?.fullInsights);
+  const rawRange = rawAnalysis?.captureRange;
+  const captureRange = rawRange && Number.isFinite(Number(rawRange.fromSec)) && Number.isFinite(Number(rawRange.toSec)) && Number(rawRange.toSec) > Number(rawRange.fromSec)
+    ? {fromSec: round2(Number(rawRange.fromSec)), toSec: round2(Number(rawRange.toSec))}
+    : null;
+
   return {
     principles: safePrinciples,
     translation3060,
     discardPoints,
     capturePoints,
     principleKey,
+    ...(captureRange ? {captureRange} : {}),
+    ...(fullInsights.length ? {fullInsights} : {}),
     ...(noCaptureReason ? {noCaptureReason} : {}),
     analyzedAt: now.toISOString(),
     analyzedBy,
@@ -333,9 +377,10 @@ export function prepareKnowledgeAnalysisBatch(projectDir, {limit = KNOWLEDGE_QUE
   const prompt = [
     '아래 지식서랍 대기 자료를 3060 국내파 눈높이로 분석해 항목마다 JSON으로 정리한다(유료 호출·웹 봇 클릭 없음).',
     '필수 형식: { "principles": ["원리1", "원리2", "원리3"], "translation3060": "우리 채널 적용 번역 1줄", "discardPoints": ["안전선 충돌·버릴 점"], "capturePoints": [{"atSec": 12.5, "windowSec": 1, "reason": "시각 예시 필요한 이유"}], "principleKey": "핵심 원리 요약 1줄" }',
+    '강의·노하우·운영·방법 등 인사이트형 자료는 자막·본문을 처음부터 끝까지 빠짐없이 읽고 "fullInsights": [{"timestamp": "00:55", "title": "핵심 제목", "detail": "기준과 사례", "ourGap": "우리 채널에 새로 챙길 포인트"}]를 개수 제한 없이 함께 남긴다.',
     '주의: 23개 고정 안전선(학술 전문용어·경험 날조·저작권 복제·과장 숫자 등)에 걸리는 기법은 discardPoints로 격리한다.',
     '',
-    ...picked.batch.map((it, idx) => `${idx + 1}. [${it.id}] (${it.inputKind} · ${it.targetStages.join('/')}) ${it.title || it.source}\n   의도: ${it.intent || '-'}\n   출처: ${it.source}`),
+    ...picked.batch.map((it, idx) => `${idx + 1}. [${it.id}] (${it.inputKind}${isInsightDrawerItem(it) ? ' · 인사이트형(2층)' : ''} · ${it.targetStages.join('/')}) ${it.title || it.source}\n   의도: ${it.intent || '-'}\n   출처: ${it.source}`),
   ].join('\n');
   return {...picked, prompt};
 }
@@ -1402,10 +1447,65 @@ export function renderShow(item) {
   return out.join('\n');
 }
 
-/** 지정 시점(atSec ± windowSec)에서 중복 없이 뽑을 초 목록을 만든다. */
-export function buildCaptureTimestamps(capturePoints = [], duration = Infinity) {
+function parseTimeTokenToSec(token = '') {
+  const s = String(token || '').trim();
+  if (!s) return NaN;
+  const minSec = s.match(/^(\d+)\s*분\s*(\d+(?:\.\d+)?)\s*초?$/);
+  if (minSec) return Number(minSec[1]) * 60 + Number(minSec[2]);
+  const colon = s.match(/^(\d+):(\d{1,2}(?:\.\d+)?)$/);
+  if (colon) return Number(colon[1]) * 60 + Number(colon[2]);
+  const secOnly = s.match(/^(\d+(?:\.\d+)?)\s*초?$/);
+  if (secOnly) return Number(secOnly[1]);
+  return NaN;
+}
+
+/** 메모/의도 문자열에서 지정 구간('12초에서 22초', '0:12~0:22', '1분 5초~1분 15초' 등)을 뽑는다. */
+export function parseCaptureRangeFromText(text = '') {
+  const raw = String(text || '').trim();
+  if (!raw) return null;
+  const part = '(?:\\d+\\s*분\\s*\\d+(?:\\.\\d+)?\\s*초?|\\d+:\\d{1,2}(?:\\.\\d+)?|\\d+(?:\\.\\d+)?\\s*초?)';
+  const re = new RegExp(`(${part})\\s*(?:에서|부터|~|-|–|—)\\s*(${part})(?:\\s*까지)?`);
+  const m = raw.match(re);
+  if (!m) return null;
+  const fromSec = round2(parseTimeTokenToSec(m[1]));
+  const toSec = round2(parseTimeTokenToSec(m[2]));
+  if (!Number.isFinite(fromSec) || !Number.isFinite(toSec) || fromSec < 0 || toSec <= fromSec) return null;
+  return {fromSec, toSec};
+}
+
+/** 지정 구간(fromSec~toSec)에서 시작·끝을 반드시 포함하고 구간 밖을 절대 넘지 않는 초 목록을 만든다. */
+export function buildRangeCaptureTimestamps(fromSec, toSec, duration = Infinity, {maxFrames = KNOWLEDGE_RANGE_MAX_FRAMES} = {}) {
   const maxT = Number.isFinite(duration) && duration > 0 ? round2(Math.max(0, duration - 0.05)) : Infinity;
+  const start = round2(Math.max(0, Math.min(maxT, Number(fromSec))));
+  const end = round2(Math.max(start, Math.min(maxT, Number(toSec))));
+  if (!Number.isFinite(start) || !Number.isFinite(end)) return [];
+  if (end <= start) return [start];
+  const cap = Math.max(2, Number(maxFrames) || KNOWLEDGE_RANGE_MAX_FRAMES);
+  const span = round2(end - start);
+  const times = [];
+  if (span <= cap - 1 && Number.isInteger(start) && Number.isInteger(end)) {
+    for (let t = start; t <= end; t += 1) times.push(t);
+  } else {
+    for (let i = 0; i < cap; i += 1) {
+      times.push(round2(start + (span * i) / (cap - 1)));
+    }
+  }
+  return [...new Set(times.map((t) => round2(Math.min(end, Math.max(start, t)))))].sort((a, b) => a - b);
+}
+
+/** 지정 시점(atSec ± windowSec) 또는 지정 구간(fromSec~toSec)에서 중복 없이 뽑을 초 목록을 만든다. */
+export function buildCaptureTimestamps(capturePoints = [], duration = Infinity, {range = null} = {}) {
+  const maxT = Number.isFinite(duration) && duration > 0 ? round2(Math.max(0, duration - 0.05)) : Infinity;
+  if (range && Number.isFinite(Number(range.fromSec)) && Number.isFinite(Number(range.toSec)) && Number(range.toSec) > Number(range.fromSec)) {
+    const pt = Array.isArray(capturePoints) && capturePoints[0]
+      ? capturePoints[0]
+      : {mode: 'range', fromSec: round2(range.fromSec), toSec: round2(range.toSec), atSec: round2(range.fromSec), windowSec: 0, reason: `${round2(range.fromSec)}~${round2(range.toSec)}초 지정 구간`};
+    return [{index: 1, point: pt, times: buildRangeCaptureTimestamps(range.fromSec, range.toSec, duration)}];
+  }
   return (Array.isArray(capturePoints) ? capturePoints : []).map((pt, i) => {
+    if (pt?.mode === 'range' || (Number.isFinite(Number(pt?.fromSec)) && Number.isFinite(Number(pt?.toSec)) && Number(pt.toSec) > Number(pt.fromSec))) {
+      return {index: i + 1, point: pt, times: buildRangeCaptureTimestamps(pt.fromSec, pt.toSec, duration)};
+    }
     const at = round2(Number(pt.atSec));
     const w = Number.isFinite(Number(pt.windowSec)) && Number(pt.windowSec) >= 0
       ? Number(pt.windowSec)
@@ -1429,8 +1529,9 @@ export async function extractCapturePointFrames(projectDir, itemId, {runImpl = r
   const drawer = loadDrawer(projectDir);
   const item = drawer.items.find((it) => it.id === itemId);
   if (!item) throw new Error(`서랍에 ${itemId}가 없습니다.`);
-  const capturePoints = item.analysis?.capturePoints;
-  if (!Array.isArray(capturePoints) || capturePoints.length === 0) {
+  const detectedRange = item.analysis?.captureRange || parseCaptureRangeFromText(item.intent);
+  let capturePoints = item.analysis?.capturePoints;
+  if (!detectedRange && (!Array.isArray(capturePoints) || capturePoints.length === 0)) {
     throw new Error(`${itemId}: 지정된 캡처 시점(analysis.capturePoints)이 없습니다.`);
   }
   const fromUrl = item.sourceKind === 'url' || isUrl(item.source);
@@ -1461,7 +1562,24 @@ export async function extractCapturePointFrames(projectDir, itemId, {runImpl = r
     const mediaRel = toCommonRelativeMediaPath(item.mediaDir || `${DRAWER_MEDIA_REL}/${item.id}`, projectDir);
     const capDirAbs = join(projectDir, mediaRel, 'captures');
     mkdirSync(capDirAbs, {recursive: true});
-    const plan = buildCaptureTimestamps(capturePoints, Number.isFinite(duration) && duration > 0 ? duration : Infinity);
+    if (detectedRange) {
+      for (const oldFile of readdirSync(capDirAbs)) {
+        if (/^p\d+-t[\d_]+\.jpg$/i.test(oldFile)) rmSync(join(capDirAbs, oldFile), {force: true});
+      }
+      if (!item.analysis || typeof item.analysis !== 'object') item.analysis = {};
+      item.analysis.captureRange = {fromSec: detectedRange.fromSec, toSec: detectedRange.toSec};
+      capturePoints = [{
+        mode: 'range',
+        fromSec: detectedRange.fromSec,
+        toSec: detectedRange.toSec,
+        atSec: detectedRange.fromSec,
+        windowSec: 0,
+        reason: `${detectedRange.fromSec}~${detectedRange.toSec}초 지정 구간`,
+        frames: [],
+      }];
+      item.analysis.capturePoints = capturePoints;
+    }
+    const plan = buildCaptureTimestamps(capturePoints, Number.isFinite(duration) && duration > 0 ? duration : Infinity, {range: detectedRange});
     let totalFrames = 0;
     for (const {index, point, times} of plan) {
       point.frames = [];
@@ -2056,7 +2174,20 @@ export function validateKnowledgeSelection(drawer, {stage = '', refs = [], noneR
   return {ok: problems.length === 0, problems};
 }
 
-/** 선별 결과를 기획·블로그 작성 프롬프트에 넣기 좋은 짧은 텍스트로 만든다. */
+/** 채택된 인사이트형 카드에 한해 2층 전체 인사이트 줄 목록을 만든다(시각 카드는 빈 배열). */
+export function formatSelectedCardFullInsights(item = {}) {
+  if (!isInsightDrawerItem(item)) return [];
+  const full = Array.isArray(item?.analysis?.fullInsights) ? item.analysis.fullInsights : [];
+  if (!full.length) return [];
+  return full.map((ins) => {
+    const ts = ins.timestamp ? `[${ins.timestamp}] ` : '';
+    const head = ins.title ? `${ins.title} — ` : '';
+    const gap = ins.ourGap ? ` (우리 새 포인트: ${ins.ourGap})` : '';
+    return `  · ${ts}${head}${ins.detail}${gap}`;
+  });
+}
+
+/** 선별 결과를 기획·블로그 작성 프롬프트에 넣기 좋은 짧은 텍스트로 만든다(채택된 인사이트형은 2층 전체 투입). */
 export function renderSelectedKnowledgePrompt(selection, {stage = '', title = '지식서랍 참고 카드 (자동 선별 · 4기준)'} = {}) {
   const lines = [`## ${title}${stage ? ` [${stage}]` : ''}`];
   const sel = selection?.selected || [];
@@ -2074,6 +2205,11 @@ export function renderSelectedKnowledgePrompt(selection, {stage = '', title = '�
     lines.push(`  · 적용 원리: ${takeText}`);
     if (discardText) lines.push(`  · 버릴 점(안전선): ${discardText}`);
     if (thumb) lines.push(`  · 참고 그림: ${thumb}`);
+    const fullLines = formatSelectedCardFullInsights(item);
+    if (fullLines.length) {
+      lines.push(`  · [2층 전체 인사이트 ${fullLines.length}개 — 채택 카드 전용]`);
+      lines.push(...fullLines);
+    }
   }
   return lines.join('\n');
 }

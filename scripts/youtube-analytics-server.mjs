@@ -3730,10 +3730,40 @@ function renderKnowledgeDrawerCardHtml() {
             (an.principles || []).map((p, idx) => '<div>' + (idx + 1) + '. ' + esc(p) + '</div>').join('') +
             (an.translation3060 ? '<div style="color:#86efac"><b>3060 적용 번역:</b> ' + esc(an.translation3060) + '</div>' : '') +
             ((an.discardPoints || []).length ? '<div style="color:#fca5a5"><b>버릴 점(안전선 격리):</b> ' + esc(an.discardPoints.map((d) => (d.ruleId ? '[' + d.ruleId + '] ' : '') + (d.text || d.reason || '')).join(' / ')) + '</div>' : '') +
-            ((an.capturePoints || []).length ? '<div style="color:#fcd34d"><b>캡처 시점:</b> ' + esc(an.capturePoints.map((pt) => pt.atSec + '초(±' + (pt.windowSec ?? 1) + 's · ' + pt.reason + (Array.isArray(pt.frames) && pt.frames.length ? ' · 그림 ' + pt.frames.length + '장' : '') + ')').join(' · ')) + '</div>' : '') +
+            ((an.capturePoints || []).length ? '<div style="color:#fcd34d"><b>캡처 시점:</b> ' + esc(an.capturePoints.map((pt) => (pt.mode === 'range' && pt.fromSec !== undefined ? pt.fromSec + '~' + pt.toSec + '초 지정 구간' : pt.atSec + '초(±' + (pt.windowSec ?? 1) + 's · ' + pt.reason + ')') + (Array.isArray(pt.frames) && pt.frames.length ? ' · 그림 ' + pt.frames.length + '장' : '')).join(' · ')) + '</div>' : '') +
             (reinf.length ? '<div style="color:#c4b5fd"><b>추가 사례(' + reinf.length + '건):</b> ' + esc(reinf.map((r) => (r.title || r.fromId) + (r.extraNote ? ' — ' + r.extraNote : '')).join(' / ')) + '</div>' : '') +
             (notes.length ? '<div style="color:#a7f3d0"><b>실전 학습 메모(' + notes.length + '줄):</b> ' + esc(notes.map((n) => (n.episode ? '[' + n.episode + '] ' : '') + n.note).join(' / ')) + '</div>' : '') +
             (blogStats.length ? '<div style="color:#bae6fd"><b>블로그 30일 실측:</b> ' + esc(blogStats.map(([bk, bo]) => bk + ' 30일+ ' + bo.maturePosts + '편(대기 ' + bo.pendingPosts + '편 · 노출 ' + (bo.impressions ?? '-') + ' · 클릭 ' + (bo.clicks ?? '-') + ')').join(' / ')) + '</div>' : '') +
+          '</div>' +
+        '</details>' : '';
+        const fullInsList = an && Array.isArray(an.fullInsights) ? an.fullInsights : [];
+        const tsJumpUrl = (tsText) => {
+          if (!safeHttpSource || !tsText) return '';
+          const lo = safeHttpSource.toLowerCase();
+          if (lo.indexOf('youtube.com') < 0 && lo.indexOf('youtu.be') < 0) return '';
+          const firstPart = String(tsText).split('~')[0].trim();
+          const parts = firstPart.split(':');
+          if (parts.length < 2) return '';
+          const sec = (Number(parts[0]) || 0) * 60 + (Number(parts[1]) || 0);
+          if (!sec || sec < 0) return '';
+          const base = safeHttpSource.replace(/([?&])t=\d+s?/g, '').replace(/[?&]$/, '');
+          return base + (base.indexOf('?') >= 0 ? '&' : '?') + 't=' + sec + 's';
+        };
+        const fullInsHtml = fullInsList.length ? '<details class="drawer-full-insights" style="margin-top:5px;font-size:11px;color:#e2e8f0">' +
+          '<summary style="cursor:pointer;color:#fde68a;font-weight:700">📚 전체 인사이트 ' + fullInsList.length + '개 펼치기</summary>' +
+          '<div style="margin-top:5px;padding:6px 8px;border-radius:6px;background:rgba(15,23,42,0.75);display:flex;flex-direction:column;gap:6px">' +
+            fullInsList.map((ins, idx) => {
+              const jump = tsJumpUrl(ins.timestamp);
+              const tsBadge = ins.timestamp
+                ? (jump ? '<a href="' + esc(jump) + '" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;text-decoration:none;font-weight:700">[' + esc(ins.timestamp) + ' ↗]</a> ' : '<span style="color:#7dd3fc;font-weight:700">[' + esc(ins.timestamp) + ']</span> ')
+                : '';
+              const gapHtml = ins.ourGap ? '<div style="color:#86efac;margin-top:2px"><b>우리 새 포인트:</b> ' + esc(ins.ourGap) + '</div>' : '';
+              return '<div style="border-left:2px solid rgba(253,230,138,0.45);padding-left:7px">' +
+                '<div>' + tsBadge + '<b>' + (idx + 1) + '. ' + esc(ins.title || '') + '</b></div>' +
+                (ins.detail ? '<div style="color:#cbd5e1;margin-top:1px">' + esc(ins.detail) + '</div>' : '') +
+                gapHtml +
+              '</div>';
+            }).join('') +
           '</div>' +
         '</details>' : '';
         return '<div class="drawer-item-card">' +
@@ -3756,6 +3786,7 @@ function renderKnowledgeDrawerCardHtml() {
           imagePreviewHtml +
           framesStripHtml +
           anDetails +
+          fullInsHtml +
           actionBtnsHtml +
           (thumb ? '<div class="drawer-item-path">그림 경로: ' + esc(thumb) + '</div>' : '') +
         '</div>';

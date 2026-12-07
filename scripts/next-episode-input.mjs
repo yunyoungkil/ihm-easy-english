@@ -29,6 +29,7 @@ import {
   DRAWER_CATALOG_REL,
   buildDrawerOutcomeStats,
   collectRecentUsedDrawerIds,
+  formatSelectedCardFullInsights,
   loadDrawer,
   selectKnowledgeCards,
 } from './design-drawer.mjs';
@@ -1741,6 +1742,10 @@ export function renderDesignDrawerSection(drawer, episodeLedger, {sheets = [], s
       const tierLabel = tier === 'good' ? '잘 맞음' : '새 카드';
       const principle = selItem.analysis?.translation3060 || (selItem.analysis?.principles || [])[0] || selItem.tags?.take || selItem.intent || '-';
       out.push(`- **${selItem.id}** (${tierLabel} · ${(selItem.categories || []).join(', ')}) ${selItem.title || selItem.source} — ${principle}`);
+      const fullLines = formatSelectedCardFullInsights(selItem);
+      if (fullLines.length) {
+        out.push(`  - [2층 전체 인사이트 ${fullLines.length}개]`, ...fullLines);
+      }
     }
   } else {
     out.push(`- 해당 없음 (${selection.noneReason}) — 억지 적용 금지.`);

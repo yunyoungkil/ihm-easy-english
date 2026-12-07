@@ -138,4 +138,7 @@ test('지식서랍 1-1: 전용 탭(tab-knowledge-drawer)으로 분리하고 입�
   assert.ok(cardFn.includes('value="\' + esc(gDrawerSourceDraft) + \'"'), '다시 그릴 때 주소 입력란 값이 보존되어야 한다');
   assert.ok(src.includes('buildKnowledgeSourceIndex(projectDir)') && src.includes('queueSummary') && cardFn.includes('drawer-source-index-details'), '지식서랍 1-2: 적용 단계·대기열 요약·위키/참고자료 색인 UI가 있어야 한다');
   assert.ok(cardFn.includes('원리 준비됨') && cardFn.includes('사례 보강') && cardFn.includes('3060 적용 번역'), '지식서랍 2-1·2-2: 원리 준비됨·사례 보강·3060 적용 번역 UI 표시가 있어야 한다');
+  for (const token of ['/api/design-drawer/media', '/api/design-drawer/delete', '/api/design-drawer/hide', 'btn-drawer-delete', 'btn-drawer-hide', 'btn-drawer-unhide', 'btn-drawer-toggle-hidden', '원본 보기', '기획 사용 중', '성적 좋음(자동 복구)', '성적 저조', '숨겼던 자료']) {
+    assert.ok(src.includes(token), `지식서랍 삭제·숨김·미리보기 요소 누락: ${token}`);
+  }
 });

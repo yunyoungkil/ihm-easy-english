@@ -8802,7 +8802,7 @@
   {
     "id": "2026-12-07-plan-drawer-delete-hide",
     "date": "2026-12-07",
-    "status": "discussing",
+    "status": "applied",
     "title": "지식서랍 카드 삭제·숨김·성적 연동 및 카드 이미지·원본 링크·캡처 프레임 미리보기 설계",
     "summary": "안 쓴 자료는 바로 완전 삭제하고, 기획·영상·블로그에 쓰이면 자동으로 삭제 잠금을 걸어 숨김만 허용한다. 숨겨 둔 카드도 성적은 계속 집계해 ① 성적이 좋으면 자동으로 숨김을 풀고 성적 좋음(자동 복구) 배지를 달아 놓치지 않게 하고, ② 누적 성적이 안 좋으면 성적 저조 + 숨겼던 자료 표시와 함께 삭제 잠금을 풀어 직접 지울 수 있게 하며, ③ 카드 안에서 저장 이미지와 영상 캡처 프레임을 실제 그림으로 보고 원본 링크도 바로 열어 확인할 수 있게 개선하는 설계.",
     "why": "단순 삭제 버튼만 넣으면 이미 쓰인 카드의 출처·성과 고리가 끊어지고, 대표님이 직접 숨긴 카드와 성적이 낮아 자동으로 보류된 카드가 섞여 대표님 의도와 성적 학습이 충돌한다.",
@@ -8853,9 +8853,148 @@
             "at": "2026-12-07T23:08:14+09:00"
           }
         ]
+      },
+      "proposal.1": {
+        "targetText": "",
+        "comments": [
+          {
+            "text": "1-1·1-2 구현 마침: collectUsedDrawerIds·computeDrawerDeleteLock·deleteDrawerItem으로 시트·장부·블로그 사용 카드에 자동 삭제 잠금을 걸고, 안 쓴 카드만 공용 그림 폴더까지 완전 삭제(원본 로컬 파일 보존).",
+            "by": "AI",
+            "at": "2026-12-07T23:14:46+09:00"
+          }
+        ]
+      },
+      "proposal.4": {
+        "targetText": "",
+        "comments": [
+          {
+            "text": "2-1~2-3 구현 마침: setDrawerItemHidden·syncDrawerOutcomes로 숨김 분리, 성적 좋음 시 자동 숨김 해제+배지(재숨김 방지), 성적 저조 시 삭제 잠금 해제+저조·숨겼던 자료 표시.",
+            "by": "AI",
+            "at": "2026-12-07T23:14:47+09:00"
+          }
+        ]
+      },
+      "proposal.9": {
+        "targetText": "",
+        "comments": [
+          {
+            "text": "3-1~3-3 구현·검증 마침: /api/design-drawer/media·delete·hide 라우트, 카드 이미지·캡처 프레임 띠·원본 보기 링크·숨김 보기(N건) UI 및 단위/화면 시험 통과.",
+            "by": "AI",
+            "at": "2026-12-07T23:14:48+09:00"
+          }
+        ]
       }
     },
-    "appliedItems": {},
+    "appliedItems": {
+      "kd-dh-1-delete": {
+        "state": "active",
+        "note": "사용 여부 3곳 자동 대조(collectUsedDrawerIds)·자동 삭제 잠금(computeDrawerDeleteLock)·안 쓴 카드 완전 삭제(deleteDrawerItem)",
+        "wiredIn": [
+          {
+            "path": "scripts/design-drawer.mjs",
+            "has": "export function collectUsedDrawerIds"
+          },
+          {
+            "path": "scripts/design-drawer.mjs",
+            "has": "export function computeDrawerDeleteLock"
+          },
+          {
+            "path": "scripts/design-drawer.mjs",
+            "has": "export function deleteDrawerItem"
+          },
+          {
+            "path": "scripts/youtube-analytics-server.mjs",
+            "has": "/api/design-drawer/delete"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/design-drawer.test.mjs",
+              "has": "지식서랍 삭제·숨김·자동잠금·성적연동(2026-12-07)"
+            }
+          ]
+        },
+        "stageBody": [
+          {
+            "stage": "Y1",
+            "has": "사용 카드 자동 삭제 잠금"
+          }
+        ],
+        "verify": {
+          "evidence": "2026-12-07 단위 시험(미사용 삭제·로컬 원본 보존·사용 잠금 차단) 및 서버 API 연동 확인."
+        }
+      },
+      "kd-dh-2-hide-score": {
+        "state": "active",
+        "note": "대표님 숨김 분리(setDrawerItemHidden)·성적 좋음 자동 숨김 해제(재숨김 방지)·성적 저조 삭제 잠금 해제",
+        "wiredIn": [
+          {
+            "path": "scripts/design-drawer.mjs",
+            "has": "export function setDrawerItemHidden"
+          },
+          {
+            "path": "scripts/youtube-analytics-server.mjs",
+            "has": "/api/design-drawer/hide"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/design-drawer.test.mjs",
+              "has": "숨김 상태에서 누적 성적"
+            }
+          ]
+        },
+        "stageBody": [
+          {
+            "stage": "Y6",
+            "has": "숨김 카드 성적 좋음 자동 복구 및 저조 삭제 잠금 해제"
+          }
+        ],
+        "verify": {
+          "evidence": "2026-12-07 단위 시험(숨김 선별 배제·성적 좋음 자동 복구·재숨김 무한 복구 방지·저조 잠금 해제 및 삭제 로그) 통과."
+        }
+      },
+      "kd-dh-3-ui-test": {
+        "state": "active",
+        "note": "서랍 카드 저장 이미지·캡처 프레임 가로 띠·원본 보기 링크·숨김 보기(N건)·잠금/복구/저조 배지 구현",
+        "wiredIn": [
+          {
+            "path": "scripts/youtube-analytics-server.mjs",
+            "has": "/api/design-drawer/media"
+          },
+          {
+            "path": "scripts/youtube-analytics-server.mjs",
+            "has": "btn-drawer-toggle-hidden"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/dashboard-fixes.test.mjs",
+              "has": "지식서랍 삭제·숨김·미리보기 요소 누락"
+            },
+            {
+              "path": "scripts/test-client-syntax.mjs",
+              "has": "성적 좋음(자동 복구)"
+            }
+          ]
+        },
+        "stageBody": [
+          {
+            "stage": "Y1",
+            "has": "이미지/프레임/원본링크 미리보기"
+          }
+        ],
+        "verify": {
+          "evidence": "2026-12-07 npm test·test-client-syntax.mjs·대시보드 지식서랍 탭 실화면 이미지/프레임/링크 점검 통과."
+        }
+      }
+    },
     "linkItems": [
       {
         "id": "kd-dh-1-delete",
@@ -8908,6 +9047,6 @@
         "stageId": "Y1"
       }
     ],
-    "mindmapMd": "# 지식서랍 삭제 · 숨김 · 카드 미리보기\n## ① 자동 삭제 잠금 & 안 쓴 카드 삭제\n- 기획·시트·블로그 사용 시 자동 삭제 잠금\n- 안 쓴 카드만 삭제(공용 그림 정리·원본 보존)\n## ② 숨김 & 성적 연동 자동 복구·잠금 해제\n- 잠금 카드는 숨김만 허용 · 선별 제외\n- 성적 좋음 → 자동 숨김 해제 + 성적 좋음 배지\n- 성적 저조 → 삭제 잠금 해제 + 저조·숨겼던 자료 배지\n## ③ 서랍 화면 미리보기 & 배지\n- 이미지·캡처 프레임 실제 그림 표시(크게 보기)\n- 대표님 원본 링크 바로 열기\n- 숨김 보기(N건)·배지·단위/화면 시험"
+    "mindmapMd": "# 지식서랍 삭제 · 숨김 · 카드 미리보기 (✅ 완료)\n## ① ✅ 완료 · 자동 삭제 잠금 & 안 쓴 카드 삭제\n- 기획·시트·블로그 사용 시 자동 삭제 잠금\n- 안 쓴 카드만 삭제(공용 그림 정리·원본 보존)\n## ② ✅ 완료 · 숨김 & 성적 연동 자동 복구·잠금 해제\n- 잠금 카드는 숨김만 허용 · 선별 제외\n- 성적 좋음 → 자동 숨김 해제 + 성적 좋음 배지\n- 성적 저조 → 삭제 잠금 해제 + 저조·숨겼던 자료 배지\n## ③ ✅ 완료 · 서랍 화면 미리보기 & 배지\n- 이미지·캡처 프레임 실제 그림 표시(크게 보기)\n- 대표님 원본 링크 바로 열기\n- 숨김 보기(N건)·배지·단위/화면 시험"
   }
 ]

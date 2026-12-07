@@ -362,6 +362,9 @@ async function main() {
             targetStages: ['Y2', 'Y3', 'Y4'],
             status: 'ready',
             verdict: 'good',
+            deleteLocked: true,
+            canDelete: false,
+            autoRestoredAt: '2026-12-07T14:00:00+09:00',
             imagePath: 'public/reference/design-drawer/dd-20261207-99/ref.jpg',
             analysis: {
               principles: ['어두운 배경에 노란 핵심 글자 대비', '한 컷에 단어 1개만 강조', '전환 전 0.5초 정지'],
@@ -383,7 +386,23 @@ async function main() {
             categories: ['블로그 노하우'],
             targetStages: ['B2', 'E2'],
             status: 'queued',
+            canDelete: true,
+            deleteLocked: false,
             scrapeBlocked: true,
+          },
+          {
+            id: 'dd-20261207-96',
+            inputKind: 'paste',
+            source: '직접 붙여넣기',
+            title: 'TEST_DRAWER_HIDDEN_TITLE',
+            categories: ['강의·노하우'],
+            targetStages: ['Y3'],
+            status: 'hold',
+            verdict: 'hold',
+            hidden: true,
+            wasHidden: true,
+            deleteLocked: false,
+            canDelete: true,
           },
         ],
         queueBatchSize: 3,
@@ -416,7 +435,7 @@ async function main() {
       renderAbSimulatorTab: ['TEST_FEED_OUR_TITLE', 'TEST_FEED_RESULT', 'TEST_FEED_WINNER', 'TEST_FEED_OUTLIER'],
       renderEpisodesTab: ['EP16 Test Title'],
       renderStudioTab: ['Video 1'],
-      renderKnowledgeDrawerTab: ['TEST_DRAWER_IMAGE_TITLE', 'TEST_DRAWER_WEB_TITLE', '블로그 노하우', '이미지', 'Y3', '연결된 기존 위키·외부 참고자료 색인', '원리 준비됨', '사례 보강', 'TEST_3060_TRANSLATION', '그림 1장', 'TEST_LEARNING_NOTE', '잘 맞음', '통한 카드 조합'],
+      renderKnowledgeDrawerTab: ['TEST_DRAWER_IMAGE_TITLE', 'TEST_DRAWER_WEB_TITLE', '블로그 노하우', '이미지', 'Y3', '연결된 기존 위키·외부 참고자료 색인', '원리 준비됨', '사례 보강', 'TEST_3060_TRANSLATION', '그림 1장', 'TEST_LEARNING_NOTE', '통한 카드 조합', '원본 보기', '/api/design-drawer/media', '성적 좋음(자동 복구)', '숨김 보기', 'href="https://i.pinimg.com/736x/fe/97/97/TEST_DRAWER_LONG_URL_IMAGE.jpg"'],
     };
 
     // Test rendering every active tab!

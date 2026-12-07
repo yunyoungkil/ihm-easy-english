@@ -1,8 +1,8 @@
 import {createServer} from 'node:http';
 import {readFile, writeFile, unlink, mkdir, readdir, rename, stat} from 'node:fs/promises';
-import {existsSync, readdirSync, statSync} from 'node:fs';
+import {createReadStream, existsSync, readdirSync, statSync} from 'node:fs';
 import {randomBytes} from 'node:crypto';
-import {basename, dirname, join, relative, resolve} from 'node:path';
+import {basename, dirname, extname, join, relative, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {exec, execFile} from 'node:child_process';
 import {promisify} from 'node:util';
@@ -60,12 +60,17 @@ import {
   addToDrawer,
   buildKnowledgeSourceIndex,
   classifyIntentCategories,
+  collectUsedDrawerIds,
+  computeDrawerDeleteLock,
+  deleteDrawerItem,
   loadDrawer,
   mapIntentTagsToCategories,
   normalizeDrawerItem,
   pickQueuedBatch,
   queueKnowledgeItem,
   removeCustomIntent,
+  setDrawerItemHidden,
+  toCommonRelativeMediaPath,
 } from './design-drawer.mjs';
 
 // 비교 시트 동시 저장(추천 조합 원클릭 등) 시 파일 깨짐을 막는 시트별 직렬 잠금 + 원자적 저장
@@ -2554,6 +2559,7 @@ let gDashboard = null;
 let gHubV2 = null;
 let gDesignDrawer = null;
 let gDrawerCatFilter = 'ALL';
+let gDrawerShowHidden = false;
 let gDrawerInputKind = 'video';
 let gDrawerInputKindManual = false;
 let gDrawerIntentTags = [];
@@ -3556,9 +3562,12 @@ function renderKnowledgeDrawerCardHtml() {
     });
   });
   const drawerCats = drawerItems.length ? ['ALL', ...usedCats] : [];
+  const hiddenItems = drawerItems.filter((it) => it.hidden === true);
+  const lowPerfHiddenCount = hiddenItems.filter((it) => it.verdict === 'hold' || it.status === 'hold').length;
+  const visibleItems = gDrawerShowHidden ? drawerItems : drawerItems.filter((it) => it.hidden !== true);
   const filteredDrawer = gDrawerCatFilter === 'ALL'
-    ? drawerItems
-    : drawerItems.filter((it) => (Array.isArray(it.categories) && it.categories.length ? it.categories : ['기타']).includes(gDrawerCatFilter));
+    ? visibleItems
+    : visibleItems.filter((it) => (Array.isArray(it.categories) && it.categories.length ? it.categories : ['기타']).includes(gDrawerCatFilter));
   const kindMeta = [
     ['video', '🎬 유튜브·영상', '유튜브·영상 링크 또는 PC 파일 경로'],
     ['image', '🖼️ 이미지', '이미지 링크 입력 또는 아래 파일 선택'],
@@ -3640,6 +3649,9 @@ function renderKnowledgeDrawerCardHtml() {
           const active = gDrawerCatFilter === c;
           return '<button class="btn btn-sm btn-drawer-cat" data-cat="' + esc(c) + '" style="font-size:11px;padding:3px 9px;' + (active ? 'background:var(--accent-cyan);color:#030712;font-weight:700;' : '') + '">' + esc(c === 'ALL' ? '전체' : c) + '</button>';
         }).join('') +
+        (hiddenItems.length
+          ? '<button id="btn-drawer-toggle-hidden" type="button" class="btn btn-sm" style="margin-left:auto;font-size:11px;padding:3px 9px;' + (gDrawerShowHidden ? 'background:#475569;color:#f8fafc;font-weight:700;' : 'background:rgba(148,163,184,0.14);color:#cbd5e1;') + '">🙈 숨김 보기 (' + hiddenItems.length + '건' + (lowPerfHiddenCount ? ' · 저조 ' + lowPerfHiddenCount + '건' : '') + ')</button>'
+          : '') +
       '</div>' : '') +
       ((Array.isArray(gDesignDrawer?.comboSynergies) && gDesignDrawer.comboSynergies.length)
         ? '<div style="margin-bottom:8px;padding:6px 10px;border-radius:8px;background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.22);font-size:11.5px;color:#bbf7d0"><b>🔗 통한 카드 조합 시너지:</b> ' +
@@ -3655,11 +3667,56 @@ function renderKnowledgeDrawerCardHtml() {
         const reinf = Array.isArray(it.reinforcements) ? it.reinforcements : [];
         const notes = Array.isArray(it.learningNotes) ? it.learningNotes : [];
         const blogStats = it.blogOutcomes && typeof it.blogOutcomes === 'object' ? Object.entries(it.blogOutcomes) : [];
-        const verdictChip = it.verdict === 'good'
-          ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(34,197,94,0.2);color:#4ade80">잘 맞음</span>'
-          : (it.verdict === 'hold' || it.status === 'hold'
-            ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(248,113,113,0.2);color:#fca5a5">보류</span>'
+        const isLowPerf = it.verdict === 'hold' || it.status === 'hold';
+        const verdictChip = it.autoRestoredAt
+          ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(34,197,94,0.24);color:#86efac">🌟 성적 좋음(자동 복구)</span>'
+          : (it.verdict === 'good'
+            ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(34,197,94,0.2);color:#4ade80">잘 맞음</span>'
+            : (isLowPerf
+              ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(248,113,113,0.2);color:#fca5a5">⚠️ 성적 저조</span>'
+              : ''));
+        const lockChip = it.deleteLocked
+          ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(59,130,246,0.18);color:#93c5fd" title="' + esc(it.lockReason || '') + '">🔒 기획 사용 중</span>'
+          : '';
+        const hiddenChip = it.hidden === true
+          ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(148,163,184,0.22);color:#e2e8f0">🙈 숨김 중</span>'
+          : (it.wasHidden && isLowPerf
+            ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(251,191,36,0.18);color:#fde68a">🙈 숨겼던 자료</span>'
             : '');
+        const mediaUrl = (p) => '/api/design-drawer/media?path=' + encodeURIComponent(String(p || ''));
+        const rawSrc = String(it.source || '').trim();
+        const safeHttpSource = (rawSrc.toLowerCase().startsWith('https://') || rawSrc.toLowerCase().startsWith('http://')) ? rawSrc : '';
+        const capFrames = [];
+        if (an && Array.isArray(an.capturePoints)) {
+          an.capturePoints.forEach((pt) => {
+            (pt.frames || []).forEach((fr) => {
+              if (fr && fr.path) capFrames.push({t: fr.t, path: fr.path, reason: pt.reason || ''});
+            });
+          });
+        }
+        const sceneFrames = !capFrames.length && Array.isArray(it.scenes)
+          ? it.scenes.filter((s) => s && s.image).slice(0, 6).map((s) => ({t: s.start ?? '', path: s.image, reason: '장면 ' + (s.n || '')}))
+          : [];
+        const allFrames = capFrames.length ? capFrames : sceneFrames;
+        const imagePreviewHtml = it.imagePath
+          ? '<a href="' + esc(mediaUrl(it.imagePath)) + '" target="_blank" rel="noopener noreferrer" title="클릭하면 원본 크기로 열립니다" style="display:block;margin-top:6px"><img src="' + esc(mediaUrl(it.imagePath)) + '" loading="lazy" alt="' + esc(it.title || it.id) + '" style="width:100%;max-height:170px;object-fit:cover;border-radius:8px;border:1px solid var(--border-subtle);display:block"></a>'
+          : '';
+        const framesStripHtml = allFrames.length
+          ? '<div style="display:flex;gap:6px;overflow-x:auto;padding:4px 0;margin-top:6px">' +
+              allFrames.map((fr) => '<a href="' + esc(mediaUrl(fr.path)) + '" target="_blank" rel="noopener noreferrer" title="' + esc((fr.reason ? fr.reason + ' · ' : '') + '클릭 시 원본 크기') + '" style="flex:0 0 auto;text-decoration:none;color:#cbd5e1;font-size:10px;text-align:center"><img src="' + esc(mediaUrl(fr.path)) + '" loading="lazy" alt="' + esc(fr.t + 's') + '" style="width:108px;height:62px;object-fit:cover;border-radius:6px;border:1px solid var(--border-subtle);display:block">' + (fr.t !== '' && fr.t !== undefined ? '<span>' + esc(fr.t) + '초</span>' : '') + '</a>').join('') +
+            '</div>'
+          : '';
+        const actionBtnsHtml = '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:7px">' +
+          (safeHttpSource ? '<a href="' + esc(safeHttpSource) + '" target="_blank" rel="noopener noreferrer" class="btn btn-sm" style="font-size:11px;padding:2px 8px;text-decoration:none;background:rgba(56,189,248,0.12);color:#7dd3fc">🔗 원본 보기 ↗</a>' : '') +
+          (it.hidden === true
+            ? '<button type="button" class="btn btn-sm btn-drawer-unhide" data-id="' + esc(it.id) + '" style="font-size:11px;padding:2px 8px;background:rgba(34,197,94,0.16);color:#86efac">👁️ 숨김 해제</button>'
+            : (it.deleteLocked
+              ? '<button type="button" class="btn btn-sm btn-drawer-hide" data-id="' + esc(it.id) + '" style="font-size:11px;padding:2px 8px;background:rgba(148,163,184,0.16);color:#cbd5e1">🙈 숨김</button>'
+              : '')) +
+          (!it.deleteLocked
+            ? '<button type="button" class="btn btn-sm btn-drawer-delete" data-id="' + esc(it.id) + '" style="font-size:11px;padding:2px 8px;background:rgba(248,113,113,0.16);color:#fca5a5">🗑️ 삭제</button>'
+            : '') +
+        '</div>';
         const statusChip = it.status === 'ready'
           ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(34,197,94,0.16);color:#86efac">원리 준비됨</span>'
           : (it.status === 'merged'
@@ -3690,11 +3747,16 @@ function renderKnowledgeDrawerCardHtml() {
             (Array.isArray(it.targetStages) ? it.targetStages : []).map((st) => '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(167,139,250,0.15);color:#c4b5fd">' + esc(st) + '</span>').join('') +
             statusChip +
             verdictChip +
+            lockChip +
+            hiddenChip +
             (reinf.length ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(192,132,252,0.18);color:#e9d5ff">사례 보강 +' + reinf.length + '</span>' : '') +
             (it.scrapeBlocked ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(248,113,113,0.16);color:#fca5a5">직접 붙여넣기 필요</span>' : '') +
             (it.imageFetchFailed ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(248,113,113,0.16);color:#fca5a5">이미지 저장 실패</span>' : '') +
           '</div>' +
+          imagePreviewHtml +
+          framesStripHtml +
           anDetails +
+          actionBtnsHtml +
           (thumb ? '<div class="drawer-item-path">그림 경로: ' + esc(thumb) + '</div>' : '') +
         '</div>';
       }).join('') : '<div class="card-subtext">아직 저장된 지식 자료가 없습니다. 위에서 유형을 고르고 링크나 글을 넣어 보세요.</div>') +
@@ -4015,6 +4077,60 @@ function bindDesignDrawerEvents() {
       }
     };
   }
+  const toggleHiddenBtn = document.getElementById('btn-drawer-toggle-hidden');
+  if (toggleHiddenBtn) {
+    toggleHiddenBtn.onclick = () => {
+      gDrawerShowHidden = !gDrawerShowHidden;
+      renderCurrentTab();
+    };
+  }
+  document.querySelectorAll('.btn-drawer-delete').forEach((btn) => {
+    btn.onclick = async () => {
+      const id = btn.dataset.id || '';
+      if (!id || btn.disabled) return;
+      if (!confirm('이 서랍 자료를 완전히 삭제할까요? (컴퓨터 원래 파일은 지워지지 않습니다)')) return;
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/design-drawer/delete', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({id}),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data?.error || '삭제 실패');
+        const drRes = await fetch('/api/design-drawer');
+        if (drRes.ok) gDesignDrawer = await drRes.json();
+        renderCurrentTab();
+        setDrawerStatus('ok', '🗑️ 서랍 자료를 삭제했습니다: ' + id);
+      } catch (err) {
+        setDrawerStatus('error', '❌ ' + err.message);
+        btn.disabled = false;
+      }
+    };
+  });
+  const toggleCardHidden = async (btn, hidden) => {
+    const id = btn.dataset.id || '';
+    if (!id || btn.disabled) return;
+    btn.disabled = true;
+    try {
+      const res = await fetch('/api/design-drawer/hide', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({id, hidden}),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data?.error || '상태 변경 실패');
+      const drRes = await fetch('/api/design-drawer');
+      if (drRes.ok) gDesignDrawer = await drRes.json();
+      renderCurrentTab();
+      setDrawerStatus('ok', hidden ? '🙈 카드를 숨겼습니다(성적 추적은 계속됩니다): ' + id : '👁️ 카드 숨김을 풀었습니다: ' + id);
+    } catch (err) {
+      setDrawerStatus('error', '❌ ' + err.message);
+      btn.disabled = false;
+    }
+  };
+  document.querySelectorAll('.btn-drawer-hide').forEach((btn) => { btn.onclick = () => toggleCardHidden(btn, true); });
+  document.querySelectorAll('.btn-drawer-unhide').forEach((btn) => { btn.onclick = () => toggleCardHidden(btn, false); });
 }
 
 /* TAB: 기획 근거 성적표 (보기 전용) */
@@ -7039,10 +7155,24 @@ const server = createServer(async (req, res) => {
     }
     if (url.pathname === '/api/design-drawer' && req.method === 'GET') {
       const drawer = loadDrawer(projectDir);
-      const items = (drawer.items || []).map(normalizeDrawerItem);
+      const {usedById} = collectUsedDrawerIds(projectDir);
+      const items = (drawer.items || []).map((raw) => {
+        const it = normalizeDrawerItem(raw);
+        const usedRefs = usedById.get(it.id) || [];
+        const lock = computeDrawerDeleteLock(it, usedRefs);
+        return {
+          ...it,
+          usedRefs,
+          deleteLocked: lock.deleteLocked,
+          canDelete: lock.canDelete,
+          lockReason: lock.reason,
+        };
+      });
       const qBatch = pickQueuedBatch(drawer);
       return json(res, 200, {
         items,
+        comboSynergies: Array.isArray(drawer.comboSynergies) ? drawer.comboSynergies : [],
+        hiddenCount: items.filter((x) => x.hidden === true).length,
         categories: DRAWER_CATEGORIES,
         stages: KNOWLEDGE_STAGES,
         queueBatchSize: KNOWLEDGE_QUEUE_BATCH_SIZE,
@@ -7060,6 +7190,44 @@ const server = createServer(async (req, res) => {
         policyPath: DRAWER_POLICY_REL,
         mediaDir: DRAWER_MEDIA_REL,
       });
+    }
+    if (url.pathname === '/api/design-drawer/media' && req.method === 'GET') {
+      try {
+        const rawPath = url.searchParams.get('path') || '';
+        const rel = toCommonRelativeMediaPath(rawPath, projectDir);
+        const ext = extname(rel).toLowerCase();
+        const mimeMap = {'.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.gif': 'image/gif'};
+        const mime = mimeMap[ext];
+        if (!mime) return json(res, 403, {error: '허용되지 않는 이미지 형식입니다.'});
+        const abs = join(projectDir, rel);
+        if (!existsSync(abs)) return json(res, 404, {error: '이미지 파일을 찾을 수 없습니다.'});
+        res.writeHead(200, {'Content-Type': mime, 'Cache-Control': 'no-cache'});
+        createReadStream(abs).pipe(res);
+        return;
+      } catch (err) {
+        return json(res, 403, {error: err.message});
+      }
+    }
+    if (url.pathname === '/api/design-drawer/delete' && req.method === 'POST') {
+      try {
+        const body = await readJsonBody(req);
+        const resDel = deleteDrawerItem(projectDir, String(body?.id || '').trim());
+        recordActivity(projectDir, {kind: '지식서랍', stage: 'Y1', text: `삭제: ${resDel.deletedId}`, ref: resDel.deletedId});
+        return json(res, 200, {ok: true, ...resDel});
+      } catch (err) {
+        const msg = String(err?.message || '');
+        return json(res, msg.includes('삭제 잠금') ? 409 : 400, {error: msg});
+      }
+    }
+    if (url.pathname === '/api/design-drawer/hide' && req.method === 'POST') {
+      try {
+        const body = await readJsonBody(req);
+        const item = setDrawerItemHidden(projectDir, String(body?.id || '').trim(), body?.hidden === true, {reason: body?.reason || ''});
+        recordActivity(projectDir, {kind: '지식서랍', stage: 'Y1', text: `${item.hidden ? '숨김' : '숨김 해제'}: ${item.id}`, ref: item.id});
+        return json(res, 200, {ok: true, item});
+      } catch (err) {
+        return json(res, 400, {error: err.message});
+      }
     }
     if (url.pathname === '/api/design-drawer/intent' && req.method === 'POST') {
       try {

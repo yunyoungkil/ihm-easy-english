@@ -2275,6 +2275,22 @@
       "ai": "Gemini 4 Neon",
       "pauseMin": 0,
       "note": ""
+    },
+    {
+      "id": "time-20261207-7",
+      "task": "지식서랍 삭제·숨김·성적 연동 및 카드 이미지·원본 링크·프레임 미리보기(1-1~3-3)",
+      "estimateMin": [
+        35,
+        60
+      ],
+      "startedAt": "2026-12-07T23:12:45+09:00",
+      "endedAt": "2026-12-07T23:20:40+09:00",
+      "actualMin": 8,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Gemini 4 Neon",
+      "pauseMin": 0,
+      "note": ""
     }
   ],
   "ideaComments": {

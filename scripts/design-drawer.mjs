@@ -53,7 +53,14 @@ export function loadDrawer(projectDir) {
     const j = JSON.parse(readFileSync(p, 'utf8').replace(/^﻿/, ''));
     const items = Array.isArray(j?.items) ? j.items : [];
     const customIntents = Array.isArray(j?.customIntents) ? j.customIntents.map((x) => String(x || '').trim()).filter(Boolean) : [];
-    return customIntents.length ? {items, customIntents} : {items};
+    const comboSynergies = Array.isArray(j?.comboSynergies) ? j.comboSynergies : [];
+    const deletedLog = Array.isArray(j?.deletedLog) ? j.deletedLog : [];
+    return {
+      items,
+      ...(customIntents.length ? {customIntents} : {}),
+      ...(comboSynergies.length ? {comboSynergies} : {}),
+      ...(deletedLog.length ? {deletedLog} : {}),
+    };
   } catch {
     return {items: []};
   }
@@ -62,9 +69,12 @@ export function loadDrawer(projectDir) {
 export function saveDrawer(projectDir, drawer) {
   const p = join(projectDir, DRAWER_INDEX_REL);
   mkdirSync(dirname(p), {recursive: true});
-  const payload = Array.isArray(drawer.customIntents) && drawer.customIntents.length
-    ? {items: drawer.items, customIntents: drawer.customIntents}
-    : {items: drawer.items};
+  const payload = {
+    items: drawer.items,
+    ...(Array.isArray(drawer.customIntents) && drawer.customIntents.length ? {customIntents: drawer.customIntents} : {}),
+    ...(Array.isArray(drawer.comboSynergies) && drawer.comboSynergies.length ? {comboSynergies: drawer.comboSynergies} : {}),
+    ...(Array.isArray(drawer.deletedLog) && drawer.deletedLog.length ? {deletedLog: drawer.deletedLog} : {}),
+  };
   writeFileSync(p, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
   const catPath = join(projectDir, DRAWER_CATALOG_REL);
   writeFileSync(catPath, `${renderDrawerCatalog(drawer)}\n`, 'utf8');
@@ -1034,10 +1044,23 @@ export function syncDrawerOutcomes(projectDir, ledgerRows = [], {now = new Date(
     if (st && st.notes.length) {
       for (const n of st.notes) nextItem = mergeLearningNote(nextItem, n.note, {episode: n.episode, now});
     }
+    // 숨김 카드 성적 연동: 성적 좋음 → 자동 숨김 해제 + 배지(재숨김 시 새 표본 전까지 반복 복구 방지)
+    if (it.hidden === true && evalV?.verdict === 'good' && st.judgedCount >= KNOWLEDGE_VERDICT_MIN_EPISODES) {
+      const hiddenCountAt = Number(it.hiddenAtJudgedCount) || 0;
+      if (st.judgedCount > hiddenCountAt) {
+        nextItem.hidden = false;
+        nextItem.wasHidden = true;
+        delete nextItem.hiddenAt;
+        nextItem.autoRestoredAt = now.toISOString();
+        nextItem.autoRestoredReason = evalV.reason;
+      }
+    }
     const prevCheck = JSON.stringify({
       outcomes: it.outcomes || null,
       verdict: it.verdict,
       status: it.status,
+      hidden: Boolean(it.hidden),
+      autoRestoredAt: it.autoRestoredAt || null,
       learningNotes: it.learningNotes || null,
     });
     if (!nextOut) delete nextItem.outcomes;
@@ -1048,6 +1071,8 @@ export function syncDrawerOutcomes(projectDir, ledgerRows = [], {now = new Date(
       outcomes: nextItem.outcomes || null,
       verdict: nextItem.verdict,
       status: nextItem.status,
+      hidden: Boolean(nextItem.hidden),
+      autoRestoredAt: nextItem.autoRestoredAt || null,
       learningNotes: nextItem.learningNotes || null,
     });
     if (prevCheck === nextCheck) return it;
@@ -1062,6 +1087,167 @@ export function syncDrawerOutcomes(projectDir, ledgerRows = [], {now = new Date(
     saveDrawer(projectDir, nextDrawer);
   }
   return {updated, skipped: false, comboCount: comboSynergies.length};
+}
+
+/**
+ * 1-1 사용 여부 판별: 비교 시트·성적 장부·가전/영어 블로그 발행 기록 3곳을 대조해
+ * 한 번이라도 쓰인 서랍 카드 ID와 사용처 목록을 모은다.
+ */
+export function collectUsedDrawerIds(projectDir, {sheets = null, ledgerRows = null, techPosts = null, englishPosts = null} = {}) {
+  const usedById = new Map();
+  const mark = (id, label) => {
+    const clean = String(id || '').split('#')[0].trim();
+    if (!clean) return;
+    if (!usedById.has(clean)) usedById.set(clean, []);
+    const arr = usedById.get(clean);
+    if (!arr.includes(label)) arr.push(label);
+  };
+  const readJsonSafe = (rel) => {
+    const p = join(projectDir, ...rel.split('/'));
+    if (!existsSync(p)) return null;
+    try { return JSON.parse(readFileSync(p, 'utf8').replace(/^\uFEFF/, '')); } catch { return null; }
+  };
+
+  let sheetList = sheets;
+  if (!Array.isArray(sheetList)) {
+    sheetList = [];
+    const sheetsDirAbs = join(projectDir, 'data', 'youtube', 'transform-sheets');
+    if (existsSync(sheetsDirAbs)) {
+      for (const f of readdirSync(sheetsDirAbs).filter((n) => n.endsWith('.json'))) {
+        const s = readJsonSafe(`data/youtube/transform-sheets/${f}`);
+        if (s) sheetList.push(s);
+      }
+    }
+  }
+  for (const s of sheetList) {
+    const sLabel = `시트:${s?.episodeId || s?.sourceVideoId || 'unknown'}`;
+    for (const id of extractSheetDrawerRefs(s)) mark(id, sLabel);
+  }
+
+  let ledger = ledgerRows;
+  if (!Array.isArray(ledger)) {
+    const doc = readJsonSafe('data/youtube/episode-ledger.json');
+    ledger = Array.isArray(doc?.rows) ? doc.rows : [];
+  }
+  for (const row of ledger) {
+    const refs = Array.isArray(row?.ingredients?.designDrawerRefs) ? row.ingredients.designDrawerRefs : [];
+    const rLabel = `장부:${row?.episode || row?.videoId || 'unknown'}`;
+    for (const id of refs) mark(id, rLabel);
+  }
+
+  const blogSources = [
+    ['가전블로그', techPosts ?? readJsonSafe('data/blog/tech-posts.json')],
+    ['영어블로그', englishPosts ?? readJsonSafe('data/blog/english-posts.json')],
+  ];
+  for (const [bName, posts] of blogSources) {
+    for (const p of Array.isArray(posts) ? posts : []) {
+      const refs = [...(Array.isArray(p?.knowledgeCardIds) ? p.knowledgeCardIds : []), ...(Array.isArray(p?.drawerRefs) ? p.drawerRefs : [])];
+      const bLabel = `${bName}:${p?.topicId || p?.title || 'post'}`;
+      for (const r of refs) {
+        for (const m of String(typeof r === 'object' ? (r?.id || r?.ref || '') : r).matchAll(DRAWER_ID_RE)) {
+          mark(m[0], bLabel);
+        }
+      }
+    }
+  }
+  return {usedById};
+}
+
+/**
+ * 1-1·2-3 삭제 잠금 판정:
+ * - 기획·시트·블로그에 쓰였으면 자동 삭제 잠금(deleteLocked: true)
+ * - 단, 누적 성적 저조(status/verdict === 'hold')로 판정되면 잠금 해제(canDelete: true)
+ */
+export function computeDrawerDeleteLock(item, usedRefs = []) {
+  const hasBlogUse = Boolean(item?.blogOutcomes && Object.values(item.blogOutcomes).some((b) => ((b?.maturePosts || 0) + (b?.pendingPosts || 0)) > 0));
+  const used = (Array.isArray(usedRefs) && usedRefs.length > 0) || Number(item?.outcomes?.usedCount || 0) > 0 || hasBlogUse;
+  const isLowPerf = item?.verdict === 'hold' || item?.status === 'hold';
+  const deleteLocked = used && !isLowPerf;
+  let reason = '';
+  if (deleteLocked) reason = `기획·콘텐츠에 사용됨(${(usedRefs || []).slice(0, 2).join(', ') || '기록 있음'}) — 삭제 잠금`;
+  else if (used && isLowPerf) reason = '성적 저조로 삭제 잠금 해제됨';
+  return {used, deleteLocked, canDelete: !deleteLocked, reason};
+}
+
+/**
+ * 1-2·2-3 서랍 카드 완전 삭제:
+ * 잠금 카드는 차단하고, 공용 참고 폴더 안의 해당 카드 그림 폴더만 정리하며 대표님 로컬 원본 파일은 보존한다.
+ */
+export function deleteDrawerItem(projectDir, itemId, {usageOpts = {}, now = new Date()} = {}) {
+  const drawer = loadDrawer(projectDir);
+  const idx = drawer.items.findIndex((it) => it.id === itemId);
+  if (idx < 0) throw new Error(`서랍에 ${itemId}가 없습니다.`);
+  const target = drawer.items[idx];
+  const {usedById} = collectUsedDrawerIds(projectDir, usageOpts);
+  const usedRefs = usedById.get(itemId) || [];
+  const lock = computeDrawerDeleteLock(target, usedRefs);
+  if (lock.deleteLocked) {
+    throw new Error(`삭제 잠금: ${lock.reason}. 숨김 버튼을 이용해 주세요.`);
+  }
+
+  // 공용 참고 폴더(public/reference/design-drawer/...) 안의 이 카드 폴더만 안전하게 삭제(로컬 원본 보존)
+  let deletedMediaDir = false;
+  const mediaRel = String(target.mediaDir || '').trim();
+  if (mediaRel && isSafeDrawerMediaRel(mediaRel)) {
+    const mediaRoot = resolve(projectDir, DRAWER_MEDIA_REL);
+    const mediaAbs = resolve(projectDir, mediaRel);
+    if (mediaAbs.startsWith(`${mediaRoot}\\`) || mediaAbs.startsWith(`${mediaRoot}/`)) {
+      if (existsSync(mediaAbs)) {
+        rmSync(mediaAbs, {recursive: true, force: true});
+        deletedMediaDir = true;
+      }
+    }
+  }
+
+  const nextItems = drawer.items
+    .filter((it) => it.id !== itemId)
+    .map((it) => {
+      if (it.mergedInto !== itemId) return it;
+      const copy = {...it};
+      delete copy.mergedInto;
+      if (copy.status === 'merged') copy.status = copy.analysis?.principles?.length ? 'ready' : 'queued';
+      return copy;
+    });
+
+  const nextDrawer = {...drawer, items: nextItems};
+  if (lock.used) {
+    const prevLog = Array.isArray(drawer.deletedLog) ? drawer.deletedLog : [];
+    nextDrawer.deletedLog = [...prevLog, {
+      id: target.id,
+      title: target.title || target.source || target.id,
+      deletedAt: now.toISOString(),
+      reason: target.wasHidden ? '성적 저조 · 숨겼던 자료 삭제' : '성적 저조 삭제',
+    }];
+  }
+  saveDrawer(projectDir, nextDrawer);
+  return {deletedId: itemId, deletedMediaDir, wasUsed: lock.used};
+}
+
+/**
+ * 2-1 대표님 숨김 분리(자동 보류 hold와 별도 관리):
+ * 숨기면 hiddenAtJudgedCount를 기록해, 추후 새 성적이 추가되어 '좋음'이 될 때만 자동 복구한다.
+ */
+export function setDrawerItemHidden(projectDir, itemId, hidden, {reason = '', now = new Date()} = {}) {
+  const drawer = loadDrawer(projectDir);
+  const idx = drawer.items.findIndex((it) => it.id === itemId);
+  if (idx < 0) throw new Error(`서랍에 ${itemId}가 없습니다.`);
+  const target = drawer.items[idx];
+  const next = {...target};
+  if (hidden) {
+    next.hidden = true;
+    next.wasHidden = true;
+    next.hiddenAt = now.toISOString();
+    next.hiddenAtJudgedCount = Number(target.outcomes?.judgedCount || 0);
+    if (String(reason || '').trim()) next.hiddenReason = String(reason).trim();
+    delete next.autoRestoredAt;
+    delete next.autoRestoredReason;
+  } else {
+    next.hidden = false;
+    delete next.hiddenAt;
+  }
+  drawer.items[idx] = next;
+  saveDrawer(projectDir, drawer);
+  return next;
 }
 
 /**
@@ -1710,6 +1896,10 @@ export function selectKnowledgeCards(drawer, {stage = '', intentTags = [], recen
 
   for (const raw of items) {
     const it = normalizeDrawerItem(raw);
+    if (it.hidden === true) {
+      excluded.push({id: it.id, reason: '대표님 숨김 상태'});
+      continue;
+    }
     if (it.status === 'hold' || it.verdict === 'hold') {
       excluded.push({id: it.id, reason: '보류(hold) 상태'});
       continue;
@@ -1837,6 +2027,10 @@ export function validateKnowledgeSelection(drawer, {stage = '', refs = [], noneR
       continue;
     }
     const item = normalizeDrawerItem(rawItem);
+    if (item.hidden === true) {
+      problems.push(`${id}: 대표님이 숨김 처리한 카드라 호출할 수 없습니다.`);
+      continue;
+    }
     if (item.status === 'hold' || item.verdict === 'hold') {
       problems.push(`${id}: 보류(hold) 상태 카드라 호출할 수 없습니다.`);
       continue;

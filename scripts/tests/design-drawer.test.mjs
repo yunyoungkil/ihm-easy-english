@@ -9,10 +9,10 @@ import {fileURLToPath} from 'node:url';
 import {
   DRAWER_CATALOG_REL, DRAWER_MEDIA_REL, DRAWER_POLICY_REL,
   KNOWLEDGE_INPUT_KINDS, KNOWLEDGE_INTENT_LINE1, KNOWLEDGE_INTENT_LINE2, KNOWLEDGE_QUEUE_BATCH_SIZE, KNOWLEDGE_SOURCE_INDEX, KNOWLEDGE_STAGES,
-  addCustomIntent, addPick, appendLearningNote, applyKnowledgeAnalysis, buildBlogDrawerOutcomes, buildCaptureTimestamps, buildCardComboSynergies, buildDrawerOutcomeStats, buildKnowledgeSourceIndex, checkMotionRange, classifyIntentCategories, cleanupDownloadedVideo,
+  addCustomIntent, addPick, appendLearningNote, applyKnowledgeAnalysis, buildBlogDrawerOutcomes, buildCaptureTimestamps, buildCardComboSynergies, buildDrawerOutcomeStats, buildKnowledgeSourceIndex, checkMotionRange, classifyIntentCategories, cleanupDownloadedVideo, collectUsedDrawerIds, computeDrawerDeleteLock, deleteDrawerItem,
   detectInputKind, evaluateCumulativeCardVerdict, extractCapturePointFrames, extractHtmlTitleAndText, extractSheetDrawerRefs, filterDrawerItems, findSimilarPrincipleCard, grabOriginalFrameArgs, hasLoginArgs, inferTargetStages, isUrl, isolateSafetyConflicts, loadDrawer, mapIntentTagsToCategories, mergeLearningNote, nextDrawerId, normalizeDrawerItem, normalizeDrawerUrl,
   parseSceneCsv, parseShowinfoTimes, pickQueuedBatch, picksWaitingPrompt, prepareKnowledgeAnalysisBatch, queueKnowledgeItem, removeCustomIntent, renderDrawerCatalog, renderList, renderSelectedKnowledgePrompt, renderShow, saveDrawer,
-  sceneBrowseTimes, sceneFrameTime, scenesFromCutTimes, selectKnowledgeCards, setItemTags, setPickPrompt, syncBlogDrawerOutcomes, syncDrawerOutcomes, toCommonRelativeMediaPath,
+  sceneBrowseTimes, sceneFrameTime, scenesFromCutTimes, selectKnowledgeCards, setDrawerItemHidden, setItemTags, setPickPrompt, syncBlogDrawerOutcomes, syncDrawerOutcomes, toCommonRelativeMediaPath,
   validateKnowledgeAnalysis, validateKnowledgeSelection, verifyDrawerSafety, ytDlpArgs,
   cardPerformanceTier, collectRecentUsedDrawerIds,
 } from '../design-drawer.mjs';
@@ -862,6 +862,103 @@ test('지식서랍 5-1~5-3: 1편 보류 보호·2~3편 누적 판정·실전 학
     const c1AfterBlog = loadDrawer(dir).items.find((x) => x.id === 'dd-20261207-1');
     assert.equal(c1AfterBlog.blogOutcomes.B4.impressions, 250);
     assert.match(renderShow(c1AfterBlog), /블로그 30일 실측\(B4\)/);
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
+});
+
+test('지식서랍 삭제·숨김·자동잠금·성적연동(2026-12-07): 미사용 삭제(원본 보존)·사용 잠금·숨김 성적 좋음 자동복구(재숨김 방지)·저조 잠금해제', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'kdrawer-dh-'));
+  const fakeUserLocal = join(dir, 'user-desktop-video.mp4');
+  try {
+    writeFileSync(fakeUserLocal, 'user-original-video');
+    const unusedMediaAbs = join(dir, DRAWER_MEDIA_REL, 'dd-20261207-1');
+    mkdirSync(unusedMediaAbs, {recursive: true});
+    writeFileSync(join(unusedMediaAbs, 'ref.jpg'), 'img');
+
+    saveDrawer(dir, {
+      version: 1,
+      items: [
+        {
+          id: 'dd-20261207-1',
+          title: '미사용 카드',
+          status: 'queued',
+          localSourcePath: fakeUserLocal,
+          mediaDir: `${DRAWER_MEDIA_REL}/dd-20261207-1`,
+          imagePath: `${DRAWER_MEDIA_REL}/dd-20261207-1/ref.jpg`,
+        },
+        {
+          id: 'dd-20261207-2',
+          title: '기획 사용 중 카드',
+          status: 'ready',
+          targetStages: ['Y3'],
+          categories: ['색'],
+          analysis: {principles: ['원리 1', '원리 2', '원리 3'], translation3060: '번역'},
+        },
+      ],
+    });
+    // 시트에서 dd-20261207-2 사용 기록 생성
+    const sheetsDirAbs = join(dir, 'data', 'youtube', 'transform-sheets');
+    mkdirSync(sheetsDirAbs, {recursive: true});
+    writeFileSync(join(sheetsDirAbs, 'ep42.json'), JSON.stringify({
+      episodeId: 'ep42',
+      createdAt: '2026-12-07',
+      rows: [{key: 'visual', drawerRef: {id: 'dd-20261207-2', whereWhy: '도입 대비'}}],
+    }));
+
+    // 1) 사용 여부 판별 & 자동 삭제 잠금
+    const {usedById} = collectUsedDrawerIds(dir);
+    assert.equal(usedById.has('dd-20261207-1'), false);
+    assert.equal(usedById.has('dd-20261207-2'), true);
+    assert.equal(computeDrawerDeleteLock(loadDrawer(dir).items[0], []).canDelete, true);
+    assert.equal(computeDrawerDeleteLock(loadDrawer(dir).items[1], usedById.get('dd-20261207-2')).deleteLocked, true);
+
+    // 2) 미사용 카드 완전 삭제: 공용 그림 폴더만 지우고 대표님 원래 로컬 파일은 보존
+    const delRes = deleteDrawerItem(dir, 'dd-20261207-1');
+    assert.equal(delRes.deletedMediaDir, true);
+    assert.equal(existsSync(unusedMediaAbs), false);
+    assert.equal(existsSync(fakeUserLocal), true);
+    assert.equal(loadDrawer(dir).items.length, 1);
+
+    // 3) 기획 사용 중 카드는 삭제 차단
+    assert.throws(() => deleteDrawerItem(dir, 'dd-20261207-2'), /삭제 잠금/);
+
+    // 4) 숨김 처리 → 선별·사전차단에서 제외
+    setDrawerItemHidden(dir, 'dd-20261207-2', true, {reason: '일단 숨김'});
+    const hiddenDrawer = loadDrawer(dir);
+    assert.equal(hiddenDrawer.items[0].hidden, true);
+    assert.equal(selectKnowledgeCards(hiddenDrawer, {stage: 'Y3'}).selected.length, 0);
+    assert.equal(validateKnowledgeSelection(hiddenDrawer, {stage: 'Y3', refs: [{id: 'dd-20261207-2', whereWhy: '테스트'}]}).ok, false);
+
+    // 5) 숨김 상태에서 누적 성적 '좋음'(2편 통함) → 자동 숨김 해제 + 성적 좋음(자동 복구)
+    const goodRows = [
+      {episode: 'EP42', ingredients: {designDrawerRefs: ['dd-20261207-2']}, results: {avgViewPct: 55, stayedPct: 72}, verdicts: {planning: {verdict: 'worked'}, twoAxis: {category: 'true_winner'}}},
+      {episode: 'EP43', ingredients: {designDrawerRefs: ['dd-20261207-2']}, results: {avgViewPct: 58, stayedPct: 74}, verdicts: {planning: {verdict: 'worked'}, twoAxis: {category: 'true_winner'}}},
+    ];
+    syncDrawerOutcomes(dir, goodRows);
+    const afterRestore = loadDrawer(dir).items[0];
+    assert.equal(afterRestore.hidden, false);
+    assert.equal(afterRestore.wasHidden, true);
+    assert.ok(afterRestore.autoRestoredAt);
+
+    // 6) 자동 복구 뒤 대표님이 다시 숨기면 새 성적 전까지는 반복 복구되지 않음
+    setDrawerItemHidden(dir, 'dd-20261207-2', true);
+    syncDrawerOutcomes(dir, goodRows);
+    assert.equal(loadDrawer(dir).items[0].hidden, true);
+
+    // 7) 누적 성적 저조(hold) → 삭제 잠금 자동 해제 & 삭제 시 deletedLog 남김
+    const badRows = [
+      {episode: 'EP44', ingredients: {designDrawerRefs: ['dd-20261207-2']}, results: {avgViewPct: 25, stayedPct: 30}, verdicts: {planning: {verdict: 'failed'}, twoAxis: {category: 'drop'}}},
+      {episode: 'EP45', ingredients: {designDrawerRefs: ['dd-20261207-2']}, results: {avgViewPct: 22, stayedPct: 28}, verdicts: {planning: {verdict: 'failed'}, twoAxis: {category: 'drop'}}},
+    ];
+    syncDrawerOutcomes(dir, badRows);
+    const lowItem = loadDrawer(dir).items[0];
+    assert.equal(lowItem.verdict, 'hold');
+    assert.equal(computeDrawerDeleteLock(lowItem, usedById.get('dd-20261207-2')).canDelete, true);
+    const delLow = deleteDrawerItem(dir, 'dd-20261207-2');
+    assert.equal(delLow.wasUsed, true);
+    assert.equal(loadDrawer(dir).deletedLog.length, 1);
+    assert.match(loadDrawer(dir).deletedLog[0].reason, /숨겼던 자료/);
   } finally {
     rmSync(dir, {recursive: true, force: true});
   }

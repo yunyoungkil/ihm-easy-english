@@ -3641,6 +3641,11 @@ function renderKnowledgeDrawerCardHtml() {
           return '<button class="btn btn-sm btn-drawer-cat" data-cat="' + esc(c) + '" style="font-size:11px;padding:3px 9px;' + (active ? 'background:var(--accent-cyan);color:#030712;font-weight:700;' : '') + '">' + esc(c === 'ALL' ? '전체' : c) + '</button>';
         }).join('') +
       '</div>' : '') +
+      ((Array.isArray(gDesignDrawer?.comboSynergies) && gDesignDrawer.comboSynergies.length)
+        ? '<div style="margin-bottom:8px;padding:6px 10px;border-radius:8px;background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.22);font-size:11.5px;color:#bbf7d0"><b>🔗 통한 카드 조합 시너지:</b> ' +
+          esc(gDesignDrawer.comboSynergies.slice(0, 3).map((c) => c.comboKey + ' (' + c.hitCount + '편 통함' + (c.stayedPct != null ? ' · 계속 시청 ' + c.stayedPct + '%' : '') + ')').join(' / ')) +
+          '</div>'
+        : '') +
       '<div id="drawer-items-list" class="drawer-items-grid">' +
       (filteredDrawer.length ? filteredDrawer.slice().reverse().map((it) => {
         const cats = Array.isArray(it.categories) && it.categories.length ? it.categories : ['기타'];
@@ -3648,6 +3653,13 @@ function renderKnowledgeDrawerCardHtml() {
         const capThumb = an && Array.isArray(an.capturePoints) && an.capturePoints[0] && Array.isArray(an.capturePoints[0].frames) && an.capturePoints[0].frames[0] ? an.capturePoints[0].frames[0].path : '';
         const thumb = it.imagePath || capThumb || (it.scenes && it.scenes[0] && it.scenes[0].image ? it.scenes[0].image : '');
         const reinf = Array.isArray(it.reinforcements) ? it.reinforcements : [];
+        const notes = Array.isArray(it.learningNotes) ? it.learningNotes : [];
+        const blogStats = it.blogOutcomes && typeof it.blogOutcomes === 'object' ? Object.entries(it.blogOutcomes) : [];
+        const verdictChip = it.verdict === 'good'
+          ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(34,197,94,0.2);color:#4ade80">잘 맞음</span>'
+          : (it.verdict === 'hold' || it.status === 'hold'
+            ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(248,113,113,0.2);color:#fca5a5">보류</span>'
+            : '');
         const statusChip = it.status === 'ready'
           ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(34,197,94,0.16);color:#86efac">원리 준비됨</span>'
           : (it.status === 'merged'
@@ -3663,6 +3675,8 @@ function renderKnowledgeDrawerCardHtml() {
             ((an.discardPoints || []).length ? '<div style="color:#fca5a5"><b>버릴 점(안전선 격리):</b> ' + esc(an.discardPoints.map((d) => (d.ruleId ? '[' + d.ruleId + '] ' : '') + (d.text || d.reason || '')).join(' / ')) + '</div>' : '') +
             ((an.capturePoints || []).length ? '<div style="color:#fcd34d"><b>캡처 시점:</b> ' + esc(an.capturePoints.map((pt) => pt.atSec + '초(±' + (pt.windowSec ?? 1) + 's · ' + pt.reason + (Array.isArray(pt.frames) && pt.frames.length ? ' · 그림 ' + pt.frames.length + '장' : '') + ')').join(' · ')) + '</div>' : '') +
             (reinf.length ? '<div style="color:#c4b5fd"><b>추가 사례(' + reinf.length + '건):</b> ' + esc(reinf.map((r) => (r.title || r.fromId) + (r.extraNote ? ' — ' + r.extraNote : '')).join(' / ')) + '</div>' : '') +
+            (notes.length ? '<div style="color:#a7f3d0"><b>실전 학습 메모(' + notes.length + '줄):</b> ' + esc(notes.map((n) => (n.episode ? '[' + n.episode + '] ' : '') + n.note).join(' / ')) + '</div>' : '') +
+            (blogStats.length ? '<div style="color:#bae6fd"><b>블로그 30일 실측:</b> ' + esc(blogStats.map(([bk, bo]) => bk + ' 30일+ ' + bo.maturePosts + '편(대기 ' + bo.pendingPosts + '편 · 노출 ' + (bo.impressions ?? '-') + ' · 클릭 ' + (bo.clicks ?? '-') + ')').join(' / ')) + '</div>' : '') +
           '</div>' +
         '</details>' : '';
         return '<div class="drawer-item-card">' +
@@ -3675,6 +3689,7 @@ function renderKnowledgeDrawerCardHtml() {
             cats.map((c) => '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(56,189,248,0.14);color:#7dd3fc">' + esc(c) + '</span>').join('') +
             (Array.isArray(it.targetStages) ? it.targetStages : []).map((st) => '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(167,139,250,0.15);color:#c4b5fd">' + esc(st) + '</span>').join('') +
             statusChip +
+            verdictChip +
             (reinf.length ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(192,132,252,0.18);color:#e9d5ff">사례 보강 +' + reinf.length + '</span>' : '') +
             (it.scrapeBlocked ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(248,113,113,0.16);color:#fca5a5">직접 붙여넣기 필요</span>' : '') +
             (it.imageFetchFailed ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(248,113,113,0.16);color:#fca5a5">이미지 저장 실패</span>' : '') +

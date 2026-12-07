@@ -9,10 +9,10 @@ import {fileURLToPath} from 'node:url';
 import {
   DRAWER_CATALOG_REL, DRAWER_MEDIA_REL, DRAWER_POLICY_REL,
   KNOWLEDGE_INPUT_KINDS, KNOWLEDGE_INTENT_LINE1, KNOWLEDGE_INTENT_LINE2, KNOWLEDGE_QUEUE_BATCH_SIZE, KNOWLEDGE_SOURCE_INDEX, KNOWLEDGE_STAGES,
-  addCustomIntent, addPick, applyKnowledgeAnalysis, buildCaptureTimestamps, buildDrawerOutcomeStats, buildKnowledgeSourceIndex, checkMotionRange, classifyIntentCategories, cleanupDownloadedVideo,
-  detectInputKind, extractCapturePointFrames, extractHtmlTitleAndText, extractSheetDrawerRefs, filterDrawerItems, findSimilarPrincipleCard, grabOriginalFrameArgs, hasLoginArgs, inferTargetStages, isUrl, isolateSafetyConflicts, loadDrawer, mapIntentTagsToCategories, nextDrawerId, normalizeDrawerItem, normalizeDrawerUrl,
+  addCustomIntent, addPick, appendLearningNote, applyKnowledgeAnalysis, buildBlogDrawerOutcomes, buildCaptureTimestamps, buildCardComboSynergies, buildDrawerOutcomeStats, buildKnowledgeSourceIndex, checkMotionRange, classifyIntentCategories, cleanupDownloadedVideo,
+  detectInputKind, evaluateCumulativeCardVerdict, extractCapturePointFrames, extractHtmlTitleAndText, extractSheetDrawerRefs, filterDrawerItems, findSimilarPrincipleCard, grabOriginalFrameArgs, hasLoginArgs, inferTargetStages, isUrl, isolateSafetyConflicts, loadDrawer, mapIntentTagsToCategories, mergeLearningNote, nextDrawerId, normalizeDrawerItem, normalizeDrawerUrl,
   parseSceneCsv, parseShowinfoTimes, pickQueuedBatch, picksWaitingPrompt, prepareKnowledgeAnalysisBatch, queueKnowledgeItem, removeCustomIntent, renderDrawerCatalog, renderList, renderSelectedKnowledgePrompt, renderShow, saveDrawer,
-  sceneBrowseTimes, sceneFrameTime, scenesFromCutTimes, selectKnowledgeCards, setItemTags, setPickPrompt, syncDrawerOutcomes, toCommonRelativeMediaPath,
+  sceneBrowseTimes, sceneFrameTime, scenesFromCutTimes, selectKnowledgeCards, setItemTags, setPickPrompt, syncBlogDrawerOutcomes, syncDrawerOutcomes, toCommonRelativeMediaPath,
   validateKnowledgeAnalysis, validateKnowledgeSelection, verifyDrawerSafety, ytDlpArgs,
   cardPerformanceTier, collectRecentUsedDrawerIds,
 } from '../design-drawer.mjs';
@@ -741,4 +741,128 @@ test('지식서랍 4-1~4-3: 4기준 자동 선별(단계·의도·직전3편 중
   // 정상 통과: 카드+1줄 이유, 또는 해당 없음+이유
   assert.equal(validateKnowledgeSelection(drawer, {stage: 'Y3', refs: [{id: 'dd-20261207-1', whereWhy: '도입 대비 자막 배치'}], recentUsedIds: recent.ids}).ok, true);
   assert.equal(validateKnowledgeSelection(drawer, {stage: 'Y3', refs: [], noneReason: '이번 편 주제와 맞는 카드 없음'}).ok, true);
+});
+
+test('지식서랍 5-1~5-3: 1편 보류 보호·2~3편 누적 판정·실전 학습 메모·조합 시너지·블로그 30일 분리 검증', () => {
+  // 1) 1편 저조 시 보류 보호 (evaluateCumulativeCardVerdict)
+  const singleMiss = evaluateCumulativeCardVerdict({hitCount: 0, missCount: 1});
+  assert.equal(singleMiss.verdict, 'new');
+  assert.equal(singleMiss.protectedSingle, true);
+  assert.equal(evaluateCumulativeCardVerdict({hitCount: 0, missCount: 2}).verdict, 'hold');
+  assert.equal(evaluateCumulativeCardVerdict({hitCount: 2, missCount: 1}).verdict, 'good');
+
+  const dir = mkdtempSync(join(tmpdir(), 'kdrawer-5-'));
+  try {
+    saveDrawer(dir, {
+      version: 1,
+      items: [
+        {
+          id: 'dd-20261207-1',
+          title: '핵심 카드 1',
+          status: 'ready',
+          targetStages: ['Y3'],
+          categories: ['색'],
+          analysis: {principles: ['원리 A', '원리 B', '원리 C'], translation3060: '3060 번역 1'},
+        },
+        {
+          id: 'dd-20261207-2',
+          title: '핵심 카드 2',
+          status: 'ready',
+          targetStages: ['Y3'],
+          categories: ['모션그래픽'],
+          analysis: {principles: ['모션 1', '모션 2', '모션 3'], translation3060: '3060 번역 2'},
+        },
+        {
+          id: 'dd-20261207-3',
+          title: '1편만 저조한 카드',
+          status: 'ready',
+          targetStages: ['Y3'],
+          categories: ['자막 모양'],
+          analysis: {principles: ['자막 1', '자막 2', '자막 3'], translation3060: '3060 번역 3'},
+        },
+      ],
+    });
+
+    // 2) 성적 장부 누적 동기화:
+    // - 카드 1+2는 2편 모두 통함 → verdict: 'good', comboSynergies 기록, 학습 메모 누적
+    // - 카드 3은 1편만 저조 → 보류 보호(status='ready' 유지, verdict !== 'hold')
+    const ledgerRows = [
+      {
+        episode: 'EP39',
+        ingredients: {designDrawerRefs: ['dd-20261207-1', 'dd-20261207-2']},
+        results: {avgViewPct: 54.2, stayedPct: 68.5},
+        verdicts: {planning: {verdict: 'worked'}, twoAxis: {category: 'true_winner'}},
+        reason: '첫 3초 노란 키워드 대비가 이탈을 막음',
+      },
+      {
+        episode: 'EP40',
+        ingredients: {designDrawerRefs: ['dd-20261207-1', 'dd-20261207-2']},
+        results: {avgViewPct: null, stayedPct: 71.5},
+        verdicts: {planning: {verdict: 'worked'}, twoAxis: {category: 'true_winner'}},
+        reason: '기록 없음',
+      },
+      {
+        episode: 'EP41',
+        ingredients: {designDrawerRefs: ['dd-20261207-3']},
+        results: {avgViewPct: 31.0, stayedPct: 40.0},
+        verdicts: {planning: {verdict: 'failed'}, twoAxis: {category: 'drop'}},
+        reason: '초반 자막 속도 빠름',
+      },
+    ];
+    const syncRes = syncDrawerOutcomes(dir, ledgerRows);
+    assert.equal(syncRes.updated, 3);
+    assert.equal(syncRes.comboCount, 1);
+
+    const after = loadDrawer(dir);
+    const c1 = after.items.find((x) => x.id === 'dd-20261207-1');
+    const c3 = after.items.find((x) => x.id === 'dd-20261207-3');
+    assert.equal(c1.verdict, 'good');
+    assert.equal(c1.outcomes.hitCount, 2);
+    assert.equal(c1.outcomes.avgViewPct, 54.2); // null은 빼고 실제 있는 편만 평균
+    assert.equal(c1.learningNotes.length, 1);
+    assert.equal(c1.learningNotes[0].note, '첫 3초 노란 키워드 대비가 이탈을 막음');
+    assert.equal(c1.analysis.principles[0], '원리 A'); // 원문 보존
+
+    // 1편만 저조한 카드 3은 보류 보호
+    assert.equal(c3.status, 'ready');
+    assert.notEqual(c3.verdict, 'hold');
+
+    // 수동 학습 메모 추가 및 중복 방지
+    appendLearningNote(dir, 'dd-20261207-1', '어두운 바탕 유지 필수', {episode: 'EP40'});
+    appendLearningNote(dir, 'dd-20261207-1', '어두운 바탕 유지 필수', {episode: 'EP40'});
+    assert.equal(loadDrawer(dir).items[0].learningNotes.length, 2);
+
+    // 조합 시너지 확인
+    const combos = buildCardComboSynergies(ledgerRows);
+    assert.equal(combos.length, 1);
+    assert.equal(combos[0].comboKey, 'dd-20261207-1 + dd-20261207-2');
+    assert.equal(combos[0].hitCount, 2);
+    assert.equal(combos[0].stayedPct, 70);
+
+    // 3) 블로그 30일 서치 콘솔 분리 검증 (30일 미만 대기 vs 30일 이상 실측)
+    const now = new Date('2026-12-07T12:00:00+09:00');
+    const posts = [
+      {topicId: 't1', date: '2026-11-01', url: 'https://tech.d40m.com/old', knowledgeCardIds: ['dd-20261207-1']},
+      {topicId: 't2', date: '2026-11-25', url: 'https://tech.d40m.com/new', knowledgeCardIds: ['dd-20261207-1']},
+    ];
+    const sc = {
+      pages: [
+        {url: 'https://tech.d40m.com/old', impressions: 250, clicks: 18, position: 4.2, index: {verdict: 'PASS'}},
+        {url: 'https://tech.d40m.com/new', impressions: 500, clicks: 99, position: 1.0, index: {verdict: 'PASS'}},
+      ],
+    };
+    const blogOut = buildBlogDrawerOutcomes(posts, sc, {now, blogKind: 'B4'});
+    assert.equal(blogOut['dd-20261207-1'].maturePosts, 1);
+    assert.equal(blogOut['dd-20261207-1'].pendingPosts, 1);
+    assert.equal(blogOut['dd-20261207-1'].impressions, 250); // 30일 미만 글 수치는 섞지 않음
+    assert.equal(blogOut['dd-20261207-1'].clicks, 18);
+
+    const bSync = syncBlogDrawerOutcomes(dir, {posts, searchConsole: sc, blogKind: 'B4', now});
+    assert.equal(bSync.updated, 1);
+    const c1AfterBlog = loadDrawer(dir).items.find((x) => x.id === 'dd-20261207-1');
+    assert.equal(c1AfterBlog.blogOutcomes.B4.impressions, 250);
+    assert.match(renderShow(c1AfterBlog), /블로그 30일 실측\(B4\)/);
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
 });

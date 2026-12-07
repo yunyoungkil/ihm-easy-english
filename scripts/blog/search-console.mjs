@@ -4,9 +4,11 @@
 // 결과는 data/blog/search-console.json에 덮어쓴다. 무인 실행(tech-run)이 끝날 때 자동으로 부르고, 손으로는 `collect`.
 // 권한: 블로그 로그인 토큰(google-auth.mjs BLOG_SCOPES에 webmasters 포함), 속성 sc-domain:d40m.com 소유자(2026-11-27 확인).
 
+import {existsSync} from 'node:fs';
 import {readFile, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {DRAWER_INDEX_REL, syncBlogDrawerOutcomes} from '../design-drawer.mjs';
 import {getBlogAccessToken} from './google-auth.mjs';
 
 export const SITE = 'sc-domain:d40m.com';
@@ -127,6 +129,11 @@ export async function collectSearchConsole({
     queries,
   };
   await writeFile(path.join(blogDir, outFile), `${JSON.stringify(result, null, 2)}\n`);
+  const drawerRootDir = path.resolve(blogDir, '..', '..');
+  if (existsSync(path.join(drawerRootDir, DRAWER_INDEX_REL)) && posts.some((p) => (p?.knowledgeCardIds || p?.drawerRefs || []).length)) {
+    const blogKind = host === ENGLISH_BLOG_HOST ? 'E3' : 'B4';
+    syncBlogDrawerOutcomes(drawerRootDir, {posts, searchConsole: result, blogKind, now: new Date(now)});
+  }
   return result;
 }
 

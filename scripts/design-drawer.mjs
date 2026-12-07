@@ -100,6 +100,9 @@ export const KNOWLEDGE_CAPTURE_MAX = 3; // allow-literal: 영상 캡처 시점 �
 export const KNOWLEDGE_CAPTURE_WINDOW_SEC = 1; // allow-literal: 2-0 사전 실측 기반 앞뒤 오차 보정 1초
 export const KNOWLEDGE_RECENT_WINDOW = 3; // allow-literal: 직전 2~3편 중복 배제 기본값 3편(지식서랍 4-1 확정)
 export const KNOWLEDGE_SELECT_MAX = 3; // allow-literal: 단계별 1회 자동 선별 상한 3장(지식서랍 4-1 확정)
+export const KNOWLEDGE_VERDICT_MIN_EPISODES = 2; // allow-literal: 1편 성적으로 보류 금지, 2~3편 누적 추세 기준(지식서랍 5-1 확정)
+export const KNOWLEDGE_BLOG_MIN_DAYS = 30; // allow-literal: 블로그 서치 콘솔 사후 검증 30일 기준(지식서랍 5-2 확정)
+export const KNOWLEDGE_COMBO_MIN_SIZE = 2; // allow-literal: 통한 조합 시너지 최소 카드 수 2장(지식서랍 5-2 확정)
 export const KNOWLEDGE_SOURCE_INDEX = Object.freeze([
   {id: 'wiki-voice-card', kind: 'wiki', title: '대표님 말하기 결 카드', path: 'knowledge/creator-voice-card.md', stages: ['Y2', 'Y3'], categories: ['강의·노하우'], note: '담백한 입말·진행자 전개 무기 예시'},
   {id: 'wiki-pedagogy', kind: 'wiki', title: '쉽게 이해시키는 설명 도구 서랍', path: 'knowledge/pedagogy-toolbox-2026-11-26.md', stages: ['Y2', 'Y3'], categories: ['강의·노하우'], note: '6개 영어 채널 실측 설명 무기 5종'},
@@ -856,8 +859,42 @@ export function extractSheetDrawerRefs(sheet) {
   return [...ids];
 }
 
+const HIT_TWO_AXIS = new Set(['true_winner', 'superstar_harvest']);
+const MISS_TWO_AXIS = new Set(['drop', 'click_trap', 'miss', 'low']);
+
+function classifyLedgerRowOutcome(row) {
+  const pv = String(row?.verdicts?.planning?.verdict || '').trim();
+  const tc = String(row?.verdicts?.twoAxis?.category || '').trim();
+  if (pv === 'worked' || HIT_TWO_AXIS.has(tc)) return 'hit';
+  if (pv === 'failed' || (MISS_TWO_AXIS.has(tc) && pv !== 'hold' && pv !== 'pending')) return 'miss';
+  return 'unjudged';
+}
+
 /**
- * ③ 성적 장부 행(ingredients.designDrawerRefs)에서 서랍 항목별 시청 단계 결과(평균 시청 비율·계속 시청함)를 모은다.
+ * 5-1 누적 판정: 1편 성적으로는 보류(hold)로 떨어뜨리지 않고 보호하며, 2~3편 이상 누적 추세로 'good'/'hold'를 판정한다.
+ */
+export function evaluateCumulativeCardVerdict(stats, {minEpisodes = KNOWLEDGE_VERDICT_MIN_EPISODES} = {}) {
+  const hitCount = Number(stats?.hitCount) || 0;
+  const missCount = Number(stats?.missCount) || 0;
+  const judgedCount = hitCount + missCount;
+  if (judgedCount < minEpisodes) {
+    return {
+      verdict: 'new',
+      protectedSingle: judgedCount === 1,
+      reason: judgedCount === 1 ? '1편 성적만 있어 보류 보호(최소 2편 누적 후 판정)' : '판정 표본 부족',
+    };
+  }
+  if (missCount > hitCount) {
+    return {verdict: 'hold', protectedSingle: false, reason: `누적 ${judgedCount}편 중 저조 ${missCount}편 > 통함 ${hitCount}편`};
+  }
+  if (hitCount >= 1) {
+    return {verdict: 'good', protectedSingle: false, reason: `누적 ${judgedCount}편 중 통함 ${hitCount}편`};
+  }
+  return {verdict: 'new', protectedSingle: false, reason: '판정 표본 부족'};
+}
+
+/**
+ * ③ 성적 장부 행(ingredients.designDrawerRefs)에서 서랍 항목별 시청 단계 결과(평균 시청 비율·계속 시청함·누적 통함/저조)를 모은다.
  * 실제 숫자가 있는 편만 평균내고, 없으면 null(가짜 숫자 금지).
  */
 export function buildDrawerOutcomeStats(ledgerRows = []) {
@@ -869,47 +906,231 @@ export function buildDrawerOutcomeStats(ledgerRows = []) {
     const avgViewPct = row?.results?.avgViewPct != null && row?.results?.avgViewPct !== '' && Number.isFinite(Number(row.results.avgViewPct)) ? Number(row.results.avgViewPct) : null;
     const stayedPct = row?.results?.stayedPct != null && row?.results?.stayedPct !== '' && Number.isFinite(Number(row.results.stayedPct)) ? Number(row.results.stayedPct) : null;
     const ep = row.episode || row.videoId || '';
-    for (const id of refs) {
-      if (!stats[id]) stats[id] = {usedCount: 0, episodes: [], avgViewPctList: [], stayedPctList: [], avgViewPct: null, stayedPct: null};
+    const outcome = classifyLedgerRowOutcome(row);
+    const reasonText = typeof row?.reason === 'string' && row.reason.trim() && row.reason.trim() !== '기록 없음' ? row.reason.trim() : '';
+    for (const id of [...new Set(refs)]) {
+      if (!stats[id]) {
+        stats[id] = {
+          usedCount: 0, episodes: [], avgViewPctList: [], stayedPctList: [], avgViewPct: null, stayedPct: null,
+          hitCount: 0, missCount: 0, judgedCount: 0, hitEpisodes: [], missEpisodes: [], notes: [],
+        };
+      }
       stats[id].usedCount += 1;
       if (ep && !stats[id].episodes.includes(ep)) stats[id].episodes.push(ep);
       if (avgViewPct !== null) stats[id].avgViewPctList.push(avgViewPct);
       if (stayedPct !== null) stats[id].stayedPctList.push(stayedPct);
+      if (outcome === 'hit') {
+        stats[id].hitCount += 1;
+        stats[id].judgedCount += 1;
+        if (ep && !stats[id].hitEpisodes.includes(ep)) stats[id].hitEpisodes.push(ep);
+      } else if (outcome === 'miss') {
+        stats[id].missCount += 1;
+        stats[id].judgedCount += 1;
+        if (ep && !stats[id].missEpisodes.includes(ep)) stats[id].missEpisodes.push(ep);
+      }
+      if (reasonText) stats[id].notes.push({episode: ep, note: reasonText});
     }
   }
   for (const s of Object.values(stats)) {
     if (s.avgViewPctList.length) s.avgViewPct = round1(s.avgViewPctList.reduce((a, b) => a + b, 0) / s.avgViewPctList.length);
     if (s.stayedPctList.length) s.stayedPct = round1(s.stayedPctList.reduce((a, b) => a + b, 0) / s.stayedPctList.length);
+    s.cumulativeVerdict = evaluateCumulativeCardVerdict(s).verdict;
   }
   return stats;
 }
 
+/** 카드 원문을 보존한 채 하단에 [실전 학습 메모 1줄]을 중복 없이 덧붙인다(5-1). */
+export function mergeLearningNote(item, note, {episode = '', now = new Date()} = {}) {
+  const cleanNote = String(note || '').trim();
+  if (!cleanNote) return item;
+  const cleanEp = String(episode || '').trim();
+  const prev = Array.isArray(item?.learningNotes) ? item.learningNotes : [];
+  if (prev.some((n) => n.note === cleanNote && (!cleanEp || n.episode === cleanEp))) return item;
+  return {
+    ...item,
+    learningNotes: [...prev, {at: now.toISOString(), ...(cleanEp ? {episode: cleanEp} : {}), note: cleanNote}],
+  };
+}
+
+/** 서랍 JSON에서 특정 카드에 [실전 학습 메모 1줄]을 추가 저장한다(5-1). */
+export function appendLearningNote(projectDir, itemId, note, {episode = '', now = new Date()} = {}) {
+  const cleanNote = String(note || '').trim();
+  if (!cleanNote) throw new Error('실전 학습 메모 내용을 적어 주세요.');
+  const drawer = loadDrawer(projectDir);
+  const idx = drawer.items.findIndex((it) => it.id === itemId);
+  if (idx < 0) throw new Error(`서랍에 ${itemId}가 없습니다.`);
+  const nextItem = mergeLearningNote(drawer.items[idx], cleanNote, {episode, now});
+  drawer.items[idx] = nextItem;
+  saveDrawer(projectDir, drawer);
+  return nextItem;
+}
+
+/** 5-2 통한 조합 시너지 기록: 반응이 터진 영상에서 함께 쓰인 2~3장 카드 조합별 성과를 집계한다(가짜 숫자 금지). */
+export function buildCardComboSynergies(ledgerRows = []) {
+  const combos = {};
+  const round1 = (n) => Math.round(n * 10) / 10;
+  for (const row of Array.isArray(ledgerRows) ? ledgerRows : []) {
+    if (classifyLedgerRowOutcome(row) !== 'hit') continue;
+    const refs = [...new Set((Array.isArray(row?.ingredients?.designDrawerRefs) ? row.ingredients.designDrawerRefs : []).filter(Boolean))].sort();
+    if (refs.length < KNOWLEDGE_COMBO_MIN_SIZE) continue;
+    const comboKey = refs.join(' + ');
+    const ep = row.episode || row.videoId || '';
+    const avgViewPct = row?.results?.avgViewPct != null && row?.results?.avgViewPct !== '' && Number.isFinite(Number(row.results.avgViewPct)) ? Number(row.results.avgViewPct) : null;
+    const stayedPct = row?.results?.stayedPct != null && row?.results?.stayedPct !== '' && Number.isFinite(Number(row.results.stayedPct)) ? Number(row.results.stayedPct) : null;
+    if (!combos[comboKey]) {
+      combos[comboKey] = {comboKey, cardIds: refs, hitCount: 0, episodes: [], avgViewPctList: [], stayedPctList: [], avgViewPct: null, stayedPct: null};
+    }
+    combos[comboKey].hitCount += 1;
+    if (ep && !combos[comboKey].episodes.includes(ep)) combos[comboKey].episodes.push(ep);
+    if (avgViewPct !== null) combos[comboKey].avgViewPctList.push(avgViewPct);
+    if (stayedPct !== null) combos[comboKey].stayedPctList.push(stayedPct);
+  }
+  return Object.values(combos)
+    .map((c) => ({
+      comboKey: c.comboKey,
+      cardIds: c.cardIds,
+      hitCount: c.hitCount,
+      episodes: c.episodes,
+      avgViewPct: c.avgViewPctList.length ? round1(c.avgViewPctList.reduce((a, b) => a + b, 0) / c.avgViewPctList.length) : null,
+      stayedPct: c.stayedPctList.length ? round1(c.stayedPctList.reduce((a, b) => a + b, 0) / c.stayedPctList.length) : null,
+    }))
+    .sort((a, b) => b.hitCount - a.hitCount || a.comboKey.localeCompare(b.comboKey));
+}
+
 /**
- * ③ 성적 장부 결과를 data/youtube/design-drawer.json 각 항목의 outcomes에 반영한다.
+ * ③·5-1·5-2 성적 장부 결과를 data/youtube/design-drawer.json 각 항목의 outcomes·누적 판정·실전 학습 메모·조합 시너지에 반영한다.
  * 바뀐 것이 있을 때만 파일을 쓴다.
  */
-export function syncDrawerOutcomes(projectDir, ledgerRows = []) {
+export function syncDrawerOutcomes(projectDir, ledgerRows = [], {now = new Date()} = {}) {
   const p = join(projectDir, DRAWER_INDEX_REL);
-  if (!existsSync(p)) return {updated: 0, skipped: true};
+  if (!existsSync(p)) return {updated: 0, skipped: true, comboCount: 0};
   const drawer = loadDrawer(projectDir);
-  if (!drawer.items.length) return {updated: 0, skipped: false};
+  if (!drawer.items.length) return {updated: 0, skipped: false, comboCount: 0};
   const stats = buildDrawerOutcomeStats(ledgerRows);
+  const comboSynergies = buildCardComboSynergies(ledgerRows);
   let updated = 0;
   const nextItems = drawer.items.map((it) => {
     const st = stats[it.id];
     const nextOut = st
-      ? {usedCount: st.usedCount, episodes: st.episodes, avgViewPct: st.avgViewPct, stayedPct: st.stayedPct}
+      ? {
+        usedCount: st.usedCount,
+        episodes: st.episodes,
+        avgViewPct: st.avgViewPct,
+        stayedPct: st.stayedPct,
+        hitCount: st.hitCount,
+        missCount: st.missCount,
+        judgedCount: st.judgedCount,
+      }
       : null;
-    const prevStr = JSON.stringify(it.outcomes || null);
-    const nextStr = JSON.stringify(nextOut);
-    if (prevStr === nextStr) return it;
-    updated += 1;
-    if (!nextOut) {
-      const copy = {...it};
-      delete copy.outcomes;
-      return copy;
+    const evalV = st ? evaluateCumulativeCardVerdict(st) : null;
+    let nextVerdict = it.verdict;
+    let nextStatus = it.status;
+    if (evalV && !evalV.protectedSingle && st.judgedCount >= KNOWLEDGE_VERDICT_MIN_EPISODES) {
+      nextVerdict = evalV.verdict;
+      if (evalV.verdict === 'hold') nextStatus = 'hold';
+      else if (evalV.verdict === 'good' && it.status === 'hold' && it.analysis?.principles?.length) nextStatus = 'ready';
     }
-    return {...it, outcomes: nextOut};
+    let nextItem = {...it};
+    if (st && st.notes.length) {
+      for (const n of st.notes) nextItem = mergeLearningNote(nextItem, n.note, {episode: n.episode, now});
+    }
+    const prevCheck = JSON.stringify({
+      outcomes: it.outcomes || null,
+      verdict: it.verdict,
+      status: it.status,
+      learningNotes: it.learningNotes || null,
+    });
+    if (!nextOut) delete nextItem.outcomes;
+    else nextItem.outcomes = nextOut;
+    if (nextVerdict !== undefined) nextItem.verdict = nextVerdict;
+    if (nextStatus !== undefined) nextItem.status = nextStatus;
+    const nextCheck = JSON.stringify({
+      outcomes: nextItem.outcomes || null,
+      verdict: nextItem.verdict,
+      status: nextItem.status,
+      learningNotes: nextItem.learningNotes || null,
+    });
+    if (prevCheck === nextCheck) return it;
+    updated += 1;
+    return nextItem;
+  });
+  const combosChanged = JSON.stringify(drawer.comboSynergies || []) !== JSON.stringify(comboSynergies);
+  if (updated > 0 || combosChanged) {
+    const nextDrawer = {...drawer, items: nextItems};
+    if (comboSynergies.length) nextDrawer.comboSynergies = comboSynergies;
+    else delete nextDrawer.comboSynergies;
+    saveDrawer(projectDir, nextDrawer);
+  }
+  return {updated, skipped: false, comboCount: comboSynergies.length};
+}
+
+/**
+ * 5-2 블로그(B4·E3) 30일 서치 콘솔 분리 검증:
+ * 발행 후 30일 미만 글은 pendingPosts로 대기 보호하고, 30일 이상 글만 실제 노출·클릭·색인 실적을 집계한다.
+ */
+export function buildBlogDrawerOutcomes(posts = [], searchConsole = null, {minDays = KNOWLEDGE_BLOG_MIN_DAYS, now = new Date(), blogKind = 'B4'} = {}) {
+  const byId = {};
+  const pages = Array.isArray(searchConsole?.pages) ? searchConsole.pages : [];
+  const pageByUrl = new Map(pages.filter((p) => p?.url).map((p) => [p.url, p]));
+  const round1 = (n) => Math.round(n * 10) / 10;
+
+  for (const post of Array.isArray(posts) ? posts : []) {
+    const rawRefs = [...(Array.isArray(post?.knowledgeCardIds) ? post.knowledgeCardIds : []), ...(Array.isArray(post?.drawerRefs) ? post.drawerRefs : [])];
+    const ids = [...new Set(rawRefs.flatMap((r) => String(typeof r === 'object' ? (r?.id || r?.ref || '') : r).match(DRAWER_ID_RE) || []))];
+    if (!ids.length) continue;
+    const pubMs = Date.parse(post?.date || post?.publishedAt || post?.scheduledAt || '');
+    const ageDays = Number.isFinite(pubMs) ? Math.floor((now.getTime() - pubMs) / 86_400_000) : 0;
+    const page = post?.url ? pageByUrl.get(post.url) : null;
+    for (const id of ids) {
+      if (!byId[id]) {
+        byId[id] = {
+          blogKind,
+          maturePosts: 0,
+          pendingPosts: 0,
+          clicks: null,
+          impressions: null,
+          indexedCount: 0,
+          positions: [],
+          avgPosition: null,
+          updatedAt: now.toISOString(),
+        };
+      }
+      if (ageDays < minDays) {
+        byId[id].pendingPosts += 1;
+        continue;
+      }
+      byId[id].maturePosts += 1;
+      if (page) {
+        if (Number.isFinite(Number(page.clicks))) byId[id].clicks = (byId[id].clicks ?? 0) + Number(page.clicks);
+        if (Number.isFinite(Number(page.impressions))) byId[id].impressions = (byId[id].impressions ?? 0) + Number(page.impressions);
+        if (page.index?.verdict === 'PASS') byId[id].indexedCount += 1;
+        if (Number.isFinite(Number(page.position))) byId[id].positions.push(Number(page.position));
+      }
+    }
+  }
+  for (const b of Object.values(byId)) {
+    if (b.positions.length) b.avgPosition = round1(b.positions.reduce((a, x) => a + x, 0) / b.positions.length);
+    delete b.positions;
+  }
+  return byId;
+}
+
+/** 5-2 블로그 30일 서치 콘솔 분리 검증 결과를 서랍 각 카드의 blogOutcomes[blogKind]에 반영한다. */
+export function syncBlogDrawerOutcomes(projectDir, {posts = [], searchConsole = null, blogKind = 'B4', now = new Date()} = {}) {
+  const p = join(projectDir, DRAWER_INDEX_REL);
+  if (!existsSync(p)) return {updated: 0, skipped: true};
+  const drawer = loadDrawer(projectDir);
+  if (!drawer.items.length) return {updated: 0, skipped: false};
+  const stats = buildBlogDrawerOutcomes(posts, searchConsole, {now, blogKind});
+  let updated = 0;
+  const nextItems = drawer.items.map((it) => {
+    const st = stats[it.id];
+    if (!st) return it;
+    const prev = JSON.stringify(it.blogOutcomes?.[blogKind] || null);
+    const next = JSON.stringify(st);
+    if (prev === next) return it;
+    updated += 1;
+    return {...it, blogOutcomes: {...(it.blogOutcomes || {}), [blogKind]: st}};
   });
   if (updated > 0) saveDrawer(projectDir, {...drawer, items: nextItems});
   return {updated, skipped: false};
@@ -973,7 +1194,16 @@ export function renderShow(item) {
     out.push(`꼬리표: [${(item.tags.categories || []).join(', ')}] · 옮길 원리: ${item.tags.take} · 옮기면 안 되는 것: ${item.tags.leave}`);
   }
   if (item.outcomes?.usedCount) {
-    out.push(`성과(7일): ${item.outcomes.usedCount}편(${item.outcomes.episodes.join(', ')}) · 평균 시청 비율 ${item.outcomes.avgViewPct ?? '기록 없음'}% · 계속 시청함 ${item.outcomes.stayedPct ?? '기록 없음'}%`);
+    out.push(`성과(7일): ${item.outcomes.usedCount}편(${item.outcomes.episodes.join(', ')}) · 평균 시청 비율 ${item.outcomes.avgViewPct ?? '기록 없음'}% · 계속 시청함 ${item.outcomes.stayedPct ?? '기록 없음'}% · 판정 ${item.verdict === 'good' ? '잘 맞음' : (item.verdict === 'hold' ? '보류' : '표본 누적 중')}`);
+  }
+  if (item.learningNotes?.length) {
+    out.push('실전 학습 메모:');
+    item.learningNotes.forEach((n) => out.push(`  - [${n.episode || n.at.slice(0, 10)}] ${n.note}`));
+  }
+  if (item.blogOutcomes && Object.keys(item.blogOutcomes).length) {
+    for (const [bk, bo] of Object.entries(item.blogOutcomes)) {
+      out.push(`블로그 30일 실측(${bk}): 30일+ ${bo.maturePosts}편(대기 ${bo.pendingPosts}편) · 노출 ${bo.impressions ?? '기록 없음'} · 클릭 ${bo.clicks ?? '기록 없음'}`);
+    }
   }
   (item.picks || []).forEach((p, i) => {
     const where = p.kind === 'motion' ? `${p.from}~${p.to}초 움직임(초당 ${p.fps}장, ${p.frames?.length || 0}장)` : `장면 ${p.scene} (${p.from}~${p.to}초)`;
@@ -1724,6 +1954,10 @@ if (process.argv[1] && process.argv[1].endsWith('design-drawer.mjs')) {
       const intentTags = opt.intent ? String(opt.intent).split(',').map((s) => s.trim()).filter(Boolean) : [];
       const res = selectKnowledgeCards(loadDrawer(projectDir), {stage, intentTags});
       console.log(renderSelectedKnowledgePrompt(res, {stage}));
+    } else if (cmd === 'note') {
+      if (!a || !opt.text) fail('사용법: npm run drawer -- note <id> --text="실전 학습 메모 1줄" [--episode=EP40]');
+      const item = appendLearningNote(projectDir, a, opt.text, {episode: opt.episode});
+      console.log(`실전 학습 메모 추가 완료: ${item.id} (총 ${item.learningNotes.length}줄)`);
     } else {
       console.log(renderList(loadDrawer(projectDir)));
     }

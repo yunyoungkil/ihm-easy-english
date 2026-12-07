@@ -57,6 +57,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'data/youtube/packaging-case-sources.json', label: '이웃 채널 사례 출처'},
       {path: 'data/youtube/analytics-latest.json', label: '채널 검색어·유입 실측', optional: true},
       {path: 'data/blog/english-search-console.json', label: '영어 블로그 구글 실측', optional: true},
+      {path: 'data/youtube/design-drawer.json', label: '지식서랍 E3 영어 블로그 30일 분리 검증', optional: true},
     ],
     dataOutputs: [
       {path: 'data/youtube/analytics-latest.json', label: '최신 조회·유입·검색어'},
@@ -413,6 +414,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'data/youtube/success-patterns.json', label: '통한 요소 누적'},
       {path: 'data/youtube/transform-sheets', label: '시트 근거 기록 갱신'},
       {path: 'data/youtube/episode-ledger.json', label: '성적 장부(영상 한 편 = 한 줄: 재료·7일 결과·판정)'},
+      {path: 'data/youtube/design-drawer.json', label: '지식서랍 2~3편 누적 판정·실전 학습 메모·조합 시너지', optional: true},
     ],
     refsAndRules: [
       {path: 'knowledge/style-experiments.md', label: '스타일 실험 기록'},
@@ -424,11 +426,13 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/baseline.mjs', label: '기준선 갱신'},
       {path: 'scripts/success-patterns.mjs', label: '통한 요소 기록'},
       {path: 'scripts/episode-ledger.mjs', label: '성적 장부 만들기'},
+      {path: 'scripts/design-drawer.mjs', label: '지식서랍 7일 누적 판정·카드 진화·조합 기록'},
     ],
     checks: [
       '공개 뒤 예측 칸(hypothesis) 고정 확인',
       '2축 성과 정산(클릭+시청지속, 시청지속 모르면 효자·수확 제외)',
       '성적 장부(npm run ledger)·이중 판정 대조표 갱신 → Y2 되먹임',
+      '지식서랍 2~3편 누적 판정(1편 보류 보호)·실전 학습 메모·조합 시너지 기록',
     ],
   },
   {
@@ -586,6 +590,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'data/blog/search-console.json', label: '구글 색인·노출·클릭'},
       {path: 'data/blog/english-search-console.json', label: '영어 블로그 구글 실측', optional: true},
       {path: 'output/blog/private/coupang-reports.json', label: '쿠팡 실적 (비공개 드라이브)', optional: true},
+      {path: 'data/youtube/design-drawer.json', label: '지식서랍 B4 블로그 30일 서치 콘솔 분리 검증', optional: true},
     ],
     refsAndRules: [
       {path: 'knowledge/playbooks/blog-operations.md', label: '색인 벽·실적 기준'},
@@ -597,6 +602,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     ],
     checks: [
       '구글 서치 콘솔·쿠팡 실적 실측 수집 → 아침 브리핑·B1 주제 선정 반영',
+      '지식서랍 B4 30일 이상 발행 글 서치 콘솔 분리 검증(30일 미만 대기 보호)',
     ],
   },
   {
@@ -647,6 +653,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'data/blog/english-posts.json', label: '영어 블로그 글 목록·자동 후보'},
       {path: 'data/keywords/pillar1-keywords.json', label: '기둥 1 · 영어블로그 키워드'},
       {path: 'data/blog/english-search-console.json', label: '영어 블로그 구글 실측', optional: true},
+      {path: 'data/youtube/design-drawer.json', label: '지식서랍 E3 영어 블로그 30일 분리 검증', optional: true},
     ],
     dataOutputs: [
       {path: 'data/blog/english-drafts', label: '영어 블로그 초안 보관'},
@@ -743,6 +750,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     dataOutputs: [
       {path: 'data/blog/english-posts.json', label: '영어 블로그 발행 목록'},
       {path: 'data/blog/english-search-console.json', label: '영어 블로그 구글 실측', optional: true},
+      {path: 'data/youtube/design-drawer.json', label: '지식서랍 E3 영어 블로그 30일 분리 검증', optional: true},
     ],
     refsAndRules: [
       {path: 'knowledge/playbooks/blog-operations.md', label: '블로그 운영 지침'},
@@ -756,6 +764,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     checks: [
       '구글 서치 콘솔 실측(data/blog/english-search-console.json) 수집',
       '본문 우리 영상 삽입 및 새 롱폼 설명란에 복습 글 주소 연결',
+      '지식서랍 E3 30일 이상 영어 복습 글 서치 콘솔 분리 검증',
     ],
   },
   {

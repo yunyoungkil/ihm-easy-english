@@ -2259,6 +2259,22 @@
       "ai": "Gemini 4 Neon",
       "pauseMin": 0,
       "note": ""
+    },
+    {
+      "id": "time-20261207-6",
+      "task": "지식서랍 묶음 5(5-1~5-3): 7일 누적 판정·실전 학습 메모·조합 시너지·블로그 30일 분리 검증",
+      "estimateMin": [
+        40,
+        65
+      ],
+      "startedAt": "2026-12-07T22:18:51+09:00",
+      "endedAt": "2026-12-07T22:24:16+09:00",
+      "actualMin": 5,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Gemini 4 Neon",
+      "pauseMin": 0,
+      "note": ""
     }
   ],
   "ideaComments": {

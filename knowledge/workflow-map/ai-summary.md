@@ -48,10 +48,11 @@
   - ④ AI 수리 순서 규칙 — 빨간불이면 그 단계 지난 수리 근거부터 읽고, 같은 원인이 두 번째면 자동 검사 승격을 제안한다 [S_REVIEW] 👤 사람 판단: 같은 원인인지 여부는 기계가 못 가리고 AI·사람이 지난 수리 근거를 읽고 판단한다
   - ⑤ 분량 3건·근거 없음 표시 — 상자엔 최근 수리 3건만 보이고 나머지는 접으며, 고장→정상인데 수리 기록이 없으면 경고한다 [S_REVIEW] ✅ `scripts/tests/repair-records.test.mjs`
 
-## 최근 한 일 (PC별 · 48시간 · 174건)
+## 최근 한 일 (PC별 · 48시간 · 175건)
 
 > 어느 PC가 몇 시에 어느 단계에서 무엇을 했는지. 커밋(끝의 "PC: 이름")·조사탭 쌓기 기록·knowledge/activity/<PC>.jsonl에서 모은다. PC 기록 없음 = 이 기능(12/06) 전 커밋.
-- PC별: DESKTOP-UA9AKL2 113 · PC 기록 없음 56 · DESKTOP-GPI3LM1 5
+- PC별: DESKTOP-UA9AKL2 114 · PC 기록 없음 56 · DESKTOP-GPI3LM1 5
+- 12/07 17:01 DESKTOP-UA9AKL2 저장: 지식서랍 논의 대표님 코멘트 답글 등록 및 지도 갱신 (4809a61c)
 - 12/07 16:55 DESKTOP-UA9AKL2 대표님 글: 대표님 글 자동 올림: 논의 코멘트 (discussions.json) (ceb57b33)
 - 12/07 16:29 DESKTOP-UA9AKL2 [Y1·S-검수] 저장: 수리 기록·45~90분 문구 통일·아이디어 3건 검토 및 논의 안건 2건 등록 (5e500ccf)
 - 12/07 16:27 DESKTOP-UA9AKL2 [Y1] 경쟁 분석(45~90분 랜덤): 1편 분석 · 남음 8편
@@ -71,8 +72,7 @@
 - 12/07 15:01 DESKTOP-UA9AKL2 저장: 아이디어 카드 답 코멘트: API 없이 대화 자동 분석 방안 검토 (bb8060ba)
 - 12/07 14:59 DESKTOP-UA9AKL2 대표님 글: 대표님 글 자동 올림: 메모 코멘트 (work-memos.json) (1e9ae418)
 - 12/07 14:57 DESKTOP-UA9AKL2 [Y1·S-검수] 저장: 경쟁 영상 자막 분석 주기 완화(45~90분 랜덤·1편·일 6편) 및 대기열 12편 압축 (4bc0715e)
-- 12/07 14:45 DESKTOP-UA9AKL2 대표님 글: 대표님 글 자동 올림: 아이디어 (idea-memo.md) (9931e678)
-- … 그 밖에 154건
+- … 그 밖에 155건
 
 ## PC별 준비 상태
 
@@ -1002,7 +1002,7 @@
 | 🟢 정상 | 다음 기획 입력 요약 1장(`data/youtube/next-episode-input.md`) | 매일 · 4시간 전 | Y1, 매일 루프 다음 기획 입력 요약 만들기(nextInput) | 단계 Y2 / 코드 creator-study.mjs, 국내 인기 급상승 조사(기획 시작 때 비었거나 14일 지나면 1회 · npm run korean-trends)(korean-trends.mjs), 루프·위생 화재경보기(loop-health.mjs), 7일 성적 판정(planning-outcome.mjs) 외 1 / 문서 knowledge/index.md, knowledge/youtube-operations.md 외 4 | 기획 입력(자동) — 2026-11-12 신설. 아래 여러 데이터를 한 장으로 요약한 기획의 출발점. 기획 스킬 1단계가 가장 먼저 읽고, EP30부터 `BRIEF.md` 기획 근거의 `다음 기획 입력` 줄로 인용한다(의도 명세 시험·브리핑 점검이 강 |
 | 🟢 정상 | 매일 루프 실행 기록(`data/youtube/daily-loop.json`) | 매일 루프가 끝날 때 · 16시간 전 | Y1 | 단계 S_REVIEW / 코드 루프·위생 화재경보기(loop-health.mjs), 새벽 루프 결과 PC 공유본(loop-report.mjs) | 운영 — 브리핑의 자동 루프 점검 줄 · 연결 지도의 루프 상태. 아래 공유본과 견줘 더 최근 실행을 쓴다 |
 | 🟢 정상 | 매일 루프 실행 기록 PC 공유본(담당 PC가 올림)(`data/youtube/daily-loop-shared.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 16시간 전 | Y1 | 단계 S_REVIEW / 코드 매일 자동 루프(daily-loop.mjs), 새벽 루프 결과 PC 공유본(loop-report.mjs) | 운영 — 실행 기록의 PC 공유본. 루프를 안 돌리는 PC도 지난 새벽 결과(단계별 성공·실패·검사 수)를 본다. 전에는 노트북이 옛 기록으로 "16일째 안 돎"이라 잘못 알렸다 |
-| 🟢 정상 | 새 기둥 1 · 키워드·롱테일 실측(`data/keywords/pillar1-keywords.json`) | 매일 · 3시간 전 | Y1, 매일 루프 기둥 1 키워드 창고 갱신(pillar1) | 단계 Y1, Y2, E1, C1 / 코드 성적 장부 만들기(episode-ledger.mjs), 다음 기획 입력 생성(next-episode-input.mjs), 기둥 2 경쟁 허브(자막 없음 시 5분 이하 기존 .whisper 음성인식·댓글 15+ 제목·댓글 저장)(pillar2-competitor-hub.mjs), 기획 방화벽(후보가 최근 영상과 겹치면 막고 재료 신선도 확인 · npm run plan-check)(planning-firewall.mjs) / 문서 references/07-packaging-check.md | - |
+| 🟢 정상 | 새 기둥 1 · 키워드·롱테일 실측(`data/keywords/pillar1-keywords.json`) | 매일 · 4시간 전 | Y1, 매일 루프 기둥 1 키워드 창고 갱신(pillar1) | 단계 Y1, Y2, E1, C1 / 코드 성적 장부 만들기(episode-ledger.mjs), 다음 기획 입력 생성(next-episode-input.mjs), 기둥 2 경쟁 허브(자막 없음 시 5분 이하 기존 .whisper 음성인식·댓글 15+ 제목·댓글 저장)(pillar2-competitor-hub.mjs), 기획 방화벽(후보가 최근 영상과 겹치면 막고 재료 신선도 확인 · npm run plan-check)(planning-firewall.mjs) / 문서 references/07-packaging-check.md | - |
 | 🟢 정상 | 새 기둥 2 · 경쟁 허브 대장(`data/youtube/competitor-hub-v2/ledger.json`) | 매일(14일 넘으면 오래됨) · 방금 | Y1, 매일 루프 기둥 2 경쟁 채널 수집(pillar2Hub) | 단계 Y1, Y2 / 코드 매일 자동 루프(daily-loop.mjs), 경쟁 영상 분석 대기 목록(가져오기는 줄만 쌓음)(hub-pending.mjs), 🙋 조사탭 결과 가져오기(대표님 손작업, 아침 하루 1회 · npm run studio-import)(import-studio-research.mjs), 루프·위생 화재경보기(loop-health.mjs) 외 2 / 문서 references/01-topic-and-data.md | - |
 | ⚪ 아직 없음(없어도 됨): 아직 만들어지지 않음(없어도 흐름은 돎) | 🙋 디자인 재료 서랍(대표님이 준 영상의 장면·고른 이유·프레임 단위 프롬프트, 그림은 public/reference/design-drawer)(`data/youtube/design-drawer.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · - | Y1 | 단계 Y3, Y4 / 코드 🙋 디자인 재료 서랍 넣기(대표님이 링크·파일을 줄 때 · npm run drawer -- add/pick/prompt)(design-drawer.mjs) / 문서 playbooks/design-drawer-policy.md | 기획 입력(자동) — 디자인 재료 서랍(2026-12-06 대표님): 영상마다 장면 목록·가져온 의도(5대 카테고리 자동 분류)·꼬리표(옮길 원리/두고 올 것)·고른 장면과 이유·프레임 단위 프롬프트·7일 시청 단계 결과. 장면 그림은 `public/ |
 | ⚪ 아직 없음(없어도 됨): 아직 만들어지지 않음(없어도 흐름은 돎) | 디자인 재료 서랍 요약 카탈로그(`data/youtube/design-drawer-catalog.md`) | 정해 두지 않음(일이 있을 때만 바뀜) · - | Y1 | 단계 Y3 / 코드 🙋 디자인 재료 서랍 넣기(대표님이 링크·파일을 줄 때 · npm run drawer -- add/pick/prompt)(design-drawer.mjs) / 문서 playbooks/design-drawer-policy.md | 기획 입력(지시) — 디자인 재료 서랍 요약 카탈로그(카테고리별 항목·의도·꼬리표 원리·7일 사용 편수·그림 폴더 경로) |

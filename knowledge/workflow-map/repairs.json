@@ -140,6 +140,21 @@
         "type": "test",
         "files": ["scripts/tests/dashboard-fixes.test.mjs", "scripts/tests/design-drawer.test.mjs"]
       }
+    },
+    {
+      "id": "rep-20261207-drawer-draft-wipe",
+      "stage": "Y1",
+      "relatedStages": ["S_REVIEW"],
+      "symptom": "12/07 지식서랍에서 사용자가 추가한 의도 버튼이나 유형·의도 버튼을 클릭할 때마다 입력 중이던 링크·메모·본문이 지워짐",
+      "cause": "renderCurrentTab()이 카드 전체를 다시 그릴 때 입력란 값을 보관하지 않아 value가 빈 칸으로 초기화됨",
+      "fix": {
+        "commits": ["44f864e7"],
+        "files": ["scripts/youtube-analytics-server.mjs"]
+      },
+      "verify": {
+        "type": "test",
+        "files": ["scripts/tests/dashboard-fixes.test.mjs"]
+      }
     }
   ]
 }

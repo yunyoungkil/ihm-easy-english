@@ -349,6 +349,35 @@ async function main() {
           ],
         },
       },
+      gDesignDrawer: {
+        items: [
+          {
+            id: 'dd-20261207-99',
+            inputKind: 'image',
+            source: 'https://i.pinimg.com/736x/fe/97/97/TEST_DRAWER_LONG_URL_IMAGE.jpg',
+            title: 'TEST_DRAWER_IMAGE_TITLE',
+            intentTags: ['썸네일·후킹'],
+            intent: '썸네일·후킹 · 스토리보드 예시',
+            categories: ['화면 구성', '이미지'],
+            status: 'queued',
+            imagePath: 'public/reference/design-drawer/dd-20261207-99/ref.jpg',
+          },
+          {
+            id: 'dd-20261207-98',
+            inputKind: 'web',
+            source: 'https://example.com/blocked',
+            title: 'TEST_DRAWER_WEB_TITLE',
+            intentTags: ['블로그 노하우'],
+            intent: '블로그 노하우',
+            categories: ['블로그 노하우'],
+            status: 'queued',
+            scrapeBlocked: true,
+          },
+        ],
+        intentLine1: ['강의·노하우'],
+        intentLine2: ['색·배색', '자막·타이포', '모션·전환', '편집 호흡', '썸네일·후킹'],
+        customIntents: ['블로그 노하우'],
+      },
     };
 
     const assignments = Object.keys(fixtures)
@@ -368,6 +397,7 @@ async function main() {
       renderAbSimulatorTab: ['TEST_FEED_OUR_TITLE', 'TEST_FEED_RESULT', 'TEST_FEED_WINNER', 'TEST_FEED_OUTLIER'],
       renderEpisodesTab: ['EP16 Test Title'],
       renderStudioTab: ['Video 1'],
+      renderKnowledgeDrawerTab: ['TEST_DRAWER_IMAGE_TITLE', 'TEST_DRAWER_WEB_TITLE', '블로그 노하우', '이미지'],
     };
 
     // Test rendering every active tab!

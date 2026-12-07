@@ -10,7 +10,7 @@ import {
   DRAWER_CATALOG_REL, DRAWER_MEDIA_REL, DRAWER_POLICY_REL,
   KNOWLEDGE_INPUT_KINDS, KNOWLEDGE_INTENT_LINE1, KNOWLEDGE_INTENT_LINE2,
   addCustomIntent, addPick, buildDrawerOutcomeStats, checkMotionRange, classifyIntentCategories, cleanupDownloadedVideo,
-  detectInputKind, extractHtmlTitleAndText, extractSheetDrawerRefs, filterDrawerItems, hasLoginArgs, isUrl, loadDrawer, mapIntentTagsToCategories, nextDrawerId,
+  detectInputKind, extractHtmlTitleAndText, extractSheetDrawerRefs, filterDrawerItems, hasLoginArgs, isUrl, loadDrawer, mapIntentTagsToCategories, nextDrawerId, normalizeDrawerUrl,
   parseSceneCsv, parseShowinfoTimes, picksWaitingPrompt, queueKnowledgeItem, removeCustomIntent, renderDrawerCatalog, renderList, renderShow, saveDrawer,
   sceneBrowseTimes, sceneFrameTime, scenesFromCutTimes, setItemTags, setPickPrompt, syncDrawerOutcomes,
   verifyDrawerSafety, ytDlpArgs,
@@ -205,7 +205,8 @@ test('지식서랍 1-1: 수시 입력 4종(영상·이미지·웹·붙여넣기)
     assert.equal(iItem.inputKind, 'image');
     assert.ok(iItem.imagePath.startsWith(`${DRAWER_MEDIA_REL}/`));
     assert.equal(existsSync(join(dir, iItem.imagePath)), true);
-    assert.equal(verifyDrawerSafety(dir, iItem).ok, true);
+    assert.equal(verifyDrawerSafety(dir, {items: [iItem]}).ok, true);
+    assert.equal(verifyDrawerSafety(dir, {items: [{...iItem, imagePath: 'data/outside.png'}]}).ok, false);
 
     // 3) 웹(본문 충분 → 추출, 짧은 본문 → scrapeBlocked)
     const longHtml = `<html><head><title>블로그 글</title></head><body><p>${'긴 본문 내용입니다. '.repeat(10)}</p></body></html>`;
@@ -242,6 +243,90 @@ test('지식서랍 1-1: 수시 입력 4종(영상·이미지·웹·붙여넣기)
     assert.deepEqual(mapIntentTagsToCategories(['오프닝 훅']), ['오프닝 훅']);
     assert.deepEqual(removeCustomIntent(dir, '오프닝 훅'), []);
     assert.equal(loadDrawer(dir).customIntents, undefined);
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
+});
+
+test('지식서랍 버그 회귀: 이미지 태그(기타 방지)·customIntents 보존·웹 붙여넣기·엔티티·오류 차단·중복 병합', async () => {
+  // 1) 이미지 입력은 버튼 미선택/스토리보드/로고/임의 메모여도 '이미지' 포함, '기타'로만 떨어지지 않는다
+  assert.deepEqual(mapIntentTagsToCategories([], '스토리보드 예시', {inputKind: 'image'}), ['화면 구성', '이미지']);
+  assert.deepEqual(mapIntentTagsToCategories([], '로고', {inputKind: 'image'}), ['화면 구성', '이미지']);
+  assert.deepEqual(mapIntentTagsToCategories([], '분위기 참고', {inputKind: 'image'}), ['이미지']);
+  assert.deepEqual(mapIntentTagsToCategories(['색·배색'], '', {inputKind: 'image'}), ['색', '이미지']);
+
+  // 2) HTML 엔티티 복원 + nav/header/footer 제거
+  const noisyHtml = '<html><head><title>블로그 &amp; 디자인 &#39;가이드&#39;</title></head><body><header><nav>메뉴1 메뉴2</nav></header><main><p>' + '본문 핵심 내용 &amp; 예시입니다. '.repeat(6) + '</p></main><footer>하단 저작권</footer></body></html>';
+  const parsed = extractHtmlTitleAndText(noisyHtml);
+  assert.equal(parsed.title, "블로그 & 디자인 '가이드'");
+  assert.ok(!parsed.text.includes('메뉴1'));
+  assert.ok(parsed.text.includes('본문 핵심 내용 & 예시입니다.'));
+
+  const dir = mkdtempSync(join(tmpdir(), 'kdrawer-reg-'));
+  try {
+    // 3) syncDrawerOutcomes 후에도 customIntents가 보존된다
+    addCustomIntent(dir, '오프닝 훅');
+    saveDrawer(dir, {
+      ...loadDrawer(dir),
+      items: [{id: 'dd-20261207-1', title: '샘플', mediaDir: `${DRAWER_MEDIA_REL}/dd-20261207-1`, scenes: [], picks: []}],
+    });
+    const syncRes = syncDrawerOutcomes(dir, [{episode: 'EP38', ingredients: {designDrawerRefs: ['dd-20261207-1']}, results: {avgViewPct: 55.0, stayedPct: 62.0}}]);
+    assert.equal(syncRes.updated, 1);
+    assert.deepEqual(loadDrawer(dir).customIntents, ['오프닝 훅']);
+
+    // 4) 웹 탭에서 스크래핑 막혀도 pastedText가 있으면 본문을 보존하고 scrapeBlocked를 푼다
+    const wPasted = await queueKnowledgeItem(dir, {
+      inputKind: 'web',
+      source: 'https://blog.naver.com/blocked-post',
+      pastedText: '네이버 블로그 첫 줄 제목\n' + '붙여넣은 본문 내용입니다. '.repeat(8),
+      intentTags: ['강의·노하우'],
+    }, {fetchImpl: async () => ({ok: false})});
+    assert.equal(Boolean(wPasted.scrapeBlocked), false);
+    assert.equal(wPasted.title, '네이버 블로그 첫 줄 제목');
+    assert.ok(wPasted.webExcerpt.includes('붙여넣은 본문 내용입니다.'));
+
+    // 5) 동일 URL 중복 저장 시 새 카드 대신 기존 카드에 병합한다
+    assert.equal(normalizeDrawerUrl('HTTPS://Example.COM/post/#sec'), 'https://example.com/post');
+    const dup = await queueKnowledgeItem(dir, {
+      inputKind: 'web',
+      source: 'https://BLOG.NAVER.COM/blocked-post/',
+      intentTags: ['색·배색'],
+      memo: '추가 메모',
+    }, {fetchImpl: async () => ({ok: false})});
+    assert.equal(dup.id, wPasted.id);
+    assert.equal(dup.mergedDuplicate, true);
+    assert.ok(dup.categories.includes('강의·노하우'));
+    assert.ok(dup.categories.includes('색'));
+
+    // 6) 이미지 예외 시나리오: 미지원 dataUrl, 비-URL 경로, 10MB 초과 URL, 404 이미지 실패 표시
+    await assert.rejects(() => queueKnowledgeItem(dir, {
+      inputKind: 'image',
+      imageDataUrl: 'data:text/plain;base64,SGVsbG8=',
+      memo: '테스트',
+    }), /지원하지 않는 이미지 형식/);
+    await assert.rejects(() => queueKnowledgeItem(dir, {
+      inputKind: 'image',
+      source: 'local-only.jpg',
+      memo: '테스트',
+    }), /이미지 주소/);
+    const hugeFetch = async () => ({
+      ok: true,
+      headers: {get: () => 'image/png'},
+      arrayBuffer: async () => new Uint8Array(10 * 1024 * 1024 + 1).buffer,
+    });
+    await assert.rejects(() => queueKnowledgeItem(dir, {
+      inputKind: 'image',
+      source: 'https://example.com/huge.png',
+      memo: '테스트',
+    }, {fetchImpl: hugeFetch}), /10MB/);
+    const imgFail = await queueKnowledgeItem(dir, {
+      inputKind: 'image',
+      source: 'https://example.com/missing.png',
+      memo: '로고',
+    }, {fetchImpl: async () => ({ok: false, headers: {get: () => 'text/html'}})});
+    assert.equal(imgFail.imageFetchFailed, true);
+    assert.ok(imgFail.categories.includes('이미지'));
+    assert.ok(imgFail.categories.includes('화면 구성'));
   } finally {
     rmSync(dir, {recursive: true, force: true});
   }

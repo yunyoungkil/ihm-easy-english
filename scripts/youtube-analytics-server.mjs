@@ -2357,6 +2357,85 @@ input:disabled, select:disabled {
 .quadrant-pill-q3 { background: rgba(16, 185, 129, 0.15); color: var(--accent-emerald); border: 1px solid var(--accent-emerald); box-shadow: 0 0 12px rgba(16, 185, 129, 0.25); }
 .quadrant-pill-q4 { background: rgba(139, 92, 246, 0.12); color: var(--accent-violet); border: 1px solid var(--accent-violet); }
 
+.drawer-input-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr) auto;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.drawer-image-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+.drawer-items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 10px;
+}
+.drawer-item-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #05070c;
+  min-width: 0;
+  overflow: hidden;
+}
+.drawer-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+.drawer-item-title {
+  font-weight: 700;
+  font-size: 12.5px;
+  color: var(--text-bright);
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-height: 1.4;
+}
+.drawer-item-id {
+  font-size: 10px;
+  padding: 2px 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.drawer-item-path {
+  font-size: 11px;
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+  color: #94a3b8;
+}
+.drawer-label {
+  font-size: 11.5px;
+  min-width: 92px;
+  color: #94a3b8;
+}
+.drawer-field-error {
+  border-color: #f87171 !important;
+  outline: 2px solid rgba(248, 113, 113, 0.6) !important;
+  outline-offset: 1px;
+}
+#drawer-image-file::file-selector-button {
+  background: #1e293b;
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+  margin-right: 8px;
+  font-size: 11.5px;
+}
+
 @media(max-width: 1024px) {
   .col-8, .col-6, .col-4, .col-3 { grid-column: span 12; }
   .app-container { padding: 16px; }
@@ -2370,6 +2449,11 @@ input:disabled, select:disabled {
   .header-right { width: 100%; gap: 8px; flex-wrap: wrap; }
   .header-right .live-clock { flex: 1 1 100%; text-align: center; padding: 6px 10px; }
   .header-right .btn { flex: 1 1 140px; min-width: 0; max-width: 100%; white-space: normal; justify-content: center; text-align: center; padding: 8px 10px; font-size: 12px; }
+  .category-tabs { flex-wrap: wrap; gap: 6px; overflow-x: visible; }
+  .category-tabs .tab-pill { font-size: 12px; padding: 6px 10px; }
+  .drawer-input-row { grid-template-columns: 1fr; }
+  .drawer-items-grid { grid-template-columns: 1fr; }
+  .drawer-label { min-width: auto; width: 100%; }
   .bento-card { min-width: 0; max-width: 100%; padding: 14px; }
   .card-header { flex-wrap: wrap; gap: 8px; }
 }
@@ -2473,6 +2557,8 @@ let gDrawerImageName = '';
 let gDrawerSourceDraft = '';
 let gDrawerMemoDraft = '';
 let gDrawerPasteDraft = '';
+let gDrawerNewIntentDraft = '';
+let gDrawerImageReading = false;
 let gMarketDemand = null;
 let gHubPillar1Tag = 'ALL'; // 'ALL' | '유튜브' | '가전블로그' | '영어블로그'
 let gHubFormatFilter = 'ALL'; // 'ALL' | '롱폼' | '쇼츠'
@@ -3467,12 +3553,12 @@ function renderKnowledgeDrawerCardHtml() {
   const drawerCats = drawerItems.length ? ['ALL', ...usedCats] : [];
   const filteredDrawer = gDrawerCatFilter === 'ALL'
     ? drawerItems
-    : drawerItems.filter((it) => Array.isArray(it.categories) && it.categories.includes(gDrawerCatFilter));
+    : drawerItems.filter((it) => (Array.isArray(it.categories) && it.categories.length ? it.categories : ['기타']).includes(gDrawerCatFilter));
   const kindMeta = [
     ['video', '🎬 유튜브·영상', '유튜브·영상 링크 또는 PC 파일 경로'],
     ['image', '🖼️ 이미지', '이미지 링크 입력 또는 아래 파일 선택'],
     ['web', '🌐 블로그·웹', '블로그·웹사이트 주소(http:// 또는 https://)'],
-    ['paste', '📋 직접 붙여넣기', '제목 자동 추출 — 본문은 아래 칸에 붙여넣어 주세요'],
+    ['paste', '📋 직접 붙여넣기', '출처 링크·메모 (선택 — 제목은 아래 본문 첫 줄에서 자동 추출)'],
   ];
   const curKindMeta = kindMeta.find((x) => x[0] === gDrawerInputKind) || kindMeta[0];
   const line1 = Array.isArray(gDesignDrawer?.intentLine1) ? gDesignDrawer.intentLine1 : ['강의·노하우'];
@@ -3482,7 +3568,7 @@ function renderKnowledgeDrawerCardHtml() {
     '<div class="card-header" style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">' +
       '<div>' +
         '<span class="card-title">📚 지식서랍 (' + drawerItems.length + '건 · 수시 입력 · Y1→Y2~Y4·B2·E2→Y6)</span>' +
-        '<div class="card-subtext" style="font-size:11.5px;margin-top:2px">매일 수집이 아니라 원할 때 수시 입력 · 영상은 필요한 시점만 캡처 후 원본 삭제 · 이미지는 구글 드라이브 공용 폴더 전용</div>' +
+        '<div class="card-subtext" style="font-size:12px;margin-top:2px;color:#94a3b8">매일 수집이 아니라 원할 때 수시 입력 · 영상은 필요한 시점만 캡처 후 원본 삭제 · 이미지는 구글 드라이브 공용 폴더 전용</div>' +
       '</div>' +
     '</div>' +
     '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">' +
@@ -3491,35 +3577,36 @@ function renderKnowledgeDrawerCardHtml() {
         return '<button type="button" class="btn btn-sm btn-drawer-kind" data-kind="' + esc(km[0]) + '" style="font-size:12px;padding:5px 11px;' + (active ? 'background:var(--accent-cyan);color:#030712;font-weight:700;' : '') + '">' + esc(km[1]) + '</button>';
       }).join('') +
     '</div>' +
-    '<div style="display:grid;grid-template-columns:2fr 1.4fr auto;gap:8px;align-items:center;margin-bottom:8px">' +
-      '<input id="drawer-source-input" type="text" value="' + esc(gDrawerSourceDraft) + '" placeholder="' + esc(curKindMeta[2]) + '" style="padding:8px 10px;border-radius:8px;border:1px solid var(--border-subtle);background:#05070c;color:var(--text-bright);font-size:12.5px">' +
-      '<input id="drawer-intent-input" type="text" value="' + esc(gDrawerMemoDraft) + '" placeholder="선택 메모 (예: 03:12 전환 시점, 예외 의도)" style="padding:8px 10px;border-radius:8px;border:1px solid var(--border-subtle);background:#05070c;color:var(--text-bright);font-size:12.5px">' +
+    '<div class="drawer-input-row">' +
+      '<input id="drawer-source-input" type="text" value="' + esc(gDrawerSourceDraft) + '" placeholder="' + esc(curKindMeta[2]) + '" style="min-width:0;width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border-subtle);background:#05070c;color:var(--text-bright);font-size:12.5px">' +
+      '<input id="drawer-intent-input" type="text" value="' + esc(gDrawerMemoDraft) + '" placeholder="선택 메모 (예: 03:12 전환 시점, 예외 의도)" style="min-width:0;width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border-subtle);background:#05070c;color:var(--text-bright);font-size:12.5px">' +
       '<button id="btn-drawer-add" type="button" class="btn btn-sm btn-cyan" style="padding:8px 14px;white-space:nowrap">서랍에 넣기</button>' +
     '</div>' +
-    '<div id="drawer-image-wrap" style="display:' + (gDrawerInputKind === 'image' ? 'flex' : 'none') + ';align-items:center;gap:10px;margin-bottom:8px;font-size:12px">' +
-      '<input id="drawer-image-file" type="file" accept="image/*" style="color:var(--text-normal)">' +
-      '<span id="drawer-image-name" class="card-subtext">' + esc(gDrawerImageName ? '선택됨: ' + gDrawerImageName : '이미지 링크 대신 PC 이미지 파일을 올릴 수도 있습니다') + '</span>' +
+    '<div id="drawer-image-wrap" class="drawer-image-row" style="display:' + (gDrawerInputKind === 'image' ? 'flex' : 'none') + '">' +
+      '<input id="drawer-image-file" type="file" accept="image/*" style="color:var(--text-normal);max-width:100%">' +
+      '<span id="drawer-image-name" class="card-subtext" style="color:#94a3b8">' + esc(gDrawerImageName ? '선택됨: ' + gDrawerImageName : '이미지 링크 대신 PC 이미지 파일을 올릴 수도 있습니다') + '</span>' +
+      '<button id="btn-drawer-clear-image" type="button" class="btn btn-sm" style="display:' + (gDrawerImageName ? 'inline-flex' : 'none') + ';font-size:11px;padding:2px 8px">× 해제</button>' +
     '</div>' +
     '<div id="drawer-paste-wrap" style="display:' + (gDrawerInputKind === 'paste' || gDrawerInputKind === 'web' ? 'block' : 'none') + ';margin-bottom:8px">' +
       '<textarea id="drawer-paste-input" rows="3" placeholder="' + (gDrawerInputKind === 'paste' ? '글·강의 본문을 그대로 붙여넣어 주세요' : '네이버 블로그처럼 링크 읽기가 막힌 사이트면 여기에 본문을 붙여넣어도 됩니다') + '" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border-subtle);background:#05070c;color:var(--text-bright);font-size:12px;resize:vertical">' + esc(gDrawerPasteDraft) + '</textarea>' +
     '</div>' +
     '<div style="display:flex;flex-direction:column;gap:5px;margin-bottom:8px">' +
       '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">' +
-        '<span class="card-subtext" style="font-size:11px;min-width:86px">1줄 (자동 분류):</span>' +
+        '<span class="drawer-label">1줄 (자동 분류):</span>' +
         line1.map((t) => {
           const on = gDrawerIntentTags.includes(t);
           return '<button type="button" class="btn btn-sm btn-drawer-intent" data-intent="' + esc(t) + '" style="font-size:11.5px;padding:3px 10px;' + (on ? 'background:#38bdf8;color:#030712;font-weight:700;' : '') + '">' + esc(t) + '</button>';
         }).join('') +
       '</div>' +
       '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">' +
-        '<span class="card-subtext" style="font-size:11px;min-width:86px">2줄 (시각 연출):</span>' +
+        '<span class="drawer-label">2줄 (시각 연출):</span>' +
         line2.map((t) => {
           const on = gDrawerIntentTags.includes(t);
           return '<button type="button" class="btn btn-sm btn-drawer-intent" data-intent="' + esc(t) + '" style="font-size:11.5px;padding:3px 10px;' + (on ? 'background:#a78bfa;color:#030712;font-weight:700;' : '') + '">' + esc(t) + '</button>';
         }).join('') +
       '</div>' +
       '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">' +
-        '<span class="card-subtext" style="font-size:11px;min-width:86px">3줄 (내가 추가):</span>' +
+        '<span class="drawer-label">3줄 (내가 추가):</span>' +
         customIntents.map((t) => {
           const on = gDrawerIntentTags.includes(t);
           return '<span style="display:inline-flex;align-items:center;gap:2px">' +
@@ -3527,40 +3614,41 @@ function renderKnowledgeDrawerCardHtml() {
             '<button type="button" class="btn btn-sm btn-drawer-del-intent" data-intent="' + esc(t) + '" title="이 의도 버튼 지우기" style="font-size:10px;padding:2px 6px;opacity:.7">×</button>' +
           '</span>';
         }).join('') +
-        '<span style="display:inline-flex;align-items:center;gap:4px">' +
-          '<input id="drawer-new-intent-input" type="text" placeholder="새 의도 버튼 만들기 (예: 오프닝 훅)" style="width:190px;padding:4px 8px;border-radius:6px;border:1px solid var(--border-subtle);background:#05070c;color:var(--text-bright);font-size:11.5px">' +
+        '<span style="display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap">' +
+          '<input id="drawer-new-intent-input" type="text" value="' + esc(gDrawerNewIntentDraft) + '" placeholder="새 의도 버튼 만들기 (예: 오프닝 훅)" style="width:190px;max-width:100%;padding:4px 8px;border-radius:6px;border:1px solid var(--border-subtle);background:#05070c;color:var(--text-bright);font-size:11.5px">' +
           '<button id="btn-drawer-add-intent" type="button" class="btn btn-sm" style="font-size:11px;padding:4px 9px;white-space:nowrap">+ 추가</button>' +
         '</span>' +
       '</div>' +
     '</div>' +
-    '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font-size:11.5px">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;font-size:11.5px">' +
       '<span id="drawer-cat-preview" style="color:var(--accent-cyan)">선택된 의도: ' + esc((() => { const parts = [...gDrawerIntentTags, ...(gDrawerMemoDraft.trim() ? [gDrawerMemoDraft.trim()] : [])]; return parts.length ? parts.join(' · ') : '버튼을 누르거나 메모를 적어 주세요'; })()) + '</span>' +
       '<span id="drawer-add-status" class="card-subtext"></span>' +
     '</div>' +
     '<div style="border-top:1px solid var(--border-subtle);padding-top:10px">' +
       (drawerCats.length ? '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px">' +
-        '<span class="card-subtext" style="font-size:11px">저장된 자료 보기:</span>' +
+        '<span class="card-subtext" style="font-size:11.5px;color:#94a3b8">저장된 자료 보기:</span>' +
         drawerCats.map((c) => {
           const active = gDrawerCatFilter === c;
           return '<button class="btn btn-sm btn-drawer-cat" data-cat="' + esc(c) + '" style="font-size:11px;padding:3px 9px;' + (active ? 'background:var(--accent-cyan);color:#030712;font-weight:700;' : '') + '">' + esc(c === 'ALL' ? '전체' : c) + '</button>';
         }).join('') +
       '</div>' : '') +
-      '<div id="drawer-items-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px">' +
+      '<div id="drawer-items-list" class="drawer-items-grid">' +
       (filteredDrawer.length ? filteredDrawer.slice().reverse().map((it) => {
         const cats = Array.isArray(it.categories) && it.categories.length ? it.categories : ['기타'];
         const thumb = it.imagePath || (it.scenes && it.scenes[0] && it.scenes[0].image ? it.scenes[0].image : '');
-        return '<div style="border:1px solid var(--border-subtle);border-radius:8px;padding:10px 12px;background:#05070c">' +
-          '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px">' +
-            '<div style="font-weight:700;font-size:12.5px;color:var(--text-bright)">' + esc(kindBadge(it.inputKind) + ' · ' + (it.title || it.source || it.id)) + '</div>' +
-            '<span class="tag-chip" style="font-size:10px;padding:1px 6px">' + esc(it.id) + '</span>' +
+        return '<div class="drawer-item-card">' +
+          '<div class="drawer-item-head">' +
+            '<div class="drawer-item-title">' + esc(kindBadge(it.inputKind) + ' · ' + (it.title || it.source || it.id)) + '</div>' +
+            '<span class="tag-chip drawer-item-id">' + esc(it.id) + '</span>' +
           '</div>' +
-          (it.intent ? '<div style="font-size:11.5px;color:var(--text-normal);margin-top:4px">의도: ' + esc(it.intent) + '</div>' : '') +
+          (it.intent ? '<div style="font-size:11.5px;color:var(--text-normal);margin-top:4px;overflow-wrap:anywhere">의도: ' + esc(it.intent) + '</div>' : '') +
           '<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px">' +
             cats.map((c) => '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(56,189,248,0.14);color:#7dd3fc">' + esc(c) + '</span>').join('') +
             (it.status === 'queued' ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(251,191,36,0.16);color:#fcd34d">분석 대기</span>' : '<span class="tag-chip" style="font-size:10px;padding:1px 6px">장면 ' + ((it.scenes || []).length) + '개</span>') +
             (it.scrapeBlocked ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(248,113,113,0.16);color:#fca5a5">직접 붙여넣기 필요</span>' : '') +
+            (it.imageFetchFailed ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(248,113,113,0.16);color:#fca5a5">이미지 저장 실패</span>' : '') +
           '</div>' +
-          (thumb ? '<div class="card-subtext" style="font-size:10.5px;margin-top:5px">그림 경로: ' + esc(thumb) + '</div>' : '') +
+          (thumb ? '<div class="drawer-item-path">그림 경로: ' + esc(thumb) + '</div>' : '') +
         '</div>';
       }).join('') : '<div class="card-subtext">아직 저장된 지식 자료가 없습니다. 위에서 유형을 고르고 링크나 글을 넣어 보세요.</div>') +
       '</div>' +
@@ -3568,16 +3656,25 @@ function renderKnowledgeDrawerCardHtml() {
   '</div>';
 }
 
-// 지식서랍 카드(키워드·경쟁 허브·에피소드·검색 피드 세 탭에 같은 카드가 있다)의 버튼 연결.
-// 2026-12-07 bug-20261207-3: 키워드·경쟁 허브 탭에서만 연결돼 다른 두 탭의 '서랍에 넣기'는 눌러도 아무 일도 없었다 → 어느 탭을 그리든 renderCurrentTab이 부른다.
+// 지식서랍 전용 탭(tab-knowledge-drawer)의 입력·버튼·필터 이벤트를 연결한다.
 function bindDesignDrawerEvents() {
   const syncDrawerDrafts = () => {
     const s = document.getElementById('drawer-source-input');
     const m = document.getElementById('drawer-intent-input');
     const p = document.getElementById('drawer-paste-input');
+    const ni = document.getElementById('drawer-new-intent-input');
     if (s) gDrawerSourceDraft = s.value;
     if (m) gDrawerMemoDraft = m.value;
     if (p) gDrawerPasteDraft = p.value;
+    if (ni) gDrawerNewIntentDraft = ni.value;
+  };
+  const clearFieldErrors = () => {
+    ['drawer-source-input', 'drawer-intent-input', 'drawer-paste-input', 'drawer-new-intent-input'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.style.borderColor = '';
+      el.classList.remove('drawer-field-error');
+    });
   };
   document.querySelectorAll('.btn-drawer-cat').forEach((btn) => {
     btn.onclick = () => {
@@ -3605,16 +3702,39 @@ function bindDesignDrawerEvents() {
     };
   });
   const imgFileEl = document.getElementById('drawer-image-file');
+  const clearImgBtn = document.getElementById('btn-drawer-clear-image');
+  const resetImageSelection = () => {
+    gDrawerImageDataUrl = '';
+    gDrawerImageName = '';
+    gDrawerImageReading = false;
+    if (imgFileEl) imgFileEl.value = '';
+    const nmEl = document.getElementById('drawer-image-name');
+    if (nmEl) nmEl.textContent = '이미지 링크 대신 PC 이미지 파일을 올릴 수도 있습니다';
+    if (clearImgBtn) clearImgBtn.style.display = 'none';
+  };
+  if (clearImgBtn) clearImgBtn.onclick = resetImageSelection;
   if (imgFileEl) {
     imgFileEl.onchange = () => {
       const f = imgFileEl.files && imgFileEl.files[0];
-      if (!f) { gDrawerImageDataUrl = ''; gDrawerImageName = ''; return; }
+      if (!f) { resetImageSelection(); return; }
+      if (f.size > 10 * 1024 * 1024) {
+        resetImageSelection();
+        setDrawerStatus('warn', '⚠️ 이미지 파일은 10MB 이하만 올릴 수 있습니다.');
+        return;
+      }
+      gDrawerImageReading = true;
       const reader = new FileReader();
       reader.onload = () => {
+        gDrawerImageReading = false;
         gDrawerImageDataUrl = String(reader.result || '');
         gDrawerImageName = f.name || 'image';
         const nmEl = document.getElementById('drawer-image-name');
         if (nmEl) nmEl.textContent = '선택됨: ' + gDrawerImageName;
+        if (clearImgBtn) clearImgBtn.style.display = 'inline-flex';
+      };
+      reader.onerror = () => {
+        resetImageSelection();
+        setDrawerStatus('error', '❌ 이미지 파일을 읽지 못했습니다.');
       };
       reader.readAsDataURL(f);
     };
@@ -3632,10 +3752,16 @@ function bindDesignDrawerEvents() {
   };
   if (drawerIntentEl) drawerIntentEl.oninput = refreshPreview;
   if (drawerPasteEl) drawerPasteEl.oninput = () => { gDrawerPasteDraft = drawerPasteEl.value; };
+  const autoPlaceholders = {
+    video: '유튜브·영상 링크 또는 PC 파일 경로',
+    image: '이미지 링크 입력 또는 아래 파일 선택',
+    web: '블로그·웹사이트 주소(http:// 또는 https://)',
+    paste: '출처 링크·메모 (선택 — 제목은 아래 본문 첫 줄에서 자동 추출)',
+  };
   if (drawerSourceEl) {
     drawerSourceEl.oninput = () => {
       gDrawerSourceDraft = drawerSourceEl.value;
-      if (gDrawerInputKindManual || gDrawerInputKind === 'image' || gDrawerInputKind === 'paste') return;
+      if (gDrawerInputKindManual || gDrawerInputKind === 'paste' || (gDrawerInputKind === 'image' && gDrawerImageDataUrl)) return;
       const v = drawerSourceEl.value.trim();
       if (/^https?:\\/\\//i.test(v)) {
         if (/(?:\\.(png|jpe?g|webp|gif|avif|svg)(?:[?#].*)?$|[?&]format=(?:png|jpe?g|webp|gif|avif)(?:&|$))/i.test(v)) gDrawerInputKind = 'image';
@@ -3647,6 +3773,12 @@ function bindDesignDrawerEvents() {
           b.style.color = active ? '#030712' : '';
           b.style.fontWeight = active ? '700' : '';
         });
+        drawerSourceEl.placeholder = autoPlaceholders[gDrawerInputKind] || autoPlaceholders.video;
+        if (drawerPasteEl) {
+          drawerPasteEl.placeholder = gDrawerInputKind === 'paste'
+            ? '글·강의 본문을 그대로 붙여넣어 주세요'
+            : '네이버 블로그처럼 링크 읽기가 막힌 사이트면 여기에 본문을 붙여넣어도 됩니다';
+        }
         const imgWrap = document.getElementById('drawer-image-wrap');
         const pasteWrap = document.getElementById('drawer-paste-wrap');
         if (imgWrap) imgWrap.style.display = gDrawerInputKind === 'image' ? 'flex' : 'none';
@@ -3666,30 +3798,39 @@ function bindDesignDrawerEvents() {
   };
   const addIntentBtn = document.getElementById('btn-drawer-add-intent');
   const newIntentEl = document.getElementById('drawer-new-intent-input');
+  if (newIntentEl) newIntentEl.oninput = () => { gDrawerNewIntentDraft = newIntentEl.value; };
   const submitNewIntent = async () => {
+    clearFieldErrors();
     const label = newIntentEl ? newIntentEl.value.trim() : '';
     if (!label) {
-      if (newIntentEl) { newIntentEl.style.borderColor = '#f87171'; newIntentEl.focus(); }
+      if (newIntentEl) {
+        newIntentEl.style.borderColor = '#f87171';
+        newIntentEl.classList.add('drawer-field-error');
+        newIntentEl.focus();
+      }
       setDrawerStatus('warn', '⚠️ 추가할 새 의도 버튼 이름을 적어 주세요.');
       return;
     }
-    if (newIntentEl) newIntentEl.style.borderColor = '';
+    if (addIntentBtn && addIntentBtn.disabled) return;
+    if (addIntentBtn) addIntentBtn.disabled = true;
     try {
       const res = await fetch('/api/design-drawer/intent', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({action: 'add', label}),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data?.error || '추가 실패');
       if (!gDesignDrawer) gDesignDrawer = {items: [], customIntents: []};
       gDesignDrawer.customIntents = data.customIntents || [];
       if (!gDrawerIntentTags.includes(label)) gDrawerIntentTags = [...gDrawerIntentTags, label];
+      gDrawerNewIntentDraft = '';
       syncDrawerDrafts();
       renderCurrentTab();
       setDrawerStatus('ok', '✅ 새 의도 버튼을 추가했습니다: ' + label);
     } catch (err) {
       setDrawerStatus('error', '❌ ' + err.message);
+      if (addIntentBtn) addIntentBtn.disabled = false;
     }
   };
   if (addIntentBtn) addIntentBtn.onclick = submitNewIntent;
@@ -3697,14 +3838,15 @@ function bindDesignDrawerEvents() {
   document.querySelectorAll('.btn-drawer-del-intent').forEach((btn) => {
     btn.onclick = async () => {
       const label = btn.dataset.intent || '';
-      if (!label) return;
+      if (!label || btn.disabled) return;
+      btn.disabled = true;
       try {
         const res = await fetch('/api/design-drawer/intent', {
           method: 'POST',
           headers: {'Content-Type': 'application/json'},
           body: JSON.stringify({action: 'remove', label}),
         });
-        const data = await res.json();
+        const data = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(data?.error || '삭제 실패');
         if (!gDesignDrawer) gDesignDrawer = {items: [], customIntents: []};
         gDesignDrawer.customIntents = data.customIntents || [];
@@ -3714,11 +3856,17 @@ function bindDesignDrawerEvents() {
         setDrawerStatus('ok', '🗑️ 의도 버튼을 지웠습니다: ' + label);
       } catch (err) {
         setDrawerStatus('error', '❌ ' + err.message);
+        btn.disabled = false;
       }
     };
   });
   if (drawerAddBtn) {
     drawerAddBtn.onclick = async () => {
+      clearFieldErrors();
+      if (gDrawerImageReading) {
+        setDrawerStatus('warn', '⚠️ 이미지 파일을 읽는 중입니다. 잠시만 기다려 주세요.');
+        return;
+      }
       const srcEl = document.getElementById('drawer-source-input');
       const intEl = document.getElementById('drawer-intent-input');
       const pasteEl = document.getElementById('drawer-paste-input');
@@ -3727,19 +3875,33 @@ function bindDesignDrawerEvents() {
       const pastedText = pasteEl ? pasteEl.value.trim() : '';
       const hasSource = gDrawerInputKind === 'paste' ? Boolean(pastedText) : gDrawerInputKind === 'image' ? Boolean(source || gDrawerImageDataUrl) : Boolean(source);
       const hasIntent = gDrawerIntentTags.length > 0 || Boolean(memo);
-      [srcEl, intEl, pasteEl].forEach((el) => { if (el) el.style.borderColor = ''; });
       if (!hasSource || !hasIntent) {
-        const missing = [];
         if (!hasSource) {
-          if (gDrawerInputKind === 'paste' && pasteEl) pasteEl.style.borderColor = '#f87171';
-          else if (srcEl) srcEl.style.borderColor = '#f87171';
-          missing.push(gDrawerInputKind === 'paste' ? '본문 내용' : '주소(또는 파일)');
+          if (gDrawerInputKind === 'paste' && pasteEl) {
+            pasteEl.style.borderColor = '#f87171';
+            pasteEl.classList.add('drawer-field-error');
+          } else if (srcEl) {
+            srcEl.style.borderColor = '#f87171';
+            srcEl.classList.add('drawer-field-error');
+          }
         }
-        if (!hasIntent) {
-          if (intEl) intEl.style.borderColor = '#f87171';
-          missing.push('의도 버튼 또는 메모');
+        if (!hasIntent && intEl) {
+          intEl.style.borderColor = '#f87171';
+          intEl.classList.add('drawer-field-error');
         }
-        setDrawerStatus('warn', '⚠️ ' + missing.join('와 ') + '을(를) 채워 주세요(빨간 테두리 칸).');
+        let msg = '';
+        if (!hasSource && !hasIntent) {
+          msg = gDrawerInputKind === 'paste'
+            ? '⚠️ 본문 내용과 의도 버튼 또는 메모를 채워 주세요(빨간 테두리 칸).'
+            : '⚠️ 주소(또는 파일)와 의도 버튼 또는 메모를 채워 주세요(빨간 테두리 칸).';
+        } else if (!hasSource) {
+          msg = gDrawerInputKind === 'paste'
+            ? '⚠️ 본문 내용을 채워 주세요(빨간 테두리 칸).'
+            : '⚠️ 주소(또는 파일)를 채워 주세요(빨간 테두리 칸).';
+        } else {
+          msg = '⚠️ 의도 버튼 또는 메모를 채워 주세요(빨간 테두리 칸).';
+        }
+        setDrawerStatus('warn', msg);
         const first = !hasSource ? (gDrawerInputKind === 'paste' ? pasteEl : srcEl) : intEl;
         if (first) first.focus();
         return;
@@ -3758,11 +3920,11 @@ function bindDesignDrawerEvents() {
             pastedText,
             intentTags: gDrawerIntentTags,
             memo,
-            imageDataUrl: gDrawerImageDataUrl,
-            imageName: gDrawerImageName,
+            imageDataUrl: gDrawerInputKind === 'image' ? gDrawerImageDataUrl : '',
+            imageName: gDrawerInputKind === 'image' ? gDrawerImageName : '',
           }),
         });
-        const data = await res.json();
+        const data = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(data?.error || '추가 실패');
         const drRes = await fetch('/api/design-drawer');
         if (drRes.ok) gDesignDrawer = await drRes.json();
@@ -3772,12 +3934,20 @@ function bindDesignDrawerEvents() {
         gDrawerIntentTags = [];
         gDrawerImageDataUrl = '';
         gDrawerImageName = '';
+        gDrawerImageReading = false;
         gDrawerSourceDraft = '';
         gDrawerMemoDraft = '';
         gDrawerPasteDraft = '';
-        renderCurrentTab();
+        gDrawerInputKindManual = false;
         const it = data.item || {};
-        const extra = it.scrapeBlocked ? ' · 웹 수집 막힘(본문 붙여넣기 권장)' : '';
+        const itemCats = Array.isArray(it.categories) && it.categories.length ? it.categories : ['기타'];
+        if (gDrawerCatFilter !== 'ALL' && !itemCats.includes(gDrawerCatFilter)) gDrawerCatFilter = 'ALL';
+        renderCurrentTab();
+        const extraParts = [];
+        if (it.mergedDuplicate) extraParts.push('기존 카드에 합침');
+        if (it.scrapeBlocked) extraParts.push('웹 수집 막힘(본문 붙여넣기 권장)');
+        if (it.imageFetchFailed) extraParts.push('이미지 주소 내려받기 실패');
+        const extra = extraParts.length ? ' · ' + extraParts.join(' · ') : '';
         setDrawerStatus('ok', '✅ 서랍에 넣었습니다: ' + (it.title || it.id || '') + ' · ' + ((it.categories || []).join(', ') || '기타') + extra + ' (아래 목록 맨 앞)');
       } catch (err) {
         setDrawerStatus('error', '❌ 넣지 못했습니다: ' + err.message);
@@ -6823,9 +6993,12 @@ const server = createServer(async (req, res) => {
       });
     }
     if (url.pathname === '/api/design-drawer/intent' && req.method === 'POST') {
-      const body = await readJsonBody(req);
       try {
+        const body = await readJsonBody(req);
         const action = String(body?.action || 'add').trim();
+        if (action !== 'add' && action !== 'remove') {
+          return json(res, 400, {error: '지원하지 않는 의도 작업입니다.'});
+        }
         const customIntents = action === 'remove'
           ? removeCustomIntent(projectDir, body?.label)
           : addCustomIntent(projectDir, body?.label);
@@ -6835,8 +7008,8 @@ const server = createServer(async (req, res) => {
       }
     }
     if (url.pathname === '/api/design-drawer/add' && req.method === 'POST') {
-      const body = await readJsonBody(req);
       try {
+        const body = await readJsonBody(req);
         if (body?.legacyExtract === true) {
           const source = String(body.source || '').trim();
           const intent = String(body.intent || '').trim();
@@ -6853,9 +7026,9 @@ const server = createServer(async (req, res) => {
           text: `${item.title || item.id} [${item.inputKind}] (${(item.categories || []).join(', ')})`,
           ref: item.id,
         });
-        return json(res, 200, {ok: true, item, categories: item.categories || mapIntentTagsToCategories(item.intentTags, item.intent)});
+        return json(res, 200, {ok: true, item, categories: item.categories || mapIntentTagsToCategories(item.intentTags, item.intent, {inputKind: item.inputKind})});
       } catch (err) {
-        const isClientErr = /적어 주세요|넣어 주세요|넘습니다/.test(String(err?.message || ''));
+        const isClientErr = /적어 주세요|넣어 주세요|넘습니다|선택해 주세요|지원하지 않는|비어 있습니다|JSON|너무 큽니다/.test(String(err?.message || ''));
         return json(res, isClientErr ? 400 : 500, {error: err.message});
       }
     }

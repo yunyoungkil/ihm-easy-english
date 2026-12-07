@@ -130,7 +130,10 @@ test('지식서랍 1-1: 전용 탭(tab-knowledge-drawer)으로 분리하고 입�
   for (const token of ['btn-drawer-kind', 'btn-drawer-intent', 'drawer-image-file', 'drawer-paste-input', 'drawer-new-intent-input', 'btn-drawer-add-intent', '/api/design-drawer/intent', '강의·노하우', '색·배색', '썸네일·후킹']) {
     assert.ok(src.includes(token), `지식서랍 1-1 UI 요소 누락: ${token}`);
   }
-  assert.ok(src.includes('gDrawerInputKindManual') && src.includes("if (gDrawerInputKindManual || gDrawerInputKind === 'image' || gDrawerInputKind === 'paste') return;"), '직접 고른 이미지·붙여넣기 탭에서 다른 탭으로 자동 이동하면 안 된다');
+  assert.ok(src.includes('gDrawerInputKindManual') && src.includes("if (gDrawerInputKindManual || gDrawerInputKind === 'paste' || (gDrawerInputKind === 'image' && gDrawerImageDataUrl)) return;"), '직접 고른 이미지·붙여넣기 탭 또는 업로드 이미지 파일이 있을 때만 자동 전환을 잠그고, 자동 전환된 이미지 URL에서는 다시 전환돼야 한다');
+  assert.ok(src.includes('gDrawerInputKindManual = false;'), '저장 완료 후에는 수동 유형 잠금을 풀어 다음 입력 자동 전환이 다시 동작해야 한다');
+  assert.ok(src.includes('drawer-field-error') && src.includes('.drawer-item-title') && src.includes('.drawer-input-row'), '지식서랍 오류 테두리, 긴 주소 줄바꿈, 모바일 1열 쌓기 CSS가 있어야 한다');
+  assert.ok(src.includes('이미지 저장 실패') && src.includes('btn-drawer-clear-image'), '이미지 내려받기 실패 배지와 이미지 파일 해제 버튼이 있어야 한다');
   assert.ok(src.includes('gDrawerSourceDraft') && src.includes('gDrawerMemoDraft') && src.includes('gDrawerPasteDraft') && src.includes('syncDrawerDrafts()'), '버튼 클릭 후 다시 그릴 때 입력 중인 링크·메모·본문이 지워지면 안 된다');
   assert.ok(cardFn.includes('value="\' + esc(gDrawerSourceDraft) + \'"'), '다시 그릴 때 주소 입력란 값이 보존되어야 한다');
 });

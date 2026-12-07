@@ -70,7 +70,7 @@ export function saveDrawer(projectDir, drawer) {
 }
 
 const CATEGORY_RULES = [
-  ['화면 구성', /구성|배치|레이아웃|구도|분할|프레임|여백|카드|시선|화면/],
+  ['화면 구성', /구성|배치|레이아웃|구도|분할|프레임|여백|카드|시선|화면|스토리보드|썸네일|후킹|배너|로고|아이콘|표지|포스터|일러스트|인포그래픽|도해|시안/],
   ['모션그래픽', /모션|움직임|애니|전환|트랜지션|트렌지션|박자|속도|줌|슬라이드|등장|사라/],
   ['자막 모양', /자막|캡션|말풍선|강조띠|하단|띠/],
   ['글자 모양', /글자|폰트|글꼴|타이포|굵기|크기|제목|문구/],
@@ -119,8 +119,10 @@ export function detectInputKind({source = '', pastedText = '', inputKind = ''} =
   return 'video';
 }
 
-/** 의도 버튼 2줄과 사용자 추가 버튼·선택 메모를 카테고리로 묶는다(비면 ['기타']). */
-export function mapIntentTagsToCategories(intentTags = [], memo = '') {
+const LECTURE_MEMO_RE = /강의|노하우|운영|전략|기획|가이드|비법|팁|SEO|블로그|유튜브/i;
+
+/** 의도 버튼 2줄과 사용자 추가 버튼·선택 메모를 카테고리로 묶는다(이미지는 '이미지' 포함, 비면 ['기타']). */
+export function mapIntentTagsToCategories(intentTags = [], memo = '', {inputKind = ''} = {}) {
   const tags = Array.isArray(intentTags) ? intentTags : [intentTags].filter(Boolean);
   const out = new Set();
   for (const t of tags) {
@@ -135,7 +137,9 @@ export function mapIntentTagsToCategories(intentTags = [], memo = '') {
     for (const c of classifyIntentCategories(memoText)) {
       if (c !== '기타') out.add(c);
     }
+    if (LECTURE_MEMO_RE.test(memoText)) out.add('강의·노하우');
   }
+  if (inputKind === 'image') out.add('이미지');
   return out.size ? [...out] : ['기타'];
 }
 
@@ -166,21 +170,42 @@ export function removeCustomIntent(projectDir, rawLabel) {
   return next;
 }
 
-/** HTML에서 제목과 본문 텍스트를 가볍게 뽑는다(태그·스크립트 제거). */
-export function extractHtmlTitleAndText(html = '') {
-  const raw = String(html || '');
-  const titleMatch = raw.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
-  const title = (titleMatch ? titleMatch[1] : '').replace(/\s+/g, ' ').trim();
-  const body = raw
-    .replace(/<(script|style|noscript|svg)[^>]*>[\s\S]*?<\/\1>/gi, ' ')
-    .replace(/<[^>]+>/g, ' ')
+/** HTML 엔티티를 복원한다. */
+function decodeHtmlEntities(str = '') {
+  return String(str || '')
     .replace(/&nbsp;/gi, ' ')
     .replace(/&amp;/gi, '&')
     .replace(/&lt;/gi, '<')
     .replace(/&gt;/gi, '>')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .slice(0, WEB_EXCERPT_MAX_CHARS);
+    .replace(/&quot;/gi, '"')
+    .replace(/&(apos|#39);/gi, "'")
+    .replace(/&mdash;/gi, '—')
+    .replace(/&ndash;/gi, '–')
+    .replace(/&#(\d+);/g, (_, n) => {
+      const code = Number(n);
+      return Number.isFinite(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : _;
+    })
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => {
+      const code = parseInt(hex, 16);
+      return Number.isFinite(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : _;
+    });
+}
+
+/** HTML에서 제목과 본문 텍스트를 가볍게 뽑는다(태그·스크립트·네비게이션 제거). */
+export function extractHtmlTitleAndText(html = '') {
+  const raw = String(html || '');
+  const titleMatch = raw.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+  const title = decodeHtmlEntities(titleMatch ? titleMatch[1] : '').replace(/\s+/g, ' ').trim();
+  const stripTags = (s) => decodeHtmlEntities(
+    String(s || '')
+      .replace(/<(script|style|noscript|svg)[^>]*>[\s\S]*?<\/\1>/gi, ' ')
+      .replace(/<[^>]+>/g, ' ')
+  ).replace(/\s+/g, ' ').trim();
+  const withoutChrome = raw.replace(/<(header|nav|footer|aside)[^>]*>[\s\S]*?<\/\1>/gi, ' ');
+  let body = stripTags(withoutChrome).slice(0, WEB_EXCERPT_MAX_CHARS);
+  if (body.length < SCRAPE_MIN_TEXT_CHARS) {
+    body = stripTags(raw).slice(0, WEB_EXCERPT_MAX_CHARS);
+  }
   return {title, text: body};
 }
 
@@ -238,11 +263,14 @@ export function cleanupDownloadedVideo(filePath, {isDownloaded = false} = {}) {
  */
 export function verifyDrawerSafety(projectDir, drawer) {
   const problems = [];
-  const items = Array.isArray(drawer?.items) ? drawer.items : [];
+  const items = Array.isArray(drawer?.items) ? drawer.items : (drawer?.id ? [drawer] : []);
   for (const it of items) {
     const mediaRel = String(it.mediaDir || '');
     if (mediaRel && !toPosix(mediaRel).startsWith(`${DRAWER_MEDIA_REL}/`)) {
       problems.push(`${it.id}: 그림 폴더(${mediaRel})가 ${DRAWER_MEDIA_REL}/ 밖입니다.`);
+    }
+    if (it.imagePath && !toPosix(it.imagePath).startsWith(`${DRAWER_MEDIA_REL}/`)) {
+      problems.push(`${it.id}: 이미지 파일(${it.imagePath})이 ${DRAWER_MEDIA_REL}/ 밖입니다.`);
     }
     const mediaAbs = mediaRel ? join(projectDir, mediaRel) : '';
     if ((it.sourceKind === 'url' || isUrl(it.source)) && mediaAbs && existsSync(mediaAbs)) {
@@ -475,7 +503,7 @@ export function syncDrawerOutcomes(projectDir, ledgerRows = []) {
     }
     return {...it, outcomes: nextOut};
   });
-  if (updated > 0) saveDrawer(projectDir, {items: nextItems});
+  if (updated > 0) saveDrawer(projectDir, {...drawer, items: nextItems});
   return {updated, skipped: false};
 }
 
@@ -681,6 +709,20 @@ export async function pickInDrawer(projectDir, id, opts) {
 
 // ---- 명령줄 ------------------------------------------------------------------------------
 
+/** 중복 주소 비교용 정규화(호스트 소문자, #hash 제거, 끝 슬래시 정리). */
+export function normalizeDrawerUrl(raw = '') {
+  const s = String(raw || '').trim();
+  if (!isUrl(s)) return s;
+  try {
+    const u = new URL(s);
+    u.hash = '';
+    const pathname = u.pathname.length > 1 ? u.pathname.replace(/\/+$/, '') : u.pathname;
+    return `${u.protocol.toLowerCase()}//${u.host.toLowerCase()}${pathname}${u.search}`;
+  } catch {
+    return s;
+  }
+}
+
 /**
  * 지식서랍 1-1: 대표님 수시 입력 4종(영상·이미지·블로그/웹·직접 붙여넣기)을 3초 컷으로 대기열에 저장한다.
  * 영상은 여기서 내려받지 않고(원본 없음) 제목만 가볍게 확인하며, 이미지는 구글 드라이브 참고 폴더에만 둔다.
@@ -696,45 +738,62 @@ export async function queueKnowledgeItem(projectDir, payload = {}, {fetchImpl = 
   if (inputKind === 'video' && !source) throw new Error('유튜브·영상 주소나 파일 경로를 적어 주세요.');
   if (inputKind === 'web' && !source) throw new Error('블로그·웹사이트 주소를 적어 주세요.');
   if (inputKind === 'image' && !source && !imageDataUrl) throw new Error('이미지 주소나 이미지 파일을 넣어 주세요.');
+  if (inputKind === 'image' && !imageDataUrl && !isUrl(source)) {
+    throw new Error('이미지 주소(http:// 또는 https://)를 적거나 이미지 파일을 선택해 주세요.');
+  }
   if (inputKind === 'paste' && !pastedText) throw new Error('붙여넣을 본문 내용을 적어 주세요.');
 
   const drawer = loadDrawer(projectDir);
-  const id = nextDrawerId(drawer.items, now);
-  const mediaRel = `${DRAWER_MEDIA_REL}/${id}`;
+  const normUrl = isUrl(source) ? normalizeDrawerUrl(source) : '';
+  const dupIdx = normUrl
+    ? drawer.items.findIndex((it) => it.inputKind === inputKind && isUrl(it.source) && normalizeDrawerUrl(it.source) === normUrl)
+    : -1;
+  const existingItem = dupIdx >= 0 ? drawer.items[dupIdx] : null;
+
+  const id = existingItem ? existingItem.id : nextDrawerId(drawer.items, now);
+  const mediaRel = existingItem?.mediaDir || `${DRAWER_MEDIA_REL}/${id}`;
   let title = String(payload.title || '').trim();
-  let imagePath = '';
+  let imagePath = existingItem?.imagePath || '';
   let imageFetchFailed = false;
-  let webExcerpt = '';
+  let webExcerpt = existingItem?.webExcerpt || '';
   let scrapeBlocked = false;
 
   if (inputKind === 'video' && isUrl(source) && /(?:youtube\.com|youtu\.be)/i.test(source) && !title && typeof fetchImpl === 'function') {
-    try {
-      const oRes = await fetchImpl(`https://www.youtube.com/oembed?url=${encodeURIComponent(source)}&format=json`, {signal: AbortSignal.timeout(OEMBED_TIMEOUT_MS)});
-      if (oRes?.ok) {
-        const oj = await oRes.json();
-        if (oj?.title) title = String(oj.title).trim();
-      }
-    } catch { /* 제목 조회 실패 시 source 유지 */ }
+    if (!existingItem?.title || existingItem.title === source) {
+      try {
+        const oRes = await fetchImpl(`https://www.youtube.com/oembed?url=${encodeURIComponent(source)}&format=json`, {signal: AbortSignal.timeout(OEMBED_TIMEOUT_MS)});
+        if (oRes?.ok) {
+          const oj = await oRes.json();
+          if (oj?.title) title = String(oj.title).trim();
+        }
+      } catch { /* 제목 조회 실패 시 source 유지 */ }
+    }
   } else if (inputKind === 'image') {
     const mediaAbs = join(projectDir, mediaRel);
-    const dataMatch = imageDataUrl.match(/^data:image\/(png|jpe?g|webp|gif);base64,([A-Za-z0-9+/=]+)$/i);
-    if (dataMatch) {
-      const ext = dataMatch[1].toLowerCase() === 'jpeg' ? 'jpg' : dataMatch[1].toLowerCase();
-      const buf = Buffer.from(dataMatch[2], 'base64');
+    if (imageDataUrl) {
+      const dataMatch = imageDataUrl.match(/^data:image\/(png|jpe?g|webp|gif|avif|svg\+xml|bmp);base64,([A-Za-z0-9+/=\s]+)$/i);
+      if (!dataMatch) throw new Error('지원하지 않는 이미지 형식입니다(PNG·JPG·WEBP·GIF·AVIF·SVG·BMP).');
+      const rawType = dataMatch[1].toLowerCase();
+      const ext = rawType === 'jpeg' ? 'jpg' : rawType === 'svg+xml' ? 'svg' : rawType;
+      const buf = Buffer.from(dataMatch[2].replace(/\s+/g, ''), 'base64');
+      if (!buf.length) throw new Error('이미지 파일이 비어 있습니다.');
       if (buf.length > MAX_IMAGE_DATA_BYTES) throw new Error('이미지 파일이 10MB를 넘습니다.');
       mkdirSync(mediaAbs, {recursive: true});
       imagePath = `${mediaRel}/ref.${ext}`;
       writeFileSync(join(projectDir, imagePath), buf);
       if (!title && payload.imageName) title = String(payload.imageName).trim();
-    } else if (isUrl(source) && typeof fetchImpl === 'function') {
+    } else if (isUrl(source) && !imagePath && typeof fetchImpl === 'function') {
       try {
         const iRes = await fetchImpl(source, {signal: AbortSignal.timeout(FETCH_TIMEOUT_MS)});
         const ct = String(iRes?.headers?.get?.('content-type') || '').toLowerCase();
         if (iRes?.ok && ct.startsWith('image/')) {
           const extRaw = ct.split('/')[1]?.split(';')[0] || 'png';
-          const ext = extRaw === 'jpeg' ? 'jpg' : /^(png|jpg|webp|gif)$/.test(extRaw) ? extRaw : 'png';
+          const ext = extRaw === 'jpeg' ? 'jpg' : extRaw === 'svg+xml' ? 'svg' : /^(png|jpg|webp|gif|avif|bmp)$/.test(extRaw) ? extRaw : 'png';
           const buf = Buffer.from(await iRes.arrayBuffer());
-          if (buf.length <= MAX_IMAGE_DATA_BYTES) {
+          if (buf.length > MAX_IMAGE_DATA_BYTES) throw new Error('이미지 파일이 10MB를 넘습니다.');
+          if (!buf.length) {
+            imageFetchFailed = true;
+          } else {
             mkdirSync(mediaAbs, {recursive: true});
             imagePath = `${mediaRel}/ref.${ext}`;
             writeFileSync(join(projectDir, imagePath), buf);
@@ -742,13 +801,14 @@ export async function queueKnowledgeItem(projectDir, payload = {}, {fetchImpl = 
         } else {
           imageFetchFailed = true;
         }
-      } catch {
+      } catch (err) {
+        if (/10MB/.test(String(err?.message || ''))) throw err;
         imageFetchFailed = true;
       }
     }
   } else if (inputKind === 'web') {
     if (!isUrl(source)) throw new Error('블로그·웹사이트는 http:// 또는 https:// 주소를 적어 주세요.');
-    if (typeof fetchImpl === 'function') {
+    if (!webExcerpt && typeof fetchImpl === 'function') {
       try {
         const wRes = await fetchImpl(source, {signal: AbortSignal.timeout(FETCH_TIMEOUT_MS)});
         if (wRes?.ok) {
@@ -758,12 +818,48 @@ export async function queueKnowledgeItem(projectDir, payload = {}, {fetchImpl = 
         }
       } catch { /* 수집 막힘 */ }
     }
+    if (webExcerpt.length < SCRAPE_MIN_TEXT_CHARS && pastedText) {
+      webExcerpt = pastedText.slice(0, WEB_EXCERPT_MAX_CHARS);
+    }
+    if (!title && pastedText) {
+      const firstLine = pastedText.split(/\r?\n/).map((l) => l.trim()).find(Boolean) || '';
+      title = firstLine.slice(0, PASTE_TITLE_MAX_CHARS);
+    }
     if (webExcerpt.length < SCRAPE_MIN_TEXT_CHARS) scrapeBlocked = true;
   } else if (inputKind === 'paste') {
     if (!title) {
       const firstLine = pastedText.split(/\r?\n/).map((l) => l.trim()).find(Boolean) || '';
       title = firstLine.slice(0, PASTE_TITLE_MAX_CHARS);
     }
+  }
+
+  if (existingItem) {
+    const mergedTags = [...new Set([...(existingItem.intentTags || []), ...intentTags])];
+    const existingMemoParts = String(existingItem.intent || '').split(' · ').map((x) => x.trim()).filter((x) => x && !mergedTags.includes(x));
+    const mergedMemos = [...new Set([...existingMemoParts, ...(memo ? [memo] : [])])];
+    const mergedIntentText = [...mergedTags, ...mergedMemos].filter(Boolean).join(' · ');
+    const mergedCats = [...new Set([
+      ...(Array.isArray(existingItem.categories) ? existingItem.categories.filter((c) => c !== '기타') : []),
+      ...mapIntentTagsToCategories(mergedTags, mergedMemos.join(' '), {inputKind}),
+    ])];
+    const updatedItem = {
+      ...existingItem,
+      title: title || existingItem.title || source || id,
+      intentTags: mergedTags,
+      intent: mergedIntentText || existingItem.intent || '',
+      categories: mergedCats.length ? mergedCats : ['기타'],
+      ...(imagePath ? {imagePath} : {}),
+      ...(webExcerpt ? {webExcerpt} : {}),
+      ...(pastedText ? {pastedText: pastedText.slice(0, WEB_EXCERPT_MAX_CHARS)} : {}),
+      updatedAt: now.toISOString(),
+    };
+    if (imagePath) delete updatedItem.imageFetchFailed;
+    else if (imageFetchFailed) updatedItem.imageFetchFailed = true;
+    if (!scrapeBlocked && webExcerpt.length >= SCRAPE_MIN_TEXT_CHARS) delete updatedItem.scrapeBlocked;
+    else if (scrapeBlocked) updatedItem.scrapeBlocked = true;
+    drawer.items[dupIdx] = updatedItem;
+    saveDrawer(projectDir, drawer);
+    return {...updatedItem, mergedDuplicate: true};
   }
 
   const intentText = [...intentTags, memo].filter(Boolean).join(' · ');
@@ -774,13 +870,13 @@ export async function queueKnowledgeItem(projectDir, payload = {}, {fetchImpl = 
     title: title || source || id,
     intentTags,
     intent: intentText,
-    categories: mapIntentTagsToCategories(intentTags, memo),
+    categories: mapIntentTagsToCategories(intentTags, memo, {inputKind}),
     status: 'queued',
     mediaDir: mediaRel,
     ...(imagePath ? {imagePath} : {}),
     ...(imageFetchFailed ? {imageFetchFailed: true} : {}),
     ...(webExcerpt ? {webExcerpt} : {}),
-    ...(inputKind === 'paste' ? {pastedText: pastedText.slice(0, WEB_EXCERPT_MAX_CHARS)} : {}),
+    ...(pastedText ? {pastedText: pastedText.slice(0, WEB_EXCERPT_MAX_CHARS)} : {}),
     ...(scrapeBlocked ? {scrapeBlocked: true} : {}),
     scenes: [],
     picks: [],

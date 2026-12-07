@@ -1,0 +1,274 @@
+{
+  "videoId": "IZKC4vyJPn8",
+  "matchedKeyword": "",
+  "sourceTag": "조사탭-쇼츠-실적우수",
+  "analysisModels": [
+    "gemini-4-hydrogen-high"
+  ],
+  "transcriptSource": "youtube",
+  "collectedVia": [
+    "인사이트 조사탭"
+  ],
+  "studioFoldsHint": 46,
+  "format": "쇼츠",
+  "title": "디저트에 1만 시간 쓴 앤 해서웨이",
+  "channelId": "UCZH5gqdGQs3IKoEOGAYuvdw",
+  "channelTitle": "아하영어 AhaEn",
+  "publishedAt": "2026-09-11T09:00:17Z",
+  "durationSec": 48,
+  "stats": {
+    "viewCount": 1190475,
+    "likeCount": 14886,
+    "commentCount": 101
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-07T07:26:23.420Z",
+    "outlierRatio": 46,
+    "ratioDenominator": 1072,
+    "ratioPeerCount": 19,
+    "ratioStatus": "ok",
+    "ratioReason": null,
+    "ratioSource": "유튜브 스튜디오",
+    "computedRatio": 1110.52
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 48,
+    "keptCount": 40,
+    "droppedByRule": {
+      "ownerOrLink": 1,
+      "praiseOrEmoji": 0,
+      "commercialInquiry": 0,
+      "techComplaint": 0,
+      "tooShort": 7
+    }
+  },
+  "quoteVerification": {
+    "total": 44,
+    "verified": 44,
+    "dropped": 0,
+    "passRate": 100
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "유명인(앤 해서웨이) + 극단적 수치('1만 시간') + 의외의 일상 소재('디저트') 결합형 호기심 훅",
+        "why": "인지도 높은 배우와 '1만 시간의 법칙'을 떠올리게 하는 구체적 숫자, 본업과 무관한 '디저트'를 조합해 정보 공백(Curiosity Gap)을 만든다. '영어 공부'를 제목에서 숨겨 학습 피로도를 없애고, 48초 쇼츠에 맞는 가벼운 가십·토크 소비 심리를 자극해 46배 성과로 이어지게 한다.",
+        "quote": "디저트에 1만 시간 쓴 앤 해서웨이"
+      },
+      "descriptionPattern": {
+        "structure": "최상단 쇼츠·영어 키워드 해시태그 5개 → 영문 채널 포맷 안내(셀럽 인터뷰 기반 실전 영어, 자막/번역/어휘/해설) 및 공정이용(Fair Use) 고지 → 핵심 표현 6개 요약 리스트 → 최하단 아하영어 멤버십 가입 유도 CTA 및 URL",
+        "tags": [
+          "#shorts",
+          "#실전영어회화",
+          "#인터뷰영어",
+          "#영어회화",
+          "#영어공부"
+        ],
+        "quote": "Here are the key expressions from today’s clip 👇 1)innately: 본래부터, 타고나길 2)significant: 중요한, 의미 있는 3)crush ~: ~을 엄청 잘하다 4)for instance: 예를 들면 5)vibe with someon"
+      },
+      "synergy": "제목에서 학습 키워드를 배제하고 셀럽의 의외성으로 클릭 진입 장벽을 최대한 낮춘 뒤, 설명란의 해시태그와 6가지 핵심 표현 정리로 시청 경험에 즉각적인 영어 학습 효용을 부여한다. 재미로 들어온 시청자를 자연스럽게 영어 학습자로 전환하고 하단 멤버십 CTA까지 연결하는 구조다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "디저트를 좋아한다는 가벼운 고백 뒤에, '디저트를 잘 시키냐'는 질문을 '아니, 엄청 잘 시켜(No, I'm great)'로 받아쳐 초반 3초 만에 자신감과 웃음으로 시선을 사로잡는 훅",
+        "quote": "I love dessert. >> Are you a good dessert orderer? >> No, I'm great."
+      },
+      "curiosityOpenClose": {
+        "what": "디저트를 보고 '카라멜일까 사과일까?'라는 질문으로 선택지의 궁금증을 연 뒤, 잠시 응시하다 '배(Pear)'라고 답해 실제로 맞혔다고 밝히며 호기심을 해소함",
+        "quote": "And she looked at it and she said, \"Do you think it's caramel or apple?\" And I stared at it, and I said, \"Pear.\" I was right."
+      },
+      "causality": {
+        "what": "원래 타고난 자신감이 없는 성격이라는 전제와 그럼에도 디저트 주문을 압도적으로 잘한다는 선언의 중요성을 접속사 'so'로 인과 연결해 설득력을 높임",
+        "quote": "I am not an innately confident person, so please understand how significant it is when I say I crush ordering dessert."
+      },
+      "openLoops": [
+        {
+          "what": "화자의 당당한 선언 직후 상대방이 구체적인 사례를 요구하며 실제 성공 일화가 무엇인지 궁금증을 남기는 오픈 루프",
+          "quote": "Give me an example. Give me a for instance."
+        },
+        {
+          "what": "최근 디너 파티에서 처음 만난 여성과 친구처럼 분위기가 잘 통하던 상황을 제시하며 곧 일어날 사건에 대한 기대감을 형성함",
+          "quote": "Recently, I was at a dinner party, which ended up itself was pretty cool. And I was sitting there next to this woman, and you know when like you're friend vibin"
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "평범한 칭찬형 질문('good')을 'No'로 한 번 부정한 뒤 곧바로 'great'으로 격상시켜 대화의 예상 흐름을 깨는 반전",
+          "quote": "Are you a good dessert orderer? >> No, I'm great."
+        },
+        {
+          "what": "감사 인사와 관객의 환호·박수 반응으로 분위기를 띄운 뒤, 'Recently'를 기점으로 본격적인 과거 스토리텔링으로 장면을 전환함",
+          "quote": "Thanks. [cheering] >> [applause] >> Recently, I was at a dinner party"
+        }
+      ],
+      "viewerActions": [
+        {
+          "what": "별도의 구독·좋아요 유도는 없으며, 대신 자신의 말이 얼마나 의미 있는 선언인지 이해해 달라며 청자·시청자의 정서적 공감과 집중을 직접 요청함",
+          "quote": "please understand how significant it is when I say I crush ordering dessert."
+        },
+        {
+          "what": "새로운 사람과 금세 친해지는 느낌을 아느냐고 되물어 청자·시청자가 자신의 경험을 떠올리며 이야기에 호응하도록 유도함",
+          "quote": "you know when like you're friend vibing with someone, it's a new person?"
+        }
+      ],
+      "evidenceOrAnalogy": {
+        "what": "디저트 주문 실력에 대한 주장을 뒷받침하기 위해, 케이크와 젤라토 아래 깔린 소스의 정체를 겉모습만 보고 정확히 맞힌 구체적 경험담을 증거로 제시함",
+        "quote": "it was a piece of cake with some gelato on top, and it was set in a sauce. And she looked at it and she said, \"Do you think it's caramel or apple?\" And I stared"
+      },
+      "speechAndPacing": {
+        "what": "'And I stared at it', 'and I said', '\"Pear.\"', 'I was right.'로 호흡을 짧게 끊어 긴장감과 코믹한 타이밍을 만든 뒤, 빠른 핑퐁 확인 질문으로 리듬을 마무리함",
+        "quote": "And I stared at it, and I said, \"Pear.\" I was right. >> It was a pear sauce? >> sauce."
+      },
+      "endingPayoff": {
+        "what": "'진짜 배 소스였냐'는 상대의 재확인에 마지막 한 단어('sauce.')로 담백하게 맞장구치며 초반의 '디저트 주문 실력이 대단하다'는 호언장담을 유쾌하게 회수함",
+        "quote": "I was right. >> It was a pear sauce? >> sauce."
+      }
+    },
+    "comments": {
+      "resonated": [
+        {
+          "point": "사소하고 가벼운 주제를 유쾌하게 주고받는 미국식 스몰토크·유머 문화에 대한 높은 공감",
+          "quote": "미국인들 제일 장점이 이런 쓸데없는 얘기 재밌게 잘 주고받는 문화 인것 같음."
+        },
+        {
+          "point": "과거 컵케이크 일화에서 이어지는 화자의 일관된 디저트 취향과 캐릭터성에 대한 팬들의 인정",
+          "quote": "이언니는 컵케잌을 샌드윗지형태로 먹었을때부터 인정임👍"
+        },
+        {
+          "point": "디저트라는 가벼운 소재로 창의성과 주관을 유머러스하게 풀어내는 말하기 방식에 대한 동경",
+          "quote": "디저트이야기로 자신의 창의성과 주관이 얼마나 또렸한지 보여주는 유머~~배우고싶다."
+        },
+        {
+          "point": "영상 속 원어민 대화를 통해 실용적인 영어 듣기 연습과 표현 학습을 얻어가는 만족감",
+          "quote": "🎉🎉🎉🎉🎉 영어듣기 연습하고 가융"
+        },
+        {
+          "point": "영상에서 건진 유용한 영어 표현에 대한 감사와 학습 효능감",
+          "quote": "진짜 좋은 표현을 배우고갑니다 땡큐❤"
+        },
+        {
+          "point": "톱급 연기력·인성·말주변을 모두 갖춘 매력에 대한 호감과 한국 배우와의 비유 공감",
+          "quote": "생김새 제외하고 배우로서 탑급+인성좋음+말주변 좋은걸로치면 전지현느낌일까?"
+        }
+      ],
+      "painPoints": [
+        {
+          "pain": "Are you~ 형태의 질문에 No로 부정 응답을 한 뒤 I'm great을 덧붙이는 영어식 회화 구조에 대한 혼란",
+          "quote": "Are you~ 라고 물어도 no라고 대답하는 거 헷갈린다..ㅜㅜi'm great을 붙여서 괜찮은 건가"
+        },
+        {
+          "pain": "영상에 등장한 관용 표현(In and of itself)의 뜻을 몰라 문맥 이해에 막힘이 발생함",
+          "quote": "In and of itself는 무슨뜻이에용"
+        },
+        {
+          "pain": "비원어민으로서 영어 댓글 작성 시 철자 실수(dessert/desert)에 대해 문법 지적을 당하는 심리적 부담감",
+          "quote": "Ordering desert is a skill? Edit: oh no i misspelled a word in a non native language call the grammarpolice oh no they already here"
+        }
+      ],
+      "unanswered": [
+        {
+          "question": "Are you~ 질문에 No로 대답하면서 뒤에 I'm great을 붙여도 자연스럽고 맞는 표현인지에 대한 질문",
+          "quote": "Are you~ 라고 물어도 no라고 대답하는 거 헷갈린다..ㅜㅜi'm great을 붙여서 괜찮은 건가"
+        },
+        {
+          "question": "영상 속 표현 'In and of itself'의 정확한 뜻에 대한 질문",
+          "quote": "In and of itself는 무슨뜻이에용"
+        }
+      ],
+      "rawVocabulary": [
+        {
+          "word": "와플대학 교수님",
+          "quote": "다들 잊었냐? 앤 해서워이는 컵케이크를 완벽하게 먹는 법을 알려주신 여왕이시다. 그것만 봐도 와플대학 교수님인걸 알 수 있음"
+        },
+        {
+          "word": "개웃김",
+          "quote": "MC 안경 벗는 거 개웃김"
+        },
+        {
+          "word": "맛있게 벗는다",
+          "quote": "안경 진짜 맛있게 벗는다ㅋㅋㅋㅋㅋ"
+        },
+        {
+          "word": "페어~!",
+          "quote": "사람 자체가 너무 귀엽다 페어~! 하고 저 위풍당당한 표정좀봐ㅋㅋ"
+        },
+        {
+          "word": "레전드 밤티임",
+          "quote": "얼굴보느라 몰랐는데 보다보니 드레스 레전드 밤티임 앤 해서웨이라서 간신히 살렸다 진짜"
+        },
+        {
+          "word": "개밤티네",
+          "quote": "세삼 드래스 개밤티네..."
+        },
+        {
+          "word": "와워즈롸잇",
+          "quote": "와워즈롸잇 하면서 손가락 튕구는거 너무 귀여움ㅋㅋ"
+        },
+        {
+          "word": "호감뿜뿜",
+          "quote": "너무 인간미 넘친다 재밌고 ㅋㅋ 호감뿜뿜"
+        },
+        {
+          "word": "grammarpolice",
+          "quote": "Ordering desert is a skill? Edit: oh no i misspelled a word in a non native language call the grammarpolice oh no they already here"
+        }
+      ],
+      "sceneToCommentLinks": [
+        {
+          "cause": "MC가 대화 도중 타이밍을 맞춰 안경을 벗는 리액션 장면",
+          "reaction": "타이밍과 제스처가 찰져서 가장 웃기다는 폭발적인 반응",
+          "quote": "저 안경 벗는게 너무 웃김"
+        },
+        {
+          "cause": "MC가 결정적인 순간에 안경을 벗는 장면",
+          "reaction": "절묘한 타이밍에 폭소하는 반응",
+          "quote": "안경벗는 타이밍😂😂"
+        },
+        {
+          "cause": "화자가 '페어~!(pear)'라고 말하며 위풍당당한 표정을 짓는 장면",
+          "reaction": "말투와 표정 자체가 귀엽고 사랑스럽다는 반응",
+          "quote": "사람 자체가 너무 귀엽다 페어~! 하고 저 위풍당당한 표정좀봐ㅋㅋ"
+        },
+        {
+          "cause": "질문에 'No, I'm great.'라고 대답하는 장면",
+          "reaction": "답변 태도와 말투에 반했다는 호감 반응",
+          "quote": "No, I'm great. 할때 반했다😍"
+        },
+        {
+          "cause": "화자가 뿌듯한 표정으로 자랑하듯 이야기하는 장면",
+          "reaction": "자랑스러워하는 모습이 귀엽다는 반응",
+          "quote": "ㅋㅋㅋㅋㅋ뿌듯해서 자랑하는거 귀여우심"
+        },
+        {
+          "cause": "'와워즈롸잇(I was right)'라고 말하며 손가락을 튕기는 제스처 장면",
+          "reaction": "손가락 튕기는 동작과 말투가 귀엽다는 반응",
+          "quote": "와워즈롸잇 하면서 손가락 튕구는거 너무 귀여움ㅋㅋ"
+        },
+        {
+          "cause": "자신감이 넘치지 않는다는 취지의 발언 장면",
+          "reaction": "뛰어난 외모를 가졌음에도 매우 겸손하다는 반응",
+          "quote": "저 외모를 가지고 자신감이 넘치지 않는다고? 엄청 겸손하네."
+        },
+        {
+          "cause": "착용한 의상(드레스) 비주얼이 드러나는 장면",
+          "reaction": "의상이 디저트 포장지처럼 사랑스럽다는 호평과 난해('밤티')하지만 얼굴로 소화했다는 반응이 공존함",
+          "quote": "이언늬 의상도 디저트 포장지 같다 ㅋㅋㅋ 넘 러블리해❤"
+        },
+        {
+          "cause": "부산과 관련된 내용 또는 언급이 나온 장면",
+          "reaction": "곧 부산에 갈 예정이라 참고하겠다는 실생활 연결 반응",
+          "quote": "오 저도 곧 부산가는데 참고해볼게요😆"
+        },
+        {
+          "cause": "배(pear) 냄새를 맡아 맞힌 에피소드 장면",
+          "reaction": "강아지 수준의 후각이라며 유쾌하게 감탄하는 반응",
+          "quote": "Sense of a dog. She must have smelled it pear 🍐 👍"
+        }
+      ]
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-07T07:26:23.420Z"
+}

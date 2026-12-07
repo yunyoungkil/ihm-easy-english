@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-08",
   "note": "썸네일·문구·제목 사례집. 읽는 법: npm run packaging-cases(목록 전체) → --show로 고른 3~5개 원본과 그림을 직접 연다. 숫자는 유튜브 연동 실측값.",
   "cases": [
     {
@@ -246,7 +246,7 @@
     },
     {
       "id": "leehosun-sbslife",
-      "status": "active",
+      "status": "archived",
       "addedAt": "2026-11-25",
       "addedBy": "Claude Opus 5.5",
       "videoId": "KHsbvAcPZxw",
@@ -310,7 +310,7 @@
     },
     {
       "id": "ytn-assault-news",
-      "status": "active",
+      "status": "archived",
       "addedAt": "2026-11-25",
       "addedBy": "Claude Opus 5.5",
       "videoId": "82GZEjysEAk",
@@ -2275,6 +2275,144 @@
         "xMedian": 1,
         "image": "images/packaging-cases/auto-lf-oakn2jdqkx8-contrast.jpg",
         "diff": "대조 영상은 밤길 위기 상황(부산 숲길 조난)이라는 공포·불안 자극 소재로 가벼운 클릭을 유도한 반면, 본 영상은 한국 여행 후 남겨진 여운과 감동이라는 긍정적·공감형 여운을 다루어 클릭 의욕을 훨씬 크게 높였습니다."
+      }
+    },
+    {
+      "id": "auto-lf-kfodg5reyss",
+      "status": "active",
+      "addedAt": "2026-12-08",
+      "addedBy": "자동 수집 (gemini-3.5-flash)",
+      "source": "trend",
+      "videoId": "KfODG5REyss",
+      "channel": "Veritasium",
+      "genre": "해외 과학·지식",
+      "format": "LONGFORM",
+      "images": [
+        "images/packaging-cases/auto-lf-kfodg5reyss-default.jpg"
+      ],
+      "title": "I finally saw quantum physics with my own eyes... (It's spookier than I expected)",
+      "thumbText": "This feels / illegal.",
+      "variants": "",
+      "numbers": {
+        "views": 24281120,
+        "subs": 21500000,
+        "channelMedian": 7101566,
+        "xMedian": 3.42,
+        "checkedAt": "2026-12-08",
+        "note": "같은 채널·형식 최근 13편 중앙값 대비(공개 33일째)."
+      },
+      "credit": "mixed",
+      "creditWhy": "대조 영상의 추상적인 주제(전자공학 차트)에 비해 '양자역학을 직접 눈으로 관찰한다'는 매혹적인 아이디어와 '이러면 안 될 것 같다(illegal)'는 금기 반응을 유발하는 썸네일 시너지가 결합한 결과입니다.",
+      "analysis": {
+        "synergy": "썸네일은 '이거 불법 아닌가' 하는 감정적·도발적 반응만 보여주고, 제목에서 '양자역학을 눈으로 직접 봤다'는 구체적 팩트를 제공하여 상호補完 효과를 냅니다.",
+        "curiosity": "교과서에서나 보던 양자물리 현상을 대체 어떻게 눈으로 직접 확인했길래 저런 반응이 나오는지에 대한 강한 호기심 틈새가 생깁니다.",
+        "clickDesire": "보통 사람은 결코 경험할 수 없는 신기한 과학적 현상을 대리 체험하고 싶다는 욕구를 자극합니다.",
+        "camera": "인물의 얼굴을 좌측에 큼직하게 배치하고, 시선을 우측 상단의 광학 구체와 물방울로 향하게 만들어 시청자 시선도 자연스럽게 오브젝트로 모이게 합니다.",
+        "graphics": "검은 배경 위에 선명한 흰색 글자와 밑줄 빨간 강조선으로 시인성을 확보했고, 물방울 속 빛 반사 효과로 신비로운 분위기를 살렸습니다.",
+        "emotion": "금기를 어기는 듯한 은밀함, 놀라움, 호기심.",
+        "promise": "이 영상을 보면 양자역학이 실제로 어떻게 눈에 보이는지 직관적으로 확인시켜 준다는 약속.",
+        "aiLook": "배경과 인물의 명암 대비가 극명하고 글자가 직관적이어서 모바일 작은 화면에서도 한눈에 들어옵니다.",
+        "eyeOrder": {
+          "first": "좌측 인물의 의문스러운 표정과 눈빛",
+          "second": "우측 상단 렌즈/물방울 맺힘 시각 효과",
+          "shrink": "복잡한 과학 실험 장치나 구체적인 양자 수식 설명"
+        }
+      },
+      "transfer": "제목에서 구체적 이득을 밝히고, 썸네일에는 인물의 강렬한 표정과 도발적인 한 마디만 써서 역할을 나눕니다.",
+      "notTransferable": "양자역학이라는 해외 대형 과학 주제의 파급력과 실제 실험을 구현하는 고비용 시각 연출력.",
+      "makeWith": [
+        "knowledge/thumbnail-strategy.md"
+      ],
+      "tags": {
+        "emotion": [
+          "호기심",
+          "도발"
+        ],
+        "device": [
+          "역할 분담",
+          "시선 유도"
+        ],
+        "situation": [
+          "대조 비교"
+        ]
+      },
+      "usedIn": [],
+      "contrast": {
+        "videoId": "GK2pZ_oVU1o",
+        "title": "The Scariest Chart in Electrical Engineering",
+        "views": 7101566,
+        "xMedian": 1,
+        "image": "images/packaging-cases/auto-lf-kfodg5reyss-contrast.jpg",
+        "diff": "대조 영상은 검은 실루엣과 복잡한 그래프를 배치해 다소 어렵고 단조로운 느낌을 준 반면, 잘된 영상은 유튜버의 생생한 facial 표현과 눈앞에 떨어진 물방울/광학 효과, 그리고 도발적인 문구로 직관적인 호기심을 극대화했습니다."
+      }
+    },
+    {
+      "id": "auto-sh-hiqpwllgw",
+      "status": "active",
+      "addedAt": "2026-12-08",
+      "addedBy": "자동 수집 (gemini-3.5-flash)",
+      "source": "trend",
+      "videoId": "_HI_QPwLlGw",
+      "channel": "Ali Abdaal",
+      "genre": "해외 생산성·학습",
+      "format": "SHORTS",
+      "images": [
+        "images/packaging-cases/auto-sh-hiqpwllgw-default.jpg"
+      ],
+      "title": "How much money do you need to feel financially free?",
+      "thumbText": "$1,000,000 / Investment / $40,000",
+      "variants": "",
+      "numbers": {
+        "views": 114818,
+        "subs": 6710000,
+        "channelMedian": 19907,
+        "xMedian": 5.77,
+        "checkedAt": "2026-12-08",
+        "note": "같은 채널·형식 최근 35편 중앙값 대비(공개 60일째)."
+      },
+      "credit": "mixed",
+      "creditWhy": "대조 영상은 '계획 수립'이라는 추상적 주제와 먹방 캡처화면으로 집중도가 낮은 반면, 성공 영상은 '$1,000,000' 대 '$40,000'라는 강력한 수치 그래픽과 '경제적 자유'라는 대중적 호기심 주제가 완벽히 결합했습니다.",
+      "analysis": {
+        "synergy": "제목이 '경제적 자유에 얼마가 필요할까?'라는 궁극의 질문을 던지고, 썸네일은 100만 달러 투자 시 4만 달러라는 구체적 수치를 힌트로 제시해 연관 계산식을 확인하고 싶게 만듭니다.",
+        "curiosity": "100만 달러와 4만 달러의 관계는 무엇이며, 내가 은퇴하거나 일에서 벗어나려면 실제 얼만큼의 금액이 필요한지 틈새 궁금증을 유발합니다.",
+        "clickDesire": "복잡한 재정 계산을 한눈에 명확한 공식으로 정리해 줄 것이라는 실용적 이득에 대한 기대감으로 클릭하게 됩니다.",
+        "camera": "화면 중앙의 인물이 손짓으로 상단의 숫자 그래픽을 가리키는 정면 상반신 구도로 시선을 텍스트로 자연스럽게 유도합니다.",
+        "graphics": "밝은 금색과 흰색 폰트를 사용해 대비를 높였고, 핵심 수치인 $40,000 주변에 흰색 타원형 강조선을 넣어 모바일의 작은 화면에서도 눈에 띄게 구성했습니다.",
+        "emotion": "재정적 자유에 대한 동경과 구체적 수치에 대한 호기심.",
+        "promise": "경제적 자유에 필요한 구체적 기준 액수와 4% 룰 같은 실용적 계산법 설명.",
+        "aiLook": "그래픽 요소가 깔끔하고 직관적으로 합성되어 있어 쇼츠 피드에서 가독성이 매우 뛰어납니다.",
+        "eyeOrder": {
+          "first": "상단의 대형 금색 텍스트 ($1,000,000)",
+          "second": "타원 강조 표시가 들어간 $40,000 수치",
+          "shrink": "하단의 자막 및 인물 표정"
+        }
+      },
+      "transfer": "제목은 대중적 질문으로 호기심을 유발하고, 썸네일에는 직관적인 대표 숫자 2개를 커다랗게 강조해 피드에서 시선을 사로잡는다.",
+      "notTransferable": "영미권 달러 화폐 단위($)에 기반한 파이낸스 대중성 및 출연자의 대형 채널 인지도.",
+      "makeWith": [
+        "knowledge/thumbnail-strategy.md"
+      ],
+      "tags": {
+        "emotion": [
+          "호기심",
+          "기대감"
+        ],
+        "device": [
+          "숫자 강조",
+          "역할 분담"
+        ],
+        "situation": [
+          "수치 비교"
+        ]
+      },
+      "usedIn": [],
+      "contrast": {
+        "videoId": "9_l_xMvI7YY",
+        "title": "Planning feels productive, but it's not",
+        "views": 19907,
+        "xMedian": 1,
+        "image": "images/packaging-cases/auto-sh-hiqpwllgw-contrast.jpg",
+        "diff": "대조 영상은 말하는 도중 찍힌 흐릿한 자막 캡처 위주지만, 잘된 영상은 화면 상단에 커다란 100만 달러 그래픽과 동그라미 쳐진 4만 달러 수치를 배치해 모바일 쇼츠 피드에서 즉각 시선을 끕니다."
       }
     }
   ]

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-07T06:25:20.931Z",
+  "updatedAt": "2026-12-07T16:05:40.154Z",
   "entries": {
     "p_7llCpMpC0": {
       "status": "analyzed",
@@ -1138,6 +1138,141 @@
       "outlierRatio": 63,
       "adTier": "clean",
       "analyzedAt": "2026-12-07T06:25:20.931Z"
+    },
+    "urBVNBzViU4": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-키워드",
+      "studioFoldsHint": 55,
+      "matchedKeyword": "",
+      "outlierRatio": 55,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-07T07:03:35.651Z"
+    },
+    "IZKC4vyJPn8": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-실적우수",
+      "studioFoldsHint": 46,
+      "matchedKeyword": "",
+      "outlierRatio": 46,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-07T07:26:23.420Z"
+    },
+    "_U3PIEr9ASY": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-키워드",
+      "studioFoldsHint": 42,
+      "matchedKeyword": "",
+      "outlierRatio": 42,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-07T08:28:53.280Z"
+    },
+    "4nxgwOIKeVk": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-실적우수",
+      "studioFoldsHint": 36,
+      "matchedKeyword": "",
+      "outlierRatio": 36,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-07T09:29:19.479Z"
+    },
+    "k1KTE7mOg5Y": {
+      "status": "excluded-non-edu",
+      "format": "쇼츠",
+      "reason": "성인 영어 소리 교육이 아닌 예능·아이돌·클립 추정",
+      "checkedAt": "2026-12-07T16:00:43.555Z",
+      "trendMaterial": true,
+      "title": "한국인이 말아주는 완벽한 영어 발음ㅋㅋㅋ",
+      "channelTitle": "이따금",
+      "viewCount": 6695457
+    },
+    "dkRkLr7U9LM": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "초기키워드검색",
+      "matchedKeyword": "영어 발음",
+      "outlierRatio": 549.41,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-07T16:00:43.555Z"
+    },
+    "GR_gt0YV_m0": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "초기키워드검색",
+      "matchedKeyword": "영어 발음",
+      "outlierRatio": 137.31,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-07T16:00:43.555Z"
+    }
+  },
+  "channelDefense": {
+    "UCV10iJPWgMrwnbyImNftcAA": {
+      "channelId": "UCV10iJPWgMrwnbyImNftcAA",
+      "channelTitle": "조밥잉글리쉬",
+      "consecutiveUnderperformed": 0,
+      "rankPenalty": 0,
+      "lastUnderperformedAt": null,
+      "dipExemptCount": 0,
+      "restoredReason": null,
+      "history": [
+        {
+          "videoId": "Ng6amm9qFrI",
+          "category": "true_winner",
+          "action": "정상/우대 복구",
+          "at": "2026-11-18T11:00:35Z"
+        }
+      ],
+      "updatedAt": "2026-12-07T16:05:40.154Z"
+    },
+    "UCR8fzJ6zX3HeC2n-agUtyzg": {
+      "channelId": "UCR8fzJ6zX3HeC2n-agUtyzg",
+      "channelTitle": "다니엘 잉글리시 클럽! 다잉클!",
+      "consecutiveUnderperformed": 0,
+      "rankPenalty": 0,
+      "lastUnderperformedAt": null,
+      "dipExemptCount": 0,
+      "restoredReason": null,
+      "history": [
+        {
+          "videoId": "Ng6amm9qFrI",
+          "category": "true_winner",
+          "action": "정상/우대 복구",
+          "at": "2026-11-18T11:00:35Z"
+        }
+      ],
+      "updatedAt": "2026-12-07T16:05:40.154Z"
+    },
+    "UCE7K7KI2DVAUxleiclgFukA": {
+      "channelId": "UCE7K7KI2DVAUxleiclgFukA",
+      "channelTitle": "렉스쌤의 왕초보영어훈련소",
+      "consecutiveUnderperformed": 0,
+      "rankPenalty": 0,
+      "lastUnderperformedAt": null,
+      "dipExemptCount": 0,
+      "restoredReason": null,
+      "history": [
+        {
+          "videoId": "Ng6amm9qFrI",
+          "category": "true_winner",
+          "action": "정상/우대 복구",
+          "at": "2026-11-18T11:00:35Z"
+        }
+      ],
+      "updatedAt": "2026-12-07T16:05:40.154Z"
+    }
+  },
+  "outcomeFeedbackSummary": {
+    "updatedAt": "2026-12-07T16:05:40.154Z",
+    "recordedCount": 25,
+    "counts": {
+      "record_only": 12,
+      "underperformed_rest": 7,
+      "true_winner": 5,
+      "topic_worked_fix_content": 1,
+      "pending": 11
     }
   }
 }

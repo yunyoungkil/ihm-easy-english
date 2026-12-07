@@ -274,31 +274,31 @@
     "uqmVMRhT_1A": {
       "state": "completed",
       "firstSeenAt": "2026-11-13T14:01:41.528Z",
-      "lastSeenAt": "2026-12-07T15:11:16.233Z",
+      "lastSeenAt": "2026-12-07T15:27:20.061Z",
       "kind": []
     },
     "beKA35yvxdk": {
       "state": "completed",
       "firstSeenAt": "2026-11-13T14:01:41.528Z",
-      "lastSeenAt": "2026-12-07T15:11:16.233Z",
+      "lastSeenAt": "2026-12-07T15:27:20.061Z",
       "kind": []
     },
     "AcNSDMpkR_A": {
       "state": "completed",
       "firstSeenAt": "2026-11-13T14:01:41.528Z",
-      "lastSeenAt": "2026-12-07T15:11:16.233Z",
+      "lastSeenAt": "2026-12-07T15:27:20.061Z",
       "kind": []
     },
     "W7toujk6ER8": {
       "state": "completed",
       "firstSeenAt": "2026-11-13T14:01:41.528Z",
-      "lastSeenAt": "2026-12-07T15:11:16.233Z",
+      "lastSeenAt": "2026-12-07T15:27:20.061Z",
       "kind": []
     },
     "a2VrFQVjImI": {
       "state": "completed",
       "firstSeenAt": "2026-11-13T14:01:41.528Z",
-      "lastSeenAt": "2026-12-07T15:11:16.233Z",
+      "lastSeenAt": "2026-12-07T15:27:20.061Z",
       "kind": []
     },
     "f4wkmIvplCc": {
@@ -378,7 +378,7 @@
     "cu3EB5OJdMM": {
       "state": "completed",
       "firstSeenAt": "2026-11-13T14:01:41.528Z",
-      "lastSeenAt": "2026-12-07T15:11:16.233Z",
+      "lastSeenAt": "2026-12-07T15:27:20.061Z",
       "kind": []
     },
     "jRoYudL30DE": {
@@ -478,7 +478,7 @@
         "title"
       ],
       "firstSeenAt": "2026-11-27T16:10:46.590Z",
-      "lastSeenAt": "2026-12-07T15:11:16.233Z",
+      "lastSeenAt": "2026-12-07T15:27:20.061Z",
       "outcome": "running",
       "winnerIndex": null,
       "report": {
@@ -513,7 +513,7 @@
           }
         ],
         "periodText": "남은 예상 시간: 6일 22시간…",
-        "checkedAt": "2026-12-07T15:11:16.233Z"
+        "checkedAt": "2026-12-07T15:27:20.061Z"
       }
     },
     "tB2ZbW0Ufgk": {
@@ -560,10 +560,55 @@
         "periodText": null,
         "checkedAt": "2026-12-07T15:11:16.233Z"
       }
+    },
+    "d9ywtP-2i2U": {
+      "state": "running",
+      "firstSeenAt": "2026-12-07T15:27:20.061Z",
+      "lastSeenAt": "2026-12-07T15:27:20.061Z",
+      "kind": [
+        "thumbnail",
+        "title"
+      ],
+      "outcome": "running",
+      "winnerIndex": null,
+      "report": {
+        "kinds": [
+          "thumbnail",
+          "title"
+        ],
+        "headline": "테스트 실행 중…",
+        "outcome": "running",
+        "winnerIndex": null,
+        "options": [
+          {
+            "index": 1,
+            "title": "평생 초콜릿·비타민이라 읽었는데… 원어민 영어 발음은 아예 딴 단어",
+            "watchTimeSharePercent": null,
+            "isActive": false,
+            "isWinner": false
+          },
+          {
+            "index": 2,
+            "title": "초콜릿·비타민 다 아는데, 원어민 영어는 왜 딴 단어로 들릴까?",
+            "watchTimeSharePercent": null,
+            "isActive": false,
+            "isWinner": false
+          },
+          {
+            "index": 3,
+            "title": "자막 끄면 초콜릿도 안 들린다? 다 아는 영어 일곱 단어 귀 테스트",
+            "watchTimeSharePercent": null,
+            "isActive": false,
+            "isWinner": false
+          }
+        ],
+        "periodText": "남은 예상 시간: 13일 23시간…",
+        "checkedAt": "2026-12-07T15:27:20.061Z"
+      }
     }
   },
   "channelId": "UCwNrEdm2jYAtUlfHVvH3WQw",
-  "updatedAt": "2026-12-07T15:11:16.233Z",
+  "updatedAt": "2026-12-07T15:27:20.061Z",
   "scanned": {
     "8Ul_lkCkUCI": {
       "at": "2026-11-24T16:09:32.426Z",
@@ -728,12 +773,12 @@
       "hasTest": false
     },
     "d9ywtP-2i2U": {
-      "at": "2026-12-07T15:11:16.233Z",
-      "hasTest": false,
+      "at": "2026-12-07T15:27:20.061Z",
+      "hasTest": true,
       "reportChecked": true
     },
     "0YdM-5SACVw": {
-      "at": "2026-12-07T15:11:16.233Z",
+      "at": "2026-12-07T15:27:20.061Z",
       "hasTest": true,
       "reportChecked": true
     },

@@ -864,12 +864,12 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/workflow-map.mjs', label: '연결 지도 만들기(npm run workflow-map)'},
       {path: 'scripts/workflow-map-outputs.mjs', label: '지도 출력 파일 목록'},
       {path: 'scripts/youtube-analytics-server.mjs', label: '대시보드 서버(포트 3001)'},
-      {path: 'scripts/open-dashboard.mjs', label: '대시보드 켜기·바탕화면 아이콘'},
+      {path: 'scripts/open-dashboard.mjs', label: '대시보드 켜기·바탕화면 아이콘(열 때 다른 PC 내용 자동 받기)'},
       {path: 'scripts/work-memo.mjs', label: '놓친 일 메모장(npm run memo)'},
       {path: 'scripts/owner-comment-watch.mjs', label: '대표님 글 알림(대화 중)'},
       {path: 'scripts/owner-write-push.mjs', label: '대표님 글 바로 올리기'},
       {path: 'scripts/session-briefing-hook.mjs', label: '대화 시작 훅(브리핑·메모 알림)'},
-      {path: 'scripts/handoff-auto.mjs', label: 'AI 작업 인수인계 자동 기록(커밋 직후·압축 직전)'},
+      {path: 'scripts/handoff-auto.mjs', label: 'AI 작업 인수인계 자동 기록(PC별 파일 분리·커밋 직후·압축 직전)'},
       {path: 'scripts/safe-pull.mjs', label: '안전하게 받기(npm run pull)'},
       {path: 'scripts/loop-report.mjs', label: '새벽 루프 결과 PC 공유본'},
       {path: 'scripts/growth-rules.mjs', label: '성장 규칙·시작 안내 문구'},
@@ -4204,6 +4204,7 @@ ${mm}
     </div>
     <div class="controls">
       <a class="badge" id="back-to-dashboard" href="/" style="font-weight:800;text-decoration:none;">📊 대시보드로</a>
+      <button class="badge" id="btn-wf-remote-pull" type="button" style="cursor:pointer;font-weight:800;background:#1e3a8a;color:#fff;border:1px solid #3b82f6;">🔄 다른 PC 내용 받기</button>
       <span class="badge">문제 수정 ${state.lastRepairAt || state.generatedAt} · 상태 확인 ${state.lastStatusChangeAt || state.generatedAt} · 작업 단계 ${state.counts.stagesTotal}개 · 데이터 파일 ${dfModel.counts.files}개 · 매일 루프 ${dfModel.counts.loopSteps}단계</span>
       <span class="badge">그림: 휠=확대·축소 · 끌기=이동 · 두 번 누르기=처음 보기로</span>
     </div>
@@ -6225,6 +6226,44 @@ ${mindmapBody}
     const btnFlow04 = document.getElementById('btn-open-flow-04');
     if (btnFlow04) {
       btnFlow04.onclick = () => { switchTab('flow'); switchFlowSub('synergy'); };
+    }
+    const btnWfRemotePull = document.getElementById('btn-wf-remote-pull');
+    if (btnWfRemotePull) {
+      btnWfRemotePull.onclick = async () => {
+        if (!/^https?:/.test(location.protocol)) {
+          alert('대시보드 서버로 열었을 때만 다른 PC 내용을 받을 수 있습니다.');
+          return;
+        }
+        const origLabel = '🔄 다른 PC 내용 받기';
+        btnWfRemotePull.disabled = true;
+        btnWfRemotePull.textContent = '받는 중...';
+        try {
+          const res = await fetch('/api/remote-pull', {method: 'POST'});
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            alert('다른 PC 내용 받기 실패:\\n' + (data.message || data.error || '알 수 없는 오류'));
+            btnWfRemotePull.disabled = false;
+            btnWfRemotePull.textContent = origLabel;
+            return;
+          }
+          if (data.upToDate) {
+            btnWfRemotePull.textContent = '✅ 이미 최신';
+            setTimeout(() => {
+              btnWfRemotePull.disabled = false;
+              btnWfRemotePull.textContent = origLabel;
+            }, 2500); // allow-literal: 상태 표시 유지 시간
+            return;
+          }
+          if (data.needsServerRestart) {
+            alert('새 내용을 받았습니다! 서버 코드가 바뀌어 바탕화면 아이콘으로 다시 열면 새 기능이 반영됩니다.');
+          }
+          location.reload();
+        } catch (err) {
+          alert('다른 PC 내용 받기 실패: ' + err.message);
+          btnWfRemotePull.disabled = false;
+          btnWfRemotePull.textContent = origLabel;
+        }
+      };
     }
   </script>
 </body>

@@ -107,3 +107,14 @@ test('디자인 서랍 카드 버튼은 어느 탭을 그리든 연결된다', (
   const marketBind = src.slice(src.indexOf('function bindMarketDemandEvents()'), src.indexOf('function bindDesignDrawerEvents()'));
   assert.ok(!marketBind.includes("getElementById('btn-drawer-add')"), '서랍 연결이 한 탭 전용 함수에 다시 들어가면 다른 탭에서 버튼이 죽는다');
 });
+
+test('대시보드·연결 지도 상단 다른 PC 내용 받기 버튼과 /api/remote-pull 라우트가 연결돼 있다', () => {
+  const serverSrc = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'youtube-analytics-server.mjs'), 'utf8');
+  assert.ok(serverSrc.includes("url.pathname === '/api/remote-pull'"), '/api/remote-pull 라우트가 있어야 한다');
+  assert.ok(serverSrc.includes('id="btn-remote-pull"'), '대시보드 상단에 다른 PC 내용 받기 버튼이 있어야 한다');
+  assert.ok(serverSrc.includes("fetch('/api/remote-pull'"), '대시보드 버튼이 /api/remote-pull을 호출해야 한다');
+
+  const mapSrc = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'workflow-map.mjs'), 'utf8');
+  assert.ok(mapSrc.includes('id="btn-wf-remote-pull"'), '연결 지도 상단에 다른 PC 내용 받기 버튼이 있어야 한다');
+  assert.ok(mapSrc.includes("fetch('/api/remote-pull'"), '연결 지도 버튼이 /api/remote-pull을 호출해야 한다');
+});

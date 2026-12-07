@@ -5,7 +5,7 @@ markmap:
 ---
 
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
-# 전체 운영 연결 지도 (2026-12-07 12:12 KST)
+# 전체 운영 연결 지도 (2026-12-07 13:30 KST)
 
 ## 🔁 유튜브 영상 루프 (Y1 → Y2 → Y3 → Y3-검수 → Y4 → Y4-검수 → Y5-검수 → Y5 → Y6)
 ### 🧭 시작: 새 편 기획을 시작할 때 · 재료는 매일 새벽 1시 자동 수집
@@ -898,7 +898,7 @@ markmap:
   - 14일 주기 위키 정리 도래 확인
   - 큰 구조 변경 전 논의 과정(discussions.json) 먼저 올리고 합의 후 반영
   - 반영됨(applied) 논의의 전체 지도 자동 전파 누락 여부 점검
-- 반영된 논의 결정 (71)
+- 반영된 논의 결정 (73)
   - [🟢 가동 ✅] ① 논의 안건 세세한 실행 계획 필수(커밋 검사) — 새 큰 구조 논의에 세부 단계·예상 시간·순서·검증 없으면 커밋 차단
   - [🟢 가동 ✅] ① 아이디어 실행 전 적정선 점검 규칙(AGENTS.md) — AGENTS.md 0번 9항에 아이디어 실행 전 의도·적정선 점검 규칙 추가
   - [🟢 가동 ✅] ② 지도 6곳 가독성·조건부 원본 링크 개편 — 지도 6곳 2단 자세히 보기 접기·역할 배지·숫자 강조·쉬운 말·조건부 원본 링크
@@ -970,6 +970,8 @@ markmap:
   - [🟢 가동 ✅] ✅ 대화 중 대표님 글 알림 — 대화 중 대표님 글 알림(글 보낼 때·작업 중 3분)
   - [🟢 가동 ✅] ✅ 완성품 검수 때 억지 변경 금지 — 완성품 검수 때 억지 변경 금지
   - [🟢 가동 ✅] ✅ 확인 메모 날짜 칸 — 확인 메모 날짜 칸·오늘 확인할 것·기한 지남 점검
+  - [🟢 가동 ✅] ✅ 바탕화면 아이콘·대시보드·지도 받기 — 바탕화면 아이콘 실행 시 자동 받기 + 대시보드·연결 지도 상단 '다른 PC 내용 받기' 버튼
+  - [🟢 가동 ✅] ✅ 자동 인수인계 PC별 파일 분리 — 자동 인수인계 기록을 PC별 파일(knowledge/handoff/auto/<PC>.md)로 분리
 - 붙는 스킬 (1)
   - 위키 정리(wiki-maintenance) (`wiki-maintenance/SKILL.md`)
 - 돌아가는 도구 (18)
@@ -980,12 +982,12 @@ markmap:
   - 연결 지도 만들기(npm run workflow-map) (`workflow-map.mjs`)
   - 지도 출력 파일 목록 (`workflow-map-outputs.mjs`)
   - 대시보드 서버(포트 3001) (`youtube-analytics-server.mjs`)
-  - 대시보드 켜기·바탕화면 아이콘 (`open-dashboard.mjs`)
+  - 대시보드 켜기·바탕화면 아이콘(열 때 다른 PC 내용 자동 받기) (`open-dashboard.mjs`)
   - 놓친 일 메모장(npm run memo) (`work-memo.mjs`)
   - 대표님 글 알림(대화 중) (`owner-comment-watch.mjs`)
   - 대표님 글 바로 올리기 (`owner-write-push.mjs`)
   - 대화 시작 훅(브리핑·메모 알림) (`session-briefing-hook.mjs`)
-  - AI 작업 인수인계 자동 기록(커밋 직후·압축 직전) (`handoff-auto.mjs`)
+  - AI 작업 인수인계 자동 기록(PC별 파일 분리·커밋 직후·압축 직전) (`handoff-auto.mjs`)
   - 안전하게 받기(npm run pull) (`safe-pull.mjs`)
   - 새벽 루프 결과 PC 공유본 (`loop-report.mjs`)
   - 성장 규칙·시작 안내 문구 (`growth-rules.mjs`)

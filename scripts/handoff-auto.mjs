@@ -121,20 +121,28 @@ export function buildHandoffEntry({
   };
 }
 
+export function safePcName(pc) {
+  const cleaned = String(pc || '').trim().replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/^-+|-+$/g, '');
+  return cleaned || 'unknown-pc';
+}
+
+export function autoHandoffRel(pc) {
+  return `knowledge/handoff/auto/${safePcName(pc)}.md`;
+}
+
 export function formatHandoffRow(entry) {
   const label = entry.trigger === 'pre-compact' ? '압축직전' : '커밋';
-  return `| ${sanitizeCell(`${entry.time} · ${entry.pc} · ${entry.ai} · ${label}`)} | ${sanitizeCell(entry.done)} | ${sanitizeCell(entry.next)} | ${sanitizeCell(entry.caution)} |`;
+  return `| ${sanitizeCell(`${entry.day} ${entry.time} · ${entry.pc} · ${entry.ai} · ${label}`)} | ${sanitizeCell(entry.done)} | ${sanitizeCell(entry.next)} | ${sanitizeCell(entry.caution)} |`;
 }
 
 /**
- * 오늘 인수인계 파일(knowledge/handoff/YYYY-MM-DD.md) 하단 자동 인수인계 표에 1줄을 추가한다.
+ * PC별 자동 인수인계 파일(knowledge/handoff/auto/<PC>.md) 하단 표에 1줄을 추가한다.
  */
-export function appendHandoffLog(dir, entry, {day = entry.day} = {}) {
-  const handoffDir = join(dir, 'knowledge', 'handoff');
-  mkdirSync(handoffDir, {recursive: true});
-  const rel = `knowledge/handoff/${day}.md`;
-  const abs = join(handoffDir, `${day}.md`);
-  let text = existsSync(abs) ? readFileSync(abs, 'utf8') : `# ${day} 인수인계\n`;
+export function appendHandoffLog(dir, entry) {
+  const rel = autoHandoffRel(entry.pc);
+  const abs = join(dir, ...rel.split('/'));
+  mkdirSync(dirname(abs), {recursive: true});
+  let text = existsSync(abs) ? readFileSync(abs, 'utf8') : `# ${entry.pc || safePcName(entry.pc)} 자동 인수인계\n`;
   if (!text.includes(AUTO_HANDOFF_HEADING)) {
     text = `${text.replace(/\s*$/, '')}\n\n${AUTO_HANDOFF_HEADING}\n\n${AUTO_HANDOFF_TABLE_HEADER}\n`;
   }
@@ -149,31 +157,62 @@ export function appendHandoffLog(dir, entry, {day = entry.day} = {}) {
   return {wrote: true, file: rel, row};
 }
 
+function parseAutoHandoffRows(content, rel, fallbackDate = '') {
+  const idx = content.indexOf(AUTO_HANDOFF_HEADING);
+  if (idx < 0) return [];
+  const rows = content
+    .slice(idx)
+    .split(/\r?\n/)
+    .filter((l) => l.startsWith('|') && !l.startsWith('| 시각') && !l.startsWith('|---'));
+  const parsed = [];
+  for (let i = 0; i < rows.length; i++) {
+    const cols = rows[i].split('|').slice(1, -1).map((c) => c.trim());
+    if (cols.length < 4) continue;
+    const when = cols[0];
+    const mFull = when.match(/^(\d{4}-\d{2}-\d{2})\s+(\d{2}:\d{2})/);
+    const mTime = when.match(/^(\d{2}:\d{2})/);
+    const date = mFull ? mFull[1] : fallbackDate;
+    const time = mFull ? mFull[2] : (mTime ? mTime[1] : '00:00');
+    if (!date) continue;
+    parsed.push({
+      sortKey: `${date} ${time}`,
+      rowOrder: i,
+      date,
+      file: rel,
+      when,
+      done: cols[1],
+      next: cols[2],
+      caution: cols[3],
+    });
+  }
+  return parsed;
+}
+
 /**
- * 가장 최근 자동 인수인계 1줄을 읽는다(없으면 null).
+ * 가장 최근 자동 인수인계 1줄을 읽는다(PC별 파일 + 구 공용 날짜 파일 하위 호환, 없으면 null).
  */
 export function latestAutoHandoff(dir, {now = new Date()} = {}) {
   const handoffDir = join(dir, 'knowledge', 'handoff');
   if (!existsSync(handoffDir)) return null;
-  const files = readdirSync(handoffDir)
-    .filter((f) => /^\d{4}-\d{2}-\d{2}\.md$/.test(f))
-    .sort()
-    .reverse();
-  for (const f of files) {
-    const content = readFileSync(join(handoffDir, f), 'utf8');
-    const idx = content.indexOf(AUTO_HANDOFF_HEADING);
-    if (idx < 0) continue;
-    const rows = content
-      .slice(idx)
-      .split(/\r?\n/)
-      .filter((l) => l.startsWith('|') && !l.startsWith('| 시각') && !l.startsWith('|---'));
-    if (!rows.length) continue;
-    const last = rows[rows.length - 1];
-    const cols = last.split('|').slice(1, -1).map((c) => c.trim());
-    if (cols.length < 4) continue;
-    return {date: f.slice(0, 10), file: `knowledge/handoff/${f}`, when: cols[0], done: cols[1], next: cols[2], caution: cols[3]};
+  const candidates = [];
+
+  const autoDir = join(handoffDir, 'auto');
+  if (existsSync(autoDir)) {
+    for (const f of readdirSync(autoDir).filter((name) => name.endsWith('.md'))) {
+      const content = readFileSync(join(autoDir, f), 'utf8');
+      candidates.push(...parseAutoHandoffRows(content, `knowledge/handoff/auto/${f}`));
+    }
   }
-  return null;
+
+  for (const f of readdirSync(handoffDir).filter((name) => /^\d{4}-\d{2}-\d{2}\.md$/.test(name))) {
+    const content = readFileSync(join(handoffDir, f), 'utf8');
+    candidates.push(...parseAutoHandoffRows(content, `knowledge/handoff/${f}`, f.slice(0, 10)));
+  }
+
+  if (!candidates.length) return null;
+  candidates.sort((a, b) => a.sortKey.localeCompare(b.sortKey) || a.rowOrder - b.rowOrder);
+  const best = candidates[candidates.length - 1];
+  return {date: best.date, file: best.file, when: best.when, done: best.done, next: best.next, caution: best.caution};
 }
 
 // ---- git / 상태 읽기 (CLI 실행 전용) --------------------------------------------------------

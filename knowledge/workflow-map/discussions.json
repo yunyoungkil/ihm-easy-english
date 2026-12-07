@@ -7720,5 +7720,137 @@
       }
     ],
     "comments": {}
+  },
+  {
+    "id": "2026-12-07-chat-dashboard-pull-and-handoff-split",
+    "date": "2026-12-07",
+    "status": "applied",
+    "source": "chat",
+    "title": "대화 결정: 바탕화면 아이콘·대시보드·연결 지도에서 다른 PC 작업 자동·수동 받기 + 자동 인수인계 PC별 파일 분리",
+    "summary": "대표님 요청(2026-12-07): 대시보드나 연결 지도 서버를 열면 다른 PC의 글·데이터·지도가 바로 동기화되게 하고, 함께 발견한 공용 날짜 인수인계 파일 충돌도 PC별 파일로 분리한다.",
+    "why": "받기가 AI 대화 시작 시점에만 돌아 바탕화면 아이콘이나 대시보드·연결 지도를 열 때는 다른 PC 작업이 반영되지 않았다. 또 커밋 직후 자동 인수인계(.githooks/post-commit)가 공용 YYYY-MM-DD.md에 미커밋 줄을 남겨 자동 받기가 막히는 원인이 됐다.",
+    "currentAndGaps": [
+      "전: open-dashboard.mjs가 safePull 없이 서버만 켜고 열었다.",
+      "전: 대시보드·연결 지도 상단에 원격 받기 버튼과 POST /api/remote-pull이 없었다.",
+      "전: handoff-auto.mjs가 공용 knowledge/handoff/YYYY-MM-DD.md에 바로 써 두 PC 사이 받기가 막혔다."
+    ],
+    "proposal": [
+      "바탕화면 아이콘(open-dashboard.mjs) 실행 시 서버 재시작 판정 전에 safePull을 돌려 새 코드·데이터를 받는다.",
+      "서버에 POST /api/remote-pull을 두고 대시보드와 연결 지도 상단에 '🔄 다른 PC 내용 받기' 버튼을 단다.",
+      "handoff-auto.mjs를 knowledge/handoff/auto/<PC>.md로 분리해 PC마다 자기 파일에만 쓰고, latestAutoHandoff는 구 공용 파일과 함께 읽어 최신 줄을 고른다."
+    ],
+    "tradeoffs": [
+      "작업 중 뒤에서 파일이 바뀌어 꼬이지 않도록 화면 새로고침마다 돌리지 않고 바탕화면 아이콘 실행 시와 상단 버튼 클릭 시에만 받는다.",
+      "이 PC에서 저장하지 않고 고쳐 둔 코드·문서가 원격과 겹치면 안전을 위해 자동 합치지 않고 알림을 띄운다."
+    ],
+    "relatedFiles": [
+      {
+        "path": "scripts/open-dashboard.mjs",
+        "label": "바탕화면 아이콘 실행기"
+      },
+      {
+        "path": "scripts/youtube-analytics-server.mjs",
+        "label": "대시보드 서버"
+      },
+      {
+        "path": "scripts/workflow-map.mjs",
+        "label": "연결 지도 생성기"
+      },
+      {
+        "path": "scripts/handoff-auto.mjs",
+        "label": "AI 작업 인수인계 자동 기록"
+      }
+    ],
+    "appliedItems": {
+      "dashboard-icon-and-button-pull": {
+        "state": "active",
+        "note": "바탕화면 아이콘 실행 시 자동 받기 + 대시보드·연결 지도 상단 '다른 PC 내용 받기' 버튼",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/open-dashboard.test.mjs",
+              "has": "바탕화면 실행기: main이 서버 재시작 전에 safePull을 호출하고 safe-pull.mjs를 감시한다"
+            },
+            {
+              "path": "scripts/tests/dashboard-fixes.test.mjs",
+              "has": "대시보드·연결 지도 상단 다른 PC 내용 받기 버튼과 /api/remote-pull 라우트가 연결돼 있다"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/open-dashboard.mjs",
+            "has": "const pullRes = await safePull({projectDir, redrawMap: 'auto', log});"
+          },
+          {
+            "path": "scripts/youtube-analytics-server.mjs",
+            "has": "if (req.method === 'POST' && url.pathname === '/api/remote-pull')"
+          },
+          {
+            "path": "scripts/workflow-map.mjs",
+            "has": "id=\"btn-wf-remote-pull\""
+          }
+        ],
+        "stageBody": [
+          {
+            "stage": "S_REVIEW",
+            "has": "대시보드 켜기·바탕화면 아이콘(열 때 다른 PC 내용 자동 받기)"
+          }
+        ],
+        "verify": {
+          "evidence": "2026-12-07 브라우저에서 연결 지도 '🔄 다른 PC 내용 받기' 버튼 클릭 → POST /api/remote-pull 200 OK로 원격 2커밋(3009c7dc·6004b115) 실전 합치기 성공 및 두 번째 클릭 '✅ 이미 최신' 확인. node scripts/open-dashboard.mjs도 '받기 완료(이미 최신) → ALL CLIENT TABS AND FUNCTIONS VERIFIED → 연결 지도 응답 정상' 통과."
+        }
+      },
+      "handoff-auto-per-pc": {
+        "state": "active",
+        "note": "자동 인수인계 기록을 PC별 파일(knowledge/handoff/auto/<PC>.md)로 분리",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/handoff-auto.test.mjs",
+              "has": "PC별 분리: 두 PC가 같은 날 기록해도 충돌 없이 따로 저장되고 latestAutoHandoff가 가장 최신 줄을 고른다"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/handoff-auto.mjs",
+            "has": "export function autoHandoffRel(pc)"
+          }
+        ],
+        "stageBody": [
+          {
+            "stage": "S_REVIEW",
+            "has": "AI 작업 인수인계 자동 기록(PC별 파일 분리·커밋 직후·압축 직전)"
+          }
+        ],
+        "verify": {
+          "evidence": "2026-12-07 단위 테스트 7개(두 PC 분리 저장·구 공용 파일 하위 호환·중복 해시 방지) 통과 및 실제 저장소 커밋 후 공용 날짜 파일 미변경 확인."
+        }
+      }
+    },
+    "linkItems": [
+      {
+        "id": "dashboard-icon-and-button-pull",
+        "label": "✅ 바탕화면 아이콘·대시보드·지도 받기"
+      },
+      {
+        "id": "handoff-auto-per-pc",
+        "label": "✅ 자동 인수인계 PC별 파일 분리"
+      }
+    ],
+    "suggestedLinks": [
+      {
+        "itemId": "dashboard-icon-and-button-pull",
+        "stageId": "S_REVIEW"
+      },
+      {
+        "itemId": "handoff-auto-per-pc",
+        "stageId": "S_REVIEW"
+      }
+    ],
+    "comments": {}
   }
 ]

@@ -8,12 +8,13 @@ import {homedir} from 'node:os';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {ensureDashboard} from './briefing-sync.mjs';
+import {describeResult, safePull} from './safe-pull.mjs';
 
 const projectDir = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 3001; // allow-literal: 대시보드 기본 포트(AGENTS.md 1절 2번)
 const DASHBOARD_URL = `http://localhost:${PORT}/`;
 // 서버가 불러오는 코드 중 자주 바뀌는 파일. 이보다 먼저 켜진 서버는 옛 코드로 돌고 있다.
-export const SERVER_CODE_FILES = ['scripts/youtube-analytics-server.mjs', 'scripts/workflow-map.mjs', 'scripts/work-memo.mjs'];
+export const SERVER_CODE_FILES = ['scripts/youtube-analytics-server.mjs', 'scripts/workflow-map.mjs', 'scripts/work-memo.mjs', 'scripts/safe-pull.mjs'];
 
 /** 서버가 켜진 시각이 코드 파일의 마지막 수정보다 앞이면 다시 켜야 한다. 시각을 모르면 건드리지 않는다. */
 export function isServerStale(serverStartMs, codeMtimesMs) {
@@ -25,6 +26,19 @@ export function isServerStale(serverStartMs, codeMtimesMs) {
 /** 화면 검사 출력에서 통과 여부를 판정한다. 끝 코드 0과 통과 문구가 둘 다 있어야 통과다. */
 export function judgeClientCheck(status, output) {
   return status === 0 && /ALL CLIENT TABS AND FUNCTIONS VERIFIED/.test(String(output || ''));
+}
+
+/** 바탕화면 실행기 시작 시 원격 받기(safePull) 결과를 로그·알림용으로 요약한다. */
+export function summarizePullForOpen(result) {
+  const logLine = describeResult(result) || '받기 결과 없음';
+  if (result?.skipped) return {ok: true, logLine, problem: null};
+  if (result?.ok === false) {
+    const problem = result.stage === 'conflict'
+      ? `다른 PC 작업과 이 PC 수정 파일이 겹쳐 자동 받기를 건너뛰었습니다.\n${result.error}`
+      : `다른 PC 내용 받기 실패(${result.stage || '알 수 없음'}): ${result.error || '알 수 없는 오류'}`;
+    return {ok: false, logLine, problem};
+  }
+  return {ok: true, logLine, problem: null};
 }
 
 const logDir = join(process.env.LOCALAPPDATA || join(homedir(), 'AppData', 'Local'), 'ihm-easy-english');
@@ -59,6 +73,12 @@ function showAlert(title, message) {
 
 async function main() {
   log('대시보드 여는 중…');
+  const problems = [];
+  const pullRes = await safePull({projectDir, redrawMap: 'auto', log});
+  const pullSummary = summarizePullForOpen(pullRes);
+  log(pullSummary.logLine);
+  if (pullSummary.problem) problems.push(pullSummary.problem);
+
   const running = listeningServer();
   const mtimes = SERVER_CODE_FILES.map((f) => { try { return statSync(join(projectDir, f)).mtimeMs; } catch { return NaN; } });
   if (running && isServerStale(running.startMs, mtimes)) {
@@ -69,7 +89,6 @@ async function main() {
   const state = await ensureDashboard({port: PORT, waitMs: 60000}); // allow-literal: 처음 켤 때 최대 1분 기다림
   log(state);
 
-  const problems = [];
   const check = spawnSync(process.execPath, [join(projectDir, 'scripts', 'test-client-syntax.mjs')], {
     cwd: projectDir, encoding: 'utf8', windowsHide: true, timeout: 3 * 60 * 1000, // allow-literal: 검사 상한 3분
     env: {...process.env, DASHBOARD_URL},

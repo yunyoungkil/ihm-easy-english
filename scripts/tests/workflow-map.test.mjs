@@ -256,10 +256,10 @@ test('지도 화면: 새로 보기·F5·저장 뒤 다시 불러와도 보던 �
   // 닫힌 옆 창 글은 모으지 않고, 자리를 못 찾은 글은 버리지 않고 보여 준다
   assert.ok(viewer.includes('if (drawerShut && drawer.contains(el)) return;'));
   assert.ok(viewer.includes("box.id = 'wf-lost-drafts';"));
-  // 저장 버튼으로 다시 불러오는 두 길은 방금 저장한 글을 칸에 되살리지 않는다
+  // 저장 버튼으로 다시 불러오는 두 길은 방금 저장한 글을 칸에 되살리지 않는다 (4번째는 다른 PC 내용 받기 후 새로고침)
   const reloads = viewer.split('location.reload()').length - 1;
   const skips = viewer.split('window.wfSkipDrafts = true;').length - 1;
-  assert.equal(reloads, 3, '다시 불러오기 자리 수가 바뀌었으면 쓰던 글 처리도 확인한다');
+  assert.equal(reloads, 4, '다시 불러오기 자리 수가 바뀌었으면 쓰던 글 처리도 확인한다');
   assert.equal(skips, 2, '저장 뒤 다시 불러오기 두 곳에 wfSkipDrafts가 있어야 한다');
   // 논의 과정은 뜬 직후 최신 논의를 받아 다시 그려도 쓰던 문장 코멘트를 남긴다
   assert.ok(viewer.includes('if (editorInput && keepDraft && !editorInput.value) editorInput.value = keepDraft;'));

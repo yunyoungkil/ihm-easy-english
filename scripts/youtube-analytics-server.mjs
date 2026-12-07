@@ -19,6 +19,8 @@ import { toStoredCtr } from './studio-reach.mjs';
 import { applyYouTubeStatus } from './package-status-sync.mjs';
 import { headerCommentLines, looksBinary, mediaKindOf, mimeOf } from './file-preview-kind.mjs';
 import { getRequestBlockReason } from './request-guard.mjs';
+import { describeResult, safePull } from './safe-pull.mjs';
+import { SERVER_CODE_FILES, isServerStale } from './open-dashboard.mjs';
 import {
   loadPublishRules,
   savePublishRules,
@@ -121,6 +123,8 @@ const projectDir = dirname(dirname(fileURLToPath(import.meta.url)));
 // 지도를 열거나 열린 화면이 물을 때, 만든 지 1분이 넘었으면 지금 데이터로 다시 만든다. 동시에 여러 번 불려도 한 번만 만든다.
 const WORKFLOW_MAP_MAX_AGE_MS = 60 * 1000;
 let workflowMapBuilding = null;
+const serverStartedAtMs = Date.now();
+let remotePullInFlight = null;
 // 지도는 늘 따로 띄운 node로 만든다(2026-12-04): 서버 안에서 불러오면 서버를 켠 뒤 고친 지도 코드가 반영되지 않아,
 // 옛 코드로 만든 지도가 새 지도를 덮어썼다. 따로 띄우면 매번 지금 디스크에 있는 코드로 만든다.
 function regenerateWorkflowMap({run = execFile} = {}) {
@@ -2399,6 +2403,7 @@ input:disabled, select:disabled {
     <div class="header-right" id="header-right-container">
       <div class="live-clock" id="live-clock">--:--:-- KST</div>
       <a class="btn btn-sm btn-cyan" id="btn-open-workflow-map" href="/workflow-map" style="font-weight:800;">🗺️ 연결 지도·메모함</a>
+      <button class="btn btn-sm" id="btn-remote-pull" title="다른 PC에서 올린 글·데이터·연결 지도를 받아옵니다">🔄 다른 PC 내용 받기</button>
       <button class="btn btn-magenta btn-sm" id="btn-open-studio-rpa" style="font-weight:800;">⚡ Studio 실측 데이터 가져오기</button>
       <button class="btn btn-cyan btn-sm" id="btn-sync-global">↻ 데이터 동기화</button>
       <a class="btn btn-sm btn-amber" id="btn-reauth" href="/auth" style="display:none">🔗 채널 재연결</a>
@@ -5627,6 +5632,35 @@ document.getElementById('btn-sync-global').onclick = async () => {
   }
 };
 
+const btnRemotePull = document.getElementById('btn-remote-pull');
+if (btnRemotePull) {
+  btnRemotePull.onclick = async () => {
+    btnRemotePull.disabled = true;
+    btnRemotePull.textContent = '받는 중...';
+    try {
+      const res = await fetch('/api/remote-pull', {method: 'POST'});
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        alert('다른 PC 내용 받기 실패:\\n' + (data.message || data.error || '알 수 없는 오류'));
+        return;
+      }
+      if (data.upToDate) {
+        showToast('이미 최신 상태입니다.');
+        return;
+      }
+      showToast(data.needsServerRestart
+        ? '새 내용을 받았습니다! 서버 코드가 바뀌어 바탕화면 아이콘으로 다시 열면 새 기능이 반영됩니다.'
+        : '다른 PC의 새 내용을 받아 반영했습니다!');
+      await loadAll();
+    } catch (err) {
+      alert('다른 PC 내용 받기 실패: ' + err.message);
+    } finally {
+      btnRemotePull.disabled = false;
+      btnRemotePull.textContent = '🔄 다른 PC 내용 받기';
+    }
+  };
+}
+
 // Real-time live auto-ingest listener via SSE
 if (window.EventSource) {
   try {
@@ -6240,6 +6274,30 @@ const server = createServer(async (req, res) => {
       const html = await readFile(viewerPath, 'utf8');
       const sig = (html.match(/const WF_SIG = "([0-9a-f]*)"/) || [])[1] || '';
       return json(res, 200, {ok: true, sig});
+    }
+    if (req.method === 'POST' && url.pathname === '/api/remote-pull') {
+      if (!remotePullInFlight) {
+        remotePullInFlight = safePull({projectDir, redrawMap: 'auto'}).finally(() => { remotePullInFlight = null; });
+      }
+      const result = await remotePullInFlight;
+      let needsServerRestart = false;
+      if (result?.ok && !result.upToDate) {
+        const mtimes = SERVER_CODE_FILES.map((f) => { try { return statSync(join(projectDir, f)).mtimeMs; } catch { return NaN; } });
+        needsServerRestart = isServerStale(serverStartedAtMs, mtimes);
+        if (result.map !== 'redrawn') await regenerateWorkflowMap().catch(() => {});
+      }
+      const ok = Boolean(result?.ok || result?.skipped);
+      const status = ok ? 200 : (result?.stage === 'conflict' ? 409 : 500);
+      return json(res, status, {
+        ok,
+        upToDate: Boolean(result?.upToDate),
+        skipped: result?.skipped || null,
+        stage: result?.stage || null,
+        message: describeResult(result),
+        restored: result?.restored || [],
+        conflictsNonData: result?.conflictsNonData || [],
+        needsServerRestart,
+      });
     }
     if (url.pathname === '/api/workflow-map/discussions') {
       const discussionsPath = join(projectDir, 'knowledge', 'workflow-map', 'discussions.json');

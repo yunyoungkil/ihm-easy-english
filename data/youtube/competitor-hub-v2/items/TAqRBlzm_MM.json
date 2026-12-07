@@ -1,0 +1,273 @@
+{
+  "videoId": "TAqRBlzm_MM",
+  "matchedKeyword": "",
+  "sourceTag": "조사탭-쇼츠-실적우수",
+  "analysisModels": [
+    "gemini-4-hydrogen-high"
+  ],
+  "transcriptSource": "faster-whisper",
+  "collectedVia": [
+    "인사이트 조사탭"
+  ],
+  "studioFoldsHint": 63,
+  "format": "쇼츠",
+  "title": "같은 영어, 다른 발음 미국 영어 vs 영국 영어",
+  "channelId": "UCicnKwdmE8erQpt_ZWz8E8w",
+  "channelTitle": "라잌셀럽 ",
+  "publishedAt": "2026-11-05T11:07:48Z",
+  "durationSec": 69,
+  "stats": {
+    "viewCount": 324804,
+    "likeCount": 2058,
+    "commentCount": 92
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-07T06:25:20.931Z",
+    "outlierRatio": 63,
+    "ratioDenominator": 71668,
+    "ratioPeerCount": 27,
+    "ratioStatus": "ok",
+    "ratioReason": null,
+    "ratioSource": "유튜브 스튜디오",
+    "computedRatio": 4.53
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 48,
+    "keptCount": 41,
+    "droppedByRule": {
+      "ownerOrLink": 0,
+      "praiseOrEmoji": 0,
+      "commercialInquiry": 0,
+      "techComplaint": 0,
+      "tooShort": 7
+    }
+  },
+  "quoteVerification": {
+    "total": 45,
+    "verified": 45,
+    "dropped": 0,
+    "passRate": 100
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "동일 대상 대비('같은 X, 다른 Y')와 이항 대립('A vs B')을 결합한 비교형 훅",
+        "why": "같은 영어인데 발음이 달라진다는 대조 구조가 호기심을 자극하고, '미국 영어 vs 영국 영어'라는 익숙한 대결 프레임이 차이를 직접 확인·판별하려는 비교 심리를 유발해 69초 쇼츠 클릭을 이끈다.",
+        "quote": "같은 영어, 다른 발음 미국 영어 vs 영국 영어"
+      },
+      "descriptionPattern": {
+        "structure": "본문 설명이나 외부 링크 없이 캐릭터·출연진 해시태그 3개와 포맷 태그 1개만 나열한 초간결 태그 전용 구성",
+        "tags": [
+          "#명예영국인",
+          "#백진경",
+          "#존박",
+          "#short"
+        ],
+        "quote": "#명예영국인 #백진경 #존박 #short"
+      },
+      "synergy": "제목은 '미국 vs 영국' 발음 비교라는 보편적 주제에 집중해 클릭 명분을 만들고, 설명란은 제목에 드러나지 않은 인물·캐릭터 키워드(#명예영국인 #백진경 #존박)와 포맷 신호(#short)만 담아 검색 유입과 추천 타깃팅을 보완한다. 제목과 설명란이 중복 없이 주제 훅과 출연진 키워드로 역할을 분담해 쇼츠 유입 폭을 넓힌다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "오늘의 핵심 주제인 '불편'을 바로 제시하고 시청자에게 영어 표현을 즉시 물어보며 초반 몰입을 유도함",
+        "quote": "그래서 오늘의 주제가 바로 불편입니다. 영어로는 어떻게 되죠?"
+      },
+      "curiosityOpenClose": {
+        "what": "'불편'의 영어 표현을 질문으로 열어주고 곧바로 'uncomfortable'을 반복 제시해 궁금증을 해소하며, 이후 발음 차이 의문으로도 이어감",
+        "quote": "영어로는 어떻게 되죠? uncomfortable uncomfortable way uncomfortable"
+      },
+      "causality": {
+        "what": "자신의 미국 이름이 '해리'라는 개인적 배경에서 '해리포터'의 'T' 발음 탈락 현상으로 화제를 인과적으로 연결함",
+        "quote": "제가 미국 이름이 해리예요, 해리. 근데 해리포터에서 해리인 거예요. Harry Potter Harry Potter Harry Potter T가 있는데 어떻게 어가 돼?"
+      },
+      "openLoops": [
+        {
+          "what": "단어 속 철자 'T'를 왜 무시하고 발음하는지 거듭 반문하며 영국·미국 영어 차이에 대한 궁금증을 남김",
+          "quote": "What happened to the two T's? butter Do you just ignore letters? What happened to the T's?"
+        },
+        {
+          "what": "'eggplant'와 'aubergine'의 정체를 따지며 어휘 차이에서 오는 문화적 충돌로 긴장감을 이어감",
+          "quote": "What the hell is that? It's aubergine, it's not eggplant."
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "한국어 도입부에서 영국인 화자 콘셉트의 영어 상황극으로 급전환하며 리듬을 바꿈",
+          "quote": "We British people love baked beans. butter butter butter babe is butter babe is butter"
+        },
+        {
+          "what": "'T' 발음 논쟁에서 마트 식재료 어휘('eggplant' vs 'aubergine') 실랑이로 주제를 변주함",
+          "quote": "Oh my god, they have eggplant. It's aubergine. What the hell is that? It's aubergine, it's not eggplant."
+        },
+        {
+          "what": "'Coke Zero' 어순 장난에서 엉뚱한 단어 조합('coconut broccoli', 'cucumber')으로 전환해 웃음과 황당함을 증폭함",
+          "quote": "They have coconut broccoli. You gotta be fucking kidding me. Did you just say cucumber?"
+        }
+      ],
+      "viewerActions": [
+        {
+          "what": "시청자에게 '불편'을 영어로 어떻게 말하는지 직접 물어보며 속으로 답을 떠올려 보게 유도함",
+          "quote": "그래서 오늘의 주제가 바로 불편입니다. 영어로는 어떻게 되죠?"
+        },
+        {
+          "what": "철자 'T'가 있는데 왜 '어'처럼 발음되는지 되물으며 시청자의 공감과 적극적인 사고를 끌어냄",
+          "quote": "T가 있는데 어떻게 어가 돼?"
+        }
+      ],
+      "evidenceOrAnalogy": {
+        "what": "본인의 이름 '해리'와 대중적인 '해리포터(Harry Potter)'를 구체적 사례로 제시해 'T' 발음 생략의 이질감을 입증함",
+        "quote": "제가 미국 이름이 해리예요, 해리. 근데 해리포터에서 해리인 거예요. Harry Potter Harry Potter Harry Potter T가 있는데 어떻게 어가 돼?"
+      },
+      "speechAndPacing": {
+        "what": "핵심 단어('Mango', 'Coke Zero', 'Zero Coke')를 짧은 호흡으로 2~3회씩 반복하며 빠른 템포와 코믹한 리듬을 형성함",
+        "quote": "Oh, they have mango. Mango Mango Mango I love a mango. I would like some Coke Zero. Zero Coke It's not zero Coke. It's Coke Zero."
+      },
+      "endingPayoff": {
+        "what": "발음·어휘·어순의 문화적 이질감이 누적된 끝에 더는 못 참겠다는 절규를 반복하며 초반 키워드 '불편'을 감정적으로 회수하고 마무리함",
+        "quote": "I can't. I can't take this anymore. I can't take this anymore."
+      }
+    },
+    "comments": {
+      "resonated": [
+        {
+          "point": "존박이 영국식 T 탈락(성문 파열음)을 지적하면서 본인도 미국식 탄설음(버러/버렬)으로 발음하는 모순에 대한 웃음과 공감",
+          "quote": "존박 존나웃긴게 버터에서 two T는 어디갔냐고 하면서 지도 T 발음은 없음 ㅋㅋㅋㅋ"
+        },
+        {
+          "point": "미국식(버러)과 영국식(버어) 모두 정작 T 발음이 살지 않는다는 점에 대한 공감",
+          "quote": "투티인데 니네도 알발음으로 하잖아. 한쪽은 버어 한쪽은 버러 버터는 없는거냐규"
+        },
+        {
+          "point": "역사적 정통성(영국 영어)과 현대의 대중성(미국 영어) 모두 각자의 근거가 있어 우열을 가릴 수 없다는 중립적 시선",
+          "quote": "영국 영어가 원래 먼저가 맞긴하다. 근데 미국 영어가 대중화 된 것도 사실이라 누가 틀리고 맞다고 판단할 순 없는듯"
+        },
+        {
+          "point": "단어(버터·망고 등)에 따라 영국식 발음이 오히려 한국어 외래어 발음과 가깝게 들린다는 인식",
+          "quote": "듣다보니 영국식 영어가 한국에 더 맞는것 같은데... 발음이... 물론 헤리포어...는 좀 글치만.. 맹고보단 망고가...."
+        },
+        {
+          "point": "존박이 '닥터 페퍼 제로'를 영국식 억양·발음으로 흉내 내는 개그 포인트에 크게 웃음",
+          "quote": "닥터 페퍼 제로 할때 찐으로 터졌다 ㅋㅋㅋㅋ"
+        }
+      ],
+      "painPoints": [
+        {
+          "pain": "미국 영어도 완벽히 알아듣기 어려운 상태에서 지역·화자별 편차가 큰 영국식 성문 파열음/억양까지 더해져 청해 장벽을 느낌",
+          "quote": "근데 영국에서 진짜 저렇게 발음해요?? 미국사는데 영어가 완벽하지 않아서 미국영어 잘 못알아아듣겠는데 영국영어는 더 못알아 들을듯ㅠㅠ"
+        },
+        {
+          "pain": "같은 영어 철자(특히 tt)가 미국(r/탄설음)과 영국(탈락/성문음)에서 모두 스펠링대로 소리 나지 않아 겪는 괴리감과 혼란",
+          "quote": "해리포터 t가 두갠데 미국영어 포러 영국영어 포어 도대체 tt는 왜 쓰냐고 그냥 빼지 ㅋ 한국식 포터 한국영어가 맞는 발음이네 ㅎ"
+        },
+        {
+          "pain": "영어 철자 대비 음가가 지나치게 많아 규칙으로 이해하기보다 통째로 습관화·체득해야 하는 학습 피로감",
+          "quote": "영어가 ㅈ같은데 음가가 너무 많음 걍 다 습관화해서 체득해야함"
+        },
+        {
+          "pain": "영국·미국 영어의 차이나 음운 원리 설명 없이 한쪽 발음만 '근본/정답'이라며 강압적으로 교정받았던 학창 시절의 불합리함과 혼란",
+          "quote": "학창 시절에 영어선생님이 영국식 영어 하시는 분이었는데 발음 틀리다고 맨날 애들 패면서 발음 교정 시켜주던 거 생각나네. 이게 근본이라면서 자세한 설명도 안 해. 그땐 그게 영국식 영어인 줄도 모르고 걍 처맞았지. 갑자기 작년까지 배운 게 다 틀렸다고 하니까. 왜 맞는지도 몰랐다구. 아"
+        },
+        {
+          "pain": "영국 내에서도 지역·계층 방언 차이가 심해 표준적인 영국 발음 기준을 잡기 어려움",
+          "quote": "근데 영국은 지역마다도 발음이 너무 달라서😅"
+        }
+      ],
+      "unanswered": [
+        {
+          "question": "영화 속 '포터'와 달리 '포어'라고 발음하는 것이 실제 보편적 영국 발음인지 특정 방언·콘셉트인지에 대한 의문",
+          "quote": "영화에서도 포터라고 하는데 포어라고 하는 건 그냥 특정 방언을 탑재한 극한의 컨셉아님? ㅋㅋㅋㅋㅋ"
+        },
+        {
+          "question": "다른 영국인 화자들은 또박또박 '포터'라고 하는데 실제 영국 현지에서도 영상처럼 '해리포어'라고 부르는지에 대한 질문",
+          "quote": "아니근데 헤리포터는 영국서도 저렇게 부름? 다른 영국사람은 또박또박 포터라고 부르던데"
+        },
+        {
+          "question": "퀸스 잉글리시 외에 영국 내 다른 주요 악센트·방언 명칭이 무엇인지에 대한 궁금증",
+          "quote": "퀸스잉글리시가 있고 또 뭐드라"
+        },
+        {
+          "question": "미국에 이어 영국에서도 워터(water)를 '워러/웥어'처럼 발음하는 이유에 대한 원리 설명 요청",
+          "quote": "왜 워터 워러하냐고 ㅋㅋㅋ"
+        },
+        {
+          "question": "한국 외래어 '버터'가 영국·미국 발음 중 어느 경로(일본식 영어 등)를 거쳐 정착되었는지에 대한 궁금증",
+          "quote": "버러, 버ㅓ에서 일본으로 건너오면서 버터가 된건가.. 일본 영어발음이 영국식이라고 들었던것 같은데 영국이나 미국이나 알파벳 발음대로 되는 발음이 몇개 없노"
+        },
+        {
+          "question": "영상에 등장하거나 들리는 '워낭소리'가 누구인지에 대한 정체 질문",
+          "quote": "저 워낭소리는 누구에요?"
+        }
+      ],
+      "rawVocabulary": [
+        {
+          "word": "버어 / 버러 / 버렬",
+          "quote": "티 두개 어디갔녜 ㅎㅎㅎ 지는 버렬 이라고 하면서 ㅎㅎ"
+        },
+        {
+          "word": "러미네이러 어미네이어",
+          "quote": "버터라고해야지 하나는 버어 하나는 버러 그럼 터미네이터는 러미네이러 어미네이어 냐?"
+        },
+        {
+          "word": "빠다",
+          "quote": "한국왔으면 그냥 빠다라고해라."
+        },
+        {
+          "word": "킹받는다구",
+          "quote": "ㅋㅋㅋㅋㅋㅋㅋ 존박이 럭비옷 입은 것부터가 킹받는다구"
+        },
+        {
+          "word": "짜치긴",
+          "quote": "영국식영어가 좀 짜치긴 하지😂"
+        },
+        {
+          "word": "찐으로 터졌다",
+          "quote": "닥터 페퍼 제로 할때 찐으로 터졌다 ㅋㅋㅋㅋ"
+        },
+        {
+          "word": "종주국 뽕",
+          "quote": "사람들이 잘 모르는 골때리는 사실은 현재 미국영어가 오리지널 영국영어에 가깝다는 것이다. 현재 영국의 악센트는 18세기부터 지들이 퍼트린 영어를 식민지 영어라고 무시하기 위해 종주국 뽕을 채우기 위해 인위적으로 바꾼것임 ㅋㅋㅋ"
+        },
+        {
+          "word": "귀두가 목구녕 끝에 닿아서 억억 거리는 발음",
+          "quote": "맞고틀리고를 떠나 영국식 발음이 뭔가 귀두가 목구녕 끝에 닿아서 억억 거리는 발음인거같음."
+        }
+      ],
+      "sceneToCommentLinks": [
+        {
+          "cause": "존박이 영국식 'butter' 발음에 대해 t 두 개(two T)가 어디 갔냐고 따지지만 정작 본인은 미국식으로 t를 탄설음화해 발음하는 장면",
+          "reaction": "둘 다 T 발음을 안 하면서 서로 지적하는 상황이 코미디 포인트로 작동하며 '버러/버렬' 드립이 쏟아짐",
+          "quote": "존박 존나웃긴게 버터에서 two T는 어디갔냐고 하면서 지도 T 발음은 없음 ㅋㅋㅋㅋ"
+        },
+        {
+          "cause": "'닥터 페퍼 제로(Dr Pepper Zero)'를 영국식 발성·억양으로 시연·언급하는 장면",
+          "reaction": "갑작스러운 과장된 영국식 발성에 폭소하거나 '규카츠' 발성 같다는 엉뚱한 연상 반응이 나옴",
+          "quote": "닥터페퍼할때 왜 규카츠 영국발음발성되냐고ㅋㅋㅋㅋㅋ"
+        },
+        {
+          "cause": "'해리 포터(Harry Potter)'를 T 탈락(성문 파열음)으로 '해리 포어'처럼 발음하는 장면",
+          "reaction": "영화에서 들은 '포터'와 너무 달라 극한의 방언 콘셉트인지, 실제 영국인들도 이렇게 말하는지 의문이 집중됨",
+          "quote": "아니근데 헤리포터는 영국서도 저렇게 부름? 다른 영국사람은 또박또박 포터라고 부르던데"
+        },
+        {
+          "cause": "여성 출연자가 문장 끝마다 억양을 '우흐?' 하고 올리며 말하는 장면",
+          "reaction": "억양 습관이 일부러 연출한 콘셉트인지 흥미롭고 웃기다는 시청자 반응이 달림",
+          "quote": "여자애 일부러 저러는거지, 말끝마다 우흐? 하고 올리는거 웃기네"
+        },
+        {
+          "cause": "존박이 럭비 셔츠를 입고 등장해 영국·미국 발음을 논하는 장면",
+          "reaction": "영국 스포츠 느낌의 럭비옷 착장 자체부터 '킹받는다'며 콘셉트 과몰입 유머로 소비됨",
+          "quote": "ㅋㅋㅋㅋㅋㅋㅋ 존박이 럭비옷 입은 것부터가 킹받는다구"
+        },
+        {
+          "cause": "출연자가 한국어 기반 억양과 뒤섞인 듯 '버터·포터·망고·브로콜리' 등을 나열하며 영국식·미국식 발음을 비교하는 장면",
+          "reaction": "발음과 억양의 기준이 뒤섞여 보여 오히려 헷갈린다는 반응이 나타남",
+          "quote": "근데 버터가 더 영국식 같다...발음은 영국식 억양은 미국식인줄 알았는데 그것도 아니네...뒤죽박죽이네.. 아이 라이크 버터 포터 망고 브로콜리..."
+        }
+      ]
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-07T06:25:20.931Z"
+}

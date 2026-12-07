@@ -48,6 +48,16 @@
       "optional": true,
       "how": "python -m pip install --user \"scenedetect[opencv]\"",
       "sources": ["scripts/design-drawer.mjs"]
+    },
+    {
+      "id": "faster-whisper",
+      "name": "로컬 음성인식 도구(faster-whisper)",
+      "why": "경쟁 영상에 한국어·영어 자막이 없거나 언어가 잘못 붙은 5분 이하 쇼츠에서 음원→스크립트를 뽑는다. 없으면 제목·댓글만 분석한다.",
+      "check": {"type": "command", "cmd": "python", "args": ["-c", "import faster_whisper"]},
+      "auto": false,
+      "optional": true,
+      "how": "python -m pip install --user faster-whisper",
+      "sources": ["scripts/pillar2-competitor-hub.mjs"]
     }
   ]
 }

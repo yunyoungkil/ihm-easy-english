@@ -7,6 +7,8 @@ import {
   applyStudioRatio,
   collectedViaFromTags,
   ANALYSIS_MODELS,
+  analyzeThreeChunks,
+  canAnalyzeWithoutTranscript,
   extractVideoEntriesFromText,
   filterComments,
   hasGarbledText,
@@ -15,6 +17,7 @@ import {
   nonEduLedgerEntry,
   parseIsoDurationSec,
   selectRatioBalancedCandidates,
+  shouldUseWhisperFallback,
   verifyAnalysisQuotes,
 } from '../pillar2-competitor-hub.mjs';
 
@@ -320,4 +323,59 @@ test('예능 클립(bug-20261206-4): 클립 채널 이름도 걸러지고, 걸�
     assert.deepEqual(list.map((x) => x.videoId), ['b', 'a'], '제목이 남은 예능 줄과 옮긴 분석본만, 최근 순');
     assert.equal(list[1].analyzed, true);
   } finally { rmSync(dir, {recursive: true, force: true}); }
+});
+
+test('2단 안전망 판정: 자막 없음·5분 이하만 Whisper 대상(차단 제외), 댓글 15개 이상이면 자막 없이도 분석', () => {
+  assert.equal(shouldUseWhisperFallback({transcriptError: 'NoTranscriptFound', durationSec: 69}), true);
+  assert.equal(shouldUseWhisperFallback({transcriptError: 'NoTranscriptFound', durationSec: 300}), true);
+  assert.equal(shouldUseWhisperFallback({transcriptError: 'NoTranscriptFound', durationSec: 301}), false, '5분 초과 제외');
+  assert.equal(shouldUseWhisperFallback({transcriptError: 'IpBlocked: blocking requests', durationSec: 69}), false, '유튜브 차단 중엔 시도 안 함');
+
+  assert.equal(canAnalyzeWithoutTranscript({commentCount: 15}), true);
+  assert.equal(canAnalyzeWithoutTranscript({commentCount: 14}), false);
+});
+
+test('analyzeThreeChunks & verifyAnalysisQuotes: 자막 없을 때 제목·댓글 2덩어리만 돌리고 나레이션은 noTranscript로 보존', async () => {
+  const {mkdtempSync, writeFileSync, rmSync} = await import('node:fs');
+  const {tmpdir} = await import('node:os');
+  const {join} = await import('node:path');
+  const dir = mkdtempSync(join(tmpdir(), 'hub-no-tr-'));
+  try {
+    let calls = 0;
+    const fakeGemini = async ({expectedFilePath}) => {
+      calls += 1;
+      const name = expectedFilePath.split(/[\\/]/).pop();
+      if (name === 'packaging.json') {
+        writeFileSync(expectedFilePath, JSON.stringify({titleHook: {pattern: 'A', why: 'B', quote: '미국 vs 영국'}, descriptionPattern: {structure: '없음', tags: [], quote: ''}, synergy: 'OK'}));
+      } else if (name === 'comments.json') {
+        writeFileSync(expectedFilePath, JSON.stringify({resonated: [{point: '공감', quote: '진짜 다르네요'}], painPoints: [], unanswered: [], rawVocabulary: [], sceneToCommentLinks: []}));
+      }
+      return {ok: true, model: 'gemini-4-hydrogen-high'};
+    };
+    const res = await analyzeThreeChunks({
+      video: {videoId: 'test0000001', title: '미국 vs 영국 발음', format: '쇼츠', durationSec: 60},
+      transcriptText: '',
+      keptComments: [{text: '진짜 다르네요 너무 좋아요'}],
+      agyExe: 'agy.exe',
+      claudeExe: null,
+      tmpDir: dir,
+      order: ['gemini'],
+      hasTranscript: false,
+      runGemini: fakeGemini,
+    });
+    assert.equal(calls, 2, '나레이션 덩어리는 건너뛰고 2덩어리만 호출');
+    assert.equal(res.narration.noTranscript, true);
+    const verified = verifyAnalysisQuotes({
+      ...res,
+      title: '미국 vs 영국 발음',
+      description: '',
+      transcriptText: '',
+      filteredComments: [{text: '진짜 다르네요 너무 좋아요'}],
+    });
+    assert.equal(verified.narration.noTranscript, true);
+    assert.equal(verified.quoteVerification.passRate, 100);
+    assert.equal(verified.quoteVerification.verified, 2);
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
 });

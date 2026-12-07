@@ -200,6 +200,20 @@ export async function runClaudeAnalysisChunk({exe, prompt, cwd, expectedFilePath
 }
 
 export const TRANSCRIPT_BLOCK_REASON = '자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)';
+export const WHISPER_MAX_DURATION_SEC = 300; // allow-literal: 5분(300초) 이하 짧은 영상·쇼츠에만 로컬 음성인식 적용(2026-12-07 대표님 확정)
+export const MIN_COMMENTS_WITHOUT_TRANSCRIPT = 15; // allow-literal: 자막·음성인식 없어도 댓글 15개 이상이면 제목·댓글만 분석 저장(2026-12-07 대표님 확정)
+export const WHISPER_MIN_TEXT_LEN = 20; // allow-literal: 짧은 발음 비교 쇼츠 허용 최소 글자 수
+
+/** 자막이 없거나 언어가 어긋난 5분 이하 영상만 로컬 음성인식 대상(유튜브 IP 차단 중엔 시도하지 않는다). */
+export function shouldUseWhisperFallback({transcriptError = '', durationSec = 0} = {}) {
+  if (describeTranscriptSkip(transcriptError) === TRANSCRIPT_BLOCK_REASON) return false;
+  return Number(durationSec) > 0 && Number(durationSec) <= WHISPER_MAX_DURATION_SEC;
+}
+
+/** 자막·음성인식이 모두 없어도 댓글이 충분하면 제목·댓글만 분석 저장한다. */
+export function canAnalyzeWithoutTranscript({commentCount = 0} = {}) {
+  return Number(commentCount) >= MIN_COMMENTS_WITHOUT_TRANSCRIPT;
+}
 
 /**
  * 자막 받기가 막히면(켜 둔 경우) 그 회차의 남은 후보는 자막을 요청하지 않고 같은 사유로 건너뛰게 하는 문(2026-12-06).
@@ -470,12 +484,14 @@ export function verifyAnalysisQuotes({packaging = {}, narration = {}, comments =
   if (cleanPkg?.descriptionPattern?.quote) cleanPkg.descriptionPattern.quote = checkQuote(cleanPkg.descriptionPattern.quote, titleNorm);
 
   const cleanNar = JSON.parse(JSON.stringify(narration || {}));
-  for (const key of Object.keys(cleanNar || {})) {
-    const node = cleanNar[key];
-    if (Array.isArray(node)) {
-      cleanNar[key] = node.map((item) => (item && typeof item === 'object' && 'quote' in item ? {...item, quote: checkQuote(item.quote, subNorm)} : item));
-    } else if (node && typeof node === 'object' && 'quote' in node) {
-      node.quote = checkQuote(node.quote, subNorm);
+  if (!cleanNar?.noTranscript) {
+    for (const key of Object.keys(cleanNar || {})) {
+      const node = cleanNar[key];
+      if (Array.isArray(node)) {
+        cleanNar[key] = node.map((item) => (item && typeof item === 'object' && 'quote' in item ? {...item, quote: checkQuote(item.quote, subNorm)} : item));
+      } else if (node && typeof node === 'object' && 'quote' in node) {
+        node.quote = checkQuote(node.quote, subNorm);
+      }
     }
   }
 
@@ -550,6 +566,73 @@ export async function fetchTranscriptPy(videoId) {
     return {ok: true, lang: parsed.lang, text};
   } catch (err) {
     return {ok: false, text: '', error: err.message};
+  }
+}
+
+/**
+ * 2순위(2026-12-07 대표님 확정): 자막이 없거나 언어가 어긋난 5분 이하 영상에서 yt-dlp로 오디오만 임시 추출해
+ * faster-whisper로 스크립트를 만들고, finally에서 임시 음원을 즉시 삭제한다(안전선 ⑧).
+ */
+export async function fetchTranscriptViaWhisper(videoId, {durationSec = 0, model = process.env.IHM_WHISPER_MODEL || 'medium', tmpBaseDir = os.tmpdir()} = {}) {
+  if (Number(durationSec) > WHISPER_MAX_DURATION_SEC) {
+    return {ok: false, text: '', skipped: 'too-long', error: '5분 초과 영상은 로컬 음성인식 건너뜀'};
+  }
+  const workDir = await mkdtemp(path.join(tmpBaseDir, 'hub-whisper-'));
+  try {
+    const outTpl = path.join(workDir, 'audio.%(ext)s');
+    const url = `https://www.youtube.com/watch?v=${videoId}`;
+    try {
+      await execFileAsync('yt-dlp', [
+        '-f', 'ba/bestaudio',
+        '--no-playlist',
+        '-x', '--audio-format', 'mp3',
+        '--audio-quality', '5', // allow-literal: 음성인식용 중간 음질(용량·속도 절약)
+        '-o', outTpl,
+        url,
+      ], {timeout: 120_000, maxBuffer: 10 * 1024 * 1024, encoding: 'utf8', windowsHide: true}); // allow-literal: 음원 추출 상한 2분
+    } catch (err) {
+      const msg = String(err?.stderr || err?.message || err);
+      const blocked = /\b429\b|Too Many Requests|Sign in to confirm|IpBlocked|RequestBlocked/i.test(msg);
+      return {ok: false, text: '', blocked, error: `yt-dlp 음원 추출 실패: ${msg.slice(0, 200)}`};
+    }
+
+    const audioFile = readdirSync(workDir).find((f) => /\.(mp3|m4a|webm|opus|wav|ogg)$/i.test(f));
+    if (!audioFile) return {ok: false, text: '', error: '추출된 오디오 파일을 찾지 못함'};
+    const audioPath = path.join(workDir, audioFile);
+
+    const pyCode = [
+      'import json, sys',
+      'from faster_whisper import WhisperModel',
+      'audio_path, model_name = sys.argv[1], sys.argv[2]',
+      'm = WhisperModel(model_name, device="cpu", compute_type="int8")',
+      'segs, info = m.transcribe(audio_path, vad_filter=True, beam_size=5, initial_prompt="한국어와 영어가 혼용된 영어 발음 강의입니다. English pronunciation lesson in Korean.")',
+      'text = " ".join(s.text.strip() for s in segs if s.text and s.text.strip())',
+      'print(json.dumps({"ok": True, "lang": getattr(info, "language", "ko") or "ko", "text": text}, ensure_ascii=False))',
+    ].join('\n');
+
+    try {
+      const {stdout} = await execFileAsync('python', ['-X', 'utf8', '-c', pyCode, audioPath, model], {
+        timeout: 300_000, // allow-literal: 음성인식 상한 5분
+        maxBuffer: 10 * 1024 * 1024,
+        encoding: 'utf8',
+        windowsHide: true,
+        env: {...process.env, PYTHONIOENCODING: 'utf-8', PYTHONUTF8: '1'},
+      });
+      const parsed = JSON.parse(stdout);
+      const text = String(parsed.text || '').trim();
+      if (!text) return {ok: false, text: '', error: '음성인식 결과가 비어 있음'};
+      if (hasGarbledText(text)) return {ok: false, text: '', error: '음성인식 글자 깨짐 — 분석에 넣지 않음'};
+      return {ok: true, lang: parsed.lang || 'ko', text, source: 'faster-whisper', model};
+    } catch (err) {
+      const msg = String(err?.stderr || err?.message || err);
+      if (/ModuleNotFoundError.*faster_whisper/i.test(msg)) {
+        return {ok: false, text: '', skipped: 'not-installed', error: 'faster-whisper 미설치'};
+      }
+      return {ok: false, text: '', error: `faster-whisper 인식 실패: ${msg.slice(0, 200)}`};
+    }
+  } finally {
+    // 안전선 ⑧: 내려받은 임시 음원 파일은 변환 성공·실패와 무관하게 즉시 삭제한다.
+    await rm(workDir, {recursive: true, force: true, maxRetries: 5, retryDelay: 500}).catch(() => {});
   }
 }
 
@@ -647,7 +730,7 @@ export function buildHubAnalysisPrompts({video = {}, transcriptText = '', keptCo
  * 그 모델을 이번 실행 동안 못 쓰게 표시하고 다음 모델로 넘긴다(2026-12-05). 쓸 수 있는 모델이 없으면 던진다(호출한 쪽이 분석 대기로 넘긴다).
  * runGemini·runClaude는 시험에서 가짜로 바꿀 수 있게 열어 둔 자리다.
  */
-export async function analyzeThreeChunks({video, transcriptText, keptComments, agyExe, claudeExe, tmpDir, router, order = ['gemini', 'claude'], runGemini = runGeminiCli, runClaude = runClaudeAnalysisChunk}) {
+export async function analyzeThreeChunks({video, transcriptText, keptComments, agyExe, claudeExe, tmpDir, router, order = ['gemini', 'claude'], hasTranscript = Boolean(String(transcriptText || '').trim()), runGemini = runGeminiCli, runClaude = runClaudeAnalysisChunk}) {
   const pkgPath = path.join(tmpDir, 'packaging.json');
   const narPath = path.join(tmpDir, 'narration.json');
   const cmtPath = path.join(tmpDir, 'comments.json');
@@ -683,12 +766,16 @@ export async function analyzeThreeChunks({video, transcriptText, keptComments, a
   // 폴더 지우기가 실행돼 EBUSY로 새벽 수집 전체가 멈췄다(2026-12-04 매일 루프).
   const settled = await Promise.allSettled([
     runChunk(pkgPrompt, pkgPath),
-    runChunk(narPrompt, narPath),
+    ...(hasTranscript ? [runChunk(narPrompt, narPath)] : []),
     runChunk(cmtPrompt, cmtPath),
   ]);
   const failed = settled.find((s) => s.status === 'rejected');
   if (failed) throw failed.reason;
-  const [packaging, narration, comments] = settled.map((s) => s.value);
+  const packaging = settled[0].value;
+  const narration = hasTranscript
+    ? settled[1].value
+    : {noTranscript: true, reason: '자막·음성인식 스크립트 없음(제목·댓글만 분석)'};
+  const comments = hasTranscript ? settled[2].value : settled[1].value;
   return {packaging, narration, comments, analysisModels: [...usedModels]};
 }
 
@@ -1042,6 +1129,8 @@ export async function runPillar2Hub({
   now = new Date(),
   analysisRouter = null, // 여러 번 부를 때 같은 길잡이를 나눠 쓰려고 열어 둔 자리(없으면 처음 분석할 때 만든다)
   stopOnTranscriptBlock = false, // 켜면 자막 받기가 '막힘'으로 판정된 순간부터 남은 후보는 자막을 요청하지 않고 같은 사유로 건너뜀(2026-12-06)
+  fetchTranscript = fetchTranscriptPy,
+  fetchWhisper = fetchTranscriptViaWhisper,
 } = {}) {
   const apiKey = loadEnvApiKey(projectDir);
   if (!apiKey) throw new Error('.env에 YOUTUBE_API_KEY가 없습니다.');
@@ -1256,12 +1345,39 @@ export async function runPillar2Hub({
       skipped.push(transcriptGate.skipEntry(cand.videoId)); // 이미 막혔으니 자막을 요청하지 않는다
       continue;
     }
-    const subRes = await fetchTranscriptPy(cand.videoId);
-    if (!subRes.ok || subRes.text.length < 40) {
+    let subRes = await fetchTranscript(cand.videoId);
+    let transcriptSource = 'youtube';
+    let hasTranscript = Boolean(subRes.ok && subRes.text.length >= 40);
+    if (!hasTranscript) {
       const reason = describeTranscriptSkip(subRes.error);
-      transcriptGate.observe(reason);
-      skipped.push({videoId: cand.videoId, reason});
-      continue;
+      if (reason === TRANSCRIPT_BLOCK_REASON) {
+        transcriptGate.observe(reason);
+        skipped.push({videoId: cand.videoId, reason});
+        continue;
+      }
+      // 2순위: 자막 없음·언어 오인식 시 5분 이하 영상은 로컬 음성인식(yt-dlp + faster-whisper) 시도
+      if (shouldUseWhisperFallback({transcriptError: subRes.error, durationSec: cand.durationSec})) {
+        const wRes = await fetchWhisper(cand.videoId, {durationSec: cand.durationSec});
+        if (wRes.blocked) {
+          transcriptGate.observe(TRANSCRIPT_BLOCK_REASON);
+          skipped.push({videoId: cand.videoId, reason: TRANSCRIPT_BLOCK_REASON});
+          continue;
+        }
+        if (wRes.ok && wRes.text.length >= WHISPER_MIN_TEXT_LEN) {
+          subRes = wRes;
+          transcriptSource = 'faster-whisper';
+          hasTranscript = true;
+        }
+      }
+      // 3순위: 여전히 스크립트가 없어도 댓글이 충분하면 나레이션만 비우고 제목·댓글 분석 저장
+      if (!hasTranscript) {
+        if (!canAnalyzeWithoutTranscript({commentCount: cand.commentCount})) {
+          skipped.push({videoId: cand.videoId, reason});
+          continue;
+        }
+        subRes = {ok: false, text: ''};
+        transcriptSource = 'none';
+      }
     }
 
     const postNonEdu = isNonEducationalClip({
@@ -1324,6 +1440,7 @@ export async function runPillar2Hub({
           tmpDir,
           router,
           order,
+          hasTranscript,
         });
       } catch (err) {
         // 영상 한 편의 AI 분석 실패가 새벽 수집 전체를 멈추지 않게 그 편만 건너뛴다(대장에 안 적으므로 다음에 다시 시도된다).
@@ -1343,6 +1460,7 @@ export async function runPillar2Hub({
         matchedKeyword: cand.matchedKeyword,
         sourceTag: cand.sourceTag,
         analysisModels: rawAnalysis.analysisModels || [],
+        transcriptSource,
         collectedVia: collectedViaFromTags([cand.sourceTag]),
         ...(cand.studioFoldsHint != null ? {studioFoldsHint: cand.studioFoldsHint} : {}),
         format: cand.format,

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-07T06:11:42.564Z",
+  "updatedAt": "2026-12-07T06:25:20.931Z",
   "entries": {
     "p_7llCpMpC0": {
       "status": "analyzed",
@@ -1128,6 +1128,16 @@
       "outlierRatio": 59,
       "adTier": "clean",
       "analyzedAt": "2026-12-07T06:11:42.564Z"
+    },
+    "TAqRBlzm_MM": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-실적우수",
+      "studioFoldsHint": 63,
+      "matchedKeyword": "",
+      "outlierRatio": 63,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-07T06:25:20.931Z"
     }
   }
 }

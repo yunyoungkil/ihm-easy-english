@@ -8022,5 +8022,86 @@
       }
     ],
     "comments": {}
+  },
+  {
+    "id": "2026-12-07-chat-whisper-fallback-and-comment-only",
+    "date": "2026-12-07",
+    "status": "applied",
+    "source": "chat",
+    "title": "대화 결정: 자막 없는 5분 이하 경쟁 영상은 로컬 음성인식(yt-dlp + faster-whisper)으로 스크립트를 뽑고, 실패·장편도 댓글 15개 이상이면 제목·댓글만 저장한다",
+    "summary": "대표님 제안·확정(2026-12-07): 63배 영상(TAqRBlzm_MM)이 덴마크어 자동 자막 오인식으로 제목과 댓글 92개까지 통째로 버려진 문제를 고친다. 차단 외 이유로 자막이 없으면 ① 5분 이하 영상은 음원 임시 추출→로컬 음성인식(임시 음원 즉시 삭제) → ② 그래도 없거나 5분 초과면 댓글 15개 이상일 때 제목·댓글 2덩어리만 저장한다.",
+    "why": "자막이 없거나 언어가 잘못 붙은 쇼츠가 한국어·영어 자막만 찾다가 제목·댓글 인사이트까지 함께 버려지고 있었다. 로컬 faster-whisper(medium·int8)는 API 비용 0원이고 임시 음원은 변환 직후 삭제한다.",
+    "currentAndGaps": [
+      "전: 자막이 없거나 40자 미만이면 댓글 수집·제목 분석까지 전부 건너뛰고 버렸다."
+    ],
+    "proposal": [
+      "2순위(fetchTranscriptViaWhisper): 5분 이하·비차단 영상에서 yt-dlp 음원 추출 → faster-whisper 인식 → finally에서 임시 폴더 즉시 삭제.",
+      "3순위(canAnalyzeWithoutTranscript): 그래도 스크립트가 없거나 5분 초과일 때 댓글 15개 이상이면 나레이션은 noTranscript로 비우고 제목·댓글 2덩어리 분석 저장."
+    ],
+    "tradeoffs": [
+      "이 PC에는 faster-whisper를 설치했고 pc-setup.json에 선택 항목으로 등록했다. 다른 PC는 미설치 시에도 자동으로 3순위(제목·댓글만 저장)로 매끄럽게 동작한다.",
+      "유튜브 IP 차단에 걸린 상태에서는 yt-dlp도 같이 막히므로 차단이 감지되면 Whisper를 시도하지 않고 기존처럼 바로 쉰다."
+    ],
+    "relatedFiles": [
+      {
+        "path": "scripts/pillar2-competitor-hub.mjs",
+        "label": "경쟁 통합 허브 2단 안전망"
+      },
+      {
+        "path": "knowledge/pc-setup.json",
+        "label": "PC별 준비 항목(선택)"
+      }
+    ],
+    "appliedItems": {
+      "whisper-fallback-and-comment-only": {
+        "state": "active",
+        "note": "자막 없음 시 5분 이하 로컬 음성인식(임시 음원 즉시 삭제) + 댓글 15개 이상 제목·댓글 저장",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/pillar2-competitor-hub.test.mjs",
+              "has": "2단 안전망 판정: 자막 없음·5분 이하만 Whisper 대상(차단 제외), 댓글 15개 이상이면 자막 없이도 분석"
+            },
+            {
+              "path": "scripts/tests/pillar2-competitor-hub.test.mjs",
+              "has": "analyzeThreeChunks & verifyAnalysisQuotes: 자막 없을 때 제목·댓글 2덩어리만 돌리고 나레이션은 noTranscript로 보존"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/pillar2-competitor-hub.mjs",
+            "has": "export async function fetchTranscriptViaWhisper("
+          },
+          {
+            "path": "knowledge/pc-setup.json",
+            "has": "\"id\": \"faster-whisper\""
+          }
+        ],
+        "stageBody": [
+          {
+            "stage": "Y1",
+            "has": "기둥 2 경쟁 허브(자막 없음 시 5분 이하 로컬 음성인식·댓글 15+ 제목·댓글 저장)"
+          }
+        ],
+        "verify": {
+          "evidence": "2026-12-07 63배 영상 TAqRBlzm_MM 실전 분석 성공: transcriptSource=faster-whisper, quoteVerification 45/45(100%), 임시 폴더 잔류 0개, painPoints 5건·unanswered 6건 저장."
+        }
+      }
+    },
+    "linkItems": [
+      {
+        "id": "whisper-fallback-and-comment-only",
+        "label": "✅ 자막 없음 시 음성인식·댓글 저장 2단 안전망"
+      }
+    ],
+    "suggestedLinks": [
+      {
+        "itemId": "whisper-fallback-and-comment-only",
+        "stageId": "Y1"
+      }
+    ],
+    "comments": {}
   }
 ]

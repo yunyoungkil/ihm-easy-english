@@ -250,7 +250,7 @@ test('가져오기 실행: 새 영상은 분석 대기 목록에 넣고(분석 �
     const script = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'import-studio-research.mjs');
     const r = spawnSync(process.execPath, [script, `--dir=${downloads}`], {cwd: project, encoding: 'utf8'});
     assert.equal(r.status, 0, r.stderr);
-    assert.match(r.stdout, /분석 대기로 넣음 2편 — 서버가 켜져 있는 동안 20분마다 3편씩 분석/);
+    assert.match(r.stdout, /분석 대기로 넣음 2편\(대기열 2편 유지\) — 서버가 켜져 있는 동안 45~90분 랜덤 · 1회 1편씩 분석/);
     const pending = JSON.parse(readFileSyncFs(path.join(project, 'data', 'youtube', 'competitor-hub-v2', 'pending.json'), 'utf8'));
     assert.deepEqual(pending.items.map((i) => [i.videoId, i.multiplier, i.sourceTag, i.query, i.attempts]).sort(),
       [['AAAAAAAAAAA', 12, '조사탭-롱폼-키워드', '영어 발음', 0], ['BBBBBBBBBBB', 3, '조사탭-롱폼-키워드', '영어 발음', 0]]);

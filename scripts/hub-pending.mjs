@@ -19,6 +19,7 @@ export function pendingPath(projectDir = process.cwd()) {
 // 같은 영상을 이만큼 시도해도 안 되면 목록에서 빼 dropped에 사유와 함께 남긴다(영원히 쌓이는 것 방지, 2026-12-05).
 export const MAX_PENDING_ATTEMPTS = 5; // allow-literal: 2026-12-05 대표님 결정, 5번 시도 뒤 포기
 export const DROPPED_KEEP = 50; // allow-literal: 포기 목록은 최근 50건만 남김
+export const PENDING_QUEUE_CAP = 12; // allow-literal: 자막 대기열 최대 12편(고배수 8 + 비교용 저배수 4, 2026-12-07 대표님 확정)
 
 const emptyDoc = () => ({version: 1, items: []});
 // dropped는 있을 때만 적는다(없는 파일·옛 파일과 같은 모양 유지).
@@ -104,6 +105,13 @@ export function prioritizePending(items = []) {
 export function removePending(doc, videoIds) {
   const drop = new Set([].concat(videoIds || []));
   return makeDoc((doc?.items || []).filter((it) => !drop.has(it.videoId)), doc?.dropped);
+}
+
+/** 대기열이 너무 커지지 않게 우선순위 상위 maxItems편(기본 12편: 고배수 8 + 비교용 저배수 4)만 남긴다. */
+export function trimPendingQueue(doc, {maxItems = PENDING_QUEUE_CAP} = {}) {
+  const ordered = prioritizePending(doc?.items || []);
+  const kept = ordered.slice(0, Math.max(0, maxItems));
+  return {doc: makeDoc(kept, doc?.dropped), trimmed: Math.max(0, ordered.length - kept.length)};
 }
 
 /** 가장 오래 기다린 날짜(저장된 addedAt의 날짜 부분, YYYY-MM-DD). 없으면 null. */

@@ -6780,7 +6780,7 @@
           "by": [
             {
               "path": "scripts/tests/hub-drip.test.mjs",
-              "has": "20분마다 3편, 새벽 10편, 막히면 3시간"
+              "has": "45~90분 랜덤, 1회 1편, 하루 상한 6편, 새벽 2편, 막히면 3시간"
             },
             {
               "path": "scripts/tests/hub-pending.test.mjs",
@@ -7926,6 +7926,99 @@
       {
         "itemId": "pc-sync-purge-ledger",
         "stageId": "S_REVIEW"
+      }
+    ],
+    "comments": {}
+  },
+  {
+    "id": "2026-12-07-chat-hub-drip-throttle-and-trim",
+    "date": "2026-12-07",
+    "status": "applied",
+    "source": "chat",
+    "title": "대화 결정: 경쟁 영상 자막 분석을 45~90분 랜덤·1회 1편·하루 6편으로 낮추고 대기열을 핵심 12편으로 압축한다",
+    "summary": "대표님 아이디어(idea-2026-12-07-46f6715e74) 1단계 확정: 20분마다 3편 대신 45~90분 랜덤·1회 1편·하루 최대 6편(새벽 2편)으로 완화하고, 자막 대기열은 고배수 8+저배수 4(최대 12편)만 유지한다. 제미나이 비상 우회(2단계)는 오늘 20:40 휴식 해제 뒤 1편 시험 결과에 따라 결정한다.",
+    "why": "대기열에 54편이 쌓인 상태에서 20분마다 3편·새벽 10편씩 기계적 간격으로 두드리면 집 IP 차단이 반복될 위험이 컸다. 비상 우회(유료 API 또는 무료 학습 예외)는 재차단 여부를 보고 붙이는 편이 과잉 구축을 막는다.",
+    "currentAndGaps": [
+      "전: 20분 고정 간격 3편(새벽 10편)·하루 상한 없음·대기열 54편 전체 보관."
+    ],
+    "proposal": [
+      "서버 타이머를 nextRandomDripMs(45~90분 랜덤)로 바꾸고 1회 1편·하루 최대 6편(새벽 2편) 상한을 둔다.",
+      "trimPendingQueue로 대기열을 최대 12편(고배수 8+저배수 대조 4)으로 유지하고 현재 54편도 즉시 12편으로 압축한다."
+    ],
+    "tradeoffs": [
+      "대기열이 12편으로 줄어 2배짜리 저우선순위 영상은 분석하지 않고 버린다(메타데이터는 스튜디오 조사 파일·기존 허브로 충분).",
+      "이미 집 IP가 막힌 상태면 간격 완화만으로 즉시 풀리지 않을 수 있어 오늘 밤 20:40 이후 1편 결과로 2단계 여부를 본다."
+    ],
+    "relatedFiles": [
+      {
+        "path": "scripts/hub-drip.mjs",
+        "label": "랜덤 주기·하루 상한"
+      },
+      {
+        "path": "scripts/hub-pending.mjs",
+        "label": "대기열 12편 상한"
+      },
+      {
+        "path": "scripts/youtube-analytics-server.mjs",
+        "label": "서버 랜덤 타이머"
+      },
+      {
+        "path": "scripts/import-studio-research.mjs",
+        "label": "조사탭 가져오기 압축"
+      }
+    ],
+    "appliedItems": {
+      "hub-drip-throttle-and-trim": {
+        "state": "active",
+        "note": "45~90분 랜덤·1회 1편·하루 최대 6편·대기열 12편(고배수 8+저배수 4) 압축",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/hub-drip.test.mjs",
+              "has": "runHubDrip: 하루 상한(DAILY_DRIP_LIMIT)에 도달하면 그날은 건너뛰고 다음 날(KST) 다시 실행한다"
+            },
+            {
+              "path": "scripts/tests/hub-pending.test.mjs",
+              "has": "trimPendingQueue: 대기열을 PENDING_QUEUE_CAP(12편)으로 압축하며 고배수와 저배수 대조를 함께 남긴다"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/hub-drip.mjs",
+            "has": "export function nextRandomDripMs("
+          },
+          {
+            "path": "scripts/hub-pending.mjs",
+            "has": "export function trimPendingQueue("
+          },
+          {
+            "path": "scripts/youtube-analytics-server.mjs",
+            "has": "function scheduleNextHubDrip("
+          }
+        ],
+        "stageBody": [
+          {
+            "stage": "Y1",
+            "has": "경쟁 영상 조금씩 분석(45~90분 랜덤 · 1회 1편 · 하루 최대 6편 · 막히면 쉼)"
+          }
+        ],
+        "verify": {
+          "evidence": "2026-12-07 단위 테스트 38개 통과 및 실제 pending.json 54편→12편(고배수 8·저배수 4) 압축 확인. 오늘 20:40 휴식 해제 뒤 실전 1편 동작 확인 예정."
+        }
+      }
+    },
+    "linkItems": [
+      {
+        "id": "hub-drip-throttle-and-trim",
+        "label": "✅ 자막 분석 45~90분 랜덤·대기열 12편 압축"
+      }
+    ],
+    "suggestedLinks": [
+      {
+        "itemId": "hub-drip-throttle-and-trim",
+        "stageId": "Y1"
       }
     ],
     "comments": {}

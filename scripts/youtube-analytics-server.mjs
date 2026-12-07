@@ -44,7 +44,7 @@ import { recordSuccessPatterns } from './success-patterns.mjs';
 import { loadPillar1Store } from './pillar1-keywords.mjs';
 import { LEDGER_REL, loadHubAudienceNeeds, loadHubItems, runPillar2Hub } from './pillar2-competitor-hub.mjs';
 import { runOutcomeFeedbackSync } from './outcome-feedback.mjs';
-import { DRIP_BATCH, DRIP_INTERVAL_MIN, dripStatusLine, readDripState, runHubDrip } from './hub-drip.mjs';
+import { DRIP_BATCH, DRIP_INTERVAL_MIN, dripStatusLine, nextRandomDripMs, readDripState, runHubDrip } from './hub-drip.mjs';
 import { loadPending } from './hub-pending.mjs';
 import {
   DRAWER_CATALOG_REL,
@@ -7275,30 +7275,32 @@ async function runAutoUploadCheck() {
 }
 setInterval(runAutoUploadCheck, 5 * 60 * 1000).unref();
 
-// 경쟁 영상 분석 대기를 서버가 켜져 있는 동안 20분마다 3편씩 분석한다(2026-12-06 대표님 결정: 한꺼번에 요청하면 유튜브가 이 PC를 막는다).
-// 시작 약 2분 뒤 첫 실행. 이 PC가 막혀 쉬는 중이거나 새벽 루프가 돌고 있으면 runHubDrip이 알아서 건너뛴다. 오류는 로그만. IHM_HUB_DRIP_OFF=1이면 켜지 않는다(검사용 서버).
+// 경쟁 영상 분석 대기를 서버가 켜져 있는 동안 45~90분 랜덤 간격으로 1회 1편씩 분석한다(2026-12-07 대표님 확정: 기계적 패턴·집 IP 재차단 예방).
+// 시작 약 2분 뒤 첫 실행. 이 PC가 막혀 쉬는 중·오늘 상한 도달·새벽 루프 실행 중이면 runHubDrip이 알아서 건너뛴다. 오류는 로그만. IHM_HUB_DRIP_OFF=1이면 켜지 않는다(검사용 서버).
 let hubDripRunning = false;
 let hubDripNextAt = null;
+function scheduleNextHubDrip(delayMs = nextRandomDripMs()) {
+  hubDripNextAt = Date.now() + delayMs;
+  setTimeout(runHubDripTick, delayMs).unref();
+}
 async function runHubDripTick() {
   if (hubDripRunning) return;
   hubDripRunning = true;
   try {
     const r = await runHubDrip({ projectDir, maxItems: DRIP_BATCH, now: new Date(), runHub: runPillar2Hub });
-    if (r.ran) console.log(`[분석 대기] ${r.done}편 분석 · 남음 ${r.left}편${r.blocked ? ' · 유튜브 막힘, 3시간 쉼' : ''}`);
-    if (r.ran) recordPcActivity({ kind: '경쟁 분석(20분마다)', stage: 'Y1', text: `${r.done}편 분석 · 남음 ${r.left}편${r.blocked ? ' · 자막 막힘으로 3시간 쉼' : ''}` });
+    if (r.ran) console.log(`[분석 대기] ${r.done}편 분석 · 남음 ${r.left}편${r.blocked ? ' · 유튜브 막힘, 쉼' : ''}`);
+    if (r.ran) recordPcActivity({ kind: '경쟁 분석(20분마다)', stage: 'Y1', text: `${r.done}편 분석 · 남음 ${r.left}편${r.blocked ? ' · 자막 막힘으로 쉼' : ''}` });
     if (r.error) console.error('[분석 대기] 오류:', r.error);
   } catch (err) {
     console.error('[분석 대기] 오류:', err.message);
   } finally {
     hubDripRunning = false;
-    hubDripNextAt = Date.now() + DRIP_INTERVAL_MIN * 60 * 1000; // allow-literal: 분 → 밀리초
+    scheduleNextHubDrip();
   }
 }
 if (process.env.IHM_HUB_DRIP_OFF !== '1') {
   const firstDelayMs = 2 * 60 * 1000; // allow-literal: 서버를 켠 뒤 2분 뒤 첫 실행
-  hubDripNextAt = Date.now() + firstDelayMs;
-  setTimeout(runHubDripTick, firstDelayMs).unref();
-  setInterval(runHubDripTick, DRIP_INTERVAL_MIN * 60 * 1000).unref(); // allow-literal: 분 → 밀리초
+  scheduleNextHubDrip(firstDelayMs);
 }
 
 server.listen(port, '127.0.0.1', () => {

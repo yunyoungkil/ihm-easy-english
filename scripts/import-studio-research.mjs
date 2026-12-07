@@ -8,8 +8,8 @@ import {existsSync, mkdirSync, readdirSync, readFileSync, renameSync, unlinkSync
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {addPending, isRetryableReason, loadPending, savePending} from './hub-pending.mjs';
-import {DRIP_BATCH, DRIP_INTERVAL_MIN} from './hub-drip.mjs';
+import {addPending, isRetryableReason, loadPending, PENDING_QUEUE_CAP, savePending, trimPendingQueue} from './hub-pending.mjs';
+import {DRIP_BATCH, DRIP_INTERVAL_MAX, DRIP_INTERVAL_MIN} from './hub-drip.mjs';
 
 export const HIGH_PICK = 5; // allow-literal: 단계별 고배수 5편(브리핑 지침 6단계 릴레이)
 export const LOW_PICK = 2; // allow-literal: 단계별 저배수 대조 2편
@@ -293,7 +293,14 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       console.log(`  ${b.sourceTag}: 분석 대기 목록에 못 적음(${entries.length}편): ${err.message}`);
     }
   }
-  console.log(`분석 대기로 넣음 ${queued}편 — 서버가 켜져 있는 동안 ${DRIP_INTERVAL_MIN}분마다 ${DRIP_BATCH}편씩 분석`);
+  let trimmedCount = 0;
+  if (pendingDoc && pendingDoc.items.length > PENDING_QUEUE_CAP) {
+    const trimmed = trimPendingQueue(pendingDoc, {maxItems: PENDING_QUEUE_CAP});
+    savePending(projectDir, trimmed.doc);
+    pendingDoc = trimmed.doc;
+    trimmedCount = trimmed.trimmed;
+  }
+  console.log(`분석 대기로 넣음 ${queued}편(대기열 ${pendingDoc?.items?.length ?? queued}편 유지${trimmedCount ? `, 우선순위 밖 ${trimmedCount}편 정리` : ''}) — 서버가 켜져 있는 동안 ${DRIP_INTERVAL_MIN}~${DRIP_INTERVAL_MAX}분 랜덤 · 1회 ${DRIP_BATCH}편씩 분석`);
   // 사용자 규칙(12/04): 확인 후 옮겼으면 파일 삭제. 다시 돌릴 영상을 분석 대기 목록에 다 적었으면 파일은 필요 없다(12/05).
   let deleted = 0;
   const keepSet = new Set(unreadable.map((u) => u.file));

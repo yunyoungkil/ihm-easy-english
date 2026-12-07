@@ -8,11 +8,22 @@ import os from 'node:os';
 import path from 'node:path';
 import {loadPending, processPending} from './hub-pending.mjs';
 
-export const DRIP_INTERVAL_MIN = 20; // allow-literal: 서버가 켜져 있는 동안 20분마다(2026-12-06 대표님 결정)
-export const DRIP_BATCH = 3; // allow-literal: 서버 drip은 한 번에 3편
-export const DAWN_BATCH = 10; // allow-literal: 새벽 루프는 한 번에 10편
+export const DRIP_INTERVAL_MIN = 45; // allow-literal: 최소 호출 간격 45분(2026-12-07 대표님 확정)
+export const DRIP_INTERVAL_MAX = 90; // allow-literal: 최대 호출 간격 90분(2026-12-07 대표님 확정)
+export const DRIP_BATCH = 1; // allow-literal: 서버 drip은 1회 1편(2026-12-07 대표님 확정)
+export const DAWN_BATCH = 2; // allow-literal: 새벽 루프 소량 2편(하루 상한 내, 2026-12-07)
+export const DAILY_DRIP_LIMIT = 6; // allow-literal: PC당 하루 최대 6편(5~8편 중간값, 2026-12-07 대표님 확정)
 export const BLOCK_REST_HOURS = 3; // allow-literal: 막히면 이 PC는 3시간 쉰다
 export const LONG_BLOCK_REST_HOURS = 24; // allow-literal: 쉬고 나서도 또 막히면(연속 2번째부터) 하루 쉰다
+
+/** 45~90분 랜덤 대기 시간(ms). 기계적 정각 패턴을 피한다(2026-12-07 대표님 확정). */
+export function nextRandomDripMs(rand = Math.random) {
+  const minMs = DRIP_INTERVAL_MIN * 60 * 1000; // allow-literal: 분 → 밀리초
+  const spanMs = (DRIP_INTERVAL_MAX - DRIP_INTERVAL_MIN) * 60 * 1000; // allow-literal: 분 → 밀리초
+  return Math.round(minMs + rand() * spanMs);
+}
+
+const kstDayKey = (date) => new Date(date.getTime() + 9 * 3600 * 1000).toISOString().slice(0, 10); // allow-literal: KST 오프셋(+9시간)
 /**
  * 연속 막힘 횟수 → 쉬는 시간(2026-12-06 feature-20261206-1). 유튜브가 이 집 주소 자체를 막은 상태(IpBlocked)에서는
  * 3시간마다 1편씩 두드려도 계속 막혔다(12/06 실측: 13:11·17:25 모두 첫 편에서 막힘). 2번째 연속부터는 하루 동안 아예 요청하지 않는다.
@@ -91,6 +102,9 @@ export function dripStatusLine(state, pendingCount, now = new Date()) {
   const head = `분석 대기 ${pendingCount}편`;
   const rest = restUntil(state, now);
   if (rest) return `${head} · 유튜브 막힘으로 ${clockText(rest)}까지 쉬는 중`;
+  if (state?.dailyDate === kstDayKey(now) && Number(state?.dailyCount || 0) >= DAILY_DRIP_LIMIT) {
+    return `${head} · 오늘 상한(${DAILY_DRIP_LIMIT}편) 도달`;
+  }
   const nextRaw = state?.nextRunAt || (state?.lastRunAt ? new Date(new Date(state.lastRunAt).getTime() + DRIP_INTERVAL_MIN * 60 * 1000).toISOString() : null); // allow-literal: 분 → 밀리초
   const next = nextRaw ? new Date(nextRaw) : null;
   if (next && Number.isFinite(next.getTime()) && next.getTime() > now.getTime()) return `${head} · 다음 분석 ${clockText(next)}`;
@@ -110,12 +124,15 @@ export function recordDripBlock({statePath = dripStatePath(), now = new Date()} 
  * 자막 받기가 막히면 이 PC를 BLOCK_REST_HOURS시간 쉬게 한다. 어떤 오류도 던지지 않는다.
  * 돌려주는 값: {ran, skippedReason('쉬는 중'|'대기 없음'|'다른 실행 중'), done, left, blocked, blockedUntil, result(processPending 결과), error}
  */
-export async function runHubDrip({projectDir = process.cwd(), maxItems = DRIP_BATCH, now = new Date(), runHub = null, statePath = dripStatePath(), lockPath = dripLockPath()} = {}) {
+export async function runHubDrip({projectDir = process.cwd(), maxItems = DRIP_BATCH, dailyLimit = DAILY_DRIP_LIMIT, now = new Date(), runHub = null, statePath = dripStatePath(), lockPath = dripLockPath()} = {}) {
   const base = {ran: false, skippedReason: null, done: 0, left: null, blocked: false, blockedUntil: null, result: null, error: null};
   const state = readDripState(statePath);
   const rest = restUntil(state, now);
   const countLeft = () => { try { return loadPending(projectDir).items.length; } catch { return null; } };
   if (rest) return {...base, skippedReason: '쉬는 중', left: countLeft(), blockedUntil: rest.toISOString()};
+  const today = kstDayKey(now);
+  const todayCount = state?.dailyDate === today ? Number(state?.dailyCount || 0) : 0;
+  if (dailyLimit > 0 && todayCount >= dailyLimit) return {...base, skippedReason: '오늘 상한 도달', left: countLeft()};
   if (!acquireDripLock(lockPath, {nowMs: now.getTime()})) return {...base, skippedReason: '다른 실행 중', left: countLeft()};
   try {
     const left0 = countLeft();
@@ -129,7 +146,8 @@ export async function runHubDrip({projectDir = process.cwd(), maxItems = DRIP_BA
     const blockStreak = blocked ? (Number(state?.blockStreak) || (state?.lastResult?.blocked ? 1 : 0)) + 1 : 0;
     const blockedUntil = blocked ? new Date(now.getTime() + restHoursFor(blockStreak) * 3600 * 1000).toISOString() : null; // allow-literal: 시간 → 초
     const summary = {done: result.pendingDone, dropped: result.pendingDropped.length, gaveUp: result.pendingGaveUp.length, left: result.pendingLeft, blocked};
-    writeDripState(statePath, {blockedUntil, blockStreak, lastRunAt: now.toISOString(), lastResult: summary});
+    const nextDailyCount = todayCount + Math.max(1, Number(result.pendingDone || 0));
+    writeDripState(statePath, {blockedUntil, blockStreak, dailyDate: today, dailyCount: nextDailyCount, lastRunAt: now.toISOString(), lastResult: summary});
     return {...base, ran: true, done: result.pendingDone, left: result.pendingLeft, blocked, blockedUntil, result, error: result.error || null};
   } catch (err) {
     return {...base, error: `분석 대기 처리 실패: ${err.message}`, left: countLeft()};

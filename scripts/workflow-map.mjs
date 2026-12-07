@@ -85,7 +85,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     scripts: [
       {path: 'scripts/daily-loop.mjs', label: '매일 자동 루프'},
       {path: 'scripts/hub-pending.mjs', label: '경쟁 영상 분석 대기 목록(가져오기는 줄만 쌓음)'},
-      {path: 'scripts/hub-drip.mjs', label: '경쟁 영상 조금씩 분석(대시보드 켜져 있는 동안 20분마다 · 막히면 쉼)'},
+      {path: 'scripts/hub-drip.mjs', label: '경쟁 영상 조금씩 분석(45~90분 랜덤 · 1회 1편 · 하루 최대 6편 · 막히면 쉼)'},
       {path: 'scripts/growth-check.mjs', label: '성장 점검(npm run growth-check)'},
       {path: 'scripts/design-drawer.mjs', label: '🙋 디자인 재료 서랍 넣기(대표님이 링크·파일을 줄 때 · npm run drawer -- add/pick/prompt)'},
       {path: 'scripts/import-studio-research.mjs', label: '🙋 조사탭 결과 가져오기(대표님 손작업, 아침 하루 1회 · npm run studio-import)'},

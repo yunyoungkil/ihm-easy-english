@@ -7,13 +7,16 @@ import path from 'node:path';
 
 import {
   BLOCK_REST_HOURS,
+  DAILY_DRIP_LIMIT,
   DAWN_BATCH,
   DRIP_BATCH,
+  DRIP_INTERVAL_MAX,
   DRIP_INTERVAL_MIN,
   acquireDripLock,
   dripDir,
   dripRestSuffix,
   dripStatusLine,
+  nextRandomDripMs,
   readDripState,
   recordDripBlock,
   runHubDrip,
@@ -31,8 +34,11 @@ const entry = (id, multiplier) => ({videoId: id, multiplier, capped: false, sour
 const BLOCK = '자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)';
 const NOW = new Date('2026-12-06T03:00:00.000Z');
 
-test('상수: 20분마다 3편, 새벽 10편, 막히면 3시간', () => {
-  assert.deepEqual([DRIP_INTERVAL_MIN, DRIP_BATCH, DAWN_BATCH, BLOCK_REST_HOURS], [20, 3, 10, 3]);
+test('상수: 45~90분 랜덤, 1회 1편, 하루 상한 6편, 새벽 2편, 막히면 3시간', () => {
+  assert.deepEqual([DRIP_INTERVAL_MIN, DRIP_INTERVAL_MAX, DRIP_BATCH, DAWN_BATCH, DAILY_DRIP_LIMIT, BLOCK_REST_HOURS], [45, 90, 1, 2, 6, 3]);
+  assert.equal(nextRandomDripMs(() => 0), 45 * 60 * 1000);
+  assert.equal(nextRandomDripMs(() => 1), 90 * 60 * 1000);
+  assert.equal(nextRandomDripMs(() => 0.5), 67.5 * 60 * 1000);
 });
 
 test('상태 파일 위치: 저장소 밖 PC 로컬 폴더(LOCALAPPDATA), 시험은 IHM_HUB_DRIP_DIR로 바꾼다', () => {
@@ -177,10 +183,11 @@ test('runHubDrip: 허브가 던져도 던지지 않고 잠금을 푼다', async 
   } finally { rmSync(t.root, {recursive: true, force: true}); }
 });
 
-test('화면·브리핑 한 줄: 쉬는 중/다음 분석/곧 분석/대기 없음', () => {
+test('화면·브리핑 한 줄: 쉬는 중/오늘 상한/다음 분석/곧 분석/대기 없음', () => {
   const at = (h, m) => new Date(2026, 11, 6, h, m, 0); // 이 PC 시계 기준
   assert.equal(dripStatusLine({blockedUntil: at(15, 20).toISOString()}, 38, at(12, 0)), '분석 대기 38편 · 유튜브 막힘으로 15:20까지 쉬는 중');
-  assert.equal(dripStatusLine({lastRunAt: at(12, 20).toISOString()}, 38, at(12, 30)), '분석 대기 38편 · 다음 분석 12:40');
+  assert.equal(dripStatusLine({dailyDate: '2026-12-06', dailyCount: DAILY_DRIP_LIMIT}, 12, at(12, 30)), `분석 대기 12편 · 오늘 상한(${DAILY_DRIP_LIMIT}편) 도달`);
+  assert.equal(dripStatusLine({lastRunAt: at(12, 20).toISOString()}, 38, at(12, 30)), '분석 대기 38편 · 다음 분석 13:05');
   assert.equal(dripStatusLine({nextRunAt: at(12, 45).toISOString(), lastRunAt: at(12, 20).toISOString()}, 5, at(12, 30)), '분석 대기 5편 · 다음 분석 12:45'); // 서버가 아는 시각이 우선
   assert.equal(dripStatusLine({}, 38, at(12, 30)), '분석 대기 38편 · 곧 분석');
   assert.equal(dripStatusLine({blockedUntil: at(9, 0).toISOString()}, 3, at(12, 0)), '분석 대기 3편 · 곧 분석'); // 쉬는 시간이 지났다
@@ -188,6 +195,30 @@ test('화면·브리핑 한 줄: 쉬는 중/다음 분석/곧 분석/대기 없�
   assert.equal(dripRestSuffix({blockedUntil: at(15, 20).toISOString()}, at(12, 0)), ' · 유튜브 막힘으로 15:20까지 쉬는 중');
   assert.equal(dripRestSuffix({blockedUntil: at(9, 0).toISOString()}, at(12, 0)), '');
   assert.equal(dripRestSuffix({}, at(12, 0)), '');
+});
+
+test('runHubDrip: 하루 상한(DAILY_DRIP_LIMIT)에 도달하면 그날은 건너뛰고 다음 날(KST) 다시 실행한다', async () => {
+  const t = setup();
+  try {
+    const entries = Array.from({length: 8}, (_, i) => entry(`vid${String(i).padStart(8, '0')}`, 50 - i));
+    savePending(t.projectDir, addPending({version: 1, items: []}, entries, {now: new Date('2026-12-05T01:00:00Z')}));
+    let called = 0;
+    const runHub = async () => { called += 1; return {skipped: []}; };
+    const day1 = new Date('2026-12-07T02:00:00Z'); // KST 11:00
+    for (let i = 0; i < DAILY_DRIP_LIMIT; i += 1) {
+      const r = await runHubDrip({projectDir: t.projectDir, now: day1, runHub, statePath: t.statePath, lockPath: t.lockPath});
+      assert.equal(r.ran, true);
+    }
+    const over = await runHubDrip({projectDir: t.projectDir, now: day1, runHub, statePath: t.statePath, lockPath: t.lockPath});
+    assert.equal(over.ran, false);
+    assert.equal(over.skippedReason, '오늘 상한 도달');
+    assert.equal(called, DAILY_DRIP_LIMIT);
+
+    const day2 = new Date('2026-12-07T15:01:00Z'); // KST 2026-12-08 00:01
+    const nextDay = await runHubDrip({projectDir: t.projectDir, now: day2, runHub, statePath: t.statePath, lockPath: t.lockPath});
+    assert.equal(nextDay.ran, true);
+    assert.equal(called, DAILY_DRIP_LIMIT + 1);
+  } finally { rmSync(t.root, {recursive: true, force: true}); }
 });
 
 test('recordDripBlock: 다른 칸은 지키고 blockedUntil만 지금 + 3시간으로 적는다', () => {

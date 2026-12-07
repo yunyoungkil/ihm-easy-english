@@ -8,6 +8,7 @@ import path from 'node:path';
 import {
   DROPPED_KEEP,
   MAX_PENDING_ATTEMPTS,
+  PENDING_QUEUE_CAP,
   addPending,
   loadPending,
   oldestPendingDate,
@@ -17,6 +18,7 @@ import {
   processPending,
   removePending,
   savePending,
+  trimPendingQueue,
 } from '../hub-pending.mjs';
 
 const tmpProject = () => {
@@ -244,4 +246,15 @@ test('processPending: 자막 받기가 막히면 허브에 stopOnTranscriptBlock
   } finally {
     rmSync(dir, {recursive: true, force: true});
   }
+});
+
+test('trimPendingQueue: 대기열을 PENDING_QUEUE_CAP(12편)으로 압축하며 고배수와 저배수 대조를 함께 남긴다', () => {
+  const many = Array.from({length: 54}, (_, i) => entry(`vid${String(i).padStart(8, '0')}`, {multiplier: i + 1}));
+  const doc = addPending({version: 1, items: []}, many, {now: new Date('2026-12-07T00:00:00Z')});
+  const {doc: kept, trimmed} = trimPendingQueue(doc);
+  assert.equal(PENDING_QUEUE_CAP, 12);
+  assert.equal(kept.items.length, 12);
+  assert.equal(trimmed, 42);
+  assert.equal(kept.items[0].multiplier, 54);
+  assert.equal(kept.items[2].multiplier, 1, '3번째 자리는 비교용 최저 배수 유지');
 });

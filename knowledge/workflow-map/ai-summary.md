@@ -48,10 +48,12 @@
   - ④ AI 수리 순서 규칙 — 빨간불이면 그 단계 지난 수리 근거부터 읽고, 같은 원인이 두 번째면 자동 검사 승격을 제안한다 [S_REVIEW] 👤 사람 판단: 같은 원인인지 여부는 기계가 못 가리고 AI·사람이 지난 수리 근거를 읽고 판단한다
   - ⑤ 분량 3건·근거 없음 표시 — 상자엔 최근 수리 3건만 보이고 나머지는 접으며, 고장→정상인데 수리 기록이 없으면 경고한다 [S_REVIEW] ✅ `scripts/tests/repair-records.test.mjs`
 
-## 최근 한 일 (PC별 · 48시간 · 163건)
+## 최근 한 일 (PC별 · 48시간 · 165건)
 
 > 어느 PC가 몇 시에 어느 단계에서 무엇을 했는지. 커밋(끝의 "PC: 이름")·조사탭 쌓기 기록·knowledge/activity/<PC>.jsonl에서 모은다. PC 기록 없음 = 이 기능(12/06) 전 커밋.
-- PC별: DESKTOP-UA9AKL2 101 · PC 기록 없음 57 · DESKTOP-GPI3LM1 5
+- PC별: DESKTOP-UA9AKL2 103 · PC 기록 없음 57 · DESKTOP-GPI3LM1 5
+- 12/07 15:49 DESKTOP-UA9AKL2 대표님 글: 대표님 글 자동 올림: 대표님 글 (idea-memo.md) (ead79403)
+- 12/07 15:48 DESKTOP-UA9AKL2 [Y1·Y2·S-검수] 저장: 기둥 2 음성인식 기존 .whisper 통합·논의 마인드맵 보강·링크 오탐 수정 (b0657cdf)
 - 12/07 15:30 DESKTOP-UA9AKL2 [Y1·Y2·S-검수] 저장: 자막 없음 시 5분 이하 로컬 음성인식·댓글 15+ 제목·댓글 저장 2단 안전망 및 63배 영상(TAqRBlzm_MM) 분석 저장 (7a18db57)
 - 12/07 15:25 DESKTOP-UA9AKL2 저장: PC 기록 자동 올림: 한 일·준비 상태 (DESKTOP-UA9AKL2.setup.json) (e4d5e6c2)
 - 12/07 15:13 DESKTOP-UA9AKL2 [Y1] 저장: 경쟁 영상 1편(7TwWNKJeGsg · 59배 쇼츠) 실제 분석 저장 및 시험 메모 2건 마감 (652e46d5)
@@ -70,9 +72,7 @@
 - 12/07 11:45 DESKTOP-GPI3LM1 저장: PC 기록 자동 올림: 한 일·준비 상태 (DESKTOP-GPI3LM1.setup.json) (3009c7dc)
 - 12/07 02:19 DESKTOP-UA9AKL2 [B2·B3·B4] 저장: chore(blog): 무인 실행 기록 2026-12-07 image-deferred (DESKTOP-UA9AKL2) (c5d429ff)
 - 12/07 01:52 DESKTOP-UA9AKL2 저장: 지식서랍 논의: 대표님 결정(도구는 나중에 한 번에 정리, 목록→제미나이 최대 3편 자동 분석→그림+md 링크, 제미나이 창 확인 먼저) 기록 (73f1238f)
-- 12/07 01:39 DESKTOP-UA9AKL2 저장: 지식서랍 논의: 대표님 제안(간격 따기 + 대기열 + 제미나이 몇 편씩 분석) 및 AI 의견(초당 2장·링크로 분석·확인만 Claude) 기록 (8fd49105)
-- 12/07 01:34 DESKTOP-UA9AKL2 저장: 지식서랍 논의: 대표님 걱정(도구 과잉) + 조사 결과(분석은 제미나이, 코드는 그림 따기·링크만) 기록 (28cf03bd)
-- … 그 밖에 143건
+- … 그 밖에 145건
 
 ## PC별 준비 상태
 
@@ -83,8 +83,8 @@
 
 ## 지금 고칠 곳
 
-### 🔴 고장 — AI가 고친다 (1)
-- 대표님 글 올리기 [AI]: 안 올린 대표님 글 1건 — 다른 PC 지도에 아직 안 보임 (커밋 실패: ❌ 커밋 전 검사 — 커밋하지 않았습니다. - [거버넌스 잠금] knowledge/ 깨진 링크 1건: knowledge/idea-memo.md -> 예: 쇼츠는 효과적이나 롱폼은 이탈 → 쇼츠 전용 수정) → 고칠 곳 `scripts/owner-write-push.mjs` · 💬 열쇠 `todo-broken-125df85862`
+### 🔴 고장 — AI가 고친다 (0)
+- 없음
 
 ### ⏸️ 대표님 확인 대기 — 대표님께 알린다 (0)
 - 없음
@@ -245,7 +245,7 @@
 - 내보내는 데이터: 최신 조회·유입·검색어(`data/youtube/analytics-latest.json`), 스튜디오 28일·90일 지표(`data/youtube/studio-metrics.json`), 공개 첫 7일 노출·클릭률(`data/youtube/studio-first7d.json`), A/B 테스트 실행 목록(`data/youtube/studio-ab-tests.json`), 영상별 전체 기간 시청률·구독(`data/youtube/video-lifetime.json`), 시청 유지 곡선(이탈 지점)(`data/youtube/retention`), 나라별 시청 비율(`data/youtube/audience-countries.json`), 형식별 기준선(`data/youtube/baselines.json`), 썸네일·제목 사례집(`data/youtube/packaging-cases.json`), 다음 기획 입력 요약 1장(`data/youtube/next-episode-input.md`), 매일 루프 실행 기록(`data/youtube/daily-loop.json`), 매일 루프 실행 기록 PC 공유본(담당 PC가 올림)(`data/youtube/daily-loop-shared.json`), 새 기둥 1 · 키워드·롱테일 실측(`data/keywords/pillar1-keywords.json`), 새 기둥 2 · 경쟁 허브 대장(`data/youtube/competitor-hub-v2/ledger.json`), 🙋 디자인 재료 서랍(대표님이 준 영상의 장면·고른 이유·프레임 단위 프롬프트, 그림은 public/reference/design-drawer)(`data/youtube/design-drawer.json`) ⚪, 디자인 재료 서랍 요약 카탈로그(`data/youtube/design-drawer-catalog.md`) ⚪
 - 도구: 매일 자동 루프(`scripts/daily-loop.mjs`), 경쟁 영상 분석 대기 목록(가져오기는 줄만 쌓음)(`scripts/hub-pending.mjs`), 경쟁 영상 조금씩 분석(45~90분 랜덤 · 1회 1편 · 하루 최대 6편 · 막히면 쉼)(`scripts/hub-drip.mjs`), 성장 점검(npm run growth-check)(`scripts/growth-check.mjs`), 🙋 디자인 재료 서랍 넣기(대표님이 링크·파일을 줄 때 · npm run drawer -- add/pick/prompt)(`scripts/design-drawer.mjs`), 🙋 조사탭 결과 가져오기(대표님 손작업, 아침 하루 1회 · npm run studio-import)(`scripts/import-studio-research.mjs`), 🤖 네이버 자동완성 포함 키워드 수집(브리핑 때 npm run pillar1)(`scripts/pillar1-keywords.mjs`), 네이버 월 검색량 실측(`scripts/blog/keyword-volume.mjs`), 다음 기획 입력 생성(`scripts/next-episode-input.mjs`), 스튜디오 28일·90일 지표 수집(`scripts/studio-export.mjs`), 공개 첫 7일 노출·클릭률 수집(`scripts/studio-first7d.mjs`), A/B 테스트 표시 수집(`scripts/studio-ab-tests.mjs`), 전체 기간 시청률·구독 수집(`scripts/video-lifetime.mjs`), 시청 유지 곡선 수집(`scripts/retention-curves.mjs`), 나라별 시청 비율 수집(`scripts/audience-countries.mjs`), 비교 시트 첫 7일 결과 채우기(`scripts/sheet-outcomes.mjs`), 형식별 기준선 계산(`scripts/baseline.mjs`), 사례집 자동 수집(`scripts/collect-packaging-cases.mjs`), 기둥 1 키워드·롱테일 입구(`scripts/pillar1-keywords.mjs`), 기둥 2 경쟁 허브(자막 없음 시 5분 이하 기존 .whisper 음성인식·댓글 15+ 제목·댓글 저장)(`scripts/pillar2-competitor-hub.mjs`), 2축 성과 되먹임·3중 방어(`scripts/outcome-feedback.mjs`), 구글 드라이브 2단 냉장 보관(`scripts/archive-cold-media.mjs`)
 - 정책·규칙: 데이터 소비 지도(`knowledge/data-consumption-map.md`), 유튜브 운영 지도(`knowledge/youtube-operations.md`), 아침 브리핑 지침(조사탭 6단계 릴레이·네이버 자동완성)(`knowledge/playbooks/briefing/00-autonomous-briefing.md`), 디자인 재료 서랍 운영 정책(`knowledge/playbooks/design-drawer-policy.md`)
-- 최근 한 일(48시간 41건): 12/07 15:30 DESKTOP-UA9AKL2 저장: 자막 없음 시 5분 이하 로컬 음성인식·댓글 15+ 제목·댓글 저장 2단 안전망 및 63배 영상(TAqRBlzm_MM) 분석 저장 / 12/07 15:13 DESKTOP-UA9AKL2 저장: 경쟁 영상 1편(7TwWNKJeGsg · 59배 쇼츠) 실제 분석 저장 및 시험 메모 2건 마감
+- 최근 한 일(48시간 42건): 12/07 15:48 DESKTOP-UA9AKL2 저장: 기둥 2 음성인식 기존 .whisper 통합·논의 마인드맵 보강·링크 오탐 수정 / 12/07 15:30 DESKTOP-UA9AKL2 저장: 자막 없음 시 5분 이하 로컬 음성인식·댓글 15+ 제목·댓글 저장 2단 안전망 및 63배 영상(TAqRBlzm_MM) 분석 저장
 - 지난 수리(수리 완료): 12/04 새벽 경쟁 영상 수집(pillar2Hub)이 임시 폴더 잠김으로 단계 전체 실패 → Windows에서 자막 임시 폴더를 지울 때 파일이 잠겨 있으면 예외를 던져 다음 영상까지 멈췄음 (같은 원인인지 먼저 확인)
 - 점검 항목: 두 갈래 수집(새벽 자동 루프 + 아침 조사탭 6단계 릴레이 + 네이버 자동완성) / 기둥 1·2 신선도 유지 및 2축 성과 되먹임(outcome-feedback) / 디자인 재료 서랍(npm run drawer) 분류·카탈로그 최신화
 - 반영된 결정 — 논의 «💬 대화 결정 · 대화 결정: 조사탭 요청문에 따옴표 규칙을 넣어 항상 쓰고, 못 읽은 파일은 남겨 어느 조사 설정인지 알린다(5일 시험)» (2026-12-05, id 2026-12-05-chat-studio-quote-keep):
@@ -327,7 +327,7 @@
 - 정책·규칙: 유튜브 운영 지도(`knowledge/youtube-operations.md`), 채널 데이터 현황(`knowledge/channel-data-snapshot.md`)
 - 지키는 안전선: ① 3060 국내파 고정 👤 (맨 위 "지키는 것" 참고)
 - 슬로건 연결 고리: 명작의 맛 흡수 = 디자인 재료 서랍(화면·모션 기법) · 성적 장부(통한 재료 패턴) · 이웃 썸네일 사례집·경쟁 허브를 꺼내 원리만 우리 내용에 녹인다
-- 최근 한 일(48시간 11건): 12/07 15:30 DESKTOP-UA9AKL2 저장: 자막 없음 시 5분 이하 로컬 음성인식·댓글 15+ 제목·댓글 저장 2단 안전망 및 63배 영상(TAqRBlzm_MM) 분석 저장 / 12/06 22:53 DESKTOP-UA9AKL2 저장: 기획 방화벽 ①-2·3·4: npm run plan-check — 후보 영어 낱말이 최근 15편과 겹치면 막고(끝 코드 1, 일부러 다시 다루면 --allow-r…
+- 최근 한 일(48시간 12건): 12/07 15:48 DESKTOP-UA9AKL2 저장: 기둥 2 음성인식 기존 .whisper 통합·논의 마인드맵 보강·링크 오탐 수정 / 12/07 15:30 DESKTOP-UA9AKL2 저장: 자막 없음 시 5분 이하 로컬 음성인식·댓글 15+ 제목·댓글 저장 2단 안전망 및 63배 영상(TAqRBlzm_MM) 분석 저장
 - 지난 수리(연결): Y1 단계 수리와 연결 (12/04 새벽 경쟁 영상 수집(pillar2Hub)이 임시 폴더 잠김으로 단계 전체 실패)
 - 점검 항목: 기둥 1·2 및 성과 2축 되먹임 기준 반영 / 기획 방화벽(npm run plan-check) 중복·재료 신선도 통과 / 국내 인기 급상승(14일 주기) 확인 / 기획 전 기출 중복 확인 (21절 최근 소재·단어 표 · 자동 신선도 점검은 22절 삭제로 멈춤, 12/04 실측) / 2서랍 자유 조립(서랍 A 큰 주제 · 서랍 B 구체 소재) + 수확·탐색·휴식 3칸 확인 / 소재 후보 4가지 통과 검증(2초 포장 · 3층 확장 · 첫 15초 즉각 증명 · 과거 실패 대조)
 - 반영된 결정 — 논의 «💬 대화 결정 · 대화 결정: 슬로건 "명작의 맛 흡수" 연결 고리 한 줄을 대장에 적고 지도가 Y2·Y3·Y4에 자동 표시» (2026-12-06, id 2026-12-06-chat-slogan-stage-links):
@@ -844,7 +844,7 @@
 - 스킬: 위키 정리(wiki-maintenance)(`.agents/skills/wiki-maintenance/SKILL.md`)
 - 정책·규칙: 공통 운영 지도 (190줄 상한)(`AGENTS.md`), 지식 전체 목차(`knowledge/index.md`)
 - 지키는 안전선: ④ 성과 숫자 진실성 ✅ · ⑤ 공개 뒤 예측 고정 ✅ · ⑧ 비밀·참고자료·큰 파일·위험 명령 차단 ✅ (맨 위 "지키는 것" 참고)
-- 최근 한 일(48시간 53건): 12/07 15:30 DESKTOP-UA9AKL2 저장: 자막 없음 시 5분 이하 로컬 음성인식·댓글 15+ 제목·댓글 저장 2단 안전망 및 63배 영상(TAqRBlzm_MM) 분석 저장 / 12/07 14:57 DESKTOP-UA9AKL2 저장: 경쟁 영상 자막 분석 주기 완화(45~90분 랜덤·1편·일 6편) 및 대기열 12편 압축
+- 최근 한 일(48시간 54건): 12/07 15:48 DESKTOP-UA9AKL2 저장: 기둥 2 음성인식 기존 .whisper 통합·논의 마인드맵 보강·링크 오탐 수정 / 12/07 15:30 DESKTOP-UA9AKL2 저장: 자막 없음 시 5분 이하 로컬 음성인식·댓글 15+ 제목·댓글 저장 2단 안전망 및 63배 영상(TAqRBlzm_MM) 분석 저장
 - 지난 수리(수리 완료): 12/05 PC 사이 받기(npm run pull) 때 지도 파일 9개에서 맨 위 시각만 달라 충돌로 막힘 → 내용이 같아도 매번 새 시각으로 지도 9개를 덮어써서 양쪽 PC가 같은 파일을 다르게 고친 것으로 잡힘 (같은 원인인지 먼저 확인)
 - 점검 항목: 공통 규칙 문서 190줄·22KB·실수 정원 10개 상한(AGENTS.md) / 스킬 260줄 이하·두 AI 사본 일치(.agents/.claude) / 지식 문서 깨진 링크·목차에서 빠진 핵심 문서 0건(knowledge) / 저장 안전선(비밀·참고자료·10MB+·미디어·위험 git 명령·가짜 성과 숫자·과장 완료 표현 차단) / 결정 반영(wiredIn)·결정적 검사(check)·단계 본문(stageBody)·원본↔대장 동기화 잠금(charter.json) / 옛 도구 30개 재발 차단 및 지도 최신 생성(npm run workflow-map)·수리 근거 기록(repairs.json) / 14일 주기 위키 정리 도래 확인 / 큰 구조 변경 전 논의 과정(discussions.json) 먼저 올리고 합의 후 반영 / 반영됨(applied) 논의의 전체 지도 자동 전파 누락 여부 점검
 - 반영된 결정 — 논의 «💬 대화 결정 · 대화 결정: 논의 과정 새 안건 등록 시 세부 단계·예상 시간·실행 순서·검증 방법 필수 포함(커밋 검사 차단)» (2026-12-06, id 2026-12-06-chat-discussion-plan-rule):
@@ -1025,13 +1025,13 @@
 | 🟢 정상 | 공개 첫 7일 조회수(`data/youtube/views-7d.json`) | 공개 7일이 지난 영상이 있을 때 · 15시간 전 | 매일 루프 유튜브 성과 동기화 · 7일 판정(sync) | 단계 Y6 / 코드 형식별 기준선 계산(baseline.mjs), 성적 장부 만들기(episode-ledger.mjs), 다음 기획 입력 생성(next-episode-input.mjs), 7일 성적 판정(planning-outcome.mjs) 외 2 | 자동 결정 — 공개 첫 7일 조회수 판정. 충분히 쓰임 |
 | 🟢 정상 | 발행 대기열(`data/blog/tech-queue.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 3일 전 | B1 | 단계 B2 / 코드 브리핑 상태 요약(blog-status.mjs), 멈춤 상태 저장(blog-store.mjs), 네이버 월 검색량 실측(keyword-volume.mjs) / 문서 playbooks/blog-operations.md | - |
 | 🟢 정상 | 옛 서치 콘솔 검색어(`data/blog/sources`) | 정해 두지 않음(일이 있을 때만 바뀜) · 12일 전 | - | 단계 B1 / 코드 금지어·링크·AI 티·출처 검사(check-post.mjs), 옛 검색어 금융·개발 잡음 자동 차단(old-sc-queries.mjs), 블로거 발행(Blogger API)(publish-post.mjs), 독자 눈 검수(reader-review.mjs) 외 4 / 문서 playbooks/blog-operations.md | - |
-| 🟢 정상 | 구글 색인·노출 실측(`data/blog/search-console.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 13시간 전 | B4 | 단계 B1 / 코드 브리핑 상태 요약(blog-status.mjs), 구글 서치 콘솔 수집 (가전·영어)(search-console.mjs) / 문서 playbooks/blog-operations.md | - |
+| 🟢 정상 | 구글 색인·노출 실측(`data/blog/search-console.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 14시간 전 | B4 | 단계 B1 / 코드 브리핑 상태 요약(blog-status.mjs), 구글 서치 콘솔 수집 (가전·영어)(search-console.mjs) / 문서 playbooks/blog-operations.md | - |
 | 🟢 정상 | 기존 발행 글 목록(`data/blog/tech-posts.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 3일 전 | B3 | 단계 B1, B2, B2_REVIEW, B4 / 코드 구글 드라이브 2단 냉장 보관(archive-cold-media.mjs), 브리핑 상태 요약(blog-status.mjs), 멈춤 상태 저장(blog-store.mjs), 구글 서치 콘솔 수집 (가전·영어)(search-console.mjs) / 문서 playbooks/blog-operations.md | - |
 | 🟢 정상 | 블로그 초안 보관(`data/blog/drafts`) | 정해 두지 않음(일이 있을 때만 바뀜) · 14시간 전 | B2 | 단계 B2_REVIEW / 코드 구글 드라이브 2단 냉장 보관(archive-cold-media.mjs), 무인 발행 실행기(tech-run.mjs), 초안 작성(write-tech-post.mjs) | - |
 | 🟢 정상 | 3연속 실패 시 멈춤 기록(`data/blog/tech-paused.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 3일 전 | B2_REVIEW, B4_REVIEW | 단계 B3 / 코드 멈춤 해제 대표님 명시 승인 도장(npm run blog-resume)(blog-resume.mjs), 브리핑 상태 요약(blog-status.mjs), 멈춤 상태 저장(blog-store.mjs) / 문서 playbooks/blog-operations.md | - |
 | 🟢 정상 | 실행 결과 이력(`data/blog/tech-runs.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 2시간 전 | B3 | 단계 B4_REVIEW / 코드 브리핑 상태 요약(blog-status.mjs), 멈춤 상태 저장(blog-store.mjs) | - |
 | 🟢 정상 | 블로그 계정·ID 정보(`data/blog/blogs.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 6일 전 | - | 단계 B3, E3 / 코드 브리핑 상태 요약(blog-status.mjs), 무인 발행 실행기(tech-run.mjs) | - |
-| 🟢 정상 | 쿠팡 실적 (비공개 드라이브)(`output/blog/private/coupang-reports.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 13시간 전 | B4 | 단계 B4_REVIEW / 코드 브리핑 상태 요약(blog-status.mjs), 쿠팡 실적 수집(coupang-reports.mjs) / 문서 playbooks/blog-operations.md | - |
+| 🟢 정상 | 쿠팡 실적 (비공개 드라이브)(`output/blog/private/coupang-reports.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 14시간 전 | B4 | 단계 B4_REVIEW / 코드 브리핑 상태 요약(blog-status.mjs), 쿠팡 실적 수집(coupang-reports.mjs) / 문서 playbooks/blog-operations.md | - |
 | 🟢 정상 | 서치 콘솔·애드센스·쿠팡 점검표(`data/blog/signal-checks.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 3일 전 | - | 단계 B4_REVIEW / 코드 브리핑 상태 요약(blog-status.mjs) / 문서 playbooks/blog-operations.md | - |
 | 🟢 정상 | 영어 블로그 초안 보관(`data/blog/english-drafts`) | 정해 두지 않음(일이 있을 때만 바뀜) · 6일 전 | E1, E2 | 단계 E2, E2_REVIEW, E3 / 코드 구글 드라이브 2단 냉장 보관(archive-cold-media.mjs) | - |
 | 🟢 정상 | 영어 블로그 글 목록·자동 후보(`data/blog/english-posts.json`) | 공개 30일 안 롱폼이 새로 생길 때(복습 글 후보) · 4일 전 | E3, 매일 루프 공개 뒤 자동 정리 · 재생목록·고정 댓글·커뮤니티 게시·후보 등록(postPublish) | 단계 E1, E2 / 코드 구글 드라이브 2단 냉장 보관(archive-cold-media.mjs), 구글 서치 콘솔 수집 (가전·영어)(search-console.mjs), 루프·위생 화재경보기(loop-health.mjs) | - |

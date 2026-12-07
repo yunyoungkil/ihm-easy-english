@@ -5,8 +5,8 @@
 > 수리 순서: 빨간불이면 그 단계 지난 수리 근거부터 읽고 → 같은 원인인지 확인한 뒤 고친다 → 버그를 고치면 수리 근거(repairs.json) + 메모함 버그 등록·완료(work-memos.json) + 관련 진행 중 논의 코멘트(discussions.json) 3종을 함께 남기고 npm run workflow-map으로 갱신한다 → 같은 원인이 두 번째면 자동 검사로 올릴지 대표님께 제안한다.
 > 여기 적힌 경로로 바로 가서 고치고, 다른 문서를 뒤지지 않는다. 고친 뒤 `npm run workflow-map`으로 이 파일을 다시 만들어 확인한다. 정책·규칙은 각 단계의 "정책·규칙"과 "반영된 결정"에 있다.
 > 작업 단계 23개: 정상 22 · 점검 필요 1 · 대표님 확인 대기 0 · 고장 0 / 데이터 파일 51개 / 매일 루프 25단계(마지막 실행 22시간 전, 실패 0)
-> 결정 반영 확인: 확인됨 131 · ❌ 빠짐 0 · 반영 위치 미기록 0 (결정마다 discussions.json appliedItems.wiredIn = [{path, has}]에 붙은 곳을 적으면 지도가 매번 확인한다)
-> 결정적 검사: 검사 코드 확인 99 · 판단 항목 6 · ❌ 검사 없음 0 (2026-12-04 이후 결정은 항목마다 check = {deterministic: true, by: [{path, has}]} 또는 {deterministic: false, why}. 결정적이면 시험·검사 코드까지 만들어야 반영 완료)
+> 결정 반영 확인: 확인됨 134 · ❌ 빠짐 0 · 반영 위치 미기록 0 (결정마다 discussions.json appliedItems.wiredIn = [{path, has}]에 붙은 곳을 적으면 지도가 매번 확인한다)
+> 결정적 검사: 검사 코드 확인 102 · 판단 항목 6 · ❌ 검사 없음 0 (2026-12-04 이후 결정은 항목마다 check = {deterministic: true, by: [{path, has}]} 또는 {deterministic: false, why}. 결정적이면 시험·검사 코드까지 만들어야 반영 완료)
 
 ## 지키는 것 (슬로건·원칙·고정 안전선 · 원본 대장 `knowledge/workflow-map/charter.json`)
 
@@ -55,10 +55,15 @@
   - ⑤ 흐름 개선 메모함·적정선 점검·검수 3대 편향 금지 — 흐름 개선은 메모함에 먼저 적고(동결 기간 준수), 구현 전 과잉 구축 적정선을 점검하며, 완성 검수 시 증거 없는 억지 추가·수정·제거를 금지한다 [S_REVIEW] 👤 사람 판단: 아이디어 의도·적정선 판단과 완성 검수의 억지 제안 여부는 대화 판단이라 기계가 가릴 수 없다.
   - ⑥ 예상 시간 실측·사본 동시 수정·완료 보고 틀 — 예상 시간은 시작·끝을 재서 쌓고, 한 곳을 고치면 같은 내용 사본을 함께 고치며, 보고 맨 아래에 바꾼 파일·명령 출력·미확인 항목을 분리한다 [S_REVIEW] ✅ `scripts/commit-guard.mjs` · 👤 양쪽 스킬 사본 일치·링크는 코드가 막고, 시간 기록(time-start/time-end)과 완료 보고 틀은 AI·사람이 확인한다.
 
-## 최근 한 일 (PC별 · 48시간 · 202건)
+## 최근 한 일 (PC별 · 48시간 · 207건)
 
 > 어느 PC가 몇 시에 어느 단계에서 무엇을 했는지. 커밋(끝의 "PC: 이름")·조사탭 쌓기 기록·knowledge/activity/<PC>.jsonl에서 모은다. PC 기록 없음 = 이 기능(12/06) 전 커밋.
-- PC별: DESKTOP-UA9AKL2 153 · PC 기록 없음 44 · DESKTOP-GPI3LM1 5
+- PC별: DESKTOP-UA9AKL2 158 · PC 기록 없음 44 · DESKTOP-GPI3LM1 5
+- 12/07 23:20 DESKTOP-UA9AKL2 [Y1·Y3·Y6·S-검수] 저장: feat(design-drawer): 카드 삭제·숨김·자동 삭제 잠금·성적 연동 및 이미지·원본 링크·캡처 프레임 미리보기 (f5d7c679)
+- 12/07 23:20 DESKTOP-UA9AKL2 [Y1] 지식서랍: 삭제: dd-20261207-4
+- 12/07 23:19 DESKTOP-UA9AKL2 [Y1] 지식서랍: 삭제: dd-20261207-7
+- 12/07 23:19 DESKTOP-UA9AKL2 [Y1] 지식서랍: 삭제: dd-20261207-3
+- 12/07 23:10 DESKTOP-UA9AKL2 저장: docs(workflow-map): 지식서랍 카드 이미지·원본 링크·캡처 프레임 미리보기 논의 추가 (d226ce44)
 - 12/07 23:00 DESKTOP-UA9AKL2 저장: docs(workflow-map): 지식서랍 자동 삭제 잠금·성적 좋음 자동 복구·성적 저조 삭제 해제 논의 업데이트 (c37e18b4)
 - 12/07 22:49 DESKTOP-UA9AKL2 저장: docs(workflow-map): 지식서랍 카드 삭제·숨김 분리 및 숨긴 카드 성적 추적 설계 논의 등록 (b2c585d5)
 - 12/07 22:37 DESKTOP-UA9AKL2 [Y1] 지식서랍: 벨트맨이 먹방 중간에 하는짓ㅋㅋㅋ #로테이트링스  #RotateRings [video] (모션그래픽)
@@ -74,12 +79,7 @@
 - 12/07 21:11 DESKTOP-UA9AKL2 [Y1] 지식서랍: https://i.pinimg.com/1200x/56/ce/0f/56ce0f803d6a47f3f49b516a8766193c.jpg [image] (화면 구성, 이미지)
 - 12/07 21:10 DESKTOP-UA9AKL2 [Y1] 지식서랍: https://i.pinimg.com/1200x/6d/7e/ba/6d7eba8e55db8f5bd34af3238098b1ac.jpg [image] (스토리보드 참고 이미지, 이미지, 화면 구성)
 - 12/07 20:55 DESKTOP-UA9AKL2 [Y1] 지식서랍: https://i.pinimg.com/1200x/6d/7e/ba/6d7eba8e55db8f5bd34af3238098b1ac.jpg [image] (스토리보드 참고 이미지, 이미지)
-- 12/07 20:52 DESKTOP-UA9AKL2 저장: 수리 기록 추가: 지식서랍 이미지 태그·화면 넘침·자동전환·웹 붙여넣기 버그(rep-20261207-drawer-tags-and-ui-bugs) (71e1170e)
-- 12/07 20:51 DESKTOP-UA9AKL2 [Y1·Y3·Y6·S-검수] 저장: 지식서랍 버그 일괄 수정(이미지 태그·웹 붙여넣기·긴 주소·모바일·자동전환·중복병합) 및 자가 시나리오 시험 보강 (3252fca6)
-- 12/07 20:36 DESKTOP-UA9AKL2 [Y1] 지식서랍: 기업 블로그 운영 — 홈페이지에 두는 설정 8가지와 12주 일정 [web] (블로그 노하우)
-- 12/07 20:03 DESKTOP-UA9AKL2 대표님 글: 대표님 글 자동 올림: 아이디어 (DESKTOP-UA9AKL2.jsonl, idea-memo.md) (f00d6ed8)
-- 12/07 19:49 DESKTOP-UA9AKL2 저장: 수리 기록 추가: 지식서랍 버튼 클릭 시 입력 초안 초기화 버그(rep-20261207-drawer-draft-wipe) (fc675d1e)
-- … 그 밖에 182건
+- … 그 밖에 187건
 
 ## PC별 준비 상태
 
@@ -103,7 +103,7 @@
 
 ### 🧹 정리 후보 — AI가 초안을 만들고 대표님이 확인 (2)
 - 통한 요소 누적(기획 요약용)(success-patterns.json) [AI 초안 → 대표님 확인]: 98일 전부터 비어 있음 — 아직 쓰는지 확인 (소비 지도 메모: 2026-11-12 기준 0개. 표본이 작아 판정이 대부분 보류라서 생긴 정직한 빈칸이다. 개수가 다음 기획 입력 1절에 나온다) → 고칠 곳 `data/youtube/success-patterns.json` · 💬 열쇠 `todo-cleanup-42142ac638`
-- 성적 장부(영상 한 편 = 한 줄: 재료·7일 결과·판정)(episode-ledger.json) [AI]: 코드는 읽는데 지도 단계 정의에 쓰는 곳이 없음 — 지도 보강(읽는 곳: 다음 기획 입력 생성(next-episode-input.mjs)) → 고칠 곳 `scripts/workflow-map.mjs (WORKFLOW_STAGES)` · 💬 열쇠 `todo-cleanup-9e4f11cb05`
+- 성적 장부(영상 한 편 = 한 줄: 재료·7일 결과·판정)(episode-ledger.json) [AI]: 코드는 읽는데 지도 단계 정의에 쓰는 곳이 없음 — 지도 보강(읽는 곳: 🙋 지식서랍 4종 입력·대기열(3편씩)·원리 분석·지정 시점 원본 캡처·자동 선별(npm run drawer -- batch/analyze/capture/select)(design-drawer.mjs), 다음 기획 입력 생성(next-episode-input.mjs)) → 고칠 곳 `scripts/workflow-map.mjs (WORKFLOW_STAGES)` · 💬 열쇠 `todo-cleanup-9e4f11cb05`
 
 ## 열린 메모 (버그·기능·테스트) (18)
 
@@ -192,7 +192,8 @@
 - 2026-12-07 · 대화 결정: 자막 없는 5분 이하 경쟁 영상은 기존 .whisper(whisper.cpp)로 스크립트를 뽑고, 실패·장편도 댓글 15개 이상이면 제목·댓글만 저장한다 (반영됨) · 단계 Y1, Y2 — 대표님 제안·확정(2026-12-07): 63배 영상(TAqRBlzm_MM)이 덴마크어 자동 자막 오인식으로 제목과 댓글 92개까지 통째로 버려진 문제를 고친다. 차단 외 이유로 자막이 없으면 ① 5분 이하 영상은 음원 임시 추출→프로젝트에 이미 있는 기존 .whisper/main.exe 음성인식(임시 
 - 2026-12-07 · AI 슬로건·정책·규칙 위반 방지 방어막 및 자동 검사 빈틈 보강 (논의 중) · 단계 S-검수 — 12/07 중복 패키지 설치와 사후 대화 결정 우회 사례를 계기로, 규칙 문장을 더 늘리는 대신 기계가 가릴 수 있는 빈틈 3가지(PC 준비 목록 수정 후 미감지 차단, 기존 로컬 도구 중복 설치·참조 차단, 큰 구조 변경의 논의 실행 계획 검사 우회 차단)를 자동 검사 코드로 막고 작업 전 최소 확인 
 - 2026-12-07 · 안전선 ④(길이 표기)·⑬(쇼츠 훅·정보 띠) 일부만 막음 빈틈 코드 승격 (논의 중) · 단계 Y4-검수, Y5 — 연결 지도에서 '일부만 막음'으로 남아 있는 안전선 ④(제목·썸네일 길이 표기 불일치)와 안전선 ⑬(쇼츠 0.5초 상단 훅·하단 정보 띠 위치·존재)의 기계 판별 가능 영역을 코드로 승격하고, 시각 감각 영역은 사람·백지 눈 검수로 명확히 분리한다.
-- 2026-12-07 · 지식서랍 카드 삭제·숨김·성적 연동 및 카드 이미지·원본 링크·캡처 프레임 미리보기 설계 (논의 중) · 단계 Y1, Y3, Y4, Y6, S-검수 — 안 쓴 자료는 바로 완전 삭제하고, 기획·영상·블로그에 쓰이면 자동으로 삭제 잠금을 걸어 숨김만 허용한다. 숨겨 둔 카드도 성적은 계속 집계해 ① 성적이 좋으면 자동으로 숨김을 풀고 성적 좋음(자동 복구) 배지를 달아 놓치지 않게 하고, ② 누적 성적이 안 좋으면 성적 저조 + 숨겼던 자료 표시와 함께 
+- 2026-12-07 · 지식서랍 카드 삭제·숨김·성적 연동 및 카드 이미지·원본 링크·캡처 프레임 미리보기 설계 (반영됨) · 단계 Y1, Y2, Y3, Y4, Y6, B2, B4, E2, E3, S-검수 — 안 쓴 자료는 바로 완전 삭제하고, 기획·영상·블로그에 쓰이면 자동으로 삭제 잠금을 걸어 숨김만 허용한다. 숨겨 둔 카드도 성적은 계속 집계해 ① 성적이 좋으면 자동으로 숨김을 풀고 성적 좋음(자동 복구) 배지를 달아 놓치지 않게 하고, ② 누적 성적이 안 좋으면 성적 저조 + 숨겼던 자료 표시와 함께 
+- 2026-12-07 · 지식서랍 연결 색인(기존 위키·외부 참고자료 10건) 클릭 열람 & 핵심 간추림 보기 설계 (논의 중) · 단계 Y1, Y3, Y6, S-검수 — 지식서랍 하단에 경로 글자만 나와 있던 기존 위키 7건과 외부 참고자료 3건을 클릭해 사람 보기 편한 형식(핵심 간추림 먼저 + 정리된 본문 / 폴더 안 문서 목록 / 움직이는 그림 미리보기)으로 바로 열어 볼 수 있게 하는 읽기 전용 뷰어 설계.
 - 2026-12-06 · 지식서랍 통합 설계: 대표님 수시 입력(영상·이미지·블로그·글) → 원리 융합·시점 그림 → 단계별 자동 꺼내기·사후 진화 (반영됨) · 단계 Y1, Y2, Y3, Y3-검수, Y4, Y6, B2, B4, E2, E3, S-검수 — 매일 자동 수집이 아니라 대표님이 원할 때 수시로 영상·이미지·블로그·글을 넣으면(대시보드 3초 입력), AI가 3060 국내파 눈높이로 원리 3줄+적용 번역 1줄을 카드화하고 필요한 시점만 캡처(임시 영상 즉시 삭제·이미지는 구글 드라이브 전용)해, 유튜브(Y2~Y4)·블로그(B2·E2)에서 2~3장 
 - 2026-12-06 · 대화 결정: 논의 과정 새 안건 등록 시 세부 단계·예상 시간·실행 순서·검증 방법 필수 포함(커밋 검사 차단) (반영됨) · 단계 S-검수 — 큰 구조 논의를 논의 과정에 새로 올릴 때는 추상 방향만 쓰지 않고 ① 묶음별 세부 단계(1-1 등) ② 단계별 예상 시간 ③ 우선순위·실행 순서 ④ 완료 후 자동 시험·검증 방법을 반드시 포함하며, 빠지면 커밋 검사가 저장을 막는다.
 - 2026-12-06 · 대화 결정: 적정선 점검 규칙 + 지도 화면 6곳 2단 접기·역할 배지·쉬운 말·조건부 원본 링크 개편 (반영됨) · 단계 S-검수 — AGENTS.md 0번 9항에 아이디어 실행 전 적정선 점검 규칙을 넣고, 기존 데이터·기능은 유지한 채 연결 지도 화면 6곳(안전선 판·지금 할 일·메모함 4종·논의 과정·단계 카드 보드·상세 서랍)에 2단 자세히 보기 접기, 역할 배지·숫자 강조, 쉬운 말 치환, 조건부 원본 링크(덩어리 파일 제외)
@@ -254,9 +255,9 @@
 - 내보내는 데이터: 최신 조회·유입·검색어(`data/youtube/analytics-latest.json`), 스튜디오 28일·90일 지표(`data/youtube/studio-metrics.json`), 공개 첫 7일 노출·클릭률(`data/youtube/studio-first7d.json`), A/B 테스트 실행 목록(`data/youtube/studio-ab-tests.json`), 영상별 전체 기간 시청률·구독(`data/youtube/video-lifetime.json`), 시청 유지 곡선(이탈 지점)(`data/youtube/retention`), 나라별 시청 비율(`data/youtube/audience-countries.json`), 형식별 기준선(`data/youtube/baselines.json`), 썸네일·제목 사례집(`data/youtube/packaging-cases.json`), 다음 기획 입력 요약 1장(`data/youtube/next-episode-input.md`), 매일 루프 실행 기록(`data/youtube/daily-loop.json`), 매일 루프 실행 기록 PC 공유본(담당 PC가 올림)(`data/youtube/daily-loop-shared.json`), 새 기둥 1 · 키워드·롱테일 실측(`data/keywords/pillar1-keywords.json`), 새 기둥 2 · 경쟁 허브 대장(`data/youtube/competitor-hub-v2/ledger.json`), 🙋 지식서랍(영상·이미지·웹·글 4종 수시 입력 · 원리 3줄·3060 번역·지정 시점 캡처, 그림은 public/reference/design-drawer)(`data/youtube/design-drawer.json`), 디자인 재료 서랍 요약 카탈로그(`data/youtube/design-drawer-catalog.md`)
 - 도구: 매일 자동 루프(`scripts/daily-loop.mjs`), 경쟁 영상 분석 대기 목록(가져오기는 줄만 쌓음)(`scripts/hub-pending.mjs`), 경쟁 영상 조금씩 분석(45~90분 랜덤 · 1회 1편 · 하루 최대 6편 · 막히면 쉼)(`scripts/hub-drip.mjs`), 성장 점검(npm run growth-check)(`scripts/growth-check.mjs`), 🙋 지식서랍 4종 입력·대기열(3편씩)·원리 분석·지정 시점 원본 캡처·자동 선별(npm run drawer -- batch/analyze/capture/select)(`scripts/design-drawer.mjs`), 🙋 조사탭 결과 가져오기(대표님 손작업, 아침 하루 1회 · npm run studio-import)(`scripts/import-studio-research.mjs`), 🤖 네이버 자동완성 포함 키워드 수집(브리핑 때 npm run pillar1)(`scripts/pillar1-keywords.mjs`), 네이버 월 검색량 실측(`scripts/blog/keyword-volume.mjs`), 다음 기획 입력 생성(`scripts/next-episode-input.mjs`), 스튜디오 28일·90일 지표 수집(`scripts/studio-export.mjs`), 공개 첫 7일 노출·클릭률 수집(`scripts/studio-first7d.mjs`), A/B 테스트 표시 수집(`scripts/studio-ab-tests.mjs`), 전체 기간 시청률·구독 수집(`scripts/video-lifetime.mjs`), 시청 유지 곡선 수집(`scripts/retention-curves.mjs`), 나라별 시청 비율 수집(`scripts/audience-countries.mjs`), 비교 시트 첫 7일 결과 채우기(`scripts/sheet-outcomes.mjs`), 형식별 기준선 계산(`scripts/baseline.mjs`), 사례집 자동 수집(`scripts/collect-packaging-cases.mjs`), 기둥 1 키워드·롱테일 입구(`scripts/pillar1-keywords.mjs`), 기둥 2 경쟁 허브(자막 없음 시 5분 이하 기존 .whisper 음성인식·댓글 15+ 제목·댓글 저장)(`scripts/pillar2-competitor-hub.mjs`), 2축 성과 되먹임·3중 방어(`scripts/outcome-feedback.mjs`), 구글 드라이브 2단 냉장 보관(`scripts/archive-cold-media.mjs`)
 - 정책·규칙: 데이터 소비 지도(`knowledge/data-consumption-map.md`), 유튜브 운영 지도(`knowledge/youtube-operations.md`), 아침 브리핑 지침(조사탭 6단계 릴레이·네이버 자동완성)(`knowledge/playbooks/briefing/00-autonomous-briefing.md`), 디자인 재료 서랍 운영 정책(`knowledge/playbooks/design-drawer-policy.md`)
-- 최근 한 일(48시간 60건): 12/07 22:37 DESKTOP-UA9AKL2 지식서랍: 벨트맨이 먹방 중간에 하는짓ㅋㅋㅋ #로테이트링스  #RotateRings [video] (모션그래픽) / 12/07 22:31 DESKTOP-UA9AKL2 저장: data(design-drawer): 실제 지식서랍 대기 자료 8건 원리 분석·중복 보강·지정 시점 캡처 반영
+- 최근 한 일(48시간 64건): 12/07 23:20 DESKTOP-UA9AKL2 저장: feat(design-drawer): 카드 삭제·숨김·자동 삭제 잠금·성적 연동 및 이미지·원본 링크·캡처 프레임 미리보기 / 12/07 23:20 DESKTOP-UA9AKL2 지식서랍: 삭제: dd-20261207-4
 - 지난 수리(수리 중): 12/07 지식서랍 실화면·로직 점검에서 ① 이미지 카드가 '기타'로만 분류되고 '이미지' 태그가 빠짐, ② 긴 이미지 주소가 카드 밖으로 넘치고 ID 배지가 2~3줄로 쪼개짐, ③ 모바일 폭에서 '서랍에 넣기' 버튼이 잘리고 탭이 숨겨짐, ④ 이미지 URL 자동 전환 후 유튜브·웹 URL로 되돌아가지 않음, ⑤ 웹 탭 붙여넣기 본문 유실, ⑥ 성적 동기화 시 customIntents 삭제, ⑦ 10MB 초과 이미지·미지원 형식·안전선 단건 검사·경고 테두리/조사 누락 등 복합 버그 확인 → mapIntentTagsToCategories에 inputKind 기반 이미지 태그 및 스토리보드/로고 규칙이 빠졌고, 카드 CSS에 overflow-wrap/white-space:nowrap/모바일 1열 스택이 없었으며, drawerSourceEl.oninput·syncDrawerOutcomes·queueKnowledgeItem·verifyDrawerSafety에 상태 잠금·병합·검증 예외 처리가 누락됨 (같은 원인인지 먼저 확인)
-- 점검 항목: 두 갈래 수집(새벽 자동 루프 + 아침 조사탭 6단계 릴레이 + 네이버 자동완성) / 기둥 1·2 신선도 유지 및 2축 성과 되먹임(outcome-feedback) / 지식서랍(📚 대시보드 탭·npm run drawer) 4종 입력·원리 분석·임시 영상 자동 삭제·공용 상대 경로 안전선
+- 점검 항목: 두 갈래 수집(새벽 자동 루프 + 아침 조사탭 6단계 릴레이 + 네이버 자동완성) / 기둥 1·2 신선도 유지 및 2축 성과 되먹임(outcome-feedback) / 지식서랍(📚 대시보드 탭·npm run drawer) 4종 입력·원리 분석·임시 영상 자동 삭제·공용 상대 경로 안전선·사용 카드 자동 삭제 잠금·이미지/프레임/원본링크 미리보기
 - 반영된 결정 — 논의 «지식서랍 통합 설계: 대표님 수시 입력(영상·이미지·블로그·글) → 원리 융합·시점 그림 → 단계별 자동 꺼내기·사후 진화» (2026-12-06, id 2026-12-06-plan-knowledge-drawer):
   - [🟢 가동] ① 수시 입력 4종(영상·이미지·블로그·글) & 그릇 통합 (40~60분) — 수시 입력 4종(영상·이미지·웹·붙여넣기) + 의도 2줄·사용자 3줄 + 적용 단계·대기열 3편 + 위키·외부 3건 색인 · 반영 위치: ✅ scripts/design-drawer.mjs, scripts/youtube-analytics-server.mjs · 검사 코드 ✅ scripts/tests/design-drawer.test.mjs · 단계 본문 ✅ Y1 · 실전 확인 ✅
   - [🟢 가동] ② 분석·3060 번역·안전선 격리·중복 사례 보강 (40~70분) — 2-0 시점 실측(±1초) + 원리 3줄·3060 번역·23개 안전선 자동 격리·중복 원리 카드 사례 보강(merged) · 반영 위치: ✅ scripts/design-drawer.mjs, scripts/design-drawer.mjs · 검사 코드 ✅ scripts/tests/design-drawer.test.mjs · 단계 본문 ✅ Y1 · 실전 확인 ✅
@@ -326,7 +327,10 @@
   - [🟢 가동] ✅ 자막 분석 45~90분 랜덤·대기열 12편 압축 — 45~90분 랜덤·1회 1편·하루 최대 6편·대기열 12편(고배수 8+저배수 4) 압축 · 반영 위치: ✅ scripts/hub-drip.mjs, scripts/hub-pending.mjs, scripts/youtube-analytics-server.mjs · 검사 코드 ✅ scripts/tests/hub-drip.test.mjs, scripts/tests/hub-pending.test.mjs · 단계 본문 ✅ Y1 · 실전 확인 ✅
 - 반영된 결정 — 논의 «💬 대화 결정 · 대화 결정: 자막 없는 5분 이하 경쟁 영상은 기존 .whisper(whisper.cpp)로 스크립트를 뽑고, 실패·장편도 댓글 15개 이상이면 제목·댓글만 저장한다» (2026-12-07, id 2026-12-07-chat-whisper-fallback-and-comment-only):
   - [🟢 가동] ✅ 자막 없음 시 기존 .whisper·댓글 저장 2단 안전망 — 자막 없음 시 5분 이하 기존 .whisper 음성인식(임시 음원 즉시 삭제) + 댓글 15개 이상 제목·댓글 저장 · 반영 위치: ✅ scripts/pillar2-competitor-hub.mjs, knowledge/pc-setup.json · 검사 코드 ✅ scripts/tests/pillar2-competitor-hub.test.mjs, scripts/tests/pillar2-competitor-hub.test.mjs · 단계 본문 ✅ Y1 · 실전 확인 ✅
-- 그 밖의 관련 논의: 2026-12-06 대화 결정: 정산 기간(12/07~12/14) 동안 옛 1.5배·새벽 2축 두 판정을 기획 입력 요약에 나란히 표시(반영됨, id 2026-12-06-chat-dual-verdict-table) / 2026-12-05 우리 영상 성적 장부: 판정을 하나로 합치고, 모든 영상에 "무엇을 넣었는지"와 결과를 나란히 남긴다 (메모 bug-20261205-7)(논의 중, id 2026-12-05-plan-episode-ingredient-ledger) / 2026-12-05 네이버 자동완성: 검색어와 상관없는 결과는 저장하지 않게 (메모 bug-20261205-5)(논의 중, id 2026-12-05-plan-naver-autocomplete-guard) / 2026-12-05 멈춘 기능 3개 되살리는 법: 기획 방화벽 · 국내 트렌드 · 블로그 상위 글 수집 (메모 feature-20261205-2)(논의 중, id 2026-12-05-plan-revive-stopped-three) / 2026-12-07 지식서랍 카드 삭제·숨김·성적 연동 및 카드 이미지·원본 링크·캡처 프레임 미리보기 설계(논의 중, id 2026-12-07-plan-drawer-delete-hide)
+- 반영된 결정 — 논의 «지식서랍 카드 삭제·숨김·성적 연동 및 카드 이미지·원본 링크·캡처 프레임 미리보기 설계» (2026-12-07, id 2026-12-07-plan-drawer-delete-hide):
+  - [🟢 가동] ① 안 쓴 카드 완전 삭제 & 사용 여부 판별 (10~20분) — 사용 여부 3곳 자동 대조(collectUsedDrawerIds)·자동 삭제 잠금(computeDrawerDeleteLock)·안 쓴 카드 완전 삭제(deleteDrawerItem) · 반영 위치: ✅ scripts/design-drawer.mjs, scripts/design-drawer.mjs, scripts/design-drawer.mjs, scripts/youtube-analytics-server.mjs · 검사 코드 ✅ scripts/tests/design-drawer.test.mjs · 단계 본문 ✅ Y1 · 실전 확인 ✅
+  - [🟢 가동] ③ 서랍 화면 배지 · 이미지/원본링크/프레임 미리보기 & 자동 시험 (15~25분) — 서랍 카드 저장 이미지·캡처 프레임 가로 띠·원본 보기 링크·숨김 보기(N건)·잠금/복구/저조 배지 구현 · 반영 위치: ✅ scripts/youtube-analytics-server.mjs, scripts/youtube-analytics-server.mjs · 검사 코드 ✅ scripts/tests/dashboard-fixes.test.mjs, scripts/test-client-syntax.mjs · 단계 본문 ✅ Y1 · 실전 확인 ✅
+- 그 밖의 관련 논의: 2026-12-06 대화 결정: 정산 기간(12/07~12/14) 동안 옛 1.5배·새벽 2축 두 판정을 기획 입력 요약에 나란히 표시(반영됨, id 2026-12-06-chat-dual-verdict-table) / 2026-12-05 우리 영상 성적 장부: 판정을 하나로 합치고, 모든 영상에 "무엇을 넣었는지"와 결과를 나란히 남긴다 (메모 bug-20261205-7)(논의 중, id 2026-12-05-plan-episode-ingredient-ledger) / 2026-12-05 네이버 자동완성: 검색어와 상관없는 결과는 저장하지 않게 (메모 bug-20261205-5)(논의 중, id 2026-12-05-plan-naver-autocomplete-guard) / 2026-12-05 멈춘 기능 3개 되살리는 법: 기획 방화벽 · 국내 트렌드 · 블로그 상위 글 수집 (메모 feature-20261205-2)(논의 중, id 2026-12-05-plan-revive-stopped-three) / 2026-12-07 지식서랍 연결 색인(기존 위키·외부 참고자료 10건) 클릭 열람 & 핵심 간추림 보기 설계(논의 중, id 2026-12-07-plan-drawer-index-reader)
 - 루프 위치: 루프 «유튜브 영상 루프» · 다음: Y2
 - 매일 새벽 루프가 하는 이 단계 일: 대시보드 서버 켜기(server)🟢, 유튜브 성과 동기화 · 7일 판정(sync)🟢, 기둥 1 키워드 창고 갱신(pillar1)🟢, 기둥 2 경쟁 채널 수집(pillar2Hub)🟢, 영상 전체 기간 지표(lifetime)🟢, 나라별 시청 비율(audienceCountries)🟢, 스튜디오 28일·90일 지표(studioExport)🟢, 공개 첫 7일 노출·클릭률(studioFirst7d)🟢, A/B 테스트 목록(studioAbTests)🟢, 시청 유지 곡선(retention)🟢, 썸네일·제목 사례 수집(packagingCases)🟢, 다음 기획 입력 요약 만들기(nextInput)🟢
 
@@ -378,6 +382,8 @@
   - [🟡 예정] 커뮤니티 반응 다음 기획 되먹임 — 투표·댓글 반응 → 다음 기획 되먹임 연결 예정
 - 반영된 결정 — 논의 «큰 변경은 마인드맵으로 먼저 보고 결정하기» (2026-12-02, id 2026-12-02-discussion-first-workflow):
   - [🟢 가동] 큰 변경 전 논의 과정 먼저 올리기 — AGENTS.md 반영 · 완료 시 전체 지도 자동 전파 · 반영 위치: ✅ AGENTS.md
+- 반영된 결정 — 논의 «지식서랍 카드 삭제·숨김·성적 연동 및 카드 이미지·원본 링크·캡처 프레임 미리보기 설계» (2026-12-07, id 2026-12-07-plan-drawer-delete-hide):
+  - [🟢 가동] ② 쓰인 카드 숨김 분리 & 성적 추적·복구 알림 (15~25분) — 대표님 숨김 분리(setDrawerItemHidden)·성적 좋음 자동 숨김 해제(재숨김 방지)·성적 저조 삭제 잠금 해제 · 반영 위치: ✅ scripts/design-drawer.mjs, scripts/youtube-analytics-server.mjs · 검사 코드 ✅ scripts/tests/design-drawer.test.mjs · 단계 본문 ✅ Y6 · 실전 확인 ✅
 - 그 밖의 관련 논의: 2026-12-05 우리 영상 성적 장부: 판정을 하나로 합치고, 모든 영상에 "무엇을 넣었는지"와 결과를 나란히 남긴다 (메모 bug-20261205-7)(논의 중, id 2026-12-05-plan-episode-ingredient-ledger) / 2026-12-05 네이버 자동완성: 검색어와 상관없는 결과는 저장하지 않게 (메모 bug-20261205-5)(논의 중, id 2026-12-05-plan-naver-autocomplete-guard) / 2026-12-05 멈춘 기능 3개 되살리는 법: 기획 방화벽 · 국내 트렌드 · 블로그 상위 글 수집 (메모 feature-20261205-2)(논의 중, id 2026-12-05-plan-revive-stopped-three) / 2026-12-05 대화 결정: 조사탭 데이터 토큰 아끼기(있던 영상은 숫자만, 제미나이·클로드 번갈아, 둘 다 막히면 분석 대기) · 매일 수집 갈래별 판정 · 네이버 자동완성 첫 대화 때 자동(반영됨, id 2026-12-05-hub-routing-and-y1-branches) / 2026-12-05 대화 결정: 조사탭 쌓기 — 분석 실패면 다운로드 파일을 남김 · 제미나이 한도 때 소네트 5.5 Low가 분석 · 자막 막힘은 다시 돌릴 일로(반영됨, id 2026-12-05-studio-import-keep-and-sonnet-fallback) / 2026-12-06 대화 결정: 경쟁 영상 분석은 한꺼번에 말고 조금씩 — 가져오기는 줄만 세우고, 서버가 켜져 있는 동안 20분마다 3편, 막히면 그 자리에서 멈추고 3시간 쉼(반영됨, id 2026-12-06-chat-hub-drip) / 2026-12-06 대화 결정: 예능·화제 인물 클립은 경쟁 허브 배수 비교에서 빼되, 버리지 않고 "트렌드 섞기 재료"로 기획 입력에 보인다(반영됨, id 2026-12-06-chat-variety-clips-trend-material) / 2026-12-07 대화 결정: 자막 없는 5분 이하 경쟁 영상은 기존 .whisper(whisper.cpp)로 스크립트를 뽑고, 실패·장편도 댓글 15개 이상이면 제목·댓글만 저장한다(반영됨, id 2026-12-07-chat-whisper-fallback-and-comment-only)
 - 루프 위치: 루프 «유튜브 영상 루프» · 앞: Y1, Y6(7일 결과·기준선을 다음 편 기획에 반영) · 다음: Y3
 
@@ -392,7 +398,7 @@
 - 정책·규칙: 비교 시트 지침(`knowledge/playbooks/comparison-sheet-playbook.md`), 디자인 재료 서랍 운영 정책(`knowledge/playbooks/design-drawer-policy.md`), 대표님 말하기 결 카드(`knowledge/creator-voice-card.md`), 6개 채널 설명 도구(`knowledge/pedagogy-toolbox-2026-11-26.md`), 대본·나레이션 규칙(`knowledge/script-rules.md`), 썸네일 전략(`knowledge/thumbnail-strategy.md`), 클릭 사례 모음(`knowledge/click-references.md`)
 - 지키는 안전선: ① 3060 국내파 고정 👤 · ③ 경험·일화·댓글 날조 금지 ✅ · ⑤ 공개 뒤 예측 고정 ✅ · ⑥ 저작권 지키기·찍어내기 금지 ✅ · ⑦ 돈 드는 호출은 원화 견적 먼저 👤 (맨 위 "지키는 것" 참고)
 - 슬로건 연결 고리: 명작의 맛 흡수 = 디자인 재료 서랍(화면·모션 기법) · 성적 장부(통한 재료 패턴) · 이웃 썸네일 사례집·경쟁 허브를 꺼내 원리만 우리 내용에 녹인다
-- 최근 한 일(48시간 16건): 12/07 22:24 DESKTOP-UA9AKL2 저장: feat(design-drawer): 지식서랍 묶음 5(5-1~5-3) 7일 누적 판정·학습 메모·조합 시너지·블로그 30일 분리 검증 및 전체 완료 동기화 / 12/07 22:01 DESKTOP-UA9AKL2 저장: feat(design-drawer): 지식서랍 묶음 4(4-1~4-3) 4기준 자동 선별·사전 차단·5초 확인
+- 최근 한 일(48시간 17건): 12/07 23:20 DESKTOP-UA9AKL2 저장: feat(design-drawer): 카드 삭제·숨김·자동 삭제 잠금·성적 연동 및 이미지·원본 링크·캡처 프레임 미리보기 / 12/07 22:24 DESKTOP-UA9AKL2 저장: feat(design-drawer): 지식서랍 묶음 5(5-1~5-3) 7일 누적 판정·학습 메모·조합 시너지·블로그 30일 분리 검증 및 전체 완료 동기화
 - 점검 항목: FACT-CHECK.md 선행 확인 / 이웃 썸네일 사례집·디자인 재료 서랍·성적 장부 참조(명작의 맛 흡수) / 지식서랍 [카드 번호]+[어디에 왜 쓰는지 1줄] (또는 해당 없음 이유) 기록
 - 반영된 결정 — 논의 «지식서랍 통합 설계: 대표님 수시 입력(영상·이미지·블로그·글) → 원리 융합·시점 그림 → 단계별 자동 꺼내기·사후 진화» (2026-12-06, id 2026-12-06-plan-knowledge-drawer):
   - [🟢 가동] ④ 단계별 자동 선별·사전 차단·5초 확인 (45~75분) — Y2~Y4·B2·E2 4기준 자동 선별 + 비교 시트·블로그 초안 사전 차단 + 시트 승인 화면 5초 확인 · 반영 위치: ✅ scripts/design-drawer.mjs, scripts/design-drawer.mjs, scripts/next-episode-input.mjs, scripts/blog/write-tech-post.mjs, scripts/transform-sheet.mjs, scripts/outlier-report-view.mjs · 검사 코드 ✅ scripts/tests/design-drawer.test.mjs, scripts/tests/transform-sheet.test.mjs, scripts/tests/blog-write-publish.test.mjs · 단계 본문 ✅ Y2·Y3·Y3_REVIEW·B2·E2 · 실전 확인 ✅
@@ -413,7 +419,9 @@
 - 반영된 결정 — 논의 «💬 대화 결정 · 디자인 재료 서랍: 대표님이 본 영상·가진 영상에서 장면을 따 화면 구성·모션·자막·글자 모양을 모아 두고, 성적 장부와 이어 쓴다» (2026-12-06, id 2026-12-06-plan-design-reference-drawer):
   - [🟢 가동] ✅ ④ 기획이 꺼내 보게 하는 고리(기획 입력 요약 + 12/07 이후 시트 비면 차단) (12/06 반영) — ④ 기획 입력에 디자인 재료 서랍·7일 시청 지속 요약을 싣고, 12/07 이후 새 시트의 화면·첫 장면·흐름 줄에 서랍 번호(drawerRef) 또는 맞는 것 없음 이유(drawerNoneReason)가 비면 승인 전 검사 차단 · 반영 위치: ✅ scripts/transform-sheet.mjs, scripts/next-episode-input.mjs · 검사 코드 ✅ scripts/tests/transform-sheet.test.mjs, scripts/tests/next-episode-input.test.mjs · 단계 본문 ✅ Y3 · 실전 확인 ✅
   - [🟢 가동] ✅ ①-2 의도 입력·자동 분류·원본 자동 삭제·3분리 저장 (12/06 완료) — 대시보드 링크+의도 입력·5대 카테고리 자동 분류·URL 원본 추출 직후 영구 삭제·정책(.md)·카탈로그(.md)·그림 드라이브 전용 분리·Y6→Y3 루프 연결 · 반영 위치: ✅ knowledge/playbooks/design-drawer-policy.md, scripts/design-drawer.mjs, scripts/youtube-analytics-server.mjs, scripts/workflow-map.mjs · 검사 코드 ✅ scripts/tests/design-drawer.test.mjs, scripts/tests/intent-spec.test.mjs · 실전 확인 ✅
-- 그 밖의 관련 논의: 2026-12-04 대화 결정: 승인 절차는 코드가 확인 · 워터마크 가운데 기준 · 끝 화면 자리 · 지도 덮어쓰기 원인 · 옛 도구 검사(반영됨, id 2026-12-04-approval-stamps) / 2026-12-02 전체 데이터 수집 · 거름망 · 4채널 연결 통합 정비(반영됨, id 2026-12-02-data-filter-overhaul) / 2026-12-07 지식서랍 카드 삭제·숨김·성적 연동 및 카드 이미지·원본 링크·캡처 프레임 미리보기 설계(논의 중, id 2026-12-07-plan-drawer-delete-hide)
+- 반영된 결정 — 논의 «지식서랍 카드 삭제·숨김·성적 연동 및 카드 이미지·원본 링크·캡처 프레임 미리보기 설계» (2026-12-07, id 2026-12-07-plan-drawer-delete-hide):
+  - [🟢 가동] ② 쓰인 카드 숨김 분리 & 성적 추적·복구 알림 (15~25분) — 대표님 숨김 분리(setDrawerItemHidden)·성적 좋음 자동 숨김 해제(재숨김 방지)·성적 저조 삭제 잠금 해제 · 반영 위치: ✅ scripts/design-drawer.mjs, scripts/youtube-analytics-server.mjs · 검사 코드 ✅ scripts/tests/design-drawer.test.mjs · 단계 본문 ✅ Y6 · 실전 확인 ✅
+- 그 밖의 관련 논의: 2026-12-04 대화 결정: 승인 절차는 코드가 확인 · 워터마크 가운데 기준 · 끝 화면 자리 · 지도 덮어쓰기 원인 · 옛 도구 검사(반영됨, id 2026-12-04-approval-stamps) / 2026-12-02 전체 데이터 수집 · 거름망 · 4채널 연결 통합 정비(반영됨, id 2026-12-02-data-filter-overhaul) / 2026-12-07 지식서랍 연결 색인(기존 위키·외부 참고자료 10건) 클릭 열람 & 핵심 간추림 보기 설계(논의 중, id 2026-12-07-plan-drawer-index-reader)
 - 루프 위치: 루프 «유튜브 영상 루프» · 앞: Y2, Y6(통한 화면 원리(디자인 서랍)를 다음 편 시트 화면 줄에 반영) · 다음: Y3-검수
 
 ### Y3-검수 시트·대본 검수 (승인 관문 1) — 유튜브 · 🙋 대표님 승인·선택 · 🟢 정상
@@ -461,7 +469,7 @@
 - 반영된 결정 — 논의 «💬 대화 결정 · 디자인 재료 서랍: 대표님이 본 영상·가진 영상에서 장면을 따 화면 구성·모션·자막·글자 모양을 모아 두고, 성적 장부와 이어 쓴다» (2026-12-06, id 2026-12-06-plan-design-reference-drawer):
   - [🟢 가동] ✅ ② 꼬리표 한 번(구성·모션·자막·글자·색·옮길 원리·두고 올 것) (12/06 반영) — ② 5대 카테고리 꼬리표 + 옮길 원리(take)/두고 올 것(leave) 필수 기록 및 필터·CLI tag 명령 · 반영 위치: ✅ scripts/design-drawer.mjs, scripts/design-drawer.mjs · 검사 코드 ✅ scripts/tests/design-drawer.test.mjs · 단계 본문 그대로: Y1·Y4의 디자인 재료 서랍 정책·도구는 이미 단계 본문에 연결됨 · 실전 확인 ✅
   - [🟢 가동] ✅ ①-2 의도 입력·자동 분류·원본 자동 삭제·3분리 저장 (12/06 완료) — 대시보드 링크+의도 입력·5대 카테고리 자동 분류·URL 원본 추출 직후 영구 삭제·정책(.md)·카탈로그(.md)·그림 드라이브 전용 분리·Y6→Y3 루프 연결 · 반영 위치: ✅ knowledge/playbooks/design-drawer-policy.md, scripts/design-drawer.mjs, scripts/youtube-analytics-server.mjs, scripts/workflow-map.mjs · 검사 코드 ✅ scripts/tests/design-drawer.test.mjs, scripts/tests/intent-spec.test.mjs · 실전 확인 ✅
-- 그 밖의 관련 논의: 2026-12-07 지식서랍 카드 삭제·숨김·성적 연동 및 카드 이미지·원본 링크·캡처 프레임 미리보기 설계(논의 중, id 2026-12-07-plan-drawer-delete-hide)
+- 그 밖의 관련 논의: 2026-12-07 지식서랍 카드 삭제·숨김·성적 연동 및 카드 이미지·원본 링크·캡처 프레임 미리보기 설계(반영됨, id 2026-12-07-plan-drawer-delete-hide)
 - 루프 위치: 루프 «유튜브 영상 루프» · 앞: Y3-검수 · 다음: Y4-검수
 
 ### Y4-검수 렌더 전 검수 (승인 관문 2) — 유튜브 · 🙋 대표님 승인·선택 · 🟢 정상
@@ -541,8 +549,8 @@
 - 스킬: 성과 정산(performance-settlement)(`.agents/skills/performance-settlement/SKILL.md`)
 - 정책·규칙: 스타일 실험 기록(`knowledge/style-experiments.md`), 규칙 세 층(`knowledge/rule-tiers.md`)
 - 지키는 안전선: ④ 성과 숫자 진실성 ✅ · ⑤ 공개 뒤 예측 고정 ✅ (맨 위 "지키는 것" 참고)
-- 최근 한 일(48시간 19건): 12/07 22:31 DESKTOP-UA9AKL2 저장: data(design-drawer): 실제 지식서랍 대기 자료 8건 원리 분석·중복 보강·지정 시점 캡처 반영 / 12/07 22:24 DESKTOP-UA9AKL2 저장: feat(design-drawer): 지식서랍 묶음 5(5-1~5-3) 7일 누적 판정·학습 메모·조합 시너지·블로그 30일 분리 검증 및 전체 완료 동기화
-- 점검 항목: 공개 뒤 예측 칸(hypothesis) 고정 확인 / 2축 성과 정산(클릭+시청지속, 시청지속 모르면 효자·수확 제외) / 성적 장부(npm run ledger)·이중 판정 대조표 갱신 → Y2 되먹임 / 지식서랍 2~3편 누적 판정(1편 보류 보호)·실전 학습 메모·조합 시너지 기록
+- 최근 한 일(48시간 20건): 12/07 23:20 DESKTOP-UA9AKL2 저장: feat(design-drawer): 카드 삭제·숨김·자동 삭제 잠금·성적 연동 및 이미지·원본 링크·캡처 프레임 미리보기 / 12/07 22:31 DESKTOP-UA9AKL2 저장: data(design-drawer): 실제 지식서랍 대기 자료 8건 원리 분석·중복 보강·지정 시점 캡처 반영
+- 점검 항목: 공개 뒤 예측 칸(hypothesis) 고정 확인 / 2축 성과 정산(클릭+시청지속, 시청지속 모르면 효자·수확 제외) / 성적 장부(npm run ledger)·이중 판정 대조표 갱신 → Y2 되먹임 / 지식서랍 2~3편 누적 판정(1편 보류 보호)·실전 학습 메모·조합 시너지 기록·숨김 카드 성적 좋음 자동 복구 및 저조 삭제 잠금 해제
 - 반영된 결정 — 논의 «지식서랍 통합 설계: 대표님 수시 입력(영상·이미지·블로그·글) → 원리 융합·시점 그림 → 단계별 자동 꺼내기·사후 진화» (2026-12-06, id 2026-12-06-plan-knowledge-drawer):
   - [🟢 가동] ⑤ 2차: 7일/30일 사후 검증·카드 진화·조합 기록 (40~65분) — Y6 7일 누적 판정(1편 보류 보호)·실전 학습 메모 진화·통한 조합 시너지·블로그 B4·E3 30일 서치 콘솔 분리 검증 · 반영 위치: ✅ scripts/design-drawer.mjs, scripts/design-drawer.mjs, scripts/design-drawer.mjs, scripts/blog/search-console.mjs · 검사 코드 ✅ scripts/tests/design-drawer.test.mjs · 단계 본문 ✅ Y6·B4·E3 · 실전 확인 ✅
 - 반영된 결정 — 논의 «💬 대화 결정 · 대화 결정: 정산 기간(12/07~12/14) 동안 옛 1.5배·새벽 2축 두 판정을 기획 입력 요약에 나란히 표시» (2026-12-06, id 2026-12-06-chat-dual-verdict-table):
@@ -569,7 +577,9 @@
 - 반영된 결정 — 논의 «💬 대화 결정 · 디자인 재료 서랍: 대표님이 본 영상·가진 영상에서 장면을 따 화면 구성·모션·자막·글자 모양을 모아 두고, 성적 장부와 이어 쓴다» (2026-12-06, id 2026-12-06-plan-design-reference-drawer):
   - [🟢 가동] ✅ ③ 시트 화면 줄 ↔ 성적 장부 연결(시청 지속 실측 동기화) (12/06 반영) — ③ 시트 화면 줄에서 참조한 서랍 ID를 성적 장부(designDrawerRefs)에 기록하고 시청 지속 실측(avgViewPct·stayedPct)을 서랍 항목에 자동 동기화 · 반영 위치: ✅ scripts/design-drawer.mjs, scripts/episode-ledger.mjs · 검사 코드 ✅ scripts/tests/episode-ledger.test.mjs, scripts/tests/design-drawer.test.mjs · 단계 본문 그대로: Y6 성적 장부 만들기(episode-ledger.mjs)와 Y6→Y3 화살표가 이미 단계 본문에 있음 · 실전 확인 ✅
   - [🟢 가동] ✅ ①-2 의도 입력·자동 분류·원본 자동 삭제·3분리 저장 (12/06 완료) — 대시보드 링크+의도 입력·5대 카테고리 자동 분류·URL 원본 추출 직후 영구 삭제·정책(.md)·카탈로그(.md)·그림 드라이브 전용 분리·Y6→Y3 루프 연결 · 반영 위치: ✅ knowledge/playbooks/design-drawer-policy.md, scripts/design-drawer.mjs, scripts/youtube-analytics-server.mjs, scripts/workflow-map.mjs · 검사 코드 ✅ scripts/tests/design-drawer.test.mjs, scripts/tests/intent-spec.test.mjs · 실전 확인 ✅
-- 그 밖의 관련 논의: 2026-12-05 우리 영상 성적 장부: 판정을 하나로 합치고, 모든 영상에 "무엇을 넣었는지"와 결과를 나란히 남긴다 (메모 bug-20261205-7)(논의 중, id 2026-12-05-plan-episode-ingredient-ledger) / 2026-12-04 결정적 검사 중 작업이 큰 4건: 렌더 승인 기록·워터마크 자동 판정·실제 음성 길이·롱폼 끝 화면 비우기(반영됨, id 2026-12-04-deterministic-big-items) / 2026-12-07 지식서랍 카드 삭제·숨김·성적 연동 및 카드 이미지·원본 링크·캡처 프레임 미리보기 설계(논의 중, id 2026-12-07-plan-drawer-delete-hide)
+- 반영된 결정 — 논의 «지식서랍 카드 삭제·숨김·성적 연동 및 카드 이미지·원본 링크·캡처 프레임 미리보기 설계» (2026-12-07, id 2026-12-07-plan-drawer-delete-hide):
+  - [🟢 가동] ② 쓰인 카드 숨김 분리 & 성적 추적·복구 알림 (15~25분) — 대표님 숨김 분리(setDrawerItemHidden)·성적 좋음 자동 숨김 해제(재숨김 방지)·성적 저조 삭제 잠금 해제 · 반영 위치: ✅ scripts/design-drawer.mjs, scripts/youtube-analytics-server.mjs · 검사 코드 ✅ scripts/tests/design-drawer.test.mjs · 단계 본문 ✅ Y6 · 실전 확인 ✅
+- 그 밖의 관련 논의: 2026-12-05 우리 영상 성적 장부: 판정을 하나로 합치고, 모든 영상에 "무엇을 넣었는지"와 결과를 나란히 남긴다 (메모 bug-20261205-7)(논의 중, id 2026-12-05-plan-episode-ingredient-ledger) / 2026-12-04 결정적 검사 중 작업이 큰 4건: 렌더 승인 기록·워터마크 자동 판정·실제 음성 길이·롱폼 끝 화면 비우기(반영됨, id 2026-12-04-deterministic-big-items) / 2026-12-07 지식서랍 연결 색인(기존 위키·외부 참고자료 10건) 클릭 열람 & 핵심 간추림 보기 설계(논의 중, id 2026-12-07-plan-drawer-index-reader)
 - 루프 위치: 루프 «유튜브 영상 루프» · 앞: Y5 · 다음: Y2(7일 결과·기준선을 다음 편 기획에 반영), Y3(통한 화면 원리(디자인 서랍)를 다음 편 시트 화면 줄에 반영)
 - 매일 새벽 루프가 하는 이 단계 일: 유튜브 성과 동기화 · 7일 판정(sync)🟢, 비교 시트에 결과 기록(sheetOutcomes)🟢, 형식별 기준선 계산(baselines)🟢, 성과 2축 되먹임(outcomeFeedback)🟢, 성적 장부(넣은 재료·7일 결과·판정)(episodeLedger)🟢
 
@@ -624,6 +634,8 @@
   - [🟢 가동] ⑤ [3] 블로그 역할 분리 + 3단 거름망 · 글쓰기 방화벽 (12/24)
 - 반영된 결정 — 논의 «키워드 조사 → 잡음 제거 → 유튜브·블로그 전체 연결» (2026-12-02, id 2026-12-02-keyword-pool-expansion):
   - [🟢 가동] ③ 블로그 상위 글 빈틈 벤치마킹 + 글쓰기 전 0.1초 방화벽 — 가전 블로그 글쓰기 전 0.1초 방화벽 실호출 가동 중 · 12/24 점검 후 빈틈 벤치마킹 본격화 · 반영 위치: ✅ scripts/blog/check-post.mjs, scripts/blog/tech-run.mjs
+- 반영된 결정 — 논의 «지식서랍 카드 삭제·숨김·성적 연동 및 카드 이미지·원본 링크·캡처 프레임 미리보기 설계» (2026-12-07, id 2026-12-07-plan-drawer-delete-hide):
+  - [🟢 가동] ② 쓰인 카드 숨김 분리 & 성적 추적·복구 알림 (15~25분) — 대표님 숨김 분리(setDrawerItemHidden)·성적 좋음 자동 숨김 해제(재숨김 방지)·성적 저조 삭제 잠금 해제 · 반영 위치: ✅ scripts/design-drawer.mjs, scripts/youtube-analytics-server.mjs · 검사 코드 ✅ scripts/tests/design-drawer.test.mjs · 단계 본문 ✅ Y6 · 실전 확인 ✅
 - 그 밖의 관련 논의: 2026-12-05 네이버 자동완성: 검색어와 상관없는 결과는 저장하지 않게 (메모 bug-20261205-5)(논의 중, id 2026-12-05-plan-naver-autocomplete-guard) / 2026-12-05 멈춘 기능 3개 되살리는 법: 기획 방화벽 · 국내 트렌드 · 블로그 상위 글 수집 (메모 feature-20261205-2)(논의 중, id 2026-12-05-plan-revive-stopped-three) / 2026-12-05 대화 결정: 조사탭 데이터 토큰 아끼기(있던 영상은 숫자만, 제미나이·클로드 번갈아, 둘 다 막히면 분석 대기) · 매일 수집 갈래별 판정 · 네이버 자동완성 첫 대화 때 자동(반영됨, id 2026-12-05-hub-routing-and-y1-branches) / 2026-12-04 성과 2축 자동 되먹임 · 경쟁 허브 3중 방어 · 옛 창고·도구 일괄 단일화 (4차 정비)(반영됨, id 2026-12-04-outcome-feedback-and-full-unification) / 2026-12-02 4개 채널 키워드·경쟁 분석 연결하기(반영됨, id 2026-12-02-keyword-competitor-synergy) / 2026-12-06 대화 결정: 커뮤니티 자동 예약에 AI 티 바닥선 검사를 코드로 붙이고, 블로그 글말 진단은 선택으로 낮춘다(반영됨, id 2026-12-06-chat-community-slop-blog-korean-optional)
 - 루프 위치: 루프 «가전 블로그 무인 루프» · 앞: B1 · 다음: B2-검수
 
@@ -681,6 +693,8 @@
   - [🟢 가동] ② 신선도 3단 주기 + 새 키워드 자동 연결·블로그/커뮤니티 보강 — 기둥 1 3채널 자동 연결·블로그 90일·커뮤니티 주 1회 점검 반영 완료 · 반영 위치: ✅ scripts/pillar1-keywords.mjs, scripts/blog/blog-status.mjs, scripts/loop-health.mjs
 - 반영된 결정 — 논의 «4개 채널 키워드·경쟁 분석 연결하기» (2026-12-02, id 2026-12-02-keyword-competitor-synergy):
   - [🟢 가동] 영어 블로그 4단계 흐름 연결 — 영어 블로그 4단계·구글 서치 콘솔 수집 도구 연결 완료 · 반영 위치: ✅ scripts/daily-loop.mjs, scripts/post-publish-pipeline.mjs
+- 반영된 결정 — 논의 «지식서랍 카드 삭제·숨김·성적 연동 및 카드 이미지·원본 링크·캡처 프레임 미리보기 설계» (2026-12-07, id 2026-12-07-plan-drawer-delete-hide):
+  - [🟢 가동] ② 쓰인 카드 숨김 분리 & 성적 추적·복구 알림 (15~25분) — 대표님 숨김 분리(setDrawerItemHidden)·성적 좋음 자동 숨김 해제(재숨김 방지)·성적 저조 삭제 잠금 해제 · 반영 위치: ✅ scripts/design-drawer.mjs, scripts/youtube-analytics-server.mjs · 검사 코드 ✅ scripts/tests/design-drawer.test.mjs · 단계 본문 ✅ Y6 · 실전 확인 ✅
 - 그 밖의 관련 논의: 2026-12-02 전체 데이터 수집 · 거름망 · 4채널 연결 통합 정비(반영됨, id 2026-12-02-data-filter-overhaul) / 2026-12-02 키워드 조사 → 잡음 제거 → 유튜브·블로그 전체 연결(반영됨, id 2026-12-02-keyword-pool-expansion) / 2026-12-06 대화 결정: 커뮤니티 자동 예약에 AI 티 바닥선 검사를 코드로 붙이고, 블로그 글말 진단은 선택으로 낮춘다(반영됨, id 2026-12-06-chat-community-slop-blog-korean-optional)
 - 루프 위치: 루프 «가전 블로그 무인 루프» · 앞: B3 · 다음: B4-검수, B1(색인·쿠팡 실적을 주제 고르기에 반영)
 
@@ -752,6 +766,8 @@
   - [🟢 가동] ⑤ [3] 블로그 역할 분리 + 3단 거름망 · 글쓰기 방화벽 (12/24)
 - 반영된 결정 — 논의 «키워드 조사 → 잡음 제거 → 유튜브·블로그 전체 연결» (2026-12-02, id 2026-12-02-keyword-pool-expansion):
   - [🟢 가동] ③ 블로그 상위 글 빈틈 벤치마킹 + 글쓰기 전 0.1초 방화벽 — 가전 블로그 글쓰기 전 0.1초 방화벽 실호출 가동 중 · 12/24 점검 후 빈틈 벤치마킹 본격화 · 반영 위치: ✅ scripts/blog/check-post.mjs, scripts/blog/tech-run.mjs
+- 반영된 결정 — 논의 «지식서랍 카드 삭제·숨김·성적 연동 및 카드 이미지·원본 링크·캡처 프레임 미리보기 설계» (2026-12-07, id 2026-12-07-plan-drawer-delete-hide):
+  - [🟢 가동] ② 쓰인 카드 숨김 분리 & 성적 추적·복구 알림 (15~25분) — 대표님 숨김 분리(setDrawerItemHidden)·성적 좋음 자동 숨김 해제(재숨김 방지)·성적 저조 삭제 잠금 해제 · 반영 위치: ✅ scripts/design-drawer.mjs, scripts/youtube-analytics-server.mjs · 검사 코드 ✅ scripts/tests/design-drawer.test.mjs · 단계 본문 ✅ Y6 · 실전 확인 ✅
 - 그 밖의 관련 논의: 2026-12-05 네이버 자동완성: 검색어와 상관없는 결과는 저장하지 않게 (메모 bug-20261205-5)(논의 중, id 2026-12-05-plan-naver-autocomplete-guard) / 2026-12-05 대화 결정: 조사탭 데이터 토큰 아끼기(있던 영상은 숫자만, 제미나이·클로드 번갈아, 둘 다 막히면 분석 대기) · 매일 수집 갈래별 판정 · 네이버 자동완성 첫 대화 때 자동(반영됨, id 2026-12-05-hub-routing-and-y1-branches) / 2026-12-04 성과 2축 자동 되먹임 · 경쟁 허브 3중 방어 · 옛 창고·도구 일괄 단일화 (4차 정비)(반영됨, id 2026-12-04-outcome-feedback-and-full-unification) / 2026-12-03 아침 브리핑 알림판 · 4채널 배관 · 새 키워드·경쟁 허브 탭 교체 (3차 정비)(반영됨, id 2026-12-03-workflow-hub-tab-and-4ch-plumbing) / 2026-12-02 4개 채널 키워드·경쟁 분석 연결하기(반영됨, id 2026-12-02-keyword-competitor-synergy) / 2026-12-06 대화 결정: 커뮤니티 자동 예약에 AI 티 바닥선 검사를 코드로 붙이고, 블로그 글말 진단은 선택으로 낮춘다(반영됨, id 2026-12-06-chat-community-slop-blog-korean-optional)
 - 루프 위치: 루프 «영어 블로그 루프» · 앞: E1 · 다음: E2-검수
 
@@ -792,6 +808,8 @@
   - [🟡 예정] ④ 검수·7일 수확/휴식 되먹임 + 영어 블로그 검색 성과 유튜브 역제안 — 12/07~12/14 정산·색인 축적 후 자동 되먹임 연결 예정
 - 반영된 결정 — 논의 «4개 채널 키워드·경쟁 분석 연결하기» (2026-12-02, id 2026-12-02-keyword-competitor-synergy):
   - [🟢 가동] 영어 블로그 4단계 흐름 연결 — 영어 블로그 4단계·구글 서치 콘솔 수집 도구 연결 완료 · 반영 위치: ✅ scripts/daily-loop.mjs, scripts/post-publish-pipeline.mjs
+- 반영된 결정 — 논의 «지식서랍 카드 삭제·숨김·성적 연동 및 카드 이미지·원본 링크·캡처 프레임 미리보기 설계» (2026-12-07, id 2026-12-07-plan-drawer-delete-hide):
+  - [🟢 가동] ② 쓰인 카드 숨김 분리 & 성적 추적·복구 알림 (15~25분) — 대표님 숨김 분리(setDrawerItemHidden)·성적 좋음 자동 숨김 해제(재숨김 방지)·성적 저조 삭제 잠금 해제 · 반영 위치: ✅ scripts/design-drawer.mjs, scripts/youtube-analytics-server.mjs · 검사 코드 ✅ scripts/tests/design-drawer.test.mjs · 단계 본문 ✅ Y6 · 실전 확인 ✅
 - 그 밖의 관련 논의: 2026-12-03 아침 브리핑 알림판 · 4채널 배관 · 새 키워드·경쟁 허브 탭 교체 (3차 정비)(반영됨, id 2026-12-03-workflow-hub-tab-and-4ch-plumbing) / 2026-12-06 대화 결정: 커뮤니티 자동 예약에 AI 티 바닥선 검사를 코드로 붙이고, 블로그 글말 진단은 선택으로 낮춘다(반영됨, id 2026-12-06-chat-community-slop-blog-korean-optional)
 - 루프 위치: 루프 «영어 블로그 루프» · 앞: E2-검수 · 다음: E1(구글 실측을 다음 소재 고르기에 반영), Y5(복습 글 주소 → 새 롱폼 설명란)
 - 매일 새벽 루프가 하는 이 단계 일: 영어 블로그 구글 실측(englishSearchConsole)🟢
@@ -876,7 +894,7 @@
 - 스킬: 위키 정리(wiki-maintenance)(`.agents/skills/wiki-maintenance/SKILL.md`)
 - 정책·규칙: 공통 운영 지도 (190줄 상한)(`AGENTS.md`), 지식 전체 목차(`knowledge/index.md`)
 - 지키는 안전선: ④ 성과 숫자 진실성 ✅ · ⑤ 공개 뒤 예측 고정 ✅ · ⑧ 비밀·참고자료·큰 파일·위험 명령 차단 ✅ (맨 위 "지키는 것" 참고)
-- 최근 한 일(48시간 62건): 12/07 22:24 DESKTOP-UA9AKL2 저장: feat(design-drawer): 지식서랍 묶음 5(5-1~5-3) 7일 누적 판정·학습 메모·조합 시너지·블로그 30일 분리 검증 및 전체 완료 동기화 / 12/07 22:15 DESKTOP-UA9AKL2 저장: docs(workflow-map): 지식서랍 묶음 1~4 완료 상태 본 지도·논의 마인드맵·반영 목록 동기화
+- 최근 한 일(48시간 63건): 12/07 23:20 DESKTOP-UA9AKL2 저장: feat(design-drawer): 카드 삭제·숨김·자동 삭제 잠금·성적 연동 및 이미지·원본 링크·캡처 프레임 미리보기 / 12/07 22:24 DESKTOP-UA9AKL2 저장: feat(design-drawer): 지식서랍 묶음 5(5-1~5-3) 7일 누적 판정·학습 메모·조합 시너지·블로그 30일 분리 검증 및 전체 완료 동기화
 - 지난 수리(수리 중): 12/07 논의 과정 '어떻게 바꾸자는 건가요?' 줄에 코멘트 달기 시 같은 글('시작해')이 3초 간격으로 2번 중복 등록됨 → 클라이언트 saveCommentApi에 저장 중 잠금(disabled)이 없고 서버 applyDiscussionComment에도 단시간 동일 글 중복 차단(15초)이 없었음 (같은 원인인지 먼저 확인)
 - 점검 항목: 공통 규칙 문서 190줄·22KB·실수 정원 10개 상한(AGENTS.md) / 스킬 260줄 이하·두 AI 사본 일치(.agents/.claude) / 지식 문서 깨진 링크·목차에서 빠진 핵심 문서 0건(knowledge) / 저장 안전선(비밀·참고자료·10MB+·미디어·위험 git 명령·가짜 성과 숫자·과장 완료 표현 차단) / 결정 반영(wiredIn)·결정적 검사(check)·단계 본문(stageBody)·원본↔대장 동기화 잠금(charter.json) / 옛 도구 30개 재발 차단 및 지도 최신 생성(npm run workflow-map)·수리 근거 기록(repairs.json) / 버그 수정 3종 기록(수리 근거 repairs.json + 메모함 버그 work-memos.json + 관련 진행 중 논의 코멘트 discussions.json) 및 화면 변경 시 서버 재시작·브라우저 직접 확인 / 14일 주기 위키 정리 도래 확인 / 큰 구조 변경 전 논의 과정(discussions.json) 먼저 올리고 합의 후 반영 / 반영됨(applied) 논의의 전체 지도 자동 전파 누락 여부 점검
 - 반영된 결정 — 논의 «💬 대화 결정 · 대화 결정: 버그 수정 3종 기록과 작업·기록 규칙 6개를 마인드맵 대장·화면·저장 전 자동 검사에 연결» (2026-12-07, id 2026-12-07-chat-work-rules-in-mindmap):
@@ -985,7 +1003,7 @@
   - [🟢 가동] ✅ 자동 인수인계 PC별 파일 분리 — 자동 인수인계 기록을 PC별 파일(knowledge/handoff/auto/<PC>.md)로 분리 · 반영 위치: ✅ scripts/handoff-auto.mjs · 검사 코드 ✅ scripts/tests/handoff-auto.test.mjs · 단계 본문 ✅ S_REVIEW · 실전 확인 ✅
 - 반영된 결정 — 논의 «💬 대화 결정 · 대화 결정: PC 동기화에 공식 폐기 명부(deleted-paths.json)를 도입해 폐기한 파일이 다른 PC에서 되살아나지 않게 막는다» (2026-12-07, id 2026-12-07-chat-pc-sync-purge-ledger):
   - [🟢 가동] ✅ PC 동기화 공식 폐기 명부 — 공식 폐기 명부(deleted-paths.json)로 폐기 파일 양쪽 영구 삭제 및 재업로드 차단 · 반영 위치: ✅ scripts/pc-sync.mjs, package.json · 검사 코드 ✅ scripts/tests/pc-sync.test.mjs · 단계 본문 ✅ S_REVIEW · 실전 확인 ✅
-- 그 밖의 관련 논의: 2026-12-06 지식서랍 통합 설계: 대표님 수시 입력(영상·이미지·블로그·글) → 원리 융합·시점 그림 → 단계별 자동 꺼내기·사후 진화(반영됨, id 2026-12-06-plan-knowledge-drawer) / 2026-12-06 대화 결정: 슬로건 "명작의 맛 흡수" 연결 고리 한 줄을 대장에 적고 지도가 Y2·Y3·Y4에 자동 표시(반영됨, id 2026-12-06-chat-slogan-stage-links) / 2026-12-05 고정 댓글: "올림"과 "고정함"을 나눠 적고, 고정까지 자동으로 하고 눈으로 확인한 것만 완료로 (메모 bug-20261205-3)(반영됨, id 2026-12-05-plan-pinned-comment-truth) / 2026-12-05 대화 결정: 조사탭 데이터 토큰 아끼기(있던 영상은 숫자만, 제미나이·클로드 번갈아, 둘 다 막히면 분석 대기) · 매일 수집 갈래별 판정 · 네이버 자동완성 첫 대화 때 자동(반영됨, id 2026-12-05-hub-routing-and-y1-branches) / 2026-12-06 대화 결정: 경쟁 영상 분석은 한꺼번에 말고 조금씩 — 가져오기는 줄만 세우고, 서버가 켜져 있는 동안 20분마다 3편, 막히면 그 자리에서 멈추고 3시간 쉼(반영됨, id 2026-12-06-chat-hub-drip) / 2026-12-06 PC 사이 작업 맥락 잇기: 다른 PC가 한 일·남긴 글·PC마다 할 일을 다음 대화가 저절로 이어받게(논의 중, id 2026-12-06-plan-pc-context-relay) / 2026-12-07 대화 결정: 경쟁 영상 자막 분석을 45~90분 랜덤·1회 1편·하루 6편으로 낮추고 대기열을 핵심 12편으로 압축한다(반영됨, id 2026-12-07-chat-hub-drip-throttle-and-trim) / 2026-12-07 AI 슬로건·정책·규칙 위반 방지 방어막 및 자동 검사 빈틈 보강(논의 중, id 2026-12-07-plan-ai-rule-guardrails) / 2026-12-07 지식서랍 카드 삭제·숨김·성적 연동 및 카드 이미지·원본 링크·캡처 프레임 미리보기 설계(논의 중, id 2026-12-07-plan-drawer-delete-hide)
+- 그 밖의 관련 논의: 2026-12-06 지식서랍 통합 설계: 대표님 수시 입력(영상·이미지·블로그·글) → 원리 융합·시점 그림 → 단계별 자동 꺼내기·사후 진화(반영됨, id 2026-12-06-plan-knowledge-drawer) / 2026-12-06 대화 결정: 슬로건 "명작의 맛 흡수" 연결 고리 한 줄을 대장에 적고 지도가 Y2·Y3·Y4에 자동 표시(반영됨, id 2026-12-06-chat-slogan-stage-links) / 2026-12-05 고정 댓글: "올림"과 "고정함"을 나눠 적고, 고정까지 자동으로 하고 눈으로 확인한 것만 완료로 (메모 bug-20261205-3)(반영됨, id 2026-12-05-plan-pinned-comment-truth) / 2026-12-05 대화 결정: 조사탭 데이터 토큰 아끼기(있던 영상은 숫자만, 제미나이·클로드 번갈아, 둘 다 막히면 분석 대기) · 매일 수집 갈래별 판정 · 네이버 자동완성 첫 대화 때 자동(반영됨, id 2026-12-05-hub-routing-and-y1-branches) / 2026-12-06 대화 결정: 경쟁 영상 분석은 한꺼번에 말고 조금씩 — 가져오기는 줄만 세우고, 서버가 켜져 있는 동안 20분마다 3편, 막히면 그 자리에서 멈추고 3시간 쉼(반영됨, id 2026-12-06-chat-hub-drip) / 2026-12-06 PC 사이 작업 맥락 잇기: 다른 PC가 한 일·남긴 글·PC마다 할 일을 다음 대화가 저절로 이어받게(논의 중, id 2026-12-06-plan-pc-context-relay) / 2026-12-07 대화 결정: 경쟁 영상 자막 분석을 45~90분 랜덤·1회 1편·하루 6편으로 낮추고 대기열을 핵심 12편으로 압축한다(반영됨, id 2026-12-07-chat-hub-drip-throttle-and-trim) / 2026-12-07 AI 슬로건·정책·규칙 위반 방지 방어막 및 자동 검사 빈틈 보강(논의 중, id 2026-12-07-plan-ai-rule-guardrails) / 2026-12-07 지식서랍 카드 삭제·숨김·성적 연동 및 카드 이미지·원본 링크·캡처 프레임 미리보기 설계(반영됨, id 2026-12-07-plan-drawer-delete-hide) / 2026-12-07 지식서랍 연결 색인(기존 위키·외부 참고자료 10건) 클릭 열람 & 핵심 간추림 보기 설계(논의 중, id 2026-12-07-plan-drawer-index-reader)
 - 루프 위치: 루프 «공통 안전선» · 다음: Y3-검수(저장·규칙·위키 보호), B2-검수(저장·규칙 보호), E2-검수(저장·규칙 보호)
 - 매일 새벽 루프가 하는 이 단계 일: 다른 PC가 고친 코드 먼저 받기(codePull)🟢, 저장 전 자동 검사 연결(gitHooks)🟢, 오래된 대용량 파일 드라이브 보관(coldArchive)🟢, 연결 지도 갱신(workflowMap)🟢, 대시보드 데이터 통로 검사(dashboard)🟢, 자동 시험(단위·화면)(tests)🟢, 데이터 저장·올리기(dataSync)🟢
 
@@ -1047,20 +1065,20 @@
 | 🟢 정상 | 선택 소재 등록(`data/youtube/idea-board-history.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 2일 전 | Y2 | 단계 Y2 / 코드 소재·단어 중복 검사(check-sameness.mjs), 다음 기획 입력 생성(next-episode-input.mjs), 대시보드 서버(포트 3001)(youtube-analytics-server.mjs) / 문서 playbooks/2026-11-25-listen-longform-design.md, playbooks/comparison-sheet-playbook.md 외 5 | 기획 입력(자동) — 같은 소재를 다시 고르지 않게 막는 목록. 다음 기획 입력 21절과 시트 반복 검사(`topicOverlapWarnings`)가 최근 15편 기출 영어 단어 중복을 비차단 경고로 알린다(2026-12-01 연결) |
 | 🟢 정상 | 피치 검증 기록(`data/youtube/pitch-log.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 7일 전 | Y2 | 단계 Y2 / 코드 다음 기획 입력 생성(next-episode-input.mjs), 피치 기록(pitch-log.mjs) / 문서 playbooks/2026-11-25-listen-longform-design.md, playbooks/comparison-sheet-playbook.md 외 2 | 기획 입력(자동) — 2026-11-23 신설. 비교 시트 작성 전 AI가 후보를 빠르게 검증해 채택·폐기한 이유(연결 고리·한 줄 요약·핵심 시각·시리즈 축)를 기록. 다음 기획 입력 17절로 되먹임 |
 | 🟢 정상 | 트렌드 양념(수동 1회 조사 · 12/03 매일 수집 중단)(`data/youtube/korean-trends.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 31시간 전 | - | 단계 Y2 / 코드 사례집 자동 수집(collect-packaging-cases.mjs), 국내 인기 급상승 조사(기획 시작 때 비었거나 14일 지나면 1회 · npm run korean-trends)(korean-trends.mjs), 루프·위생 화재경보기(loop-health.mjs), 다음 기획 입력 생성(next-episode-input.mjs) 외 1 / 문서 episode-planning/SKILL.md | 기획 입력(지시) — 국내·해외 한국 콘텐츠 화제를 최근 14일 누적으로 보관(관련 보도·조회수·확인 시각 포함). 임의 필터·창작 공식을 하드코딩하지 않고 원재료 그대로 제공하며, 매 기획마다 14절(스튜디오 조사)과 함께 살피고 시트 `trendR |
-| 🟢 정상 | 비교 시트 저장소(`data/youtube/transform-sheets`) | 첫 7일 수치가 생긴 영상이 있을 때 · 4일 전 | Y3, Y3_REVIEW, Y6, 매일 루프 비교 시트에 결과 기록(sheetOutcomes) | 단계 Y3_REVIEW, Y4, Y5_REVIEW / 코드 구글 드라이브 2단 냉장 보관(archive-cold-media.mjs), 소재·단어 중복 검사(check-sameness.mjs), 사례집 자동 수집(collect-packaging-cases.mjs), 저장 전 안전 검사(commit-guard.mjs) 외 10 / 문서 playbooks/comparison-sheet-playbook.md, blind-review/SKILL.md 외 2 | 기획 입력(자동) — 경쟁 소재를 쓰는 편은 대본 전에 이 시트를 만든다(좌우 비교, 항목마다 바꾼 이유, 다른 경쟁 영상에서 가져온 것·뺀 것을 이유·근거와 함께). 정산 끝난 컷 그림은 `scripts/archive-cold-media.mjs`로  |
+| 🟢 정상 | 비교 시트 저장소(`data/youtube/transform-sheets`) | 첫 7일 수치가 생긴 영상이 있을 때 · 4일 전 | Y3, Y3_REVIEW, Y6, 매일 루프 비교 시트에 결과 기록(sheetOutcomes) | 단계 Y3_REVIEW, Y4, Y5_REVIEW / 코드 구글 드라이브 2단 냉장 보관(archive-cold-media.mjs), 소재·단어 중복 검사(check-sameness.mjs), 사례집 자동 수집(collect-packaging-cases.mjs), 저장 전 안전 검사(commit-guard.mjs) 외 11 / 문서 playbooks/comparison-sheet-playbook.md, blind-review/SKILL.md 외 2 | 기획 입력(자동) — 경쟁 소재를 쓰는 편은 대본 전에 이 시트를 만든다(좌우 비교, 항목마다 바꾼 이유, 다른 경쟁 영상에서 가져온 것·뺀 것을 이유·근거와 함께). 정산 끝난 컷 그림은 `scripts/archive-cold-media.mjs`로  |
 | 🟢 정상 | 새 경쟁 허브 분석본(`data/youtube/competitor-hub-v2/items`) | 새 경쟁 영상이 들어올 때 · 5시간 전 | 매일 루프 기둥 2 경쟁 채널 수집(pillar2Hub) | 단계 Y3 / 코드 사례집 자동 수집(collect-packaging-cases.mjs), 매일 자동 루프(daily-loop.mjs), 경쟁 영상 분석 대기 목록(가져오기는 줄만 쌓음)(hub-pending.mjs), hub-report-view.mjs 외 4 / 문서 playbooks/comparison-sheet-playbook.md, references/01-topic-and-data.md 외 4 | - |
 | 🟢 정상 | 트렌드 섞기 재료(허브에서 뺀 예능 클립)(`data/youtube/competitor-hub-v2/trend-clips`) | 정해 두지 않음(일이 있을 때만 바뀜) · 27시간 전 | - | 단계 Y3 / 코드 기둥 2 경쟁 허브(자막 없음 시 5분 이하 기존 .whisper 음성인식·댓글 15+ 제목·댓글 저장)(pillar2-competitor-hub.mjs) | 기획 입력(자동) — 2026-12-06 대표님: 예능도 채널 성격과 맞으면 쓸 수 있다 → 배수 비교에서는 빼고 트렌드 섞기 재료로 |
 | 🟢 정상 | 대표님 고친 말 짝(`data/youtube/narration-fix-pairs.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 6일 전 | - | 단계 Y3, Y3_REVIEW / 코드 짚은 티·고침 짝 검사(narration-tells.mjs), 다음 기획 입력 생성(next-episode-input.mjs) / 문서 references/03-script-and-narration.md | 자동 결정 — 대표님이 고친 말 짝(`고치기 전 → 고친 뒤`)을 누적해 다음 편 비교 시트 대본 칸 분홍 형광펜·AI 확인·전체 검수 프롬프트와 기획 출발 문서에 자동 반영한다. |
 | 🟢 정상 | 대표님 발음 과외방(`data/youtube/creator-study`) | 정해 두지 않음(일이 있을 때만 바뀜) · 7일 전 | - | 단계 Y3 / 코드 creator-study-view.mjs, creator-study.mjs, 다음 기획 입력 생성(next-episode-input.mjs), 비교 시트 승인 화면·지식서랍 5초 확인 표시(outlier-report-view.mjs) 외 1 / 문서 playbooks/comparison-sheet-playbook.md, blind-review/SKILL.md | 기획 입력(자동) — 기존 제작·승인 흐름과 완전 분리된 대표님 개인 발음 학습 기록(시청자 순서 대본 수정·질문·핵심 단어 입모양 과외·시청자 질문 10가지). |
 | 🟢 정상 | 검색 피드 비교 캐시(`data/youtube/thumb-feed-cache.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 22시간 전 | - | 단계 Y3 / 코드 대시보드 서버(포트 3001)(youtube-analytics-server.mjs) | 기획 입력(지시) — 실제 검색 결과 캐시. 썸네일 정할 때 사람이 눈으로 본다. 그대로 둔다 |
-| 🟢 정상 | 고정 댓글 게시 기록(`data/youtube/after-publish-done.json`) | 새 영상이 공개될 때 · 27시간 전 | Y5, 매일 루프 공개 뒤 자동 정리 · 재생목록·고정 댓글·커뮤니티 게시·후보 등록(postPublish) | 단계 Y5 / 코드 성장 점검(npm run growth-check)(growth-check.mjs), 성장 규칙·시작 안내 문구(growth-rules.mjs), 고정 댓글 실제 고정 확인·누르기(새벽 루프 1편씩 · npm run pin-comment)(pin-comment.mjs), 대시보드 서버(포트 3001)(youtube-analytics-server.mjs) / 문서 briefing/01-implementation-spec.md | 운영 — 고정 댓글 등 공개 후 할 일 중복 방지 |
+| 🟢 정상 | 고정 댓글 게시 기록(`data/youtube/after-publish-done.json`) | 새 영상이 공개될 때 · 28시간 전 | Y5, 매일 루프 공개 뒤 자동 정리 · 재생목록·고정 댓글·커뮤니티 게시·후보 등록(postPublish) | 단계 Y5 / 코드 성장 점검(npm run growth-check)(growth-check.mjs), 성장 규칙·시작 안내 문구(growth-rules.mjs), 고정 댓글 실제 고정 확인·누르기(새벽 루프 1편씩 · npm run pin-comment)(pin-comment.mjs), 대시보드 서버(포트 3001)(youtube-analytics-server.mjs) / 문서 briefing/01-implementation-spec.md | 운영 — 고정 댓글 등 공개 후 할 일 중복 방지 |
 | 🟢 정상 | 공개 간격 규칙(`data/youtube/publish-rules.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 31일 전 | - | 단계 Y5 / 코드 성장 점검(npm run growth-check)(growth-check.mjs), 대시보드 서버(포트 3001)(youtube-analytics-server.mjs) / 문서 references/00-unblock-and-weekly.md | 운영 — 공개 간격 점검에 쓰임 |
-| 🟢 정상 | 성적 장부(영상 한 편 = 한 줄: 재료·7일 결과·판정)(`data/youtube/episode-ledger.json`) | 공개 영상이나 결과·판정이 바뀔 때 · 22시간 전 | Y6, 매일 루프 성적 장부(넣은 재료·7일 결과·판정)(episodeLedger) | 코드 다음 기획 입력 생성(next-episode-input.mjs) / 문서 playbooks/comparison-sheet-playbook.md | 기획 입력(자동) — 성적 장부(2026-12-06): 공개한 영상 한 편 = 한 줄로 넣은 재료(비교 시트 8줄·시험 변수·기획 근거·디자인 서랍 참조)·7일 결과·판정 두 가지·이유(REVIEW 판정 절). 12/07~12/14 정산 기간에는 기획 |
+| 🟢 정상 | 성적 장부(영상 한 편 = 한 줄: 재료·7일 결과·판정)(`data/youtube/episode-ledger.json`) | 공개 영상이나 결과·판정이 바뀔 때 · 22시간 전 | Y6, 매일 루프 성적 장부(넣은 재료·7일 결과·판정)(episodeLedger) | 코드 🙋 지식서랍 4종 입력·대기열(3편씩)·원리 분석·지정 시점 원본 캡처·자동 선별(npm run drawer -- batch/analyze/capture/select)(design-drawer.mjs), 다음 기획 입력 생성(next-episode-input.mjs) / 문서 playbooks/comparison-sheet-playbook.md | 기획 입력(자동) — 성적 장부(2026-12-06): 공개한 영상 한 편 = 한 줄로 넣은 재료(비교 시트 8줄·시험 변수·기획 근거·디자인 서랍 참조)·7일 결과·판정 두 가지·이유(REVIEW 판정 절). 12/07~12/14 정산 기간에는 기획 |
 | 🟢 정상 | 공개 첫 7일 조회수(`data/youtube/views-7d.json`) | 공개 7일이 지난 영상이 있을 때 · 22시간 전 | 매일 루프 유튜브 성과 동기화 · 7일 판정(sync) | 단계 Y6 / 코드 형식별 기준선 계산(baseline.mjs), 성적 장부 만들기(episode-ledger.mjs), 다음 기획 입력 생성(next-episode-input.mjs), 7일 성적 판정(planning-outcome.mjs) 외 2 | 자동 결정 — 공개 첫 7일 조회수 판정. 충분히 쓰임 |
 | 🟢 정상 | 발행 대기열(`data/blog/tech-queue.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 3일 전 | B1 | 단계 B2 / 코드 브리핑 상태 요약(blog-status.mjs), 멈춤 상태 저장(blog-store.mjs), 네이버 월 검색량 실측(keyword-volume.mjs) / 문서 playbooks/blog-operations.md | - |
 | 🟢 정상 | 옛 서치 콘솔 검색어(`data/blog/sources`) | 정해 두지 않음(일이 있을 때만 바뀜) · 12일 전 | - | 단계 B1 / 코드 금지어·링크·AI 티·출처 검사(check-post.mjs), 옛 검색어 금융·개발 잡음 자동 차단(old-sc-queries.mjs), 블로거 발행(Blogger API)(publish-post.mjs), 독자 눈 검수(reader-review.mjs) 외 6 / 문서 playbooks/blog-operations.md | - |
 | 🟢 정상 | 구글 색인·노출 실측(`data/blog/search-console.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 21시간 전 | B4 | 단계 B1 / 코드 브리핑 상태 요약(blog-status.mjs), 구글 서치 콘솔 수집 (가전·영어)(search-console.mjs) / 문서 playbooks/blog-operations.md | - |
-| 🟢 정상 | 기존 발행 글 목록(`data/blog/tech-posts.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 3일 전 | B3 | 단계 B1, B2, B2_REVIEW, B4 / 코드 구글 드라이브 2단 냉장 보관(archive-cold-media.mjs), 브리핑 상태 요약(blog-status.mjs), 멈춤 상태 저장(blog-store.mjs), 구글 서치 콘솔 수집 (가전·영어)(search-console.mjs) / 문서 playbooks/blog-operations.md | - |
+| 🟢 정상 | 기존 발행 글 목록(`data/blog/tech-posts.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 3일 전 | B3 | 단계 B1, B2, B2_REVIEW, B4 / 코드 구글 드라이브 2단 냉장 보관(archive-cold-media.mjs), 브리핑 상태 요약(blog-status.mjs), 멈춤 상태 저장(blog-store.mjs), 구글 서치 콘솔 수집 (가전·영어)(search-console.mjs) 외 1 / 문서 playbooks/blog-operations.md | - |
 | 🟢 정상 | 블로그 초안 보관(`data/blog/drafts`) | 정해 두지 않음(일이 있을 때만 바뀜) · 21시간 전 | B2 | 단계 B2_REVIEW / 코드 구글 드라이브 2단 냉장 보관(archive-cold-media.mjs), 무인 발행 실행기(tech-run.mjs), 초안 작성(write-tech-post.mjs) | - |
 | 🟢 정상 | 3연속 실패 시 멈춤 기록(`data/blog/tech-paused.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 3일 전 | B2_REVIEW, B4_REVIEW | 단계 B3 / 코드 멈춤 해제 대표님 명시 승인 도장(npm run blog-resume)(blog-resume.mjs), 브리핑 상태 요약(blog-status.mjs), 멈춤 상태 저장(blog-store.mjs) / 문서 playbooks/blog-operations.md | - |
 | 🟢 정상 | 실행 결과 이력(`data/blog/tech-runs.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 10시간 전 | B3 | 단계 B4_REVIEW / 코드 브리핑 상태 요약(blog-status.mjs), 멈춤 상태 저장(blog-store.mjs) | - |
@@ -1068,7 +1086,7 @@
 | 🟢 정상 | 쿠팡 실적 (비공개 드라이브)(`output/blog/private/coupang-reports.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 21시간 전 | B4 | 단계 B4_REVIEW / 코드 브리핑 상태 요약(blog-status.mjs), 쿠팡 실적 수집(coupang-reports.mjs) / 문서 playbooks/blog-operations.md | - |
 | 🟢 정상 | 서치 콘솔·애드센스·쿠팡 점검표(`data/blog/signal-checks.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 3일 전 | - | 단계 B4_REVIEW / 코드 브리핑 상태 요약(blog-status.mjs) / 문서 playbooks/blog-operations.md | - |
 | 🟢 정상 | 영어 블로그 초안 보관(`data/blog/english-drafts`) | 정해 두지 않음(일이 있을 때만 바뀜) · 6일 전 | E1, E2 | 단계 E2, E2_REVIEW, E3 / 코드 구글 드라이브 2단 냉장 보관(archive-cold-media.mjs) | - |
-| 🟢 정상 | 영어 블로그 글 목록·자동 후보(`data/blog/english-posts.json`) | 공개 30일 안 롱폼이 새로 생길 때(복습 글 후보) · 4일 전 | E3, 매일 루프 공개 뒤 자동 정리 · 재생목록·고정 댓글·커뮤니티 게시·후보 등록(postPublish) | 단계 E1, E2 / 코드 구글 드라이브 2단 냉장 보관(archive-cold-media.mjs), 구글 서치 콘솔 수집 (가전·영어)(search-console.mjs), 루프·위생 화재경보기(loop-health.mjs) | - |
+| 🟢 정상 | 영어 블로그 글 목록·자동 후보(`data/blog/english-posts.json`) | 공개 30일 안 롱폼이 새로 생길 때(복습 글 후보) · 4일 전 | E3, 매일 루프 공개 뒤 자동 정리 · 재생목록·고정 댓글·커뮤니티 게시·후보 등록(postPublish) | 단계 E1, E2 / 코드 구글 드라이브 2단 냉장 보관(archive-cold-media.mjs), 구글 서치 콘솔 수집 (가전·영어)(search-console.mjs), 🙋 지식서랍 4종 입력·대기열(3편씩)·원리 분석·지정 시점 원본 캡처·자동 선별(npm run drawer -- batch/analyze/capture/select)(design-drawer.mjs), 루프·위생 화재경보기(loop-health.mjs) | - |
 | 🟢 정상 | 커뮤니티 독립 보관함(`data/youtube/community-posts.json`) | 후보·게시가 생길 때 · 3일 전 | C1, C1_REVIEW, C2, 매일 루프 공개 뒤 자동 정리 · 재생목록·고정 댓글·커뮤니티 게시·후보 등록(postPublish) | 단계 C1_REVIEW, C2 / 코드 루프·위생 화재경보기(loop-health.mjs), 다음 기획 입력 생성(next-episode-input.mjs) / 문서 publish-wrapup/SKILL.md | 자동 결정 — 2026-11-24 신설. 영상 업로드 폴더와 분리된 주 2~3회 퀴즈·이미지 투표·텍스트 설문·이미지 게시물 보관함(`approved: true` 승인 건만 자동 게시) |
 | 🟢 정상 | 전체 연결 지도 허브(`knowledge/workflow-map/README.md`) | 매일 · 방금 | S_REVIEW, 매일 루프 연결 지도 갱신(workflowMap) | 코드 지도 출력 파일 목록(workflow-map-outputs.mjs) / 문서 knowledge/index.md | - |
 | 🟢 정상 | 마지막 위키 정리일(`knowledge/wiki-maintenance-state.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 10일 전 | - | 단계 S_REVIEW / 코드 저장 전 안전 검사(commit-guard.mjs), 지식·스킬 거버넌스 검사(lint-knowledge.mjs) / 문서 wiki-maintenance/SKILL.md | - |

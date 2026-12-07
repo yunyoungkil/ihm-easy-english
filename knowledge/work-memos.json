@@ -2313,6 +2313,20 @@
       "ai": "Gemini 4 Neon",
       "pauseMin": 0,
       "note": ""
+    },
+    {
+      "id": "time-20261208-1",
+      "task": "지식서랍 구간 정확 캡처 + 강의 2층 최소 구현",
+      "estimateMin": [
+        25,
+        45
+      ],
+      "startedAt": "2026-12-08T00:44:44+09:00",
+      "endedAt": null,
+      "actualMin": null,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5"
     }
   ],
   "ideaComments": {

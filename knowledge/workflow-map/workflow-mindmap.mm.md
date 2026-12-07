@@ -5,7 +5,7 @@ markmap:
 ---
 
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
-# 전체 운영 연결 지도 (2026-12-07 22:47 KST)
+# 전체 운영 연결 지도 (2026-12-07 23:08 KST)
 
 ## 🔁 유튜브 영상 루프 (Y1 → Y2 → Y3 → Y3-검수 → Y4 → Y4-검수 → Y5-검수 → Y5 → Y6)
 ### 🧭 시작: 새 편 기획을 시작할 때 · 재료는 매일 새벽 1시 자동 수집
@@ -1090,4 +1090,4 @@ markmap:
 - **PC 사이 작업 맥락 잇기: 다른 PC가 한 일·남긴 글·PC마다 할 일을 다음 대화가 저절로 이어받게** (2026-12-06) — `knowledge/workflow-map/discussions.json`
 - **AI 슬로건·정책·규칙 위반 방지 방어막 및 자동 검사 빈틈 보강** (2026-12-07) — `knowledge/workflow-map/discussions.json`
 - **안전선 ④(길이 표기)·⑬(쇼츠 훅·정보 띠) 일부만 막음 빈틈 코드 승격** (2026-12-07) — `knowledge/workflow-map/discussions.json`
-- **지식서랍 카드 삭제 · 숨김 분리 및 숨긴 카드 성적 추적·복구 알림 설계** (2026-12-07) — `knowledge/workflow-map/discussions.json`
+- **지식서랍 카드 삭제·숨김·성적 연동 및 카드 이미지·원본 링크·캡처 프레임 미리보기 설계** (2026-12-07) — `knowledge/workflow-map/discussions.json`

@@ -5,7 +5,7 @@ markmap:
 ---
 
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
-# 전체 운영 연결 지도 (2026-12-07 23:27 KST)
+# 전체 운영 연결 지도 (2026-12-07 23:45 KST)
 
 ## 🔁 유튜브 영상 루프 (Y1 → Y2 → Y3 → Y3-검수 → Y4 → Y4-검수 → Y5-검수 → Y5 → Y6)
 ### 🧭 시작: 새 편 기획을 시작할 때 · 재료는 매일 새벽 1시 자동 수집
@@ -1092,7 +1092,7 @@ markmap:
   - 블로그 미참조 데이터: 없음
 - 장기 미참조 스크립트 (0건)
 
-## 💬 진행 중인 논의 과정 (7건)
+## 💬 진행 중인 논의 과정 (8건)
 - **우리 영상 성적 장부: 판정을 하나로 합치고, 모든 영상에 "무엇을 넣었는지"와 결과를 나란히 남긴다 (메모 bug-20261205-7)** (2026-12-05) — `knowledge/workflow-map/discussions.json`
 - **네이버 자동완성: 검색어와 상관없는 결과는 저장하지 않게 (메모 bug-20261205-5)** (2026-12-05) — `knowledge/workflow-map/discussions.json`
 - **멈춘 기능 3개 되살리는 법: 기획 방화벽 · 국내 트렌드 · 블로그 상위 글 수집 (메모 feature-20261205-2)** (2026-12-05) — `knowledge/workflow-map/discussions.json`
@@ -1100,3 +1100,4 @@ markmap:
 - **AI 슬로건·정책·규칙 위반 방지 방어막 및 자동 검사 빈틈 보강** (2026-12-07) — `knowledge/workflow-map/discussions.json`
 - **안전선 ④(길이 표기)·⑬(쇼츠 훅·정보 띠) 일부만 막음 빈틈 코드 승격** (2026-12-07) — `knowledge/workflow-map/discussions.json`
 - **지식서랍 연결 색인(기존 위키·외부 참고자료 10건) 클릭 열람 & 핵심 간추림 보기 설계** (2026-12-07) — `knowledge/workflow-map/discussions.json`
+- **지식서랍 강의 전체 인사이트 누락 방지(2층 구조) & 지정 구간(시작~끝 초) 정확 캡처 설계** (2026-12-07) — `knowledge/workflow-map/discussions.json`

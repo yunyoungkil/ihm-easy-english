@@ -1,98 +1,6 @@
 {
   "items": [
     {
-      "id": "dd-20261207-1",
-      "inputKind": "video",
-      "source": "https://www.youtube.com/watch?v=w4DqFZN8uhw&t=25s",
-      "title": "구독자 1000명 전엔 '5가지'만 반복하세요. 다른 거 다 필요 없습니다.",
-      "intentTags": [
-        "강의·노하우"
-      ],
-      "intent": "강의·노하우",
-      "categories": [
-        "강의·노하우"
-      ],
-      "status": "ready",
-      "mediaDir": "public/reference/design-drawer/dd-20261207-1",
-      "scenes": [],
-      "picks": [],
-      "createdAt": "2026-12-07T10:21:31.036Z",
-      "targetStages": [
-        "Y2",
-        "Y3"
-      ],
-      "analysis": {
-        "principles": [
-          "타겟을 둥글게 넓히지 않고 한 사람(연령·상황)으로 좁혀야 바깥 추천으로 퍼진다",
-          "썸네일·제목에서 약속한 이득과 손실을 영상 도입에서 바로 못 박아 이탈을 막는다",
-          "결과만 툭 던지지 않고 문제를 푸는 과정과 통제 가능한 기획·시리즈 지표에 집중한다"
-        ],
-        "translation3060": "3060 국내파가 매일 마주치는 영어 막힘 1상황을 콕 집고, 첫 15초에 그 상황을 해결하면 얻는 이득부터 못 박는다",
-        "discardPoints": [
-          {
-            "ruleId": "L01",
-            "ruleName": "버릴 점",
-            "reason": "분석 제외",
-            "text": "비속어·과격한 감탄 표현은 3060 담백한 입말에 맞지 않아 제거"
-          },
-          {
-            "ruleId": "L06",
-            "ruleName": "버릴 점",
-            "reason": "분석 제외",
-            "text": "조회수 조바심 자극 대신 실제 원리 이해 중심 톤 유지"
-          }
-        ],
-        "capturePoints": [
-          {
-            "atSec": 226,
-            "windowSec": 1,
-            "reason": "타겟 한 명 집중 설명 구간",
-            "frames": [
-              {
-                "t": 225,
-                "path": "public/reference/design-drawer/dd-20261207-1/captures/p01-t225.jpg"
-              },
-              {
-                "t": 226,
-                "path": "public/reference/design-drawer/dd-20261207-1/captures/p01-t226.jpg"
-              },
-              {
-                "t": 227,
-                "path": "public/reference/design-drawer/dd-20261207-1/captures/p01-t227.jpg"
-              }
-            ]
-          },
-          {
-            "atSec": 415,
-            "windowSec": 1,
-            "reason": "이득·손실 못 박기 핵심 요점 화면",
-            "frames": [
-              {
-                "t": 414,
-                "path": "public/reference/design-drawer/dd-20261207-1/captures/p02-t414.jpg"
-              },
-              {
-                "t": 415,
-                "path": "public/reference/design-drawer/dd-20261207-1/captures/p02-t415.jpg"
-              },
-              {
-                "t": 416,
-                "path": "public/reference/design-drawer/dd-20261207-1/captures/p02-t416.jpg"
-              }
-            ]
-          }
-        ],
-        "principleKey": "좁은 타겟과 도입 이득 못박기",
-        "analyzedAt": "2026-12-07T13:29:05.414Z",
-        "analyzedBy": "Gemini 4 Neon"
-      },
-      "reinforcements": [],
-      "updatedAt": "2026-12-07T13:29:11.760Z",
-      "duration": 811.01,
-      "capturedAt": "2026-12-07T13:29:11.760Z",
-      "sourceDeleted": true
-    },
-    {
       "id": "dd-20261207-2",
       "inputKind": "image",
       "source": "https://i.pinimg.com/736x/fe/97/97/fe979717e275ecb955f738380972c331.jpg",
@@ -419,10 +327,117 @@
       "duration": 56.29,
       "capturedAt": "2026-12-07T14:27:30.927Z",
       "sourceDeleted": true
+    },
+    {
+      "id": "dd-20261207-10",
+      "inputKind": "video",
+      "source": "https://www.youtube.com/watch?v=w4DqFZN8uhw&t=25s",
+      "title": "구독자 1000명 전엔 '5가지'만 반복하세요. 다른 거 다 필요 없습니다.",
+      "intentTags": [
+        "유튜브 운영 강의"
+      ],
+      "intent": "유튜브 운영 강의",
+      "categories": [
+        "유튜브 운영 강의"
+      ],
+      "targetStages": [
+        "Y2",
+        "Y3"
+      ],
+      "status": "ready",
+      "mediaDir": "public/reference/design-drawer/dd-20261207-10",
+      "scenes": [],
+      "picks": [],
+      "createdAt": "2026-12-07T14:35:00.956Z",
+      "analysis": {
+        "principles": [
+          "롱폼은 10분 이상 알맹이로 채우되 \"이 장면 없으면 내용이 안 통하나?\" 기준으로 자기애 컷·브이로그를 덜어 내고, 타겟은 연령·성별·목적까지 한 명으로 좁혀 채널 성격을 또렷이 세운다",
+          "썸네일과 제목을 먼저 만든 뒤 작업 시간의 절반 이상을 첫 30초 대본(인사 생략 · 증거 먼저 제시 · 이득과 손실 못 박기)에 쏟고, 끝이 보이는 과정형 시리즈로 다음 편 기대감을 만든다",
+          "조회수·구독자·태그 세팅 대신 통제 가능한 3대 숫자(클릭률·30초 유지율·시청 지속 시간)만 추적하되, 유튜브가 새로 출시한 기능만큼은 초반 밀어 주기 예외로 바로 활용한다"
+        ],
+        "translation3060": "3060 영어 롱폼 기획 시 썸네일·제목부터 확정한 뒤 첫 30초에 '왜 지금 알아야 하는지(이득·손실)+실제 변화 증거'를 바로 깔고, 5~10편 단위의 끝이 보이는 과정형 시리즈로 설계하며 10편마다 클릭률·30초 유지율·시청 지속 3대 숫자로 병목 1곳만 고친다",
+        "discardPoints": [
+          {
+            "ruleId": "L06",
+            "ruleName": "버릴 점",
+            "reason": "분석 제외",
+            "text": "강한 자극 훅(\"이거 모르면 유튜브 접으세요\", \"쓰레기 영상\")은 3060 담백한 어조와 과장 금지 안전선에 어긋나 제외"
+          }
+        ],
+        "capturePoints": [
+          {
+            "atSec": 55,
+            "windowSec": 1,
+            "reason": "첫 번째 원칙: 10분 이상 알맹이 롱폼 설명",
+            "frames": [
+              {
+                "t": 54,
+                "path": "public/reference/design-drawer/dd-20261207-10/captures/p01-t54.jpg"
+              },
+              {
+                "t": 55,
+                "path": "public/reference/design-drawer/dd-20261207-10/captures/p01-t55.jpg"
+              },
+              {
+                "t": 56,
+                "path": "public/reference/design-drawer/dd-20261207-10/captures/p01-t56.jpg"
+              }
+            ]
+          },
+          {
+            "atSec": 347,
+            "windowSec": 1,
+            "reason": "세 번째 원칙: 첫 30초 공식(증거·이득과 손실)",
+            "frames": [
+              {
+                "t": 346,
+                "path": "public/reference/design-drawer/dd-20261207-10/captures/p02-t346.jpg"
+              },
+              {
+                "t": 347,
+                "path": "public/reference/design-drawer/dd-20261207-10/captures/p02-t347.jpg"
+              },
+              {
+                "t": 348,
+                "path": "public/reference/design-drawer/dd-20261207-10/captures/p02-t348.jpg"
+              }
+            ]
+          },
+          {
+            "atSec": 568,
+            "windowSec": 1,
+            "reason": "다섯 번째 원칙: 통제 가능한 3대 숫자(클릭률·30초 유지율·지속 시간)",
+            "frames": [
+              {
+                "t": 567,
+                "path": "public/reference/design-drawer/dd-20261207-10/captures/p03-t567.jpg"
+              },
+              {
+                "t": 568,
+                "path": "public/reference/design-drawer/dd-20261207-10/captures/p03-t568.jpg"
+              },
+              {
+                "t": 569,
+                "path": "public/reference/design-drawer/dd-20261207-10/captures/p03-t569.jpg"
+              }
+            ]
+          }
+        ],
+        "principleKey": "구독자 1000명 전 5대 핵심 공식과 3대 지표",
+        "analyzedAt": "2026-12-07T14:44:31.291Z",
+        "analyzedBy": "Gemini 4 Neon"
+      },
+      "reinforcements": [],
+      "updatedAt": "2026-12-07T14:44:42.010Z",
+      "duration": 811.01,
+      "capturedAt": "2026-12-07T14:44:42.010Z",
+      "sourceDeleted": true
     }
   ],
   "customIntents": [
     "블로그 노하우",
-    "스토리보드 참고 이미지"
+    "스토리보드 참고 이미지",
+    "유튜브 운영 강의",
+    "블로그 운영 강의"
   ]
 }

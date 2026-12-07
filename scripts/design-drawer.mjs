@@ -18,7 +18,7 @@
 //   show <id>                                 기획용 글(고른 장면·이유·프롬프트)
 import {execFile} from 'node:child_process';
 import {existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
-import {basename, dirname, extname, join, resolve} from 'node:path';
+import {basename, dirname, extname, isAbsolute, join, relative, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {hostname, tmpdir} from 'node:os';
 import {promisify} from 'node:util';
@@ -625,34 +625,74 @@ export function cleanupDownloadedVideo(filePath, {isDownloaded = false} = {}) {
 }
 
 /**
+ * PC 2대 공용 POSIX 상대 경로(public/reference/design-drawer/...)로 정규화한다.
+ * 절대 경로·상위 이동(..)·구글 드라이브 동기화 폴더 밖 경로는 차단한다.
+ */
+export function toCommonRelativeMediaPath(rawPath, projectDir = '') {
+  const raw = String(rawPath || '').trim();
+  if (!raw) throw new Error('미디어 경로가 비어 있습니다.');
+  let candidate = raw;
+  const looksAbs = isAbsolute(raw) || /^[A-Za-z]:[\\/]/.test(raw) || raw.startsWith('/');
+  if (looksAbs) {
+    if (!projectDir) throw new Error(`PC 공용 상대 경로만 허용됩니다: ${rawPath}`);
+    candidate = relative(resolve(projectDir), resolve(raw));
+  }
+  const posix = toPosix(candidate).replace(/^\.\//, '');
+  if (!posix || posix.startsWith('/') || /^[A-Za-z]:/.test(posix) || posix.split('/').includes('..')) {
+    throw new Error(`허용되지 않는 미디어 경로입니다: ${rawPath}`);
+  }
+  if (!posix.startsWith(`${DRAWER_MEDIA_REL}/`)) {
+    throw new Error(`미디어 경로는 ${DRAWER_MEDIA_REL}/ 안이어야 합니다: ${posix}`);
+  }
+  return posix;
+}
+
+function isSafeDrawerMediaRel(rawPath) {
+  const raw = String(rawPath || '').trim();
+  if (!raw) return true;
+  if (isAbsolute(raw) || /^[A-Za-z]:/.test(raw) || raw.startsWith('/')) return false;
+  const posix = toPosix(raw).replace(/^\.\//, '');
+  if (posix.split('/').includes('..')) return false;
+  return posix.startsWith(`${DRAWER_MEDIA_REL}/`);
+}
+
+/**
  * 저장 위치·원본 삭제 안전선(⑧번)을 검사한다.
  */
 export function verifyDrawerSafety(projectDir, drawer) {
   const problems = [];
   const items = Array.isArray(drawer?.items) ? drawer.items : (drawer?.id ? [drawer] : []);
+  const checkRel = (id, label, val) => {
+    if (val && !isSafeDrawerMediaRel(val)) {
+      problems.push(`${id}: ${label}(${val})가 ${DRAWER_MEDIA_REL}/ 밖이거나 절대 경로입니다.`);
+    }
+  };
   for (const it of items) {
     const mediaRel = String(it.mediaDir || '');
-    if (mediaRel && !toPosix(mediaRel).startsWith(`${DRAWER_MEDIA_REL}/`)) {
-      problems.push(`${it.id}: 그림 폴더(${mediaRel})가 ${DRAWER_MEDIA_REL}/ 밖입니다.`);
-    }
-    if (it.imagePath && !toPosix(it.imagePath).startsWith(`${DRAWER_MEDIA_REL}/`)) {
-      problems.push(`${it.id}: 이미지 파일(${it.imagePath})이 ${DRAWER_MEDIA_REL}/ 밖입니다.`);
-    }
-    const mediaAbs = mediaRel ? join(projectDir, mediaRel) : '';
+    checkRel(it.id, '그림 폴더', mediaRel);
+    checkRel(it.id, '이미지 파일', it.imagePath);
+    const mediaAbs = mediaRel && isSafeDrawerMediaRel(mediaRel) ? join(projectDir, mediaRel) : '';
     if ((it.sourceKind === 'url' || isUrl(it.source)) && mediaAbs && existsSync(mediaAbs)) {
-      const leftover = readdirSync(mediaAbs).filter((f) => VIDEO_EXT_RE.test(f));
-      if (leftover.length) problems.push(`${it.id}: URL 원본 영상 파일(${leftover.join(', ')})이 삭제되지 않고 남아 있습니다.`);
-    }
-    for (const sc of it.scenes || []) {
-      if (sc.image && !toPosix(sc.image).startsWith(`${DRAWER_MEDIA_REL}/`)) {
-        problems.push(`${it.id}: 장면 그림(${sc.image})이 ${DRAWER_MEDIA_REL}/ 밖입니다.`);
+      for (const dirToCheck of [mediaAbs, join(mediaAbs, 'captures')]) {
+        if (!existsSync(dirToCheck)) continue;
+        const leftover = readdirSync(dirToCheck).filter((f) => VIDEO_EXT_RE.test(f));
+        if (leftover.length) problems.push(`${it.id}: URL 원본 영상 파일(${leftover.join(', ')})이 삭제되지 않고 남아 있습니다.`);
       }
     }
+    for (const sc of it.scenes || []) {
+      checkRel(it.id, '장면 그림', sc.image);
+      for (const im of sc.images || []) checkRel(it.id, '장면 탐색 그림', im?.path);
+    }
     for (const pk of it.picks || []) {
-      for (const fr of pk.frames || []) {
-        if (fr && !toPosix(fr).startsWith(`${DRAWER_MEDIA_REL}/`)) {
-          problems.push(`${it.id}: 모션 그림(${fr})이 ${DRAWER_MEDIA_REL}/ 밖입니다.`);
-        }
+      for (const fr of pk.frames || []) checkRel(it.id, '모션 그림', fr);
+    }
+    for (const pt of it.analysis?.capturePoints || []) {
+      for (const fr of pt.frames || []) checkRel(it.id, '지정 시점 캡처', fr?.path);
+    }
+    for (const rf of it.reinforcements || []) {
+      checkRel(it.id, '보강 이미지', rf.imagePath);
+      for (const pt of rf.capturePoints || []) {
+        for (const fr of pt.frames || []) checkRel(it.id, '보강 캡처', fr?.path);
       }
     }
   }
@@ -906,7 +946,27 @@ export function renderList(drawer) {
 
 /** 기획용 글: 영상을 다시 보지 않고 이것과 대표 그림 1장만 본다. */
 export function renderShow(item) {
-  const out = [`# ${item.id} · ${item.title || item.source}`, `출처: ${item.source} · 길이 ${item.duration ?? '?'}초 · 장면 ${(item.scenes || []).length}개 · 넣은 PC ${item.pc || '?'}`];
+  const out = [
+    `# ${item.id} · ${item.title || item.source}`,
+    `출처: ${item.source} · 길이 ${item.duration ?? '?'}초 · 장면 ${(item.scenes || []).length}개 · 넣은 PC ${item.pc || '?'}`,
+    '저작권 안전선 ⑥: 원리 참고 전용(복제·재업로드 금지)',
+  ];
+  if (item.analysis?.principles?.length) {
+    out.push('원리 3줄:');
+    item.analysis.principles.forEach((p, idx) => out.push(`  ${idx + 1}. ${p}`));
+    if (item.analysis.translation3060) out.push(`3060 번역: ${item.analysis.translation3060}`);
+    if (item.analysis.discardPoints?.length) out.push(`버릴 점: ${item.analysis.discardPoints.join(' / ')}`);
+    if (item.analysis.capturePoints?.length) {
+      out.push('지정 시점 캡처:');
+      item.analysis.capturePoints.forEach((pt, idx) => {
+        const frameText = (pt.frames || []).map((f) => `${f.t}s:${f.path}`).join(', ') || '(미추출)';
+        out.push(`  - [${idx + 1}] ${pt.atSec}초(±${pt.windowSec ?? KNOWLEDGE_CAPTURE_WINDOW_SEC}s · ${pt.reason}): ${frameText}`);
+      });
+    }
+  }
+  if (item.reinforcements?.length) {
+    out.push(`사례 보강: ${item.reinforcements.length}건`);
+  }
   if (item.tags?.take) {
     out.push(`꼬리표: [${(item.tags.categories || []).join(', ')}] · 옮길 원리: ${item.tags.take} · 옮기면 안 되는 것: ${item.tags.leave}`);
   }
@@ -922,6 +982,94 @@ export function renderShow(item) {
     out.push(`- 가져올 기법: ${p.take}`, `- 두고 올 것: ${p.leave}`, '', p.prompt);
   });
   return out.join('\n');
+}
+
+/** 지정 시점(atSec ± windowSec)에서 중복 없이 뽑을 초 목록을 만든다. */
+export function buildCaptureTimestamps(capturePoints = [], duration = Infinity) {
+  const maxT = Number.isFinite(duration) && duration > 0 ? round2(Math.max(0, duration - 0.05)) : Infinity;
+  return (Array.isArray(capturePoints) ? capturePoints : []).map((pt, i) => {
+    const at = round2(Number(pt.atSec));
+    const w = Number.isFinite(Number(pt.windowSec)) && Number(pt.windowSec) >= 0
+      ? Number(pt.windowSec)
+      : KNOWLEDGE_CAPTURE_WINDOW_SEC;
+    const rawTimes = w > 0 ? [round2(at - w), at, round2(at + w)] : [at];
+    const times = [...new Set(rawTimes.map((t) => round2(Math.min(maxT, Math.max(0, t)))))].sort((a, b) => a - b);
+    return {index: i + 1, point: pt, times};
+  });
+}
+
+/** 지정 시점 원본 해상도 정지화면 추출용 ffmpeg 인수(크기 축소 없음). */
+export function grabOriginalFrameArgs(file, t, out) {
+  return ['-y', '-ss', String(t), '-i', file, '-frames:v', '1', '-q:v', '2', out];
+}
+
+/**
+ * 지식서랍 묶음 3(3-1~3-2): 2-3단계에서 고른 지정 시점만 원본 해상도로 캡처하고,
+ * URL 임시 영상은 finally에서 즉시 영구 삭제하며 공용 상대 경로만 남긴다.
+ */
+export async function extractCapturePointFrames(projectDir, itemId, {runImpl = run, now = new Date(), log = console.log} = {}) {
+  const drawer = loadDrawer(projectDir);
+  const item = drawer.items.find((it) => it.id === itemId);
+  if (!item) throw new Error(`서랍에 ${itemId}가 없습니다.`);
+  const capturePoints = item.analysis?.capturePoints;
+  if (!Array.isArray(capturePoints) || capturePoints.length === 0) {
+    throw new Error(`${itemId}: 지정된 캡처 시점(analysis.capturePoints)이 없습니다.`);
+  }
+  const fromUrl = item.sourceKind === 'url' || isUrl(item.source);
+  let file = '';
+  let tmpDlDir = '';
+  try {
+    if (fromUrl) {
+      tmpDlDir = mkdtempSync(join(tmpdir(), 'design-drawer-cap-'));
+      const args = ytDlpArgs(item.source, tmpDlDir);
+      if (hasLoginArgs(args)) throw new Error('로그인·쿠키 옵션은 쓰지 않습니다.');
+      log(`원본 시점 캡처용 임시 받기(로그인 없음): ${item.source}`);
+      const r = await runImpl('yt-dlp', args, {env: {...process.env, PYTHONIOENCODING: 'utf-8'}});
+      const found = existsSync(tmpDlDir) ? readdirSync(tmpDlDir).find((f) => f.startsWith('source.') && !f.endsWith('.part')) : '';
+      if (r.code !== 0 || !found) throw new Error(`받기 실패: ${String(r.stderr || r.stdout || '').trim().slice(-400)}`);
+      file = join(tmpDlDir, found);
+    } else {
+      const localPath = item.localSourcePath || item.video;
+      const abs = localPath ? resolve(projectDir, localPath) : '';
+      if (!abs || !existsSync(abs)) throw new Error(`${itemId}: 로컬 원본 영상 파일을 찾을 수 없습니다.`);
+      file = abs;
+    }
+    let duration = Number(item.duration);
+    if (!Number.isFinite(duration) || duration <= 0) {
+      const pr = await runImpl('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file]);
+      duration = round2(String(pr.stdout || '').trim());
+      if (Number.isFinite(duration) && duration > 0) item.duration = duration;
+    }
+    const mediaRel = toCommonRelativeMediaPath(item.mediaDir || `${DRAWER_MEDIA_REL}/${item.id}`, projectDir);
+    const capDirAbs = join(projectDir, mediaRel, 'captures');
+    mkdirSync(capDirAbs, {recursive: true});
+    const plan = buildCaptureTimestamps(capturePoints, Number.isFinite(duration) && duration > 0 ? duration : Infinity);
+    let totalFrames = 0;
+    for (const {index, point, times} of plan) {
+      point.frames = [];
+      for (const t of times) {
+        const tTag = String(t).replace(/\./g, '_');
+        const rel = toCommonRelativeMediaPath(`${mediaRel}/captures/p${String(index).padStart(2, '0')}-t${tTag}.jpg`, projectDir);
+        const absOut = join(projectDir, rel);
+        const r = await runImpl('ffmpeg', grabOriginalFrameArgs(file, t, absOut));
+        if (r.code === 0) {
+          point.frames.push({t, path: rel});
+          totalFrames += 1;
+        }
+      }
+    }
+    item.mediaDir = mediaRel;
+    item.capturedAt = now.toISOString();
+    item.updatedAt = now.toISOString();
+    if (fromUrl) item.sourceDeleted = true;
+    const safety = verifyDrawerSafety(projectDir, {items: [item]});
+    if (!safety.ok) throw new Error(safety.problems.join(' / '));
+    saveDrawer(projectDir, drawer);
+    return {item, totalFrames};
+  } finally {
+    if (fromUrl && file) cleanupDownloadedVideo(file, {isDownloaded: true});
+    if (tmpDlDir && existsSync(tmpDlDir)) rmSync(tmpDlDir, {recursive: true, force: true});
+  }
 }
 
 // ---- 도구 실행 ---------------------------------------------------------------------------
@@ -1323,6 +1471,10 @@ if (process.argv[1] && process.argv[1].endsWith('design-drawer.mjs')) {
       console.log(res.action === 'reinforced'
         ? `기존 원리 카드(${res.target.id})에 사례 보강 완료(+1, 총 ${res.target.reinforcements.length}건) · ${a}는 merged 처리됨`
         : `원리 분석 저장 완료: ${res.target.id} (원리 ${res.target.analysis.principles.length}줄 · 버릴 점 ${res.target.analysis.discardPoints.length}건 · 시점 ${res.target.analysis.capturePoints.length}곳)`);
+    } else if (cmd === 'capture') {
+      if (!a) fail('사용법: npm run drawer -- capture <id>');
+      const res = await extractCapturePointFrames(projectDir, a);
+      console.log(`지정 시점 원본 캡처 완료: ${res.item.id} (총 ${res.totalFrames}장 · 임시 원본 삭제됨)`);
     } else {
       console.log(renderList(loadDrawer(projectDir)));
     }

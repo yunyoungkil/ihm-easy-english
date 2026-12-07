@@ -228,6 +228,21 @@
             "text": "대표님 요청(18:10)으로 5개 묶음 단계별 실행 계획(1-1~5-3)·예상 시간·우선순위(1차 ①~④ 실전 검증 → 2차 ⑤ 사후 진화/블로그 30일)·자동 시험/검증 방법과 마인드맵을 본문에 최신 반영했습니다. 보시고 착수 순서를 승인해 주시면 1순위(수시 입력 4종 & 그릇 통합)부터 시작하겠습니다.",
             "by": "AI",
             "at": "2026-12-07T18:12:17+09:00"
+          },
+          {
+            "text": "3-1 구현 마침: buildCaptureTimestamps·grabOriginalFrameArgs·extractCapturePointFrames·capture CLI로 2-3단계 지정 시점(±1초)만 원본 해상도 캡처하고 URL 임시 영상은 finally에서 즉시 영구 삭제(로그인·쿠키 없음, 로컬 파일 보존).",
+            "by": "AI",
+            "at": "2026-12-07T21:48:46+09:00"
+          },
+          {
+            "text": "3-2 구현 마침: toCommonRelativeMediaPath·verifyDrawerSafety 강화로 모든 이미지·지정 시점 캡처 경로를 public/reference/design-drawer/ PC 2대 공용 POSIX 상대 경로로 강제(절대 경로·..·동기화 밖 차단) 및 renderShow 저작권 안전선 ⑥ 표시.",
+            "by": "AI",
+            "at": "2026-12-07T21:48:46+09:00"
+          },
+          {
+            "text": "3-3 검증 마침: design-drawer.test.mjs(모의 URL·실패 시 finally 삭제·로컬 ffmpeg 실측 스모크·안전선 위반 차단) 추가, npm test 1449/1449 통과, test-client-syntax.mjs 및 브라우저 실화면 점검 오류 0건.",
+            "by": "AI",
+            "at": "2026-12-07T21:48:47+09:00"
           }
         ]
       },

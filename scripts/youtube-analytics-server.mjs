@@ -3644,9 +3644,10 @@ function renderKnowledgeDrawerCardHtml() {
       '<div id="drawer-items-list" class="drawer-items-grid">' +
       (filteredDrawer.length ? filteredDrawer.slice().reverse().map((it) => {
         const cats = Array.isArray(it.categories) && it.categories.length ? it.categories : ['기타'];
-        const thumb = it.imagePath || (it.scenes && it.scenes[0] && it.scenes[0].image ? it.scenes[0].image : '');
-        const reinf = Array.isArray(it.reinforcements) ? it.reinforcements : [];
         const an = it.analysis && typeof it.analysis === 'object' ? it.analysis : null;
+        const capThumb = an && Array.isArray(an.capturePoints) && an.capturePoints[0] && Array.isArray(an.capturePoints[0].frames) && an.capturePoints[0].frames[0] ? an.capturePoints[0].frames[0].path : '';
+        const thumb = it.imagePath || capThumb || (it.scenes && it.scenes[0] && it.scenes[0].image ? it.scenes[0].image : '');
+        const reinf = Array.isArray(it.reinforcements) ? it.reinforcements : [];
         const statusChip = it.status === 'ready'
           ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(34,197,94,0.16);color:#86efac">원리 준비됨</span>'
           : (it.status === 'merged'
@@ -3660,7 +3661,7 @@ function renderKnowledgeDrawerCardHtml() {
             (an.principles || []).map((p, idx) => '<div>' + (idx + 1) + '. ' + esc(p) + '</div>').join('') +
             (an.translation3060 ? '<div style="color:#86efac"><b>3060 적용 번역:</b> ' + esc(an.translation3060) + '</div>' : '') +
             ((an.discardPoints || []).length ? '<div style="color:#fca5a5"><b>버릴 점(안전선 격리):</b> ' + esc(an.discardPoints.map((d) => (d.ruleId ? '[' + d.ruleId + '] ' : '') + (d.text || d.reason || '')).join(' / ')) + '</div>' : '') +
-            ((an.capturePoints || []).length ? '<div style="color:#fcd34d"><b>캡처 시점:</b> ' + esc(an.capturePoints.map((pt) => pt.atSec + '초(±' + (pt.windowSec ?? 1) + 's · ' + pt.reason + ')').join(' · ')) + '</div>' : '') +
+            ((an.capturePoints || []).length ? '<div style="color:#fcd34d"><b>캡처 시점:</b> ' + esc(an.capturePoints.map((pt) => pt.atSec + '초(±' + (pt.windowSec ?? 1) + 's · ' + pt.reason + (Array.isArray(pt.frames) && pt.frames.length ? ' · 그림 ' + pt.frames.length + '장' : '') + ')').join(' · ')) + '</div>' : '') +
             (reinf.length ? '<div style="color:#c4b5fd"><b>추가 사례(' + reinf.length + '건):</b> ' + esc(reinf.map((r) => (r.title || r.fromId) + (r.extraNote ? ' — ' + r.extraNote : '')).join(' / ')) + '</div>' : '') +
           '</div>' +
         '</details>' : '';

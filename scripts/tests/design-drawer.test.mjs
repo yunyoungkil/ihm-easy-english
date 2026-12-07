@@ -9,10 +9,10 @@ import {fileURLToPath} from 'node:url';
 import {
   DRAWER_CATALOG_REL, DRAWER_MEDIA_REL, DRAWER_POLICY_REL,
   KNOWLEDGE_INPUT_KINDS, KNOWLEDGE_INTENT_LINE1, KNOWLEDGE_INTENT_LINE2, KNOWLEDGE_QUEUE_BATCH_SIZE, KNOWLEDGE_SOURCE_INDEX, KNOWLEDGE_STAGES,
-  addCustomIntent, addPick, applyKnowledgeAnalysis, buildDrawerOutcomeStats, buildKnowledgeSourceIndex, checkMotionRange, classifyIntentCategories, cleanupDownloadedVideo,
-  detectInputKind, extractHtmlTitleAndText, extractSheetDrawerRefs, filterDrawerItems, findSimilarPrincipleCard, hasLoginArgs, inferTargetStages, isUrl, isolateSafetyConflicts, loadDrawer, mapIntentTagsToCategories, nextDrawerId, normalizeDrawerItem, normalizeDrawerUrl,
+  addCustomIntent, addPick, applyKnowledgeAnalysis, buildCaptureTimestamps, buildDrawerOutcomeStats, buildKnowledgeSourceIndex, checkMotionRange, classifyIntentCategories, cleanupDownloadedVideo,
+  detectInputKind, extractCapturePointFrames, extractHtmlTitleAndText, extractSheetDrawerRefs, filterDrawerItems, findSimilarPrincipleCard, grabOriginalFrameArgs, hasLoginArgs, inferTargetStages, isUrl, isolateSafetyConflicts, loadDrawer, mapIntentTagsToCategories, nextDrawerId, normalizeDrawerItem, normalizeDrawerUrl,
   parseSceneCsv, parseShowinfoTimes, pickQueuedBatch, picksWaitingPrompt, prepareKnowledgeAnalysisBatch, queueKnowledgeItem, removeCustomIntent, renderDrawerCatalog, renderList, renderShow, saveDrawer,
-  sceneBrowseTimes, sceneFrameTime, scenesFromCutTimes, setItemTags, setPickPrompt, syncDrawerOutcomes,
+  sceneBrowseTimes, sceneFrameTime, scenesFromCutTimes, setItemTags, setPickPrompt, syncDrawerOutcomes, toCommonRelativeMediaPath,
   validateKnowledgeAnalysis, verifyDrawerSafety, ytDlpArgs,
 } from '../design-drawer.mjs';
 
@@ -513,6 +513,121 @@ test('지식서랍 2-1·2-2: 핵심 원리 3줄·3060 번역·23개 안전선 �
     const afterBatch = pickQueuedBatch(loadDrawer(dir));
     assert.deepEqual(afterBatch.batch.map((x) => x.id), [third.id, fourth.id]);
     assert.ok(findSimilarPrincipleCard(loadDrawer(dir).items, r1.target.analysis, {excludeId: third.id}));
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
+});
+
+test('지식서랍 3-1~3-3: 공용 상대 경로 강제·지정 시점 원본 캡처·URL 임시 영상 삭제·로컬 ffmpeg 스모크', async () => {
+  // 1) PC 2대 공용 POSIX 상대 경로 정규화 및 차단
+  assert.equal(
+    toCommonRelativeMediaPath('public\\reference\\design-drawer\\dd-1\\captures\\p01-t12.jpg'),
+    'public/reference/design-drawer/dd-1/captures/p01-t12.jpg',
+  );
+  assert.throws(() => toCommonRelativeMediaPath('C:\\Users\\test\\ref.jpg'), /PC 공용 상대 경로/);
+  assert.throws(() => toCommonRelativeMediaPath('public/reference/design-drawer/../secret.jpg'), /허용되지 않는 미디어 경로/);
+  assert.throws(() => toCommonRelativeMediaPath('public/other/ref.jpg'), /public\/reference\/design-drawer/);
+
+  // 2) 지정 시점(±1초) 타임스탬프 계산 및 원본 해상도 ffmpeg 인수(scale 없음)
+  const plan = buildCaptureTimestamps([{atSec: 0.4, windowSec: 1, reason: '도입'}, {atSec: 12.5, windowSec: 1, reason: '전환'}], 13);
+  assert.deepEqual(plan[0].times, [0, 0.4, 1.4]);
+  assert.deepEqual(plan[1].times, [11.5, 12.5, 12.95]);
+  const ffArgs = grabOriginalFrameArgs('in.mp4', 12.5, 'out.jpg');
+  assert.ok(!ffArgs.includes('-vf'));
+  assert.ok(ffArgs.includes('-frames:v'));
+
+  // 3) URL 모의 추출: 로그인/쿠키 없음, 성공 시 및 중간 실패 시 모두 임시 영상·폴더 즉시 삭제
+  const dir = mkdtempSync(join(tmpdir(), 'kdrawer-3-'));
+  try {
+    const urlItem = await queueKnowledgeItem(dir, {
+      inputKind: 'video',
+      source: 'https://youtu.be/captest1',
+      title: '캡처 테스트 URL 영상',
+      intentTags: ['편집 호흡'],
+    }, {fetchImpl: async () => ({ok: false})});
+    applyKnowledgeAnalysis(dir, urlItem.id, {
+      principles: ['원리 1', '원리 2', '원리 3'],
+      translation3060: '3060 번역 1줄',
+      capturePoints: [{atSec: 5, windowSec: 1, reason: '속도 전환'}],
+    });
+
+    let seenTmpDir = '';
+    const okRes = await extractCapturePointFrames(dir, urlItem.id, {
+      runImpl: async (cmd, args) => {
+        if (cmd === 'yt-dlp') {
+          assert.equal(hasLoginArgs(args), false);
+          const outOpt = args[args.indexOf('-o') + 1];
+          seenTmpDir = dirname(outOpt);
+          writeFileSync(join(seenTmpDir, 'source.mp4'), 'fake-video');
+          return {code: 0, stdout: 'title\t20\tup', stderr: ''};
+        }
+        if (cmd === 'ffprobe') return {code: 0, stdout: '20.0\n', stderr: ''};
+        if (cmd === 'ffmpeg') {
+          const outFile = args[args.length - 1];
+          writeFileSync(outFile, 'fake-jpg');
+          return {code: 0, stdout: '', stderr: ''};
+        }
+        return {code: 1, stdout: '', stderr: ''};
+      },
+    });
+    assert.equal(okRes.totalFrames, 3);
+    assert.equal(okRes.item.sourceDeleted, true);
+    assert.equal(existsSync(seenTmpDir), false);
+    assert.ok(okRes.item.analysis.capturePoints[0].frames.every((f) => f.path.startsWith('public/reference/design-drawer/')));
+    assert.equal(verifyDrawerSafety(dir, loadDrawer(dir)).ok, true);
+    assert.match(renderShow(okRes.item), /저작권 안전선 ⑥/);
+
+    // 중간 실패 시에도 임시 폴더가 남지 않아야 한다
+    let failTmpDir = '';
+    await assert.rejects(() => extractCapturePointFrames(dir, urlItem.id, {
+      runImpl: async (cmd, args) => {
+        if (cmd === 'yt-dlp') {
+          failTmpDir = dirname(args[args.indexOf('-o') + 1]);
+          writeFileSync(join(failTmpDir, 'source.mp4'), 'fake-video');
+          return {code: 0, stdout: 'title\t20\tup', stderr: ''};
+        }
+        throw new Error('ffmpeg crashed');
+      },
+    }), /ffmpeg crashed/);
+    assert.equal(existsSync(failTmpDir), false);
+
+    // 4) 실제 로컬 ffmpeg 스모크 시험 (public/reference/anthropic_intro.mp4 원본 보존 확인)
+    const sampleVideo = join(projectDir, 'public', 'reference', 'anthropic_intro.mp4');
+    assert.equal(existsSync(sampleVideo), true);
+    const localItem = await queueKnowledgeItem(dir, {
+      inputKind: 'video',
+      source: sampleVideo,
+      title: '로컬 스모크 영상',
+      intentTags: ['모션·전환'],
+    });
+    const drawerAfter = loadDrawer(dir);
+    const targetLocal = drawerAfter.items.find((it) => it.id === localItem.id);
+    targetLocal.localSourcePath = sampleVideo;
+    saveDrawer(dir, drawerAfter);
+    applyKnowledgeAnalysis(dir, localItem.id, {
+      principles: ['모션 전환 시작 전 0.2초 멈춤을 둔다', '배경과 전경 명도 차이를 크게 유지한다', '요소가 한 방향에서 일정 속도로 들어온다'],
+      translation3060: '3060 모션 스모크 번역',
+      principleKey: '모션 스모크 고유 키',
+      capturePoints: [{atSec: 2, windowSec: 0, reason: '도입 실측 스모크'}],
+    });
+    const smokeRes = await extractCapturePointFrames(dir, localItem.id);
+    assert.equal(smokeRes.totalFrames, 1);
+    const frameRel = smokeRes.item.analysis.capturePoints[0].frames[0].path;
+    assert.ok(frameRel.startsWith('public/reference/design-drawer/'));
+    assert.equal(existsSync(join(dir, frameRel)), true);
+    assert.equal(existsSync(sampleVideo), true);
+
+    // 5) 안전선 위반 탐지(절대 경로·captures 내 잔여 영상)
+    const badSafety = verifyDrawerSafety(dir, {
+      items: [{
+        id: 'dd-bad-1',
+        sourceKind: 'url',
+        mediaDir: 'public/reference/design-drawer/dd-bad-1',
+        analysis: {capturePoints: [{frames: [{t: 1, path: 'C:\\temp\\bad.jpg'}]}]},
+      }],
+    });
+    assert.equal(badSafety.ok, false);
+    assert.match(badSafety.problems[0], /절대 경로/);
   } finally {
     rmSync(dir, {recursive: true, force: true});
   }

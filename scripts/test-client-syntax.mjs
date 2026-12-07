@@ -378,6 +378,7 @@ async function main() {
       'renderMarketDemandTab',
       'renderBenchmarkTab',
       'renderAbSimulatorTab',
+      'renderKnowledgeDrawerTab',
     ];
 
     let anyMarkerFailed = false;

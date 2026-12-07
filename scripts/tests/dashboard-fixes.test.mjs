@@ -119,10 +119,14 @@ test('대시보드·연결 지도 상단 다른 PC 내용 받기 버튼과 /api/
   assert.ok(mapSrc.includes("fetch('/api/remote-pull'"), '연결 지도 버튼이 /api/remote-pull을 호출해야 한다');
 });
 
-test('지식서랍 1-1: 단일 카드 함수(renderKnowledgeDrawerCardHtml)로 3탭 공용 렌더링하고 입력 4종·의도 2줄·새 의도 버튼 생성을 제공한다', () => {
+test('지식서랍 1-1: 전용 탭(tab-knowledge-drawer)으로 분리하고 입력 4종·의도 3줄·목록 조건부 필터를 제공한다', () => {
   const src = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'youtube-analytics-server.mjs'), 'utf8');
-  assert.equal(src.split('html += renderKnowledgeDrawerCardHtml();').length - 1, 3, '3개 탭 모두 단일 카드 함수를 호출해야 한다');
+  assert.equal(src.split('html += renderKnowledgeDrawerCardHtml();').length - 1, 0, '기존 3개 탭 하단 중복 카드는 제거되어야 한다');
+  assert.ok(src.includes("case 'tab-knowledge-drawer':") && src.includes('renderKnowledgeDrawerTab()'), '전용 탭 분기가 있어야 한다');
   assert.equal(src.includes('drawer-title-input'), false, '제목 입력란은 제거되어 있어야 한다');
+  const cardFn = src.slice(src.indexOf('function renderKnowledgeDrawerCardHtml()'), src.indexOf('function bindDesignDrawerEvents()'));
+  assert.ok(cardFn.indexOf('drawer-new-intent-input') > cardFn.indexOf('2줄 (시각 연출):'), '새 의도 버튼 만들기 칸은 의도 구역(3줄)에 있어야 한다');
+  assert.ok(cardFn.includes('drawerItems.length ? [\'ALL\', ...usedCats] : []'), '저장된 카드가 있을 때만 목록 필터를 보여야 한다');
   for (const token of ['btn-drawer-kind', 'btn-drawer-intent', 'drawer-image-file', 'drawer-paste-input', 'drawer-new-intent-input', 'btn-drawer-add-intent', '/api/design-drawer/intent', '강의·노하우', '색·배색', '썸네일·후킹']) {
     assert.ok(src.includes(token), `지식서랍 1-1 UI 요소 누락: ${token}`);
   }

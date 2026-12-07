@@ -2394,6 +2394,9 @@ input:disabled, select:disabled {
   <button class="rail-btn" data-tab="tab-ab-simulator" title="실제 검색 피드 & 잘된 썸네일">
     📱<span class="label">Feed A/B</span>
   </button>
+  <button class="rail-btn" data-tab="tab-knowledge-drawer" title="지식서랍 (수시 입력 · 원리 카드)">
+    📚<span class="label">Drawer</span>
+  </button>
 </aside>
 
 <main class="app-container">
@@ -2426,6 +2429,7 @@ input:disabled, select:disabled {
       <button class="tab-pill" data-tab="tab-demand">🎯 키워드·경쟁 허브</button>
       <button class="tab-pill" data-tab="tab-benchmark">💡 기획 근거 성적표</button>
       <button class="tab-pill" data-tab="tab-ab-simulator">🔍 검색 피드 & 잘된 썸네일</button>
+      <button class="tab-pill" data-tab="tab-knowledge-drawer">📚 지식서랍</button>
     </nav>
   </div>
 
@@ -2844,6 +2848,9 @@ function renderCurrentTab() {
       case 'tab-ab-simulator':
         root.innerHTML = renderAbSimulatorTab();
         bindAbSimulatorEvents();
+        break;
+      case 'tab-knowledge-drawer':
+        root.innerHTML = renderKnowledgeDrawerTab();
         break;
       default:
         root.innerHTML = renderOverviewTab();
@@ -3384,9 +3391,6 @@ function renderMarketDemandTab() {
     '</div>' +
   '</div>';
 
-  // 5. 하단: 📚 지식서랍 (수시 입력 4종 · Y1→Y2~Y4·B2·E2→Y6)
-  html += renderKnowledgeDrawerCardHtml();
-
   html += '</div>';
   return html;
 }
@@ -3441,11 +3445,22 @@ function bindMarketDemandEvents() {
 
 }
 
-// 지식서랍 카드(세 탭에서 같은 함수를 불러 씀 — 수시 입력 4종 + 의도 버튼 2줄)
+/* TAB: 📚 지식서랍 (수시 입력 · 원리 카드) */
+function renderKnowledgeDrawerTab() {
+  return '<div class="bento-grid">' + renderKnowledgeDrawerCardHtml() + '</div>';
+}
+
+// 지식서랍 카드(전용 탭에서 렌더링 — 수시 입력 4종 + 의도 버튼 2줄 + 내가 추가 3줄 + 카드 있을 때만 목록 필터)
 function renderKnowledgeDrawerCardHtml() {
   const drawerItems = Array.isArray(gDesignDrawer?.items) ? gDesignDrawer.items : [];
   const customIntents = Array.isArray(gDesignDrawer?.customIntents) ? gDesignDrawer.customIntents : [];
-  const drawerCats = ['ALL', '강의·노하우', ...(Array.isArray(gDesignDrawer?.categories) ? gDesignDrawer.categories : ['화면 구성', '모션그래픽', '자막 모양', '글자 모양', '색']), ...customIntents, '기타'];
+  const usedCats = [];
+  drawerItems.forEach((it) => {
+    (Array.isArray(it.categories) ? it.categories : ['기타']).forEach((c) => {
+      if (c && !usedCats.includes(c)) usedCats.push(c);
+    });
+  });
+  const drawerCats = drawerItems.length ? ['ALL', ...usedCats] : [];
   const filteredDrawer = gDrawerCatFilter === 'ALL'
     ? drawerItems
     : drawerItems.filter((it) => Array.isArray(it.categories) && it.categories.includes(gDrawerCatFilter));
@@ -3465,12 +3480,6 @@ function renderKnowledgeDrawerCardHtml() {
         '<span class="card-title">📚 지식서랍 (' + drawerItems.length + '건 · 수시 입력 · Y1→Y2~Y4·B2·E2→Y6)</span>' +
         '<div class="card-subtext" style="font-size:11.5px;margin-top:2px">매일 수집이 아니라 원할 때 수시 입력 · 영상은 필요한 시점만 캡처 후 원본 삭제 · 이미지는 구글 드라이브 공용 폴더 전용</div>' +
       '</div>' +
-      '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
-        drawerCats.map((c) => {
-          const active = gDrawerCatFilter === c;
-          return '<button class="btn btn-sm btn-drawer-cat" data-cat="' + esc(c) + '" style="font-size:11px;padding:3px 9px;' + (active ? 'background:var(--accent-cyan);color:#030712;font-weight:700;' : '') + '">' + esc(c === 'ALL' ? '전체' : c) + '</button>';
-        }).join('') +
-      '</div>' +
     '</div>' +
     '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">' +
       kindMeta.map((km) => {
@@ -3478,13 +3487,9 @@ function renderKnowledgeDrawerCardHtml() {
         return '<button type="button" class="btn btn-sm btn-drawer-kind" data-kind="' + esc(km[0]) + '" style="font-size:12px;padding:5px 11px;' + (active ? 'background:var(--accent-cyan);color:#030712;font-weight:700;' : '') + '">' + esc(km[1]) + '</button>';
       }).join('') +
     '</div>' +
-    '<div style="display:grid;grid-template-columns:2fr 1.4fr 1.3fr auto;gap:8px;align-items:center;margin-bottom:8px">' +
+    '<div style="display:grid;grid-template-columns:2fr 1.4fr auto;gap:8px;align-items:center;margin-bottom:8px">' +
       '<input id="drawer-source-input" type="text" placeholder="' + esc(curKindMeta[2]) + '" style="padding:8px 10px;border-radius:8px;border:1px solid var(--border-subtle);background:#05070c;color:var(--text-bright);font-size:12.5px">' +
       '<input id="drawer-intent-input" type="text" placeholder="선택 메모 (예: 03:12 전환 시점, 예외 의도)" style="padding:8px 10px;border-radius:8px;border:1px solid var(--border-subtle);background:#05070c;color:var(--text-bright);font-size:12.5px">' +
-      '<div style="display:flex;gap:4px">' +
-        '<input id="drawer-new-intent-input" type="text" placeholder="새 의도 버튼 만들기 (예: 오프닝 훅)" style="flex:1;min-width:0;padding:8px 10px;border-radius:8px;border:1px solid var(--border-subtle);background:#05070c;color:var(--text-bright);font-size:12px">' +
-        '<button id="btn-drawer-add-intent" type="button" class="btn btn-sm" style="padding:8px 10px;white-space:nowrap">+ 추가</button>' +
-      '</div>' +
       '<button id="btn-drawer-add" type="button" class="btn btn-sm btn-cyan" style="padding:8px 14px;white-space:nowrap">서랍에 넣기</button>' +
     '</div>' +
     '<div id="drawer-image-wrap" style="display:' + (gDrawerInputKind === 'image' ? 'flex' : 'none') + ';align-items:center;gap:10px;margin-bottom:8px;font-size:12px">' +
@@ -3509,7 +3514,7 @@ function renderKnowledgeDrawerCardHtml() {
           return '<button type="button" class="btn btn-sm btn-drawer-intent" data-intent="' + esc(t) + '" style="font-size:11.5px;padding:3px 10px;' + (on ? 'background:#a78bfa;color:#030712;font-weight:700;' : '') + '">' + esc(t) + '</button>';
         }).join('') +
       '</div>' +
-      (customIntents.length ? '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">' +
+      '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">' +
         '<span class="card-subtext" style="font-size:11px;min-width:86px">3줄 (내가 추가):</span>' +
         customIntents.map((t) => {
           const on = gDrawerIntentTags.includes(t);
@@ -3518,13 +3523,25 @@ function renderKnowledgeDrawerCardHtml() {
             '<button type="button" class="btn btn-sm btn-drawer-del-intent" data-intent="' + esc(t) + '" title="이 의도 버튼 지우기" style="font-size:10px;padding:2px 6px;opacity:.7">×</button>' +
           '</span>';
         }).join('') +
-      '</div>' : '') +
+        '<span style="display:inline-flex;align-items:center;gap:4px">' +
+          '<input id="drawer-new-intent-input" type="text" placeholder="새 의도 버튼 만들기 (예: 오프닝 훅)" style="width:190px;padding:4px 8px;border-radius:6px;border:1px solid var(--border-subtle);background:#05070c;color:var(--text-bright);font-size:11.5px">' +
+          '<button id="btn-drawer-add-intent" type="button" class="btn btn-sm" style="font-size:11px;padding:4px 9px;white-space:nowrap">+ 추가</button>' +
+        '</span>' +
+      '</div>' +
     '</div>' +
     '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font-size:11.5px">' +
       '<span id="drawer-cat-preview" style="color:var(--accent-cyan)">선택된 의도: ' + esc(gDrawerIntentTags.length ? gDrawerIntentTags.join(' · ') : '버튼을 누르거나 메모를 적어 주세요') + '</span>' +
       '<span id="drawer-add-status" class="card-subtext"></span>' +
     '</div>' +
-    '<div id="drawer-items-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px">' +
+    '<div style="border-top:1px solid var(--border-subtle);padding-top:10px">' +
+      (drawerCats.length ? '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px">' +
+        '<span class="card-subtext" style="font-size:11px">저장된 자료 보기:</span>' +
+        drawerCats.map((c) => {
+          const active = gDrawerCatFilter === c;
+          return '<button class="btn btn-sm btn-drawer-cat" data-cat="' + esc(c) + '" style="font-size:11px;padding:3px 9px;' + (active ? 'background:var(--accent-cyan);color:#030712;font-weight:700;' : '') + '">' + esc(c === 'ALL' ? '전체' : c) + '</button>';
+        }).join('') +
+      '</div>' : '') +
+      '<div id="drawer-items-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px">' +
       (filteredDrawer.length ? filteredDrawer.slice().reverse().map((it) => {
         const cats = Array.isArray(it.categories) && it.categories.length ? it.categories : ['기타'];
         const thumb = it.imagePath || (it.scenes && it.scenes[0] && it.scenes[0].image ? it.scenes[0].image : '');
@@ -3542,6 +3559,7 @@ function renderKnowledgeDrawerCardHtml() {
           (thumb ? '<div class="card-subtext" style="font-size:10.5px;margin-top:5px">그림 경로: ' + esc(thumb) + '</div>' : '') +
         '</div>';
       }).join('') : '<div class="card-subtext">아직 저장된 지식 자료가 없습니다. 위에서 유형을 고르고 링크나 글을 넣어 보세요.</div>') +
+      '</div>' +
     '</div>' +
   '</div>';
 }
@@ -3993,9 +4011,6 @@ function renderEpisodesTab() {
       '</div>' +
     '</div>';
   });
-
-  // 5. 하단: 📚 지식서랍 (수시 입력 4종 · Y1→Y2~Y4·B2·E2→Y6)
-  html += renderKnowledgeDrawerCardHtml();
 
   html += '</div>';
   return html;
@@ -5628,9 +5643,6 @@ function renderAbSimulatorTab() {
     (outs.length ? '<div class="bento-grid" style="padding:0;margin-top:8px">' + outs.map(x => winnerCard(x, '평소 대비 ' + (x.ratioLabel || '측정 전'))).join('') + '</div>'
       : '<div style="padding:20px;text-align:center;color:var(--text-muted)">해당 형식의 경쟁 아웃라이어가 없습니다.</div>') +
   '</div>';
-
-  // 5. 하단: 📚 지식서랍 (수시 입력 4종 · Y1→Y2~Y4·B2·E2→Y6)
-  html += renderKnowledgeDrawerCardHtml();
 
   html += '</div>';
   return html;

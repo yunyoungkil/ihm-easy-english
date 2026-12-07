@@ -155,6 +155,30 @@
         "type": "test",
         "files": ["scripts/tests/dashboard-fixes.test.mjs"]
       }
+    },
+    {
+      "id": "rep-20261207-drawer-tags-and-ui-bugs",
+      "stage": "Y1",
+      "relatedStages": ["S_REVIEW"],
+      "symptom": "12/07 지식서랍 실화면·로직 점검에서 ① 이미지 카드가 '기타'로만 분류되고 '이미지' 태그가 빠짐, ② 긴 이미지 주소가 카드 밖으로 넘치고 ID 배지가 2~3줄로 쪼개짐, ③ 모바일 폭에서 '서랍에 넣기' 버튼이 잘리고 탭이 숨겨짐, ④ 이미지 URL 자동 전환 후 유튜브·웹 URL로 되돌아가지 않음, ⑤ 웹 탭 붙여넣기 본문 유실, ⑥ 성적 동기화 시 customIntents 삭제, ⑦ 10MB 초과 이미지·미지원 형식·안전선 단건 검사·경고 테두리/조사 누락 등 복합 버그 확인",
+      "cause": "mapIntentTagsToCategories에 inputKind 기반 이미지 태그 및 스토리보드/로고 규칙이 빠졌고, 카드 CSS에 overflow-wrap/white-space:nowrap/모바일 1열 스택이 없었으며, drawerSourceEl.oninput·syncDrawerOutcomes·queueKnowledgeItem·verifyDrawerSafety에 상태 잠금·병합·검증 예외 처리가 누락됨",
+      "fix": {
+        "commits": ["3252fca6"],
+        "files": [
+          "scripts/design-drawer.mjs",
+          "scripts/youtube-analytics-server.mjs",
+          "scripts/test-client-syntax.mjs",
+          "scripts/tests/design-drawer.test.mjs",
+          "scripts/tests/dashboard-fixes.test.mjs"
+        ]
+      },
+      "verify": {
+        "type": "test",
+        "files": [
+          "scripts/tests/design-drawer.test.mjs",
+          "scripts/tests/dashboard-fixes.test.mjs"
+        ]
+      }
     }
   ]
 }

@@ -8,12 +8,17 @@ import {join} from 'node:path';
 import test from 'node:test';
 import {
   SYNC_ROOTS,
+  applyDeletedLedger,
   claudeProjectKey,
   envKeys,
   exportChats,
   findMyDrive,
+  isPathDeleted,
   mergeEnvText,
+  normalizeSyncTarget,
   planCopies,
+  purgePath,
+  readDeletedLedger,
   renderChatIndex,
   shouldSyncFile,
   slimAntigravityTranscript,
@@ -372,4 +377,82 @@ test('AI 티 검사 취향 파일: 드라이브로 나르고, 예전 다운로�
   assert.ok(!existsSync(join(project, 'tools', 'slop-rewrite', 'taste', 'README.md')), 'README는 git이 나르므로 옮기지 않는다');
   assert.equal(await adoptLegacyTaste({project, legacyDir: legacy}), 0, '이미 같으면 다시 복사하지 않는다');
   assert.equal(await adoptLegacyTaste({project, legacyDir: join(base, 'none')}), 0, '예전 위치가 없으면 아무것도 안 한다');
+});
+
+test('normalizeSyncTarget · isPathDeleted: 동기화 루트 하위 경로만 허용하고 폐기 시각 이하만 차단한다', () => {
+  assert.equal(normalizeSyncTarget('public\\reference\\design-drawer\\dd-1\\'), 'public/reference/design-drawer/dd-1');
+  assert.equal(normalizeSyncTarget('public/reference'), null, '루트 폴더 통째 삭제는 막는다');
+  assert.equal(normalizeSyncTarget('videos'), null, '루트 폴더 통째 삭제는 막는다');
+  assert.equal(normalizeSyncTarget('../outside'), null, '상위 폴더 이동은 막는다');
+  assert.equal(normalizeSyncTarget('C:/temp/a.jpg'), null, '절대 경로는 막는다');
+
+  const ledger = [{path: 'public/reference/design-drawer/dd-1', deletedAtMs: 100_000}];
+  assert.equal(isPathDeleted('public/reference/design-drawer/dd-1/001.jpg', 99_000, ledger), true);
+  assert.equal(isPathDeleted('public/reference/design-drawer/dd-1/001.jpg', 102_000, ledger), true, '2초 오차 이내면 폐기 대상');
+  assert.equal(isPathDeleted('public/reference/design-drawer/dd-1/001.jpg', 105_000, ledger), false, '폐기 뒤 새로 만든 파일은 살린다');
+  assert.equal(isPathDeleted('public/reference/other/001.jpg', 50_000, ledger), false);
+});
+
+test('공식 폐기 명부(purgePath · applyDeletedLedger): 한 PC에서 폐기하면 다른 PC가 다시 올리지 않고 자기 사본도 지운다', async () => {
+  const base = mkdtempSync(join(tmpdir(), 'pc-sync-purge-'));
+  const pc1 = join(base, 'pc1');
+  const pc2 = join(base, 'pc2');
+  const drive = join(base, 'drive', 'ihm-easy-english-sync');
+  const put = (root, rel, body, mtime) => {
+    const p = join(root, ...rel.split('/'));
+    mkdirSync(join(p, '..'), {recursive: true});
+    writeFileSync(p, body);
+    if (mtime) utimesSync(p, mtime, mtime);
+  };
+
+  const tOld = new Date('2026-12-07T00:00:00Z');
+  const tPurge = new Date('2026-12-07T04:30:00Z');
+  const tNew = new Date('2026-12-07T05:00:00Z');
+  const relFile = 'public/reference/design-drawer/dd-test/scenes/001.jpg';
+  const tracked = new Set(['public/reference/keep.txt']);
+  put(pc1, 'public/reference/keep.txt', 'tracked', tOld);
+  put(pc1, relFile, 'img1', tOld);
+
+  // PC1이 올리고 PC2가 내려받음
+  await syncFiles({direction: 'push', project: pc1, remoteRoot: drive, tracked, minFree: 0});
+  await syncFiles({direction: 'pull', project: pc2, remoteRoot: drive, tracked, minFree: 0});
+  assert.ok(existsSync(join(pc2, ...relFile.split('/'))));
+
+  // PC1이 공식 폐기 실행 → PC1과 드라이브에서 삭제되고 명부에 기록됨
+  const purged = await purgePath({
+    targetRel: 'public/reference/design-drawer/dd-test',
+    reason: '시험 이미지 폐기',
+    project: pc1,
+    remoteRoot: drive,
+    pc: 'PC1',
+    now: tPurge,
+    tracked,
+  });
+  assert.equal(purged.removedLocal, 1);
+  assert.equal(purged.removedRemote, 1);
+  assert.ok(!existsSync(join(pc1, 'public/reference/design-drawer/dd-test')));
+  assert.ok(!existsSync(join(drive, 'files', 'public/reference/design-drawer/dd-test')));
+
+  // 아직 사본을 가진 PC2가 sync(명부 적용 → pull → push)를 돌려도 드라이브로 다시 올리지 않고 PC2 사본도 삭제됨
+  const ledger = await readDeletedLedger(drive);
+  const applied2 = await applyDeletedLedger({project: pc2, remoteRoot: drive, tracked, deletedItems: ledger.items});
+  assert.equal(applied2.removedLocal, 1);
+  assert.ok(!existsSync(join(pc2, 'public/reference/design-drawer/dd-test')));
+
+  const push2 = await syncFiles({direction: 'push', project: pc2, remoteRoot: drive, tracked, minFree: 0, deletedItems: ledger.items});
+  assert.equal(push2.copied, 0);
+  const pull1 = await syncFiles({direction: 'pull', project: pc1, remoteRoot: drive, tracked, minFree: 0, deletedItems: ledger.items});
+  assert.equal(pull1.copied, 0);
+
+  // 폐기 시각 이후 새로 만든 파일은 정상 동기화됨
+  put(pc1, relFile, 'img2-new', tNew);
+  const pushNew = await syncFiles({direction: 'push', project: pc1, remoteRoot: drive, tracked, minFree: 0, deletedItems: ledger.items});
+  assert.equal(pushNew.copied, 1);
+  const pullNew = await syncFiles({direction: 'pull', project: pc2, remoteRoot: drive, tracked, minFree: 0, deletedItems: ledger.items});
+  assert.equal(pullNew.copied, 1);
+  assert.equal(readFileSync(join(pc2, ...relFile.split('/')), 'utf8'), 'img2-new');
+
+  // git 추적 파일·루트 폴더는 폐기 거부
+  await assert.rejects(() => purgePath({targetRel: 'public/reference/keep.txt', project: pc1, remoteRoot: drive, tracked}), /git이 추적하는 파일/);
+  await assert.rejects(() => purgePath({targetRel: 'public/reference', project: pc1, remoteRoot: drive, tracked}), /폐기할 수 없는 경로/);
 });

@@ -85,6 +85,7 @@
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc",
     "pc-sync": "node scripts/pc-sync.mjs sync",
+    "pc-sync:purge": "node scripts/pc-sync.mjs purge",
     "pc-sync:status": "node scripts/pc-sync.mjs status",
     "archive:media": "node scripts/archive-cold-media.mjs"
   },

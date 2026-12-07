@@ -11,7 +11,7 @@
 
 import {execFileSync, spawn} from 'node:child_process';
 import {createReadStream, existsSync, mkdirSync, readFileSync, statfsSync, writeFileSync} from 'node:fs';
-import {copyFile, mkdir, readdir, readFile, rename, stat, unlink, utimes, writeFile} from 'node:fs/promises';
+import {copyFile, mkdir, readdir, readFile, rename, rmdir, stat, unlink, utimes, writeFile} from 'node:fs/promises';
 import {homedir, hostname, tmpdir} from 'node:os';
 import {basename, dirname, extname, join} from 'node:path';
 import {createInterface} from 'node:readline';
@@ -21,6 +21,7 @@ const projectDir = dirname(dirname(fileURLToPath(import.meta.url)));
 
 export const SYNC_FOLDER = 'ihm-easy-english-sync';
 export const TASK_NAME = 'ihm-easy-english PC sync';
+export const DELETED_LEDGER_FILE = 'deleted-paths.json';
 const TMP_SUFFIX = '.pcsync-tmp';
 const MTIME_TOLERANCE_MS = 2000; // allow-literal: 파일 시스템마다 수정 시각 정밀도가 달라 2초 안 차이는 같은 파일로 본다
 const MIN_FREE_BYTES = 10 * 1024 ** 3; // allow-literal: 받기 때문에 이 PC 하드디스크가 10GB 아래로 내려가면 멈춘다(221GB 노트북, 2026-11-24)
@@ -172,9 +173,178 @@ export async function adoptLegacyTaste({project = projectDir, legacyDir = join(h
   return copied;
 }
 
+/**
+ * 공식 폐기 대상 경로를 정규화·검증한다.
+ * SYNC_ROOTS 중 하나의 하위 경로만 허용하고, 루트 폴더 자체·절대 경로·상위 이동(..)은 null로 막는다.
+ */
+export function normalizeSyncTarget(rawPath) {
+  const clean = String(rawPath || '').trim().replace(/\\/g, '/').replace(/^\/+|\/+$/g, '');
+  if (!clean || /^[a-zA-Z]:/.test(clean)) return null;
+  const parts = clean.split('/');
+  if (parts.some((p) => !p || p === '.' || p === '..')) return null;
+  const ok = SYNC_ROOTS.some((r) => clean.startsWith(`${r.rel}/`));
+  return ok ? clean : null;
+}
+
+/**
+ * 폐기 명부(deletedItems)에 의해 이 파일이 폐기된 상태인지 판정한다.
+ * 폐기 시각(deletedAtMs + 오차 허용) 이하의 파일만 폐기 대상이고, 이후 새로 만든 파일은 살린다.
+ */
+export function isPathDeleted(relPath, mtimeMs, deletedItems = []) {
+  const clean = String(relPath || '').replace(/\\/g, '/').replace(/^\/+|\/+$/g, '');
+  if (!clean || !Array.isArray(deletedItems) || !deletedItems.length) return false;
+  for (const item of deletedItems) {
+    const p = String(item?.path || '').replace(/\\/g, '/').replace(/^\/+|\/+$/g, '');
+    if (!p) continue;
+    if (clean === p || clean.startsWith(`${p}/`)) {
+      const delMs = Number(item?.deletedAtMs);
+      if (Number.isFinite(delMs) && Number.isFinite(mtimeMs) && mtimeMs <= delMs + MTIME_TOLERANCE_MS) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+/** 드라이브의 공식 폐기 명부(deleted-paths.json)를 읽는다. 없으면 빈 명부를 돌려준다. */
+export async function readDeletedLedger(remoteRoot) {
+  const ledgerPath = join(remoteRoot, DELETED_LEDGER_FILE);
+  try {
+    const raw = await readFile(ledgerPath, 'utf8');
+    const parsed = JSON.parse(raw.replace(/^\uFEFF/, ''));
+    const items = Array.isArray(parsed?.items) ? parsed.items : [];
+    return {version: 1, items};
+  } catch {
+    return {version: 1, items: []};
+  }
+}
+
+/** 드라이브의 공식 폐기 명부(deleted-paths.json)를 원자적으로 저장한다. */
+export async function writeDeletedLedger(remoteRoot, doc) {
+  await mkdir(remoteRoot, {recursive: true});
+  const ledgerPath = join(remoteRoot, DELETED_LEDGER_FILE);
+  const tmp = ledgerPath + TMP_SUFFIX;
+  const payload = {version: 1, items: Array.isArray(doc?.items) ? doc.items : []};
+  await writeFile(tmp, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
+  await rename(tmp, ledgerPath);
+  return payload;
+}
+
+async function removeTargetUnderBase({baseDir, targetRel, deletedAtMs, tracked, protectTracked, log, label}) {
+  const abs = join(baseDir, ...targetRel.split('/'));
+  const st = await statOrNull(abs);
+  if (!st) return {removed: 0, errors: []};
+  const errors = [];
+  let removed = 0;
+
+  if (st.isFile()) {
+    if (protectTracked && tracked?.has(targetRel)) return {removed: 0, errors: []};
+    if (st.mtimeMs <= deletedAtMs + MTIME_TOLERANCE_MS) {
+      try {
+        await unlink(abs);
+        removed++;
+        log(`폐기 삭제(${label}) ${targetRel}`);
+      } catch (err) {
+        errors.push(`${label} ${targetRel}: ${err.message}`);
+      }
+    }
+    return {removed, errors};
+  }
+
+  if (!st.isDirectory()) return {removed: 0, errors: []};
+
+  const walkRemove = async (dirAbs, relPrefix) => {
+    let entries;
+    try { entries = await readdir(dirAbs, {withFileTypes: true}); } catch { return true; }
+    let allEmpty = true;
+    for (const e of entries) {
+      if (e.isSymbolicLink()) { allEmpty = false; continue; }
+      const childRel = `${relPrefix}/${e.name}`;
+      const childAbs = join(dirAbs, e.name);
+      if (e.isDirectory()) {
+        const subEmpty = await walkRemove(childAbs, childRel);
+        if (subEmpty) {
+          try { await rmdir(childAbs); } catch { allEmpty = false; }
+        } else {
+          allEmpty = false;
+        }
+      } else if (e.isFile()) {
+        if (protectTracked && tracked?.has(childRel)) { allEmpty = false; continue; }
+        try {
+          const cst = await stat(childAbs);
+          if (cst.mtimeMs <= deletedAtMs + MTIME_TOLERANCE_MS) {
+            await unlink(childAbs);
+            removed++;
+            log(`폐기 삭제(${label}) ${childRel}`);
+          } else {
+            allEmpty = false;
+          }
+        } catch (err) {
+          allEmpty = false;
+          errors.push(`${label} ${childRel}: ${err.message}`);
+        }
+      } else {
+        allEmpty = false;
+      }
+    }
+    return allEmpty;
+  };
+
+  const dirEmpty = await walkRemove(abs, targetRel);
+  const isRoot = SYNC_ROOTS.some((r) => r.rel === targetRel);
+  if (dirEmpty && !isRoot) {
+    try { await rmdir(abs); } catch { /* 이미 비었거나 사용 중 */ }
+  }
+  return {removed, errors};
+}
+
+/**
+ * 폐기 명부(deletedItems)에 따라 이 PC와 드라이브 양쪽에서 폐기된 파일·빈 폴더를 지운다.
+ */
+export async function applyDeletedLedger({project = projectDir, remoteRoot, tracked = null, deletedItems = null, log = () => {}} = {}) {
+  const items = Array.isArray(deletedItems) ? deletedItems : (await readDeletedLedger(remoteRoot)).items;
+  let removedLocal = 0;
+  let removedRemote = 0;
+  const errors = [];
+  for (const item of items) {
+    const norm = normalizeSyncTarget(item?.path);
+    const delMs = Number(item?.deletedAtMs);
+    if (!norm || !Number.isFinite(delMs)) continue;
+    const loc = await removeTargetUnderBase({baseDir: project, targetRel: norm, deletedAtMs: delMs, tracked, protectTracked: true, log, label: '이 PC'});
+    const rem = await removeTargetUnderBase({baseDir: join(remoteRoot, 'files'), targetRel: norm, deletedAtMs: delMs, tracked, protectTracked: false, log, label: '드라이브'});
+    removedLocal += loc.removed;
+    removedRemote += rem.removed;
+    errors.push(...loc.errors, ...rem.errors);
+  }
+  return {removedLocal, removedRemote, errors};
+}
+
+/**
+ * 공식 폐기: 대상 경로를 폐기 명부에 등록하고 이 PC와 드라이브에서 즉시 삭제한다.
+ */
+export async function purgePath({targetRel, reason = '', project = projectDir, remoteRoot, pc = hostname(), now = new Date(), tracked = null, log = () => {}} = {}) {
+  const norm = normalizeSyncTarget(targetRel);
+  if (!norm) {
+    throw new Error(`폐기할 수 없는 경로입니다(${targetRel}). 동기화 대상 폴더(videos, public/reference 등) 안의 하위 파일·폴더만 폐기할 수 있습니다.`);
+  }
+  if (tracked && tracked.has(norm)) {
+    throw new Error(`git이 추적하는 파일(${norm})은 PC 동기화 폐기 대상이 아닙니다. git으로 삭제하세요.`);
+  }
+  const ledger = await readDeletedLedger(remoteRoot);
+  const deletedAt = now.toISOString();
+  const deletedAtMs = now.getTime();
+  const entry = {path: norm, deletedAt, deletedAtMs, by: pc, reason: String(reason || '').trim()};
+  const idx = ledger.items.findIndex((i) => normalizeSyncTarget(i?.path) === norm);
+  if (idx >= 0) ledger.items[idx] = entry;
+  else ledger.items.push(entry);
+  await writeDeletedLedger(remoteRoot, ledger);
+  const applied = await applyDeletedLedger({project, remoteRoot, tracked, deletedItems: ledger.items, log});
+  return {path: norm, deletedAt, ...applied};
+}
+
 /** 프로젝트 재료를 드라이브와 맞춘다. direction: 'push' | 'pull' */
-export async function syncFiles({direction, project = projectDir, remoteRoot, tracked, minFree = MIN_FREE_BYTES, log = () => {}}) {
-  const result = {copied: 0, bytes: 0, skippedForSpace: 0, errors: []};
+export async function syncFiles({direction, project = projectDir, remoteRoot, tracked, minFree = MIN_FREE_BYTES, deletedItems = [], log = () => {}}) {
+  const result = {copied: 0, bytes: 0, skippedForSpace: 0, skippedDeleted: 0, errors: []};
   for (const root of SYNC_ROOTS) {
     const local = join(project, ...root.rel.split('/'));
     const remote = join(remoteRoot, 'files', ...root.rel.split('/'));
@@ -183,6 +353,10 @@ export async function syncFiles({direction, project = projectDir, remoteRoot, tr
     const [from, to, fromMap, toMap] = direction === 'push' ? [local, remote, localFiles, remoteFiles] : [remote, local, remoteFiles, localFiles];
     for (const {rel} of planCopies(fromMap, toMap)) {
       const meta = fromMap.get(rel);
+      if (isPathDeleted(`${root.rel}/${rel}`, meta.mtimeMs, deletedItems)) {
+        result.skippedDeleted++;
+        continue;
+      }
       if (direction === 'pull' && freeBytes(project) - meta.size < minFree) {
         result.skippedForSpace++;
         continue;
@@ -839,9 +1013,11 @@ async function main(argv) {
 
   if (cmd === 'status') {
     const all = await readStatuses(remoteRoot);
+    const ledger = await readDeletedLedger(remoteRoot);
     say(`보관함: ${remoteRoot}`);
     for (const s of all) say(`- ${s.pc}: 마지막 실행 ${kst(s.at)} · 받기 ${s.pulled}개 · 올리기 ${s.pushed}개 · 대화 ${s.chats}개${s.errors ? ` · 오류 ${s.errors}개` : ''}`);
     say(`자동 실행(이 PC): ${scheduleInstalled() ? '있음' : '없음'}`);
+    say(`폐기 명부: ${ledger.items.length}건`);
     say(await secretsStatusLine(projectDir, remoteRoot));
     return;
   }
@@ -849,8 +1025,38 @@ async function main(argv) {
     say(ensureSchedule());
     return;
   }
+  if (cmd === 'purge' || cmd === 'delete') {
+    const positional = argv.filter((a) => !a.startsWith('--'));
+    const target = positional[1];
+    const reasonArg = argv.find((a) => a.startsWith('--reason='));
+    const reason = reasonArg ? reasonArg.slice('--reason='.length) : '';
+    if (!target) {
+      say('쓰는 법: node scripts/pc-sync.mjs purge <경로> [--reason="사유"]');
+      process.exitCode = 1;
+      return;
+    }
+    const release = acquireLock();
+    if (!release) {
+      say('다른 받기·올리기가 이미 돌고 있어 잠시 뒤 다시 실행해 주세요.');
+      process.exitCode = 1;
+      return;
+    }
+    try {
+      const tracked = trackedFiles(projectDir);
+      const log = quiet ? () => {} : (m) => console.log(`  ${m}`);
+      const r = await purgePath({targetRel: target, reason, project: projectDir, remoteRoot, pc, tracked, log});
+      say(`폐기 완료: ${r.path} (이 PC ${r.removedLocal}개 · 드라이브 ${r.removedRemote}개 삭제, 폐기 명부 등록)`);
+      if (r.errors.length) {
+        say(`오류 ${r.errors.length}개: ${r.errors.slice(0, 5).join(' / ')}`);
+        process.exitCode = 1;
+      }
+    } finally {
+      await release();
+    }
+    return;
+  }
   if (cmd !== 'sync' && cmd !== 'pull' && cmd !== 'push' && cmd !== 'chats') {
-    say('쓰는 법: node scripts/pc-sync.mjs [sync|pull|push|chats|status|install-schedule] [--quiet]');
+    say('쓰는 법: node scripts/pc-sync.mjs [sync|pull|push|chats|purge <경로>|status|install-schedule] [--quiet]');
     return;
   }
 
@@ -866,7 +1072,7 @@ async function main(argv) {
       say('git 추적 목록을 못 읽어 재료는 나르지 않습니다(추적 파일 보호).');
     }
     const log = quiet ? () => {} : (m) => console.log(`  ${m}`);
-    const summary = {pc, at: new Date().toISOString(), pulled: 0, pushed: 0, chats: 0, skippedForSpace: 0, errors: 0, errorSamples: []};
+    const summary = {pc, at: new Date().toISOString(), pulled: 0, pushed: 0, purgedLocal: 0, purgedRemote: 0, chats: 0, skippedForSpace: 0, errors: 0, errorSamples: []};
     if (cmd === 'sync' || cmd === 'pull' || cmd === 'push') {
       // 비밀 단계가 실패해도 미디어 동기화는 막지 않는다. 값은 출력하지 않고 이름·개수만 남긴다.
       try {
@@ -885,8 +1091,23 @@ async function main(argv) {
         summary.errorSamples.push(`비밀 파일 단계: ${err && err.code ? err.code : '실패'}`);
       }
     }
+    let deletedItems = [];
+    if (tracked && (cmd === 'sync' || cmd === 'pull' || cmd === 'push')) {
+      const ledger = await readDeletedLedger(remoteRoot);
+      deletedItems = ledger.items;
+      if (deletedItems.length) {
+        const p = await applyDeletedLedger({project: projectDir, remoteRoot, tracked, deletedItems, log});
+        summary.purgedLocal = p.removedLocal;
+        summary.purgedRemote = p.removedRemote;
+        summary.errors += p.errors.length;
+        summary.errorSamples.push(...p.errors.slice(0, 5));
+        if (p.removedLocal || p.removedRemote) {
+          say(`폐기 명부 정리: 이 PC ${p.removedLocal}개 · 드라이브 ${p.removedRemote}개 삭제`);
+        }
+      }
+    }
     if (tracked && (cmd === 'sync' || cmd === 'pull')) {
-      const r = await syncFiles({direction: 'pull', remoteRoot, tracked, log});
+      const r = await syncFiles({direction: 'pull', remoteRoot, tracked, deletedItems, log});
       Object.assign(summary, {pulled: r.copied, skippedForSpace: r.skippedForSpace});
       summary.errors += r.errors.length;
       summary.errorSamples.push(...r.errors.slice(0, 5));
@@ -902,7 +1123,7 @@ async function main(argv) {
       }
     }
     if (tracked && (cmd === 'sync' || cmd === 'push')) {
-      const r = await syncFiles({direction: 'push', remoteRoot, tracked, log});
+      const r = await syncFiles({direction: 'push', remoteRoot, tracked, deletedItems, log});
       summary.pushed = r.copied;
       summary.errors += r.errors.length;
       summary.errorSamples.push(...r.errors.slice(0, 5));

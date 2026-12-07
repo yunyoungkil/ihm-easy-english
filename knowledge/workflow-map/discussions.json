@@ -7852,5 +7852,82 @@
       }
     ],
     "comments": {}
+  },
+  {
+    "id": "2026-12-07-chat-pc-sync-purge-ledger",
+    "date": "2026-12-07",
+    "status": "applied",
+    "source": "chat",
+    "title": "대화 결정: PC 동기화에 공식 폐기 명부(deleted-paths.json)를 도입해 폐기한 파일이 다른 PC에서 되살아나지 않게 막는다",
+    "summary": "대표님 지적(2026-12-07): 삭제한 디자인 서랍 시험 이미지(dd-20261207-1)가 다른 PC의 10분 동기화로 드라이브에 다시 올라와 이 PC로 되살아났다. 평소 실수 삭제는 연쇄 삭제를 막되, 공식 폐기 명령(purge)은 명부에 기록해 양쪽에서 영구 삭제한다.",
+    "why": "pc-sync.mjs가 실수 방지를 위해 삭제를 전파하지 않아, 한쪽 PC에서 폐기해도 켜져 있던 다른 PC가 사본을 다시 올리는 좀비 부활 문제가 발생했다.",
+    "currentAndGaps": [
+      "전: pc-sync.mjs에 공식 폐기 기록(tombstone)이 없어, 지운 폴더를 다른 PC가 10분마다 다시 올렸다."
+    ],
+    "proposal": [
+      "드라이브 공유 보관함에 deleted-paths.json 공식 폐기 명부를 두고, npm run pc-sync:purge로 폐기 시 명부 등록 + 이 PC·드라이브 즉시 삭제를 수행한다.",
+      "sync/pull/push 시작 시 명부를 먼저 적용해 폐기 시각 이하의 사본은 올리지 않고 자동 삭제하며, 폐기 뒤 새로 만든 파일만 살린다."
+    ],
+    "tradeoffs": [
+      "탐색기에서 손으로 지운 파일은 기존처럼 보호되고, 정말 지울 것만 pc-sync:purge로 폐기해야 다른 PC 사본도 지워진다.",
+      "이미 켜져 있는 다른 PC(DESKTOP-GPI3LM1)도 새 코드를 한 번 받아야 폐기 명부를 읽고 자기 사본을 지운다."
+    ],
+    "relatedFiles": [
+      {
+        "path": "scripts/pc-sync.mjs",
+        "label": "PC 2대 자료 공유·공식 폐기 명부"
+      },
+      {
+        "path": "package.json",
+        "label": "pc-sync:purge 명령 등록"
+      }
+    ],
+    "appliedItems": {
+      "pc-sync-purge-ledger": {
+        "state": "active",
+        "note": "공식 폐기 명부(deleted-paths.json)로 폐기 파일 양쪽 영구 삭제 및 재업로드 차단",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/pc-sync.test.mjs",
+              "has": "공식 폐기 명부(purgePath · applyDeletedLedger): 한 PC에서 폐기하면 다른 PC가 다시 올리지 않고 자기 사본도 지운다"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/pc-sync.mjs",
+            "has": "export async function purgePath("
+          },
+          {
+            "path": "package.json",
+            "has": "\"pc-sync:purge\""
+          }
+        ],
+        "stageBody": [
+          {
+            "stage": "S_REVIEW",
+            "has": "PC 2대 대용량 자료·대화 공유 및 공식 폐기 명부(npm run pc-sync)"
+          }
+        ],
+        "verify": {
+          "evidence": "2026-12-07 pc-sync.mjs purge로 dd-20261207-1 114개 파일 이 PC·드라이브 양쪽 삭제 및 deleted-paths.json 등록 후 pc-sync.mjs sync 실행 시 받기 0개·폴더 부활 없음 확인."
+        }
+      }
+    },
+    "linkItems": [
+      {
+        "id": "pc-sync-purge-ledger",
+        "label": "✅ PC 동기화 공식 폐기 명부"
+      }
+    ],
+    "suggestedLinks": [
+      {
+        "itemId": "pc-sync-purge-ledger",
+        "stageId": "S_REVIEW"
+      }
+    ],
+    "comments": {}
   }
 ]

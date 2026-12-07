@@ -1,5 +1,101 @@
 [
   {
+    "id": "2026-12-07-chat-work-rules-in-mindmap",
+    "date": "2026-12-07",
+    "status": "applied",
+    "source": "chat",
+    "title": "대화 결정: 버그 수정 3종 기록과 작업·기록 규칙 6개를 마인드맵 대장·화면·저장 전 자동 검사에 연결",
+    "summary": "운영 지도(AGENTS.md)에만 적혀 있던 버그 수정 3종 기록(메모함 버그 + 수리 근거 + 진행 중 논의 코멘트)과 대화·검수·확인 규칙 6개(workRules W01~W06)를 마인드맵 지키는 것 대장·AI 진입점·S-검수 본문에 올리고, 새 수리 기록 추가 시 메모함 버그·논의 연결 누락을 저장 전 자동 검사에서 차단한다.",
+    "why": "12/07 대표님 지적: 수리 근거(repairs.json)만 적고 메모함 버그와 진행 중 논의 코멘트를 빠뜨리는 실수를 막기 위해, 빠진 작업·기록 규칙을 마인드맵과 자동 검사에 직접 연결한다.",
+    "currentAndGaps": [
+      "전: 메모함 버그·논의 코멘트·화면 직접 확인 규칙이 AGENTS.md 글에만 있어 마인드맵 수리 순서와 저장 전 검사에 빠짐이 있었다."
+    ],
+    "proposal": [
+      "charter.json에 작업·기록 규칙 6개(workRules W01~W06)를 추가해 지도 맨 위 판·AI 진입점·S-검수 본문에 노출",
+      "commit-guard.mjs와 repair-records.mjs에서 새 수리 기록 추가 시 메모함 버그·논의 코멘트 연결 누락을 자동 차단"
+    ],
+    "tradeoffs": [
+      "과거 수리 기록 10건은 기존 기록 그대로 두고, 새로 추가되는 수리 기록부터 3종 연결(또는 명시 사유)을 강제한다."
+    ],
+    "relatedFiles": [
+      {
+        "path": "knowledge/workflow-map/charter.json",
+        "label": "지도 맨 위 판 대장"
+      },
+      {
+        "path": "scripts/repair-records.mjs",
+        "label": "수리 기록·교차 연결 검사"
+      },
+      {
+        "path": "scripts/commit-guard.mjs",
+        "label": "저장 전 자동 검사"
+      },
+      {
+        "path": "scripts/workflow-map.mjs",
+        "label": "연결 지도 생성기"
+      }
+    ],
+    "appliedItems": {
+      "work-rules-in-mindmap": {
+        "state": "active",
+        "note": "작업·기록 규칙 6개(W01~W06) 대장·지도·S-검수 반영 및 버그 3종 교차 연결 차단",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/workflow-charter.test.mjs",
+              "has": "assert.equal(charter.workRules.length, 6);"
+            },
+            {
+              "path": "scripts/tests/repair-records.test.mjs",
+              "has": "validateRepairCrossLinks: 새 수리 기록에 메모함 버그·논의 연결이 빠지면 막는다"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "knowledge/workflow-map/charter.json",
+            "has": "\"workRules\":"
+          },
+          {
+            "path": "scripts/workflow-map.mjs",
+            "has": "작업·기록 규칙"
+          },
+          {
+            "path": "scripts/repair-records.mjs",
+            "has": "export function validateRepairCrossLinks"
+          },
+          {
+            "path": "scripts/commit-guard.mjs",
+            "has": "validateRepairCrossLinks"
+          }
+        ],
+        "verify": {
+          "evidence": "npm run workflow-map 실행, npm test 전체 통과, /workflow-map 크롬 실화면에서 작업·기록 규칙 6개·메모함 bug-20261207-4·지식서랍 1-1 코멘트 확인"
+        },
+        "stageBody": [
+          {
+            "stage": "S_REVIEW",
+            "has": "버그 수정 3종 기록"
+          }
+        ]
+      }
+    },
+    "linkItems": [
+      {
+        "id": "work-rules-in-mindmap",
+        "label": "✅ 작업·기록 규칙 6개 마인드맵 연결 및 버그 3종 기록 차단"
+      }
+    ],
+    "suggestedLinks": [
+      {
+        "itemId": "work-rules-in-mindmap",
+        "stageId": "S_REVIEW"
+      }
+    ],
+    "comments": {}
+  },
+  {
     "id": "2026-12-06-plan-knowledge-drawer",
     "date": "2026-12-06",
     "status": "discussing",
@@ -172,6 +268,11 @@
             "text": "대표님 피드백(19:11) 반영: ① 대시보드 상단·좌측 메뉴에 '📚 지식서랍' 전용 탭을 따로 분리(기존 3개 탭 아래 중복 카드 제거), ② 헷갈리던 맨 위 분류 버튼 제거 후 카드가 1건 이상 쌓였을 때만 아래 목록 위에 실제 분류 필터 표시, ③ '새 의도 버튼 만들기(+ 추가)'를 입력 줄에서 아래 의도 버튼 구역(3줄)으로 이동했습니다.",
             "by": "AI",
             "at": "2026-12-07T19:13:08+09:00"
+          },
+          {
+            "text": "지식서랍 1-1 실화면·코드 복합 버그 일괄 수정 완료(커밋 3252fca6, 메모 bug-20261207-4, 수리 rep-20261207-drawer-tags-and-ui-bugs): ① 이미지 자료에 '이미지'·'화면 구성' 태그 자동 부착(기존 dd-20261207-2·-3도 보정해 '기타' 해소), ② 긴 이미지 주소 카드 넘침·ID 배지 쪼개짐·모바일 '서랍에 넣기' 버튼 잘림 및 탭 숨김 수정, ③ 이미지 URL 자동 전환 후 유튜브·웹 복귀 및 안내 문구 갱신·저장 후 수동 잠금 해제, ④ 웹 탭 붙여넣기 본문 보존·특수문자 복원·메뉴 잡음 제거, ⑤ 성적 동기화 시 customIntents 보존·동일 URL 중복 병합·10MB/미지원 이미지 차단·안전선 imagePath 검사 추가. npm test 1445/1445, test-client-syntax 및 크롬 PC·모바일 실화면 재검증 통과.",
+            "by": "AI",
+            "at": "2026-12-07T21:12:03+09:00"
           }
         ]
       }

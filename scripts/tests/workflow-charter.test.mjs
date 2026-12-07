@@ -74,6 +74,14 @@ test('실제 대장: 고정 안전선 23개가 모두 있고, 원본 문구·검
   assert.equal(charter.mindmapPrinciples.length, 5);
   assert.ok(charter.mindmapPrinciples.every((p) => p.source?.path === 'AGENTS.md'));
   assert.equal(charter.repairRules.length, 5);
+  assert.equal(charter.workRules.length, 6);
+  assert.equal(check.workRules.length, 6);
+  const summaryMd = renderCharterSummary(charter, check).join('\n');
+  assert.match(summaryMd, /작업·기록 규칙 6개/);
+  assert.match(summaryMd, /버그 수정 3종 세트 기록/);
+  const boardHtml = renderCharterBoardHtml(charter, check);
+  assert.match(boardHtml, /작업·기록 규칙 6개/);
+  assert.match(boardHtml, /버그 수정 3종 세트 기록/);
 });
 
 test('findCharterSyncProblems(4-3): 원본 문서 문구가 바뀌었는데 대장이 그대로면 커밋을 막고, 같이 맞추면 통과한다', async () => {
@@ -99,4 +107,11 @@ test('findCharterSyncProblems(4-3): 원본 문서 문구가 바뀌었는데 대�
   syncedCharter.channelSlogan = {text: '바뀐 슬로건', source: {path: 'a.md', has: '바뀐 슬로건'}};
   const syncedFiles = {...brokenFiles, [CHARTER_REL]: JSON.stringify(syncedCharter)};
   assert.deepEqual(await findCharterSyncProblems(['a.md', CHARTER_REL], (p) => syncedFiles[p] || ''), []);
+
+  // workRules 원본 문구 어긋남도 차단한다
+  const wrCharter = sample();
+  wrCharter.workRules = [{id: 'W01', n: '①', name: '테스트 규칙', source: {path: 'a.md', has: '사명은 고정'}}];
+  const wrBroken = {...disk, [CHARTER_REL]: JSON.stringify(wrCharter), 'a.md': '바뀐 문구 · 탈평균 · 3060 · 날조 · 워터마크'};
+  const wrMsgs = await findCharterSyncProblems(['a.md'], (p) => wrBroken[p] || '');
+  assert.ok(wrMsgs.some((m) => m.startsWith('[원본↔지도 대장 어긋남]')));
 });

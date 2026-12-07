@@ -884,6 +884,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       '저장 안전선(비밀·참고자료·10MB+·미디어·위험 git 명령·가짜 성과 숫자·과장 완료 표현 차단)',
       '결정 반영(wiredIn)·결정적 검사(check)·단계 본문(stageBody)·원본↔대장 동기화 잠금(charter.json)',
       '옛 도구 30개 재발 차단 및 지도 최신 생성(npm run workflow-map)·수리 근거 기록(repairs.json)',
+      '버그 수정 3종 기록(수리 근거 repairs.json + 메모함 버그 work-memos.json + 관련 진행 중 논의 코멘트 discussions.json) 및 화면 변경 시 서버 재시작·브라우저 직접 확인',
       '14일 주기 위키 정리 도래 확인',
     ],
   },
@@ -1279,23 +1280,25 @@ export function checkCharter(charter, readText) {
     if (sl.source) hasText(sl.source, `슬로건 연결 고리 ${label} 원본`);
     return sl;
   });
-  const repairRules = (Array.isArray(charter.repairRules) ? charter.repairRules : []).map((rr, i) => {
+  const checkRuleList = (list, label) => (Array.isArray(list) ? list : []).map((rr, i) => {
     const name = `${rr.n || ''} ${rr.name || rr.id || `#${i + 1}`}`.trim();
-    if (rr.source) hasText(rr.source, `수리 규칙 ${name} 원본`);
+    if (rr.source) hasText(rr.source, `${label} ${name} 원본`);
     const stages = Array.isArray(rr.stages) ? rr.stages : [];
-    if (!stages.length) problems.push(`수리 규칙 ${name}: 지키는 단계가 비어 있음`);
-    for (const st of stages) if (!VALID_STAGE_IDS.has(st)) problems.push(`수리 규칙 ${name}: 없는 단계 ${st}`);
+    if (!stages.length) problems.push(`${label} ${name}: 지키는 단계가 비어 있음`);
+    for (const st of stages) if (!VALID_STAGE_IDS.has(st)) problems.push(`${label} ${name}: 없는 단계 ${st}`);
     const c = rr.check || {};
     const by = Array.isArray(c.by) ? c.by : [];
     if (c.deterministic === false) {
-      if (!String(c.why || '').trim()) problems.push(`수리 규칙 ${name}: 사람 판단이면 이유(why)를 적는다`);
+      if (!String(c.why || '').trim()) problems.push(`${label} ${name}: 사람 판단이면 이유(why)를 적는다`);
     } else if (!by.length) {
-      problems.push(`수리 규칙 ${name}: 검사 코드 위치(by)가 비어 있음`);
+      problems.push(`${label} ${name}: 검사 코드 위치(by)가 비어 있음`);
     }
-    by.forEach((b) => hasText(b, `수리 규칙 ${name} 검사 코드`));
+    by.forEach((b) => hasText(b, `${label} ${name} 검사 코드`));
     return rr;
   });
-  return {ok: problems.length === 0, problems, gaps, counts, lines, sloganLinks, repairRules};
+  const repairRules = checkRuleList(charter.repairRules, '수리 규칙');
+  const workRules = checkRuleList(charter.workRules, '작업·기록 규칙');
+  return {ok: problems.length === 0, problems, gaps, counts, lines, sloganLinks, repairRules, workRules};
 }
 
 /** 단계별로 그 단계에 붙은 슬로건 연결 고리. */
@@ -2700,6 +2703,15 @@ export function renderCharterSummary(charter, check) {
       out.push(`  - ${rr.n || ''} ${rr.name} — ${rr.line} [${(rr.stages || []).join(', ')}] ${how}`);
     }
   }
+  if (check?.workRules?.length) {
+    out.push(`- 작업·기록 규칙 ${check.workRules.length}개:`);
+    for (const wr of check.workRules) {
+      const how = wr.check?.deterministic === false
+        ? `👤 사람 판단: ${wr.check.why}`
+        : `✅ ${(wr.check?.by || []).map((b) => `\`${b.path}\``).join(', ')}${wr.check?.human ? ` · 👤 ${wr.check.human}` : ''}`;
+      out.push(`  - ${wr.n || ''} ${wr.name} — ${wr.line} [${(wr.stages || []).join(', ')}] ${how}`);
+    }
+  }
   out.push('');
   return out;
 }
@@ -2725,7 +2737,7 @@ export function renderAiSummary(state) {
     `# 워크플로우 지도 — AI 진입점 (문제 수정 ${state.lastRepairAt || state.generatedAt} · 상태 확인 ${state.lastStatusChangeAt || state.generatedAt})`,
     '',
     '> 읽는 법(토큰 절약): 전체를 읽지 않는다. ① 아래 "지금 고칠 곳"만 읽는다 → ② 그 단계는 `### Y1`처럼 주소로 찾아 그 절만 읽는다 → ③ 루프 전체를 따라갈 때는 `### 루프 · 유튜브 영상 루프`처럼 루프 이름으로 찾는다 → ④ 데이터 문제는 "데이터 대장"에서 파일 이름으로 찾는다.',
-    '> 수리 순서: 빨간불이면 그 단계 지난 수리 근거부터 읽고 → 같은 원인인지 확인한 뒤 고친다 → 같은 원인이 두 번째면 자동 검사로 올릴지 대표님께 제안한다.',
+    '> 수리 순서: 빨간불이면 그 단계 지난 수리 근거부터 읽고 → 같은 원인인지 확인한 뒤 고친다 → 버그를 고치면 수리 근거(repairs.json) + 메모함 버그 등록·완료(work-memos.json) + 관련 진행 중 논의 코멘트(discussions.json) 3종을 함께 남기고 npm run workflow-map으로 갱신한다 → 같은 원인이 두 번째면 자동 검사로 올릴지 대표님께 제안한다.',
     '> 여기 적힌 경로로 바로 가서 고치고, 다른 문서를 뒤지지 않는다. 고친 뒤 `npm run workflow-map`으로 이 파일을 다시 만들어 확인한다. 정책·규칙은 각 단계의 "정책·규칙"과 "반영된 결정"에 있다.',
     `> 작업 단계 ${c.stagesTotal}개: 정상 ${c.stagesOk} · 점검 필요 ${c.stagesStale} · 대표님 확인 대기 ${c.stagesWaiting ?? 0} · 고장 ${c.stagesBroken} / 데이터 파일 ${model.counts.files}개 / 매일 루프 ${model.counts.loopSteps}단계(마지막 실행 ${model.loop.ageText || '기록 없음'}, 실패 ${model.counts.loopFailed})`,
     `> 결정 반영 확인: 확인됨 ${state.decisionWiring?.verified ?? 0} · ❌ 빠짐 ${state.decisionWiring?.missing?.length ?? 0} · 반영 위치 미기록 ${state.decisionWiring?.unverified?.length ?? 0} (결정마다 discussions.json appliedItems.wiredIn = [{path, has}]에 붙은 곳을 적으면 지도가 매번 확인한다)`,
@@ -3827,7 +3839,8 @@ export function renderCharterBoardHtml(charter, check) {
     + `<table><tr><th>번호</th><th>갈래</th><th>안전선</th><th>지키는 단계</th><th>어떻게 지키나</th></tr>${rows}</table>`
     + (charter.freeZone?.length ? `<div class="cb-slogan"><b>자유 영역(고정 금지)</b> ${charter.freeZone.map(e).join(' · ')}</div>` : '')
     + (charter.sloganLinks?.length ? `<div class="cb-slogan"><b>슬로건 연결 고리</b> ${charter.sloganLinks.map((sl) => `${e(sl.line)} [${e((sl.stages || []).join(' · '))}] ${(sl.refs || []).map(fileBtn).join('')}`).join(' / ')}</div>` : '')
-    + (check?.repairRules?.length ? `<div class="cb-slogan"><b>수리 기록 규칙 5개</b> ${check.repairRules.map((rr) => `${e(rr.n)} ${e(rr.name)}(${rr.check?.deterministic === false ? '👤' : '✅'})`).join(' · ')}</div>` : '')
+    + (check?.repairRules?.length ? `<div class="cb-slogan"><b>수리 기록 규칙 ${check.repairRules.length}개</b> ${check.repairRules.map((rr) => `${e(rr.n)} ${e(rr.name)}(${rr.check?.deterministic === false ? '👤' : '✅'})`).join(' · ')}</div>` : '')
+    + (check?.workRules?.length ? `<div class="cb-slogan"><b>작업·기록 규칙 ${check.workRules.length}개</b> ${check.workRules.map((wr) => `${e(wr.n)} ${e(wr.name)}(${wr.check?.deterministic === false ? '👤' : '✅'})`).join(' · ')}</div>` : '')
     + '</div></details>';
 }
 

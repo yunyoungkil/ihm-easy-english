@@ -307,10 +307,10 @@ export function findMissingDiscussionPlans(staged, before = []) {
 /**
  * 수리 기록(D-3)을 저장하기 전에 빈 칸·없는 단계·없는 저장 번호가 있는지 확인한다.
  */
-export async function findRepairRecordProblems(repairsDoc, {commitExists} = {}) {
+export async function findRepairRecordProblems(repairsDoc, {commitExists, beforeDoc = null, workMemos = null, discussions = null} = {}) {
   if (!repairsDoc) return ['[수리 기록 오류] knowledge/workflow-map/repairs.json을 JSON으로 읽을 수 없음'];
   const {WORKFLOW_STAGES} = await import('./workflow-map.mjs');
-  const {validateRepairRecords} = await import('./repair-records.mjs');
+  const {validateRepairRecords, validateRepairCrossLinks} = await import('./repair-records.mjs');
   const validStageIds = new Set(WORKFLOW_STAGES.map((s) => s.id));
   const checkCommit = commitExists || ((hash) => {
     try {
@@ -320,8 +320,11 @@ export async function findRepairRecordProblems(repairsDoc, {commitExists} = {}) 
       return false;
     }
   });
-  return validateRepairRecords(repairsDoc, {validStageIds, commitExists: checkCommit})
-    .map((p) => `[수리 기록 누락] ${p}`);
+  const baseProblems = validateRepairRecords(repairsDoc, {validStageIds, commitExists: checkCommit});
+  const crossProblems = (beforeDoc !== null || workMemos !== null || discussions !== null)
+    ? validateRepairCrossLinks(repairsDoc, {beforeDoc, workMemos, discussions})
+    : [];
+  return [...baseProblems, ...crossProblems].map((p) => `[수리 기록 누락] ${p}`);
 }
 
 /**
@@ -348,6 +351,7 @@ export async function findCharterSyncProblems(stagedFiles, readText) {
   for (const l of charter.safetyLines || []) addSrc(l?.source);
   for (const sl of charter.sloganLinks || []) addSrc(sl?.source);
   for (const rr of charter.repairRules || []) addSrc(rr?.source);
+  for (const wr of charter.workRules || []) addSrc(wr?.source);
   if (!files.some((f) => watched.has(f))) return [];
   const {problems} = checkCharter(charter, readText);
   return problems.map((p) => `[원본↔지도 대장 어긋남] ${p} — 원본 문서와 ${CHARTER_REL}을 함께 맞춘다`);
@@ -397,14 +401,18 @@ async function preCommit() {
     problems.push(...findMissingDiscussionPlans(staged, before));
   }
 
-  // 수리 기록(D-3): 빈 칸·없는 단계·없는 저장 번호가 있으면 저장을 막는다.
-  if (listStaged('ACMR').includes('knowledge/workflow-map/repairs.json')) {
+  // 수리 기록(D-3 + 3종 교차 연결): 빈 칸·없는 단계·없는 저장 번호·메모/논의 연결 누락을 막는다.
+  const stagedAcmr = listStaged('ACMR');
+  const readStagedOrDiskJson = (rel) => (stagedAcmr.includes(rel) ? readJsonAt(`:${rel}`) : readJsonFile(rel));
+  if (stagedAcmr.includes('knowledge/workflow-map/repairs.json')) {
     const stagedRepairs = readJsonAt(':knowledge/workflow-map/repairs.json');
-    problems.push(...await findRepairRecordProblems(stagedRepairs));
+    const beforeRepairs = readJsonAt('HEAD:knowledge/workflow-map/repairs.json') || {repairs: []};
+    const workMemos = readStagedOrDiskJson('knowledge/work-memos.json');
+    const discussions = readStagedOrDiskJson('knowledge/workflow-map/discussions.json');
+    problems.push(...await findRepairRecordProblems(stagedRepairs, {beforeDoc: beforeRepairs, workMemos, discussions}));
   }
 
   // 원본 문서↔지도 대장 동기화 잠금(4-3): 대장이 가리키는 원본 문서나 대장 자체를 바꿀 때 문구 어긋남을 막는다.
-  const stagedAcmr = listStaged('ACMR');
   const readStagedOrDisk = (rel) => {
     if (stagedAcmr.includes(rel)) {
       try { return git(['show', `:${rel}`]); } catch { /* fallback */ }

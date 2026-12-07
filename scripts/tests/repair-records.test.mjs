@@ -11,6 +11,7 @@ import {
   findUnrecordedRecoveries,
   parseGitLogByStage,
   repairsByStage,
+  validateRepairCrossLinks,
   validateRepairRecords,
 } from '../repair-records.mjs';
 import {findRepairRecordProblems} from '../commit-guard.mjs';
@@ -166,4 +167,57 @@ test('findUnrecordedRecoveries: 고장→정상인데 수리 기록이 없으면
   const flags = findUnrecordedRecoveries({stageHistory, evaluatedRepairs});
   assert.deepEqual(flags.map((f) => f.stageId), ['Y2'], 'Y1은 기록 있음, Y3은 계속 고장, Y2만 근거 없음');
   assert.equal(existsSync(join(projectDir, ...REPAIRS_REL.split('/'))), true);
+});
+
+test('validateRepairCrossLinks: 새 수리 기록에 메모함 버그·논의 연결이 빠지면 막는다', async () => {
+  const beforeDoc = {repairs: [{id: 'rep-old'}]};
+  const workMemos = {
+    items: [
+      {id: 'bug-1', status: 'done', evidence: 'npm test 통과'},
+      {id: 'bug-empty', status: 'done', evidence: ''},
+    ],
+  };
+  const discussions = [
+    {id: 'disc-1', comments: {'proposal.1': {comments: [{text: '수정 완료', by: 'AI'}]}}},
+  ];
+
+  // 1) 옛 기록(rep-old)은 연결 칸이 없어도 막지 않고, 새 기록은 memoId·discussionRef 둘 다 빠지면 막는다
+  const missingBoth = {
+    repairs: [
+      {id: 'rep-old'},
+      {id: 'rep-new-bad', stage: 'Y1', symptom: 's', cause: 'c', fix: {commits: ['abc'], files: ['a.mjs']}, verify: {type: 'human', note: 'ok'}},
+    ],
+  };
+  const p1 = validateRepairCrossLinks(missingBoth, {beforeDoc, workMemos, discussions});
+  assert.equal(p1.length, 2);
+  assert.ok(p1.some((m) => m.includes('rep-new-bad') && m.includes('memoId')));
+  assert.ok(p1.some((m) => m.includes('rep-new-bad') && m.includes('discussionRef')));
+
+  // 2) 없는 memoId, 근거 빈 완료 메모, 없는 논의 ID/줄은 차단한다
+  const brokenRefs = {
+    repairs: [
+      {id: 'rep-x', memoId: 'bug-missing', discussionRef: {id: 'disc-1', key: 'missing.key'}},
+      {id: 'rep-y', memoId: 'bug-empty', discussionRef: {id: 'disc-missing', key: 'proposal.1'}},
+    ],
+  };
+  const p2 = validateRepairCrossLinks(brokenRefs, {beforeDoc, workMemos, discussions});
+  assert.ok(p2.some((m) => m.includes('없는 메모함 버그 ID bug-missing')));
+  assert.ok(p2.some((m) => m.includes('근거(evidence)가 비어 있음')));
+  assert.ok(p2.some((m) => m.includes('코멘트가 없음')));
+  assert.ok(p2.some((m) => m.includes('없는 논의 ID disc-missing')));
+
+  // 3) 정상 연결 + 사유 명시 + 실제 repairs.json/work-memos.json/discussions.json 검증 통과
+  const validNew = {
+    repairs: [
+      {id: 'rep-old'},
+      {id: 'rep-good', memoId: 'bug-1', discussionRef: {id: 'disc-1', key: 'proposal.1'}},
+      {id: 'rep-reason', memoNoneReason: '단순 오타', discussionNoneReason: '진행 중 논의 없음'},
+    ],
+  };
+  assert.deepEqual(validateRepairCrossLinks(validNew, {beforeDoc, workMemos, discussions}), []);
+
+  const realRepairs = JSON.parse(readFileSync(join(projectDir, ...REPAIRS_REL.split('/')), 'utf8'));
+  const realMemos = JSON.parse(readFileSync(join(projectDir, 'knowledge', 'work-memos.json'), 'utf8'));
+  const realDiscs = JSON.parse(readFileSync(join(projectDir, 'knowledge', 'workflow-map', 'discussions.json'), 'utf8'));
+  assert.deepEqual(validateRepairCrossLinks(realRepairs, {beforeDoc: realRepairs, workMemos: realMemos, discussions: realDiscs}), []);
 });

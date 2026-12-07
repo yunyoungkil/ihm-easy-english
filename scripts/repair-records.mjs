@@ -64,6 +64,60 @@ export function validateRepairRecords(doc, {validStageIds = new Set(), commitExi
 }
 
 /**
+ * 버그 수정 3종 기록 교차 연결 검사:
+ * 새로 추가된 수리 기록(repairs.json)마다 ① 메모함 버그(memoId 또는 memoNoneReason),
+ * ② 관련 논의 코멘트(discussionRef {id, key} 또는 discussionNoneReason) 연결이 실제로 있는지 확인한다.
+ */
+export function validateRepairCrossLinks(doc, {beforeDoc = null, workMemos = null, discussions = null} = {}) {
+  const problems = [];
+  if (!doc || !Array.isArray(doc.repairs)) return problems;
+  const beforeIds = new Set((Array.isArray(beforeDoc?.repairs) ? beforeDoc.repairs : []).map((r) => r?.id).filter(Boolean));
+  const memoItems = Array.isArray(workMemos?.items) ? workMemos.items : [];
+  const memoById = new Map(memoItems.map((m) => [m?.id, m]).filter(([k]) => Boolean(k)));
+  const discList = Array.isArray(discussions) ? discussions : (Array.isArray(discussions?.items) ? discussions.items : []);
+  const discById = new Map(discList.map((d) => [d?.id, d]).filter(([k]) => Boolean(k)));
+
+  for (const [idx, r] of doc.repairs.entries()) {
+    const label = r?.id || `#${idx + 1}`;
+    const isNew = beforeDoc !== null && !beforeIds.has(r?.id);
+    const memoId = String(r?.memoId || '').trim();
+    const memoNoneReason = String(r?.memoNoneReason || '').trim();
+    if (memoId) {
+      if (workMemos && !memoById.has(memoId)) {
+        problems.push(`수리 기록 ${label}: 없는 메모함 버그 ID ${memoId}`);
+      } else if (workMemos) {
+        const m = memoById.get(memoId);
+        if (m.status === 'done' && !String(m.evidence || '').trim()) {
+          problems.push(`수리 기록 ${label}: 연결된 메모(${memoId})가 완료 상태인데 근거(evidence)가 비어 있음`);
+        }
+      }
+    } else if (isNew && !memoNoneReason) {
+      problems.push(`수리 기록 ${label}: 메모함 버그 연결(memoId) 또는 예외 사유(memoNoneReason)가 비어 있음`);
+    }
+
+    const dRef = r?.discussionRef;
+    const discNoneReason = String(r?.discussionNoneReason || '').trim();
+    if (dRef && typeof dRef === 'object') {
+      const dId = String(dRef.id || '').trim();
+      const dKey = String(dRef.key || '').trim();
+      if (!dId || !dKey) {
+        problems.push(`수리 기록 ${label}: discussionRef는 id와 key를 모두 적어야 함`);
+      } else if (discussions) {
+        const disc = discById.get(dId);
+        const thread = disc?.comments?.[dKey]?.comments;
+        if (!disc) problems.push(`수리 기록 ${label}: 없는 논의 ID ${dId}`);
+        else if (!Array.isArray(thread) || !thread.length) {
+          problems.push(`수리 기록 ${label}: 논의(${dId})의 줄(${dKey})에 코멘트가 없음`);
+        }
+      }
+    } else if (isNew && !discNoneReason) {
+      problems.push(`수리 기록 ${label}: 관련 논의 코멘트 연결(discussionRef: {id, key}) 또는 무관 사유(discussionNoneReason)가 비어 있음`);
+    }
+  }
+  return problems;
+}
+
+/**
  * D-4: 손으로 적은 상태 대신 새벽 루프·시험·사람 확인 근거로 수리 완료/실패/수리 중을 자동 판정한다.
  */
 export function evaluateRepairRecords(doc, {dailyLoop = null, getCommitDateIso = () => '', readText = () => ''} = {}) {

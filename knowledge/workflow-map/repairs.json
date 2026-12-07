@@ -125,6 +125,21 @@
         "type": "test",
         "files": ["scripts/tests/work-memo.test.mjs", "scripts/tests/workflow-map.test.mjs"]
       }
+    },
+    {
+      "id": "rep-20261207-drawer-image-tab-jump",
+      "stage": "Y1",
+      "relatedStages": ["S_REVIEW"],
+      "symptom": "12/07 지식서랍 '🖼️ 이미지' 탭에서 확장자 없는 이미지 웹주소를 입력하면 '🌐 블로그·웹' 탭으로 자동 이동됨",
+      "cause": "drawerSourceEl.oninput이 사용자가 직접 고른 이미지/붙여넣기 탭 여부를 확인하지 않고 확장자 없는 http 주소를 모두 web으로 덮어썼음",
+      "fix": {
+        "commits": ["e477642d"],
+        "files": ["scripts/youtube-analytics-server.mjs", "scripts/design-drawer.mjs"]
+      },
+      "verify": {
+        "type": "test",
+        "files": ["scripts/tests/dashboard-fixes.test.mjs", "scripts/tests/design-drawer.test.mjs"]
+      }
     }
   ]
 }

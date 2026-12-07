@@ -42,6 +42,16 @@ const IGNORED_CORE_ORPHANS = new Set(['index.md', 'now.md', 'README.md', 'log.md
 
 const toPosix = (p) => String(p).replace(/\\/g, '/');
 
+/** 마크다운 `[글](대상)`에서 실제 파일 경로가 아닌 예시·설명 괄호(`예: ...` 등)는 빼고 본다. */
+export function isNonFileLinkTarget(target) {
+  const t = String(target || '').trim();
+  if (!t) return true;
+  if (/^(https?:|mailto:|file:|conversation:)/i.test(t)) return true;
+  if (/^(?:예|참고|비고|단)\s*[:：]/.test(t)) return true;
+  if (/\.[a-z0-9]{1,8}$/i.test(t)) return false;
+  return /\s|[→←↔:：]/.test(t);
+}
+
 const isCoreDoc = (relPosix) => {
   if (IGNORED_CORE_ORPHANS.has(relPosix)) return false;
   if (NON_CORE_PREFIXES.some((prefix) => relPosix.startsWith(prefix))) return false;
@@ -112,9 +122,9 @@ export async function auditGovernance(projectDir = resolve(import.meta.dirname, 
     const out = [];
     for (const match of text.matchAll(markdownLink)) {
       const target = match[1].split('#')[0].trim();
-      if (!target || /^(https?:|mailto:|file:|conversation:)/i.test(target)) continue;
-      const absolute = resolve(dirname(file), decodeURIComponent(target));
+      if (isNonFileLinkTarget(target)) continue;
       try {
+        const absolute = resolve(dirname(file), decodeURIComponent(target));
         const info = await stat(absolute);
         if (!info.isFile()) brokenLinks.push({file: toPosix(relative(projectDir, file)), target});
         else out.push(absolute);

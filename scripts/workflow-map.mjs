@@ -102,7 +102,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/baseline.mjs', label: '형식별 기준선 계산'},
       {path: 'scripts/collect-packaging-cases.mjs', label: '사례집 자동 수집'},
       {path: 'scripts/pillar1-keywords.mjs', label: '기둥 1 키워드·롱테일 입구'},
-      {path: 'scripts/pillar2-competitor-hub.mjs', label: '기둥 2 경쟁 허브(자막 없음 시 5분 이하 로컬 음성인식·댓글 15+ 제목·댓글 저장)'},
+      {path: 'scripts/pillar2-competitor-hub.mjs', label: '기둥 2 경쟁 허브(자막 없음 시 5분 이하 기존 .whisper 음성인식·댓글 15+ 제목·댓글 저장)'},
       {path: 'scripts/outcome-feedback.mjs', label: '2축 성과 되먹임·3중 방어'},
       {path: 'scripts/archive-cold-media.mjs', label: '구글 드라이브 2단 냉장 보관'},
     ],

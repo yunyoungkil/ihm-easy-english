@@ -7851,6 +7851,7 @@
         "stageId": "S_REVIEW"
       }
     ],
+    "mindmapMd": "# 12/07 원격 받기·인수인계 분리\n## 바탕화면 아이콘\n- 열기 전 다른 PC 작업 먼저 받기\n- 코드 바뀌었으면 서버 자동 재시작\n## 대시보드·연결 지도\n- 상단 '🔄 다른 PC 내용 받기' 버튼\n- 이미 켜져 있어도 1번 눌러 최신화\n## 자동 인수인계 분리\n- 공용 날짜 파일 대신 PC별 파일\n- 두 PC 커밋 충돌 원인 제거",
     "comments": {}
   },
   {
@@ -7928,6 +7929,7 @@
         "stageId": "S_REVIEW"
       }
     ],
+    "mindmapMd": "# 12/07 PC 동기화 공식 폐기 명부\n## 문제\n- 한 PC에서 지운 시험 파일\n- 켜져 있던 다른 PC가 다시 올림\n## 해결 (2단 보호)\n- 평소 실수 삭제: 기존처럼 보호\n- 공식 폐기(purge): 드라이브 명부 등록\n- 이 PC·드라이브 즉시 삭제\n- 다른 PC도 10분 동기화 때 자동 삭제",
     "comments": {}
   },
   {
@@ -8021,6 +8023,7 @@
         "stageId": "Y1"
       }
     ],
+    "mindmapMd": "# 12/07 자막 분석 완화·대기열 압축\n## 요청 주기 완화\n- 45~90분 랜덤 간격\n- 1회 1편 · 하루 최대 6편(새벽 2편)\n## 대기열 압축\n- 고배수 8 + 비교용 저배수 4 (최대 12편)\n- 기존 54편 → 12편 정리\n## 다음 판단 (20:40 이후)\n- 재차단 시 반자동 vs 유료 API 결정",
     "comments": {}
   },
   {
@@ -8028,18 +8031,18 @@
     "date": "2026-12-07",
     "status": "applied",
     "source": "chat",
-    "title": "대화 결정: 자막 없는 5분 이하 경쟁 영상은 로컬 음성인식(yt-dlp + faster-whisper)으로 스크립트를 뽑고, 실패·장편도 댓글 15개 이상이면 제목·댓글만 저장한다",
-    "summary": "대표님 제안·확정(2026-12-07): 63배 영상(TAqRBlzm_MM)이 덴마크어 자동 자막 오인식으로 제목과 댓글 92개까지 통째로 버려진 문제를 고친다. 차단 외 이유로 자막이 없으면 ① 5분 이하 영상은 음원 임시 추출→로컬 음성인식(임시 음원 즉시 삭제) → ② 그래도 없거나 5분 초과면 댓글 15개 이상일 때 제목·댓글 2덩어리만 저장한다.",
-    "why": "자막이 없거나 언어가 잘못 붙은 쇼츠가 한국어·영어 자막만 찾다가 제목·댓글 인사이트까지 함께 버려지고 있었다. 로컬 faster-whisper(medium·int8)는 API 비용 0원이고 임시 음원은 변환 직후 삭제한다.",
+    "title": "대화 결정: 자막 없는 5분 이하 경쟁 영상은 기존 .whisper(whisper.cpp)로 스크립트를 뽑고, 실패·장편도 댓글 15개 이상이면 제목·댓글만 저장한다",
+    "summary": "대표님 제안·확정(2026-12-07): 63배 영상(TAqRBlzm_MM)이 덴마크어 자동 자막 오인식으로 제목과 댓글 92개까지 통째로 버려진 문제를 고친다. 차단 외 이유로 자막이 없으면 ① 5분 이하 영상은 음원 임시 추출→프로젝트에 이미 있는 기존 .whisper/main.exe 음성인식(임시 음원 즉시 삭제) → ② 그래도 없거나 5분 초과면 댓글 15개 이상일 때 제목·댓글 2덩어리만 저장한다.",
+    "why": "자막이 없거나 언어가 잘못 붙은 쇼츠가 한국어·영어 자막만 찾다가 제목·댓글 인사이트까지 함께 버려지고 있었다. 중복 설치 없이 기존 .whisper/main.exe + ggml-medium.bin을 재사용하면 추가 용량·API 비용 0원이고 임시 음원은 변환 직후 삭제한다.",
     "currentAndGaps": [
       "전: 자막이 없거나 40자 미만이면 댓글 수집·제목 분석까지 전부 건너뛰고 버렸다."
     ],
     "proposal": [
-      "2순위(fetchTranscriptViaWhisper): 5분 이하·비차단 영상에서 yt-dlp 음원 추출 → faster-whisper 인식 → finally에서 임시 폴더 즉시 삭제.",
+      "2순위(fetchTranscriptViaWhisper): 5분 이하·비차단 영상에서 yt-dlp 음원 추출 → ffmpeg 16k WAV → 기존 .whisper/main.exe 인식 → finally에서 임시 폴더 즉시 삭제.",
       "3순위(canAnalyzeWithoutTranscript): 그래도 스크립트가 없거나 5분 초과일 때 댓글 15개 이상이면 나레이션은 noTranscript로 비우고 제목·댓글 2덩어리 분석 저장."
     ],
     "tradeoffs": [
-      "이 PC에는 faster-whisper를 설치했고 pc-setup.json에 선택 항목으로 등록했다. 다른 PC는 미설치 시에도 자동으로 3순위(제목·댓글만 저장)로 매끄럽게 동작한다.",
+      "프로젝트에 이미 있던 .whisper/main.exe를 재사용해 중복 설치·1.5GB 캐시를 없앴다. 다른 PC에 .whisper가 없으면 자동으로 3순위(제목·댓글만 저장)로 동작한다.",
       "유튜브 IP 차단에 걸린 상태에서는 yt-dlp도 같이 막히므로 차단이 감지되면 Whisper를 시도하지 않고 기존처럼 바로 쉰다."
     ],
     "relatedFiles": [
@@ -8055,7 +8058,7 @@
     "appliedItems": {
       "whisper-fallback-and-comment-only": {
         "state": "active",
-        "note": "자막 없음 시 5분 이하 로컬 음성인식(임시 음원 즉시 삭제) + 댓글 15개 이상 제목·댓글 저장",
+        "note": "자막 없음 시 5분 이하 기존 .whisper 음성인식(임시 음원 즉시 삭제) + 댓글 15개 이상 제목·댓글 저장",
         "check": {
           "deterministic": true,
           "by": [
@@ -8072,28 +8075,28 @@
         "wiredIn": [
           {
             "path": "scripts/pillar2-competitor-hub.mjs",
-            "has": "export async function fetchTranscriptViaWhisper("
+            "has": "export function resolveLocalWhisper("
           },
           {
             "path": "knowledge/pc-setup.json",
-            "has": "\"id\": \"faster-whisper\""
+            "has": "\"id\": \"whisper-cpp\""
           }
         ],
         "stageBody": [
           {
             "stage": "Y1",
-            "has": "기둥 2 경쟁 허브(자막 없음 시 5분 이하 로컬 음성인식·댓글 15+ 제목·댓글 저장)"
+            "has": "기둥 2 경쟁 허브(자막 없음 시 5분 이하 기존 .whisper 음성인식·댓글 15+ 제목·댓글 저장)"
           }
         ],
         "verify": {
-          "evidence": "2026-12-07 63배 영상 TAqRBlzm_MM 실전 분석 성공: transcriptSource=faster-whisper, quoteVerification 45/45(100%), 임시 폴더 잔류 0개, painPoints 5건·unanswered 6건 저장."
+          "evidence": "2026-12-07 기존 .whisper/main.exe + ggml-medium.bin으로 TAqRBlzm_MM 실전 음성인식 성공(949자 한영 혼용 추출, 임시 폴더 잔류 0개) 및 단위 테스트 23개 통과."
         }
       }
     },
     "linkItems": [
       {
         "id": "whisper-fallback-and-comment-only",
-        "label": "✅ 자막 없음 시 음성인식·댓글 저장 2단 안전망"
+        "label": "✅ 자막 없음 시 기존 .whisper·댓글 저장 2단 안전망"
       }
     ],
     "suggestedLinks": [
@@ -8102,6 +8105,7 @@
         "stageId": "Y1"
       }
     ],
+    "mindmapMd": "# 12/07 자막 없음 2단 안전망\n## 1순위: 유튜브 자막\n- 한국어·영어 자막 즉시 사용\n## 2순위: 기존 .whisper (5분 이하)\n- 음원 임시 추출 → 기존 .whisper/main.exe\n- 임시 음원 즉시 삭제 (안전선 ⑧)\n- 중복 설치 없이 기존 엔진 재사용\n## 3순위: 댓글 15+ 제목·댓글만\n- 자막·음성인식 없어도 버리지 않음\n- 나레이션만 비우고 제목·댓글 저장",
     "comments": {}
   }
 ]

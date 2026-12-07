@@ -13,6 +13,7 @@ import {
   PROJECT_SKILLS,
   SKILL_MAX_LINES,
   auditGovernance,
+  isNonFileLinkTarget,
   wikiHealthLine,
 } from '../lint-knowledge.mjs';
 import {BLIND_REVIEW_LEGACY_SHEETS, approveSheet, blindReviewProblems, classifySheetProblems, sheetIdOf, sheetIdentityProblems} from '../transform-sheet.mjs';
@@ -255,4 +256,37 @@ test('잠금 ③ 화면: 백지 눈 검수 결과가 승인 화면에 기준별 
   assert.ok(html.includes('썸네일 글자가 두 덩어리로 갈린다'));
   assert.ok(html.includes('시험 모델'));
   assert.ok(html.includes('✗'));
+});
+
+test('예시·설명 괄호 문장은 깨진 링크로 잡지 않고 실제 깨진 파일 경로만 차단한다', async () => {
+  assert.equal(isNonFileLinkTarget('예: 쇼츠는 효과적이나 롱폼은 이탈 → 쇼츠 전용 수정'), true);
+  assert.equal(isNonFileLinkTarget('예: 롱폼/쇼츠 비교'), true);
+  assert.equal(isNonFileLinkTarget('참고: sample.md'), true);
+  assert.equal(isNonFileLinkTarget('missing.md'), false);
+  assert.equal(isNonFileLinkTarget('../missing.md'), false);
+  assert.equal(isNonFileLinkTarget('missing'), false);
+  assert.equal(isNonFileLinkTarget('dir/missing'), false);
+  assert.equal(isNonFileLinkTarget('broken file.md'), false);
+
+  const root = mkdtempSync(join(tmpdir(), 'gov-link-prose-'));
+  mkdirSync(join(root, 'knowledge'), {recursive: true});
+  writeFileSync(join(root, 'AGENTS.md'), '# Slim\n');
+  writeFileSync(join(root, 'knowledge', 'index.md'), '# Index\n- [아이디어](idea-memo.md)\n');
+  writeFileSync(
+    join(root, 'knowledge', 'idea-memo.md'),
+    '# Memo\n- [실전 학습 메모 1줄](예: 쇼츠는 효과적이나 롱폼은 이탈 → 쇼츠 전용 수정)\n- [메모](예: 롱폼/쇼츠 비교)\n- [참고](참고: sample.md)\n',
+  );
+  seedSkills(root);
+
+  const okReport = await auditGovernance(root);
+  assert.equal(okReport.ok, true, `설명 괄호가 깨진 링크로 오인됨: ${okReport.blocking.join(' / ')}`);
+  assert.deepEqual(okReport.brokenLinks, []);
+
+  writeFileSync(
+    join(root, 'knowledge', 'idea-memo.md'),
+    '# Memo\n- [없음1](missing.md)\n- [없음2](../missing.md)\n- [없음3](missing)\n- [없음4](dir/missing)\n- [없음5](broken file.md)\n',
+  );
+  const badReport = await auditGovernance(root);
+  assert.equal(badReport.ok, false);
+  assert.equal(badReport.brokenLinks.length, 5);
 });

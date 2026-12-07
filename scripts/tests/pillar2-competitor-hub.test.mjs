@@ -16,6 +16,7 @@ import {
   loadTrendClipMaterial,
   nonEduLedgerEntry,
   parseIsoDurationSec,
+  resolveLocalWhisper,
   selectRatioBalancedCandidates,
   shouldUseWhisperFallback,
   verifyAnalysisQuotes,
@@ -325,7 +326,15 @@ test('예능 클립(bug-20261206-4): 클립 채널 이름도 걸러지고, 걸�
   } finally { rmSync(dir, {recursive: true, force: true}); }
 });
 
-test('2단 안전망 판정: 자막 없음·5분 이하만 Whisper 대상(차단 제외), 댓글 15개 이상이면 자막 없이도 분석', () => {
+test('2단 안전망 판정: 자막 없음·5분 이하만 Whisper 대상(차단 제외), 댓글 15개 이상이면 자막 없이도 분석', async () => {
+  const {mkdtempSync, rmSync} = await import('node:fs');
+  const {tmpdir} = await import('node:os');
+  const {join} = await import('node:path');
+  const found = resolveLocalWhisper(process.cwd());
+  if (found) assert.ok(found.exe.endsWith('main.exe') || found.exe.endsWith('main'));
+  const emptyDir = mkdtempSync(join(tmpdir(), 'no-whisper-'));
+  try { assert.equal(resolveLocalWhisper(emptyDir), null); } finally { rmSync(emptyDir, {recursive: true, force: true}); }
+
   assert.equal(shouldUseWhisperFallback({transcriptError: 'NoTranscriptFound', durationSec: 69}), true);
   assert.equal(shouldUseWhisperFallback({transcriptError: 'NoTranscriptFound', durationSec: 300}), true);
   assert.equal(shouldUseWhisperFallback({transcriptError: 'NoTranscriptFound', durationSec: 301}), false, '5분 초과 제외');

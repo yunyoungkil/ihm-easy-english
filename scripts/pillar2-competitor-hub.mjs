@@ -570,12 +570,30 @@ export async function fetchTranscriptPy(videoId) {
 }
 
 /**
- * 2순위(2026-12-07 대표님 확정): 자막이 없거나 언어가 어긋난 5분 이하 영상에서 yt-dlp로 오디오만 임시 추출해
- * faster-whisper로 스크립트를 만들고, finally에서 임시 음원을 즉시 삭제한다(안전선 ⑧).
+ * 프로젝트 안에 이미 설치된 기존 Whisper(.whisper/main.exe + ggml-medium/small/base.bin)를 찾는다.
  */
-export async function fetchTranscriptViaWhisper(videoId, {durationSec = 0, model = process.env.IHM_WHISPER_MODEL || 'medium', tmpBaseDir = os.tmpdir()} = {}) {
+export function resolveLocalWhisper(projectDir = process.cwd()) {
+  const whisperDir = path.join(projectDir, '.whisper');
+  const exe = path.join(whisperDir, process.platform === 'win32' ? 'main.exe' : 'main');
+  if (!existsSync(exe)) return null;
+  for (const modelName of ['ggml-medium.bin', 'ggml-small.bin', 'ggml-base.bin']) {
+    const modelPath = path.join(whisperDir, modelName);
+    if (existsSync(modelPath)) return {exe, modelPath, modelName};
+  }
+  return null;
+}
+
+/**
+ * 2순위(2026-12-07 대표님 확정): 자막이 없거나 언어가 어긋난 5분 이하 영상에서 yt-dlp로 오디오만 임시 추출해
+ * 기존 프로젝트 .whisper/main.exe로 스크립트를 만들고, finally에서 임시 음원을 즉시 삭제한다(안전선 ⑧).
+ */
+export async function fetchTranscriptViaWhisper(videoId, {durationSec = 0, projectDir = process.cwd(), tmpBaseDir = os.tmpdir()} = {}) {
   if (Number(durationSec) > WHISPER_MAX_DURATION_SEC) {
     return {ok: false, text: '', skipped: 'too-long', error: '5분 초과 영상은 로컬 음성인식 건너뜀'};
+  }
+  const localWhisper = resolveLocalWhisper(projectDir);
+  if (!localWhisper) {
+    return {ok: false, text: '', skipped: 'not-installed', error: '프로젝트 .whisper 미설치'};
   }
   const workDir = await mkdtemp(path.join(tmpBaseDir, 'hub-whisper-'));
   try {
@@ -585,8 +603,6 @@ export async function fetchTranscriptViaWhisper(videoId, {durationSec = 0, model
       await execFileAsync('yt-dlp', [
         '-f', 'ba/bestaudio',
         '--no-playlist',
-        '-x', '--audio-format', 'mp3',
-        '--audio-quality', '5', // allow-literal: 음성인식용 중간 음질(용량·속도 절약)
         '-o', outTpl,
         url,
       ], {timeout: 120_000, maxBuffer: 10 * 1024 * 1024, encoding: 'utf8', windowsHide: true}); // allow-literal: 음원 추출 상한 2분
@@ -596,39 +612,36 @@ export async function fetchTranscriptViaWhisper(videoId, {durationSec = 0, model
       return {ok: false, text: '', blocked, error: `yt-dlp 음원 추출 실패: ${msg.slice(0, 200)}`};
     }
 
-    const audioFile = readdirSync(workDir).find((f) => /\.(mp3|m4a|webm|opus|wav|ogg)$/i.test(f));
+    const audioFile = readdirSync(workDir).find((f) => /^audio\./i.test(f));
     if (!audioFile) return {ok: false, text: '', error: '추출된 오디오 파일을 찾지 못함'};
     const audioPath = path.join(workDir, audioFile);
-
-    const pyCode = [
-      'import json, sys',
-      'from faster_whisper import WhisperModel',
-      'audio_path, model_name = sys.argv[1], sys.argv[2]',
-      'm = WhisperModel(model_name, device="cpu", compute_type="int8")',
-      'segs, info = m.transcribe(audio_path, vad_filter=True, beam_size=5, initial_prompt="한국어와 영어가 혼용된 영어 발음 강의입니다. English pronunciation lesson in Korean.")',
-      'text = " ".join(s.text.strip() for s in segs if s.text and s.text.strip())',
-      'print(json.dumps({"ok": True, "lang": getattr(info, "language", "ko") or "ko", "text": text}, ensure_ascii=False))',
-    ].join('\n');
-
+    const wavPath = path.join(workDir, 'audio_16k.wav');
     try {
-      const {stdout} = await execFileAsync('python', ['-X', 'utf8', '-c', pyCode, audioPath, model], {
-        timeout: 300_000, // allow-literal: 음성인식 상한 5분
-        maxBuffer: 10 * 1024 * 1024,
-        encoding: 'utf8',
-        windowsHide: true,
-        env: {...process.env, PYTHONIOENCODING: 'utf-8', PYTHONUTF8: '1'},
-      });
-      const parsed = JSON.parse(stdout);
-      const text = String(parsed.text || '').trim();
+      await execFileAsync('ffmpeg', [
+        '-y', '-i', audioPath, '-ar', '16000', '-ac', '1', '-c:a', 'pcm_s16le', wavPath, '-loglevel', 'error',
+      ], {timeout: 60_000, maxBuffer: 5 * 1024 * 1024, encoding: 'utf8', windowsHide: true}); // allow-literal: WAV 변환 상한 1분
+    } catch (err) {
+      return {ok: false, text: '', error: `ffmpeg WAV 변환 실패: ${String(err?.stderr || err?.message || err).slice(0, 200)}`};
+    }
+
+    const outPrefix = path.join(workDir, 'transcript');
+    try {
+      await execFileAsync(localWhisper.exe, [
+        '-m', localWhisper.modelPath,
+        '-f', wavPath,
+        '-l', 'auto',
+        '-otxt',
+        '-of', outPrefix,
+        '--prompt', '한국어와 영어가 혼용된 영어 발음 강의입니다. English pronunciation lesson in Korean.',
+      ], {timeout: 300_000, maxBuffer: 10 * 1024 * 1024, encoding: 'utf8', windowsHide: true}); // allow-literal: 음성인식 상한 5분
+      const txtPath = `${outPrefix}.txt`;
+      if (!existsSync(txtPath)) return {ok: false, text: '', error: 'whisper 출력 파일이 생성되지 않음'};
+      const text = readFileSync(txtPath, 'utf8').replace(/\s+/g, ' ').trim();
       if (!text) return {ok: false, text: '', error: '음성인식 결과가 비어 있음'};
       if (hasGarbledText(text)) return {ok: false, text: '', error: '음성인식 글자 깨짐 — 분석에 넣지 않음'};
-      return {ok: true, lang: parsed.lang || 'ko', text, source: 'faster-whisper', model};
+      return {ok: true, lang: 'auto', text, source: 'whisper-cpp', model: localWhisper.modelName};
     } catch (err) {
-      const msg = String(err?.stderr || err?.message || err);
-      if (/ModuleNotFoundError.*faster_whisper/i.test(msg)) {
-        return {ok: false, text: '', skipped: 'not-installed', error: 'faster-whisper 미설치'};
-      }
-      return {ok: false, text: '', error: `faster-whisper 인식 실패: ${msg.slice(0, 200)}`};
+      return {ok: false, text: '', error: `whisper.cpp 인식 실패: ${String(err?.stderr || err?.message || err).slice(0, 200)}`};
     }
   } finally {
     // 안전선 ⑧: 내려받은 임시 음원 파일은 변환 성공·실패와 무관하게 즉시 삭제한다.
@@ -1355,9 +1368,9 @@ export async function runPillar2Hub({
         skipped.push({videoId: cand.videoId, reason});
         continue;
       }
-      // 2순위: 자막 없음·언어 오인식 시 5분 이하 영상은 로컬 음성인식(yt-dlp + faster-whisper) 시도
+      // 2순위: 자막 없음·언어 오인식 시 5분 이하 영상은 기존 프로젝트 .whisper 음성인식 시도
       if (shouldUseWhisperFallback({transcriptError: subRes.error, durationSec: cand.durationSec})) {
-        const wRes = await fetchWhisper(cand.videoId, {durationSec: cand.durationSec});
+        const wRes = await fetchWhisper(cand.videoId, {durationSec: cand.durationSec, projectDir});
         if (wRes.blocked) {
           transcriptGate.observe(TRANSCRIPT_BLOCK_REASON);
           skipped.push({videoId: cand.videoId, reason: TRANSCRIPT_BLOCK_REASON});
@@ -1365,7 +1378,7 @@ export async function runPillar2Hub({
         }
         if (wRes.ok && wRes.text.length >= WHISPER_MIN_TEXT_LEN) {
           subRes = wRes;
-          transcriptSource = 'faster-whisper';
+          transcriptSource = 'whisper-cpp';
           hasTranscript = true;
         }
       }

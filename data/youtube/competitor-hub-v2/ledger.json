@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T16:04:39.050Z",
+  "updatedAt": "2026-12-07T03:17:52.809Z",
   "entries": {
     "p_7llCpMpC0": {
       "status": "analyzed",
@@ -45,7 +45,7 @@
       "migratedFrom": "outlier-reports",
       "format": "쇼츠",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": null,
+      "outlierRatio": 427.58,
       "adTier": "clean",
       "analyzedAt": "2026-11-15T05:23:37.070Z"
     },
@@ -54,7 +54,7 @@
       "migratedFrom": "outlier-reports",
       "format": "롱폼",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": 21.92,
+      "outlierRatio": 21.83,
       "adTier": "clean",
       "analyzedAt": "2026-11-19T16:22:49.381Z"
     },
@@ -63,7 +63,7 @@
       "migratedFrom": "outlier-reports",
       "format": "쇼츠",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": 492.15,
+      "outlierRatio": 273.73,
       "adTier": "clean",
       "analyzedAt": "2026-11-19T16:05:33.172Z"
     },
@@ -72,7 +72,7 @@
       "migratedFrom": "outlier-reports",
       "format": "롱폼",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": 194.91,
+      "outlierRatio": 155.17,
       "adTier": "clean",
       "analyzedAt": "2026-11-16T16:08:25.482Z"
     },
@@ -81,7 +81,7 @@
       "migratedFrom": "outlier-reports",
       "format": "롱폼",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": 19.59,
+      "outlierRatio": 19.78,
       "adTier": "clean",
       "analyzedAt": "2026-11-25T02:41:15.712Z"
     },
@@ -90,7 +90,7 @@
       "migratedFrom": "outlier-reports",
       "format": "롱폼",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": null,
+      "outlierRatio": 51.08,
       "adTier": "clean",
       "analyzedAt": "2026-11-12T08:20:49.639Z"
     },
@@ -99,7 +99,7 @@
       "migratedFrom": "outlier-reports",
       "format": "쇼츠",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": 197.22,
+      "outlierRatio": 206.58,
       "adTier": "clean",
       "analyzedAt": "2026-11-15T16:05:28.325Z"
     },
@@ -108,7 +108,7 @@
       "migratedFrom": "outlier-reports",
       "format": "쇼츠",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": 1510.78,
+      "outlierRatio": 55.64,
       "adTier": "clean",
       "analyzedAt": "2026-11-17T09:19:15.255Z"
     },
@@ -117,7 +117,7 @@
       "migratedFrom": "outlier-reports",
       "format": "롱폼",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": 14.33,
+      "outlierRatio": 21.31,
       "adTier": "clean",
       "analyzedAt": "2026-11-20T11:19:12.314Z"
     },
@@ -126,7 +126,7 @@
       "migratedFrom": "outlier-reports",
       "format": "쇼츠",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": 672.14,
+      "outlierRatio": 667.43,
       "adTier": "clean",
       "analyzedAt": "2026-11-15T16:03:52.699Z"
     },
@@ -135,7 +135,7 @@
       "migratedFrom": "outlier-reports",
       "format": "쇼츠",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": 17.67,
+      "outlierRatio": 31.86,
       "adTier": "clean",
       "analyzedAt": "2026-11-19T16:06:51.498Z"
     },
@@ -144,7 +144,7 @@
       "migratedFrom": "outlier-reports",
       "format": "롱폼",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": 2.59,
+      "outlierRatio": 127.09,
       "adTier": "clean",
       "analyzedAt": "2026-11-13T16:08:24.041Z"
     },
@@ -153,7 +153,7 @@
       "migratedFrom": "outlier-reports",
       "format": "롱폼",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": 7.35,
+      "outlierRatio": 40.94,
       "adTier": "clean",
       "analyzedAt": "2026-11-18T04:13:21.808Z"
     },
@@ -162,7 +162,7 @@
       "migratedFrom": "outlier-reports",
       "format": "쇼츠",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": null,
+      "outlierRatio": 975.89,
       "adTier": "clean",
       "analyzedAt": "2026-11-12T16:00:52.100Z"
     },
@@ -176,7 +176,7 @@
       "migratedFrom": "outlier-reports",
       "format": "롱폼",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": null,
+      "outlierRatio": 41.2,
       "adTier": "clean",
       "analyzedAt": "2026-11-18T04:08:06.355Z"
     },
@@ -196,7 +196,7 @@
       "migratedFrom": "outlier-reports",
       "format": "쇼츠",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": null,
+      "outlierRatio": 489.2,
       "adTier": "clean",
       "analyzedAt": "2026-11-15T05:23:03.084Z"
     },
@@ -205,7 +205,7 @@
       "migratedFrom": "outlier-reports",
       "format": "롱폼",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": 34.86,
+      "outlierRatio": 29.4,
       "adTier": "clean",
       "analyzedAt": "2026-11-29T16:13:21.056Z"
     },
@@ -214,7 +214,7 @@
       "migratedFrom": "outlier-reports",
       "format": "쇼츠",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": null,
+      "outlierRatio": 32.81,
       "adTier": "clean",
       "analyzedAt": "2026-11-18T16:07:43.337Z"
     },
@@ -234,7 +234,7 @@
       "migratedFrom": "outlier-reports",
       "format": "롱폼",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": 207.78,
+      "outlierRatio": 191.81,
       "adTier": "clean",
       "analyzedAt": "2026-11-13T16:05:05.845Z"
     },
@@ -243,7 +243,7 @@
       "migratedFrom": "outlier-reports",
       "format": "쇼츠",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": 42.75,
+      "outlierRatio": 42.97,
       "adTier": "clean",
       "analyzedAt": "2026-11-29T14:20:31.625Z"
     },
@@ -252,7 +252,7 @@
       "migratedFrom": "outlier-reports",
       "format": "쇼츠",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": null,
+      "outlierRatio": 70.86,
       "adTier": "clean",
       "analyzedAt": "2026-11-17T09:16:20.913Z"
     },
@@ -261,7 +261,7 @@
       "migratedFrom": "outlier-reports",
       "format": "쇼츠",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": null,
+      "outlierRatio": 770.66,
       "adTier": "clean",
       "analyzedAt": "2026-11-12T11:57:20.213Z"
     },
@@ -275,7 +275,7 @@
       "migratedFrom": "outlier-reports",
       "format": "쇼츠",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": 3860.31,
+      "outlierRatio": 2379.74,
       "adTier": "clean",
       "analyzedAt": "2026-11-12T08:17:32.775Z"
     },
@@ -284,7 +284,7 @@
       "migratedFrom": "outlier-reports",
       "format": "롱폼",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": 922.91,
+      "outlierRatio": 585.71,
       "adTier": "clean",
       "analyzedAt": "2026-11-18T04:05:00.706Z"
     },
@@ -293,7 +293,7 @@
       "migratedFrom": "outlier-reports",
       "format": "쇼츠",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": null,
+      "outlierRatio": 18.06,
       "adTier": "clean",
       "analyzedAt": "2026-11-15T16:07:12.262Z"
     },
@@ -302,7 +302,7 @@
       "migratedFrom": "outlier-reports",
       "format": "쇼츠",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": null,
+      "outlierRatio": 256.07,
       "adTier": "clean",
       "analyzedAt": "2026-11-12T16:01:51.321Z"
     },
@@ -311,7 +311,7 @@
       "migratedFrom": "outlier-reports",
       "format": "쇼츠",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": null,
+      "outlierRatio": 58.89,
       "adTier": "clean",
       "analyzedAt": "2026-11-17T09:18:25.307Z"
     },
@@ -320,7 +320,7 @@
       "migratedFrom": "outlier-reports",
       "format": "쇼츠",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": 67.42,
+      "outlierRatio": 569.92,
       "adTier": "clean",
       "analyzedAt": "2026-11-12T08:17:04.294Z"
     },
@@ -329,7 +329,7 @@
       "migratedFrom": "outlier-reports",
       "format": "쇼츠",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": 115.63,
+      "outlierRatio": 80.4,
       "adTier": "clean",
       "analyzedAt": "2026-11-18T04:06:01.528Z"
     },
@@ -338,7 +338,7 @@
       "migratedFrom": "outlier-reports",
       "format": "쇼츠",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": 145.75,
+      "outlierRatio": 136.88,
       "adTier": "clean",
       "analyzedAt": "2026-11-15T16:06:19.596Z"
     },
@@ -347,7 +347,7 @@
       "migratedFrom": "outlier-reports",
       "format": "쇼츠",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": 2375.68,
+      "outlierRatio": 274.19,
       "adTier": "clean",
       "analyzedAt": "2026-11-15T05:24:07.230Z"
     },
@@ -356,7 +356,7 @@
       "migratedFrom": "outlier-reports",
       "format": "쇼츠",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": null,
+      "outlierRatio": 241.46,
       "adTier": "clean",
       "analyzedAt": "2026-11-12T16:04:43.390Z"
     },
@@ -365,7 +365,7 @@
       "migratedFrom": "outlier-reports",
       "format": "롱폼",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": 53.42,
+      "outlierRatio": 38.75,
       "adTier": "clean",
       "analyzedAt": "2026-11-27T16:07:21.003Z"
     },
@@ -374,7 +374,7 @@
       "migratedFrom": "outlier-reports",
       "format": "쇼츠",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": null,
+      "outlierRatio": 114.33,
       "adTier": "clean",
       "analyzedAt": "2026-11-15T05:25:32.829Z"
     },
@@ -383,7 +383,7 @@
       "migratedFrom": "outlier-reports",
       "format": "롱폼",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": null,
+      "outlierRatio": 13.92,
       "adTier": "clean",
       "analyzedAt": "2026-11-25T03:12:03.286Z"
     },
@@ -392,7 +392,7 @@
       "migratedFrom": "outlier-reports",
       "format": "롱폼",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": 5.89,
+      "outlierRatio": 33.26,
       "adTier": "clean",
       "analyzedAt": "2026-11-18T04:19:12.454Z"
     },
@@ -401,7 +401,7 @@
       "migratedFrom": "outlier-reports",
       "format": "롱폼",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": 22.51,
+      "outlierRatio": 44.31,
       "adTier": "clean",
       "analyzedAt": "2026-11-18T16:07:08.622Z"
     },
@@ -410,7 +410,7 @@
       "migratedFrom": "outlier-reports",
       "format": "롱폼",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": null,
+      "outlierRatio": 145.24,
       "adTier": "clean",
       "analyzedAt": "2026-11-12T16:05:52.528Z"
     },
@@ -419,7 +419,7 @@
       "migratedFrom": "outlier-reports",
       "format": "쇼츠",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": null,
+      "outlierRatio": 143.01,
       "adTier": "clean",
       "analyzedAt": "2026-11-15T05:24:42.287Z"
     },
@@ -428,7 +428,7 @@
       "migratedFrom": "outlier-reports",
       "format": "롱폼",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": 28.4,
+      "outlierRatio": 21.9,
       "adTier": "clean",
       "analyzedAt": "2026-11-25T02:37:48.103Z"
     },
@@ -437,7 +437,7 @@
       "migratedFrom": "outlier-reports",
       "format": "쇼츠",
       "sourceTag": "이관핵심(3배↑)",
-      "outlierRatio": 15.13,
+      "outlierRatio": 134.34,
       "adTier": "clean",
       "analyzedAt": "2026-11-15T05:25:06.630Z"
     },
@@ -698,14 +698,13 @@
       "checkedAt": "2026-12-04T04:03:27.858Z"
     },
     "r2vy-uBtFRo": {
-      "status": "excluded-non-edu",
+      "status": "analyzed",
       "format": "쇼츠",
-      "reason": "성인 영어 소리 교육이 아닌 예능·아이돌·클립 추정",
-      "checkedAt": "2026-12-06T11:28:49.211Z",
-      "trendMaterial": true,
-      "title": "한국인이 콩글리쉬로사용하는 '차이차이' #백진경 #명예영국인",
-      "channelTitle": "짤막엔터",
-      "viewCount": 2293834,
+      "sourceTag": "조사탭-쇼츠-실적우수",
+      "studioFoldsHint": 100,
+      "matchedKeyword": "",
+      "outlierRatio": 745.24,
+      "adTier": "clean",
       "analyzedAt": "2026-12-04T04:03:27.858Z"
     },
     "K2O12X8oxcQ": {
@@ -1039,73 +1038,86 @@
       "format": "쇼츠",
       "reason": "성인 영어 소리 교육이 아닌 예능·아이돌·클립 추정",
       "checkedAt": "2026-12-06T03:15:28.570Z"
-    }
-  },
-  "channelDefense": {
-    "UCV10iJPWgMrwnbyImNftcAA": {
-      "channelId": "UCV10iJPWgMrwnbyImNftcAA",
-      "channelTitle": "조밥잉글리쉬",
-      "consecutiveUnderperformed": 0,
-      "rankPenalty": 0,
-      "lastUnderperformedAt": null,
-      "dipExemptCount": 0,
-      "restoredReason": null,
-      "history": [
-        {
-          "videoId": "Ng6amm9qFrI",
-          "category": "true_winner",
-          "action": "정상/우대 복구",
-          "at": "2026-11-18T11:00:35Z"
-        }
-      ],
-      "updatedAt": "2026-12-06T16:04:39.050Z"
     },
-    "UCR8fzJ6zX3HeC2n-agUtyzg": {
-      "channelId": "UCR8fzJ6zX3HeC2n-agUtyzg",
-      "channelTitle": "다니엘 잉글리시 클럽! 다잉클!",
-      "consecutiveUnderperformed": 0,
-      "rankPenalty": 0,
-      "lastUnderperformedAt": null,
-      "dipExemptCount": 0,
-      "restoredReason": null,
-      "history": [
-        {
-          "videoId": "Ng6amm9qFrI",
-          "category": "true_winner",
-          "action": "정상/우대 복구",
-          "at": "2026-11-18T11:00:35Z"
-        }
-      ],
-      "updatedAt": "2026-12-06T16:04:39.050Z"
+    "-2byT3Z2mKY": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-실적우수",
+      "studioFoldsHint": 100,
+      "matchedKeyword": "",
+      "outlierRatio": 100,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-07T02:39:52.861Z"
     },
-    "UCE7K7KI2DVAUxleiclgFukA": {
-      "channelId": "UCE7K7KI2DVAUxleiclgFukA",
-      "channelTitle": "렉스쌤의 왕초보영어훈련소",
-      "consecutiveUnderperformed": 0,
-      "rankPenalty": 0,
-      "lastUnderperformedAt": null,
-      "dipExemptCount": 0,
-      "restoredReason": null,
-      "history": [
-        {
-          "videoId": "Ng6amm9qFrI",
-          "category": "true_winner",
-          "action": "정상/우대 복구",
-          "at": "2026-11-18T11:00:35Z"
-        }
-      ],
-      "updatedAt": "2026-12-06T16:04:39.050Z"
-    }
-  },
-  "outcomeFeedbackSummary": {
-    "updatedAt": "2026-12-06T16:04:39.050Z",
-    "recordedCount": 25,
-    "counts": {
-      "record_only": 12,
-      "underperformed_rest": 7,
-      "true_winner": 5,
-      "topic_worked_fix_content": 1,
-      "pending": 11
+    "69RRB4pazVA": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-키워드",
+      "studioFoldsHint": 82,
+      "matchedKeyword": "",
+      "outlierRatio": 82,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-07T02:39:52.861Z"
+    },
+    "VzqcliGT2lU": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-키워드",
+      "studioFoldsHint": 2,
+      "matchedKeyword": "",
+      "outlierRatio": 2,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-07T02:39:52.861Z"
+    },
+    "xV9ERoTGGCY": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-실적우수",
+      "studioFoldsHint": 78,
+      "matchedKeyword": "",
+      "outlierRatio": 78,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-07T02:57:52.867Z"
+    },
+    "8Z-5Zs-yQnw": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-키워드",
+      "studioFoldsHint": 73,
+      "matchedKeyword": "",
+      "outlierRatio": 73,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-07T02:57:52.867Z"
+    },
+    "rrWC3oWkRgI": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-키워드",
+      "studioFoldsHint": 2,
+      "matchedKeyword": "",
+      "outlierRatio": 2,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-07T02:57:52.867Z"
+    },
+    "rd2mgEHhr_0": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-키워드",
+      "studioFoldsHint": 74,
+      "matchedKeyword": "",
+      "outlierRatio": 74,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-07T03:17:52.809Z"
+    },
+    "fPtiZ3uzXGA": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-최근",
+      "studioFoldsHint": 2,
+      "matchedKeyword": "",
+      "outlierRatio": 2,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-07T03:17:52.809Z"
     }
   }
 }

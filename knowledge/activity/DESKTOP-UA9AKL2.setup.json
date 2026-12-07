@@ -1,6 +1,6 @@
 {
   "pc": "DESKTOP-UA9AKL2",
-  "checkedAt": "2026-12-06T09:12:37.939Z",
+  "checkedAt": "2026-12-07T06:25:23.275Z",
   "items": {
     "desktop-icon": {
       "ok": true,
@@ -17,6 +17,11 @@
     "yt-dlp": {
       "ok": true,
       "note": "2026.10.21"
+    },
+    "faster-whisper": {
+      "ok": true,
+      "note": "",
+      "optional": true
     },
     "scenedetect": {
       "ok": true,

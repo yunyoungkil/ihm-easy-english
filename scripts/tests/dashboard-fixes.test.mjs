@@ -131,4 +131,6 @@ test('지식서랍 1-1: 전용 탭(tab-knowledge-drawer)으로 분리하고 입�
     assert.ok(src.includes(token), `지식서랍 1-1 UI 요소 누락: ${token}`);
   }
   assert.ok(src.includes('gDrawerInputKindManual') && src.includes("if (gDrawerInputKindManual || gDrawerInputKind === 'image' || gDrawerInputKind === 'paste') return;"), '직접 고른 이미지·붙여넣기 탭에서 다른 탭으로 자동 이동하면 안 된다');
+  assert.ok(src.includes('gDrawerSourceDraft') && src.includes('gDrawerMemoDraft') && src.includes('gDrawerPasteDraft') && src.includes('syncDrawerDrafts()'), '버튼 클릭 후 다시 그릴 때 입력 중인 링크·메모·본문이 지워지면 안 된다');
+  assert.ok(cardFn.includes('value="\' + esc(gDrawerSourceDraft) + \'"'), '다시 그릴 때 주소 입력란 값이 보존되어야 한다');
 });

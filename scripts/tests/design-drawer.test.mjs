@@ -170,6 +170,7 @@ test('지식서랍 1-1: 수시 입력 4종(영상·이미지·웹·붙여넣기)
 
   assert.equal(detectInputKind({source: 'https://youtu.be/abc123'}), 'video');
   assert.equal(detectInputKind({source: 'https://example.com/a.png?w=800'}), 'image');
+  assert.equal(detectInputKind({source: 'https://pbs.twimg.com/media/abc?format=jpg&name=large'}), 'image');
   assert.equal(detectInputKind({source: 'https://blog.naver.com/post/1'}), 'web');
   assert.equal(detectInputKind({pastedText: '강의 핵심 요약입니다.'}), 'paste');
 

@@ -89,7 +89,7 @@ export function classifyIntentCategories(intent) {
 export const KNOWLEDGE_INPUT_KINDS = Object.freeze(['video', 'image', 'web', 'paste']);
 export const KNOWLEDGE_INTENT_LINE1 = Object.freeze(['강의·노하우']);
 export const KNOWLEDGE_INTENT_LINE2 = Object.freeze(['색·배색', '자막·타이포', '모션·전환', '편집 호흡', '썸네일·후킹']);
-const IMAGE_EXT_RE = /\.(png|jpe?g|webp|gif|avif|svg)(?:[?#].*)?$/i;
+const IMAGE_EXT_RE = /(?:\.(png|jpe?g|webp|gif|avif|svg)(?:[?#].*)?$|[?&]format=(?:png|jpe?g|webp|gif|avif)(?:&|$))/i;
 const VIDEO_HOST_RE = /(?:youtube\.com\/|youtu\.be\/|vimeo\.com\/|tiktok\.com\/|shorts\/)/i;
 const INTENT_TAG_CAT_MAP = Object.freeze({
   '강의·노하우': ['강의·노하우'],

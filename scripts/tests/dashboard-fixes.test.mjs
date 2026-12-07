@@ -130,4 +130,5 @@ test('지식서랍 1-1: 전용 탭(tab-knowledge-drawer)으로 분리하고 입�
   for (const token of ['btn-drawer-kind', 'btn-drawer-intent', 'drawer-image-file', 'drawer-paste-input', 'drawer-new-intent-input', 'btn-drawer-add-intent', '/api/design-drawer/intent', '강의·노하우', '색·배색', '썸네일·후킹']) {
     assert.ok(src.includes(token), `지식서랍 1-1 UI 요소 누락: ${token}`);
   }
+  assert.ok(src.includes('gDrawerInputKindManual') && src.includes("if (gDrawerInputKindManual || gDrawerInputKind === 'image' || gDrawerInputKind === 'paste') return;"), '직접 고른 이미지·붙여넣기 탭에서 다른 탭으로 자동 이동하면 안 된다');
 });

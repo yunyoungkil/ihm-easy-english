@@ -101,7 +101,7 @@ import { findNarrationTells, extractFixPairs, loadFixPairs, appendFixPairs } fro
 import { queueOwnerWritePush } from './owner-write-push.mjs';
 import { recordActivity } from './pc-activity.mjs';
 import { pinnedDoneKey } from './post-publish-pipeline.mjs';
-import { applyDiscussionComment, applyOwnerBug, applyOwnerComment, applyOwnerIdea, discussionThreadsForView, kstIso, loadDiscussions, loadWorkMemos, parseIdeaMemo, saveDiscussions, saveWorkMemos, syncMemosOnDiscussionApplied } from './work-memo.mjs';
+import { IDEA_MEMO_REL, applyDiscussionComment, applyOwnerBug, applyOwnerComment, applyOwnerIdea, discussionThreadsForView, kstIso, loadDiscussions, loadWorkMemos, parseIdeaMemo, saveDiscussions, saveWorkMemos, syncIdeasOnDiscussionApplied, syncMemosOnDiscussionApplied } from './work-memo.mjs';
 
 function hubItemToReportShape(item) {
   if (!item) return null;
@@ -7039,17 +7039,36 @@ const server = createServer(async (req, res) => {
       }
       await writeFile(discussionsPath, JSON.stringify(list, null, 2) + '\n', 'utf8');
       let syncedMemos = {closedIds: [], keptDecisionIds: []};
+      let syncedIdeas = [];
       if (target.status === 'applied') {
-        const memoRes = syncMemosOnDiscussionApplied(loadWorkMemos(projectDir), target, {now: new Date()});
+        const now = new Date();
+        let memoStore = loadWorkMemos(projectDir);
+        const memoRes = syncMemosOnDiscussionApplied(memoStore, target, {now});
+        let memoDirty = false;
         if (memoRes.changed) {
-          saveWorkMemos(projectDir, memoRes.store);
-          queueOwnerWritePush(projectDir, {kind: '메모 자동 정리', file: 'knowledge/work-memos.json'});
+          memoStore = memoRes.store;
+          memoDirty = true;
         }
         syncedMemos = {closedIds: memoRes.closedIds, keptDecisionIds: memoRes.keptDecisionIds};
+        const ideaPath = join(projectDir, ...IDEA_MEMO_REL.split('/'));
+        if (existsSync(ideaPath)) {
+          const ideaRes = syncIdeasOnDiscussionApplied(await readFile(ideaPath, 'utf8'), memoStore, target, {now});
+          if (ideaRes.changed) {
+            await writeFile(ideaPath, ideaRes.ideaMd, 'utf8');
+            memoStore = ideaRes.store;
+            memoDirty = true;
+            syncedIdeas = ideaRes.appliedIdeaKeys;
+            queueOwnerWritePush(projectDir, {kind: '아이디어 자동 정리', file: IDEA_MEMO_REL});
+          }
+        }
+        if (memoDirty) {
+          saveWorkMemos(projectDir, memoStore);
+          queueOwnerWritePush(projectDir, {kind: '메모 자동 정리', file: 'knowledge/work-memos.json'});
+        }
       }
       await regenerateWorkflowMap();
       queueOwnerWritePush(projectDir, {kind: '논의 상태', file: 'knowledge/workflow-map/discussions.json'});
-      return json(res, 200, {ok: true, discussion: target, syncedMemos});
+      return json(res, 200, {ok: true, discussion: target, syncedMemos, syncedIdeas});
     }
     // 미리보기용 원본 파일(그림·영상·소리·PDF만). 경로 검사는 /api/workflow-map/file과 같다(2026-12-05).
     if (url.pathname === '/api/workflow-map/raw') {

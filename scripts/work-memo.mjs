@@ -559,6 +559,7 @@ export function addWorkMemoComment(store, id, {text, by = 'AI', now, title} = {}
 // 12/05 전 옛 모양 {text, targetText, updatedAt}(대표님 글 하나)은 legacy로 읽고, 답할 목록에는 넣지 않는다(이미 처리된 옛 논의).
 export const DISCUSSION_WHOLE_KEY = '_전체';
 export const DISCUSSIONS_REL = 'knowledge/workflow-map/discussions.json';
+export const IDEA_MEMO_REL = 'knowledge/idea-memo.md';
 const DUPLICATE_COMMENT_WINDOW_MS = 15 * 1000; // allow-literal: 15초 내 같은 작성자·같은 문장 중복 등록 방지
 
 export function discussionThreadOf(entry) {
@@ -775,30 +776,104 @@ export function syncMemosOnDiscussionApplied(store, discussion, {now = new Date(
   return {store: nextStore, changed, closedIds, keptDecisionIds};
 }
 
+/** 논의에 연결된 아이디어 열쇠(sourceIdeaKeys 또는 why·summary 안의 idea-YYYY-MM-DD-...)를 모두 뽑는다(2026-12-08). */
+export function extractDiscussionIdeaKeys(discussion) {
+  const keys = new Set();
+  for (const k of discussion?.sourceIdeaKeys || []) {
+    const clean = String(k || '').trim();
+    if (/^idea-\d{4}-\d{2}-\d{2}-[0-9a-f]{10}$/.test(clean)) keys.add(clean);
+  }
+  const text = `${discussion?.why || ''}\n${discussion?.summary || ''}`;
+  for (const m of text.matchAll(/idea-\d{4}-\d{2}-\d{2}-[0-9a-f]{10}/g)) keys.add(m[0]);
+  return [...keys];
+}
+
 /**
- * 저장 전 일치 검사(2026-12-08): 이미 닫힌 메모가 논의의 빈 verify.evidence나 진행 중(🔄) 표시로 남아 있으면 차단한다.
+ * 논의가 완료(applied)로 마감되면 연결된 아이디어(knowledge/idea-memo.md)의 상태 칸을 '대기' → '적용 (날짜, 논의 id)'로 자동 갱신하고
+ * 완료 코멘트를 남긴다(2026-12-08). sourceIdeaPartial: true면 부분 반영이라 멋대로 닫지 않는다.
  */
-export function findStaleMemoDiscussionLinks(workMemos, discussions) {
+export function syncIdeasOnDiscussionApplied(ideaMd, store, discussion, {now = new Date()} = {}) {
+  const discId = String(discussion?.id || '').trim();
+  if (!discId || discussion?.status !== 'applied' || discussion?.sourceIdeaPartial === true) {
+    return {ideaMd, store, changed: false, appliedIdeaKeys: []};
+  }
+  const targetKeys = new Set(extractDiscussionIdeaKeys(discussion));
+  if (!targetKeys.size || !String(ideaMd || '').trim()) {
+    return {ideaMd, store, changed: false, appliedIdeaKeys: []};
+  }
+  const eol = String(ideaMd).includes('\r\n') ? '\r\n' : '\n';
+  const lines = String(ideaMd).split(/\r?\n/);
+  const day = kstDayOf(now);
+  const nextStatus = `적용 (${day}, 논의 ${discId})`;
+  const appliedIdeaKeys = [];
+  let nextStore = store;
+  let changed = false;
+
+  const nextLines = lines.map((line) => {
+    const trimmedLine = line.trim();
+    if (!trimmedLine.startsWith('|') || /^\|\s*-{2,}/.test(trimmedLine)) return line;
+    const inner = trimmedLine.replace(/^\|/, '').replace(/\|$/, '');
+    const cells = inner.split('|').map((c) => c.trim());
+    if (cells.length < 5 || (cells[0] === '날짜' && cells[1] === '누가')) return line;
+    const date = cells[0];
+    const who = cells[1];
+    const trigger = cells[cells.length - 2];
+    const status = cells[cells.length - 1];
+    const idea = cells.slice(2, cells.length - 2).join(' | ');
+    if (!date || !idea) return line;
+    const key = ideaKeyOf({date, who, idea});
+    if (!targetKeys.has(key) || !status.startsWith('대기')) return line;
+    appliedIdeaKeys.push(key);
+    changed = true;
+    const notice = `논의 ${discId} 반영 완료에 따라 자동 정리됨`;
+    if (nextStore && !commentsOf(nextStore?.ideaComments?.[key]).some((c) => String(c?.text || '').includes(notice))) {
+      nextStore = addWorkMemoComment(nextStore, key, {text: notice, by: 'AI', now, title: idea.slice(0, 80)});
+    }
+    return `| ${date} | ${who} | ${idea} | ${trigger} | ${nextStatus} |`;
+  });
+  return {ideaMd: changed ? nextLines.join(eol) : ideaMd, store: nextStore, changed, appliedIdeaKeys};
+}
+
+/**
+ * 저장 전 일치 검사(2026-12-08): 이미 닫힌 메모가 논의의 빈 verify.evidence나 진행 중(🔄) 표시로 남아 있거나,
+ * 반영 완료된 논의에 연결된 아이디어가 idea-memo.md에서 여전히 '대기'로 남아 있으면 차단한다.
+ */
+export function findStaleMemoDiscussionLinks(workMemos, discussions, ideaMd = '') {
   const closedMap = new Map();
   for (const it of workMemos?.items || []) {
     if (it?.status === 'done' && it?.id) closedMap.set(it.id, it);
   }
-  if (!closedMap.size || !Array.isArray(discussions)) return [];
+  if (!Array.isArray(discussions)) return [];
   const problems = [];
-  for (const d of discussions) {
-    if (!d || typeof d !== 'object') continue;
-    for (const [k, meta] of Object.entries(d.appliedItems || {})) {
-      const mId = String(meta?.verify?.memo || '').trim();
-      if (mId && closedMap.has(mId) && !String(meta?.verify?.evidence || '').trim()) {
-        problems.push(`[메모↔논의 불일치] ${d.id} · ${k}: 닫힌 메모 ${mId}의 실전 확인 근거(verify.evidence)가 비어 있음`);
+  if (closedMap.size) {
+    for (const d of discussions) {
+      if (!d || typeof d !== 'object') continue;
+      for (const [k, meta] of Object.entries(d.appliedItems || {})) {
+        const mId = String(meta?.verify?.memo || '').trim();
+        if (mId && closedMap.has(mId) && !String(meta?.verify?.evidence || '').trim()) {
+          problems.push(`[메모↔논의 불일치] ${d.id} · ${k}: 닫힌 메모 ${mId}의 실전 확인 근거(verify.evidence)가 비어 있음`);
+        }
+      }
+      for (const li of d.linkItems || []) {
+        const lbl = String(li?.label || '');
+        if (!lbl.includes('🔄')) continue;
+        for (const mId of closedMap.keys()) {
+          if (lbl.includes(mId)) {
+            problems.push(`[메모↔논의 불일치] ${d.id} · ${li.id}: 닫힌 메모 ${mId}가 진행 중(🔄) 표시로 남아 있음`);
+          }
+        }
       }
     }
-    for (const li of d.linkItems || []) {
-      const lbl = String(li?.label || '');
-      if (!lbl.includes('🔄')) continue;
-      for (const mId of closedMap.keys()) {
-        if (lbl.includes(mId)) {
-          problems.push(`[메모↔논의 불일치] ${d.id} · ${li.id}: 닫힌 메모 ${mId}가 진행 중(🔄) 표시로 남아 있음`);
+  }
+  if (String(ideaMd || '').trim()) {
+    const ideaStatusByKey = new Map();
+    for (const it of parseIdeaMemo(ideaMd)) ideaStatusByKey.set(ideaKeyOf(it), String(it.status || '').trim());
+    for (const d of discussions) {
+      if (!d || d.status !== 'applied' || d.sourceIdeaPartial === true) continue;
+      for (const key of extractDiscussionIdeaKeys(d)) {
+        const st = ideaStatusByKey.get(key) || '';
+        if (st.startsWith('대기')) {
+          problems.push(`[아이디어↔논의 불일치] ${d.id} · ${key}: 반영 완료된 논의의 아이디어가 아직 '대기' 상태임`);
         }
       }
     }
@@ -952,6 +1027,16 @@ async function runCli(argv) {
             nextStore = rev.store;
             saveWorkMemos(projectDir, nextStore);
             if (rev.closedIds.length) console.log(`연쇄 메모 자동 마감: ${rev.closedIds.join(', ')}`);
+          }
+          const ideaFile = join(projectDir, ...IDEA_MEMO_REL.split('/'));
+          if (existsSync(ideaFile)) {
+            const ideaRes = syncIdeasOnDiscussionApplied(readFileSync(ideaFile, 'utf8'), nextStore, appDisc, {now});
+            if (ideaRes.changed) {
+              writeFileSync(ideaFile, ideaRes.ideaMd, 'utf8');
+              nextStore = ideaRes.store;
+              saveWorkMemos(projectDir, nextStore);
+              console.log(`연쇄 아이디어 자동 정리: ${ideaRes.appliedIdeaKeys.join(', ')}`);
+            }
           }
         }
       }

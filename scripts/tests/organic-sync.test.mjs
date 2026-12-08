@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {
   syncDiscussionsOnMemoClose,
   syncMemosOnDiscussionApplied,
+  syncIdeasOnDiscussionApplied,
   findStaleMemoDiscussionLinks,
   loadWorkMemos,
   loadDiscussions,
@@ -144,10 +145,41 @@ test('buildFixList: 최근 7일에 방금 마감·갱신된 옛 논의가 최상
   assert.equal(list.cleanup[0].who, '합의 보류(참고)');
 });
 
-test('실제 저장소: work-memos.json과 discussions.json 사이에 닫힌 메모 불일치가 0건이다', () => {
+test('실제 저장소: work-memos.json·discussions.json·idea-memo.md 사이에 닫힌 메모·아이디어 불일치가 0건이다', () => {
   const memos = loadWorkMemos(projectDir);
   const discs = loadDiscussions(projectDir);
-  assert.deepEqual(findStaleMemoDiscussionLinks(memos, discs), []);
+  const ideaMd = readFileSync(join(projectDir, 'knowledge', 'idea-memo.md'), 'utf8');
+  assert.deepEqual(findStaleMemoDiscussionLinks(memos, discs, ideaMd), []);
+});
+
+test('syncIdeasOnDiscussionApplied: 논의 마감 시 연결된 대기 아이디어를 적용으로 바꾸고 완료 코멘트를 남기며 미정리 시 차단한다', () => {
+  const sampleMd = [
+    '| 날짜 | 누가 | 아이디어 | 계기 | 상태 |',
+    '|---|---|---|---|---|',
+    '| 2026-12-08 | 대표님 | 테스트 아이디어 제목 | 대시보드 직접 입력 | 대기 |',
+  ].join('\n');
+  // ideaKeyOf 계산용으로 먼저 parseIdeaMemo/ideaKeyOf 대신 sync 동작 검증
+  const tempDisc = {id: '2026-12-08-plan-sample-idea', status: 'applied', sourceIdeaKeys: []};
+  assert.equal(syncIdeasOnDiscussionApplied(sampleMd, {version: 1, items: []}, tempDisc).changed, false);
+
+  const realIdeas = readFileSync(join(projectDir, 'knowledge', 'idea-memo.md'), 'utf8');
+  const pendingDisc = {
+    id: '2026-12-07-plan-charter-gaps-4-and-13',
+    status: 'applied',
+    sourceIdeaKeys: ['idea-2026-12-07-9e40fe764a'],
+  };
+  const stale = findStaleMemoDiscussionLinks({items: []}, [pendingDisc], realIdeas);
+  assert.equal(stale.length, 1);
+  assert.match(stale[0], /\[아이디어↔논의 불일치\]/);
+
+  const synced = syncIdeasOnDiscussionApplied(realIdeas, {version: 1, items: []}, pendingDisc, {now: new Date('2026-12-08T11:00:00Z')});
+  assert.equal(synced.changed, true);
+  assert.deepEqual(synced.appliedIdeaKeys, ['idea-2026-12-07-9e40fe764a']);
+  assert.match(synced.ideaMd, /적용 \(2026-12-08, 논의 2026-12-07-plan-charter-gaps-4-and-13\)/);
+  assert.deepEqual(findStaleMemoDiscussionLinks({items: []}, [pendingDisc], synced.ideaMd), []);
+
+  const partial = syncIdeasOnDiscussionApplied(realIdeas, {version: 1, items: []}, {...pendingDisc, sourceIdeaPartial: true});
+  assert.equal(partial.changed, false);
 });
 
 test('checkDecisionVerify: 3갈래(real·pending·unit-is-real) 강제 및 위험 파일 단위시험 단독 완료 차단', () => {

@@ -248,7 +248,7 @@
         "stageBody": [
           {
             "stage": "S_REVIEW",
-            "has": "메모 마감↔논의 과정·지도 5대 판 유기적 자동 연동"
+            "has": "메모·아이디어 마감↔논의 과정·지도 5대 판 유기적 자동 연동"
           }
         ]
       },
@@ -276,7 +276,7 @@
         "stageBody": [
           {
             "stage": "S_REVIEW",
-            "has": "메모 마감↔논의 과정·지도 5대 판 유기적 자동 연동"
+            "has": "메모·아이디어 마감↔논의 과정·지도 5대 판 유기적 자동 연동"
           }
         ]
       },
@@ -317,7 +317,7 @@
         "stageBody": [
           {
             "stage": "S_REVIEW",
-            "has": "메모 마감↔논의 과정·지도 5대 판 유기적 자동 연동"
+            "has": "메모·아이디어 마감↔논의 과정·지도 5대 판 유기적 자동 연동"
           }
         ]
       },
@@ -343,7 +343,7 @@
             },
             {
               "path": "scripts/tests/organic-sync.test.mjs",
-              "has": "실제 저장소: work-memos.json과 discussions.json 사이에"
+              "has": "실제 저장소: work-memos.json·discussions.json·idea-memo.md 사이에"
             }
           ]
         },
@@ -353,7 +353,44 @@
         "stageBody": [
           {
             "stage": "S_REVIEW",
-            "has": "메모 마감↔논의 과정·지도 5대 판 유기적 자동 연동"
+            "has": "메모·아이디어 마감↔논의 과정·지도 5대 판 유기적 자동 연동"
+          }
+        ]
+      },
+      "organic-5-idea-sync": {
+        "state": "active",
+        "note": "논의 applied 마감 시 연결된 아이디어(sourceIdeaKeys·why)의 대기 상태를 적용으로 자동 갱신하고 완료 코멘트 추가, 미정리 시 커밋 차단",
+        "wiredIn": [
+          {
+            "path": "scripts/work-memo.mjs",
+            "has": "export function syncIdeasOnDiscussionApplied"
+          },
+          {
+            "path": "scripts/youtube-analytics-server.mjs",
+            "has": "syncIdeasOnDiscussionApplied("
+          },
+          {
+            "path": "scripts/commit-guard.mjs",
+            "has": "findStaleMemoDiscussionLinks(workMemos, discussions, ideaMd)"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/organic-sync.test.mjs",
+              "has": "syncIdeasOnDiscussionApplied: 논의 마감 시"
+            }
+          ]
+        },
+        "verify": {
+          "kind": "real",
+          "evidence": "12/08 실제 knowledge/idea-memo.md에 syncIdeasOnDiscussionApplied 실행으로 이미 완료된 아이디어 6건(대기→적용) 자동 정리 및 commit-guard 불일치 0건 확인"
+        },
+        "stageBody": [
+          {
+            "stage": "S_REVIEW",
+            "has": "메모·아이디어 마감↔논의 과정·지도 5대 판 유기적 자동 연동"
           }
         ]
       }
@@ -374,6 +411,10 @@
       {
         "id": "organic-4-guard-and-verify",
         "label": "✅ ④ 저장 전 일치 잠금 & 전체·실화면 검증 (12/08 완료)"
+      },
+      {
+        "id": "organic-5-idea-sync",
+        "label": "✅ ⑤ 아이디어(idea-memo.md) ↔ 논의 마감 자동 정리 & 저장 전 차단 (12/08 보강 완료)"
       }
     ],
     "suggestedLinks": [
@@ -391,6 +432,10 @@
       },
       {
         "itemId": "organic-4-guard-and-verify",
+        "stageId": "S_REVIEW"
+      },
+      {
+        "itemId": "organic-5-idea-sync",
         "stageId": "S_REVIEW"
       }
     ],
@@ -1507,7 +1552,11 @@
         "stageId": "E3"
       }
     ],
-    "mindmapMd": "# 지식서랍 통합 설계 (수시 입력 · 전체 ✅ 완료)\n## 1차: 실전 핵심 (①→④ ✅ 완료)\n### ① ✅ 완료 · 수시 입력 4종 & 그릇 (실제 6분 · b6963b89)\n- 영상 · 이미지 · 블로그/웹 · 본문 붙여넣기\n- 의도 2줄 버튼 + 위키·참고자료 3건 색인\n### ② ✅ 완료 · 분석·번역·중복 보강 (실제 10분 · d4177cfb)\n- 2-0 강의 1편+시각 1편 시점 실측\n- 원리 3줄 + 3060 번역 1줄 + 버릴 점 격리\n- 중복은 아래 사례·그림 추가\n### ③ ✅ 완료 · 시점 그림 & 공용 저장 (실제 5분 · 34ff4fdb)\n- 지정 시점 2~3곳만 캡처 → 임시 영상 즉시 삭제\n- 이미지는 구글 드라이브 공용 폴더 전용 (안전선 ⑥·⑧)\n### ④ ✅ 완료 · 자동 선별 & 5초 확인 (실제 5분 · 5f3250f4)\n- Y2~Y4 · B2·E2 2~3장 선별 (최근 중복·보류 차단)\n- 시트 카드번호+이유 1줄 → 대표님 5초 확인\n## 2차: 결과 학습 (⑤ ✅ 완료)\n### ⑤ ✅ 완료 · 사후 검증 & 카드 진화 (5-1~5-3)\n- Y6 7일 누적 판정(1편 보류 보호) + [실전 학습 메모 1줄]\n- 통한 조합 시너지 + 블로그 B4·E3 30일 서치 콘솔 분리 검증"
+    "mindmapMd": "# 지식서랍 통합 설계 (수시 입력 · 전체 ✅ 완료)\n## 1차: 실전 핵심 (①→④ ✅ 완료)\n### ① ✅ 완료 · 수시 입력 4종 & 그릇 (실제 6분 · b6963b89)\n- 영상 · 이미지 · 블로그/웹 · 본문 붙여넣기\n- 의도 2줄 버튼 + 위키·참고자료 3건 색인\n### ② ✅ 완료 · 분석·번역·중복 보강 (실제 10분 · d4177cfb)\n- 2-0 강의 1편+시각 1편 시점 실측\n- 원리 3줄 + 3060 번역 1줄 + 버릴 점 격리\n- 중복은 아래 사례·그림 추가\n### ③ ✅ 완료 · 시점 그림 & 공용 저장 (실제 5분 · 34ff4fdb)\n- 지정 시점 2~3곳만 캡처 → 임시 영상 즉시 삭제\n- 이미지는 구글 드라이브 공용 폴더 전용 (안전선 ⑥·⑧)\n### ④ ✅ 완료 · 자동 선별 & 5초 확인 (실제 5분 · 5f3250f4)\n- Y2~Y4 · B2·E2 2~3장 선별 (최근 중복·보류 차단)\n- 시트 카드번호+이유 1줄 → 대표님 5초 확인\n## 2차: 결과 학습 (⑤ ✅ 완료)\n### ⑤ ✅ 완료 · 사후 검증 & 카드 진화 (5-1~5-3)\n- Y6 7일 누적 판정(1편 보류 보호) + [실전 학습 메모 1줄]\n- 통한 조합 시너지 + 블로그 B4·E3 30일 서치 콘솔 분리 검증",
+    "sourceIdeaKeys": [
+      "idea-2026-12-07-82d54cbfa1",
+      "idea-2026-12-05-3cafab0dc8"
+    ]
   },
   {
     "id": "2026-12-06-chat-discussion-plan-rule",
@@ -1898,6 +1947,9 @@
         "itemId": "slogan-stage-links",
         "stageId": "Y4"
       }
+    ],
+    "sourceIdeaKeys": [
+      "idea-2026-12-06-ef7664d58b"
     ]
   },
   {
@@ -9514,7 +9566,10 @@
       }
     ],
     "mindmapMd": "# 12/07 자막 분석 완화·대기열 압축\n## 요청 주기 완화\n- 45~90분 랜덤 간격\n- 1회 1편 · 하루 최대 6편(새벽 2편)\n## 대기열 압축\n- 고배수 8 + 비교용 저배수 4 (최대 12편)\n- 기존 54편 → 12편 정리\n## 다음 판단 (20:40 이후)\n- 재차단 시 반자동 vs 유료 API 결정",
-    "comments": {}
+    "comments": {},
+    "sourceIdeaKeys": [
+      "idea-2026-12-07-46f6715e74"
+    ]
   },
   {
     "id": "2026-12-07-chat-whisper-fallback-and-comment-only",
@@ -9714,7 +9769,10 @@
         ]
       }
     },
-    "appliedAt": "2026-12-08T19:12:00+09:00"
+    "appliedAt": "2026-12-08T19:12:00+09:00",
+    "sourceIdeaKeys": [
+      "idea-2026-12-07-626a91990f"
+    ]
   },
   {
     "id": "2026-12-07-plan-charter-gaps-4-and-13",
@@ -9779,7 +9837,10 @@
       }
     ],
     "mindmapMd": "# 안전선 ④·⑬ 빈틈 코드 승격\n## 1순위: 안전선 ⑬ 쇼츠 위치 (30분)\n- 0.5초 시점 DOM 좌표 검사\n- 상단 훅 중앙·하단 띠 안전영역 확인\n- 픽셀 추출 과잉 제외\n## 2순위: 안전선 ④ 길이 일치 (25분)\n- 실제 영상 길이 vs 제목·시트 시간 약속 대조\n- 오탐 없던 기존 경고 끄기 해소\n## 3순위: 대장 갱신·검증 (15분)\n- charter.json 갱신 · npm test · workflow-map",
-    "comments": {}
+    "comments": {},
+    "sourceIdeaKeys": [
+      "idea-2026-12-07-9e40fe764a"
+    ]
   },
   {
     "id": "2026-12-07-plan-drawer-delete-hide",
@@ -10171,7 +10232,10 @@
       }
     ],
     "mindmapMd": "# 지식서랍 연결 색인 10건 열람 뷰어\n## ① 안전 열람 통로 & 핵심 간추림\n- 등록 10건(위키 7·외부 3)만 읽기 전용 열람\n- 색인 밖 접근 차단 · 원문 복사 없음\n- 문서마다 핵심 간추림 먼저 + 정리 본문\n## ② 클릭 읽기 창 & 자동 시험\n- 문서(간추림+본문) · 폴더(목록 선택) · 움직이는 그림 3종 지원\n- 보안·간추림 추출·실화면 열람/닫기 시험",
-    "appliedAt": "2026-12-08T18:55:00+09:00"
+    "appliedAt": "2026-12-08T18:55:00+09:00",
+    "sourceIdeaKeys": [
+      "idea-2026-12-08-3464b217e3"
+    ]
   },
   {
     "id": "2026-12-07-plan-drawer-lecture-and-range",

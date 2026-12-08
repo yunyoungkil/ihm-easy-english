@@ -9819,7 +9819,18 @@
       "scripts/tests/design-drawer.test.mjs",
       "scripts/tests/dashboard-fixes.test.mjs"
     ],
-    "comments": {},
+    "comments": {
+      "_전체": {
+        "targetText": "논의 전체",
+        "comments": [
+          {
+            "text": "진행해",
+            "by": "대표님",
+            "at": "2026-12-08T18:45:38+09:00"
+          }
+        ]
+      }
+    },
     "appliedItems": {},
     "linkItems": [
       {

@@ -184,6 +184,34 @@
           "scripts/tests/dashboard-fixes.test.mjs"
         ]
       }
+    },
+    {
+      "id": "rep-20261208-duplicate-pinned-comment",
+      "stage": "Y5",
+      "relatedStages": ["S_REVIEW"],
+      "memoId": "bug-20261208-2",
+      "discussionRef": {
+        "id": "2026-12-08-plan-gemini-parity",
+        "key": "_전체"
+      },
+      "symptom": "12/08 11:33 노트북에서 다른 PC가 이미 올리고 고정한 EP36 고정 댓글이 중복으로 다시 올라감(자동 도구는 고정도 못 함)",
+      "cause": "원격 받기(git pull)가 충돌로 실패한 상태에서 briefing.mjs가 사후 관리(runPostPublishPipeline)를 그대로 실행했고, postPendingPinnedComments에서 낡은 pinnedCommentPending:true가 isRecorded·hasOwnerComment를 덮어썼으며, 공백 채널명('이해하면 쉬운영어') 감지와 유튜브 GET commentThreads 사전 중복 조회가 없었음",
+      "fix": {
+        "commits": ["12cb6b8c"],
+        "files": [
+          "scripts/post-publish-pipeline.mjs",
+          "scripts/briefing.mjs",
+          "scripts/tests/ai-parity.test.mjs",
+          "scripts/tests/post-publish-pipeline.test.mjs"
+        ]
+      },
+      "verify": {
+        "type": "test",
+        "files": [
+          "scripts/tests/ai-parity.test.mjs",
+          "scripts/tests/post-publish-pipeline.test.mjs"
+        ]
+      }
     }
   ]
 }

@@ -4,16 +4,25 @@
     {
       "id": "rep-20261204-hub-tmp-lock",
       "stage": "Y1",
-      "relatedStages": ["Y2"],
+      "relatedStages": [
+        "Y2"
+      ],
       "symptom": "12/04 새벽 경쟁 영상 수집(pillar2Hub)이 임시 폴더 잠김으로 단계 전체 실패",
       "cause": "Windows에서 자막 임시 폴더를 지울 때 파일이 잠겨 있으면 예외를 던져 다음 영상까지 멈췄음",
       "fix": {
-        "commits": ["a610ff36"],
-        "files": ["scripts/pillar2-competitor-hub.mjs", "scripts/daily-loop.mjs"]
+        "commits": [
+          "a610ff36"
+        ],
+        "files": [
+          "scripts/pillar2-competitor-hub.mjs",
+          "scripts/daily-loop.mjs"
+        ]
       },
       "verify": {
         "type": "daily-loop",
-        "steps": ["pillar2Hub"]
+        "steps": [
+          "pillar2Hub"
+        ]
       }
     },
     {
@@ -23,8 +32,14 @@
       "symptom": "12/05 PC 사이 받기(npm run pull) 때 지도 파일 9개에서 맨 위 시각만 달라 충돌로 막힘",
       "cause": "내용이 같아도 매번 새 시각으로 지도 9개를 덮어써서 양쪽 PC가 같은 파일을 다르게 고친 것으로 잡힘",
       "fix": {
-        "commits": ["14cf2da2"],
-        "files": ["scripts/workflow-map.mjs", "scripts/safe-pull.mjs", "scripts/workflow-map-outputs.mjs"]
+        "commits": [
+          "14cf2da2"
+        ],
+        "files": [
+          "scripts/workflow-map.mjs",
+          "scripts/safe-pull.mjs",
+          "scripts/workflow-map-outputs.mjs"
+        ]
       },
       "verify": {
         "type": "test",
@@ -37,12 +52,20 @@
     {
       "id": "rep-20261205-shared-loop-report",
       "stage": "Y1",
-      "relatedStages": ["S_REVIEW"],
+      "relatedStages": [
+        "S_REVIEW"
+      ],
       "symptom": "12/05 새벽 루프를 안 돌리는 노트북에서 옛 기록 기준으로 '16일째 안 돎' 오경보 발생",
       "cause": "노트북이 자신의 로컬 daily-loop.json 파일 시각만 보고 집 PC의 실제 새벽 실행 결과를 몰랐음",
       "fix": {
-        "commits": ["14cf2da2"],
-        "files": ["scripts/loop-report.mjs", "scripts/daily-loop.mjs", "scripts/loop-health.mjs"]
+        "commits": [
+          "14cf2da2"
+        ],
+        "files": [
+          "scripts/loop-report.mjs",
+          "scripts/daily-loop.mjs",
+          "scripts/loop-health.mjs"
+        ]
       },
       "verify": {
         "type": "test",
@@ -54,31 +77,49 @@
     {
       "id": "rep-20261205-code-pull-first",
       "stage": "S_REVIEW",
-      "relatedStages": ["Y1"],
+      "relatedStages": [
+        "Y1"
+      ],
       "symptom": "12/05 새벽 실행 때 다른 PC가 고친 최신 코드를 받지 않은 채 예전 코드로 실행됨",
       "cause": "daily-loop.mjs 맨 앞에 최신 코드 받기(codePull) 단계가 없었음",
       "fix": {
-        "commits": ["14cf2da2"],
-        "files": ["scripts/daily-loop.mjs", "scripts/safe-pull.mjs"]
+        "commits": [
+          "14cf2da2"
+        ],
+        "files": [
+          "scripts/daily-loop.mjs",
+          "scripts/safe-pull.mjs"
+        ]
       },
       "verify": {
         "type": "daily-loop",
-        "steps": ["codePull"]
+        "steps": [
+          "codePull"
+        ]
       }
     },
     {
       "id": "rep-20261207-pc-sync-revive",
       "stage": "S_REVIEW",
-      "relatedStages": ["Y1"],
+      "relatedStages": [
+        "Y1"
+      ],
       "symptom": "12/07 한 PC에서 폐기한 디자인 서랍 시험 이미지(114개)가 구글 드라이브 동기화 때 다시 살아남",
       "cause": "pc-sync.mjs에 공식 폐기 명부가 없어 드라이브에 남은 사본이 동기화 시 재다운로드됨",
       "fix": {
-        "commits": ["b9a3cd07"],
-        "files": ["scripts/pc-sync.mjs", "package.json"]
+        "commits": [
+          "b9a3cd07"
+        ],
+        "files": [
+          "scripts/pc-sync.mjs",
+          "package.json"
+        ]
       },
       "verify": {
         "type": "test",
-        "files": ["scripts/tests/pc-sync.test.mjs"]
+        "files": [
+          "scripts/tests/pc-sync.test.mjs"
+        ]
       }
     },
     {
@@ -88,27 +129,45 @@
       "symptom": "12/07 대표님이 아이디어 카드에 적은 괄호 예시 문장([실전 학습 메모 1줄](예: ...))이 깨진 링크로 오탐되어 S-검수 고장 및 대표님 글 자동 올림이 막힘",
       "cause": "lint-knowledge.mjs가 마크다운 링크 검사 시 파일 경로가 아닌 예시·설명 괄호까지 로컬 파일 경로로 해석함",
       "fix": {
-        "commits": ["b0657cdf"],
-        "files": ["scripts/lint-knowledge.mjs", "scripts/tests/governance-locks.test.mjs"]
+        "commits": [
+          "b0657cdf"
+        ],
+        "files": [
+          "scripts/lint-knowledge.mjs",
+          "scripts/tests/governance-locks.test.mjs"
+        ]
       },
       "verify": {
         "type": "test",
-        "files": ["scripts/tests/governance-locks.test.mjs", "scripts/tests/workflow-map.test.mjs"]
+        "files": [
+          "scripts/tests/governance-locks.test.mjs",
+          "scripts/tests/workflow-map.test.mjs"
+        ]
       }
     },
     {
       "id": "rep-20261207-whisper-duplicate-unify",
       "stage": "Y1",
-      "relatedStages": ["S_REVIEW"],
+      "relatedStages": [
+        "S_REVIEW"
+      ],
       "symptom": "12/07 프로젝트에 이미 .whisper/main.exe와 모델이 있는데 중복 파이썬 패키지(faster-whisper, 1.5GB 캐시)를 설치해 과잉 구축과 지도 불일치가 발생함",
       "cause": "기존 .whisper 폴더와 지도 준비 목록을 먼저 확인하지 않고 새 패키지를 설치함",
       "fix": {
-        "commits": ["b0657cdf"],
-        "files": ["scripts/pillar2-competitor-hub.mjs", "knowledge/pc-setup.json"]
+        "commits": [
+          "b0657cdf"
+        ],
+        "files": [
+          "scripts/pillar2-competitor-hub.mjs",
+          "knowledge/pc-setup.json"
+        ]
       },
       "verify": {
         "type": "test",
-        "files": ["scripts/tests/pillar2-competitor-hub.test.mjs", "scripts/tests/pc-setup.test.mjs"]
+        "files": [
+          "scripts/tests/pillar2-competitor-hub.test.mjs",
+          "scripts/tests/pc-setup.test.mjs"
+        ]
       }
     },
     {
@@ -118,48 +177,76 @@
       "symptom": "12/07 논의 과정 '어떻게 바꾸자는 건가요?' 줄에 코멘트 달기 시 같은 글('시작해')이 3초 간격으로 2번 중복 등록됨",
       "cause": "클라이언트 saveCommentApi에 저장 중 잠금(disabled)이 없고 서버 applyDiscussionComment에도 단시간 동일 글 중복 차단(15초)이 없었음",
       "fix": {
-        "commits": ["110d58c6"],
-        "files": ["scripts/workflow-map.mjs", "scripts/work-memo.mjs"]
+        "commits": [
+          "110d58c6"
+        ],
+        "files": [
+          "scripts/workflow-map.mjs",
+          "scripts/work-memo.mjs"
+        ]
       },
       "verify": {
         "type": "test",
-        "files": ["scripts/tests/work-memo.test.mjs", "scripts/tests/workflow-map.test.mjs"]
+        "files": [
+          "scripts/tests/work-memo.test.mjs",
+          "scripts/tests/workflow-map.test.mjs"
+        ]
       }
     },
     {
       "id": "rep-20261207-drawer-image-tab-jump",
       "stage": "Y1",
-      "relatedStages": ["S_REVIEW"],
+      "relatedStages": [
+        "S_REVIEW"
+      ],
       "symptom": "12/07 지식서랍 '🖼️ 이미지' 탭에서 확장자 없는 이미지 웹주소를 입력하면 '🌐 블로그·웹' 탭으로 자동 이동됨",
       "cause": "drawerSourceEl.oninput이 사용자가 직접 고른 이미지/붙여넣기 탭 여부를 확인하지 않고 확장자 없는 http 주소를 모두 web으로 덮어썼음",
       "fix": {
-        "commits": ["e477642d"],
-        "files": ["scripts/youtube-analytics-server.mjs", "scripts/design-drawer.mjs"]
+        "commits": [
+          "e477642d"
+        ],
+        "files": [
+          "scripts/youtube-analytics-server.mjs",
+          "scripts/design-drawer.mjs"
+        ]
       },
       "verify": {
         "type": "test",
-        "files": ["scripts/tests/dashboard-fixes.test.mjs", "scripts/tests/design-drawer.test.mjs"]
+        "files": [
+          "scripts/tests/dashboard-fixes.test.mjs",
+          "scripts/tests/design-drawer.test.mjs"
+        ]
       }
     },
     {
       "id": "rep-20261207-drawer-draft-wipe",
       "stage": "Y1",
-      "relatedStages": ["S_REVIEW"],
+      "relatedStages": [
+        "S_REVIEW"
+      ],
       "symptom": "12/07 지식서랍에서 사용자가 추가한 의도 버튼이나 유형·의도 버튼을 클릭할 때마다 입력 중이던 링크·메모·본문이 지워짐",
       "cause": "renderCurrentTab()이 카드 전체를 다시 그릴 때 입력란 값을 보관하지 않아 value가 빈 칸으로 초기화됨",
       "fix": {
-        "commits": ["44f864e7"],
-        "files": ["scripts/youtube-analytics-server.mjs"]
+        "commits": [
+          "44f864e7"
+        ],
+        "files": [
+          "scripts/youtube-analytics-server.mjs"
+        ]
       },
       "verify": {
         "type": "test",
-        "files": ["scripts/tests/dashboard-fixes.test.mjs"]
+        "files": [
+          "scripts/tests/dashboard-fixes.test.mjs"
+        ]
       }
     },
     {
       "id": "rep-20261207-drawer-tags-and-ui-bugs",
       "stage": "Y1",
-      "relatedStages": ["S_REVIEW"],
+      "relatedStages": [
+        "S_REVIEW"
+      ],
       "memoId": "bug-20261207-4",
       "discussionRef": {
         "id": "2026-12-06-plan-knowledge-drawer",
@@ -168,7 +255,9 @@
       "symptom": "12/07 지식서랍 실화면·로직 점검에서 ① 이미지 카드가 '기타'로만 분류되고 '이미지' 태그가 빠짐, ② 긴 이미지 주소가 카드 밖으로 넘치고 ID 배지가 2~3줄로 쪼개짐, ③ 모바일 폭에서 '서랍에 넣기' 버튼이 잘리고 탭이 숨겨짐, ④ 이미지 URL 자동 전환 후 유튜브·웹 URL로 되돌아가지 않음, ⑤ 웹 탭 붙여넣기 본문 유실, ⑥ 성적 동기화 시 customIntents 삭제, ⑦ 10MB 초과 이미지·미지원 형식·안전선 단건 검사·경고 테두리/조사 누락 등 복합 버그 확인",
       "cause": "mapIntentTagsToCategories에 inputKind 기반 이미지 태그 및 스토리보드/로고 규칙이 빠졌고, 카드 CSS에 overflow-wrap/white-space:nowrap/모바일 1열 스택이 없었으며, drawerSourceEl.oninput·syncDrawerOutcomes·queueKnowledgeItem·verifyDrawerSafety에 상태 잠금·병합·검증 예외 처리가 누락됨",
       "fix": {
-        "commits": ["3252fca6"],
+        "commits": [
+          "3252fca6"
+        ],
         "files": [
           "scripts/design-drawer.mjs",
           "scripts/youtube-analytics-server.mjs",
@@ -188,7 +277,9 @@
     {
       "id": "rep-20261208-duplicate-pinned-comment",
       "stage": "Y5",
-      "relatedStages": ["S_REVIEW"],
+      "relatedStages": [
+        "S_REVIEW"
+      ],
       "memoId": "bug-20261208-2",
       "discussionRef": {
         "id": "2026-12-08-plan-gemini-parity",
@@ -197,7 +288,9 @@
       "symptom": "12/08 11:33 노트북에서 다른 PC가 이미 올리고 고정한 EP36 고정 댓글이 중복으로 다시 올라감(자동 도구는 고정도 못 함)",
       "cause": "원격 받기(git pull)가 충돌로 실패한 상태에서 briefing.mjs가 사후 관리(runPostPublishPipeline)를 그대로 실행했고, postPendingPinnedComments에서 낡은 pinnedCommentPending:true가 isRecorded·hasOwnerComment를 덮어썼으며, 공백 채널명('이해하면 쉬운영어') 감지와 유튜브 GET commentThreads 사전 중복 조회가 없었음",
       "fix": {
-        "commits": ["12cb6b8c"],
+        "commits": [
+          "12cb6b8c"
+        ],
         "files": [
           "scripts/post-publish-pipeline.mjs",
           "scripts/briefing.mjs",
@@ -211,6 +304,33 @@
           "scripts/tests/ai-parity.test.mjs",
           "scripts/tests/post-publish-pipeline.test.mjs"
         ]
+      }
+    },
+    {
+      "id": "rep-20261208-desktop-icon-wscript",
+      "stage": "S_REVIEW",
+      "relatedStages": [],
+      "memoId": "bug-20261208-3",
+      "symptom": "12/08 바탕화면 채널 연결 지도 아이콘 클릭 시 안랩(AhnLab Safe Transaction) MDP.Wscript.M4969 위협 행위 차단으로 서버가 열리지 않음",
+      "cause": "옛 채널 연결 지도.lnk 바로가기가 powershell.exe -WindowStyle Hidden에서 wscript.exe run-hidden.vbs를 호출하는 구조여서 안랩 행위 탐지에 오탐 차단됨",
+      "fix": {
+        "commits": [
+          "af2ee353"
+        ],
+        "files": [
+          "scripts/open-dashboard.mjs",
+          "scripts/make-desktop-icon.ps1"
+        ]
+      },
+      "verify": {
+        "type": "test",
+        "files": [
+          "scripts/tests/organic-sync.test.mjs"
+        ]
+      },
+      "discussionRef": {
+        "id": "2026-12-06-chat-owner-memo-and-launcher",
+        "key": "_전체"
       }
     }
   ]

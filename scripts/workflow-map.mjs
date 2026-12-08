@@ -917,6 +917,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       '클로드·제미나이 4대 감시 훅·시작 브리핑 7기능 동일성 및 제미나이 커밋 1회 검수 알림(ai-parity.test.mjs)',
       '메모·아이디어 마감↔논의 과정·지도 5대 판 유기적 자동 연동 및 저장 전 일치 잠금(work-memo.mjs · commit-guard.mjs)',
       '실전 확인 3갈래(real·pending·unit-is-real) 강제 및 서버·훅·루프·실행기 단위시험 단독 완료 차단(checkDecisionVerify)',
+      '새 논의 초기 대화 맥락 코멘트 누락 차단(commit-guard.mjs)',
       '14일 주기 위키 정리 도래 확인',
     ],
   },

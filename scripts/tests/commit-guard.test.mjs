@@ -9,7 +9,7 @@ import {dirname, join} from 'node:path';
 import {
   findHardcodedMetrics, findClaimWords, findClaimWordsForFile, checkCommitMessage, addedLinesByFile, parseTestCounts,
   isMetricName, isCheckedCodeFile, isRecordFile, touchesGovernance, preCommitPlan, stagedChanges,
-  findMissingDiscussionPlans,
+  findMissingDiscussionPlans, findMissingDiscussionComments,
 } from '../commit-guard.mjs';
 
 test('실제로 들어왔던 지어낸 성과 숫자를 잡는다', () => {
@@ -184,4 +184,28 @@ test('findClaimWordsForFile: idea-memo.md 대표님 단독 줄의 원문만 오�
   assert.ok(findClaimWordsForFile('knowledge/idea-memo.md', aiRow).length > 0);
 
   assert.ok(findClaimWordsForFile('knowledge/logs/2026-12.md', ownerRow).length > 0);
+});
+
+test('findMissingDiscussionComments: 새로 올리는 큰 구조 논의에 초기 대화 맥락 코멘트가 비어 있으면 막는다(2026-12-08)', () => {
+  const base = {
+    id: '2026-12-08-plan-sample',
+    date: '2026-12-08',
+    status: 'discussing',
+    title: '새 논의',
+    comments: {},
+  };
+  const emptyProblems = findMissingDiscussionComments([base], []);
+  assert.equal(emptyProblems.length, 1);
+  assert.match(emptyProblems[0], /논의 대화 코멘트 누락/);
+
+  const blankProblems = findMissingDiscussionComments([{...base, comments: {_전체: [{text: '   ', by: 'AI'}]}}], []);
+  assert.equal(blankProblems.length, 1);
+
+  const ok = {...base, comments: {_전체: [{text: '대화 결론: 지식iN 제외하고 5종으로 확정했습니다.', by: 'AI', at: '2026-12-08T21:25:00+09:00'}]}};
+  assert.deepEqual(findMissingDiscussionComments([ok], []), []);
+
+  // 기존 논의·대화 결정(source: chat)·기준일 이전 논의는 건너뛴다
+  assert.deepEqual(findMissingDiscussionComments([base], [{id: '2026-12-08-plan-sample'}]), []);
+  assert.deepEqual(findMissingDiscussionComments([{...base, source: 'chat'}], []), []);
+  assert.deepEqual(findMissingDiscussionComments([{...base, date: '2026-12-07'}], []), []);
 });

@@ -1,5 +1,72 @@
 [
   {
+    "id": "2026-12-08-chat-discussion-initial-comment-guard",
+    "date": "2026-12-08",
+    "status": "applied",
+    "source": "chat",
+    "appliedAt": "2026-12-08T21:30:00+09:00",
+    "title": "대화 결정: 새 논의 초기 대화 맥락 코멘트 누락 저장 차단",
+    "summary": "새로 올리는 큰 구조 논의(2026-12-08 이후)에 채팅에서 나눈 논의 맥락·결론 코멘트(comments._전체 등)가 비어 있으면 저장 단계에서 자동 차단한다. 마인드맵만 보고도 대표님과 AI가 왜 그렇게 정했는지 스크롤 없이 바로 파악하기 위함.",
+    "why": "네이버 API 허브 논의를 마인드맵에 올릴 때 본문만 채우고 논의 코멘트 칸을 비워 둔 실수가 발생해, 같은 누락을 코드로 원천 차단한다(2026-12-08 대표님 확정).",
+    "currentAndGaps": [
+      "기존 저장 검사는 새 논의의 4요소(세부 단계·예상 시간·순서·시험)만 확인하고, 초기 대화 맥락 코멘트 누락은 막지 않았다."
+    ],
+    "proposal": [
+      "commit-guard.mjs에 findMissingDiscussionComments를 추가해 새 논의(2026-12-08+)에 실질 코멘트가 없으면 커밋을 차단한다."
+    ],
+    "tradeoffs": [
+      "새 논의당 핵심 대화 결론 1줄만 요구하므로 부담이 적고, 기존 논의·대화 결정(source: chat)에는 소급 적용하지 않는다."
+    ],
+    "relatedFiles": [
+      "scripts/commit-guard.mjs",
+      "scripts/tests/commit-guard.test.mjs",
+      "scripts/workflow-map.mjs"
+    ],
+    "linkItems": [
+      {
+        "id": "discussion-initial-comment-guard",
+        "label": "✅ 새 논의 초기 대화 맥락 코멘트 누락 저장 차단 (12/08 완료)"
+      }
+    ],
+    "suggestedLinks": [
+      {
+        "itemId": "discussion-initial-comment-guard",
+        "stageId": "S_REVIEW"
+      }
+    ],
+    "appliedItems": {
+      "discussion-initial-comment-guard": {
+        "state": "active",
+        "note": "새 논의(2026-12-08+) 등록 시 초기 대화 맥락 코멘트가 비어 있으면 commit-guard가 커밋을 차단한다.",
+        "wiredIn": [
+          {
+            "path": "scripts/commit-guard.mjs",
+            "has": "export function findMissingDiscussionComments"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/commit-guard.test.mjs",
+              "has": "findMissingDiscussionComments: 새로 올리는 큰 구조 논의에 초기 대화 맥락 코멘트가 비어 있으면 막는다(2026-12-08)"
+            }
+          ]
+        },
+        "verify": {
+          "kind": "real",
+          "evidence": "2026-12-08-plan-naver-api-hub에 실제 discuss 명령으로 대화 맥락 코멘트 등록 및 git commit 시 commit-guard 실동작 통과 확인"
+        },
+        "stageBody": [
+          {
+            "stage": "S_REVIEW",
+            "has": "새 논의 초기 대화 맥락 코멘트 누락 차단"
+          }
+        ]
+      }
+    }
+  },
+  {
     "id": "2026-12-08-plan-naver-api-hub",
     "date": "2026-12-08",
     "status": "discussing",
@@ -74,7 +141,18 @@
       }
     ],
     "mindmapMd": "# 네이버 API 허브 5종 연결 설계\n## 확정 체크 5종 (지식iN 제외)\n- 검색어트렌드 · 쇼핑인사이트 (월 3만 건 무료)\n- 블로그 · 웹문서 · 뉴스 (월 77.5만 건 무료)\n## 1순위: 공통 연결·안전 상한 (10~20분)\n- 새 플랫폼 인증 헤더 + 월 500건 하드 브레이크\n- 14일/90일 캐시 · 키 없을 때 안전 건너뛰기\n## 2순위: 검색어트렌드 계절 선점 (10~20분)\n- 주/월 1회 대기 키워드 추세로 3~4주 뒤 상승 선점\n## 3순위: 블로그·웹문서 공식 검색 (10~20분)\n- 상위 글 수집 논의 1단계와 연결(크롬 긁기 0건)\n- 제목·요약·주소만 90일 캐시(본문 금지)\n## 4순위(선택): 쇼핑인사이트·뉴스 (10~20분)\n- 1~3순위 안정화 뒤 가전 구매 추세·신제품 확인 보조",
-    "comments": {},
+    "comments": {
+      "_전체": {
+        "targetText": "논의 전체",
+        "comments": [
+          {
+            "text": "[12/08 대화 논의 맥락·결정] ① 콘솔 체크 5종 확정(검색어트렌드·쇼핑인사이트·블로그·웹문서·뉴스): 지식iN은 오래된 글·홍보 답변 잡음이 많아 새 거름망을 또 만들어야 하는 과잉 위험 때문에 체크 해제 확정. ② 뉴스는 검색 API 무료 한도(월 77.5만 건)를 함께 쓰고 미호출 시 0원이라 가전 신제품·이슈 확인 및 추후 타 채널 확장용으로 포함해 저장. ③ 쇼핑인사이트는 가전 구매 클릭 시점 파악에 유용하지만 카테고리 매핑이 필요해 1~3순위(공통 상한·검색어트렌드·블로그/웹 검색) 안정화 뒤 2단계로 분리. ④ 콘솔의 NRN·UUID는 내부 관리 번호라 제외하고 [인증 정보]의 Client ID·Client Secret 2개를 로컬 .env에 입력 완료(미커밋). ⑤ 요금 안전선(⑦) 보호를 위해 콘솔 알림 + 코드 월 500건 하드 브레이크 적용 예정.",
+            "by": "AI",
+            "at": "2026-12-08T21:28:23+09:00"
+          }
+        ]
+      }
+    },
     "sourceIdeaKeys": [
       "idea-2026-12-03-f7ec0bbbab"
     ]

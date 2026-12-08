@@ -5,8 +5,8 @@
 > 수리 순서: 빨간불이면 그 단계 지난 수리 근거부터 읽고 → 같은 원인인지 확인한 뒤 고친다 → 버그를 고치면 수리 근거(repairs.json) + 메모함 버그 등록·완료(work-memos.json) + 관련 진행 중 논의 코멘트(discussions.json) 3종을 함께 남기고 npm run workflow-map으로 갱신한다 → 같은 원인이 두 번째면 자동 검사로 올릴지 대표님께 제안한다.
 > 여기 적힌 경로로 바로 가서 고치고, 다른 문서를 뒤지지 않는다. 고친 뒤 `npm run workflow-map`으로 이 파일을 다시 만들어 확인한다. 정책·규칙은 각 단계의 "정책·규칙"과 "반영된 결정"에 있다.
 > 작업 단계 23개: 정상 22 · 점검 필요 1 · 대표님 확인 대기 0 · 고장 0 / 데이터 파일 51개 / 매일 루프 25단계(마지막 실행 20시간 전, 실패 0)
-> 결정 반영 확인: 확인됨 159 · ❌ 빠짐 0 · 반영 위치 미기록 0 (결정마다 discussions.json appliedItems.wiredIn = [{path, has}]에 붙은 곳을 적으면 지도가 매번 확인한다)
-> 결정적 검사: 검사 코드 확인 127 · 판단 항목 6 · ❌ 검사 없음 0 (2026-12-04 이후 결정은 항목마다 check = {deterministic: true, by: [{path, has}]} 또는 {deterministic: false, why}. 결정적이면 시험·검사 코드까지 만들어야 반영 완료)
+> 결정 반영 확인: 확인됨 160 · ❌ 빠짐 0 · 반영 위치 미기록 0 (결정마다 discussions.json appliedItems.wiredIn = [{path, has}]에 붙은 곳을 적으면 지도가 매번 확인한다)
+> 결정적 검사: 검사 코드 확인 128 · 판단 항목 6 · ❌ 검사 없음 0 (2026-12-04 이후 결정은 항목마다 check = {deterministic: true, by: [{path, has}]} 또는 {deterministic: false, why}. 결정적이면 시험·검사 코드까지 만들어야 반영 완료)
 
 ## 지키는 것 (슬로건·원칙·고정 안전선 · 원본 대장 `knowledge/workflow-map/charter.json`)
 
@@ -59,6 +59,7 @@
 
 > 어느 PC가 몇 시에 어느 단계에서 무엇을 했는지. 커밋(끝의 "PC: 이름")·조사탭 쌓기 기록·knowledge/activity/<PC>.jsonl에서 모은다. PC 기록 없음 = 이 기능(12/06) 전 커밋.
 - PC별: DESKTOP-UA9AKL2 169 · DESKTOP-GPI3LM1 38 · PC 기록 없음 1
+- 12/08 21:21 DESKTOP-UA9AKL2 저장: 논의: 네이버 API 허브 5종 연결 설계 마인드맵 등록 (2026-12-08-plan-naver-api-hub) (950e8b0e)
 - 12/08 21:01 DESKTOP-UA9AKL2 대표님 글: 대표님 글 자동 올림: 메모 코멘트 (work-memos.json) (2a51849e)
 - 12/08 20:56 DESKTOP-UA9AKL2 [Y4-검수·Y5-검수·Y5·S-검수] 저장: 기능·답변: 안전선 ④·⑬ 빈틈 코드 승격(2026-12-07-plan-charter-gaps-4-and-13) 및 아이디어 코멘트 6건 처리 (5e6eddc6)
 - 12/08 20:42 DESKTOP-UA9AKL2 대표님 글: 대표님 글 자동 올림: 메모 코멘트 (work-memos.json) (81f1ae2e)
@@ -78,7 +79,6 @@
 - 12/08 18:44 DESKTOP-UA9AKL2 대표님 글: 대표님 글 자동 올림: 메모 코멘트 (work-memos.json) (6d148ce5)
 - 12/08 18:42 DESKTOP-UA9AKL2 [S-검수] 저장: 기능: 메모함·논의 과정·지도 전체 유기적 자동 연동 4묶음 구현 (2026-12-08-plan-organic-state-sync) (460fca3b)
 - 12/08 18:42 DESKTOP-UA9AKL2 대표님 글: 대표님 글 자동 올림: 논의 코멘트 (discussions.json) (b7a8c8bf)
-- 12/08 18:41 DESKTOP-UA9AKL2 저장: PC 기록 자동 올림: 한 일: 경쟁 분석(45~90분 랜덤) (DESKTOP-UA9AKL2.jsonl) (faa90574)
 - … 그 밖에 188건
 
 ## PC별 준비 상태
@@ -174,6 +174,7 @@
 
 ## 최근 7일 결정 (논의 과정 원본: `knowledge/workflow-map/discussions.json`)
 
+- 2026-12-08 · 대화 결정: 새 논의 초기 대화 맥락 코멘트 누락 저장 차단 (반영됨) · 단계 S-검수 — 새로 올리는 큰 구조 논의(2026-12-08 이후)에 채팅에서 나눈 논의 맥락·결론 코멘트(comments._전체 등)가 비어 있으면 저장 단계에서 자동 차단한다. 마인드맵만 보고도 대표님과 AI가 왜 그렇게 정했는지 스크롤 없이 바로 파악하기 위함.
 - 2026-12-08 · 네이버 API 허브 5종 연결 설계: 계절·시기 선점과 안전한 상위 글 공식 수집 (논의 중) · 단계 Y1, B1, E1 — 네이버 클라우드 플랫폼에서 발급한 새 열쇠(검색어트렌드 · 쇼핑인사이트 · 블로그 · 웹문서 · 뉴스 5종, 지식iN 제외 확정)를 계정·요금 안전선 안에서 단계적으로 연결하는 설계. 1단계는 공통 안전 상한(월 500건) + 검색어트렌드(계절 선점) + 블로그·웹문서 공식 검색(상위 글 빈틈 수집)부터
 - 2026-12-08 · 대화 결정: 실전 확인 3갈래(real·pending·unit-is-real) 강제 + 바탕화면 연결 지도 아이콘 안랩(wscript) 차단 수리 (반영됨) · 단계 S-검수 — 앞으로 반영되는 결정은 verify.kind(real·pending·unit-is-real)를 반드시 구분해 적고, 서버·훅·루프·외부 연동·실행기 변경은 단위 시험 단독 완료를 코드로 차단한다. 또한 바탕화면 채널 연결 지도 바로가기에서 wscript·powershell 호출을 제거해 안랩 오탐 차단을
 - 2026-12-08 · 블로그 상위 글 수집 방법 설계: 계정 위험 없이 제목·소제목과 빈틈 3개만 뽑기 (논의 중) · 단계 B1, B2, B2-검수, B3, B4, B4-검수, E1, E2, E2-검수, E3 — 구글·네이버 검색 화면을 프로그램으로 자동 긁기(스크래핑)하는 위험한 방식은 절대 쓰지 않고, ① 네이버 공식 무료 검색 통로로 상위 글 목록 받기 + ② 구글은 대표님이 직접 보고 고른 주소 3~5개에서 제목·소제목 목차만 읽기(본문 복사 금지) 2갈래로 안전하게 모아 남들이 안 다룬 빈틈 3개를 글쓰
@@ -935,9 +936,11 @@
 - 스킬: 위키 정리(wiki-maintenance)(`.agents/skills/wiki-maintenance/SKILL.md`)
 - 정책·규칙: 공통 운영 지도 (190줄 상한)(`AGENTS.md`), 지식 전체 목차(`knowledge/index.md`)
 - 지키는 안전선: ④ 성과 숫자 진실성 ✅ · ⑤ 공개 뒤 예측 고정 ✅ · ⑧ 비밀·참고자료·큰 파일·위험 명령 차단 ✅ (맨 위 "지키는 것" 참고)
-- 최근 한 일(48시간 53건): 12/08 20:56 DESKTOP-UA9AKL2 저장: 기능·답변: 안전선 ④·⑬ 빈틈 코드 승격(2026-12-07-plan-charter-gaps-4-and-13) 및 아이디어 코멘트 6건 처리 / 12/08 20:06 DESKTOP-UA9AKL2 저장: 보강: 아이디어(idea-memo)↔논의 과정 자동 연동 및 완료 아이디어 6건 자동 정리
+- 최근 한 일(48시간 52건): 12/08 20:56 DESKTOP-UA9AKL2 저장: 기능·답변: 안전선 ④·⑬ 빈틈 코드 승격(2026-12-07-plan-charter-gaps-4-and-13) 및 아이디어 코멘트 6건 처리 / 12/08 20:06 DESKTOP-UA9AKL2 저장: 보강: 아이디어(idea-memo)↔논의 과정 자동 연동 및 완료 아이디어 6건 자동 정리
 - 지난 수리(수리 중): 12/08 바탕화면 채널 연결 지도 아이콘 클릭 시 안랩(AhnLab Safe Transaction) MDP.Wscript.M4969 위협 행위 차단으로 서버가 열리지 않음 → 옛 채널 연결 지도.lnk 바로가기가 powershell.exe -WindowStyle Hidden에서 wscript.exe run-hidden.vbs를 호출하는 구조여서 안랩 행위 탐지에 오탐 차단됨 (같은 원인인지 먼저 확인)
-- 점검 항목: 공통 규칙 문서 190줄·22KB·실수 정원 10개 상한(AGENTS.md) / 스킬 260줄 이하·두 AI 사본 일치(.agents/.claude) / 지식 문서 깨진 링크·목차에서 빠진 핵심 문서 0건(knowledge) / 저장 안전선(비밀·참고자료·10MB+·미디어·위험 git 명령·가짜 성과 숫자·과장 완료 표현 차단) / 결정 반영(wiredIn)·결정적 검사(check)·단계 본문(stageBody)·원본↔대장 동기화 잠금(charter.json) / 옛 도구 30개 재발 차단 및 지도 최신 생성(npm run workflow-map)·수리 근거 기록(repairs.json) / 버그 수정 3종 기록(수리 근거 repairs.json + 메모함 버그 work-memos.json + 관련 진행 중 논의 코멘트 discussions.json) 및 화면 변경 시 서버 재시작·브라우저 직접 확인 / 클로드·제미나이 4대 감시 훅·시작 브리핑 7기능 동일성 및 제미나이 커밋 1회 검수 알림(ai-parity.test.mjs) / 메모·아이디어 마감↔논의 과정·지도 5대 판 유기적 자동 연동 및 저장 전 일치 잠금(work-memo.mjs · commit-guard.mjs) / 실전 확인 3갈래(real·pending·unit-is-real) 강제 및 서버·훅·루프·실행기 단위시험 단독 완료 차단(checkDecisionVerify) / 14일 주기 위키 정리 도래 확인 / 큰 구조 변경 전 논의 과정(discussions.json) 먼저 올리고 합의 후 반영 / 반영됨(applied) 논의의 전체 지도 자동 전파 누락 여부 점검
+- 점검 항목: 공통 규칙 문서 190줄·22KB·실수 정원 10개 상한(AGENTS.md) / 스킬 260줄 이하·두 AI 사본 일치(.agents/.claude) / 지식 문서 깨진 링크·목차에서 빠진 핵심 문서 0건(knowledge) / 저장 안전선(비밀·참고자료·10MB+·미디어·위험 git 명령·가짜 성과 숫자·과장 완료 표현 차단) / 결정 반영(wiredIn)·결정적 검사(check)·단계 본문(stageBody)·원본↔대장 동기화 잠금(charter.json) / 옛 도구 30개 재발 차단 및 지도 최신 생성(npm run workflow-map)·수리 근거 기록(repairs.json) / 버그 수정 3종 기록(수리 근거 repairs.json + 메모함 버그 work-memos.json + 관련 진행 중 논의 코멘트 discussions.json) 및 화면 변경 시 서버 재시작·브라우저 직접 확인 / 클로드·제미나이 4대 감시 훅·시작 브리핑 7기능 동일성 및 제미나이 커밋 1회 검수 알림(ai-parity.test.mjs) / 메모·아이디어 마감↔논의 과정·지도 5대 판 유기적 자동 연동 및 저장 전 일치 잠금(work-memo.mjs · commit-guard.mjs) / 실전 확인 3갈래(real·pending·unit-is-real) 강제 및 서버·훅·루프·실행기 단위시험 단독 완료 차단(checkDecisionVerify) / 새 논의 초기 대화 맥락 코멘트 누락 차단(commit-guard.mjs) / 14일 주기 위키 정리 도래 확인 / 큰 구조 변경 전 논의 과정(discussions.json) 먼저 올리고 합의 후 반영 / 반영됨(applied) 논의의 전체 지도 자동 전파 누락 여부 점검
+- 반영된 결정 — 논의 «💬 대화 결정 · 대화 결정: 새 논의 초기 대화 맥락 코멘트 누락 저장 차단» (2026-12-08, id 2026-12-08-chat-discussion-initial-comment-guard):
+  - [🟢 가동] ✅ 새 논의 초기 대화 맥락 코멘트 누락 저장 차단 (12/08 완료) — 새 논의(2026-12-08+) 등록 시 초기 대화 맥락 코멘트가 비어 있으면 commit-guard가 커밋을 차단한다. · 반영 위치: ✅ scripts/commit-guard.mjs · 검사 코드 ✅ scripts/tests/commit-guard.test.mjs · 단계 본문 ✅ S_REVIEW · 실전 확인 ✅(real)
 - 반영된 결정 — 논의 «💬 대화 결정 · 대화 결정: 실전 확인 3갈래(real·pending·unit-is-real) 강제 + 바탕화면 연결 지도 아이콘 안랩(wscript) 차단 수리» (2026-12-08, id 2026-12-08-chat-verify-kind-and-desktop-shortcut):
   - [🟢 가동] ✅ ① 실전 확인 3갈래 강제 및 위험 파일 예외 금지 (12/08 완료) — 실전 확인 3갈래(real·pending·unit-is-real) 강제, 위험 파일(서버·훅·루프·실행기) unit-is-real 차단, pending 메모 마감 시 real 자동 승격 · 반영 위치: ✅ scripts/workflow-map.mjs, scripts/workflow-map.mjs, scripts/work-memo.mjs · 검사 코드 ✅ scripts/tests/organic-sync.test.mjs · 단계 본문 ✅ S_REVIEW · 실전 확인 ✅(real)
   - [🟢 가동] ✅ ② 바탕화면 연결 지도 아이콘 안랩(wscript) 차단 수리 (12/08 완료) — open-dashboard.mjs --map 지원 및 make-desktop-icon.ps1에서 대시보드·연결 지도 바로가기 모두 node.exe 직접 실행(wscript·powershell 제거) · 반영 위치: ✅ scripts/open-dashboard.mjs, scripts/make-desktop-icon.ps1 · 검사 코드 ✅ scripts/tests/organic-sync.test.mjs · 단계 본문 그대로: 기존 바탕화면 아이콘 실행기(open-dashboard.mjs · make-desktop-icon.ps1)의 옛 바로가기 안랩 차단 수리라 단계 구조는 그대로임 · 실전 확인 ✅(real)
@@ -1121,8 +1124,8 @@
 | 🟢 정상 | 매일 루프 실행 기록 PC 공유본(담당 PC가 올림)(`data/youtube/daily-loop-shared.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 20시간 전 | Y1 | 단계 S_REVIEW / 코드 매일 자동 루프(daily-loop.mjs), 새벽 루프 결과 PC 공유본(loop-report.mjs) | 운영 — 실행 기록의 PC 공유본. 루프를 안 돌리는 PC도 지난 새벽 결과(단계별 성공·실패·검사 수)를 본다. 전에는 노트북이 옛 기록으로 "16일째 안 돎"이라 잘못 알렸다 |
 | 🟢 정상 | 새 기둥 1 · 키워드·롱테일 실측(`data/keywords/pillar1-keywords.json`) | 매일 · 2시간 전 | Y1, 매일 루프 기둥 1 키워드 창고 갱신(pillar1) | 단계 Y1, Y2, E1, C1 / 코드 성적 장부 만들기(episode-ledger.mjs), 다음 기획 입력 생성(next-episode-input.mjs), 기둥 2 경쟁 허브(자막 없음 시 5분 이하 기존 .whisper 음성인식·댓글 15+ 제목·댓글 저장)(pillar2-competitor-hub.mjs), 기획 방화벽(후보가 최근 영상과 겹치면 막고 재료 신선도 확인 · npm run plan-check)(planning-firewall.mjs) / 문서 references/07-packaging-check.md | - |
 | 🟢 정상 | 새 기둥 2 · 경쟁 허브 대장(`data/youtube/competitor-hub-v2/ledger.json`) | 매일(14일 넘으면 오래됨) · 2시간 전 | Y1, 매일 루프 기둥 2 경쟁 채널 수집(pillar2Hub) | 단계 Y1, Y2 / 코드 매일 자동 루프(daily-loop.mjs), 경쟁 영상 분석 대기 목록(가져오기는 줄만 쌓음)(hub-pending.mjs), 🙋 조사탭 결과 가져오기(대표님 손작업, 아침 하루 1회 · npm run studio-import)(import-studio-research.mjs), 루프·위생 화재경보기(loop-health.mjs) 외 2 / 문서 references/01-topic-and-data.md | - |
-| 🟢 정상 | 🙋 지식서랍(영상·이미지·웹·글 4종 수시 입력 · 원리 3줄·3060 번역·지정 시점 캡처, 그림은 public/reference/design-drawer)(`data/youtube/design-drawer.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 1시간 전 | Y1, Y6, B4, E3 | 단계 Y1, Y2, Y3, Y4, B2, E1, E2 / 코드 🙋 지식서랍 4종 입력·대기열(3편씩)·원리 분석·지정 시점 원본 캡처·자동 선별(npm run drawer -- batch/analyze/capture/select)(design-drawer.mjs) / 문서 playbooks/design-drawer-policy.md | 기획 입력(자동) — 디자인 재료 서랍(2026-12-06 대표님): 영상마다 장면 목록·가져온 의도(5대 카테고리 자동 분류)·꼬리표(옮길 원리/두고 올 것)·고른 장면과 이유·프레임 단위 프롬프트·7일 시청 단계 결과. 장면 그림은 `public/ |
-| 🟢 정상 | 디자인 재료 서랍 요약 카탈로그(`data/youtube/design-drawer-catalog.md`) | 정해 두지 않음(일이 있을 때만 바뀜) · 1시간 전 | Y1 | 단계 Y3 / 코드 🙋 지식서랍 4종 입력·대기열(3편씩)·원리 분석·지정 시점 원본 캡처·자동 선별(npm run drawer -- batch/analyze/capture/select)(design-drawer.mjs) / 문서 AGENTS.md, playbooks/design-drawer-policy.md | 기획 입력(지시) — 디자인 재료 서랍 요약 카탈로그(카테고리별 항목·의도·꼬리표 원리·7일 사용 편수·그림 폴더 경로) |
+| 🟢 정상 | 🙋 지식서랍(영상·이미지·웹·글 4종 수시 입력 · 원리 3줄·3060 번역·지정 시점 캡처, 그림은 public/reference/design-drawer)(`data/youtube/design-drawer.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 2시간 전 | Y1, Y6, B4, E3 | 단계 Y1, Y2, Y3, Y4, B2, E1, E2 / 코드 🙋 지식서랍 4종 입력·대기열(3편씩)·원리 분석·지정 시점 원본 캡처·자동 선별(npm run drawer -- batch/analyze/capture/select)(design-drawer.mjs) / 문서 playbooks/design-drawer-policy.md | 기획 입력(자동) — 디자인 재료 서랍(2026-12-06 대표님): 영상마다 장면 목록·가져온 의도(5대 카테고리 자동 분류)·꼬리표(옮길 원리/두고 올 것)·고른 장면과 이유·프레임 단위 프롬프트·7일 시청 단계 결과. 장면 그림은 `public/ |
+| 🟢 정상 | 디자인 재료 서랍 요약 카탈로그(`data/youtube/design-drawer-catalog.md`) | 정해 두지 않음(일이 있을 때만 바뀜) · 2시간 전 | Y1 | 단계 Y3 / 코드 🙋 지식서랍 4종 입력·대기열(3편씩)·원리 분석·지정 시점 원본 캡처·자동 선별(npm run drawer -- batch/analyze/capture/select)(design-drawer.mjs) / 문서 AGENTS.md, playbooks/design-drawer-policy.md | 기획 입력(지시) — 디자인 재료 서랍 요약 카탈로그(카테고리별 항목·의도·꼬리표 원리·7일 사용 편수·그림 폴더 경로) |
 | 🟢 정상: 99일 전부터 비어 있음 — 아직 쓰는지 확인 | 통한 요소 누적(기획 요약용)(`data/youtube/success-patterns.json`) | "통함" 판정이 날 때만 · 99일 전 | Y6, 매일 루프 유튜브 성과 동기화 · 7일 판정(sync) | 단계 Y1 / 코드 루프·위생 화재경보기(loop-health.mjs), 다음 기획 입력 생성(next-episode-input.mjs), 통한 요소 기록(success-patterns.mjs), test-client-syntax.mjs / 문서 knowledge/youtube-operations.md, references/01-topic-and-data.md 외 6 | 기획 입력(자동) — 2026-11-12 기준 0개. 표본이 작아 판정이 대부분 보류라서 생긴 정직한 빈칸이다. 개수가 다음 기획 입력 1절에 나온다 |
 | 🟢 정상 | 채널 영상 목록(`data/youtube/catalog.json`) | 매일 · 3시간 전 | Y5, 매일 루프 유튜브 성과 동기화 · 7일 판정(sync) | 단계 Y1, E1 / 코드 형식별 기준선 계산(baseline.mjs), 소재·단어 중복 검사(check-sameness.mjs), 성적 장부 만들기(episode-ledger.mjs), 성장 점검(npm run growth-check)(growth-check.mjs) 외 12 / 문서 AGENTS.md, knowledge/index.md 외 6 | 자동 결정 — 공개 7일 성적 판정·2축 되먹임의 원천. 충분히 쓰임 |
 | 🟢 정상 | 시청자 댓글 고민(`data/youtube/competitor-hub-v2/audience-needs.json`) | 새 경쟁 영상이 들어올 때 · 5일 전 | 매일 루프 기둥 2 경쟁 채널 수집(pillar2Hub) | 단계 Y1, Y2, C1 / 코드 다음 기획 입력 생성(next-episode-input.mjs) / 문서 references/01-topic-and-data.md, references/03-script-and-narration.md 외 3 | - |

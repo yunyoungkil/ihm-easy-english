@@ -305,6 +305,31 @@ export function findMissingDiscussionPlans(staged, before = []) {
 }
 
 /**
+ * 새로 올라오는 큰 구조 논의(2026-12-08 이후, status === 'discussing', source !== 'chat')에
+ * 채팅에서 나눈 논의 맥락·결론 코멘트(comments._전체 등)가 비어 있으면 커밋을 막는다(2026-12-08 대표님).
+ * 마인드맵만 보고도 "왜 이렇게 정했는지" 바로 알 수 있게 하기 위함.
+ */
+export function findMissingDiscussionComments(staged, before = []) {
+  if (!Array.isArray(staged)) return [];
+  const prevIds = new Set((Array.isArray(before) ? before : []).map((d) => d?.id).filter(Boolean));
+  const problems = [];
+  for (const d of staged) {
+    if (!d || d.status !== 'discussing' || d.source === 'chat') continue;
+    if (String(d.date || '') < '2026-12-08' || prevIds.has(d.id)) continue;
+    const commentGroups = d.comments && typeof d.comments === 'object' ? Object.values(d.comments) : [];
+    const hasSubstantiveComment = commentGroups.some(
+      (list) => Array.isArray(list) && list.some((c) => String(c?.text || '').trim().length >= 10),
+    );
+    if (!hasSubstantiveComment) {
+      problems.push(
+        `[논의 대화 코멘트 누락] ${d.id} · ${d.title}: 새로 올리는 논의에 초기 대화 맥락 코멘트(comments._전체 등)가 비어 있습니다 — 대화를 다시 찾지 않게 핵심 결론을 npm run memo -- discuss ${d.id} --key=_전체 --text="..."로 남긴 뒤 저장하세요(2026-12-08 대표님)`,
+      );
+    }
+  }
+  return problems;
+}
+
+/**
  * 수리 기록(D-3)을 저장하기 전에 빈 칸·없는 단계·없는 저장 번호가 있는지 확인한다.
  */
 export async function findRepairRecordProblems(repairsDoc, {commitExists, beforeDoc = null, workMemos = null, discussions = null} = {}) {
@@ -399,6 +424,7 @@ async function preCommit() {
     const readText = (rel) => { try { return readFileSync(join(projectDir, rel), 'utf8'); } catch { return ''; } };
     problems.push(...await findMissingDecisionChecks(staged, readText));
     problems.push(...findMissingDiscussionPlans(staged, before));
+    problems.push(...findMissingDiscussionComments(staged, before));
   }
 
   // 수리 기록(D-3 + 3종 교차 연결): 빈 칸·없는 단계·없는 저장 번호·메모/논의/아이디어 연결 누락을 막는다.

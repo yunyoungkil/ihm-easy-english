@@ -1,5 +1,66 @@
 [
   {
+    "id": "2026-12-08-chat-drawer-back-reload-fix",
+    "date": "2026-12-08",
+    "status": "applied",
+    "source": "chat",
+    "appliedAt": "2026-12-08T22:12:00+09:00",
+    "title": "대화 결정: 연결 지도 새로고침 시 옆 창 뒤로가기 버튼 소실 수리(bug-20261208-4)",
+    "summary": "연결 지도 옆 창에서 메모함 목록 → 상세 화면으로 들어간 뒤 새로고침하면 마지막 화면 1개만 복원해 ← 뒤로 버튼이 사라지던 문제를, 앞 화면 이동 기록(openTrail)까지 세션 저장소에 저장하고 순서대로 복원하도록 수리한다.",
+    "why": "대표님 버그 제보(bug-20261208-4): 메모함에서 코멘트를 적다가 '새 지도' 새로고침 팝업을 누르면 뒤로가기 버튼이 사라져 목록으로 못 돌아가는 불편 해소.",
+    "currentAndGaps": [
+      "keepViewAcrossReload가 마지막 연 화면(lastOpen) 1개만 저장해 새로고침 후 drawerStack이 비어 ← 뒤로 버튼이 숨겨졌다."
+    ],
+    "proposal": [
+      "scripts/workflow-map.mjs keepViewAcrossReload에 openTrail 추적·저장·순차 복원과 뒤로/닫기 동기화를 추가한다."
+    ],
+    "tradeoffs": [
+      "기존 세션 저장소 복원 구조에 이동 배열(최대 15개)만 더해 가볍고, 임시 코멘트 복원·스크롤 복원과 충돌하지 않는다."
+    ],
+    "relatedFiles": [
+      "scripts/workflow-map.mjs",
+      "scripts/tests/workflow-map.test.mjs"
+    ],
+    "linkItems": [
+      {
+        "id": "drawer-back-reload-fix",
+        "label": "✅ 연결 지도 새로고침 시 옆 창 ← 뒤로 버튼 복원 (bug-20261208-4)"
+      }
+    ],
+    "suggestedLinks": [
+      {
+        "itemId": "drawer-back-reload-fix",
+        "stageId": "S_REVIEW"
+      }
+    ],
+    "appliedItems": {
+      "drawer-back-reload-fix": {
+        "state": "active",
+        "note": "keepViewAcrossReload에 openTrail 저장·순차 복원 추가 및 크롬 실화면 9단계 검증 완료",
+        "wiredIn": [
+          {
+            "path": "scripts/workflow-map.mjs",
+            "has": "let openTrail = [];"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/workflow-map.test.mjs",
+              "has": "bug-20261208-4: 옆 창 이동 기록(openTrail)을 저장·순차 복원해 새로고침 뒤에도 ← 뒤로 버튼이 살아 있다"
+            }
+          ]
+        },
+        "verify": {
+          "kind": "real",
+          "evidence": "크롬 실화면(localhost:3001/workflow-map) 9단계 검증 통과: 메모함→bug-20261208-4 상세→임시 코멘트 입력→새로고침→상세·임시 글·← 뒤로 버튼 모두 유지→← 뒤로 클릭 시 메모함 목록 복귀·콘솔 오류 0건 확인"
+        },
+        "stageBodyNone": "연결 지도 화면(viewer.html)의 새로고침 뒤로가기 복원 버그 수리로 S-검수 단계 본문 문장을 바꿀 필요가 없다"
+      }
+    }
+  },
+  {
     "id": "2026-12-08-chat-drawer-select-request",
     "date": "2026-12-08",
     "status": "applied",
@@ -253,6 +314,11 @@
             "text": "상위 네이버 블로그,구글 블로그는 내용도 가져와서 분석하는거지?",
             "by": "대표님",
             "at": "2026-12-08T22:07:33+09:00"
+          },
+          {
+            "text": "현재 설계는 저작권·유사 문서 색인 탈락 방지를 위해 본문 문단은 저장하지 않습니다. ① 네이버 블로그·웹문서는 공식 검색 API가 주는 제목+짧은 요약(100~150자)+주소만 씁니다(본문 자동 긁기 금지). ② 구글 상위 글(대표님 선택 3~5개)은 기본안이 제목+소제목 목차만 뽑는 방식입니다. 만약 본문 흐름·표/비교 구성까지 더 깊이 분석하고 싶으시면, 유튜브 경쟁 분석처럼 구글 3~5편의 본문을 일시적으로 읽어 빈틈 3개+구성 특징 요약만 남기고 원문은 즉시 폐기(저장 0)하는 방식으로 넓힐 수도 있습니다. (가) 제목·소제목만 가볍게 보기 vs (나) 구글 3~5편 일시 본문 분석 후 원문 즉시 폐기 중 어느 쪽으로 정할까요?",
+            "by": "AI",
+            "at": "2026-12-08T22:12:31+09:00"
           }
         ]
       },

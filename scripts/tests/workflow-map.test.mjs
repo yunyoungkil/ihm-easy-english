@@ -1126,3 +1126,16 @@ test('3-1~3-6: 23개 단계 본문이 6개 묶음의 최신 결정과 일치하�
   const npmScripts = JSON.parse(readFileSync(join(projectDir, 'package.json'), 'utf8')).scripts;
   assert.deepEqual(findStaleStageBodies({discussions, npmScripts}), []);
 });
+
+test('bug-20261208-4: 옆 창 이동 기록(openTrail)을 저장·순차 복원해 새로고침 뒤에도 ← 뒤로 버튼이 살아 있다', () => {
+  const html = readFileSync(join(projectDir, 'knowledge', 'workflow-map', 'viewer.html'), 'utf8');
+  assert.match(html, /let openTrail = \[\];/);
+  assert.match(html, /openTrail: drawer\.classList\.contains\('open'\) \? openTrail\.slice\(\) : \[\]/);
+  assert.match(html, /drawerBackBtn\.addEventListener\('click'/);
+  assert.match(html, /const trail = \(Array\.isArray\(st\.openTrail\) && st\.openTrail\.length\)/);
+  const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+  for (const m of scripts) {
+    if (/type\s*=\s*["']text\/template["']/i.test(m[1] || '')) continue;
+    if (m[2].trim()) new Function(m[2]);
+  }
+});

@@ -6244,14 +6244,35 @@ ${mindmapBody}
       const KEY = 'wf-view-state';
       const MAX_AGE_MS = 10 * 60 * 1000; // allow-literal: 10분 넘게 지난 화면 상태는 되살리지 않는다(같은 탭에서 한참 뒤 다시 열 때)
       let lastOpen = null;
+      let openTrail = [];
+      let isReplaying = false;
       const track = (name, toKey) => {
         const fn = window[name];
         if (typeof fn !== 'function') return;
         window[name] = function (arg) {
-          lastOpen = {name: name, arg: toKey ? toKey(arg) : arg};
+          const entry = {name: name, arg: toKey ? toKey(arg) : arg};
+          lastOpen = entry;
+          if (!isReplaying) {
+            if (!drawer.classList.contains('open')) openTrail = [];
+            const top = openTrail[openTrail.length - 1];
+            if (!top || top.name !== entry.name || JSON.stringify(top.arg) !== JSON.stringify(entry.arg)) {
+              openTrail.push(entry);
+              if (openTrail.length > 15) openTrail.shift();
+            }
+          }
           return fn.apply(this, arguments);
         };
       };
+      drawerBackBtn.addEventListener('click', () => {
+        if (openTrail.length > 1) {
+          openTrail.pop();
+          lastOpen = openTrail[openTrail.length - 1] || null;
+        }
+      });
+      document.getElementById('drawer-close').addEventListener('click', () => {
+        openTrail = [];
+        lastOpen = null;
+      });
       const ideaList = () => DATA.ideaMemos || [];
       const workList = () => (DATA.workMemos && DATA.workMemos.items) || [];
       track('showTodo'); track('showMemoList'); track('dfShow'); track('openFilePreview');
@@ -6279,6 +6300,7 @@ ${mindmapBody}
             flow: flowBtn ? flowBtn.dataset.flow : '',
             dfview: dfBtn ? dfBtn.dataset.dfview : '',
             open: drawer.classList.contains('open') ? lastOpen : null,
+            openTrail: drawer.classList.contains('open') ? openTrail.slice() : [],
             editorKey: editor ? editor.dataset.editorKey : '',
             drafts: drafts,
             scrollY: window.scrollY,
@@ -6295,12 +6317,28 @@ ${mindmapBody}
       if (st.flow && document.querySelector('.subbtn[data-flow="' + st.flow + '"]')) switchFlowSub(st.flow);
       if (st.dfview) { const b = document.querySelector('.dfbtn[data-dfview="' + st.dfview + '"]'); if (b) b.click(); }
       // 저장 뒤 메모 목록을 다시 여는 길(wf-reopen-memo)이 이미 옆 창을 열었으면 그쪽을 따른다.
-      if (st.open && st.open.name && !drawer.classList.contains('open')) {
-        let arg = st.open.arg;
-        if (st.open.name === 'showMemoDetail') arg = ideaList().findIndex((m) => m.key === arg);
-        if (st.open.name === 'showWorkMemoDetail') arg = workList().findIndex((w) => w.id === arg);
-        if (typeof window[st.open.name] === 'function' && arg !== -1 && arg != null) {
-          try { window[st.open.name](arg); } catch (e) { /* 되살리지 못한 옆 창은 닫힌 채로 둔다 */ }
+      // bug-20261208-4: 앞 화면 이동 기록(openTrail)을 순서대로 되살려 새로고침 뒤에도 ← 뒤로 버튼이 살아 있게 한다.
+      const trail = (Array.isArray(st.openTrail) && st.openTrail.length) ? st.openTrail : (st.open ? [st.open] : []);
+      if (trail.length && !drawer.classList.contains('open')) {
+        isReplaying = true;
+        const restored = [];
+        try {
+          for (const item of trail) {
+            if (!item || !item.name || typeof window[item.name] !== 'function') continue;
+            let arg = item.arg;
+            if (item.name === 'showMemoDetail') arg = ideaList().findIndex((m) => m.key === arg);
+            if (item.name === 'showWorkMemoDetail') arg = workList().findIndex((w) => w.id === arg);
+            const needsIndex = item.name === 'showMemoDetail' || item.name === 'showWorkMemoDetail';
+            if (needsIndex && (arg === -1 || arg == null)) continue;
+            try {
+              window[item.name](arg);
+              restored.push(item);
+            } catch (e) { /* 되살리지 못한 단계는 건너뛴다 */ }
+          }
+        } finally {
+          isReplaying = false;
+          openTrail = restored;
+          lastOpen = restored.length ? restored[restored.length - 1] : null;
         }
       }
       if (st.editorKey) {

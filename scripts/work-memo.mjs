@@ -668,6 +668,10 @@ export function syncDiscussionsOnMemoClose(
         if (!curEv || !curEv.includes(`${memoId} 마감`)) {
           const added = `${day} 실전 확인(${memoId} 마감): ${evidence}`;
           meta.verify.evidence = curEv ? `${curEv} ${added}` : added;
+          if (meta.verify.kind === 'pending') meta.verify.kind = 'real';
+          touched = true;
+        } else if (meta.verify.kind === 'pending') {
+          meta.verify.kind = 'real';
           touched = true;
         }
       }

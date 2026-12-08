@@ -1599,6 +1599,23 @@
       "evidence": null,
       "checkOn": "2026-12-10",
       "route": "now"
+    },
+    {
+      "id": "bug-20261208-3",
+      "kind": "bug",
+      "title": "바탕화면 채널 연결 지도 아이콘 실행 시 안랩(MDP.Wscript.M4969) 차단",
+      "detail": "옛 채널 연결 지도.lnk가 powershell.exe + wscript.exe run-hidden.vbs를 호출해 AhnLab Safe Transaction이 악성 행위로 차단함",
+      "stageIds": [
+        "S_REVIEW"
+      ],
+      "createdAt": "2026-12-08T19:34:11+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Gemini 4 Neon",
+      "source": "",
+      "status": "done",
+      "doneAt": "2026-12-08T19:34:11+09:00",
+      "evidence": "scripts/open-dashboard.mjs에 --map 지원 추가 및 scripts/make-desktop-icon.ps1에서 채널 연결 지도.lnk도 node.exe 직접 실행으로 교체. npm run desktop-icon 실행 후 바탕화면 2개 바로가기(대시보드·연결 지도) 모두 Target=node.exe 및 wscript/powershell 0건 실측 확인.",
+      "route": "now"
     }
   ],
   "todoComments": {

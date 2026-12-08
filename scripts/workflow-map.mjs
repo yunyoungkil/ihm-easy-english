@@ -912,6 +912,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       '버그 수정 3종 기록(수리 근거 repairs.json + 메모함 버그 work-memos.json + 관련 진행 중 논의 코멘트 discussions.json) 및 화면 변경 시 서버 재시작·브라우저 직접 확인',
       '클로드·제미나이 4대 감시 훅·시작 브리핑 7기능 동일성 및 제미나이 커밋 1회 검수 알림(ai-parity.test.mjs)',
       '메모 마감↔논의 과정·지도 5대 판 유기적 자동 연동 및 저장 전 일치 잠금(work-memo.mjs · commit-guard.mjs)',
+      '실전 확인 3갈래(real·pending·unit-is-real) 강제 및 서버·훅·루프·실행기 단위시험 단독 완료 차단(checkDecisionVerify)',
       '14일 주기 위키 정리 도래 확인',
     ],
   },
@@ -1548,9 +1549,51 @@ export function checkDecisionTest(meta, readText) {
 //                                         근거와 함께 닫혔으면 확인 끝).
 // 없으면 검사 코드 빠짐과 똑같이 그 단계에 빠짐으로 뜨고 커밋도 막힌다.
 export const DECISION_VERIFY_SINCE = '2026-12-06';
-export function checkDecisionVerify(meta, readText) {
+export const DECISION_VERIFY_KIND_SINCE = '2026-12-09';
+const VERIFY_KIND_APPLIED_AT_SINCE = '2026-12-08T19:30:00+09:00';
+export const LIVE_VERIFY_REQUIRED_RE = /(?:youtube-analytics-server|post-publish-pipeline|studio-upload|daily-loop|session-briefing|work-memo|open-dashboard|make-desktop-icon|owner-write-push|safe-pull|blog\/(?:tech-run|publish-post|write-tech-post)|\.agents\/hooks|\.claude\/settings)/i;
+const TEST_ONLY_EVIDENCE_RE = /(?:단위\s*시험|단위\s*테스트|\.test\.mjs|\bnpm\s+test\b)/i;
+const REAL_ACTION_EVIDENCE_RE = /(?:실제|실전|실측|실화면|브라우저|크롬|클릭|서버|커밋|푸시|생성|호출|HTTP|200|npm\s+run|node\s+scripts\/|바탕화면|대화|로그|스모크|바로가기)/i;
+
+export function checkDecisionVerify(meta, readText, {requireKind = false} = {}) {
   const v = meta?.verify;
   if (!v || typeof v !== 'object') return {ok: false, text: '실전 확인 미기록(verify: 끝까지 돌려 본 결과 evidence 또는 열린 시험 메모 memo)'};
+  const kind = String(v.kind || '').trim();
+  const useStrict = Boolean(requireKind || kind);
+  if (useStrict) {
+    if (!['real', 'pending', 'unit-is-real'].includes(kind)) {
+      return {ok: false, text: "실전 확인 종류(verify.kind)는 'real' | 'pending' | 'unit-is-real' 중 하나여야 함"};
+    }
+    if (kind === 'real') {
+      const ev = String(v.evidence || '').trim();
+      if (!ev) return {ok: false, text: '실전 완료(real)는 실제 실행 근거(evidence)가 필요함'};
+      if (TEST_ONLY_EVIDENCE_RE.test(ev) && !REAL_ACTION_EVIDENCE_RE.test(ev)) {
+        return {ok: false, text: "실전 완료(real)에 단위 시험 통과 문구만 적힘 — 실제 실행·화면 확인 결과를 적거나 kind:'pending'으로 시험 메모를 연결"};
+      }
+      return {ok: true, kind: 'done', text: '실전 확인 ✅(real)'};
+    }
+    if (kind === 'unit-is-real') {
+      const wiredPaths = (Array.isArray(meta?.wiredIn) ? meta.wiredIn : []).map((w) => String(w?.path || ''));
+      const blocked = wiredPaths.find((p) => LIVE_VERIFY_REQUIRED_RE.test(p));
+      if (blocked) {
+        return {ok: false, text: `서버·훅·루프·외부 연동·실행기(${blocked}) 변경은 unit-is-real 불가 — real 또는 pending(시험 메모) 필수`};
+      }
+      if (!String(v.why || '').trim()) {
+        return {ok: false, text: 'unit-is-real은 단위 시험이 곧 실전인 이유(why) 필수'};
+      }
+      return {ok: true, kind: 'done', text: '실전 확인 ✅(단위=실전)'};
+    }
+    // kind === 'pending'
+    const memoId = String(v.memo || '').trim();
+    if (!memoId) return {ok: false, text: '실전 대기(pending)는 열린 시험 메모 번호(memo)가 필수'};
+    const store = (() => { try { return JSON.parse(readText('knowledge/work-memos.json') || '{}'); } catch { return {}; } })();
+    const memo = (Array.isArray(store?.items) ? store.items : []).find((m) => m?.id === memoId);
+    if (!memo) return {ok: false, text: `실전 확인 시험 메모 ${memoId}가 메모함에 없음`};
+    if (memo.status === 'done') {
+      return String(memo.evidence || '').trim() ? {ok: true, kind: 'done', text: `실전 확인 ✅(${memoId})`} : {ok: false, text: `시험 메모 ${memoId}가 근거 없이 닫힘`};
+    }
+    return {ok: true, kind: 'pending', text: `🧪 실전 확인 대기(${memoId})`};
+  }
   if (String(v.evidence || '').trim()) return {ok: true, kind: 'done', text: '실전 확인 ✅'};
   const memoId = String(v.memo || '').trim();
   if (!memoId) return {ok: false, text: '실전 확인 미기록(evidence도 memo도 비어 있음)'};
@@ -1652,7 +1695,8 @@ export function checkDecisionWiring(discussions = [], readText = () => '') {
       }
       // 실전 확인(DECISION_VERIFY_SINCE 이후 결정만): 끝까지 돌려 본 근거 또는 열린 시험 메모
       if (String(d.date || '') >= DECISION_VERIFY_SINCE) {
-        const v = checkDecisionVerify(meta, readText);
+        const requireKind = String(d.date || '') >= DECISION_VERIFY_KIND_SINCE || String(d.appliedAt || '') >= VERIFY_KIND_APPLIED_AT_SINCE;
+        const v = checkDecisionVerify(meta, readText, {requireKind});
         const cur = status.get(key);
         if (v.ok) {
           checks.verify[v.kind] += 1;

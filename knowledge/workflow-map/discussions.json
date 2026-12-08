@@ -1,5 +1,122 @@
 [
   {
+    "id": "2026-12-08-chat-verify-kind-and-desktop-shortcut",
+    "date": "2026-12-08",
+    "status": "applied",
+    "source": "chat",
+    "appliedAt": "2026-12-08T19:35:00+09:00",
+    "title": "대화 결정: 실전 확인 3갈래(real·pending·unit-is-real) 강제 + 바탕화면 연결 지도 아이콘 안랩(wscript) 차단 수리",
+    "summary": "앞으로 반영되는 결정은 verify.kind(real·pending·unit-is-real)를 반드시 구분해 적고, 서버·훅·루프·외부 연동·실행기 변경은 단위 시험 단독 완료를 코드로 차단한다. 또한 바탕화면 채널 연결 지도 바로가기에서 wscript·powershell 호출을 제거해 안랩 오탐 차단을 해결한다.",
+    "why": "단위 시험 통과를 실전 확인 완료로 섞어 적는 구멍을 코드로 봉쇄하고, 바탕화면 채널 연결 지도 아이콘 클릭 시 안랩 MDP.Wscript.M4969 차단 오류를 영구 해결하기 위함.",
+    "currentAndGaps": [
+      "기존 checkDecisionVerify는 evidence에 단위 시험 문구만 있어도 실전 확인 완료로 통과시켰다.",
+      "바탕화면 옛 채널 연결 지도.lnk가 powershell.exe와 wscript.exe run-hidden.vbs를 실행해 안랩 행위 탐지에 차단됐다."
+    ],
+    "proposal": [
+      "checkDecisionVerify 3갈래(real·pending·unit-is-real) 강제 및 위험 파일(서버·훅·루프·실행기) unit-is-real 차단",
+      "open-dashboard.mjs --map 지원 및 make-desktop-icon.ps1에서 두 바로가기 모두 node.exe 직접 실행으로 통일"
+    ],
+    "tradeoffs": [
+      "과거 56건 옛 결정은 소급 수정하지 않고 2026-12-08 19:30 이후 새 결정부터 강제해 과잉 문서 작업을 피했다."
+    ],
+    "relatedFiles": [
+      "scripts/workflow-map.mjs",
+      "scripts/work-memo.mjs",
+      "scripts/open-dashboard.mjs",
+      "scripts/make-desktop-icon.ps1",
+      "scripts/tests/organic-sync.test.mjs"
+    ],
+    "linkItems": [
+      {
+        "id": "verify-kind-3way",
+        "label": "✅ ① 실전 확인 3갈래 강제 및 위험 파일 예외 금지 (12/08 완료)"
+      },
+      {
+        "id": "desktop-shortcut-no-wscript",
+        "label": "✅ ② 바탕화면 연결 지도 아이콘 안랩(wscript) 차단 수리 (12/08 완료)"
+      }
+    ],
+    "suggestedLinks": [
+      {
+        "itemId": "verify-kind-3way",
+        "stageId": "S_REVIEW"
+      },
+      {
+        "itemId": "desktop-shortcut-no-wscript",
+        "stageId": "S_REVIEW"
+      }
+    ],
+    "appliedItems": {
+      "verify-kind-3way": {
+        "state": "active",
+        "note": "실전 확인 3갈래(real·pending·unit-is-real) 강제, 위험 파일(서버·훅·루프·실행기) unit-is-real 차단, pending 메모 마감 시 real 자동 승격",
+        "wiredIn": [
+          {
+            "path": "scripts/workflow-map.mjs",
+            "has": "export const DECISION_VERIFY_KIND_SINCE"
+          },
+          {
+            "path": "scripts/workflow-map.mjs",
+            "has": "export const LIVE_VERIFY_REQUIRED_RE"
+          },
+          {
+            "path": "scripts/work-memo.mjs",
+            "has": "meta.verify.kind"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/organic-sync.test.mjs",
+              "has": "checkDecisionVerify: 3갈래(real·pending·unit-is-real) 강제"
+            }
+          ]
+        },
+        "verify": {
+          "kind": "real",
+          "evidence": "12/08 npm run workflow-map 실제 실행 및 organic-sync.test.mjs 3갈래·위험파일 차단·pending→real 자동 승격 통과 확인"
+        },
+        "stageBody": [
+          {
+            "stage": "S_REVIEW",
+            "has": "실전 확인 3갈래(real·pending·unit-is-real) 강제"
+          }
+        ]
+      },
+      "desktop-shortcut-no-wscript": {
+        "state": "active",
+        "note": "open-dashboard.mjs --map 지원 및 make-desktop-icon.ps1에서 대시보드·연결 지도 바로가기 모두 node.exe 직접 실행(wscript·powershell 제거)",
+        "wiredIn": [
+          {
+            "path": "scripts/open-dashboard.mjs",
+            "has": "export function targetUrlOf"
+          },
+          {
+            "path": "scripts/make-desktop-icon.ps1",
+            "has": "채널 연결 지도.lnk"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/organic-sync.test.mjs",
+              "has": "바탕화면 아이콘 수리(bug-20261208-3)"
+            }
+          ]
+        },
+        "verify": {
+          "kind": "real",
+          "evidence": "12/08 npm run desktop-icon 실제 실행 후 바탕화면 2개 바로가기(이해하면 쉬운영어 대시보드.lnk·채널 연결 지도.lnk) 모두 Target=node.exe 및 wscript/powershell 0건 확인"
+        },
+        "stageBodyNone": "기존 바탕화면 아이콘 실행기(open-dashboard.mjs · make-desktop-icon.ps1)의 옛 바로가기 안랩 차단 수리라 단계 구조는 그대로임"
+      }
+    },
+    "mindmapMd": "# 실전 확인 3갈래 강제 & 바탕화면 아이콘 수리\n## ① 실전 확인 3갈래 강제\n- real · pending · unit-is-real 구분\n- 서버·훅·루프·실행기는 unit-is-real 차단\n- pending 메모 닫으면 real 자동 승격\n## ② 바탕화면 아이콘 안랩 차단 수리\n- 채널 연결 지도.lnk의 wscript·powershell 제거\n- 두 바로가기 모두 node.exe 직접 실행",
+    "comments": {}
+  },
+  {
     "id": "2026-12-08-plan-blog-top-posts-collect",
     "date": "2026-12-08",
     "status": "discussing",
@@ -7941,7 +8058,18 @@
       }
     ],
     "mindmapMd": "# 12/06 대화 결정\n## 메모함 직접 쓰기\n- 아이디어·버그만\n- 고치기·지우기는 대표님 글만\n- 대표님 버그 → 브리핑 답 필요\n## 바탕화면 아이콘 하나\n- 서버 켜기(옛 코드면 다시)\n- 화면 검사·지도 응답\n- 실패해도 열고 알림\n- 대시보드 ↔ 지도 버튼\n## 조사탭\n- 오늘 키워드 넣은 1단계 요청문\n- 브리핑 끝에 그대로",
-    "comments": {},
+    "comments": {
+      "_전체": {
+        "targetText": "논의 전체",
+        "comments": [
+          {
+            "text": "12/08 수리(bug-20261208-3): 바탕화면 옛 채널 연결 지도.lnk가 powershell+wscript로 안랩 MDP.Wscript.M4969에 차단되던 문제를 해결했습니다. 이제 대시보드·연결 지도 두 아이콘 모두 node.exe로 open-dashboard.mjs를 직접 실행합니다.",
+            "by": "AI",
+            "at": "2026-12-08T19:35:00+09:00"
+          }
+        ]
+      }
+    },
     "appliedItems": {
       "owner-memo-input": {
         "state": "active",

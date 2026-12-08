@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {
@@ -9,7 +10,8 @@ import {
   loadWorkMemos,
   loadDiscussions,
 } from '../work-memo.mjs';
-import {buildFixList} from '../workflow-map.mjs';
+import {buildFixList, checkDecisionVerify} from '../workflow-map.mjs';
+import {targetUrlOf} from '../open-dashboard.mjs';
 
 const projectDir = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
 
@@ -146,4 +148,33 @@ test('실제 저장소: work-memos.json과 discussions.json 사이에 닫힌 메
   const memos = loadWorkMemos(projectDir);
   const discs = loadDiscussions(projectDir);
   assert.deepEqual(findStaleMemoDiscussionLinks(memos, discs), []);
+});
+
+test('checkDecisionVerify: 3갈래(real·pending·unit-is-real) 강제 및 위험 파일 단위시험 단독 완료 차단', () => {
+  const readText = () => JSON.stringify({items: [{id: 'test-open-1', status: 'open', evidence: null}]});
+  // requireKind=true일 때 kind 누락 차단
+  assert.equal(checkDecisionVerify({verify: {evidence: '실제 실행 확인'}}, readText, {requireKind: true}).ok, false);
+  // kind=real에 단위 시험 문구만 있으면 차단, 실제 실행 근거 있으면 통과
+  assert.equal(checkDecisionVerify({verify: {kind: 'real', evidence: 'organic-sync.test.mjs 단위 시험 통과'}}, readText, {requireKind: true}).ok, false);
+  assert.equal(checkDecisionVerify({verify: {kind: 'real', evidence: '12/08 브라우저 실화면 확인 및 npm run workflow-map 통과'}}, readText, {requireKind: true}).ok, true);
+  // kind=unit-is-real: 서버·훅·실행기 변경은 차단, 순수 계산 모듈은 why와 함께 통과
+  assert.equal(checkDecisionVerify({wiredIn: [{path: 'scripts/youtube-analytics-server.mjs'}], verify: {kind: 'unit-is-real', why: '단위 시험'}}, readText, {requireKind: true}).ok, false);
+  assert.equal(checkDecisionVerify({wiredIn: [{path: 'scripts/open-dashboard.mjs'}], verify: {kind: 'unit-is-real', why: '단위 시험'}}, readText, {requireKind: true}).ok, false);
+  assert.equal(checkDecisionVerify({wiredIn: [{path: 'scripts/peer-ratio.mjs'}], verify: {kind: 'unit-is-real', why: '순수 배수 계산식이라 단위 시험이 곧 실전'}}, readText, {requireKind: true}).ok, true);
+  // kind=pending: 열린 시험 메모 연결 통과 + 메모 마감 시 syncDiscussionsOnMemoClose가 real로 자동 승격
+  const pendingRes = checkDecisionVerify({verify: {kind: 'pending', memo: 'test-open-1'}}, readText, {requireKind: true});
+  assert.equal(pendingRes.ok, true);
+  assert.equal(pendingRes.kind, 'pending');
+  const closed = {id: 'test-open-1', status: 'done', evidence: '실제 클릭 확인'};
+  const promoted = syncDiscussionsOnMemoClose([{id: 'd1', status: 'applied', appliedItems: {a: {verify: {kind: 'pending', memo: 'test-open-1'}}}}], closed);
+  assert.equal(promoted.discussions[0].appliedItems.a.verify.kind, 'real');
+});
+
+test('바탕화면 아이콘 수리(bug-20261208-3): open-dashboard --map 지원 및 make-desktop-icon.ps1에 wscript·run-hidden.vbs 제거', () => {
+  assert.equal(targetUrlOf([]), 'http://localhost:3001/');
+  assert.equal(targetUrlOf(['--map']), 'http://localhost:3001/workflow-map');
+  const ps1 = readFileSync(join(projectDir, 'scripts', 'make-desktop-icon.ps1'), 'utf8');
+  assert.doesNotMatch(ps1, /wscript\.exe|run-hidden\.vbs/i);
+  assert.match(ps1, /채널 연결 지도\.lnk/);
+  assert.match(ps1, /--map/);
 });

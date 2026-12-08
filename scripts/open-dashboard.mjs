@@ -13,6 +13,12 @@ import {describeResult, safePull} from './safe-pull.mjs';
 const projectDir = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 3001; // allow-literal: 대시보드 기본 포트(AGENTS.md 1절 2번)
 const DASHBOARD_URL = `http://localhost:${PORT}/`;
+
+/** --map 인자가 있으면 연결 지도 주소를, 없으면 대시보드 주소를 돌려준다(2026-12-08 안랩 wscript 차단 수리). */
+export function targetUrlOf(argv = [], port = PORT) {
+  const args = Array.isArray(argv) ? argv : [];
+  return args.includes('--map') ? `http://localhost:${port}/workflow-map` : `http://localhost:${port}/`;
+}
 // 서버가 불러오는 코드 중 자주 바뀌는 파일. 이보다 먼저 켜진 서버는 옛 코드로 돌고 있다.
 export const SERVER_CODE_FILES = ['scripts/youtube-analytics-server.mjs', 'scripts/workflow-map.mjs', 'scripts/work-memo.mjs', 'scripts/safe-pull.mjs'];
 
@@ -105,7 +111,8 @@ async function main() {
     problems.push(`연결 지도가 열리지 않음(${err?.message || '알 수 없음'})`);
   }
 
-  spawn('cmd.exe', ['/c', 'start', '""', DASHBOARD_URL], {detached: true, stdio: 'ignore', windowsHide: true}).unref();
+  const openUrl = targetUrlOf(process.argv.slice(2), PORT);
+  spawn('cmd.exe', ['/c', 'start', '""', openUrl], {detached: true, stdio: 'ignore', windowsHide: true}).unref();
   if (problems.length) {
     log(`문제 ${problems.length}건:\n${problems.join('\n')}`);
     showAlert('대시보드 자동 검사 결과', `대시보드는 열었지만 검사에서 문제가 나왔습니다. Claude에게 이 창 내용을 알려 주세요.\n\n${problems.join('\n\n')}\n\n기록: ${logPath}`);

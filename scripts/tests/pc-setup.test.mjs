@@ -2,12 +2,12 @@
 // 'PC마다 한 번'이라고 적은 도구가 목록에 올라 있는지(안 올리면 이 시험이 막는다).
 import assert from 'node:assert/strict';
 import {existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
-import {tmpdir} from 'node:os';
+import {hostname, tmpdir} from 'node:os';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import test from 'node:test';
 import {
-  loadPcSetup, readSetupStatuses, renderSetupBriefing, renderSetupHtml, renderSetupSummary, runPcSetup, saveSetupStatus, setupStatusRel, validatePcSetup,
+  findPcSetupMismatches, loadPcSetup, readSetupStatuses, renderSetupBriefing, renderSetupHtml, renderSetupSummary, runPcSetup, saveSetupStatus, setupStatusRel, validatePcSetup,
 } from '../pc-setup.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -66,4 +66,19 @@ test('없으면 auto 항목은 바로 하고 다시 확인, auto 아닌 것은 �
     assert.match(md, /- PC-B \(12\/06 10:00 확인\): ✅ 2/);
     assert.match(renderSetupHtml(statuses, items), /id="pc-setup-board"/);
   } finally { rmSync(desk, {recursive: true, force: true}); }
+});
+
+test('PC 준비 목록(pc-setup.json)의 모든 항목이 현재 PC 상태(.setup.json)에 감지·기록돼 있어야 한다(미감지 방치 차단)', () => {
+  const sampleItems = [{id: 'git-hooks'}, {id: 'ffmpeg'}, {id: 'new-tool'}];
+  assert.deepEqual(findPcSetupMismatches(sampleItems, {items: {'git-hooks': {ok: true}, ffmpeg: {ok: true}}}), ['new-tool']);
+  assert.deepEqual(findPcSetupMismatches(sampleItems, {items: {'git-hooks': {ok: true}, ffmpeg: {ok: true}, 'new-tool': {ok: false}}}), []);
+
+  const items = loadPcSetup(root);
+  const currentRel = setupStatusRel(hostname());
+  const currentAbs = join(root, ...currentRel.split('/'));
+  if (existsSync(currentAbs)) {
+    const currentStatus = JSON.parse(readFileSync(currentAbs, 'utf8'));
+    const missing = findPcSetupMismatches(items, currentStatus);
+    assert.deepEqual(missing, [], `${currentRel}에 미감지 항목이 있습니다(runPcSetup 실행 필요): ${missing.join(', ')}`);
+  }
 });

@@ -43,6 +43,16 @@ export function validatePcSetup(items, {exists = () => true} = {}) {
   return problems;
 }
 
+/** PC 준비 목록(pc-setup.json)의 항목 중 현재 PC 상태(.setup.json)에 감지·기록되지 않은 ID 목록을 돌려준다(2026-12-08). */
+export function findPcSetupMismatches(items = [], status = null) {
+  const recorded = status && typeof status.items === 'object' && status.items ? status.items : {};
+  const missing = [];
+  for (const it of items || []) {
+    if (it?.id && !(it.id in recorded)) missing.push(it.id);
+  }
+  return missing;
+}
+
 function defaultExec(cmd, args, {cwd, timeout = CHECK_TIMEOUT_MS} = {}) {
   return new Promise((resolve) => {
     execFile(cmd, args, {cwd, timeout, windowsHide: true, encoding: 'utf8', maxBuffer: 4 * 1024 * 1024}, (err, stdout, stderr) => { // allow-literal: 출력 상한 4MB

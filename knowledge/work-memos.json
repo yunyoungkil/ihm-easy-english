@@ -1581,6 +1581,24 @@
           "at": "2026-12-08T18:15:49+09:00"
         }
       ]
+    },
+    {
+      "id": "test-20261208-2",
+      "kind": "test",
+      "title": "유기적 자동 연동 끝단 실전 확인(진행 중 논의 자동 마감·화면 클릭 역연동)",
+      "detail": "12/08 유기적 자동 연동 구현 시 단위 시험만 돌고 실전 끝단은 아직 0회인 2곳 확인: ① 진행 중 논의의 마지막 시험 메모 마감 시 applied 자동 전환 ② 대시보드 화면에서 논의를 반영 완료로 눌렀을 때 연결 비결정 메모 자동 마감·대표님 결정 메모 유지·원격 올림",
+      "stageIds": [
+        "S_REVIEW"
+      ],
+      "createdAt": "2026-12-08T19:10:15+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Gemini 4 Neon",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "checkOn": "2026-12-10",
+      "route": "now"
     }
   ],
   "todoComments": {

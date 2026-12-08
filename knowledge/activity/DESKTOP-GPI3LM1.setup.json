@@ -1,6 +1,6 @@
 {
   "pc": "DESKTOP-GPI3LM1",
-  "checkedAt": "2026-12-07T02:45:04.098Z",
+  "checkedAt": "2026-12-08T03:15:46.216Z",
   "items": {
     "desktop-icon": {
       "ok": true,
@@ -21,6 +21,11 @@
     "scenedetect": {
       "ok": false,
       "note": "설치 안 됨(명령이 안 돎)",
+      "optional": true
+    },
+    "whisper-cpp": {
+      "ok": true,
+      "note": "",
       "optional": true
     }
   }

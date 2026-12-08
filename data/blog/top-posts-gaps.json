@@ -1,0 +1,447 @@
+{
+  "updatedAt": "2026-12-08T22:35:56+09:00",
+  "topics": {
+    "power-bank-in-flight-rules-wh-check": {
+      "topicId": "power-bank-in-flight-rules-wh-check",
+      "query": "보조배터리 기내반입",
+      "domain": "tech",
+      "collectedAt": "2026-12-08T22:35:02+09:00",
+      "cacheDays": 90,
+      "rawBodyStored": false,
+      "filterStats": {
+        "total": 16,
+        "passed": 16,
+        "pureInfo": 16,
+        "infoAffiliate": 0,
+        "excludedAd": 0,
+        "excludedSamples": []
+      },
+      "gaps": [
+        "통과 글 16편 중 1편만 다룸 — 단계별 자가 점검·문제 해결 순서 보강",
+        "통과 글 16편 중 2편만 다룸 — 한눈에 보는 비교표·선택 기준 1줄 보강",
+        "통과 글 16편 중 4편만 다룸 — 안 맞는 경우·단점·간섭·예외 주의 보강"
+      ],
+      "structureTakeaways": [
+        "구글 통과 1편 구성: 평균 소제목 10개 · 표 포함 0편 · 단점/예외 언급 1편"
+      ],
+      "naverItems": [
+        {
+          "title": "도킹형 보조배터리 기내반입 , 위탁 불가와 Wh 계산 총정리",
+          "snippet": "관련 반입 절차를 공지했다. 보조배터리 로 휴대전화나 태블릿을 충전하는 것은 물론 기내 좌석 전원으로 보조배터리 자체를 충전하는 행위도 금지된다. 비행 중 배터리 가 부족하다면 좌석 USB 포트나...",
+          "link": "https://blog.naver.com/seeuagainsoon/224505508788",
+          "source": "blog",
+          "bloggername": "칼퇴치트키의 실속 테크 연구소",
+          "postdate": "20261206",
+          "grade": "pure-info",
+          "tags": [],
+          "reason": "순수 정보·해설 후보"
+        },
+        {
+          "title": "2026 보조배터리 기내 반입 출국납부금 면제",
+          "snippet": "160Wh를 넘는 보조배터리 는 아예 운송이 안 되니 캠핑용 대용량 배터리 는 집에 두고 가셔야 해요.... # 보조배터리기내반입 # 보조배터리 규정 # 기내반입 금지 #출국납부금 #출국납부금면제 #해외여행준비물...",
+          "link": "https://blog.naver.com/gga-ga/224507669811",
+          "source": "blog",
+          "bloggername": "가성비 여행 | 민지랑 함께 떠나자✈️",
+          "postdate": "20261207",
+          "grade": "pure-info",
+          "tags": [],
+          "reason": "순수 정보·해설 후보"
+        },
+        {
+          "title": "비행기 보조배터리 기내 반입 용량 및 개수 규정",
+          "snippet": "사진을 찍거나 지도를 확인하다 보면 배터리 가 금방 부족해지기 때문이에요. 그런데 2026년 4월 20일부터 비행기 보조배터리 기내 반입 규정이 더욱 강화되었다는 사실 알고 계셨나요? 오늘은 보조배터리 ...",
+          "link": "https://blog.naver.com/fog464646/224501539905",
+          "source": "blog",
+          "bloggername": "유익하고 알찬내용",
+          "postdate": "20261202",
+          "grade": "pure-info",
+          "tags": [],
+          "reason": "순수 정보·해설 후보"
+        },
+        {
+          "title": "보조배터리 기내 반입 기준 | 2개 한도, Wh 계산과 보관 방법",
+          "snippet": "국제민간항공기구의 보조배터리 안전 기준 개정을 알렸어요. 국내에는 4월 20일부터 반입 개수와 기내 사용 기준을 적용했어요.... mAh만 있다면 같은 배터리 셀의 정격 전압과 용량으로 계산해요....",
+          "link": "https://blog.naver.com/bugonga/224496875913",
+          "source": "blog",
+          "bloggername": "바이브잇지",
+          "postdate": "20261204",
+          "grade": "pure-info",
+          "tags": [],
+          "reason": "순수 정보·해설 후보"
+        },
+        {
+          "title": "보조배터리 기내 반입 2개 제한·Wh 계산법 및 Qi2·유선 고속충전 선....",
+          "snippet": "2026년 4월 20일부터 국내 출발 항공편의 보조배터리 기내 반입 규정이 '1인 총 2개'로 대폭... 전력량(Wh) = 전류량(mAh) × 배터리 셀 정격전압(V) ÷ 1,000 이때 가장 중요한 주의사항은 USB 출력 전압인 5V나...",
+          "link": "https://blog.naver.com/gray1990/224501026245",
+          "source": "blog",
+          "bloggername": "짙거나옅은일상",
+          "postdate": "20261205",
+          "grade": "pure-info",
+          "tags": [],
+          "reason": "순수 정보·해설 후보"
+        },
+        {
+          "title": "보조배터리 기내반입 용량, 3만mAh는 승인받으면 됩니다",
+          "snippet": "함께 보면 좋은 글 참고 자료 국토교통부 · 보조배터리 2개 제한, 기내 사용·충전 전면 금지(2026.4.8) 항공보안365 · 기내반입 금지물품 조회( 배터리 ) 국토교통부 · 보조배터리 기내 안전관리 9월 1일...",
+          "link": "https://blog.naver.com/utpala/224506508769",
+          "source": "blog",
+          "bloggername": "프리플라이트 | 출국 전 체크",
+          "postdate": "20261206",
+          "grade": "pure-info",
+          "tags": [],
+          "reason": "순수 정보·해설 후보"
+        },
+        {
+          "title": "mAh와 Wh 차이, 보조배터리 기내 반입 전 어떤 숫자를 봐야 할까?",
+          "snippet": "갈 보조배터리 의 라벨에서 Wh가 붙은 숫자를 확인해 보세요. Wh 표시가 없다면 mAh와 그에 해당하는 배터리 전압을 함께 확인하면 됩니다. 이렇게 Wh로 단위를 맞추면 기내 반입 기준에 대입하거나...",
+          "link": "https://blog.naver.com/samsungwiseb2b/224498206697",
+          "source": "blog",
+          "bloggername": "슬기로운비투비세상",
+          "postdate": "20261203",
+          "grade": "pure-info",
+          "tags": [],
+          "reason": "순수 정보·해설 후보"
+        },
+        {
+          "title": "해외여행 보조배터리 기내 반입 규정 총정리 100Wh·160Wh 용량별 기준....",
+          "snippet": "할 보조배터리 기내 반입 규정을 정리해 볼게요 보조배터리 는 위탁수하물로 보낼 수 있을까?... 보조배터리 용량별 반입 기준 Blissful 꿈꾸는 공간 배터리 용량 반입 기준 100Wh 이하 1인 최대 2개 100Wh 초과...",
+          "link": "https://blog.naver.com/91_1123tmfrl/224502362146",
+          "source": "blog",
+          "bloggername": "blissful 여행을 꿈꾸는 공간♡",
+          "postdate": "20261204",
+          "grade": "pure-info",
+          "tags": [],
+          "reason": "순수 정보·해설 후보"
+        },
+        {
+          "title": "보조배터리 기내 반입 과 위탁 수하물 차이 기준",
+          "snippet": "보조배터리 기내 반입 은 규정이 꽤 분명한 편이에요. 다만 용량 구간마다 조건이 다르고, 위탁... 반드시 기내 로 직접 들고 타야 해요. 리튬 배터리 는 화물칸에서 과열되거나 불이 나면 승무원이 바로...",
+          "link": "https://blog.naver.com/tray13083/224506055972",
+          "source": "blog",
+          "bloggername": "트레이 IT WORLD",
+          "postdate": "20261206",
+          "grade": "pure-info",
+          "tags": [],
+          "reason": "순수 정보·해설 후보"
+        },
+        {
+          "title": "2026 보조배터리 기내반입 규정 총정리｜1인 2개·160Wh· 기내 충전 금....",
+          "snippet": "2026 보조배터리 기내반입 규정 총정리｜ 1인 2개·160Wh· 기내 충전 금지 안녕하세요! 키다리설계사... 의료기기용 배터리 등은 별도 규정이 있으니 항공사에 미리 문의하세요 출처 : 자체제작 기내 에서는...",
+          "link": "https://blog.naver.com/khs_0428/224496651458",
+          "source": "blog",
+          "bloggername": "키다리설계사!",
+          "postdate": "20261129",
+          "grade": "pure-info",
+          "tags": [],
+          "reason": "순수 정보·해설 후보"
+        },
+        {
+          "title": "보조배터리 기내반입 절차 안내",
+          "snippet": "절대 불가, 반드시 직접 휴대 - 배터리 단자 테이핑 또는 개별 비닐봉투 보관(단락 방지) - 기내 충전 및 사용 금지 붙임 보조배터리 기내반입 기준 안내문(국문,영문) 및 참고자료 각 1부. 끝. 한국여행업협회장",
+          "link": "https://www.kata.or.kr/v2/inc/bbsView.asp?Boardtype=A&notice_idx=17959&topMenuCode=02",
+          "source": "webkr",
+          "bloggername": null,
+          "postdate": null,
+          "grade": "pure-info",
+          "tags": [],
+          "reason": "순수 정보·해설 후보"
+        },
+        {
+          "title": "보조배터리 및 전자담배 기내반입 절차 안내",
+          "snippet": "3월 1일부터 보조배터리 및 전자담배 기내반입 절차가 다음과 같이 시행됩니다. 승객 여러분들께서는 보조배터리 와 전자담배 반입 기준 준수를 부탁드리며, 항공사 지침 및 보안검색에 많은 협조 부탁드립니다.",
+          "link": "https://www.airport.kr/ap_ko/1011/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGYXBfa28lMkYxNzUlMkYxMzg1ODAlMkZhcnRjbFZpZXcuZG8%2F",
+          "source": "webkr",
+          "bloggername": null,
+          "postdate": null,
+          "grade": "pure-info",
+          "tags": [],
+          "reason": "순수 정보·해설 후보"
+        },
+        {
+          "title": "보조배터리 기내반입 규정부터 주의사항까지 완벽 가이드",
+          "snippet": "보조배터리 기내반입 규정이 궁금하신가요? 이 글에서는 용량별 규정부터 항공사별 주의사항까지 모두 알려드립니다.",
+          "link": "https://kr.trip.com/guide/info/%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC+%EA%B8%B0%EB%82%B4%EB%B0%98%EC%9E%85.html",
+          "source": "webkr",
+          "bloggername": null,
+          "postdate": null,
+          "grade": "pure-info",
+          "tags": [],
+          "reason": "순수 정보·해설 후보"
+        },
+        {
+          "title": "20000mAh 보조배터리 기내 반입 ? 보조배터리 기내 반입 규정",
+          "snippet": "보조배터리 기내 반입 규정을 정리하여 Wh 계산법부터 항공사별 제한 사항, 보조배터리 기내 반입 체크리스트까지, 출국 전 확인해야 할 정보를 소개합니다.",
+          "link": "https://kr.trip.com/guide/airline-tickets/%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC+%EA%B8%B0%EB%82%B4+%EB%B0%98%EC%9E%85+%EA%B7%9C%EC%A0%95.html",
+          "source": "webkr",
+          "bloggername": null,
+          "postdate": null,
+          "grade": "pure-info",
+          "tags": [],
+          "reason": "순수 정보·해설 후보"
+        },
+        {
+          "title": "보조배터리 기내반입 기준 안내 (26. 4. 20.~)",
+          "snippet": "",
+          "link": "https://www.airport.kr/ap_ko/1011/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGYXBfa28lMkYxNzUlMkYxMzkzNzYlMkZhcnRjbFZpZXcuZG8lM0ZwYWdlJTNEMSUyNmZpbmRUeXBlJTNEJTI2ZmluZFdvcmQlM0QlMjZmaW5kQ2xTZXElM0QlMjZmaW5kT3Bud3JkJTNEJTI2cmdzQmduZGVTdHIlM0QlMjZyZ3NFbmRkZVN0ciUzRCUyNnBhc3N3b3JkJTNEJTI2dGVtcFJvdyUzRCUyNg==",
+          "source": "webkr",
+          "bloggername": null,
+          "postdate": null,
+          "grade": "pure-info",
+          "tags": [],
+          "reason": "순수 정보·해설 후보"
+        }
+      ],
+      "googleItems": [
+        {
+          "ok": true,
+          "url": "https://extrememanual.net/31215",
+          "title": "AMD 플루이드 모션 팟플레이어 60 프레임 적용 방법 - 익스트림 매뉴얼",
+          "grade": "pure-info",
+          "tags": [],
+          "reason": "순수 정보·해설 구조 확인",
+          "headings": [
+            "Bluesky Frame Rate Converter 설정",
+            "AMD 라데온 설정",
+            "팟플레이어 플루이드 모션 설정",
+            "LAV Filter와 플루이드 모션 함께 사용하기",
+            "플루이드 모션 적용 확인하기",
+            "추천 글",
+            "저자",
+            "댓글",
+            "답글 남기기 응답 취소",
+            "같은 카테고리 글"
+          ],
+          "metrics": {
+            "bodyChars": 3316,
+            "headingCount": 10,
+            "tableCount": 0,
+            "listCount": 4,
+            "promoLinkCount": 0,
+            "disclosurePosition": "none",
+            "hasPaidPromo": false,
+            "hasAffiliateDisclosure": false,
+            "hasConsOrExceptions": true,
+            "hasSpecsOrNumbers": true
+          },
+          "structureSummary": "소제목 10개 · 표 0개 · 목록 4개 · 단점/예외 있음 · 약 3316자"
+        }
+      ]
+    },
+    "galaxy-magsafe-card-wallet-check": {
+      "topicId": "galaxy-magsafe-card-wallet-check",
+      "query": "갤럭시 맥세이프 카드지갑",
+      "domain": "tech",
+      "collectedAt": "2026-12-08T22:35:55+09:00",
+      "cacheDays": 90,
+      "rawBodyStored": false,
+      "filterStats": {
+        "total": 15,
+        "passed": 10,
+        "pureInfo": 10,
+        "infoAffiliate": 0,
+        "excludedAd": 5,
+        "excludedSamples": [
+          {
+            "title": "맥세이프 - 엘라고 코리아",
+            "reason": "쇼핑몰 상품·배송 안내 페이지 제외",
+            "link": "https://elago.co.kr/category/%EB%A7%A5%EC%84%B8%EC%9D%B4%ED%94%84/833/"
+          },
+          {
+            "title": "갤럭시 호환 맥세이프 3장 투명 카드 지갑 울트라하이브리드 맥핏",
+            "reason": "쇼핑몰 상품·배송 안내 페이지 제외",
+            "link": "https://spigen.co.kr/product/%EA%B0%A4%EB%9F%AD%EC%8B%9C-%ED%98%B8%ED%99%98-%EB%A7%A5%EC%84%B8%EC%9D%B4%ED%94%84-3%EC%9E%A5-%ED%88%AC%EB%AA%85-%EC%B9%B4%EB%93%9C-%EC%A7%80%EA%B0%91-%EC%9A%B8%ED%8A%B8%EB%9D%BC%ED%95%98%EC%9D%B4%EB%B8%8C%EB%A6%AC%EB%93%9C-%EB%A7%A5%ED%95%8F/2909/"
+          },
+          {
+            "title": "가필드 아이폰 갤럭시 맥세이프 카드지갑 수납 가죽 캐릭터 포켓 케이스",
+            "reason": "쇼핑몰 상품·배송 안내 페이지 제외",
+            "link": "https://storinus.co.kr/product/%EA%B0%80%ED%95%84%EB%93%9C-%EC%95%84%EC%9D%B4%ED%8F%B0-%EA%B0%A4%EB%9F%AD%EC%8B%9C-%EB%A7%A5%EC%84%B8%EC%9D%B4%ED%94%84-%EC%B9%B4%EB%93%9C%EC%A7%80%EA%B0%91-%EC%88%98%EB%82%A9-%EA%B0%80%EC%A3%BD-%EC%BA%90%EB%A6%AD%ED%84%B0-%ED%8F%AC%EC%BC%93-%EC%BC%80%EC%9D%B4%EC%8A%A4/525/"
+          },
+          {
+            "title": "삼성정품 SMAPP 갤럭시 맥세이프 마그넷 카드 월렛 카드지갑",
+            "reason": "쇼핑몰 상품·배송 안내 페이지 제외",
+            "link": "https://shop.kt.com/accessory/accsProductView.do?prodNo=AC00077322"
+          },
+          {
+            "title": "신지모루 맥세이프 카드지갑",
+            "reason": "쇼핑몰 상품·배송 안내 페이지 제외",
+            "link": "https://search.11st.co.kr/MW/search?searchKeyword=%EC%8B%A0%EC%A7%80%EB%AA%A8%EB%A3%A8%20%EB%A7%A5%EC%84%B8%EC%9D%B4%ED%94%84%20%EC%B9%B4%EB%93%9C%EC%A7%80%EA%B0%91"
+          }
+        ]
+      },
+      "gaps": [
+        "통과 글 10편 중 0편만 다룸 — 한눈에 보는 비교표·선택 기준 1줄 보강",
+        "통과 글 10편 중 0편만 다룸 — 단계별 자가 점검·문제 해결 순서 보강",
+        "통과 글 10편 중 0편만 다룸 — 최신 규정·제조사 공식 출처 날짜 명시 보강"
+      ],
+      "structureTakeaways": [],
+      "naverItems": [
+        {
+          "title": "맥세이프 카드지갑 애플 정품 가격, 카드 3장·나의 찾기· 갤럭시 호....",
+          "snippet": "갤럭시 맥세이프 카드지갑 , 갤럭시 에도 붙을까? 갤럭시 에도 붙일 수는 있지만 케이스가 꼭 있어야 해요. 갤럭시 S26 시리즈는 울트라까지 본체에 자석이 없어요. 해외 매체 SamMobile과 Tech Advisor 보도에...",
+          "link": "https://blog.naver.com/aiueoaoa2/224444192464",
+          "source": "blog",
+          "bloggername": "투데잇슈",
+          "postdate": "20261017",
+          "grade": "pure-info",
+          "tags": [],
+          "reason": "순수 정보·해설 후보"
+        },
+        {
+          "title": "갤럭시 맥세이프 카드지갑 , 케이스까지 6만원대",
+          "snippet": "S25 울트라 케이스 자석 여부는 이 글에 정리했어요 맥세이프 카드지갑 갤럭시 가격? 맥세이프 카드지갑 갤럭시 용은 케이스 일체형 25,400원부터 붙이는 스탠드형 26,700~29,600원까지 3만원 안쪽이에요. 값은...",
+          "link": "https://blog.naver.com/maytonlife/224487756520",
+          "source": "blog",
+          "bloggername": "MAYTONTECH",
+          "postdate": "20261123",
+          "grade": "pure-info",
+          "tags": [],
+          "reason": "순수 정보·해설 후보"
+        },
+        {
+          "title": "갤럭시 S26 맥세이프 카드지갑 , 29,700원짜리 월렛만 사면 될까?",
+          "snippet": "이미지는 사용 상황을 보여주기 위해 AI로 제작한 예시입니다. # 갤럭시맥세이프카드지갑 # 갤럭시 S26 카드지갑 # 맥세이프카드지갑 #마그넷스탠드 카드 월렛 # 갤럭시 S26케이스 # 갤럭시 액세서리 # 갤럭시 랩",
+          "link": "https://blog.naver.com/fpsk3661/224498070767",
+          "source": "blog",
+          "bloggername": "갤럭시 팁 & 해결창고",
+          "postdate": "20261202",
+          "grade": "pure-info",
+          "tags": [],
+          "reason": "순수 정보·해설 후보"
+        },
+        {
+          "title": "맥세이프 카드지갑 미니덕트 허쉬, 초콜릿 닮은 스마트폰 거치대 후....",
+          "snippet": "맥세이프 거치대겸 카드지갑 FAQ Q1. 맥세이프 가 없는 갤럭시 스마트폰에도 사용할 수 있나요? A1. 맥세이프 에 대응하는 케이스나 호환 가능한 자석 링 등을 사용하면 부착할 수 있습니다. 다만 링의 위치와 케이스...",
+          "link": "https://blog.naver.com/jazzlubu/224483671433",
+          "source": "blog",
+          "bloggername": "진실여포 노트북",
+          "postdate": "20261203",
+          "grade": "pure-info",
+          "tags": [],
+          "reason": "순수 정보·해설 후보"
+        },
+        {
+          "title": "랩씨 맥세이프 카드지갑 써보니 왜 이제 샀나 싶어요",
+          "snippet": "#랩씨 # 맥세이프 # 카드지갑 # 맥세이프 카드지갑 #삼성 맥세이프 # 갤럭시 맥세이프 #핸드폰 카드지갑 # 맥세이프 액세서리 #슬림 카드지갑 # 카드 수납 #스마트폰 액세서리 #휴대폰 악세사리 #간편 결제 #교통 카드 ...",
+          "link": "https://blog.naver.com/e2kcw4m/224495485057",
+          "source": "blog",
+          "bloggername": "e2kcw4m님의 블로그",
+          "postdate": "20261128",
+          "grade": "pure-info",
+          "tags": [],
+          "reason": "순수 정보·해설 후보"
+        },
+        {
+          "title": "갤럭시 에도 딱! 라운드형 맥세이프 카드지갑 써보니",
+          "snippet": "일반적인 맥세이프 카드지갑 은 카메라렌즈 부분과 간섭이 생기는 경우가 있어서 갤럭시 에서는 사용하기가 애매했던 적이 있었는데요. 이 제품은 카메라렌즈 쪽을 따라 라운드 형태로 살짝 꺾여 있는 구조라...",
+          "link": "https://blog.naver.com/hyenaya6/224427937428",
+          "source": "blog",
+          "bloggername": "내가 사는 세상",
+          "postdate": "20261001",
+          "grade": "pure-info",
+          "tags": [],
+          "reason": "순수 정보·해설 후보"
+        },
+        {
+          "title": "갤럭시 맥세이프 되나요? S26도 케이스 49,500원부터",
+          "snippet": "갤럭시 맥세이프 카드지갑 은? 갤럭시 맥세이프 카드지갑 은 슈피겐 발렌티누스 맥핏이 27,900원이고 카드 3장이 들어갑니다. 양면에 자석이 있는 맥핏 플러스는 32,900원이에요. 갤럭시 맥세이프 카드지갑 두...",
+          "link": "https://blog.naver.com/maytonlife/224485537316",
+          "source": "blog",
+          "bloggername": "MAYTONTECH",
+          "postdate": "20261121",
+          "grade": "pure-info",
+          "tags": [],
+          "reason": "순수 정보·해설 후보"
+        },
+        {
+          "title": "맥세이프 케이스 기능 블랙 투명, 카드지갑 이 카메라에 걸려 안 붙....",
+          "snippet": "갤럭시 S26으로 바꾸고 나서 쓰던 맥세이프 카드지갑 이나 차량 거치대를 그대로 붙이려다 당황하신 분들 꽤 많더라고요. 붙긴 붙는데 조금만 움직여도 툭 떨어지거나, 카메라 쪽에 걸려서 아예 자리를 못 잡는...",
+          "link": "https://blog.naver.com/rapperrich/224434322663",
+          "source": "blog",
+          "bloggername": "스마트한 직장 생활, 테크로그",
+          "postdate": "20261007",
+          "grade": "pure-info",
+          "tags": [],
+          "reason": "순수 정보·해설 후보"
+        },
+        {
+          "title": "랩씨 맥세이프 카드 지갑 갤럭시 완벽 호환 사용기",
+          "snippet": "랩씨 맥세이프 카드 지갑 갤럭시 완벽 호환 사용기 안녕하세요 여러분! 오늘은 정말정말 소개하고 싶었던 제품이 있어서 포스팅 들고왔어요. 바로 랩씨 맥세이프 마그넷 카드 지갑 카본 레더인데요, 4개월 넘게...",
+          "link": "https://blog.naver.com/kmnwafgywyuu8qgf/224473326762",
+          "source": "blog",
+          "bloggername": "kmnwafgywyuu8qgf님의 블로그",
+          "postdate": "20261111",
+          "grade": "pure-info",
+          "tags": [],
+          "reason": "순수 정보·해설 후보"
+        },
+        {
+          "title": "갤럭시 S26 기본형 다이소 맥세이프 카드 지갑 & 팝핑거",
+          "snippet": "사실 맥세이프 카드 지갑 을 처음 사본 것이 아니에요. 한 번 사봤지만 만족하지 못했어요. 애당초 아이폰용으로 개발된 것이라 갤럭시 폰이랑은 호환이 잘되지 않았거든요. 카메라랑 간섭이 나서 제대로 붙지를...",
+          "link": "https://blog.naver.com/magic21com/224486770228",
+          "source": "blog",
+          "bloggername": "Private Magazine - Expressing Myself",
+          "postdate": "20261122",
+          "grade": "pure-info",
+          "tags": [],
+          "reason": "순수 정보·해설 후보"
+        },
+        {
+          "title": "맥세이프 - 엘라고 코리아",
+          "snippet": "[ 맥세이프 필수템 2종] 아이폰 에어 15-18 케이스 카드지갑 케이스 세트 · 31,900원 ; [ 맥세이프 필수템 2종] 아이폰 에어 15-18 투명 케이스 가죽 카드지갑 케이스 세트 · 44,900원 ; [ 맥세이프 필수템 2종] 아이폰 15-18 갤럭시 ....",
+          "link": "https://elago.co.kr/category/%EB%A7%A5%EC%84%B8%EC%9D%B4%ED%94%84/833/",
+          "source": "webkr",
+          "bloggername": null,
+          "postdate": null,
+          "grade": "excluded-ad",
+          "tags": [],
+          "reason": "쇼핑몰 상품·배송 안내 페이지 제외"
+        },
+        {
+          "title": "갤럭시 호환 맥세이프 3장 투명 카드 지갑 울트라하이브리드 맥핏",
+          "snippet": "배송 안내 ; 택배 : 우체국 택배 3,000원 선불 (50,000원 이상 결제 시 무료배송), 배송 : 1. 평일 오후 3시 이전 결제 확인 시 당일 발송되며, 이후 주문 건은 다음 날 발송됩니다. 2. 발송 후 영업일 기준 약 2~3일 소요되며, 배송....",
+          "link": "https://spigen.co.kr/product/%EA%B0%A4%EB%9F%AD%EC%8B%9C-%ED%98%B8%ED%99%98-%EB%A7%A5%EC%84%B8%EC%9D%B4%ED%94%84-3%EC%9E%A5-%ED%88%AC%EB%AA%85-%EC%B9%B4%EB%93%9C-%EC%A7%80%EA%B0%91-%EC%9A%B8%ED%8A%B8%EB%9D%BC%ED%95%98%EC%9D%B4%EB%B8%8C%EB%A6%AC%EB%93%9C-%EB%A7%A5%ED%95%8F/2909/",
+          "source": "webkr",
+          "bloggername": null,
+          "postdate": null,
+          "grade": "excluded-ad",
+          "tags": [],
+          "reason": "쇼핑몰 상품·배송 안내 페이지 제외"
+        },
+        {
+          "title": "가필드 아이폰 갤럭시 맥세이프 카드지갑 수납 가죽 캐릭터 포켓 케이스",
+          "snippet": "스토리너스 | 가필드의 위트 있는 디자인을 담은 맥세이프 가죽 카드지갑 . 기종에 상관없이 강력한 자력으로 밀착되며, 부드러운 가죽 질감이 고급스러운 감성을 더해주는 소장 가치 높은 아이템입니다. 일상 속에서 캐....",
+          "link": "https://storinus.co.kr/product/%EA%B0%80%ED%95%84%EB%93%9C-%EC%95%84%EC%9D%B4%ED%8F%B0-%EA%B0%A4%EB%9F%AD%EC%8B%9C-%EB%A7%A5%EC%84%B8%EC%9D%B4%ED%94%84-%EC%B9%B4%EB%93%9C%EC%A7%80%EA%B0%91-%EC%88%98%EB%82%A9-%EA%B0%80%EC%A3%BD-%EC%BA%90%EB%A6%AD%ED%84%B0-%ED%8F%AC%EC%BC%93-%EC%BC%80%EC%9D%B4%EC%8A%A4/525/",
+          "source": "webkr",
+          "bloggername": null,
+          "postdate": null,
+          "grade": "excluded-ad",
+          "tags": [],
+          "reason": "쇼핑몰 상품·배송 안내 페이지 제외"
+        },
+        {
+          "title": "삼성정품 SMAPP 갤럭시 맥세이프 마그넷 카드 월렛 카드지갑",
+          "snippet": "KT 공식 온라인몰에서 삼성정품 SMAPP 갤럭시 맥세이프 마그넷 카드 월렛 카드지갑 상품을 만나보세요.",
+          "link": "https://shop.kt.com/accessory/accsProductView.do?prodNo=AC00077322",
+          "source": "webkr",
+          "bloggername": null,
+          "postdate": null,
+          "grade": "excluded-ad",
+          "tags": [],
+          "reason": "쇼핑몰 상품·배송 안내 페이지 제외"
+        },
+        {
+          "title": "신지모루 맥세이프 카드지갑",
+          "snippet": "11번가의 '신지모루 맥세이프 카드지갑 ' 추천 순위입니다. '신지모루 맥세이프 카드지갑 '에 대한 최신의 브랜드, 종류, 최저가 가격정보 및 고객의 구매 리뷰를 경험해 보세요. 맥세이프 카드지갑 , 신지모루 맥세이프 카....",
+          "link": "https://search.11st.co.kr/MW/search?searchKeyword=%EC%8B%A0%EC%A7%80%EB%AA%A8%EB%A3%A8%20%EB%A7%A5%EC%84%B8%EC%9D%B4%ED%94%84%20%EC%B9%B4%EB%93%9C%EC%A7%80%EA%B0%91",
+          "source": "webkr",
+          "bloggername": null,
+          "postdate": null,
+          "grade": "excluded-ad",
+          "tags": [],
+          "reason": "쇼핑몰 상품·배송 안내 페이지 제외"
+        }
+      ],
+      "googleItems": []
+    }
+  }
+}

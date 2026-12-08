@@ -216,7 +216,7 @@
   {
     "id": "2026-12-08-plan-naver-api-hub",
     "date": "2026-12-08",
-    "status": "discussing",
+    "status": "applied",
     "title": "네이버 API 허브 5종 & 블로그 상위 글 빈틈 수집 통합 설계",
     "summary": "네이버 클라우드 플랫폼 새 열쇠 5종(검색어트렌드·쇼핑인사이트·블로그·웹문서·뉴스, 지식iN 제외)과 블로그 상위 글 안전 수집(네이버 공식 검색 1차 규칙 거름망 + 구글 대표님 선택 3~5편 일시 본문 분석·3등급 분류 후 원문 즉시 폐기 → 빈틈 3개 글쓰기 연결)을 한 장으로 통합한 설계. 1~3순위(공통 월 500건 안전 상한·검색어트렌드 계절 선점·블로그 상위 글 2층 거름망 및 빈틈 3개)를 먼저 연결하고, 4순위(쇼핑인사이트·뉴스)는 2단계 선택 확장으로 둔다.",
     "why": "2026-12-08 대표님 확정: 겹쳐 있던 3개 논의(멈춘 기능 3개 되살리기 ③·블로그 상위 글 수집·네이버 API 허브 5종)를 중복 없이 1장으로 통합. 계정 위험(검색 화면 자동 긁기·본문 복사)과 요금 위험(월 500건 상한) 없이 블로그 계절 선점과 상위 글 빈틈 수집을 한 번에 해결한다.",
@@ -253,7 +253,99 @@
       "scripts/blog/blog-tech-run.mjs",
       "knowledge/decisions/2026-12-03-data-workflow-overhaul.md"
     ],
-    "appliedItems": {},
+    "appliedItems": [
+      {
+        "label": "1순위 · 네이버 API 허브 공통 연결 통로 및 월 500건 하드 브레이크",
+        "stages": [
+          "B1"
+        ],
+        "wiredIn": [
+          {
+            "file": "scripts/blog/naver-api-hub.mjs",
+            "has": "MONTHLY_CALL_LIMIT = 500"
+          },
+          {
+            "file": "scripts/blog/naver-api-hub.mjs",
+            "has": "X-NCP-APIGW-API-KEY-ID"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": "scripts/tests/blog-naver-hub-gaps.test.mjs"
+        },
+        "verify": {
+          "evidence": "2026-12-08 실제 NCP 키로 검색어트렌드 2건 + 블로그/웹문서 검색 10건 총 12/500건 실측 통과(data/blog/naver-hub-usage.json 기록)"
+        },
+        "stageBody": [
+          {
+            "stage": "B1",
+            "has": "네이버 API 허브 월 500건 하드 브레이크 및 14일 추세 캐시"
+          }
+        ]
+      },
+      {
+        "label": "2순위 · 검색어트렌드 새벽 1시 루프 연결(14일 캐시 · 계절 선점)",
+        "stages": [
+          "B1"
+        ],
+        "wiredIn": [
+          {
+            "file": "scripts/daily-loop.mjs",
+            "has": "collectQueueSeasonalTrends"
+          },
+          {
+            "file": "scripts/blog/naver-api-hub.mjs",
+            "has": "TREND_CACHE_DAYS = 14"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": "scripts/tests/blog-naver-hub-gaps.test.mjs"
+        },
+        "verify": {
+          "evidence": "2026-12-08 가전 대기열 8건 실측(2호출): 1월 계절 상승 1위 보조배터리 기내반입(2.28배) · 2위 세탁기 건조기 병렬(1.87배) · 3위 식기세척기 설치(1.60배), data/blog/naver-trends-cache.json 저장"
+        },
+        "stageBody": [
+          {
+            "stage": "B1",
+            "has": "네이버 API 허브 공통 호출(월 500건 상한)·검색어트렌드 계절 선점"
+          }
+        ]
+      },
+      {
+        "label": "3순위 · 블로그 상위 글 2층 광고 거름망·구글 일시 본문 3등급(원문 즉시 폐기)·빈틈 3개 글쓰기 연결",
+        "stages": [
+          "B2"
+        ],
+        "wiredIn": [
+          {
+            "file": "scripts/blog/top-posts-gaps.mjs",
+            "has": "filterNaverSearchItem"
+          },
+          {
+            "file": "scripts/blog/top-posts-gaps.mjs",
+            "has": "analyzeArticleHtmlEphemeral"
+          },
+          {
+            "file": "scripts/blog/write-tech-post.mjs",
+            "has": "formatTopPostGapsPromptSection"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": "scripts/tests/blog-naver-hub-gaps.test.mjs"
+        },
+        "verify": {
+          "evidence": "2026-12-08 3개 실측 키워드 검증: 보조배터리 기내반입 16편 중 16편 보존(오탐 0, extrememanual.net 일시 본문 분석·원문 저장 0), 맥세이프 카드지갑 15편 중 쇼핑몰 5편 제외·10편 보존, 성인 영어회화 발음 15편 중 학원/상담 홍보 6편 제외(실측 후 쇼핑몰·개강/상담 규칙 보강 및 회귀 테스트 추가)"
+        },
+        "stageBody": [
+          {
+            "stage": "B2",
+            "has": "상위 글 2층 광고 거름망(껍데기 광고 제외·정보+제휴 보존·원문 저장 0)"
+          }
+        ]
+      }
+    ],
     "linkItems": [
       {
         "id": "hub-1-client-cap",
@@ -325,6 +417,11 @@
             "text": "[12/08 대표님 (나)안 확정 & 광고·저품질 2층 거름망 설계 반영] ① 구글 상위 3~5편은 일시적으로 본문을 분석해 빈틈 3개와 구성 특징 요약만 남기고 원문은 즉시 폐기(저장 0)하는 (나)안으로 확정 반영. ② 광고·저품질 2층 거름망 추가: 공정위 추천·보증 심사지침 개정으로 원고료·협찬 문구가 제목/초반에 노출되나 네이버 검색 API는 광고 플래그 없이 150자 요약만 제공해 하단 숨김 광고는 한계가 있고, 반대로 11/28 실측 22편처럼 상위 정보글에도 쿠팡 링크·애드센스가 붙어 있어 일괄 삭제 시 핵심 경쟁 글 오탐 위험이 있음. 따라서 1층(네이버 API)은 껍데기 광고·홍보만 규칙 컷하고 구체 증상·규격이 있는 제휴 글은 [제휴 포함] 꼬리표로 보존, 2층(구글 선택 3~5편 일시 본문)은 대가 문구 위치·제휴/상담 링크 비율·소제목/표/단점 유무·500자 미만 여부로 순수 정보/정보+제휴/껍데기 광고 3등급 분류 후 껍데기 광고만 제외하고 원문 즉시 폐기. 별도 ML 모델 없이 실측 3~5회 뒤 새 패턴만 규칙 1줄씩 보강.",
             "by": "AI",
             "at": "2026-12-08T22:22:02+09:00"
+          },
+          {
+            "text": "[12/08 1~3순위 구현·실측 완료] ① 공통 호출기·월 500건 하드 브레이크·14일/90일 캐시 구현(총 12/500건 실측 확인). ② 검색어트렌드 새벽 1시 루프(naverTrends) 연결 및 가전 대기열 8건 실측: 1월 계절 상승 1위 보조배터리 기내반입(2.28배) · 2위 세탁기 건조기 병렬(1.87배) · 3위 식기세척기 설치(1.60배). ③ 2층 광고 거름망 실측 3개 키워드 검증 및 튜닝: 맥세이프 카드지갑 쇼핑몰 5/5 제외, 성인 영어회화 발음 학원·개강·상담 홍보 6편 제외, 보조배터리 기내반입 정보글 16편 보존(오탐 0) + 공개 글 일시 본문 분석(원문 저장 0). 4순위(쇼핑인사이트·뉴스)는 1~3순위 안정화 뒤 선택 확장으로 보류.",
+            "by": "AI",
+            "at": "2026-12-08T22:36:26+09:00"
           }
         ]
       },

@@ -288,6 +288,19 @@ async function run() {
     return {pages: r.pages?.length || 0, queries: r.queries?.length || 0, clicks: r.totals?.clicks || 0};
   });
 
+  // 네이버 API 허브 검색어트렌드 계절 선점(2026-12-08, 14일 캐시로 월 2회만 실제 호출, 키 없으면 안전 건너뜀).
+  await step('naverTrends', async () => {
+    const {collectQueueSeasonalTrends} = await import('./blog/naver-api-hub.mjs');
+    const r = await collectQueueSeasonalTrends({projectDir, now: new Date()});
+    return {
+      ok: r.ok,
+      skipped: Boolean(r.skipped),
+      reason: r.reason || null,
+      apiCalls: r.apiCalls || 0,
+      topRising: (r.topRising || []).slice(0, 3).map((x) => x.targetKeyword),
+    };
+  });
+
   // 모은 데이터를 다음 기획의 출발점 한 장으로 만든다(2026-11-12, knowledge/data-consumption-map.md).
   // 동기화·시청자 고민 분석이 끝난 뒤에 만들어야 오늘 데이터가 들어간다.
   await step('nextInput', async () => {

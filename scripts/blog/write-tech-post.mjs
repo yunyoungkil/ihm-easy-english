@@ -22,6 +22,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {DISCLOSURE} from './check-post.mjs';
 import {formatBenchmarkPromptSection} from './benchmark-summary.mjs';
+import {formatTopPostGapsPromptSection} from './top-posts-gaps.mjs';
 import {formatVolume, normalizeKeyword} from './keyword-volume.mjs';
 import {
   collectRecentUsedDrawerIds,
@@ -152,6 +153,7 @@ export async function buildWriterPrompt(
     now = new Date(),
     projectDir = process.cwd(),
     benchmarkSummary,
+    topPostGapsSummary,
     stage = 'B2',
     drawer = null,
   } = {},
@@ -160,6 +162,9 @@ export async function buildWriterPrompt(
   const benchmarkSection = typeof benchmarkSummary === 'string'
     ? benchmarkSummary
     : await formatBenchmarkPromptSection({projectDir});
+  const topPostGapsSection = typeof topPostGapsSummary === 'string'
+    ? topPostGapsSummary
+    : await formatTopPostGapsPromptSection({projectDir, topicId: topic?.topicId, targetKeyword: topic?.targetKeyword});
   const recentTitles = (posts || [])
     .slice(-RECENT_POSTS_LIMIT)
     .map((p) => `- [${p.topicId}] ${p.title}`)
@@ -222,6 +227,7 @@ export async function buildWriterPrompt(
     `## 같은 갈래로 이미 올린 글 (본문 링크 후보, 지침 6절)${topic?.cluster ? ` — 갈래: ${topic.cluster}` : ''}`,
     sameClusterLines || '(없음 — 이번 글에는 다른 글 링크를 넣지 않는다)',
     ...(benchmarkSection ? ['', benchmarkSection] : []),
+    ...(topPostGapsSection ? ['', topPostGapsSection] : []),
     ...(recentHeroLines
       ? [
         '',

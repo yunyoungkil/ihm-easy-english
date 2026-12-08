@@ -2590,6 +2590,22 @@
       "ai": "Gemini 4 Neon",
       "pauseMin": 0,
       "note": ""
+    },
+    {
+      "id": "time-20261208-7",
+      "task": "네이버 API 허브 1~3순위 구현 및 2층 광고 거름망 실측 테스트",
+      "estimateMin": [
+        44,
+        84
+      ],
+      "startedAt": "2026-12-08T22:33:31+09:00",
+      "endedAt": "2026-12-08T22:36:31+09:00",
+      "actualMin": 3,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
     }
   ],
   "ideaComments": {

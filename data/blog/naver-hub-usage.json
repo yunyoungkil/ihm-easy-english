@@ -1,0 +1,10 @@
+{
+  "month": "2026-12",
+  "totalCalls": 12,
+  "byEndpoint": {
+    "searchTrend": 2,
+    "blogSearch": 5,
+    "webkrSearch": 5
+  },
+  "updatedAt": "2026-12-08T22:35:56+09:00"
+}

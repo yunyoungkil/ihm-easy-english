@@ -457,6 +457,8 @@ export const WORKFLOW_STAGES = Object.freeze([
     ],
     dataOutputs: [
       {path: 'data/blog/tech-queue.json', label: '발행 대기열'},
+      {path: 'data/blog/naver-trends-cache.json', label: '네이버 검색어트렌드 계절 선점 캐시(14일)', optional: true},
+      {path: 'data/blog/naver-hub-usage.json', label: '네이버 API 허브 월 500건 안전 상한 기록', optional: true},
     ],
     refsAndRules: [
       {path: 'knowledge/playbooks/blog-operations.md', label: '블로그 운영 지침'},
@@ -465,11 +467,13 @@ export const WORKFLOW_STAGES = Object.freeze([
     ],
     scripts: [
       {path: 'scripts/blog/keyword-volume.mjs', label: '네이버 월 검색량 조회'},
+      {path: 'scripts/blog/naver-api-hub.mjs', label: '네이버 API 허브 공통 호출(월 500건 상한)·검색어트렌드 계절 선점'},
       {path: 'scripts/blog/old-sc-queries.mjs', label: '옛 검색어 금융·개발 잡음 자동 차단'},
     ],
     checks: [
       '핵심 주 검색어 중복(자기 잠식) 차단',
       '대기열 6개 이상 유지 및 3편 버퍼 예약 준비',
+      '네이버 API 허브 월 500건 하드 브레이크 및 14일 추세 캐시',
     ],
   },
   {
@@ -485,6 +489,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     dataInputs: [
       {path: 'data/blog/tech-queue.json', label: '발행 대기열'},
       {path: 'data/blog/tech-posts.json', label: '같은 갈래 내부 링크 후보'},
+      {path: 'data/blog/top-posts-gaps.json', label: '상위 글 2층 광고 거름망·빈틈 3개 캐시(90일 · 원문 미저장)', optional: true},
       {path: 'data/youtube/design-drawer.json', label: '지식서랍 B2 자동 선별(직전 3편 중복 배제·해당 없음 허용)', optional: true},
     ],
     dataOutputs: [
@@ -498,6 +503,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     scripts: [
       {path: 'scripts/blog/write-tech-post.mjs', label: '초안 작성'},
       {path: 'scripts/blog/benchmark-summary.mjs', label: '11/28 벤치마크 요약을 글쓰기에 넣기'},
+      {path: 'scripts/blog/top-posts-gaps.mjs', label: '상위 글 2층 광고 거름망(네이버 규칙·구글 일시 본문 3등급)·빈틈 3개 추출'},
       {path: 'scripts/pillar1-keywords.mjs', label: '기둥 1 · 가전블로그 키워드 연결'},
       {path: 'scripts/blog/hero-image.mjs', label: '대표 이미지 생성'},
       {path: 'scripts/blog/hero-stage.mjs', label: '대표 이미지 합성'},
@@ -507,6 +513,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       '제조사 공식 출처 1:1 프로그램 대조',
       '쿠팡 이미지 금지·공정위 대가 문구·광고 속성 포함',
       '11/28 블로그 벤치마크 요약 참고',
+      '상위 글 2층 광고 거름망(껍데기 광고 제외·정보+제휴 보존·원문 저장 0)',
       '지식서랍 B2 4기준 자동 선별 및 발행 기록(knowledgeCardIds) 연결',
     ],
   },
@@ -1058,6 +1065,9 @@ export const DAILY_LOOP_STEPS = Object.freeze([
   ]},
   {key: 'englishSearchConsole', label: '영어 블로그 구글 실측', script: 'scripts/blog/search-console.mjs', stages: ['E3'], outputs: [
     {path: 'data/blog/english-search-console.json', maxAgeHours: DAILY_H, cadence: '매일'},
+  ]},
+  {key: 'naverTrends', label: '네이버 검색어트렌드 계절 선점(14일 캐시)', script: 'scripts/blog/naver-api-hub.mjs', stages: ['B1'], outputs: [
+    {path: 'data/blog/naver-trends-cache.json', cadence: '14일마다(월 2회 · 키 없으면 안전 건너뜀)'},
   ]},
   {key: 'nextInput', label: '다음 기획 입력 요약 만들기', script: 'scripts/next-episode-input.mjs', stages: ['Y1'], outputs: [
     {path: 'data/youtube/next-episode-input.md', maxAgeHours: DAILY_H, cadence: '매일'},

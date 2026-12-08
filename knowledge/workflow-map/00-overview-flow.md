@@ -1,15 +1,15 @@
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
 # 00. 채널 전체 운영 큰 그림 (순서도)
 
-> 갱신: 2026-12-08 00:41 KST · 작업 단계 23개: 정상 22 · 점검 필요 0 · 대표님 확인 대기 1 · 고장 0
+> 갱신: 2026-12-08 12:45 KST · 작업 단계 23개: 정상 22 · 점검 필요 1 · 대표님 확인 대기 0 · 고장 0
 
 ```mermaid
 flowchart TB
   subgraph YT["🔁 유튜브 영상 루프"]
     direction TB
-  Y1["⏸️ Y1 매일 수집 (새벽 자동 + 아침 조사탭 수동)<br/>⚙️ 자동<br/>✨1 🧪8"]
+  Y1["🟠 Y1 매일 수집 (새벽 자동 + 아침 조사탭 수동)<br/>⚙️ 자동<br/>🧪8"]
   Y2["Y2 기획·소재 고르기<br/>🙋 대표님 승인·선택"]
-  Y3["Y3 비교 시트·대본 작성<br/>🤖 AI 작업<br/>✨1"]
+  Y3["Y3 비교 시트·대본 작성<br/>🤖 AI 작업"]
   Y3_REVIEW["Y3-검수 시트·대본 검수 (승인 관문 1)<br/>🙋 대표님 승인·선택"]
   Y4["Y4 화면·음성·영상 제작<br/>🤖 AI 작업"]
   Y4_REVIEW["Y4-검수 렌더 전 검수 (승인 관문 2)<br/>🙋 대표님 승인·선택"]
@@ -84,7 +84,7 @@ flowchart TB
   classDef broken fill:#fff5f5,stroke:#c53030,color:#742a2a,stroke-width:3px
   classDef waiting fill:#f5f3ff,stroke:#7c3aed,color:#4c1d95,stroke-width:2.5px
   classDef otherLoop fill:#f1f5f9,stroke:#94a3b8,color:#64748b,stroke-dasharray:4 3
-  class Y1 waiting
+  class Y1 stale
   class Y2 stepOk
   class Y3 stepOk
   class Y3_REVIEW gateOk

@@ -1,0 +1,136 @@
+{
+  "videoId": "-SloSLPQFrc",
+  "matchedKeyword": "",
+  "sourceTag": "조사탭-롱폼-키워드",
+  "analysisModels": [
+    "gemini-4-hydrogen-high"
+  ],
+  "collectedVia": [
+    "인사이트 조사탭"
+  ],
+  "studioFoldsHint": 2,
+  "format": "롱폼",
+  "title": "Master Regular Verbs FAST! pronunciation: How to REALLY learn pronunciation",
+  "channelId": "UC6uQ7OmaJFdBFmOLFdXk9Jw",
+  "channelTitle": "Blue Ocean English",
+  "publishedAt": "2026-04-08T07:00:01Z",
+  "durationSec": 529,
+  "stats": {
+    "viewCount": 20268,
+    "likeCount": 47,
+    "commentCount": 0
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-08T02:44:05.274Z",
+    "outlierRatio": 2,
+    "ratioDenominator": null,
+    "ratioPeerCount": 4,
+    "ratioStatus": "ok",
+    "ratioReason": "같은 형식 비교 영상이 4편뿐이라(최소 5편) 표본 부족으로 판정 보류",
+    "ratioSource": "유튜브 스튜디오",
+    "computedRatio": null
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 0,
+    "keptCount": 0,
+    "droppedByRule": {
+      "ownerOrLink": 0,
+      "praiseOrEmoji": 0,
+      "commercialInquiry": 0,
+      "techComplaint": 0,
+      "tooShort": 0
+    }
+  },
+  "quoteVerification": {
+    "total": 15,
+    "verified": 15,
+    "dropped": 0,
+    "passRate": 100
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "명령형 완전정복 선언('Master') + 대문자 감정/속도 강조('FAST!', 'REALLY') + '진짜 학습법' 프레임('How to REALLY learn')",
+        "why": "최소한의 시간으로 확실한 결과를 얻고 싶은 즉시성 욕구와, 기존 학습 방식이 비효율적일지 모른다는 의구심을 동시에 자극해 '진짜 비법'을 확인하려는 호기심 공백을 만든다.",
+        "quote": "Master Regular Verbs FAST! pronunciation: How to REALLY learn pronunciation"
+      },
+      "descriptionPattern": {
+        "structure": "도입부 현장 초대('Join me on the beach') 및 원어민 발음 목표 제시 → 포괄적 가이드 약속('complete guide')과 구체적 도구·범위 명시('Phonetic Chart', 'Regular Verbs in the Past') → 하단 Lickd 저작권 음원 라이선스 표기(2곡), 해시태그 미사용",
+        "tags": [],
+        "quote": "Join me on the beach to discover how to really learn how to speak English like a native speaker. This is a complete guide that will show you everything you ever"
+      },
+      "synergy": "제목이 대문자 강조('FAST!', 'REALLY')로 빠른 성과와 진짜 발음 학습법을 약속하며 클릭을 끌어내고, 설명란은 이를 '원어민 수준 발음을 위한 완전 가이드'와 '음성 기호표(Phonetic Chart)로 보는 과거형 규칙동사'라는 구체적 내용으로 뒷받침한다. 동시에 '해변(on the beach)'이라는 비일상적 현장 초대가 529초 롱폼 영상의 진입 장벽을 완화한다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "채널 시그니처 인사와 함께 '발음을 제대로 배우는 법' 및 '과거형 규칙 동사 발음 기호'라는 핵심 학습 주제를 즉각 제시해 초반 주의를 붙잡음",
+        "quote": "Hi [music] there and welcome back to Blue Ocean English and another lesson on how to really learn pronunciation. Today we're going to learn the symbols for regu"
+      },
+      "curiosityOpenClose": {
+        "what": "'모두 -ed로 끝나지만 발음하는 방식은 다르다'는 모순으로 궁금증을 연 뒤, '규칙이 있어서 내가 도와줄 수 있다'며 곧바로 해결 방향을 제시함",
+        "quote": "They all end with ed. But there are different ways to say the end. I can help you with this problem because there are rules."
+      },
+      "causality": {
+        "what": "동사 원형의 마지막 글자가 아니라 마지막 소리에 따라 그룹이 나뉜다는 인과를 짚어, 철자가 아닌 발음 기호가 왜 필요한지 논리적으로 연결함",
+        "quote": "The group depends on the last sound of the infinitive form of the verb. Not the last letter but the last sound. So here we need the phonetic symbols."
+      },
+      "openLoops": [
+        {
+          "what": "규칙을 보여주기 직전에 '경고할 점이 있다'고 예고해 시청자가 규칙의 난이도와 실체를 궁금해하며 계속 보게 만듦",
+          "quote": "But before I show you these rules, I have a warning about them."
+        },
+        {
+          "what": "다음 영상에서 불규칙 동사 과거형과 발음 기호를 다룰 것이라고 예고해 후속 시청 동기를 남김",
+          "quote": "In the next video, we will look at irregular verbs in the past and the pronunciation and the symbols for these."
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "'글자(letter)가 아니라 소리(sound)'라는 대비를 반복해 기존 철자 중심 학습 관성을 깨고 발음 기호 중심으로 시선을 전환함",
+          "quote": "Not the last letter but the last sound. So here we need the phonetic symbols. Symbols not letters are what is important for the groups."
+        },
+        {
+          "what": "강의 종료 후 영국의 여름 날씨 잡담과 1인 채널 운영 배경, 노래 예고로 톤을 급전환해 친근한 여운을 만듦",
+          "quote": "Just another typical summer day here in England. Before I leave you with a song, it's just me doing everything here at Blue Ocean English."
+        }
+      ],
+      "viewerActions": [
+        {
+          "what": "단어 목록으로 세 그룹을 연습하고 본인이 틀리게 발음하는 동사를 집중 연습하며 원어민 발음을 들으라는 구체적 실행 지침 제시",
+          "quote": "Use word lists and practice using these three different groups and practice the verbs that you know you say wrong. and also listen to native speakers. Listen to"
+        },
+        {
+          "what": "1인 제작 채널임을 언급하며 좋아요·공유·댓글·구독을 요청하는 직접적 채널 참여 CTA",
+          "quote": "So, if you like what I'm doing and you want to support my channel, please like, share, comment, or subscribe."
+        },
+        {
+          "what": "구동사·관용구·발음 시리즈 도서를 아마존에서 구매할 수 있다고 안내하는 상품 행동 유도",
+          "quote": "I also have books available to buy on Amazon."
+        }
+      ],
+      "evidenceOrAnalogy": {
+        "what": "규칙 설명 직후 동사 원형과 과거형 쌍(want-wanted, wait-waited, except-accepted)의 구체적 발음 예시를 연속 제시해 규칙을 즉각 입증함",
+        "quote": "So, let me show you some examples for the t sound like want is wanted. Wait is waited except accepted."
+      },
+      "speechAndPacing": {
+        "what": "'So'로 문장을 가볍게 잇고 짧은 안심 문장들을 배치해, 복잡한 발음 기호 설명 전 심리적 장벽을 낮추며 편안한 학습 호흡을 유지함",
+        "quote": "So don't worry too much if they look complicated. When you begin to practice, you will see that you can learn quickly. The important thing is to try."
+      },
+      "endingPayoff": {
+        "what": "핵심 수업과 1인 채널·책 소개를 정리한 뒤 감사 인사와 채널 특유의 마무리 문구('영어를 느껴보라')로 회수하며 예고한 음악으로 이어짐",
+        "quote": "That's all from me. Thank you for watching and wherever you are, try to feel English today."
+      }
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": [],
+      "sceneToCommentLinks": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-08T02:44:05.274Z"
+}

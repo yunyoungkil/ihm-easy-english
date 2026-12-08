@@ -297,5 +297,23 @@
     }
   },
   "rawPurged": true,
-  "analyzedAt": "2026-12-07T09:29:19.479Z"
+  "analyzedAt": "2026-12-07T09:29:19.479Z",
+  "studioSnapshots": {
+    "first": {
+      "date": "2026-12-08",
+      "views": 3310000,
+      "viewsText": "331만회",
+      "multiplier": 40,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-실적우수"
+    },
+    "latest": {
+      "date": "2026-12-08",
+      "views": 3310000,
+      "viewsText": "331만회",
+      "multiplier": 40,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-실적우수"
+    }
+  }
 }

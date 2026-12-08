@@ -1,0 +1,274 @@
+{
+  "videoId": "nPFNVxnqssc",
+  "matchedKeyword": "",
+  "sourceTag": "조사탭-쇼츠-키워드",
+  "analysisModels": [
+    "gemini-4-hydrogen-high"
+  ],
+  "collectedVia": [
+    "인사이트 조사탭"
+  ],
+  "studioFoldsHint": 26,
+  "format": "쇼츠",
+  "title": "발음이 가장 어려운 단어는? #영어회화 #shorts #발음 #영국영어",
+  "channelId": "UCiP--SK_DhpoZkdBfljpEUA",
+  "channelTitle": "데일리랭귀지 daily language",
+  "publishedAt": "2025-12-11T10:56:45Z",
+  "durationSec": 59,
+  "stats": {
+    "viewCount": 252361,
+    "likeCount": 1402,
+    "commentCount": 46
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-07T05:49:05.698Z",
+    "outlierRatio": 26,
+    "ratioDenominator": 2131,
+    "ratioPeerCount": 8,
+    "ratioStatus": "ok",
+    "ratioReason": null,
+    "ratioSource": "유튜브 스튜디오",
+    "computedRatio": 118.42
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 16,
+    "keptCount": 16,
+    "droppedByRule": {
+      "ownerOrLink": 0,
+      "praiseOrEmoji": 0,
+      "commercialInquiry": 0,
+      "techComplaint": 0,
+      "tooShort": 0
+    }
+  },
+  "quoteVerification": {
+    "total": 41,
+    "verified": 41,
+    "dropped": 0,
+    "passRate": 100
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "최상급 의문문 + 정답 미공개(호기심 갭) + 해시태그 인라인 결합",
+        "why": "'가장 어려운'이라는 최상급 표현과 물음표(?)로 시청자의 호기심과 자기 점검 욕구('내가 아는 단어일까, 발음할 수 있을까?')를 자극해 정답을 확인하려는 즉각적인 시청을 유도한다.",
+        "quote": "발음이 가장 어려운 단어는? #영어회화 #shorts #발음 #영국영어"
+      },
+      "descriptionPattern": {
+        "structure": "제목과 동일한 문장·해시태그 그대로 반복(추가 설명이나 링크 없는 초간결 쇼츠형 구성)",
+        "tags": [
+          "#영어회화",
+          "#shorts",
+          "#발음",
+          "#영국영어"
+        ],
+        "quote": "발음이 가장 어려운 단어는? #영어회화 #shorts #발음 #영국영어"
+      },
+      "synergy": "제목과 설명란이 동일 질문과 동일 해시태그(#영어회화, #shorts, #발음, #영국영어)로 완전히 일치해 쇼츠 알고리즘의 주제 분류 신호를 일관되게 집중시킨다. 또한 59초 쇼츠에서 불필요한 텍스트를 배제하고 질문 하나로 시선을 고정해 26배 성과의 초반 집중과 해시태그 기반 노출 확장을 동시에 뒷받침한다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "미국식 억양을 완벽히 구사해 모두를 감쪽같이 속이는 '깜짝 영국인'이라는 칭찬과 재치 있는 표현으로 초반 시선을 끈다.",
+        "quote": "do an American accent very well. >> Thank you. >> And you fool. You're one of those surprise Brits who fools the rest of us."
+      },
+      "curiosityOpenClose": {
+        "what": "가장 치명적인 난이도의 단어가 무엇인지 질문으로 호기심을 연 뒤 곧바로 'murder'라고 답하며 해소한다.",
+        "quote": "Like is there like absolute killer? >> Yeah. The Oh, the absolute killer is is murder."
+      },
+      "causality": {
+        "what": "첫 미국식 억양 연기에서 R 발음이 몰린 대사를 맡았던 사건 때문에 다시는 미국 억양 배역을 못 맡을 뻔했다는 인과를 연결한다.",
+        "quote": "I mean, I nearly was never asked to do an American accent again, ever after my first one where I had the line, there's a pressure door at the end of the north c"
+      },
+      "openLoops": [
+        {
+          "what": "영국인에게 사실상 R 발음이 없는 문장이라며 왜 어려운지 청자의 궁금증을 유발한다.",
+          "quote": "Now, that has no R no Rs in it for English people."
+        },
+        {
+          "what": "단어 'murder'가 자주 나오는 배역을 맡았다는 난처한 상황을 던져 어떻게 극복했는지 다음 해결책을 기대하게 만든다.",
+          "quote": "And unfortunately, I do rolls where the word murder comes up quite a lot."
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "발음 고충 설명에서 진행자가 직접 문장을 따라 해 보는 발음 시연으로 대화 흐름을 전환한다.",
+          "quote": "So, how would you say it? There's door. There's a pressure."
+        },
+        {
+          "what": "진지한 발음 난제 토로 직후 웃음과 함께 치아 사이에 연필을 문다는 의외의 비법을 꺼내며 분위기를 환기한다.",
+          "quote": "But I have a trick. I I I [laughter] put a pencil between my teeth."
+        }
+      ],
+      "viewerActions": [
+        {
+          "what": "직접 어떻게 발음하는지 물으며 발음 시연을 이끌어 청자도 함께 따라 해 보게 만든다.",
+          "quote": "So, how would you say it?"
+        },
+        {
+          "what": "치아 사이에 연필을 무는 구체적인 신체 동작을 제시해 누구나 즉시 따라 해 볼 수 있는 발음 연습 행동을 보여준다.",
+          "quote": "put a pencil between my teeth."
+        }
+      ],
+      "evidenceOrAnalogy": {
+        "what": "미국식 R 발음이 영국인에게 얼마나 까다로운지 보여주기 위해 R이 연속 등장하는 실제 첫 대사를 구체적 증거로 제시한다.",
+        "quote": "there's a pressure door at the end of the north corridor. Now, that has no R no Rs in it for English people."
+      },
+      "speechAndPacing": {
+        "what": "단어 'Murder'를 여러 화자가 짧은 호흡으로 빠르게 주고받으며 반복해 경쾌하고 코믹한 리듬감을 만든다.",
+        "quote": ">> Oh, murder. Murder. >> Murder. >> Murder. >> Murder. Is it a good day for a murder? >> Murder. >> Murder. >> Murder."
+      },
+      "endingPayoff": {
+        "what": "앞서 가장 치명적인 단어로 꼽았던 'murder'를 대사 변주와 다인 반복 발음으로 다시 회수하며 유쾌하게 마무리한다.",
+        "quote": "Murder. Is it a good day for a murder? >> Murder. >> Murder. >> Murder."
+      }
+    },
+    "comments": {
+      "resonated": [
+        {
+          "point": "영국인 출연자(배우)인 줄 몰랐을 정도로 미국식 영어에 익숙했거나 국적에 놀람",
+          "quote": "와 영국인인 거 아예 몰랐다"
+        },
+        {
+          "point": "Thank you를 F 발음('팽큐')처럼 발음하는 영국식 구어 발음에 대한 큰 공감과 웃음",
+          "quote": "Thank you마저 Fank you 😂"
+        },
+        {
+          "point": "유튜브 영어 영상에서 '팽큐' 발음을 직접 듣게 된 것에 대한 반가움",
+          "quote": "팽큐를 여기서듣네 ㅋㅋ"
+        },
+        {
+          "point": "원어민인 영국인조차 미국식 발음을 따로 연습해야 한다는 점에 대한 놀라움과 공감",
+          "quote": "영국인도 미국식 발음하려면 저렇게 연습하는구나"
+        },
+        {
+          "point": "영국식 영어에서 단어 끝 R이 탈락(묵음)되는 독특한 발음 현상에 대한 공감",
+          "quote": "영국식 R 발음 되게 독특함 특히 R이 맨 뒤에 올 때 chair 같은것도 췌 그러고. 저럴거면 R 왜 씀 😅😅😅"
+        },
+        {
+          "point": "영어권 원어민도 다른 억양을 연습하는 모습을 보며 아시아인 학습자의 어려움에 공감",
+          "quote": "My god. Imagine us Asians learning English!"
+        }
+      ],
+      "painPoints": [
+        {
+          "pain": "미국식 R 발음을 조음할 때 혀의 움직임과 힘 조절이 물리적으로 어려움",
+          "quote": "미국식 알 발음 혀 힘들다"
+        },
+        {
+          "pain": "원어민조차 다른 지역 발음 연습에 애를 먹는 만큼 비영어권 아시아인 학습자가 느끼는 영어 습득의 높은 장벽",
+          "quote": "My god. Imagine us Asians learning English!"
+        },
+        {
+          "pain": "영어 발음을 한글로 표기할 경우 실제 소리와 괴리가 커서 정확한 발음 학습이 어려움",
+          "quote": "한국어로 영어 발음을 쓰면 거의 맞지않습니다!😮"
+        },
+        {
+          "pain": "영국식 영어에서 어말 R이 발음되지 않아 철자와 실제 발음 간 불일치로 느끼는 혼란",
+          "quote": "영국식 R 발음 되게 독특함 특히 R이 맨 뒤에 올 때 chair 같은것도 췌 그러고. 저럴거면 R 왜 씀 😅😅😅"
+        }
+      ],
+      "unanswered": [
+        {
+          "question": "다른 영어권 원어민들은 영국식 발음을 들을 때 어떤 느낌이나 인상을 받는지 궁금해함",
+          "quote": "영어 원어민들은 영국 발음들으면 어떤 느낌인지 궁금하네"
+        },
+        {
+          "question": "영국식 발음에서 단어 맨 뒤의 R을 소리 내지 않을 거라면 왜 철자에 R을 쓰는지 의문",
+          "quote": "영국식 R 발음 되게 독특함 특히 R이 맨 뒤에 올 때 chair 같은것도 췌 그러고. 저럴거면 R 왜 씀 😅😅😅"
+        },
+        {
+          "question": "이민자 언어가 섞인 미국식 영어를 영국인이 굳이 따로 배워야 하는지에 대한 의문",
+          "quote": "영국인이 미국사투리를 또 배워야 해?ㅋㅋㅋ 미국인 대다수가 비영어권 이민자들이고, 그게 짬뽕된게 지금 미국어인건데"
+        },
+        {
+          "question": "현재의 미국식 영어가 아일랜드식 영어에 가깝거나 그 영향이라는 설에 대한 미확인 궁금증",
+          "quote": "지금 미국식 영어가 아일랜드식 영어라고 하던데"
+        }
+      ],
+      "rawVocabulary": [
+        {
+          "word": "팽큐",
+          "quote": "팽큐를 여기서듣네 ㅋㅋ"
+        },
+        {
+          "word": "Fank you",
+          "quote": "Thank you마저 Fank you 😂"
+        },
+        {
+          "word": "알 발음",
+          "quote": "미국식 알 발음 혀 힘들다"
+        },
+        {
+          "word": "췌",
+          "quote": "영국식 R 발음 되게 독특함 특히 R이 맨 뒤에 올 때 chair 같은것도 췌 그러고. 저럴거면 R 왜 씀 😅😅😅"
+        },
+        {
+          "word": "미국사투리",
+          "quote": "영국인이 미국사투리를 또 배워야 해?ㅋㅋㅋ 미국인 대다수가 비영어권 이민자들이고, 그게 짬뽕된게 지금 미국어인건데"
+        },
+        {
+          "word": "짬뽕된게 지금 미국어",
+          "quote": "영국인이 미국사투리를 또 배워야 해?ㅋㅋㅋ 미국인 대다수가 비영어권 이민자들이고, 그게 짬뽕된게 지금 미국어인건데"
+        },
+        {
+          "word": "겁나 귀여웠는데",
+          "quote": "영국드라마에서만 봐서 미국영어 쓰는걸 한번도 못봤네, 미국진출했구나. 어릴때 겁나 귀여웠는데."
+        }
+      ],
+      "sceneToCommentLinks": [
+        {
+          "cause": "영국인 출연자가 미국식 발음을 연습하는 장면",
+          "reaction": "영국인도 미국 억양을 위해 별도로 연습한다는 사실에 놀라며 호응함",
+          "quote": "영국인도 미국식 발음하려면 저렇게 연습하는구나"
+        },
+        {
+          "cause": "출연자가 Thank you를 th 대신 f에 가깝게 발음하는 장면",
+          "reaction": "'Fank you' / '팽큐'로 들리는 특징적 발음에 웃으며 강하게 공감함",
+          "quote": "Thank you마저 Fank you 😂"
+        },
+        {
+          "cause": "영국인 출연자(배우)가 미국식 영어를 구사하는 장면",
+          "reaction": "원래 영국인인지 몰랐다는 반응과 함께 미국 진출 등에 놀라움을 표현함",
+          "quote": "와 영국인인 거 아예 몰랐다"
+        },
+        {
+          "cause": "영국식 발음에서 chair처럼 단어 끝 R이 탈락해 발음되는 장면·설명",
+          "reaction": "R이 '췌'처럼 소리 나지 않는 점이 독특하고 의아하다는 반응을 보임",
+          "quote": "영국식 R 발음 되게 독특함 특히 R이 맨 뒤에 올 때 chair 같은것도 췌 그러고. 저럴거면 R 왜 씀 😅😅😅"
+        },
+        {
+          "cause": "영상 내 영어 발음의 한글 표기 또는 발음 안내",
+          "reaction": "한글로 영어 발음을 적으면 실제 발음과 맞지 않는다고 지적함",
+          "quote": "한국어로 영어 발음을 쓰면 거의 맞지않습니다!😮"
+        },
+        {
+          "cause": "카니가 남편 이야기를 하는 장면",
+          "reaction": "수줍어하면서도 진심이 느껴지는 표정에 긍정적인 호감을 표현함",
+          "quote": "카니 남편얘기할때 표정 항상 수줍고 정말 사랑하는 느낌이 들어요 ❤ 진심인것 같아요"
+        }
+      ]
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-07T05:49:05.698Z",
+  "studioSnapshots": {
+    "first": {
+      "date": "2026-12-08",
+      "views": 250000,
+      "viewsText": "25만회",
+      "multiplier": 26,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-키워드"
+    },
+    "latest": {
+      "date": "2026-12-08",
+      "views": 250000,
+      "viewsText": "25만회",
+      "multiplier": 26,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-키워드"
+    }
+  }
+}

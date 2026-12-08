@@ -382,7 +382,7 @@
       "id": "dd-20261208-1",
       "inputKind": "video",
       "source": "https://pin.it/ISc736NQF",
-      "title": "https://pin.it/ISc736NQF",
+      "title": "Storyboard and motion design [Video] | Story board and animation, Storyboard motion graphics, Music video storyboard template",
       "intentTags": [],
       "intent": "대부분의 사람들은 AI 비디오 제작이 클립 생성부터 시작된다고 생각합니다. 하지만 그렇지 않습니다. AI 시대에는 사전 제작이 그 어느 때보다 중요해졌습니다. 최종 비디오의 품질은 모델뿐만 아니라 첫 프레임을 생성하기 전에 프로젝트를 얼마나 잘 계획했는지에 달려 있습니다. VFXaddART의 워크플로는 다음과 같습니다. • 크리에이티브 브리프 및 프로젝트 목표 • 조사 및 시각적 참고 자료 • 스크립트 및 스토리보드 • 캐릭터, 환경 및 키프레임 디자인 • 스타일 검증(시각적 효과 포함)",
       "categories": [
@@ -397,13 +397,15 @@
       "mediaDir": "public/reference/design-drawer/dd-20261208-1",
       "scenes": [],
       "picks": [],
-      "createdAt": "2026-12-07T15:27:45.131Z"
+      "createdAt": "2026-12-07T15:27:45.131Z",
+      "imagePath": "public/reference/design-drawer/dd-20261208-1/ref.jpg",
+      "updatedAt": "2026-12-08T03:44:35.508Z"
     },
     {
       "id": "dd-20261208-2",
       "inputKind": "image",
       "source": "https://pin.it/UehDXNYcq",
-      "title": "https://pin.it/UehDXNYcq",
+      "title": "Clean Animation Sheet Layout | Thiết kế nhân vật, Nghệ thuật nhân vật, Minh họa nhân vật",
       "intentTags": [],
       "intent": "정면, 측면, 후면 턴어라운드, 세 가지 표정, 세 가지 역동적인 포즈, 재질 설명 등을 포함하는 체계적인 애니메이션 시트 레이아웃입니다.",
       "categories": [
@@ -417,16 +419,17 @@
       ],
       "status": "queued",
       "mediaDir": "public/reference/design-drawer/dd-20261208-2",
-      "imageFetchFailed": true,
       "scenes": [],
       "picks": [],
-      "createdAt": "2026-12-07T15:30:13.632Z"
+      "createdAt": "2026-12-07T15:30:13.632Z",
+      "imagePath": "public/reference/design-drawer/dd-20261208-2/ref.jpg",
+      "updatedAt": "2026-12-08T03:44:37.904Z"
     },
     {
       "id": "dd-20261208-3",
       "inputKind": "image",
       "source": "https://pin.it/415qsWowq",
-      "title": "https://pin.it/415qsWowq",
+      "title": "Types of camera movement | Dolly in, Tracking shot, Video project",
       "intentTags": [],
       "intent": "달리인, 오빗, 트래킹 샷, 크레인 움직임, 줌 등 AI 비디오 프롬프트에서 설명할 수 있는 10가지 영화적 카메라 움직임을 배워보세요. 다음 AI 비디오 프로젝트를 위해 이 시각적 참고 자료를 저장해 두세요.",
       "categories": [
@@ -439,10 +442,11 @@
       ],
       "status": "queued",
       "mediaDir": "public/reference/design-drawer/dd-20261208-3",
-      "imageFetchFailed": true,
       "scenes": [],
       "picks": [],
-      "createdAt": "2026-12-07T15:36:45.386Z"
+      "createdAt": "2026-12-07T15:36:45.386Z",
+      "imagePath": "public/reference/design-drawer/dd-20261208-3/ref.jpg",
+      "updatedAt": "2026-12-08T03:44:39.345Z"
     }
   ],
   "customIntents": [

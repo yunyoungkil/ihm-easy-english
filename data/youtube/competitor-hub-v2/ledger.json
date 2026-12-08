@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-07T16:05:40.154Z",
+  "updatedAt": "2026-12-08T03:47:40.300Z",
   "entries": {
     "p_7llCpMpC0": {
       "status": "analyzed",
@@ -1206,73 +1206,283 @@
       "outlierRatio": 137.31,
       "adTier": "clean",
       "analyzedAt": "2026-12-07T16:00:43.555Z"
-    }
-  },
-  "channelDefense": {
-    "UCV10iJPWgMrwnbyImNftcAA": {
-      "channelId": "UCV10iJPWgMrwnbyImNftcAA",
-      "channelTitle": "조밥잉글리쉬",
-      "consecutiveUnderperformed": 0,
-      "rankPenalty": 0,
-      "lastUnderperformedAt": null,
-      "dipExemptCount": 0,
-      "restoredReason": null,
-      "history": [
-        {
-          "videoId": "Ng6amm9qFrI",
-          "category": "true_winner",
-          "action": "정상/우대 복구",
-          "at": "2026-11-18T11:00:35Z"
-        }
-      ],
-      "updatedAt": "2026-12-07T16:05:40.154Z"
     },
-    "UCR8fzJ6zX3HeC2n-agUtyzg": {
-      "channelId": "UCR8fzJ6zX3HeC2n-agUtyzg",
-      "channelTitle": "다니엘 잉글리시 클럽! 다잉클!",
-      "consecutiveUnderperformed": 0,
-      "rankPenalty": 0,
-      "lastUnderperformedAt": null,
-      "dipExemptCount": 0,
-      "restoredReason": null,
-      "history": [
-        {
-          "videoId": "Ng6amm9qFrI",
-          "category": "true_winner",
-          "action": "정상/우대 복구",
-          "at": "2026-11-18T11:00:35Z"
-        }
-      ],
-      "updatedAt": "2026-12-07T16:05:40.154Z"
+    "NVy56DKe2So": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-최근",
+      "studioFoldsHint": 2,
+      "matchedKeyword": "",
+      "outlierRatio": 2,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-07T04:11:08.784Z"
     },
-    "UCE7K7KI2DVAUxleiclgFukA": {
-      "channelId": "UCE7K7KI2DVAUxleiclgFukA",
-      "channelTitle": "렉스쌤의 왕초보영어훈련소",
-      "consecutiveUnderperformed": 0,
-      "rankPenalty": 0,
-      "lastUnderperformedAt": null,
-      "dipExemptCount": 0,
-      "restoredReason": null,
-      "history": [
-        {
-          "videoId": "Ng6amm9qFrI",
-          "category": "true_winner",
-          "action": "정상/우대 복구",
-          "at": "2026-11-18T11:00:35Z"
-        }
-      ],
-      "updatedAt": "2026-12-07T16:05:40.154Z"
-    }
-  },
-  "outcomeFeedbackSummary": {
-    "updatedAt": "2026-12-07T16:05:40.154Z",
-    "recordedCount": 25,
-    "counts": {
-      "record_only": 12,
-      "underperformed_rest": 7,
-      "true_winner": 5,
-      "topic_worked_fix_content": 1,
-      "pending": 11
+    "66-gkU_gvq4": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-최근",
+      "studioFoldsHint": 2,
+      "matchedKeyword": "",
+      "outlierRatio": 2,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-07T04:31:08.795Z"
+    },
+    "BVP1-adgb2w": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-최근",
+      "studioFoldsHint": 2,
+      "matchedKeyword": "",
+      "outlierRatio": 2,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-07T05:09:05.691Z"
+    },
+    "xLp3relYxgg": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-실적우수",
+      "studioFoldsHint": 29,
+      "matchedKeyword": "",
+      "outlierRatio": 29,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-07T05:29:05.695Z",
+      "lastMergedAt": "2026-12-08T03:47:40.300Z"
+    },
+    "GrfbopSRlfM": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-실적우수",
+      "studioFoldsHint": 2,
+      "matchedKeyword": "",
+      "outlierRatio": 2,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-07T05:29:05.695Z"
+    },
+    "4_bhzE1r3Lw": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-실적우수",
+      "studioFoldsHint": 28,
+      "matchedKeyword": "",
+      "outlierRatio": 28,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-07T05:49:05.698Z"
+    },
+    "6R_vi2Mwmuo": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-실적우수",
+      "studioFoldsHint": 2,
+      "matchedKeyword": "",
+      "outlierRatio": 2,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-07T05:49:05.698Z"
+    },
+    "nPFNVxnqssc": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-키워드",
+      "studioFoldsHint": 26,
+      "matchedKeyword": "",
+      "outlierRatio": 26,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-07T05:49:05.698Z"
+    },
+    "yYE1QzcY6jw": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-키워드",
+      "studioFoldsHint": 2,
+      "matchedKeyword": "",
+      "outlierRatio": 2,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-07T06:09:05.700Z"
+    },
+    "jPPyTLIzf5k": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-키워드",
+      "studioFoldsHint": 25,
+      "matchedKeyword": "",
+      "outlierRatio": 25,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-07T06:09:05.700Z"
+    },
+    "doO7Nlr6pcc": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-키워드",
+      "studioFoldsHint": 21,
+      "matchedKeyword": "",
+      "outlierRatio": 21,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-07T06:29:05.706Z"
+    },
+    "b7sRanC1G-k": {
+      "status": "excluded-non-edu",
+      "format": "쇼츠",
+      "reason": "성인 영어 소리 교육이 아닌 예능·아이돌·클립 추정",
+      "checkedAt": "2026-12-07T06:29:05.706Z"
+    },
+    "uRtjejwpzeI": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-키워드",
+      "studioFoldsHint": 20,
+      "matchedKeyword": "",
+      "outlierRatio": 20,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-07T06:49:05.716Z"
+    },
+    "1sUDrLZtk94": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-실적우수",
+      "studioFoldsHint": 18,
+      "matchedKeyword": "",
+      "outlierRatio": 18,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-07T06:49:05.716Z"
+    },
+    "2tUuRLdzbSE": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-키워드",
+      "studioFoldsHint": 18,
+      "matchedKeyword": "",
+      "outlierRatio": 18,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-07T07:09:05.729Z"
+    },
+    "8gAqXdhl9zw": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-실적우수",
+      "studioFoldsHint": 17,
+      "matchedKeyword": "",
+      "outlierRatio": 17,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-07T07:09:05.729Z"
+    },
+    "a-RgmCW7G48": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-키워드",
+      "studioFoldsHint": 2,
+      "matchedKeyword": "",
+      "outlierRatio": 2,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-07T07:09:05.729Z"
+    },
+    "Y6u-UKWKFiU": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-실적우수",
+      "studioFoldsHint": 16,
+      "matchedKeyword": "",
+      "outlierRatio": 16,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-07T07:29:05.731Z"
+    },
+    "mrBMxy-SCLE": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-실적우수",
+      "studioFoldsHint": 14,
+      "matchedKeyword": "",
+      "outlierRatio": 14,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-07T07:29:05.731Z"
+    },
+    "kt2nnT-D-Iw": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-실적우수",
+      "studioFoldsHint": 2,
+      "matchedKeyword": "",
+      "outlierRatio": 2,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-07T07:29:05.731Z"
+    },
+    "NBn3NdN5jJk": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-최근",
+      "studioFoldsHint": 13,
+      "matchedKeyword": "",
+      "outlierRatio": 13,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-08T02:26:05.240Z"
+    },
+    "6PcIMuVRoEw": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-최근",
+      "studioFoldsHint": 2,
+      "matchedKeyword": "",
+      "outlierRatio": 2,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-08T02:26:05.240Z"
+    },
+    "T95tITwEn44": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-실적우수",
+      "studioFoldsHint": 14,
+      "matchedKeyword": "",
+      "outlierRatio": 14,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-08T02:44:05.274Z"
+    },
+    "UWfgU5QHt_0": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-실적우수",
+      "studioFoldsHint": 13,
+      "matchedKeyword": "",
+      "outlierRatio": 13,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-08T02:44:05.274Z"
+    },
+    "-SloSLPQFrc": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-키워드",
+      "studioFoldsHint": 2,
+      "matchedKeyword": "",
+      "outlierRatio": 2,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-08T02:44:05.274Z"
+    },
+    "tP5DyM4TGvM": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-키워드",
+      "studioFoldsHint": 9,
+      "matchedKeyword": "",
+      "outlierRatio": 9,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-08T03:04:05.314Z"
+    },
+    "PKE4nSkkGQw": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-키워드",
+      "studioFoldsHint": 8,
+      "matchedKeyword": "",
+      "outlierRatio": 8,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-08T03:04:05.314Z"
+    },
+    "GUuiXphsF8I": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-키워드",
+      "studioFoldsHint": 2,
+      "matchedKeyword": "",
+      "outlierRatio": 2,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-08T03:04:05.314Z"
     }
   }
 }

@@ -287,10 +287,10 @@
       "sourceTag": "조사탭-쇼츠-최근"
     },
     "latest": {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "views": 420000,
       "viewsText": "42만회",
-      "multiplier": 84,
+      "multiplier": 89,
       "capped": false,
       "sourceTag": "조사탭-쇼츠-최근"
     }

@@ -239,12 +239,12 @@
       "sourceTag": "조사탭-롱폼-최근"
     },
     "latest": {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "views": 120000,
       "viewsText": "12만회",
-      "multiplier": 9,
+      "multiplier": 13,
       "capped": false,
-      "sourceTag": "조사탭-롱폼-실적우수"
+      "sourceTag": "조사탭-롱폼-최근"
     }
   }
 }

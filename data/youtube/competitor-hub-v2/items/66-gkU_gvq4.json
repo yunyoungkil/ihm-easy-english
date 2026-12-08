@@ -1,0 +1,219 @@
+{
+  "videoId": "66-gkU_gvq4",
+  "matchedKeyword": "",
+  "sourceTag": "조사탭-롱폼-최근",
+  "analysisModels": [
+    "gemini-4-hydrogen-high"
+  ],
+  "collectedVia": [
+    "인사이트 조사탭"
+  ],
+  "studioFoldsHint": 2,
+  "format": "롱폼",
+  "title": "이 구조를 알고 나서 영어가 앞으로 술술 나왔습니다",
+  "channelId": "UCv3aqvZYZM6FUMLqhMO9l6Q",
+  "channelTitle": "영어 키위새",
+  "publishedAt": "2026-11-21T03:40:51Z",
+  "durationSec": 760,
+  "stats": {
+    "viewCount": 92101,
+    "likeCount": 1132,
+    "commentCount": 32
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-07T04:31:08.795Z",
+    "outlierRatio": 2,
+    "ratioDenominator": null,
+    "ratioPeerCount": 1,
+    "ratioStatus": "ok",
+    "ratioReason": "같은 형식 비교 영상이 1편뿐이라(최소 5편) 표본 부족으로 판정 보류",
+    "ratioSource": "유튜브 스튜디오",
+    "computedRatio": null
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 16,
+    "keptCount": 8,
+    "droppedByRule": {
+      "ownerOrLink": 1,
+      "praiseOrEmoji": 4,
+      "commercialInquiry": 0,
+      "techComplaint": 0,
+      "tooShort": 3
+    }
+  },
+  "quoteVerification": {
+    "total": 33,
+    "verified": 33,
+    "dropped": 0,
+    "passRate": 100
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "경험 기반 변화 서사('~알고 나서 ~됐다') + 지시어 기반 정보 공백('이 구조') + 직관적 유창성 결과 제시('앞으로 술술')",
+        "why": "'이 구조'로 핵심 문법 대상을 감춰 호기심 공백을 만들고, '앞으로 술술 나왔습니다'라는 감각적 표현으로 어순 차이 때문에 말문이 막히던 학습자의 좌절감과 즉각적 해결 욕구를 자극한다.",
+        "quote": "이 구조를 알고 나서 영어가 앞으로 술술 나왔습니다"
+      },
+      "descriptionPattern": {
+        "structure": "직역 오역 예시로 문제 제기 → 미국 체류 경험 및 한국식 역순 번역의 한계 공감 → 순차적 어순 해법 제시 → 체크마크(✔️) 핵심 학습 포인트 2줄 요약 → 타임스탬프 목차(00:00~11:36) → 실전 워크지 CTA 및 외부 링크(해시태그 미포함)",
+        "tags": [],
+        "quote": "한국식으로 뒤에서부터 번역하려다 보니 오히려 영어가 꼬였던 거죠."
+      },
+      "synergy": "제목에서 '이 구조'로 열어둔 궁금증을 설명란 첫 줄의 'Get it done.' 오역 사례와 'get/keep/leave/like + 목적어 + 상태' 공식으로 즉시 구체화한다. 또한 제목의 '앞으로 술술'이라는 추상적 결과를 설명란의 '앞에서부터 순서대로 따라가는' 원리와 챕터별 타임스탬프로 뒷받침해 760초 롱폼 시청과 워크지 링크 클릭을 자연스럽게 연결한다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "개인 경험('미국에서 가장 어렵다고 느꼈었던 문법 구조')과 짧은 3단어 예문('get it done')을 즉각 대비시켜 시선을 끄는 초반 훅",
+        "quote": "미국에서 가장 어렵다고 느꼈었던 문법 구조는 요런 것이었는데요. get it done."
+      },
+      "curiosityOpenClose": {
+        "what": "쉬워 보이는 문장이 왜 어렵게 느껴졌는지(한국식 후치 수식 습관) 의문을 열고, 원어민식 순차 해석으로 바로 해소함",
+        "quote": "이거 한국식으로 후치 수식을 해서 번역을 하려는 습관 때문에 오히려 영어가 어렵게 느껴졌습니다. 이거 사실 원어민들처럼 순차적으로 해석을 해 나가면 훨씬 쉬운 문장이었는데 말이죠."
+      },
+      "causality": {
+        "what": "핵심 내용이 먼저 배치되는 영어의 구조적 원인을 근거로 제시하고, 그에 따라 문장 어순이 결정되는 인과 관계를 설명함",
+        "quote": "영어는 구조적으로 가장 핵심이 되는 내용이 처음 나와야 하기 때문인데요. 여기에서 그럼 핵심의 내용 요건 내가 끝내겠다 요 부분이 되겠죠. 그래서 요게 먼저 문장 처음으로 나와야 합니다."
+      },
+      "openLoops": [
+        {
+          "what": "번역하며 머리가 꼬이지 않고 원어민처럼 앞으로 나가는 방법을 알려주겠다며 본론 시청을 유도하는 오픈 루프",
+          "quote": "한국어 문장으로 번역을 하느라 왔다갔다하며 머리가 꼬일 일 없이 원어민처럼 영어를 앞으로 쭉쭉쭉쭉 나갈 수 있는 방법 오늘 함께 알아볼게요."
+        },
+        {
+          "what": "학습하지 않으면 입 밖으로 내기 어렵다는 문제 제기로 몰입과 후속 확인을 유도하는 루프",
+          "quote": "이 부분 공부해보지 않으시면 절대 입 밖으로 쓸 수 없고 내가 원하는 의미를 명확하게 전달하기 어렵습니다."
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "get/keep 설명 후 시청자에게 직접 질문을 던지며 호흡을 환기하고 익숙한 동사 like로 주제를 전환함",
+          "quote": "이 구조 잘 따라오고 계신가요? 우리가 잘 알고 있는 단어 like, 요 구조로 참 많이 쓰이는 부분인데요."
+        },
+        {
+          "what": "동사 설명 흐름에서 벗어나 새로운 핵심 동사 leave로 챕터를 전환하는 변주",
+          "quote": "이번엔 leave입니다. 이것도 이 구조로 진짜 많이 쓰이는 동사 중에 하나인데요."
+        }
+      ],
+      "viewerActions": [
+        {
+          "what": "추가 학습 자료 안내와 함께 더보기란 및 고정 댓글 확인을 유도",
+          "quote": "영키 실전 어크지에서 영어 회화에 필요한 이런 부분들 다루고 있으니 궁금하신 분들은 더보기 란이나 고정 댓글 확인해 주세요."
+        },
+        {
+          "what": "학습한 내용을 대화문을 통해 복습하도록 행동 유도",
+          "quote": "오늘 내용들 대화문을 통해서 한 번 더 확인해 보세요."
+        },
+        {
+          "what": "영상이 도움 될 지인에게 영상 공유를 요청하는 아웃트로 CTA",
+          "quote": "오늘 이 영상이 도움 될 거 같은 지인들에게 [음악] 이 영상을 공유해 주세요."
+        }
+      ],
+      "evidenceOrAnalogy": {
+        "what": "추상적인 문법 암기 대신 '이쪽에서 이쪽으로 움직이는' 시각적 이미지 비유를 통해 get의 동작 개념을 설명함",
+        "quote": "get it done 요거 겟이 어떤 상태를 두 달하게 해서 만드는 거 이런 글자로 외우시기보다 이미지로 알고 계시면 훨씬 더 쉽습니다. get 요건 이쪽에서 이쪽으로 움직이는 요런 이미지를 가지고 있는 거죠."
+      },
+      "speechAndPacing": {
+        "what": "짧은 문장을 연속으로 나열하는 대구·반복 리듬으로 말의 속도와 전달력을 높이는 구어체 페이싱",
+        "quote": "서둘러 안 그러면 우리 늦는다. 그거 좀 받아 적어 너 안 그러면 너 까먹는다. 우산 챙겨 안 그러면 너 비에 홀딱 젖는다."
+      },
+      "endingPayoff": {
+        "what": "대화문 복습을 제안하고 시청 감사 인사, 공유 요청, 채널 클로징 멘트로 깔끔하게 마무리함",
+        "quote": "오늘 내용들 대화문을 통해서 한 번 더 확인해 보세요. >> 오늘도 저와 함께 끝까지 [음악] 영어 공부 해주셔서 감사합니다. 오늘 이 영상이 도움 될 거 같은 지인들에게 [음악] 이 영상을 공유해 주세요. 지금까지 영어 기회 되었습니다."
+      }
+    },
+    "comments": {
+      "resonated": [
+        {
+          "point": "구동사의 핵심 개념을 명쾌하게 정리해 주는 강의력",
+          "quote": "구동사 개념정리 1타 이십니다!"
+        },
+        {
+          "point": "기존에 헷갈리던 개념이 명확하게 이해되는 명쾌한 설명",
+          "quote": "헷갈렸던 부분이 이제야 이해가 가네요 감사합니다"
+        },
+        {
+          "point": "비유 그림(남겨진 사과)과 이모티콘 등 시각적 표현이 더해져 즐거운 학습 경험 제공",
+          "quote": "Leave 설명할때 나온 남겨진사과그림보고 빵터졌어요, 영키샘 설명도 너무 값지지만 이런 이모티콘이나 이미지 표현들도 너무 좋아요! 덕분에 영어공부 즐겁게 하고있습니당 감사합니다"
+        },
+        {
+          "point": "유익한 배움('꿀 배움')과 오랜만에 듣는 강사 목소리에 대한 반가움",
+          "quote": "꿀 배움이네요 ! 키위새님 감사합니다. 오랫만에 쌤 목소리 들으니 참 좋습니다 😊"
+        },
+        {
+          "point": "배운 표현을 일상 육아 상황(아이들에게 말할 내용)에 바로 적용할 수 있는 실용성",
+          "quote": "Since it's past 8, let's keep the noise down—the building notice mentioned keeping indoor noise low in the evening. 아이들에게 말할 내용 정리해봤습니다! 감사해요👍🏻"
+        },
+        {
+          "point": "배운 구동사(make it quick, keep me posted 등)를 실제 업무 맥락 예문으로 직접 작문해 보는 참여 유발",
+          "quote": "She always tends to drag out her work instead of getting it done quickly. So I told her to make it quick and keep me posted this time."
+        }
+      ],
+      "painPoints": [
+        {
+          "pain": "구동사 개념을 기존에 헷갈려 하며 명확한 이해에 어려움을 겪던 상태",
+          "quote": "헷갈렸던 부분이 이제야 이해가 가네요 감사합니다"
+        },
+        {
+          "pain": "실제 예문('so you can check it') 해석 시 접속사 'so'의 문법적 기능(이유 vs 목적/결과) 구분의 혼동",
+          "quote": "so you can check it 해석할때 여기서 so는 이유를 나타내는 접속사라고 생각하면 되나요?"
+        }
+      ],
+      "unanswered": [
+        {
+          "question": "예문 'so you can check it'을 해석할 때 'so'를 이유를 나타내는 접속사로 보아도 되는지에 대한 문법·해석 질문",
+          "quote": "so you can check it 해석할때 여기서 so는 이유를 나타내는 접속사라고 생각하면 되나요?"
+        }
+      ],
+      "rawVocabulary": [
+        {
+          "word": "구동사 개념정리 1타",
+          "quote": "구동사 개념정리 1타 이십니다!"
+        },
+        {
+          "word": "빵터졌어요 / 영키샘 / 하고있습니당",
+          "quote": "Leave 설명할때 나온 남겨진사과그림보고 빵터졌어요, 영키샘 설명도 너무 값지지만 이런 이모티콘이나 이미지 표현들도 너무 좋아요! 덕분에 영어공부 즐겁게 하고있습니당 감사합니다"
+        },
+        {
+          "word": "꿀 배움 / 키위새님 / 쌤",
+          "quote": "꿀 배움이네요 ! 키위새님 감사합니다. 오랫만에 쌤 목소리 들으니 참 좋습니다 😊"
+        }
+      ],
+      "sceneToCommentLinks": [
+        {
+          "cause": "Leave 개념 설명 시 등장한 남겨진 사과 그림과 이모티콘·이미지 표현",
+          "reaction": "웃음이 터지며 강사의 설명과 시각 자료 덕분에 영어 공부가 즐거워졌다고 반응함",
+          "quote": "Leave 설명할때 나온 남겨진사과그림보고 빵터졌어요, 영키샘 설명도 너무 값지지만 이런 이모티콘이나 이미지 표현들도 너무 좋아요! 덕분에 영어공부 즐겁게 하고있습니당 감사합니다"
+        },
+        {
+          "cause": "영상의 구동사 개념 정리 설명",
+          "reaction": "구동사 개념정리 1타라며 극찬하고 기존에 헷갈리던 부분이 이해됐다고 반응함",
+          "quote": "구동사 개념정리 1타 이십니다!"
+        },
+        {
+          "cause": "오랜만에 들려준 강사(키위새님)의 목소리와 유익한 강의 내용",
+          "reaction": "꿀 배움이라 호평하며 반가움과 감사를 전함",
+          "quote": "꿀 배움이네요 ! 키위새님 감사합니다. 오랫만에 쌤 목소리 들으니 참 좋습니다 😊"
+        },
+        {
+          "cause": "keep 표현(keep the noise down 등) 설명",
+          "reaction": "저녁 8시 이후 소음을 줄이자는 안내문 맥락을 반영해 아이들에게 말할 영어 문장을 직접 정리해 봄",
+          "quote": "Since it's past 8, let's keep the noise down—the building notice mentioned keeping indoor noise low in the evening. 아이들에게 말할 내용 정리해봤습니다! 감사해요👍🏻"
+        },
+        {
+          "cause": "leave와 keep 동사 의미 대조 설명",
+          "reaction": "문을 열어두고 가는 상황(leaves the door open)과 닫아두라고 말하는 상황(keep it closed)으로 직접 영작 연습을 함",
+          "quote": "Whenever he goes out, he leaves the door open, So I tell him to keep it closed., but it doesn't work."
+        },
+        {
+          "cause": "영상 속 'so you can check it' 표현 제시",
+          "reaction": "해당 구문의 'so'가 이유를 나타내는 접속사인지 해석 기준을 질문함",
+          "quote": "so you can check it 해석할때 여기서 so는 이유를 나타내는 접속사라고 생각하면 되나요?"
+        }
+      ]
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-07T04:31:08.795Z"
+}

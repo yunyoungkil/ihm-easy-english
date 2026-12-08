@@ -10,7 +10,7 @@ import {
   DRAWER_CATALOG_REL, DRAWER_MEDIA_REL, DRAWER_POLICY_REL,
   KNOWLEDGE_INPUT_KINDS, KNOWLEDGE_INTENT_LINE1, KNOWLEDGE_INTENT_LINE2, KNOWLEDGE_QUEUE_BATCH_SIZE, KNOWLEDGE_SOURCE_INDEX, KNOWLEDGE_STAGES,
   addCustomIntent, addPick, appendLearningNote, applyKnowledgeAnalysis, buildBlogDrawerOutcomes, buildCaptureTimestamps, buildCardComboSynergies, buildDrawerOutcomeStats, buildKnowledgeSourceIndex, buildRangeCaptureTimestamps, checkMotionRange, classifyIntentCategories, cleanupDownloadedVideo, collectUsedDrawerIds, computeDrawerDeleteLock, deleteDrawerItem,
-  detectInputKind, evaluateCumulativeCardVerdict, extractCapturePointFrames, extractHtmlTitleAndText, extractSheetDrawerRefs, filterDrawerItems, findSimilarPrincipleCard, formatSelectedCardFullInsights, grabOriginalFrameArgs, hasLoginArgs, inferTargetStages, isInsightDrawerItem, isUrl, isolateSafetyConflicts, loadDrawer, mapIntentTagsToCategories, mergeLearningNote, nextDrawerId, normalizeDrawerItem, normalizeDrawerUrl,
+  detectInputKind, evaluateCumulativeCardVerdict, extractCapturePointFrames, extractHtmlTitleAndText, extractOgImageAndTitle, extractSheetDrawerRefs, filterDrawerItems, findSimilarPrincipleCard, formatSelectedCardFullInsights, grabOriginalFrameArgs, hasLoginArgs, inferTargetStages, isInsightDrawerItem, isUrl, isolateSafetyConflicts, loadDrawer, mapIntentTagsToCategories, mergeLearningNote, nextDrawerId, normalizeDrawerItem, normalizeDrawerUrl,
   parseCaptureRangeFromText, parseSceneCsv, parseShowinfoTimes, pickQueuedBatch, picksWaitingPrompt, prepareKnowledgeAnalysisBatch, queueKnowledgeItem, removeCustomIntent, renderDrawerCatalog, renderList, renderSelectedKnowledgePrompt, renderShow, saveDrawer,
   sceneBrowseTimes, sceneFrameTime, scenesFromCutTimes, selectKnowledgeCards, setDrawerItemHidden, setItemTags, setPickPrompt, syncBlogDrawerOutcomes, syncDrawerOutcomes, toCommonRelativeMediaPath,
   validateKnowledgeAnalysis, validateKnowledgeSelection, verifyDrawerSafety, ytDlpArgs,
@@ -172,6 +172,8 @@ test('지식서랍 1-1: 수시 입력 4종(영상·이미지·웹·붙여넣기)
   assert.equal(detectInputKind({source: 'https://youtu.be/abc123'}), 'video');
   assert.equal(detectInputKind({source: 'https://example.com/a.png?w=800'}), 'image');
   assert.equal(detectInputKind({source: 'https://pbs.twimg.com/media/abc?format=jpg&name=large'}), 'image');
+  assert.equal(detectInputKind({source: 'https://pin.it/UehDXNYcq'}), 'image');
+  assert.equal(detectInputKind({source: 'https://kr.pinterest.com/pin/123456/'}), 'image');
   assert.equal(detectInputKind({source: 'https://blog.naver.com/post/1'}), 'web');
   assert.equal(detectInputKind({pastedText: '강의 핵심 요약입니다.'}), 'paste');
 
@@ -328,6 +330,51 @@ test('지식서랍 버그 회귀: 이미지 태그(기타 방지)·customIntents
     assert.equal(imgFail.imageFetchFailed, true);
     assert.ok(imgFail.categories.includes('이미지'));
     assert.ok(imgFail.categories.includes('화면 구성'));
+
+    // 7) bug-20261208-1: 핀터레스트 등 HTML 공유 링크 og:image·og:title 추출 및 분석 전 미리보기 저장
+    const ogBasic = extractOgImageAndTitle(
+      '<meta property="og:title" content="A &amp; B"><meta content="https://i.pinimg.com/736x/ab/cd/ef.jpg?w=1&amp;q=80" property="og:image">',
+      'https://kr.pinterest.com/pin/1/'
+    );
+    assert.equal(ogBasic.title, 'A & B');
+    assert.equal(ogBasic.image, 'https://i.pinimg.com/736x/ab/cd/ef.jpg?w=1&q=80');
+    const ogUnsafe = extractOgImageAndTitle('<meta property="og:image" content="http://127.0.0.1/x.jpg">');
+    assert.equal(ogUnsafe.image, '');
+
+    const pinHtmlFetch = async (u) => {
+      if (String(u).includes('i.pinimg.com')) {
+        return {
+          ok: true,
+          headers: {get: () => 'image/jpeg'},
+          arrayBuffer: async () => new Uint8Array([0xff, 0xd8, 0xff, 0xe0]).buffer,
+        };
+      }
+      return {
+        ok: true,
+        url: 'https://kr.pinterest.com/pin/999/',
+        headers: {get: () => 'text/html; charset=utf-8'},
+        text: async () => '<meta property="og:title" content="카메라 움직임 정리"><meta property="og:image" content="https://i.pinimg.com/736x/11/22/33.jpg">',
+      };
+    };
+    const pinImgItem = await queueKnowledgeItem(dir, {
+      inputKind: 'image',
+      source: 'https://pin.it/UehDXNYcq',
+      memo: '모션 참고',
+    }, {fetchImpl: pinHtmlFetch});
+    assert.equal(pinImgItem.imageFetchFailed, undefined);
+    assert.ok(pinImgItem.imagePath.endsWith('/ref.jpg'));
+    assert.equal(pinImgItem.title, '카메라 움직임 정리');
+    assert.ok(existsSync(join(dir, pinImgItem.imagePath)));
+
+    const pinVidItem = await queueKnowledgeItem(dir, {
+      inputKind: 'video',
+      source: 'https://pin.it/ISc736NQF',
+      memo: '사전 제작 흐름',
+    }, {fetchImpl: pinHtmlFetch});
+    assert.equal(pinVidItem.inputKind, 'video');
+    assert.ok(pinVidItem.imagePath.endsWith('/ref.jpg'));
+    assert.equal(pinVidItem.title, '카메라 움직임 정리');
+    assert.ok(existsSync(join(dir, pinVidItem.imagePath)));
   } finally {
     rmSync(dir, {recursive: true, force: true});
   }

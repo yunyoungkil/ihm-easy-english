@@ -1,0 +1,248 @@
+{
+  "videoId": "1sUDrLZtk94",
+  "matchedKeyword": "",
+  "sourceTag": "조사탭-쇼츠-실적우수",
+  "analysisModels": [
+    "gemini-4-hydrogen-high"
+  ],
+  "collectedVia": [
+    "인사이트 조사탭"
+  ],
+  "studioFoldsHint": 18,
+  "format": "쇼츠",
+  "title": "지나갈게요 내릴게요 영어로 #여행영어 #shorts",
+  "channelId": "UCOiY9xcXZ9Cz0hBf3PKp4wQ",
+  "channelTitle": "제니구 잉글리시",
+  "publishedAt": "2026-09-17T14:11:38Z",
+  "durationSec": 14,
+  "stats": {
+    "viewCount": 144807,
+    "likeCount": 1733,
+    "commentCount": 45
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-07T06:49:05.716Z",
+    "outlierRatio": 18,
+    "ratioDenominator": 8073.5,
+    "ratioPeerCount": 22,
+    "ratioStatus": "ok",
+    "ratioReason": null,
+    "ratioSource": "유튜브 스튜디오",
+    "computedRatio": 17.94
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 23,
+    "keptCount": 20,
+    "droppedByRule": {
+      "ownerOrLink": 1,
+      "praiseOrEmoji": 1,
+      "commercialInquiry": 0,
+      "techComplaint": 0,
+      "tooShort": 1
+    }
+  },
+  "quoteVerification": {
+    "total": 35,
+    "verified": 35,
+    "dropped": 0,
+    "passRate": 100
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "즉시 활용 가능한 상황별 구어체 제시('~ 영어로')와 제목 내 해시태그(#여행영어 #shorts) 결합",
+        "why": "혼잡한 공간이나 대중교통 등 누구나 겪지만 막상 영어로 바로 떠올리기 어려운 상황을 제시해 호기심과 실용적 학습 욕구를 동시에 자극하며, 14초 쇼츠 포맷으로 진입 장벽을 낮춘다.",
+        "quote": "지나갈게요 내릴게요 영어로 #여행영어 #shorts"
+      },
+      "descriptionPattern": {
+        "structure": "본문 텍스트 및 해시태그 없이 비워 둔 무설명(공백) 구성",
+        "tags": [],
+        "quote": ""
+      },
+      "synergy": "설명란을 비워 시청자의 주의를 분산시키지 않고 14초 쇼츠 시청 흐름에만 집중하게 만들었다. 동시에 핵심 해시태그(#여행영어, #shorts)를 제목에 직접 포함해 검색·알고리즘 분류와 클릭 유도를 제목 단에서 단독으로 처리한다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "일상 이동 상황에서 바로 쓰는 한국어 문장으로 도입해 초반 시선을 잡음",
+        "quote": "친례지만 좀 저 지나갈게요."
+      },
+      "curiosityOpenClose": {
+        "what": "한국어 상황 제시 직후 영어 표현 조각과 의문형 해석을 붙여 궁금증을 열고 바로 해소함",
+        "quote": "친례지만 좀 저 지나갈게요. me 제가 좀 지나가도 될까요?"
+      },
+      "causality": {
+        "what": "지나갈 수 있는지 양해를 구하는 발화에서 실제로 내리겠다는 다음 행동으로 상황 인과를 연결함",
+        "quote": "제가 좀 지나가도 될까요? 저 좀 내릴게요."
+      },
+      "openLoops": [
+        {
+          "what": "지나가기 표현 직후 다음 상황인 하차 문장을 던져 대응 영어 표현을 기다리게 함",
+          "quote": "저 좀 내릴게요."
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "지나가기 양해 표현에서 하차 선언 표현으로 상황과 핵심 영단어를 전환함",
+          "quote": "저 좀 내릴게요. Off 저 내려요."
+        }
+      ],
+      "viewerActions": [
+        {
+          "what": "명시적 행동 요청 대신 영어 키워드 뒤 한국어 풀이를 바로 배치해 시청자가 속으로 문장을 떠올리게 유도함",
+          "quote": "me 제가 좀 지나가도 될까요?"
+        }
+      ],
+      "evidenceOrAnalogy": {
+        "what": "별도 비유나 수치 근거 없이 실제 대중교통·인파 속 구어체 예문 자체로 활용 맥락을 제시함",
+        "quote": "친례지만 좀 저 지나갈게요."
+      },
+      "speechAndPacing": {
+        "what": "짧은 한국어 구어체 문장과 핵심 영단어를 교차 배치해 군더더기 없이 빠르게 끊어 가는 호흡",
+        "quote": "me 제가 좀 지나가도 될까요? 저 좀 내릴게요. Off 저 내려요."
+      },
+      "endingPayoff": {
+        "what": "마지막 영단어와 간결한 한국어 확정 문장으로 하차 상황 표현을 회수하며 마무리함",
+        "quote": "Off 저 내려요."
+      }
+    },
+    "comments": {
+      "resonated": [
+        {
+          "point": "실생활에서 바로 쓸 수 있는 핵심 표현(Can I get by?)을 한국어 상황과 연결해 반복 따라 쓰며 공감함",
+          "quote": "저 지나갈께요? Can I get by?"
+        },
+        {
+          "point": "발음을 한국어로 소리 나는 대로 적어 보며 표현을 친숙하게 익힘",
+          "quote": "캔아이 갯바이~ 지나갈께요"
+        },
+        {
+          "point": "지나갈 때(Can I get by?)와 내릴 때(I'm getting off.) 표현을 실전 대화 문장 세트로 결합해 연습함",
+          "quote": "Excuse me, can I get by? Excuse me, I'm getting off."
+        },
+        {
+          "point": "강사(제니쌤)의 등장과 진행 분위기에 반가움과 높은 호응을 보임",
+          "quote": "Oooo ~~~제니쌤!!! ㅎㅎㅎㅎㅎ ㅎㅎㅎㅎㅎ 😂 Long time n~~o see and enjoy your weekend!!! ya~~ I'm a fistful of dollars just I'll just pass b~y? Ok! thank you"
+        },
+        {
+          "point": "비영어권과의 차이를 언급하면서도 영어권 원어민 표현 학습의 필요성에 공감함",
+          "quote": "영어권에서나 쓰이지요.... 일반적으로 Can I go ? 해도 다 통하는듯요~동남아에서 can i get by??? 못알아 듣을겁니다~ 언어란 항상 상대에 맞게 쓰는것이 중요 하지만... 이 처럼 영어권에서 많이 쓰이는것은 꼭 알아야 할듯요~"
+        }
+      ],
+      "painPoints": [
+        {
+          "pain": "기존에 알던 구동사 뜻('그럭저럭 해내다')과 의문문('지나가도 될까요') 사이의 의미 전환이 직관적으로 연결되지 않아 혼란스러움",
+          "quote": "아 어렵네... get by 그럭저럭 해내다라는 구동사 아니였나 i can get by 근데 이걸 의문으로 만들었다고 지나가도 될까요가 된다고? situation에 따른 의미 변동인가"
+        },
+        {
+          "pain": "이미 암기하고 있던 유사 표현(coming through)과 새 표현(Can I get by?)의 뉘앙스 및 사용 상황 구분이 어렵게 느껴짐",
+          "quote": "\"Can I get by?\"와 \"coming through\" 둘다 같은 의미 인가요? 다른다면 어떤 상황에서 달리 사용되나요?"
+        },
+        {
+          "pain": "기존 학습 표현(coming through)과 느껴지는 어감 차이에 대한 막막함",
+          "quote": "coming through로 외웠는데 느낌이 많이 다를까요?"
+        },
+        {
+          "pain": "영어권과 비영어권에서 실제 의사소통 시 통용 여부가 달라 실전 적용에 고민이 있음",
+          "quote": "영어권에서나 쓰이지요.... 일반적으로 Can I go ? 해도 다 통하는듯요~동남아에서 can i get by??? 못알아 듣을겁니다~ 언어란 항상 상대에 맞게 쓰는것이 중요 하지만... 이 처럼 영어권에서 많이 쓰이는것은 꼭 알아야 할듯요~"
+        }
+      ],
+      "unanswered": [
+        {
+          "question": "\"Can I get by?\"와 \"coming through\"가 같은 의미인지, 다르다면 어떤 상황에서 각각 다르게 쓰이는지 질문",
+          "quote": "\"Can I get by?\"와 \"coming through\" 둘다 같은 의미 인가요? 다른다면 어떤 상황에서 달리 사용되나요?"
+        },
+        {
+          "question": "coming through로 외운 표현과 비교했을 때 어감/느낌 차이가 큰지 질문",
+          "quote": "coming through로 외웠는데 느낌이 많이 다를까요?"
+        },
+        {
+          "question": "대체 표현으로 \"Can I pass ?\"를 사용해도 괜찮은지 질문",
+          "quote": "Can I pass ? 는 어떤가요?"
+        },
+        {
+          "question": "대체 표현으로 \"Can I pass by?\"도 가능한지 질문",
+          "quote": "Can I pass by?"
+        },
+        {
+          "question": "get by('그럭저럭 해내다')가 의문문에서 '지나가도 될까요'로 쓰이는 것이 상황에 따른 의미 변동인지 질문",
+          "quote": "아 어렵네... get by 그럭저럭 해내다라는 구동사 아니였나 i can get by 근데 이걸 의문으로 만들었다고 지나가도 될까요가 된다고? situation에 따른 의미 변동인가"
+        }
+      ],
+      "rawVocabulary": [
+        {
+          "word": "캔아이 갯바이~",
+          "quote": "캔아이 갯바이~ 지나갈께요"
+        },
+        {
+          "word": "지나갈께요",
+          "quote": "저 지나갈께요? Can I get by?"
+        },
+        {
+          "word": "Comin' out",
+          "quote": "Comin' out comin' out!! 저 나가요"
+        },
+        {
+          "word": "Get by =come through",
+          "quote": "Get by =come through"
+        },
+        {
+          "word": "I'm getting off this planet",
+          "quote": "I'm getting off this planet"
+        },
+        {
+          "word": "제니쌤",
+          "quote": "Oooo ~~~제니쌤!!! ㅎㅎㅎㅎㅎ ㅎㅎㅎㅎㅎ 😂 Long time n~~o see and enjoy your weekend!!! ya~~ I'm a fistful of dollars just I'll just pass b~y? Ok! thank you"
+        }
+      ],
+      "sceneToCommentLinks": [
+        {
+          "cause": "영상에서 길이나 좁은 공간을 지나갈 때 쓰는 핵심 표현 'Can I get by?' 설명",
+          "reaction": "시청자들이 한국어 상황 및 소리 표기와 함께 표현을 직접 타이핑하며 복습·내재화함",
+          "quote": "캔아이 갯바이~ 지나갈께요"
+        },
+        {
+          "cause": "영상에서 대중교통 등에서 내릴 때 쓰는 'I'm getting off.'와 'Can I get by?' 표현 연계 안내",
+          "reaction": "두 문장을 함께 조합해 실전 발화문으로 연습하거나 유머러스한 응용 문장으로 변형함",
+          "quote": "Excuse me, can I get by? Excuse me, I'm getting off."
+        },
+        {
+          "cause": "영상에서 'I'm getting off.' 표현 제시",
+          "reaction": "시청자가 문장 구조를 응용해 'I'm getting off this planet'처럼 재치 있게 변형해 반응함",
+          "quote": "I'm getting off this planet"
+        },
+        {
+          "cause": "영상에서 'Can I get by?'를 지나가는 표현으로 다룸",
+          "reaction": "기존에 알던 구동사 'get by'의 의미나 대체 표현(coming through, Can I pass ?)과의 차이·활용법을 질문함",
+          "quote": "아 어렵네... get by 그럭저럭 해내다라는 구동사 아니였나 i can get by 근데 이걸 의문으로 만들었다고 지나가도 될까요가 된다고? situation에 따른 의미 변동인가"
+        },
+        {
+          "cause": "영상 속 제니쌤의 인사 및 특유의 진행",
+          "reaction": "오랜만의 업로드에 반가워하며 주말 인사와 함께 영어 문장을 섞어 유쾌하게 호응함",
+          "quote": "Oooo ~~~제니쌤!!! ㅎㅎㅎㅎㅎ ㅎㅎㅎㅎㅎ 😂 Long time n~~o see and enjoy your weekend!!! ya~~ I'm a fistful of dollars just I'll just pass b~y? Ok! thank you"
+        }
+      ]
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-07T06:49:05.716Z",
+  "studioSnapshots": {
+    "first": {
+      "date": "2026-12-08",
+      "views": 140000,
+      "viewsText": "14만회",
+      "multiplier": 18,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-실적우수"
+    },
+    "latest": {
+      "date": "2026-12-08",
+      "views": 140000,
+      "viewsText": "14만회",
+      "multiplier": 18,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-실적우수"
+    }
+  }
+}

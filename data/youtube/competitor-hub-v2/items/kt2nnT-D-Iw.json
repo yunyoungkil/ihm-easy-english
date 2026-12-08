@@ -1,0 +1,242 @@
+{
+  "videoId": "kt2nnT-D-Iw",
+  "matchedKeyword": "",
+  "sourceTag": "조사탭-롱폼-실적우수",
+  "analysisModels": [
+    "gemini-4-hydrogen-high"
+  ],
+  "collectedVia": [
+    "인사이트 조사탭"
+  ],
+  "studioFoldsHint": 2,
+  "format": "롱폼",
+  "title": "입이 트이는 영어 수업 / 기초 영어 확실히!! Bones English",
+  "channelId": "UCMEwjiagAaxOBJyyGNUGERw",
+  "channelTitle": "본즈 영어",
+  "publishedAt": "2026-09-15T23:00:06Z",
+  "durationSec": 1632,
+  "stats": {
+    "viewCount": 54293,
+    "likeCount": 1077,
+    "commentCount": 32
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-07T07:29:05.731Z",
+    "outlierRatio": 2,
+    "ratioDenominator": 28371,
+    "ratioPeerCount": 25,
+    "ratioStatus": "ok",
+    "ratioReason": null,
+    "ratioSource": "유튜브 스튜디오",
+    "computedRatio": 1.91
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 29,
+    "keptCount": 12,
+    "droppedByRule": {
+      "ownerOrLink": 0,
+      "praiseOrEmoji": 10,
+      "commercialInquiry": 0,
+      "techComplaint": 0,
+      "tooShort": 7
+    }
+  },
+  "quoteVerification": {
+    "total": 35,
+    "verified": 35,
+    "dropped": 0,
+    "passRate": 100
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "감각적 결과 약속('입이 트이는') + 타깃 및 확신 강조('기초 영어 확실히!!') + 슬래시(/) 구분 후 채널명 병기",
+        "why": "영어 말하기에 막연한 두려움을 가진 초보 학습자에게 '입이 트인다'는 직관적인 성취 이미지를 먼저 제시하고, '기초 영어 확실히!!'로 난이도 부담을 낮추면서 확실한 학습 효과를 약속해 클릭 심리를 자극한다.",
+        "quote": "입이 트이는 영어 수업 / 기초 영어 확실히!!"
+      },
+      "descriptionPattern": {
+        "structure": "브랜드 슬로건 제시('[본즈영어는]' 핵심 가치 한 줄 요약) → 학습 결핍 환기 및 시청 권유 → 기초 보강용 후속 영상 2편(500단어·일상표현 300개) 링크 배치의 간결한 채널 순환 유도 구조(해시태그 미포함)",
+        "tags": [],
+        "quote": "[본즈영어는] 영어의 뼈대를 만들어 드립니다. 영어 기초가 부족하다면 다음 영상을 꼭 시청하세요!"
+      },
+      "synergy": "제목의 '기초 영어 확실히!!'와 'Bones English' 브랜드명이 설명란의 '영어의 뼈대를 만들어 드립니다'라는 슬로건으로 자연스럽게 이어지며 핵심 콘셉트를 각인한다. 또한 기초가 부족한 시청자를 '500단어'와 '일상표현 300개' 추천 영상으로 즉시 안내해 1632초 롱폼 시청 이후 채널 내 연속 학습과 체류 시간 연장을 유도한다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "인사 직후 '쉽고 재밌게 영어 문장 만드는 방법'이라는 명확한 학습 가치와 오늘의 주제를 제시해 시청자의 주의를 초반에 붙잡는다.",
+        "quote": "네, 여러분 안녕하세요. 자, 오늘도 아주 쉽고 재밌게 영어 문장 만드는 방법 배워 보도록 하겠습니다."
+      },
+      "curiosityOpenClose": {
+        "what": "화면에 색깔을 구분해 둔 이유를 짚으며 호기심을 연 뒤, 한국어와 달리 영어 부가의문문은 문장 구조에 따라 달라진다는 문제의식을 제시하고 be동사·일반(do)동사·조동사 3가지 구분법으로 즉시 해소한다.",
+        "quote": "제가 색깔을 다 나눠 놨죠. 이유가 있습니다. 이게 한국어에서는 다 무슨 문장이든간에 그녀는 커피를 마시지 않아 다 똑같이 그렇지라는 말로 붙이면 되는데 영어는 이렇게 간단하지가 않아요."
+      },
+      "causality": {
+        "what": "일반동사를 '두(do) 동사'로 명명한 이유를 부정문·의문문 형성 시 do를 사용한다는 문법적 원인과 인과적으로 연결해 설명한다.",
+        "quote": "일반 동사는요. 부정문 의문문 만들 때 둘을 사용해요. 그래서 두동사라고 하는 겁니다."
+      },
+      "openLoops": [
+        {
+          "what": "예문들의 공통점을 먼저 던져 '그렇지?' 표현의 정체에 대한 궁금증을 만든다.",
+          "quote": "어, 공통점이 있습니다. 다 마지막에 그렇지 그렇지 이렇게 물어보는 거예요."
+        },
+        {
+          "what": "핵심 규칙만 먼저 짚고 세부 설명은 뒤따르는 예문 풀이에서 풀겠다며 시청 지속을 유도한다.",
+          "quote": "그러면 어 영어 문장 만들면서 나머지는 설명해 드리도록 할게요."
+        },
+        {
+          "what": "be동사 파트를 마친 뒤 일반동사 파트로의 전환을 예고해 다음 단계로 시선을 이끈다.",
+          "quote": "근데 이제부터는 우리가 이제 일반 동사분으로 넘어갈 거예요."
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "강의 도중 얼굴에 떨어진 머리카락을 언급하며 웃음과 함께 가벼운 사담으로 긴장을 환기한다.",
+          "quote": "어, 얼굴에 [웃음] 머리카락이 이렇게 떨어져 갖고 묻었나 봐요. 간지럽네요."
+        },
+        {
+          "what": "최소한의 현재시제 예문만 준비했으나 시청자 수준을 치켜세우며 과거시제 응용까지 즉석에서 확장해 난이도를 변주한다.",
+          "quote": "강의를 하다 보니까 여러분이라면 조금 더 나가는 것도 할 수 있을 거예요. 만약에 만약에 여기가 과거라고 생각해 볼게요."
+        },
+        {
+          "what": "개별 개념 설명을 마치고 10개 예문 전체를 빠르게 점검하는 총복습 파트로 템포를 전환한다.",
+          "quote": "자, 그러면 오늘 배운 거 다시 한번 복습하고 강의 마치도록 할게요."
+        }
+      ],
+      "viewerActions": [
+        {
+          "what": "긍정·부정 반전 원칙 하나만 기억하며 강의를 따라오도록 인지적 참여를 유도한다.",
+          "quote": "요것만 기억하시면서 따라오시면 돼요."
+        },
+        {
+          "what": "부가의문문을 말할 때 끝을 올려 발음하도록 구체적인 구강·억양 연습 행동을 안내한다.",
+          "quote": "의문문이기 때문에 읽으실 때 이렇게 끝을 좀 올려 주시는게 예, 말씀하실 때 he isn't at home. 그는 집에 없어. EAS 이렇게 하시면 됩니다."
+        },
+        {
+          "what": "첫 화면 예문을 비워 두고 영상을 멈춘 채 색깔별로 직접 영작해 보도록 능동적 실습을 지시한다.",
+          "quote": "멈추시고 영상 멈추시고 한번 찬히 색깔별로 만들어 보세요."
+        },
+        {
+          "what": "혼자 반복 복습하고 필요 시 강의를 재시청하며 내재화할 것을 권유한다.",
+          "quote": "안 되면 또 다시 한번 강의 들어 보시고 꼭 본인 걸로 만들어 가시길 바라면서요."
+        }
+      ],
+      "evidenceOrAnalogy": {
+        "what": "일반동사 긍정문에서 do가 생략된 이유를 옛 문법의 'You do like coffee'와 부정문 'You do not like coffee'에 남아 있는 흔적이라는 언어적 증거로 설명한다.",
+        "quote": "원래 옛날 문법에서는요.요 앞에 둘을 넣어서 얘기해요. You do like coffee. You do like coffee. 이렇게 얘기했었어요. 그리고 부정우 만들 때는 여기 나쁘셨어. You do not like coffee. 그래서 얘는 지금 살아 있죠."
+      },
+      "speechAndPacing": {
+        "what": "'어렵지 않죠?', '그렇지?' 같은 구어체 추임새와 영어·한국어 예문 교차 낭독을 반복해 친근하고 리드미컬한 강의 호흡을 유지한다.",
+        "quote": "어렵지 않죠? You are tired. 너 피곤해. Aren't you? 그렇지? 이렇게 확인하는 의미만. 요렇게 만들시면 됩니다."
+      },
+      "endingPayoff": {
+        "what": "도입부에 제시했던 색깔별 첫 화면을 다시 불러와 판서를 지운 채 시청자가 스스로 빈칸을 채워 보게 하며 초반 문제 제기를 완결한다.",
+        "quote": "자, 오늘 다 배워 봤어요. 예, 첫 화면인데 요거 제가 지어 드릴게요. 멈추시고 영상 멈추시고 한번 찬히 색깔별로 만들어 보세요. 이게 의외로 저랑 할 땐 되는데 혼자 하려 그러면 잘 안 되거든요."
+      }
+    },
+    "comments": {
+      "resonated": [
+        {
+          "point": "부가의문문이 한국어 화법과 일맥상통한다는 직관적 공감 (최다 좋아요 7개)",
+          "quote": "우리말과 같네요. ~~하니, 안그러니?"
+        },
+        {
+          "point": "be동사·일반동사·조동사별 색깔 구분 설명으로 혼란이 한 번에 해소됨",
+          "quote": "본즈쌤, be동사·일반동사·조동사별로 부가의문문을 색깔 구분까지 해주셔서 헷갈렸던 부분이 한 번에 정리됐어요!"
+        },
+        {
+          "point": "영상 속 전체 예문을 댓글창에 직접 타이핑하며 따라 쓰는 능동적 복습 참여",
+          "quote": "You are tired, aren't you? It is cold today, isn't it? She isn't angry, is she? He isn't at home,is he? You like coffee, don't you? He lives here doesn't he? Sh"
+        },
+        {
+          "point": "배운 문장을 일상 루틴(점심시간·퇴근길)에 맞춰 소리 내어 연습하려는 실행 다짐",
+          "quote": "점심시간에 be동사 문장부터 소리 내어 읽고, 퇴근길에 일반동사 문장까지 따라 해 볼게요. 같이 공부하는 분들도 오늘 정리한 규칙 꼭 실전에서 써보아요!"
+        },
+        {
+          "point": "유익한 강의 구성에 대한 전반적 만족과 감사 표현",
+          "quote": "Thank you for the wonderful video. Have a nice day!🙇‍♀"
+        }
+      ],
+      "painPoints": [
+        {
+          "pain": "시청 전 be동사·일반동사·조동사에 따라 달라지는 부가의문문 형태 구분에 혼란을 겪음",
+          "quote": "본즈쌤, be동사·일반동사·조동사별로 부가의문문을 색깔 구분까지 해주셔서 헷갈렸던 부분이 한 번에 정리됐어요!"
+        },
+        {
+          "pain": "부가의문문 앞절을 평서문이 아닌 의문문 어순(Are you tired)으로 잘못 결합하는 실수 발생",
+          "quote": "Are you tired, aren't you?"
+        }
+      ],
+      "unanswered": [],
+      "rawVocabulary": [
+        {
+          "word": "~~하니, 안그러니?",
+          "quote": "우리말과 같네요. ~~하니, 안그러니?"
+        },
+        {
+          "word": "한 번에 정리됐어요",
+          "quote": "본즈쌤, be동사·일반동사·조동사별로 부가의문문을 색깔 구분까지 해주셔서 헷갈렸던 부분이 한 번에 정리됐어요!"
+        },
+        {
+          "word": "색깔 구분",
+          "quote": "본즈쌤, be동사·일반동사·조동사별로 부가의문문을 색깔 구분까지 해주셔서 헷갈렸던 부분이 한 번에 정리됐어요!"
+        },
+        {
+          "word": "점심시간에 / 퇴근길에",
+          "quote": "점심시간에 be동사 문장부터 소리 내어 읽고, 퇴근길에 일반동사 문장까지 따라 해 볼게요."
+        },
+        {
+          "word": "너는피곤해,그렇지?",
+          "quote": "You are tired, aren't you? 너는피곤해,그렇지?"
+        },
+        {
+          "word": "감사합니다 ~~♡.♡",
+          "quote": "감사합니다 ~~♡.♡"
+        }
+      ],
+      "sceneToCommentLinks": [
+        {
+          "cause": "be동사·일반동사·조동사별 부가의문문을 색깔로 구분하여 설명한 장면",
+          "reaction": "헷갈리던 규칙이 한 번에 정리되었다며 핵심 3단계 요약 정리와 실전 연습 다짐으로 반응함",
+          "quote": "본즈쌤, be동사·일반동사·조동사별로 부가의문문을 색깔 구분까지 해주셔서 헷갈렸던 부분이 한 번에 정리됐어요!"
+        },
+        {
+          "cause": "1.be동사 긍정/부정, 3.do동사 긍정/부정, 5.조동사 긍정/부정 등 6가지 유형 분류 및 연속 예문 제시",
+          "reaction": "시청자가 6가지 분류 번호와 함께 예문 전체를 순서대로 받아 적으며 구조적으로 복습함",
+          "quote": "부가 의문문 1.be 동사 긍정문 2.be 동사 부정문 3.do 동사 긍정문 4.do 동사 부정문 5.조동사 긍정문 6.조동사 부정문 You are tired, aren't you? 너는피곤해,그렇지? It is cold today, Isn't it? She isn't angry, is"
+        },
+        {
+          "cause": "동일 문장 내 주어 대명사↔명사(He→Tom) 및 부정 축약형(will not→won't) 변형 예문 연습",
+          "reaction": "변형된 쌍의 문장을 모두 이어 적으며 축약형과 3인칭 단수 주어 변화를 익힘",
+          "quote": "He lives here doesn't he? Tom lives here doesn't he? You don't know him do you? She doesn't drink coffee does she? You can swim can't you? You will not go will"
+        },
+        {
+          "cause": "부가의문문의 '긍정/부정 확인' 의미 및 뉘앙스 설명",
+          "reaction": "우리말의 반문·확인 어투와 똑같다는 점을 포착해 높은 공감(7좋)을 얻음",
+          "quote": "우리말과 같네요. ~~하니, 안그러니?"
+        }
+      ]
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-07T07:29:05.731Z",
+  "studioSnapshots": {
+    "first": {
+      "date": "2026-12-08",
+      "views": 54000,
+      "viewsText": "5.4만회",
+      "multiplier": 2,
+      "capped": false,
+      "sourceTag": "조사탭-롱폼-실적우수"
+    },
+    "latest": {
+      "date": "2026-12-08",
+      "views": 54000,
+      "viewsText": "5.4만회",
+      "multiplier": 2,
+      "capped": false,
+      "sourceTag": "조사탭-롱폼-실적우수"
+    }
+  }
+}

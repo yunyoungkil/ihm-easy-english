@@ -12,12 +12,52 @@
       "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
     },
     {
+      "videoId": "qog146KaPeI",
+      "multiplier": 8,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-최근",
+      "query": "",
+      "addedAt": "2026-12-06T03:15:47.260Z",
+      "attempts": 0,
+      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+    },
+    {
+      "videoId": "UVWcNUd8lpE",
+      "multiplier": 8,
+      "capped": false,
+      "sourceTag": "조사탭-롱폼-최근",
+      "query": "",
+      "addedAt": "2026-12-06T03:16:10.177Z",
+      "attempts": 0,
+      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+    },
+    {
       "videoId": "66-gkU_gvq4",
       "multiplier": 2,
       "capped": false,
       "sourceTag": "조사탭-롱폼-최근",
       "query": "",
       "addedAt": "2026-12-06T03:16:10.177Z",
+      "attempts": 0,
+      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+    },
+    {
+      "videoId": "2kizEI0tW0E",
+      "multiplier": 8,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-키워드",
+      "query": "영어 발음",
+      "addedAt": "2026-12-07T03:11:56.077Z",
+      "attempts": 0,
+      "lastReason": ""
+    },
+    {
+      "videoId": "BUR2LfYSuDc",
+      "multiplier": 7,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-최근",
+      "query": "",
+      "addedAt": "2026-12-06T03:15:47.260Z",
       "attempts": 0,
       "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
     },
@@ -32,24 +72,24 @@
       "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
     },
     {
-      "videoId": "HupkWAQbLSU",
-      "multiplier": 35,
+      "videoId": "Fx0-692r-3s",
+      "multiplier": 7,
+      "capped": false,
+      "sourceTag": "조사탭-롱폼-최근",
+      "query": "",
+      "addedAt": "2026-12-06T03:16:10.177Z",
+      "attempts": 0,
+      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
+    },
+    {
+      "videoId": "pjkfIN9NcZ0",
+      "multiplier": 7,
       "capped": false,
       "sourceTag": "조사탭-쇼츠-키워드",
       "query": "영어 발음",
-      "addedAt": "2026-12-07T03:11:56.058Z",
+      "addedAt": "2026-12-07T03:11:56.077Z",
       "attempts": 0,
       "lastReason": ""
-    },
-    {
-      "videoId": "xLp3relYxgg",
-      "multiplier": 29,
-      "capped": false,
-      "sourceTag": "조사탭-쇼츠-실적우수",
-      "query": "",
-      "addedAt": "2026-12-05T12:30:39.012Z",
-      "attempts": 1,
-      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
     },
     {
       "videoId": "GrfbopSRlfM",

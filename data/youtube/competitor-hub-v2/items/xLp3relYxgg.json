@@ -1,0 +1,171 @@
+{
+  "videoId": "xLp3relYxgg",
+  "matchedKeyword": "",
+  "sourceTag": "조사탭-쇼츠-실적우수",
+  "analysisModels": [
+    "gemini-4-hydrogen-high"
+  ],
+  "collectedVia": [
+    "인사이트 조사탭"
+  ],
+  "studioFoldsHint": 29,
+  "format": "쇼츠",
+  "title": "him = a 지니어스",
+  "channelId": "UCuZgkbuINUmQzfUrgzRhRBw",
+  "channelTitle": "쉴라의 영어다이아그램",
+  "publishedAt": "2026-10-27T06:00:13Z",
+  "durationSec": 46,
+  "stats": {
+    "viewCount": 35110,
+    "likeCount": 241,
+    "commentCount": 9
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-08T03:47:40.300Z",
+    "outlierRatio": 29,
+    "ratioDenominator": 2214,
+    "ratioPeerCount": 19,
+    "ratioStatus": "ok",
+    "ratioReason": null,
+    "ratioSource": "유튜브 스튜디오",
+    "computedRatio": 15.86
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 0,
+    "keptCount": 0,
+    "droppedByRule": {
+      "ownerOrLink": 0,
+      "praiseOrEmoji": 0,
+      "commercialInquiry": 0,
+      "techComplaint": 0,
+      "tooShort": 0
+    }
+  },
+  "quoteVerification": {
+    "total": 16,
+    "verified": 16,
+    "dropped": 0,
+    "passRate": 100
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "등호(=) 도식화와 한영 혼용 표기('a 지니어스')를 활용한 5형식 관계 압축 및 호기심 유발",
+        "why": "‘목적격보어’ 같은 딱딱한 문법 용어를 빼고 ‘him = a 지니어스’라는 짧은 등식만 제시해 학습 진입 장벽을 낮추며, 왜 두 표현이 같다고 놓았는지 46초 쇼츠 안에서 바로 확인하고 싶게 만든다.",
+        "quote": "him = a 지니어스"
+      },
+      "descriptionPattern": {
+        "structure": "공감형 문제 제기 → 핵심 기준 전환 → 2형식·5형식 대조 예문(체크리스트) → 단일 판별 질문 요약 → 저장 유도 CTA → 주제·검색 키워드 해시태그",
+        "tags": [
+          "#영어공부",
+          "#기초영문법",
+          "#문장구조",
+          "#보어",
+          "#주격보어",
+          "#목적격보어",
+          "#2형식",
+          "#5형식"
+        ],
+        "quote": "✔️ 5형식 → 목적어를 보충 We call him a genius. 그를 누구라고 부르는지 설명하는 말!"
+      },
+      "synergy": "제목의 ‘him = a 지니어스’가 만든 등식 호기심을 설명란의 ‘We call him a genius.’ 예문과 2·5형식 대조 구조가 즉시 문법 개념으로 연결해 준다. 가벼운 한영 혼용 제목으로 클릭 장벽을 낮추고, 핵심 질문과 저장 CTA를 담은 설명란으로 복습 가치까지 확보해 높은 반응(29배)을 뒷받침하는 구조다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "이론 설명 없이 바로 한국어 예문을 영작하게 질문하며 시청자의 참여를 끌어당기는 즉각적 퀴즈 훅",
+        "quote": "나 그 사람한테 책한 건 줬어. 뭐라 그래요? 시작."
+      },
+      "curiosityOpenClose": {
+        "what": "두 문장이 똑같이 '명사 동사 명사 명사' 구조라는 의문을 제기한 뒤, 두 명사가 같은지 비교하는 판별법으로 4형식과 5형식의 차이를 해소함",
+        "quote": "얘하고 얘하고 같아. 안 같아? 안 같아. 그럼 얘는 뭐라는 거야? 이거 목적어. 그죠? 얘하고 얘는 같아 안 같아? >> 그죠? 그는 천재 맞아요. 어. 그럼 얘는 뭐라 그래? 이거를 >> 보어."
+      },
+      "causality": {
+        "what": "뒤의 두 명사가 서로 같은지 여부('같아 안 같아')를 원인으로 삼아 '그럼/그러면'으로 목적어·보어 및 4형식·5형식 결론을 논리적으로 도출함",
+        "quote": "안 같아. 그럼 얘는 뭐라는 거야? 이거 목적어. 그죠? 얘하고 얘는 같아 안 같아? >> 그죠? 그는 천재 맞아요. 어. 그럼 얘는 뭐라 그래? 이거를 >> 보어. 이건 몇 형식이야? 그러면 이건 4형식."
+      },
+      "openLoops": [
+        {
+          "what": "예문 전체를 한 번에 주지 않고 문장 성분을 끊어 질문해 다음 답을 기다리게 만드는 미니 루프",
+          "quote": "책한 건 줬어. 뭐라 그래요?"
+        },
+        {
+          "what": "두 예문을 모두 '명사 동사 명사 명사'로 나열해 겉보기에 똑같은 구조가 어떻게 나뉘는지 궁금증을 남김",
+          "quote": "자, 얘 뭐예요, 우리? 명사 동사 명사 명사. 얘 뭐예요? 명사 동사 명사 명사."
+        },
+        {
+          "what": "목적어와 보어를 구분한 직후 각각 몇 형식인지 연속으로 질문을 던져 최종 정리를 기대하게 함",
+          "quote": "이건 몇 형식이야?"
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "영작 퀴즈 및 칭찬 구간에서 '봐 볼게요'를 기점으로 문장 구조 분석 모드로 전환함",
+          "quote": "잘하셨어요. 봐 볼게요."
+        },
+        {
+          "what": "품사 나열('명사 동사 명사 명사')에서 '같아. 안 같아?'라는 직관적 의미 비교로 설명 방식을 변주함",
+          "quote": "얘하고 얘하고 같아. 안 같아?"
+        },
+        {
+          "what": "강사 독백식 진행에서 응답('>>')을 받아 이어가는 문답형 리듬으로 변주함",
+          "quote": "얘하고 얘는 같아 안 같아? >> 그죠? 그는 천재 맞아요."
+        }
+      ],
+      "viewerActions": [
+        {
+          "what": "'뭐라 그래요? 시작.'으로 시청자가 직접 입으로 영작을 내뱉도록 즉각 행동을 유도함",
+          "quote": "나 그 사람한테 책한 건 줬어. 뭐라 그래요? 시작."
+        },
+        {
+          "what": "마지막에 '아시겠어요 여러분?'으로 시청자에게 이해 여부를 되물으며 능동적 호응을 유도함",
+          "quote": "아시겠어요 여러분?"
+        }
+      ],
+      "evidenceOrAnalogy": {
+        "what": "추상적인 문법 용어 대신 '그≠책'과 '그=천재'라는 직관적인 두 예문을 직접 비교하는 실증적 근거로 4형식·5형식 차이를 증명함",
+        "quote": "I gave him. 책한 건 줬어. 뭐라 그래요? A book. 그렇죠? 우리는 불러요. 불러요. call 불러요. 그를 him 천재라고. A genus."
+      },
+      "speechAndPacing": {
+        "what": "짧은 호흡의 단문과 반복('불러요. 불러요.'), 추임새('그렇죠?', '그죠?'), 빠른 문답 교차로 몰입감 있는 강의 리듬을 유지함",
+        "quote": "우리는 불러요. 불러요. call 불러요. 그를 him 천재라고. A genus. 그렇죠?"
+      },
+      "endingPayoff": {
+        "what": "앞선 두 예문과 목적어·보어 판별 결과를 각각 4형식과 5형식으로 최종 명명해 핵심 개념을 회수하고 확인 질문으로 마무리함",
+        "quote": "이건 몇 형식이야? 그러면 이건 4형식. 이건 몇 형식이야? >> 5형식. 아시겠어요 여러분?"
+      }
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": [],
+      "sceneToCommentLinks": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-07T05:29:05.695Z",
+  "studioSnapshots": {
+    "first": {
+      "date": "2026-12-08",
+      "views": 35000,
+      "viewsText": "3.5만회",
+      "multiplier": 29,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-실적우수"
+    },
+    "latest": {
+      "date": "2026-12-08",
+      "views": 35000,
+      "viewsText": "3.5만회",
+      "multiplier": 29,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-실적우수"
+    }
+  },
+  "sourcesMerged": [
+    "조사탭-쇼츠-실적우수"
+  ],
+  "lastMergedAt": "2026-12-08T03:47:40.300Z"
+}

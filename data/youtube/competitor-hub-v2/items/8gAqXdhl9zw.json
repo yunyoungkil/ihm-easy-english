@@ -1,0 +1,166 @@
+{
+  "videoId": "8gAqXdhl9zw",
+  "matchedKeyword": "",
+  "sourceTag": "조사탭-쇼츠-실적우수",
+  "analysisModels": [
+    "gemini-4-hydrogen-high"
+  ],
+  "collectedVia": [
+    "인사이트 조사탭"
+  ],
+  "studioFoldsHint": 17,
+  "format": "쇼츠",
+  "title": "'Toss salad' 무슨 뜻일까? #shorts",
+  "channelId": "UCQu6uQEnCNKD8BeYmgoLEeA",
+  "channelTitle": " 부산영어방송 Busan English Broadcasting",
+  "publishedAt": "2026-10-02T03:00:04Z",
+  "durationSec": 12,
+  "stats": {
+    "viewCount": 39567,
+    "likeCount": 292,
+    "commentCount": 1
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-07T07:09:05.729Z",
+    "outlierRatio": 17,
+    "ratioDenominator": null,
+    "ratioPeerCount": 0,
+    "ratioStatus": "ok",
+    "ratioReason": "같은 형식 비교 영상이 0편뿐이라(최소 5편) 표본 부족으로 판정 보류",
+    "ratioSource": "유튜브 스튜디오",
+    "computedRatio": null
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 1,
+    "keptCount": 1,
+    "droppedByRule": {
+      "ownerOrLink": 0,
+      "praiseOrEmoji": 0,
+      "commercialInquiry": 0,
+      "techComplaint": 0,
+      "tooShort": 0
+    }
+  },
+  "quoteVerification": {
+    "total": 13,
+    "verified": 13,
+    "dropped": 0,
+    "passRate": 100
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "작은따옴표로 낯선/오해하기 쉬운 영어 표현('Toss salad')을 강조한 뒤 질문형('무슨 뜻일까?')으로 의미 공백을 제시하고, '#shorts'로 짧은 소비 시간을 명시한 호기심 유발형 퀴즈 훅",
+        "why": "쉬운 일상 단어(toss, salad) 조합이라 직역하기 쉽지만, 작은따옴표와 질문이 '생각과 다른 숨은 뜻이 있다'는 정보 공백(Information Gap)을 만들어 정답 확인 욕구를 자극하며 쇼츠 포맷 표기가 시청 부담을 낮춰 즉각적인 클릭을 유도한다.",
+        "quote": "'Toss salad' 무슨 뜻일까? #shorts"
+      },
+      "descriptionPattern": {
+        "structure": "본문 설명이나 외부 링크 없이 16개 해시태그만 배치한 순수 태그형 구성으로, 전반부 8개는 영어 학습·표현·원어민 회화 키워드, 후반부 8개는 라디오·팟캐스트·클립 포맷 키워드(국문 5개+영문 3개)로 이원화해 주제와 포맷을 동시에 색인한다.",
+        "tags": [
+          "#영어",
+          "#영어공부",
+          "#영어단어",
+          "#영어표현",
+          "#영어회화",
+          "#유용한영어표현",
+          "#원어민영어",
+          "#원어민회화",
+          "#라디오",
+          "#영어라디오",
+          "#팟캐스트",
+          "#영어팟캐스트",
+          "#팟캐스트클립",
+          "#radio",
+          "#podcast",
+          "#podcastclips"
+        ],
+        "quote": "#영어 #영어공부 #영어단어 #영어표현 #영어회화 #유용한영어표현 #원어민영어 #원어민회화 #라디오 #영어라디오 #팟캐스트 #영어팟캐스트 #팟캐스트클립 #radio #podcast #podcastclips"
+      },
+      "synergy": "제목이 표현의 정답을 가린 채 질문만으로 호기심을 촉발하는 동안, 설명란 역시 뜻풀이를 스포일러하지 않고 해시태그만으로 '#원어민회화'와 '#팟캐스트클립' 맥락을 보강해 실제 원어민 콘텐츠라는 신뢰감을 더한다. 결과적으로 설명란에서 정답을 미리 확인할 수 없어 시청자가 12초 쇼츠 본편으로 자연스럽게 유입·완주하게 만들고, 알고리즘에는 영어 학습자와 팟캐스트 클립 선호 시청자 타깃 신호를 정확히 전달한다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "시청자가 가질 만한 의문('샐러드를 왜 던져')을 첫 문장으로 바로 짚어 주의를 끄는 초반 훅",
+        "quote": "터 sal 샐드를 왜 던져라고 생각할 수 있는데요."
+      },
+      "curiosityOpenClose": {
+        "what": "'왜 던져'라는 의문으로 호기심을 연 뒤, 큰 샐러드 볼에서 나무 숟가락 두 개로 비비는 장면을 통해 표현의 의미를 풀어주며 해소함",
+        "quote": "터 sal 샐드를 왜 던져라고 생각할 수 있는데요. 엄청 그 큰 샐드 볼 있잖아요. 큰 그 나무 숟가락 두 개로 비비잖아요. 이렇게 calling it. 이게 salad이라고"
+      },
+      "causality": {
+        "what": "큰 샐러드 볼에서 나무 숟가락 두 개로 비비는 구체적 행동을 제시해 해당 영어 표현이 쓰이는 상황적 이유를 연결함",
+        "quote": "엄청 그 큰 샐드 볼 있잖아요. 큰 그 나무 숟가락 두 개로 비비잖아요."
+      },
+      "openLoops": [
+        {
+          "what": "직역했을 때 생기는 의문을 먼저 던져 뒤이어 나올 설명을 기다리게 만드는 오픈 루프",
+          "quote": "터 sal 샐드를 왜 던져라고 생각할 수 있는데요."
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "한국어 구어체 설명 흐름에서 영어 구문('calling it', 'salad')을 섞어 말투와 청각적 리듬에 변화를 줌",
+          "quote": "이렇게 calling it. 이게 salad이라고"
+        }
+      ],
+      "viewerActions": [
+        {
+          "what": "'~있잖아요', '~비비잖아요' 같은 공감형 어미를 사용해 시청자가 해당 장면을 머릿속으로 떠올리고 동의하도록 유도함",
+          "quote": "엄청 그 큰 샐드 볼 있잖아요. 큰 그 나무 숟가락 두 개로 비비잖아요."
+        }
+      ],
+      "evidenceOrAnalogy": {
+        "what": "추상적인 어휘 설명 대신 큰 샐러드 볼과 나무 숟가락 두 개로 비비는 구체적인 일상 장면을 예시로 들어 직관적 이해를 도움",
+        "quote": "엄청 그 큰 샐드 볼 있잖아요. 큰 그 나무 숟가락 두 개로 비비잖아요."
+      },
+      "speechAndPacing": {
+        "what": "짧은 문장 단위와 '엄청 그', '큰 그' 같은 구어적 추임새, '~잖아요'의 반복으로 친근하고 템포감 있는 말투를 유지함",
+        "quote": "엄청 그 큰 샐드 볼 있잖아요. 큰 그 나무 숟가락 두 개로 비비잖아요. 이렇게 calling it."
+      },
+      "endingPayoff": {
+        "what": "앞선 동작 묘사를 'calling it'과 'salad'로 이어 마무리하며 설명 대상인 핵심 표현을 회수함",
+        "quote": "이렇게 calling it. 이게 salad이라고"
+      }
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": [
+        {
+          "word": "tossing one's salad",
+          "quote": "But \"tossing one's salad\" means something completely different!"
+        }
+      ],
+      "sceneToCommentLinks": [
+        {
+          "cause": "영상에서 'tossing one's salad' 표현을 다룬 장면·설명",
+          "reaction": "해당 표현이 완전히 다른 의미로 쓰인다는 점을 짚어 지적함",
+          "quote": "But \"tossing one's salad\" means something completely different!"
+        }
+      ]
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-07T07:09:05.729Z",
+  "studioSnapshots": {
+    "first": {
+      "date": "2026-12-08",
+      "views": 39000,
+      "viewsText": "3.9만회",
+      "multiplier": 17,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-실적우수"
+    },
+    "latest": {
+      "date": "2026-12-08",
+      "views": 39000,
+      "viewsText": "3.9만회",
+      "multiplier": 17,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-실적우수"
+    }
+  }
+}

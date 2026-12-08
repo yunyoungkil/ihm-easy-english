@@ -3916,7 +3916,7 @@ function bindDesignDrawerEvents() {
       if (gDrawerInputKindManual || gDrawerInputKind === 'paste' || (gDrawerInputKind === 'image' && gDrawerImageDataUrl)) return;
       const v = drawerSourceEl.value.trim();
       if (/^https?:\\/\\//i.test(v)) {
-        if (/(?:\\.(png|jpe?g|webp|gif|avif|svg)(?:[?#].*)?$|[?&]format=(?:png|jpe?g|webp|gif|avif)(?:&|$))/i.test(v)) gDrawerInputKind = 'image';
+        if (/(?:\\.(png|jpe?g|webp|gif|avif|svg)(?:[?#].*)?$|[?&]format=(?:png|jpe?g|webp|gif|avif)(?:&|$)|^https?:\\/\\/(?:pin\\.it\\/|(?:[a-z0-9-]+\\.)?pinterest\\.[a-z.]+\\/pin\\/))/i.test(v)) gDrawerInputKind = 'image';
         else if (/(?:youtube\\.com\\/|youtu\\.be\\/|vimeo\\.com\\/|tiktok\\.com\\/|shorts\\/)/i.test(v)) gDrawerInputKind = 'video';
         else gDrawerInputKind = 'web';
         document.querySelectorAll('.btn-drawer-kind').forEach((b) => {

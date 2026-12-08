@@ -503,6 +503,8 @@ export function applyKnowledgeAnalysis(projectDir, itemId, rawAnalysis, {now = n
   return {action: 'created', target: readyItem};
 }
 const IMAGE_EXT_RE = /(?:\.(png|jpe?g|webp|gif|avif|svg)(?:[?#].*)?$|[?&]format=(?:png|jpe?g|webp|gif|avif)(?:&|$))/i;
+const IMAGE_SHARE_HOST_RE = /^https?:\/\/(?:pin\.it\/|(?:[a-z0-9-]+\.)?pinterest\.[a-z.]+\/pin\/)/i;
+const SHARE_FETCH_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const VIDEO_HOST_RE = /(?:youtube\.com\/|youtu\.be\/|vimeo\.com\/|tiktok\.com\/|shorts\/)/i;
 const INTENT_TAG_CAT_MAP = Object.freeze({
   '강의·노하우': ['강의·노하우'],
@@ -525,7 +527,7 @@ export function detectInputKind({source = '', pastedText = '', inputKind = ''} =
   const src = String(source || '').trim();
   const paste = String(pastedText || '').trim();
   if (!src && paste) return 'paste';
-  if (/^data:image\//i.test(src) || IMAGE_EXT_RE.test(src)) return 'image';
+  if (/^data:image\//i.test(src) || IMAGE_EXT_RE.test(src) || IMAGE_SHARE_HOST_RE.test(src)) return 'image';
   if (VIDEO_HOST_RE.test(src) || VIDEO_EXT_RE.test(src)) return 'video';
   if (/^https?:\/\//i.test(src)) return 'web';
   if (paste) return 'paste';
@@ -620,6 +622,58 @@ export function extractHtmlTitleAndText(html = '') {
     body = stripTags(raw).slice(0, WEB_EXCERPT_MAX_CHARS);
   }
   return {title, text: body};
+}
+
+const PRIVATE_OR_LOOPBACK_HOST_RE = /^(?:localhost|127\.\d+\.\d+\.\d+|0\.0\.0\.0|::1|\[::1\]|169\.254\.\d+\.\d+|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(?:1[6-9]|2\d|3[01])\.\d+\.\d+)$/i;
+
+function isSafePublicHttpUrl(rawUrl = '') {
+  try {
+    const u = new URL(String(rawUrl || '').trim());
+    if (u.protocol !== 'http:' && u.protocol !== 'https:') return false;
+    return !PRIVATE_OR_LOOPBACK_HOST_RE.test(u.hostname);
+  } catch {
+    return false;
+  }
+}
+
+/** HTML 메타 태그(og:image·twitter:image·og:title)에서 대표 이미지 주소와 제목을 뽑는다. */
+export function extractOgImageAndTitle(html = '', baseUrl = '') {
+  const raw = String(html || '');
+  const pickMeta = (name) => {
+    const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const r1 = new RegExp(`(?:property|name)=["']${escaped}["'][^>]*content=["']([^"']+)["']`, 'i');
+    const r2 = new RegExp(`content=["']([^"']+)["'][^>]*(?:property|name)=["']${escaped}["']`, 'i');
+    return raw.match(r1)?.[1] || raw.match(r2)?.[1] || '';
+  };
+  const rawCandidate = pickMeta('og:image')
+    || pickMeta('twitter:image:src')
+    || pickMeta('twitter:image')
+    || raw.match(/https:\/\/i\.pinimg\.com\/(?:originals|1200x|736x)\/[^\s"'<>]+/i)?.[0]
+    || '';
+  let image = '';
+  if (rawCandidate) {
+    const decoded = decodeHtmlEntities(rawCandidate).trim();
+    try {
+      const resolved = baseUrl ? new URL(decoded, baseUrl).href : new URL(decoded).href;
+      if (isSafePublicHttpUrl(resolved)) image = resolved;
+    } catch { /* 잘못된 URL 무시 */ }
+  }
+  const title = decodeHtmlEntities(pickMeta('og:title') || '').replace(/\s+/g, ' ').trim();
+  return {image, title};
+}
+
+async function saveImageFromResponse(res, {mediaAbs, mediaRel, projectDir}) {
+  const ct = String(res?.headers?.get?.('content-type') || '').toLowerCase();
+  if (!res?.ok || !ct.startsWith('image/')) return '';
+  const extRaw = ct.split('/')[1]?.split(';')[0] || 'png';
+  const ext = extRaw === 'jpeg' ? 'jpg' : extRaw === 'svg+xml' ? 'svg' : /^(png|jpg|webp|gif|avif|bmp)$/.test(extRaw) ? extRaw : 'png';
+  const buf = Buffer.from(await res.arrayBuffer());
+  if (buf.length > MAX_IMAGE_DATA_BYTES) throw new Error('이미지 파일이 10MB를 넘습니다.');
+  if (!buf.length) return '';
+  mkdirSync(mediaAbs, {recursive: true});
+  const imagePath = `${mediaRel}/ref.${ext}`;
+  writeFileSync(join(projectDir, imagePath), buf);
+  return imagePath;
 }
 
 /** 요약 카탈로그 마크다운 생성(data/youtube/design-drawer-catalog.md). */
@@ -1818,6 +1872,19 @@ export async function queueKnowledgeItem(projectDir, payload = {}, {fetchImpl = 
         }
       } catch { /* 제목 조회 실패 시 source 유지 */ }
     }
+  } else if (inputKind === 'video' && isUrl(source) && IMAGE_SHARE_HOST_RE.test(source) && !imagePath && typeof fetchImpl === 'function') {
+    try {
+      const vRes = await fetchImpl(source, {signal: AbortSignal.timeout(FETCH_TIMEOUT_MS), redirect: 'follow', headers: {'user-agent': SHARE_FETCH_UA}});
+      const ct = String(vRes?.headers?.get?.('content-type') || '').toLowerCase();
+      if (vRes?.ok && /(?:text\/html|application\/xhtml\+xml)/i.test(ct)) {
+        const og = extractOgImageAndTitle(await vRes.text(), vRes.url || source);
+        if (og.title && (!title || title === source)) title = og.title;
+        if (og.image) {
+          const imgRes = await fetchImpl(og.image, {signal: AbortSignal.timeout(FETCH_TIMEOUT_MS), redirect: 'follow', headers: {'user-agent': SHARE_FETCH_UA}});
+          imagePath = await saveImageFromResponse(imgRes, {mediaAbs: join(projectDir, mediaRel), mediaRel, projectDir});
+        }
+      }
+    } catch { /* 영상 미리보기 실패는 대기열 저장을 막지 않는다 */ }
   } else if (inputKind === 'image') {
     const mediaAbs = join(projectDir, mediaRel);
     if (imageDataUrl) {
@@ -1834,20 +1901,19 @@ export async function queueKnowledgeItem(projectDir, payload = {}, {fetchImpl = 
       if (!title && payload.imageName) title = String(payload.imageName).trim();
     } else if (isUrl(source) && !imagePath && typeof fetchImpl === 'function') {
       try {
-        const iRes = await fetchImpl(source, {signal: AbortSignal.timeout(FETCH_TIMEOUT_MS)});
+        const iRes = await fetchImpl(source, {signal: AbortSignal.timeout(FETCH_TIMEOUT_MS), redirect: 'follow', headers: {'user-agent': SHARE_FETCH_UA}});
         const ct = String(iRes?.headers?.get?.('content-type') || '').toLowerCase();
         if (iRes?.ok && ct.startsWith('image/')) {
-          const extRaw = ct.split('/')[1]?.split(';')[0] || 'png';
-          const ext = extRaw === 'jpeg' ? 'jpg' : extRaw === 'svg+xml' ? 'svg' : /^(png|jpg|webp|gif|avif|bmp)$/.test(extRaw) ? extRaw : 'png';
-          const buf = Buffer.from(await iRes.arrayBuffer());
-          if (buf.length > MAX_IMAGE_DATA_BYTES) throw new Error('이미지 파일이 10MB를 넘습니다.');
-          if (!buf.length) {
-            imageFetchFailed = true;
-          } else {
-            mkdirSync(mediaAbs, {recursive: true});
-            imagePath = `${mediaRel}/ref.${ext}`;
-            writeFileSync(join(projectDir, imagePath), buf);
+          imagePath = await saveImageFromResponse(iRes, {mediaAbs, mediaRel, projectDir});
+          if (!imagePath) imageFetchFailed = true;
+        } else if (iRes?.ok && /(?:text\/html|application\/xhtml\+xml)/i.test(ct)) {
+          const og = extractOgImageAndTitle(await iRes.text(), iRes.url || source);
+          if (og.title && !title) title = og.title;
+          if (og.image) {
+            const imgRes = await fetchImpl(og.image, {signal: AbortSignal.timeout(FETCH_TIMEOUT_MS), redirect: 'follow', headers: {'user-agent': SHARE_FETCH_UA}});
+            imagePath = await saveImageFromResponse(imgRes, {mediaAbs, mediaRel, projectDir});
           }
+          if (!imagePath) imageFetchFailed = true;
         } else {
           imageFetchFailed = true;
         }

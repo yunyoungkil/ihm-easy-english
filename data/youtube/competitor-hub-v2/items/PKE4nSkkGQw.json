@@ -1,0 +1,210 @@
+{
+  "videoId": "PKE4nSkkGQw",
+  "matchedKeyword": "",
+  "sourceTag": "조사탭-쇼츠-키워드",
+  "analysisModels": [
+    "claude-sonnet-5-5-low"
+  ],
+  "collectedVia": [
+    "인사이트 조사탭"
+  ],
+  "studioFoldsHint": 8,
+  "format": "쇼츠",
+  "title": "미국영어 vs. 영국영어",
+  "channelId": "UCCSBusSRUfkOdVGgKoaOldQ",
+  "channelTitle": "CalliTube",
+  "publishedAt": "2026-11-28T13:46:29Z",
+  "durationSec": 60,
+  "stats": {
+    "viewCount": 107120,
+    "likeCount": 641,
+    "commentCount": 19
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-08T03:04:05.314Z",
+    "outlierRatio": 8,
+    "ratioDenominator": 7845,
+    "ratioPeerCount": 17,
+    "ratioStatus": "ok",
+    "ratioReason": null,
+    "ratioSource": "유튜브 스튜디오",
+    "computedRatio": 13.65
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 16,
+    "keptCount": 10,
+    "droppedByRule": {
+      "ownerOrLink": 0,
+      "praiseOrEmoji": 0,
+      "commercialInquiry": 0,
+      "techComplaint": 0,
+      "tooShort": 6
+    }
+  },
+  "quoteVerification": {
+    "total": 30,
+    "verified": 29,
+    "dropped": 1,
+    "passRate": 96.7
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "대결 구도(A vs. B): 익숙한 두 대상을 나란히 놓고 차이를 확인하고 싶게 만드는 초단문 비교형 제목",
+        "why": "'vs.'는 어떻게 다른지에 대한 정보 격차를 만들어 호기심을 자극한다. 시청자가 이미 아는 발음·표현과 비교해 보려는 심리도 작동할 수 있다. 짧아서 쇼츠 화면에서 한눈에 읽힌다. 다만 8배 성과가 제목 때문인지는 이 정보만으로 확정할 수 없는 가설이다.",
+        "quote": "미국영어 vs. 영국영어"
+      },
+      "descriptionPattern": {
+        "structure": "설명란이 비어 있음 (본문, 링크, 해시태그 없음)",
+        "tags": [],
+        "quote": ""
+      },
+      "synergy": "설명란이 비어 있어 제목-설명 간 시너지는 확인되지 않는다. 제공된 정보 범위에서 포장 요소로 분석할 수 있는 것은 비교형 제목뿐이다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "인사나 설명 없이 '미국 대 영국' 대결 구도를 바로 제시해 주제를 즉시 알린다",
+        "quote": "미국 영어 versus 영국 영어."
+      },
+      "curiosityOpenClose": {
+        "what": "한국어 뜻과 미국식 표현을 먼저 말한 뒤 영국식은 무엇일지 궁금하게 하고 곧바로 답을 준다",
+        "quote": "2 줄서기 미국 영어: line, 영국 영어: queue."
+      },
+      "causality": {
+        "what": "명시적인 인과 설명은 없다. 같은 뜻을 미국식과 영국식으로 나란히 놓는 대응 관계로만 연결한다",
+        "quote": "미국 영어 지하철: subway, 영국 영어: underground."
+      },
+      "openLoops": [
+        {
+          "what": "첫 대결 구도가 이후 어떤 단어들이 다를지에 대한 기대를 남긴다. 별도의 예고 멘트는 없다",
+          "quote": "미국 영어 versus 영국 영어."
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "'영국 영어'를 '영국'으로 줄여 호명이 짧아지고 템포가 빨라진다",
+          "quote": "고속도로 미국 영어: freeway, 영국: motorway."
+        },
+        {
+          "what": "미국식 단어를 영어 대신 한글 '쿠키'로 표기해 반복 패턴에 변화가 보인다(자막 표기 기준)",
+          "quote": "쿠키 미국: 쿠키, 영국: biscuit."
+        },
+        {
+          "what": "목록 중간에 음악 구간이 들어가 흐름을 한 번 끊는다",
+          "quote": ""
+        }
+      ],
+      "viewerActions": [],
+      "evidenceOrAnalogy": {
+        "what": "비유나 출처 근거는 없다. 단어 쌍의 직접 대조가 예시 역할을 한다",
+        "quote": "미국 영어 트럭: truck, 영국 영어: lorry."
+      },
+      "speechAndPacing": {
+        "what": "서술어 없이 '뜻-미국식-영국식'을 끊어 말하는 나열형 리듬",
+        "quote": "횡단보도 미국: crosswalk, 영국: zebra crossing."
+      },
+      "endingPayoff": {
+        "what": "요약이나 행동 유도 없이 마지막 단어 쌍에서 바로 끝나, 도입의 대결 구도를 따로 회수하지 않는다",
+        "quote": "미국 영어 바지: pants, 영국: trousers."
+      }
+    },
+    "comments": {
+      "resonated": [
+        {
+          "point": "손글씨가 예뻐서 계속 시청하게 됨",
+          "quote": "글씨가 이뻐서 계속 보게 됩니다"
+        },
+        {
+          "point": "또박또박한 손글씨의 가독성과 귀여움",
+          "quote": "글씨가 귀엽고 또박또박 예뻐요!^^"
+        },
+        {
+          "point": "손글씨 실력에 대한 부러움",
+          "quote": "글씨 잘쓴다 😊부럽다"
+        },
+        {
+          "point": "익숙한 단어가 영국식 표현임을 새로 알게 됨",
+          "quote": "탱크로리가 영국식이 었구나"
+        },
+        {
+          "point": "한국어와 외국어를 나라 표기와 함께 보여주는 구성이 원하던 형식",
+          "quote": "와 딱 제가 원하던 거에요 한국어+외국어(어느나라인지)❤"
+        }
+      ],
+      "painPoints": [
+        {
+          "pain": "쇼핑태그가 화면 글자를 가려 읽기 어려움",
+          "quote": "쇼핑태그 때문에 글자가 잘 안보여요."
+        }
+      ],
+      "unanswered": [
+        {
+          "question": "비스킷 구분이 실제로 다른 것 아닌지 확인 요청",
+          "quote": "비스킷~ 다르지 않나요? 하긴 압축 전에 보믄 다 두꺼워ㅋ"
+        },
+        {
+          "question": "'영국영어'라는 명칭 표기에 대한 문제 제기",
+          "quote": "영국영어? ㅎㅎ 우리가 쓰는건 한국한글인가요?"
+        }
+      ],
+      "rawVocabulary": [
+        {
+          "word": "튜브(Tube)",
+          "quote": "ㅋㅋ 영국에서 100명중 95명은 지하철을 튜브(Tube) 라고 하는데.."
+        },
+        {
+          "word": "탱크로리",
+          "quote": "탱크로리가 영국식이 었구나"
+        },
+        {
+          "word": "배큠 vs 후버",
+          "quote": "진공 청소기도 다릅니다. 배큠 vs 후버"
+        },
+        {
+          "word": "또박또박",
+          "quote": "글씨가 귀엽고 또박또박 예뻐요!^^"
+        },
+        {
+          "word": "미국영어와 그냥 영어",
+          "quote": "25년전 제 교수님(호주)이 세상에는 크게 두가지 영어가 있데요. 미국영어와 그냥 영어."
+        }
+      ],
+      "sceneToCommentLinks": [
+        {
+          "cause": "지하철의 영국식 표현 소개(댓글 기반 추정)",
+          "reaction": "실제 영국에서는 Tube를 더 많이 쓴다는 보충·정정",
+          "quote": "ㅋㅋ 영국에서 100명중 95명은 지하철을 튜브(Tube) 라고 하는데.."
+        },
+        {
+          "cause": "탱크로리를 영국식 표현으로 소개(댓글 기반 추정)",
+          "reaction": "새로운 사실을 알게 된 놀라움",
+          "quote": "탱크로리가 영국식이 었구나"
+        },
+        {
+          "cause": "비스킷 관련 단어 비교(댓글 기반 추정)",
+          "reaction": "대상이 서로 다른 것 아니냐는 의문",
+          "quote": "비스킷~ 다르지 않나요? 하긴 압축 전에 보믄 다 두꺼워ㅋ"
+        },
+        {
+          "cause": "손글씨로 단어를 적는 화면",
+          "reaction": "글씨체에 끌려 계속 시청",
+          "quote": "글씨가 이뻐서 계속 보게 됩니다"
+        },
+        {
+          "cause": "화면에 겹친 쇼핑태그",
+          "reaction": "글자가 가려진다는 불편",
+          "quote": "쇼핑태그 때문에 글자가 잘 안보여요."
+        },
+        {
+          "cause": "'영국영어'라는 구분 표기(댓글 기반 추정)",
+          "reaction": "명칭에 대한 이견과 일화 공유",
+          "quote": "영국영어? ㅎㅎ 우리가 쓰는건 한국한글인가요?"
+        }
+      ]
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-08T03:04:05.314Z"
+}

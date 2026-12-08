@@ -1508,9 +1508,9 @@
       "pc": "DESKTOP-GPI3LM1",
       "ai": "",
       "source": "대표님 대시보드 직접 입력",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-08T17:12:32+09:00",
+      "evidence": "post-publish-pipeline.mjs에 pull 실패·원격 뒤처짐 차단, 낡은 pending 덮어쓰기 방지, 공백 채널명 감지, 유튜브 GET commentThreads 사전 중복 조회 추가 및 ai-parity.test.mjs·post-publish-pipeline.test.mjs 통과",
       "createdBy": "대표님",
       "comments": [
         {
@@ -1526,6 +1526,31 @@
       ],
       "route": "discussion",
       "movedTo": "2026-12-08-plan-gemini-parity"
+    },
+    {
+      "id": "test-20261208-1",
+      "kind": "test",
+      "title": "새 제미나이 대화에서 SessionStart·PreInvocation 훅 실제 발동 확인",
+      "detail": "묶음 B(.agents/hooks.json) 연결 뒤 새 제미나이 대화를 열어 시작 점검 노출과 대시보드 시험 글 다음 질문 노출을 확인한다",
+      "stageIds": [
+        "S_REVIEW"
+      ],
+      "createdAt": "2026-12-08T17:12:32+09:00",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "checkOn": "2026-12-09",
+      "route": "now",
+      "comments": [
+        {
+          "text": "CLI 출력(--agy JSON)과 단위 시험(ai-parity.test.mjs)은 통과. 실제 Antigravity 새 대화에서 훅 발동 확인 후 닫는다.",
+          "by": "AI",
+          "at": "2026-12-08T17:12:32+09:00"
+        }
+      ]
     }
   ],
   "todoComments": {
@@ -2392,11 +2417,13 @@
         180
       ],
       "startedAt": "2026-12-08T16:04:17+09:00",
-      "endedAt": null,
-      "actualMin": null,
+      "endedAt": "2026-12-08T17:14:06+09:00",
+      "actualMin": 70,
       "memoId": "",
       "pc": "DESKTOP-GPI3LM1",
-      "ai": "Claude Opus 5.5"
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
     }
   ],
   "ideaComments": {

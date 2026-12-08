@@ -15,6 +15,7 @@ import {
   sceneBrowseTimes, sceneFrameTime, scenesFromCutTimes, selectKnowledgeCards, setDrawerItemHidden, setItemTags, setPickPrompt, syncBlogDrawerOutcomes, syncDrawerOutcomes, toCommonRelativeMediaPath,
   validateKnowledgeAnalysis, validateKnowledgeSelection, verifyDrawerSafety, ytDlpArgs,
   cardPerformanceTier, collectRecentUsedDrawerIds,
+  extractMarkdownSummary, readKnowledgeSourceIndexEntry,
 } from '../design-drawer.mjs';
 
 const projectDir = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -1198,4 +1199,41 @@ test('전 에이전트 지식서랍 열람(queryKnowledgeDrawer)은 숨김·보�
   assert.match(rendered, /열람 수칙/);
   assert.match(rendered, /dd-1/);
   assert.match(rendered, /체크리스트로 정리/);
+});
+
+test('지식서랍 연결 색인 10건: 위키 마크다운 간추림·참고 폴더 목록·움직이는 그림 열람 및 색인 밖 경로 차단', () => {
+  const index = buildKnowledgeSourceIndex(projectDir);
+  assert.equal(index.length, 10);
+  assert.ok(index.every((s) => ['markdown', 'folder', 'image'].includes(s.entryKind)));
+
+  const mdRes = readKnowledgeSourceIndexEntry(projectDir, 'wiki-voice-card');
+  assert.equal(mdRes.ok, true);
+  assert.equal(mdRes.viewKind, 'markdown');
+  assert.ok(mdRes.summary.summaryLines.length >= 1 && mdRes.summary.summaryLines.length <= 5);
+  assert.ok(mdRes.summary.headings.length >= 1);
+  assert.ok(mdRes.content.length > 50);
+
+  const sum = extractMarkdownSummary('# 제목\n> 핵심 요약 한 줄입니다.\n## 첫 소제목\n- **굵은** 핵심 문장을 정리합니다.\n## 둘째 소제목\n본문 문장입니다.', {title: '시험', stages: ['Y2']});
+  assert.deepEqual(sum.headings, ['첫 소제목', '둘째 소제목']);
+  assert.ok(sum.summaryLines.some((l) => l.includes('핵심 요약 한 줄입니다.')));
+
+  const imgRes = readKnowledgeSourceIndexEntry(projectDir, 'ref-anthropic-intro');
+  if (!imgRes.missing) {
+    assert.equal(imgRes.viewKind, 'image');
+    assert.match(imgRes.rawUrl, /^\/api\/design-drawer\/index-raw\?id=ref-anthropic-intro/);
+  }
+
+  const folderRes = readKnowledgeSourceIndexEntry(projectDir, 'ref-blog-benchmarks');
+  if (!folderRes.missing) {
+    assert.equal(folderRes.viewKind, 'folder');
+    assert.ok(Array.isArray(folderRes.files));
+    if (folderRes.files.length) {
+      const subRes = readKnowledgeSourceIndexEntry(projectDir, 'ref-blog-benchmarks', folderRes.files[0].subPath);
+      assert.equal(subRes.ok, true);
+    }
+  }
+
+  assert.throws(() => readKnowledgeSourceIndexEntry(projectDir, 'not-registered-id'), /등록된 지식서랍 색인/);
+  assert.throws(() => readKnowledgeSourceIndexEntry(projectDir, 'ref-blog-benchmarks', '../../.env'), /범위 밖/);
+  assert.throws(() => readKnowledgeSourceIndexEntry(projectDir, 'wiki-voice-card', '../AGENTS.md'), /범위 밖/);
 });

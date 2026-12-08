@@ -18,7 +18,7 @@
 //   show <id>                                 기획용 글(고른 장면·이유·프롬프트)
 //   query <키워드> [--stage=Y2] [--limit=5]    모든 에이전트용 지식서랍 검색 + 팩트체크 선별 수칙 출력
 import {execFile} from 'node:child_process';
-import {existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync} from 'node:fs';
 import {basename, dirname, extname, isAbsolute, join, relative, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {hostname, tmpdir} from 'node:os';
@@ -185,11 +185,184 @@ export function pickQueuedBatch(drawer, {limit = KNOWLEDGE_QUEUE_BATCH_SIZE, sta
 }
 
 /** 위키 핵심 문서 + 미연결 외부 참고자료 3건의 경로 색인(원문 복사 없이 존재 여부만 확인). */
+const INDEX_IMAGE_EXTS = new Set(['.gif', '.png', '.jpg', '.jpeg', '.webp']);
+const INDEX_TEXT_EXTS = new Set(['.md', '.txt', '.json']);
+const INDEX_MAX_BYTES = 200 * 1024; // allow-literal: 색인 읽기 전용 최대 200KB
+
+function cleanMdInline(line = '') {
+  return String(line || '')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/[`*_~]/g, '')
+    .replace(/^>\s?/, '')
+    .replace(/^[-*+]\s+/, '')
+    .replace(/^\d+\.\s+/, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** 마크다운 문서에서 핵심 간추림(3~5줄)과 소제목 목록을 자동으로 뽑는다(2026-12-08). */
+export function extractMarkdownSummary(markdown = '', {title = '', stages = [], categories = [], note = ''} = {}) {
+  const lines = String(markdown || '').replace(/\r\n/g, '\n').split('\n');
+  const headings = [];
+  const candidates = [];
+  let inCodeFence = false;
+  for (const raw of lines) {
+    const trimmed = raw.trim();
+    if (trimmed.startsWith('```')) { inCodeFence = !inCodeFence; continue; }
+    if (inCodeFence || !trimmed) continue;
+    const hm = /^#{2,3}\s+(.+)$/.exec(trimmed);
+    if (hm) {
+      const h = cleanMdInline(hm[1]);
+      if (h && headings.length < 10 && !headings.includes(h)) headings.push(h);
+      continue;
+    }
+    if (trimmed.startsWith('#') || trimmed.startsWith('---') || trimmed.startsWith('|')) continue;
+    const cleaned = cleanMdInline(trimmed);
+    if (cleaned.length >= 12 && !candidates.includes(cleaned)) {
+      candidates.push(cleaned.length > 140 ? `${cleaned.slice(0, 137)}…` : cleaned);
+      if (candidates.length >= 8) break;
+    }
+  }
+  const summaryLines = [];
+  const noteClean = cleanMdInline(note);
+  if (noteClean) summaryLines.push(noteClean);
+  for (const c of candidates) {
+    if (summaryLines.length >= 5) break;
+    if (!summaryLines.includes(c)) summaryLines.push(c);
+  }
+  if (!summaryLines.length && title) summaryLines.push(`${title} 참고 문서입니다.`);
+  return {
+    title,
+    stages: Array.isArray(stages) ? stages : [],
+    categories: Array.isArray(categories) ? categories : [],
+    summaryLines: summaryLines.slice(0, 5),
+    headings,
+    lineCount: lines.length,
+  };
+}
+
+function classifyIndexFileKind(filePath) {
+  const ext = extname(String(filePath || '')).toLowerCase();
+  if (INDEX_IMAGE_EXTS.has(ext)) return 'image';
+  if (INDEX_TEXT_EXTS.has(ext)) return 'markdown';
+  return 'other';
+}
+
+function scanIndexFolder(baseAbs, dirAbs = baseAbs, depth = 0, out = []) {
+  if (depth > 2) return out;
+  for (const dirent of readdirSync(dirAbs, {withFileTypes: true})) {
+    if (dirent.name.startsWith('.')) continue;
+    const abs = join(dirAbs, dirent.name);
+    if (dirent.isDirectory()) {
+      scanIndexFolder(baseAbs, abs, depth + 1, out);
+      continue;
+    }
+    if (!dirent.isFile()) continue;
+    const fileKind = classifyIndexFileKind(dirent.name);
+    if (fileKind === 'other') continue;
+    const subPath = relative(baseAbs, abs).replace(/\\/g, '/');
+    const st = statSync(abs);
+    out.push({subPath, name: dirent.name, ext: extname(dirent.name).toLowerCase(), fileKind, size: st.size});
+  }
+  return out.sort((a, b) => a.subPath.localeCompare(b.subPath, 'ko'));
+}
+
+/** 등록된 지식서랍 색인 10건(및 그 폴더 안 문서)만 읽기 전용으로 안전하게 연다(2026-12-08). */
+export function readKnowledgeSourceIndexEntry(projectDir, id, subPath = '') {
+  const entry = KNOWLEDGE_SOURCE_INDEX.find((item) => item.id === String(id || '').trim());
+  if (!entry) throw new Error('등록된 지식서랍 색인 항목이 아닙니다.');
+  const baseAbs = resolve(projectDir, ...entry.path.split('/'));
+  const cleanSub = String(subPath || '').trim().replace(/\\/g, '/');
+  if (cleanSub && (cleanSub.startsWith('/') || cleanSub.split('/').includes('..'))) {
+    throw new Error('허용된 지식서랍 색인 범위 밖입니다.');
+  }
+  const targetAbs = cleanSub ? resolve(baseAbs, cleanSub) : baseAbs;
+  const rel = relative(baseAbs, targetAbs);
+  if (rel.startsWith('..') || isAbsolute(rel)) {
+    throw new Error('허용된 지식서랍 색인 범위 밖입니다.');
+  }
+  if (!existsSync(targetAbs)) {
+    return {ok: false, missing: true, id: entry.id, title: entry.title, path: entry.path, subPath: cleanSub};
+  }
+  const st = statSync(targetAbs);
+  if (st.isDirectory()) {
+    const files = scanIndexFolder(baseAbs, targetAbs, 0, []);
+    return {
+      ok: true,
+      viewKind: 'folder',
+      id: entry.id,
+      title: entry.title,
+      path: entry.path,
+      subPath: cleanSub,
+      stages: entry.stages,
+      categories: entry.categories,
+      note: entry.note,
+      files,
+    };
+  }
+  const ext = extname(targetAbs).toLowerCase();
+  if (INDEX_IMAGE_EXTS.has(ext)) {
+    const qs = `id=${encodeURIComponent(entry.id)}${cleanSub ? `&sub=${encodeURIComponent(cleanSub)}` : ''}`;
+    return {
+      ok: true,
+      viewKind: 'image',
+      id: entry.id,
+      title: cleanSub ? `${entry.title} · ${basename(targetAbs)}` : entry.title,
+      path: cleanSub ? `${entry.path}/${cleanSub}` : entry.path,
+      subPath: cleanSub,
+      stages: entry.stages,
+      categories: entry.categories,
+      note: entry.note,
+      absPath: targetAbs,
+      ext,
+      rawUrl: `/api/design-drawer/index-raw?${qs}`,
+    };
+  }
+  if (!INDEX_TEXT_EXTS.has(ext)) {
+    throw new Error('읽기 지원 형식이 아닙니다(.md, .txt, .json, 이미지 파일만 지원).');
+  }
+  let content = readFileSync(targetAbs, 'utf8');
+  let truncated = false;
+  if (Buffer.byteLength(content, 'utf8') > INDEX_MAX_BYTES) {
+    content = `${content.slice(0, 60000)}\n\n… (문서가 커서 앞부분만 표시했습니다)`;
+    truncated = true;
+  }
+  const docTitle = cleanSub ? `${entry.title} · ${basename(targetAbs)}` : entry.title;
+  return {
+    ok: true,
+    viewKind: 'markdown',
+    id: entry.id,
+    title: docTitle,
+    path: cleanSub ? `${entry.path}/${cleanSub}` : entry.path,
+    subPath: cleanSub,
+    stages: entry.stages,
+    categories: entry.categories,
+    note: entry.note,
+    truncated,
+    summary: extractMarkdownSummary(content, {title: docTitle, stages: entry.stages, categories: entry.categories, note: entry.note}),
+    content,
+  };
+}
+
 export function buildKnowledgeSourceIndex(projectDir) {
-  return KNOWLEDGE_SOURCE_INDEX.map((entry) => ({
-    ...entry,
-    exists: existsSync(join(projectDir, ...entry.path.split('/'))),
-  }));
+  return KNOWLEDGE_SOURCE_INDEX.map((entry) => {
+    const abs = join(projectDir, ...entry.path.split('/'));
+    const exists = existsSync(abs);
+    let entryKind = classifyIndexFileKind(entry.path);
+    if (exists) {
+      try {
+        if (statSync(abs).isDirectory()) entryKind = 'folder';
+      } catch { /* ignore */ }
+    } else if (!extname(entry.path)) {
+      entryKind = 'folder';
+    }
+    return {
+      ...entry,
+      exists,
+      entryKind,
+    };
+  });
 }
 
 // ---- 지식서랍 2-1 · 2-2: 핵심 원리 3줄 · 3060 적용 번역 1줄 · 23개 안전선 자동 격리 · 중복 보강 ----

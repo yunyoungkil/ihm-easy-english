@@ -68,6 +68,7 @@ import {
   normalizeDrawerItem,
   pickQueuedBatch,
   queueKnowledgeItem,
+  readKnowledgeSourceIndexEntry,
   removeCustomIntent,
   setDrawerItemHidden,
   toCommonRelativeMediaPath,
@@ -3793,17 +3794,37 @@ function renderKnowledgeDrawerCardHtml() {
       }).join('') : '<div class="card-subtext">아직 저장된 지식 자료가 없습니다. 위에서 유형을 고르고 링크나 글을 넣어 보세요.</div>') +
       '</div>' +
       (sourceIndex.length ? '<details id="drawer-source-index-details" style="margin-top:12px;border-top:1px solid var(--border-subtle);padding-top:10px">' +
-        '<summary style="cursor:pointer;font-size:12px;font-weight:700;color:#94a3b8">📚 연결된 기존 위키·외부 참고자료 색인 (' + sourceIndex.length + '건 · 원문 복사 없음)</summary>' +
+        '<summary style="cursor:pointer;font-size:12px;font-weight:700;color:#94a3b8">📚 연결된 기존 위키·외부 참고자료 색인 (' + sourceIndex.length + '건 · 원문 복사 없음 · 클릭 열람)</summary>' +
         '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;margin-top:8px">' +
-          sourceIndex.map((s) => '<div class="drawer-item-card" style="padding:8px 10px">' +
-            '<div class="drawer-item-head">' +
-              '<div class="drawer-item-title" style="font-size:12px">' + esc((s.kind === 'wiki' ? '📖 위키' : '📎 외부 참고') + ' · ' + s.title) + '</div>' +
-              '<span class="tag-chip drawer-item-id">' + esc((s.stages || []).join('/')) + '</span>' +
-            '</div>' +
-            '<div class="drawer-item-path" style="margin-top:4px">' + esc(s.path) + (s.exists === false ? ' (이 PC에 없음)' : '') + '</div>' +
-          '</div>').join('') +
+          sourceIndex.map((s) => {
+            const btnLabel = s.entryKind === 'folder' ? '📂 목록 보기' : (s.entryKind === 'image' ? '🖼️ 미리보기' : '📖 열어 보기');
+            return '<div class="drawer-item-card" style="padding:8px 10px">' +
+              '<div class="drawer-item-head">' +
+                '<div class="drawer-item-title" style="font-size:12px">' + esc((s.kind === 'wiki' ? '📖 위키' : '📎 외부 참고') + ' · ' + s.title) + '</div>' +
+                '<span class="tag-chip drawer-item-id">' + esc((s.stages || []).join('/')) + '</span>' +
+              '</div>' +
+              '<div class="drawer-item-path" style="margin-top:4px">' + esc(s.path) + (s.exists === false ? ' (이 PC에 없음)' : '') + '</div>' +
+              '<div style="margin-top:6px;display:flex;justify-content:flex-end">' +
+                (s.exists === false
+                  ? '<span class="tag-chip" style="opacity:0.6">이 PC에 없음</span>'
+                  : '<button type="button" class="btn-drawer-index-open" data-id="' + esc(s.id) + '" style="padding:4px 10px;border-radius:6px;border:1px solid rgba(56,189,248,0.45);background:rgba(56,189,248,0.12);color:#7dd3fc;font-size:11px;font-weight:700;cursor:pointer">' + btnLabel + '</button>') +
+              '</div>' +
+            '</div>';
+          }).join('') +
         '</div>' +
       '</details>' : '') +
+      '<div id="drawer-index-modal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(2,6,23,0.78);align-items:center;justify-content:center;padding:18px">' +
+        '<div id="drawer-index-dialog" style="width:min(900px,96vw);max-height:88vh;overflow:auto;background:#0f172a;border:1px solid rgba(148,163,184,0.35);border-radius:14px;padding:18px 20px;box-shadow:0 24px 60px rgba(0,0,0,0.6);color:#e2e8f0">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(148,163,184,0.2);padding-bottom:10px;margin-bottom:12px">' +
+            '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
+              '<button type="button" id="drawer-index-back" style="display:none;padding:4px 10px;border-radius:6px;border:1px solid rgba(148,163,184,0.35);background:rgba(148,163,184,0.12);color:#cbd5e1;font-size:12px;cursor:pointer">← 폴더 목록으로</button>' +
+              '<div id="drawer-index-modal-title" style="font-size:15px;font-weight:800;color:#f8fafc"></div>' +
+            '</div>' +
+            '<button type="button" id="drawer-index-close" style="padding:5px 12px;border-radius:8px;border:1px solid rgba(148,163,184,0.35);background:rgba(15,23,42,0.8);color:#e2e8f0;font-size:12px;font-weight:700;cursor:pointer">닫기 ✕</button>' +
+          '</div>' +
+          '<div id="drawer-index-modal-body" style="font-size:13px;line-height:1.65"></div>' +
+        '</div>' +
+      '</div>' +
     '</div>' +
   '</div>';
 }
@@ -4162,6 +4183,149 @@ function bindDesignDrawerEvents() {
   };
   document.querySelectorAll('.btn-drawer-hide').forEach((btn) => { btn.onclick = () => toggleCardHidden(btn, true); });
   document.querySelectorAll('.btn-drawer-unhide').forEach((btn) => { btn.onclick = () => toggleCardHidden(btn, false); });
+
+  const indexModal = document.getElementById('drawer-index-modal');
+  const indexTitleEl = document.getElementById('drawer-index-modal-title');
+  const indexBodyEl = document.getElementById('drawer-index-modal-body');
+  const indexCloseBtn = document.getElementById('drawer-index-close');
+  const indexBackBtn = document.getElementById('drawer-index-back');
+  const renderSimpleMarkdownHtml = (rawMd) => {
+    const lines = String(rawMd || '').replace(/\\r\\n/g, '\\n').split('\\n');
+    const out = [];
+    let inList = false;
+    let inTable = false;
+    let inCode = false;
+    const closeList = () => { if (inList) { out.push('</ul>'); inList = false; } };
+    const closeTable = () => { if (inTable) { out.push('</tbody></table></div>'); inTable = false; } };
+    const fmtInline = (s) => esc(s)
+      .replace(/\\x60([^\\x60]+)\\x60/g, '<code style="background:rgba(148,163,184,0.16);padding:1px 5px;border-radius:4px;font-size:12px">$1</code>')
+      .replace(/\\*\\*([^*]+)\\*\\*/g, '<strong style="color:#f8fafc">$1</strong>');
+    for (const raw of lines) {
+      const t = raw.trim();
+      if (t.startsWith('\\x60\\x60\\x60')) {
+        closeList(); closeTable();
+        if (!inCode) { out.push('<pre style="background:#020617;padding:10px;border-radius:8px;overflow:auto;font-size:12px"><code>'); inCode = true; }
+        else { out.push('</code></pre>'); inCode = false; }
+        continue;
+      }
+      if (inCode) { out.push(esc(raw) + '\\n'); continue; }
+      if (!t) { closeList(); closeTable(); continue; }
+      if (t.startsWith('|') && t.endsWith('|')) {
+        closeList();
+        const cells = t.slice(1, -1).split('|').map((c) => c.trim());
+        if (cells.every((c) => /^:?-+:?$/.test(c))) continue;
+        if (!inTable) {
+          out.push('<div style="overflow:auto;margin:8px 0"><table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr>' + cells.map((c) => '<th style="text-align:left;padding:6px 8px;border:1px solid rgba(148,163,184,0.25);background:rgba(30,41,59,0.8)">' + fmtInline(c) + '</th>').join('') + '</tr></thead><tbody>');
+          inTable = true;
+        } else {
+          out.push('<tr>' + cells.map((c) => '<td style="padding:6px 8px;border:1px solid rgba(148,163,184,0.2)">' + fmtInline(c) + '</td>').join('') + '</tr>');
+        }
+        continue;
+      }
+      closeTable();
+      if (/^#{1,3}\\s+/.test(t)) {
+        closeList();
+        const lvl = t.match(/^#+/)[0].length;
+        const sz = lvl === 1 ? '16px' : (lvl === 2 ? '14px' : '13px');
+        out.push('<div style="font-size:' + sz + ';font-weight:800;color:#93c5fd;margin:14px 0 6px">' + fmtInline(t.replace(/^#+\\s+/, '')) + '</div>');
+        continue;
+      }
+      if (t.startsWith('>')) {
+        closeList();
+        out.push('<div style="border-left:3px solid #38bdf8;padding:4px 10px;margin:6px 0;background:rgba(56,189,248,0.08);color:#cbd5e1">' + fmtInline(t.replace(/^>\\s?/, '')) + '</div>');
+        continue;
+      }
+      if (/^[-*+]\\s+/.test(t) || /^\\d+\\.\\s+/.test(t)) {
+        if (!inList) { out.push('<ul style="margin:6px 0 6px 18px;padding:0">'); inList = true; }
+        out.push('<li style="margin:3px 0">' + fmtInline(t.replace(/^(?:[-*+]|\\d+\\.)\\s+/, '')) + '</li>');
+        continue;
+      }
+      closeList();
+      if (/^---+$/.test(t)) { out.push('<hr style="border:none;border-top:1px solid rgba(148,163,184,0.2);margin:10px 0">'); continue; }
+      out.push('<p style="margin:6px 0">' + fmtInline(t) + '</p>');
+    }
+    closeList(); closeTable();
+    if (inCode) out.push('</code></pre>');
+    return out.join('');
+  };
+  const closeIndexModal = () => { if (indexModal) indexModal.style.display = 'none'; };
+  const openIndexEntry = async (id, sub) => {
+    if (!indexModal || !indexTitleEl || !indexBodyEl) return;
+    if (indexModal.parentElement !== document.body) document.body.appendChild(indexModal);
+    indexModal.style.display = 'flex';
+    indexTitleEl.textContent = '불러오는 중…';
+    indexBodyEl.innerHTML = '<div style="padding:20px;color:#94a3b8">자료를 읽고 있습니다…</div>';
+    if (indexBackBtn) {
+      indexBackBtn.style.display = sub ? 'inline-block' : 'none';
+      indexBackBtn.onclick = () => openIndexEntry(id, '');
+    }
+    try {
+      const qs = 'id=' + encodeURIComponent(id) + (sub ? '&sub=' + encodeURIComponent(sub) : '');
+      const res = await fetch('/api/design-drawer/index-read?' + qs);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data?.error || '열람 실패');
+      indexTitleEl.textContent = data.title || id;
+      if (data.viewKind === 'image') {
+        indexBodyEl.innerHTML =
+          '<div style="font-size:12px;color:#94a3b8;margin-bottom:10px">' + esc(data.path || '') + (data.note ? ' · ' + esc(data.note) : '') + '</div>' +
+          '<div style="text-align:center;background:#020617;border-radius:10px;padding:12px">' +
+            '<img src="' + esc(data.rawUrl || '') + '" alt="' + esc(data.title || '') + '" style="max-width:100%;max-height:66vh;border-radius:8px;object-fit:contain">' +
+          '</div>';
+        return;
+      }
+      if (data.viewKind === 'folder') {
+        const files = Array.isArray(data.files) ? data.files : [];
+        indexBodyEl.innerHTML =
+          '<div style="font-size:12px;color:#94a3b8;margin-bottom:10px">폴더: ' + esc(data.path || '') + ' · 파일 ' + files.length + '개 (클릭하면 바로 열립니다)</div>' +
+          (files.length ? '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px">' +
+            files.map((f) => '<button type="button" class="btn-drawer-index-sub" data-id="' + esc(id) + '" data-sub="' + esc(f.subPath) + '" style="text-align:left;padding:9px 11px;border-radius:8px;border:1px solid rgba(148,163,184,0.25);background:rgba(30,41,59,0.6);color:#e2e8f0;cursor:pointer">' +
+              '<div style="font-size:12px;font-weight:700">' + (f.fileKind === 'image' ? '🖼️ ' : '📄 ') + esc(f.name) + '</div>' +
+              '<div style="font-size:11px;color:#94a3b8;margin-top:3px">' + esc(f.subPath) + ' · ' + Math.max(1, Math.round((f.size || 0) / 1024)) + 'KB</div>' +
+            '</button>').join('') +
+          '</div>' : '<div style="color:#94a3b8">표시할 문서나 그림이 없습니다.</div>');
+        indexBodyEl.querySelectorAll('.btn-drawer-index-sub').forEach((b) => {
+          b.onclick = () => openIndexEntry(b.dataset.id || id, b.dataset.sub || '');
+        });
+        return;
+      }
+      const sum = data.summary || {};
+      const sumLines = Array.isArray(sum.summaryLines) ? sum.summaryLines : [];
+      const headings = Array.isArray(sum.headings) ? sum.headings : [];
+      const stagesHtml = (data.stages || []).map((st) => '<span class="tag-chip" style="background:rgba(56,189,248,0.18);color:#7dd3fc">' + esc(st) + '</span>').join(' ');
+      indexBodyEl.innerHTML =
+        '<div style="background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.3);border-radius:10px;padding:12px 14px;margin-bottom:14px">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px">' +
+            '<div style="font-size:13px;font-weight:800;color:#7dd3fc">✨ 핵심 간추림</div>' +
+            '<div>' + stagesHtml + '</div>' +
+          '</div>' +
+          '<ul style="margin:0 0 8px 18px;padding:0;font-size:12.5px;color:#e2e8f0">' +
+            sumLines.map((l) => '<li style="margin:3px 0">' + esc(l) + '</li>').join('') +
+          '</ul>' +
+          (headings.length ? '<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px">' + headings.map((h) => '<span class="tag-chip" style="font-size:11px">#' + esc(h) + '</span>').join('') + '</div>' : '') +
+        '</div>' +
+        '<div style="font-size:11px;color:#94a3b8;margin-bottom:8px">원본 경로(읽기 전용): ' + esc(data.path || '') + '</div>' +
+        '<div style="border-top:1px solid rgba(148,163,184,0.2);padding-top:10px">' + renderSimpleMarkdownHtml(data.content || '') + '</div>';
+    } catch (err) {
+      indexTitleEl.textContent = '열람 오류';
+      indexBodyEl.innerHTML = '<div style="color:#f87171;padding:12px">❌ ' + esc(err.message) + '</div>';
+    }
+  };
+  document.querySelectorAll('.btn-drawer-index-open').forEach((btn) => {
+    btn.onclick = () => openIndexEntry(btn.dataset.id || '', '');
+  });
+  if (indexCloseBtn) indexCloseBtn.onclick = closeIndexModal;
+  if (indexModal) {
+    indexModal.onclick = (e) => { if (e.target === indexModal) closeIndexModal(); };
+  }
+  if (typeof document !== 'undefined' && !window._drawerIndexEscBound) {
+    window._drawerIndexEscBound = true;
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const m = document.getElementById('drawer-index-modal');
+        if (m && m.style.display !== 'none') m.style.display = 'none';
+      }
+    });
+  }
 }
 
 /* TAB: 기획 근거 성적표 (보기 전용) */
@@ -7244,6 +7408,35 @@ const server = createServer(async (req, res) => {
         if (!existsSync(abs)) return json(res, 404, {error: '이미지 파일을 찾을 수 없습니다.'});
         res.writeHead(200, {'Content-Type': mime, 'Cache-Control': 'no-cache'});
         createReadStream(abs).pipe(res);
+        return;
+      } catch (err) {
+        return json(res, 403, {error: err.message});
+      }
+    }
+    if (url.pathname === '/api/design-drawer/index-read' && req.method === 'GET') {
+      try {
+        const id = url.searchParams.get('id') || '';
+        const sub = url.searchParams.get('sub') || '';
+        const entry = readKnowledgeSourceIndexEntry(projectDir, id, sub);
+        if (entry.missing) return json(res, 404, {error: '이 PC에 해당 파일이 없습니다.', ...entry});
+        const {absPath, ...safeEntry} = entry;
+        return json(res, 200, safeEntry);
+      } catch (err) {
+        return json(res, 403, {error: err.message});
+      }
+    }
+    if (url.pathname === '/api/design-drawer/index-raw' && req.method === 'GET') {
+      try {
+        const id = url.searchParams.get('id') || '';
+        const sub = url.searchParams.get('sub') || '';
+        const entry = readKnowledgeSourceIndexEntry(projectDir, id, sub);
+        if (entry.missing) return json(res, 404, {error: '이 PC에 해당 이미지가 없습니다.'});
+        if (entry.viewKind !== 'image' || !entry.absPath) return json(res, 403, {error: '이미지 색인 항목만 원본 미리보기가 가능합니다.'});
+        const mimeMap = {'.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.gif': 'image/gif'};
+        const mime = mimeMap[entry.ext];
+        if (!mime) return json(res, 403, {error: '허용되지 않는 이미지 형식입니다.'});
+        res.writeHead(200, {'Content-Type': mime, 'Cache-Control': 'no-cache'});
+        createReadStream(entry.absPath).pipe(res);
         return;
       } catch (err) {
         return json(res, 403, {error: err.message});

@@ -1,10 +1,10 @@
 {
-  "collectedAt": "2026-12-07T16:05:04.831Z",
+  "collectedAt": "2026-12-08T16:07:49.288Z",
   "site": "sc-domain:d40m.com",
   "host": "english.d40m.com",
   "range": {
-    "startDate": "2026-11-11",
-    "endDate": "2026-12-08"
+    "startDate": "2026-11-12",
+    "endDate": "2026-12-09"
   },
   "totals": {
     "clicks": 0,

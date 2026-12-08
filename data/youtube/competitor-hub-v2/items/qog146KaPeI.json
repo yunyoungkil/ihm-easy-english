@@ -1,0 +1,265 @@
+{
+  "videoId": "qog146KaPeI",
+  "matchedKeyword": "",
+  "sourceTag": "조사탭-쇼츠-최근",
+  "analysisModels": [
+    "gemini-4-hydrogen-high"
+  ],
+  "transcriptSource": "youtube",
+  "collectedVia": [
+    "인사이트 조사탭"
+  ],
+  "studioFoldsHint": 8,
+  "format": "쇼츠",
+  "title": "기본동사 get/have/do 차이‼️",
+  "channelId": "UC0Wy2BjhsQP3gk2iuksCudw",
+  "channelTitle": "에스텔잉글리쉬EstellEnglish",
+  "publishedAt": "2026-11-12T22:00:08Z",
+  "durationSec": 69,
+  "stats": {
+    "viewCount": 226377,
+    "likeCount": 2504,
+    "commentCount": 39
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-08T09:03:47.951Z",
+    "outlierRatio": 8,
+    "ratioDenominator": 24761.5,
+    "ratioPeerCount": 16,
+    "ratioStatus": "ok",
+    "ratioReason": null,
+    "ratioSource": "유튜브 스튜디오",
+    "computedRatio": 9.14
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 27,
+    "keptCount": 22,
+    "droppedByRule": {
+      "ownerOrLink": 1,
+      "praiseOrEmoji": 0,
+      "commercialInquiry": 0,
+      "techComplaint": 0,
+      "tooShort": 4
+    }
+  },
+  "quoteVerification": {
+    "total": 43,
+    "verified": 43,
+    "dropped": 0,
+    "passRate": 100
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "핵심 기본동사 병렬 비교('get/have/do 차이') + 시각적 강조 이모지('‼️') 조합",
+        "why": "학습자에게 이미 익숙한 기초 동사 3개를 슬래시(/)로 묶어 '차이'를 전면에 내세움으로써 '아는 단어인데 정확히 구분할 수 있을까?'라는 지식 공백(호기심)을 자극하고, 붉은 쌍느낌표 이모지(‼️)가 69초 쇼츠 피드에서 시선을 멈추게 해 짧은 시간 안에 혼동을 해소하려는 클릭 동기를 만든다.",
+        "quote": "기본동사 get/have/do 차이‼️"
+      },
+      "descriptionPattern": {
+        "structure": "설명란 텍스트 및 해시태그가 작성되지 않은 공백 상태",
+        "tags": [],
+        "quote": ""
+      },
+      "synergy": "제목이 핵심 비교 대상과 강조 기호만으로 69초 쇼츠에 맞는 즉각적 클릭 후킹을 완성하는 반면, 설명란과 해시태그가 비어 있어 검색 키워드 보강이나 추가 맥락 전달 없이 제목 단독 노출에 의존하는 구조다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "일상 표현('커피를 사서 마시다')을 던진 뒤 원어민이 한 단어에 다양한 동사를 붙이는 이유에 의문을 제기해 초반 시선을 붙잡는 훅",
+        "quote": "커피를 사서 마시다. 영어로 아니 원어민들은 이 단어 하나에 왜 이렇게 다양한 동사를 붙이나 싶죠?"
+      },
+      "curiosityOpenClose": {
+        "what": "'do'의 기본 뜻('하다')과 커피 마시기의 연결고리에 의문을 열어둔 뒤, 한국어 일상 표현('우리 언제 커피 한 잔 하자')으로 즉시 궁금증을 해소함",
+        "quote": "두 왜 뜻이 뭐예요? 하다. 이게 도대체 랑 어떻게 관련이 되나 싶죠? 그런데 우리도 이런 말 할 때 있거든요. 우리 언제 커피 한 잔 하자."
+      },
+      "causality": {
+        "what": "'~이다 보니까'라는 인과 구문으로 'get'의 핵심 뉘앙스(주어에게 없던 것이 새롭게 생김)에서 '커피를 사 마시는 행위'로의 의미 확장을 논리적으로 연결함",
+        "quote": "겟의 뉘앙스는 주어에게 없던 게 새롭게 생기는 것 이다 보니까 내가 커피 사러 가서 돈 주고 그 사 마시는 게 바로 겟 하는 거예요."
+      },
+      "openLoops": [
+        {
+          "what": "하나의 명사에 여러 동사가 붙는 이유를 초반에 질문으로 열어 각 동사(get·have·do) 풀이를 끝까지 보게 만드는 전체 루프",
+          "quote": "아니 원어민들은 이 단어 하나에 왜 이렇게 다양한 동사를 붙이나 싶죠?"
+        },
+        {
+          "what": "앞선 동사 설명 이후 'do'가 커피 표현과 어떻게 연결되는지 중반부에 새 의문을 던져 후반 설명으로 이끄는 루프",
+          "quote": "이게 도대체 랑 어떻게 관련이 되나 싶죠?"
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "'get' 단일 설명에서 시간 흐름에 따른 'get(생기는 순간) vs have(내 소유가 된 이후)' 대조 구도로 시점을 전환함",
+          "quote": "겟은 나에게 딱 생기는 그 순간이고 해브는 그 이후에 완전 내 소유가 된 뉘앙스예요."
+        },
+        {
+          "what": "소유·섭취 개념 설명을 끊고 짧은 문답형 질문으로 호흡을 바꾸며 'do' 파트로 전환함",
+          "quote": "두 왜 뜻이 뭐예요? 하다."
+        }
+      ],
+      "viewerActions": [
+        {
+          "what": "시청자에게 직접 질문을 던져 'do'의 기본 뜻을 스스로 떠올려 보게 유도함(구독·좋아요·댓글 등 명시적 CTA는 원문에 없음)",
+          "quote": "두 왜 뜻이 뭐예요?"
+        }
+      ],
+      "evidenceOrAnalogy": {
+        "what": "한국어 관용 표현('우리 언제 커피 한 잔 하자')을 언어적 증거이자 대응 사례로 제시해 'do'가 사교 활동·약속의 뉘앙스임을 직관적으로 설득함",
+        "quote": "그런데 우리도 이런 말 할 때 있거든요. 우리 언제 커피 한 잔 하자. 커피를 함께 마시는 걸 한 번에 사교 활동, 약속으로 볼 때 와 함께 써요."
+      },
+      "speechAndPacing": {
+        "what": "친근한 구어체('~싶죠?', '~거예요', '~있거든요')와 짧은 한국어 예문('우리 커피 사 마시러 가자.', '우리 커피 한 잔 마시자.')을 해설 사이에 교차 배치해 리듬감을 유지함",
+        "quote": "우리 커피 사 마시러 가자. 겟은 나에게 딱 생기는 그 순간이고 해브는 그 이후에 완전 내 소유가 된 뉘앙스예요. 음식에 관련해서 말할 때는 내 몸속으로 완전 들어온 거 먹다, 마시다라는 뜻이 돼요. 우리 커피 한 잔 마시자."
+      },
+      "endingPayoff": {
+        "what": "초반에 던진 다양한 동사 사용에 대한 마지막 조각('do'=사교 활동·약속)을 정리하고 '딱 우리 언제 커피 한 잔 하자 이거예요.'로 뉘앙스를 압축하며 마무리 회수함",
+        "quote": "커피를 함께 마시는 걸 한 번에 사교 활동, 약속으로 볼 때 와 함께 써요. 딱 우리 언제 커피 한 잔 하자 이거예요."
+      }
+    },
+    "comments": {
+      "resonated": [
+        {
+          "point": "do·get·have 동사별 미묘한 뉘앙스 차이를 짚어준 설명에 대한 만족과 감사",
+          "quote": "뉘앙스 차이. 좋은 내용 감사합니다"
+        },
+        {
+          "point": "배운 내용을 실전에서 까먹을 것이라는 유쾌한 공감과 학습 만족감",
+          "quote": "잘 배웠습니다. 나중에 외국인 만나면 까먹어야지~~"
+        },
+        {
+          "point": "영상 속 6가지 핵심 예문을 한국어 해석과 함께 정리해 복습할 정도로 높은 실용성 체감",
+          "quote": "우리 언제 커피 한 잔 하자. Let's do coffee sometime. 우리 커피 사 마시러 가자. Let's get coffee. 커피 사 마셔야 겠어. I should get coffee. 우리 커피 한 잔 마시자. Let's have coffee. 우리는 이미 커피 마시고 있"
+        },
+        {
+          "point": "Get(행동)·Have(행위)·Do(강조) 구분을 일상 대화 시나리오로 재구성할 만큼 직관적인 이해",
+          "quote": "1. 두 친구가 점심 먹고 걸어가면서 우리 커피 한 잔 하자 = Get (행동) 2. 커피 숍에 도착해서, 탁자 위에 커피 두 잔이 있고, 서로 떠들다가 커피나 마시자 = Have (행위) 3. 커피 다 마시고, 또 다른 친구를 만나곤 언제 커피 한 잔 하자 = Do (강조)"
+        },
+        {
+          "point": "핵심 문장을 직접 댓글로 받아 적으며 따라 연습하는 즉각적인 학습 참여",
+          "quote": "Let's do coffee sometime. Let's get coffee."
+        }
+      ],
+      "painPoints": [
+        {
+          "pain": "초보자 입장에서 말할 때 동사별 뉘앙스 차이까지 실시간으로 생각하며 구사하기 어려움",
+          "quote": "저는 그냥 세개다 외워놓고 상황에 따라 말하려구요 ㅋㅋㅋㅋ 솔직히 저런 생각을 하면서 말 못해요 ㅠㅠ 초보자라서...."
+        },
+        {
+          "pain": "배운 표현이 너무 많아 언제 다 익힐지 막막함과 실시간 통역 기기(스마트안경)를 바랄 정도의 학습 피로감",
+          "quote": "아 언제 다배워 ㄷㄷㄷㄷ 스마트안경 보급에 힘써줬으면 좋겠네"
+        },
+        {
+          "pain": "한국어를 배우는 외국인처럼, 하나의 상황에도 표현과 동사가 너무 많아 느끼는 부담감",
+          "quote": "음....쟤네들이 한국어 배울때 뭐가 이렇게 많아 하는 맘을 알겠네"
+        },
+        {
+          "pain": "단순히 buy와 drink를 쓰지 않고 왜 굳이 get과 have를 쓰는지 직관적으로 납득하기 어려움",
+          "quote": "그럼 buy가 있고 drink가 있는데.왜 get have를 쓰는거야 참"
+        },
+        {
+          "pain": "영상에서 배워도 막상 외국인 앞에서는 기억나지 않을 것이라는 실전 인출 불안",
+          "quote": "잘 배웠습니다. 나중에 외국인 만나면 까먹어야지~~"
+        },
+        {
+          "pain": "진행자의 목소리 톤으로 인해 영상 시청에 집중하기 힘든 청취 피로감",
+          "quote": "이 분 목소리가 너무 듣기 힘듬…"
+        }
+      ],
+      "unanswered": [
+        {
+          "question": "일상에서 자주 쓰이는 유사 표현 'grab a coffee'는 어떤 뉘앙스와 차이가 있는지",
+          "quote": "grab a coffee는요?"
+        },
+        {
+          "question": "영상 예문 'We already have coffee.'의 시제를 과거형 'had coffee'로 써야 맞지 않는지",
+          "quote": "We already have coffee. 그런데 had coffee가 맞지 않나요?"
+        },
+        {
+          "question": "'We already have coffee'가 어떻게 '우리는 이미 커피를 마셨어요'라는 뜻이 되는지에 대한 혼란",
+          "quote": "\"We already have coffee \" 우리는 이미 커피를 마셨어요???"
+        },
+        {
+          "question": "'We already have coffee.'의 번역 오류('이미 커피 마셨어요' vs '이미 커피가 있어요' / 'already had coffee') 정정 필요",
+          "quote": "영상 예문으로 제시한 문장 \"We already have coffee.\" 는 \"우리는 이미 커피 마셨어요.\" 가 아니라, \"우리는 이미 커피가 있어요.\" 라고 번역해야 합니다. \"이미 커피 마셨어요.\" 라고 할 때는 \"already had coffee.\" 라고 해야 합니다."
+        },
+        {
+          "question": "관사 'a'를 붙이는 경우(have/get a coffee)와 안 붙이는 경우(do coffee)의 기준이 영상에서 충분히 다뤄지지 않아 헷갈림",
+          "quote": "헷갈릴 수 있는게 관사 a 의 사용유무 입니다 get 이나 have 는 한잔의 의미로 have (get)a coffee 가 일반적표현이고 i can 혹은 i will do coffee 이경우가 관사 a를 사용이 어색합니다. 마시는 행위, 시간에 촛점이맞춰진 표현이라 그렇습니다 . 커피타"
+        },
+        {
+          "question": "직관적인 'buy'와 'drink' 대신 원어민들이 'get'과 'have'를 쓰는 근본적인 이유",
+          "quote": "그럼 buy가 있고 drink가 있는데.왜 get have를 쓰는거야 참"
+        }
+      ],
+      "rawVocabulary": [
+        {
+          "word": "까먹어야지",
+          "quote": "잘 배웠습니다. 나중에 외국인 만나면 까먹어야지~~"
+        },
+        {
+          "word": "커피타임정도는 괜찮아",
+          "quote": "헷갈릴 수 있는게 관사 a 의 사용유무 입니다 get 이나 have 는 한잔의 의미로 have (get)a coffee 가 일반적표현이고 i can 혹은 i will do coffee 이경우가 관사 a를 사용이 어색합니다. 마시는 행위, 시간에 촛점이맞춰진 표현이라 그렇습니다 . 커피타"
+        },
+        {
+          "word": "한 잔 때릴까",
+          "quote": "우리 언제 한 잔 때릴까? 커피 한 잔을 시켜 놓고 그대 올 때를 기다려봐도, 왠일 인지 오지를 않네 내 속을 태우는구려 이런 가사가~"
+        },
+        {
+          "word": "언제 다배워 ㄷㄷㄷㄷ",
+          "quote": "아 언제 다배워 ㄷㄷㄷㄷ 스마트안경 보급에 힘써줬으면 좋겠네"
+        },
+        {
+          "word": "뭐가 이렇게 많아",
+          "quote": "음....쟤네들이 한국어 배울때 뭐가 이렇게 많아 하는 맘을 알겠네"
+        },
+        {
+          "word": "I could use some coffee",
+          "quote": "I could use some coffee"
+        },
+        {
+          "word": "show me the latte",
+          "quote": "I've got the money so show me the latte :)"
+        }
+      ],
+      "sceneToCommentLinks": [
+        {
+          "cause": "영상 예문 'We already have coffee.'와 그 한국어 번역('우리는 이미 커피 마셨어요.') 제시 장면",
+          "reaction": "다수의 시청자가 현재형(have)과 과거형(had)의 의미 차이를 지적하며 번역 오류를 바로잡거나 혼란을 표함",
+          "quote": "영상 예문으로 제시한 문장 \"We already have coffee.\" 는 \"우리는 이미 커피 마셨어요.\" 가 아니라, \"우리는 이미 커피가 있어요.\" 라고 번역해야 합니다. \"이미 커피 마셨어요.\" 라고 할 때는 \"already had coffee.\" 라고 해야 합니다."
+        },
+        {
+          "cause": "영상 예문 'We already have coffee.' 설명 장면",
+          "reaction": "시청자가 과거형 'had coffee'가 맞지 않느냐며 시제 관련 의문을 제기함",
+          "quote": "We already have coffee. 그런데 had coffee가 맞지 않나요?"
+        },
+        {
+          "cause": "커피를 마시다/사다 상황에서 get, have, do의 뉘앙스 차이를 구분해 설명한 장면",
+          "reaction": "시청자가 걷기→커피숍→헤어짐이라는 구체적 상황 예시를 붙여 내용을 재정리함",
+          "quote": "1. 두 친구가 점심 먹고 걸어가면서 우리 커피 한 잔 하자 = Get (행동) 2. 커피 숍에 도착해서, 탁자 위에 커피 두 잔이 있고, 서로 떠들다가 커피나 마시자 = Have (행위) 3. 커피 다 마시고, 또 다른 친구를 만나곤 언제 커피 한 잔 하자 = Do (강조)"
+        },
+        {
+          "cause": "영상에서 'do coffee', 'get coffee', 'have coffee' 예문을 설명한 장면",
+          "reaction": "관사 'a'의 유무가 헷갈릴 수 있다는 점을 짚으며 행위·시간 초점 여부에 따른 관사 사용 팁을 보충함",
+          "quote": "헷갈릴 수 있는게 관사 a 의 사용유무 입니다 get 이나 have 는 한잔의 의미로 have (get)a coffee 가 일반적표현이고 i can 혹은 i will do coffee 이경우가 관사 a를 사용이 어색합니다. 마시는 행위, 시간에 촛점이맞춰진 표현이라 그렇습니다 . 커피타"
+        },
+        {
+          "cause": "영상 속 'Let's do coffee sometime.' 및 'I can do coffee.' 설명 장면",
+          "reaction": "시청자가 해당 두 표현과 한국어 의미를 나란히 받아 적으며 복습함",
+          "quote": "lets do coffee sometime.언제 커피 한잔하자. i can do coffee. 그래 난 커피 괜찮아. ."
+        },
+        {
+          "cause": "화면에 등장한 진행자의 의상(블라우스)",
+          "reaction": "시청자가 진행자의 블라우스가 예쁘다며 외적 스타일에 긍정적인 반응을 남김",
+          "quote": "블라우스 👚 넘 예쁩니다! 😊"
+        },
+        {
+          "cause": "영상 전반의 진행자 음성 및 발성",
+          "reaction": "목소리 때문에 듣기 힘들다는 부정적 시청 피드백을 남김",
+          "quote": "이 분 목소리가 너무 듣기 힘듬…"
+        }
+      ]
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-08T09:03:47.951Z"
+}

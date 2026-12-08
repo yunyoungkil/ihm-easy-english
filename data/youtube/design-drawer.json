@@ -447,12 +447,46 @@
       "createdAt": "2026-12-07T15:36:45.386Z",
       "imagePath": "public/reference/design-drawer/dd-20261208-3/ref.jpg",
       "updatedAt": "2026-12-08T03:44:39.345Z"
+    },
+    {
+      "id": "dd-20261208-4",
+      "inputKind": "video",
+      "source": "https://www.youtube.com/watch?v=M59zhPRXg1I",
+      "title": "How to Edit Instagram Videos With AI (Claude Code)",
+      "intentTags": [
+        "강의·노하우",
+        "자막·타이포",
+        "모션·전환",
+        "편집 호흡",
+        "AI 편집 자동화"
+      ],
+      "intent": "강의·노하우 · 자막·타이포 · 모션·전환 · 편집 호흡 · AI 편집 자동화 · 레퍼런스를 모아 AI로 영상 편집을 자동화하는 워크플로우 방법론 추출용. 레퍼런스 축적은 기존 지식서랍이 맡고 최종 렌더링은 하이퍼프레임을 사용하므로, 영상 속 별도 폴더 생성·프리미어 프로 세팅 내용은 제외하고 적용. 핵심 공정: 02:47 레퍼런스 영상의 편집 스타일·레이아웃·자막·호흡을 AI가 역분석해 내 영상에 이식하는 원리, 03:32 음성·단어별 타임코드 추출 및 무음·NG 자동 컷편집, 06:06 코드 기반 자막·모션그래픽 생성 및 레이어 분리, 10:40 효과음 자동 레이어링과 자연어 피드백 수정 루프",
+      "categories": [
+        "강의·노하우",
+        "자막 모양",
+        "글자 모양",
+        "모션그래픽",
+        "AI 편집 자동화",
+        "화면 구성"
+      ],
+      "targetStages": [
+        "Y2",
+        "Y3",
+        "Y4"
+      ],
+      "status": "queued",
+      "mediaDir": "public/reference/design-drawer/dd-20261208-4",
+      "scenes": [],
+      "picks": [],
+      "createdAt": "2026-12-08T10:52:01.658Z",
+      "updatedAt": "2026-12-08T12:41:19.310Z"
     }
   ],
   "customIntents": [
     "블로그 노하우",
     "스토리보드 참고 이미지",
     "유튜브 운영 강의",
-    "블로그 운영 강의"
+    "블로그 운영 강의",
+    "AI 편집 자동화"
   ]
 }

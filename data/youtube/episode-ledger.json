@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T16:04:02.627Z",
+  "generatedAt": "2026-12-08T16:07:09.091Z",
   "note": "공개한 영상 한 편 = 한 줄. 넣은 재료(비교 시트·기획 근거), 공개 후 7일 결과, 판정 두 가지(기획 성적표와 2축 자동 판정)와 이유를 같은 칸으로 나란히 둔다. 찾을 수 없는 칸은 \"기록 없음\"이고 짐작으로 채우지 않는다. 두 판정은 합치지 않고 엇갈리면 표시만 한다. 매일 새벽 루프가 만든다(손으로 고치지 않는다).",
   "rows": [
     {
@@ -3813,7 +3813,7 @@
         "planning": {
           "label": "보통",
           "verdict": "neutral",
-          "why": "7일 조회 676회, 같은 형식 중앙값 1209회의 0.6배"
+          "why": "7일 조회 676회, 같은 형식 중앙값 1184회의 0.6배"
         },
         "twoAxis": {
           "category": "underperformed_rest",
@@ -3925,7 +3925,7 @@
         "planning": {
           "label": "보통",
           "verdict": "neutral",
-          "why": "7일 조회 1286회, 같은 형식 중앙값 1184회의 1.1배"
+          "why": "7일 조회 1286회, 같은 형식 중앙값 1163회의 1.1배"
         },
         "twoAxis": {
           "category": "true_winner",
@@ -4037,7 +4037,7 @@
         "planning": {
           "label": "안 통함",
           "verdict": "failed",
-          "why": "7일 조회 537회, 같은 형식 중앙값 1209회의 0.4배"
+          "why": "7일 조회 537회, 같은 형식 중앙값 1184회의 0.5배"
         },
         "twoAxis": {
           "category": "underperformed_rest",
@@ -4151,7 +4151,7 @@
         "planning": {
           "label": "보통",
           "verdict": "neutral",
-          "why": "7일 조회 1281회, 같은 형식 중앙값 1184회의 1.1배"
+          "why": "7일 조회 1281회, 같은 형식 중앙값 1163회의 1.1배"
         },
         "twoAxis": {
           "category": "true_winner",
@@ -4263,7 +4263,7 @@
         "planning": {
           "label": "보통",
           "verdict": "neutral",
-          "why": "7일 조회 1171회, 같은 형식 중앙값 1209회의 1배"
+          "why": "7일 조회 1171회, 같은 형식 중앙값 1176회의 1배"
         },
         "twoAxis": {
           "category": "true_winner",
@@ -4375,7 +4375,7 @@
         "planning": {
           "label": "보통",
           "verdict": "neutral",
-          "why": "7일 조회 1221회, 같은 형식 중앙값 1184회의 1배"
+          "why": "7일 조회 1221회, 같은 형식 중앙값 1163회의 1배"
         },
         "twoAxis": {
           "category": "true_winner",
@@ -4453,7 +4453,7 @@
         "time": "20:00"
       },
       "ingredients": {
-        "topic": "기록 없음",
+        "topic": "땡큐 베리 머치의 '베리', 과일 베리가 아닙니다 #영어발음 #shorts",
         "sourcesFromBrief": "기록 없음",
         "sheetRows": "기록 없음",
         "testVariables": "기록 없음",
@@ -4474,25 +4474,28 @@
         "designDrawerRefs": "기록 없음"
       },
       "results": {
-        "ready": false,
-        "views7d": null,
-        "impressions7d": null,
-        "ctr7d": null,
-        "avgViewSec": null,
-        "avgViewPct": null,
-        "stayedPct": null,
-        "subs7d": null
+        "ready": true,
+        "views7d": 159,
+        "impressions7d": 35,
+        "ctr7d": 5.71,
+        "avgViewSec": 21,
+        "avgViewPct": 56.8,
+        "stayedPct": 15.48,
+        "subs7d": 0
       },
       "verdicts": {
         "planning": {
-          "label": "집계 전",
-          "verdict": "pending",
-          "why": "7일 조회 집계 전(공개 10일 뒤 자동으로 받음)"
+          "label": "안 통함",
+          "verdict": "failed",
+          "why": "7일 조회 159회, 같은 형식 중앙값 1184회의 0.1배"
         },
-        "twoAxis": "기록 없음",
+        "twoAxis": {
+          "category": "underperformed_rest",
+          "label": "💤 부진 (휴식)"
+        },
         "disagree": false
       },
-      "reason": "기록 없음"
+      "reason": "공식 판정: **부진 (가설)** — 조회(0.14배)·평균 시청(0.70배)·계속 시청함(15.48%, 쇼츠 중앙값의 절반 이하) 모두 기준선 하회.\n예측과 실제: 공개 전 예측 기록이 없어 대조 불가.\n해석: 계속 시청함이 15.48%로 크게 낮아, 초반 1~2초 이탈 때문에 쇼츠 피드 확산이 초기에 멈춘 것으로 보임(12/09 새벽 공식 `first7d` 수치 확인 후 확정 줄만 보강)."
     },
     {
       "videoId": "0YdM-5SACVw",
@@ -4873,6 +4876,98 @@
           "chars": 37
         },
         "thumbnail": "https://i.ytimg.com/vi/d9ywtP-2i2U/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
+      },
+      "results": {
+        "ready": false,
+        "views7d": null,
+        "impressions7d": null,
+        "ctr7d": null,
+        "avgViewSec": null,
+        "avgViewPct": null,
+        "stayedPct": null,
+        "subs7d": null
+      },
+      "verdicts": {
+        "planning": {
+          "label": "집계 전",
+          "verdict": "pending",
+          "why": "7일 조회 집계 전(공개 10일 뒤 자동으로 받음)"
+        },
+        "twoAxis": "기록 없음",
+        "disagree": false
+      },
+      "reason": "기록 없음"
+    },
+    {
+      "videoId": "fVY5BNQ7Ciw",
+      "episode": "EP33",
+      "folder": "ep33-shorts-swallowed-t",
+      "format": "SHORTS",
+      "title": "버튼과 커튼, 원어민은 '트'를 아예 안 읽고 코로 넘깁니다",
+      "published": {
+        "date": "2026-12-08",
+        "weekday": "화",
+        "time": "20:00"
+      },
+      "ingredients": {
+        "topic": "버튼·커튼·마운틴·임포턴트 — 한국인은 다 '트'를 읽는데 미국 원어민은 '트'를 삼키고 코로 넘기는 일상 단어 네 가지",
+        "sourcesFromBrief": "기록 없음",
+        "sheetRows": {
+          "title": {
+            "origin": "mixed",
+            "why": "49VA7-b8oyc의 한국식 vs 미국식 발음 충격, Ux_M00VVmEU의 발음 챌린지 구도를 흡수하고, 우리 쇼츠 상위 데이터(영어로 시작 0/3 · 구체적 일상 단어 한글 시작)에 맞춰 3가지 서로 다른 앵글로 작성했다."
+          },
+          "thumbnail": {
+            "origin": "mixed",
+            "why": "RQC9PmGzPnE의 실물 클로즈업, 49VA7-b8oyc의 한국식 vs 미국식 2줄 대비, Ux_M00VVmEU의 통과 게이트 구도를 흡수해 서로 다른 컨셉 3종(실물 매크로 / 크림 페이퍼 반전 노트 / 3D 통과 게이트 챌린지)을 설계했다."
+          },
+          "opening": {
+            "origin": "mixed",
+            "why": "49VA7-b8oyc의 0.5초 외래어 충격 훅과 RQC9PmGzPnE의 실물 클로즈업을 결합해, 7.4초 안에 '버튼 반전 훅 → 입 잠금·코 통과 1줄 원리'를 끝낸다."
+          },
+          "flow": {
+            "origin": "ours",
+            "why": "충격 훅(3.6s) → 입 잠금·코 통과 원리(3.8s) → 1번 button 분리·반전(2.8s+3.9s) → 2번 curtain 분리·반전(2.8s+3.9s) → 3번 mountain 분리·반전(2.9s+3.8s) → 무나레이션 3연속 귀 트임(3.8s) → 4번 important 3D 통과 게이트 말하기 챌린지(5.3s) → 스탬프 정답 페이오프(3…"
+          },
+          "visual": {
+            "origin": "ours",
+            "why": "촉각 스튜디오 크래프트(딥 포레스트 그린 × 웜 크림 페이퍼 × 버밀리온 레드 × 머스터드 옐로) 팔레트 위에 실물 매크로 사진 5장과 8가지 서로 다른 레이아웃을 전 컷 가로 정중앙 대칭으로 구성했다."
+          },
+          "reaction": {
+            "origin": "mixed",
+            "why": "Ux_M00VVmEU·w8g6-e9yLP4의 직접 따라 말하기 게이트 통과 참여와 Bxd1XRx25KQ의 고정 댓글 확인 행동을 결합했다."
+          },
+          "ending": {
+            "origin": "mixed",
+            "why": "Bxd1XRx25KQ의 빨간 체크+형광펜 1장 요약을 웜 크림 페이퍼 에디토리얼 스타일로 재해석해 3.6초 재시청 루프를 만든다."
+          },
+          "package": {
+            "origin": "ours",
+            "why": "YouTube Data API 한국 검색 실측(2026-11-20)으로 적중한 10개 태그만 선별했고, 한국어 3종 스킬(humanizer·grammar-checker·style-guide) 기준으로 설명글과 고정 댓글을 다듬었다."
+          }
+        },
+        "testVariables": [
+          {
+            "variable": "촉각 실물 매크로 오브젝트 + '입 잠금 → 코 통과' 물리 다이어그램 & 0.15초 호흡 멈춤",
+            "hypothesis": "단어를 대표하는 초근접 실물 오브젝트(황동 버튼·린넨 커튼·설산·빨간 도장)와 'T를 입에서 잠그고 코로 넘긴다'는 0.15초 호흡 멈춤 시각화를 결합하면, 추상적인 발음 설명보다 3060 시청자의 초반 몰입과 체류가 높아져 계속 시청함이 평소 중앙값(36.33%)을 판정 폭 이상 넘길 것이다(가설)."
+          },
+          {
+            "variable": "게임형 '3D 아치 통과 게이트' 직접 말하기 1.5초 챌린지(컷 9) + 형광펜 체크리스트(컷 11)",
+            "hypothesis": "EP32의 2지선다 퀴즈 대신 418만·372만 회 챌린지 쇼츠에서 검증된 '발음 통과 게이트(1.5초 참여 창)'와 빨간 체크·형광펜 총정리 표를 결합하면 완주율과 재시청·댓글 참여가 함께 오를 것이다(가설)."
+          }
+        ],
+        "lengthSec": 41,
+        "narrationTone": "기록 없음",
+        "publishSlot": "화 20:00",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": false,
+          "number": false,
+          "quote": true,
+          "chars": 33
+        },
+        "thumbnail": "https://i.ytimg.com/vi/fVY5BNQ7Ciw/maxresdefault.jpg",
         "designDrawerRefs": "기록 없음"
       },
       "results": {

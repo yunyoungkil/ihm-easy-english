@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T03:47:40.300Z",
+  "updatedAt": "2026-12-08T16:08:25.243Z",
   "entries": {
     "p_7llCpMpC0": {
       "status": "analyzed",
@@ -1483,6 +1483,151 @@
       "outlierRatio": 2,
       "adTier": "clean",
       "analyzedAt": "2026-12-08T03:04:05.314Z"
+    },
+    "qog146KaPeI": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-최근",
+      "studioFoldsHint": 8,
+      "matchedKeyword": "",
+      "outlierRatio": 8,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-08T09:03:47.951Z"
+    },
+    "UVWcNUd8lpE": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-최근",
+      "studioFoldsHint": 8,
+      "matchedKeyword": "",
+      "outlierRatio": 8,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-08T13:56:42.335Z"
+    },
+    "2kizEI0tW0E": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-키워드",
+      "studioFoldsHint": 8,
+      "matchedKeyword": "",
+      "outlierRatio": 8,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-08T14:43:23.903Z"
+    },
+    "BUR2LfYSuDc": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-최근",
+      "studioFoldsHint": 7,
+      "matchedKeyword": "",
+      "outlierRatio": 7,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-08T15:36:20.736Z"
+    },
+    "Fx0-692r-3s": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-최근",
+      "studioFoldsHint": 7,
+      "matchedKeyword": "",
+      "outlierRatio": 7,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-08T16:00:38.373Z"
+    },
+    "pjkfIN9NcZ0": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-키워드",
+      "studioFoldsHint": 7,
+      "matchedKeyword": "",
+      "outlierRatio": 7,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-08T16:00:38.373Z"
+    },
+    "U5KuW7efLro": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "초기키워드검색",
+      "matchedKeyword": "영어 듣기",
+      "outlierRatio": 85.59,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-08T16:02:55.570Z"
+    },
+    "A7695NrFEu0": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "초기키워드검색",
+      "matchedKeyword": "영어 듣기",
+      "outlierRatio": 64.54,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-08T16:02:55.570Z"
+    }
+  },
+  "channelDefense": {
+    "UCV10iJPWgMrwnbyImNftcAA": {
+      "channelId": "UCV10iJPWgMrwnbyImNftcAA",
+      "channelTitle": "조밥잉글리쉬",
+      "consecutiveUnderperformed": 0,
+      "rankPenalty": 0,
+      "lastUnderperformedAt": null,
+      "dipExemptCount": 0,
+      "restoredReason": null,
+      "history": [
+        {
+          "videoId": "Ng6amm9qFrI",
+          "category": "true_winner",
+          "action": "정상/우대 복구",
+          "at": "2026-11-18T11:00:35Z"
+        }
+      ],
+      "updatedAt": "2026-12-08T16:08:25.243Z"
+    },
+    "UCR8fzJ6zX3HeC2n-agUtyzg": {
+      "channelId": "UCR8fzJ6zX3HeC2n-agUtyzg",
+      "channelTitle": "다니엘 잉글리시 클럽! 다잉클!",
+      "consecutiveUnderperformed": 0,
+      "rankPenalty": 0,
+      "lastUnderperformedAt": null,
+      "dipExemptCount": 0,
+      "restoredReason": null,
+      "history": [
+        {
+          "videoId": "Ng6amm9qFrI",
+          "category": "true_winner",
+          "action": "정상/우대 복구",
+          "at": "2026-11-18T11:00:35Z"
+        }
+      ],
+      "updatedAt": "2026-12-08T16:08:25.243Z"
+    },
+    "UCE7K7KI2DVAUxleiclgFukA": {
+      "channelId": "UCE7K7KI2DVAUxleiclgFukA",
+      "channelTitle": "렉스쌤의 왕초보영어훈련소",
+      "consecutiveUnderperformed": 0,
+      "rankPenalty": 0,
+      "lastUnderperformedAt": null,
+      "dipExemptCount": 0,
+      "restoredReason": null,
+      "history": [
+        {
+          "videoId": "Ng6amm9qFrI",
+          "category": "true_winner",
+          "action": "정상/우대 복구",
+          "at": "2026-11-18T11:00:35Z"
+        }
+      ],
+      "updatedAt": "2026-12-08T16:08:25.243Z"
+    }
+  },
+  "outcomeFeedbackSummary": {
+    "updatedAt": "2026-12-08T16:08:25.243Z",
+    "recordedCount": 26,
+    "counts": {
+      "record_only": 12,
+      "underperformed_rest": 8,
+      "true_winner": 5,
+      "topic_worked_fix_content": 1,
+      "pending": 10
     }
   }
 }

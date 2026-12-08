@@ -1,0 +1,158 @@
+{
+  "videoId": "BUR2LfYSuDc",
+  "matchedKeyword": "",
+  "sourceTag": "조사탭-쇼츠-최근",
+  "analysisModels": [
+    "gemini-4-hydrogen-high"
+  ],
+  "transcriptSource": "youtube",
+  "collectedVia": [
+    "인사이트 조사탭"
+  ],
+  "studioFoldsHint": 7,
+  "format": "쇼츠",
+  "title": "'일회용품' 영어로 하면? #shorts",
+  "channelId": "UCQu6uQEnCNKD8BeYmgoLEeA",
+  "channelTitle": " 부산영어방송 Busan English Broadcasting",
+  "publishedAt": "2026-11-24T11:19:48Z",
+  "durationSec": 10,
+  "stats": {
+    "viewCount": 27323,
+    "likeCount": 346,
+    "commentCount": 3
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-08T15:36:20.736Z",
+    "outlierRatio": 7,
+    "ratioDenominator": null,
+    "ratioPeerCount": 0,
+    "ratioStatus": "ok",
+    "ratioReason": "같은 형식 비교 영상이 0편뿐이라(최소 5편) 표본 부족으로 판정 보류",
+    "ratioSource": "유튜브 스튜디오",
+    "computedRatio": null
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 3,
+    "keptCount": 2,
+    "droppedByRule": {
+      "ownerOrLink": 0,
+      "praiseOrEmoji": 0,
+      "commercialInquiry": 0,
+      "techComplaint": 0,
+      "tooShort": 1
+    }
+  },
+  "quoteVerification": {
+    "total": 15,
+    "verified": 15,
+    "dropped": 0,
+    "passRate": 100
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "일상 한국어 핵심어 작은따옴표 강조 + 직관적 번역 질문형('영어로 하면?') + 포맷 태그(#shorts)",
+        "why": "누구나 자주 쓰는 생활 단어('일회용품')를 제시한 뒤 바로 영어로 말할 수 있는지 묻는 질문으로 지식 공백과 확인 욕구를 자극하며, 10초 쇼츠라는 짧은 러닝타임과 결합해 부담 없이 정답을 확인하려는 즉각적 클릭을 유도함",
+        "quote": "'일회용품' 영어로 하면? #shorts"
+      },
+      "descriptionPattern": {
+        "structure": "본문 문장이나 링크 없이 주제 키워드(#일회용품), 영어 학습·회화 광범위 키워드(8개), 라디오·팟캐스트 클립 포맷 및 영문 키워드(8개) 등 총 17개 해시태그만 한 줄로 나열한 순수 태그 나열형 구조",
+        "tags": [
+          "#일회용품",
+          "#영어",
+          "#영어공부",
+          "#영어단어",
+          "#영어표현",
+          "#영어회화",
+          "#유용한영어표현",
+          "#원어민영어",
+          "#원어민회화",
+          "#라디오",
+          "#영어라디오",
+          "#팟캐스트",
+          "#영어팟캐스트",
+          "#팟캐스트클립",
+          "#radio",
+          "#podcast",
+          "#podcastclips"
+        ],
+        "quote": "#일회용품 #영어 #영어공부 #영어단어 #영어표현 #영어회화 #유용한영어표현 #원어민영어 #원어민회화 #라디오 #영어라디오 #팟캐스트 #영어팟캐스트 #팟캐스트클립 #radio #podcast #podcastclips"
+      },
+      "synergy": "제목에서 '일회용품' 번역 질문으로 호기심을 자극하고 #shorts로 쇼츠 포맷을 명시한 뒤, 설명란에서 주제·영어학습·라디오/팟캐스트 클립 해시태그를 촘촘히 배치해 10초 쇼츠 알고리즘 색인과 영어 학습자 유입 시너지를 극대화한다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "핵심 어휘 'Single use items.'를 부연 설명 없이 단독 명사구로 먼저 제시해 초반 주의를 집중시키는 훅",
+        "quote": "Single use items."
+      },
+      "curiosityOpenClose": {
+        "what": "첫 문장에서 'Single use items.'만 던져 무슨 맥락인지 호기심을 연 뒤, 이어지는 문장에서 줄이려는 실천 의도를 밝혀 바로 해소함",
+        "quote": "Single use items. I'm trying to cut out using single use items."
+      },
+      "causality": {
+        "what": "명시적 인과 접속사(because, so 등)는 나타나지 않으며, 주제 제시 직후 이를 줄이려는 화자의 행동 목표로 단순 연결됨",
+        "quote": "I'm trying to cut out using single use items."
+      },
+      "openLoops": [
+        {
+          "what": "어떤 일회용품을 어떻게 줄이고 있는지 구체적 예시나 다음 설명을 기대하게 하며 문장이 마무리됨",
+          "quote": "I'm trying to cut out using single use items."
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "짧은 3단어 명사구 단문에서 완전한 현재진행형 구어체 문장으로 길이와 문장 구조를 전환함",
+          "quote": "Single use items. I'm trying to cut out using single use items."
+        }
+      ],
+      "viewerActions": [
+        {
+          "what": "직접적인 명령문이나 행동 요청 표현은 없으며, 1인칭 실천 진술('I'm trying to')을 통해 일회용품 사용 습관을 돌아보게 하는 간접 환기만 존재함",
+          "quote": "I'm trying to cut out using single use items."
+        }
+      ],
+      "evidenceOrAnalogy": {
+        "what": "별도의 비유나 객관적 근거 수치는 포함되지 않고, 화자 본인의 실천 사례를 직접 진술하는 데 그침",
+        "quote": "I'm trying to cut out using single use items."
+      },
+      "speechAndPacing": {
+        "what": "짧은 명사구 뒤 마침표로 호흡을 한 번 끊은 다음, 축약형('I'm')을 사용한 자연스러운 구어체 문장으로 핵심 표현을 반복해 리듬감을 만듦",
+        "quote": "Single use items. I'm trying to cut out using single use items."
+      },
+      "endingPayoff": {
+        "what": "첫 문장의 핵심 구문('Single use items')을 마지막 문장 끝에 동일하게 다시 배치('single use items.')하여 문맥을 완성하고 주제를 회수함",
+        "quote": "Single use items. I'm trying to cut out using single use items."
+      }
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [
+        {
+          "pain": "알고 있는 표현인 'Disposable'을 같은 맥락에서 써도 되는지 판단이 서지 않는 혼란",
+          "quote": "Disposable 은요.."
+        }
+      ],
+      "unanswered": [
+        {
+          "question": "'Disposable'도 해당 맥락에서 사용할 수 있는지 여부",
+          "quote": "Disposable도 되나요?"
+        },
+        {
+          "question": "'Disposable'의 사용 가능 여부 및 뉘앙스 차이에 대한 추가 설명 요청",
+          "quote": "Disposable 은요.."
+        }
+      ],
+      "rawVocabulary": [
+        {
+          "word": "Disposable",
+          "quote": "Disposable도 되나요?"
+        }
+      ],
+      "sceneToCommentLinks": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-08T15:36:20.736Z"
+}

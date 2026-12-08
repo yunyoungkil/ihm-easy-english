@@ -1,0 +1,320 @@
+{
+  "videoId": "Fx0-692r-3s",
+  "matchedKeyword": "",
+  "sourceTag": "조사탭-롱폼-최근",
+  "analysisModels": [
+    "gemini-4-hydrogen-high"
+  ],
+  "transcriptSource": "youtube",
+  "collectedVia": [
+    "인사이트 조사탭"
+  ],
+  "studioFoldsHint": 7,
+  "format": "롱폼",
+  "title": "The Pronunciation Test: 25 Words You're Probably Saying Wrong",
+  "channelId": "UCITRdg1QRLSgyKQCgqBYVig",
+  "channelTitle": "Janhavi Panwar",
+  "publishedAt": "2026-11-26T13:26:10Z",
+  "durationSec": 632,
+  "stats": {
+    "viewCount": 359856,
+    "likeCount": 2418,
+    "commentCount": 134
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-08T16:00:38.373Z",
+    "outlierRatio": 7,
+    "ratioDenominator": 17665.5,
+    "ratioPeerCount": 12,
+    "ratioStatus": "ok",
+    "ratioReason": null,
+    "ratioSource": "유튜브 스튜디오",
+    "computedRatio": 20.37
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 107,
+    "keptCount": 86,
+    "droppedByRule": {
+      "ownerOrLink": 1,
+      "praiseOrEmoji": 0,
+      "commercialInquiry": 0,
+      "techComplaint": 0,
+      "tooShort": 20
+    }
+  },
+  "quoteVerification": {
+    "total": 56,
+    "verified": 56,
+    "dropped": 0,
+    "passRate": 100
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "퀴즈·테스트 포맷('The Pronunciation Test') + 구체적 수치('25 Words') + 오류 가능성 지적('You're Probably Saying Wrong')",
+        "why": "자신의 발음 실력을 점검하고 싶은 자기 검증 욕구와 '익숙한 단어를 잘못 발음하고 있을지 모른다'는 손실 회피·오류 교정 심리를 자극해 롱폼 클릭을 유도한다.",
+        "quote": "The Pronunciation Test: 25 Words You're Probably Saying Wrong"
+      },
+      "descriptionPattern": {
+        "structure": "도발적 질문 및 게이미피케이션 규칙(3단계+최종 보스, 댓글 점수 공유) → 무료 연습 서비스(Echo) CTA → 난이도별 챕터 타임스탬프 → 테스트 단어 25개 전체 목록 → 점수 구간별 등급(0–25점) → 해시태그 → 크리에이터 소개·강좌 링크·SNS 및 문의처",
+        "tags": [
+          "#EnglishPronunciation",
+          "#SpokenEnglish",
+          "#LearnEnglish",
+          "#EnglishSpeaking",
+          "#JanhaviPanwarI’m"
+        ],
+        "quote": "25 everyday words. 3 levels. 1 final boss. I show you a word, you say it OUT LOUD, then I tell you the right way. 1 point for every correct answer. Keep count a"
+      },
+      "synergy": "제목에서 '25단어 발음 테스트'와 '틀리고 있을 가능성'으로 도전 심리를 자극하고, 설명란이 이를 3단계·최종 보스 게임 규칙과 점수 등급·댓글 인증 구조로 구체화해 632초 롱폼의 시청 지속과 참여를 끌어낸다. 또한 챕터·25개 단어 리스트·Echo 무료 체험 링크를 함께 배치해 복습과 서비스 전환까지 자연스럽게 연결한다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "시청자의 발음 실력에 직접 질문을 던지고 즉시 테스트 참여를 제안하는 초반 3초 훅",
+        "quote": "여러분의 발음은 얼마나 좋으신 가요? 이 테스트를 한번 해보세요."
+      },
+      "curiosityOpenClose": {
+        "what": "뻔한 묵음 단어 대신 매일 쓰는 단어에서 절반이 틀릴 것이라 예고해 호기심을 열고, 후반부에서 철자를 먼저 읽는 습관이라는 원인으로 해소한다",
+        "quote": "이번 테스트는 다릅니다. Wednesday 는 없습니다. Colonel (대령 ) 도 없고요. 이 단어 들은 여러분 이 집에서, 직장에서, 부엌에서 매일 쓰는 단어들 입니다. 그리고 저는 여러분 중 절반은 분명 잘못 발음 하고 있다고 확신 합니다."
+      },
+      "causality": {
+        "what": "25개 단어의 오발음이 개별 문제가 아니라 듣기 전에 철자부터 읽는 습관이라는 단일 원인에서 비롯된다는 인과 연결",
+        "quote": "오늘의 거의 모든 실수는 같은 원인에서 비롯 됩니다. 우리는 영어 를 듣기 전에 읽 습니다."
+      },
+      "openLoops": [
+        {
+          "what": "총 25개 단어, 3단계 레벨, 마지막 보스 스테이지라는 구조적 예고로 끝까지 시청하게 만드는 오픈 루프",
+          "quote": "총 25 개의 단어, 세 개의 레벨 과 마지막 보스 스테이지가 있습니다 ."
+        },
+        {
+          "what": "레벨 3 종료 직후 최종 보스 단어의 정체를 질문으로 띄워 호기심을 유지하는 오픈 루프",
+          "quote": "이제 3 단계가 끝났지만, 아직 최종 보스가 남아 있습니다. 이 단어는 무엇 일까요?"
+        },
+        {
+          "what": "문제 풀이를 마친 뒤 최종 점수 등급 공개를 예고하는 오픈 루프",
+          "quote": "자, 여러분 결과는 어떤가요? 결과는 어떤가요? 이제 최종 점수 입니다."
+        },
+        {
+          "what": "점수 발표 이후 이 테스트가 드러내는 핵심 메시지를 예고하는 오픈 루프",
+          "quote": "이 테스트가 진정 으로 보여주는 것은 바로 이것 입니다 ."
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "단어 퀴즈 흐름을 끊고 중간 소감과 흔한 오답 언급 후 레벨 2로 전환하는 단계 변주",
+          "quote": "레벨 1은 여기까지 입니다. 잘 하셨나요? 여덟 개 다 맞히 셨다면, 진심으로 존경 합니다. 대부분 'oven' 이랑 'says' 에서 최소 두 개 는 틀리 거든요. 그럼 이제 레벨 2 로 갑시다."
+        },
+        {
+          "what": "레벨 2 종료 시점에 누적 점수를 점검하고 시청자를 격려하며 호흡을 환기하는 전환",
+          "quote": "좋아요. 레벨 2는 여기까지 입니다. 16 문제 중 현재 점수 입니다. 10 점 넘으 셨다면, 저 를 믿으 세요. 이거 보는 대부분의 사람들 보다 잘 하시는 겁니다."
+        },
+        {
+          "what": "고난도 레벨 3 진입과 함께 도발적인 멘트로 긴장감을 높이는 분위기 전환",
+          "quote": "레벨 3 입니다. 좋아요. 이제 좀 겁 먹으 셨으면 좋겠네요."
+        },
+        {
+          "what": "시청자의 예상 오발음을 유머러스하게 찌르며 단조로운 정답 해설 흐름에 변주를 주는 구간",
+          "quote": "네 ? 혹시 지금까지 계속 밈 ( meme) 이라고 발음 하셨다면 정말 죄송 합니다. 조금 뜨끔 하신 분들 도 계시 겠지만, 이것은 밈 입니다 ."
+        }
+      ],
+      "viewerActions": [
+        {
+          "what": "단순 시청을 넘어 화면을 보며 직접 소리 내어 읽도록 참여를 유도하는 행동 지시",
+          "quote": "제가 단어를 보여 드릴 겁니다. 여러분은 소리 내어 읽으 세요. 몇 초간 시간이 주어 집니다. 네, 정말로 소리 내어 읽으 셔야 해요."
+        },
+        {
+          "what": "스스로 발음을 확인하고 점수를 매기게 해 게임처럼 몰입시키는 행동 유도",
+          "quote": "소리 내어 제대로 발음 했다면 1 점 주세요."
+        },
+        {
+          "what": "최종 보스 단어를 화자의 박자에 맞춰 반복 발음하도록 이끄는 실습 유도",
+          "quote": "저를 따라 해 보세요. 앙-트레-프레-너. 앙트레 프레 너. 앙트레 프레 너."
+        },
+        {
+          "what": "매일 발음 연습을 이어갈 수 있도록 서비스(Echo) 가입을 유도하는 전환 행동 유도",
+          "quote": "그리고 이를 매일 연습 하고 싶다면 에코 (Echo) 에 가입 하세요."
+        },
+        {
+          "what": "총점과 가장 어려웠던 단어를 댓글로 공유하도록 참여를 이끄는 아웃트로 행동 유도",
+          "quote": "그리고 여러분 이 25 점 만점에 몇 점을 받았 는지 댓글로 남겨 주시고, 어떤 단어 가 가장 어려웠 는지 알려 주셨으면 좋겠네요."
+        }
+      ],
+      "evidenceOrAnalogy": {
+        "what": "테스트에 나온 oven과 recipe 사례를 구체적 증거로 들어 철자가 발음을 속이는 현상을 입증",
+        "quote": "Oven 은 오븐처럼 보이지만, 실제로는 어븐 (ʌvən) 입니다. 그렇죠? Recipe는 리 시트처럼 보이지만 , 실제로는 레시피 입니다. 맞나요 ?"
+      },
+      "speechAndPacing": {
+        "what": "시청자의 속마음을 대신 말해주는 1인 다역 화법과 짧은 문장 끊기로 경쾌한 도입부 리듬을 형성",
+        "quote": "여러분들이 무슨 생각을 하는지 다 압니다. 존비, 이런 테스트는 이미 많이 해봤 어. Wednesday ( 수요일), vegetable (채소 ), comfortable (편안한 ). 다 아는 것들이 잖아."
+      },
+      "endingPayoff": {
+        "what": "테스트 전체를 통해 드러난 오발음 문제를 해결할 단 하나의 실천 팁을 제시하며 주제를 회수하는 마무리",
+        "quote": "그래서 제 한 가지 팁을 드립니다. 새로운 단어를 배울 때 마다, 직접 말하기 전에 먼저 찾아서 들어 보세요 . 딱 한 번만 들어 보세요. 수년 동안 잘못 발음 하는 것을 피할 수 있습니다."
+      }
+    },
+    "comments": {
+      "resonated": [
+        {
+          "point": "단계별(Level 1~3·최종 단어) 발음 테스트 형식이 성취감과 참여 욕구(점수 공유)를 강하게 자극함",
+          "quote": "LEVEL 1: 9/10 LEVEL 2: 4/6 LEVEL 3: 6/8 AND I EVEN GOT THE FINAL WORD CORRECT !! 🥳 THAT MEANS 20/25"
+        },
+        {
+          "point": "발표·큰 무대에서 자신을 돋보이게 하기 위해 발음을 교정하고 업그레이드하는 취지에 공감함",
+          "quote": "Guys , why is everyone giving an explanation about English is not our language so we have our own version of it. Any kind of English or pronunciation videos are"
+        },
+        {
+          "point": "발음 실수를 줄이고 정확히 배우는 데 실용적이며 매일 챙겨 보는 유익한 영상으로 평가함",
+          "quote": "I daily watch your informative videos everyday to improve my accent more ❤😊 love you, respect you. From Pakistan"
+        },
+        {
+          "point": "인도식 억양 티가 나지 않는 진행자의 발음과 억양에 대한 호감",
+          "quote": "Ima new hereee....& I loveee ur accent, honestly ur pronunciation isn't makin' me feelin' tht u're an Indian"
+        },
+        {
+          "point": "실제 헷갈리던 단어(entrepreneur 등)의 정확한 발음을 영상 덕분에 알게 됨",
+          "quote": "THE WHOLE MARKS ARE FROM 18 TO 21 FROM 25 AND I AM A STUDENT OF CLASS 7 BEFORE YOUR VIDEEO I TRY TO PRONOUNCE THE WORD ENTRWEPRENUER AND NOW I KNOW THE PRONOUNC"
+        },
+        {
+          "point": "영어는 글로벌 소통 수단일 뿐 원어민 억양까지 강요할 필요는 없다는 문제의식에 높은 공감",
+          "quote": "Chinese bahut garv se mandarin use krte hain or hum indians apni language me hi comfortable kyun ni hote... Globalization ke liye english aana jaroori hai... Bu"
+        }
+      ],
+      "painPoints": [
+        {
+          "pain": "인도식 영어 발음을 '틀린 발음'으로 규정짓는 시선에 대한 반감과 위축감",
+          "quote": "What you're calling wrong pronunciation is actually Indian English pronunciation Indian pronunciation is often much clearer and more straightforward and we know"
+        },
+        {
+          "pain": "tortoise, debris, caveat, façade 등 철자와 발음이 어긋나는 특정 단어들에서 반복적으로 막힘",
+          "quote": "Scored 23/25! I’m happy with my score, but there’s always room for improvement. I got tortoise and debris wrong, so I guess I have a little more practising to d"
+        },
+        {
+          "pain": "says, oven, façade처럼 익숙하거나 한 번 들어본 단어도 막상 테스트에서 정확히 발음하지 못해 좌절함",
+          "quote": "Level 1 : 7/8(stuck in says as a sez) Level 2 : 15/16 or 8/8 Level 3 : 23/25 or 7/8( stuck in façade ) I heard it before but only one time so I forget it but ya"
+        },
+        {
+          "pain": "읽기·듣기(무자막 이해)는 되지만 말하기와 조동사(could/must/may/might/would) 활용이 안 돼 큰 무대 발화에 막힘을 겪음",
+          "quote": "Help guys No matter how hard I try but my English is Not improving like I cam understand any Video without subtitles I cam read even and listen and write but I"
+        },
+        {
+          "pain": "영어 자체의 난이도와 25문제 중 1~2점 수준의 낮은 성취도로 인한 무력감",
+          "quote": "English is hard for me btw I'm dyinggggggggg💔"
+        },
+        {
+          "pain": "서투른 힌디어에는 관대하면서 인도인의 서투른 영어만 촌스럽게 취급하는 이중 잣대에 대한 박탈감",
+          "quote": "Ye foreigners to kabhi hmari hindi ka accent ni seekh paye... Or wo hume tooti footi hindi bolte cute lgte hain😢or hum tooti footi english me ganwar kyun...? E"
+        }
+      ],
+      "unanswered": [
+        {
+          "question": "기초(0레벨)부터 고급까지 이어지는 발음 강의 및 체계적 학습법 요청",
+          "quote": "2/ 25 Please pronunciation basic se advanced tak ki lekar aaao pronunciation please humble request to you Jhanvi mam 🙏🙏🙏🙏🙏🙏"
+        },
+        {
+          "question": "0레벨에서 영어를 어떻게 시작해야 하는지에 대한 입문 가이드 요청",
+          "quote": "0 level se english sikhna kese start kre plz help me"
+        },
+        {
+          "question": "영상 속 발음과 같은 사운드 연습을 어디서 어떻게 해야 하는지 질문",
+          "quote": "Aise sound practice kaha se kare please help me ma'am mujhe bhi aapki tarah bolna hai"
+        },
+        {
+          "question": "다음 영상에서는 facade 같은 단어의 뜻(의미)도 함께 알려달라는 요청",
+          "quote": "next time add the meanings too because what is facade"
+        },
+        {
+          "question": "Echo 사용법에 대한 질문",
+          "quote": "Please tell me how to use Echo"
+        },
+        {
+          "question": "피부 톤 변화·광채 비결(스킨케어/화이트닝)에 대한 반복 질문",
+          "quote": "Janhavi please tell me how you change your skintone and glowing skin 😅❤"
+        },
+        {
+          "question": "촬영에 사용한 카메라·휴대폰 기종 질문",
+          "quote": "Kis camera ya phone ka use karti hu di?"
+        }
+      ],
+      "rawVocabulary": [
+        {
+          "word": "broke my heart",
+          "quote": "debris was the word that broke my heart"
+        },
+        {
+          "word": "glowing like a flashlight",
+          "quote": "Everything is fine, but what is the *raaz* behind her transformation? Her skin is glowing like a flashlight!"
+        },
+        {
+          "word": "making us fool",
+          "quote": "My English teacher he is also like you good at every accent he told us the pronunciation of penchant and we were really shocked why the English spellings are ma"
+        },
+        {
+          "word": "Final boss",
+          "quote": "1 -5/8 2 -11/18 6/8 3 -dont even ask 😂 Final boss - yeahhh I did it 🎉"
+        },
+        {
+          "word": "I'm dyinggggggggg💔",
+          "quote": "English is hard for me btw I'm dyinggggggggg💔"
+        },
+        {
+          "word": "tooti footi english me ganwar",
+          "quote": "Ye foreigners to kabhi hmari hindi ka accent ni seekh paye... Or wo hume tooti footi hindi bolte cute lgte hain😢or hum tooti footi english me ganwar kyun...? E"
+        },
+        {
+          "word": "crazzzyy brooo",
+          "quote": "damnn gurll>> not her indian accent slipping out of no where nd then shes tryyna make up for that using her american accent like??>> bruhhhh but tbh the way u p"
+        },
+        {
+          "word": "Abey bhaii😂😂",
+          "quote": "Abey bhaii😂😂 mere hard level mai full points aaye aur easy mai 3😂😂"
+        }
+      ],
+      "sceneToCommentLinks": [
+        {
+          "cause": "진행자가 인도식 발음을 '틀린 발음(wrong pronunciation)'으로 지칭하며 영국·미국식 발음을 기준으로 제시한 장면",
+          "reaction": "인도 영어는 유효한 영어 변이이며 악센트를 틀렸다고 낙인찍지 말라는 최다 좋아요 반발이 발생함",
+          "quote": "What you're calling wrong pronunciation is actually Indian English pronunciation Indian pronunciation is often much clearer and more straightforward and we know"
+        },
+        {
+          "cause": "영상 속 진행자의 달라진 외모와 유독 밝게 빛나는 피부 톤",
+          "reaction": "발음 학습 내용과 무관하게 '비결(raaz)이 무엇이냐', '손전등처럼 빛난다'는 외모·스킨케어 질문이 댓글 상위권과 다수를 점유함",
+          "quote": "Everything is fine, but what is the *raaz* behind her transformation? Her skin is glowing like a flashlight!"
+        },
+        {
+          "cause": "배경에 진열된 수많은 트로피와 수상 내역이 화면에 노출됨",
+          "reaction": "진행자의 성취에 압도되거나 자신의 인생 업적과 비교하는 반응이 나옴",
+          "quote": "I'm in 10th rn, and I got 16/25 I think it's kinda impressive, but I need to improve more. Well thank you this test really helped a lot, also i got mesmerized b"
+        },
+        {
+          "cause": "진행자가 영상 중 vegetable의 첫 발음을 w처럼 발음했다가 이후 교정해 말한 장면",
+          "reaction": "미국 미시간 원어민 시청자가 인도인 지인들에게서도 흔히 보는 특징이라며 지역별 발음 차이를 짚어줌",
+          "quote": "Pronunciation can vary quite a bit from one region to another. I hear native speakers pronounce the h in vehicle fairly often (maybe a third of the time). The h"
+        },
+        {
+          "cause": "진행자가 미국식 발음 예시에서 Iron을 'eye-run'으로 발음한 대목",
+          "reaction": "미국식 발음은 'eye-urn'이지 'eye-run'이 아니라며 진행자의 발음 오류를 역지적함",
+          "quote": "You pronounced the word Iron wrong in American English pronunciation. It's eye-urn not eye-run."
+        },
+        {
+          "cause": "진행자가 인도식 억양이 새어 나오자 미국식 억양으로 덮으려 하거나 시청자를 가르치듯 과장되게 발음하는 태도",
+          "reaction": "시청자를 처음 영어 듣는 사람처럼 대한다며 불편함과 비판을 드러냄",
+          "quote": "damnn gurll>> not her indian accent slipping out of no where nd then shes tryyna make up for that using her american accent like??>> bruhhhh but tbh the way u p"
+        },
+        {
+          "cause": "Level 1~3에 이어 마지막 정답 공개 전 '최종 단어(Final Word)' 문제를 제시하는 구간",
+          "reaction": "정답 공개 전에 맞혔다는 성취감이나 마지막 단어까지 맞혀 총점을 자랑하는 반응이 이어짐",
+          "quote": "I guessed the last word before revealing 😂"
+        },
+        {
+          "cause": "Tortoise가 'tortus'로 발음됨을 알려주고 facade 등을 뜻 설명 없이 발음 문제로만 출제한 구간",
+          "reaction": "철자와 다른 발음에 충격을 받거나 다음에는 단어 뜻도 함께 넣어달라고 요청함",
+          "quote": "Damnn.. Tortoise is pronounced tortus😳"
+        }
+      ]
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-08T16:00:38.373Z"
+}

@@ -1,0 +1,323 @@
+{
+  "videoId": "A7695NrFEu0",
+  "matchedKeyword": "영어 듣기",
+  "sourceTag": "초기키워드검색",
+  "analysisModels": [
+    "gemini-4-hydrogen-high"
+  ],
+  "transcriptSource": "youtube",
+  "collectedVia": [
+    "API 자동 수집"
+  ],
+  "format": "롱폼",
+  "title": "효율적인 영어 듣기 트레이닝（중급 레벨） – 영어회화 독학",
+  "channelId": "UCTYQzAi6YOcgv2mkzsfzmpA",
+  "channelTitle": "Kendra's Language School",
+  "publishedAt": "2020-01-28T23:00:00Z",
+  "durationSec": 12109,
+  "stats": {
+    "viewCount": 2178494,
+    "likeCount": 19346,
+    "commentCount": 181
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-08T16:02:55.570Z",
+    "outlierRatio": 64.54,
+    "ratioDenominator": 33755,
+    "ratioPeerCount": 29,
+    "ratioStatus": "ok",
+    "ratioReason": null,
+    "ratioSource": "우리 계산"
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 174,
+    "keptCount": 56,
+    "droppedByRule": {
+      "ownerOrLink": 1,
+      "praiseOrEmoji": 51,
+      "commercialInquiry": 0,
+      "techComplaint": 2,
+      "tooShort": 64
+    }
+  },
+  "quoteVerification": {
+    "total": 59,
+    "verified": 59,
+    "dropped": 0,
+    "passRate": 100
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "가치 수식어 + 괄호 난이도 타겟팅 + 대시 구분 독학 키워드 결합",
+        "why": "'효율적인'으로 시간 대비 학습 성과를 기대하게 하고, '（중급 레벨）'로 자신의 수준에 맞는지 즉시 판별해 클릭 부담을 낮춘다. 여기에 '영어회화 독학'을 덧붙여 별도 강의 없이 혼자 연습하려는 학습자의 검색 의도와 자기주도 학습 욕구를 정확히 겨냥한다.",
+        "quote": "효율적인 영어 듣기 트레이닝（중급 레벨） – 영어회화 독학"
+      },
+      "descriptionPattern": {
+        "structure": "성과 기대 1줄 도입 → 4회 재생 학습 절차(자연 속도 2회 추측 → 쉬운 발음·속도 2회 + 자막 정답 확인) 설명 → 해시태그 없이 '영어회화 흘려듣기' 키워드 소제목 아래 동일 시리즈 및 회화 영상 10개 링크 리스트 배치",
+        "tags": [],
+        "quote": "녹음본은 총 4회 재생됩니다. 우선, 자연스러운 속도로 2회 재생되어, 듣고 어떤 내용인지를 추측할 수 있습니다. 다음으로, 이해하기 쉬운 발음과 속도로 2회 재생한 후, 화면에 자막을 표시해 드려서 정답을 확인할 수 있게 됩니다."
+      },
+      "synergy": "제목에서 '효율적인 듣기 트레이닝'과 '중급·독학'이라는 명확한 목적과 대상을 약속해 클릭을 유도하고, 설명란에서는 '자연 속도 2회 추측→느린 속도 2회→자막 확인'이라는 체계적인 4회 반복 설계를 제시해 12,109초 롱폼 영상의 활용법과 학습 효율을 설득한다. 하단 '영어회화 흘려듣기' 시리즈 링크 묶음은 독학 학습자의 연속 재생과 채널 내 체류로 자연스럽게 이어지게 한다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "별도 인사나 배경 설명 없이 바로 영어 리스닝 연습 시작을 선언하고 음악과 함께 긴급 행동을 촉구하는 첫 예문으로 즉시 몰입을 유도하는 오프닝 훅",
+        "quote": "let's practice listening in English [Music] it is necessary for you to go there immediately"
+      },
+      "curiosityOpenClose": {
+        "what": "소문이나 미스터리한 사건을 암시하는 예문으로 호기심을 연 뒤, 스토리 전개 대신 한국어 해석(자막상 음성인식 전사)과 영어 1회 재확인으로 문장 단위 궁금증만 해소하고 넘어가는 구조",
+        "quote": "his absence gave birth to all sorts of rumors his absence gave birth to all sorts of rumors his absence gave birth to all sorts of rumors create osakan yo Gotti"
+      },
+      "causality": {
+        "what": "독립된 단문 반복 드릴 속에서도 이유 접속사(because)를 통해 '누군가 브레이크를 조작함 → 차가 충돌함'이라는 명확한 인과 관계를 한 문장 안에 담아 맥락 이해력을 높이는 구간",
+        "quote": "he crashed his car because someone tampered with the brakes"
+      },
+      "openLoops": [
+        {
+          "what": "사건의 주체를 묻는 미결 의문문('누가 이런 일을 했는지 아느냐')으로 청자의 호기심을 자극하는 질문형 오픈 루프",
+          "quote": "do you have any idea who would do this"
+        },
+        {
+          "what": "구체적 배경이 생략된 긴박한 상황('위기 시 선생님께 연락해야 한다')을 제시해 전후 맥락을 상상하게 만드는 상황적 오픈 루프",
+          "quote": "in a crisis you must get in touch with your teacher"
+        },
+        {
+          "what": "단정적 결론 대신 추측 표현('폭설과 관련이 있어 보였다')으로 여운을 남기는 사건 암시형 오픈 루프",
+          "quote": "the accident seemed to have something to do with the heavy snow"
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "동일 문장 3회 반복 패턴 속에서 시제와 주어-동사 구조(I open → I opened → the door opened)를 미세하게 변주해 청취 집중도를 깨우는 문장 변주",
+          "quote": "as soon as I open the door they ran away as soon as I opened the door they ran away as soon as the door opened they ran away"
+        },
+        {
+          "what": "사역 구문(make a monkey climb)을 2회 반복한 뒤 3번째에 의미상 주어 구문(for a monkey to climb)으로 문형을 전환해 패턴 이탈을 주는 변주",
+          "quote": "it is easy to make a monkey climb a tree it is easy to make a monkey climb a tree it is easy for a monkey to climb a tree"
+        },
+        {
+          "what": "평서문 위주의 연속 나열 중간에 2인칭 현재완료 의문문을 배치해 어조와 문장 호흡을 환기하는 전환",
+          "quote": "have you ever seen such a beautiful sunset"
+        }
+      ],
+      "viewerActions": [
+        {
+          "what": "영상 시작과 동시에 시청자에게 영어 듣기 연습에 함께 참여할 것을 직접 제안하는 명시적 행동 유도",
+          "quote": "let's practice listening in English"
+        },
+        {
+          "what": "2인칭 청자에게 직접 묻는 의문문을 배치해 수동적 청취에서 벗어나 스스로 질문의 뜻을 즉시 떠올리도록 유도",
+          "quote": "what do you want to be when you grow up"
+        },
+        {
+          "what": "대화형 역할 분담 문장을 반복 들려주어 시청자가 실제 회화 상황의 화자·청자 역할을 대입해 따라 말하도록 유도",
+          "quote": "you do your part and I'll do the rest"
+        }
+      ],
+      "evidenceOrAnalogy": {
+        "what": "어렵고 막막한 탐색 상황을 '건초 더미에서 바늘 찾기'라는 직관적 비유(직유법)로 제시해 표현의 이미지를 즉각 각인시키는 구간",
+        "quote": "it is like looking for a needle in a haystack"
+      },
+      "speechAndPacing": {
+        "what": "영어 3회 연속 발화 → 한국어 해석(자막상 음성인식 오탈자 전사 구간) → 영어 1회 최종 확인으로 구성된 3-1-1 리듬이 일정한 훈련 호흡을 유지",
+        "quote": "this place has a mysterious atmosphere to it this place has a mysterious atmosphere to it this place has a mysterious atmosphere to it equal symbol to nikki fai"
+      },
+      "endingPayoff": {
+        "what": "전체 학습 요약이나 아웃트로·구독 유도 같은 별도의 마무리 회수 없이, 기존 예문 드릴을 마친 직후 다음 문장을 시작하는 도중에 자막이 그대로 끊기며 종료됨",
+        "quote": "the accident seemed to have something to do with the heavy snow she was advised by him to go"
+      }
+    },
+    "comments": {
+      "resonated": [
+        {
+          "point": "정상 속도의 남성 음성과 느리고 또박또박한 여성 음성의 2단계 발음 구성",
+          "quote": "정상 속도로 말해주는 남성 목소리와 조금 천천히 또박또박 해 주는 여성분의 음성 다 좋습니다. 감사합니다ㅡ"
+        },
+        {
+          "point": "표준적이고 또렷한 여성 원어민 발음으로 인한 높은 청취 및 학습 효과",
+          "quote": "공부하는데 최고입니다 여성의 발음이 확실히 또렷하게 잘들리네요"
+        },
+        {
+          "point": "따라 말하기(섀도잉) 및 발음 교정 연습에 적합한 구성",
+          "quote": "저는 따라하면서 발음 교정에 참 좋아요."
+        },
+        {
+          "point": "반복 청취를 통한 실질적인 듣기 실력 향상 체감",
+          "quote": "이거 듣고 듣기실력 많이 올렸습니다 ~"
+        },
+        {
+          "point": "실생활에 유용한 표현 수록 및 반복 학습 효율",
+          "quote": "유용한 표현이 많아 대단히 도움이 잘되고있읍니다 꾸준히 연마하고있읍니다."
+        },
+        {
+          "point": "화면 없이 소리만 들으며 공부하기 좋은 한국어 번역 포함",
+          "quote": "번역이 있어서 그냥들으면서 공부하기가좋은데요"
+        },
+        {
+          "point": "70대 고령 학습자도 부담 없이 들을 수 있는 친절한 학습 콘텐츠",
+          "quote": "나이 70이 넘어서도 들어보니 정말 좋군요. 열심히 듣겠습니다"
+        }
+      ],
+      "painPoints": [
+        {
+          "pain": "남성 음성의 빠른 속도·저음·비음 및 연음으로 인한 음절 누락과 청취 난항",
+          "quote": "반복해서 들으면 더 잘 들리겠지만 인공지능 목소리인 것을 감안하더라도 여자 목소리는 또박또박하고 좀 느리게 내느라 너무 하이 톤이라 귀가 아플 정도이고, 남자 목소리는 빠른 속도를 내려다 보니 너무 비음(저음의 콧소리)에 음절이 일부씩 사라져 나오지 않는 문장들이 있는 것 같습니다. 여"
+        },
+        {
+          "pain": "저음 남성 화자의 발음이 잘 들리지 않고 뭉개지는 문제",
+          "quote": "저음의 남성이 하는 말은 알아듣기 힘듭니다. 하이톤의 음성이 훨씬 좋습니다."
+        },
+        {
+          "pain": "짧고 쉬운 문장임에도 원어민 속도가 빨라 청취에 막힘을 느낌",
+          "quote": "짧고 쉬운 문장인데도 빠르고 잘 안 들리네요. 한 번 끝까지 해 볼께요. 좋은 컨텐츠 감사합니당"
+        },
+        {
+          "pain": "중급 난이도 체감이 예상보다 높아 좌절감을 느낌",
+          "quote": "난 중급도 안되나바이 엉엉 ㅠㅠ😢"
+        },
+        {
+          "pain": "한국어 안내 음성이 지나치게 느려 학습 시간 낭비로 느껴짐",
+          "quote": "저도 듣기영상 참많이 봤는데 이영상 너무좋습니다. 그런데 한국말로하는부분이 너무느려서 시간이 좀 아깝다는 생각이 듭니다."
+        },
+        {
+          "pain": "문장 간 효과음(띵소리)이 수면 중 청취를 방해함",
+          "quote": "띵소리가 자면서 듣기는 거슬려 못듣고갑니다."
+        },
+        {
+          "pain": "어색하고 부자연스러운 한국어 번역/해석 품질",
+          "quote": "좋긴 한데 해석이 구려요 ㅠㅠ"
+        },
+        {
+          "pain": "화면 자막과 실제 오디오 문장이 일치하지 않는 오류",
+          "quote": "45 자막: It is easy for a monkey to climb a tree. 음성: It is easy to make a monkey climb a tree. 가끔 음성과 자막이 일치하지 않는군요. 그렇지만 대체로 영어공부에 도움이 되고 있습니다."
+        },
+        {
+          "pain": "예문 내 일본 관련 어휘가 빈번하게 등장하는 것에 대한 불편감",
+          "quote": "다 좋은데. 은연중 일본에 댄한 단어들이 넘 많이 나와서 . . ."
+        }
+      ],
+      "unanswered": [
+        {
+          "question": "고급(상급) 과정 및 뉴스·시사 주제 후속 영상 제작 요청",
+          "quote": "고급과정도 해주세요. 뉴스 시사주제로요"
+        },
+        {
+          "question": "상급 자료나 다른 중급 영어 영상 보유 여부에 대한 질문",
+          "quote": "중급영어 영상이 이거뿐인가요? 찾아도 없어서요 기초영어만 너무 많네요TT"
+        },
+        {
+          "question": "한국어 음성이 제거되거나 볼륨이 줄어든 버전 제작 요청",
+          "quote": "이것도 한국어 음성 없는 버전 만들어주세요 내용은 좋습니다"
+        },
+        {
+          "question": "영상 속 한글·영어 문장 스크립트(글자문서) 제공 여부 문의",
+          "quote": "여기서 말하는 한글과 영어문장 글자문서는 받아 볼 수 없을까요?"
+        },
+        {
+          "question": "영국식 발음 버전 업로드 요청",
+          "quote": "항상 감사합니다. 영국발음으로도 올려주시면 안될까요?"
+        },
+        {
+          "question": "청취자가 듣고 따라 말할 수 있는 2회 정도 발화 기회(공백) 요청",
+          "quote": "청취자가 듣고 말할 기회를 2번 정도 주면 더 좋겠습니다."
+        },
+        {
+          "question": "5번 문장의 남성 음성(As soon as I opened the door)과 화면·여성 음성(As soon as the door opeded) 불일치에 대한 질문",
+          "quote": "훌륭한 동영상입니다. 영어 듣기 훈련에 아주 좋은 교잽니다. 질문이 있어요. 5번 문장을 들어보면 남자분의 발음은 #5 As soon as I opened the door, .... 인데 교재(화면)와 여자의 발음은 As soon as the door opeded,... 로 들리거든요."
+        },
+        {
+          "question": "계속 들었을 때 토익 LC 청취 실력 향상 여부에 대한 질문",
+          "quote": "초급보다 확실히 어렵네요 ㅠㅠ 이거 계속 듣다보면 토익 LC도 잘 들릴까요..?? 그리고 좋은 영상 감사합니다!"
+        },
+        {
+          "question": "실제 원어민의 말하기 속도가 영상보다 훨씬 빠른지에 대한 질문",
+          "quote": "거의 90%이상 들리데, 실제 외국인들은이거보다 훨씬 빠른가요?"
+        }
+      ],
+      "rawVocabulary": [
+        {
+          "word": "연음적 발음 catch",
+          "quote": "참으로 우수한 최고의 프로그램입니다 첫번 째 원어민의 연음적 발음 catch에 어려움이 있습니다 그러나 두번 째 여성 원어민의 발음이 위낙 standard적이라 아주 도움이 되는 프로그램입니다 거듭 감사를 드리며 지속적으로 공부해나가겠습니다"
+        },
+        {
+          "word": "하이 톤이라 귀가 아플 정도",
+          "quote": "반복해서 들으면 더 잘 들리겠지만 인공지능 목소리인 것을 감안하더라도 여자 목소리는 또박또박하고 좀 느리게 내느라 너무 하이 톤이라 귀가 아플 정도이고, 남자 목소리는 빠른 속도를 내려다 보니 너무 비음(저음의 콧소리)에 음절이 일부씩 사라져 나오지 않는 문장들이 있는 것 같습니다. 여"
+        },
+        {
+          "word": "비음(저음의 콧소리)",
+          "quote": "반복해서 들으면 더 잘 들리겠지만 인공지능 목소리인 것을 감안하더라도 여자 목소리는 또박또박하고 좀 느리게 내느라 너무 하이 톤이라 귀가 아플 정도이고, 남자 목소리는 빠른 속도를 내려다 보니 너무 비음(저음의 콧소리)에 음절이 일부씩 사라져 나오지 않는 문장들이 있는 것 같습니다. 여"
+        },
+        {
+          "word": "초등학교 선생님 처럼 발음",
+          "quote": "남성분은 일반 적인 속도 보다는 조금 느리지만 여자분은 초등학교 선생님 처럼 발음 해주네요. 애들 학교 빠지면 영어 못하는 부모에게 오피스에서 전화로 확인해주는 선생님 처럼 여자분 발음 입니다. ㅎㅎ"
+        },
+        {
+          "word": "섀도잉",
+          "quote": "음..문장만 조금 길어지고 발음은 너무나도 또박또박하네요.... 듣기가 늘기엔 한계가 있을거 같은데... 너무 잘 들려요...요놈으로 섀도잉 공부해봐야겠네요... 감사합니다.."
+        },
+        {
+          "word": "듣기 숙달",
+          "quote": "듣기 숙달하는데 딱 이야요!"
+        },
+        {
+          "word": "해석이 구려요",
+          "quote": "좋긴 한데 해석이 구려요 ㅠㅠ"
+        },
+        {
+          "word": "띵소리",
+          "quote": "띵소리가 자면서 듣기는 거슬려 못듣고갑니다."
+        },
+        {
+          "word": "난 중급도 안되나바이 엉엉",
+          "quote": "난 중급도 안되나바이 엉엉 ㅠㅠ😢"
+        },
+        {
+          "word": "남자 목소리 별로 여자목소리 깨끗",
+          "quote": "남자 목소리 별로 여자목소리 깨끗"
+        }
+      ],
+      "sceneToCommentLinks": [
+        {
+          "cause": "첫 번째 남성 음성(빠른 속도·저음)과 두 번째 여성 음성(느리고 또렷한 톤)의 교차 재생 구조",
+          "reaction": "여성 음성은 발음 교정과 청취에 도움이 되지만, 남성 음성은 음절이 뭉개지고 여성 음성은 하이톤이라 귀가 아프다는 양면 반응 발생",
+          "quote": "반복해서 들으면 더 잘 들리겠지만 인공지능 목소리인 것을 감안하더라도 여자 목소리는 또박또박하고 좀 느리게 내느라 너무 하이 톤이라 귀가 아플 정도이고, 남자 목소리는 빠른 속도를 내려다 보니 너무 비음(저음의 콧소리)에 음절이 일부씩 사라져 나오지 않는 문장들이 있는 것 같습니다. 여"
+        },
+        {
+          "cause": "5번 문장(#5) 재생 구간에서 남성 음성, 여성 음성, 화면 텍스트 간 문장 불일치",
+          "reaction": "시청자가 남성 발음과 화면·여성 발음의 차이를 직접 짚어내며 오류 여부 질문",
+          "quote": "훌륭한 동영상입니다. 영어 듣기 훈련에 아주 좋은 교잽니다. 질문이 있어요. 5번 문장을 들어보면 남자분의 발음은 #5 As soon as I opened the door, .... 인데 교재(화면)와 여자의 발음은 As soon as the door opeded,... 로 들리거든요."
+        },
+        {
+          "cause": "45번 문장 구간에서 화면 자막(for a monkey to climb)과 실제 음성(make a monkey climb) 불일치",
+          "reaction": "자막과 음성이 가끔 맞지 않는다고 구체적인 문장 원문을 인용해 지적",
+          "quote": "45 자막: It is easy for a monkey to climb a tree. 음성: It is easy to make a monkey climb a tree. 가끔 음성과 자막이 일치하지 않는군요. 그렇지만 대체로 영어공부에 도움이 되고 있습니다."
+        },
+        {
+          "cause": "영어 문장 뒤 한국어 자막 및 한국어 번역 음성 내레이션 삽입",
+          "reaction": "글자 자막만으로 뜻 파악이 충분하므로 한국어 음성 볼륨을 줄여달라는 요청 발생",
+          "quote": "한국어 소리는 조금 작게 작게 넣어주세요. 글자 자막이 있어서 충분히 한숙어뜻은 알수있어요"
+        },
+        {
+          "cause": "문장 전환 시 삽입된 '띵' 알림 효과음",
+          "reaction": "수면 학습용으로 틀어놓는 시청자가 효과음에 방해받아 이탈",
+          "quote": "띵소리가 자면서 듣기는 거슬려 못듣고갑니다."
+        },
+        {
+          "cause": "초급 대비 길어진 문장과 또박또박한 낭독 톤",
+          "reaction": "실전 듣기 향상에는 한계가 있겠으나 섀도잉(따라 말하기) 연습용으로 활용하겠다고 반응",
+          "quote": "음..문장만 조금 길어지고 발음은 너무나도 또박또박하네요.... 듣기가 늘기엔 한계가 있을거 같은데... 너무 잘 들려요...요놈으로 섀도잉 공부해봐야겠네요... 감사합니다.."
+        },
+        {
+          "cause": "예문 내 일본 관련 단어들의 반복 등장",
+          "reaction": "전반적인 콘텐츠 만족도와 별개로 일본 관련 어휘 비중이 과도하다는 거부감 표출",
+          "quote": "다 좋은데. 은연중 일본에 댄한 단어들이 넘 많이 나와서 . . ."
+        }
+      ]
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-08T16:02:55.570Z"
+}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-09",
   "note": "썸네일·문구·제목 사례집. 읽는 법: npm run packaging-cases(목록 전체) → --show로 고른 3~5개 원본과 그림을 직접 연다. 숫자는 유튜브 연동 실측값.",
   "cases": [
     {
@@ -764,7 +764,7 @@
     },
     {
       "id": "auto-sh-ctap9me8nq",
-      "status": "active",
+      "status": "archived",
       "addedAt": "2026-12-01",
       "addedBy": "자동 수집 (gemini-3.5-flash)",
       "source": "trend",
@@ -833,7 +833,7 @@
     },
     {
       "id": "auto-lf-ldouqa0h4ua",
-      "status": "active",
+      "status": "archived",
       "addedAt": "2026-12-01",
       "addedBy": "자동 수집 (gemini-3.5-flash)",
       "source": "trend",
@@ -2413,6 +2413,144 @@
         "xMedian": 1,
         "image": "images/packaging-cases/auto-sh-hiqpwllgw-contrast.jpg",
         "diff": "대조 영상은 말하는 도중 찍힌 흐릿한 자막 캡처 위주지만, 잘된 영상은 화면 상단에 커다란 100만 달러 그래픽과 동그라미 쳐진 4만 달러 수치를 배치해 모바일 쇼츠 피드에서 즉각 시선을 끕니다."
+      }
+    },
+    {
+      "id": "auto-lf-enkxtjiryq",
+      "status": "active",
+      "addedAt": "2026-12-09",
+      "addedBy": "자동 수집 (gemini-3.5-flash)",
+      "source": "trend",
+      "videoId": "eNkxTjirY-Q",
+      "channel": "Cleo Abram",
+      "genre": "해외 기술·교양",
+      "format": "LONGFORM",
+      "images": [
+        "images/packaging-cases/auto-lf-enkxtjiryq-default.jpg"
+      ],
+      "title": "The Sun Is Weirder Than You Think",
+      "thumbText": "NOT BURNING",
+      "variants": "",
+      "numbers": {
+        "views": 10369447,
+        "subs": 9220000,
+        "channelMedian": 2681430,
+        "xMedian": 3.87,
+        "checkedAt": "2026-12-09",
+        "note": "같은 채널·형식 최근 5편 중앙값 대비(공개 69일째)."
+      },
+      "credit": "thumbnail",
+      "creditWhy": "태양이 불타고 있지 않다는 상식 파괴 문구(NOT BURNING)와 태양 내부 대류 단면도가 시청자의 기존 지식을 즉각 의심하게 만들어 강한 클릭을 유발했습니다.",
+      "analysis": {
+        "synergy": "제목에서 '태양은 생각보다 이상하다'고 분위기를 조성하고, 썸네일에서 '타는 것이 아니다'라는 구체적인 상식 파괴 명제를 얹어 궁금증을 극대화합니다.",
+        "curiosity": "태양이 불타는 불꽃 덩어리가 아니라면, 도대체 어떻게 저렇게 엄청난 빛과 열을 내고 있는지에 대한 지적 공백이 발생합니다.",
+        "clickDesire": "당연하게 믿었던 상식이 틀렸음을 깨닫고, 영상 속에서 그 진짜 원리를 빠르게 확인해 지적 쾌감을 얻고 싶은 심리입니다.",
+        "camera": "좌측에 입을 벌려 진심으로 놀란 표정의 인물 얼굴을 배치하고, 우측에 거대한 태양 단면 그래픽을 꽉 차게 둔 대조 구도입니다.",
+        "graphics": "검은 우주 배경 위로 붉은 태양 내부와 대비되는 형광 연두색의 굵은 샌드세리프 폰트를 사용해 모바일에서도 한눈에 읽힙니다.",
+        "emotion": "지적 경외감, 충격, 의외성에서 오는 순수한 호기심입니다.",
+        "promise": "우리가 태양에 대해 잘못 알고 있던 사실과 진짜 작동 원리를 명쾌하게 설명해 줄 것이라는 기대감입니다.",
+        "aiLook": "고대비 폰트와 선명한 3D 대류 그래픽 덕분에 작은 스마트폰 화면에서도 가독성과 시각적 인지 속도가 매우 뛰어납니다.",
+        "eyeOrder": {
+          "first": "밝은 형광 연두색 텍스트 'NOT BURNING'",
+          "second": "입을 벌리고 놀라워하는 인물 표정",
+          "shrink": "태양 내부의 대류 순환 화살표 및 세부 단면"
+        }
+      },
+      "transfer": "당연히 맞다고 믿는 발음·표현에 대해 '그 뜻/소리 아님'식의 상식 파괴 텍스트와 놀라는 인물 표정을 배치해 지적 호기심을 건드립니다.",
+      "notTransferable": "고품질 3D 과학 그래픽 연출과 해외 대형 우주/과학 채널 특유의 범지구적 호기심 주제성",
+      "makeWith": [
+        "knowledge/thumbnail-strategy.md#사례집과 제작 자료에서 출발한다"
+      ],
+      "tags": {
+        "emotion": [
+          "충격",
+          "호기심"
+        ],
+        "device": [
+          "상식 파괴",
+          "고대비 폰트"
+        ],
+        "situation": [
+          "우주 과학"
+        ]
+      },
+      "usedIn": [],
+      "contrast": {
+        "videoId": "YkEwyFpxWFc",
+        "title": "The Most Likely Place to Find Aliens",
+        "views": 2681430,
+        "xMedian": 1,
+        "image": "images/packaging-cases/auto-lf-enkxtjiryq-contrast.jpg",
+        "diff": "대조 영상은 보라색 행성을 가리키며 'HERE?'라는 평범한 질문을 던졌으나, 본 영상은 모두가 아는 태양이 '타지 않는다'는 파격적인 명제를 형광 대형 폰트로 또렷하게 꽂아 넣었습니다."
+      }
+    },
+    {
+      "id": "auto-sh-vbwdswbfllc",
+      "status": "active",
+      "addedAt": "2026-12-09",
+      "addedBy": "자동 수집 (gemini-3.5-flash)",
+      "source": "trend",
+      "videoId": "VBWDsWBfLLc",
+      "channel": "English with Lucy",
+      "genre": "해외 영어 학습",
+      "format": "SHORTS",
+      "images": [
+        "images/packaging-cases/auto-sh-vbwdswbfllc-default.jpg"
+      ],
+      "title": "Stop saying \"it's cold\".",
+      "thumbText": "'bitter' /'bɪtə/",
+      "variants": "",
+      "numbers": {
+        "views": 289310,
+        "subs": 14300000,
+        "channelMedian": 98410.5,
+        "xMedian": 2.94,
+        "checkedAt": "2026-12-09",
+        "note": "같은 채널·형식 최근 30편 중앙값 대비(공개 94일째)."
+      },
+      "credit": "mixed",
+      "creditWhy": "대조 영상은 평범한 나열식 제목과 긴 설명 텍스트를 쓴 반면, 잘된 영상은 'It's cold 쓰지 마'라는 강한 금지형 제목과 썸네일의 직관적인 대체 단어('bitter')가 완벽한 시너지를 냈습니다.",
+      "analysis": {
+        "synergy": "제목이 'It's cold라고 하지 마라'라며 시청자의 언어 습관을 지적하고, 썸네일이 그 직관적 대안인 'bitter' 단어와 발음기호를 즉시 보여주어 흥미를 유발합니다.",
+        "curiosity": "늘 쓰던 'it's cold' 대신 추위를 표현할 때 'bitter'를 어떻게 자연스럽게 사용하는지 궁금하게 만듭니다.",
+        "clickDesire": "쉬운 표현을 넘어 더 고급스럽고 자연스러운 원어민 단어를 빠르게 습득하고 싶어집니다.",
+        "camera": "정면을 응시하는 인물 상반신 샷으로, 시청자와 눈을 맞추며 또렷한 표정으로 메시지를 전달합니다.",
+        "graphics": "밝은 연두색 배경 위 글래스모피즘 형태의 네온 테두리 박스를 써서 단어와 IPA 발음기호가 한눈에 들어오게 디자인했습니다.",
+        "emotion": "내가 쓰던 익숙한 표현을 개선하고 싶은 욕구와 새로운 단어를 배우는 지적 유희를 자극합니다.",
+        "promise": "짧은 시간 안에 추위를 나타내는 실용적인 고급 단어와 accurate한 발음을 배울 수 있음을 약속합니다.",
+        "aiLook": "모바일 피드에서 글자가 명확하게 읽히며 인위적인 과장 없이 깔끔한 고화질 이미지를 유지합니다.",
+        "eyeOrder": {
+          "first": "상단 네온 박스의 'bitter' 단어",
+          "second": "인물의 또렷한 눈빛과 표정",
+          "shrink": "기타 긴 설명이나 그래픽 요소 배제"
+        }
+      },
+      "transfer": "흔히 쓰는 한국식 영어 표현을 금지하는 제목을 달고, 썸네일에는 대체할 핵심 단어 1개만 크게 제시하세요.",
+      "notTransferable": "서구권에서 익숙한 IPA 발음기호 직관성이나 인물의 인지도 및 외모적 매력은 그대로 복제하기 어렵습니다.",
+      "makeWith": [
+        "knowledge/thumbnail-strategy.md"
+      ],
+      "tags": {
+        "emotion": [
+          "호기심",
+          "학습욕구"
+        ],
+        "device": [
+          "금지형제목",
+          "대체단어"
+        ],
+        "situation": [
+          "표현교정"
+        ]
+      },
+      "usedIn": [],
+      "contrast": {
+        "videoId": "9Rjqe84zSAQ",
+        "title": "5 everyday phrases that make you sound advanced",
+        "views": 103582,
+        "xMedian": 1.05,
+        "image": "images/packaging-cases/auto-sh-vbwdswbfllc-contrast.jpg",
+        "diff": "대조 영상은 'I COMPLETELY AGREE'라는 긴 문장과 평범한 팁 제목을 사용했지만, 잘된 영상은 단어 하나와 발음기호만 깔끔하게 배치하고 제목에서 널리 쓰이는 표현을 금지하여 직관성을 높였습니다."
       }
     }
   ]

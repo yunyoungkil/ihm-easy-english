@@ -1,0 +1,349 @@
+{
+  "videoId": "U5KuW7efLro",
+  "matchedKeyword": "영어 듣기",
+  "sourceTag": "초기키워드검색",
+  "analysisModels": [
+    "gemini-4-hydrogen-high"
+  ],
+  "transcriptSource": "youtube",
+  "collectedVia": [
+    "API 자동 수집"
+  ],
+  "format": "롱폼",
+  "title": "효율적인 영어 듣기 트레이닝 - 자연스러운 영어 발음을 들으며 연습하세요",
+  "channelId": "UCTYQzAi6YOcgv2mkzsfzmpA",
+  "channelTitle": "Kendra's Language School",
+  "publishedAt": "2019-06-23T23:00:01Z",
+  "durationSec": 12309,
+  "stats": {
+    "viewCount": 2889084,
+    "likeCount": 28683,
+    "commentCount": 233
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-08T16:02:55.570Z",
+    "outlierRatio": 85.59,
+    "ratioDenominator": 33755,
+    "ratioPeerCount": 29,
+    "ratioStatus": "ok",
+    "ratioReason": null,
+    "ratioSource": "우리 계산"
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 225,
+    "keptCount": 77,
+    "droppedByRule": {
+      "ownerOrLink": 1,
+      "praiseOrEmoji": 33,
+      "commercialInquiry": 0,
+      "techComplaint": 0,
+      "tooShort": 114
+    }
+  },
+  "quoteVerification": {
+    "total": 65,
+    "verified": 65,
+    "dropped": 0,
+    "passRate": 100
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "핵심 가치('효율적인 ~ 트레이닝') 선제시 + 하이픈(-) 구분 후 구체적 실천 행동('자연스러운 ~ 들으며 연습하세요') 결합",
+        "why": "'효율적인'과 '트레이닝'이라는 단어는 단기간에 체계적인 실력 향상을 원하는 학습자의 성과 욕구와 신뢰감을 자극한다. 이어서 '자연스러운 영어 발음을 들으며 연습하세요'라는 구문은 실제 원어민 발음에 대한 니즈를 충족시키는 동시에, 부담 없이 틀어두고 들으며 훈련할 수 있다는 낮은 진입 장벽을 제시해 12309초(약 3시간 25분) 분량의 롱폼 클릭 부담을 낮춘다.",
+        "quote": "효율적인 영어 듣기 트레이닝 - 자연스러운 영어 발음을 들으며 연습하세요"
+      },
+      "descriptionPattern": {
+        "structure": "시리즈 및 변형 버전 링크 3종(👉 이모지 강조) → 원어민 발음 반복 학습 효과 및 4회 재생 학습법(자연 속도 2회 → 쉬운 발음·속도 2회 → 자막 정답 확인) 안내 → 핵심 용도 키워드('일상대화 흘려듣기') → 채널 내 유사 회화·듣기 영상 7종 링크 목록 순으로 구성된 링크 순환형 구조(해시태그 미사용)",
+        "tags": [],
+        "quote": "녹음본은 총 4회 재생됩니다. 우선, 자연스러운 속도로 2회 재생되어, 듣고 어떤 내용인지를 추측할 수 있습니다. 다음으로, 이해하기 쉬운 발음과 속도로 2회 재생한 후, 화면에 자막을 표시해 드려서 정답을 확인할 수 있게 됩니다."
+      },
+      "synergy": "제목에서 내세운 '효율적인 트레이닝'과 '자연스러운 영어 발음 연습'의 근거를 설명란의 4회 반복 재생 커리큘럼(자연 속도 추측 → 쉬운 속도 청취 → 자막 확인)으로 명확히 뒷받침해 이탈을 줄인다. 또한 설명란 상·하단에 배치된 후속·난이도별 버전 및 '일상대화 흘려듣기' 관련 영상 링크 10개가 롱폼 시청 전후의 연계 시청을 유도한다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "인사나 배경 설명 없이 'let's practice listening in English'로 학습 행동을 즉시 선언하고 배경음악과 첫 예문을 바로 제시해 초반 이탈을 막는 직진형 오프닝",
+        "quote": "let's practice listening in English [Music] would you please write your name here"
+      },
+      "curiosityOpenClose": {
+        "what": "질문형 예문 자체의 궁금증과 함께, 영어 문장을 3회 연속 들려주어 뜻을 유추하게 만든 뒤 한국어 해석을 제시하고 영어를 1회 재확인하는 구조로 청취 호기심을 열고 해소함",
+        "quote": "what is the difference between a and B what is the difference between a and B what is the difference between a and B a you are PA Tainan Juanita what is the dif"
+      },
+      "causality": {
+        "what": "문장 간 서사적 인과 연결은 없는 독립 예문 나열형 구성이나, 개별 예문 내부에서는 'due to'나 조건 결핍처럼 명확한 원인-결과 관계를 담은 문장을 배치해 의미 단위를 직관적으로 전달함",
+        "quote": "due to bad weather the plane was late due to bad weather the plane was late due to bad weather the plane was late action or 'when a PNG guy on Tucker Sunita due"
+      },
+      "openLoops": [
+        {
+          "what": "한국어 해석이 나오기 전까지 영어 문장을 3회 연속 반복 제시해 청자가 의미를 스스로 떠올리며 대기하게 만드는 구간별 미니 오픈 루프",
+          "quote": "that's what we want to know that's what we want to know that's what we want to know Kakashi li kaigu incognita that's what we want to know"
+        },
+        {
+          "what": "자막 마지막이 문장 완결 없이 중간에서 끊겨 다음 문장과 해석이 제시되지 않은 채 미해결 상태로 종료됨",
+          "quote": "a driver was sleeping in the"
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "동일 문장 3회 반복 패턴 도중 'home'이 'at home'으로 바뀌어 미세한 표현 변주를 줌",
+          "quote": "I'm not always home on Sundays I'm not always home on Sundays I'm not always at home on Sundays Danny needed a handsome cheap a Mingus and Anita I'm not always"
+        },
+        {
+          "what": "축약형 'I'm'을 2회 반복한 뒤 비축약형 'I am'으로 전환해 발음·리듬 변화를 줌",
+          "quote": "I'm going to start I'm going to start I am going to start Nannan to Nevada and Tamim Nita I am going to start"
+        },
+        {
+          "what": "조동사 축약('I'd prefer' / 'I'd like')에서 일반 현재형('I prefer' / 'I like')으로 패턴을 변주함",
+          "quote": "I'd prefer meat to fish I'd prefer meat to fish I prefer meat to fish vanishing Zambo de jeugd to amnesia i prefer meat to fish"
+        }
+      ],
+      "viewerActions": [
+        {
+          "what": "영상 시작과 동시에 시청자의 듣기 훈련 참여를 직접 요청함(구독·좋아요·댓글 등 별도 채널 CTA는 자막에 나타나지 않음)",
+          "quote": "let's practice listening in English"
+        }
+      ],
+      "evidenceOrAnalogy": {
+        "what": "통계나 외부 근거 제시 대신, 비밀 누설을 콩을 쏟는 것에 빗댄 관용적 비유 표현을 포함해 일상 상황 예문 위주로 학습 내용을 전달함",
+        "quote": "don't spill the beans don't spill the beans don't spill the beans puto Pamir a pagina son Allendale don't spill the beans"
+      },
+      "speechAndPacing": {
+        "what": "부연 설명이나 추임새 없이 '영어 3회 반복 → 한국어 해석 1회 → 영어 1회 확인'의 고정된 5단계 호흡 리듬을 짧은 일상 단문 중심으로 일정하게 유지함",
+        "quote": "would you please write your name here would you please write your name here would you please write your name here yogi tongs in a room a subtlety and kiss Anita"
+      },
+      "endingPayoff": {
+        "what": "학습 정리나 마무리 인사 없이 마지막 예문 세트가 끝난 직후 다음 문장 도입부만 남긴 채 중도 절단 형태로 끝남",
+        "quote": "fruits have seeds in them fruits have seeds in them fruits have seeds in them is will gain energy guys some needa fruits have seeds in them a driver was sleepin"
+      }
+    },
+    "comments": {
+      "resonated": [
+        {
+          "point": "한국인 대상 영어 교육 영상이지만 외국인이 영어 문장을 통해 한국어를 배우는 역방향 학습 자료로도 높은 호응을 얻음",
+          "quote": "제가 이렇게 한국어를 연습하고 있어요"
+        },
+        {
+          "point": "영어 문장을 매개로 한국어 표현을 함께 익힐 수 있어 정보량이 풍부하다는 긍정 평가",
+          "quote": "Well...I'm watching this to learn Korean through English phrases bcz this way gives us more information"
+        },
+        {
+          "point": "67세 고령 학습자도 리스닝 기초에 대한 두려움을 깨고 도전할 수 있을 만큼 알맞은 난이도와 속도",
+          "quote": "하여간 나는 올해중으로 Listening 기초는 마무리 짓겠습니다. 어디까지가 기초인지 경계는 모호 하지만요. Reading은 어느정도 합니다. 너무나 겁먹었던 듣기를 공부하기 알맞게 올려 주셔서 감사합니다. 내게 시간이 그리 많지 않습니다. 67세 입니다. 단어는 막히지 않는군요. 기"
+        },
+        {
+          "point": "집안일(빨래 개기)을 하면서도 쉐도잉이 가능한 효율성과 일상 회화 패턴 실용성에 대한 공감",
+          "quote": "처음엔 정말 안들린다는 생각에 고통스러웠는데 점점 들려요. 빨래 개면서 쉐도잉하고 있어요. 정말 효율적인 듣기 트레이닝이예요. 일상에서 자주 쓰는 회화 패턴 문장이라 영어로 말할 때도 도움이 되요"
+        },
+        {
+          "point": "초보자용 실용 표현을 매일 반복 청취하며 실제 언어교환 스터디까지 도전하는 학습 동기 부여",
+          "quote": "저 같은 초보자를 위한 꿀같은 표현들 너무 좋아서 매일 듣고 있어요!!ㅠㅠ 저번주부터 언어교환101 영어스터디에 첫 참석해서 외국인이랑 처음으로 대화를 했는데 저는 너무 초보자라서 진짜 머리속도 하얘지고 문장으로 아니라 단어단어만 떠오르고 그랬거든요… 그때 미국리더분이 Don't be"
+        },
+        {
+          "point": "들리지 않았던 부분을 바로 확인하고 점검할 수 있는 학습 구조",
+          "quote": "바로바로 잘 안들렸던거 체크할 수 있어서 좋아여!! 열심히 들을 게요~ 감사합니당"
+        },
+        {
+          "point": "소리 선제시 → 자막 확인 → 한국어 해석 순서가 히어링 훈련에 가장 바람직하다는 구성 공감",
+          "quote": "가장 히어링하기 좋은 내용 같습니다 처음 소리 들려주고 그 다음 자막 보여주고 마지막 한국말을 들려주는 것이 가장 바람직합니다"
+        },
+        {
+          "point": "남성 화자의 빠른 발음이 실제 원어민 회화 속도에 가까워 실전 대비에 유익하다는 평가",
+          "quote": "남성분 발음이 실제 영어에 더 가깝네요. 실제는 더 빠르겠죠. 좋은 자료 고마워요~"
+        },
+        {
+          "point": "영어 실력 향상의 핵심이 반복 학습이라는 점에 대한 강한 공감",
+          "quote": "영어를 잘 할 수 있는 방법은 딱 한가지 ---> 반복 학습 !!! ※※※"
+        },
+        {
+          "point": "1~3회 반복 청취 과정에서 연음 때문에 안 들리던 문장이 명확히 들리는 즉각적 성취감",
+          "quote": "첨 들었을때는 간단한 문장이지만 연음때문에 정확히 안 들렸는데 두 번째 들었때는 훨씬 더 잘 들리고 세 번째는 남자분 목소리가 빠르다고 느껴지지 않고 명확히 들리네요 신기하네요"
+        }
+      ],
+      "painPoints": [
+        {
+          "pain": "문장을 눈으로 보고 해석할 수는 있으나 소리로 들으면 전혀 들리지 않는 리딩-리스닝 괴리감",
+          "quote": "아니 이거 문장 보고 해석은 하기 쉬운데 왜 영어 듣기만 하면 하나도 안 들리는거야.. 중3인데 해도 해도 안 늘어"
+        },
+        {
+          "pain": "남성 화자가 발음을 뭉개듯 빠르게 넘어가 단어를 놓쳐 문장 이해가 어려움",
+          "quote": "여자분 목소리 또렷하고 너무 정확하게 발음해서귀에속속 들어와서 너무 😀 좋아요!!! 남자분 슬라이트로 넘어가 단어를 놓치는 부분이 많아서 이해하기힘들어요."
+        },
+        {
+          "pain": "남성 화자의 발음 난이도가 높아 청취가 어렵다는 다수 시청자(128좋)의 호소",
+          "quote": "남자발음이 듣기 어려운데 마지막에 여자와 비교를 위해서 한번더 부탁합니다."
+        },
+        {
+          "pain": "긴 통합 영상 구조로 인해 방금 지나간 문장을 다시 찾아 듣기 불편함",
+          "quote": "정말 도움이 되네요. 근데, 조금전 것을 다시듣고싶어서 찾으려니까 너무 힘들어요 여러분들이 요청하신것처럼 나눠서, 좀 올려주시면 ....너무 귀찮으신가요?"
+        },
+        {
+          "pain": "기초 어휘·문법 부족과 장시간 단순 청취로 인해 집중력을 잃고 잠들게 됨",
+          "quote": "듣다가 자버림ㅋㅋㅋ 영어 아는게 있어야 하는데 애초에 단어를 모르는데 문법을 어케 아냐 ㅋㅋ"
+        },
+        {
+          "pain": "문장을 의미 단위로 끊어 말해주지 않아 거의 들리지 않는 좌절감",
+          "quote": "들리는 문장은 극소수 안끊어말해주면 전혀 못듣겠다."
+        },
+        {
+          "pain": "연음·축약으로 인해 특정 구간 발음이 한 덩어리로 뭉개져 청취 불가",
+          "quote": "8:30 아이헤스텀투스타덤원스 안들려 ㅠㅠ"
+        },
+        {
+          "pain": "자막으로 문장을 봐야만 비로소 소리가 들리는 답답함",
+          "quote": "오늘 첫날 안들려요 , 문장 보이면 들리고 ,,,,ㅜㅜ 아 답답하네..."
+        },
+        {
+          "pain": "문장 길이가 조금만 길어져도 청해가 막히는 한계",
+          "quote": "조금만 길면 모르겠어요 ㅠㅠ"
+        },
+        {
+          "pain": "소리는 들리지만 어휘·해석력이 부족해 뜻을 파악하지 못함",
+          "quote": "들리기는 하나 뜻을 몰라"
+        },
+        {
+          "pain": "영어 음성과 한국어 음성 간 볼륨 편차가 커서 청취 시 거슬림",
+          "quote": "다 좋은데 영어 발음 소리는 작고 한국말은 크고.. 거슬려요"
+        }
+      ],
+      "unanswered": [
+        {
+          "question": "긴 영상을 일자별 파트(하루 1~2파트 분량)로 분할 업로드해 달라는 요청",
+          "quote": "긴 시간의 동영상을 여러가지 파트로 나눠서 하루마다 1,2개 part를 할 수 있게 만들어주시면 좋을 것 같아요 !!!"
+        },
+        {
+          "question": "100문장 단위로 영상을 끊어서 분할 제공해 달라는 요청",
+          "quote": "100문장씩 끊어서 동영상이 나눠져 있으면 더 좋을것같습니다"
+        },
+        {
+          "question": "남자 발음 청취 어려움 해소를 위해 마지막에 여자 발음과 비교 재청취 구간 추가 요청",
+          "quote": "남자발음이 듣기 어려운데 마지막에 여자와 비교를 위해서 한번더 부탁합니다."
+        },
+        {
+          "question": "한국어 학습자 및 복습자를 위해 한국어 음성을 제거하고 자막만 있는 별도 버전 요청",
+          "quote": "Thank you for this video, but could you give me other version without Korean sound, I think some Korean learners prefer the version to it. I learned \"prefer A t"
+        },
+        {
+          "question": "부정어 'Few'가 '적은 수'가 아닌 '거의 없는'으로 해석되는 문법적 이유에 대한 질문",
+          "quote": "너무 잘 듣고 있습니다. 궁금한게 있는데요 Few students knew his name을 그의 이름을 알고있는 학생은 거의 없었습니다.라고 해석되어있는데 저는 아무리 해석하려고 해도 적은 수의 학생들이 그의 이름을 알고 있다고 해석되서요. 물론 이러나 저러나 같은 뜻인걸 알지만 왜"
+        },
+        {
+          "question": "스스로 뜻을 풀이할 수 있도록 한글 자막·음성을 두어 템포 늦게 노출해 달라는 요청",
+          "quote": "배우는 처지에서 가장바람직한 학습입니다 근데 한가지 부탁합니다 한글 자막이 제일 두어 템포 늦게 나왔으면 합니다 한번 풀이를 할 타임을 두고서 말이지요 ㅎ 한글 자막 우리말은 제일 늦게 부탁해요 그나마 그래도 제일 바람직한 스쿨로 봅니다 ㅎㅎㅎ 이것으로 영어회화끝 할려합니다 ㅎㅎㅎㅎ 안"
+        },
+        {
+          "question": "마지막 구간에 남자 음성을 무자막으로 한 번 더 들려달라는 요청",
+          "quote": "마지막에 남자음성 무자막으로 한번 더 나오면 좋겠어요~^^"
+        },
+        {
+          "question": "어제 듣던 지점 다음 문장으로 자연스럽게 이어지지 않는 문제에 대한 문의",
+          "quote": "어제 들었던 것 오늘 그다음 문장 연속이 잘 안되네요. 뭐 잘못 되었나요? 아시는 분 알려주세요."
+        },
+        {
+          "question": "학습용 스크립트(대본) 제공 여부에 대한 질문",
+          "quote": "혹시 스크립트는 없나욥~?!"
+        },
+        {
+          "question": "아랍어 번역 자막 제공 요청",
+          "quote": "نريد ترجمه عربي"
+        },
+        {
+          "question": "번역 후 복습 리스닝 구간도 1회가 아닌 2회로 늘려달라는 요청",
+          "quote": "앞에서 두 번 리스닝하는 것처럼 번역 후 뒤에서도 1회 대신 2회 리스닝하면 좋겠습니다."
+        },
+        {
+          "question": "여성 화자가 단어를 하나씩 또박또박 읽은 뒤 통문장을 2~3회 반복해 주는 구성 요청",
+          "quote": "여자분이단어를하나하나또박또박읽어주고 그다음엔 통문장을 두세번더 얘기해주면 훨씬더 좋을거같아요"
+        },
+        {
+          "question": "한국어 음성 없이 구성해 달라는 요청",
+          "quote": "한국말 음성이없으면 더 좋았을텐데 ~~"
+        }
+      ],
+      "rawVocabulary": [
+        {
+          "word": "빨래 개면서 쉐도잉",
+          "quote": "처음엔 정말 안들린다는 생각에 고통스러웠는데 점점 들려요. 빨래 개면서 쉐도잉하고 있어요. 정말 효율적인 듣기 트레이닝이예요. 일상에서 자주 쓰는 회화 패턴 문장이라 영어로 말할 때도 도움이 되요"
+        },
+        {
+          "word": "귀에속속 / 슬라이트로 넘어가",
+          "quote": "여자분 목소리 또렷하고 너무 정확하게 발음해서귀에속속 들어와서 너무 😀 좋아요!!! 남자분 슬라이트로 넘어가 단어를 놓치는 부분이 많아서 이해하기힘들어요."
+        },
+        {
+          "word": "아무생각없이 듣기 좋네요",
+          "quote": "간단해서 아무생각없이 듣기 좋네요"
+        },
+        {
+          "word": "꿀같은 표현들 / 머리속도 하얘지고 / 단어단어만 떠오르고",
+          "quote": "저 같은 초보자를 위한 꿀같은 표현들 너무 좋아서 매일 듣고 있어요!!ㅠㅠ 저번주부터 언어교환101 영어스터디에 첫 참석해서 외국인이랑 처음으로 대화를 했는데 저는 너무 초보자라서 진짜 머리속도 하얘지고 문장으로 아니라 단어단어만 떠오르고 그랬거든요… 그때 미국리더분이 Don't be"
+        },
+        {
+          "word": "듣다가 자버림ㅋㅋㅋ",
+          "quote": "듣다가 자버림ㅋㅋㅋ 영어 아는게 있어야 하는데 애초에 단어를 모르는데 문법을 어케 아냐 ㅋㅋ"
+        },
+        {
+          "word": "두어 템포 늦게 / 해브 어 브레스더 데이",
+          "quote": "배우는 처지에서 가장바람직한 학습입니다 근데 한가지 부탁합니다 한글 자막이 제일 두어 템포 늦게 나왔으면 합니다 한번 풀이를 할 타임을 두고서 말이지요 ㅎ 한글 자막 우리말은 제일 늦게 부탁해요 그나마 그래도 제일 바람직한 스쿨로 봅니다 ㅎㅎㅎ 이것으로 영어회화끝 할려합니다 ㅎㅎㅎㅎ 안"
+        },
+        {
+          "word": "아이헤스텀투스타덤원스",
+          "quote": "8:30 아이헤스텀투스타덤원스 안들려 ㅠㅠ"
+        },
+        {
+          "word": "남자 발음 무엇.. BE인가요",
+          "quote": "남자 발음 무엇.. BE인가요.. ㅜㅜㅋ"
+        }
+      ],
+      "sceneToCommentLinks": [
+        {
+          "cause": "남녀 성우 교차 발음 구간(또렷한 여성 발음 vs 빠르고 연음이 강한 남성 발음)",
+          "reaction": "여성 발음은 귀에 쏙쏙 들어온다는 호평이 이어진 반면, 남성 발음은 슬라이트로 넘어가거나 뭉개져 듣기 어렵다는 불만과 마지막 비교 재청취 요청이 집중됨",
+          "quote": "여자분 목소리 또렷하고 너무 정확하게 발음해서귀에속속 들어와서 너무 😀 좋아요!!! 남자분 슬라이트로 넘어가 단어를 놓치는 부분이 많아서 이해하기힘들어요."
+        },
+        {
+          "cause": "영어 소리 먼저 제시 → 영어 자막 노출 → 한국어 음성 제공의 순차 편집 구조",
+          "reaction": "소리부터 집중해 듣고 자막과 뜻으로 확인하는 흐름이 히어링 훈련에 가장 바람직하다는 긍정 반응",
+          "quote": "가장 히어링하기 좋은 내용 같습니다 처음 소리 들려주고 그 다음 자막 보여주고 마지막 한국말을 들려주는 것이 가장 바람직합니다"
+        },
+        {
+          "cause": "동일 문장을 여러 차례 반복 청취하도록 구성된 재생 패턴",
+          "reaction": "첫 청취에서는 연음 때문에 안 들리던 문장이 두 번째, 세 번째 들을수록 명확히 들리는 학습 효과를 직접 체감함",
+          "quote": "첨 들었을때는 간단한 문장이지만 연음때문에 정확히 안 들렸는데 두 번째 들었때는 훨씬 더 잘 들리고 세 번째는 남자분 목소리가 빠르다고 느껴지지 않고 명확히 들리네요 신기하네요"
+        },
+        {
+          "cause": "3시간이 넘는 Day 1~7 장편 합본 영상 구성",
+          "reaction": "시청자가 직접 Day 1부터 Day 7까지의 시작 타임스탬프 목차를 정리해 댓글로 공유하며 학습 편의를 보완함",
+          "quote": "Day 1 0:17 Day 2 30:14 Day 3 1:00:00 Day 4 1:30:01 Day 5 1:59:36 Day 6 2:30:08 Day 7 3:00:11"
+        },
+        {
+          "cause": "영상 내 'Few students knew his name' 문장 및 '알고 있는 학생은 거의 없었다' 번역 제시 장면",
+          "reaction": "직역('적은 수의 학생')과 의역('거의 없다') 사이의 차이에 대한 문법적 질문이 발생함",
+          "quote": "너무 잘 듣고 있습니다. 궁금한게 있는데요 Few students knew his name을 그의 이름을 알고있는 학생은 거의 없었습니다.라고 해석되어있는데 저는 아무리 해석하려고 해도 적은 수의 학생들이 그의 이름을 알고 있다고 해석되서요. 물론 이러나 저러나 같은 뜻인걸 알지만 왜"
+        },
+        {
+          "cause": "영상 8:30 시점의 빠른 연음 발음 구간",
+          "reaction": "단어 경계가 무너져 들린 소리를 한국어 음차로 표현하며 청취의 어려움을 토로함",
+          "quote": "8:30 아이헤스텀투스타덤원스 안들려 ㅠㅠ"
+        },
+        {
+          "cause": "영상 55:55 시점의 급작스러운 음향 또는 내용 전환 구간",
+          "reaction": "영상을 듣다가 깜짝 놀랐다는 즉각적 반응이 나타남",
+          "quote": "55:55 듣다가 깜짝놀람 ㅋㅋ"
+        },
+        {
+          "cause": "번역 전 2회 리스닝, 번역 후 1회 리스닝으로 구성된 문장별 반복 횟수 설계",
+          "reaction": "번역 후 확인 차원의 뒤쪽 리스닝도 1회가 아닌 2회로 맞춰 달라는 구체적 구조 개선 요청으로 이어짐",
+          "quote": "앞에서 두 번 리스닝하는 것처럼 번역 후 뒤에서도 1회 대신 2회 리스닝하면 좋겠습니다."
+        },
+        {
+          "cause": "영어 발음 트랙과 한국어 안내 트랙 간 음량 밸런스 차이",
+          "reaction": "영어 소리는 작고 한국어 소리는 커서 듣는 데 거슬린다는 음향 믹싱 불만이 제기됨",
+          "quote": "다 좋은데 영어 발음 소리는 작고 한국말은 크고.. 거슬려요"
+        }
+      ]
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-08T16:02:55.570Z"
+}

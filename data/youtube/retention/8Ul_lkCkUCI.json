@@ -1,5 +1,540 @@
 {
   "videoId": "8Ul_lkCkUCI",
-  "fetchedAt": "2026-11-23T16:10:50.791Z",
-  "empty": true
+  "title": "외국인 앞에서 \"배불러요\" 했는데 '바보'로 들리는 아찔한 이유",
+  "format": "LONGFORM",
+  "durationSeconds": 781,
+  "startDate": "2026-11-12",
+  "endDate": "2026-12-07",
+  "fetchedAt": "2026-12-08T16:07:09.227Z",
+  "points": [
+    {
+      "ratio": 0.01,
+      "watch": 1.1,
+      "relative": 0.64175
+    },
+    {
+      "ratio": 0.02,
+      "watch": 0.8,
+      "relative": 0.72485
+    },
+    {
+      "ratio": 0.03,
+      "watch": 0.7,
+      "relative": 0.792
+    },
+    {
+      "ratio": 0.04,
+      "watch": 0.7,
+      "relative": 0.8297
+    },
+    {
+      "ratio": 0.05,
+      "watch": 0.7,
+      "relative": 0.8544499999999999
+    },
+    {
+      "ratio": 0.06,
+      "watch": 0.7,
+      "relative": 0.87005
+    },
+    {
+      "ratio": 0.07,
+      "watch": 0.8,
+      "relative": 0.87625
+    },
+    {
+      "ratio": 0.08,
+      "watch": 0.8,
+      "relative": 0.8775999999999999
+    },
+    {
+      "ratio": 0.09,
+      "watch": 0.8,
+      "relative": 0.87755
+    },
+    {
+      "ratio": 0.1,
+      "watch": 0.8,
+      "relative": 0.8767
+    },
+    {
+      "ratio": 0.11,
+      "watch": 0.8,
+      "relative": 0.8750500000000001
+    },
+    {
+      "ratio": 0.12,
+      "watch": 0.8,
+      "relative": 0.87245
+    },
+    {
+      "ratio": 0.13,
+      "watch": 0.8,
+      "relative": 0.8674999999999999
+    },
+    {
+      "ratio": 0.14,
+      "watch": 0.7,
+      "relative": 0.8524
+    },
+    {
+      "ratio": 0.15,
+      "watch": 0.7,
+      "relative": 0.80985
+    },
+    {
+      "ratio": 0.16,
+      "watch": 0.6,
+      "relative": 0.7256
+    },
+    {
+      "ratio": 0.17,
+      "watch": 0.5,
+      "relative": 0.61765
+    },
+    {
+      "ratio": 0.18,
+      "watch": 0.5,
+      "relative": 0.5312
+    },
+    {
+      "ratio": 0.19,
+      "watch": 0.5,
+      "relative": 0.4847
+    },
+    {
+      "ratio": 0.2,
+      "watch": 0.5,
+      "relative": 0.46175
+    },
+    {
+      "ratio": 0.21,
+      "watch": 0.5,
+      "relative": 0.4459
+    },
+    {
+      "ratio": 0.22,
+      "watch": 0.5,
+      "relative": 0.43465
+    },
+    {
+      "ratio": 0.23,
+      "watch": 0.5,
+      "relative": 0.42305
+    },
+    {
+      "ratio": 0.24,
+      "watch": 0.5,
+      "relative": 0.40695000000000003
+    },
+    {
+      "ratio": 0.25,
+      "watch": 0.5,
+      "relative": 0.39125
+    },
+    {
+      "ratio": 0.26,
+      "watch": 0.5,
+      "relative": 0.37545
+    },
+    {
+      "ratio": 0.27,
+      "watch": 0.5,
+      "relative": 0.35250000000000004
+    },
+    {
+      "ratio": 0.28,
+      "watch": 0.5,
+      "relative": 0.3218
+    },
+    {
+      "ratio": 0.29,
+      "watch": 0.5,
+      "relative": 0.29164999999999996
+    },
+    {
+      "ratio": 0.3,
+      "watch": 0.6,
+      "relative": 0.2644
+    },
+    {
+      "ratio": 0.31,
+      "watch": 0.6,
+      "relative": 0.23829999999999996
+    },
+    {
+      "ratio": 0.32,
+      "watch": 0.6,
+      "relative": 0.21339999999999998
+    },
+    {
+      "ratio": 0.33,
+      "watch": 0.5,
+      "relative": 0.1906
+    },
+    {
+      "ratio": 0.34,
+      "watch": 0.4,
+      "relative": 0.17064999999999997
+    },
+    {
+      "ratio": 0.35,
+      "watch": 0.4,
+      "relative": 0.15415
+    },
+    {
+      "ratio": 0.36,
+      "watch": 0.4,
+      "relative": 0.14079999999999998
+    },
+    {
+      "ratio": 0.37,
+      "watch": 0.4,
+      "relative": 0.12985000000000002
+    },
+    {
+      "ratio": 0.38,
+      "watch": 0.4,
+      "relative": 0.12075000000000002
+    },
+    {
+      "ratio": 0.39,
+      "watch": 0.4,
+      "relative": 0.11259999999999998
+    },
+    {
+      "ratio": 0.4,
+      "watch": 0.4,
+      "relative": 0.10479999999999995
+    },
+    {
+      "ratio": 0.41,
+      "watch": 0.4,
+      "relative": 0.09710000000000002
+    },
+    {
+      "ratio": 0.42,
+      "watch": 0.4,
+      "relative": 0.0892
+    },
+    {
+      "ratio": 0.43,
+      "watch": 0.4,
+      "relative": 0.08085000000000003
+    },
+    {
+      "ratio": 0.44,
+      "watch": 0.4,
+      "relative": 0.07270000000000004
+    },
+    {
+      "ratio": 0.45,
+      "watch": 0.4,
+      "relative": 0.06490000000000001
+    },
+    {
+      "ratio": 0.46,
+      "watch": 0.4,
+      "relative": 0.05764999999999998
+    },
+    {
+      "ratio": 0.47,
+      "watch": 0.4,
+      "relative": 0.0524
+    },
+    {
+      "ratio": 0.48,
+      "watch": 0.4,
+      "relative": 0.04999999999999999
+    },
+    {
+      "ratio": 0.49,
+      "watch": 0.4,
+      "relative": 0.04924999999999996
+    },
+    {
+      "ratio": 0.5,
+      "watch": 0.3,
+      "relative": 0.04895000000000005
+    },
+    {
+      "ratio": 0.51,
+      "watch": 0.3,
+      "relative": 0.048699999999999966
+    },
+    {
+      "ratio": 0.52,
+      "watch": 0.3,
+      "relative": 0.04849999999999999
+    },
+    {
+      "ratio": 0.53,
+      "watch": 0.3,
+      "relative": 0.04830000000000001
+    },
+    {
+      "ratio": 0.54,
+      "watch": 0.2,
+      "relative": 0.04810000000000003
+    },
+    {
+      "ratio": 0.55,
+      "watch": 0.2,
+      "relative": 0.0479
+    },
+    {
+      "ratio": 0.56,
+      "watch": 0.2,
+      "relative": 0.04774999999999996
+    },
+    {
+      "ratio": 0.57,
+      "watch": 0.2,
+      "relative": 0.04755000000000004
+    },
+    {
+      "ratio": 0.58,
+      "watch": 0.3,
+      "relative": 0.04729999999999995
+    },
+    {
+      "ratio": 0.59,
+      "watch": 0.3,
+      "relative": 0.04710000000000003
+    },
+    {
+      "ratio": 0.6,
+      "watch": 0.2,
+      "relative": 0.04700000000000004
+    },
+    {
+      "ratio": 0.61,
+      "watch": 0.2,
+      "relative": 0.04694999999999999
+    },
+    {
+      "ratio": 0.62,
+      "watch": 0.2,
+      "relative": 0.0469
+    },
+    {
+      "ratio": 0.63,
+      "watch": 0.1,
+      "relative": 0.0469
+    },
+    {
+      "ratio": 0.64,
+      "watch": 0.1,
+      "relative": 0.0469
+    },
+    {
+      "ratio": 0.65,
+      "watch": 0.1,
+      "relative": 0.0469
+    },
+    {
+      "ratio": 0.66,
+      "watch": 0.1,
+      "relative": 0.04704999999999998
+    },
+    {
+      "ratio": 0.67,
+      "watch": 0.1,
+      "relative": 0.0474
+    },
+    {
+      "ratio": 0.68,
+      "watch": 0.1,
+      "relative": 0.04784999999999995
+    },
+    {
+      "ratio": 0.69,
+      "watch": 0.1,
+      "relative": 0.048400000000000054
+    },
+    {
+      "ratio": 0.7,
+      "watch": 0.1,
+      "relative": 0.04914999999999997
+    },
+    {
+      "ratio": 0.71,
+      "watch": 0.1,
+      "relative": 0.05119999999999997
+    },
+    {
+      "ratio": 0.72,
+      "watch": 0.1,
+      "relative": 0.057550000000000046
+    },
+    {
+      "ratio": 0.73,
+      "watch": 0.1,
+      "relative": 0.07090000000000002
+    },
+    {
+      "ratio": 0.74,
+      "watch": 0.1,
+      "relative": 0.09204999999999997
+    },
+    {
+      "ratio": 0.75,
+      "watch": 0.1,
+      "relative": 0.12170000000000003
+    },
+    {
+      "ratio": 0.76,
+      "watch": 0.1,
+      "relative": 0.16035
+    },
+    {
+      "ratio": 0.77,
+      "watch": 0.1,
+      "relative": 0.20615
+    },
+    {
+      "ratio": 0.78,
+      "watch": 0.1,
+      "relative": 0.25465
+    },
+    {
+      "ratio": 0.79,
+      "watch": 0.1,
+      "relative": 0.3013
+    },
+    {
+      "ratio": 0.8,
+      "watch": 0.1,
+      "relative": 0.34195
+    },
+    {
+      "ratio": 0.81,
+      "watch": 0.1,
+      "relative": 0.37435
+    },
+    {
+      "ratio": 0.82,
+      "watch": 0.1,
+      "relative": 0.39865
+    },
+    {
+      "ratio": 0.83,
+      "watch": 0.1,
+      "relative": 0.41625
+    },
+    {
+      "ratio": 0.84,
+      "watch": 0.1,
+      "relative": 0.42865
+    },
+    {
+      "ratio": 0.85,
+      "watch": 0.1,
+      "relative": 0.4373
+    },
+    {
+      "ratio": 0.86,
+      "watch": 0.1,
+      "relative": 0.44355
+    },
+    {
+      "ratio": 0.87,
+      "watch": 0.1,
+      "relative": 0.4481
+    },
+    {
+      "ratio": 0.88,
+      "watch": 0.1,
+      "relative": 0.45115
+    },
+    {
+      "ratio": 0.89,
+      "watch": 0.1,
+      "relative": 0.4533
+    },
+    {
+      "ratio": 0.9,
+      "watch": 0.1,
+      "relative": 0.45495
+    },
+    {
+      "ratio": 0.91,
+      "watch": 0.1,
+      "relative": 0.45625
+    },
+    {
+      "ratio": 0.92,
+      "watch": 0.1,
+      "relative": 0.4577
+    },
+    {
+      "ratio": 0.93,
+      "watch": 0.1,
+      "relative": 0.46105
+    },
+    {
+      "ratio": 0.94,
+      "watch": 0.1,
+      "relative": 0.4659
+    },
+    {
+      "ratio": 0.95,
+      "watch": 0.1,
+      "relative": 0.4685
+    },
+    {
+      "ratio": 0.96,
+      "watch": 0.1,
+      "relative": 0.46845000000000003
+    },
+    {
+      "ratio": 0.97,
+      "watch": 0.1,
+      "relative": 0.46755
+    },
+    {
+      "ratio": 0.98,
+      "watch": 0.1,
+      "relative": 0.4664
+    },
+    {
+      "ratio": 0.99,
+      "watch": 0.1,
+      "relative": 0.46535
+    },
+    {
+      "ratio": 1,
+      "watch": 0.1,
+      "relative": 0.4647
+    }
+  ],
+  "drops": [
+    {
+      "fromRatio": 0.01,
+      "toRatio": 0.02,
+      "fromSec": 7.8,
+      "toSec": 15.6,
+      "drop": 0.3
+    },
+    {
+      "fromRatio": 0.02,
+      "toRatio": 0.03,
+      "fromSec": 15.6,
+      "toSec": 23.4,
+      "drop": 0.1
+    },
+    {
+      "fromRatio": 0.13,
+      "toRatio": 0.14,
+      "fromSec": 101.5,
+      "toSec": 109.3,
+      "drop": 0.1
+    }
+  ],
+  "watchAt": {
+    "q1": 0.5,
+    "half": 0.3,
+    "q3": 0.1,
+    "end": 0.1
+  }
 }

@@ -8,7 +8,7 @@
 //  - 숫자 계산은 기존 코드를 다시 쓴다(metricsFromFirst7d·stayedObservation·parsePlanningSources·loadEpisodeOutcomes). 성과 숫자를 손으로 적거나 빈 값을 숫자로 대신하지 않는다.
 //
 // 결과 파일: data/youtube/episode-ledger.json (바뀐 것이 생성 시각뿐이면 다시 쓰지 않는다)
-import {existsSync, readdirSync, readFileSync, writeFileSync} from 'node:fs';
+import {existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {loadEpisodeOutcomes} from './planning-outcome.mjs';
@@ -373,9 +373,170 @@ export function loadAndWriteEpisodeLedger(projectDir, now = new Date()) {
   return {...summary, wrote: changed, file: LEDGER_FILE.replace(/\\/g, '/')};
 }
 
+export const STAGE_DIAGNOSIS_DRAFT_FILE = join('knowledge', 'audits', 'episode-stage-diagnosis-draft.md');
+const STAGE_MIN_SAMPLE = Object.freeze({LONGFORM: 10, SHORTS: 100}); // allow-literal: 소표본 방향만 참고 기준
+const STAGE_HIGH_FACTOR = 1.15; // allow-literal: 평소값 대비 +15% 이상을 '위'로 판정
+const STAGE_LOW_FACTOR = 0.85; // allow-literal: 평소값 대비 -15% 미만을 '아래'로 판정
+const STAGE_MIN_POOL = 3; // allow-literal: 형식별 평소값 계산 최소 표본 수
+
+function computeRealMedian(values = []) {
+  const nums = values.filter((v) => typeof v === 'number' && Number.isFinite(v)).sort((a, b) => a - b);
+  if (nums.length < STAGE_MIN_POOL) return null;
+  const mid = Math.floor(nums.length / 2);
+  const raw = nums.length % 2 === 1 ? nums[mid] : (nums[mid - 1] + nums[mid]) / 2;
+  return round1(raw);
+}
+
+function gradeVsMedian(val, med) {
+  if (val === null || val === undefined || !Number.isFinite(Number(val)) || med === null || med <= 0) return NO_RECORD;
+  const n = Number(val);
+  if (n >= med * STAGE_HIGH_FACTOR) return '위';
+  if (n < med * STAGE_LOW_FACTOR) return '아래';
+  return '보통';
+}
+
+/**
+ * 4묶음 '단계별 진단' 읽기 전용 초안(2026-12-08):
+ * 기존 판정 두 개(verdicts.planning·twoAxis)를 전혀 건드리지 않고,
+ * 같은 형식(롱폼·쇼츠) 평소값 대비 ① 노출 ② 클릭률 ③ 시청 지속 ④ 구독을 비교해 '어디서 막혔나' 초안을 만든다.
+ */
+export function diagnoseLedgerStages(rows = []) {
+  const readyRows = (Array.isArray(rows) ? rows : []).filter((r) => r?.results?.ready);
+  const baselines = {};
+
+  for (const fmt of ['LONGFORM', 'SHORTS']) {
+    const minSample = STAGE_MIN_SAMPLE[fmt];
+    const pool = readyRows.filter((r) => r.format === fmt && numOrNull(r.results?.views7d) !== null && Number(r.results.views7d) >= minSample);
+    const retentionVals = pool.map((r) => (
+      fmt === 'SHORTS'
+        ? (numOrNull(r.results?.stayedPct) ?? numOrNull(r.results?.avgViewPct))
+        : (numOrNull(r.results?.avgViewPct) ?? numOrNull(r.results?.avgViewSec))
+    ));
+    baselines[fmt] = {
+      sampleN: pool.length,
+      minSample,
+      views7d: computeRealMedian(pool.map((r) => numOrNull(r.results?.views7d))),
+      impressions7d: computeRealMedian(pool.map((r) => numOrNull(r.results?.impressions7d))),
+      ctr7d: computeRealMedian(pool.map((r) => numOrNull(r.results?.ctr7d))),
+      retention: computeRealMedian(retentionVals),
+      retentionLabel: fmt === 'SHORTS' ? '계속 시청함/시청비율(%)' : '평균 시청비율(%)',
+    };
+  }
+
+  const diagnosed = readyRows.map((row) => {
+    const fmt = row.format === 'SHORTS' ? 'SHORTS' : 'LONGFORM';
+    const base = baselines[fmt];
+    const res = row.results || {};
+    const views7d = numOrNull(res.views7d);
+    const lowSample = views7d === null || views7d < base.minSample;
+
+    const retVal = fmt === 'SHORTS'
+      ? (numOrNull(res.stayedPct) ?? numOrNull(res.avgViewPct))
+      : (numOrNull(res.avgViewPct) ?? numOrNull(res.avgViewSec));
+
+    const impGrade = gradeVsMedian(numOrNull(res.impressions7d), base.impressions7d);
+    const ctrGrade = gradeVsMedian(numOrNull(res.ctr7d), base.ctr7d);
+    const retGrade = gradeVsMedian(retVal, base.retention);
+    const subs7d = numOrNull(res.subs7d);
+    const subGrade = subs7d === null ? NO_RECORD : (subs7d >= 1 ? '반응 있음' : '0명');
+
+    let bottleneck = '보통 또는 일부 지표 부족(지표별 참고)';
+    if (lowSample) {
+      bottleneck = '표본 작음 — 방향만 참고(단정 금지)';
+    } else if (ctrGrade === '아래' && (retGrade === '위' || retGrade === '보통')) {
+      bottleneck = '내용은 붙잡음 → 제목·썸네일(포장) 개선 우선';
+    } else if (ctrGrade === '위' && retGrade === '아래') {
+      bottleneck = '포장 약속 대비 이탈 빠름 → 초반 훅·내용 맞춤 필요';
+    } else if ((ctrGrade === '위' || ctrGrade === '보통' || (fmt === 'SHORTS' && ctrGrade === NO_RECORD)) && (retGrade === '위' || retGrade === '보통') && impGrade === '아래') {
+      bottleneck = '반응은 좋으나 확산 부족 → 주제·검색/확산 점검';
+    } else if (impGrade !== '아래' && ctrGrade !== '아래' && retGrade !== '아래' && (impGrade === '위' || ctrGrade === '위' || retGrade === '위')) {
+      bottleneck = '전반 양호(재현 후보)';
+    } else if (impGrade === '아래' && ctrGrade === '아래' && retGrade === '아래') {
+      bottleneck = '소재·포장·내용 전반 재검토';
+    }
+
+    return {
+      videoId: row.videoId,
+      episode: row.episode,
+      folder: row.folder,
+      format: fmt,
+      title: row.title,
+      publishedDate: row.published?.date || NO_RECORD,
+      lowSample,
+      confidence: lowSample ? '방향만(소표본)' : '비교 가능',
+      stages: {impressions: impGrade, ctr: ctrGrade, retention: retGrade, subs: subGrade},
+      numbers: {views7d, impressions7d: numOrNull(res.impressions7d), ctr7d: numOrNull(res.ctr7d), retention: retVal, subs7d},
+      bottleneck,
+    };
+  });
+
+  const countsByBottleneck = {};
+  for (const d of diagnosed) {
+    countsByBottleneck[d.bottleneck] = (countsByBottleneck[d.bottleneck] || 0) + 1;
+  }
+  return {baselines, totalReady: diagnosed.length, countsByBottleneck, rows: diagnosed};
+}
+
+/** 4묶음 단계별 진단 초안을 사람이 한눈에 반응할 수 있는 마크다운 표로 정리한다. */
+export function formatStageDiagnosisDraft(diagnosis, now = new Date()) {
+  const bL = diagnosis.baselines?.LONGFORM || {};
+  const bS = diagnosis.baselines?.SHORTS || {};
+  const lines = [
+    `# 4묶음 단계별 진단 초안 표 (${kstParts(now.toISOString()).date})`,
+    '',
+    '> 읽기 전용 초안입니다. 기존 판정 두 개는 그대로 유지되며, 12/14 정산 숫자가 다 모인 뒤 대표님 반응을 반영해 하나로 확정합니다.',
+    '',
+    '## 형식별 비교 기준선 (실제 중앙값 · 소표본 제외)',
+    `- **롱폼** (7일 조회 ${bL.minSample ?? 10}회 이상, 표본 ${bL.sampleN ?? 0}편): 조회 ${bL.views7d ?? NO_RECORD} · 노출 ${bL.impressions7d ?? NO_RECORD} · 클릭률 ${bL.ctr7d ?? NO_RECORD}% · ${bL.retentionLabel || '평균 시청비율(%)'} ${bL.retention ?? NO_RECORD}`,
+    `- **쇼츠** (7일 조회 ${bS.minSample ?? 100}회 이상, 표본 ${bS.sampleN ?? 0}편): 조회 ${bS.views7d ?? NO_RECORD} · 노출 ${bS.impressions7d ?? NO_RECORD} · 클릭률 ${bS.ctr7d ?? NO_RECORD}% · ${bS.retentionLabel || '계속 시청함/시청비율(%)'} ${bS.retention ?? NO_RECORD}`,
+    '',
+    '## 진단 유형별 편수 (7일 결과 있는 전체 공개 영상)',
+    ...Object.entries(diagnosis.countsByBottleneck || {})
+      .sort((a, b) => b[1] - a[1])
+      .map(([k, v]) => `- ${k}: **${v}편**`),
+    '',
+    '## 에피소드별 단계 진단 초안 (폴더·에피소드 기록이 있는 영상 중심)',
+    '| 에피소드 | 형식 | 7일 조회 | 노출 | 클릭률 | 시청 지속 | 구독 | 어디서 막혔나 (초안) |',
+    '|---|---|---:|---|---|---|---|---|',
+  ];
+
+  const featured = (diagnosis.rows || [])
+    .filter((r) => r.episode !== NO_RECORD || r.folder !== NO_RECORD)
+    .sort((a, b) => String(b.publishedDate).localeCompare(String(a.publishedDate)));
+
+  for (const r of featured) {
+    const label = r.episode !== NO_RECORD ? r.episode : r.folder;
+    const fmtKo = r.format === 'SHORTS' ? '쇼츠' : '롱폼';
+    const vStr = r.numbers.views7d ?? NO_RECORD;
+    const impStr = `${r.stages.impressions}${r.numbers.impressions7d != null ? `(${r.numbers.impressions7d})` : ''}`;
+    const ctrStr = `${r.stages.ctr}${r.numbers.ctr7d != null ? `(${r.numbers.ctr7d}%)` : ''}`;
+    const retStr = `${r.stages.retention}${r.numbers.retention != null ? `(${r.numbers.retention}%)` : ''}`;
+    const subStr = r.numbers.subs7d != null ? `${r.numbers.subs7d}명` : NO_RECORD;
+    lines.push(`| ${label} | ${fmtKo} | ${vStr} | ${impStr} | ${ctrStr} | ${retStr} | ${subStr} | ${r.bottleneck} |`);
+  }
+  return `${lines.join('\n')}\n`;
+}
+
 if (process.argv[1] && process.argv[1].endsWith('episode-ledger.mjs')) {
   const projectDir = join(dirname(fileURLToPath(import.meta.url)), '..');
-  const res = loadAndWriteEpisodeLedger(projectDir, new Date());
-  console.log(res.line);
-  console.log(res.wrote ? `${res.file}에 썼습니다.` : '바뀐 것이 없어 다시 쓰지 않았습니다.');
+  if (process.argv.includes('--diagnose')) {
+    const ledger = readJson(join(projectDir, LEDGER_FILE), {rows: []});
+    const diag = diagnoseLedgerStages(ledger.rows || []);
+    const md = formatStageDiagnosisDraft(diag, new Date());
+    const outPath = join(projectDir, STAGE_DIAGNOSIS_DRAFT_FILE);
+    mkdirSync(dirname(outPath), {recursive: true});
+    writeFileSync(outPath, md, 'utf8');
+    console.log(JSON.stringify({
+      ok: true,
+      file: STAGE_DIAGNOSIS_DRAFT_FILE.replace(/\\/g, '/'),
+      totalReady: diag.totalReady,
+      baselines: diag.baselines,
+      countsByBottleneck: diag.countsByBottleneck,
+      featuredCount: diag.rows.filter((r) => r.episode !== NO_RECORD || r.folder !== NO_RECORD).length,
+    }, null, 2));
+  } else {
+    const res = loadAndWriteEpisodeLedger(projectDir, new Date());
+    console.log(res.line);
+    console.log(res.wrote ? `${res.file}에 썼습니다.` : '바뀐 것이 없어 다시 쓰지 않았습니다.');
+  }
 }

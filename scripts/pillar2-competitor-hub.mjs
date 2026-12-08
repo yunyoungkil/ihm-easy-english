@@ -796,10 +796,12 @@ async function readLedger(ledgerPath) {
   if (!existsSync(ledgerPath)) return {version: 1, updatedAt: null, entries: {}};
   try {
     const parsed = JSON.parse(await readFile(ledgerPath, 'utf8'));
+    const base = parsed && typeof parsed === 'object' ? parsed : {};
     return {
+      ...base,
       version: 1,
-      updatedAt: parsed?.updatedAt || null,
-      entries: parsed?.entries && typeof parsed.entries === 'object' ? parsed.entries : {},
+      updatedAt: base.updatedAt || null,
+      entries: base.entries && typeof base.entries === 'object' ? base.entries : {},
     };
   } catch {
     return {version: 1, updatedAt: null, entries: {}};

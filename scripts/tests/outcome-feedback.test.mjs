@@ -206,3 +206,36 @@ test('applyOutcomeFeedbackToPillar1: 공개 7일 성적을 키워드 창고 주�
     rmSync(dir, {recursive: true, force: true});
   }
 });
+
+test('6묶음 버그 회귀: 경쟁 허브가 ledger.json을 다시 써도 outcomeFeedbackSummary·channelDefense가 지워지지 않는다', async () => {
+  const {mkdtemp, mkdir, readFile, rm, writeFile} = await import('node:fs/promises');
+  const os = await import('node:os');
+  const path = await import('node:path');
+  const {LEDGER_REL, syncFrozenReportsToLedger} = await import('../pillar2-competitor-hub.mjs');
+
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'hub-ledger-preserve-'));
+  try {
+    const ledgerPath = path.join(dir, LEDGER_REL);
+    await mkdir(path.dirname(ledgerPath), {recursive: true});
+    const initial = {
+      version: 1,
+      updatedAt: '2026-12-08T01:00:00Z',
+      entries: {EXISTING_VID: {status: 'analyzed'}},
+      outcomeFeedbackSummary: {updatedAt: '2026-12-08T01:00:00Z', recordedCount: 24, counts: {true_winner: 2, underperformed_rest: 10}},
+      channelDefense: {UC_TEST: {channelId: 'UC_TEST', rankPenalty: 1}},
+    };
+    await writeFile(ledgerPath, JSON.stringify(initial, null, 2), 'utf8');
+
+    const reportsDir = path.join(dir, 'data', 'youtube', 'outlier-reports');
+    await mkdir(reportsDir, {recursive: true});
+    await writeFile(path.join(reportsDir, 'FROZEN_VID1.json'), '{}', 'utf8');
+
+    await syncFrozenReportsToLedger(dir, new Date('2026-12-08T02:00:00Z'));
+    const after = JSON.parse(await readFile(ledgerPath, 'utf8'));
+    assert.deepEqual(after.outcomeFeedbackSummary, initial.outcomeFeedbackSummary);
+    assert.deepEqual(after.channelDefense, initial.channelDefense);
+    assert.equal(after.entries.FROZEN_VID1.status, 'frozen-legacy-report');
+  } finally {
+    await rm(dir, {recursive: true, force: true});
+  }
+});

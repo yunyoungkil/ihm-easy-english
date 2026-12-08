@@ -288,3 +288,39 @@ test('성적 장부 ③: 시트 화면 줄에서 참조한 디자인 서랍 ID(d
   });
   assert.deepEqual(rows[0].ingredients.designDrawerRefs, ['dd-20261206-1']);
 });
+
+test('4묶음 초안: diagnoseLedgerStages는 기존 verdicts를 건드리지 않고 단계별 막힘과 소표본을 정확히 분류한다', async () => {
+  const {diagnoseLedgerStages, formatStageDiagnosisDraft} = await import('../episode-ledger.mjs');
+  const makeRow = (id, ep, res) => ({
+    videoId: id,
+    episode: ep,
+    folder: `ep-${id}`,
+    format: 'LONGFORM',
+    title: `제목 ${ep}`,
+    published: {date: '2026-12-01'},
+    results: {ready: true, ...res},
+    verdicts: {planning: {verdict: 'neutral'}, twoAxis: {category: 'underperformed_rest'}, disagree: false},
+  });
+
+  const rows = [
+    makeRow('v1', 'EP1', {views7d: 50, impressions7d: 1000, ctr7d: 4.0, avgViewPct: 40, subs7d: 1}), // 기준선 중앙값
+    makeRow('v2', 'EP2', {views7d: 60, impressions7d: 1000, ctr7d: 1.5, avgViewPct: 50, subs7d: 1}), // 낮은 클릭률 + 좋은 시청 → 포장 개선
+    makeRow('v3', 'EP3', {views7d: 55, impressions7d: 1000, ctr7d: 6.5, avgViewPct: 20, subs7d: 0}), // 높은 클릭률 + 낮은 시청 → 초반 훅/내용 맞춤
+    makeRow('v4', 'EP4', {views7d: 40, impressions7d: 400, ctr7d: 5.0, avgViewPct: 45, subs7d: 1}),  // 좋은 반응 + 낮은 노출 → 확산 부족
+    makeRow('v5', 'EP5', {views7d: 5, impressions7d: 20, ctr7d: 10.0, avgViewPct: 60, subs7d: 0}),   // 소표본(<10) → 방향만 참고
+  ];
+
+  const diag = diagnoseLedgerStages(rows);
+  assert.equal(diag.totalReady, 5);
+  assert.equal(rows[0].verdicts.planning.verdict, 'neutral'); // 기존 판정 불변
+  const byId = Object.fromEntries(diag.rows.map((r) => [r.videoId, r]));
+  assert.equal(byId.v2.bottleneck, '내용은 붙잡음 → 제목·썸네일(포장) 개선 우선');
+  assert.equal(byId.v3.bottleneck, '포장 약속 대비 이탈 빠름 → 초반 훅·내용 맞춤 필요');
+  assert.equal(byId.v4.bottleneck, '반응은 좋으나 확산 부족 → 주제·검색/확산 점검');
+  assert.equal(byId.v5.lowSample, true);
+  assert.equal(byId.v5.bottleneck, '표본 작음 — 방향만 참고(단정 금지)');
+
+  const md = formatStageDiagnosisDraft(diag, new Date('2026-12-08T12:00:00+09:00'));
+  assert.ok(md.includes('4묶음 단계별 진단 초안 표'));
+  assert.ok(md.includes('EP2'));
+});

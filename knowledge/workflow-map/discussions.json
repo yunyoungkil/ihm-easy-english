@@ -331,7 +331,7 @@
           },
           {
             "path": "scripts/commit-guard.mjs",
-            "has": "findStaleMemoDiscussionLinks(workMemos, discussions)"
+            "has": "findStaleMemoDiscussionLinks(workMemos, discussions, ideaMd)"
           }
         ],
         "check": {
@@ -9777,7 +9777,8 @@
   {
     "id": "2026-12-07-plan-charter-gaps-4-and-13",
     "date": "2026-12-07",
-    "status": "discussing",
+    "status": "applied",
+    "appliedAt": "2026-12-08T20:55:00+09:00",
     "title": "안전선 ④(길이 표기)·⑬(쇼츠 훅·정보 띠) 일부만 막음 빈틈 코드 승격",
     "summary": "연결 지도에서 '일부만 막음'으로 남아 있는 안전선 ④(제목·썸네일 길이 표기 불일치)와 안전선 ⑬(쇼츠 0.5초 상단 훅·하단 정보 띠 위치·존재)의 기계 판별 가능 영역을 코드로 승격하고, 시각 감각 영역은 사람·백지 눈 검수로 명확히 분리한다.",
     "why": "대표님 아이디어(idea-2026-12-07-9e40fe764a) 검토 결과, 안전선 ④는 실제 영상 길이를 안 재서 경고를 꺼 둔 상태였고, 안전선 ⑬은 이미 0.5초 시점을 검사하는 check-text-layout.mjs의 DOM 좌표를 활용하면 프레임 이미지 추출 같은 과잉 없이도 위치·존재를 코드로 막을 수 있다.",
@@ -9807,7 +9808,110 @@
       "scripts/production-gate.mjs",
       "knowledge/workflow-map/charter.json"
     ],
-    "appliedItems": {},
+    "appliedItems": {
+      "gap-13-shorts-layout": {
+        "stageId": "Y4_REVIEW",
+        "appliedAt": "2026-12-08T20:55:00+09:00",
+        "wiredIn": [
+          {
+            "path": "scripts/check-text-layout.mjs",
+            "has": "export function judgeShortsZones"
+          },
+          {
+            "path": "scripts/production-gate.mjs",
+            "has": "issue.value || issue.detail"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/check-text-layout.test.mjs",
+              "has": "judgeShortsZones(안전선 L13)"
+            },
+            {
+              "path": "scripts/tests/production-gate.test.mjs",
+              "has": "렌더 관문(안전선 L13): 세로 쇼츠 0.5초 상단 훅·하단 정보 띠 좌표 위반이 나오면 렌더를 막는다"
+            }
+          ]
+        },
+        "verify": {
+          "kind": "real",
+          "evidence": "실제 세로 쇼츠 프로젝트 2편(videos/ep40-shorts-uk-us-chocolate, videos/ep35-shorts-ghost-letters)에 check-text-layout.mjs --at 0.5 --only-at --json을 직접 실행해 둘 다 0건 통과(exit 0) 확인"
+        },
+        "stageBody": [
+          {
+            "stage": "Y4_REVIEW",
+            "has": "세로 쇼츠 0.5초 상단 훅(위쪽·가로 중앙)과 하단 정보 띠(안전영역 위) 좌표 검사"
+          }
+        ]
+      },
+      "gap-4-length-match": {
+        "stageId": "Y5_REVIEW",
+        "appliedAt": "2026-12-08T20:55:00+09:00",
+        "wiredIn": [
+          {
+            "path": "scripts/build-upload-package-page.mjs",
+            "has": "export function checkDurationPromiseMismatch"
+          },
+          {
+            "path": "scripts/youtube-publisher.mjs",
+            "has": "actualDurationSec"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/regressions.test.mjs",
+              "has": "안전선 L04: 제목·썸네일 시간 표기 추출은 0.1초 같은 감각 표현을 오탐하지 않고 실제 길이 ±15% 초과만 막는다"
+            },
+            {
+              "path": "scripts/tests/youtube-publisher.test.mjs",
+              "has": "안전선 L04: 제목·썸네일 시간 표기가 실제 영상 길이와 ±15% 넘게 어긋나면 업로드를 차단하고 맞으면 통과한다"
+            }
+          ]
+        },
+        "verify": {
+          "kind": "real",
+          "evidence": "실제 패키지 영상(output/upload-packages/ep11-gonna-longform/video.mp4)에 probeVideoDurationSec 실행 결과 214.27초(3분 34초) 측정 → 4분 표기는 통과([]), [30분 듣기] 표기는 오차 88% 차단 메시지 반환 직접 확인"
+        },
+        "stageBody": [
+          {
+            "stage": "Y5_REVIEW",
+            "has": "제목·시트 썸네일 시간 표기와 실제 영상 길이(±15%) 일치 확인"
+          }
+        ]
+      },
+      "gap-charter-sync": {
+        "stageId": "S_REVIEW",
+        "appliedAt": "2026-12-08T20:55:00+09:00",
+        "wiredIn": [
+          {
+            "path": "knowledge/workflow-map/charter.json",
+            "has": "export function checkDurationPromiseMismatch"
+          },
+          {
+            "path": "knowledge/workflow-map/charter.json",
+            "has": "export function judgeShortsZones"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/workflow-map.test.mjs",
+              "has": "checkCharter"
+            }
+          ]
+        },
+        "verify": {
+          "kind": "real",
+          "evidence": "charter.json L04·L13 갱신 후 npm run workflow-map 실행해 일부만 막음 0건 및 대장 어긋남 0건 확인"
+        },
+        "stageBodyNone": "안전선 대장(charter.json)은 지도 맨 위 '지키는 것' 판에 자동 반영되므로 S-검수 본문 문장을 따로 바꿀 필요가 없다"
+      }
+    },
     "linkItems": [
       {
         "id": "gap-13-shorts-layout",

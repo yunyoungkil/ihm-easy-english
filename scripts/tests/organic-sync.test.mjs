@@ -8,6 +8,7 @@ import {
   syncMemosOnDiscussionApplied,
   syncIdeasOnDiscussionApplied,
   findStaleMemoDiscussionLinks,
+  ideaKeyOf,
   loadWorkMemos,
   loadDiscussions,
 } from '../work-memo.mjs';
@@ -154,31 +155,32 @@ test('실제 저장소: work-memos.json·discussions.json·idea-memo.md 사이�
 
 test('syncIdeasOnDiscussionApplied: 논의 마감 시 연결된 대기 아이디어를 적용으로 바꾸고 완료 코멘트를 남기며 미정리 시 차단한다', () => {
   const sampleMd = [
+    '## 메모',
+    '',
     '| 날짜 | 누가 | 아이디어 | 계기 | 상태 |',
     '|---|---|---|---|---|',
     '| 2026-12-08 | 대표님 | 테스트 아이디어 제목 | 대시보드 직접 입력 | 대기 |',
   ].join('\n');
-  // ideaKeyOf 계산용으로 먼저 parseIdeaMemo/ideaKeyOf 대신 sync 동작 검증
+  const sampleKey = ideaKeyOf({date: '2026-12-08', who: '대표님', idea: '테스트 아이디어 제목'});
   const tempDisc = {id: '2026-12-08-plan-sample-idea', status: 'applied', sourceIdeaKeys: []};
   assert.equal(syncIdeasOnDiscussionApplied(sampleMd, {version: 1, items: []}, tempDisc).changed, false);
 
-  const realIdeas = readFileSync(join(projectDir, 'knowledge', 'idea-memo.md'), 'utf8');
   const pendingDisc = {
-    id: '2026-12-07-plan-charter-gaps-4-and-13',
+    id: '2026-12-08-plan-sample-idea',
     status: 'applied',
-    sourceIdeaKeys: ['idea-2026-12-07-9e40fe764a'],
+    sourceIdeaKeys: [sampleKey],
   };
-  const stale = findStaleMemoDiscussionLinks({items: []}, [pendingDisc], realIdeas);
+  const stale = findStaleMemoDiscussionLinks({items: []}, [pendingDisc], sampleMd);
   assert.equal(stale.length, 1);
   assert.match(stale[0], /\[아이디어↔논의 불일치\]/);
 
-  const synced = syncIdeasOnDiscussionApplied(realIdeas, {version: 1, items: []}, pendingDisc, {now: new Date('2026-12-08T11:00:00Z')});
+  const synced = syncIdeasOnDiscussionApplied(sampleMd, {version: 1, items: []}, pendingDisc, {now: new Date('2026-12-08T11:00:00Z')});
   assert.equal(synced.changed, true);
-  assert.deepEqual(synced.appliedIdeaKeys, ['idea-2026-12-07-9e40fe764a']);
-  assert.match(synced.ideaMd, /적용 \(2026-12-08, 논의 2026-12-07-plan-charter-gaps-4-and-13\)/);
+  assert.deepEqual(synced.appliedIdeaKeys, [sampleKey]);
+  assert.match(synced.ideaMd, /적용 \(2026-12-08, 논의 2026-12-08-plan-sample-idea\)/);
   assert.deepEqual(findStaleMemoDiscussionLinks({items: []}, [pendingDisc], synced.ideaMd), []);
 
-  const partial = syncIdeasOnDiscussionApplied(realIdeas, {version: 1, items: []}, {...pendingDisc, sourceIdeaPartial: true});
+  const partial = syncIdeasOnDiscussionApplied(sampleMd, {version: 1, items: []}, {...pendingDisc, sourceIdeaPartial: true});
   assert.equal(partial.changed, false);
 });
 

@@ -19,6 +19,10 @@ export const MIN_OPACITY = 0.5; // allow-literal: 이보다 흐리면 전환 중
 export const SCENE_OFFSETS = [0.5, 'mid', -0.6]; // allow-literal: 장면 시작 뒤 0.5초, 가운데, 끝 앞 0.6초
 export const SCREEN = {width: 1920, height: 1080}; // allow-literal: 컴포지션 고정 크기
 export const NOWRAP_CLASSES = ['eyebrow-pill', 'tip-badge', 'card-label', 'word-text', 'syl-pill', 'status-badge'];
+export const SHORTS_TOP_MAX_Y_RATIO = 0.35; // allow-literal: 세로 쇼츠 상단 훅 영역(위쪽 35% 이내)
+export const SHORTS_BOTTOM_MIN_Y_RATIO = 0.58; // allow-literal: 세로 쇼츠 하단 정보 띠 영역(아래쪽 42% 이내)
+export const SHORTS_BOTTOM_SAFE_MAX_Y_RATIO = 0.90; // allow-literal: 유튜브 쇼츠 하단 UI 가림 안전선(위 90% 이내)
+export const SHORTS_CENTER_TOLERANCE_RATIO = 0.12; // allow-literal: 상단 훅 가로 중앙 허용 오차(±12%)
 
 const countChars = (s) => [...s.replace(/\s+/g, '')].length;
 
@@ -102,6 +106,69 @@ export function judgeBlock(block, screen = SCREEN) {
     }
   }
   return issues.map((i) => ({selector: block.selector, text: block.text, ...i}));
+}
+
+/**
+ * 세로 쇼츠(h > w) 0.5초 시점 DOM 좌표로 안전선 ⑬(위 훅·아래 정보 띠)을 판정한다.
+ * - 상단 훅 존재(위쪽 35% 이내) 및 가로 중앙 정렬(±12%)
+ * - 하단 정보 띠 존재(아래쪽 42% 이내) 및 유튜브 하단 UI 가림 안전선(90% 이내)
+ */
+export function judgeShortsZones(blocks = [], screen = SCREEN) {
+  if (!(screen && screen.height > screen.width)) return [];
+  const validBlocks = (blocks || []).filter((b) => {
+    const r = b?.rect;
+    return r && Number.isFinite(r.left) && Number.isFinite(r.right) && Number.isFinite(r.top) && Number.isFinite(r.bottom) && (r.right - r.left) > 0 && (r.bottom - r.top) > 0;
+  });
+  const issues = [];
+  const topMaxY = screen.height * SHORTS_TOP_MAX_Y_RATIO;
+  const bottomMinY = screen.height * SHORTS_BOTTOM_MIN_Y_RATIO;
+  const bottomSafeMaxY = screen.height * SHORTS_BOTTOM_SAFE_MAX_Y_RATIO;
+  const centerX = screen.width / 2;
+  const centerTol = screen.width * SHORTS_CENTER_TOLERANCE_RATIO;
+
+  const topBlocks = validBlocks.filter((b) => b.rect.top < topMaxY);
+  if (topBlocks.length === 0) {
+    issues.push({
+      selector: 'shorts-top-zone',
+      text: '',
+      kind: 'shorts-top-hook-missing',
+      value: '세로 쇼츠 0.5초 시점 상단(위쪽 35% 안)에 보이는 훅 글자가 없습니다',
+    });
+  } else {
+    const centered = topBlocks.some((b) => Math.abs(((b.rect.left + b.rect.right) / 2) - centerX) <= centerTol);
+    if (!centered) {
+      const best = [...topBlocks].sort((a, b) => (b.rect.right - b.rect.left) - (a.rect.right - a.rect.left))[0];
+      const bx = Math.round((best.rect.left + best.rect.right) / 2);
+      issues.push({
+        selector: best.selector,
+        text: best.text,
+        kind: 'shorts-top-hook-offcenter',
+        value: `쇼츠 상단 훅이 가로 중앙에서 치우쳐 있습니다 (중심 ${bx}px, 화면 중앙 ${Math.round(centerX)}px)`,
+      });
+    }
+  }
+
+  const bottomBlocks = validBlocks.filter((b) => b.rect.bottom > bottomMinY);
+  if (bottomBlocks.length === 0) {
+    issues.push({
+      selector: 'shorts-bottom-zone',
+      text: '',
+      kind: 'shorts-bottom-band-missing',
+      value: '세로 쇼츠 0.5초 시점 하단(아래쪽 42% 영역)에 보이는 정보 띠 글자가 없습니다',
+    });
+  } else {
+    for (const b of bottomBlocks) {
+      if (b.rect.bottom > bottomSafeMaxY) {
+        issues.push({
+          selector: b.selector,
+          text: b.text,
+          kind: 'shorts-bottom-band-occluded',
+          value: `쇼츠 하단 정보 띠가 유튜브 하단 UI 가림 영역(아래 10%)으로 내려갔습니다 (하단 ${Math.round(b.rect.bottom)}px > 안전선 ${Math.round(bottomSafeMaxY)}px)`,
+        });
+      }
+    }
+  }
+  return issues;
 }
 
 // 같은 (선택자, 글자, 종류, 값)이 여러 시각에서 나오면 한 줄로 합친다.
@@ -298,13 +365,19 @@ export async function checkProject(projectDir, {at = [], onlyAt = false, log = (
       list.sort((x, y) => x.start - y.start);
       return list.map((s, i) => ({...s, duration: s.duration > 0 ? s.duration : (list[i + 1]?.start ?? total) - s.start}));
     });
-    const times = pickSampleTimes(scenes, at, onlyAt);
+    const isPortrait = screen.height > screen.width;
+    const baseAt = isPortrait && !onlyAt ? [...at, 0.5] : at;
+    const times = pickSampleTimes(scenes, baseAt, onlyAt);
+    const shortsHookTime = isPortrait ? (times.includes(0.5) ? 0.5 : times.find((t) => t >= 0 && t <= 1.0)) : undefined;
     const found = [];
     for (const t of times) {
       await page.evaluate((x) => window.__player.renderSeek(x), t);
       await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
       const blocks = await page.evaluate(collectBlocksInPage, {minOpacity: MIN_OPACITY, screen});
       for (const b of blocks) for (const it of judgeBlock(b, screen)) found.push({...it, time: t});
+      if (isPortrait && t === shortsHookTime) {
+        for (const it of judgeShortsZones(blocks, screen)) found.push({...it, time: t});
+      }
       log(`  ${t}초: 글자 블록 ${blocks.length}개`);
     }
     return {times, issues: dedupeIssues(found)};

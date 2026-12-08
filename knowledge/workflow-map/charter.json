@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "note": "지도 맨 위 판의 원본 대장(논의 2026-12-05-stage-body-follows-decisions 4-1). 원문은 각 source 문서가 원본이고 여기는 이름·핵심 1줄·지키는 단계·검사만 잇는다.",
   "channelSlogan": {
     "text": "사명은 고정하되 방법은 고정하지 않는다. 여러 명작의 원리·호흡·심리·연출의 맛을 흡수해 우리 강점과 융합하고, AI 템플릿 냄새와 AI 평균값을 완전히 벗어나 매 편 기존 영상을 넘어선다. 그리고 이 모든 과정은 AI가 주도적으로 생각하고, 결과로 배우며, 채널을 성장시킨다.",
@@ -222,9 +222,21 @@
           {
             "path": "scripts/tests/audience-countries.test.mjs",
             "has": "데이터가 없으면 rows가 비고 이유가 남고 점유율을 지어내지 않는다"
+          },
+          {
+            "path": "scripts/build-upload-package-page.mjs",
+            "has": "export function checkDurationPromiseMismatch"
+          },
+          {
+            "path": "scripts/youtube-publisher.mjs",
+            "has": "actualDurationSec"
+          },
+          {
+            "path": "scripts/tests/youtube-publisher.test.mjs",
+            "has": "안전선 L04: 제목·썸네일 시간 표기가 실제 영상 길이와 ±15% 넘게 어긋나면 업로드를 차단하고 맞으면 통과한다"
           }
         ],
-        "gap": "제목·썸네일의 길이 표기(\"30분 듣기\" 등)가 실제 영상 길이와 같은지는 코드가 막지 않는다. 업로드 점검은 이 경고를 일부러 끈다(build-upload-package-page.mjs의 ignoreLengthHint, youtube-publisher.mjs가 true로 넘김)."
+        "human": "썸네일 이미지 파일 안에 직접 그려 넣은 시간 숫자나 '짧은·금방 끝나는' 같은 간접 표현은 코드가 읽지 못하므로 Y4-검수·Y5-검수(사람 눈)에서 확인한다."
       }
     },
     {
@@ -489,9 +501,21 @@
           {
             "path": "scripts/tests/transform-sheet.test.mjs",
             "has": "컷에 아래 띠 글이 없으면 v4도 막는다"
+          },
+          {
+            "path": "scripts/check-text-layout.mjs",
+            "has": "export function judgeShortsZones"
+          },
+          {
+            "path": "scripts/tests/check-text-layout.test.mjs",
+            "has": "judgeShortsZones(안전선 L13)"
+          },
+          {
+            "path": "scripts/tests/production-gate.test.mjs",
+            "has": "렌더 관문(안전선 L13): 세로 쇼츠 0.5초 상단 훅·하단 정보 띠 좌표 위반이 나오면 렌더를 막는다"
           }
         ],
-        "gap": "렌더된 화면에서 위 훅이 0.5초 안에 위쪽에 보이는지, 아래 정보 띠가 실제로 그려졌는지, 가로 정중앙 대칭인지는 코드가 재지 않는다. 렌더 관문은 34px 미만 글자와 글자가 전혀 없는 빈 화면만 막고, 시트 단계는 훅·아래 띠에 넣을 글이 적혔는지만 본다."
+        "human": "훅 문구의 흡입력과 배경 그림 위 시각적 가독성·분위기는 Y4-검수(대표님)와 백지 눈 검수 몫으로 남긴다."
       }
     },
     {

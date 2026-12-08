@@ -385,7 +385,9 @@ export async function checkRenderGate({projectDir, runLayoutCheck = true, layout
     try {
       const res = await layoutChecker(dir);
       for (const issue of (res?.issues || []).slice(0, 10)) {
-        blockers.push(`화면 글자 깨짐(${issue.time}초 ${issue.kind}): ${issue.text || issue.detail || ''}`.trim());
+        const t = issue.time ?? (Array.isArray(issue.times) ? issue.times[0] : '');
+        const body = [issue.text, issue.value || issue.detail].filter(Boolean).join(' — ');
+        blockers.push(`화면 글자 깨짐(${t}초 ${issue.kind}): ${body}`.trim());
       }
       if ((res?.issues || []).length > 10) blockers.push(`...외 화면 글자 문제 ${res.issues.length - 10}곳`);
     } catch (err) {

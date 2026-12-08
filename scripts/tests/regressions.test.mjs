@@ -8,7 +8,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {getRequestBlockReason} from '../request-guard.mjs';
 import {extractZip} from '../studio-auto-ingest.mjs';
-import {buildPackagePage, findPackageProblems, parseTitleVariants} from '../build-upload-package-page.mjs';
+import {buildPackagePage, checkDurationPromiseMismatch, extractPromisedDurationSec, findPackageProblems, parseTitleVariants} from '../build-upload-package-page.mjs';
 
 const guard = (headers, method = 'GET', pathname = '/api/dashboard') =>
   getRequestBlockReason({headers: {host: 'localhost:3001', ...headers}, method, pathname, port: 3001});
@@ -114,4 +114,20 @@ test('패키지 검사는 금지어·긴 제목·자리표시자 링크를 잡�
     pinned: 'beach vs Bitch',
   }).join('\n');
   for (const expected of ['제목 59자','실제 길이와 맞는지', '드릴', '조음', '자리표시자', 'Bitch']) assert.match(problems, new RegExp(expected));
+});
+
+test('안전선 L04: 제목·썸네일 시간 표기 추출은 0.1초 같은 감각 표현을 오탐하지 않고 실제 길이 ±15% 초과만 막는다', () => {
+  assert.deepEqual(extractPromisedDurationSec('0.1초 만에 구별되는 영어 발음'), []);
+  assert.deepEqual(extractPromisedDurationSec('3초 훅 테스트'), []);
+  const hits = extractPromisedDurationSec('[30분 듣기] 영어 발음 10분 완성');
+  assert.equal(hits.length, 2);
+  assert.equal(hits[0].seconds, 1800);
+  assert.equal(hits[1].seconds, 600);
+
+  // 실제 29분(1740초)에 30분 표기 -> 오차 3% (허용 ±15%) -> 통과
+  assert.deepEqual(checkDurationPromiseMismatch([{where: '제목', text: '30분 듣기 영어'}], 1740), []);
+  // 실제 12분(720초)에 30분 표기 -> 오차 60% -> 차단
+  const mismatch = checkDurationPromiseMismatch([{where: '제목', text: '30분 듣기 영어'}], 720);
+  assert.equal(mismatch.length, 1);
+  assert.match(mismatch[0], /길이 표기 불일치/);
 });

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {judgeBlock, dedupeIssues, pickSampleTimes, formatReport, readScreenSize, SCREEN} from '../check-text-layout.mjs';
+import {judgeBlock, judgeShortsZones, dedupeIssues, pickSampleTimes, formatReport, readScreenSize, SCREEN} from '../check-text-layout.mjs';
 
 // 칸 이름은 collectBlocksInPage가 실제로 내는 것과 같다: selector, classes, text, lines[{text,left,right,top,bottom}], rect, parentRect
 const line = (text, left, right, top = 0) => ({text, left, right, top, bottom: top + 40});
@@ -80,4 +80,33 @@ test('readScreenSize: 루트의 data-width·data-height를 읽고 없으면 가�
   const low = block([line('아래쪽 글자', 100, 500, 1300)], {rect: {left: 100, right: 500, top: 1300, bottom: 1340}, parentRect: {left: 90, right: 510, top: 1290, bottom: 1350}});
   assert.ok(judgeBlock(low).some((x) => x.kind === 'text-overflow' && /화면 밖/.test(x.value)), '가로 화면(1080 높이)에서는 y=1340이 화면 밖');
   assert.ok(!judgeBlock(low, portrait).some((x) => /화면 밖/.test(x.value || '')), '세로 화면 안쪽 글자는 화면 밖이 아니다');
+});
+
+test('judgeShortsZones(안전선 L13): 세로 쇼츠 0.5초 상단 훅(상단·가로 중앙)과 하단 정보 띠(안전영역 위)를 판정한다', () => {
+  const portrait = {width: 1080, height: 1920};
+  const topHook = {selector: '.hook-l1', text: '초콜릿 영국도 삼킬까?', rect: {left: 190, right: 890, top: 140, bottom: 220}};
+  const bottomBand = {selector: '.bottom .sub-line', text: '영국도 가운데를 싹 빼요', rect: {left: 180, right: 900, top: 1320, bottom: 1440}};
+
+  // 정상 세로 쇼츠 -> 0건
+  assert.deepEqual(judgeShortsZones([topHook, bottomBand], portrait), []);
+  // 가로 롱폼은 건너뜀 -> 0건
+  assert.deepEqual(judgeShortsZones([], SCREEN), []);
+
+  // 상단 훅 누락
+  const noTop = judgeShortsZones([bottomBand], portrait);
+  assert.ok(noTop.some((i) => i.kind === 'shorts-top-hook-missing'));
+
+  // 상단 훅 가로 치우침 (중심 160px vs 화면 중앙 540px)
+  const offCenterTop = {selector: '.hook-l1', text: '치우친 훅', rect: {left: 40, right: 280, top: 140, bottom: 220}};
+  const skewed = judgeShortsZones([offCenterTop, bottomBand], portrait);
+  assert.ok(skewed.some((i) => i.kind === 'shorts-top-hook-offcenter'));
+
+  // 하단 정보 띠 누락
+  const noBottom = judgeShortsZones([topHook], portrait);
+  assert.ok(noBottom.some((i) => i.kind === 'shorts-bottom-band-missing'));
+
+  // 하단 정보 띠가 유튜브 UI 가림 영역(90% = 1728px 초과)으로 내려감
+  const occludedBottom = {selector: '.bottom .sub-line', text: '가려진 자막', rect: {left: 180, right: 900, top: 1700, bottom: 1820}};
+  const occluded = judgeShortsZones([topHook, occludedBottom], portrait);
+  assert.ok(occluded.some((i) => i.kind === 'shorts-bottom-band-occluded'));
 });

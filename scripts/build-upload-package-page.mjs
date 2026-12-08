@@ -3,12 +3,80 @@
 // 그래서 페이지는 항상 파일에서 만들고, 만들 때 금지어·제목 길이·자리표시자 링크도 함께 검사한다.
 //
 // 사용법: npm run upload-page -- output/upload-packages/ep24-long-short-i [다른 폴더...]
+import {spawnSync} from 'node:child_process';
 import {readFile, readdir, writeFile} from 'node:fs/promises';
 import {basename, join, resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {findBannedTerms} from './banned-terms.mjs';
 
 const MAX_TITLE_LENGTH = 50;
+export const LENGTH_MISMATCH_TOLERANCE_RATIO = 0.15; // allow-literal: 안전선 L04 제목·썸네일 시간 표기 vs 실제 영상 길이 허용 오차(±15%)
+
+const formatMinSec = (seconds) => {
+  const s = Math.max(0, Math.round(seconds));
+  if (s >= 60) {
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return r === 0 ? `${m}분` : `${m}분 ${r}초`;
+  }
+  return `${s}초`;
+};
+
+/** 제목·썸네일 문구에서 명시적인 영상 길이 약속(예: "30분 듣기", "[10분]", "45초 정리")을 초 단위로 뽑는다. */
+export function extractPromisedDurationSec(text = '') {
+  const src = String(text || '');
+  const hits = [];
+  const seen = new Set();
+  const add = (raw, seconds) => {
+    const key = raw.trim();
+    if (!key || !Number.isFinite(seconds) || seconds <= 0 || seen.has(key)) return;
+    seen.add(key);
+    hits.push({raw: key, seconds});
+  };
+  const minRe = /(\d+(?:\.\d+)?)\s*분(?:\s*(?:듣기|반복|완성|영어|훈련|정리|요약|마스터|챌린지|루틴|핵심|몰아보기|총정리|짜리|만에|컷|안에|동안|투자|공부))|\[\s*(\d+(?:\.\d+)?)\s*분[^\]]*\]|\(\s*(\d+(?:\.\d+)?)\s*분[^)]*\)/g;
+  for (const m of src.matchAll(minRe)) {
+    const mins = Number(m[1] ?? m[2] ?? m[3]);
+    if (Number.isFinite(mins) && mins > 0) add(m[0], mins * 60);
+  }
+  // 초 단위 약속은 10초 이상 명시적 길이 표기만 잡는다("0.1초 만에 구별"·"3초 훅" 오탐 방지)
+  const secRe = /(\d+)\s*초\s*(?:듣기|반복|완성|정리|요약|영상|짜리|강의)/g;
+  for (const m of src.matchAll(secRe)) {
+    const secs = Number(m[1]);
+    if (Number.isFinite(secs) && secs >= 10) add(m[0], secs);
+  }
+  return hits;
+}
+
+/** 제목·제목 시안·썸네일 문구의 시간 표기와 실제 영상 길이를 ±15% 허용 오차로 대조한다(안전선 L04). */
+export function checkDurationPromiseMismatch(candidates = [], actualDurationSec = null, toleranceRatio = LENGTH_MISMATCH_TOLERANCE_RATIO) {
+  if (!Number.isFinite(actualDurationSec) || actualDurationSec <= 0) return [];
+  const problems = [];
+  for (const c of candidates || []) {
+    const where = c?.where || '제목';
+    const text = String(c?.text || '');
+    for (const hit of extractPromisedDurationSec(text)) {
+      const diffRatio = Math.abs(actualDurationSec - hit.seconds) / hit.seconds;
+      if (diffRatio > toleranceRatio) {
+        problems.push(
+          `${where} 길이 표기 불일치: "${hit.raw}" 표기(${formatMinSec(hit.seconds)})지만 실제 영상은 ${formatMinSec(actualDurationSec)} (오차 ${Math.round(diffRatio * 100)}%, 허용 ±${Math.round(toleranceRatio * 100)}%)`,
+        );
+      }
+    }
+  }
+  return problems;
+}
+
+/** ffprobe로 실제 영상 파일 길이(초)를 읽는다. 읽기 불가(모의 파일 등)이면 null. */
+export function probeVideoDurationSec(videoPath) {
+  if (!videoPath) return null;
+  const res = spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', videoPath], {
+    encoding: 'utf8',
+    timeout: 10000,
+  });
+  if (res.error || res.status !== 0) return null;
+  const n = Number(String(res.stdout || '').trim());
+  return Number.isFinite(n) && n > 0 ? n : null;
+}
 
 const esc = (value = '') =>
   String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -20,13 +88,34 @@ export const parseTitleVariants = (raw = '') =>
     .filter(Boolean)
     .map((m) => ({id: m[1], note: m[2] || '', title: m[3].trim()}));
 
-// ignoreLengthHint: 길이 표기는 맞을 수도 있어 사람이 보는 경고로만 쓴다. 업로드를 막는 검사에서는 끈다.
-export const findPackageProblems = ({title = '', variants = [], description = '', tags = '', pinned = '', ignoreLengthHint = false}) => {
+// actualDurationSec가 주어지면 제목·시안·썸네일 문구의 시간 표기와 실제 영상 길이를 ±15% 기준으로 대조한다(안전선 L04).
+// actualDurationSec가 없을 때만 ignoreLengthHint가 거짓이면 기존 확인 경고를 남긴다.
+export const findPackageProblems = ({
+  title = '',
+  variants = [],
+  description = '',
+  tags = '',
+  pinned = '',
+  thumbnailTexts = [],
+  actualDurationSec = null,
+  ignoreLengthHint = false,
+}) => {
   const problems = [];
   for (const candidate of [title, ...variants.map((v) => v.title)]) {
     const length = [...candidate].length;
     if (length > MAX_TITLE_LENGTH) problems.push(`제목 ${length}자 (최대 ${MAX_TITLE_LENGTH}자): ${candidate}`);
-    if (!ignoreLengthHint && /\d+분\s*(듣기|완성)/.test(candidate)) problems.push(`영상 길이를 적은 제목, 실제 길이와 맞는지 확인: ${candidate}`);
+  }
+  if (Number.isFinite(actualDurationSec) && actualDurationSec > 0) {
+    const durationCandidates = [
+      {where: '제목', text: title},
+      ...variants.map((v) => ({where: '제목 시안', text: v.title})),
+      ...(Array.isArray(thumbnailTexts) ? thumbnailTexts : []).map((t) => ({where: '썸네일 문구', text: t})),
+    ];
+    problems.push(...checkDurationPromiseMismatch(durationCandidates, actualDurationSec));
+  } else if (!ignoreLengthHint) {
+    for (const candidate of [title, ...variants.map((v) => v.title)]) {
+      if (/\d+분\s*(듣기|완성)/.test(candidate)) problems.push(`영상 길이를 적은 제목, 실제 길이와 맞는지 확인: ${candidate}`);
+    }
   }
   const allText = {제목: [title, ...variants.map((v) => v.title)].join('\n'), 설명: description, 태그: tags, '고정 댓글': pinned};
   for (const [where, text] of Object.entries(allText)) {
@@ -168,9 +257,10 @@ export const buildPackagePage = async (packageDir) => {
     .filter((name) => /^thumbnail.*\.(jpg|jpeg|png)$/i.test(name))
     .sort((a, b) => thumbnailOrder(a) - thumbnailOrder(b) || a.localeCompare(b));
   const video = files.find((name) => name.toLowerCase().endsWith('.mp4')) || '';
+  const actualDurationSec = video ? probeVideoDurationSec(join(dir, video)) : null;
   const html = renderPackagePage({folder: basename(dir), title, variants, description, tags, pinned, timeline, checklist, thumbnails, video});
   await writeFile(join(dir, 'index.html'), html, 'utf8');
-  return {problems: findPackageProblems({title, variants, description, tags, pinned}), variants: variants.length, thumbnails: thumbnails.length};
+  return {problems: findPackageProblems({title, variants, description, tags, pinned, actualDurationSec}), variants: variants.length, thumbnails: thumbnails.length, actualDurationSec};
 };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {

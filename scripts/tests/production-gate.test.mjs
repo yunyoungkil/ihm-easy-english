@@ -406,3 +406,28 @@ test('렌더 관문: 실제 음성이 장면·잡아 둔 길이를 넘으면 막
     assert.equal(broken.ok, false);
   } finally { rmSync(w.root, {recursive: true, force: true}); }
 });
+
+test('렌더 관문(안전선 L13): 세로 쇼츠 0.5초 상단 훅·하단 정보 띠 좌표 위반이 나오면 렌더를 막는다', async () => {
+  const w = makeTempWorkspace({files: {
+    'hyperframes.json': '{}',
+    'FACT-CHECK.md': LONG_FACT_CHECK,
+    'index.html': '<html><style>.sub{font-size:48px}</style><body><div id="root" data-composition-id="main" data-width="1080" data-height="1920"><div>초콜릿</div></div></body></html>',
+  }});
+  try {
+    const hit = await checkRenderGate({
+      projectDir: w.projectDir,
+      voiceChecker: () => ({issues: []}),
+      endScreenChecker: async () => ({issues: []}),
+      layoutChecker: async () => ({
+        times: [0.5],
+        issues: [
+          {times: [0.5], selector: 'shorts-top-zone', text: '', kind: 'shorts-top-hook-missing', value: '세로 쇼츠 0.5초 시점 상단(위쪽 35% 안)에 보이는 훅 글자가 없습니다'},
+          {times: [0.5], selector: 'shorts-bottom-zone', text: '', kind: 'shorts-bottom-band-missing', value: '세로 쇼츠 0.5초 시점 하단(아래쪽 42% 영역)에 보이는 정보 띠 글자가 없습니다'},
+        ],
+      }),
+    });
+    assert.equal(hit.ok, false);
+    assert.ok(hit.blockers.some((b) => b.includes('0.5초 shorts-top-hook-missing') && b.includes('상단')), hit.blockers.join('; '));
+    assert.ok(hit.blockers.some((b) => b.includes('0.5초 shorts-bottom-band-missing') && b.includes('하단')), hit.blockers.join('; '));
+  } finally { rmSync(w.root, {recursive: true, force: true}); }
+});

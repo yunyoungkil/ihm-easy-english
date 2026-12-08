@@ -941,3 +941,42 @@ test('시트 승인 기록은 썸네일이 바뀐 뒤 다시 돌리면 새 지�
     await cleanup(root, sheetsRoot);
   }
 });
+
+test('안전선 L04: 제목·썸네일 시간 표기가 실제 영상 길이와 ±15% 넘게 어긋나면 업로드를 차단하고 맞으면 통과한다', async () => {
+  const rootMismatch = await makePackages(['ep90-mismatch'], {
+    files: {
+      'title.txt': '30분 듣기 영어 발음',
+      'status.json': JSON.stringify({ status: 'ready_to_upload', durationSec: 720 }),
+    },
+  });
+  const rootMatch = await makePackages(['ep91-match'], {
+    files: {
+      'title.txt': '30분 듣기 영어 발음',
+      'status.json': JSON.stringify({ status: 'ready_to_upload', durationSec: 1740 }),
+    },
+  });
+  const rootThumbMismatch = await makePackages(['ep92-thumb'], {
+    files: {
+      'title.txt': '영어 발음 핵심',
+      'status.json': JSON.stringify({ status: 'ready_to_upload', durationSec: 300, thumbnailTexts: ['10분 완성 발음'] }),
+    },
+  });
+  try {
+    const [bad] = await scanReadyPackages(rootMismatch, { probeDuration: () => null });
+    assert.ok(bad.blockers.some((b) => b.includes('길이 표기 불일치')), bad.blockers.join('; '));
+    const blocked = await decide(rootMismatch);
+    assert.equal(blocked.ok, false);
+
+    const [good] = await scanReadyPackages(rootMatch, { probeDuration: () => null });
+    assert.deepEqual(good.blockers, []);
+    const allowed = await decide(rootMatch);
+    assert.equal(allowed.ok, true);
+
+    const [thumbBad] = await scanReadyPackages(rootThumbMismatch, { probeDuration: () => null });
+    assert.ok(thumbBad.blockers.some((b) => b.includes('썸네일 문구 길이 표기 불일치')), thumbBad.blockers.join('; '));
+  } finally {
+    await rm(rootMismatch, { recursive: true, force: true });
+    await rm(rootMatch, { recursive: true, force: true });
+    await rm(rootThumbMismatch, { recursive: true, force: true });
+  }
+});

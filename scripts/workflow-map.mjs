@@ -317,6 +317,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     checks: [
       '워터마크 출처별 자르기(찍히는 출처만 가운데 12.5% 자르기, 나머지 0px 확인)',
       '쇼츠 상단 0.5초 훅·아래 정보 띠·글자 34px+',
+      '세로 쇼츠 0.5초 상단 훅(위쪽·가로 중앙)과 하단 정보 띠(안전영역 위) 좌표 검사',
       '실제 음성 길이↔컷 길이 예산 일치(check-voice-budget)',
       '롱폼 마지막 10초 끝 화면 자리 겹침 차단(check-end-screen)',
       '금지어·화면 글자 레이아웃 검사',
@@ -345,9 +346,12 @@ export const WORKFLOW_STAGES = Object.freeze([
     scripts: [
       {path: 'scripts/package-from-sheet.mjs', label: '시트→패키지+목차 시간 대조'},
       {path: 'scripts/build-upload-package.mjs', label: '업로드 패키지 조립'},
+      {path: 'scripts/build-upload-package-page.mjs', label: '업로드 패키지 검증(길이 표기·금지어)'},
+      {path: 'scripts/youtube-publisher.mjs', label: '예약 업로드·실제 길이 대조 차단'},
     ],
     checks: [
       '설명란 목차 시간과 실제 영상 시간표 대조(timeline.json)',
+      '제목·시트 썸네일 시간 표기와 실제 영상 길이(±15%) 일치 확인',
       'AI 사용 표시(containsSyntheticMedia: true) 확인',
       '형식별 기본 재생목록 연결 확인',
       '공개 뒤 예측 칸(hypothesis) 수정 금지 확인',

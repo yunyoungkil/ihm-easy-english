@@ -7,7 +7,7 @@ import { readFile, writeFile, readdir, mkdir, stat } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { existsSync, createReadStream } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { findPackageProblems, parseTitleVariants } from './build-upload-package-page.mjs';
+import { findPackageProblems, parseTitleVariants, probeVideoDurationSec } from './build-upload-package-page.mjs';
 import { selectPackageVideo } from './upload-package-summary.mjs';
 
 export const DEFAULT_PUBLISH_RULES = {
@@ -88,11 +88,20 @@ const readSheetThumbnailApproval = async (pkgDir) => {
   }
 };
 
-const findBlockers = ({ title, description, tags, pinnedComment, thumbnailFileName, thumbnailSha256, thumbnailApproval }) => {
+const findBlockers = ({ title, titleVariants = [], description, tags, pinnedComment, thumbnailTexts = [], actualDurationSec = null, thumbnailFileName, thumbnailSha256, thumbnailApproval }) => {
   const blockers = [];
   if (!thumbnailFileName) blockers.push('메인 썸네일(thumbnail.jpg)이 없습니다.');
   else if (thumbnailApproval?.sha256 !== thumbnailSha256) blockers.push('썸네일 승인이 필요합니다.');
-  blockers.push(...findPackageProblems({ title, description, tags: tags.join(', '), pinned: pinnedComment, ignoreLengthHint: true }));
+  blockers.push(...findPackageProblems({
+    title,
+    variants: titleVariants.map((t) => (typeof t === 'string' ? { title: t } : t)),
+    description,
+    tags: tags.join(', '),
+    pinned: pinnedComment,
+    thumbnailTexts,
+    actualDurationSec,
+    ignoreLengthHint: !Number.isFinite(actualDurationSec),
+  }));
   return blockers;
 };
 
@@ -120,7 +129,7 @@ export async function savePublishRules(rulesPath, rules) {
   return payload;
 }
 
-export async function scanReadyPackages(uploadPackagesDir) {
+export async function scanReadyPackages(uploadPackagesDir, { probeDuration = probeVideoDurationSec } = {}) {
   if (!existsSync(uploadPackagesDir)) return [];
   const entries = await readdir(uploadPackagesDir, { withFileTypes: true });
   const ready = [];
@@ -161,6 +170,11 @@ export async function scanReadyPackages(uploadPackagesDir) {
     const titleVariants = parseTitleVariants(await readOptional('title-variants.txt')).map((variant) => variant.title);
     const thumbnailSha256 = thumbFile ? await hashFile(join(pkgDir, thumbFile)) : null;
     const thumbnailApproval = statusJson.thumbnailApproval || (await readSheetThumbnailApproval(pkgDir));
+    const probedDuration = probeDuration(join(pkgDir, videoFile));
+    const actualDurationSec = Number.isFinite(probedDuration) && probedDuration > 0
+      ? probedDuration
+      : (Number.isFinite(Number(statusJson.durationSec)) && Number(statusJson.durationSec) > 0 ? Number(statusJson.durationSec) : null);
+    const thumbnailTexts = Array.isArray(statusJson.thumbnailTexts) ? statusJson.thumbnailTexts : [];
 
     ready.push({
       episodeId: ent.name,
@@ -171,10 +185,11 @@ export async function scanReadyPackages(uploadPackagesDir) {
       tags,
       pinnedComment,
       videoFileName: videoFile,
+      actualDurationSec,
       thumbnailFileName: thumbFile || null,
       thumbnailSha256,
       thumbnailApproval,
-      blockers: findBlockers({ title, description, tags, pinnedComment, thumbnailFileName: thumbFile, thumbnailSha256, thumbnailApproval }),
+      blockers: findBlockers({ title, titleVariants, description, tags, pinnedComment, thumbnailTexts, actualDurationSec, thumbnailFileName: thumbFile, thumbnailSha256, thumbnailApproval }),
       status: statusJson.status,
       recommendedPublishAt: statusJson.recommendedPublishAt || null,
       generatedAt: statusJson.generatedAt || null,

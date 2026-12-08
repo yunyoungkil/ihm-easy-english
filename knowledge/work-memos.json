@@ -1626,6 +1626,28 @@
       "doneAt": "2026-12-08T19:34:11+09:00",
       "evidence": "scripts/open-dashboard.mjs에 --map 지원 추가 및 scripts/make-desktop-icon.ps1에서 채널 연결 지도.lnk도 node.exe 직접 실행으로 교체. npm run desktop-icon 실행 후 바탕화면 2개 바로가기(대시보드·연결 지도) 모두 Target=node.exe 및 wscript/powershell 0건 실측 확인.",
       "route": "now"
+    },
+    {
+      "id": "bug-20261208-4",
+      "kind": "bug",
+      "title": "메모함에서 코멘트",
+      "detail": "메모함에서 코멘트를 적다가 새로고침 팝업이 뜨면 새로고침하면 뒤로가기 버튼이 사라짐",
+      "stageIds": [],
+      "createdAt": "2026-12-08T22:03:30+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "",
+      "source": "대표님 대시보드 직접 입력",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "createdBy": "대표님",
+      "comments": [
+        {
+          "by": "대표님",
+          "text": "메모함에서 코멘트를 적다가 새로고침 팝업이 뜨면 새로고침하면 뒤로가기 버튼이 사라짐",
+          "at": "2026-12-08T22:03:30+09:00"
+        }
+      ]
     }
   ],
   "todoComments": {

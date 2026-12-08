@@ -910,6 +910,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       '옛 도구 30개 재발 차단 및 지도 최신 생성(npm run workflow-map)·수리 근거 기록(repairs.json)',
       '버그 수정 3종 기록(수리 근거 repairs.json + 메모함 버그 work-memos.json + 관련 진행 중 논의 코멘트 discussions.json) 및 화면 변경 시 서버 재시작·브라우저 직접 확인',
       '클로드·제미나이 4대 감시 훅·시작 브리핑 7기능 동일성 및 제미나이 커밋 1회 검수 알림(ai-parity.test.mjs)',
+      '메모 마감↔논의 과정·지도 5대 판 유기적 자동 연동 및 저장 전 일치 잠금(work-memo.mjs · commit-guard.mjs)',
       '14일 주기 위키 정리 도래 확인',
     ],
   },
@@ -3486,7 +3487,10 @@ export function buildFixList(state, model = buildDataFlowModel(state)) {
   const cleanupWho = 'AI 초안 → 대표님 확인';
   for (const f of model.files) {
     if (f.unused) out.cleanup.push({target: f.nodeId, where: `${f.label}(${f.short})`, text: '쓰는 곳을 못 찾음(지도·코드·문서 모두) — 연결하거나 지울지 확인', who: cleanupWho, fix: f.path, files: []});
-    else if (f.longEmpty) out.cleanup.push({target: f.nodeId, where: `${f.label}(${f.short})`, text: `${f.ageText}부터 비어 있음 — 아직 쓰는지 확인${f.mapNote ? ` (소비 지도 메모: ${f.mapNote.slice(0, 80)})` : ''}`, who: cleanupWho, fix: f.path, files: []});
+    else if (f.longEmpty) {
+      const agreedEmpty = Boolean(f.mapNote && f.mapNote.includes('정직한 빈칸'));
+      out.cleanup.push({target: f.nodeId, where: `${f.label}(${f.short})`, text: `${f.ageText}부터 비어 있음 — ${agreedEmpty ? '합의된 빈칸(표본 누적 대기)' : '아직 쓰는지 확인'}${f.mapNote ? ` (소비 지도 메모: ${f.mapNote.slice(0, 80)})` : ''}`, who: agreedEmpty ? '합의 보류(참고)' : cleanupWho, fix: f.path, files: []});
+    }
     else if (f.mapGap) out.cleanup.push({target: f.nodeId, where: `${f.label}(${f.short})`, text: `코드는 읽는데 지도 단계 정의에 쓰는 곳이 없음 — 지도 보강(읽는 곳: ${f.codeUsers.slice(0, 3).join(', ') || f.docUsers.slice(0, 2).join(', ')})`, who: 'AI', fix: 'scripts/workflow-map.mjs (WORKFLOW_STAGES)', files: []});
   }
   for (const d of state.dormantScripts || []) out.cleanup.push({target: '', where: d.file, text: `오래 안 쓰인 도구 — ${d.reason || '참조 없음'}`, who: cleanupWho, fix: d.file, files: []});
@@ -3494,11 +3498,45 @@ export function buildFixList(state, model = buildDataFlowModel(state)) {
   for (const u of state.dataMapAudit?.unusedGrade || []) out.cleanup.push({target: '', where: u, text: '데이터 소비 지도 쓰임 등급이 "표시만·없음"', who: cleanupWho, fix: 'knowledge/data-consumption-map.md', files: []});
   for (const r of state.disconnectedRefs || []) out.cleanup.push({target: '', where: r.relPath, text: '어느 규칙·스킬에도 연결 안 된 참고자료', who: cleanupWho, fix: r.relPath, files: []});
   for (const k of model.unknownSteps || []) out.cleanup.push({target: '', where: `매일 루프 단계 ${k}`, text: '지도 단계표(DAILY_LOOP_STEPS)에 없는 새 단계 — 지도 보강', who: 'AI', fix: 'scripts/workflow-map.mjs (DAILY_LOOP_STEPS)', files: []});
+  // 고칠 것·대표님 확인·점검·정리 후보에 연결된 열린 메모·진행 중 논의 교차 참조(2026-12-08)
+  const openMemos = (state.workMemos?.items || []).filter((m) => m?.status === 'open');
+  const openDiscs = (state.discussions || []).filter((d) => d?.status === 'discussing');
+  for (const bucket of [out.broken, out.waiting, out.stale, out.cleanup]) {
+    for (const row of bucket) {
+      const hay = `${row.where || ''} ${row.fix || ''}`;
+      const linkedMemoIds = openMemos
+        .filter((m) => m.id && !String(row.text || '').includes(m.id) && (m.stageIds || []).some((sid) => row.target === `S_${sid}`) && row.fix && String(m.detail || '').includes(row.fix.split(' ')[0]))
+        .map((m) => m.id);
+      const linkedDiscIds = openDiscs
+        .filter((d) => Array.isArray(d.relatedFiles) && d.relatedFiles.some((rf) => { const p = typeof rf === 'string' ? rf : rf?.path; return p && hay.includes(p); }))
+        .map((d) => d.id);
+      if (linkedMemoIds.length || linkedDiscIds.length) row.linkedRefs = {memos: linkedMemoIds, discussions: linkedDiscIds};
+    }
+  }
   const nowMs = Date.parse(state.nowIso || '') || Date.now();
+  const discussionActivityDate = (d) => {
+    const dates = [];
+    if (d?.date && /^\d{4}-\d{2}-\d{2}/.test(d.date)) dates.push(String(d.date).slice(0, 10));
+    if (d?.appliedAt && /^\d{4}-\d{2}-\d{2}/.test(d.appliedAt)) dates.push(String(d.appliedAt).slice(0, 10));
+    for (const thread of Object.values(d?.comments || {})) {
+      for (const c of thread?.comments || []) {
+        if (c?.at && /^\d{4}-\d{2}-\d{2}/.test(c.at)) dates.push(String(c.at).slice(0, 10));
+      }
+    }
+    return dates.sort().at(-1) || String(d?.date || '');
+  };
   out.recent = (state.discussions || [])
-    .filter((d) => d && d.date && nowMs - Date.parse(`${d.date}T00:00:00+09:00`) <= RECENT_DAYS * DAY_MS)
-    .sort((a, b) => String(b.date).localeCompare(String(a.date)))
-    .map((d) => ({target: `disc:${d.id}`, where: d.date, text: d.title || d.id, who: DISC_STATUS_KO[d.status] || d.status || '', fix: 'knowledge/workflow-map/discussions.json', files: []}));
+    .map((d) => ({d, activityDate: discussionActivityDate(d)}))
+    .filter(({d, activityDate}) => d && activityDate && nowMs - Date.parse(`${activityDate}T00:00:00+09:00`) <= RECENT_DAYS * DAY_MS)
+    .sort((a, b) => String(b.activityDate).localeCompare(String(a.activityDate)) || String(b.d.date || '').localeCompare(String(a.d.date || '')))
+    .map(({d, activityDate}) => ({
+      target: `disc:${d.id}`,
+      where: activityDate !== d.date ? `${activityDate} (최초 ${d.date})` : d.date,
+      text: d.title || d.id,
+      who: DISC_STATUS_KO[d.status] || d.status || '',
+      fix: 'knowledge/workflow-map/discussions.json',
+      files: [],
+    }));
   return out;
 }
 

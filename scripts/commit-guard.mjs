@@ -404,6 +404,12 @@ async function preCommit() {
   // 수리 기록(D-3 + 3종 교차 연결): 빈 칸·없는 단계·없는 저장 번호·메모/논의 연결 누락을 막는다.
   const stagedAcmr = listStaged('ACMR');
   const readStagedOrDiskJson = (rel) => (stagedAcmr.includes(rel) ? readJsonAt(`:${rel}`) : readJsonFile(rel));
+  if (stagedAcmr.includes('knowledge/workflow-map/discussions.json') || stagedAcmr.includes('knowledge/work-memos.json')) {
+    const {findStaleMemoDiscussionLinks} = await import('./work-memo.mjs');
+    const workMemos = readStagedOrDiskJson('knowledge/work-memos.json');
+    const discussions = readStagedOrDiskJson('knowledge/workflow-map/discussions.json');
+    problems.push(...findStaleMemoDiscussionLinks(workMemos, discussions));
+  }
   if (stagedAcmr.includes('knowledge/workflow-map/repairs.json')) {
     const stagedRepairs = readJsonAt(':knowledge/workflow-map/repairs.json');
     const beforeRepairs = readJsonAt('HEAD:knowledge/workflow-map/repairs.json') || {repairs: []};

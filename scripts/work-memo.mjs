@@ -635,6 +635,185 @@ export function saveDiscussions(projectDir, discussions) {
   writeFileSync(join(projectDir, ...DISCUSSIONS_REL.split('/')), JSON.stringify(discussions, null, 2) + '\n', 'utf8');
 }
 
+/**
+ * 메모가 근거와 함께 마감되면 연결된 논의(discussions.json)의 실전 확인 근거·완료 표시·코멘트를 자동 반영하고,
+ * 모든 단계 완료 + reflections/검사 빠짐 0건 + 대표님 결정 대기 0건일 때만 논의를 자동 마감한다(2026-12-08).
+ */
+export function syncDiscussionsOnMemoClose(
+  discussions,
+  closedMemo,
+  {now = new Date(), checkWiring = null, readText = () => '', workMemos = null} = {},
+) {
+  const list = Array.isArray(discussions) ? structuredClone(discussions) : [];
+  const memoId = String(closedMemo?.id || '').trim();
+  const evidence = String(closedMemo?.evidence || '').trim();
+  if (!memoId || closedMemo?.status !== 'done' || !evidence) {
+    return {discussions: list, changed: false, updatedIds: [], autoAppliedIds: [], skippedAutoApply: []};
+  }
+  const day = kstDayOf(now);
+  const mmdd = day.slice(5).replace('-', '/');
+  const stamp = kstIso(now);
+  const updatedIds = [];
+  const autoAppliedIds = [];
+  const skippedAutoApply = [];
+
+  for (const d of list) {
+    if (!d || typeof d !== 'object') continue;
+    let touched = false;
+    // (a) appliedItems[].verify.memo 매칭 → verify.evidence 자동 보강
+    if (d.appliedItems && typeof d.appliedItems === 'object') {
+      for (const meta of Object.values(d.appliedItems)) {
+        if (!meta?.verify || meta.verify.memo !== memoId) continue;
+        const curEv = String(meta.verify.evidence || '').trim();
+        if (!curEv || !curEv.includes(`${memoId} 마감`)) {
+          const added = `${day} 실전 확인(${memoId} 마감): ${evidence}`;
+          meta.verify.evidence = curEv ? `${curEv} ${added}` : added;
+          touched = true;
+        }
+      }
+    }
+    // (b) linkItems[].label에 🔄와 닫힌 메모 ID가 함께 있으면 ✅ 완료로 갱신
+    if (Array.isArray(d.linkItems)) {
+      for (const li of d.linkItems) {
+        const lbl = String(li?.label || '');
+        if (lbl.includes('🔄') && lbl.includes(memoId)) {
+          li.label = `${lbl.replace('🔄', '✅').trim()} (${mmdd} 실전 확인 완료: ${memoId})`;
+          touched = true;
+        }
+      }
+    }
+    if (!touched) continue;
+    updatedIds.push(d.id);
+
+    // (c) 논의 _전체 코멘트에 자동 연동 기록(중복 방지)
+    d.comments = d.comments && typeof d.comments === 'object' ? d.comments : {};
+    const whole = d.comments[DISCUSSION_WHOLE_KEY] || {targetText: '논의 전체', comments: []};
+    const commentsArr = Array.isArray(whole.comments) ? whole.comments : [];
+    const marker = `자동 연동(${memoId} 마감)`;
+    if (!commentsArr.some((c) => String(c?.text || '').includes(marker))) {
+      commentsArr.push({text: `${mmdd} ${marker}: ${evidence}`, by: 'AI', at: stamp});
+    }
+    d.comments[DISCUSSION_WHOLE_KEY] = {targetText: whole.targetText || '논의 전체', comments: commentsArr};
+
+    // (d) 진행 중(discussing) 논의의 안전한 자동 마감(4조건 모두 충족 시에만)
+    if (d.status === 'discussing') {
+      const hasLinks = Array.isArray(d.linkItems) && d.linkItems.length > 0;
+      const allLinksDone = hasLinks && d.linkItems.every((li) => String(li?.label || '').trim().startsWith('✅'));
+      const hasApplied = Boolean(d.appliedItems && Object.keys(d.appliedItems).length > 0);
+      const openDecisionMemos = (workMemos?.items || []).filter(
+        (m) => m?.status === 'open' && m?.movedTo === d.id && m?.route === 'decision',
+      );
+      if (!allLinksDone) {
+        skippedAutoApply.push({id: d.id, reason: '미완료 단계 남음'});
+      } else if (!hasApplied) {
+        skippedAutoApply.push({id: d.id, reason: '반영 항목(appliedItems) 미기록'});
+      } else if (openDecisionMemos.length > 0) {
+        skippedAutoApply.push({id: d.id, reason: `대표님 결정 대기 메모 ${openDecisionMemos.length}건`});
+      } else if (typeof checkWiring !== 'function') {
+        skippedAutoApply.push({id: d.id, reason: '반영 위치 검사기 미주입'});
+      } else {
+        const w = checkWiring([{...d, status: 'applied'}], readText);
+        const badCount = (w?.missing?.length || 0) + (w?.unverified?.length || 0) + (w?.checks?.missing?.length || 0);
+        if (badCount === 0) {
+          d.status = 'applied';
+          d.appliedAt = stamp;
+          autoAppliedIds.push(d.id);
+        } else {
+          skippedAutoApply.push({id: d.id, reason: `반영·검사 빠짐 ${badCount}건`});
+        }
+      }
+    }
+  }
+  return {discussions: list, changed: updatedIds.length > 0, updatedIds, autoAppliedIds, skippedAutoApply};
+}
+
+/**
+ * 논의가 완료(applied)로 마감되면 그 논의로 옮겨 둔(movedTo) 비결정 메모를 근거와 함께 자동 마감한다.
+ * 대표님 결정 대기(route === 'decision') 메모는 절대 닫지 않고 안내 코멘트만 남긴다(2026-12-08).
+ */
+export function syncMemosOnDiscussionApplied(store, discussion, {now = new Date()} = {}) {
+  const discId = String(discussion?.id || '').trim();
+  if (!discId || discussion?.status !== 'applied' || !Array.isArray(store?.items)) {
+    return {store, changed: false, closedIds: [], keptDecisionIds: []};
+  }
+  const openIds = new Set(openWorkMemos(store).map((m) => m.id));
+  const pendingVerifyMemos = new Set();
+  for (const meta of Object.values(discussion.appliedItems || {})) {
+    const mId = String(meta?.verify?.memo || '').trim();
+    if (mId && openIds.has(mId)) pendingVerifyMemos.add(mId);
+  }
+
+  let nextStore = store;
+  const closedIds = [];
+  const keptDecisionIds = [];
+  let changed = false;
+
+  for (const it of store.items) {
+    if (it?.status !== 'open' || it?.movedTo !== discId) continue;
+    if (it.route === 'decision') {
+      keptDecisionIds.push(it.id);
+      const notice = `논의 ${discId}가 반영 완료로 마감됐으나 대표님 결정 항목이라 열어 둡니다.`;
+      if (!commentsOf(it).some((c) => String(c?.text || '').includes(notice))) {
+        nextStore = addWorkMemoComment(nextStore, it.id, {text: notice, by: 'AI', now});
+        changed = true;
+      }
+      continue;
+    }
+    const otherPending = [...pendingVerifyMemos].filter((id) => id !== it.id);
+    if (otherPending.length > 0) continue;
+    nextStore = closeWorkMemo(nextStore, it.id, {
+      evidence: `논의 ${discId} 반영 완료 마감에 따라 자동 정리`,
+      now,
+    });
+    closedIds.push(it.id);
+    changed = true;
+  }
+  return {store: nextStore, changed, closedIds, keptDecisionIds};
+}
+
+/**
+ * 저장 전 일치 검사(2026-12-08): 이미 닫힌 메모가 논의의 빈 verify.evidence나 진행 중(🔄) 표시로 남아 있으면 차단한다.
+ */
+export function findStaleMemoDiscussionLinks(workMemos, discussions) {
+  const closedMap = new Map();
+  for (const it of workMemos?.items || []) {
+    if (it?.status === 'done' && it?.id) closedMap.set(it.id, it);
+  }
+  if (!closedMap.size || !Array.isArray(discussions)) return [];
+  const problems = [];
+  for (const d of discussions) {
+    if (!d || typeof d !== 'object') continue;
+    for (const [k, meta] of Object.entries(d.appliedItems || {})) {
+      const mId = String(meta?.verify?.memo || '').trim();
+      if (mId && closedMap.has(mId) && !String(meta?.verify?.evidence || '').trim()) {
+        problems.push(`[메모↔논의 불일치] ${d.id} · ${k}: 닫힌 메모 ${mId}의 실전 확인 근거(verify.evidence)가 비어 있음`);
+      }
+    }
+    for (const li of d.linkItems || []) {
+      const lbl = String(li?.label || '');
+      if (!lbl.includes('🔄')) continue;
+      for (const mId of closedMap.keys()) {
+        if (lbl.includes(mId)) {
+          problems.push(`[메모↔논의 불일치] ${d.id} · ${li.id}: 닫힌 메모 ${mId}가 진행 중(🔄) 표시로 남아 있음`);
+        }
+      }
+    }
+  }
+  return problems;
+}
+
+async function refreshMapAfterWrite(projectDir, flags = {}) {
+  if (process.env.IHM_NO_MAP_SYNC === '1' || flags['no-map']) return false;
+  try {
+    const {generateWorkflowMaps} = await import('./workflow-map.mjs');
+    await generateWorkflowMaps(projectDir);
+    return true;
+  } catch (err) {
+    console.warn(`(참고) 연결 지도 자동 갱신 건너뜀: ${err.message}`);
+    return false;
+  }
+}
+
 /** 열린 메모를 종류별로 센다. 모르는 종류는 세지 않는다. */
 export function summarizeWorkMemos(store) {
   const counts = Object.fromEntries(KIND_ORDER.map((k) => [k, 0]));
@@ -718,7 +897,7 @@ function parseArgs(argv) {
   return {flags, rest};
 }
 
-function runCli(argv) {
+async function runCli(argv) {
   const projectDir = dirname(dirname(fileURLToPath(import.meta.url)));
   const [cmd, ...others] = argv;
   const {flags, rest} = parseArgs(others);
@@ -741,30 +920,60 @@ function runCli(argv) {
     });
     saveWorkMemos(projectDir, next);
     console.log(`메모를 적었습니다: ${workMemoLine(next.items.at(-1))}`);
+    await refreshMapAfterWrite(projectDir, flags);
     return;
   }
   if (cmd === 'done') {
-    const next = closeWorkMemo(store, rest[0], {evidence: flags.evidence === true ? '' : flags.evidence, now: new Date()});
-    saveWorkMemos(projectDir, next);
+    const now = new Date();
+    let nextStore = closeWorkMemo(store, rest[0], {evidence: flags.evidence === true ? '' : flags.evidence, now});
+    saveWorkMemos(projectDir, nextStore);
     console.log(`메모를 끝냈습니다: ${rest[0]}`);
+    const closedMemo = nextStore.items.find((it) => it.id === rest[0]);
+    const discs = loadDiscussions(projectDir);
+    if (closedMemo && discs.length) {
+      let checkWiring = null;
+      try {
+        const mod = await import('./workflow-map.mjs');
+        checkWiring = mod.checkDecisionWiring;
+      } catch { /* ignore */ }
+      const readText = (rel) => { try { return readFileSync(join(projectDir, rel), 'utf8'); } catch { return ''; } };
+      const synced = syncDiscussionsOnMemoClose(discs, closedMemo, {now, checkWiring, readText, workMemos: nextStore});
+      if (synced.changed) {
+        saveDiscussions(projectDir, synced.discussions);
+        console.log(`논의 자동 연동: 갱신 ${synced.updatedIds.length}건(${synced.updatedIds.join(', ')})${synced.autoAppliedIds.length ? ` · 자동 마감 ${synced.autoAppliedIds.length}건(${synced.autoAppliedIds.join(', ')})` : ''}`);
+        for (const appId of synced.autoAppliedIds) {
+          const appDisc = synced.discussions.find((d) => d.id === appId);
+          const rev = syncMemosOnDiscussionApplied(nextStore, appDisc, {now});
+          if (rev.changed) {
+            nextStore = rev.store;
+            saveWorkMemos(projectDir, nextStore);
+            if (rev.closedIds.length) console.log(`연쇄 메모 자동 마감: ${rev.closedIds.join(', ')}`);
+          }
+        }
+      }
+    }
+    await refreshMapAfterWrite(projectDir, flags);
     return;
   }
   if (cmd === 'due') {
     const next = setWorkMemoCheckOn(store, rest[0], typeof flags.on === 'string' ? flags.on : '');
     saveWorkMemos(projectDir, next);
     console.log(`확인할 날짜를 정했습니다: ${workMemoLine(next.items.find((it) => it.id === rest[0]))}`);
+    await refreshMapAfterWrite(projectDir, flags);
     return;
   }
   if (cmd === 'route') {
     const next = setWorkMemoRoute(store, rest[0], {route: typeof flags.route === 'string' ? flags.route : undefined, movedTo: typeof flags['moved-to'] === 'string' ? flags['moved-to'] : undefined});
     saveWorkMemos(projectDir, next);
     console.log(`처리 길을 정했습니다: ${workMemoLine(next.items.find((it) => it.id === rest[0]))}`);
+    await refreshMapAfterWrite(projectDir, flags);
     return;
   }
   if (cmd === 'comment') {
     const next = addWorkMemoComment(store, rest[0], {text: flags.text === true ? '' : flags.text, by: typeof flags.by === 'string' ? flags.by : 'AI', now: new Date(), title: typeof flags.title === 'string' ? flags.title : undefined});
     saveWorkMemos(projectDir, next);
     console.log(`코멘트를 달았습니다: ${rest[0]}`);
+    await refreshMapAfterWrite(projectDir, flags);
     return;
   }
   if (cmd === 'discuss') {
@@ -777,7 +986,8 @@ function runCli(argv) {
     }, {now: new Date(), by: typeof flags.by === 'string' ? flags.by : 'AI'});
     if (out.status !== 200) throw new Error(out.error);
     saveDiscussions(projectDir, out.discussions);
-    console.log(`논의 코멘트를 달았습니다: ${rest[0]} · ${typeof flags.key === 'string' ? flags.key : DISCUSSION_WHOLE_KEY} (지도는 npm run workflow-map으로 다시 만든다)`);
+    console.log(`논의 코멘트를 달았습니다: ${rest[0]} · ${typeof flags.key === 'string' ? flags.key : DISCUSSION_WHOLE_KEY}`);
+    await refreshMapAfterWrite(projectDir, flags);
     return;
   }
   if (cmd === 'time-start') {
@@ -823,10 +1033,8 @@ function runCli(argv) {
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  try {
-    runCli(process.argv.slice(2));
-  } catch (err) {
+  runCli(process.argv.slice(2)).catch((err) => {
     console.error(err.message);
     process.exitCode = 1;
-  }
+  });
 }

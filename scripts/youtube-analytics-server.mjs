@@ -100,7 +100,7 @@ import { findNarrationTells, extractFixPairs, loadFixPairs, appendFixPairs } fro
 import { queueOwnerWritePush } from './owner-write-push.mjs';
 import { recordActivity } from './pc-activity.mjs';
 import { pinnedDoneKey } from './post-publish-pipeline.mjs';
-import { applyDiscussionComment, applyOwnerBug, applyOwnerComment, applyOwnerIdea, discussionThreadsForView, loadDiscussions, loadWorkMemos, parseIdeaMemo, saveDiscussions, saveWorkMemos } from './work-memo.mjs';
+import { applyDiscussionComment, applyOwnerBug, applyOwnerComment, applyOwnerIdea, discussionThreadsForView, kstIso, loadDiscussions, loadWorkMemos, parseIdeaMemo, saveDiscussions, saveWorkMemos, syncMemosOnDiscussionApplied } from './work-memo.mjs';
 
 function hubItemToReportShape(item) {
   if (!item) return null;
@@ -6871,11 +6871,21 @@ const server = createServer(async (req, res) => {
       const nextStatus = String(body?.status || '').trim();
       if (['discussing', 'agreed', 'applied'].includes(nextStatus)) {
         target.status = nextStatus;
+        if (nextStatus === 'applied' && !target.appliedAt) target.appliedAt = kstIso(new Date());
       }
       await writeFile(discussionsPath, JSON.stringify(list, null, 2) + '\n', 'utf8');
+      let syncedMemos = {closedIds: [], keptDecisionIds: []};
+      if (target.status === 'applied') {
+        const memoRes = syncMemosOnDiscussionApplied(loadWorkMemos(projectDir), target, {now: new Date()});
+        if (memoRes.changed) {
+          saveWorkMemos(projectDir, memoRes.store);
+          queueOwnerWritePush(projectDir, {kind: '메모 자동 정리', file: 'knowledge/work-memos.json'});
+        }
+        syncedMemos = {closedIds: memoRes.closedIds, keptDecisionIds: memoRes.keptDecisionIds};
+      }
       await regenerateWorkflowMap();
       queueOwnerWritePush(projectDir, {kind: '논의 상태', file: 'knowledge/workflow-map/discussions.json'});
-      return json(res, 200, {ok: true, discussion: target});
+      return json(res, 200, {ok: true, discussion: target, syncedMemos});
     }
     // 미리보기용 원본 파일(그림·영상·소리·PDF만). 경로 검사는 /api/workflow-map/file과 같다(2026-12-05).
     if (url.pathname === '/api/workflow-map/raw') {

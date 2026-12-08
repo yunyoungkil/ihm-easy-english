@@ -1,0 +1,149 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {dirname, join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {
+  syncDiscussionsOnMemoClose,
+  syncMemosOnDiscussionApplied,
+  findStaleMemoDiscussionLinks,
+  loadWorkMemos,
+  loadDiscussions,
+} from '../work-memo.mjs';
+import {buildFixList} from '../workflow-map.mjs';
+
+const projectDir = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
+
+test('syncDiscussionsOnMemoClose: 메모 마감 시 verify.evidence·🔄→✅·코멘트 자동 반영 및 4조건 충족 시 논의 자동 마감', () => {
+  const closedMemo = {
+    id: 'test-20261208-9',
+    kind: 'test',
+    status: 'done',
+    evidence: '실전 확인 통과',
+  };
+  const discussions = [
+    {
+      id: '2026-12-08-plan-sample',
+      date: '2026-12-08',
+      status: 'discussing',
+      linkItems: [
+        {id: 'step-1', label: '✅ ① 구현 완료'},
+        {id: 'step-2', label: '🔄 ② 실전 확인 (메모 test-20261208-9)'},
+      ],
+      appliedItems: {
+        'step-1': {state: 'active', verify: {memo: 'test-20261208-9'}},
+      },
+      comments: {},
+    },
+  ];
+  const passWiring = () => ({missing: [], unverified: [], checks: {missing: []}});
+  const res = syncDiscussionsOnMemoClose(discussions, closedMemo, {
+    now: new Date('2026-12-08T10:00:00Z'),
+    checkWiring: passWiring,
+    workMemos: {items: [closedMemo]},
+  });
+  assert.equal(res.changed, true);
+  assert.deepEqual(res.updatedIds, ['2026-12-08-plan-sample']);
+  assert.deepEqual(res.autoAppliedIds, ['2026-12-08-plan-sample']);
+  const d = res.discussions[0];
+  assert.equal(d.status, 'applied');
+  assert.ok(d.appliedAt);
+  assert.match(d.appliedItems['step-1'].verify.evidence, /test-20261208-9 마감.*실전 확인 통과/);
+  assert.ok(d.linkItems[1].label.startsWith('✅'));
+  assert.ok(d.comments._전체.comments.some((c) => c.text.includes('자동 연동(test-20261208-9 마감)')));
+});
+
+test('syncDiscussionsOnMemoClose: 미완료 단계·반영 빠짐·대표님 결정 대기 메모가 있으면 논의를 자동 마감하지 않는다', () => {
+  const closedMemo = {id: 'test-1', kind: 'test', status: 'done', evidence: '확인'};
+  const baseDisc = {
+    id: 'disc-a',
+    date: '2026-12-08',
+    status: 'discussing',
+    linkItems: [{id: 's1', label: '✅ 완료'}, {id: 's2', label: '② 아직 남음'}],
+    appliedItems: {s1: {state: 'active', verify: {memo: 'test-1'}}},
+    comments: {},
+  };
+  const passWiring = () => ({missing: [], unverified: [], checks: {missing: []}});
+  const r1 = syncDiscussionsOnMemoClose([baseDisc], closedMemo, {checkWiring: passWiring});
+  assert.equal(r1.discussions[0].status, 'discussing');
+  assert.equal(r1.autoAppliedIds.length, 0);
+
+  const allDoneDisc = {...baseDisc, linkItems: [{id: 's1', label: '✅ 완료'}]};
+  const failWiring = () => ({missing: [{path: 'x'}], unverified: [], checks: {missing: []}});
+  const r2 = syncDiscussionsOnMemoClose([allDoneDisc], closedMemo, {checkWiring: failWiring});
+  assert.equal(r2.discussions[0].status, 'discussing');
+
+  const decisionMemos = {items: [{id: 'feature-1', status: 'open', movedTo: 'disc-a', route: 'decision'}]};
+  const r3 = syncDiscussionsOnMemoClose([allDoneDisc], closedMemo, {checkWiring: passWiring, workMemos: decisionMemos});
+  assert.equal(r3.discussions[0].status, 'discussing');
+});
+
+test('syncMemosOnDiscussionApplied: 논의 마감 시 비결정 메모는 자동 마감하고 대표님 결정 메모는 유지한다', () => {
+  const store = {
+    version: 1,
+    items: [
+      {id: 'bug-1', kind: 'bug', status: 'open', route: 'discussion', movedTo: 'disc-x', comments: []},
+      {id: 'feat-1', kind: 'feature', status: 'open', route: 'decision', movedTo: 'disc-x', comments: []},
+    ],
+  };
+  const disc = {id: 'disc-x', status: 'applied', appliedItems: {}};
+  const res = syncMemosOnDiscussionApplied(store, disc, {now: new Date('2026-12-08T10:00:00Z')});
+  assert.equal(res.changed, true);
+  assert.deepEqual(res.closedIds, ['bug-1']);
+  assert.deepEqual(res.keptDecisionIds, ['feat-1']);
+  assert.equal(res.store.items.find((i) => i.id === 'bug-1').status, 'done');
+  assert.equal(res.store.items.find((i) => i.id === 'feat-1').status, 'open');
+  assert.ok(res.store.items.find((i) => i.id === 'feat-1').comments.some((c) => c.text.includes('대표님 결정 항목')));
+});
+
+test('findStaleMemoDiscussionLinks: 닫힌 메모의 빈 verify.evidence 및 🔄 잔류를 차단하고 정상 반영 시 통과한다', () => {
+  const memos = {items: [{id: 'test-99', status: 'done', evidence: '완료'}]};
+  const badDiscs = [
+    {
+      id: 'disc-bad',
+      linkItems: [{id: 'l1', label: '🔄 확인 대기 (test-99)'}],
+      appliedItems: {a1: {verify: {memo: 'test-99'}}},
+    },
+  ];
+  const problems = findStaleMemoDiscussionLinks(memos, badDiscs);
+  assert.equal(problems.length, 2);
+  assert.ok(problems.every((p) => p.includes('[메모↔논의 불일치]')));
+
+  const goodDiscs = [
+    {
+      id: 'disc-good',
+      linkItems: [{id: 'l1', label: '✅ 확인 완료 (test-99)'}],
+      appliedItems: {a1: {verify: {memo: 'test-99', evidence: '12/08 확인 완료'}}},
+    },
+  ];
+  assert.deepEqual(findStaleMemoDiscussionLinks(memos, goodDiscs), []);
+});
+
+test('buildFixList: 최근 7일에 방금 마감·갱신된 옛 논의가 최상단에 반영되고 정직한 빈칸 정리 후보는 합의 보류로 구분된다', () => {
+  const state = {
+    nowIso: '2026-12-08T18:30:00+09:00',
+    discussions: [
+      {id: 'old-updated', date: '2026-11-20', status: 'applied', appliedAt: '2026-12-08T18:00:00+09:00', title: '방금 마감된 논의'},
+      {id: 'recent-new', date: '2026-12-07', status: 'discussing', title: '어제 올린 논의'},
+    ],
+    workMemos: {items: []},
+  };
+  const model = {
+    stages: [],
+    files: [
+      {nodeId: 'F_1', label: '통한 요소', short: 'success-patterns.json', path: 'data/youtube/success-patterns.json', status: 'ok', longEmpty: true, ageText: '99일 전', mapNote: '표본이 작아 생긴 정직한 빈칸이다.'},
+    ],
+    loop: {},
+    unknownSteps: [],
+  };
+  const list = buildFixList(state, model);
+  assert.equal(list.recent.length, 2);
+  assert.equal(list.recent[0].target, 'disc:old-updated');
+  assert.equal(list.recent[0].where, '2026-12-08 (최초 2026-11-20)');
+  assert.equal(list.cleanup[0].who, '합의 보류(참고)');
+});
+
+test('실제 저장소: work-memos.json과 discussions.json 사이에 닫힌 메모 불일치가 0건이다', () => {
+  const memos = loadWorkMemos(projectDir);
+  const discs = loadDiscussions(projectDir);
+  assert.deepEqual(findStaleMemoDiscussionLinks(memos, discs), []);
+});

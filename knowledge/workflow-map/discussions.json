@@ -2151,7 +2151,7 @@
           }
         ],
         "verify": {
-          "evidence": "12/06 ① 끝(논의 코멘트). 시험 통과."
+          "evidence": "12/06 ① 끝(논의 코멘트). 시험 통과. 12/08 실전 확인(test-20261206-7 마감): EP36-long:posted·pinned 분리 기록 및 d9ywtP-2i2U clicked:true·state:pinned 확인."
         }
       },
       "pin-auto-click": {
@@ -2237,7 +2237,7 @@
   {
     "id": "2026-12-05-plan-naver-autocomplete-guard",
     "date": "2026-12-05",
-    "status": "discussing",
+    "status": "applied",
     "source": "chat",
     "title": "네이버 자동완성: 검색어와 상관없는 결과는 저장하지 않게 (메모 bug-20261205-5)",
     "summary": "12/03에 \"영어 발음\"을 받았는데 \"영화·영화순위·개봉영화\"가 저장됐다. 글자를 한 자씩 치는 동안 앞 글자(\"영\")에 대한 답이 늦게 와서 마지막 답을 덮은 것으로 본다. 받은 답이 어떤 글자에 대한 답인지 맞춰 보고, 검색어와 상관없으면 저장하지 않는다. 시간·토큰 날 때 4묶음(어림 1시간 10분).",
@@ -2279,6 +2279,11 @@
             "text": "①② 끝(12/06). 원인: 글자를 한 자씩 치면 네이버가 글자마다 답을 보내는데, 코드가 어느 글자에 대한 답인지 안 보고 마지막에 도착한 답을 썼음. 이제 답 주소에 적힌 검색 글자가 지금 검색어 전체와 같을 때만 받고, 결과의 절반 이상이 검색어를 품지 않으면 저장하지 않고 이유를 남깁니다(브리핑·새벽 자동 수집과 수동 수집 두 곳 모두). 12/03 사례(영어 발음 → 영화·영화순위)를 시험으로 막음. ③ 저장된 11개를 훑으니 '가전 설치 공간' 1개가 의심(결과가 '가전 설치 시간·기사·비용'). 14일 보관이 끝나면 새 규칙으로 다시 받습니다. 실제 네이버 창으로는 아직 안 돌려 봄(다음 자동 수집 때 확인).",
             "by": "AI",
             "at": "2026-12-06T16:25:33+09:00"
+          },
+          {
+            "text": "12/08 마감(test-20261206-14 실전 확인 완료): 12/07~12/08 3회 자동 수집에서 가전 설치 공간이 상관없는 결과 없이 0개 사유로 정확히 기록되어 ①~③ 전 묶음을 본 지도로 흡수 마감했습니다.",
+            "by": "AI",
+            "at": "2026-12-08T18:24:00+09:00"
           }
         ]
       }
@@ -2294,15 +2299,92 @@
       },
       {
         "id": "naver-ac-rescan",
-        "label": "🔄 ③ 저장된 결과 훑기 (12/06: 의심 1개 지움 → 12/07 자동 수집에서 새 규칙으로 다시 받기 확인 대기)"
+        "label": "✅ ③ 저장된 결과 훑기 (12/08 실전 확인 완료: test-20261206-14 — '가전 설치 공간' 3회 연속 0개 사유 기록, 상관없는 결과 차단 작동)"
       }
     ],
     "suggestedLinks": [
       {
         "itemId": "naver-ac-relevance",
         "stageId": "Y1"
+      },
+      {
+        "itemId": "naver-ac-match-query",
+        "stageId": "Y1"
+      },
+      {
+        "itemId": "naver-ac-rescan",
+        "stageId": "Y1"
       }
-    ]
+    ],
+    "appliedItems": {
+      "naver-ac-match-query": {
+        "state": "active",
+        "note": "네이버 자동완성 응답 주소의 검색 글자가 현재 검색어 전체와 같을 때만 수용(앞 글자 늦은 답 덮어쓰기 차단)",
+        "wiredIn": [
+          {
+            "path": "scripts/pillar1-keywords.mjs",
+            "has": "export function naverAcAnswerMatches"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/pillar1-keywords.test.mjs",
+              "has": "검색어 중간 글자에 대한 답은 버리고"
+            }
+          ]
+        },
+        "verify": {
+          "evidence": "12/06 구현·단위 시험 통과 및 12/08 실전 확인(test-20261206-14 마감): 12/07~12/08 네이버 자동완성 3회 실행에서 검색어 전체 답만 수용."
+        }
+      },
+      "naver-ac-relevance": {
+        "state": "active",
+        "note": "결과의 절반 이상이 검색어를 품지 않으면 저장하지 않고 이유를 남김",
+        "wiredIn": [
+          {
+            "path": "scripts/pillar1-keywords.mjs",
+            "has": "export function naverAcRelevance"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/pillar1-keywords.test.mjs",
+              "has": "검색어와 상관없는 결과는 저장하지 않고"
+            }
+          ]
+        },
+        "verify": {
+          "evidence": "12/06 구현·12/03 사고 사례 자동 시험 통과 및 12/08 실전 확인(test-20261206-14 마감): 상관없는 결과 저장 차단 작동."
+        }
+      },
+      "naver-ac-rescan": {
+        "state": "active",
+        "note": "의심 결과 1건(가전 설치 공간) 삭제 후 새 규칙으로 재수집 및 0개 사유 기록",
+        "wiredIn": [
+          {
+            "path": "scripts/pillar1-keywords.mjs",
+            "has": "자동완성 항목이 0개라 저장하지 않은 시드"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/pillar1-keywords.test.mjs",
+              "has": "0개 항목은 굳히지 않음"
+            }
+          ]
+        },
+        "verify": {
+          "memo": "test-20261206-14",
+          "evidence": "12/08 확인(test-20261206-14 마감): data/keywords/pillar1-keywords.json naverAutoRuns에 12/07~12/08 3회 연속 '가전 설치 공간' 재시도 및 0개 사유 기록 확인."
+        }
+      }
+    }
   },
   {
     "id": "2026-12-05-plan-hub-legacy-ratio",
@@ -2706,6 +2788,11 @@
             "text": "12/06 2-1·2-2 끝(Claude). 설계 조정(대표님 12/06 \"적정선 점검\" 규칙대로 1줄 제안 후 반영): 원안은 결정 기록이 단계 본문을 직접 합성하는 것이었는데, 그러면 단계 정의가 코드와 결정 두 곳에 생겨 마인드맵 원칙 ①(한 곳에서만 정의)과 부딪힌다. 그래서 결정에는 \"이 단계 본문에 이 글이 있어야 한다\"(stageBody)만 적고 지도가 실제 본문에서 확인하게 했다. 12/07 이후 반영 결정은 stageBody 또는 stageBodyNone(이유)이 없으면 지도에 빠짐·커밋 막힘.",
             "by": "AI",
             "at": "2026-12-06T23:14:47+09:00"
+          },
+          {
+            "text": "12/08 실전 확인 완료: D-0(test-20261205-1, 새벽 루프 25단계 codePull ok·30개 파일 공유)과 D-2(test-20261206-11, 12/07·12/08 이틀 연속 daily-loop 불 색깔 이력 누적) 모두 실측 근거로 마감했습니다.",
+            "by": "AI",
+            "at": "2026-12-08T18:24:00+09:00"
           }
         ]
       }
@@ -2713,7 +2800,7 @@
     "linkItems": [
       {
         "id": "stepD0-verify-shared-loop",
-        "label": "🔄 D-0 · 선행 수리 실전 확인: 12/07 새벽 뒤 노트북에서 (메모 test-20261205-1 추적)"
+        "label": "✅ D-0 · 선행 수리 실전 확인 (12/08 완료: test-20261205-1 — 새벽 루프 25단계 codePull ok·30개 파일 공유·지도 최신 반영)"
       },
       {
         "id": "step0-1-mindmap-charter",
@@ -3034,7 +3121,7 @@
         ],
         "verify": {
           "memo": "test-20261206-11",
-          "evidence": "12/06 이 PC(루프 담당)에서 실제 지도로 첫 줄 쌓음: written true, 23단계 모두 정상(source first-seed). 새벽 루프 줄은 test-20261206-11."
+          "evidence": "12/06 이 PC(루프 담당)에서 실제 지도로 첫 줄 쌓음: written true, 23단계 모두 정상(source first-seed). 새벽 루프 줄은 test-20261206-11. 12/08 확인(test-20261206-11 마감): stage-status-history.json에 12/07·12/08 이틀 연속 source:daily-loop(DESKTOP-UA9AKL2) 줄 누적·공유 확인."
         }
       },
       "step1-stale-body-detect": {
@@ -7583,7 +7670,8 @@
           }
         ],
         "verify": {
-          "memo": "test-20261206-1"
+          "memo": "test-20261206-1",
+          "evidence": "12/08 확인(test-20261206-1 마감): 양 PC 대표님 글 자동 올림(e6ea83e8·1674bec0·bc8793b2·05592555 등) 및 다른 PC 수령·답변(5f52a4c8·e96ae32b) 실전 작동 확인."
         }
       },
       "desktop-launcher": {
@@ -7788,7 +7876,7 @@
   {
     "id": "2026-12-06-plan-pc-context-relay",
     "date": "2026-12-06",
-    "status": "discussing",
+    "status": "applied",
     "source": "chat",
     "title": "PC 사이 작업 맥락 잇기: 다른 PC가 한 일·남긴 글·PC마다 할 일을 다음 대화가 저절로 이어받게",
     "summary": "한 PC에서 한 일이 다른 PC의 브리핑에 \"무엇을 했고, 그래서 이 PC는 무엇을 해야 하는지\"로 이어지게 한다. 여섯 묶음: ① 받은 뒤 지도 다시 그리기·대화마다 대시보드 켜기 ② 브리핑이 지도 판정을 따르기 ③ 대표님 글 바로 올리기 ④ 한 일 기록(어느 PC·몇 시·어느 단계) ⑤ PC마다 할 일 넘겨주기 ⑥ 끝까지 돌려 봤는지 저장이 확인. 묶음마다 시험을 붙여 다시 끊기면 저장이 막힌다.",
@@ -7875,6 +7963,11 @@
             "text": "✅ ④·⑤ 끝(12/06 17:52~18:25 · DESKTOP-UA9AKL2, 짐작 10~30분). ④ 이제 모든 커밋 끝에 \"PC: 컴퓨터 이름\"이 저절로 붙고, 업로드·고정 댓글·20분 경쟁 분석처럼 커밋이 안 남는 일은 PC별 기록 파일에 남아 저절로 올라갑니다. 대화를 열면 \"이 PC 마지막 대화 이후 다른 PC가 한 일\"이 맨 위에 뜨고(같은 날 두 번째 대화도), 지도 맨 위에 \"🖥️ 최근 한 일\" 판과 단계마다 \"최근 한 일\" 줄이 생겼습니다. ⑤ PC마다 할 일 목록 한 장(검사 켜기·아이콘·영상 도구 3개)을 대화 시작 때 확인해, 아이콘·검사 켜기는 저절로 하고 설치는 할 일로 알립니다. 지도에 \"🧰 PC별 준비 상태\" 표. 실제 훅으로 끝까지 확인(다른 PC 조사탭 2건 표시, 아이콘 치웠다 저절로 다시 만듦, 상태 파일 저절로 올림). 남은 끝단: 다른 PC가 열 때(test-20261206-9). 덤: 대표님이 새로 쓴 아이디어가 AI 안내에 안 뜨는 버그(bug-20261206-8)는 따로 고침 예정.",
             "by": "AI",
             "at": "2026-12-06T18:25:00+09:00"
+          },
+          {
+            "text": "12/08 마감(test-20261206-1·-3·-9 실전 확인 완료): 양 PC 대표님 글 자동 올림·다른 PC 조사탭 지도 판정 따르기·PC별 준비 상태 2대 표시까지 끝단 실전 확인을 마쳐 ①~⑥ 전 묶음을 본 지도로 흡수 마감했습니다.",
+            "by": "AI",
+            "at": "2026-12-08T18:24:00+09:00"
           }
         ]
       }
@@ -7962,8 +8055,8 @@
             "has": "addPcTrailer(message)"
           },
           {
-            "path": "scripts/session-briefing-hook.mjs",
-            "has": "withOtherPc"
+            "path": "scripts/session-briefing-core.mjs",
+            "has": "renderOtherPcLines(collectActivities"
           },
           {
             "path": "scripts/workflow-map.mjs",
@@ -7984,7 +8077,7 @@
         ],
         "verify": {
           "memo": "test-20261206-9",
-          "evidence": "12/06 18:14 이 PC에서 실제 대화 시작 훅: 안내 맨 위에 \"[다른 PC가 한 일 …] DESKTOP-GPI3LM1 2건(조사탭 쌓기 12:16·12:19)\", 저절로 올린 커밋 09d435be 끝에 \"PC: DESKTOP-UA9AKL2\", 원격에 있음. 다른 PC 쪽 끝단은 test-20261206-9."
+          "evidence": "12/06 18:14 이 PC에서 실제 대화 시작 훅: 안내 맨 위에 \"[다른 PC가 한 일 …] DESKTOP-GPI3LM1 2건(조사탭 쌓기 12:16·12:19)\", 저절로 올린 커밋 09d435be 끝에 \"PC: DESKTOP-UA9AKL2\", 원격에 있음. 다른 PC 쪽 끝단은 test-20261206-9. 12/08 확인(test-20261206-9 마감): bb593b25로 DESKTOP-GPI3LM1.setup.json 자동 생성·푸시 및 두 PC 활동·준비 상태 표시 실전 확인."
         }
       },
       "relay-per-pc": {
@@ -8009,7 +8102,7 @@
             "has": "\"id\": \"desktop-icon\""
           },
           {
-            "path": "scripts/session-briefing-hook.mjs",
+            "path": "scripts/session-briefing-core.mjs",
             "has": "runPcSetup({projectDir})"
           },
           {
@@ -8019,7 +8112,7 @@
         ],
         "verify": {
           "memo": "test-20261206-9",
-          "evidence": "12/06 18:12 이 PC에서 바탕화면 아이콘을 치우고 확인을 돌리자 아이콘을 다시 만들고 \"방금 저절로 함: 바탕화면 대시보드 아이콘\"(3.4초, 다섯 항목 모두 갖춤). 상태 파일 DESKTOP-UA9AKL2.setup.json 저절로 커밋·푸시(09d435be)."
+          "evidence": "12/06 18:12 이 PC에서 바탕화면 아이콘을 치우고 확인을 돌리자 아이콘을 다시 만들고 \"방금 저절로 함: 바탕화면 대시보드 아이콘\"(3.4초, 다섯 항목 모두 갖춤). 상태 파일 DESKTOP-UA9AKL2.setup.json 저절로 커밋·푸시(09d435be). 12/08 확인(test-20261206-9 마감): ai-summary.md PC별 준비 상태에 DESKTOP-GPI3LM1·DESKTOP-UA9AKL2 두 대 모두 표시 및 미설치 도구(yt-dlp·PySceneDetect) 안내 실전 확인."
         }
       }
     }

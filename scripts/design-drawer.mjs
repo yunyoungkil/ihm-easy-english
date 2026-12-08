@@ -175,13 +175,75 @@ export function normalizeDrawerItem(item) {
   return {...item, inputKind, status, targetStages};
 }
 
-/** 대기열(status === 'queued')에서 1회 최대 3편씩 오래된 순으로 꺼낸다. */
+/** 대기열(status === 'queued')에서 대표님 우선 분석 요청(analysisRequestedAt)을 먼저, 그다음 오래된 순으로 1회 최대 3편씩 꺼낸다. */
 export function pickQueuedBatch(drawer, {limit = KNOWLEDGE_QUEUE_BATCH_SIZE, stage = ''} = {}) {
   const items = (Array.isArray(drawer?.items) ? drawer.items : []).map(normalizeDrawerItem);
-  const queued = items.filter((it) => it.status === 'queued' && (!stage || it.targetStages.includes(stage)));
+  const queued = items.filter((it) => it.status === 'queued' && it.hidden !== true && (!stage || it.targetStages.includes(stage)));
+  const requested = queued
+    .filter((it) => Boolean(it.analysisRequestedAt))
+    .sort((a, b) => String(a.analysisRequestedAt).localeCompare(String(b.analysisRequestedAt)));
+  const normal = queued.filter((it) => !it.analysisRequestedAt);
+  const ordered = [...requested, ...normal];
   const cap = Math.max(1, Number(limit) || KNOWLEDGE_QUEUE_BATCH_SIZE);
-  const batch = queued.slice(0, cap);
-  return {batch, totalQueued: queued.length, remaining: Math.max(0, queued.length - batch.length)};
+  const batch = ordered.slice(0, cap);
+  return {
+    batch,
+    totalQueued: ordered.length,
+    remaining: Math.max(0, ordered.length - batch.length),
+    requestedCount: requested.length,
+    requestedIds: requested.map((it) => it.id),
+  };
+}
+
+/**
+ * 대표님이 대시보드에서 선택한 지식서랍 카드(1회 최대 3건)에 우선 분석 요청을 걸거나 취소한다(2026-12-08).
+ * 토큰 소모 폭증을 막기 위해 KNOWLEDGE_QUEUE_BATCH_SIZE(3건)를 물리 상한으로 강제한다.
+ */
+export function requestDrawerAnalysis(projectDir, ids = [], {cancel = false, now = new Date(), maxBatch = KNOWLEDGE_QUEUE_BATCH_SIZE} = {}) {
+  const idList = [...new Set((Array.isArray(ids) ? ids : [ids]).map((x) => String(x || '').trim()).filter(Boolean))];
+  if (!idList.length) throw new Error('분석 요청할 카드를 1건 이상 선택해 주세요.');
+  const drawer = loadDrawer(projectDir);
+  const byId = new Map((drawer.items || []).map((it, i) => [it.id, i]));
+  const missing = idList.filter((id) => !byId.has(id));
+  if (missing.length) throw new Error(`서랍에 해당 카드가 없습니다: ${missing.join(', ')}`);
+
+  if (cancel === true) {
+    for (const id of idList) {
+      const idx = byId.get(id);
+      const cur = {...drawer.items[idx]};
+      delete cur.analysisRequestedAt;
+      if (cur.analysis && cur.status === 'queued') cur.status = 'ready';
+      drawer.items[idx] = cur;
+    }
+    saveDrawer(projectDir, drawer);
+    const requestedIds = drawer.items.filter((x) => x.hidden !== true && Boolean(x.analysisRequestedAt)).map((x) => x.id);
+    return {ok: true, canceledIds: idList, requestedIds, remainingSlots: Math.max(0, maxBatch - requestedIds.length)};
+  }
+
+  for (const id of idList) {
+    const it = drawer.items[byId.get(id)];
+    if (it.hidden === true) throw new Error(`숨긴 카드는 숨김 해제 후 분석 요청할 수 있습니다: ${id}`);
+  }
+  const existingOtherRequested = drawer.items.filter(
+    (x) => x.hidden !== true && Boolean(x.analysisRequestedAt) && !idList.includes(x.id),
+  );
+  if (existingOtherRequested.length + idList.length > maxBatch) {
+    throw new Error(`한 번에 최대 ${maxBatch}건까지만 분석 요청할 수 있습니다(토큰 절약). 기존 요청을 해제한 뒤 다시 선택해 주세요.`);
+  }
+
+  const stamp = now.toISOString();
+  for (const id of idList) {
+    const idx = byId.get(id);
+    drawer.items[idx] = {
+      ...drawer.items[idx],
+      status: 'queued',
+      analysisRequestedAt: stamp,
+      updatedAt: stamp,
+    };
+  }
+  saveDrawer(projectDir, drawer);
+  const requestedIds = drawer.items.filter((x) => x.hidden !== true && Boolean(x.analysisRequestedAt)).map((x) => x.id);
+  return {ok: true, addedIds: idList, requestedIds, remainingSlots: Math.max(0, maxBatch - requestedIds.length)};
 }
 
 /** 위키 핵심 문서 + 미연결 외부 참고자료 3건의 경로 색인(원문 복사 없이 존재 여부만 확인). */
@@ -660,6 +722,7 @@ export function applyKnowledgeAnalysis(projectDir, itemId, rawAnalysis, {now = n
       mergedInto: exNorm.id,
       mergedAt: now.toISOString(),
     };
+    delete mergedItem.analysisRequestedAt;
     drawer.items[exIdx] = updatedTarget;
     drawer.items[idx] = mergedItem;
     saveDrawer(projectDir, drawer);
@@ -673,6 +736,7 @@ export function applyKnowledgeAnalysis(projectDir, itemId, rawAnalysis, {now = n
     reinforcements: Array.isArray(item.reinforcements) ? item.reinforcements : [],
     updatedAt: now.toISOString(),
   };
+  delete readyItem.analysisRequestedAt;
   drawer.items[idx] = readyItem;
   saveDrawer(projectDir, drawer);
   return {action: 'created', target: readyItem};

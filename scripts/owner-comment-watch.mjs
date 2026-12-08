@@ -10,6 +10,7 @@ import {existsSync, readFileSync, writeFileSync} from 'node:fs';
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {formatAntigravityInject} from './session-briefing-core.mjs';
+import {loadDrawer} from './design-drawer.mjs';
 import {commentsOf, discussionThreadOf, loadDiscussions, loadWorkMemos, OWNER, parseIdeaMemo, unansweredOwnerIdeas} from './work-memo.mjs';
 
 const projectDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -27,7 +28,7 @@ const lastOwner = (comments) => {
  * AI가 아직 답하지 않은 대표님 글 전부(순수 함수). 반환: [{fp, where, ref, title, text, at}]
  * fp(지문) = 어디 + 그 글 시각. 대표님이 같은 줄에 새 글을 달면 지문이 바뀌어 다시 "새 글"이 된다.
  */
-export function ownerWaiting({store = {}, discussions = [], ideaMemos = []} = {}) {
+export function ownerWaiting({store = {}, discussions = [], ideaMemos = [], drawerItems = []} = {}) {
   const out = [];
   const push = (where, ref, title, c) => out.push({fp: `${ref}@${c.at || ''}`, where, ref, title: String(title || ''), text: String(c.text || ''), at: c.at || ''});
   for (const it of store.items || []) {
@@ -50,6 +51,15 @@ export function ownerWaiting({store = {}, discussions = [], ideaMemos = []} = {}
   }
   for (const [key, v] of unansweredOwnerIdeas(ideaMemos, store)) {
     push('대표님 새 아이디어', key, v.title || '', {text: v.idea, at: v.date});
+  }
+  for (const it of Array.isArray(drawerItems) ? drawerItems : []) {
+    if (it && it.hidden !== true && it.analysisRequestedAt) {
+      const cats = Array.isArray(it.categories) && it.categories.length ? it.categories.join(', ') : '기타';
+      push('지식서랍 분석 요청', it.id, it.title || it.source || it.id, {
+        text: `선택 분석 요청(${cats}) — ${it.intent || it.source || ''}`,
+        at: it.analysisRequestedAt,
+      });
+    }
   }
   return out.sort((a, b) => String(b.at).localeCompare(String(a.at)));
 }
@@ -80,10 +90,13 @@ export function runOwnerWatch({dir = projectDir, mode = 'prompt', now = new Date
     const state = readSeen(dir);
     if (mode === 'tool' && state.checkedAt && now - new Date(state.checkedAt) < TOOL_THROTTLE_MS) return '';
     const ideaPath = join(dir, 'knowledge', 'idea-memo.md');
+    let drawerItems = [];
+    try { drawerItems = loadDrawer(dir)?.items || []; } catch { drawerItems = []; }
     const waiting = ownerWaiting({
       store: loadWorkMemos(dir),
       discussions: loadDiscussions(dir),
       ideaMemos: existsSync(ideaPath) ? parseIdeaMemo(readFileSync(ideaPath, 'utf8')) : [],
+      drawerItems,
     });
     const text = renderOwnerWatch(waiting, state.seen || [], {mode});
     const current = new Set(waiting.map((w) => w.fp));

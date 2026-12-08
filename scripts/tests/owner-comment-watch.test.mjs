@@ -61,5 +61,18 @@ test('runOwnerWatch: 띄운 글은 다시 새 글로 안 띄우고, 작업 중 �
 test('훅 연결: 대표님 글을 보낼 때와 작업 중(명령·파일 쓰기 뒤) 둘 다 이 검사가 돈다', () => {
   const s = JSON.parse(readFileSync('.claude/settings.json', 'utf8'));
   assert.ok(JSON.stringify(s.hooks.UserPromptSubmit).includes('owner-comment-watch.mjs\\" --prompt'));
-  assert.ok(s.hooks.PostToolUse.some((h) => JSON.stringify(h).includes('owner-comment-watch.mjs\\" --tool')));
+  assert.ok(JSON.stringify(s.hooks.PostToolUse).includes('owner-comment-watch.mjs\\" --tool'));
+});
+
+test('ownerWaiting: 지식서랍 분석 요청(analysisRequestedAt)이 걸린 카드를 AI 알림 목록에 포함한다', () => {
+  const drawerItems = [
+    {id: 'dd-1', title: '요청된 카드', categories: ['강의·노하우'], intent: '핵심 분석', analysisRequestedAt: '2026-12-08T21:40:00+09:00'},
+    {id: 'dd-2', title: '숨김 카드', hidden: true, analysisRequestedAt: '2026-12-08T21:41:00+09:00'},
+    {id: 'dd-3', title: '일반 카드', categories: ['색·배색']},
+  ];
+  const w = ownerWaiting({drawerItems});
+  assert.equal(w.length, 1);
+  assert.equal(w[0].where, '지식서랍 분석 요청');
+  assert.equal(w[0].ref, 'dd-1');
+  assert.match(w[0].text, /강의·노하우/);
 });

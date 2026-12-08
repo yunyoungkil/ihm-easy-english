@@ -70,6 +70,7 @@ import {
   queueKnowledgeItem,
   readKnowledgeSourceIndexEntry,
   removeCustomIntent,
+  requestDrawerAnalysis,
   setDrawerItemHidden,
   toCommonRelativeMediaPath,
 } from './design-drawer.mjs';
@@ -2561,6 +2562,7 @@ let gHubV2 = null;
 let gDesignDrawer = null;
 let gDrawerCatFilter = 'ALL';
 let gDrawerShowHidden = false;
+let gDrawerSelectedIds = [];
 let gDrawerInputKind = 'video';
 let gDrawerInputKindManual = false;
 let gDrawerIntentTags = [];
@@ -3581,6 +3583,14 @@ function renderKnowledgeDrawerCardHtml() {
   const kindBadge = (k) => k === 'image' ? '🖼️ 이미지' : k === 'web' ? '🌐 웹' : k === 'paste' ? '📋 붙여넣기' : '🎬 영상';
   const queueBatchSize = Number(gDesignDrawer?.queueBatchSize) || 3;
   const queuedCount = gDesignDrawer?.queueSummary?.totalQueued ?? drawerItems.filter((x) => (x.status || 'queued') === 'queued').length;
+  const requestedItems = drawerItems.filter((it) => it.hidden !== true && Boolean(it.analysisRequestedAt));
+  const requestedIds = requestedItems.map((it) => it.id);
+  const requestedCount = requestedIds.length;
+  gDrawerSelectedIds = gDrawerSelectedIds
+    .filter((id) => drawerItems.some((it) => it.id === id && it.hidden !== true && !it.analysisRequestedAt))
+    .slice(0, Math.max(0, queueBatchSize - requestedCount));
+  const totalPicked = requestedCount + gDrawerSelectedIds.length;
+  const capReached = totalPicked >= queueBatchSize;
   const sourceIndex = Array.isArray(gDesignDrawer?.sourceIndex) ? gDesignDrawer.sourceIndex : [];
   return '<div class="bento-card col-12" style="background:#090e18;border:1px solid rgba(56,189,248,0.28);padding:16px 20px">' +
     '<div class="card-header" style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">' +
@@ -3659,6 +3669,15 @@ function renderKnowledgeDrawerCardHtml() {
           esc(gDesignDrawer.comboSynergies.slice(0, 3).map((c) => c.comboKey + ' (' + c.hitCount + '편 통함' + (c.stayedPct != null ? ' · 계속 시청 ' + c.stayedPct + '%' : '') + ')').join(' / ')) +
           '</div>'
         : '') +
+      (visibleItems.length
+        ? '<div id="drawer-select-bar" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;padding:8px 12px;border-radius:8px;background:rgba(56,189,248,0.07);border:1px solid rgba(56,189,248,0.24)">' +
+            '<span id="drawer-select-count" style="font-size:12px;color:#bae6fd;font-weight:700">📌 분석 선택 ' + totalPicked + ' / ' + queueBatchSize + '건 <span style="font-weight:400;color:#94a3b8">(토큰 보호 상한 ' + queueBatchSize + '건' + (requestedCount ? ' · 요청 중 ' + requestedCount + '건' : '') + ')</span></span>' +
+            '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">' +
+              '<button id="btn-drawer-request-analysis" type="button" class="btn btn-sm btn-cyan" style="font-size:11.5px;padding:4px 11px;' + (gDrawerSelectedIds.length ? '' : 'opacity:0.45;cursor:not-allowed;') + '"' + (gDrawerSelectedIds.length ? '' : ' disabled') + '>🚀 선택한 카드 분석 요청 (' + gDrawerSelectedIds.length + '건)</button>' +
+              (requestedCount ? '<button id="btn-drawer-cancel-all-requests" type="button" class="btn btn-sm" style="font-size:11px;padding:4px 9px;background:rgba(251,191,36,0.14);color:#fcd34d">✖ 요청 전체 해제</button>' : '') +
+            '</div>' +
+          '</div>'
+        : '') +
       '<div id="drawer-items-list" class="drawer-items-grid">' +
       (filteredDrawer.length ? filteredDrawer.slice().reverse().map((it) => {
         const cats = Array.isArray(it.categories) && it.categories.length ? it.categories : ['기타'];
@@ -3707,7 +3726,16 @@ function renderKnowledgeDrawerCardHtml() {
               allFrames.map((fr) => '<a href="' + esc(mediaUrl(fr.path)) + '" target="_blank" rel="noopener noreferrer" title="' + esc((fr.reason ? fr.reason + ' · ' : '') + '클릭 시 원본 크기') + '" style="flex:0 0 auto;text-decoration:none;color:#cbd5e1;font-size:10px;text-align:center"><img src="' + esc(mediaUrl(fr.path)) + '" loading="lazy" alt="' + esc(fr.t + 's') + '" style="width:108px;height:62px;object-fit:cover;border-radius:6px;border:1px solid var(--border-subtle);display:block">' + (fr.t !== '' && fr.t !== undefined ? '<span>' + esc(fr.t) + '초</span>' : '') + '</a>').join('') +
             '</div>'
           : '';
+        const isRequested = Boolean(it.analysisRequestedAt);
+        const isChecked = gDrawerSelectedIds.includes(it.id);
+        const disableCheck = !isChecked && capReached;
+        const selectControlHtml = it.hidden === true
+          ? ''
+          : (isRequested
+            ? '<button type="button" class="btn btn-sm btn-drawer-cancel-request" data-id="' + esc(it.id) + '" style="font-size:11px;padding:2px 8px;background:rgba(251,191,36,0.16);color:#fcd34d">✖ 요청 취소</button>'
+            : '<label style="display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:2px 8px;border-radius:6px;border:1px solid rgba(56,189,248,0.34);background:rgba(56,189,248,0.08);color:#bae6fd;cursor:' + (disableCheck ? 'not-allowed' : 'pointer') + ';opacity:' + (disableCheck ? '0.45' : '1') + '" title="' + esc(disableCheck ? '한 번에 최대 ' + queueBatchSize + '건까지만 선택할 수 있습니다(토큰 절약)' : '선택 후 위 분석 요청 버튼을 누르면 AI가 우선 분석합니다') + '"><input type="checkbox" class="chk-drawer-select" data-id="' + esc(it.id) + '"' + (isChecked ? ' checked' : '') + (disableCheck ? ' disabled' : '') + '> 분석 선택</label>');
         const actionBtnsHtml = '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:7px">' +
+          selectControlHtml +
           (safeHttpSource ? '<a href="' + esc(safeHttpSource) + '" target="_blank" rel="noopener noreferrer" class="btn btn-sm" style="font-size:11px;padding:2px 8px;text-decoration:none;background:rgba(56,189,248,0.12);color:#7dd3fc">🔗 원본 보기 ↗</a>' : '') +
           (it.hidden === true
             ? '<button type="button" class="btn btn-sm btn-drawer-unhide" data-id="' + esc(it.id) + '" style="font-size:11px;padding:2px 8px;background:rgba(34,197,94,0.16);color:#86efac">👁️ 숨김 해제</button>'
@@ -3777,6 +3805,7 @@ function renderKnowledgeDrawerCardHtml() {
             cats.map((c) => '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(56,189,248,0.14);color:#7dd3fc">' + esc(c) + '</span>').join('') +
             (Array.isArray(it.targetStages) ? it.targetStages : []).map((st) => '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(167,139,250,0.15);color:#c4b5fd">' + esc(st) + '</span>').join('') +
             statusChip +
+            (isRequested ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(56,189,248,0.22);color:#7dd3fc;font-weight:700">📌 분석 요청됨</span>' : '') +
             verdictChip +
             lockChip +
             hiddenChip +
@@ -4183,6 +4212,67 @@ function bindDesignDrawerEvents() {
   };
   document.querySelectorAll('.btn-drawer-hide').forEach((btn) => { btn.onclick = () => toggleCardHidden(btn, true); });
   document.querySelectorAll('.btn-drawer-unhide').forEach((btn) => { btn.onclick = () => toggleCardHidden(btn, false); });
+
+  const drawerQueueCap = Number(gDesignDrawer?.queueBatchSize) || 3;
+  const currentRequestedIds = (Array.isArray(gDesignDrawer?.items) ? gDesignDrawer.items : [])
+    .filter((it) => it.hidden !== true && Boolean(it.analysisRequestedAt))
+    .map((it) => it.id);
+  document.querySelectorAll('.chk-drawer-select').forEach((chk) => {
+    chk.onchange = () => {
+      const id = chk.dataset.id || '';
+      if (!id) return;
+      if (chk.checked) {
+        if (!gDrawerSelectedIds.includes(id)) {
+          if (currentRequestedIds.length + gDrawerSelectedIds.length >= drawerQueueCap) {
+            chk.checked = false;
+            setDrawerStatus('error', '⚠️ 한 번에 최대 ' + drawerQueueCap + '건까지만 선택할 수 있습니다(토큰 절약).');
+            return;
+          }
+          gDrawerSelectedIds = [...gDrawerSelectedIds, id];
+        }
+      } else {
+        gDrawerSelectedIds = gDrawerSelectedIds.filter((x) => x !== id);
+      }
+      renderCurrentTab();
+    };
+  });
+  const submitAnalysisRequest = async (ids, cancel, btn) => {
+    if (!ids.length || (btn && btn.disabled)) return;
+    if (btn) btn.disabled = true;
+    try {
+      const res = await fetch('/api/design-drawer/request-analysis', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ids, cancel}),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data?.error || '요청 처리 실패');
+      if (!cancel) gDrawerSelectedIds = [];
+      const drRes = await fetch('/api/design-drawer');
+      if (drRes.ok) gDesignDrawer = await drRes.json();
+      renderCurrentTab();
+      setDrawerStatus('ok', cancel
+        ? '✖ 지식서랍 분석 요청을 취소했습니다 (' + ids.length + '건).'
+        : '📌 선택한 ' + ids.length + '건의 우선 분석을 요청했습니다. 다음 대화에서 AI가 바로 확인합니다.');
+    } catch (err) {
+      setDrawerStatus('error', '❌ ' + err.message);
+      if (btn) btn.disabled = false;
+    }
+  };
+  const reqAnalysisBtn = document.getElementById('btn-drawer-request-analysis');
+  if (reqAnalysisBtn) {
+    reqAnalysisBtn.onclick = () => submitAnalysisRequest([...gDrawerSelectedIds], false, reqAnalysisBtn);
+  }
+  const cancelAllReqBtn = document.getElementById('btn-drawer-cancel-all-requests');
+  if (cancelAllReqBtn) {
+    cancelAllReqBtn.onclick = () => submitAnalysisRequest([...currentRequestedIds], true, cancelAllReqBtn);
+  }
+  document.querySelectorAll('.btn-drawer-cancel-request').forEach((btn) => {
+    btn.onclick = () => {
+      const id = btn.dataset.id || '';
+      if (id) submitAnalysisRequest([id], true, btn);
+    };
+  });
 
   const indexModal = document.getElementById('drawer-index-modal');
   const indexTitleEl = document.getElementById('drawer-index-modal-title');
@@ -7404,6 +7494,8 @@ const server = createServer(async (req, res) => {
           totalQueued: qBatch.totalQueued,
           nextBatchIds: qBatch.batch.map((x) => x.id),
           remaining: qBatch.remaining,
+          requestedCount: qBatch.requestedCount,
+          requestedIds: qBatch.requestedIds,
         },
         sourceIndex: buildKnowledgeSourceIndex(projectDir),
         inputKinds: KNOWLEDGE_INPUT_KINDS,
@@ -7478,6 +7570,23 @@ const server = createServer(async (req, res) => {
         const item = setDrawerItemHidden(projectDir, String(body?.id || '').trim(), body?.hidden === true, {reason: body?.reason || ''});
         recordActivity(projectDir, {kind: '지식서랍', stage: 'Y1', text: `${item.hidden ? '숨김' : '숨김 해제'}: ${item.id}`, ref: item.id});
         return json(res, 200, {ok: true, item});
+      } catch (err) {
+        return json(res, 400, {error: err.message});
+      }
+    }
+    if (url.pathname === '/api/design-drawer/request-analysis' && req.method === 'POST') {
+      try {
+        const body = await readJsonBody(req);
+        const cancel = body?.cancel === true;
+        const result = requestDrawerAnalysis(projectDir, body?.ids, {cancel});
+        const refs = cancel ? (result.canceledIds || []) : (result.addedIds || []);
+        recordActivity(projectDir, {
+          kind: '지식서랍',
+          stage: 'Y1',
+          text: `${cancel ? '분석 요청 해제' : '우선 분석 요청'}: ${refs.join(', ')}`,
+          ref: refs[0] || '',
+        });
+        return json(res, 200, result);
       } catch (err) {
         return json(res, 400, {error: err.message});
       }

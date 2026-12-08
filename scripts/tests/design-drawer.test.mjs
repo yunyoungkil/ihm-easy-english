@@ -15,7 +15,7 @@ import {
   sceneBrowseTimes, sceneFrameTime, scenesFromCutTimes, selectKnowledgeCards, setDrawerItemHidden, setItemTags, setPickPrompt, syncBlogDrawerOutcomes, syncDrawerOutcomes, toCommonRelativeMediaPath,
   validateKnowledgeAnalysis, validateKnowledgeSelection, verifyDrawerSafety, ytDlpArgs,
   cardPerformanceTier, collectRecentUsedDrawerIds,
-  extractMarkdownSummary, readKnowledgeSourceIndexEntry,
+  extractMarkdownSummary, readKnowledgeSourceIndexEntry, requestDrawerAnalysis,
 } from '../design-drawer.mjs';
 
 const projectDir = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -1236,4 +1236,66 @@ test('지식서랍 연결 색인 10건: 위키 마크다운 간추림·참고 �
   assert.throws(() => readKnowledgeSourceIndexEntry(projectDir, 'not-registered-id'), /등록된 지식서랍 색인/);
   assert.throws(() => readKnowledgeSourceIndexEntry(projectDir, 'ref-blog-benchmarks', '../../.env'), /범위 밖/);
   assert.throws(() => readKnowledgeSourceIndexEntry(projectDir, 'wiki-voice-card', '../AGENTS.md'), /범위 밖/);
+});
+
+test('requestDrawerAnalysis(지식서랍 선택 분석 요청): 최대 3건 상한을 강제하고 우선 배치·완료 시 자동 해제·취소를 지원한다', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'kdrawer-req-'));
+  try {
+    const items = [
+      {id: 'dd-1', inputKind: 'video', source: 'https://youtu.be/a', title: '카드1', status: 'queued', targetStages: ['Y2']},
+      {id: 'dd-2', inputKind: 'video', source: 'https://youtu.be/b', title: '카드2', status: 'queued', targetStages: ['Y2']},
+      {id: 'dd-3', inputKind: 'video', source: 'https://youtu.be/c', title: '카드3', status: 'queued', targetStages: ['Y2']},
+      {id: 'dd-4', inputKind: 'video', source: 'https://youtu.be/d', title: '카드4', status: 'queued', targetStages: ['Y2']},
+      {
+        id: 'dd-5',
+        inputKind: 'web',
+        source: 'https://example.com/e',
+        title: '이미 준비된 카드',
+        status: 'ready',
+        targetStages: ['Y2'],
+        analysis: {principles: ['원리A', '원리B', '원리C'], translation3060: '번역', discardPoints: [], capturePoints: [], principleKey: '원리A'},
+      },
+    ];
+    saveDrawer(dir, {version: 2, items, customIntents: []});
+
+    // 4건 한꺼번에 요청 -> 최대 3건 물리 상한 차단
+    assert.throws(() => requestDrawerAnalysis(dir, ['dd-1', 'dd-2', 'dd-3', 'dd-4']), /최대 3건/);
+
+    // 3번째·4번째 카드를 우선 요청 -> pickQueuedBatch 맨 앞에 우선 배치
+    const r1 = requestDrawerAnalysis(dir, ['dd-4', 'dd-3'], {now: new Date('2026-12-08T12:00:00Z')});
+    assert.deepEqual(r1.requestedIds, ['dd-3', 'dd-4']);
+    assert.equal(r1.remainingSlots, 1);
+
+    const batch = pickQueuedBatch(loadDrawer(dir));
+    assert.equal(batch.requestedCount, 2);
+    assert.deepEqual(batch.batch.slice(0, 2).map((x) => x.id).sort(), ['dd-3', 'dd-4']);
+
+    // 이미 2건 요청 중인데 2건 더 요청하면 4건 초과 차단
+    assert.throws(() => requestDrawerAnalysis(dir, ['dd-1', 'dd-2']), /최대 3건/);
+
+    // 이미 ready인 카드(dd-5) 1건 재분석 요청 -> 총 3건 허용, status queued 전환
+    const r2 = requestDrawerAnalysis(dir, ['dd-5'], {now: new Date('2026-12-08T12:01:00Z')});
+    assert.equal(r2.requestedIds.length, 3);
+    assert.equal(r2.remainingSlots, 0);
+    assert.equal(loadDrawer(dir).items.find((x) => x.id === 'dd-5').status, 'queued');
+
+    // dd-5 요청 취소 -> 기존 analysis가 있으므로 ready로 복구
+    const c1 = requestDrawerAnalysis(dir, ['dd-5'], {cancel: true});
+    assert.equal(c1.requestedIds.length, 2);
+    const dd5After = loadDrawer(dir).items.find((x) => x.id === 'dd-5');
+    assert.equal(dd5After.analysisRequestedAt, undefined);
+    assert.equal(dd5After.status, 'ready');
+
+    // dd-3 분석 완료 시 analysisRequestedAt 자동 해제
+    applyKnowledgeAnalysis(dir, 'dd-3', {
+      principles: ['새 원리 1', '새 원리 2', '새 원리 3'],
+      translation3060: '3060 번역',
+      noCaptureReason: '개념 요약',
+    });
+    const dd3After = loadDrawer(dir).items.find((x) => x.id === 'dd-3');
+    assert.equal(dd3After.status, 'ready');
+    assert.equal(dd3After.analysisRequestedAt, undefined);
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
 });

@@ -1,5 +1,91 @@
 [
   {
+    "id": "2026-12-08-chat-drawer-select-request",
+    "date": "2026-12-08",
+    "status": "applied",
+    "source": "chat",
+    "appliedAt": "2026-12-08T21:44:00+09:00",
+    "title": "대화 결정: 지식서랍 카드 선택(최대 3건 물리 상한) · 우선 분석 요청 · AI 자동 감지 연결",
+    "summary": "대시보드 지식서랍 카드마다 '분석 선택' 체크박스를 추가하고, 토큰 보호를 위해 1회 최대 3건 상한을 화면과 서버 양쪽에서 물리적으로 잠근다. '선택한 카드 분석 요청'을 누르면 대기열 맨 앞 우선 배치되며 AI 알림 훅(owner-comment-watch.mjs)이 다음 대화에서 바로 감지해 알려준다.",
+    "why": "대표님 아이디어(idea-2026-12-08-77ff3bdd17, 12/08 21:01 '그렇게 진행하자')에 따라, 매번 대화로 어떤 카드를 분석해 달라고 설명하는 불편을 없애고 동시에 과다 선택으로 인한 토큰 폭증을 막기 위함.",
+    "currentAndGaps": [
+      "지식서랍 카드 목록에서 특정 카드를 골라 AI에게 우선 분석을 요청하는 화면 조작과 AI 자동 감지 연결이 없었다."
+    ],
+    "proposal": [
+      "design-drawer.mjs에 requestDrawerAnalysis(최대 3건 상한·우선 배치·취소·분석 완료 시 자동 해제) 추가",
+      "owner-comment-watch.mjs에 지식서랍 분석 요청 카드 자동 감지 연결",
+      "youtube-analytics-server.mjs에 /api/design-drawer/request-analysis API와 최대 3건 잠금 체크박스·요청/취소 버튼 UI 추가"
+    ],
+    "tradeoffs": [
+      "기존 KNOWLEDGE_QUEUE_BATCH_SIZE(3건) 상한을 그대로 화면·서버에 연결해 토큰 폭증을 원천 차단한다."
+    ],
+    "relatedFiles": [
+      "scripts/design-drawer.mjs",
+      "scripts/owner-comment-watch.mjs",
+      "scripts/youtube-analytics-server.mjs",
+      "scripts/tests/design-drawer.test.mjs",
+      "scripts/tests/owner-comment-watch.test.mjs"
+    ],
+    "sourceIdeaKeys": [
+      "idea-2026-12-08-77ff3bdd17"
+    ],
+    "linkItems": [
+      {
+        "id": "drawer-select-request-3cap",
+        "label": "✅ 지식서랍 카드 선택(최대 3건 상한)·우선 분석 요청·AI 자동 감지 (12/08 완료)"
+      }
+    ],
+    "suggestedLinks": [
+      {
+        "itemId": "drawer-select-request-3cap",
+        "stageId": "Y1"
+      }
+    ],
+    "appliedItems": {
+      "drawer-select-request-3cap": {
+        "state": "active",
+        "note": "지식서랍 카드 체크박스(최대 3건 잠금) + 우선 분석 요청/취소 API + 대기열 우선 배치 + AI 알림 훅 자동 감지 반영",
+        "wiredIn": [
+          {
+            "path": "scripts/design-drawer.mjs",
+            "has": "export function requestDrawerAnalysis"
+          },
+          {
+            "path": "scripts/owner-comment-watch.mjs",
+            "has": "지식서랍 분석 요청"
+          },
+          {
+            "path": "scripts/youtube-analytics-server.mjs",
+            "has": "/api/design-drawer/request-analysis"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/design-drawer.test.mjs",
+              "has": "requestDrawerAnalysis(지식서랍 선택 분석 요청): 최대 3건 상한을 강제하고 우선 배치·완료 시 자동 해제·취소를 지원한다"
+            },
+            {
+              "path": "scripts/tests/owner-comment-watch.test.mjs",
+              "has": "ownerWaiting: 지식서랍 분석 요청(analysisRequestedAt)이 걸린 카드를 AI 알림 목록에 포함한다"
+            }
+          ]
+        },
+        "verify": {
+          "kind": "real",
+          "evidence": "대시보드(localhost:3001) 크롬 실화면 8단계 검증 통과: 3건 선택 시 4번째 체크박스 자동 잠금(3/3건), 1건 분석 요청 저장 후 새로고침 시 '📌 분석 요청됨' 배지 유지, 요청 취소 원복, 콘솔·페이지 오류 0건 확인"
+        },
+        "stageBody": [
+          {
+            "stage": "Y1",
+            "has": "카드 선택(최대 3건) 우선 분석 요청"
+          }
+        ]
+      }
+    }
+  },
+  {
     "id": "2026-12-08-chat-discussion-initial-comment-guard",
     "date": "2026-12-08",
     "status": "applied",
@@ -159,6 +245,11 @@
             "text": "이건 우리 1시 스케즐에 걸꺼야?",
             "by": "대표님",
             "at": "2026-12-08T21:34:47+09:00"
+          },
+          {
+            "text": "네, 새 작업 예약기를 따로 늘리지 않고 매일 새벽 1시 자동 루프(daily-loop.mjs)에 비차단 1단계로 걸되, 14일 캐시로 제어해서 실제로는 2주에 딱 1번(월 2회 · 호출 10~20건 미만)만 네이버를 부르게 합니다. 캐시가 살아 있는 날은 0건 호출·0.1초 만에 건너뛰므로 무료 한도(월 3만 건)와 월 500건 안전 상한 안에서 안정적으로 돕니다.",
+            "by": "AI",
+            "at": "2026-12-08T21:37:35+09:00"
           }
         ]
       }

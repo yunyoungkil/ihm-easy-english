@@ -8,10 +8,10 @@ import test from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {
   DRAWER_CATALOG_REL, DRAWER_MEDIA_REL, DRAWER_POLICY_REL,
-  KNOWLEDGE_INPUT_KINDS, KNOWLEDGE_INTENT_LINE1, KNOWLEDGE_INTENT_LINE2, KNOWLEDGE_QUEUE_BATCH_SIZE, KNOWLEDGE_SOURCE_INDEX, KNOWLEDGE_STAGES,
+  KNOWLEDGE_INPUT_KINDS, KNOWLEDGE_INTENT_LINE1, KNOWLEDGE_INTENT_LINE2, KNOWLEDGE_QUEUE_BATCH_SIZE, KNOWLEDGE_SOURCE_INDEX, KNOWLEDGE_STAGES, AGENT_DRAWER_VERIFY_RULE,
   addCustomIntent, addPick, appendLearningNote, applyKnowledgeAnalysis, buildBlogDrawerOutcomes, buildCaptureTimestamps, buildCardComboSynergies, buildDrawerOutcomeStats, buildKnowledgeSourceIndex, buildRangeCaptureTimestamps, checkMotionRange, classifyIntentCategories, cleanupDownloadedVideo, collectUsedDrawerIds, computeDrawerDeleteLock, deleteDrawerItem,
   detectInputKind, evaluateCumulativeCardVerdict, extractCapturePointFrames, extractHtmlTitleAndText, extractOgImageAndTitle, extractSheetDrawerRefs, filterDrawerItems, findSimilarPrincipleCard, formatSelectedCardFullInsights, grabOriginalFrameArgs, hasLoginArgs, inferTargetStages, isInsightDrawerItem, isUrl, isolateSafetyConflicts, loadDrawer, mapIntentTagsToCategories, mergeLearningNote, nextDrawerId, normalizeDrawerItem, normalizeDrawerUrl,
-  parseCaptureRangeFromText, parseSceneCsv, parseShowinfoTimes, pickQueuedBatch, picksWaitingPrompt, prepareKnowledgeAnalysisBatch, queueKnowledgeItem, removeCustomIntent, renderDrawerCatalog, renderList, renderSelectedKnowledgePrompt, renderShow, saveDrawer,
+  parseCaptureRangeFromText, parseSceneCsv, parseShowinfoTimes, pickQueuedBatch, picksWaitingPrompt, prepareKnowledgeAnalysisBatch, queryKnowledgeDrawer, queueKnowledgeItem, removeCustomIntent, renderDrawerCatalog, renderList, renderQueryKnowledgeResult, renderSelectedKnowledgePrompt, renderShow, saveDrawer,
   sceneBrowseTimes, sceneFrameTime, scenesFromCutTimes, selectKnowledgeCards, setDrawerItemHidden, setItemTags, setPickPrompt, syncBlogDrawerOutcomes, syncDrawerOutcomes, toCommonRelativeMediaPath,
   validateKnowledgeAnalysis, validateKnowledgeSelection, verifyDrawerSafety, ytDlpArgs,
   cardPerformanceTier, collectRecentUsedDrawerIds,
@@ -1122,4 +1122,80 @@ test('지식서랍 강의·노하우 2층 인사이트: 대상 구분·fullInsig
   } finally {
     rmSync(dir, {recursive: true, force: true});
   }
+});
+
+test('전 에이전트 지식서랍 열람(queryKnowledgeDrawer)은 숨김·보류·merged를 빼고 팩트체크 수칙을 포함한다', () => {
+  assert.match(AGENT_DRAWER_VERIFY_RULE, /그대로 흡수 금지/);
+  assert.match(AGENT_DRAWER_VERIFY_RULE, /팩트체크/);
+
+  const drawer = {
+    items: [
+      {
+        id: 'dd-1',
+        title: '유튜브 채널 세팅 강의',
+        inputKind: 'video',
+        categories: ['강의·노하우'],
+        targetStages: ['Y2', 'Y3'],
+        status: 'ready',
+        createdAt: '2026-12-08T01:00:00Z',
+        analysis: {principles: ['관심 기반 광고 유지'], translation3060: '체크리스트로 정리', discardPoints: [{text: '과장 훅 제외'}]},
+      },
+      {
+        id: 'dd-2',
+        title: '숨긴 유튜브 카드',
+        inputKind: 'video',
+        categories: ['강의·노하우'],
+        targetStages: ['Y2'],
+        status: 'ready',
+        hidden: true,
+      },
+      {
+        id: 'dd-3',
+        title: '보류된 유튜브 카드',
+        inputKind: 'video',
+        categories: ['강의·노하우'],
+        targetStages: ['Y2'],
+        status: 'hold',
+      },
+      {
+        id: 'dd-4',
+        title: '합쳐진 유튜브 카드',
+        inputKind: 'video',
+        categories: ['강의·노하우'],
+        targetStages: ['Y2'],
+        status: 'merged',
+        mergedInto: 'dd-1',
+      },
+      {
+        id: 'dd-5',
+        title: '블로그 서치 콘솔 글쓰기',
+        inputKind: 'web',
+        categories: ['블로그 노하우'],
+        targetStages: ['B2', 'E2'],
+        status: 'ready',
+        createdAt: '2026-12-08T02:00:00Z',
+        analysis: {principles: ['첫 문단에 핵심 답'], translation3060: '표와 쉬운 말 풀이'},
+      },
+    ],
+  };
+
+  const catalog = renderDrawerCatalog(drawer);
+  assert.match(catalog, /그대로 흡수 금지/);
+  assert.match(catalog, /팩트체크/);
+  const promptOut = renderSelectedKnowledgePrompt({selected: [{item: drawer.items[0], tier: 'new'}]});
+  assert.match(promptOut, /그대로 흡수 금지/);
+  assert.match(promptOut, /팩트체크/);
+
+  const ytRes = queryKnowledgeDrawer(drawer, '유튜브', {stage: 'Y2', limit: 3});
+  assert.equal(ytRes.rule, AGENT_DRAWER_VERIFY_RULE);
+  assert.deepEqual(ytRes.items.map((x) => x.id), ['dd-1']);
+
+  const blogRes = queryKnowledgeDrawer(drawer, '블로그', {stage: 'B2', limit: 3});
+  assert.deepEqual(blogRes.items.map((x) => x.id), ['dd-5']);
+  assert.ok(blogRes.indexMatches.some((s) => s.path.includes('blog-seo-affiliate-research')));
+
+  const rendered = renderQueryKnowledgeResult(ytRes);
+  assert.match(rendered, /열람 수칙/);
+  assert.match(rendered, /dd-1/);
+  assert.match(rendered, /체크리스트로 정리/);
 });

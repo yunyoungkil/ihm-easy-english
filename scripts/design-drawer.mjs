@@ -16,6 +16,7 @@
 //   prompt <id> <고른 번호> --take="가져올 기법" --leave="두고 올 것" --prompt="프레임 단위 구현 프롬프트"
 //   list                                      서랍 목록과 AI가 프롬프트를 쓸 차례인 것
 //   show <id>                                 기획용 글(고른 장면·이유·프롬프트)
+//   query <키워드> [--stage=Y2] [--limit=5]    모든 에이전트용 지식서랍 검색 + 팩트체크 선별 수칙 출력
 import {execFile} from 'node:child_process';
 import {existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {basename, dirname, extname, isAbsolute, join, relative, resolve} from 'node:path';
@@ -113,6 +114,7 @@ export const KNOWLEDGE_SELECT_MAX = 3; // allow-literal: 단계별 1회 자동 �
 export const KNOWLEDGE_VERDICT_MIN_EPISODES = 2; // allow-literal: 1편 성적으로 보류 금지, 2~3편 누적 추세 기준(지식서랍 5-1 확정)
 export const KNOWLEDGE_BLOG_MIN_DAYS = 30; // allow-literal: 블로그 서치 콘솔 사후 검증 30일 기준(지식서랍 5-2 확정)
 export const KNOWLEDGE_COMBO_MIN_SIZE = 2; // allow-literal: 통한 조합 시너지 최소 카드 수 2장(지식서랍 5-2 확정)
+export const AGENT_DRAWER_VERIFY_RULE = '열람 수칙(2026-12-08): 그대로 흡수 금지 → ① 최신 공식 정책·사실 팩트체크 ② 우리 채널(3060 국내파·안전선 23개·실측) 대조 ③ 답할 때 "우리한테 쓸 것 / 사실과 다르거나 안 맞아 버릴 것"을 근거와 함께 짧게 나눠 보고';
 export const KNOWLEDGE_SOURCE_INDEX = Object.freeze([
   {id: 'wiki-voice-card', kind: 'wiki', title: '대표님 말하기 결 카드', path: 'knowledge/creator-voice-card.md', stages: ['Y2', 'Y3'], categories: ['강의·노하우'], note: '담백한 입말·진행자 전개 무기 예시'},
   {id: 'wiki-pedagogy', kind: 'wiki', title: '쉽게 이해시키는 설명 도구 서랍', path: 'knowledge/pedagogy-toolbox-2026-11-26.md', stages: ['Y2', 'Y3'], categories: ['강의·노하우'], note: '6개 영어 채널 실측 설명 무기 5종'},
@@ -683,6 +685,7 @@ export function renderDrawerCatalog(drawer) {
     '# 디자인 재료 서랍 카탈로그',
     '',
     `> 자동 생성: \`scripts/design-drawer.mjs\` · 항목 ${items.length}건 · 그림 저장소: \`${DRAWER_MEDIA_REL}/\`(Git 제외 · 구글 드라이브 전용)`,
+    `> ${AGENT_DRAWER_VERIFY_RULE}`,
     '',
   ];
   if (!items.length) {
@@ -2255,7 +2258,7 @@ export function formatSelectedCardFullInsights(item = {}) {
 
 /** 선별 결과를 기획·블로그 작성 프롬프트에 넣기 좋은 짧은 텍스트로 만든다(채택된 인사이트형은 2층 전체 투입). */
 export function renderSelectedKnowledgePrompt(selection, {stage = '', title = '지식서랍 참고 카드 (자동 선별 · 4기준)'} = {}) {
-  const lines = [`## ${title}${stage ? ` [${stage}]` : ''}`];
+  const lines = [`## ${title}${stage ? ` [${stage}]` : ''}`, `> ${AGENT_DRAWER_VERIFY_RULE}`];
   const sel = selection?.selected || [];
   if (!sel.length) {
     lines.push(`- 해당 없음 (${selection?.noneReason || '맞는 카드 없음'}) — 억지 적용 금지.`);
@@ -2275,6 +2278,117 @@ export function renderSelectedKnowledgePrompt(selection, {stage = '', title = '�
     if (fullLines.length) {
       lines.push(`  · [2층 전체 인사이트 ${fullLines.length}개 — 채택 카드 전용]`);
       lines.push(...fullLines);
+    }
+  }
+  return lines.join('\n');
+}
+
+/**
+ * 모든 에이전트(일반 대화·전략 논의·유튜브·블로그)용 지식서랍 검색(2026-12-08 대표님 확정).
+ * 숨김·보류·합쳐진 카드는 빼고, 키워드·단계에 맞는 카드와 위키/외부 색인 경로를 함께 돌려준다.
+ */
+export function queryKnowledgeDrawer(drawer, query = '', {stage = '', limit = 5} = {}) {
+  const cleanStage = String(stage || '').trim();
+  const maxItems = Math.max(1, Math.min(20, Number(limit) || 5)); // allow-literal: 에이전트 1회 조회 상한
+  const tokens = String(query || '').toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const rawItems = Array.isArray(drawer?.items) ? drawer.items : [];
+
+  const scored = [];
+  for (const rawIt of rawItems) {
+    const it = normalizeDrawerItem(rawIt);
+    if (it.hidden === true) continue;
+    if (it.status === 'hold' || it.verdict === 'hold' || it.status === 'merged') continue;
+    const stages = Array.isArray(it.targetStages) ? it.targetStages : [];
+    if (cleanStage && !stages.includes(cleanStage)) continue;
+
+    const an = it.analysis || {};
+    const full = Array.isArray(an.fullInsights) ? an.fullInsights : [];
+    const haystack = [
+      it.id,
+      it.title,
+      it.intent,
+      ...(it.categories || []),
+      ...(an.principles || []),
+      an.translation3060,
+      it.tags?.take,
+      ...full.flatMap((x) => [x?.title, x?.detail, x?.ourGap]),
+    ]
+      .filter(Boolean)
+      .join(' ')
+      .toLowerCase();
+
+    const score = tokens.length ? tokens.reduce((acc, tok) => (haystack.includes(tok) ? acc + 1 : acc), 0) : 1;
+    if (tokens.length && score === 0) continue;
+
+    scored.push({
+      score,
+      readyRank: it.status === 'ready' ? 1 : 0,
+      createdAt: String(it.createdAt || ''),
+      entry: {
+        id: it.id,
+        title: it.title || it.source || it.id,
+        inputKind: it.inputKind || 'video',
+        categories: it.categories || [],
+        targetStages: stages,
+        status: it.status,
+        verdict: it.verdict || null,
+        translation3060: an.translation3060 || it.tags?.take || '',
+        principles: Array.isArray(an.principles) ? an.principles : [],
+        discardPoints: (an.discardPoints || []).map((d) => d.text || d.reason || '').filter(Boolean),
+        fullInsights: full,
+        source: it.source || '',
+        imagePath: it.imagePath || '',
+      },
+    });
+  }
+
+  scored.sort((a, b) => (b.score - a.score) || (b.readyRank - a.readyRank) || b.createdAt.localeCompare(a.createdAt));
+  const items = scored.slice(0, maxItems).map((x) => x.entry);
+
+  const indexMatches = KNOWLEDGE_SOURCE_INDEX.filter((s) => {
+    if (cleanStage && !(s.stages || []).includes(cleanStage)) return false;
+    if (!tokens.length) return true;
+    const hay = [s.title, s.note, ...(s.categories || []), s.path].join(' ').toLowerCase();
+    return tokens.some((tok) => hay.includes(tok));
+  });
+
+  return {
+    query: String(query || '').trim(),
+    stage: cleanStage,
+    rule: AGENT_DRAWER_VERIFY_RULE,
+    items,
+    indexMatches,
+  };
+}
+
+/** 지식서랍 검색 결과를 에이전트가 바로 읽고 선별할 수 있는 짧은 보고 문구로 만든다. */
+export function renderQueryKnowledgeResult(result = {}) {
+  const lines = [
+    `# 지식서랍 열람${result.query ? `: "${result.query}"` : ''}${result.stage ? ` [${result.stage}]` : ''}`,
+    `> ${result.rule || AGENT_DRAWER_VERIFY_RULE}`,
+    '',
+  ];
+  const items = Array.isArray(result.items) ? result.items : [];
+  if (!items.length) {
+    lines.push('일치하는 서랍 카드가 없습니다.');
+  } else {
+    lines.push(`## 서랍 카드 (${items.length}건)`);
+    for (const it of items) {
+      lines.push(`- [${it.id}] (${it.status} · ${(it.targetStages || []).join('/') || '-'}) ${it.title}`);
+      if (it.translation3060) lines.push(`  · 우리 식 적용: ${it.translation3060}`);
+      if (it.principles?.length) lines.push(`  · 핵심 원리: ${it.principles.join(' / ')}`);
+      if (it.discardPoints?.length) lines.push(`  · 안전선 버릴 점: ${it.discardPoints.join(' / ')}`);
+      if (it.fullInsights?.length) {
+        lines.push(`  · 2층 인사이트 ${it.fullInsights.length}개: ${it.fullInsights.map((x) => x.title || x.detail).slice(0, 3).join(' | ')}`);
+      }
+      if (it.source) lines.push(`  · 출처: ${it.source}`);
+    }
+  }
+  const idxMatches = Array.isArray(result.indexMatches) ? result.indexMatches : [];
+  if (idxMatches.length) {
+    lines.push('', `## 연결된 위키·외부 참고 색인 (${idxMatches.length}건)`);
+    for (const s of idxMatches) {
+      lines.push(`- ${s.title} [${(s.stages || []).join('/')}] → \`${s.path}\` (${s.note})`);
     }
   }
   return lines.join('\n');
@@ -2354,6 +2468,10 @@ if (process.argv[1] && process.argv[1].endsWith('design-drawer.mjs')) {
       if (!a || !opt.text) fail('사용법: npm run drawer -- note <id> --text="실전 학습 메모 1줄" [--episode=EP40]');
       const item = appendLearningNote(projectDir, a, opt.text, {episode: opt.episode});
       console.log(`실전 학습 메모 추가 완료: ${item.id} (총 ${item.learningNotes.length}줄)`);
+    } else if (cmd === 'query') {
+      const q = pos.slice(1).join(' ');
+      const res = queryKnowledgeDrawer(loadDrawer(projectDir), q, {stage: opt.stage, limit: opt.limit});
+      console.log(renderQueryKnowledgeResult(res));
     } else {
       console.log(renderList(loadDrawer(projectDir)));
     }

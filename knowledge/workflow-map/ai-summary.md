@@ -55,10 +55,11 @@
   - ⑤ 흐름 개선 메모함·적정선 점검·검수 3대 편향 금지 — 흐름 개선은 메모함에 먼저 적고(동결 기간 준수), 구현 전 과잉 구축 적정선을 점검하며, 완성 검수 시 증거 없는 억지 추가·수정·제거를 금지한다 [S_REVIEW] 👤 사람 판단: 아이디어 의도·적정선 판단과 완성 검수의 억지 제안 여부는 대화 판단이라 기계가 가릴 수 없다.
   - ⑥ 예상 시간 실측·사본 동시 수정·완료 보고 틀 — 예상 시간은 시작·끝을 재서 쌓고, 한 곳을 고치면 같은 내용 사본을 함께 고치며, 보고 맨 아래에 바꾼 파일·명령 출력·미확인 항목을 분리한다 [S_REVIEW] ✅ `scripts/commit-guard.mjs` · 👤 양쪽 스킬 사본 일치·링크는 코드가 막고, 시간 기록(time-start/time-end)과 완료 보고 틀은 AI·사람이 확인한다.
 
-## 최근 한 일 (PC별 · 48시간 · 212건)
+## 최근 한 일 (PC별 · 48시간 · 213건)
 
 > 어느 PC가 몇 시에 어느 단계에서 무엇을 했는지. 커밋(끝의 "PC: 이름")·조사탭 쌓기 기록·knowledge/activity/<PC>.jsonl에서 모은다. PC 기록 없음 = 이 기능(12/06) 전 커밋.
-- PC별: DESKTOP-UA9AKL2 173 · DESKTOP-GPI3LM1 38 · PC 기록 없음 1
+- PC별: DESKTOP-UA9AKL2 174 · DESKTOP-GPI3LM1 38 · PC 기록 없음 1
+- 12/08 22:13 DESKTOP-UA9AKL2 [S-검수] 저장: 수리·답변: 연결 지도 새로고침 시 뒤로가기 버튼 소실 수리(bug-20261208-4) 및 코멘트 3건 답변 (f00bb305)
 - 12/08 22:07 DESKTOP-UA9AKL2 대표님 글: 대표님 글 자동 올림: 논의 코멘트 (discussions.json) (dbfb8d69)
 - 12/08 22:06 DESKTOP-UA9AKL2 대표님 글: 대표님 글 자동 올림: 논의 코멘트 (discussions.json) (a8fa8c90)
 - 12/08 22:06 DESKTOP-UA9AKL2 대표님 글: 대표님 글 자동 올림: 논의 코멘트 (discussions.json) (21726c5e)
@@ -78,8 +79,7 @@
 - 12/08 21:01 DESKTOP-UA9AKL2 대표님 글: 대표님 글 자동 올림: 메모 코멘트 (work-memos.json) (2a51849e)
 - 12/08 20:56 DESKTOP-UA9AKL2 [Y4-검수·Y5-검수·Y5·S-검수] 저장: 기능·답변: 안전선 ④·⑬ 빈틈 코드 승격(2026-12-07-plan-charter-gaps-4-and-13) 및 아이디어 코멘트 6건 처리 (5e6eddc6)
 - 12/08 20:42 DESKTOP-UA9AKL2 대표님 글: 대표님 글 자동 올림: 메모 코멘트 (work-memos.json) (81f1ae2e)
-- 12/08 20:41 DESKTOP-UA9AKL2 대표님 글: 대표님 글 자동 올림: 메모 코멘트 (work-memos.json) (478f84cc)
-- … 그 밖에 192건
+- … 그 밖에 193건
 
 ## PC별 준비 상태
 
@@ -944,8 +944,8 @@
 - 스킬: 위키 정리(wiki-maintenance)(`.agents/skills/wiki-maintenance/SKILL.md`)
 - 정책·규칙: 공통 운영 지도 (190줄 상한)(`AGENTS.md`), 지식 전체 목차(`knowledge/index.md`)
 - 지키는 안전선: ④ 성과 숫자 진실성 ✅ · ⑤ 공개 뒤 예측 고정 ✅ · ⑧ 비밀·참고자료·큰 파일·위험 명령 차단 ✅ (맨 위 "지키는 것" 참고)
-- 최근 한 일(48시간 52건): 12/08 22:00 DESKTOP-UA9AKL2 저장: 정리: 네이버 API 허브·블로그 상위 글 수집·멈춘 기능 3개 논의를 1장으로 통합 / 12/08 21:45 DESKTOP-UA9AKL2 저장: 기능: 지식서랍 카드 선택(최대 3건 물리 상한)·우선 분석 요청·AI 자동 감지 구현
-- 지난 수리(수리 중): 12/08 바탕화면 채널 연결 지도 아이콘 클릭 시 안랩(AhnLab Safe Transaction) MDP.Wscript.M4969 위협 행위 차단으로 서버가 열리지 않음 → 옛 채널 연결 지도.lnk 바로가기가 powershell.exe -WindowStyle Hidden에서 wscript.exe run-hidden.vbs를 호출하는 구조여서 안랩 행위 탐지에 오탐 차단됨 (같은 원인인지 먼저 확인)
+- 최근 한 일(48시간 53건): 12/08 22:13 DESKTOP-UA9AKL2 저장: 수리·답변: 연결 지도 새로고침 시 뒤로가기 버튼 소실 수리(bug-20261208-4) 및 코멘트 3건 답변 / 12/08 22:00 DESKTOP-UA9AKL2 저장: 정리: 네이버 API 허브·블로그 상위 글 수집·멈춘 기능 3개 논의를 1장으로 통합
+- 지난 수리(수리 중): 12/08 연결 지도 메모함에서 코멘트를 적다가 새로고침 팝업을 눌러 새로고침하면 옆 창 ← 뒤로 버튼이 사라짐 → keepViewAcrossReload가 마지막으로 연 화면(lastOpen) 1개만 저장하고 앞 화면 이동 기록(drawerStack)은 저장하지 않아 새로고침 뒤 뒤로가기 스택이 비었음 (같은 원인인지 먼저 확인)
 - 점검 항목: 공통 규칙 문서 190줄·22KB·실수 정원 10개 상한(AGENTS.md) / 스킬 260줄 이하·두 AI 사본 일치(.agents/.claude) / 지식 문서 깨진 링크·목차에서 빠진 핵심 문서 0건(knowledge) / 저장 안전선(비밀·참고자료·10MB+·미디어·위험 git 명령·가짜 성과 숫자·과장 완료 표현 차단) / 결정 반영(wiredIn)·결정적 검사(check)·단계 본문(stageBody)·원본↔대장 동기화 잠금(charter.json) / 옛 도구 30개 재발 차단 및 지도 최신 생성(npm run workflow-map)·수리 근거 기록(repairs.json) / 버그 수정 3종 기록(수리 근거 repairs.json + 메모함 버그 work-memos.json + 관련 진행 중 논의 코멘트 discussions.json) 및 화면 변경 시 서버 재시작·브라우저 직접 확인 / 클로드·제미나이 4대 감시 훅·시작 브리핑 7기능 동일성 및 제미나이 커밋 1회 검수 알림(ai-parity.test.mjs) / 메모·아이디어 마감↔논의 과정·지도 5대 판 유기적 자동 연동 및 저장 전 일치 잠금(work-memo.mjs · commit-guard.mjs) / 실전 확인 3갈래(real·pending·unit-is-real) 강제 및 서버·훅·루프·실행기 단위시험 단독 완료 차단(checkDecisionVerify) / 새 논의 초기 대화 맥락 코멘트 누락 차단(commit-guard.mjs) / 14일 주기 위키 정리 도래 확인 / 큰 구조 변경 전 논의 과정(discussions.json) 먼저 올리고 합의 후 반영 / 반영됨(applied) 논의의 전체 지도 자동 전파 누락 여부 점검
 - 반영된 결정 — 논의 «💬 대화 결정 · 대화 결정: 연결 지도 새로고침 시 옆 창 뒤로가기 버튼 소실 수리(bug-20261208-4)» (2026-12-08, id 2026-12-08-chat-drawer-back-reload-fix):
   - [🟢 가동] ✅ 연결 지도 새로고침 시 옆 창 ← 뒤로 버튼 복원 (bug-20261208-4) — keepViewAcrossReload에 openTrail 저장·순차 복원 추가 및 크롬 실화면 9단계 검증 완료 · 반영 위치: ✅ scripts/workflow-map.mjs · 검사 코드 ✅ scripts/tests/workflow-map.test.mjs · 단계 본문 그대로: 연결 지도 화면(viewer.html)의 새로고침 뒤로가기 복원 버그 수리로 S-검수 단계 본문 문장을 바꿀 필요가 없다 · 실전 확인 ✅(real)

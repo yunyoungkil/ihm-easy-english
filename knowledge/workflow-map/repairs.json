@@ -332,6 +332,30 @@
         "id": "2026-12-06-chat-owner-memo-and-launcher",
         "key": "_전체"
       }
+    },
+    {
+      "id": "rep-20261208-drawer-back-reload",
+      "stage": "S_REVIEW",
+      "relatedStages": [],
+      "memoId": "bug-20261208-4",
+      "symptom": "12/08 연결 지도 메모함에서 코멘트를 적다가 새로고침 팝업을 눌러 새로고침하면 옆 창 ← 뒤로 버튼이 사라짐",
+      "cause": "keepViewAcrossReload가 마지막으로 연 화면(lastOpen) 1개만 저장하고 앞 화면 이동 기록(drawerStack)은 저장하지 않아 새로고침 뒤 뒤로가기 스택이 비었음",
+      "fix": {
+        "commits": [
+          "f00bb305"
+        ],
+        "files": [
+          "scripts/workflow-map.mjs",
+          "scripts/tests/workflow-map.test.mjs"
+        ]
+      },
+      "verify": {
+        "type": "test",
+        "files": [
+          "scripts/tests/workflow-map.test.mjs"
+        ]
+      },
+      "discussionNoneReason": "연결 지도 화면 새로고침 뒤로가기 복원 단건 버그 수리(2026-12-08-chat-drawer-back-reload-fix)로 진행 중인 별도 구조 논의 없음"
     }
   ]
 }

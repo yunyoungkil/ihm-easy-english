@@ -171,9 +171,9 @@
       "pc": "DESKTOP-GPI3LM1",
       "ai": "Claude Opus 5.5",
       "source": "대화 eee92324-56ef-43a3-99da-14e9978dc64d",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-08T18:15:47+09:00",
+      "evidence": "12/08 01:07 KST daily-loop-shared.json(DESKTOP-UA9AKL2, ok:true)에 codePull ok:true 기록 및 30개 파일 공유(3eb66521) 확인. ai-summary.md 매일 루프 25단계(17시간 전·실패 0) 표시, 옛 11/19 경고 없음.",
       "route": "now",
       "comments": [
         {
@@ -221,9 +221,9 @@
       "pc": "DESKTOP-GPI3LM1",
       "ai": "Claude Opus 5.5",
       "source": "대화 eee92324-56ef-43a3-99da-14e9978dc64d",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-08T18:15:48+09:00",
+      "evidence": "data/youtube/studio-import-log.json 12/07~12/08 4회 실행에서 updated(68건)·pending(91건) 적재·broken 0건·파일 삭제 확인, 대기 영상이 주기 분석으로 57편→9편까지 정상 소화됨.",
       "route": "now",
       "comments": [
         {
@@ -285,9 +285,9 @@
       "pc": "DESKTOP-GPI3LM1",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-08T18:15:47+09:00",
+      "evidence": "data/keywords/pillar1-keywords.json naverAutoRuns에 12/07 GPI3LM1·12/08 UA9AKL2 첫 대화 자동 실행(3개 수집) 실측 확인. 새벽 분석 대기 17편 중 11편 분석·2편 제외(12/06 새벽) 확인.",
       "route": "now",
       "comments": [
         {
@@ -808,9 +808,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-08T18:15:47+09:00",
+      "evidence": "git log에서 양 PC 대표님 글 자동 올림(e6ea83e8·238cb049·1674bec0·bc8793b2·05592555·4ae010de 등) 및 다른 PC 수령·답변(5f52a4c8·e96ae32b) 실전 작동 확인.",
       "route": "now",
       "comments": [
         {
@@ -868,9 +868,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-08T18:15:48+09:00",
+      "evidence": "12/08 DESKTOP-GPI3LM1 조사탭 쌓기(11:46) 결과가 safe-pull 뒤 이 PC(UA9AKL2) 18:05 브리핑에서 오늘은 이미 쌓음 — DESKTOP-GPI3LM1 11:46으로 정확히 지도 판정을 따름 확인.",
       "route": "now",
       "comments": [
         {
@@ -902,9 +902,14 @@
           "text": "12/07 새벽 확인(D-0와 같이), 12/10 EP37 정산 때 다시 본다.",
           "by": "AI",
           "at": "2026-12-06T15:29:58+09:00"
+        },
+        {
+          "text": "12/08 확인: 새벽 루프 episodeLedger 단계는 정상 통과(95편, wrote:true). EP37 첫 7일 집계 확정일이 12/10이라 results.ready 확인 기한을 12/10으로 연장.",
+          "by": "AI",
+          "at": "2026-12-08T18:15:48+09:00"
         }
       ],
-      "checkOn": "2026-12-07"
+      "checkOn": "2026-12-10"
     },
     {
       "id": "test-20261206-5",
@@ -951,9 +956,14 @@
           "text": "다른 PC 대화가 열리면 AI가 설치하고 대표님이 처음 주시는 링크로 확인합니다. 대표님이 따로 할 일은 없습니다.",
           "by": "AI",
           "at": "2026-12-06T15:55:35+09:00"
+        },
+        {
+          "text": "12/08 확인: DESKTOP-GPI3LM1.setup.json 기준 아직 yt-dlp·PySceneDetect 미설치. GPI3LM1 다음 작업 시 설치 후 1회 확인하도록 12/10으로 연장.",
+          "by": "AI",
+          "at": "2026-12-08T18:15:48+09:00"
         }
       ],
-      "checkOn": "2026-12-07"
+      "checkOn": "2026-12-10"
     },
     {
       "id": "test-20261206-7",
@@ -967,9 +977,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-08T18:15:48+09:00",
+      "evidence": "data/youtube/after-publish-done.json에 EP36-long:posted 및 EP36-long:pinned 분리 기록(12/07) 확인. pinned-comment-checks.json d9ywtP-2i2U clicked:true·state:pinned·스크린샷 저장 확인.",
       "route": "now",
       "comments": [
         {
@@ -1041,9 +1051,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-08T18:15:48+09:00",
+      "evidence": "bb593b25로 DESKTOP-GPI3LM1.setup.json 자동 생성·푸시 확인. ai-summary.md PC별 준비 상태에 두 대 모두 표시되고 미설치 도구(yt-dlp·PySceneDetect)가 안내됨.",
       "route": "now",
       "comments": [
         {
@@ -1066,9 +1076,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-08T18:15:48+09:00",
+      "evidence": "knowledge/activity/DESKTOP-GPI3LM1.jsonl 및 DESKTOP-UA9AKL2.jsonl에 두 PC 주기 경쟁 분석(1~3편씩 소화) 기록 누적 확인. 1편 이상 분석 시 ai-summary 고칠 것 0건(거짓 경고 없음) 확인.",
       "route": "now",
       "comments": [
         {
@@ -1159,9 +1169,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-08T18:15:48+09:00",
+      "evidence": "data/youtube/stage-status-history.json에 12/07·12/08 이틀 연속 source:daily-loop(DESKTOP-UA9AKL2) 줄 누적 및 원격 동기화 확인(stageHistory.written:true).",
       "route": "now",
       "comments": [
         {
@@ -1217,9 +1227,14 @@
           "text": "12/06 손으로 돌린 실전: EP27 롱폼·쇼츠 2편 고정 누름 → 다시 열어 '고정함' 읽음, 사진 확인. 새벽 루프 안에서 도는 것은 아직이라 시험 메모로 둡니다. 확인 방법: data/youtube/pinned-comment-checks.json에 clicked:true · state:pinned 줄.",
           "by": "AI",
           "at": "2026-12-06T19:53:45+09:00"
+        },
+        {
+          "text": "12/08 확인: 롱폼 EP36은 clicked:true·pinned 통과. 새 쇼츠 EP33(fVY5BNQ7Ciw)은 오늘 20:00 공개 예정이라 12/09 01:00 새벽 루프 실행 후 확인하도록 12/09로 연장.",
+          "by": "AI",
+          "at": "2026-12-08T18:15:48+09:00"
         }
       ],
-      "checkOn": "2026-12-08"
+      "checkOn": "2026-12-09"
     },
     {
       "id": "test-20261206-13",
@@ -1326,9 +1341,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-08T18:15:48+09:00",
+      "evidence": "data/keywords/pillar1-keywords.json naverAutoRuns에 12/07~12/08 3회 연속 가전 설치 공간 재시도 및 새 규칙에 따른 자동완성 항목이 0개라 저장하지 않은 시드 이유 기록 확인(상관없는 결과 차단 작동).",
       "checkOn": "2026-12-07",
       "route": "now",
       "comments": [
@@ -1549,6 +1564,11 @@
           "text": "CLI 출력(--agy JSON)과 단위 시험(ai-parity.test.mjs)은 통과. 실제 Antigravity 새 대화에서 훅 발동 확인 후 닫는다.",
           "by": "AI",
           "at": "2026-12-08T17:12:32+09:00"
+        },
+        {
+          "text": "12/08 18:03 새 제미나이 대화에서 SessionStart 훅 실제 발동(시스템 메시지 주입) 확인 완료. PreInvocation 훅 실전 확인 후 닫음.",
+          "by": "AI",
+          "at": "2026-12-08T18:15:49+09:00"
         }
       ]
     }

@@ -321,5 +321,17 @@
     "outcome": "other-pc-ran",
     "otherHost": "DESKTOP-UA9AKL2",
     "host": "DESKTOP-GPI3LM1"
+  },
+  {
+    "date": "2026-12-09",
+    "startedAt": "2026-12-08T17:00:00.750Z",
+    "outcome": "published",
+    "topicId": "power-bank-in-flight-rules-wh-check",
+    "postId": "1123854483309357179",
+    "url": "https://tech.d40m.com/2026/12/power-bank-in-flight-rules-wh-check.html",
+    "scheduledAt": "2026-12-09T20:00:00+09:00",
+    "publishDate": "2026-12-09",
+    "liveVerified": false,
+    "host": "DESKTOP-UA9AKL2"
   }
 ]

@@ -192,5 +192,36 @@
         "medium": "matte gouache painting on thick warm cotton board with visible dry-brush edges, opaque flat color planes and muted earthy tones"
       }
     }
+  },
+  {
+    "date": "2026-12-09",
+    "scheduledAt": "2026-12-09T20:00:00+09:00",
+    "status": "scheduled",
+    "topicId": "power-bank-in-flight-rules-wh-check",
+    "cluster": "휴대폰 결제·교통카드·액세서리",
+    "title": "보조배터리 기내반입, 5개에서 2개로 줄고 기내 충전 금지",
+    "url": "https://tech.d40m.com/2026/12/power-bank-in-flight-rules-wh-check.html",
+    "postId": "1123854483309357179",
+    "sources": [
+      "https://m.korea.kr/news/policyNewsView.do?newsId=148962298",
+      "https://m.korea.kr/news/reporterView.do?newsId=148963470",
+      "https://m.korea.kr/news/reporterView.do?newsId=148940437",
+      "https://www.sentv.co.kr/article/view/sentv202604080018",
+      "https://www.segye.com/newsView/20260728509592",
+      "https://www.newsis.com/view/NISX20250827_0003304801"
+    ],
+    "productUrl": null,
+    "description": "보조배터리는 1인 2개·개당 160Wh 이하만 기내 반입되고 위탁은 안 됩니다.",
+    "hero": {
+      "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgCjM4wFjNGuUH7n7Uwqdvfhy9Vh5Gaw5ihkvbv5C__TmJptPCRCdUTo-34xZ126f2y2PxGItdAnFUmDcjjP8Wb9C5lx4seMLbaa06p6muGOH_dMTr8IZDVekN2YhxIpsHtAOOhQnbWhtN9LZcAxQ_EmfWdIXsYCKUpjh_PD4PsqhsvbCvuJ1wDoMTKCifg/s1600/cand-1-upload.jpg",
+      "hash": "713939394b777159",
+      "brief": {
+        "moment": "at a security screening lane in a Korean airport, a person has just laid three plain power banks side by side in a gray plastic screening tray and freezes with a fourth cable still in hand, looking down at the tray as if suddenly unsure how many are allowed, while the conveyor belt waits",
+        "angle": "over-the-shoulder view from slightly above and behind the person, looking down past their shoulder into the tray",
+        "light": "cool bluish pre-dawn light from tall glass windows behind the person mixed with a soft warm spill from the checkpoint ceiling, gentle rim light on the person's shoulders",
+        "lens": "100mm macro lens equivalent, close on the tray from under one meter, the three power banks sharp and the person's face falling softly out of focus",
+        "medium": "two-color risograph print in teal and coral ink with visible halftone dots, slight misregistration and grainy paper texture"
+      }
+    }
   }
 ]

@@ -1,28 +1,5 @@
 [
   {
-    "topicId": "power-bank-in-flight-rules-wh-check",
-    "title": "보조배터리 기내반입, 100Wh 용량·절연 기준 정리",
-    "kind": "info",
-    "searchQuery": "보조배터리 기내반입 규정",
-    "targetKeyword": "보조배터리 기내반입",
-    "sourceHints": [
-      "국토교통부·한국공항공사 항공 위험물(보조배터리) 안내 공식 페이지",
-      "대한항공·아시아나항공 보조배터리 기내 반입 안내 공식 페이지"
-    ],
-    "productHint": null,
-    "cluster": "휴대폰 결제·교통카드·액세서리",
-    "searchVolume": {
-      "keyword": "보조배터리 기내반입",
-      "pc": 1410,
-      "mobile": 9950,
-      "total": 11360,
-      "lowerBound": false,
-      "compIdx": "중간",
-      "source": "naver-searchad",
-      "checkedAt": "2026-11-27"
-    }
-  },
-  {
     "topicId": "washer-dryer-stack-vs-side-by-side",
     "cluster": "큰 가전 설치 전 확인",
     "kind": "info",

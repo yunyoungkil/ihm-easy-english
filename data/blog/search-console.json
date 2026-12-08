@@ -1,14 +1,14 @@
 {
-  "collectedAt": "2026-12-06T17:00:00.747Z",
+  "collectedAt": "2026-12-08T17:00:00.750Z",
   "site": "sc-domain:d40m.com",
   "host": "tech.d40m.com",
   "range": {
-    "startDate": "2026-11-10",
-    "endDate": "2026-12-07"
+    "startDate": "2026-11-12",
+    "endDate": "2026-12-09"
   },
   "totals": {
     "clicks": 0,
-    "impressions": 0
+    "impressions": 3
   },
   "pages": [
     {
@@ -59,7 +59,7 @@
       "position": null,
       "index": {
         "verdict": "NEUTRAL",
-        "coverageState": "발견됨 - 현재 색인이 생성되지 않음",
+        "coverageState": "Google에는 아직 알려지지 않은 URL입니다.",
         "lastCrawlTime": null
       }
     },
@@ -72,7 +72,7 @@
       "position": null,
       "index": {
         "verdict": "NEUTRAL",
-        "coverageState": "발견됨 - 현재 색인이 생성되지 않음",
+        "coverageState": "Google에는 아직 알려지지 않은 URL입니다.",
         "lastCrawlTime": null
       }
     },
@@ -81,8 +81,8 @@
       "topicId": "iphone-apple-pay-transit-not-working",
       "cluster": "휴대폰 결제·교통카드·액세서리",
       "clicks": 0,
-      "impressions": 0,
-      "position": null,
+      "impressions": 3,
+      "position": 6.666666666666667,
       "index": {
         "verdict": "PASS",
         "coverageState": "제출되고 색인이 생성되었습니다.",
@@ -93,6 +93,19 @@
       "url": "https://tech.d40m.com/2026/12/lg-membership-points-use-and-convert.html",
       "topicId": "lg-membership-points-use-and-convert",
       "cluster": "큰 가전 설치 전 확인",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "index": {
+        "verdict": "NEUTRAL",
+        "coverageState": "발견됨 - 현재 색인이 생성되지 않음",
+        "lastCrawlTime": null
+      }
+    },
+    {
+      "url": "https://tech.d40m.com/2026/12/power-bank-in-flight-rules-wh-check.html",
+      "topicId": "power-bank-in-flight-rules-wh-check",
+      "cluster": "휴대폰 결제·교통카드·액세서리",
       "clicks": 0,
       "impressions": 0,
       "position": null,

@@ -9,6 +9,7 @@
 import {existsSync, readFileSync, writeFileSync} from 'node:fs';
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {formatAntigravityInject} from './session-briefing-core.mjs';
 import {commentsOf, discussionThreadOf, loadDiscussions, loadWorkMemos, OWNER, parseIdeaMemo, unansweredOwnerIdeas} from './work-memo.mjs';
 
 const projectDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -95,11 +96,18 @@ export function runOwnerWatch({dir = projectDir, mode = 'prompt', now = new Date
   }
 }
 
+/** 훅 출력 형식(순수 함수). agy=true면 Antigravity JSON, 아니면 Claude Code 출력 */
+export function formatOwnerWatchOutput(text, {mode = 'prompt', agy = false} = {}) {
+  if (agy) return formatAntigravityInject(text);
+  if (!text) return '';
+  if (mode === 'tool') return JSON.stringify({hookSpecificOutput: {hookEventName: 'PostToolUse', additionalContext: text}});
+  return `${text}\n`;
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const mode = process.argv.includes('--tool') ? 'tool' : 'prompt';
+  const agy = process.argv.includes('--agy');
   const text = runOwnerWatch({mode});
-  if (text) {
-    if (mode === 'tool') process.stdout.write(JSON.stringify({hookSpecificOutput: {hookEventName: 'PostToolUse', additionalContext: text}}));
-    else process.stdout.write(`${text}\n`);
-  }
+  const out = formatOwnerWatchOutput(text, {mode, agy});
+  if (out) process.stdout.write(agy ? `${out}\n` : out);
 }

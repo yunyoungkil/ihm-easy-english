@@ -10,6 +10,7 @@
 // 실행 결과를 data/youtube/after-publish-done.json에 기록하여 중복 실행을 방지하고
 // 아침 시작 브리핑에서 한 줄로 완료 결과를 보고한다.
 
+import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, isAbsolute, join } from 'node:path';
@@ -218,6 +219,78 @@ export function pinnedDoneKey(folder = '') {
 // 고정이 안 된 채 할 일에서 사라졌다(12/05 EP32 쇼츠 실측). 이제 자동 도구는 ':posted'만 적고, ':pinned'는 고정을 확인했을 때만.
 export const postedDoneKey = (folder = '') => pinnedDoneKey(folder)?.replace(/:pinned$/, ':posted') ?? null;
 
+/**
+ * 외부 쓰기(고정 댓글·사후 관리) 전 원격 동기화 상태 검사 (2026-12-08 bug-20261208-2 재발 차단).
+ * git pull이 실패했거나 원격보다 뒤처진 상태면 다른 PC가 이미 처리한 외부 쓰기를 중복 실행하지 않게 막는다.
+ */
+export function checkGitSyncForExternalWrite({ projectDir: dir = projectDir, pullResult = null, gitFn } = {}) {
+  if (pullResult && pullResult.ok === false) {
+    return {
+      ok: false,
+      reason: 'pull-failed',
+      detail: pullResult.reason || '원격 받기 실패 상태에서는 외부 쓰기(댓글·사후 관리)를 실행하지 않습니다.',
+    };
+  }
+  const runGit =
+    gitFn ||
+    ((args) =>
+      execFileSync('git', args, {
+        cwd: dir,
+        encoding: 'utf8',
+        timeout: 5000,
+        stdio: ['ignore', 'pipe', 'ignore'],
+      }));
+  try {
+    const out = runGit(['rev-list', '--count', 'HEAD..@{u}']);
+    const behind = Number.parseInt(String(out || '').trim(), 10);
+    if (Number.isFinite(behind) && behind > 0) {
+      return {
+        ok: false,
+        reason: 'git-behind',
+        behind,
+        detail: `원격보다 ${behind}커밋 뒤처져 있어 외부 쓰기를 막았습니다. npm run pull 먼저 실행하세요.`,
+      };
+    }
+    return { ok: true, behind: 0 };
+  } catch {
+    return { ok: true, skipped: 'no-git-upstream' };
+  }
+}
+
+/** 유튜브 실제 댓글 목록(GET commentThreads)으로 채널 댓글·동일 문구 중복 게시 사전 확인 */
+export async function hasExistingYoutubeComment({
+  accessToken,
+  videoId,
+  commentText = '',
+  fetchFn = globalThis.fetch,
+} = {}) {
+  if (!accessToken || !videoId) return { found: false, checked: false };
+  try {
+    const url = `https://www.googleapis.com/youtube/v3/commentThreads?part=snippet&videoId=${encodeURIComponent(videoId)}&maxResults=20`;
+    const res = await fetchFn(url, {
+      method: 'GET',
+      headers: { Authorization: `Bearer ${accessToken}` },
+    });
+    if (!res?.ok) return { found: false, checked: false };
+    const data = await res.json();
+    const targetNorm = String(commentText || '').replace(/\s+/g, '');
+    for (const item of data?.items || []) {
+      const top = item?.snippet?.topLevelComment?.snippet;
+      if (!top) continue;
+      const authorNorm = String(top.authorDisplayName || '').replace(/\s+/g, '');
+      const textNorm = String(top.textOriginal || top.textDisplay || '').replace(/\s+/g, '');
+      const sameAuthor = authorNorm.includes('이해하면쉬운영어');
+      const sameText = targetNorm.length >= 10 && textNorm.startsWith(targetNorm.slice(0, 24));
+      if (sameAuthor || sameText) {
+        return { found: true, checked: true, commentId: item.id || null, author: top.authorDisplayName || '' };
+      }
+    }
+    return { found: false, checked: true };
+  } catch {
+    return { found: false, checked: false };
+  }
+}
+
 /** 2. 누락된 고정 댓글 자동 게시 */
 export async function postPendingPinnedComments({
   accessToken,
@@ -225,8 +298,18 @@ export async function postPendingPinnedComments({
   catalog,
   fetchFn = globalThis.fetch,
   now = new Date(),
+  pullResult = null,
+  gitFn,
+  skipSyncGuard = false,
 }) {
   if (!accessToken) return { ok: false, reason: 'no-token' };
+
+  if (!skipSyncGuard) {
+    const syncGuard = checkGitSyncForExternalWrite({ projectDir: dir, pullResult, gitFn });
+    if (!syncGuard.ok) {
+      return { ok: false, blocked: true, reason: syncGuard.reason, detail: syncGuard.detail, posted: [] };
+    }
+  }
 
   const pkgRoot = join(dir, 'output', 'upload-packages');
   if (!existsSync(pkgRoot)) return { ok: true, posted: [] };
@@ -276,8 +359,10 @@ export async function postPendingPinnedComments({
     const vid = v.videoId;
     if (!vid) continue;
 
-    // 이미 채널 댓글이 있거나 doneMap에 등록되어 있으면 생략
-    const hasOwnerComment = (v.comments || []).some((c) => (c.author || '').includes('이해하면쉬운영어'));
+    // 이미 채널 댓글이 있거나 doneMap에 등록되어 있으면 생략 (공백 포함 채널명 "이해하면 쉬운영어" 대응)
+    const hasOwnerComment = (v.comments || []).some((c) =>
+      String(c.author || '').replace(/\s+/g, '').includes('이해하면쉬운영어'),
+    );
 
     const pkgInfo = pkgByVideoId.get(vid);
     const epFolder = pkgInfo ? pkgInfo.epFolder : (v.videoFolder || '').toLowerCase();
@@ -289,11 +374,24 @@ export async function postPendingPinnedComments({
     const status = pkgInfo ? pkgInfo.status : readJsonSafe(statusFile, null);
     const commentTxtFile = join(pkgDir, 'pinned-comment.txt');
 
-    const needsComment = status?.pinnedCommentPending === true || (!hasOwnerComment && !isRecorded && existsSync(commentTxtFile));
+    // 낡은 status.pinnedCommentPending === true가 isRecorded·hasOwnerComment를 덮어쓰지 못하게 차단(bug-20261208-2)
+    const needsComment = !isRecorded && !hasOwnerComment && (status?.pinnedCommentPending === true || existsSync(commentTxtFile));
 
     if (needsComment && existsSync(commentTxtFile)) {
       const text = readFileSync(commentTxtFile, 'utf8').trim();
       if (!text) continue;
+
+      // 실제 유튜브 댓글 목록에 이미 올라가 있는지 사전 조회(다른 PC 게시·기록 누락 중복 차단)
+      const liveCheck = await hasExistingYoutubeComment({ accessToken, videoId: vid, commentText: text, fetchFn });
+      if (liveCheck.found) {
+        doneMap[postedKey] = new Date().toISOString().slice(0, 10);
+        writeFileSync(donePath, JSON.stringify(doneMap, null, 2), 'utf8');
+        if (status && statusFile && status.pinnedCommentPending) {
+          status.pinnedCommentPending = false;
+          writeFileSync(statusFile, JSON.stringify(status, null, 2), 'utf8');
+        }
+        continue;
+      }
 
       try {
         const res = await fetchFn('https://www.googleapis.com/youtube/v3/commentThreads?part=snippet', {
@@ -1169,7 +1267,25 @@ export async function runPostPublishPipeline({
   fetchFn = globalThis.fetch,
   pinComments = false,
   pinRunner = null,
+  pullResult = null,
+  gitFn,
+  skipSyncGuard = false,
 } = {}) {
+  if (!skipSyncGuard) {
+    const syncGuard = checkGitSyncForExternalWrite({ projectDir: dir, pullResult, gitFn });
+    if (!syncGuard.ok) {
+      return {
+        at: now.toISOString(),
+        blocked: true,
+        reason: syncGuard.reason,
+        detail: syncGuard.detail,
+        playlists: { ok: false, blocked: true, reason: syncGuard.reason },
+        pinnedComments: { ok: false, blocked: true, reason: syncGuard.reason, posted: [] },
+        relatedVideos: { ok: false, blocked: true, reason: syncGuard.reason },
+      };
+    }
+  }
+
   const catalog = readJsonSafe(join(dir, 'data', 'youtube', 'catalog.json'), { videos: [] });
   const accessToken = await getYouTubeAccessToken(dir, fetchFn);
 
@@ -1187,7 +1303,16 @@ export async function runPostPublishPipeline({
 
   // 2. 고정 댓글 자동 게시
   if (accessToken) {
-    results.pinnedComments = await postPendingPinnedComments({ accessToken, projectDir: dir, catalog, fetchFn, now });
+    results.pinnedComments = await postPendingPinnedComments({
+      accessToken,
+      projectDir: dir,
+      catalog,
+      fetchFn,
+      now,
+      pullResult,
+      gitFn,
+      skipSyncGuard,
+    });
   }
 
   // 2-2. 올린 고정 댓글을 화면에서 고정 누르고 "고정함" 표시 확인(2026-12-06, 논의 2026-12-05-plan-pinned-comment-truth 2·3묶음).

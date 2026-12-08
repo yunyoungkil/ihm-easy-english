@@ -1,0 +1,294 @@
+// 클로드·제미나이 공통 시작 브리핑 7기능 모듈 (2026-12-08 논의 2026-12-08-plan-gemini-parity 묶음 B·C).
+// session-briefing-hook.mjs(클로드·제미나이 SessionStart 훅)와 briefing.mjs(수동 npm run briefing)가
+// 같은 시작 준비·메모·다른 PC 맥락·대시보드·네이버 수집·미검수 제미나이 커밋 알림을 쓰게 한다.
+
+import {execFileSync} from 'node:child_process';
+import {readFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {ensureDashboard} from './briefing-sync.mjs';
+import {ensureGitHooks} from './ensure-git-hooks.mjs';
+import {latestAutoHandoff} from './handoff-auto.mjs';
+import {dripRestSuffix, readDripState} from './hub-drip.mjs';
+import {loadPending, pendingBriefingLine} from './hub-pending.mjs';
+import {ownerWritesPendingLine, pcOwnFilesDirty, pushOwnerWrites, readOwnerWritesPending} from './owner-write-push.mjs';
+import {collectActivities, markSeen, readLastSeen, renderOtherPcLines} from './pc-activity.mjs';
+import {renderSetupBriefing, runPcSetup, saveSetupStatus} from './pc-setup.mjs';
+import {startBackgroundSync} from './pc-sync.mjs';
+import {startNaverAutoInBackground} from './pillar1-keywords.mjs';
+import {describeResult, redrawWorkflowMap, safePull} from './safe-pull.mjs';
+import {loadDiscussions, loadWorkMemos, parseIdeaMemo, renderWorkMemoSection} from './work-memo.mjs';
+import {WORKFLOW_STAGES} from './workflow-map.mjs';
+
+export {ensureDashboard, startNaverAutoInBackground};
+
+export const SHARED_BRIEFING_FEATURES = Object.freeze([
+  'pcSetup',
+  'redrawWorkflowMap',
+  'pushOwnerWrites',
+  'otherPcLines',
+  'workMemos',
+  'ensureDashboard',
+  'naverAuto',
+]);
+
+const REVIEWABLE_PREFIXES = ['scripts/', '.agents/', '.claude/'];
+const REVIEWABLE_EXACT = new Set([
+  'AGENTS.md',
+  'package.json',
+  'knowledge/workflow-map/charter.json',
+  'knowledge/workflow-map/discussions.json',
+]);
+
+function isReviewablePath(filePath) {
+  const norm = String(filePath || '').replace(/\\/g, '/').trim();
+  if (!norm) return false;
+  if (REVIEWABLE_EXACT.has(norm)) return true;
+  return REVIEWABLE_PREFIXES.some((p) => norm.startsWith(p));
+}
+
+/** Antigravity SessionStart / PreInvocation 훅 JSON 출력 형식 */
+export function formatAntigravityInject(text) {
+  const s = String(text || '');
+  if (!s.trim()) return '{}';
+  return JSON.stringify({injectSteps: [{systemMessage: {systemMessage: s}}]});
+}
+
+/**
+ * 클로드 마지막 커밋 이후 제미나이가 코드·규칙·훅을 바꾼 커밋 목록(순수 로직 + gitFn 주입 가능).
+ * AGENTS.md 0번 8항 ① "큰 개편은 만든 AI가 아닌 다른 AI가 딱 1회만" 안전선 확인용.
+ */
+export function findUnreviewedGeminiCommits(projectDir, {gitFn, limit = 15} = {}) {
+  const runGit =
+    gitFn ||
+    ((args) =>
+      execFileSync('git', args, {
+        cwd: projectDir,
+        encoding: 'utf8',
+        timeout: 8000,
+        stdio: ['ignore', 'pipe', 'ignore'],
+      }));
+  let raw = '';
+  try {
+    raw = runGit(['log', '-n', String(limit), '--format=%x1e%H%x1f%s%x1f%b%x1f', '--name-only']);
+  } catch {
+    return [];
+  }
+  const commits = [];
+  const records = String(raw || '').split('\x1e');
+  for (const rec of records) {
+    if (!rec.trim()) continue;
+    const parts = rec.split('\x1f');
+    const fullHash = (parts[0] || '').trim();
+    const subject = (parts[1] || '').trim();
+    const body = parts[2] || '';
+    const files = (parts[3] || '')
+      .split(/\r?\n/)
+      .map((f) => f.trim())
+      .filter(Boolean);
+    if (!fullHash) continue;
+    if (/Co-Authored-By:\s*Claude\b/i.test(body)) break;
+    if (/Co-Authored-By:\s*Gemini\b/i.test(body)) {
+      const touched = files.filter(isReviewablePath);
+      if (touched.length > 0) {
+        commits.push({hash: fullHash.slice(0, 8), fullHash, subject, files: touched});
+      }
+    }
+  }
+  return commits;
+}
+
+/** 클로드 시작 브리핑에 붙일 제미나이 미검수 커밋 1회 점검 알림 */
+export function renderGeminiReviewNotice(commits) {
+  if (!Array.isArray(commits) || commits.length === 0) return '';
+  const lines = [
+    `[제미나이 커밋 1회 검수 알림 · ${commits.length}건] 클로드 이후 제미나이가 코드·규칙을 바꾼 커밋이 있습니다. 안전선(계정 위험 / 되돌릴 수 없는 사고 / 클릭·수익 하락)만 딱 1회 확인하세요(없으면 "이상 없음"으로 끝):`,
+  ];
+  for (const c of commits.slice(0, 5)) {
+    const filePreview =
+      c.files.length > 3 ? `${c.files.slice(0, 3).join(', ')} 외 ${c.files.length - 3}` : c.files.join(', ');
+    lines.push(`- ${c.hash} ${c.subject} (${filePreview})`);
+  }
+  return lines.join('\n');
+}
+
+function insertAfterFirstLine(text, extra) {
+  if (!extra) return text;
+  const firstBreak = text.indexOf('\n');
+  return firstBreak < 0 ? `${text}\n${extra}` : `${text.slice(0, firstBreak)}\n${extra}${text.slice(firstBreak)}`;
+}
+
+/**
+ * 시작 공통 준비(훅·수동 브리핑 공용):
+ * git 훅 보장 → PC 설정 점검 → 안전 받기+지도 재그리기 → 대표님 글 올리기 → 다른 PC 활동 → 드라이브 백그라운드 동기화 → (클로드 전용) 제미나이 미검수 커밋 알림
+ */
+export async function runSharedStartupPrep({projectDir, skipSync = false, isClaude = false} = {}) {
+  ensureGitHooks();
+
+  let setupNote = '';
+  if (!skipSync) {
+    try {
+      const setup = await runPcSetup({projectDir});
+      saveSetupStatus(projectDir, setup);
+      setupNote = renderSetupBriefing(setup);
+    } catch {
+      setupNote = '';
+    }
+  }
+
+  let pullResult = null;
+  let pullNote = '';
+  if (!skipSync) {
+    try {
+      const pulled = await safePull({projectDir, redrawMap: 'always'});
+      pullResult = pulled;
+      if (pulled.map === undefined) await redrawWorkflowMap(projectDir);
+      if (
+        pulled.ok === false ||
+        (pulled.skipped === undefined && (pulled.restored.length > 0 || pulled.conflictsNonData.length > 0))
+      ) {
+        pullNote = `[git 받기] ${describeResult(pulled)}`;
+      }
+      if (pulled.ok !== false && (readOwnerWritesPending(projectDir).count > 0 || (await pcOwnFilesDirty(projectDir)))) {
+        const sent = await pushOwnerWrites({projectDir});
+        await redrawWorkflowMap(projectDir);
+        const left = ownerWritesPendingLine(readOwnerWritesPending(projectDir));
+        if (!sent.ok && left) pullNote = [pullNote, `[대표님 글 올리기] ${left}`].filter(Boolean).join(' / ');
+      }
+    } catch (err) {
+      pullResult = {ok: false, reason: err.message};
+      pullNote = `[git 받기] 받기 실패: ${err.message}`;
+    }
+    if (pullNote) process.stderr.write(`${pullNote}\n`);
+  }
+
+  let otherPcNote = '';
+  try {
+    const lastSeen = readLastSeen(projectDir);
+    const sinceIso = lastSeen || new Date(Date.now() - 24 * 3600 * 1000).toISOString(); // allow-literal: 첫 대화는 최근 하루
+    const codeOf = (id) => WORKFLOW_STAGES.find((s) => s.id === id)?.code || id;
+    otherPcNote = [
+      renderOtherPcLines(collectActivities(projectDir, {sinceIso, stages: WORKFLOW_STAGES}), {
+        sinceIso: lastSeen,
+        codeOf,
+      }),
+      setupNote,
+    ]
+      .filter(Boolean)
+      .join('\n');
+    if (!skipSync) markSeen(projectDir);
+  } catch {
+    otherPcNote = '';
+  }
+
+  if (!skipSync) startBackgroundSync(projectDir);
+
+  let geminiReviewNote = '';
+  if (isClaude && !skipSync) {
+    try {
+      geminiReviewNote = renderGeminiReviewNotice(findUnreviewedGeminiCommits(projectDir));
+    } catch {
+      geminiReviewNote = '';
+    }
+  }
+
+  return {pullResult, pullNote, setupNote, otherPcNote, geminiReviewNote};
+}
+
+function clipLine(str, maxLen) {
+  const s = String(str || '').trim();
+  return s.length > maxLen ? `${s.slice(0, maxLen - 1)}…` : s;
+}
+
+function trimMemoSectionToBudget(section, budget) {
+  if (!section || section.length <= budget) return section;
+  const footer = '… (전체 보기: npm run memo -- brief)';
+  const lines = section.split('\n');
+  if (lines.length <= 1) return clipLine(section, Math.max(40, budget));
+  const header = lines[0];
+  const rest = lines.slice(1);
+  // 대표님 미답변·버그·진행 중 타이머 줄을 먼저 살린다
+  const urgent = rest.filter((l) => /대표님|답 필요|진행 중|🐞/.test(l));
+  const normal = rest.filter((l) => !/대표님|답 필요|진행 중|🐞/.test(l));
+  const picked = [header];
+  let used = header.length + 1 + footer.length;
+  for (const line of [...urgent, ...normal]) {
+    if (used + line.length + 1 <= budget) {
+      picked.push(line);
+      used += line.length + 1;
+    }
+  }
+  picked.push(footer);
+  return picked.join('\n');
+}
+
+/** 브리핑/이어가기 본문에 메모장·경쟁 분석 대기·다른 PC 활동·제미나이 검수 알림·받기 경고·직전 자동 인수인계를 붙인다. */
+export function decorateBriefingText(
+  baseText,
+  {projectDir, pullNote = '', otherPcNote = '', geminiReviewNote = '', maxChars = 5800} = {},
+) {
+  const base = String(baseText || '');
+
+  // 1. 놓친 일 메모장 + 대표님 논의 코멘트·새 아이디어
+  let memoStore = null;
+  let discussions = [];
+  let ideaMemos = [];
+  let memoSection = '';
+  try {
+    ideaMemos = parseIdeaMemo(readFileSync(join(projectDir, 'knowledge', 'idea-memo.md'), 'utf8'));
+    memoStore = loadWorkMemos(projectDir);
+    discussions = loadDiscussions(projectDir);
+    memoSection = renderWorkMemoSection(memoStore, {discussions, ideaMemos});
+  } catch {}
+
+  // 2. 경쟁 영상 분석 대기
+  let pendingLine = '';
+  try {
+    pendingLine = pendingBriefingLine(loadPending(projectDir));
+    if (pendingLine) pendingLine += dripRestSuffix(readDripState(), new Date());
+  } catch {}
+
+  // 3. 직전 자동 인수인계
+  let autoHandoffObj = null;
+  let autoHandoffLine = '';
+  try {
+    autoHandoffObj = latestAutoHandoff(projectDir);
+    if (autoHandoffObj) {
+      autoHandoffLine = `🔁 직전 자동 인수인계(${autoHandoffObj.when}): ${autoHandoffObj.done} → 다음: ${autoHandoffObj.next}`;
+    }
+  } catch {}
+
+  const assemble = (memoText, handoffText) => {
+    let text = base;
+    text = insertAfterFirstLine(text, memoText);
+    text = insertAfterFirstLine(text, pendingLine);
+    text = insertAfterFirstLine(text, otherPcNote);
+    text = insertAfterFirstLine(text, geminiReviewNote);
+    if (pullNote) text = `${pullNote}\n${text}`;
+    if (handoffText) text = `${text}\n${handoffText}`;
+    return text;
+  };
+
+  let out = assemble(memoSection, autoHandoffLine);
+  if (maxChars > 0 && out.length > maxChars) {
+    // 1단계 압축: 직전 자동 인수인계 요약 (done·next 각 80자)
+    if (autoHandoffObj) {
+      autoHandoffLine = `🔁 직전 자동 인수인계(${autoHandoffObj.when}): ${clipLine(autoHandoffObj.done, 80)} → 다음: ${clipLine(autoHandoffObj.next, 80)}`;
+      out = assemble(memoSection, autoHandoffLine);
+    }
+    // 2단계 압축: 메모장 상위 3건으로 축약 (대표님 미답변·버그 알림은 유지)
+    if (out.length > maxChars && memoStore) {
+      try {
+        memoSection = renderWorkMemoSection(memoStore, {max: 3, discussions, ideaMemos});
+        out = assemble(memoSection, autoHandoffLine);
+      } catch {}
+    }
+    // 3단계 압축: 남은 예산에 맞게 메모 섹션 후순위 줄 축약
+    if (out.length > maxChars && memoSection) {
+      const withoutMemo = assemble('', autoHandoffLine);
+      const budget = Math.max(120, maxChars - withoutMemo.length - 2);
+      memoSection = trimMemoSectionToBudget(memoSection, budget);
+      out = assemble(memoSection, autoHandoffLine);
+    }
+  }
+  return out;
+}

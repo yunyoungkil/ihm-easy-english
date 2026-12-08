@@ -102,8 +102,12 @@ test('서버의 대표님 글 저장 자리 다섯 곳과 대화 시작 훅이 �
     const block = server.slice(start, server.indexOf('return json(res, 200', start));
     assert.match(block, /queueOwnerWritePush\(projectDir/, `${route}에 바로 올리기 없음`);
   }
-  const hook = readFileSync(join(root, 'scripts', 'session-briefing-hook.mjs'), 'utf8');
-  assert.ok(hook.indexOf('pushOwnerWrites({projectDir})') > hook.indexOf('await safePull('), '받은 뒤에 남은 대표님 글을 올려야 한다');
+  const core = readFileSync(join(root, 'scripts', 'session-briefing-core.mjs'), 'utf8');
+  assert.ok(core.indexOf('pushOwnerWrites({projectDir})') > core.indexOf('await safePull('), '받은 뒤에 남은 대표님 글을 올려야 한다');
+  for (const rel of ['scripts/session-briefing-hook.mjs', 'scripts/briefing.mjs']) {
+    const src = readFileSync(join(root, rel), 'utf8');
+    assert.ok(src.includes('runSharedStartupPrep('), `${rel}가 공통 시작 준비(runSharedStartupPrep)를 불러야 한다`);
+  }
 });
 
 test('PC 기록 파일(한 일·준비 상태)은 처음 생겨도 그 파일만 올라가고 다른 새 파일은 남는다(PC 맥락 잇기 ④·⑤)', async () => {

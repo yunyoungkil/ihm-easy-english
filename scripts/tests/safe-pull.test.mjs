@@ -272,9 +272,11 @@ test('지도: 지도 코드가 없는 저장소에서는 아무것도 하지 않
 });
 
 test('대화 시작 훅은 받을 게 없어도 지도를 그리고, 같은 날 두 번째 대화도 대시보드를 켠다', () => {
+  const core = readFileSync(new URL('../session-briefing-core.mjs', import.meta.url), 'utf8');
+  assert.match(core, /safePull\(\{projectDir, redrawMap: 'always'\}\)/);
+  assert.match(core, /if \(pulled\.map === undefined\) await redrawWorkflowMap\(projectDir\)/);
   const hook = readFileSync(new URL('../session-briefing-hook.mjs', import.meta.url), 'utf8');
-  assert.match(hook, /safePull\(\{projectDir, redrawMap: 'always'\}\)/);
-  assert.match(hook, /if \(pulled\.map === undefined\) await redrawWorkflowMap\(projectDir\)/);
+  assert.ok(hook.includes('runSharedStartupPrep('), '대화 시작 훅이 공통 시작 준비를 불러야 한다');
   const cont = hook.slice(hook.indexOf('if (await hasBriefedToday({state})) {'));
   assert.ok(cont.indexOf('ensureDashboard(') > -1 && cont.indexOf('ensureDashboard(') < cont.indexOf('buildContinuationContext'), '이어 가는 대화 경로에서 출력 전에 대시보드를 켜야 한다');
 });

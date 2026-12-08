@@ -104,6 +104,7 @@ async function pinnedFixture({ done = {} } = {}) {
   const calls = [];
   const fetchFn = async (url, opts) => {
     calls.push({ url, method: opts?.method });
+    if (opts?.method === 'GET') return { ok: true, json: async () => ({ items: [] }) };
     return { ok: true, json: async () => ({ id: 'c1' }) };
   };
   return { dir, catalog, calls, fetchFn };
@@ -115,7 +116,7 @@ test('postPendingPinnedComments: 올리면 "올림"(:posted)만 적고 "고정�
   const { dir, catalog, calls, fetchFn } = await pinnedFixture();
   const res = await postPendingPinnedComments({ accessToken: 't', projectDir: dir, catalog, fetchFn });
   assert.equal(res.posted.length, 1);
-  assert.equal(calls.length, 1);
+  assert.deepEqual(calls.map((c) => c.method), ['GET', 'POST']);
   const done = JSON.parse(readFileSync(join(dir, 'data', 'youtube', 'after-publish-done.json'), 'utf8'));
   assert.ok(done['EP27-shorts:posted'], JSON.stringify(done));
   assert.equal(done['EP27-shorts:pinned'], undefined, '올리기만 했는데 고정 완료로 적으면 안 된다(12/05 EP32 사고)');

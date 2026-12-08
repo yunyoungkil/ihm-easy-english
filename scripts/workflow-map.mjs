@@ -386,6 +386,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     checks: [
       '자동 예약 단일 경로(decideNextUpload) · AI 표시 · 기본 재생목록 확인',
       '예약·업로드 직후 사후 7단계 마무리 및 고정 댓글 실제 고정 확인(npm run pin-comment)',
+      '원격 받기 실패·뒤처짐 시 외부 쓰기 차단 및 유튜브 실제 댓글 사전 중복 확인(post-publish-pipeline.mjs)',
     ],
   },
   {
@@ -889,7 +890,9 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/work-memo.mjs', label: '놓친 일 메모장(npm run memo)'},
       {path: 'scripts/owner-comment-watch.mjs', label: '대표님 글 알림(대화 중)'},
       {path: 'scripts/owner-write-push.mjs', label: '대표님 글 바로 올리기'},
-      {path: 'scripts/session-briefing-hook.mjs', label: '대화 시작 훅(브리핑·메모 알림)'},
+      {path: 'scripts/session-briefing-hook.mjs', label: '대화 시작 훅(클로드·제미나이 공용 브리핑·메모 알림)'},
+      {path: 'scripts/session-briefing-core.mjs', label: '클로드·제미나이 공통 시작 브리핑 7기능 모듈'},
+      {path: 'scripts/briefing.mjs', label: '수동 시작 브리핑(npm run briefing · 공통 7기능)'},
       {path: 'scripts/handoff-auto.mjs', label: 'AI 작업 인수인계 자동 기록(PC별 파일 분리·커밋 직후·압축 직전)'},
       {path: 'scripts/safe-pull.mjs', label: '안전하게 받기(npm run pull)'},
       {path: 'scripts/pc-sync.mjs', label: 'PC 2대 대용량 자료·대화 공유 및 공식 폐기 명부(npm run pc-sync)'},
@@ -906,6 +909,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       '결정 반영(wiredIn)·결정적 검사(check)·단계 본문(stageBody)·원본↔대장 동기화 잠금(charter.json)',
       '옛 도구 30개 재발 차단 및 지도 최신 생성(npm run workflow-map)·수리 근거 기록(repairs.json)',
       '버그 수정 3종 기록(수리 근거 repairs.json + 메모함 버그 work-memos.json + 관련 진행 중 논의 코멘트 discussions.json) 및 화면 변경 시 서버 재시작·브라우저 직접 확인',
+      '클로드·제미나이 4대 감시 훅·시작 브리핑 7기능 동일성 및 제미나이 커밋 1회 검수 알림(ai-parity.test.mjs)',
       '14일 주기 위키 정리 도래 확인',
     ],
   },

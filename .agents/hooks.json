@@ -1,4 +1,22 @@
 {
+  "session-briefing": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "node ../scripts/session-briefing-hook.mjs --agy",
+        "timeout": 60
+      }
+    ]
+  },
+  "owner-comment-watch": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "node ../scripts/owner-comment-watch.mjs --prompt --agy",
+        "timeout": 15
+      }
+    ]
+  },
   "production-gate": {
     "PreToolUse": [
       {

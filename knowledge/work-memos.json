@@ -125,9 +125,9 @@
       "pc": "DESKTOP-GPI3LM1",
       "ai": "Claude Opus 5.5",
       "source": "대화 eee92324-56ef-43a3-99da-14e9978dc64d",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-08T22:53:14+09:00",
+      "evidence": "2026-12-08 멈춘 기능 3개 모두 반영·실측 완료(① 기획 방화벽·② 국내 트렌드 12/06 완료, ③ 블로그 상위 글 2층 광고 거름망·빈틈 3개 12/08 커밋 80f0b9d2 반영 및 실측 통과)",
       "route": "discussion",
       "comments": [
         {

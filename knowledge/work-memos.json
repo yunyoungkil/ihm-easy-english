@@ -2444,6 +2444,22 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": ""
+    },
+    {
+      "id": "time-20261208-3",
+      "task": "유기적 자동 연동 4묶음 구현 (2026-12-08-plan-organic-state-sync)",
+      "estimateMin": [
+        30,
+        80
+      ],
+      "startedAt": "2026-12-08T18:34:45+09:00",
+      "endedAt": "2026-12-08T18:37:30+09:00",
+      "actualMin": 3,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Gemini 4 Neon",
+      "pauseMin": 0,
+      "note": "유기적 자동 연동 4묶음 구현·시험 완료"
     }
   ],
   "ideaComments": {

@@ -2,7 +2,7 @@
   {
     "id": "2026-12-08-plan-organic-state-sync",
     "date": "2026-12-08",
-    "status": "discussing",
+    "status": "applied",
     "title": "메모함·논의 과정·지도 전체(고칠 것·대표님 확인·점검·정리 후보·최근 7일) 유기적 자동 연동",
     "summary": "실측 확인이 이상 없이 끝나 메모를 닫거나 상태가 바뀌면, 연결된 논의의 실측 근거·완료 표시·코멘트와 지도의 모든 판(고칠 것·대표님 확인·점검·정리 후보·최근 7일)이 한 번에 알아서 정리되는 안전한 자동 연동 구조를 만든다. 대표님 결정·승인 대기 항목은 절대 임의로 닫지 않는다.",
     "why": "12/08 실전 시험 10건을 마감한 뒤에도 연결된 논의 5건의 진행 표시와 실전 근거가 옛 상태로 남아 손으로 다시 맞춰야 했다. 모든 연결고리를 한 번의 동작으로 유기적으로 움직이게 해 누락과 중복 수작업을 없앤다.",
@@ -39,23 +39,156 @@
       "knowledge/work-memos.json",
       "knowledge/workflow-map/discussions.json"
     ],
-    "appliedItems": {},
+    "appliedItems": {
+      "organic-1-memo-to-disc": {
+        "state": "active",
+        "note": "메모 마감 시 연결된 논의의 verify.evidence·🔄→✅·코멘트를 자동 반영하고, 4조건(남은 단계 0·appliedItems 존재·wiredIn/check 빠짐 0·대표님 결정 메모 0) 충족 시 논의를 자동 마감",
+        "wiredIn": [
+          {
+            "path": "scripts/work-memo.mjs",
+            "has": "export function syncDiscussionsOnMemoClose"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/organic-sync.test.mjs",
+              "has": "syncDiscussionsOnMemoClose: 메모 마감 시"
+            }
+          ]
+        },
+        "verify": {
+          "evidence": "12/08 organic-sync.test.mjs 단위 시험 통과 및 실제 저장소 옛 닫힌 메모 test-20261206-2→2026-12-06-chat-hub-drip 자동 청소 확인"
+        },
+        "stageBody": [
+          {
+            "stage": "S_REVIEW",
+            "has": "메모 마감↔논의 과정·지도 5대 판 유기적 자동 연동"
+          }
+        ]
+      },
+      "organic-2-auto-map-sync": {
+        "state": "active",
+        "note": "메모 추가·마감·기한·처리길·코멘트·논의 코멘트 저장 직후 연결 지도 다시 그리기를 자동 실행(IHM_NO_MAP_SYNC=1/--no-map 생략 지원)",
+        "wiredIn": [
+          {
+            "path": "scripts/work-memo.mjs",
+            "has": "async function refreshMapAfterWrite"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/work-memo.test.mjs",
+              "has": "CLI: add → list → done"
+            }
+          ]
+        },
+        "verify": {
+          "evidence": "12/08 work-memo.mjs CLI 쓰기 명령(add·done·due·route·comment·discuss)에 refreshMapAfterWrite 연결 및 전체 시험 통과"
+        },
+        "stageBody": [
+          {
+            "stage": "S_REVIEW",
+            "has": "메모 마감↔논의 과정·지도 5대 판 유기적 자동 연동"
+          }
+        ]
+      },
+      "organic-3-reverse-and-panels": {
+        "state": "active",
+        "note": "논의 applied 전환 시 비결정 메모 자동 마감(대표님 결정 메모 유지), 최근 7일 갱신순 반영, 정직한 빈칸 정리 후보 합의 보류 구분 및 5대 판 교차 참조 표시",
+        "wiredIn": [
+          {
+            "path": "scripts/work-memo.mjs",
+            "has": "export function syncMemosOnDiscussionApplied"
+          },
+          {
+            "path": "scripts/youtube-analytics-server.mjs",
+            "has": "syncMemosOnDiscussionApplied("
+          },
+          {
+            "path": "scripts/workflow-map.mjs",
+            "has": "const discussionActivityDate ="
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/organic-sync.test.mjs",
+              "has": "syncMemosOnDiscussionApplied: 논의 마감 시"
+            },
+            {
+              "path": "scripts/tests/organic-sync.test.mjs",
+              "has": "buildFixList: 최근 7일에 방금 마감"
+            }
+          ]
+        },
+        "verify": {
+          "evidence": "12/08 organic-sync.test.mjs 통과, npm run workflow-map 실행 및 서버 재시작 후 /workflow-map 브라우저 7개 영역 확인"
+        },
+        "stageBody": [
+          {
+            "stage": "S_REVIEW",
+            "has": "메모 마감↔논의 과정·지도 5대 판 유기적 자동 연동"
+          }
+        ]
+      },
+      "organic-4-guard-and-verify": {
+        "state": "active",
+        "note": "닫힌 메모가 논의의 빈 verify.evidence나 🔄 표시로 남아 있으면 저장 전 커밋 검사가 차단",
+        "wiredIn": [
+          {
+            "path": "scripts/work-memo.mjs",
+            "has": "export function findStaleMemoDiscussionLinks"
+          },
+          {
+            "path": "scripts/commit-guard.mjs",
+            "has": "findStaleMemoDiscussionLinks(workMemos, discussions)"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/organic-sync.test.mjs",
+              "has": "findStaleMemoDiscussionLinks: 닫힌 메모의 빈"
+            },
+            {
+              "path": "scripts/tests/organic-sync.test.mjs",
+              "has": "실제 저장소: work-memos.json과 discussions.json 사이에"
+            }
+          ]
+        },
+        "verify": {
+          "evidence": "12/08 organic-sync.test.mjs 및 npm test 전체 통과, 실제 저장소 불일치 0건 확인"
+        },
+        "stageBody": [
+          {
+            "stage": "S_REVIEW",
+            "has": "메모 마감↔논의 과정·지도 5대 판 유기적 자동 연동"
+          }
+        ]
+      }
+    },
     "linkItems": [
       {
         "id": "organic-1-memo-to-disc",
-        "label": "① 메모 마감 → 논의 과정 자동 연동 (10~25분)"
+        "label": "✅ ① 메모 마감 → 논의 과정 자동 연동 (12/08 완료)"
       },
       {
         "id": "organic-2-auto-map-sync",
-        "label": "② 상태 변경 즉시 지도 5대 판 자동 동기화 (8~20분)"
+        "label": "✅ ② 상태 변경 즉시 지도 5대 판 자동 동기화 (12/08 완료)"
       },
       {
         "id": "organic-3-reverse-and-panels",
-        "label": "③ 논의 마감 → 메모 역연동 & 최근 7일·정리 후보 정리 (8~20분)"
+        "label": "✅ ③ 논의 마감 → 메모 역연동 & 최근 7일·정리 후보 정리 (12/08 완료)"
       },
       {
         "id": "organic-4-guard-and-verify",
-        "label": "④ 저장 전 일치 잠금 & 전체·실화면 검증 (4~15분)"
+        "label": "✅ ④ 저장 전 일치 잠금 & 전체·실화면 검증 (12/08 완료)"
       }
     ],
     "suggestedLinks": [
@@ -77,7 +210,19 @@
       }
     ],
     "mindmapMd": "# 메모함·논의·지도 유기적 자동 연동\n## 1순위: 메모 마감 → 논의 자동 연동 (10~25분)\n- 실측 근거·완료 표시·코멘트 자동 반영\n- 남은 단계 0개·빠짐 0건일 때만 논의 자동 마감\n- 대표님 결정·승인 대기는 절대 유지\n## 2순위: 변경 즉시 지도 5대 판 동기화 (8~20분)\n- 고칠 것·대표님 확인·점검·정리 후보·최근 7일 즉시 갱신\n- 내용 변화 없으면 덮어쓰기 생략\n## 3순위: 역연동 & 최근 7일·정리 후보 정리 (8~20분)\n- 논의 마감 시 비결정 메모 자동 마감\n- 최근 7일에 방금 마감된 논의 즉시 노출\n- 합의 보류된 정리 후보 반복 노이즈 정리\n## 4순위: 저장 전 일치 잠금 & 전체 검증 (4~15분)\n- 닫힌 메모의 논의 잔류 자동 차단\n- 전체 시험·화면 검사·브라우저 7개 영역 확인",
-    "comments": {}
+    "comments": {
+      "_전체": {
+        "targetText": "논의 전체",
+        "comments": [
+          {
+            "text": "12/08 ①~④ 4묶음 구현·단위/통합 시험·옛 불일치 1건 청소(test-20261206-2)·지도 갱신·서버 재시작 및 실화면 확인 완료로 본 지도에 흡수 마감했습니다.",
+            "by": "AI",
+            "at": "2026-12-08T18:40:00+09:00"
+          }
+        ]
+      }
+    },
+    "appliedAt": "2026-12-08T18:40:00+09:00"
   },
   {
     "id": "2026-12-08-plan-gemini-parity",
@@ -7891,7 +8036,18 @@
       }
     ],
     "mindmapMd": "# 경쟁 영상 조금씩 분석 (12/06)\n## 가져오기\n- 숫자 갱신\n- 대기 목록에 줄만\n## 서버 켜져 있을 때\n- 20분마다 3편\n- 대시보드에 대기 줄\n## 새벽\n- 10편까지\n## 막히면\n- 그 자리에서 멈춤\n- 이 PC 3시간 쉼\n- 요청 안 한 영상은 시도 횟수 그대로\n## 순서\n- 조사탭 먼저\n- 배수 높은 순 + 매 3번째 저배수\n- 오래 기다린 것",
-    "comments": {},
+    "comments": {
+      "_전체": {
+        "targetText": "논의 전체",
+        "comments": [
+          {
+            "text": "12/08 자동 연동(test-20261206-2 마감): 2026-12-07 runHubDrip(maxItems:1)로 대기열 쇼츠 7TwWNKJeGsg(쇼츠프레소·조회 452.8만·59배) 1편 실제 분석·저장(data/youtube/competitor-hub-v2/items/7TwWNKJeGsg.json) 완료, 대기열 12→10편.",
+            "by": "AI",
+            "at": "2026-12-08T18:36:55+09:00"
+          }
+        ]
+      }
+    },
     "appliedItems": {
       "hub-drip": {
         "state": "active",
@@ -7936,7 +8092,8 @@
           }
         ],
         "verify": {
-          "memo": "test-20261206-2"
+          "memo": "test-20261206-2",
+          "evidence": "2026-12-08 실전 확인(test-20261206-2 마감): 2026-12-07 runHubDrip(maxItems:1)로 대기열 쇼츠 7TwWNKJeGsg(쇼츠프레소·조회 452.8만·59배) 1편 실제 분석·저장(data/youtube/competitor-hub-v2/items/7TwWNKJeGsg.json) 완료, 대기열 12→10편."
         }
       }
     },
@@ -9299,7 +9456,18 @@
       }
     ],
     "mindmapMd": "# AI 규칙 위반 방지 방어막\n## 1순위: PC 준비 실제 일치 (20분)\n- pc-setup.json ↔ .setup.json 불일치 차단\n- pc-setup.test.mjs 회귀 시험\n## 2순위: 중복 도구 차단 (20분)\n- 기존 .whisper 외 중복 음성인식 참조 차단\n- pillar2-competitor-hub.test.mjs 확인\n## 3순위: 논의 계획 우회 방지 (25분)\n- commit-guard 우회 차단·과잉 규칙 제외\n- npm test · workflow-map 전체 검증",
-    "comments": {}
+    "comments": {
+      "_전체": {
+        "targetText": "논의 전체",
+        "comments": [
+          {
+            "text": "이건 어제 하도 규칙을 안지켜서 올려둔건데 현재 사황을 고려한거야?",
+            "by": "대표님",
+            "at": "2026-12-08T18:41:17+09:00"
+          }
+        ]
+      }
+    }
   },
   {
     "id": "2026-12-07-plan-charter-gaps-4-and-13",

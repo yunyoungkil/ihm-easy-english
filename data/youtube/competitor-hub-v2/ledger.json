@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T03:42:01.053Z",
+  "updatedAt": "2026-12-09T16:05:09.402Z",
   "entries": {
     "p_7llCpMpC0": {
       "status": "analyzed",
@@ -1569,6 +1569,36 @@
       "outlierRatio": 64.54,
       "adTier": "clean",
       "analyzedAt": "2026-12-08T16:02:55.570Z"
+    },
+    "4g7prwg2iMQ": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-키워드",
+      "studioFoldsHint": 88,
+      "matchedKeyword": "",
+      "outlierRatio": 88,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-09T15:16:20.982Z"
+    },
+    "O2d0tI1OcpU": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-실적우수",
+      "studioFoldsHint": 67,
+      "matchedKeyword": "",
+      "outlierRatio": 67,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-09T15:22:26.454Z"
+    },
+    "CJqmkOE9-QE": {
+      "status": "excluded-non-edu",
+      "format": "쇼츠",
+      "reason": "유아·어린이 영어동요·파닉스송 제외(3060 성인 대상 아님)",
+      "checkedAt": "2026-12-09T16:00:37.697Z",
+      "trendMaterial": true,
+      "title": "알파벳 발음 / 소리 간단하게 배우기 (쉬운 파닉스)- Simple Phonics / Alphabet Sounds",
+      "channelTitle": "드로우앤런(Draw & Learn)",
+      "viewCount": 167616
     }
   },
   "channelDefense": {
@@ -1588,7 +1618,7 @@
           "at": "2026-11-18T11:00:35Z"
         }
       ],
-      "updatedAt": "2026-12-09T03:42:01.053Z"
+      "updatedAt": "2026-12-09T16:05:09.402Z"
     },
     "UCR8fzJ6zX3HeC2n-agUtyzg": {
       "channelId": "UCR8fzJ6zX3HeC2n-agUtyzg",
@@ -1606,7 +1636,7 @@
           "at": "2026-11-18T11:00:35Z"
         }
       ],
-      "updatedAt": "2026-12-09T03:42:01.053Z"
+      "updatedAt": "2026-12-09T16:05:09.402Z"
     },
     "UCE7K7KI2DVAUxleiclgFukA": {
       "channelId": "UCE7K7KI2DVAUxleiclgFukA",
@@ -1624,11 +1654,11 @@
           "at": "2026-11-18T11:00:35Z"
         }
       ],
-      "updatedAt": "2026-12-09T03:42:01.053Z"
+      "updatedAt": "2026-12-09T16:05:09.402Z"
     }
   },
   "outcomeFeedbackSummary": {
-    "updatedAt": "2026-12-09T03:42:01.053Z",
+    "updatedAt": "2026-12-09T16:05:09.402Z",
     "recordedCount": 26,
     "counts": {
       "record_only": 12,

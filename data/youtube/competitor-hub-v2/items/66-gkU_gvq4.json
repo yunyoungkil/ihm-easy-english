@@ -16,13 +16,13 @@
   "publishedAt": "2026-11-21T03:40:51Z",
   "durationSec": 760,
   "stats": {
-    "viewCount": 92101,
-    "likeCount": 1132,
+    "viewCount": 95751,
+    "likeCount": 1172,
     "commentCount": 32
   },
   "ratio": {
     "ratioMethod": "peer-median-views-v2",
-    "ratioComputedAt": "2026-12-07T04:31:08.795Z",
+    "ratioComputedAt": "2026-12-08T17:37:37.995Z",
     "outlierRatio": 2,
     "ratioDenominator": null,
     "ratioPeerCount": 1,
@@ -215,5 +215,9 @@
     }
   },
   "rawPurged": true,
-  "analyzedAt": "2026-12-07T04:31:08.795Z"
+  "analyzedAt": "2026-12-07T04:31:08.795Z",
+  "sourcesMerged": [
+    "조사탭-롱폼-최근"
+  ],
+  "lastMergedAt": "2026-12-08T17:37:37.995Z"
 }

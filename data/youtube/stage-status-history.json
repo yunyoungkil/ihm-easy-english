@@ -1,5 +1,5 @@
 {
-  "note": "루프 담당 PC가 새벽마다 지도를 그린 뒤 단계별 불 색깔을 쌓는다(최근 30회). ok 정상 · stale 점검 · waiting 대표님 확인 대기 · broken 고장. scripts/stage-history.mjs",
+  "note": "루프 담당 PC가 새벽마다 지도를 그린 뒤 단계별 불 색깔과 점검·정리 항목 최초 관측일을 쌓는다(최근 30회). ok 정상 · stale 점검 · waiting 대표님 확인 대기 · broken 고장. scripts/stage-history.mjs",
   "runs": [
     {
       "at": "2026-12-06T09:37:15.984Z",
@@ -167,6 +167,53 @@
       "changed": [
         "Y1:waiting→broken"
       ]
+    },
+    {
+      "at": "2026-12-09T16:05:09.042Z",
+      "host": "DESKTOP-UA9AKL2",
+      "source": "daily-loop",
+      "counts": {
+        "waiting": 1,
+        "ok": 21,
+        "broken": 1
+      },
+      "stages": {
+        "Y1": "waiting",
+        "Y2": "ok",
+        "Y3": "ok",
+        "Y3_REVIEW": "ok",
+        "Y4": "ok",
+        "Y4_REVIEW": "ok",
+        "Y5_REVIEW": "ok",
+        "Y5": "ok",
+        "Y6": "ok",
+        "B1": "ok",
+        "B2": "ok",
+        "B2_REVIEW": "ok",
+        "B3": "ok",
+        "B4": "ok",
+        "B4_REVIEW": "ok",
+        "E1": "ok",
+        "E2": "ok",
+        "E2_REVIEW": "ok",
+        "E3": "ok",
+        "C1": "ok",
+        "C1_REVIEW": "ok",
+        "C2": "ok",
+        "S_REVIEW": "broken"
+      },
+      "changed": [
+        "Y1:broken→waiting",
+        "S_REVIEW:ok→broken"
+      ]
     }
-  ]
+  ],
+  "todoFirstSeen": {
+    "todo-stale-7cf030dc72": "2026-12-10",
+    "todo-stale-8bfbdb7493": "2026-12-10",
+    "todo-cleanup-b735326c47": "2026-12-10",
+    "todo-cleanup-87ab040178": "2026-12-10",
+    "todo-cleanup-a1928db657": "2026-12-10",
+    "todo-cleanup-4341332844": "2026-12-10"
+  }
 }

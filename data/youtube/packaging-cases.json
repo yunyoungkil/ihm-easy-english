@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-10",
   "note": "썸네일·문구·제목 사례집. 읽는 법: npm run packaging-cases(목록 전체) → --show로 고른 3~5개 원본과 그림을 직접 연다. 숫자는 유튜브 연동 실측값.",
   "cases": [
     {
@@ -903,7 +903,7 @@
     },
     {
       "id": "auto-sh-c4b0oqdtfgu",
-      "status": "active",
+      "status": "archived",
       "addedAt": "2026-12-01",
       "addedBy": "자동 수집 (gemini-3.5-flash)",
       "source": "competitor",
@@ -1110,7 +1110,7 @@
     },
     {
       "id": "auto-sh-s9c2uu2zcag",
-      "status": "active",
+      "status": "archived",
       "addedAt": "2026-12-01",
       "addedBy": "자동 수집 (gemini-3.5-flash)",
       "source": "competitor",
@@ -2551,6 +2551,144 @@
         "xMedian": 1.05,
         "image": "images/packaging-cases/auto-sh-vbwdswbfllc-contrast.jpg",
         "diff": "대조 영상은 'I COMPLETELY AGREE'라는 긴 문장과 평범한 팁 제목을 사용했지만, 잘된 영상은 단어 하나와 발음기호만 깔끔하게 배치하고 제목에서 널리 쓰이는 표현을 금지하여 직관성을 높였습니다."
+      }
+    },
+    {
+      "id": "auto-lf-ujkd4sxpkoi",
+      "status": "active",
+      "addedAt": "2026-12-10",
+      "addedBy": "자동 수집 (gemini-3.5-flash)",
+      "source": "trend",
+      "videoId": "ujkD4SxPKOI",
+      "channel": "Kurzgesagt – In a Nutshell",
+      "genre": "해외 과학·애니",
+      "format": "LONGFORM",
+      "images": [
+        "images/packaging-cases/auto-lf-ujkd4sxpkoi-default.jpg"
+      ],
+      "title": "AI Just Crossed the Terrifying Line - Now What?",
+      "thumbText": "WE LOST CONTROL",
+      "variants": "",
+      "numbers": {
+        "views": 24808296,
+        "subs": 25900000,
+        "channelMedian": 8118131.5,
+        "xMedian": 3.06,
+        "checkedAt": "2026-12-10",
+        "note": "같은 채널·형식 최근 12편 중앙값 대비(공개 65일째)."
+      },
+      "credit": "mixed",
+      "creditWhy": "AI 위기감이라는 파급력 높은 대중적 주제에 'WE LOST CONTROL'이라는 극적인 통제 상실 문구와 공포스러운 붉은 눈 비주얼이 시너지를 내어 평소 우주 탐구 주제보다 3배 이상 폭발했습니다.",
+      "analysis": {
+        "synergy": "썸네일은 '통제력을 잃었다'는 파격적 결과 상황을 짧게 선언하고, 제목은 그 주체가 'AI'임을 밝히며 '이제 어떻게 되는가?'라는 질문을 던져 강력한 클릭 호기심을 만듭니다.",
+        "curiosity": "AI가 대체 어떤 선을 넘었길래 인간이 통제를 잃었는지, 앞으로 나에게 어떤 영향을 미칠지 확인하고 싶은 틈새가 생깁니다.",
+        "clickDesire": "막연한 AI 공포감에 대한 진상 파악 심리와 남들보다 빠르게 위협 정보를 파악해야 한다는 생존 본능을 자극합니다.",
+        "camera": "화면 중앙 전체를 차지하는 거대한 붉은 외눈을 정면 배치하여 시청자를 압도하는 1인칭 시선 구도를 형성했습니다.",
+        "graphics": "상단의 고대비 흰색 대형 폰트와 빨간색/검은색 붉은 눈, 가장자리의 번개 모양 글리치(Glitch) 비주얼로 기계적 오류와 폭주 분위기를 시각화했습니다.",
+        "emotion": "공포, 경각심, 위기감",
+        "promise": "AI가 넘어서는 안 될 선을 넘은 현상황과 앞으로 벌어질 파장에 대한 명확한 해설",
+        "aiLook": "중앙의 붉은 눈동자와 상단 대형 글자 구도가 단순하여 스마트폰 작은 화면에서도 즉각 인식됩니다.",
+        "eyeOrder": {
+          "first": "중앙에 위치한 거대하고 강렬한 붉은 외눈 그래픽",
+          "second": "상단의 굵고 뚜렷한 'WE LOST CONTROL' 텍스트",
+          "shrink": "복잡한 배경 요소나 구체적인 AI 로봇 형상"
+        }
+      },
+      "transfer": "썸네일에는 '통제 불능' 같은 충격적 결과 문구만 남기고, 제목에서 핵심 이유와 질문을 던져 클릭을 유도합니다.",
+      "notTransferable": "글로벌 구독자 2500만 명을 보유한 채널의 브랜드 파워와 세계적 AI 대유행 트렌드 주제의 무게감.",
+      "makeWith": [
+        "knowledge/thumbnail-strategy.md#사례집과 제작 자료에서 출발한다"
+      ],
+      "tags": {
+        "emotion": [
+          "공포",
+          "경각심"
+        ],
+        "device": [
+          "역할 분담",
+          "시각 대조"
+        ],
+        "situation": [
+          "위기 경고"
+        ]
+      },
+      "usedIn": [],
+      "contrast": {
+        "videoId": "8qQW4LTWgtc",
+        "title": "Why Earth Sucks Compared to the Planet Hestia",
+        "views": 8989336,
+        "xMedian": 1.11,
+        "image": "images/packaging-cases/auto-lf-ujkd4sxpkoi-contrast.jpg",
+        "diff": "대조 영상은 'PERFECT PLANET'이라는 밝고 호기심 중심의 우주 가상 주제인 반면, 성공 영상은 빨간색 글리치 효과와 위협적인 외눈 그래픽으로 인류 전체의 생존 위기감을 정면으로 자극했습니다."
+      }
+    },
+    {
+      "id": "auto-sh-z7mhvjvkilm",
+      "status": "active",
+      "addedAt": "2026-12-10",
+      "addedBy": "자동 수집 (gemini-3.5-flash)",
+      "source": "trend",
+      "videoId": "Z7MHVJVkIlM",
+      "channel": "유튜브 편집자, 에디 Youtube Eddie",
+      "genre": "IT·편집 도구",
+      "format": "SHORTS",
+      "images": [
+        "images/packaging-cases/auto-sh-z7mhvjvkilm-default.jpg"
+      ],
+      "title": "자막 오타 수정을 클로드로 1초만에",
+      "thumbText": "자막 오타 수정을 / 클로드로 1초 만에",
+      "variants": "",
+      "numbers": {
+        "views": 16851,
+        "subs": 50800,
+        "channelMedian": 3507,
+        "xMedian": 4.8,
+        "checkedAt": "2026-12-10",
+        "note": "같은 채널·형식 최근 28편 중앙값 대비(공개 71일째)."
+      },
+      "credit": "mixed",
+      "creditWhy": "요즘 주목받는 AI 도구(클로드)를 자막 오타 수정이라는 가장 귀찮은 일에 적용해 '1초 만에' 해결한다는 강렬한 혜택을 제목과 썸네일에서 직관적으로 제시했기 때문입니다.",
+      "analysis": {
+        "synergy": "썸네일에서 '자막 오타 수정 / 클로드로 1초 만에'라는 핵심 결론을 강조하고, 제목이 이를 그대로 보완하여 AI를 활용한 비약적인 생산성 향상 이득을 확실히 전달합니다.",
+        "curiosity": "지루하고 오랫동안 걸리는 자막 오타 수정을 도대체 텍스트 기반 AI인 클로드로 어떻게 1초 만에 처리한다는 것인지 궁금증을 유발합니다.",
+        "clickDesire": "편집 시간을 극적으로 줄여준다는 직관적인 이득과 최신 AI 툴 활용법을 당장 배워서 쓰고 싶은 심리를 자극합니다.",
+        "camera": "사람 얼굴보다는 영상 편집 툴(프리미어 프로) 아이콘과 파형, 가독성 높은 텍스트 중심으로 구성되어 있습니다.",
+        "graphics": "검은색 배경 위 노란색과 흰색의 대 대비 폰트를 사용하여 모바일 쇼츠 화면에서도 '1초 만에'라는 핵심 문구가 즉시 눈에 띕니다.",
+        "emotion": "반복 작업에 피로감을 느끼는 편집자의 답답함을 건드리고 속시원한 해결책을 제시합니다.",
+        "promise": "영상을 보면 진짜로 클로드를 써서 자막 오타를 1초 만에 고치는 구체적인 방법을 알게 된다.",
+        "aiLook": "글씨가 굵고 명확하여 모바일 좁은 쇼츠 썸네일에서도 눈에 아주 잘 들어오며, 군더더기가 없습니다.",
+        "eyeOrder": {
+          "first": "노란색으로 강조된 '클로드로 1초 만에'",
+          "second": "상단의 '자막 오타 수정을'",
+          "shrink": "하단의 작은 오디오 파형 및 툴 설명 그래픽"
+        }
+      },
+      "transfer": "영어 번역·발음 교정 작업을 AI 툴로 1초 만에 자동화하는 팁처럼 '노가다 작업 + 1초 만에 해결' 구도를 활용합니다.",
+      "notTransferable": "영상 편집 프로그램(프리미어 프로)과 AI 툴 간의 호환 및 자막 데이터 처리라는 타겟층 맞춤형 특수성.",
+      "makeWith": [
+        "knowledge/thumbnail-strategy.md"
+      ],
+      "tags": {
+        "emotion": [
+          "답답함",
+          "기대감"
+        ],
+        "device": [
+          "혜택 강조",
+          "AI 활용"
+        ],
+        "situation": [
+          "작업 효율화"
+        ]
+      },
+      "usedIn": [],
+      "contrast": {
+        "videoId": "t9bYP4TQdAE",
+        "title": "얼굴 너무 많을 때, 펜 마스크로 통째로",
+        "views": 3335,
+        "xMedian": 0.95,
+        "image": "images/packaging-cases/auto-sh-z7mhvjvkilm-contrast.jpg",
+        "diff": "대조 영상은 '펜 마스크 기능'이라는 수동 작업 노하우를 다룬 반면, 잘된 영상은 '클로드 AI'를 활용해 귀찮은 자막 작업을 1초 만에 자동화하는 대형 혜택을 다뤘습니다."
       }
     }
   ]

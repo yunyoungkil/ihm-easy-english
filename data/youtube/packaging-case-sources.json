@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-10",
   "note": "썸네일 사례집 새벽 자동 수집용 이웃 분야 개인·팀 유튜버 채널 목록(한국 15 + 해외 5, 75:25 비율) 및 실패 쿨다운 기록(방송국·언론·음원·영화사·게임 제외).",
   "channels": [
     {
@@ -8,7 +8,7 @@
       "title": "유튜브 편집자, 에디 Youtube Eddie",
       "genre": "IT·편집 도구",
       "region": "kr",
-      "lastScannedAt": "2026-12-01T07:11:33.891Z"
+      "lastScannedAt": "2026-12-09T16:02:21.320Z"
     },
     {
       "channelId": "UCdUcjkyZtf-1WJyPPiETF1g",
@@ -141,7 +141,7 @@
       "title": "Kurzgesagt – In a Nutshell",
       "genre": "해외 과학·애니",
       "region": "global",
-      "lastScannedAt": null
+      "lastScannedAt": "2026-12-09T16:02:21.320Z"
     }
   ],
   "failures": {}

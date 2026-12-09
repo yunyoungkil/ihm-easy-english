@@ -2,44 +2,14 @@
   "version": 1,
   "items": [
     {
-      "videoId": "4g7prwg2iMQ",
-      "multiplier": 88,
-      "capped": false,
-      "sourceTag": "조사탭-쇼츠-키워드",
-      "query": "영어 발음",
-      "addedAt": "2026-12-09T03:03:52.093Z",
-      "attempts": 0,
-      "lastReason": ""
-    },
-    {
-      "videoId": "O2d0tI1OcpU",
-      "multiplier": 67,
-      "capped": false,
-      "sourceTag": "조사탭-쇼츠-실적우수",
-      "query": "",
-      "addedAt": "2026-12-09T03:03:52.082Z",
-      "attempts": 0,
-      "lastReason": ""
-    },
-    {
-      "videoId": "NVy56DKe2So",
-      "multiplier": 2,
-      "capped": false,
-      "sourceTag": "조사탭-쇼츠-최근",
-      "query": "",
-      "addedAt": "2026-12-06T03:15:47.260Z",
-      "attempts": 0,
-      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
-    },
-    {
       "videoId": "eJR661M6bIA",
       "multiplier": 36,
       "capped": false,
       "sourceTag": "조사탭-쇼츠-실적우수",
       "query": "",
       "addedAt": "2026-12-09T03:03:52.082Z",
-      "attempts": 0,
-      "lastReason": ""
+      "attempts": 1,
+      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
     },
     {
       "videoId": "HupkWAQbLSU",
@@ -50,16 +20,6 @@
       "addedAt": "2026-12-09T03:03:52.093Z",
       "attempts": 0,
       "lastReason": ""
-    },
-    {
-      "videoId": "66-gkU_gvq4",
-      "multiplier": 2,
-      "capped": false,
-      "sourceTag": "조사탭-롱폼-최근",
-      "query": "",
-      "addedAt": "2026-12-06T03:16:10.177Z",
-      "attempts": 0,
-      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
     },
     {
       "videoId": "wxY9QSvbmB4",
@@ -82,16 +42,6 @@
       "lastReason": ""
     },
     {
-      "videoId": "BVP1-adgb2w",
-      "multiplier": 2,
-      "capped": false,
-      "sourceTag": "조사탭-롱폼-최근",
-      "query": "",
-      "addedAt": "2026-12-06T03:16:10.177Z",
-      "attempts": 0,
-      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
-    },
-    {
       "videoId": "cBZ3ca2OGCY",
       "multiplier": 19,
       "capped": false,
@@ -110,16 +60,6 @@
       "addedAt": "2026-12-09T03:03:52.093Z",
       "attempts": 0,
       "lastReason": ""
-    },
-    {
-      "videoId": "GrfbopSRlfM",
-      "multiplier": 2,
-      "capped": false,
-      "sourceTag": "조사탭-롱폼-실적우수",
-      "query": "",
-      "addedAt": "2026-12-06T03:16:33.963Z",
-      "attempts": 0,
-      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
     }
   ]
 }

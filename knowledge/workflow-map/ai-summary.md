@@ -55,10 +55,11 @@
   - ⑤ 흐름 개선 메모함·적정선 점검·검수 3대 편향 금지 — 흐름 개선은 메모함에 먼저 적고(동결 기간 준수), 구현 전 과잉 구축 적정선을 점검하며, 완성 검수 시 증거 없는 억지 추가·수정·제거를 금지한다 [S_REVIEW] 👤 사람 판단: 아이디어 의도·적정선 판단과 완성 검수의 억지 제안 여부는 대화 판단이라 기계가 가릴 수 없다.
   - ⑥ 예상 시간 실측·사본 동시 수정·완료 보고 틀 — 예상 시간은 시작·끝을 재서 쌓고, 한 곳을 고치면 같은 내용 사본을 함께 고치며, 보고 맨 아래에 바꾼 파일·명령 출력·미확인 항목을 분리한다 [S_REVIEW] ✅ `scripts/commit-guard.mjs` · 👤 양쪽 스킬 사본 일치·링크는 코드가 막고, 시간 기록(time-start/time-end)과 완료 보고 틀은 AI·사람이 확인한다.
 
-## 최근 한 일 (PC별 · 48시간 · 191건)
+## 최근 한 일 (PC별 · 48시간 · 192건)
 
 > 어느 PC가 몇 시에 어느 단계에서 무엇을 했는지. 커밋(끝의 "PC: 이름")·조사탭 쌓기 기록·knowledge/activity/<PC>.jsonl에서 모은다. PC 기록 없음 = 이 기능(12/06) 전 커밋.
-- PC별: DESKTOP-GPI3LM1 38 · DESKTOP-UA9AKL2 153
+- PC별: DESKTOP-UA9AKL2 154 · DESKTOP-GPI3LM1 38
+- 12/09 13:17 DESKTOP-UA9AKL2 [Y1·B3·S-검수] 저장: fix(system): 12/09 시스템 버그 5종(묶음 A~D)·소비 지도·분석 대기 기아 일괄 수리 (1c7edf2c)
 - 12/09 12:12 DESKTOP-GPI3LM1 [Y1·S-검수] 저장: docs(workflow-map): 12/09 조사탭 6건 적재 및 시스템 버그 5종 구조 수리 논의 등록 (ee07a407)
 - 12/09 12:03 DESKTOP-GPI3LM1 [Y1] 조사탭 쌓기: 조사탭 파일 6개 · 새로 0 · 갱신 31 · 분석 대기 42
 - 12/09 11:06 DESKTOP-GPI3LM1 [Y1] 경쟁 분석(45~90분 랜덤): 1편 분석 · 남음 9편
@@ -78,8 +79,7 @@
 - 12/08 23:27 DESKTOP-UA9AKL2 저장: docs(workflow-map): record 7묶음 remix principle consensus on episode-ledger discussion (952e3be4)
 - 12/08 23:11 DESKTOP-UA9AKL2 [Y1·Y2·Y6] 저장: feat(ledger): preserve hub feedback summary, add 4-stage diagnosis draft, and tidy settled… (e4303fe5)
 - 12/08 22:58 DESKTOP-UA9AKL2 저장: PC 기록 자동 올림: 한 일: 경쟁 분석(45~90분 랜덤) (DESKTOP-UA9AKL2.jsonl) (93ea91ae)
-- 12/08 22:58 DESKTOP-UA9AKL2 [Y1] 경쟁 분석(45~90분 랜덤): 1편 분석 · 남음 8편
-- … 그 밖에 171건
+- … 그 밖에 172건
 
 ## PC별 준비 상태
 
@@ -90,7 +90,7 @@
 ## 지금 고칠 곳
 
 ### 🔴 고장 — AI가 고친다 (1)
-- S-검수 공통 규칙·저장·위키 건강 점검 [AI]: 매일 루프 자동 시험(단위·화면)(tests) 실패 — 단위 테스트 3개 실패 (✖ 지도에서 데이터 줄을 읽어 낸다 (2.1578ms) | ✖ 지도의 "쓰는 곳"은 실제로 있고, 그 데이터를 실제로 읽는다 (86.… → 고칠 곳 `scripts/daily-loop.mjs` · 오류 원문: `단위 테스트 3개 실패 (✖ 지도에서 데이터 줄을 읽어 낸다 (2.1578ms) | ✖ 지도의 "쓰는 곳"은 실제로 있고, 그 데이터를 실제로 읽는다 (86.6715ms) | ✖ 실제 데이터: 저장된 곡선 파일은 점 100개이고 칸 이름과 길이가 맞다(수집을 한 번도 안 했으면 건너뛴다) (100.1717ms) | ✖ failing tests: | ✖ 지도` · 지난 수리(수리 완료): 12/05 새벽 실행 때 다른 PC가 고친 최신 코드를 받지 않은 채 예전 코드로 실행됨 → daily-loop.mjs 맨 앞에 최신 코드 받기(codePull) 단계가 없었음 (같은 원인인지 먼저 확인) · 💬 열쇠 `todo-broken-34d4a9156c`
+- S-검수 공통 규칙·저장·위키 건강 점검 [AI]: 매일 루프 자동 시험(단위·화면)(tests) 실패 — 단위 테스트 3개 실패 (✖ 지도에서 데이터 줄을 읽어 낸다 (2.1578ms) | ✖ 지도의 "쓰는 곳"은 실제로 있고, 그 데이터를 실제로 읽는다 (86.… → 고칠 곳 `scripts/daily-loop.mjs` · 오류 원문: `단위 테스트 3개 실패 (✖ 지도에서 데이터 줄을 읽어 낸다 (2.1578ms) | ✖ 지도의 "쓰는 곳"은 실제로 있고, 그 데이터를 실제로 읽는다 (86.6715ms) | ✖ 실제 데이터: 저장된 곡선 파일은 점 100개이고 칸 이름과 길이가 맞다(수집을 한 번도 안 했으면 건너뛴다) (100.1717ms) | ✖ failing tests: | ✖ 지도` · 지난 수리(수리 중): 12/09 브리핑에서 두 PC 받기 막힘으로 가전 블로그 20:00 동일 글 2편 중복 예약 사고, 제미나이 시작 알림 97초 시간 초과 누락, 스튜디오 빈 잠금 30분 고착, 소비 지도 단위 테스트 2건 실패, 분석 대기 3일 기아 현상 발생 → safe-pull이 untracked 자동 데이터 파일을 누락하고 공용 깃 잠금이 없었으며, 무인 블로그가 받기 실패 강행·예약 글 미조회 상태였고, SessionStart 훅이 무거운 동기화를 동기 대기하며 studio-export가 빈 잠금 파일을 30분 유지함 (같은 원인인지 먼저 확인) · 💬 열쇠 `todo-broken-34d4a9156c`
 
 ### ⏸️ 대표님 확인 대기 — 대표님께 알린다 (0)
 - 없음
@@ -253,7 +253,7 @@
 - 내보내는 데이터: 최신 조회·유입·검색어(`data/youtube/analytics-latest.json`), 스튜디오 28일·90일 지표(`data/youtube/studio-metrics.json`), 공개 첫 7일 노출·클릭률(`data/youtube/studio-first7d.json`), A/B 테스트 실행 목록(`data/youtube/studio-ab-tests.json`), 영상별 전체 기간 시청률·구독(`data/youtube/video-lifetime.json`), 시청 유지 곡선(이탈 지점)(`data/youtube/retention`), 나라별 시청 비율(`data/youtube/audience-countries.json`), 형식별 기준선(`data/youtube/baselines.json`), 썸네일·제목 사례집(`data/youtube/packaging-cases.json`), 다음 기획 입력 요약 1장(`data/youtube/next-episode-input.md`), 매일 루프 실행 기록(`data/youtube/daily-loop.json`), 매일 루프 실행 기록 PC 공유본(담당 PC가 올림)(`data/youtube/daily-loop-shared.json`), 새 기둥 1 · 키워드·롱테일 실측(`data/keywords/pillar1-keywords.json`), 새 기둥 2 · 경쟁 허브 대장(`data/youtube/competitor-hub-v2/ledger.json`), 🙋 지식서랍(영상·이미지·웹·글 4종 수시 입력 · 원리 3줄·3060 번역·지정 시점 캡처, 그림은 public/reference/design-drawer)(`data/youtube/design-drawer.json`), 디자인 재료 서랍 요약 카탈로그(`data/youtube/design-drawer-catalog.md`)
 - 도구: 매일 자동 루프(`scripts/daily-loop.mjs`), 경쟁 영상 분석 대기 목록(가져오기는 줄만 쌓음)(`scripts/hub-pending.mjs`), 경쟁 영상 조금씩 분석(45~90분 랜덤 · 1회 1편 · 하루 최대 6편 · 막히면 쉼)(`scripts/hub-drip.mjs`), 성장 점검(npm run growth-check)(`scripts/growth-check.mjs`), 🙋 지식서랍 4종 입력·대기열(3편씩)·원리 분석·지정 시점 원본 캡처·자동 선별(npm run drawer -- batch/analyze/capture/select)(`scripts/design-drawer.mjs`), 🙋 조사탭 결과 가져오기(대표님 손작업, 아침 하루 1회 · npm run studio-import)(`scripts/import-studio-research.mjs`), 🤖 네이버 자동완성 포함 키워드 수집(브리핑 때 npm run pillar1)(`scripts/pillar1-keywords.mjs`), 네이버 월 검색량 실측(`scripts/blog/keyword-volume.mjs`), 다음 기획 입력 생성(`scripts/next-episode-input.mjs`), 스튜디오 28일·90일 지표 수집(`scripts/studio-export.mjs`), 공개 첫 7일 노출·클릭률 수집(`scripts/studio-first7d.mjs`), A/B 테스트 표시 수집(`scripts/studio-ab-tests.mjs`), 전체 기간 시청률·구독 수집(`scripts/video-lifetime.mjs`), 시청 유지 곡선 수집(`scripts/retention-curves.mjs`), 나라별 시청 비율 수집(`scripts/audience-countries.mjs`), 비교 시트 첫 7일 결과 채우기(`scripts/sheet-outcomes.mjs`), 형식별 기준선 계산(`scripts/baseline.mjs`), 사례집 자동 수집(`scripts/collect-packaging-cases.mjs`), 기둥 1 키워드·롱테일 입구(`scripts/pillar1-keywords.mjs`), 기둥 2 경쟁 허브(자막 없음 시 5분 이하 기존 .whisper 음성인식·댓글 15+ 제목·댓글 저장)(`scripts/pillar2-competitor-hub.mjs`), 2축 성과 되먹임·3중 방어(`scripts/outcome-feedback.mjs`), 구글 드라이브 2단 냉장 보관(`scripts/archive-cold-media.mjs`)
 - 정책·규칙: 데이터 소비 지도(`knowledge/data-consumption-map.md`), 유튜브 운영 지도(`knowledge/youtube-operations.md`), 아침 브리핑 지침(조사탭 6단계 릴레이·네이버 자동완성)(`knowledge/playbooks/briefing/00-autonomous-briefing.md`), 디자인 재료 서랍 운영 정책(`knowledge/playbooks/design-drawer-policy.md`)
-- 최근 한 일(48시간 79건): 12/09 12:12 DESKTOP-GPI3LM1 저장: docs(workflow-map): 12/09 조사탭 6건 적재 및 시스템 버그 5종 구조 수리 논의 등록 / 12/09 12:03 DESKTOP-GPI3LM1 조사탭 쌓기: 조사탭 파일 6개 · 새로 0 · 갱신 31 · 분석 대기 42
+- 최근 한 일(48시간 80건): 12/09 13:17 DESKTOP-UA9AKL2 저장: fix(system): 12/09 시스템 버그 5종(묶음 A~D)·소비 지도·분석 대기 기아 일괄 수리 / 12/09 12:12 DESKTOP-GPI3LM1 저장: docs(workflow-map): 12/09 조사탭 6건 적재 및 시스템 버그 5종 구조 수리 논의 등록
 - 지난 수리(수리 완료): 12/04 새벽 경쟁 영상 수집(pillar2Hub)이 임시 폴더 잠김으로 단계 전체 실패 → Windows에서 자막 임시 폴더를 지울 때 파일이 잠겨 있으면 예외를 던져 다음 영상까지 멈췄음 (같은 원인인지 먼저 확인)
 - 점검 항목: 두 갈래 수집(새벽 자동 루프 + 아침 조사탭 6단계 릴레이 + 네이버 자동완성) / 기둥 1·2 신선도 유지 및 2축 성과 되먹임(outcome-feedback) / 지식서랍(📚 대시보드 탭·npm run drawer) 4종 입력·원리 분석·강의·노하우 2층 전체 인사이트(채택 시 자동 투입)·지정 구간 정확 캡처·임시 영상 자동 삭제·공용 상대 경로 안전선·사용 카드 자동 삭제 잠금·이미지/프레임/원본링크 미리보기·카드 선택(최대 3건) 우선 분석 요청
 - 반영된 결정 — 논의 «두 PC 동기화 막힘·블로그 중복 예약·시작 알림 시간 초과 등 시스템 버그 5종 구조 수리» (2026-12-09, id 2026-12-09-plan-system-sync-and-hooks-bugs):
@@ -721,7 +721,8 @@
 - 도구: 무인 발행 실행기(`scripts/blog/tech-run.mjs`), 블로거 발행(Blogger API)(`scripts/blog/publish-post.mjs`), 이미지 업로드(`scripts/blog/blogger-image-upload.mjs`), 발행 글 설정(`scripts/blog/blogger-post-settings.mjs`)
 - 정책·규칙: 블로그 운영 지침(`knowledge/playbooks/blog-operations.md`)
 - 지키는 안전선: ② 구글·애드센스 계정 보호 ✅ · ⑱ 대가 문구·광고 표시·쿠팡 이미지 금지 ✅ · ㉑ 애드센스 보호 👤 (맨 위 "지키는 것" 참고)
-- 최근 한 일(48시간 2건): 12/09 02:02 DESKTOP-UA9AKL2 저장: chore(blog): 무인 실행 기록 2026-12-09 published (DESKTOP-UA9AKL2) / 12/07 22:01 DESKTOP-UA9AKL2 저장: feat(design-drawer): 지식서랍 묶음 4(4-1~4-3) 4기준 자동 선별·사전 차단·5초 확인
+- 최근 한 일(48시간 3건): 12/09 13:17 DESKTOP-UA9AKL2 저장: fix(system): 12/09 시스템 버그 5종(묶음 A~D)·소비 지도·분석 대기 기아 일괄 수리 / 12/09 02:02 DESKTOP-UA9AKL2 저장: chore(blog): 무인 실행 기록 2026-12-09 published (DESKTOP-UA9AKL2)
+- 지난 수리(연결): S_REVIEW 단계 수리와 연결 (12/09 브리핑에서 두 PC 받기 막힘으로 가전 블로그 20:00 동일 글 2편 중복 예약 사고, 제미나이 시작 알림 97초 시간 초과 누락, 스튜디오 빈 잠금 30분 고착, 소비 지도 단위 테스트 2건 실패, 분석 대기 3일 기아 현상 발생)
 - 점검 항목: 3편 버퍼 예약 발행 유지 / 멈춤 상태 시 즉시 중단(npm run blog-resume 승인 도장 전 재개 금지)
 - 반영된 결정 — 논의 «두 PC 동기화 막힘·블로그 중복 예약·시작 알림 시간 초과 등 시스템 버그 5종 구조 수리» (2026-12-09, id 2026-12-09-plan-system-sync-and-hooks-bugs):
   - [🟢 가동] 묶음 A · 가전 블로그 받기 실패 차단 + 예약 글 중복 검사 — 가전 블로그 중복 예약 1편(4010567521948983401) 즉시 삭제 실확인, 무인 실행 받기 실패 시 pull-failed 차단, 올리기 직전 listScheduledPosts 중복(날짜·제목·슬러그) 차단 반영 · 반영 위치: ✅ scripts/blog/tech-run.mjs, scripts/blog/tech-run.mjs, scripts/blog/tech-run.mjs · 검사 코드 ✅ scripts/tests/blog-tech-run.test.mjs, scripts/tests/blog-tech-run.test.mjs · 단계 본문 그대로: B3 무인 블로그 내부 안전장치 보강으로 단계 안내 본문 문구는 변경하지 않음 · 🧪 실전 확인 대기(test-20261209-1)
@@ -956,8 +957,8 @@
 - 스킬: 위키 정리(wiki-maintenance)(`.agents/skills/wiki-maintenance/SKILL.md`)
 - 정책·규칙: 공통 운영 지도 (190줄 상한)(`AGENTS.md`), 지식 전체 목차(`knowledge/index.md`)
 - 지키는 안전선: ④ 성과 숫자 진실성 ✅ · ⑤ 공개 뒤 예측 고정 ✅ · ⑧ 비밀·참고자료·큰 파일·위험 명령 차단 ✅ (맨 위 "지키는 것" 참고)
-- 최근 한 일(48시간 39건): 12/09 12:12 DESKTOP-GPI3LM1 저장: docs(workflow-map): 12/09 조사탭 6건 적재 및 시스템 버그 5종 구조 수리 논의 등록 / 12/08 22:38 DESKTOP-UA9AKL2 저장: feat(blog): add Naver API Hub seasonal trends and 2-layer top-post ad filter
-- 지난 수리(수리 완료): 12/05 새벽 실행 때 다른 PC가 고친 최신 코드를 받지 않은 채 예전 코드로 실행됨 → daily-loop.mjs 맨 앞에 최신 코드 받기(codePull) 단계가 없었음 (같은 원인인지 먼저 확인)
+- 최근 한 일(48시간 40건): 12/09 13:17 DESKTOP-UA9AKL2 저장: fix(system): 12/09 시스템 버그 5종(묶음 A~D)·소비 지도·분석 대기 기아 일괄 수리 / 12/09 12:12 DESKTOP-GPI3LM1 저장: docs(workflow-map): 12/09 조사탭 6건 적재 및 시스템 버그 5종 구조 수리 논의 등록
+- 지난 수리(수리 중): 12/09 브리핑에서 두 PC 받기 막힘으로 가전 블로그 20:00 동일 글 2편 중복 예약 사고, 제미나이 시작 알림 97초 시간 초과 누락, 스튜디오 빈 잠금 30분 고착, 소비 지도 단위 테스트 2건 실패, 분석 대기 3일 기아 현상 발생 → safe-pull이 untracked 자동 데이터 파일을 누락하고 공용 깃 잠금이 없었으며, 무인 블로그가 받기 실패 강행·예약 글 미조회 상태였고, SessionStart 훅이 무거운 동기화를 동기 대기하며 studio-export가 빈 잠금 파일을 30분 유지함 (같은 원인인지 먼저 확인)
 - 점검 항목: 공통 규칙 문서 190줄·22KB·실수 정원 10개 상한(AGENTS.md) / 스킬 260줄 이하·두 AI 사본 일치(.agents/.claude) / 지식 문서 깨진 링크·목차에서 빠진 핵심 문서 0건(knowledge) / 저장 안전선(비밀·참고자료·10MB+·미디어·위험 git 명령·가짜 성과 숫자·과장 완료 표현 차단) / 결정 반영(wiredIn)·결정적 검사(check)·단계 본문(stageBody)·원본↔대장 동기화 잠금(charter.json) / 옛 도구 30개 재발 차단 및 지도 최신 생성(npm run workflow-map)·수리 근거 기록(repairs.json) / 버그 수정 3종 기록(수리 근거 repairs.json + 메모함 버그 work-memos.json + 관련 진행 중 논의 코멘트 discussions.json) 및 화면 변경 시 서버 재시작·브라우저 직접 확인 / 클로드·제미나이 4대 감시 훅·시작 브리핑 7기능 동일성 및 제미나이 커밋 1회 검수 알림(ai-parity.test.mjs) / 메모·아이디어 마감↔논의 과정·지도 5대 판 유기적 자동 연동 및 저장 전 일치 잠금(work-memo.mjs · commit-guard.mjs) / 실전 확인 3갈래(real·pending·unit-is-real) 강제 및 서버·훅·루프·실행기 단위시험 단독 완료 차단(checkDecisionVerify) / 새 논의 초기 대화 맥락 코멘트 누락 차단(commit-guard.mjs) / 14일 주기 위키 정리 도래 확인 / 큰 구조 변경 전 논의 과정(discussions.json) 먼저 올리고 합의 후 반영 / 반영됨(applied) 논의의 전체 지도 자동 전파 누락 여부 점검
 - 반영된 결정 — 논의 «두 PC 동기화 막힘·블로그 중복 예약·시작 알림 시간 초과 등 시스템 버그 5종 구조 수리» (2026-12-09, id 2026-12-09-plan-system-sync-and-hooks-bugs):
   - [🟢 가동] 묶음 B · 최신 받기 새 자동 파일 처리 + 깃 동시 실행 잠금 — safe-pull에 untracked 자동 데이터 파일 충돌 백업·제거 추가 및 공용 깃 실행 잠금(scripts/git-lock.mjs)을 safe-pull·owner-write-push에 적용 · 반영 위치: ✅ scripts/git-lock.mjs, scripts/safe-pull.mjs, scripts/owner-write-push.mjs · 검사 코드 ✅ scripts/tests/safe-pull.test.mjs, scripts/tests/safe-pull.test.mjs · 단계 본문 그대로: S-검수·Y1 내부 받기·잠금 수리로 단계 안내 본문 문구는 변경하지 않음 · 🧪 실전 확인 대기(test-20261209-1)

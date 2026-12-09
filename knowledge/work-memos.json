@@ -2645,11 +2645,13 @@
         45
       ],
       "startedAt": "2026-12-09T13:09:52+09:00",
-      "endedAt": null,
-      "actualMin": null,
+      "endedAt": "2026-12-09T13:19:07+09:00",
+      "actualMin": 9,
       "memoId": "",
       "pc": "DESKTOP-UA9AKL2",
-      "ai": "Claude Opus 5.5"
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
     }
   ],
   "ideaComments": {

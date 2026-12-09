@@ -356,6 +356,49 @@
         ]
       },
       "discussionNoneReason": "연결 지도 화면 새로고침 뒤로가기 복원 단건 버그 수리(2026-12-08-chat-drawer-back-reload-fix)로 진행 중인 별도 구조 논의 없음"
+    },
+    {
+      "id": "rep-20261209-system-5bugs",
+      "stage": "S_REVIEW",
+      "relatedStages": [
+        "Y1",
+        "B3"
+      ],
+      "memoId": "test-20261209-1",
+      "discussionRef": {
+        "id": "2026-12-09-plan-system-sync-and-hooks-bugs",
+        "key": "_전체"
+      },
+      "symptom": "12/09 브리핑에서 두 PC 받기 막힘으로 가전 블로그 20:00 동일 글 2편 중복 예약 사고, 제미나이 시작 알림 97초 시간 초과 누락, 스튜디오 빈 잠금 30분 고착, 소비 지도 단위 테스트 2건 실패, 분석 대기 3일 기아 현상 발생",
+      "cause": "safe-pull이 untracked 자동 데이터 파일을 누락하고 공용 깃 잠금이 없었으며, 무인 블로그가 받기 실패 강행·예약 글 미조회 상태였고, SessionStart 훅이 무거운 동기화를 동기 대기하며 studio-export가 빈 잠금 파일을 30분 유지함",
+      "fix": {
+        "commits": [
+          "1c7edf2c"
+        ],
+        "files": [
+          "scripts/blog/tech-run.mjs",
+          "scripts/git-lock.mjs",
+          "scripts/safe-pull.mjs",
+          "scripts/owner-write-push.mjs",
+          "scripts/studio-export.mjs",
+          "scripts/session-briefing-core.mjs",
+          "scripts/session-briefing-hook.mjs",
+          "scripts/hub-pending.mjs",
+          "scripts/hub-drip.mjs",
+          "knowledge/data-consumption-map.md",
+          "package.json"
+        ]
+      },
+      "verify": {
+        "type": "test",
+        "files": [
+          "scripts/tests/blog-tech-run.test.mjs",
+          "scripts/tests/safe-pull.test.mjs",
+          "scripts/tests/studio-export.test.mjs",
+          "scripts/tests/hub-pending.test.mjs",
+          "scripts/tests/data-consumption-map.test.mjs"
+        ]
+      }
     }
   ]
 }

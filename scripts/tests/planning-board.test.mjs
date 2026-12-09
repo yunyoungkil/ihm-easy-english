@@ -326,10 +326,35 @@ test('5) 대표님 우선순위·메모가 다음 기획 입력(renderSlimPlanni
   }
 });
 
-test('6) 실제 저장소 스모크: EP36/37 공개·EP34/35/38/39/40 예약·구 기획 분리·루프 신호 집계 정상', () => {
-  const b = buildPlanningBoard(root);
+test('6) 실제 저장소 스모크: EP30·31·36·37 공개·EP34·35·38·39·40 예약·형식 일치 피치·영어 블로그 기한 경과 발행·구 기획 분리 정상', () => {
+  const b = buildPlanningBoard(root, {now: new Date('2026-12-10T00:30:00+09:00')});
   assert.ok(b.totalActive >= 30);
   assert.ok(b.legacyCount >= 80);
+
+  // 1) SbQVBQoRciA가 승인 대기 오경보로 뜨지 않고 EP30과 1줄로 병합돼야 한다
+  assert.equal(b.items.find((x) => x.key === 'yt:SbQVBQoRciA'), undefined, 'SbQVBQoRciA가 EP30과 중복 줄로 뜨면 안 된다');
+  const ep30 = b.items.find((x) => x.key === 'yt:ep30-shorts-chocolate');
+  assert.equal(ep30?.state, 'published');
+  assert.equal(ep30?.subStage, '7일 정산 완료');
+  assert.equal(ep30?.links?.sheetUrl, '/transform-sheets/SbQVBQoRciA');
+  assert.equal(b.countsByState.approval, 0, '이미 공개된 시트가 승인 대기로 잡히면 안 된다');
+
+  // 2) EP36 롱폼 피치가 EP32 쇼츠에 잘못 붙지 않고 EP36에 붙어야 한다
+  const ep32 = b.items.find((x) => x.key === 'yt:ep32-shorts-word-merge');
+  const ep36 = b.items.find((x) => x.key === 'yt:ep36-everyday-words-unheard');
+  assert.equal(ep32?.ingredients?.pitchReason, null, '쇼츠 EP32에 롱폼 피치가 잘못 붙으면 안 된다');
+  assert.match(String(ep36?.ingredients?.pitchReason || ''), /EP30 초콜릿/, 'EP36 롱폼에 자기 피치가 붙어야 한다');
+
+  // 3) EP31 사후 마무리 완료 판정
+  const ep31 = b.items.find((x) => x.key === 'yt:ep31-shorts-stress-shift');
+  assert.equal(ep31?.subStage, '공개·마무리 완료');
+
+  // 4) 예약 시각이 지난 영어 블로그 3편은 발행 완료로 자동 판정
+  for (const tid of ['ep18-silent-consonants', 'ep21-flap-t', 'ep22-ed-ending']) {
+    const eb = b.items.find((x) => x.key === `eng:${tid}`);
+    assert.equal(eb?.state, 'published', `기한 지난 영어 블로그 ${tid}는 published여야 한다`);
+  }
+
   for (const slug of ['ep36-everyday-words-unheard', 'ep37-listen-frozen-questions']) {
     const it = b.items.find((x) => x.key === `yt:${slug}`);
     assert.equal(it?.state, 'published', `${slug}는 공개 완료여야 한다`);

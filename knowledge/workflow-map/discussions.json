@@ -141,22 +141,24 @@
     },
     "mindmapMd": "# 대시보드 '기획 리스트' 탭 신설 (루프 통합 · 3층 점진적 공개)\n## ① 실제 증거 역순 집계 · 파생 매칭 & 메모 동기화 (1순위 · 예상 20~30분)\n- 실제 증거 역순 5상태 자동 판정 (시트 '승인됨' 고착 오류 차단)\n- 롱폼↔짝 쇼츠·영어 블로그·커뮤니티 퀴즈 3종 파생 자동 매칭\n- 유튜브 7일 실측·4축 병목·3쌍 A/B·지식서랍 연결 · 구 기획 90편 분리 + '가설' 표기\n- 블로그 구글 색인·28일 실측·네이버 계절 상승·상위 글 빈틈·무인 멈춤 상태 연동\n- 대표님 우선순위·한 줄 메모 별도 저장 + 다른 PC 자동 올리기 (쿠팡 수치 미저장)\n## ② 전체 관제 옆 탭 · 상단 루프 신호 4칸 & 3층 상세 (2순위 · 예상 25~35분)\n- 상단 '지금 루프 신호' 4칸 (결정·막힘 / 7일·A·B 임박 / 파생·색인 경고 / 재료·서랍 현황)\n- 1층 한 줄 5덩어리: 상태·빨간 막힘 / 제목·핵심 1줄 / 파생 3칩 / 성적·색인 1칸 / 대표님 표시\n- 2층 오른쪽 슬라이드 상세: 3대 관문·사후 7단계·시험 변수·서랍·A/B·4축 병목·블로그 초안·빈틈\n- 3층 원본 바로 열기 (비교 시트·패키지·공개 글) · 무거운 편집기/수동 드래그 배제\n## ③ 다음 기획 직결 & 연결 지도 반영 (3순위 · 예상 10~15분)\n- 대표님 최우선·메모 기획을 다음 기획 준비 자료 맨 위에 자동 연결\n- 연결 지도 유튜브·블로그·커뮤니티 단계에 새 탭 경로 반영 및 갱신\n## ④ 자동 시험 · 안전선 & 크롬 실화면 검증 (4순위 · 예상 15~25분)\n- 역순 판정·파생 매칭·구 기획 분리·임의 숫자 0건·쿠팡 보안·자동 올리기 단위 시험\n- 화면 구문 검사 → 서버 재시작 → 크롬 3층 상세·필터·메모 저장 실화면 확인",
     "appliedAt": "2026-12-10",
-    "appliedItems": [
-      {
-        "itemId": "plan-tab-1-data",
-        "label": "① 실제 증거 역순 5상태 판정 · 롱폼 파생 3종 매칭 · 7일/A·B/색인/계절·빈틈 집계 & 메모 자동 동기화",
-        "stages": ["Y2", "Y5", "Y6", "B1", "B4", "E1", "E3", "C1"],
+    "appliedItems": {
+      "plan-tab-1-data": {
+        "state": "active",
+        "note": "유튜브·블로그 통합 기획 집계(실제 증거 역순 판정·롱폼 파생 3종·쿠팡 로컬 전용) 및 대표님 메모 자동 동기화 완료",
         "wiredIn": [
-          {"file": "scripts/planning-board.mjs", "has": "export function resolveYoutubeStage("},
-          {"file": "scripts/planning-board.mjs", "has": "export function buildPlanningBoard("},
-          {"file": "scripts/owner-write-push.mjs", "has": "'data/planning-notes.json'"}
+          {"path": "scripts/planning-board.mjs", "has": "export function resolveYoutubeStage("},
+          {"path": "scripts/planning-board.mjs", "has": "export function buildPlanningBoard("},
+          {"path": "scripts/owner-write-push.mjs", "has": "'data/planning-notes.json'"}
         ],
         "check": {
           "deterministic": true,
-          "by": "scripts/tests/planning-board.test.mjs (1~4·6번 시험)"
+          "by": [
+            {"path": "scripts/tests/planning-board.test.mjs", "has": "실제 증거 역순 판정"}
+          ]
         },
         "verify": {
-          "evidence": "2026-12-10 API 실측(/api/planning-board 200: totalActive 50 · legacy 90 · EP36/37 published · EP34/35/38/39/40 scheduled) 및 단위 시험 6/6 통과"
+          "kind": "real",
+          "evidence": "2026-12-10 API 실측(/api/planning-board 200: EP30·31·32·33·36·37 공개·EP34·35·38·39·40 예약·영어 블로그 기한 경과 편 발행 완료) 및 단위 시험 통과"
         },
         "stageBody": [
           {"stage": "Y2", "has": "통합 기획 리스트(대시보드 전체 관제 옆 · 실제 증거 역순 판정 · 파생 매칭 · 대표님 메모)"},
@@ -166,64 +168,72 @@
           {"stage": "C1", "has": "기획 리스트 롱폼 파생 체인(짝 쇼츠·영어 블로그·퀴즈) 누락 확인"}
         ]
       },
-      {
-        "itemId": "plan-tab-2-ui",
-        "label": "② 전체 관제 옆 '기획 리스트' 탭 · 상단 루프 신호 4칸 · 1층 5덩어리 & 오른쪽 슬라이드 3층 상세",
-        "stages": ["Y3", "B2", "E2"],
+      "plan-tab-2-ui": {
+        "state": "active",
+        "note": "대시보드 전체 관제 옆 '기획 리스트' 탭 · 상단 루프 신호 4칸 · 1층 5덩어리 · 오른쪽 슬라이드 3층 상세 완료",
         "wiredIn": [
-          {"file": "scripts/youtube-analytics-server.mjs", "has": "data-tab=\"tab-planning\""},
-          {"file": "scripts/youtube-analytics-server.mjs", "has": "function renderPlanningTab()"},
-          {"file": "scripts/youtube-analytics-server.mjs", "has": "function renderPlanningDetailDrawer(item)"}
+          {"path": "scripts/youtube-analytics-server.mjs", "has": "data-tab=\"tab-planning\""},
+          {"path": "scripts/youtube-analytics-server.mjs", "has": "function renderPlanningTab()"},
+          {"path": "scripts/youtube-analytics-server.mjs", "has": "function renderPlanningDetailDrawer(item)"}
         ],
         "check": {
           "deterministic": true,
-          "by": "scripts/test-client-syntax.mjs (renderPlanningTab) · scripts/tests/intent-spec.test.mjs"
+          "by": [
+            {"path": "scripts/test-client-syntax.mjs", "has": "renderPlanningTab"},
+            {"path": "scripts/tests/intent-spec.test.mjs", "has": "'tab-planning'"}
+          ]
         },
         "verify": {
+          "kind": "real",
           "evidence": "2026-12-10 크롬 브라우저 http://localhost:3001 실화면 확인(좌측 레일·상단 탭 전체 관제 옆 2번째 자리, 상단 루프 신호 4칸 클릭 필터, 오른쪽 슬라이드 상세 창 유튜브/가전 블로그, 메모 저장·새로고침 유지, 콘솔 오류 0건)"
         },
         "stageBody": [
           {"stage": "Y3", "has": "기획 리스트 탭(3층 상세·차단 배지)에서 비교 시트 즉시 열기"}
         ]
       },
-      {
-        "itemId": "plan-tab-3-loop",
-        "label": "③ 대표님 우선순위·메모 다음 기획 자동 연결 · 구 기획 분리/가설 표기 & 연결 지도 반영",
-        "stages": ["Y2"],
+      "plan-tab-3-loop": {
+        "state": "active",
+        "note": "대표님 우선순위·한 줄 메모 다음 기획 입력 맨 위 자동 연결 및 연결 지도 반영 완료",
         "wiredIn": [
-          {"file": "scripts/next-episode-input.mjs", "has": "summarizePlanningNotesForNextInput"},
-          {"file": "scripts/next-episode-input.mjs", "has": "대표님 기획 리스트 우선순위·메모"},
-          {"file": "scripts/workflow-map.mjs", "has": "scripts/planning-board.mjs"}
+          {"path": "scripts/next-episode-input.mjs", "has": "summarizePlanningNotesForNextInput"},
+          {"path": "scripts/next-episode-input.mjs", "has": "대표님 기획 리스트 우선순위·메모"},
+          {"path": "scripts/workflow-map.mjs", "has": "scripts/planning-board.mjs"}
         ],
         "check": {
           "deterministic": true,
-          "by": "scripts/tests/planning-board.test.mjs (5번 시험)"
+          "by": [
+            {"path": "scripts/tests/planning-board.test.mjs", "has": "renderSlimPlanningSummary"}
+          ]
         },
         "verify": {
-          "evidence": "2026-12-10 node scripts/next-episode-input.mjs 실측(339줄 생성) 및 5번 단위 시험(🔥 최우선·메모 상단 노출) 통과"
+          "kind": "real",
+          "evidence": "2026-12-10 node scripts/next-episode-input.mjs 실측(339줄 생성) 및 5번 단위 시험(최우선·메모 상단 노출) 통과"
         },
         "stageBody": [
           {"stage": "Y2", "has": "기획 리스트 대표님 우선순위·한 줄 메모"}
         ]
       },
-      {
-        "itemId": "plan-tab-4-verify",
-        "label": "④ 역순 판정·파생·안전선 단위 시험 · 화면 구문 검사 · 크롬 실화면 확인",
-        "stages": ["S_REVIEW"],
+      "plan-tab-4-verify": {
+        "state": "active",
+        "note": "단위 시험·화면 구문 검사·크롬 실화면 검증·검수 5건 수리 완료",
         "wiredIn": [
-          {"file": "scripts/tests/planning-board.test.mjs", "has": "실제 증거 역순 판정"},
-          {"file": "scripts/test-client-syntax.mjs", "has": "renderPlanningTab"}
+          {"path": "scripts/tests/planning-board.test.mjs", "has": "실제 증거 역순 판정"},
+          {"path": "package.json", "has": "scripts/tests/planning-board.test.mjs"}
         ],
         "check": {
           "deterministic": true,
-          "by": "npm test · node scripts/test-client-syntax.mjs"
+          "by": [
+            {"path": "scripts/tests/planning-board.test.mjs", "has": "실제 저장소 스모크"},
+            {"path": "scripts/test-client-syntax.mjs", "has": "renderPlanningTab"}
+          ]
         },
         "verify": {
+          "kind": "real",
           "evidence": "2026-12-10 test-20261209-4 크롬 실화면 확인 마감 + test-client-syntax ALL CLIENT TABS AND FUNCTIONS VERIFIED + 전체 npm test 통과"
         },
         "stageBodyNone": "S_REVIEW 공통 검수 단계 본문은 고정 안전선 유지로 별도 변경 없음"
       }
-    ]
+    }
   },
   {
     "id": "2026-12-09-plan-visual-motion-reference-loop",

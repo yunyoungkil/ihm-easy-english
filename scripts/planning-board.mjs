@@ -221,7 +221,8 @@ export function resolveYoutubeStage({
   }
   const catPrivacy = String(catalogItem?.privacyStatus || catalogItem?.status?.privacyStatus || '').toLowerCase();
   const pkgSt = String(pkgStatus?.status || '').toLowerCase();
-  if (ledgerRow || pkgSt === 'published' || catPrivacy === 'public') {
+  const sheetSt = String(sheet?.status || '').toLowerCase();
+  if (ledgerRow || pkgSt === 'published' || catPrivacy === 'public' || sheetSt === 'published') {
     return {state: 'published', subStage: afterPublishComplete ? '공개·마무리 완료' : '공개됨(마무리 확인)'};
   }
   if (pkgSt === 'scheduled' || Boolean(pkgStatus?.scheduledFor || pkgStatus?.scheduledPublishAt) || catPrivacy === 'private') {
@@ -271,7 +272,13 @@ function loadUploadPackageStatuses(projectDir) {
 
 const PITCH_GENERIC_TOKENS = new Set(['영어', '단어', '발음', '원어민', '왕초보', '3060', '읽기', '듣기', '표현', '문장', '가지', '이유', '쇼츠', '롱폼']);
 
+function sheetFormatOf(sheet) {
+  const slug = String(sheet?.episodeId || sheet?.sourceVideoId || '');
+  return String(sheet?.format || '').toUpperCase() === 'SHORTS' || /shorts/i.test(slug) ? 'SHORTS' : 'LONGFORM';
+}
+
 function matchPitchToSheet(pitch, sheets) {
+  const pFormat = String(pitch?.format || '').toUpperCase() === 'SHORTS' ? 'SHORTS' : 'LONGFORM';
   const pTopic = normText(pitch?.topic || '');
   const pId = normText(pitch?.id || '');
   if (!pTopic && !pId) return null;
@@ -279,10 +286,11 @@ function matchPitchToSheet(pitch, sheets) {
   let best = null;
   let bestScore = 0;
   for (const s of sheets) {
+    if (sheetFormatOf(s) !== pFormat) continue;
     const sSlug = normText(s.episodeId || '');
     const sTopic = normText(`${s.topic || ''} ${s.aiRecommendation?.title || ''}`);
     const pSlugCore = pId.replace(/^pitch \d+ \d+ \d+ (longform|shorts) /, '').trim();
-    const sSlugCore = sSlug.replace(/^ep\d+\s+/, '').trim();
+    const sSlugCore = sSlug.replace(/^ep\d+\s+(?:shorts|longform|long)\s+/, '').replace(/^ep\d+\s+/, '').trim();
     if (pSlugCore && sSlugCore && (pSlugCore.includes(sSlugCore) || sSlugCore.includes(pSlugCore))) {
       return s;
     }
@@ -307,13 +315,14 @@ function buildAfterPublishFlags({epNum, isShorts, pkgStatus, afterPublishDone}) 
   const aiMarked = Boolean(pkgStatus?.containsSyntheticMedia === true);
   const playlistLinked = Boolean(pkgStatus?.playlistId || pkgStatus?.playlist);
   const subtitlesPublished = Boolean(pkgStatus?.subtitlesPublished === true);
+  const hasExplicitPkgFlags = pkgStatus != null && (pkgStatus.containsSyntheticMedia !== undefined || pkgStatus.playlistId !== undefined || pkgStatus.playlist !== undefined);
   return {
     posted,
     pinned,
     aiMarked,
     playlistLinked,
     subtitlesPublished,
-    complete: Boolean(posted && pinned && aiMarked && playlistLinked),
+    complete: hasExplicitPkgFlags ? Boolean(posted && pinned && aiMarked && playlistLinked) : Boolean(posted && pinned),
   };
 }
 
@@ -459,24 +468,41 @@ export function buildPlanningBoard(projectDir, {now = new Date(), includeCoupang
     };
   };
 
+  // Pre-match each adopted pitch to its single best-matching sheet (same format, global best score)
+  const pitchBySheetObj = new Map();
+  for (const pitch of pitches) {
+    if (String(pitch?.decision || '').toLowerCase() !== 'adopted') continue;
+    const bestSheet = matchPitchToSheet(pitch, allSheets);
+    if (bestSheet && !pitchBySheetObj.has(bestSheet)) {
+      pitchBySheetObj.set(bestSheet, pitch);
+      matchedPitchIds.add(pitch.id);
+    }
+  }
+
   // 1) Transform Sheets (new workflow YouTube items)
   for (const sheet of allSheets) {
-    const slug = String(sheet.episodeId || sheet.sourceVideoId || '').trim();
-    if (!slug) continue;
+    const sheetRouteId = String(sheet.episodeId || sheet.sourceVideoId || '').trim();
+    if (!sheetRouteId) continue;
+
+    const sheetPubVid = sheet.publishedVideoId || sheet.videoId || null;
+    const pkgBySheet = pkgIndex.bySlug.get(sheetRouteId) || (sheetPubVid ? pkgIndex.byVideoId.get(sheetPubVid) : null) || null;
+    const ledgerRow = ledgerByFolder.get(sheetRouteId)
+      || (sheetPubVid ? ledgerByVideoId.get(sheetPubVid) : null)
+      || (pkgBySheet?.videoId ? ledgerByVideoId.get(pkgBySheet.videoId) : null)
+      || null;
+    const slug = (ledgerRow?.folder && ledgerRow.folder !== '기록 없음') ? ledgerRow.folder : sheetRouteId;
+    coveredSlugs.add(sheetRouteId);
     coveredSlugs.add(slug);
 
-    const fmt = String(sheet.format || '').toUpperCase() === 'SHORTS' || /shorts/i.test(slug) ? 'SHORTS' : 'LONGFORM';
+    const fmt = sheetFormatOf(sheet);
     const isShorts = fmt === 'SHORTS';
-    const pkgStatus = pkgIndex.bySlug.get(slug) || null;
-    const ledgerRow = ledgerByFolder.get(slug) || (pkgStatus?.videoId ? ledgerByVideoId.get(pkgStatus.videoId) : null) || null;
-    const videoId = ledgerRow?.videoId || pkgStatus?.videoId || null;
+    const pkgStatus = pkgBySheet || pkgIndex.bySlug.get(slug) || null;
+    const videoId = ledgerRow?.videoId || pkgStatus?.videoId || sheetPubVid || null;
     if (videoId) coveredVideoIds.add(videoId);
     const catalogItem = videoId ? catalogByVideoId.get(videoId) : null;
     const epNum = extractEpNumber(slug) ?? extractEpNumber(ledgerRow?.episode || '');
 
-    // Match adopted pitch if any
-    const adoptedPitch = pitches.find((p) => p.decision === 'adopted' && !matchedPitchIds.has(p.id) && matchPitchToSheet(p, [sheet]));
-    if (adoptedPitch) matchedPitchIds.add(adoptedPitch.id);
+    const adoptedPitch = pitchBySheetObj.get(sheet) || null;
 
     const hasRenderApproval = existsSync(join(projectDir, 'videos', slug, RENDER_APPROVAL_FILE));
     const afterPublish = buildAfterPublishFlags({epNum, isShorts, pkgStatus, afterPublishDone});
@@ -552,7 +578,7 @@ export function buildPlanningBoard(projectDir, {now = new Date(), includeCoupang
         visualBeats: Array.isArray(adoptedPitch?.visualBeats) ? adoptedPitch.visualBeats : [],
       },
       links: {
-        sheetUrl: `/transform-sheets/${encodeURIComponent(slug)}`,
+        sheetUrl: `/transform-sheets/${encodeURIComponent(sheetRouteId)}`,
         youtubeUrl: videoId ? `https://youtu.be/${encodeURIComponent(videoId)}` : null,
         blogUrl: null,
       },
@@ -687,8 +713,9 @@ export function buildPlanningBoard(projectDir, {now = new Date(), includeCoupang
     const commFirst = commList[0] || null;
 
     const engStatusRaw = String(engMatch?.status || '').toLowerCase();
+    const engSchedPast = Boolean(engMatch?.scheduledAt && !Number.isNaN(Date.parse(engMatch.scheduledAt)) && Date.parse(engMatch.scheduledAt) <= nowDate.getTime());
     const engStatus = !engMatch ? 'none'
-      : engStatusRaw === 'live' || engStatusRaw === 'published' ? 'published'
+      : engStatusRaw === 'live' || engStatusRaw === 'published' || (engStatusRaw === 'scheduled' && engSchedPast) ? 'published'
         : engStatusRaw === 'scheduled' ? 'scheduled'
           : engStatusRaw === 'candidate' ? 'candidate' : 'draft';
     const engScPage = engMatch ? (engScByTopic.get(engMatch.topicId) || engScByUrl.get(engMatch.url) || null) : null;
@@ -835,9 +862,10 @@ export function buildPlanningBoard(projectDir, {now = new Date(), includeCoupang
     const d = engDraftsByTopic.get(topicId) || null;
     const sc = engScByTopic.get(topicId) || (ep?.url ? engScByUrl.get(ep.url) : null) || null;
     const stRaw = String(ep?.status || '').toLowerCase();
+    const schedPast = Boolean(ep?.scheduledAt && !Number.isNaN(Date.parse(ep.scheduledAt)) && Date.parse(ep.scheduledAt) <= nowDate.getTime());
     let state = 'in_progress';
     let subStage = '글감 후보';
-    if (stRaw === 'live' || stRaw === 'published') {
+    if (stRaw === 'live' || stRaw === 'published' || (stRaw === 'scheduled' && schedPast)) {
       state = 'published';
       subStage = '발행 완료';
     } else if (stRaw === 'scheduled') {

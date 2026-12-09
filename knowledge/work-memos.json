@@ -1748,6 +1748,80 @@
         "kind": "hook-run",
         "maxElapsedSec": 10
       }
+    },
+    {
+      "id": "bug-20261209-1",
+      "kind": "bug",
+      "title": "지식서랍 삭제 시 구글 드라이브·PC 동기화로 다시 살아나는 버그",
+      "detail": "지식서랍 카드를 삭제해도 ① 로컬 그림 폴더만 지우고 구글 드라이브 폐기 명부에 안 올려 10분 뒤 동기화가 삭제한 폴더 9건을 다시 복사해 오고 ② 카드 목록 파일이 다른 PC로 자동 반영되지 않아 다른 PC에서 삭제한 카드가 그대로 남아 부활할 수 있음",
+      "stageIds": [
+        "Y1"
+      ],
+      "createdAt": "2026-12-09T16:12:53+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Gemini 4 Neon",
+      "source": "",
+      "status": "done",
+      "doneAt": "2026-12-09T16:27:28+09:00",
+      "evidence": "공용 안전 삭제 통로(safeDeleteSyncedPathSync·flushPendingPurges) 구축, design-drawer 삭제·재캡처·ID 재사용 차단 및 대시보드 5개 경로 자동 올리기 연결, 유령 폴더 9건 공식 폐기(로컬·드라이브 2건만 잔존), npm test 1508/1508 통과·test-client-syntax ALL CLIENT TABS AND FUNCTIONS VERIFIED",
+      "route": "now",
+      "comments": [
+        {
+          "text": "원인 2곳 확인 완료(삭제 시 드라이브 폐기 명부 미연동 + 서랍 목록 자동 올리기 미포함). 대표님 확인 후 ① 삭제 시 드라이브 폐기 명부 자동 등록 ② 삭제·추가·숨김 시 서랍 목록 자동 올리기 연결 ③ 이미 부활한 유령 폴더 9건 공식 폐기까지 한 번에 수리 가능(예상 15~25분 짐작).",
+          "by": "AI",
+          "at": "2026-12-09T16:12:53+09:00"
+        }
+      ]
+    },
+    {
+      "id": "test-20261209-4",
+      "kind": "test",
+      "title": "대시보드 서버·실화면 동작 확인",
+      "detail": "대시보드 서버·실화면 동작 확인 (대상: scripts/youtube-analytics-server.mjs) / 추가 변경: scripts/design-drawer.mjs",
+      "stageIds": [
+        "Y1"
+      ],
+      "createdAt": "2026-12-09T16:40:25+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Gemini 4 Neon",
+      "source": "auto-test:dashboard-ui",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "checkOn": "2026-12-10",
+      "route": "now",
+      "comments": [
+        {
+          "text": "실전 위험 구역(dashboard-ui) 변경으로 자동 생성됨. 사람·실화면 확인 후 근거와 함께 닫습니다.",
+          "by": "AI",
+          "at": "2026-12-09T16:40:25+09:00"
+        }
+      ],
+      "autoZone": "dashboard-ui"
+    },
+    {
+      "id": "bug-20261209-2",
+      "kind": "bug",
+      "title": "지식서랍 삭제·재캡처 시 서버 다운(구글 드라이브 rmSync 크래시)",
+      "detail": "Windows Node v24에서 safeDeleteSyncedPathSync가 구글 드라이브 가상 드라이브(G:) 파일·폴더에 fs.rmSync를 호출하면 C++ 네이티브 크래시(0xC0000409)로 대시보드 서버가 즉시 꺼짐",
+      "stageIds": [
+        "Y1"
+      ],
+      "createdAt": "2026-12-09T22:55:12+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "done",
+      "doneAt": "2026-12-09T22:58:25+09:00",
+      "evidence": "구글 드라이브(G:) 실측 재현(fs.rmSync 0xC0000409) 확인 후 removeTreeSync 교체·라이브 삭제 통과(exit 0) + 서버 스트림·응답·감시기·예외·로그 보강 + npm test pass 1517/fail 0 + test-client-syntax ALL CLIENT TABS AND FUNCTIONS VERIFIED + 포트 3001 정상 가동",
+      "route": "now",
+      "comments": [
+        {
+          "text": "removeTreeSync(lstatSync+readdirSync+unlinkSync+rmdirSync) 교체 + 대시보드 스트림·응답·예외·로그 가드 보강 후 라이브 검증",
+          "by": "AI",
+          "at": "2026-12-09T22:55:12+09:00"
+        }
+      ]
     }
   ],
   "todoComments": {
@@ -2749,6 +2823,54 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": "마인드맵 유기적 순환 엔진 v2 묶음 1~3 전체 구현·1505건 통과·1279f06e 커밋 완료"
+    },
+    {
+      "id": "time-20261209-4",
+      "task": "지식서랍 삭제 부활 버그 수리·공용 안전 삭제 통로·유령 폴더 9건 폐기",
+      "estimateMin": [
+        15,
+        25
+      ],
+      "startedAt": "2026-12-09T16:18:56+09:00",
+      "endedAt": "2026-12-09T16:27:33+09:00",
+      "actualMin": 9,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
+    },
+    {
+      "id": "time-20261209-5",
+      "task": "지식서랍 v2 구현(묶음 1~4: 분석 전 수정·외부 AI 붙여넣기·연결 색인 안전 삭제)",
+      "estimateMin": [
+        70,
+        115
+      ],
+      "startedAt": "2026-12-09T16:39:56+09:00",
+      "endedAt": "2026-12-09T18:12:23+09:00",
+      "actualMin": 92,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
+    },
+    {
+      "id": "time-20261209-6",
+      "task": "시각·모션 레퍼런스 통합 루프 & Gem 원스톱 구현",
+      "estimateMin": [
+        80,
+        120
+      ],
+      "startedAt": "2026-12-09T20:42:23+09:00",
+      "endedAt": "2026-12-09T20:51:32+09:00",
+      "actualMin": 9,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
     }
   ],
   "ideaComments": {

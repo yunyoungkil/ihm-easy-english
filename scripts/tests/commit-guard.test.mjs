@@ -204,6 +204,12 @@ test('findMissingDiscussionComments: 새로 올리는 큰 구조 논의에 초�
   const ok = {...base, comments: {_전체: [{text: '대화 결론: 지식iN 제외하고 5종으로 확정했습니다.', by: 'AI', at: '2026-12-08T21:25:00+09:00'}]}};
   assert.deepEqual(findMissingDiscussionComments([ok], []), []);
 
+  // work-memo.mjs discuss가 실제로 저장하는 객체 형식({targetText, comments: [...]})도 인식한다
+  const okObj = {...base, comments: {_전체: {targetText: '논의 전체', comments: [{text: '대화 결론: 시스템 버그 5종 수리안을 묶음별로 정리했습니다.', by: 'AI', at: '2026-12-09T12:09:27+09:00'}]}}};
+  assert.deepEqual(findMissingDiscussionComments([okObj], []), []);
+  const blankObj = {...base, comments: {_전체: {targetText: '논의 전체', comments: [{text: '   ', by: 'AI'}]}}};
+  assert.equal(findMissingDiscussionComments([blankObj], []).length, 1);
+
   // 기존 논의·대화 결정(source: chat)·기준일 이전 논의는 건너뛴다
   assert.deepEqual(findMissingDiscussionComments([base], [{id: '2026-12-08-plan-sample'}]), []);
   assert.deepEqual(findMissingDiscussionComments([{...base, source: 'chat'}], []), []);

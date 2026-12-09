@@ -164,5 +164,23 @@
     }
   },
   "rawPurged": true,
-  "analyzedAt": "2026-12-08T02:44:05.274Z"
+  "analyzedAt": "2026-12-08T02:44:05.274Z",
+  "studioSnapshots": {
+    "first": {
+      "date": "2026-12-09",
+      "views": 71000,
+      "viewsText": "7.1만회",
+      "multiplier": 14,
+      "capped": false,
+      "sourceTag": "조사탭-롱폼-실적우수"
+    },
+    "latest": {
+      "date": "2026-12-09",
+      "views": 71000,
+      "viewsText": "7.1만회",
+      "multiplier": 14,
+      "capped": false,
+      "sourceTag": "조사탭-롱폼-실적우수"
+    }
+  }
 }

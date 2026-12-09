@@ -50,12 +50,22 @@ test('실제 데이터: 저장된 곡선 파일은 점 100개이고 칸 이름�
   if (!existsSync(dir)) return;
   const files = readdirSync(dir).filter((f) => f.endsWith('.json'));
   const real = files.map((f) => JSON.parse(readFileSync(join(dir, f), 'utf8'))).filter((j) => !j.empty);
-  // 시청자가 적은 영상은 시청자가 모두 이탈한 뒤 구간을 API가 생략한다(2026-11-16 tFe-cB__uns 99점, 2026-11-23 UDwLERu-Tu8 14명 18점).
-  // 대신 1~100개 범위에서 0.01 간격으로 빠짐없이 연속되는지 모든 점을 검증한다.
+  // 시청자가 적은 영상은 시청자가 모두 이탈하거나 특정 구간으로 건너뛴 경우 0명 구간을 API가 생략한다
+  // (2026-11-16 tFe-cB__uns 99점, 2026-11-23 UDwLERu-Tu8 14명 18점, 2026-12-08 UDwLERu-Tu8 0.28→0.89 건너뛰기 30점).
+  // 대신 1~100개 범위에서 모든 점이 정확한 0.01 단위(1~100%)이고 중복 없이 엄격히 오름차순 증가하는지 검증한다.
   assert.ok(
-    real.every((j) => j.points.length >= 1 && j.points.length <= 100 && j.points.every((p, idx) => Math.round(p.ratio * 100) === idx + 1)),
-    '점 개수가 1~100 범위 밖이거나 0.01 간격이 끊긴 곡선이 있다',
-  ); // allow-literal: 퍼센트 단위 1~100 연속 지점
+    real.every((j) => {
+      if (j.points.length < 1 || j.points.length > 100) return false;
+      let prev = 0;
+      return j.points.every((p) => {
+        const pct = Math.round(p.ratio * 100);
+        const ok = pct >= 1 && pct <= 100 && Math.abs(p.ratio * 100 - pct) < 1e-6 && pct > prev;
+        prev = pct;
+        return ok;
+      });
+    }),
+    '점 개수가 1~100 범위 밖이거나 0.01 단위 오름차순이 깨진 곡선이 있다',
+  ); // allow-literal: 퍼센트 단위 1~100 오름차순 지점
   for (const j of real) {
     assert.ok(Number(j.durationSeconds) > 0 && j.drops.length > 0, `${j.videoId}: 길이나 이탈 구간이 비었다`);
     assert.ok(j.drops.every((d) => d.toSec <= j.durationSeconds + 0.1), `${j.videoId}: 이탈 시각이 영상 길이를 넘는다`); // allow-literal: 반올림 오차 허용

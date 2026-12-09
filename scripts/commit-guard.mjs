@@ -317,9 +317,10 @@ export function findMissingDiscussionComments(staged, before = []) {
     if (!d || d.status !== 'discussing' || d.source === 'chat') continue;
     if (String(d.date || '') < '2026-12-08' || prevIds.has(d.id)) continue;
     const commentGroups = d.comments && typeof d.comments === 'object' ? Object.values(d.comments) : [];
-    const hasSubstantiveComment = commentGroups.some(
-      (list) => Array.isArray(list) && list.some((c) => String(c?.text || '').trim().length >= 10),
-    );
+    const hasSubstantiveComment = commentGroups.some((group) => {
+      const list = Array.isArray(group) ? group : Array.isArray(group?.comments) ? group.comments : [];
+      return list.some((c) => String(c?.text || '').trim().length >= 10);
+    });
     if (!hasSubstantiveComment) {
       problems.push(
         `[논의 대화 코멘트 누락] ${d.id} · ${d.title}: 새로 올리는 논의에 초기 대화 맥락 코멘트(comments._전체 등)가 비어 있습니다 — 대화를 다시 찾지 않게 핵심 결론을 npm run memo -- discuss ${d.id} --key=_전체 --text="..."로 남긴 뒤 저장하세요(2026-12-08 대표님)`,

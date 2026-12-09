@@ -2742,11 +2742,13 @@
         85
       ],
       "startedAt": "2026-12-09T15:14:44+09:00",
-      "endedAt": null,
-      "actualMin": null,
+      "endedAt": "2026-12-09T15:21:51+09:00",
+      "actualMin": 7,
       "memoId": "",
       "pc": "DESKTOP-UA9AKL2",
-      "ai": "Claude Opus 5.5"
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": "마인드맵 유기적 순환 엔진 v2 묶음 1~3 전체 구현·1505건 통과·1279f06e 커밋 완료"
     }
   ],
   "ideaComments": {

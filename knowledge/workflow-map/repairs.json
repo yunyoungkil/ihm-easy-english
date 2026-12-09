@@ -431,6 +431,49 @@
           "scripts/tests/real-data-contract.test.mjs"
         ]
       }
+    },
+    {
+      "id": "rep-20261209-organic-engine-v2",
+      "stage": "S_REVIEW",
+      "relatedStages": [
+        "Y1",
+        "Y2",
+        "Y3"
+      ],
+      "memoId": "test-20261209-2",
+      "discussionRef": {
+        "id": "2026-12-09-plan-mindmap-organic-engine",
+        "key": "_전체"
+      },
+      "symptom": "지도·메모·논의·아이디어·테스트·경쟁 허브가 따로 놀고, 신규 도구·새 루프·지도 지문 누락과 유아 파닉스송·연설 흘려듣기 오염 3편이 자동 차단되지 않았음",
+      "cause": "루프 최단거리 검증 사양, 실전 위험 커밋 테스트 메모 강제, 명시적 자동 마감, 신규 도구·루프·지문 차단, 3일 방치 시계, 아이디어 시점 호출, 파닉스송 하드 차단 및 AI 제안 3중 브레이크가 미구현 상태였음",
+      "fix": {
+        "commits": [
+          "1279f06e"
+        ],
+        "files": [
+          "scripts/workflow-map.mjs",
+          "scripts/work-memo.mjs",
+          "scripts/commit-guard.mjs",
+          "scripts/daily-loop.mjs",
+          "scripts/session-briefing-hook.mjs",
+          "scripts/stage-history.mjs",
+          "scripts/pillar2-competitor-hub.mjs",
+          "scripts/next-episode-input.mjs",
+          "scripts/tests/organic-engine.test.mjs",
+          "knowledge/data-consumption-map.md",
+          "package.json"
+        ]
+      },
+      "verify": {
+        "type": "test",
+        "files": [
+          "scripts/tests/organic-engine.test.mjs",
+          "scripts/tests/workflow-map.test.mjs",
+          "scripts/tests/commit-guard.test.mjs",
+          "scripts/tests/work-memo.test.mjs"
+        ]
+      }
     }
   ]
 }

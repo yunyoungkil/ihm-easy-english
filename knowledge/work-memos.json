@@ -1785,9 +1785,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Gemini 4 Neon",
       "source": "auto-test:dashboard-ui",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-10T00:19:17+09:00",
+      "evidence": "12/10 크롬 실화면 확인: http://localhost:3001 전체 관제 옆 기획 리스트 탭(좌측 레일·상단 탭), 상단 루프 신호 4칸 필터, EP36/37 공개·EP34/35/38/39/40 예약 역순 판정, 롱폼 파생 3칩, 구 기획 90편 토글(50->140), 오른쪽 슬라이드 상세(유튜브 3대 관문·가전 블로그 초안/색인/계절 상승), 메모 저장·F5 유지·초기화, 콘솔 오류 0건, test-client-syntax ALL VERIFIED",
       "checkOn": "2026-12-10",
       "route": "now",
       "comments": [
@@ -2880,11 +2880,13 @@
         105
       ],
       "startedAt": "2026-12-10T00:08:41+09:00",
-      "endedAt": null,
-      "actualMin": null,
+      "endedAt": "2026-12-10T00:19:22+09:00",
+      "actualMin": 11,
       "memoId": "",
       "pc": "DESKTOP-UA9AKL2",
-      "ai": "Claude Opus 5.5"
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
     }
   ],
   "ideaComments": {

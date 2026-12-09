@@ -2871,6 +2871,20 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": ""
+    },
+    {
+      "id": "time-20261210-1",
+      "task": "대시보드 기획 리스트 탭 신설",
+      "estimateMin": [
+        70,
+        105
+      ],
+      "startedAt": "2026-12-10T00:08:41+09:00",
+      "endedAt": null,
+      "actualMin": null,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5"
     }
   ],
   "ideaComments": {

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-09T15:17:30.301Z",
+  "notes": {
+    "tech:power-bank-in-flight-rules-wh-check": {
+      "priority": "urgent",
+      "memo": "실화면 저장 테스트",
+      "updatedAt": "2026-12-09T15:17:30.301Z"
+    }
+  }
+}

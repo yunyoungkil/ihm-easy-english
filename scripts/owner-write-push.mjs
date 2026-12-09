@@ -19,6 +19,9 @@ export const OWNER_WRITE_FILES = Object.freeze([
   'knowledge/workflow-map/discussions.json',
   'knowledge/work-memos.json',
   'knowledge/idea-memo.md',
+  'data/youtube/design-drawer.json',
+  'data/youtube/design-drawer-catalog.md',
+  'data/planning-notes.json',
 ]);
 
 /**

@@ -23,8 +23,8 @@ const catalogVideos = () => {
 
 test('대시보드는 6개 현황 탭만 가진다 [2026-11-11 탭 압축·대청소 결정]', () => {
   const tabs = [...new Set([...server.matchAll(/data-tab="(tab-[a-z-]+)"/g)].map((m) => m[1]))].sort();
-  assert.deepEqual(tabs, ['tab-ab-simulator', 'tab-benchmark', 'tab-demand', 'tab-episodes', 'tab-knowledge-drawer', 'tab-overview', 'tab-studio'],
-    '탭이 늘거나 줄었다 — 사용자 확인 없이 탭을 바꾸지 않는다'); // tab-knowledge-drawer: 2026-12-07 19:11 대표님 확정(지식서랍 전용 탭 분리)
+  assert.deepEqual(tabs, ['tab-ab-simulator', 'tab-benchmark', 'tab-demand', 'tab-episodes', 'tab-knowledge-drawer', 'tab-overview', 'tab-planning', 'tab-studio'],
+    '탭이 늘거나 줄었다 — 사용자 확인 없이 탭을 바꾸지 않는다'); // tab-knowledge-drawer: 2026-12-07 대표님 확정, tab-planning: 2026-12-10 대표님 확정(2026-12-09-plan-unified-planning-list-tab)
 });
 
 test('데이터를 바꾸는 서버 통로는 허용 목록 안에서만 늘린다 [자동화 우선 원칙 2026-11-11: 사람이 관리하는 입력 UI 금지]', () => {
@@ -49,7 +49,13 @@ test('데이터를 바꾸는 서버 통로는 허용 목록 안에서만 늘린�
     '/api/design-drawer/delete', // 지식서랍 미사용/성적저조 카드 완전 삭제(2026-12-07 대표님 논의 합의 확정)
     '/api/design-drawer/hide', // 지식서랍 사용된 카드 숨김·해제(2026-12-07 대표님 논의 합의 확정)
     '/api/design-drawer/request-analysis', // 지식서랍 카드 선택(최대 3건 상한) 우선 분석 요청·취소(2026-12-08 대표님 확정: idea-2026-12-08-77ff3bdd17)
+    '/api/design-drawer/edit', // 지식서랍 첫 분석 전 대기 카드 태그·선택 메모 수정(2026-12-09 대표님 확정: 2026-12-09-plan-drawer-edit-and-external-ai 묶음 1)
+    '/api/design-drawer/import-analysis', // 지식서랍 외부 AI 항목형 답변 초안 저장(2026-12-09 대표님 확정: 묶음 2)
+    '/api/design-drawer/confirm-factcheck', // 지식서랍 외부 AI 초안 팩트체크 완료 확정(2026-12-09 대표님 확정: 묶음 2)
+    '/api/design-drawer/delete-index', // 지식서랍 연결 위키·외부 참고자료 색인 두 갈래 안전 삭제·숨김(2026-12-09 대표님 확정: 묶음 3)
+    '/api/design-drawer/capture', // 지식서랍 시점·구간 2모드 프레임 추출(2026-12-09 대표님 확정: 2026-12-09-plan-visual-motion-reference-loop 묶음 2)
     '/api/remote-pull', // 대시보드·연결 지도 상단 버튼에서 다른 PC의 글·데이터·지도를 받아오기(2026-12-07 대표님 확정)
+    '/api/planning-board/note', // 통합 기획 리스트 대표님 우선순위·한 줄 메모 저장(2026-12-10 대표님 확정: 2026-12-09-plan-unified-planning-list-tab)
   ]);
   const posts = new Set();
   for (const line of serverLines) {

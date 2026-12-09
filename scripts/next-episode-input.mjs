@@ -35,6 +35,7 @@ import {
 } from './design-drawer.mjs';
 import {buildIngredientComparison, REMIX_GUIDANCE_RULES} from './episode-ledger.mjs';
 import {isNonEducationalClip} from './pillar2-competitor-hub.mjs';
+import {summarizePlanningNotesForNextInput} from './planning-board.mjs';
 
 const HUB_OFFTOPIC_NOISE_RE = /육아휴직|부성\s*휴직|스웨덴\s*연구|파닉스송|영어동요|어린이\s*동요/i;
 
@@ -1091,8 +1092,18 @@ export function renderPillar2Hub(summary) {
 
 /** 12/03 결정문 10번: 기획 시작 시 맨 먼저 읽는 핵심 6덩어리 슬림 요약. */
 export function renderSlimPlanningSummary(input) {
-  const {pillar1Keywords, pillar2Hub, baselines, communityPosts, koreanTrends, recentTopics, narrationFixPairs = [], generatedAt} = input;
+  const {pillar1Keywords, pillar2Hub, baselines, communityPosts, koreanTrends, recentTopics, narrationFixPairs = [], ownerPlanningNotes = [], generatedAt} = input;
   const out = ['## 0. 기획 출발 요약 — 핵심 6덩어리 (12/03 슬림 본)', ''];
+
+  // 0) 대표님 기획 리스트 우선순위·메모 (있을 때만 맨 위에 바로 노출)
+  if (Array.isArray(ownerPlanningNotes) && ownerPlanningNotes.length) {
+    const noteLine = ownerPlanningNotes.slice(0, 5).map((n) => {
+      const badge = n.priorityLabel ? `[${n.priorityLabel}] ` : '';
+      const memoPart = n.memo ? ` — ${cut(n.memo, 60)}` : '';
+      return `${badge}${n.channelLabel} 「${cut(n.title, 28)}」${memoPart}`;
+    }).join(' / ');
+    out.push(`0. **대표님 기획 리스트 우선순위·메모**: ${noteLine}`);
+  }
 
   // 1) 기둥 1 키워드·롱테일
   if (pillar1Keywords?.seeds?.length) {
@@ -1578,6 +1589,7 @@ export function buildFromProject(projectDir, now = new Date()) {
   const range = analytics.range ? `${analytics.range.startDate}~${analytics.range.endDate}` : null;
   return {
     generatedAt: now.toISOString(),
+    ownerPlanningNotes: summarizePlanningNotesForNextInput(projectDir, {now}),
     freshness: {catalogSyncedAt: catalog.syncedAt || null, analyticsRange: range, audienceDnaUpdatedAt: null},
     comparisons: Object.fromEntries(['LONGFORM', 'SHORTS'].map((format) => [format, compareOurVideos({catalogVideos: videos, views7d, reach, performance, format, now})])),
     searchTerms: analytics.searchTerms || [],
@@ -1778,8 +1790,29 @@ export function renderDesignDrawerSection(drawer, episodeLedger, {sheets = [], s
   if (selection.selected.length) {
     for (const {item: selItem, tier} of selection.selected) {
       const tierLabel = tier === 'good' ? '잘 맞음' : '새 카드';
+      const draftTag = selItem.externalDraft === true ? ' · [외부 AI 초안 · 팩트체크 필수]' : '';
       const principle = selItem.analysis?.translation3060 || (selItem.analysis?.principles || [])[0] || selItem.tags?.take || selItem.intent || '-';
-      out.push(`- **${selItem.id}** (${tierLabel} · ${(selItem.categories || []).join(', ')}) ${selItem.title || selItem.source} — ${principle}`);
+      out.push(`- **${selItem.id}** (${tierLabel} · ${(selItem.categories || []).join(', ')}${draftTag}) ${selItem.title || selItem.source} — ${principle}`);
+      const techs = Array.isArray(selItem.analysis?.techniques) ? selItem.analysis.techniques.filter(Boolean) : [];
+      if (techs.length) {
+        out.push(`  - 가져올 기법: ${techs.join(' / ')}`);
+      }
+      const manualPts = Array.isArray(selItem.manualCaptures) ? selItem.manualCaptures : [];
+      const autoPts = Array.isArray(selItem.analysis?.capturePoints) ? selItem.analysis.capturePoints : [];
+      if (manualPts.length) {
+        const capLines = manualPts.slice(0, 6).map((mp) => {
+          const mTag = mp.mode === 'motion' ? '모션' : '정지';
+          const frPaths = (mp.frames || []).map((f) => f?.path).filter(Boolean);
+          return `    - [${mTag}] ${mp.text || mp.label || '참고 장면'}${frPaths.length ? ` → ${frPaths.join(', ')}` : ''}`;
+        });
+        out.push(`  - 시점·모션 캡처(${manualPts.length}곳)`, ...capLines);
+      } else if (autoPts.length) {
+        const capLines = autoPts.slice(0, 3).map((pt) => {
+          const frPaths = (pt.frames || []).map((f) => f?.path).filter(Boolean);
+          return `    - [${pt.atSec}초] ${pt.reason || '참고 장면'}${frPaths.length ? ` → ${frPaths.join(', ')}` : ''}`;
+        });
+        out.push(`  - 지정 시점 캡처(${autoPts.length}곳)`, ...capLines);
+      }
       const fullLines = formatSelectedCardFullInsights(selItem);
       if (fullLines.length) {
         out.push(`  - [2층 전체 인사이트 ${fullLines.length}개]`, ...fullLines);

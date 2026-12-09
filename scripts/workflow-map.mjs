@@ -134,6 +134,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'data/youtube/idea-board-history.json', label: '기출 소재·단어 이력'},
       {path: 'data/youtube/pitch-log.json', label: '피치 채택·폐기 이력'},
       {path: 'data/youtube/design-drawer.json', label: '지식서랍 4기준 자동 선별(단계·의도·직전 3편 중복 배제·잘맞음+새카드)', optional: true},
+      {path: 'data/planning-notes.json', label: '기획 리스트 대표님 우선순위·한 줄 메모', optional: true},
     ],
     dataOutputs: [
       {path: 'data/youtube/idea-board-history.json', label: '선택 소재 등록'},
@@ -149,6 +150,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/pitch-log.mjs', label: '피치 기록'},
       {path: 'scripts/korean-trends.mjs', label: '국내 인기 급상승 조사(기획 시작 때 비었거나 14일 지나면 1회 · npm run korean-trends)'},
       {path: 'scripts/planning-firewall.mjs', label: '기획 방화벽(후보가 최근 영상과 겹치면 막고 재료 신선도 확인 · npm run plan-check)'},
+      {path: 'scripts/planning-board.mjs', label: '통합 기획 리스트(대시보드 전체 관제 옆 · 실제 증거 역순 판정 · 파생 매칭 · 대표님 메모)'},
     ],
     checks: [
       '기둥 1·2 및 성과 2축 되먹임 기준 반영',
@@ -200,6 +202,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       'FACT-CHECK.md 선행 확인',
       '이웃 썸네일 사례집·디자인 재료 서랍·성적 장부 참조(명작의 맛 흡수)',
       '지식서랍 [카드 번호]+[어디에 왜 쓰는지 1줄] (또는 해당 없음 이유) 기록',
+      '기획 리스트 탭(3층 상세·차단 배지)에서 비교 시트 즉시 열기',
     ],
   },
   {
@@ -438,6 +441,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       '2축 성과 정산(클릭+시청지속, 시청지속 모르면 효자·수확 제외)',
       '성적 장부(npm run ledger)·이중 판정 대조표 갱신 → Y2 되먹임',
       '지식서랍 2~3편 누적 판정(1편 보류 보호)·실전 학습 메모·조합 시너지 기록·숨김 카드 성적 좋음 자동 복구 및 저조 삭제 잠금 해제',
+      '기획 리스트에 7일 실측·4축 병목·3쌍 A/B·표본 부족 가설 표기 연동',
     ],
   },
   {
@@ -469,6 +473,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/blog/keyword-volume.mjs', label: '네이버 월 검색량 조회'},
       {path: 'scripts/blog/naver-api-hub.mjs', label: '네이버 API 허브 공통 호출(월 500건 상한)·검색어트렌드 계절 선점'},
       {path: 'scripts/blog/old-sc-queries.mjs', label: '옛 검색어 금융·개발 잡음 자동 차단'},
+      {path: 'scripts/planning-board.mjs', label: '통합 기획 리스트(가전 블로그 대기열·계절 상승·빈틈·색인 통합 조회)'},
     ],
     checks: [
       '핵심 주 검색어 중복(자기 잠식) 차단',
@@ -675,6 +680,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     ],
     scripts: [
       {path: 'scripts/blog/keyword-volume.mjs', label: '네이버 월 검색량 조회'},
+      {path: 'scripts/planning-board.mjs', label: '통합 기획 리스트(롱폼↔영어 블로그 파생 누락 확인)'},
     ],
     checks: [
       '100% 발음 원리 통일(공개 30일 안 롱폼 복습 후보)',
@@ -803,6 +809,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     checks: [
       '12/04 확정: 대표님 승인 없이 AI 자동 작성·자동 검사·자동 예약',
       '매일 루프 후보 자동 등록 + 예약 마무리 때 영상 퀴즈 작성',
+      '기획 리스트 롱폼 파생 체인(짝 쇼츠·영어 블로그·퀴즈) 누락 확인',
     ],
   },
   {

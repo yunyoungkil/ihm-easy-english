@@ -1,6 +1,7 @@
 import {createServer} from 'node:http';
 import {readFile, writeFile, unlink, mkdir, readdir, rename, stat} from 'node:fs/promises';
-import {createReadStream, existsSync, readdirSync, statSync} from 'node:fs';
+import {appendFileSync, createReadStream, existsSync, mkdirSync, readdirSync, statSync} from 'node:fs';
+import {homedir} from 'node:os';
 import {randomBytes} from 'node:crypto';
 import {basename, dirname, extname, join, relative, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -57,12 +58,25 @@ import {
   KNOWLEDGE_QUEUE_BATCH_SIZE,
   KNOWLEDGE_STAGES,
   addCustomIntent,
+  addOrImportKnowledgeItem,
   addToDrawer,
+  buildExternalAiPrompt,
+  buildGeminiGemMasterPrompt,
   buildKnowledgeSourceIndex,
+  canEditQueuedDrawerItem,
   classifyIntentCategories,
   collectUsedDrawerIds,
   computeDrawerDeleteLock,
+  confirmExternalDraftFactCheck,
   deleteDrawerItem,
+  deleteOrHideKnowledgeSourceIndex,
+  editQueuedDrawerItem,
+  extractItemMemo,
+  extractManualTimestampFrames,
+  friendlyCaptureToolError,
+  hasPendingCapturePoints,
+  importExternalAiAnalysis,
+  inspectKnowledgeSourceReferences,
   loadDrawer,
   mapIntentTagsToCategories,
   normalizeDrawerItem,
@@ -103,6 +117,7 @@ import { queueOwnerWritePush } from './owner-write-push.mjs';
 import { recordActivity } from './pc-activity.mjs';
 import { pinnedDoneKey } from './post-publish-pipeline.mjs';
 import { IDEA_MEMO_REL, applyDiscussionComment, applyOwnerBug, applyOwnerComment, applyOwnerIdea, discussionThreadsForView, kstIso, loadDiscussions, loadWorkMemos, parseIdeaMemo, saveDiscussions, saveWorkMemos, syncIdeasOnDiscussionApplied, syncMemosOnDiscussionApplied } from './work-memo.mjs';
+import { buildPlanningBoard, savePlanningNote, PLANNING_NOTES_REL } from './planning-board.mjs';
 
 function hubItemToReportShape(item) {
   if (!item) return null;
@@ -232,13 +247,50 @@ const requiredMissing = [
 const states = new Set();
 
 const json = (res, status, data) => {
+  if (!res || res.writableEnded || res.destroyed) return;
+  if (res.headersSent) {
+    try { res.end(); } catch { /* 이미 닫힌 연결 */ }
+    return;
+  }
   res.writeHead(status, {'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store'});
   res.end(JSON.stringify(data));
 };
 
 const redirect = (res, location) => {
+  if (!res || res.writableEnded || res.destroyed) return;
+  if (res.headersSent) {
+    try { res.end(); } catch { /* 이미 닫힌 연결 */ }
+    return;
+  }
   res.writeHead(302, {Location: location, 'Cache-Control': 'no-store'});
   res.end();
+};
+
+// 정적 이미지·미디어 스트림은 파일 오류(삭제·잠금·폴더 오지정)나 브라우저 조기 중단 시 서버 전체가 꺼지지 않게 반드시 오류·닫힘을 받는다(2026-12-09).
+const pipeFileSafe = (res, filePath, headers) => {
+  try {
+    if (!existsSync(filePath) || !statSync(filePath).isFile()) {
+      return json(res, 404, {error: '파일을 찾을 수 없습니다.'});
+    }
+  } catch (err) {
+    return json(res, 404, {error: err?.message || '파일을 열 수 없습니다.'});
+  }
+  const stream = createReadStream(filePath);
+  stream.on('error', (err) => {
+    console.warn('[Media Stream Error]', filePath, err?.code || err?.message || err);
+    if (!res.headersSent && !res.writableEnded && !res.destroyed) {
+      json(res, err?.code === 'ENOENT' ? 404 : 500, {error: '파일을 읽는 중 오류가 발생했습니다.'});
+    } else if (!res.destroyed) {
+      try { res.destroy(); } catch { /* 이미 닫힘 */ }
+    }
+  });
+  res.on('close', () => {
+    if (!stream.destroyed) stream.destroy();
+  });
+  if (!res.headersSent && !res.writableEnded && !res.destroyed) {
+    res.writeHead(200, headers);
+  }
+  stream.pipe(res);
 };
 
 const loadToken = async () => {
@@ -2469,6 +2521,31 @@ input:disabled, select:disabled {
   .bento-card { min-width: 0; max-width: 100%; padding: 14px; }
   .card-header { flex-wrap: wrap; gap: 8px; }
 }
+/* === 통합 기획 리스트 탭 & 오른쪽 슬라이드 3층 상세 (2026-12-10) === */
+.plan-signal-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:12px; }
+@media (max-width: 1100px) { .plan-signal-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .plan-signal-grid { grid-template-columns:1fr; } }
+.plan-signal-card { text-align:left; background:rgba(15,23,42,0.88); border:1px solid var(--border-subtle); border-radius:12px; padding:14px 16px; cursor:pointer; transition:all .16s ease; color:var(--text-normal); }
+.plan-signal-card:hover { border-color:var(--accent-cyan); transform:translateY(-1px); }
+.plan-signal-card.active { border-color:var(--accent-cyan); background:rgba(0,229,255,0.12); box-shadow:0 0 18px rgba(0,229,255,0.14); }
+.plan-list-wrap { display:flex; flex-direction:column; gap:8px; }
+.plan-row { display:grid; grid-template-columns:150px minmax(220px, 2.2fr) minmax(150px, 1.1fr) minmax(170px, 1.2fr) 150px; gap:12px; align-items:center; padding:12px 14px; border-radius:11px; background:rgba(13,19,32,0.92); border:1px solid var(--border-subtle); cursor:pointer; transition:border-color .14s ease, background .14s ease; }
+.plan-row:hover { border-color:rgba(0,229,255,0.55); background:rgba(19,29,48,0.95); }
+.plan-row.selected { border-color:var(--accent-cyan); background:rgba(0,229,255,0.09); }
+.plan-row.legacy { opacity:0.82; border-style:dashed; }
+@media (max-width: 1180px) { .plan-row { grid-template-columns:1fr; gap:8px; } }
+.plan-chip { display:inline-flex; align-items:center; gap:4px; padding:2px 7px; border-radius:999px; font-size:11px; font-weight:700; border:1px solid rgba(148,163,184,0.3); background:rgba(15,23,42,0.75); color:var(--text-normal); white-space:nowrap; }
+.plan-chip.ok { border-color:rgba(16,185,129,0.55); color:#6ee7b7; background:rgba(16,185,129,0.12); }
+.plan-chip.warn { border-color:rgba(245,158,11,0.55); color:#fcd34d; background:rgba(245,158,11,0.12); }
+.plan-chip.danger { border-color:rgba(244,63,94,0.65); color:#fda4af; background:rgba(244,63,94,0.16); }
+.plan-chip.info { border-color:rgba(0,229,255,0.5); color:#67e8f9; background:rgba(0,229,255,0.1); }
+.plan-chip.muted { opacity:0.65; }
+.plan-drawer-backdrop { position:fixed; inset:0; background:rgba(2,6,18,0.62); z-index:940; }
+.plan-drawer { position:fixed; top:0; right:0; width:min(580px, 94vw); height:100vh; background:#0b1220; border-left:1.5px solid var(--accent-cyan); box-shadow:-12px 0 36px rgba(0,0,0,0.65); z-index:950; display:flex; flex-direction:column; overflow:hidden; }
+.plan-drawer-head { padding:16px 20px; border-bottom:1px solid var(--border-subtle); display:flex; justify-content:space-between; align-items:flex-start; gap:12px; background:rgba(15,23,42,0.95); }
+.plan-drawer-body { padding:16px 20px 32px; overflow-y:auto; display:flex; flex-direction:column; gap:14px; }
+.plan-drawer-sec { background:rgba(15,23,42,0.72); border:1px solid var(--border-subtle); border-radius:10px; padding:12px 14px; }
+.plan-drawer-sec h4 { font-size:12px; font-weight:800; color:var(--accent-cyan); margin:0 0 8px 0; letter-spacing:0.3px; }
 </style>
 </head>
 <body>
@@ -2477,6 +2554,9 @@ input:disabled, select:disabled {
   <div class="rail-logo" title="IHM Command Center">⚡</div>
   <button class="rail-btn active" data-tab="tab-overview" title="전체 관제 (Overview & Growth Cockpit)">
     ⚡<span class="label">Overview</span>
+  </button>
+  <button class="rail-btn" data-tab="tab-planning" title="기획 리스트 (유튜브·블로그 루프 통합)">
+    📋<span class="label">Plans</span>
   </button>
   <button class="rail-btn" data-tab="tab-episodes" title="에피소드 & 업로드 패키징 (롱폼 / 쇼츠)">
     🎬<span class="label">Packages</span>
@@ -2520,6 +2600,7 @@ input:disabled, select:disabled {
   <div class="category-tabs-wrapper">
     <nav class="category-tabs" id="category-tabs-nav">
       <button class="tab-pill active" data-tab="tab-overview">⚡ 전체 관제 (Overview)</button>
+      <button class="tab-pill" data-tab="tab-planning">📋 기획 리스트</button>
       <button class="tab-pill" data-tab="tab-episodes">🎬 에피소드 & 업로드 패키지</button>
       <button class="tab-pill" data-tab="tab-studio">📁 Studio CTR 트래커</button>
       <button class="tab-pill" data-tab="tab-demand">🎯 키워드·경쟁 허브</button>
@@ -2560,6 +2641,16 @@ const pickLatestPeriod = (periods) => Object.values(periods || {})
 let gDashboard = null;
 let gHubV2 = null;
 let gDesignDrawer = null;
+let gPlanningBoard = null;
+let gPlanStateFilter = 'ALL';
+let gPlanChannelFilter = 'ALL';
+let gPlanSignalFilter = '';
+let gPlanOwnerFilter = 'ALL';
+let gPlanQuery = '';
+let gPlanShowLegacy = false;
+let gPlanSort = 'stage';
+let gPlanSelectedKey = null;
+let gPlanNoteStatus = '';
 let gDrawerCatFilter = 'ALL';
 let gDrawerShowHidden = false;
 let gDrawerSelectedIds = [];
@@ -2573,6 +2664,21 @@ let gDrawerMemoDraft = '';
 let gDrawerPasteDraft = '';
 let gDrawerNewIntentDraft = '';
 let gDrawerImageReading = false;
+let gDrawerEditingId = '';
+let gDrawerEditTags = [];
+let gDrawerEditMemo = '';
+let gDrawerImportId = '';
+let gDrawerImportDraft = '';
+let gDrawerImportError = '';
+let gDrawerImportExtractFrames = true;
+let gDrawerTimestampsDraft = '';
+let gDrawerCaptureMode = 'auto';
+let gDrawerPasteExtractFrames = false;
+let gDrawerCaptureId = '';
+let gDrawerCaptureDraft = '';
+let gDrawerCapturePanelMode = 'auto';
+let gDrawerCaptureBusyId = '';
+let gDrawerShowHiddenIndex = false;
 let gMarketDemand = null;
 let gHubPillar1Tag = 'ALL'; // 'ALL' | '유튜브' | '가전블로그' | '영어블로그'
 let gHubFormatFilter = 'ALL'; // 'ALL' | '롱폼' | '쇼츠'
@@ -2843,16 +2949,18 @@ function loadHubDripLine() {
 async function loadAll() {
   loadHubDripLine();
   try {
-    const [dashRes, hubRes, epRes, kdbRes, drawerRes] = await Promise.all([
+    const [dashRes, hubRes, epRes, kdbRes, drawerRes, planRes] = await Promise.all([
       fetch('/api/dashboard'),
       fetch('/api/hub-v2'),
       fetch('/api/episodes/summary'),
       fetch('/api/knowledge-db'),
       fetch('/api/design-drawer'),
+      fetch('/api/planning-board'),
     ]);
 
     gHubV2 = hubRes.ok ? await hubRes.json() : null;
     gDesignDrawer = drawerRes.ok ? await drawerRes.json() : null;
+    gPlanningBoard = planRes.ok ? await planRes.json() : null;
     const epJson = epRes.ok ? await epRes.json() : [];
     gEpisodes = Array.isArray(epJson) ? epJson : [];
     gKnowledgeDb = kdbRes.ok ? await kdbRes.json() : null;
@@ -2931,6 +3039,10 @@ function renderCurrentTab() {
       case 'tab-overview':
         root.innerHTML = renderOverviewTab();
         bindOverviewEvents();
+        break;
+      case 'tab-planning':
+        root.innerHTML = renderPlanningTab();
+        bindPlanningEvents();
         break;
       case 'tab-episodes':
         root.innerHTML = renderEpisodesTab();
@@ -3550,6 +3662,531 @@ function bindMarketDemandEvents() {
 }
 
 /* TAB: 📚 지식서랍 (수시 입력 · 원리 카드) */
+// === 통합 기획 리스트 탭 (2026-12-10, 전체 관제 바로 옆 · 3층 점진적 공개) ===
+function formatPlanDateKst(raw) {
+  if (!raw) return '';
+  const s = String(raw);
+  const d = new Date(s);
+  if (!Number.isNaN(d.getTime()) && s.includes('T')) {
+    const kst = new Date(d.getTime() + 9 * 3600 * 1000);
+    return (kst.getUTCMonth() + 1) + '/' + kst.getUTCDate() + ' ' + String(kst.getUTCHours()).padStart(2, '0') + ':' + String(kst.getUTCMinutes()).padStart(2, '0');
+  }
+  const m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return m ? (Number(m[2]) + '/' + Number(m[3])) : s.slice(0, 10);
+}
+
+function planStateChipClass(state) {
+  if (state === 'approval') return 'danger';
+  if (state === 'in_progress') return 'info';
+  if (state === 'scheduled') return 'warn';
+  if (state === 'published') return 'ok';
+  return 'muted';
+}
+
+function planIndexChipClass(indexState) {
+  if (indexState === '색인됨') return 'ok';
+  if (indexState === '리디렉션 오류') return 'danger';
+  if (indexState === '미색인' || indexState === '미등록') return 'warn';
+  return 'muted';
+}
+
+function planDerivChipClass(st) {
+  if (st === 'published' || st === 'posted') return 'ok';
+  if (st === 'scheduled') return 'info';
+  if (st === 'candidate' || st === 'draft' || st === 'in_progress' || st === 'approval') return 'warn';
+  return 'muted';
+}
+
+function planPriorityBadgeHtml(note) {
+  const p = note?.priority || '';
+  if (p === 'urgent') return '<span class="plan-chip danger">🔥 최우선</span>';
+  if (p === 'focus') return '<span class="plan-chip warn">⭐ 관심</span>';
+  if (p === 'hold') return '<span class="plan-chip muted">⏸️ 보류</span>';
+  return '';
+}
+
+function getFilteredPlanningItems(board) {
+  const all = Array.isArray(board?.items) ? board.items : [];
+  let list = gPlanShowLegacy ? all.slice() : all.filter(it => !it.isLegacy);
+
+  if (gPlanSignalFilter && board?.loopSignals?.[gPlanSignalFilter]) {
+    const allowed = new Set(board.loopSignals[gPlanSignalFilter].keys || []);
+    list = list.filter(it => allowed.has(it.key));
+  }
+  if (gPlanStateFilter !== 'ALL') list = list.filter(it => it.state === gPlanStateFilter);
+  if (gPlanChannelFilter !== 'ALL') list = list.filter(it => it.channel === gPlanChannelFilter);
+  if (gPlanOwnerFilter === 'PRIORITY') list = list.filter(it => Boolean(it.ownerNote?.priority));
+  else if (gPlanOwnerFilter === 'MEMO') list = list.filter(it => Boolean(it.ownerNote?.memo));
+
+  const q = String(gPlanQuery || '').trim().toLowerCase();
+  if (q) {
+    list = list.filter(it => {
+      const hay = [it.title, it.code, it.coreLine, it.subStage, it.ownerNote?.memo, it.blogSignals?.targetKeyword, it.blogSignals?.cluster].join(' ').toLowerCase();
+      return hay.includes(q);
+    });
+  }
+
+  const pRank = { urgent: 0, focus: 1, '': 2, hold: 3 };
+  const sRank = { approval: 0, in_progress: 1, scheduled: 2, published: 3, dropped: 4 };
+  if (gPlanSort === 'priority') {
+    list.sort((a, b) => (pRank[a.ownerNote?.priority || ''] ?? 2) - (pRank[b.ownerNote?.priority || ''] ?? 2) || (sRank[a.state] ?? 9) - (sRank[b.state] ?? 9));
+  } else if (gPlanSort === 'latest') {
+    list.sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+  } else if (gPlanSort === 'views') {
+    list.sort((a, b) => ((b.youtubeOutcome?.views7d ?? -1) - (a.youtubeOutcome?.views7d ?? -1)));
+  }
+  return list;
+}
+
+function renderPlanningDetailDrawer(item) {
+  if (!item) return '';
+  const isYt = item.channel === 'youtube_longform' || item.channel === 'youtube_shorts';
+  const note = item.ownerNote || { priority: '', memo: '' };
+  const prioBtn = (val, label) => '<button type="button" class="btn btn-sm ' + ((note.priority || '') === val ? 'btn-cyan' : '') + ' btn-plan-prio" data-prio="' + esc(val) + '">' + esc(label) + '</button>';
+
+  let bodyHtml = '';
+  if (item.blockers && item.blockers.length) {
+    bodyHtml += '<div class="plan-drawer-sec" style="border-color:rgba(244,63,94,0.6);background:rgba(244,63,94,0.1);">' +
+      '<h4 style="color:#fda4af">🚨 지금 막힌 이유 (' + item.blockers.length + ')</h4>' +
+      '<ul style="margin:0;padding-left:18px;font-size:12px;color:#fecdd3;line-height:1.6;">' +
+        item.blockers.map(b => '<li>' + esc(b) + '</li>').join('') +
+      '</ul></div>';
+  }
+
+  // 대표님 우선순위·한 줄 메모 박스
+  bodyHtml += '<div class="plan-drawer-sec">' +
+    '<h4>📝 대표님 우선순위 · 한 줄 메모 (다른 PC 자동 동기화)</h4>' +
+    '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">' +
+      prioBtn('', '표시 없음') +
+      prioBtn('urgent', '🔥 최우선') +
+      prioBtn('focus', '⭐ 관심') +
+      prioBtn('hold', '⏸️ 보류') +
+    '</div>' +
+    '<div style="display:flex;gap:8px;align-items:center;">' +
+      '<input id="plan-drawer-memo-input" type="text" maxlength="300" value="' + esc(note.memo || '') + '" placeholder="예: 다음 롱폼 1순위, 썸네일 대비 더 키우기..." style="flex:1;background:#070c16;border:1px solid var(--border-subtle);color:var(--text-bright);padding:8px 10px;border-radius:8px;font-size:12px;">' +
+      '<button type="button" id="btn-plan-save-note" class="btn btn-cyan btn-sm" data-key="' + esc(item.key) + '">💾 저장</button>' +
+    '</div>' +
+    (gPlanNoteStatus ? '<div style="font-size:11px;color:#6ee7b7;margin-top:6px;">' + esc(gPlanNoteStatus) + '</div>' : '') +
+  '</div>';
+
+  if (isYt) {
+    const g = item.gates || {};
+    const ap = g.afterPublish || {};
+    const ing = item.ingredients || {};
+    const yo = item.youtubeOutcome || null;
+    const chk = (ok, label) => '<span class="plan-chip ' + (ok ? 'ok' : 'muted') + '">' + (ok ? '✅ ' : '⬜ ') + esc(label) + '</span>';
+
+    bodyHtml += '<div class="plan-drawer-sec">' +
+      '<h4>🚦 3대 관문 & 사후 마무리 도장</h4>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+        chk(g.sheetApproved, '1관문 시트 승인') +
+        chk(g.renderApproved, '2관문 렌더 승인') +
+        chk(g.uploadedOrScheduled, '3관문 업로드·예약') +
+        chk(ap.posted, '고정 댓글 게시') +
+        chk(ap.pinned, '댓글 상단 고정') +
+        chk(ap.aiMarked, 'AI 표시') +
+        chk(ap.playlistLinked, '재생목록') +
+        chk(ap.subtitlesPublished, '한국어 자막') +
+      '</div></div>';
+
+    bodyHtml += '<div class="plan-drawer-sec">' +
+      '<h4>🧪 기획 재료 · 시험 변수 · 지식서랍</h4>' +
+      '<div style="display:flex;flex-direction:column;gap:6px;font-size:12px;line-height:1.55;">' +
+        (ing.audienceBridge ? '<div><b style="color:var(--text-bright)">시청자 고민 연결:</b> ' + esc(ing.audienceBridge) + '</div>' : '') +
+        (ing.testVariables?.length ? '<div><b style="color:var(--text-bright)">이번 편 시험 변수:</b> ' + esc(ing.testVariables.join(' / ')) + '</div>' : '') +
+        (ing.blindReview ? '<div><b style="color:var(--text-bright)">백지 눈 검수:</b> ' + esc(ing.blindReview) + '</div>' : '') +
+        (ing.aiRecommendation ? '<div><b style="color:var(--text-bright)">AI 추천 조합:</b> ' + esc(ing.aiRecommendation) + '</div>' : '') +
+        (ing.drawerRefs?.length
+          ? '<div><b style="color:var(--text-bright)">참고 지식서랍:</b> ' + ing.drawerRefs.map(r => esc(r.id + (r.why ? '(' + r.why + ')' : ''))).join(', ') + '</div>'
+          : '<div style="color:var(--text-muted)">참고 지식서랍: 연결 없음</div>') +
+        (ing.pitchReason ? '<div><b style="color:var(--text-bright)">피치 판단 이유:</b> ' + esc(ing.pitchReason) + '</div>' : '') +
+      '</div></div>';
+
+    if (yo) {
+      const nOr = (v, suffix) => (typeof v === 'number' ? fmt.format(v) + (suffix || '') : '집계 중');
+      bodyHtml += '<div class="plan-drawer-sec">' +
+        '<h4>📊 7일 실측 · 3쌍 A/B · 4축 병목 <span class="plan-chip ' + (yo.ready ? 'ok' : 'warn') + '" style="margin-left:6px">' + esc(yo.confidence || '집계 전') + '</span></h4>' +
+        '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px;font-size:12px;">' +
+          '<div><div style="color:var(--text-muted);font-size:11px">7일 조회</div><b>' + esc(nOr(yo.views7d, '회')) + '</b></div>' +
+          '<div><div style="color:var(--text-muted);font-size:11px">노출 / CTR</div><b>' + esc(yo.impressions7d != null ? fmt.format(yo.impressions7d) + ' / ' + (yo.ctr7d != null ? yo.ctr7d + '%' : '-') : '집계 중') + '</b></div>' +
+          '<div><div style="color:var(--text-muted);font-size:11px">시청 지속 / 구독</div><b>' + esc((yo.avgViewPct != null ? yo.avgViewPct + '%' : '집계 중') + (yo.subs7d != null ? ' · +' + yo.subs7d : '')) + '</b></div>' +
+        '</div>' +
+        (yo.bottleneck ? '<div style="font-size:12px;color:#fcd34d;margin-bottom:6px;"><b>4축 병목:</b> ' + esc(yo.bottleneck) + '</div>' : '') +
+        (yo.abTest ? '<div style="font-size:12px;color:#67e8f9;"><b>3쌍 A/B:</b> ' + esc(yo.abTest.state === 'running' ? '진행 중' : '완료') + (yo.abTest.headline ? ' — ' + esc(yo.abTest.headline) : '') + '</div>' : '') +
+        (!yo.ready && yo.settleDueDate ? '<div style="font-size:11px;color:var(--text-muted);margin-top:4px;">7일 정산 예정: ' + esc(yo.settleDueDate) + (yo.daysUntilSettle != null ? ' (' + (yo.daysUntilSettle <= 0 ? '정산 가능' : 'D-' + yo.daysUntilSettle) + ')' : '') + '</div>' : '') +
+      '</div>';
+    }
+
+    if (item.derivatives) {
+      const dv = item.derivatives;
+      bodyHtml += '<div class="plan-drawer-sec">' +
+        '<h4>🔗 롱폼 원소스 파생 체인 (3종)</h4>' +
+        '<div style="display:flex;flex-direction:column;gap:6px;font-size:12px;">' +
+          '<div>📱 <b>짝 쇼츠:</b> <span class="plan-chip ' + planDerivChipClass(dv.shorts.status) + '">' + esc(dv.shorts.label) + '</span> ' + (dv.shorts.title ? esc(dv.shorts.title) : '') + '</div>' +
+          '<div>📘 <b>영어 블로그:</b> <span class="plan-chip ' + planDerivChipClass(dv.englishBlog.status) + '">' + esc(dv.englishBlog.label) + '</span> ' + (dv.englishBlog.url ? '<a href="' + esc(dv.englishBlog.url) + '" target="_blank" rel="noopener" style="color:var(--accent-cyan)">글 열기 ↗</a>' : '') + (dv.englishBlog.indexState ? ' · 색인: ' + esc(dv.englishBlog.indexState) : '') + '</div>' +
+          '<div>💬 <b>커뮤니티 퀴즈:</b> <span class="plan-chip ' + planDerivChipClass(dv.communityQuiz.status) + '">' + esc(dv.communityQuiz.label) + (dv.communityQuiz.count > 1 ? ' ' + dv.communityQuiz.count + '건' : '') + '</span></div>' +
+        '</div></div>';
+    }
+  } else {
+    const bs = item.blogSignals || {};
+    bodyHtml += '<div class="plan-drawer-sec">' +
+      '<h4>🎯 블로그 기획 근거 · 계절 상승 · 상위 글 빈틈</h4>' +
+      '<div style="display:flex;flex-direction:column;gap:6px;font-size:12px;line-height:1.55;">' +
+        (bs.cluster ? '<div><b style="color:var(--text-bright)">갈래:</b> ' + esc(bs.cluster) + '</div>' : '') +
+        (bs.targetKeyword ? '<div><b style="color:var(--text-bright)">주 검색어:</b> ' + esc(bs.targetKeyword) + (bs.searchVolumeTotal != null ? ' (월 ' + fmt.format(bs.searchVolumeTotal) + '회)' : '') + '</div>' : '') +
+        (bs.seasonalLift != null ? '<div style="color:#6ee7b7"><b>📈 계절 상승:</b> ' + esc((bs.upcomingMonth || '') + '월 ' + bs.seasonalLift + '배') + '</div>' : '') +
+        (bs.gaps?.length ? '<div><b style="color:var(--text-bright)">상위 글 빈틈 (' + bs.gaps.length + '):</b><ul style="margin:4px 0 0;padding-left:18px;">' + bs.gaps.map(g => '<li>' + esc(g) + '</li>').join('') + '</ul></div>' : '') +
+        (bs.sources?.length ? '<div><b style="color:var(--text-bright)">공식 출처 (' + bs.sources.length + '):</b> ' + esc(bs.sources.slice(0, 3).join(' · ')) + '</div>' : '') +
+      '</div></div>';
+
+    bodyHtml += '<div class="plan-drawer-sec">' +
+      '<h4>🔎 구글 색인 & 28일 실측</h4>' +
+      '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px;">' +
+        '<span class="plan-chip ' + planIndexChipClass(bs.indexState) + '">색인: ' + esc(bs.indexState || '집계 전') + '</span>' +
+        '<span>28일 노출: <b>' + esc(bs.impressions28d != null ? fmt.format(bs.impressions28d) : '집계 전') + '</b></span>' +
+        '<span>클릭: <b>' + esc(bs.clicks28d != null ? fmt.format(bs.clicks28d) : '집계 전') + '</b></span>' +
+      '</div>' +
+      (item.channel === 'blog_tech' && gPlanningBoard?.coupangLocalSummary
+        ? '<div style="font-size:11px;color:var(--text-muted);margin-top:8px;">🔒 쿠팡 최근 28일(로컬 읽기 전용 · 저장소 미기록): 클릭 ' + esc(gPlanningBoard.coupangLocalSummary.clicks ?? '기록 없음') + ' · 주문 ' + esc(gPlanningBoard.coupangLocalSummary.orders ?? '기록 없음') + '</div>'
+        : '') +
+    '</div>';
+
+    if (bs.hasDraft && bs.draftPreview) {
+      bodyHtml += '<div class="plan-drawer-sec">' +
+        '<h4>📄 본문 초안 미리보기</h4>' +
+        '<div style="font-size:12px;color:var(--text-normal);line-height:1.6;white-space:pre-wrap;">' + esc(bs.draftPreview) + '</div>' +
+      '</div>';
+    }
+  }
+
+  // Layer 3 Action Links
+  const actionLinks = [];
+  if (item.links?.sheetUrl) actionLinks.push('<a class="btn btn-cyan btn-sm" href="' + esc(item.links.sheetUrl) + '" target="_blank" rel="noopener">📝 비교 시트 전체 열기 ↗</a>');
+  if (item.links?.youtubeUrl) actionLinks.push('<a class="btn btn-sm" href="' + esc(item.links.youtubeUrl) + '" target="_blank" rel="noopener">▶️ 유튜브 영상 보기 ↗</a>');
+  if (item.links?.blogUrl) actionLinks.push('<a class="btn btn-cyan btn-sm" href="' + esc(item.links.blogUrl) + '" target="_blank" rel="noopener">🌐 공개 글 열기 ↗</a>');
+
+  return '<div class="plan-drawer-backdrop" id="plan-drawer-backdrop"></div>' +
+    '<aside class="plan-drawer" role="dialog" aria-label="기획 상세">' +
+      '<div class="plan-drawer-head">' +
+        '<div style="min-width:0;">' +
+          '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">' +
+            '<span class="plan-chip info">' + esc(item.channelLabel) + '</span>' +
+            '<span class="plan-chip ' + planStateChipClass(item.state) + '">' + esc(item.stateLabel) + ' · ' + esc(item.subStage) + '</span>' +
+            (item.isLegacy ? '<span class="plan-chip muted">구 기획(참고)</span>' : '') +
+          '</div>' +
+          '<h3 style="margin:0;font-size:16px;color:var(--text-bright);line-height:1.4;">' + esc(item.title) + '</h3>' +
+        '</div>' +
+        '<button type="button" class="btn btn-sm" id="btn-plan-drawer-close" aria-label="닫기">✕</button>' +
+      '</div>' +
+      '<div class="plan-drawer-body">' +
+        (actionLinks.length ? '<div style="display:flex;gap:8px;flex-wrap:wrap;">' + actionLinks.join('') + '</div>' : '') +
+        bodyHtml +
+      '</div>' +
+    '</aside>';
+}
+
+function renderPlanningTab() {
+  const board = gPlanningBoard;
+  if (!board) {
+    return '<div class="bento-grid"><div class="bento-card col-12" style="padding:40px;text-align:center;">' +
+      '<div class="card-title">📋 기획 리스트</div>' +
+      '<p style="color:var(--text-muted);margin-top:8px;">유튜브·블로그 통합 기획 데이터를 불러오는 중입니다...</p>' +
+    '</div></div>';
+  }
+
+  const sig = board.loopSignals || {};
+  const dec = sig.decisions || {};
+  const out = sig.outcomesDue || {};
+  const gap = sig.gapsAndIndex || {};
+  const rdy = sig.readiness || {};
+  const cs = board.countsByState || {};
+  const cc = board.countsByChannel || {};
+  const filtered = getFilteredPlanningItems(board);
+  const selectedItem = gPlanSelectedKey ? (board.items || []).find(it => it.key === gPlanSelectedKey) || null : null;
+
+  const sigCard = (key, icon, title, num, sub, accent) =>
+    '<button type="button" class="plan-signal-card ' + (gPlanSignalFilter === key ? 'active' : '') + '" data-plan-signal="' + esc(key) + '">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">' +
+        '<span style="font-size:12px;font-weight:800;color:' + accent + ';">' + icon + ' ' + esc(title) + '</span>' +
+        '<span style="font-size:20px;font-weight:900;color:var(--text-bright);">' + fmt.format(num || 0) + '</span>' +
+      '</div>' +
+      '<div style="font-size:11px;color:var(--text-muted);line-height:1.45;">' + esc(sub) + '</div>' +
+    '</button>';
+
+  let html = '<div class="bento-grid">' +
+    '<div class="bento-card col-12" style="display:flex;flex-direction:column;gap:14px;">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">' +
+        '<div>' +
+          '<div class="card-title" style="color:var(--accent-cyan);margin-bottom:2px;">UNIFIED PLANNING LOOP</div>' +
+          '<h2 style="font-family:var(--font-display);font-size:21px;color:var(--text-bright);margin:0;">📋 통합 기획 리스트 (유튜브 · 가전/영어 블로그 · 파생 루프)</h2>' +
+          '<div class="card-subtext">실제 진행 증거 역순 자동 판정 · 줄 클릭 시 오른쪽 상세 창 열기 · 대표님 우선순위/메모 두 PC 자동 동기화</div>' +
+        '</div>' +
+        '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">' +
+          (board.blogPaused ? '<span class="plan-chip danger">⚠️ 가전 블로그 발행 멈춤</span>' : '') +
+          '<a class="btn btn-sm btn-cyan" href="/transform-sheets" target="_blank" rel="noopener">📝 비교 시트 전체 목록 ↗</a>' +
+          '<button type="button" class="btn btn-sm" id="btn-plan-refresh">↻ 새로고침</button>' +
+        '</div>' +
+      '</div>' +
+
+      '<div>' +
+        '<div style="font-size:11px;font-weight:800;color:var(--text-muted);margin-bottom:8px;">⚡ 지금 루프 신호 (카드를 누르면 해당 항목만 바로 걸러 봅니다)</div>' +
+        '<div class="plan-signal-grid">' +
+          sigCard('decisions', '🚦', '대표님 결정 · 막힘', dec.count, '승인 대기 ' + (dec.approvalCount || 0) + ' · 차단 사유 ' + (dec.blockedCount || 0) + (dec.blogPaused ? ' · 블로그 멈춤' : ''), '#fda4af') +
+          sigCard('outcomesDue', '📊', '결과 임박 · A/B 실험', out.count, '7일 정산 임박 ' + (out.settlingSoonCount || 0) + ' · 3쌍 A/B 진행 중 ' + (out.abRunningCount || 0), '#67e8f9') +
+          sigCard('gapsAndIndex', '🔗', '파생 누락 · 색인 경고', gap.count, '영어 블로그 후보 ' + (gap.englishCandidatesCount || 0) + ' · 구글 색인 경고 ' + (gap.blogIndexIssueCount || 0), '#fcd34d') +
+          sigCard('readiness', '🧰', '다음 기획 재료 상태', rdy.count, '지식서랍 미사용 ' + (rdy.unusedDrawerCards || 0) + '/' + (rdy.readyDrawerCards || 0) + '장 · 가전 대기열 ' + (rdy.techQueueCount || 0) + ' · 다음 롱폼 목표 ' + (rdy.nextLongformTarget || ''), '#6ee7b7') +
+        '</div>' +
+      '</div>' +
+    '</div>';
+
+  // 필터 바
+  const stPill = (val, label, cnt) =>
+    '<button type="button" class="btn btn-sm ' + (gPlanStateFilter === val ? 'btn-cyan' : '') + ' btn-plan-state" data-state="' + val + '">' + esc(label) + ' (' + (cnt || 0) + ')</button>';
+  const chPill = (val, label, cnt) =>
+    '<button type="button" class="btn btn-sm ' + (gPlanChannelFilter === val ? 'btn-magenta' : '') + ' btn-plan-channel" data-channel="' + val + '">' + esc(label) + (cnt != null ? ' (' + cnt + ')' : '') + '</button>';
+
+  html += '<div class="bento-card col-12" style="display:flex;flex-direction:column;gap:10px;padding:14px 16px;">' +
+    '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' +
+      stPill('ALL', '전체 상태', board.totalActive) +
+      stPill('approval', '승인 대기', cs.approval) +
+      stPill('in_progress', '기획·제작 중', cs.in_progress) +
+      stPill('scheduled', '예약됨', cs.scheduled) +
+      stPill('published', '공개 완료', cs.published) +
+      stPill('dropped', '보류·폐기', cs.dropped) +
+      (gPlanSignalFilter ? '<button type="button" class="btn btn-sm" id="btn-plan-clear-signal" style="border-color:var(--accent-amber);color:var(--accent-amber);">✕ 신호 필터 해제</button>' : '') +
+    '</div>' +
+    '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:space-between;">' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' +
+        chPill('ALL', '전체 채널', null) +
+        chPill('youtube_longform', '🎬 롱폼', cc.youtube_longform) +
+        chPill('youtube_shorts', '📱 쇼츠', cc.youtube_shorts) +
+        chPill('blog_tech', '🔌 가전 블로그', cc.blog_tech) +
+        chPill('blog_english', '📘 영어 블로그', cc.blog_english) +
+      '</div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
+        '<select id="plan-owner-filter" style="background:#070c16;color:var(--text-normal);border:1px solid var(--border-subtle);border-radius:7px;padding:5px 8px;font-size:12px;">' +
+          '<option value="ALL"' + (gPlanOwnerFilter === 'ALL' ? ' selected' : '') + '>대표님 표시: 전체</option>' +
+          '<option value="PRIORITY"' + (gPlanOwnerFilter === 'PRIORITY' ? ' selected' : '') + '>🔥 우선 표시만</option>' +
+          '<option value="MEMO"' + (gPlanOwnerFilter === 'MEMO' ? ' selected' : '') + '>📝 메모 있음</option>' +
+        '</select>' +
+        '<select id="plan-sort-select" style="background:#070c16;color:var(--text-normal);border:1px solid var(--border-subtle);border-radius:7px;padding:5px 8px;font-size:12px;">' +
+          '<option value="stage"' + (gPlanSort === 'stage' ? ' selected' : '') + '>정렬: 진행 우선</option>' +
+          '<option value="priority"' + (gPlanSort === 'priority' ? ' selected' : '') + '>정렬: 우선순위순</option>' +
+          '<option value="latest"' + (gPlanSort === 'latest' ? ' selected' : '') + '>정렬: 최신순</option>' +
+          '<option value="views"' + (gPlanSort === 'views' ? ' selected' : '') + '>정렬: 7일 조회순</option>' +
+        '</select>' +
+        '<input id="plan-search-input" type="search" value="' + esc(gPlanQuery) + '" placeholder="제목·키워드·메모 검색..." style="background:#070c16;color:var(--text-bright);border:1px solid var(--border-subtle);border-radius:7px;padding:5px 10px;font-size:12px;width:190px;">' +
+        '<label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--text-muted);cursor:pointer;">' +
+          '<input type="checkbox" id="plan-legacy-toggle"' + (gPlanShowLegacy ? ' checked' : '') + '> 구 기획·예전 편 보기 (' + (board.legacyCount || 0) + '편)' +
+        '</label>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+
+  // 리스트 본체 (1층 5덩어리)
+  html += '<div class="bento-card col-12" style="padding:14px 16px;">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:12px;color:var(--text-muted);">' +
+      '<span>표시 중 <b style="color:var(--text-bright)">' + filtered.length + '건</b> (신 워크플로우 7일 정산 완료 ' + (board.newWorkflowReadyCount || 0) + '편 · 표본 부족 편은 가설로 표기)</span>' +
+      '<span>줄을 누르면 오른쪽 상세 창이 열립니다</span>' +
+    '</div>';
+
+  if (!filtered.length) {
+    html += '<div style="padding:36px;text-align:center;color:var(--text-muted);">조건에 맞는 기획 항목이 없습니다.</div>';
+  } else {
+    html += '<div class="plan-list-wrap">';
+    for (const it of filtered) {
+      const isSel = gPlanSelectedKey === it.key;
+      // 3열: 루프 연결 칩
+      let loopColHtml = '';
+      if (it.derivatives) {
+        const dv = it.derivatives;
+        loopColHtml = '<div style="display:flex;gap:4px;flex-wrap:wrap;">' +
+          '<span class="plan-chip ' + planDerivChipClass(dv.shorts.status) + '">📱' + esc(dv.shorts.label) + '</span>' +
+          '<span class="plan-chip ' + planDerivChipClass(dv.englishBlog.status) + '">📘' + esc(dv.englishBlog.label) + '</span>' +
+          '<span class="plan-chip ' + planDerivChipClass(dv.communityQuiz.status) + '">💬' + esc(dv.communityQuiz.label) + '</span>' +
+        '</div>';
+      } else if (it.channel === 'blog_tech') {
+        const bs = it.blogSignals || {};
+        loopColHtml = '<div style="display:flex;gap:4px;flex-wrap:wrap;">' +
+          (bs.seasonalLift != null ? '<span class="plan-chip ok">📈 ' + esc((bs.upcomingMonth || '') + '월 ' + bs.seasonalLift + '배') + '</span>' : '') +
+          (bs.gapsCount > 0 ? '<span class="plan-chip info">🎯 빈틈 ' + bs.gapsCount + '</span>' : '') +
+          (bs.sourcesCount > 0 ? '<span class="plan-chip muted">🔗 출처 ' + bs.sourcesCount + '</span>' : '') +
+        '</div>';
+      } else if (it.channel === 'blog_english') {
+        loopColHtml = '<div style="display:flex;gap:4px;flex-wrap:wrap;">' +
+          (it.links?.youtubeUrl ? '<span class="plan-chip info">🎬 유튜브 연계</span>' : '<span class="plan-chip muted">단독</span>') +
+          (it.blogSignals?.hasDraft ? '<span class="plan-chip ok">📄 초안</span>' : '') +
+        '</div>';
+      } else {
+        loopColHtml = '<div style="display:flex;gap:4px;flex-wrap:wrap;">' +
+          (it.links?.sheetUrl ? '<span class="plan-chip info">📝 시트</span>' : '<span class="plan-chip muted">' + esc(it.code) + '</span>') +
+          (it.ingredients?.drawerRefs?.length ? '<span class="plan-chip ok">📚 서랍 ' + it.ingredients.drawerRefs.length + '</span>' : '') +
+        '</div>';
+      }
+
+      // 4열: 결과·검증 1칸
+      let resultColHtml = '';
+      if (it.youtubeOutcome) {
+        const yo = it.youtubeOutcome;
+        if (it.state === 'published' && yo.ready) {
+          resultColHtml = '<div style="font-size:12px;">' +
+            '<b>' + (yo.views7d != null ? fmt.format(yo.views7d) + '회' : '집계 중') + '</b>' +
+            (yo.unifiedVerdict ? ' · <span style="color:#6ee7b7">' + esc(yo.unifiedVerdict) + '</span>' : '') +
+            '<div style="font-size:11px;color:var(--text-muted);margin-top:2px;">' + esc(yo.confidence) + (yo.bottleneck ? ' · ' + esc(yo.bottleneck.slice(0, 26)) : '') + '</div>' +
+          '</div>';
+        } else if (it.state === 'published') {
+          resultColHtml = '<div style="font-size:12px;display:flex;flex-direction:column;gap:3px;">' +
+            '<span class="plan-chip warn">⏳ 집계 ' + esc(yo.daysUntilSettle != null ? (yo.daysUntilSettle <= 0 ? '정산 가능' : 'D-' + yo.daysUntilSettle) : '중') + '</span>' +
+            (yo.abTest?.state === 'running' ? '<span class="plan-chip info">🧪 3쌍 A/B 진행 중</span>' : '') +
+          '</div>';
+        } else if (it.state === 'scheduled') {
+          resultColHtml = '<div style="font-size:12px;color:#fcd34d;">📅 ' + esc(formatPlanDateKst(it.scheduledAt) || '예약됨') + '</div>';
+        } else {
+          resultColHtml = '<div style="font-size:11px;color:var(--text-muted);">' + esc(it.subStage) + '</div>';
+        }
+      } else if (it.blogSignals) {
+        const bs = it.blogSignals;
+        resultColHtml = '<div style="font-size:12px;display:flex;flex-direction:column;gap:3px;">' +
+          '<span class="plan-chip ' + planIndexChipClass(bs.indexState) + '">색인: ' + esc(bs.indexState) + '</span>' +
+          (bs.impressions28d != null ? '<span style="font-size:11px;color:var(--text-muted);">28일 노출 ' + fmt.format(bs.impressions28d) + ' · 클릭 ' + fmt.format(bs.clicks28d || 0) + '</span>' : (it.scheduledAt ? '<span style="font-size:11px;color:#fcd34d;">📅 ' + esc(formatPlanDateKst(it.scheduledAt)) + '</span>' : '')) +
+        '</div>';
+      } else {
+        resultColHtml = '<div style="font-size:11px;color:var(--text-muted);">' + esc(it.subStage) + '</div>';
+      }
+
+      // 5열: 대표님 표시
+      const ownerColHtml = '<div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end;">' +
+        '<div style="display:flex;gap:4px;align-items:center;">' +
+          planPriorityBadgeHtml(it.ownerNote) +
+          '<button type="button" class="btn btn-sm btn-plan-quick-memo" data-plan-open="' + esc(it.key) + '" title="상세·메모 편집" style="padding:3px 7px;font-size:11px;">✏️</button>' +
+        '</div>' +
+        (it.ownerNote?.memo ? '<div style="font-size:11px;color:#bae6fd;max-width:145px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="' + esc(it.ownerNote.memo) + '">' + esc(it.ownerNote.memo) + '</div>' : '') +
+      '</div>';
+
+      html += '<div class="plan-row' + (isSel ? ' selected' : '') + (it.isLegacy ? ' legacy' : '') + '" data-plan-open="' + esc(it.key) + '">' +
+        // 1열: 정체·상태 + 빨간 막힘 배지
+        '<div style="display:flex;flex-direction:column;gap:4px;">' +
+          '<div style="display:flex;gap:4px;flex-wrap:wrap;">' +
+            '<span class="plan-chip info">' + esc(it.channelLabel) + '</span>' +
+            '<span class="plan-chip ' + planStateChipClass(it.state) + '">' + esc(it.stateLabel) + '</span>' +
+          '</div>' +
+          '<div style="font-size:11px;color:var(--text-muted);">' + esc(it.code + ' · ' + it.subStage) + '</div>' +
+          (it.blockers?.length ? '<span class="plan-chip danger">🚨 막힘 ' + it.blockers.length + '</span>' : '') +
+        '</div>' +
+        // 2열: 제목 + 핵심 1줄
+        '<div style="min-width:0;">' +
+          '<div style="font-weight:700;font-size:13.5px;color:var(--text-bright);line-height:1.35;margin-bottom:3px;">' + esc(it.title) + '</div>' +
+          (it.coreLine ? '<div style="font-size:11.5px;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="' + esc(it.coreLine) + '">' + esc(it.coreLine) + '</div>' : '') +
+        '</div>' +
+        // 3열
+        loopColHtml +
+        // 4열
+        resultColHtml +
+        // 5열
+        ownerColHtml +
+      '</div>';
+    }
+    html += '</div>';
+  }
+
+  html += '</div></div>' +
+    '<div id="plan-drawer-host">' + (selectedItem ? renderPlanningDetailDrawer(selectedItem) : '') + '</div>';
+  return html;
+}
+
+function bindPlanningEvents() {
+  const root = document.getElementById('tab-content-root');
+  if (!root) return;
+
+  root.querySelectorAll('[data-plan-signal]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const k = btn.dataset.planSignal || '';
+      gPlanSignalFilter = (gPlanSignalFilter === k) ? '' : k;
+      renderCurrentTab();
+    });
+  });
+
+  const clearSig = document.getElementById('btn-plan-clear-signal');
+  if (clearSig) clearSig.addEventListener('click', () => { gPlanSignalFilter = ''; renderCurrentTab(); });
+
+  root.querySelectorAll('.btn-plan-state').forEach(btn => {
+    btn.addEventListener('click', () => { gPlanStateFilter = btn.dataset.state || 'ALL'; renderCurrentTab(); });
+  });
+  root.querySelectorAll('.btn-plan-channel').forEach(btn => {
+    btn.addEventListener('click', () => { gPlanChannelFilter = btn.dataset.channel || 'ALL'; renderCurrentTab(); });
+  });
+
+  const ownerSel = document.getElementById('plan-owner-filter');
+  if (ownerSel) ownerSel.addEventListener('change', (e) => { gPlanOwnerFilter = e.target.value || 'ALL'; renderCurrentTab(); });
+  const sortSel = document.getElementById('plan-sort-select');
+  if (sortSel) sortSel.addEventListener('change', (e) => { gPlanSort = e.target.value || 'stage'; renderCurrentTab(); });
+  const searchInput = document.getElementById('plan-search-input');
+  if (searchInput) searchInput.addEventListener('input', (e) => { gPlanQuery = e.target.value || ''; renderCurrentTab(); });
+  const legacyCb = document.getElementById('plan-legacy-toggle');
+  if (legacyCb) legacyCb.addEventListener('change', (e) => { gPlanShowLegacy = Boolean(e.target.checked); renderCurrentTab(); });
+
+  const refreshBtn = document.getElementById('btn-plan-refresh');
+  if (refreshBtn) {
+    refreshBtn.addEventListener('click', async () => {
+      const res = await fetch('/api/planning-board').catch(() => null);
+      if (res && res.ok) gPlanningBoard = await res.json();
+      renderCurrentTab();
+    });
+  }
+
+  root.querySelectorAll('[data-plan-open]').forEach(el => {
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      gPlanSelectedKey = el.dataset.planOpen || null;
+      gPlanNoteStatus = '';
+      renderCurrentTab();
+    });
+  });
+
+  const closeDrawer = () => { gPlanSelectedKey = null; gPlanNoteStatus = ''; renderCurrentTab(); };
+  const closeBtn = document.getElementById('btn-plan-drawer-close');
+  if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+  const backdrop = document.getElementById('plan-drawer-backdrop');
+  if (backdrop) backdrop.addEventListener('click', closeDrawer);
+
+  // 우선순위 선택 및 메모 저장
+  let draftPriority = null;
+  const selItem = gPlanSelectedKey ? (gPlanningBoard?.items || []).find(it => it.key === gPlanSelectedKey) : null;
+  if (selItem) draftPriority = selItem.ownerNote?.priority || '';
+
+  root.querySelectorAll('.btn-plan-prio').forEach(btn => {
+    btn.addEventListener('click', () => {
+      draftPriority = btn.dataset.prio || '';
+      root.querySelectorAll('.btn-plan-prio').forEach(b => b.classList.toggle('btn-cyan', (b.dataset.prio || '') === draftPriority));
+    });
+  });
+
+  const saveBtn = document.getElementById('btn-plan-save-note');
+  if (saveBtn) {
+    saveBtn.addEventListener('click', async () => {
+      const key = saveBtn.dataset.key || '';
+      const memoEl = document.getElementById('plan-drawer-memo-input');
+      const memo = memoEl ? memoEl.value : '';
+      saveBtn.disabled = true;
+      try {
+        const res = await fetch('/api/planning-board/note', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ key, priority: draftPriority || '', memo }),
+        });
+        const j = await res.json();
+        if (!res.ok) throw new Error(j.error || '저장 실패');
+        if (j.board) gPlanningBoard = j.board;
+        gPlanNoteStatus = '저장 완료 (다른 PC 자동 동기화 대기열에 올렸습니다)';
+        renderCurrentTab();
+      } catch (err) {
+        gPlanNoteStatus = '오류: ' + err.message;
+        renderCurrentTab();
+      }
+    });
+  }
+}
+
 function renderKnowledgeDrawerTab() {
   return '<div class="bento-grid">' + renderKnowledgeDrawerCardHtml() + '</div>';
 }
@@ -3578,8 +4215,8 @@ function renderKnowledgeDrawerCardHtml() {
     ['paste', '📋 직접 붙여넣기', '출처 링크·메모 (선택 — 제목은 아래 본문 첫 줄에서 자동 추출)'],
   ];
   const curKindMeta = kindMeta.find((x) => x[0] === gDrawerInputKind) || kindMeta[0];
-  const line1 = Array.isArray(gDesignDrawer?.intentLine1) ? gDesignDrawer.intentLine1 : ['강의·노하우'];
-  const line2 = Array.isArray(gDesignDrawer?.intentLine2) ? gDesignDrawer.intentLine2 : ['색·배색', '자막·타이포', '모션·전환', '편집 호흡', '썸네일·후킹'];
+  const line1 = Array.isArray(gDesignDrawer?.intentLine1) ? gDesignDrawer.intentLine1 : ['강의·노하우', '대본·스토리텔링'];
+  const line2 = Array.isArray(gDesignDrawer?.intentLine2) ? gDesignDrawer.intentLine2 : ['화면 구도·레이아웃', '모션·전환', '색·배색', '자막·타이포', '편집 호흡', '썸네일·후킹'];
   const kindBadge = (k) => k === 'image' ? '🖼️ 이미지' : k === 'web' ? '🌐 웹' : k === 'paste' ? '📋 붙여넣기' : '🎬 영상';
   const queueBatchSize = Number(gDesignDrawer?.queueBatchSize) || 3;
   const queuedCount = gDesignDrawer?.queueSummary?.totalQueued ?? drawerItems.filter((x) => (x.status || 'queued') === 'queued').length;
@@ -3598,7 +4235,10 @@ function renderKnowledgeDrawerCardHtml() {
         '<span class="card-title">📚 지식서랍 (' + drawerItems.length + '건 · 수시 입력 · Y1→Y2~Y4·B2·E2→Y6)</span>' +
         '<div class="card-subtext" style="font-size:12px;margin-top:2px;color:#94a3b8">매일 수집이 아니라 원할 때 수시 입력 · 영상은 필요한 시점만 캡처 후 원본 삭제 · 이미지는 구글 드라이브 공용 폴더 전용</div>' +
       '</div>' +
-      '<span class="tag-chip" style="font-size:11px;padding:3px 9px;background:rgba(251,191,36,0.14);color:#fcd34d;white-space:nowrap">대기 ' + queuedCount + '건 (1회 최대 ' + queueBatchSize + '편 처리)</span>' +
+      '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">' +
+        '<button id="btn-drawer-copy-master-prompt" type="button" class="btn btn-sm" style="font-size:11.5px;padding:4px 10px;background:rgba(56,189,248,0.16);color:#7dd3fc;border:1px solid rgba(56,189,248,0.35);white-space:nowrap" title="제미나이 스킬 지침에 1번 저장해 두고 링크만 던져 우리 양식·추천 태그까지 뽑아 쓰는 고정 프롬프트(현재 1·2·3줄 태그 자동 반영)">📋 제미나이 고정 프롬프트 복사</button>' +
+        '<span class="tag-chip" style="font-size:11px;padding:3px 9px;background:rgba(251,191,36,0.14);color:#fcd34d;white-space:nowrap">대기 ' + queuedCount + '건 (1회 최대 ' + queueBatchSize + '편 처리)</span>' +
+      '</div>' +
     '</div>' +
     '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">' +
       kindMeta.map((km) => {
@@ -3616,8 +4256,24 @@ function renderKnowledgeDrawerCardHtml() {
       '<span id="drawer-image-name" class="card-subtext" style="color:#94a3b8">' + esc(gDrawerImageName ? '선택됨: ' + gDrawerImageName : '이미지 링크 대신 PC 이미지 파일을 올릴 수도 있습니다') + '</span>' +
       '<button id="btn-drawer-clear-image" type="button" class="btn btn-sm" style="display:' + (gDrawerImageName ? 'inline-flex' : 'none') + ';font-size:11px;padding:2px 8px">× 해제</button>' +
     '</div>' +
+    '<div id="drawer-video-ts-wrap" style="display:' + (gDrawerInputKind === 'video' ? 'block' : 'none') + ';margin-bottom:8px;padding:8px 10px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(56,189,248,0.2)">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px">' +
+        '<span style="font-size:11.5px;color:#bae6fd;font-weight:700">⏱️ 시점·구간 목록 또는 제미나이 Gem 답변 붙여넣기 (선택 — 비우면 3초 저장, 넣으면 1클릭 저장+추출)</span>' +
+        '<div style="display:flex;gap:4px;flex-wrap:wrap">' +
+          [['auto', '자동([정지]/[모션])'], ['still', '정지 1장'], ['motion', '모션 연속 4~6장']].map((opt) => {
+            const on = gDrawerCaptureMode === opt[0];
+            return '<button type="button" class="btn btn-sm btn-drawer-cap-mode" data-mode="' + esc(opt[0]) + '" style="font-size:10.5px;padding:2px 8px;' + (on ? 'background:#38bdf8;color:#030712;font-weight:700;' : 'background:rgba(148,163,184,0.14);color:#cbd5e1;') + '">' + esc(opt[1]) + '</button>';
+          }).join('') +
+        '</div>' +
+      '</div>' +
+      '<textarea id="drawer-timestamps-input" rows="3" placeholder="예:&#10;[정지] 00:00:00 | 오프닝 타이틀 분할 구도&#10;[모션] 00:01:21~00:01:24 | 무질서→질서 전환 움직임&#10;(또는 제미나이 Gem 답변 전체를 붙여넣으면 카드 생성+안전선 검사+프레임 추출을 1번에 처리합니다)" style="width:100%;padding:7px 9px;border-radius:6px;border:1px solid var(--border-subtle);background:#05070c;color:var(--text-bright);font-size:11.5px;resize:vertical">' + esc(gDrawerTimestampsDraft) + '</textarea>' +
+    '</div>' +
     '<div id="drawer-paste-wrap" style="display:' + (gDrawerInputKind === 'paste' || gDrawerInputKind === 'web' ? 'block' : 'none') + ';margin-bottom:8px">' +
-      '<textarea id="drawer-paste-input" rows="3" placeholder="' + (gDrawerInputKind === 'paste' ? '글·강의 본문을 그대로 붙여넣어 주세요' : '네이버 블로그처럼 링크 읽기가 막힌 사이트면 여기에 본문을 붙여넣어도 됩니다') + '" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border-subtle);background:#05070c;color:var(--text-bright);font-size:12px;resize:vertical">' + esc(gDrawerPasteDraft) + '</textarea>' +
+      '<textarea id="drawer-paste-input" rows="4" placeholder="' + (gDrawerInputKind === 'paste' ? '글·강의 본문이나 제미나이 Gem 분석 답변을 그대로 붙여넣어 주세요 (Gem 양식 자동 감지 → 1클릭 카드 등록·프레임 추출)' : '네이버 블로그처럼 링크 읽기가 막힌 사이트면 여기에 본문을 붙여넣어도 됩니다') + '" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border-subtle);background:#05070c;color:var(--text-bright);font-size:12px;resize:vertical">' + esc(gDrawerPasteDraft) + '</textarea>' +
+      '<div id="drawer-paste-hint-row" style="display:none;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:5px;padding:5px 8px;border-radius:6px;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.25);font-size:11px;color:#bae6fd">' +
+        '<span id="drawer-paste-detect-badge"></span>' +
+        '<label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;color:#e2e8f0"><input id="drawer-paste-extract-chk" type="checkbox"' + (gDrawerPasteExtractFrames ? ' checked' : '') + '> 타임스탬프 프레임 함께 따기</label>' +
+      '</div>' +
     '</div>' +
     '<div style="display:flex;flex-direction:column;gap:5px;margin-bottom:8px">' +
       '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">' +
@@ -3706,24 +4362,34 @@ function renderKnowledgeDrawerCardHtml() {
         const mediaUrl = (p) => '/api/design-drawer/media?path=' + encodeURIComponent(String(p || ''));
         const rawSrc = String(it.source || '').trim();
         const safeHttpSource = (rawSrc.toLowerCase().startsWith('https://') || rawSrc.toLowerCase().startsWith('http://')) ? rawSrc : '';
+        const manualFrames = [];
+        if (Array.isArray(it.manualCaptures)) {
+          it.manualCaptures.forEach((mp) => {
+            const mTag = mp.mode === 'motion' ? '모션' : '정지';
+            (mp.frames || []).forEach((fr) => {
+              if (fr && fr.path) manualFrames.push({t: fr.t, path: fr.path, reason: mp.text || mp.label || '', mode: mTag, label: mp.label || ''});
+            });
+          });
+        }
         const capFrames = [];
         if (an && Array.isArray(an.capturePoints)) {
           an.capturePoints.forEach((pt) => {
             (pt.frames || []).forEach((fr) => {
-              if (fr && fr.path) capFrames.push({t: fr.t, path: fr.path, reason: pt.reason || ''});
+              if (fr && fr.path) capFrames.push({t: fr.t, path: fr.path, reason: pt.reason || '', mode: pt.mode === 'range' ? '모션' : '정지', label: pt.reason || ''});
             });
           });
         }
-        const sceneFrames = !capFrames.length && Array.isArray(it.scenes)
-          ? it.scenes.filter((s) => s && s.image).slice(0, 6).map((s) => ({t: s.start ?? '', path: s.image, reason: '장면 ' + (s.n || '')}))
+        const mergedCapFrames = [...manualFrames, ...capFrames];
+        const sceneFrames = !mergedCapFrames.length && Array.isArray(it.scenes)
+          ? it.scenes.filter((s) => s && s.image).slice(0, 6).map((s) => ({t: s.start ?? '', path: s.image, reason: '장면 ' + (s.n || ''), mode: '장면', label: ''}))
           : [];
-        const allFrames = capFrames.length ? capFrames : sceneFrames;
+        const allFrames = mergedCapFrames.length ? mergedCapFrames : sceneFrames;
         const imagePreviewHtml = it.imagePath
           ? '<a href="' + esc(mediaUrl(it.imagePath)) + '" target="_blank" rel="noopener noreferrer" title="클릭하면 원본 크기로 열립니다" style="display:block;margin-top:6px"><img src="' + esc(mediaUrl(it.imagePath)) + '" loading="lazy" alt="' + esc(it.title || it.id) + '" style="width:100%;max-height:170px;object-fit:cover;border-radius:8px;border:1px solid var(--border-subtle);display:block"></a>'
           : '';
         const framesStripHtml = allFrames.length
           ? '<div style="display:flex;gap:6px;overflow-x:auto;padding:4px 0;margin-top:6px">' +
-              allFrames.map((fr) => '<a href="' + esc(mediaUrl(fr.path)) + '" target="_blank" rel="noopener noreferrer" title="' + esc((fr.reason ? fr.reason + ' · ' : '') + '클릭 시 원본 크기') + '" style="flex:0 0 auto;text-decoration:none;color:#cbd5e1;font-size:10px;text-align:center"><img src="' + esc(mediaUrl(fr.path)) + '" loading="lazy" alt="' + esc(fr.t + 's') + '" style="width:108px;height:62px;object-fit:cover;border-radius:6px;border:1px solid var(--border-subtle);display:block">' + (fr.t !== '' && fr.t !== undefined ? '<span>' + esc(fr.t) + '초</span>' : '') + '</a>').join('') +
+              allFrames.map((fr) => '<a href="' + esc(mediaUrl(fr.path)) + '" target="_blank" rel="noopener noreferrer" title="' + esc((fr.mode ? '[' + fr.mode + '] ' : '') + (fr.reason ? fr.reason + ' · ' : '') + '클릭 시 원본 크기') + '" style="flex:0 0 auto;width:116px;text-decoration:none;color:#cbd5e1;font-size:10px;text-align:center"><img src="' + esc(mediaUrl(fr.path)) + '" loading="lazy" alt="' + esc(fr.t + 's') + '" style="width:116px;height:66px;object-fit:cover;border-radius:6px;border:1px solid var(--border-subtle);display:block"><div style="margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + (fr.mode ? '<span style="color:' + (fr.mode === '모션' ? '#c4b5fd' : '#7dd3fc') + ';font-weight:700">[' + esc(fr.mode) + ']</span> ' : '') + (fr.t !== '' && fr.t !== undefined ? esc(fr.t) + '초' : '') + '</div>' + (fr.label ? '<div style="color:#94a3b8;font-size:9.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(fr.label) + '</div>' : '') + '</a>').join('') +
             '</div>'
           : '';
         const isRequested = Boolean(it.analysisRequestedAt);
@@ -3734,8 +4400,22 @@ function renderKnowledgeDrawerCardHtml() {
           : (isRequested
             ? '<button type="button" class="btn btn-sm btn-drawer-cancel-request" data-id="' + esc(it.id) + '" style="font-size:11px;padding:2px 8px;background:rgba(251,191,36,0.16);color:#fcd34d">✖ 요청 취소</button>'
             : '<label style="display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:2px 8px;border-radius:6px;border:1px solid rgba(56,189,248,0.34);background:rgba(56,189,248,0.08);color:#bae6fd;cursor:' + (disableCheck ? 'not-allowed' : 'pointer') + ';opacity:' + (disableCheck ? '0.45' : '1') + '" title="' + esc(disableCheck ? '한 번에 최대 ' + queueBatchSize + '건까지만 선택할 수 있습니다(토큰 절약)' : '선택 후 위 분석 요청 버튼을 누르면 AI가 우선 분석합니다') + '"><input type="checkbox" class="chk-drawer-select" data-id="' + esc(it.id) + '"' + (isChecked ? ' checked' : '') + (disableCheck ? ' disabled' : '') + '> 분석 선택</label>');
+        const isVideoCard = it.inputKind === 'video' || Boolean(safeHttpSource && /(?:youtube\\.com\\/|youtu\\.be\\/|vimeo\\.com\\/|tiktok\\.com\\/|shorts\\/)/i.test(safeHttpSource));
         const actionBtnsHtml = '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:7px">' +
           selectControlHtml +
+          (it.canEdit === true && it.hidden !== true
+            ? '<button type="button" class="btn btn-sm btn-drawer-edit" data-id="' + esc(it.id) + '" style="font-size:11px;padding:2px 8px;background:rgba(167,139,250,0.16);color:#c4b5fd">' + (gDrawerEditingId === it.id ? '✏️ 수정 닫기' : '✏️ 수정') + '</button>'
+            : '') +
+          (it.status !== 'merged' && it.hidden !== true
+            ? '<button type="button" class="btn btn-sm btn-drawer-copy-prompt" data-id="' + esc(it.id) + '" style="font-size:11px;padding:2px 8px;background:rgba(56,189,248,0.14);color:#7dd3fc">📋 요청문 복사</button>' +
+              '<button type="button" class="btn btn-sm btn-drawer-open-import" data-id="' + esc(it.id) + '" style="font-size:11px;padding:2px 8px;background:rgba(52,211,153,0.15);color:#6ee7b7">' + (gDrawerImportId === it.id ? '📥 입력 창 닫기' : (it.status === 'queued' ? '📥 외부 AI 답 붙이기' : '📥 외부 AI 답 보강')) + '</button>'
+            : '') +
+          (isVideoCard && it.status !== 'merged' && it.hidden !== true
+            ? '<button type="button" class="btn btn-sm btn-drawer-open-capture" data-id="' + esc(it.id) + '" style="font-size:11px;padding:2px 8px;background:rgba(251,191,36,0.15);color:#fde68a">' + (gDrawerCaptureId === it.id ? '📸 캡처 닫기' : '📸 시점 캡처') + '</button>'
+            : '') +
+          (it.externalDraft === true && it.hidden !== true
+            ? '<button type="button" class="btn btn-sm btn-drawer-confirm-fc" data-id="' + esc(it.id) + '" style="font-size:11px;padding:2px 8px;background:rgba(34,197,94,0.18);color:#86efac">✅ 팩트체크 완료</button>'
+            : '') +
           (safeHttpSource ? '<a href="' + esc(safeHttpSource) + '" target="_blank" rel="noopener noreferrer" class="btn btn-sm" style="font-size:11px;padding:2px 8px;text-decoration:none;background:rgba(56,189,248,0.12);color:#7dd3fc">🔗 원본 보기 ↗</a>' : '') +
           (it.hidden === true
             ? '<button type="button" class="btn btn-sm btn-drawer-unhide" data-id="' + esc(it.id) + '" style="font-size:11px;padding:2px 8px;background:rgba(34,197,94,0.16);color:#86efac">👁️ 숨김 해제</button>'
@@ -3746,6 +4426,61 @@ function renderKnowledgeDrawerCardHtml() {
             ? '<button type="button" class="btn btn-sm btn-drawer-delete" data-id="' + esc(it.id) + '" style="font-size:11px;padding:2px 8px;background:rgba(248,113,113,0.16);color:#fca5a5">🗑️ 삭제</button>'
             : '') +
         '</div>';
+        const allEditTags = [...line1, ...line2, ...customIntents];
+        const editPanelHtml = gDrawerEditingId === it.id
+          ? '<div class="drawer-edit-panel" style="margin-top:8px;padding:9px 10px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(167,139,250,0.4)">' +
+              '<div style="font-size:11.5px;font-weight:700;color:#c4b5fd;margin-bottom:6px">✏️ 분석 전 카드 태그·선택 메모 수정</div>' +
+              '<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:7px">' +
+                allEditTags.map((t) => {
+                  const on = gDrawerEditTags.includes(t);
+                  return '<button type="button" class="btn btn-sm btn-drawer-edit-tag" data-tag="' + esc(t) + '" style="font-size:11px;padding:2px 8px;' + (on ? 'background:#a78bfa;color:#030712;font-weight:700;' : '') + '">' + esc(t) + '</button>';
+                }).join('') +
+              '</div>' +
+              '<input id="drawer-edit-memo-input" type="text" value="' + esc(gDrawerEditMemo) + '" placeholder="선택 메모 (예: 03:12 전환 시점, 예외 의도)" style="width:100%;padding:6px 8px;border-radius:6px;border:1px solid var(--border-subtle);background:#05070c;color:var(--text-bright);font-size:12px;margin-bottom:7px">' +
+              '<div style="display:flex;gap:6px;justify-content:flex-end">' +
+                '<button type="button" class="btn btn-sm btn-drawer-edit-cancel" style="font-size:11px;padding:3px 9px">취소</button>' +
+                '<button type="button" class="btn btn-sm btn-cyan btn-drawer-edit-save" data-id="' + esc(it.id) + '" style="font-size:11px;padding:3px 11px">저장</button>' +
+              '</div>' +
+            '</div>'
+          : '';
+        const importPanelHtml = gDrawerImportId === it.id
+          ? '<div class="drawer-import-panel" style="margin-top:8px;padding:9px 10px;border-radius:8px;background:rgba(15,23,42,0.85);border:1px solid rgba(52,211,153,0.4)">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px">' +
+                '<span style="font-size:11.5px;font-weight:700;color:#6ee7b7">📥 외부 AI 답변 붙여넣기 (항목형 · 자동 안전선 검사)</span>' +
+                '<button type="button" class="btn btn-sm btn-drawer-copy-prompt" data-id="' + esc(it.id) + '" style="font-size:10.5px;padding:2px 8px;background:rgba(56,189,248,0.14);color:#7dd3fc">📋 요청문 다시 복사</button>' +
+              '</div>' +
+              '<div style="font-size:11px;color:#94a3b8;margin-bottom:6px">저장 시 23개 안전선 자동 격리 + [외부 AI 초안] 배지가 붙으며, 팩트체크 완료 전에는 새벽 무인 블로그에 자동 투입되지 않습니다.</div>' +
+              '<textarea id="drawer-import-textarea" rows="7" placeholder="[핵심 원리]&#10;1. ...&#10;2. ...&#10;3. ...&#10;&#10;[우리 식 적용 1줄]&#10;...&#10;&#10;[버릴 점]&#10;- 없음" style="width:100%;padding:7px 9px;border-radius:6px;border:1px solid var(--border-subtle);background:#05070c;color:var(--text-bright);font-size:11.5px;resize:vertical;margin-bottom:6px">' + esc(gDrawerImportDraft) + '</textarea>' +
+              (gDrawerImportError ? '<div style="margin-bottom:7px;padding:6px 8px;border-radius:6px;background:rgba(248,113,113,0.14);border:1px solid rgba(248,113,113,0.4);color:#fca5a5;font-size:11.5px;line-height:1.5">⚠️ ' + esc(gDrawerImportError) + '</div>' : '') +
+              '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">' +
+                (isVideoCard ? '<label style="display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#cbd5e1;cursor:pointer"><input id="drawer-import-extract-chk" type="checkbox"' + (gDrawerImportExtractFrames ? ' checked' : '') + '> 저장 시 시점 프레임도 함께 따기</label>' : '<span></span>') +
+                '<div style="display:flex;gap:6px">' +
+                  '<button type="button" class="btn btn-sm btn-drawer-import-cancel" style="font-size:11px;padding:3px 9px">닫기</button>' +
+                  '<button type="button" class="btn btn-sm btn-cyan btn-drawer-import-submit" data-id="' + esc(it.id) + '" style="font-size:11px;padding:3px 11px">📥 초안으로 저장</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          : '';
+        const isCapBusy = gDrawerCaptureBusyId === it.id;
+        const capturePanelHtml = gDrawerCaptureId === it.id
+          ? '<div class="drawer-capture-panel" style="margin-top:8px;padding:9px 10px;border-radius:8px;background:rgba(30,27,15,0.8);border:1px solid rgba(251,191,36,0.45)">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px">' +
+                '<span style="font-size:11.5px;font-weight:700;color:#fde68a">📸 시점·모션 프레임 캡처 (최대 30곳 · 오디오 제외 경량 추출)</span>' +
+                '<div style="display:flex;gap:4px;flex-wrap:wrap">' +
+                  [['auto', '자동([정지]/[모션])'], ['still', '정지 1장'], ['motion', '모션 연속 4~6장']].map((opt) => {
+                    const on = gDrawerCapturePanelMode === opt[0];
+                    return '<button type="button" class="btn btn-sm btn-drawer-panel-cap-mode" data-mode="' + esc(opt[0]) + '" style="font-size:10.5px;padding:2px 7px;' + (on ? 'background:#fbbf24;color:#030712;font-weight:700;' : 'background:rgba(148,163,184,0.14);color:#cbd5e1;') + '">' + esc(opt[1]) + '</button>';
+                  }).join('') +
+                '</div>' +
+              '</div>' +
+              (it.capturePending === true ? '<div style="margin-bottom:6px"><button type="button" class="btn btn-sm btn-drawer-capture-run" data-id="' + esc(it.id) + '" data-pending="1" style="font-size:11px;padding:3px 10px;background:rgba(56,189,248,0.2);color:#7dd3fc"' + (isCapBusy ? ' disabled' : '') + '>' + (isCapBusy ? '⏳ 추출 중…' : '📸 지정된 대기 시점 바로 캡처') + '</button></div>' : '') +
+              '<textarea id="drawer-capture-textarea" rows="4" placeholder="새 시점·구간을 붙여넣으면 기존 수동 그림을 정리하고 새로 땁니다.&#10;[정지] 00:00:00 | 오프닝 타이틀 분할&#10;[모션] 00:01:21~00:01:24 | 전환 움직임" style="width:100%;padding:7px 9px;border-radius:6px;border:1px solid var(--border-subtle);background:#05070c;color:var(--text-bright);font-size:11.5px;resize:vertical;margin-bottom:6px">' + esc(gDrawerCaptureDraft) + '</textarea>' +
+              '<div style="display:flex;gap:6px;justify-content:flex-end">' +
+                '<button type="button" class="btn btn-sm btn-drawer-capture-cancel" style="font-size:11px;padding:3px 9px">닫기</button>' +
+                '<button type="button" class="btn btn-sm btn-cyan btn-drawer-capture-run" data-id="' + esc(it.id) + '" style="font-size:11px;padding:3px 11px"' + (isCapBusy ? ' disabled' : '') + '>' + (isCapBusy ? '⏳ 프레임 추출 중…' : '📸 시점 추출 실행') + '</button>' +
+              '</div>' +
+            '</div>'
+          : '';
         const statusChip = it.status === 'ready'
           ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(34,197,94,0.16);color:#86efac">원리 준비됨</span>'
           : (it.status === 'merged'
@@ -3757,8 +4492,10 @@ function renderKnowledgeDrawerCardHtml() {
           '<summary style="cursor:pointer;color:#93c5fd;font-weight:700">핵심 원리 ' + ((an.principles || []).length) + '줄 · 3060 적용 번역' + (reinf.length ? ' · 사례 +' + reinf.length : '') + '</summary>' +
           '<div style="margin-top:5px;padding:6px 8px;border-radius:6px;background:rgba(15,23,42,0.7);display:flex;flex-direction:column;gap:4px">' +
             (an.principles || []).map((p, idx) => '<div>' + (idx + 1) + '. ' + esc(p) + '</div>').join('') +
+            ((an.techniques || []).length ? '<div style="color:#7dd3fc"><b>가져올 기법:</b> ' + esc(an.techniques.join(' / ')) + '</div>' : '') +
             (an.translation3060 ? '<div style="color:#86efac"><b>3060 적용 번역:</b> ' + esc(an.translation3060) + '</div>' : '') +
             ((an.discardPoints || []).length ? '<div style="color:#fca5a5"><b>버릴 점(안전선 격리):</b> ' + esc(an.discardPoints.map((d) => (d.ruleId ? '[' + d.ruleId + '] ' : '') + (d.text || d.reason || '')).join(' / ')) + '</div>' : '') +
+            ((it.manualCaptures || []).length ? '<div style="color:#fde68a"><b>시점·모션 캡처(' + it.manualCaptures.length + '곳):</b> ' + esc(it.manualCaptures.map((mp) => '[' + (mp.mode === 'motion' ? '모션' : '정지') + ' ' + (mp.fromSec != null && mp.toSec != null ? mp.fromSec + '~' + mp.toSec + '초' : mp.atSec + '초') + '] ' + (mp.label || mp.text || '') + ((mp.frames || []).length ? ' (' + mp.frames.length + '장)' : '')).join(' · ')) + '</div>' : '') +
             ((an.capturePoints || []).length ? '<div style="color:#fcd34d"><b>캡처 시점:</b> ' + esc(an.capturePoints.map((pt) => (pt.mode === 'range' && pt.fromSec !== undefined ? pt.fromSec + '~' + pt.toSec + '초 지정 구간' : pt.atSec + '초(±' + (pt.windowSec ?? 1) + 's · ' + pt.reason + ')') + (Array.isArray(pt.frames) && pt.frames.length ? ' · 그림 ' + pt.frames.length + '장' : '')).join(' · ')) + '</div>' : '') +
             (reinf.length ? '<div style="color:#c4b5fd"><b>추가 사례(' + reinf.length + '건):</b> ' + esc(reinf.map((r) => (r.title || r.fromId) + (r.extraNote ? ' — ' + r.extraNote : '')).join(' / ')) + '</div>' : '') +
             (notes.length ? '<div style="color:#a7f3d0"><b>실전 학습 메모(' + notes.length + '줄):</b> ' + esc(notes.map((n) => (n.episode ? '[' + n.episode + '] ' : '') + n.note).join(' / ')) + '</div>' : '') +
@@ -3806,6 +4543,8 @@ function renderKnowledgeDrawerCardHtml() {
             (Array.isArray(it.targetStages) ? it.targetStages : []).map((st) => '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(167,139,250,0.15);color:#c4b5fd">' + esc(st) + '</span>').join('') +
             statusChip +
             (isRequested ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(56,189,248,0.22);color:#7dd3fc;font-weight:700">📌 분석 요청됨</span>' : '') +
+            (it.externalDraft === true ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(251,191,36,0.22);color:#fde68a;font-weight:700">📝 외부 AI 초안(팩트체크 전)</span>' : (it.factCheckedAt ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(34,197,94,0.2);color:#86efac">✅ 팩트체크 완료</span>' : '')) +
+            (it.capturePending === true ? '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(56,189,248,0.18);color:#7dd3fc">📸 시점 ' + ((an?.capturePoints || []).length) + '곳 지정됨 · 그림 캡처 대기</span>' : '') +
             verdictChip +
             lockChip +
             hiddenChip +
@@ -3818,30 +4557,45 @@ function renderKnowledgeDrawerCardHtml() {
           anDetails +
           fullInsHtml +
           actionBtnsHtml +
+          editPanelHtml +
+          importPanelHtml +
+          capturePanelHtml +
           (thumb ? '<div class="drawer-item-path">그림 경로: ' + esc(thumb) + '</div>' : '') +
         '</div>';
       }).join('') : '<div class="card-subtext">아직 저장된 지식 자료가 없습니다. 위에서 유형을 고르고 링크나 글을 넣어 보세요.</div>') +
       '</div>' +
-      (sourceIndex.length ? '<details id="drawer-source-index-details" style="margin-top:12px;border-top:1px solid var(--border-subtle);padding-top:10px">' +
-        '<summary style="cursor:pointer;font-size:12px;font-weight:700;color:#94a3b8">📚 연결된 기존 위키·외부 참고자료 색인 (' + sourceIndex.length + '건 · 원문 복사 없음 · 클릭 열람)</summary>' +
-        '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;margin-top:8px">' +
-          sourceIndex.map((s) => {
-            const btnLabel = s.entryKind === 'folder' ? '📂 목록 보기' : (s.entryKind === 'image' ? '🖼️ 미리보기' : '📖 열어 보기');
-            return '<div class="drawer-item-card" style="padding:8px 10px">' +
-              '<div class="drawer-item-head">' +
-                '<div class="drawer-item-title" style="font-size:12px">' + esc((s.kind === 'wiki' ? '📖 위키' : '📎 외부 참고') + ' · ' + s.title) + '</div>' +
-                '<span class="tag-chip drawer-item-id">' + esc((s.stages || []).join('/')) + '</span>' +
-              '</div>' +
-              '<div class="drawer-item-path" style="margin-top:4px">' + esc(s.path) + (s.exists === false ? ' (이 PC에 없음)' : '') + '</div>' +
-              '<div style="margin-top:6px;display:flex;justify-content:flex-end">' +
-                (s.exists === false
-                  ? '<span class="tag-chip" style="opacity:0.6">이 PC에 없음</span>'
-                  : '<button type="button" class="btn-drawer-index-open" data-id="' + esc(s.id) + '" style="padding:4px 10px;border-radius:6px;border:1px solid rgba(56,189,248,0.45);background:rgba(56,189,248,0.12);color:#7dd3fc;font-size:11px;font-weight:700;cursor:pointer">' + btnLabel + '</button>') +
-              '</div>' +
-            '</div>';
-          }).join('') +
-        '</div>' +
-      '</details>' : '') +
+      ((() => {
+        const visibleIdx = sourceIndex.filter((s) => !s.hidden);
+        const hiddenIdx = sourceIndex.filter((s) => s.hidden);
+        const shownIdx = gDrawerShowHiddenIndex ? sourceIndex : visibleIdx;
+        if (!sourceIndex.length) return '';
+        return '<details id="drawer-source-index-details" style="margin-top:12px;border-top:1px solid var(--border-subtle);padding-top:10px">' +
+          '<summary style="cursor:pointer;font-size:12px;font-weight:700;color:#94a3b8">📚 연결된 기존 위키·외부 참고자료 색인 (' + visibleIdx.length + '건 · 원문 복사 없음 · 클릭 열람' + (hiddenIdx.length ? ' · 숨김 ' + hiddenIdx.length + '건' : '') + ')</summary>' +
+          (hiddenIdx.length
+            ? '<div style="margin-top:6px;display:flex;justify-content:flex-end"><button type="button" id="btn-drawer-toggle-hidden-index" class="btn btn-sm" style="font-size:11px;padding:3px 9px;' + (gDrawerShowHiddenIndex ? 'background:#475569;color:#f8fafc;font-weight:700;' : 'background:rgba(148,163,184,0.14);color:#cbd5e1;') + '">' + (gDrawerShowHiddenIndex ? '🙈 숨긴 색인 접기' : '🙈 숨긴 색인 보기 (' + hiddenIdx.length + '건)') + '</button></div>'
+            : '') +
+          '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;margin-top:8px">' +
+            shownIdx.map((s) => {
+              const btnLabel = s.entryKind === 'folder' ? '📂 목록 보기' : (s.entryKind === 'image' ? '🖼️ 미리보기' : '📖 열어 보기');
+              return '<div class="drawer-item-card" style="padding:8px 10px;' + (s.hidden ? 'opacity:0.65;border-style:dashed;' : '') + '">' +
+                '<div class="drawer-item-head">' +
+                  '<div class="drawer-item-title" style="font-size:12px">' + esc((s.kind === 'wiki' ? '📖 위키' : '📎 외부 참고') + ' · ' + s.title) + (s.hidden ? ' <span class="tag-chip" style="font-size:10px;padding:1px 5px">숨김</span>' : '') + '</div>' +
+                  '<span class="tag-chip drawer-item-id">' + esc((s.stages || []).join('/')) + '</span>' +
+                '</div>' +
+                '<div class="drawer-item-path" style="margin-top:4px">' + esc(s.path) + (s.exists === false ? ' (이 PC에 없음)' : '') + '</div>' +
+                '<div style="margin-top:6px;display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap">' +
+                  (s.exists === false
+                    ? '<span class="tag-chip" style="opacity:0.6">이 PC에 없음</span>'
+                    : '<button type="button" class="btn-drawer-index-open" data-id="' + esc(s.id) + '" style="padding:4px 10px;border-radius:6px;border:1px solid rgba(56,189,248,0.45);background:rgba(56,189,248,0.12);color:#7dd3fc;font-size:11px;font-weight:700;cursor:pointer">' + btnLabel + '</button>') +
+                  (s.hidden
+                    ? '<button type="button" class="btn-drawer-index-unhide" data-id="' + esc(s.id) + '" style="padding:4px 9px;border-radius:6px;border:1px solid rgba(34,197,94,0.45);background:rgba(34,197,94,0.14);color:#86efac;font-size:11px;font-weight:700;cursor:pointer">👁️ 숨김 해제</button>'
+                    : '<button type="button" class="btn-drawer-index-delete" data-id="' + esc(s.id) + '" style="padding:4px 9px;border-radius:6px;border:1px solid rgba(248,113,113,0.45);background:rgba(248,113,113,0.14);color:#fca5a5;font-size:11px;font-weight:700;cursor:pointer">🗑️ 삭제</button>') +
+                '</div>' +
+              '</div>';
+            }).join('') +
+          '</div>' +
+        '</details>';
+      })()) +
       '<div id="drawer-index-modal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(2,6,23,0.78);align-items:center;justify-content:center;padding:18px">' +
         '<div id="drawer-index-dialog" style="width:min(900px,96vw);max-height:88vh;overflow:auto;background:#0f172a;border:1px solid rgba(148,163,184,0.35);border-radius:14px;padding:18px 20px;box-shadow:0 24px 60px rgba(0,0,0,0.6);color:#e2e8f0">' +
           '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(148,163,184,0.2);padding-bottom:10px;margin-bottom:12px">' +
@@ -3864,10 +4618,12 @@ function bindDesignDrawerEvents() {
     const s = document.getElementById('drawer-source-input');
     const m = document.getElementById('drawer-intent-input');
     const p = document.getElementById('drawer-paste-input');
+    const ts = document.getElementById('drawer-timestamps-input');
     const ni = document.getElementById('drawer-new-intent-input');
     if (s) gDrawerSourceDraft = s.value;
     if (m) gDrawerMemoDraft = m.value;
     if (p) gDrawerPasteDraft = p.value;
+    if (ts) gDrawerTimestampsDraft = ts.value;
     if (ni) gDrawerNewIntentDraft = ni.value;
   };
   const clearFieldErrors = () => {
@@ -3944,7 +4700,38 @@ function bindDesignDrawerEvents() {
   const drawerSourceEl = document.getElementById('drawer-source-input');
   const drawerIntentEl = document.getElementById('drawer-intent-input');
   const drawerPasteEl = document.getElementById('drawer-paste-input');
+  const drawerTsEl = document.getElementById('drawer-timestamps-input');
   const drawerPreviewEl = document.getElementById('drawer-cat-preview');
+  const refreshPasteHint = () => {
+    const row = document.getElementById('drawer-paste-hint-row');
+    const badge = document.getElementById('drawer-paste-detect-badge');
+    const chk = document.getElementById('drawer-paste-extract-chk');
+    if (!row || !badge) return;
+    const txt = drawerPasteEl ? drawerPasteEl.value : gDrawerPasteDraft;
+    const src = drawerSourceEl ? drawerSourceEl.value.trim() : gDrawerSourceDraft.trim();
+    const isGem = /\\[\\s*핵심\\s*원리/i.test(txt) && /\\[\\s*(?:우리\\s*식\\s*적용|가져올\\s*기법|캡처\\s*시점|버릴\\s*점|두고\\s*올\\s*것)/i.test(txt);
+    const hasVideoUrl = /(?:youtube\\.com\\/|youtu\\.be\\/|vimeo\\.com\\/|tiktok\\.com\\/|shorts\\/)/i.test(src + ' ' + txt);
+    const hasTs = /(?:^|\\n)\\s*(?:[-*•·]\\s*)?(?:\\[\\s*(?:정지|모션|스타일|전환)\\s*\\]\\s*)?\\[?\\d{1,2}:\\d{2}/m.test(txt);
+    if (isGem) {
+      row.style.display = 'flex';
+      badge.textContent = '✨ 제미나이 Gem 양식 감지됨 — [서랍에 넣기] 1번으로 카드 등록·안전선 검사' + (hasVideoUrl && hasTs ? '·프레임 추출까지 자동 처리' : '');
+      if (chk && !chk.dataset.userTouched) { chk.checked = true; gDrawerPasteExtractFrames = true; }
+    } else if (hasVideoUrl && hasTs) {
+      row.style.display = 'flex';
+      badge.textContent = '⏱️ 영상 주소와 타임스탬프가 함께 감지되었습니다 (기본 꺼짐 — 필요할 때만 켜세요)';
+      if (chk && !chk.dataset.userTouched) { chk.checked = false; gDrawerPasteExtractFrames = false; }
+    } else {
+      row.style.display = 'none';
+      if (chk && !chk.dataset.userTouched) { chk.checked = false; gDrawerPasteExtractFrames = false; }
+    }
+  };
+  const pasteExtractChk = document.getElementById('drawer-paste-extract-chk');
+  if (pasteExtractChk) {
+    pasteExtractChk.onchange = () => {
+      pasteExtractChk.dataset.userTouched = '1';
+      gDrawerPasteExtractFrames = pasteExtractChk.checked;
+    };
+  }
   const refreshPreview = () => {
     if (drawerIntentEl) gDrawerMemoDraft = drawerIntentEl.value;
     if (!drawerPreviewEl) return;
@@ -3953,7 +4740,16 @@ function bindDesignDrawerEvents() {
     drawerPreviewEl.textContent = parts.length ? '선택된 의도: ' + parts.join(' · ') : '선택된 의도: 버튼을 누르거나 메모를 적어 주세요';
   };
   if (drawerIntentEl) drawerIntentEl.oninput = refreshPreview;
-  if (drawerPasteEl) drawerPasteEl.oninput = () => { gDrawerPasteDraft = drawerPasteEl.value; };
+  if (drawerPasteEl) drawerPasteEl.oninput = () => { gDrawerPasteDraft = drawerPasteEl.value; refreshPasteHint(); };
+  if (drawerTsEl) drawerTsEl.oninput = () => { gDrawerTimestampsDraft = drawerTsEl.value; };
+  document.querySelectorAll('.btn-drawer-cap-mode').forEach((btn) => {
+    btn.onclick = () => {
+      syncDrawerDrafts();
+      gDrawerCaptureMode = btn.dataset.mode || 'auto';
+      renderCurrentTab();
+    };
+  });
+  refreshPasteHint();
   const autoPlaceholders = {
     video: '유튜브·영상 링크 또는 PC 파일 경로',
     image: '이미지 링크 입력 또는 아래 파일 선택',
@@ -3983,9 +4779,12 @@ function bindDesignDrawerEvents() {
         }
         const imgWrap = document.getElementById('drawer-image-wrap');
         const pasteWrap = document.getElementById('drawer-paste-wrap');
+        const videoTsWrap = document.getElementById('drawer-video-ts-wrap');
         if (imgWrap) imgWrap.style.display = gDrawerInputKind === 'image' ? 'flex' : 'none';
         if (pasteWrap) pasteWrap.style.display = (gDrawerInputKind === 'paste' || gDrawerInputKind === 'web') ? 'block' : 'none';
+        if (videoTsWrap) videoTsWrap.style.display = gDrawerInputKind === 'video' ? 'block' : 'none';
       }
+      refreshPasteHint();
     };
   }
   const drawerAddBtn = document.getElementById('btn-drawer-add');
@@ -4072,11 +4871,16 @@ function bindDesignDrawerEvents() {
       const srcEl = document.getElementById('drawer-source-input');
       const intEl = document.getElementById('drawer-intent-input');
       const pasteEl = document.getElementById('drawer-paste-input');
+      const tsEl = document.getElementById('drawer-timestamps-input');
       const source = srcEl ? srcEl.value.trim() : '';
       const memo = intEl ? intEl.value.trim() : '';
       const pastedText = pasteEl ? pasteEl.value.trim() : '';
-      const hasSource = gDrawerInputKind === 'paste' ? Boolean(pastedText) : gDrawerInputKind === 'image' ? Boolean(source || gDrawerImageDataUrl) : Boolean(source);
-      const hasIntent = gDrawerIntentTags.length > 0 || Boolean(memo);
+      const timestampsText = tsEl ? tsEl.value.trim() : '';
+      const looksGem = /\\[\\s*핵심\\s*원리/i.test(pastedText + '\\n' + timestampsText) && /\\[\\s*(?:우리\\s*식\\s*적용|가져올\\s*기법|캡처\\s*시점|버릴\\s*점|두고\\s*올\\s*것)/i.test(pastedText + '\\n' + timestampsText);
+      const hasSource = gDrawerInputKind === 'paste'
+        ? Boolean(pastedText)
+        : (gDrawerInputKind === 'image' ? Boolean(source || gDrawerImageDataUrl) : Boolean(source || looksGem));
+      const hasIntent = gDrawerIntentTags.length > 0 || Boolean(memo) || looksGem;
       if (!hasSource || !hasIntent) {
         if (!hasSource) {
           if (gDrawerInputKind === 'paste' && pasteEl) {
@@ -4108,10 +4912,11 @@ function bindDesignDrawerEvents() {
         if (first) first.focus();
         return;
       }
+      const willExtract = Boolean((gDrawerInputKind === 'video' && timestampsText) || (gDrawerInputKind === 'paste' && (looksGem ? gDrawerPasteExtractFrames !== false : gDrawerPasteExtractFrames)));
       drawerAddBtn.disabled = true;
       const btnLabel = drawerAddBtn.textContent;
-      drawerAddBtn.textContent = '넣는 중…';
-      setDrawerStatus('busy', '⏳ 지식서랍에 저장하는 중입니다(약 1~3초)…');
+      drawerAddBtn.textContent = willExtract ? '저장·추출 중…' : '넣는 중…';
+      setDrawerStatus('busy', willExtract ? '⏳ 카드 저장 및 오디오 제외 시점 프레임 추출 중입니다(영상 길이에 따라 수 초~수십 초)…' : '⏳ 지식서랍에 저장하는 중입니다(약 1~3초)…');
       try {
         const res = await fetch('/api/design-drawer/add', {
           method: 'POST',
@@ -4120,6 +4925,9 @@ function bindDesignDrawerEvents() {
             inputKind: gDrawerInputKind,
             source,
             pastedText,
+            timestampsText: gDrawerInputKind === 'video' ? timestampsText : '',
+            captureMode: gDrawerCaptureMode,
+            extractFrames: gDrawerInputKind === 'paste' ? gDrawerPasteExtractFrames : true,
             intentTags: gDrawerIntentTags,
             memo,
             imageDataUrl: gDrawerInputKind === 'image' ? gDrawerImageDataUrl : '',
@@ -4133,6 +4941,7 @@ function bindDesignDrawerEvents() {
         if (srcEl) srcEl.value = '';
         if (intEl) intEl.value = '';
         if (pasteEl) pasteEl.value = '';
+        if (tsEl) tsEl.value = '';
         gDrawerIntentTags = [];
         gDrawerImageDataUrl = '';
         gDrawerImageName = '';
@@ -4140,17 +4949,26 @@ function bindDesignDrawerEvents() {
         gDrawerSourceDraft = '';
         gDrawerMemoDraft = '';
         gDrawerPasteDraft = '';
+        gDrawerTimestampsDraft = '';
+        gDrawerPasteExtractFrames = false;
         gDrawerInputKindManual = false;
         const it = data.item || {};
         const itemCats = Array.isArray(it.categories) && it.categories.length ? it.categories : ['기타'];
         if (gDrawerCatFilter !== 'ALL' && !itemCats.includes(gDrawerCatFilter)) gDrawerCatFilter = 'ALL';
         renderCurrentTab();
         const extraParts = [];
+        if (data.importedExternal) extraParts.push('외부 AI 초안 자동 등록');
+        if (Number(data.totalFrames) > 0) extraParts.push('프레임 ' + data.totalFrames + '장 추출 완료');
+        if (Array.isArray(data.addedCustomTags) && data.addedCustomTags.length) extraParts.push('✨ 새 태그(' + data.addedCustomTags.join(', ') + ') 3줄 자동 추가 — 제미나이 스킬 지침에도 반영하려면 상단 [📋 제미나이 고정 프롬프트 복사]로 1번 덮어쓰기');
         if (it.mergedDuplicate) extraParts.push('기존 카드에 합침');
         if (it.scrapeBlocked) extraParts.push('웹 수집 막힘(본문 붙여넣기 권장)');
         if (it.imageFetchFailed) extraParts.push('이미지 주소 내려받기 실패');
         const extra = extraParts.length ? ' · ' + extraParts.join(' · ') : '';
-        setDrawerStatus('ok', '✅ 서랍에 넣었습니다: ' + (it.title || it.id || '') + ' · ' + ((it.categories || []).join(', ') || '기타') + extra + ' (아래 목록 맨 앞)');
+        if (data.captureWarning) {
+          setDrawerStatus('warn', '✅ 카드 저장 완료(' + (it.title || it.id || '') + extra + ') · ⚠️ ' + data.captureWarning);
+        } else {
+          setDrawerStatus('ok', '✅ 서랍에 넣었습니다: ' + (it.title || it.id || '') + ' · ' + ((it.categories || []).join(', ') || '기타') + extra + ' (아래 목록 맨 앞)');
+        }
       } catch (err) {
         setDrawerStatus('error', '❌ 넣지 못했습니다: ' + err.message);
         drawerAddBtn.disabled = false;
@@ -4402,6 +5220,369 @@ function bindDesignDrawerEvents() {
   };
   document.querySelectorAll('.btn-drawer-index-open').forEach((btn) => {
     btn.onclick = () => openIndexEntry(btn.dataset.id || '', '');
+  });
+  const toggleHiddenIndexBtn = document.getElementById('btn-drawer-toggle-hidden-index');
+  if (toggleHiddenIndexBtn) {
+    toggleHiddenIndexBtn.onclick = () => {
+      gDrawerShowHiddenIndex = !gDrawerShowHiddenIndex;
+      renderCurrentTab();
+      const det = document.getElementById('drawer-source-index-details');
+      if (det) det.open = true;
+    };
+  }
+  // 묶음 1: 분석 대기 카드 태그·선택 메모 수정 이벤트
+  document.querySelectorAll('.btn-drawer-edit').forEach((btn) => {
+    btn.onclick = () => {
+      const id = btn.dataset.id || '';
+      if (!id) return;
+      if (gDrawerEditingId === id) {
+        gDrawerEditingId = '';
+        renderCurrentTab();
+        return;
+      }
+      const item = (gDesignDrawer?.items || []).find((x) => x.id === id);
+      if (!item) return;
+      gDrawerEditingId = id;
+      gDrawerImportId = '';
+      gDrawerEditTags = Array.isArray(item.intentTags) ? [...item.intentTags] : [];
+      gDrawerEditMemo = String(item.memo || '');
+      renderCurrentTab();
+    };
+  });
+  document.querySelectorAll('.btn-drawer-edit-tag').forEach((btn) => {
+    btn.onclick = () => {
+      const memoEl = document.getElementById('drawer-edit-memo-input');
+      if (memoEl) gDrawerEditMemo = memoEl.value;
+      const t = btn.dataset.tag || '';
+      if (!t) return;
+      if (gDrawerEditTags.includes(t)) gDrawerEditTags = gDrawerEditTags.filter((x) => x !== t);
+      else gDrawerEditTags = [...gDrawerEditTags, t];
+      renderCurrentTab();
+    };
+  });
+  document.querySelectorAll('.btn-drawer-edit-cancel').forEach((btn) => {
+    btn.onclick = () => { gDrawerEditingId = ''; renderCurrentTab(); };
+  });
+  document.querySelectorAll('.btn-drawer-edit-save').forEach((btn) => {
+    btn.onclick = async () => {
+      const id = btn.dataset.id || '';
+      const memoEl = document.getElementById('drawer-edit-memo-input');
+      const memo = memoEl ? memoEl.value.trim() : gDrawerEditMemo.trim();
+      if (!id || btn.disabled) return;
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/design-drawer/edit', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({id, intentTags: gDrawerEditTags, memo}),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data?.error || '수정 실패');
+        const drRes = await fetch('/api/design-drawer');
+        if (drRes.ok) gDesignDrawer = await drRes.json();
+        gDrawerEditingId = '';
+        renderCurrentTab();
+        setDrawerStatus('ok', '✏️ 카드 태그·메모를 수정했습니다: ' + id);
+      } catch (err) {
+        setDrawerStatus('error', '❌ ' + err.message);
+        btn.disabled = false;
+      }
+    };
+  });
+  // 상단 제미나이 Gem 고정 마스터 프롬프트 복사 버튼
+  const copyMasterPromptBtn = document.getElementById('btn-drawer-copy-master-prompt');
+  if (copyMasterPromptBtn) {
+    copyMasterPromptBtn.onclick = async () => {
+      if (copyMasterPromptBtn.disabled) return;
+      copyMasterPromptBtn.disabled = true;
+      try {
+        const res = await fetch('/api/design-drawer/master-prompt');
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data?.error || '프롬프트 생성 실패');
+        const promptText = String(data.prompt || '');
+        let copied = false;
+        if (navigator?.clipboard?.writeText) {
+          try { await navigator.clipboard.writeText(promptText); copied = true; } catch {}
+        }
+        if (copied) {
+          setDrawerStatus('ok', '📋 제미나이 고정 프롬프트를 복사했습니다(현재 1·2·3줄 태그 반영됨). 제미나이 스킬 지침에 저장해 두고 링크만 넣어 쓰세요.');
+        } else if (indexModal && indexTitleEl && indexBodyEl) {
+          if (indexModal.parentElement !== document.body) document.body.appendChild(indexModal);
+          indexModal.style.display = 'flex';
+          if (indexBackBtn) indexBackBtn.style.display = 'none';
+          indexTitleEl.textContent = '📋 제미나이 고정 프롬프트 (현재 1·2·3줄 태그 반영)';
+          indexBodyEl.innerHTML = '<div style="font-size:12px;color:#94a3b8;margin-bottom:8px">자동 복사가 차단되어 창으로 띄웠습니다. 전체 선택(Ctrl+A) 후 복사해 제미나이 스킬 지침에 저장해 두세요.</div><textarea readonly rows="18" style="width:100%;padding:10px;border-radius:8px;background:#020617;color:#e2e8f0;border:1px solid rgba(148,163,184,0.3);font-size:12px">' + esc(promptText) + '</textarea>';
+        }
+      } catch (err) {
+        setDrawerStatus('error', '❌ ' + err.message);
+      } finally {
+        copyMasterPromptBtn.disabled = false;
+      }
+    };
+  }
+  // 묶음 2: 외부 AI 요청문 복사 · 항목형 답변 붙여넣기 · 시점 캡처 · 팩트체크 완료
+  document.querySelectorAll('.btn-drawer-copy-prompt').forEach((btn) => {
+    btn.onclick = async () => {
+      const id = btn.dataset.id || '';
+      if (!id || btn.disabled) return;
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/design-drawer/external-prompt?id=' + encodeURIComponent(id));
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data?.error || '요청문 생성 실패');
+        const promptText = String(data.prompt || '');
+        let copied = false;
+        if (navigator?.clipboard?.writeText) {
+          try { await navigator.clipboard.writeText(promptText); copied = true; } catch {}
+        }
+        if (copied) {
+          setDrawerStatus('ok', '📋 외부 AI 요청문을 복사했습니다(' + id + '). 외부 AI에 붙여넣고 받은 답을 [외부 AI 답 붙이기]에 넣어 주세요.');
+        } else if (indexModal && indexTitleEl && indexBodyEl) {
+          if (indexModal.parentElement !== document.body) document.body.appendChild(indexModal);
+          indexModal.style.display = 'flex';
+          if (indexBackBtn) indexBackBtn.style.display = 'none';
+          indexTitleEl.textContent = '📋 외부 AI 요청문 (' + id + ')';
+          indexBodyEl.innerHTML = '<div style="font-size:12px;color:#94a3b8;margin-bottom:8px">자동 복사가 차단되어 창으로 띄웠습니다. 전체 선택(Ctrl+A) 후 복사해 외부 AI에 넣어 주세요.</div><textarea readonly rows="16" style="width:100%;padding:10px;border-radius:8px;background:#020617;color:#e2e8f0;border:1px solid rgba(148,163,184,0.3);font-size:12px">' + esc(promptText) + '</textarea>';
+        }
+      } catch (err) {
+        setDrawerStatus('error', '❌ ' + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    };
+  });
+  document.querySelectorAll('.btn-drawer-open-import').forEach((btn) => {
+    btn.onclick = () => {
+      const id = btn.dataset.id || '';
+      if (!id) return;
+      if (gDrawerImportId === id) {
+        gDrawerImportId = '';
+        gDrawerImportError = '';
+      } else {
+        gDrawerImportId = id;
+        gDrawerEditingId = '';
+        gDrawerCaptureId = '';
+        gDrawerImportError = '';
+      }
+      renderCurrentTab();
+    };
+  });
+  document.querySelectorAll('.btn-drawer-import-cancel').forEach((btn) => {
+    btn.onclick = () => { gDrawerImportId = ''; gDrawerImportError = ''; renderCurrentTab(); };
+  });
+  const impExtChk = document.getElementById('drawer-import-extract-chk');
+  if (impExtChk) impExtChk.onchange = () => { gDrawerImportExtractFrames = impExtChk.checked; };
+  document.querySelectorAll('.btn-drawer-import-submit').forEach((btn) => {
+    btn.onclick = async () => {
+      const id = btn.dataset.id || '';
+      const ta = document.getElementById('drawer-import-textarea');
+      const text = ta ? ta.value : gDrawerImportDraft;
+      gDrawerImportDraft = text;
+      const extChk = document.getElementById('drawer-import-extract-chk');
+      const extractFrames = extChk ? extChk.checked : false;
+      if (!id || btn.disabled) return;
+      btn.disabled = true;
+      setDrawerStatus('busy', extractFrames ? '⏳ 외부 AI 답변 저장 및 시점 프레임 추출 중입니다…' : '⏳ 외부 AI 답변을 저장하는 중입니다…');
+      try {
+        const res = await fetch('/api/design-drawer/import-analysis', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({id, text, extractFrames}),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data?.error || '외부 AI 답변 저장 실패');
+        const drRes = await fetch('/api/design-drawer');
+        if (drRes.ok) gDesignDrawer = await drRes.json();
+        gDrawerImportId = '';
+        gDrawerImportDraft = '';
+        gDrawerImportError = '';
+        renderCurrentTab();
+        const frameNote = Number(data.totalFrames) > 0 ? ' · 프레임 ' + data.totalFrames + '장 추출 완료' : '';
+        const newTagNote = Array.isArray(data.addedCustomTags) && data.addedCustomTags.length
+          ? ' · ✨ 새 태그(' + data.addedCustomTags.join(', ') + ') 3줄 자동 추가(제미나이 스킬 지침 갱신 권장)'
+          : '';
+        if (data.captureWarning) {
+          setDrawerStatus('warn', '📥 외부 AI 초안 저장 완료(' + id + newTagNote + ') · ⚠️ ' + data.captureWarning);
+        } else {
+          setDrawerStatus('ok', '📥 외부 AI 초안으로 저장했습니다(' + id + frameNote + newTagNote + '). 팩트체크 완료 전에는 무인 블로그에 자동 투입되지 않습니다.');
+        }
+      } catch (err) {
+        gDrawerImportError = err.message;
+        renderCurrentTab();
+      }
+    };
+  });
+  document.querySelectorAll('.btn-drawer-open-capture').forEach((btn) => {
+    btn.onclick = () => {
+      const id = btn.dataset.id || '';
+      if (!id) return;
+      if (gDrawerCaptureId === id) {
+        gDrawerCaptureId = '';
+      } else {
+        gDrawerCaptureId = id;
+        gDrawerEditingId = '';
+        gDrawerImportId = '';
+      }
+      renderCurrentTab();
+    };
+  });
+  document.querySelectorAll('.btn-drawer-panel-cap-mode').forEach((btn) => {
+    btn.onclick = () => {
+      const ta = document.getElementById('drawer-capture-textarea');
+      if (ta) gDrawerCaptureDraft = ta.value;
+      gDrawerCapturePanelMode = btn.dataset.mode || 'auto';
+      renderCurrentTab();
+    };
+  });
+  document.querySelectorAll('.btn-drawer-capture-cancel').forEach((btn) => {
+    btn.onclick = () => { gDrawerCaptureId = ''; renderCurrentTab(); };
+  });
+  document.querySelectorAll('.btn-drawer-capture-run').forEach((btn) => {
+    btn.onclick = async () => {
+      const id = btn.dataset.id || '';
+      if (!id || gDrawerCaptureBusyId) return;
+      const isPendingRun = btn.dataset.pending === '1';
+      const ta = document.getElementById('drawer-capture-textarea');
+      const rawTimestamps = isPendingRun ? '' : (ta ? ta.value.trim() : gDrawerCaptureDraft.trim());
+      if (!isPendingRun && !rawTimestamps) {
+        setDrawerStatus('warn', '⚠️ 추출할 타임스탬프 목록을 입력하거나 [지정된 대기 시점 바로 캡처]를 눌러 주세요.');
+        return;
+      }
+      gDrawerCaptureDraft = ta ? ta.value : gDrawerCaptureDraft;
+      gDrawerCaptureBusyId = id;
+      renderCurrentTab();
+      setDrawerStatus('busy', '⏳ 오디오 제외 경량 받기 및 시점 프레임 추출 중입니다(' + id + ')…');
+      try {
+        const res = await fetch('/api/design-drawer/capture', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({id, rawTimestamps, mode: gDrawerCapturePanelMode}),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data?.error || '시점 캡처 실패');
+        const drRes = await fetch('/api/design-drawer');
+        if (drRes.ok) gDesignDrawer = await drRes.json();
+        gDrawerCaptureBusyId = '';
+        gDrawerCaptureId = '';
+        gDrawerCaptureDraft = '';
+        renderCurrentTab();
+        setDrawerStatus('ok', '📸 시점 캡처를 마쳤습니다(' + id + ' · ' + (data.pointCount || 0) + '곳 · ' + (data.totalFrames || 0) + '장, 원본 영상 즉시 삭제됨).');
+      } catch (err) {
+        gDrawerCaptureBusyId = '';
+        renderCurrentTab();
+        setDrawerStatus('error', '❌ ' + err.message);
+      }
+    };
+  });
+  document.querySelectorAll('.btn-drawer-confirm-fc').forEach((btn) => {
+    btn.onclick = async () => {
+      const id = btn.dataset.id || '';
+      if (!id || btn.disabled) return;
+      if (!confirm('이 외부 AI 초안 카드의 내용·안전선 팩트체크를 마치셨나요? 완료하면 전체 단계(블로그 포함) 자동 선별에 쓰일 수 있습니다.')) return;
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/design-drawer/confirm-factcheck', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({id}),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data?.error || '팩트체크 확정 실패');
+        const drRes = await fetch('/api/design-drawer');
+        if (drRes.ok) gDesignDrawer = await drRes.json();
+        renderCurrentTab();
+        setDrawerStatus('ok', '✅ 팩트체크 완료로 확정했습니다: ' + id);
+      } catch (err) {
+        setDrawerStatus('error', '❌ ' + err.message);
+        btn.disabled = false;
+      }
+    };
+  });
+  // 묶음 3: 연결된 위키·외부 참고자료 색인 사전 참조 확인 및 두 갈래 안전 삭제·숨김
+  const runIndexAction = async (id, action) => {
+    const res = await fetch('/api/design-drawer/delete-index', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({id, action}),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data?.error || '색인 처리 실패');
+    const drRes = await fetch('/api/design-drawer');
+    if (drRes.ok) gDesignDrawer = await drRes.json();
+    closeIndexModal();
+    renderCurrentTab();
+    const det = document.getElementById('drawer-source-index-details');
+    if (det) det.open = true;
+    const msgMap = {
+      deleted: '🗑️ 색인 항목을 실제 파일·드라이브까지 완전 삭제했습니다: ' + id,
+      hidden: '🙈 색인 목록에서 숨겼습니다(원본 파일 보존): ' + id,
+      unhidden: '👁️ 숨겼던 색인 항목을 다시 표시했습니다: ' + id,
+    };
+    setDrawerStatus('ok', msgMap[data.action] || '색인 처리 완료: ' + id);
+  };
+  document.querySelectorAll('.btn-drawer-index-unhide').forEach((btn) => {
+    btn.onclick = async () => {
+      const id = btn.dataset.id || '';
+      if (!id || btn.disabled) return;
+      btn.disabled = true;
+      try { await runIndexAction(id, 'unhide'); } catch (err) { setDrawerStatus('error', '❌ ' + err.message); btn.disabled = false; }
+    };
+  });
+  document.querySelectorAll('.btn-drawer-index-delete').forEach((btn) => {
+    btn.onclick = async () => {
+      const id = btn.dataset.id || '';
+      if (!id || !indexModal || !indexTitleEl || !indexBodyEl) return;
+      if (indexModal.parentElement !== document.body) document.body.appendChild(indexModal);
+      indexModal.style.display = 'flex';
+      if (indexBackBtn) indexBackBtn.style.display = 'none';
+      indexTitleEl.textContent = '🗑️ 색인 삭제 전 영향 확인 중…';
+      indexBodyEl.innerHTML = '<div style="padding:16px;color:#94a3b8">이 자료를 가리키는 규칙·스킬·시험이 있는지 확인하고 있습니다…</div>';
+      try {
+        const res = await fetch('/api/design-drawer/index-impact?id=' + encodeURIComponent(id));
+        const imp = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(imp?.error || '영향 확인 실패');
+        const blocking = Array.isArray(imp.blockingRefs) ? imp.blockingRefs : [];
+        indexTitleEl.textContent = (imp.canDeleteFile ? '🗑️ 색인 완전 삭제 확인 · ' : '🛡️ 핵심 위키 보호 안내 · ') + (imp.title || id);
+        const refListHtml = blocking.length
+          ? '<div style="margin:10px 0;padding:10px 12px;border-radius:8px;background:rgba(248,113,113,0.1);border:1px solid rgba(248,113,113,0.35)">' +
+              '<div style="font-size:12px;font-weight:700;color:#fca5a5;margin-bottom:6px">이 문서를 가리키는 곳 (' + blocking.length + '곳):</div>' +
+              '<ul style="margin:0 0 0 18px;padding:0;font-size:11.5px;color:#e2e8f0">' +
+                blocking.slice(0, 15).map((r) => '<li style="margin:2px 0">' + esc(r) + '</li>').join('') +
+                (blocking.length > 15 ? '<li>… 외 ' + (blocking.length - 15) + '곳</li>' : '') +
+              '</ul>' +
+            '</div>'
+          : '<div style="margin:10px 0;padding:8px 12px;border-radius:8px;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.3);color:#86efac;font-size:12px">✅ 운영 규칙·스킬에 직접 걸린 깨짐 위험이 없습니다.</div>';
+        const noticeHtml = imp.kind === 'reference'
+          ? '<div style="font-size:12.5px;color:#fde68a;margin-bottom:8px">⚠️ <b>완전 삭제</b>를 누르면 이 PC와 구글 드라이브(폐기 명부)에서 실제 파일·폴더까지 지워지며 동기화로 다시 살아나지 않습니다.</div>'
+          : (imp.canDeleteFile
+            ? '<div style="font-size:12.5px;color:#fde68a;margin-bottom:8px">⚠️ 연결된 규칙·스킬·시험이 0곳인 문서입니다. 완전 삭제하면 실제 위키 파일이 지워지고 색인에서 제외됩니다.</div>'
+            : '<div style="font-size:12.5px;color:#fca5a5;margin-bottom:8px">🛡️ ' + esc(imp.blockReason || '') + '</div>');
+        indexBodyEl.innerHTML =
+          '<div style="font-size:12px;color:#94a3b8;margin-bottom:8px">경로: ' + esc(imp.path || '') + '</div>' +
+          noticeHtml +
+          refListHtml +
+          '<div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px">' +
+            '<button type="button" id="btn-idx-modal-cancel" class="btn btn-sm" style="padding:6px 12px">취소</button>' +
+            '<button type="button" id="btn-idx-modal-hide" class="btn btn-sm" style="padding:6px 12px;background:rgba(148,163,184,0.2);color:#e2e8f0">🙈 색인에서만 숨김 (파일 보존)</button>' +
+            (imp.canDeleteFile
+              ? '<button type="button" id="btn-idx-modal-delete" class="btn btn-sm" style="padding:6px 12px;background:rgba(248,113,113,0.24);border:1px solid rgba(248,113,113,0.5);color:#fecaca;font-weight:700">🗑️ 실제 파일·드라이브까지 완전 삭제</button>'
+              : '') +
+          '</div>';
+        const cancelB = document.getElementById('btn-idx-modal-cancel');
+        const hideB = document.getElementById('btn-idx-modal-hide');
+        const delB = document.getElementById('btn-idx-modal-delete');
+        if (cancelB) cancelB.onclick = closeIndexModal;
+        if (hideB) hideB.onclick = async () => { hideB.disabled = true; try { await runIndexAction(id, 'hide'); } catch (e) { setDrawerStatus('error', '❌ ' + e.message); hideB.disabled = false; } };
+        if (delB) delB.onclick = async () => {
+          if (!confirm('정말로 [' + (imp.title || id) + ']의 실제 파일' + (imp.kind === 'reference' ? '과 구글 드라이브 사본' : '') + '까지 완전히 삭제할까요? 이 작업은 되돌릴 수 없습니다.')) return;
+          delB.disabled = true;
+          try { await runIndexAction(id, 'delete'); } catch (e) { setDrawerStatus('error', '❌ ' + e.message); delB.disabled = false; }
+        };
+      } catch (err) {
+        indexTitleEl.textContent = '영향 확인 오류';
+        indexBodyEl.innerHTML = '<div style="color:#f87171;padding:12px">❌ ' + esc(err.message) + '</div>';
+      }
+    };
   });
   if (indexCloseBtn) indexCloseBtn.onclick = closeIndexModal;
   if (indexModal) {
@@ -7169,9 +8350,7 @@ const server = createServer(async (req, res) => {
       const absPath = resolve(projectDir, rawRel);
       const relCheck = relative(projectDir, absPath);
       if (!relCheck || relCheck.startsWith('..') || !existsSync(absPath)) return json(res, 404, {error: '파일이 없습니다.'});
-      const {createReadStream} = await import('node:fs');
-      res.writeHead(200, {'content-type': mimeOf(rawRel), 'cache-control': 'no-store'});
-      createReadStream(absPath).pipe(res);
+      pipeFileSafe(res, absPath, {'content-type': mimeOf(rawRel), 'cache-control': 'no-store'});
       return;
     }
     if (url.pathname === '/api/workflow-map/file') {
@@ -7467,6 +8646,32 @@ const server = createServer(async (req, res) => {
         return json(res, 500, {error: err.message});
       }
     }
+    if (url.pathname === '/api/planning-board' && req.method === 'GET') {
+      try {
+        return json(res, 200, buildPlanningBoard(projectDir, { includeCoupang: true }));
+      } catch (err) {
+        return json(res, 500, { error: err.message });
+      }
+    }
+    if (url.pathname === '/api/planning-board/note' && req.method === 'POST') {
+      try {
+        const body = await readJsonBody(req);
+        const saved = savePlanningNote(projectDir, {
+          key: body?.key,
+          priority: body?.priority || '',
+          memo: body?.memo || '',
+        });
+        queueOwnerWritePush(projectDir, { kind: '기획 리스트 메모', file: PLANNING_NOTES_REL });
+        recordPcActivity({
+          kind: '기획 리스트 메모',
+          stage: 'Y2',
+          text: `${String(body?.key || '')} (${body?.priority || '일반'}) ${String(body?.memo || '').slice(0, 40)}`.trim(),
+        });
+        return json(res, 200, { ok: true, saved, board: buildPlanningBoard(projectDir, { includeCoupang: true }) });
+      } catch (err) {
+        return json(res, 400, { error: err.message });
+      }
+    }
     if (url.pathname === '/api/design-drawer' && req.method === 'GET') {
       const drawer = loadDrawer(projectDir);
       const {usedById} = collectUsedDrawerIds(projectDir);
@@ -7476,6 +8681,9 @@ const server = createServer(async (req, res) => {
         const lock = computeDrawerDeleteLock(it, usedRefs);
         return {
           ...it,
+          memo: extractItemMemo(it),
+          canEdit: canEditQueuedDrawerItem(it, {deleteLocked: lock.deleteLocked}),
+          capturePending: hasPendingCapturePoints(it),
           usedRefs,
           deleteLocked: lock.deleteLocked,
           canDelete: lock.canDelete,
@@ -7497,7 +8705,7 @@ const server = createServer(async (req, res) => {
           requestedCount: qBatch.requestedCount,
           requestedIds: qBatch.requestedIds,
         },
-        sourceIndex: buildKnowledgeSourceIndex(projectDir),
+        sourceIndex: buildKnowledgeSourceIndex(projectDir, {drawer, includeHidden: true}),
         inputKinds: KNOWLEDGE_INPUT_KINDS,
         intentLine1: KNOWLEDGE_INTENT_LINE1,
         intentLine2: KNOWLEDGE_INTENT_LINE2,
@@ -7517,8 +8725,7 @@ const server = createServer(async (req, res) => {
         if (!mime) return json(res, 403, {error: '허용되지 않는 이미지 형식입니다.'});
         const abs = join(projectDir, rel);
         if (!existsSync(abs)) return json(res, 404, {error: '이미지 파일을 찾을 수 없습니다.'});
-        res.writeHead(200, {'Content-Type': mime, 'Cache-Control': 'no-cache'});
-        createReadStream(abs).pipe(res);
+        pipeFileSafe(res, abs, {'Content-Type': mime, 'Cache-Control': 'no-cache'});
         return;
       } catch (err) {
         return json(res, 403, {error: err.message});
@@ -7546,11 +8753,115 @@ const server = createServer(async (req, res) => {
         const mimeMap = {'.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.gif': 'image/gif'};
         const mime = mimeMap[entry.ext];
         if (!mime) return json(res, 403, {error: '허용되지 않는 이미지 형식입니다.'});
-        res.writeHead(200, {'Content-Type': mime, 'Cache-Control': 'no-cache'});
-        createReadStream(entry.absPath).pipe(res);
+        pipeFileSafe(res, entry.absPath, {'Content-Type': mime, 'Cache-Control': 'no-cache'});
         return;
       } catch (err) {
         return json(res, 403, {error: err.message});
+      }
+    }
+    if (url.pathname === '/api/design-drawer/index-impact' && req.method === 'GET') {
+      try {
+        const id = url.searchParams.get('id') || '';
+        const impact = inspectKnowledgeSourceReferences(projectDir, id);
+        return json(res, 200, impact);
+      } catch (err) {
+        return json(res, 400, {error: err.message});
+      }
+    }
+    if (url.pathname === '/api/design-drawer/delete-index' && req.method === 'POST') {
+      try {
+        const body = await readJsonBody(req);
+        const id = String(body?.id || '').trim();
+        const action = String(body?.action || 'delete').trim();
+        const resIdx = deleteOrHideKnowledgeSourceIndex(projectDir, id, {action});
+        recordActivity(projectDir, {kind: '지식서랍', stage: 'Y1', text: `색인 ${resIdx.action}: ${id}`, ref: id});
+        queueOwnerWritePush(projectDir, {kind: '지식서랍 색인 정리', file: 'data/youtube/design-drawer.json'});
+        return json(res, 200, resIdx);
+      } catch (err) {
+        const status = err?.code === 'WIKI_REFERENCED' ? 409 : 400;
+        return json(res, status, {error: err.message, ...(err?.impact ? {impact: err.impact} : {})});
+      }
+    }
+    if (url.pathname === '/api/design-drawer/edit' && req.method === 'POST') {
+      try {
+        const body = await readJsonBody(req);
+        const item = editQueuedDrawerItem(projectDir, String(body?.id || '').trim(), {
+          intentTags: Array.isArray(body?.intentTags) ? body.intentTags : [],
+          memo: body?.memo ?? '',
+          title: body?.title,
+        });
+        recordActivity(projectDir, {kind: '지식서랍', stage: 'Y1', text: `대기 카드 수정: ${item.id}`, ref: item.id});
+        queueOwnerWritePush(projectDir, {kind: '지식서랍 수정', file: 'data/youtube/design-drawer.json'});
+        return json(res, 200, {ok: true, item});
+      } catch (err) {
+        return json(res, 400, {error: err.message});
+      }
+    }
+    if (url.pathname === '/api/design-drawer/master-prompt' && req.method === 'GET') {
+      const drawer = loadDrawer(projectDir);
+      return json(res, 200, {ok: true, prompt: buildGeminiGemMasterPrompt({customIntents: drawer.customIntents || []})});
+    }
+    if (url.pathname === '/api/design-drawer/external-prompt' && req.method === 'GET') {
+      try {
+        const id = url.searchParams.get('id') || '';
+        const drawer = loadDrawer(projectDir);
+        const item = (drawer.items || []).find((x) => x.id === id);
+        if (!item) return json(res, 404, {error: `서랍에 ${id}가 없습니다.`});
+        return json(res, 200, {ok: true, id, prompt: buildExternalAiPrompt(item, {customIntents: drawer.customIntents || []})});
+      } catch (err) {
+        return json(res, 400, {error: err.message});
+      }
+    }
+    if (url.pathname === '/api/design-drawer/capture' && req.method === 'POST') {
+      try {
+        const body = await readJsonBody(req);
+        const id = String(body?.id || '').trim();
+        const capRes = await extractManualTimestampFrames(projectDir, id, {
+          rawTimestamps: String(body?.rawTimestamps || ''),
+          mode: String(body?.mode || 'auto'),
+        });
+        recordActivity(projectDir, {kind: '지식서랍', stage: 'Y1', text: `시점 캡처: ${id} (${capRes.totalFrames}장)`, ref: id});
+        queueOwnerWritePush(projectDir, {kind: '지식서랍 시점 캡처', file: 'data/youtube/design-drawer.json'});
+        return json(res, 200, {ok: true, ...capRes});
+      } catch (err) {
+        return json(res, 400, {error: friendlyCaptureToolError(err?.message || String(err))});
+      }
+    }
+    if (url.pathname === '/api/design-drawer/import-analysis' && req.method === 'POST') {
+      try {
+        const body = await readJsonBody(req);
+        const id = String(body?.id || '').trim();
+        const result = importExternalAiAnalysis(projectDir, id, String(body?.text || ''), {
+          sourceLabel: String(body?.sourceLabel || '외부 AI(초안)').trim(),
+        });
+        let totalFrames = 0;
+        let captureWarning = '';
+        if (body?.extractFrames === true && hasPendingCapturePoints(result.target)) {
+          try {
+            const cap = await extractManualTimestampFrames(projectDir, id);
+            result.target = cap.item;
+            totalFrames = cap.totalFrames;
+          } catch (capErr) {
+            captureWarning = friendlyCaptureToolError(capErr?.message || String(capErr));
+          }
+        }
+        recordActivity(projectDir, {kind: '지식서랍', stage: 'Y1', text: `외부 AI 초안 저장: ${id}`, ref: id});
+        queueOwnerWritePush(projectDir, {kind: '지식서랍 외부 AI 답변 저장', file: 'data/youtube/design-drawer.json'});
+        return json(res, 200, {ok: true, ...result, totalFrames, ...(captureWarning ? {captureWarning} : {})});
+      } catch (err) {
+        return json(res, 400, {error: err.message});
+      }
+    }
+    if (url.pathname === '/api/design-drawer/confirm-factcheck' && req.method === 'POST') {
+      try {
+        const body = await readJsonBody(req);
+        const id = String(body?.id || '').trim();
+        const item = confirmExternalDraftFactCheck(projectDir, id, {verifiedBy: '대표님'});
+        recordActivity(projectDir, {kind: '지식서랍', stage: 'Y1', text: `팩트체크 완료: ${id}`, ref: id});
+        queueOwnerWritePush(projectDir, {kind: '지식서랍 팩트체크 완료', file: 'data/youtube/design-drawer.json'});
+        return json(res, 200, {ok: true, item});
+      } catch (err) {
+        return json(res, 400, {error: err.message});
       }
     }
     if (url.pathname === '/api/design-drawer/delete' && req.method === 'POST') {
@@ -7558,6 +8869,7 @@ const server = createServer(async (req, res) => {
         const body = await readJsonBody(req);
         const resDel = deleteDrawerItem(projectDir, String(body?.id || '').trim());
         recordActivity(projectDir, {kind: '지식서랍', stage: 'Y1', text: `삭제: ${resDel.deletedId}`, ref: resDel.deletedId});
+        queueOwnerWritePush(projectDir, {kind: '지식서랍 삭제', file: 'data/youtube/design-drawer.json'});
         return json(res, 200, {ok: true, ...resDel});
       } catch (err) {
         const msg = String(err?.message || '');
@@ -7569,6 +8881,7 @@ const server = createServer(async (req, res) => {
         const body = await readJsonBody(req);
         const item = setDrawerItemHidden(projectDir, String(body?.id || '').trim(), body?.hidden === true, {reason: body?.reason || ''});
         recordActivity(projectDir, {kind: '지식서랍', stage: 'Y1', text: `${item.hidden ? '숨김' : '숨김 해제'}: ${item.id}`, ref: item.id});
+        queueOwnerWritePush(projectDir, {kind: '지식서랍 숨김', file: 'data/youtube/design-drawer.json'});
         return json(res, 200, {ok: true, item});
       } catch (err) {
         return json(res, 400, {error: err.message});
@@ -7586,6 +8899,7 @@ const server = createServer(async (req, res) => {
           text: `${cancel ? '분석 요청 해제' : '우선 분석 요청'}: ${refs.join(', ')}`,
           ref: refs[0] || '',
         });
+        queueOwnerWritePush(projectDir, {kind: '지식서랍 분석 요청', file: 'data/youtube/design-drawer.json'});
         return json(res, 200, result);
       } catch (err) {
         return json(res, 400, {error: err.message});
@@ -7601,6 +8915,7 @@ const server = createServer(async (req, res) => {
         const customIntents = action === 'remove'
           ? removeCustomIntent(projectDir, body?.label)
           : addCustomIntent(projectDir, body?.label);
+        queueOwnerWritePush(projectDir, {kind: '지식서랍 의도 편집', file: 'data/youtube/design-drawer.json'});
         return json(res, 200, {ok: true, customIntents});
       } catch (err) {
         return json(res, 400, {error: err.message});
@@ -7616,18 +8931,29 @@ const server = createServer(async (req, res) => {
           if (!source || !intent) return json(res, 400, {error: '참고 영상 주소(또는 파일 경로)와 가져오는 의도를 모두 적어 주세요.'});
           const item = await addToDrawer(projectDir, source, {title, intent});
           recordActivity(projectDir, {kind: '지식서랍', stage: 'Y1', text: `${item.title || item.id} (${(item.categories || []).join(', ')})`, ref: item.id});
+          queueOwnerWritePush(projectDir, {kind: '지식서랍 추가', file: 'data/youtube/design-drawer.json'});
           return json(res, 200, {ok: true, item, categories: classifyIntentCategories(intent)});
         }
-        const item = await queueKnowledgeItem(projectDir, body);
+        const addRes = await addOrImportKnowledgeItem(projectDir, body);
+        const item = addRes.item;
         recordActivity(projectDir, {
           kind: '지식서랍',
           stage: 'Y1',
           text: `${item.title || item.id} [${item.inputKind}] (${(item.categories || []).join(', ')})`,
           ref: item.id,
         });
-        return json(res, 200, {ok: true, item, categories: item.categories || mapIntentTagsToCategories(item.intentTags, item.intent, {inputKind: item.inputKind})});
+        queueOwnerWritePush(projectDir, {kind: '지식서랍 추가', file: 'data/youtube/design-drawer.json'});
+        return json(res, 200, {
+          ok: true,
+          item,
+          importedExternal: addRes.importedExternal === true,
+          totalFrames: addRes.totalFrames || 0,
+          ...(Array.isArray(addRes.addedCustomTags) && addRes.addedCustomTags.length ? {addedCustomTags: addRes.addedCustomTags} : {}),
+          ...(addRes.captureWarning ? {captureWarning: addRes.captureWarning} : {}),
+          categories: item.categories || mapIntentTagsToCategories(item.intentTags, item.intent, {inputKind: item.inputKind}),
+        });
       } catch (err) {
-        const isClientErr = /적어 주세요|넣어 주세요|넘습니다|선택해 주세요|지원하지 않는|비어 있습니다|JSON|너무 큽니다/.test(String(err?.message || ''));
+        const isClientErr = /적어 주세요|넣어 주세요|넘습니다|선택해 주세요|지원하지 않는|비어 있습니다|JSON|너무 큽니다|안전선|원리|찾지 못했습니다|줄이어야|충돌/.test(String(err?.message || ''));
         return json(res, isClientErr ? 400 : 500, {error: err.message});
       }
     }
@@ -8218,6 +9544,29 @@ if (process.env.IHM_HUB_DRIP_OFF !== '1') {
   const firstDelayMs = 2 * 60 * 1000; // allow-literal: 서버를 켠 뒤 2분 뒤 첫 실행
   scheduleNextHubDrip(firstDelayMs);
 }
+
+// 긴 영상 프레임 추출(최대 20분) 도중 요청 제한에 걸리지 않게 25분으로 넉넉히 두고, 비정상 소켓·예외는 기록해 서버가 조용히 죽지 않게 막는다(2026-12-09).
+server.requestTimeout = 25 * 60 * 1000; // allow-literal: 지식서랍 영상 프레임 추출 상한(20분)보다 넉넉한 HTTP 요청 상한(25분)
+const serverErrorLogPath = join(process.env.LOCALAPPDATA || join(homedir(), 'AppData', 'Local'), 'ihm-easy-english', 'server-error.log');
+const appendServerErrorLog = (kind, err) => {
+  const detail = err?.stack || err?.message || String(err);
+  console.error(`[Server ${kind}]`, detail);
+  try {
+    mkdirSync(dirname(serverErrorLogPath), {recursive: true});
+    appendFileSync(serverErrorLogPath, `[${new Date().toISOString()}] [${kind}] ${detail}\n`, 'utf8');
+  } catch { /* 기록 실패로 서버를 멈추지 않는다 */ }
+};
+server.on('clientError', (err, socket) => {
+  if (err?.code !== 'ECONNRESET' && socket?.writable) {
+    try { socket.end('HTTP/1.1 400 Bad Request\r\n\r\n'); } catch { /* 이미 닫힘 */ }
+  }
+});
+process.on('unhandledRejection', (reason) => {
+  appendServerErrorLog('unhandledRejection', reason);
+});
+process.on('uncaughtException', (err) => {
+  appendServerErrorLog('uncaughtException', err);
+});
 
 server.listen(port, '127.0.0.1', () => {
   console.log(`YouTube Channel Lab: http://localhost:${port}`);

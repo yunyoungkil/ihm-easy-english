@@ -16,6 +16,7 @@ import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {auditGovernance} from './lint-knowledge.mjs';
 import {addPcTrailer} from './pc-activity.mjs';
+import {AI_IDEA_OPEN_MAX, isAiIdeaWho, openWorkMemos, parseIdeaMemo, zoneForPath} from './work-memo.mjs';
 
 const projectDir = dirname(dirname(fileURLToPath(import.meta.url)));
 
@@ -383,6 +384,172 @@ export async function findCharterSyncProblems(stagedFiles, readText) {
   return problems.map((p) => `[원본↔지도 대장 어긋남] ${p} — 원본 문서와 ${CHARTER_REL}을 함께 맞춘다`);
 }
 
+// ---- 유기적 순환 엔진 결정적 차단 4종 (2026-12-09: 1-2 · 1-4 · 1-5 · 3-3) ----
+
+/**
+ * 1-2 실전 위험 파일 변경 시 열린 실전 테스트 메모 존재 강제:
+ * 비코드·자동 데이터 커밋(scripts/·.agents/·.claude/ 변경 없음)은 면제한다.
+ */
+export function findMissingLiveTestForStaged(stagedFiles = [], workMemos = null) {
+  const files = (Array.isArray(stagedFiles) ? stagedFiles : []).map((f) => String(f || '').replace(/\\/g, '/'));
+  const touchesCodeOrHook = files.some(
+    (f) => (/^scripts\/.+\.m?js$/.test(f) && !/^scripts\/tests\//.test(f) && !/^scripts\/test-/.test(f))
+      || /^\.(agents|claude)\//.test(f),
+  );
+  if (!touchesCodeOrHook) return [];
+  const byZone = new Map();
+  for (const f of files) {
+    const spec = zoneForPath(f);
+    if (!spec) continue;
+    if (!byZone.has(spec.zone)) byZone.set(spec.zone, {spec, files: []});
+    byZone.get(spec.zone).files.push(f);
+  }
+  if (!byZone.size) return [];
+  const openTests = openWorkMemos(workMemos).filter((m) => m.kind === 'test');
+  const problems = [];
+  for (const {spec, files: matched} of byZone.values()) {
+    const covered = openTests.some(
+      (m) => m.autoZone === spec.zone || (Array.isArray(m.stageIds) && m.stageIds.some((s) => spec.stages.includes(s))),
+    );
+    if (!covered) {
+      problems.push(
+        `[실전 시험 메모 누락] ${spec.zone} 구역(${matched.join(', ')}) 변경 시 열린 테스트 메모가 필요합니다 → node scripts/work-memo.mjs auto-test --zone=${spec.zone} 실행 후 knowledge/work-memos.json을 함께 담아 커밋하세요`,
+      );
+    }
+  }
+  return problems;
+}
+
+/**
+ * 1-4 신규 추가된 스크립트(--diff-filter=A)가 연결 지도(WORKFLOW_STAGES)나 기존 단계 스크립트에
+ * 연결되지 않은 채 방치되는 것을 막는다(기존 46개 공용 헬퍼는 건드리지 않고 새 파일만 검사).
+ */
+export function findUnmappedNewScripts(addedFiles = [], {validScriptPaths = new Set(), readText = () => ''} = {}) {
+  const valid = validScriptPaths instanceof Set ? validScriptPaths : new Set(validScriptPaths);
+  const candidates = (Array.isArray(addedFiles) ? addedFiles : [])
+    .map((f) => String(f || '').replace(/\\/g, '/'))
+    .filter((f) => /^scripts\/.+\.m?js$/.test(f) && !/^scripts\/tests\//.test(f) && !/^scripts\/test-/.test(f) && !/^scripts\/prompts\//.test(f));
+  if (!candidates.length) return [];
+  const existingTexts = [...valid].map((p) => String(readText(p) || ''));
+  const problems = [];
+  for (const f of candidates) {
+    if (valid.has(f)) continue;
+    const base = f.split('/').pop();
+    const importRe = new RegExp(`(?:from|import)\\s*\\(?\\s*['"\`][^'"\`]*${base.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}['"\`]`);
+    const importedByStage = existingTexts.some((txt) => importRe.test(txt));
+    if (!importedByStage) {
+      problems.push(
+        `[신규 도구 지도 미등록] ${f}: 새로 추가된 스크립트가 연결 지도(WORKFLOW_STAGES)나 기존 단계 스크립트에 연결되지 않았습니다 — scripts/workflow-map.mjs에 등록하세요`,
+      );
+    }
+  }
+  return problems;
+}
+
+const discussionStructureSignature = (list) => JSON.stringify(
+  (Array.isArray(list) ? list : []).map((d) => ({
+    id: d?.id || '',
+    status: d?.status || '',
+    appliedKeys: Object.keys(d?.appliedItems || {}).sort(),
+    links: (Array.isArray(d?.linkItems) ? d.linkItems : []).map((l) => `${l?.id || ''}:${l?.label || ''}`),
+  })),
+);
+
+/**
+ * 1-4 지도 구조 원본(workflow-map.mjs·charter·repairs·discussions 구조 변경)이 바뀌었는데
+ * viewer.html 지문(WF_SIG)이 어긋난 채 커밋되는 것을 막는다.
+ * 순수 대표님 글 자동 푸시(owner-write-push: 코멘트·메모·아이디어만 변경)는 면제한다.
+ */
+export function findStaleWorkflowMapOnCommit(
+  stagedFiles = [],
+  {viewerText = '', expectedSignature = '', beforeDiscussions = null, stagedDiscussions = null} = {},
+) {
+  const files = (Array.isArray(stagedFiles) ? stagedFiles : []).map((f) => String(f || '').replace(/\\/g, '/'));
+  const directStructural = files.some((f) => f === 'scripts/workflow-map.mjs'
+    || f === 'knowledge/workflow-map/charter.json'
+    || f === 'knowledge/workflow-map/repairs.json');
+  const discStructural = files.includes('knowledge/workflow-map/discussions.json')
+    && beforeDiscussions !== null
+    && stagedDiscussions !== null
+    && discussionStructureSignature(beforeDiscussions) !== discussionStructureSignature(stagedDiscussions);
+  if (!directStructural && !discStructural) return [];
+  if (!expectedSignature) return [];
+  const m = String(viewerText || '').match(/const WF_SIG = "([^"]+)"/);
+  const viewerSig = m ? m[1] : '';
+  if (viewerSig === expectedSignature) return [];
+  return [
+    `[지도 갱신 누락] 지도 원본이 바뀌었으나 viewer.html 지문(${viewerSig || '없음'})이 최신 상태(${expectedSignature})와 다릅니다 — npm run workflow-map 실행 후 갱신된 knowledge/workflow-map/* 파일을 함께 담아 커밋하세요`,
+  ];
+}
+
+/**
+ * 1-5 새 단위 워크플로우 루프 미등록 차단:
+ * (a) 새 scripts/<하위폴더> (b) 새 data/<영역폴더> (c) WORKFLOW_STAGES에는 있는데 WORKFLOW_LOOPS에 없는 단계.
+ */
+export function findUnregisteredNewLoops({
+  addedFiles = [],
+  stages = [],
+  loops = [],
+  knownScriptDirs = ['blog', 'tests', 'prompts'],
+  knownDataDirs = ['youtube', 'blog', 'keywords', 'research'],
+} = {}) {
+  const files = (Array.isArray(addedFiles) ? addedFiles : []).map((f) => String(f || '').replace(/\\/g, '/'));
+  const stageScriptPaths = stages.flatMap((s) => (s?.scripts || []).map((x) => String(x?.path || '')));
+  const stageDataPaths = stages.flatMap((s) => [...(s?.dataInputs || []), ...(s?.dataOutputs || [])].map((x) => String(x?.path || '')));
+  const problems = [];
+  const seenScriptDirs = new Set();
+  const seenDataDirs = new Set();
+
+  for (const f of files) {
+    const sm = f.match(/^scripts\/([^/]+)\//);
+    if (sm) {
+      const sub = sm[1];
+      if (!knownScriptDirs.includes(sub) && !seenScriptDirs.has(sub)) {
+        seenScriptDirs.add(sub);
+        if (!stageScriptPaths.some((p) => p.startsWith(`scripts/${sub}/`))) {
+          problems.push(`[새 루프 미등록] scripts/${sub}/ 새 작업 폴더가 연결 지도(WORKFLOW_STAGES)에 등록되지 않았습니다`);
+        }
+      }
+    }
+    const dm = f.match(/^data\/([^/]+)\//);
+    if (dm) {
+      const dom = dm[1];
+      if (!knownDataDirs.includes(dom) && !seenDataDirs.has(dom)) {
+        seenDataDirs.add(dom);
+        if (!stageDataPaths.some((p) => p.startsWith(`data/${dom}/`))) {
+          problems.push(`[새 루프 미등록] data/${dom}/ 새 데이터 영역이 연결 지도(WORKFLOW_STAGES)에 등록되지 않았습니다`);
+        }
+      }
+    }
+  }
+
+  const loopStageIds = new Set((Array.isArray(loops) ? loops : []).flatMap((lp) => lp?.chain || []));
+  for (const st of Array.isArray(stages) ? stages : []) {
+    if (st?.id && !loopStageIds.has(st.id)) {
+      problems.push(`[새 루프 미등록] 단계 ${st.id}(${st.title || ''})가 WORKFLOW_LOOPS 어디에도 속하지 않았습니다`);
+    }
+  }
+  return problems;
+}
+
+/**
+ * 3-3 AI 자기 진화 제안 브레이크(커밋 잠금):
+ * idea-memo.md에 열린 순수 AI 제안이 3건을 넘거나 근거 숫자가 빠져 있으면 커밋을 막는다.
+ */
+export function findInvalidAiIdeaProposals(ideaMd = '') {
+  const openAi = parseIdeaMemo(ideaMd).filter((it) => it.pending && isAiIdeaWho(it.who));
+  const problems = [];
+  if (openAi.length > AI_IDEA_OPEN_MAX) {
+    problems.push(`[AI 제안 상한 초과] knowledge/idea-memo.md에 열린 AI 제안이 ${openAi.length}건(상한 ${AI_IDEA_OPEN_MAX}건)입니다 — 기존 제안을 정리한 뒤 저장하세요`);
+  }
+  for (const it of openAi) {
+    if (!/\d/.test(String(it.idea || ''))) {
+      problems.push(`[AI 제안 근거 수치 누락] "${it.title}" — AI 제안은 실제 측정 숫자·표본 근거가 있어야 합니다`);
+    }
+  }
+  return problems;
+}
+
 async function preCommit() {
   // 지운 파일·이름 바꾼 파일까지 넣은 목록으로 판단한다(2026-11-27 재검수, preCommitPlan 설명).
   const plan = preCommitPlan(stagedChanges());
@@ -454,6 +621,39 @@ async function preCommit() {
 
   // 원본 문서↔지도 대장 동기화 잠금(4-3): 대장이 가리키는 원본 문서나 대장 자체를 바꿀 때 문구 어긋남을 막는다.
   problems.push(...await findCharterSyncProblems(stagedAcmr, readStagedOrDisk));
+
+  // 유기적 순환 엔진 결정적 차단(2026-12-09: 1-2 실전 시험 메모 · 1-4 신규 도구/지도 지문 · 1-5 새 루프 · 3-3 AI 제안 브레이크)
+  const stagedAdded = listStaged('A');
+  problems.push(...findMissingLiveTestForStaged(stagedAcmr, readStagedOrDiskJson('knowledge/work-memos.json')));
+  if (stagedAcmr.includes('knowledge/idea-memo.md')) {
+    problems.push(...findInvalidAiIdeaProposals(readStagedOrDisk('knowledge/idea-memo.md')));
+  }
+  const needsMapMeta = stagedAdded.some((f) => /^(?:scripts|data)\//.test(f))
+    || stagedAcmr.includes('scripts/workflow-map.mjs')
+    || stagedAcmr.includes('knowledge/workflow-map/charter.json')
+    || stagedAcmr.includes('knowledge/workflow-map/repairs.json')
+    || stagedAcmr.includes('knowledge/workflow-map/discussions.json');
+  if (needsMapMeta) {
+    const {WORKFLOW_STAGES, WORKFLOW_LOOPS, scanWorkflowState} = await import('./workflow-map.mjs');
+    const validScriptPaths = new Set(WORKFLOW_STAGES.flatMap((s) => (s.scripts || []).map((x) => x.path)));
+    problems.push(...findUnmappedNewScripts(stagedAdded, {validScriptPaths, readText: readStagedOrDisk}));
+    problems.push(...findUnregisteredNewLoops({addedFiles: stagedAdded, stages: WORKFLOW_STAGES, loops: WORKFLOW_LOOPS}));
+    const beforeDisc = stagedAcmr.includes('knowledge/workflow-map/discussions.json') ? (readJsonAt('HEAD:knowledge/workflow-map/discussions.json') || []) : null;
+    const stagedDisc = stagedAcmr.includes('knowledge/workflow-map/discussions.json') ? (readJsonAt(':knowledge/workflow-map/discussions.json') || []) : null;
+    const touchesStructural = stagedAcmr.includes('scripts/workflow-map.mjs')
+      || stagedAcmr.includes('knowledge/workflow-map/charter.json')
+      || stagedAcmr.includes('knowledge/workflow-map/repairs.json')
+      || (beforeDisc !== null && stagedDisc !== null && discussionStructureSignature(beforeDisc) !== discussionStructureSignature(stagedDisc));
+    if (touchesStructural) {
+      const freshState = await scanWorkflowState(projectDir, {now: new Date()});
+      problems.push(...findStaleWorkflowMapOnCommit(stagedAcmr, {
+        viewerText: readStagedOrDisk('knowledge/workflow-map/viewer.html'),
+        expectedSignature: freshState.contentSignature,
+        beforeDiscussions: beforeDisc,
+        stagedDiscussions: stagedDisc,
+      }));
+    }
+  }
 
   if (plan.governance) {
     const gov = await auditGovernance(projectDir);

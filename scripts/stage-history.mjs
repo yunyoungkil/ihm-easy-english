@@ -19,13 +19,31 @@ export function stageStatusSnapshot(stageStates) {
 
 export function readStageHistory(projectDir) {
   const p = join(projectDir, ...STAGE_HISTORY_REL.split('/'));
-  if (!existsSync(p)) return {runs: []};
+  if (!existsSync(p)) return {runs: [], todoFirstSeen: {}};
   try {
     const j = JSON.parse(readFileSync(p, 'utf8').replace(/^﻿/, ''));
-    return {runs: Array.isArray(j?.runs) ? j.runs : []};
+    const todoFirstSeen = j?.todoFirstSeen && typeof j.todoFirstSeen === 'object' && !Array.isArray(j.todoFirstSeen)
+      ? j.todoFirstSeen
+      : {};
+    return {runs: Array.isArray(j?.runs) ? j.runs : [], todoFirstSeen};
   } catch {
-    return {runs: []};
+    return {runs: [], todoFirstSeen: {}};
   }
+}
+
+/**
+ * 2-1 방치 3일 시계(2026-12-09): 현재 열린 점검·정리 후보 키의 최초 관측 날짜(YYYY-MM-DD)를 유지하고,
+ * 닫혀서 사라진 키는 정리한다.
+ */
+export function updateTodoFirstSeen(prevMap = {}, activeTodoKeys = [], todayStr = new Date().toISOString().slice(0, 10)) {
+  const prev = prevMap && typeof prevMap === 'object' ? prevMap : {};
+  const next = {};
+  for (const raw of Array.isArray(activeTodoKeys) ? activeTodoKeys : []) {
+    const key = String(raw || '').trim();
+    if (!key) continue;
+    next[key] = typeof prev[key] === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(prev[key]) ? prev[key] : todayStr;
+  }
+  return next;
 }
 
 /** 지난 줄과 비교해 불 색깔이 바뀐 단계 [{id, from, to}] */
@@ -38,20 +56,25 @@ export function stageChanges(prev, next) {
  * 한 줄 쌓기. 루프 담당 PC가 아니면 쓰지 않는다. 던지지 않는다.
  * 반환: {written, reason?, changed?: 지난 줄과 달라진 단계 수}
  */
-export function appendStageHistory(projectDir, snapshot, {now = new Date(), thisHost = hostname(), max = STAGE_HISTORY_MAX, source = 'daily-loop'} = {}) {
+export function appendStageHistory(projectDir, snapshot, {now = new Date(), thisHost = hostname(), max = STAGE_HISTORY_MAX, source = 'daily-loop', activeTodoKeys = null} = {}) {
   try {
     const stages = stageStatusSnapshot(snapshot);
     if (!Object.keys(stages).length) return {written: false, reason: '단계 판정이 비어 있음'};
     const {allowed, host} = decideHost(projectDir, thisHost);
     if (!allowed) return {written: false, reason: `루프 담당 PC(${host})가 아님`};
-    const {runs} = readStageHistory(projectDir);
+    const {runs, todoFirstSeen: prevTodoFirstSeen} = readStageHistory(projectDir);
     const changes = stageChanges(runs.at(-1)?.stages, stages);
     const counts = {};
     for (const s of Object.values(stages)) counts[s] = (counts[s] || 0) + 1;
     const next = [...runs, {at: now.toISOString(), host: thisHost, source, counts, stages, changed: changes.map((c) => `${c.id}:${c.from ?? '-'}→${c.to ?? '-'}`)}].slice(-max);
+    const kstToday = new Date(now.getTime() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10); // allow-literal: KST UTC+9
+    const todoFirstSeen = Array.isArray(activeTodoKeys)
+      ? updateTodoFirstSeen(prevTodoFirstSeen, activeTodoKeys, kstToday)
+      : prevTodoFirstSeen;
     const doc = {
-      note: '루프 담당 PC가 새벽마다 지도를 그린 뒤 단계별 불 색깔을 쌓는다(최근 30회). ok 정상 · stale 점검 · waiting 대표님 확인 대기 · broken 고장. scripts/stage-history.mjs',
+      note: '루프 담당 PC가 새벽마다 지도를 그린 뒤 단계별 불 색깔과 점검·정리 항목 최초 관측일을 쌓는다(최근 30회). ok 정상 · stale 점검 · waiting 대표님 확인 대기 · broken 고장. scripts/stage-history.mjs',
       runs: next,
+      todoFirstSeen,
     };
     writeFileSync(join(projectDir, ...STAGE_HISTORY_REL.split('/')), `${JSON.stringify(doc, null, 2)}\n`, 'utf8');
     return {written: true, changed: changes.length};

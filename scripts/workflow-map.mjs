@@ -1005,6 +1005,57 @@ export function stageNeighbors(id) {
   return {prev, next};
 }
 
+/**
+ * 1-1 루프별 최단거리 검증 사양(2026-12-09 유기적 순환 엔진):
+ * 고장·점검 단계가 발견되면 해당 루프의 하류 영향 사슬과 바로 돌릴 자동 시험·매일 루프 단계를 안내한다.
+ */
+export const LOOP_VERIFY_SPECS = Object.freeze({
+  youtube: {
+    tests: ['scripts/tests/episode-ledger.test.mjs', 'scripts/tests/next-episode-input.test.mjs', 'scripts/tests/pillar2-competitor-hub.test.mjs'],
+    dailySteps: ['sync', 'episodeLedger', 'nextInput'],
+  },
+  blog: {
+    tests: ['scripts/tests/blog-tech-run.test.mjs', 'scripts/tests/blog-check-post.test.mjs'],
+    dailySteps: ['naverTrends'],
+  },
+  english_blog: {
+    tests: ['scripts/tests/blog-reader-review.test.mjs'],
+    dailySteps: ['englishSearchConsole'],
+  },
+  community: {
+    tests: ['scripts/tests/post-publish-pipeline.test.mjs'],
+    dailySteps: ['postPublish'],
+  },
+  system: {
+    tests: ['scripts/tests/workflow-map.test.mjs', 'scripts/tests/commit-guard.test.mjs', 'scripts/tests/work-memo.test.mjs'],
+    dailySteps: ['workflowMap', 'tests'],
+  },
+});
+
+/** 단계 ID에서 소속 루프 하류 영향 사슬·교차 연결·권장 시험을 최단거리로 추적한다. */
+export function traceShortestFixPath(stageId) {
+  const lp = loopOfStage(stageId);
+  if (!lp) return null;
+  const idx = lp.chain.indexOf(stageId);
+  const impactChain = idx >= 0 ? lp.chain.slice(idx) : [stageId];
+  const backTargets = (lp.back || []).filter(([a]) => impactChain.includes(a)).map(([, b]) => b);
+  const crossTargets = CROSS_LOOP_LINKS.filter(([a]) => impactChain.includes(a)).map(([, b]) => b);
+  const spec = LOOP_VERIFY_SPECS[lp.id] || {tests: [], dailySteps: []};
+  const chainStr = impactChain.join('→');
+  const crossStr = crossTargets.length ? ` (+연결 ${[...new Set(crossTargets)].join(',')})` : '';
+  const testStr = spec.tests.length ? ` · 검증 ${spec.tests.map((t) => t.split('/').pop()).join(', ')}` : '';
+  return {
+    loopId: lp.id,
+    loopLabel: lp.label,
+    impactChain,
+    backTargets: [...new Set(backTargets)],
+    crossTargets: [...new Set(crossTargets)],
+    verifyTests: spec.tests,
+    dailySteps: spec.dailySteps,
+    summary: `${lp.label}(${chainStr}${crossStr})${testStr}`,
+  };
+}
+
 // ── 매일 자동 루프(scripts/daily-loop.mjs)의 단계표. 단계 이름이 바뀌면 시험이 알려 준다. ──
 // stages: 그 단계가 하는 일이 속한 작업 단계(실패하면 그 단계가 고장으로 뜬다). 결과를 쓰는 단계는 데이터로 따로 계산한다.
 // maxAgeHours: 이 시간보다 오래되면 '오래됨'. 없으면 일이 있을 때만 바뀌는 파일이라 나이로 판정하지 않는다.
@@ -1078,6 +1129,7 @@ export const DAILY_LOOP_STEPS = Object.freeze([
   ]},
   {key: 'dashboard', label: '대시보드 데이터 통로 검사', script: 'scripts/daily-loop.mjs', stages: ['S_REVIEW'], outputs: []},
   {key: 'tests', label: '자동 시험(단위·화면)', script: 'scripts/daily-loop.mjs', stages: ['S_REVIEW'], outputs: []},
+  {key: 'autoCloseTests', label: '실전 확인 통과 테스트 메모 자동 마감', script: 'scripts/work-memo.mjs', stages: ['S_REVIEW'], outputs: []},
   {key: 'dataSync', label: '데이터 저장·올리기', script: 'scripts/loop-data-sync.mjs', stages: ['S_REVIEW'], outputs: []},
 ]);
 // 루프 실행 기록 자체(루프가 안 돌면 여기서 드러난다)
@@ -2146,7 +2198,7 @@ export async function scanWorkflowState(projectDir, {now = new Date()} = {}) {
   // 이 PC 기록과 담당 PC가 올린 공유본 중 더 최근 실행(2026-12-05: 루프를 안 돌리는 PC가 옛 기록으로 "안 돎"이라 잘못 알리던 것 수리).
   const latestLoop = readLatestLoopReport(projectDir);
   const dailyLoop = latestLoop.report;
-  const ideaMemos = parseIdeaMemo(readTextSafe(join(projectDir, 'knowledge', 'idea-memo.md')));
+  const ideaMemos = parseIdeaMemo(readTextSafe(join(projectDir, 'knowledge', 'idea-memo.md')), {now: nowDate});
   const workMemos = loadWorkMemos(projectDir);
 
   const evaluated = evaluateWorkflowState({
@@ -2223,6 +2275,18 @@ export async function scanWorkflowState(projectDir, {now = new Date()} = {}) {
   evaluated.lastRepairAt = ts.lastRepairAt;
   evaluated.lastStatusChangeAt = ts.lastStatusChangeAt;
   evaluated.unrecordedRecoveries = findUnrecordedRecoveries({stageHistory, evaluatedRepairs: evaluated.evaluatedRepairs});
+  evaluated.stageHistory = stageHistory;
+
+  // 3-2 성적 장부 + 디자인 서랍 요약 다리(2026-12-09): 실측 파일에서 숫자만 정직하게 읽는다(없으면 null).
+  const ledgerDoc = readJsonSafe(join(projectDir, 'data', 'youtube', 'episode-ledger.json'), null);
+  const drawerDoc = readJsonSafe(join(projectDir, 'data', 'youtube', 'design-drawer.json'), null);
+  const ledgerCmp = ledgerDoc?.ingredientComparison || null;
+  const drawerItems = Array.isArray(drawerDoc?.items) ? drawerDoc.items : null;
+  evaluated.creativeBridge = {
+    ledgerComparable: typeof ledgerCmp?.newWorkflowComparable === 'number' ? ledgerCmp.newWorkflowComparable : null,
+    ledgerLegacy: typeof ledgerCmp?.legacyExcluded === 'number' ? ledgerCmp.legacyExcluded : null,
+    drawerActive: drawerItems ? drawerItems.filter((it) => it?.status !== 'archived').length : null,
+  };
   return evaluated;
 }
 
@@ -2849,10 +2913,12 @@ export function renderAiSummary(state) {
       const also = it.also?.length ? ` (+${it.also.join(', ')})` : '';
       const key = todoKeyOf(bucket, it);
       const n = commentsOf(state.workMemos?.todoComments?.[key]).length;
-      const stId = bucket === 'broken' && String(it.target || '').startsWith('S_') ? String(it.target).slice(2) : '';
-      const lastRep = stId ? (state.repairsByStage?.get?.(stId)?.own?.[0] || null) : null;
+      const stId = (bucket === 'broken' || bucket === 'stale') && String(it.target || '').startsWith('S_') ? String(it.target).slice(2) : '';
+      const lastRep = bucket === 'broken' && stId ? (state.repairsByStage?.get?.(stId)?.own?.[0] || null) : null;
       const repHint = lastRep ? ` · 지난 수리(${lastRep.statusLabel}): ${lastRep.symptom} → ${lastRep.cause} (같은 원인인지 먼저 확인)` : '';
-      lines.push(`- ${it.where}${also}${who}: ${it.text}${files}${where}${raw}${repHint} · 💬 ${n ? `코멘트 ${n}개 · ` : ''}열쇠 ${code(key)}`);
+      const trace = stId ? traceShortestFixPath(stId) : null;
+      const traceHint = trace ? ` · 🧭 최단 경로: ${trace.summary}` : '';
+      lines.push(`- ${it.where}${also}${who}: ${it.text}${files}${where}${raw}${repHint}${traceHint} · 💬 ${n ? `코멘트 ${n}개 · ` : ''}열쇠 ${code(key)}`);
     }
     lines.push('');
   };
@@ -2971,6 +3037,28 @@ export function renderAiSummary(state) {
     }
     const otherRelated = s.related.filter((r) => !noteGroups.has(r.id));
     if (otherRelated.length) lines.push(`- 그 밖의 관련 논의: ${otherRelated.map((r) => `${r.date} ${r.title}(${r.status}, id ${r.id})`).join(' / ')}`);
+    // 2-3 최근 14일 반영 결정 핵심 교훈 3줄 압축(2026-12-09)
+    const nowRefMs = Date.parse(state.nowIso || '') || Date.now();
+    const recentLessons = [];
+    for (const r of s.related || []) {
+      const fullD = (state.discussions || []).find((x) => x?.id === r.id);
+      if (!fullD || fullD.status !== 'applied') continue;
+      const dMs = Date.parse(`${String(fullD.appliedAt || fullD.date || '').slice(0, 10)}T00:00:00+09:00`);
+      if (!Number.isFinite(dMs) || nowRefMs - dMs > 14 * DAY_MS) continue; // allow-literal: 최근 14일 교훈 압축 창
+      const txt = String(fullD.title || fullD.summary || '').replace(/\s+/g, ' ').trim();
+      if (txt) recentLessons.push(txt.length > 60 ? `${txt.slice(0, 59)}…` : txt); // allow-literal: 교훈 한 줄 60자 상한
+      if (recentLessons.length >= 3) break; // allow-literal: 단계별 핵심 교훈 최대 3건
+    }
+    if (recentLessons.length) lines.push(`- 💡 최근 14일 핵심 교훈: ${recentLessons.join(' / ')}`);
+    // 3-2 성적 장부 + 디자인 서랍 요약 다리(Y2·Y3)
+    if ((s.id === 'Y2' || s.id === 'Y3') && state.creativeBridge) {
+      const cb = state.creativeBridge;
+      const lText = cb.ledgerComparable != null
+        ? `성적 장부 새 워크플로우 비교 가능 ${cb.ledgerComparable}편(구 기획 분리 ${cb.ledgerLegacy ?? 0}편)`
+        : '성적 장부 집계 전';
+      const dText = cb.drawerActive != null ? `디자인 서랍 활성 ${cb.drawerActive}장` : '디자인 서랍 집계 전';
+      lines.push(`- 🎨 창작·성적 다리: ${lText} · ${dText}`);
+    }
     const near = [
       s.loopLabel ? `루프 «${s.loopLabel}»` : '',
       s.prev.length ? `앞: ${s.prev.map((n) => `${codeOf(n.from)}${n.label ? `(${n.label})` : ''}`).join(', ')}` : '',
@@ -3559,6 +3647,47 @@ export function buildFixList(state, model = buildDataFlowModel(state)) {
   for (const u of state.dataMapAudit?.unusedGrade || []) out.cleanup.push({target: '', where: u, text: '데이터 소비 지도 쓰임 등급이 "표시만·없음"', who: cleanupWho, fix: 'knowledge/data-consumption-map.md', files: []});
   for (const r of state.disconnectedRefs || []) out.cleanup.push({target: '', where: r.relPath, text: '어느 규칙·스킬에도 연결 안 된 참고자료', who: cleanupWho, fix: r.relPath, files: []});
   for (const k of model.unknownSteps || []) out.cleanup.push({target: '', where: `매일 루프 단계 ${k}`, text: '지도 단계표(DAILY_LOOP_STEPS)에 없는 새 단계 — 지도 보강', who: 'AI', fix: 'scripts/workflow-map.mjs (DAILY_LOOP_STEPS)', files: []});
+  // 2-2 아이디어 검토 시점 도래 호출(2026-12-09): 5칸 표의 상태·계기 날짜가 오늘 이하인 대기 아이디어를 최대 3건 표시
+  const dueIdeas = (Array.isArray(state.ideaMemos) ? state.ideaMemos : [])
+    .filter((m) => m?.pending && m?.triggerInfo?.isDue)
+    .slice(0, 3); // allow-literal: 검토 시점 도래 아이디어 최대 3건 표시
+  for (const m of dueIdeas) {
+    out.waiting.push({
+      target: '',
+      where: `아이디어 검토 시점 도래(${m.triggerInfo.dueDate || m.date})`,
+      also: [],
+      alsoTargets: [],
+      bucket: 'waiting',
+      text: `${m.title} — ${m.triggerInfo.reason} (knowledge/idea-memo.md)`,
+      who: '대표님',
+      fix: 'knowledge/idea-memo.md',
+      raw: '',
+      cause: `idea-due:${m.date}:${m.title.slice(0, 20)}`,
+      files: [],
+    });
+  }
+  // 2-1 3일 방치 시계(2026-12-09): 합의 보류(참고) 제외, todoFirstSeen 기준 3일 이상 열린 점검·정리 항목에 방치 경과일 표시
+  const firstSeenMap = state.stageHistory?.todoFirstSeen && typeof state.stageHistory.todoFirstSeen === 'object'
+    ? state.stageHistory.todoFirstSeen
+    : {};
+  const todayKstMs = Date.parse(`${new Date((Date.parse(state.nowIso || '') || Date.now()) + 9 * 3600 * 1000).toISOString().slice(0, 10)}T00:00:00+09:00`); // allow-literal: KST UTC+9
+  for (const [bName, rows] of [['stale', out.stale], ['cleanup', out.cleanup]]) {
+    for (const row of rows) {
+      if (row.who === '합의 보류(참고)') continue;
+      const key = todoKeyOf(bName, row);
+      const seenDay = firstSeenMap[key];
+      if (!seenDay || !/^\d{4}-\d{2}-\d{2}$/.test(seenDay)) continue;
+      const seenMs = Date.parse(`${seenDay}T00:00:00+09:00`);
+      if (!Number.isFinite(seenMs)) continue;
+      const days = Math.floor((todayKstMs - seenMs) / DAY_MS);
+      if (days >= 3) { // allow-literal: 3일 이상 방치 기준
+        row.staleDays = days;
+        if (!String(row.text || '').includes('방치')) {
+          row.text = `${row.text} · ⏰ ${days}일째 방치 — 승격·정리 검토`;
+        }
+      }
+    }
+  }
   // 고칠 것·대표님 확인·점검·정리 후보에 연결된 열린 메모·진행 중 논의 교차 참조(2026-12-08)
   const openMemos = (state.workMemos?.items || []).filter((m) => m?.status === 'open');
   const openDiscs = (state.discussions || []).filter((d) => d?.status === 'discussing');
@@ -6527,6 +6656,11 @@ export async function generateWorkflowMaps(projectDir, {now = new Date(), outDir
     return [name, render(stampFree)];
   });
   const {filesWritten, filesUnchanged} = writeMapOutputs(outDir, templates, state.generatedAt, {projectDir, touchAt: new Date()});
+  const fixForHistory = buildFixList(state);
+  const activeTodoKeys = [
+    ...fixForHistory.stale.filter((r) => r.who !== '합의 보류(참고)').map((r) => todoKeyOf('stale', r)),
+    ...fixForHistory.cleanup.filter((r) => r.who !== '합의 보류(참고)').map((r) => todoKeyOf('cleanup', r)),
+  ];
 
   return {
     ok: state.counts.stagesBroken === 0,
@@ -6535,6 +6669,7 @@ export async function generateWorkflowMaps(projectDir, {now = new Date(), outDir
     filesWritten,
     filesUnchanged,
     stageStatuses: Object.fromEntries([...state.stageStates.entries()].map(([id, v]) => [id, v.status])), // 단계 불 색깔(D-2 이력 재료)
+    activeTodoKeys,
   };
 }
 

@@ -2,7 +2,7 @@
   {
     "id": "2026-12-09-plan-mindmap-organic-engine",
     "date": "2026-12-09",
-    "status": "discussing",
+    "status": "applied",
     "source": "plan",
     "title": "마인드맵 유기적 순환 엔진(B+ v2 정교 설계): 루프 최단거리 추적·자동 테스트 넘김/닫힘·재료 정화·자기 진화",
     "summary": "연결 지도의 20개 화면 칸과 5대 루프·매일 자동 루프·5장 순서도를 하나의 살아 있는 두뇌로 묶는 v2 정교 설계(사전 코드 1:1 검증에서 8대 함정 적출·해소). ① 루프 최단거리 추적 ② 공통 저장 훅 자동 테스트 넘김·중복 병합(깃 충돌 방지) 및 실전 성공 자동 닫힘(안전 푸시 통로 연동) ③ 신규 도구·새 단위 루프 감지 차단 및 지도 내용 지문 최신화 강제 ④ 방치 3일 시계·아이디어 5칸 표 호환·결정 교훈 3줄 압축 ⑤ 오염 3편 격리·기존 성적 장부 논의와 경계 분리·AI 자기 진화 제안 고리를 3개 묶음으로 나눠 클로드·제미나이·어느 PC든 동일한 값으로 움직이게 한다.",
@@ -68,15 +68,15 @@
     "linkItems": [
       {
         "id": "bundle-1-loop-auto-test",
-        "label": "묶음 1 · 루프 최단거리 추적 + 저장 훅 테스트·안전 자동 마감 + 신규 도구·새 루프·지도 지문 차단"
+        "label": "✅ 묶음 1 · 루프 최단거리 추적 + 저장 훅 테스트·안전 자동 마감 + 신규 도구·새 루프·지도 지문 차단 (12/09 구현 · test-20261209-2 실전 대기)"
       },
       {
         "id": "bundle-2-triage-ideas-lessons",
-        "label": "묶음 2 · 방치 3일 시계 + 5칸 표 아이디어 호출 + 결정 3줄 교훈 압축"
+        "label": "✅ 묶음 2 · 방치 3일 시계 + 5칸 표 아이디어 호출 + 결정 3줄 교훈 압축 (12/09 완료)"
       },
       {
         "id": "bundle-3-clean-and-creative-loop",
-        "label": "묶음 3 · 오염 3편 격리·2층 필터 + 장부·서랍 연결 다리 + AI 자기 진화 제안 고리"
+        "label": "✅ 묶음 3 · 오염 3편 격리·2층 필터 + 장부·서랍 연결 다리 + AI 자기 진화 제안 고리 (12/09 완료)"
       }
     ],
     "suggestedLinks": [
@@ -120,8 +120,164 @@
             "text": "v2 세밀 사전 검증 완료: 실제 저장소 코드·데이터와 1:1 대조해 8대 함정(① pre-commit 몰래 수정 시 깃 충돌 ② 새벽 루프 메모 마감분 원격 미푸시 ③ 기존 46개 보조 모듈 소급 차단 마비 ④ 새 단위 루프 추상 감지 ⑤ 방치 3일 측정 시계 부재 ⑥ 아이디어 5칸 표 파괴 및 6,000자 예산 초과 ⑦ 실측 오염 3편 진짜 원인: 옛 이관 파닉스송 2편 + 앤 해서웨이 유엔 육아휴직 연설 쉐도잉 1편 ⑧ 기존 성적 장부 논의와 중복 충돌)을 전부 적출해 설계안에 반영했습니다.",
             "by": "AI",
             "at": "2026-12-09T14:49:14+09:00"
+          },
+          {
+            "text": "2026-12-09 마인드맵 유기적 순환 엔진 v2 묶음 1~3 전체 구현·단위 시험(156건 통과)·실전 검증 완료: 루프 최단거리·auto-test 커밋 강제·hook-health 및 명시적 autoClose 자동 마감·신규 도구/새 루프/지도 지문 차단·3일 방치 시계·아이디어 검토 시점 호출·결정 3줄 교훈·경쟁 허브 오염 3편 격리(파닉스송/육아휴직/스웨덴 0건)·장부/서랍 다리·AI 제안 3중 브레이크 반영. 내일 새벽 루프 실전 자동 마감은 test-20261209-2·test-20261209-3로 연결됨.",
+            "by": "AI",
+            "at": "2026-12-09T15:19:52+09:00"
           }
         ]
+      }
+    },
+    "appliedAt": "2026-12-09",
+    "appliedItems": {
+      "bundle-1-loop-auto-test": {
+        "state": "active",
+        "note": "루프별 최단거리 검증 사양(LOOP_VERIFY_SPECS·traceShortestFixPath), 실전 위험 파일 커밋 시 auto-test 메모 강제(findMissingLiveTestForStaged), 훅 건강 기록(hook-health.json) + 명시적 autoClose 자동 마감(autoCloseVerifiedTests) + 매일 루프 autoCloseTests 단계, 신규 도구·새 루프·지도 지문 불일치 커밋 차단(owner-write-push 순수 코멘트 커밋 면제) 반영.",
+        "wiredIn": [
+          {
+            "path": "scripts/workflow-map.mjs",
+            "has": "export function traceShortestFixPath"
+          },
+          {
+            "path": "scripts/work-memo.mjs",
+            "has": "export function upsertAutoTestMemo"
+          },
+          {
+            "path": "scripts/work-memo.mjs",
+            "has": "export function autoCloseVerifiedTests"
+          },
+          {
+            "path": "scripts/commit-guard.mjs",
+            "has": "export function findMissingLiveTestForStaged"
+          },
+          {
+            "path": "scripts/commit-guard.mjs",
+            "has": "export function findUnmappedNewScripts"
+          },
+          {
+            "path": "scripts/commit-guard.mjs",
+            "has": "export function findStaleWorkflowMapOnCommit"
+          },
+          {
+            "path": "scripts/commit-guard.mjs",
+            "has": "export function findUnregisteredNewLoops"
+          },
+          {
+            "path": "scripts/daily-loop.mjs",
+            "has": "await step('autoCloseTests'"
+          },
+          {
+            "path": "scripts/session-briefing-hook.mjs",
+            "has": "hook-health.json"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/organic-engine.test.mjs",
+              "has": "1-1 루프 최단거리 추적"
+            },
+            {
+              "path": "scripts/tests/organic-engine.test.mjs",
+              "has": "1-2 실전 위험 파일 구역 판정"
+            },
+            {
+              "path": "scripts/tests/organic-engine.test.mjs",
+              "has": "1-3 명시적 autoClose 테스트 메모만 자동 마감"
+            },
+            {
+              "path": "scripts/tests/organic-engine.test.mjs",
+              "has": "1-4 신규 도구 미등록 차단 및 지도 지문 어긋남 차단"
+            },
+            {
+              "path": "scripts/tests/organic-engine.test.mjs",
+              "has": "1-5 새 단위 워크플로우 루프 미등록 차단"
+            }
+          ]
+        },
+        "verify": {
+          "kind": "pending",
+          "memo": "test-20261209-2"
+        },
+        "stageBodyNone": "S_REVIEW·Y1 자동 순환·커밋 가드·매일 루프 단계 보강으로 23단계 안내 본문 문구는 유지"
+      },
+      "bundle-2-triage-ideas-lessons": {
+        "state": "active",
+        "note": "stage-status-history.json todoFirstSeen 기반 3일 방치 시계(합의 보류 제외), 5칸 표 유지 아이디어 검토 시점 파싱(parseIdeaTrigger)·대표님 확인 대기 호출, 단계별 최근 14일 반영 결정 핵심 교훈 3줄 압축(60자 상한) 적용.",
+        "wiredIn": [
+          {
+            "path": "scripts/stage-history.mjs",
+            "has": "export function updateTodoFirstSeen"
+          },
+          {
+            "path": "scripts/work-memo.mjs",
+            "has": "export function parseIdeaTrigger"
+          },
+          {
+            "path": "scripts/workflow-map.mjs",
+            "has": "최근 14일 핵심 교훈"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/organic-engine.test.mjs",
+              "has": "2-1·2-2 방치 3일 시계"
+            }
+          ]
+        },
+        "verify": {
+          "kind": "real",
+          "evidence": "2026-12-09 npm run workflow-map 및 node scripts/session-briefing-hook.mjs --agy 실전 실행: 1.51초, 브리핑 출력 1996자(6000자 예산 충족), ai-summary.md 핵심 교훈·최단 경로 정상 출력 확인"
+        },
+        "stageBodyNone": "지도 분석·AI 요약 출력 보강으로 단계 본문 문구는 유지"
+      },
+      "bundle-3-clean-and-creative-loop": {
+        "state": "active",
+        "note": "유아 파닉스송·유명인 연설 흘려듣기 1층 하드 차단(isNonEducationalClip) + 기존 오염 3편(9CvKyO0SWXA·ZGFuGU1e3i8·b_lmUnNilBI) 격리 + 2층 필터(next-episode-input.mjs), Y2/Y3 성적 장부·디자인 서랍 요약 다리, AI 자기 진화 제안 3중 브레이크(상한 3건·근거 수치·패키징 동결 꼬리표) 적용.",
+        "wiredIn": [
+          {
+            "path": "scripts/pillar2-competitor-hub.mjs",
+            "has": "KIDS_SONG_HARD_BLOCK_RE"
+          },
+          {
+            "path": "scripts/next-episode-input.mjs",
+            "has": "HUB_OFFTOPIC_NOISE_RE"
+          },
+          {
+            "path": "scripts/workflow-map.mjs",
+            "has": "창작·성적 다리"
+          },
+          {
+            "path": "scripts/work-memo.mjs",
+            "has": "export function proposeAiIdea"
+          },
+          {
+            "path": "scripts/commit-guard.mjs",
+            "has": "export function findInvalidAiIdeaProposals"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/organic-engine.test.mjs",
+              "has": "3-1 경쟁 허브 유아 파닉스송·연설 흘려듣기 차단"
+            },
+            {
+              "path": "scripts/tests/organic-engine.test.mjs",
+              "has": "3-3 AI 자기 진화 제안 3중 브레이크"
+            }
+          ]
+        },
+        "verify": {
+          "kind": "real",
+          "evidence": "2026-12-09 오염 3편(9CvKyO0SWXA·ZGFuGU1e3i8·b_lmUnNilBI) 격리 후 node scripts/next-episode-input.mjs 실측에서 파닉스송 0건·육아휴직 0건·스웨덴 0건 확인, 성인 파닉스 음가 설명 영상 정상 보존 확인"
+        },
+        "stageBodyNone": "Y1·Y2·Y3 데이터 정화 및 요약 다리·제안 브레이크 보강으로 단계 본문 문구는 유지"
       }
     }
   },

@@ -3,6 +3,7 @@
 // 점검이 실패해도 대화 시작을 막으면 안 되므로 항상 정상 종료한다.
 
 import {execFile, spawn} from 'node:child_process';
+import {mkdirSync, writeFileSync} from 'node:fs';
 import {readFile} from 'node:fs/promises';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -33,8 +34,24 @@ import {setupAutomationChrome} from './setup-automation-chrome.mjs';
 
 const projectDir = dirname(dirname(fileURLToPath(import.meta.url)));
 const isAgy = process.argv.includes('--agy');
+const hookStartedAt = Date.now();
+
+const recordHookHealth = () => {
+  if (process.env.BRIEFING_NO_SYNC === '1') return;
+  try {
+    const outPath = join(projectDir, 'data', 'youtube', 'hook-health.json');
+    mkdirSync(dirname(outPath), {recursive: true});
+    const elapsedSec = Number(((Date.now() - hookStartedAt) / 1000).toFixed(2));
+    writeFileSync(
+      outPath,
+      `${JSON.stringify({lastRunAt: new Date().toISOString(), elapsedSec, ok: true, mode: isAgy ? 'agy' : 'claude'}, null, 2)}\n`,
+      'utf8',
+    );
+  } catch { /* 건강 기록 실패는 세션 시작을 막지 않는다 */ }
+};
 
 const emitOutput = (finalText) => {
+  recordHookHealth();
   const rendered = isAgy ? formatAntigravityInject(finalText) : renderSessionStartOutput(finalText);
   process.stdout.write(`${rendered}\n`);
 };

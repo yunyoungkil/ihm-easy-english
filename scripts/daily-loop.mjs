@@ -313,9 +313,12 @@ async function run() {
   await step('workflowMap', async () => {
     const {generateWorkflowMaps} = await import('./workflow-map.mjs');
     const r = await generateWorkflowMaps(projectDir, {now: new Date()});
-    // 단계 불 색깔 이력 한 줄(D-2, 2026-12-06): 루프 담당 PC만 쓰고 데이터 올리기로 같이 올라간다
+    // 단계 불 색깔 이력 한 줄(D-2, 2026-12-06) + 점검·정리 항목 3일 방치 시계(2-1, 2026-12-09)
     const {appendStageHistory} = await import('./stage-history.mjs');
-    r.stageHistory = appendStageHistory(projectDir, r.stageStatuses, {now: new Date()});
+    r.stageHistory = appendStageHistory(projectDir, r.stageStatuses, {
+      now: new Date(),
+      activeTodoKeys: r.activeTodoKeys || null,
+    });
     return r;
   });
 
@@ -358,6 +361,64 @@ async function run() {
       throw new Error(`${what}${failedNames ? ' (' + failedNames + ')' : ''}${clientOk ? '' : ', 대시보드 화면 검사 실패'}`);
     }
     return result;
+  });
+
+  // 1-3 실전 확인 통과 테스트 메모 자동 마감(2026-12-09 유기적 순환 엔진):
+  // 명시적 autoClose 규칙(daily-loop-step | hook-run)이 붙은 테스트 메모만 자동 마감하고,
+  // 사람 확인 메모는 건드리지 않는다. 닫힌 메모가 있으면 논의 연동 후 owner-write-push로 안전 푸시한다.
+  await step('autoCloseTests', async () => {
+    const {
+      autoCloseVerifiedTests,
+      loadDiscussions,
+      loadWorkMemos,
+      saveDiscussions,
+      saveWorkMemos,
+      syncDiscussionsOnMemoClose,
+    } = await import('./work-memo.mjs');
+    const nowClose = new Date();
+    const hookHealth = readJson(join(dataDir, 'hook-health.json'), null);
+    const snapshotLoop = {...report, finishedAt: nowClose.toISOString()};
+    const store = loadWorkMemos(projectDir);
+    const res = autoCloseVerifiedTests(store, {dailyLoop: snapshotLoop, hookHealth, now: nowClose});
+    if (!res.closedIds.length) return {closed: 0, closedIds: []};
+    saveWorkMemos(projectDir, res.store);
+
+    let discUpdated = [];
+    try {
+      let discs = loadDiscussions(projectDir);
+      if (discs.length) {
+        const {checkDecisionWiring} = await import('./workflow-map.mjs');
+        const readText = (rel) => { try { return readFileSync(join(projectDir, rel), 'utf8'); } catch { return ''; } };
+        let changedAny = false;
+        for (const closedMemo of res.closedMemos) {
+          const synced = syncDiscussionsOnMemoClose(discs, closedMemo, {
+            now: nowClose,
+            checkWiring: checkDecisionWiring,
+            readText,
+            workMemos: res.store,
+          });
+          if (synced.changed) {
+            discs = synced.discussions;
+            discUpdated.push(...synced.updatedIds);
+            changedAny = true;
+          }
+        }
+        if (changedAny) saveDiscussions(projectDir, discs);
+      }
+    } catch { /* 논의 연동 실패가 메모 마감을 막지 않는다 */ }
+
+    let pushResult = null;
+    try {
+      const {pushOwnerWrites} = await import('./owner-write-push.mjs');
+      pushResult = await pushOwnerWrites({
+        projectDir,
+        entry: {kind: '테스트 자동 마감', file: 'knowledge/work-memos.json'},
+        now: nowClose,
+      });
+    } catch (err) {
+      pushResult = {ok: false, error: err.message};
+    }
+    return {closed: res.closedIds.length, closedIds: res.closedIds, discUpdated: [...new Set(discUpdated)], pushed: Boolean(pushResult?.pushed)};
   });
 
   // 오늘 모은 데이터를 깃에 올려 다른 PC가 같은 일(Gemini 리포트·곡선)을 또 하지 않게 한다(2026-11-16). 루프 담당 PC 한 곳만 올린다(data/loop-host.json).

@@ -256,6 +256,10 @@ const PRAISE_SENTENCE_RE = /(?:감사|고맙|응원|잘\s*보고|잘\s*듣고|�
 const LEARNING_CUE_RE = /안\s*들|발음|어렵|헷갈|궁금|차이|이유|규칙|받침|된소리|연음|강세|원어민|표기|목소리|입모양|혀|모음|자음|억양/;
 // 엔터·짤막·짤방·명장면: 예능 클립 채널 이름(12/06 bug-20261206-4: '짤막엔터'의 #백진경 #명예영국인 쇼츠가 745배로 허브 맨 위에 섞임 — 출연자 힘이라 배수 비교를 흐림)
 const NON_EDU_CLIP_RE = /엔믹스|아이돌|예능|엔터|짤막|짤방|명장면|팬캠|직캠|시트콤|먹방|브이로그|오해원|유퀴즈|런닝맨|동요|어린이\s*영어|키즈|말하기\s*대회|ㅋㅋㅋ|ㅎㅎㅎ/i;
+// 3-1(2026-12-09): 유아 파닉스송·영어동요는 EDU_TEACHING_CUE_RE('파닉스')로 우회되어서는 안 되므로 최우선 하드 차단한다.
+const KIDS_SONG_HARD_BLOCK_RE = /파닉스송|영어동요|동요\s*모음|동요\s*메들리|비비파닉스|웅진빅박스|어린이\s*영어|키즈\s*영어|아기\s*영어/i;
+// 3-1(2026-12-09): 유명인 연설 흘려듣기·수면 영어 연설 클립 차단(예: 앤 해서웨이 UN 육아휴직 연설 흘려듣기)
+const NON_EDU_SPEECH_RE = /영어로\s*잠들기|연설\s*\|.*흘려듣기|유엔\s*연설|UN\s*연설|수면\s*영어\s*연설/i;
 const EDU_TEACHING_CUE_RE = /입술|혀\s*위치|강세|연음|파닉스|법칙|자음|모음|원리|교정|발성/;
 const COMMERCIAL_INQUIRY_RE = /앱\s*이름|무슨\s*앱|어플|교재\s*(?:이름|추천|뭐)|책\s*(?:이름|추천)|학원\s*(?:어디|추천)|수강료|가격이|구매처|링크\s*어디|무슨\s*강의/i;
 const TECH_COMPLAINT_RE = /화질|음질|볼륨|소리가\s*(?:작|안)|자막\s*(?:오타|이\s*안|깨)|싱크|편집이|브금|bgm|배경음|모자이크/i;
@@ -386,6 +390,12 @@ export function loadTrendClipMaterial(projectDir = process.cwd()) {
 /** 성인 영어 소리 교육 원본이 아닌 아이돌·예능·동요·클립 여부를 판정한다. */
 export function isNonEducationalClip({title = '', description = '', channelTitle = '', transcript = ''} = {}) {
   const headText = `${title} ${channelTitle} ${String(description || '').slice(0, 400)}`;
+  if (KIDS_SONG_HARD_BLOCK_RE.test(headText)) {
+    return {excluded: true, reason: '유아·어린이 영어동요·파닉스송 제외(3060 성인 대상 아님)'};
+  }
+  if (NON_EDU_SPEECH_RE.test(headText)) {
+    return {excluded: true, reason: '유명인 연설 흘려듣기·비학습 클립 제외'};
+  }
   if (!NON_EDU_CLIP_RE.test(headText)) return {excluded: false, reason: null};
   if (EDU_TEACHING_CUE_RE.test(`${title} ${String(transcript || '').slice(0, 500)}`)) {
     return {excluded: false, reason: null};

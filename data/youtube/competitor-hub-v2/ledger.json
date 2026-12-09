@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T16:08:25.243Z",
+  "updatedAt": "2026-12-09T03:42:01.053Z",
   "entries": {
     "p_7llCpMpC0": {
       "status": "analyzed",
@@ -104,13 +104,15 @@
       "analyzedAt": "2026-11-15T16:05:28.325Z"
     },
     "9CvKyO0SWXA": {
-      "status": "analyzed",
+      "status": "excluded-non-edu",
       "migratedFrom": "outlier-reports",
       "format": "쇼츠",
       "sourceTag": "이관핵심(3배↑)",
       "outlierRatio": 55.64,
       "adTier": "clean",
-      "analyzedAt": "2026-11-17T09:19:15.255Z"
+      "analyzedAt": "2026-11-17T09:19:15.255Z",
+      "excludedReason": "유아·어린이 영어동요·파닉스송 제외(3060 성인 대상 아님)",
+      "excludedAt": "2026-12-09T06:18:08.603Z"
     },
     "AAjB95YXQxc": {
       "status": "analyzed",
@@ -406,13 +408,15 @@
       "analyzedAt": "2026-11-18T16:07:08.622Z"
     },
     "ZGFuGU1e3i8": {
-      "status": "analyzed",
+      "status": "excluded-non-edu",
       "migratedFrom": "outlier-reports",
       "format": "롱폼",
       "sourceTag": "이관핵심(3배↑)",
       "outlierRatio": 145.24,
       "adTier": "clean",
-      "analyzedAt": "2026-11-12T16:05:52.528Z"
+      "analyzedAt": "2026-11-12T16:05:52.528Z",
+      "excludedReason": "유아·어린이 영어동요·파닉스송 제외(3060 성인 대상 아님)",
+      "excludedAt": "2026-12-09T06:18:08.605Z"
     },
     "_9qeS-JJsfk": {
       "status": "analyzed",
@@ -774,13 +778,15 @@
       "checkedAt": "2026-12-04T16:00:19.935Z"
     },
     "b_lmUnNilBI": {
-      "status": "analyzed",
+      "status": "excluded-non-edu",
       "format": "롱폼",
       "sourceTag": "초기키워드검색",
       "matchedKeyword": "영어 듣기",
       "outlierRatio": 301.16,
       "adTier": "clean",
-      "analyzedAt": "2026-12-04T16:00:19.935Z"
+      "analyzedAt": "2026-12-04T16:00:19.935Z",
+      "excludedReason": "유명인 연설 흘려듣기·비학습 클립 제외",
+      "excludedAt": "2026-12-09T06:18:08.605Z"
     },
     "IyDbJSfXUJo": {
       "status": "analyzed",
@@ -1225,7 +1231,8 @@
       "matchedKeyword": "",
       "outlierRatio": 2,
       "adTier": "clean",
-      "analyzedAt": "2026-12-07T04:31:08.795Z"
+      "analyzedAt": "2026-12-07T04:31:08.795Z",
+      "lastMergedAt": "2026-12-08T17:37:37.995Z"
     },
     "BVP1-adgb2w": {
       "status": "analyzed",
@@ -1235,7 +1242,8 @@
       "matchedKeyword": "",
       "outlierRatio": 2,
       "adTier": "clean",
-      "analyzedAt": "2026-12-07T05:09:05.691Z"
+      "analyzedAt": "2026-12-07T05:09:05.691Z",
+      "lastMergedAt": "2026-12-08T18:56:27.485Z"
     },
     "xLp3relYxgg": {
       "status": "analyzed",
@@ -1580,7 +1588,7 @@
           "at": "2026-11-18T11:00:35Z"
         }
       ],
-      "updatedAt": "2026-12-08T16:08:25.243Z"
+      "updatedAt": "2026-12-09T03:42:01.053Z"
     },
     "UCR8fzJ6zX3HeC2n-agUtyzg": {
       "channelId": "UCR8fzJ6zX3HeC2n-agUtyzg",
@@ -1598,7 +1606,7 @@
           "at": "2026-11-18T11:00:35Z"
         }
       ],
-      "updatedAt": "2026-12-08T16:08:25.243Z"
+      "updatedAt": "2026-12-09T03:42:01.053Z"
     },
     "UCE7K7KI2DVAUxleiclgFukA": {
       "channelId": "UCE7K7KI2DVAUxleiclgFukA",
@@ -1616,11 +1624,11 @@
           "at": "2026-11-18T11:00:35Z"
         }
       ],
-      "updatedAt": "2026-12-08T16:08:25.243Z"
+      "updatedAt": "2026-12-09T03:42:01.053Z"
     }
   },
   "outcomeFeedbackSummary": {
-    "updatedAt": "2026-12-08T16:08:25.243Z",
+    "updatedAt": "2026-12-09T03:42:01.053Z",
     "recordedCount": 26,
     "counts": {
       "record_only": 12,

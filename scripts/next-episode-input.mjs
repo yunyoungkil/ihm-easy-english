@@ -34,6 +34,9 @@ import {
   selectKnowledgeCards,
 } from './design-drawer.mjs';
 import {buildIngredientComparison, REMIX_GUIDANCE_RULES} from './episode-ledger.mjs';
+import {isNonEducationalClip} from './pillar2-competitor-hub.mjs';
+
+const HUB_OFFTOPIC_NOISE_RE = /육아휴직|부성\s*휴직|스웨덴\s*연구|파닉스송|영어동요|어린이\s*동요/i;
 
 const SEARCH_NOISE_RE = /(?:리프팅|메이크업|논란|라이브|사모예드|주가|나스닥|월드컵|건강보험|먹방|브이로그|팬캠|코스프레|아이돌|예고편|티저|언박싱|다이어트|레시피|듀로|모몽가|벽\s*통과|슈뻘맨|아이언하트|skidrow|bts|reaction|kpop|k-pop|game|minecraft|roblox)/i;
 const LEARNING_SEARCH_RE = /(?:영어|영단어|영문법|회화|발음|어순|전치사|시제|관사|동사|문장|미드|독해|청해|리스닝|스피킹|원어민|콩글리시|구동사|뉘앙스|표현|파닉스|스펠링|알파벳|억양|연음|강세|묵음|철자|단어|흘려듣기|입근육|버터발음|섀도잉|쉐도잉)/i;
@@ -943,6 +946,7 @@ export function summarizePillar2Hub(ledger, items = [], limit = 8) {
   if (!analyzedIds.length && !items.length) return null;
   const analyzedItems = [...items]
     .filter((it) => it?.videoId && entries[it.videoId]?.status === 'analyzed')
+    .filter((it) => !isNonEducationalClip({title: it.title || '', channelTitle: it.channelTitle || ''}).excluded)
     .sort((a, b) => (Number(b?.ratio?.outlierRatio) || 0) - (Number(a?.ratio?.outlierRatio) || 0) || (Number(b?.stats?.viewCount) || 0) - (Number(a?.stats?.viewCount) || 0));
   const sorted = analyzedItems.slice(0, limit).map((it) => ({
     videoId: it.videoId,
@@ -986,7 +990,9 @@ export function summarizePillar2Hub(ledger, items = [], limit = 8) {
     }
     for (const lk of c?.sceneToCommentLinks || []) {
       if (rebuttalsAndExceptions.length >= 5) break;
-      if (REBUTTAL_RE.test(`${lk?.reaction || ''} ${lk?.quote || ''}`)) {
+      const hay = `${lk?.reaction || ''} ${lk?.quote || ''}`;
+      if (HUB_OFFTOPIC_NOISE_RE.test(hay)) continue;
+      if (REBUTTAL_RE.test(hay)) {
         rebuttalsAndExceptions.push({cause: lk?.cause || '', reaction: lk?.reaction || '', quote: lk?.quote || ''});
       }
     }
@@ -999,7 +1005,8 @@ export function summarizePillar2Hub(ledger, items = [], limit = 8) {
     }
     const nar = it.analysis?.narration;
     if (nar && narrationGems.length < 4) {
-      const parts = [nar.evidenceOrAnalogy?.what, nar.patternBreaks?.[0]?.what, nar.openLoops?.[0]?.what].filter(Boolean);
+      const parts = [nar.evidenceOrAnalogy?.what, nar.patternBreaks?.[0]?.what, nar.openLoops?.[0]?.what]
+        .filter((p) => p && !HUB_OFFTOPIC_NOISE_RE.test(String(p)));
       if (parts.length) narrationGems.push({title: it.title || it.videoId, summary: parts.slice(0, 2).join(' / ')});
     }
   }

@@ -30,6 +30,141 @@ export const WORK_MEMO_ROUTES = Object.freeze({
   discussion: {icon: '💬', label: '논의 과정으로'},
   decision: {icon: '🙋', label: '대표님 결정 필요'},
 });
+
+/**
+ * 1-2 실전 위험 파일 구역 표(2026-12-09 유기적 순환 엔진):
+ * workflow-map.mjs의 LIVE_VERIFY_REQUIRED_RE와 같은 위험 파일 구역을 5개로 나눠
+ * 커밋 시 열린 실전 테스트 메모 존재를 강제하고, autoClose가 명시된 구역만 자동 마감한다.
+ */
+export const LIVE_ZONE_SPECS = Object.freeze([
+  {
+    zone: 'daily-loop',
+    match: /(?:daily-loop|safe-pull|owner-write-push)/i,
+    stages: ['S_REVIEW', 'Y1'],
+    title: '새벽 자동 루프·안전 동기화 실전 실행 확인',
+    autoClose: {kind: 'daily-loop-step', steps: ['codePull', 'workflowMap', 'tests']},
+  },
+  {
+    zone: 'session-hook',
+    match: /(?:session-briefing|\.agents\/hooks|\.claude\/settings|work-memo)/i,
+    stages: ['S_REVIEW'],
+    title: '세션 시작 훅·메모장 실전 10초 내 응답 확인',
+    autoClose: {kind: 'hook-run', maxElapsedSec: 10},
+  },
+  {
+    zone: 'blog-auto',
+    match: /blog\/(?:tech-run|publish-post|write-tech-post)/i,
+    stages: ['B3'],
+    title: '가전 블로그 무인 발행·중복 차단 실전 확인',
+    autoClose: null,
+  },
+  {
+    zone: 'youtube-publish',
+    match: /(?:post-publish-pipeline|studio-upload)/i,
+    stages: ['Y5'],
+    title: '유튜브 업로드·공개 후 자동 정리 실전 확인',
+    autoClose: {kind: 'daily-loop-step', steps: ['postPublish']},
+  },
+  {
+    zone: 'dashboard-ui',
+    match: /(?:youtube-analytics-server|open-dashboard|make-desktop-icon)/i,
+    stages: ['Y1'],
+    title: '대시보드 서버·실화면 동작 확인',
+    autoClose: null,
+  },
+]);
+
+/** 파일 경로가 실전 확인이 필요한 위험 구역에 속하면 그 구역 정의를, 아니면 null을 돌려준다. */
+export function zoneForPath(relPath) {
+  const p = String(relPath || '').replace(/\\/g, '/');
+  if (!p || /^scripts\/tests\//.test(p) || /^scripts\/test-/.test(p)) return null;
+  return LIVE_ZONE_SPECS.find((spec) => spec.match.test(p)) || null;
+}
+
+/**
+ * 1-2 실전 위험 구역의 열린 테스트 메모를 만들거나(없을 때) 바뀐 파일 목록만 보강한다(이미 있을 때).
+ */
+export function upsertAutoTestMemo(store, {zone, files = [], now = new Date(), pc = hostname(), ai = 'Gemini 4 Neon'} = {}) {
+  const spec = LIVE_ZONE_SPECS.find((s) => s.zone === zone);
+  if (!spec) throw new Error(`알 수 없는 실전 테스트 구역입니다: ${zone} (가능: ${LIVE_ZONE_SPECS.map((s) => s.zone).join(', ')})`);
+  const cleanFiles = [...new Set((Array.isArray(files) ? files : []).map((f) => String(f || '').trim()).filter(Boolean))];
+  const existing = openWorkMemos(store).find((m) => m.kind === 'test' && m.autoZone === zone);
+  if (existing) {
+    const extra = cleanFiles.filter((f) => !String(existing.detail || '').includes(f));
+    if (!extra.length) return {store, item: existing, created: false};
+    const nextDetail = `${existing.detail || spec.title} / 추가 변경: ${extra.join(', ')}`;
+    const items = (store.items || []).map((it) => (it.id === existing.id ? {...it, detail: nextDetail} : it));
+    const updated = items.find((it) => it.id === existing.id);
+    return {store: {...store, items}, item: updated, created: false};
+  }
+  const when = toDate(now);
+  const tomorrow = kstDayOf(new Date(when.getTime() + 24 * 60 * 60 * 1000)); // allow-literal: 다음 날(24시간 뒤) 실전 확인
+  const detail = `${spec.title}${cleanFiles.length ? ` (대상: ${cleanFiles.join(', ')})` : ''}`;
+  const added = addWorkMemo(store, {
+    kind: 'test',
+    title: spec.title,
+    detail,
+    stageIds: spec.stages,
+    now: when,
+    pc,
+    ai,
+    source: `auto-test:${zone}`,
+    route: 'now',
+    comment: spec.autoClose
+      ? `실전 위험 구역(${zone}) 변경으로 자동 생성됨. 다음 정상 실행 확인 시 근거와 함께 자동 마감됩니다.`
+      : `실전 위험 구역(${zone}) 변경으로 자동 생성됨. 사람·실화면 확인 후 근거와 함께 닫습니다.`,
+    checkOn: tomorrow,
+  });
+  const newItem = added.items.at(-1);
+  const patched = {
+    ...newItem,
+    autoZone: zone,
+    ...(spec.autoClose ? {autoClose: spec.autoClose} : {}),
+  };
+  const items = added.items.map((it) => (it.id === newItem.id ? patched : it));
+  return {store: {...added, items}, item: patched, created: true};
+}
+
+/**
+ * 1-3 실전 확인 통과 테스트 메모 자동 마감(2026-12-09):
+ * 명시적 autoClose 규칙(daily-loop-step | hook-run)이 붙은 테스트 메모만 검사해 자동 마감한다.
+ * 사람 확인 메모나 autoClose가 없는 메모는 절대 건드리지 않는다.
+ */
+export function autoCloseVerifiedTests(store, {dailyLoop = null, hookHealth = null, now = new Date()} = {}) {
+  let nextStore = store;
+  const closedIds = [];
+  const closedMemos = [];
+  const open = openWorkMemos(store);
+
+  for (const m of open) {
+    if (m.kind !== 'test' || !m.autoClose || typeof m.autoClose !== 'object') continue;
+    const createdMs = Date.parse(m.createdAt || '');
+    if (!Number.isFinite(createdMs)) continue;
+
+    if (m.autoClose.kind === 'daily-loop-step') {
+      const finishedMs = Date.parse(dailyLoop?.finishedAt || '');
+      const steps = Array.isArray(m.autoClose.steps) ? m.autoClose.steps : [];
+      if (!Number.isFinite(finishedMs) || finishedMs < createdMs || !steps.length) continue;
+      const allOk = steps.every((k) => dailyLoop?.steps?.[k]?.ok === true);
+      if (!allOk) continue;
+      const evidence = `매일 자동 루프(${dailyLoop.finishedAt}) 단계 [${steps.join(', ')}] 전원 성공 자동 확인`;
+      nextStore = closeWorkMemo(nextStore, m.id, {evidence, now});
+      closedIds.push(m.id);
+      closedMemos.push(nextStore.items.find((it) => it.id === m.id));
+    } else if (m.autoClose.kind === 'hook-run') {
+      const ranMs = Date.parse(hookHealth?.lastRunAt || '');
+      const maxSec = Number(m.autoClose.maxElapsedSec || 10);
+      const elapsed = Number(hookHealth?.elapsedSec);
+      if (hookHealth?.ok !== true || !Number.isFinite(ranMs) || ranMs < createdMs) continue;
+      if (!Number.isFinite(elapsed) || elapsed > maxSec) continue;
+      const evidence = `세션 시작 훅(${hookHealth.mode || 'unknown'}, ${hookHealth.lastRunAt}) ${elapsed}초 정상 응답 자동 확인`;
+      nextStore = closeWorkMemo(nextStore, m.id, {evidence, now});
+      closedIds.push(m.id);
+      closedMemos.push(nextStore.items.find((it) => it.id === m.id));
+    }
+  }
+  return {store: nextStore, closedIds, closedMemos};
+}
 export const routeIconOf = (item) => WORK_MEMO_ROUTES[item?.route]?.icon || '';
 const KST_OFFSET_MS = 9 * 60 * 60 * 1000; // allow-literal: 한국 표준시는 UTC보다 9시간 빠르다
 
@@ -246,9 +381,37 @@ export const needsAnswer = (item) => commentsOf(item).at(-1)?.by === '대표님'
 export const countUnanswered = (store) => openWorkMemos(store).filter(needsAnswer).length;
 
 /**
+ * 2-2 5칸 표 유지 아이디어 검토 시점 파싱(2026-12-09):
+ * idea-memo.md의 상태(5번째 칸)·계기(4번째 칸)에서 검토 날짜(YYYY-MM-DD 또는 MM/DD)나 즉시/재발 키워드를 읽어
+ * 오늘 기준으로 검토 시점이 도래했는지 판정한다.
+ */
+export function parseIdeaTrigger(status = '', trigger = '', now = new Date()) {
+  const hay = `${String(status || '')} ${String(trigger || '')}`;
+  const today = kstDayOf(now);
+  const todayYear = Number(today.slice(0, 4));
+  const fullDate = hay.match(/\b(20\d{2}-\d{2}-\d{2})\b/);
+  if (fullDate) {
+    const dueDate = fullDate[1];
+    return {dueDate, isDue: dueDate <= today, reason: `${dueDate} 검토 시점`};
+  }
+  const mmdd = hay.match(/(?:^|[^\d])(0?[1-9]|1[0-2])\/(0?[1-9]|[12]\d|3[01])(?:[^\d]|$)/);
+  if (mmdd) {
+    const dueDate = `${todayYear}-${pad(Number(mmdd[1]))}-${pad(Number(mmdd[2]))}`;
+    return {dueDate, isDue: dueDate <= today, reason: `${dueDate} 검토 시점`};
+  }
+  if (/즉시|바로\s*적용/.test(String(status || ''))) {
+    return {dueDate: today, isDue: true, reason: '즉시 검토 표시'};
+  }
+  if (/2편\s*연속|재발/.test(hay)) {
+    return {dueDate: null, isDue: false, reason: '재발 조건 대기'};
+  }
+  return {dueDate: null, isDue: false, reason: ''};
+}
+
+/**
  * knowledge/idea-memo.md의 '## 메모' 표에서 대기·완료 아이디어 목록과 전문을 파싱한다.
  */
-export function parseIdeaMemo(md) {
+export function parseIdeaMemo(md, {now = new Date()} = {}) {
   const text = String(md || '');
   const secMatch = text.match(/^##\s+메모\s*$/m);
   if (!secMatch) return [];
@@ -276,7 +439,8 @@ export function parseIdeaMemo(md) {
     const rawTitle = (quoted && (quoted[1] || quoted[2] || quoted[3]))
       || idea.replace(/\*\*/g, '').replace(/~~([^~]+)~~/g, '$1').replace(/`/g, '');
     const title = rawTitle.length > 90 ? `${rawTitle.slice(0, 89)}…` : rawTitle;
-    items.push({date, who, idea, trigger, status, pending, title});
+    const triggerInfo = pending ? parseIdeaTrigger(status, trigger, now) : {dueDate: null, isDue: false, reason: ''};
+    items.push({date, who, idea, trigger, status, pending, title, triggerInfo});
   }
   return items.reverse().map((it, idx) => ({id: `memo-${idx}`, ...it}));
 }
@@ -482,6 +646,53 @@ export function applyOwnerIdea(md, store, body, {now} = {}) {
     nextStore = {...store, ideaComments};
   }
   return {status: 200, md: write(lines), ideaKey: newKey, ...(nextStore ? {store: nextStore} : {})};
+}
+
+// ---- 3-3 AI 자기 진화 제안 고리 + 결정적 브레이크 3종 (2026-12-09 유기적 순환 엔진) ----
+export const AI_IDEA_OPEN_MAX = 3; // allow-literal: 열린 AI 제안 상한 3건
+
+/** AI가 제안한 줄인지 판정한다(대표님 줄이나 합작 줄이 아닌 순수 AI 제안). */
+export const isAiIdeaWho = (who) => /^AI(?:\s*·|$)/.test(String(who ?? '').trim());
+
+/**
+ * AI 자기 진화 제안 3중 브레이크 검증:
+ * ① 열린 AI 제안 3건 상한 초과 차단
+ * ② 근거 수치(실제 숫자) 누락 차단
+ * ③ 패키징(제목·썸네일 문구·설명·댓글) 규칙 변경 시 12/14 동결 꼬리표 강제
+ */
+export function validateAiIdeaProposal({text = '', evidence = '', packagingRule = false, existingMd = ''} = {}) {
+  const cleanText = cleanIdeaCell(text);
+  const cleanEvidence = cleanIdeaCell(evidence);
+  const errors = [];
+  if (!cleanText) errors.push('제안 내용이 비어 있습니다.');
+  const openAi = parseIdeaMemo(existingMd).filter((it) => it.pending && isAiIdeaWho(it.who));
+  if (openAi.length >= AI_IDEA_OPEN_MAX) {
+    errors.push(`열린 AI 제안 상한 ${AI_IDEA_OPEN_MAX}건 초과(현재 ${openAi.length}건) — 기존 제안을 대표님 승인·보류·버림 정리 후 제안하세요`);
+  }
+  if (!cleanEvidence || !/\d/.test(cleanEvidence)) {
+    errors.push('근거 수치 필수 — 실제 측정 숫자·비교 표본과 함께 제안하세요');
+  }
+  const status = packagingRule ? '대기 (패키징 규칙 동결 — 12/14 정산 뒤 검토)' : '대기';
+  return {ok: errors.length === 0, errors, status, openAiCount: openAi.length};
+}
+
+/** 5칸 표를 유지하면서 AI 제안 1줄을 idea-memo.md에 추가한다. */
+export function proposeAiIdea(md, {text, trigger = 'AI 실측 분석 제안', evidence, packagingRule = false, ai = 'AI', now = new Date()} = {}) {
+  const check = validateAiIdeaProposal({text, evidence, packagingRule, existingMd: md});
+  if (!check.ok) return {ok: false, errors: check.errors};
+  const table = ideaTableRows(md);
+  if (!table || table.lastTable < 0) return {ok: false, errors: ["아이디어 메모 파일에서 '## 메모' 표를 찾지 못했습니다."]};
+  const who = isAiIdeaWho(ai) ? cleanIdeaCell(ai) : 'AI';
+  const date = kstDayOf(now);
+  const cleanText = cleanIdeaCell(text);
+  const cleanEvidence = cleanIdeaCell(evidence);
+  const cleanTrigger = cleanIdeaCell(trigger) || 'AI 실측 분석 제안';
+  const body = `${cleanText} (근거: ${cleanEvidence})`;
+  const line = ideaRowLine(date, who, body, cleanTrigger, check.status);
+  const lines = [...table.lines];
+  lines.splice(table.lastTable + 1, 0, line);
+  const key = ideaKeyOf({date, who, idea: body});
+  return {ok: true, md: lines.join(table.eol), ideaKey: key, status: check.status, line};
 }
 
 /** 대표님이 쓴 버그만, 열려 있고 AI가 아직 답하지 않았을 때만 고치고 지울 수 있다. 고칠 수 있으면 '', 아니면 이유. */
@@ -1101,6 +1312,38 @@ async function runCli(argv) {
     for (const t of log) console.log(`${t.id} · ${t.task} · 예상 ${estimateText(t.estimateMin)} → ${t.actualMin == null ? '진행 중' : `실제 ${t.actualMin}분`}${t.note ? ` (${t.note})` : ''}`);
     const line = timeLogLine(store);
     if (line) console.log(line);
+    return;
+  }
+  if (cmd === 'auto-test') {
+    const zone = typeof flags.zone === 'string' ? flags.zone.trim() : '';
+    const files = typeof flags.files === 'string' ? flags.files.split(',').map((s) => s.trim()).filter(Boolean) : [];
+    const res = upsertAutoTestMemo(store, {
+      zone,
+      files,
+      now: new Date(),
+      pc: hostname(),
+      ai: typeof flags.ai === 'string' ? flags.ai : 'Gemini 4 Neon',
+    });
+    saveWorkMemos(projectDir, res.store);
+    console.log(`${res.created ? '실전 테스트 메모를 자동 등록했습니다' : '기존 실전 테스트 메모에 대상을 보강했습니다'}: ${workMemoLine(res.item)}`);
+    await refreshMapAfterWrite(projectDir, flags);
+    return;
+  }
+  if (cmd === 'propose-idea') {
+    const ideaFile = join(projectDir, ...IDEA_MEMO_REL.split('/'));
+    const existing = existsSync(ideaFile) ? readFileSync(ideaFile, 'utf8') : '';
+    const res = proposeAiIdea(existing, {
+      text: flags.text === true ? '' : flags.text,
+      trigger: typeof flags.trigger === 'string' ? flags.trigger : 'AI 실측 분석 제안',
+      evidence: flags.evidence === true ? '' : flags.evidence,
+      packagingRule: Boolean(flags['packaging-rule']),
+      ai: typeof flags.ai === 'string' ? flags.ai : 'AI',
+      now: new Date(),
+    });
+    if (!res.ok) throw new Error(res.errors.join(' / '));
+    writeFileSync(ideaFile, res.md, 'utf8');
+    console.log(`AI 제안을 등록했습니다(${res.ideaKey}): ${res.status}`);
+    await refreshMapAfterWrite(projectDir, flags);
     return;
   }
   if (cmd === 'list') {

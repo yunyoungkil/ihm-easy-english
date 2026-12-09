@@ -1,7 +1,7 @@
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
 # 03. 규칙 · 스킬 · 외부 참고자료 연결 지도
 
-> 갱신: 2026-12-08 12:13 KST · 참고자료 총 7개 (연결 6 · 메모함 대기 1 · 미연결 0) · [큰 그림으로 돌아가기](README.md)
+> 갱신: 2026-12-09 16:02 KST · 참고자료 총 7개 (연결 7 · 메모함 대기 0 · 미연결 0) · [큰 그림으로 돌아가기](README.md)
 
 ```mermaid
 flowchart LR
@@ -43,9 +43,10 @@ flowchart LR
     REF_3 --> T_B2R
     REF_4["🟢 pedagogy-6channels-2026-11-26"]
     REF_4 --> T_Y2
-    REF_5["🟢 영상편집에 관한 분석 자료"]
+    REF_5["🟢 Kallaway_유튜브성장_스토리텔링_연출벤치마킹"]
     REF_5 --> T_Y2
-    REF_6["🟠 대기 Kallaway_유튜브성장_스토리텔링_연출벤치마킹"]
+    REF_6["🟢 영상편집에 관한 분석 자료"]
+    REF_6 --> T_Y2
   end
   classDef stepOk fill:#eef6ff,stroke:#2b6cb0,color:#1a202c,stroke-width:1.5px
   classDef gateOk fill:#fefcbf,stroke:#b7791f,color:#1a202c,stroke-width:2px
@@ -61,5 +62,5 @@ flowchart LR
   class REF_3 reviewOk
   class REF_4 reviewOk
   class REF_5 reviewOk
-  class REF_6 stale
+  class REF_6 reviewOk
 ```

@@ -399,6 +399,38 @@
           "scripts/tests/data-consumption-map.test.mjs"
         ]
       }
+    },
+    {
+      "id": "rep-20261209-ledger-unified",
+      "stage": "Y6",
+      "relatedStages": [
+        "Y2"
+      ],
+      "memoId": "bug-20261205-7",
+      "discussionRef": {
+        "id": "2026-12-05-plan-episode-ingredient-ledger",
+        "key": "_전체"
+      },
+      "symptom": "성적 장부 4축 초안이 쇼츠(EP27·28·30)를 홈 CTR 0%로 오진단하고, 재료 없는 구 기획과 새 워크플로우가 섞여 재료 비교·통한 요소 자동 추출이 끊겨 있었음",
+      "cause": "diagnoseLedgerStages가 롱폼·쇼츠를 같은 4축(노출·CTR)으로만 계산했고, 구 기획 분리·재료별 집계·success-patterns 자동 추출이 미연결 상태였음",
+      "fix": {
+        "commits": [
+          "a4a428d9"
+        ],
+        "files": [
+          "scripts/episode-ledger.mjs",
+          "scripts/next-episode-input.mjs",
+          "scripts/tests/episode-ledger.test.mjs",
+          "scripts/tests/real-data-contract.test.mjs"
+        ]
+      },
+      "verify": {
+        "type": "test",
+        "files": [
+          "scripts/tests/episode-ledger.test.mjs",
+          "scripts/tests/real-data-contract.test.mjs"
+        ]
+      }
     }
   ]
 }

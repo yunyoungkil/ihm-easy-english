@@ -2661,11 +2661,13 @@
         40
       ],
       "startedAt": "2026-12-09T15:02:18+09:00",
-      "endedAt": null,
-      "actualMin": null,
+      "endedAt": "2026-12-09T15:14:23+09:00",
+      "actualMin": 12,
       "memoId": "",
       "pc": "DESKTOP-UA9AKL2",
-      "ai": "Claude Opus 5.5"
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": "성적 장부 ④~⑦ 즉시 적용 + a4a428d9 커밋 완료"
     }
   ],
   "ideaComments": {

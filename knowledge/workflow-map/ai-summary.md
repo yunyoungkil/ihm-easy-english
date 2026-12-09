@@ -49,16 +49,17 @@
   - ⑤ 분량 3건·근거 없음 표시 — 상자엔 최근 수리 3건만 보이고 나머지는 접으며, 고장→정상인데 수리 기록이 없으면 경고한다 [S_REVIEW] ✅ `scripts/tests/repair-records.test.mjs`
 - 작업·기록 규칙 6개:
   - ① 요청 전 뜻 맞추기·근거 조사·쉬운 말 — 질문으로 뜻을 95% 이상 맞춘 뒤 시작하고, 논의 답은 웹·유튜브·실측 근거를 찾아 결론부터 쉬운 일상어로 말한다 [Y2, S_REVIEW] 👤 사람 판단: 질문·근거 조사·쉬운 말·직언 여부는 대화 맥락과 표현 품질이라 기계가 판정할 수 없다.
-  - ② 버그 수정 3종 세트 기록 — 버그를 찾으면 메모함 버그에 등록·근거로 닫고(work-memos.json), 수리 근거 4칸(repairs.json)과 진행 중 관련 논의 코멘트(discussions.json)를 함께 남긴다 [S_REVIEW] ✅ `scripts/tests/repair-records.test.mjs`, `scripts/tests/work-memo.test.mjs` · 👤 대화 중 발견한 버그를 빠짐없이 메모에 올렸는지와 관련 논의 해당 여부는 사람·AI가 확인한다.
+  - ② 버그 수정 3종 세트 기록 — 버그를 찾으면 메모함 버그에 등록·근거로 닫고(work-memos.json), 수리 근거 4칸(repairs.json)과 관련 논의 코멘트(discussions.json)를 함께 남기며, 실전 위험 코드 변경 시 auto-test 메모 등록·자동 마감 순환을 따른다 [S_REVIEW] ✅ `scripts/tests/repair-records.test.mjs`, `scripts/tests/work-memo.test.mjs`, `scripts/tests/organic-engine.test.mjs`, `scripts/tests/organic-engine.test.mjs` · 👤 대화 중 발견한 버그를 빠짐없이 메모에 올렸는지와 관련 논의 해당 여부는 사람·AI가 확인한다.
   - ③ 화면 변경은 서버 재시작·브라우저 직접 확인 — 화면에 보이는 것을 고치면 서버를 다시 켜고 구문 검사와 크롬 실화면 확인을 끝낸 것만 완료로 보고한다 [S_REVIEW] ✅ `scripts/commit-guard.mjs` · 👤 커밋 검사가 화면 구문 검사를 자동 실행하고, 3001 서버 재시작과 크롬 실화면 눈 확인은 AI·사람이 한다.
   - ④ 큰 구조 논의 먼저·반영 4종 완결 — 큰 구조는 세부 단계·예상 시간·순서·검증과 함께 논의에 먼저 올리고, 승인 결정은 붙인 곳·검사 코드·실전 근거·단계 본문까지 채워 지도를 갱신한다 [S_REVIEW] ✅ `scripts/commit-guard.mjs`, `scripts/commit-guard.mjs`
-  - ⑤ 흐름 개선 메모함·적정선 점검·검수 3대 편향 금지 — 흐름 개선은 메모함에 먼저 적고(동결 기간 준수), 구현 전 과잉 구축 적정선을 점검하며, 완성 검수 시 증거 없는 억지 추가·수정·제거를 금지한다 [S_REVIEW] 👤 사람 판단: 아이디어 의도·적정선 판단과 완성 검수의 억지 제안 여부는 대화 판단이라 기계가 가릴 수 없다.
+  - ⑤ 흐름 개선 메모함·적정선 점검·검수 3대 편향 금지 — 흐름 개선은 메모함에 먼저 적고(동결 기간 준수), AI 자기 진화 제안은 3중 브레이크(3건 상한·수치 근거·동결 꼬리표)를 지키며, 구현 전 과잉 구축 적정선을 점검하고 완성 검수 시 억지 제안을 금지한다 [S_REVIEW] ✅ `scripts/tests/organic-engine.test.mjs` · 👤 아이디어 의도·적정선 판단과 완성 검수의 억지 제안 여부는 대화 판단이라 기계가 가릴 수 없다.
   - ⑥ 예상 시간 실측·사본 동시 수정·완료 보고 틀 — 예상 시간은 시작·끝을 재서 쌓고, 한 곳을 고치면 같은 내용 사본을 함께 고치며, 보고 맨 아래에 바꾼 파일·명령 출력·미확인 항목을 분리한다 [S_REVIEW] ✅ `scripts/commit-guard.mjs` · 👤 양쪽 스킬 사본 일치·링크는 코드가 막고, 시간 기록(time-start/time-end)과 완료 보고 틀은 AI·사람이 확인한다.
 
-## 최근 한 일 (PC별 · 48시간 · 190건)
+## 최근 한 일 (PC별 · 48시간 · 189건)
 
 > 어느 PC가 몇 시에 어느 단계에서 무엇을 했는지. 커밋(끝의 "PC: 이름")·조사탭 쌓기 기록·knowledge/activity/<PC>.jsonl에서 모은다. PC 기록 없음 = 이 기능(12/06) 전 커밋.
-- PC별: PC 기록 없음 3 · DESKTOP-UA9AKL2 149 · DESKTOP-GPI3LM1 38
+- PC별: PC 기록 없음 4 · DESKTOP-UA9AKL2 147 · DESKTOP-GPI3LM1 38
+- 12/09 15:22 PC 기록 없음 저장: chore(mindmap): 마인드맵 유기적 순환 엔진 v2 수리 기록·시간 마감 및 지도 갱신 (b075db96)
 - 12/09 15:20 PC 기록 없음 [Y1·Y2·S-검수] 저장: feat(mindmap): 마인드맵 유기적 순환 엔진 v2 묶음 1~3 전체 구현 (1279f06e)
 - 12/09 15:14 PC 기록 없음 저장: chore(ledger): 성적 장부 ④~⑦ 수리 기록·시간 마감 및 지도 갱신 (d506b4c8)
 - 12/09 15:11 PC 기록 없음 [Y1·Y6·S-검수] 저장: feat(ledger): 성적 장부 ④~⑦ 즉시 적용(4축 분리 진단·구 기획 분리·재료 비교·통한 요소 자동 추출) (a4a428d9)
@@ -78,8 +79,7 @@
 - 12/09 02:02 DESKTOP-UA9AKL2 [B1·B3·B4] 저장: chore(blog): 무인 실행 기록 2026-12-09 published (DESKTOP-UA9AKL2) (9b52ace0)
 - 12/09 01:25 DESKTOP-UA9AKL2 저장: PC 기록 자동 올림: 한 일: 경쟁 분석(45~90분 랜덤) (DESKTOP-UA9AKL2.jsonl) (55b97557)
 - 12/09 01:25 DESKTOP-UA9AKL2 [Y1] 경쟁 분석(45~90분 랜덤): 1편 분석 · 남음 3편
-- 12/09 01:09 DESKTOP-UA9AKL2 [Y1·Y3·Y3-검수·Y5·Y6·B4·E3] 저장: chore(data): 매일 루프 데이터 자동 동기화 2026-12-08 (37개, DESKTOP-UA9AKL2) (3c560670)
-- … 그 밖에 170건
+- … 그 밖에 169건
 
 ## PC별 준비 상태
 
@@ -256,7 +256,7 @@
 - 내보내는 데이터: 최신 조회·유입·검색어(`data/youtube/analytics-latest.json`), 스튜디오 28일·90일 지표(`data/youtube/studio-metrics.json`), 공개 첫 7일 노출·클릭률(`data/youtube/studio-first7d.json`), A/B 테스트 실행 목록(`data/youtube/studio-ab-tests.json`), 영상별 전체 기간 시청률·구독(`data/youtube/video-lifetime.json`), 시청 유지 곡선(이탈 지점)(`data/youtube/retention`), 나라별 시청 비율(`data/youtube/audience-countries.json`), 형식별 기준선(`data/youtube/baselines.json`), 썸네일·제목 사례집(`data/youtube/packaging-cases.json`), 다음 기획 입력 요약 1장(`data/youtube/next-episode-input.md`), 매일 루프 실행 기록(`data/youtube/daily-loop.json`), 매일 루프 실행 기록 PC 공유본(담당 PC가 올림)(`data/youtube/daily-loop-shared.json`), 새 기둥 1 · 키워드·롱테일 실측(`data/keywords/pillar1-keywords.json`), 새 기둥 2 · 경쟁 허브 대장(`data/youtube/competitor-hub-v2/ledger.json`), 🙋 지식서랍(영상·이미지·웹·글 4종 수시 입력 · 원리 3줄·3060 번역·지정 시점 캡처, 그림은 public/reference/design-drawer)(`data/youtube/design-drawer.json`), 디자인 재료 서랍 요약 카탈로그(`data/youtube/design-drawer-catalog.md`)
 - 도구: 매일 자동 루프(`scripts/daily-loop.mjs`), 경쟁 영상 분석 대기 목록(가져오기는 줄만 쌓음)(`scripts/hub-pending.mjs`), 경쟁 영상 조금씩 분석(45~90분 랜덤 · 1회 1편 · 하루 최대 6편 · 막히면 쉼)(`scripts/hub-drip.mjs`), 성장 점검(npm run growth-check)(`scripts/growth-check.mjs`), 🙋 지식서랍 4종 입력·대기열(3편씩)·원리 분석·지정 시점 원본 캡처·자동 선별(npm run drawer -- batch/analyze/capture/select)(`scripts/design-drawer.mjs`), 🙋 조사탭 결과 가져오기(대표님 손작업, 아침 하루 1회 · npm run studio-import)(`scripts/import-studio-research.mjs`), 🤖 네이버 자동완성 포함 키워드 수집(브리핑 때 npm run pillar1)(`scripts/pillar1-keywords.mjs`), 네이버 월 검색량 실측(`scripts/blog/keyword-volume.mjs`), 다음 기획 입력 생성(`scripts/next-episode-input.mjs`), 스튜디오 28일·90일 지표 수집(`scripts/studio-export.mjs`), 공개 첫 7일 노출·클릭률 수집(`scripts/studio-first7d.mjs`), A/B 테스트 표시 수집(`scripts/studio-ab-tests.mjs`), 전체 기간 시청률·구독 수집(`scripts/video-lifetime.mjs`), 시청 유지 곡선 수집(`scripts/retention-curves.mjs`), 나라별 시청 비율 수집(`scripts/audience-countries.mjs`), 비교 시트 첫 7일 결과 채우기(`scripts/sheet-outcomes.mjs`), 형식별 기준선 계산(`scripts/baseline.mjs`), 사례집 자동 수집(`scripts/collect-packaging-cases.mjs`), 기둥 1 키워드·롱테일 입구(`scripts/pillar1-keywords.mjs`), 기둥 2 경쟁 허브(자막 없음 시 5분 이하 기존 .whisper 음성인식·댓글 15+ 제목·댓글 저장)(`scripts/pillar2-competitor-hub.mjs`), 2축 성과 되먹임·3중 방어(`scripts/outcome-feedback.mjs`), 구글 드라이브 2단 냉장 보관(`scripts/archive-cold-media.mjs`)
 - 정책·규칙: 데이터 소비 지도(`knowledge/data-consumption-map.md`), 유튜브 운영 지도(`knowledge/youtube-operations.md`), 아침 브리핑 지침(조사탭 6단계 릴레이·네이버 자동완성)(`knowledge/playbooks/briefing/00-autonomous-briefing.md`), 디자인 재료 서랍 운영 정책(`knowledge/playbooks/design-drawer-policy.md`)
-- 최근 한 일(48시간 78건): 12/09 15:20 PC 기록 없음 저장: feat(mindmap): 마인드맵 유기적 순환 엔진 v2 묶음 1~3 전체 구현 / 12/09 15:11 PC 기록 없음 저장: feat(ledger): 성적 장부 ④~⑦ 즉시 적용(4축 분리 진단·구 기획 분리·재료 비교·통한 요소 자동 추출)
+- 최근 한 일(48시간 77건): 12/09 15:20 PC 기록 없음 저장: feat(mindmap): 마인드맵 유기적 순환 엔진 v2 묶음 1~3 전체 구현 / 12/09 15:11 PC 기록 없음 저장: feat(ledger): 성적 장부 ④~⑦ 즉시 적용(4축 분리 진단·구 기획 분리·재료 비교·통한 요소 자동 추출)
 - 지난 수리(수리 완료): 12/04 새벽 경쟁 영상 수집(pillar2Hub)이 임시 폴더 잠김으로 단계 전체 실패 → Windows에서 자막 임시 폴더를 지울 때 파일이 잠겨 있으면 예외를 던져 다음 영상까지 멈췄음 (같은 원인인지 먼저 확인)
 - 점검 항목: 두 갈래 수집(새벽 자동 루프 + 아침 조사탭 6단계 릴레이 + 네이버 자동완성) / 기둥 1·2 신선도 유지 및 2축 성과 되먹임(outcome-feedback) / 지식서랍(📚 대시보드 탭·npm run drawer) 4종 입력·원리 분석·강의·노하우 2층 전체 인사이트(채택 시 자동 투입)·지정 구간 정확 캡처·임시 영상 자동 삭제·공용 상대 경로 안전선·사용 카드 자동 삭제 잠금·이미지/프레임/원본링크 미리보기·카드 선택(최대 3건) 우선 분석 요청
 - 반영된 결정 — 논의 «마인드맵 유기적 순환 엔진(B+ v2 정교 설계): 루프 최단거리 추적·자동 테스트 넘김/닫힘·재료 정화·자기 진화» (2026-12-09, id 2026-12-09-plan-mindmap-organic-engine):
@@ -366,7 +366,7 @@
 - 정책·규칙: 유튜브 운영 지도(`knowledge/youtube-operations.md`), 채널 데이터 현황(`knowledge/channel-data-snapshot.md`)
 - 지키는 안전선: ① 3060 국내파 고정 👤 (맨 위 "지키는 것" 참고)
 - 슬로건 연결 고리: 명작의 맛 흡수 = 디자인 재료 서랍(화면·모션 기법) · 성적 장부(통한 재료 패턴) · 이웃 썸네일 사례집·경쟁 허브를 꺼내 원리만 우리 내용에 녹인다
-- 최근 한 일(48시간 4건): 12/09 15:20 PC 기록 없음 저장: feat(mindmap): 마인드맵 유기적 순환 엔진 v2 묶음 1~3 전체 구현 / 12/08 23:11 DESKTOP-UA9AKL2 저장: feat(ledger): preserve hub feedback summary, add 4-stage diagnosis draft, and tidy settled…
+- 최근 한 일(48시간 3건): 12/09 15:20 PC 기록 없음 저장: feat(mindmap): 마인드맵 유기적 순환 엔진 v2 묶음 1~3 전체 구현 / 12/08 23:11 DESKTOP-UA9AKL2 저장: feat(ledger): preserve hub feedback summary, add 4-stage diagnosis draft, and tidy settled…
 - 지난 수리(연결): S_REVIEW 단계 수리와 연결 (지도·메모·논의·아이디어·테스트·경쟁 허브가 따로 놀고, 신규 도구·새 루프·지도 지문 누락과 유아 파닉스송·연설 흘려듣기 오염 3편이 자동 차단되지 않았음)
 - 점검 항목: 기둥 1·2 및 성과 2축 되먹임 기준 반영 / 기획 방화벽(npm run plan-check) 중복·재료 신선도 통과 / 국내 인기 급상승(14일 주기) 확인 / 지식서랍 4기준 자동 선별(최대 3장 · 직전 3편 중복·보류 제외 · 억지 적용 금지) / 기획 전 기출 중복 확인 (21절 최근 소재·단어 표 · 자동 신선도 점검은 22절 삭제로 멈춤, 12/04 실측) / 2서랍 자유 조립(서랍 A 큰 주제 · 서랍 B 구체 소재) + 수확·탐색·휴식 3칸 확인 / 소재 후보 4가지 통과 검증(2초 포장 · 3층 확장 · 첫 15초 즉각 증명 · 과거 실패 대조)
 - 반영된 결정 — 논의 «마인드맵 유기적 순환 엔진(B+ v2 정교 설계): 루프 최단거리 추적·자동 테스트 넘김/닫힘·재료 정화·자기 진화» (2026-12-09, id 2026-12-09-plan-mindmap-organic-engine):
@@ -997,7 +997,7 @@
 - 스킬: 위키 정리(wiki-maintenance)(`.agents/skills/wiki-maintenance/SKILL.md`)
 - 정책·규칙: 공통 운영 지도 (190줄 상한)(`AGENTS.md`), 지식 전체 목차(`knowledge/index.md`)
 - 지키는 안전선: ④ 성과 숫자 진실성 ✅ · ⑤ 공개 뒤 예측 고정 ✅ · ⑧ 비밀·참고자료·큰 파일·위험 명령 차단 ✅ (맨 위 "지키는 것" 참고)
-- 최근 한 일(48시간 39건): 12/09 15:20 PC 기록 없음 저장: feat(mindmap): 마인드맵 유기적 순환 엔진 v2 묶음 1~3 전체 구현 / 12/09 15:11 PC 기록 없음 저장: feat(ledger): 성적 장부 ④~⑦ 즉시 적용(4축 분리 진단·구 기획 분리·재료 비교·통한 요소 자동 추출)
+- 최근 한 일(48시간 38건): 12/09 15:20 PC 기록 없음 저장: feat(mindmap): 마인드맵 유기적 순환 엔진 v2 묶음 1~3 전체 구현 / 12/09 15:11 PC 기록 없음 저장: feat(ledger): 성적 장부 ④~⑦ 즉시 적용(4축 분리 진단·구 기획 분리·재료 비교·통한 요소 자동 추출)
 - 지난 수리(수리 중): 지도·메모·논의·아이디어·테스트·경쟁 허브가 따로 놀고, 신규 도구·새 루프·지도 지문 누락과 유아 파닉스송·연설 흘려듣기 오염 3편이 자동 차단되지 않았음 → 루프 최단거리 검증 사양, 실전 위험 커밋 테스트 메모 강제, 명시적 자동 마감, 신규 도구·루프·지문 차단, 3일 방치 시계, 아이디어 시점 호출, 파닉스송 하드 차단 및 AI 제안 3중 브레이크가 미구현 상태였음 (같은 원인인지 먼저 확인)
 - 점검 항목: 공통 규칙 문서 190줄·22KB·실수 정원 10개 상한(AGENTS.md) / 스킬 260줄 이하·두 AI 사본 일치(.agents/.claude) / 지식 문서 깨진 링크·목차에서 빠진 핵심 문서 0건(knowledge) / 저장 안전선(비밀·참고자료·10MB+·미디어·위험 git 명령·가짜 성과 숫자·과장 완료 표현 차단) / 결정 반영(wiredIn)·결정적 검사(check)·단계 본문(stageBody)·원본↔대장 동기화 잠금(charter.json) / 옛 도구 30개 재발 차단 및 지도 최신 생성(npm run workflow-map)·수리 근거 기록(repairs.json) / 버그 수정 3종 기록(수리 근거 repairs.json + 메모함 버그 work-memos.json + 관련 진행 중 논의 코멘트 discussions.json) 및 화면 변경 시 서버 재시작·브라우저 직접 확인 / 클로드·제미나이 4대 감시 훅·시작 브리핑 7기능 동일성 및 제미나이 커밋 1회 검수 알림(ai-parity.test.mjs) / 메모·아이디어 마감↔논의 과정·지도 5대 판 유기적 자동 연동 및 저장 전 일치 잠금(work-memo.mjs · commit-guard.mjs) / 실전 확인 3갈래(real·pending·unit-is-real) 강제 및 서버·훅·루프·실행기 단위시험 단독 완료 차단(checkDecisionVerify) / 새 논의 초기 대화 맥락 코멘트 누락 차단(commit-guard.mjs) / 14일 주기 위키 정리 도래 확인 / 큰 구조 변경 전 논의 과정(discussions.json) 먼저 올리고 합의 후 반영 / 반영됨(applied) 논의의 전체 지도 자동 전파 누락 여부 점검
 - 반영된 결정 — 논의 «마인드맵 유기적 순환 엔진(B+ v2 정교 설계): 루프 최단거리 추적·자동 테스트 넘김/닫힘·재료 정화·자기 진화» (2026-12-09, id 2026-12-09-plan-mindmap-organic-engine):
@@ -1217,16 +1217,16 @@
 | 🟢 정상 | 공개 간격 규칙(`data/youtube/publish-rules.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 33일 전 | - | 단계 Y5 / 코드 성장 점검(npm run growth-check)(growth-check.mjs), 대시보드 서버(포트 3001)(youtube-analytics-server.mjs) / 문서 references/00-unblock-and-weekly.md | 운영 — 공개 간격 점검에 쓰임 |
 | 🟢 정상 | 성적 장부(영상 한 편 = 한 줄: 재료·7일 결과·판정)(`data/youtube/episode-ledger.json`) | 공개 영상이나 결과·판정이 바뀔 때 · 방금 | Y6, 매일 루프 성적 장부(넣은 재료·7일 결과·판정)(episodeLedger) | 코드 🙋 지식서랍 4종 입력·대기열(3편씩)·원리 분석·지정 시점 원본 캡처·자동 선별(npm run drawer -- batch/analyze/capture/select)(design-drawer.mjs), 다음 기획 입력 생성(next-episode-input.mjs) / 문서 playbooks/comparison-sheet-playbook.md | 기획 입력(자동) — 성적 장부(2026-12-06): 공개한 영상 한 편 = 한 줄로 넣은 재료(비교 시트 8줄·시험 변수·기획 근거·디자인 서랍 참조)·7일 결과·판정 두 가지·이유(REVIEW 판정 절). 12/07~12/14 정산 기간에는 기획 |
 | 🟢 정상 | 공개 첫 7일 조회수(`data/youtube/views-7d.json`) | 공개 7일이 지난 영상이 있을 때 · 18시간 전 | 매일 루프 유튜브 성과 동기화 · 7일 판정(sync) | 단계 Y6 / 코드 형식별 기준선 계산(baseline.mjs), 성적 장부 만들기(episode-ledger.mjs), 다음 기획 입력 생성(next-episode-input.mjs), 7일 성적 판정(planning-outcome.mjs) 외 2 | 자동 결정 — 공개 첫 7일 조회수 판정. 충분히 쓰임 |
-| 🟢 정상 | 발행 대기열(`data/blog/tech-queue.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 13시간 전 | B1 | 단계 B2 / 코드 브리핑 상태 요약(blog-status.mjs), 멈춤 상태 저장(blog-store.mjs), 네이버 월 검색량 실측(keyword-volume.mjs), 네이버 API 허브 공통 호출(월 500건 상한)·검색어트렌드 계절 선점(naver-api-hub.mjs) / 문서 playbooks/blog-operations.md | - |
+| 🟢 정상 | 발행 대기열(`data/blog/tech-queue.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 14시간 전 | B1 | 단계 B2 / 코드 브리핑 상태 요약(blog-status.mjs), 멈춤 상태 저장(blog-store.mjs), 네이버 월 검색량 실측(keyword-volume.mjs), 네이버 API 허브 공통 호출(월 500건 상한)·검색어트렌드 계절 선점(naver-api-hub.mjs) / 문서 playbooks/blog-operations.md | - |
 | 🟢 정상: 쓰는 곳을 못 찾음(지도·코드·문서 모두) — 연결하거나 지울지 확인 | 네이버 검색어트렌드 계절 선점 캐시(14일)(`data/blog/naver-trends-cache.json`) | 14일마다(월 2회 · 키 없으면 안전 건너뜀) · 17시간 전 | B1, 매일 루프 네이버 검색어트렌드 계절 선점(14일 캐시)(naverTrends) | 없음 | - |
 | 🟢 정상: 쓰는 곳을 못 찾음(지도·코드·문서 모두) — 연결하거나 지울지 확인 | 네이버 API 허브 월 500건 안전 상한 기록(`data/blog/naver-hub-usage.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 17시간 전 | B1 | 코드 네이버 API 허브 공통 호출(월 500건 상한)·검색어트렌드 계절 선점(naver-api-hub.mjs) | - |
 | 🟢 정상 | 옛 서치 콘솔 검색어(`data/blog/sources`) | 정해 두지 않음(일이 있을 때만 바뀜) · 14일 전 | - | 단계 B1 / 코드 금지어·링크·AI 티·출처 검사(check-post.mjs), 옛 검색어 금융·개발 잡음 자동 차단(old-sc-queries.mjs), 블로거 발행(Blogger API)(publish-post.mjs), 독자 눈 검수(reader-review.mjs) 외 6 / 문서 playbooks/blog-operations.md | - |
 | 🟢 정상 | 구글 색인·노출 실측(`data/blog/search-console.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 13시간 전 | B4 | 단계 B1 / 코드 브리핑 상태 요약(blog-status.mjs), 구글 서치 콘솔 수집 (가전·영어)(search-console.mjs) / 문서 playbooks/blog-operations.md | - |
-| 🟢 정상 | 기존 발행 글 목록(`data/blog/tech-posts.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 13시간 전 | B3 | 단계 B1, B2, B2_REVIEW, B4 / 코드 구글 드라이브 2단 냉장 보관(archive-cold-media.mjs), 브리핑 상태 요약(blog-status.mjs), 멈춤 상태 저장(blog-store.mjs), 구글 서치 콘솔 수집 (가전·영어)(search-console.mjs) 외 1 / 문서 playbooks/blog-operations.md | - |
+| 🟢 정상 | 기존 발행 글 목록(`data/blog/tech-posts.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 14시간 전 | B3 | 단계 B1, B2, B2_REVIEW, B4 / 코드 구글 드라이브 2단 냉장 보관(archive-cold-media.mjs), 브리핑 상태 요약(blog-status.mjs), 멈춤 상태 저장(blog-store.mjs), 구글 서치 콘솔 수집 (가전·영어)(search-console.mjs) 외 1 / 문서 playbooks/blog-operations.md | - |
 | 🟢 정상 | 블로그 초안 보관(`data/blog/drafts`) | 정해 두지 않음(일이 있을 때만 바뀜) · 3일 전 | B2 | 단계 B2_REVIEW / 코드 구글 드라이브 2단 냉장 보관(archive-cold-media.mjs), 무인 발행 실행기(tech-run.mjs), 초안 작성(write-tech-post.mjs) | - |
 | 🟢 정상 | 상위 글 2층 광고 거름망·빈틈 3개 캐시(90일 · 원문 미저장)(`data/blog/top-posts-gaps.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 17시간 전 | - | 단계 B2 / 코드 상위 글 2층 광고 거름망(네이버 규칙·구글 일시 본문 3등급)·빈틈 3개 추출(top-posts-gaps.mjs) | - |
 | 🟢 정상 | 3연속 실패 시 멈춤 기록(`data/blog/tech-paused.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 5일 전 | B2_REVIEW, B4_REVIEW | 단계 B3 / 코드 멈춤 해제 대표님 명시 승인 도장(npm run blog-resume)(blog-resume.mjs), 브리핑 상태 요약(blog-status.mjs), 멈춤 상태 저장(blog-store.mjs) / 문서 playbooks/blog-operations.md | - |
-| 🟢 정상 | 실행 결과 이력(`data/blog/tech-runs.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 13시간 전 | B3 | 단계 B4_REVIEW / 코드 브리핑 상태 요약(blog-status.mjs), 멈춤 상태 저장(blog-store.mjs) | - |
+| 🟢 정상 | 실행 결과 이력(`data/blog/tech-runs.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 14시간 전 | B3 | 단계 B4_REVIEW / 코드 브리핑 상태 요약(blog-status.mjs), 멈춤 상태 저장(blog-store.mjs) | - |
 | 🟢 정상 | 블로그 계정·ID 정보(`data/blog/blogs.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 8일 전 | - | 단계 B3, E3 / 코드 브리핑 상태 요약(blog-status.mjs), 무인 발행 실행기(tech-run.mjs) | - |
 | 🟢 정상 | 쿠팡 실적 (비공개 드라이브)(`output/blog/private/coupang-reports.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 4시간 전 | B4 | 단계 B4_REVIEW / 코드 브리핑 상태 요약(blog-status.mjs), 쿠팡 실적 수집(coupang-reports.mjs) / 문서 playbooks/blog-operations.md | - |
 | 🟢 정상 | 서치 콘솔·애드센스·쿠팡 점검표(`data/blog/signal-checks.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 5일 전 | - | 단계 B4_REVIEW / 코드 브리핑 상태 요약(blog-status.mjs) / 문서 playbooks/blog-operations.md | - |

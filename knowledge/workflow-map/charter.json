@@ -843,11 +843,16 @@
         "path": "AGENTS.md",
         "has": "고치고·시험하고·기록하고"
       },
-      "stages": ["S_REVIEW"],
+      "stages": [
+        "S_REVIEW"
+      ],
       "check": {
         "deterministic": true,
         "by": [
-          {"path": "scripts/tests/repair-records.test.mjs", "has": "validateRepairRecords: 빈 칸·없는 단계·없는 저장 번호를 막는다"}
+          {
+            "path": "scripts/tests/repair-records.test.mjs",
+            "has": "validateRepairRecords: 빈 칸·없는 단계·없는 저장 번호를 막는다"
+          }
         ]
       }
     },
@@ -860,11 +865,16 @@
         "path": "AGENTS.md",
         "has": "실제 일치 최우선"
       },
-      "stages": ["S_REVIEW"],
+      "stages": [
+        "S_REVIEW"
+      ],
       "check": {
         "deterministic": true,
         "by": [
-          {"path": "scripts/tests/repair-records.test.mjs", "has": "computeMapTimestamps: 문제 수정 시각과 상태 확인 시각을 분리한다"}
+          {
+            "path": "scripts/tests/repair-records.test.mjs",
+            "has": "computeMapTimestamps: 문제 수정 시각과 상태 확인 시각을 분리한다"
+          }
         ]
       }
     },
@@ -877,11 +887,16 @@
         "path": "AGENTS.md",
         "has": "고친 흔적은 고친 자리에 남아"
       },
-      "stages": ["S_REVIEW"],
+      "stages": [
+        "S_REVIEW"
+      ],
       "check": {
         "deterministic": true,
         "by": [
-          {"path": "scripts/tests/repair-records.test.mjs", "has": "repairsByStage: 원인 단계에 원본을, 걸친 단계에 연결을 둔다"}
+          {
+            "path": "scripts/tests/repair-records.test.mjs",
+            "has": "repairsByStage: 원인 단계에 원본을, 걸친 단계에 연결을 둔다"
+          }
         ]
       }
     },
@@ -894,7 +909,9 @@
         "path": "AGENTS.md",
         "has": "결정·수리 즉시 반영·흔적 검증"
       },
-      "stages": ["S_REVIEW"],
+      "stages": [
+        "S_REVIEW"
+      ],
       "check": {
         "deterministic": false,
         "why": "같은 원인인지 여부는 기계가 못 가리고 AI·사람이 지난 수리 근거를 읽고 판단한다"
@@ -909,11 +926,16 @@
         "path": "AGENTS.md",
         "has": "결정·수리 즉시 반영·흔적 검증"
       },
-      "stages": ["S_REVIEW"],
+      "stages": [
+        "S_REVIEW"
+      ],
       "check": {
         "deterministic": true,
         "by": [
-          {"path": "scripts/tests/repair-records.test.mjs", "has": "findUnrecordedRecoveries: 고장→정상인데 수리 기록이 없으면 근거 없음을 띄운다"}
+          {
+            "path": "scripts/tests/repair-records.test.mjs",
+            "has": "findUnrecordedRecoveries: 고장→정상인데 수리 기록이 없으면 근거 없음을 띄운다"
+          }
         ]
       }
     }
@@ -931,11 +953,24 @@
       "id": "SL01",
       "phrase": "명작의 맛 흡수",
       "line": "명작의 맛 흡수 = 디자인 재료 서랍(화면·모션 기법) · 성적 장부(통한 재료 패턴) · 이웃 썸네일 사례집·경쟁 허브를 꺼내 원리만 우리 내용에 녹인다",
-      "stages": ["Y2", "Y3", "Y4"],
+      "stages": [
+        "Y2",
+        "Y3",
+        "Y4"
+      ],
       "refs": [
-        {"path": "data/youtube/design-drawer.json", "label": "디자인 재료 서랍"},
-        {"path": "data/youtube/episode-ledger.json", "label": "성적 장부"},
-        {"path": "data/youtube/packaging-cases.json", "label": "이웃 썸네일 사례집"}
+        {
+          "path": "data/youtube/design-drawer.json",
+          "label": "디자인 재료 서랍"
+        },
+        {
+          "path": "data/youtube/episode-ledger.json",
+          "label": "성적 장부"
+        },
+        {
+          "path": "data/youtube/packaging-cases.json",
+          "label": "이웃 썸네일 사례집"
+        }
       ],
       "source": {
         "path": "AGENTS.md",
@@ -953,7 +988,10 @@
         "path": "AGENTS.md",
         "has": "요청을 받으면 짧은 질문으로 뜻부터 맞춘다"
       },
-      "stages": ["Y2", "S_REVIEW"],
+      "stages": [
+        "Y2",
+        "S_REVIEW"
+      ],
       "check": {
         "deterministic": false,
         "why": "질문·근거 조사·쉬운 말·직언 여부는 대화 맥락과 표현 품질이라 기계가 판정할 수 없다."
@@ -963,17 +1001,33 @@
       "id": "W02",
       "n": "②",
       "name": "버그 수정 3종 세트 기록",
-      "line": "버그를 찾으면 메모함 버그에 등록·근거로 닫고(work-memos.json), 수리 근거 4칸(repairs.json)과 진행 중 관련 논의 코멘트(discussions.json)를 함께 남긴다",
+      "line": "버그를 찾으면 메모함 버그에 등록·근거로 닫고(work-memos.json), 수리 근거 4칸(repairs.json)과 관련 논의 코멘트(discussions.json)를 함께 남기며, 실전 위험 코드 변경 시 auto-test 메모 등록·자동 마감 순환을 따른다",
       "source": {
         "path": "AGENTS.md",
         "has": "놓친 일 메모장: 버그·기능·테스트"
       },
-      "stages": ["S_REVIEW"],
+      "stages": [
+        "S_REVIEW"
+      ],
       "check": {
         "deterministic": true,
         "by": [
-          {"path": "scripts/tests/repair-records.test.mjs", "has": "validateRepairCrossLinks: 새 수리 기록에 메모함 버그·논의 연결이 빠지면 막는다"},
-          {"path": "scripts/tests/work-memo.test.mjs", "has": "closeWorkMemo: 근거가 없으면 끝낼 수 없고"}
+          {
+            "path": "scripts/tests/repair-records.test.mjs",
+            "has": "validateRepairCrossLinks: 새 수리 기록에 메모함 버그·논의 연결이 빠지면 막는다"
+          },
+          {
+            "path": "scripts/tests/work-memo.test.mjs",
+            "has": "closeWorkMemo: 근거가 없으면 끝낼 수 없고"
+          },
+          {
+            "path": "scripts/tests/organic-engine.test.mjs",
+            "has": "1-2 실전 위험 파일 구역 판정"
+          },
+          {
+            "path": "scripts/tests/organic-engine.test.mjs",
+            "has": "1-3 명시적 autoClose 테스트 메모만 자동 마감"
+          }
         ],
         "human": "대화 중 발견한 버그를 빠짐없이 메모에 올렸는지와 관련 논의 해당 여부는 사람·AI가 확인한다."
       }
@@ -987,11 +1041,16 @@
         "path": "AGENTS.md",
         "has": "화면에 보이는 것을 바꿨으면 브라우저로 직접 열어 보고"
       },
-      "stages": ["S_REVIEW"],
+      "stages": [
+        "S_REVIEW"
+      ],
       "check": {
         "deterministic": true,
         "by": [
-          {"path": "scripts/commit-guard.mjs", "has": "async function runClientCheck()"}
+          {
+            "path": "scripts/commit-guard.mjs",
+            "has": "async function runClientCheck()"
+          }
         ],
         "human": "커밋 검사가 화면 구문 검사를 자동 실행하고, 3001 서버 재시작과 크롬 실화면 눈 확인은 AI·사람이 한다."
       }
@@ -1005,12 +1064,20 @@
         "path": "AGENTS.md",
         "has": "큰 구조 논의는 연결 지도('논의 과정')에 먼저 올린다"
       },
-      "stages": ["S_REVIEW"],
+      "stages": [
+        "S_REVIEW"
+      ],
       "check": {
         "deterministic": true,
         "by": [
-          {"path": "scripts/commit-guard.mjs", "has": "export function findMissingDiscussionPlans"},
-          {"path": "scripts/commit-guard.mjs", "has": "export async function findMissingDecisionChecks"}
+          {
+            "path": "scripts/commit-guard.mjs",
+            "has": "export function findMissingDiscussionPlans"
+          },
+          {
+            "path": "scripts/commit-guard.mjs",
+            "has": "export async function findMissingDecisionChecks"
+          }
         ]
       }
     },
@@ -1018,15 +1085,23 @@
       "id": "W05",
       "n": "⑤",
       "name": "흐름 개선 메모함·적정선 점검·검수 3대 편향 금지",
-      "line": "흐름 개선은 메모함에 먼저 적고(동결 기간 준수), 구현 전 과잉 구축 적정선을 점검하며, 완성 검수 시 증거 없는 억지 추가·수정·제거를 금지한다",
+      "line": "흐름 개선은 메모함에 먼저 적고(동결 기간 준수), AI 자기 진화 제안은 3중 브레이크(3건 상한·수치 근거·동결 꼬리표)를 지키며, 구현 전 과잉 구축 적정선을 점검하고 완성 검수 시 억지 제안을 금지한다",
       "source": {
         "path": "AGENTS.md",
         "has": "흐름 개선은 메모함부터"
       },
-      "stages": ["S_REVIEW"],
+      "stages": [
+        "S_REVIEW"
+      ],
       "check": {
-        "deterministic": false,
-        "why": "아이디어 의도·적정선 판단과 완성 검수의 억지 제안 여부는 대화 판단이라 기계가 가릴 수 없다."
+        "deterministic": true,
+        "by": [
+          {
+            "path": "scripts/tests/organic-engine.test.mjs",
+            "has": "3-3 AI 자기 진화 제안 3중 브레이크"
+          }
+        ],
+        "human": "아이디어 의도·적정선 판단과 완성 검수의 억지 제안 여부는 대화 판단이라 기계가 가릴 수 없다."
       }
     },
     {
@@ -1038,11 +1113,16 @@
         "path": "AGENTS.md",
         "has": "예상 시간은 재서 쌓는다"
       },
-      "stages": ["S_REVIEW"],
+      "stages": [
+        "S_REVIEW"
+      ],
       "check": {
         "deterministic": true,
         "by": [
-          {"path": "scripts/commit-guard.mjs", "has": "const gov = await auditGovernance(projectDir);"}
+          {
+            "path": "scripts/commit-guard.mjs",
+            "has": "const gov = await auditGovernance(projectDir);"
+          }
         ],
         "human": "양쪽 스킬 사본 일치·링크는 코드가 막고, 시간 기록(time-start/time-end)과 완료 보고 틀은 AI·사람이 확인한다."
       }

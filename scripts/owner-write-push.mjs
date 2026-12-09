@@ -7,6 +7,7 @@ import {existsSync, readFileSync, writeFileSync} from 'node:fs';
 import {hostname} from 'node:os';
 import {join} from 'node:path';
 import {promisify} from 'node:util';
+import {withGitLock} from './git-lock.mjs';
 import {activityFileRel} from './pc-activity.mjs';
 
 const execFileAsync = promisify(execFile);
@@ -71,48 +72,67 @@ function writePending(projectDir, items, lastError) {
  * entry: {kind: '논의 코멘트'|'메모 코멘트'|'아이디어'|'버그', file} — 실패하면 남은 기록에 쌓인다.
  * 반환: {ok:true, pushed:boolean, committed:boolean} | {ok:false, stage:'commit'|'push', error}
  */
-export async function pushOwnerWrites({projectDir, entry = null, now = new Date(), git = defaultGit, pc = hostname()} = {}) {
-  const run = (...args) => git(args, projectDir);
-  const files = autoPushFiles(pc);
+export async function pushOwnerWrites({
+  projectDir,
+  entry = null,
+  now = new Date(),
+  git = defaultGit,
+  pc = hostname(),
+  useLock = git === defaultGit,
+  lockOptions = {},
+} = {}) {
   const before = readOwnerWritesPending(projectDir).items;
   const items = entry ? [...before, {...entry, at: now.toISOString()}] : before;
 
-  const upstream = await run('rev-parse', '--abbrev-ref', '--symbolic-full-name', '@{u}');
-  if (upstream.code !== 0) { // 원격이 없는 저장소(시험용): 올릴 곳이 없으니 기록하지 않는다
-    return {ok: true, pushed: false, committed: false, skipped: '원격 없음'};
-  }
+  const execPush = async () => {
+    const run = (...args) => git(args, projectDir);
+    const files = autoPushFiles(pc);
 
-  // 바뀐 대표님 파일만(다른 파일은 손대지 않는다). 경로를 주고 커밋하면 그 파일만 담기고 다른 담김은 그대로 남는다.
-  const status = await run('-c', 'core.quotepath=false', 'status', '--porcelain', '--untracked-files=all', '--', ...files);
-  const changed = status.out.split(/\r?\n/).map((l) => l.slice(3).trim()).filter((f) => files.includes(f));
-  let committed = false;
-  if (changed.length) {
-    const label = entry?.kind || '대표님 글';
-    const ownerChanged = changed.some((f) => OWNER_WRITE_FILES.includes(f));
-    const msg = ownerChanged
-      ? `대표님 글 자동 올림: ${label} (${changed.map((f) => f.split('/').pop()).join(', ')})`
-      : `PC 기록 자동 올림: ${label === '대표님 글' ? '한 일·준비 상태' : label} (${changed.map((f) => f.split('/').pop()).join(', ')})`;
-    const added = await run('add', '--', ...changed); // 처음 생긴 PC 기록 파일은 담아야 경로 커밋이 된다
-    const c = added.code !== 0 ? added : await run('commit', '-m', msg, '--', ...changed);
-    if (c.code !== 0) {
-      writePending(projectDir, items, `커밋 실패: ${c.out}`);
-      return {ok: false, stage: 'commit', error: c.out};
+    const upstream = await run('rev-parse', '--abbrev-ref', '--symbolic-full-name', '@{u}');
+    if (upstream.code !== 0) { // 원격이 없는 저장소(시험용): 올릴 곳이 없으니 기록하지 않는다
+      return {ok: true, pushed: false, committed: false, skipped: '원격 없음'};
     }
-    committed = true;
-  }
 
-  const ahead = await run('rev-list', '--count', '@{u}..HEAD');
-  if (ahead.code === 0 && Number(ahead.out.trim()) === 0) {
+    // 바뀐 대표님 파일만(다른 파일은 손대지 않는다). 경로를 주고 커밋하면 그 파일만 담기고 다른 담김은 그대로 남는다.
+    const status = await run('-c', 'core.quotepath=false', 'status', '--porcelain', '--untracked-files=all', '--', ...files);
+    const changed = status.out.split(/\r?\n/).map((l) => l.slice(3).trim()).filter((f) => files.includes(f));
+    let committed = false;
+    if (changed.length) {
+      const label = entry?.kind || '대표님 글';
+      const ownerChanged = changed.some((f) => OWNER_WRITE_FILES.includes(f));
+      const msg = ownerChanged
+        ? `대표님 글 자동 올림: ${label} (${changed.map((f) => f.split('/').pop()).join(', ')})`
+        : `PC 기록 자동 올림: ${label === '대표님 글' ? '한 일·준비 상태' : label} (${changed.map((f) => f.split('/').pop()).join(', ')})`;
+      const added = await run('add', '--', ...changed); // 처음 생긴 PC 기록 파일은 담아야 경로 커밋이 된다
+      const c = added.code !== 0 ? added : await run('commit', '-m', msg, '--', ...changed);
+      if (c.code !== 0) {
+        writePending(projectDir, items, `커밋 실패: ${c.out}`);
+        return {ok: false, stage: 'commit', error: c.out};
+      }
+      committed = true;
+    }
+
+    const ahead = await run('rev-list', '--count', '@{u}..HEAD');
+    if (ahead.code === 0 && Number(ahead.out.trim()) === 0) {
+      writePending(projectDir, [], '');
+      return {ok: true, pushed: false, committed};
+    }
+    const pushed = await run('push');
+    if (pushed.code !== 0) {
+      writePending(projectDir, items, `푸시 실패: ${pushed.out}`);
+      return {ok: false, stage: 'push', error: pushed.out};
+    }
     writePending(projectDir, [], '');
-    return {ok: true, pushed: false, committed};
+    return {ok: true, pushed: true, committed};
+  };
+
+  if (!useLock) return execPush();
+  const res = await withGitLock(projectDir, 'owner-write-push', execPush, lockOptions);
+  if (res?.lockedOut) {
+    writePending(projectDir, items, `잠금 대기 초과: ${res.error}`);
+    return {ok: false, stage: 'lock', error: res.error};
   }
-  const pushed = await run('push');
-  if (pushed.code !== 0) {
-    writePending(projectDir, items, `푸시 실패: ${pushed.out}`);
-    return {ok: false, stage: 'push', error: pushed.out};
-  }
-  writePending(projectDir, [], '');
-  return {ok: true, pushed: true, committed};
+  return res;
 }
 
 // 서버에서 글이 연달아 들어와도 커밋이 겹치지 않게 한 줄로 세운다.

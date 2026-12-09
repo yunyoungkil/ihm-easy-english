@@ -104,6 +104,7 @@ function makeBaseDeps(overrides = {}) {
     syncBlogData: 0,
     gitPull: 0,
     listTodayLivePosts: 0,
+    listScheduledPosts: 0,
     syncBlogDataArgs: [],
     writePause: 0,
     produceHero: 0,
@@ -177,6 +178,10 @@ function makeBaseDeps(overrides = {}) {
     },
     listTodayLivePosts: async () => {
       calls.listTodayLivePosts += 1;
+      return [];
+    },
+    listScheduledPosts: async () => {
+      calls.listScheduledPosts += 1;
       return [];
     },
     hostname: () => HOME_HOST,
@@ -944,7 +949,7 @@ test('16-3) 올리기가 실패해도 결과는 그대로이고 반환값에만 
   });
 });
 
-test('17) 시작할 때 받기가 실패해도 계속 진행하고 기록에 pullFailed가 남는다', async () => {
+test('17) 시작할 때 받기가 실패하면 outcome=pull-failed로 즉시 중단하고 글쓰기·게시를 부르지 않는다(12/09 묶음 A)', async () => {
   await withProject(async (projectDir, blogDir) => {
     await writeFile(path.join(blogDir, 'tech-queue.json'), JSON.stringify([makeTopic()]));
     const {deps, calls} = makeBaseDeps({
@@ -954,14 +959,16 @@ test('17) 시작할 때 받기가 실패해도 계속 진행하고 기록에 pul
       },
     });
     const res = await runTechOnce({projectDir, now: KST_WED_2AM, deps});
-    assert.equal(res.outcome, 'published');
+    assert.equal(res.outcome, 'pull-failed');
     assert.equal(res.pullFailed, true);
     assert.equal(calls.gitPull, 1);
+    assert.equal(calls.runWriter, 0);
+    assert.equal(calls.publishToBlogger, 0);
     assert.equal((await readRuns(blogDir)).at(-1).pullFailed, true);
   });
 });
 
-test('17-1) 받기가 예외를 던져도 계속 진행하고, 받기에 성공하면 pullFailed가 없다', async () => {
+test('17-1) 받기가 예외를 던져도 outcome=pull-failed로 차단하고, 받기에 성공하면 pullFailed가 없다', async () => {
   await withProject(async (projectDir, blogDir) => {
     await writeFile(path.join(blogDir, 'tech-queue.json'), JSON.stringify([makeTopic()]));
     const thrown = makeBaseDeps({
@@ -970,8 +977,9 @@ test('17-1) 받기가 예외를 던져도 계속 진행하고, 받기에 성공�
       },
     });
     const res = await runTechOnce({projectDir, now: KST_WED_2AM, deps: thrown.deps});
-    assert.equal(res.outcome, 'published');
+    assert.equal(res.outcome, 'pull-failed');
     assert.equal(res.pullFailed, true);
+    assert.equal(thrown.calls.publishToBlogger, 0);
 
     await writeFile(path.join(blogDir, 'tech-queue.json'), JSON.stringify([makeTopic()]));
     await rm(path.join(blogDir, 'tech-posts.json'), {force: true});
@@ -980,6 +988,29 @@ test('17-1) 받기가 예외를 던져도 계속 진행하고, 받기에 성공�
     const res2 = await runTechOnce({projectDir, now: KST_WED_2AM, deps: ok.deps});
     assert.equal(res2.outcome, 'published');
     assert.equal('pullFailed' in res2, false);
+  });
+});
+
+test('17-2) 올리기 직전 블로거에 같은 날짜·제목 예약 글이 이미 있으면 outcome=already-scheduled로 차단한다(12/09 묶음 A)', async () => {
+  await withProject(async (projectDir, blogDir) => {
+    await writeFile(path.join(blogDir, 'tech-queue.json'), JSON.stringify([makeTopic()]));
+    const {deps, calls} = makeBaseDeps({
+      listScheduledPosts: async () => {
+        calls.listScheduledPosts += 1;
+        return [
+          {
+            id: 'sched-999',
+            title: '다이슨 V8 빨간불 깜빡임 확인 순서',
+            url: 'https://tech.d40m.com/2026/11/dyson-v8-red-blink.html',
+            published: '2026-11-25T20:00:00+09:00',
+          },
+        ];
+      },
+    });
+    const res = await runTechOnce({projectDir, now: KST_WED_2AM, deps});
+    assert.equal(res.outcome, 'already-scheduled');
+    assert.equal(calls.listScheduledPosts, 1);
+    assert.equal(calls.publishToBlogger, 0);
   });
 });
 

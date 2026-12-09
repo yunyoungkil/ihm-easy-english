@@ -129,3 +129,30 @@ test('같은 날 끝나는 구간이 여럿이어도 어떤 곳에서나 가장 
   }
   assert.equal(pickLatestPeriodWithImpressions({x: {startDate: 'a', endDate: '2026-11-13', impressions: 5, ctr: null}}, {needCtr: true}), null);
 });
+
+test('acquireLock: 죽은 PID 잠금과 오래된 빈 잠금은 30분을 기다리지 않고 즉시 회수하고, 살아 있는 PID는 막는다(12/09 묶음 C)', async () => {
+  const {mkdtempSync, rmSync, writeFileSync, existsSync} = await import('node:fs');
+  const {tmpdir} = await import('node:os');
+  const {join} = await import('node:path');
+  const {acquireLock} = await import('../studio-export.mjs');
+  const dir = mkdtempSync(join(tmpdir(), 'studio-lock-test-'));
+  const lockFile = join(dir, 'studio-export.lock');
+  try {
+    // 1) 죽은 PID 잠금 → 즉시 회수
+    writeFileSync(lockFile, JSON.stringify({pid: 999999, at: new Date().toISOString()}), 'utf8');
+    const release1 = acquireLock({lockFile, isAlive: () => false});
+    assert.equal(existsSync(lockFile), true);
+    // 2) 살아 있는 PID 잠금 → 차단
+    assert.throws(() => acquireLock({lockFile, isAlive: () => true}), /이미 실행 중/);
+    release1();
+    assert.equal(existsSync(lockFile), false);
+
+    // 3) 0바이트 빈 잠금(10초 경과) → 즉시 회수
+    writeFileSync(lockFile, '', 'utf8');
+    const release2 = acquireLock({lockFile, isAlive: () => true, nowMs: Date.now() + 15000});
+    release2();
+    assert.equal(existsSync(lockFile), false);
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
+});

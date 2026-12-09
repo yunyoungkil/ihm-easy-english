@@ -280,3 +280,40 @@ test('대화 시작 훅은 받을 게 없어도 지도를 그리고, 같은 날 
   const cont = hook.slice(hook.indexOf('if (await hasBriefedToday({state})) {'));
   assert.ok(cont.indexOf('ensureDashboard(') > -1 && cont.indexOf('ensureDashboard(') < cont.indexOf('buildContinuationContext'), '이어 가는 대화 경로에서 출력 전에 대시보드를 켜야 한다');
 });
+
+test('⑩ 원격과 겹치는 새로 생긴(untracked) 자동 데이터 파일도 백업 후 치우고 받는다(12/09 묶음 B)', async () => {
+  const {a, b, backupRoot} = setup();
+  // 두 PC가 같은 경쟁 영상 결과 파일을 각자 새로 만든 상황(HEAD에 없음)
+  write(b, 'data/youtube/competitor-hub-v2/items/newVid1.json', '{"pc":"b"}\n');
+  pushFromA(a, {'data/youtube/competitor-hub-v2/items/newVid1.json': '{"pc":"a"}\n'}, 'add newVid1');
+  const r = await safePull({projectDir: b, backupRoot});
+  assert.equal(r.ok, true, describeResult(r));
+  assert.deepEqual(r.restored, ['data/youtube/competitor-hub-v2/items/newVid1.json']);
+  assert.equal(read(b, 'data/youtube/competitor-hub-v2/items/newVid1.json'), '{"pc":"a"}\n');
+  assert.equal(read(r.backupDir, 'data/youtube/competitor-hub-v2/items/newVid1.json'), '{"pc":"b"}\n');
+});
+
+test('⑪ 공용 깃 잠금: 죽은 PID 잠금은 즉시 회수하고, 동시 실행은 순차적으로 통과한다(12/09 묶음 B)', async () => {
+  const {withGitLock, gitLockPath} = await import('../git-lock.mjs');
+  const {b} = setup();
+  const lf = gitLockPath(b);
+  write(b, '.git/ihm-git-op.lock', JSON.stringify({pid: 999999, at: new Date().toISOString(), label: 'dead'}));
+  const order = [];
+  const p1 = withGitLock(b, 'first', async () => {
+    order.push('start-1');
+    await new Promise((r) => setTimeout(r, 80));
+    order.push('end-1');
+    return 'ok-1';
+  }, {isAlive: (pid) => pid === process.pid, waitMs: 2000, pollMs: 20});
+  await new Promise((r) => setTimeout(r, 20));
+  const p2 = withGitLock(b, 'second', async () => {
+    order.push('start-2');
+    order.push('end-2');
+    return 'ok-2';
+  }, {isAlive: (pid) => pid === process.pid, waitMs: 2000, pollMs: 20});
+  const [r1, r2] = await Promise.all([p1, p2]);
+  assert.equal(r1, 'ok-1');
+  assert.equal(r2, 'ok-2');
+  assert.deepEqual(order, ['start-1', 'end-1', 'start-2', 'end-2']);
+  assert.equal(existsSync(lf), false);
+});

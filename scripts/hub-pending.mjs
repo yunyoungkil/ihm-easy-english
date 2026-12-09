@@ -20,6 +20,7 @@ export function pendingPath(projectDir = process.cwd()) {
 export const MAX_PENDING_ATTEMPTS = 5; // allow-literal: 2026-12-05 대표님 결정, 5번 시도 뒤 포기
 export const DROPPED_KEEP = 50; // allow-literal: 포기 목록은 최근 50건만 남김
 export const PENDING_QUEUE_CAP = 12; // allow-literal: 자막 대기열 최대 12편(고배수 8 + 비교용 저배수 4, 2026-12-07 대표님 확정)
+export const PENDING_STARVE_MS = 2 * 24 * 60 * 60 * 1000; // allow-literal: 48시간 이상 대기한 오래된 영상 기아 방지(12/09 5순위)
 
 const emptyDoc = () => ({version: 1, items: []});
 // dropped는 있을 때만 적는다(없는 파일·옛 파일과 같은 모양 유지).
@@ -94,11 +95,24 @@ function orderGroup(group) {
 /**
  * 분석할 차례(2026-12-06 대표님 결정): ① sourceTag가 '조사탭'으로 시작하는 것(대표님이 준 것)이 먼저 ② 그 안에서 배수 높은 순,
  * 단 비교용 저배수도 섞이게 매 3번째 자리는 남은 것 중 배수가 가장 낮은 것 ③ 같으면 addedAt 오래된 것 먼저. 배수 없음(null)은 각 묶음 맨 뒤.
+ * 2026-12-09 5순위 보강: now가 주어지면 48시간(starveMs) 이상 기다린 가장 오래된 1편을 맨 앞에 배치해 기아 현상을 막는다.
  * 원본은 바꾸지 않고 새 배열을 돌려준다.
  */
-export function prioritizePending(items = []) {
+export function prioritizePending(items = [], {now = null, starveMs = PENDING_STARVE_MS} = {}) {
   const list = [].concat(items || []);
-  return [...orderGroup(list.filter(isStudioItem)), ...orderGroup(list.filter((it) => !isStudioItem(it)))];
+  const ordered = [...orderGroup(list.filter(isStudioItem)), ...orderGroup(list.filter((it) => !isStudioItem(it)))];
+  if (!now || ordered.length <= 1) return ordered;
+  const nowMs = now instanceof Date ? now.getTime() : Number(now);
+  if (!Number.isFinite(nowMs)) return ordered;
+  const starved = ordered
+    .filter((it) => {
+      const t = Date.parse(it?.addedAt || '');
+      return Number.isFinite(t) && nowMs - t >= starveMs;
+    })
+    .sort(byAddedAt);
+  if (!starved.length) return ordered;
+  const oldest = starved[0];
+  return [oldest, ...ordered.filter((it) => it.videoId !== oldest.videoId)];
 }
 
 /** 영상번호 목록을 뺀 새 목록. */
@@ -139,8 +153,26 @@ export async function processPending({projectDir, runHub, analysisRouter = null,
   try { doc = loadPending(projectDir); } catch (err) { return {...out, pendingLeft: null, error: `분석 대기 목록 읽기 실패: ${err.message}`}; }
   const itemsDir = path.join(projectDir, 'data', 'youtube', 'competitor-hub-v2', 'items');
   const ledgerFile = path.join(projectDir, 'data', 'youtube', 'competitor-hub-v2', 'ledger.json');
-  // 중요한 순으로 줄 세워 위에서 maxItems편만 처리한다(나머지는 손대지 않음, 시도 횟수도 안 올림).
-  const ordered = prioritizePending(doc.items);
+
+  // 2026-12-09 묶음 D: 다른 PC가 이미 분석해 받아온 영상이나 제외 기록이 있는 영상은 runHub를 부르기 전에 먼저 정리한다(두 PC 중복 분석 방지).
+  let preLedger = {};
+  try { preLedger = JSON.parse(readFileSync(ledgerFile, 'utf8'))?.entries || {}; } catch { /* ignore */ }
+  const alreadyHandledIds = [];
+  for (const it of doc.items) {
+    const hasItem = existsSync(path.join(itemsDir, `${it.videoId}.json`));
+    const excluded = String(preLedger[it.videoId]?.status || '').startsWith('excluded');
+    if (hasItem || excluded) {
+      alreadyHandledIds.push(it.videoId);
+      if (excluded && !hasItem) out.pendingDropped.push({videoId: it.videoId, reason: preLedger[it.videoId]?.reason || '이미 제외됨'});
+    }
+  }
+  if (alreadyHandledIds.length > 0) {
+    doc = removePending(doc, alreadyHandledIds);
+    try { savePending(projectDir, doc); } catch (err) { out.error = `분석 대기 목록 저장 실패: ${err.message}`; }
+  }
+
+  // 중요한 순으로 줄 세워(48시간 이상 대기한 오래된 1편 우선) 위에서 maxItems편만 처리한다(나머지는 손대지 않음, 시도 횟수도 안 올림).
+  const ordered = prioritizePending(doc.items, {now});
   const target = Number.isFinite(maxItems) && maxItems >= 0 ? ordered.slice(0, maxItems) : ordered;
   const groups = new Map();
   for (const it of target) groups.set(it.sourceTag, [...(groups.get(it.sourceTag) || []), it]);

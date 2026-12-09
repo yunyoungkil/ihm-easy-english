@@ -35,6 +35,7 @@ test('AGENTS.md, .claude/ 및 .agents/ 참조 문서, growth-rules.mjs 4곳 모�
 test('package.json에 briefing 스크립트가 있고 node scripts/briefing.mjs --no-sync가 정상 종료하며 6,000자 미만', () => {
   const pkg = JSON.parse(readFileSync(join(projectDir, 'package.json'), 'utf8'));
   assert.ok(pkg.scripts?.briefing, 'package.json briefing 스크립트 등록 필요');
+  assert.equal(pkg.scripts?.['briefing:force'], 'node scripts/briefing.mjs --force', '윈도우 강제 브리핑 전용 단축 명령 등록 필요(12/09 묶음 D)');
 
   const stdout = execFileSync(process.execPath, [join(projectDir, 'scripts', 'briefing.mjs'), '--no-sync'], {
     cwd: projectDir,

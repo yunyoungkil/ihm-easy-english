@@ -1,8 +1,9 @@
-import {closeSync, existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, renameSync, rmSync, statSync, unlinkSync, writeFileSync} from 'node:fs';
+import {existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, statSync, unlinkSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {basename, dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright-core';
+import {isPidAlive} from './git-lock.mjs';
 import {setupStudioChrome, STUDIO_PORT} from './setup-studio-chrome.mjs';
 import {extractZip} from './studio-auto-ingest.mjs';
 import {toStoredCtr} from './studio-reach.mjs';
@@ -23,6 +24,7 @@ export const studioMetricsPath = join(projectDir, 'data', 'youtube', 'studio-met
 export const reachPath = join(projectDir, 'data', 'youtube', 'video-reach-manual.json');
 const lockPath = join(tmpdir(), 'studio-export.lock');
 const LOCK_STALE_MS = 1800000; // allow-literal: 30분. 이보다 오래된 잠금은 죽은 실행의 것으로 본다
+const EMPTY_LOCK_STALE_MS = 10000; // allow-literal: 빈·깨진 잠금 파일은 10초만 지나도 죽은 것으로 회수(12/09 묶음 C)
 const DOWNLOAD_TIMEOUT_MS = 60000; // allow-literal: 내려받기·저장 대기 한계(60초)
 const LOAD_TIMEOUT_MS = 45000; // allow-literal: 표가 뜰 때까지 기다리는 한계
 const DAY_MS = 86400000; // allow-literal: 하루(ms)
@@ -207,16 +209,37 @@ function readJsonOr(path, fallback) {
   try { return JSON.parse(readFileSync(path, 'utf8')); } catch { return fallback; }
 }
 
-/** 두 실행(매일 루프와 손으로 실행)이 같은 크롬을 동시에 움직이지 않게 잠근다. */
-export function acquireLock() {
+/**
+ * 두 실행(매일 루프와 손으로 실행)이 같은 크롬을 동시에 움직이지 않게 잠근다.
+ * 2026-12-09 묶음 C: 잠금 파일에 PID를 기록해 실제로 끝난(죽은) 작업의 잠금은 30분을 기다리지 않고 즉시 회수한다.
+ */
+export function acquireLock({lockFile = lockPath, isAlive = isPidAlive, nowMs = Date.now()} = {}) {
   try {
-    if (existsSync(lockPath) && Date.now() - statSync(lockPath).mtimeMs > LOCK_STALE_MS) unlinkSync(lockPath);
-    closeSync(openSync(lockPath, 'wx'));
+    if (existsSync(lockFile)) {
+      const ageMs = Math.max(0, nowMs - statSync(lockFile).mtimeMs);
+      let pid = null;
+      try {
+        const raw = readFileSync(lockFile, 'utf8').trim();
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Number.isInteger(Number(parsed?.pid))) pid = Number(parsed.pid);
+        }
+      } catch {
+        pid = null;
+      }
+      const deadPid = pid !== null && !isAlive(pid);
+      const corruptStale = pid === null && ageMs >= EMPTY_LOCK_STALE_MS;
+      if (deadPid || corruptStale || ageMs > LOCK_STALE_MS) {
+        try { unlinkSync(lockFile); } catch { /* 이미 지워짐 */ }
+      }
+    }
+    const payload = JSON.stringify({pid: process.pid, at: new Date(nowMs).toISOString()});
+    writeFileSync(lockFile, payload, {flag: 'wx', encoding: 'utf8'});
   } catch (err) {
     if (err.code === 'EEXIST') throw new Error('스튜디오 수집이 이미 실행 중임(다른 실행이 끝난 뒤 다시)');
     throw err;
   }
-  return () => { try { unlinkSync(lockPath); } catch {} };
+  return () => { try { unlinkSync(lockFile); } catch {} };
 }
 
 export async function downloadStudioCsv(page, url, workDir) {

@@ -121,11 +121,11 @@ function insertAfterFirstLine(text, extra) {
  * 시작 공통 준비(훅·수동 브리핑 공용):
  * git 훅 보장 → PC 설정 점검 → 안전 받기+지도 재그리기 → 대표님 글 올리기 → 다른 PC 활동 → 드라이브 백그라운드 동기화 → (클로드 전용) 제미나이 미검수 커밋 알림
  */
-export async function runSharedStartupPrep({projectDir, skipSync = false, isClaude = false} = {}) {
+export async function runSharedStartupPrep({projectDir, skipSync = false, isClaude = false, fast = false} = {}) {
   ensureGitHooks();
 
   let setupNote = '';
-  if (!skipSync) {
+  if (!skipSync && !fast) {
     try {
       const setup = await runPcSetup({projectDir});
       saveSetupStatus(projectDir, setup);
@@ -139,16 +139,20 @@ export async function runSharedStartupPrep({projectDir, skipSync = false, isClau
   let pullNote = '';
   if (!skipSync) {
     try {
-      const pulled = await safePull({projectDir, redrawMap: 'always'});
+      const pulled = fast
+        ? await safePull({projectDir, redrawMap: 'auto', lockOptions: {waitMs: 3000}})
+        : await safePull({projectDir, redrawMap: 'always'});
       pullResult = pulled;
-      if (pulled.map === undefined) await redrawWorkflowMap(projectDir);
+      if (!fast) {
+        if (pulled.map === undefined) await redrawWorkflowMap(projectDir);
+      }
       if (
         pulled.ok === false ||
         (pulled.skipped === undefined && (pulled.restored.length > 0 || pulled.conflictsNonData.length > 0))
       ) {
         pullNote = `[git 받기] ${describeResult(pulled)}`;
       }
-      if (pulled.ok !== false && (readOwnerWritesPending(projectDir).count > 0 || (await pcOwnFilesDirty(projectDir)))) {
+      if (!fast && pulled.ok !== false && (readOwnerWritesPending(projectDir).count > 0 || (await pcOwnFilesDirty(projectDir)))) {
         const sent = await pushOwnerWrites({projectDir});
         await redrawWorkflowMap(projectDir);
         const left = ownerWritesPendingLine(readOwnerWritesPending(projectDir));

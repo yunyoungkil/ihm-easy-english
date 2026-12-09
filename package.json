@@ -61,6 +61,7 @@
     "render-cards": "node scripts/render-sheet-cards.mjs",
     "briefing:sync": "node scripts/briefing-sync.mjs",
     "briefing": "node scripts/briefing.mjs",
+    "briefing:force": "node scripts/briefing.mjs --force",
     "pull": "node scripts/safe-pull.mjs",
     "growth-check": "node scripts/growth-check.mjs",
     "check-terms": "node scripts/check-banned-terms.mjs",

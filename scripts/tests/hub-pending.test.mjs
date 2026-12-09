@@ -258,3 +258,38 @@ test('trimPendingQueue: 대기열을 PENDING_QUEUE_CAP(12편)으로 압축하며
   assert.equal(kept.items[0].multiplier, 54);
   assert.equal(kept.items[2].multiplier, 1, '3번째 자리는 비교용 최저 배수 유지');
 });
+
+test('prioritizePending(now): 48시간 이상 기다린 가장 오래된 1편을 맨 앞에 세워 기아 현상을 막는다(12/09 5순위)', () => {
+  const oldLow = entry('oldlow00001', {multiplier: 2, addedAt: '2026-12-06T01:00:00Z'});
+  const newHigh1 = entry('newhigh0001', {multiplier: 50, addedAt: '2026-12-09T01:00:00Z'});
+  const newHigh2 = entry('newhigh0002', {multiplier: 40, addedAt: '2026-12-09T02:00:00Z'});
+  const ordered = prioritizePending([newHigh1, newHigh2, oldLow], {now: new Date('2026-12-09T03:00:00Z')});
+  assert.equal(ordered[0].videoId, 'oldlow00001');
+  assert.equal(ordered[1].videoId, 'newhigh0001');
+});
+
+test('processPending: 다른 PC가 이미 분석해 허브 items 파일이 있는 영상은 runHub를 호출하지 않고 대기열에서 뺀다(12/09 묶음 D)', async () => {
+  const dir = tmpProject();
+  try {
+    const itemsDir = path.join(dir, 'data', 'youtube', 'competitor-hub-v2', 'items');
+    mkdirSync(itemsDir, {recursive: true});
+    writeFileSync(path.join(itemsDir, 'alreadyDone1.json'), '{"videoId":"alreadyDone1"}');
+    savePending(dir, addPending({version: 1, items: []}, [
+      entry('alreadyDone1', {multiplier: 30}),
+      entry('stillNeed001', {multiplier: 10}),
+    ], {now: new Date('2026-12-09T01:00:00Z')}));
+    const calledIds = [];
+    const runHub = async ({rawText}) => {
+      calledIds.push(rawText);
+      writeFileSync(path.join(itemsDir, 'stillNeed001.json'), '{"videoId":"stillNeed001"}');
+      return {skipped: []};
+    };
+    const res = await processPending({projectDir: dir, runHub, now: new Date('2026-12-09T02:00:00Z')});
+    assert.equal(calledIds.length, 1);
+    assert.ok(!calledIds[0].includes('alreadyDone1'), '이미 분석된 영상은 허브에 다시 넘기지 않아야 함');
+    assert.ok(calledIds[0].includes('stillNeed001'));
+    assert.equal(res.pendingLeft, 0);
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
+});

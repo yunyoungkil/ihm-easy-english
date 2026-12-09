@@ -16,6 +16,7 @@ import {tmpdir} from 'node:os';
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {promisify} from 'node:util';
+import {withGitLock} from './git-lock.mjs';
 import {SYNC_INCLUDE} from './loop-data-sync.mjs';
 import {WORKFLOW_MAP_OUTPUT_PATHS} from './workflow-map-outputs.mjs';
 
@@ -112,91 +113,102 @@ export async function safePull({
   keep = BACKUP_KEEP,
   redrawMap = 'auto',
   redraw = redrawWorkflowMap,
+  useLock = git === defaultGit,
+  lockOptions = {},
 } = {}) {
-  const run = (...args) => git(args, projectDir);
+  const execPull = async () => {
+    const run = (...args) => git(args, projectDir);
 
-  const upstream = await run('rev-parse', '--abbrev-ref', '--symbolic-full-name', '@{u}');
-  if (upstream.code !== 0) return {skipped: '원격 없음'};
+    const upstream = await run('rev-parse', '--abbrev-ref', '--symbolic-full-name', '@{u}');
+    if (upstream.code !== 0) return {skipped: '원격 없음'};
 
-  const fetched = await run('fetch');
-  if (fetched.code !== 0) return {ok: false, stage: 'fetch', error: errText(fetched.out)};
+    const fetched = await run('fetch');
+    if (fetched.code !== 0) return {ok: false, stage: 'fetch', error: errText(fetched.out)};
 
-  // 몇 개가 새로 들어오는가(0이면 받을 것이 없다).
-  const incoming = await run('rev-list', '--count', 'HEAD..@{u}');
-  const upToDate = incoming.code === 0 && Number(incoming.out.trim()) === 0;
+    // 몇 개가 새로 들어오는가(0이면 받을 것이 없다).
+    const incoming = await run('rev-list', '--count', 'HEAD..@{u}');
+    const upToDate = incoming.code === 0 && Number(incoming.out.trim()) === 0;
 
-  let restored = [];
-  let backupDir = null;
-  let conflictsNonData = [];
+    let restored = [];
+    let backupDir = null;
+    let conflictsNonData = [];
 
-  if (!upToDate) {
-    const base = await run('merge-base', 'HEAD', '@{u}');
-    let remoteChanged = [];
-    if (base.code === 0) {
-      const d = await run('-c', 'core.quotepath=false', 'diff', '--no-renames', '--name-only', '-z', base.out.trim(), '@{u}');
-      if (d.code === 0) remoteChanged = splitZ(d.out);
-    }
-    const remoteSet = new Set(remoteChanged.map(toPosix));
-
-    const unstaged = await run('-c', 'core.quotepath=false', 'diff', '--no-renames', '--name-only', '-z');
-    const staged = await run('-c', 'core.quotepath=false', 'diff', '--no-renames', '--cached', '--name-only', '-z');
-    const localChanged = [...new Set([...splitZ(unstaged.out), ...splitZ(staged.out)].map(toPosix))];
-
-    const both = localChanged.filter((f) => remoteSet.has(f));
-    // 지난 받기(예: 새벽 데이터 올리기의 pull --rebase --autostash)가 자동 파일에 충돌 표시(UU)를 남겼으면
-    // 원격이 다시 안 바꿨어도 같이 맞춘다. 그대로 두면 다음 pull이 "unmerged files"로 멈춘다(2026-12-05).
-    const unmerged = await run('-c', 'core.quotepath=false', 'diff', '--name-only', '--diff-filter=U', '-z');
-    const unmergedAuto = splitZ(unmerged.out).map(toPosix).filter((f) => isAutoResolvable(f));
-    const dataConflicts = [...new Set([...both.filter((f) => isAutoResolvable(f)), ...unmergedAuto])];
-    conflictsNonData = both.filter((f) => !isAutoResolvable(f));
-
-    // 코드·문서가 부딪히면 받지 않고 멈춘다. 받으면 autostash가 작업 파일에 충돌 표시(<<<<<<<)를 남긴다
-    // (2026-11-27 임시 저장소 실측: 종료 코드 0, 파일은 UU). 데이터 파일도 건드리지 않는다(받지 않을 거라 맞출 필요가 없다).
-    if (conflictsNonData.length > 0) {
-      log(`코드·문서 부딪힘 ${conflictsNonData.length}개, 받지 않음: ${conflictsNonData.join(', ')}`);
-      return {
-        ok: false,
-        stage: 'conflict',
-        error: `이 PC에서 고친 코드·문서 ${conflictsNonData.length}개(${conflictsNonData.join(', ')})를 원격도 바꿨다. 먼저 커밋하거나 정리한 뒤 다시 받는다.`,
-        restored,
-        backupDir,
-        conflictsNonData,
-      };
-    }
-
-    if (dataConflicts.length > 0) {
-      backupDir = join(backupRoot, now.toISOString().replace(/[:.]/g, '-'));
-      for (const rel of dataConflicts) {
-        const src = join(projectDir, rel);
-        if (existsSync(src)) {
-          const dest = join(backupDir, rel);
-          mkdirSync(dirname(dest), {recursive: true});
-          copyFileSync(src, dest);
-        }
-        await run('reset', '-q', '--', rel);
-        const inHead = await run('cat-file', '-e', `HEAD:${rel}`);
-        if (inHead.code === 0) {
-          const co = await run('checkout', '--', rel);
-          if (co.code !== 0) return {ok: false, stage: 'pull', error: errText(co.out), restored, backupDir};
-        } else {
-          // 이 PC에서만 새로 만든(HEAD에 없는) 파일이 원격과 부딪히면 백업 후 치운다.
-          rmSync(src, {force: true});
-        }
-        restored.push(rel);
+    if (!upToDate) {
+      const base = await run('merge-base', 'HEAD', '@{u}');
+      let remoteChanged = [];
+      if (base.code === 0) {
+        const d = await run('-c', 'core.quotepath=false', 'diff', '--no-renames', '--name-only', '-z', base.out.trim(), '@{u}');
+        if (d.code === 0) remoteChanged = splitZ(d.out);
       }
-      pruneBackups(backupRoot, keep);
-      log(`부딪힌 자동 파일(데이터·연결 지도) ${restored.length}개를 원격 것으로 맞춤: ${restored.join(', ')}`);
-    }
-    const pulled = await run('pull', '--rebase', '--autostash');
-    if (pulled.code !== 0) {
-      await run('rebase', '--abort'); // 진행 중인 rebase가 없으면 실패해도 무시
-      return {ok: false, stage: 'pull', error: errText(pulled.out), restored, backupDir, conflictsNonData};
-    }
-  }
+      const remoteSet = new Set(remoteChanged.map(toPosix));
 
-  const result = {ok: true, restored, backupDir, conflictsNonData, upToDate};
-  if (redrawMap === 'always' || (redrawMap === 'auto' && !upToDate)) result.map = await redraw(projectDir);
-  return result;
+      const unstaged = await run('-c', 'core.quotepath=false', 'diff', '--no-renames', '--name-only', '-z');
+      const staged = await run('-c', 'core.quotepath=false', 'diff', '--no-renames', '--cached', '--name-only', '-z');
+      // 2026-12-09 묶음 B: 두 PC가 같은 자동 데이터 파일을 각자 새로 만들면 untracked 상태로 남아 pull이 막힌다.
+      const untracked = await run('-c', 'core.quotepath=false', 'ls-files', '--others', '--exclude-standard', '-z');
+      const localChanged = [...new Set([...splitZ(unstaged.out), ...splitZ(staged.out), ...splitZ(untracked.out)].map(toPosix))];
+
+      const both = localChanged.filter((f) => remoteSet.has(f));
+      // 지난 받기(예: 새벽 데이터 올리기의 pull --rebase --autostash)가 자동 파일에 충돌 표시(UU)를 남겼으면
+      // 원격이 다시 안 바꿨어도 같이 맞춘다. 그대로 두면 다음 pull이 "unmerged files"로 멈춘다(2026-12-05).
+      const unmerged = await run('-c', 'core.quotepath=false', 'diff', '--name-only', '--diff-filter=U', '-z');
+      const unmergedAuto = splitZ(unmerged.out).map(toPosix).filter((f) => isAutoResolvable(f));
+      const dataConflicts = [...new Set([...both.filter((f) => isAutoResolvable(f)), ...unmergedAuto])];
+      conflictsNonData = both.filter((f) => !isAutoResolvable(f));
+
+      // 코드·문서가 부딪히면 받지 않고 멈춘다. 받으면 autostash가 작업 파일에 충돌 표시(<<<<<<<)를 남긴다
+      // (2026-11-27 임시 저장소 실측: 종료 코드 0, 파일은 UU). 데이터 파일도 건드리지 않는다(받지 않을 거라 맞출 필요가 없다).
+      if (conflictsNonData.length > 0) {
+        log(`코드·문서 부딪힘 ${conflictsNonData.length}개, 받지 않음: ${conflictsNonData.join(', ')}`);
+        return {
+          ok: false,
+          stage: 'conflict',
+          error: `이 PC에서 고친 코드·문서 ${conflictsNonData.length}개(${conflictsNonData.join(', ')})를 원격도 바꿨다. 먼저 커밋하거나 정리한 뒤 다시 받는다.`,
+          restored,
+          backupDir,
+          conflictsNonData,
+        };
+      }
+
+      if (dataConflicts.length > 0) {
+        backupDir = join(backupRoot, now.toISOString().replace(/[:.]/g, '-'));
+        for (const rel of dataConflicts) {
+          const src = join(projectDir, rel);
+          if (existsSync(src)) {
+            const dest = join(backupDir, rel);
+            mkdirSync(dirname(dest), {recursive: true});
+            copyFileSync(src, dest);
+          }
+          await run('reset', '-q', '--', rel);
+          const inHead = await run('cat-file', '-e', `HEAD:${rel}`);
+          if (inHead.code === 0) {
+            const co = await run('checkout', '--', rel);
+            if (co.code !== 0) return {ok: false, stage: 'pull', error: errText(co.out), restored, backupDir};
+          } else {
+            // 이 PC에서만 새로 만든(HEAD에 없는) 파일이 원격과 부딪히면 백업 후 치운다.
+            rmSync(src, {force: true});
+          }
+          restored.push(rel);
+        }
+        pruneBackups(backupRoot, keep);
+        log(`부딪힌 자동 파일(데이터·연결 지도) ${restored.length}개를 원격 것으로 맞춤: ${restored.join(', ')}`);
+      }
+      const pulled = await run('pull', '--rebase', '--autostash');
+      if (pulled.code !== 0) {
+        await run('rebase', '--abort'); // 진행 중인 rebase가 없으면 실패해도 무시
+        return {ok: false, stage: 'pull', error: errText(pulled.out), restored, backupDir, conflictsNonData};
+      }
+    }
+
+    const result = {ok: true, restored, backupDir, conflictsNonData, upToDate};
+    if (redrawMap === 'always' || (redrawMap === 'auto' && !upToDate)) result.map = await redraw(projectDir);
+    return result;
+  };
+
+  if (!useLock) return execPull();
+  const res = await withGitLock(projectDir, 'safe-pull', execPull, lockOptions);
+  if (res?.lockedOut) return {ok: false, stage: 'lock', error: res.error, restored: [], backupDir: null, conflictsNonData: []};
+  return res;
 }
 
 /** 사람이 읽는 한 줄 요약. */

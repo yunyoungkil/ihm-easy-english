@@ -24,7 +24,7 @@ import {checkRenderedHtml, checkTechPost, runBlogPreWriteFirewall} from './check
 import {produceHero} from './hero-stage.mjs';
 import {deeplink, searchProducts} from './coupang-partners.mjs';
 import {getBlogAccessToken} from './google-auth.mjs';
-import {listTodayLivePosts, publishDraft, publishToBlogger, renderPostHtml, verifyLive} from './publish-post.mjs';
+import {listScheduledPosts, listTodayLivePosts, publishDraft, publishToBlogger, renderPostHtml, verifyLive} from './publish-post.mjs';
 import {applyPostSettings, toPermalinkSlug} from './blogger-post-settings.mjs';
 import {buildWriterPrompt, resolveClaudeExe, runWriter} from './write-tech-post.mjs';
 import {buildReaderRevisionPrompt, reviewBlogDraft} from './reader-review.mjs';
@@ -281,6 +281,7 @@ function buildDeps(deps = {}) {
     applyPostSettings,
     verifyLive,
     listTodayLivePosts,
+    listScheduledPosts,
     gitPull: defaultGitPull,
     syncBlogData: defaultSyncBlogData,
     collectSearchConsole,
@@ -321,6 +322,7 @@ export async function runTechOnce({
   const host = d.hostname();
   let pullFailed = false;
   let liveCheckFailed = false;
+  let scheduledCheckFailed = false;
 
   // 모든 기록에 이 PC 이름과 실행 중 생긴 경고 표시를 붙인다.
   const annotate = (record) => ({
@@ -328,6 +330,7 @@ export async function runTechOnce({
     host,
     ...(pullFailed ? {pullFailed: true} : {}),
     ...(liveCheckFailed ? {liveCheckFailed: true} : {}),
+    ...(scheduledCheckFailed ? {scheduledCheckFailed: true} : {}),
   });
 
   // 결과를 깃에 올린다: 무인(auto) 실행은 other-pc-ran을 뺀 모든 결과, publish-draft는 게시 성공만, preview는 올리지 않는다.
@@ -365,7 +368,7 @@ export async function runTechOnce({
     return syncAfter(rec);
   };
 
-  // 시작할 때 최신 기록을 받는다. 실패해도 진행하고(기록에 pullFailed), 올리기 직전 블로거 확인이 마지막 안전장치다.
+  // 시작할 때 최신 기록을 받는다. 실패하면 중복 발행 사고(12/09 20:00 같은 글 2편 예약)를 막기 위해 즉시 중단한다.
   if (mode === 'auto') {
     let pullRes;
     try {
@@ -373,7 +376,15 @@ export async function runTechOnce({
     } catch (err) {
       pullRes = {ok: false, error: err?.message};
     }
-    if (!pullRes?.ok) pullFailed = true;
+    if (!pullRes?.ok) {
+      pullFailed = true;
+      return recordAndReturn({
+        date,
+        startedAt,
+        outcome: 'pull-failed',
+        reasons: [pullRes?.error || '최신 받기에 실패해 중복 발행을 막으려고 중단했습니다.'],
+      });
+    }
 
     // 다른 PC가 오늘 이미 돌았으면 쉰다. 이 기록은 커밋하지 않는다(host 없는 옛 기록은 무시).
     const todayRuns = (await d.readRuns(blogDir)).filter((r) => r?.date === date && r?.host);
@@ -757,8 +768,15 @@ export async function runTechOnce({
     return recordAndReturn({date, startedAt, outcome: 'preview', topicId, previewPath, ...extra});
   }
 
-  // 올리기 직전 블로거에 오늘 올라간 글이 있는지 직접 확인한다(두 PC가 같은 날 올리는 사고 방지, 무인 실행만).
-  // 확인이 실패하면 게시를 멈추지 않고 기록에 liveCheckFailed만 남긴다.
+  const slot = publishNow
+    ? null
+    : (publishDate
+      ? {date: kstDate(new Date(publishDate)), publishDate}
+      : computeNextPublishSlot({now, posts}));
+  const scheduledAt = slot?.publishDate || null;
+  const postDate = slot?.date || date;
+
+  // 올리기 직전 블로거에 오늘 올라간 공개 글과 이미 예약된 글(같은 날짜·제목·슬러그)이 있는지 직접 확인한다(무인 실행).
   if (mode === 'auto' && !allowSecondToday) {
     let liveToday = [];
     try {
@@ -776,15 +794,33 @@ export async function runTechOnce({
         ...extra,
       });
     }
-  }
 
-  const slot = publishNow
-    ? null
-    : (publishDate
-      ? {date: kstDate(new Date(publishDate)), publishDate}
-      : computeNextPublishSlot({now, posts}));
-  const scheduledAt = slot?.publishDate || null;
-  const postDate = slot?.date || date;
+    let scheduledList = [];
+    try {
+      scheduledList = (await d.listScheduledPosts({token, blogId})) || [];
+    } catch {
+      scheduledCheckFailed = true;
+    }
+    const targetTitleKey = squash(draft?.title);
+    const targetSlug = toPermalinkSlug(topicId);
+    const dupScheduled = scheduledList.find((p) => {
+      const pDate = p?.published && !Number.isNaN(Date.parse(p.published)) ? kstDate(new Date(p.published)) : null;
+      const sameSlot = Boolean(scheduledAt && pDate && pDate === postDate);
+      const sameTitle = Boolean(targetTitleKey && squash(p?.title) === targetTitleKey);
+      const sameSlug = Boolean(targetSlug && String(p?.url || '').includes(`/${targetSlug}`));
+      return sameSlot || sameTitle || sameSlug;
+    });
+    if (dupScheduled) {
+      return recordAndReturn({
+        date,
+        startedAt,
+        outcome: 'already-scheduled',
+        topicId,
+        reasons: [`블로거에 같은 날짜·주제 예약 글이 이미 있습니다: ${dupScheduled.title || dupScheduled.url || dupScheduled.id}`],
+        ...extra,
+      });
+    }
+  }
 
   // 임시 글로 만든 뒤 글 주소(topicId)·검색 설명을 넣고 예약(또는 즉시) 게시한다(2026-11-27 주소·설명 / 2026-11-28 저녁 8시 예약 기본).
   // 넣기가 실패해도 게시는 하고 경고만 남긴다(자동 주소·본문 첫 줄 설명으로 나간다).

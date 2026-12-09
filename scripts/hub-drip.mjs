@@ -124,7 +124,7 @@ export function recordDripBlock({statePath = dripStatePath(), now = new Date()} 
  * 자막 받기가 막히면 이 PC를 BLOCK_REST_HOURS시간 쉬게 한다. 어떤 오류도 던지지 않는다.
  * 돌려주는 값: {ran, skippedReason('쉬는 중'|'대기 없음'|'다른 실행 중'), done, left, blocked, blockedUntil, result(processPending 결과), error}
  */
-export async function runHubDrip({projectDir = process.cwd(), maxItems = DRIP_BATCH, dailyLimit = DAILY_DRIP_LIMIT, now = new Date(), runHub = null, statePath = dripStatePath(), lockPath = dripLockPath()} = {}) {
+export async function runHubDrip({projectDir = process.cwd(), maxItems = DRIP_BATCH, dailyLimit = DAILY_DRIP_LIMIT, now = new Date(), runHub = null, pullBeforeRun = null, statePath = dripStatePath(), lockPath = dripLockPath()} = {}) {
   const base = {ran: false, skippedReason: null, done: 0, left: null, blocked: false, blockedUntil: null, result: null, error: null};
   const state = readDripState(statePath);
   const rest = restUntil(state, now);
@@ -135,6 +135,16 @@ export async function runHubDrip({projectDir = process.cwd(), maxItems = DRIP_BA
   if (dailyLimit > 0 && todayCount >= dailyLimit) return {...base, skippedReason: '오늘 상한 도달', left: countLeft()};
   if (!acquireDripLock(lockPath, {nowMs: now.getTime()})) return {...base, skippedReason: '다른 실행 중', left: countLeft()};
   try {
+    // 2026-12-09 묶음 D: 실제 실행 시 분석 전에 최신 받기를 1회 시도해 다른 PC가 이미 끝낸 분석 결과를 먼저 반영한다.
+    const shouldPull = pullBeforeRun === null ? !runHub : Boolean(pullBeforeRun);
+    if (shouldPull) {
+      try {
+        const pullFn = typeof pullBeforeRun === 'function'
+          ? pullBeforeRun
+          : (await import('./safe-pull.mjs')).safePull;
+        await pullFn({projectDir, redrawMap: false, lockOptions: {waitMs: 3000}});
+      } catch { /* 받기 실패가 로컬 분석을 예외로 깨뜨리지 않게 한다 */ }
+    }
     const left0 = countLeft();
     if (left0 === 0) return {...base, skippedReason: '대기 없음', left: 0};
     let run = runHub;

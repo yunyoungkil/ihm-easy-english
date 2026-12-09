@@ -1658,6 +1658,31 @@
           "at": "2026-12-08T22:12:31+09:00"
         }
       ]
+    },
+    {
+      "id": "test-20261209-1",
+      "kind": "test",
+      "title": "12/09 시스템 버그 5종 수리 끝단 실전 확인(새 제미나이 대화 10초 내 시작 알림·새벽 블로그 받기·두 PC 동시 받기)",
+      "detail": "묶음 A~D 수리 후 다음 새 제미나이 대화에서 10초 내 시작 알림이 정상 부착되고, 새벽 무인 블로그·두 PC 받기에서 중복 예약·충돌이 재발하지 않는지 확인",
+      "stageIds": [
+        "S_REVIEW"
+      ],
+      "createdAt": "2026-12-09T13:13:56+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "checkOn": "2026-12-10",
+      "route": "now",
+      "comments": [
+        {
+          "text": "단위 시험 및 session-briefing-hook --agy 1.49초 실측은 통과. 다음 새 대화·새벽 실행 실전 확인 후 닫는다.",
+          "by": "AI",
+          "at": "2026-12-09T13:13:56+09:00"
+        }
+      ]
     }
   ],
   "todoComments": {
@@ -2611,6 +2636,20 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": ""
+    },
+    {
+      "id": "time-20261209-1",
+      "task": "12/09 1~7순위 시스템·자동화 고장 순서대로 수리",
+      "estimateMin": [
+        25,
+        45
+      ],
+      "startedAt": "2026-12-09T13:09:52+09:00",
+      "endedAt": null,
+      "actualMin": null,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5"
     }
   ],
   "ideaComments": {

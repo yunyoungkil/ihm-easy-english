@@ -2,7 +2,7 @@
   {
     "id": "2026-12-09-plan-system-sync-and-hooks-bugs",
     "date": "2026-12-09",
-    "status": "discussing",
+    "status": "applied",
     "source": "plan",
     "title": "두 PC 동기화 막힘·블로그 중복 예약·시작 알림 시간 초과 등 시스템 버그 5종 구조 수리",
     "summary": "12/09 브리핑에서 드러난 시스템 이상 신호의 실제 뿌리 버그 5종(① 새로 생긴 자동 파일 충돌로 최신 받기 막힘 ② 받기 실패 강행과 예약 글 미조회로 가전 블로그 중복 예약 사고 ③ 대화 시작 알림 60초 초과와 스튜디오 수집 빈 잠금 30분 고착 ④ 동시 실행 깃 잠금 충돌 ⑤ 두 PC 경쟁 영상 중복 분석과 윈도우 강제 브리핑 인수 누락)을 4개 묶음(A~D)으로 구조 수리하는 계획.",
@@ -109,8 +109,161 @@
             "text": "12/09 브리핑 이상 신호를 코드로 추적해 뿌리 버그 5종을 확인했습니다. 핵심은 새로 생긴 자동 파일 충돌로 최신 받기가 막히면서 연쇄 허위 경보와 가전 블로그 중복 예약 사고(12/09 20:00 같은 글 2편 예약)로 번진 것입니다. 1순위 묶음 A(블로그 중복 예약 차단)부터 4개 묶음으로 나눠 수리하는 안을 올렸으니 확인 후 진행 순서를 정해 주세요.",
             "by": "AI",
             "at": "2026-12-09T12:09:27+09:00"
+          },
+          {
+            "text": "묶음 A~D 전체 구현·단위 시험 통과 및 오늘 20시 가전 블로그 중복 예약 1편 삭제(1편 남음 실확인)·시작 훅 1.49초 단축 완료. 끝단 실전 확인은 test-20261209-1(12/10 확인)로 등록.",
+            "by": "AI",
+            "at": "2026-12-09T13:14:57+09:00"
           }
         ]
+      }
+    },
+    "appliedAt": "2026-12-09",
+    "appliedItems": {
+      "bundle-a-blog-dedup": {
+        "state": "active",
+        "note": "가전 블로그 중복 예약 1편(4010567521948983401) 즉시 삭제 실확인, 무인 실행 받기 실패 시 pull-failed 차단, 올리기 직전 listScheduledPosts 중복(날짜·제목·슬러그) 차단 반영",
+        "wiredIn": [
+          {
+            "path": "scripts/blog/tech-run.mjs",
+            "has": "outcome: 'pull-failed'"
+          },
+          {
+            "path": "scripts/blog/tech-run.mjs",
+            "has": "listScheduledPosts"
+          },
+          {
+            "path": "scripts/blog/tech-run.mjs",
+            "has": "outcome: 'already-scheduled'"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/blog-tech-run.test.mjs",
+              "has": "outcome=pull-failed"
+            },
+            {
+              "path": "scripts/tests/blog-tech-run.test.mjs",
+              "has": "outcome=already-scheduled"
+            }
+          ]
+        },
+        "verify": {
+          "kind": "pending",
+          "memo": "test-20261209-1"
+        },
+        "stageBodyNone": "B3 무인 블로그 내부 안전장치 보강으로 단계 안내 본문 문구는 변경하지 않음"
+      },
+      "bundle-b-safe-pull-lock": {
+        "state": "active",
+        "note": "safe-pull에 untracked 자동 데이터 파일 충돌 백업·제거 추가 및 공용 깃 실행 잠금(scripts/git-lock.mjs)을 safe-pull·owner-write-push에 적용",
+        "wiredIn": [
+          {
+            "path": "scripts/git-lock.mjs",
+            "has": "export async function withGitLock"
+          },
+          {
+            "path": "scripts/safe-pull.mjs",
+            "has": "'ls-files', '--others', '--exclude-standard', '-z'"
+          },
+          {
+            "path": "scripts/owner-write-push.mjs",
+            "has": "withGitLock(projectDir"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/safe-pull.test.mjs",
+              "has": "원격과 겹치는 새로 생긴(untracked) 자동 데이터 파일도 백업 후 치우고 받는다"
+            },
+            {
+              "path": "scripts/tests/safe-pull.test.mjs",
+              "has": "공용 깃 잠금: 죽은 PID 잠금은 즉시 회수하고"
+            }
+          ]
+        },
+        "verify": {
+          "kind": "pending",
+          "memo": "test-20261209-1"
+        },
+        "stageBodyNone": "S-검수·Y1 내부 받기·잠금 수리로 단계 안내 본문 문구는 변경하지 않음"
+      },
+      "bundle-c-hook-studio-lock": {
+        "state": "active",
+        "note": "스튜디오 잠금에 PID 기록·죽은 PID 및 빈 잠금 즉시 회수 반영, SessionStart 훅은 fast 모드 + 무거운 동기화 백그라운드 분리로 97초→1.49초 경량화",
+        "wiredIn": [
+          {
+            "path": "scripts/studio-export.mjs",
+            "has": "EMPTY_LOCK_STALE_MS"
+          },
+          {
+            "path": "scripts/session-briefing-core.mjs",
+            "has": "fast = false"
+          },
+          {
+            "path": "scripts/session-briefing-hook.mjs",
+            "has": "startBackgroundBriefingSync"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/studio-export.test.mjs",
+              "has": "acquireLock: 죽은 PID 잠금과 오래된 빈 잠금은 30분을 기다리지 않고 즉시 회수"
+            },
+            {
+              "path": "scripts/tests/ai-parity.test.mjs",
+              "has": "session-briefing-hook.mjs와 briefing.mjs가 공통 7기능 모듈"
+            }
+          ]
+        },
+        "verify": {
+          "kind": "pending",
+          "memo": "test-20261209-1"
+        },
+        "stageBodyNone": "Y1·S-검수 내부 훅 경량화 및 잠금 회수 수리로 단계 안내 본문 문구는 변경하지 않음"
+      },
+      "bundle-d-drip-cli": {
+        "state": "active",
+        "note": "processPending에서 이미 분석된 허브 파일 사전 제거·48시간 기아 방지 추가, runHubDrip 시작 전 선택적 받기 연결, package.json에 briefing:force 단축 명령 추가",
+        "wiredIn": [
+          {
+            "path": "scripts/hub-pending.mjs",
+            "has": "PENDING_STARVE_MS"
+          },
+          {
+            "path": "scripts/hub-drip.mjs",
+            "has": "pullBeforeRun"
+          },
+          {
+            "path": "package.json",
+            "has": "\"briefing:force\": \"node scripts/briefing.mjs --force\""
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/hub-pending.test.mjs",
+              "has": "이미 분석해 허브 items 파일이 있는 영상은 runHub를 호출하지 않고"
+            },
+            {
+              "path": "scripts/tests/briefing-playbook-guard.test.mjs",
+              "has": "briefing:force"
+            }
+          ]
+        },
+        "verify": {
+          "kind": "unit-is-real",
+          "why": "이미 분석된 허브 파일 사전 제거 분기·48시간 기아 우선 정렬·package.json 단축 명령은 단위 시험이 실제 실행 경로와 동일함",
+          "evidence": "hub-pending·hub-drip·briefing-playbook-guard 단위 시험 33/33 통과 및 package.json briefing:force 등록 확인"
+        },
+        "stageBodyNone": "Y1 대기열 중복 제거 및 터미널 단축 명령 추가로 단계 안내 본문 문구는 변경하지 않음"
       }
     }
   },

@@ -33,6 +33,7 @@ import {
   loadDrawer,
   selectKnowledgeCards,
 } from './design-drawer.mjs';
+import {buildIngredientComparison, REMIX_GUIDANCE_RULES} from './episode-ledger.mjs';
 
 const SEARCH_NOISE_RE = /(?:리프팅|메이크업|논란|라이브|사모예드|주가|나스닥|월드컵|건강보험|먹방|브이로그|팬캠|코스프레|아이돌|예고편|티저|언박싱|다이어트|레시피|듀로|모몽가|벽\s*통과|슈뻘맨|아이언하트|skidrow|bts|reaction|kpop|k-pop|game|minecraft|roblox)/i;
 const LEARNING_SEARCH_RE = /(?:영어|영단어|영문법|회화|발음|어순|전치사|시제|관사|동사|문장|미드|독해|청해|리스닝|스피킹|원어민|콩글리시|구동사|뉘앙스|표현|파닉스|스펠링|알파벳|억양|연음|강세|묵음|철자|단어|흘려듣기|입근육|버터발음|섀도잉|쉐도잉)/i;
@@ -469,6 +470,7 @@ export function renderNextEpisodeInput(input) {
       .forEach((o) => out.push(`| ${o.label} | ${day(o.publishedAt)} | ${show(o.views7d, '회')} | ${VERDICT[o.verdict] || o.verdict} | ${cell(o.reason || '')} |`));
   }
   out.push(...renderDualVerdictComparison(input.episodeLedger));
+  out.push(...renderLedgerStageAndIngredientSummary(input.episodeLedger));
   out.push('', '## 2. 우리 영상 비교 — 잘된 편과 안된 편', '', '같은 형식끼리만 비교한다. 노출 클릭률은 스튜디오 내보내기의 가장 최근 기간, 평균 시청 비율은 분석 기간 값이다. 쇼츠는 반복 재생 때문에 평균 시청 비율이 100%를 넘을 수 있다.', '');
   for (const key of ['LONGFORM', 'SHORTS']) if (comparisons[key]) out.push(...renderComparison(comparisons[key]));
 
@@ -1640,6 +1642,7 @@ export function renderSlimNextEpisodeInput(input) {
       .forEach((o) => out.push(`| ${o.label} | ${day(o.publishedAt)} | ${show(o.views7d, '회')} | ${VERDICT[o.verdict] || o.verdict} | ${cell(o.reason || '')} |`));
   }
   out.push(...renderDualVerdictComparison(input.episodeLedger));
+  out.push(...renderLedgerStageAndIngredientSummary(input.episodeLedger));
   out.push('');
   out.push(...renderBaselines(input.baselines, input.variableGroups || []).slice(1));
   if (trafficSources?.items?.length) {
@@ -1719,6 +1722,34 @@ export function renderDualVerdictComparison(episodeLedger, {limit = 12} = {}) {
     const cmp = r?.verdicts?.disagree ? '⚠️ 엇갈림' : (!hasPlan || !hasAxis ? '한쪽만' : (bothReal ? '일치' : '보류·기록만'));
     out.push(`| ${ep} | ${fmt} | ${day(pubDate(r))} | ${show(r.results?.views7d, '회')} | ${planText} | ${axisText} | ${cmp} |`);
   }
+  return out;
+}
+
+/**
+ * 5·7묶음 성적 장부 4축 진단·재료 비교·AI 변형 4원칙 요약(2026-12-09).
+ * 재료 기록이 없는 옛 기획(구 기획)은 자동 제외하고, 새 워크플로우 비교 가능 표본만 묶어 보여 준다.
+ */
+export function renderLedgerStageAndIngredientSummary(episodeLedger) {
+  const rows = Array.isArray(episodeLedger?.rows) ? episodeLedger.rows : [];
+  if (!rows.length) return [];
+  const cmp = episodeLedger?.ingredientComparison || buildIngredientComparison(rows);
+  const out = [
+    '',
+    '### 성적 장부 4축 진단 · 재료 비교 (새 워크플로우 기준)',
+    '',
+    `7일 결과 보유 **${cmp.totalReady}편** 중 새 워크플로우(재료 기록 포함·비교 가능) **${cmp.newWorkflowComparable}편** (구 기획 참고용 제외 ${cmp.legacyExcluded}편 · 소표본 제외 ${cmp.lowSampleExcluded}편).`,
+  ];
+  if (cmp.entries?.length) {
+    out.push('', '| 형식 | 재료 | 표본 | 전반 양호 | 일부 막힘 | 재검토 | 신뢰도 | 활용 안내 |', '|---|---|---:|---:|---:|---:|---|---|');
+    for (const e of cmp.entries.slice(0, 8)) {
+      const fmtKo = e.format === 'SHORTS' ? '쇼츠' : '롱폼';
+      out.push(`| ${fmtKo} | ${cell(e.label)} | ${e.total} | ${e.good} | ${e.partial} | ${e.review} | ${e.confidence} | ${cell(e.action)} |`);
+    }
+  } else {
+    out.push('새 워크플로우 비교 가능 표본이 아직 쌓이는 중입니다. 구 기획 숫자를 섞지 않고 이번 편부터 재료 기록과 7일 결과를 쌓아 비교합니다.');
+  }
+  out.push('', '**이번 편 활용 4원칙 (복사 금지 · 원리 변형)**');
+  for (const rule of REMIX_GUIDANCE_RULES) out.push(`- ${rule}`);
   return out;
 }
 

@@ -324,3 +324,43 @@ test('4묶음 초안: diagnoseLedgerStages는 기존 verdicts를 건드리지 �
   assert.ok(md.includes('4묶음 단계별 진단 초안 표'));
   assert.ok(md.includes('EP2'));
 });
+
+test('4~7묶음 통합: 쇼츠 4축 분리(CTR 0% 오진단 해소)·구 기획 분리·재료 비교·통한 요소 자동 추출·4원칙(2026-12-09)', async () => {
+  const {diagnoseLedgerStages, buildIngredientComparison, extractSuccessPatternsFromLedger, REMIX_GUIDANCE_RULES} = await import('../episode-ledger.mjs');
+  const makeShort = (id, ep, res, hasIng = true) => ({
+    videoId: id,
+    episode: ep,
+    folder: `ep-${id}`,
+    format: 'SHORTS',
+    title: `제목 ${ep}?`,
+    published: {date: '2026-12-01'},
+    ingredients: hasIng
+      ? {topic: '발음', sheetRows: [{key: 'hook'}], testVariables: [{name: '0.3초 훅'}], sourcesFromBrief: NO_RECORD, hook: {text: '첫 훅'}, titleShape: {question: true, number: false, quote: false}, designDrawerRefs: ['dd-1']}
+      : {topic: NO_RECORD, sheetRows: NO_RECORD, testVariables: NO_RECORD, sourcesFromBrief: NO_RECORD, hook: NO_RECORD, titleShape: {question: false, number: false, quote: false}, designDrawerRefs: NO_RECORD},
+    results: {ready: true, ...res},
+    verdicts: {},
+  });
+  // 쇼츠 피드는 홈 노출·CTR이 0%여도 조회·계속 시청함·시청비율·구독 4축으로 정상 판정되어야 한다.
+  const rows = [
+    makeShort('s1', 'EP30', {views7d: 1200, impressions7d: 10, ctr7d: 0, stayedPct: 50, avgViewPct: 60, subs7d: 3}, true),
+    makeShort('s2', 'EP31', {views7d: 1500, impressions7d: 5, ctr7d: 0, stayedPct: 65, avgViewPct: 75, subs7d: 5}, true),
+    makeShort('s3', 'EP32', {views7d: 1300, impressions7d: 8, ctr7d: 0, stayedPct: 30, avgViewPct: 65, subs7d: 1}, true),
+    makeShort('s4', 'EP20', {views7d: 1400, impressions7d: 5, ctr7d: 0, stayedPct: 60, avgViewPct: 70, subs7d: 4}, false), // 구 기획
+  ];
+  const diag = diagnoseLedgerStages(rows);
+  const byId = Object.fromEntries(diag.rows.map((r) => [r.videoId, r]));
+  assert.equal(byId.s2.unifiedVerdict, '전반 양호', 'CTR 0% 쇼츠도 조회·훅·시청비율·구독이 좋으면 전반 양호');
+  assert.equal(byId.s3.bottleneck, '내용은 붙잡음 → 초반 2초 훅(안 넘김) 개선 우선');
+  assert.equal(byId.s4.legacyPlan, true, '재료 기록이 없는 옛 편은 구 기획으로 분리');
+
+  for (const r of rows) r.diagnosis = byId[r.videoId];
+  const comp = buildIngredientComparison(rows);
+  assert.equal(comp.newWorkflowComparable, 3);
+  assert.equal(comp.legacyExcluded, 1);
+  assert.ok(comp.entries.some((e) => e.key === 'title:question' && e.good >= 1));
+
+  const extracted = extractSuccessPatternsFromLedger(rows, {schemaVersion: 1, entries: []}, new Date('2026-12-09T06:00:00Z'));
+  assert.ok(extracted.added.includes('s2'));
+  assert.ok(!extracted.added.includes('s4'), '구 기획(알맹이 없음)은 통한 요소 자동 추출에서 제외');
+  assert.equal(REMIX_GUIDANCE_RULES.length, 4);
+});

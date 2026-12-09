@@ -548,9 +548,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-09T15:08:42+09:00",
+      "evidence": "2026-12-09 성적 장부 ④~⑦ 즉시 적용: 롱폼(노출·클릭률·시청비율·구독)·쇼츠(조회·계속시청함·시청비율·구독) 4축 분리 진단, 구 기획 분리, 재료 비교 및 AI 변형 4원칙 next-episode-input 반영, 통한 요소 자동 추출(extractSuccessPatternsFromLedger). episode-ledger/next-episode-input/success-patterns 51 tests pass, 실제 96편 실행에서 EP27·28·30 쇼츠 오진단 해소 확인.",
       "route": "discussion",
       "comments": [
         {
@@ -2652,6 +2652,20 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": ""
+    },
+    {
+      "id": "time-20261209-2",
+      "task": "성적 장부 ④~⑦ 구현 및 bug-20261205-7 마감",
+      "estimateMin": [
+        25,
+        40
+      ],
+      "startedAt": "2026-12-09T15:02:18+09:00",
+      "endedAt": null,
+      "actualMin": null,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5"
     }
   ],
   "ideaComments": {

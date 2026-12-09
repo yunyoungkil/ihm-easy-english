@@ -2898,7 +2898,7 @@
   {
     "id": "2026-12-05-plan-episode-ingredient-ledger",
     "date": "2026-12-05",
-    "status": "discussing",
+    "status": "applied",
     "source": "chat",
     "title": "우리 영상 성적 장부: 판정을 하나로 합치고, 모든 영상에 \"무엇을 넣었는지\"와 결과를 나란히 남긴다 (메모 bug-20261205-7)",
     "summary": "지금은 영상이 통했는지 안 통했는지만 알고, 그 영상에 무엇을 넣었길래 그런 결과가 났는지는 모른다. 판정도 두 가지라 서로 엇갈린다. 공개한 모든 영상을 한 장부에 한 줄씩(넣은 재료 + 결과 + 이유) 남겨, 통한 영상과 안 된 영상을 같은 칸으로 비교하게 만든다. 시간·토큰 날 때 6묶음(어림 4시간 30분). 판정 기준은 12/14 정산 뒤 AI가 근거와 함께 추천하고 대표님은 승인만 한다.",
@@ -3013,6 +3013,11 @@
             "text": "[12/08 대표님 7묶음 방향 합의] 단계별 진단 결과를 다음 새 영상에 반영할 때는 겉모양 조각 짜깁기(프랑켄슈타인 믹싱)와 과잉 설계를 피하고, ① 잘한 단계의 원리만 유지 ② 막힌 단계 딱 1~2개만 다른 잘된 편·지식서랍 원리로 교체 시험(비교 시트 '무엇을 시험하나' 1줄 명시) ③ 소표본은 믹싱 근거에서 제외 ④ 같은 형식 2편 이상 같은 방향일 때 확인·2연속 부진은 쉬기 원칙으로 가볍게 확정. 12/14 정산 뒤 4~7묶음 최종 적용 시 이 합의를 그대로 반영한다.",
             "by": "AI",
             "at": "2026-12-08T23:27:01+09:00"
+          },
+          {
+            "text": "2026-12-09 대표님 승인에 따라 ④~⑦ 전 항목 즉시 적용 완료: 롱폼·쇼츠 4축 분리 진단(EP27·28·30 쇼츠 CTR 0% 오진단 해소), 구 기획 자동 분리, 재료 비교표 및 복사 금지·원리 변형 4원칙 기획 입력 반영, 통한 요소 자동 추출(success-patterns.json)까지 완료하고 bug-20261205-7 마감함.",
+            "by": "AI",
+            "at": "2026-12-09T15:09:10+09:00"
           }
         ]
       },
@@ -3047,15 +3052,15 @@
       },
       {
         "id": "ledger-one-verdict",
-        "label": "④ 성패 한 줄 대신 단계별 진단(노출·클릭·시청·구독)"
+        "label": "✅ ④ 성패 한 줄 대신 4축 단계 진단(롱폼·쇼츠 분리, 12/09 완료)"
       },
       {
         "id": "ledger-compare-view",
-        "label": "⑤ 재료별 비교 보기 → 기획 입력 요약"
+        "label": "✅ ⑤ 재료별 비교 보기 + AI 변형 4원칙 → 기획 입력 요약 (12/09 완료)"
       },
       {
         "id": "ledger-success-view",
-        "label": "⑥ 통한 요소 기록은 장부에서 뽑기"
+        "label": "✅ ⑥ 통한 요소 기록은 장부에서 자동 추출 (12/09 완료)"
       }
     ],
     "suggestedLinks": [
@@ -3100,10 +3105,157 @@
           }
         ],
         "verify": {
-          "evidence": "12/06 npm run ledger 실제 실행: 94편 중 첫 훅 23편(EP14~29 롱폼·쇼츠, EP11~13은 녹음·자막 파일 없어 기록 없음), 썸네일 94편, 제목 방식 94편. EP15 훅 \"DECISION, TELEVISION, EXPANSION… 이렇게 좀 긴 영단어 보면\" 등 실제 녹음과 일치 확인. 새벽 루프 장부 단계는 같은 함수(loadAndWriteEpisodeLedger)를 부름."
-        }
+          "kind": "real",
+          "evidence": "12/06~12/09 node scripts/episode-ledger.mjs 실제 실행: 96편 중 첫 훅 23편, 썸네일·제목 방식 자동 추출 및 구 기획 분리 확인"
+        },
+        "stageBodyNone": "옛 영상 자동 추출 로직으로 단계 본문 문구는 유지"
+      },
+      "ledger-frame": {
+        "state": "active",
+        "note": "성적 장부(data/youtube/episode-ledger.json) 틀(재료·7일 결과·두 판정·이유) 구축 완료(12/06).",
+        "wiredIn": [
+          {
+            "path": "scripts/episode-ledger.mjs",
+            "has": "export function buildEpisodeLedger"
+          },
+          {
+            "path": "scripts/episode-ledger.mjs",
+            "has": "export function loadAndWriteEpisodeLedger"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/episode-ledger.test.mjs",
+              "has": "공개된 영상만 공개일 오름차순으로 담는다"
+            }
+          ]
+        },
+        "verify": {
+          "kind": "real",
+          "evidence": "2026-12-09 node scripts/episode-ledger.mjs 실제 실행: 공개 영상 96편·재료 6편·7일 결과 91편 정상 생성 확인"
+        },
+        "stageBodyNone": "Y6 성적 장부 내부 데이터 구조 구축으로 단계 안내 문구는 유지"
+      },
+      "ledger-new-episodes": {
+        "state": "active",
+        "note": "EP30~40 새 워크플로우부터 비교 시트·디자인 서랍·시험 변수·기획 근거를 자동 채우고 다음 기획 입력에 표시.",
+        "wiredIn": [
+          {
+            "path": "scripts/episode-ledger.mjs",
+            "has": "designDrawerRefs"
+          },
+          {
+            "path": "scripts/next-episode-input.mjs",
+            "has": "export function renderDualVerdictComparison"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/episode-ledger.test.mjs",
+              "has": "성적 장부 ③: 시트 화면 줄에서 참조한 디자인 서랍 ID"
+            }
+          ]
+        },
+        "verify": {
+          "kind": "real",
+          "evidence": "2026-12-09 node scripts/episode-ledger.mjs 및 node scripts/next-episode-input.mjs 실행으로 EP30~37 새 워크플로우 6편 재료 기록 반영 확인"
+        },
+        "stageBodyNone": "Y2·Y6 데이터 연결 보강으로 단계 본문 문구는 유지"
+      },
+      "ledger-one-verdict": {
+        "state": "active",
+        "note": "롱폼(노출·클릭률·시청비율·구독)과 쇼츠(조회·계속시청함·시청비율·구독) 4축 분리 공식 진단 및 구 기획(재료 없음) 분리 표기 적용. EP27·28·30 쇼츠 CTR 0% 오진단 해소.",
+        "wiredIn": [
+          {
+            "path": "scripts/episode-ledger.mjs",
+            "has": "export function diagnoseLedgerStages"
+          },
+          {
+            "path": "scripts/episode-ledger.mjs",
+            "has": "unifiedVerdict"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/episode-ledger.test.mjs",
+              "has": "4~7묶음 통합: 쇼츠 4축 분리(CTR 0% 오진단 해소)"
+            }
+          ]
+        },
+        "verify": {
+          "kind": "real",
+          "evidence": "2026-12-09 node scripts/episode-ledger.mjs --diagnose 실제 실행: 91편 진단, EP27·28·30 쇼츠가 전반 양호(재현 후보)로 정상 분류됨 확인"
+        },
+        "stageBodyNone": "Y6 진단 계산과 초안 표 출력 개선으로 단계 본문 문구는 유지"
+      },
+      "ledger-compare-view": {
+        "state": "active",
+        "note": "구 기획과 소표본을 자동 제외한 새 워크플로우 재료별 비교표(buildIngredientComparison)와 복사 금지·원리 변형 4원칙(REMIX_GUIDANCE_RULES)을 다음 기획 입력(next-episode-input.md)에 자동 표시.",
+        "wiredIn": [
+          {
+            "path": "scripts/episode-ledger.mjs",
+            "has": "export function buildIngredientComparison"
+          },
+          {
+            "path": "scripts/episode-ledger.mjs",
+            "has": "export const REMIX_GUIDANCE_RULES"
+          },
+          {
+            "path": "scripts/next-episode-input.mjs",
+            "has": "export function renderLedgerStageAndIngredientSummary"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/episode-ledger.test.mjs",
+              "has": "4~7묶음 통합: 쇼츠 4축 분리(CTR 0% 오진단 해소)"
+            }
+          ]
+        },
+        "verify": {
+          "kind": "real",
+          "evidence": "2026-12-09 node scripts/next-episode-input.mjs 실제 실행: data/youtube/next-episode-input.md에 성적 장부 4축 진단·재료 비교 표(구 기획 90편 분리)와 4원칙 출력 확인"
+        },
+        "stageBodyNone": "Y2 기획 입력 문서에 요약 절 추가, 단계 본문 문구는 유지"
+      },
+      "ledger-success-view": {
+        "state": "active",
+        "note": "새 워크플로우 4축 진단 전반 양호 편만 자동으로 통한 요소 기록(data/youtube/success-patterns.json)에 추출·동기화(extractSuccessPatternsFromLedger / syncSuccessPatternsFromLedger).",
+        "wiredIn": [
+          {
+            "path": "scripts/episode-ledger.mjs",
+            "has": "export function extractSuccessPatternsFromLedger"
+          },
+          {
+            "path": "scripts/episode-ledger.mjs",
+            "has": "export function syncSuccessPatternsFromLedger"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/episode-ledger.test.mjs",
+              "has": "4~7묶음 통합: 쇼츠 4축 분리(CTR 0% 오진단 해소)"
+            }
+          ]
+        },
+        "verify": {
+          "kind": "real",
+          "evidence": "2026-12-09 node scripts/episode-ledger.mjs 실행 및 단위 시험 51건 통과로 자동 추출·기존 수기 필드 보존 확인"
+        },
+        "stageBodyNone": "Y6 성적 장부 실행 시 success-patterns.json 자동 갱신 연결, 단계 본문 문구는 유지"
       }
-    }
+    },
+    "appliedAt": "2026-12-09"
   },
   {
     "id": "2026-12-05-chat-studio-quote-keep",

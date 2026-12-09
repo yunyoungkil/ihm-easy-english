@@ -64,13 +64,20 @@ test('경쟁 허브 채널 방어: 기록마다 실제 공개 영상이 있고, 
     }
   }
 });
-test('통한 요소 기록: 항목마다 실제 공개 영상과 "통함" 판정이 있다', {skip: !has('success-patterns.json') && 'success-patterns.json 없음'}, () => {
+test('통한 요소 기록: 항목마다 실제 공개 영상과 "통함" 또는 성적 장부 4축 "전반 양호" 판정이 있다', {skip: !has('success-patterns.json') && 'success-patterns.json 없음'}, () => {
   const entries = readJson(join(dataDir, 'success-patterns.json')).entries || [];
   const ids = new Set(catalogVideos().map((v) => v.videoId));
   const worked = new Set(loadEpisodeOutcomes(projectDir).filter((o) => o.verdict === 'worked').map((o) => o.videoId));
+  const ledgerRows = has('episode-ledger.json') ? (readJson(join(dataDir, 'episode-ledger.json')).rows || []) : [];
+  const ledgerGood = new Set(
+    ledgerRows
+      .filter((r) => r?.videoId && r?.results?.ready && r?.diagnosis?.unifiedVerdict === '전반 양호' && !r.diagnosis.legacyPlan && !r.diagnosis.lowSample)
+      .map((r) => r.videoId),
+  );
   for (const e of entries) {
     assert.ok(ids.has(e.videoId), `${e.id}: 카탈로그에 없는 영상`);
-    assert.ok(worked.has(e.videoId), `${e.id}: 지금 판정이 "통함"이 아닌데 통한 요소 기록에 있음`);
+    const valid = e.source === 'ledger-auto' ? ledgerGood.has(e.videoId) : worked.has(e.videoId);
+    assert.ok(valid, `${e.id}: 실제 판정(통함 또는 새 워크플로우 4축 전반 양호)이 아닌데 통한 요소 기록에 있음`);
     assert.ok(['가설', '확정'].includes(e.status), `${e.id}: 상태가 가설/확정이 아님(${e.status})`);
   }
 });

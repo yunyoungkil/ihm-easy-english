@@ -1,6 +1,72 @@
 {
-  "generatedAt": "2026-12-08T16:07:09.091Z",
-  "note": "공개한 영상 한 편 = 한 줄. 넣은 재료(비교 시트·기획 근거), 공개 후 7일 결과, 판정 두 가지(기획 성적표와 2축 자동 판정)와 이유를 같은 칸으로 나란히 둔다. 찾을 수 없는 칸은 \"기록 없음\"이고 짐작으로 채우지 않는다. 두 판정은 합치지 않고 엇갈리면 표시만 한다. 매일 새벽 루프가 만든다(손으로 고치지 않는다).",
+  "generatedAt": "2026-12-09T06:08:08.617Z",
+  "note": "공개한 영상 한 편 = 한 줄. 넣은 재료(비교 시트·기획 근거·디자인 서랍), 공개 후 7일 결과, 공식 4축 단계별 진단(롱폼: 노출·클릭률·시청비율·구독 / 쇼츠: 조회·초반 훅·시청비율·구독)과 구 기획 분리 꼬리표를 기록한다. 찾을 수 없는 칸은 \"기록 없음\"이고 짐작으로 채우지 않는다. 매일 새벽 루프가 만든다(손으로 고치지 않는다).",
+  "stageBaselines": {
+    "LONGFORM": {
+      "sampleN": 10,
+      "minSample": 10,
+      "views7d": 21,
+      "impressions7d": 259.5,
+      "ctr7d": 2.1,
+      "stayedPct": null,
+      "retention": 18.3,
+      "retentionLabel": "평균 시청비율(%)"
+    },
+    "SHORTS": {
+      "sampleN": 53,
+      "minSample": 100,
+      "views7d": 1155,
+      "impressions7d": 55,
+      "ctr7d": 2.4,
+      "stayedPct": 36.7,
+      "retention": 56.8,
+      "retentionLabel": "평균 시청비율(%)"
+    }
+  },
+  "ingredientComparison": {
+    "totalReady": 91,
+    "newWorkflowComparable": 1,
+    "legacyExcluded": 90,
+    "lowSampleExcluded": 0,
+    "entries": [
+      {
+        "format": "SHORTS",
+        "key": "title:number",
+        "label": "숫자 포함 제목",
+        "good": 1,
+        "partial": 0,
+        "neutral": 0,
+        "review": 0,
+        "total": 1,
+        "confidence": "가설",
+        "action": "표본 누적 중"
+      },
+      {
+        "format": "SHORTS",
+        "key": "hook:present",
+        "label": "초반 8초 첫 훅 기록",
+        "good": 1,
+        "partial": 0,
+        "neutral": 0,
+        "review": 0,
+        "total": 1,
+        "confidence": "가설",
+        "action": "표본 누적 중"
+      },
+      {
+        "format": "SHORTS",
+        "key": "vars:tested",
+        "label": "명시적 시험 변수 적용",
+        "good": 1,
+        "partial": 0,
+        "neutral": 0,
+        "review": 0,
+        "total": 1,
+        "confidence": "가설",
+        "action": "표본 누적 중"
+      }
+    ]
+  },
   "rows": [
     {
       "videoId": "LgEmfyQ41NI",
@@ -44,9 +110,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "일부 막힘"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "일부 막힘",
+        "bottleneck": "반응은 좋으나 확산 부족 → 주제·검색/확산 점검",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "아래",
+          "hook": "기록 없음",
+          "retention": "보통",
+          "subs": "반응 있음"
+        }
+      }
     },
     {
       "videoId": "qf38zv-SVNo",
@@ -90,9 +171,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "전반 양호"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "전반 양호",
+        "bottleneck": "전반 양호(재현 후보)",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "보통",
+          "hook": "기록 없음",
+          "retention": "보통",
+          "subs": "반응 있음"
+        }
+      }
     },
     {
       "videoId": "xVXqGbOHpbM",
@@ -136,9 +232,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "재검토"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "재검토",
+        "bottleneck": "소재·훅·전개 전반 재검토",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "아래",
+          "hook": "기록 없음",
+          "retention": "아래",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "pghOYvcjpIg",
@@ -182,9 +293,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "전반 양호"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "전반 양호",
+        "bottleneck": "전반 양호(재현 후보)",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "보통",
+          "hook": "기록 없음",
+          "retention": "보통",
+          "subs": "반응 있음"
+        }
+      }
     },
     {
       "videoId": "c7Mp5L8HSXE",
@@ -228,9 +354,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "표본 작음"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "표본 작음",
+        "bottleneck": "표본 작음 — 방향만 참고(단정 금지)",
+        "lowSample": true,
+        "legacyPlan": true,
+        "confidence": "방향만(소표본)",
+        "stages": {
+          "reach": "아래",
+          "hook": "기록 없음",
+          "retention": "위",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "4EGKRM-m77w",
@@ -274,9 +415,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "표본 작음"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "표본 작음",
+        "bottleneck": "표본 작음 — 방향만 참고(단정 금지)",
+        "lowSample": true,
+        "legacyPlan": true,
+        "confidence": "방향만(소표본)",
+        "stages": {
+          "reach": "아래",
+          "hook": "기록 없음",
+          "retention": "위",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "l8w3SlUnm3Y",
@@ -320,9 +476,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "표본 작음"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "표본 작음",
+        "bottleneck": "표본 작음 — 방향만 참고(단정 금지)",
+        "lowSample": true,
+        "legacyPlan": true,
+        "confidence": "방향만(소표본)",
+        "stages": {
+          "reach": "아래",
+          "hook": "기록 없음",
+          "retention": "위",
+          "subs": "반응 있음"
+        }
+      }
     },
     {
       "videoId": "GlOrcx3y1rE",
@@ -366,9 +537,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "전반 양호"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "전반 양호",
+        "bottleneck": "전반 양호(재현 후보)",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "보통",
+          "hook": "기록 없음",
+          "retention": "위",
+          "subs": "반응 있음"
+        }
+      }
     },
     {
       "videoId": "7GJ6Iiy_THk",
@@ -412,9 +598,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "전반 양호"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "전반 양호",
+        "bottleneck": "전반 양호(재현 후보)",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "보통",
+          "hook": "기록 없음",
+          "retention": "위",
+          "subs": "반응 있음"
+        }
+      }
     },
     {
       "videoId": "51fLblzetS0",
@@ -458,9 +659,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "일부 막힘"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "일부 막힘",
+        "bottleneck": "반응은 좋으나 확산 부족 → 주제·검색/확산 점검",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "아래",
+          "hook": "기록 없음",
+          "retention": "위",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "dwe9WPIHi5k",
@@ -504,9 +720,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "전반 양호"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "전반 양호",
+        "bottleneck": "전반 양호(재현 후보)",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "보통",
+          "hook": "기록 없음",
+          "retention": "위",
+          "subs": "반응 있음"
+        }
+      }
     },
     {
       "videoId": "_TEGdCgLmYE",
@@ -550,9 +781,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "표본 작음"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "표본 작음",
+        "bottleneck": "표본 작음 — 방향만 참고(단정 금지)",
+        "lowSample": true,
+        "legacyPlan": true,
+        "confidence": "방향만(소표본)",
+        "stages": {
+          "reach": "아래",
+          "hook": "기록 없음",
+          "retention": "위",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "r7QQlVQtA1Y",
@@ -596,9 +842,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "전반 양호"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "전반 양호",
+        "bottleneck": "전반 양호(재현 후보)",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "보통",
+          "hook": "기록 없음",
+          "retention": "위",
+          "subs": "반응 있음"
+        }
+      }
     },
     {
       "videoId": "KpVpLURLtzo",
@@ -642,9 +903,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "전반 양호"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "전반 양호",
+        "bottleneck": "전반 양호(재현 후보)",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "보통",
+          "hook": "기록 없음",
+          "retention": "위",
+          "subs": "반응 있음"
+        }
+      }
     },
     {
       "videoId": "XrjSTAggQc8",
@@ -688,9 +964,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "전반 양호"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "전반 양호",
+        "bottleneck": "전반 양호(재현 후보)",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "보통",
+          "hook": "기록 없음",
+          "retention": "위",
+          "subs": "반응 있음"
+        }
+      }
     },
     {
       "videoId": "oZUhK2YKW8w",
@@ -734,9 +1025,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "전반 양호"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "전반 양호",
+        "bottleneck": "전반 양호(재현 후보)",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "위",
+          "hook": "기록 없음",
+          "retention": "보통",
+          "subs": "반응 있음"
+        }
+      }
     },
     {
       "videoId": "yu9jZesTwYs",
@@ -780,9 +1086,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "전반 양호"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "전반 양호",
+        "bottleneck": "전반 양호(재현 후보)",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "위",
+          "hook": "기록 없음",
+          "retention": "보통",
+          "subs": "반응 있음"
+        }
+      }
     },
     {
       "videoId": "1BslXwjEbOI",
@@ -826,9 +1147,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "일부 막힘"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "일부 막힘",
+        "bottleneck": "반응은 좋으나 확산 부족 → 주제·검색/확산 점검",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "아래",
+          "hook": "기록 없음",
+          "retention": "보통",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "kfVJAJTmLpU",
@@ -872,9 +1208,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "전반 양호"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "전반 양호",
+        "bottleneck": "전반 양호(재현 후보)",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "위",
+          "hook": "기록 없음",
+          "retention": "위",
+          "subs": "반응 있음"
+        }
+      }
     },
     {
       "videoId": "qb-vO3Qubec",
@@ -918,9 +1269,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "전반 양호"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "전반 양호",
+        "bottleneck": "전반 양호(재현 후보)",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "위",
+          "hook": "기록 없음",
+          "retention": "보통",
+          "subs": "반응 있음"
+        }
+      }
     },
     {
       "videoId": "d7lre1PlsEo",
@@ -964,9 +1330,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "재검토"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "재검토",
+        "bottleneck": "소재·훅·전개 전반 재검토",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "아래",
+          "hook": "기록 없음",
+          "retention": "아래",
+          "subs": "반응 있음"
+        }
+      }
     },
     {
       "videoId": "w0xvwLiOX1U",
@@ -1010,9 +1391,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "재검토"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "재검토",
+        "bottleneck": "소재·훅·전개 전반 재검토",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "아래",
+          "hook": "기록 없음",
+          "retention": "아래",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "a1d1lxLd68k",
@@ -1056,9 +1452,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "일부 막힘"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "일부 막힘",
+        "bottleneck": "반응은 좋으나 확산 부족 → 주제·검색/확산 점검",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "아래",
+          "hook": "기록 없음",
+          "retention": "위",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "Zh8_xYi_Gu0",
@@ -1102,9 +1513,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "전반 양호"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "전반 양호",
+        "bottleneck": "전반 양호(재현 후보)",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "위",
+          "hook": "기록 없음",
+          "retention": "보통",
+          "subs": "반응 있음"
+        }
+      }
     },
     {
       "videoId": "l_9PYWiORjE",
@@ -1148,9 +1574,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "재검토"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "재검토",
+        "bottleneck": "소재·훅·전개 전반 재검토",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "아래",
+          "hook": "기록 없음",
+          "retention": "아래",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "6ojF8F0dJ2E",
@@ -1194,9 +1635,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "재검토"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "재검토",
+        "bottleneck": "소재·훅·전개 전반 재검토",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "아래",
+          "hook": "기록 없음",
+          "retention": "아래",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "hsqsL6vneCk",
@@ -1240,9 +1696,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "전반 양호"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "전반 양호",
+        "bottleneck": "전반 양호(재현 후보)",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "보통",
+          "hook": "기록 없음",
+          "retention": "위",
+          "subs": "반응 있음"
+        }
+      }
     },
     {
       "videoId": "dqUv-iFpy2g",
@@ -1286,9 +1757,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "일부 막힘"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "일부 막힘",
+        "bottleneck": "반응은 좋으나 확산 부족 → 주제·검색/확산 점검",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "아래",
+          "hook": "기록 없음",
+          "retention": "보통",
+          "subs": "반응 있음"
+        }
+      }
     },
     {
       "videoId": "2lae1vhl53s",
@@ -1332,9 +1818,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "재검토"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "재검토",
+        "bottleneck": "소재·훅·전개 전반 재검토",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "아래",
+          "hook": "기록 없음",
+          "retention": "아래",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "2xir5cjFcsg",
@@ -1378,9 +1879,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "일부 막힘"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "일부 막힘",
+        "bottleneck": "반응은 좋으나 확산 부족 → 주제·검색/확산 점검",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "아래",
+          "hook": "기록 없음",
+          "retention": "위",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "1EtmmvExoLg",
@@ -1424,9 +1940,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "표본 작음"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "표본 작음",
+        "bottleneck": "표본 작음 — 방향만 참고(단정 금지)",
+        "lowSample": true,
+        "legacyPlan": true,
+        "confidence": "방향만(소표본)",
+        "stages": {
+          "reach": "아래",
+          "hook": "기록 없음",
+          "retention": "위",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "-oEAORG6oYE",
@@ -1470,9 +2001,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "재검토"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "재검토",
+        "bottleneck": "소재·훅·전개 전반 재검토",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "아래",
+          "hook": "기록 없음",
+          "retention": "아래",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "JOyI0DWGzEM",
@@ -1516,9 +2062,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "표본 작음"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "표본 작음",
+        "bottleneck": "표본 작음 — 방향만 참고(단정 금지)",
+        "lowSample": true,
+        "legacyPlan": true,
+        "confidence": "방향만(소표본)",
+        "stages": {
+          "impressions": "아래",
+          "ctr": "위",
+          "retention": "위",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "u2WOzu-0Hxc",
@@ -1562,9 +2123,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "표본 작음"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "표본 작음",
+        "bottleneck": "표본 작음 — 방향만 참고(단정 금지)",
+        "lowSample": true,
+        "legacyPlan": true,
+        "confidence": "방향만(소표본)",
+        "stages": {
+          "impressions": "아래",
+          "ctr": "위",
+          "retention": "위",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "jRoYudL30DE",
@@ -1608,9 +2184,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "일부 막힘"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "일부 막힘",
+        "bottleneck": "반응은 좋으나 확산 부족 → 주제·검색/확산 점검",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "impressions": "아래",
+          "ctr": "위",
+          "retention": "위",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "-V1lwpEF7Ik",
@@ -1654,9 +2245,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "표본 작음"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "표본 작음",
+        "bottleneck": "표본 작음 — 방향만 참고(단정 금지)",
+        "lowSample": true,
+        "legacyPlan": true,
+        "confidence": "방향만(소표본)",
+        "stages": {
+          "impressions": "아래",
+          "ctr": "보통",
+          "retention": "위",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "cu3EB5OJdMM",
@@ -1700,9 +2306,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "표본 작음"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "표본 작음",
+        "bottleneck": "표본 작음 — 방향만 참고(단정 금지)",
+        "lowSample": true,
+        "legacyPlan": true,
+        "confidence": "방향만(소표본)",
+        "stages": {
+          "impressions": "아래",
+          "ctr": "위",
+          "retention": "보통",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "FK-JWJ_7vq4",
@@ -1746,9 +2367,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "전반 양호"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "전반 양호",
+        "bottleneck": "전반 양호(재현 후보)",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "위",
+          "hook": "기록 없음",
+          "retention": "보통",
+          "subs": "반응 있음"
+        }
+      }
     },
     {
       "videoId": "7LrJxl9Mzi0",
@@ -1792,9 +2428,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "보통"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "보통",
+        "bottleneck": "보통 또는 일부 지표 부족(지표별 참고)",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "보통",
+          "hook": "기록 없음",
+          "retention": "아래",
+          "subs": "반응 있음"
+        }
+      }
     },
     {
       "videoId": "4LQ9epVVahA",
@@ -1838,9 +2489,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "보통"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "보통",
+        "bottleneck": "보통 또는 일부 지표 부족(지표별 참고)",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "보통",
+          "hook": "기록 없음",
+          "retention": "아래",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "wHoTmrRbf6k",
@@ -1884,9 +2550,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "보통"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "보통",
+        "bottleneck": "보통 또는 일부 지표 부족(지표별 참고)",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "보통",
+          "hook": "기록 없음",
+          "retention": "아래",
+          "subs": "반응 있음"
+        }
+      }
     },
     {
       "videoId": "r2dDUxflF0Y",
@@ -1930,9 +2611,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "보통"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "보통",
+        "bottleneck": "보통 또는 일부 지표 부족(지표별 참고)",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "보통",
+          "hook": "기록 없음",
+          "retention": "아래",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "BsyRH8GWYJ4",
@@ -1976,9 +2672,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "표본 작음"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "표본 작음",
+        "bottleneck": "표본 작음 — 방향만 참고(단정 금지)",
+        "lowSample": true,
+        "legacyPlan": true,
+        "confidence": "방향만(소표본)",
+        "stages": {
+          "impressions": "아래",
+          "ctr": "위",
+          "retention": "위",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "F-o7EmQL3zY",
@@ -2022,9 +2733,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "전반 양호"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "전반 양호",
+        "bottleneck": "전반 양호(재현 후보)",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "위",
+          "hook": "기록 없음",
+          "retention": "위",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "k8T7chDCj3Q",
@@ -2068,9 +2794,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "전반 양호"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "전반 양호",
+        "bottleneck": "전반 양호(재현 후보)",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "보통",
+          "hook": "기록 없음",
+          "retention": "보통",
+          "subs": "반응 있음"
+        }
+      }
     },
     {
       "videoId": "BLinHY3p4yc",
@@ -2114,9 +2855,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "표본 작음"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "표본 작음",
+        "bottleneck": "표본 작음 — 방향만 참고(단정 금지)",
+        "lowSample": true,
+        "legacyPlan": true,
+        "confidence": "방향만(소표본)",
+        "stages": {
+          "impressions": "아래",
+          "ctr": "위",
+          "retention": "위",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "6nANjHxy2Lc",
@@ -2160,9 +2916,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "전반 양호"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "전반 양호",
+        "bottleneck": "전반 양호(재현 후보)",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "위",
+          "hook": "기록 없음",
+          "retention": "위",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "Ha_7wdnFNmo",
@@ -2206,9 +2977,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "표본 작음"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "표본 작음",
+        "bottleneck": "표본 작음 — 방향만 참고(단정 금지)",
+        "lowSample": true,
+        "legacyPlan": true,
+        "confidence": "방향만(소표본)",
+        "stages": {
+          "impressions": "아래",
+          "ctr": "위",
+          "retention": "위",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "f4wkmIvplCc",
@@ -2252,9 +3038,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "표본 작음"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "표본 작음",
+        "bottleneck": "표본 작음 — 방향만 참고(단정 금지)",
+        "lowSample": true,
+        "legacyPlan": true,
+        "confidence": "방향만(소표본)",
+        "stages": {
+          "impressions": "아래",
+          "ctr": "아래",
+          "retention": "위",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "hu4GNC7peTY",
@@ -2298,9 +3099,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "표본 작음"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "표본 작음",
+        "bottleneck": "표본 작음 — 방향만 참고(단정 금지)",
+        "lowSample": true,
+        "legacyPlan": true,
+        "confidence": "방향만(소표본)",
+        "stages": {
+          "impressions": "아래",
+          "ctr": "위",
+          "retention": "위",
+          "subs": "반응 있음"
+        }
+      }
     },
     {
       "videoId": "FwBboz1jenA",
@@ -2344,9 +3160,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "일부 막힘"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "일부 막힘",
+        "bottleneck": "반응은 좋으나 확산 부족 → 주제·검색/확산 점검",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "아래",
+          "hook": "기록 없음",
+          "retention": "위",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "ewv3GcXNLsE",
@@ -2390,9 +3221,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "일부 막힘"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "일부 막힘",
+        "bottleneck": "반응은 좋으나 확산 부족 → 주제·검색/확산 점검",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "아래",
+          "hook": "기록 없음",
+          "retention": "위",
+          "subs": "반응 있음"
+        }
+      }
     },
     {
       "videoId": "tFe-cB__uns",
@@ -2436,9 +3282,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "일부 막힘"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "일부 막힘",
+        "bottleneck": "반응은 좋으나 확산 부족 → 주제·검색/확산 점검",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "impressions": "아래",
+          "ctr": "위",
+          "retention": "위",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "M9ru03p3QoE",
@@ -2482,9 +3343,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "전반 양호"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "전반 양호",
+        "bottleneck": "전반 양호(재현 후보)",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "위",
+          "hook": "기록 없음",
+          "retention": "보통",
+          "subs": "반응 있음"
+        }
+      }
     },
     {
       "videoId": "dijhGjxOQOw",
@@ -2528,9 +3404,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "보통"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "보통",
+        "bottleneck": "보통 또는 일부 지표 부족(지표별 참고)",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "위",
+          "hook": "기록 없음",
+          "retention": "아래",
+          "subs": "반응 있음"
+        }
+      }
     },
     {
       "videoId": "YoaCRYCWpws",
@@ -2574,9 +3465,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "전반 양호"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "전반 양호",
+        "bottleneck": "전반 양호(재현 후보)",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "impressions": "위",
+          "ctr": "위",
+          "retention": "보통",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "h-UUbuWQuag",
@@ -2620,9 +3526,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "전반 양호"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "전반 양호",
+        "bottleneck": "전반 양호(재현 후보)",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "위",
+          "hook": "기록 없음",
+          "retention": "보통",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "5MiM1tIpQQk",
@@ -2666,9 +3587,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "전반 양호"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "전반 양호",
+        "bottleneck": "전반 양호(재현 후보)",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "위",
+          "hook": "기록 없음",
+          "retention": "보통",
+          "subs": "반응 있음"
+        }
+      }
     },
     {
       "videoId": "IfK4Itzgt6o",
@@ -2712,9 +3648,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "전반 양호"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "전반 양호",
+        "bottleneck": "전반 양호(재현 후보)",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "위",
+          "hook": "기록 없음",
+          "retention": "위",
+          "subs": "반응 있음"
+        }
+      }
     },
     {
       "videoId": "sNNufVhkjT8",
@@ -2758,9 +3709,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "표본 작음"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "표본 작음",
+        "bottleneck": "표본 작음 — 방향만 참고(단정 금지)",
+        "lowSample": true,
+        "legacyPlan": true,
+        "confidence": "방향만(소표본)",
+        "stages": {
+          "impressions": "아래",
+          "ctr": "아래",
+          "retention": "보통",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "7qSWJZqV14o",
@@ -2804,9 +3770,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "전반 양호"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "전반 양호",
+        "bottleneck": "전반 양호(재현 후보)",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "보통",
+          "hook": "보통",
+          "retention": "위",
+          "subs": "반응 있음"
+        }
+      }
     },
     {
       "videoId": "Si88xXt-EQc",
@@ -2850,9 +3831,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "보통"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "보통",
+        "bottleneck": "보통 또는 일부 지표 부족(지표별 참고)",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "보통",
+          "hook": "보통",
+          "retention": "아래",
+          "subs": "반응 있음"
+        }
+      }
     },
     {
       "videoId": "3PkSwrFIcRE",
@@ -2896,9 +3892,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "표본 작음"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "표본 작음",
+        "bottleneck": "표본 작음 — 방향만 참고(단정 금지)",
+        "lowSample": true,
+        "legacyPlan": true,
+        "confidence": "방향만(소표본)",
+        "stages": {
+          "impressions": "아래",
+          "ctr": "아래",
+          "retention": "아래",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "LdiZKCzKf0c",
@@ -2942,9 +3953,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "보통"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "보통",
+        "bottleneck": "보통 또는 일부 지표 부족(지표별 참고)",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "보통",
+          "hook": "아래",
+          "retention": "아래",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "nVrCk8IZFGA",
@@ -2988,9 +4014,24 @@
       "verdicts": {
         "planning": "기록 없음",
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "전반 양호"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "전반 양호",
+        "bottleneck": "전반 양호(재현 후보)",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "보통",
+          "hook": "보통",
+          "retention": "위",
+          "subs": "반응 있음"
+        }
+      }
     },
     {
       "videoId": "a2VrFQVjImI",
@@ -3041,9 +4082,24 @@
           "category": "record_only",
           "label": "기록만 (표본 10회 미만)"
         },
-        "disagree": false
+        "disagree": false,
+        "unified": "표본 작음"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "표본 작음",
+        "bottleneck": "표본 작음 — 방향만 참고(단정 금지)",
+        "lowSample": true,
+        "legacyPlan": true,
+        "confidence": "방향만(소표본)",
+        "stages": {
+          "impressions": "아래",
+          "ctr": "위",
+          "retention": "위",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "W7toujk6ER8",
@@ -3094,9 +4150,24 @@
           "category": "record_only",
           "label": "기록만 (표본 10회 미만)"
         },
-        "disagree": false
+        "disagree": false,
+        "unified": "표본 작음"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "표본 작음",
+        "bottleneck": "표본 작음 — 방향만 참고(단정 금지)",
+        "lowSample": true,
+        "legacyPlan": true,
+        "confidence": "방향만(소표본)",
+        "stages": {
+          "impressions": "아래",
+          "ctr": "위",
+          "retention": "아래",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "AcNSDMpkR_A",
@@ -3147,9 +4218,24 @@
           "category": "record_only",
           "label": "기록만 (표본 10회 미만)"
         },
-        "disagree": false
+        "disagree": false,
+        "unified": "표본 작음"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "표본 작음",
+        "bottleneck": "표본 작음 — 방향만 참고(단정 금지)",
+        "lowSample": true,
+        "legacyPlan": true,
+        "confidence": "방향만(소표본)",
+        "stages": {
+          "impressions": "아래",
+          "ctr": "아래",
+          "retention": "아래",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "beKA35yvxdk",
@@ -3203,9 +4289,24 @@
           "category": "record_only",
           "label": "기록만 (표본 10회 미만)"
         },
-        "disagree": false
+        "disagree": false,
+        "unified": "표본 작음"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "표본 작음",
+        "bottleneck": "표본 작음 — 방향만 참고(단정 금지)",
+        "lowSample": true,
+        "legacyPlan": true,
+        "confidence": "방향만(소표본)",
+        "stages": {
+          "impressions": "아래",
+          "ctr": "아래",
+          "retention": "아래",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "uqmVMRhT_1A",
@@ -3259,9 +4360,24 @@
           "category": "record_only",
           "label": "기록만 (표본 10회 미만)"
         },
-        "disagree": false
+        "disagree": false,
+        "unified": "표본 작음"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "표본 작음",
+        "bottleneck": "표본 작음 — 방향만 참고(단정 금지)",
+        "lowSample": true,
+        "legacyPlan": true,
+        "confidence": "방향만(소표본)",
+        "stages": {
+          "impressions": "아래",
+          "ctr": "위",
+          "retention": "아래",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "MdLjt4zvg8g",
@@ -3315,9 +4431,24 @@
           "category": "underperformed_rest",
           "label": "💤 부진 (휴식)"
         },
-        "disagree": false
+        "disagree": false,
+        "unified": "일부 막힘"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "일부 막힘",
+        "bottleneck": "포장 약속 대비 이탈 빠름 → 초반 훅·내용 맞춤 필요",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "impressions": "아래",
+          "ctr": "위",
+          "retention": "아래",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "VwEkIUluszw",
@@ -3371,9 +4502,24 @@
           "category": "record_only",
           "label": "기록만 (표본 10회 미만)"
         },
-        "disagree": false
+        "disagree": false,
+        "unified": "표본 작음"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "표본 작음",
+        "bottleneck": "표본 작음 — 방향만 참고(단정 금지)",
+        "lowSample": true,
+        "legacyPlan": true,
+        "confidence": "방향만(소표본)",
+        "stages": {
+          "impressions": "아래",
+          "ctr": "위",
+          "retention": "위",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "ROks87qezuU",
@@ -3427,9 +4573,24 @@
           "category": "true_winner",
           "label": "⭐ 진짜 효자"
         },
-        "disagree": false
+        "disagree": false,
+        "unified": "일부 막힘"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "일부 막힘",
+        "bottleneck": "반응은 좋으나 확산 부족 → 주제·검색/확산 점검",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "impressions": "아래",
+          "ctr": "위",
+          "retention": "위",
+          "subs": "반응 있음"
+        }
+      }
     },
     {
       "videoId": "4of_mgeLazQ",
@@ -3483,9 +4644,24 @@
           "category": "topic_worked_fix_content",
           "label": "🎣 주제는 먹힘 (내용 보완)"
         },
-        "disagree": false
+        "disagree": false,
+        "unified": "보통"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "보통",
+        "bottleneck": "보통 또는 일부 지표 부족(지표별 참고)",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "impressions": "위",
+          "ctr": "아래",
+          "retention": "아래",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "-UHrFcMRsEY",
@@ -3539,9 +4715,24 @@
           "category": "record_only",
           "label": "기록만 (표본 10회 미만)"
         },
-        "disagree": false
+        "disagree": false,
+        "unified": "표본 작음"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "표본 작음",
+        "bottleneck": "표본 작음 — 방향만 참고(단정 금지)",
+        "lowSample": true,
+        "legacyPlan": true,
+        "confidence": "방향만(소표본)",
+        "stages": {
+          "impressions": "아래",
+          "ctr": "아래",
+          "retention": "아래",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "EDjmQmvGA1o",
@@ -3595,9 +4786,24 @@
           "category": "record_only",
           "label": "기록만 (표본 10회 미만)"
         },
-        "disagree": false
+        "disagree": false,
+        "unified": "표본 작음"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "표본 작음",
+        "bottleneck": "표본 작음 — 방향만 참고(단정 금지)",
+        "lowSample": true,
+        "legacyPlan": true,
+        "confidence": "방향만(소표본)",
+        "stages": {
+          "impressions": "아래",
+          "ctr": "아래",
+          "retention": "아래",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "bPTAnjMT7xc",
@@ -3651,9 +4857,24 @@
           "category": "record_only",
           "label": "기록만 (표본 10회 미만)"
         },
-        "disagree": false
+        "disagree": false,
+        "unified": "표본 작음"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "표본 작음",
+        "bottleneck": "표본 작음 — 방향만 참고(단정 금지)",
+        "lowSample": true,
+        "legacyPlan": true,
+        "confidence": "방향만(소표본)",
+        "stages": {
+          "impressions": "아래",
+          "ctr": "위",
+          "retention": "위",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "9d9m869BCTI",
@@ -3707,9 +4928,24 @@
           "category": "record_only",
           "label": "기록만 (표본 10회 미만)"
         },
-        "disagree": false
+        "disagree": false,
+        "unified": "표본 작음"
       },
-      "reason": "예측과 실제: 판단 보류(방향은 예측 하단) — 30일 예측 5~30회에 9일 만에 하단(5회)에 닿았다. 노출 70회는 진단 최소 기준(30회)은 넘지만, 채널이 작은 표본 규칙(최근 롱폼 노출 중앙값 94회, 1,000회 미만)에 해당해 신호는 참고로만 쓴다.\n클러스터 판정(Phase 3): 판단 보류 — 근거 클러스터가 \"간접 참고, 근거 약함\"이었고 노출이 70회뿐이라 검증할 수 없다.\n기획 근거 (2026-11-11 추가): 경쟁 영상 봄날영어학교 \"긴 단어를 쉽고 빠르게 읽는법\"(30.8배) → 보류, 본즈 기초 영어 \"영어 간판 읽는 법\"(14.4배) → 보류. 둘 다 같은 주제가 아닌 간접 참고였고, 노출 70회로 작은 표본 규칙에 해당한다. 시청자 고민 근거는 기록이 없다. `success-patterns.json`에 넣을 것도 없다."
+      "reason": "예측과 실제: 판단 보류(방향은 예측 하단) — 30일 예측 5~30회에 9일 만에 하단(5회)에 닿았다. 노출 70회는 진단 최소 기준(30회)은 넘지만, 채널이 작은 표본 규칙(최근 롱폼 노출 중앙값 94회, 1,000회 미만)에 해당해 신호는 참고로만 쓴다.\n클러스터 판정(Phase 3): 판단 보류 — 근거 클러스터가 \"간접 참고, 근거 약함\"이었고 노출이 70회뿐이라 검증할 수 없다.\n기획 근거 (2026-11-11 추가): 경쟁 영상 봄날영어학교 \"긴 단어를 쉽고 빠르게 읽는법\"(30.8배) → 보류, 본즈 기초 영어 \"영어 간판 읽는 법\"(14.4배) → 보류. 둘 다 같은 주제가 아닌 간접 참고였고, 노출 70회로 작은 표본 규칙에 해당한다. 시청자 고민 근거는 기록이 없다. `success-patterns.json`에 넣을 것도 없다.",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "표본 작음",
+        "bottleneck": "표본 작음 — 방향만 참고(단정 금지)",
+        "lowSample": true,
+        "legacyPlan": true,
+        "confidence": "방향만(소표본)",
+        "stages": {
+          "impressions": "아래",
+          "ctr": "보통",
+          "retention": "아래",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "--Ajwp-UvIk",
@@ -3763,9 +4999,24 @@
           "category": "underperformed_rest",
           "label": "💤 부진 (휴식)"
         },
-        "disagree": false
+        "disagree": false,
+        "unified": "보통"
       },
-      "reason": "예측과 실제: 틀림 (가설) — 예측(중앙값 대비 4.0~6.5배)과 달리 7일 조회수는 11회로 LONGFORM 중앙값(6회, n=28) 대비 1.83배(상위 25% 경계), 듣기형 롱폼 3편(EP22·EP23·EP24) 중앙값(7회) 대비 1.57배에 그쳤다. 7일 노출이 294회(첫날 194회)로 LONGFORM 노출 중앙값(45회) 대비 6.53배 높았으나, 클릭률과 시청 지속 시간이 뒷받침되지 않았다.\n배수 (LONGFORM 기준선 대비, `baselines.json`):\n7일 조회수 11회: 중앙값 6회(n=28) 대비 1.83배 (노출 294회 < 1,000회 작은 표본 — 참고용 가설)"
+      "reason": "예측과 실제: 틀림 (가설) — 예측(중앙값 대비 4.0~6.5배)과 달리 7일 조회수는 11회로 LONGFORM 중앙값(6회, n=28) 대비 1.83배(상위 25% 경계), 듣기형 롱폼 3편(EP22·EP23·EP24) 중앙값(7회) 대비 1.57배에 그쳤다. 7일 노출이 294회(첫날 194회)로 LONGFORM 노출 중앙값(45회) 대비 6.53배 높았으나, 클릭률과 시청 지속 시간이 뒷받침되지 않았다.\n배수 (LONGFORM 기준선 대비, `baselines.json`):\n7일 조회수 11회: 중앙값 6회(n=28) 대비 1.83배 (노출 294회 < 1,000회 작은 표본 — 참고용 가설)",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "보통",
+        "bottleneck": "보통 또는 일부 지표 부족(지표별 참고)",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "impressions": "보통",
+          "ctr": "아래",
+          "retention": "아래",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "oMrCtSBbibc",
@@ -3819,9 +5070,24 @@
           "category": "underperformed_rest",
           "label": "💤 부진 (휴식)"
         },
-        "disagree": false
+        "disagree": false,
+        "unified": "일부 막힘"
       },
-      "reason": "예측과 실제: **시험 기준(7일 500회) 달성 (가설)** — 65일 공백 후 재개 첫 쇼츠로 676회를 기록해 500회 문턱을 넘겼다. 다만 SHORTS 기준선(`baselines.json`) 대비 조회수는 중앙값 1,141회(n=51)의 **0.59배**(하단), 평균 시청 시간은 31초(중앙값 30초, n=26)로 **1.03배**(평소 수준), 계속 시청함은 37.28%(중앙값 36.33%, n=4)로 **+0.95%p**(평소 수준, 소표본 가설), 구독 +1명(중앙값 1명 동일)이다.\n확정 vs 가설:\n확정(2편 이상에서 확인): 없음"
+      "reason": "예측과 실제: **시험 기준(7일 500회) 달성 (가설)** — 65일 공백 후 재개 첫 쇼츠로 676회를 기록해 500회 문턱을 넘겼다. 다만 SHORTS 기준선(`baselines.json`) 대비 조회수는 중앙값 1,141회(n=51)의 **0.59배**(하단), 평균 시청 시간은 31초(중앙값 30초, n=26)로 **1.03배**(평소 수준), 계속 시청함은 37.28%(중앙값 36.33%, n=4)로 **+0.95%p**(평소 수준, 소표본 가설), 구독 +1명(중앙값 1명 동일)이다.\n확정 vs 가설:\n확정(2편 이상에서 확인): 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "일부 막힘",
+        "bottleneck": "반응은 좋으나 확산 부족 → 주제·검색/확산 점검",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "아래",
+          "hook": "보통",
+          "retention": "위",
+          "subs": "반응 있음"
+        }
+      }
     },
     {
       "videoId": "8Ul_lkCkUCI",
@@ -3875,9 +5141,24 @@
           "category": "record_only",
           "label": "기록만 (표본 10회 미만)"
         },
-        "disagree": false
+        "disagree": false,
+        "unified": "표본 작음"
       },
-      "reason": "예측과 실제: **틀림 (가설)** — 예측(3,000~5,000회)과 달리 공개 8일 차 조회수 10회로 크게 못 미쳤다. LONGFORM 기준선(`baselines.json`) 대비 노출수 243회(중앙값 45회 대비 5.40배), 조회수 10회(중앙값 6회 대비 1.67배)였으나 **CTR 2.06%가 중앙값 4.29%(n=14) 대비 0.48배로 낮아** 포장 단계에서 막혔다(노출 243회 < 1,000회 작은 표본 가설).\n중단 규칙 점검 (`05-performance-review.md` 4절): 듣기형 롱폼 **3편 연속(EP23 CTR 2.22% · EP24 CTR 1.36% · EP25 CTR 2.06%)** 포장(CTR) 기준선(4.29%) 미달. 모두 노출 1,000회 미만의 작은 표본이므로 참고용(가설)으로 기록하되, 기존 교과서식 단어 쌍 반복 듣기 롱폼 신규 기획은 보류를 유지한다.\n클러스터 판정(Phase 3): 판단 보류 (노출 243회 작은 표본)"
+      "reason": "예측과 실제: **틀림 (가설)** — 예측(3,000~5,000회)과 달리 공개 8일 차 조회수 10회로 크게 못 미쳤다. LONGFORM 기준선(`baselines.json`) 대비 노출수 243회(중앙값 45회 대비 5.40배), 조회수 10회(중앙값 6회 대비 1.67배)였으나 **CTR 2.06%가 중앙값 4.29%(n=14) 대비 0.48배로 낮아** 포장 단계에서 막혔다(노출 243회 < 1,000회 작은 표본 가설).\n중단 규칙 점검 (`05-performance-review.md` 4절): 듣기형 롱폼 **3편 연속(EP23 CTR 2.22% · EP24 CTR 1.36% · EP25 CTR 2.06%)** 포장(CTR) 기준선(4.29%) 미달. 모두 노출 1,000회 미만의 작은 표본이므로 참고용(가설)으로 기록하되, 기존 교과서식 단어 쌍 반복 듣기 롱폼 신규 기획은 보류를 유지한다.\n클러스터 판정(Phase 3): 판단 보류 (노출 243회 작은 표본)",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "표본 작음",
+        "bottleneck": "표본 작음 — 방향만 참고(단정 금지)",
+        "lowSample": true,
+        "legacyPlan": true,
+        "confidence": "방향만(소표본)",
+        "stages": {
+          "impressions": "아래",
+          "ctr": "보통",
+          "retention": "위",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "ogCglr1VNYE",
@@ -3931,9 +5212,24 @@
           "category": "true_winner",
           "label": "⭐ 진짜 효자"
         },
-        "disagree": true
+        "disagree": true,
+        "unified": "일부 막힘"
       },
-      "reason": "공식 판정(`planning-outcome.mjs`): **보통** — 7일 조회 1,286회, 같은 형식 중앙값 1,227.5회의 1배.\n예측과 실제: 기준(500회) 넘음, 조회는 평소 수준.\n세 쇼츠 비교(7일 평균 시청률): EP24 69% · **EP25 44%** · EP26 40%. 계속 시청함은 EP25 48.55% · EP26 20.53%(EP24는 기간 값 없음)."
+      "reason": "공식 판정(`planning-outcome.mjs`): **보통** — 7일 조회 1,286회, 같은 형식 중앙값 1,227.5회의 1배.\n예측과 실제: 기준(500회) 넘음, 조회는 평소 수준.\n세 쇼츠 비교(7일 평균 시청률): EP24 69% · **EP25 44%** · EP26 40%. 계속 시청함은 EP25 48.55% · EP26 20.53%(EP24는 기간 값 없음).",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "일부 막힘",
+        "bottleneck": "초반 훅 대비 이탈 빠름 → 중반 전개·호흡 맞춤 필요",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "보통",
+          "hook": "위",
+          "retention": "아래",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "UDwLERu-Tu8",
@@ -3987,9 +5283,24 @@
           "category": "underperformed_rest",
           "label": "💤 부진 (휴식)"
         },
-        "disagree": false
+        "disagree": false,
+        "unified": "보통"
       },
-      "reason": "공식 판정(`planning-outcome.mjs`): **보류** — 7일 조회 31회, 100회 미만이라 운과 실력을 가릴 수 없음(같은 형식 중앙값 대비 4.1배).\n예측과 실제: **판단 보류(방향은 예측대로)** — 예측 \"최근 조회 중앙값 대비 2.0~3.0배\" → 롱폼 7일 조회 중앙값 7회(30편) 대비 4.4배, 평소(최근 10편 길이 보정 5회) 대비 6.2배. 다만 조회 31회는 작은 표본이다.\n무엇이 달랐나: 조회·시청 시간·구독·노출 4개 지표가 모두 \"평소보다 확실히 높음\". 그중 **노출 1,884회가 평소(58회)의 32배로 롱폼 최고 기록**이고, 클릭률 0.74%는 평소(0.81%) 수준이다 → 늘어난 조회는 포장(눌러 보게 함)이 아니라 유튜브가 많이 보여 준 데서 나왔다."
+      "reason": "공식 판정(`planning-outcome.mjs`): **보류** — 7일 조회 31회, 100회 미만이라 운과 실력을 가릴 수 없음(같은 형식 중앙값 대비 4.1배).\n예측과 실제: **판단 보류(방향은 예측대로)** — 예측 \"최근 조회 중앙값 대비 2.0~3.0배\" → 롱폼 7일 조회 중앙값 7회(30편) 대비 4.4배, 평소(최근 10편 길이 보정 5회) 대비 6.2배. 다만 조회 31회는 작은 표본이다.\n무엇이 달랐나: 조회·시청 시간·구독·노출 4개 지표가 모두 \"평소보다 확실히 높음\". 그중 **노출 1,884회가 평소(58회)의 32배로 롱폼 최고 기록**이고, 클릭률 0.74%는 평소(0.81%) 수준이다 → 늘어난 조회는 포장(눌러 보게 함)이 아니라 유튜브가 많이 보여 준 데서 나왔다.",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "보통",
+        "bottleneck": "보통 또는 일부 지표 부족(지표별 참고)",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "impressions": "위",
+          "ctr": "아래",
+          "retention": "아래",
+          "subs": "반응 있음"
+        }
+      }
     },
     {
       "videoId": "OnhkMmAE5ZA",
@@ -4043,9 +5354,24 @@
           "category": "underperformed_rest",
           "label": "💤 부진 (휴식)"
         },
-        "disagree": false
+        "disagree": false,
+        "unified": "재검토"
       },
-      "reason": "공식 판정(`planning-outcome.mjs`): **안 통함** — 7일 조회 537회, 같은 형식 중앙값 1,272회의 0.4배.\n예측과 실제: **기준(500회)은 넘음, 평소보다는 낮음** — 500회 기준은 쇼츠 공백 뒤 첫 편들용으로 낮게 잡은 값이었고, 지금 평소(1,584회)보다 3분의 1 수준이다.\n세 쇼츠 구성 비교(7일 평균 시청률, API 평균 시청 시간 ÷ 길이):"
+      "reason": "공식 판정(`planning-outcome.mjs`): **안 통함** — 7일 조회 537회, 같은 형식 중앙값 1,272회의 0.4배.\n예측과 실제: **기준(500회)은 넘음, 평소보다는 낮음** — 500회 기준은 쇼츠 공백 뒤 첫 편들용으로 낮게 잡은 값이었고, 지금 평소(1,584회)보다 3분의 1 수준이다.\n세 쇼츠 구성 비교(7일 평균 시청률, API 평균 시청 시간 ÷ 길이):",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "재검토",
+        "bottleneck": "소재·훅·전개 전반 재검토",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "아래",
+          "hook": "아래",
+          "retention": "아래",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "Ng6amm9qFrI",
@@ -4157,9 +5483,24 @@
           "category": "true_winner",
           "label": "⭐ 진짜 효자"
         },
-        "disagree": true
+        "disagree": true,
+        "unified": "전반 양호"
       },
-      "reason": "공식 판정(`planning-outcome.mjs`): **보통** — 7일 조회 1,281회, 같은 형식 중앙값 1,227.5회의 1배.\n예측과 실제: 배수 예측이 없어 맞고 틀림을 가를 수 없다. 시험 기준(우리 쇼츠 중앙값 1,141회, n=51)과 견주면 1.12배로 평소 수준이다.\n시험 변수(장면 안 움직임)와 비교: 1차 지표 계속 시청함은 평소 수준(+11.06%p, 판정 폭 16.75%p 안) → `style-experiments.md` 규칙대로 **보류**. 이 편은 소재(아는 단어 5개)·길이(72초, 이전 쇼츠 45초 안팎)·움직임이 한꺼번에 달라서 움직임 하나의 효과로 읽을 수 없다."
+      "reason": "공식 판정(`planning-outcome.mjs`): **보통** — 7일 조회 1,281회, 같은 형식 중앙값 1,227.5회의 1배.\n예측과 실제: 배수 예측이 없어 맞고 틀림을 가를 수 없다. 시험 기준(우리 쇼츠 중앙값 1,141회, n=51)과 견주면 1.12배로 평소 수준이다.\n시험 변수(장면 안 움직임)와 비교: 1차 지표 계속 시청함은 평소 수준(+11.06%p, 판정 폭 16.75%p 안) → `style-experiments.md` 규칙대로 **보류**. 이 편은 소재(아는 단어 5개)·길이(72초, 이전 쇼츠 45초 안팎)·움직임이 한꺼번에 달라서 움직임 하나의 효과로 읽을 수 없다.",
+      "legacyPlan": false,
+      "diagnosis": {
+        "unifiedVerdict": "전반 양호",
+        "bottleneck": "전반 양호(재현 후보)",
+        "lowSample": false,
+        "legacyPlan": false,
+        "confidence": "비교 가능",
+        "stages": {
+          "reach": "보통",
+          "hook": "위",
+          "retention": "보통",
+          "subs": "반응 있음"
+        }
+      }
     },
     {
       "videoId": "a4E6XlTbTW0",
@@ -4213,9 +5554,24 @@
           "category": "record_only",
           "label": "기록만 (표본 10회 미만)"
         },
-        "disagree": false
+        "disagree": false,
+        "unified": "표본 작음"
       },
-      "reason": "공식 판정(`planning-outcome.mjs`): **보류** — 7일 조회 7회, 100회 미만이라 운과 실력을 가릴 수 없음(같은 형식 7일 조회 중앙값 7.5회 대비 0.9배)\n기준선·평소 대비(`baseline.mjs` `judgeVideoMetrics`):\n7일 조회 7회: 평소 7회(n=10, 길이 보정) → **평소 수준** (기준선 46회 이하)"
+      "reason": "공식 판정(`planning-outcome.mjs`): **보류** — 7일 조회 7회, 100회 미만이라 운과 실력을 가릴 수 없음(같은 형식 7일 조회 중앙값 7.5회 대비 0.9배)\n기준선·평소 대비(`baseline.mjs` `judgeVideoMetrics`):\n7일 조회 7회: 평소 7회(n=10, 길이 보정) → **평소 수준** (기준선 46회 이하)",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "표본 작음",
+        "bottleneck": "표본 작음 — 방향만 참고(단정 금지)",
+        "lowSample": true,
+        "legacyPlan": true,
+        "confidence": "방향만(소표본)",
+        "stages": {
+          "impressions": "아래",
+          "ctr": "아래",
+          "retention": "위",
+          "subs": "반응 있음"
+        }
+      }
     },
     {
       "videoId": "blowoldSorE",
@@ -4269,9 +5625,24 @@
           "category": "true_winner",
           "label": "⭐ 진짜 효자"
         },
-        "disagree": true
+        "disagree": true,
+        "unified": "전반 양호"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "전반 양호",
+        "bottleneck": "전반 양호(재현 후보)",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "보통",
+          "hook": "보통",
+          "retention": "위",
+          "subs": "반응 있음"
+        }
+      }
     },
     {
       "videoId": "91aunP3N8mQ",
@@ -4325,9 +5696,24 @@
           "category": "underperformed_rest",
           "label": "💤 부진 (휴식)"
         },
-        "disagree": false
+        "disagree": false,
+        "unified": "일부 막힘"
       },
-      "reason": "예측과 실제: **틀림** — 예상 3,000~6,000회, 실제 7일 22회.\n클러스터 판정(Phase 3): 판단 보류\n기획 근거: 경쟁 영상 9988영어(62.89배) → 안 통함(예상 크기 근거로는), 웹 1위 헷갈리는 발음 → 보류"
+      "reason": "예측과 실제: **틀림** — 예상 3,000~6,000회, 실제 7일 22회.\n클러스터 판정(Phase 3): 판단 보류\n기획 근거: 경쟁 영상 9988영어(62.89배) → 안 통함(예상 크기 근거로는), 웹 1위 헷갈리는 발음 → 보류",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "일부 막힘",
+        "bottleneck": "내용은 붙잡음 → 제목·썸네일(포장) 개선 우선",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "impressions": "위",
+          "ctr": "아래",
+          "retention": "위",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "bQNoYraxFY8",
@@ -4381,9 +5767,24 @@
           "category": "true_winner",
           "label": "⭐ 진짜 효자"
         },
-        "disagree": true
+        "disagree": true,
+        "unified": "전반 양호"
       },
-      "reason": "공식 판정: **보통** — 조회 1.07배, 평균 시청 0.97배.\n예측과 실제: 예측이 없어 가를 수 없다.\n기획 근거: 퀴즈형 vs 반전형 비교(EP24~29) → 이 편은 평소 수준, 한 편으로는 보류"
+      "reason": "공식 판정: **보통** — 조회 1.07배, 평균 시청 0.97배.\n예측과 실제: 예측이 없어 가를 수 없다.\n기획 근거: 퀴즈형 vs 반전형 비교(EP24~29) → 이 편은 평소 수준, 한 편으로는 보류",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "전반 양호",
+        "bottleneck": "전반 양호(재현 후보)",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "보통",
+          "hook": "보통",
+          "retention": "위",
+          "subs": "반응 있음"
+        }
+      }
     },
     {
       "videoId": "cW9pREzzrt0",
@@ -4437,9 +5838,24 @@
           "category": "underperformed_rest",
           "label": "💤 부진 (휴식)"
         },
-        "disagree": false
+        "disagree": false,
+        "unified": "일부 막힘"
       },
-      "reason": "예측과 실제: **예측 범위(2.0~3.5배) 부합 — 20회로 최근 롱폼 중앙값 7회 대비 2.86배(단, 작은 표본 가설)**. 노출(225회, 중앙값 50회의 4.5배)은 높았으나 CTR(1.33%, 중앙값 1.82%)과 평균 시청 시간(82초, 중앙값 117초)은 낮음.\n클러스터 판정(Phase 3): 작은 표본(노출 225회 < 1,000회) → **가설 유지**\n맞았던 가정: B vs V 입술 물리 대비 소재가 기존 짝단어 반복 롱폼 대비 초기 노출(225회)과 조회(20회)를 끌어올림."
+      "reason": "예측과 실제: **예측 범위(2.0~3.5배) 부합 — 20회로 최근 롱폼 중앙값 7회 대비 2.86배(단, 작은 표본 가설)**. 노출(225회, 중앙값 50회의 4.5배)은 높았으나 CTR(1.33%, 중앙값 1.82%)과 평균 시청 시간(82초, 중앙값 117초)은 낮음.\n클러스터 판정(Phase 3): 작은 표본(노출 225회 < 1,000회) → **가설 유지**\n맞았던 가정: B vs V 입술 물리 대비 소재가 기존 짝단어 반복 롱폼 대비 초기 노출(225회)과 조회(20회)를 끌어올림.",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "일부 막힘",
+        "bottleneck": "내용은 붙잡음 → 제목·썸네일(포장) 개선 우선",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "impressions": "보통",
+          "ctr": "아래",
+          "retention": "보통",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "JL_yQNB7TWY",
@@ -4493,9 +5909,24 @@
           "category": "underperformed_rest",
           "label": "💤 부진 (휴식)"
         },
-        "disagree": false
+        "disagree": false,
+        "unified": "일부 막힘"
       },
-      "reason": "공식 판정: **부진 (가설)** — 조회(0.14배)·평균 시청(0.70배)·계속 시청함(15.48%, 쇼츠 중앙값의 절반 이하) 모두 기준선 하회.\n예측과 실제: 공개 전 예측 기록이 없어 대조 불가.\n해석: 계속 시청함이 15.48%로 크게 낮아, 초반 1~2초 이탈 때문에 쇼츠 피드 확산이 초기에 멈춘 것으로 보임(12/09 새벽 공식 `first7d` 수치 확인 후 확정 줄만 보강)."
+      "reason": "공식 판정: **부진 (가설)** — 조회(0.14배)·평균 시청(0.70배)·계속 시청함(15.48%, 쇼츠 중앙값의 절반 이하) 모두 기준선 하회.\n예측과 실제: 공개 전 예측 기록이 없어 대조 불가.\n해석: 계속 시청함이 15.48%로 크게 낮아, 초반 1~2초 이탈 때문에 쇼츠 피드 확산이 초기에 멈춘 것으로 보임(12/09 새벽 공식 `first7d` 수치 확인 후 확정 줄만 보강).",
+      "legacyPlan": true,
+      "diagnosis": {
+        "unifiedVerdict": "일부 막힘",
+        "bottleneck": "내용은 붙잡음 → 초반 2초 훅(안 넘김) 개선 우선",
+        "lowSample": false,
+        "legacyPlan": true,
+        "confidence": "구 기획(참고)",
+        "stages": {
+          "reach": "아래",
+          "hook": "아래",
+          "retention": "보통",
+          "subs": "0명"
+        }
+      }
     },
     {
       "videoId": "0YdM-5SACVw",
@@ -4585,9 +6016,19 @@
           "why": "7일 조회 집계 전(공개 10일 뒤 자동으로 받음)"
         },
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "집계 전"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": false,
+      "diagnosis": {
+        "unifiedVerdict": "집계 전",
+        "bottleneck": "7일 성적 집계 전",
+        "lowSample": true,
+        "legacyPlan": false,
+        "confidence": "집계 전",
+        "stages": null
+      }
     },
     {
       "videoId": "AkDKw4o_C58",
@@ -4707,9 +6148,19 @@
           "why": "7일 조회 집계 전(공개 10일 뒤 자동으로 받음)"
         },
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "집계 전"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": false,
+      "diagnosis": {
+        "unifiedVerdict": "집계 전",
+        "bottleneck": "7일 성적 집계 전",
+        "lowSample": true,
+        "legacyPlan": false,
+        "confidence": "집계 전",
+        "stages": null
+      }
     },
     {
       "videoId": "YKaokru2ugg",
@@ -4799,9 +6250,19 @@
           "why": "7일 조회 집계 전(공개 10일 뒤 자동으로 받음)"
         },
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "집계 전"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": false,
+      "diagnosis": {
+        "unifiedVerdict": "집계 전",
+        "bottleneck": "7일 성적 집계 전",
+        "lowSample": true,
+        "legacyPlan": false,
+        "confidence": "집계 전",
+        "stages": null
+      }
     },
     {
       "videoId": "d9ywtP-2i2U",
@@ -4895,9 +6356,19 @@
           "why": "7일 조회 집계 전(공개 10일 뒤 자동으로 받음)"
         },
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "집계 전"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": false,
+      "diagnosis": {
+        "unifiedVerdict": "집계 전",
+        "bottleneck": "7일 성적 집계 전",
+        "lowSample": true,
+        "legacyPlan": false,
+        "confidence": "집계 전",
+        "stages": null
+      }
     },
     {
       "videoId": "fVY5BNQ7Ciw",
@@ -4987,9 +6458,19 @@
           "why": "7일 조회 집계 전(공개 10일 뒤 자동으로 받음)"
         },
         "twoAxis": "기록 없음",
-        "disagree": false
+        "disagree": false,
+        "unified": "집계 전"
       },
-      "reason": "기록 없음"
+      "reason": "기록 없음",
+      "legacyPlan": false,
+      "diagnosis": {
+        "unifiedVerdict": "집계 전",
+        "bottleneck": "7일 성적 집계 전",
+        "lowSample": true,
+        "legacyPlan": false,
+        "confidence": "집계 전",
+        "stages": null
+      }
     }
   ]
 }

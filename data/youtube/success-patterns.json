@@ -1,5 +1,27 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-08-31T06:33:37.370Z",
-  "entries": []
+  "updatedAt": "2026-12-09T06:08:08.617Z",
+  "entries": [
+    {
+      "id": "Ng6amm9qFrI",
+      "videoId": "Ng6amm9qFrI",
+      "episode": "EP30",
+      "title": "초콜릿 영어 발음, 빨리 말하면 가운데 소리가 거의 안 들려요 (아는 단어 5개)",
+      "format": "쇼츠",
+      "views7d": 1281,
+      "status": "가설",
+      "coreSuccessFactor": "소재: 한국 사람이 아는 단어, 빨리 말하면 가운데 소리가 거의 안 들린다 (chocolate 외 4개)",
+      "stages": {
+        "reach": "보통",
+        "hook": "위",
+        "retention": "보통",
+        "subs": "반응 있음"
+      },
+      "reusableHook": "여러분, 초콜릿 어떻게 읽으세요?",
+      "reusableAnalogy": "",
+      "source": "ledger-auto",
+      "diagnosedAt": "2026-12-09T06:08:08.617Z",
+      "updatedAt": "2026-12-09T06:08:08.617Z"
+    }
+  ]
 }

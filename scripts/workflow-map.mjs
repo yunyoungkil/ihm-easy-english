@@ -56,6 +56,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'data/youtube/competitor-hub-v2/audience-needs.json', label: '시청자 댓글 고민'},
       {path: 'data/youtube/packaging-case-sources.json', label: '이웃 채널 사례 출처'},
       {path: 'data/youtube/analytics-latest.json', label: '채널 검색어·유입 실측', optional: true},
+      {path: 'data/youtube/episode-ledger.json', label: '성적 장부(다음 기획 입력 요약·4축 진단·이중 판정 대조용)', optional: true},
       {path: 'data/blog/english-search-console.json', label: '영어 블로그 구글 실측', optional: true},
       {path: 'data/youtube/design-drawer.json', label: '지식서랍 E3 영어 블로그 30일 분리 검증', optional: true},
     ],
@@ -134,6 +135,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'data/youtube/idea-board-history.json', label: '기출 소재·단어 이력'},
       {path: 'data/youtube/pitch-log.json', label: '피치 채택·폐기 이력'},
       {path: 'data/youtube/design-drawer.json', label: '지식서랍 4기준 자동 선별(단계·의도·직전 3편 중복 배제·잘맞음+새카드)', optional: true},
+      {path: 'data/youtube/episode-ledger.json', label: '성적 장부(통합 기획 리스트 4축 진단·재료 비교)', optional: true},
       {path: 'data/planning-notes.json', label: '기획 리스트 대표님 우선순위·한 줄 메모', optional: true},
     ],
     dataOutputs: [
@@ -458,6 +460,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'data/blog/sources', label: '옛 서치 콘솔 검색어'},
       {path: 'data/blog/search-console.json', label: '구글 색인·노출 실측'},
       {path: 'data/blog/tech-posts.json', label: '기존 발행 글 목록'},
+      {path: 'data/blog/naver-hub-usage.json', label: '네이버 API 허브 월 500건 안전 상한 기록(호출 전 차단 확인)', optional: true},
     ],
     dataOutputs: [
       {path: 'data/blog/tech-queue.json', label: '발행 대기열'},
@@ -494,6 +497,8 @@ export const WORKFLOW_STAGES = Object.freeze([
     dataInputs: [
       {path: 'data/blog/tech-queue.json', label: '발행 대기열'},
       {path: 'data/blog/tech-posts.json', label: '같은 갈래 내부 링크 후보'},
+      {path: 'data/blog/naver-trends-cache.json', label: '네이버 검색어트렌드 계절 선점 캐시(14일 · 1.15배+ 상승 주제 자동 우선 선택)', optional: true},
+      {path: 'data/blog/naver-hub-usage.json', label: '네이버 API 허브 월 500건 안전 상한 기록(상위 글 조회 전 상한 확인)', optional: true},
       {path: 'data/blog/top-posts-gaps.json', label: '상위 글 2층 광고 거름망·빈틈 3개 캐시(90일 · 원문 미저장)', optional: true},
       {path: 'data/youtube/design-drawer.json', label: '지식서랍 B2 자동 선별(직전 3편 중복 배제·해당 없음 허용)', optional: true},
     ],

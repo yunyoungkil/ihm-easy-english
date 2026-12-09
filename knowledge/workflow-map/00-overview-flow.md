@@ -1,13 +1,13 @@
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
 # 00. 채널 전체 운영 큰 그림 (순서도)
 
-> 갱신: 2026-12-10 00:19 KST · 작업 단계 23개: 정상 21 · 점검 필요 0 · 대표님 확인 대기 1 · 고장 1
+> 갱신: 2026-12-10 01:28 KST · 작업 단계 23개: 정상 22 · 점검 필요 0 · 대표님 확인 대기 1 · 고장 0
 
 ```mermaid
 flowchart TB
   subgraph YT["🔁 유튜브 영상 루프"]
     direction TB
-  Y1["⏸️ Y1 매일 수집 (새벽 자동 + 아침 조사탭 수동)<br/>⚙️ 자동<br/>🧪4"]
+  Y1["⏸️ Y1 매일 수집 (새벽 자동 + 아침 조사탭 수동)<br/>⚙️ 자동<br/>🧪3"]
   Y2["Y2 기획·소재 고르기<br/>🙋 대표님 승인·선택"]
   Y3["Y3 비교 시트·대본 작성<br/>🤖 AI 작업"]
   Y3_REVIEW["Y3-검수 시트·대본 검수 (승인 관문 1)<br/>🙋 대표님 승인·선택"]
@@ -22,7 +22,7 @@ flowchart TB
   B1["B1 블로그 주제·검색량 보충<br/>🤖 AI 작업"]
   B2["B2 블로그 초안·대표 이미지 작성<br/>⚙️ 자동"]
   B2_REVIEW["B2-검수 발행 전 2중 검수<br/>⚙️ 자동"]
-  B3["B3 블로그 자동 발행<br/>⚙️ 자동"]
+  B3["B3 블로그 자동 발행<br/>⚙️ 자동<br/>🧪1"]
   B4["B4 구글 색인·쿠팡 실적 수집<br/>⚙️ 자동"]
   B4_REVIEW["B4-검수 주간 3대 경고 점검 (승인 관문)<br/>🤖 AI 작업"]
   end
@@ -41,7 +41,7 @@ flowchart TB
   end
   subgraph SYS["🔁 공통 안전선"]
     direction TB
-  S_REVIEW["🔴 S-검수 공통 규칙·저장·위키 건강 점검<br/>⚙️ 자동<br/>🧪4"]
+  S_REVIEW["S-검수 공통 규칙·저장·위키 건강 점검<br/>⚙️ 자동<br/>🧪2"]
   end
   Y1 --> Y2
   Y2 --> Y3
@@ -106,5 +106,5 @@ flowchart TB
   class C1 stepOk
   class C1_REVIEW gateOk
   class C2 stepOk
-  class S_REVIEW broken
+  class S_REVIEW reviewOk
 ```

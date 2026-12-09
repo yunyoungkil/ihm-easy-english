@@ -30,6 +30,7 @@ import {buildWriterPrompt, resolveClaudeExe, runWriter} from './write-tech-post.
 import {buildReaderRevisionPrompt, reviewBlogDraft} from './reader-review.mjs';
 import {collectSearchConsole} from './search-console.mjs';
 import {collectCoupangReports} from './coupang-reports.mjs';
+import {SEASONAL_RISING_THRESHOLD, TRENDS_CACHE_REL_PATH} from './naver-api-hub.mjs';
 import {syncPaths} from '../loop-data-sync.mjs';
 import {safePull} from '../safe-pull.mjs';
 import {getPillar1ChannelKeywords} from '../pillar1-keywords.mjs';
@@ -38,6 +39,7 @@ export const WRITING_WEEKDAYS = [1, 3, 5]; // allow-literal: 설계 6-2 처음 4
 export const MAX_CONSECUTIVE_REJECTS = 3; // allow-literal: 설계 6-7
 export const DEFAULT_PUBLISH_HOUR_KST = 20; // allow-literal: 새벽 02:00 작성 → 당일 저녁 20:00 예약 공개(약 18시간 선택 검토 여유, 2026-11-28 사용자 확정)
 export const SCHEDULE_BUFFER_TARGET = 3; // allow-literal: 미리 채워 둘 예약 글 권장 버퍼(3~5편, 2026-11-28 사용자 제안)
+export const MAX_TREND_CACHE_AGE_DAYS = 31; // allow-literal: 계절 추세 캐시 최대 유효 기간(1개월)
 
 const DAY_MS = 24 * 60 * 60 * 1000; // allow-literal: 하루 밀리초
 const MIN_SCHEDULE_LEAD_MS = 60 * 1000; // allow-literal: 예약 시각은 현재보다 최소 1분 미래
@@ -243,6 +245,87 @@ async function defaultGitPull({projectDir}) {
   return {ok: true};
 }
 
+/** 직전 연속 미룸(deferred)으로 맨 뒤로 밀린 주제를 모아 무한 재시도를 막는다. */
+function collectTrailingDeferredTopics(runs = []) {
+  const out = new Set();
+  for (let i = runs.length - 1; i >= 0; i -= 1) {
+    const r = runs[i];
+    if (r?.outcome === 'other-pc-ran') continue;
+    if (r?.outcome !== 'deferred') break;
+    if (r?.topicId) out.add(r.topicId);
+  }
+  return out;
+}
+
+/**
+ * 대기열에서 다음 작성 주제를 고른다(2026-12-10 네이버 계절 추세 선점 연결).
+ * - topicPick이 명시되면 그 주제를 그대로 따른다.
+ * - 그렇지 않으면 data/blog/naver-trends-cache.json에서 기준(1.15배) 이상 상승한 주제 중 가장 높은 배수를 우선 고른다(동률은 대기열 앞쪽 우선).
+ * - 직전 연속 미룸(deferred)된 주제는 승격에서 제외해 맨 뒤로 보낸 글감을 다시 집는 무한 반복을 막는다.
+ */
+export function pickNextQueueTopic(
+  queue = [],
+  {
+    topicPick = null,
+    trendsCache = null,
+    now = null,
+    threshold = SEASONAL_RISING_THRESHOLD,
+    maxAgeDays = MAX_TREND_CACHE_AGE_DAYS,
+    skipPromoteTopicIds = new Set(),
+  } = {},
+) {
+  if (!Array.isArray(queue) || queue.length === 0) {
+    return {topic: null, seasonalLift: null, fromTrend: false};
+  }
+  if (topicPick) {
+    return {topic: queue.find((t) => t?.topicId === topicPick) || null, seasonalLift: null, fromTrend: false};
+  }
+  const skipSet = skipPromoteTopicIds instanceof Set ? skipPromoteTopicIds : new Set(skipPromoteTopicIds || []);
+  let fresh = true;
+  if (trendsCache?.updatedAt && now != null) {
+    const updatedMs = Date.parse(trendsCache.updatedAt);
+    const nowMs = now instanceof Date ? now.getTime() : Number(now);
+    if (Number.isFinite(updatedMs) && Number.isFinite(nowMs) && nowMs - updatedMs > maxAgeDays * DAY_MS) {
+      fresh = false;
+    }
+  }
+  if (fresh && trendsCache && typeof trendsCache === 'object') {
+    const liftByTopic = new Map();
+    for (const it of [...(trendsCache.topRising || []), ...(trendsCache.items || [])]) {
+      const tid = it?.topicId;
+      const lift = Number(it?.seasonalLift);
+      if (!tid || !Number.isFinite(lift) || lift < threshold) continue;
+      if (!liftByTopic.has(tid) || lift > liftByTopic.get(tid)) liftByTopic.set(tid, lift);
+    }
+    let bestTopic = null;
+    let bestLift = -Infinity;
+    for (const item of queue) {
+      const tid = item?.topicId;
+      if (!tid || skipSet.has(tid)) continue;
+      const lift = liftByTopic.get(tid);
+      if (lift != null && lift > bestLift) {
+        bestLift = lift;
+        bestTopic = item;
+      }
+    }
+    if (bestTopic) {
+      return {topic: bestTopic, seasonalLift: bestLift, fromTrend: true};
+    }
+  }
+  return {topic: queue[0], seasonalLift: null, fromTrend: false};
+}
+
+/** 네이버 검색어트렌드 계절 선점 캐시(data/blog/naver-trends-cache.json)를 읽는다. 없거나 손상되면 null. */
+async function defaultReadTrendsCache(projectDir) {
+  const file = path.join(projectDir, TRENDS_CACHE_REL_PATH || 'data/blog/naver-trends-cache.json');
+  if (!existsSync(file)) return null;
+  try {
+    return JSON.parse(await readFile(file, 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
 /** 이번 실행 결과가 담긴 data/blog만 깃에 올린다(담당 PC 검사 없음). */
 function defaultSyncBlogData({projectDir, now, outcome, host}) {
   return syncPaths({
@@ -286,6 +369,7 @@ function buildDeps(deps = {}) {
     syncBlogData: defaultSyncBlogData,
     collectSearchConsole,
     collectCoupangReports,
+    readTrendsCache: defaultReadTrendsCache,
     hostname: () => osHostname(),
     produceHero,
     ...deps,
@@ -469,7 +553,15 @@ export async function runTechOnce({
     if (!queue.length) {
       return recordAndReturn({date, startedAt, outcome: 'queue-empty'});
     }
-    const topic = topicPick ? queue.find((t) => t?.topicId === topicPick) : queue[0];
+    const priorRuns = await d.readRuns(blogDir);
+    const trendsCache = topicPick ? null : await d.readTrendsCache(projectDir);
+    const picked = pickNextQueueTopic(queue, {
+      topicPick,
+      trendsCache,
+      now,
+      skipPromoteTopicIds: collectTrailingDeferredTopics(priorRuns),
+    });
+    const topic = picked.topic;
     if (!topic) {
       return recordAndReturn({date, startedAt, outcome: 'topic-not-in-queue', reasons: [`대기열에 없는 주제입니다: ${topicPick}`]});
     }
@@ -491,7 +583,6 @@ export async function runTechOnce({
     const relDraftPath = draftPath || path.posix.join('data/blog/drafts', `${topicId}.json`);
     absDraftPath = path.resolve(projectDir, relDraftPath);
     // 앞선 실행이 그림 단계에서 멈췄다면 글을 다시 쓰지 않고 남은 초안으로 그림부터 다시 한다(설계 C절).
-    const priorRuns = await d.readRuns(blogDir);
     // 다른 PC가 쉰 날의 other-pc-ran 기록은 이어받기 판단에서 건너뛴다.
     const lastRun = priorRuns.filter((r) => r?.outcome !== 'other-pc-ran').pop();
     let resumed = null;

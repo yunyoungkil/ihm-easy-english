@@ -22,6 +22,28 @@
     }
   },
   {
+    "topicId": "dishwasher-install-conditions-check",
+    "cluster": "큰 가전 설치 전 확인",
+    "kind": "before-buy",
+    "title": "식기세척기 설치 전, 싱크대 공간·수전·배수 3가지",
+    "searchQuery": "식기세척기 설치 조건",
+    "targetKeyword": "식기세척기 설치",
+    "sourceHints": [
+      "삼성전자·LG전자·SK매직 식기세척기 설치 안내 공식 페이지(일반 웹페이지)"
+    ],
+    "productHint": "식기세척기 분배기",
+    "searchVolume": {
+      "keyword": "식기세척기 설치",
+      "pc": 260,
+      "mobile": 870,
+      "total": 1130,
+      "lowerBound": false,
+      "compIdx": "높음",
+      "source": "naver-searchad",
+      "checkedAt": "2026-11-27"
+    }
+  },
+  {
     "topicId": "galaxy-magsafe-card-wallet-check",
     "cluster": "휴대폰 결제·교통카드·액세서리",
     "kind": "before-buy",
@@ -83,28 +105,6 @@
       "pc": 10,
       "mobile": 90,
       "total": 100,
-      "lowerBound": false,
-      "compIdx": "높음",
-      "source": "naver-searchad",
-      "checkedAt": "2026-11-27"
-    }
-  },
-  {
-    "topicId": "dishwasher-install-conditions-check",
-    "cluster": "큰 가전 설치 전 확인",
-    "kind": "before-buy",
-    "title": "식기세척기 설치 전, 싱크대 공간·수전·배수 3가지",
-    "searchQuery": "식기세척기 설치 조건",
-    "targetKeyword": "식기세척기 설치",
-    "sourceHints": [
-      "삼성전자·LG전자·SK매직 식기세척기 설치 안내 공식 페이지(일반 웹페이지)"
-    ],
-    "productHint": "식기세척기 분배기",
-    "searchVolume": {
-      "keyword": "식기세척기 설치",
-      "pc": 260,
-      "mobile": 870,
-      "total": 1130,
       "lowerBound": false,
       "compIdx": "높음",
       "source": "naver-searchad",

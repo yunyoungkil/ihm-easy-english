@@ -1822,6 +1822,32 @@
           "at": "2026-12-09T22:55:12+09:00"
         }
       ]
+    },
+    {
+      "id": "test-20261210-1",
+      "kind": "test",
+      "title": "가전 블로그 무인 발행·중복 차단 실전 확인",
+      "detail": "가전 블로그 무인 발행·중복 차단 실전 확인 (대상: scripts/blog/tech-run.mjs)",
+      "stageIds": [
+        "B3"
+      ],
+      "createdAt": "2026-12-10T01:28:04+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Gemini 4 Neon",
+      "source": "auto-test:blog-auto",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "checkOn": "2026-12-11",
+      "route": "now",
+      "comments": [
+        {
+          "text": "실전 위험 구역(blog-auto) 변경으로 자동 생성됨. 사람·실화면 확인 후 근거와 함께 닫습니다.",
+          "by": "AI",
+          "at": "2026-12-10T01:28:04+09:00"
+        }
+      ],
+      "autoZone": "blog-auto"
     }
   ],
   "todoComments": {
@@ -2882,6 +2908,22 @@
       "startedAt": "2026-12-10T00:08:41+09:00",
       "endedAt": "2026-12-10T00:19:22+09:00",
       "actualMin": 11,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
+    },
+    {
+      "id": "time-20261210-2",
+      "task": "정리 후보 4건(계절 추세 우선 연결·지도 보강·진단 초안 표 삭제) 처리 및 마무리",
+      "estimateMin": [
+        10,
+        25
+      ],
+      "startedAt": "2026-12-10T01:25:56+09:00",
+      "endedAt": "2026-12-10T01:31:27+09:00",
+      "actualMin": 6,
       "memoId": "",
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",

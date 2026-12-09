@@ -24,6 +24,7 @@ import {
   countUpcomingScheduledPosts,
   fillScheduleBuffer,
   pickMatchingProduct,
+  pickNextQueueTopic,
   runTechOnce,
 } from '../blog/tech-run.mjs';
 
@@ -1267,5 +1268,66 @@ test('runTechOnce: 글쓰기 전 0.1초 방화벽이 출처 누락 또는 기발
     const r2 = await runTechOnce({projectDir, now: KST_WED_2AM, deps: d2.deps});
     assert.equal(r2.outcome, 'firewall-blocked');
     assert.equal(d2.calls.runWriter, 0);
+  });
+});
+
+test('pickNextQueueTopic & runTechOnce: 계절 상승(1.15배+) 주제를 자동 우선 선택하되 명시 지정·오래된 캐시·직전 미룸 주제는 안전하게 지킨다(2026-12-10)', async () => {
+  const q = [makeTopic('cold-topic'), makeTopic('rising-2nd'), makeTopic('rising-top')];
+  const freshCache = {
+    updatedAt: '2026-12-08T22:34:21+09:00',
+    items: [
+      {topicId: 'cold-topic', seasonalLift: 0.82},
+      {topicId: 'rising-2nd', seasonalLift: 1.6},
+      {topicId: 'rising-top', seasonalLift: 1.87},
+    ],
+  };
+  const now = new Date('2026-12-10T02:00:00+09:00');
+
+  // 1) 가장 높은 상승 배수(1.87) 우선 선택
+  const rTop = pickNextQueueTopic(q, {trendsCache: freshCache, now});
+  assert.equal(rTop.topic?.topicId, 'rising-top');
+  assert.equal(rTop.fromTrend, true);
+  assert.equal(rTop.seasonalLift, 1.87);
+
+  // 2) 명시 topicPick이 있으면 계절 상승보다 우선
+  const rPick = pickNextQueueTopic(q, {topicPick: 'cold-topic', trendsCache: freshCache, now});
+  assert.equal(rPick.topic?.topicId, 'cold-topic');
+  assert.equal(rPick.fromTrend, false);
+
+  // 3) 직전 연속 미룸(deferred)된 주제는 승격 제외 → 다음 상승 주제 선택
+  const rSkip = pickNextQueueTopic(q, {trendsCache: freshCache, now, skipPromoteTopicIds: new Set(['rising-top'])});
+  assert.equal(rSkip.topic?.topicId, 'rising-2nd');
+  assert.equal(rSkip.fromTrend, true);
+
+  // 4) 31일 초과 낡은 캐시는 무시하고 대기열 맨 앞 선택
+  const rStale = pickNextQueueTopic(q, {trendsCache: freshCache, now: new Date('2027-02-01T02:00:00+09:00')});
+  assert.equal(rStale.topic?.topicId, 'cold-topic');
+  assert.equal(rStale.fromTrend, false);
+
+  // 5) runTechOnce 실제 연결: 캐시가 있으면 뒤쪽의 상승 주제를 자동으로 먼저 작성·예약
+  await withProject(async (projectDir, blogDir) => {
+    await writeFile(path.join(blogDir, 'tech-queue.json'), JSON.stringify([makeTopic('cold-first'), makeTopic('seasonal-star')]));
+    await writeFile(
+      path.join(blogDir, 'naver-trends-cache.json'),
+      JSON.stringify({
+        updatedAt: '2026-11-24T01:00:00+09:00',
+        items: [
+          {topicId: 'cold-first', seasonalLift: 0.8},
+          {topicId: 'seasonal-star', seasonalLift: 1.65},
+        ],
+      }),
+    );
+    const chosen = [];
+    const d = makeBaseDeps({
+      buildWriterPrompt: async (topic, {draftPath}) => {
+        chosen.push(topic.topicId);
+        return `PROMPT:${topic.topicId}:${draftPath}`;
+      },
+      runWriter: async () => ({ok: true, draft: makeDraft('seasonal-star')}),
+    });
+    const res = await runTechOnce({projectDir, now: KST_WED_2AM, deps: d.deps});
+    assert.equal(res.outcome, 'published');
+    assert.equal(res.topicId, 'seasonal-star');
+    assert.deepEqual(chosen, ['seasonal-star']);
   });
 });

@@ -513,9 +513,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-10T11:46:53+09:00",
+      "evidence": "12/06~12/10 5일 실측 완료(studio-import-log.json): 12/06 6개 중 1건 따옴표 깨짐(재다운로드로 해결) 이후 12/07(7개)·12/08(6개)·12/09(6개)·12/10(6개) 4일 연속 25개 파일 깨짐 0건. 현 요청문과 깨진 파일 안내 방식 유지 충분",
       "route": "now",
       "comments": [
         {
@@ -1848,6 +1848,30 @@
         }
       ],
       "autoZone": "blog-auto"
+    },
+    {
+      "id": "bug-20261210-1",
+      "kind": "bug",
+      "title": "다른 PC(UA9AKL2) 미커밋 지식서랍 파일 커밋·푸시 필요(이 PC 대시보드 기동 실패)",
+      "detail": "12/09 밤 DESKTOP-UA9AKL2에서 구현한 지식서랍 v2(2026-12-09-plan-drawer-edit-and-external-ai)와 시각·모션 통합 루프(2026-12-09-plan-visual-motion-reference-loop)가 discussions.json과 youtube-analytics-server.mjs(0fa1ec6e)에만 올라오고, 짝 파일인 scripts/design-drawer.mjs(13개 함수 누락)·scripts/tests/design-drawer.test.mjs·scripts/tests/owner-write-push.test.mjs(및 관련 pc-sync·정책 문서)가 미커밋 상태로 남아 이 PC에서 포트 3001 서버가 기동 실패함. UA9AKL2 다음 브리핑 최우선으로 git status 확인 → 빠진 파일 전부 커밋·푸시 → npm test 및 test-client-syntax.mjs 통과 확인 후 이 메모를 근거와 함께 닫을 것.",
+      "stageIds": [
+        "S_REVIEW"
+      ],
+      "createdAt": "2026-12-10T12:22:28+09:00",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "어떻게: UA9AKL2 PC에서 git status로 미커밋 상태인 scripts/design-drawer.mjs·시험 파일·정책 문서를 확인해 커밋·푸시하고, 자동 검사 통과를 확인한 뒤 이 메모를 닫습니다. 얼마나: 3~5분(짐작). 왜 바로 처리: 현재 원격 기준 서버 파일과 짝 파일이 어긋나 다른 PC에서 대시보드 서버가 켜지지 않는 상태입니다.",
+          "by": "AI",
+          "at": "2026-12-10T12:22:28+09:00"
+        }
+      ]
     }
   ],
   "todoComments": {

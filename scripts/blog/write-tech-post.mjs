@@ -24,6 +24,7 @@ import {DISCLOSURE} from './check-post.mjs';
 import {formatBenchmarkPromptSection, formatEnglishBenchmarkPromptSection} from './benchmark-summary.mjs';
 import {formatTopPostGapsPromptSection} from './top-posts-gaps.mjs';
 import {formatVolume, normalizeKeyword} from './keyword-volume.mjs';
+import {loadFilteredOldScQueries} from './old-sc-queries.mjs';
 import {getPillar1ChannelKeywords} from '../pillar1-keywords.mjs';
 import {
   collectRecentUsedDrawerIds,
@@ -162,35 +163,61 @@ async function readJsonSafe(filePath) {
   }
 }
 
-async function readOldScMatchingQueries(projectDir, tokens, mainNorm) {
-  const dir = path.join(projectDir, 'data', 'blog', 'sources');
-  if (!existsSync(dir) || !tokens.length) return [];
-  const matches = [];
-  try {
-    const files = readdirSync(dir).filter((f) => /^old-sc-queries-.*\.csv$/i.test(f));
-    for (const file of files) {
-      const raw = await readFile(path.join(dir, file), 'utf8');
-      for (const line of raw.split(/\r?\n/).slice(1)) {
-        const cols = line.split(',');
-        const q = String(cols[0] || '').replace(/^"|"$/g, '').trim();
-        const clicks = Number(cols[1] || 0);
-        if (!q || normalizeKeyword(q) === mainNorm) continue;
-        const low = q.toLowerCase();
-        const hits = tokens.filter((t) => low.includes(t)).length;
-        if (hits >= 1) matches.push({q, score: hits * 100 + (Number.isFinite(clicks) ? clicks : 0)});
-      }
-    }
-  } catch {
-    return [];
+const GENERIC_TOPIC_STOPWORDS = new Set([
+  '설치', '방법', '공간', '확인', '이유', '조건', '차이', '주의', '비교', '오류',
+  '안됨', '방지', '체크', '정리', '가이드', '최소', '필수', '여유', '사용', '해결',
+  '순서', '카드', '영어', '발음', '규칙', '원리', '단어', '표현', '가지', '진짜', '연습', '훈련',
+]);
+
+// 다른 기기 키워드가 일반 단어('설치'·'방법') 하나로 섞여 들어오는 교차 오염을 막는다(2026-12-10 검수 수정).
+const APPLIANCE_SUBJECT_GROUPS = [
+  ['세탁기', '건조기'],
+  ['냉장고', '김치냉장고'],
+  ['식기세척기'],
+  ['에어컨'],
+  ['청소기'],
+  ['에어프라이어'],
+  ['케이스'],
+  ['교통카드', '삼성페이', '애플페이', '맥세이프', '카드지갑', 'nfc'],
+  ['보조배터리'],
+  ['홈캠'],
+  ['미러링', 'tv'],
+];
+
+function hasConflictingApplianceSubject(candidateText, topicText) {
+  const candLow = String(candidateText || '').toLowerCase();
+  const topicLow = String(topicText || '').toLowerCase();
+  for (const group of APPLIANCE_SUBJECT_GROUPS) {
+    const candHas = group.some((kw) => candLow.includes(kw));
+    if (!candHas) continue;
+    const topicHas = group.some((kw) => topicLow.includes(kw));
+    if (!topicHas) return true;
   }
-  matches.sort((a, b) => b.score - a.score);
-  return matches.map((m) => m.q);
+  return false;
+}
+
+async function readOldScMatchingQueries(projectDir, specificTokens, allTokens, mainNorm, topicText) {
+  if (!allTokens.length) return [];
+  const res = await loadFilteredOldScQueries({projectDir});
+  if (res.missing || !Array.isArray(res.kept) || res.kept.length === 0) return [];
+  const matches = [];
+  for (const row of res.kept) {
+    const q = String(row?.query || '').trim();
+    if (!q || normalizeKeyword(q) === mainNorm) continue;
+    if (hasConflictingApplianceSubject(q, topicText)) continue;
+    const low = q.toLowerCase();
+    const specHits = specificTokens.filter((t) => low.includes(t)).length;
+    const allHits = allTokens.filter((t) => low.includes(t)).length;
+    if (specificTokens.length > 0 ? specHits < 1 : allHits < 2) continue;
+    matches.push({s: q, score: specHits * 200 + allHits * 30 + Math.min(80, Number(row.clicks || 0))});
+  }
+  return matches;
 }
 
 /**
  * 두 블로그(가전·영어) 공통 키워드·서브 롱테일 브리프를 이미 쌓인 로컬 데이터에서 조립한다(새 유료 도구 0).
- * - 가전: 대기열 주 검색어 + 기둥 1 가전블로그 연관어 + 네이버 계절 추세 + 옛 서치 콘솔 클릭어
- * - 영어: 주 검색어 + 기둥 1 영어블로그 81묶음 + 11/28 영어 벤치마크 14편 + 유튜브 경쟁 154편 시청자 고민
+ * - 가전: 대기열 주 검색어 + 기둥 1 가전블로그 연관어 + 네이버 계절 추세 + 옛 서치 콘솔 클릭어(금융·개발 잡음 필터 적용)
+ * - 영어: 주 검색어 + 기둥 1 영어블로그 81묶음 + 11/28 영어 벤치마크 14편 + 유튜브 경쟁 154편 시청자 고민(entries)
  */
 export async function buildBlogKeywordBrief({
   blog = 'tech',
@@ -200,22 +227,15 @@ export async function buildBlogKeywordBrief({
   const isEnglish = blog === 'english';
   const mainKeyword = String(topic?.targetKeyword || topic?.searchQuery || topic?.title || '').trim();
   const mainNorm = normalizeKeyword(mainKeyword);
+  const topicText = `${mainKeyword} ${topic?.title || ''} ${topic?.searchQuery || ''}`.trim();
   const tokens = [...new Set([
     ...tokenizeKeyword(mainKeyword),
     ...tokenizeKeyword(topic?.title || ''),
     ...tokenizeKeyword(topic?.searchQuery || ''),
   ])];
+  const specificTokens = tokens.filter((t) => !GENERIC_TOPIC_STOPWORDS.has(t));
 
-  const subPool = [];
-  const seen = new Set(mainNorm ? [mainNorm] : []);
-  const pushSub = (raw) => {
-    const s = String(raw || '').trim();
-    const n = normalizeKeyword(s);
-    if (!s || !n || seen.has(n) || s.length < 3 || s.length > 48) return;
-    seen.add(n);
-    subPool.push(s);
-  };
-
+  const candidatePool = [];
   // 1) 기둥 1 키워드 씨앗·롱테일·연관어 (getPillar1ChannelKeywords 실제 구조: seeds[], longtails[])
   try {
     const p1 = getPillar1ChannelKeywords(projectDir, isEnglish ? '영어블로그' : '가전블로그');
@@ -231,14 +251,21 @@ export async function buildBlogKeywordBrief({
         ];
       }),
     ].filter(Boolean);
-    const scored = [];
-    for (const s of allTerms) {
-      const low = String(s).toLowerCase();
-      const hits = tokens.filter((t) => low.includes(t)).length;
-      if (hits > 0) scored.push({s: String(s), hits});
+    for (const raw of allTerms) {
+      const s = String(raw).trim();
+      if (!s) continue;
+      if (!isEnglish && hasConflictingApplianceSubject(s, topicText)) continue;
+      const low = s.toLowerCase();
+      const specHits = specificTokens.filter((t) => low.includes(t)).length;
+      const allHits = tokens.filter((t) => low.includes(t)).length;
+      if (isEnglish) {
+        if (allHits < 1) continue;
+        candidatePool.push({s, score: specHits * 200 + allHits * 40});
+      } else {
+        if (specificTokens.length > 0 ? specHits < 1 : allHits < 2) continue;
+        candidatePool.push({s, score: specHits * 200 + allHits * 35});
+      }
     }
-    scored.sort((a, b) => b.hits - a.hits);
-    for (const it of scored.slice(0, 8)) pushSub(it.s);
   } catch {
     // 기둥 1 파일 없으면 건너뜀
   }
@@ -248,23 +275,25 @@ export async function buildBlogKeywordBrief({
   let benchmarkNote = '';
 
   if (!isEnglish) {
-    // 2) 네이버 계절 추세
+    // 2) 네이버 계절 추세(0.00배 같은 무의미 수치는 제외)
     const trends = await readJsonSafe(path.join(projectDir, 'data', 'blog', 'naver-trends-cache.json'));
     const trendList = [...(trends?.topRising || []), ...(trends?.items || [])];
     const matchTrend = trendList.find((it) =>
       (topic?.topicId && it?.topicId === topic.topicId)
       || (mainNorm && normalizeKeyword(it?.targetKeyword) === mainNorm),
     );
-    if (matchTrend && Number.isFinite(Number(matchTrend.seasonalLift))) {
-      seasonalNote = `네이버 계절 추세 ${Number(matchTrend.seasonalLift).toFixed(2)}배(${matchTrend.targetKeyword || mainKeyword})`;
+    const lift = Number(matchTrend?.seasonalLift);
+    if (matchTrend && Number.isFinite(lift) && lift > 0) {
+      seasonalNote = `네이버 계절 추세 ${lift.toFixed(2)}배(${matchTrend.targetKeyword || mainKeyword})`;
     }
-    // 3) 옛 서치 콘솔 클릭어
-    const oldQueries = await readOldScMatchingQueries(projectDir, tokens, mainNorm);
-    for (const q of oldQueries.slice(0, 6)) pushSub(q);
+    // 3) 옛 서치 콘솔 클릭어(잡음 차단 후 기둥 1 후보와 단일 점수 순위로 통합)
+    const oldMatches = await readOldScMatchingQueries(projectDir, specificTokens, tokens, mainNorm, topicText);
+    candidatePool.push(...oldMatches);
   } else {
-    // 2) 유튜브 경쟁 154편 시청자 고민(audience-needs.json)
+    // 2) 유튜브 경쟁 154편 시청자 고민(audience-needs.json 실제 키: entries[])
     const needs = await readJsonSafe(path.join(projectDir, 'data', 'youtube', 'competitor-hub-v2', 'audience-needs.json'));
     const candidates = [
+      ...(Array.isArray(needs?.entries) ? needs.entries : []),
       ...(Array.isArray(needs?.topPainPoints) ? needs.topPainPoints : []),
       ...(Array.isArray(needs?.questions) ? needs.questions : []),
       ...(Array.isArray(needs?.items) ? needs.items : []),
@@ -274,19 +303,39 @@ export async function buildBlogKeywordBrief({
       const text = typeof item === 'string' ? item : (item?.question || item?.text || item?.pain || item?.summary || '');
       if (!text) continue;
       const low = text.toLowerCase();
-      const hits = tokens.filter((t) => low.includes(t)).length;
-      if (hits > 0) qScored.push({text: text.trim(), hits});
+      const specHits = specificTokens.filter((t) => low.includes(t)).length;
+      const allHits = tokens.filter((t) => low.includes(t)).length;
+      if (allHits < 1) continue;
+      const occ = Number(item?.occurrences || 0);
+      qScored.push({text: text.trim(), score: specHits * 200 + allHits * 30 + (Number.isFinite(occ) ? occ * 5 : 0)});
     }
-    qScored.sort((a, b) => b.hits - a.hits);
-    audienceQuestions = qScored.slice(0, 3).map((x) => x.text);
+    qScored.sort((a, b) => b.score - a.score);
+    const seenQ = new Set();
+    for (const x of qScored) {
+      if (seenQ.has(x.text)) continue;
+      seenQ.add(x.text);
+      audienceQuestions.push(x.text);
+      if (audienceQuestions.length >= 3) break;
+    }
     // 3) 11/28 영어 벤치마크 14편 요약
     benchmarkNote = await formatEnglishBenchmarkPromptSection({projectDir});
+  }
+
+  candidatePool.sort((a, b) => b.score - a.score);
+  const subPool = [];
+  const seen = new Set(mainNorm ? [mainNorm] : []);
+  for (const {s} of candidatePool) {
+    const n = normalizeKeyword(s);
+    if (!s || !n || seen.has(n) || s.length < 3 || s.length > 48) continue;
+    seen.add(n);
+    subPool.push(s);
+    if (subPool.length >= 4) break;
   }
 
   return {
     blog: isEnglish ? 'english' : 'tech',
     mainKeyword,
-    subLongtails: subPool.slice(0, 4),
+    subLongtails: subPool,
     seasonalNote,
     audienceQuestions,
     benchmarkNote,

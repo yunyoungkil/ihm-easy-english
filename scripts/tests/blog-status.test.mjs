@@ -240,10 +240,11 @@ test('buildEffectiveRpmSummary 및 summarizeBlogStatus 애드센스 실측·심�
     range: {startDate: '2026-11-12', endDate: '2026-12-09'},
     alerts: {hasSevere: true, items: [{severity: 'SEVERE'}]},
     report: {
-      totals: {pageViews: 77, activeViewViewability: 0.4},
+      // 다른 사이트가 섞인 계정 전체 합계(3152)가 우리 두 블로그 숫자로 잘못 노출되면 안 된다(안전선 L04)
+      totals: {pageViews: 3152, activeViewViewability: 0.3853},
       byDomain: {
         'tech.d40m.com': {pageViews: 42, impressions: 5, activeViewViewability: 0.4, estimatedEarnings: 0.06},
-        'english.d40m.com': {pageViews: 35, impressions: 0, activeViewViewability: null, estimatedEarnings: 0},
+        'english.d40m.com': {pageViews: 35, impressions: 0, activeViewViewability: 0, estimatedEarnings: 0},
       },
     },
   };
@@ -278,6 +279,7 @@ test('buildEffectiveRpmSummary 및 summarizeBlogStatus 애드센스 실측·심�
     adsenseReports: adsense,
     now: new Date('2026-12-10T12:00:00+09:00'),
   });
-  assert.match(statusLine, /애드센스 28일 페이지뷰 77·가시성 40%/);
+  assert.match(statusLine, /애드센스 28일 가전 PV 42\(가시성 40%\)·영어 PV 35/);
+  assert.doesNotMatch(statusLine, /3152/);
   assert.match(statusLine, /애드센스 심각 경고 감지/);
 });

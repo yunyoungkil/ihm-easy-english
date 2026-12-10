@@ -171,13 +171,30 @@ export function summarizeBlogStatus({
     parts.push(`쿠팡 28일 블로그 링크 클릭 ${b.clicks ?? 0}·주문 ${b.orders ?? 0}·수수료 ${b.commission ?? 0}원${acct}(${String(coupangReports.collectedAt || '').slice(0, 10)} 수집)`);
   }
 
-  // 구글 애드센스 실적·경고(읽기 전용 API v2, 드라이브 공유, 2026-12-10). 실측 숫자만 쓴다.
+  // 구글 애드센스 실적·경고(읽기 전용 API v2, 드라이브 공유, 2026-12-10).
+  // 계정 전체 합계(totals)에는 다른 사이트가 섞이므로 우리 두 블로그(byDomain) 숫자를 우선 분리해 표시한다(안전선 L04).
+  const adsenseByDomain = adsenseReports?.report?.byDomain || adsenseReports?.byDomain || {};
   const adsenseTotals = adsenseReports?.report?.totals || adsenseReports?.totals || null;
-  if (adsenseReports?.range && adsenseTotals) {
-    const pvs = adsenseTotals.pageViews;
-    const av = adsenseTotals.activeViewViewability;
-    const avText = Number.isFinite(Number(av)) ? `·가시성 ${Math.round(Number(av) * 100)}%` : '';
-    parts.push(`애드센스 28일 페이지뷰 ${pvs ?? '미확인'}${avText}(${String(adsenseReports.collectedAt || '').slice(0, 10)} 수집)`);
+  if (adsenseReports?.range && (adsenseByDomain['tech.d40m.com'] || adsenseByDomain['english.d40m.com'] || adsenseTotals)) {
+    const techAd = adsenseByDomain['tech.d40m.com'] || null;
+    const engAd = adsenseByDomain['english.d40m.com'] || null;
+    const fmtAv = (d) => (
+      d && Number(d.impressions || 0) > 0 && Number.isFinite(Number(d.activeViewViewability))
+        ? `(가시성 ${Math.round(Number(d.activeViewViewability) * 100)}%)`
+        : ''
+    );
+    const collectedDay = String(adsenseReports.collectedAt || '').slice(0, 10);
+    if (techAd || engAd) {
+      const domParts = [];
+      if (techAd) domParts.push(`가전 PV ${techAd.pageViews ?? '미확인'}${fmtAv(techAd)}`);
+      if (engAd) domParts.push(`영어 PV ${engAd.pageViews ?? '미확인'}${fmtAv(engAd)}`);
+      parts.push(`애드센스 28일 ${domParts.join('·')}(${collectedDay} 수집)`);
+    } else if (adsenseTotals) {
+      const pvs = adsenseTotals.pageViews;
+      const av = adsenseTotals.activeViewViewability;
+      const avText = Number.isFinite(Number(av)) ? `·가시성 ${Math.round(Number(av) * 100)}%` : '';
+      parts.push(`애드센스 28일 계정 전체 페이지뷰 ${pvs ?? '미확인'}${avText}(${collectedDay} 수집)`);
+    }
     if (adsenseReports.alerts?.hasSevere) {
       parts.push('애드센스 심각 경고 감지(즉시 확인 필요)');
     }

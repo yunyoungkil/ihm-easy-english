@@ -367,7 +367,10 @@ test('buildBlogKeywordBrief: 가전·영어 로컬 데이터에서 서브 롱테
     );
     await writeFile(
       path.join(dir, 'data', 'youtube', 'competitor-hub-v2', 'audience-needs.json'),
-      JSON.stringify({topPainPoints: [{question: '영어 발음 끝소리 S가 왜 즈로 들리나요?'}]}),
+      JSON.stringify({
+        version: 1,
+        entries: [{id: 'q1', type: 'question', text: '영어 발음 끝소리 S가 왜 즈로 들리나요?', occurrences: 3}],
+      }),
       'utf8',
     );
     const brief = await buildBlogKeywordBrief({
@@ -381,6 +384,45 @@ test('buildBlogKeywordBrief: 가전·영어 로컬 데이터에서 서브 롱테
     const section = formatKeywordBriefPromptSection(brief);
     assert.ok(section.includes('서브 롱테일 후보'));
     assert.ok(section.includes('시청자 실제 막힘 질문'));
+
+    // 가전 교차 기기 오염 차단(냉장고·케이스 글에 세탁기 설치 키워드 혼입 금지) + 0.00배 계절 추세 제외 + 금융 잡음 차단
+    await mkdir(path.join(dir, 'data', 'blog', 'sources'), {recursive: true});
+    await writeFile(
+      path.join(dir, 'data', 'keywords', 'pillar1-keywords.json'),
+      JSON.stringify({
+        version: 1,
+        seeds: [
+          {
+            seed: '세탁기 설치',
+            tag: '가전블로그',
+            longtails: [
+              {text: '세탁기 설치 공간', isLongtail: true},
+              {text: '세탁기 설치 방법', isLongtail: true},
+            ],
+          },
+        ],
+      }),
+      'utf8',
+    );
+    await writeFile(
+      path.join(dir, 'data', 'blog', 'naver-trends-cache.json'),
+      JSON.stringify({items: [{topicId: 'fridge-1', targetKeyword: '냉장고 설치 공간', seasonalLift: 0}]}),
+      'utf8',
+    );
+    await writeFile(
+      path.join(dir, 'data', 'blog', 'sources', 'old-sc-queries-2026-11-25.csv'),
+      '검색어,클릭,노출\n"냉장고 설치 여유 공간 cm",12,90\n"냉장고 커버드콜 ETF",99,500\n',
+      'utf8',
+    );
+    const fridgeBrief = await buildBlogKeywordBrief({
+      blog: 'tech',
+      topic: {topicId: 'fridge-1', targetKeyword: '냉장고 설치 공간', title: '냉장고 설치 공간, 벽·천장 최소 여유'},
+      projectDir: dir,
+    });
+    assert.equal(fridgeBrief.subLongtails.some((s) => s.includes('세탁기')), false);
+    assert.equal(fridgeBrief.subLongtails.some((s) => s.includes('커버드콜')), false);
+    assert.ok(fridgeBrief.subLongtails.includes('냉장고 설치 여유 공간 cm'));
+    assert.equal(fridgeBrief.seasonalNote, '');
   } finally {
     await rm(dir, {recursive: true, force: true});
   }

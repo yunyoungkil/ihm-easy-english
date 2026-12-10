@@ -12,7 +12,7 @@
    - **고정 형식**: 핵심 원리 **3줄** + 우리 식 적용 번역 **1줄**(3060 국내파 기준) + 시각 연출 영상 시점 지정(**최대 3곳**, 앞뒤 ±1초 버퍼)으로 정리한다(유료 호출·웹 봇 클릭 없음).
    - **23개 안전선 자동 격리**: 학술 전문용어·경험 날조·과장 숫자·저작권 복제 등 안전선에 걸리는 기법은 `버릴 점(discardPoints)`으로 자동 분리한다.
    - **중복 원리 카드 보강**: 같은 원리 카드가 이미 있으면 기존 원문을 보존한 채 아래에 사례·그림을 덧붙여 보강하고, 들어온 항목은 `merged`로 마감한다.
-4. **기존 위키·외부 참고자료 경로 색인 (원문 복사 없음)**: 기존 위키 핵심 문서 7건(`knowledge/creator-voice-card.md`, `knowledge/pedagogy-toolbox-2026-11-26.md`, `knowledge/video-effects-toolbox-2026-11-23.md`, `knowledge/click-references.md`, `knowledge/ai-craft-research-2026-11-21.md`, `knowledge/visual-reference-analysis.md`, `knowledge/blog-seo-affiliate-research-2026-11-26.md`)과 외부 참고자료 3건(`public/reference/anthropic_intro.gif`, `public/reference/blog-benchmarks-2026-11-28`, `public/reference/analysis_reference/영상편집에 관한 분석 자료`)을 원문 복사 없이 경로 색인으로 연결한다.
+4. **기존 위키·외부 참고자료 경로 색인 (원문 복사 없음)**: 기존 위키 핵심 문서 7건(`knowledge/creator-voice-card.md`, `knowledge/pedagogy-toolbox-2026-11-26.md`, `knowledge/video-effects-toolbox-2026-11-23.md`, `knowledge/click-references.md`, `knowledge/ai-craft-research-2026-11-21.md`, `knowledge/visual-reference-analysis.md`, `knowledge/blog-seo-affiliate-research-2026-11-26.md`)과 외부 참고자료 4건(`public/reference/anthropic_intro.gif`, `public/reference/blog-benchmarks-2026-11-28`, `public/reference/analysis_reference/영상편집에 관한 분석 자료`, `public/reference/analysis_reference/분석완료/Kallaway_유튜브성장_스토리텔링_연출벤치마킹`)을 원문 복사 없이 경로 색인으로 연결한다.
 5. **루프 연결 및 4기준 자동 선별·사전 차단 (`4-1`~`4-3`)**:
    - **Y1(재료 모으기)**: 대표님이 준 자료만 수시 입력한다(새벽 자동 수집에는 넣지 않는다).
    - **Y2·Y3·Y4 / B2·E2(기획·시트·제작·블로그) 4기준 자동 선별**: ① 현재 단계·의도 일치, ② 직전 2~3편 중복 배제(탈템플릿), ③ 보류(`hold`) 제외 + 잘 맞음 1~2장 & 새 카드 1장 조합, ④ 충돌·같은 원리 중복 제거 및 억지 적용 금지(맞는 카드 없으면 `해당 없음`).
@@ -58,3 +58,32 @@
    - ② **우리 채널 대조**: 3060 국내파 타깃, 고정 안전선 23개, 우리 채널 실측(조회·클릭·색인·수익화 단계)에 실제로 맞는지 따진다.
    - ③ **실전 결과 확인**: 이미 써 본 카드라면 `outcomes`/`verdict`와 실전 학습 메모를 함께 본다.
 4. **대표님 보고 형식**: 서랍 지식을 참고해 답할 때는 반드시 **"우리한테 쓸 것"**과 **"사실과 다르거나 우리한테 안 맞아 버릴 것"**을 근거(공식 정책·안전선·실측)와 함께 짧게 나눠 보고한다.
+
+---
+
+## 5. 분석 전 수정 · 외부 AI 항목형 붙여넣기 · 연결 색인 두 갈래 안전 삭제 (2026-12-09 v2 확정)
+
+1. **분석 전 카드 수정 (`editQueuedDrawerItem`)**: 진짜 첫 분석 전 대기 카드(`status === 'queued'`, 기존 `analysis` 없음, 사용 잠금 아님)만 의도 태그·선택 메모를 수정할 수 있으며(재분석 대기 카드 보호), 저장 시 분류·적용 단계를 재계산하고 기존 이미지·본문·분석 요청 상태를 보존한다.
+2. **외부 AI 요청문 복사 & 항목형 답변 붙여넣기 (`buildExternalAiPrompt` · `importExternalAiAnalysis`)**:
+   - 따옴표 깨짐이 잦은 JSON 대신 쉬운 항목형(`[핵심 원리]` 3줄 / `[우리 식 적용 1줄]` / `[버릴 점]` / `[캡처 시점]` / `[전체 핵심]`)으로 받아 저장한다.
+   - 안전선 자동 격리로 원리가 3줄 미만 남으면 붙여넣은 글을 유지한 채 몇 번째 줄이 어떤 안전선에 걸렸는지 한글로 안내한다.
+   - 저장된 **외부 AI 초안(`externalDraft: true`)**은 ① 기존 검증 카드에 자동 합치기 금지 ② 새벽 가전 블로그 무인 글쓰기(`B2·E2`) 자동 선별 기본 제외(`confirmExternalDraftFactCheck` 확정 후 허용) ③ 유튜브 기획 입력에 `[외부 AI 초안 · 팩트체크 필수]` 표시 ④ 시점만 있고 그림이 비어 있으면 `시점 N곳 지정됨 · 그림 캡처 대기` 표시를 붙인다.
+3. **연결 색인 두 갈래 안전 삭제 (`inspectKnowledgeSourceReferences` · `deleteOrHideKnowledgeSourceIndex`)**:
+   - **외부 참고자료 4건**: 공용 안전 삭제 통로(`safeDeleteSyncedPathSync`, 이 PC + 구글 드라이브 폐기 명부 + 오프라인 대기 폐기)로 실제 파일·폴더까지 완전 삭제하고 `removedSourceIndexIds`를 자동 올리기로 동기화한다.
+   - **핵심 위키 문서 7건**: 삭제 전 규칙·양쪽 스킬·자동 시험·위키 참조를 실시간 스캔해 참조 0곳(고아 문서)만 즉시 삭제를 허용하며, 참조가 걸린 핵심 문서는 저장소 검사 깨짐을 막기 위해 `색인 숨김(hiddenSourceIndexIds)` + 참조 목록 안내만 허용한다.
+
+---
+
+## 6. 시각·모션·카메라·전환 레퍼런스 통합 루프 & 제미나이 Gem 원스톱 입력 (2026-12-09 확정)
+
+1. **제미나이 스킬 고정 마스터 프롬프트 & 카드별 요청문 통일 (`buildGeminiGemMasterPrompt` · `buildExternalAiPrompt`)**:
+   - 대시보드 상단 `📋 제미나이 고정 프롬프트 복사` 버튼으로 제미나이 스킬에 저장해 두는 공통 프롬프트를 제공하며, **현재 고정 태그(1줄 2개 · 2줄 6개)와 3줄 내 추가 태그 목록을 실시간 주입**해 `[추천 태그]`까지 함께 출력하게 한다.
+   - 붙여넣기 시(`resolveAndApplyRecommendedTags`) 비슷한 결은 기존 태그로 재사용(유사 중복 차단)하고, 완전히 다른 결의 `새 태그:` 제안(최대 1개 · 안전선 통과 시)은 카드와 3줄 목록에 자동 추가해 다음 프롬프트 복사부터 자동 반영한다.
+   - 제미나이 웹이 실제 화면을 확인하지 못하고 자막만으로 추측한 시점은 `(자막 추정)`으로 정직 표기하도록 강제하고, 로컬 실제 프레임 추출로 시점 어긋남을 실측 검증한다.
+2. **2모드 프레임 추출 엔진 & 오디오 제외 경량 받기 (`parseManualTimestamps` · `buildManualCapturePlan` · `extractManualTimestampFrames`)**:
+   - `[정지]`(단일 시점 1장)와 `[모션]`(구간 또는 단일 시점 연속 4~6장, 1회 최대 30곳·전체 프레임 상한 80장) 2가지 모드로 `public/reference/design-drawer/<id>/manual/`에 분리 저장해 기존 AI 분석 3곳 제한·덮어쓰기와 충돌하지 않게 한다.
+   - 프레임 추출 전용 받기(`ytDlpArgs`)는 오디오 제외 경량 포맷·로그인 없음으로 받고, 오류가 나도 임시 원본 영상은 즉시 삭제하며 `verifyDrawerSafety`가 `manual/` 폴더 잔여 영상까지 검사한다. 재캡처 시 이전 프레임은 `safeDeleteSyncedPathSync`로 구글 드라이브까지 정리한다.
+3. **1클릭 원스톱 입력 & 이미 저장된 카드 보강 (`addOrImportKnowledgeItem` · `/api/design-drawer/capture`)**:
+   - `📋 직접 붙여넣기`나 `🎬 유튜브·영상` 탭에 제미나이 Gem 답변을 붙여넣고 `서랍에 넣기` 1번만 누르면 `[영상 주소]` 자동 추출 → 안전선 사전 검증(오류 시 쓰레기 카드 미생성) → `[외부 AI 초안]` 저장 → 시점 프레임 자동 추출까지 한 번에 처리한다(`yt-dlp` 미설치 PC에서는 카드 저장을 유지한 채 설치 안내 경고만 표시).
+   - `분석 대기`뿐 아니라 이미 `원리 준비됨` / `외부 AI 초안` 상태인 카드에도 `📋 요청문 복사` · `📥 외부 AI 답 보강` · `📸 시점 캡처` 버튼을 제공하며, 재입력 시 기존 수동 캡처·실전 학습 메모를 보존한다.
+4. **4곳 소비 루프 직결**: `queryKnowledgeDrawer`(전 에이전트 검색) · `renderSelectedKnowledgePrompt` & `renderDesignDrawerSection`(`Y2·Y3·Y4` 기획/제작) · `prepareKnowledgeAnalysisBatch`(대화창 AI 분석 입력) · `renderDrawerCatalog`(요약 카탈로그) 4곳 전부에 `가져올 기법(techniques)`과 `manualCaptures` 시점 설명·프레임 경로를 연결한다.

@@ -102,10 +102,29 @@ export async function ensureDashboard({
   if (await up()) return '대시보드 켜져 있음';
   const launch = start || (async () => {
     const {spawn} = await import('node:child_process');
-    const child = spawn(process.execPath, [join(projectDir, 'scripts', 'youtube-analytics-server.mjs')], {
-      cwd: projectDir, detached: true, stdio: 'ignore', windowsHide: true,
-    });
-    child.unref();
+    const {closeSync, mkdirSync, openSync} = await import('node:fs');
+    const {homedir} = await import('node:os');
+    let logFd = null;
+    try {
+      const logDir = join(process.env.LOCALAPPDATA || join(homedir(), 'AppData', 'Local'), 'ihm-easy-english');
+      mkdirSync(logDir, {recursive: true});
+      logFd = openSync(join(logDir, 'server.log'), 'a');
+    } catch {
+      logFd = null;
+    }
+    try {
+      const child = spawn(process.execPath, [join(projectDir, 'scripts', 'youtube-analytics-server.mjs')], {
+        cwd: projectDir,
+        detached: true,
+        stdio: logFd != null ? ['ignore', logFd, logFd] : 'ignore',
+        windowsHide: true,
+      });
+      child.unref();
+    } finally {
+      if (logFd != null) {
+        try { closeSync(logFd); } catch { /* 이미 닫힘 */ }
+      }
+    }
   });
   try {
     await launch();

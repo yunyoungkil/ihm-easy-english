@@ -10,10 +10,10 @@
 // 10분마다 자동 실행(작업 스케줄러)과 대화 시작 때 실행(시작 훅·npm run briefing)은 이 파일이 스스로 맞춘다.
 
 import {execFileSync, spawn} from 'node:child_process';
-import {createReadStream, existsSync, mkdirSync, readFileSync, statfsSync, writeFileSync} from 'node:fs';
+import {createReadStream, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, renameSync, rmdirSync, statfsSync, unlinkSync, writeFileSync} from 'node:fs';
 import {copyFile, mkdir, readdir, readFile, rename, rmdir, stat, unlink, utimes, writeFile} from 'node:fs/promises';
 import {homedir, hostname, tmpdir} from 'node:os';
-import {basename, dirname, extname, join} from 'node:path';
+import {basename, dirname, extname, join, resolve} from 'node:path';
 import {createInterface} from 'node:readline';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 
@@ -22,6 +22,7 @@ const projectDir = dirname(dirname(fileURLToPath(import.meta.url)));
 export const SYNC_FOLDER = 'ihm-easy-english-sync';
 export const TASK_NAME = 'ihm-easy-english PC sync';
 export const DELETED_LEDGER_FILE = 'deleted-paths.json';
+export const PENDING_PURGES_FILE = 'pc-sync-pending-purges.json';
 const TMP_SUFFIX = '.pcsync-tmp';
 const MTIME_TOLERANCE_MS = 2000; // allow-literal: 파일 시스템마다 수정 시각 정밀도가 달라 2초 안 차이는 같은 파일로 본다
 const MIN_FREE_BYTES = 10 * 1024 ** 3; // allow-literal: 받기 때문에 이 PC 하드디스크가 10GB 아래로 내려가면 멈춘다(221GB 노트북, 2026-11-24)
@@ -340,6 +341,170 @@ export async function purgePath({targetRel, reason = '', project = projectDir, r
   await writeDeletedLedger(remoteRoot, ledger);
   const applied = await applyDeletedLedger({project, remoteRoot, tracked, deletedItems: ledger.items, log});
   return {path: norm, deletedAt, ...applied};
+}
+
+function pendingPurgesPath(project = projectDir) {
+  return join(project, '.git', PENDING_PURGES_FILE);
+}
+
+/** 드라이브 미연결 시 로컬(.git 내부, 커밋 제외)에 쌓아 둔 대기 폐기 목록을 읽는다. */
+export function readPendingPurges(project = projectDir) {
+  const p = pendingPurgesPath(project);
+  if (!existsSync(p)) return [];
+  try {
+    const parsed = JSON.parse(readFileSync(p, 'utf8').replace(/^\uFEFF/, ''));
+    return Array.isArray(parsed?.items) ? parsed.items : [];
+  } catch {
+    return [];
+  }
+}
+
+function writePendingPurgesSync(project, items) {
+  const gitDir = join(project, '.git');
+  if (!existsSync(gitDir)) return false;
+  const p = pendingPurgesPath(project);
+  const tmp = p + TMP_SUFFIX;
+  writeFileSync(tmp, `${JSON.stringify({version: 1, items}, null, 2)}\n`, 'utf8');
+  renameSync(tmp, p);
+  return true;
+}
+
+function recordPendingPurgeSync(project, entry) {
+  const items = readPendingPurges(project);
+  const idx = items.findIndex((i) => normalizeSyncTarget(i?.path) === entry.path);
+  if (idx >= 0) items[idx] = entry;
+  else items.push(entry);
+  return writePendingPurgesSync(project, items);
+}
+
+/**
+ * Windows Node v24에서 fs.rmSync가 구글 드라이브 가상 드라이브(G:\) 위에서 C++ 네이티브 크래시(0xC0000409)를
+ * 일으키는 문제를 피하기 위해 lstatSync·readdirSync·unlinkSync·rmdirSync만으로 파일·폴더를 안전 삭제한다(2026-12-09).
+ */
+export function removeTreeSync(target) {
+  let st;
+  try {
+    st = lstatSync(target);
+  } catch (err) {
+    if (err?.code === 'ENOENT') return false;
+    throw err;
+  }
+  if (st.isDirectory() && !st.isSymbolicLink()) {
+    for (const name of readdirSync(target)) {
+      removeTreeSync(join(target, name));
+    }
+    try {
+      rmdirSync(target);
+    } catch (err) {
+      if (err?.code !== 'ENOENT') throw err;
+    }
+    return true;
+  }
+  try {
+    unlinkSync(target);
+  } catch (err) {
+    if (err?.code !== 'ENOENT') throw err;
+  }
+  return true;
+}
+
+/**
+ * 공용 안전 삭제 단일 통로(동기식 · 2026-12-09 bug-20261209-1):
+ * SYNC_ROOTS(videos, output/upload-packages, public/reference 등) 안의 파일·폴더를 지울 때
+ * ① 이 PC에서 지우고 ② 구글 드라이브 폐기 명부(deleted-paths.json) 등록 및 드라이브 사본 삭제까지 한 번에 끝낸다.
+ * 드라이브가 연결되지 않은 PC에서는 .git/pc-sync-pending-purges.json에 대기 등록해 다음 pc-sync 시 pull 전에 먼저 폐기한다.
+ */
+export function safeDeleteSyncedPathSync({
+  projectDir: proj = projectDir,
+  targetRel,
+  reason = '',
+  remoteRoot = undefined,
+  pc = hostname(),
+  now = new Date(),
+} = {}) {
+  const norm = normalizeSyncTarget(targetRel);
+  if (!norm) {
+    throw new Error(`안전 삭제할 수 없는 경로입니다(${targetRel}). 동기화 대상 폴더(videos, public/reference 등) 안의 하위 파일·폴더만 삭제할 수 있습니다.`);
+  }
+  const localAbs = join(proj, ...norm.split('/'));
+  const removedLocal = removeTreeSync(localAbs);
+
+  // 임시 폴더 단위 시험(tmpdir)에서 실제 G:\ 드라이브를 건드리지 않도록, remoteRoot 미지정 시 실제 프로젝트일 때만 findMyDrive를 조회한다.
+  let resolvedRemote = null;
+  if (typeof remoteRoot === 'string' && remoteRoot.trim()) {
+    resolvedRemote = remoteRoot.trim();
+  } else if (remoteRoot === undefined && resolve(proj) === resolve(projectDir)) {
+    const myDrive = findMyDrive();
+    if (myDrive) resolvedRemote = join(myDrive, SYNC_FOLDER);
+  }
+
+  const deletedAt = now.toISOString();
+  const deletedAtMs = now.getTime();
+  const entry = {path: norm, deletedAt, deletedAtMs, by: pc, reason: String(reason || '').trim()};
+  let recordedInDrive = false;
+  let removedRemote = false;
+  let queuedPending = false;
+
+  if (resolvedRemote) {
+    try {
+      mkdirSync(resolvedRemote, {recursive: true});
+      const ledgerPath = join(resolvedRemote, DELETED_LEDGER_FILE);
+      let items = [];
+      if (existsSync(ledgerPath)) {
+        try {
+          const parsed = JSON.parse(readFileSync(ledgerPath, 'utf8').replace(/^\uFEFF/, ''));
+          if (Array.isArray(parsed?.items)) items = parsed.items;
+        } catch { /* 깨진 명부는 새로 쓴다 */ }
+      }
+      const idx = items.findIndex((i) => normalizeSyncTarget(i?.path) === norm);
+      if (idx >= 0) items[idx] = entry;
+      else items.push(entry);
+      const tmp = ledgerPath + TMP_SUFFIX;
+      writeFileSync(tmp, `${JSON.stringify({version: 1, items}, null, 2)}\n`, 'utf8');
+      renameSync(tmp, ledgerPath);
+      recordedInDrive = true;
+
+      const remoteAbs = join(resolvedRemote, 'files', ...norm.split('/'));
+      if (existsSync(remoteAbs)) {
+        removedRemote = removeTreeSync(remoteAbs);
+      }
+    } catch {
+      queuedPending = recordPendingPurgeSync(proj, entry);
+    }
+  } else {
+    queuedPending = recordPendingPurgeSync(proj, entry);
+  }
+
+  return {path: norm, removedLocal, removedRemote, recordedInDrive, queuedPending, deletedAt};
+}
+
+/** 오프라인 상태에서 쌓인 대기 폐기 목록을 드라이브 폐기 명부(deleted-paths.json)에 먼저 반영한다(pull 직전 실행). */
+export async function flushPendingPurges({project = projectDir, remoteRoot, pc = hostname(), tracked = null, log = () => {}} = {}) {
+  const pending = readPendingPurges(project);
+  if (!pending.length) return {flushed: 0, errors: []};
+  const remaining = [];
+  const errors = [];
+  let flushed = 0;
+  for (const item of pending) {
+    try {
+      await purgePath({
+        targetRel: item.path,
+        reason: item.reason || '',
+        project,
+        remoteRoot,
+        pc: item.by || pc,
+        now: new Date(Number.isFinite(Number(item.deletedAtMs)) ? Number(item.deletedAtMs) : Date.now()),
+        tracked,
+        log,
+      });
+      flushed++;
+    } catch (err) {
+      remaining.push(item);
+      errors.push(`${item.path}: ${err.message}`);
+    }
+  }
+  writePendingPurgesSync(project, remaining);
+  return {flushed, errors};
 }
 
 /** 프로젝트 재료를 드라이브와 맞춘다. direction: 'push' | 'pull' */
@@ -1093,6 +1258,12 @@ async function main(argv) {
     }
     let deletedItems = [];
     if (tracked && (cmd === 'sync' || cmd === 'pull' || cmd === 'push')) {
+      const fl = await flushPendingPurges({project: projectDir, remoteRoot, pc, tracked, log});
+      if (fl.flushed) say(`대기 폐기 반영: ${fl.flushed}건`);
+      if (fl.errors.length) {
+        summary.errors += fl.errors.length;
+        summary.errorSamples.push(...fl.errors.slice(0, 5));
+      }
       const ledger = await readDeletedLedger(remoteRoot);
       deletedItems = ledger.items;
       if (deletedItems.length) {

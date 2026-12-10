@@ -24,6 +24,7 @@ import {fileURLToPath} from 'node:url';
 import {hostname, tmpdir} from 'node:os';
 import {promisify} from 'node:util';
 import {findBannedTerms} from './banned-terms.mjs';
+import {safeDeleteSyncedPathSync} from './pc-sync.mjs';
 
 const execFileAsync = promisify(execFile);
 
@@ -56,11 +57,17 @@ export function loadDrawer(projectDir) {
     const customIntents = Array.isArray(j?.customIntents) ? j.customIntents.map((x) => String(x || '').trim()).filter(Boolean) : [];
     const comboSynergies = Array.isArray(j?.comboSynergies) ? j.comboSynergies : [];
     const deletedLog = Array.isArray(j?.deletedLog) ? j.deletedLog : [];
+    const deletedIds = Array.isArray(j?.deletedIds) ? j.deletedIds.map((x) => String(x || '').trim()).filter(Boolean) : [];
+    const removedSourceIndexIds = Array.isArray(j?.removedSourceIndexIds) ? j.removedSourceIndexIds.map((x) => String(x || '').trim()).filter(Boolean) : [];
+    const hiddenSourceIndexIds = Array.isArray(j?.hiddenSourceIndexIds) ? j.hiddenSourceIndexIds.map((x) => String(x || '').trim()).filter(Boolean) : [];
     return {
       items,
       ...(customIntents.length ? {customIntents} : {}),
       ...(comboSynergies.length ? {comboSynergies} : {}),
       ...(deletedLog.length ? {deletedLog} : {}),
+      ...(deletedIds.length ? {deletedIds} : {}),
+      ...(removedSourceIndexIds.length ? {removedSourceIndexIds} : {}),
+      ...(hiddenSourceIndexIds.length ? {hiddenSourceIndexIds} : {}),
     };
   } catch {
     return {items: []};
@@ -75,6 +82,9 @@ export function saveDrawer(projectDir, drawer) {
     ...(Array.isArray(drawer.customIntents) && drawer.customIntents.length ? {customIntents: drawer.customIntents} : {}),
     ...(Array.isArray(drawer.comboSynergies) && drawer.comboSynergies.length ? {comboSynergies: drawer.comboSynergies} : {}),
     ...(Array.isArray(drawer.deletedLog) && drawer.deletedLog.length ? {deletedLog: drawer.deletedLog} : {}),
+    ...(Array.isArray(drawer.deletedIds) && drawer.deletedIds.length ? {deletedIds: drawer.deletedIds} : {}),
+    ...(Array.isArray(drawer.removedSourceIndexIds) && drawer.removedSourceIndexIds.length ? {removedSourceIndexIds: drawer.removedSourceIndexIds} : {}),
+    ...(Array.isArray(drawer.hiddenSourceIndexIds) && drawer.hiddenSourceIndexIds.length ? {hiddenSourceIndexIds: drawer.hiddenSourceIndexIds} : {}),
   };
   writeFileSync(p, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
   const catPath = join(projectDir, DRAWER_CATALOG_REL);
@@ -99,8 +109,8 @@ export function classifyIntentCategories(intent) {
 
 // ---- 지식서랍 1-1: 수시 입력 4종(영상·이미지·블로그/웹·붙여넣기) + 의도 버튼 2줄 ----
 export const KNOWLEDGE_INPUT_KINDS = Object.freeze(['video', 'image', 'web', 'paste']);
-export const KNOWLEDGE_INTENT_LINE1 = Object.freeze(['강의·노하우']);
-export const KNOWLEDGE_INTENT_LINE2 = Object.freeze(['색·배색', '자막·타이포', '모션·전환', '편집 호흡', '썸네일·후킹']);
+export const KNOWLEDGE_INTENT_LINE1 = Object.freeze(['강의·노하우', '대본·스토리텔링']);
+export const KNOWLEDGE_INTENT_LINE2 = Object.freeze(['화면 구도·레이아웃', '모션·전환', '색·배색', '자막·타이포', '편집 호흡', '썸네일·후킹']);
 
 // ---- 지식서랍 1-2: 적용 단계·대기열 묶음(최대 3편)·위키/외부 참고자료 경로 색인 ----
 export const KNOWLEDGE_STAGES = Object.freeze(['Y2', 'Y3', 'Y4', 'B2', 'E2']);
@@ -108,6 +118,9 @@ export const KNOWLEDGE_STATUSES = Object.freeze(['queued', 'analyzing', 'ready',
 export const KNOWLEDGE_QUEUE_BATCH_SIZE = 3; // allow-literal: 대기열 1회 분석 묶음 상한 3편(지식서랍 1-2 확정)
 export const KNOWLEDGE_PRINCIPLES_COUNT = 3; // allow-literal: 핵심 원리 3줄 고정(지식서랍 2-1 확정)
 export const KNOWLEDGE_CAPTURE_MAX = 3; // allow-literal: 영상 캡처 시점 상한 3곳(지식서랍 2-1 확정)
+export const KNOWLEDGE_MANUAL_CAPTURE_MAX = 30; // allow-literal: 수동·Gem 타임스탬프 캡처 상한 30곳(2026-12-09 확정)
+export const KNOWLEDGE_MOTION_FRAMES_PER_POINT = 5; // allow-literal: 모션·전환 1시점 기본 연속 프레임 5장(4~6장)
+export const KNOWLEDGE_MANUAL_TOTAL_FRAMES_MAX = 80; // allow-literal: 수동·모션 1회 추출 전체 프레임 폭증 방지 상한
 export const KNOWLEDGE_CAPTURE_WINDOW_SEC = 1; // allow-literal: 2-0 사전 실측 기반 앞뒤 오차 보정 1초
 export const KNOWLEDGE_RECENT_WINDOW = 3; // allow-literal: 직전 2~3편 중복 배제 기본값 3편(지식서랍 4-1 확정)
 export const KNOWLEDGE_SELECT_MAX = 3; // allow-literal: 단계별 1회 자동 선별 상한 3장(지식서랍 4-1 확정)
@@ -126,6 +139,7 @@ export const KNOWLEDGE_SOURCE_INDEX = Object.freeze([
   {id: 'ref-anthropic-intro', kind: 'reference', title: '모션·타이포 인트로 레퍼런스', path: 'public/reference/anthropic_intro.gif', stages: ['Y3', 'Y4'], categories: ['모션그래픽', '글자 모양'], note: '미연결 외부 참고자료 · 인트로 모션 참고'},
   {id: 'ref-blog-benchmarks', kind: 'reference', title: '블로그 상위 글 벤치마크 22편 참고 폴더', path: 'public/reference/blog-benchmarks-2026-11-28', stages: ['B2', 'E2'], categories: ['강의·노하우'], note: '미연결 외부 참고자료 · 상위 글 호흡 참고'},
   {id: 'ref-video-editing-8', kind: 'reference', title: '영상 스토리텔링·호흡·색감·편집 분석 8편', path: 'public/reference/analysis_reference/영상편집에 관한 분석 자료', stages: ['Y2', 'Y3', 'Y4'], categories: ['화면 구성', '모션그래픽', '색'], note: '미연결 외부 참고자료 · 편집 분석 문서 8편'},
+  {id: 'ref-kallaway-storytelling', kind: 'reference', title: '칼라웨이 유튜브 성장·스토리텔링·연출 분석 8편', path: 'public/reference/analysis_reference/분석완료/Kallaway_유튜브성장_스토리텔링_연출벤치마킹', stages: ['Y2', 'Y3'], categories: ['강의·노하우'], note: '외부 참고자료 · 스토리텔링 전개·시청 심리 8편 (제목·썸네일 규칙 동결 유지)'},
 ]);
 
 const BLOG_STAGE_RE = /블로그|SEO|서치콘솔|애드센스|쿠팡|가전|포스팅|글쓰기/i;
@@ -246,7 +260,7 @@ export function requestDrawerAnalysis(projectDir, ids = [], {cancel = false, now
   return {ok: true, addedIds: idList, requestedIds, remainingSlots: Math.max(0, maxBatch - requestedIds.length)};
 }
 
-/** 위키 핵심 문서 + 미연결 외부 참고자료 3건의 경로 색인(원문 복사 없이 존재 여부만 확인). */
+/** 위키 핵심 문서 + 외부 참고자료 4건의 경로 색인(원문 복사 없이 존재 여부만 확인). */
 const INDEX_IMAGE_EXTS = new Set(['.gif', '.png', '.jpg', '.jpeg', '.webp']);
 const INDEX_TEXT_EXTS = new Set(['.md', '.txt', '.json']);
 const INDEX_MAX_BYTES = 200 * 1024; // allow-literal: 색인 읽기 전용 최대 200KB
@@ -332,8 +346,13 @@ function scanIndexFolder(baseAbs, dirAbs = baseAbs, depth = 0, out = []) {
 
 /** 등록된 지식서랍 색인 10건(및 그 폴더 안 문서)만 읽기 전용으로 안전하게 연다(2026-12-08). */
 export function readKnowledgeSourceIndexEntry(projectDir, id, subPath = '') {
-  const entry = KNOWLEDGE_SOURCE_INDEX.find((item) => item.id === String(id || '').trim());
+  const cleanId = String(id || '').trim();
+  const entry = KNOWLEDGE_SOURCE_INDEX.find((item) => item.id === cleanId);
   if (!entry) throw new Error('등록된 지식서랍 색인 항목이 아닙니다.');
+  const drawer = loadDrawer(projectDir);
+  if (Array.isArray(drawer.removedSourceIndexIds) && drawer.removedSourceIndexIds.includes(cleanId)) {
+    throw new Error('삭제된 지식서랍 색인 항목입니다.');
+  }
   const baseAbs = resolve(projectDir, ...entry.path.split('/'));
   const cleanSub = String(subPath || '').trim().replace(/\\/g, '/');
   if (cleanSub && (cleanSub.startsWith('/') || cleanSub.split('/').includes('..'))) {
@@ -407,24 +426,224 @@ export function readKnowledgeSourceIndexEntry(projectDir, id, subPath = '') {
   };
 }
 
-export function buildKnowledgeSourceIndex(projectDir) {
-  return KNOWLEDGE_SOURCE_INDEX.map((entry) => {
-    const abs = join(projectDir, ...entry.path.split('/'));
-    const exists = existsSync(abs);
-    let entryKind = classifyIndexFileKind(entry.path);
-    if (exists) {
-      try {
-        if (statSync(abs).isDirectory()) entryKind = 'folder';
-      } catch { /* ignore */ }
-    } else if (!extname(entry.path)) {
-      entryKind = 'folder';
+export function buildKnowledgeSourceIndex(projectDir, {drawer = null, includeHidden = false} = {}) {
+  const dr = drawer || loadDrawer(projectDir);
+  const removedSet = new Set(Array.isArray(dr?.removedSourceIndexIds) ? dr.removedSourceIndexIds : []);
+  const hiddenSet = new Set(Array.isArray(dr?.hiddenSourceIndexIds) ? dr.hiddenSourceIndexIds : []);
+  return KNOWLEDGE_SOURCE_INDEX
+    .filter((entry) => !removedSet.has(entry.id) && (includeHidden || !hiddenSet.has(entry.id)))
+    .map((entry) => {
+      const abs = join(projectDir, ...entry.path.split('/'));
+      const exists = existsSync(abs);
+      let entryKind = classifyIndexFileKind(entry.path);
+      if (exists) {
+        try {
+          if (statSync(abs).isDirectory()) entryKind = 'folder';
+        } catch { /* ignore */ }
+      } else if (!extname(entry.path)) {
+        entryKind = 'folder';
+      }
+      return {
+        ...entry,
+        exists,
+        entryKind,
+        hidden: hiddenSet.has(entry.id),
+      };
+    });
+}
+
+const INDEX_SCAN_SKIP_DIRS = new Set(['node_modules', '.git', 'output', 'videos', 'public', 'imports', '.hyperframes']);
+const INDEX_SCAN_SKIP_RELS = new Set([
+  'knowledge/workflow-map/viewer.html',
+  'knowledge/workflow-map/ai-summary.md',
+  'knowledge/workflow-map/workflow-mindmap.mm.md',
+  'knowledge/workflow-map/03-rules-skills-refs-flow.md',
+  'knowledge/workflow-map/README.md',
+  'data/youtube/design-drawer-catalog.md',
+  'data/youtube/design-drawer.json',
+]);
+
+function walkScanFilesForRefs(projectDir, dir, out = []) {
+  if (!existsSync(dir)) return out;
+  for (const e of readdirSync(dir, {withFileTypes: true})) {
+    if (INDEX_SCAN_SKIP_DIRS.has(e.name)) continue;
+    const p = join(dir, e.name);
+    if (e.isDirectory()) {
+      walkScanFilesForRefs(projectDir, p, out);
+    } else if (/\.(md|mjs|json)$/.test(e.name)) {
+      const rel = relative(projectDir, p).replace(/\\/g, '/');
+      if (!INDEX_SCAN_SKIP_RELS.has(rel)) out.push({abs: p, rel});
     }
+  }
+  return out;
+}
+
+/**
+ * 묶음 3-1: 색인 항목(위키 7건·외부 참고자료 4건) 삭제 전 참조 영향 자동 점검.
+ * 규칙·양쪽 스킬·자동 시험·위키 목차 등에서 이 파일을 가리키는지 실시간으로 찾아 반환한다.
+ */
+export function inspectKnowledgeSourceReferences(projectDir, id) {
+  const cleanId = String(id || '').trim();
+  const entry = KNOWLEDGE_SOURCE_INDEX.find((item) => item.id === cleanId);
+  if (!entry) throw new Error('등록된 지식서랍 색인 항목이 아닙니다.');
+  const baseName = entry.path.split('/').pop() || '';
+  const files = walkScanFilesForRefs(projectDir, projectDir);
+  const rulesAndSkills = [];
+  const tests = [];
+  const scripts = [];
+  const wiki = [];
+  const discussions = [];
+
+  for (const f of files) {
+    if (f.rel === entry.path) continue;
+    if (f.rel.startsWith('knowledge/logs/') || f.rel.startsWith('knowledge/handoff/') || f.rel.startsWith('knowledge/legacy/')) continue;
+    let text = '';
+    try {
+      text = readFileSync(f.abs, 'utf8');
+    } catch {
+      continue;
+    }
+    const hit = text.includes(entry.path) || (baseName.length >= 6 && text.includes(baseName)) || text.includes(entry.id);
+    if (!hit) continue;
+    if (f.rel === 'AGENTS.md' || f.rel.startsWith('.agents/') || f.rel.startsWith('.claude/') || f.rel === 'knowledge/workflow-map/charter.json') {
+      rulesAndSkills.push(f.rel);
+    } else if (f.rel === 'knowledge/workflow-map/discussions.json') {
+      discussions.push(f.rel);
+    } else if (f.rel.startsWith('scripts/tests/')) {
+      tests.push(f.rel);
+    } else if (f.rel.startsWith('scripts/')) {
+      if (f.rel !== 'scripts/design-drawer.mjs') scripts.push(f.rel);
+    } else if (f.rel.startsWith('knowledge/')) {
+      if (f.rel !== DRAWER_POLICY_REL) wiki.push(f.rel);
+    }
+  }
+
+  const blockingRefs = [...rulesAndSkills, ...tests, ...scripts, ...wiki];
+  const allRefs = [...blockingRefs, ...discussions];
+  const exists = existsSync(join(projectDir, ...entry.path.split('/')));
+
+  if (entry.kind === 'reference') {
     return {
-      ...entry,
+      ok: true,
+      id: entry.id,
+      kind: entry.kind,
+      title: entry.title,
+      path: entry.path,
       exists,
-      entryKind,
+      mode: 'delete-reference',
+      canDeleteFile: true,
+      blockReason: '',
+      refs: {rulesAndSkills, tests, scripts, wiki, discussions, total: allRefs.length},
+      blockingRefs,
     };
+  }
+
+  const canDeleteFile = blockingRefs.length === 0;
+  return {
+    ok: true,
+    id: entry.id,
+    kind: entry.kind,
+    title: entry.title,
+    path: entry.path,
+    exists,
+    mode: canDeleteFile ? 'delete-wiki' : 'hide-only-wiki',
+    canDeleteFile,
+    blockReason: canDeleteFile
+      ? ''
+      : `운영 규칙·스킬·자동 시험·위키 ${blockingRefs.length}곳이 이 문서를 직접 가리키고 있어 화면에서 바로 지우면 저장소 검사가 깨집니다. 여기서는 '색인 숨김'만 가능하며, 실제 파일 삭제는 대화에서 AI가 연결된 링크·시험을 함께 정리한 뒤 진행하세요.`,
+    refs: {rulesAndSkills, tests, scripts, wiki, discussions, total: allRefs.length},
+    blockingRefs,
+  };
+}
+
+/**
+ * 묶음 3-2: 연결된 기존 위키·외부 참고자료 색인의 두 갈래 안전 삭제 및 숨김·복구.
+ * - 외부 참고자료(reference): 공용 안전 삭제 통로(이 PC + 구글 드라이브 폐기 명부 + 오프라인 대기 폐기)로 완전 삭제 후 removedSourceIndexIds 기록.
+ * - 핵심 위키(wiki): 참조 0곳(고아 문서)만 실제 파일 삭제 허용, 참조가 걸려 있으면 삭제 차단(hide만 허용).
+ */
+export function deleteOrHideKnowledgeSourceIndex(projectDir, id, {action = 'delete', remoteRoot = undefined, now = new Date()} = {}) {
+  const cleanId = String(id || '').trim();
+  const entry = KNOWLEDGE_SOURCE_INDEX.find((item) => item.id === cleanId);
+  if (!entry) throw new Error('등록된 지식서랍 색인 항목이 아닙니다.');
+  const drawer = loadDrawer(projectDir);
+  const removed = new Set(Array.isArray(drawer.removedSourceIndexIds) ? drawer.removedSourceIndexIds : []);
+  const hidden = new Set(Array.isArray(drawer.hiddenSourceIndexIds) ? drawer.hiddenSourceIndexIds : []);
+
+  if (action === 'hide') {
+    if (removed.has(cleanId)) throw new Error('이미 삭제된 색인 항목입니다.');
+    hidden.add(cleanId);
+    saveDrawer(projectDir, {...drawer, hiddenSourceIndexIds: [...hidden]});
+    return {ok: true, action: 'hidden', id: cleanId, title: entry.title, kind: entry.kind};
+  }
+  if (action === 'unhide') {
+    hidden.delete(cleanId);
+    saveDrawer(projectDir, {...drawer, hiddenSourceIndexIds: [...hidden]});
+    return {ok: true, action: 'unhidden', id: cleanId, title: entry.title, kind: entry.kind};
+  }
+  if (action !== 'delete') {
+    throw new Error('지원하지 않는 색인 작업입니다(delete · hide · unhide).');
+  }
+
+  const impact = inspectKnowledgeSourceReferences(projectDir, cleanId);
+  if (entry.kind === 'reference') {
+    const purge = safeDeleteSyncedPathSync({
+      projectDir,
+      targetRel: entry.path,
+      reason: `지식서랍 연결 외부 참고자료 완전 삭제 (${cleanId})`,
+      remoteRoot,
+      now,
+    });
+    removed.add(cleanId);
+    hidden.delete(cleanId);
+    saveDrawer(projectDir, {
+      ...drawer,
+      removedSourceIndexIds: [...removed],
+      hiddenSourceIndexIds: [...hidden],
+    });
+    return {
+      ok: true,
+      action: 'deleted',
+      kind: 'reference',
+      id: cleanId,
+      title: entry.title,
+      path: entry.path,
+      purge,
+    };
+  }
+
+  if (!impact.canDeleteFile) {
+    const err = new Error(impact.blockReason);
+    err.code = 'WIKI_REFERENCED';
+    err.impact = impact;
+    throw err;
+  }
+
+  const knowledgeRoot = resolve(projectDir, 'knowledge');
+  const targetAbs = resolve(projectDir, ...entry.path.split('/'));
+  if (!targetAbs.startsWith(`${knowledgeRoot}\\`) && !targetAbs.startsWith(`${knowledgeRoot}/`)) {
+    throw new Error('허용된 위키 경로(knowledge/) 밖의 파일은 삭제할 수 없습니다.');
+  }
+  let removedLocal = false;
+  if (existsSync(targetAbs)) {
+    rmSync(targetAbs, {force: true});
+    removedLocal = true;
+  }
+  removed.add(cleanId);
+  hidden.delete(cleanId);
+  saveDrawer(projectDir, {
+    ...drawer,
+    removedSourceIndexIds: [...removed],
+    hiddenSourceIndexIds: [...hidden],
   });
+  return {
+    ok: true,
+    action: 'deleted',
+    kind: 'wiki',
+    id: cleanId,
+    title: entry.title,
+    path: entry.path,
+    removedLocal,
+  };
 }
 
 // ---- 지식서랍 2-1 · 2-2: 핵심 원리 3줄 · 3060 적용 번역 1줄 · 23개 안전선 자동 격리 · 중복 보강 ----
@@ -497,9 +716,9 @@ export function isolateSafetyConflicts(rawAnalysis = {}) {
   return {safePrinciples, discardPoints, translationConflicts};
 }
 
-const VISUAL_INTENT_TAGS = new Set(['색·배색', '자막·타이포', '모션·전환', '편집 호흡', '썸네일·후킹']);
+const VISUAL_INTENT_TAGS = new Set(['화면 구도·레이아웃', '색·배색', '자막·타이포', '모션·전환', '편집 호흡', '썸네일·후킹']);
 export const KNOWLEDGE_RANGE_MAX_FRAMES = 12;
-export const INSIGHT_KEYWORDS_RE = /(강의|노하우|운영|방법|전략|공식|가이드)/;
+export const INSIGHT_KEYWORDS_RE = /(강의|노하우|운영|방법|전략|공식|가이드|대본|스토리텔링)/;
 
 /** 강의·노하우·운영·방법 등 전체 인사이트(2층) 추출 대상인지 판별한다(시각 자료는 1층만 유지). */
 export function isInsightDrawerItem(item = {}) {
@@ -588,6 +807,20 @@ export function validateKnowledgeAnalysis(rawAnalysis = {}, {
 
   const principleKey = normalizePrincipleKey(rawAnalysis?.principleKey || safePrinciples[0]);
   const fullInsights = normalizeFullInsights(rawAnalysis?.fullInsights);
+  const rawTechniques = Array.isArray(rawAnalysis?.techniques)
+    ? rawAnalysis.techniques.map((t) => String(t || '').trim()).filter(Boolean)
+    : [];
+  const safeTechniques = [];
+  for (const tech of rawTechniques) {
+    const hits = detectSafetyMatches(tech);
+    if (hits.length) {
+      for (const h of hits) {
+        discardPoints.push({ruleId: h.ruleId, ruleName: h.ruleName, reason: h.reason, text: tech});
+      }
+    } else {
+      safeTechniques.push(tech);
+    }
+  }
   const rawRange = rawAnalysis?.captureRange;
   const captureRange = rawRange && Number.isFinite(Number(rawRange.fromSec)) && Number.isFinite(Number(rawRange.toSec)) && Number(rawRange.toSec) > Number(rawRange.fromSec)
     ? {fromSec: round2(Number(rawRange.fromSec)), toSec: round2(Number(rawRange.toSec))}
@@ -599,6 +832,7 @@ export function validateKnowledgeAnalysis(rawAnalysis = {}, {
     discardPoints,
     capturePoints,
     principleKey,
+    ...(safeTechniques.length ? {techniques: safeTechniques} : {}),
     ...(captureRange ? {captureRange} : {}),
     ...(fullInsights.length ? {fullInsights} : {}),
     ...(noCaptureReason ? {noCaptureReason} : {}),
@@ -611,13 +845,33 @@ export function validateKnowledgeAnalysis(rawAnalysis = {}, {
 export function prepareKnowledgeAnalysisBatch(projectDir, {limit = KNOWLEDGE_QUEUE_BATCH_SIZE, stage = ''} = {}) {
   const drawer = loadDrawer(projectDir);
   const picked = pickQueuedBatch(drawer, {limit, stage});
+  const formatItemLine = (it, idx) => {
+    const parts = [
+      `${idx + 1}. [${it.id}] (${it.inputKind}${isInsightDrawerItem(it) ? ' · 인사이트형(2층)' : ''} · ${it.targetStages.join('/')}) ${it.title || it.source}`,
+      `   의도: ${it.intent || '-'}`,
+      `   출처: ${it.source}`,
+    ];
+    if (it.pastedText) {
+      parts.push(`   본문 요약: ${String(it.pastedText).replace(/\s+/g, ' ').trim().slice(0, 600)}`);
+    }
+    if (Array.isArray(it.manualCaptures) && it.manualCaptures.length) {
+      const capSummary = it.manualCaptures.slice(0, 12).map((mc) => {
+        const modeTag = mc.mode === 'motion' ? '모션' : '정지';
+        const timeTag = mc.fromSec != null && mc.toSec != null ? `${formatSecLabel(mc.fromSec)}~${formatSecLabel(mc.toSec)}` : formatSecLabel(mc.atSec);
+        const framePaths = (mc.frames || []).map((f) => f?.path).filter(Boolean);
+        return `[${modeTag} ${timeTag}] ${mc.label || mc.text || '시점'}${framePaths.length ? ` (그림 ${framePaths.length}장: ${framePaths.join(', ')})` : ''}`;
+      }).join(' / ');
+      parts.push(`   수동·모션 캡처(${it.manualCaptures.length}곳): ${capSummary}`);
+    }
+    return parts.join('\n');
+  };
   const prompt = [
     '아래 지식서랍 대기 자료를 3060 국내파 눈높이로 분석해 항목마다 JSON으로 정리한다(유료 호출·웹 봇 클릭 없음).',
-    '필수 형식: { "principles": ["원리1", "원리2", "원리3"], "translation3060": "우리 채널 적용 번역 1줄", "discardPoints": ["안전선 충돌·버릴 점"], "capturePoints": [{"atSec": 12.5, "windowSec": 1, "reason": "시각 예시 필요한 이유"}], "principleKey": "핵심 원리 요약 1줄" }',
+    '필수 형식: { "principles": ["원리1", "원리2", "원리3"], "techniques": ["가져올 구체 기법(구도·색·모션·카메라·전환·박자)"], "translation3060": "우리 채널 적용 번역 1줄", "discardPoints": ["안전선 충돌·두고 올 것·버릴 점"], "capturePoints": [{"atSec": 12.5, "windowSec": 1, "reason": "시각 예시 필요한 이유"}], "principleKey": "핵심 원리 요약 1줄" }',
     '강의·노하우·운영·방법 등 인사이트형 자료는 자막·본문을 처음부터 끝까지 빠짐없이 읽고 "fullInsights": [{"timestamp": "00:55", "title": "핵심 제목", "detail": "기준과 사례", "ourGap": "우리 채널에 새로 챙길 포인트"}]를 개수 제한 없이 함께 남긴다.',
     '주의: 23개 고정 안전선(학술 전문용어·경험 날조·저작권 복제·과장 숫자 등)에 걸리는 기법은 discardPoints로 격리한다.',
     '',
-    ...picked.batch.map((it, idx) => `${idx + 1}. [${it.id}] (${it.inputKind}${isInsightDrawerItem(it) ? ' · 인사이트형(2층)' : ''} · ${it.targetStages.join('/')}) ${it.title || it.source}\n   의도: ${it.intent || '-'}\n   출처: ${it.source}`),
+    ...picked.batch.map(formatItemLine),
   ].join('\n');
   return {...picked, prompt};
 }
@@ -666,8 +920,9 @@ export function findSimilarPrincipleCard(items = [], candidateAnalysis = {}, {ex
 /**
  * 2-2: 분석 결과를 서랍에 반영한다.
  * 같은 원리 카드가 이미 있으면 기존 원문(analysis.principles·translation3060)은 보존한 채 사례·그림만 보강한다.
+ * 단, 외부 AI 초안(externalDraft: true)은 팩트체크 전이므로 기존 검증 카드에 자동 합치기하지 않는다(12/09 사전 검수 보완).
  */
-export function applyKnowledgeAnalysis(projectDir, itemId, rawAnalysis, {now = new Date(), analyzedBy = 'Gemini 4 Neon'} = {}) {
+export function applyKnowledgeAnalysis(projectDir, itemId, rawAnalysis, {now = new Date(), analyzedBy = 'Gemini 4 Neon', externalDraft = false} = {}) {
   const drawer = loadDrawer(projectDir);
   const idx = drawer.items.findIndex((it) => it.id === itemId);
   if (idx < 0) throw new Error(`서랍에 ${itemId}가 없습니다.`);
@@ -680,7 +935,7 @@ export function applyKnowledgeAnalysis(projectDir, itemId, rawAnalysis, {now = n
     analyzedBy,
   });
 
-  const existing = findSimilarPrincipleCard(drawer.items, validated, {excludeId: item.id});
+  const existing = externalDraft ? null : findSimilarPrincipleCard(drawer.items, validated, {excludeId: item.id});
   if (existing) {
     const exIdx = drawer.items.findIndex((it) => it.id === existing.id);
     const exNorm = normalizeDrawerItem(drawer.items[exIdx]);
@@ -736,10 +991,742 @@ export function applyKnowledgeAnalysis(projectDir, itemId, rawAnalysis, {now = n
     reinforcements: Array.isArray(item.reinforcements) ? item.reinforcements : [],
     updatedAt: now.toISOString(),
   };
+  if (externalDraft) {
+    readyItem.externalDraft = true;
+    readyItem.externalDraftAt = now.toISOString();
+    delete readyItem.factCheckedAt;
+    delete readyItem.factCheckedBy;
+  } else {
+    delete readyItem.externalDraft;
+    delete readyItem.externalDraftAt;
+  }
   delete readyItem.analysisRequestedAt;
   drawer.items[idx] = readyItem;
   saveDrawer(projectDir, drawer);
   return {action: 'created', target: readyItem};
+}
+
+/** 카드에서 별도 저장된 선택 메모(없으면 합쳐진 intent에서 태그를 뺀 나머지)를 꺼낸다. */
+export function extractItemMemo(item = {}) {
+  if (typeof item?.memo === 'string' && item.memo.trim()) return item.memo.trim();
+  const tags = new Set(Array.isArray(item?.intentTags) ? item.intentTags.map((x) => String(x || '').trim()).filter(Boolean) : []);
+  return String(item?.intent || '')
+    .split(' · ')
+    .map((x) => x.trim())
+    .filter((x) => x && !tags.has(x))
+    .join(' · ');
+}
+
+/** 진짜 첫 분석 전 카드(기존 분석 결과 없음·사용 잠금 아님)만 수정 가능(재분석 대기 카드 오변경 차단). */
+export function canEditQueuedDrawerItem(item, {deleteLocked = false} = {}) {
+  if (!item || typeof item !== 'object') return false;
+  const norm = normalizeDrawerItem(item);
+  return norm.status === 'queued' && !norm.analysis && !deleteLocked;
+}
+
+/**
+ * 묶음 1-1: 분석 대기 상태 카드의 의도 태그·선택 메모(·제목)를 수정하고 분류·적용 단계를 재계산한다.
+ * 기존 이미지·본문·요청 상태(analysisRequestedAt) 등은 그대로 보존하며, 이미 분석 끝난 카드·재분석 대기·사용 잠금 카드는 차단한다.
+ */
+export function editQueuedDrawerItem(projectDir, itemId, {intentTags = [], memo = '', title = undefined} = {}, {usageOpts = {}, now = new Date()} = {}) {
+  const drawer = loadDrawer(projectDir);
+  const idx = drawer.items.findIndex((it) => it.id === itemId);
+  if (idx < 0) throw new Error(`서랍에 ${itemId}가 없습니다.`);
+  const target = normalizeDrawerItem(drawer.items[idx]);
+  const {usedById} = collectUsedDrawerIds(projectDir, usageOpts);
+  const lock = computeDrawerDeleteLock(target, usedById.get(itemId) || []);
+  if (!canEditQueuedDrawerItem(target, {deleteLocked: lock.deleteLocked})) {
+    throw new Error('이미 분석이 끝났거나 재분석·사용 잠금 상태인 카드는 수정할 수 없습니다(첫 분석 전 대기 카드만 수정 가능).');
+  }
+  const cleanTags = [...new Set((Array.isArray(intentTags) ? intentTags : []).map((x) => String(x || '').trim()).filter(Boolean))];
+  const cleanMemo = String(memo || '').trim();
+  if (!cleanTags.length && !cleanMemo) {
+    throw new Error('의도 버튼을 하나 이상 고르거나 선택 메모를 적어 주세요.');
+  }
+  const categories = mapIntentTagsToCategories(cleanTags, cleanMemo, {inputKind: target.inputKind});
+  const targetStages = inferTargetStages({inputKind: target.inputKind, intentTags: cleanTags, memo: cleanMemo, categories});
+  const intentText = [...cleanTags, cleanMemo].filter(Boolean).join(' · ');
+  const nextTitle = typeof title === 'string' && title.trim() ? title.trim() : target.title;
+  const updated = {
+    ...target,
+    title: nextTitle,
+    intentTags: cleanTags,
+    memo: cleanMemo,
+    intent: intentText,
+    categories,
+    targetStages,
+    updatedAt: now.toISOString(),
+  };
+  if (!cleanMemo) delete updated.memo;
+  drawer.items[idx] = updated;
+  saveDrawer(projectDir, drawer);
+  return updated;
+}
+
+/** 초를 MM:SS 또는 HH:MM:SS 문자열로 바꾼다. */
+function formatSecLabel(sec) {
+  const n = Math.max(0, Math.round(Number(sec) || 0));
+  const h = Math.floor(n / 3600);
+  const m = Math.floor((n % 3600) / 60);
+  const s = n % 60;
+  const pad = (v) => String(v).padStart(2, '0');
+  return h > 0 ? `${pad(h)}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+}
+
+/** 캡처 시점이 지정됐으나 아직 실제 그림(frames)이 따지지 않았는지 확인한다. */
+export function hasPendingCapturePoints(item = {}) {
+  const norm = normalizeDrawerItem(item);
+  if (norm.inputKind !== 'video' && !isUrl(norm.source)) return false;
+  const manual = Array.isArray(norm?.manualCaptures) ? norm.manualCaptures : [];
+  if (manual.length) {
+    return manual.some((pt) => !Array.isArray(pt?.frames) || pt.frames.length === 0);
+  }
+  const pts = Array.isArray(norm?.analysis?.capturePoints) ? norm.analysis.capturePoints : [];
+  if (!pts.length) return false;
+  return pts.some((pt) => !Array.isArray(pt?.frames) || pt.frames.length === 0);
+}
+
+/**
+ * 제미나이 스킬(외부 AI)에 1회 저장해 두고 유튜브 링크만 던져 우리 양식으로 뽑아 쓰는 공통 마스터 프롬프트.
+ * 현재 1·2줄 고정 태그와 3줄 내 추가 태그 목록을 실시간 반영해 비슷한 결은 기존 태그를 재사용하고, 완전히 다른 결만 새 태그를 제안하게 한다.
+ */
+export function buildGeminiGemMasterPrompt({customIntents = []} = {}) {
+  const customList = Array.isArray(customIntents) ? customIntents.map((x) => String(x || '').trim()).filter(Boolean) : [];
+  return [
+    '너는 한국 3060 성인(국내파 영어 학습·생활 정보) 유튜브 채널의 영상 연출·레퍼런스 분석가다.',
+    '사용자가 유튜브 링크나 글 자료를 주면 분석해 반드시 아래 대괄호 항목 형식 그대로 평문(따옴표·중괄호 코드블록 없이)으로만 답해라.',
+    '',
+    '[공통 원칙]',
+    '1. 모션그래픽·화면 스타일·구도·색 대비·카메라 움직임·장면 전환·박자(초 단위)처럼 우리 영상에 옮길 수 있는 구체적 기법을 우선 분석한다.',
+    '2. 아래 안전선 위반 내용은 절대 [핵심 원리]나 [가져올 기법]에 넣지 말고 반드시 [버릴 점]으로 분리한다:',
+    '   - 학술 전문용어(조음·유성음 등), 지어낸 1인칭 경험담·지인 대화, 과장 숫자(0.1초 만에·무조건 성공 등), 남의 일러스트·문구·캐릭터 그대로 베끼기, 광고 표시 누락·저작권·애드센스 정책 위반 요소.',
+    '3. [핵심 원리]는 안전선을 통과한 내용만 정확히 3줄로 쓴다.',
+    '4. [캡처 시점]은 최대 30곳까지 쓴다.',
+    '   - 구도·색·타이포·레이아웃 정지 스타일 참고는 [정지] 00:00:00 형식으로 쓴다.',
+    '   - 모션그래픽·카메라 움직임·장면 전환·강조 애니메이션은 시작~끝 구간으로 [모션] 00:01:21~00:01:24 형식으로 쓴다.',
+    '   - 실제 영상 화면을 직접 확인하지 못하고 자막·제목만으로 추측한 시점은 절대 본 것처럼 꾸미지 말고 줄 끝에 (자막 추정)을 반드시 붙인다.',
+    '5. [추천 태그] 작성 규칙(태그 난립 방지):',
+    `   - 현재 고정 태그(1줄): ${KNOWLEDGE_INTENT_LINE1.join(', ')}`,
+    `   - 현재 고정 태그(2줄): ${KNOWLEDGE_INTENT_LINE2.join(', ')}`,
+    `   - 현재 내 추가 태그(3줄): ${customList.length ? customList.join(', ') : '(아직 없음)'}`,
+    '   - 위 현재 태그와 결이 비슷하면 반드시 있는 태그 이름 그대로 골라 쓴다(비슷한 새 태그를 만들지 말 것).',
+    '   - 현재 목록과 완전히 다른 새로운 결일 때만 "추가" 줄에 "새 태그: <20자 이내 이름>"을 최대 1개만 제안한다.',
+    '',
+    '--- 반드시 이 형식 그대로 출력 ---',
+    '[유형]',
+    '시각·모션 레퍼런스 (강의·노하우 영상이면 강의·노하우)',
+    '',
+    '[영상 주소]',
+    '(사용자가 입력한 유튜브 링크 또는 웹 주소 그대로)',
+    '',
+    '[추천 태그]',
+    '- 고정: (위 1줄·2줄 고정 태그 중 해당하는 것 1~3개, 쉼표로 구분)',
+    '- 추가: (위 3줄 내 추가 태그 중 비슷한 것 0~2개, 쉼표로 구분 / 완전히 다른 결이면 "새 태그: 이름" 최대 1개, 없으면 없음)',
+    '',
+    '[핵심 원리]',
+    '1. (안전선 통과 원리 1줄)',
+    '2. (안전선 통과 원리 2줄)',
+    '3. (안전선 통과 원리 3줄)',
+    '',
+    '[가져올 기법]',
+    '- (화면 분할·색 대비·타이포 크기·카메라 움직임·전환 방식·박자 등 우리 영상에 옮길 구체 기법)',
+    '',
+    '[우리 식 적용 1줄]',
+    '(3060 국내파 눈높이로 우리 영상·쇼츠·비교 시트에 어떻게 녹일지 1줄)',
+    '',
+    '[버릴 점]',
+    '- (두고 올 것: 저작권상 베끼면 안 되는 고유 그림·문구·캐릭터, 또는 3060·안전선 불일치 요소 / 없으면 없음)',
+    '',
+    '[캡처 시점]',
+    '- [정지] 00:00:00 | 장면 이름: 화면 구도·색·타이포 특징',
+    '- [모션] 00:01:21~00:01:24 | 장면 이름: 시작→중간→끝 움직임·카메라·전환 방식',
+    '',
+    '[전체 핵심] (강의·노하우 영상일 때만 작성, 시각·모션 레퍼런스면 생략 가능)',
+    '- [00:55] 핵심 제목 | 구체 기준과 사례 | 우리 채널에 새로 챙길 포인트',
+  ].join('\n');
+}
+
+/**
+ * 묶음 2-1: 외부 AI(제미나이 웹 등)에 복사해 돌릴 카드별 분석 요청문을 생성한다.
+ * 따옴표 깨짐이 잦은 JSON 대신 사람도 읽기 쉬운 항목형으로 답하게 안내한다.
+ */
+export function buildExternalAiPrompt(item = {}, {customIntents = []} = {}) {
+  const norm = normalizeDrawerItem(item);
+  const customList = Array.isArray(customIntents) ? customIntents.map((x) => String(x || '').trim()).filter(Boolean) : [];
+  const isVisualVideo = norm.inputKind === 'video' && (
+    (Array.isArray(norm.intentTags) && norm.intentTags.some((t) => VISUAL_INTENT_TAGS.has(t)))
+    || (Array.isArray(norm.categories) && norm.categories.some((c) => VISUAL_CATS.has(c)))
+  );
+  const isInsight = isInsightDrawerItem(norm);
+  const memo = extractItemMemo(norm);
+  const bodySnippet = String(norm.pastedText || norm.webExcerpt || '').trim().slice(0, 2500);
+  const manualSummary = Array.isArray(norm.manualCaptures) && norm.manualCaptures.length
+    ? norm.manualCaptures.slice(0, 15).map((mc) => {
+      const mTag = mc.mode === 'motion' ? '[모션]' : '[정지]';
+      const tTag = mc.fromSec != null && mc.toSec != null ? `${formatSecLabel(mc.fromSec)}~${formatSecLabel(mc.toSec)}` : formatSecLabel(mc.atSec);
+      return `- ${mTag} ${tTag} | ${mc.label || mc.text || '참고 장면'}${(mc.frames || []).length ? ` (그림 ${mc.frames.length}장 확보)` : ''}`;
+    })
+    : [];
+  const lines = [
+    '아래 자료를 한국 3060 보통 성인(국내파 영어 학습·생활 정보) 눈높이로 분석해 아래 항목 형식 그대로 정리해 줘.',
+    '주의사항:',
+    '1. 학술 전문용어(조음·유성음 등), 지어낸 1인칭 경험담·지인 대화, 과장 숫자(0.1초 만에·100% 보장), 남의 화면·문구 그대로 베끼기, 쿠팡 이미지·광고 표시 누락, 애드센스 정책 위반은 절대 [핵심 원리]나 [가져올 기법]에 넣지 말고 [버릴 점]으로 따로 분리해 줘.',
+    '2. [핵심 원리]는 위 안전선에 걸리지 않는 안전한 원리만 정확히 3줄로 써 줘.',
+    '3. 따옴표나 중괄호(JSON) 없이 아래 대괄호 제목 그대로 평문으로 써 줘.',
+    `4. [추천 태그]는 현재 고정 태그(1줄: ${KNOWLEDGE_INTENT_LINE1.join(', ')} / 2줄: ${KNOWLEDGE_INTENT_LINE2.join(', ')})와 내 추가 태그(3줄: ${customList.length ? customList.join(', ') : '없음'}) 중 비슷한 것을 먼저 고르고, 완전히 다른 결일 때만 "새 태그: 이름"을 최대 1개 제안해 줘.`,
+    '',
+    '--- 분석할 자료 ---',
+    `- 카드 번호: ${norm.id || '-'}`,
+    `- 유형: ${norm.inputKind || 'video'}${isInsight ? ' (강의·노하우 인사이트형)' : ''}`,
+    `- 제목: ${norm.title || norm.source || '-'}`,
+    `- 출처: ${norm.source || '-'}`,
+    `- 적용 단계: ${(norm.targetStages || []).join(', ') || '-'}`,
+    `- 가져오려는 의도: ${(norm.intentTags || []).join(', ') || '-'}${memo ? ` · 메모: ${memo}` : ''}`,
+    ...(manualSummary.length ? ['', '--- 이미 지정/캡처된 시점 ---', ...manualSummary] : []),
+    ...(bodySnippet ? ['', '--- 본문 일부 ---', bodySnippet] : []),
+    '',
+    '--- 반드시 이 형식 그대로 답해 줘 ---',
+    '[유형]',
+    isInsight ? '강의·노하우' : '시각·모션 레퍼런스',
+    '',
+    '[영상 주소]',
+    norm.source || '-',
+    '',
+    '[추천 태그]',
+    '- 고정: (위 1줄·2줄 고정 태그 중 해당하는 것 1~3개, 쉼표 구분)',
+    '- 추가: (위 3줄 내 추가 태그 중 비슷한 것 0~2개 / 완전히 다른 결이면 "새 태그: 이름" 최대 1개, 없으면 없음)',
+    '',
+    '[핵심 원리]',
+    '1. (안전선 통과 원리 1줄)',
+    '2. (안전선 통과 원리 2줄)',
+    '3. (안전선 통과 원리 3줄)',
+    '',
+    '[가져올 기법]',
+    '- (화면 분할·색 대비·타이포 크기·카메라 움직임·전환 방식·박자 등 우리 영상에 옮길 구체 기법)',
+    '',
+    '[우리 식 적용 1줄]',
+    '(3060 국내파 눈높이로 우리 영상·글에 어떻게 녹일지 1줄)',
+    '',
+    '[버릴 점]',
+    '- (두고 올 것: 저작권상 베끼면 안 되는 고유 그림·문구·캐릭터, 또는 3060·안전선 불일치 요소 / 없으면 없음)',
+  ];
+  if (norm.inputKind === 'video' || isUrl(norm.source)) {
+    lines.push(
+      '',
+      '[캡처 시점]',
+      isVisualVideo
+        ? '- [정지] 00:00:12 | 구도·색·타이포 정지 참고 이유\n- [모션] 00:01:21~00:01:24 | 모션그래픽·카메라·전환 움직임 구간 (최대 30곳 · 화면 미확인 시 끝에 "(자막 추정)" 표기, 못 잡으면 "생략 이유: 자막 기준 분석이라 실제 화면 미확인")'
+        : '- [정지] 00:00:12 | 참고할 화면 이유 (최대 30곳 · 모션/전환은 [모션] 00:01:21~00:01:24 · 없으면 생략 이유: 개념·강의 중심이라 화면 캡처 불필요)',
+    );
+  }
+  if (isInsight) {
+    lines.push(
+      '',
+      '[전체 핵심]',
+      '- [00:55] 핵심 제목 | 구체 기준과 사례 | 우리 채널에 새로 챙길 포인트',
+    );
+  }
+  return lines.join('\n');
+}
+
+function parseTimestampSec(token = '') {
+  const s = String(token || '').trim();
+  if (!s) return null;
+  const hms = s.match(/^(\d{1,2}):(\d{2}):(\d{2})(?:\.(\d+))?$/);
+  if (hms) return Number(hms[1]) * 3600 + Number(hms[2]) * 60 + Number(hms[3]) + (hms[4] ? Number(`0.${hms[4]}`) : 0);
+  const ms = s.match(/^(\d{1,3}):(\d{2})(?:\.(\d+))?$/);
+  if (ms) return Number(ms[1]) * 60 + Number(ms[2]) + (ms[3] ? Number(`0.${ms[3]}`) : 0);
+  const sec = s.match(/^(\d+(?:\.\d+)?)\s*(?:초|s|sec)?$/i);
+  if (sec) return Number(sec[1]);
+  return null;
+}
+
+function stripBulletPrefix(line = '') {
+  return String(line || '')
+    .trim()
+    .replace(/^(?:[-*•·]|(?:\d{1,2})[.)]|[①②③④⑤⑥⑦⑧⑨⑩])\s*/, '')
+    .trim();
+}
+
+/**
+ * 다양한 타임스탬프 목록([정지] 00:00:00, [모션] 00:01:21~00:01:24, [00:00:00] 설명, 00:01:21 설명, 12초~22초 등)을
+ * 최대 30곳까지 정지/모션 2모드 구조로 파싱한다.
+ */
+export function parseManualTimestamps(rawText = '', {defaultMode = 'auto', maxPoints = KNOWLEDGE_MANUAL_CAPTURE_MAX} = {}) {
+  const cap = Math.max(1, Math.min(KNOWLEDGE_MANUAL_CAPTURE_MAX, Number(maxPoints) || KNOWLEDGE_MANUAL_CAPTURE_MAX));
+  const lines = String(rawText || '').replace(/^\uFEFF/, '').split(/\r?\n/);
+  const out = [];
+  const seen = new Set();
+  const timePart = '(?:\\d+\\s*분\\s*\\d+(?:\\.\\d+)?\\s*초?|\\d{1,2}:\\d{2}:\\d{2}(?:\\.\\d+)?|\\d{1,3}:\\d{2}(?:\\.\\d+)?|\\d+(?:\\.\\d+)?\\s*(?:초|s|sec))';
+  const rangeRe = new RegExp(`\\[?\\s*(${timePart})\\s*(?:에서|부터|~|-|–|—)\\s*(${timePart})(?:\\s*까지)?\\s*\\]?`, 'i');
+  const singleRe = new RegExp(`\\[?\\s*(${timePart})\\s*\\]?`, 'i');
+
+  for (const rawLine of lines) {
+    const cleaned = stripBulletPrefix(rawLine);
+    if (!cleaned || /^(?:없음|해당\s*없음|-|---+|생략\s*이유|캡처\s*생략)/i.test(cleaned)) continue;
+
+    let explicitMode = null;
+    let body = cleaned;
+    const modePrefix = body.match(/^\[?\s*(정지|스타일|스틸|모션|움직임|전환|카메라)\s*\]?\s*[:：|｜-]?\s*/i);
+    if (modePrefix) {
+      explicitMode = /^(?:정지|스타일|스틸)$/i.test(modePrefix[1]) ? 'still' : 'motion';
+      body = body.slice(modePrefix[0].length).trim();
+    }
+
+    const captionEstimate = /\(\s*자막\s*추정\s*\)|자막\s*추정/.test(body);
+    const rangeMatch = body.match(rangeRe);
+    if (rangeMatch) {
+      const fromSec = round2(parseTimeTokenToSec(rangeMatch[1]));
+      const toSec = round2(parseTimeTokenToSec(rangeMatch[2]));
+      if (Number.isFinite(fromSec) && Number.isFinite(toSec) && fromSec >= 0 && toSec > fromSec) {
+        const key = `r:${fromSec}-${toSec}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        const desc = body
+          .replace(rangeMatch[0], '')
+          .replace(/^[\s|｜:：\-–—·]+/, '')
+          .trim();
+        const label = desc.split(/[:：|｜]/)[0].trim().slice(0, 60) || `${formatSecLabel(fromSec)}~${formatSecLabel(toSec)} 구간`;
+        const mode = explicitMode || (defaultMode === 'still' ? 'still' : 'motion');
+        out.push({
+          mode,
+          atSec: fromSec,
+          fromSec,
+          toSec,
+          label,
+          text: desc || label,
+          ...(captionEstimate ? {captionEstimate: true} : {}),
+          frames: [],
+        });
+        if (out.length >= cap) break;
+        continue;
+      }
+    }
+
+    const singleMatch = body.match(singleRe);
+    if (!singleMatch) continue;
+    // 앞쪽 40자 안에 시점이 있어야 일반 본문 속 숫자("3초 만에") 오탐을 막는다
+    if ((singleMatch.index ?? 0) > 40) continue;
+    const atSec = round2(parseTimeTokenToSec(singleMatch[1]));
+    if (!Number.isFinite(atSec) || atSec < 0) continue;
+    // 단일 숫자+"초"만 있는 경우(예: "3초")는 줄 시작 부분일 때만 허용
+    if (/^\d+(?:\.\d+)?\s*(?:초|s|sec)$/i.test(singleMatch[1].trim()) && (singleMatch.index ?? 0) > 6) continue;
+
+    const key = `s:${atSec}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const desc = body
+      .replace(singleMatch[0], '')
+      .replace(/^[\s|｜:：\-–—·]+/, '')
+      .trim();
+    const label = desc.split(/[:：|｜]/)[0].trim().slice(0, 60) || `${formatSecLabel(atSec)} 시점`;
+    const mode = explicitMode || (defaultMode === 'motion' ? 'motion' : 'still');
+    out.push({
+      mode,
+      atSec,
+      label,
+      text: desc || label,
+      ...(captionEstimate ? {captionEstimate: true} : {}),
+      frames: [],
+    });
+    if (out.length >= cap) break;
+  }
+
+  return out.sort((a, b) => a.atSec - b.atSec);
+}
+
+/** 붙여넣은 텍스트가 제미나이 Gem · 외부 AI 분석 양식인지 자동 판별한다. */
+export function looksLikeExternalAiAnalysisText(rawText = '') {
+  const text = String(rawText || '').replace(/^\uFEFF/, '').trim();
+  if (!text) return false;
+  if (/```(?:json)?[\s\S]*"principles"\s*:[\s\S]*```/i.test(text)) return true;
+  if (text.startsWith('{') && text.endsWith('}') && /"principles"\s*:/.test(text)) return true;
+  const hasPrinciples = /(?:^|\r?\n)\s*(?:#{1,4}\s*)?(?:\*\*)?\[?\s*(?:핵심\s*원리(?:\s*3줄)?|원리(?:\s*3줄)?)\s*\]?(?:\*\*)?\s*:?/i.test(text);
+  if (!hasPrinciples) return false;
+  const hasCompanion = /(?:^|\r?\n)\s*(?:#{1,4}\s*)?(?:\*\*)?\[?\s*(?:우리\s*식\s*적용|3060\s*적용|적용\s*번역|가져올\s*기법|연출\s*기법|캡처\s*시점|버릴\s*점|두고\s*올\s*것)/i.test(text);
+  return hasCompanion;
+}
+
+/**
+ * 묶음 2-2: 외부 AI가 작성한 쉬운 항목형 답변(또는 JSON 코드블록)을 validateKnowledgeAnalysis 입력 형태로 해석한다.
+ */
+export function parseExternalAiAnalysisText(rawText = '', {inputKind = 'video', captureMode = 'auto'} = {}) {
+  const text = String(rawText || '').replace(/^\uFEFF/, '').trim();
+  if (!text) throw new Error('붙여넣을 외부 AI 답변을 입력해 주세요.');
+
+  // 1) JSON이나 ```json ... ``` 형식이면 그대로 파싱 허용
+  const fenced = text.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  const maybeJson = fenced ? fenced[1].trim() : text;
+  if (maybeJson.startsWith('{') && maybeJson.endsWith('}')) {
+    try {
+      const parsed = JSON.parse(maybeJson);
+      if (parsed && typeof parsed === 'object') return parsed;
+    } catch { /* JSON 파싱 실패 시 아래 항목형 파서로 부드럽게 이어감 */ }
+  }
+
+  const sections = {
+    kind: [],
+    sourceUrl: [],
+    recommendedTags: [],
+    principles: [],
+    techniques: [],
+    translation: [],
+    discard: [],
+    capture: [],
+    insights: [],
+  };
+  const headerDefs = [
+    ['kind', /^(?:#{1,4}\s*)?(?:\*\*)?\[?\s*(?:유형|분류)\s*\]?(?:\*\*)?\s*:?\s*(.*)$/i],
+    ['sourceUrl', /^(?:#{1,4}\s*)?(?:\*\*)?\[?\s*(?:영상\s*주소|출처\s*주소|유튜브\s*주소|원본\s*주소)\s*\]?(?:\*\*)?\s*:?\s*(.*)$/i],
+    ['recommendedTags', /^(?:#{1,4}\s*)?(?:\*\*)?\[?\s*(?:추천\s*태그(?:\([^)]*\))?|태그\s*추천)\s*\]?(?:\*\*)?\s*:?\s*(.*)$/i],
+    ['principles', /^(?:#{1,4}\s*)?(?:\*\*)?\[?\s*(?:핵심\s*원리(?:\s*3줄)?|원리(?:\s*3줄)?)\s*\]?(?:\*\*)?\s*:?\s*(.*)$/i],
+    ['techniques', /^(?:#{1,4}\s*)?(?:\*\*)?\[?\s*(?:가져올\s*기법(?:\([^)]*\))?|연출\s*기법|시각·?모션\s*기법)\s*\]?(?:\*\*)?\s*:?\s*(.*)$/i],
+    ['translation', /^(?:#{1,4}\s*)?(?:\*\*)?\[?\s*(?:우리\s*식\s*적용(?:\s*번역)?(?:\s*1줄)?|3060\s*적용(?:\s*번역)?(?:\s*1줄)?|적용\s*번역(?:\s*1줄)?)\s*\]?(?:\*\*)?\s*:?\s*(.*)$/i],
+    ['discard', /^(?:#{1,4}\s*)?(?:\*\*)?\[?\s*(?:두고\s*올\s*것\s*[·/]?\s*버릴\s*점|버릴\s*점(?:\([^)]*\))?|두고\s*올\s*것|제외할\s*점|주의할\s*점)\s*\]?(?:\*\*)?\s*:?\s*(.*)$/i],
+    ['capture', /^(?:#{1,4}\s*)?(?:\*\*)?\[?\s*(?:캡처\s*시점(?:\([^)]*\))?|참고\s*시점)\s*\]?(?:\*\*)?\s*:?\s*(.*)$/i],
+    ['insights', /^(?:#{1,4}\s*)?(?:\*\*)?\[?\s*(?:전체\s*핵심(?:\([^)]*\))?|전체\s*인사이트(?:\([^)]*\))?)\s*\]?(?:\*\*)?\s*:?\s*(.*)$/i],
+  ];
+
+  let current = null;
+  for (const rawLine of text.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line || /^---+$/.test(line)) continue;
+    let matchedHeader = false;
+    for (const [key, re] of headerDefs) {
+      const m = line.match(re);
+      if (m) {
+        current = key;
+        const inlineRest = String(m[1] || '').trim();
+        if (inlineRest && !/^\([^)]*일 때만/.test(inlineRest)) sections[key].push(inlineRest);
+        matchedHeader = true;
+        break;
+      }
+    }
+    if (matchedHeader) continue;
+    if (current) sections[current].push(line);
+  }
+
+  const detectedKind = sections.kind.map(stripBulletPrefix).filter(Boolean).join(' ').trim();
+  const urlMatch = sections.sourceUrl.join(' ').match(/https?:\/\/[^\s)>\]]+/i);
+  const sourceUrl = urlMatch ? urlMatch[0].trim() : '';
+
+  const recommendedTags = [];
+  const newTagProposals = [];
+  for (const rawTagLine of sections.recommendedTags) {
+    let body = stripBulletPrefix(rawTagLine).replace(/\*\*|__/g, '').trim();
+    if (!body) continue;
+    body = body.replace(/^(?:고정(?:\s*태그)?|추가(?:\s*태그)?|내\s*추가(?:\s*태그)?|기존(?:\s*태그)?)\s*[:：]\s*/i, '').trim();
+    if (!body || /^(?:없음|해당\s*없음|-)$/.test(body)) continue;
+    for (const part of body.split(/[,;，|｜]+/)) {
+      let cleaned = part.replace(/^["'`'“”‘’]+|["'`'“”‘’]+$/g, '').trim();
+      if (/^[(\（].*[)\）]$/.test(cleaned) && !cleaned.slice(1, -1).includes('(')) {
+        cleaned = cleaned.slice(1, -1).trim();
+      }
+      if (!cleaned || /^(?:없음|해당\s*없음|-)$/.test(cleaned) || /^위\s*/.test(cleaned)) continue;
+      const newMatch = cleaned.match(/^새\s*태그(?:\s*제안)?\s*[:：]\s*(.+)$/i);
+      if (newMatch) {
+        const cand = newMatch[1]
+          .replace(/\s*[(\（][^)\）]*[)\）]\s*$/, '')
+          .replace(/^["'`'“”‘’<\[]+|["'`'“”‘’>\]]+$/g, '')
+          .trim();
+        if (cand && !/^(?:없음|해당\s*없음|이름|-)$/.test(cand) && newTagProposals.length < 1) {
+          newTagProposals.push(cand);
+        }
+      } else {
+        recommendedTags.push(cleaned);
+      }
+    }
+  }
+
+  const principles = sections.principles
+    .map(stripBulletPrefix)
+    .filter((l) => l && !/^\(안전선 통과 원리/.test(l));
+
+  const techniques = sections.techniques
+    .map(stripBulletPrefix)
+    .filter((l) => l && !/^(?:없음|해당\s*없음|-)$/.test(l) && !/^\(화면 분할/.test(l));
+
+  const translation3060 = sections.translation
+    .map(stripBulletPrefix)
+    .filter(Boolean)
+    .join(' ')
+    .trim();
+
+  const discardPoints = sections.discard
+    .map(stripBulletPrefix)
+    .filter((l) => l && !/^(?:없음|해당\s*없음|-)$/.test(l));
+
+  const manualCapturePoints = [];
+  const capturePoints = [];
+  let noCaptureReason = '';
+  const effectiveVideo = inputKind === 'video' || Boolean(sourceUrl && VIDEO_HOST_RE.test(sourceUrl));
+  if (effectiveVideo) {
+    const nonReasonLines = [];
+    for (const raw of sections.capture) {
+      const cleaned = stripBulletPrefix(raw);
+      if (!cleaned || /^(?:없음|해당\s*없음|-)$/.test(cleaned)) continue;
+      const reasonMatch = cleaned.match(/^(?:생략\s*이유|캡처\s*생략|이유)\s*[:：]\s*(.+)$/i);
+      if (reasonMatch) {
+        noCaptureReason = reasonMatch[1].trim();
+        continue;
+      }
+      nonReasonLines.push(cleaned);
+    }
+    const parsedManual = parseManualTimestamps(nonReasonLines.join('\n'), {defaultMode: captureMode || 'auto', maxPoints: KNOWLEDGE_MANUAL_CAPTURE_MAX});
+    if (parsedManual.length) {
+      manualCapturePoints.push(...parsedManual);
+      for (const mp of parsedManual.slice(0, KNOWLEDGE_CAPTURE_MAX)) {
+        if (mp.fromSec != null && mp.toSec != null && mp.toSec > mp.fromSec) {
+          capturePoints.push({
+            mode: 'range',
+            fromSec: mp.fromSec,
+            toSec: mp.toSec,
+            atSec: mp.fromSec,
+            windowSec: 0,
+            reason: mp.text || mp.label || '참고 구간',
+          });
+        } else {
+          capturePoints.push({
+            atSec: mp.atSec,
+            windowSec: KNOWLEDGE_CAPTURE_WINDOW_SEC,
+            reason: mp.text || mp.label || '참고 장면',
+          });
+        }
+      }
+    } else if (nonReasonLines.length && !noCaptureReason) {
+      noCaptureReason = nonReasonLines[0];
+    }
+  }
+
+  const fullInsights = [];
+  for (const raw of sections.insights) {
+    const cleaned = stripBulletPrefix(raw);
+    if (!cleaned || /^(?:없음|해당\s*없음|-)$/.test(cleaned)) continue;
+    const tsMatch = cleaned.match(/^\[([^\]]+)\]\s*(.*)$/);
+    const timestamp = tsMatch ? tsMatch[1].trim() : '';
+    const rest = tsMatch ? tsMatch[2].trim() : cleaned;
+    const parts = rest.split(/\s*[|｜]\s*/).map((p) => p.trim()).filter(Boolean);
+    if (parts.length >= 2) {
+      fullInsights.push({
+        timestamp,
+        title: parts[0],
+        detail: parts[1],
+        ...(parts[2] ? {ourGap: parts.slice(2).join(' · ')} : {}),
+      });
+    } else if (rest) {
+      fullInsights.push({timestamp, title: rest.slice(0, 40), detail: rest});
+    }
+  }
+
+  return {
+    principles,
+    translation3060,
+    discardPoints,
+    capturePoints,
+    ...(recommendedTags.length ? {recommendedTags} : {}),
+    ...(newTagProposals.length ? {newTagProposals} : {}),
+    ...(techniques.length ? {techniques} : {}),
+    ...(sourceUrl ? {sourceUrl} : {}),
+    ...(detectedKind ? {detectedKind} : {}),
+    ...(manualCapturePoints.length ? {manualCapturePoints} : {}),
+    ...(noCaptureReason ? {noCaptureReason} : {}),
+    ...(fullInsights.length ? {fullInsights} : {}),
+    principleKey: principles[0] || '',
+  };
+}
+
+/** 공백·가운뎃점·슬래시·하이픈을 뗀 비교 키로 유사 태그 중복 생성을 막는다. */
+function normalizeTagCompareKey(label = '') {
+  return String(label || '')
+    .toLowerCase()
+    .replace(/[\s·•.,/\-_()\[\]]+/g, '')
+    .trim();
+}
+
+/**
+ * 외부 AI의 [추천 태그]를 현재 고정 태그(1·2줄)와 3줄 customIntents에 대조해
+ * 비슷한 결은 기존 태그로 재사용하고, 완전히 새로운 결(새 태그 제안 최대 1개)은 3줄 목록에 자동 추가한다.
+ */
+export function resolveAndApplyRecommendedTags(projectDir, {
+  recommendedTags = [],
+  newTagProposals = [],
+  existingIntentTags = [],
+  dryRun = false,
+} = {}) {
+  const drawer = loadDrawer(projectDir);
+  const customList = Array.isArray(drawer.customIntents) ? drawer.customIntents : [];
+  const canonicalByKey = new Map();
+  for (const tag of [...KNOWLEDGE_INTENT_LINE1, ...KNOWLEDGE_INTENT_LINE2, ...customList]) {
+    const k = normalizeTagCompareKey(tag);
+    if (k && !canonicalByKey.has(k)) canonicalByKey.set(k, tag);
+  }
+
+  const resolved = [...(Array.isArray(existingIntentTags) ? existingIntentTags : [])].map((x) => String(x || '').trim()).filter(Boolean);
+  const addedCustomTags = [];
+  const pushUnique = (t) => { if (t && !resolved.includes(t)) resolved.push(t); };
+
+  for (const raw of Array.isArray(recommendedTags) ? recommendedTags : []) {
+    const hit = canonicalByKey.get(normalizeTagCompareKey(raw));
+    if (hit) pushUnique(hit);
+  }
+
+  for (const rawNew of (Array.isArray(newTagProposals) ? newTagProposals : []).slice(0, 1)) {
+    const label = String(rawNew || '').replace(/\s+/g, ' ').trim();
+    if (!label) continue;
+    const key = normalizeTagCompareKey(label);
+    const existingHit = canonicalByKey.get(key);
+    if (existingHit) {
+      pushUnique(existingHit);
+      continue;
+    }
+    if ([...label].length < 2 || [...label].length > CUSTOM_INTENT_MAX_CHARS) continue;
+    if (detectSafetyMatches(label).length > 0) continue;
+    if (dryRun) {
+      canonicalByKey.set(key, label);
+      addedCustomTags.push(label);
+      pushUnique(label);
+      continue;
+    }
+    try {
+      addCustomIntent(projectDir, label);
+      canonicalByKey.set(key, label);
+      addedCustomTags.push(label);
+      pushUnique(label);
+    } catch { /* 이미 있거나 길이 제한 초과 시 무시 */ }
+  }
+
+  return {mergedTags: resolved, addedCustomTags};
+}
+
+/** 외부 AI 답변의 사전 안전선·필수 항목 줄번호 진단(카드 생성 전/후 공통 사용). */
+function assertExternalAiParsedValid(parsed) {
+  const rawPrinciples = Array.isArray(parsed.principles) ? parsed.principles.map((p) => String(p || '').trim()).filter(Boolean) : [];
+  if (!rawPrinciples.length) {
+    throw new Error('[핵심 원리] 항목을 찾지 못했습니다. 요청문 형식([핵심 원리] 1~3줄 · [우리 식 적용 1줄])대로 붙여넣어 주세요.');
+  }
+  const blockedLines = [];
+  rawPrinciples.forEach((line, i) => {
+    const hits = detectSafetyMatches(line);
+    if (hits.length) {
+      blockedLines.push(`${i + 1}번 줄(${hits.map((h) => `${h.ruleId} ${h.ruleName}`).join(', ')})`);
+    }
+  });
+  const safeCount = rawPrinciples.length - blockedLines.length;
+  if (blockedLines.length && safeCount !== KNOWLEDGE_PRINCIPLES_COUNT) {
+    throw new Error(`핵심 원리 ${blockedLines.join(' · ')}이(가) 고정 안전선에 걸려 안전한 원리가 ${safeCount}줄만 남았습니다. 해당 줄을 쉬운 말로 고치거나 [버릴 점]으로 옮기고 안전한 원리 ${KNOWLEDGE_PRINCIPLES_COUNT}줄을 맞춰 다시 저장해 주세요.`);
+  }
+  if (safeCount !== KNOWLEDGE_PRINCIPLES_COUNT) {
+    throw new Error(`[핵심 원리]는 정확히 ${KNOWLEDGE_PRINCIPLES_COUNT}줄이어야 합니다(현재 ${safeCount}줄). 빠진 줄을 채우거나 줄 수를 ${KNOWLEDGE_PRINCIPLES_COUNT}줄로 맞춰 주세요.`);
+  }
+  if (!String(parsed.translation3060 || '').trim()) {
+    throw new Error('[우리 식 적용 1줄] 항목이 비어 있습니다. 3060 국내파 눈높이 적용 문장 1줄을 적어 주세요.');
+  }
+}
+
+/**
+ * 묶음 2-2: 외부 AI 항목형 답변을 안전선 검사·상세 오류 안내와 함께 서랍에 '외부 AI 초안'으로 저장한다.
+ * 분석 대기 카드뿐 아니라 이미 저장된 카드(원리 준비됨·외부 AI 초안) 보강·재입력도 지원하며 기존 수동 캡처·실전 메모를 보존한다.
+ */
+export function importExternalAiAnalysis(projectDir, itemId, rawText, {now = new Date(), sourceLabel = '외부 AI(초안)', preserveManualFrames = true, captureMode = 'auto'} = {}) {
+  const drawer = loadDrawer(projectDir);
+  const idx = drawer.items.findIndex((it) => it.id === itemId);
+  if (idx < 0) throw new Error(`서랍에 ${itemId}가 없습니다.`);
+  const item = normalizeDrawerItem(drawer.items[idx]);
+  const parsed = parseExternalAiAnalysisText(rawText, {
+    inputKind: item.inputKind,
+    intentTags: item.intentTags,
+    categories: item.categories,
+    captureMode,
+  });
+
+  assertExternalAiParsedValid(parsed);
+
+  const prevManual = Array.isArray(item.manualCaptures) ? item.manualCaptures : [];
+  const res = applyKnowledgeAnalysis(projectDir, itemId, parsed, {
+    now,
+    analyzedBy: sourceLabel,
+    externalDraft: true,
+  });
+
+  if (Array.isArray(parsed.manualCapturePoints) && parsed.manualCapturePoints.length) {
+    const refreshedDrawer = loadDrawer(projectDir);
+    const tIdx = refreshedDrawer.items.findIndex((it) => it.id === itemId);
+    if (tIdx >= 0) {
+      const prevByKey = new Map();
+      for (const pm of prevManual) {
+        const k = pm.fromSec != null && pm.toSec != null ? `r:${pm.fromSec}-${pm.toSec}` : `s:${pm.atSec}`;
+        if (Array.isArray(pm.frames) && pm.frames.length) prevByKey.set(k, pm.frames);
+      }
+      const nextManual = parsed.manualCapturePoints.map((mp) => {
+        const k = mp.fromSec != null && mp.toSec != null ? `r:${mp.fromSec}-${mp.toSec}` : `s:${mp.atSec}`;
+        const reused = preserveManualFrames ? (prevByKey.get(k) || []) : [];
+        return {...mp, frames: reused};
+      });
+      refreshedDrawer.items[tIdx] = {
+        ...refreshedDrawer.items[tIdx],
+        manualCaptures: nextManual,
+        updatedAt: now.toISOString(),
+      };
+      saveDrawer(projectDir, refreshedDrawer);
+      res.target = refreshedDrawer.items[tIdx];
+    }
+  }
+
+  let addedCustomTags = [];
+  if ((Array.isArray(parsed.recommendedTags) && parsed.recommendedTags.length) || (Array.isArray(parsed.newTagProposals) && parsed.newTagProposals.length)) {
+    const tagRes = resolveAndApplyRecommendedTags(projectDir, {
+      recommendedTags: parsed.recommendedTags,
+      newTagProposals: parsed.newTagProposals,
+      existingIntentTags: res.target.intentTags || [],
+    });
+    addedCustomTags = tagRes.addedCustomTags;
+    const dNow = loadDrawer(projectDir);
+    const tIdx = dNow.items.findIndex((it) => it.id === itemId);
+    if (tIdx >= 0) {
+      const cur = normalizeDrawerItem(dNow.items[tIdx]);
+      const memo = extractItemMemo(cur);
+      const nextCats = mapIntentTagsToCategories(tagRes.mergedTags, memo, {inputKind: cur.inputKind});
+      const nextStages = inferTargetStages({inputKind: cur.inputKind, intentTags: tagRes.mergedTags, memo, categories: nextCats});
+      dNow.items[tIdx] = {
+        ...cur,
+        intentTags: tagRes.mergedTags,
+        intent: [...tagRes.mergedTags, memo].filter(Boolean).join(' · ') || cur.intent,
+        categories: nextCats,
+        targetStages: nextStages,
+        updatedAt: now.toISOString(),
+      };
+      saveDrawer(projectDir, dNow);
+      res.target = dNow.items[tIdx];
+    }
+  }
+
+  return {
+    ...res,
+    externalDraft: true,
+    capturePending: hasPendingCapturePoints(res.target),
+    ...(addedCustomTags.length ? {addedCustomTags} : {}),
+  };
+}
+
+/** 외부 AI 초안 카드의 팩트체크 완료를 확정해 무인 블로그·전체 단계 자동 선별에 투입할 수 있게 연다. */
+export function confirmExternalDraftFactCheck(projectDir, itemId, {now = new Date(), verifiedBy = '대표님'} = {}) {
+  const drawer = loadDrawer(projectDir);
+  const idx = drawer.items.findIndex((it) => it.id === itemId);
+  if (idx < 0) throw new Error(`서랍에 ${itemId}가 없습니다.`);
+  const item = normalizeDrawerItem(drawer.items[idx]);
+  if (item.externalDraft !== true) {
+    return item;
+  }
+  const updated = {
+    ...item,
+    externalDraft: false,
+    factCheckedAt: now.toISOString(),
+    factCheckedBy: String(verifiedBy || '대표님').trim(),
+    updatedAt: now.toISOString(),
+  };
+  drawer.items[idx] = updated;
+  saveDrawer(projectDir, drawer);
+  return updated;
 }
 const IMAGE_EXT_RE = /(?:\.(png|jpe?g|webp|gif|avif|svg)(?:[?#].*)?$|[?&]format=(?:png|jpe?g|webp|gif|avif)(?:&|$))/i;
 const IMAGE_SHARE_HOST_RE = /^https?:\/\/(?:pin\.it\/|(?:[a-z0-9-]+\.)?pinterest\.[a-z.]+\/pin\/)/i;
@@ -747,6 +1734,8 @@ const SHARE_FETCH_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/53
 const VIDEO_HOST_RE = /(?:youtube\.com\/|youtu\.be\/|vimeo\.com\/|tiktok\.com\/|shorts\/)/i;
 const INTENT_TAG_CAT_MAP = Object.freeze({
   '강의·노하우': ['강의·노하우'],
+  '대본·스토리텔링': ['강의·노하우'],
+  '화면 구도·레이아웃': ['화면 구성'],
   '색·배색': ['색'],
   '자막·타이포': ['자막 모양', '글자 모양'],
   '모션·전환': ['모션그래픽'],
@@ -949,18 +1938,26 @@ export function renderDrawerCatalog(drawer) {
       const done = picks.filter((p) => p.prompt).length;
       const cell = (v) => String(v || '-').replace(/\r?\n+/g, ' ').replace(/\|/g, '/').trim();
       const tagHint = it.analysis?.translation3060
-        ? ` (적용: ${it.analysis.translation3060})`
+        ? ` (적용: ${it.analysis.translation3060}${Array.isArray(it.analysis?.techniques) && it.analysis.techniques.length ? ` · 기법: ${it.analysis.techniques.slice(0, 2).join(', ')}` : ''})`
         : (it.tags?.take ? ` (원리: ${it.tags.take})` : '');
       const reinfHint = Array.isArray(it.reinforcements) && it.reinforcements.length ? ` · 보강 +${it.reinforcements.length}` : '';
       const outHint = it.outcomes?.usedCount ? ` · ${it.outcomes.usedCount}편 사용` : '';
       const stageText = (it.targetStages || []).join('/') || '-';
-      out.push(`| ${cell(it.id)} | ${cell((it.title || it.source) + reinfHint + outHint)} | ${cell((it.intent || '-') + tagHint)} | ${cell(stageText)} | ${(it.scenes || []).length}개 | ${done}/${picks.length} | \`${cell(it.mediaDir)}\` |`);
+      const manualPts = Array.isArray(it.manualCaptures) ? it.manualCaptures : [];
+      const autoPts = Array.isArray(it.analysis?.capturePoints) ? it.analysis.capturePoints : [];
+      const capPtsCount = manualPts.length || autoPts.length;
+      const capFramesCount = manualPts.reduce((s, p) => s + (p.frames?.length || 0), 0) + autoPts.reduce((s, p) => s + (p.frames?.length || 0), 0);
+      const sceneCell = capPtsCount > 0 ? `캡처 ${capPtsCount}곳·${capFramesCount}장` : `${(it.scenes || []).length}개`;
+      out.push(`| ${cell(it.id)} | ${cell((it.title || it.source) + reinfHint + outHint)} | ${cell((it.intent || '-') + tagHint)} | ${cell(stageText)} | ${sceneCell} | ${done}/${picks.length} | \`${cell(it.mediaDir)}\` |`);
     }
     out.push('');
   }
+  const removedSet = new Set(Array.isArray(drawer?.removedSourceIndexIds) ? drawer.removedSourceIndexIds : []);
+  const hiddenSet = new Set(Array.isArray(drawer?.hiddenSourceIndexIds) ? drawer.hiddenSourceIndexIds : []);
   out.push('## 연결된 위키·외부 참고자료 색인 (원문 복사 없음)', '');
   out.push('| 유형 | 제목 | 적용 단계 | 경로 |', '|---|---|---|---|');
   for (const s of KNOWLEDGE_SOURCE_INDEX) {
+    if (removedSet.has(s.id) || hiddenSet.has(s.id)) continue;
     const kindLabel = s.kind === 'wiki' ? '위키' : '외부 참고';
     out.push(`| ${kindLabel} | ${s.title} | ${s.stages.join('/')} | \`${s.path}\` |`);
   }
@@ -1027,7 +2024,7 @@ export function verifyDrawerSafety(projectDir, drawer) {
     checkRel(it.id, '이미지 파일', it.imagePath);
     const mediaAbs = mediaRel && isSafeDrawerMediaRel(mediaRel) ? join(projectDir, mediaRel) : '';
     if ((it.sourceKind === 'url' || isUrl(it.source)) && mediaAbs && existsSync(mediaAbs)) {
-      for (const dirToCheck of [mediaAbs, join(mediaAbs, 'captures')]) {
+      for (const dirToCheck of [mediaAbs, join(mediaAbs, 'captures'), join(mediaAbs, 'manual')]) {
         if (!existsSync(dirToCheck)) continue;
         const leftover = readdirSync(dirToCheck).filter((f) => VIDEO_EXT_RE.test(f));
         if (leftover.length) problems.push(`${it.id}: URL 원본 영상 파일(${leftover.join(', ')})이 삭제되지 않고 남아 있습니다.`);
@@ -1043,6 +2040,9 @@ export function verifyDrawerSafety(projectDir, drawer) {
     for (const pt of it.analysis?.capturePoints || []) {
       for (const fr of pt.frames || []) checkRel(it.id, '지정 시점 캡처', fr?.path);
     }
+    for (const pt of it.manualCaptures || []) {
+      for (const fr of pt.frames || []) checkRel(it.id, '수동 시점 캡처', fr?.path);
+    }
     for (const rf of it.reinforcements || []) {
       checkRel(it.id, '보강 이미지', rf.imagePath);
       for (const pt of rf.capturePoints || []) {
@@ -1053,21 +2053,37 @@ export function verifyDrawerSafety(projectDir, drawer) {
   return {ok: problems.length === 0, problems};
 }
 
-/** 새 항목 id: dd-YYYYMMDD-N(KST 날짜, 같은 날 순번). */
-export function nextDrawerId(items, now = new Date()) {
+/** 새 항목 id: dd-YYYYMMDD-N(KST 날짜, 같은 날 순번 · 삭제한 번호는 재사용하지 않는다). */
+export function nextDrawerId(items, now = new Date(), {deletedIds = [], deletedLog = []} = {}) {
   const kst = new Date(now.getTime() + 9 * 3600 * 1000); // allow-literal: KST = UTC+9
   const day = kst.toISOString().slice(0, 10).replace(/-/g, '');
-  const used = items.map((it) => String(it.id)).filter((id) => id.startsWith(`dd-${day}-`)).map((id) => Number(id.split('-')[2]) || 0);
+  const allIds = [
+    ...(Array.isArray(items) ? items.map((it) => String(it?.id || '')) : []),
+    ...(Array.isArray(deletedIds) ? deletedIds.map((id) => String(id || '')) : []),
+    ...(Array.isArray(deletedLog) ? deletedLog.map((d) => String(d?.id || '')) : []),
+  ];
+  const used = allIds.filter((id) => id.startsWith(`dd-${day}-`)).map((id) => Number(id.split('-')[2]) || 0);
   return `dd-${day}-${(used.length ? Math.max(...used) : 0) + 1}`;
 }
 
 export const isUrl = (s) => /^https?:\/\//i.test(String(s || '').trim());
 
-/** 받기 명령 인수. 쿠키·로그인 옵션은 절대 넣지 않는다(채널 계정 보호, 대표님 12/06). */
-export function ytDlpArgs(url, outDir) {
+/** 받기 명령 인수. 쿠키·로그인 옵션은 절대 넣지 않는다(채널 계정 보호, 대표님 12/06). 프레임 추출 전용은 오디오 제외 경량 포맷을 기본 사용한다. */
+export function ytDlpArgs(url, outDir, {videoOnly = true} = {}) {
+  if (videoOnly) {
+    return [
+      '--no-playlist',
+      '--encoding', 'utf-8', // 윈도에서 제목 한글이 깨지지 않게(12/06 실측)
+      '--no-simulate',
+      '--print', '%(title)s\t%(duration)s\t%(uploader)s',
+      '-f', 'bv*[height<=1080][ext=mp4]/bv*[height<=1080]/b[height<=1080]/b',
+      '-o', join(outDir, 'source.%(ext)s'),
+      url,
+    ];
+  }
   return [
     '--no-playlist',
-    '--encoding', 'utf-8', // 윈도에서 제목 한글이 깨지지 않게(12/06 실측)
+    '--encoding', 'utf-8',
     '--no-simulate',
     '--print', '%(title)s\t%(duration)s\t%(uploader)s',
     '-f', 'bv*[height<=1080]+ba/b[height<=1080]/b',
@@ -1512,7 +2528,7 @@ export function computeDrawerDeleteLock(item, usedRefs = []) {
  * 1-2·2-3 서랍 카드 완전 삭제:
  * 잠금 카드는 차단하고, 공용 참고 폴더 안의 해당 카드 그림 폴더만 정리하며 대표님 로컬 원본 파일은 보존한다.
  */
-export function deleteDrawerItem(projectDir, itemId, {usageOpts = {}, now = new Date()} = {}) {
+export function deleteDrawerItem(projectDir, itemId, {usageOpts = {}, now = new Date(), remoteRoot = undefined} = {}) {
   const drawer = loadDrawer(projectDir);
   const idx = drawer.items.findIndex((it) => it.id === itemId);
   if (idx < 0) throw new Error(`서랍에 ${itemId}가 없습니다.`);
@@ -1524,17 +2540,25 @@ export function deleteDrawerItem(projectDir, itemId, {usageOpts = {}, now = new 
     throw new Error(`삭제 잠금: ${lock.reason}. 숨김 버튼을 이용해 주세요.`);
   }
 
-  // 공용 참고 폴더(public/reference/design-drawer/...) 안의 이 카드 폴더만 안전하게 삭제(로컬 원본 보존)
+  // 공용 안전 삭제 통로로 이 PC + 구글 드라이브 폐기 명부(deleted-paths.json) + 드라이브 사본까지 한 번에 정리(로컬 원본 보존)
   let deletedMediaDir = false;
+  let drivePurged = false;
+  let pendingPurge = false;
   const mediaRel = String(target.mediaDir || '').trim();
   if (mediaRel && isSafeDrawerMediaRel(mediaRel)) {
     const mediaRoot = resolve(projectDir, DRAWER_MEDIA_REL);
     const mediaAbs = resolve(projectDir, mediaRel);
     if (mediaAbs.startsWith(`${mediaRoot}\\`) || mediaAbs.startsWith(`${mediaRoot}/`)) {
-      if (existsSync(mediaAbs)) {
-        rmSync(mediaAbs, {recursive: true, force: true});
-        deletedMediaDir = true;
-      }
+      const purgeRes = safeDeleteSyncedPathSync({
+        projectDir,
+        targetRel: mediaRel,
+        reason: `지식서랍 카드 삭제 (${itemId})`,
+        remoteRoot,
+        now,
+      });
+      deletedMediaDir = Boolean(purgeRes.removedLocal || purgeRes.removedRemote);
+      drivePurged = Boolean(purgeRes.recordedInDrive);
+      pendingPurge = Boolean(purgeRes.queuedPending);
     }
   }
 
@@ -1548,7 +2572,12 @@ export function deleteDrawerItem(projectDir, itemId, {usageOpts = {}, now = new 
       return copy;
     });
 
-  const nextDrawer = {...drawer, items: nextItems};
+  const prevDeletedIds = Array.isArray(drawer.deletedIds) ? drawer.deletedIds : [];
+  const nextDrawer = {
+    ...drawer,
+    items: nextItems,
+    deletedIds: [...new Set([...prevDeletedIds, target.id])],
+  };
   if (lock.used) {
     const prevLog = Array.isArray(drawer.deletedLog) ? drawer.deletedLog : [];
     nextDrawer.deletedLog = [...prevLog, {
@@ -1559,7 +2588,7 @@ export function deleteDrawerItem(projectDir, itemId, {usageOpts = {}, now = new 
     }];
   }
   saveDrawer(projectDir, nextDrawer);
-  return {deletedId: itemId, deletedMediaDir, wasUsed: lock.used};
+  return {deletedId: itemId, deletedMediaDir, drivePurged, pendingPurge, wasUsed: lock.used};
 }
 
 /**
@@ -1746,18 +2775,20 @@ function parseTimeTokenToSec(token = '') {
   if (!s) return NaN;
   const minSec = s.match(/^(\d+)\s*분\s*(\d+(?:\.\d+)?)\s*초?$/);
   if (minSec) return Number(minSec[1]) * 60 + Number(minSec[2]);
+  const hms = s.match(/^(\d{1,2}):(\d{2}):(\d{2}(?:\.\d+)?)$/);
+  if (hms) return Number(hms[1]) * 3600 + Number(hms[2]) * 60 + Number(hms[3]);
   const colon = s.match(/^(\d+):(\d{1,2}(?:\.\d+)?)$/);
   if (colon) return Number(colon[1]) * 60 + Number(colon[2]);
-  const secOnly = s.match(/^(\d+(?:\.\d+)?)\s*초?$/);
+  const secOnly = s.match(/^(\d+(?:\.\d+)?)\s*(?:초|s|sec)?$/i);
   if (secOnly) return Number(secOnly[1]);
   return NaN;
 }
 
-/** 메모/의도 문자열에서 지정 구간('12초에서 22초', '0:12~0:22', '1분 5초~1분 15초' 등)을 뽑는다. */
+/** 메모/의도 문자열에서 지정 구간('12초에서 22초', '0:12~0:22', '00:01:21~00:01:24', '1분 5초~1분 15초' 등)을 뽑는다. */
 export function parseCaptureRangeFromText(text = '') {
   const raw = String(text || '').trim();
   if (!raw) return null;
-  const part = '(?:\\d+\\s*분\\s*\\d+(?:\\.\\d+)?\\s*초?|\\d+:\\d{1,2}(?:\\.\\d+)?|\\d+(?:\\.\\d+)?\\s*초?)';
+  const part = '(?:\\d+\\s*분\\s*\\d+(?:\\.\\d+)?\\s*초?|\\d{1,2}:\\d{2}:\\d{2}(?:\\.\\d+)?|\\d+:\\d{1,2}(?:\\.\\d+)?|\\d+(?:\\.\\d+)?\\s*초?)';
   const re = new RegExp(`(${part})\\s*(?:에서|부터|~|-|–|—)\\s*(${part})(?:\\s*까지)?`);
   const m = raw.match(re);
   if (!m) return null;
@@ -1857,9 +2888,6 @@ export async function extractCapturePointFrames(projectDir, itemId, {runImpl = r
     const capDirAbs = join(projectDir, mediaRel, 'captures');
     mkdirSync(capDirAbs, {recursive: true});
     if (detectedRange) {
-      for (const oldFile of readdirSync(capDirAbs)) {
-        if (/^p\d+-t[\d_]+\.jpg$/i.test(oldFile)) rmSync(join(capDirAbs, oldFile), {force: true});
-      }
       if (!item.analysis || typeof item.analysis !== 'object') item.analysis = {};
       item.analysis.captureRange = {fromSec: detectedRange.fromSec, toSec: detectedRange.toSec};
       capturePoints = [{
@@ -1874,6 +2902,22 @@ export async function extractCapturePointFrames(projectDir, itemId, {runImpl = r
       item.analysis.capturePoints = capturePoints;
     }
     const plan = buildCaptureTimestamps(capturePoints, Number.isFinite(duration) && duration > 0 ? duration : Infinity, {range: detectedRange});
+    if (detectedRange) {
+      const plannedNames = new Set(
+        plan.flatMap(({index, times}) => times.map((t) => `p${String(index).padStart(2, '0')}-t${String(t).replace(/\./g, '_')}.jpg`)),
+      );
+      // 새로 바로 덮어쓸 같은 파일명은 폐기 명부에 올리지 않아 10분 뒤 pc-sync가 새 프레임을 오삭제하지 않게 막는다
+      for (const oldFile of readdirSync(capDirAbs)) {
+        if (/^p\d+-t[\d_]+\.jpg$/i.test(oldFile) && !plannedNames.has(oldFile)) {
+          safeDeleteSyncedPathSync({
+            projectDir,
+            targetRel: `${mediaRel}/captures/${oldFile}`,
+            reason: `지정 구간 재캡처 이전 프레임 정리 (${itemId})`,
+            now,
+          });
+        }
+      }
+    }
     let totalFrames = 0;
     for (const {index, point, times} of plan) {
       point.frames = [];
@@ -1896,6 +2940,181 @@ export async function extractCapturePointFrames(projectDir, itemId, {runImpl = r
     if (!safety.ok) throw new Error(safety.problems.join(' / '));
     saveDrawer(projectDir, drawer);
     return {item, totalFrames};
+  } finally {
+    if (fromUrl && file) cleanupDownloadedVideo(file, {isDownloaded: true});
+    if (tmpDlDir && existsSync(tmpDlDir)) rmSync(tmpDlDir, {recursive: true, force: true});
+  }
+}
+
+/**
+ * 수동/Gem 2모드(정지 1장 · 모션 연속 4~6장) 추출 계획표를 만든다.
+ * 전체 프레임 수가 상한(기본 80장)을 넘으면 모션당 장수를 자동 축소해 드라이브 폭증을 막는다.
+ */
+export function buildManualCapturePlan(points = [], duration = Infinity, {maxTotalFrames = KNOWLEDGE_MANUAL_TOTAL_FRAMES_MAX} = {}) {
+  const list = Array.isArray(points) ? points.slice(0, KNOWLEDGE_MANUAL_CAPTURE_MAX) : [];
+  const maxT = Number.isFinite(duration) && duration > 0 ? round2(Math.max(0, duration - 0.05)) : Infinity;
+  const clamp = (t) => round2(Math.min(maxT, Math.max(0, Number(t) || 0)));
+
+  const buildForCap = (motionMax) => list.map((pt, i) => {
+    if (pt.mode === 'motion') {
+      if (pt.fromSec != null && pt.toSec != null && Number(pt.toSec) > Number(pt.fromSec)) {
+        const start = clamp(pt.fromSec);
+        const end = clamp(pt.toSec);
+        const span = round2(end - start);
+        const count = Math.max(2, Math.min(motionMax, span <= 1.2 ? 4 : motionMax));
+        const times = [];
+        for (let k = 0; k < count; k += 1) {
+          times.push(round2(start + (span * k) / Math.max(1, count - 1)));
+        }
+        return {index: i + 1, point: pt, times: [...new Set(times)].sort((a, b) => a - b)};
+      }
+      const at = clamp(pt.atSec);
+      const offsets = motionMax >= 5
+        ? [-0.8, -0.4, 0, 0.4, 0.8]
+        : (motionMax === 4 ? [-0.6, -0.2, 0.2, 0.6] : [-0.4, 0, 0.4]);
+      const times = [...new Set(offsets.map((d) => clamp(at + d)))].sort((a, b) => a - b);
+      return {index: i + 1, point: pt, times};
+    }
+    return {index: i + 1, point: pt, times: [clamp(pt.atSec)]};
+  });
+
+  const totalOf = (pl) => pl.reduce((acc, x) => acc + x.times.length, 0);
+  let plan = buildForCap(6);
+  if (totalOf(plan) > maxTotalFrames) plan = buildForCap(4);
+  if (totalOf(plan) > maxTotalFrames) plan = buildForCap(3);
+  if (totalOf(plan) > maxTotalFrames) {
+    let budget = Math.max(1, Number(maxTotalFrames) || KNOWLEDGE_MANUAL_TOTAL_FRAMES_MAX);
+    plan = plan.map((entry) => {
+      if (budget <= 0) return {...entry, times: []};
+      const sliced = entry.times.slice(0, budget);
+      budget -= sliced.length;
+      return {...entry, times: sliced};
+    }).filter((entry) => entry.times.length > 0);
+  }
+  return plan;
+}
+
+/** yt-dlp / ffmpeg 미설치 PC(노트북 등)에서 친절한 설치 안내 문구로 바꾼다. 비공개 영상·네트워크 등 실제 실행 오류는 원문을 보존한다. */
+export function friendlyCaptureToolError(errText = '') {
+  const msg = String(errText || '').trim();
+  if (/ENOENT|not recognized|내부 또는 외부 명령|찾을 수 없|command not found|spawn\s+(?:yt-dlp|ffmpeg)/i.test(msg)) {
+    if (/ffmpeg/i.test(msg) && !/yt-dlp/i.test(msg)) {
+      return '이 PC에 영상 프레임 도구(ffmpeg)가 설치되어 있지 않습니다. 터미널에서 winget install Gyan.FFmpeg 설치 후 [📸 시점 캡처]를 다시 눌러 주세요.';
+    }
+    return '이 PC에 영상 받기 도구(yt-dlp)가 설치되어 있지 않아 카드 저장만 마쳤습니다. 프레임을 따려면 터미널에서 winget install yt-dlp.yt-dlp (또는 pip install yt-dlp) 설치 후 [📸 시점 캡처]를 눌러 주세요.';
+  }
+  return msg || '시점 프레임 추출 중 오류가 발생했습니다.';
+}
+
+/**
+ * 수동·Gem 타임스탬프 목록(최대 30곳 · 정지 1장 / 모션 연속 4~6장)을 오디오 제외 경량 임시 받기로 추출한다.
+ * 기존 수동 그림은 공용 안전 삭제 통로로 구글 드라이브까지 정리하고, 임시 원본 영상은 finally에서 무조건 삭제한다.
+ */
+export async function extractManualTimestampFrames(projectDir, itemId, {
+  rawTimestamps = '',
+  mode = 'auto',
+  includeAnalysisPending = true,
+  runImpl = run,
+  now = new Date(),
+  log = console.log,
+  remoteRoot = undefined,
+} = {}) {
+  const drawer = loadDrawer(projectDir);
+  const idx = drawer.items.findIndex((it) => it.id === itemId);
+  if (idx < 0) throw new Error(`서랍에 ${itemId}가 없습니다.`);
+  const item = normalizeDrawerItem(drawer.items[idx]);
+
+  const rawText = String(rawTimestamps || '').trim();
+  let targetPoints = [];
+  if (rawText) {
+    targetPoints = parseManualTimestamps(rawText, {defaultMode: mode, maxPoints: KNOWLEDGE_MANUAL_CAPTURE_MAX});
+    if (!targetPoints.length) {
+      throw new Error('인식할 수 있는 타임스탬프가 없습니다(예: [정지] 00:00:00 | 설명 또는 [모션] 00:01:21~00:01:24 | 설명).');
+    }
+  } else if (Array.isArray(item.manualCaptures) && item.manualCaptures.length) {
+    targetPoints = item.manualCaptures.map((pt) => ({...pt, frames: []}));
+  } else if (includeAnalysisPending && Array.isArray(item.analysis?.capturePoints) && item.analysis.capturePoints.length) {
+    const autoRes = await extractCapturePointFrames(projectDir, itemId, {runImpl, now, log});
+    return {item: autoRes.item, totalFrames: autoRes.totalFrames, pointCount: (autoRes.item.analysis?.capturePoints || []).length, delegatedToAnalysis: true};
+  } else {
+    throw new Error(`${itemId}: 캡처할 시점이 없습니다. 타임스탬프 목록을 붙여넣어 주세요.`);
+  }
+
+  const fromUrl = item.sourceKind === 'url' || isUrl(item.source);
+  let file = '';
+  let tmpDlDir = '';
+  try {
+    if (fromUrl) {
+      tmpDlDir = mkdtempSync(join(tmpdir(), 'design-drawer-manual-'));
+      const args = ytDlpArgs(item.source, tmpDlDir, {videoOnly: true});
+      if (hasLoginArgs(args)) throw new Error('로그인·쿠키 옵션은 쓰지 않습니다.');
+      log(`수동·모션 2모드 캡처용 오디오 제외 임시 받기(로그인 없음): ${item.source}`);
+      const r = await runImpl('yt-dlp', args, {env: {...process.env, PYTHONIOENCODING: 'utf-8'}});
+      const found = existsSync(tmpDlDir) ? readdirSync(tmpDlDir).find((f) => f.startsWith('source.') && !f.endsWith('.part')) : '';
+      if (r.code !== 0 || !found) {
+        throw new Error(friendlyCaptureToolError(`yt-dlp 받기 실패: ${String(r.stderr || r.stdout || '').trim().slice(-400)}`));
+      }
+      file = join(tmpDlDir, found);
+    } else {
+      const localPath = item.localSourcePath || item.video;
+      const abs = localPath ? resolve(projectDir, localPath) : '';
+      if (!abs || !existsSync(abs)) throw new Error(`${itemId}: 로컬 원본 영상 파일을 찾을 수 없습니다.`);
+      file = abs;
+    }
+
+    let duration = Number(item.duration);
+    if (!Number.isFinite(duration) || duration <= 0) {
+      const pr = await runImpl('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file]);
+      duration = round2(String(pr.stdout || '').trim());
+      if (Number.isFinite(duration) && duration > 0) item.duration = duration;
+    }
+
+    const mediaRel = toCommonRelativeMediaPath(item.mediaDir || `${DRAWER_MEDIA_REL}/${item.id}`, projectDir);
+    const manualDirAbs = join(projectDir, mediaRel, 'manual');
+    mkdirSync(manualDirAbs, {recursive: true});
+
+    const plan = buildManualCapturePlan(targetPoints, Number.isFinite(duration) && duration > 0 ? duration : Infinity);
+    const plannedManualNames = new Set(
+      plan.flatMap(({index, times}) => times.map((t) => `m${String(index).padStart(2, '0')}-t${String(t).replace(/\./g, '_')}.jpg`)),
+    );
+    // 재캡처 시 사라지는 이전 manual/ 프레임만 공용 안전 삭제 통로로 구글 드라이브까지 정리(바로 덮어쓸 같은 파일명은 폐기 명부 제외)
+    for (const oldFile of readdirSync(manualDirAbs)) {
+      if (/^m\d+-t[\d_]+\.jpg$/i.test(oldFile) && !plannedManualNames.has(oldFile)) {
+        safeDeleteSyncedPathSync({
+          projectDir,
+          targetRel: `${mediaRel}/manual/${oldFile}`,
+          reason: `수동·모션 시점 재캡처 이전 프레임 정리 (${itemId})`,
+          now,
+          remoteRoot,
+        });
+      }
+    }
+    let totalFrames = 0;
+    for (const {index, point, times} of plan) {
+      point.frames = [];
+      for (const t of times) {
+        const tTag = String(t).replace(/\./g, '_');
+        const rel = toCommonRelativeMediaPath(`${mediaRel}/manual/m${String(index).padStart(2, '0')}-t${tTag}.jpg`, projectDir);
+        const absOut = join(projectDir, rel);
+        const r = await runImpl('ffmpeg', grabOriginalFrameArgs(file, t, absOut));
+        if (r.code === 0) {
+          point.frames.push({t, path: rel});
+          totalFrames += 1;
+        }
+      }
+    }
+
+    item.mediaDir = mediaRel;
+    item.manualCaptures = targetPoints;
+    item.capturedAt = now.toISOString();
+    item.updatedAt = now.toISOString();
+    if (fromUrl) item.sourceDeleted = true;
+
+    const safety = verifyDrawerSafety(projectDir, {items: [item]});
+    if (!safety.ok) throw new Error(safety.problems.join(' / '));
+    drawer.items[idx] = item;
+    saveDrawer(projectDir, drawer);
+    return {item, totalFrames, pointCount: targetPoints.length};
   } finally {
     if (fromUrl && file) cleanupDownloadedVideo(file, {isDownloaded: true});
     if (tmpDlDir && existsSync(tmpDlDir)) rmSync(tmpDlDir, {recursive: true, force: true});
@@ -1939,7 +3158,7 @@ const toPosix = (p) => String(p).replace(/\\/g, '/');
 
 export async function addToDrawer(projectDir, source, {title = '', intent = '', now = new Date(), log = console.log} = {}) {
   const drawer = loadDrawer(projectDir);
-  const id = nextDrawerId(drawer.items, now);
+  const id = nextDrawerId(drawer.items, now, {deletedIds: drawer.deletedIds, deletedLog: drawer.deletedLog});
   const mediaRel = `${DRAWER_MEDIA_REL}/${id}`;
   const dir = join(projectDir, mediaRel);
   mkdirSync(dir, {recursive: true});
@@ -2094,7 +3313,7 @@ export async function queueKnowledgeItem(projectDir, payload = {}, {fetchImpl = 
     : -1;
   const existingItem = dupIdx >= 0 ? drawer.items[dupIdx] : null;
 
-  const id = existingItem ? existingItem.id : nextDrawerId(drawer.items, now);
+  const id = existingItem ? existingItem.id : nextDrawerId(drawer.items, now, {deletedIds: drawer.deletedIds, deletedLog: drawer.deletedLog});
   const mediaRel = existingItem?.mediaDir || `${DRAWER_MEDIA_REL}/${id}`;
   let title = String(payload.title || '').trim();
   let imagePath = existingItem?.imagePath || '';
@@ -2209,6 +3428,7 @@ export async function queueKnowledgeItem(projectDir, payload = {}, {fetchImpl = 
       ...existingItem,
       title: title || existingItem.title || source || id,
       intentTags: mergedTags,
+      ...(mergedMemos.length ? {memo: mergedMemos.join(' · ')} : {}),
       intent: mergedIntentText || existingItem.intent || '',
       categories: mergedCats.length ? mergedCats : ['기타'],
       targetStages: mergedStages.length ? mergedStages : targetStages,
@@ -2233,6 +3453,7 @@ export async function queueKnowledgeItem(projectDir, payload = {}, {fetchImpl = 
     source: source || (inputKind === 'image' ? String(payload.imageName || 'uploaded-image') : '직접 붙여넣기'),
     title: title || source || id,
     intentTags,
+    ...(memo ? {memo} : {}),
     intent: intentText,
     categories,
     targetStages,
@@ -2250,6 +3471,165 @@ export async function queueKnowledgeItem(projectDir, payload = {}, {fetchImpl = 
   drawer.items.push(item);
   saveDrawer(projectDir, drawer);
   return item;
+}
+
+/**
+ * 1클릭 원스톱 등록 도우미(대시보드 /api/design-drawer/add 및 시험 공용):
+ * ① 제미나이 Gem · 외부 AI 양식이 감지되면 카드 생성 전 안전선 사전 검증 → 카드 생성 → 초안 저장 → 시점 프레임 자동 추출(도구 미설치 시 카드 보존 + 경고)
+ * ② 유튜브·영상 탭에 시점 목록이 함께 들어오면 카드 저장 후 즉시 2모드 프레임 추출
+ * ③ 직접 붙여넣기 탭에서 프레임 함께 따기가 켜져 있으면 영상 주소 + 타임스탬프 프레임 추출
+ * ④ 그 외 일반 입력은 기존 3초 저장(queueKnowledgeItem) 그대로 실행한다.
+ */
+export async function addOrImportKnowledgeItem(projectDir, payload = {}, {
+  fetchImpl = globalThis.fetch,
+  runImpl = run,
+  now = new Date(),
+  log = console.log,
+  remoteRoot = undefined,
+} = {}) {
+  const rawPasted = String(payload?.pastedText || '').trim();
+  const rawTimestamps = String(payload?.timestampsText || '').trim();
+  const candidateGemText = looksLikeExternalAiAnalysisText(rawPasted)
+    ? rawPasted
+    : (looksLikeExternalAiAnalysisText(rawTimestamps) ? rawTimestamps : '');
+
+  if (candidateGemText) {
+    const captureMode = String(payload?.captureMode || 'auto').trim() || 'auto';
+    const rawSource = String(payload?.source || '').trim();
+    const peekParsed = parseExternalAiAnalysisText(candidateGemText, {inputKind: 'video', captureMode});
+    const resolvedSource = rawSource || peekParsed.sourceUrl || '';
+    const isVideoSource = Boolean(
+      resolvedSource && (
+        VIDEO_HOST_RE.test(resolvedSource)
+        || (payload?.inputKind === 'video' && !isUrl(resolvedSource))
+      )
+    );
+    const resolvedKind = isVideoSource
+      ? 'video'
+      : (isUrl(resolvedSource) ? 'web' : (payload?.inputKind === 'video' ? 'paste' : (payload?.inputKind || 'paste')));
+    const preParsed = resolvedKind === 'video'
+      ? peekParsed
+      : parseExternalAiAnalysisText(candidateGemText, {inputKind: resolvedKind, captureMode});
+    const rawTags = Array.isArray(payload?.intentTags) ? payload.intentTags.map((x) => String(x || '').trim()).filter(Boolean) : [];
+    const rawMemo = String(payload?.memo ?? payload?.intent ?? '').trim();
+    const fallbackTags = rawTags.length || rawMemo
+      ? rawTags
+      : (/강의|노하우|운영|전략/.test(preParsed.detectedKind || '') ? ['강의·노하우'] : ['모션·전환']);
+
+    // 먼저 디스크를 건드리지 않고(dryRun) [추천 태그]가 반영된 최종 태그 기준으로 사전 검증을 끝낸다(오거절 + 빈 카드/3줄 오염 동시 차단)
+    const previewTagRes = resolveAndApplyRecommendedTags(projectDir, {
+      recommendedTags: preParsed.recommendedTags,
+      newTagProposals: preParsed.newTagProposals,
+      existingIntentTags: rawTags,
+      dryRun: true,
+    });
+    const previewTags = previewTagRes.mergedTags.length ? previewTagRes.mergedTags : fallbackTags;
+    const previewCats = mapIntentTagsToCategories(previewTags, rawMemo, {inputKind: resolvedKind});
+
+    assertExternalAiParsedValid(preParsed);
+    validateKnowledgeAnalysis(preParsed, {
+      inputKind: resolvedKind,
+      intentTags: previewTags,
+      categories: previewCats,
+      now,
+      analyzedBy: String(payload?.sourceLabel || '제미나이 스킬(초안)').trim(),
+    });
+
+    const tagRes = resolveAndApplyRecommendedTags(projectDir, {
+      recommendedTags: preParsed.recommendedTags,
+      newTagProposals: preParsed.newTagProposals,
+      existingIntentTags: rawTags,
+      dryRun: false,
+    });
+    const finalTags = tagRes.mergedTags.length ? tagRes.mergedTags : fallbackTags;
+
+    const queued = await queueKnowledgeItem(projectDir, {
+      ...payload,
+      inputKind: resolvedKind,
+      source: resolvedSource,
+      pastedText: candidateGemText,
+      intentTags: finalTags,
+      memo: rawMemo,
+    }, {fetchImpl, now});
+
+    const imp = importExternalAiAnalysis(projectDir, queued.id, candidateGemText, {
+      now,
+      sourceLabel: String(payload?.sourceLabel || '제미나이 스킬(초안)').trim(),
+      captureMode,
+    });
+    const addedCustomTags = [...new Set([...(tagRes.addedCustomTags || []), ...(imp.addedCustomTags || [])])];
+    let finalItem = imp.target;
+    let totalFrames = 0;
+    let captureWarning = '';
+    const shouldExtract = payload?.extractFrames !== false
+      && isVideoSource
+      && Array.isArray(finalItem.manualCaptures) && finalItem.manualCaptures.length > 0;
+    if (shouldExtract) {
+      try {
+        const cap = await extractManualTimestampFrames(projectDir, finalItem.id, {
+          runImpl,
+          now,
+          log,
+          remoteRoot,
+        });
+        finalItem = cap.item;
+        totalFrames = cap.totalFrames;
+      } catch (err) {
+        captureWarning = friendlyCaptureToolError(err?.message || String(err));
+      }
+    }
+    return {
+      item: finalItem,
+      importedExternal: true,
+      totalFrames,
+      ...(addedCustomTags.length ? {addedCustomTags} : {}),
+      ...(captureWarning ? {captureWarning} : {}),
+    };
+  }
+
+  const queued = await queueKnowledgeItem(projectDir, payload, {fetchImpl, now});
+  let finalItem = queued;
+  let totalFrames = 0;
+  let captureWarning = '';
+
+  const tsInput = rawTimestamps || (payload?.extractFrames === true ? rawPasted : '');
+  const canExtract = Boolean(tsInput)
+    && (queued.inputKind === 'video' || isUrl(queued.source))
+    && (Boolean(rawTimestamps) || payload?.extractFrames === true);
+  if (canExtract) {
+    const parsedPts = parseManualTimestamps(tsInput, {defaultMode: payload?.captureMode || 'auto'});
+    if (parsedPts.length) {
+      try {
+        const cap = await extractManualTimestampFrames(projectDir, queued.id, {
+          rawTimestamps: tsInput,
+          mode: payload?.captureMode || 'auto',
+          runImpl,
+          now,
+          log,
+          remoteRoot,
+        });
+        finalItem = cap.item;
+        totalFrames = cap.totalFrames;
+      } catch (err) {
+        // 추출 실패·도구 미설치 시에도 파싱된 시점 목록은 카드에 남겨 두고 경고만 돌려준다
+        const drawerNow = loadDrawer(projectDir);
+        const iNow = drawerNow.items.findIndex((x) => x.id === queued.id);
+        if (iNow >= 0) {
+          drawerNow.items[iNow] = {...drawerNow.items[iNow], manualCaptures: parsedPts, updatedAt: now.toISOString()};
+          saveDrawer(projectDir, drawerNow);
+          finalItem = drawerNow.items[iNow];
+        }
+        captureWarning = friendlyCaptureToolError(err?.message || String(err));
+      }
+    }
+  }
+
+  return {
+    item: finalItem,
+    importedExternal: false,
+    totalFrames,
+    ...(captureWarning ? {captureWarning} : {}),
+  };
 }
 
 // ---- 묶음 4(4-1~4-3): 단계별 AI 자동 선별 · 사전 차단 · 5초 확인 ----------------------------
@@ -2311,7 +3691,7 @@ export function collectRecentUsedDrawerIds(recentEntries = [], {window = KNOWLED
  * 4기준 자동 선별(4-1):
  * ① 현재 단계·의도 일치 ② 직전 2~3편 중복 배제 ③ 보류 제외 + 잘 맞음 1~2장 & 새 카드 1장 조합 ④ 충돌·같은 원리 중복 제거(맞는 카드 없으면 해당 없음).
  */
-export function selectKnowledgeCards(drawer, {stage = '', intentTags = [], recentUsedIds = new Set(), statsById = {}, limit = KNOWLEDGE_SELECT_MAX} = {}) {
+export function selectKnowledgeCards(drawer, {stage = '', intentTags = [], recentUsedIds = new Set(), statsById = {}, limit = KNOWLEDGE_SELECT_MAX, includeUnverifiedExternalDraft = false} = {}) {
   const items = Array.isArray(drawer?.items) ? drawer.items : [];
   const excluded = [];
   const cleanTags = Array.isArray(intentTags) ? intentTags.map((t) => String(t || '').trim()).filter(Boolean) : [];
@@ -2335,6 +3715,10 @@ export function selectKnowledgeCards(drawer, {stage = '', intentTags = [], recen
     const usable = it.status === 'ready' || Boolean(it.tags?.take);
     if (!usable) {
       excluded.push({id: it.id, reason: `분석 미완료(${it.status})`});
+      continue;
+    }
+    if (it.externalDraft === true && (stage === 'B2' || stage === 'E2') && !includeUnverifiedExternalDraft) {
+      excluded.push({id: it.id, reason: '외부 AI 초안(팩트체크 완료 전 무인 블로그 투입 제외)'});
       continue;
     }
     if (stage && !(it.targetStages || []).includes(stage)) {
@@ -2493,7 +3877,7 @@ export function formatSelectedCardFullInsights(item = {}) {
   });
 }
 
-/** 선별 결과를 기획·블로그 작성 프롬프트에 넣기 좋은 짧은 텍스트로 만든다(채택된 인사이트형은 2층 전체 투입). */
+/** 선별 결과를 기획·블로그 작성 프롬프트에 넣기 좋은 짧은 텍스트로 만든다(채택된 인사이트형은 2층 전체 투입, 시각·모션 카드는 기법·시점·프레임 경로 포함). */
 export function renderSelectedKnowledgePrompt(selection, {stage = '', title = '지식서랍 참고 카드 (자동 선별 · 4기준)'} = {}) {
   const lines = [`## ${title}${stage ? ` [${stage}]` : ''}`, `> ${AGENT_DRAWER_VERIFY_RULE}`];
   const sel = selection?.selected || [];
@@ -2505,12 +3889,33 @@ export function renderSelectedKnowledgePrompt(selection, {stage = '', title = '�
     const tierLabel = tier === 'good' ? '잘 맞음' : '새 카드';
     const an = item.analysis || {};
     const takeText = an.translation3060 || (an.principles || []).join(' / ') || item.tags?.take || item.intent || '-';
+    const techList = Array.isArray(an.techniques) ? an.techniques.filter(Boolean) : [];
     const discardText = (an.discardPoints || []).map((d) => d.text || d.reason || '').filter(Boolean).join(', ');
-    const thumb = item.imagePath || an.capturePoints?.[0]?.frames?.[0]?.path || item.scenes?.[0]?.image || '';
-    lines.push(`- [${item.id}] (${tierLabel} · ${(item.categories || []).join(', ')}) ${item.title || item.source}`);
+    const manualPts = Array.isArray(item.manualCaptures) ? item.manualCaptures : [];
+    const autoPts = Array.isArray(an.capturePoints) ? an.capturePoints : [];
+    const thumb = item.imagePath || manualPts[0]?.frames?.[0]?.path || autoPts[0]?.frames?.[0]?.path || item.scenes?.[0]?.image || '';
+    const draftTag = item.externalDraft === true ? ' · [외부 AI 초안 · 팩트체크 필수]' : '';
+    lines.push(`- [${item.id}] (${tierLabel} · ${(item.categories || []).join(', ')}${draftTag}) ${item.title || item.source}`);
     lines.push(`  · 적용 원리: ${takeText}`);
-    if (discardText) lines.push(`  · 버릴 점(안전선): ${discardText}`);
-    if (thumb) lines.push(`  · 참고 그림: ${thumb}`);
+    if (techList.length) lines.push(`  · 가져올 기법: ${techList.join(' / ')}`);
+    if (discardText) lines.push(`  · 두고 올 것·버릴 점(안전선): ${discardText}`);
+    if (manualPts.length) {
+      lines.push(`  · 시점·모션 캡처(${manualPts.length}곳):`);
+      for (const mp of manualPts.slice(0, 10)) {
+        const mTag = mp.mode === 'motion' ? '모션' : '정지';
+        const tTag = mp.fromSec != null && mp.toSec != null ? `${formatSecLabel(mp.fromSec)}~${formatSecLabel(mp.toSec)}` : formatSecLabel(mp.atSec);
+        const frPaths = (mp.frames || []).map((f) => f?.path).filter(Boolean);
+        lines.push(`    - [${mTag} ${tTag}] ${mp.text || mp.label || '참고 장면'}${frPaths.length ? ` → ${frPaths.join(', ')}` : ' (프레임 대기)'}`);
+      }
+    } else if (autoPts.length) {
+      lines.push(`  · 지정 시점 캡처(${autoPts.length}곳):`);
+      for (const pt of autoPts.slice(0, 6)) {
+        const frPaths = (pt.frames || []).map((f) => f?.path).filter(Boolean);
+        lines.push(`    - [${formatSecLabel(pt.atSec)}] ${pt.reason || '참고 장면'}${frPaths.length ? ` → ${frPaths.join(', ')}` : ' (프레임 대기)'}`);
+      }
+    } else if (thumb) {
+      lines.push(`  · 참고 그림: ${thumb}`);
+    }
     const fullLines = formatSelectedCardFullInsights(item);
     if (fullLines.length) {
       lines.push(`  · [2층 전체 인사이트 ${fullLines.length}개 — 채택 카드 전용]`);
@@ -2540,14 +3945,21 @@ export function queryKnowledgeDrawer(drawer, query = '', {stage = '', limit = 5}
 
     const an = it.analysis || {};
     const full = Array.isArray(an.fullInsights) ? an.fullInsights : [];
+    const manualPts = Array.isArray(it.manualCaptures) ? it.manualCaptures : [];
+    const autoPts = Array.isArray(an.capturePoints) ? an.capturePoints : [];
+    const techniques = Array.isArray(an.techniques) ? an.techniques : [];
     const haystack = [
       it.id,
       it.title,
       it.intent,
       ...(it.categories || []),
       ...(an.principles || []),
+      ...techniques,
       an.translation3060,
       it.tags?.take,
+      String(it.pastedText || '').slice(0, 1500),
+      ...manualPts.flatMap((m) => [m?.label, m?.text]),
+      ...autoPts.map((p) => p?.reason),
       ...full.flatMap((x) => [x?.title, x?.detail, x?.ourGap]),
     ]
       .filter(Boolean)
@@ -2556,6 +3968,12 @@ export function queryKnowledgeDrawer(drawer, query = '', {stage = '', limit = 5}
 
     const score = tokens.length ? tokens.reduce((acc, tok) => (haystack.includes(tok) ? acc + 1 : acc), 0) : 1;
     if (tokens.length && score === 0) continue;
+
+    const framePaths = [
+      ...(it.imagePath ? [it.imagePath] : []),
+      ...manualPts.flatMap((m) => (m.frames || []).map((f) => f?.path).filter(Boolean)),
+      ...autoPts.flatMap((p) => (p.frames || []).map((f) => f?.path).filter(Boolean)),
+    ];
 
     scored.push({
       score,
@@ -2571,7 +3989,11 @@ export function queryKnowledgeDrawer(drawer, query = '', {stage = '', limit = 5}
         verdict: it.verdict || null,
         translation3060: an.translation3060 || it.tags?.take || '',
         principles: Array.isArray(an.principles) ? an.principles : [],
+        techniques,
         discardPoints: (an.discardPoints || []).map((d) => d.text || d.reason || '').filter(Boolean),
+        manualCaptures: manualPts,
+        capturePoints: autoPts,
+        framePaths: [...new Set(framePaths)],
         fullInsights: full,
         source: it.source || '',
         imagePath: it.imagePath || '',
@@ -2582,7 +4004,10 @@ export function queryKnowledgeDrawer(drawer, query = '', {stage = '', limit = 5}
   scored.sort((a, b) => (b.score - a.score) || (b.readyRank - a.readyRank) || b.createdAt.localeCompare(a.createdAt));
   const items = scored.slice(0, maxItems).map((x) => x.entry);
 
+  const removedIdxSet = new Set(Array.isArray(drawer?.removedSourceIndexIds) ? drawer.removedSourceIndexIds : []);
+  const hiddenIdxSet = new Set(Array.isArray(drawer?.hiddenSourceIndexIds) ? drawer.hiddenSourceIndexIds : []);
   const indexMatches = KNOWLEDGE_SOURCE_INDEX.filter((s) => {
+    if (removedIdxSet.has(s.id) || hiddenIdxSet.has(s.id)) return false;
     if (cleanStage && !(s.stages || []).includes(cleanStage)) return false;
     if (!tokens.length) return true;
     const hay = [s.title, s.note, ...(s.categories || []), s.path].join(' ').toLowerCase();
@@ -2614,7 +4039,20 @@ export function renderQueryKnowledgeResult(result = {}) {
       lines.push(`- [${it.id}] (${it.status} · ${(it.targetStages || []).join('/') || '-'}) ${it.title}`);
       if (it.translation3060) lines.push(`  · 우리 식 적용: ${it.translation3060}`);
       if (it.principles?.length) lines.push(`  · 핵심 원리: ${it.principles.join(' / ')}`);
+      if (it.techniques?.length) lines.push(`  · 가져올 기법: ${it.techniques.join(' / ')}`);
       if (it.discardPoints?.length) lines.push(`  · 안전선 버릴 점: ${it.discardPoints.join(' / ')}`);
+      if (it.manualCaptures?.length) {
+        const frameTotal = it.manualCaptures.reduce((s, m) => s + (m.frames?.length || 0), 0);
+        lines.push(`  · 시점·모션 캡처 ${it.manualCaptures.length}곳(${frameTotal}장):`);
+        for (const mc of it.manualCaptures.slice(0, 8)) {
+          const mTag = mc.mode === 'motion' ? '모션' : '정지';
+          const tTag = mc.fromSec != null && mc.toSec != null ? `${formatSecLabel(mc.fromSec)}~${formatSecLabel(mc.toSec)}` : formatSecLabel(mc.atSec);
+          const fPaths = (mc.frames || []).map((f) => f?.path).filter(Boolean);
+          lines.push(`    - [${mTag} ${tTag}] ${mc.text || mc.label || '참고 장면'}${fPaths.length ? ` → ${fPaths.join(', ')}` : ''}`);
+        }
+      } else if (it.framePaths?.length) {
+        lines.push(`  · 참고 그림(${it.framePaths.length}장): ${it.framePaths.slice(0, 6).join(', ')}`);
+      }
       if (it.fullInsights?.length) {
         lines.push(`  · 2층 인사이트 ${it.fullInsights.length}개: ${it.fullInsights.map((x) => x.title || x.detail).slice(0, 3).join(' | ')}`);
       }

@@ -13,13 +13,17 @@ import {
   envKeys,
   exportChats,
   findMyDrive,
+  flushPendingPurges,
   isPathDeleted,
   mergeEnvText,
   normalizeSyncTarget,
   planCopies,
   purgePath,
   readDeletedLedger,
+  readPendingPurges,
+  removeTreeSync,
   renderChatIndex,
+  safeDeleteSyncedPathSync,
   shouldSyncFile,
   slimAntigravityTranscript,
   slimClaudeTranscript,
@@ -455,4 +459,99 @@ test('공식 폐기 명부(purgePath · applyDeletedLedger): 한 PC에서 폐기
   // git 추적 파일·루트 폴더는 폐기 거부
   await assert.rejects(() => purgePath({targetRel: 'public/reference/keep.txt', project: pc1, remoteRoot: drive, tracked}), /git이 추적하는 파일/);
   await assert.rejects(() => purgePath({targetRel: 'public/reference', project: pc1, remoteRoot: drive, tracked}), /폐기할 수 없는 경로/);
+});
+
+test('공용 안전 삭제 통로(safeDeleteSyncedPathSync · flushPendingPurges): 온라인 즉시 폐기·오프라인 대기 후 pull 전 폐기·우회 차단(bug-20261209-1)', async () => {
+  const base = mkdtempSync(join(tmpdir(), 'pc-sync-safe-del-'));
+  const proj = join(base, 'proj');
+  const drive = join(base, 'drive', 'ihm-easy-english-sync');
+  mkdirSync(join(proj, '.git'), {recursive: true});
+  const put = (root, rel, body, mtime) => {
+    const p = join(root, ...rel.split('/'));
+    mkdirSync(join(p, '..'), {recursive: true});
+    writeFileSync(p, body);
+    if (mtime) utimesSync(p, mtime, mtime);
+  };
+
+  const tOld = new Date('2026-12-09T01:00:00Z');
+  const tDel = new Date('2026-12-09T02:00:00Z');
+  const rel1 = 'public/reference/design-drawer/dd-online/ref.jpg';
+  const rel2 = 'public/reference/design-drawer/dd-offline/ref.jpg';
+  const tracked = new Set();
+  put(proj, rel1, 'img1', tOld);
+  put(proj, rel2, 'img2', tOld);
+  await syncFiles({direction: 'push', project: proj, remoteRoot: drive, tracked, minFree: 0});
+  assert.ok(existsSync(join(drive, 'files', ...rel1.split('/'))));
+  assert.ok(existsSync(join(drive, 'files', ...rel2.split('/'))));
+
+  // 1) 드라이브 연결 상태: safeDeleteSyncedPathSync가 이 PC·드라이브·폐기 명부를 한 번에 정리 → pull 시 부활 0건
+  const r1 = safeDeleteSyncedPathSync({
+    projectDir: proj,
+    targetRel: 'public/reference/design-drawer/dd-online',
+    reason: '온라인 삭제 시험',
+    remoteRoot: drive,
+    pc: 'PC1',
+    now: tDel,
+  });
+  assert.equal(r1.removedLocal, true);
+  assert.equal(r1.removedRemote, true);
+  assert.equal(r1.recordedInDrive, true);
+  assert.ok(!existsSync(join(proj, 'public/reference/design-drawer/dd-online')));
+  assert.ok(!existsSync(join(drive, 'files', 'public/reference/design-drawer/dd-online')));
+
+  const ledger1 = await readDeletedLedger(drive);
+  const pull1 = await syncFiles({direction: 'pull', project: proj, remoteRoot: drive, tracked, minFree: 0, deletedItems: ledger1.items});
+  assert.equal(pull1.copied, 0);
+  assert.ok(!existsSync(join(proj, 'public/reference/design-drawer/dd-online')));
+
+  // 2) 드라이브 미연결 상태(remoteRoot: null): 로컬 삭제 + .git/pc-sync-pending-purges.json 기록 → 재연결 시 flushPendingPurges 후 pull 부활 0건
+  const r2 = safeDeleteSyncedPathSync({
+    projectDir: proj,
+    targetRel: 'public/reference/design-drawer/dd-offline',
+    reason: '오프라인 삭제 시험',
+    remoteRoot: null,
+    pc: 'PC1',
+    now: tDel,
+  });
+  assert.equal(r2.removedLocal, true);
+  assert.equal(r2.recordedInDrive, false);
+  assert.equal(r2.queuedPending, true);
+  assert.equal(readPendingPurges(proj).length, 1);
+
+  const fl = await flushPendingPurges({project: proj, remoteRoot: drive, pc: 'PC1', tracked});
+  assert.equal(fl.flushed, 1);
+  assert.equal(readPendingPurges(proj).length, 0);
+  assert.ok(!existsSync(join(drive, 'files', 'public/reference/design-drawer/dd-offline')));
+  const ledger2 = await readDeletedLedger(drive);
+  const pull2 = await syncFiles({direction: 'pull', project: proj, remoteRoot: drive, tracked, minFree: 0, deletedItems: ledger2.items});
+  assert.equal(pull2.copied, 0);
+
+  // 3) SYNC_ROOTS 밖 경로·루트·상위 이동 차단
+  assert.throws(() => safeDeleteSyncedPathSync({projectDir: proj, targetRel: '../AGENTS.md', remoteRoot: drive}), /안전 삭제할 수 없는 경로/);
+  assert.throws(() => safeDeleteSyncedPathSync({projectDir: proj, targetRel: 'public/reference', remoteRoot: drive}), /안전 삭제할 수 없는 경로/);
+
+  // 4) 정적 가드: scripts/design-drawer.mjs가 동기화 폴더(mediaAbs·capDirAbs)를 직접 rmSync로 우회 삭제하지 않고 공용 안전 삭제 통로를 쓴다
+  const drawerSrc = readFileSync(join(process.cwd(), 'scripts', 'design-drawer.mjs'), 'utf8');
+  assert.match(drawerSrc, /safeDeleteSyncedPathSync/);
+  assert.doesNotMatch(drawerSrc, /rmSync\(\s*mediaAbs/);
+  assert.doesNotMatch(drawerSrc, /rmSync\(\s*join\(\s*capDirAbs/);
+});
+
+test('removeTreeSync & 정적 가드: 구글 드라이브 가상 드라이브 크래시(0xC0000409) 유발 fs.rmSync를 pc-sync.mjs에서 쓰지 않는다(bug-20261209-2)', () => {
+  const base = mkdtempSync(join(tmpdir(), 'pc-sync-rm-tree-'));
+  const nestedDir = join(base, 'a', 'b');
+  mkdirSync(nestedDir, {recursive: true});
+  const f1 = join(nestedDir, 'x.jpg');
+  const f2 = join(base, 'a', 'y.jpg');
+  writeFileSync(f1, 'img-x');
+  writeFileSync(f2, 'img-y');
+
+  assert.equal(removeTreeSync(f1), true);
+  assert.equal(existsSync(f1), false);
+  assert.equal(removeTreeSync(f1), false, '이미 없는 경로는 오류 없이 false');
+  assert.equal(removeTreeSync(join(base, 'a')), true);
+  assert.equal(existsSync(join(base, 'a')), false);
+
+  const pcSyncSrc = readFileSync(join(process.cwd(), 'scripts', 'pc-sync.mjs'), 'utf8');
+  assert.doesNotMatch(pcSyncSrc, /\brmSync\s*\(|import[^;]*\brmSync\b/, 'pc-sync.mjs에 fs.rmSync 호출/가져오기가 다시 들어가면 Windows Node v24 + Google Drive(G:)에서 서버가 0xC0000409로 즉시 종료된다');
 });

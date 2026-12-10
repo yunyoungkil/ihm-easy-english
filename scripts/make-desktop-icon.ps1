@@ -1,4 +1,4 @@
-﻿# 바탕화면에 '이해하면 쉬운영어 대시보드' 및 '채널 연결 지도' 아이콘을 만든다(PC마다 한 번: npm run desktop-icon).
+# 바탕화면에 '이해하면 쉬운영어 대시보드' 및 '채널 연결 지도' 아이콘을 만든다(PC마다 한 번: npm run desktop-icon).
 # 두 아이콘 모두 숨김 스크립트 엔진을 거치지 않고 node.exe로 scripts/open-dashboard.mjs를 직접 실행한다(2026-12-08 안랩 오탐 차단 수리).
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot

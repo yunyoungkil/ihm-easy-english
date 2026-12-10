@@ -16,7 +16,14 @@ import {
   validateKnowledgeAnalysis, validateKnowledgeSelection, verifyDrawerSafety, ytDlpArgs,
   cardPerformanceTier, collectRecentUsedDrawerIds,
   extractMarkdownSummary, readKnowledgeSourceIndexEntry, requestDrawerAnalysis,
+  extractItemMemo, canEditQueuedDrawerItem, editQueuedDrawerItem,
+  buildExternalAiPrompt, parseExternalAiAnalysisText, hasPendingCapturePoints, importExternalAiAnalysis, confirmExternalDraftFactCheck,
+  inspectKnowledgeSourceReferences, deleteOrHideKnowledgeSourceIndex,
+  KNOWLEDGE_MANUAL_CAPTURE_MAX, KNOWLEDGE_MANUAL_TOTAL_FRAMES_MAX,
+  buildGeminiGemMasterPrompt, parseManualTimestamps, looksLikeExternalAiAnalysisText,
+  buildManualCapturePlan, friendlyCaptureToolError, extractManualTimestampFrames, addOrImportKnowledgeItem,
 } from '../design-drawer.mjs';
+import {renderDesignDrawerSection} from '../next-episode-input.mjs';
 
 const projectDir = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -167,8 +174,8 @@ test('② 꼬리표 한 번(setItemTags·filterDrawerItems)과 ③ 성적 장부
 
 test('지식서랍 1-1: 수시 입력 4종(영상·이미지·웹·붙여넣기) 판별, 의도 2줄 매핑, 3초 저장 및 안전선 검증', async () => {
   assert.deepEqual(KNOWLEDGE_INPUT_KINDS, ['video', 'image', 'web', 'paste']);
-  assert.deepEqual(KNOWLEDGE_INTENT_LINE1, ['강의·노하우']);
-  assert.equal(KNOWLEDGE_INTENT_LINE2.length, 5);
+  assert.deepEqual(KNOWLEDGE_INTENT_LINE1, ['강의·노하우', '대본·스토리텔링']);
+  assert.equal(KNOWLEDGE_INTENT_LINE2.length, 6);
 
   assert.equal(detectInputKind({source: 'https://youtu.be/abc123'}), 'video');
   assert.equal(detectInputKind({source: 'https://example.com/a.png?w=800'}), 'image');
@@ -381,7 +388,7 @@ test('지식서랍 버그 회귀: 이미지 태그(기타 방지)·customIntents
   }
 });
 
-test('지식서랍 1-2: 적용 단계(Y2/Y3/Y4/B2/E2)·대기열 최대 3편·위키 및 외부 참고자료 3건 경로 색인', async () => {
+test('지식서랍 1-2: 적용 단계(Y2/Y3/Y4/B2/E2)·대기열 최대 3편·위키 및 외부 참고자료 4건 경로 색인', async () => {
   assert.deepEqual(KNOWLEDGE_STAGES, ['Y2', 'Y3', 'Y4', 'B2', 'E2']);
   assert.equal(KNOWLEDGE_QUEUE_BATCH_SIZE, 3);
 
@@ -413,7 +420,7 @@ test('지식서랍 1-2: 적용 단계(Y2/Y3/Y4/B2/E2)·대기열 최대 3편·�
   const bBlog = pickQueuedBatch(qDrawer, {stage: 'B2'});
   assert.deepEqual(bBlog.batch.map((x) => x.id), ['q3']);
 
-  // 3) 위키 7건 + 미연결 외부 참고자료 3건 경로 색인 (원문 복사 없음)
+  // 3) 위키 7건 + 외부 참고자료 4건 경로 색인 (원문 복사 없음)
   const index = buildKnowledgeSourceIndex(projectDir);
   assert.equal(index.length, KNOWLEDGE_SOURCE_INDEX.length);
   const refs = index.filter((x) => x.kind === 'reference').map((x) => x.path);
@@ -421,6 +428,7 @@ test('지식서랍 1-2: 적용 단계(Y2/Y3/Y4/B2/E2)·대기열 최대 3편·�
     'public/reference/anthropic_intro.gif',
     'public/reference/blog-benchmarks-2026-11-28',
     'public/reference/analysis_reference/영상편집에 관한 분석 자료',
+    'public/reference/analysis_reference/분석완료/Kallaway_유튜브성장_스토리텔링_연출벤치마킹',
   ]);
   assert.ok(index.filter((x) => x.kind === 'wiki').every((x) => x.exists));
 
@@ -1203,7 +1211,8 @@ test('전 에이전트 지식서랍 열람(queryKnowledgeDrawer)은 숨김·보�
 
 test('지식서랍 연결 색인 10건: 위키 마크다운 간추림·참고 폴더 목록·움직이는 그림 열람 및 색인 밖 경로 차단', () => {
   const index = buildKnowledgeSourceIndex(projectDir);
-  assert.equal(index.length, 10);
+  assert.equal(index.length, KNOWLEDGE_SOURCE_INDEX.length);
+  assert.ok(index.length >= 11);
   assert.ok(index.every((s) => ['markdown', 'folder', 'image'].includes(s.entryKind)));
 
   const mdRes = readKnowledgeSourceIndexEntry(projectDir, 'wiki-voice-card');
@@ -1231,6 +1240,13 @@ test('지식서랍 연결 색인 10건: 위키 마크다운 간추림·참고 �
       const subRes = readKnowledgeSourceIndexEntry(projectDir, 'ref-blog-benchmarks', folderRes.files[0].subPath);
       assert.equal(subRes.ok, true);
     }
+  }
+
+  const kallawayRes = readKnowledgeSourceIndexEntry(projectDir, 'ref-kallaway-storytelling');
+  assert.equal(kallawayRes.ok, true);
+  if (!kallawayRes.missing) {
+    assert.equal(kallawayRes.viewKind, 'folder');
+    assert.ok(Array.isArray(kallawayRes.files));
   }
 
   assert.throws(() => readKnowledgeSourceIndexEntry(projectDir, 'not-registered-id'), /등록된 지식서랍 색인/);
@@ -1295,6 +1311,612 @@ test('requestDrawerAnalysis(지식서랍 선택 분석 요청): 최대 3건 상�
     const dd3After = loadDrawer(dir).items.find((x) => x.id === 'dd-3');
     assert.equal(dd3After.status, 'ready');
     assert.equal(dd3After.analysisRequestedAt, undefined);
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
+});
+
+test('deleteDrawerItem + nextDrawerId(bug-20261209-1): 삭제 시 드라이브 폐기 명부 연동 및 같은 날 ID 재사용 차단', () => {
+  const base = mkdtempSync(join(tmpdir(), 'kdrawer-del-sync-'));
+  const dir = join(base, 'proj');
+  const drive = join(base, 'drive', 'ihm-easy-english-sync');
+  try {
+    const now = new Date('2026-12-09T03:00:00Z');
+    const relDir = 'public/reference/design-drawer/dd-20261209-1';
+    mkdirSync(join(dir, relDir), {recursive: true});
+    writeFileSync(join(dir, relDir, 'ref.jpg'), 'local-img');
+    mkdirSync(join(drive, 'files', relDir), {recursive: true});
+    writeFileSync(join(drive, 'files', relDir, 'ref.jpg'), 'drive-img');
+    saveDrawer(dir, {
+      version: 2,
+      items: [{
+        id: 'dd-20261209-1',
+        inputKind: 'image',
+        source: 'https://example.com/a.jpg',
+        title: '삭제 대상',
+        mediaDir: relDir,
+        imagePath: `${relDir}/ref.jpg`,
+        status: 'queued',
+      }],
+    });
+
+    const res = deleteDrawerItem(dir, 'dd-20261209-1', {now, remoteRoot: drive});
+    assert.equal(res.deletedId, 'dd-20261209-1');
+    assert.equal(res.deletedMediaDir, true);
+    assert.equal(res.drivePurged, true);
+    assert.ok(!existsSync(join(dir, relDir)));
+    assert.ok(!existsSync(join(drive, 'files', relDir)));
+    const ledger = JSON.parse(readFileSync(join(drive, 'deleted-paths.json'), 'utf8'));
+    assert.ok(ledger.items.some((x) => x.path === relDir));
+
+    // 같은 날 새 항목을 넣어도 삭제한 dd-20261209-1 번호를 재사용하지 않고 dd-20261209-2를 발급한다
+    const after = loadDrawer(dir);
+    assert.ok(Array.isArray(after.deletedIds) && after.deletedIds.includes('dd-20261209-1'));
+    assert.equal(nextDrawerId(after.items, now, {deletedIds: after.deletedIds, deletedLog: after.deletedLog}), 'dd-20261209-2');
+  } finally {
+    rmSync(base, {recursive: true, force: true});
+  }
+});
+
+test('지식서랍 v2 묶음 1(editQueuedDrawerItem): 첫 분석 전 카드 태그·메모 수정 및 단계 재계산, 재분석 대기·잠금 카드 차단', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'kdrawer-v2-edit-'));
+  try {
+    const item = await queueKnowledgeItem(dir, {
+      inputKind: 'video',
+      source: 'https://youtu.be/edit123',
+      intentTags: ['색·배색'],
+      memo: '초반 색감 참고',
+    });
+    requestDrawerAnalysis(dir, [item.id]);
+    const edited = editQueuedDrawerItem(dir, item.id, {
+      intentTags: ['강의·노하우'],
+      memo: '블로그 SEO 구조도 함께 참고',
+    });
+    assert.deepEqual(edited.intentTags, ['강의·노하우']);
+    assert.equal(edited.memo, '블로그 SEO 구조도 함께 참고');
+    assert.equal(extractItemMemo(edited), '블로그 SEO 구조도 함께 참고');
+    assert.ok(edited.targetStages.includes('Y2') && edited.targetStages.includes('B2'));
+    assert.ok(Boolean(edited.analysisRequestedAt), '기존 우선 분석 요청 상태 보존');
+
+    applyKnowledgeAnalysis(dir, item.id, {
+      principles: ['원리 1', '원리 2', '원리 3'],
+      translation3060: '3060 번역',
+      noCaptureReason: '강의형',
+    });
+    requestDrawerAnalysis(dir, [item.id]);
+    const reQueued = loadDrawer(dir).items.find((x) => x.id === item.id);
+    assert.equal(reQueued.status, 'queued');
+    assert.equal(canEditQueuedDrawerItem(reQueued), false);
+    assert.throws(() => editQueuedDrawerItem(dir, item.id, {intentTags: ['색·배색'], memo: '변경 시도'}), /수정할 수 없습니다/);
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
+});
+
+test('지식서랍 v2 묶음 2(외부 AI 요청문·항목형 붙여넣기): 안전선 걸림 줄 안내·무인 블로그 제외·자동 합치기 차단·팩트체크 완료 전환', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'kdrawer-v2-ext-'));
+  try {
+    const verified = await queueKnowledgeItem(dir, {
+      inputKind: 'paste',
+      pastedText: '블로그 SEO 제목 작성 원리 강의',
+      intentTags: ['강의·노하우'],
+      memo: '블로그 글쓰기',
+    });
+    applyKnowledgeAnalysis(dir, verified.id, {
+      principles: [
+        '도입 첫 두 문장은 초등학생도 바로 이해할 짧은 말로 푼다',
+        '단락 끝에서 다음 궁금증으로 자연스럽게 이어 준다',
+        '명령조 대신 귀로 들리는 증거와 작은 행동 1개만 던진다',
+      ],
+      translation3060: '3060 국내파 눈높이로 도입을 짧게 열고 귀 증거로 보여 준다',
+    });
+
+    const target = await queueKnowledgeItem(dir, {
+      inputKind: 'video',
+      source: 'https://youtu.be/ext456',
+      intentTags: ['강의·노하우'],
+      memo: '블로그 SEO와 유튜브 스토리텔링',
+    });
+    const prompt = buildExternalAiPrompt(target);
+    assert.match(prompt, /\[핵심 원리\]/);
+    assert.match(prompt, /\[우리 식 적용 1줄\]/);
+    assert.match(prompt, /\[버릴 점\]/);
+    assert.match(prompt, /\[캡처 시점\]/);
+
+    const unsafeText = [
+      '[핵심 원리]',
+      '1. 도입 첫 두 문장은 초등학생도 바로 이해할 짧은 말로 푼다',
+      '2. 내 경험담과 지인이 말하길 같은 1인칭 이야기를 도입에 넣는다',
+      '3. 명령조 대신 귀로 들리는 증거와 작은 행동 1개만 던진다',
+      '[우리 식 적용 1줄]',
+      '3060 눈높이로 짧게 시작한다',
+    ].join('\n');
+    assert.throws(() => importExternalAiAnalysis(dir, target.id, unsafeText), /2번 줄.*L03/);
+
+    const safeText = [
+      '[핵심 원리]',
+      '1. 도입 첫 두 문장은 초등학생도 바로 이해할 짧은 말로 푼다',
+      '2. 단락 끝에서 다음 궁금증으로 자연스럽게 이어 준다',
+      '3. 명령조 대신 귀로 들리는 증거와 작은 행동 1개만 던진다',
+      '[우리 식 적용 1줄]',
+      '3060 국내파 눈높이로 도입을 짧게 열고 귀 증거로 보여 준다',
+      '[버릴 점]',
+      '- 유료 코칭 유도 화법',
+      '[캡처 시점]',
+      '- 00:15 | 도입 전환 화면 예시',
+      '[전체 핵심]',
+      '- [01:20] 도입 압축 | 첫 두 문장 단순화 | 3060 자막 속도 확인',
+    ].join('\n');
+    const parsed = parseExternalAiAnalysisText(safeText, {inputKind: 'video'});
+    assert.equal(parsed.principles.length, 3);
+    assert.equal(parsed.capturePoints[0].atSec, 15);
+    assert.equal(parsed.fullInsights.length, 1);
+
+    const imp = importExternalAiAnalysis(dir, target.id, safeText);
+    assert.equal(imp.action, 'created', '외부 AI 초안은 기존 검증 카드에 자동 합치기(reinforced)되지 않는다');
+    assert.equal(imp.externalDraft, true);
+    assert.equal(imp.capturePending, true);
+    assert.equal(hasPendingCapturePoints(imp.target), true);
+
+    const drawerNow = loadDrawer(dir);
+    const blogSel = selectKnowledgeCards(drawerNow, {stage: 'B2'});
+    assert.ok(!blogSel.selected.some((s) => s.item.id === target.id), '팩트체크 전 외부 AI 초안은 무인 블로그 자동 선별 제외');
+    assert.ok(blogSel.excluded.some((e) => e.id === target.id && /무인 블로그 투입 제외/.test(e.reason)));
+
+    const ytSel = selectKnowledgeCards(drawerNow, {stage: 'Y2'});
+    const ytPrompt = renderSelectedKnowledgePrompt(ytSel, {stage: 'Y2'});
+    if (ytSel.selected.some((s) => s.item.id === target.id)) {
+      assert.match(ytPrompt, /\[외부 AI 초안 · 팩트체크 필수\]/);
+    }
+
+    const confirmed = confirmExternalDraftFactCheck(dir, target.id, {verifiedBy: '대표님'});
+    assert.equal(confirmed.externalDraft, false);
+    assert.ok(Boolean(confirmed.factCheckedAt));
+    const blogSelAfter = selectKnowledgeCards(loadDrawer(dir), {stage: 'B2'});
+    assert.ok(!blogSelAfter.excluded.some((e) => e.id === target.id && /무인 블로그 투입 제외/.test(e.reason)));
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
+});
+
+test('지식서랍 v2 묶음 3(연결 색인 두 갈래 안전 삭제): 외부 참고자료 완전 삭제·핵심 위키 참조 보호·고아 위키 삭제 및 숨김/복구', () => {
+  const realImpact = inspectKnowledgeSourceReferences(projectDir, 'wiki-voice-card');
+  assert.equal(realImpact.canDeleteFile, false);
+  assert.equal(realImpact.mode, 'hide-only-wiki');
+  assert.ok(realImpact.blockingRefs.length >= 5);
+
+  const base = mkdtempSync(join(tmpdir(), 'kdrawer-v2-idx-'));
+  const dir = join(base, 'proj');
+  const drive = join(base, 'drive', 'ihm-easy-english-sync');
+  try {
+    const refRel = 'public/reference/anthropic_intro.gif';
+    mkdirSync(join(dir, 'public/reference'), {recursive: true});
+    writeFileSync(join(dir, refRel), 'gif-local');
+    mkdirSync(join(drive, 'files/public/reference'), {recursive: true});
+    writeFileSync(join(drive, 'files', refRel), 'gif-drive');
+
+    const wikiRel = 'knowledge/visual-reference-analysis.md';
+    mkdirSync(join(dir, 'knowledge'), {recursive: true});
+    writeFileSync(join(dir, wikiRel), '# 비주얼 분석');
+
+    const delRef = deleteOrHideKnowledgeSourceIndex(dir, 'ref-anthropic-intro', {action: 'delete', remoteRoot: drive});
+    assert.equal(delRef.action, 'deleted');
+    assert.equal(delRef.kind, 'reference');
+    assert.ok(!existsSync(join(dir, refRel)));
+    assert.ok(!existsSync(join(drive, 'files', refRel)));
+    const ledger = JSON.parse(readFileSync(join(drive, 'deleted-paths.json'), 'utf8'));
+    assert.ok(ledger.items.some((x) => x.path === refRel));
+    assert.ok(!buildKnowledgeSourceIndex(dir).some((s) => s.id === 'ref-anthropic-intro'));
+    assert.throws(() => readKnowledgeSourceIndexEntry(dir, 'ref-anthropic-intro'), /삭제된 지식서랍 색인/);
+
+    writeFileSync(join(dir, 'AGENTS.md'), `참고: ${wikiRel}\n`);
+    assert.throws(() => deleteOrHideKnowledgeSourceIndex(dir, 'wiki-visual-refs', {action: 'delete'}), /저장소 검사가 깨집니다/);
+    const hiddenRes = deleteOrHideKnowledgeSourceIndex(dir, 'wiki-visual-refs', {action: 'hide'});
+    assert.equal(hiddenRes.action, 'hidden');
+    assert.ok(!buildKnowledgeSourceIndex(dir).some((s) => s.id === 'wiki-visual-refs'));
+    assert.ok(buildKnowledgeSourceIndex(dir, {includeHidden: true}).some((s) => s.id === 'wiki-visual-refs' && s.hidden === true));
+    deleteOrHideKnowledgeSourceIndex(dir, 'wiki-visual-refs', {action: 'unhide'});
+    assert.ok(buildKnowledgeSourceIndex(dir).some((s) => s.id === 'wiki-visual-refs' && s.hidden === false));
+
+    writeFileSync(join(dir, 'AGENTS.md'), '# 빈 규칙\n');
+    const delWiki = deleteOrHideKnowledgeSourceIndex(dir, 'wiki-visual-refs', {action: 'delete'});
+    assert.equal(delWiki.action, 'deleted');
+    assert.equal(delWiki.kind, 'wiki');
+    assert.ok(!existsSync(join(dir, wikiRel)));
+    assert.ok(!buildKnowledgeSourceIndex(dir).some((s) => s.id === 'wiki-visual-refs'));
+  } finally {
+    rmSync(base, {recursive: true, force: true});
+  }
+});
+
+test('시각·모션 통합 루프 묶음 1(Gem 프롬프트·2모드 파싱·80장 상한·오디오 제외 경량 받기)', () => {
+  const master = buildGeminiGemMasterPrompt();
+  assert.match(master, /\[유형\]/);
+  assert.match(master, /\[영상 주소\]/);
+  assert.match(master, /\[핵심 원리\]/);
+  assert.match(master, /\[가져올 기법\]/);
+  assert.match(master, /\[우리 식 적용 1줄\]/);
+  assert.match(master, /\[버릴 점\]/);
+  assert.match(master, /\[캡처 시점\]/);
+  assert.match(master, /자막 추정/);
+
+  const args = ytDlpArgs('https://youtu.be/motion1', '/tmp/m');
+  assert.equal(hasLoginArgs(args), false);
+  const fIdx = args.indexOf('-f');
+  assert.ok(fIdx >= 0 && !args[fIdx + 1].includes('+ba'), '기본 프레임 추출 받기는 오디오(+ba)를 제외한다');
+
+  const rawTs = [
+    '[정지] 00:00:00 | 오프닝 타이틀 분할 레이아웃: 좌측 굵은 타이포와 파란 수직선',
+    '[모션] 00:01:21~00:01:24 | 무질서에서 질서로의 대비 전환: 도형 정렬',
+    '[00:02:42] 구성의 기본 요소: 3박스 전개 (자막 추정)',
+    '12초~18초 시소 균형 움직임',
+    ...Array.from({length: 35}, (_, i) => `${String(Math.floor((i + 10) / 60)).padStart(2, '0')}:${String((i + 10) % 60).padStart(2, '0')} 시점 ${i}`),
+  ].join('\n');
+  const parsed = parseManualTimestamps(rawTs);
+  assert.equal(parsed.length, KNOWLEDGE_MANUAL_CAPTURE_MAX, '수동 타임스탬프는 최대 30곳 상한을 지킨다');
+  assert.equal(parsed[0].mode, 'still');
+  assert.equal(parsed[0].atSec, 0);
+  const motionEntry = parsed.find((p) => p.fromSec === 81 && p.toSec === 84);
+  assert.ok(motionEntry && motionEntry.mode === 'motion');
+  const capEst = parsed.find((p) => p.atSec === 162);
+  assert.ok(capEst && capEst.captionEstimate === true);
+
+  // 모션 30곳이라도 전체 프레임 상한(80장)을 넘지 않는다
+  const thirtyMotions = Array.from({length: 30}, (_, i) => ({
+    mode: 'motion',
+    atSec: i * 10 + 1,
+    fromSec: i * 10 + 1,
+    toSec: i * 10 + 4,
+    label: `모션 ${i}`,
+    text: `모션 ${i}`,
+  }));
+  const plan = buildManualCapturePlan(thirtyMotions, 600);
+  const totalPlanned = plan.reduce((s, x) => s + x.times.length, 0);
+  assert.ok(totalPlanned <= KNOWLEDGE_MANUAL_TOTAL_FRAMES_MAX, `전체 프레임 상한 80장 이하(${totalPlanned}장)`);
+});
+
+test('시각·모션 통합 루프 묶음 2(Gem 원스톱 1클릭 등록·안전선 사전 차단·ready 재입력 보존·노트북 도구 미설치 대응)', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'kdrawer-vm-onestop-'));
+  try {
+    const unsafeGem = [
+      '[유형]', '시각·모션 레퍼런스',
+      '[영상 주소]', 'https://youtu.be/badgem1',
+      '[핵심 원리]',
+      '1. 화면을 파란 수직선으로 절반 분할해 시선을 모은다',
+      '2. 내 경험담으로 지인이 말하길 0.1초 만에 완성된다',
+      '3. 대비되는 색은 한 장면당 두 가지만 쓴다',
+      '[우리 식 적용 1줄]', '3060 영어 비교 화면에 파란 수직선 분할을 쓴다',
+    ].join('\n');
+    assert.equal(looksLikeExternalAiAnalysisText(unsafeGem), true);
+    await assert.rejects(() => addOrImportKnowledgeItem(dir, {inputKind: 'paste', pastedText: unsafeGem}), /2번 줄/);
+    assert.equal(loadDrawer(dir).items.length, 0, '안전선 오류로 거절 시 빈 쓰레기 카드를 남기지 않는다');
+
+    const goodGem = [
+      '[유형]', '시각·모션 레퍼런스',
+      '[영상 주소]', 'https://youtu.be/gemok123',
+      '[핵심 원리]',
+      '1. 화면 중앙 파란 수직선으로 좌우 정보를 깔끔하게 분할한다',
+      '2. 무질서한 회색 조각이 대칭 격자로 정렬되는 움직임으로 변화를 보여 준다',
+      '3. 한 장면에 강조 색은 파란색 하나만 써서 시선 분산을 막는다',
+      '[가져올 기법]',
+      '- 중앙 2px 파란 수직선 좌우 분할 레이아웃',
+      '- 0.4초 간격으로 조각이 격자에 맞춰 정렬되는 모션',
+      '[우리 식 적용 1줄]',
+      '3060 영어 발음 비교 화면에서 틀린 소리(회색)와 맞는 소리(파란 격자)를 좌우 분할로 보여 준다',
+      '[두고 올 것 · 버릴 점]',
+      '- 원본 영상의 고유 바우하우스 의자 일러스트와 영문 문구 그대로 복제 금지',
+      '[캡처 시점]',
+      '- [정지] 00:00:00 | 오프닝 타이틀 분할 레이아웃',
+      '- [모션] 00:01:21~00:01:24 | 무질서에서 질서로의 대비 전환',
+      '- [정지] 00:02:42 | 디자인 3요소 프레임',
+      '- [정지] 00:04:04 | 시소 균형 구도',
+    ].join('\n');
+
+    // yt-dlp 미설치(노트북) 시뮬레이션: 카드는 정상 저장되고 친절한 경고만 반환
+    const missingToolRun = async (cmd) => ({code: 1, stdout: '', stderr: `spawn ${cmd} ENOENT`});
+    const added = await addOrImportKnowledgeItem(dir, {
+      inputKind: 'paste',
+      pastedText: goodGem,
+    }, {runImpl: missingToolRun, fetchImpl: null});
+    assert.equal(added.importedExternal, true);
+    assert.equal(added.item.inputKind, 'video', '[영상 주소]에서 유튜브 링크를 자동 추출해 영상 카드로 승격한다');
+    assert.equal(added.item.source, 'https://youtu.be/gemok123');
+    assert.equal(added.item.externalDraft, true);
+    assert.equal(added.item.analysis.techniques.length, 2);
+    assert.equal(added.item.manualCaptures.length, 4, '3곳 제한과 무관하게 4개 시점이 manualCaptures에 분리 저장된다');
+    assert.match(added.captureWarning || '', /yt-dlp.*설치/);
+
+    // 이미 저장된 ready 카드 보강 재입력 시 learningNotes와 기존 프레임이 보존된다
+    confirmExternalDraftFactCheck(dir, added.item.id, {verifiedBy: '대표님'});
+    appendLearningNote(dir, added.item.id, 'EP40에서 좌우 분할 호응 좋음', {episode: 'EP40'});
+    const reImp = importExternalAiAnalysis(dir, added.item.id, goodGem);
+    assert.equal(reImp.externalDraft, true);
+    assert.equal(reImp.target.learningNotes.length, 1);
+    const blogSel = selectKnowledgeCards(loadDrawer(dir), {stage: 'B2'});
+    assert.ok(!blogSel.selected.some((s) => s.item.id === added.item.id), '재입력된 외부 AI 초안은 팩트체크 전 무인 블로그 제외');
+    assert.match(friendlyCaptureToolError('spawn yt-dlp ENOENT'), /winget install yt-dlp/);
+    // 검수 회귀 1: 비공개 영상·네트워크 오류는 yt-dlp 미설치로 덮어쓰지 않고 원문 보존
+    assert.match(friendlyCaptureToolError('yt-dlp 받기 실패: ERROR: Private video'), /Private video/);
+    assert.doesNotMatch(friendlyCaptureToolError('yt-dlp 받기 실패: ERROR: Private video'), /설치되어 있지 않아/);
+
+    // 검수 회귀 3-1: 블로그 웹 주소 Gem 답변은 영상이 아닌 web 카드로 분류되며 yt-dlp를 돌리지 않는다
+    const blogGem = [
+      '[유형]', '강의·노하우',
+      '[영상 주소]', 'https://blog.naver.com/sample/123',
+      '[핵심 원리]',
+      '1. 글 첫 문단에 독자가 바로 겪는 고민을 짚는다',
+      '2. 표로 핵심 비교 3가지를 한눈에 정리한다',
+      '3. 마지막 줄에 바로 실천할 작은 행동 1개를 남긴다',
+      '[우리 식 적용 1줄]', '가전·영어 블로그 도입 3줄 구조에 그대로 적용한다',
+    ].join('\n');
+    const blogAdded = await addOrImportKnowledgeItem(dir, {inputKind: 'paste', pastedText: blogGem}, {fetchImpl: null, runImpl: missingToolRun});
+    assert.equal(blogAdded.item.inputKind, 'web');
+    assert.equal(blogAdded.captureWarning, undefined);
+
+    // 검수 회귀 3-2: 시각 영상 Gem 답변에 캡처 시점·생략 이유가 모두 없으면 카드 생성 전 차단(쓰레기 카드 0건)
+    const countBefore = loadDrawer(dir).items.length;
+    const missingCapGem = [
+      '[유형]', '시각·모션 레퍼런스',
+      '[영상 주소]', 'https://youtu.be/nocap999',
+      '[핵심 원리]',
+      '1. 화면 중앙 파란 수직선으로 좌우 정보를 깔끔하게 분할한다',
+      '2. 무질서한 회색 조각이 대칭 격자로 정렬되는 움직임으로 변화를 보여 준다',
+      '3. 한 장면에 강조 색은 파란색 하나만 써서 시선 분산을 막는다',
+      '[우리 식 적용 1줄]', '3060 영어 비교 화면에 파란 수직선 분할을 적용한다',
+    ].join('\n');
+    await assert.rejects(() => addOrImportKnowledgeItem(dir, {inputKind: 'paste', pastedText: missingCapGem}, {fetchImpl: null}), /캡처 시점/);
+    assert.equal(loadDrawer(dir).items.length, countBefore, '시각 영상 시점 누락 실패 시 빈 대기 카드를 남기지 않는다');
+
+    // 검수 회귀 4: 영상 탭에서 captureMode: motion 지정 시 단일 시점 Gem 답변도 모션 모드로 파싱된다
+    const plainTsGem = [
+      '[유형]', '시각·모션 레퍼런스',
+      '[영상 주소]', 'https://youtu.be/motionmode1',
+      '[핵심 원리]',
+      '1. 화면 중앙 파란 수직선으로 좌우 정보를 깔끔하게 분할한다',
+      '2. 무질서한 회색 조각이 대칭 격자로 정렬되는 움직임으로 변화를 보여 준다',
+      '3. 한 장면에 강조 색은 파란색 하나만 써서 시선 분산을 막는다',
+      '[우리 식 적용 1줄]', '3060 영어 비교 화면에 파란 수직선 분할을 적용한다',
+      '[캡처 시점]',
+      '- 00:01:21 | 대비 전환 순간',
+    ].join('\n');
+    const motionAdded = await addOrImportKnowledgeItem(dir, {
+      inputKind: 'video',
+      pastedText: plainTsGem,
+      captureMode: 'motion',
+      extractFrames: false,
+    }, {fetchImpl: null});
+    assert.equal(motionAdded.item.manualCaptures[0].mode, 'motion');
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
+});
+
+test('시각·모션 통합 루프 묶음 3·4(2모드 추출·드라이브 안전 삭제·manual 안전선·4곳 소비 루프 직결)', async () => {
+  const base = mkdtempSync(join(tmpdir(), 'kdrawer-vm-loop-'));
+  const dir = join(base, 'repo');
+  const drive = join(base, 'drive');
+  mkdirSync(dir, {recursive: true});
+  mkdirSync(drive, {recursive: true});
+  try {
+    const item = await queueKnowledgeItem(dir, {
+      inputKind: 'video',
+      source: 'https://youtu.be/loopcap1',
+      title: '모션 레퍼런스 테스트 영상',
+      intentTags: ['모션·전환'],
+    }, {fetchImpl: null});
+
+    const mockRun = async (cmd, args) => {
+      if (cmd === 'yt-dlp') {
+        const outArg = args[args.indexOf('-o') + 1];
+        writeFileSync(outArg.replace('%(ext)s', 'mp4'), 'fake-video');
+        return {code: 0, stdout: 'title\t300\tchannel', stderr: ''};
+      }
+      if (cmd === 'ffprobe') return {code: 0, stdout: '300\n', stderr: ''};
+      if (cmd === 'ffmpeg') {
+        const outPath = args[args.length - 1];
+        mkdirSync(dirname(outPath), {recursive: true});
+        writeFileSync(outPath, 'fake-jpg');
+        return {code: 0, stdout: '', stderr: ''};
+      }
+      return {code: 1, stdout: '', stderr: 'unknown'};
+    };
+
+    const rawTs = [
+      '[정지] 00:00:05 | 오프닝 파란 수직선 분할',
+      '[모션] 00:01:21~00:01:24 | 무질서 회색 조각 정렬 전환',
+    ].join('\n');
+    const cap1 = await extractManualTimestampFrames(dir, item.id, {rawTimestamps: rawTs, runImpl: mockRun, remoteRoot: drive});
+    assert.equal(cap1.pointCount, 2);
+    assert.ok(cap1.totalFrames >= 5, `정지 1장 + 모션 연속 4~6장 = ${cap1.totalFrames}장`);
+    assert.equal(cap1.item.manualCaptures[0].frames.length, 1);
+    assert.ok(cap1.item.manualCaptures[1].frames.length >= 4);
+    const firstFrameRel = cap1.item.manualCaptures[0].frames[0].path;
+    assert.match(firstFrameRel, /\/manual\/m01-t5\.jpg$/);
+
+    // 드라이브 사본 생성 후 재캡처 시 사라진 옛 프레임은 삭제되고, 같은 이름으로 덮어쓴 프레임은 폐기 명부에 안 올라간다
+    const driveOld = join(drive, 'files', firstFrameRel);
+    mkdirSync(dirname(driveOld), {recursive: true});
+    writeFileSync(driveOld, 'old-drive-copy');
+    await extractManualTimestampFrames(dir, item.id, {rawTimestamps: '[정지] 00:00:10 | 새 오프닝 구도', runImpl: mockRun, remoteRoot: drive});
+    assert.ok(!existsSync(join(dir, firstFrameRel)), '재캡처 시 이전 로컬 manual 프레임 삭제');
+    assert.ok(!existsSync(driveOld), '재캡처 시 이전 드라이브 manual 프레임 삭제');
+    // 같은 시점(00:00:10 → m01-t10.jpg)을 포함해 다시 캡처해도 m01-t10.jpg는 폐기 명부에 들어가지 않아 pc-sync 오삭제 방지
+    await extractManualTimestampFrames(dir, item.id, {rawTimestamps: '[정지] 00:00:10 | 새 오프닝 구도 보강', runImpl: mockRun, remoteRoot: drive});
+    const ledgerAfter = JSON.parse(readFileSync(join(drive, 'deleted-paths.json'), 'utf8'));
+    assert.ok(!ledgerAfter.items.some((x) => String(x.path || '').endsWith('/manual/m01-t10.jpg')), '덮어쓴 동일 파일명은 폐기 명부에 올리지 않는다');
+    assert.ok(ledgerAfter.items.some((x) => x.path === firstFrameRel), '사라진 이전 파일명은 폐기 명부에 남아 재부활을 막는다');
+
+    // manual/ 폴더 잔여 원본 영상 안전선 감지
+    const fakeLeftover = join(dir, cap1.item.mediaDir, 'manual', 'leftover.mp4');
+    writeFileSync(fakeLeftover, 'bad');
+    assert.equal(verifyDrawerSafety(dir, loadDrawer(dir)).ok, false);
+    rmSync(fakeLeftover, {force: true});
+    assert.equal(verifyDrawerSafety(dir, loadDrawer(dir)).ok, true);
+
+    // 1) 분석 전 queued 상태에서도 prepareKnowledgeAnalysisBatch와 queryKnowledgeDrawer가 수동 캡처를 소비한다
+    const batch = prepareKnowledgeAnalysisBatch(dir, {stage: 'Y3'});
+    assert.match(batch.prompt, /수동·모션 캡처/);
+    assert.match(batch.prompt, /새 오프닝 구도/);
+    const qBefore = queryKnowledgeDrawer(loadDrawer(dir), '새 오프닝 구도', {stage: 'Y3'});
+    assert.equal(qBefore.items.length, 1);
+    assert.ok(qBefore.items[0].framePaths.some((p) => p.includes('/manual/m01-t10.jpg')));
+    assert.match(renderQueryKnowledgeResult(qBefore), /시점·모션 캡처 1곳/);
+
+    // 2) 분석 완료 후 renderSelectedKnowledgePrompt, renderDrawerCatalog, next-episode-input 4곳 전부 직결
+    applyKnowledgeAnalysis(dir, item.id, {
+      principles: [
+        '파란 수직선으로 화면을 좌우 분할해 한눈에 비교한다',
+        '회색과 파란색 두 가지 색만 써서 시선을 고정한다',
+        '전환은 0.4초 안에 깔끔하게 끝내 리듬을 유지한다',
+      ],
+      techniques: ['중앙 2px 파란 수직선 분할', '0.4초 정렬 전환'],
+      translation3060: '3060 영어 비교 화면에 파란 수직선 분할과 0.4초 전환을 적용한다',
+      capturePoints: [{atSec: 10, reason: '오프닝 구도'}],
+    });
+    const drawerNow = loadDrawer(dir);
+    assert.equal(drawerNow.items[0].manualCaptures.length, 1, 'AI 분석 저장 후에도 기존 manualCaptures가 덮어쓰이지 않고 보존된다');
+    assert.equal(hasPendingCapturePoints(drawerNow.items[0]), false, '검수 회귀 2: manualCaptures 프레임이 모두 채워지면 analysis.capturePoints가 비어 있어도 캡처 대기가 false다');
+
+    const sel = selectKnowledgeCards(drawerNow, {stage: 'Y3'});
+    const selPrompt = renderSelectedKnowledgePrompt(sel, {stage: 'Y3'});
+    assert.match(selPrompt, /가져올 기법: 중앙 2px 파란 수직선 분할/);
+    assert.match(selPrompt, /\/manual\/m01-t10\.jpg/);
+
+    const catalogMd = renderDrawerCatalog(drawerNow);
+    assert.match(catalogMd, /캡처 1곳·1장/);
+    assert.match(catalogMd, /기법: 중앙 2px 파란 수직선 분할/);
+
+    const epSection = renderDesignDrawerSection(drawerNow, {rows: []}, {stage: 'Y3'}).join('\n');
+    assert.match(epSection, /가져올 기법: 중앙 2px 파란 수직선 분할/);
+    assert.match(epSection, /\/manual\/m01-t10\.jpg/);
+  } finally {
+    rmSync(base, {recursive: true, force: true});
+  }
+});
+
+test('시각·모션 통합 루프 태그 자동 추천(실시간 프롬프트 주입·기존 태그 재사용·새 태그 3줄 자동 추가·유사 중복 차단·안전선 실패 시 미오염)', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'kdrawer-autotag-'));
+  try {
+    addCustomIntent(dir, '디자인 원리 강의');
+    const prompt1 = buildGeminiGemMasterPrompt({customIntents: loadDrawer(dir).customIntents});
+    assert.match(prompt1, /대본·스토리텔링/);
+    assert.match(prompt1, /화면 구도·레이아웃/);
+    assert.match(prompt1, /디자인 원리 강의/);
+    assert.match(prompt1, /\[추천 태그\]/);
+
+    // 1) 기존 태그 재사용 + 유사 표기(디자인원리강의) 중복 차단
+    const reuseText = [
+      '[유형]', '시각·모션 레퍼런스',
+      '[영상 주소]', 'https://youtu.be/autotag1',
+      '[추천 태그]',
+      '- 고정: 강의·노하우, 화면 구도·레이아웃',
+      '- 추가: 새 태그: 디자인원리강의',
+      '[핵심 원리]',
+      '1. 좌우 분할로 핵심 비교를 한눈에 보여 준다',
+      '2. 강조 색은 한 장면에 하나만 써서 시선을 모은다',
+      '3. 짧은 전환으로 다음 설명에 리듬을 붙인다',
+      '[우리 식 적용 1줄]', '3060 영어 비교 슬라이드에 좌우 분할을 쓴다',
+      '[캡처 시점]',
+      '- [정지] 00:00:05 | 좌우 분할 첫 화면',
+    ].join('\n');
+    const r1 = await addOrImportKnowledgeItem(dir, {inputKind: 'paste', pastedText: reuseText, extractFrames: false}, {fetchImpl: null});
+    assert.ok(r1.item.intentTags.includes('강의·노하우'));
+    assert.ok(r1.item.intentTags.includes('화면 구도·레이아웃'));
+    assert.ok(r1.item.intentTags.includes('디자인 원리 강의'));
+    assert.deepEqual(loadDrawer(dir).customIntents, ['디자인 원리 강의'], '유사 표기는 기존 3줄 태그로 흡수되어 늘어나지 않는다');
+
+    // 2) 완전히 다른 결의 새 태그 제안 → 카드 + 3줄 자동 추가 → 다음 프롬프트에 자동 포함
+    const newTagText = [
+      '[유형]', '시각·모션 레퍼런스',
+      '[영상 주소]', 'https://youtu.be/autotag2',
+      '[추천 태그]',
+      '- 고정: 편집 호흡',
+      '- 추가: 새 태그: 사운드·효과음',
+      '[핵심 원리]',
+      '1. 장면 전환 직전에 짧은 효과음으로 시선을 환기한다',
+      '2. 배경 음악은 나레이션 구간에서 12dB 낮춘다',
+      '3. 문장 끝 0.3초 쉼표로 이해할 틈을 남긴다',
+      '[우리 식 적용 1줄]', '3060 영어 발음 영상 전환 직전에 부드러운 효과음을 얹는다',
+      '[캡처 시점]',
+      '- [정지] 00:00:12 | 전환 효과음 타이밍',
+    ].join('\n');
+    const r2 = await addOrImportKnowledgeItem(dir, {inputKind: 'paste', pastedText: newTagText, extractFrames: false}, {fetchImpl: null});
+    assert.deepEqual(r2.addedCustomTags, ['사운드·효과음']);
+    assert.ok(r2.item.intentTags.includes('사운드·효과음'));
+    assert.ok(loadDrawer(dir).customIntents.includes('사운드·효과음'));
+    const prompt2 = buildGeminiGemMasterPrompt({customIntents: loadDrawer(dir).customIntents});
+    assert.match(prompt2, /사운드·효과음/, '자동 추가된 새 태그가 다음 프롬프트 복사 목록에 자동 반영된다');
+
+    // 3) 안전선 실패 답변의 새 태그는 3줄 목록을 오염시키지 않는다
+    const badTagText = [
+      '[유형]', '강의·노하우',
+      '[영상 주소]', 'https://youtu.be/autotag3',
+      '[추천 태그]',
+      '- 추가: 새 태그: 오염되면안됨',
+      '[핵심 원리]',
+      '1. 내 경험담으로 지인이 말하길 0.1초 만에 귀가 뚫린다',
+      '2. 짧은 문장으로 말한다',
+      '3. 핵심만 남긴다',
+      '[우리 식 적용 1줄]', '3060 눈높이로 짧게 말한다',
+    ].join('\n');
+    await assert.rejects(() => addOrImportKnowledgeItem(dir, {inputKind: 'paste', pastedText: badTagText, extractFrames: false}, {fetchImpl: null}), /1번 줄/);
+    assert.ok(!loadDrawer(dir).customIntents.includes('오염되면안됨'));
+
+    // 4) 검수 회귀 A: 마크다운 굵은 글씨(**고정**:)와 새 태그 뒤 괄호 설명도 정확히 파싱한다
+    const boldTagText = [
+      '[유형]', '시각·모션 레퍼런스',
+      '[영상 주소]', 'https://youtu.be/autotag4',
+      '[추천 태그]',
+      '- **고정**: 강의·노하우, 화면 구도·레이아웃',
+      '- **추가**: **새 태그: 조명·톤보정 (색온도와 밝기 조절)**',
+      '[핵심 원리]',
+      '1. 배경 밝기를 낮춰 자막 대비를 높인다',
+      '2. 핵심 영역만 부드럽게 밝힌다',
+      '3. 한 영상 안에서 색온도를 일관되게 유지한다',
+      '[우리 식 적용 1줄]', '3060 영어 영상 자막 가독성을 높이기 위해 배경 톤을 차분하게 맞춘다',
+      '[캡처 시점]',
+      '- [정지] 00:00:08 | 조명 대비 화면',
+    ].join('\n');
+    const rBold = await addOrImportKnowledgeItem(dir, {inputKind: 'paste', pastedText: boldTagText, extractFrames: false}, {fetchImpl: null});
+    assert.ok(rBold.item.intentTags.includes('강의·노하우'));
+    assert.ok(rBold.item.intentTags.includes('화면 구도·레이아웃'));
+    assert.ok(rBold.item.intentTags.includes('조명·톤보정'));
+    assert.ok(loadDrawer(dir).customIntents.includes('조명·톤보정'));
+
+    // 5) 검수 회귀 B: [유형]은 강의인데 [추천 태그]에 시각 태그가 있고 시점이 비어 실패하면 빈 카드·새 3줄 태그 모두 0건
+    const itemsBefore = loadDrawer(dir).items.length;
+    const mismatchVisualText = [
+      '[유형]', '강의·노하우',
+      '[영상 주소]', 'https://youtu.be/autotag5',
+      '[추천 태그]',
+      '- 고정: 강의·노하우, 화면 구도·레이아웃',
+      '- 추가: 새 태그: 오염차단태그',
+      '[핵심 원리]',
+      '1. 화면 여백을 충분히 남겨 시선 피로를 줄인다',
+      '2. 핵심 키워드는 굵은 글꼴로 강조한다',
+      '3. 한 화면에 한 가지 비교만 담는다',
+      '[우리 식 적용 1줄]', '3060 영어 강의 슬라이드에 여백 원칙을 적용한다',
+    ].join('\n');
+    await assert.rejects(() => addOrImportKnowledgeItem(dir, {inputKind: 'paste', pastedText: mismatchVisualText, extractFrames: false}, {fetchImpl: null}), /캡처 시점/);
+    assert.equal(loadDrawer(dir).items.length, itemsBefore, '검증 실패 시 빈 대기 카드를 남기지 않는다');
+    assert.ok(!loadDrawer(dir).customIntents.includes('오염차단태그'), '검증 실패 시 새 3줄 태그를 오염시키지 않는다');
+
+    // 6) 검수 회귀 C: [유형] 표현이 애매해도 [추천 태그]가 순수 강의·노하우면 시점 없이도 오거절하지 않는다
+    const pureLectureText = [
+      '[유형]', '유튜브 성장 팁',
+      '[영상 주소]', 'https://youtu.be/autotag6',
+      '[추천 태그]',
+      '- 고정: 강의·노하우',
+      '- 추가: 없음',
+      '[핵심 원리]',
+      '1. 도입 15초 안에 시청자가 얻을 답을 먼저 예고한다',
+      '2. 불필요한 자기소개를 빼고 핵심부터 시작한다',
+      '3. 끝부분에 다음 편과 이어지는 질문 1개를 던진다',
+      '[우리 식 적용 1줄]', '3060 영어 롱폼 도입 15초에 오늘 바로 들릴 표현을 먼저 들려 준다',
+    ].join('\n');
+    const rLec = await addOrImportKnowledgeItem(dir, {inputKind: 'paste', pastedText: pureLectureText, extractFrames: false}, {fetchImpl: null});
+    assert.ok(rLec.item.intentTags.includes('강의·노하우'));
+    assert.equal(rLec.item.status, 'ready');
   } finally {
     rmSync(dir, {recursive: true, force: true});
   }

@@ -136,9 +136,27 @@ test('지식서랍 1-1: 전용 탭(tab-knowledge-drawer)으로 분리하고 입�
   assert.ok(src.includes('이미지 저장 실패') && src.includes('btn-drawer-clear-image'), '이미지 내려받기 실패 배지와 이미지 파일 해제 버튼이 있어야 한다');
   assert.ok(src.includes('gDrawerSourceDraft') && src.includes('gDrawerMemoDraft') && src.includes('gDrawerPasteDraft') && src.includes('syncDrawerDrafts()'), '버튼 클릭 후 다시 그릴 때 입력 중인 링크·메모·본문이 지워지면 안 된다');
   assert.ok(cardFn.includes('value="\' + esc(gDrawerSourceDraft) + \'"'), '다시 그릴 때 주소 입력란 값이 보존되어야 한다');
-  assert.ok(src.includes('buildKnowledgeSourceIndex(projectDir)') && src.includes('queueSummary') && cardFn.includes('drawer-source-index-details'), '지식서랍 1-2: 적용 단계·대기열 요약·위키/참고자료 색인 UI가 있어야 한다');
+  assert.ok(src.includes('buildKnowledgeSourceIndex(projectDir') && src.includes('queueSummary') && cardFn.includes('drawer-source-index-details'), '지식서랍 1-2: 적용 단계·대기열 요약·위키/참고자료 색인 UI가 있어야 한다');
   assert.ok(cardFn.includes('원리 준비됨') && cardFn.includes('사례 보강') && cardFn.includes('3060 적용 번역'), '지식서랍 2-1·2-2: 원리 준비됨·사례 보강·3060 적용 번역 UI 표시가 있어야 한다');
   for (const token of ['/api/design-drawer/media', '/api/design-drawer/delete', '/api/design-drawer/hide', 'btn-drawer-delete', 'btn-drawer-hide', 'btn-drawer-unhide', 'btn-drawer-toggle-hidden', '원본 보기', '기획 사용 중', '성적 좋음(자동 복구)', '성적 저조', '숨겼던 자료']) {
     assert.ok(src.includes(token), `지식서랍 삭제·숨김·미리보기 요소 누락: ${token}`);
   }
+});
+
+test('대시보드 서버 안정화(bug-20261209-2): 이중 응답·미처리 스트림 오류·감시기 오류·예외로 서버가 조용히 죽지 않는다', () => {
+  const serverSrc = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'youtube-analytics-server.mjs'), 'utf8');
+  const watcherSrc = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'studio-auto-ingest.mjs'), 'utf8');
+  const syncSrc = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'briefing-sync.mjs'), 'utf8');
+
+  assert.match(serverSrc, /const json = \(res, status, data\) => \{[\s\S]*?res\.writableEnded \|\| res\.destroyed[\s\S]*?res\.headersSent/);
+  assert.match(serverSrc, /const pipeFileSafe = \(res, filePath, headers\) => \{[\s\S]*?stream\.on\('error'[\s\S]*?res\.on\('close'/);
+  assert.equal(serverSrc.includes('createReadStream(abs).pipe(res)'), false, '보호 없는 createReadStream().pipe(res) 금지');
+  assert.equal(serverSrc.includes('createReadStream(absPath).pipe(res)'), false, '보호 없는 createReadStream().pipe(res) 금지');
+  assert.equal(serverSrc.includes('createReadStream(entry.absPath).pipe(res)'), false, '보호 없는 createReadStream().pipe(res) 금지');
+  assert.match(serverSrc, /server\.requestTimeout\s*=/);
+  assert.match(serverSrc, /process\.on\('unhandledRejection'/);
+  assert.match(serverSrc, /server\.on\('clientError'/);
+  assert.match(watcherSrc, /w1\.on\('error'/);
+  assert.match(watcherSrc, /w2\.on\('error'/);
+  assert.match(syncSrc, /server\.log/);
 });

@@ -200,6 +200,7 @@ export function startStudioWatcher({
       const w1 = watch(downloadsDir, (eventType, filename) => {
         handleFileChange(downloadsDir, filename);
       });
+      w1.on('error', (err) => console.warn(`[Auto-Ingest] 다운로드 폴더 감시 오류: ${err.message}`));
       watchers.push(w1);
       console.log(`[Auto-Ingest] 👁️ 다운로드 폴더 실시간 감시 시작: ${downloadsDir}`);
     } catch (err) {
@@ -215,6 +216,7 @@ export function startStudioWatcher({
           handleFileChange(studioExportDir, filename);
         }
       });
+      w2.on('error', (err) => console.warn(`[Auto-Ingest] Studio 폴더 감시 오류: ${err.message}`));
       watchers.push(w2);
       console.log(`[Auto-Ingest] 👁️ Studio 가져오기 폴더 실시간 감시 시작: ${studioExportDir}`);
     } catch (err) {

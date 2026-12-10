@@ -125,3 +125,27 @@ test('PC 기록 파일(한 일·준비 상태)은 처음 생겨도 그 파일만
     assert.match(git(t.a, 'status', '--porcelain', '--untracked-files=all'), /PC-Y\.jsonl/);
   } finally { t.cleanup(); }
 });
+
+test('지식서랍 파일도 자동 올리기 대상에 포함되고 대시보드 10개 변경 경로가 모두 바로 올리기를 부른다(bug-20261209-1 · v2 · 시각모션)', () => {
+  assert.ok(OWNER_WRITE_FILES.includes('data/youtube/design-drawer.json'));
+  assert.ok(OWNER_WRITE_FILES.includes('data/youtube/design-drawer-catalog.md'));
+  const server = readFileSync(join(root, 'scripts', 'youtube-analytics-server.mjs'), 'utf8');
+  for (const route of [
+    '/api/design-drawer/delete',
+    '/api/design-drawer/hide',
+    '/api/design-drawer/request-analysis',
+    '/api/design-drawer/intent',
+    '/api/design-drawer/add',
+    '/api/design-drawer/edit',
+    '/api/design-drawer/import-analysis',
+    '/api/design-drawer/confirm-factcheck',
+    '/api/design-drawer/delete-index',
+    '/api/design-drawer/capture',
+  ]) {
+    const start = server.indexOf(`url.pathname === '${route}'`);
+    assert.ok(start > 0, route);
+    const nextRoute = server.indexOf("if (url.pathname === '/api/", start + 10);
+    const block = server.slice(start, nextRoute > start ? nextRoute : start + 1500);
+    assert.match(block, /queueOwnerWritePush\(projectDir/, `${route}에 바로 올리기 없음`);
+  }
+});

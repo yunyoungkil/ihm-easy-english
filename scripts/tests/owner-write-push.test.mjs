@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import test from 'node:test';
-import {OWNER_WRITE_FILES, ownerWritesPendingLine, pushOwnerWrites, readOwnerWritesPending} from '../owner-write-push.mjs';
+import {OWNER_WRITE_FILES, ownerWritesPendingLine, pushOwnerWrites, readOwnerWritesPending, resolveTargetPushFiles} from '../owner-write-push.mjs';
 import {buildFixList} from '../workflow-map.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -75,7 +75,7 @@ test('푸시가 막히면 안 올린 글로 남고, 받은 뒤 다시 올리면 
     assert.equal(fix.broken[0].where, '대표님 글 올리기');
 
     // 다음 대화 시작: 받은 뒤 다시 올린다
-    git(t.a, 'pull', '-q', '--rebase');
+    git(t.a, 'pull', '-q', '--rebase', '--autostash');
     const again = await pushOwnerWrites({projectDir: t.a});
     assert.deepEqual([again.ok, again.pushed], [true, true]);
     assert.equal(readOwnerWritesPending(t.a).count, 0);
@@ -148,4 +148,93 @@ test('지식서랍 파일도 자동 올리기 대상에 포함되고 대시보�
     const block = server.slice(start, nextRoute > start ? nextRoute : start + 1500);
     assert.match(block, /queueOwnerWritePush\(projectDir/, `${route}에 바로 올리기 없음`);
   }
+});
+
+test('대시보드 자동 올리기 범위 축소(지식서랍 삭제 시 discussions.json 미포함 · PC 기록은 PC 파일만)', async () => {
+  const t = setup();
+  try {
+    // 1) 지식서랍 삭제 버튼: design-drawer.json + 동반 catalog.md만 올라가고 옆에서 수정 중이던 discussions.json은 남는다
+    writeFileSync(join(t.a, 'data/youtube/design-drawer.json'), '{"items":[]}\n');
+    writeFileSync(join(t.a, 'data/youtube/design-drawer-catalog.md'), '# catalog v2\n');
+    writeFileSync(join(t.a, 'knowledge/workflow-map/discussions.json'), 'ai work in progress\n');
+
+    const r1 = await pushOwnerWrites({
+      projectDir: t.a,
+      pc: 'PC-X',
+      entry: {kind: '지식서랍 삭제', file: 'data/youtube/design-drawer.json'},
+    });
+    assert.deepEqual([r1.ok, r1.committed, r1.pushed], [true, true, true]);
+    const files1 = git(t.remote, 'show', '--name-only', '--format=%s', 'main').trim().split(/\r?\n/).slice(1).filter(Boolean).sort();
+    assert.deepEqual(files1, ['data/youtube/design-drawer-catalog.md', 'data/youtube/design-drawer.json']);
+    assert.match(git(t.a, 'status', '--porcelain'), /knowledge\/workflow-map\/discussions\.json/);
+
+    // 2) PC 한 일 기록(entry.file 없음): PC 기록 파일만 올라가고 discussions.json은 여전히 남는다
+    mkdirSync(join(t.a, 'knowledge/activity'), {recursive: true});
+    writeFileSync(join(t.a, 'knowledge/activity/PC-X.jsonl'), '{"at":"2026-12-10T00:00:00Z","kind":"경쟁 분석"}\n');
+    const r2 = await pushOwnerWrites({
+      projectDir: t.a,
+      pc: 'PC-X',
+      entry: {kind: '한 일: 경쟁 분석'},
+    });
+    assert.deepEqual([r2.ok, r2.committed, r2.pushed], [true, true, true]);
+    const files2 = git(t.remote, 'show', '--name-only', '--format=%s', 'main').trim().split(/\r?\n/).slice(1).filter(Boolean);
+    assert.deepEqual(files2, ['knowledge/activity/PC-X.jsonl']);
+    assert.match(git(t.a, 'status', '--porcelain'), /knowledge\/workflow-map\/discussions\.json/);
+
+    // 3) resolveTargetPushFiles 순수 단위 확인
+    assert.deepEqual(
+      resolveTargetPushFiles({entry: {kind: '논의 코멘트', file: 'knowledge/workflow-map/discussions.json'}, pc: 'PC-X'}),
+      ['knowledge/workflow-map/discussions.json'],
+    );
+    assert.deepEqual(
+      resolveTargetPushFiles({entry: {kind: '한 일: 경쟁 분석'}, pc: 'PC-X'}),
+      ['knowledge/activity/PC-X.jsonl', 'knowledge/activity/PC-X.setup.json'],
+    );
+
+    // 4) 새벽 자동 마감(files 배열): work-memos.json + discussions.json 두 파일만 올리고 idea-memo.md는 남긴다
+    writeFileSync(join(t.a, 'knowledge/work-memos.json'), '{"closed":1}\n');
+    writeFileSync(join(t.a, 'knowledge/idea-memo.md'), 'unsaved idea draft\n');
+    const r3 = await pushOwnerWrites({
+      projectDir: t.a,
+      pc: 'PC-X',
+      entry: {
+        kind: '테스트 자동 마감',
+        file: 'knowledge/work-memos.json',
+        files: ['knowledge/work-memos.json', 'knowledge/workflow-map/discussions.json'],
+      },
+    });
+    assert.deepEqual([r3.ok, r3.committed, r3.pushed], [true, true, true]);
+    const files3 = git(t.remote, 'show', '--name-only', '--format=%s', 'main').trim().split(/\r?\n/).slice(1).filter(Boolean).sort();
+    assert.deepEqual(files3, ['knowledge/work-memos.json', 'knowledge/workflow-map/discussions.json']);
+    assert.match(git(t.a, 'status', '--porcelain'), /knowledge\/idea-memo\.md/);
+
+    // 5) 파일명 없는 PC 기록 보류 상태에서 대표님 글 버튼이 성공해도 PC 기록 보류가 지워지지 않는다
+    git(t.b, 'pull', '-q');
+    writeFileSync(join(t.b, 'scripts/other.mjs'), 'ahead on remote\n');
+    git(t.b, 'commit', '-q', '-am', 'remote ahead');
+    git(t.b, 'push', '-q');
+    writeFileSync(join(t.a, 'knowledge/activity/PC-X.jsonl'), '{"at":"2026-12-10T01:00:00Z","kind":"경쟁 분석"}\n');
+    const failPc = await pushOwnerWrites({projectDir: t.a, pc: 'PC-X', entry: {kind: '한 일: 경쟁 분석'}});
+    assert.equal(failPc.ok, false);
+    assert.equal(readOwnerWritesPending(t.a).count, 1);
+
+    git(t.a, 'pull', '-q', '--rebase', '--autostash');
+    writeFileSync(join(t.a, 'data/youtube/design-drawer.json'), '{"items":[1]}\n');
+    const okDrawer = await pushOwnerWrites({
+      projectDir: t.a,
+      pc: 'PC-X',
+      entry: {kind: '지식서랍 추가', file: 'data/youtube/design-drawer.json'},
+    });
+    assert.deepEqual([okDrawer.ok, okDrawer.pushed], [true, true]);
+    // PC 기록 보류 항목은 아직 PC 파일 대상 전송이 아니었으므로 유지된다
+    assert.equal(readOwnerWritesPending(t.a).count, 1);
+    // 대화 시작 재전송(entry: null)이 실행되면 비워진다
+    const drain = await pushOwnerWrites({projectDir: t.a, pc: 'PC-X'});
+    assert.equal(drain.ok, true);
+    assert.equal(readOwnerWritesPending(t.a).count, 0);
+
+    // daily-loop.mjs가 논의 변경 시 discussions.json도 함께 넘기는지 코드 계약 확인
+    const dailySrc = readFileSync(join(root, 'scripts', 'daily-loop.mjs'), 'utf8');
+    assert.ok(dailySrc.includes("files: ['knowledge/work-memos.json', 'knowledge/workflow-map/discussions.json']"));
+  } finally { t.cleanup(); }
 });

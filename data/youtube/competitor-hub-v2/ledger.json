@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T16:05:09.402Z",
+  "updatedAt": "2026-12-10T09:22:49.351Z",
   "entries": {
     "p_7llCpMpC0": {
       "status": "analyzed",
@@ -1599,6 +1599,46 @@
       "title": "알파벳 발음 / 소리 간단하게 배우기 (쉬운 파닉스)- Simple Phonics / Alphabet Sounds",
       "channelTitle": "드로우앤런(Draw & Learn)",
       "viewCount": 167616
+    },
+    "eJR661M6bIA": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-실적우수",
+      "studioFoldsHint": 36,
+      "matchedKeyword": "",
+      "outlierRatio": 36,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-10T02:27:43.564Z"
+    },
+    "wxY9QSvbmB4": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-키워드",
+      "studioFoldsHint": 30,
+      "matchedKeyword": "",
+      "outlierRatio": 30,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-10T04:44:14.185Z"
+    },
+    "cBZ3ca2OGCY": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-실적우수",
+      "studioFoldsHint": 19,
+      "matchedKeyword": "",
+      "outlierRatio": 19,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-10T06:58:22.887Z"
+    },
+    "utdyernB__E": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-키워드",
+      "studioFoldsHint": 18,
+      "matchedKeyword": "",
+      "outlierRatio": 18,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-10T07:59:37.730Z"
     }
   },
   "channelDefense": {
@@ -1618,7 +1658,7 @@
           "at": "2026-11-18T11:00:35Z"
         }
       ],
-      "updatedAt": "2026-12-09T16:05:09.402Z"
+      "updatedAt": "2026-12-10T09:22:49.351Z"
     },
     "UCR8fzJ6zX3HeC2n-agUtyzg": {
       "channelId": "UCR8fzJ6zX3HeC2n-agUtyzg",
@@ -1636,7 +1676,7 @@
           "at": "2026-11-18T11:00:35Z"
         }
       ],
-      "updatedAt": "2026-12-09T16:05:09.402Z"
+      "updatedAt": "2026-12-10T09:22:49.351Z"
     },
     "UCE7K7KI2DVAUxleiclgFukA": {
       "channelId": "UCE7K7KI2DVAUxleiclgFukA",
@@ -1654,11 +1694,11 @@
           "at": "2026-11-18T11:00:35Z"
         }
       ],
-      "updatedAt": "2026-12-09T16:05:09.402Z"
+      "updatedAt": "2026-12-10T09:22:49.351Z"
     }
   },
   "outcomeFeedbackSummary": {
-    "updatedAt": "2026-12-09T16:05:09.402Z",
+    "updatedAt": "2026-12-10T09:22:49.351Z",
     "recordedCount": 26,
     "counts": {
       "record_only": 12,

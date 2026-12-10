@@ -12,7 +12,7 @@
 
 import {execFileSync, execFile, spawn} from 'node:child_process';
 import {readFileSync, writeFileSync} from 'node:fs';
-import {dirname, join} from 'node:path';
+import {dirname, join, posix} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {auditGovernance} from './lint-knowledge.mjs';
 import {addPcTrailer} from './pc-activity.mjs';
@@ -550,6 +550,215 @@ export function findInvalidAiIdeaProposals(ideaMd = '') {
   return problems;
 }
 
+// ---- 커밋 기준 무결성 검사 (2026-12-10-plan-commit-guard-staged-integrity) -----------------
+
+/**
+ * 실제 커밋될 기준(staged 우선 → 삭제면 빈 문자열 → 미변경이면 HEAD)으로만 파일 내용을 읽는다.
+ * 작업 폴더의 미커밋 파일에 기대어 가짜 통과하는 구멍을 막는다.
+ */
+export function resolveCommittedContent(rel, {
+  stagedSet = new Set(),
+  deletedSet = new Set(),
+  readStaged = () => '',
+  readHead = () => '',
+} = {}) {
+  const key = String(rel || '').replace(/\\/g, '/');
+  if (stagedSet.has(key)) return String(readStaged(key) ?? '');
+  if (deletedSet.has(key)) return '';
+  return String(readHead(key) ?? '');
+}
+
+const stripTopLevelComments = (src) => String(src || '')
+  .replace(/^[ \t]*\/\/.*$/gm, '')
+  .replace(/^[ \t]*\/\*[\s\S]*?\*\//gm, (m) => m.replace(/[^\n]/g, ' '));
+
+/** 줄 시작(0열) ESM import에서 로컬 상대 경로(.mjs/.js)와 불러오는 이름 목록을 뽑는다. */
+export function parseLocalNamedImports(source = '') {
+  const clean = stripTopLevelComments(source);
+  const bySpec = new Map();
+  const add = (spec, names) => {
+    if (!bySpec.has(spec)) bySpec.set(spec, new Set());
+    const set = bySpec.get(spec);
+    for (const n of names) if (n) set.add(n);
+  };
+
+  for (const m of clean.matchAll(/^import\s+(?:type\s+)?(?:([A-Za-z_$][\w$]*)\s*,\s*)?\{([^}]*)\}\s*from\s*['"](\.\.?\/[^'"]+\.m?js)['"]/gm)) {
+    const names = [];
+    if (m[1]) names.push('default');
+    const body = m[2].replace(/\/\/.*$/gm, '');
+    for (const raw of body.split(',')) {
+      const part = raw.trim().replace(/^type\s+/, '');
+      if (!part) continue;
+      const orig = part.split(/\s+as\s+/)[0].trim();
+      if (/^[A-Za-z_$][\w$]*$/.test(orig)) names.push(orig);
+    }
+    add(m[3], names);
+  }
+  for (const m of clean.matchAll(/^import\s+(?:type\s+)?([A-Za-z_$][\w$]*)\s+from\s*['"](\.\.?\/[^'"]+\.m?js)['"]/gm)) {
+    if (m[1] === 'type') continue;
+    add(m[2], ['default']);
+  }
+  for (const m of clean.matchAll(/^import\s+\*\s+as\s+[A-Za-z_$][\w$]*\s+from\s*['"](\.\.?\/[^'"]+\.m?js)['"]/gm)) {
+    add(m[1], []);
+  }
+  for (const m of clean.matchAll(/^import\s*['"](\.\.?\/[^'"]+\.m?js)['"]/gm)) {
+    add(m[1], []);
+  }
+  return [...bySpec.entries()].map(([spec, set]) => ({spec, names: [...set]}));
+}
+
+/** ESM 모듈이 내보내는 이름 집합과 `export * from` 대상 경로 목록을 뽑는다. */
+export function extractExportedNames(source = '') {
+  const clean = stripTopLevelComments(source);
+  const names = new Set();
+  const starTargets = [];
+
+  if (/^[ \t]*export\s+default\b/m.test(clean)) names.add('default');
+  for (const m of clean.matchAll(/^[ \t]*export\s+(?:async\s+)?(?:function\*?|class)\s+([A-Za-z_$][\w$]*)/gm)) {
+    names.add(m[1]);
+  }
+  for (const m of clean.matchAll(/^[ \t]*export\s+(?:const|let|var)\s*\{([^}]+)\}/gm)) {
+    for (const raw of m[1].replace(/\/\/.*$/gm, '').split(',')) {
+      const token = raw.trim().replace(/=[\s\S]*$/, '').trim();
+      const alias = token.includes(':') ? token.split(':').at(-1).trim() : token;
+      if (/^[A-Za-z_$][\w$]*$/.test(alias)) names.add(alias);
+    }
+  }
+  for (const m of clean.matchAll(/^[ \t]*export\s+(?:const|let|var)\s*\[([^\]]+)\]/gm)) {
+    for (const raw of m[1].replace(/\/\/.*$/gm, '').split(',')) {
+      const name = raw.trim().replace(/^\.\.\./, '').replace(/=[\s\S]*$/, '').trim();
+      if (/^[A-Za-z_$][\w$]*$/.test(name)) names.add(name);
+    }
+  }
+  for (const m of clean.matchAll(/^[ \t]*export\s+(?:const|let|var)\s+([A-Za-z_$][\w$]*)/gm)) {
+    names.add(m[1]);
+  }
+  for (const m of clean.matchAll(/^[ \t]*export\s+(?:type\s+)?\{([^}]*)\}/gm)) {
+    for (const raw of m[1].replace(/\/\/.*$/gm, '').split(',')) {
+      const part = raw.trim().replace(/^type\s+/, '');
+      if (!part) continue;
+      const pieces = part.split(/\s+as\s+/);
+      const exported = (pieces[1] || pieces[0]).trim();
+      if (/^[A-Za-z_$][\w$]*$/.test(exported)) names.add(exported);
+    }
+  }
+  for (const m of clean.matchAll(/^[ \t]*export\s+\*\s+as\s+([A-Za-z_$][\w$]*)\s+from\s*['"](\.\.?\/[^'"]+\.m?js)['"]/gm)) {
+    names.add(m[1]);
+  }
+  for (const m of clean.matchAll(/^[ \t]*export\s+\*\s+from\s*['"](\.\.?\/[^'"]+\.m?js)['"]/gm)) {
+    starTargets.push(m[1]);
+  }
+  return {names, starTargets};
+}
+
+/** 커밋에 담긴 코드 파일이 직접 불러오는 로컬 파일 경로 집합을 모은다. */
+export function collectLocalImportTargets(stagedCodeFiles = [], readCommitted = () => '') {
+  const targets = new Set();
+  for (const file of stagedCodeFiles) {
+    if (!/^scripts\/.+\.m?js$/.test(file)) continue;
+    const src = readCommitted(file);
+    if (!src) continue;
+    for (const {spec} of parseLocalNamedImports(src)) {
+      targets.add(posix.normalize(posix.join(posix.dirname(file), spec)));
+    }
+  }
+  return targets;
+}
+
+/**
+ * 커밋에 담긴 코드 파일이 불러오는 로컬 모듈·함수 이름이 실제 커밋 기준(HEAD+staged)에 모두 있는지 검사한다.
+ * 서버 파일만 올리고 짝 파일(예: design-drawer.mjs)을 빼먹는 반쪽 커밋과,
+ * 반대로 짝 파일에서 export를 지우거나 파일을 삭제하고 호출 파일을 안 고치는 역방향 깨짐도 차단한다.
+ */
+export function findMissingStagedImports({
+  stagedCodeFiles = [],
+  changedCodeTargets = [],
+  allCodeFiles = [],
+  readCommitted = () => '',
+} = {}) {
+  const problems = [];
+  const exportCache = new Map();
+
+  const exportedOf = (rel, visited = new Set()) => {
+    if (exportCache.has(rel)) return exportCache.get(rel);
+    if (visited.has(rel)) return new Set();
+    visited.add(rel);
+    const src = readCommitted(rel);
+    if (!src) return null;
+    const {names, starTargets} = extractExportedNames(src);
+    for (const star of starTargets) {
+      const subRel = posix.normalize(posix.join(posix.dirname(rel), star));
+      const subNames = exportedOf(subRel, visited);
+      if (subNames) for (const n of subNames) names.add(n);
+    }
+    exportCache.set(rel, names);
+    return names;
+  };
+
+  const stagedSet = new Set(stagedCodeFiles);
+  for (const file of stagedCodeFiles) {
+    if (!/^scripts\/.+\.m?js$/.test(file)) continue;
+    const src = readCommitted(file);
+    if (!src) continue;
+    for (const {spec, names} of parseLocalNamedImports(src)) {
+      const targetRel = posix.normalize(posix.join(posix.dirname(file), spec));
+      const exported = exportedOf(targetRel);
+      if (!exported) {
+        problems.push(`[짝 파일 누락] ${file}이 불러오는 ${targetRel}이 커밋(HEAD+staged)에 없습니다 — 짝 파일을 함께 git add 하세요`);
+        continue;
+      }
+      for (const sym of names) {
+        if (!exported.has(sym)) {
+          problems.push(`[짝 파일 함수 누락] ${file}이 ${targetRel}에서 불러오는 "${sym}"이 커밋 기준(HEAD+staged)에 없습니다 — ${targetRel} 수정본을 함께 git add 하세요`);
+        }
+      }
+    }
+  }
+
+  // 역방향 검사: 이번에 수정·삭제된 코드 파일(changedCodeTargets)을 기존 파일(allCodeFiles)이 불러오는데 깨졌는지 확인
+  const targetSet = new Set((changedCodeTargets || []).filter((f) => /^scripts\/.+\.m?js$/.test(f)));
+  if (targetSet.size && Array.isArray(allCodeFiles) && allCodeFiles.length) {
+    for (const file of allCodeFiles) {
+      if (stagedSet.has(file) || !/^scripts\/.+\.m?js$/.test(file)) continue;
+      const src = readCommitted(file);
+      if (!src) continue;
+      for (const {spec, names} of parseLocalNamedImports(src)) {
+        const targetRel = posix.normalize(posix.join(posix.dirname(file), spec));
+        if (!targetSet.has(targetRel)) continue;
+        const exported = exportedOf(targetRel);
+        if (!exported) {
+          problems.push(`[역방향 짝 파일 깨짐] 기존 파일 ${file}이 불러오는 ${targetRel}이 이번 커밋에서 삭제됐습니다 — ${file}도 함께 수정해 git add 하세요`);
+          continue;
+        }
+        for (const sym of names) {
+          if (!exported.has(sym)) {
+            problems.push(`[역방향 짝 파일 깨짐] 기존 파일 ${file}이 불러오는 ${targetRel}의 "${sym}"이 이번 커밋(HEAD+staged)에서 사라졌습니다 — ${file}도 함께 수정해 git add 하세요`);
+          }
+        }
+      }
+    }
+  }
+  return problems;
+}
+
+/**
+ * 코드 커밋 시 작업 폴더에 커밋 안 된 수정 코드(scripts/**\/*.mjs)가 남아 있으면 차단한다.
+ * 앞 대화의 미커밋 코드가 방치된 채 다음 작업만 올라가는 사고를 막는다.
+ */
+export function findUnstagedCodeDirty({stagedFiles = [], unstagedFiles = [], importedLocalFiles = new Set()} = {}) {
+  if (!stagedFiles.some((f) => /^scripts\/.+\.m?js$/.test(f))) return [];
+  const problems = [];
+  for (const f of unstagedFiles) {
+    if (!/^scripts\/.+\.m?js$/.test(f)) continue;
+    if (importedLocalFiles.has(f)) {
+      problems.push(`[짝 파일 미커밋] 커밋하는 코드가 불러오는 ${f}에 커밋 안 된 수정이 남아 있습니다 — 함께 git add 하거나 정리한 뒤 커밋하세요`);
+    } else {
+      problems.push(`[미커밋 코드 잔존] ${f}에 커밋 안 된 코드 수정이 남아 있습니다 — 함께 git add 하거나 임시 보관(stash) 후 커밋하세요`);
+    }
+  }
+  return problems;
+}
+
 async function preCommit() {
   // 지운 파일·이름 바꾼 파일까지 넣은 목록으로 판단한다(2026-11-27 재검수, preCommitPlan 설명).
   const plan = preCommitPlan(stagedChanges());
@@ -585,18 +794,32 @@ async function preCommit() {
     }));
   }
 
+  // 실제 커밋 기준(staged 우선 → 삭제면 빈 문자열 → 미변경이면 HEAD)으로만 읽는다(2026-12-10 가짜 통과 구멍 차단).
+  const stagedAcmr = listStaged('ACMR');
+  const stagedSet = new Set(stagedAcmr);
+  const deletedSet = new Set(listStaged('D'));
+  const readGitBlob = (spec) => { try { return git(['show', spec]); } catch { return ''; } };
+  const readCommitted = (rel) => resolveCommittedContent(rel, {
+    stagedSet,
+    deletedSet,
+    readStaged: (k) => readGitBlob(`:${k}`),
+    readHead: (k) => readGitBlob(`HEAD:${k}`),
+  });
+  const readCommittedJson = (rel) => {
+    const raw = readCommitted(rel);
+    try { return raw ? JSON.parse(raw) : null; } catch { return null; }
+  };
+
   // 논의 기록에 반영된 결정(2026-12-04 이후)은 결정적 검사 코드나 판단 이유가 있어야 저장된다(2026-12-04 사용자).
-  if (listStaged('ACMR').includes('knowledge/workflow-map/discussions.json')) {
+  if (stagedAcmr.includes('knowledge/workflow-map/discussions.json')) {
     const staged = readJsonAt(':knowledge/workflow-map/discussions.json');
     const before = readJsonAt('HEAD:knowledge/workflow-map/discussions.json') || [];
-    const readText = (rel) => { try { return readFileSync(join(projectDir, rel), 'utf8'); } catch { return ''; } };
-    problems.push(...await findMissingDecisionChecks(staged, readText));
+    problems.push(...await findMissingDecisionChecks(staged, readCommitted));
     problems.push(...findMissingDiscussionPlans(staged, before));
     problems.push(...findMissingDiscussionComments(staged, before));
   }
 
   // 수리 기록(D-3 + 3종 교차 연결): 빈 칸·없는 단계·없는 저장 번호·메모/논의/아이디어 연결 누락을 막는다.
-  const stagedAcmr = listStaged('ACMR');
   const readStagedOrDiskJson = (rel) => (stagedAcmr.includes(rel) ? readJsonAt(`:${rel}`) : readJsonFile(rel));
   const readStagedOrDisk = (rel) => {
     if (stagedAcmr.includes(rel)) {
@@ -620,11 +843,11 @@ async function preCommit() {
   }
 
   // 원본 문서↔지도 대장 동기화 잠금(4-3): 대장이 가리키는 원본 문서나 대장 자체를 바꿀 때 문구 어긋남을 막는다.
-  problems.push(...await findCharterSyncProblems(stagedAcmr, readStagedOrDisk));
+  problems.push(...await findCharterSyncProblems(stagedAcmr, readCommitted));
 
   // 유기적 순환 엔진 결정적 차단(2026-12-09: 1-2 실전 시험 메모 · 1-4 신규 도구/지도 지문 · 1-5 새 루프 · 3-3 AI 제안 브레이크)
   const stagedAdded = listStaged('A');
-  problems.push(...findMissingLiveTestForStaged(stagedAcmr, readStagedOrDiskJson('knowledge/work-memos.json')));
+  problems.push(...findMissingLiveTestForStaged(stagedAcmr, readCommittedJson('knowledge/work-memos.json')));
   if (stagedAcmr.includes('knowledge/idea-memo.md')) {
     problems.push(...findInvalidAiIdeaProposals(readStagedOrDisk('knowledge/idea-memo.md')));
   }
@@ -665,6 +888,20 @@ async function preCommit() {
   }
 
   if (plan.code) {
+    // 짝 파일 불러오기 누락(정방향·역방향) 및 미커밋 코드 잔존을 테스트 실행 전에 먼저 차단한다(2026-12-10).
+    const stagedCodeFiles = stagedAcmr.filter((f) => /^scripts\/.+\.m?js$/.test(f));
+    const deletedCodeFiles = [...deletedSet].filter((f) => /^scripts\/.+\.m?js$/.test(f));
+    const trackedScripts = git(['ls-files', '--', 'scripts']).split(/\r?\n/).filter((f) => /^scripts\/.+\.m?js$/.test(f));
+    const allCodeFiles = [...new Set([...trackedScripts, ...stagedCodeFiles])].filter((f) => !deletedSet.has(f));
+    const importedLocalFiles = collectLocalImportTargets(stagedCodeFiles, readCommitted);
+    const unstagedFiles = git(['diff', '--name-only', '--no-renames']).split(/\r?\n/).filter(Boolean);
+    problems.push(...findMissingStagedImports({
+      stagedCodeFiles,
+      changedCodeTargets: [...stagedCodeFiles, ...deletedCodeFiles],
+      allCodeFiles,
+      readCommitted,
+    }));
+    problems.push(...findUnstagedCodeDirty({stagedFiles: stagedAcmr, unstagedFiles, importedLocalFiles}));
     console.log('commit-guard: 코드가 바뀌어 테스트를 돌립니다 (1분 안팎)');
     problems.push(...await runUnitTests());
     problems.push(...await runClientCheck());

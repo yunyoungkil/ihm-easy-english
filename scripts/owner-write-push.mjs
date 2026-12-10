@@ -24,6 +24,11 @@ export const OWNER_WRITE_FILES = Object.freeze([
   'data/planning-notes.json',
 ]);
 
+/** 한 버튼을 누를 때 함께 갱신되는 동반 파일(그 외 무관한 대표님 파일은 덩달아 올리지 않는다, 2026-12-10). */
+export const OWNER_WRITE_COMPANIONS = Object.freeze({
+  'data/youtube/design-drawer.json': ['data/youtube/design-drawer-catalog.md'],
+});
+
 /**
  * 이 PC가 스스로 쓰는 기록(2026-12-06 PC 맥락 잇기 ④·⑤): 한 일 기록·PC 준비 상태. PC마다 자기 파일에만 써서 두 PC가 부딪히지 않고,
  * 대표님 글과 같은 길로 올라간다.
@@ -31,6 +36,51 @@ export const OWNER_WRITE_FILES = Object.freeze([
 export const pcOwnFiles = (pc = hostname()) => [activityFileRel(pc), activityFileRel(pc).replace(/[.]jsonl$/, '.setup.json')];
 /** 자동으로 올리는 파일 전부 */
 export const autoPushFiles = (pc = hostname()) => [...OWNER_WRITE_FILES, ...pcOwnFiles(pc)];
+
+/**
+ * 이번 자동 올리기에서 실제로 커밋·푸시할 파일 범위만 좁혀 고른다(2026-12-10 구멍 ③ 차단).
+ * - entry.file(또는 entry.files)이 있으면: 그 파일 + 동반 파일만(옆에서 수정 중이던 discussions.json 등은 제외).
+ * - entry가 있지만 file이 없으면(PC 한 일 기록 등): 이 PC 기록 파일만.
+ * - entry가 없으면(대화 시작 재전송): 이 PC 기록 파일 + 보류 목록에 적힌 파일(파일명 없는 옛 보류 기록만 전체 호환).
+ */
+export function resolveTargetPushFiles({entry = null, pendingItems = [], pc = hostname()} = {}) {
+  const pcFiles = pcOwnFiles(pc);
+  const allowed = new Set([...OWNER_WRITE_FILES, ...pcFiles]);
+  const target = new Set();
+  const addFile = (rel) => {
+    const key = String(rel || '').replace(/\\/g, '/').trim();
+    if (!key || !allowed.has(key)) return;
+    target.add(key);
+    for (const comp of OWNER_WRITE_COMPANIONS[key] || []) {
+      if (allowed.has(comp)) target.add(comp);
+    }
+  };
+
+  if (entry) {
+    const explicit = [
+      ...(Array.isArray(entry.files) ? entry.files : []),
+      ...(entry.file ? [entry.file] : []),
+    ];
+    if (explicit.length) {
+      for (const f of explicit) addFile(f);
+      return [...target];
+    }
+    return [...pcFiles];
+  }
+
+  for (const f of pcFiles) target.add(f);
+  const pending = Array.isArray(pendingItems) ? pendingItems : [];
+  const hasLegacyWithoutFile = pending.some((p) => !p?.file && !(Array.isArray(p?.files) && p.files.length));
+  if (hasLegacyWithoutFile) {
+    for (const f of OWNER_WRITE_FILES) target.add(f);
+  } else {
+    for (const p of pending) {
+      if (Array.isArray(p?.files)) for (const f of p.files) addFile(f);
+      if (p?.file) addFile(p.file);
+    }
+  }
+  return [...target];
+}
 
 /** 이 PC 기록 파일이 아직 안 올라갔나(바뀌었거나 처음 생김). 대화 시작 때 받은 뒤 올릴지 정한다. 실패하면 false. */
 export async function pcOwnFilesDirty(projectDir, {git = defaultGit, pc = hostname()} = {}) {
@@ -84,21 +134,34 @@ export async function pushOwnerWrites({
   useLock = git === defaultGit,
   lockOptions = {},
 } = {}) {
-  const before = readOwnerWritesPending(projectDir).items;
+  const prevPending = readOwnerWritesPending(projectDir);
+  const before = prevPending.items;
   const items = entry ? [...before, {...entry, at: now.toISOString()}] : before;
 
   const execPush = async () => {
     const run = (...args) => git(args, projectDir);
-    const files = autoPushFiles(pc);
+    const files = resolveTargetPushFiles({entry, pendingItems: before, pc});
+    const fileSet = new Set(files);
+    const pcFiles = pcOwnFiles(pc);
+    const coversPc = pcFiles.some((f) => fileSet.has(f));
+    const remainingPending = before.filter((p) => {
+      if (Array.isArray(p?.files) && p.files.length) return p.files.some((f) => !fileSet.has(f));
+      if (p?.file) return !fileSet.has(p.file);
+      return !coversPc;
+    });
+    const clearCoveredPending = () => writePending(projectDir, remainingPending, remainingPending.length ? prevPending.lastError : '');
 
     const upstream = await run('rev-parse', '--abbrev-ref', '--symbolic-full-name', '@{u}');
     if (upstream.code !== 0) { // 원격이 없는 저장소(시험용): 올릴 곳이 없으니 기록하지 않는다
       return {ok: true, pushed: false, committed: false, skipped: '원격 없음'};
     }
 
-    // 바뀐 대표님 파일만(다른 파일은 손대지 않는다). 경로를 주고 커밋하면 그 파일만 담기고 다른 담김은 그대로 남는다.
-    const status = await run('-c', 'core.quotepath=false', 'status', '--porcelain', '--untracked-files=all', '--', ...files);
-    const changed = status.out.split(/\r?\n/).map((l) => l.slice(3).trim()).filter((f) => files.includes(f));
+    // 바뀐 대상 파일만(다른 파일은 손대지 않는다). 경로를 주고 커밋하면 그 파일만 담기고 다른 담김은 그대로 남는다.
+    let changed = [];
+    if (files.length) {
+      const status = await run('-c', 'core.quotepath=false', 'status', '--porcelain', '--untracked-files=all', '--', ...files);
+      changed = status.out.split(/\r?\n/).map((l) => l.slice(3).trim()).filter((f) => fileSet.has(f));
+    }
     let committed = false;
     if (changed.length) {
       const label = entry?.kind || '대표님 글';
@@ -117,7 +180,7 @@ export async function pushOwnerWrites({
 
     const ahead = await run('rev-list', '--count', '@{u}..HEAD');
     if (ahead.code === 0 && Number(ahead.out.trim()) === 0) {
-      writePending(projectDir, [], '');
+      clearCoveredPending();
       return {ok: true, pushed: false, committed};
     }
     const pushed = await run('push');
@@ -125,7 +188,7 @@ export async function pushOwnerWrites({
       writePending(projectDir, items, `푸시 실패: ${pushed.out}`);
       return {ok: false, stage: 'push', error: pushed.out};
     }
-    writePending(projectDir, [], '');
+    clearCoveredPending();
     return {ok: true, pushed: true, committed};
   };
 

@@ -92,6 +92,26 @@
       "pending": 42,
       "deleted": 6,
       "broken": []
+    },
+    {
+      "at": "2026-12-10T02:46:14.855Z",
+      "pc": "DESKTOP-GPI3LM1",
+      "files": 6,
+      "saved": 0,
+      "updated": 18,
+      "pending": 42,
+      "deleted": 6,
+      "broken": []
+    },
+    {
+      "at": "2026-12-10T02:52:41.419Z",
+      "pc": "DESKTOP-GPI3LM1",
+      "files": 1,
+      "saved": 0,
+      "updated": 3,
+      "pending": 7,
+      "deleted": 1,
+      "broken": []
     }
   ]
 }

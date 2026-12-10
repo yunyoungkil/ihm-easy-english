@@ -1,0 +1,355 @@
+{
+  "videoId": "utdyernB__E",
+  "matchedKeyword": "",
+  "sourceTag": "조사탭-쇼츠-키워드",
+  "analysisModels": [
+    "gemini-4-hydrogen-high"
+  ],
+  "transcriptSource": "youtube",
+  "collectedVia": [
+    "인사이트 조사탭"
+  ],
+  "studioFoldsHint": 18,
+  "format": "쇼츠",
+  "title": "한글로 받아쓰기 못 하는 발음이 있을까?",
+  "channelId": "UCg5WHhIfBSbQob55tQb_rdA",
+  "channelTitle": "톡팁",
+  "publishedAt": "2026-06-04T08:29:16Z",
+  "durationSec": 47,
+  "stats": {
+    "viewCount": 2149634,
+    "likeCount": 20215,
+    "commentCount": 565
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-10T07:59:37.730Z",
+    "outlierRatio": 18,
+    "ratioDenominator": 12537,
+    "ratioPeerCount": 21,
+    "ratioStatus": "ok",
+    "ratioReason": null,
+    "ratioSource": "유튜브 스튜디오",
+    "computedRatio": 171.46
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 240,
+    "keptCount": 195,
+    "droppedByRule": {
+      "ownerOrLink": 0,
+      "praiseOrEmoji": 3,
+      "commercialInquiry": 0,
+      "techComplaint": 1,
+      "tooShort": 41
+    }
+  },
+  "quoteVerification": {
+    "total": 64,
+    "verified": 64,
+    "dropped": 0,
+    "passRate": 100
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "의문형 호기심 자극 및 언어적 통념 검증(도전) 훅",
+        "why": "‘한글은 어떤 소리든 적을 수 있다’는 대중적 인식에 ‘못 하는 발음이 있을까?’라고 반문하여 지적 호기심과 검증 심리를 자극하고, 47초 짧은 쇼츠 시청 및 댓글 토론을 유도한다.",
+        "quote": "한글로 받아쓰기 못 하는 발음이 있을까?"
+      },
+      "descriptionPattern": {
+        "structure": "시선 집중 이모지 헤더(오늘의 표현) → ✅ 불릿 기반 핵심 어휘·구문 2종(표현·뜻·영문 예문·한국어 해석) 복습 카드 → 원출처 표기 → 한·영 이중 언어 편집/번역 고지문 → 학습 키워드·채널명 해시태그",
+        "tags": [
+          "#영어공부",
+          "#영어쉐도잉",
+          "#영어듣기",
+          "#유용한영어표현",
+          "#interview",
+          "#톡팁영어"
+        ],
+        "quote": "🚨 오늘의 표현 ✅ fatigue: 피로 The fatigue hit me after lunch. 점심 먹고 나서 피로가 몰려왔어요."
+      },
+      "synergy": "제목이 한글 발음 받아쓰기라는 흥미 위주의 가벼운 질문으로 47초 쇼츠 클릭과 18배 성과의 유입 문턱을 낮추면, 설명란이 영상에 등장한 실용 영어 표현(fatigue, that's why)과 예문을 즉시 복습할 수 있는 텍스트 노트로 제공해 단순 흥미 시청자를 학습·저장 유저로 전환한다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "출신국 질문 직후 '발음하기 가장 어려운 영어 단어'라는 핵심 질문을 던져 초반 3초 안에 시청자의 호기심을 자극하는 훅",
+        "quote": "Where you from? >> Poland. >> What is the hardest English word for you to pronounce?"
+      },
+      "curiosityOpenClose": {
+        "what": "'30' 발음을 인터뷰어가 이름('the name?')으로 오해하며 궁금증이 열리고, 화자가 나이('the age.')로 정정하고 재발음하며 오해가 해소되는 구조",
+        "quote": "The 30. >> Say it one more time. >> 30. >> Oh, the name? >> No, the age. >> Oh, 30. >> Yeah, 30."
+      },
+      "causality": {
+        "what": "'jewelry'를 발음할 수 없다는 원인('I cannot say.') 때문에 인터뷰어 역시 대체어인 'jewels'만 사용하게 되었다는 결과('That's why')로 인과를 연결",
+        "quote": "Jew- jewelry jewelry. I cannot say. >> Me neither. That's why I always say jewels."
+      },
+      "openLoops": [
+        {
+          "what": "스페인 화자가 'fatigue'를 더듬거리며 뜻 설명을 덧붙여 정확한 단어가 무엇인지 긴장감을 유지하는 오픈 루프",
+          "quote": "Spain. I think fa- fa- fatigue fa- fatigue fatigue. Like when you are like so tired."
+        },
+        {
+          "what": "네덜란드 화자가 'architecture'를 여러 차례 더듬으며 발음 교정 전후 결과를 기다리게 만드는 오픈 루프",
+          "quote": "Netherlands. >> Ar- ar- architecture architecture architecture."
+        },
+        {
+          "what": "예상 밖의 기초 단어 'Chicken.'을 던져 인터뷰어의 반문을 부르며 의도를 궁금하게 만드는 오픈 루프",
+          "quote": "Poland. Chicken. >> What? >> Yeah, what? >> What is this?"
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "어려운 다음절 단어 흐름을 깨고 일상 기초 단어 'Chicken'과 'Chicken nuggets'가 등장해 코믹한 반전을 주는 전환",
+          "quote": "Poland. Chicken. >> What? >> Yeah, what? >> What is this? >> Chicken nuggets. >> Oh, chicken."
+        },
+        {
+          "what": "배경 음악 전환([music])과 함께 새로운 국가(폴란드) 화자로 빠르게 화면과 분위기를 바꾸는 변주",
+          "quote": "[music] >> Poland. Chicken."
+        },
+        {
+          "what": "단어 확인 직후 스페인어 동계어 'fatiga'를 꺼내며 어휘 간 발음 차이를 환기하는 변주",
+          "quote": "Oh, fatigue. >> Yeah, fatiga."
+        }
+      ],
+      "viewerActions": [
+        {
+          "what": "다시 한 번 발음해 달라고 요청해 시청자도 해당 발음을 함께 듣고 구분해 보게 만드는 참여 유도(명시적 구독·댓글 CTA는 없음)",
+          "quote": "Say it one more time."
+        },
+        {
+          "what": "무슨 단어인지 되물어 시청자가 실제 발음과 단어('Chicken nuggets')를 능동적으로 대조·확인하게 만드는 유도",
+          "quote": "What is this? >> Chicken nuggets."
+        }
+      ],
+      "evidenceOrAnalogy": {
+        "what": "발음에 막힌 'fatigue'의 뜻을 쉬운 표현('so tired')으로 풀어 설명하고, 스페인어 어휘('fatiga')를 근거로 제시해 발음 혼동의 맥락을 뒷받침함",
+        "quote": "Like when you are like so tired. >> When you're tired? [music] >> Yeah. >> Oh, fatigue. >> Yeah, fatiga."
+      },
+      "speechAndPacing": {
+        "what": "짧은 질의응답 컷 전환, 말 더듬기('Ar- ar-')와 단어 반복, 즉각적인 피드백('No, no. Architecture.'), 그리고 '[music]' 비트가 어우러진 빠르고 경쾌한 호흡",
+        "quote": "Ar- ar- architecture architecture architecture. >> No, no. Architecture. >> Ar- architecture architecture. [music]"
+      },
+      "endingPayoff": {
+        "what": "그리스 화자가 'jewelry' 발음을 포기하자 진행자가 '나도 못 해서 항상 jewels라고 말한다'며 유쾌한 공감과 실전 팁으로 회수하며 마무리",
+        "quote": "So, I'm from Greece. Jew- jewelry jewelry. I cannot say. >> Me neither. That's why I always say jewels."
+      }
+    },
+    "comments": {
+      "resonated": [
+        {
+          "point": "R과 L이 겹치는 단어(rural 등)를 원어민 발음대로 따라 하려 하면 어색하고 바보처럼 들린다는 자조적 공감",
+          "quote": "베댓에 rural이 어렵대서 파파고 발음 돌려봤는데 ㅅㅂ 원래 발음 따라해보려고 하면 어디 모자란 사람됨"
+        },
+        {
+          "point": "미국 장기 거주자도 미국식 'Literally' 발음을 포기하고 영국식 발음으로 우회한다는 현실 공감",
+          "quote": "솔직히 미국 8-9년 정도 살았는데 다른건 다 발음 익숙해져도 Literally는 아직도 미국식으로 발음 못하겠음 리뤄뤌뤼 시부럴거 걍 영국식으로 리퉈럴리 해버림"
+        },
+        {
+          "point": "한글로 모든 영어 발음을 받아쓸 수 있다는 통념에 대한 반박과 한계(R, th 부재) 공감",
+          "quote": "\"한글로 받아쓰기 못하는 발음이 있을까?\" R, th 등등 없는소리 천지인데 먼소리야"
+        },
+        {
+          "point": "한국 사회에서 영미권 영어에는 위축되고 비영미권·아시아권 영어에는 엄격하거나 무시하는 이중 잣대에 대한 공감",
+          "quote": "근데 영어를 못해도 보통 나라에서는 그러려니 하며 가볍게 넘어가는데 한국인들은 심지어 한국에서 외국인들이 영어하면 쩔쩔매고 어려워함.. 그러다 동남아 중국보면 대놓고 개무시함 ㅋㅋ"
+        },
+        {
+          "point": "외국어 발음의 난이도는 모국어 음운 체계의 차이일 뿐, 원어민에게도 타 언어 발음은 똑같이 어렵다는 공감",
+          "quote": "우리가 저게 왜 어렵지로 생각하는건 우리만의 표현이 있기 때문이지 네이티브로 발음한다 생각하면 우리도 어려운건 매한가지"
+        },
+        {
+          "point": "완벽한 원어민 발음보다 자신이 구사하기 편한 미국식·영국식 발음을 취사선택하는 실용적 태도에 대한 공감",
+          "quote": "rl발음 진짜 힘듦 girl world 걸얼,, 월얼드., 근데 영국식은 걍 걸 월드 이래서 좋음.. 어차피 외국살거 아니니깐 미국식 영국식 발음중에 내가 편한 발음으로 취사선택 중"
+        },
+        {
+          "point": "외국인 화자의 '쥬얼리' 발음에서 한국인과 똑같은 발음 습관을 발견하고 웃으며 공감",
+          "quote": "쥬얼리 듣고 순간 한국인인줄ㅋㅋㅋㅋㅋㅋㅋㅋ"
+        }
+      ],
+      "painPoints": [
+        {
+          "pain": "L과 R이 한 단어에 연속·교차 배치된 단어(regularly의 -larly 등)를 발음할 때 겪는 조음 난이도",
+          "quote": "나는 레귤럴리 regularly 이 발음 진짜 만번 연습함 ㅋㅋㅋ 뒤에 larly 가 l이랑 r이 같이 있는게 발음 진짜 어려운거같음"
+        },
+        {
+          "pain": "'World'처럼 정확한 R-L 연쇄 음가 구현이 유학 경험 없이는 불가능에 가깝게 느껴지는 막힘",
+          "quote": "'World' 정확하게 발음하기가 꽤 어려움 그냥 월드 아니냐? 할수 있는데 그건 잘못된 발음이고 'wor-old' 가 정확한 발음임 번역기도 그렇고 근데 처음 시도하면 월로드? 이렇게 되서 ㄹㅇ 어려움 아마 이건 유학경험 없으면 ㅈㄴ 어려울듯"
+        },
+        {
+          "pain": "유사한 철자·음운을 가진 최소 대립쌍(wood/would, word/world, want/won't, walk/woke, war/wore)을 구분해 발음하고 듣는 데 겪는 어려움",
+          "quote": "발음 자체가 어려운 것도 있는데 wood/would word/world want/won't walk/woke war/wore 이런 거 구분하는 게 힘듦...쓰고보니 다 w로 시작하네"
+        },
+        {
+          "pain": "빠르게 말할 때의 버벅임과 철자-발음 불일치(tomb/comb/bomb)로 인해 처음 보는 단어를 읽지 못해 당황하는 고통",
+          "quote": "어릴 때부터 미국 살아서 가능하지 않은 발음은 없는데 빠르게 말할때 겁나 버벅 거림 미친 개 부끄러움 ㅋㅋㅋㅋㅋ 그리고 어릴 때는 괜찮았는데 첨보는 어려운 단어 나올때마다 이걸 어케 발음 해야하는지 모르겠음 tomb/comb/bomb 마냥 스펠링은 비슷한데 발음이 아예 다를 수 있어서"
+        },
+        {
+          "pain": "어릴 때부터 영어를 접했어도 'squirrel' 같은 특정 R·모음 결합 단어에서 모국어 음운 한계로 발음이 무너짐",
+          "quote": "어릴때부터 영어 해서 다른건 다 오케인데 한국인 피는 어쩔수 없는지 발음 못하는 단어 하나 ‘squirrel’… 샤가랄 난 스쿠루럴 하고 다닌다"
+        },
+        {
+          "pain": "미국에 24년 거주해도 R음이 반복되는 단어('murderer')는 여전히 매끄럽게 발음하기 어려움",
+          "quote": "murderer 제일 어려움. 미국 24년 살았는데 아직도 잘 안됨 ㅋㅋㅋㅋㅋㅋ"
+        },
+        {
+          "pain": "'robot' 발음과 동형이의어(Polish/polish) 발음 구분 실패로 겪는 민망함",
+          "quote": "전 robot이 안됨 ㅋㅋㅋㅋ polish도 Polish(폴란드인) polish(네일 폴리시할때...) 발음이 다른데 거꾸로 발음해서 아들이 비웃음요 흑"
+        },
+        {
+          "pain": "F와 P 발음 구분이 안 되어 'passion(열정)'과 'fashion(옷)' 같은 기본 단어도 구별해 말하지 못함",
+          "quote": "나는 에프랑 피 발음 패션(열정)이랑 패션(옷) 이걸 아직도 발음 못함"
+        },
+        {
+          "pain": "한국식 외래어 표기('라떼')와 원어민 실제 발음('뤠잍') 사이의 괴리로 카페 알바 등 실전 상황에서 의사소통이 불통됨",
+          "quote": "카페 알바할 때 외국인 손님이 오셔서 주문하는데 '카페 뤠잍' 이라고 계속 말하시는데 내가 진짜 못 알아듣겠어서 메뉴판에 손으로 짚어 달라고 했는데 카페라떼였음..."
+        },
+        {
+          "pain": "미국식 영어에만 익숙해져 유럽·동남아·영국식 발음 등 다양한 비미국식 억양을 실제 대화에서 알아듣기 어려워 스트레스를 받음",
+          "quote": "근데 웃긴건 나가서 대화해 보면 우리가 계속 접한게 영어 발음으이라 미국식 영어가 가장 잘 들림, 유럽이나 동남아 가면 약간 스트레스가 있음. 영국 t 발음 있어서 편할거 같지만서도 더 어려움;;ㅠ"
+        },
+        {
+          "pain": "한글로 표기할 수 없는 영어 자음(L/R, F/P, B/V, G/J/Z 등)이 많아 한글 음차만으로는 원음을 구현하기 어려움",
+          "quote": "LR FP Y ii 등 한글로 표기 못하는 발음 엄청 많음 당장에 엘 알 이랑 비교하면 L은 그나마 한글과 비슷하지만 R은 완전 다름 B랑 V도 둘다 브가 아니라 완전 다르고 GJZ 이거 3개도 완전 다름 z는 사실 한글로 못쓰는거 같은데"
+        }
+      ],
+      "unanswered": [
+        {
+          "question": "왜 'thirty'가 '프레디'처럼 전혀 다른 소리로 변형되어 발음되는지 그 음운적 원리에 대한 의문",
+          "quote": "아니 써티를 어떻게 하면 프레디가 되냐?ㅋㅋㅋ 프레디 피자가게냐고ㅋㅋ"
+        },
+        {
+          "question": "'girl'처럼 실제로 학습자가 크게 어려워하는 기본 단어가 발음 난이도 콘텐츠에서 왜 잘 다뤄지지 않는지에 대한 의문",
+          "quote": "영어 발음 어려운 거 할 때마다 안 나와서 신기한 거 girl <- 이게 나만 개어려움?"
+        },
+        {
+          "question": "tomb/comb/bomb처럼 철자가 비슷한데 발음이 완전히 다른 낯선 단어를 만났을 때 어떻게 읽어야 하는지에 대한 미해결 고민",
+          "quote": "어릴 때부터 미국 살아서 가능하지 않은 발음은 없는데 빠르게 말할때 겁나 버벅 거림 미친 개 부끄러움 ㅋㅋㅋㅋㅋ 그리고 어릴 때는 괜찮았는데 첨보는 어려운 단어 나올때마다 이걸 어케 발음 해야하는지 모르겠음 tomb/comb/bomb 마냥 스펠링은 비슷한데 발음이 아예 다를 수 있어서"
+        },
+        {
+          "question": "출연자 외모 등 주변 요소에 시선이 쏠리면서 영상의 본래 핵심 내용이 무엇이었는지 되묻는 질문",
+          "quote": "폴란드 이쁘다! 근데 영상 내용이 뭐였지?"
+        },
+        {
+          "question": "한글로 표기·구현하지 못하는 발음이 많다는 지적 속에서 정작 한국인이 할 수 있는 발음 기준이 무엇인지에 대한 문제 제기",
+          "quote": "없는 거 개 많은 거 맞는데 본인들이 할 수 있는 걸 말하는 게 좋지 않을까"
+        },
+        {
+          "question": "한글로 받아쓰기 못하는 발음이 있는지에 대한 영상/댓글 화두를 둘러싼 의문과 반론",
+          "quote": "\"한글로 받아쓰기 못하는 발음이 있을까?\" R, th 등등 없는소리 천지인데 먼소리야"
+        }
+      ],
+      "rawVocabulary": [
+        {
+          "word": "어디 모자란 사람됨",
+          "quote": "베댓에 rural이 어렵대서 파파고 발음 돌려봤는데 ㅅㅂ 원래 발음 따라해보려고 하면 어디 모자란 사람됨"
+        },
+        {
+          "word": "리뤄뤌뤼 시부럴거 / 리퉈럴리",
+          "quote": "솔직히 미국 8-9년 정도 살았는데 다른건 다 발음 익숙해져도 Literally는 아직도 미국식으로 발음 못하겠음 리뤄뤌뤼 시부럴거 걍 영국식으로 리퉈럴리 해버림"
+        },
+        {
+          "word": "걸얼,, 월얼드.",
+          "quote": "rl발음 진짜 힘듦 girl world 걸얼,, 월얼드., 근데 영국식은 걍 걸 월드 이래서 좋음.. 어차피 외국살거 아니니깐 미국식 영국식 발음중에 내가 편한 발음으로 취사선택 중"
+        },
+        {
+          "word": "샤가랄 / 스쿠루럴",
+          "quote": "어릴때부터 영어 해서 다른건 다 오케인데 한국인 피는 어쩔수 없는지 발음 못하는 단어 하나 ‘squirrel’… 샤가랄 난 스쿠루럴 하고 다닌다"
+        },
+        {
+          "word": "리럴럴뤼 리러럴뤼 리터뤌리 리로럴리...",
+          "quote": "리럴럴뤼 리러럴뤼 리터뤌리 리로럴리..."
+        },
+        {
+          "word": "엨쿠스미! / 익스큐스미",
+          "quote": "lululemon, borough하고 가끔 아무생각없이 “Excuse me\"할때 한국어 발음이 흘러나와버림, 엨쿠스미! 처럼 4음절로 발음해야 하는데 ‘익스큐스미’ 처럼 5음절 발음으로 종종 새어버림..."
+        },
+        {
+          "word": "퐈티게",
+          "quote": "스페인어 Fatigue 퐈티게"
+        },
+        {
+          "word": "카페 뤠잍",
+          "quote": "카페 알바할 때 외국인 손님이 오셔서 주문하는데 '카페 뤠잍' 이라고 계속 말하시는데 내가 진짜 못 알아듣겠어서 메뉴판에 손으로 짚어 달라고 했는데 카페라떼였음..."
+        },
+        {
+          "word": "씨쑤시송 씨부렁씨부렁",
+          "quote": "그 불어 생각나네 씨쑤시송 씨부렁씨부렁 대던거 ㅋㅋ"
+        },
+        {
+          "word": "워 써티 프레디",
+          "quote": "워 써티 프레디는 충격이네 ㅎ"
+        },
+        {
+          "word": "몽글몽글한 느낌",
+          "quote": "은근히 god 발음어려움 우리는 갓 ㅅ으로 끝나는디 본토는 약간 ar 섞여서 몽글몽글한 느낌"
+        },
+        {
+          "word": "레퍼저리아이터",
+          "quote": "Refrigerator 레퍼저리아이터."
+        },
+        {
+          "word": "어러와?",
+          "quote": "캐나다 사람 만났는데 집이 어디냐고 물었더니, 어러와?😮 (오타와)"
+        },
+        {
+          "word": "갓백인",
+          "quote": "우리랑 똑같이 영어 원어민이 아닌데도 그냥 백인이라는거 하나로 영미권에서 적응도 금방하고.. 그냥 갓백인이다 진짜"
+        }
+      ],
+      "sceneToCommentLinks": [
+        {
+          "cause": "영상에서 슬라브계 화자가 'thirty'를 F 발음('Firty')으로 읽는 장면",
+          "reaction": "그리스 문자 θ를 f로 잘못 수용한 언어사적 배경을 덧붙여 설명함",
+          "quote": "슬라브 애들이 그리스어에서 문자를 배워갈 때 라틴문자의 th에 해당하는 θ를 f로 잘못 배움 그레서 Thirty를 피 Firty로 읽은 거"
+        },
+        {
+          "cause": "영상에서 'thirty' 발음이 '프레디'처럼 변형되어 들리는 대목",
+          "reaction": "어떻게 '써티'가 '프레디'가 되냐며 '프레디 피자가게'에 비유해 폭소함",
+          "quote": "아니 써티를 어떻게 하면 프레디가 되냐?ㅋㅋㅋ 프레디 피자가게냐고ㅋㅋ"
+        },
+        {
+          "cause": "영상 속 폴란드 출신 출연자의 영어 억양",
+          "reaction": "미드 <투 브로크 걸즈>의 소피 억양과 똑같다며 강한 친숙함과 공감을 표함",
+          "quote": "와 폴란드 사람 억양 진짜 투브로크걸즈 소피 억양이랑 똑같다"
+        },
+        {
+          "cause": "첫 번째 여성 출연자가 어려운 영어 발음을 어눌하게 시도하는 장면",
+          "reaction": "서툰 발음에서 어눌하고 백치미 있는 귀여움을 느낌",
+          "quote": "첫번째 여자 어흐 뭔가 어눌하고 백치미있게 귀여운게 어흐"
+        },
+        {
+          "cause": "두 번째 순서로 등장한 출연자(파티카)의 말투와 표정",
+          "reaction": "발음을 어려워하며 말하는 모습이 귀엽다고 호감을 보임",
+          "quote": "2번째 파티카 개귀엽네"
+        },
+        {
+          "cause": "영상 속 외국인이 'Jewelry'를 발음하는 장면",
+          "reaction": "한국식 발음('쥬얼리')과 똑같이 들려 순간 한국인인 줄 알았다며 폭소함",
+          "quote": "쥬얼리 듣고 순간 한국인인줄ㅋㅋㅋㅋㅋㅋㅋㅋ"
+        },
+        {
+          "cause": "영상에서 스페인어권 화자의 'Fatigue' 발음 예시",
+          "reaction": "특유의 발음을 한국어 음차('퐈티게')로 따라 적으며 유쾌하게 반응함",
+          "quote": "스페인어 Fatigue 퐈티게"
+        },
+        {
+          "cause": "영상 또는 설명에서 '한글로 받아쓰기 못하는 발음이 있을까?'라고 던진 화두",
+          "reaction": "R, th 등 한글에 없는 소리가 많다며 즉각 반박함",
+          "quote": "\"한글로 받아쓰기 못하는 발음이 있을까?\" R, th 등등 없는소리 천지인데 먼소리야"
+        },
+        {
+          "cause": "영상 자막에 외국어 발음을 한글로 표기해 보여준 연출",
+          "reaction": "콩글리시가 될 수 있음에도 청취와 이해가 직관적으로 잘 된다고 평가함",
+          "quote": "한글로 보면서 들으니 귀에 쏙쏙 들어오네. 물론 콩글리쉬 되겠지만."
+        },
+        {
+          "cause": "영상 속 외국인들이 특정 영어 단어를 발음하기 어려워하는 흐름",
+          "reaction": "한국인이라면 반대로 '아이스 아메리카노'가 난관이 될 것이라며 역지사지로 대입함",
+          "quote": "우리나라 사람들은 아이스 아메리카노겠네😅😅"
+        }
+      ]
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-10T07:59:37.730Z"
+}

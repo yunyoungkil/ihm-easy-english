@@ -939,6 +939,114 @@ export function renderPillar1Keywords(summary) {
   return out;
 }
 
+const effectiveHubRatio = (it) => {
+  if (!it?.ratio || it.ratio.ratioStatus === 'hold') return null;
+  const raw = it.ratio.computedRatio ?? it.ratio.outlierRatio;
+  const num = Number(raw);
+  return Number.isFinite(num) && num > 0 ? num : null;
+};
+
+const META_TRUNCATION_NOISE_RE = /제공된\s*자막|자막\s*원문이.*중단|최종\s*마무리는\s*담겨\s*있지|자막이\s*끊겨|중도\s*절단|확인할\s*수\s*없(?:음|습|다)|분석\s*불가/i;
+
+const cleanSnippet = (v, max = 64) => {
+  const s = String(v || '').replace(/\s+/g, ' ').trim();
+  if (!s || HUB_OFFTOPIC_NOISE_RE.test(s) || META_TRUNCATION_NOISE_RE.test(s)) return '';
+  return cut(s, max);
+};
+
+const pickUniqueSnippets = (items, extractFn, limit = 3, maxChars = 64) => {
+  const out = [];
+  const seen = new Set();
+  for (const it of items) {
+    if (out.length >= limit) break;
+    const rawList = extractFn(it);
+    const arr = Array.isArray(rawList) ? rawList : [rawList];
+    for (const raw of arr) {
+      if (out.length >= limit) break;
+      const text = cleanSnippet(raw, maxChars);
+      if (!text || seen.has(text)) continue;
+      seen.add(text);
+      out.push({text, ratio: effectiveHubRatio(it), title: cut(it?.title || it?.videoId || '', 24)});
+      break; // 한 영상에서 1개만 뽑아 다양성 확보
+    }
+  }
+  return out;
+};
+
+/**
+ * 경쟁 허브(154편)를 롱폼·쇼츠별로 나누어 고배수 상위군 vs 일반·중저배수(1~2배) 대조군의
+ * 4단계(발견 → 클릭 → 시청시간 → 적용 주의) 차이 원리를 압축 요약한다(2026-12-10).
+ * 고정 공식·단어 수 강제 금지, 단순 평균 금지.
+ */
+export function summarizePillar2FourStage(analyzedItems = []) {
+  const formats = ['롱폼', '쇼츠'];
+  const byFormat = {};
+  for (const fmt of formats) {
+    const pool = (analyzedItems || []).filter((it) => (it?.format || '') === fmt);
+    const valid = pool
+      .map((it) => ({it, r: effectiveHubRatio(it)}))
+      .filter((x) => x.r != null);
+    const high = valid.filter((x) => x.r >= 3).sort((a, b) => b.r - a.r).map((x) => x.it);
+    const highTierLabel = '3배↑';
+    const under1Count = valid.filter((x) => x.r < 1).length;
+    const baseline = valid
+      .filter((x) => x.r < 3)
+      .sort((a, b) => a.r - b.r)
+      .map((x) => x.it);
+
+    byFormat[fmt] = {
+      totalCount: pool.length,
+      validCount: valid.length,
+      highCount: high.length,
+      highTierLabel,
+      baselineCount: baseline.length,
+      under1Count,
+      discover: pickUniqueSnippets(
+        high,
+        (it) => [
+          ...(it.analysis?.comments?.painPoints || []).map((p) => p?.pain),
+          ...(it.analysis?.comments?.unanswered || []).map((q) => q?.question),
+        ],
+        3,
+        58,
+      ),
+      clickHigh: pickUniqueSnippets(high, (it) => it.analysis?.packaging?.titleHook?.pattern, 3, 58),
+      clickBaseline: pickUniqueSnippets(baseline, (it) => it.analysis?.packaging?.titleHook?.pattern, 2, 54),
+      watchTime: {
+        openingHooks: pickUniqueSnippets(high, (it) => it.analysis?.narration?.first3sHook?.what, 3, 62),
+        baselineHooks: pickUniqueSnippets(baseline, (it) => it.analysis?.narration?.first3sHook?.what, 2, 54),
+        curiosityAndLoops: pickUniqueSnippets(
+          high,
+          (it) => [
+            it.analysis?.narration?.curiosityOpenClose?.what,
+            ...(it.analysis?.narration?.openLoops || []).map((l) => l?.what),
+          ],
+          2,
+          64,
+        ),
+        sectionTransitions: pickUniqueSnippets(
+          high,
+          (it) => (it.analysis?.narration?.patternBreaks || []).map((b) => b?.what),
+          2,
+          64,
+        ),
+        baselineTransitions: pickUniqueSnippets(
+          baseline,
+          (it) => [
+            ...(it.analysis?.narration?.patternBreaks || []).map((b) => b?.what),
+            it.analysis?.narration?.curiosityOpenClose?.what,
+          ],
+          2,
+          54,
+        ),
+        endingPayoffs: pickUniqueSnippets(high, (it) => it.analysis?.narration?.endingPayoff?.what, 2, 60),
+        baselinePayoffs: pickUniqueSnippets(baseline, (it) => it.analysis?.narration?.endingPayoff?.what, 1, 54),
+      },
+    };
+  }
+  return byFormat;
+}
+
 /** 기둥 2(경쟁 허브 v2 data/youtube/competitor-hub-v2/) 요약 + 7영역 알짜 추출. */
 export function summarizePillar2Hub(ledger, items = [], limit = 8) {
   const entries = ledger?.entries && typeof ledger.entries === 'object' ? ledger.entries : {};
@@ -1027,18 +1135,67 @@ export function summarizePillar2Hub(ledger, items = [], limit = 8) {
     low: analyzedItems.filter((it) => it?.ratio?.outlierRatio != null && Number(it.ratio.outlierRatio) < 3).sort((a, b) => Number(a.ratio.outlierRatio) - Number(b.ratio.outlierRatio)).slice(0, 3).map(toContrastItem),
   };
 
+  const fourStage = summarizePillar2FourStage(analyzedItems);
+
   return {
     updatedAt: ledger?.updatedAt || null,
     analyzedCount: analyzedIds.length,
     excludedCount,
     topItems: sorted,
     ratioContrast,
+    fourStage,
     hashtags,
     painAndQuestions,
     rebuttalsAndExceptions,
     rawVocabulary,
     narrationGems,
   };
+}
+
+export function renderPillar2FourStage(fourStage) {
+  if (!fourStage || typeof fourStage !== 'object') return [];
+  const out = [
+    '### 4단계 원리 대조 (발견 → 클릭 → 시청시간 · 롱폼/쇼츠 분리 · 복사 금지)',
+    '',
+    '고정 공식·단어 수 강제 금지. 고배수 상위군과 일반·중저배수(1~2배) 대조군의 차이 원리만 꺼내 우리 소재로 변형한다.',
+    '',
+  ];
+  let rendered = 0;
+  for (const fmt of ['롱폼', '쇼츠']) {
+    const f = fourStage[fmt];
+    if (!f || !f.validCount) continue;
+    rendered += 1;
+    const baseNote = f.baselineCount
+      ? `일반·중저배수 대조 ${f.baselineCount}편${f.under1Count === 0 ? ' (1배 미만 0편)' : ` (1배 미만 ${f.under1Count}편)`}`
+      : '일반·저배수 대조군 없음';
+    out.push(`**${fmt} (유효 ${f.validCount}편 · 고배수 ${f.highTierLabel} ${f.highCount}편 vs ${baseNote})**`);
+    if (f.discover?.length) {
+      out.push(`- 1단계 발견(반응 고민): ${f.discover.map((d) => d.text).join(' / ')}`);
+    }
+    if (f.clickHigh?.length) {
+      const basePart = f.clickBaseline?.length ? ` | 대조(1~2배): ${f.clickBaseline.map((b) => b.text).join(' / ')}` : '';
+      out.push(`- 2단계 클릭(제목 약속): ${f.clickHigh.map((h) => `${h.text}(${h.ratio}배)`).join(' / ')}${basePart}`);
+    }
+    const wt = f.watchTime || {};
+    if (wt.openingHooks?.length) {
+      const baseHookPart = wt.baselineHooks?.length ? ` | 대조(1~2배): ${wt.baselineHooks.map((b) => b.text).join(' / ')}` : '';
+      out.push(`- 3단계 시청시간·초반 훅: ${wt.openingHooks.map((h) => h.text).join(' / ')}${baseHookPart}`);
+    }
+    const midParts = [
+      ...(wt.curiosityAndLoops || []).map((x) => `[루프] ${x.text}`),
+      ...(wt.sectionTransitions || []).map((x) => `[전환] ${x.text}`),
+    ];
+    if (midParts.length) {
+      const baseMidPart = wt.baselineTransitions?.length ? ` | 대조(1~2배): ${wt.baselineTransitions.map((b) => b.text).join(' / ')}` : '';
+      out.push(`- 3단계 시청시간·전개/전환: ${midParts.slice(0, 3).join(' / ')}${baseMidPart}`);
+    }
+    if (wt.endingPayoffs?.length) {
+      const baseEndPart = wt.baselinePayoffs?.length ? ` | 대조(1~2배): ${wt.baselinePayoffs.map((b) => b.text).join(' / ')}` : '';
+      out.push(`- 3단계 시청시간·결말 회수: ${wt.endingPayoffs.map((x) => x.text).join(' / ')}${baseEndPart}`);
+    }
+    out.push('');
+  }
+  return rendered ? out : [];
 }
 
 export function renderPillar2Hub(summary) {
@@ -1087,6 +1244,7 @@ export function renderPillar2Hub(summary) {
   if (summary.hashtags?.length || summary.painAndQuestions?.length || summary.rebuttalsAndExceptions?.length || summary.rawVocabulary?.length || summary.narrationGems?.length) {
     out.push('');
   }
+  out.push(...renderPillar2FourStage(summary.fourStage));
   return out;
 }
 
@@ -1381,6 +1539,71 @@ export function renderCreatorStudy(summary, fixPairs = []) {
   return out;
 }
 
+/**
+ * 썸네일·제목 사례집(38건)을 형식별(롱폼/쇼츠) 핵심 원리·같은 채널 대조군으로 압축해
+ * 슬림 기획 출발 문서 본문에 바로 연결한다(2026-12-10 · 문구 규칙 동결 준수, 데이터 연결만).
+ */
+export function summarizePackagingCasesSlim(lib = {cases: []}, sheets = [], {perFormat = 3} = {}) {
+  const active = (lib?.cases || []).filter((c) => c && c.status === 'active');
+  if (!active.length) return null;
+  const recentIds = recentlyUsedCaseIds(sheets, 3);
+  const rank = (a, b) => {
+    const ua = (!(a.usedIn?.length > 0) && !recentIds.has(a.id)) ? 0 : 1;
+    const ub = (!(b.usedIn?.length > 0) && !recentIds.has(b.id)) ? 0 : 1;
+    if (ua !== ub) return ua - ub;
+    const ca = a.contrast ? 0 : 1;
+    const cb = b.contrast ? 0 : 1;
+    if (ca !== cb) return ca - cb;
+    return (Number(b.numbers?.xMedian) || 0) - (Number(a.numbers?.xMedian) || 0);
+  };
+  const pickByFmt = (isShorts) => active
+    .filter((c) => (c.format === 'SHORTS') === isShorts)
+    .sort(rank)
+    .slice(0, perFormat)
+    .map((c) => ({
+      id: c.id,
+      format: isShorts ? '쇼츠' : '롱폼',
+      genre: String(c.genre || '기타').trim(),
+      xMedian: c.numbers?.xMedian != null ? Number(c.numbers.xMedian) : null,
+      unused: !(c.usedIn?.length > 0) && !recentIds.has(c.id),
+      hasContrast: Boolean(c.contrast),
+      synergy: String(c.analysis?.synergy || c.transfer || c.title || '').replace(/\s+/g, ' ').trim(),
+      contrastNote: String(c.creditWhy || c.contrast?.why || '').replace(/\s+/g, ' ').trim(),
+    }));
+  const longform = pickByFmt(false);
+  const shorts = pickByFmt(true);
+  return {
+    total: active.length,
+    longformCount: active.filter((c) => c.format !== 'SHORTS').length,
+    shortsCount: active.filter((c) => c.format === 'SHORTS').length,
+    withContrastCount: active.filter((c) => Boolean(c.contrast)).length,
+    unusedCount: active.filter((c) => !(c.usedIn?.length > 0) && !recentIds.has(c.id)).length,
+    longform,
+    shorts,
+  };
+}
+
+export function renderPackagingCasesSlim(summary) {
+  if (!summary || !summary.total) return [];
+  const out = [
+    '### 2단계 클릭 보강 · 이웃 썸네일 사례집 핵심 대조 (형식별 상위 3건)',
+    '',
+    `활성 **${summary.total}건**(롱폼 ${summary.longformCount} · 쇼츠 ${summary.shortsCount} · 같은 채널 대조군 ${summary.withContrastCount}건 · 미사용 ${summary.unusedCount}건). 겉모양 복사 금지 — 시각 대비·제목/썸네일 역할 분담 원리만 변형 적용(\`npm run packaging-cases -- --show <id>\`).`,
+    '',
+  ];
+  for (const [label, list] of [['롱폼', summary.longform || []], ['쇼츠', summary.shorts || []]]) {
+    if (!list.length) continue;
+    for (const c of list) {
+      const mult = c.xMedian != null ? ` · ${Number(c.xMedian.toFixed(1))}배` : '';
+      const tag = c.unused ? '미사용' : '기사용';
+      const contrastPart = c.contrastNote ? ` / 대조: ${cut(c.contrastNote, 58)}` : '';
+      out.push(`- [${label} · ${c.genre}${mult} · ${tag}] \`case:${c.id}\` — ${cut(c.synergy, 72)}${contrastPart}`);
+    }
+  }
+  out.push('');
+  return out;
+}
+
 /** 20절: 썸네일·제목 사례집 현황 요약(미사용 우선, 최근 시트 사용 이력 투명 표시). */
 export function summarizePackagingCases(lib = {cases: []}, sheets = []) {
   const active = (lib?.cases || []).filter((c) => c && c.status === 'active');
@@ -1627,6 +1850,7 @@ export function buildFromProject(projectDir, now = new Date()) {
     creatorStudy: summarizeCreatorStudy(join(dataDir, 'creator-study')),
     narrationFixPairs: fixPairs.slice(-8).reverse(),
     packagingCases: summarizePackagingCases(casesLib, loadedSheets),
+    packagingCasesSlim: summarizePackagingCasesSlim(casesLib, loadedSheets),
     recentTopics: summarizeRecentTopics({historyEntries, catalogVideos: videos, sheets: loadedSheets, videoIdToSlug}),
     episodeLedger: readJson(join(dataDir, 'episode-ledger.json'), null),
     designDrawer: loadDrawer(projectDir),
@@ -1691,12 +1915,13 @@ export function renderSlimNextEpisodeInput(input) {
   if (!koreanTrendsNeedRefresh(input.koreanTrends)) out.push(...renderKoreanTrends(input.koreanTrends, input.trendComparison));
   out.push(...renderPillar1Keywords(input.pillar1Keywords));
   out.push(...renderPillar2Hub(input.pillar2Hub));
+  out.push(...renderPackagingCasesSlim(input.packagingCasesSlim));
   out.push(...renderRecentTopics(recentTopics));
   out.push(...renderPitchLog(input.pitchLog));
   out.push(...renderCreatorStudy(input.creatorStudy, input.narrationFixPairs));
   out.push(...renderDesignDrawerSection(input.designDrawer, input.episodeLedger, {sheets: input.sheets}));
   out.push('## 5. 읽기 전용 참고 보관함 안내', '');
-  out.push('- 새 경쟁 허브(`data/youtube/competitor-hub-v2/`), 검증된 시청자 고민(`audience-needs.json`), 이웃 썸네일 사례집 활성 30건 상한(`npm run packaging-cases`), 14일 유효 트렌드 양념(`npm run korean-trends`)은 필요할 때만 대시보드나 명령으로 꺼내 봅니다.');
+  out.push('- 새 경쟁 허브(`data/youtube/competitor-hub-v2/`), 검증된 시청자 고민(`audience-needs.json`), 이웃 썸네일 사례집 전체 원본·그림(`npm run packaging-cases`), 14일 유효 트렌드 양념(`npm run korean-trends`)은 필요할 때만 대시보드나 명령으로 꺼내 봅니다.');
   return `${out.join('\n').replace(/\n{3,}/g, '\n\n').trim()}\n`;
 }
 

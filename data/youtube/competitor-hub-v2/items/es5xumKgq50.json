@@ -342,12 +342,12 @@
       "sourceTag": "조사탭-쇼츠-최근"
     },
     "latest": {
-      "date": "2026-12-09",
-      "views": 840000,
-      "viewsText": "84만회",
+      "date": "2026-12-10",
+      "views": 860000,
+      "viewsText": "86만회",
       "multiplier": 100,
       "capped": true,
-      "sourceTag": "조사탭-쇼츠-실적우수"
+      "sourceTag": "조사탭-쇼츠-최근"
     }
   }
 }

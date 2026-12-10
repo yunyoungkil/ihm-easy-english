@@ -384,6 +384,7 @@ async function run() {
     saveWorkMemos(projectDir, res.store);
 
     let discUpdated = [];
+    let discChanged = false;
     try {
       let discs = loadDiscussions(projectDir);
       if (discs.length) {
@@ -403,16 +404,26 @@ async function run() {
             changedAny = true;
           }
         }
-        if (changedAny) saveDiscussions(projectDir, discs);
+        if (changedAny) {
+          saveDiscussions(projectDir, discs);
+          discChanged = true;
+        }
       }
     } catch { /* 논의 연동 실패가 메모 마감을 막지 않는다 */ }
 
     let pushResult = null;
     try {
       const {pushOwnerWrites} = await import('./owner-write-push.mjs');
+      const entry = discChanged
+        ? {
+            kind: '테스트 자동 마감',
+            file: 'knowledge/work-memos.json',
+            files: ['knowledge/work-memos.json', 'knowledge/workflow-map/discussions.json'],
+          }
+        : {kind: '테스트 자동 마감', file: 'knowledge/work-memos.json'};
       pushResult = await pushOwnerWrites({
         projectDir,
-        entry: {kind: '테스트 자동 마감', file: 'knowledge/work-memos.json'},
+        entry,
         now: nowClose,
       });
     } catch (err) {

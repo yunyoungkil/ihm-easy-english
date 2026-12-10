@@ -10,6 +10,7 @@ import {
   findHardcodedMetrics, findClaimWords, findClaimWordsForFile, checkCommitMessage, addedLinesByFile, parseTestCounts,
   isMetricName, isCheckedCodeFile, isRecordFile, touchesGovernance, preCommitPlan, stagedChanges,
   findMissingDiscussionPlans, findMissingDiscussionComments,
+  resolveCommittedContent, findMissingStagedImports, findUnstagedCodeDirty, collectLocalImportTargets,
 } from '../commit-guard.mjs';
 
 test('실제로 들어왔던 지어낸 성과 숫자를 잡는다', () => {
@@ -214,4 +215,81 @@ test('findMissingDiscussionComments: 새로 올리는 큰 구조 논의에 초�
   assert.deepEqual(findMissingDiscussionComments([base], [{id: '2026-12-08-plan-sample'}]), []);
   assert.deepEqual(findMissingDiscussionComments([{...base, source: 'chat'}], []), []);
   assert.deepEqual(findMissingDiscussionComments([{...base, date: '2026-12-07'}], []), []);
+});
+
+test('커밋 구멍 차단(올릴 파일 기준 논의 검사 · 짝 파일 누락 · 미커밋 코드 잔존)', () => {
+  // 1) resolveCommittedContent: staged 우선 → 삭제 시 빈 문자열 → 미변경 시 HEAD만 읽는다(작업 폴더 미커밋 무시)
+  const readStaged = (k) => ({'scripts/a.mjs': 'staged-a'}[k] || '');
+  const readHead = (k) => ({'scripts/a.mjs': 'head-a', 'scripts/b.mjs': 'head-b', 'scripts/del.mjs': 'head-del'}[k] || '');
+  assert.equal(resolveCommittedContent('scripts/a.mjs', {stagedSet: new Set(['scripts/a.mjs']), readStaged, readHead}), 'staged-a');
+  assert.equal(resolveCommittedContent('scripts/b.mjs', {stagedSet: new Set(['scripts/a.mjs']), readStaged, readHead}), 'head-b');
+  assert.equal(resolveCommittedContent('scripts/del.mjs', {deletedSet: new Set(['scripts/del.mjs']), readStaged, readHead}), '');
+
+  // 2) findMissingStagedImports: 서버 파일만 올리고 짝 파일 새 함수를 빼먹으면 즉시 차단
+  const files = {
+    'scripts/youtube-analytics-server.mjs': [
+      "import { existingFn, missingFn as renamedMissing } from './design-drawer.mjs';",
+      "import { fromStar } from './barrel.mjs';",
+      "import { nope } from './missing-file.mjs';",
+    ].join('\n'),
+    'scripts/design-drawer.mjs': 'export function existingFn() {}\n',
+    'scripts/barrel.mjs': "export * from './sub.mjs';\n",
+    'scripts/sub.mjs': 'export const fromStar = 1;\n',
+  };
+  const readCommitted = (k) => files[k] || '';
+  const importProblems = findMissingStagedImports({
+    stagedCodeFiles: ['scripts/youtube-analytics-server.mjs'],
+    readCommitted,
+  });
+  assert.equal(importProblems.length, 2);
+  assert.ok(importProblems.some((p) => p.includes('[짝 파일 함수 누락]') && p.includes('"missingFn"')));
+  assert.ok(importProblems.some((p) => p.includes('[짝 파일 누락]') && p.includes('scripts/missing-file.mjs')));
+
+  // 짝 파일에 함수가 있고 없는 파일 import를 제거하면 통과
+  files['scripts/youtube-analytics-server.mjs'] = [
+    "import { existingFn, missingFn as renamedMissing } from './design-drawer.mjs';",
+    "import { fromStar } from './barrel.mjs';",
+  ].join('\n');
+  files['scripts/design-drawer.mjs'] = 'export function existingFn() {}\nexport async function missingFn() {}\n';
+  assert.deepEqual(findMissingStagedImports({stagedCodeFiles: ['scripts/youtube-analytics-server.mjs'], readCommitted}), []);
+
+  // 3) findUnstagedCodeDirty: 코드 커밋 시 짝 파일·기타 코드 미커밋 잔존 차단, 문서만 커밋 시 통과
+  const imported = collectLocalImportTargets(['scripts/youtube-analytics-server.mjs'], readCommitted);
+  assert.equal(imported.has('scripts/design-drawer.mjs'), true);
+  const dirtyProblems = findUnstagedCodeDirty({
+    stagedFiles: ['scripts/youtube-analytics-server.mjs'],
+    unstagedFiles: ['scripts/design-drawer.mjs', 'scripts/other.mjs', 'knowledge/now.md'],
+    importedLocalFiles: imported,
+  });
+  assert.equal(dirtyProblems.length, 2);
+  assert.match(dirtyProblems[0], /\[짝 파일 미커밋\].*scripts\/design-drawer\.mjs/);
+  assert.match(dirtyProblems[1], /\[미커밋 코드 잔존\].*scripts\/other\.mjs/);
+  assert.deepEqual(findUnstagedCodeDirty({
+    stagedFiles: ['knowledge/now.md'],
+    unstagedFiles: ['scripts/design-drawer.mjs'],
+    importedLocalFiles: imported,
+  }), []);
+
+  // 4) 역방향 짝 파일 깨짐 차단: 짝 파일에서 export를 지우거나 파일 자체를 삭제하고 기존 호출 파일을 안 고치면 차단
+  const revFiles = {
+    'scripts/caller.mjs': "import { keepFn, removedFn } from './helper.mjs';\n",
+    'scripts/helper.mjs': 'export function keepFn() {}\n',
+  };
+  const revProblems = findMissingStagedImports({
+    stagedCodeFiles: ['scripts/helper.mjs'],
+    changedCodeTargets: ['scripts/helper.mjs'],
+    allCodeFiles: ['scripts/caller.mjs', 'scripts/helper.mjs'],
+    readCommitted: (k) => revFiles[k] || '',
+  });
+  assert.equal(revProblems.length, 1);
+  assert.match(revProblems[0], /\[역방향 짝 파일 깨짐\].*scripts\/caller\.mjs.*"removedFn"/);
+
+  const delProblems = findMissingStagedImports({
+    stagedCodeFiles: [],
+    changedCodeTargets: ['scripts/helper.mjs'],
+    allCodeFiles: ['scripts/caller.mjs'],
+    readCommitted: (k) => (k === 'scripts/caller.mjs' ? revFiles[k] : ''),
+  });
+  assert.equal(delProblems.length, 1);
+  assert.match(delProblems[0], /\[역방향 짝 파일 깨짐\].*삭제/);
 });

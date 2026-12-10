@@ -2,62 +2,72 @@
   "version": 1,
   "items": [
     {
-      "videoId": "eJR661M6bIA",
-      "multiplier": 36,
+      "videoId": "1EHtfPmP9qo",
+      "multiplier": 2,
       "capped": false,
-      "sourceTag": "조사탭-쇼츠-실적우수",
+      "sourceTag": "조사탭-쇼츠-최근",
       "query": "",
-      "addedAt": "2026-12-09T03:03:52.082Z",
-      "attempts": 1,
-      "lastReason": "자막 받기 막힘(유튜브가 이 PC 요청을 잠시 막음, 나중에 다시 시도)"
-    },
-    {
-      "videoId": "HupkWAQbLSU",
-      "multiplier": 35,
-      "capped": false,
-      "sourceTag": "조사탭-쇼츠-키워드",
-      "query": "영어 발음",
-      "addedAt": "2026-12-09T03:03:52.093Z",
+      "addedAt": "2026-12-10T02:46:14.774Z",
       "attempts": 0,
       "lastReason": ""
     },
     {
-      "videoId": "wxY9QSvbmB4",
-      "multiplier": 30,
+      "videoId": "bEQMAaLOsOA",
+      "multiplier": 2,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-최근",
+      "query": "",
+      "addedAt": "2026-12-10T02:46:14.774Z",
+      "attempts": 0,
+      "lastReason": ""
+    },
+    {
+      "videoId": "k7ZeeVv9r50",
+      "multiplier": 15,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-실적우수",
+      "query": "",
+      "addedAt": "2026-12-10T02:52:41.337Z",
+      "attempts": 0,
+      "lastReason": ""
+    },
+    {
+      "videoId": "8DInj0079TY",
+      "multiplier": 2,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-최근",
+      "query": "",
+      "addedAt": "2026-12-10T02:46:14.782Z",
+      "attempts": 0,
+      "lastReason": ""
+    },
+    {
+      "videoId": "w68lWt1UI78",
+      "multiplier": 14,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-키워드",
+      "query": "영어 발음",
+      "addedAt": "2026-12-10T02:46:14.811Z",
+      "attempts": 0,
+      "lastReason": ""
+    },
+    {
+      "videoId": "ZHdox2dotng",
+      "multiplier": 14,
       "capped": false,
       "sourceTag": "조사탭-롱폼-키워드",
       "query": "영어 발음",
-      "addedAt": "2026-12-09T03:03:52.102Z",
+      "addedAt": "2026-12-10T02:46:14.816Z",
       "attempts": 0,
       "lastReason": ""
     },
     {
-      "videoId": "V58h5NoJg3Q",
-      "multiplier": 26,
+      "videoId": "KxMBSzKrREs",
+      "multiplier": 2,
       "capped": false,
-      "sourceTag": "조사탭-쇼츠-키워드",
-      "query": "영어 발음",
-      "addedAt": "2026-12-09T03:03:52.093Z",
-      "attempts": 0,
-      "lastReason": ""
-    },
-    {
-      "videoId": "cBZ3ca2OGCY",
-      "multiplier": 19,
-      "capped": false,
-      "sourceTag": "조사탭-쇼츠-실적우수",
+      "sourceTag": "조사탭-쇼츠-최근",
       "query": "",
-      "addedAt": "2026-12-09T03:03:52.082Z",
-      "attempts": 0,
-      "lastReason": ""
-    },
-    {
-      "videoId": "utdyernB__E",
-      "multiplier": 18,
-      "capped": false,
-      "sourceTag": "조사탭-쇼츠-키워드",
-      "query": "영어 발음",
-      "addedAt": "2026-12-09T03:03:52.093Z",
+      "addedAt": "2026-12-10T02:46:14.782Z",
       "attempts": 0,
       "lastReason": ""
     }

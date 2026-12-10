@@ -1,0 +1,138 @@
+{
+  "videoId": "cBZ3ca2OGCY",
+  "matchedKeyword": "",
+  "sourceTag": "조사탭-쇼츠-실적우수",
+  "analysisModels": [
+    "gemini-4-hydrogen-high"
+  ],
+  "transcriptSource": "youtube",
+  "collectedVia": [
+    "인사이트 조사탭"
+  ],
+  "studioFoldsHint": 19,
+  "format": "쇼츠",
+  "title": "영어 단어 하나에 고장 나버린 남자",
+  "channelId": "UCAaHCkBjaLJ6NV7msCtzvHA",
+  "channelTitle": "이건보슈",
+  "publishedAt": "2026-09-23T03:00:28Z",
+  "durationSec": 12,
+  "stats": {
+    "viewCount": 33903,
+    "likeCount": 269,
+    "commentCount": 15
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-10T06:58:22.887Z",
+    "outlierRatio": 19,
+    "ratioDenominator": 5148,
+    "ratioPeerCount": 21,
+    "ratioStatus": "ok",
+    "ratioReason": null,
+    "ratioSource": "유튜브 스튜디오",
+    "computedRatio": 6.59
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 5,
+    "keptCount": 1,
+    "droppedByRule": {
+      "ownerOrLink": 0,
+      "praiseOrEmoji": 0,
+      "commercialInquiry": 0,
+      "techComplaint": 0,
+      "tooShort": 4
+    }
+  },
+  "quoteVerification": {
+    "total": 13,
+    "verified": 13,
+    "dropped": 0,
+    "passRate": 100
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "사소한 원인('단어 하나')과 극단적 결과('고장 나버린')의 대비 + 정보 공백(Information Gap)",
+        "why": "쉬울 것 같은 '영어 단어 하나' 때문에 사람이 '고장 난다'는 과장된 표현이 인지적 부조화와 웃음 기대감을 유발하며, 구체적인 단어를 숨긴 채 결과만 제시해 '무슨 단어길래?'라는 호기심과 12초 쇼츠에 대한 낮은 시청 진입장벽을 동시에 자극합니다.",
+        "quote": "영어 단어 하나에 고장 나버린 남자"
+      },
+      "descriptionPattern": {
+        "structure": "1문장 전제·반전 요약(익숙한 기준 'YES' 제시 → 단순 변형 '앞에 E 하나 추가' → 실패 결과 제시) + 줄바꿈 + 7개 복합 해시태그(유머 3종·포맷 1종·영어학습 2종·상황 1종)",
+        "tags": [
+          "#해외유머",
+          "#일상유머",
+          "#웃긴영상",
+          "#쇼츠",
+          "#영어",
+          "#단어퀴즈",
+          "#커플장난"
+        ],
+        "quote": "YES는 쉽게 읽던 남자가 앞에 E 하나를 붙이자 단어를 읽지 못합니다."
+      },
+      "synergy": "제목이 구체적 단어를 감춘 채 '고장 나버린 남자'라는 감정적·행동적 결과로 시선을 끌고, 설명란은 'YES 앞에 E 하나'라는 퀴즈 조건과 '#단어퀴즈·#커플장난' 맥락을 보태 시청자가 직접 발음을 추리하며 12초 영상을 끝까지 또는 반복 시청하게 만듭니다. 정답과 반응의 해소를 본편에 남겨두어 제목의 호기심이 설명란에서 참여형 퀴즈 동기로 전환되는 시너지를 냅니다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "쉬운 철자 퀴즈('y e s')를 던지고 바로 답을 확인하며 시청자의 주의를 끄는 초반 훅",
+        "quote": "What does y e s spell? Yes."
+      },
+      "curiosityOpenClose": {
+        "what": "앞선 'y e s' 앞에 'e' 하나만 붙인 'e y e s'를 물어 호기심을 열고, 상대가 'Yes'라고 오답을 말하는 반전으로 웃음을 유발함",
+        "quote": "What does e y e s spell? >> Yes."
+      },
+      "causality": {
+        "what": "'y e s'를 'Yes'로 발음하게 만든 직후 'e y e s'를 연달아 물어 같은 'Yes' 오답과 웃음이 터져 나오는 언어 착시 인과 구조",
+        "quote": "What does y e s spell? Yes. What does e y e s spell? >> Yes. >> [laughter]"
+      },
+      "openLoops": [
+        {
+          "what": "정답이 'eyes'임을 직접 설명하지 않고, 왜 계속 'Yes'라고 답하는지 의문을 남긴 채 끝나는 미해결 루프",
+          "quote": "What does e y e s spell? >> Yes. What is happening?"
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "첫 오답 직후 터져 나오는 웃음으로 분위기를 깨고, 동일한 질문을 다시 던져 상황을 한 번 더 비트는 리듬 전환",
+          "quote": ">> [laughter] >> What does e y e s spell?"
+        }
+      ],
+      "viewerActions": [
+        {
+          "what": "시청자가 속으로 철자를 따라 읽으며 퀴즈에 참여하게 만드는 질문형 발화",
+          "quote": "What does y e s spell?"
+        },
+        {
+          "what": "상대의 반복된 오답에 의문을 던지며 시청자의 반응과 해석을 유도하는 끝맺음 질문",
+          "quote": "What is happening?"
+        }
+      ],
+      "evidenceOrAnalogy": {
+        "what": "문법이나 발음 규칙 설명 대신 'y e s'와 'e y e s'의 대조 질문과 실제 오답 반응 자체를 영어 철자·발음 혼동의 실증 사례로 제시",
+        "quote": "What does y e s spell? Yes. What does e y e s spell? >> Yes."
+      },
+      "speechAndPacing": {
+        "what": "짧은 의문문과 단답('Yes.')이 화자 전환과 웃음을 사이에 두고 군더더기 없이 빠르게 오가는 대화형 템포",
+        "quote": "What does e y e s spell? >> Yes. >> [laughter] >> What does e y e s spell? >> Yes."
+      },
+      "endingPayoff": {
+        "what": "재차 시도에서도 똑같이 'Yes'라는 답이 나오자 화자가 황당함을 드러내는 리액션으로 코믹하게 회수하며 마무리",
+        "quote": ">> What does e y e s spell? >> Yes. What is happening?"
+      }
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": [
+        {
+          "word": "센스가 좋다",
+          "quote": "아니면 센스가 좋은걸지도 모름"
+        }
+      ],
+      "sceneToCommentLinks": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-10T06:58:22.887Z"
+}

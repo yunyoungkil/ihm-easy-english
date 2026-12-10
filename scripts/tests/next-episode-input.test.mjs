@@ -540,3 +540,114 @@ test('renderDesignDrawerSection: 디자인 재료 서랍 항목과 7일 시청 �
   assert.match(mdWithRecent, /dd-20261207-2/);
   assert.match(mdWithRecent, /직전 3편 중복 제외됨: dd-20261207-1/);
 });
+
+test('경쟁 154편 4단계 원리 요약 및 썸네일 사례집 슬림 본문 연결(2026-12-10-plan-core-viewer-3pillar-data-loop)', async () => {
+  const {
+    summarizePillar2FourStage,
+    renderPillar2FourStage,
+    summarizePackagingCasesSlim,
+    renderPackagingCasesSlim,
+    summarizePillar2Hub,
+    renderSlimNextEpisodeInput,
+  } = await import('../next-episode-input.mjs');
+
+  // 빈 입력 방어: 임의 대체 숫자 없이 빈 배열 반환
+  assert.deepEqual(renderPillar2FourStage(summarizePillar2FourStage([])), []);
+  assert.equal(summarizePackagingCasesSlim({cases: []}, []), null);
+  assert.deepEqual(renderPackagingCasesSlim(null), []);
+
+  const items = [
+    {
+      videoId: 'lf-high-1',
+      format: '롱폼',
+      title: '원어민 발음 착각 5가지',
+      ratio: {ratioStatus: 'ok', computedRatio: 12.5, outlierRatio: 12.5},
+      stats: {viewCount: 50000},
+      analysis: {
+        packaging: {titleHook: {pattern: '착각 깨기 + 숫자 5가지'}},
+        narration: {
+          first3sHook: {what: '단어 뜻 설명 없이 바로 귀로 들려주는 청각 훅'},
+          curiosityOpenClose: {what: '익숙한 단어 오독을 제시하고 끝에서 해소'},
+          openLoops: [{what: '마지막 5번 단어가 가장 많이 틀린다고 예고'}],
+          patternBreaks: [{what: '발음 실패 사례 후 원어민 정상 속도 비교 전환'}],
+          endingPayoff: {what: '처음 낸 3문장을 자막 없이 다시 들려주며 성취 증명'},
+        },
+        comments: {painPoints: [{pain: '철자대로 읽으면 원어민이 못 알아듣는 막힘'}]},
+      },
+    },
+    {
+      videoId: 'lf-mid-high',
+      format: '롱폼',
+      title: '3.5배 구간 테스트',
+      ratio: {ratioStatus: 'ok', computedRatio: 3.5, outlierRatio: 3.5},
+      stats: {viewCount: 9000},
+      analysis: {
+        packaging: {titleHook: {pattern: '3배 이상 고배수 합계에 포함돼야 함'}},
+        narration: {
+          endingPayoff: {what: '제공된 자막 원문이 세 번째 동사 설명 도중 중단되어 영상 전체의 최종 마무리는 담겨 있지 않으나 참고용'},
+        },
+      },
+    },
+    {
+      videoId: 'lf-base-1',
+      format: '롱폼',
+      title: '기초 영어 발음 정리',
+      ratio: {ratioStatus: 'ok', computedRatio: 1.8, outlierRatio: 1.8},
+      stats: {viewCount: 3000},
+      analysis: {
+        packaging: {titleHook: {pattern: '평범한 교과서식 나열'}},
+        narration: {
+          first3sHook: {what: '인사 후 개념 설명'},
+          patternBreaks: [{what: '단순 슬라이드 넘김'}],
+          endingPayoff: {what: '구독 좋아요 부탁으로 마무리'},
+        },
+      },
+    },
+    {
+      videoId: 'lf-hold-1',
+      format: '롱폼',
+      title: '판정 보류 영상',
+      ratio: {ratioStatus: 'hold', outlierRatio: 99},
+      stats: {viewCount: 99999},
+      analysis: {packaging: {titleHook: {pattern: '보류라 제외돼야 함'}}},
+    },
+  ];
+  const four = summarizePillar2FourStage(items);
+  assert.equal(four['롱폼'].validCount, 3); // hold 1편 제외
+  assert.equal(four['롱폼'].highCount, 2); // 12.5배 + 3.5배 모두 포함
+  assert.equal(four['롱폼'].baselineCount, 1);
+  assert.equal(four['롱폼'].highCount + four['롱폼'].baselineCount, four['롱폼'].validCount); // 표본 합계 일치
+  assert.equal(four['롱폼'].under1Count, 0);
+
+  const fourMd = renderPillar2FourStage(four).join('\n');
+  assert.ok(fourMd.includes('4단계 원리 대조'));
+  assert.ok(fourMd.includes('1배 미만 0편'));
+  assert.ok(fourMd.includes('청각 훅') && fourMd.includes('성취 증명'));
+  assert.ok(fourMd.includes('대조(1~2배): 인사 후 개념 설명')); // 3단계 대조군 내용 비교 포함
+  assert.ok(!fourMd.includes('장치 보유율')); // 스키마 혼재 가짜 비율 제거 확인
+  assert.ok(!fourMd.includes('제공된 자막 원문이')); // 잘린 자막 메타 오류 문구 제외 확인
+  assert.ok(!fourMd.includes('보류라 제외돼야 함'));
+
+  const casesLib = {
+    cases: [
+      {id: 'c-lf-used', status: 'active', format: 'LONGFORM', genre: '영어', usedIn: [{episodeId: 'ep36'}], numbers: {xMedian: 9}, analysis: {synergy: '기사용 롱폼'}, contrast: {why: '대조1'}},
+      {id: 'c-lf-new', status: 'active', format: 'LONGFORM', genre: '방송', usedIn: [], numbers: {xMedian: 6.3}, analysis: {synergy: '썸네일 결과 선제시 + 제목 이유 질문'}, creditWhy: '같은 채널 0.6배 대비 대비 큼', contrast: {why: '대조2'}},
+      {id: 'c-sh-new', status: 'active', format: 'SHORTS', genre: '예능', usedIn: [], numbers: {xMedian: 15}, transfer: '시선 고정 2컷 비교', contrast: {why: '대조3'}},
+    ],
+  };
+  const pkgSlim = summarizePackagingCasesSlim(casesLib, [], {perFormat: 1});
+  assert.equal(pkgSlim.total, 3);
+  assert.equal(pkgSlim.withContrastCount, 3);
+  assert.equal(pkgSlim.longform[0].id, 'c-lf-new'); // 미사용+대조군 우선
+  assert.equal(pkgSlim.shorts[0].id, 'c-sh-new');
+
+  const ledger = {updatedAt: '2026-12-10T00:00:00Z', entries: {'lf-high-1': {status: 'analyzed'}, 'lf-base-1': {status: 'analyzed'}, 'lf-hold-1': {status: 'analyzed'}}};
+  const slimMd = renderSlimNextEpisodeInput({
+    generatedAt: '2026-12-10T07:00:00Z',
+    pillar2Hub: summarizePillar2Hub(ledger, items),
+    packagingCasesSlim: pkgSlim,
+  });
+  assert.ok(slimMd.includes('### 4단계 원리 대조'));
+  assert.ok(slimMd.includes('### 2단계 클릭 보강 · 이웃 썸네일 사례집 핵심 대조'));
+  assert.ok(slimMd.includes('case:c-lf-new') && slimMd.includes('case:c-sh-new'));
+});

@@ -3,7 +3,7 @@
   "episodeId": "ep37-listen-frozen-questions",
   "sourceVideoId": "_VUMngGcI6U",
   "createdAt": "2026-11-25",
-  "status": "approved",
+  "status": "published",
   "format": "LONGFORM",
   "topic": "외국인이 영어로 물으면 머리가 하얘지는 순간 — 다 아는 단어로 된 생활 질문 서른 개를 장소 다섯 장 × 소리 규칙 다섯 가지(작아지고·붙고·섞이고·구르고·빠진다)로 귀로 푸는 틀어 놓고 듣는 롱폼(1부 배우며 듣기 + 2부 몰아 듣기, 약 30분 추정)",
   "audienceBridge": "서울역 개찰구·가게 계산대·아파트 엘리베이터에서 외국인이 영어로 말을 거는 국내 장면(구체적 앵커) + \"다 아는 단어인데 왜 한 덩어리로 들릴까?\"라는 단 한 개의 빈틈",
@@ -87,6 +87,105 @@
         "title:1",
         "thumb:A",
         "cut:2"
+      ],
+      "evidenceLog": [
+        {
+          "date": "2026-12-10",
+          "videoId": "0YdM-5SACVw",
+          "metric": "views7d",
+          "value": 112,
+          "views": 112,
+          "lowSample": false,
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 7,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "갱신 기준 초과",
+          "baseline": 46,
+          "promoteAbove": 72.28571428571428,
+          "variables": [
+            "롱폼 갈래 ② \"틀어 놓고 듣는 영상\" 형식 자체 — 약 30분, 화면 없이 소리로 이해(신호음 약속·첫 듣기 글자 숨김), 생활 질문 30 + 대답 30, 들을 곳 먼저 → 듣기 → 확인 → 왜 → 다시 듣기, 2부 몰아 듣기 2회"
+          ]
+        },
+        {
+          "date": "2026-12-10",
+          "videoId": "0YdM-5SACVw",
+          "metric": "watchSeconds7d",
+          "value": 333,
+          "views": 112,
+          "lowSample": false,
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 38,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 위, 편차 안(갱신 아님)",
+          "baseline": 272,
+          "promoteAbove": 448.6837606837607,
+          "variables": [
+            "롱폼 갈래 ② \"틀어 놓고 듣는 영상\" 형식 자체 — 약 30분, 화면 없이 소리로 이해(신호음 약속·첫 듣기 글자 숨김), 생활 질문 30 + 대답 30, 들을 곳 먼저 → 듣기 → 확인 → 왜 → 다시 듣기, 2부 몰아 듣기 2회"
+          ]
+        },
+        {
+          "date": "2026-12-10",
+          "videoId": "0YdM-5SACVw",
+          "metric": "subs7d",
+          "value": 1,
+          "views": 112,
+          "lowSample": false,
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 0,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": "평소가 0이라 배율은 못 구하고 0보다 크면 후보로 본다",
+          "baselineResult": "기준선 이하",
+          "baseline": 1,
+          "promoteAbove": 1,
+          "variables": [
+            "롱폼 갈래 ② \"틀어 놓고 듣는 영상\" 형식 자체 — 약 30분, 화면 없이 소리로 이해(신호음 약속·첫 듣기 글자 숨김), 생활 질문 30 + 대답 30, 들을 곳 먼저 → 듣기 → 확인 → 왜 → 다시 듣기, 2부 몰아 듣기 2회"
+          ]
+        },
+        {
+          "date": "2026-12-10",
+          "videoId": "0YdM-5SACVw",
+          "metric": "impressions7d",
+          "value": 701,
+          "views": 701,
+          "lowSample": true,
+          "abTest": "running",
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 202,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 위, 편차 안(갱신 아님)",
+          "baseline": 443,
+          "promoteAbove": 1240.3999999999999,
+          "variables": [
+            "롱폼 갈래 ② \"틀어 놓고 듣는 영상\" 형식 자체 — 약 30분, 화면 없이 소리로 이해(신호음 약속·첫 듣기 글자 숨김), 생활 질문 30 + 대답 30, 들을 곳 먼저 → 듣기 → 확인 → 왜 → 다시 듣기, 2부 몰아 듣기 2회"
+          ]
+        },
+        {
+          "date": "2026-12-10",
+          "videoId": "0YdM-5SACVw",
+          "metric": "ctr7d",
+          "value": 2.85,
+          "views": 701,
+          "lowSample": true,
+          "abTest": "running",
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 0.75,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": "클릭 1번 = 0.14%p",
+          "baselineResult": "기준선 이하",
+          "baseline": 6.43,
+          "promoteAbove": 16.95824175824176,
+          "variables": [
+            "롱폼 갈래 ② \"틀어 놓고 듣는 영상\" 형식 자체 — 약 30분, 화면 없이 소리로 이해(신호음 약속·첫 듣기 글자 숨김), 생활 질문 30 + 대답 30, 들을 곳 먼저 → 듣기 → 확인 → 왜 → 다시 듣기, 2부 몰아 듣기 2회"
+          ]
+        }
       ]
     },
     {
@@ -99,6 +198,105 @@
         "title:1",
         "thumb:C",
         "row:flow"
+      ],
+      "evidenceLog": [
+        {
+          "date": "2026-12-10",
+          "videoId": "0YdM-5SACVw",
+          "metric": "views7d",
+          "value": 112,
+          "views": 112,
+          "lowSample": false,
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 7,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "갱신 기준 초과",
+          "baseline": 46,
+          "promoteAbove": 72.28571428571428,
+          "variables": [
+            "롱폼 갈래 ② \"틀어 놓고 듣는 영상\" 형식 자체 — 약 30분, 화면 없이 소리로 이해(신호음 약속·첫 듣기 글자 숨김), 생활 질문 30 + 대답 30, 들을 곳 먼저 → 듣기 → 확인 → 왜 → 다시 듣기, 2부 몰아 듣기 2회"
+          ]
+        },
+        {
+          "date": "2026-12-10",
+          "videoId": "0YdM-5SACVw",
+          "metric": "watchSeconds7d",
+          "value": 333,
+          "views": 112,
+          "lowSample": false,
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 38,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 위, 편차 안(갱신 아님)",
+          "baseline": 272,
+          "promoteAbove": 448.6837606837607,
+          "variables": [
+            "롱폼 갈래 ② \"틀어 놓고 듣는 영상\" 형식 자체 — 약 30분, 화면 없이 소리로 이해(신호음 약속·첫 듣기 글자 숨김), 생활 질문 30 + 대답 30, 들을 곳 먼저 → 듣기 → 확인 → 왜 → 다시 듣기, 2부 몰아 듣기 2회"
+          ]
+        },
+        {
+          "date": "2026-12-10",
+          "videoId": "0YdM-5SACVw",
+          "metric": "subs7d",
+          "value": 1,
+          "views": 112,
+          "lowSample": false,
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 0,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": "평소가 0이라 배율은 못 구하고 0보다 크면 후보로 본다",
+          "baselineResult": "기준선 이하",
+          "baseline": 1,
+          "promoteAbove": 1,
+          "variables": [
+            "롱폼 갈래 ② \"틀어 놓고 듣는 영상\" 형식 자체 — 약 30분, 화면 없이 소리로 이해(신호음 약속·첫 듣기 글자 숨김), 생활 질문 30 + 대답 30, 들을 곳 먼저 → 듣기 → 확인 → 왜 → 다시 듣기, 2부 몰아 듣기 2회"
+          ]
+        },
+        {
+          "date": "2026-12-10",
+          "videoId": "0YdM-5SACVw",
+          "metric": "impressions7d",
+          "value": 701,
+          "views": 701,
+          "lowSample": true,
+          "abTest": "running",
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 202,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 위, 편차 안(갱신 아님)",
+          "baseline": 443,
+          "promoteAbove": 1240.3999999999999,
+          "variables": [
+            "롱폼 갈래 ② \"틀어 놓고 듣는 영상\" 형식 자체 — 약 30분, 화면 없이 소리로 이해(신호음 약속·첫 듣기 글자 숨김), 생활 질문 30 + 대답 30, 들을 곳 먼저 → 듣기 → 확인 → 왜 → 다시 듣기, 2부 몰아 듣기 2회"
+          ]
+        },
+        {
+          "date": "2026-12-10",
+          "videoId": "0YdM-5SACVw",
+          "metric": "ctr7d",
+          "value": 2.85,
+          "views": 701,
+          "lowSample": true,
+          "abTest": "running",
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 0.75,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": "클릭 1번 = 0.14%p",
+          "baselineResult": "기준선 이하",
+          "baseline": 6.43,
+          "promoteAbove": 16.95824175824176,
+          "variables": [
+            "롱폼 갈래 ② \"틀어 놓고 듣는 영상\" 형식 자체 — 약 30분, 화면 없이 소리로 이해(신호음 약속·첫 듣기 글자 숨김), 생활 질문 30 + 대답 30, 들을 곳 먼저 → 듣기 → 확인 → 왜 → 다시 듣기, 2부 몰아 듣기 2회"
+          ]
+        }
       ]
     },
     {
@@ -111,6 +309,105 @@
         "row:flow",
         "cut:50",
         "thumb:C"
+      ],
+      "evidenceLog": [
+        {
+          "date": "2026-12-10",
+          "videoId": "0YdM-5SACVw",
+          "metric": "views7d",
+          "value": 112,
+          "views": 112,
+          "lowSample": false,
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 7,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "갱신 기준 초과",
+          "baseline": 46,
+          "promoteAbove": 72.28571428571428,
+          "variables": [
+            "롱폼 갈래 ② \"틀어 놓고 듣는 영상\" 형식 자체 — 약 30분, 화면 없이 소리로 이해(신호음 약속·첫 듣기 글자 숨김), 생활 질문 30 + 대답 30, 들을 곳 먼저 → 듣기 → 확인 → 왜 → 다시 듣기, 2부 몰아 듣기 2회"
+          ]
+        },
+        {
+          "date": "2026-12-10",
+          "videoId": "0YdM-5SACVw",
+          "metric": "watchSeconds7d",
+          "value": 333,
+          "views": 112,
+          "lowSample": false,
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 38,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 위, 편차 안(갱신 아님)",
+          "baseline": 272,
+          "promoteAbove": 448.6837606837607,
+          "variables": [
+            "롱폼 갈래 ② \"틀어 놓고 듣는 영상\" 형식 자체 — 약 30분, 화면 없이 소리로 이해(신호음 약속·첫 듣기 글자 숨김), 생활 질문 30 + 대답 30, 들을 곳 먼저 → 듣기 → 확인 → 왜 → 다시 듣기, 2부 몰아 듣기 2회"
+          ]
+        },
+        {
+          "date": "2026-12-10",
+          "videoId": "0YdM-5SACVw",
+          "metric": "subs7d",
+          "value": 1,
+          "views": 112,
+          "lowSample": false,
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 0,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": "평소가 0이라 배율은 못 구하고 0보다 크면 후보로 본다",
+          "baselineResult": "기준선 이하",
+          "baseline": 1,
+          "promoteAbove": 1,
+          "variables": [
+            "롱폼 갈래 ② \"틀어 놓고 듣는 영상\" 형식 자체 — 약 30분, 화면 없이 소리로 이해(신호음 약속·첫 듣기 글자 숨김), 생활 질문 30 + 대답 30, 들을 곳 먼저 → 듣기 → 확인 → 왜 → 다시 듣기, 2부 몰아 듣기 2회"
+          ]
+        },
+        {
+          "date": "2026-12-10",
+          "videoId": "0YdM-5SACVw",
+          "metric": "impressions7d",
+          "value": 701,
+          "views": 701,
+          "lowSample": true,
+          "abTest": "running",
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 202,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 위, 편차 안(갱신 아님)",
+          "baseline": 443,
+          "promoteAbove": 1240.3999999999999,
+          "variables": [
+            "롱폼 갈래 ② \"틀어 놓고 듣는 영상\" 형식 자체 — 약 30분, 화면 없이 소리로 이해(신호음 약속·첫 듣기 글자 숨김), 생활 질문 30 + 대답 30, 들을 곳 먼저 → 듣기 → 확인 → 왜 → 다시 듣기, 2부 몰아 듣기 2회"
+          ]
+        },
+        {
+          "date": "2026-12-10",
+          "videoId": "0YdM-5SACVw",
+          "metric": "ctr7d",
+          "value": 2.85,
+          "views": 701,
+          "lowSample": true,
+          "abTest": "running",
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 0.75,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": "클릭 1번 = 0.14%p",
+          "baselineResult": "기준선 이하",
+          "baseline": 6.43,
+          "promoteAbove": 16.95824175824176,
+          "variables": [
+            "롱폼 갈래 ② \"틀어 놓고 듣는 영상\" 형식 자체 — 약 30분, 화면 없이 소리로 이해(신호음 약속·첫 듣기 글자 숨김), 생활 질문 30 + 대답 30, 들을 곳 먼저 → 듣기 → 확인 → 왜 → 다시 듣기, 2부 몰아 듣기 2회"
+          ]
+        }
       ]
     },
     {
@@ -122,6 +419,105 @@
       "appliedTo": [
         "row:opening",
         "cut:0"
+      ],
+      "evidenceLog": [
+        {
+          "date": "2026-12-10",
+          "videoId": "0YdM-5SACVw",
+          "metric": "views7d",
+          "value": 112,
+          "views": 112,
+          "lowSample": false,
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 7,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "갱신 기준 초과",
+          "baseline": 46,
+          "promoteAbove": 72.28571428571428,
+          "variables": [
+            "롱폼 갈래 ② \"틀어 놓고 듣는 영상\" 형식 자체 — 약 30분, 화면 없이 소리로 이해(신호음 약속·첫 듣기 글자 숨김), 생활 질문 30 + 대답 30, 들을 곳 먼저 → 듣기 → 확인 → 왜 → 다시 듣기, 2부 몰아 듣기 2회"
+          ]
+        },
+        {
+          "date": "2026-12-10",
+          "videoId": "0YdM-5SACVw",
+          "metric": "watchSeconds7d",
+          "value": 333,
+          "views": 112,
+          "lowSample": false,
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 38,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 위, 편차 안(갱신 아님)",
+          "baseline": 272,
+          "promoteAbove": 448.6837606837607,
+          "variables": [
+            "롱폼 갈래 ② \"틀어 놓고 듣는 영상\" 형식 자체 — 약 30분, 화면 없이 소리로 이해(신호음 약속·첫 듣기 글자 숨김), 생활 질문 30 + 대답 30, 들을 곳 먼저 → 듣기 → 확인 → 왜 → 다시 듣기, 2부 몰아 듣기 2회"
+          ]
+        },
+        {
+          "date": "2026-12-10",
+          "videoId": "0YdM-5SACVw",
+          "metric": "subs7d",
+          "value": 1,
+          "views": 112,
+          "lowSample": false,
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 0,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": "평소가 0이라 배율은 못 구하고 0보다 크면 후보로 본다",
+          "baselineResult": "기준선 이하",
+          "baseline": 1,
+          "promoteAbove": 1,
+          "variables": [
+            "롱폼 갈래 ② \"틀어 놓고 듣는 영상\" 형식 자체 — 약 30분, 화면 없이 소리로 이해(신호음 약속·첫 듣기 글자 숨김), 생활 질문 30 + 대답 30, 들을 곳 먼저 → 듣기 → 확인 → 왜 → 다시 듣기, 2부 몰아 듣기 2회"
+          ]
+        },
+        {
+          "date": "2026-12-10",
+          "videoId": "0YdM-5SACVw",
+          "metric": "impressions7d",
+          "value": 701,
+          "views": 701,
+          "lowSample": true,
+          "abTest": "running",
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 202,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 위, 편차 안(갱신 아님)",
+          "baseline": 443,
+          "promoteAbove": 1240.3999999999999,
+          "variables": [
+            "롱폼 갈래 ② \"틀어 놓고 듣는 영상\" 형식 자체 — 약 30분, 화면 없이 소리로 이해(신호음 약속·첫 듣기 글자 숨김), 생활 질문 30 + 대답 30, 들을 곳 먼저 → 듣기 → 확인 → 왜 → 다시 듣기, 2부 몰아 듣기 2회"
+          ]
+        },
+        {
+          "date": "2026-12-10",
+          "videoId": "0YdM-5SACVw",
+          "metric": "ctr7d",
+          "value": 2.85,
+          "views": 701,
+          "lowSample": true,
+          "abTest": "running",
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 0.75,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": "클릭 1번 = 0.14%p",
+          "baselineResult": "기준선 이하",
+          "baseline": 6.43,
+          "promoteAbove": 16.95824175824176,
+          "variables": [
+            "롱폼 갈래 ② \"틀어 놓고 듣는 영상\" 형식 자체 — 약 30분, 화면 없이 소리로 이해(신호음 약속·첫 듣기 글자 숨김), 생활 질문 30 + 대답 30, 들을 곳 먼저 → 듣기 → 확인 → 왜 → 다시 듣기, 2부 몰아 듣기 2회"
+          ]
+        }
       ]
     },
     {
@@ -133,6 +529,105 @@
       "appliedTo": [
         "title:3",
         "thumb:C"
+      ],
+      "evidenceLog": [
+        {
+          "date": "2026-12-10",
+          "videoId": "0YdM-5SACVw",
+          "metric": "views7d",
+          "value": 112,
+          "views": 112,
+          "lowSample": false,
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 7,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "갱신 기준 초과",
+          "baseline": 46,
+          "promoteAbove": 72.28571428571428,
+          "variables": [
+            "롱폼 갈래 ② \"틀어 놓고 듣는 영상\" 형식 자체 — 약 30분, 화면 없이 소리로 이해(신호음 약속·첫 듣기 글자 숨김), 생활 질문 30 + 대답 30, 들을 곳 먼저 → 듣기 → 확인 → 왜 → 다시 듣기, 2부 몰아 듣기 2회"
+          ]
+        },
+        {
+          "date": "2026-12-10",
+          "videoId": "0YdM-5SACVw",
+          "metric": "watchSeconds7d",
+          "value": 333,
+          "views": 112,
+          "lowSample": false,
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 38,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 위, 편차 안(갱신 아님)",
+          "baseline": 272,
+          "promoteAbove": 448.6837606837607,
+          "variables": [
+            "롱폼 갈래 ② \"틀어 놓고 듣는 영상\" 형식 자체 — 약 30분, 화면 없이 소리로 이해(신호음 약속·첫 듣기 글자 숨김), 생활 질문 30 + 대답 30, 들을 곳 먼저 → 듣기 → 확인 → 왜 → 다시 듣기, 2부 몰아 듣기 2회"
+          ]
+        },
+        {
+          "date": "2026-12-10",
+          "videoId": "0YdM-5SACVw",
+          "metric": "subs7d",
+          "value": 1,
+          "views": 112,
+          "lowSample": false,
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 0,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": "평소가 0이라 배율은 못 구하고 0보다 크면 후보로 본다",
+          "baselineResult": "기준선 이하",
+          "baseline": 1,
+          "promoteAbove": 1,
+          "variables": [
+            "롱폼 갈래 ② \"틀어 놓고 듣는 영상\" 형식 자체 — 약 30분, 화면 없이 소리로 이해(신호음 약속·첫 듣기 글자 숨김), 생활 질문 30 + 대답 30, 들을 곳 먼저 → 듣기 → 확인 → 왜 → 다시 듣기, 2부 몰아 듣기 2회"
+          ]
+        },
+        {
+          "date": "2026-12-10",
+          "videoId": "0YdM-5SACVw",
+          "metric": "impressions7d",
+          "value": 701,
+          "views": 701,
+          "lowSample": true,
+          "abTest": "running",
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 202,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 위, 편차 안(갱신 아님)",
+          "baseline": 443,
+          "promoteAbove": 1240.3999999999999,
+          "variables": [
+            "롱폼 갈래 ② \"틀어 놓고 듣는 영상\" 형식 자체 — 약 30분, 화면 없이 소리로 이해(신호음 약속·첫 듣기 글자 숨김), 생활 질문 30 + 대답 30, 들을 곳 먼저 → 듣기 → 확인 → 왜 → 다시 듣기, 2부 몰아 듣기 2회"
+          ]
+        },
+        {
+          "date": "2026-12-10",
+          "videoId": "0YdM-5SACVw",
+          "metric": "ctr7d",
+          "value": 2.85,
+          "views": 701,
+          "lowSample": true,
+          "abTest": "running",
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 0.75,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": "클릭 1번 = 0.14%p",
+          "baselineResult": "기준선 이하",
+          "baseline": 6.43,
+          "promoteAbove": 16.95824175824176,
+          "variables": [
+            "롱폼 갈래 ② \"틀어 놓고 듣는 영상\" 형식 자체 — 약 30분, 화면 없이 소리로 이해(신호음 약속·첫 듣기 글자 숨김), 생활 질문 30 + 대답 30, 들을 곳 먼저 → 듣기 → 확인 → 왜 → 다시 듣기, 2부 몰아 듣기 2회"
+          ]
+        }
       ]
     }
   ],
@@ -1364,5 +1859,104 @@
   "titlePicks": [
     "외국인이 영어로 말 걸면 머리가 하얘지는 이유 (틀어 두고 듣는 질문 30개)"
   ],
-  "approvedAt": "2026-11-25T14:27:10.308Z"
+  "approvedAt": "2026-11-25T14:27:10.308Z",
+  "results": [
+    {
+      "videoId": "0YdM-5SACVw",
+      "settledAt": "2026-12-10T16:05:45.994Z",
+      "format": "LONGFORM",
+      "summary": "갱신 기준을 넘은 지표: 공개 7일 조회수 · 좋은 점 후보 지표: 공개 7일 조회수, 공개 7일 평균 시청 시간, 공개 7일 구독 수, 공개 7일 썸네일 노출수, 공개 7일 썸네일 클릭률",
+      "flags": [
+        "A/B 테스트가 걸린 영상: 노출수·클릭률은 시안이 섞인 값(어느 제목·썸네일 덕인지 가릴 수 없다)"
+      ],
+      "studioNote": null,
+      "abTest": "running",
+      "variables": [
+        "롱폼 갈래 ② \"틀어 놓고 듣는 영상\" 형식 자체 — 약 30분, 화면 없이 소리로 이해(신호음 약속·첫 듣기 글자 숨김), 생활 질문 30 + 대답 30, 들을 곳 먼저 → 듣기 → 확인 → 왜 → 다시 듣기, 2부 몰아 듣기 2회"
+      ],
+      "views7d": 112,
+      "lowSample": false,
+      "usualRule": {
+        "goodRatio": 1.5,
+        "lowRatio": 0.5
+      },
+      "metrics": {
+        "views7d": {
+          "value": 112,
+          "status": "갱신 기준 초과",
+          "baseline": 46,
+          "promoteAbove": 72.28571428571428,
+          "usual": {
+            "value": 7,
+            "n": 10,
+            "lengthAdjusted": true
+          },
+          "usualStatus": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usualNote": null
+        },
+        "watchSeconds7d": {
+          "value": 333,
+          "status": "기준선 위, 편차 안(갱신 아님)",
+          "baseline": 272,
+          "promoteAbove": 448.6837606837607,
+          "usual": {
+            "value": 38,
+            "n": 10,
+            "lengthAdjusted": true
+          },
+          "usualStatus": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usualNote": null
+        },
+        "subs7d": {
+          "value": 1,
+          "status": "기준선 이하",
+          "baseline": 1,
+          "promoteAbove": 1,
+          "usual": {
+            "value": 0,
+            "n": 10,
+            "lengthAdjusted": true
+          },
+          "usualStatus": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usualNote": "평소가 0이라 배율은 못 구하고 0보다 크면 후보로 본다"
+        },
+        "impressions7d": {
+          "value": 701,
+          "status": "기준선 위, 편차 안(갱신 아님)",
+          "baseline": 443,
+          "promoteAbove": 1240.3999999999999,
+          "usual": {
+            "value": 202,
+            "n": 10,
+            "lengthAdjusted": true
+          },
+          "usualStatus": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usualNote": null
+        },
+        "ctr7d": {
+          "value": 2.85,
+          "status": "기준선 이하",
+          "baseline": 6.43,
+          "promoteAbove": 16.95824175824176,
+          "usual": {
+            "value": 0.75,
+            "n": 10,
+            "lengthAdjusted": true,
+            "pooled": true
+          },
+          "usualStatus": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usualNote": "클릭 1번 = 0.14%p"
+        }
+      }
+    }
+  ],
+  "borrowed": [],
+  "publishedVideoId": "0YdM-5SACVw",
+  "outcome": {
+    "views7d": 112,
+    "watchSeconds7d": 333,
+    "subs7d": 1,
+    "impressions7d": 701,
+    "ctr7d": 2.85
+  }
 }

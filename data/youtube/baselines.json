@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "computedAt": "2026-12-09T16:02:20.858Z",
+  "computedAt": "2026-12-10T16:05:46.126Z",
   "formats": {
     "SHORTS": {
       "metrics": {
@@ -1418,30 +1418,30 @@
           "label": "공개 7일 조회수",
           "meaning": "제목·썸네일·소재(포장)",
           "unit": "회",
-          "n": 33,
+          "n": 34,
           "median": 7,
-          "upper": 11,
-          "spreadRatio": 1.5714285714285714,
+          "upper": 12,
+          "spreadRatio": 1.7142857142857142,
           "promoteRule": "비율",
           "champion": {
-            "videoId": "ROks87qezuU",
-            "title": "여태 스펠링 다 읽으셨나요? K, B, W 소리 안 나는 진짜 이유 | 묵음 파닉스",
-            "publishedAt": "2026-09-24T11:00:13Z",
-            "durationSeconds": 415,
-            "value": 46,
-            "views": 46
+            "videoId": "0YdM-5SACVw",
+            "title": "외국인이 영어로 말 걸면 머리가 하얘지는 이유 (틀어 두고 듣는 질문 30개)",
+            "publishedAt": "2026-11-30T14:00:33Z",
+            "durationSeconds": 1810,
+            "value": 112,
+            "views": 112
           },
           "recent90dChampion": {
-            "videoId": "ROks87qezuU",
-            "title": "여태 스펠링 다 읽으셨나요? K, B, W 소리 안 나는 진짜 이유 | 묵음 파닉스",
-            "publishedAt": "2026-09-24T11:00:13Z",
-            "durationSeconds": 415,
-            "value": 46,
-            "views": 46
+            "videoId": "0YdM-5SACVw",
+            "title": "외국인이 영어로 말 걸면 머리가 하얘지는 이유 (틀어 두고 듣는 질문 30개)",
+            "publishedAt": "2026-11-30T14:00:33Z",
+            "durationSeconds": 1810,
+            "value": 112,
+            "views": 112
           },
-          "promoteAbove": 72.28571428571428,
-          "lowSample": true,
-          "sampleNote": "표본 작음: 기준 영상의 첫 7일 조회가 46회로 100회 미만 — 참고용(가설)",
+          "promoteAbove": 192,
+          "lowSample": false,
+          "sampleNote": null,
           "excluded": [
             {
               "videoId": "4of_mgeLazQ",
@@ -1456,30 +1456,30 @@
           "label": "공개 7일 평균 시청 시간",
           "meaning": "훅·화면·대본(내용). 영상이 길수록 유리해서 길이를 같이 본다",
           "unit": "초",
-          "n": 18,
+          "n": 19,
           "median": 117,
-          "upper": 193,
-          "spreadRatio": 1.6495726495726495,
+          "upper": 195,
+          "spreadRatio": 1.6666666666666667,
           "promoteRule": "비율",
           "champion": {
-            "videoId": "8Ul_lkCkUCI",
-            "title": "외국인 앞에서 \"배불러요\" 했는데 '바보'로 들리는 아찔한 이유",
-            "publishedAt": "2026-11-12T14:00:25Z",
-            "durationSeconds": 781,
-            "value": 272,
-            "views": 8
+            "videoId": "0YdM-5SACVw",
+            "title": "외국인이 영어로 말 걸면 머리가 하얘지는 이유 (틀어 두고 듣는 질문 30개)",
+            "publishedAt": "2026-11-30T14:00:33Z",
+            "durationSeconds": 1810,
+            "value": 333,
+            "views": 112
           },
           "recent90dChampion": {
-            "videoId": "8Ul_lkCkUCI",
-            "title": "외국인 앞에서 \"배불러요\" 했는데 '바보'로 들리는 아찔한 이유",
-            "publishedAt": "2026-11-12T14:00:25Z",
-            "durationSeconds": 781,
-            "value": 272,
-            "views": 8
+            "videoId": "0YdM-5SACVw",
+            "title": "외국인이 영어로 말 걸면 머리가 하얘지는 이유 (틀어 두고 듣는 질문 30개)",
+            "publishedAt": "2026-11-30T14:00:33Z",
+            "durationSeconds": 1810,
+            "value": 333,
+            "views": 112
           },
-          "promoteAbove": 448.6837606837607,
-          "lowSample": true,
-          "sampleNote": "표본 작음: 기준 영상의 첫 7일 조회가 8회로 100회 미만 — 참고용(가설)",
+          "promoteAbove": 555,
+          "lowSample": false,
+          "sampleNote": null,
           "excluded": [],
           "confidence": "가설"
         },
@@ -1487,30 +1487,30 @@
           "label": "공개 7일 구독 수",
           "meaning": "채널의 가치",
           "unit": "명",
-          "n": 33,
+          "n": 34,
           "median": 0,
           "upper": 0,
           "spreadRatio": null,
           "promoteRule": "차이",
           "champion": {
-            "videoId": "a4E6XlTbTW0",
-            "title": "영어 -S 끝소리 3가지, 이것만 알면 귀가 뚫립니다 | 24단어 반복 듣기",
-            "publishedAt": "2026-11-19T14:00:23Z",
-            "durationSeconds": 500,
+            "videoId": "0YdM-5SACVw",
+            "title": "외국인이 영어로 말 걸면 머리가 하얘지는 이유 (틀어 두고 듣는 질문 30개)",
+            "publishedAt": "2026-11-30T14:00:33Z",
+            "durationSeconds": 1810,
             "value": 1,
-            "views": 7
+            "views": 112
           },
           "recent90dChampion": {
-            "videoId": "a4E6XlTbTW0",
-            "title": "영어 -S 끝소리 3가지, 이것만 알면 귀가 뚫립니다 | 24단어 반복 듣기",
-            "publishedAt": "2026-11-19T14:00:23Z",
-            "durationSeconds": 500,
+            "videoId": "0YdM-5SACVw",
+            "title": "외국인이 영어로 말 걸면 머리가 하얘지는 이유 (틀어 두고 듣는 질문 30개)",
+            "publishedAt": "2026-11-30T14:00:33Z",
+            "durationSeconds": 1810,
             "value": 1,
-            "views": 7
+            "views": 112
           },
           "promoteAbove": 1,
-          "lowSample": true,
-          "sampleNote": "표본 작음: 기준 영상의 첫 7일 조회가 7회로 100회 미만 — 참고용(가설)",
+          "lowSample": false,
+          "sampleNote": null,
           "excluded": [],
           "confidence": "가설"
         },
@@ -1518,42 +1518,42 @@
           "label": "공개 7일 썸네일 노출수",
           "meaning": "유튜브가 얼마나 보여 줬는가(포장의 앞 단계). 스튜디오 값",
           "unit": "회",
-          "n": 33,
-          "median": 50,
-          "upper": 140,
-          "spreadRatio": 2.8,
+          "n": 34,
+          "median": 58,
+          "upper": 202,
+          "spreadRatio": 3.4827586206896552,
           "promoteRule": "비율",
           "champion": {
-            "videoId": "YoaCRYCWpws",
-            "title": "PICTURE를 '픽투어'로 읽으면 외국인이 못 알아듣는 이유",
-            "publishedAt": "2026-08-10T05:51:39Z",
-            "durationSeconds": 367,
-            "value": 443,
-            "views": 443,
-            "impressions": 443,
-            "clicks": 19,
-            "abTest": null
+            "videoId": "0YdM-5SACVw",
+            "title": "외국인이 영어로 말 걸면 머리가 하얘지는 이유 (틀어 두고 듣는 질문 30개)",
+            "publishedAt": "2026-11-30T14:00:33Z",
+            "durationSeconds": 1810,
+            "value": 701,
+            "views": 701,
+            "impressions": 701,
+            "clicks": 20,
+            "abTest": "running"
           },
           "recent90dChampion": {
-            "videoId": "91aunP3N8mQ",
-            "title": "원어민이 F와 P를 0.1초 만에 구별하는 법 | F vs P 24쌍 반복 듣기",
-            "publishedAt": "2026-11-23T14:00:25Z",
-            "durationSeconds": 416,
-            "value": 433,
-            "views": 433,
-            "impressions": 433,
-            "clicks": 5,
-            "abTest": null
+            "videoId": "0YdM-5SACVw",
+            "title": "외국인이 영어로 말 걸면 머리가 하얘지는 이유 (틀어 두고 듣는 질문 30개)",
+            "publishedAt": "2026-11-30T14:00:33Z",
+            "durationSeconds": 1810,
+            "value": 701,
+            "views": 701,
+            "impressions": 701,
+            "clicks": 20,
+            "abTest": "running"
           },
-          "promoteAbove": 1240.3999999999999,
+          "promoteAbove": 2441.4137931034484,
           "lowSample": true,
-          "sampleNote": "표본 작음: 기준 영상의 첫 7일 노출이 443회로 1000회 미만 — 참고용(가설)",
-          "abTestedCount": 16,
-          "mixedNote": null,
+          "sampleNote": "표본 작음: 기준 영상의 첫 7일 노출이 701회로 1000회 미만 — 참고용(가설)",
+          "abTestedCount": 17,
+          "mixedNote": "기준 영상에 제목·썸네일 A/B 테스트가 걸려 있어 시안이 섞인 값(어느 제목·썸네일 덕인지 가릴 수 없다)",
           "coverage": {
-            "have": 33,
-            "recorded": 33,
-            "eligible": 33
+            "have": 34,
+            "recorded": 34,
+            "eligible": 34
           },
           "catchingUp": false,
           "catchingUpNote": null,
@@ -1578,9 +1578,9 @@
           "meaning": "제목·썸네일이 눌러 보게 했는가(포장). 클릭 수 합 ÷ 노출 합. 스튜디오 값",
           "unit": "%",
           "n": 17,
-          "median": 1.82,
+          "median": 2.82,
           "upper": 4.8,
-          "spreadRatio": 2.6373626373626373,
+          "spreadRatio": 1.702127659574468,
           "promoteRule": "비율",
           "champion": {
             "videoId": "ROks87qezuU",
@@ -1604,15 +1604,15 @@
             "clicks": 9,
             "abTest": "completed"
           },
-          "promoteAbove": 16.95824175824176,
+          "promoteAbove": 10.94468085106383,
           "lowSample": true,
           "sampleNote": "표본 작음: 기준 영상의 첫 7일 노출이 140회로 1000회 미만 — 참고용(가설)",
           "abTestedCount": 6,
           "mixedNote": "기준 영상에 제목·썸네일 A/B 테스트가 걸려 있어 시안이 섞인 값(어느 제목·썸네일 덕인지 가릴 수 없다)",
           "coverage": {
             "have": 17,
-            "recorded": 33,
-            "eligible": 33
+            "recorded": 34,
+            "eligible": 34
           },
           "catchingUp": false,
           "catchingUpNote": null,
@@ -1620,9 +1620,15 @@
           "confidence": "가설"
         }
       },
-      "lengthMedianSeconds": 420,
+      "lengthMedianSeconds": 429,
       "recent": {
         "views7d": [
+          {
+            "videoId": "0YdM-5SACVw",
+            "publishedAt": "2026-11-30T14:00:33Z",
+            "durationSeconds": 1810,
+            "value": 112
+          },
           {
             "videoId": "cW9pREzzrt0",
             "publishedAt": "2026-11-26T14:00:13Z",
@@ -1824,6 +1830,12 @@
         ],
         "watchSeconds7d": [
           {
+            "videoId": "0YdM-5SACVw",
+            "publishedAt": "2026-11-30T14:00:33Z",
+            "durationSeconds": 1810,
+            "value": 333
+          },
+          {
             "videoId": "cW9pREzzrt0",
             "publishedAt": "2026-11-26T14:00:13Z",
             "durationSeconds": 413,
@@ -2024,6 +2036,12 @@
         ],
         "subs7d": [
           {
+            "videoId": "0YdM-5SACVw",
+            "publishedAt": "2026-11-30T14:00:33Z",
+            "durationSeconds": 1810,
+            "value": 1
+          },
+          {
             "videoId": "cW9pREzzrt0",
             "publishedAt": "2026-11-26T14:00:13Z",
             "durationSeconds": 413,
@@ -2223,6 +2241,14 @@
           }
         ],
         "impressions7d": [
+          {
+            "videoId": "0YdM-5SACVw",
+            "publishedAt": "2026-11-30T14:00:33Z",
+            "durationSeconds": 1810,
+            "value": 701,
+            "impressions": 701,
+            "clicks": 20
+          },
           {
             "videoId": "cW9pREzzrt0",
             "publishedAt": "2026-11-26T14:00:13Z",
@@ -2489,6 +2515,14 @@
           }
         ],
         "ctr7d": [
+          {
+            "videoId": "0YdM-5SACVw",
+            "publishedAt": "2026-11-30T14:00:33Z",
+            "durationSeconds": 1810,
+            "value": 2.85,
+            "impressions": 701,
+            "clicks": 20
+          },
           {
             "videoId": "cW9pREzzrt0",
             "publishedAt": "2026-11-26T14:00:13Z",
@@ -2757,18 +2791,18 @@
       },
       "reference": {
         "subsPer1000Views": {
-          "value": 7.920792079207921,
-          "totalSubs": 4,
-          "totalViews": 505,
-          "n": 33
+          "value": 8.103727714748784,
+          "totalSubs": 5,
+          "totalViews": 617,
+          "n": 34
         },
         "watchRatio": {
           "median": 0.2146118721461187,
-          "n": 33
+          "n": 34
         },
         "totalWatchMinutes": {
-          "median": 11.9,
-          "n": 33
+          "median": 14.066666666666666,
+          "n": 34
         },
         "note": "기준선이 아니라 참고 표시다. 유튜브 추천 순위 신호에는 평균 시청 지속 시간과 평균 시청 비율(%)이 모두 들어가고, 썸네일 테스트의 승자는 시청 시간으로 정해진다. 시청률(%)은 아주 짧은 영상이 다시 보기로 100%를 넘겨서 기준선에서는 뺐다."
       }
@@ -2951,6 +2985,61 @@
       "views": 31,
       "retiredAt": "2026-11-29T16:16:48.744Z",
       "replacedBy": "a4E6XlTbTW0",
+      "reason": "더 높은 기록이 나옴"
+    },
+    {
+      "format": "LONGFORM",
+      "metric": "views7d",
+      "videoId": "ROks87qezuU",
+      "title": "여태 스펠링 다 읽으셨나요? K, B, W 소리 안 나는 진짜 이유 | 묵음 파닉스",
+      "publishedAt": "2026-09-24T11:00:13Z",
+      "durationSeconds": 415,
+      "value": 46,
+      "views": 46,
+      "retiredAt": "2026-12-10T16:05:46.126Z",
+      "replacedBy": "0YdM-5SACVw",
+      "reason": "더 높은 기록이 나옴"
+    },
+    {
+      "format": "LONGFORM",
+      "metric": "watchSeconds7d",
+      "videoId": "8Ul_lkCkUCI",
+      "title": "외국인 앞에서 \"배불러요\" 했는데 '바보'로 들리는 아찔한 이유",
+      "publishedAt": "2026-11-12T14:00:25Z",
+      "durationSeconds": 781,
+      "value": 272,
+      "views": 8,
+      "retiredAt": "2026-12-10T16:05:46.126Z",
+      "replacedBy": "0YdM-5SACVw",
+      "reason": "더 높은 기록이 나옴"
+    },
+    {
+      "format": "LONGFORM",
+      "metric": "subs7d",
+      "videoId": "a4E6XlTbTW0",
+      "title": "영어 -S 끝소리 3가지, 이것만 알면 귀가 뚫립니다 | 24단어 반복 듣기",
+      "publishedAt": "2026-11-19T14:00:23Z",
+      "durationSeconds": 500,
+      "value": 1,
+      "views": 7,
+      "retiredAt": "2026-12-10T16:05:46.126Z",
+      "replacedBy": "0YdM-5SACVw",
+      "reason": "더 높은 기록이 나옴"
+    },
+    {
+      "format": "LONGFORM",
+      "metric": "impressions7d",
+      "videoId": "YoaCRYCWpws",
+      "title": "PICTURE를 '픽투어'로 읽으면 외국인이 못 알아듣는 이유",
+      "publishedAt": "2026-08-10T05:51:39Z",
+      "durationSeconds": 367,
+      "value": 443,
+      "views": 443,
+      "impressions": 443,
+      "clicks": 19,
+      "abTest": null,
+      "retiredAt": "2026-12-10T16:05:46.126Z",
+      "replacedBy": "0YdM-5SACVw",
       "reason": "더 높은 기록이 나옴"
     }
   ]

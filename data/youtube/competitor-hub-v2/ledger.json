@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-10T09:22:49.351Z",
+  "updatedAt": "2026-12-10T16:07:29.312Z",
   "entries": {
     "p_7llCpMpC0": {
       "status": "analyzed",
@@ -1639,6 +1639,54 @@
       "outlierRatio": 18,
       "adTier": "clean",
       "analyzedAt": "2026-12-10T07:59:37.730Z"
+    },
+    "k7ZeeVv9r50": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-실적우수",
+      "studioFoldsHint": 15,
+      "matchedKeyword": "",
+      "outlierRatio": 15,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-10T15:19:36.638Z"
+    },
+    "w68lWt1UI78": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-키워드",
+      "studioFoldsHint": 14,
+      "matchedKeyword": "",
+      "outlierRatio": 14,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-10T16:00:38.082Z"
+    },
+    "ZHdox2dotng": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-키워드",
+      "studioFoldsHint": 14,
+      "matchedKeyword": "",
+      "outlierRatio": 14,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-10T16:00:38.082Z"
+    },
+    "LoPh5lzmMpM": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "초기키워드검색",
+      "matchedKeyword": "영어 듣기",
+      "outlierRatio": 146.73,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-10T16:02:37.865Z"
+    },
+    "rOtenes2qu4": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "초기키워드검색",
+      "matchedKeyword": "영어 발음",
+      "outlierRatio": 59.4,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-10T16:02:37.865Z"
     }
   },
   "channelDefense": {
@@ -1658,7 +1706,7 @@
           "at": "2026-11-18T11:00:35Z"
         }
       ],
-      "updatedAt": "2026-12-10T09:22:49.351Z"
+      "updatedAt": "2026-12-10T16:07:29.312Z"
     },
     "UCR8fzJ6zX3HeC2n-agUtyzg": {
       "channelId": "UCR8fzJ6zX3HeC2n-agUtyzg",
@@ -1676,7 +1724,7 @@
           "at": "2026-11-18T11:00:35Z"
         }
       ],
-      "updatedAt": "2026-12-10T09:22:49.351Z"
+      "updatedAt": "2026-12-10T16:07:29.312Z"
     },
     "UCE7K7KI2DVAUxleiclgFukA": {
       "channelId": "UCE7K7KI2DVAUxleiclgFukA",
@@ -1694,18 +1742,18 @@
           "at": "2026-11-18T11:00:35Z"
         }
       ],
-      "updatedAt": "2026-12-10T09:22:49.351Z"
+      "updatedAt": "2026-12-10T16:07:29.312Z"
     }
   },
   "outcomeFeedbackSummary": {
-    "updatedAt": "2026-12-10T09:22:49.351Z",
-    "recordedCount": 26,
+    "updatedAt": "2026-12-10T16:07:29.312Z",
+    "recordedCount": 27,
     "counts": {
       "record_only": 12,
-      "underperformed_rest": 8,
-      "true_winner": 5,
-      "topic_worked_fix_content": 1,
-      "pending": 10
+      "underperformed_rest": 9,
+      "topic_worked_fix_content": 2,
+      "true_winner": 4,
+      "pending": 9
     }
   }
 }

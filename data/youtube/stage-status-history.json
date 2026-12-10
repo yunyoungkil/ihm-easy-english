@@ -206,14 +206,48 @@
         "Y1:broken→waiting",
         "S_REVIEW:ok→broken"
       ]
+    },
+    {
+      "at": "2026-12-10T16:07:28.072Z",
+      "host": "DESKTOP-UA9AKL2",
+      "source": "daily-loop",
+      "counts": {
+        "waiting": 1,
+        "ok": 21,
+        "stale": 1
+      },
+      "stages": {
+        "Y1": "waiting",
+        "Y2": "ok",
+        "Y3": "ok",
+        "Y3_REVIEW": "ok",
+        "Y4": "ok",
+        "Y4_REVIEW": "ok",
+        "Y5_REVIEW": "ok",
+        "Y5": "ok",
+        "Y6": "ok",
+        "B1": "ok",
+        "B2": "ok",
+        "B2_REVIEW": "ok",
+        "B3": "ok",
+        "B4": "ok",
+        "B4_REVIEW": "stale",
+        "E1": "ok",
+        "E2": "ok",
+        "E2_REVIEW": "ok",
+        "E3": "ok",
+        "C1": "ok",
+        "C1_REVIEW": "ok",
+        "C2": "ok",
+        "S_REVIEW": "ok"
+      },
+      "changed": [
+        "B4_REVIEW:ok→stale",
+        "S_REVIEW:broken→ok"
+      ]
     }
   ],
   "todoFirstSeen": {
-    "todo-stale-7cf030dc72": "2026-12-10",
-    "todo-stale-8bfbdb7493": "2026-12-10",
-    "todo-cleanup-b735326c47": "2026-12-10",
-    "todo-cleanup-87ab040178": "2026-12-10",
-    "todo-cleanup-a1928db657": "2026-12-10",
-    "todo-cleanup-4341332844": "2026-12-10"
+    "todo-stale-fa4a0c2bcd": "2026-12-11"
   }
 }

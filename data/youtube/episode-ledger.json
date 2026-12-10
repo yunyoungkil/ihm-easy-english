@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-09T06:08:08.617Z",
+  "generatedAt": "2026-12-10T16:05:46.324Z",
   "note": "공개한 영상 한 편 = 한 줄. 넣은 재료(비교 시트·기획 근거·디자인 서랍), 공개 후 7일 결과, 공식 4축 단계별 진단(롱폼: 노출·클릭률·시청비율·구독 / 쇼츠: 조회·초반 훅·시청비율·구독)과 구 기획 분리 꼬리표를 기록한다. 찾을 수 없는 칸은 \"기록 없음\"이고 짐작으로 채우지 않는다. 매일 새벽 루프가 만든다(손으로 고치지 않는다).",
   "stageBaselines": {
     "LONGFORM": {
-      "sampleN": 10,
+      "sampleN": 11,
       "minSample": 10,
-      "views7d": 21,
-      "impressions7d": 259.5,
-      "ctr7d": 2.1,
+      "views7d": 22,
+      "impressions7d": 294,
+      "ctr7d": 2.8,
       "stayedPct": null,
-      "retention": 18.3,
+      "retention": 18.4,
       "retentionLabel": "평균 시청비율(%)"
     },
     "SHORTS": {
@@ -24,8 +24,8 @@
     }
   },
   "ingredientComparison": {
-    "totalReady": 91,
-    "newWorkflowComparable": 1,
+    "totalReady": 92,
+    "newWorkflowComparable": 2,
     "legacyExcluded": 90,
     "lowSampleExcluded": 0,
     "entries": [
@@ -55,6 +55,30 @@
       },
       {
         "format": "SHORTS",
+        "key": "vars:tested",
+        "label": "명시적 시험 변수 적용",
+        "good": 1,
+        "partial": 0,
+        "neutral": 0,
+        "review": 0,
+        "total": 1,
+        "confidence": "가설",
+        "action": "표본 누적 중"
+      },
+      {
+        "format": "LONGFORM",
+        "key": "title:number",
+        "label": "숫자 포함 제목",
+        "good": 1,
+        "partial": 0,
+        "neutral": 0,
+        "review": 0,
+        "total": 1,
+        "confidence": "가설",
+        "action": "표본 누적 중"
+      },
+      {
+        "format": "LONGFORM",
         "key": "vars:tested",
         "label": "명시적 시험 변수 적용",
         "good": 1,
@@ -2197,7 +2221,7 @@
         "confidence": "구 기획(참고)",
         "stages": {
           "impressions": "아래",
-          "ctr": "위",
+          "ctr": "보통",
           "retention": "위",
           "subs": "0명"
         }
@@ -2258,7 +2282,7 @@
         "confidence": "방향만(소표본)",
         "stages": {
           "impressions": "아래",
-          "ctr": "보통",
+          "ctr": "아래",
           "retention": "위",
           "subs": "0명"
         }
@@ -4515,7 +4539,7 @@
         "confidence": "방향만(소표본)",
         "stages": {
           "impressions": "아래",
-          "ctr": "위",
+          "ctr": "보통",
           "retention": "위",
           "subs": "0명"
         }
@@ -4570,8 +4594,8 @@
           "why": "7일 조회 46회 — 100회 미만이라 운과 실력을 가릴 수 없음"
         },
         "twoAxis": {
-          "category": "true_winner",
-          "label": "⭐ 진짜 효자"
+          "category": "underperformed_rest",
+          "label": "💤 부진 (휴식)"
         },
         "disagree": false,
         "unified": "일부 막힘"
@@ -4638,7 +4662,7 @@
         "planning": {
           "label": "보류",
           "verdict": "hold",
-          "why": "작은 표본 — 같은 형식 최근 3편 7일 조회 중앙값 20회(300회 미만), 배수는 참고만"
+          "why": "작은 표본 — 같은 형식 최근 3편 7일 조회 중앙값 22회(300회 미만), 배수는 참고만"
         },
         "twoAxis": {
           "category": "topic_worked_fix_content",
@@ -4941,7 +4965,7 @@
         "confidence": "방향만(소표본)",
         "stages": {
           "impressions": "아래",
-          "ctr": "보통",
+          "ctr": "아래",
           "retention": "아래",
           "subs": "0명"
         }
@@ -5154,7 +5178,7 @@
         "confidence": "방향만(소표본)",
         "stages": {
           "impressions": "아래",
-          "ctr": "보통",
+          "ctr": "아래",
           "retention": "위",
           "subs": "0명"
         }
@@ -5850,7 +5874,7 @@
         "legacyPlan": true,
         "confidence": "구 기획(참고)",
         "stages": {
-          "impressions": "보통",
+          "impressions": "아래",
           "ctr": "아래",
           "retention": "보통",
           "subs": "0명"
@@ -6000,34 +6024,42 @@
         "designDrawerRefs": "기록 없음"
       },
       "results": {
-        "ready": false,
-        "views7d": null,
-        "impressions7d": null,
-        "ctr7d": null,
-        "avgViewSec": null,
-        "avgViewPct": null,
+        "ready": true,
+        "views7d": 112,
+        "impressions7d": 701,
+        "ctr7d": 2.85,
+        "avgViewSec": 333,
+        "avgViewPct": 18.4,
         "stayedPct": null,
-        "subs7d": null
+        "subs7d": 1
       },
       "verdicts": {
         "planning": {
-          "label": "집계 전",
-          "verdict": "pending",
-          "why": "7일 조회 집계 전(공개 10일 뒤 자동으로 받음)"
+          "label": "보류",
+          "verdict": "hold",
+          "why": "작은 표본 — 같은 형식 최근 3편 7일 조회 중앙값 22회(300회 미만), 배수는 참고만"
         },
-        "twoAxis": "기록 없음",
+        "twoAxis": {
+          "category": "topic_worked_fix_content",
+          "label": "🎣 주제는 먹힘 (내용 보완)"
+        },
         "disagree": false,
-        "unified": "집계 전"
+        "unified": "전반 양호"
       },
       "reason": "기록 없음",
       "legacyPlan": false,
       "diagnosis": {
-        "unifiedVerdict": "집계 전",
-        "bottleneck": "7일 성적 집계 전",
-        "lowSample": true,
+        "unifiedVerdict": "전반 양호",
+        "bottleneck": "전반 양호(재현 후보)",
+        "lowSample": false,
         "legacyPlan": false,
-        "confidence": "집계 전",
-        "stages": null
+        "confidence": "비교 가능",
+        "stages": {
+          "impressions": "위",
+          "ctr": "보통",
+          "retention": "보통",
+          "subs": "반응 있음"
+        }
       }
     },
     {

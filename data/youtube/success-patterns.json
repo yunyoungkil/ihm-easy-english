@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-09T06:08:08.617Z",
+  "updatedAt": "2026-12-10T16:05:46.324Z",
   "entries": [
     {
       "id": "Ng6amm9qFrI",
@@ -21,7 +21,28 @@
       "reusableAnalogy": "",
       "source": "ledger-auto",
       "diagnosedAt": "2026-12-09T06:08:08.617Z",
-      "updatedAt": "2026-12-09T06:08:08.617Z"
+      "updatedAt": "2026-12-10T16:05:46.324Z"
+    },
+    {
+      "id": "0YdM-5SACVw",
+      "videoId": "0YdM-5SACVw",
+      "episode": "EP37",
+      "title": "외국인이 영어로 말 걸면 머리가 하얘지는 이유 (틀어 두고 듣는 질문 30개)",
+      "format": "롱폼",
+      "views7d": 112,
+      "status": "가설",
+      "coreSuccessFactor": "소재: 외국인이 영어로 물으면 머리가 하얘지는 순간 — 다 아는 단어로 된 생활 질문 서른 개를 장소 다섯 장 × 소리 규칙 다섯 가지(작아지고·붙고·섞이고·구르고·빠진다)로 귀로 푸는 틀어 놓고 듣는 롱폼(1부 배우며 듣기 + 2부 몰아 듣기, 약 30분 추정)",
+      "stages": {
+        "impressions": "위",
+        "ctr": "보통",
+        "retention": "보통",
+        "subs": "반응 있음"
+      },
+      "reusableHook": "",
+      "reusableAnalogy": "",
+      "source": "ledger-auto",
+      "diagnosedAt": "2026-12-10T16:05:46.324Z",
+      "updatedAt": "2026-12-10T16:05:46.324Z"
     }
   ]
 }

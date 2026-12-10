@@ -1,0 +1,110 @@
+{
+  "videoId": "HupkWAQbLSU",
+  "matchedKeyword": "",
+  "sourceTag": "조사탭-쇼츠-키워드",
+  "analysisModels": [
+    "gemini-4-hydrogen-high"
+  ],
+  "transcriptSource": "whisper-cpp",
+  "collectedVia": [
+    "인사이트 조사탭"
+  ],
+  "studioFoldsHint": 35,
+  "format": "쇼츠",
+  "title": "영어 단어 15 (은행) / 기본 영어 / 기초영어 / 초보영어 / 영어단어카드 / 배경음악 English word",
+  "channelId": "UCqkNQmXMP7xYSFLF7_oIYlQ",
+  "channelTitle": "audio video app",
+  "publishedAt": "2026-02-06T05:58:52Z",
+  "durationSec": 7,
+  "stats": {
+    "viewCount": 146030,
+    "likeCount": 470,
+    "commentCount": 0
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-09T20:24:14.947Z",
+    "outlierRatio": 35,
+    "ratioDenominator": 1268,
+    "ratioPeerCount": 19,
+    "ratioStatus": "ok",
+    "ratioReason": null,
+    "ratioSource": "유튜브 스튜디오",
+    "computedRatio": 115.17
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 0,
+    "keptCount": 0,
+    "droppedByRule": {
+      "ownerOrLink": 0,
+      "praiseOrEmoji": 0,
+      "commercialInquiry": 0,
+      "techComplaint": 0,
+      "tooShort": 0
+    }
+  },
+  "quoteVerification": {
+    "total": 4,
+    "verified": 4,
+    "dropped": 0,
+    "passRate": 100
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "시리즈 번호와 괄호 속 생활 주제(은행)를 전면에 두고, 슬래시(/)로 입문 수준 키워드·시청 포맷(단어카드·배경음악)·영문 태그를 연쇄 나열한 키워드 스택형 훅",
+        "why": "번호 '15'와 '(은행)' 표기로 '부담 없이 한 주제만 빠르게 익힌다'는 완주 가능성을 제시하고, '기본/기초/초보' 반복과 '단어카드·배경음악' 명시가 설명 부담 없는 가벼운 7초 쇼츠 소비를 기대하게 해 초보 학습자의 클릭 저항을 낮춘다.",
+        "quote": "영어 단어 15 (은행) / 기본 영어 / 기초영어 / 초보영어 / 영어단어카드 / 배경음악 English word"
+      },
+      "descriptionPattern": {
+        "structure": "제목 전체를 첫 줄에 그대로 재기재해 핵심 키워드를 고정하고, 빈 줄 구분 후 입문·단어 성격의 해시태그 3개만 배치한 단순 반복 및 최소 태그형 구성",
+        "tags": [
+          "#기본영어",
+          "#기초영어",
+          "#기초단어"
+        ],
+        "quote": "영어 단어 15 (은행) / 기본 영어 / 기초영어 / 초보영어 / 영어단어카드 / 배경음악 English word #기본영어 #기초영어 #기초단어"
+      },
+      "synergy": "제목의 수준·포맷 키워드를 설명란 첫 줄에 동일하게 반복하고 '#기본영어 #기초영어 #기초단어' 해시태그로 학습 난이도와 콘텐츠 성격을 재강조해, 7초 쇼츠에서 입문자 대상 검색 유입과 알고리즘 주제 분류 신호를 일관되게 묶어 준다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "초반 3초 훅 없음 (전체 자막이 마지막 감사 인사 한 문장뿐임)",
+        "quote": ""
+      },
+      "curiosityOpenClose": {
+        "what": "호기심 열기 및 해소 구조 없음 (단일 종료 문장만 존재)",
+        "quote": ""
+      },
+      "causality": {
+        "what": "인과 연결 표현 없음",
+        "quote": ""
+      },
+      "openLoops": [],
+      "patternBreaks": [],
+      "viewerActions": [],
+      "evidenceOrAnalogy": {
+        "what": "비유나 증거 제시 없음",
+        "quote": ""
+      },
+      "speechAndPacing": {
+        "what": "4단어로 구성된 짧고 간결하며 정중한 단일 평서문 어조",
+        "quote": "Thank you for watching."
+      },
+      "endingPayoff": {
+        "what": "시청에 대한 감사 인사로 영상을 마무리함",
+        "quote": "Thank you for watching."
+      }
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": [],
+      "sceneToCommentLinks": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-09T20:24:14.947Z"
+}

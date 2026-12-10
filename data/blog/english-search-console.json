@@ -1,10 +1,10 @@
 {
-  "collectedAt": "2026-12-09T16:04:33.679Z",
+  "collectedAt": "2026-12-10T16:06:28.123Z",
   "site": "sc-domain:d40m.com",
   "host": "english.d40m.com",
   "range": {
-    "startDate": "2026-11-13",
-    "endDate": "2026-12-10"
+    "startDate": "2026-11-14",
+    "endDate": "2026-12-11"
   },
   "totals": {
     "clicks": 0,
@@ -33,7 +33,7 @@
       "position": null,
       "index": {
         "verdict": "NEUTRAL",
-        "coverageState": "발견됨 - 현재 색인이 생성되지 않음",
+        "coverageState": "Google에는 아직 알려지지 않은 URL입니다.",
         "lastCrawlTime": null
       }
     },
@@ -46,7 +46,7 @@
       "position": null,
       "index": {
         "verdict": "NEUTRAL",
-        "coverageState": "Google에는 아직 알려지지 않은 URL입니다.",
+        "coverageState": "발견됨 - 현재 색인이 생성되지 않음",
         "lastCrawlTime": null
       }
     },
@@ -60,6 +60,45 @@
       "index": {
         "verdict": "NEUTRAL",
         "coverageState": "발견됨 - 현재 색인이 생성되지 않음",
+        "lastCrawlTime": null
+      }
+    },
+    {
+      "url": "https://english.d40m.com/2026/12/ep27-s-ending.html",
+      "topicId": "ep27-s-ending",
+      "cluster": null,
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "index": {
+        "verdict": "NEUTRAL",
+        "coverageState": "Google에는 아직 알려지지 않은 URL입니다.",
+        "lastCrawlTime": null
+      }
+    },
+    {
+      "url": "https://english.d40m.com/2026/12/ep38-long-words-beats.html",
+      "topicId": "ep38-long-words-beats",
+      "cluster": null,
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "index": {
+        "verdict": "NEUTRAL",
+        "coverageState": "Google에는 아직 알려지지 않은 URL입니다.",
+        "lastCrawlTime": null
+      }
+    },
+    {
+      "url": "https://english.d40m.com/2026/12/ep36-loanword-pronunciation.html",
+      "topicId": "ep36-loanword-pronunciation",
+      "cluster": null,
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "index": {
+        "verdict": "NEUTRAL",
+        "coverageState": "Google에는 아직 알려지지 않은 URL입니다.",
         "lastCrawlTime": null
       }
     }

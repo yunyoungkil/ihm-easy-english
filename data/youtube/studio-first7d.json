@@ -6202,9 +6202,85 @@
           "views": null
         }
       ]
+    },
+    "0YdM-5SACVw": {
+      "startDate": "2026-11-30",
+      "endDate": "2026-12-06",
+      "fetchedAt": "2026-12-10T16:04:33.497Z",
+      "source": "studio-video-day-table",
+      "impressions": 701,
+      "clicks": 20,
+      "ctrPercent": 2.85,
+      "ctrMethod": "exact-clicks",
+      "viewsSum": 112,
+      "apiViews7d": 112,
+      "windowCheck": {
+        "status": "ambiguous",
+        "best": 0,
+        "diffByShift": {
+          "0": 0,
+          "1": 34,
+          "-1": 0
+        }
+      },
+      "missingDays": [],
+      "uncomputableDays": [],
+      "missingTreatedAsZero": false,
+      "usable": true,
+      "unusableReason": null,
+      "days": [
+        {
+          "date": "2026-11-30",
+          "impressions": 319,
+          "ctrPercent": 1.88,
+          "views": 34
+        },
+        {
+          "date": "2026-12-01",
+          "impressions": 169,
+          "ctrPercent": 3.55,
+          "views": 49
+        },
+        {
+          "date": "2026-12-02",
+          "impressions": 110,
+          "ctrPercent": 3.64,
+          "views": 21
+        },
+        {
+          "date": "2026-12-03",
+          "impressions": 30,
+          "ctrPercent": 6.67,
+          "views": 4
+        },
+        {
+          "date": "2026-12-04",
+          "impressions": 37,
+          "ctrPercent": 2.7,
+          "views": 3
+        },
+        {
+          "date": "2026-12-05",
+          "impressions": 22,
+          "ctrPercent": 4.55,
+          "views": 1
+        },
+        {
+          "date": "2026-12-06",
+          "impressions": 14,
+          "ctrPercent": 0,
+          "views": null
+        },
+        {
+          "date": "2026-12-07",
+          "impressions": 20,
+          "ctrPercent": 0,
+          "views": null
+        }
+      ]
     }
   },
   "failures": {},
   "channelId": "UCwNrEdm2jYAtUlfHVvH3WQw",
-  "updatedAt": "2026-12-08T16:05:47.264Z"
+  "updatedAt": "2026-12-10T16:04:33.497Z"
 }

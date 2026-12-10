@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-11",
   "note": "썸네일·문구·제목 사례집. 읽는 법: npm run packaging-cases(목록 전체) → --show로 고른 3~5개 원본과 그림을 직접 연다. 숫자는 유튜브 연동 실측값.",
   "cases": [
     {
@@ -1180,7 +1180,7 @@
     },
     {
       "id": "auto-sh-fjjwq0qurzs",
-      "status": "active",
+      "status": "archived",
       "addedAt": "2026-12-02",
       "addedBy": "자동 수집 (gemini-3.5-flash-lite)",
       "source": "trend",
@@ -1250,7 +1250,7 @@
     },
     {
       "id": "auto-lf-wbady9xdzfo",
-      "status": "active",
+      "status": "archived",
       "addedAt": "2026-12-02",
       "addedBy": "자동 수집 (gemini-3.5-flash-lite)",
       "source": "trend",
@@ -2689,6 +2689,145 @@
         "xMedian": 0.95,
         "image": "images/packaging-cases/auto-sh-z7mhvjvkilm-contrast.jpg",
         "diff": "대조 영상은 '펜 마스크 기능'이라는 수동 작업 노하우를 다룬 반면, 잘된 영상은 '클로드 AI'를 활용해 귀찮은 자막 작업을 1초 만에 자동화하는 대형 혜택을 다뤘습니다."
+      }
+    },
+    {
+      "id": "auto-lf-8fxqscasg",
+      "status": "active",
+      "addedAt": "2026-12-11",
+      "addedBy": "자동 수집 (gemini-3.5-flash)",
+      "source": "trend",
+      "videoId": "8f_-xQSCASg",
+      "channel": "ITSub잇섭",
+      "genre": "IT·테크",
+      "format": "LONGFORM",
+      "images": [
+        "images/packaging-cases/auto-lf-8fxqscasg-default.jpg"
+      ],
+      "title": "역대급 가격 329만원. 애플 아이폰 듀오 일주일 사용기!",
+      "thumbText": "아이폰 듀오 일주일 사용기",
+      "variants": "",
+      "numbers": {
+        "views": 2867025,
+        "subs": 2840000,
+        "channelMedian": 875102,
+        "xMedian": 3.28,
+        "checkedAt": "2026-12-11",
+        "note": "같은 채널·형식 최근 34편 중앙값 대비(공개 50일째)."
+      },
+      "credit": "mixed",
+      "creditWhy": "대조 영상은 복잡한 펀딩 스트림덱 기기를 다뤄 니즈가 적었던 반면, 잘된 영상은 대중 관심사인 '접히는 아이폰'이라는 파격적 주제에 진짜 실물 같은 완성도 높은 시각화와 329만 원이라는 강렬한 제목 수치를 결합해 대폭발을 이끌어냈습니다.",
+      "analysis": {
+        "synergy": "썸네일은 양손에 들린 아이폰 듀오 시제품 형태와 '일주일 사용기'라는 직관적 텍스트로 시각적 신뢰감을 주고, 제목은 '역대급 가격 329만원'이라는 파격적 액수를 제시해 진위와 성능에 대한 강한 호기심을 유도합니다.",
+        "curiosity": "'애플에서 진짜 접히는 아이폰이 나온 건가?', '329만 원이나 하는 아이폰 듀오를 일주일 동안 쓰면 어떤 느낌일까?'라는 강력한 궁금증 틈새를 형성합니다.",
+        "clickDesire": "상상 속에 있던 대형 대중 주제(폴더블 아이폰)를 마치 실제 출시되어 사용하는 것처럼 입체적으로 직관 확인하고 싶어지는 탐구 심리를 자극합니다.",
+        "camera": "양손으로 접히는 화면을 들고 있는 1인칭 전면 클로즈업 구도로 iOS 아이콘들을 명확히 보여주며, 우측에 크리에이터의 호기심 어린 미소 반응을 배치해 사실감을 더했습니다.",
+        "graphics": "하단 전체에 고대비 형광 노란색 띠와 검은색 고딕 폰트를 배치해 모바일 타임라인에서도 '아이폰 듀오 일주일 사용기' 글자가 한눈에 꽂히도록 디자인했습니다.",
+        "emotion": "애플 신제품 및 폴더블 폼팩터에 대한 기대감과 놀라움, 329만 원이라는 가격에 대한 경악.",
+        "promise": "클릭하면 실제 아이폰 듀오를 일주일 동안 사용하면서 느낀 장단점과 비싼 가격만큼의 가치가 있는지 생생하게 보여줄 것이라는 기대감.",
+        "aiLook": "화면 중앙의 스마트폰 UI 가독성이 매우 뛰어납니다. 하단 자막 텍스트도 복잡함 없이 시원하게 들어와 모바일 화면 최적화가 완성도 높게 이뤄졌습니다.",
+        "eyeOrder": {
+          "first": "양손으로 들고 있는 펼쳐진 아이폰 듀오 디스플레이 화면",
+          "second": "하단 형광 노란색 '아이폰 듀오 일주일 사용기' 자막",
+          "shrink": "배경 레이아웃 및 부수적인 세부 스펙 텍스트 배제"
+        }
+      },
+      "transfer": "대중이 열광하지만 보기 힘든 상상 속 신개념을 '실제 손에 들고 있는 듯한 선명한 시각 자료'와 1줄 텍스트로 시각화해 궁금증을 자극한다.",
+      "notTransferable": "ITSub 잇섭 채널이 보유한 280만 명 급 대형 테크 팬덤 인지도와 정교한 고품질 합성/제작 기법.",
+      "makeWith": [
+        "knowledge/thumbnail-strategy.md#사례집과 제작 자료에서 출발한다"
+      ],
+      "tags": {
+        "emotion": [
+          "호기심",
+          "기대감"
+        ],
+        "device": [
+          "시각적충격",
+          "역할분담"
+        ],
+        "situation": [
+          "개념제품",
+          "대중적주제"
+        ]
+      },
+      "usedIn": [],
+      "contrast": {
+        "videoId": "ThuBAgNRWeI",
+        "title": "펀딩에 또 속냐 잇섭아 ㅋㅋ 70만원짜리 안드로이드+터치스크린 스트림덱 무지성으로 지름;;",
+        "views": 865126,
+        "xMedian": 0.99,
+        "image": "images/packaging-cases/auto-lf-8fxqscasg-contrast.jpg",
+        "diff": "대조 영상은 여러 문장의 유저 반응 자막과 산만한 기기 배치로 시선이 분산된 반면, 잘된 영상은 양손에 든 아이폰 듀오 실물 화면에 시선을 집중시키고 단 1줄의 형광 자막만으로 메시지를 확실하게 전달했습니다."
+      }
+    },
+    {
+      "id": "auto-sh-dcwd1atniis",
+      "status": "active",
+      "addedAt": "2026-12-11",
+      "addedBy": "자동 수집 (gemini-3.5-flash)",
+      "source": "trend",
+      "videoId": "dCWD1aTnIIs",
+      "channel": "조코딩 JoCoding",
+      "genre": "IT·AI",
+      "format": "SHORTS",
+      "images": [
+        "images/packaging-cases/auto-sh-dcwd1atniis-default.jpg"
+      ],
+      "title": "너무 다양하게 발전하고있는 로봇 기술 근황;;;",
+      "thumbText": "발표된 기능에는 촉각 센서, 체온을 37°C까지 올리는 기능, 양안 카메라, 표정 표현, AI 메모리가 포함돼요. / 표정 표현, AI 메모리",
+      "variants": "",
+      "numbers": {
+        "views": 255348,
+        "subs": 756000,
+        "channelMedian": 38446.5,
+        "xMedian": 6.64,
+        "checkedAt": "2026-12-11",
+        "note": "같은 채널·형식 최근 28편 중앙값 대비(공개 13일째)."
+      },
+      "credit": "thumbnail",
+      "creditWhy": "흔한 탁구 로봇 팔을 보여준 대조 영상과 달리, 체온 37도와 촉각 센서가 탑재된 전신 수트 형태의 인간형 로봇 이미지를 배치해 파격적인 시각적 호기심을 불러일으켰습니다.",
+      "analysis": {
+        "synergy": "썸네일은 누워있는 정체불명의 리얼한 로봇 모습을 보여주고, 제목은 '너무 다양하게 발전하고 있는 로봇 기술 근황'이라며 덤덤히 덧붙여 궁금증을 극대화합니다.",
+        "curiosity": "사람 체온(37°C)과 촉각 센서까지 갖춘 이 묘한 모습의 로봇이 진짜 존재하고 작동하는 것인지에 대한 호기심.",
+        "clickDesire": "도대체 어떤 용도로 만들어졌고 얼마나 발전했는지 내 눈으로 직접 확인하고 싶은 심리.",
+        "camera": "상단은 로봇의 실루엣과 텍스트를 크게 비추는 부감 구도, 하단은 진행자의 리액션을 담은 정면 샷으로 위아래 대비 구성.",
+        "graphics": "파란색 둥근 자막 박스로 '표정 표현, AI 메모리' 등 주요 특징을 또렷하게 띄워 시선 집중 유도.",
+        "emotion": "충격, 기이함, 호기심, 기술 발전에 대한 경외감.",
+        "promise": "상상 이상으로 발전한 최신 인간형 로봇의 파격적인 실제 기능 공개.",
+        "aiLook": "작은 모바일 쇼츠 화면에서도 로봇의 형태와 자막 글씨가 한눈에 들어올 정도로 가독성이 뛰어남.",
+        "eyeOrder": {
+          "first": "상단에 누워있는 독특한 피지컬의 로봇 이미지",
+          "second": "파란색 자막 박스(표정 표현, AI 메모리)",
+          "shrink": "하단 서재 배경 및 출처 문구"
+        }
+      },
+      "transfer": "시청자가 눈을 의심할 만한 파격적 비주얼을 상단에 배치하고, '요즘 OO 근황' 식의 덤덤한 제목으로 호기심 틈새를 만든다.",
+      "notTransferable": "IT·최신 기술 분야 특유의 자극적이고 파격적인 해외 로봇 영상 소스.",
+      "makeWith": [
+        "knowledge/thumbnail-strategy.md"
+      ],
+      "tags": {
+        "emotion": [
+          "호기심",
+          "충격"
+        ],
+        "device": [
+          "시각적 충격",
+          "상하 분할"
+        ],
+        "situation": [
+          "쇼츠 비교"
+        ]
+      },
+      "usedIn": [],
+      "contrast": {
+        "videoId": "oA-N0edEiKg",
+        "title": "세계 랭킹 선수를 이겨버린 탁구 로봇",
+        "views": 43801,
+        "xMedian": 1.14,
+        "image": "images/packaging-cases/auto-sh-dcwd1atniis-contrast.jpg",
+        "diff": "대조 영상은 탁구대 앞의 평범한 로봇 팔 구도였으나, 잘된 영상은 체형이 드러나는 독특한 휴머노이드 로봇 비주얼과 '체온 37°C'라는 파격적인 키워드를 상단에 강조했습니다."
       }
     }
   ]

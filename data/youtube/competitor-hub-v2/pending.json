@@ -22,42 +22,12 @@
       "lastReason": ""
     },
     {
-      "videoId": "k7ZeeVv9r50",
-      "multiplier": 15,
-      "capped": false,
-      "sourceTag": "조사탭-쇼츠-실적우수",
-      "query": "",
-      "addedAt": "2026-12-10T02:52:41.337Z",
-      "attempts": 0,
-      "lastReason": ""
-    },
-    {
       "videoId": "8DInj0079TY",
       "multiplier": 2,
       "capped": false,
       "sourceTag": "조사탭-쇼츠-최근",
       "query": "",
       "addedAt": "2026-12-10T02:46:14.782Z",
-      "attempts": 0,
-      "lastReason": ""
-    },
-    {
-      "videoId": "w68lWt1UI78",
-      "multiplier": 14,
-      "capped": false,
-      "sourceTag": "조사탭-쇼츠-키워드",
-      "query": "영어 발음",
-      "addedAt": "2026-12-10T02:46:14.811Z",
-      "attempts": 0,
-      "lastReason": ""
-    },
-    {
-      "videoId": "ZHdox2dotng",
-      "multiplier": 14,
-      "capped": false,
-      "sourceTag": "조사탭-롱폼-키워드",
-      "query": "영어 발음",
-      "addedAt": "2026-12-10T02:46:14.816Z",
       "attempts": 0,
       "lastReason": ""
     },

@@ -1,0 +1,205 @@
+{
+  "videoId": "k7ZeeVv9r50",
+  "matchedKeyword": "",
+  "sourceTag": "조사탭-쇼츠-실적우수",
+  "analysisModels": [
+    "gemini-4-hydrogen-high"
+  ],
+  "transcriptSource": "youtube",
+  "collectedVia": [
+    "인사이트 조사탭"
+  ],
+  "studioFoldsHint": 15,
+  "format": "쇼츠",
+  "title": "평온한 아침을 맞이하는 한 가지 방법 #영어회화 #영어표현",
+  "channelId": "UCk2pRWaCYakOuS1TNTQdwng",
+  "channelTitle": "월트영어 WALT",
+  "publishedAt": "2026-11-03T14:03:07Z",
+  "durationSec": 35,
+  "stats": {
+    "viewCount": 86772,
+    "likeCount": 1050,
+    "commentCount": 7
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-10T15:19:36.638Z",
+    "outlierRatio": 15,
+    "ratioDenominator": 6822,
+    "ratioPeerCount": 23,
+    "ratioStatus": "ok",
+    "ratioReason": null,
+    "ratioSource": "유튜브 스튜디오",
+    "computedRatio": 12.72
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 6,
+    "keptCount": 4,
+    "droppedByRule": {
+      "ownerOrLink": 1,
+      "praiseOrEmoji": 0,
+      "commercialInquiry": 0,
+      "techComplaint": 0,
+      "tooShort": 1
+    }
+  },
+  "quoteVerification": {
+    "total": 27,
+    "verified": 27,
+    "dropped": 0,
+    "passRate": 100
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "일상·자기계발형 해결책 제시('평온한 아침을 맞이하는 한 가지 방법')에 학습 카테고리 해시태그('#영어회화 #영어표현')를 결합하고, 구체적 영어 표현은 숨겨 호기심 공백을 만드는 제목 구조",
+        "why": "영어 공부에 대한 부담 대신 '평온한 아침'이라는 보편적 욕구와 '한 가지 방법'이라는 단일·경량 해결책을 내세워 클릭 장벽을 낮추며, 표현 자체를 가려 35초 쇼츠 안에서 답을 확인하고 싶게 만든다.",
+        "quote": "평온한 아침을 맞이하는 한 가지 방법 #영어회화 #영어표현"
+      },
+      "descriptionPattern": {
+        "structure": "이모지 시각 구분(🔺 제목·출처, 🔵 핵심 표현, ⚽️ 의미 단계, 👉🏻 예문)을 사용한 3단계 확장형 학습 노트 구성. 'break into ~'의 기본 의미(물리적 침입) → 비유적 의미(영상 속 쓰임 명시) → 감정·행동의 돌발 표출 순으로 각 2개씩 영한 예문을 제시하고 출처(Fordham University)와 검색용 해시태그 묶음으로 마무리한다.",
+        "tags": [
+          "#영어인터뷰",
+          "#영어공부",
+          "#영어영상",
+          "#영어토크쇼",
+          "#영어듣기",
+          "#원어민영어회화",
+          "#영어표현",
+          "#영어리스닝",
+          "#영단어",
+          "#영어연설",
+          "#호다코트비"
+        ],
+        "quote": "⚽️ 물리적인 의미를 넘어 비유적인 침범 상황에도 많이 쓰여요. 원치 않는 자극이 비집고 들어오는 상황(영상 속 쓰임)"
+      },
+      "synergy": "제목은 영어 표현을 숨긴 채 '평온한 아침'이라는 라이프스타일 훅으로 35초 쇼츠 유입을 극대화하고, 설명란은 영상 속 핵심 표현('break into ~')을 3단계 의미·예문으로 정리해 저장·재방문 가치를 높인다. 또한 연설 출처(Fordham University)와 인물·장르 해시태그(#호다코트비, #영어연설 등)가 결합돼 쇼츠 바깥의 학습 검색 유입까지 보완한다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "초반 3초에 단호한 금지 명령을 던지고 곧바로 반복해 일상 습관을 정면으로 건드리는 훅",
+        "quote": "Don't use your phone as an alarm clock. Don't do it."
+      },
+      "curiosityOpenClose": {
+        "what": "직설적인 질문으로 이유에 대한 호기심을 연 뒤, 기상 직후 휴대폰을 보며 휘둘리는 상황극으로 즉시 해소함",
+        "quote": "You know why? This is you. Oh my god, the world's falling ap-It's on sale. Oh my god, look at my friend."
+      },
+      "causality": {
+        "what": "폰을 알람으로 쓰지 말아야 할 이유(산만한 정보 유입)에서 알람시계를 사고 아침 루틴을 먼저 끝내라는 해결책으로 인과가 이어짐",
+        "quote": "Don't do it. Go to Best Buy, buy an alarm clock, take your shower, brush your teeth, get your coffee, let the world in when you are ready."
+      },
+      "openLoops": [
+        {
+          "what": "이유를 곧바로 설명하지 않고 짧은 질문으로 시청자의 궁금증을 여는 루프",
+          "quote": "You know why?"
+        },
+        {
+          "what": "시청자를 지목하며 다음에 이어질 묘사가 본인 이야기임을 예고하는 루프",
+          "quote": "This is you."
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "훈계 톤에서 갑자기 1인칭 감탄사와 말 끊김(ap-It's on sale)이 섞인 산만한 속마음 연기로 전환함",
+          "quote": "Oh my god, the world's falling ap-It's on sale. Oh my god, look at my friend."
+        },
+        {
+          "what": "과장된 상황극 직후 첫 번째 금지 문구를 다시 짧게 꽂아 흐름을 정리함",
+          "quote": "Don't do it."
+        }
+      ],
+      "viewerActions": [
+        {
+          "what": "알람시계 구매부터 샤워·양치·커피까지 기상 후 실행할 구체적 루틴을 연속 명령문으로 제시함",
+          "quote": "Go to Best Buy, buy an alarm clock, take your shower, brush your teeth, get your coffee, let the world in when you are ready."
+        },
+        {
+          "what": "확인 의문문으로 공감을 이끌어낸 뒤 주체적으로 외부 정보를 받아들이도록 행동을 촉구함",
+          "quote": "The world's trying to break into your life, right? Let it in when you are ready."
+        }
+      ],
+      "evidenceOrAnalogy": {
+        "what": "스마트폰 알림으로 쏟아지는 외부 소식을 삶에 침입하려는 세상('break into your life')에 비유해 설득력을 높임",
+        "quote": "The world's trying to break into your life, right? Let it in when you are ready."
+      },
+      "speechAndPacing": {
+        "what": "짧은 단문, 단어 중간이 끊기는 급박한 편집 호흡, 쉼표로 이어지는 연속 동작 나열이 구어체 리듬감을 형성함",
+        "quote": "Go to Best Buy, buy an alarm clock, take your shower, brush your teeth, get your coffee, let the world in when you are ready."
+      },
+      "endingPayoff": {
+        "what": "앞선 해결 문구('let the world in when you are ready')를 침입 비유와 함께 변주·재반복하며 핵심 교훈을 회수함",
+        "quote": "The world's trying to break into your life, right? Let it in when you are ready."
+      }
+    },
+    "comments": {
+      "resonated": [
+        {
+          "point": "옳고 그름을 눈치 보지 않고 직접적으로 짚어주는 어른의 태도와 조언에 대한 강한 공감",
+          "quote": "요즘 이런 옳고 그름에 대해 직접 해주는 어른 없다"
+        },
+        {
+          "point": "아침 시간대 스마트폰 사용에 대한 피로감과 현실적 거리감에 대한 동조",
+          "quote": "쟤네는 존나 푹 자나보네 피곤에 쩔어있으면 아침에 폰보기도 싫은데 ㄹㅇ"
+        }
+      ],
+      "painPoints": [
+        {
+          "pain": "바쁜 일상으로 인해 아침에 여유롭게 스마트폰을 스크롤할 시간조차 없는 시간 부족",
+          "quote": "I don't have time to scroll in the morning 😭☠️"
+        },
+        {
+          "pain": "수면 부족과 만성적인 피로로 인해 아침에 스마트폰 화면을 보는 것 자체에 느끼는 부담과 피로감",
+          "quote": "쟤네는 존나 푹 자나보네 피곤에 쩔어있으면 아침에 폰보기도 싫은데 ㄹㅇ"
+        }
+      ],
+      "unanswered": [],
+      "rawVocabulary": [
+        {
+          "word": "피곤에 쩔어있으면",
+          "quote": "쟤네는 존나 푹 자나보네 피곤에 쩔어있으면 아침에 폰보기도 싫은데 ㄹㅇ"
+        },
+        {
+          "word": "존나 푹 자나보네",
+          "quote": "쟤네는 존나 푹 자나보네 피곤에 쩔어있으면 아침에 폰보기도 싫은데 ㄹㅇ"
+        },
+        {
+          "word": "ㄹㅇ",
+          "quote": "쟤네는 존나 푹 자나보네 피곤에 쩔어있으면 아침에 폰보기도 싫은데 ㄹㅇ"
+        },
+        {
+          "word": "잠식되는 중",
+          "quote": "이미 세상은 AI에 잠식되는 중 AI는 신이니까"
+        },
+        {
+          "word": "don't have time to scroll",
+          "quote": "I don't have time to scroll in the morning 😭☠️"
+        }
+      ],
+      "sceneToCommentLinks": [
+        {
+          "cause": "화자가 옳고 그름에 대해 직접적이고 단호하게 의견을 전하는 장면(댓글 내용 기반 추론)",
+          "reaction": "요즘 이런 말을 직접 해주는 어른이 없다며 높은 공감과 지지를 보임",
+          "quote": "요즘 이런 옳고 그름에 대해 직접 해주는 어른 없다"
+        },
+        {
+          "cause": "아침에 일어나 스마트폰을 스크롤하는 상황·습관을 다룬 장면(댓글 내용 기반 추론)",
+          "reaction": "아침에는 스크롤할 시간도 없고 피곤해서 폰 보기도 싫다며 현실과 다르다는 반응을 보임",
+          "quote": "I don't have time to scroll in the morning 😭☠️"
+        },
+        {
+          "cause": "아침 기상 후 스마트폰을 보는 모습이나 습관 묘사 장면(댓글 내용 기반 추론)",
+          "reaction": "푹 자야 아침에 폰을 볼 여유가 생긴다며 피곤한 일상과 대비해 자조적으로 반응함",
+          "quote": "쟤네는 존나 푹 자나보네 피곤에 쩔어있으면 아침에 폰보기도 싫은데 ㄹㅇ"
+        },
+        {
+          "cause": "AI 관련 주제 또는 AI의 영향력을 언급한 장면(댓글 내용 기반 추론)",
+          "reaction": "세상이 이미 AI에 잠식되고 있으며 AI가 신과 같다는 과장 섞인 체념·찬양 반응을 보임",
+          "quote": "이미 세상은 AI에 잠식되는 중 AI는 신이니까"
+        }
+      ]
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-10T15:19:36.638Z"
+}

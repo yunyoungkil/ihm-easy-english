@@ -5,7 +5,7 @@ markmap:
 ---
 
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
-# 전체 운영 연결 지도 (2026-12-10 19:20 KST)
+# 전체 운영 연결 지도 (2026-12-10 19:43 KST)
 
 ## 🔁 유튜브 영상 루프 (Y1 → Y2 → Y3 → Y3-검수 → Y4 → Y4-검수 → Y5-검수 → Y5 → Y6)
 ### 🧭 시작: 새 편 기획을 시작할 때 · 재료는 매일 새벽 1시 자동 수집
@@ -736,15 +736,17 @@ markmap:
   - [🟢 가동 ✅] 영어 블로그 4단계 흐름 연결 — 영어 블로그 4단계·구글 서치 콘솔 수집 도구 연결 완료
   - [🟢 가동 ✅] ② 쓰인 카드 숨김 분리 & 성적 추적·복구 알림 (15~25분) — 대표님 숨김 분리(setDrawerItemHidden)·성적 좋음 자동 숨김 해제(재숨김 방지)·성적 저조 삭제 잠금 해제
 - 붙는 스킬: 없음 (코드/규칙 직접 실행)
-- 돌아가는 도구 (3)
+- 돌아가는 도구 (4)
   - 구글 서치 콘솔 수집 (가전·영어) (`search-console.mjs`)
   - 쿠팡 실적 수집 (`coupang-reports.mjs`)
+  - 애드센스 읽기 전용 수집·경고 감시 (`adsense-reports.mjs`)
   - 브리핑 상태 요약 (`blog-status.mjs`)
-- 끌어오는 데이터 (입력 1 · 출력 4)
+- 끌어오는 데이터 (입력 1 · 출력 5)
   - 입력: 발행 글 주소 목록 (`tech-posts.json`)
   - 출력: 구글 색인·노출·클릭 (`search-console.json`)
   - 출력: 영어 블로그 구글 실측 (`english-search-console.json`)
   - 출력: 쿠팡 실적 (비공개 드라이브) (`coupang-reports.json`)
+  - 출력: 애드센스 실적·경고 (비공개 드라이브) (`adsense-reports.json`)
   - 출력: 지식서랍 B4 블로그 30일 서치 콘솔 분리 검증 (`design-drawer.json`)
 - 참고자료·규칙 (1)
   - 색인 벽·실적 기준 (`blog-operations.md`)
@@ -769,9 +771,10 @@ markmap:
   - 7일 경과·경고 판정 (`blog-status.mjs`)
   - 멈춤 상태 저장 (`blog-store.mjs`)
   - 멈춤 해제 대표님 명시 승인 도장(npm run blog-resume) (`blog-resume.mjs`)
-- 끌어오는 데이터 (입력 3 · 출력 1)
+- 끌어오는 데이터 (입력 4 · 출력 1)
   - 입력: 무인 실행 결과 이력(멈춤·경고 판단) (`tech-runs.json`)
   - 입력: 쿠팡 실적(주간 점검) (`coupang-reports.json`)
+  - 입력: 애드센스 경고·실적(주간 점검) (`adsense-reports.json`)
   - 입력: 서치 콘솔·애드센스·쿠팡 점검표 (`signal-checks.json`)
   - 출력: 경고 시 멈춤 상태 기록 (`tech-paused.json`)
 - 참고자료·규칙 (1)

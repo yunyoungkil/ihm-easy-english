@@ -130,7 +130,7 @@ export function preCommitPlan(changed) {
 // ---- 담으면 안 되는 파일 (2026-12-04 사용자: 결정적 검사는 코드로) ----------------------------
 // AGENTS.md 0번 5항: 비밀번호·키 파일, 대용량 미디어, 참고자료는 담지 않는다. 전에는 .gitignore만 막아 `git add -f`로 담기면 못 막았다.
 export const MAX_NEW_FILE_BYTES = 10 * 1024 * 1024; // allow-literal: 새로 담는 파일 상한(옛 대용량 미디어 사고 방지)
-const SECRET_PATH_RE = /(^|\/)(\.env(\..*)?|client_secret[^/]*\.json|[^/]*oauth-token[^/]*\.json|coupang-reports\.json|[^/]*\.(pem|key|p12))$/i;
+const SECRET_PATH_RE = /(^|\/)(\.env(\..*)?|client_secret[^/]*\.json|[^/]*oauth-token[^/]*\.json|coupang-reports\.json|adsense-reports\.json|[^/]*\.(pem|key|p12))$/i;
 const REFERENCE_PATH_RE = /^(public\/reference\/|\.playwright-mcp\/)|(^|\/)\.hyperframes\//;
 const MEDIA_EXT_RE = /\.(mp4|mov|webm|mkv|avi|wav|mp3|m4a|flac)$/i;
 

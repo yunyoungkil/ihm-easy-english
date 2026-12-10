@@ -612,6 +612,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'data/blog/search-console.json', label: '구글 색인·노출·클릭'},
       {path: 'data/blog/english-search-console.json', label: '영어 블로그 구글 실측', optional: true},
       {path: 'output/blog/private/coupang-reports.json', label: '쿠팡 실적 (비공개 드라이브)', optional: true},
+      {path: 'output/blog/private/adsense-reports.json', label: '애드센스 실적·경고 (비공개 드라이브)', optional: true},
       {path: 'data/youtube/design-drawer.json', label: '지식서랍 B4 블로그 30일 서치 콘솔 분리 검증', optional: true},
     ],
     refsAndRules: [
@@ -620,6 +621,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     scripts: [
       {path: 'scripts/blog/search-console.mjs', label: '구글 서치 콘솔 수집 (가전·영어)'},
       {path: 'scripts/blog/coupang-reports.mjs', label: '쿠팡 실적 수집'},
+      {path: 'scripts/blog/adsense-reports.mjs', label: '애드센스 읽기 전용 수집·경고 감시'},
       {path: 'scripts/blog/blog-status.mjs', label: '브리핑 상태 요약'},
     ],
     checks: [
@@ -640,6 +642,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     dataInputs: [
       {path: 'data/blog/tech-runs.json', label: '무인 실행 결과 이력(멈춤·경고 판단)'},
       {path: 'output/blog/private/coupang-reports.json', label: '쿠팡 실적(주간 점검)', optional: true},
+      {path: 'output/blog/private/adsense-reports.json', label: '애드센스 경고·실적(주간 점검)', optional: true},
       {path: 'data/blog/signal-checks.json', label: '서치 콘솔·애드센스·쿠팡 점검표'},
     ],
     dataOutputs: [

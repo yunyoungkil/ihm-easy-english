@@ -1861,9 +1861,9 @@
       "pc": "DESKTOP-GPI3LM1",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-10T18:05:12+09:00",
+      "evidence": "43e83fc6: UA9AKL2 미커밋 짝 파일 10개(design-drawer.mjs·pc-sync.mjs·briefing-sync.mjs·studio-auto-ingest.mjs·make-desktop-icon.ps1·정책·시험 4종) 커밋·푸시 완료, npm test 1524/1524 및 test-client-syntax.mjs 통과 확인(.env.example은 커밋 가드 정책으로 제외)",
       "route": "now",
       "comments": [
         {

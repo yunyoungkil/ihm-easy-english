@@ -474,6 +474,46 @@
           "scripts/tests/work-memo.test.mjs"
         ]
       }
+    },
+    {
+      "id": "rep-20261210-drawer-uncommitted",
+      "stage": "S_REVIEW",
+      "relatedStages": [
+        "Y1"
+      ],
+      "memoId": "bug-20261210-1",
+      "discussionRef": {
+        "id": "2026-12-09-plan-drawer-edit-and-external-ai",
+        "key": "_전체"
+      },
+      "symptom": "0fa1ec6e 커밋에 youtube-analytics-server.mjs만 올라가고 짝 파일(scripts/design-drawer.mjs 등 10개)이 UA9AKL2에 미커밋으로 남아 다른 PC(DESKTOP-GPI3LM1)에서 포트 3001 대시보드 서버가 기동 실패",
+      "cause": "기능 구현 후 일부 파일만 선택 스테이징되어 서버 파일과 짝 모듈·시험·정책 파일이 원격과 어긋남",
+      "fix": {
+        "commits": [
+          "43e83fc6"
+        ],
+        "files": [
+          "scripts/design-drawer.mjs",
+          "scripts/pc-sync.mjs",
+          "scripts/briefing-sync.mjs",
+          "scripts/studio-auto-ingest.mjs",
+          "scripts/make-desktop-icon.ps1",
+          "scripts/tests/design-drawer.test.mjs",
+          "scripts/tests/owner-write-push.test.mjs",
+          "scripts/tests/dashboard-fixes.test.mjs",
+          "scripts/tests/pc-sync.test.mjs",
+          "knowledge/playbooks/design-drawer-policy.md"
+        ]
+      },
+      "verify": {
+        "type": "test",
+        "files": [
+          "scripts/tests/design-drawer.test.mjs",
+          "scripts/tests/owner-write-push.test.mjs",
+          "scripts/tests/dashboard-fixes.test.mjs",
+          "scripts/tests/pc-sync.test.mjs"
+        ]
+      }
     }
   ]
 }

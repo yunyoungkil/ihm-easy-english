@@ -17,7 +17,7 @@ export const ALLOWED_TAGS = Object.freeze(['유튜브', '가전블로그', '영�
 export const DEFAULT_STORE_REL = path.posix.join('data', 'keywords', 'pillar1-keywords.json');
 export const DEFAULT_CHANNEL_SEEDS = Object.freeze({
   '유튜브': ['영어 발음', '영어 듣기'],
-  '가전블로그': ['교통카드 안됨', '가전 설치 공간'],
+  '가전블로그': ['교통카드 안됨', '세탁기 설치'],
   '영어블로그': ['영어 발음 규칙', '영어 묵음'],
 });
 export const IDEA_SEED_COUNT = 3; // allow-literal: 2026-12-05 대표님 결정, 하루 아이디어 키워드 2~3개(최대 3)
@@ -144,6 +144,8 @@ export async function fetchNaverBrowserAutocomplete(seeds = [], {delayMs = 120, 
 
     let latestAcItems = [];
     let currentSeed = '';
+    let receivedResponse = false;
+    const emptyConfirmedSeeds = [];
     page.on('response', async (resp) => {
       try {
         if (!resp.url().includes('ac.search.naver.com')) return;
@@ -151,6 +153,7 @@ export async function fetchNaverBrowserAutocomplete(seeds = [], {delayMs = 120, 
         const txt = await resp.text();
         const jsonStr = txt.replace(/^[^(]*\(/, '').replace(/\);?\s*$/, '');
         const parsed = JSON.parse(jsonStr);
+        receivedResponse = true;
         const groups = Array.isArray(parsed?.items) ? parsed.items : [];
         const flat = [];
         for (const g of groups) {
@@ -167,13 +170,14 @@ export async function fetchNaverBrowserAutocomplete(seeds = [], {delayMs = 120, 
     await page.goto('https://www.naver.com', {waitUntil: 'domcontentloaded', timeout: 20_000});
     const initialBody = await page.locator('body').innerText().catch(() => '');
     if (CAPTCHA_RE.test(initialBody)) {
-      return {blocked: true, reason: '네이버 접속 시 보안문자/차단 화면 감지', results: out};
+      return {blocked: true, reason: '네이버 접속 시 보안문자/차단 화면 감지', results: out, emptyConfirmedSeeds};
     }
 
     for (let i = 0; i < seeds.length; i += 1) {
       const seed = seeds[i];
       latestAcItems = [];
       currentSeed = seed;
+      receivedResponse = false;
       const input = page.locator('input#query').first();
       await input.click({timeout: 10_000});
       await input.fill('');
@@ -182,7 +186,7 @@ export async function fetchNaverBrowserAutocomplete(seeds = [], {delayMs = 120, 
 
       const bodyText = await page.locator('body').innerText().catch(() => '');
       if (CAPTCHA_RE.test(bodyText)) {
-        return {blocked: true, reason: `네이버 자동완성 중 보안문자 감지(${seed})`, results: out};
+        return {blocked: true, reason: `네이버 자동완성 중 보안문자 감지(${seed})`, results: out, emptyConfirmedSeeds};
       }
 
       if (!latestAcItems.length) {
@@ -208,9 +212,10 @@ export async function fetchNaverBrowserAutocomplete(seeds = [], {delayMs = 120, 
       }
 
       out.set(seed, latestAcItems);
+      if (!latestAcItems.length && receivedResponse) emptyConfirmedSeeds.push(seed);
       if (i < seeds.length - 1) await sleep(gapMs);
     }
-    return {blocked: false, results: out};
+    return {blocked: false, results: out, emptyConfirmedSeeds};
   } finally {
     if (browser) await browser.close().catch(() => {});
   }
@@ -573,6 +578,7 @@ export async function runNaverAuto({
   const room = Math.max(0, DAILY_SEED_CAP - Number(store.dailyUsage[today] || 0));
   const seeds = need.slice(0, room);
   let results = new Map();
+  let emptyConfirmedSeeds = [];
   let blocked = false;
   let failure = '';
   let reason = '';
@@ -582,6 +588,7 @@ export async function runNaverAuto({
     try {
       const res = await d.fetchNaverBrowserAutocomplete(seeds, {gapMs: REQUEST_GAP_MS});
       results = res?.results instanceof Map ? res.results : new Map();
+      emptyConfirmedSeeds = Array.isArray(res?.emptyConfirmedSeeds) ? res.emptyConfirmedSeeds : [];
       blocked = Boolean(res?.blocked);
       if (blocked) reason = String(res?.reason || '네이버 자동완성 보안문자 감지');
     } catch (err) {
@@ -592,9 +599,12 @@ export async function runNaverAuto({
   // 검색어와 상관없는 결과(12/03 '영어 발음' → 영화·영화순위)는 저장하지 않는다(2026-12-06). 지난 값은 그대로 두고 다음에 다시 받는다.
   const unrelated = seeds.filter((s) => (results.get(s) || []).length > 0 && !naverAcRelevance(results.get(s), s).ok);
   const got = seeds.filter((s) => (results.get(s) || []).length > 0 && !unrelated.includes(s));
-  const empty = seeds.filter((s) => results.has(s) && !(results.get(s) || []).length);
+  const emptyConfirmedSet = new Set(emptyConfirmedSeeds);
+  // 정상 응답으로 0개가 확인된 시드는 14일 쿨다운(emptyConfirmed: true)을 남겨 매일 무한 재시도를 막는다(2026-12-10).
+  const emptyConfirmed = !blocked && !failure ? seeds.filter((s) => results.has(s) && !(results.get(s) || []).length && emptyConfirmedSet.has(s)) : [];
+  const emptyUnconfirmed = seeds.filter((s) => results.has(s) && !(results.get(s) || []).length && !emptyConfirmed.includes(s));
   if (!reason && unrelated.length) reason = `검색어와 상관없는 결과라 저장하지 않은 시드: ${unrelated.map((s) => `${s}(${(results.get(s) || []).slice(0, 2).join('·')})`).join(', ')}`;
-  if (!reason && empty.length) reason = `자동완성 항목이 0개라 저장하지 않은 시드: ${empty.join(', ')}`;
+  if (!reason && emptyUnconfirmed.length) reason = `자동완성 항목이 0개라 저장하지 않은 시드: ${emptyUnconfirmed.join(', ')}`;
   if (!reason && seeds.length < need.length) reason = `하루 상한으로 ${need.length - seeds.length}개는 다음에 받음`;
 
   store = await readStore(storePath); // 브라우저가 도는 동안 다른 곳이 쓴 것을 지우지 않게 저장 직전에 다시 읽는다
@@ -605,8 +615,14 @@ export async function runNaverAuto({
       if (rec?.seed === seed) rec.autocompleteCounts = {...(rec.autocompleteCounts || {}), naver: items.length};
     }
   }
+  for (const seed of emptyConfirmed) {
+    store.cache[`naver-ac:${seed}`] = {fetchedAt: now.toISOString(), items: [], emptyConfirmed: true};
+    for (const rec of store.seeds) {
+      if (rec?.seed === seed) rec.autocompleteCounts = {...(rec.autocompleteCounts || {}), naver: 0};
+    }
+  }
   store.dailyUsage[today] = Number(store.dailyUsage[today] || 0) + results.size;
-  const record = {at: now.toISOString(), pc, seeds, collected: got.length, blocked, reason};
+  const record = {at: now.toISOString(), pc, seeds, collected: got.length, blocked, reason, ...(emptyConfirmed.length ? {emptyConfirmed} : {})};
   store.naverAutoRuns = [...store.naverAutoRuns, record].slice(-NAVER_AUTO_KEEP);
   store.updatedAt = now.toISOString();
   await writeStore(storePath, store);

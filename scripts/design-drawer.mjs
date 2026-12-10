@@ -129,17 +129,17 @@ export const KNOWLEDGE_BLOG_MIN_DAYS = 30; // allow-literal: 블로그 서치 �
 export const KNOWLEDGE_COMBO_MIN_SIZE = 2; // allow-literal: 통한 조합 시너지 최소 카드 수 2장(지식서랍 5-2 확정)
 export const AGENT_DRAWER_VERIFY_RULE = '열람 수칙(2026-12-08): 그대로 흡수 금지 → ① 최신 공식 정책·사실 팩트체크 ② 우리 채널(3060 국내파·안전선 23개·실측) 대조 ③ 답할 때 "우리한테 쓸 것 / 사실과 다르거나 안 맞아 버릴 것"을 근거와 함께 짧게 나눠 보고';
 export const KNOWLEDGE_SOURCE_INDEX = Object.freeze([
-  {id: 'wiki-voice-card', kind: 'wiki', title: '대표님 말하기 결 카드', path: 'knowledge/creator-voice-card.md', stages: ['Y2', 'Y3'], categories: ['강의·노하우'], note: '담백한 입말·진행자 전개 무기 예시'},
-  {id: 'wiki-pedagogy', kind: 'wiki', title: '쉽게 이해시키는 설명 도구 서랍', path: 'knowledge/pedagogy-toolbox-2026-11-26.md', stages: ['Y2', 'Y3'], categories: ['강의·노하우'], note: '6개 영어 채널 실측 설명 무기 5종'},
-  {id: 'wiki-effects', kind: 'wiki', title: '영상 효과 50가지 참고 도구 상자', path: 'knowledge/video-effects-toolbox-2026-11-23.md', stages: ['Y3', 'Y4'], categories: ['모션그래픽', '화면 구성'], note: '촬영·편집·빛·색 연출 기법 서랍'},
-  {id: 'wiki-click-refs', kind: 'wiki', title: '클릭 사례 모음', path: 'knowledge/click-references.md', stages: ['Y2', 'Y3'], categories: ['화면 구성'], note: '타 분야 클릭 심리·제목·썸네일 사례'},
-  {id: 'wiki-ai-craft', kind: 'wiki', title: 'AI 티 제거 제작 공예·레퍼런스 5축', path: 'knowledge/ai-craft-research-2026-11-21.md', stages: ['Y3', 'Y4'], categories: ['화면 구성', '색'], note: '실사·영상·이미지 공예 및 5축 분석'},
-  {id: 'wiki-visual-refs', kind: 'wiki', title: '레퍼런스 영상 비주얼 분석 기록', path: 'knowledge/visual-reference-analysis.md', stages: ['Y3', 'Y4'], categories: ['화면 구성', '모션그래픽'], note: '경쟁/레퍼런스 화면 구성·모션 누적'},
-  {id: 'wiki-blog-seo', kind: 'wiki', title: '블로그 SEO·키워드·제휴 실증 자료집', path: 'knowledge/blog-seo-affiliate-research-2026-11-26.md', stages: ['B2', 'E2'], categories: ['강의·노하우'], note: '구글·네이버·제휴 블로그 실증 근거'},
-  {id: 'ref-anthropic-intro', kind: 'reference', title: '모션·타이포 인트로 레퍼런스', path: 'public/reference/anthropic_intro.gif', stages: ['Y3', 'Y4'], categories: ['모션그래픽', '글자 모양'], note: '미연결 외부 참고자료 · 인트로 모션 참고'},
-  {id: 'ref-blog-benchmarks', kind: 'reference', title: '블로그 상위 글 벤치마크 22편 참고 폴더', path: 'public/reference/blog-benchmarks-2026-11-28', stages: ['B2', 'E2'], categories: ['강의·노하우'], note: '미연결 외부 참고자료 · 상위 글 호흡 참고'},
-  {id: 'ref-video-editing-8', kind: 'reference', title: '영상 스토리텔링·호흡·색감·편집 분석 8편', path: 'public/reference/analysis_reference/영상편집에 관한 분석 자료', stages: ['Y2', 'Y3', 'Y4'], categories: ['화면 구성', '모션그래픽', '색'], note: '미연결 외부 참고자료 · 편집 분석 문서 8편'},
-  {id: 'ref-kallaway-storytelling', kind: 'reference', title: '칼라웨이 유튜브 성장·스토리텔링·연출 분석 8편', path: 'public/reference/analysis_reference/분석완료/Kallaway_유튜브성장_스토리텔링_연출벤치마킹', stages: ['Y2', 'Y3'], categories: ['강의·노하우'], note: '외부 참고자료 · 스토리텔링 전개·시청 심리 8편 (제목·썸네일 규칙 동결 유지)'},
+  {id: 'wiki-voice-card', kind: 'wiki', title: '대표님 말하기 결 카드', path: 'knowledge/creator-voice-card.md', stages: ['Y2', 'Y3'], categories: ['강의·노하우'], tags: ['대본·스토리텔링', '강의·노하우'], note: '담백한 입말·진행자 전개 무기 5종·어미 교차 예시'},
+  {id: 'wiki-pedagogy', kind: 'wiki', title: '쉽게 이해시키는 설명 도구 서랍', path: 'knowledge/pedagogy-toolbox-2026-11-26.md', stages: ['Y2', 'Y3'], categories: ['강의·노하우'], tags: ['강의·노하우', '대본·스토리텔링'], note: '6개 영어 채널 실측 설명 무기 5종·비유·이해 호흡'},
+  {id: 'wiki-effects', kind: 'wiki', title: '영상 효과·카메라 샷 참고 도구 상자', path: 'knowledge/video-effects-toolbox-2026-11-23.md', stages: ['Y3', 'Y4'], categories: ['모션그래픽', '화면 구성'], tags: ['모션·전환', '화면 구도·레이아웃', '편집 호흡'], note: '영상 효과 50종 + 카메라 샷 14종(인물 실사·2D 모션 번역)·편집·빛·색 연출 사전'},
+  {id: 'wiki-click-refs', kind: 'wiki', title: '클릭 사례 모음', path: 'knowledge/click-references.md', stages: ['Y2', 'Y3'], categories: ['화면 구성'], tags: ['썸네일·후킹', '화면 구도·레이아웃'], note: '타 분야 클릭 심리·제목·썸네일 실전 사례 모음'},
+  {id: 'wiki-ai-craft', kind: 'wiki', title: 'AI 티 제거 제작 공예·레퍼런스 5축', path: 'knowledge/ai-craft-research-2026-11-21.md', stages: ['Y3', 'Y4'], categories: ['화면 구성', '색'], tags: ['화면 구도·레이아웃', '색·배색', '자막·타이포'], note: '실사·영상·이미지 공예 및 레이아웃·색·시선 5축 분석'},
+  {id: 'wiki-visual-refs', kind: 'wiki', title: '레퍼런스 영상 비주얼 분석 기록', path: 'knowledge/visual-reference-analysis.md', stages: ['Y3', 'Y4'], categories: ['화면 구성', '모션그래픽'], tags: ['화면 구도·레이아웃', '모션·전환', '편집 호흡'], note: '경쟁/레퍼런스 화면 구성·모션·카메라 누적 분석'},
+  {id: 'wiki-blog-seo', kind: 'wiki', title: '블로그 SEO·키워드·제휴 실증 자료집', path: 'knowledge/blog-seo-affiliate-research-2026-11-26.md', stages: ['B2', 'E2'], categories: ['강의·노하우'], tags: ['강의·노하우'], note: '구글·네이버·애드센스·쿠팡 제휴 블로그 실증 근거'},
+  {id: 'ref-anthropic-intro', kind: 'reference', title: '모션·타이포 인트로 레퍼런스', path: 'public/reference/anthropic_intro.gif', stages: ['Y3', 'Y4'], categories: ['모션그래픽', '글자 모양'], tags: ['모션·전환', '자막·타이포'], note: '외부 참고자료 · 미니멀 타이포 인트로 모션 참고'},
+  {id: 'ref-blog-benchmarks', kind: 'reference', title: '블로그 상위 글 벤치마크 22편 참고 폴더', path: 'public/reference/blog-benchmarks-2026-11-28', stages: ['B2', 'E2'], categories: ['강의·노하우'], tags: ['강의·노하우', '대본·스토리텔링'], note: '외부 참고자료 · 상위 블로그 글 호흡·비교표 구조 참고'},
+  {id: 'ref-video-editing-8', kind: 'reference', title: '영상 스토리텔링·호흡·색감·편집 분석 8편', path: 'public/reference/analysis_reference/영상편집에 관한 분석 자료', stages: ['Y2', 'Y3', 'Y4'], categories: ['화면 구성', '모션그래픽', '색'], tags: ['편집 호흡', '색·배색', '대본·스토리텔링'], note: '외부 참고자료 · 스토리텔링·편집 호흡·색감 분석 문서 8편'},
+  {id: 'ref-kallaway-storytelling', kind: 'reference', title: '칼라웨이 유튜브 성장·스토리텔링·연출 분석 8편', path: 'public/reference/analysis_reference/분석완료/Kallaway_유튜브성장_스토리텔링_연출벤치마킹', stages: ['Y2', 'Y3'], categories: ['강의·노하우'], tags: ['대본·스토리텔링', '썸네일·후킹', '강의·노하우'], note: '외부 참고자료 · 스토리텔링 전개·시청 심리·화면 차별화 8편'},
 ]);
 
 const BLOG_STAGE_RE = /블로그|SEO|서치콘솔|애드센스|쿠팡|가전|포스팅|글쓰기/i;

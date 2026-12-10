@@ -1921,3 +1921,14 @@ test('시각·모션 통합 루프 태그 자동 추천(실시간 프롬프트 �
     rmSync(dir, {recursive: true, force: true});
   }
 });
+
+test('지식서랍 통합 태그·한 줄 요약(2026-12-10): 기존 위키·외부 참고 11건 모두에 note·tags·categories가 채워져 있다', () => {
+  assert.equal(KNOWLEDGE_SOURCE_INDEX.length, 11);
+  for (const entry of KNOWLEDGE_SOURCE_INDEX) {
+    assert.ok(typeof entry.note === 'string' && entry.note.trim().length >= 8, `${entry.id} 한 줄 요약 누락`);
+    assert.ok(Array.isArray(entry.tags) && entry.tags.length >= 1, `${entry.id} 공통 태그 누락`);
+    assert.ok(Array.isArray(entry.categories) && entry.categories.length >= 1, `${entry.id} 분류 누락`);
+  }
+  const effects = KNOWLEDGE_SOURCE_INDEX.find((x) => x.id === 'wiki-effects');
+  assert.match(effects.note, /카메라 샷 14종/);
+});

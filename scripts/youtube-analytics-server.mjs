@@ -2652,6 +2652,8 @@ let gPlanSort = 'stage';
 let gPlanSelectedKey = null;
 let gPlanNoteStatus = '';
 let gDrawerCatFilter = 'ALL';
+let gDrawerSearchQuery = '';
+let gDrawerComposing = false;
 let gDrawerShowHidden = false;
 let gDrawerSelectedIds = [];
 let gDrawerInputKind = 'video';
@@ -4196,18 +4198,38 @@ function renderKnowledgeDrawerCardHtml() {
   const drawerItems = Array.isArray(gDesignDrawer?.items) ? gDesignDrawer.items : [];
   const customIntents = Array.isArray(gDesignDrawer?.customIntents) ? gDesignDrawer.customIntents : [];
   const usedCats = [];
+  const sourceIndex = Array.isArray(gDesignDrawer?.sourceIndex) ? gDesignDrawer.sourceIndex : [];
   drawerItems.forEach((it) => {
     (Array.isArray(it.categories) ? it.categories : ['기타']).forEach((c) => {
       if (c && !usedCats.includes(c)) usedCats.push(c);
     });
   });
-  const drawerCats = drawerItems.length ? ['ALL', ...usedCats] : [];
+  sourceIndex.forEach((s) => {
+    (Array.isArray(s.categories) ? s.categories : []).forEach((c) => {
+      if (c && !usedCats.includes(c)) usedCats.push(c);
+    });
+  });
+  const drawerCats = (drawerItems.length || sourceIndex.length) ? ['ALL', ...usedCats] : [];
   const hiddenItems = drawerItems.filter((it) => it.hidden === true);
   const lowPerfHiddenCount = hiddenItems.filter((it) => it.verdict === 'hold' || it.status === 'hold').length;
   const visibleItems = gDrawerShowHidden ? drawerItems : drawerItems.filter((it) => it.hidden !== true);
-  const filteredDrawer = gDrawerCatFilter === 'ALL'
-    ? visibleItems
-    : visibleItems.filter((it) => (Array.isArray(it.categories) && it.categories.length ? it.categories : ['기타']).includes(gDrawerCatFilter));
+  const qNorm = String(gDrawerSearchQuery || '').trim().toLowerCase();
+  const matchesDrawerItem = (it) => {
+    const cats = Array.isArray(it.categories) && it.categories.length ? it.categories : ['기타'];
+    if (gDrawerCatFilter !== 'ALL' && !cats.includes(gDrawerCatFilter)) return false;
+    if (!qNorm) return true;
+    const an = it.analysis && typeof it.analysis === 'object' ? it.analysis : {};
+    const hay = [
+      it.title, it.memo, it.source, it.id,
+      cats.join(' '),
+      (Array.isArray(it.intentTags) ? it.intentTags : []).join(' '),
+      an.summary, an.applyTo3060,
+      ...(Array.isArray(an.principles) ? an.principles : []),
+      ...(Array.isArray(an.techniques) ? an.techniques.map((t) => typeof t === 'string' ? t : (t?.name || '') + ' ' + (t?.how || '')) : []),
+    ].filter(Boolean).join(' ').toLowerCase();
+    return hay.includes(qNorm);
+  };
+  const filteredDrawer = visibleItems.filter(matchesDrawerItem);
   const kindMeta = [
     ['video', '🎬 유튜브·영상', '유튜브·영상 링크 또는 PC 파일 경로'],
     ['image', '🖼️ 이미지', '이미지 링크 입력 또는 아래 파일 선택'],
@@ -4228,7 +4250,6 @@ function renderKnowledgeDrawerCardHtml() {
     .slice(0, Math.max(0, queueBatchSize - requestedCount));
   const totalPicked = requestedCount + gDrawerSelectedIds.length;
   const capReached = totalPicked >= queueBatchSize;
-  const sourceIndex = Array.isArray(gDesignDrawer?.sourceIndex) ? gDesignDrawer.sourceIndex : [];
   return '<div class="bento-card col-12" style="background:#090e18;border:1px solid rgba(56,189,248,0.28);padding:16px 20px">' +
     '<div class="card-header" style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">' +
       '<div>' +
@@ -4311,7 +4332,11 @@ function renderKnowledgeDrawerCardHtml() {
     '</div>' +
     '<div style="border-top:1px solid var(--border-subtle);padding-top:10px">' +
       (drawerCats.length ? '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px">' +
-        '<span class="card-subtext" style="font-size:11.5px;color:#94a3b8">저장된 자료 보기:</span>' +
+        '<input id="drawer-search-input" type="text" value="' + esc(gDrawerSearchQuery) + '" placeholder="카드·위키·참고 통합 검색 (예: 카메라, 자막, 색감)" style="flex:1 1 220px;min-width:180px;max-width:340px;padding:5px 10px;border-radius:7px;border:1px solid rgba(56,189,248,0.35);background:#05070c;color:#f8fafc;font-size:12px" />' +
+        ((qNorm || gDrawerCatFilter !== 'ALL')
+          ? '<button id="btn-drawer-search-clear" type="button" class="btn btn-sm" style="font-size:11px;padding:4px 9px;background:rgba(148,163,184,0.16);color:#e2e8f0">✕ 초기화</button>'
+          : '') +
+        '<span class="card-subtext" style="font-size:11.5px;color:#94a3b8">분류:</span>' +
         drawerCats.map((c) => {
           const active = gDrawerCatFilter === c;
           return '<button class="btn btn-sm btn-drawer-cat" data-cat="' + esc(c) + '" style="font-size:11px;padding:3px 9px;' + (active ? 'background:var(--accent-cyan);color:#030712;font-weight:700;' : '') + '">' + esc(c === 'ALL' ? '전체' : c) + '</button>';
@@ -4567,21 +4592,39 @@ function renderKnowledgeDrawerCardHtml() {
       ((() => {
         const visibleIdx = sourceIndex.filter((s) => !s.hidden);
         const hiddenIdx = sourceIndex.filter((s) => s.hidden);
-        const shownIdx = gDrawerShowHiddenIndex ? sourceIndex : visibleIdx;
+        const baseIdx = gDrawerShowHiddenIndex ? sourceIndex : visibleIdx;
+        const matchesSourceIndex = (s) => {
+          const cats = Array.isArray(s.categories) ? s.categories : [];
+          if (gDrawerCatFilter !== 'ALL' && !cats.includes(gDrawerCatFilter)) return false;
+          if (!qNorm) return true;
+          const hay = [
+            s.title, s.note, s.path,
+            cats.join(' '),
+            (Array.isArray(s.tags) ? s.tags : []).join(' '),
+            (Array.isArray(s.stages) ? s.stages : []).join(' '),
+          ].filter(Boolean).join(' ').toLowerCase();
+          return hay.includes(qNorm);
+        };
+        const shownIdx = baseIdx.filter(matchesSourceIndex);
+        const filterActive = Boolean(qNorm || gDrawerCatFilter !== 'ALL');
+        const autoOpen = filterActive && shownIdx.length > 0;
         if (!sourceIndex.length) return '';
-        return '<details id="drawer-source-index-details" style="margin-top:12px;border-top:1px solid var(--border-subtle);padding-top:10px">' +
-          '<summary style="cursor:pointer;font-size:12px;font-weight:700;color:#94a3b8">📚 연결된 기존 위키·외부 참고자료 색인 (' + visibleIdx.length + '건 · 원문 복사 없음 · 클릭 열람' + (hiddenIdx.length ? ' · 숨김 ' + hiddenIdx.length + '건' : '') + ')</summary>' +
+        return '<details id="drawer-source-index-details"' + (autoOpen ? ' open' : '') + ' style="margin-top:12px;border-top:1px solid var(--border-subtle);padding-top:10px">' +
+          '<summary style="cursor:pointer;font-size:12px;font-weight:700;color:#94a3b8">📚 연결된 기존 위키·외부 참고자료 색인 (' + (filterActive ? '일치 ' + shownIdx.length + ' / ' + visibleIdx.length : visibleIdx.length) + '건 · 원문 복사 없음 · 클릭 열람' + (hiddenIdx.length ? ' · 숨김 ' + hiddenIdx.length + '건' : '') + ')</summary>' +
           (hiddenIdx.length
             ? '<div style="margin-top:6px;display:flex;justify-content:flex-end"><button type="button" id="btn-drawer-toggle-hidden-index" class="btn btn-sm" style="font-size:11px;padding:3px 9px;' + (gDrawerShowHiddenIndex ? 'background:#475569;color:#f8fafc;font-weight:700;' : 'background:rgba(148,163,184,0.14);color:#cbd5e1;') + '">' + (gDrawerShowHiddenIndex ? '🙈 숨긴 색인 접기' : '🙈 숨긴 색인 보기 (' + hiddenIdx.length + '건)') + '</button></div>'
             : '') +
-          '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;margin-top:8px">' +
+          (shownIdx.length ? '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;margin-top:8px">' +
             shownIdx.map((s) => {
               const btnLabel = s.entryKind === 'folder' ? '📂 목록 보기' : (s.entryKind === 'image' ? '🖼️ 미리보기' : '📖 열어 보기');
+              const tagList = [...new Set([...(Array.isArray(s.tags) ? s.tags : []), ...(Array.isArray(s.categories) ? s.categories : [])])];
               return '<div class="drawer-item-card" style="padding:8px 10px;' + (s.hidden ? 'opacity:0.65;border-style:dashed;' : '') + '">' +
                 '<div class="drawer-item-head">' +
                   '<div class="drawer-item-title" style="font-size:12px">' + esc((s.kind === 'wiki' ? '📖 위키' : '📎 외부 참고') + ' · ' + s.title) + (s.hidden ? ' <span class="tag-chip" style="font-size:10px;padding:1px 5px">숨김</span>' : '') + '</div>' +
                   '<span class="tag-chip drawer-item-id">' + esc((s.stages || []).join('/')) + '</span>' +
                 '</div>' +
+                (s.note ? '<div class="drawer-index-note" style="margin-top:4px;font-size:11.5px;color:#cbd5e1;line-height:1.45">' + esc(s.note) + '</div>' : '') +
+                (tagList.length ? '<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:5px">' + tagList.map((t) => '<span class="tag-chip" style="font-size:10px;padding:1px 6px;background:rgba(56,189,248,0.12);color:#7dd3fc">' + esc(t) + '</span>').join('') + '</div>' : '') +
                 '<div class="drawer-item-path" style="margin-top:4px">' + esc(s.path) + (s.exists === false ? ' (이 PC에 없음)' : '') + '</div>' +
                 '<div style="margin-top:6px;display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap">' +
                   (s.exists === false
@@ -4593,7 +4636,7 @@ function renderKnowledgeDrawerCardHtml() {
                 '</div>' +
               '</div>';
             }).join('') +
-          '</div>' +
+          '</div>' : '<div class="card-subtext" style="margin-top:8px">현재 검색어·분류와 일치하는 위키·참고자료가 없습니다.</div>') +
         '</details>';
       })()) +
       '<div id="drawer-index-modal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(2,6,23,0.78);align-items:center;justify-content:center;padding:18px">' +
@@ -4634,6 +4677,34 @@ function bindDesignDrawerEvents() {
       el.classList.remove('drawer-field-error');
     });
   };
+  const searchInput = document.getElementById('drawer-search-input');
+  if (searchInput) {
+    const applySearch = () => {
+      syncDrawerDrafts();
+      const pos = searchInput.selectionStart;
+      gDrawerSearchQuery = searchInput.value || '';
+      renderCurrentTab();
+      const nextInput = document.getElementById('drawer-search-input');
+      if (nextInput) {
+        nextInput.focus();
+        if (typeof pos === 'number') {
+          try { nextInput.setSelectionRange(pos, pos); } catch {}
+        }
+      }
+    };
+    searchInput.addEventListener('compositionstart', () => { gDrawerComposing = true; });
+    searchInput.addEventListener('compositionend', () => { gDrawerComposing = false; applySearch(); });
+    searchInput.oninput = () => { if (!gDrawerComposing) applySearch(); };
+  }
+  const clearSearchBtn = document.getElementById('btn-drawer-search-clear');
+  if (clearSearchBtn) {
+    clearSearchBtn.onclick = () => {
+      syncDrawerDrafts();
+      gDrawerSearchQuery = '';
+      gDrawerCatFilter = 'ALL';
+      renderCurrentTab();
+    };
+  }
   document.querySelectorAll('.btn-drawer-cat').forEach((btn) => {
     btn.onclick = () => {
       syncDrawerDrafts();

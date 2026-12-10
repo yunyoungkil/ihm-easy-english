@@ -244,7 +244,7 @@ import {join} from 'node:path';
 const KST_NOON = new Date('2026-12-05T03:00:00Z'); // 한국 12/05 12시
 const kstMorning = new Date('2026-12-04T17:30:00Z'); // 한국 12/05 02시 30분(새벽 1시 + 여유 2시간 전)
 const at = (d, h = 1) => new Date(`${d}T${String(h).padStart(2, '0')}:00:00+09:00`).toISOString();
-const MAIN = ['영어 발음', '영어 듣기', '교통카드 안됨', '가전 설치 공간', '영어 발음 규칙', '영어 묵음'];
+const MAIN = ['영어 발음', '영어 듣기', '교통카드 안됨', '세탁기 설치', '영어 발음 규칙', '영어 묵음'];
 const freshCache = (iso, kinds = ['naver-related', 'google-ac', 'youtube-ac']) => Object.fromEntries(MAIN.flatMap((s) => kinds.map((k) => [`${k}:${s}`, {fetchedAt: iso, items: ['a']}])));
 const loopToday = (extra = {}) => ({startedAt: at('2026-12-05'), steps: {pillar1: {ok: true}, pillar2Hub: {ok: true}}, ...extra});
 

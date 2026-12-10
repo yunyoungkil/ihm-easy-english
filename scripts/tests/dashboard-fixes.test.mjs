@@ -126,7 +126,7 @@ test('지식서랍 1-1: 전용 탭(tab-knowledge-drawer)으로 분리하고 입�
   assert.equal(src.includes('drawer-title-input'), false, '제목 입력란은 제거되어 있어야 한다');
   const cardFn = src.slice(src.indexOf('function renderKnowledgeDrawerCardHtml()'), src.indexOf('function bindDesignDrawerEvents()'));
   assert.ok(cardFn.indexOf('drawer-new-intent-input') > cardFn.indexOf('2줄 (시각 연출):'), '새 의도 버튼 만들기 칸은 의도 구역(3줄)에 있어야 한다');
-  assert.ok(cardFn.includes('drawerItems.length ? [\'ALL\', ...usedCats] : []'), '저장된 카드가 있을 때만 목록 필터를 보여야 한다');
+  assert.ok(cardFn.includes("(drawerItems.length || sourceIndex.length) ? ['ALL', ...usedCats] : []"), '저장된 카드나 위키·참고자료가 있을 때 통합 목록 필터를 보여야 한다');
   for (const token of ['btn-drawer-kind', 'btn-drawer-intent', 'drawer-image-file', 'drawer-paste-input', 'drawer-new-intent-input', 'btn-drawer-add-intent', '/api/design-drawer/intent', '강의·노하우', '색·배색', '썸네일·후킹']) {
     assert.ok(src.includes(token), `지식서랍 1-1 UI 요소 누락: ${token}`);
   }
@@ -159,4 +159,21 @@ test('대시보드 서버 안정화(bug-20261209-2): 이중 응답·미처리 �
   assert.match(watcherSrc, /w1\.on\('error'/);
   assert.match(watcherSrc, /w2\.on\('error'/);
   assert.match(syncSrc, /server\.log/);
+});
+
+test('지식서랍 통합 검색·태그 필터·위키 한 줄 요약(2026-12-10): 카드와 위키·참고 11건을 한 번에 검색·분류하고 일치 시 자동 펼침한다', () => {
+  const src = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'youtube-analytics-server.mjs'), 'utf8');
+  for (const token of [
+    'gDrawerSearchQuery',
+    'drawer-search-input',
+    'btn-drawer-search-clear',
+    'matchesDrawerItem',
+    'matchesSourceIndex',
+    'drawer-index-note',
+    "autoOpen ? ' open' : ''",
+    'compositionstart',
+    'compositionend',
+  ]) {
+    assert.ok(src.includes(token), `지식서랍 통합 검색·요약 요소 누락: ${token}`);
+  }
 });

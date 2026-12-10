@@ -429,3 +429,50 @@ test('pickIdeaSeeds: 영어 소리 공부와 상관없는 말·어린이 쪽 말
   assert.equal(isIdeaSeedOnTopic('pronunciation'), true);
   assert.equal(isIdeaSeedOnTopic('영어 동요'), false);
 });
+
+test('runNaverAuto(2026-12-10): 정상 응답으로 0개가 확인된 시드는 14일 쿨다운(emptyConfirmed)을 저장하고, 응답 미수신·보안문자 차단 시드는 저장하지 않는다', async () => {
+  const {runNaverAuto, DEFAULT_CHANNEL_SEEDS} = await import('../pillar1-keywords.mjs');
+  assert.ok(DEFAULT_CHANNEL_SEEDS['가전블로그'].includes('세탁기 설치'));
+  assert.ok(!DEFAULT_CHANNEL_SEEDS['가전블로그'].includes('가전 설치 공간'));
+  const dir = await mkdtemp(path.join(tmpdir(), 'p1-empty-cd-'));
+  try {
+    await writeStoreFile(dir, makeStore());
+    const channelSeeds = {'가전블로그': ['추상 죽은 시드', '지연 미응답 시드']};
+    const res = await runNaverAuto({
+      projectDir: dir,
+      now: NOW,
+      channelSeeds,
+      ideaCount: 0,
+      ...fakeNaver(async () => ({
+        blocked: false,
+        results: new Map([['추상 죽은 시드', []], ['지연 미응답 시드', []]]),
+        emptyConfirmedSeeds: ['추상 죽은 시드'],
+      })),
+    });
+    assert.equal(res.ok, true);
+    const after = await readStoreFile(dir);
+    assert.equal(after.cache['naver-ac:추상 죽은 시드']?.emptyConfirmed, true);
+    assert.deepEqual(after.cache['naver-ac:추상 죽은 시드']?.items, []);
+    assert.equal(after.cache['naver-ac:지연 미응답 시드'], undefined);
+    assert.match(res.reason, /지연 미응답 시드/);
+    assert.doesNotMatch(res.reason, /추상 죽은 시드/);
+
+    // 다음 호출에서는 쿨다운 저장된 '추상 죽은 시드'는 다시 묻지 않고 '지연 미응답 시드'만 재시도한다
+    let asked2 = null;
+    await runNaverAuto({
+      projectDir: dir,
+      now: new Date(NOW.getTime() + 60_000),
+      channelSeeds,
+      ideaCount: 0,
+      ...fakeNaver(async (seeds) => {
+        asked2 = seeds;
+        return {blocked: true, reason: '보안문자', results: new Map([['지연 미응답 시드', []]]), emptyConfirmedSeeds: ['지연 미응답 시드']};
+      }),
+    });
+    assert.deepEqual(asked2, ['지연 미응답 시드']);
+    const afterBlocked = await readStoreFile(dir);
+    assert.equal(afterBlocked.cache['naver-ac:지연 미응답 시드'], undefined); // 보안문자 차단 때는 쿨다운 미저장
+  } finally {
+    await rm(dir, {recursive: true, force: true});
+  }
+});

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-10T09:22:49.351Z",
+  "updatedAt": "2026-12-10T10:56:19.283Z",
   "dailyUsage": {
     "2026-12-03": 2,
     "2026-12-04": 4,
@@ -9,7 +9,7 @@
     "2026-12-07": 8,
     "2026-12-08": 7,
     "2026-12-09": 7,
-    "2026-12-10": 11
+    "2026-12-10": 13
   },
   "cache": {
     "naver-related:영어 발음": {
@@ -535,29 +535,6 @@
         "교통카드 쓰는법",
         "교통카드 인식 부분",
         "교통카드 인식"
-      ]
-    },
-    "naver-related:가전 설치 공간": {
-      "fetchedAt": "2026-12-03T15:27:57.507Z",
-      "items": [
-        {
-          "keyword": "가전설치공간",
-          "pc": "<10",
-          "mobile": "<10",
-          "total": 0,
-          "lowerBound": true,
-          "compIdx": "낮음"
-        }
-      ]
-    },
-    "google-ac:가전 설치 공간": {
-      "fetchedAt": "2026-12-03T15:27:57.507Z",
-      "items": []
-    },
-    "youtube-ac:가전 설치 공간": {
-      "fetchedAt": "2026-12-03T15:27:57.507Z",
-      "items": [
-        "가전 설치"
       ]
     },
     "naver-related:영어 발음 규칙": {
@@ -4097,6 +4074,256 @@
       "items": [
         "영어발음듣기"
       ]
+    },
+    "naver-ac:세탁기 설치": {
+      "fetchedAt": "2026-12-10T10:50:45.669Z",
+      "items": [
+        "세탁기 설치비용",
+        "세탁기 설치",
+        "삼성 세탁기 설치",
+        "화장실 세탁기 설치",
+        "드럼세탁기 설치",
+        "방에 세탁기 설치",
+        "세탁기 설치 업체",
+        "드럼세탁기 설치방법",
+        "세탁기 설치 불가",
+        "화장실에 세탁기 설치"
+      ]
+    },
+    "naver-related:세탁기 설치": {
+      "fetchedAt": "2026-12-10T10:53:15.577Z",
+      "items": [
+        {
+          "keyword": "세탁기",
+          "pc": 22900,
+          "mobile": 72100,
+          "total": 95000,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "건조기",
+          "pc": 14700,
+          "mobile": 56700,
+          "total": 71400,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "드럼세탁기",
+          "pc": 8230,
+          "mobile": 29500,
+          "total": 37730,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "삼성케어플러스",
+          "pc": 6170,
+          "mobile": 25200,
+          "total": 31370,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "벽걸이에어컨",
+          "pc": 10600,
+          "mobile": 13300,
+          "total": 23900,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "주방후드교체",
+          "pc": 1410,
+          "mobile": 7680,
+          "total": 9090,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "보일러분배기",
+          "pc": 1450,
+          "mobile": 7320,
+          "total": 8770,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "드럼세탁기청소",
+          "pc": 870,
+          "mobile": 7430,
+          "total": 8300,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "세탁기통세척",
+          "pc": 470,
+          "mobile": 5570,
+          "total": 6040,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "통돌이세탁기청소",
+          "pc": 580,
+          "mobile": 4940,
+          "total": 5520,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "보일러분배기교체비용",
+          "pc": 570,
+          "mobile": 3360,
+          "total": 3930,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "콘센트교체",
+          "pc": 490,
+          "mobile": 2680,
+          "total": 3170,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "삼성건조기청소",
+          "pc": 210,
+          "mobile": 2640,
+          "total": 2850,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "도어락수리",
+          "pc": 80,
+          "mobile": 2590,
+          "total": 2670,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "냉장고청소",
+          "pc": 320,
+          "mobile": 2080,
+          "total": 2400,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "건조기청소",
+          "pc": 280,
+          "mobile": 2110,
+          "total": 2390,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "삼성가전구독",
+          "pc": 450,
+          "mobile": 1710,
+          "total": 2160,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "성북구폐기물신고",
+          "pc": 380,
+          "mobile": 1700,
+          "total": 2080,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "현관등",
+          "pc": 450,
+          "mobile": 1620,
+          "total": 2070,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "세탁기청소업체",
+          "pc": 260,
+          "mobile": 1770,
+          "total": 2030,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "전등교체",
+          "pc": 310,
+          "mobile": 1490,
+          "total": 1800,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "삼성세탁기청소",
+          "pc": 170,
+          "mobile": 1590,
+          "total": 1760,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "삼성세탁기이전설치",
+          "pc": 230,
+          "mobile": 1510,
+          "total": 1740,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "집수리업체",
+          "pc": 260,
+          "mobile": 1450,
+          "total": 1710,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "세면대팝업교체",
+          "pc": 290,
+          "mobile": 1330,
+          "total": 1620,
+          "lowerBound": false,
+          "compIdx": "높음"
+        }
+      ]
+    },
+    "google-ac:세탁기 설치": {
+      "fetchedAt": "2026-12-10T10:53:15.577Z",
+      "items": [
+        "세탁기 설치",
+        "세탁기 설치 방법",
+        "세탁기 설치 비용",
+        "세탁기 설치 기사",
+        "세탁기 설치 시간",
+        "세탁기 설치 공간",
+        "세탁기 설치 조건",
+        "세탁기 설치 불가",
+        "세탁기 설치 후 바로 사용",
+        "세탁기 설치 위치"
+      ]
+    },
+    "youtube-ac:세탁기 설치": {
+      "fetchedAt": "2026-12-10T10:53:15.577Z",
+      "items": [
+        "세탁기 설치",
+        "세탁기 설치 공간",
+        "세탁기 설치 불가",
+        "세탁기 설치 단차",
+        "세탁기 설치법",
+        "세탁기 설치 바닥",
+        "세탁기 설치 위치",
+        "세탁기 설치 기사",
+        "세탁기 설치 수도꼭지",
+        "세탁기 설치하는법"
+      ]
     }
   },
   "seeds": [
@@ -4408,7 +4635,7 @@
         "views7d": 159,
         "ratio": 0.1,
         "harvestMode": false,
-        "updatedAt": "2026-12-10T09:22:49.351Z"
+        "updatedAt": "2026-12-10T10:56:19.283Z"
       }
     },
     {
@@ -4890,44 +5117,6 @@
             "total": 0,
             "lowerBound": true,
             "compIdx": "낮음"
-          }
-        }
-      ]
-    },
-    {
-      "seed": "가전 설치 공간",
-      "tag": "가전블로그",
-      "updatedAt": "2026-12-09T16:00:13.408Z",
-      "naverRelatedTop": [
-        {
-          "keyword": "가전설치공간",
-          "pc": "<10",
-          "mobile": "<10",
-          "total": 0,
-          "lowerBound": true,
-          "compIdx": "낮음"
-        }
-      ],
-      "autocompleteCounts": {
-        "google": 0,
-        "youtube": 1,
-        "naver": 0
-      },
-      "longtails": [
-        {
-          "text": "가전 설치",
-          "wordCount": 2,
-          "isLongtail": true,
-          "isCoreLongtail": false,
-          "sources": [
-            "유튜브"
-          ],
-          "volume": {
-            "pc": 10,
-            "mobile": 40,
-            "total": 50,
-            "lowerBound": false,
-            "compIdx": "높음"
           }
         }
       ]
@@ -6568,7 +6757,7 @@
         "views7d": 46,
         "ratio": 6.1,
         "harvestMode": false,
-        "updatedAt": "2026-12-10T09:22:49.351Z"
+        "updatedAt": "2026-12-10T10:56:19.283Z"
       }
     },
     {
@@ -9051,10 +9240,310 @@
         }
       ],
       "idea": true
+    },
+    {
+      "seed": "세탁기 설치",
+      "tag": "가전블로그",
+      "updatedAt": "2026-12-10T10:53:15.577Z",
+      "naverRelatedTop": [
+        {
+          "keyword": "세탁기",
+          "pc": 22900,
+          "mobile": 72100,
+          "total": 95000,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "건조기",
+          "pc": 14700,
+          "mobile": 56700,
+          "total": 71400,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "드럼세탁기",
+          "pc": 8230,
+          "mobile": 29500,
+          "total": 37730,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "삼성케어플러스",
+          "pc": 6170,
+          "mobile": 25200,
+          "total": 31370,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "벽걸이에어컨",
+          "pc": 10600,
+          "mobile": 13300,
+          "total": 23900,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "주방후드교체",
+          "pc": 1410,
+          "mobile": 7680,
+          "total": 9090,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "보일러분배기",
+          "pc": 1450,
+          "mobile": 7320,
+          "total": 8770,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "드럼세탁기청소",
+          "pc": 870,
+          "mobile": 7430,
+          "total": 8300,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "세탁기통세척",
+          "pc": 470,
+          "mobile": 5570,
+          "total": 6040,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "통돌이세탁기청소",
+          "pc": 580,
+          "mobile": 4940,
+          "total": 5520,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "보일러분배기교체비용",
+          "pc": 570,
+          "mobile": 3360,
+          "total": 3930,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "콘센트교체",
+          "pc": 490,
+          "mobile": 2680,
+          "total": 3170,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "삼성건조기청소",
+          "pc": 210,
+          "mobile": 2640,
+          "total": 2850,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "도어락수리",
+          "pc": 80,
+          "mobile": 2590,
+          "total": 2670,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "냉장고청소",
+          "pc": 320,
+          "mobile": 2080,
+          "total": 2400,
+          "lowerBound": false,
+          "compIdx": "높음"
+        }
+      ],
+      "autocompleteCounts": {
+        "google": 10,
+        "youtube": 10,
+        "naver": 10
+      },
+      "longtails": [
+        {
+          "text": "세탁기 설치 불가",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글",
+            "유튜브",
+            "네이버"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": "<10",
+            "total": 0,
+            "lowerBound": true,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "세탁기 설치 비용",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글",
+            "네이버"
+          ],
+          "volume": {
+            "pc": 40,
+            "mobile": 310,
+            "total": 350,
+            "lowerBound": false,
+            "compIdx": "높음"
+          }
+        },
+        {
+          "text": "세탁기 설치 기사",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글",
+            "유튜브"
+          ],
+          "volume": {
+            "pc": 10,
+            "mobile": 40,
+            "total": 50,
+            "lowerBound": false,
+            "compIdx": "중간"
+          }
+        },
+        {
+          "text": "세탁기 설치 공간",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글",
+            "유튜브"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": 40,
+            "total": 40,
+            "lowerBound": true,
+            "compIdx": "높음"
+          }
+        },
+        {
+          "text": "세탁기 설치 위치",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글",
+            "유튜브"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": 10,
+            "total": 10,
+            "lowerBound": true,
+            "compIdx": "높음"
+          }
+        },
+        {
+          "text": "세탁기 설치 방법",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": 40,
+            "mobile": 210,
+            "total": 250,
+            "lowerBound": false,
+            "compIdx": "높음"
+          }
+        },
+        {
+          "text": "세탁기 설치 시간",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": 90,
+            "total": 90,
+            "lowerBound": true,
+            "compIdx": "높음"
+          }
+        },
+        {
+          "text": "세탁기 설치 조건",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": 10,
+            "total": 10,
+            "lowerBound": true,
+            "compIdx": "높음"
+          }
+        },
+        {
+          "text": "세탁기 설치 후 바로 사용",
+          "wordCount": 5,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": "<10",
+            "total": 0,
+            "lowerBound": true,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "세탁기 설치 단차",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "유튜브"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": 20,
+            "total": 20,
+            "lowerBound": true,
+            "compIdx": "높음"
+          }
+        }
+      ]
     }
   ],
   "outcomeFeedback": {
-    "updatedAt": "2026-12-10T09:22:49.351Z",
+    "updatedAt": "2026-12-10T10:56:19.283Z",
     "recordedCount": 26,
     "harvestKeywords": [],
     "byEpisode": [
@@ -9459,6 +9948,16 @@
       "collected": 3,
       "blocked": false,
       "reason": "자동완성 항목이 0개라 저장하지 않은 시드: 가전 설치 공간"
+    },
+    {
+      "at": "2026-12-10T10:50:45.669Z",
+      "pc": "DESKTOP-UA9AKL2",
+      "seeds": [
+        "세탁기 설치"
+      ],
+      "collected": 1,
+      "blocked": false,
+      "reason": ""
     }
   ],
   "ideaSeedHistory": [

@@ -2,9 +2,8 @@
   "topicId": "power-bank-in-flight-rules-wh-check",
   "title": "보조배터리 기내반입, 5개에서 2개로 줄고 기내 충전 금지",
   "labels": [
-    "보조배터리",
-    "항공 여행",
-    "기내 반입"
+    "휴대폰·결제",
+    "생활 디지털"
   ],
   "notUsedNote": "이 글은 특정 제품을 사용한 경험 없이, 국토교통부·한국공항공사 안내와 여행객들이 자주 묻는 내용을 바탕으로 정리했습니다.",
   "description": "보조배터리는 1인 2개·개당 160Wh 이하만 기내 반입되고 위탁은 안 됩니다.",
@@ -114,7 +113,34 @@
       "title": "보조배터리용 비닐봉투 대신 기내 선반에 온도감응형 스티커 붙인다 (뉴시스)"
     }
   ],
-  "product": null,
+  "product": {
+    "query": "보조배터리 10000mAh",
+    "mustHave": [
+      "보조배터리"
+    ],
+    "mustNotHave": [
+      "케이스만",
+      "파우치만"
+    ],
+    "required": true,
+    "why": "100Wh 이하(10,000mAh 약 37Wh · 20,000mAh 약 74Wh) 제품은 항공사 사전 승인 없이 1인 최대 2개까지 기내에 들 수 있습니다. 구매 전 본체에 Wh 용량이 인쇄돼 있는지 꼭 확인하세요.",
+    "candidates": [
+      {
+        "productId": 7925483056,
+        "productName": "팬톤 PD 22.5W 고속충전 대용량 케이블 일체형 보조배터리 10000mAh",
+        "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF4472063&subid=techd40m&pageKey=7925483056&itemId=21787007376&vendorItemId=88835705816&traceid=V0-153-f89728f61fd6871b&requestid=20261210231339796132445496&token=31850C%7CMIXED&pt=0&slot=4",
+        "optionLabel": "가벼운 당일·단기 여행용 (10,000mAh · 약 37Wh)"
+      },
+      {
+        "productId": 7463762390,
+        "productName": "보바 22.5W 휴대용 보조배터리 20000mAh, VA-121, 블랙",
+        "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF4472063&subid=techd40m&pageKey=7463762390&itemId=19460198226&vendorItemId=93246408347&traceid=V0-153-9c33ca7040b840af&clickBeacon=e5fdd420-f4a3-11f1-8968-4dd4ec9c6f5e%7E3&requestid=20261210231340006219465941&token=31850C%7CMIXED&pt=1&slot=1",
+        "optionLabel": "넉넉한 장기·해외 출장용 (20,000mAh · 약 74Wh)"
+      }
+    ],
+    "chosenProductId": 7925483056,
+    "useMultiLinks": true
+  },
   "heroImage": {
     "moment": "at a security screening lane in a Korean airport, a person has just laid three plain power banks side by side in a gray plastic screening tray and freezes with a fourth cable still in hand, looking down at the tray as if suddenly unsure how many are allowed, while the conveyor belt waits",
     "subject": "a Korean traveler's hands and upper body over a plastic screening tray holding three plain unbranded power banks, one with a small strip of tape over its port",

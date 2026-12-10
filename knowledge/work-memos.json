@@ -211,9 +211,9 @@
       "pc": "DESKTOP-GPI3LM1",
       "ai": "Claude Opus 5.5",
       "source": "대화 eee92324-56ef-43a3-99da-14e9978dc64d",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-10T23:12:48+09:00",
+      "evidence": "12/10 실측 확인: data/youtube/competitor-hub-v2/items/ 18편(6R_vi2Mwmuo.json·Au49Z279q-c.json 등)에 analysisModels: ['claude-sonnet-5-5-low'] 실제 기록. 6R_vi2Mwmuo(소네트) vs -2byT3Z2mKY(제미나이) 비교 결과 packaging(3)·narration(9)·comments(5) 구조 동일, quoteVerification passRate 100%(35/35 vs 60/60, dropped 0) 확인.",
       "route": "now",
       "comments": [
         {
@@ -922,9 +922,14 @@
           "text": "12/08 확인: 새벽 루프 episodeLedger 단계는 정상 통과(95편, wrote:true). EP37 첫 7일 집계 확정일이 12/10이라 results.ready 확인 기한을 12/10으로 연장.",
           "by": "AI",
           "at": "2026-12-08T18:15:48+09:00"
+        },
+        {
+          "text": "12/10 확인: episode-ledger.json EP37(0YdM-5SACVw) 줄은 '공개 10일 뒤 자동 수집'(11/30 23:00 → 12/10 23:00 이후) 기준이라 아직 results.ready:false(집계 전). 12/11 새벽 루프 수집 후 12/12에 최종 확인하도록 기한을 연장합니다.",
+          "by": "AI",
+          "at": "2026-12-10T23:12:57+09:00"
         }
       ],
-      "checkOn": "2026-12-10"
+      "checkOn": "2026-12-12"
     },
     {
       "id": "test-20261206-5",
@@ -976,9 +981,14 @@
           "text": "12/08 확인: DESKTOP-GPI3LM1.setup.json 기준 아직 yt-dlp·PySceneDetect 미설치. GPI3LM1 다음 작업 시 설치 후 1회 확인하도록 12/10으로 연장.",
           "by": "AI",
           "at": "2026-12-08T18:15:48+09:00"
+        },
+        {
+          "text": "12/10 확인: DESKTOP-GPI3LM1.setup.json 기준 yt-dlp·PySceneDetect 아직 미설치. 현재 PC(UA9AKL2)에서는 원격 설치 불가하므로 GPI3LM1 다음 세션에서 설치·1회 검증하도록 12/15로 연장합니다.",
+          "by": "AI",
+          "at": "2026-12-10T23:13:06+09:00"
         }
       ],
-      "checkOn": "2026-12-10"
+      "checkOn": "2026-12-15"
     },
     {
       "id": "test-20261206-7",
@@ -1612,8 +1622,15 @@
       "status": "open",
       "doneAt": null,
       "evidence": null,
-      "checkOn": "2026-12-10",
-      "route": "now"
+      "checkOn": "2026-12-15",
+      "route": "now",
+      "comments": [
+        {
+          "text": "12/10 확인: 대시보드 화면 클릭으로 논의를 반영 완료 전환하거나 진행 중 논의의 마지막 시험 메모를 닫는 실전 이벤트가 아직 발생하지 않음. 다음 실전 전환 발생 시 끝단 확인하도록 12/15로 연장합니다.",
+          "by": "AI",
+          "at": "2026-12-10T23:13:16+09:00"
+        }
+      ]
     },
     {
       "id": "bug-20261208-3",
@@ -1674,13 +1691,18 @@
       "status": "open",
       "doneAt": null,
       "evidence": null,
-      "checkOn": "2026-12-10",
+      "checkOn": "2026-12-12",
       "route": "now",
       "comments": [
         {
           "text": "단위 시험 및 session-briefing-hook --agy 1.49초 실측은 통과. 다음 새 대화·새벽 실행 실전 확인 후 닫는다.",
           "by": "AI",
           "at": "2026-12-09T13:13:56+09:00"
+        },
+        {
+          "text": "12/10 확인: 두 PC 동시 받기·자동 올림은 12/10 UA9AKL2·GPI3LM1 양쪽 활동 기록에서 충돌 없이 정상 확인됨. 다만 12/09 13:13 수리 이후 첫 새벽 가전 블로그 자동 실행(금 12/11 02:00)이 아직 전이라 12/11 실행 결과 확인 후 닫도록 12/12로 연장합니다.",
+          "by": "AI",
+          "at": "2026-12-10T23:13:25+09:00"
         }
       ]
     },
@@ -3159,6 +3181,22 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": ""
+    },
+    {
+      "id": "time-20261210-8",
+      "task": "12/10 시험메모 5건 처리 + 가전 8편 일괄 정비 + 영어 3편 작성·예약",
+      "estimateMin": [
+        150,
+        240
+      ],
+      "startedAt": "2026-12-10T23:10:24+09:00",
+      "endedAt": "2026-12-10T23:33:32+09:00",
+      "actualMin": 23,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": "12/10 시험 메모 5건 정리 + 가전 공개 8편 일괄 정비·실접속 8/8 검증 + 영어 블로그 3편(EP27·EP38·EP36) 작성·독자 검수·도해 3장 생성/검수/업로드·예약 발행 완료"
     }
   ],
   "ideaComments": {

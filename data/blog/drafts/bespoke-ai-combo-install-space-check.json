@@ -1,9 +1,8 @@
 {
   "topicId": "bespoke-ai-combo-install-space-check",
-  "title": "비스포크 AI 콤보 사기 전에 세탁실 높이 1,120mm와 진입로 너비부터 재 보세요",
+  "title": "비스포크 AI 콤보 설치 공간, 세탁실 높이 1,120mm 확인",
   "labels": [
-    "세탁기",
-    "구매 전 확인"
+    "큰 가전 설치"
   ],
   "notUsedNote": "이 글은 제품을 사용하지 않은 채로, 삼성닷컴 설치 안내와 구매 전에 자주 나오는 질문을 바탕으로 정리했습니다.",
   "description": "비스포크 AI 콤보는 세탁실 높이 1,120mm, 진입로 너비 700mm부터 재 봅니다.",
@@ -77,72 +76,31 @@
     }
   ],
   "product": {
-    "query": "줄자 5m",
+    "query": "세탁기 방진 패드",
     "mustHave": [
-      "줄자"
+      "세탁기",
+      "방진"
     ],
     "mustNotHave": [
-      "레이저",
-      "재봉",
-      "바느질",
-      "신체",
-      "허리"
+      "줄자",
+      "장난감",
+      "완구"
     ],
-    "why": "세탁실 높이와 너비, 진입로, 급수·배수 거리를 혼자서 한 번에 재려면 3m가 넘는 줄자가 있어야 합니다.",
-    "required": false,
+    "required": true,
+    "why": "세탁·건조 일체형은 무게가 140kg대라 다용도실 바닥 경사나 탈수 진동이 걱정될 때 세탁기 전용 방진 패드를 함께 쓰곤 합니다. 다만 받침대 높이(20~40mm)만큼 제품 높이가 올라가므로 상부 수납장 여유가 1,150mm 이상 남을 때만 넣어야 간섭이 생기지 않습니다.",
     "candidates": [
       {
-        "productId": 6552631041,
-        "productName": "탐사 고급 오토락 자동 줄자 5m",
-        "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF4472063&subid=techd40m&pageKey=6552631041&itemId=14634776233&vendorItemId=81876309717&traceid=V0-153-c1f322188be84b8c&requestid=20261127154958582271359781&token=31850C%7CMIXED&pt=0&slot=1"
+        "productId": 9708936566,
+        "productName": "소더린 진동제로 3.0 소음 진동 방지 세탁기 받침대, 4개, 모던 그레이",
+        "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF4472063&subid=techd40m&pageKey=9708936566&itemId=29047867308&vendorItemId=95996001241&traceid=V0-153-9328546cf67ff216&clickBeacon=de7df7c0-f4a3-11f1-a051-8cb59a8d9a58%7E3&requestid=20261210231327427088261611&token=31850C%7CMIXED&pt=1&slot=1"
       },
       {
-        "productId": 6567597913,
-        "productName": "델리 고정밀 탄소강 미끄럼방지 줄자 19mm, 5m, 1개",
-        "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF4472063&subid=techd40m&pageKey=6567597913&itemId=14730311416&vendorItemId=91742342508&traceid=V0-153-5ff848e4fbd45759&clickBeacon=c30388e0-ea2e-11f1-b139-19924e3a4ddb%7E3&requestid=20261127154958582271359781&token=31850C%7CMIXED&pt=1&slot=2"
-      },
-      {
-        "productId": 9643533996,
-        "productName": "델리 고정밀 미끄럼방지 줄자 옐로우, 2개, 5m",
-        "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF4472063&subid=techd40m&pageKey=9643533996&itemId=28817232976&vendorItemId=95752090153&traceid=V0-153-02f730f9e8c69f81&clickBeacon=c30388e0-ea2e-11f1-acec-fa6afe659957%7E3&requestid=20261127154958582271359781&token=31850C%7CMIXED&pt=1&slot=3"
-      },
-      {
-        "productId": 9730112678,
-        "productName": "모아모음 오토락 원터치 녹슬지않는 형광눈금 5M줄자, 1개",
-        "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF4472063&subid=techd40m&pageKey=9730112678&itemId=29117234493&vendorItemId=96020394723&traceid=V0-153-ad1066f44895e752&clickBeacon=c30388e0-ea2e-11f1-8c90-afff993b9097%7E3&requestid=20261127154958582271359781&token=31850C%7CMIXED&pt=1&slot=4"
-      },
-      {
-        "productId": 6553202070,
-        "productName": "핸디맨 셀프락 줄자 5m, 1개",
-        "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF4472063&subid=techd40m&pageKey=6553202070&itemId=19242666891&vendorItemId=3477295638&traceid=V0-153-7c5e30f0679b8804&clickBeacon=c303aff0-ea2e-11f1-bbee-81214ec64af6%7E3&requestid=20261127154958582271359781&token=31850C%7CMIXED&pt=1&slot=5"
-      },
-      {
-        "productId": 9652764604,
-        "productName": "밸록스 줄자 5m 고급형 산업용 전문가용 양면 인쇄 클립, 1개",
-        "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF4472063&subid=techd40m&pageKey=9652764604&itemId=28852361172&vendorItemId=95683600475&traceid=V0-153-ba13a841936e533f&clickBeacon=c303aff0-ea2e-11f1-8387-20df8db0dc04%7E3&requestid=20261127154958582271359781&token=31850C%7CMIXED&pt=1&slot=6"
-      },
-      {
-        "productId": 7335347045,
-        "productName": "코메론 줄자 프로아츠 자켓 2600mm 5m x 25mm KMC-31JT-K",
-        "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF4472063&subid=techd40m&pageKey=7335347045&itemId=18841283725&vendorItemId=90398861103&traceid=V0-153-92a5c585e903c154&requestid=20261127154958582271359781&token=31850C%7CMIXED&pt=0&slot=7"
-      },
-      {
-        "productId": 8205517361,
-        "productName": "WORX 양면 자동줄자 5m x 28mm WHT-528B",
-        "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF4472063&subid=techd40m&pageKey=8205517361&itemId=24527361698&vendorItemId=91614466353&traceid=V0-153-97ebba875d5b7eb2&requestid=20261127154958582271359781&token=31850C%7CMIXED&pt=0&slot=8"
-      },
-      {
-        "productId": 8339686851,
-        "productName": "종원 자석 양면 형광줄자 5m",
-        "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF4472063&subid=techd40m&pageKey=8339686851&itemId=24083519240&vendorItemId=90142589954&traceid=V0-153-300c4c443405e343&requestid=20261127154958582271359781&token=31850C%7CMIXED&pt=0&slot=9"
-      },
-      {
-        "productId": 8178808568,
-        "productName": "타지마 고아츠 G그립 줄자 5m GAGL2550",
-        "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF4472063&subid=techd40m&pageKey=8178808568&itemId=24974730797&vendorItemId=89118283182&traceid=V0-153-fe5ca80b513ba4fa&requestid=20261127154958582271359781&token=31850C%7CMIXED&pt=0&slot=10"
+        "productId": 9423449316,
+        "productName": "모에룬 진동방지 세탁기 수평받침대 건조기 높이조절, 8개, 그레이컬러",
+        "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF4472063&subid=techd40m&pageKey=9423449316&itemId=28009995057&vendorItemId=94971292034&traceid=V0-153-634ed423d19ab888&clickBeacon=dea3a830-f4a3-11f1-b57a-a83d5275fee2%7E3&requestid=20261210231327650082102556&token=31850C%7CMIXED&pt=1&slot=1"
       }
     ],
-    "chosenProductId": 6552631041
+    "chosenProductId": 9708936566
   },
   "heroImage": {
     "moment": "a person kneels in an empty laundry spot and pulls a metal tape measure straight up from the floor toward the underside of a low wall cabinet, the tape bending slightly as it touches the cabinet, the person's face turned up with a doubtful look as if the height might be too short",

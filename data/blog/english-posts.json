@@ -15,7 +15,7 @@
   {
     "date": "2026-12-03",
     "scheduledAt": "2026-12-03T20:00:00+09:00",
-    "status": "scheduled",
+    "status": "live",
     "topicId": "ep18-silent-consonants",
     "videoId": "ROks87qezuU",
     "title": "영어 묵음 K·B·W, 소리 안 나는 3가지 입모양 이유",
@@ -29,7 +29,7 @@
   {
     "date": "2026-12-05",
     "scheduledAt": "2026-12-05T20:00:00+09:00",
-    "status": "scheduled",
+    "status": "live",
     "topicId": "ep21-flap-t",
     "videoId": "EDjmQmvGA1o",
     "title": "영어 T 발음, City가 '시리'로 들리는 이유",
@@ -43,7 +43,7 @@
   {
     "date": "2026-12-08",
     "scheduledAt": "2026-12-08T20:00:00+09:00",
-    "status": "scheduled",
+    "status": "live",
     "topicId": "ep22-ed-ending",
     "videoId": "bPTAnjMT7xc",
     "title": "영어 과거형 발음 -ED, 3가지로 갈리는 기준",
@@ -52,6 +52,51 @@
     "description": "영어 과거형 -ED 발음이 목청 떨림에 따라 '트·드·이디' 3가지로 갈리는 원리와 연습 단어를 정리했습니다.",
     "hero": {
       "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgPX17RymfdP_XQnVLJIEe1sBxyNBudY4MEmklCecJArbUU8x7DzSJ_CP6ixCHDZtMzSBjmW0_yKP1RMW8VQpNlgKbUftdW8CNOo5YQgAJc-IPL7nKzVD0K-lzBSRs6mAbQx31kfdCACauGR8VTHAGBw2MVZRPGykIEnjEMs3ILkz4d_WPrL4eUykIjHUbW/s1600/hero.jpg"
+    }
+  },
+  {
+    "date": "2026-12-11",
+    "scheduledAt": "2026-12-11T20:00:00+09:00",
+    "status": "scheduled",
+    "topicId": "ep27-s-ending",
+    "videoId": "a4E6XlTbTW0",
+    "title": "영어 S 끝소리 발음, cats·dogs·buses 3가지 기준",
+    "url": "https://english.d40m.com/2026/12/ep27-s-ending.html",
+    "postId": "6026137905583978441",
+    "description": "영어 복수형·동사 S 끝소리가 목청 떨림에 따라 스·즈·이즈로 갈리는 기준과 house·is 예외까지 짚어 봐요.",
+    "hero": {
+      "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjr250geh3iK01thS1iAVuikGGUqNDO_pE6GvO0GpwGK5q98Rrr-aKRdA2HQaHlKa8OY6MCIhGG33qfpUuLjiJSNnP5L3-JOjrA_lDYvNCNyvDrYWlo3Rq3r-ABOV6hKIEl_teC3bvlq6LXnYPl1hVDBfHnDE4AOs2rI0JgPiTru2_bXTuVZD-kBG1b68rh/s1600/ep27-s-ending-upload.jpg",
+      "hash": "c4848c496dcb9280"
+    }
+  },
+  {
+    "date": "2026-12-14",
+    "scheduledAt": "2026-12-14T20:00:00+09:00",
+    "status": "scheduled",
+    "topicId": "ep38-long-words-beats",
+    "videoId": "tB2ZbW0Ufgk",
+    "title": "긴 영어 단어 읽기, 글자 수 말고 모음 박자부터 찾으세요",
+    "url": "https://english.d40m.com/2026/12/ep38-long-words-beats.html",
+    "postId": "657731341053708184",
+    "description": "긴 영어 단어가 막힐 때 모음 덩어리로 박자를 끊고 힘주는 자리 하나만 잡는 3단계와 예외를 짚어 봐요.",
+    "hero": {
+      "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgcMYRgqYAztmOAY9a6H7qNLBmSjvm-RNp3hDNGFFkodeBRITELk9RNIcoYFzjwvLop3aCbVlZ6Kj7xC8vY5uhE_2yrA6ysA9xDK7Fcn5nZQevzqxBK19DqlMhe8sZh8Tl84jkuiSJppBrj0tH0lGgpDQRWnoC-5WQfLCHhl5nZ6UXDgZi8a1wPvdsW7EFl/s1600/ep38-long-words-beats-upload.jpg",
+      "hash": "000001414c4f61e0"
+    }
+  },
+  {
+    "date": "2026-12-16",
+    "scheduledAt": "2026-12-16T20:00:00+09:00",
+    "status": "scheduled",
+    "topicId": "ep36-loanword-pronunciation",
+    "videoId": "d9ywtP-2i2U",
+    "title": "영어 외래어 발음, 초콜릿·비타민이 딴 단어로 들릴 때",
+    "url": "https://english.d40m.com/2026/12/ep36-loanword-pronunciation.html",
+    "postId": "3510421126555042764",
+    "description": "초콜릿·카메라는 가운데가 빠지고 스테이크는 한 박자예요. 미국·영국이 다른 비타민 등 7단어 차이를 짚어요.",
+    "hero": {
+      "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgr7aH_FBw_bCut24iloTsOf-Hx48e-XbZO9iag2GrkCRaTyE89C9_PVsXd_GmAP311D_LeScdLJDIO14sHeh7ikK_OLzx8Gg7o6Nh4VlUkenIOtxxc7nnpwIXJU3R-h2Iiiq_Ulm2voDF2sEvVvMwz9S4hRj0-rj1gETupMSpokFekKCKwAaaG7k97H4ep/s1600/ep36-loanword-pronunciation-upload.jpg",
+      "hash": "48ca565516555588"
     }
   },
   {
@@ -70,16 +115,6 @@
     "topicId": "yt-91aunP3N8mQ",
     "videoId": "91aunP3N8mQ",
     "title": "원어민이 F와 P를 0.1초 만에 구별하는 법 | F vs P 24쌍 반복 듣기",
-    "source": "youtube-auto-plumbing",
-    "approved": false,
-    "createdAt": "2026-12-03T16:00:11.480Z"
-  },
-  {
-    "date": "2026-12-04",
-    "status": "candidate",
-    "topicId": "yt-a4E6XlTbTW0",
-    "videoId": "a4E6XlTbTW0",
-    "title": "영어 -S 끝소리 3가지, 이것만 알면 귀가 뚫립니다 | 24단어 반복 듣기",
     "source": "youtube-auto-plumbing",
     "approved": false,
     "createdAt": "2026-12-03T16:00:11.480Z"
@@ -113,15 +148,5 @@
     "source": "youtube-auto-plumbing",
     "approved": false,
     "createdAt": "2026-12-03T16:00:11.480Z"
-  },
-  {
-    "date": "2026-12-08",
-    "status": "candidate",
-    "topicId": "yt-d9ywtP-2i2U",
-    "videoId": "d9ywtP-2i2U",
-    "title": "평생 초콜릿·비타민이라 읽었는데… 원어민 영어 발음은 아예 딴 단어",
-    "source": "youtube-auto-plumbing",
-    "approved": false,
-    "createdAt": "2026-12-07T15:11:00.372Z"
   }
 ]

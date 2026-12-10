@@ -3,7 +3,7 @@
     "date": "2026-11-26",
     "topicId": "magsafe-wallet-transit-card-not-read",
     "cluster": "휴대폰 결제·교통카드·액세서리",
-    "title": "맥세이프 카드지갑 교통카드가 '한 장만 대주세요'로 안 찍힐 때, 같이 넣은 카드부터 빼 보세요",
+    "title": "맥세이프 카드지갑 교통카드 안 찍힐 때, 겹친 카드 확인",
     "url": "https://tech.d40m.com/2026/11/blog-post.html",
     "postId": "3655539546812854157",
     "sources": [
@@ -31,7 +31,7 @@
   {
     "date": "2026-11-27",
     "topicId": "iphone-samsung-tv-mirroring-not-working",
-    "title": "아이폰 미러링에 삼성 TV가 안 뜰 때, 같은 Wi-Fi·AirPlay·2018년 모델부터 확인하세요",
+    "title": "아이폰 삼성 TV 미러링 안 뜰 때, AirPlay·모델 확인",
     "url": "https://tech.d40m.com/2026/11/tv.html",
     "postId": "1820254105302642548",
     "sources": [
@@ -58,14 +58,14 @@
     "date": "2026-11-27",
     "topicId": "bespoke-ai-combo-install-space-check",
     "cluster": "큰 가전 설치 전 확인",
-    "title": "비스포크 AI 콤보 사기 전에 세탁실 높이 1,120mm와 진입로 너비부터 재 보세요",
+    "title": "비스포크 AI 콤보 설치 공간, 세탁실 높이 1,120mm 확인",
     "url": "https://tech.d40m.com/2026/11/bespoke-ai-combo-install-space-check.html",
     "postId": "6839039393661545634",
     "sources": [
       "https://www.samsung.com/sec/dryers",
       "https://www.samsung.com/sec/laundry-combo/combo-wd90h25aht-d2c/WD90H25AHT/"
     ],
-    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF4472063&subid=techd40m&pageKey=6552631041&itemId=14634776233&vendorItemId=81876309717&traceid=V0-153-c1f322188be84b8c&requestid=20261127154958582271359781&token=31850C%7CMIXED&pt=0&slot=1",
+    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF4472063&subid=techd40m&pageKey=9708936566&itemId=29047867308&vendorItemId=95996001241&traceid=V0-153-9328546cf67ff216&clickBeacon=de7df7c0-f4a3-11f1-a051-8cb59a8d9a58%7E3&requestid=20261210231327427088261611&token=31850C%7CMIXED&pt=1&slot=1",
     "description": "비스포크 AI 콤보는 세탁실 높이 1,120mm, 진입로 너비 700mm부터 재 봅니다.",
     "hero": {
       "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjPOJWlBAGHt5H-tubzDKuTOaCo4k-c6O6y5ujok7fn-GZWDBk31BXJ_hwGNE0_iwVIKrKqT0Y5kDsIYO3PSvX4KtltXUWpijf5PY8SjQ03uncl-9M9ysyAy4kcjl55Ia0H0puFuw-cTcGyDjJiX1gU_526uiyFtjpECTQ__u7k1ltEIs7_UbACxVcebBLe/s1600/cand-3-upload.jpg",
@@ -82,7 +82,7 @@
   {
     "date": "2026-11-30",
     "scheduledAt": "2026-11-30T20:00:00+09:00",
-    "status": "scheduled",
+    "status": "live",
     "topicId": "samsung-pay-transit-card-error",
     "cluster": "휴대폰 결제·교통카드·액세서리",
     "title": "삼성페이 교통카드 무반응·잔액부족, 단말기 반응별 원인 5가지",
@@ -96,7 +96,7 @@
       "https://www.samsung.com/sec/apps/samsung-wallet/serviceguide-traffic/"
     ],
     "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF4472063&subid=techd40m&pageKey=8043010908&itemId=22526024626&vendorItemId=89568040566&traceid=V0-153-4740958f49b77d8a&clickBeacon=d5923c70-eb39-11f1-ab75-cd39f54a9717%7E3&requestid=20261128234145249144784878&token=31850C%7CMIXED&pt=1&slot=2",
-    "description": "삼성페이 교통카드 무반응·잔액부족·미승인처럼 단말기 반응별로 먼저 볼 곳과 한도 복원을 정리했습니다.",
+    "description": "삼성페이 교통카드 무반응·잔액부족이 뜰 때 단말기 반응별 원인과 한도 복원부터 봅니다.",
     "hero": {
       "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi9Ue8pPTWoDQQbB78HlxiA8HkwYzWJhWiXhLix4sowu7kXyfp5bq5kZ7wdGzXtnA_2_LaF2cTTe1OiZBIxlmghxnNvqU5736lj8ODbKfjMeLNH7qXAOrm40A2QXgeId78eZ9HfGuL9YtOKm03xnQQ_I1s1dTz9qmvWLX4zolT_M9ZJo9thWyaJilkCbxO6/s1600/cand-2-upload.jpg",
       "hash": "f13c6467e6968697",
@@ -112,7 +112,7 @@
   {
     "date": "2026-12-02",
     "scheduledAt": "2026-12-02T20:00:00+09:00",
-    "status": "scheduled",
+    "status": "live",
     "topicId": "home-cam-install-cost-check",
     "cluster": "큰 가전 설치 전 확인",
     "title": "홈캠 설치 비용, 기사 방문 33,000원과 셀프 설치 차이",
@@ -141,7 +141,7 @@
   {
     "date": "2026-12-04",
     "scheduledAt": "2026-12-04T20:00:00+09:00",
-    "status": "scheduled",
+    "status": "live",
     "topicId": "iphone-apple-pay-transit-not-working",
     "cluster": "휴대폰 결제·교통카드·액세서리",
     "title": "애플페이 교통카드 안 찍힐 때, 후불 불가·익스프레스 지정",
@@ -168,7 +168,7 @@
   {
     "date": "2026-12-07",
     "scheduledAt": "2026-12-07T20:00:00+09:00",
-    "status": "scheduled",
+    "status": "live",
     "topicId": "lg-membership-points-use-and-convert",
     "cluster": "큰 가전 설치 전 확인",
     "title": "LG전자 멤버십 포인트 사용처, 3년 소멸 전 쓰는 곳과 선물하기",
@@ -196,7 +196,7 @@
   {
     "date": "2026-12-09",
     "scheduledAt": "2026-12-09T20:00:00+09:00",
-    "status": "scheduled",
+    "status": "live",
     "topicId": "power-bank-in-flight-rules-wh-check",
     "cluster": "휴대폰 결제·교통카드·액세서리",
     "title": "보조배터리 기내반입, 5개에서 2개로 줄고 기내 충전 금지",
@@ -210,7 +210,7 @@
       "https://www.segye.com/newsView/20260728509592",
       "https://www.newsis.com/view/NISX20250827_0003304801"
     ],
-    "productUrl": null,
+    "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF4472063&subid=techd40m&pageKey=7925483056&itemId=21787007376&vendorItemId=88835705816&traceid=V0-153-f89728f61fd6871b&requestid=20261210231339796132445496&token=31850C%7CMIXED&pt=0&slot=4",
     "description": "보조배터리는 1인 2개·개당 160Wh 이하만 기내 반입되고 위탁은 안 됩니다.",
     "hero": {
       "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgCjM4wFjNGuUH7n7Uwqdvfhy9Vh5Gaw5ihkvbv5C__TmJptPCRCdUTo-34xZ126f2y2PxGItdAnFUmDcjjP8Wb9C5lx4seMLbaa06p6muGOH_dMTr8IZDVekN2YhxIpsHtAOOhQnbWhtN9LZcAxQ_EmfWdIXsYCKUpjh_PD4PsqhsvbCvuJ1wDoMTKCifg/s1600/cand-1-upload.jpg",

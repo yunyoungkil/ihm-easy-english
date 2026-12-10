@@ -9,7 +9,9 @@ import {DISCLOSURE, checkRenderedHtml} from '../blog/check-post.mjs';
 import {
   GEMINI_FALLBACK_MODELS,
   buildAgySettings,
+  buildBlogKeywordBrief,
   buildWriterPrompt,
+  formatKeywordBriefPromptSection,
   isClaudeLimitError,
   isPostLive,
   resolveClaudeExe,
@@ -252,8 +254,27 @@ test('renderPostHtml: 첫 <p>가 DISCLOSURE이고 productLink 유무·출처를 
 
   const withoutProduct = renderPostHtml(draft, {productLink: null});
   assert.equal(/coupang\.com|coupa\.ng/i.test(withoutProduct), false);
+  // 쿠팡 링크가 0개인 순수 정보글은 대가 문구를 생략한다(2026-12-10)
+  assert.equal(withoutProduct.includes(DISCLOSURE), false);
   assert.ok(withoutProduct.includes('https://example.com/manual'));
   assert.deepEqual(checkRenderedHtml(withoutProduct), []);
+
+  // 비교표(</table>) 직후 맥락형 제품 상자 및 2개 선택지 배치 확인(도입부 금지)
+  const tableDraft = {
+    ...draft,
+    bodyHtml: '<p>상황 공감 첫 문단</p><p>핵심 결론 문단</p><table><tbody><tr><td>규격</td><td>4000W</td></tr></tbody></table><p>※ 공식 안내 기준</p><h2>추가 확인</h2><p>마무리</p>',
+  };
+  const contextual = renderPostHtml(tableDraft, {
+    productLinks: [
+      {shortenUrl: 'https://link.coupang.com/a/opt1', productName: '고용량 멀티탭 4000W', optionLabel: '기본형'},
+      {shortenUrl: 'https://link.coupang.com/a/opt2', productName: '개별 스위치 고용량 멀티탭 4000W', optionLabel: '개별 스위치형'},
+    ],
+  });
+  assert.ok(contextual.includes(DISCLOSURE));
+  assert.ok(contextual.indexOf('※ 공식 안내 기준') < contextual.indexOf('class="blog-product"'));
+  assert.ok(contextual.indexOf('class="blog-product"') < contextual.indexOf('<h2>추가 확인</h2>'));
+  assert.ok(contextual.includes('기본형') && contextual.includes('개별 스위치형'));
+  assert.deepEqual(checkRenderedHtml(contextual), []);
 });
 
 test('publishToBlogger: POST URL·Bearer 토큰·{title, content, labels} 본문을 보내고 {postId, url}을 돌려준다', async () => {
@@ -314,11 +335,55 @@ test('verifyLive: 200 + 유효 HTML(조각 및 Blogger post-body 포함 전체 �
     fetchImpl: async () => ({
       ok: true,
       status: 200,
-      text: async () => '<div class="post-body"><p>대가 문구 없음</p></div>',
+      text: async () => '<div class="post-body"><p>대가 문구 없음</p><a href="https://link.coupang.com/a/x" rel="sponsored nofollow">상품</a></div>',
     }),
   });
   assert.equal(missingDisclosure.ok, false);
   assert.ok(missingDisclosure.problems.some((p) => p.id === 'disclosure-missing'));
+});
+
+test('buildBlogKeywordBrief: 가전·영어 로컬 데이터에서 서브 롱테일·시청자 질문을 조립한다', async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'kw-brief-'));
+  try {
+    await mkdir(path.join(dir, 'data', 'keywords'), {recursive: true});
+    await mkdir(path.join(dir, 'data', 'youtube', 'competitor-hub-v2'), {recursive: true});
+    await writeFile(
+      path.join(dir, 'data', 'keywords', 'pillar1-keywords.json'),
+      JSON.stringify({
+        version: 1,
+        seeds: [
+          {
+            seed: '영어 발음 규칙',
+            tag: '영어블로그',
+            naverRelatedTop: [{keyword: '영어 발음 묵음 규칙'}],
+            longtails: [
+              {text: '영어 발음 S 끝소리', isLongtail: true},
+              {text: '영어 발음 듣기 훈련', isLongtail: true},
+            ],
+          },
+        ],
+      }),
+      'utf8',
+    );
+    await writeFile(
+      path.join(dir, 'data', 'youtube', 'competitor-hub-v2', 'audience-needs.json'),
+      JSON.stringify({topPainPoints: [{question: '영어 발음 끝소리 S가 왜 즈로 들리나요?'}]}),
+      'utf8',
+    );
+    const brief = await buildBlogKeywordBrief({
+      blog: 'english',
+      topic: {targetKeyword: '영어 발음', title: '영어 발음 S 끝소리 3가지'},
+      projectDir: dir,
+    });
+    assert.equal(brief.blog, 'english');
+    assert.ok(brief.subLongtails.length >= 2);
+    assert.equal(brief.audienceQuestions.length, 1);
+    const section = formatKeywordBriefPromptSection(brief);
+    assert.ok(section.includes('서브 롱테일 후보'));
+    assert.ok(section.includes('시청자 실제 막힘 질문'));
+  } finally {
+    await rm(dir, {recursive: true, force: true});
+  }
 });
 
 test('buildWriterPrompt: 지침에 heroImage 설명이 있고, recentBriefs가 있으면 겹치지 않게 문장으로 넣는다', async () => {
@@ -347,7 +412,8 @@ test('renderPostHtml: hero가 있으면 대가 문구 문단 바로 다음에 �
     sources: [{url: 'https://example.com/manual', title: '공식 안내'}],
   };
   const hero = {url: 'https://blogger.googleusercontent.com/img/a/AVvXsExample/s1600/h.jpg', alt: '멀티탭 차단기가 내려가 불이 꺼진 순간.', width: 1200, height: 670};
-  const html = renderPostHtml(draft, {productLink: null, hero});
+  const productLink = {shortenUrl: 'https://link.coupang.com/a/h1', productName: '고용량 멀티탭'};
+  const html = renderPostHtml(draft, {productLink, hero});
   const paragraphs = [...html.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map((m) => m[1]);
   assert.equal(paragraphs[0], DISCLOSURE);
   assert.equal(
@@ -357,6 +423,11 @@ test('renderPostHtml: hero가 있으면 대가 문구 문단 바로 다음에 �
   assert.equal(paragraphs[2], '연결된 전열 기기를 모두 분리합니다.');
   assert.equal(html.includes('loading="lazy"'), false);
   assert.deepEqual(checkRenderedHtml(html, {hero}), []);
+
+  // 순수 정보글(productLink: null)은 대가 문구 없이 그림이 첫 문단
+  const infoHeroHtml = renderPostHtml(draft, {productLink: null, hero});
+  assert.equal(infoHeroHtml.includes(DISCLOSURE), false);
+  assert.deepEqual(checkRenderedHtml(infoHeroHtml, {hero}), []);
 
   // 크기를 안 주면 표시 크기 기본값, 따옴표는 이스케이프
   const noSize = renderPostHtml(draft, {hero: {url: hero.url, alt: '"따옴표" 있는 설명.'}});

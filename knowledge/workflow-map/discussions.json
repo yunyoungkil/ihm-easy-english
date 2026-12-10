@@ -2,7 +2,7 @@
   {
     "id": "2026-12-10-plan-blog-adsense-affiliate-revenue",
     "date": "2026-12-10",
-    "status": "discussing",
+    "status": "applied",
     "title": "두 블로그(가전·영어) 애드센스·쿠팡 제휴 수익화 구조 설계 (글 유형 분리 · 비교표 CTA · 가시성 · 4주 수익 루프)",
     "summary": "유튜브와 같은 애드센스 계정을 안전하게 지키면서, 이미 보유한 검색량·계절 트렌드·상위 빈틈·쿠팡 실적·서치 콘솔 데이터를 활용해 가전 블로그(쿠팡+애드센스 하이브리드)와 영어 블로그(본문 애드센스+유튜브 유입)의 수익 전환 구조를 정비하는 설계다. 유입·색인 설계(2026-12-10-plan-two-blogs-data-visual-voice)의 바로 다음 2단계로 실행한다.",
     "why": "현재 가전 블로그는 쿠팡 링크 클릭 0·매출 0, 구글 노출 3회 초기 단계이지만, 수익 구조를 미리 점검한 결과 ① 고가 가전 글(비스포크 AI 콤보)에 저가 소품(줄자 5m)이 붙거나 보조배터리 글엔 상품이 누락되는 매칭 구멍 ② 모든 상품 링크가 본문 맨 바닥 텍스트 1줄에만 숨어 있고 링크 없는 글에도 공정위 대가 문구가 무조건 들어가 첫 화면을 차지하는 구조 ③ 영어 블로그 초안 5편의 수동 애드센스 자리가 빈 주석으로 남아 있는 구멍 ④ 쿠팡 실적과 서치 콘솔·애드센스를 합쳐 돈 되는 글 유형을 찾는 피드백 루프 부재가 확인됐다.",
@@ -130,16 +130,181 @@
             "text": "진행",
             "by": "대표님",
             "at": "2026-12-10T22:08:52+09:00"
+          },
+          {
+            "text": "승인 확인했습니다. 글 유형 분리·조건부 대가 문구 안전선 잠금·비교표 직후 제품 상자·영어 수동 슬롯 안전 이격·통합 RPM 정산 루프를 코드로 연결하되, 영어 수동 광고 실제 노출 스위치는 12/24 유입 실측 후 켜도록 유지하겠습니다.",
+            "by": "AI",
+            "at": "2026-12-10T22:15:58+09:00"
+          },
+          {
+            "text": "반영 완료(2026-12-10): 조건부 대가 문구 안전선 18 잠금(링크 0개 순수 정보글만 생략)·대형 가전 소품 미스매치 차단·비교표 직후 1~2개 제품 상자·영어 수동 애드센스 이격/숨김 금지 자동 검사·통합 Effective Page RPM 정산 함수를 반영했습니다(영어 수동 광고 실제 노출은 12/24 유입 실측 후 개시, test-20261210-5 추적).",
+            "by": "AI",
+            "at": "2026-12-10T22:26:00+09:00"
           }
         ]
       }
     },
-    "mindmapMd": "# 두 블로그 애드센스·쿠팡 제휴 수익화 설계 (2단계)\n## 선행 순서 & 안전선\n- 1단계(유입·색인 5묶음) → 2단계(수익 전환 4묶음)\n- 유튜브 동일 애드센스 계정 보호 · 공정위 대가 문구 · 쿠팡 상품 이미지 미사용\n## 실측 구멍\n- 현재 클릭 0·노출 3(가전)·노출 0(영어)\n- 비스포크→줄자 등 상품 미스매치 · 맨 바닥 1줄 링크 · 링크 없는 글 대가 문구\n- 영어 수동 애드센스 빈 주석 · 수익 피드백 루프 단절\n## 묶음 1 · 글 유형 수익 역할 분리 (20~35분)\n- 구매 직전(60~70%)=쿠팡 전환 주력 / 정보형(30~40%)=애드센스 가시성 주력\n- 링크 없는 글 대가 문구 제외 · 적정 가격대 문제 해결 상품 매칭\n## 묶음 2 · 비교표 직후 맥락 제휴 CTA (25~40분)\n- 규격 비교표 + 안 맞는 집 기준선 직후 제품 상자 배치(도입부 금지)\n- 규격·예산별 1~2개 정직한 선택지 + sponsored·공정위 자동 검사\n## 묶음 3 · 애드센스 가시성 + 영어 수동 슬롯 (20~35분)\n- Active View 60~70%+ · 고정 높이(CLS 방지) · 읽기 중간 1~2자리(밀도 30% 이하)\n- 영어 수동 슬롯 준비(영상·퀴즈 버튼 안전 이격 자동 검사, 12/24 유입 확인 후 켬)\n## 묶음 4 · 통합 수익 피드백 루프 + 검증 (20~35분)\n- 쿠팡+애드센스+서치 콘솔+유튜브 유입 → Effective Page RPM 4주 정산표\n- 자동 시험 통과 + 12/24 첫 4주 실측 판정"
+    "mindmapMd": "# 두 블로그 애드센스·쿠팡 제휴 수익화 설계 (2단계)\n## 선행 순서 & 안전선\n- 1단계(유입·색인 5묶음) → 2단계(수익 전환 4묶음)\n- 유튜브 동일 애드센스 계정 보호 · 공정위 대가 문구 · 쿠팡 상품 이미지 미사용\n## 실측 구멍\n- 현재 클릭 0·노출 3(가전)·노출 0(영어)\n- 비스포크→줄자 등 상품 미스매치 · 맨 바닥 1줄 링크 · 링크 없는 글 대가 문구\n- 영어 수동 애드센스 빈 주석 · 수익 피드백 루프 단절\n## 묶음 1 · 글 유형 수익 역할 분리 (20~35분)\n- 구매 직전(60~70%)=쿠팡 전환 주력 / 정보형(30~40%)=애드센스 가시성 주력\n- 링크 없는 글 대가 문구 제외 · 적정 가격대 문제 해결 상품 매칭\n## 묶음 2 · 비교표 직후 맥락 제휴 CTA (25~40분)\n- 규격 비교표 + 안 맞는 집 기준선 직후 제품 상자 배치(도입부 금지)\n- 규격·예산별 1~2개 정직한 선택지 + sponsored·공정위 자동 검사\n## 묶음 3 · 애드센스 가시성 + 영어 수동 슬롯 (20~35분)\n- Active View 60~70%+ · 고정 높이(CLS 방지) · 읽기 중간 1~2자리(밀도 30% 이하)\n- 영어 수동 슬롯 준비(영상·퀴즈 버튼 안전 이격 자동 검사, 12/24 유입 확인 후 켬)\n## 묶음 4 · 통합 수익 피드백 루프 + 검증 (20~35분)\n- 쿠팡+애드센스+서치 콘솔+유튜브 유입 → Effective Page RPM 4주 정산표\n- 자동 시험 통과 + 12/24 첫 4주 실측 판정",
+    "appliedAt": "2026-12-10",
+    "appliedItems": [
+      {
+        "id": "rev-1-intent-split",
+        "stageIds": [
+          "B1",
+          "B2"
+        ],
+        "label": "① 글 성격별 수익 역할 분리 · 조건부 대가 문구 안전선 18 잠금 · 대형 가전 소품 미스매치 차단",
+        "wiredIn": [
+          {
+            "path": "scripts/blog/check-post.mjs",
+            "has": "checkProductIntentFit"
+          },
+          {
+            "path": "scripts/blog/check-post.mjs",
+            "has": "hasCoupangUrl"
+          },
+          {
+            "path": "knowledge/workflow-map/charter.json",
+            "has": "링크 0개 순수 정보글만 생략 허용"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/blog-check-post.test.mjs",
+              "has": "checkRenderedHtml: 첫 <p> 대가 문구 및 쿠팡 링크 rel=sponsored 검사"
+            },
+            {
+              "path": "scripts/tests/blog-check-post.test.mjs",
+              "has": "고정 대분류 라벨·메타 판박이·제목 길이·대형 가전 소품 미스매치 차단(2026-12-10)"
+            }
+          ]
+        },
+        "verify": {
+          "kind": "unit-is-real",
+          "why": "순수 HTML·상품 문자열 규칙 판정 함수라 단위 시험이 실전과 동일하다"
+        },
+        "stageBody": [
+          {
+            "stage": "B2",
+            "has": "조건부 공정위 대가 문구"
+          }
+        ]
+      },
+      {
+        "id": "rev-2-table-cta",
+        "stageIds": [
+          "B2",
+          "B2_REVIEW",
+          "B3"
+        ],
+        "label": "② 비교표·기준선 직후 맥락형 쿠팡 제품 상자(1~2개 선택지) · 도입부 금지",
+        "wiredIn": [
+          {
+            "path": "scripts/blog/publish-post.mjs",
+            "has": "injectProductSectionContextually"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/blog-write-publish.test.mjs",
+              "has": "renderPostHtml: 첫 <p>가 DISCLOSURE이고 productLink 유무·출처를 올바르게 렌더링해 checkRenderedHtml을 통과한다"
+            }
+          ]
+        },
+        "verify": {
+          "kind": "pending",
+          "memo": "test-20261210-5"
+        },
+        "stageBody": [
+          {
+            "stage": "B3",
+            "has": "비교표 직후 맥락형 제품 상자 배치"
+          }
+        ]
+      },
+      {
+        "id": "rev-3-adsense-activeview",
+        "stageIds": [
+          "B3",
+          "E2",
+          "E2_REVIEW",
+          "E3"
+        ],
+        "label": "③ 애드센스 가시성·CLS 고정 높이 및 영어 수동 슬롯 안전 이격 자동 검사(12/24 개시 대기)",
+        "wiredIn": [
+          {
+            "path": "scripts/blog/check-post.mjs",
+            "has": "checkEnglishAdSlotSafety"
+          },
+          {
+            "path": "scripts/blog/english-theme.css",
+            "has": ".en-adsense-slot"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/blog-check-post.test.mjs",
+              "has": "영어 블로그 수동 애드센스 안전 이격 및 checkEnglishPost 점검(안전선 21)"
+            }
+          ]
+        },
+        "verify": {
+          "kind": "pending",
+          "memo": "test-20261210-5"
+        },
+        "stageBody": [
+          {
+            "stage": "E2_REVIEW",
+            "has": "영어 수동 애드센스 슬롯 영상·버튼 이격"
+          }
+        ]
+      },
+      {
+        "id": "rev-4-rpm-loop",
+        "stageIds": [
+          "B4",
+          "B4_REVIEW",
+          "S_REVIEW"
+        ],
+        "label": "④ 통합 수익 정산(Effective Page RPM: 애드센스 API v2 + 쿠팡 + 서치 콘솔 + 유튜브 유입)",
+        "wiredIn": [
+          {
+            "path": "scripts/blog/blog-status.mjs",
+            "has": "buildEffectiveRpmSummary"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/blog-status.test.mjs",
+              "has": "buildEffectiveRpmSummary 및 summarizeBlogStatus 애드센스 실측·심각 경고 연동(2026-12-10)"
+            }
+          ]
+        },
+        "verify": {
+          "kind": "pending",
+          "memo": "test-20261210-5"
+        },
+        "stageBody": [
+          {
+            "stage": "B4",
+            "has": "Effective Page RPM 정산"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "2026-12-10-plan-two-blogs-data-visual-voice",
     "date": "2026-12-10",
-    "status": "discussing",
+    "status": "applied",
     "title": "두 블로그(가전·영어) 키워드·롱테일 기반 7요소(제목·메타·이미지·훅·스크롤·태그) + 데이터 직결 전면 설계",
     "summary": "새 유료 도구 없이 이미 쌓인 키워드·빈틈·벤치마크·유튜브 데이터를 두 블로그 글쓰기에 직결하고, 웹·논문·유튜브 실증 근거(Zyppy·Ahrefs·NN/g·정보 탐색 이론·구글 NavBoost·Information Gain)에 맞춰 제목·메타 설명·메인 이미지·초반 훅·스크롤 연결 구조·라벨(태그)·글 목소리 7요소와 초기 색인 벽을 함께 정비하는 설계다.",
     "why": "현재 가전 블로그(색인 1/8·노출 3·클릭 0)와 영어 블로그(색인 0/4·노출 0) 모두 초기 단계인데, 실측 점검 결과 ① 이미 쌓인 키워드 81묶음·상위 글 빈틈·영어 벤치마크 14편·경쟁 154편 고민이 글쓰기에 반쪽만 연결 ② 가전 9편에 일회용 라벨 17개 난립(고유 19개)·영어 5편 전부 '~정리했습니다' 판박이 메타 설명·가전 초기 3편 제목 47~56자 잘림 위험 ③ 두 블로그 메인 이미지 화풍(복고 판화·고민 인물)과 합쇼체 79% 글 리듬이 쌍둥이처럼 겹쳐 클릭률·체류·색인 경쟁력이 떨어져 있다.",
@@ -309,11 +474,217 @@
             "text": "진행",
             "by": "대표님",
             "at": "2026-12-10T22:09:21+09:00"
+          },
+          {
+            "text": "승인 확인했습니다. 지금 바로 3대 논의(7요소·디자인 분리·수익화)를 중복 없이 통합 구현하고, 자동 시험·400px/1400px 실화면 검증·지도 반영까지 마친 뒤 보고하겠습니다.",
+            "by": "AI",
+            "at": "2026-12-10T22:15:47+09:00"
+          },
+          {
+            "text": "반영 완료(2026-12-10): 상위 글 빈틈 자동 보충·가전/영어 키워드 롱테일 브리프·고정 대분류 라벨(4종/3종)·150B 메타 판박이 차단·역피라미드 훅/목소리 분리·robots.txt/모바일 302 실측 확인을 모두 반영하고 단위 시험을 통과했습니다. 12/24 첫 4주 색인 전환 확인은 test-20261210-5로 추적합니다.",
+            "by": "AI",
+            "at": "2026-12-10T22:25:48+09:00"
           }
         ]
       }
     },
-    "mindmapMd": "# 두 블로그 7요소(키워드·제목·메타·이미지·훅·스크롤·태그) 전면 설계\n## 실측 구멍 & 실증 근거\n- 색인: 가전 1/8(리디렉션 3) · 영어 0/4(미색인)\n- 키워드·빈틈: 가전 빈틈 2/7만 캐시 · 영어 키워드 81묶음/벤치마크 14편/경쟁 154편 미연결\n- 라벨·메타·제목: 가전 1회용 라벨 17개 · 영어 메타 5/5 판박이 · 가전 초기 제목 47~56자\n- 이미지·목소리: 복고 판화·고민 인물 중복 · 합쇼체 79% 동일 리듬\n## 묶음 1 · 키워드·롱테일·빈틈 데이터 직결 (25~40분)\n- 가전: 상위 글 빈틈 3개 자동 수집(대기열 7개) + 옛 클릭어 499개\n- 영어: 자동완성 81묶음 + 벤치마크 14편 + 경쟁 154편 고민 → 주 키워드 1 + 서브 롱테일 2~4\n## 묶음 2 · 제목·메타 설명·라벨 SEO 정비 (20~35분)\n- 제목: 25~34자 · 핵심 롱테일 앞 15자 · 제목(H1)·첫 소제목(H2) 일치(구글 바꿔치기 방어)\n- 메타: 150바이트(한글 약 45~50자) 유지 · 롱테일+구체 답+클릭 이유 · '~정리했습니다' 판박이 차단\n- 라벨: 글당 1~2개 · 블로그별 고정 대분류 3~5개 통일(1회용 라벨 차단)\n## 묶음 3 · 메인 이미지 역할 분리 + 이미지 SEO (20~35분)\n- 가전: 한국 생활 현장 문제 순간(자연광 사진·다큐)\n- 영어: 입모양·소리 대비 3초 전달 도해·에디토리얼 그림\n- 교차 겹침 방지 + 가로 1200 이상 + Alt 자연 키워드\n## 묶음 4 · 초반 훅 · 스크롤 구조 · 목소리 분리 (25~40분)\n- 역피라미드 훅: 상황 공감 → 첫 화면 즉시 답 → 예외 예고 1줄(결론 숨기기 금지)\n- 레이어 케이크: H2/H3 서브 롱테일 + 2~3문단 시각 앵커(표·목록) + 같은 갈래 내부 링크\n- 목소리: 가전(단호한 현장 가이드) vs 영어(따뜻한 1:1 코치) + 독자 눈 1회 검수\n## 묶음 5 · 색인 벽 점검 + 자동 시험·실전 검증 (20~35분)\n- 리디렉션 3편·미색인 4편·블로거 아카이브 설정 점검\n- 자동 시험 통과 후 가전 1편·영어 1편 실전 적용 → 12/24 4주 실측 판정"
+    "mindmapMd": "# 두 블로그 7요소(키워드·제목·메타·이미지·훅·스크롤·태그) 전면 설계\n## 실측 구멍 & 실증 근거\n- 색인: 가전 1/8(리디렉션 3) · 영어 0/4(미색인)\n- 키워드·빈틈: 가전 빈틈 2/7만 캐시 · 영어 키워드 81묶음/벤치마크 14편/경쟁 154편 미연결\n- 라벨·메타·제목: 가전 1회용 라벨 17개 · 영어 메타 5/5 판박이 · 가전 초기 제목 47~56자\n- 이미지·목소리: 복고 판화·고민 인물 중복 · 합쇼체 79% 동일 리듬\n## 묶음 1 · 키워드·롱테일·빈틈 데이터 직결 (25~40분)\n- 가전: 상위 글 빈틈 3개 자동 수집(대기열 7개) + 옛 클릭어 499개\n- 영어: 자동완성 81묶음 + 벤치마크 14편 + 경쟁 154편 고민 → 주 키워드 1 + 서브 롱테일 2~4\n## 묶음 2 · 제목·메타 설명·라벨 SEO 정비 (20~35분)\n- 제목: 25~34자 · 핵심 롱테일 앞 15자 · 제목(H1)·첫 소제목(H2) 일치(구글 바꿔치기 방어)\n- 메타: 150바이트(한글 약 45~50자) 유지 · 롱테일+구체 답+클릭 이유 · '~정리했습니다' 판박이 차단\n- 라벨: 글당 1~2개 · 블로그별 고정 대분류 3~5개 통일(1회용 라벨 차단)\n## 묶음 3 · 메인 이미지 역할 분리 + 이미지 SEO (20~35분)\n- 가전: 한국 생활 현장 문제 순간(자연광 사진·다큐)\n- 영어: 입모양·소리 대비 3초 전달 도해·에디토리얼 그림\n- 교차 겹침 방지 + 가로 1200 이상 + Alt 자연 키워드\n## 묶음 4 · 초반 훅 · 스크롤 구조 · 목소리 분리 (25~40분)\n- 역피라미드 훅: 상황 공감 → 첫 화면 즉시 답 → 예외 예고 1줄(결론 숨기기 금지)\n- 레이어 케이크: H2/H3 서브 롱테일 + 2~3문단 시각 앵커(표·목록) + 같은 갈래 내부 링크\n- 목소리: 가전(단호한 현장 가이드) vs 영어(따뜻한 1:1 코치) + 독자 눈 1회 검수\n## 묶음 5 · 색인 벽 점검 + 자동 시험·실전 검증 (20~35분)\n- 리디렉션 3편·미색인 4편·블로거 아카이브 설정 점검\n- 자동 시험 통과 후 가전 1편·영어 1편 실전 적용 → 12/24 4주 실측 판정",
+    "appliedAt": "2026-12-10",
+    "appliedItems": [
+      {
+        "id": "tb-1-keyword-data-wiring",
+        "stageIds": [
+          "B1",
+          "B2",
+          "E1",
+          "E2"
+        ],
+        "label": "① 이미 쌓인 데이터 → 주 키워드·서브 롱테일·상위 빈틈 자동 직결 (가전·영어)",
+        "wiredIn": [
+          {
+            "path": "scripts/blog/top-posts-gaps.mjs",
+            "has": "collectMissingQueueTopPostGaps"
+          },
+          {
+            "path": "scripts/blog/write-tech-post.mjs",
+            "has": "buildBlogKeywordBrief"
+          },
+          {
+            "path": "scripts/blog/benchmark-summary.mjs",
+            "has": "formatEnglishBenchmarkPromptSection"
+          },
+          {
+            "path": "scripts/daily-loop.mjs",
+            "has": "blogTopPostGaps"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/blog-naver-hub-gaps.test.mjs",
+              "has": "collectMissingQueueTopPostGaps"
+            },
+            {
+              "path": "scripts/tests/blog-write-publish.test.mjs",
+              "has": "buildBlogKeywordBrief"
+            },
+            {
+              "path": "scripts/tests/blog-sources-benchmark.test.mjs",
+              "has": "formatEnglishBenchmarkPromptSection"
+            }
+          ]
+        },
+        "verify": {
+          "kind": "pending",
+          "memo": "test-20261210-5"
+        },
+        "stageBody": [
+          {
+            "stage": "B2",
+            "has": "키워드·서브 롱테일 브리프"
+          }
+        ]
+      },
+      {
+        "id": "tb-2-title-meta-labels",
+        "stageIds": [
+          "B2",
+          "B2_REVIEW",
+          "E2",
+          "E2_REVIEW"
+        ],
+        "label": "② 제목·메타 설명(150바이트·판박이 차단)·고정 대분류 라벨(4종/3종) SEO 정비",
+        "wiredIn": [
+          {
+            "path": "scripts/blog/check-post.mjs",
+            "has": "checkBlogLabels"
+          },
+          {
+            "path": "scripts/blog/check-post.mjs",
+            "has": "checkMetaDescriptionQuality"
+          },
+          {
+            "path": "scripts/blog/check-post.mjs",
+            "has": "checkTitleSeo"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/blog-check-post.test.mjs",
+              "has": "고정 대분류 라벨·메타 판박이·제목 길이·대형 가전 소품 미스매치 차단(2026-12-10)"
+            }
+          ]
+        },
+        "verify": {
+          "kind": "unit-is-real",
+          "why": "고정 라벨·150바이트 메타·제목 길이 판정은 순수 문자열 검사라 단위 시험이 곧 실전이다"
+        },
+        "stageBody": [
+          {
+            "stage": "B2_REVIEW",
+            "has": "고정 대분류 라벨(4종·1~2개)"
+          },
+          {
+            "stage": "E2_REVIEW",
+            "has": "고정 대분류 라벨(3종·1~2개)"
+          }
+        ]
+      },
+      {
+        "id": "tb-3-hero-split-seo",
+        "stageIds": [
+          "B2",
+          "E2"
+        ],
+        "label": "③ 두 블로그 메인 이미지 역할 분리·교차 중복 차단(visual-design-split 논의로 확장 통합)",
+        "wiredIn": [
+          {
+            "path": "scripts/blog/hero-image.mjs",
+            "has": "collectCrossBlogHeroHashes"
+          },
+          {
+            "path": "scripts/blog/tech-run.mjs",
+            "has": "collectCrossBlogHeroHashes"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/blog-hero-image.test.mjs",
+              "has": "blog 지정 시 가전(실물 사진) vs 영어(종이 도해) 매체 경계 및 교차 해시 수집을 점검한다"
+            }
+          ]
+        },
+        "verify": {
+          "kind": "pending",
+          "memo": "test-20261210-5"
+        },
+        "stageBody": [
+          {
+            "stage": "B2",
+            "has": "가전 대표 그림 실물 다큐 매체 경계"
+          }
+        ]
+      },
+      {
+        "id": "tb-4-hook-scroll-voice",
+        "stageIds": [
+          "B2",
+          "B2_REVIEW",
+          "E2",
+          "E2_REVIEW"
+        ],
+        "label": "④ 초반 역피라미드 훅·레이어 케이크 스크롤 구조·두 블로그 목소리 분리 및 독자 눈 검수",
+        "wiredIn": [
+          {
+            "path": "scripts/blog/prompts/tech-post.md",
+            "has": "역피라미드 훅"
+          },
+          {
+            "path": "scripts/blog/reader-review.mjs",
+            "has": "첫 문단 역피라미드 훅·정보 냄새"
+          }
+        ],
+        "check": {
+          "deterministic": false,
+          "why": "훅·목소리·가독성 품질은 프롬프트와 독자 눈 1회 검수(reader-review.mjs)에서 판단한다"
+        },
+        "verify": {
+          "kind": "pending",
+          "memo": "test-20261210-5"
+        },
+        "stageBodyNone": "B2·E2의 독자 눈 1회 검수 절차는 기존과 동일하고 프롬프트·검수 질문만 보강됨"
+      },
+      {
+        "id": "tb-5-index-and-verify",
+        "stageIds": [
+          "B3",
+          "E3",
+          "S_REVIEW"
+        ],
+        "label": "⑤ 색인 벽(모바일 302 ?m=1 정상·robots.txt 200 확인) 및 12/24 4주 실전 검증 연결",
+        "wiredIn": [
+          {
+            "path": "knowledge/playbooks/blog-operations.md",
+            "has": "2026-12-10 라이브 리디렉션·`robots.txt` 실측 확인 기록"
+          }
+        ],
+        "check": {
+          "deterministic": false,
+          "why": "구글 서치 콘솔 색인 전환은 4주 실측(12/24)으로 확인한다"
+        },
+        "verify": {
+          "kind": "real",
+          "at": "2026-12-10",
+          "evidence": "tech/english robots.txt HTTP 200·Sitemap 정상 및 모바일 302 ?m=1 실측 확인 완료"
+        },
+        "stageBodyNone": "B3·E3 발행 절차 변경 없이 robots.txt 정상 유지 및 12/24 4주 점검으로 연결됨"
+      }
+    ]
   },
   {
     "id": "2026-12-10-plan-core-viewer-3pillar-data-loop",
@@ -13434,7 +13805,7 @@
   {
     "id": "2026-12-10-plan-two-blogs-visual-design-split",
     "date": "2026-12-10",
-    "status": "discussing",
+    "status": "applied",
     "title": "두 블로그(가전·영어) 메인 이미지 세계관 & 블로그 디자인(색·글꼴·틀·카드) 전면 분리 설계",
     "summary": "실측 결과 가전·영어 두 블로그의 CSS 디자인이 90%(422줄) 동일하고 메인 이미지 화풍도 겹쳐 쌍둥이처럼 보인다. 가전은 '차가운 정밀 현장 매뉴얼 + 자연광 실물 다큐 사진', 영어는 '따뜻한 크림 서재 노트 + 종이 질감 발음 도해 일러스트'로 스킨·글꼴·카드·메인 이미지 세계관을 분리하는 설계다.",
     "why": "현재 가전(tech.d40m.com)과 영어(english.d40m.com)는 배경색(#F7F7F5 vs #F7F5F2), 글꼴(Pretendard 28px/17px), 카드 틀(둥글기 14px·폭 820px·여백 36px 40px), 소제목 세로줄까지 90%가 똑같고, 메인 이미지도 복고 판화·고민 인물 일러스트로 겹친다. 방문자가 전혀 다른 목적(기기 해결·구매 비교 vs 성인 영어 발음 학습)으로 들어오는데 브랜드 인상과 신뢰 신호가 섞여 있다.",
@@ -13551,10 +13922,177 @@
             "text": "진행",
             "by": "대표님",
             "at": "2026-12-10T22:09:39+09:00"
+          },
+          {
+            "text": "승인 확인했습니다. 지식서랍 8장(dd-20261209-2,3,4,5,9,11,12,13)을 반영해 두 블로그 테마·대표 그림 세계관을 전면 분리하고 400px/1400px 실화면으로 검증한 뒤 보고하겠습니다.",
+            "by": "AI",
+            "at": "2026-12-10T22:15:53+09:00"
+          },
+          {
+            "text": "반영 완료(2026-12-10): 가전(정밀 현장 매뉴얼·6px·차가운 연회백·번호 배지) vs 영어(크림 서재 노트·18px·Gowun Batang 명조 제목·테라코타) CSS 전면 분리(시각 중복률 34%), 영어 테마 정식 편입, 매체 경계·교차 해시 차단, Playwright 400px/1400px 실화면(넘침 0·오류 0) 검증을 완료했습니다.",
+            "by": "AI",
+            "at": "2026-12-10T22:25:54+09:00"
           }
         ]
       }
     },
-    "mindmapMd": "# 두 블로그 메인 이미지 & 디자인 전면 분리\n## 실측 현실\n- CSS 90% 동일(422줄 일치): 배경·글꼴·28/17px·14px 둥글기·왼쪽 4px 막대 쌍둥이\n- 영어 테마 미추적 + 메인 이미지 복고 판화·고민 인물 중복\n## 묶음 1 · 스킨·디자인 뼈대 분리 (30~50분)\n- 가전(tech): 차가운 연회백 · 각진 6~8px · 고딕+고정폭 숫자 · 번호 배지·하단 실선 · 스펙 비교표\n- 영어(english): 따뜻한 크림 종이 · 둥근 18px · 명조 제목 1종 경량 + 고딕 본문 · 테라코타·올리브 · 서재 카드\n## 묶음 2 · 메인 이미지 세계관 분리 (20~35분)\n- 가전: 자연광 실물 현장 사진·기기 매크로 다큐(일러스트·인물 최소화)\n- 영어: 따뜻한 종이 질감 발음 도해·에디토리얼 그림(실사·고민 인물 배제)\n- 매체 경계 + 두 블로그 간 교차 유사도 자동 차단\n## 묶음 3 · 저장소 편입 · CLS·애드센스 방어 (20~35분)\n- 영어 테마 정식 편입 + font-display:swap + 이미지·영상 비율 고정 + 광고 여백\n## 묶음 4 · 자동 시험 + 400px/1400px 실화면 검증 (20~30분)\n- 디자인 토큰 중복 차단 시험 + 기존 글 깨짐 0건 나란히 비교"
+    "mindmapMd": "# 두 블로그 메인 이미지 & 디자인 전면 분리\n## 실측 현실\n- CSS 90% 동일(422줄 일치): 배경·글꼴·28/17px·14px 둥글기·왼쪽 4px 막대 쌍둥이\n- 영어 테마 미추적 + 메인 이미지 복고 판화·고민 인물 중복\n## 묶음 1 · 스킨·디자인 뼈대 분리 (30~50분)\n- 가전(tech): 차가운 연회백 · 각진 6~8px · 고딕+고정폭 숫자 · 번호 배지·하단 실선 · 스펙 비교표\n- 영어(english): 따뜻한 크림 종이 · 둥근 18px · 명조 제목 1종 경량 + 고딕 본문 · 테라코타·올리브 · 서재 카드\n## 묶음 2 · 메인 이미지 세계관 분리 (20~35분)\n- 가전: 자연광 실물 현장 사진·기기 매크로 다큐(일러스트·인물 최소화)\n- 영어: 따뜻한 종이 질감 발음 도해·에디토리얼 그림(실사·고민 인물 배제)\n- 매체 경계 + 두 블로그 간 교차 유사도 자동 차단\n## 묶음 3 · 저장소 편입 · CLS·애드센스 방어 (20~35분)\n- 영어 테마 정식 편입 + font-display:swap + 이미지·영상 비율 고정 + 광고 여백\n## 묶음 4 · 자동 시험 + 400px/1400px 실화면 검증 (20~30분)\n- 디자인 토큰 중복 차단 시험 + 기존 글 깨짐 0건 나란히 비교",
+    "appliedAt": "2026-12-10",
+    "appliedItems": [
+      {
+        "id": "vd-1-theme-split",
+        "stageIds": [
+          "B2",
+          "E2"
+        ],
+        "label": "① 두 블로그 스킨·색·글꼴·카드 전면 분리 (가전 정밀 매뉴얼 vs 영어 크림 서재 노트)",
+        "wiredIn": [
+          {
+            "path": "scripts/blog/tech-theme.css",
+            "has": "--tech-canvas: #F3F5F8"
+          },
+          {
+            "path": "scripts/blog/english-theme.css",
+            "has": "--en-paper: #FAF6F0"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/blog-theme-split.test.mjs",
+              "has": "시각 선언 중복률이 35% 미만으로 완전히 분리됐다"
+            }
+          ]
+        },
+        "verify": {
+          "kind": "real",
+          "at": "2026-12-10",
+          "evidence": "Playwright 400px/1400px 실화면 검증: 가로 넘침 0, 콘솔 오류 0, 배경·모서리·글꼴·소제목 완전 분리 확인"
+        },
+        "stageBody": [
+          {
+            "stage": "B2",
+            "has": "가전 정밀 매뉴얼 테마"
+          },
+          {
+            "stage": "E2",
+            "has": "영어 크림 서재 노트 테마"
+          }
+        ]
+      },
+      {
+        "id": "vd-2-hero-world-split",
+        "stageIds": [
+          "B2",
+          "E2",
+          "B2_REVIEW",
+          "E2_REVIEW"
+        ],
+        "label": "② 메인 이미지 세계관·매체 경계 분리 및 두 블로그 교차 해시 중복 차단",
+        "wiredIn": [
+          {
+            "path": "scripts/blog/hero-image.mjs",
+            "has": "TECH_FORBIDDEN_MEDIA_RE"
+          },
+          {
+            "path": "scripts/blog/hero-image.mjs",
+            "has": "ENGLISH_WORRIED_CLICHE_RE"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/blog-hero-image.test.mjs",
+              "has": "blog 지정 시 가전(실물 사진) vs 영어(종이 도해) 매체 경계 및 교차 해시 수집을 점검한다"
+            }
+          ]
+        },
+        "verify": {
+          "kind": "unit-is-real",
+          "why": "매체 경계 정규식·교차 해시 수집은 순수 판정 함수라 단위 시험이 실전과 동일하다"
+        },
+        "stageBody": [
+          {
+            "stage": "E2_REVIEW",
+            "has": "따뜻한 종이 도해 대표 그림"
+          }
+        ]
+      },
+      {
+        "id": "vd-3-cls-adsense-safe",
+        "stageIds": [
+          "B3",
+          "E3"
+        ],
+        "label": "③ 영어 테마 정식 편입 · font-display:swap · 16:9 비율 고정 · 애드센스 안전 여백 잠금",
+        "wiredIn": [
+          {
+            "path": "scripts/blog/english-list-tidy.html",
+            "has": "Gowun+Batang:wght@700&display=swap"
+          },
+          {
+            "path": "scripts/blog/english-theme.css",
+            "has": ".en-adsense-slot"
+          },
+          {
+            "path": "scripts/blog/tech-theme.css",
+            "has": ".blog-adsense-slot"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/blog-theme-split.test.mjs",
+              "has": "핵심 디자인 토큰·CLS·애드센스 안전선을 지킨다"
+            }
+          ]
+        },
+        "verify": {
+          "kind": "pending",
+          "memo": "test-20261210-5"
+        },
+        "stageBody": [
+          {
+            "stage": "E2",
+            "has": "경량 명조(display=swap)"
+          }
+        ]
+      },
+      {
+        "id": "vd-4-visual-verify",
+        "stageIds": [
+          "S_REVIEW"
+        ],
+        "label": "④ 디자인 토큰 중복 차단 자동 시험 + 400px 모바일/1400px PC 기존 글 깨짐 0건 검증",
+        "wiredIn": [
+          {
+            "path": "scripts/tests/blog-theme-split.test.mjs",
+            "has": "visualDeclarations"
+          },
+          {
+            "path": "package.json",
+            "has": "scripts/tests/blog-theme-split.test.mjs"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/blog-theme-split.test.mjs",
+              "has": "시각 선언 중복률이 35% 미만으로 완전히 분리됐다"
+            }
+          ]
+        },
+        "verify": {
+          "kind": "real",
+          "at": "2026-12-10",
+          "evidence": "Playwright 400x844 및 1400x900 실글 HTML 렌더링 검사 통과(overflow:false, errors:0)"
+        },
+        "stageBodyNone": "S_REVIEW 본문 절차 변경 없이 단위 시험과 실화면 검증으로 완결됨"
+      }
+    ]
   }
 ]

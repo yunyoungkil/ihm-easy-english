@@ -67,7 +67,7 @@ function makeDraft(topicId = 'dyson-v8-red-blink', product = DEFAULT_PRODUCT) {
   return {
     topicId,
     title: '다이슨 V8 빨간불 깜빡임 확인 순서',
-    labels: ['가전', '무선청소기'],
+    labels: ['생활가전·주방'],
     notUsedNote: '이 글은 직접 써 보지 않고 제조사 공식 안내를 정리했습니다.',
     description: '다이슨 V8 빨간불이 깜빡이면 충전 어댑터 연결부터 확인합니다.',
     bodyHtml: '<p>이 글은 직접 써 보지 않고 제조사 공식 안내를 정리했습니다.</p><p>충전 어댑터를 콘센트에 다시 연결합니다.</p>',

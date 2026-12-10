@@ -78,6 +78,24 @@ export const BRAND_WORDS = [
   'Coupang', 'Daiso', 'Xiaomi', 'Sony', 'Philips', 'Panasonic', 'Roborock', 'Anker', 'Logitech', 'Google', 'Microsoft', 'Nintendo',
 ];
 
+// 두 블로그 메인 이미지 매체 경계(2026-12-10: 화풍 1개 고정은 금지하되 서로 겹치는 매체·클리셰만 차단)
+export const TECH_FORBIDDEN_MEDIA_RE =
+  /\b(illustration|illustrated|retro\s*print|woodcut|linocut|watercolor|watercolour|pastel\s*drawing|storybook|cartoon|anime|comic|flat\s*vector|editorial\s*drawing)\b|(일러스트|판화|수채화|동화풍|만화)/i;
+export const ENGLISH_FORBIDDEN_MEDIA_RE =
+  /\b(photorealistic|documentary\s*(?:film\s*)?photo(?:graph)?|candid\s*photo|dslr|35mm\s*film\s*photo|real-life\s*photo)\b|(실사\s*사진|다큐\s*사진)/i;
+export const ENGLISH_WORRIED_CLICHE_RE =
+  /\b(worried|anxious|stressed|confused|frustrated)\s+(?:korean\s+)?(?:person|man|woman|student|learner|adult)\b|(고민하는\s*(?:한국인|사람|표정)|멍하니\s*앉)/i;
+
+/** 가전·영어 두 블로그 발행 목록에서 대표 그림 해시(dHash)를 합쳐 교차 중복을 막는다. */
+export function collectCrossBlogHeroHashes({techPosts = [], englishPosts = []} = {}) {
+  const seen = new Set();
+  for (const post of [...(Array.isArray(techPosts) ? techPosts : []), ...(Array.isArray(englishPosts) ? englishPosts : [])]) {
+    const h = String(post?.hero?.hash || '').trim();
+    if (h) seen.add(h);
+  }
+  return [...seen];
+}
+
 const escapeRegExp = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 function brandRegex(word) {
@@ -97,10 +115,10 @@ function fieldText(brief, field) {
 
 /**
  * 그림 설계도 점검. 칸이 채워졌는지와 안전선(금지어·나이·브랜드·alt 형식)만 본다.
- * 구도·빛·렌즈·화풍의 값은 정하지 않는다.
+ * blog('tech'|'english')가 주어지면 두 블로그 간 매체 경계(실사 현장 vs 종이 도해)도 함께 막는다.
  * @returns {{ok:boolean, problems:{id:string,text:string}[]}}
  */
-export function validateHeroBrief(brief, {topic = {}} = {}) {
+export function validateHeroBrief(brief, {topic = {}, blog = null} = {}) {
   const problems = [];
   const obj = brief && typeof brief === 'object' && !Array.isArray(brief) ? brief : {};
 
@@ -155,6 +173,29 @@ export function validateHeroBrief(brief, {topic = {}} = {}) {
     if (altProblems.length) problems.push({id: 'brief-alt-form', text: `alt 형식 문제: ${altProblems.join(', ')}`});
   }
 
+  // 두 블로그 메인 이미지 매체 경계(blog가 명시될 때만 작동, 미지정 시 기존 호환 유지)
+  if (blog === 'tech') {
+    const mediaText = `${fieldText(obj, 'medium')} ${fieldText(obj, 'texture')}`;
+    const hit = mediaText.match(TECH_FORBIDDEN_MEDIA_RE);
+    if (hit) {
+      problems.push({
+        id: 'brief-media-mismatch',
+        text: `가전 블로그 대표 그림에는 일러스트·판화·수채화 대신 자연광 실물 현장 사진·기기 매크로 다큐를 씁니다(감지: ${hit[0]}).`,
+      });
+    }
+  } else if (blog === 'english') {
+    const mediaText = `${fieldText(obj, 'medium')} ${fieldText(obj, 'texture')}`;
+    const sceneText = `${fieldText(obj, 'moment')} ${fieldText(obj, 'subject')} ${fieldText(obj, 'alt')}`;
+    const mediaHit = mediaText.match(ENGLISH_FORBIDDEN_MEDIA_RE);
+    const clicheHit = sceneText.match(ENGLISH_WORRIED_CLICHE_RE);
+    if (mediaHit || clicheHit) {
+      problems.push({
+        id: 'brief-media-mismatch',
+        text: `영어 블로그 대표 그림에는 실사 사진이나 고민하는 인물 클리셰 대신 따뜻한 종이 질감의 입모양·소리 대비 도해/에디토리얼 그림을 씁니다(감지: ${(mediaHit || clicheHit)[0]}).`,
+      });
+    }
+  }
+
   return {ok: problems.length === 0, problems};
 }
 
@@ -170,6 +211,7 @@ export function composeHeroPrompt(brief) {
     `The subject is ${trimEnd(brief.subject)}, set in ${trimEnd(brief.setting)}.`,
     `The light: ${trimEnd(brief.light)}. It is shot with ${trimEnd(brief.lens)}, from ${trimEnd(brief.angle)}.`,
     `The surfaces feel like ${trimEnd(brief.texture)}. The medium and rendering: ${trimEnd(brief.medium)}.`,
+    'Clean uncluttered framing with one clear focal subject and generous breathing room.',
     'Aspect ratio 16:9, with the key subject kept away from the extreme top and bottom edges so a 1200x630 crop keeps the story.',
   ];
   if (avoid.length) lines.push(`In this scene, avoid: ${avoid.join('; ')}.`);

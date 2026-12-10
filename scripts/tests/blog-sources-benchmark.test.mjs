@@ -11,6 +11,8 @@ import {
 } from '../blog/old-sc-queries.mjs';
 import {
   formatBenchmarkPromptSection,
+  formatEnglishBenchmarkPromptSection,
+  parseEnglishBenchmarkSummary,
   parseTechBenchmarkSummary,
 } from '../blog/benchmark-summary.mjs';
 
@@ -120,4 +122,12 @@ test('parseTechBenchmarkSummary & formatBenchmarkPromptSection: 실제 11/28 요
   } finally {
     await rm(emptyDir, {recursive: true, force: true});
   }
+});
+
+test('parseEnglishBenchmarkSummary & formatEnglishBenchmarkPromptSection: 11/28 영어 14편 실측 파싱', async () => {
+  const section = await formatEnglishBenchmarkPromptSection({projectDir: process.cwd()});
+  assert.ok(section.includes('상위 영어 블로그 실측 참고'));
+  assert.ok(section.includes('영어 14편'));
+  assert.ok(section.includes('기계 맞춤 금지'));
+  assert.equal(parseEnglishBenchmarkSummary('# empty'), null);
 });

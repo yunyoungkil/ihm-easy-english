@@ -16,6 +16,7 @@ import {
 } from '../blog/naver-api-hub.mjs';
 import {
   analyzeArticleHtmlEphemeral,
+  collectMissingQueueTopPostGaps,
   collectTopPostGapsForTopic,
   extractTopPostGaps,
   fetchAndAnalyzeGoogleUrl,
@@ -407,6 +408,63 @@ test('3순위 통합: 90일 캐시·빈틈 3개 추출·원문 저장 0·buildWr
       naverItems: [{title: '영어 묵음 정리', snippet: '기초 단어 5개', grade: 'pure-info'}],
     });
     assert.equal(engGaps.gaps.length, 3);
+  } finally {
+    await rm(dir, {recursive: true, force: true});
+  }
+});
+
+test('collectMissingQueueTopPostGaps: 미수집 대기열만 보충하고 90일 캐시 항목은 API 0회로 건너뛴다', async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'queue-gaps-'));
+  try {
+    await mkdir(path.join(dir, 'data', 'blog'), {recursive: true});
+    await writeFile(
+      path.join(dir, 'data', 'blog', 'tech-queue.json'),
+      JSON.stringify([
+        {topicId: 'cached-topic', targetKeyword: '냉장고 설치 공간'},
+        {topicId: 'new-topic', targetKeyword: '식기세척기 설치'},
+      ]),
+      'utf8',
+    );
+    await writeFile(
+      path.join(dir, 'data', 'blog', 'top-posts-gaps.json'),
+      JSON.stringify({
+        updatedAt: '2026-12-09T10:00:00+09:00',
+        topics: {
+          'cached-topic': {
+            topicId: 'cached-topic',
+            query: '냉장고 설치 공간',
+            collectedAt: '2026-12-09T10:00:00+09:00',
+            gaps: ['g1', 'g2', 'g3'],
+          },
+        },
+      }),
+      'utf8',
+    );
+
+    let hits = 0;
+    const fetchImpl = async () => {
+      hits += 1;
+      const body = JSON.stringify({
+        items: [{title: '식기세척기 설치 규격 cm 안내', description: '배수 호스 여유 공간 주의', link: 'https://blog.naver.com/a/1'}],
+      });
+      return {
+        ok: true,
+        status: 200,
+        text: async () => body,
+        json: async () => JSON.parse(body),
+      };
+    };
+
+    const res = await collectMissingQueueTopPostGaps({
+      projectDir: dir,
+      now: new Date('2026-12-10T12:00:00+09:00'),
+      env: TEST_ENV,
+      fetchImpl,
+    });
+    assert.equal(res.ok, true);
+    assert.deepEqual(res.cached, ['cached-topic']);
+    assert.deepEqual(res.collected, ['new-topic']);
+    assert.equal(hits, 2); // blog + webkr for new-topic only
   } finally {
     await rm(dir, {recursive: true, force: true});
   }

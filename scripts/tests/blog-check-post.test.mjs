@@ -2,11 +2,20 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   DISCLOSURE,
+  ENGLISH_FIXED_LABELS,
   EXPERIENCE_PATTERNS,
   RESET_PATTERNS,
   RISKY_STEP_PATTERNS,
+  TECH_FIXED_LABELS,
+  checkBlogLabels,
+  checkEnglishAdSlotSafety,
+  checkEnglishPost,
+  checkMetaDescriptionQuality,
+  checkProductIntentFit,
   checkRenderedHtml,
   checkTechPost,
+  checkTitleSeo,
+  hasCoupangUrl,
 } from '../blog/check-post.mjs';
 
 const VALID_NOT_USED = '이 글은 제품을 직접 써 보지 않고 제조사 안내와 사용자 질문을 정리했습니다.';
@@ -29,7 +38,7 @@ function makeValidDraft(overrides = {}) {
   return {
     topicId: 'topic-1',
     title: '무선 청소기 충전 불량 확인 방법',
-    labels: ['청소기', '충전'],
+    labels: ['생활가전·주방'],
     notUsedNote: VALID_NOT_USED,
     description: '무선 청소기가 충전되지 않으면 어댑터 연결 상태부터 확인합니다.',
     bodyHtml: `<p>${VALID_NOT_USED}</p><p>${VALID_STEP}</p>`,
@@ -332,11 +341,17 @@ test('checkRenderedHtml: 첫 <p> 대가 문구 및 쿠팡 링크 rel=sponsored �
   const okHtml = `<p>${DISCLOSURE}</p><p>안내 본문</p><a href="https://link.coupang.com/a/x" rel="sponsored nofollow">상품 보기</a>`;
   assert.deepEqual(checkRenderedHtml(okHtml), []);
 
-  const missingDisclosure = `<p>다른 첫 문단</p><p>${DISCLOSURE}</p>`;
+  // 쿠팡 링크가 1개라도 있으면 첫 <p> 대가 문구 필수 차단(안전선 18 조건부 잠금)
+  const missingDisclosure = `<p>다른 첫 문단</p><p>${DISCLOSURE}</p><a href="https://link.coupang.com/a/x" rel="sponsored nofollow">상품 보기</a>`;
   assert.deepEqual(
     checkRenderedHtml(missingDisclosure).map((p) => p.id),
     ['disclosure-missing'],
   );
+
+  // 쿠팡 링크가 0개인 순수 정보글은 대가 문구 생략 허용
+  assert.deepEqual(checkRenderedHtml('<p>순수 정보 안내 본문</p><p>외부 공식 링크만 있음</p>'), []);
+  assert.equal(hasCoupangUrl('<p>순수 정보 본문</p>'), false);
+  assert.equal(hasCoupangUrl('<p>https://coupa.ng/abc</p>'), true);
 
   const missingRel = `<p>${DISCLOSURE}</p><a href="https://link.coupang.com/a/x">상품 보기</a>`;
   assert.deepEqual(
@@ -410,8 +425,8 @@ test('checkRenderedHtml: hero가 있으면 첫 그림 자리·주소·속성·la
   const coupangImg = `<p>${DISCLOSURE}</p><p>${heroImg()}</p><p><img src="https://thumbnail6.coupangcdn.com/x.jpg" alt="상품"></p>`;
   assert.deepEqual(checkRenderedHtml(coupangImg, {hero}).map((p) => p.id), ['hero-coupangcdn']);
 
-  // 대가 문구가 첫 문단이어야 하는 규칙은 hero가 있어도 그대로
-  const imgFirst = `<p>${heroImg()}</p><p>${DISCLOSURE}</p>`;
+  // 대가 문구가 첫 문단이어야 하는 규칙은 쿠팡 링크가 있을 때 hero가 있어도 그대로
+  const imgFirst = `<p>${heroImg()}</p><p>${DISCLOSURE}</p><a href="https://link.coupang.com/a/x" rel="sponsored nofollow">상품</a>`;
   assert.deepEqual(checkRenderedHtml(imgFirst, {hero}).map((p) => p.id), ['disclosure-missing']);
 });
 
@@ -458,4 +473,60 @@ test('checkTechPost: 같은 블로그 핵심 주 검색어 중복(자기 잠식)
   });
   assert.equal(res.ok, false);
   assert.ok(res.problems.some((p) => p.id === 'keyword-cannibalization'));
+});
+
+test('고정 대분류 라벨·메타 판박이·제목 길이·대형 가전 소품 미스매치 차단(2026-12-10)', () => {
+  assert.equal(TECH_FIXED_LABELS.length, 4);
+  assert.equal(ENGLISH_FIXED_LABELS.length, 3);
+  assert.deepEqual(checkBlogLabels(['휴대폰·결제'], {blog: 'tech'}), []);
+  assert.deepEqual(checkBlogLabels(['영어 발음 원리', '영어 듣기 훈련'], {blog: 'english'}), []);
+  assert.ok(checkBlogLabels(['NFC·일회용라벨'], {blog: 'tech'}).some((p) => p.id === 'label-invalid'));
+  assert.ok(checkBlogLabels(['휴대폰·결제', '큰 가전 설치', '생활 디지털'], {blog: 'tech'}).some((p) => p.id === 'label-count'));
+
+  assert.ok(checkMetaDescriptionQuality('영어 묵음 원리와 연습 단어를 정리했습니다.').some((p) => p.id === 'description-boilerplate'));
+  assert.deepEqual(checkMetaDescriptionQuality('knee의 K와 write의 W가 안 들리는 3가지 입모양 기준을 봅니다.'), []);
+
+  assert.ok(checkTitleSeo('가전 디지털 제품 구매 전에 반드시 확인해야 할 설치 공간과 전기 배선 체크리스트 전체 정리').some((p) => p.id === 'title-too-long'));
+  assert.deepEqual(checkTitleSeo('세탁기 건조기 직렬 설치, 키트·공간 조건'), []);
+
+  const mismatch = checkProductIntentFit({
+    draft: {title: '비스포크 AI 콤보 설치 공간 확인', product: {query: '줄자 5m'}},
+  });
+  assert.ok(mismatch.some((p) => p.id === 'product-intent-mismatch'));
+  assert.deepEqual(
+    checkProductIntentFit({draft: {title: '세탁기 건조기 직렬 설치 조건', product: {query: '건조기 직렬 설치 키트'}}}),
+    [],
+  );
+});
+
+test('영어 블로그 수동 애드센스 안전 이격 및 checkEnglishPost 점검(안전선 21)', async () => {
+  const safeHtml = '<p>첫 문단입니다.</p><!-- manual-adsense-slot: text-only --><h2>다음 소제목</h2><p>설명 문단</p><section class="en-video-wrap"><iframe src="https://youtube.com/embed/1"></iframe></section>';
+  assert.deepEqual(checkEnglishAdSlotSafety(safeHtml), []);
+
+  const nearVideo = '<p>본문</p><!-- manual-adsense-slot: text-only --><section class="en-video-wrap"><iframe src="https://youtube.com/embed/1"></iframe></section>';
+  assert.ok(checkEnglishAdSlotSafety(nearVideo).some((p) => p.id === 'ad-near-video-or-button'));
+
+  const insideStudy = '<section class="en-study-room"><div class="en-adsense-slot"></div></section>';
+  assert.ok(checkEnglishAdSlotSafety(insideStudy).some((p) => p.id === 'ad-inside-interactive'));
+
+  const hiddenAd = '<div class="en-adsense-slot" style="display:none"></div>';
+  assert.ok(checkEnglishAdSlotSafety(hiddenAd).some((p) => p.id === 'ad-hidden-violation'));
+
+  const engOk = await checkEnglishPost(
+    {
+      title: '영어 S 끝소리, 스·즈·이즈 3가지 기준',
+      labels: ['영어 발음 원리'],
+      description: 'cats와 dogs, buses의 S 끝소리가 목청 떨림에 따라 갈리는 기준.',
+      bodyHtml: safeHtml,
+      heroImage: {
+        ...VALID_HERO_BRIEF,
+        moment: 'diagram comparing mouth vibration for cats and dogs',
+        subject: 'clean editorial line diagram of sound waves and mouth cue',
+        medium: 'warm cream paper editorial line illustration with terracotta accent',
+        alt: '목청 떨림에 따라 끝소리 스와 즈가 갈리는 입모양 도해.',
+      },
+    },
+    {runSlop: async () => ({ok: true})},
+  );
+  assert.deepEqual(engOk, {ok: true, problems: []});
 });

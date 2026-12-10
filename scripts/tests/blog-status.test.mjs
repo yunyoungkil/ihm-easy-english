@@ -7,6 +7,7 @@ import path from 'node:path';
 import {
   QUEUE_LOW,
   SIGNAL_CHECK_DAYS,
+  buildEffectiveRpmSummary,
   loadBlogStatus,
   summarizeBlogStatus,
 } from '../blog/blog-status.mjs';
@@ -231,4 +232,52 @@ test('summarizeBlogStatus: 상위 블로그 참고 요약 90일 경과 및 주 �
   });
   assert.match(line, /주 검색어 중복 1건/);
   assert.match(line, /상위 블로그 참고 요약 90일 경과/);
+});
+
+test('buildEffectiveRpmSummary 및 summarizeBlogStatus 애드센스 실측·심각 경고 연동(2026-12-10)', () => {
+  const adsense = {
+    collectedAt: '2026-12-10T10:00:00+09:00',
+    range: {startDate: '2026-11-12', endDate: '2026-12-09'},
+    alerts: {hasSevere: true, items: [{severity: 'SEVERE'}]},
+    report: {
+      totals: {pageViews: 77, activeViewViewability: 0.4},
+      byDomain: {
+        'tech.d40m.com': {pageViews: 42, impressions: 5, activeViewViewability: 0.4, estimatedEarnings: 0.06},
+        'english.d40m.com': {pageViews: 35, impressions: 0, activeViewViewability: null, estimatedEarnings: 0},
+      },
+    },
+  };
+  const coupang = {
+    blog: {totals: {clicks: 5, orders: 1, commission: 1500}},
+  };
+  const summary = buildEffectiveRpmSummary({
+    adsense,
+    coupang,
+    techSearchConsole: {pages: [{index: {verdict: 'PASS'}}], totals: {impressions: 10, clicks: 1}},
+    englishSearchConsole: {pages: [{index: {verdict: 'NEUTRAL'}}], totals: {impressions: 0, clicks: 0}},
+    youtubeExternal: {clicks: 4},
+    usdToKrw: 1400,
+  });
+  assert.equal(summary.tech.pageViews, 42);
+  assert.equal(summary.tech.coupangCommissionKrw, 1500);
+  assert.equal(summary.tech.effectiveRpmKrw, Math.round(((0.06 * 1400 + 1500) / 42) * 1000));
+  assert.equal(summary.english.youtubeExternalClicks, 4);
+  assert.equal(summary.combined.hasSevereAdSenseAlert, true);
+
+  // 데이터 없으면 가짜 0이 아니라 null
+  const empty = buildEffectiveRpmSummary({});
+  assert.equal(empty.tech.effectiveRpmKrw, null);
+  assert.equal(empty.english.pageViews, null);
+
+  const statusLine = summarizeBlogStatus({
+    runs: [],
+    posts: [],
+    queue: Array.from({length: 6}, (_, i) => ({topicId: `q-${i}`, searchVolume: {total: 10}})),
+    pause: {paused: false},
+    signalChecks: [{date: '2026-12-10', searchConsole: 'ok', adsense: 'ok', coupang: 'ok'}],
+    adsenseReports: adsense,
+    now: new Date('2026-12-10T12:00:00+09:00'),
+  });
+  assert.match(statusLine, /애드센스 28일 페이지뷰 77·가시성 40%/);
+  assert.match(statusLine, /애드센스 심각 경고 감지/);
 });

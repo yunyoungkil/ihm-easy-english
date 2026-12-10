@@ -88,6 +88,7 @@ export function summarizeBlogStatus({
   signalChecks,
   searchConsole = null,
   coupangReports = null,
+  adsenseReports = null,
   benchmarkDate = null,
   pillar1Count = 0,
   since = null,
@@ -170,6 +171,18 @@ export function summarizeBlogStatus({
     parts.push(`쿠팡 28일 블로그 링크 클릭 ${b.clicks ?? 0}·주문 ${b.orders ?? 0}·수수료 ${b.commission ?? 0}원${acct}(${String(coupangReports.collectedAt || '').slice(0, 10)} 수집)`);
   }
 
+  // 구글 애드센스 실적·경고(읽기 전용 API v2, 드라이브 공유, 2026-12-10). 실측 숫자만 쓴다.
+  const adsenseTotals = adsenseReports?.report?.totals || adsenseReports?.totals || null;
+  if (adsenseReports?.range && adsenseTotals) {
+    const pvs = adsenseTotals.pageViews;
+    const av = adsenseTotals.activeViewViewability;
+    const avText = Number.isFinite(Number(av)) ? `·가시성 ${Math.round(Number(av) * 100)}%` : '';
+    parts.push(`애드센스 28일 페이지뷰 ${pvs ?? '미확인'}${avText}(${String(adsenseReports.collectedAt || '').slice(0, 10)} 수집)`);
+    if (adsenseReports.alerts?.hasSevere) {
+      parts.push('애드센스 심각 경고 감지(즉시 확인 필요)');
+    }
+  }
+
   if (isPaused) {
     parts.push(`멈춤(${pause.reason || '사유 미기록'}) — 다시 켜기는 사용자 승인`);
   }
@@ -215,8 +228,9 @@ export function loadBlogStatus(projectDir, {since = null, now = new Date()} = {}
   const pause = effectivePause(readJsonSync(paths.pause, {paused: false}), readJsonSync(path.join(blogDir, 'tech-pause-log.json'), []));
   const signalChecks = readJsonSync(paths.signalChecks, []);
   const searchConsole = readJsonSync(paths.searchConsole, null);
-  // 수익 숫자는 공개 저장소에 두지 않고 드라이브 공유 폴더에 있다(coupang-reports.mjs OUT_REL).
+  // 수익 숫자는 공개 저장소에 두지 않고 드라이브 공유 폴더에 있다(coupang-reports.mjs·adsense-reports.mjs).
   const coupangReports = readJsonSync(path.join(projectDir, 'output', 'blog', 'private', 'coupang-reports.json'), null);
+  const adsenseReports = readJsonSync(path.join(projectDir, 'output', 'blog', 'private', 'adsense-reports.json'), null);
   const benchDir = path.join(blogDir, 'benchmarks');
   const benchmarkDate = existsSync(benchDir)
     ? readdirSync(benchDir).map((n) => (n.match(/^(\d{4}-\d{2}-\d{2})-summary\./) || [])[1]).filter(Boolean).sort().pop() || null
@@ -232,10 +246,101 @@ export function loadBlogStatus(projectDir, {since = null, now = new Date()} = {}
     signalChecks,
     searchConsole,
     coupangReports,
+    adsenseReports,
     benchmarkDate,
     pillar1Count,
     since,
     now,
     hasAnyFile: true,
   });
+}
+
+function numOrNull(v) {
+  if (v === null || v === undefined || v === '') return null;
+  const n = Number(v);
+  return Number.isFinite(n) ? n : null;
+}
+
+function summarizeScDomain(sc) {
+  if (!sc || !Array.isArray(sc.pages)) {
+    return {indexed: null, totalPages: null, impressions: null, clicks: null};
+  }
+  const indexed = sc.pages.filter((p) => p?.index?.verdict === 'PASS').length;
+  return {
+    indexed,
+    totalPages: sc.pages.length,
+    impressions: numOrNull(sc.totals?.impressions),
+    clicks: numOrNull(sc.totals?.clicks),
+  };
+}
+
+/**
+ * 4주 수익 정산 루프용 통합 Effective Page RPM 요약표(실측 숫자 전용, 빈 값은 null).
+ * 애드센스 API v2 + 쿠팡 실적 + 서치 콘솔(가전·영어) + 유튜브 외부 유입을 한 구조로 합친다.
+ */
+export function buildEffectiveRpmSummary({
+  adsense = null,
+  coupang = null,
+  techSearchConsole = null,
+  englishSearchConsole = null,
+  youtubeExternal = null,
+  usdToKrw = null,
+} = {}) {
+  const byDomain = adsense?.report?.byDomain || adsense?.byDomain || {};
+  const techAd = byDomain['tech.d40m.com'] || null;
+  const engAd = byDomain['english.d40m.com'] || null;
+  const rate = numOrNull(usdToKrw);
+
+  const calcRpm = (pageViews, adsenseUsd, coupangKrw) => {
+    const pv = numOrNull(pageViews);
+    if (pv === null || pv <= 0) return null;
+    const adKrw = adsenseUsd !== null && rate !== null ? adsenseUsd * rate : (adsenseUsd === 0 ? 0 : null);
+    const cpKrw = numOrNull(coupangKrw);
+    if (adKrw === null && cpKrw === null) return null;
+    const totalKrw = (adKrw ?? 0) + (cpKrw ?? 0);
+    return Math.round((totalKrw / pv) * 1000);
+  };
+
+  const techPv = numOrNull(techAd?.pageViews);
+  const techAdUsd = numOrNull(techAd?.estimatedEarnings);
+  const techCoupangCommission = numOrNull(coupang?.blog?.totals?.commission);
+  const tech = {
+    domain: 'tech.d40m.com',
+    pageViews: techPv,
+    adsenseImpressions: numOrNull(techAd?.impressions),
+    activeViewViewability: numOrNull(techAd?.activeViewViewability),
+    adsenseEarningsUsd: techAdUsd,
+    coupangClicks: numOrNull(coupang?.blog?.totals?.clicks),
+    coupangOrders: numOrNull(coupang?.blog?.totals?.orders),
+    coupangCommissionKrw: techCoupangCommission,
+    searchConsole: summarizeScDomain(techSearchConsole),
+    effectiveRpmKrw: calcRpm(techPv, techAdUsd, techCoupangCommission),
+  };
+
+  const engPv = numOrNull(engAd?.pageViews);
+  const engAdUsd = numOrNull(engAd?.estimatedEarnings);
+  const english = {
+    domain: 'english.d40m.com',
+    pageViews: engPv,
+    adsenseImpressions: numOrNull(engAd?.impressions),
+    activeViewViewability: numOrNull(engAd?.activeViewViewability),
+    adsenseEarningsUsd: engAdUsd,
+    youtubeExternalClicks: numOrNull(youtubeExternal?.clicks ?? youtubeExternal),
+    searchConsole: summarizeScDomain(englishSearchConsole),
+    effectiveRpmKrw: calcRpm(engPv, engAdUsd, 0),
+  };
+
+  const combinedPv = (techPv !== null || engPv !== null) ? (techPv ?? 0) + (engPv ?? 0) : null;
+  const combinedAdUsd = (techAdUsd !== null || engAdUsd !== null)
+    ? Number(((techAdUsd ?? 0) + (engAdUsd ?? 0)).toFixed(4))
+    : null;
+  const combined = {
+    pageViews: combinedPv,
+    adsenseEarningsUsd: combinedAdUsd,
+    coupangCommissionKrw: techCoupangCommission,
+    hasSevereAdSenseAlert: Boolean(adsense?.alerts?.hasSevere),
+    effectiveRpmKrw: calcRpm(combinedPv, combinedAdUsd, techCoupangCommission),
+  };
+
+  return {tech, english, combined};
 }

@@ -139,3 +139,73 @@ export async function formatBenchmarkPromptSection({
     '- 적용 원칙(기계 맞춤 금지): 위 숫자를 억지로 맞추지 않는다. 다만 우리 초안이 `~합니다` 끝맺음이 길게 이어지고 문장이 길며 질문·전환 호흡이 적었던 점을 의식해, 독자가 훑어보기 편한 간결한 문장과 자연스러운 호흡으로 쓴다.',
   ].join('\n');
 }
+
+/**
+ * 2026-11-28 블로그 벤치마크 요약 마크다운에서 `english 전체`(14편) 실측 수치를 파싱한다.
+ */
+export function parseEnglishBenchmarkSummary(markdown) {
+  const tables = parseMarkdownTables(markdown);
+  const engSummary = findRow(tables, 'english 전체', '말버릇 /100문장');
+  const ourSummary = findRow(tables, '우리 초안', '말버릇 /100문장');
+  const engOtherDetail = findRow(tables, 'english 확실 아님', '글자 수 중앙값');
+  const engHumanMetrics = findRow(tables, 'english 사람 글 확실(2019)', '질문 문장');
+  const engOtherMetrics = findRow(tables, 'english 확실 아님', '질문 문장');
+
+  if (!engSummary) return null;
+
+  const sampleMatch = String(markdown).match(/잰 글은\s*(\d+)편\(tech\s*(\d+),\s*english\s*(\d+)\)/);
+  return {
+    totalMeasured: sampleMatch ? Number(sampleMatch[1]) : null,
+    englishMeasured: sampleMatch ? Number(sampleMatch[3]) : Number(valByHeader(engSummary, '글 수')) || null,
+    english: {
+      posts: valByHeader(engSummary, '글 수'),
+      hapsyochePct: valByHeader(engSummary, '합쇼체'),
+      haeyochePct: valByHeader(engSummary, '해요체'),
+      maxStreak: valByHeader(engSummary, '최장 연속'),
+      avgSentenceLen: valByHeader(engSummary, '평균 문장 길이'),
+      habitsPer100: valByHeader(engSummary, '말버릇'),
+      headingMedian: valByHeader(engSummary, '소제목'),
+      bodyCharsMedian: valByHeader(engOtherDetail, '글자 수 중앙값'),
+      questionPctOther: valByHeader(engOtherMetrics, '질문 문장'),
+      questionPctHuman: valByHeader(engHumanMetrics, '질문 문장'),
+    },
+    ourDraft: ourSummary
+      ? {
+          posts: valByHeader(ourSummary, '글 수'),
+          hapsyochePct: valByHeader(ourSummary, '합쇼체'),
+          maxStreak: valByHeader(ourSummary, '최장 연속'),
+          avgSentenceLen: valByHeader(ourSummary, '평균 문장 길이'),
+        }
+      : null,
+  };
+}
+
+/**
+ * 영어 블로그 글쓰기 프롬프트에 넣을 11/28 영어 벤치마크(14편) 실측 참고 블록을 생성한다.
+ */
+export async function formatEnglishBenchmarkPromptSection({
+  projectDir = process.cwd(),
+  filePath,
+} = {}) {
+  const resolved = filePath
+    ? path.resolve(projectDir, filePath)
+    : path.join(projectDir, DEFAULT_BENCHMARK_PATH);
+
+  if (!existsSync(resolved)) return '';
+  let md;
+  try {
+    md = await readFile(resolved, 'utf8');
+  } catch {
+    return '';
+  }
+
+  const s = parseEnglishBenchmarkSummary(md);
+  if (!s) return '';
+
+  const engCount = s.english.posts || s.englishMeasured || '?';
+  return [
+    `## 상위 영어 블로그 실측 참고 (2026-11-28 벤치마크 영어 ${engCount}편)`,
+    `- 문장·호흡: 상위 영어 글 평균 문장 길이 \`${s.english.avgSentenceLen}자\`, 말버릇·전환어 \`${s.english.habitsPer100}/100문장\`, 질문 문장 \`${s.english.questionPctOther ?? '?'}% / 사람 글 ${s.english.questionPctHuman ?? '?'}%\`, 소제목 중앙값 \`${s.english.headingMedian}개\`(글자 수 중앙값 ${s.english.bodyCharsMedian ?? '?'}자).`,
+    '- 적용 원칙(기계 맞춤 금지): 숫자를 억지로 맞추지 말고, 3060 독자 옆에서 같이 소리 내어 주는 따뜻한 1:1 코치 호흡(질문 도입·해요체/대화감·입모양 비교표·접이식 퀴즈)으로 가전 블로그와 결을 분명히 가른다.',
+  ].join('\n');
+}

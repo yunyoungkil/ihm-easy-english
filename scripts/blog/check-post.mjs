@@ -16,6 +16,16 @@ const execFileAsync = promisify(execFile);
 
 export const DISCLOSURE = '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';
 
+// 두 블로그 고정 대분류 라벨(2026-12-10: 1회용 라벨 난립·얇은 아카이브 방지, 글당 1~2개)
+export const TECH_FIXED_LABELS = ['휴대폰·결제', '큰 가전 설치', '생활가전·주방', '생활 디지털'];
+export const ENGLISH_FIXED_LABELS = ['영어 발음 원리', '영어 듣기 훈련', '기초 회화·표현'];
+export const BLOG_LABEL_MIN = 1; // allow-literal: 글당 최소 라벨 수
+export const BLOG_LABEL_MAX = 2; // allow-literal: 글당 최대 라벨 수
+export const TITLE_HARD_MAX_CHARS = 45; // allow-literal: 구글 제목 잘림·강제 바꿔치기 상한(권장 25~34자, 47~56자 과다 차단)
+export const DESCRIPTION_BOILERPLATE_RE = /(?:정리했습니다\.?$|이\s*글에서는)/;
+export const HIGH_TICKET_APPLIANCE_RE = /(?:비스포크|세탁기|건조기|냉장고|식기세척기|에어컨|김치냉장고)/;
+export const TRIVIAL_ACCESSORY_PRODUCT_RE = /(?:줄자|포스트잇|볼펜|노트|투명\s*케이스|휴대폰\s*케이스)/;
+
 const BROWSER_USER_AGENT =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
@@ -49,6 +59,87 @@ export const RESET_PATTERNS = [
 const SERVICE_CENTER_RE = /서비스\s*센터/;
 const BACKUP_RE = /백업/;
 const COUPANG_URL_RE = /(?:^|\/\/|\.)coupang\.com(?:\/|$|\?)|(?:^|\/\/|\.)coupa\.ng(?:\/|$|\?)/i;
+const COUPANG_ANY_RE = /(?:https?:\/\/)?(?:[\w-]+\.)?(?:coupang\.com|coupa\.ng)(?:\/|\?|\b)/i;
+
+/** HTML 전체(a href 및 본문 텍스트 포함)에 쿠팡 제휴 주소가 1개라도 있는지 판정한다. */
+export function hasCoupangUrl(html = '') {
+  const src = String(html || '');
+  for (const m of src.matchAll(/<a\b([^>]*)>/gi)) {
+    const href = decodeEntities(readAttr(m[1], 'href'));
+    if (COUPANG_URL_RE.test(href)) return true;
+  }
+  return COUPANG_ANY_RE.test(src);
+}
+
+/** 블로그 라벨이 고정 대분류(가전 4종·영어 3종)와 글당 1~2개 규칙을 지키는지 점검한다. */
+export function checkBlogLabels(labels, {blog = 'tech'} = {}) {
+  const problems = [];
+  const allowed = blog === 'english' ? ENGLISH_FIXED_LABELS : TECH_FIXED_LABELS;
+  const list = Array.isArray(labels) ? labels.map((l) => normalizeWs(l)).filter(Boolean) : [];
+  if (list.length < BLOG_LABEL_MIN || list.length > BLOG_LABEL_MAX) {
+    problems.push({
+      id: 'label-count',
+      text: `라벨은 고정 대분류 중 ${BLOG_LABEL_MIN}~${BLOG_LABEL_MAX}개만 선택해야 합니다(현재 ${list.length}개).`,
+    });
+  }
+  const invalid = list.filter((l) => !allowed.includes(l));
+  if (invalid.length > 0) {
+    problems.push({
+      id: 'label-invalid',
+      text: `허용된 고정 대분류 밖의 1회용 라벨입니다: ${invalid.join(', ')} (허용: ${allowed.join(' / ')})`,
+    });
+  }
+  return problems;
+}
+
+/** 검색 설명(메타)의 블로거 150바이트 한도·대가 문구 제외·판박이 어미 금지를 점검한다. */
+export function checkMetaDescriptionQuality(rawDescription) {
+  const problems = [];
+  const description = normalizeWs(rawDescription);
+  if (!description) {
+    problems.push({id: 'no-description', text: '검색 설명(description)이 비어 있습니다.'});
+  } else if (utf8Bytes(description) > SEARCH_DESCRIPTION_MAX_BYTES) {
+    problems.push({
+      id: 'description-too-long',
+      text: `검색 설명이 ${utf8Bytes(description)}바이트입니다. 블로거 한도 ${SEARCH_DESCRIPTION_MAX_BYTES}바이트(한글 약 45자) 안으로 줄여야 합니다.`,
+    });
+  } else if (description.includes('파트너스 활동')) {
+    problems.push({id: 'description-disclosure', text: '검색 설명에 대가 문구를 넣지 않습니다. 이 글이 푸는 문제와 첫 확인 순서를 씁니다.'});
+  } else if (DESCRIPTION_BOILERPLATE_RE.test(description)) {
+    problems.push({
+      id: 'description-boilerplate',
+      text: '검색 설명에 "~정리했습니다"·"이 글에서는" 판박이 표현을 쓰지 않고, 핵심 검색어와 구체 답·예외를 바로 씁니다.',
+    });
+  }
+  return problems;
+}
+
+/** 제목 길이가 구글 잘림·바꿔치기 위험 상한(45자)을 넘는지 점검한다. */
+export function checkTitleSeo(rawTitle) {
+  const title = normalizeWs(rawTitle);
+  const len = [...title].length;
+  if (len > TITLE_HARD_MAX_CHARS) {
+    return [{
+      id: 'title-too-long',
+      text: `제목이 ${len}자입니다. 구글 잘림·임의 바꿔치기를 막으려면 25~34자 선(최대 ${TITLE_HARD_MAX_CHARS}자)으로 압축해야 합니다.`,
+    }];
+  }
+  return [];
+}
+
+/** 고가 대형 가전 글에 줄자·케이스 같은 엉뚱한 저가 소품이 붙는 미스매치를 차단한다. */
+export function checkProductIntentFit({draft = {}, topic = null} = {}) {
+  const query = normalizeWs(draft?.product?.query || '');
+  if (!query) return [];
+  const topicContext = `${draft?.title || ''} ${topic?.title || ''} ${topic?.targetKeyword || draft?.targetKeyword || ''}`;
+  if (HIGH_TICKET_APPLIANCE_RE.test(topicContext) && TRIVIAL_ACCESSORY_PRODUCT_RE.test(query)) {
+    return [{
+      id: 'product-intent-mismatch',
+      text: `대형 가전 주제("${normalizeWs(draft?.title || topic?.title)}")에 관련 없는 저가 소품("${query}")이 연결됐습니다. 설치 키트·전용 부품 등 핵심 해결 상품으로 바꾸거나 정보형(product: null)으로 전환하세요.`,
+    }];
+  }
+  return [];
+}
 
 const normalizeWs = (s) => String(s || '').replace(/\s+/g, ' ').trim();
 
@@ -297,22 +388,20 @@ export async function checkTechPost(
     problems.push({id: 'source-quote-mismatch', text: `출처 페이지에서 인용문을 찾지 못했습니다: ${badQuotes.join('; ')}`});
   }
 
-  // 모든 글은 대표 그림 설계도(heroImage)가 있어야 한다(설계 2026-11-25 D절). 값은 정하지 않고 빈칸·안전선만 본다.
-  const heroCheck = validateHeroBrief(draft?.heroImage, {topic: {title: draft?.title, productHint: draft?.product?.query}});
+  // 모든 글은 대표 그림 설계도(heroImage)가 있어야 한다(설계 2026-11-25 D절). 가전 블로그 매체 경계(실물 현장 사진)도 확인한다.
+  const heroCheck = validateHeroBrief(draft?.heroImage, {
+    topic: {title: draft?.title, productHint: draft?.product?.query},
+    blog: 'tech',
+  });
   for (const p of heroCheck.problems) problems.push({id: `hero-${p.id}`, text: p.text});
+
+  problems.push(...checkTitleSeo(title));
+  problems.push(...checkBlogLabels(draft?.labels, {blog: 'tech'}));
+  problems.push(...checkProductIntentFit({draft, topic}));
 
   // 검색 설명: 검색 결과·공유 미리보기에 대가 문구 대신 나갈 요약(2026-11-27). 블로거 한도는 UTF-8 150바이트.
   const description = normalizeWs(draft?.description);
-  if (!description) {
-    problems.push({id: 'no-description', text: '검색 설명(description)이 비어 있습니다.'});
-  } else if (utf8Bytes(description) > SEARCH_DESCRIPTION_MAX_BYTES) {
-    problems.push({
-      id: 'description-too-long',
-      text: `검색 설명이 ${utf8Bytes(description)}바이트입니다. 블로거 한도 ${SEARCH_DESCRIPTION_MAX_BYTES}바이트(한글 약 45자) 안으로 줄여야 합니다.`,
-    });
-  } else if (description.includes('파트너스 활동')) {
-    problems.push({id: 'description-disclosure', text: '검색 설명에 대가 문구를 넣지 않습니다. 이 글이 푸는 문제와 첫 확인 순서를 씁니다.'});
-  }
+  problems.push(...checkMetaDescriptionQuality(description));
 
   problems.push(...checkInternalLinks(bodyHtml, posts));
 
@@ -404,15 +493,22 @@ function checkHeroImageHtml(src) {
 }
 
 /**
- * 게시할 HTML 또는 라이브 HTML의 대가 문구·제휴 링크 속성을 점검한다.
- * `hero`가 주어지면 대표 그림 규칙도 본다(없으면 예전과 같다).
+ * 게시할 HTML 또는 라이브 HTML의 대가 문구·제휴 링크 속성·쿠팡 이미지 금지를 점검한다.
+ * - 안전선 18 조건부 잠금(2026-12-10): HTML 전체에 쿠팡 주소(coupang.com·coupa.ng·link.coupang.com)가
+ *   1개라도 있으면 첫 <p>에 대가 문구 원문과 모든 쿠팡 링크의 rel="sponsored"를 강제한다.
+ *   쿠팡 주소가 진짜 0개인 순수 정보글·영어 글만 대가 문구 생략을 허용한다.
+ * - `hero`가 주어지면 대표 그림 규칙도 본다(없으면 예전과 같다).
  */
 export function checkRenderedHtml(html, {hero} = {}) {
   const problems = [];
   const src = String(html || '');
-  const firstP = src.match(/<p\b[^>]*>([\s\S]*?)<\/p>/i);
-  if (!firstP || htmlToText(firstP[1]) !== DISCLOSURE) {
-    problems.push({id: 'disclosure-missing', text: '첫 문단이 쿠팡 파트너스 대가 문구 원문과 다릅니다.'});
+  const hasCoupang = hasCoupangUrl(src);
+
+  if (hasCoupang) {
+    const firstP = src.match(/<p\b[^>]*>([\s\S]*?)<\/p>/i);
+    if (!firstP || htmlToText(firstP[1]) !== DISCLOSURE) {
+      problems.push({id: 'disclosure-missing', text: '쿠팡 링크가 포함된 글의 첫 문단이 쿠팡 파트너스 대가 문구 원문과 다릅니다.'});
+    }
   }
 
   let hasUnmarkedLink = false;
@@ -429,9 +525,103 @@ export function checkRenderedHtml(html, {hero} = {}) {
     problems.push({id: 'link-not-sponsored', text: '쿠팡 링크에 rel="sponsored" 속성이 빠져 있습니다.'});
   }
 
-  if (hero) problems.push(...checkHeroImageHtml(src));
+  if (hero) {
+    problems.push(...checkHeroImageHtml(src));
+  } else if (/coupangcdn\.com/i.test(src)) {
+    problems.push({id: 'hero-coupangcdn', text: '본문에 쿠팡 그림 주소(coupangcdn.com)가 있습니다.'});
+  }
 
   return problems;
+}
+
+const AD_SLOT_RE = /<!--\s*manual-adsense-slot[^>]*-->|<div\b[^>]*class=["'][^"']*\b(?:en-adsense-slot|blog-adsense-slot)\b[^"']*["'][^>]*>[\s\S]*?<\/div>|<ins\b[^>]*class=["'][^"']*\badsbygoogle\b[^"']*["'][^>]*>[\s\S]*?<\/ins>/gi;
+const INTERACTIVE_BLOCK_RE = /<section\b[^>]*class=["'][^"']*\b(?:en-video-wrap|en-study-room)\b[^"']*["'][^>]*>[\s\S]*?<\/section>|<details\b[\s\S]*?<\/details>/gi;
+
+/**
+ * 영어 블로그 수동 애드센스 자리의 안전 이격(안전선 21)을 점검한다.
+ * - 영상(.en-video-wrap)·미니 과외방(.en-study-room)·접이식 퀴즈(<details>) 내부 배치 금지
+ * - 영상·iframe·버튼·details와 본문 문단 없이 바로 인접 배치 금지
+ * - 광고 요소에 display:none / visibility:hidden 숨김 처리 금지
+ */
+export function checkEnglishAdSlotSafety(html = '') {
+  const problems = [];
+  const src = String(html || '');
+
+  // 1) 광고 숨김 위반(계정 보호)
+  const hiddenAdRe = /<(?:ins|div)\b[^>]*class=["'][^"']*\b(?:adsbygoogle|en-adsense-slot|blog-adsense-slot)\b[^"']*["'][^>]*style=["'][^"']*(?:display\s*:\s*none|visibility\s*:\s*hidden)[^"']*["'][^>]*>/i;
+  if (hiddenAdRe.test(src)) {
+    problems.push({id: 'ad-hidden-violation', text: '애드센스 광고 슬롯에 display:none 또는 visibility:hidden 숨김 처리가 들어 있습니다(정책 위반).'});
+  }
+
+  // 2) 영상·과외방·퀴즈 블록 내부 삽입 금지
+  for (const block of src.matchAll(INTERACTIVE_BLOCK_RE)) {
+    if (AD_SLOT_RE.test(block[0])) {
+      problems.push({id: 'ad-inside-interactive', text: '애드센스 광고 슬롯이 영상·미니 과외방·퀴즈(<details>) 영역 안에 들어 있습니다.'});
+      break;
+    }
+    AD_SLOT_RE.lastIndex = 0;
+  }
+  AD_SLOT_RE.lastIndex = 0;
+
+  // 3) 영상·iframe·버튼·details와 문단 분리 없이 바로 붙어 있는지 점검
+  for (const m of src.matchAll(AD_SLOT_RE)) {
+    const before = src.slice(Math.max(0, m.index - 220), m.index).trim();
+    const after = src.slice(m.index + m[0].length, m.index + m[0].length + 220).trim();
+    const nearBefore = /(?:<\/section>|<\/iframe>|<\/details>|<\/button>)\s*$/i.test(before)
+      && /(?:en-video-wrap|en-study-room|iframe|details|button)/i.test(before);
+    const nearAfter = /^(?:<section\b[^>]*class=["'][^"']*\b(?:en-video-wrap|en-study-room)\b|<iframe\b|<details\b|<button\b)/i.test(after);
+    if (nearBefore || nearAfter) {
+      problems.push({
+        id: 'ad-near-video-or-button',
+        text: '애드센스 광고 슬롯이 유튜브 영상·퀴즈·버튼과 본문 문단 분리 없이 바로 붙어 있습니다(실수 클릭 정책 위험).',
+      });
+      break;
+    }
+  }
+  AD_SLOT_RE.lastIndex = 0;
+  return problems;
+}
+
+/** 영어 블로그 초안을 고정 라벨·메타·금지어·그림 세계관·광고 이격·AI 티로 점검한다. */
+export async function checkEnglishPost(
+  draft,
+  {runSlop = defaultRunSlop} = {},
+) {
+  const problems = [];
+  const title = normalizeWs(draft?.title);
+  const bodyHtml = String(draft?.bodyHtml || '');
+  const bodyText = htmlToText(bodyHtml);
+  const description = normalizeWs(draft?.description);
+
+  problems.push(...checkTitleSeo(title));
+  problems.push(...checkBlogLabels(draft?.labels, {blog: 'english'}));
+  problems.push(...checkMetaDescriptionQuality(description));
+
+  const banned = findBannedTerms(`${title}\n${bodyText}\n${description}`);
+  if (banned.length) {
+    problems.push({
+      id: 'banned-term',
+      text: `금지어 포함: ${[...new Set(banned.map((h) => h.term))].join(', ')}`,
+    });
+  }
+
+  if (draft?.heroImage) {
+    const heroCheck = validateHeroBrief(draft.heroImage, {topic: {title}, blog: 'english'});
+    for (const p of heroCheck.problems) problems.push({id: `hero-${p.id}`, text: p.text});
+  }
+
+  problems.push(...checkEnglishAdSlotSafety(bodyHtml));
+  problems.push(...checkRenderedHtml(bodyHtml));
+
+  const slopBody = description ? `${bodyHtml}<p>${description}</p>` : bodyHtml;
+  const slop = await runSlop({title, bodyHtml: slopBody});
+  if (slop?.missing) {
+    problems.push({id: 'slop-checker-missing', text: '외부 AI 티 검사기(slop-rewrite)를 찾지 못했습니다.'});
+  } else if (!slop?.ok) {
+    problems.push({id: 'slop', text: slop?.reason || '한국어 AI 티 검사(slop-rewrite)를 통과하지 못했습니다.'});
+  }
+
+  return {ok: problems.length === 0, problems};
 }
 
 /**

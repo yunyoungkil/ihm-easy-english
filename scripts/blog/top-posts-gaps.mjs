@@ -427,6 +427,73 @@ export async function collectTopPostGapsForTopic({
 const normKey = (s) => String(s || '').replace(/\s+/g, '').toLowerCase();
 
 /**
+ * 대기열(data/blog/tech-queue.json) 중 90일 캐시가 비었거나 오래된 주제만
+ * 상위 글 빈틈 3개를 자동 수집한다(키 없음·월 상한 도달 시 안전 건너뜀).
+ */
+export async function collectMissingQueueTopPostGaps({
+  projectDir = process.cwd(),
+  domain = 'tech',
+  limit = 7, // allow-literal: 기본 대기열 1회 최대 7건
+  force = false,
+  now = new Date(),
+  env,
+  fetchImpl = globalThis.fetch,
+} = {}) {
+  const queueFile = path.join(projectDir, 'data', 'blog', 'tech-queue.json');
+  if (!existsSync(queueFile)) {
+    return {ok: true, collected: [], cached: [], skipped: ['queue-missing'], blocked: false, errors: []};
+  }
+  let queue;
+  try {
+    queue = JSON.parse(await readFile(queueFile, 'utf8'));
+  } catch (err) {
+    return {ok: false, collected: [], cached: [], skipped: [], blocked: false, errors: [`tech-queue.json 읽기 실패: ${err.message}`]};
+  }
+  if (!Array.isArray(queue) || queue.length === 0) {
+    return {ok: true, collected: [], cached: [], skipped: ['queue-empty'], blocked: false, errors: []};
+  }
+
+  const collected = [];
+  const cached = [];
+  const skipped = [];
+  const errors = [];
+  let blocked = false;
+
+  for (const item of queue.slice(0, Math.max(0, Number(limit) || 0))) {
+    const topicId = String(item?.topicId || '').trim();
+    const query = String(item?.targetKeyword || item?.searchQuery || item?.title || '').trim();
+    if (!topicId || !query) continue;
+    const res = await collectTopPostGapsForTopic({
+      projectDir,
+      topicId,
+      query,
+      domain,
+      force,
+      now,
+      env,
+      fetchImpl,
+    });
+    if (res?.blocked) {
+      blocked = true;
+      skipped.push(`${topicId}: ${res.reason || 'blocked'}`);
+      break;
+    }
+    if (res?.skipped) {
+      skipped.push(`${topicId}: ${res.reason || 'skipped'}`);
+      break;
+    }
+    if (!res?.ok) {
+      errors.push(`${topicId}: ${res?.error || 'collect-failed'}`);
+      continue;
+    }
+    if (res.cached) cached.push(topicId);
+    else collected.push(topicId);
+  }
+
+  return {ok: errors.length === 0, collected, cached, skipped, blocked, errors};
+}
+
+/**
  * 글쓰기 프롬프트(write-tech-post.mjs)에 넣을 상위 글 빈틈 3개 참고 블록을 만든다.
  * 해당 주제의 캐시가 없으면 빈 문자열('')을 돌려준다.
  */

@@ -508,6 +508,8 @@ export const WORKFLOW_STAGES = Object.freeze([
     refsAndRules: [
       {path: 'scripts/blog/prompts/tech-post.md', label: '블로그 글쓰기 지침'},
       {path: 'knowledge/playbooks/blog-operations.md', label: '블로그 운영 지침'},
+      {path: 'scripts/blog/tech-theme.css', label: '가전 정밀 매뉴얼 테마(차가운 연회백·6px·번호 배지)'},
+      {path: 'scripts/blog/tech-list-tidy.html', label: '가전 목록 정리·글꼴 가젯'},
       {path: 'data/blog/benchmarks/2026-11-28-summary.md', label: '11/28 1회 수동 조사 22편 요약(자동 갱신·상위 글 자동 수집 없음)', optional: true},
     ],
     scripts: [
@@ -521,9 +523,10 @@ export const WORKFLOW_STAGES = Object.freeze([
     ],
     checks: [
       '제조사 공식 출처 1:1 프로그램 대조',
-      '쿠팡 이미지 금지·공정위 대가 문구·광고 속성 포함',
-      '11/28 블로그 벤치마크 요약 참고',
+      '쿠팡 이미지 금지·조건부 공정위 대가 문구(링크 1개 이상 필수)·광고 속성 포함',
+      '11/28 블로그 벤치마크 요약·키워드·서브 롱테일 브리프 참고',
       '상위 글 2층 광고 거름망(껍데기 광고 제외·정보+제휴 보존·원문 저장 0)',
+      '가전 대표 그림 실물 다큐 매체 경계 및 두 블로그 교차 해시 중복 차단',
       '지식서랍 B2 4기준 자동 선별 및 발행 기록(knowledgeCardIds) 연결',
     ],
   },
@@ -555,7 +558,8 @@ export const WORKFLOW_STAGES = Object.freeze([
     ],
     checks: [
       '핵심 주 검색어 중복(자기 잠식) 차단',
-      '금지어·대가성 문구·쿠팡 이미지 금지·공식 출처 1:1 대조',
+      '고정 대분류 라벨(4종·1~2개)·메타 150바이트 판박이 차단·제목 길이·대형 가전 소품 미스매치 차단',
+      '금지어·조건부 대가성 문구·쿠팡 이미지 금지·공식 출처 1:1 대조',
       '같은 갈래 내부 링크 존재·개수 검사',
       'AI 티 71규칙 바닥선 검사',
       '3연속 실패 시 자동 발행 즉시 멈춤',
@@ -592,6 +596,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     ],
     checks: [
       '3편 버퍼 예약 발행 유지',
+      '비교표 직후 맥락형 제품 상자 배치(도입부 금지) 및 링크 0개 정보글 대가 문구 생략',
       '멈춤 상태 시 즉시 중단(npm run blog-resume 승인 도장 전 재개 금지)',
     ],
   },
@@ -625,7 +630,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/blog/blog-status.mjs', label: '브리핑 상태 요약'},
     ],
     checks: [
-      '구글 서치 콘솔·쿠팡 실적 실측 수집 → 아침 브리핑·B1 주제 선정 반영',
+      '구글 서치 콘솔·쿠팡·애드센스 통합 Effective Page RPM 정산 → 아침 브리핑·B1 주제 선정 반영',
       '지식서랍 B4 30일 이상 발행 글 서치 콘솔 분리 검증(30일 미만 대기 보호)',
     ],
   },
@@ -715,7 +720,8 @@ export const WORKFLOW_STAGES = Object.freeze([
     ],
     refsAndRules: [
       {path: 'knowledge/playbooks/blog-operations.md', label: '블로그 운영 지침'},
-      {path: 'scripts/blog/english-theme.css', label: '영어 블로그 테마', optional: true},
+      {path: 'scripts/blog/english-theme.css', label: '영어 크림 서재 노트 테마(명조 제목·18px·테라코타)'},
+      {path: 'scripts/blog/english-list-tidy.html', label: '영어 목록 정리·경량 명조(display=swap) 가젯'},
     ],
     scripts: [
       {path: 'scripts/pillar1-keywords.mjs', label: '기둥 1 · 영어블로그 키워드 연결'},
@@ -752,10 +758,10 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/blog/reader-review.mjs', label: '독자 눈 검수'},
     ],
     checks: [
-      '학술 전문용어·금지어 차단',
+      '학술 전문용어·금지어·고정 대분류 라벨(3종·1~2개)·메타 판박이 차단',
       'AI 티 71규칙 바닥선 검사',
-      '100% 발음 원리·원본 유튜브 영상 링크·하단 미니 과외방 확인',
-      '영상·버튼 근처 광고 금지(애드센스 보호)',
+      '100% 발음 원리·따뜻한 종이 도해 대표 그림·원본 유튜브 영상 링크·하단 미니 과외방 확인',
+      '영어 수동 애드센스 슬롯 영상·버튼 이격 및 숨김 금지 자동 검사(안전선 21)',
       '독자 눈 검수 (reader-review)',
     ],
   },
@@ -1135,6 +1141,9 @@ export const DAILY_LOOP_STEPS = Object.freeze([
   ]},
   {key: 'naverTrends', label: '네이버 검색어트렌드 계절 선점(14일 캐시)', script: 'scripts/blog/naver-api-hub.mjs', stages: ['B1'], outputs: [
     {path: 'data/blog/naver-trends-cache.json', cadence: '14일마다(월 2회 · 키 없으면 안전 건너뜀)'},
+  ]},
+  {key: 'blogTopPostGaps', label: '가전 대기열 상위 글 빈틈 3개 보충(90일 캐시)', script: 'scripts/blog/top-posts-gaps.mjs', stages: ['B1', 'B2'], outputs: [
+    {path: 'data/blog/top-posts-gaps.json', cadence: '미수집 대기열만 90일 캐시(키 없으면 안전 건너뜀)'},
   ]},
   {key: 'nextInput', label: '다음 기획 입력 요약 만들기', script: 'scripts/next-episode-input.mjs', stages: ['Y1'], outputs: [
     {path: 'data/youtube/next-episode-input.md', maxAgeHours: DAILY_H, cadence: '매일'},

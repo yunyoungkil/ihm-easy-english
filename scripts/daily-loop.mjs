@@ -301,6 +301,19 @@ async function run() {
     };
   });
 
+  // 가전 블로그 대기열 상위 글 빈틈 3개 자동 보충(2026-12-10, 미수집 항목만 90일 캐시, 키 없으면 안전 건너뜀).
+  await step('blogTopPostGaps', async () => {
+    const {collectMissingQueueTopPostGaps} = await import('./blog/top-posts-gaps.mjs');
+    const r = await collectMissingQueueTopPostGaps({projectDir, now: new Date()});
+    return {
+      ok: r.ok,
+      collected: r.collected.length,
+      cached: r.cached.length,
+      skipped: r.skipped.length,
+      blocked: Boolean(r.blocked),
+    };
+  });
+
   // 모은 데이터를 다음 기획의 출발점 한 장으로 만든다(2026-11-12, knowledge/data-consumption-map.md).
   // 동기화·시청자 고민 분석이 끝난 뒤에 만들어야 오늘 데이터가 들어간다.
   await step('nextInput', async () => {

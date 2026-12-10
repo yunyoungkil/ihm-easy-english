@@ -14,6 +14,7 @@ import {
   HERO_MIN_WIDTH,
   WATERMARK_LINE,
   checkCandidateFile,
+  collectCrossBlogHeroHashes,
   composeHeroPrompt,
   cornerCrops,
   dHash,
@@ -103,6 +104,44 @@ test('validateHeroBrief: 브랜드 낱말은 brief-brand-word, 글감에도 나�
   assert.deepEqual(ids(validateHeroBrief({...VALID_BRIEF, setting: '티머니 충전소 앞'}, {topic: TOPIC})), ['brief-brand-word']);
   // 영문 낱말 안에 들어 있는 글자는 브랜드가 아니다
   assert.equal(validateHeroBrief({...VALID_BRIEF, subject: 'an algorithm poster is not a brand'}, {topic: TOPIC}).ok, true);
+});
+
+test('validateHeroBrief: blog 지정 시 가전(실물 사진) vs 영어(종이 도해) 매체 경계 및 교차 해시 수집을 점검한다', () => {
+  // 가전 블로그에 일러스트·판화·수채화 금지
+  const techIllust = validateHeroBrief({...VALID_BRIEF, medium: 'retro woodcut illustration'}, {topic: TOPIC, blog: 'tech'});
+  assert.ok(ids(techIllust).includes('brief-media-mismatch'));
+  assert.deepEqual(validateHeroBrief(VALID_BRIEF, {topic: TOPIC, blog: 'tech'}), {ok: true, problems: []});
+
+  // 영어 블로그에 실사 사진·고민하는 한국인 인물 클리셰 금지
+  const engPhoto = validateHeroBrief({...VALID_BRIEF, medium: 'documentary film photograph'}, {topic: TOPIC, blog: 'english'});
+  assert.ok(ids(engPhoto).includes('brief-media-mismatch'));
+  const engWorried = validateHeroBrief(
+    {
+      ...VALID_BRIEF,
+      moment: 'a worried Korean person sitting at a desk',
+      medium: 'warm cream paper editorial line illustration',
+    },
+    {topic: TOPIC, blog: 'english'},
+  );
+  assert.ok(ids(engWorried).includes('brief-media-mismatch'));
+  const engGood = validateHeroBrief(
+    {
+      ...VALID_BRIEF,
+      moment: 'clean visual comparison of mouth shape for two consonant sounds',
+      subject: 'minimalist sound wave and lip diagram on warm paper',
+      medium: 'warm cream paper editorial line illustration with terracotta ink',
+      alt: '두 자음의 입모양과 바람 세기 차이를 종이 도해로 비교한 장면.',
+    },
+    {topic: TOPIC, blog: 'english'},
+  );
+  assert.deepEqual(engGood, {ok: true, problems: []});
+
+  // 두 블로그 교차 해시 수집
+  const hashes = collectCrossBlogHeroHashes({
+    techPosts: [{hero: {hash: 'aaa1'}}, {hero: {hash: 'bbb2'}}],
+    englishPosts: [{hero: {hash: 'bbb2'}}, {hero: {hash: 'ccc3'}}],
+  });
+  assert.deepEqual(hashes, ['aaa1', 'bbb2', 'ccc3']);
 });
 
 test('validateHeroBrief: alt 형식(머리말, 마침표, 글자 수, 한국어)', () => {

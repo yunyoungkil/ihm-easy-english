@@ -21,9 +21,10 @@ import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {DISCLOSURE} from './check-post.mjs';
-import {formatBenchmarkPromptSection} from './benchmark-summary.mjs';
+import {formatBenchmarkPromptSection, formatEnglishBenchmarkPromptSection} from './benchmark-summary.mjs';
 import {formatTopPostGapsPromptSection} from './top-posts-gaps.mjs';
 import {formatVolume, normalizeKeyword} from './keyword-volume.mjs';
+import {getPillar1ChannelKeywords} from '../pillar1-keywords.mjs';
 import {
   collectRecentUsedDrawerIds,
   loadDrawer,
@@ -143,6 +144,174 @@ export function isPostLive(post, now = new Date()) {
   return scheduledMs <= nowMs;
 }
 
+function tokenizeKeyword(text = '') {
+  return String(text || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9가-힣\s]/g, ' ')
+    .split(/\s+/)
+    .map((w) => w.trim())
+    .filter((w) => w.length >= 2);
+}
+
+async function readJsonSafe(filePath) {
+  if (!existsSync(filePath)) return null;
+  try {
+    return JSON.parse(await readFile(filePath, 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
+async function readOldScMatchingQueries(projectDir, tokens, mainNorm) {
+  const dir = path.join(projectDir, 'data', 'blog', 'sources');
+  if (!existsSync(dir) || !tokens.length) return [];
+  const matches = [];
+  try {
+    const files = readdirSync(dir).filter((f) => /^old-sc-queries-.*\.csv$/i.test(f));
+    for (const file of files) {
+      const raw = await readFile(path.join(dir, file), 'utf8');
+      for (const line of raw.split(/\r?\n/).slice(1)) {
+        const cols = line.split(',');
+        const q = String(cols[0] || '').replace(/^"|"$/g, '').trim();
+        const clicks = Number(cols[1] || 0);
+        if (!q || normalizeKeyword(q) === mainNorm) continue;
+        const low = q.toLowerCase();
+        const hits = tokens.filter((t) => low.includes(t)).length;
+        if (hits >= 1) matches.push({q, score: hits * 100 + (Number.isFinite(clicks) ? clicks : 0)});
+      }
+    }
+  } catch {
+    return [];
+  }
+  matches.sort((a, b) => b.score - a.score);
+  return matches.map((m) => m.q);
+}
+
+/**
+ * 두 블로그(가전·영어) 공통 키워드·서브 롱테일 브리프를 이미 쌓인 로컬 데이터에서 조립한다(새 유료 도구 0).
+ * - 가전: 대기열 주 검색어 + 기둥 1 가전블로그 연관어 + 네이버 계절 추세 + 옛 서치 콘솔 클릭어
+ * - 영어: 주 검색어 + 기둥 1 영어블로그 81묶음 + 11/28 영어 벤치마크 14편 + 유튜브 경쟁 154편 시청자 고민
+ */
+export async function buildBlogKeywordBrief({
+  blog = 'tech',
+  topic = {},
+  projectDir = process.cwd(),
+} = {}) {
+  const isEnglish = blog === 'english';
+  const mainKeyword = String(topic?.targetKeyword || topic?.searchQuery || topic?.title || '').trim();
+  const mainNorm = normalizeKeyword(mainKeyword);
+  const tokens = [...new Set([
+    ...tokenizeKeyword(mainKeyword),
+    ...tokenizeKeyword(topic?.title || ''),
+    ...tokenizeKeyword(topic?.searchQuery || ''),
+  ])];
+
+  const subPool = [];
+  const seen = new Set(mainNorm ? [mainNorm] : []);
+  const pushSub = (raw) => {
+    const s = String(raw || '').trim();
+    const n = normalizeKeyword(s);
+    if (!s || !n || seen.has(n) || s.length < 3 || s.length > 48) return;
+    seen.add(n);
+    subPool.push(s);
+  };
+
+  // 1) 기둥 1 키워드 씨앗·롱테일·연관어 (getPillar1ChannelKeywords 실제 구조: seeds[], longtails[])
+  try {
+    const p1 = getPillar1ChannelKeywords(projectDir, isEnglish ? '영어블로그' : '가전블로그');
+    const seedItems = Array.isArray(p1?.seeds) ? p1.seeds : [];
+    const allTerms = [
+      ...(Array.isArray(p1?.longtails) ? p1.longtails.map((x) => (typeof x === 'string' ? x : x?.text)) : []),
+      ...seedItems.flatMap((s) => {
+        if (typeof s === 'string') return [s];
+        return [
+          s?.seed,
+          ...(Array.isArray(s?.longtails) ? s.longtails.map((x) => (typeof x === 'string' ? x : x?.text)) : []),
+          ...(Array.isArray(s?.naverRelatedTop) ? s.naverRelatedTop.map((x) => x?.keyword) : []),
+        ];
+      }),
+    ].filter(Boolean);
+    const scored = [];
+    for (const s of allTerms) {
+      const low = String(s).toLowerCase();
+      const hits = tokens.filter((t) => low.includes(t)).length;
+      if (hits > 0) scored.push({s: String(s), hits});
+    }
+    scored.sort((a, b) => b.hits - a.hits);
+    for (const it of scored.slice(0, 8)) pushSub(it.s);
+  } catch {
+    // 기둥 1 파일 없으면 건너뜀
+  }
+
+  let seasonalNote = '';
+  let audienceQuestions = [];
+  let benchmarkNote = '';
+
+  if (!isEnglish) {
+    // 2) 네이버 계절 추세
+    const trends = await readJsonSafe(path.join(projectDir, 'data', 'blog', 'naver-trends-cache.json'));
+    const trendList = [...(trends?.topRising || []), ...(trends?.items || [])];
+    const matchTrend = trendList.find((it) =>
+      (topic?.topicId && it?.topicId === topic.topicId)
+      || (mainNorm && normalizeKeyword(it?.targetKeyword) === mainNorm),
+    );
+    if (matchTrend && Number.isFinite(Number(matchTrend.seasonalLift))) {
+      seasonalNote = `네이버 계절 추세 ${Number(matchTrend.seasonalLift).toFixed(2)}배(${matchTrend.targetKeyword || mainKeyword})`;
+    }
+    // 3) 옛 서치 콘솔 클릭어
+    const oldQueries = await readOldScMatchingQueries(projectDir, tokens, mainNorm);
+    for (const q of oldQueries.slice(0, 6)) pushSub(q);
+  } else {
+    // 2) 유튜브 경쟁 154편 시청자 고민(audience-needs.json)
+    const needs = await readJsonSafe(path.join(projectDir, 'data', 'youtube', 'competitor-hub-v2', 'audience-needs.json'));
+    const candidates = [
+      ...(Array.isArray(needs?.topPainPoints) ? needs.topPainPoints : []),
+      ...(Array.isArray(needs?.questions) ? needs.questions : []),
+      ...(Array.isArray(needs?.items) ? needs.items : []),
+    ];
+    const qScored = [];
+    for (const item of candidates) {
+      const text = typeof item === 'string' ? item : (item?.question || item?.text || item?.pain || item?.summary || '');
+      if (!text) continue;
+      const low = text.toLowerCase();
+      const hits = tokens.filter((t) => low.includes(t)).length;
+      if (hits > 0) qScored.push({text: text.trim(), hits});
+    }
+    qScored.sort((a, b) => b.hits - a.hits);
+    audienceQuestions = qScored.slice(0, 3).map((x) => x.text);
+    // 3) 11/28 영어 벤치마크 14편 요약
+    benchmarkNote = await formatEnglishBenchmarkPromptSection({projectDir});
+  }
+
+  return {
+    blog: isEnglish ? 'english' : 'tech',
+    mainKeyword,
+    subLongtails: subPool.slice(0, 4),
+    seasonalNote,
+    audienceQuestions,
+    benchmarkNote,
+  };
+}
+
+/** buildBlogKeywordBrief 결과를 글쓰기 프롬프트 참고 블록으로 정리한다. */
+export function formatKeywordBriefPromptSection(brief) {
+  if (!brief || typeof brief !== 'object') return '';
+  const hasSubs = Array.isArray(brief.subLongtails) && brief.subLongtails.length > 0;
+  const hasQuestions = Array.isArray(brief.audienceQuestions) && brief.audienceQuestions.length > 0;
+  if (!hasSubs && !brief.seasonalNote && !hasQuestions && !brief.benchmarkNote) return '';
+
+  const lines = [
+    `## 키워드·서브 롱테일 브리프 (${brief.blog === 'english' ? '영어 블로그' : '가전 블로그'} · 로컬 실측 데이터 연결)`,
+    ...(brief.mainKeyword ? [`- 핵심 주 키워드: \`${brief.mainKeyword}\` (제목 앞 15자·첫 H2·첫 문단에 자연 배치)`] : []),
+    ...(hasSubs ? [`- H2/H3 소제목용 서브 롱테일 후보(2~4개): ${brief.subLongtails.map((s) => `\`${s}\``).join(', ')}`] : []),
+    ...(brief.seasonalNote ? [`- 계절 수요 참고: ${brief.seasonalNote}`] : []),
+    ...(hasQuestions ? ['- 시청자 실제 막힘 질문:', ...brief.audienceQuestions.map((q) => `  - ${q}`)] : []),
+    '- 억지 키워드 채우기 금지: 소제목과 본문 질문에 자연스럽게 녹는 것만 골라 쓴다.',
+  ];
+  if (brief.benchmarkNote) lines.push('', brief.benchmarkNote);
+  return lines.join('\n');
+}
+
 /** 글쓰기 지침 + 주제 + 중복 방지용 기존 글 목록 + 저장 경로를 합친 프롬프트를 만든다. */
 export async function buildWriterPrompt(
   topic,
@@ -165,6 +334,9 @@ export async function buildWriterPrompt(
   const topPostGapsSection = typeof topPostGapsSummary === 'string'
     ? topPostGapsSummary
     : await formatTopPostGapsPromptSection({projectDir, topicId: topic?.topicId, targetKeyword: topic?.targetKeyword});
+  const keywordBriefSection = formatKeywordBriefPromptSection(
+    await buildBlogKeywordBrief({blog: 'tech', topic, projectDir}),
+  );
   const recentTitles = (posts || [])
     .slice(-RECENT_POSTS_LIMIT)
     .map((p) => `- [${p.topicId}] ${p.title}`)
@@ -228,6 +400,7 @@ export async function buildWriterPrompt(
     sameClusterLines || '(없음 — 이번 글에는 다른 글 링크를 넣지 않는다)',
     ...(benchmarkSection ? ['', benchmarkSection] : []),
     ...(topPostGapsSection ? ['', topPostGapsSection] : []),
+    ...(keywordBriefSection ? ['', keywordBriefSection] : []),
     ...(recentHeroLines
       ? [
         '',

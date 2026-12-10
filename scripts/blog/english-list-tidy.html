@@ -1,0 +1,29 @@
+<!-- 이해하면 쉬운영어 복습 노트(english.d40m.com) 'HTML/자바스크립트' 가젯 내용 (2026-12-01 · 12-10 제목 명조 경량 추가)
+     ① 날짜 '12월 01, 2026'을 '2026년 12월 1일'로 바꾼다(datetime 속성은 그대로).
+     ② '자세한 내용 보기'에 마우스를 올리면 잘린 제목 말풍선(title)이 뜨던 것과 누를 때 물결 효과(ripple)를 뺀다.
+     ③ 본문 가독성 Pretendard(jsDelivr dynamic-subset) + 제목 전용 경량 명조 Gowun Batang(wght@700, display=swap으로 CLS 방지)을 불러온다.
+     블로거 레이아웃 → 왼쪽 메뉴 영역 → 가젯 추가 → HTML/JavaScript, 제목은 비워 둔다(가젯 #HTML1은 english-theme.css에서 숨김). -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap">
+<script>
+(function () {
+  function tidy() {
+    var times = document.querySelectorAll('time.published[datetime]');
+    for (var j = 0; j < times.length; j += 1) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(times[j].getAttribute('datetime'));
+      if (m) times[j].textContent = m[1] + '년 ' + Number(m[2]) + '월 ' + Number(m[3]) + '일';
+    }
+    var jumps = document.querySelectorAll('.jump-link');
+    for (var k = 0; k < jumps.length; k += 1) {
+      jumps[k].classList.remove('ripple');
+      var a = jumps[k].querySelector('a');
+      if (a) a.removeAttribute('title');
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tidy);
+  else tidy();
+})();
+</script>

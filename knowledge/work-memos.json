@@ -1957,6 +1957,32 @@
           "tests"
         ]
       }
+    },
+    {
+      "id": "test-20261210-5",
+      "kind": "test",
+      "title": "두 블로그 3대 논의(7요소·디자인분리·수익화) 12/24 첫 4주 색인·RPM·블로거 스킨 실전 확인",
+      "detail": "12/24 4주 점검 시 새 가전·영어 글의 색인 전환, 블로거 스킨 CSS 반영 후 실화면, 애드센스·쿠팡 통합 RPM 실측 및 영어 수동 광고 스위치 개시 여부를 최종 확인한다.",
+      "stageIds": [
+        "B4",
+        "E3"
+      ],
+      "createdAt": "2026-12-10T22:17:41+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "checkOn": "2026-12-24",
+      "route": "now",
+      "comments": [
+        {
+          "text": "12/10 3대 논의 코드·단위시험·로컬 400px/1400px 검증 완료 후 12/24 4주 실측까지 추적할 끝단 시험 메모.",
+          "by": "AI",
+          "at": "2026-12-10T22:17:41+09:00"
+        }
+      ]
     }
   ],
   "todoComments": {
@@ -3114,6 +3140,22 @@
       "actualMin": 3,
       "memoId": "",
       "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
+    },
+    {
+      "id": "time-20261210-7",
+      "task": "두 블로그 3대 논의 통합 구현(7요소·디자인분리·수익화)",
+      "estimateMin": [
+        120,
+        210
+      ],
+      "startedAt": "2026-12-10T22:15:47+09:00",
+      "endedAt": "2026-12-10T22:26:16+09:00",
+      "actualMin": 10,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": ""

@@ -1,5 +1,5 @@
 // 쿠팡 블로그 게시용 HTML 조립, Blogger API v3 업로드, 라이브 URL 사후 검증.
-import {DISCLOSURE, checkRenderedHtml} from './check-post.mjs';
+import {DISCLOSURE, checkRenderedHtml, hasCoupangUrl} from './check-post.mjs';
 
 const BLOGGER_API_BASE = 'https://www.googleapis.com/blogger/v3';
 const HTTP_OK = 200; // allow-literal: HTTP 성공 응답 코드
@@ -34,10 +34,72 @@ export function displayProductName(name) {
   return head || full;
 }
 
-/** 초안과 선택된 쿠팡 링크·출처 목록으로 최종 Blogger 게시 HTML을 만든다. */
-export function renderPostHtml(draft, {productLink = null, hero = null} = {}) {
-  const parts = [`<p>${DISCLOSURE}</p>`];
-  // 대표 그림은 대가 문구 문단 바로 다음(첫 문단은 계속 대가 문구). hero.url은 /s1600/ 같은 크기까지 붙은 주소다.
+function buildProductSection(draft, links) {
+  if (!links.length) return '';
+  const whyHtml = draft?.product?.why
+    ? `<p>${escapeHtml(draft.product.why)}</p>`
+    : '';
+  if (links.length === 1) {
+    const linkText = escapeHtml(displayProductName(links[0].productName) || '관련 상품 확인하기');
+    const href = escapeHtml(links[0].shortenUrl);
+    return `<section class="blog-product"><h2>필요한 제품 확인</h2>${whyHtml}<p><a href="${href}" rel="sponsored nofollow" target="_blank">${linkText}</a></p></section>`;
+  }
+  const items = links
+    .map((lk, idx) => {
+      const label = lk.optionLabel ? `<strong>${escapeHtml(lk.optionLabel)}</strong> — ` : `${idx + 1}. `;
+      const linkText = escapeHtml(displayProductName(lk.productName) || '관련 상품 확인하기');
+      const href = escapeHtml(lk.shortenUrl);
+      return `<li>${label}<a href="${href}" rel="sponsored nofollow" target="_blank">${linkText}</a></li>`;
+    })
+    .join('');
+  return `<section class="blog-product"><h2>규격별 제품 선택지 확인</h2>${whyHtml}<ul>${items}</ul></section>`;
+}
+
+/**
+ * 제품 상자를 도입부(앞 2문단)에는 절대 두지 않고,
+ * ① <!-- product-box --> 자리 표시자 ② 첫 비교표(</table> + 직후 ※ 참고 줄) 직후 ③ 본문 끝 순서로 배치한다.
+ */
+function injectProductSectionContextually(body, productHtml) {
+  if (!productHtml) return {body, placedInline: false};
+  const pEnds = [...body.matchAll(/<\/p>/gi)].map((m) => m.index + m[0].length);
+  const minAfterIntro = pEnds.length >= 2 ? pEnds[1] : (pEnds[0] ?? 0);
+
+  const markerMatch = body.match(/<!--\s*product-box\s*-->/i);
+  if (markerMatch && markerMatch.index >= minAfterIntro) {
+    const nextBody = `${body.slice(0, markerMatch.index)}\n${productHtml}\n${body.slice(markerMatch.index + markerMatch[0].length)}`;
+    return {body: nextBody, placedInline: true};
+  }
+
+  const tableEndMatch = body.match(/<\/table>/i);
+  if (tableEndMatch && tableEndMatch.index >= (pEnds[0] ?? 0)) {
+    let insertPos = tableEndMatch.index + tableEndMatch[0].length;
+    const tail = body.slice(insertPos);
+    const noteMatch = tail.match(/^\s*<p\b[^>]*>\s*※[\s\S]*?<\/p>/i);
+    if (noteMatch) insertPos += noteMatch[0].length;
+    const nextBody = `${body.slice(0, insertPos)}\n${productHtml}\n${body.slice(insertPos)}`;
+    return {body: nextBody, placedInline: true};
+  }
+
+  return {body, placedInline: false};
+}
+
+/** 초안과 선택된 쿠팡 링크(1~2개)·출처 목록으로 최종 Blogger 게시 HTML을 만든다. */
+export function renderPostHtml(draft, {productLink = null, productLinks = null, hero = null} = {}) {
+  const links = (
+    Array.isArray(productLinks)
+      ? productLinks
+      : (productLink ? [productLink] : [])
+  )
+    .filter((l) => l && typeof l.shortenUrl === 'string' && l.shortenUrl.trim())
+    .slice(0, 2);
+
+  const rawBody = stripLeadingDisclosure(draft?.bodyHtml);
+  const needsDisclosure = links.length > 0 || hasCoupangUrl(rawBody);
+  const parts = [];
+  if (needsDisclosure) {
+    parts.push(`<p class="blog-disclosure">${DISCLOSURE}</p>`);
+  }
+  // 대표 그림은 대가 문구 문단 바로 다음(대가 문구가 있으면 첫 문단은 계속 대가 문구). hero.url은 /s1600/ 같은 크기까지 붙은 주소다.
   if (hero?.url) {
     const width = escapeHtml(hero.width ?? HERO_DISPLAY_WIDTH);
     const height = escapeHtml(hero.height ?? HERO_DISPLAY_HEIGHT);
@@ -45,18 +107,12 @@ export function renderPostHtml(draft, {productLink = null, hero = null} = {}) {
       `<p><img src="${escapeHtml(hero.url)}" alt="${escapeHtml(hero.alt)}" width="${width}" height="${height}" style="max-width:100%;height:auto" fetchpriority="high" decoding="async"></p>`,
     );
   }
-  const body = stripLeadingDisclosure(draft?.bodyHtml);
-  if (body) parts.push(body);
 
-  if (productLink?.shortenUrl) {
-    const whyHtml = draft?.product?.why
-      ? `<p>${escapeHtml(draft.product.why)}</p>`
-      : '';
-    const linkText = escapeHtml(displayProductName(productLink.productName) || '관련 상품 확인하기');
-    const href = escapeHtml(productLink.shortenUrl);
-    parts.push(
-      `<section class="blog-product"><h2>필요한 제품 확인</h2>${whyHtml}<p><a href="${href}" rel="sponsored nofollow" target="_blank">${linkText}</a></p></section>`,
-    );
+  const productHtml = buildProductSection(draft, links);
+  const {body, placedInline} = injectProductSectionContextually(rawBody, productHtml);
+  if (body) parts.push(body);
+  if (productHtml && !placedInline) {
+    parts.push(productHtml);
   }
 
   const sources = Array.isArray(draft?.sources) ? draft.sources : [];

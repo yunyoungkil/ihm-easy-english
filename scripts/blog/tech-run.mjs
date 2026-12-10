@@ -31,6 +31,8 @@ import {buildReaderRevisionPrompt, reviewBlogDraft} from './reader-review.mjs';
 import {collectSearchConsole} from './search-console.mjs';
 import {collectCoupangReports} from './coupang-reports.mjs';
 import {SEASONAL_RISING_THRESHOLD, TRENDS_CACHE_REL_PATH} from './naver-api-hub.mjs';
+import {collectTopPostGapsForTopic} from './top-posts-gaps.mjs';
+import {collectCrossBlogHeroHashes} from './hero-image.mjs';
 import {syncPaths} from '../loop-data-sync.mjs';
 import {safePull} from '../safe-pull.mjs';
 import {getPillar1ChannelKeywords} from '../pillar1-keywords.mjs';
@@ -369,6 +371,7 @@ function buildDeps(deps = {}) {
     syncBlogData: defaultSyncBlogData,
     collectSearchConsole,
     collectCoupangReports,
+    ensureTopicGaps: collectTopPostGapsForTopic,
     readTrendsCache: defaultReadTrendsCache,
     hostname: () => osHostname(),
     produceHero,
@@ -614,6 +617,15 @@ export async function runTechOnce({
         });
       }
       const exe = d.resolveClaudeExe();
+      // 90일 캐시가 비어 있으면 상위 글 빈틈 3개를 비치명적으로 보충한다(키 없음·월 상한 시 안전 건너뜀).
+      try {
+        const gapQuery = topic?.targetKeyword || topic?.searchQuery || topic?.title || '';
+        if (gapQuery && typeof d.ensureTopicGaps === 'function') {
+          await d.ensureTopicGaps({projectDir, topicId, query: gapQuery, domain: 'tech', now});
+        }
+      } catch {
+        // 빈틈 수집 실패가 글쓰기를 막지 않는다.
+      }
       const recentBriefs = posts.slice(-5).map((p) => p?.hero?.brief).filter(Boolean); // allow-literal: 설계 C절 최근 설계도 5개
       const pillar1Context = (d.getPillar1ChannelKeywords || getPillar1ChannelKeywords)(projectDir, '가전블로그');
       const prompt = await d.buildWriterPrompt(topic, {posts, draftPath: relDraftPath, recentBriefs, pillar1Context, now, projectDir});
@@ -825,7 +837,14 @@ export async function runTechOnce({
 
   // 글이 점검을 통과했을 때만 그림 한도를 쓴다(설계 C절). 그림이 실패한 날은 게시를 미룬다.
   const blogId = await resolveTechBlogId(projectDir, d.blogId);
-  const recentHashes = posts.map((p) => p?.hero?.hash).filter(Boolean);
+  let englishPosts = [];
+  try {
+    const enPath = path.join(blogDir, 'english-posts.json');
+    if (existsSync(enPath)) englishPosts = JSON.parse(await readFile(enPath, 'utf8'));
+  } catch {
+    englishPosts = [];
+  }
+  const recentHashes = collectCrossBlogHeroHashes({techPosts: posts, englishPosts});
   const heroRes = await d.produceHero({draft, topicId, mode, projectDir, blogId, token, recentHashes});
   if (!heroRes?.ok) {
     const priorRuns = await d.readRuns(blogDir);

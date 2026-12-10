@@ -1958,9 +1958,9 @@
       "pc": "DESKTOP-GPI3LM1",
       "ai": "Gemini 4 Neon",
       "source": "auto-test:daily-loop",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-11T01:08:50+09:00",
+      "evidence": "매일 자동 루프(2026-12-10T16:08:50.818Z) 단계 [codePull, workflowMap, tests] 전원 성공 자동 확인",
       "checkOn": "2026-12-11",
       "route": "now",
       "comments": [

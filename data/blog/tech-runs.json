@@ -333,5 +333,21 @@
     "publishDate": "2026-12-09",
     "liveVerified": false,
     "host": "DESKTOP-UA9AKL2"
+  },
+  {
+    "date": "2026-12-11",
+    "startedAt": "2026-12-10T17:00:00.783Z",
+    "outcome": "image-deferred",
+    "topicId": "washer-dryer-stack-vs-side-by-side",
+    "reasons": [
+      "그림 올리기 실패(find/draft-timeout)"
+    ],
+    "readerReview": {
+      "verdict": "pass",
+      "summary": "제목·첫 그림·첫 문단이 '폭은 빠듯하고 천장이 걱정되는' 한 장면으로 이어지고, 첫 화면에서 폭/높이·벽 재질 답과 석고보드 예외를 바로 던지며, 표·체크리스트·짧은 문단으로 모바일에서 읽기 쉽고 끝에서 일체형 관련 글과 제조사 상담으로 자연스럽게 이어진다.",
+      "issueCount": 0,
+      "revised": false
+    },
+    "host": "DESKTOP-UA9AKL2"
   }
 ]

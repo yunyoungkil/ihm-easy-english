@@ -1,14 +1,14 @@
 {
-  "collectedAt": "2026-12-08T17:00:00.750Z",
+  "collectedAt": "2026-12-10T17:00:00.783Z",
   "site": "sc-domain:d40m.com",
   "host": "tech.d40m.com",
   "range": {
-    "startDate": "2026-11-12",
-    "endDate": "2026-12-09"
+    "startDate": "2026-11-14",
+    "endDate": "2026-12-11"
   },
   "totals": {
     "clicks": 0,
-    "impressions": 3
+    "impressions": 5
   },
   "pages": [
     {
@@ -16,12 +16,12 @@
       "topicId": "magsafe-wallet-transit-card-not-read",
       "cluster": "휴대폰 결제·교통카드·액세서리",
       "clicks": 0,
-      "impressions": 0,
-      "position": null,
+      "impressions": 2,
+      "position": 8.5,
       "index": {
-        "verdict": "NEUTRAL",
-        "coverageState": "리디렉션 오류",
-        "lastCrawlTime": "2026-12-02T06:09:37Z"
+        "verdict": "PASS",
+        "coverageState": "제출되고 색인이 생성되었습니다.",
+        "lastCrawlTime": "2026-12-09T15:48:32Z"
       }
     },
     {
@@ -32,9 +32,9 @@
       "impressions": 0,
       "position": null,
       "index": {
-        "verdict": "NEUTRAL",
-        "coverageState": "리디렉션 오류",
-        "lastCrawlTime": "2026-12-02T06:08:12Z"
+        "verdict": "PASS",
+        "coverageState": "제출되고 색인이 생성되었습니다.",
+        "lastCrawlTime": "2026-12-09T15:49:17Z"
       }
     },
     {
@@ -45,9 +45,9 @@
       "impressions": 0,
       "position": null,
       "index": {
-        "verdict": "NEUTRAL",
-        "coverageState": "리디렉션 오류",
-        "lastCrawlTime": "2026-12-02T06:10:33Z"
+        "verdict": "PASS",
+        "coverageState": "제출되고 색인이 생성되었습니다.",
+        "lastCrawlTime": "2026-12-09T20:13:34Z"
       }
     },
     {
@@ -59,7 +59,7 @@
       "position": null,
       "index": {
         "verdict": "NEUTRAL",
-        "coverageState": "Google에는 아직 알려지지 않은 URL입니다.",
+        "coverageState": "발견됨 - 현재 색인이 생성되지 않음",
         "lastCrawlTime": null
       }
     },

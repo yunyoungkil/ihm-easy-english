@@ -7861,6 +7861,34 @@
       "duration": 811.5,
       "capturedAt": "2026-12-09T14:57:29.277Z",
       "sourceDeleted": true
+    },
+    {
+      "id": "dd-20261210-1",
+      "inputKind": "image",
+      "source": "https://i.pinimg.com/736x/ef/4d/06/ef4d06a3c3cc540795a331e940e5c893.jpg",
+      "title": "https://i.pinimg.com/736x/ef/4d/06/ef4d06a3c3cc540795a331e940e5c893.jpg",
+      "intentTags": [
+        "모션·전환",
+        "화면 구도·레이아웃",
+        "편집 호흡"
+      ],
+      "intent": "모션·전환 · 화면 구도·레이아웃 · 편집 호흡",
+      "categories": [
+        "모션그래픽",
+        "화면 구성",
+        "이미지"
+      ],
+      "targetStages": [
+        "Y2",
+        "Y3",
+        "Y4"
+      ],
+      "status": "queued",
+      "mediaDir": "public/reference/design-drawer/dd-20261210-1",
+      "imagePath": "public/reference/design-drawer/dd-20261210-1/ref.jpg",
+      "scenes": [],
+      "picks": [],
+      "createdAt": "2026-12-10T09:47:03.909Z"
     }
   ],
   "customIntents": [

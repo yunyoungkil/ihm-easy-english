@@ -1,11 +1,11 @@
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
 # 01. 유튜브 상세 흐름 (데이터 · 스킬 · 검수)
 
-> 갱신: 2026-12-11 10:41 KST · [큰 그림으로 돌아가기](README.md)
+> 갱신: 2026-12-11 11:54 KST · [큰 그림으로 돌아가기](README.md)
 
 ```mermaid
 flowchart TD
-  Y1["⏸️ Y1 매일 수집 (새벽 자동 + 아침 조사탭 수동)<br/>⚙️ 자동<br/>입력 13개<br/>🧪1"]
+  Y1["Y1 매일 수집 (새벽 자동 + 아침 조사탭 수동)<br/>⚙️ 자동<br/>입력 13개<br/>🧪1"]
   Y2["Y2 기획·소재 고르기<br/>🙋 대표님 승인·선택<br/>스킬: 기획 도우미(episode-planning) · 입력 10개<br/>🧪1"]
   Y3["Y3 비교 시트·대본 작성<br/>🤖 AI 작업<br/>스킬: 기획 도우미(episode-planning) · 입력 8개"]
   Y3_REVIEW["Y3-검수 시트·대본 검수 (승인 관문 1)<br/>🙋 대표님 승인·선택<br/>스킬: AI 티 검사 71규칙(slop-rewrite), 백지 눈 1회 검수(blind-review) · 입력 2개"]
@@ -43,7 +43,7 @@ flowchart TD
   classDef broken fill:#fff5f5,stroke:#c53030,color:#742a2a,stroke-width:3px
   classDef waiting fill:#f5f3ff,stroke:#7c3aed,color:#4c1d95,stroke-width:2.5px
   classDef otherLoop fill:#f1f5f9,stroke:#94a3b8,color:#64748b,stroke-dasharray:4 3
-  class Y1 waiting
+  class Y1 stepOk
   class Y2 stepOk
   class Y3 stepOk
   class Y3_REVIEW gateOk

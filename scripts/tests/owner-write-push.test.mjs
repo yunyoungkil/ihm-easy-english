@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import test from 'node:test';
-import {OWNER_WRITE_FILES, ownerWritesPendingLine, pushOwnerWrites, readOwnerWritesPending, resolveTargetPushFiles} from '../owner-write-push.mjs';
+import {OWNER_WRITE_FILES, isOwnWorkNote, ownerWritesPendingLine, pushOwnerWrites, readOwnerWritesPending, resolveTargetPushFiles} from '../owner-write-push.mjs';
 import {buildFixList} from '../workflow-map.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -239,13 +239,15 @@ test('대시보드 자동 올리기 범위 축소(지식서랍 삭제 시 discus
   } finally { t.cleanup(); }
 });
 
-test('하던 일 쪽지(묶음 5): 이 PC가 만든 쪽지만 올리고, 다른 PC 쪽지·다른 경로는 받지 않는다', async () => {
+test('하던 일 쪽지(묶음 5): 쪽지 모양 파일은 어느 PC 것이든 올리고, 쪽지 폴더 밖·다른 모양 경로는 받지 않는다', async () => {
   const mine = 'knowledge/handoff/work-notes/2026-12-11-2210-PC-X-claude.md';
   assert.deepEqual(resolveTargetPushFiles({entry: {kind: '하던 일 쪽지', file: mine}, pc: 'PC-X'}), [mine]);
   assert.deepEqual(resolveTargetPushFiles({entry: {kind: '하던 일 쪽지', file: 'knowledge/handoff/work-notes/2026-12-11-2210-PC-X-gemini-2.md'}, pc: 'PC-X'}), ['knowledge/handoff/work-notes/2026-12-11-2210-PC-X-gemini-2.md']);
-  // 다른 PC 이름이 든 쪽지·PC 이름이 다른 PC 이름의 앞부분인 경우
-  assert.deepEqual(resolveTargetPushFiles({entry: {kind: '하던 일 쪽지', file: 'knowledge/handoff/work-notes/2026-12-11-2210-PC-Y-claude.md'}, pc: 'PC-X'}), []);
-  assert.deepEqual(resolveTargetPushFiles({entry: {kind: '하던 일 쪽지', file: 'knowledge/handoff/work-notes/2026-12-11-2210-PC-X-claude.md'}, pc: 'PC'}), []);
+  // 다른 PC가 만든 쪽지도 받는다(이어받아 닫은 상태 줄이 원래 PC로 가야 한다 — 묶음 5 검사 지적 2)
+  assert.deepEqual(resolveTargetPushFiles({entry: {kind: '하던 일 쪽지', file: 'knowledge/handoff/work-notes/2026-12-11-2210-PC-Y-claude.md'}, pc: 'PC-X'}), ['knowledge/handoff/work-notes/2026-12-11-2210-PC-Y-claude.md']);
+  // 이 PC가 만든 쪽지인지 가리는 함수는 그대로(PC 이름이 다른 PC 이름의 앞부분이어도 섞이지 않음)
+  assert.equal(isOwnWorkNote('knowledge/handoff/work-notes/2026-12-11-2210-PC-X-claude.md', 'PC'), false);
+  assert.equal(isOwnWorkNote(mine, 'PC-X'), true);
   // 쪽지 폴더가 아닌 다른 handoff 파일·하위 폴더·md가 아닌 파일
   for (const other of ['knowledge/handoff/LATEST.md', 'knowledge/handoff/2026-12-11.md', 'knowledge/handoff/work-notes/sub/2026-12-11-2210-PC-X-claude.md', 'knowledge/handoff/work-notes/2026-12-11-2210-PC-X-claude.json', 'scripts/other.mjs']) {
     assert.deepEqual(resolveTargetPushFiles({entry: {kind: '하던 일 쪽지', file: other}, pc: 'PC-X'}), [], other);
@@ -266,7 +268,31 @@ test('하던 일 쪽지(묶음 5): 이 PC가 만든 쪽지만 올리고, 다른 
     assert.deepEqual([r.ok, r.committed, r.pushed], [true, true, true]);
     const files = git(t.remote, 'show', '--name-only', '--format=%s', 'main').trim().split(/\r?\n/);
     assert.match(files[0], /^PC 기록 자동 올림: 하던 일 쪽지 \(2026-12-11-2210-PC-X-claude\.md\)/);
-    assert.deepEqual(files.slice(1).filter(Boolean), [mine]);
-    assert.match(git(t.a, 'status', '--porcelain', '--untracked-files=all'), /PC-Y-claude\.md/, '다른 PC 쪽지는 안 올라가고 남는다');
+    assert.deepEqual(files.slice(1).filter(Boolean), [mine], '그 쪽지 하나만 담긴다');
+    const left = git(t.a, 'status', '--porcelain', '--untracked-files=all');
+    assert.match(left, /PC-Y-claude\.md/, '이번에 넘기지 않은 쪽지는 덩달아 안 올라간다');
+    assert.match(left, /scripts\/other\.mjs/, '하던 코드는 덩달아 안 올라간다');
+  } finally { t.cleanup(); }
+});
+
+test('하던 일 쪽지(묶음 5 검사 지적 2): PC-A가 만든 쪽지를 PC-B가 닫으면 닫힘이 원래 PC로 가고 안내판에서 빠진다', async () => {
+  const {writeNote, closeNote, openNotes} = await import('../work-note.mjs');
+  const t = setup();
+  try {
+    // PC-A: 쪽지를 쓰고 올린다(안 올린 변경 없음 → 어느 PC에서나)
+    const {rel} = writeNote(t.a, {ai: 'claude', pc: 'PC-A', at: new Date('2026-12-11T13:19:00Z'), reason: 'rate_limit', session: 'sess-a'});
+    const upA = await pushOwnerWrites({projectDir: t.a, pc: 'PC-A', entry: {kind: '하던 일 쪽지', file: rel}});
+    assert.deepEqual([upA.ok, upA.pushed], [true, true]);
+    // PC-B: 받아서 이어받고 닫은 뒤 올린다
+    git(t.b, 'pull', '-q');
+    assert.deepEqual(openNotes(t.b).map((n) => n.rel), [rel]);
+    closeNote(t.b, rel, 'PC-B에서 시험 돌려 이어서 끝냄');
+    const upB = await pushOwnerWrites({projectDir: t.b, pc: 'PC-B', entry: {kind: '하던 일 쪽지', file: rel}});
+    assert.deepEqual([upB.ok, upB.committed, upB.pushed], [true, true, true], '다른 PC 쪽지의 닫힘도 커밋·푸시된다');
+    assert.equal(git(t.b, 'status', '--porcelain', '--', rel).trim(), '', 'PC-B에 올라가지 않은 수정이 남지 않는다');
+    // PC-A: 받으면 닫혀 있고 안내판(열린 쪽지)에서 빠진다
+    git(t.a, 'pull', '-q');
+    assert.deepEqual(openNotes(t.a), []);
+    assert.match(readFileSync(join(t.a, rel), 'utf8'), /- 상태: 닫힘 · .* · `PC-B에서 시험 돌려 이어서 끝냄`/);
   } finally { t.cleanup(); }
 });

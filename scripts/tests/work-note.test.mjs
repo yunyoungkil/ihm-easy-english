@@ -270,7 +270,7 @@ test('handleGeminiStop: 한도·오류 4가지만 쓰고 정상·직접 멈춤�
 
 // ───────── 6. 바뀐 파일 ─────────
 
-test('changedInWindow: 대화 시작 뒤 고친 것·AI 커밋은 changedFiles, 시작 전부터 바뀐 것은 unsaved만, 자동 기록 폴더는 어디에도 없음', () => {
+test('changedInWindow: 대화 시작 뒤 고친 것·AI 커밋은 changedFiles, 시작 전부터 바뀐 것·자동 기록·지도 산출물은 어디에도 없음(검사 지적 1)', () => {
   const repo = makeRepo();
   const nowMs = Date.now();
   const sinceMs = nowMs - 3600 * 1000;
@@ -296,7 +296,8 @@ test('changedInWindow: 대화 시작 뒤 고친 것·AI 커밋은 changedFiles, 
   assert.ok(r.changedFiles.includes('signed.txt'), '서명 있는 커밋의 파일');
   assert.ok(!r.changedFiles.includes('plain.txt'), '서명 없는 커밋은 내 일이 아니다');
   assert.ok(!r.changedFiles.includes('old.txt'), '시작 전부터 바뀐 파일');
-  assert.ok(r.unsaved.includes('old.txt') && r.unsaved.includes('new.txt'));
+  assert.ok(r.unsaved.includes('new.txt'), '대화 중 바뀐 저장 안 한 파일');
+  assert.ok(!r.unsaved.includes('old.txt'), '대화 전부터 남아 있던 변경은 저장 안 한 파일로 안 센다(검사 지적 1)');
   for (const list of [r.changedFiles, r.unsaved, r.unpushed]) {
     assert.ok(!list.some((p) => String(p).startsWith('data/') || String(p).startsWith(NOTE_DIR)), `자동 기록·쪽지 폴더가 보임: ${JSON.stringify(list)}`);
   }
@@ -320,12 +321,31 @@ test('changedInWindow: 대화 시작 뒤 고친 것·AI 커밋은 changedFiles, 
   assert.equal(r3.unsaved.length, 13);
   assert.match(r3.unsaved.at(-1), /^외 \d+개$/);
   const note = buildNote({ai: 'claude', model: 'm', pc: 'PC', at: new Date(), reason: 'r', reasonDetail: 'd', session: 's', transcriptPath: '/t', lastRequest: 'q', lastAnswer: 'a', ...r3});
-  assert.match(note, new RegExp(`- 저장 안 한 파일 ${14 + 2}개`), '외 N개까지 합쳐 센다');
+  assert.match(note, new RegExp(`- 저장 안 한 파일\\(이 대화 동안 바뀜\\) ${14 + 1}개`), '외 N개까지 합쳐 센다(new.txt + many 14)');
 
   const clean = makeRepo('clean');
   const cleanNote = buildNote({ai: 'claude', model: 'm', pc: 'PC', at: new Date(), reason: 'r', reasonDetail: 'd', session: 's', transcriptPath: '/t', lastRequest: 'q', lastAnswer: 'a', ...changedInWindow({projectDir: clean, git: quickGit(clean), sinceMs})});
   assert.match(cleanNote, /- 이어 갈 곳: 어느 PC에서나/);
   assert.match(cleanNote, /## 이번 대화에서 바꾼 파일\n- \(없음\)/);
+
+  // 실제 이 PC 모양 흉내(검사 지적 1): 대화 전부터 있던 추적 안 하는 영상 찌꺼기 + 대화 중 훅이 고친 활동 기록·지도 산출물 → 어느 PC에서나
+  mkdirSync(join(clean, 'videos', 'ep1', 'assets', 'fonts'), {recursive: true});
+  writeFileSync(join(clean, 'videos', 'ep1', 'assets', 'fonts', 'NotoSansKR-VF.ttf'), 'font');
+  utimesSync(join(clean, 'videos', 'ep1', 'assets', 'fonts', 'NotoSansKR-VF.ttf'), new Date(nowMs - 86400 * 1000), new Date(nowMs - 86400 * 1000));
+  mkdirSync(join(clean, 'knowledge', 'activity'), {recursive: true});
+  writeFileSync(join(clean, 'knowledge', 'activity', 'PC.jsonl'), '{}\n');
+  mkdirSync(join(clean, 'knowledge', 'workflow-map'), {recursive: true});
+  writeFileSync(join(clean, 'knowledge', 'workflow-map', 'ai-summary.md'), '# 지도\n');
+  const busy = changedInWindow({projectDir: clean, git: quickGit(clean), sinceMs});
+  assert.deepEqual([busy.unsaved, busy.changedFiles], [[], []], JSON.stringify(busy));
+  assert.match(buildNote({ai: 'claude', pc: 'PC', at: new Date(), reason: 'r', session: 's', ...busy}), /- 이어 갈 곳: 어느 PC에서나/);
+  // 올리지 않은 커밋만 있으면 쪽지를 올릴 때 함께 올라가므로 어느 PC에서나
+  const pushedWithNote = buildNote({ai: 'claude', pc: 'PC', at: new Date(), reason: 'r', session: 's', unsaved: [], unpushed: ['abc1234 하던 커밋']});
+  assert.match(pushedWithNote, /- 이어 갈 곳: 어느 PC에서나/);
+  assert.match(pushedWithNote, /올리지 않은 커밋 1개: .*\(쪽지를 올릴 때 함께 올라감\)/);
+  // 대화 중 고친 하던 파일이 저장 안 된 채 남으면 이 PC에서
+  writeFileSync(join(clean, 'half.mjs'), 'half\n');
+  assert.match(buildNote({ai: 'claude', pc: 'PC', at: new Date(), reason: 'r', session: 's', ...changedInWindow({projectDir: clean, git: quickGit(clean), sinceMs})}), /- 이어 갈 곳: 이 PC\(PC\)에서/);
 });
 
 // ───────── 7. 닫기 ─────────

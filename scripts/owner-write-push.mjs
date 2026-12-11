@@ -38,10 +38,23 @@ export const pcOwnFiles = (pc = hostname()) => [activityFileRel(pc), activityFil
 export const autoPushFiles = (pc = hostname()) => [...OWNER_WRITE_FILES, ...pcOwnFiles(pc)];
 
 /**
- * 하던 일 쪽지(묶음 5)는 만든 PC 이름이 파일 이름에 들어 있다. 이 PC가 만든 쪽지만 올린다(다른 PC 쪽지·다른 경로는 안 받음).
+ * 하던 일 쪽지(묶음 5)는 만든 PC 이름이 파일 이름에 들어 있다(이 PC가 만든 쪽지인지 가릴 때 쓴다).
  * PC 이름 다듬기는 handoff-auto.mjs safePcName과 같다(그쪽이 이 파일을 불러와 순환이 생기므로 여기서 한 번 더 적음).
  */
 export const WORK_NOTE_DIR = 'knowledge/handoff/work-notes/';
+const WORK_NOTE_NAME_RE = /^\d{4}-\d{2}-\d{2}-\d{4}-[a-zA-Z0-9._-]+-(?:claude|gemini)(?:-\d+)?\.md$/;
+
+/**
+ * 쪽지 폴더 바로 아래의 쪽지 모양 파일이면 어느 PC 것이든 참(2026-12-11 묶음 5 검사 지적 2: 다른 PC가 이어받아 닫은 쪽지가
+ * '이 PC 쪽지만' 거르개에 걸려 안 올라가고, 원래 PC 안내판에 끝난 일이 계속 '넘겨받을 일'로 남았다). 쪽지는 만든 PC가 한 번 쓰고
+ * 그 뒤에는 상태 줄만 바뀌므로(닫기·저절로 닫힘) 다른 PC가 올려도 부딪힐 일이 거의 없다.
+ */
+export function isWorkNotePath(rel) {
+  const key = String(rel || '').replace(/\\/g, '/').trim();
+  if (!key.startsWith(WORK_NOTE_DIR)) return false;
+  return WORK_NOTE_NAME_RE.test(key.slice(WORK_NOTE_DIR.length));
+}
+
 export function isOwnWorkNote(rel, pc = hostname()) {
   const key = String(rel || '').replace(/\\/g, '/').trim();
   if (!key.startsWith(WORK_NOTE_DIR) || !key.endsWith('.md')) return false;
@@ -64,7 +77,7 @@ export function resolveTargetPushFiles({entry = null, pendingItems = [], pc = ho
   const target = new Set();
   const addFile = (rel) => {
     const key = String(rel || '').replace(/\\/g, '/').trim();
-    if (!key || !(allowed.has(key) || isOwnWorkNote(key, pc))) return;
+    if (!key || !(allowed.has(key) || isWorkNotePath(key))) return;
     target.add(key);
     for (const comp of OWNER_WRITE_COMPANIONS[key] || []) {
       if (allowed.has(comp)) target.add(comp);

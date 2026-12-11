@@ -15,6 +15,7 @@ import {geminiTranscriptPath, readTail} from './model-stamp.mjs';
 import {REPORT_IGNORE_PREFIXES, readStdinText} from './report-check.mjs';
 import {listSlips} from './route-slip.mjs';
 import {loadWorkMemos} from './work-memo.mjs';
+import {WORKFLOW_MAP_OUTPUT_PATHS} from './workflow-map-outputs.mjs';
 
 const SELF_PATH = fileURLToPath(import.meta.url);
 const REPO_DIR = dirname(dirname(SELF_PATH));
@@ -109,7 +110,8 @@ export function buildNote({
   const aiKo = AI_KO[ai] ?? '모름';
   const pcName = safePcName(pc);
   const modelText = isBlank(model) ? '모름' : oneLine(model).replace(/\s*·\s*/g, ' ');
-  const stayOnPc = countOf(unsaved) > 0 || countOf(unpushed) > 0;
+  // 올리지 않은 커밋은 쪽지를 올릴 때(pushOwnerWrites가 앞선 커밋까지 푸시) 함께 올라가므로, "이 PC에서"는 저장 안 한 파일로만 정한다(검사 지적 1).
+  const stayOnPc = countOf(unsaved) > 0;
   const lines = [];
   lines.push(`# 하던 일 쪽지 · ${aiKo} ${modelText} · ${pcName} · ${kstStamp(at)}`);
   lines.push('- 상태: 열림');
@@ -132,9 +134,9 @@ export function buildNote({
   }
   lines.push('');
   lines.push('## 아직 안 올린 것');
-  lines.push(`- 저장 안 한 파일 ${countOf(unsaved)}개${countOf(unsaved) ? `: ${backtickList(unsaved)}` : ''}`);
+  lines.push(`- 저장 안 한 파일(이 대화 동안 바뀜) ${countOf(unsaved)}개${countOf(unsaved) ? `: ${backtickList(unsaved)}` : ''}`);
   const unpushedItems = (Array.isArray(unpushed) ? unpushed : []).map((u) => (OVERFLOW_RE.test(String(u)) ? String(u) : quoteForNote(u, 120)));
-  lines.push(`- 올리지 않은 커밋 ${countOf(unpushed)}개${unpushedItems.length ? `: ${unpushedItems.join(', ')}` : ''}`);
+  lines.push(`- 올리지 않은 커밋 ${countOf(unpushed)}개${unpushedItems.length ? `: ${unpushedItems.join(', ')} (쪽지를 올릴 때 함께 올라감)` : ''}`);
   lines.push('');
   lines.push('## 켜 둔 시간 기록 · 기다리는 길 안내');
   const waits = [...(Array.isArray(timers) ? timers : []), ...(Array.isArray(slips) ? slips : [])];
@@ -291,7 +293,13 @@ export function quickGit(cwd, {deadline = null} = {}) {
   };
 }
 
-const isIgnoredForNote = (path) => REPORT_IGNORE_PREFIXES.some((p) => path.startsWith(p)) || path.startsWith(`${NOTE_DIR}/`);
+// 쪽지에서 빼는 것: 보고 틀 검사가 빼는 자동 산출물 + 쪽지 폴더 + 훅이 늘 고쳐 쓰는 PC 활동 기록 + 어느 PC에서나 다시 만드는 지도 산출물
+// (2026-12-11 묶음 5 검사 지적 1: 이 PC에 늘 남는 활동 기록·지도 산출물이 '이 PC에만 있는 변경'으로 잡혀 쪽지가 늘 "이 PC에서"가 됐다).
+const NOTE_EXTRA_IGNORE_PREFIXES = ['knowledge/activity/'];
+const isIgnoredForNote = (path) => REPORT_IGNORE_PREFIXES.some((p) => path.startsWith(p))
+  || NOTE_EXTRA_IGNORE_PREFIXES.some((p) => path.startsWith(p))
+  || WORKFLOW_MAP_OUTPUT_PATHS.includes(path)
+  || path.startsWith(`${NOTE_DIR}/`);
 
 /** since 이후 '서명(Co-Authored-By)이 붙은 내 커밋'의 짧은 번호들(받기·서명 없는 자동 커밋은 뺀다). */
 function aiCommitHashesSince(git, sinceIso) {
@@ -323,10 +331,14 @@ export function changedInWindow({projectDir, git = quickGit(projectDir), sinceMs
       const path = entry.slice(3);
       if (xy.includes('R') || xy.includes('C')) i += 1; // 이름 바뀜·복사는 다음 항목이 옛 경로
       if (isIgnoredForNote(path)) continue;
-      unsaved.push(path);
+      // 저장 안 한 파일은 그 대화 구간(since 뒤)에 바뀐 것만 센다(검사 지적 1: 대화 전부터 남아 있던 영상 작업 찌꺼기·.env.example 같은
+      // 무관한 변경 109개가 늘 잡혀 쪽지가 늘 "이 PC에서"가 됐다). 지운 파일은 언제 지웠는지 몰라 세지 않는다.
       try {
-        if (statSync(join(projectDir, path)).mtimeMs >= since) changed.push(path);
-      } catch { /* 지운 파일은 시각을 몰라 저장 안 한 쪽에만 둔다 */ }
+        if (statSync(join(projectDir, path)).mtimeMs >= since) {
+          unsaved.push(path);
+          changed.push(path);
+        }
+      } catch { /* 지운 파일 */ }
     }
   } catch { /* git이 안 되면 빈 목록 */ }
   try {

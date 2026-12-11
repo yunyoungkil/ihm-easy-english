@@ -2180,9 +2180,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-11T23:19:03+09:00",
+      "evidence": "9916ae9a: 커밋 직전 model-gate가 실제 모델을 쪽지에 적고 post-commit이 그걸로 AI 칸을 씀. 실전 — 자동 인수인계 줄 '2026-12-11 23:18 · DESKTOP-UA9AKL2 · 클로드 opus · 엑스트라 높음 · 커밋 9916ae9a'(서명은 Sonnet+Opus), 쪽지 지워짐 확인",
       "route": "discussion",
       "movedTo": "2026-12-11-plan-ai-parity-takeover",
       "comments": [
@@ -2455,6 +2455,36 @@
           "text": "두 번 연속이라 올림. 고칠 길(짐작 20~40분): 기록에 아직 답이 없으면 막는 글을 '첫 답이 기록되기 전이라 아직 못 읽음 — 한 줄 답한 뒤 다시'로 바꾸거나, 클로드 대화 시작 훅 입력의 model과 훅 입력 effort를 대화별로 남겨 대신 읽기. 묶음 2-5(서명과 실제 모델 대조)가 같은 모델 읽기 부품을 쓰니 그 길 안내에 같이 넣는다.",
           "by": "AI",
           "at": "2026-12-11T22:35:05+09:00"
+        },
+        {
+          "text": "9916ae9a로 고침: 첫 답이 기록되기 전이면 0.15초 간격 최대 12번(약 1.8초) 다시 읽고, 그래도 못 읽으면 '첫 답이 아직 기록에 안 들어감 — 같은 명령 한 번 더'로 안내. 실전 확인은 묶음 2 검사 새 대화의 첫 도장이 한 번에 찍히는지로 보고 닫는다.",
+          "by": "AI",
+          "at": "2026-12-11T23:19:10+09:00"
+        }
+      ]
+    },
+    {
+      "id": "test-20261211-8",
+      "kind": "test",
+      "title": "묶음 2 제미나이 보완 훅·커밋 서명 대조 실전 확인",
+      "detail": "제미나이 실제 대화에서: ① 파일을 바꾼 답이 끝나면 자동 인수인계에 '답끝' 줄이 생기는지(멈춤 훅 NO_TOOL_CALL) ② 압축 뒤 다음 호출에 열린 메모가 다시 들어오는지 ③ invoke_subagent 3명째가 막히는지(도구 전 훅 matcher가 실제로 불리는지) ④ 같은 답 두 번째 호출부터 대표님 글이 새 글만 뜨는지(invocationNum) ⑤ 제미나이 커밋이 실제 모델 서명으로 통과·다른 서명이면 막히는지. 클로드 쪽 2-5는 9916ae9a 커밋에서 실전 통과",
+      "stageIds": [
+        "S_REVIEW"
+      ],
+      "createdAt": "2026-12-11T23:19:16+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "checkOn": "2026-12-14",
+      "route": "now",
+      "comments": [
+        {
+          "text": "제미나이 쪽은 대표님이 제미나이로 일할 때 그 대화 기록·자동 인수인계 파일·도장 파일로 판정한다. 안 되면 장부 그 줄을 다른 방식(이유)으로 바꾼다. 30~60분 짐작.",
+          "by": "AI",
+          "at": "2026-12-11T23:19:16+09:00"
         }
       ]
     }
@@ -3873,6 +3903,20 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": ""
+    },
+    {
+      "id": "time-20261211-15",
+      "task": "묶음 2 제미나이 보완 훅(2-1~2-5) + bug-9 첫 도장 막힘 + bug-4 인수인계 모델",
+      "estimateMin": [
+        60,
+        120
+      ],
+      "startedAt": "2026-12-11T22:46:32+09:00",
+      "endedAt": null,
+      "actualMin": null,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5"
     }
   ],
   "ideaComments": {

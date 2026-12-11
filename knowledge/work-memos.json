@@ -2072,9 +2072,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-11T14:59:32+09:00",
+      "evidence": "12/11 제미나이 Neon(XHigh) 검사 1회 끝: 구현 탓 0건, 설계 탓 2건(삭제 커밋 우회, 장부 제미나이 사실 오류 2줄). 클로드가 직접 확인 후 둘 다 고침(touchesAiPair + 장부 2줄 planned로 정정). 단, 검사는 새 대화가 아니라 12/10부터 이어진 기존 제미나이 대화(971단계)에서 했다 — 묶음 8 안내판·도장이 막아야 할 실제 사례 1건.",
       "checkOn": "2026-12-11",
       "route": "now",
       "comments": [
@@ -2087,6 +2087,11 @@
           "text": "받기 뒤 다시 올리면서 커밋 번호가 53909f13으로 바뀌었다(내용 같음). 검사는 53909f13 기준.",
           "by": "AI",
           "at": "2026-12-11T14:25:56+09:00"
+        },
+        {
+          "text": "검사 결과: 구현(Sonnet) 탓 0건, 설계(Opus) 탓 2건. [1] 커밋 검사 삭제 우회(설계 탓): scripts/commit-guard.mjs:860이 stagedAcmr만 확인해(기준 문서 135줄 지시 그대로) .agents/hooks.json·.claude/settings.json·knowledge/ai-pair-ledger.json을 git rm으로 삭제만 하는 커밋은 stagedAcmr에서 빠지고 preCommitPlan도 {governance:false, code:false}라 findAiPairProblems와 단위 테스트를 모두 건너뜀(deletedSet 포함 필요). [2] 장부 제미나이 사실 오류 2줄(설계 탓): (a) agent-concurrency(knowledge/ai-pair-ledger.json:59, 기준 문서 59줄)에 보조",
+          "by": "AI",
+          "at": "2026-12-11T14:54:57+09:00"
         }
       ]
     },
@@ -3364,6 +3369,22 @@
       "startedAt": "2026-12-11T14:13:42+09:00",
       "endedAt": "2026-12-11T14:23:34+09:00",
       "actualMin": 10,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
+    },
+    {
+      "id": "time-20261211-5",
+      "task": "묶음 1 제미나이 검사 지적 2건 수정(삭제 우회·장부 사실 오류)",
+      "estimateMin": [
+        15,
+        30
+      ],
+      "startedAt": "2026-12-11T14:58:45+09:00",
+      "endedAt": "2026-12-11T14:59:58+09:00",
+      "actualMin": 1,
       "memoId": "",
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",

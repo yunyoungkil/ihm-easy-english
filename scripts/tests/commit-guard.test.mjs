@@ -10,7 +10,7 @@ import {fileURLToPath} from 'node:url';
 import {
   findHardcodedMetrics, findClaimWords, findClaimWordsForFile, checkCommitMessage, addedLinesByFile, parseTestCounts,
   isMetricName, isCheckedCodeFile, isRecordFile, touchesGovernance, preCommitPlan, stagedChanges,
-  findMissingDiscussionPlans, findMissingDiscussionComments, findBadDiscussionMindmaps, findAiPairProblems,
+  findMissingDiscussionPlans, findMissingDiscussionComments, findBadDiscussionMindmaps, findAiPairProblems, touchesAiPair,
   resolveCommittedContent, findMissingStagedImports, findUnstagedCodeDirty, collectLocalImportTargets,
 } from '../commit-guard.mjs';
 
@@ -323,4 +323,12 @@ test('findAiPairProblems: 장부와 두 훅 설정이 같으면 0개, 제미나�
   const unreadable = findAiPairProblems((p) => (p === '.agents/hooks.json' ? null : files[p]), exists);
   assert.equal(unreadable.length, 1);
   assert.match(unreadable[0], /읽지 못함/);
+});
+
+test('touchesAiPair: 짝 장부·두 훅 설정을 지우기만 하는 커밋도 검사 대상이다(2026-12-11 제미나이 검사)', () => {
+  assert.equal(touchesAiPair(['.agents/hooks.json'], new Set()), true);
+  assert.equal(touchesAiPair([], new Set(['.agents/hooks.json'])), true);
+  assert.equal(touchesAiPair([], new Set(['knowledge/ai-pair-ledger.json'])), true);
+  assert.equal(touchesAiPair([], new Set(['.claude/settings.json'])), true);
+  assert.equal(touchesAiPair(['scripts/other.mjs'], new Set(['knowledge/now.md'])), false);
 });

@@ -12,7 +12,7 @@ import {
   isMetricName, isCheckedCodeFile, isRecordFile, touchesGovernance, preCommitPlan, stagedChanges,
   findMissingDiscussionPlans, findMissingDiscussionComments, findBadDiscussionMindmaps, findAiPairProblems, touchesAiPair,
   resolveCommittedContent, findMissingStagedImports, findUnstagedCodeDirty, collectLocalImportTargets,
-  findStampProblems, findLowerModelSlipProblems, findBrokenChecksForStaged,
+  findStampProblems, findLowerModelSlipProblems, findBrokenChecksForStaged, findSignatureModelProblems, signatureFor,
 } from '../commit-guard.mjs';
 import {loadTiers} from '../model-stamp.mjs';
 
@@ -461,4 +461,70 @@ test('bug-20261211-6: 논의 기록이 안 담긴 커밋도, 담긴 파일이 �
   // 커밋 전 검사에 실제로 이어져 있다: 논의 기록이 담기지 않은 갈래에서 HEAD의 논의 기록으로 부른다
   const src = readFileSync(new URL('../commit-guard.mjs', import.meta.url), 'utf8');
   assert.match(src, /else if \(stagedAcmr\.length \|\| deletedSet\.size\) \{[\s\S]*?findBrokenChecksForStaged\(readJsonAt\('HEAD:knowledge\/workflow-map\/discussions\.json'\), \[\.\.\.stagedAcmr, \.\.\.deletedSet\], readCommitted\)/);
+});
+
+// ---- 서명과 실제 모델 대조 (2026-12-11 묶음 2-5) ---------------------------------------------------------------------
+
+test('findSignatureModelProblems: 실제 모델 서명이 하나라도 있으면 통과, 없으면 예시와 함께 막는다', () => {
+  const now = new Date('2026-12-11T10:00:00.000Z');
+  const at = (ms) => new Date(now.getTime() - ms).toISOString();
+  const opus = {app: 'claude', family: 'opus', effort: 'xhigh', raw: 'claude-opus-5-5', at: at(5 * 60 * 1000)};
+  const sonnet = {app: 'claude', family: 'sonnet', effort: 'high', raw: 'claude-sonnet-5-5', at: at(5 * 60 * 1000)};
+  const hydrogen = {app: 'gemini', family: 'hydrogen', effort: 'high', raw: 'gemini-4-hydrogen-high', at: at(5 * 60 * 1000)};
+  const msg = (...sigs) => `기능 구현\n\n본문\n\n${sigs.map((s) => `Co-Authored-By: ${s}`).join('\n')}\n`;
+  const OPUS = 'Claude Opus 5.5 <noreply@anthropic.com>';
+  const SONNET = 'Claude Sonnet 5.5 <noreply@anthropic.com>';
+  const NEON = 'Gemini 4 Neon (XHigh) (Antigravity) <noreply@google.com>';
+
+  assert.deepEqual(findSignatureModelProblems(msg(OPUS), opus, {now}), []);
+  assert.deepEqual(findSignatureModelProblems(msg(SONNET, OPUS), opus, {now}), [], '두 서명 중 하나가 실제 모델이면 통과');
+  assert.deepEqual(findSignatureModelProblems(msg(SONNET, OPUS), sonnet, {now}), []);
+
+  const wrong = findSignatureModelProblems(msg(OPUS), sonnet, {now});
+  assert.equal(wrong.length, 1);
+  assert.match(wrong[0], /클로드 sonnet · 높음/);
+  assert.match(wrong[0], /지금 서명: Claude Opus 5\.5/);
+  assert.match(wrong[0], /Co-Authored-By: Claude Sonnet 5\.5 <noreply@anthropic\.com>/);
+
+  const gem = findSignatureModelProblems(msg(NEON), hydrogen, {now});
+  assert.equal(gem.length, 1);
+  assert.match(gem[0], /Co-Authored-By: Gemini 4 Hydrogen \(High\) \(Antigravity\) <noreply@google\.com>/);
+  assert.deepEqual(findSignatureModelProblems(msg('Gemini 4 Hydrogen (High) (Antigravity) <noreply@google.com>'), hydrogen, {now}), []);
+  assert.equal(findSignatureModelProblems(msg(OPUS), hydrogen, {now}).length, 1, '다른 회사 서명은 실제 모델 서명이 아니다');
+
+  // 서명 줄이 없는 커밋은 이 검사가 막지 않는다 — 자동 커밋(매일 루프 데이터 동기화)은 원래 서명이 없고, 남은 쪽지로 막히면 안 된다
+  assert.deepEqual(findSignatureModelProblems('기능 구현\n\n본문\n', opus, {now}), []);
+  assert.deepEqual(findSignatureModelProblems('chore(data): 매일 루프 데이터 자동 동기화 2026-12-11 (3개, PC)\n', opus, {now}), []);
+
+  // 문제 없음: 쪽지 없음 · 31분 지남 · 모델 모름 · 자동 커밋 제목 · 합치기 커밋
+  assert.deepEqual(findSignatureModelProblems(msg(OPUS), null, {now}), []);
+  assert.deepEqual(findSignatureModelProblems(msg(OPUS), {...sonnet, at: at(31 * 60 * 1000)}, {now}), []);
+  assert.deepEqual(findSignatureModelProblems(msg(OPUS), {...sonnet, family: 'unknown', raw: null}, {now}), []);
+  assert.deepEqual(findSignatureModelProblems(msg(OPUS), {...sonnet, family: ''}, {now}), []);
+  for (const subject of ['대표님 글 자동 올림: 메모 코멘트', 'PC 기록 자동 올림: 한 일', '자동 인수인계: 기록', 'Merge branch main']) {
+    assert.deepEqual(findSignatureModelProblems(`${subject}\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n`, sonnet, {now}), [], subject);
+  }
+  // 커밋 메시지 맨 위의 # 주석 줄은 제목으로 치지 않는다
+  assert.equal(findSignatureModelProblems(`# 주석\n기능 구현\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n`, sonnet, {now}).length, 1);
+});
+
+test('signatureFor: 클로드는 버전을 큰.작은으로, 제미나이는 버전·계열·강도 글로 서명 예시를 만든다', () => {
+  assert.equal(signatureFor({app: 'claude', family: 'opus', raw: 'claude-opus-5-5'}), 'Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>');
+  assert.equal(signatureFor({app: 'claude', family: 'sonnet', raw: 'claude-sonnet-5-5'}), 'Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>');
+  assert.equal(signatureFor({app: 'claude', family: 'haiku', raw: 'claude-haiku-4-5-20251001'}), 'Co-Authored-By: Claude Haiku 4.5 <noreply@anthropic.com>', '뒤에 날짜가 붙은 이름도 큰.작은만 읽는다');
+  assert.equal(signatureFor({app: 'claude', family: 'opus', raw: 'sonnet'}), 'Co-Authored-By: Claude Opus <noreply@anthropic.com>', '버전을 못 읽으면 버전 없이');
+  const gem = (effort) => signatureFor({app: 'gemini', family: 'neon', effort, raw: `gemini-4-neon-${effort}`});
+  assert.equal(gem('xhigh'), 'Co-Authored-By: Gemini 4 Neon (XHigh) (Antigravity) <noreply@google.com>');
+  assert.equal(gem('low'), 'Co-Authored-By: Gemini 4 Neon (Low) (Antigravity) <noreply@google.com>');
+  assert.equal(gem('medium'), 'Co-Authored-By: Gemini 4 Neon (Medium) (Antigravity) <noreply@google.com>');
+  assert.equal(gem('max'), 'Co-Authored-By: Gemini 4 Neon (Max) (Antigravity) <noreply@google.com>');
+  assert.equal(signatureFor({app: 'gemini', family: 'neon', effort: 'high', raw: 'Gemini 4 Neon (High)'}), 'Co-Authored-By: Gemini 4 Neon (High) (Antigravity) <noreply@google.com>', '화면 이름으로 읽힌 기록도 버전을 가져온다');
+});
+
+test('이 저장소의 정상 커밋 모양은 새 검사에 안 막힌다: Sonnet+Opus 서명(메인 Opus)·자동 커밋 제목·합치기', () => {
+  const now = new Date('2026-12-11T10:00:00.000Z');
+  const opus = {app: 'claude', family: 'opus', effort: 'xhigh', raw: 'claude-opus-5-5', at: now.toISOString()};
+  const normal = 'feat(ai-pair): 묶음 2\n\n길 안내: knowledge/handoff/route-slips/2026-12-11-par-2-gemini-fill.md\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n';
+  assert.deepEqual(findSignatureModelProblems(normal, opus, {now}), []);
+  assert.deepEqual(findSignatureModelProblems('자동 인수인계: 커밋 기록\n', opus, {now}), []);
 });

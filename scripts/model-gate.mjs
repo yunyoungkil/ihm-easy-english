@@ -3,11 +3,12 @@
 //   node scripts/model-gate.mjs --board [--agy]   요청 받을 때 안내판(클로드 UserPromptSubmit · 제미나이 PreInvocation)
 // 규칙: 통과할 때는 아무것도 출력하지 않는다(제미나이 {"decision":"allow"}는 확인 단계를 건너뛰므로 쓰지 않는다).
 //       훅 자신이 고장 나면 막지 않고 통과시킨다(고장 난 훅이 모든 작업을 멈추면 안 된다).
-import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
-import {tmpdir} from 'node:os';
+import {execFileSync} from 'node:child_process';
+import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
+import {hostname, tmpdir} from 'node:os';
 import {basename, dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {describeCurrent, effortRank, geminiTranscriptPath, loadTiers, meetsTier, readClaudeCurrent, readFirstUserText, readGeminiCurrent, readTail} from './model-stamp.mjs';
+import {describeCurrent, effortRank, geminiTranscriptPath, loadTiers, meetsTier, normalizeModel, readClaudeCurrent, readFirstUserText, readGeminiCurrent, readTail} from './model-stamp.mjs';
 import {SLIP_DIR, buildHandoffText, checkSlipFilled, listSlips, readStamps, resolveSlip, slipStatus, writeStamp} from './route-slip.mjs';
 
 const REPO_DIR = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -123,12 +124,19 @@ const hasBatchim = (word) => {
 const iyeyo = (word) => `${word}${hasBatchim(word) ? '이에요' : '예요'}`;
 const capital = (s) => (isBlank(s) ? '' : s[0].toUpperCase() + s.slice(1));
 
-export function buildGuide({role, current, tiers, check, app, pasteText, transcriptPath}) {
+export function buildGuide({role, current, tiers, check, app, pasteText, transcriptPath, unread}) {
   const label = tiers?.roles?.[role]?.label ?? role;
   const nowText = current ? describeCurrent(current) : '모델·강도를 읽지 못함';
   const lines = [`이건 ${iyeyo(label)}. 지금은 ${iyeyo(nowText)}.`];
   if (!current || isBlank(current.family) || isBlank(current.effort)) {
-    lines.push(`대화 기록에서 모델·강도를 읽지 못했습니다(${isBlank(transcriptPath) ? '기록 경로를 모름' : transcriptPath}). 기록 위치나 형식이 바뀌었을 수 있습니다 — 도장을 찍지 않고 멈춥니다.`);
+    // 못 읽은 까닭(unread, diagnoseUnread가 가림): 새 대화 첫 명령에서는 기록이 조금 늦게 써져 생긴다(2026-12-11 bug-20261211-9).
+    if (unread === 'no-answer') {
+      lines.push('이 대화의 첫 답이 아직 대화 기록에 안 들어가 모델·강도를 못 읽었습니다(새 대화 첫 명령에서 생김). 같은 명령을 한 번 더 부르면 됩니다 — 도장을 찍지 않고 멈춥니다.');
+    } else if (unread === 'no-file') {
+      lines.push(`대화 기록 파일이 아직 없어 모델·강도를 읽지 못했습니다(${transcriptPath}). 새 대화 첫 명령이면 같은 명령을 한 번 더 부르면 되고, 계속되면 기록 위치가 바뀌었을 수 있습니다 — 도장을 찍지 않고 멈춥니다.`);
+    } else {
+      lines.push(`대화 기록에서 모델·강도를 읽지 못했습니다(${isBlank(transcriptPath) ? '기록 경로를 모름' : transcriptPath}). 기록 위치나 형식이 바뀌었을 수 있습니다 — 도장을 찍지 않고 멈춥니다.`);
+    }
     return lines.join('\n');
   }
   const howApp = current.app ?? app;
@@ -182,18 +190,184 @@ const STAMP_FILE_DENY = '도장 파일은 문지기 장치만 씁니다. 손으�
 export const NEW_CHAT_MARKER = '새 대화에 붙여 넣습니다';
 const NEED_DESIGN_STAMP = '설계 완료 도장이 없는 길 안내입니다 — 설계한 대화에서 ready부터.';
 
-export function defaultReadCurrent(input) {
-  if (!input.agy) return input.transcriptPath ? readClaudeCurrent(input.transcriptPath) : null;
+// ───────── 새 대화 첫 명령: 기록이 조금 늦게 써져 모델을 못 읽을 때 다시 읽기 (2026-12-11 bug-20261211-9) ─────────
+// 실측: 첫 도구 호출의 답 줄 시각 13:09:58.892, 막힌 시각 13:09:59.106(0.2초 뒤)인데 그때 기록 파일에는 답 줄이 아직 없었다.
+export const READ_RETRY_TIMES = 12; // allow-literal: 다시 읽는 횟수(150ms씩 12번 = 약 1.8초)
+export const READ_RETRY_MS = 150; // allow-literal: 다시 읽는 간격
+export function defaultSleep(ms) {
+  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+}
+
+/** 읽기 함수가 null을 주면 간격을 두고 다시 읽는다(최대 times번). 읽히면 바로 돌려주고, 끝까지 null이면 null. */
+export function readWithRetry(read, {sleep = defaultSleep, times = READ_RETRY_TIMES, intervalMs = READ_RETRY_MS} = {}) {
+  let cur = read();
+  for (let i = 0; i < times && !cur; i++) {
+    sleep(intervalMs);
+    cur = read();
+  }
+  return cur ?? null;
+}
+
+// wait: false면 기다리지 않는다(요청 받을 때 안내판은 첫 답 전에도 바로 떠야 하므로).
+export function defaultReadCurrent(input, {sleep, wait = true} = {}) {
+  if (!input.agy) {
+    if (!input.transcriptPath) return null;
+    const read = () => readClaudeCurrent(input.transcriptPath);
+    return wait ? readWithRetry(read, {sleep}) : read();
+  }
   let cur = input.transcriptPath ? readGeminiCurrent(input.transcriptPath) : null;
   if (!cur && input.conversationId) cur = readGeminiCurrent(geminiTranscriptPath(input.conversationId));
   return cur;
 }
 
+// 모델·강도를 못 읽은 까닭: 'no-path'(기록 경로 모름) · 'no-file'(파일 없음) · 'no-answer'(파일은 있는데 답 줄이 아직 없음) · 'no-model'(답 줄은 있는데 모델 칸을 못 읽음)
+export function diagnoseUnread(input) {
+  try {
+    let path = isBlank(input.transcriptPath) ? null : input.transcriptPath;
+    if (input.agy && !isBlank(input.conversationId) && (!path || !existsSync(path))) path = geminiTranscriptPath(input.conversationId);
+    if (!path) return 'no-path';
+    if (!existsSync(path)) return 'no-file';
+    const marker = input.agy ? '"type":"PLANNER_RESPONSE"' : '"type":"assistant"';
+    const tail = readTail(path);
+    if (tail.text.includes(marker)) return 'no-model';
+    if (!tail.whole && readFileSync(path, 'utf8').includes(marker)) return 'no-model';
+    return 'no-answer';
+  } catch {
+    return 'no-model';
+  }
+}
+
+// ───────── 커밋 모델 쪽지 (2026-12-11 묶음 2-5): 커밋 명령을 부른 모델을 git 폴더에 적어 두고 commit-msg 검사가 서명과 맞춰 본다 ─────────
+export const COMMIT_NOTE_NAME = 'ai-commit-model.json';
+export const COMMIT_NOTE_MAX_AGE_MS = 30 * 60 * 1000; // allow-literal: 쪽지가 믿을 만한 시간(30분)
+// 이어 붙은 명령 한 토막의 맨 앞이 git commit인가. 앞에 올 수 있는 것: 환경 변수 지정(A=b), PowerShell `if ($?) {`, 여는 괄호.
+const COMMIT_SEGMENT_RE = /^\s*(?:if\s*\(\s*\$\?\s*\)\s*\{\s*|[{(]\s*)*(?:[A-Za-z_][A-Za-z0-9_]*=\S*\s+)*git(?:\s+(?:-c|-C)\s+\S+)*\s+commit(?![-\w])/;
+
+/** 붙여 넣는 글 본문(<<EOF … EOF)을 지운다. 본문 안의 `git commit` 글자는 명령이 아니다. */
+function stripHeredocBodies(command) {
+  const lines = String(command).split(/\r?\n/);
+  const out = [];
+  let end = null; // 지금 건너뛰는 본문의 끝 표시
+  let dash = false;
+  for (const line of lines) {
+    if (end !== null) {
+      if ((dash ? line.replace(/^\t+/, '') : line).trim() === end) end = null;
+      continue;
+    }
+    out.push(line);
+    const m = /<<(-?)\s*(['"]?)([A-Za-z_][A-Za-z0-9_]*)\2/.exec(line);
+    if (m) { end = m[3]; dash = m[1] === '-'; }
+  }
+  return out.join('\n');
+}
+
+/**
+ * 명령 줄이 실제로 git commit을 부르는가. 이어 붙은 명령(&&·||·;·|·줄바꿈)을 토막으로 나눠 토막의 맨 앞만 본다 —
+ * `git commit -m`·`cd a && git commit`·`git -c a=b commit`은 걸리고, 붙여 넣는 글 본문·`echo "git commit"`·
+ * `grep "git commit"`·`git commit-tree`·`git log --grep=commit`은 안 걸린다(12/11 구현 중 heredoc 글자로 쪽지가 써진 일).
+ */
+export function isGitCommitCommand(command) {
+  if (isBlank(command)) return false;
+  return stripHeredocBodies(command).split(/&&|\|\||;|\||\r?\n/).some((part) => COMMIT_SEGMENT_RE.test(part));
+}
+
+/** 커밋 모델 쪽지 경로. 환경 변수 AI_COMMIT_MODEL_PATH가 있으면 그 경로(시험용), 아니면 <git 폴더>/ai-commit-model.json. */
+export function commitModelNotePath(projectDir = REPO_DIR) {
+  if (process.env.AI_COMMIT_MODEL_PATH) return process.env.AI_COMMIT_MODEL_PATH;
+  let gitDir = '';
+  try {
+    gitDir = execFileSync('git', ['rev-parse', '--absolute-git-dir'], {cwd: projectDir, encoding: 'utf8', timeout: 5000, windowsHide: true, stdio: ['ignore', 'pipe', 'ignore']}).trim(); // allow-literal: git 호출 상한 5초
+  } catch { /* git 폴더를 못 구하면 저장소/.git */ }
+  return join(gitDir || join(projectDir, '.git'), COMMIT_NOTE_NAME);
+}
+
+/** 쪽지를 읽는다. 없거나 깨졌으면 null. 오래됐는지는 isFreshCommitNote로 따로 본다. */
+export function readCommitModelNote(path) {
+  try {
+    const note = JSON.parse(readFileSync(path, 'utf8'));
+    return note && typeof note === 'object' ? note : null;
+  } catch {
+    return null;
+  }
+}
+
+/** 쪽지가 30분 안인가. 시각을 못 읽으면 믿지 않는다(거짓). */
+export function isFreshCommitNote(note, now = new Date()) {
+  const at = Date.parse(note?.at);
+  if (!Number.isFinite(at)) return false;
+  return now.getTime() - at <= COMMIT_NOTE_MAX_AGE_MS;
+}
+
+// 클로드 보조 에이전트 기록 옆의 .meta.json에서 모델을 읽는다. 이 PC 실측(설명 파일 116개, 12/11): model이 보조의 실제 모델
+// (전체 이름 또는 'sonnet' 같은 줄임말)이고, pickedEffortModel은 **부른 쪽 대화의 모델**이다(Sonnet 보조인데 claude-opus-5-5로 적힌 것 27개).
+// model이 비어 있으면 보조가 부른 쪽 모델을 그대로 쓰므로 그때만 pickedEffortModel을 쓴다. 순서를 바꾸면 Sonnet 보조를 Opus로 읽는다.
+function readSubagentMeta(metaPath) {
+  let meta;
+  try {
+    meta = JSON.parse(readFileSync(metaPath, 'utf8'));
+  } catch {
+    return null;
+  }
+  const effort = isBlank(meta?.effort) ? null : meta.effort;
+  for (const raw of isBlank(meta?.model) ? [meta?.pickedEffortModel] : [meta.model]) {
+    if (isBlank(raw)) continue;
+    const norm = normalizeModel(raw, effort);
+    if (norm && norm.app === 'claude') return {...norm, session: null, at: null};
+    if (/^(opus|sonnet|haiku|fable)$/i.test(raw.trim())) return {app: 'claude', family: raw.trim().toLowerCase(), effort, raw: raw.trim(), session: null, at: null};
+  }
+  return null;
+}
+
+/**
+ * 이 도구 호출을 실제로 한 모델. ① 클로드 보조 에이전트 안이면 그 보조의 기록(<기록 폴더>/<대화 번호>/subagents/agent-<id>.jsonl, 없으면 meta.json)
+ * ② 클로드 메인이면 대화 기록(늦게 써질 수 있어 다시 읽기) ③ 제미나이면 제미나이 기록. 못 읽으면 null.
+ */
+export function readActorModel(input, {sleep} = {}) {
+  if (!input.agy && input.subagent && !isBlank(input.transcriptPath)) {
+    const conv = !isBlank(input.session) ? input.session : basename(input.transcriptPath, '.jsonl');
+    const dir = join(dirname(input.transcriptPath), conv, 'subagents');
+    const cur = readClaudeCurrent(join(dir, `agent-${input.subagent.id}.jsonl`));
+    return cur ?? readSubagentMeta(join(dir, `agent-${input.subagent.id}.meta.json`));
+  }
+  return defaultReadCurrent(input, {sleep});
+}
+
+/** 커밋 모델 쪽지를 덮어쓴다. 못 읽으면 family를 'unknown'으로 적어(커밋 검사가 건너뜀) 앞 쪽지가 남아 거짓 판정을 하지 않게 한다. 던지지 않는다. */
+export function writeCommitModelNote(input, {projectDir = REPO_DIR, now, readActor = readActorModel, pc = hostname()} = {}) {
+  try {
+    let cur = null;
+    let failure = null;
+    try {
+      cur = readActor(input) ?? null;
+    } catch (err) {
+      failure = err.message;
+    }
+    const note = {
+      app: cur?.app ?? (input.agy ? 'gemini' : 'claude'),
+      family: cur?.family ?? 'unknown',
+      effort: cur?.effort ?? null,
+      raw: cur?.raw ?? null,
+      via: input.agy ? 'gemini-hook' : input.subagent ? 'claude-subagent' : 'claude-hook',
+      session: input.session ?? null,
+      subagent: input.subagent?.id ?? null,
+      at: nowIso(now),
+      pc,
+      readFailure: cur ? null : (failure ?? '모델·강도를 읽지 못함'),
+    };
+    const path = commitModelNotePath(projectDir);
+    mkdirSync(dirname(path), {recursive: true});
+    writeFileSync(path, `${JSON.stringify(note, null, 2)}\n`, 'utf8');
+    return note;
+  } catch {
+    return null;
+  }
+}
+
 const nowIso = (now) => (typeof now === 'function' ? now() : now instanceof Date ? now.toISOString() : now ?? new Date().toISOString());
 
-function safeRead(readCurrent, input) {
+function safeRead(readCurrent, input, opts) {
   try {
-    return readCurrent(input) ?? null;
+    return readCurrent(input, opts) ?? null;
   } catch {
     return null;
   }
@@ -235,9 +409,9 @@ export function decideTool(input, {projectDir = REPO_DIR, tiers, now, readCurren
     return {action: 'deny', message: `길 안내 만들기·도장 찍기는 보조 에이전트(${input.subagent.type || '이름 모름'}) 안에서 할 수 없습니다. 보조 에이전트의 도구도 훅에는 부른 대화의 모델로 보여서, 여기서 찍으면 도장이 거짓이 됩니다. 메인 대화에서 하세요.`};
   }
 
-  const guide =(role, current, check, extra = {}) => ({
+  const guide = (role, current, check, extra = {}) => ({
     action: 'deny',
-    message: buildGuide({role, current, tiers: tierTable, check, app: current?.app ?? (input.agy ? 'gemini' : 'claude'), transcriptPath: input.transcriptPath, ...extra}),
+    message: buildGuide({role, current, tiers: tierTable, check, app: current?.app ?? (input.agy ? 'gemini' : 'claude'), transcriptPath: input.transcriptPath, unread: current ? undefined : diagnoseUnread(input), ...extra}),
   });
 
   if (route) {
@@ -398,7 +572,7 @@ async function readNotesForBoard(input, projectDir, notePush) {
   }
 }
 
-export async function runHook(raw, {projectDir = REPO_DIR, now, readCurrent = defaultReadCurrent, readFirst = defaultReadFirst, board = false, agy = false, notePush = null} = {}) {
+export async function runHook(raw, {projectDir = REPO_DIR, now, readCurrent = defaultReadCurrent, readFirst = defaultReadFirst, readActor = readActorModel, board = false, agy = false, notePush = null} = {}) {
   let input = null;
   try {
     input = parseHookInput(raw);
@@ -407,7 +581,7 @@ export async function runHook(raw, {projectDir = REPO_DIR, now, readCurrent = de
 
     if (board) {
       if (input.agy && input.invocationNum !== 0) return {stdout: '{}', stderr: '', code: 0};
-      const current = safeRead(readCurrent, input);
+      const current = safeRead(readCurrent, input, {wait: false});
       const slips = listSlips(projectDir);
       const notes = await readNotesForBoard(input, projectDir, notePush);
       const signature = boardSignature({current, slips, notes});
@@ -424,6 +598,8 @@ export async function runHook(raw, {projectDir = REPO_DIR, now, readCurrent = de
       return {stdout: JSON.stringify({systemMessage: text, hookSpecificOutput: {hookEventName: 'UserPromptSubmit', additionalContext: `${BOARD_RELAY}\n${text}`}}), stderr: '', code: 0};
     }
 
+    // 커밋 명령이면 실제 모델을 쪽지에 적는다(막지 않는다: 쪽지를 못 써도 원래 판단을 이어 간다)
+    if (isGitCommitCommand(input.command)) writeCommitModelNote(input, {projectDir, now, readActor});
     const decision = decideTool(input, {projectDir, tiers, now: nowIso(now), readCurrent, readFirst});
     if (decision.action === 'stamp') {
       try {

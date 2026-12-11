@@ -37,9 +37,13 @@
         "timeout": 20
       },
       "gemini": {
-        "mode": "planned",
-        "plannedIn": "2-2",
-        "reason": "제미나이 앱에는 압축·이어 열기 신호가 없어 같은 시점을 못 잡는다. 답변 전 훅에서 압축 흔적을 알아낼 수 있는지 실전 확인 후 정한다"
+        "mode": "different",
+        "name": "compact-watch",
+        "event": "PreInvocation",
+        "script": "scripts/agy-compact-watch.mjs",
+        "args": "--agy",
+        "timeout": 10,
+        "how": "압축 신호 대신 대화 기록에 새 CHECKPOINT 줄('# Resuming from a compaction')이 생기면 다음 호출 때 열린 메모·하던 일 쪽지를 다시 넣는다"
       },
       "lastVerified": null
     },
@@ -55,9 +59,13 @@
         "timeout": 10
       },
       "gemini": {
-        "mode": "planned",
-        "plannedIn": "2-4",
-        "reason": "제미나이 앱에도 병렬 보조 에이전트(invoke_subagent·swarm, 한 번에 2~5개)가 있다(공식 안내 native_swarm_coordination, 12/10 그림 담당 3개 동시 실행 실측). 도구 전 훅의 matcher로 같은 막기를 붙일 수 있는지 2-4에서 실전 확인 후 정한다"
+        "mode": "same",
+        "name": "agent-concurrency",
+        "event": "PreToolUse",
+        "matcher": "invoke_subagent",
+        "script": "scripts/agent-concurrency-guard.mjs",
+        "args": "--agy",
+        "timeout": 10
       },
       "lastVerified": null
     },
@@ -120,9 +128,8 @@
         "timeout": 15
       },
       "gemini": {
-        "mode": "planned",
-        "plannedIn": "2-3",
-        "reason": "제미나이 도구 후 훅에 같은 감시 도구를 아직 연결하지 않았다"
+        "mode": "na",
+        "reason": "제미나이 도구 후 훅은 도구 결과를 통째로 바꾸기만 하고 글을 넣지 못한다(공식 hooks.md PostToolUse 출력은 overwriteResult뿐). 같은 일은 owner-watch-prompt 줄의 답하기 전 훅이 같은 답 안 두 번째 호출부터(invocationNum 1 이상) 작업 중 방식으로 한다"
       },
       "lastVerified": null
     },
@@ -159,9 +166,13 @@
         "timeout": 15
       },
       "gemini": {
-        "mode": "planned",
-        "plannedIn": "2-1",
-        "reason": "제미나이 앱에는 압축 직전 신호가 없어, 멈춤 훅에서 파일을 바꾼 답변이 끝날 때 짧은 자동 인수인계로 대신한다"
+        "mode": "different",
+        "name": "handoff-turn-end",
+        "event": "Stop",
+        "script": "scripts/handoff-auto.mjs",
+        "args": "--turn-end --agy",
+        "timeout": 15,
+        "how": "제미나이에는 압축 직전 신호가 없어, 파일을 바꾼 답이 정상으로 끝날 때(멈춘 까닭 NO_TOOL_CALL) 같은 자동 인수인계를 남긴다. 한 PC에 10분에 1번 이하"
       },
       "lastVerified": null
     },
@@ -413,12 +424,12 @@
       "claude": {
         "mode": "same",
         "file": "scripts/commit-guard.mjs",
-        "how": "git 쪽 커밋 검사라 두 AI 공통. 서명과 실제 모델 대조는 묶음 2-5"
+        "how": "git 쪽 커밋 검사라 두 AI 공통. 커밋 명령 직전 model-gate가 실제 모델을 git 폴더의 ai-commit-model.json에 적고, commit-msg에서 서명 줄에 그 모델이 있는지 본다(묶음 2-5)"
       },
       "gemini": {
         "mode": "same",
         "file": "scripts/commit-guard.mjs",
-        "how": "git 쪽 커밋 검사라 두 AI 공통. 서명과 실제 모델 대조는 묶음 2-5"
+        "how": "git 쪽 커밋 검사라 두 AI 공통. 커밋 명령 직전 model-gate가 실제 모델을 git 폴더의 ai-commit-model.json에 적고, commit-msg에서 서명 줄에 그 모델이 있는지 본다(묶음 2-5)"
       },
       "lastVerified": null
     },

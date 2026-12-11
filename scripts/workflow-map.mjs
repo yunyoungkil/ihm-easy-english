@@ -938,6 +938,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/route-slip.mjs', label: '길 안내 한 장 만들기·도장·붙여 넣을 문구·측정(npm run route)'},
       {path: 'scripts/model-gate.mjs', label: '모델·강도 문지기 훅(길 안내 도장·기준 미달 막기·안내판)'},
       {path: 'scripts/report-check.mjs', label: '답이 끝날 때 브리핑·작업 보고 틀 검사 훅(빠진 것만 한 번 되돌림)'},
+      {path: 'scripts/agy-compact-watch.mjs', label: '제미나이 대화 압축 흔적을 알아채 열린 메모·하던 일 쪽지 다시 넣는 훅(묶음 2-2)'},
     ],
     checks: [
       '공통 규칙 문서 190줄·22KB·실수 정원 10개 상한(AGENTS.md)',

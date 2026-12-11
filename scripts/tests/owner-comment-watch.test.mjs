@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {ownerWaiting, renderOwnerWatch, runOwnerWatch, TOOL_THROTTLE_MS} from '../owner-comment-watch.mjs';
+import {agyModeFromInput, ownerWaiting, renderOwnerWatch, runOwnerWatch, TOOL_THROTTLE_MS} from '../owner-comment-watch.mjs';
 
 const owner = (text, at) => ({text, by: '대표님', at});
 const ai = (text, at) => ({text, by: 'AI', at});
@@ -75,4 +75,45 @@ test('ownerWaiting: 지식서랍 분석 요청(analysisRequestedAt)이 걸린 �
   assert.equal(w[0].where, '지식서랍 분석 요청');
   assert.equal(w[0].ref, 'dd-1');
   assert.match(w[0].text, /강의·노하우/);
+});
+
+// ---- 2026-12-11 묶음 2-3: 제미나이는 답하기 전 훅의 invocationNum으로 prompt·tool 방식을 고른다 ----------------------
+
+test('agyModeFromInput: invocationNum 0이면 prompt, 1 이상이면 tool, 입력이 비거나 깨졌거나 칸이 없으면 prompt', () => {
+  assert.equal(agyModeFromInput(JSON.stringify({hookEventName: 'PreInvocation', invocationNum: 0})), 'prompt');
+  assert.equal(agyModeFromInput(JSON.stringify({hookEventName: 'PreInvocation', invocationNum: 1})), 'tool');
+  assert.equal(agyModeFromInput(JSON.stringify({hookEventName: 'PreInvocation', invocationNum: 3})), 'tool');
+  assert.equal(agyModeFromInput(''), 'prompt');
+  assert.equal(agyModeFromInput(undefined), 'prompt');
+  assert.equal(agyModeFromInput('{깨진'), 'prompt');
+  assert.equal(agyModeFromInput(JSON.stringify({hookEventName: 'PreInvocation'})), 'prompt');
+  assert.equal(agyModeFromInput(JSON.stringify({invocationNum: '3'})), 'prompt', '숫자가 아니면 읽은 것으로 치지 않는다');
+});
+
+test('제미나이 방식 고르기가 실제 감시에 이어진다: invocationNum 0은 이미 본 글 제목도, 3은 새 글만·3분에 한 번', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'owner-watch-agy-'));
+  try {
+    mkdirSync(join(dir, '.git'));
+    mkdirSync(join(dir, 'knowledge', 'workflow-map'), {recursive: true});
+    writeFileSync(join(dir, 'knowledge', 'workflow-map', 'discussions.json'), '[]');
+    const store = {version: 1, items: [{id: 'bug-1', title: '버그', status: 'open', comments: [owner('왜 이래?', '2026-12-06T20:00')]}]};
+    writeFileSync(join(dir, 'knowledge', 'work-memos.json'), JSON.stringify(store));
+    const modeOf = (n) => agyModeFromInput(JSON.stringify({invocationNum: n}));
+    const t0 = new Date('2026-12-06T11:00:00Z');
+    assert.match(runOwnerWatch({dir, mode: modeOf(0), now: t0}), /🆕 \[메모\] 버그/, '답이 시작될 때: 새 글은 내용까지');
+    assert.match(runOwnerWatch({dir, mode: modeOf(0), now: new Date(t0.getTime() + 1000)}), /- \[메모\] 버그/, '답이 시작될 때: 이미 본 글은 제목만');
+    assert.equal(runOwnerWatch({dir, mode: modeOf(3), now: new Date(t0.getTime() + 2000)}), '', '같은 답 안 두 번째 호출부터: 새 글이 없으면 제목 목록을 다시 넣지 않는다');
+    store.items[0].comments.push(owner('하나 더', '2026-12-06T20:05'));
+    writeFileSync(join(dir, 'knowledge', 'work-memos.json'), JSON.stringify(store));
+    assert.equal(runOwnerWatch({dir, mode: modeOf(3), now: new Date(t0.getTime() + 60 * 1000)}), '', '3분 안에는 조용히');
+    assert.match(runOwnerWatch({dir, mode: modeOf(3), now: new Date(t0.getTime() + TOOL_THROTTLE_MS + 5000)}), /하나 더/);
+  } finally { rmSync(dir, {recursive: true, force: true}); }
+});
+
+test('장부·설정: 제미나이 답하기 전 훅은 --prompt --agy 한 줄이고, 도구 후 훅 줄은 해당 없음(이유)으로 드러난다', () => {
+  const hooks = JSON.parse(readFileSync('.agents/hooks.json', 'utf8'));
+  assert.match(hooks['owner-comment-watch'].PreInvocation[0].command, /owner-comment-watch\.mjs --prompt --agy$/);
+  const row = JSON.parse(readFileSync('knowledge/ai-pair-ledger.json', 'utf8')).rows.find((r) => r.id === 'owner-watch-tool');
+  assert.equal(row.gemini.mode, 'na');
+  assert.match(row.gemini.reason, /overwriteResult/);
 });

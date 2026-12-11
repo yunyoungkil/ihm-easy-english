@@ -37,8 +37,9 @@ test('validateLedger: 빠진 칸·잘못된 모양을 각각 잡는다', () => {
 
   const cases = {
     '제미나이 칸 없음': (l) => { delete l.rows[0].gemini; },
-    'na인데 reason 없음': (l) => { delete l.rows.find((r) => r.id === 'agent-concurrency').gemini.reason; },
-    'planned인데 plannedIn 없음': (l) => { delete l.rows.find((r) => r.id === 'owner-watch-tool').gemini.plannedIn; },
+    // 묶음 2에서 agent-concurrency·owner-watch-tool이 해당 없음·같음으로 바뀌어, 같은 검사를 지금 na·planned인 줄로 옮겼다
+    'na인데 reason 없음': (l) => { delete l.rows.find((r) => r.id === 'owner-watch-tool').gemini.reason; },
+    'planned인데 plannedIn 없음': (l) => { delete l.rows.find((r) => r.id === 'subagents').gemini.plannedIn; },
     '모르는 mode': (l) => { l.rows[0].claude.mode = 'maybe'; },
     '겹치는 id': (l) => { l.rows[1].id = l.rows[0].id; },
     'different인데 how 없음': (l) => { l.rows.find((r) => r.id === 'memory').claude = {mode: 'different'}; },
@@ -282,4 +283,25 @@ test('decorateBriefingText: 하던 일 쪽지 알림(takeoverNote)은 첫 줄 �
   } finally {
     rmSync(dir, {recursive: true, force: true});
   }
+});
+
+// ---- 2026-12-11 묶음 2: 제미나이 보완 줄(2-1~2-4)이 장부와 두 설정에 모두 붙어 있다 -------------------------------------
+
+test('묶음 2: 장부에 plannedIn이 "2-"로 시작하는 칸이 남지 않고, 제미나이 설정에 handoff-turn-end·compact-watch·agent-concurrency가 있다', () => {
+  const ledger = readJson(LEDGER_PATH);
+  const leftover = ledger.rows.flatMap((r) => ['claude', 'gemini'].filter((s) => /^2-/.test(r[s]?.plannedIn ?? '')).map((s) => `${r.id}·${s}`));
+  assert.deepEqual(leftover, [], '2-1~2-4는 실제 훅으로 붙었거나 해당 없음(이유)으로 드러나야 한다');
+  const agentHooks = readJson('.agents/hooks.json');
+  for (const name of ['handoff-turn-end', 'compact-watch', 'agent-concurrency']) assert.ok(agentHooks[name], `${name} 훅이 제미나이 설정에 있어야 함`);
+  assert.equal(agentHooks['handoff-turn-end'].Stop[0].command, 'node ../scripts/handoff-auto.mjs --turn-end --agy');
+  assert.equal(agentHooks['compact-watch'].PreInvocation[0].command, 'node ../scripts/agy-compact-watch.mjs --agy');
+  assert.equal(agentHooks['agent-concurrency'].PreToolUse[0].matcher, 'invoke_subagent');
+  const row = (id) => ledger.rows.find((r) => r.id === id);
+  assert.equal(row('handoff-pre-compact').gemini.mode, 'different');
+  assert.equal(row('memo-brief-after-compact').gemini.mode, 'different');
+  assert.equal(row('owner-watch-tool').gemini.mode, 'na');
+  assert.equal(row('agent-concurrency').gemini.mode, 'same');
+  for (const id of ['handoff-pre-compact', 'memo-brief-after-compact', 'owner-watch-tool', 'agent-concurrency', 'commit-signature']) assert.equal(row(id).lastVerified, null, `${id}는 실전 확인 전`);
+  assert.match(row('commit-signature').claude.how, /ai-commit-model\.json/);
+  assert.match(row('commit-signature').gemini.how, /ai-commit-model\.json/);
 });

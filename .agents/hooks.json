@@ -8,6 +8,29 @@
       }
     ]
   },
+  "compact-watch": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "node ../scripts/agy-compact-watch.mjs --agy",
+        "timeout": 10
+      }
+    ]
+  },
+  "agent-concurrency": {
+    "PreToolUse": [
+      {
+        "matcher": "invoke_subagent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ../scripts/agent-concurrency-guard.mjs --agy",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
   "production-gate": {
     "PreToolUse": [
       {
@@ -41,6 +64,15 @@
       {
         "type": "command",
         "command": "node ../scripts/owner-comment-watch.mjs --prompt --agy",
+        "timeout": 15
+      }
+    ]
+  },
+  "handoff-turn-end": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node ../scripts/handoff-auto.mjs --turn-end --agy",
         "timeout": 15
       }
     ]

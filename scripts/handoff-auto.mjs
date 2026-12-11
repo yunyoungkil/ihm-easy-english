@@ -2,8 +2,9 @@
 // AI 모델 간 작업 인수인계 자동 기록(2026-12-06 대표님 아이디어 idea-2026-12-06-7721d1566d).
 // 한도 도달 직전 수동 작성에 의존하지 않고, 커밋 직후(.githooks/post-commit)와 맥락 압축 직전(PreCompact 훅)에
 // knowledge/handoff/YYYY-MM-DD.md 하단 3칸 표에 "① 끝낸 파일·단계 / ② 이어서 할 파일·남은 일 / ③ 주의(안전선·중복)"를 남긴다.
+// 2026-12-11 묶음 2-1: 제미나이에는 압축 직전 신호가 없어, 파일을 바꾼 답이 정상으로 끝날 때(Stop 훅, --turn-end --agy)도 남긴다(시점 '답끝', 한 PC에 10분에 1번 이하).
 import {execFileSync} from 'node:child_process';
-import {existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync} from 'node:fs';
+import {existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync} from 'node:fs';
 import {hostname} from 'node:os';
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -11,14 +12,19 @@ import {stagesForPaths} from './pc-activity.mjs';
 import {loadWorkMemos} from './work-memo.mjs';
 import {CHARTER_REL, WORKFLOW_STAGES} from './workflow-map.mjs';
 import {readOwnerWritesPending} from './owner-write-push.mjs';
+import {commitModelNotePath, isFreshCommitNote, readCommitModelNote} from './model-gate.mjs';
+import {describeCurrent, geminiTranscriptPath, readGeminiCurrent} from './model-stamp.mjs';
+import {aiCommitsSince, filesChanged, makeGit, parseHookInput as parseStopInput, readStdinText, snapshotTree, stateBaseDir, statePaths} from './report-check.mjs';
 
 const projectDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const KST_OFFSET_MS = 9 * 3600 * 1000; // allow-literal: 한국 시각
 const MAX_FILES = 6; // allow-literal: 표 한 칸에 적을 최대 파일 수
 const MAX_MEMOS = 3; // allow-literal: 이어서 할 열린 메모 최대 수
 const MAX_GUARDS = 4; // allow-literal: 주의 칸 안전선 최대 수
+export const TURN_END_MIN_GAP_MS = 10 * 60 * 1000; // allow-literal: 답끝 기록은 한 PC에 10분에 1번 이하
 
 export const AUTO_HANDOFF_HEADING = '## 자동 인수인계 (커밋·압축 시점)';
+const TRIGGER_LABEL = {'pre-compact': '압축직전', 'turn-end': '답끝', 'post-commit': '커밋'};
 export const AUTO_HANDOFF_TABLE_HEADER = '| 시각 · PC · AI · 시점 | ① 끝낸 파일·단계 | ② 이어서 할 파일·남은 일 | ③ 주의(안전선·중복) |\n|---|---|---|---|';
 export const SKIP_SUBJECT_RE = /^(대표님 글 자동 올림:|PC 기록 자동 올림:|자동 인수인계:)/;
 const CLAIM_SANITIZE_RE = /완벽|무결점|박멸|100\s*%\s*(?:통과|완료|성공|정상|검증|무결|해결|달성)/g;
@@ -67,7 +73,8 @@ export function buildHandoffEntry({
 } = {}) {
   const {day, time} = kstDayTime(now);
   const commitFiles = Array.isArray(commit?.files) ? commit.files.filter(Boolean) : [];
-  const allFiles = trigger === 'pre-compact'
+  const dirtyTrigger = trigger === 'pre-compact' || trigger === 'turn-end';
+  const allFiles = dirtyTrigger
     ? [...new Set([...dirtyFiles, ...commitFiles])]
     : commitFiles;
   const stageIds = stagesForPaths(allFiles, stages);
@@ -76,8 +83,9 @@ export function buildHandoffEntry({
   const shortHash = commit?.hash ? String(commit.hash).slice(0, 8) : '';
 
   const doneParts = [];
-  if (trigger === 'pre-compact') {
-    doneParts.push(`압축 직전 작업 중 ${dirtyFiles.length}개(${dirtyFiles.slice(0, MAX_FILES).map(shortPath).join(', ') || '없음'})`);
+  if (dirtyTrigger) {
+    const head = trigger === 'turn-end' ? '답 끝 작업 중' : '압축 직전 작업 중';
+    doneParts.push(`${head} ${dirtyFiles.length}개(${dirtyFiles.slice(0, MAX_FILES).map(shortPath).join(', ') || '없음'})`);
     if (shortHash) doneParts.push(`직전 커밋 ${shortHash} "${commit.subject || ''}"`);
   } else {
     if (shortHash) doneParts.push(`커밋 ${shortHash} "${commit?.subject || ''}"`);
@@ -90,7 +98,7 @@ export function buildHandoffEntry({
 
   const nextParts = [];
   if (activeTimer?.task) nextParts.push(`진행 중: ${activeTimer.task}`);
-  if (trigger !== 'pre-compact' && dirtyFiles.length) {
+  if (!dirtyTrigger && dirtyFiles.length) {
     const more = dirtyFiles.length > MAX_FILES ? ` 외 ${dirtyFiles.length - MAX_FILES}개` : '';
     nextParts.push(`미커밋 ${dirtyFiles.length}개(${dirtyFiles.slice(0, MAX_FILES).map(shortPath).join(', ')}${more})`);
   }
@@ -131,7 +139,7 @@ export function autoHandoffRel(pc) {
 }
 
 export function formatHandoffRow(entry) {
-  const label = entry.trigger === 'pre-compact' ? '압축직전' : '커밋';
+  const label = TRIGGER_LABEL[entry.trigger] ?? '커밋';
   return `| ${sanitizeCell(`${entry.day} ${entry.time} · ${entry.pc} · ${entry.ai} · ${label}`)} | ${sanitizeCell(entry.done)} | ${sanitizeCell(entry.next)} | ${sanitizeCell(entry.caution)} |`;
 }
 
@@ -260,12 +268,23 @@ export function isRebaseInProgress(dir = projectDir) {
   return existsSync(join(base, 'rebase-merge')) || existsSync(join(base, 'rebase-apply'));
 }
 
-export function runAutoHandoff(trigger, {dir = projectDir, now = new Date()} = {}) {
+/** 시험이 진짜 저장소를 건드리지 않게 HANDOFF_AUTO_DIR가 있으면 그 폴더를 저장소로 쓴다. */
+export const autoHandoffDir = () => process.env.HANDOFF_AUTO_DIR || projectDir;
+
+export function runAutoHandoff(trigger, {dir = autoHandoffDir(), now = new Date(), pc, ai} = {}) {
   try {
     if (trigger === 'post-commit' && isRebaseInProgress(dir)) return {wrote: false, reason: 'rebase'};
     const commit = readLastCommit(dir);
     if (trigger === 'post-commit' && commit && shouldSkipCommit({subject: commit.subject, files: commit.files})) {
       return {wrote: false, reason: 'skipped'};
+    }
+    // 2026-12-11 bug-20261211-4: 커밋 명령 직전에 문지기가 적어 둔 '실제 모델 쪽지'(30분 안)가 있으면 AI 칸은 첫 서명이 아니라 그 모델로 적는다.
+    let noteAi = '';
+    let notePath = null;
+    if (trigger === 'post-commit') {
+      notePath = commitModelNotePath(dir);
+      const note = readCommitModelNote(notePath);
+      if (note && isFreshCommitNote(note, now) && typeof note.family === 'string' && note.family && note.family !== 'unknown') noteAi = describeCurrent(note);
     }
     const store = loadWorkMemos(dir);
     const activeTimer = (store.timeLog || []).slice().reverse().find((t) => !t.endedAt) || null;
@@ -278,14 +297,80 @@ export function runAutoHandoff(trigger, {dir = projectDir, now = new Date()} = {
       charter: readCharterSafe(dir),
       pendingWrites: readOwnerWritesPending(dir),
       now,
+      ...(pc ? {pc} : {}),
+      ai: ai || noteAi,
     });
-    return appendHandoffLog(dir, entry);
+    const res = appendHandoffLog(dir, entry);
+    if (noteAi && res.wrote) { try { unlinkSync(notePath); } catch { /* 이미 없으면 그대로 */ } }
+    return res;
   } catch (err) {
     return {wrote: false, reason: 'error', error: err.message};
   }
 }
 
+// ---- 제미나이 답 끝 기록 (2026-12-11 묶음 2-1) ---------------------------------------------
+
+/** 제미나이 멈춤 훅(Stop)에서 이번 답 끝에 기록할지 가린다(순수 함수). 쓰는 조건 셋을 모두 만족할 때만 write: true. */
+export function decideTurnEnd({terminationReason = null, turn = null, nowSnap = null, aiCommits = 0, lastAt = null, now = new Date()} = {}) {
+  if (terminationReason !== 'NO_TOOL_CALL') return {write: false, reason: 'not-normal-end'}; // 오류·한도로 멈춘 것은 묶음 5 쪽지가 맡는다
+  if (!turn || !nowSnap) return {write: false, reason: 'no-snapshot'};
+  if (!filesChanged(turn, nowSnap, aiCommits)) return {write: false, reason: 'no-change'};
+  const last = Date.parse(lastAt);
+  if (Number.isFinite(last) && now.getTime() - last < TURN_END_MIN_GAP_MS) return {write: false, reason: 'throttled'};
+  return {write: true, reason: 'ok'};
+}
+
+export const turnEndStatePath = (pc = hostname()) => join(stateBaseDir(), `ihm-handoff-turn-end-${safePcName(pc)}.json`);
+
+function readJsonSafe(path) {
+  if (!path) return null;
+  try { return JSON.parse(readFileSync(path, 'utf8')); } catch { return null; }
+}
+
+/** 제미나이 멈춤 훅 한 번. raw는 표준 입력 글. 던지지 않는다. */
+export function runTurnEnd(raw, {dir = autoHandoffDir(), now = new Date(), pc = hostname()} = {}) {
+  try {
+    const input = parseStopInput(raw, {agy: true});
+    if (input.terminationReason !== 'NO_TOOL_CALL') return {wrote: false, reason: 'not-normal-end'};
+    const paths = statePaths({app: 'gemini', session: input.session, artifactDir: input.artifactDir});
+    const turn = readJsonSafe(paths.turn);
+    if (!turn) return {wrote: false, reason: 'no-snapshot'};
+    const git = makeGit(dir);
+    const nowSnap = snapshotTree(git, {root: dir});
+    const aiCommits = turn.at ? aiCommitsSince(git, turn.at) : 0;
+    const statePath = turnEndStatePath(pc);
+    const decision = decideTurnEnd({terminationReason: input.terminationReason, turn, nowSnap, aiCommits, lastAt: readJsonSafe(statePath)?.at ?? null, now});
+    if (!decision.write) return {wrote: false, reason: decision.reason};
+    let cur = null;
+    try {
+      const tPath = input.transcriptPath || (input.session ? geminiTranscriptPath(input.session) : null);
+      cur = tPath ? readGeminiCurrent(tPath) : null;
+    } catch { cur = null; }
+    const res = runAutoHandoff('turn-end', {dir, now, pc, ai: cur ? describeCurrent(cur) : '제미나이'});
+    if (res.wrote) {
+      try {
+        mkdirSync(dirname(statePath), {recursive: true});
+        writeFileSync(statePath, `${JSON.stringify({at: now.toISOString()})}\n`, 'utf8');
+      } catch { /* 상태를 못 남기면 다음에 또 쓸 수 있을 뿐 */ }
+    }
+    return res;
+  } catch (err) {
+    return {wrote: false, reason: 'error', error: err.message};
+  }
+}
+
+async function main() {
+  const argv = process.argv.slice(2);
+  if (argv.includes('--turn-end')) {
+    // 제미나이 멈춤 훅: 출력은 언제나 {} 한 줄, 종료 0(오류도 삼킨다)
+    try { runTurnEnd(await readStdinText()); } catch { /* 대화를 막지 않는다 */ }
+    process.stdout.write('{}\n');
+    process.exitCode = 0;
+    return;
+  }
+  runAutoHandoff(argv.includes('--pre-compact') ? 'pre-compact' : 'post-commit');
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const trigger = process.argv.includes('--pre-compact') ? 'pre-compact' : 'post-commit';
-  runAutoHandoff(trigger);
+  main().catch(() => { process.exitCode = 0; });
 }

@@ -6,10 +6,13 @@
 //   node scripts/owner-comment-watch.mjs --prompt   대표님 글 보낼 때: 새 글은 내용까지, 이미 띄운 글은 제목만
 //   node scripts/owner-comment-watch.mjs --tool     작업 중: 새 글이 있을 때만, 3분에 한 번
 // 이미 띄운 글은 .git/owner-comment-seen.json에 적는다(PC마다 따로, 저장소에 안 올라감).
+// 2026-12-11 묶음 2-3: 제미나이는 도구 후 훅이 글을 못 넣어, 답하기 전 훅(--prompt --agy)이 한 답 안에서도 도구마다 다시 불리는 것을 쓴다.
+// --agy일 때 표준 입력의 invocationNum이 0이면 'prompt' 방식, 1 이상이면 'tool' 방식(새 글만, 3분에 한 번)으로 돈다.
 import {existsSync, readFileSync, writeFileSync} from 'node:fs';
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {formatAntigravityInject} from './session-briefing-core.mjs';
+import {readStdinText} from './report-check.mjs';
 import {loadDrawer} from './design-drawer.mjs';
 import {commentsOf, discussionThreadOf, loadDiscussions, loadWorkMemos, OWNER, parseIdeaMemo, unansweredOwnerIdeas} from './work-memo.mjs';
 
@@ -117,10 +120,27 @@ export function formatOwnerWatchOutput(text, {mode = 'prompt', agy = false} = {}
   return `${text}\n`;
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const mode = process.argv.includes('--tool') ? 'tool' : 'prompt';
+/** 제미나이 입력 글에서 방식을 고른다(순수 함수): invocationNum이 1 이상이면 'tool', 0이거나 읽기 실패·칸 없음이면 'prompt'. */
+export function agyModeFromInput(raw) {
+  try {
+    const n = JSON.parse(String(raw || '')).invocationNum;
+    return typeof n === 'number' && n >= 1 ? 'tool' : 'prompt';
+  } catch {
+    return 'prompt';
+  }
+}
+
+async function main() {
   const agy = process.argv.includes('--agy');
+  let mode = process.argv.includes('--tool') ? 'tool' : 'prompt';
+  if (agy) {
+    try { mode = agyModeFromInput(await readStdinText()); } catch { mode = 'prompt'; }
+  }
   const text = runOwnerWatch({mode});
   const out = formatOwnerWatchOutput(text, {mode, agy});
   if (out) process.stdout.write(agy ? `${out}\n` : out);
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch(() => { process.exitCode = 0; });
 }

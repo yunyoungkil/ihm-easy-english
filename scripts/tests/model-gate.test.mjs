@@ -1,12 +1,13 @@
 // 모델·강도 문지기 훅 시험 (2026-12-11 논의 2026-12-11-plan-ai-parity-takeover 묶음 8-4·8-5).
 // 대화 기록은 읽지 않는다: readCurrent를 가짜 함수로 바꿔 끼우고, 길 안내·도장은 임시 폴더에 둔다.
 import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
 import {copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {dirname, join, resolve} from 'node:path';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
-import {BOARD_RELAY_AGY, NEW_CHAT_MARKER, boardSignature, buildBoard, buildGuide, decideTool, defaultReadCurrent, findRouteCommand, findSlipInText, parseHookInput, runHook} from '../model-gate.mjs';
+import {BOARD_RELAY_AGY, COMMIT_NOTE_MAX_AGE_MS, NEW_CHAT_MARKER, boardSignature, buildBoard, buildGuide, decideTool, defaultReadCurrent, diagnoseUnread, findRouteCommand, findSlipInText, isFreshCommitNote, isGitCommitCommand, parseHookInput, readActorModel, readCommitModelNote, readWithRetry, runHook} from '../model-gate.mjs';
 import {loadTiers, meetsTier} from '../model-stamp.mjs';
 import {SECTION_TITLES, SLIP_DIR, buildHandoffText, listSlips, readStamps, slipStatus, stampsPathOf, writeStamp} from '../route-slip.mjs';
 import {NOTE_DIR, listNotes, openNotes, writeNote} from '../work-note.mjs';
@@ -515,4 +516,233 @@ test('defaultReadCurrent는 내보내져 시험에서 쓸 수 있고, 기록이 
   assert.equal(typeof defaultReadCurrent, 'function');
   assert.equal(defaultReadCurrent({agy: false, transcriptPath: null}), null);
   assert.equal(defaultReadCurrent({agy: true, transcriptPath: null, conversationId: null}), null);
+});
+
+// ---- 2026-12-11 묶음 2-5: 커밋 직전 실제 모델 쪽지, 새 대화 첫 도장 막힘(bug-20261211-9) ----------------------------
+
+const claudeAssistantLine = (model, effort = 'high', extra = {}) => JSON.stringify({type: 'assistant', sessionId: 'S-x', timestamp: '2026-12-11T10:00:00.000Z', effort, message: {model, role: 'assistant', content: []}, ...extra});
+const geminiPlannerLine = (model) => JSON.stringify({step_index: 3, source: 'MODEL', type: 'PLANNER_RESPONSE', status: 'DONE', model, content: '답'});
+const userLine = JSON.stringify({type: 'user', message: {role: 'user', content: '안녕'}});
+function tmp(prefix = 'mg-note-') { return mkdtempSync(join(tmpdir(), prefix)); }
+async function withEnvVarAsync(name, value, fn) {
+  const old = process.env[name];
+  process.env[name] = value;
+  try { return await fn(); } finally { if (old === undefined) delete process.env[name]; else process.env[name] = old; }
+}
+
+test('isGitCommitCommand: git commit은 걸리고 commit-tree·log --grep=commit·status는 안 걸린다', () => {
+  for (const yes of [
+    'git commit -m "x"', 'git -c a=b commit -m x', 'git add x && git commit -F -', 'cd a; git commit --amend', 'git -C sub commit -m x',
+    "cd /c/p && git add a b && git commit -q -F - <<'EOF'\n기능 git commit 설명\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit push",
+    'git add a; if ($?) { git commit -m "x" }', 'GIT_EDITOR=true git commit --amend',
+  ]) assert.equal(isGitCommitCommand(yes), true, yes);
+  for (const no of [
+    'git commit-tree abc', 'git log --grep=commit', 'git status', 'echo commit', 'git add commit.txt', '', null,
+    // 12/11 구현 중 실제로 쪽지를 잘못 쓴 모양: 붙여 넣는 글 본문·따옴표 안의 글자
+    "cat > note.md <<'EOF'\n그다음 git commit -m 으로 담는다\nEOF", 'echo "git commit -m x"', 'grep -n "git commit" scripts/a.mjs',
+    "node -e \"console.log('git commit')\"",
+  ]) assert.equal(isGitCommitCommand(no), false, String(no));
+});
+
+test('runHook: 커밋 명령이면 실제 모델을 쪽지에 적고, 아니면 안 쓰며, 원래 판단(통과·막기)은 그대로다', async () => {
+  const dir = makeProject();
+  const note = join(dir, 'note.json');
+  const stampName = ['a', 'stamps', 'json'].join('.'); // 도장 파일 이름을 글자 그대로 적지 않으려고 이어 붙인다
+  try {
+    await withEnvVarAsync('AI_COMMIT_MODEL_PATH', note, async () => {
+      const claudeRaw = (command) => JSON.stringify({session_id: 'S-now', transcript_path: 'x.jsonl', hook_event_name: 'PreToolUse', tool_name: 'Bash', tool_input: {command}});
+      const geminiRaw = (command) => JSON.stringify({hookEventName: 'PreToolUse', conversationId: 'G-now', transcriptPath: 'g.jsonl', toolCall: {name: 'run_command', args: {CommandLine: command}}});
+      const opts = {projectDir: dir, now: NOW, readCurrent: fake('claude', 'opus', 'xhigh'), readActor: fake('claude', 'sonnet', 'high', 'S-now')};
+      for (const command of ['git commit -m "시험"', 'git -c a=b commit -m x', 'git add x && git commit -F -']) {
+        rmSync(note, {force: true});
+        const r = await runHook(claudeRaw(command), opts);
+        assert.deepEqual(r, {stdout: '', stderr: '', code: 0}, command);
+        const n = JSON.parse(readFileSync(note, 'utf8'));
+        assert.deepEqual([n.app, n.family, n.effort, n.via, n.session, n.at, n.subagent], ['claude', 'sonnet', 'high', 'claude-hook', 'S-now', NOW, null], command);
+        assert.equal(typeof n.pc, 'string');
+      }
+      for (const command of ['git commit-tree abc', 'git log --grep=commit', 'git status']) {
+        rmSync(note, {force: true});
+        await runHook(claudeRaw(command), opts);
+        assert.equal(existsSync(note), false, command);
+      }
+      // 제미나이 입력: 제미나이 모델이 적힌다
+      rmSync(note, {force: true});
+      const g = await runHook(geminiRaw('git commit -m "시험"'), {...opts, readActor: fake('gemini', 'hydrogen', 'high', 'G-now')});
+      assert.deepEqual(g, {stdout: '', stderr: '', code: 0});
+      const gn = JSON.parse(readFileSync(note, 'utf8'));
+      assert.deepEqual([gn.app, gn.family, gn.effort, gn.via], ['gemini', 'hydrogen', 'high', 'gemini-hook']);
+      // 쪽지를 써도 막을 것은 그대로 막는다
+      rmSync(note, {force: true});
+      const denied = await runHook(claudeRaw(`echo x > ${stampName}; git commit -m x`), opts);
+      assert.equal(denied.code, 2);
+      assert.match(denied.stderr, /문지기 장치만 씁니다/);
+      assert.equal(existsSync(note), true, '막혀도 쪽지는 적힌다');
+      // 모델을 못 읽으면 unknown으로 적어 앞 쪽지가 거짓 판정을 못 하게 한다
+      await runHook(claudeRaw('git commit -m x'), {...opts, readActor: () => null});
+      const unknown = JSON.parse(readFileSync(note, 'utf8'));
+      assert.deepEqual([unknown.family, unknown.effort, unknown.raw], ['unknown', null, null]);
+      assert.ok(unknown.readFailure);
+      // 읽기 함수가 던져도 훅은 통과한다
+      const boom = await runHook(claudeRaw('git commit -m x'), {...opts, readActor: () => { throw new Error('고장'); }});
+      assert.deepEqual(boom, {stdout: '', stderr: '', code: 0});
+      assert.match(JSON.parse(readFileSync(note, 'utf8')).readFailure, /고장/);
+    });
+  } finally { rmSync(dir, {recursive: true, force: true}); }
+});
+
+test('readActorModel: 클로드 보조 에이전트 안이면 보조 기록의 모델, 보조 기록이 없으면 meta 파일, 메인·제미나이는 각자 기록', () => {
+  const base = tmp();
+  try {
+    const main = join(base, 'S-main.jsonl');
+    writeFileSync(main, `${userLine}\n${claudeAssistantLine('claude-opus-5-5', 'xhigh')}\n`);
+    const subDir = join(base, 'S-main', 'subagents');
+    mkdirSync(subDir, {recursive: true});
+    const claudeInput = (extra = {}) => parseHookInput(JSON.stringify({session_id: 'S-main', transcript_path: main, hook_event_name: 'PreToolUse', tool_name: 'Bash', tool_input: {command: 'git commit -m x'}, ...extra}));
+    const noSleep = () => { throw new Error('기록이 있으면 기다리지 않는다'); };
+
+    // 메인: 메인 기록의 opus
+    const m = readActorModel(claudeInput(), {sleep: noSleep});
+    assert.deepEqual([m.app, m.family, m.effort], ['claude', 'opus', 'xhigh']);
+
+    // 보조 에이전트(agent_id): 보조 기록의 sonnet·high (메인 기록의 opus가 아니다)
+    writeFileSync(join(subDir, 'agent-A1.jsonl'), `${userLine}\n${claudeAssistantLine('claude-sonnet-5-5', 'high')}\n`);
+    const s = readActorModel(claudeInput({agent_id: 'A1', agent_type: 'sonnet-worker'}), {sleep: noSleep});
+    assert.deepEqual([s.app, s.family, s.effort], ['claude', 'sonnet', 'high']);
+
+    // 보조 기록이 아직 없으면 meta 파일. 실제 모양(12/11 이 PC 실측): model = 보조의 모델, pickedEffortModel = 부른 쪽(메인) 모델
+    writeFileSync(join(subDir, 'agent-A2.meta.json'), JSON.stringify({agentType: 'sonnet-worker', model: 'claude-sonnet-5-5', effort: 'high', pickedEffortModel: 'claude-opus-5-5'}));
+    const meta = readActorModel(claudeInput({agent_id: 'A2'}), {sleep: noSleep});
+    assert.deepEqual([meta.app, meta.family, meta.effort, meta.raw], ['claude', 'sonnet', 'high', 'claude-sonnet-5-5'], 'Opus 메인이 부른 Sonnet 보조는 Sonnet으로 읽는다');
+    writeFileSync(join(subDir, 'agent-A4.meta.json'), JSON.stringify({agentType: 'sonnet-worker', model: 'sonnet', effort: 'high', pickedEffortModel: 'claude-opus-5-5'}));
+    const short = readActorModel(claudeInput({agent_id: 'A4'}), {sleep: noSleep});
+    assert.deepEqual([short.family, short.effort], ['sonnet', 'high'], '줄임말 model도 부른 쪽 모델보다 먼저');
+    writeFileSync(join(subDir, 'agent-A5.meta.json'), JSON.stringify({agentType: 'Explore', pickedEffortModel: 'claude-sonnet-5-5'}));
+    const inherit = readActorModel(claudeInput({agent_id: 'A5'}), {sleep: noSleep});
+    assert.deepEqual([inherit.family], ['sonnet'], 'model이 비면 부른 쪽 모델을 그대로 쓴다');
+    writeFileSync(join(subDir, 'agent-A3.meta.json'), JSON.stringify({model: 'opus', effort: 'xhigh'}));
+    const alias = readActorModel(claudeInput({agent_id: 'A3'}), {sleep: noSleep});
+    assert.deepEqual([alias.family, alias.effort], ['opus', 'xhigh']);
+    assert.equal(readActorModel(claudeInput({agent_id: 'A9'}), {sleep: () => {}}), null, '기록도 meta도 없으면 null');
+
+    // 제미나이: 제미나이 기록의 모델
+    const g = join(base, 'g-transcript.jsonl');
+    writeFileSync(g, `${geminiPlannerLine('gemini-4-neon-xhigh')}\n`);
+    const gi = parseHookInput(JSON.stringify({hookEventName: 'PreToolUse', conversationId: 'G-1', transcriptPath: g, toolCall: {name: 'run_command', args: {CommandLine: 'git commit -m x'}}}));
+    const gem = readActorModel(gi);
+    assert.deepEqual([gem.app, gem.family, gem.effort], ['gemini', 'neon', 'xhigh']);
+  } finally { rmSync(base, {recursive: true, force: true}); }
+});
+
+test('readWithRetry·defaultReadCurrent: 두 번 못 읽다 읽히면 기다려서 값을 쓰고, 12번 다 못 읽으면 null', () => {
+  let reads = 0;
+  const sleeps = [];
+  const v = readWithRetry(() => (++reads >= 3 ? {family: 'opus'} : null), {sleep: (ms) => sleeps.push(ms)});
+  assert.deepEqual(v, {family: 'opus'});
+  assert.equal(sleeps.length, 2, '가짜 sleep이 2번 불림');
+  assert.ok(sleeps.every((ms) => ms === 150));
+  let allNull = 0;
+  const none = readWithRetry(() => { allNull++; return null; }, {sleep: () => {}});
+  assert.equal(none, null);
+  assert.equal(allNull, 13, '처음 1번 + 다시 12번');
+  let sleepCount = 0;
+  readWithRetry(() => null, {sleep: () => { sleepCount++; }});
+  assert.equal(sleepCount, 12);
+
+  // 진짜 기록 파일: 답 줄이 늦게 써지는 상황(둘째 sleep에서 답 줄이 생김)
+  const base = tmp();
+  try {
+    const path = join(base, 't.jsonl');
+    writeFileSync(path, `${userLine}\n`);
+    let n = 0;
+    const cur = defaultReadCurrent({agy: false, transcriptPath: path}, {sleep: () => { if (++n === 2) writeFileSync(path, `${userLine}\n${claudeAssistantLine('claude-opus-5-5', 'xhigh')}\n`); }});
+    assert.deepEqual([cur.family, cur.effort], ['opus', 'xhigh']);
+    assert.equal(n, 2);
+    // 기다리지 않는 갈래(안내판)
+    let waited = 0;
+    writeFileSync(path, `${userLine}\n`);
+    assert.equal(defaultReadCurrent({agy: false, transcriptPath: path}, {sleep: () => { waited++; }, wait: false}), null);
+    assert.equal(waited, 0);
+  } finally { rmSync(base, {recursive: true, force: true}); }
+});
+
+test('새 대화 첫 명령: 답 줄이 아직 없는 기록은 "같은 명령을 한 번 더"로 안내하고, 답 줄은 있는데 모델 칸이 깨진 기록은 형식 안내를 유지한다', () => {
+  const base = tmp();
+  try {
+    const noAnswer = join(base, 'no-answer.jsonl');
+    writeFileSync(noAnswer, `${userLine}\n`);
+    const brokenModel = join(base, 'broken.jsonl');
+    writeFileSync(brokenModel, `${userLine}\n${JSON.stringify({type: 'assistant', message: {role: 'assistant', content: []}})}\n`);
+    const inputFor = (path) => parseHookInput(JSON.stringify({session_id: 'S-new', transcript_path: path, hook_event_name: 'PreToolUse', tool_name: 'Bash', tool_input: {command: 'node scripts/route-slip.mjs new --title=시험 --slug=zz'}}));
+    const opts = {projectDir: repoDir, tiers, now: NOW, readCurrent: (i) => defaultReadCurrent(i, {sleep: () => {}})};
+    assert.equal(diagnoseUnread(inputFor(noAnswer)), 'no-answer');
+    assert.equal(diagnoseUnread(inputFor(brokenModel)), 'no-model');
+    assert.equal(diagnoseUnread(inputFor(join(base, '없는파일.jsonl'))), 'no-file');
+    assert.equal(diagnoseUnread(parseHookInput(JSON.stringify({session_id: 's', tool_name: 'Bash', tool_input: {command: 'ls'}}))), 'no-path');
+
+    const first = decideTool(inputFor(noAnswer), opts);
+    assert.equal(first.action, 'deny');
+    assert.match(first.message, /첫 답이 아직 대화 기록에 안 들어가/);
+    assert.match(first.message, /같은 명령을 한 번 더/);
+    assert.match(first.message, /도장을 찍지 않고 멈춥니다/);
+    assert.doesNotMatch(first.message, /형식이 바뀌었을 수/);
+
+    const second = decideTool(inputFor(brokenModel), opts);
+    assert.equal(second.action, 'deny');
+    assert.match(second.message, /기록 위치나 형식이 바뀌었을 수/);
+    assert.doesNotMatch(second.message, /같은 명령을 한 번 더/);
+
+    const missing = decideTool(inputFor(join(base, '없는파일.jsonl')), opts);
+    assert.match(missing.message, /읽지 못했습니다/);
+
+    // 기록에 모델이 적혀 있으면 첫 명령도 그대로 통과한다
+    const ok = join(base, 'ok.jsonl');
+    writeFileSync(ok, `${userLine}\n${claudeAssistantLine('claude-opus-5-5', 'xhigh')}\n`);
+    assert.equal(decideTool(inputFor(ok), opts).action, 'pass');
+  } finally { rmSync(base, {recursive: true, force: true}); }
+});
+
+test('isFreshCommitNote·readCommitModelNote: 30분 안만 믿고, 시각이 이상하거나 파일이 깨졌으면 믿지 않는다', () => {
+  const now = new Date('2026-12-11T10:00:00.000Z');
+  const at = (ms) => new Date(now.getTime() - ms).toISOString();
+  assert.equal(isFreshCommitNote({at: at(5 * 60 * 1000)}, now), true);
+  assert.equal(isFreshCommitNote({at: at(COMMIT_NOTE_MAX_AGE_MS)}, now), true);
+  assert.equal(isFreshCommitNote({at: at(COMMIT_NOTE_MAX_AGE_MS + 1000)}, now), false);
+  assert.equal(isFreshCommitNote({at: '이상한 값'}, now), false);
+  assert.equal(isFreshCommitNote(null, now), false);
+  const base = tmp();
+  try {
+    assert.equal(readCommitModelNote(join(base, '없음.json')), null);
+    writeFileSync(join(base, 'bad.json'), '{깨진');
+    assert.equal(readCommitModelNote(join(base, 'bad.json')), null);
+    writeFileSync(join(base, 'ok.json'), JSON.stringify({family: 'opus'}));
+    assert.equal(readCommitModelNote(join(base, 'ok.json')).family, 'opus');
+  } finally { rmSync(base, {recursive: true, force: true}); }
+});
+
+test('끝단 E1: 커밋 명령을 문지기 훅에 표준 입력으로 주면 쪽지가 적히고, commit-msg 검사가 Opus만 있는 서명을 막고 Sonnet 서명을 더하면 이 검사는 통과한다', () => {
+  const base = tmp('mg-e1-');
+  try {
+    const transcript = join(base, 'S-e1.jsonl');
+    writeFileSync(transcript, `${userLine}\n${claudeAssistantLine('claude-sonnet-5-5', 'high', {sessionId: 'S-e1'})}\n`);
+    const note = join(base, 'ai-commit-model.json');
+    const env = {...process.env, AI_COMMIT_MODEL_PATH: note};
+    const gate = spawnSync('node', ['scripts/model-gate.mjs'], {cwd: repoDir, env, encoding: 'utf8', input: JSON.stringify({session_id: 'S-e1', transcript_path: transcript, hook_event_name: 'PreToolUse', tool_name: 'Bash', tool_input: {command: 'git commit -F -'}})});
+    assert.equal(gate.status, 0, gate.stderr);
+    assert.equal(gate.stdout, '');
+    const n = JSON.parse(readFileSync(note, 'utf8'));
+    assert.deepEqual([n.app, n.family, n.effort, n.raw], ['claude', 'sonnet', 'high', 'claude-sonnet-5-5']);
+
+    const msgOpus = join(base, 'msg-opus.txt');
+    writeFileSync(msgOpus, '기능 구현\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n');
+    const bad = spawnSync('node', ['scripts/commit-guard.mjs', '--commit-msg', msgOpus], {cwd: repoDir, env, encoding: 'utf8'});
+    assert.notEqual(bad.status, 0, '서명에 실제 모델(Sonnet)이 없으면 막는다');
+    assert.match(`${bad.stdout}\n${bad.stderr}`, /Co-Authored-By: Claude Sonnet 5\.5 <noreply@anthropic\.com>/);
+
+    const msgBoth = join(base, 'msg-both.txt');
+    writeFileSync(msgBoth, '기능 구현\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n');
+    const good = spawnSync('node', ['scripts/commit-guard.mjs', '--commit-msg', msgBoth], {cwd: repoDir, env, encoding: 'utf8'});
+    // 다른 검사(코드 변경에 길 안내가 있는지 등)는 이 시험이 보지 않는다: 이번 검사의 문제 글만 없는지 본다
+    assert.doesNotMatch(`${good.stdout}\n${good.stderr}`, /실제로 부른 모델|서명이 없습니다/);
+  } finally { rmSync(base, {recursive: true, force: true}); }
 });

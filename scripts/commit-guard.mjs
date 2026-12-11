@@ -16,8 +16,10 @@ import {dirname, join, posix} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {auditGovernance} from './lint-knowledge.mjs';
 import {checkAiPair} from './ai-pair-ledger.mjs';
-import {loadTiers, meetsTier} from './model-stamp.mjs';
+import {describeCurrent, loadTiers, meetsTier} from './model-stamp.mjs';
 import {slipStatus} from './route-slip.mjs';
+import {SKIP_SUBJECT_RE} from './handoff-auto.mjs';
+import {commitModelNotePath, isFreshCommitNote, readCommitModelNote} from './model-gate.mjs';
 import {addPcTrailer} from './pc-activity.mjs';
 import {AI_IDEA_OPEN_MAX, isAiIdeaWho, openWorkMemos, parseIdeaMemo, zoneForPath} from './work-memo.mjs';
 
@@ -251,6 +253,54 @@ export function findLowerModelSlipProblems(message, stagedPaths = [], readStamps
   }
   if (slipRel && ['implemented', 'reviewed', 'closed'].includes(status)) return [];
   return [`아래 모델(${sigName})이 코드를 바꾼 커밋은 길 안내가 있어야 합니다 — 커밋 메시지에 "길 안내: knowledge/handoff/route-slips/<파일>.md" 줄을 넣고, 그 길 안내에 설계 완료·구현 도장이 있어야 합니다(지금: ${status ?? '없음'}).`];
+}
+
+// ---- 3-3) 서명과 실제 모델 대조 (2026-12-11 논의 2026-12-11-plan-ai-parity-takeover 묶음 2-5) ----------------
+// 12/08 사고: 아래 모델이 만든 커밋에 위 모델 서명이 붙었다. 커밋 명령 직전에 문지기(model-gate.mjs)가 실제 모델을 git 폴더의
+// ai-commit-model.json(쪽지)에 적어 두고, commit-msg에서 서명 줄 중 하나에 그 모델이 있는지 본다.
+
+const SIGNATURE_LINE_RE = /^Co-Authored-By:\s*(.+?)\s*<[^>]*>\s*$/i;
+const SIGNATURE_EFFORT = {low: 'Low', medium: 'Medium', high: 'High', xhigh: 'XHigh', max: 'Max'};
+const capitalize = (s) => (typeof s === 'string' && s ? s[0].toUpperCase() + s.slice(1) : '');
+
+/** 실제 모델(쪽지 모양: {app, family, effort, raw})에 맞는 서명 줄 예시. 버전을 못 읽으면 버전 없이. */
+export function signatureFor(current) {
+  const family = capitalize(String(current?.family ?? ''));
+  const raw = String(current?.raw ?? '');
+  if (current?.app === 'gemini') {
+    const version = /^gemini-(\d+(?:\.\d+)*)-/i.exec(raw)?.[1] ?? /^Gemini\s+(\d+(?:\.\d+)*)\s/i.exec(raw)?.[1] ?? null;
+    const effort = SIGNATURE_EFFORT[current.effort];
+    return `Co-Authored-By: ${['Gemini', version, family, effort ? `(${effort})` : null, '(Antigravity)'].filter(Boolean).join(' ')} <noreply@google.com>`;
+  }
+  const m = /^claude-[a-z]+-(\d+)(?:-(\d{1,2})(?!\d))?/i.exec(raw);
+  const version = m ? (m[2] ? `${m[1]}.${m[2]}` : m[1]) : (/^Claude\s+[A-Za-z]+\s+(\d+(?:\.\d+)*)/i.exec(raw)?.[1] ?? null);
+  return `Co-Authored-By: ${['Claude', family, version].filter(Boolean).join(' ')} <noreply@anthropic.com>`;
+}
+
+/**
+ * 커밋 서명이 실제로 커밋 명령을 부른 모델과 맞는지(순수 함수). intent = 커밋 모델 쪽지.
+ * 문제 없음: 쪽지 없음·30분 넘음·모델 모름(unknown)·자동 커밋 제목(대표님 글 자동 올림 등)·합치기(Merge) 커밋.
+ * 서명 줄 중 하나라도 같은 회사이고 실제 모델 낱말을 담으면 통과(메인이 아래 모델 결과를 커밋하면 두 서명을 붙이므로).
+ */
+export function findSignatureModelProblems(message, intent, {now = new Date()} = {}) {
+  if (!intent || typeof intent !== 'object') return [];
+  if (!isFreshCommitNote(intent, now)) return [];
+  const family = String(intent.family ?? '').trim().toLowerCase();
+  if (!family || family === 'unknown') return [];
+  const company = intent.app === 'gemini' ? 'Gemini' : intent.app === 'claude' ? 'Claude' : null;
+  if (!company) return [];
+  const lines = String(message).split(/\r?\n/).filter((l) => !l.startsWith('#'));
+  const subject = (lines.find((l) => l.trim()) ?? '').trim();
+  if (SKIP_SUBJECT_RE.test(subject) || /^Merge\b/.test(subject)) return [];
+  const names = lines.map((l) => SIGNATURE_LINE_RE.exec(l.trim())?.[1]).filter(Boolean);
+  const example = signatureFor(intent);
+  // 서명이 아예 없는 커밋은 이 검사가 막지 않는다: 목적은 '서명이 실제 모델과 다른 것'(12/08 사고)이고, 자동 커밋
+  // (매일 루프 데이터 동기화 'chore(data):' 등)은 원래 서명이 없어 남은 쪽지로 막히면 안 된다(12/11 메인 대조에서 고침).
+  if (names.length === 0) return [];
+  const familyRe = new RegExp(`\\b${family.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i');
+  const companyRe = new RegExp(`^${company}\\b`, 'i');
+  if (names.some((n) => companyRe.test(n) && familyRe.test(n))) return [];
+  return [`이 커밋을 실제로 부른 모델은 ${describeCurrent(intent)}인데 서명에 없습니다(지금 서명: ${names.join(', ')}). 실제 모델 서명 줄을 넣으세요: ${example}`];
 }
 
 // ---- 4) 바뀐 줄 읽기 --------------------------------------------------------------------
@@ -1090,7 +1140,13 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
       };
       lowerProblems = findLowerModelSlipProblems(message, stagedNow, readStampsDoc);
     } catch { /* 목록을 못 읽으면 이 검사만 건너뛴다 */ }
-    const code = report('커밋 메시지 검사', [...checkCommitMessage(message), ...lowerProblems]);
+    // 커밋 명령 직전에 문지기가 적은 실제 모델 쪽지와 서명을 맞춰 본다(2026-12-11 묶음 2-5). 쪽지를 못 읽으면 이 검사만 건너뛴다.
+    // 쪽지는 지금 커밋하는 저장소(작업 폴더 기준)의 git 폴더에서 찾는다: 시험이 만든 임시 저장소가 진짜 저장소의 쪽지로 판정받지 않게.
+    let signatureProblems = [];
+    try {
+      signatureProblems = findSignatureModelProblems(message, readCommitModelNote(commitModelNotePath(process.cwd())));
+    } catch { /* 이 검사만 건너뛴다 */ }
+    const code = report('커밋 메시지 검사', [...checkCommitMessage(message), ...lowerProblems, ...signatureProblems]);
     // 통과한 커밋에는 끝에 "PC: 컴퓨터 이름"을 붙인다(2026-12-06 PC 맥락 잇기 ④): 다른 PC의 브리핑·지도가 누가 한 일인지 안다.
     if (code === 0) { try { writeFileSync(msgFile, addPcTrailer(message), 'utf8'); } catch { /* 못 붙여도 커밋은 막지 않는다 */ } }
     process.exit(code);

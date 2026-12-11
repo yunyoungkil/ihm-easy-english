@@ -250,8 +250,19 @@ function readCharterSafe(cwd = projectDir) {
   }
 }
 
+/**
+ * 다시 쌓기(rebase) 진행 중인가. 2026-12-11 bug-20261211-3: pull --rebase --autostash가 이 PC 커밋을 다시 쌓는 동안 커밋마다 커밋 직후 훅이 돌아
+ * 자동 인수인계 파일에 쓰면, 미리 치워 둔 변경을 되돌려 놓을 때 부딪혀 저장 안 한 변경이 보관함에만 남는다. 그 커밋들은 처음 커밋할 때 이미 기록됐다.
+ */
+export function isRebaseInProgress(dir = projectDir) {
+  const gitDir = gitSafe(['rev-parse', '--absolute-git-dir'], dir);
+  const base = gitDir ? gitDir.trim() : join(dir, '.git');
+  return existsSync(join(base, 'rebase-merge')) || existsSync(join(base, 'rebase-apply'));
+}
+
 export function runAutoHandoff(trigger, {dir = projectDir, now = new Date()} = {}) {
   try {
+    if (trigger === 'post-commit' && isRebaseInProgress(dir)) return {wrote: false, reason: 'rebase'};
     const commit = readLastCommit(dir);
     if (trigger === 'post-commit' && commit && shouldSkipCommit({subject: commit.subject, files: commit.files})) {
       return {wrote: false, reason: 'skipped'};

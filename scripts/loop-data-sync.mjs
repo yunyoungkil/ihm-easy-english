@@ -12,6 +12,7 @@ import {existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync}
 import {hostname, tmpdir} from 'node:os';
 import {dirname, join} from 'node:path';
 import {promisify} from 'node:util';
+import {pullRebaseKeepingLocal} from './pull-rebase-keep.mjs';
 
 const execFileAsync = promisify(execFile);
 
@@ -75,6 +76,7 @@ export async function syncData({projectDir, now = new Date(), thisHost = hostnam
   const stamp = now.toISOString().slice(0, 10);
   return commitAndPush({
     run,
+    projectDir,
     includes: SYNC_INCLUDE,
     excludes: SYNC_EXCLUDE,
     messageFor: (files) => `chore(data): 매일 루프 데이터 자동 동기화 ${stamp} (${files.length}개, ${thisHost})`,
@@ -93,14 +95,18 @@ export async function syncPaths({projectDir, paths, label, now = new Date(), thi
   const stamp = now.toISOString().slice(0, 10);
   return commitAndPush({
     run,
+    projectDir,
     includes: paths,
     excludes: [],
     messageFor: (files) => label || `chore(data): ${paths.join(', ')} 동기화 ${stamp} (${files.length}개, ${thisHost})`,
   });
 }
 
+// 받기 도구(safe-pull.mjs의 defaultBackupRoot)와 같은 위치. 서로 불러오면 순환이라 여기서 따로 계산한다.
+const pullBackupRoot = () => join(process.env.LOCALAPPDATA ? join(process.env.LOCALAPPDATA, 'ihm-easy-english') : join(tmpdir(), 'ihm-easy-english'), 'pull-backup');
+
 /** 공용: 경로를 담고, 담긴 파일만 커밋하고, 푸시한다(푸시 거부 시 pull --rebase 후 한 번 더). */
-async function commitAndPush({run, includes, excludes, messageFor}) {
+async function commitAndPush({run, projectDir, includes, excludes, messageFor}) {
   // 일치하는 파일이 없는 경로 하나가 add 전체를 실패시키지 않게 경로마다 따로 담는다(수정·새 파일·삭제 모두). 무시된 파일은 git이 거른다.
   for (const include of includes) await run(['add', '-A', '--', include, ...excludes]);
   const staged = await run(['diff', '--cached', '--name-only', '--', ...includes, ...excludes]);
@@ -118,11 +124,9 @@ async function commitAndPush({run, includes, excludes, messageFor}) {
 
   let push = await run(['push']);
   if (push.code !== 0) {
-    const pull = await run(['pull', '--rebase', '--autostash']);
-    if (pull.code !== 0) {
-      await run(['rebase', '--abort']);
-      throw new Error(`푸시 거부 뒤 pull --rebase도 실패(다른 PC가 같은 데이터를 바꿨을 수 있음): ${pull.out.trim().split('\n').slice(-2).join(' / ').slice(0, 300)}`);
-    }
+    const pull = await pullRebaseKeepingLocal(run, {projectDir, backupRoot: pullBackupRoot()});
+    if (!pull.ok && pull.stage === 'autostash') throw new Error(`푸시 거부 뒤 받은 다음 저장 안 한 변경을 돌려놓지 못함 — ${pull.error}`.slice(0, 600));
+    if (!pull.ok) throw new Error(`푸시 거부 뒤 pull --rebase도 실패(다른 PC가 같은 데이터를 바꿨을 수 있음): ${pull.error.split('\n').slice(-2).join(' / ').slice(0, 300)}`);
     push = await run(['push']);
     if (push.code !== 0) throw new Error(`푸시 실패: ${push.out.trim().split('\n').slice(-2).join(' / ').slice(0, 300)}`);
   }

@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
-import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, readdirSync} from 'node:fs';
+import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, readdirSync, chmodSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {safePull, isDataPath, isRegeneratedPath, describeResult, redrawWorkflowMap} from '../safe-pull.mjs';
@@ -316,4 +316,52 @@ test('⑪ 공용 깃 잠금: 죽은 PID 잠금은 즉시 회수하고, 동시 �
   assert.equal(r2, 'ok-2');
   assert.deepEqual(order, ['start-1', 'end-1', 'start-2', 'end-2']);
   assert.equal(existsSync(lf), false);
+});
+
+// ---- 2026-12-11 bug-20261211-3: 받은 뒤 치워 둔 변경이 보관함에 남는 사고 ----
+
+const AUTO_FILE = 'knowledge/handoff/auto/PC.md';
+
+/** b가 이 PC 커밋 1개 + 저장 안 한 변경(자동 파일·README·notes)을 갖고, a가 다른 파일을 올린 상태. 커밋 직후 훅이 hookTarget에 한 줄씩 쓴다. */
+function autostashScenario(hookTarget) {
+  const env = setup();
+  const {base, a, b} = env;
+  pushFromA(a, {[AUTO_FILE]: '| 처음 |\n', 'notes.md': 'notes\n'});
+  git(b, 'pull');
+  write(b, 'local.txt', 'local commit\n');
+  git(b, 'add', 'local.txt'); git(b, 'commit', '-m', 'local');
+  const hooks = join(base, 'hooks');
+  mkdirSync(hooks);
+  const hook = join(hooks, 'post-commit');
+  writeFileSync(hook, `#!/bin/sh\necho "row $(git rev-parse --short HEAD)" >> ${hookTarget}\n`, 'utf8');
+  chmodSync(hook, 0o755);
+  git(b, 'config', 'core.hooksPath', hooks.replace(/\\/g, '/'));
+  write(b, AUTO_FILE, '| 처음 |\n| 받기 전에 고침 |\n');
+  write(b, 'README.md', 'hello\n미커밋 변경\n');
+  if (hookTarget === 'notes.md') write(b, 'notes.md', 'notes\n미커밋 메모\n');
+  pushFromA(a, {'other.txt': 'from a\n'});
+  return env;
+}
+
+test('⑫ 다시 쌓는 중 훅이 자동 파일에 써도 이 PC의 저장 안 한 변경이 제자리에 돌아오고 보관함이 비는 걸 알려 준다', async () => {
+  const {b, backupRoot} = autostashScenario(AUTO_FILE);
+  const r = await safePull({projectDir: b, backupRoot, redrawMap: false});
+  assert.equal(r.ok, true, describeResult(r));
+  assert.deepEqual(r.autostashRecovered, [AUTO_FILE]);
+  assert.ok(r.autostashBackupDir.startsWith(backupRoot));
+  assert.equal(read(b, 'README.md'), 'hello\n미커밋 변경\n');
+  assert.equal(read(b, AUTO_FILE), '| 처음 |\n| 받기 전에 고침 |\n');
+  assert.equal(git(b, 'stash', 'list'), '');
+  assert.match(describeResult(r), /다시 돌려놓음/);
+});
+
+test('⑫ 되돌려 놓지 못하면 받기 실패(autostash)로 크게 알리고 보관함은 그대로 둔다', async () => {
+  const {b, backupRoot} = autostashScenario('notes.md');
+  const r = await safePull({projectDir: b, backupRoot, redrawMap: false});
+  assert.equal(r.ok, false);
+  assert.equal(r.stage, 'autostash');
+  assert.equal(r.stashRef, 'stash@{0}');
+  assert.match(r.error, /임시 보관함/);
+  assert.match(describeResult(r), /^받기 실패\(autostash\)/);
+  assert.equal(git(b, 'stash', 'list').split('\n').length, 1);
 });

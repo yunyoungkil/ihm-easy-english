@@ -177,3 +177,21 @@ test('syncPaths(진짜 git): 담당이 아닌 PC도 data/blog만 올리고 data/
   // 같은 데이터를 담당 PC 검사로 올리려 하면 여전히 막힌다
   assert.match((await syncData({projectDir: b, thisHost: 'PC-B'})).skipped, /담당 PC가 아님/);
 });
+
+test('푸시 거부 뒤 받은 다음 치워 둔 변경을 돌려놓지 못하면 던지고 메시지에 임시 보관함을 적는다(2026-12-11 bug-20261211-3)', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'loop-autostash-'));
+  const pushes = [1, 0];
+  let pulled = false;
+  const git = async (args) => {
+    if (args[0] === 'rev-parse' && args.includes('--abbrev-ref')) return {code: 0, out: 'origin/main'};
+    if (args[0] === 'diff') return {code: 0, out: 'data/blog/a.json\n'}; // 커밋할 파일
+    if (args[0] === 'push') return {code: pushes.shift() ?? 0, out: ''};
+    if (args[0] === 'pull') { pulled = true; return {code: 0, out: 'Applying autostash resulted in conflicts. Your changes are safe in the stash.'}; }
+    if (args[0] === 'rev-parse' && args.includes('refs/stash')) return pulled ? {code: 0, out: 'abc123\n'} : {code: 1, out: ''};
+    if (args[0] === 'rev-parse' && args.includes('stash@{0}')) return {code: 0, out: 'abc123\n'};
+    if (args[0] === '-c' && args.includes('--cached')) return {code: 0, out: ''};
+    if (args[0] === '-c') return {code: 0, out: 'notes.md\0'}; // 끼어든 파일(자동 파일 아님)
+    return {code: 0, out: ''};
+  };
+  await assert.rejects(() => syncPaths({projectDir: dir, paths: ['data/blog'], thisHost: 'PC-B', git}), /임시 보관함/);
+});

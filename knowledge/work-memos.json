@@ -2121,6 +2121,11 @@
           "text": "12/11 15:44 재발: 묶음 8 푸시 전 받기에서 같은 일(받기 완료라 했지만 새 autostash가 stash@{0}으로 남고 손대지 않은 로컬 파일 5개가 작업 폴더에서 사라짐). 같은 방식으로 복구(생성 파일 되돌림 → stash apply → 자동 인수인계 2줄 다시 붙임), 안전 사본 stash@{0}·{1}은 지우지 않고 둠. 하루 두 번 재현돼 새벽 자동 받기에도 같은 위험이 있으므로 묶음 4 앞에 먼저 고치는 것이 맞다.",
           "by": "AI",
           "at": "2026-12-11T15:45:24+09:00"
+        },
+        {
+          "text": "원인 찾음(12/11, 임시 저장소 재현): 받기가 이 PC 커밋을 다시 쌓는 동안 커밋 직후 훅(자동 인수인계)이 커밋마다 돌아 자동 인수인계 파일에 줄을 씀 → 그 파일이 치워 둔 변경에도 있어 되돌려 놓기 실패 → git은 'Your changes are safe in the stash'를 찍고도 종료 코드 0 → 받기 도구가 '받기 완료'. 새벽 데이터 올리기(loop-data-sync)의 푸시 거부 뒤 받기도 같은 구멍. 수리: 다시 쌓는 중엔 자동 인수인계를 안 쓰고(원인 제거), 받기 뒤 보관함에 남았는지 직접 확인해 자동 파일만 끼어들었으면 백업 뒤 다시 되돌려 놓고 아니면 '받기 실패'로 크게 알림(이중 안전). 길 안내 route-slips/2026-12-11-safe-pull-autostash.md, 구현 진행 중.",
+          "by": "AI",
+          "at": "2026-12-11T17:07:41+09:00"
         }
       ]
     },
@@ -2206,6 +2211,41 @@
           "at": "2026-12-11T16:10:56+09:00"
         }
       ]
+    },
+    {
+      "id": "test-20261211-3",
+      "kind": "test",
+      "title": "새벽 자동 루프·안전 동기화 실전 실행 확인",
+      "detail": "새벽 자동 루프·안전 동기화 실전 실행 확인 (대상: scripts/safe-pull.mjs, scripts/loop-data-sync.mjs, scripts/handoff-auto.mjs)",
+      "stageIds": [
+        "S_REVIEW",
+        "Y1"
+      ],
+      "createdAt": "2026-12-11T17:05:49+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "auto-test:daily-loop",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "checkOn": "2026-12-12",
+      "route": "now",
+      "comments": [
+        {
+          "text": "실전 위험 구역(daily-loop) 변경으로 자동 생성됨. 다음 정상 실행 확인 시 근거와 함께 자동 마감됩니다.",
+          "by": "AI",
+          "at": "2026-12-11T17:05:49+09:00"
+        }
+      ],
+      "autoZone": "daily-loop",
+      "autoClose": {
+        "kind": "daily-loop-step",
+        "steps": [
+          "codePull",
+          "workflowMap",
+          "tests"
+        ]
+      }
     }
   ],
   "todoComments": {
@@ -3542,6 +3582,20 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": ""
+    },
+    {
+      "id": "time-20261211-10",
+      "task": "받기 사고 수리(bug-20261211-3)",
+      "estimateMin": [
+        30,
+        60
+      ],
+      "startedAt": "2026-12-11T17:05:53+09:00",
+      "endedAt": null,
+      "actualMin": null,
+      "memoId": "bug-20261211-3",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5"
     }
   ],
   "ideaComments": {

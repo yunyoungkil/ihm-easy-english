@@ -8,6 +8,8 @@
 //     만들 수 있어서, 이 PC가 다시 그린 것이 원격과 부딪히면 백업 뒤 원격 것으로 맞춘다. 지도 원본(discussions.json·생성 코드)은 해당 없음.
 //   - 코드·문서가 부딪히면 아무것도 건드리지 않고 받지 않은 채 {ok:false, stage:'conflict', conflictsNonData}로 알린다.
 //     git이 멈추면 그 오류를 그대로 돌려준다.
+//   - 받은 뒤 치워 둔(autostash) 변경이 보관함에 남았는지 직접 확인한다(2026-12-11 bug-20261211-3): 다시 쌓는 중 커밋 직후 훅이 자동 파일에 써서
+//     되돌려 놓기가 실패해도 git은 종료 코드 0이라, 그냥 두면 저장 안 한 변경이 작업 폴더에서 사라진다(scripts/pull-rebase-keep.mjs).
 //   - 던지지 않는다. 실패는 {ok:false, stage, error}로 알린다. force 동작은 없다.
 
 import {execFile} from 'node:child_process';
@@ -18,6 +20,7 @@ import {fileURLToPath} from 'node:url';
 import {promisify} from 'node:util';
 import {withGitLock} from './git-lock.mjs';
 import {SYNC_INCLUDE} from './loop-data-sync.mjs';
+import {pullRebaseKeepingLocal} from './pull-rebase-keep.mjs';
 import {WORKFLOW_MAP_OUTPUT_PATHS} from './workflow-map-outputs.mjs';
 
 const execFileAsync = promisify(execFile);
@@ -132,6 +135,8 @@ export async function safePull({
     let restored = [];
     let backupDir = null;
     let conflictsNonData = [];
+    let autostashRecovered = [];
+    let autostashBackupDir = null;
 
     if (!upToDate) {
       const base = await run('merge-base', 'HEAD', '@{u}');
@@ -193,14 +198,15 @@ export async function safePull({
         pruneBackups(backupRoot, keep);
         log(`부딪힌 자동 파일(데이터·연결 지도) ${restored.length}개를 원격 것으로 맞춤: ${restored.join(', ')}`);
       }
-      const pulled = await run('pull', '--rebase', '--autostash');
-      if (pulled.code !== 0) {
-        await run('rebase', '--abort'); // 진행 중인 rebase가 없으면 실패해도 무시
-        return {ok: false, stage: 'pull', error: errText(pulled.out), restored, backupDir, conflictsNonData};
+      const pulled = await pullRebaseKeepingLocal((args) => run(...args), {projectDir, backupRoot, now, log});
+      if (!pulled.ok) {
+        return {ok: false, stage: pulled.stage, error: pulled.error, stashRef: pulled.stashRef ?? null, autostashBackupDir: pulled.backupDir ?? null, restored, backupDir, conflictsNonData};
       }
+      autostashRecovered = pulled.recovered;
+      autostashBackupDir = pulled.backupDir;
     }
 
-    const result = {ok: true, restored, backupDir, conflictsNonData, upToDate};
+    const result = {ok: true, restored, backupDir, conflictsNonData, upToDate, autostashRecovered, autostashBackupDir};
     if (redrawMap === 'always' || (redrawMap === 'auto' && !upToDate)) result.map = await redraw(projectDir);
     return result;
   };
@@ -221,6 +227,7 @@ export function describeResult(r) {
   }
   const parts = [r.upToDate ? '받기 완료(이미 최신).' : '받기 완료.'];
   if (r.restored.length > 0) parts.push(`부딪힌 자동 파일(데이터·연결 지도) ${r.restored.length}개는 원격 것으로 맞추고 백업: ${r.backupDir}`);
+  if (r.autostashRecovered?.length) parts.push(`받는 중 자동 기록 파일 ${r.autostashRecovered.length}개가 끼어들어 원래 변경을 다시 돌려놓음(끼어든 것 백업: ${r.autostashBackupDir})`);
   if (r.map && r.map !== 'redrawn' && r.map !== 'no-map-script') parts.push(r.map);
   if (r.conflictsNonData.length > 0) parts.push(`주의: 코드·문서 ${r.conflictsNonData.length}개(${r.conflictsNonData.join(', ')})는 원격과 부딪혀 자동으로 손대지 않음. 충돌 표시가 남았는지 직접 확인 필요`);
   return parts.join(' ');

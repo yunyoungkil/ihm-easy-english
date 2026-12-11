@@ -1,6 +1,7 @@
 // AI 모델 간 작업 인수인계 자동 기록(scripts/handoff-auto.mjs) 단위·통합 시험.
 import assert from 'node:assert/strict';
 import {existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {dirname, join} from 'node:path';
 import test from 'node:test';
@@ -12,7 +13,9 @@ import {
   autoHandoffRel,
   buildHandoffEntry,
   formatHandoffRow,
+  isRebaseInProgress,
   latestAutoHandoff,
+  runAutoHandoff,
   safePcName,
   sanitizeCell,
   shouldSkipCommit,
@@ -155,4 +158,32 @@ test('저장소 훅: .githooks/post-commit과 .claude/settings.json PreCompact �
   const claudeSettings = JSON.parse(readFileSync(join(projectDir, '.claude', 'settings.json'), 'utf8'));
   const preCompactCmd = JSON.stringify(claudeSettings?.hooks?.PreCompact || []);
   assert.match(preCompactCmd, /handoff-auto\.mjs.*--pre-compact/);
+});
+
+test('isRebaseInProgress: .git/rebase-merge·rebase-apply가 있으면 참, 없으면 거짓(2026-12-11 bug-20261211-3)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'handoff-rebase-'));
+  try {
+    execFileSync('git', ['init', '-q', '-b', 'main'], {cwd: dir});
+    assert.equal(isRebaseInProgress(dir), false);
+    mkdirSync(join(dir, '.git', 'rebase-merge'));
+    assert.equal(isRebaseInProgress(dir), true);
+    rmSync(join(dir, '.git', 'rebase-merge'), {recursive: true});
+    assert.equal(isRebaseInProgress(dir), false);
+    mkdirSync(join(dir, '.git', 'rebase-apply'));
+    assert.equal(isRebaseInProgress(dir), true);
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
+});
+
+test('runAutoHandoff: 다시 쌓는 중 커밋 직후 훅은 자동 인수인계 파일을 쓰지 않는다', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'handoff-rebase-run-'));
+  try {
+    execFileSync('git', ['init', '-q', '-b', 'main'], {cwd: dir});
+    mkdirSync(join(dir, '.git', 'rebase-merge'));
+    assert.deepEqual(runAutoHandoff('post-commit', {dir}), {wrote: false, reason: 'rebase'});
+    assert.equal(existsSync(join(dir, 'knowledge', 'handoff', 'auto')), false);
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
 });

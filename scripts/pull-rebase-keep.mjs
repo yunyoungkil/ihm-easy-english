@@ -29,20 +29,25 @@ async function stashTop(git) {
   return r.code === 0 ? String(r.out).trim() || null : null;
 }
 
-function failure({backupDir = null, stashHash = null, files = []}) {
+// stashRef: 되살릴 때 쓸 이름. 맨 위가 방금 치운 보관함인 게 확인됐으면 'stash@{0}', 그사이 바뀌었으면 그 보관함 해시,
+// 어느 보관함인지 모르면 null(엉뚱한 보관함을 안내하지 않는다, 12/11 제미나이 검사 지적 2).
+function failure({backupDir = null, stashHash = null, files = [], stashRef = 'stash@{0}'}) {
+  const where = stashRef
+    ? `임시 보관함(${stashRef})에 그대로 있습니다. git stash apply ${stashRef}로 되살린 뒤 확인하세요`
+    : '임시 보관함에 있을 수 있습니다. git stash list에서 autostash 줄을 찾아 되살린 뒤 확인하세요';
   return {
     ok: false,
     stage: 'autostash',
-    stashRef: 'stash@{0}',
+    stashRef,
     stashHash,
     backupDir,
-    error: `받은 뒤 이 PC의 저장 안 한 변경을 제자리에 돌려놓지 못했습니다 — 변경은 임시 보관함(stash@{0})에 그대로 있습니다. git stash apply stash@{0}로 되살린 뒤 확인하세요. 끼어든 파일: ${files.length ? files.join(', ') : '없음'}`,
+    error: `받은 뒤 이 PC의 저장 안 한 변경을 제자리에 돌려놓지 못했습니다 — 변경은 ${where}. 끼어든 파일: ${files.length ? files.join(', ') : '없음'}`,
   };
 }
 
 /**
  * git pull --rebase --autostash 뒤 치워 둔 변경이 제자리에 돌아왔는지 확인하고, 못 돌아왔으면 안전한 경우에만 다시 돌려놓는다.
- * git(argsArray) → {code, out}. 반환: {ok:true, recovered:[경로], backupDir:string|null} | {ok:false, stage:'pull'|'autostash', error, stashRef?, backupDir?}
+ * git(argsArray) → {code, out, err?}(성공이면 out=표준 출력·err=표준 오류, 실패면 out에 둘 다). 반환: {ok:true, recovered:[경로], backupDir:string|null} | {ok:false, stage:'pull'|'autostash', error, stashRef?, backupDir?}
  */
 export async function pullRebaseKeepingLocal(git, {projectDir, backupRoot, now = new Date(), log = () => {}, isRecoverable = isRecoverableAfterRebase} = {}) {
   const before = await stashTop(git);
@@ -54,12 +59,16 @@ export async function pullRebaseKeepingLocal(git, {projectDir, backupRoot, now =
   }
 
   const after = await stashTop(git);
-  const leftover = (after !== null && after !== before) || AUTOSTASH_CONFLICT_RE.test(String(pulled.out));
-  if (!leftover) return {ok: true, recovered: [], backupDir: null};
+  const newStash = after !== null && after !== before;
+  // git은 이 문구를 표준 오류에 찍고 0으로 끝난다(12/11 제미나이 검사 지적 1: 표준 오류를 버려 못 보던 것)
+  const saidConflict = AUTOSTASH_CONFLICT_RE.test(`${pulled.out ?? ''}\n${pulled.err ?? ''}`);
+  if (!newStash && !saidConflict) return {ok: true, recovered: [], backupDir: null};
+  // 부딪혔다는데 새 보관함이 안 보이면 맨 위는 예전 보관함일 수 있다: 꺼내 쓰거나 지우지 않고 알리기만 한다
+  if (!newStash) return failure({stashRef: null});
 
   const top = await git(['rev-parse', 'stash@{0}']);
   const topHash = top.code === 0 ? String(top.out).trim() : null;
-  if (!after || topHash !== after) return failure({stashHash: after}); // 그사이 누가 보관함을 바꿨다: 손대지 않는다
+  if (topHash !== after) return failure({stashHash: after, stashRef: after}); // 그사이 누가 보관함을 바꿨다: 손대지 않고 해시로 안내
 
   const unstaged = await git(['-c', 'core.quotepath=false', 'diff', '--name-only', '-z']);
   const staged = await git(['-c', 'core.quotepath=false', 'diff', '--cached', '--name-only', '-z']);

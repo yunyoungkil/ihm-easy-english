@@ -49,8 +49,8 @@ export function decideHost(projectDir, thisHost) {
 
 async function defaultGit(args, cwd) {
   try {
-    const {stdout} = await execFileAsync('git', args, {cwd, maxBuffer: 50 * 1024 * 1024, timeout: 5 * 60 * 1000});
-    return {code: 0, out: String(stdout)};
+    const {stdout, stderr} = await execFileAsync('git', args, {cwd, maxBuffer: 50 * 1024 * 1024, timeout: 5 * 60 * 1000});
+    return {code: 0, out: String(stdout), err: String(stderr || '')}; // 표준 오류는 따로(받기 부딪힘 문구가 여기 찍힘)
   } catch (err) {
     return {code: typeof err.code === 'number' ? err.code : 1, out: `${err.stdout || ''}${err.stderr || ''}${err.message || ''}`};
   }

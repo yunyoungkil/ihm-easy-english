@@ -13,11 +13,27 @@ const write = (root, rel, text) => { mkdirSync(join(root, rel, '..'), {recursive
 const read = (root, rel) => readFileSync(join(root, rel), 'utf8');
 const AUTO = 'knowledge/handoff/auto/PC.md';
 
-/** 부품이 받는 git 도우미: {code, out}(표준 출력 + 표준 오류). */
+/** 부품이 받는 git 도우미: 실제 받기 도구(defaultGit)와 같은 모양 — 성공이면 out=표준 출력·err=표준 오류, 실패면 out에 둘 다. */
 const gitFn = (cwd) => (args) => {
   const r = spawnSync('git', ['-c', 'core.autocrlf=false', ...args], {cwd, encoding: 'utf8'});
-  return {code: r.status ?? 1, out: `${r.stdout || ''}${r.stderr || ''}`};
+  const code = r.status ?? 1;
+  return code === 0 ? {code, out: r.stdout || '', err: r.stderr || ''} : {code, out: `${r.stdout || ''}${r.stderr || ''}`};
 };
+
+/** 가짜 git: 받기는 성공(0), 보관함 맨 위 해시는 차례대로 tops에서, stash@{0}은 top0. 부른 명령을 calls에 남긴다. */
+function fakeGit({tops, top0, pullErr = ''}) {
+  const calls = [];
+  let i = 0;
+  const fn = async (args) => {
+    calls.push(args.join(' '));
+    if (args[0] === 'pull') return {code: 0, out: 'Created autostash: fe0b4b3\n', err: pullErr};
+    if (args[0] === 'rev-parse' && args.includes('refs/stash')) { const h = tops[i++]; return h ? {code: 0, out: `${h}\n`, err: ''} : {code: 1, out: ''}; }
+    if (args[0] === 'rev-parse' && args.includes('stash@{0}')) return top0 ? {code: 0, out: `${top0}\n`, err: ''} : {code: 128, out: 'fatal'};
+    return {code: 0, out: '', err: ''};
+  };
+  return {fn, calls};
+}
+const CONFLICT_ERR = 'Rebasing (1/1)\rApplying autostash resulted in conflicts.\nYour changes are safe in the stash.\nSuccessfully rebased and updated refs/heads/main.\n';
 
 function setup() {
   const base = mkdtempSync(join(tmpdir(), 'pull-keep-'));
@@ -129,4 +145,31 @@ test('5. 받기 자체가 실패하면 stage:pull로 돌려주고 다시 쌓기�
   assert.equal(r.stage, 'pull');
   assert.ok(r.error.length > 0 && r.error.length <= 400);
   assert.throws(() => git(b, 'rev-parse', '--verify', '-q', 'REBASE_HEAD'));
+});
+
+test('6. 제미나이 검사 지적 1: 부딪힘 문구는 표준 오류(err)에 와도 잡는다 — 새 보관함이 안 보이면 맨 위(예전 보관함)를 꺼내거나 지우지 않는다', async () => {
+  for (const tops of [['old1', 'old1'], [null, null]]) {
+    const {fn, calls} = fakeGit({tops, top0: tops[0], pullErr: CONFLICT_ERR});
+    const r = await pullRebaseKeepingLocal(fn, {projectDir: 'unused', backupRoot: 'unused'});
+    assert.equal(r.ok, false, JSON.stringify(tops));
+    assert.equal(r.stage, 'autostash');
+    assert.equal(r.stashRef, null);
+    assert.match(r.error, /git stash list/);
+    assert.doesNotMatch(r.error, /stash@\{0\}/);
+    assert.ok(!calls.some((c) => /^stash (apply|drop)|^reset|^checkout/.test(c)), calls.join(' | '));
+  }
+  // 부딪힘 문구도 새 보관함도 없으면 평소처럼 통과
+  const quiet = fakeGit({tops: ['old1', 'old1'], top0: 'old1'});
+  assert.deepEqual(await pullRebaseKeepingLocal(quiet.fn, {projectDir: 'unused', backupRoot: 'unused'}), {ok: true, recovered: [], backupDir: null});
+});
+
+test('7. 제미나이 검사 지적 2: 그사이 맨 위 보관함이 바뀌면 stash@{0} 대신 방금 치운 보관함 해시로 안내하고 손대지 않는다', async () => {
+  const {fn, calls} = fakeGit({tops: [null, 'aaaa1111'], top0: 'bbbb2222'});
+  const r = await pullRebaseKeepingLocal(fn, {projectDir: 'unused', backupRoot: 'unused'});
+  assert.equal(r.ok, false);
+  assert.equal(r.stashRef, 'aaaa1111');
+  assert.equal(r.stashHash, 'aaaa1111');
+  assert.match(r.error, /git stash apply aaaa1111/);
+  assert.doesNotMatch(r.error, /stash@\{0\}/);
+  assert.ok(!calls.some((c) => /^stash (apply|drop)|^reset|^checkout/.test(c)), calls.join(' | '));
 });

@@ -89,3 +89,9 @@
 - 데이터: 읽음 data/youtube/studio-metrics.json, data/youtube/baselines.json, data/youtube/audience-countries.json, data/youtube/success-patterns.json, data/youtube/catalog.json, data/keywords/pillar1-keywords.json, data/youtube/competitor-hub-v2/ledger.json … 외 6개 · 씀 data/youtube/analytics-latest.json, data/youtube/studio-metrics.json, data/youtube/studio-first7d.json, data/youtube/studio-ab-tests.json, data/youtube/video-lifetime.json, data/youtube/retention, data/youtube/audience-countries.json … 외 9개
 - 검사: 두 갈래 수집(새벽 자동 루프 + 아침 조사탭 6단계 릴레이 + 네이버 자동완성) / 기둥 1·2 신선도 유지 및 2축 성과 되먹임(outcome-feedback) / 지식서랍(📚 대시보드 탭·npm run drawer) 4종 입력·원리 분석·강의·노하우 2층 전체 인사이트(채택 시 자동 투입)·지정 구간 정확 캡처·임시 영상 자동 삭제·공용 상대 경로 안전선·사용 카드 자동 삭제 잠금·이미지/프레임/원본링크 미리보기·카드 선택(최대 3건) 우선 분석 요청
 - 지키는 것: 없음
+
+## 검사 뒤 고침 (메인 Opus, 12/11) — 제미나이 검사 지적 2건 + 메인이 찾은 1건
+- **지적 1(설계 탓, 사실 확인)**: 실제 받기 도구 두 곳의 git 도우미가 성공(0)일 때 표준 오류를 버려, 표준 오류에 찍히는 부딪힘 문구 검사가 실제로는 안 돌았음 → 표준 오류를 `err` 칸으로 따로 돌려주고 부품이 `out`·`err`를 함께 봄(출력 오염을 피하려고 합치지 않음). 시험 도우미도 실제와 같은 모양으로 바꿈.
+- **메인이 찾은 것**: 지적 1만 고치면 "부딪혔다는데 새 보관함이 안 보이는" 경우 맨 위(이 PC에 원래 있던 예전 보관함)를 꺼내 쓰고 지울 수 있었음 → 그 경우는 손대지 않고 `git stash list`에서 찾으라고만 알림.
+- **지적 2(구현 탓, 사실 확인)**: 그사이 맨 위 보관함이 바뀐 경우에도 `stash@{0}`을 안내 → 방금 치운 보관함 해시로 안내하고, 받기 결과에 해시(`stashHash`)도 넘김.
+- 시험 6·7 추가(고치기 전 부품으로 돌리면 2개 실패, 고친 뒤 통과). 바꾼 파일: `scripts/pull-rebase-keep.mjs`, `scripts/safe-pull.mjs`, `scripts/loop-data-sync.mjs`, `scripts/tests/pull-rebase-keep.test.mjs`.

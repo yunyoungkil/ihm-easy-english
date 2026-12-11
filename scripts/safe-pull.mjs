@@ -84,8 +84,8 @@ export function defaultBackupRoot() {
 
 async function defaultGit(args, cwd) {
   try {
-    const {stdout} = await execFileAsync('git', args, {cwd, maxBuffer: 50 * 1024 * 1024, timeout: GIT_TIMEOUT_MS});
-    return {code: 0, out: String(stdout)};
+    const {stdout, stderr} = await execFileAsync('git', args, {cwd, maxBuffer: 50 * 1024 * 1024, timeout: GIT_TIMEOUT_MS});
+    return {code: 0, out: String(stdout), err: String(stderr || '')}; // 표준 오류는 따로(받기 부딪힘 문구가 여기 찍힘)
   } catch (err) {
     return {code: typeof err.code === 'number' ? err.code : 1, out: `${err.stdout || ''}${err.stderr || ''}${err.message || ''}`};
   }
@@ -200,7 +200,7 @@ export async function safePull({
       }
       const pulled = await pullRebaseKeepingLocal((args) => run(...args), {projectDir, backupRoot, now, log});
       if (!pulled.ok) {
-        return {ok: false, stage: pulled.stage, error: pulled.error, stashRef: pulled.stashRef ?? null, autostashBackupDir: pulled.backupDir ?? null, restored, backupDir, conflictsNonData};
+        return {ok: false, stage: pulled.stage, error: pulled.error, stashRef: pulled.stashRef ?? null, stashHash: pulled.stashHash ?? null, autostashBackupDir: pulled.backupDir ?? null, restored, backupDir, conflictsNonData};
       }
       autostashRecovered = pulled.recovered;
       autostashBackupDir = pulled.backupDir;

@@ -22,8 +22,24 @@
       "session": "92de3656-4486-4023-bf9c-6d347627b30e",
       "at": "2026-12-11T06:37:59.973Z",
       "via": "claude-agent"
+    },
+    {
+      "role": "review",
+      "step": "start",
+      "app": "gemini",
+      "family": "neon",
+      "effort": "xhigh",
+      "model": "gemini-4-neon-xhigh",
+      "session": "d5884143-e58c-4ceb-8351-a73df818b146",
+      "at": "2026-12-11T07:07:53.871Z",
+      "via": "gemini-hook"
     }
   ],
-  "review": null,
+  "review": {
+    "findings": 2,
+    "design": 2,
+    "impl": 0,
+    "at": "2026-12-11T07:16:27.664Z"
+  },
   "closed": null
 }

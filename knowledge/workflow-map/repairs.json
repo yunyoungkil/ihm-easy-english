@@ -514,6 +514,38 @@
           "scripts/tests/pc-sync.test.mjs"
         ]
       }
+    },
+    {
+      "id": "rep-20261211-board-not-shown",
+      "stage": "S_REVIEW",
+      "relatedStages": [],
+      "memoId": "bug-20261211-5",
+      "discussionRef": {
+        "id": "2026-12-11-plan-ai-parity-takeover",
+        "key": "_전체"
+      },
+      "symptom": "묶음 8 안내판(클로드 요청 받을 때 훅)이 대표님 화면(편집기 안 클로드 창)에 안 보임 — AI에게만 붙음. 같은 날 브리핑이 6,192자로 상한 시험 실패",
+      "cause": "편집기 안 클로드 창은 이 훅의 systemMessage를 그리지 않음(클로드 앱 쪽 한계, 같은 신고 여럿). 브리핑은 긴 커밋 제목 3개가 한 줄에 그대로 들어가 상한을 넘김",
+      "fix": {
+        "commits": [
+          "4a974629"
+        ],
+        "files": [
+          "scripts/model-gate.mjs",
+          "scripts/tests/model-gate.test.mjs",
+          "scripts/growth-rules.mjs",
+          "scripts/tests/growth-rules.test.mjs",
+          "knowledge/now.md"
+        ]
+      },
+      "verify": {
+        "type": "test",
+        "files": [
+          "scripts/tests/model-gate.test.mjs",
+          "scripts/tests/growth-rules.test.mjs",
+          "scripts/tests/briefing-playbook-guard.test.mjs"
+        ]
+      }
     }
   ]
 }

@@ -3,13 +3,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
-import {mkdirSync, mkdtempSync, rmSync, writeFileSync} from 'node:fs';
+import {existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {dirname, join} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {
   findHardcodedMetrics, findClaimWords, findClaimWordsForFile, checkCommitMessage, addedLinesByFile, parseTestCounts,
   isMetricName, isCheckedCodeFile, isRecordFile, touchesGovernance, preCommitPlan, stagedChanges,
-  findMissingDiscussionPlans, findMissingDiscussionComments, findBadDiscussionMindmaps,
+  findMissingDiscussionPlans, findMissingDiscussionComments, findBadDiscussionMindmaps, findAiPairProblems,
   resolveCommittedContent, findMissingStagedImports, findUnstagedCodeDirty, collectLocalImportTargets,
 } from '../commit-guard.mjs';
 
@@ -305,4 +306,21 @@ test('커밋 구멍 차단(올릴 파일 기준 논의 검사 · 짝 파일 누�
   });
   assert.equal(delProblems.length, 1);
   assert.match(delProblems[0], /\[역방향 짝 파일 깨짐\].*삭제/);
+});
+
+test('findAiPairProblems: 장부와 두 훅 설정이 같으면 0개, 제미나이 훅이 빠지면 막고, 못 읽으면 읽지 못함 1개', () => {
+  const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+  const files = Object.fromEntries(['knowledge/ai-pair-ledger.json', '.claude/settings.json', '.agents/hooks.json']
+    .map((p) => [p, JSON.parse(readFileSync(join(root, p), 'utf8'))]));
+  const exists = (p) => existsSync(join(root, p));
+  assert.deepEqual(findAiPairProblems((p) => files[p], exists), []);
+
+  const less = JSON.parse(JSON.stringify(files));
+  delete less['.agents/hooks.json']['sync-render-to-package'];
+  const missing = findAiPairProblems((p) => less[p], exists);
+  assert.ok(missing.length >= 1 && missing.some((p) => p.includes('[AI 짝 어긋남]')), missing.join('\n'));
+
+  const unreadable = findAiPairProblems((p) => (p === '.agents/hooks.json' ? null : files[p]), exists);
+  assert.equal(unreadable.length, 1);
+  assert.match(unreadable[0], /읽지 못함/);
 });

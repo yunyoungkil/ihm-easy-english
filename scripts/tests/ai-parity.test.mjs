@@ -1,6 +1,6 @@
 // 클로드·제미나이 훅·브리핑·외부 쓰기 가드 일치 시험 (2026-12-08 논의 2026-12-08-plan-gemini-parity 묶음 B·C·D).
 import assert from 'node:assert/strict';
-import {existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {dirname, join, resolve} from 'node:path';
 import test from 'node:test';
@@ -20,54 +20,6 @@ import {
 } from '../session-briefing-core.mjs';
 
 const projectDir = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
-
-function collectAgentHookCommands(hooksJson) {
-  const out = [];
-  for (const [hookName, cfg] of Object.entries(hooksJson)) {
-    for (const [event, entries] of Object.entries(cfg || {})) {
-      if (!Array.isArray(entries)) continue;
-      for (const entry of entries) {
-        if (entry?.command) {
-          out.push({hookName, event, command: entry.command, flat: true});
-        } else if (Array.isArray(entry?.hooks)) {
-          for (const h of entry.hooks) {
-            if (h?.command) out.push({hookName, event, command: h.command, flat: false, matcher: entry.matcher});
-          }
-        }
-      }
-    }
-  }
-  return out;
-}
-
-test('묶음 B: .agents/hooks.json은 4대 핵심 훅을 모두 연결하고 상대 경로가 실제 파일을 가리킨다', () => {
-  const claudeSettings = JSON.parse(readFileSync(join(projectDir, '.claude', 'settings.json'), 'utf8'));
-  const agyHooks = JSON.parse(readFileSync(join(projectDir, '.agents', 'hooks.json'), 'utf8'));
-  const agyCmds = collectAgentHookCommands(agyHooks);
-
-  // 클로드에 연결된 핵심 4대 스크립트가 제미나이에도 모두 존재해야 한다
-  const required = [
-    {script: 'session-briefing-hook.mjs', event: 'SessionStart', flat: true, flag: '--agy'},
-    {script: 'owner-comment-watch.mjs', event: 'PreInvocation', flat: true, flag: '--agy'},
-    {script: 'production-gate.mjs', event: 'PreToolUse', flat: false, flag: '--hook'},
-    {script: 'sync-render-to-package.mjs', event: 'PostToolUse', flat: false, flag: '--hook'},
-  ];
-
-  const claudeRaw = JSON.stringify(claudeSettings.hooks || {});
-  for (const req of required) {
-    assert.ok(claudeRaw.includes(req.script), `.claude/settings.json에 ${req.script}가 있어야 함`);
-    const found = agyCmds.find((c) => c.event === req.event && c.command.includes(req.script));
-    assert.ok(found, `.agents/hooks.json ${req.event}에 ${req.script}가 연결되어야 함`);
-    assert.equal(found.flat, req.flat, `${req.event} 구조(flat=${req.flat})가 Antigravity 규격과 일치해야 함`);
-    assert.ok(found.command.includes(req.flag), `${req.script} 명령에 ${req.flag} 플래그가 있어야 함`);
-
-    // .agents/ 기준 상대 경로가 실제 스크립트 파일로 해석되는지 검증
-    const m = found.command.match(/node\s+(\S+)/);
-    assert.ok(m, `명령에서 스크립트 경로를 추출할 수 있어야 함: ${found.command}`);
-    const resolved = resolve(join(projectDir, '.agents'), m[1]);
-    assert.ok(existsSync(resolved), `훅 스크립트가 실제 존재해야 함: ${resolved}`);
-  }
-});
 
 test('묶음 B: Antigravity JSON 출력 형식(formatAntigravityInject·formatOwnerWatchOutput) 규격 검증', () => {
   assert.equal(formatAntigravityInject(''), '{}');

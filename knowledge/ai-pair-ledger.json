@@ -1,0 +1,310 @@
+{
+  "version": 1,
+  "updated": "2026-12-11",
+  "note": "클로드·제미나이가 맞춰야 할 것을 목적 한 줄씩 적는다. 훅 줄(kind: hook)에서 .claude/settings.json의 hooks와 .agents/hooks.json을 만든다(npm run ai-pair -- --write). 손으로 두 설정을 고치지 말고 이 장부를 고친다. 논의 2026-12-11-plan-ai-parity-takeover 묶음 1.",
+  "rows": [
+    {
+      "id": "session-briefing",
+      "purpose": "대화 시작 때 브리핑 재료·하던 일·열린 메모 띄우기",
+      "kind": "hook",
+      "claude": {
+        "mode": "same",
+        "event": "SessionStart",
+        "matcher": "startup|clear",
+        "script": "scripts/session-briefing-hook.mjs",
+        "timeout": 60
+      },
+      "gemini": {
+        "mode": "same",
+        "name": "session-briefing",
+        "event": "SessionStart",
+        "script": "scripts/session-briefing-hook.mjs",
+        "args": "--agy",
+        "timeout": 60
+      },
+      "lastVerified": null
+    },
+    {
+      "id": "memo-brief-after-compact",
+      "purpose": "대화 압축·이어 열기 뒤 열린 메모 다시 보여 주기",
+      "kind": "hook",
+      "claude": {
+        "mode": "same",
+        "event": "SessionStart",
+        "matcher": "compact|resume",
+        "script": "scripts/work-memo.mjs",
+        "args": "brief --hook",
+        "timeout": 20
+      },
+      "gemini": {
+        "mode": "planned",
+        "plannedIn": "2-2",
+        "reason": "제미나이 앱에는 압축·이어 열기 신호가 없어 같은 시점을 못 잡는다. 답변 전 훅에서 압축 흔적을 알아낼 수 있는지 실전 확인 후 정한다"
+      },
+      "lastVerified": null
+    },
+    {
+      "id": "agent-concurrency",
+      "purpose": "보조 에이전트 3명 이상 동시 실행 막기",
+      "kind": "hook",
+      "claude": {
+        "mode": "same",
+        "event": "PreToolUse",
+        "matcher": "Agent",
+        "script": "scripts/agent-concurrency-guard.mjs",
+        "timeout": 10
+      },
+      "gemini": {
+        "mode": "na",
+        "reason": "제미나이 앱에는 보조 에이전트를 여러 명 띄우는 도구가 없어 동시 실행 사고가 없다(묶음 2-4)"
+      },
+      "lastVerified": null
+    },
+    {
+      "id": "production-gate",
+      "purpose": "렌더·업로드 같은 위험 명령을 승인 도장 없이 못 돌리게 막기",
+      "kind": "hook",
+      "claude": {
+        "mode": "same",
+        "event": "PreToolUse",
+        "matcher": "Bash|PowerShell",
+        "script": "scripts/production-gate.mjs",
+        "args": "--hook",
+        "timeout": 90
+      },
+      "gemini": {
+        "mode": "same",
+        "name": "production-gate",
+        "event": "PreToolUse",
+        "matcher": "run_command",
+        "script": "scripts/production-gate.mjs",
+        "args": "--hook",
+        "timeout": 90
+      },
+      "lastVerified": null
+    },
+    {
+      "id": "sync-render-to-package",
+      "purpose": "렌더가 끝나면 업로드 꾸러미에 결과를 맞춰 넣기",
+      "kind": "hook",
+      "claude": {
+        "mode": "same",
+        "event": "PostToolUse",
+        "matcher": "Bash|PowerShell",
+        "script": "scripts/sync-render-to-package.mjs",
+        "args": "--hook",
+        "timeout": 30
+      },
+      "gemini": {
+        "mode": "same",
+        "name": "sync-render-to-package",
+        "event": "PostToolUse",
+        "matcher": "run_command",
+        "script": "scripts/sync-render-to-package.mjs",
+        "args": "--hook",
+        "timeout": 30
+      },
+      "lastVerified": null
+    },
+    {
+      "id": "owner-watch-tool",
+      "purpose": "파일을 고친 뒤 대표님 새 글(코멘트) 알아채기",
+      "kind": "hook",
+      "claude": {
+        "mode": "same",
+        "event": "PostToolUse",
+        "matcher": "Bash|PowerShell|Edit|Write",
+        "script": "scripts/owner-comment-watch.mjs",
+        "args": "--tool",
+        "timeout": 15
+      },
+      "gemini": {
+        "mode": "planned",
+        "plannedIn": "2-3",
+        "reason": "제미나이 도구 후 훅에 같은 감시 도구를 아직 연결하지 않았다"
+      },
+      "lastVerified": null
+    },
+    {
+      "id": "owner-watch-prompt",
+      "purpose": "대표님 요청이 들어올 때 대표님 새 글(코멘트) 알려 주기",
+      "kind": "hook",
+      "claude": {
+        "mode": "same",
+        "event": "UserPromptSubmit",
+        "script": "scripts/owner-comment-watch.mjs",
+        "args": "--prompt",
+        "timeout": 15
+      },
+      "gemini": {
+        "mode": "same",
+        "name": "owner-comment-watch",
+        "event": "PreInvocation",
+        "script": "scripts/owner-comment-watch.mjs",
+        "args": "--prompt --agy",
+        "timeout": 15
+      },
+      "lastVerified": null
+    },
+    {
+      "id": "handoff-pre-compact",
+      "purpose": "대화가 압축되기 직전에 자동 인수인계 남기기",
+      "kind": "hook",
+      "claude": {
+        "mode": "same",
+        "event": "PreCompact",
+        "script": "scripts/handoff-auto.mjs",
+        "args": "--pre-compact",
+        "timeout": 15
+      },
+      "gemini": {
+        "mode": "planned",
+        "plannedIn": "2-1",
+        "reason": "제미나이 앱에는 압축 직전 신호가 없어, 멈춤 훅에서 파일을 바꾼 답변이 끝날 때 짧은 자동 인수인계로 대신한다"
+      },
+      "lastVerified": null
+    },
+    {
+      "id": "rules-common",
+      "purpose": "공통 규칙 원본을 두 AI가 읽기",
+      "kind": "other",
+      "claude": {
+        "mode": "same",
+        "file": "AGENTS.md",
+        "how": "CLAUDE.md가 @AGENTS.md로 불러온다"
+      },
+      "gemini": {
+        "mode": "same",
+        "file": "AGENTS.md",
+        "how": "제미나이는 AGENTS.md를 자동으로 읽는다(공식 안내, 11/12 확인)"
+      },
+      "lastVerified": null
+    },
+    {
+      "id": "rules-ai-only",
+      "purpose": "AI마다 그 AI만 할 수 있는 방법을 적은 전용 문서",
+      "kind": "other",
+      "claude": {
+        "mode": "same",
+        "file": "CLAUDE.md",
+        "how": "보조 에이전트 부르는 법 등 클로드만 할 수 있는 방법"
+      },
+      "gemini": {
+        "mode": "planned",
+        "plannedIn": "3-1",
+        "reason": "제미나이가 자동으로 읽는 전용 규칙 폴더(.agents/rules)가 아직 없다. 클로드 전용 문서에 든 공통 규칙 2가지도 3-1에서 옮긴다"
+      },
+      "lastVerified": null
+    },
+    {
+      "id": "skills",
+      "purpose": "반복 정형 스킬 7개를 두 AI가 같은 내용으로 쓰기",
+      "kind": "other",
+      "claude": {
+        "mode": "same",
+        "file": ".claude/skills",
+        "how": "커밋 때 거버넌스 검사가 양쪽 스킬 일치를 본다"
+      },
+      "gemini": {
+        "mode": "same",
+        "file": ".agents/skills",
+        "how": "커밋 때 거버넌스 검사가 양쪽 스킬 일치를 본다"
+      },
+      "lastVerified": null
+    },
+    {
+      "id": "subagents",
+      "purpose": "구현·어려운 판단을 맡기는 보조 에이전트",
+      "kind": "other",
+      "claude": {
+        "mode": "same",
+        "file": ".claude/agents",
+        "how": "구현 담당 sonnet-worker, 어려운 판단 opus-expert"
+      },
+      "gemini": {
+        "mode": "na",
+        "reason": "제미나이 앱에는 프로젝트 보조 에이전트 파일이 없다. 아래 모델은 앱의 모델 선택으로 바꾼다(묶음 8)"
+      },
+      "lastVerified": null
+    },
+    {
+      "id": "memory",
+      "purpose": "대표님이 가르친 취향·실수 방지 기억을 두 AI가 같이 알기",
+      "kind": "other",
+      "claude": {
+        "mode": "different",
+        "how": "PC마다 저장소 밖 클로드 기억 폴더에 쌓인다(제미나이·다른 PC는 못 봄). 묶음 3-2에서 공용 기억 문서로 옮긴다"
+      },
+      "gemini": {
+        "mode": "planned",
+        "plannedIn": "3-2",
+        "reason": "저장소에 공용 기억 문서를 만들어 두 AI가 같이 읽게 한다"
+      },
+      "lastVerified": null
+    },
+    {
+      "id": "briefing-path",
+      "purpose": "브리핑 재료를 받는 길",
+      "kind": "other",
+      "claude": {
+        "mode": "same",
+        "file": "scripts/session-briefing-hook.mjs",
+        "how": "대화 시작 훅이 재료를 모은다(지침의 두 갈래 통일은 묶음 4-1)"
+      },
+      "gemini": {
+        "mode": "same",
+        "file": "scripts/session-briefing-hook.mjs",
+        "how": "대화 시작 훅이 --agy로 같은 재료를 모은다(지침의 두 갈래 통일은 묶음 4-1)"
+      },
+      "lastVerified": null
+    },
+    {
+      "id": "commit-signature",
+      "purpose": "커밋 검사와 실제 모델 서명",
+      "kind": "other",
+      "claude": {
+        "mode": "same",
+        "file": "scripts/commit-guard.mjs",
+        "how": "git 쪽 커밋 검사라 두 AI 공통. 서명과 실제 모델 대조는 묶음 2-5"
+      },
+      "gemini": {
+        "mode": "same",
+        "file": "scripts/commit-guard.mjs",
+        "how": "git 쪽 커밋 검사라 두 AI 공통. 서명과 실제 모델 대조는 묶음 2-5"
+      },
+      "lastVerified": null
+    },
+    {
+      "id": "pc-settings",
+      "purpose": "PC마다 다른 AI 개인 설정(모델 선택·개인 훅) 점검",
+      "kind": "other",
+      "claude": {
+        "mode": "planned",
+        "plannedIn": "6-1",
+        "reason": "PC별 클로드 개인 설정을 매일 점검하는 칸이 아직 없다"
+      },
+      "gemini": {
+        "mode": "planned",
+        "plannedIn": "6-1",
+        "reason": "PC별 제미나이 설정·모델 선택을 매일 점검하는 칸이 아직 없다"
+      },
+      "lastVerified": null
+    },
+    {
+      "id": "model-tier",
+      "purpose": "설계·구현·검사별 모델과 강도 기준",
+      "kind": "other",
+      "claude": {
+        "mode": "planned",
+        "plannedIn": "8-1",
+        "reason": "모델 분업·강도 기준을 공통 규칙 한 표로 정한 뒤 채운다"
+      },
+      "gemini": {
+        "mode": "planned",
+        "plannedIn": "8-1",
+        "reason": "모델 분업·강도 기준을 공통 규칙 한 표로 정한 뒤 채운다"
+      },
+      "lastVerified": null
+    }
+  ]
+}

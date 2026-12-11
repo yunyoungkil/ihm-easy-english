@@ -11,10 +11,11 @@
 // 규칙 글(AGENTS.md)만으로는 막지 못해서, 커밋 자체를 막는다.
 
 import {execFileSync, execFile, spawn} from 'node:child_process';
-import {readFileSync, writeFileSync} from 'node:fs';
+import {existsSync, readFileSync, writeFileSync} from 'node:fs';
 import {dirname, join, posix} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {auditGovernance} from './lint-knowledge.mjs';
+import {checkAiPair} from './ai-pair-ledger.mjs';
 import {addPcTrailer} from './pc-activity.mjs';
 import {AI_IDEA_OPEN_MAX, isAiIdeaWho, openWorkMemos, parseIdeaMemo, zoneForPath} from './work-memo.mjs';
 
@@ -279,6 +280,23 @@ export async function findMissingDecisionChecks(discussions, readText) {
     : /실전 확인|시험 메모/.test(m.text)
     ? `[실전 확인 없음] ${m.discussionId} · ${m.label}: ${m.text} — 끝까지 돌려 봤으면 appliedItems.verify = {evidence: '결과'}, 아직이면 npm run memo -- add --kind=test --check-on=YYYY-MM-DD로 시험 메모를 만들고 verify = {memo: '그 id'}`
     : `[결정적 검사 없음] ${m.discussionId} · ${m.label}: ${m.text} — 시험·검사 코드를 만들고 check.by에 적거나, 사람 판단이면 check = {deterministic: false, why}`));
+}
+
+/**
+ * 클로드·제미나이 짝 장부(knowledge/ai-pair-ledger.json)와 두 훅 설정(.claude/settings.json·.agents/hooks.json)이
+ * 의미가 같은지 본다(2026-12-11 논의 2026-12-11-plan-ai-parity-takeover 묶음 1). 셋 중 하나라도 못 읽으면 그 한 줄만 돌려준다.
+ */
+export function findAiPairProblems(readJson, exists) {
+  const ledger = readJson('knowledge/ai-pair-ledger.json');
+  const claudeSettings = readJson('.claude/settings.json');
+  const agentHooks = readJson('.agents/hooks.json');
+  const unreadable = [
+    ['knowledge/ai-pair-ledger.json', ledger],
+    ['.claude/settings.json', claudeSettings],
+    ['.agents/hooks.json', agentHooks],
+  ].filter(([, v]) => v == null).map(([name]) => `[AI 짝 어긋남] ${name}을 읽지 못함`);
+  if (unreadable.length) return unreadable;
+  return checkAiPair({ledger, claudeSettings, agentHooks, exists});
 }
 
 /**
@@ -836,6 +854,11 @@ async function preCommit() {
     problems.push(...findMissingDiscussionPlans(staged, before));
     problems.push(...findMissingDiscussionComments(staged, before));
     problems.push(...findBadDiscussionMindmaps(staged, before));
+  }
+
+  // 클로드·제미나이 짝 장부와 두 훅 설정이 어긋나면 막는다(2026-12-11 묶음 1).
+  if (['knowledge/ai-pair-ledger.json', '.claude/settings.json', '.agents/hooks.json'].some((p) => stagedAcmr.includes(p))) {
+    problems.push(...findAiPairProblems(readCommittedJson, (p) => existsSync(join(projectDir, p))));
   }
 
   // 수리 기록(D-3 + 3종 교차 연결): 빈 칸·없는 단계·없는 저장 번호·메모/논의/아이디어 연결 누락을 막는다.

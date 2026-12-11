@@ -332,6 +332,24 @@ export function findMissingDiscussionComments(staged, before = []) {
 }
 
 /**
+ * 논의 그림(mindmapMd)은 화면이 마크맵(제목·목록 마크다운)으로 그린다. 흐름도(flowchart/graph) 형식을 넣으면
+ * 논의 과정 화면의 그림이 빈 칸으로 나온다(2026-12-11 한 몸 운영 논의에서 실측). 새로 올리거나 그림을 바꾼 논의만 막는다.
+ */
+export function findBadDiscussionMindmaps(staged, before = []) {
+  if (!Array.isArray(staged)) return [];
+  const prev = new Map((Array.isArray(before) ? before : []).filter((d) => d?.id).map((d) => [d.id, d.mindmapMd]));
+  const problems = [];
+  for (const d of staged) {
+    if (!d?.mindmapMd) continue;
+    if (prev.has(d.id) && prev.get(d.id) === d.mindmapMd) continue;
+    if (/^\s*(?:flowchart|graph)\b/.test(String(d.mindmapMd))) {
+      problems.push(`[논의 그림 형식 오류] ${d.id} · ${d.title}: 그림이 흐름도 형식이라 논의 과정 화면에 빈 칸으로 나옵니다 — "# 제목 / ## 묶음 / - 내용" 마크다운으로 쓰세요`);
+    }
+  }
+  return problems;
+}
+
+/**
  * 수리 기록(D-3)을 저장하기 전에 빈 칸·없는 단계·없는 저장 번호가 있는지 확인한다.
  */
 export async function findRepairRecordProblems(repairsDoc, {commitExists, beforeDoc = null, workMemos = null, discussions = null} = {}) {
@@ -817,6 +835,7 @@ async function preCommit() {
     problems.push(...await findMissingDecisionChecks(staged, readCommitted));
     problems.push(...findMissingDiscussionPlans(staged, before));
     problems.push(...findMissingDiscussionComments(staged, before));
+    problems.push(...findBadDiscussionMindmaps(staged, before));
   }
 
   // 수리 기록(D-3 + 3종 교차 연결): 빈 칸·없는 단계·없는 저장 번호·메모/논의/아이디어 연결 누락을 막는다.

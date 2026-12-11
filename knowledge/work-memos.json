@@ -2035,6 +2035,30 @@
         }
       ],
       "movedTo": "2026-12-11-plan-ai-parity-takeover"
+    },
+    {
+      "id": "bug-20261211-2",
+      "kind": "bug",
+      "title": "반영 완료 논의 3건의 그림이 화면에 빈 칸",
+      "detail": "논의 그림은 마크맵(제목·목록)으로 그리는데 2026-12-09-plan-mindmap-organic-engine, 2026-12-09-plan-system-sync-and-hooks-bugs, 2026-12-08-plan-gemini-parity 3건은 흐름도 형식이라 빈 칸으로 나온다(12/11 한 몸 운영 논의에서 같은 문제 발견·고침).",
+      "stageIds": [
+        "S_REVIEW"
+      ],
+      "createdAt": "2026-12-11T13:52:22+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "같은 문제의 한 몸 운영 논의는 12/11 마크다운으로 다시 썼고, 저장 검사(findBadDiscussionMindmaps)가 새로 올리거나 그림을 바꾸는 논의는 막는다. 남은 3건은 반영 완료라 급하지 않아 각 그림을 묶음 제목·목록으로 옮기면 된다(15~30분 짐작).",
+          "by": "AI",
+          "at": "2026-12-11T13:52:22+09:00"
+        }
+      ]
     }
   ],
   "todoComments": {
@@ -3256,6 +3280,22 @@
       "actualMin": 10,
       "memoId": "",
       "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
+    },
+    {
+      "id": "time-20261211-3",
+      "task": "모델 분업 논의를 한 몸 운영 논의에 합쳐 다시 쓰기",
+      "estimateMin": [
+        30,
+        60
+      ],
+      "startedAt": "2026-12-11T13:47:45+09:00",
+      "endedAt": "2026-12-11T13:56:27+09:00",
+      "actualMin": 9,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": ""

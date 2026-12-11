@@ -9,7 +9,7 @@ import {dirname, join} from 'node:path';
 import {
   findHardcodedMetrics, findClaimWords, findClaimWordsForFile, checkCommitMessage, addedLinesByFile, parseTestCounts,
   isMetricName, isCheckedCodeFile, isRecordFile, touchesGovernance, preCommitPlan, stagedChanges,
-  findMissingDiscussionPlans, findMissingDiscussionComments,
+  findMissingDiscussionPlans, findMissingDiscussionComments, findBadDiscussionMindmaps,
   resolveCommittedContent, findMissingStagedImports, findUnstagedCodeDirty, collectLocalImportTargets,
 } from '../commit-guard.mjs';
 
@@ -185,6 +185,19 @@ test('findClaimWordsForFile: idea-memo.md 대표님 단독 줄의 원문만 오�
   assert.ok(findClaimWordsForFile('knowledge/idea-memo.md', aiRow).length > 0);
 
   assert.ok(findClaimWordsForFile('knowledge/logs/2026-12.md', ownerRow).length > 0);
+});
+
+test('findBadDiscussionMindmaps: 흐름도 형식 논의 그림은 화면에 빈 칸이라 새로 올리거나 바꿀 때 막는다(2026-12-11)', () => {
+  const flow = {id: 'd1', title: '논의', mindmapMd: 'flowchart TD\n  A --> B'};
+  assert.equal(findBadDiscussionMindmaps([flow], []).length, 1);
+  assert.match(findBadDiscussionMindmaps([flow], [])[0], /논의 그림 형식 오류/);
+  assert.equal(findBadDiscussionMindmaps([{...flow, mindmapMd: 'graph LR\n A-->B'}], []).length, 1);
+  // 그림을 안 바꾼 옛 논의는 막지 않는다
+  assert.deepEqual(findBadDiscussionMindmaps([flow], [flow]), []);
+  // 바꿨는데 여전히 흐름도면 막는다
+  assert.equal(findBadDiscussionMindmaps([flow], [{...flow, mindmapMd: 'flowchart LR\n X'}]).length, 1);
+  // 마크다운은 통과
+  assert.deepEqual(findBadDiscussionMindmaps([{...flow, mindmapMd: '# 제목\n## 묶음\n- 내용'}], []), []);
 });
 
 test('findMissingDiscussionComments: 새로 올리는 큰 구조 논의에 초기 대화 맥락 코멘트가 비어 있으면 막는다(2026-12-08)', () => {

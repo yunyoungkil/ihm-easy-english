@@ -2319,9 +2319,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-11T22:37:56+09:00",
+      "evidence": "f3021a05 findBrokenChecksForStaged. 메인 재현(묶음 B 결정 시험 이름 바꿈→1건, 그대로→0건)과 새 대화 검사 35e2095f 재현(blog-check-post 시험 글 지움→1건, 그대로 0, 상관없는 파일 0) 통과",
       "route": "now",
       "comments": [
         {
@@ -2383,6 +2383,78 @@
           "text": "한도는 일부러 걸 수 없어 다음에 실제로 걸릴 때 확인. 걸린 뒤 첫 대화에서 npm run note -- list로 바로 볼 수 있음.",
           "by": "AI",
           "at": "2026-12-11T22:02:13+09:00"
+        }
+      ]
+    },
+    {
+      "id": "bug-20261211-7",
+      "kind": "bug",
+      "title": "하던 일 쪽지가 이 PC에서는 늘 '이 PC에서 이어야 함'이 됨(묶음 5 검사 지적 1)",
+      "detail": "쪽지의 '저장 안 한 파일'이 대화와 무관한 변경(대화 전부터 남은 영상 작업 찌꺼기·.env.example·훅이 늘 고치는 활동 기록·지도 산출물) 109개까지 세서 이 PC 쪽지가 늘 '이 PC에서'가 됨 → 다른 PC가 끝난 일도 못 이어받음. 메인이 실제 저장소에서 재현(unsaved 109개, 올리지 않은 커밋 0).",
+      "stageIds": [
+        "S_REVIEW"
+      ],
+      "createdAt": "2026-12-11T22:34:43+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "done",
+      "doneAt": "2026-12-11T22:37:45+09:00",
+      "evidence": "e213dd80: 저장 안 한 파일을 대화 구간에 바뀐 것만 세고 활동 기록·지도 산출물을 거름, 올리지 않은 커밋은 판정에서 뺌. 실제 저장소 재현 무관한 변경 109개→0개, 시험(work-note.test.mjs changedInWindow·실제 PC 모양 흉내) 통과, npm test 1666/0",
+      "route": "now",
+      "comments": [
+        {
+          "text": "채택. 저장 안 한 파일을 그 대화 구간에 바뀐 것만 세고, 활동 기록·지도 산출물을 거르개에 더하고, 올리지 않은 커밋은 쪽지와 함께 올라가므로 '이 PC에서' 판정에서 뺌.",
+          "by": "AI",
+          "at": "2026-12-11T22:34:43+09:00"
+        }
+      ]
+    },
+    {
+      "id": "bug-20261211-8",
+      "kind": "bug",
+      "title": "다른 PC에서 닫은 하던 일 쪽지가 원래 PC로 안 감(묶음 5 검사 지적 2)",
+      "detail": "자동 올리기가 '이 PC가 만든 쪽지만' 받아서, PC-B가 PC-A 쪽지를 이어받아 닫아도 커밋·푸시가 안 되고(ok:true라 실패도 안 보임) PC-A 안내판에 끝난 일이 '넘겨받을 일'로 계속 뜸.",
+      "stageIds": [
+        "S_REVIEW"
+      ],
+      "createdAt": "2026-12-11T22:34:48+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "done",
+      "doneAt": "2026-12-11T22:37:51+09:00",
+      "evidence": "e213dd80: 자동 올리기가 쪽지 모양 파일은 어느 PC 것이든 받음(isWorkNotePath). 두 복제본 시험(PC-A 쪽지를 PC-B가 닫고 올림→PC-A 받으면 열린 쪽지 0) 통과, npm test 1666/0",
+      "route": "now",
+      "comments": [
+        {
+          "text": "채택. 쪽지 모양 파일은 어느 PC 것이든 올리게(쪽지는 한 번 쓰고 상태 줄만 바뀌어 부딪힐 일이 거의 없음). 두 복제본 흉내를 시험으로 굳힘.",
+          "by": "AI",
+          "at": "2026-12-11T22:34:48+09:00"
+        }
+      ]
+    },
+    {
+      "id": "bug-20261211-9",
+      "kind": "bug",
+      "title": "새 대화 첫 도장(검사)이 한 번은 늘 막힘 — '기록 형식이 바뀌었을 수 있다'는 엉뚱한 안내",
+      "detail": "검사 새 대화의 첫 명령 route-slip stamp --role=review가 첫 답이 대화 기록에 들어가기 전이라 문지기가 모델·강도를 못 읽고 '기록 위치나 형식이 바뀌었을 수 있습니다'로 막음. 같은 명령을 한 번 더 부르면 찍힘. 묶음 3 검사(dd5c1a16)·묶음 5 검사(35e2095f) 두 번 연속.",
+      "stageIds": [
+        "S_REVIEW"
+      ],
+      "createdAt": "2026-12-11T22:35:05+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "두 번 연속이라 올림. 고칠 길(짐작 20~40분): 기록에 아직 답이 없으면 막는 글을 '첫 답이 기록되기 전이라 아직 못 읽음 — 한 줄 답한 뒤 다시'로 바꾸거나, 클로드 대화 시작 훅 입력의 model과 훅 입력 effort를 대화별로 남겨 대신 읽기. 묶음 2-5(서명과 실제 모델 대조)가 같은 모델 읽기 부품을 쓰니 그 길 안내에 같이 넣는다.",
+          "by": "AI",
+          "at": "2026-12-11T22:35:05+09:00"
         }
       ]
     }
@@ -3778,11 +3850,29 @@
         120
       ],
       "startedAt": "2026-12-11T21:30:53+09:00",
-      "endedAt": null,
-      "actualMin": null,
+      "endedAt": "2026-12-11T22:38:02+09:00",
+      "actualMin": 67,
       "memoId": "",
       "pc": "DESKTOP-UA9AKL2",
-      "ai": "Claude Opus 5.5"
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
+    },
+    {
+      "id": "time-20261211-14",
+      "task": "묶음 5 검사 지적 2건 사실 확인·고침·마감",
+      "estimateMin": [
+        20,
+        45
+      ],
+      "startedAt": "2026-12-11T22:31:00+09:00",
+      "endedAt": "2026-12-11T22:38:03+09:00",
+      "actualMin": 7,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
     }
   ],
   "ideaComments": {

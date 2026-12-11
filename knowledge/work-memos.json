@@ -2328,6 +2328,11 @@
           "text": "고치는 법: 커밋 검사가 담긴 시험 파일이 있으면 그 파일을 check.by로 가리키는 결정의 has 글이 새 파일에 아직 있는지도 본다(commit-guard findMissingDecisionChecks를 담긴 파일 기준으로도 부르기, 20~40분 짐작). 다음 묶음 커밋 전에 같이 처리.",
           "by": "AI",
           "at": "2026-12-11T19:14:20+09:00"
+        },
+        {
+          "text": "묶음 5 커밋 f3021a05에서 고침(commit-guard findBrokenChecksForStaged): 오늘 실제 사례(묶음 B 결정이 가리키던 시험 이름을 바꿈)를 다시 돌려 이름을 바꾸면 문제 1개·그대로면 0개 확인. 새 대화 검사 뒤 닫음.",
+          "by": "AI",
+          "at": "2026-12-11T22:02:31+09:00"
         }
       ]
     },
@@ -2353,6 +2358,31 @@
           "text": "검사(dd5c1a16) 지적 0건이었지만 두 가지는 이 PC·이 대화에서 볼 수 없어 실전으로 확인. 각 5~15분 짐작.",
           "by": "AI",
           "at": "2026-12-11T21:13:55+09:00"
+        }
+      ]
+    },
+    {
+      "id": "test-20261211-7",
+      "kind": "test",
+      "title": "묶음 5 실전 확인: 한도에 걸린 AI의 하던 일 쪽지가 생기고 다른 AI가 이어받는지",
+      "detail": "① 클로드가 5시간·세션 한도에 걸릴 때 StopFailure 훅이 실제로 돌아 knowledge/handoff/work-notes/에 쪽지가 생기는지(공식 안내엔 한도→StopFailure가 안 적혀 있음) ② 제미나이가 토큰이 바닥날 때 멈춤 이유가 MAX_TOKEN_BUDGET_EXCEEDED인지 ERROR인지, 쪽지가 생기는지 ③ 훅이 안 돌았어도 다음 대화 시작 때 상대 AI 기록을 읽어 쪽지를 대신 쓰고 안내판에 '넘겨받을 일'이 뜨는지 ④ 이어받은 AI가 npm run note -- done으로 닫는지.",
+      "stageIds": [
+        "S_REVIEW"
+      ],
+      "createdAt": "2026-12-11T22:02:13+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "checkOn": "2026-12-15",
+      "route": "now",
+      "comments": [
+        {
+          "text": "한도는 일부러 걸 수 없어 다음에 실제로 걸릴 때 확인. 걸린 뒤 첫 대화에서 npm run note -- list로 바로 볼 수 있음.",
+          "by": "AI",
+          "at": "2026-12-11T22:02:13+09:00"
         }
       ]
     }
@@ -3739,6 +3769,20 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": ""
+    },
+    {
+      "id": "time-20261211-13",
+      "task": "묶음 5 넘겨받기(멈춘 순간 쪽지·상대 AI 기록 읽기·규칙 한 줄) + bug-20261211-6",
+      "estimateMin": [
+        60,
+        120
+      ],
+      "startedAt": "2026-12-11T21:30:53+09:00",
+      "endedAt": null,
+      "actualMin": null,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5"
     }
   ],
   "ideaComments": {

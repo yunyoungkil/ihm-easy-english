@@ -2116,6 +2116,60 @@
           "text": "새벽 데이터 올리기도 같은 방식이라 같은 일이 조용히 날 수 있다. safe-pull이 받은 뒤 이번에 생긴 autostash가 남아 있으면 '받기 완료'라 하지 말고 다시 적용을 시도하고, 안 되면 실패로 크게 알리게 고친다. 시험: 임시 저장소에서 다시 적용이 막히는 상황을 만들어 실패로 나오는지(30~60분 짐작).",
           "by": "AI",
           "at": "2026-12-11T14:26:06+09:00"
+        },
+        {
+          "text": "12/11 15:44 재발: 묶음 8 푸시 전 받기에서 같은 일(받기 완료라 했지만 새 autostash가 stash@{0}으로 남고 손대지 않은 로컬 파일 5개가 작업 폴더에서 사라짐). 같은 방식으로 복구(생성 파일 되돌림 → stash apply → 자동 인수인계 2줄 다시 붙임), 안전 사본 stash@{0}·{1}은 지우지 않고 둠. 하루 두 번 재현돼 새벽 자동 받기에도 같은 위험이 있으므로 묶음 4 앞에 먼저 고치는 것이 맞다.",
+          "by": "AI",
+          "at": "2026-12-11T15:45:24+09:00"
+        }
+      ]
+    },
+    {
+      "id": "test-20261211-2",
+      "kind": "test",
+      "title": "묶음 8 문지기·안내판 실전 확인(제미나이 검사 대화가 첫 실전)",
+      "detail": "제미나이 Neon XHigh 새 대화에서 검사 첫 명령(stamp --role=review)이 제미나이 문지기를 실제로 지나가는지: 훅 transcriptPath로 모델을 읽는지(못 읽으면 brain 경로로), production-gate의 allow와 model-gate의 deny가 겹칠 때 deny가 이기는지, 답하기 전 안내판(injectSteps user_markdown)이 대표님 화면에 보이는지, 클로드 안내판(systemMessage)이 대표님 화면에 보이는지",
+      "stageIds": [
+        "S_REVIEW"
+      ],
+      "createdAt": "2026-12-11T15:44:50+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "checkOn": "2026-12-12",
+      "comments": [
+        {
+          "text": "처리 방식: 대표님이 제미나이 새 대화에 검사 글을 붙여 넣으면 그 대화의 첫 명령이 곧 실전 시험이다. 결과 파일(.review.md)과 도장 파일에 제미나이 review 도장(neon·xhigh·제미나이 대화 번호)이 찍혔는지로 판정하고, 안 찍혔으면 훅 입력 이름·경로부터 본다.",
+          "by": "AI",
+          "at": "2026-12-11T15:45:20+09:00"
+        }
+      ]
+    },
+    {
+      "id": "bug-20261211-4",
+      "kind": "bug",
+      "title": "자동 인수인계가 커밋 모델을 첫 서명으로 적음",
+      "detail": "12/11 메인 Opus가 만든 커밋(서명 Sonnet+Opus)을 handoff-auto가 'Claude Sonnet 5.5 · 커밋'으로 기록. 실제 커밋한 모델은 대화 기록(model-stamp)으로 읽어야 함 — 묶음 2-5(커밋 서명과 실제 모델 대조)와 같은 부품",
+      "stageIds": [
+        "S_REVIEW"
+      ],
+      "createdAt": "2026-12-11T15:44:54+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "discussion",
+      "movedTo": "2026-12-11-plan-ai-parity-takeover",
+      "comments": [
+        {
+          "text": "처리 방식: 묶음 2-5(커밋 서명과 실제 모델 대조)에서 같이 고친다. 8A의 대화 기록 읽기 부품(model-stamp)이 이미 있어 handoff-auto가 첫 서명 대신 그 부품으로 실제 모델을 적으면 된다(10~15분 짐작). 계정·데이터 위험은 없고 기록 정확도 문제라 지금 따로 고치지 않는다.",
+          "by": "AI",
+          "at": "2026-12-11T15:45:16+09:00"
         }
       ]
     }
@@ -3431,11 +3485,13 @@
         60
       ],
       "startedAt": "2026-12-11T15:26:09+09:00",
-      "endedAt": null,
-      "actualMin": null,
+      "endedAt": "2026-12-11T15:44:50+09:00",
+      "actualMin": 19,
       "memoId": "",
       "pc": "DESKTOP-UA9AKL2",
-      "ai": "Claude Opus 5.5"
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": "8B 본 구현 + 고침 1(메인 대조에서 설계 탓 2건: 보조 에이전트 도장 거짓·쓰기 검사 너무 넓음) + 받기 사고 복구 포함"
     }
   ],
   "ideaComments": {

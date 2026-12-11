@@ -2264,9 +2264,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Gemini 4 Neon",
       "source": "auto-test:session-hook",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-12T01:09:31+09:00",
+      "evidence": "세션 시작 훅(claude, 2026-12-11T16:00:25.834Z) 1.48초 정상 응답 자동 확인",
       "checkOn": "2026-12-12",
       "route": "now",
       "comments": [
@@ -2446,9 +2446,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-11T23:38:21+09:00",
+      "evidence": "9916ae9a 실전: 묶음 2 검사 새 대화(3befb8a0)의 첫 명령 stamp --role=review가 한 번에 '도장 확인: 검사 · 클로드 opus · 엑스트라 높음'(14:24:30 호출 → 14:24:33 결과, 다시 읽기 대기 포함). 묶음 3·5 검사 때는 첫 번에 막혔음",
       "route": "now",
       "comments": [
         {

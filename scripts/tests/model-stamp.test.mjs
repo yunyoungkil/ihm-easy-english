@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os';
 import {dirname, join, resolve} from 'node:path';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
-import {describeCurrent, effortRank, geminiTranscriptPath, loadTiers, meetsTier, normalizeDisplayName, normalizeModel, readClaudeCurrent, readGeminiCurrent, readTail} from '../model-stamp.mjs';
+import {describeCurrent, effortRank, geminiTranscriptPath, loadTiers, meetsTier, normalizeDisplayName, normalizeModel, readClaudeCurrent, readFirstUserText, readGeminiCurrent, readTail} from '../model-stamp.mjs';
 
 const projectDir = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const tiers = loadTiers(projectDir);
@@ -66,12 +66,12 @@ test('readGeminiCurrent: 기록의 마지막 모델 문자열과 대화 번호�
     const file = geminiTranscriptPath('abc-123', dir);
     assert.ok(file.includes('brain'));
     mkdirSync(dirname(file), {recursive: true});
-    writeFileSync(file, '{"role":"model","model":"gemini-4-neon-high","text":"a"}\n{"role":"model","model":"gemini-4-neon-xhigh","text":"b"}\n');
+    writeFileSync(file, '{"type":"PLANNER_RESPONSE","step_index":1,"model":"gemini-4-neon-high","content":"a"}\n{"type":"PLANNER_RESPONSE","step_index":2,"model":"gemini-4-neon-xhigh","content":"b"}\n');
     const cur = readGeminiCurrent(file);
     assert.deepEqual([cur.app, cur.family, cur.effort, cur.session, cur.at], ['gemini', 'neon', 'xhigh', 'abc-123', null]);
     assert.equal(readGeminiCurrent(join(dir, '없는.jsonl')), null);
     const none = join(dir, 'none.jsonl');
-    writeFileSync(none, '{"role":"user"}\n');
+    writeFileSync(none, '{"type":"USER_INPUT","step_index":0,"content":"안녕"}\n');
     assert.equal(readGeminiCurrent(none), null);
   } finally {
     rmSync(dir, {recursive: true, force: true});
@@ -95,22 +95,104 @@ test('readGeminiCurrent: 마지막 답 뒤에 대표님이 모델을 바꾼 줄�
   try {
     const file = geminiTranscriptPath('chg-1', dir);
     mkdirSync(dirname(file), {recursive: true});
-    const change = '{"role":"user","text":"The user changed setting `Model Selection` from Gemini 4 Neon (High) to Gemini 4 Neon (XHigh)."}';
-    writeFileSync(file, '{"role":"model","model":"gemini-4-neon-high","text":"a"}\n' + change + '\n');
+    const settingsLine = (from, to) => JSON.stringify({type: 'USER_INPUT', source: 'USER_EXPLICIT', content: `<USER_SETTINGS_CHANGE>\nThe user changed setting \`Model Selection\` from ${from} to ${to}. Do not mention this.\n</USER_SETTINGS_CHANGE>`});
+    const change = settingsLine('Gemini 4 Neon (High)', 'Gemini 4 Neon (XHigh)');
+    writeFileSync(file, '{"type":"PLANNER_RESPONSE","model":"gemini-4-neon-high","content":"a"}\n' + change + '\n');
     const cur = readGeminiCurrent(file);
     assert.deepEqual([cur.app, cur.family, cur.effort, cur.session], ['gemini', 'neon', 'xhigh', 'chg-1']);
     // 바꾼 줄이 마지막 답보다 앞이면 답의 모델이 맞다
     const older = geminiTranscriptPath('chg-2', dir);
     mkdirSync(dirname(older), {recursive: true});
-    writeFileSync(older, change + '\n{"role":"model","model":"gemini-4-hydrogen-high","text":"b"}\n');
+    writeFileSync(older, change + '\n{"type":"PLANNER_RESPONSE","model":"gemini-4-hydrogen-high","content":"b"}\n');
     const cur2 = readGeminiCurrent(older);
     assert.deepEqual([cur2.family, cur2.effort], ['hydrogen', 'high']);
     // 답이 하나도 없고 바꾼 줄만 있어도 읽는다
     const only = geminiTranscriptPath('chg-3', dir);
     mkdirSync(dirname(only), {recursive: true});
-    writeFileSync(only, '{"role":"user","text":"The user changed setting `Model Selection` from None to Gemini 4 Neon (High)."}\n');
+    writeFileSync(only, settingsLine('None', 'Gemini 4 Neon (High)') + '\n');
     const cur3 = readGeminiCurrent(only);
     assert.deepEqual([cur3.family, cur3.effort], ['neon', 'high']);
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
+});
+
+const tmpGemini = (lines) => {
+  const dir = mkdtempSync(join(tmpdir(), 'ms-gem-line-'));
+  const file = geminiTranscriptPath('line-1', dir);
+  mkdirSync(dirname(file), {recursive: true});
+  writeFileSync(file, lines.map((l) => (typeof l === 'string' ? l : JSON.stringify(l))).join('\n') + '\n');
+  return {dir, file};
+};
+const planner = (model, step) => ({type: 'PLANNER_RESPONSE', step_index: step, model, content: '답'});
+const CHANGE_TEXT = (from, to) => `The user changed setting \`Model Selection\` from ${from} to ${to}.`;
+
+test('readGeminiCurrent: 도구 출력(GENERIC) 속 모델 바꾸기 글은 보지 않는다', () => {
+  const {dir, file} = tmpGemini([
+    planner('gemini-4-neon-xhigh', 1),
+    {type: 'GENERIC', step_index: 2, content: CHANGE_TEXT('None', 'Gemini 4 Neon (High)')},
+  ]);
+  try {
+    const cur = readGeminiCurrent(file);
+    assert.deepEqual([cur.family, cur.effort], ['neon', 'xhigh']);
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
+});
+
+test('readGeminiCurrent: 도구 출력 속 model 칸·모델 이름 글자는 보지 않는다', () => {
+  const {dir, file} = tmpGemini([
+    planner('gemini-4-hydrogen-medium', 1),
+    {type: 'GENERIC', step_index: 2, content: '{"model":"gemini-4-neon-xhigh"} 지금 Gemini 4 Neon (XHigh) 입니다'},
+    {type: 'PLANNER_RESPONSE', step_index: 3, content: 'Model Selection from None to Gemini 4 Neon (XHigh)'},
+  ]);
+  try {
+    const cur = readGeminiCurrent(file);
+    assert.deepEqual([cur.family, cur.effort], ['hydrogen', 'medium']);
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
+});
+
+test('readGeminiCurrent: 마지막 답 뒤 USER_INPUT의 설정 바꾸기 블록이 더 뒤면 그 모델이다', () => {
+  const {dir, file} = tmpGemini([
+    planner('gemini-4-neon-high', 1),
+    {type: 'USER_INPUT', source: 'USER_EXPLICIT', step_index: 2, content: `<USER_SETTINGS_CHANGE>\n${CHANGE_TEXT('Gemini 4 Neon (High)', 'Gemini 4 Neon (XHigh)')} Do not mention.\n</USER_SETTINGS_CHANGE>`},
+    '{깨진 줄',
+  ]);
+  try {
+    const cur = readGeminiCurrent(file);
+    assert.deepEqual([cur.family, cur.effort], ['neon', 'xhigh']);
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
+});
+
+test('readFirstUserText: 제미나이는 첫 USER_INPUT, 클로드는 첫 사용자 글(메타 건너뜀·압축 뒤는 compacted)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ms-first-'));
+  const write = (name, rows) => {
+    const f = join(dir, name);
+    writeFileSync(f, rows.map((r) => JSON.stringify(r)).join('\n') + '\n');
+    return f;
+  };
+  try {
+    const g = write('g.jsonl', [{type: 'SYSTEM_MESSAGE', content: 'x'}, {type: 'USER_INPUT', step_index: 0, content: '첫 글'}, {type: 'USER_INPUT', step_index: 5, content: '둘째 글'}]);
+    assert.deepEqual(readFirstUserText(g, 'gemini'), {text: '첫 글', compacted: false});
+
+    const cStr = write('c1.jsonl', [{type: 'user', message: {role: 'user', content: '문자열 글'}}]);
+    assert.deepEqual(readFirstUserText(cStr, 'claude'), {text: '문자열 글', compacted: false});
+    const cArr = write('c2.jsonl', [{type: 'user', message: {role: 'user', content: [{type: 'tool_result', content: 'x'}]}}, {type: 'user', message: {role: 'user', content: [{type: 'text', text: '가'}, {type: 'text', text: '나'}]}}]);
+    assert.deepEqual(readFirstUserText(cArr, 'claude'), {text: '가\n나', compacted: false}, 'tool_result뿐인 줄은 건너뛰고 text 조각을 잇는다');
+    const cMeta = write('c3.jsonl', [{type: 'user', isMeta: true, message: {role: 'user', content: '메타'}}, {type: 'assistant', message: {model: 'claude-opus-5-5'}}, {type: 'user', message: {role: 'user', content: '진짜 첫 글'}}]);
+    assert.equal(readFirstUserText(cMeta, 'claude').text, '진짜 첫 글');
+    const cCompact = write('c4.jsonl', [{type: 'user', isCompactSummary: true, message: {role: 'user', content: '요약'}}, {type: 'user', message: {role: 'user', content: '다음'}}]);
+    assert.equal(readFirstUserText(cCompact, 'claude').compacted, true);
+
+    assert.equal(readFirstUserText(join(dir, '없는.jsonl'), 'claude'), null);
+    assert.equal(readFirstUserText('', 'claude'), null);
+    const none = write('n.jsonl', [{type: 'assistant', message: {model: 'claude-opus-5-5'}}]);
+    assert.equal(readFirstUserText(none, 'claude'), null);
+    assert.equal(readFirstUserText(none, 'gemini'), null);
   } finally {
     rmSync(dir, {recursive: true, force: true});
   }

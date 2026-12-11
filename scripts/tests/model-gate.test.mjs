@@ -6,9 +6,9 @@ import {tmpdir} from 'node:os';
 import {dirname, join, resolve} from 'node:path';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
-import {boardSignature, buildBoard, buildGuide, decideTool, findRouteCommand, findSlipInText, parseHookInput, runHook} from '../model-gate.mjs';
+import {BOARD_RELAY_AGY, NEW_CHAT_MARKER, boardSignature, buildBoard, buildGuide, decideTool, findRouteCommand, findSlipInText, parseHookInput, runHook} from '../model-gate.mjs';
 import {loadTiers, meetsTier} from '../model-stamp.mjs';
-import {SECTION_TITLES, SLIP_DIR, listSlips, readStamps, slipStatus, stampsPathOf, writeStamp} from '../route-slip.mjs';
+import {SECTION_TITLES, SLIP_DIR, buildHandoffText, listSlips, readStamps, slipStatus, stampsPathOf, writeStamp} from '../route-slip.mjs';
 
 const repoDir = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const tiers = loadTiers(repoDir);
@@ -176,7 +176,8 @@ test('decideTool: stamp --role=review는 설계 도장 뒤, 다른 대화창, �
   const dir = makeProject();
   try {
     const slip = makeSlip(dir, 'zz-review');
-    const base = {projectDir: dir, tiers, now: NOW};
+    const fresh = () => ({text: `${NEW_CHAT_MARKER} — 검사 글`, compacted: false});
+    const base = {projectDir: dir, tiers, now: NOW, readFirst: fresh};
     const cmd = `node scripts/route-slip.mjs stamp ${slip.rel} --role=review`;
     const none = decideTool(geminiRun(cmd), {...base, readCurrent: fake('gemini', 'neon', 'xhigh', 'G-other')});
     assert.equal(none.action, 'deny');
@@ -199,6 +200,23 @@ test('decideTool: stamp --role=review는 설계 도장 뒤, 다른 대화창, �
     const ok = decideTool(geminiRun(cmd), {...base, readCurrent: fake('gemini', 'neon', 'xhigh', 'G-other')});
     assert.equal(ok.action, 'stamp');
     assert.deepEqual([ok.stamp.role, ok.stamp.step, ok.stamp.app, ok.stamp.family, ok.stamp.effort, ok.stamp.session, ok.stamp.via], ['review', 'start', 'gemini', 'neon', 'xhigh', 'G-other', 'gemini-hook']);
+
+    // 검사 글로 시작한 새 대화인지: 표시 없음 · 압축 뒤 이어진 대화 · 못 읽음은 막는다
+    const okCur = fake('gemini', 'neon', 'xhigh', 'G-other');
+    const noMark = decideTool(geminiRun(cmd), {...base, readCurrent: okCur, readFirst: () => ({text: '앞 대화에서 이어서 검사해 줘', compacted: false})});
+    assert.equal(noMark.action, 'deny');
+    assert.match(noMark.message, /새 대화가 아닙니다/);
+    assert.match(noMark.message, /Gemini 4 Neon \(XHigh\)/);
+    assert.match(noMark.message, new RegExp(NEW_CHAT_MARKER));
+    const compact = decideTool(geminiRun(cmd), {...base, readCurrent: okCur, readFirst: () => ({text: NEW_CHAT_MARKER, compacted: true})});
+    assert.equal(compact.action, 'deny');
+    assert.match(compact.message, /새 대화가 아닙니다/);
+    const unread = decideTool(geminiRun(cmd), {...base, readCurrent: okCur, readFirst: () => null});
+    assert.equal(unread.action, 'deny');
+    assert.match(unread.message, /새 대화가 아닙니다/);
+    const thrown = decideTool(geminiRun(cmd), {...base, readCurrent: okCur, readFirst: () => { throw new Error('읽기 고장'); }});
+    assert.equal(thrown.action, 'deny', '첫 글을 읽다 고장 나도 도장은 안 찍는다');
+    assert.equal(decideTool(geminiRun(cmd), {...base, readCurrent: okCur}).action, 'stamp');
 
     const missingSlip = decideTool(claudeBash('node scripts/route-slip.mjs stamp 없는-길-안내 --role=review'), {...base, readCurrent: fake('claude', 'opus', 'xhigh')});
     assert.equal(missingSlip.action, 'pass', '길 안내 파일이 없으면 명령이 알아서 실패한다');
@@ -348,9 +366,9 @@ test('runHook: 안내판은 바뀌었을 때만 띄운다', async () => {
     const gj = JSON.parse(g1.stdout);
     assert.deepEqual(Object.keys(gj), ['injectSteps'], '제미나이 출력은 엄격 검사라 injectSteps 하나뿐이어야 한다');
     const sm = gj.injectSteps[0].systemMessage;
-    assert.deepEqual(Object.keys(sm).sort(), ['metadata', 'systemMessage']);
-    assert.deepEqual(Object.keys(sm.metadata), ['user_markdown']);
-    assert.equal(sm.systemMessage, sm.metadata.user_markdown);
+    assert.deepEqual(Object.keys(sm), ['systemMessage'], 'metadata가 있으면 주입이 통째로 무시된다');
+    assert.ok(sm.systemMessage.startsWith('[안내판 — 대표님 화면'));
+    assert.ok(sm.systemMessage.startsWith(BOARD_RELAY_AGY));
     assert.match(sm.systemMessage, /제미나이 neon/);
     assert.ok(existsSync(join(art, 'scratch', '.model-board.json')));
     const g2 = await runHook(gemRaw(0), gopts);
@@ -360,6 +378,12 @@ test('runHook: 안내판은 바뀌었을 때만 띄운다', async () => {
     rmSync(art, {recursive: true, force: true});
     rmSync(tmpState, {force: true});
   }
+});
+
+test('NEW_CHAT_MARKER는 검사 글(buildHandoffText review)에 들어 있다', () => {
+  const text = buildHandoffText({slipRel: `${SLIP_DIR}/zz.md`, to: 'review', tokens: 'both', app: 'gemini', tiers});
+  assert.ok(text.includes(NEW_CHAT_MARKER));
+  assert.ok(text.split('\n')[0].includes(NEW_CHAT_MARKER), '첫 줄에 있다');
 });
 
 test('buildBoard·boardSignature', () => {

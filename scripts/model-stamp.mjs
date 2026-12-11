@@ -103,34 +103,104 @@ export function normalizeDisplayName(name) {
   return {app: m[1].toLowerCase(), family: m[2].toLowerCase(), effort: m[3].toLowerCase(), raw: name.trim()};
 }
 
-// 기록 글에서 마지막 "model":"..."와, 그 뒤에 대표님이 모델을 바꾼 줄(`Model Selection` from X to Y)이 있는지 본다.
-function lastGeminiState(text) {
-  let model = null;
-  let modelIdx = -1;
-  for (const m of text.matchAll(/"model":"((?:gemini|claude)-[a-z0-9.\-]+)"/g)) { model = m[1]; modelIdx = m.index; }
-  let change = null;
-  let changeIdx = -1;
-  for (const m of text.matchAll(/changed setting \\?`Model Selection\\?` from .+? to ([A-Za-z][^()\n"\\]*\([A-Za-z]+\))/g)) { change = m[1]; changeIdx = m.index; }
-  return {model, modelIdx, change, changeIdx};
+// 제미나이 기록은 한 줄이 JSON 하나다. 모델 이름은 PLANNER_RESPONSE 줄의 model 칸에만, 모델 바꾸기는 USER_INPUT 줄의
+// <USER_SETTINGS_CHANGE> 블록 안에만 정식으로 있다. 도구 출력(GENERIC)이나 AI 답 글에 같은 글자가 나와도 보지 않는다.
+const SETTINGS_BLOCK_RE = /<USER_SETTINGS_CHANGE>([\s\S]*?)<\/USER_SETTINGS_CHANGE>/g;
+const MODEL_CHANGE_RE = /changed setting \\?`Model Selection\\?` from .+? to ([A-Za-z][^()\n"\\]*\([A-Za-z]+\))/g;
+
+function parseJsonLine(line) {
+  const t = line.trim();
+  if (!t) return null;
+  try {
+    const v = JSON.parse(t);
+    return v && typeof v === 'object' ? v : null;
+  } catch {
+    return null; // 깨진 줄·잘린 줄은 건너뛴다
+  }
+}
+
+// 파일에서 더 뒤에 있는 줄의 후보를 쓴다(뒤에서부터 훑어 처음 나오는 것).
+function findGeminiCurrent(text) {
+  const lines = text.split(/\r?\n/);
+  for (let i = lines.length - 1; i >= 0; i--) {
+    const entry = parseJsonLine(lines[i]);
+    if (!entry) continue;
+    if (entry.type === 'PLANNER_RESPONSE' && typeof entry.model === 'string' && /^(?:gemini|claude)-[a-z0-9.\-]+$/.test(entry.model)) {
+      return normalizeModel(entry.model);
+    }
+    if (entry.type === 'USER_INPUT' && typeof entry.content === 'string' && entry.content.includes('<USER_SETTINGS_CHANGE>')) {
+      let change = null;
+      for (const block of entry.content.matchAll(SETTINGS_BLOCK_RE)) {
+        for (const m of block[1].matchAll(MODEL_CHANGE_RE)) change = m[1];
+      }
+      const norm = change ? normalizeDisplayName(change) : null;
+      if (norm) return norm;
+    }
+  }
+  return null;
 }
 
 export function readGeminiCurrent(transcriptPath) {
-  let state;
+  let norm;
   try {
     if (!existsSync(transcriptPath)) return null;
     const tail = readTail(transcriptPath);
-    state = lastGeminiState(tail.text);
-    if (!state.model && !state.change && !tail.whole) state = lastGeminiState(readFileSync(transcriptPath, 'utf8'));
+    norm = findGeminiCurrent(tail.text);
+    if (!norm && !tail.whole) norm = findGeminiCurrent(readFileSync(transcriptPath, 'utf8'));
   } catch {
     return null;
   }
-  // 대표님이 방금 바꾼 모델이 아직 답에 반영되기 전이면 바꾼 줄이 더 늦다
-  let norm = null;
-  if (state.change && state.changeIdx > state.modelIdx) norm = normalizeDisplayName(state.change);
-  if (!norm && state.model) norm = normalizeModel(state.model);
   if (!norm) return null;
   const sess = /brain[\\/]([^\\/]+)[\\/]/.exec(transcriptPath);
   return {...norm, session: sess ? sess[1] : null, at: null};
+}
+
+// 대화 기록 앞부분 1MB(모자라면 전체)에서 첫 사용자 글을 읽는다. 못 읽으면 null, 압축 뒤 이어진 대화면 {text:'', compacted:true}.
+export const HEAD_BYTES = 1024 * 1024;
+function readHead(path, bytes = HEAD_BYTES) {
+  const fd = openSync(path, 'r');
+  try {
+    const size = fstatSync(fd).size;
+    if (size <= bytes) return {text: readFileSync(fd, 'utf8'), whole: true};
+    const buf = Buffer.alloc(bytes);
+    readSync(fd, buf, 0, bytes, 0);
+    return {text: buf.toString('utf8'), whole: false}; // 잘린 마지막 줄은 JSON으로 안 읽혀 건너뛴다
+  } finally {
+    closeSync(fd);
+  }
+}
+
+function findFirstUser(text, app) {
+  for (const line of text.split(/\r?\n/)) {
+    const entry = parseJsonLine(line);
+    if (!entry) continue;
+    if (app === 'gemini') {
+      if (entry.type === 'USER_INPUT' && typeof entry.content === 'string') return {text: entry.content, compacted: false};
+      continue;
+    }
+    if (entry.type !== 'user' || entry.isMeta) continue;
+    if (entry.isCompactSummary) return {text: '', compacted: true};
+    const c = entry.message?.content;
+    if (typeof c === 'string') return {text: c, compacted: false};
+    if (Array.isArray(c)) {
+      const parts = c.filter((b) => b?.type === 'text' && typeof b.text === 'string').map((b) => b.text);
+      if (parts.length) return {text: parts.join('\n'), compacted: false};
+    }
+  }
+  return null;
+}
+
+export function readFirstUserText(transcriptPath, app) {
+  if (isBlank(transcriptPath)) return null;
+  try {
+    if (!existsSync(transcriptPath)) return null;
+    const head = readHead(transcriptPath);
+    const found = findFirstUser(head.text, app);
+    if (found || head.whole) return found;
+    return findFirstUser(readFileSync(transcriptPath, 'utf8'), app);
+  } catch {
+    return null;
+  }
 }
 
 // 한국어 조사 은/는 (받침 있으면 은)

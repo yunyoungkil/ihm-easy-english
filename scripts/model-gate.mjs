@@ -7,7 +7,7 @@ import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {basename, dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {describeCurrent, effortRank, geminiTranscriptPath, loadTiers, meetsTier, readClaudeCurrent, readGeminiCurrent, readTail} from './model-stamp.mjs';
+import {describeCurrent, effortRank, geminiTranscriptPath, loadTiers, meetsTier, readClaudeCurrent, readFirstUserText, readGeminiCurrent, readTail} from './model-stamp.mjs';
 import {SLIP_DIR, buildHandoffText, checkSlipFilled, listSlips, readStamps, resolveSlip, slipStatus, writeStamp} from './route-slip.mjs';
 
 const REPO_DIR = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -176,6 +176,8 @@ export function readLastClaudeUserText(transcriptPath) {
 
 const STAMP_WRITE_RE = />{1,2}\s*["']?[^\s"'|;&<>]*\.stamps\.json|\bOut-File\b|\bSet-Content\b|\bAdd-Content\b|writeFile|\bsed\s+-i\b|\bcp\s|\bmv\s|\brm\s|\bRemove-Item\b|\bCopy-Item\b|\bMove-Item\b|\btee\s/i;
 const STAMP_FILE_DENY = '도장 파일은 문지기 장치만 씁니다. 손으로 쓴 도장은 믿을 수 없어 막았습니다.';
+// buildHandoffText의 검사 글 첫 줄에 있는 글자(시험으로 못 박음). 검사 도장은 이 글로 시작한 새 대화에서만 찍는다.
+export const NEW_CHAT_MARKER = '새 대화에 붙여 넣습니다';
 const NEED_DESIGN_STAMP = '설계 완료 도장이 없는 길 안내입니다 — 설계한 대화에서 ready부터.';
 
 function defaultReadCurrent(input) {
@@ -203,7 +205,15 @@ function slipPathOf(arg, projectDir) {
   }
 }
 
-export function decideTool(input, {projectDir = REPO_DIR, tiers, now, readCurrent = defaultReadCurrent} = {}) {
+// 이 대화의 첫 사용자 글. 제미나이는 transcriptPath로 못 읽으면 대화 번호로 만든 기본 경로를 쓴다.
+function defaultReadFirst(input) {
+  const app = input.agy ? 'gemini' : 'claude';
+  let first = isBlank(input.transcriptPath) ? null : readFirstUserText(input.transcriptPath, app);
+  if (!first && input.agy && input.conversationId) first = readFirstUserText(geminiTranscriptPath(input.conversationId), app);
+  return first;
+}
+
+export function decideTool(input, {projectDir = REPO_DIR, tiers, now, readCurrent = defaultReadCurrent, readFirst = defaultReadFirst} = {}) {
   const pass = {action: 'pass'};
   if (!input) return pass;
   const tierTable = tiers ?? loadTiers(projectDir);
@@ -264,11 +274,17 @@ export function decideTool(input, {projectDir = REPO_DIR, tiers, now, readCurren
       if (!check.ok) return guide(route.role, current, check);
       const session = current.session ?? input.session;
       if (route.role === 'review') {
+        const slipRel = `${SLIP_DIR}/${basename(slipPath)}`;
         const used = doc.stamps.filter((s) => (s.role === 'design' || s.role === 'implement') && !isBlank(s.session)).map((s) => s.session);
         if (!isBlank(session) && used.includes(session)) {
-          const slipRel = `${SLIP_DIR}/${basename(slipPath)}`;
           const text = buildHandoffText({slipRel, to: 'review', tokens: 'both', app: current.app, tiers: tierTable});
           return {action: 'deny', message: `이 창은 이 길 안내를 설계(또는 구현)한 창입니다. 새 대화를 열고 아래 글만 붙여 넣으세요.\n${text}`};
+        }
+        // 검사는 '검사 글로 시작한 새 대화'에서만: 앞 흐름이 섞이지 않게 하는 것이 새 대화의 목적이다
+        const first = safeRead(readFirst, input);
+        if (!first || first.compacted || typeof first.text !== 'string' || !first.text.includes(NEW_CHAT_MARKER)) {
+          const text = buildHandoffText({slipRel, to: 'review', tokens: 'both', app: current.app, tiers: tierTable});
+          return {action: 'deny', message: `이 대화는 검사 글로 시작한 새 대화가 아닙니다 — 앞 대화의 흐름이 검사에 섞입니다. 새 대화를 열고 아래 글만 붙여 넣으세요.\n${text}`};
         }
       }
       return {
@@ -305,6 +321,8 @@ export function decideTool(input, {projectDir = REPO_DIR, tiers, now, readCurren
 // ───────── 안내판 ─────────
 
 const WAIT_TEXT = {ready: '구현 기다림', implemented: '검사 기다림', reviewed: '마감 기다림'};
+
+export const BOARD_RELAY_AGY = '[안내판 — 대표님 화면에는 접힌 시스템 글로만 보이거나 안 보일 수 있습니다. 이번 답 맨 위에 아래 안내판을 그대로 옮겨 보여 준 뒤 본론을 시작하세요. 붙여 넣을 글이 있으면 복사용 한 덩어리로.]';
 
 export const BOARD_RELAY = '[안내판 — 대표님 화면(편집기 안 클로드 창)에는 이 글이 안 보입니다. 이번 답 맨 위에 아래 안내판을 그대로 옮겨 보여 준 뒤 본론을 시작하세요. 붙여 넣을 글이 있으면 복사용 한 덩어리로.]';
 
@@ -352,7 +370,7 @@ function saveBoardSignature(path, signature) {
 
 // ───────── 훅 실행 ─────────
 
-export async function runHook(raw, {projectDir = REPO_DIR, now, readCurrent = defaultReadCurrent, board = false, agy = false} = {}) {
+export async function runHook(raw, {projectDir = REPO_DIR, now, readCurrent = defaultReadCurrent, readFirst = defaultReadFirst, board = false, agy = false} = {}) {
   let input = null;
   try {
     input = parseHookInput(raw);
@@ -369,14 +387,15 @@ export async function runHook(raw, {projectDir = REPO_DIR, now, readCurrent = de
       const text = buildBoard({current, slips, tiers});
       saveBoardSignature(statePath, signature);
       if (input.agy) {
-        return {stdout: JSON.stringify({injectSteps: [{systemMessage: {systemMessage: text, metadata: {user_markdown: text}}}]}), stderr: '', code: 0};
+        // 제미나이 출력은 엄격 검사: metadata 칸이 있으면 주입이 통째로 무시된다(12/11 실측). injectSteps·systemMessage 하나씩만.
+        return {stdout: JSON.stringify({injectSteps: [{systemMessage: {systemMessage: `${BOARD_RELAY_AGY}\n${text}`}}]}), stderr: '', code: 0};
       }
       // 편집기 안 클로드 창은 이 훅의 systemMessage를 대표님 화면에 띄우지 않는다(12/11 대표님 확인, 같은 신고 여럿: claudeissues.com 78266·47692).
       // 그래서 AI에게 붙는 글에 "답 맨 위에 그대로 옮겨 보여 주라"를 함께 넣는다. 터미널 클로드에서는 systemMessage가 그대로 보인다.
       return {stdout: JSON.stringify({systemMessage: text, hookSpecificOutput: {hookEventName: 'UserPromptSubmit', additionalContext: `${BOARD_RELAY}\n${text}`}}), stderr: '', code: 0};
     }
 
-    const decision = decideTool(input, {projectDir, tiers, now: nowIso(now), readCurrent});
+    const decision = decideTool(input, {projectDir, tiers, now: nowIso(now), readCurrent, readFirst});
     if (decision.action === 'stamp') {
       try {
         writeStamp(decision.slipPath, decision.stamp);

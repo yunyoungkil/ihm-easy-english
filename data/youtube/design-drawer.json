@@ -11013,6 +11013,71 @@
       "updatedAt": "2026-12-11T12:22:18.385Z",
       "externalDraft": true,
       "externalDraftAt": "2026-12-11T12:22:18.385Z"
+    },
+    {
+      "id": "dd-20261211-21",
+      "inputKind": "web",
+      "source": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference",
+      "title": "English grammar reference | LearnEnglish",
+      "intentTags": [
+        "화면 구도·레이아웃",
+        "대본·스토리텔링",
+        "블로그 글쓰기·SEO"
+      ],
+      "intent": "화면 구도·레이아웃 · 대본·스토리텔링 · 블로그 글쓰기·SEO",
+      "categories": [
+        "화면 구성",
+        "강의·노하우",
+        "블로그 글쓰기·SEO"
+      ],
+      "targetStages": [
+        "Y2",
+        "Y3",
+        "Y4",
+        "B2",
+        "E2"
+      ],
+      "status": "ready",
+      "mediaDir": "public/reference/design-drawer/dd-20261211-21",
+      "webExcerpt": "English grammar reference | LearnEnglish Skip to main content Free resources Grammar English grammar reference English grammar reference Add favourite Pronouns Pronouns are words that take the place of nouns. We often use them to avoid repeating the nouns that they refer to. Pronouns have different forms for the different ways we use them. Read more about Pronouns 288 comments Log in or register to post comments Add favourite Determiners and quantifiers Determiners and quantifiers are words we use in front of nouns. We use determiners to identify things ( this book , my sister ) and we use quantifiers to say how much or how many ( a few people , a lot of problems ). Read more about Determiners and quantifiers 264 comments Log in or register to post comments Add favourite Possessives Possessives are forms that we use to talk about possessions and relationships between things and people. They take different forms depending on how they are used. Read more about Possessives Add favourite Adjectives Adjectives are words that give more information about a noun or pronoun and can go in different positions in a sentence. Read more about Adjectives 62 comments Log in or register to post comments Add favourite Adverbials Adverbials are words that we use to give more information about a verb. They can be one word ( angrily , here ) or phrases ( at home , in a few hours ) and often say how, where, when or how often something happens or is done, though they can also have other uses. Read more about Adverbials 186 comments Log in or register to post comments Add favourite Nouns Nouns are words that give a name to people, places or things, though they can also refer to ideas and other abstract objects. Read more about Nouns 114 comments Log in or register to post comments Add favourite Verbs Verbs are words that describe an action or talk about something that happens. They take many different forms depending on their subjects, the time they refer to and other ideas we want to express Read more about Verbs 208 comments Log in or register to post comments Online courses Live classes Group and one-to-one classes with expert teachers. Self-study Learn English in your own time, at your own pace. Personal tutoring One-to-one sessions focused on a personal plan. IELTS preparation Get the score you need with private and group classes.",
+      "pastedText": "[유형] 시각·모션 레퍼런스\n\n[웹] https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference\n\n[추천 태그]\n\n고정: 화면 구도·레이아웃, 대본·스토리텔링\n\n추가: 블로그 글쓰기·SEO\n\n[핵심 원리]\n\n모든 학습 항목을 '짧은 핵심 규칙 2~3줄 → 굵게 강조된 대표 예문 3~4개 → 바로 풀어보는 확인 연습'의 일관된 3단 교과서 구조로 설계해 독자의 인지 부담을 최소화한다.\n\n긴 줄글 설명을 피하고, 예문 속에서 핵심 문법·표현 단어만 굵게(Bold) 강조해 규칙을 읽지 않고 예문만 훑어도 패턴이 눈에 들어오게 만든다.\n\n연관된 하위 주제와 난이도별 링크를 상·하단 목차로 체계적으로 묶어, 독자 1명이 관련 복습 글 2~3편을 자연스럽게 이어 읽게 하는 내부 링크 구조를 갖춘다.\n\n[가져올 기법]\n\n짧은 규칙 2줄 → 볼드 강조 예문 3개 → 즉각 확인 문제 3단 리듬: 설명 문단이 3줄을 넘지 않게 끊고, 바로 아래 예문 목록에서 핵심 표현만 굵게 처리해 스캔 가독성을 극대화하는 서재 노트 레이아웃\n\n주제별 계층 목차 + 연관 복습 글 내부 링크 묶음: 현재 다루는 표현과 직결되는 전후 개념(예: 비슷하지만 다른 표현 2~3개)을 글 하단에 깔끔한 목록으로 연결해 블로그 체류 시간과 검색 색인을 강화하는 구조\n\n[우리 식 적용 1줄] 영어 블로그(E2) '크림 서재 노트' 개별 표현 섹션에서 설명을 2~3줄 이내로 끊고, 핵심어만 굵게 강조한 짧은 예문 3개와 하단 연관 복습 글 내부 링크를 고정 틀로 유지한다.\n\n[버릴 점]\n\n영문 전용 설명과 A1·B2 같은 유럽언어공통기준(CEFR) 약어·학술 문법 용어는 3060 국내파 눈높이에 맞게 쉬운 한국어 일상 설명으로 완전히 번역·순화한다.\n\nBritish Council 고유 브랜딩, 원문 예문, 인터랙티브 퀴즈 스크립트는 저작권 안전선 ⑥에 따라 복제하지 않는다.\n\n[캡처 시점]\n\n[정지] 00:00:00 | 상단 주제별 계층 목차 인덱스: 큰 주제 아래 세부 항목을 깔끔하게 묶어 원하는 개념으로 바로 이동하게 만든 탐색 구조 (웹 본문 구조 기반 추정)\n\n[정지] 00:00:00 | 2줄 규칙 + 볼드 강조 예문 3~4개 블록: 짧은 설명 직후 핵심 단어만 굵게 표시한 예문 목록을 배치해 눈으로 패턴을 익히게 하는 본문 구도 (웹 본문 구조 기반 추정)\n\n[정지] 00:00:00 | 하단 확인 연습 + 연관 주제 내부 링크: 복습 확인 직후 관련 학습 페이지로 자연스럽게 이어 주는 하단 순환 배치 (웹 본문 구조 기반 추정)",
+      "scenes": [],
+      "picks": [],
+      "createdAt": "2026-12-11T12:22:58.216Z",
+      "analysis": {
+        "principles": [
+          "모든 학습 항목을 '짧은 핵심 규칙 2~3줄 → 굵게 강조된 대표 예문 3~4개 → 바로 풀어보는 확인 연습'의 일관된 3단 교과서 구조로 설계해 독자의 인지 부담을 최소화한다.",
+          "긴 줄글 설명을 피하고, 예문 속에서 핵심 문법·표현 단어만 굵게(Bold) 강조해 규칙을 읽지 않고 예문만 훑어도 패턴이 눈에 들어오게 만든다.",
+          "연관된 하위 주제와 난이도별 링크를 상·하단 목차로 체계적으로 묶어, 독자 1명이 관련 복습 글 2~3편을 자연스럽게 이어 읽게 하는 내부 링크 구조를 갖춘다."
+        ],
+        "translation3060": "영어 블로그(E2) '크림 서재 노트' 개별 표현 섹션에서 설명을 2~3줄 이내로 끊고, 핵심어만 굵게 강조한 짧은 예문 3개와 하단 연관 복습 글 내부 링크를 고정 틀로 유지한다.",
+        "discardPoints": [
+          {
+            "ruleId": "MANUAL",
+            "ruleName": "버릴 점",
+            "reason": "분석 제외",
+            "text": "영문 전용 설명과 A1·B2 같은 유럽언어공통기준(CEFR) 약어·학술 문법 용어는 3060 국내파 눈높이에 맞게 쉬운 한국어 일상 설명으로 완전히 번역·순화한다."
+          },
+          {
+            "ruleId": "MANUAL",
+            "ruleName": "버릴 점",
+            "reason": "분석 제외",
+            "text": "British Council 고유 브랜딩, 원문 예문, 인터랙티브 퀴즈 스크립트는 저작권 안전선 ⑥에 따라 복제하지 않는다."
+          }
+        ],
+        "capturePoints": [],
+        "principleKey": "모든 학습 항목을 짧은 핵심 규칙 2 3줄 굵게 강조된 대표 예문 3 4개 바로 풀어보는 확인 연습 의 일관된 3단 교과서 구조로 설계해 독자의 인지 부담을 최소화한다",
+        "techniques": [
+          "짧은 규칙 2줄 → 볼드 강조 예문 3개 → 즉각 확인 문제 3단 리듬: 설명 문단이 3줄을 넘지 않게 끊고, 바로 아래 예문 목록에서 핵심 표현만 굵게 처리해 스캔 가독성을 극대화하는 서재 노트 레이아웃",
+          "주제별 계층 목차 + 연관 복습 글 내부 링크 묶음: 현재 다루는 표현과 직결되는 전후 개념(예: 비슷하지만 다른 표현 2~3개)을 글 하단에 깔끔한 목록으로 연결해 블로그 체류 시간과 검색 색인을 강화하는 구조"
+        ],
+        "analyzedAt": "2026-12-11T12:22:58.216Z",
+        "analyzedBy": "제미나이 스킬(초안)"
+      },
+      "reinforcements": [],
+      "updatedAt": "2026-12-11T12:22:58.216Z",
+      "externalDraft": true,
+      "externalDraftAt": "2026-12-11T12:22:58.216Z"
     }
   ],
   "customIntents": [

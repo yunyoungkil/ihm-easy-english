@@ -8573,6 +8573,578 @@
       "duration": 1007.41,
       "capturedAt": "2026-12-11T11:16:46.115Z",
       "sourceDeleted": true
+    },
+    {
+      "id": "dd-20261211-3",
+      "inputKind": "video",
+      "source": "https://www.youtube.com/watch?v=VeQcEast2yk",
+      "title": "왜 내가 잠근 뚜껑을 내가 열지 못하는 일이 생길까?",
+      "intentTags": [
+        "화면 구도·레이아웃",
+        "모션·전환",
+        "편집 호흡",
+        "도해·인포그래픽"
+      ],
+      "intent": "화면 구도·레이아웃 · 모션·전환 · 편집 호흡 · 도해·인포그래픽",
+      "categories": [
+        "화면 구성",
+        "모션그래픽",
+        "도해·인포그래픽"
+      ],
+      "targetStages": [
+        "Y2",
+        "Y3",
+        "Y4"
+      ],
+      "status": "ready",
+      "mediaDir": "public/reference/design-drawer/dd-20261211-3",
+      "pastedText": "[유형] 시각·모션 레퍼런스\n\n[영상 주소] https://www.youtube.com/watch?v=VeQcEast2yk\n\n[추천 태그]\n\n고정: 화면 구도·레이아웃, 모션·전환, 편집 호흡\n\n추가: 도해·인포그래픽\n\n[핵심 원리]\n\n짙은 칠판 녹색 단색 배경을 전 구간에 고정해 시각적 피로도를 없애고, 흰색·노랑·파랑·분홍 등 제한된 포인트 색만으로 핵심 도해와 비교 대상을 즉각 부각한다.\n\n설명 문장마다 2~5초 단위로 2D 도해·카드·2분할 비교 화면을 끊임없이 교체하되, 하단 중앙의 어두운 반투명 바+1줄 흰색 고딕 자막 위치를 전 구간 고정해 스마트폰 가독성을 유지한다.\n\n복잡한 원리를 글로 길게 풀지 않고 '원인 4종 카드 나열 → 2분할 좌우 대조 → 배경 제거 크기 비교 → 체크리스트 확인' 순으로 시각화해 3초 안에 이해시킨다.\n\n[가져올 기법]\n\n칠판 녹색 단색 바탕 + 하단 고정 반투명 1줄 자막 바: 복잡한 배경을 비우고 어두운 녹색(#17422A 계열) 단일 배경과 최하단 어두운 반투명 박스 1줄 흰색 고딕 자막을 전 구간 유지해 시선 분산을 차단하는 기본 틀\n\n4×2 흰색 카드 순차 팝업 도감(00:00:21~00:00:23): 여러 유형이나 예시를 8개 흰색 카드 격자로 0.2초 간격 순차 팝업시켜 전체 범주를 2초 만에 한눈에 정리하는 분류 연출\n\n둥근 모서리 2열 원인 카드 + 상단 4열 축소 복습(00:00:44~00:01:02): 개별 원인을 둥근 사각 창 안에서 2열로 순차 설명한 뒤, 다음 컷 상단에 방금 설명한 4개 카드를 나란히 축소 재배치해 한 화면에서 복습·논점 전환\n\n색 분리 곡선 화살표 + 말풍선 1:1 매칭(00:01:35~00:01:44): 중앙 대상을 기준으로 좌측(청록)과 우측(분홍)의 대립 개념을 색깔 화살표와 같은 색 말풍선으로 묶어 방향·역할 차이를 직관적으로 대비\n\n배경 제거 일렬 크기 대조(00:02:03~00:02:09): 전체 도해에서 배경 윤곽을 지우고 핵심 비교 대상 4개와 색 구분 알약 라벨(노랑 vs 하늘색)만 남겨 크기·비중 격차를 즉시 체감시키는 구도\n\n압정 포스트잇 체크리스트 2단계 확인(00:02:18~00:02:29): 노란 상단 바가 달린 메모지에 조건 1·2를 차례로 띄우고 빨간 체크 표시를 찍어 단계별 조건 성립을 명확히 시각화\n\n세로 점선 2분할 동시 대조 & 부분 확대 원형 창(00:02:30~00:02:41): 화면 중앙 세로 점선으로 상반된 행동을 좌우 동시 비교하고, 핵심 부위만 좌측 상단 흰색 둥근 창으로 크게 확대해 내부 원리를 동시에 설명\n\n[우리 식 적용 1줄] 3060 국내파 영어·생활 정보 롱폼에서 어두운 단색 배경과 하단 고정 1줄 자막을 유지한 채, 헷갈리는 표현·가전 원리는 '색 분리 화살표 비교 → 배경 제거 크기 대조 → 2단계 체크리스트' 순으로 3~5초마다 도해를 바꿔가며 쉽게 풀어낸다.\n\n[버릴 점]\n\n사물궁이 고유 학사모 캐릭터, 의인화된 병·탄산·근육 캐릭터 그림, 칠판 엔드카드 고유 그래픽과 로고는 저작권 안전선 ⑥에 따라 복제하지 않는다.\n\n\"전완\", \"노뼈(Radius)\", \"자뼈(Ulna)\", \"원엎침근\", \"네모엎침근\", \"위팔두갈래근\", \"Pronation/Supination\" 같은 해부학·의학 전문용어 나열은 3060 일상어 원칙에 맞지 않으므로 쉬운 생활 표현으로 순화한다.\n\n\"궁이맛잼\", \"이건 꿀팁!\", \"까악!\", \"살려줘...\" 같은 만화식 과장 추임새와 의성어 연출은 차분한 성인 정보 채널 톤에 맞게 덜어낸다.\n\n[캡처 시점]\n\n[모션] 00:00:11~00:00:15 | 칠판 분필 밑줄 타이틀 인트로: 짙은 녹색 바탕에 흰색 굵은 제목이 차례로 뜨고 노랑·하늘색 분필 질감 밑줄이 좌→우로 그어지며 주제를 각인하는 4초 오프닝\n\n[모션] 00:00:21~00:00:23 | 4×2 흰색 카드 순차 팝업 도감: 8개 예시 카드가 윗줄부터 아랫줄로 0.2초 간격으로 차례로 팝업되며 전체 유형을 2초 만에 정리하는 격자 레이아웃\n\n[모션] 00:00:35~00:00:39 | 좌→우 화살표 전후 대비(Before & After): 좌측 정상 상황과 우측 문제 상황을 중앙 분홍 화살표 하나로 연결해 4초 만에 갈등 상황을 압축 제시\n\n[모션] 00:00:44~00:00:55 | 둥근 모서리 2열 원인 카드 순차 전개: 어두운 남색 둥근 창 안에 원인 4가지를 2개씩 묶어 띄우고, 온도 비교 컷에는 빨강·파랑 화살표와 '차가운→따뜻한' 라벨로 대비\n\n[정지] 00:00:59 | 상단 4열 축소 복습 + 하단 본론 전환 구도: 직전 설명한 원인 4개 카드를 화면 상단에 나란히 축소 배치하고 중앙 하단에 새 질문 대상을 올려 논점을 전환하는 구조\n\n[모션] 00:01:12~00:01:15 | 반투명 잔상 + 양방향 각도 배지(90°/-90°): 중앙 기준선에서 좌우로 회전하는 움직임을 빨강·파랑 반투명 잔상과 원형 각도 라벨로 한눈에 대비시킨 모션\n\n[모션] 00:01:17~00:01:28 | 2색 구조 강조 + 3단계 연속 동작 병렬: 내부 핵심 요소 2가지를 초록·주황으로 색 분리한 뒤, 정지→중간→교차 3단계 실루엣을 가로로 나란히 배치해 작동 원리를 시각화\n\n[모션] 00:01:35~00:01:44 | 색 분리 곡선 화살표 + 말풍선 1:1 매칭: 중앙 대상을 기준으로 좌측(청록·열림)과 우측(분홍·닫힘)을 곡선 화살표와 동일 색 말풍선으로 묶어 대립 원리를 정리\n\n[모션] 00:01:49~00:02:02 | 투시 X-ray 레이어 등장 + 2색 알약 라벨: 반투명 윤곽 위로 내부 구조와 요소가 순차 등장하며, 비교군 A는 노란 라벨·비교군 B는 하늘색 라벨로 그룹을 명확히 구분\n\n[정지] 00:02:04 | 배경 제거 일렬 크기 비교 도해: 주변 윤곽을 전부 비우고 짙은 녹색 단색 바탕에 비교 대상 4개와 색 구분 라벨만 나란히 세워 크기 격차를 즉각 체감시키는 구도\n\n[모션] 00:02:18~00:02:29 | 압정 포스트잇 체크리스트 2단계 확인: 좌측 노란 상단 메모지에 조건 1·2를 차례로 띄우고 빨간 체크 표시를 찍어 단계별 작동 조건을 직관적으로 정리\n\n[모션] 00:02:30~00:02:35 | 세로 점선 2분할 동시 행동 비교: 화면 정중앙 세로 점선을 기준으로 좌측(열기)과 우측(잠그기)을 동시 배치하고, 힘을 쓰는 순간 방사형 집중선으로 강조\n\n[정지] 00:02:39 | 부분 확대 둥근 말풍선 인셋(Inset): 전체 동작 장면에서 핵심 부위만 좌측 상단 흰색 둥근 창으로 크게 확대해 내부 변화를 동시에 보여주는 구도\n\n[정지] 00:02:51 | 중앙 대상 + 좌우 대칭 결론 비교: 중앙 핵심 사물을 두고 좌측(약한 요인·노란 라벨)과 우측(강한 요인·파란 라벨)을 대칭 배치해 최종 결론을 한 장으로 요약\n\n[모션] 00:03:29~00:03:35 | 흰색 둥근 창 2열 원인 요약: 어두운 녹색 바탕에 흰색 둥근 창 2개를 나란히 띄워 핵심 원인(자주 여닫기 vs 빈 공간·상온 방치)을 깔끔하게 정리\n\n[모션] 00:03:45~00:03:52 | 내부 상태 변화 1컷 압축 애니메이션: 중앙 단일 사물 안에서 요소가 빈 공간으로 이동했다가 외부 압력으로 형태가 줄어들며 다시 눌리는 과정을 7초 만에 시각화\n\n[정지] 00:04:06 | 좌우 대칭 2칸 끝 화면(엔드카드) 레이아웃: 짙은 녹색 바탕 상단에 좌우 '추천영상 1·2'와 분홍 밑줄을 배치하고 중앙 구독 안내 영역과 겹치지 않게 여백을 확보한 엔딩",
+      "scenes": [],
+      "picks": [],
+      "createdAt": "2026-12-11T11:20:47.656Z",
+      "analysis": {
+        "principles": [
+          "짙은 칠판 녹색 단색 배경을 전 구간에 고정해 시각적 피로도를 없애고, 흰색·노랑·파랑·분홍 등 제한된 포인트 색만으로 핵심 도해와 비교 대상을 즉각 부각한다.",
+          "설명 문장마다 2~5초 단위로 2D 도해·카드·2분할 비교 화면을 끊임없이 교체하되, 하단 중앙의 어두운 반투명 바+1줄 흰색 고딕 자막 위치를 전 구간 고정해 스마트폰 가독성을 유지한다.",
+          "복잡한 원리를 글로 길게 풀지 않고 '원인 4종 카드 나열 → 2분할 좌우 대조 → 배경 제거 크기 비교 → 체크리스트 확인' 순으로 시각화해 3초 안에 이해시킨다."
+        ],
+        "translation3060": "3060 국내파 영어·생활 정보 롱폼에서 어두운 단색 배경과 하단 고정 1줄 자막을 유지한 채, 헷갈리는 표현·가전 원리는 '색 분리 화살표 비교 → 배경 제거 크기 대조 → 2단계 체크리스트' 순으로 3~5초마다 도해를 바꿔가며 쉽게 풀어낸다.",
+        "discardPoints": [
+          {
+            "ruleId": "MANUAL",
+            "ruleName": "버릴 점",
+            "reason": "분석 제외",
+            "text": "사물궁이 고유 학사모 캐릭터, 의인화된 병·탄산·근육 캐릭터 그림, 칠판 엔드카드 고유 그래픽과 로고는 저작권 안전선 ⑥에 따라 복제하지 않는다."
+          },
+          {
+            "ruleId": "MANUAL",
+            "ruleName": "버릴 점",
+            "reason": "분석 제외",
+            "text": "\"전완\", \"노뼈(Radius)\", \"자뼈(Ulna)\", \"원엎침근\", \"네모엎침근\", \"위팔두갈래근\", \"Pronation/Supination\" 같은 해부학·의학 전문용어 나열은 3060 일상어 원칙에 맞지 않으므로 쉬운 생활 표현으로 순화한다."
+          },
+          {
+            "ruleId": "MANUAL",
+            "ruleName": "버릴 점",
+            "reason": "분석 제외",
+            "text": "\"궁이맛잼\", \"이건 꿀팁!\", \"까악!\", \"살려줘...\" 같은 만화식 과장 추임새와 의성어 연출은 차분한 성인 정보 채널 톤에 맞게 덜어낸다."
+          }
+        ],
+        "capturePoints": [
+          {
+            "mode": "range",
+            "fromSec": 11,
+            "toSec": 15,
+            "atSec": 11,
+            "windowSec": 0,
+            "reason": "칠판 분필 밑줄 타이틀 인트로: 짙은 녹색 바탕에 흰색 굵은 제목이 차례로 뜨고 노랑·하늘색 분필 질감 밑줄이 좌→우로 그어지며 주제를 각인하는 4초 오프닝"
+          },
+          {
+            "mode": "range",
+            "fromSec": 21,
+            "toSec": 23,
+            "atSec": 21,
+            "windowSec": 0,
+            "reason": "4×2 흰색 카드 순차 팝업 도감: 8개 예시 카드가 윗줄부터 아랫줄로 0.2초 간격으로 차례로 팝업되며 전체 유형을 2초 만에 정리하는 격자 레이아웃"
+          },
+          {
+            "mode": "range",
+            "fromSec": 35,
+            "toSec": 39,
+            "atSec": 35,
+            "windowSec": 0,
+            "reason": "좌→우 화살표 전후 대비(Before & After): 좌측 정상 상황과 우측 문제 상황을 중앙 분홍 화살표 하나로 연결해 4초 만에 갈등 상황을 압축 제시"
+          }
+        ],
+        "principleKey": "짙은 칠판 녹색 단색 배경을 전 구간에 고정해 시각적 피로도를 없애고 흰색 노랑 파랑 분홍 등 제한된 포인트 색만으로 핵심 도해와 비교 대상을 즉각 부각한다",
+        "techniques": [
+          "칠판 녹색 단색 바탕 + 하단 고정 반투명 1줄 자막 바: 복잡한 배경을 비우고 어두운 녹색(#17422A 계열) 단일 배경과 최하단 어두운 반투명 박스 1줄 흰색 고딕 자막을 전 구간 유지해 시선 분산을 차단하는 기본 틀",
+          "4×2 흰색 카드 순차 팝업 도감(00:00:21~00:00:23): 여러 유형이나 예시를 8개 흰색 카드 격자로 0.2초 간격 순차 팝업시켜 전체 범주를 2초 만에 한눈에 정리하는 분류 연출",
+          "둥근 모서리 2열 원인 카드 + 상단 4열 축소 복습(00:00:44~00:01:02): 개별 원인을 둥근 사각 창 안에서 2열로 순차 설명한 뒤, 다음 컷 상단에 방금 설명한 4개 카드를 나란히 축소 재배치해 한 화면에서 복습·논점 전환",
+          "색 분리 곡선 화살표 + 말풍선 1:1 매칭(00:01:35~00:01:44): 중앙 대상을 기준으로 좌측(청록)과 우측(분홍)의 대립 개념을 색깔 화살표와 같은 색 말풍선으로 묶어 방향·역할 차이를 직관적으로 대비",
+          "배경 제거 일렬 크기 대조(00:02:03~00:02:09): 전체 도해에서 배경 윤곽을 지우고 핵심 비교 대상 4개와 색 구분 알약 라벨(노랑 vs 하늘색)만 남겨 크기·비중 격차를 즉시 체감시키는 구도",
+          "압정 포스트잇 체크리스트 2단계 확인(00:02:18~00:02:29): 노란 상단 바가 달린 메모지에 조건 1·2를 차례로 띄우고 빨간 체크 표시를 찍어 단계별 조건 성립을 명확히 시각화",
+          "세로 점선 2분할 동시 대조 & 부분 확대 원형 창(00:02:30~00:02:41): 화면 중앙 세로 점선으로 상반된 행동을 좌우 동시 비교하고, 핵심 부위만 좌측 상단 흰색 둥근 창으로 크게 확대해 내부 원리를 동시에 설명"
+        ],
+        "analyzedAt": "2026-12-11T11:20:47.656Z",
+        "analyzedBy": "제미나이 스킬(초안)"
+      },
+      "reinforcements": [],
+      "updatedAt": "2026-12-11T11:20:47.656Z",
+      "externalDraft": true,
+      "externalDraftAt": "2026-12-11T11:20:47.656Z",
+      "manualCaptures": [
+        {
+          "mode": "motion",
+          "atSec": 11,
+          "fromSec": 11,
+          "toSec": 15,
+          "label": "칠판 분필 밑줄 타이틀 인트로",
+          "text": "칠판 분필 밑줄 타이틀 인트로: 짙은 녹색 바탕에 흰색 굵은 제목이 차례로 뜨고 노랑·하늘색 분필 질감 밑줄이 좌→우로 그어지며 주제를 각인하는 4초 오프닝",
+          "frames": [
+            {
+              "t": 11,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m01-t11.jpg"
+            },
+            {
+              "t": 11.8,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m01-t11_8.jpg"
+            },
+            {
+              "t": 12.6,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m01-t12_6.jpg"
+            },
+            {
+              "t": 13.4,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m01-t13_4.jpg"
+            },
+            {
+              "t": 14.2,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m01-t14_2.jpg"
+            },
+            {
+              "t": 15,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m01-t15.jpg"
+            }
+          ]
+        },
+        {
+          "mode": "motion",
+          "atSec": 21,
+          "fromSec": 21,
+          "toSec": 23,
+          "label": "4×2 흰색 카드 순차 팝업 도감",
+          "text": "4×2 흰색 카드 순차 팝업 도감: 8개 예시 카드가 윗줄부터 아랫줄로 0.2초 간격으로 차례로 팝업되며 전체 유형을 2초 만에 정리하는 격자 레이아웃",
+          "frames": [
+            {
+              "t": 21,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m02-t21.jpg"
+            },
+            {
+              "t": 21.4,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m02-t21_4.jpg"
+            },
+            {
+              "t": 21.8,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m02-t21_8.jpg"
+            },
+            {
+              "t": 22.2,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m02-t22_2.jpg"
+            },
+            {
+              "t": 22.6,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m02-t22_6.jpg"
+            },
+            {
+              "t": 23,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m02-t23.jpg"
+            }
+          ]
+        },
+        {
+          "mode": "motion",
+          "atSec": 35,
+          "fromSec": 35,
+          "toSec": 39,
+          "label": "좌→우 화살표 전후 대비(Before & After)",
+          "text": "좌→우 화살표 전후 대비(Before & After): 좌측 정상 상황과 우측 문제 상황을 중앙 분홍 화살표 하나로 연결해 4초 만에 갈등 상황을 압축 제시",
+          "frames": [
+            {
+              "t": 35,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m03-t35.jpg"
+            },
+            {
+              "t": 35.8,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m03-t35_8.jpg"
+            },
+            {
+              "t": 36.6,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m03-t36_6.jpg"
+            },
+            {
+              "t": 37.4,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m03-t37_4.jpg"
+            },
+            {
+              "t": 38.2,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m03-t38_2.jpg"
+            },
+            {
+              "t": 39,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m03-t39.jpg"
+            }
+          ]
+        },
+        {
+          "mode": "motion",
+          "atSec": 44,
+          "fromSec": 44,
+          "toSec": 55,
+          "label": "둥근 모서리 2열 원인 카드 순차 전개",
+          "text": "둥근 모서리 2열 원인 카드 순차 전개: 어두운 남색 둥근 창 안에 원인 4가지를 2개씩 묶어 띄우고, 온도 비교 컷에는 빨강·파랑 화살표와 '차가운→따뜻한' 라벨로 대비",
+          "frames": [
+            {
+              "t": 44,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m04-t44.jpg"
+            },
+            {
+              "t": 46.2,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m04-t46_2.jpg"
+            },
+            {
+              "t": 48.4,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m04-t48_4.jpg"
+            },
+            {
+              "t": 50.6,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m04-t50_6.jpg"
+            },
+            {
+              "t": 52.8,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m04-t52_8.jpg"
+            },
+            {
+              "t": 55,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m04-t55.jpg"
+            }
+          ]
+        },
+        {
+          "mode": "still",
+          "atSec": 59,
+          "label": "상단 4열 축소 복습 + 하단 본론 전환 구도",
+          "text": "상단 4열 축소 복습 + 하단 본론 전환 구도: 직전 설명한 원인 4개 카드를 화면 상단에 나란히 축소 배치하고 중앙 하단에 새 질문 대상을 올려 논점을 전환하는 구조",
+          "frames": [
+            {
+              "t": 59,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m05-t59.jpg"
+            }
+          ]
+        },
+        {
+          "mode": "motion",
+          "atSec": 72,
+          "fromSec": 72,
+          "toSec": 75,
+          "label": "반투명 잔상 + 양방향 각도 배지(90°/-90°)",
+          "text": "반투명 잔상 + 양방향 각도 배지(90°/-90°): 중앙 기준선에서 좌우로 회전하는 움직임을 빨강·파랑 반투명 잔상과 원형 각도 라벨로 한눈에 대비시킨 모션",
+          "frames": [
+            {
+              "t": 72,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m06-t72.jpg"
+            },
+            {
+              "t": 72.6,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m06-t72_6.jpg"
+            },
+            {
+              "t": 73.2,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m06-t73_2.jpg"
+            },
+            {
+              "t": 73.8,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m06-t73_8.jpg"
+            },
+            {
+              "t": 74.4,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m06-t74_4.jpg"
+            },
+            {
+              "t": 75,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m06-t75.jpg"
+            }
+          ]
+        },
+        {
+          "mode": "motion",
+          "atSec": 77,
+          "fromSec": 77,
+          "toSec": 88,
+          "label": "2색 구조 강조 + 3단계 연속 동작 병렬",
+          "text": "2색 구조 강조 + 3단계 연속 동작 병렬: 내부 핵심 요소 2가지를 초록·주황으로 색 분리한 뒤, 정지→중간→교차 3단계 실루엣을 가로로 나란히 배치해 작동 원리를 시각화",
+          "frames": [
+            {
+              "t": 77,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m07-t77.jpg"
+            },
+            {
+              "t": 79.2,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m07-t79_2.jpg"
+            },
+            {
+              "t": 81.4,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m07-t81_4.jpg"
+            },
+            {
+              "t": 83.6,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m07-t83_6.jpg"
+            },
+            {
+              "t": 85.8,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m07-t85_8.jpg"
+            },
+            {
+              "t": 88,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m07-t88.jpg"
+            }
+          ]
+        },
+        {
+          "mode": "motion",
+          "atSec": 95,
+          "fromSec": 95,
+          "toSec": 104,
+          "label": "색 분리 곡선 화살표 + 말풍선 1",
+          "text": "색 분리 곡선 화살표 + 말풍선 1:1 매칭: 중앙 대상을 기준으로 좌측(청록·열림)과 우측(분홍·닫힘)을 곡선 화살표와 동일 색 말풍선으로 묶어 대립 원리를 정리",
+          "frames": [
+            {
+              "t": 95,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m08-t95.jpg"
+            },
+            {
+              "t": 96.8,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m08-t96_8.jpg"
+            },
+            {
+              "t": 98.6,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m08-t98_6.jpg"
+            },
+            {
+              "t": 100.4,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m08-t100_4.jpg"
+            },
+            {
+              "t": 102.2,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m08-t102_2.jpg"
+            },
+            {
+              "t": 104,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m08-t104.jpg"
+            }
+          ]
+        },
+        {
+          "mode": "motion",
+          "atSec": 109,
+          "fromSec": 109,
+          "toSec": 122,
+          "label": "투시 X-ray 레이어 등장 + 2색 알약 라벨",
+          "text": "투시 X-ray 레이어 등장 + 2색 알약 라벨: 반투명 윤곽 위로 내부 구조와 요소가 순차 등장하며, 비교군 A는 노란 라벨·비교군 B는 하늘색 라벨로 그룹을 명확히 구분",
+          "frames": [
+            {
+              "t": 109,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m09-t109.jpg"
+            },
+            {
+              "t": 111.6,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m09-t111_6.jpg"
+            },
+            {
+              "t": 114.2,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m09-t114_2.jpg"
+            },
+            {
+              "t": 116.8,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m09-t116_8.jpg"
+            },
+            {
+              "t": 119.4,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m09-t119_4.jpg"
+            },
+            {
+              "t": 122,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m09-t122.jpg"
+            }
+          ]
+        },
+        {
+          "mode": "still",
+          "atSec": 124,
+          "label": "배경 제거 일렬 크기 비교 도해",
+          "text": "배경 제거 일렬 크기 비교 도해: 주변 윤곽을 전부 비우고 짙은 녹색 단색 바탕에 비교 대상 4개와 색 구분 라벨만 나란히 세워 크기 격차를 즉각 체감시키는 구도",
+          "frames": [
+            {
+              "t": 124,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m10-t124.jpg"
+            }
+          ]
+        },
+        {
+          "mode": "motion",
+          "atSec": 138,
+          "fromSec": 138,
+          "toSec": 149,
+          "label": "압정 포스트잇 체크리스트 2단계 확인",
+          "text": "압정 포스트잇 체크리스트 2단계 확인: 좌측 노란 상단 메모지에 조건 1·2를 차례로 띄우고 빨간 체크 표시를 찍어 단계별 작동 조건을 직관적으로 정리",
+          "frames": [
+            {
+              "t": 138,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m11-t138.jpg"
+            },
+            {
+              "t": 140.2,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m11-t140_2.jpg"
+            },
+            {
+              "t": 142.4,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m11-t142_4.jpg"
+            },
+            {
+              "t": 144.6,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m11-t144_6.jpg"
+            },
+            {
+              "t": 146.8,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m11-t146_8.jpg"
+            },
+            {
+              "t": 149,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m11-t149.jpg"
+            }
+          ]
+        },
+        {
+          "mode": "motion",
+          "atSec": 150,
+          "fromSec": 150,
+          "toSec": 155,
+          "label": "세로 점선 2분할 동시 행동 비교",
+          "text": "세로 점선 2분할 동시 행동 비교: 화면 정중앙 세로 점선을 기준으로 좌측(열기)과 우측(잠그기)을 동시 배치하고, 힘을 쓰는 순간 방사형 집중선으로 강조",
+          "frames": [
+            {
+              "t": 150,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m12-t150.jpg"
+            },
+            {
+              "t": 151,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m12-t151.jpg"
+            },
+            {
+              "t": 152,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m12-t152.jpg"
+            },
+            {
+              "t": 153,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m12-t153.jpg"
+            },
+            {
+              "t": 154,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m12-t154.jpg"
+            },
+            {
+              "t": 155,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m12-t155.jpg"
+            }
+          ]
+        },
+        {
+          "mode": "still",
+          "atSec": 159,
+          "label": "부분 확대 둥근 말풍선 인셋(Inset)",
+          "text": "부분 확대 둥근 말풍선 인셋(Inset): 전체 동작 장면에서 핵심 부위만 좌측 상단 흰색 둥근 창으로 크게 확대해 내부 변화를 동시에 보여주는 구도",
+          "frames": [
+            {
+              "t": 159,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m13-t159.jpg"
+            }
+          ]
+        },
+        {
+          "mode": "still",
+          "atSec": 171,
+          "label": "중앙 대상 + 좌우 대칭 결론 비교",
+          "text": "중앙 대상 + 좌우 대칭 결론 비교: 중앙 핵심 사물을 두고 좌측(약한 요인·노란 라벨)과 우측(강한 요인·파란 라벨)을 대칭 배치해 최종 결론을 한 장으로 요약",
+          "frames": [
+            {
+              "t": 171,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m14-t171.jpg"
+            }
+          ]
+        },
+        {
+          "mode": "motion",
+          "atSec": 209,
+          "fromSec": 209,
+          "toSec": 215,
+          "label": "흰색 둥근 창 2열 원인 요약",
+          "text": "흰색 둥근 창 2열 원인 요약: 어두운 녹색 바탕에 흰색 둥근 창 2개를 나란히 띄워 핵심 원인(자주 여닫기 vs 빈 공간·상온 방치)을 깔끔하게 정리",
+          "frames": [
+            {
+              "t": 209,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m15-t209.jpg"
+            },
+            {
+              "t": 210.2,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m15-t210_2.jpg"
+            },
+            {
+              "t": 211.4,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m15-t211_4.jpg"
+            },
+            {
+              "t": 212.6,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m15-t212_6.jpg"
+            },
+            {
+              "t": 213.8,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m15-t213_8.jpg"
+            },
+            {
+              "t": 215,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m15-t215.jpg"
+            }
+          ]
+        },
+        {
+          "mode": "motion",
+          "atSec": 225,
+          "fromSec": 225,
+          "toSec": 232,
+          "label": "내부 상태 변화 1컷 압축 애니메이션",
+          "text": "내부 상태 변화 1컷 압축 애니메이션: 중앙 단일 사물 안에서 요소가 빈 공간으로 이동했다가 외부 압력으로 형태가 줄어들며 다시 눌리는 과정을 7초 만에 시각화",
+          "frames": [
+            {
+              "t": 225,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m16-t225.jpg"
+            },
+            {
+              "t": 226.4,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m16-t226_4.jpg"
+            },
+            {
+              "t": 227.8,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m16-t227_8.jpg"
+            },
+            {
+              "t": 229.2,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m16-t229_2.jpg"
+            },
+            {
+              "t": 230.6,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m16-t230_6.jpg"
+            },
+            {
+              "t": 232,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m16-t232.jpg"
+            }
+          ]
+        },
+        {
+          "mode": "still",
+          "atSec": 246,
+          "label": "좌우 대칭 2칸 끝 화면(엔드카드) 레이아웃",
+          "text": "좌우 대칭 2칸 끝 화면(엔드카드) 레이아웃: 짙은 녹색 바탕 상단에 좌우 '추천영상 1·2'와 분홍 밑줄을 배치하고 중앙 구독 안내 영역과 겹치지 않게 여백을 확보한 엔딩",
+          "frames": [
+            {
+              "t": 246,
+              "path": "public/reference/design-drawer/dd-20261211-3/manual/m17-t246.jpg"
+            }
+          ]
+        }
+      ],
+      "duration": 256.99,
+      "capturedAt": "2026-12-11T11:20:47.656Z",
+      "sourceDeleted": true
     }
   ],
   "customIntents": [

@@ -582,6 +582,43 @@
           "scripts/tests/model-gate.test.mjs"
         ]
       }
+    },
+    {
+      "id": "rep-20261211-briefing-materials",
+      "stage": "S_REVIEW",
+      "relatedStages": [
+        "Y1"
+      ],
+      "memoId": "bug-20261211-1",
+      "discussionRef": {
+        "id": "2026-12-11-plan-ai-parity-takeover",
+        "key": "_전체"
+      },
+      "symptom": "12/11 클로드 첫 브리핑에 재료(7일 추이·최근 영상·조사탭 1단계 요청문)가 통째로 빠지고, 두 AI 보고 모양이 달랐음(대표님: '보고 스타일부터 다르고 조사탭 키워드도 안 나와')",
+      "cause": "시작 훅 안 막힌 곳 점검이 한 번 실패하면 재료 없이 나갔고 실패 이유도 안 남김. 안내문은 재료가 없는 명령을 가리킴. 지침은 '클로드는 훅, 제미나이는 직접 실행'으로 길이 둘. 답이 끝날 때 빠진 것을 잡는 장치가 없었음",
+      "fix": {
+        "commits": [
+          "c6b1c780",
+          "4e5c101c"
+        ],
+        "files": [
+          "scripts/session-briefing-hook.mjs",
+          "scripts/session-briefing-core.mjs",
+          "scripts/growth-rules.mjs",
+          "scripts/briefing.mjs",
+          "scripts/report-check.mjs",
+          "knowledge/ai-pair-ledger.json",
+          "knowledge/playbooks/briefing/00-autonomous-briefing.md"
+        ]
+      },
+      "verify": {
+        "type": "test",
+        "files": [
+          "scripts/tests/report-check.test.mjs",
+          "scripts/tests/growth-rules.test.mjs",
+          "scripts/tests/ai-pair-ledger.test.mjs"
+        ]
+      }
     }
   ]
 }

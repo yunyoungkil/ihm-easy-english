@@ -2018,9 +2018,9 @@
       "pc": "DESKTOP-GPI3LM1",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-11T18:38:42+09:00",
+      "evidence": "c6b1c780·4e5c101c(길 안내 2026-12-11-par-4-report-check 닫음): 점검 실패 시 30초 안 한 번 더·이유 기록·마지막 재료로 채움, 실패 안내문 npm run briefing -- --force, 두 AI 답 끝 검사가 시작 문구·메모·7일 추이·조사탭 1단계 요청문(오늘 키워드)을 보고 빠지면 한 번 되돌림. npm test 1639/0, 클로드 새 대화 검사 지적 1건 고침. 실전 확인은 test-20261211-4·test-20261211-5",
       "route": "discussion",
       "comments": [
         {
@@ -3667,11 +3667,13 @@
         60
       ],
       "startedAt": "2026-12-11T17:48:32+09:00",
-      "endedAt": null,
-      "actualMin": null,
+      "endedAt": "2026-12-11T18:38:51+09:00",
+      "actualMin": 50,
       "memoId": "",
       "pc": "DESKTOP-UA9AKL2",
-      "ai": "Claude Opus 5.5"
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
     }
   ],
   "ideaComments": {

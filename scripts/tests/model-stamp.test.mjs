@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os';
 import {dirname, join, resolve} from 'node:path';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
-import {describeCurrent, effortRank, geminiTranscriptPath, loadTiers, meetsTier, normalizeModel, readClaudeCurrent, readGeminiCurrent, readTail} from '../model-stamp.mjs';
+import {describeCurrent, effortRank, geminiTranscriptPath, loadTiers, meetsTier, normalizeDisplayName, normalizeModel, readClaudeCurrent, readGeminiCurrent, readTail} from '../model-stamp.mjs';
 
 const projectDir = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const tiers = loadTiers(projectDir);
@@ -73,6 +73,44 @@ test('readGeminiCurrent: 기록의 마지막 모델 문자열과 대화 번호�
     const none = join(dir, 'none.jsonl');
     writeFileSync(none, '{"role":"user"}\n');
     assert.equal(readGeminiCurrent(none), null);
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
+});
+
+test('normalizeDisplayName: 화면에 보이는 모델 이름을 계열·강도로 나눈다', () => {
+  const a = normalizeDisplayName('Gemini 4 Neon (XHigh)');
+  assert.deepEqual([a.app, a.family, a.effort], ['gemini', 'neon', 'xhigh']);
+  const b = normalizeDisplayName('Gemini 4 Hydrogen (High)');
+  assert.deepEqual([b.app, b.family, b.effort], ['gemini', 'hydrogen', 'high']);
+  const c = normalizeDisplayName('Claude Sonnet 5.5 (High)');
+  assert.deepEqual([c.app, c.family, c.effort], ['claude', 'sonnet', 'high']);
+  assert.equal(normalizeDisplayName('Gemini 4 Neon'), null, '괄호 강도가 없으면 모른다');
+  assert.equal(normalizeDisplayName('something else (High)'), null);
+  assert.equal(normalizeDisplayName(''), null);
+});
+
+test('readGeminiCurrent: 마지막 답 뒤에 대표님이 모델을 바꾼 줄이 있으면 바꾼 모델을 쓴다', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ms-gemini-change-'));
+  try {
+    const file = geminiTranscriptPath('chg-1', dir);
+    mkdirSync(dirname(file), {recursive: true});
+    const change = '{"role":"user","text":"The user changed setting `Model Selection` from Gemini 4 Neon (High) to Gemini 4 Neon (XHigh)."}';
+    writeFileSync(file, '{"role":"model","model":"gemini-4-neon-high","text":"a"}\n' + change + '\n');
+    const cur = readGeminiCurrent(file);
+    assert.deepEqual([cur.app, cur.family, cur.effort, cur.session], ['gemini', 'neon', 'xhigh', 'chg-1']);
+    // 바꾼 줄이 마지막 답보다 앞이면 답의 모델이 맞다
+    const older = geminiTranscriptPath('chg-2', dir);
+    mkdirSync(dirname(older), {recursive: true});
+    writeFileSync(older, change + '\n{"role":"model","model":"gemini-4-hydrogen-high","text":"b"}\n');
+    const cur2 = readGeminiCurrent(older);
+    assert.deepEqual([cur2.family, cur2.effort], ['hydrogen', 'high']);
+    // 답이 하나도 없고 바꾼 줄만 있어도 읽는다
+    const only = geminiTranscriptPath('chg-3', dir);
+    mkdirSync(dirname(only), {recursive: true});
+    writeFileSync(only, '{"role":"user","text":"The user changed setting `Model Selection` from None to Gemini 4 Neon (High)."}\n');
+    const cur3 = readGeminiCurrent(only);
+    assert.deepEqual([cur3.family, cur3.effort], ['neon', 'high']);
   } finally {
     rmSync(dir, {recursive: true, force: true});
   }

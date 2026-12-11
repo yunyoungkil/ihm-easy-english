@@ -8,15 +8,6 @@
       }
     ]
   },
-  "owner-comment-watch": {
-    "PreInvocation": [
-      {
-        "type": "command",
-        "command": "node ../scripts/owner-comment-watch.mjs --prompt --agy",
-        "timeout": 15
-      }
-    ]
-  },
   "production-gate": {
     "PreToolUse": [
       {
@@ -42,6 +33,38 @@
             "timeout": 30
           }
         ]
+      }
+    ]
+  },
+  "owner-comment-watch": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "node ../scripts/owner-comment-watch.mjs --prompt --agy",
+        "timeout": 15
+      }
+    ]
+  },
+  "model-gate": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command|write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ../scripts/model-gate.mjs --agy",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  },
+  "model-board": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "node ../scripts/model-gate.mjs --board --agy",
+        "timeout": 15
       }
     ]
   }

@@ -5,6 +5,7 @@ import {dirname, join, resolve} from 'node:path';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {LEDGER_PATH, buildAgentHooks, buildClaudeHooks, checkAiPair, validateLedger} from '../ai-pair-ledger.mjs';
+import {loadTiers, normalizeModel} from '../model-stamp.mjs';
 
 const projectDir = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const readJson = (rel) => JSON.parse(readFileSync(join(projectDir, rel), 'utf8'));
@@ -97,4 +98,24 @@ test('모양: 클로드 명령·제미나이 평평한 훅/matcher 훅·상대 �
     const resolved = resolve(join(projectDir, '.agents'), m[1]);
     assert.ok(existsSync(resolved), `훅 스크립트가 실제 존재해야 함: ${resolved}`);
   }
+});
+
+test('구현 보조·전문가 설정 파일의 모델 줄이 기준표(model-tiers.json) 안에 있다', () => {
+  const tiers = loadTiers(projectDir);
+  const modelOf = (rel) => {
+    const head = readFileSync(join(projectDir, rel), 'utf8').split(/\r?\n/);
+    assert.equal(head[0].trim(), '---', `${rel}: 머리말이 없습니다`);
+    const end = head.indexOf('---', 1);
+    const line = head.slice(1, end).find((l) => l.startsWith('model:'));
+    assert.ok(line, `${rel}: model 줄이 없습니다`);
+    return line.slice('model:'.length).trim();
+  };
+  const familyOf = (value) => {
+    const norm = normalizeModel(value);
+    return norm && norm.family !== 'unknown' ? norm.family : value; // opus처럼 짧은 이름이면 그대로 계열로 본다
+  };
+  const sonnet = familyOf(modelOf('.claude/agents/sonnet-worker.md'));
+  assert.ok(tiers.roles.implement.claude.families.includes(sonnet), `sonnet-worker 모델 계열(${sonnet})이 구현 기준 ${tiers.roles.implement.claude.families.join('·')} 안에 없습니다`);
+  const opus = familyOf(modelOf('.claude/agents/opus-expert.md'));
+  assert.ok(tiers.roles.design.claude.families.includes(opus), `opus-expert 모델 계열(${opus})이 설계 기준 ${tiers.roles.design.claude.families.join('·')} 안에 없습니다`);
 });

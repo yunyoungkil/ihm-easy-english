@@ -43,6 +43,16 @@
             "timeout": 90
           }
         ]
+      },
+      {
+        "matcher": "Bash|PowerShell|Agent|Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/model-gate.mjs\"",
+            "timeout": 15
+          }
+        ]
       }
     ],
     "PostToolUse": [
@@ -73,6 +83,15 @@
           {
             "type": "command",
             "command": "node \"$CLAUDE_PROJECT_DIR/scripts/owner-comment-watch.mjs\" --prompt",
+            "timeout": 15
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/model-gate.mjs\" --board",
             "timeout": 15
           }
         ]

@@ -95,24 +95,39 @@ export function geminiTranscriptPath(conversationId, homeDir = homedir()) {
   return join(homeDir, '.gemini', 'antigravity', 'brain', conversationId, '.system_generated', 'logs', 'transcript.jsonl');
 }
 
-const lastGeminiModel = (text) => {
-  let last = null;
-  for (const m of text.matchAll(/"model":"((?:gemini|claude)-[a-z0-9.\-]+)"/g)) last = m[1];
-  return last;
-};
+// 화면에 보이는 모델 이름("Gemini 4 Neon (XHigh)", "Claude Sonnet 5.5 (High)")을 모델 계열·강도로 나눈다. 못 알아보면 null.
+export function normalizeDisplayName(name) {
+  if (isBlank(name)) return null;
+  const m = /^\s*(Gemini|Claude)\s+(?:[\d.]+\s+)?([A-Za-z]+)(?:\s+[\d.]+)?\s*\(\s*(low|medium|high|xhigh|max)\s*\)\s*$/i.exec(name);
+  if (!m) return null;
+  return {app: m[1].toLowerCase(), family: m[2].toLowerCase(), effort: m[3].toLowerCase(), raw: name.trim()};
+}
+
+// 기록 글에서 마지막 "model":"..."와, 그 뒤에 대표님이 모델을 바꾼 줄(`Model Selection` from X to Y)이 있는지 본다.
+function lastGeminiState(text) {
+  let model = null;
+  let modelIdx = -1;
+  for (const m of text.matchAll(/"model":"((?:gemini|claude)-[a-z0-9.\-]+)"/g)) { model = m[1]; modelIdx = m.index; }
+  let change = null;
+  let changeIdx = -1;
+  for (const m of text.matchAll(/changed setting \\?`Model Selection\\?` from .+? to ([A-Za-z][^()\n"\\]*\([A-Za-z]+\))/g)) { change = m[1]; changeIdx = m.index; }
+  return {model, modelIdx, change, changeIdx};
+}
 
 export function readGeminiCurrent(transcriptPath) {
-  let last = null;
+  let state;
   try {
     if (!existsSync(transcriptPath)) return null;
     const tail = readTail(transcriptPath);
-    last = lastGeminiModel(tail.text);
-    if (!last && !tail.whole) last = lastGeminiModel(readFileSync(transcriptPath, 'utf8'));
+    state = lastGeminiState(tail.text);
+    if (!state.model && !state.change && !tail.whole) state = lastGeminiState(readFileSync(transcriptPath, 'utf8'));
   } catch {
     return null;
   }
-  if (!last) return null;
-  const norm = normalizeModel(last);
+  // 대표님이 방금 바꾼 모델이 아직 답에 반영되기 전이면 바꾼 줄이 더 늦다
+  let norm = null;
+  if (state.change && state.changeIdx > state.modelIdx) norm = normalizeDisplayName(state.change);
+  if (!norm && state.model) norm = normalizeModel(state.model);
   if (!norm) return null;
   const sess = /brain[\\/]([^\\/]+)[\\/]/.exec(transcriptPath);
   return {...norm, session: sess ? sess[1] : null, at: null};

@@ -166,6 +166,49 @@
       "lastVerified": null
     },
     {
+      "id": "model-gate-tool",
+      "purpose": "길 안내 도장 찍기·모델·강도가 기준 미달이면 막기·도장 파일 손으로 쓰기 막기(묶음 8-5)",
+      "kind": "hook",
+      "claude": {
+        "mode": "same",
+        "event": "PreToolUse",
+        "matcher": "Bash|PowerShell|Agent|Write|Edit",
+        "script": "scripts/model-gate.mjs",
+        "timeout": 15
+      },
+      "gemini": {
+        "mode": "same",
+        "name": "model-gate",
+        "event": "PreToolUse",
+        "matcher": "run_command|write_file|edit_file",
+        "script": "scripts/model-gate.mjs",
+        "args": "--agy",
+        "timeout": 15
+      },
+      "lastVerified": null
+    },
+    {
+      "id": "model-board",
+      "purpose": "요청 받을 때 지금 모델·강도와 기다리는 길 안내를 안내판으로 띄우기(묶음 8-4)",
+      "kind": "hook",
+      "claude": {
+        "mode": "same",
+        "event": "UserPromptSubmit",
+        "script": "scripts/model-gate.mjs",
+        "args": "--board",
+        "timeout": 15
+      },
+      "gemini": {
+        "mode": "same",
+        "name": "model-board",
+        "event": "PreInvocation",
+        "script": "scripts/model-gate.mjs",
+        "args": "--board --agy",
+        "timeout": 15
+      },
+      "lastVerified": null
+    },
+    {
       "id": "rules-common",
       "purpose": "공통 규칙 원본을 두 AI가 읽기",
       "kind": "other",

@@ -16,6 +16,8 @@ import {dirname, join, posix} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {auditGovernance} from './lint-knowledge.mjs';
 import {checkAiPair} from './ai-pair-ledger.mjs';
+import {loadTiers, meetsTier} from './model-stamp.mjs';
+import {slipStatus} from './route-slip.mjs';
 import {addPcTrailer} from './pc-activity.mjs';
 import {AI_IDEA_OPEN_MAX, isAiIdeaWho, openWorkMemos, parseIdeaMemo, zoneForPath} from './work-memo.mjs';
 
@@ -187,6 +189,68 @@ export function checkCommitMessage(message) {
   }
   for (const line of body.split(/\r?\n/)) problems.push(...findClaimWords(line));
   return problems;
+}
+
+// ---- 3-2) 길 안내 도장과 하위 모델 서명 (2026-12-11 논의 2026-12-11-plan-ai-parity-takeover 묶음 8-5) ----------
+
+export const STAMP_PATH_RE = /^knowledge\/handoff\/route-slips\/([^/]+)\.stamps\.json$/;
+const STAMP_ROLES = ['design', 'implement', 'review'];
+const STAMP_FIELDS = ['role', 'app', 'family', 'effort', 'session', 'at'];
+
+/**
+ * 이번 커밋에 길 안내 도장 파일(knowledge/handoff/route-slips/*.stamps.json)이 담기면 파일마다 본다:
+ * 모양(파일 이름과 짝·필수 칸) · 각 도장이 기준표를 채우는지 · 검사 도장 대화창이 설계·구현 대화창과 다른지 · 검사 결과와 마감의 앞뒤.
+ * readJson(rel)은 커밋에 담길 내용을 읽는다. 못 읽으면 null.
+ */
+export function findStampProblems(stagedPaths = [], readJson = () => null, tiers = null) {
+  const problems = [];
+  for (const rel of stagedPaths) {
+    const m = STAMP_PATH_RE.exec(rel);
+    if (!m) continue;
+    const add = (msg) => problems.push(`[도장 어긋남] ${rel}: ${msg}`);
+    const doc = readJson(rel);
+    if (doc == null || typeof doc !== 'object') { add('파일을 읽지 못함'); continue; }
+    if (doc.slip !== `${m[1]}.md`) add(`slip 칸(${doc.slip ?? '없음'})이 파일 이름과 짝이 아닙니다`);
+    if (!Array.isArray(doc.stamps)) { add('stamps 배열이 없습니다'); continue; }
+    doc.stamps.forEach((s, i) => {
+      const missing = STAMP_FIELDS.filter((k) => typeof s?.[k] !== 'string' || s[k].trim() === '');
+      if (missing.length) { add(`${i + 1}번째 도장에 빈 칸이 있습니다: ${missing.join('·')}`); return; }
+      if (!STAMP_ROLES.includes(s.role)) { add(`${i + 1}번째 도장의 역할(${s.role})을 모릅니다`); return; }
+      const check = meetsTier(tiers, s.role, s);
+      if (!check.ok) add(`${check.need.label} 도장이 기준 미달 — ${check.why}`);
+    });
+    const builders = doc.stamps.filter((s) => s?.role === 'design' || s?.role === 'implement').map((s) => s.session);
+    const reviews = doc.stamps.filter((s) => s?.role === 'review');
+    if (reviews.some((s) => builders.includes(s.session))) add('검사를 설계·구현한 대화창에서 했습니다');
+    if (doc.review && reviews.length === 0) add('검사 결과(review)는 있는데 검사 도장이 없습니다');
+    if (doc.closed && !doc.review) add('마감(closed)했는데 검사 결과(review)가 없습니다');
+  }
+  return problems;
+}
+
+const LOWER_MODEL_SIGNATURE = /^Co-Authored-By:\s*(?:Claude\s+(?:Sonnet|Haiku)\b|Gemini\b[^<\n]*\b(?:Hydrogen|Flash|Carbon|Lite)\b)/mi;
+const CODE_DIR_RE = /^(?:scripts|\.claude|\.agents|\.githooks)\//;
+const SLIP_LINE_RE = /^길 안내:\s*(knowledge\/handoff\/route-slips\/[^\s]+\.md)\s*$/m;
+
+/**
+ * 하위 모델(Sonnet·Haiku·Gemini Hydrogen·Flash·Carbon·Lite) 서명이 붙고 코드 폴더 파일이 바뀐 커밋은
+ * 메시지에 "길 안내: <경로>" 줄이 있고 그 길 안내가 구현 도장 이상이어야 한다.
+ * readStamps(도장 파일 경로)는 커밋에 담긴 것 → HEAD → 작업 폴더 순으로 읽은 도장 내용(없으면 null).
+ */
+export function findLowerModelSlipProblems(message, stagedPaths = [], readStamps = () => null) {
+  const body = String(message).split(/\r?\n/).filter((l) => !l.startsWith('#')).join('\n');
+  const sigLine = body.split('\n').find((l) => LOWER_MODEL_SIGNATURE.test(l));
+  if (!sigLine) return [];
+  if (!stagedPaths.some((p) => CODE_DIR_RE.test(p))) return [];
+  const sigName = sigLine.replace(/^Co-Authored-By:\s*/i, '').replace(/\s*<[^>]*>\s*$/, '').trim();
+  const slipRel = SLIP_LINE_RE.exec(body)?.[1] ?? null;
+  let status = null;
+  if (slipRel) {
+    const doc = readStamps(slipRel.replace(/\.md$/, '.stamps.json'));
+    status = doc ? slipStatus(doc) : null;
+  }
+  if (slipRel && ['implemented', 'reviewed', 'closed'].includes(status)) return [];
+  return [`아래 모델(${sigName})이 코드를 바꾼 커밋은 길 안내가 있어야 합니다 — 커밋 메시지에 "길 안내: knowledge/handoff/route-slips/<파일>.md" 줄을 넣고, 그 길 안내에 설계 완료·구현 도장이 있어야 합니다(지금: ${status ?? '없음'}).`];
 }
 
 // ---- 4) 바뀐 줄 읽기 --------------------------------------------------------------------
@@ -871,6 +935,14 @@ async function preCommit() {
     problems.push(...findAiPairProblems(readCommittedJson, (p) => existsSync(join(projectDir, p))));
   }
 
+  // 길 안내 도장 파일이 담기면 모양·기준 미달·대화창 분리를 본다(2026-12-11 묶음 8-5).
+  if (stagedAcmr.some((f) => STAMP_PATH_RE.test(f))) {
+    let tiers = readCommittedJson('knowledge/model-tiers.json');
+    if (!tiers) { try { tiers = loadTiers(projectDir); } catch { tiers = null; } }
+    if (tiers) problems.push(...findStampProblems(stagedAcmr, readCommittedJson, tiers));
+    else problems.push('[도장 어긋남] 기준표(knowledge/model-tiers.json)를 읽지 못해 도장을 검사하지 못했습니다');
+  }
+
   // 수리 기록(D-3 + 3종 교차 연결): 빈 칸·없는 단계·없는 저장 번호·메모/논의/아이디어 연결 누락을 막는다.
   const readStagedOrDiskJson = (rel) => (stagedAcmr.includes(rel) ? readJsonAt(`:${rel}`) : readJsonFile(rel));
   const readStagedOrDisk = (rel) => {
@@ -977,7 +1049,19 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     process.exit(report('커밋 전 검사', await preCommit()));
   } else if (mode === '--commit-msg') {
     const message = readFileSync(msgFile, 'utf8');
-    const code = report('커밋 메시지 검사', checkCommitMessage(message));
+    // 하위 모델 서명 + 코드 변경이면 길 안내 줄과 구현 도장을 본다(2026-12-11 묶음 8-5).
+    let lowerProblems = [];
+    try {
+      const stagedNow = git(['diff', '--cached', '--name-only', '--no-renames']).split(/\r?\n/).filter(Boolean);
+      const readStampsDoc = (rel) => {
+        for (const spec of [`:${rel}`, `HEAD:${rel}`]) {
+          try { return JSON.parse(git(['show', spec])); } catch { /* 다음 자리에서 찾는다 */ }
+        }
+        try { return JSON.parse(readFileSync(join(projectDir, rel), 'utf8')); } catch { return null; }
+      };
+      lowerProblems = findLowerModelSlipProblems(message, stagedNow, readStampsDoc);
+    } catch { /* 목록을 못 읽으면 이 검사만 건너뛴다 */ }
+    const code = report('커밋 메시지 검사', [...checkCommitMessage(message), ...lowerProblems]);
     // 통과한 커밋에는 끝에 "PC: 컴퓨터 이름"을 붙인다(2026-12-06 PC 맥락 잇기 ④): 다른 PC의 브리핑·지도가 누가 한 일인지 안다.
     if (code === 0) { try { writeFileSync(msgFile, addPcTrailer(message), 'utf8'); } catch { /* 못 붙여도 커밋은 막지 않는다 */ } }
     process.exit(code);

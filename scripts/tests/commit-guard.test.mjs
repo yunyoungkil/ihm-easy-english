@@ -12,7 +12,9 @@ import {
   isMetricName, isCheckedCodeFile, isRecordFile, touchesGovernance, preCommitPlan, stagedChanges,
   findMissingDiscussionPlans, findMissingDiscussionComments, findBadDiscussionMindmaps, findAiPairProblems, touchesAiPair,
   resolveCommittedContent, findMissingStagedImports, findUnstagedCodeDirty, collectLocalImportTargets,
+  findStampProblems, findLowerModelSlipProblems,
 } from '../commit-guard.mjs';
+import {loadTiers} from '../model-stamp.mjs';
 
 test('실제로 들어왔던 지어낸 성과 숫자를 잡는다', () => {
   for (const line of [
@@ -331,4 +333,96 @@ test('touchesAiPair: 짝 장부·두 훅 설정을 지우기만 하는 커밋도
   assert.equal(touchesAiPair([], new Set(['knowledge/ai-pair-ledger.json'])), true);
   assert.equal(touchesAiPair([], new Set(['.claude/settings.json'])), true);
   assert.equal(touchesAiPair(['scripts/other.mjs'], new Set(['knowledge/now.md'])), false);
+});
+
+// ---- 길 안내 도장·하위 모델 서명 (2026-12-11 묶음 8-5) ----------------------------------
+
+const stampTiers = loadTiers(dirname(dirname(dirname(fileURLToPath(import.meta.url)))));
+const STAMP_REL = 'knowledge/handoff/route-slips/2026-12-11-zz.stamps.json';
+const stampRow = (role, family, effort, session, extra = {}) => ({role, step: 'start', app: 'claude', family, effort, model: 'm', session, at: '2026-12-11T10:00:00.000Z', via: 'test', ...extra});
+const goodDoc = () => ({
+  slip: '2026-12-11-zz.md',
+  stamps: [stampRow('design', 'opus', 'xhigh', 'D-1', {step: 'ready'}), stampRow('implement', 'sonnet', 'high', 'I-1'), stampRow('review', 'opus', 'xhigh', 'R-1')],
+  review: {findings: 0, design: 0, impl: 0, at: '2026-12-11T11:00:00.000Z'},
+  closed: null,
+});
+
+test('findStampProblems: 정상 도장은 0개, 기준 미달·같은 대화창 검사·앞뒤 어긋남은 각각 잡는다', () => {
+  const run = (doc) => findStampProblems([STAMP_REL, 'scripts/a.mjs'], (rel) => (rel === STAMP_REL ? doc : null), stampTiers);
+  assert.deepEqual(run(goodDoc()), []);
+  assert.deepEqual(findStampProblems(['scripts/a.mjs'], () => { throw new Error('도장 파일이 없으면 읽지 않는다'); }, stampTiers), []);
+
+  const low = goodDoc();
+  low.stamps[0] = stampRow('design', 'opus', 'high', 'D-1', {step: 'ready'});
+  const lowProblems = run(low);
+  assert.equal(lowProblems.length, 1);
+  assert.match(lowProblems[0], /\[도장 어긋남\] .*zz\.stamps\.json: 설계 도장이 기준 미달 — .*강도 xhigh 이상/);
+
+  const same = goodDoc();
+  same.stamps[2] = stampRow('review', 'opus', 'xhigh', 'D-1');
+  const sameProblems = run(same);
+  assert.equal(sameProblems.length, 1);
+  assert.match(sameProblems[0], /검사를 설계·구현한 대화창에서 했습니다/);
+
+  const sameImpl = goodDoc();
+  sameImpl.stamps[2] = stampRow('review', 'opus', 'xhigh', 'I-1');
+  assert.match(run(sameImpl).join('\n'), /대화창에서 했습니다/);
+
+  const closedNoReview = goodDoc();
+  closedNoReview.review = null;
+  closedNoReview.closed = {at: '2026-12-11T12:00:00.000Z'};
+  assert.match(run(closedNoReview).join('\n'), /마감\(closed\)했는데 검사 결과\(review\)가 없습니다/);
+
+  const reviewNoStamp = goodDoc();
+  reviewNoStamp.stamps = reviewNoStamp.stamps.filter((s) => s.role !== 'review');
+  assert.match(run(reviewNoStamp).join('\n'), /검사 도장이 없습니다/);
+
+  const wrongName = goodDoc();
+  wrongName.slip = '다른-이름.md';
+  assert.match(run(wrongName).join('\n'), /파일 이름과 짝이 아닙니다/);
+
+  const blank = goodDoc();
+  blank.stamps[1] = {...blank.stamps[1], session: ''};
+  assert.match(run(blank).join('\n'), /2번째 도장에 빈 칸이 있습니다: session/);
+
+  assert.match(findStampProblems([STAMP_REL], () => null, stampTiers).join('\n'), /파일을 읽지 못함/);
+});
+
+test('findLowerModelSlipProblems: 하위 모델 서명이 코드 폴더를 바꾸면 길 안내와 구현 도장이 있어야 한다', () => {
+  const sonnet = 'feat: x\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n';
+  const slipLine = '길 안내: knowledge/handoff/route-slips/2026-12-11-zz.md\n';
+  const stamps = (status) => (rel) => {
+    assert.equal(rel, STAMP_REL, '길 안내 줄의 짝 도장 파일을 읽는다');
+    if (status === 'none') return null;
+    const doc = {slip: '2026-12-11-zz.md', stamps: [stampRow('design', 'opus', 'xhigh', 'D-1', {step: 'ready'})], review: null, closed: null};
+    if (status !== 'ready') doc.stamps.push(stampRow('implement', 'sonnet', 'high', 'I-1'));
+    return doc;
+  };
+  const noRead = () => { throw new Error('필요 없는 경우에는 도장을 읽지 않는다'); };
+
+  const missingLine = findLowerModelSlipProblems(sonnet, ['scripts/a.mjs'], stamps('implemented'));
+  assert.equal(missingLine.length, 1);
+  assert.match(missingLine[0], /Claude Sonnet 5\.5/);
+  assert.match(missingLine[0], /길 안내: knowledge\/handoff\/route-slips/);
+  assert.match(missingLine[0], /지금: 없음/);
+
+  assert.deepEqual(findLowerModelSlipProblems(sonnet + slipLine, ['scripts/a.mjs'], stamps('implemented')), []);
+  const notYet = findLowerModelSlipProblems(sonnet + slipLine, ['scripts/a.mjs'], stamps('ready'));
+  assert.equal(notYet.length, 1);
+  assert.match(notYet[0], /지금: ready/);
+  assert.equal(findLowerModelSlipProblems(sonnet + slipLine, ['scripts/a.mjs'], stamps('none')).length, 1);
+
+  assert.deepEqual(findLowerModelSlipProblems('feat: x\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n', ['scripts/a.mjs'], noRead), []);
+  assert.deepEqual(findLowerModelSlipProblems(sonnet, ['knowledge/x.md'], noRead), []);
+  assert.deepEqual(findLowerModelSlipProblems(sonnet.replace('Co-Authored-By', '# Co-Authored-By'), ['scripts/a.mjs'], noRead), [], '주석 줄은 서명이 아니다');
+
+  const hydrogen = 'feat: y\n\nCo-Authored-By: Gemini 4 Hydrogen (Antigravity) <noreply@google.com>\n';
+  const gem = findLowerModelSlipProblems(hydrogen, ['.githooks/pre-commit'], stamps('implemented'));
+  assert.equal(gem.length, 1);
+  assert.match(gem[0], /Gemini 4 Hydrogen \(Antigravity\)/);
+  assert.deepEqual(findLowerModelSlipProblems('feat: z\n\nCo-Authored-By: Gemini 4 Neon (Antigravity) <noreply@google.com>\n', ['scripts/a.mjs'], noRead), []);
+
+  // 서명이 둘이어도(Sonnet + Opus) 길 안내가 있으면 통과
+  const both = sonnet + 'Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n' + slipLine;
+  assert.deepEqual(findLowerModelSlipProblems(both, ['scripts/a.mjs'], stamps('reviewed')), []);
 });

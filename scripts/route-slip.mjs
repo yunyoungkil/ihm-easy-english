@@ -134,7 +134,7 @@ export function checkSlipFilled(text) {
 
 // ───────── 도장 파일 ─────────
 
-const stampsPathOf = (slipPath) => slipPath.replace(/\.md$/, '.stamps.json');
+export const stampsPathOf = (slipPath) => slipPath.replace(/\.md$/, '.stamps.json');
 const reviewPathOf = (slipPath) => slipPath.replace(/\.md$/, '.review.md');
 
 function emptyDoc(slipPath) {
@@ -292,7 +292,7 @@ function parseArgs(argv) {
   return {pos, opt};
 }
 
-function resolveSlip(arg, projectDir) {
+export function resolveSlip(arg, projectDir) {
   if (isBlank(arg)) throw new Error('길 안내 경로나 파일 이름을 적어 주세요');
   const withExt = arg.endsWith('.md') ? arg : `${arg}.md`;
   const candidates = [

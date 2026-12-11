@@ -3415,6 +3415,22 @@
         45
       ],
       "startedAt": "2026-12-11T15:12:03+09:00",
+      "endedAt": "2026-12-11T15:26:09+09:00",
+      "actualMin": 14,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
+    },
+    {
+      "id": "time-20261211-8",
+      "task": "묶음 8B 구현(sonnet-worker)·대조",
+      "estimateMin": [
+        30,
+        60
+      ],
+      "startedAt": "2026-12-11T15:26:09+09:00",
       "endedAt": null,
       "actualMin": null,
       "memoId": "",

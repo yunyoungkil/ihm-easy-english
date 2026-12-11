@@ -5,6 +5,7 @@
 import {execFileSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
+import {claudeMemoryDir, unmovedClaudeMemories, unmovedMemoryLine} from './ai-pair-ledger.mjs';
 import {ensureDashboard} from './briefing-sync.mjs';
 import {ensureGitHooks} from './ensure-git-hooks.mjs';
 import {kstDateOf} from './growth-rules.mjs';
@@ -252,6 +253,16 @@ export function decorateBriefingText(
     if (pendingLine) pendingLine += dripRestSuffix(readDripState(), new Date());
   } catch {}
 
+  // 2-2. 아직 공용으로 안 옮긴 클로드 기억(저장소 밖 기억 폴더, 묶음 3-2) — 장부·폴더를 못 읽으면 조용히 빈 줄
+  let unmovedCount = 0;
+  let unmovedLine = '';
+  try {
+    const ledger = JSON.parse(readFileSync(join(projectDir, 'knowledge', 'ai-pair-ledger.json'), 'utf8'));
+    const names = unmovedClaudeMemories(ledger, claudeMemoryDir(projectDir));
+    unmovedCount = names.length;
+    unmovedLine = unmovedMemoryLine(names);
+  } catch {}
+
   // 3. 직전 자동 인수인계
   let autoHandoffObj = null;
   let autoHandoffLine = '';
@@ -264,6 +275,7 @@ export function decorateBriefingText(
 
   const assemble = (memoText, handoffText) => {
     let text = base;
+    text = insertAfterFirstLine(text, unmovedLine);
     text = insertAfterFirstLine(text, memoText);
     text = insertAfterFirstLine(text, pendingLine);
     text = insertAfterFirstLine(text, otherPcNote);
@@ -292,6 +304,11 @@ export function decorateBriefingText(
       const withoutMemo = assemble('', autoHandoffLine);
       const budget = Math.max(120, maxChars - withoutMemo.length - 2);
       memoSection = trimMemoSectionToBudget(memoSection, budget);
+      out = assemble(memoSection, autoHandoffLine);
+    }
+    // 4단계 압축: 안 옮긴 기억 줄을 개수만 남긴 짧은 줄로
+    if (out.length > maxChars && unmovedLine) {
+      unmovedLine = `🧠 아직 공용으로 안 옮긴 클로드 기억 ${unmovedCount}개`;
       out = assemble(memoSection, autoHandoffLine);
     }
   }

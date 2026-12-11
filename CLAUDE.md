@@ -1,8 +1,10 @@
 # 이해하면 쉬운영어
 
 @AGENTS.md
+@.agents/rules/common-context.md
+@.agents/rules/shared-memory.md
 
-> 이 파일은 `AGENTS.md`를 불러온다. 공통 규칙은 전부 `AGENTS.md`에 있고, 문서와 코드가 말하는 "CLAUDE.md의 OO 절"도 `AGENTS.md`에 있다(2026-11-09 합침). 2026-11-27 개편 뒤 AGENTS.md에 없는 옛 절 이름은 `knowledge/legacy/agents-archive-2026-11-27.md`에서 찾는다.
+> 이 파일은 `AGENTS.md`와 두 AI 공용 파일(`.agents/rules/common-context.md`·`shared-memory.md`)을 불러온다. 공통 규칙은 `AGENTS.md`에 있고, 문서와 코드가 말하는 "CLAUDE.md의 OO 절"도 `AGENTS.md`에 있다(2026-11-09 합침). 2026-11-27 개편 뒤 AGENTS.md에 없는 옛 절 이름은 `knowledge/legacy/agents-archive-2026-11-27.md`에서 찾는다.
 > EP6~EP10 재렌더용 Remotion 설명서는 [`knowledge/legacy/remotion-pipeline.md`](knowledge/legacy/remotion-pipeline.md)로 옮겼다.
 
 ## 상위 주도·하위 분업과 토큰 절약 (메인 Opus + `sonnet-worker` / `haiku`, 2026-11-27 개정, 모든 PC)
@@ -17,14 +19,3 @@
 - **동시 실행 한도**: 에이전트를 동시에 2명 넘게 돌리지 않는다(2026-11-16부터 `scripts/agent-concurrency-guard.mjs` 훅이 3번째 호출을 막는다. 백그라운드로 띄운 에이전트는 못 센다. 2026-11-15 Opus 구현 3명 동시 실행이 5시간 한도에 걸려 멈췄고, 점검 4명이 합쳐 약 100만 토큰을 썼다). 부를 때 읽을 파일·바꿀 파일·확인 명령을 구체적으로 적어 에이전트가 파일을 찾아 헤매지 않게 한다.
 - **큰 구현은 길 안내 한 장으로 넘긴다 (2026-12-11 묶음 8)**: 메인(Opus 엑스트라 높음)이 `npm run route -- new`로 길 안내를 만들어 칸을 채우고 `ready`로 설계 끝 도장을 받은 뒤, `sonnet-worker`를 부를 때 프롬프트 첫 줄에 그 길 안내 경로를 쓰고 `effort: "high"`를 적는다. 문지기 훅(`scripts/model-gate.mjs`)이 대화 기록에서 모델·강도를 읽어 도장을 찍고, 모자라면 막으며 누를 곳을 알려 준다. 보조 에이전트 안에서는 도장을 못 찍는다. 아래 모델 서명이 붙은 코드 커밋은 메시지에 `길 안내: <경로>` 줄과 구현 도장이 있어야 한다. 검사는 `npm run route -- handoff <길 안내> --to=review`가 내는 글을 대표님이 새 대화에 붙여 넣는다.
 - **보조(`sonnet-worker`·`haiku`·`opus-expert`)의 답은 메인이 대조한다**: 줄 번호·개수·사실은 필요한 만큼 직접 확인하고, 채택한 것과 안 한 것을 그날 인수인계 파일(`knowledge/handoff/<날짜>.md`)에 한 줄로 남긴다(다른 PC가 같은 질문을 다시 하지 않게).
-
-## 대화의 맥락을 다른 PC가 알 수 있게 한다 (2026-11-13 사용자 결정, 모든 PC)
-
-사용자는 여러 PC에서 작업한다. 이 PC의 대화에서 정한 것이 이 PC에만 남으면 다른 PC의 Claude가 같은 실수를 한다.
-- **쓰는 때**: 사용자와 무언가를 정했거나, 사용자가 방향을 고쳐 줬거나, 작업 한 덩어리를 커밋할 때, 마무리 뉘앙스가 나올 때. 틀과 이유는 `knowledge/handoff/README.md`. 사용자가 한 말은 인용이 아니라 **뜻과 이유**로, 사용자가 내 제안을 고친 것과 내가 반박해 인정받은 것을 구분해 적는다.
-- **읽는 때**: 새 대화에서 `git pull` 다음, 브리핑 전에 `knowledge/handoff/LATEST.md`(요약, 시작 훅이 알려 준다). 날짜 파일은 통째로 읽지 않고 `grep`으로 필요한 절만. 다른 PC가 푸시한 뒤라면 그 내용이 이 PC의 기억보다 우선한다. 그 주제를 이어 가는데 요약으로 모자라면 구글 드라이브의 원래 대화 사본을 찾아 읽는다(`AGENTS.md` 2절 "PC 2대 공유", 2026-11-24).
-- 기록했으면 커밋·푸시까지 한다(푸시가 거부되면 사용자에게 보고).
-
-## 2026-11-14 방향 전환(에이전트 맵 회의·전체 자동화): 새 대화는 이 문서를 먼저 읽는다
-
-사용자는 **품질 판단 능력이 없어 AI가 콘텐츠를 만들게 하려 하고, 기존 기획~제작을 실패로 보고 처음부터 다시 한다.** 하루 종일 나눈 논의의 맥락·결정·이유는 [`knowledge/decisions/2026-11-14-agent-map-direction.md`](knowledge/decisions/2026-11-14-agent-map-direction.md) 한 장에 있다(약 26KB라 **방향이 걸린 결정일 때만** 읽는다. 평소에는 `knowledge/handoff/LATEST.md` 요약으로 충분하다, 2026-11-16 토큰 절약). 사용자가 같은 설명을 처음부터 다시 하지 않게 하는 문서다. 요약: 영상 스타일·제목 틀·썸네일은 **정해진 것이 없다**(예시를 후보처럼 말하지 않는다) / 사용자에게 전문 판단을 맡기지 않는다(반응만 받는다) / 이미 만든 영상은 고치지 않는다.

@@ -77,7 +77,7 @@
 ## 2. 세션 시작 · 마무리 · PC 2대 동기화
 
 - **하루 1회 시작 브리핑**: 단일 원본 [`knowledge/playbooks/briefing/00-autonomous-briefing.md`](knowledge/playbooks/briefing/00-autonomous-briefing.md). 오늘 첫 채팅만 `npm run briefing`(Claude Code는 시작 훅)으로 수집·브리핑하고, 같은 날 2번째부터는 `knowledge/handoff/LATEST.md`만 확인해 본론으로 들어간다.
-- **PC 2대 공유 (`scripts/pc-sync.mjs`)**: 글은 git, 대용량 미디어·참고자료·대화 사본(`chats/INDEX-<PC>.md`)은 구글 드라이브 `ihm-easy-english-sync/`. 다른 PC 주제를 이을 때는 인수인계 요약만 믿지 말고 원래 대화를 `grep`으로 확인한다. 프로젝트 폴더나 `~/.claude`·`~/.gemini`를 드라이브에 직접 넣지 않는다(동기화 폴더 안 `.git`·대화 기록이 깨진 사례). git이 추적하는 파일은 드라이브로 옮기지 않는다.
+- **PC 2대 공유 (`scripts/pc-sync.mjs`)**: 글은 git, 대용량 미디어·참고자료·대화 사본(`chats/INDEX-<PC>.md`)은 구글 드라이브 `ihm-easy-english-sync/`. 대화 맥락 남기기·읽기와 공용 기억은 `.agents/rules/`(두 AI가 자동으로 읽음). 프로젝트 폴더나 `~/.claude`·`~/.gemini`를 드라이브에 직접 넣지 않는다(동기화 폴더 안 `.git`·대화 기록이 깨진 사례). git이 추적하는 파일은 드라이브로 옮기지 않는다.
 - **마무리 뉘앙스("오늘은 여기까지" 등)**: 기다리지 않고 월별 일지(`knowledge/logs/YYYY-MM.md`)·`knowledge/now.md`·`knowledge/handoff/<날짜>.md`·`LATEST.md` 갱신 후 바꾼 파일만 커밋·푸시한다. 오늘 새로 쌓이거나 아직 열린 메모장(0번 10항) 항목을 대표님께 짧게 알린다.
 
 ---

@@ -1,0 +1,29 @@
+{
+  "slip": "2026-12-11-par-3-shared-rules-memory.md",
+  "stamps": [
+    {
+      "role": "design",
+      "step": "ready",
+      "app": "claude",
+      "family": "opus",
+      "effort": "xhigh",
+      "model": "claude-opus-5-5",
+      "session": "92de3656-4486-4023-bf9c-6d347627b30e",
+      "at": "2026-12-11T09:47:02.275Z",
+      "via": "claude-hook"
+    },
+    {
+      "role": "implement",
+      "step": "start",
+      "app": "claude",
+      "family": "sonnet",
+      "effort": "high",
+      "model": "sonnet-worker",
+      "session": "92de3656-4486-4023-bf9c-6d347627b30e",
+      "at": "2026-12-11T09:47:14.402Z",
+      "via": "claude-agent"
+    }
+  ],
+  "review": null,
+  "closed": null
+}

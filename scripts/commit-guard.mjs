@@ -346,21 +346,23 @@ export async function findMissingDecisionChecks(discussions, readText) {
     : `[결정적 검사 없음] ${m.discussionId} · ${m.label}: ${m.text} — 시험·검사 코드를 만들고 check.by에 적거나, 사람 판단이면 check = {deterministic: false, why}`));
 }
 
-export const AI_PAIR_FILES = Object.freeze(['knowledge/ai-pair-ledger.json', '.claude/settings.json', '.agents/hooks.json']);
+export const AI_PAIR_FILES = Object.freeze(['knowledge/ai-pair-ledger.json', '.claude/settings.json', '.agents/hooks.json', 'CLAUDE.md']);
+export const AI_PAIR_PREFIXES = Object.freeze(['.agents/rules/']);
 
 /**
  * 이번 커밋이 짝 장부·두 훅 설정 중 하나라도 고치거나 지우는지. 지우기만 하는 커밋도 잡는다
  * (2026-12-11 제미나이 검사: 처음엔 고친 파일(ACMR)만 봐서 git rm 커밋은 검사·시험을 모두 건너뜀).
  */
 export function touchesAiPair(stagedAcmr = [], deletedSet = new Set()) {
-  return AI_PAIR_FILES.some((p) => stagedAcmr.includes(p) || deletedSet.has(p));
+  const hit = (p) => AI_PAIR_FILES.includes(p) || AI_PAIR_PREFIXES.some((prefix) => p.startsWith(prefix));
+  return stagedAcmr.some(hit) || [...deletedSet].some(hit);
 }
 
 /**
  * 클로드·제미나이 짝 장부(knowledge/ai-pair-ledger.json)와 두 훅 설정(.claude/settings.json·.agents/hooks.json)이
  * 의미가 같은지 본다(2026-12-11 논의 2026-12-11-plan-ai-parity-takeover 묶음 1). 셋 중 하나라도 못 읽으면 그 한 줄만 돌려준다.
  */
-export function findAiPairProblems(readJson, exists) {
+export function findAiPairProblems(readJson, exists, readText = null) {
   const ledger = readJson('knowledge/ai-pair-ledger.json');
   const claudeSettings = readJson('.claude/settings.json');
   const agentHooks = readJson('.agents/hooks.json');
@@ -370,7 +372,7 @@ export function findAiPairProblems(readJson, exists) {
     ['.agents/hooks.json', agentHooks],
   ].filter(([, v]) => v == null).map(([name]) => `[AI 짝 어긋남] ${name}을 읽지 못함`);
   if (unreadable.length) return unreadable;
-  return checkAiPair({ledger, claudeSettings, agentHooks, exists});
+  return checkAiPair({ledger, claudeSettings, agentHooks, exists, readText});
 }
 
 /**
@@ -932,7 +934,7 @@ async function preCommit() {
 
   // 클로드·제미나이 짝 장부와 두 훅 설정이 어긋나면 막는다(2026-12-11 묶음 1).
   if (touchesAiPair(stagedAcmr, deletedSet)) {
-    problems.push(...findAiPairProblems(readCommittedJson, (p) => existsSync(join(projectDir, p))));
+    problems.push(...findAiPairProblems(readCommittedJson, (p) => existsSync(join(projectDir, p)), readCommitted));
   }
 
   // 길 안내 도장 파일이 담기면 모양·기준 미달·대화창 분리를 본다(2026-12-11 묶음 8-5).

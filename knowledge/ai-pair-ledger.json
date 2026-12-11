@@ -257,12 +257,28 @@
       "claude": {
         "mode": "same",
         "file": "AGENTS.md",
-        "how": "CLAUDE.md가 @AGENTS.md로 불러온다"
+        "how": "CLAUDE.md가 @AGENTS.md로 불러온다 + .agents/rules/common-context.md(CLAUDE.md가 @로 불러온다)"
       },
       "gemini": {
         "mode": "same",
         "file": "AGENTS.md",
-        "how": "제미나이는 AGENTS.md를 자동으로 읽는다(공식 안내, 11/12 확인)"
+        "how": "제미나이는 AGENTS.md를 자동으로 읽는다(공식 안내, 11/12 확인) + .agents/rules/common-context.md(자동으로 읽는다)"
+      },
+      "lastVerified": null
+    },
+    {
+      "id": "rules-common-context",
+      "purpose": "CLAUDE.md에만 있던 공통 규칙 2가지(대화 맥락 남기기·11/14 방향 전환)를 두 AI가 같이 읽기(묶음 3-1)",
+      "kind": "other",
+      "claude": {
+        "mode": "same",
+        "file": ".agents/rules/common-context.md",
+        "how": "CLAUDE.md가 @로 불러온다"
+      },
+      "gemini": {
+        "mode": "same",
+        "file": ".agents/rules/common-context.md",
+        "how": "제미나이는 .agents/rules/*.md(trigger: always_on)를 자동으로 읽는다"
       },
       "lastVerified": null
     },
@@ -273,12 +289,20 @@
       "claude": {
         "mode": "same",
         "file": "CLAUDE.md",
-        "how": "보조 에이전트 부르는 법 등 클로드만 할 수 있는 방법"
+        "how": "보조 에이전트 부르는 법 등 클로드만 할 수 있는 방법",
+        "headings": [
+          "상위 주도·하위 분업과 토큰 절약 (메인 Opus + `sonnet-worker` / `haiku`, 2026-11-27 개정, 모든 PC)"
+        ]
       },
       "gemini": {
-        "mode": "planned",
-        "plannedIn": "3-1",
-        "reason": "제미나이가 자동으로 읽는 전용 규칙 폴더(.agents/rules)가 아직 없다. 클로드 전용 문서에 든 공통 규칙 2가지도 3-1에서 옮긴다"
+        "mode": "same",
+        "file": ".agents/rules/gemini-only.md",
+        "how": "모델·강도 고르기·아래 모델로 넘어갈 때 지킬 것",
+        "headings": [
+          "모델·강도 고르기",
+          "아래 모델로 넘어갈 때 지킬 것",
+          "보조 에이전트·안내판"
+        ]
       },
       "lastVerified": null
     },
@@ -319,13 +343,29 @@
       "purpose": "대표님이 가르친 취향·실수 방지 기억을 두 AI가 같이 알기",
       "kind": "other",
       "claude": {
-        "mode": "different",
-        "how": "PC마다 저장소 밖 클로드 기억 폴더에 쌓인다(제미나이·다른 PC는 못 봄). 묶음 3-2에서 공용 기억 문서로 옮긴다"
+        "mode": "same",
+        "file": ".agents/rules/shared-memory.md",
+        "how": "CLAUDE.md가 @로 불러온다. 클로드 전용 기억만 PC별 기억 폴더에 남긴다",
+        "pointer": "shared-memory-in-repo.md",
+        "onlyFiles": [
+          {
+            "name": "askuserquestion-write-korean-directly.md",
+            "reason": "클로드 질문 창 도구"
+          },
+          {
+            "name": "agent-map-token-cost.md",
+            "reason": "클로드 보조 에이전트 이름·비용"
+          },
+          {
+            "name": "gemini-handoff-paste-ready-prompt.md",
+            "reason": "클로드가 제미나이에게 넘길 때"
+          }
+        ]
       },
       "gemini": {
-        "mode": "planned",
-        "plannedIn": "3-2",
-        "reason": "저장소에 공용 기억 문서를 만들어 두 AI가 같이 읽게 한다"
+        "mode": "same",
+        "file": ".agents/rules/shared-memory.md",
+        "how": "제미나이는 .agents/rules/*.md(trigger: always_on)를 자동으로 읽는다"
       },
       "lastVerified": null
     },

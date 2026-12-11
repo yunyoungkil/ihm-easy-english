@@ -51,7 +51,7 @@
 상세한 운영 지침, 3단계 권한선, 자율 진화 원칙의 단일 원본은 **[00-autonomous-briefing.md](../../../../knowledge/playbooks/briefing/00-autonomous-briefing.md)**이다.
 
 1. `git pull` 확인과 대시보드 서버(포트 3001) 실행 상태를 먼저 확인한다.
-2. 훅이 있는 환경(Claude Code)은 SessionStart 훅이 안내와 점검 결과를 넘겨준다. 훅이 없는 환경(Gemini 등)은 **`npm run briefing` 한 번으로** 동기화 확인과 브리핑 컨텍스트를 일괄 확보한다.
+2. 두 AI 모두(클로드·제미나이 `--agy`) 대화 시작 훅이 안내와 점검 결과를 넘겨준다. 재료가 없거나 대표님이 브리핑을 부르면 어느 AI든 **`npm run briefing -- --force` 한 번으로** 다시 모은다(2026-12-11 묶음 4-1).
 3. 브리핑 전에 `knowledge/handoff/LATEST.md`(최근 요약)를 읽어 이전 대화와 다른 PC의 맥락을 이어받는다.
 4. 시작 문구는 **`업데이트를 요약해서 먼저 보고드립니다.`** (동기화 시각 · 통계 기준일)로 시작한다.
 5. 보고 순서와 권한선:

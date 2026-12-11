@@ -117,10 +117,63 @@ test('브리핑 안내는 절차 위치와 점검 결과를 함께 담는다', (
   assert.match(context, /작은 표본/);
 });
 
-test('점검이 실패해도 브리핑 안내는 남고 직접 실행하라고 알린다', () => {
+test('점검이 실패해도 브리핑 안내는 남고 재료를 받는 길(npm run briefing -- --force)을 알린다', () => {
   const context = buildBriefingContext(null);
   assert.match(context, /자율 브리핑/);
-  assert.match(context, /npm run growth-check/);
+  assert.match(context, /npm run briefing -- --force/);
+  assert.doesNotMatch(context, /npm run growth-check 를 직접/);
+});
+
+test('점검이 실패한 이유를 안내문에 남긴다(2026-12-11 묶음 4-1)', () => {
+  const context = buildBriefingContext(null, [], null, {checkError: '시간 초과(20초)'});
+  assert.match(context, /시간 초과/);
+  assert.match(context, /npm run briefing -- --force/);
+  assert.doesNotMatch(context, /npm run growth-check 를 직접/);
+});
+
+test('runGrowthCheckWithRetry: 첫 번째 실패·두 번째 성공이면 2번 돌고 check가 있다', async () => {
+  const {runGrowthCheckWithRetry} = await import('../session-briefing-core.mjs');
+  const results = [{check: null, error: '시간 초과(20초)'}, {check: {briefing: {}}, error: null}];
+  let calls = 0;
+  const r = await runGrowthCheckWithRetry(async () => results[calls++]);
+  assert.equal(r.attempts, 2);
+  assert.deepEqual(r.check, {briefing: {}});
+  assert.equal(r.error, null);
+});
+
+test('runGrowthCheckWithRetry: 둘 다 실패하면 error는 두 번째 이유', async () => {
+  const {runGrowthCheckWithRetry} = await import('../session-briefing-core.mjs');
+  const results = [{check: null, error: '첫 번째 이유'}, {check: null, error: '두 번째 이유'}];
+  let calls = 0;
+  const r = await runGrowthCheckWithRetry(async () => results[calls++]);
+  assert.equal(r.attempts, 2);
+  assert.equal(r.check, null);
+  assert.equal(r.error, '두 번째 이유');
+  let onceCalls = 0;
+  const once = await runGrowthCheckWithRetry(async () => { onceCalls += 1; return {check: {ok: 1}, error: null}; });
+  assert.equal(onceCalls, 1);
+  assert.equal(once.attempts, 1);
+});
+
+test('pickCheckWithCache: 어제 저장한 마지막 재료는 조사탭 "오늘 했음"을 지우고 경고에 다시 모으는 길을 적는다', async () => {
+  const {pickCheckWithCache} = await import('../session-briefing-core.mjs');
+  const now = new Date('2026-12-11T10:00:00+09:00');
+  const saved = {briefing: {studioImportToday: {done: true, runs: [{}], last: {pc: 'A', time: '11:00', broken: 0}}, studioResearchKeywords: ['영어 발음']}, studioImportToday: {done: true}};
+  const old = pickCheckWithCache({result: {check: null, attempts: 2, error: '시간 초과(20초)'}, cache: {savedAt: '2026-12-10T21:00:00+09:00', check: saved}, now});
+  assert.equal('studioImportToday' in old.check.briefing, false);
+  assert.equal('studioImportToday' in old.check, false);
+  assert.deepEqual(old.check.briefing.studioResearchKeywords, ['영어 발음']);
+  assert.match(old.warning, /npm run briefing -- --force/);
+  assert.match(old.warning, /2번 실패/);
+  assert.match(old.warning, /시간 초과/);
+  assert.equal(old.usedCacheFrom, '2026-12-10T21:00:00+09:00');
+  assert.equal(saved.briefing.studioImportToday.done, true, '원본 캐시 객체는 건드리지 않는다');
+  const today = pickCheckWithCache({result: {check: null, attempts: 2, error: 'x'}, cache: {savedAt: '2026-12-11T08:00:00+09:00', check: saved}, now});
+  assert.equal(today.check.briefing.studioImportToday.done, true);
+  const fresh = pickCheckWithCache({result: {check: {a: 1}, attempts: 1, error: null}, cache: {savedAt: '2026-12-10T00:00:00+09:00', check: saved}, now});
+  assert.deepEqual(fresh, {check: {a: 1}, usedCacheFrom: null, warning: null});
+  const none = pickCheckWithCache({result: {check: null, attempts: 2, error: 'x'}, cache: null, now});
+  assert.deepEqual(none, {check: null, usedCacheFrom: null, warning: null});
 });
 
 const nowDoc = ['# 지금 할 일', '', '## ▶ 다음 할 일', '', '끝난 항목은 지운다.', '', '- [ ] 첫째 일', '- [x] 끝난 일', '- [ ] 둘째 일', '', '## 🔜 지금 막힌 곳', '', '- 다른 절의 항목'];

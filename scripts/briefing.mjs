@@ -22,6 +22,8 @@ import {
 import {buildBriefingContext, buildContinuationContext, extractNextActions} from './growth-rules.mjs';
 import {handoffLine, latestHandoff} from './handoff.mjs';
 import {auditGovernance, wikiHealthLine} from './lint-knowledge.mjs';
+import {ANY_BRIEFING_PATH_NAME, stateBaseDir, writeBriefingPending} from './report-check.mjs';
+import {loadWorkMemos} from './work-memo.mjs';
 import {
   decorateBriefingText,
   ensureDashboard,
@@ -130,6 +132,23 @@ const context = decorateBriefingText(buildBriefingContext(check, nextActions, ha
 
 if (!skipSync || Boolean(process.env.BRIEFING_STATE_FILE)) {
   await recordBriefingDone({statePath});
+}
+
+// `--force`로 다시 모은 브리핑도 답이 끝날 때 보고 틀 검사가 알아보게 표시를 남긴다(세션을 모르니 30분만 유효, 묶음 4-1·4-2).
+if (force && !skipSync && process.env.BRIEFING_NO_MARKER !== '1') {
+  try {
+    let openMemos = false;
+    try { openMemos = loadWorkMemos(projectDir).items.some((m) => m?.status === 'open'); } catch { /* 실패하면 거짓 */ }
+    const studioToday = check ? (check.briefing?.studioImportToday ?? check.studioImportToday) : null;
+    const researchDue = check ? !studioToday?.done : null;
+    const keywords = check ? (check.briefing?.studioResearchKeywords ?? check.studioResearchKeywords) : null;
+    const researchKeyword = researchDue === true ? ((Array.isArray(keywords) && keywords[0]) || '영어 발음') : null;
+    writeBriefingPending(join(stateBaseDir(), ANY_BRIEFING_PATH_NAME), {
+      app: null,
+      session: null,
+      expect: {openMemos, researchDue, researchKeyword},
+    });
+  } catch { /* 표시를 못 남겨도 브리핑은 나간다 */ }
 }
 
 let latestSummary = null;

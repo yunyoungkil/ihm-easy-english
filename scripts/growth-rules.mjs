@@ -433,10 +433,10 @@ const briefingLines = (check, briefing) => {
   return lines;
 };
 
-export function buildBriefingContext(check, nextActions = [], handoffNote = null) {
+export function buildBriefingContext(check, nextActions = [], handoffNote = null, {checkError = null} = {}) {
   const actionLines = nextActionLines(nextActions);
   const handoff = handoffNote ? [handoffNote] : []; // 최근 인수인계 파일(다른 PC·이전 대화의 맥락)을 먼저 읽게 한다
-  if (!check) return [BRIEFING_INSTRUCTION, ...handoff, '막힌 곳 점검을 실행하지 못했다. npm run growth-check 를 직접 실행해 확인한다.', ...actionLines].join('\n');
+  if (!check) return [BRIEFING_INSTRUCTION, ...handoff, `막힌 곳 점검이 실패했다${checkError ? `(이유: ${checkError})` : ''}. 재료(7일 추이·최근 영상·조사탭 1단계 요청문)를 받으려면 npm run briefing -- --force 를 실행한다.`, ...actionLines].join('\n');
   if (check.briefing) return [BRIEFING_INSTRUCTION, ...handoff, ...briefingLines(check, check.briefing), ...actionLines].join('\n');
 
   const reviews = (check.reviewsDue || []).map((review) => `${review.name}(${(review.due || []).join(', ')})`);

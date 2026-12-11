@@ -11,7 +11,7 @@
 1. [00-autonomous-briefing.md](00-autonomous-briefing.md)를 브리핑의 단일 원본으로 연결하고 4중 중복·드리프트를 제거한다.
 2. 예약 작업 미사용 정책(2026-11-20)과 충돌해 내일부터 가짜 경보를 울릴 `loop-health.mjs`의 36시간 `loop-ran` 버그를 수정한다.
 3. `loop-health.mjs`의 강제 순환(`daySeed % N`) 숙제 출력을 실제 데이터 기반 **신호 풀(Signal Pool)**로 전환한다.
-4. Gemini(Antigravity) 등 훅이 없는 환경에서 10회 이상의 도구 호출을 1회로 압축하는 **원샷 커맨드 `npm run briefing`**(`scripts/briefing.mjs`)을 신설한다.
+4. Gemini(Antigravity) 등 훅이 없는 환경에서 10회 이상의 도구 호출을 1회로 압축하는 **원샷 커맨드 `npm run briefing`**(`scripts/briefing.mjs`)을 신설한다. (2026-12-11 묶음 4-1부터 제미나이도 대화 시작 훅으로 재료를 받고, 이 명령은 재료가 없거나 다시 모을 때 `--force`로 쓴다.)
 5. 브리핑 원재료에 **직전 변경 델타(`recentChanges`)**와 **성장 시그널(`growthPulse`)**을 추가한다.
 6. 142줄로 비대해진 [knowledge/now.md](../../now.md)의 낡은 10월 완료 기록·중복 항목을 정리한다.
 7. 관련 테스트를 갱신·보강하고 전체 `npm test` 통과 후 변경 파일만 커밋한다.
@@ -145,7 +145,7 @@
 ### 5-1. `AGENTS.md`
 - `### 세션 시작 시 성장 브리핑 (2026-11-06)` 절을 **짧고 명확하게 개정**한다:
   - 유일한 원본으로 `knowledge/playbooks/briefing/00-autonomous-briefing.md`를 명시.
-  - 훅이 없는 에이전트(Gemini 등)는 `git pull` → 대시보드(3001) 확인 후 **`npm run briefing` 한 번으로** 브리핑 재료를 확보한다.
+  - 두 AI 모두 대화 시작 훅이 재료를 모은다. 시작 훅 재료가 없거나 대표님이 브리핑을 부르면 **`npm run briefing -- --force` 한 번으로** 다시 받는다(2026-12-11 묶음 4-1).
   - 시작 문구는 **`업데이트를 요약해서 먼저 보고드립니다.`** + 기준 시각 병기.
   - 기존의 2026-11-19 의무 4건 숙제(`diagnoseWorkflowLoop` 1건 + `diagnoseCodebaseHygiene` 각 1안 강제 제시) 문구를 제거하고, **데이터 기반 AI 자율 보수·진화(삭제·수정·업그레이드·기능 추가) + 3단계 권한선 + 자기 개선 브레이크**로 교체한다.
 - 수정 후 `AGENTS.md` 크기가 190줄·22KB 이하이고 `playbook-guard.test.mjs`가 검사하는 모든 문구가 그대로 남아 있는지 확인한다.

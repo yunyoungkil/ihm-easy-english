@@ -7,6 +7,7 @@ import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {ensureDashboard} from './briefing-sync.mjs';
 import {ensureGitHooks} from './ensure-git-hooks.mjs';
+import {kstDateOf} from './growth-rules.mjs';
 import {latestAutoHandoff} from './handoff-auto.mjs';
 import {dripRestSuffix, readDripState} from './hub-drip.mjs';
 import {loadPending, pendingBriefingLine} from './hub-pending.mjs';
@@ -295,4 +296,45 @@ export function decorateBriefingText(
     }
   }
   return out;
+}
+
+/**
+ * 막힌 곳 점검(growth-check)을 성공할 때까지 최대 attempts번 돌린다(2026-12-11 묶음 4-1, 대표님 지적 bug-20261211-1).
+ * runOnce()는 {check, error}를 돌려주는 함수이고 성공이면 error가 null이다.
+ */
+export async function runGrowthCheckWithRetry(runOnce, {attempts = 2} = {}) {
+  let last = {check: null, error: null};
+  let ran = 0;
+  for (let i = 0; i < attempts; i += 1) {
+    ran += 1;
+    try {
+      last = await runOnce();
+    } catch (err) {
+      last = {check: null, error: String(err?.message || err)};
+    }
+    if (last?.check && !last.error) return {check: last.check, attempts: ran, error: null};
+  }
+  return {check: last?.check ?? null, attempts: ran, error: last?.error ?? '이유를 알 수 없음'};
+}
+
+const kstMinuteLabel = (iso) => {
+  const at = new Date(iso).getTime();
+  if (!Number.isFinite(at)) return '시각 모름';
+  const k = new Date(at + 9 * 60 * 60 * 1000).toISOString();
+  return `${k.slice(5, 7)}/${k.slice(8, 10)} ${k.slice(11, 16)}`;
+};
+
+/**
+ * 점검이 실패했을 때 마지막으로 성공한 재료로 채운다. 어제 저장한 '조사탭 오늘 했음'은 오늘로 믿지 않게 지운다.
+ */
+export function pickCheckWithCache({result, cache, now = new Date()}) {
+  if (result?.check) return {check: result.check, usedCacheFrom: null, warning: null};
+  if (!cache?.check) return {check: null, usedCacheFrom: null, warning: null};
+  const check = JSON.parse(JSON.stringify(cache.check));
+  if (kstDateOf(cache.savedAt) !== kstDateOf(now)) {
+    if (check.briefing) delete check.briefing.studioImportToday;
+    delete check.studioImportToday;
+  }
+  const warning = `⚠️ 막힌 곳 점검이 ${result?.attempts ?? 0}번 실패해 ${kstMinuteLabel(cache.savedAt)} 마지막 재료로 채웠다(이유: ${result?.error ?? '모름'}). 최신 재료는 npm run briefing -- --force.`;
+  return {check, usedCacheFrom: cache.savedAt ?? null, warning};
 }

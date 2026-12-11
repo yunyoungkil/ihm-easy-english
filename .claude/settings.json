@@ -95,6 +95,15 @@
             "timeout": 15
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/report-check.mjs\" --turn-start",
+            "timeout": 10
+          }
+        ]
       }
     ],
     "PreCompact": [
@@ -103,6 +112,17 @@
           {
             "type": "command",
             "command": "node \"$CLAUDE_PROJECT_DIR/scripts/handoff-auto.mjs\" --pre-compact",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/report-check.mjs\" --stop",
             "timeout": 15
           }
         ]

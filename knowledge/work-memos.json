@@ -2246,6 +2246,61 @@
           "tests"
         ]
       }
+    },
+    {
+      "id": "test-20261211-4",
+      "kind": "test",
+      "title": "세션 시작 훅·메모장 실전 10초 내 응답 확인",
+      "detail": "세션 시작 훅·메모장 실전 10초 내 응답 확인",
+      "stageIds": [
+        "S_REVIEW"
+      ],
+      "createdAt": "2026-12-11T18:12:14+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Gemini 4 Neon",
+      "source": "auto-test:session-hook",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "checkOn": "2026-12-12",
+      "route": "now",
+      "comments": [
+        {
+          "text": "실전 위험 구역(session-hook) 변경으로 자동 생성됨. 다음 정상 실행 확인 시 근거와 함께 자동 마감됩니다.",
+          "by": "AI",
+          "at": "2026-12-11T18:12:14+09:00"
+        }
+      ],
+      "autoZone": "session-hook",
+      "autoClose": {
+        "kind": "hook-run",
+        "maxElapsedSec": 10
+      }
+    },
+    {
+      "id": "test-20261211-5",
+      "kind": "test",
+      "title": "답이 끝날 때 보고 틀 검사가 두 AI 실제 대화에서 도는지(묶음 4)",
+      "detail": "시험으로는 통과. 실전으로만 볼 수 있는 4가지: ① 제미나이 멈춤 훅이 돌 때 마지막 답이 기록 파일에 이미 써져 있는지 ② 제미나이가 {} 출력을 오류 없이 받는지 ③ 빠진 것이 있을 때 continue 뒤 제미나이가 빠진 것만 덧붙이는지 ④ 클로드 편집기 창에서 멈춤 훅 되돌림이 실제로 도는지(내일 첫 브리핑이 가장 좋은 시험)",
+      "stageIds": [
+        "S_REVIEW"
+      ],
+      "createdAt": "2026-12-11T18:13:57+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "checkOn": "2026-12-12",
+      "route": "now",
+      "comments": [
+        {
+          "text": "내일 두 AI의 첫 브리핑에서 확인: 조사탭 요청문이나 시작 문구가 빠지면 한 번 되돌려지는지 보고 결과를 적는다. 제미나이는 기록이 잘린 긴 답에서 가운데 항목을 확인 못 함으로 두는 것이 정상.",
+          "by": "AI",
+          "at": "2026-12-11T18:13:57+09:00"
+        }
+      ]
     }
   ],
   "todoComments": {
@@ -3598,6 +3653,20 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": ""
+    },
+    {
+      "id": "time-20261211-11",
+      "task": "묶음 4 브리핑·보고 틀 답변 끝 검사(설계·길 안내·구현·검사)",
+      "estimateMin": [
+        40,
+        60
+      ],
+      "startedAt": "2026-12-11T17:48:32+09:00",
+      "endedAt": null,
+      "actualMin": null,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5"
     }
   ],
   "ideaComments": {

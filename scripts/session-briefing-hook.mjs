@@ -3,7 +3,7 @@
 // 점검이 실패해도 대화 시작을 막으면 안 되므로 항상 정상 종료한다.
 
 import {execFile, spawn} from 'node:child_process';
-import {mkdirSync, writeFileSync} from 'node:fs';
+import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {readFile} from 'node:fs/promises';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -23,20 +23,32 @@ import {
 } from './growth-rules.mjs';
 import {handoffLine, latestHandoff} from './handoff.mjs';
 import {auditGovernance, wikiHealthLine} from './lint-knowledge.mjs';
+import {loadWorkMemos} from './work-memo.mjs';
 import {
   decorateBriefingText,
   ensureDashboard,
   formatAntigravityInject,
+  pickCheckWithCache,
+  runGrowthCheckWithRetry,
   runSharedStartupPrep,
   startNaverAutoInBackground,
 } from './session-briefing-core.mjs';
+import {readStdinText, parseHookInput, statePaths, writeBriefingPending} from './report-check.mjs';
 import {setupAutomationChrome} from './setup-automation-chrome.mjs';
 
 const projectDir = dirname(dirname(fileURLToPath(import.meta.url)));
 const isAgy = process.argv.includes('--agy');
 const hookStartedAt = Date.now();
 
-const recordHookHealth = () => {
+// 훅 입력(세션 id·폴더)을 맨 앞에서 읽는다. 끝나지 않는 입력이어도 2초 뒤에는 있는 만큼만 쓴다.
+const hookInput = parseHookInput(await readStdinText(), {agy: isAgy});
+
+// 막힌 곳 점검 마지막 재료(2026-12-11 묶음 4-1): 점검이 실패해도 마지막 성공 재료로 브리핑을 채운다.
+// 시험(BRIEFING_NO_SYNC=1)은 BRIEFING_CHECK_CACHE를 따로 주지 않으면 저장도 읽기도 하지 않는다.
+const CHECK_CACHE_PATH = process.env.BRIEFING_CHECK_CACHE || join(projectDir, 'data', 'youtube', 'growth-check-last.json');
+const useCheckCache = process.env.BRIEFING_NO_SYNC !== '1' || Boolean(process.env.BRIEFING_CHECK_CACHE);
+
+const recordHookHealth = (growthCheck = null) => {
   if (process.env.BRIEFING_NO_SYNC === '1') return;
   try {
     const outPath = join(projectDir, 'data', 'youtube', 'hook-health.json');
@@ -44,14 +56,14 @@ const recordHookHealth = () => {
     const elapsedSec = Number(((Date.now() - hookStartedAt) / 1000).toFixed(2));
     writeFileSync(
       outPath,
-      `${JSON.stringify({lastRunAt: new Date().toISOString(), elapsedSec, ok: true, mode: isAgy ? 'agy' : 'claude'}, null, 2)}\n`,
+      `${JSON.stringify({lastRunAt: new Date().toISOString(), elapsedSec, ok: true, mode: isAgy ? 'agy' : 'claude', ...(growthCheck ? {growthCheck} : {})}, null, 2)}\n`,
       'utf8',
     );
   } catch { /* 건강 기록 실패는 세션 시작을 막지 않는다 */ }
 };
 
-const emitOutput = (finalText) => {
-  recordHookHealth();
+const emitOutput = (finalText, growthCheck = null) => {
+  recordHookHealth(growthCheck);
   const rendered = isAgy ? formatAntigravityInject(finalText) : renderSessionStartOutput(finalText);
   process.stdout.write(`${rendered}\n`);
 };
@@ -61,13 +73,18 @@ const runGrowthCheck = () =>
     execFile(
       process.execPath,
       [join(projectDir, 'scripts', 'growth-check.mjs'), '--json'],
-      {cwd: projectDir, timeout: 20000, maxBuffer: 10 * 1024 * 1024, encoding: 'utf8'},
-      (error, stdout) => {
-        if (error) return resolve(null);
+      {cwd: projectDir, timeout: 20000, maxBuffer: 10 * 1024 * 1024, encoding: 'utf8'}, // allow-literal: 막힌 곳 점검 상한 20초
+      (error, stdout, stderr) => {
+        if (error) {
+          const reason = error.killed || error.signal
+            ? '시간 초과(20초)'
+            : `종료 코드 ${error.code}: ${String(stderr || error.message || '').slice(0, 200)}`;
+          return resolve({check: null, error: reason});
+        }
         try {
-          resolve(JSON.parse(stdout));
+          resolve({check: JSON.parse(stdout), error: null});
         } catch {
-          resolve(null);
+          resolve({check: null, error: `JSON 아님: ${String(stdout || '').slice(0, 100)}`});
         }
       },
     );
@@ -96,6 +113,7 @@ const startBackgroundBriefingSync = () => {
   try {
     const child = spawn(process.execPath, [join(projectDir, 'scripts', 'briefing.mjs'), '--force'], {
       cwd: projectDir,
+      env: {...process.env, BRIEFING_NO_MARKER: '1'}, // 뒤에서 도는 수집이 보고 틀 검사용 표시를 덮어쓰지 않게
       detached: true,
       stdio: 'ignore',
       windowsHide: true,
@@ -144,14 +162,35 @@ const [syncNote, studioSyncNote] = skipSync
           launched ? '백그라운드 스튜디오 수집 시작' : '스튜디오 수집 생략',
         ];
       })();
-const [check, nextActions, chromeStatus] = await Promise.all([
-  runGrowthCheck(),
+const [checkResult, nextActions, chromeStatus] = await Promise.all([
+  runGrowthCheckWithRetry(runGrowthCheck),
   readNextActions(),
   setupAutomationChrome().catch(() => null),
 ]);
 
 if (chromeStatus && !chromeStatus.isLoggedIn) {
   nextActions.unshift('Gemini 자동화: 바탕화면 Gemini-Automation 아이콘에서 1회 로그인 필요 (차차)');
+}
+
+let cacheNote = null;
+let usedCacheFrom = null;
+let check = checkResult.check;
+if (check) {
+  if (useCheckCache) {
+    try {
+      mkdirSync(dirname(CHECK_CACHE_PATH), {recursive: true});
+      writeFileSync(CHECK_CACHE_PATH, `${JSON.stringify({savedAt: new Date().toISOString(), check})}\n`, 'utf8');
+    } catch { /* 마지막 재료를 못 남겨도 브리핑은 계속한다 */ }
+  }
+} else {
+  let cache = null;
+  if (useCheckCache) {
+    try { cache = JSON.parse(readFileSync(CHECK_CACHE_PATH, 'utf8')); } catch { /* 마지막 재료 없음 */ }
+  }
+  const picked = pickCheckWithCache({result: checkResult, cache});
+  check = picked.check;
+  usedCacheFrom = picked.usedCacheFrom;
+  cacheNote = picked.warning;
 }
 
 if (check?.briefing?.data) {
@@ -165,5 +204,29 @@ if (check?.briefing) {
 if (!skipSync || Boolean(process.env.BRIEFING_STATE_FILE)) {
   await recordBriefingDone({statePath});
 }
-const fullContext = buildBriefingContext(check, nextActions, handoffLine(latestHandoff(projectDir)));
-emitOutput(decorateBriefingText(fullContext, {projectDir, pullNote, otherPcNote, geminiReviewNote}));
+const fullContext = buildBriefingContext(check, nextActions, handoffLine(latestHandoff(projectDir)), {checkError: checkResult.error});
+const decorated = decorateBriefingText(fullContext, {projectDir, pullNote, otherPcNote, geminiReviewNote});
+
+// 답이 끝날 때 보고 틀 검사(묶음 4-2)가 무엇을 볼지 표시를 남긴다. 시험은 REPORT_STATE_DIR를 줄 때만 쓴다.
+try {
+  if (hookInput.session && (process.env.BRIEFING_NO_SYNC !== '1' || process.env.REPORT_STATE_DIR)) {
+    let openMemos = false;
+    try { openMemos = loadWorkMemos(projectDir).items.some((m) => m?.status === 'open'); } catch { /* 실패하면 거짓 */ }
+    const studioToday = check ? (check.briefing?.studioImportToday ?? check.studioImportToday) : null;
+    const researchDue = check ? !studioToday?.done : null;
+    const keywords = check ? (check.briefing?.studioResearchKeywords ?? check.studioResearchKeywords) : null;
+    const researchKeyword = researchDue === true ? ((Array.isArray(keywords) && keywords[0]) || '영어 발음') : null;
+    writeBriefingPending(statePaths({app: hookInput.app, session: hookInput.session, artifactDir: hookInput.artifactDir}).briefing, {
+      app: hookInput.app,
+      session: hookInput.session,
+      expect: {openMemos, researchDue, researchKeyword},
+    });
+  }
+} catch { /* 표시를 못 남겨도 브리핑은 나간다 */ }
+
+emitOutput(cacheNote ? `${cacheNote}\n${decorated}` : decorated, {
+  ok: Boolean(checkResult.check),
+  attempts: checkResult.attempts,
+  error: checkResult.error,
+  usedCacheFrom,
+});

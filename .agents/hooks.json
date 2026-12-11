@@ -67,5 +67,23 @@
         "timeout": 15
       }
     ]
+  },
+  "report-turn-start": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "node ../scripts/report-check.mjs --turn-start --agy",
+        "timeout": 10
+      }
+    ]
+  },
+  "report-check": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node ../scripts/report-check.mjs --stop --agy",
+        "timeout": 15
+      }
+    ]
   }
 }

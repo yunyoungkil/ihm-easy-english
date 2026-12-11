@@ -277,6 +277,16 @@
             "text": "12/11 대표님(모델 설정을 잘못했을 때도 막아야): 8-5에 ⑤~⑦ 추가 — 도장에 모델과 강도를 같이 찍고 기준보다 낮으면 길 안내 저장이 막히며 안내판이 누를 곳을 띄움, 구현 보조를 표와 다른 모델·강도로 부르면 부르기 직전 훅이 막음, 제미나이 모델 선택은 묶음 6 매일 점검. 근거 실측: 이 대화 기록에서 강도가 답마다 남고 높음→엑스트라 높음→높음→엑스트라 높음으로 바뀜(한 번 맞춰도 되돌아간 적 있음) → 답마다 다시 확인.",
             "by": "AI",
             "at": "2026-12-11T14:10:49+09:00"
+          },
+          {
+            "text": "12/11 대표님 승인('승인, 묶음 1부터 시작해'). 묶음 1을 묶음 8 방식 첫 실측으로 진행: 설계 Opus 엑스트라 높음(이 창) → 구현 Sonnet 5.5 높음(구현 보조, 길 안내 한 장만 넘김) → 검사 제미나이 Neon 새 대화 1회(붙여 넣을 문구 제공). 걸린 시간·되돌린 횟수·검사 문제 수 기록.",
+            "by": "AI",
+            "at": "2026-12-11T14:13:42+09:00"
+          },
+          {
+            "text": "12/11 묶음 1 구현·대조 끝(커밋 53909f13), 제미나이 Neon 새 대화 검사 대기(메모 test-20261211-1). 첫 실측: 설계 Opus(길 안내 한 장 작성) → 구현 Sonnet 1회에 통과(되돌림 0, 약 3.6분) → 메인 대조. 전체 10분(예상 50~75분). 시험 1549 통과·실패 0, --write 뒤 두 설정 diff 없음, 일부러 제미나이 훅만 고쳐 담자 확인 명령과 커밋 검사가 둘 다 막음. 설계에서 논의와 다르게 정한 것: 칸 모양에 '아직 안 함(planned)+묶음 번호'를 추가(제미나이에 아직 안 붙인 훅을 '해당 없음'으로 적으면 사실과 달라서).",
+            "by": "AI",
+            "at": "2026-12-11T14:26:01+09:00"
           }
         ]
       }
@@ -3696,7 +3706,7 @@
       },
       "bundle-b-hooks": {
         "state": "active",
-        "note": ".agents/hooks.json에 SessionStart(session-briefing-hook.mjs --agy)·PreInvocation(owner-comment-watch.mjs --prompt --agy) 연결 및 4대 훅 동일성 자동 시험 추가",
+        "note": ".agents/hooks.json에 SessionStart(session-briefing-hook.mjs --agy)·PreInvocation(owner-comment-watch.mjs --prompt --agy) 연결 및 4대 훅 동일성 자동 시험 추가 (2026-12-11 한 몸 운영 묶음 1: 4개 고정 목록 시험을 짝 장부 기준 시험 scripts/tests/ai-pair-ledger.test.mjs로 옮김)",
         "wiredIn": [
           {
             "path": ".agents/hooks.json",
@@ -3719,8 +3729,12 @@
           "deterministic": true,
           "by": [
             {
-              "path": "scripts/tests/ai-parity.test.mjs",
-              "has": ".agents/hooks.json은 4대 핵심 훅을 모두 연결하고 상대 경로가 실제 파일을 가리킨다"
+              "path": "scripts/tests/ai-pair-ledger.test.mjs",
+              "has": "실제 장부와 실제 두 설정 파일은 의미가 같다(문제 0개)"
+            },
+            {
+              "path": "scripts/tests/ai-pair-ledger.test.mjs",
+              "has": "모양: 클로드 명령·제미나이 평평한 훅/matcher 훅·상대 경로가 실제 파일을 가리킨다"
             }
           ]
         },

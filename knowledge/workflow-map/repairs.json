@@ -619,6 +619,62 @@
           "scripts/tests/ai-pair-ledger.test.mjs"
         ]
       }
+    },
+    {
+      "id": "rep-20261212-nightly-tests",
+      "stage": "S_REVIEW",
+      "relatedStages": [
+        "Y1"
+      ],
+      "memoId": "bug-20261212-1",
+      "discussionRef": {
+        "id": "2026-12-11-plan-ai-parity-takeover",
+        "key": "_전체"
+      },
+      "symptom": "12/12 01:00 새벽 루프의 자동 시험 단계가 2개 실패해 지도 맨 위 '고장' 2개(Y1 데이터 지도 누락·S-검수 자동 시험). 대표님은 AI 토큰이 없어 일정이 안 돈 것으로 봄 — 실제로는 28단계 중 27단계 정상",
+      "cause": "① 묶음 4-1에서 대화 시작 훅이 새로 쓰기 시작한 PC별 캐시 data/youtube/growth-check-last.json을 데이터 소비 지도에 안 올림 ② 실제 저장소 점검 시험이 EP31 판정을 날짜에 묶인 값('공개·마무리 완료')으로 고정 — 실제 데이터가 7일 정산까지 나아가 실패",
+      "fix": {
+        "commits": [
+          "b16155c8"
+        ],
+        "files": [
+          "knowledge/data-consumption-map.md",
+          "scripts/tests/planning-board.test.mjs"
+        ]
+      },
+      "verify": {
+        "type": "test",
+        "files": [
+          "scripts/tests/data-consumption-map.test.mjs",
+          "scripts/tests/planning-board.test.mjs"
+        ]
+      }
+    },
+    {
+      "id": "rep-20261212-gemini-subagent-idle",
+      "stage": "S_REVIEW",
+      "relatedStages": [],
+      "memoId": "bug-20261212-2",
+      "discussionRef": {
+        "id": "2026-12-11-plan-ai-parity-takeover",
+        "key": "_전체"
+      },
+      "symptom": "묶음 2 검사(클로드 Opus 새 대화 3befb8a0) 지적: 제미나이 보조 막기가 멈춘 보조를 대화가 끝날 때까지 일하는 중으로 세어 정상 invoke_subagent를 막을 수 있음(실제 보조 121개 중 3개 모양)",
+      "cause": "길 안내 ⑥의 사실 전제 '끝나면 마지막 줄이 도구 없는 답'이 도중에 멈추거나 끝난 뒤 부모 메시지만 받은 보조(마지막 줄 SYSTEM_MESSAGE)와 다름 — 설계 탓",
+      "fix": {
+        "commits": [
+          "b16155c8"
+        ],
+        "files": [
+          "scripts/agent-concurrency-guard.mjs"
+        ]
+      },
+      "verify": {
+        "type": "test",
+        "files": [
+          "scripts/tests/agent-concurrency-guard.test.mjs"
+        ]
+      }
     }
   ]
 }

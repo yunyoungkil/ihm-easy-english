@@ -272,6 +272,15 @@ test('checkBriefing: 안내판을 맨 위에 옮겨 써서 시작 문구가 뒤�
   assert.ok(checkBriefing('안녕하세요 (12/11)', {}).missing.some((x) => x.startsWith('시작 문구')), '잘리지 않은 답에 없으면 빠진 것');
 });
 
+test('checkBriefing: 7일 추이는 한 줄에 기간과 조회·구독이 같이 있어야 한다 — 열린 메모 글의 "7일"로 저절로 통과하지 않음(12/11 새 대화 검사 지적 1)', () => {
+  const start = '**업데이트를 요약해서 먼저 보고드립니다.** (동기화 12/11 09:30 · 통계 ~12/09)\n';
+  const memoOnly = `${start}열린 메모: 🧪 새벽 루프에서 성적 장부가 돌고 EP37부터 7일 결과가 장부 줄에 붙는지 (test-20261206-4)\n`;
+  assert.ok(checkBriefing(memoOnly, {openMemos: true, researchDue: false}).missing.includes('최근 7일 조회·구독 추이'));
+  for (const trend of ['- 최근 7일 조회 1,234회(지난주 대비 +12%)', '- 지난주보다 구독 +3명', '- 일주일 조회수 980회']) {
+    assert.deepEqual(checkBriefing(`${memoOnly}${trend}\n`, {openMemos: true, researchDue: false}).missing, [], trend);
+  }
+});
+
 test('snapshotTree·filesChanged: 이미 바뀐 상태(M)인 파일을 같은 턴에 또 고쳐도 바뀐 것으로 본다(12/11 메인 대조)', () => {
   const {dir, git} = initRepo();
   const file = join(dir, 'README.md');

@@ -22,8 +22,35 @@
       "session": "92de3656-4486-4023-bf9c-6d347627b30e",
       "at": "2026-12-11T08:59:42.670Z",
       "via": "claude-agent"
+    },
+    {
+      "role": "review",
+      "step": "start",
+      "app": "claude",
+      "family": "opus",
+      "effort": "xhigh",
+      "model": "claude-opus-5-5",
+      "session": "81c8200a-04ce-4244-9339-fdc841387183",
+      "at": "2026-12-11T09:19:34.615Z",
+      "via": "claude-hook"
+    },
+    {
+      "role": "review",
+      "step": "start",
+      "app": "claude",
+      "family": "opus",
+      "effort": "xhigh",
+      "model": "claude-opus-5-5",
+      "session": "81c8200a-04ce-4244-9339-fdc841387183",
+      "at": "2026-12-11T09:22:24.439Z",
+      "via": "claude-hook"
     }
   ],
-  "review": null,
+  "review": {
+    "findings": 1,
+    "design": 1,
+    "impl": 0,
+    "at": "2026-12-11T09:27:42.410Z"
+  },
   "closed": null
 }

@@ -155,6 +155,15 @@ test('runGrowthCheckWithRetry: 둘 다 실패하면 error는 두 번째 이유',
   assert.equal(once.attempts, 1);
 });
 
+test('runGrowthCheckWithRetry: 남은 시간이 없으면(canRetry 거짓) 다시 돌리지 않고 첫 이유를 돌려준다(12/11 새 대화 검사, 시작 훅 60초 상한)', async () => {
+  const {runGrowthCheckWithRetry} = await import('../session-briefing-core.mjs');
+  let calls = 0;
+  const r = await runGrowthCheckWithRetry(async () => { calls += 1; return {check: null, error: '시간 초과(20초)'}; }, {canRetry: () => false});
+  assert.equal(calls, 1);
+  assert.equal(r.attempts, 1);
+  assert.equal(r.error, '시간 초과(20초)');
+});
+
 test('pickCheckWithCache: 어제 저장한 마지막 재료는 조사탭 "오늘 했음"을 지우고 경고에 다시 모으는 길을 적는다', async () => {
   const {pickCheckWithCache} = await import('../session-briefing-core.mjs');
   const now = new Date('2026-12-11T10:00:00+09:00');

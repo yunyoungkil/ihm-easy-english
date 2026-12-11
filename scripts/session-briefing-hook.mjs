@@ -163,7 +163,8 @@ const [syncNote, studioSyncNote] = skipSync
         ];
       })();
 const [checkResult, nextActions, chromeStatus] = await Promise.all([
-  runGrowthCheckWithRetry(runGrowthCheck),
+  // 다시 돌리기는 훅 시작 30초 안에만(점검 상한 20초 → 최악 50초, 시작 훅 60초 상한 안. 12/09 97초 초과로 알림이 버려진 자리, 12/11 새 대화 검사 '확인 못 한 것')
+  runGrowthCheckWithRetry(runGrowthCheck, {canRetry: () => Date.now() - hookStartedAt < 30000}), // allow-literal: 다시 돌리기 허용 시간(30초)
   readNextActions(),
   setupAutomationChrome().catch(() => null),
 ]);

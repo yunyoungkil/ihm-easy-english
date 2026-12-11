@@ -302,10 +302,11 @@ export function decorateBriefingText(
  * 막힌 곳 점검(growth-check)을 성공할 때까지 최대 attempts번 돌린다(2026-12-11 묶음 4-1, 대표님 지적 bug-20261211-1).
  * runOnce()는 {check, error}를 돌려주는 함수이고 성공이면 error가 null이다.
  */
-export async function runGrowthCheckWithRetry(runOnce, {attempts = 2} = {}) {
+export async function runGrowthCheckWithRetry(runOnce, {attempts = 2, canRetry = () => true} = {}) {
   let last = {check: null, error: null};
   let ran = 0;
   for (let i = 0; i < attempts; i += 1) {
+    if (i > 0 && !canRetry()) break; // 시작 훅 60초 상한을 넘기지 않게, 남은 시간이 없으면 다시 돌리지 않는다
     ran += 1;
     try {
       last = await runOnce();

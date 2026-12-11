@@ -248,7 +248,10 @@ export function checkBriefing(text, expect = {}, {truncated = false} = {}) {
     (cut >= 0 && startAt < 0 ? unknown : missing).push('시작 문구와 기준 시각("업데이트를 요약해서 먼저 보고드립니다." + 동기화 MM/DD HH:MM · 통계 ~MM/DD)');
   }
   if (expect?.openMemos && !/메모/.test(t)) (truncated ? unknown : missing).push('열린 메모(버그·기능·테스트)');
-  if (!/7일/.test(t)) (truncated ? unknown : missing).push('최근 7일 조회·구독 추이');
+  // 한 줄 안에 기간('7일'·'지난주'·'일주일'·'주간')과 '조회'·'구독'이 같이 있어야 추이 줄로 본다.
+  // ('7일' 한 낱말만 보면 열린 메모 글 "EP37부터 7일 결과…"로 저절로 통과했다 — 12/11 새 대화 검사 지적 1)
+  const hasTrendLine = t.split(/\r?\n/).some((line) => /7일|지난주|일주일|주간/.test(line) && /조회|구독/.test(line));
+  if (!hasTrendLine) (truncated ? unknown : missing).push('최근 7일 조회·구독 추이');
   if (expect?.researchDue === true) {
     const kw = expect.researchKeyword;
     if (!t.includes('조사해 주세요') || (kw && !t.includes(kw)) || !/최근\s*1년/.test(t)) {

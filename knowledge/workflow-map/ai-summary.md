@@ -55,10 +55,11 @@
   - ⑤ 흐름 개선 메모함·적정선 점검·검수 3대 편향 금지 — 흐름 개선은 메모함에 먼저 적고(동결 기간 준수), AI 자기 진화 제안은 3중 브레이크(3건 상한·수치 근거·동결 꼬리표)를 지키며, 구현 전 과잉 구축 적정선을 점검하고 완성 검수 시 억지 제안을 금지한다 [S_REVIEW] ✅ `scripts/tests/organic-engine.test.mjs` · 👤 아이디어 의도·적정선 판단과 완성 검수의 억지 제안 여부는 대화 판단이라 기계가 가릴 수 없다.
   - ⑥ 예상 시간 실측·사본 동시 수정·완료 보고 틀 — 예상 시간은 시작·끝을 재서 쌓고, 한 곳을 고치면 같은 내용 사본을 함께 고치며, 보고 맨 아래에 바꾼 파일·명령 출력·미확인 항목을 분리한다 [S_REVIEW] ✅ `scripts/commit-guard.mjs` · 👤 양쪽 스킬 사본 일치·링크는 코드가 막고, 시간 기록(time-start/time-end)과 완료 보고 틀은 AI·사람이 확인한다.
 
-## 최근 한 일 (PC별 · 48시간 · 129건)
+## 최근 한 일 (PC별 · 48시간 · 130건)
 
 > 어느 PC가 몇 시에 어느 단계에서 무엇을 했는지. 커밋(끝의 "PC: 이름")·조사탭 쌓기 기록·knowledge/activity/<PC>.jsonl에서 모은다. PC 기록 없음 = 이 기능(12/06) 전 커밋.
-- PC별: DESKTOP-UA9AKL2 86 · DESKTOP-GPI3LM1 24 · PC 기록 없음 19
+- PC별: DESKTOP-UA9AKL2 87 · DESKTOP-GPI3LM1 24 · PC 기록 없음 19
+- 12/11 14:03 DESKTOP-UA9AKL2 저장: docs(workflow): 한 몸 운영 논의 묶음 8에 검사 규칙 대표님 확정과 새 대화 붙여 넣을 문구 반영 (c1d1bb10)
 - 12/11 13:56 DESKTOP-UA9AKL2 [S-검수] 저장: docs(workflow): 모델 분업 논의를 한 몸 운영 논의 묶음 8로 합침 + 논의 그림 형식 저장 검사 (ac154cc4)
 - 12/11 13:42 DESKTOP-UA9AKL2 저장: docs(workflow): 모델 안내판·강도 기준을 두 AI 공통으로 구현하기로 한 대표님 결정 코멘트 (565ffb3f)
 - 12/11 13:26 DESKTOP-UA9AKL2 저장: docs(workflow): 모델 분업 논의에 사람 실수 막기(모델·대화창 도장) AI 제안 코멘트 (e6aac1fe)
@@ -78,8 +79,7 @@
 - 12/11 02:55 DESKTOP-UA9AKL2 저장: PC 기록 자동 올림: 한 일: 경쟁 분석(45~90분 랜덤) (DESKTOP-UA9AKL2.jsonl) (3444b9f6)
 - 12/11 02:55 DESKTOP-UA9AKL2 [Y1] 경쟁 분석(45~90분 랜덤): 1편 분석 · 남음 2편
 - 12/11 02:11 DESKTOP-UA9AKL2 [B2·B3·B4] 저장: chore(blog): 무인 실행 기록 2026-12-11 image-deferred (DESKTOP-UA9AKL2) (3145b543)
-- 12/11 01:34 DESKTOP-UA9AKL2 [Y1] 경쟁 분석(45~90분 랜덤): 1편 분석 · 남음 3편
-- … 그 밖에 109건
+- … 그 밖에 110건
 
 ## PC별 준비 상태
 

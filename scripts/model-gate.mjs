@@ -174,7 +174,9 @@ export function readLastClaudeUserText(transcriptPath) {
 
 // ───────── 도구 쓰기 전 판정 ─────────
 
-const STAMP_WRITE_RE = />{1,2}\s*["']?[^\s"'|;&<>]*\.stamps\.json|\bOut-File\b|\bSet-Content\b|\bAdd-Content\b|writeFile|\bsed\s+-i\b|\bcp\s|\bmv\s|\brm\s|\bRemove-Item\b|\bCopy-Item\b|\bMove-Item\b|\btee\s/i;
+// 쓰기 낱말은 같은 명령 마디(| ; & 줄바꿈 전) 안에서 도장 파일 이름보다 앞에 있을 때만 건다
+// (12/11: 'rm -rf <임시 폴더>; git add <도장 파일>'처럼 다른 마디의 rm까지 걸려 메인 커밋 명령이 막힘).
+const STAMP_WRITE_RE = />{1,2}\s*["']?[^\s"'|;&<>]*\.stamps\.json|(?:\bOut-File\b|\bSet-Content\b|\bAdd-Content\b|writeFile|\bsed\s+-i\b|\bcp\s|\bmv\s|\brm\s|\bRemove-Item\b|\bCopy-Item\b|\bMove-Item\b|\btee\s)[^|;&\n]*\.stamps\.json/i;
 const STAMP_FILE_DENY = '도장 파일은 문지기 장치만 씁니다. 손으로 쓴 도장은 믿을 수 없어 막았습니다.';
 // buildHandoffText의 검사 글 첫 줄에 있는 글자(시험으로 못 박음). 검사 도장은 이 글로 시작한 새 대화에서만 찍는다.
 export const NEW_CHAT_MARKER = '새 대화에 붙여 넣습니다';

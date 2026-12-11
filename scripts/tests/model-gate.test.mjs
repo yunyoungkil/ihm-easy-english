@@ -91,6 +91,12 @@ test('decideTool: 도장 파일 쓰기 검사는 > 바로 뒤 경로가 도장 �
   assert.equal(decideTool(claudeBash('echo x > a.stamps.json'), opts).action, 'deny');
   assert.equal(decideTool(claudeBash('echo x >> "knowledge/handoff/route-slips/a.stamps.json"'), opts).action, 'deny');
   assert.equal(decideTool(claudeBash('Set-Content a.stamps.json x'), opts).action, 'deny');
+  // 쓰기 낱말이 다른 명령 마디에 있으면 걸지 않는다(12/11 메인 커밋 명령 오차단)
+  assert.equal(decideTool(claudeBash('rm -rf C:/tmp/x; git add knowledge/handoff/route-slips/a.stamps.json'), opts).action, 'pass');
+  assert.equal(decideTool(claudeBash('cp a.txt b.txt && git add a.stamps.json'), opts).action, 'pass');
+  assert.equal(decideTool(claudeBash('rm knowledge/handoff/route-slips/a.stamps.json'), opts).action, 'deny');
+  assert.equal(decideTool(claudeBash('Remove-Item a.stamps.json'), opts).action, 'deny');
+  assert.equal(decideTool(claudeBash(`node -e "require('fs').writeFileSync('a.stamps.json', '{}')"`), opts).action, 'deny');
 });
 
 test('decideTool: 보조 에이전트 안에서는 new·ready·stamp를 막는다', () => {

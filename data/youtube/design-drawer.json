@@ -139,8 +139,8 @@
         "analyzedBy": "제미나이 Gem(초안)"
       },
       "reinforcements": [],
-      "updatedAt": "2026-12-09T12:17:42.049Z",
-      "externalDraft": true,
+      "updatedAt": "2026-12-11T12:43:12.800Z",
+      "externalDraft": false,
       "externalDraftAt": "2026-12-09T12:17:42.049Z",
       "manualCaptures": [
         {
@@ -644,7 +644,9 @@
       ],
       "duration": 877.03,
       "capturedAt": "2026-12-09T12:17:42.049Z",
-      "sourceDeleted": true
+      "sourceDeleted": true,
+      "factCheckedAt": "2026-12-11T12:43:12.800Z",
+      "factCheckedBy": "대표님"
     },
     {
       "id": "dd-20261209-2",

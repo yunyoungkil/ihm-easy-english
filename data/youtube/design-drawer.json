@@ -793,8 +793,8 @@
         "analyzedBy": "제미나이 스킬(초안)"
       },
       "reinforcements": [],
-      "updatedAt": "2026-12-09T13:03:23.006Z",
-      "externalDraft": true,
+      "updatedAt": "2026-12-11T12:43:15.294Z",
+      "externalDraft": false,
       "externalDraftAt": "2026-12-09T13:03:23.006Z",
       "manualCaptures": [
         {
@@ -1278,7 +1278,9 @@
       ],
       "duration": 1032.25,
       "capturedAt": "2026-12-09T13:03:23.006Z",
-      "sourceDeleted": true
+      "sourceDeleted": true,
+      "factCheckedAt": "2026-12-11T12:43:15.294Z",
+      "factCheckedBy": "대표님"
     },
     {
       "id": "dd-20261209-3",
@@ -1422,8 +1424,8 @@
         "analyzedBy": "제미나이 스킬(초안)"
       },
       "reinforcements": [],
-      "updatedAt": "2026-12-09T13:17:18.868Z",
-      "externalDraft": true,
+      "updatedAt": "2026-12-11T12:43:17.463Z",
+      "externalDraft": false,
       "externalDraftAt": "2026-12-09T13:17:18.868Z",
       "manualCaptures": [
         {
@@ -1815,7 +1817,9 @@
       ],
       "duration": 515.6,
       "capturedAt": "2026-12-09T13:17:18.868Z",
-      "sourceDeleted": true
+      "sourceDeleted": true,
+      "factCheckedAt": "2026-12-11T12:43:17.463Z",
+      "factCheckedBy": "대표님"
     },
     {
       "id": "dd-20261209-4",

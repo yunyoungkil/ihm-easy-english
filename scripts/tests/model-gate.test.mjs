@@ -6,9 +6,10 @@ import {tmpdir} from 'node:os';
 import {dirname, join, resolve} from 'node:path';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
-import {BOARD_RELAY_AGY, NEW_CHAT_MARKER, boardSignature, buildBoard, buildGuide, decideTool, findRouteCommand, findSlipInText, parseHookInput, runHook} from '../model-gate.mjs';
+import {BOARD_RELAY_AGY, NEW_CHAT_MARKER, boardSignature, buildBoard, buildGuide, decideTool, defaultReadCurrent, findRouteCommand, findSlipInText, parseHookInput, runHook} from '../model-gate.mjs';
 import {loadTiers, meetsTier} from '../model-stamp.mjs';
 import {SECTION_TITLES, SLIP_DIR, buildHandoffText, listSlips, readStamps, slipStatus, stampsPathOf, writeStamp} from '../route-slip.mjs';
+import {NOTE_DIR, listNotes, openNotes, writeNote} from '../work-note.mjs';
 
 const repoDir = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const tiers = loadTiers(repoDir);
@@ -420,4 +421,98 @@ test('buildBoard·boardSignature', () => {
 test('실제 길 안내 폴더를 listSlips로 읽어도 안내판이 깨지지 않는다', () => {
   const text = buildBoard({current: null, slips: listSlips(repoDir), tiers});
   assert.match(text, /^지금 모델·강도: /);
+});
+
+// ───────── 하던 일 쪽지(묶음 5) ─────────
+
+const noteFields = (session, extra = {}) => ({ai: 'gemini', model: 'gemini-4-hydrogen-medium', pc: 'OTHERPC', at: new Date('2026-12-11T13:10:00.000Z'), reason: 'ERROR', reasonDetail: '스트림 끊김', session, transcriptPath: '/g.jsonl', lastRequest: '요청', lastAnswer: '답', changedFiles: [], unsaved: [], unpushed: [], timers: [], slips: [], ...extra});
+
+test('buildBoard·boardSignature: 열린 쪽지는 `넘겨받을 일 ·` 줄로 뜨고 서명이 쪽지 상태로 바뀐다', () => {
+  const current = {app: 'claude', family: 'opus', effort: 'xhigh'};
+  const notes = [
+    {name: '2026-12-11-2210-OTHERPC-gemini.md', rel: 'knowledge/handoff/work-notes/2026-12-11-2210-OTHERPC-gemini.md', pc: 'OTHERPC', ai: 'gemini', at: '2026-12-11 22:10', reason: 'ERROR', mustStayOnPc: true, status: '열림'},
+    {name: '2026-12-11-2300-OTHERPC-claude.md', rel: 'knowledge/handoff/work-notes/2026-12-11-2300-OTHERPC-claude.md', pc: 'OTHERPC', ai: 'claude', at: '2026-12-11 23:00', reason: 'rate_limit', mustStayOnPc: false, status: '열림'},
+  ];
+  const text = buildBoard({current, slips: [], tiers, notes});
+  const lines = text.split('\n');
+  assert.match(lines[0], /^지금 모델·강도: /);
+  assert.equal(lines[1], '넘겨받을 일 · OTHERPC 제미나이 2026-12-11 22:10 멈춤(ERROR) · 쪽지 knowledge/handoff/work-notes/2026-12-11-2210-OTHERPC-gemini.md · 이 PC에서 이어야 함 (닫기: npm run note -- done 2026-12-11-2210-OTHERPC-gemini.md --evidence="...")');
+  assert.equal(lines[2], '넘겨받을 일 · OTHERPC 클로드 2026-12-11 23:00 멈춤(rate_limit) · 쪽지 knowledge/handoff/work-notes/2026-12-11-2300-OTHERPC-claude.md (닫기: npm run note -- done 2026-12-11-2300-OTHERPC-claude.md --evidence="...")');
+  assert.ok(!lines[2].includes('이 PC에서 이어야 함'));
+  assert.equal(buildBoard({current, slips: [], tiers, notes: []}), '지금 모델·강도: 클로드 opus · 엑스트라 높음', '쪽지가 없으면 지금처럼 한 줄');
+  // 쪽지와 길 안내가 같이 있어도 둘 다 보인다
+  const both = buildBoard({current, slips: [{name: 'a.md', title: '일', status: 'implemented'}], tiers, notes: notes.slice(0, 1)});
+  assert.match(both, /넘겨받을 일 · OTHERPC/);
+  assert.match(both, /검사 기다림 · 일/);
+  const sig = boardSignature({current, slips: [], notes});
+  assert.equal(sig, 'claude·opus·xhigh|note:2026-12-11-2210-OTHERPC-gemini.md:열림|note:2026-12-11-2300-OTHERPC-claude.md:열림');
+  assert.notEqual(sig, boardSignature({current, slips: [], notes: notes.slice(0, 1)}));
+  assert.equal(boardSignature({current, slips: []}), 'claude·opus·xhigh');
+});
+
+test('runHook 안내판: 열린 쪽지가 뜨고, 같은 대화 번호로 새 요청이 오면 그 쪽지가 닫혀 줄이 사라진다(클로드·제미나이)', async () => {
+  const dir = makeProject();
+  const art = mkdtempSync(join(tmpdir(), 'mg-art-'));
+  const uid = `${process.pid}-${Date.now()}`;
+  const states = [];
+  const stateOf = (sid) => { const p = join(tmpdir(), `ihm-model-board-${sid}.json`); states.push(p); return p; };
+  try {
+    const stopped = writeNote(dir, noteFields(`stopped-${uid}`, {unsaved: ['a.txt']}));
+    assert.equal(openNotes(dir).length, 1);
+    const pushes = [];
+    const notePush = (projectDir, rel) => pushes.push([projectDir, rel]);
+    const opts = {projectDir: dir, board: true, readCurrent: fake('claude', 'opus', 'xhigh'), notePush};
+
+    // 다른 대화가 요청을 받으면 쪽지 줄이 뜬다
+    const otherSid = `other-${uid}`;
+    stateOf(otherSid);
+    const raw = (sid) => JSON.stringify({session_id: sid, transcript_path: 'x.jsonl', hook_event_name: 'UserPromptSubmit', prompt: '안녕'});
+    const first = await runHook(raw(otherSid), opts);
+    const msg = JSON.parse(first.stdout).systemMessage;
+    assert.match(msg, /^지금 모델·강도: 클로드 opus · 엑스트라 높음\n넘겨받을 일 · OTHERPC 제미나이 2026-12-11 22:10 멈춤\(ERROR\) · 쪽지 knowledge\/handoff\/work-notes\/.+-OTHERPC-gemini\.md · 이 PC에서 이어야 함 \(닫기: npm run note -- done /);
+    assert.deepEqual(pushes, [], '다른 대화라서 닫지 않는다');
+    assert.equal(openNotes(dir).length, 1);
+    assert.deepEqual(await runHook(raw(otherSid), opts), {stdout: '', stderr: '', code: 0}, '같은 상태면 다시 안 띄운다');
+
+    // 쪽지를 만든 그 대화가 다시 요청을 받으면 저절로 닫히고 줄이 없다
+    const sameSid = `stopped-${uid}`;
+    stateOf(sameSid);
+    const resumed = await runHook(raw(sameSid), opts);
+    assert.equal(openNotes(dir).length, 0);
+    assert.match(readFileSync(join(dir, stopped.rel), 'utf8'), /- 상태: 닫힘 · .* · \`같은 대화가 다시 이어짐\`/);
+    assert.ok(!JSON.parse(resumed.stdout).systemMessage.includes('넘겨받을 일'));
+    assert.deepEqual(pushes, [[dir, stopped.rel]], '닫힌 쪽지를 뒤에서 올리는 자식 프로세스를 띄운다');
+    // 닫힌 뒤 다른 대화의 안내판 서명이 바뀌어 다시 뜬다(줄이 사라진 판)
+    const afterClose = await runHook(raw(otherSid), opts);
+    assert.ok(!JSON.parse(afterClose.stdout).systemMessage.includes('넘겨받을 일'));
+
+    // 제미나이: 첫 호출(invocationNum 0)에서만 닫는다
+    const gStopped = writeNote(dir, noteFields(`g-conv-${uid}`, {ai: 'claude', pc: 'OTHERPC', at: new Date('2026-12-11T14:00:00.000Z')}));
+    const gem = (n, id) => JSON.stringify({hookEventName: 'PreInvocation', conversationId: id, transcriptPath: 'g.jsonl', artifactDirectoryPath: art, invocationNum: n});
+    const gopts = {...opts, readCurrent: fake('gemini', 'neon', 'xhigh', `g-conv-${uid}`)};
+    await runHook(gem(3, `g-conv-${uid}`), gopts);
+    assert.equal(openNotes(dir).length, 1, 'invocationNum이 0이 아니면 안내판 갈래를 타지 않는다');
+    const g = await runHook(gem(0, `g-conv-${uid}`), gopts);
+    assert.equal(openNotes(dir).length, 0);
+    assert.deepEqual(Object.keys(JSON.parse(g.stdout)), ['injectSteps'], '출력 모양은 그대로');
+    assert.deepEqual(pushes.at(-1), [dir, gStopped.rel]);
+    assert.equal(listNotes(dir).length, 2);
+
+    // 쪽지 읽기가 깨져도 안내판은 막히지 않는다
+    writeFileSync(join(dir, NOTE_DIR, '깨진.md'), Buffer.from([0xff, 0xfe, 0x00]));
+    const broken = await runHook(raw(`broken-${uid}`), opts);
+    stateOf(`broken-${uid}`);
+    assert.equal(broken.code, 0);
+    assert.match(JSON.parse(broken.stdout).systemMessage, /^지금 모델·강도: /);
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+    rmSync(art, {recursive: true, force: true});
+    for (const p of states) rmSync(p, {force: true});
+  }
+});
+
+test('defaultReadCurrent는 내보내져 시험에서 쓸 수 있고, 기록이 없으면 null', () => {
+  assert.equal(typeof defaultReadCurrent, 'function');
+  assert.equal(defaultReadCurrent({agy: false, transcriptPath: null}), null);
+  assert.equal(defaultReadCurrent({agy: true, transcriptPath: null, conversationId: null}), null);
 });

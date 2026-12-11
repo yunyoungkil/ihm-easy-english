@@ -38,6 +38,21 @@ export const pcOwnFiles = (pc = hostname()) => [activityFileRel(pc), activityFil
 export const autoPushFiles = (pc = hostname()) => [...OWNER_WRITE_FILES, ...pcOwnFiles(pc)];
 
 /**
+ * 하던 일 쪽지(묶음 5)는 만든 PC 이름이 파일 이름에 들어 있다. 이 PC가 만든 쪽지만 올린다(다른 PC 쪽지·다른 경로는 안 받음).
+ * PC 이름 다듬기는 handoff-auto.mjs safePcName과 같다(그쪽이 이 파일을 불러와 순환이 생기므로 여기서 한 번 더 적음).
+ */
+export const WORK_NOTE_DIR = 'knowledge/handoff/work-notes/';
+export function isOwnWorkNote(rel, pc = hostname()) {
+  const key = String(rel || '').replace(/\\/g, '/').trim();
+  if (!key.startsWith(WORK_NOTE_DIR) || !key.endsWith('.md')) return false;
+  const name = key.slice(WORK_NOTE_DIR.length);
+  if (!name || name.includes('/')) return false;
+  const safe = String(pc || '').trim().replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/^-+|-+$/g, '') || 'unknown-pc';
+  // 이름 모양: YYYY-MM-DD-HHMM-<PC>-<claude|gemini>[-N].md (work-note.mjs noteFileName) — PC 이름이 다른 PC 이름의 앞부분이어도 섞이지 않게 통째로 맞춘다
+  return new RegExp(`^\\d{4}-\\d{2}-\\d{2}-\\d{4}-${safe.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}-(?:claude|gemini)(?:-\\d+)?\\.md$`).test(name);
+}
+
+/**
  * 이번 자동 올리기에서 실제로 커밋·푸시할 파일 범위만 좁혀 고른다(2026-12-10 구멍 ③ 차단).
  * - entry.file(또는 entry.files)이 있으면: 그 파일 + 동반 파일만(옆에서 수정 중이던 discussions.json 등은 제외).
  * - entry가 있지만 file이 없으면(PC 한 일 기록 등): 이 PC 기록 파일만.
@@ -49,7 +64,7 @@ export function resolveTargetPushFiles({entry = null, pendingItems = [], pc = ho
   const target = new Set();
   const addFile = (rel) => {
     const key = String(rel || '').replace(/\\/g, '/').trim();
-    if (!key || !allowed.has(key)) return;
+    if (!key || !(allowed.has(key) || isOwnWorkNote(key, pc))) return;
     target.add(key);
     for (const comp of OWNER_WRITE_COMPANIONS[key] || []) {
       if (allowed.has(comp)) target.add(comp);

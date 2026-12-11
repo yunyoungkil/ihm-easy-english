@@ -238,3 +238,35 @@ test('대시보드 자동 올리기 범위 축소(지식서랍 삭제 시 discus
     assert.ok(dailySrc.includes("files: ['knowledge/work-memos.json', 'knowledge/workflow-map/discussions.json']"));
   } finally { t.cleanup(); }
 });
+
+test('하던 일 쪽지(묶음 5): 이 PC가 만든 쪽지만 올리고, 다른 PC 쪽지·다른 경로는 받지 않는다', async () => {
+  const mine = 'knowledge/handoff/work-notes/2026-12-11-2210-PC-X-claude.md';
+  assert.deepEqual(resolveTargetPushFiles({entry: {kind: '하던 일 쪽지', file: mine}, pc: 'PC-X'}), [mine]);
+  assert.deepEqual(resolveTargetPushFiles({entry: {kind: '하던 일 쪽지', file: 'knowledge/handoff/work-notes/2026-12-11-2210-PC-X-gemini-2.md'}, pc: 'PC-X'}), ['knowledge/handoff/work-notes/2026-12-11-2210-PC-X-gemini-2.md']);
+  // 다른 PC 이름이 든 쪽지·PC 이름이 다른 PC 이름의 앞부분인 경우
+  assert.deepEqual(resolveTargetPushFiles({entry: {kind: '하던 일 쪽지', file: 'knowledge/handoff/work-notes/2026-12-11-2210-PC-Y-claude.md'}, pc: 'PC-X'}), []);
+  assert.deepEqual(resolveTargetPushFiles({entry: {kind: '하던 일 쪽지', file: 'knowledge/handoff/work-notes/2026-12-11-2210-PC-X-claude.md'}, pc: 'PC'}), []);
+  // 쪽지 폴더가 아닌 다른 handoff 파일·하위 폴더·md가 아닌 파일
+  for (const other of ['knowledge/handoff/LATEST.md', 'knowledge/handoff/2026-12-11.md', 'knowledge/handoff/work-notes/sub/2026-12-11-2210-PC-X-claude.md', 'knowledge/handoff/work-notes/2026-12-11-2210-PC-X-claude.json', 'scripts/other.mjs']) {
+    assert.deepEqual(resolveTargetPushFiles({entry: {kind: '하던 일 쪽지', file: other}, pc: 'PC-X'}), [], other);
+  }
+  // 윈도우 구분자도 받는다
+  assert.deepEqual(resolveTargetPushFiles({entry: {kind: '하던 일 쪽지', file: mine.replace(/\//g, '\\')}, pc: 'PC-X'}), [mine]);
+  // 보류 목록에 쪽지가 남아 있으면 대화 시작 재전송이 같이 올린다
+  const pending = resolveTargetPushFiles({entry: null, pendingItems: [{kind: '하던 일 쪽지', file: mine}], pc: 'PC-X'});
+  assert.ok(pending.includes(mine));
+
+  const t = setup();
+  try {
+    mkdirSync(join(t.a, 'knowledge/handoff/work-notes'), {recursive: true});
+    writeFileSync(join(t.a, mine), '# 하던 일 쪽지\n');
+    writeFileSync(join(t.a, 'knowledge/handoff/work-notes/2026-12-11-2210-PC-Y-claude.md'), '# 다른 PC 쪽지\n');
+    writeFileSync(join(t.a, 'scripts/other.mjs'), 'half-done\n');
+    const r = await pushOwnerWrites({projectDir: t.a, pc: 'PC-X', entry: {kind: '하던 일 쪽지', file: mine}});
+    assert.deepEqual([r.ok, r.committed, r.pushed], [true, true, true]);
+    const files = git(t.remote, 'show', '--name-only', '--format=%s', 'main').trim().split(/\r?\n/);
+    assert.match(files[0], /^PC 기록 자동 올림: 하던 일 쪽지 \(2026-12-11-2210-PC-X-claude\.md\)/);
+    assert.deepEqual(files.slice(1).filter(Boolean), [mine]);
+    assert.match(git(t.a, 'status', '--porcelain', '--untracked-files=all'), /PC-Y-claude\.md/, '다른 PC 쪽지는 안 올라가고 남는다');
+  } finally { t.cleanup(); }
+});

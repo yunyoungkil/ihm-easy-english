@@ -12,7 +12,7 @@ import {
   isMetricName, isCheckedCodeFile, isRecordFile, touchesGovernance, preCommitPlan, stagedChanges,
   findMissingDiscussionPlans, findMissingDiscussionComments, findBadDiscussionMindmaps, findAiPairProblems, touchesAiPair,
   resolveCommittedContent, findMissingStagedImports, findUnstagedCodeDirty, collectLocalImportTargets,
-  findStampProblems, findLowerModelSlipProblems,
+  findStampProblems, findLowerModelSlipProblems, findBrokenChecksForStaged,
 } from '../commit-guard.mjs';
 import {loadTiers} from '../model-stamp.mjs';
 
@@ -425,4 +425,40 @@ test('findLowerModelSlipProblems: 하위 모델 서명이 코드 폴더를 바�
   // 서명이 둘이어도(Sonnet + Opus) 길 안내가 있으면 통과
   const both = sonnet + 'Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n' + slipLine;
   assert.deepEqual(findLowerModelSlipProblems(both, ['scripts/a.mjs'], stamps('reviewed')), []);
+});
+
+test('bug-20261211-6: 논의 기록이 안 담긴 커밋도, 담긴 파일이 결정의 check.by 경로이고 그 글이 사라졌으면 그 경로만 막는다', async () => {
+  const decision = (id, byPath, has) => ({
+    id, date: '2026-12-11', status: 'applied',
+    linkItems: [{id: 'i1', label: '항목'}], suggestedLinks: [{itemId: 'i1', stageId: 'Y1'}],
+    appliedItems: {i1: {state: 'active', note: 'n', wiredIn: [{path: 'scripts/a.mjs', has: 'foo'}], check: {deterministic: true, by: [{path: byPath, has}]}}},
+  });
+  const discussions = [decision('2026-12-11-a', 'scripts/tests/a.test.mjs', '봉인 글 A'), decision('2026-12-11-b', 'scripts/tests/b.test.mjs', '봉인 글 B')];
+  const pkg = JSON.stringify({scripts: {test: 'node --test scripts/tests/a.test.mjs scripts/tests/b.test.mjs'}});
+  const files = (map) => (rel) => (rel === 'package.json' ? pkg : (map[rel] ?? ''));
+
+  // a 시험 파일에서 has 글이 사라짐(b 시험 파일의 묵은 문제는 상관없는 커밋을 막으면 안 된다)
+  const lost = await findBrokenChecksForStaged(discussions, ['scripts/tests/a.test.mjs'], files({'scripts/a.mjs': 'foo', 'scripts/tests/a.test.mjs': '다른 글만 있음', 'scripts/tests/b.test.mjs': '이것도 글이 없음'}));
+  assert.equal(lost.length, 1, lost.join('\n'));
+  assert.match(lost[0], /검사 코드 없음: scripts\/tests\/a\.test\.mjs에 "봉인 글 A"/);
+  assert.ok(!lost[0].includes('b.test.mjs'), '다른 결정의 묵은 문제는 안 섞인다');
+
+  // 글이 그대로면 0(결정의 다른 빠진 칸 — 단계 본문·실전 확인 등 — 도 이 검사는 안 낸다)
+  assert.deepEqual(await findBrokenChecksForStaged(discussions, ['scripts/tests/a.test.mjs'], files({'scripts/a.mjs': 'foo', 'scripts/tests/a.test.mjs': '앞 봉인 글 A 뒤', 'scripts/tests/b.test.mjs': '글 없음'})), []);
+  // 상관없는 파일만 담기면 0
+  assert.deepEqual(await findBrokenChecksForStaged(discussions, ['scripts/other.mjs', 'knowledge/now.md'], files({'scripts/tests/a.test.mjs': '글 없음'})), []);
+  // 지우는 커밋(읽으면 빈 글)도 잡는다
+  const removed = await findBrokenChecksForStaged(discussions, ['scripts/tests/b.test.mjs'], files({'scripts/a.mjs': 'foo', 'scripts/tests/a.test.mjs': '봉인 글 A'}));
+  assert.equal(removed.length, 1);
+  assert.match(removed[0], /검사 코드 없음: scripts\/tests\/b\.test\.mjs/);
+  // 반영 전 결정(discussing)·논의 기록이 없을 때·담긴 파일이 없을 때는 안 본다
+  assert.deepEqual(await findBrokenChecksForStaged([{...discussions[0], status: 'discussing'}], ['scripts/tests/a.test.mjs'], files({})), []);
+  assert.deepEqual(await findBrokenChecksForStaged(null, ['scripts/tests/a.test.mjs'], files({})), []);
+  assert.deepEqual(await findBrokenChecksForStaged(discussions, [], files({})), []);
+  // 윈도우 구분자로 와도 같은 파일로 본다
+  assert.equal((await findBrokenChecksForStaged(discussions, ['scripts\\tests\\a.test.mjs'], files({'scripts/a.mjs': 'foo', 'scripts/tests/a.test.mjs': '글 없음'}))).length, 1);
+
+  // 커밋 전 검사에 실제로 이어져 있다: 논의 기록이 담기지 않은 갈래에서 HEAD의 논의 기록으로 부른다
+  const src = readFileSync(new URL('../commit-guard.mjs', import.meta.url), 'utf8');
+  assert.match(src, /else if \(stagedAcmr\.length \|\| deletedSet\.size\) \{[\s\S]*?findBrokenChecksForStaged\(readJsonAt\('HEAD:knowledge\/workflow-map\/discussions\.json'\), \[\.\.\.stagedAcmr, \.\.\.deletedSet\], readCommitted\)/);
 });

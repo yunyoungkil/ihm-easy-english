@@ -35,6 +35,7 @@ import {
 } from './session-briefing-core.mjs';
 import {readStdinText, parseHookInput, statePaths, writeBriefingPending} from './report-check.mjs';
 import {setupAutomationChrome} from './setup-automation-chrome.mjs';
+import {scanStart, spawnPush} from './work-note.mjs';
 
 const projectDir = dirname(dirname(fileURLToPath(import.meta.url)));
 const isAgy = process.argv.includes('--agy');
@@ -109,6 +110,17 @@ const {pullNote, otherPcNote, geminiReviewNote} = await runSharedStartupPrep({
   fast: true,
 });
 
+// 다른 AI가 하다 멈춘 일(묶음 5-2): 상대 AI의 이 프로젝트 최신 대화 끝을 읽고, 멈춘 흔적이 있으면 쪽지를 쓰고 알림 줄을 만든다.
+// 시험(BRIEFING_NO_SYNC=1)은 실제 집 폴더를 읽고 이 저장소에 쪽지를 쓰지 않도록 WORK_NOTE_HOME을 따로 줄 때만 돈다. 실패해도 시작 훅은 그대로.
+let takeoverNote = '';
+try {
+  if (!skipSync || process.env.WORK_NOTE_HOME) {
+    const scanned = scanStart({me: isAgy ? 'gemini' : 'claude', projectDir, home: process.env.WORK_NOTE_HOME || undefined});
+    takeoverNote = scanned.line || '';
+    if (scanned.rel) spawnPush(projectDir, scanned.rel);
+  }
+} catch { /* 쪽지 읽기가 실패해도 브리핑은 나간다 */ }
+
 const startBackgroundBriefingSync = () => {
   try {
     const child = spawn(process.execPath, [join(projectDir, 'scripts', 'briefing.mjs'), '--force'], {
@@ -135,7 +147,7 @@ if (checkDaily) {
       lastBriefingAt: state?.lastBriefingAt,
       handoffNote: handoffLine(latestHandoff(projectDir)),
     });
-    emitOutput(decorateBriefingText(continuation, {projectDir, pullNote, otherPcNote, geminiReviewNote}));
+    emitOutput(decorateBriefingText(continuation, {projectDir, pullNote, otherPcNote, geminiReviewNote, takeoverNote}));
     process.exit(0);
   }
   // 여기까지 왔으면 오늘 첫 대화다(브리핑 기록은 끝에서 남긴다). 점검·동기화와 나란히 네이버 자동 수집을 뒤에서 띄운다(기다리지 않음, 2026-12-05).
@@ -206,7 +218,7 @@ if (!skipSync || Boolean(process.env.BRIEFING_STATE_FILE)) {
   await recordBriefingDone({statePath});
 }
 const fullContext = buildBriefingContext(check, nextActions, handoffLine(latestHandoff(projectDir)), {checkError: checkResult.error});
-const decorated = decorateBriefingText(fullContext, {projectDir, pullNote, otherPcNote, geminiReviewNote});
+const decorated = decorateBriefingText(fullContext, {projectDir, pullNote, otherPcNote, geminiReviewNote, takeoverNote});
 
 // 답이 끝날 때 보고 틀 검사(묶음 4-2)가 무엇을 볼지 표시를 남긴다. 시험은 REPORT_STATE_DIR를 줄 때만 쓴다.
 try {

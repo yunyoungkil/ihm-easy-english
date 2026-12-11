@@ -261,3 +261,25 @@ test('decorateBriefingText: 안 옮긴 클로드 기억이 있으면 🧠 줄을
     assert.ok(one.startsWith('시작 브리핑\n'), '첫 줄은 그대로');
   });
 });
+
+test('decorateBriefingText: 하던 일 쪽지 알림(takeoverNote)은 첫 줄 바로 아래 다른 PC 활동 줄 위쪽에 붙고, 없으면 아무것도 안 붙는다(묶음 5-2)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'takeover-brief-'));
+  try {
+    const base = '시작 브리핑\n본문 한 줄';
+    const note = '🤝 다른 AI(제미나이)가 하다 멈춘 일: 오류(error) — 쪽지 knowledge/handoff/work-notes/x.md. 대표님께 먼저 알리고, 이어 가려면 쪽지와 원래 대화 끝부분을 읽는다.';
+    const none = decorateBriefingText(base, {projectDir: dir});
+    assert.ok(!none.includes('🤝'), '알림이 없으면 줄이 없다');
+    const withNote = decorateBriefingText(base, {projectDir: dir, takeoverNote: note});
+    const lines = withNote.split('\n');
+    assert.equal(lines[0], '시작 브리핑');
+    assert.equal(lines[1], note, '첫 줄 바로 아래');
+    assert.ok(withNote.includes('본문 한 줄'));
+    const both = decorateBriefingText(base, {projectDir: dir, takeoverNote: note, otherPcNote: '다른 PC 활동 줄', geminiReviewNote: '제미나이 검수 알림 줄'});
+    const order = ['제미나이 검수 알림 줄', note, '다른 PC 활동 줄', '본문 한 줄'].map((s) => both.indexOf(s));
+    assert.ok(order.every((n) => n > 0) && order.every((n, i) => i === 0 || n > order[i - 1]), `순서: ${order.join(',')}`);
+    // 이어 가기 갈래(같은 날 두 번째 대화)도 같은 함수를 쓴다
+    assert.equal((readFileSync(join(projectDir, 'scripts', 'session-briefing-hook.mjs'), 'utf8').match(/decorateBriefingText\([^)]*takeoverNote\}\)/g) || []).length, 2, '훅이 takeoverNote를 두 갈래 모두에 넘긴다');
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
+});

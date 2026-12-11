@@ -230,7 +230,7 @@ function trimMemoSectionToBudget(section, budget) {
 /** 브리핑/이어가기 본문에 메모장·경쟁 분석 대기·다른 PC 활동·제미나이 검수 알림·받기 경고·직전 자동 인수인계를 붙인다. */
 export function decorateBriefingText(
   baseText,
-  {projectDir, pullNote = '', otherPcNote = '', geminiReviewNote = '', maxChars = 5800} = {},
+  {projectDir, pullNote = '', otherPcNote = '', geminiReviewNote = '', takeoverNote = '', maxChars = 5800} = {},
 ) {
   const base = String(baseText || '');
 
@@ -279,6 +279,7 @@ export function decorateBriefingText(
     text = insertAfterFirstLine(text, memoText);
     text = insertAfterFirstLine(text, pendingLine);
     text = insertAfterFirstLine(text, otherPcNote);
+    text = insertAfterFirstLine(text, takeoverNote); // 다른 AI가 하다 멈춘 일(묶음 5-2): 다른 PC 활동 줄과 같은 맨 위 쪽
     text = insertAfterFirstLine(text, geminiReviewNote);
     if (pullNote) text = `${pullNote}\n${text}`;
     if (handoffText) text = `${text}\n${handoffText}`;

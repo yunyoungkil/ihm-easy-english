@@ -85,5 +85,14 @@
         "timeout": 15
       }
     ]
+  },
+  "work-note": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node ../scripts/work-note.mjs --stop --agy",
+        "timeout": 30
+      }
+    ]
   }
 }

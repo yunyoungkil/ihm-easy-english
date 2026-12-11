@@ -182,7 +182,7 @@ const STAMP_FILE_DENY = '도장 파일은 문지기 장치만 씁니다. 손으�
 export const NEW_CHAT_MARKER = '새 대화에 붙여 넣습니다';
 const NEED_DESIGN_STAMP = '설계 완료 도장이 없는 길 안내입니다 — 설계한 대화에서 ready부터.';
 
-function defaultReadCurrent(input) {
+export function defaultReadCurrent(input) {
   if (!input.agy) return input.transcriptPath ? readClaudeCurrent(input.transcriptPath) : null;
   let cur = input.transcriptPath ? readGeminiCurrent(input.transcriptPath) : null;
   if (!cur && input.conversationId) cur = readGeminiCurrent(geminiTranscriptPath(input.conversationId));
@@ -328,8 +328,16 @@ export const BOARD_RELAY_AGY = '[안내판 — 대표님 화면에는 접힌 시
 
 export const BOARD_RELAY = '[안내판 — 대표님 화면(편집기 안 클로드 창)에는 이 글이 안 보입니다. 이번 답 맨 위에 아래 안내판을 그대로 옮겨 보여 준 뒤 본론을 시작하세요. 붙여 넣을 글이 있으면 복사용 한 덩어리로.]';
 
-export function buildBoard({current, slips, tiers}) {
+const NOTE_AI_KO = {claude: '클로드', gemini: '제미나이'};
+
+// 하던 일 쪽지 한 줄(묶음 5). note는 work-note.mjs listNotes가 돌려주는 모양({name, rel, pc, ai, at, reason, mustStayOnPc}).
+export function buildNoteLine(note) {
+  return `넘겨받을 일 · ${note.pc} ${NOTE_AI_KO[note.ai] ?? '모름'} ${note.at} 멈춤(${note.reason}) · 쪽지 ${note.rel}${note.mustStayOnPc ? ' · 이 PC에서 이어야 함' : ''} (닫기: npm run note -- done ${note.name} --evidence="...")`;
+}
+
+export function buildBoard({current, slips, tiers, notes}) {
   const lines = [`지금 모델·강도: ${current ? describeCurrent(current) : '아직 모름(첫 답 뒤에 보입니다)'}`];
+  for (const n of Array.isArray(notes) ? notes : []) lines.push(buildNoteLine(n));
   const waiting = (Array.isArray(slips) ? slips : []).filter((s) => WAIT_TEXT[s.status]);
   if (waiting.length === 0) return lines.join('\n');
   for (const s of waiting) {
@@ -344,9 +352,13 @@ export function buildBoard({current, slips, tiers}) {
   return lines.join('\n');
 }
 
-export function boardSignature({current, slips}) {
+export function boardSignature({current, slips, notes}) {
   const head = current ? `${current.app}·${current.family}·${current.effort}` : 'none';
-  return [head, ...(Array.isArray(slips) ? slips : []).map((s) => `${s.name}:${s.status}`)].join('|');
+  return [
+    head,
+    ...(Array.isArray(slips) ? slips : []).map((s) => `${s.name}:${s.status}`),
+    ...(Array.isArray(notes) ? notes : []).map((n) => `note:${n.name}:${n.status ?? '열림'}`),
+  ].join('|');
 }
 
 function boardStatePath(input) {
@@ -372,7 +384,21 @@ function saveBoardSignature(path, signature) {
 
 // ───────── 훅 실행 ─────────
 
-export async function runHook(raw, {projectDir = REPO_DIR, now, readCurrent = defaultReadCurrent, readFirst = defaultReadFirst, board = false, agy = false} = {}) {
+// 하던 일 쪽지(묶음 5): 같은 대화 번호로 새 요청이 오면 그 대화의 열린 쪽지를 닫고(닫은 쪽지는 뒤에서 올림), 열린 쪽지를 읽는다.
+// 읽기·닫기가 실패해도 안내판은 막지 않는다. work-note.mjs는 안내판 갈래에서만 불러와 도구 쓰기 전 훅은 가볍게 둔다.
+async function readNotesForBoard(input, projectDir, notePush) {
+  try {
+    const wn = await import('./work-note.mjs');
+    if (!isBlank(input.session)) {
+      for (const rel of wn.closeResumed(projectDir, input.session)) (notePush ?? wn.spawnPush)(projectDir, rel);
+    }
+    return wn.openNotes(projectDir);
+  } catch {
+    return [];
+  }
+}
+
+export async function runHook(raw, {projectDir = REPO_DIR, now, readCurrent = defaultReadCurrent, readFirst = defaultReadFirst, board = false, agy = false, notePush = null} = {}) {
   let input = null;
   try {
     input = parseHookInput(raw);
@@ -383,10 +409,11 @@ export async function runHook(raw, {projectDir = REPO_DIR, now, readCurrent = de
       if (input.agy && input.invocationNum !== 0) return {stdout: '{}', stderr: '', code: 0};
       const current = safeRead(readCurrent, input);
       const slips = listSlips(projectDir);
-      const signature = boardSignature({current, slips});
+      const notes = await readNotesForBoard(input, projectDir, notePush);
+      const signature = boardSignature({current, slips, notes});
       const statePath = boardStatePath(input);
       if (readBoardSignature(statePath) === signature) return {stdout: input.agy ? '{}' : '', stderr: '', code: 0};
-      const text = buildBoard({current, slips, tiers});
+      const text = buildBoard({current, slips, tiers, notes});
       saveBoardSignature(statePath, signature);
       if (input.agy) {
         // 제미나이 출력은 엄격 검사: metadata 칸이 있으면 주입이 통째로 무시된다(12/11 실측). injectSteps·systemMessage 하나씩만.

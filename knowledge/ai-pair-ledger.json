@@ -251,6 +251,27 @@
       "lastVerified": null
     },
     {
+      "id": "work-note-stop",
+      "purpose": "한도·오류로 멈춘 순간 하던 일 쪽지를 남겨 다른 AI가 이어받게(묶음 5-1)",
+      "kind": "hook",
+      "claude": {
+        "mode": "same",
+        "event": "StopFailure",
+        "script": "scripts/work-note.mjs",
+        "args": "--stop-failure",
+        "timeout": 30
+      },
+      "gemini": {
+        "mode": "same",
+        "name": "work-note",
+        "event": "Stop",
+        "script": "scripts/work-note.mjs",
+        "args": "--stop --agy",
+        "timeout": 30
+      },
+      "lastVerified": null
+    },
+    {
       "id": "rules-common",
       "purpose": "공통 규칙 원본을 두 AI가 읽기",
       "kind": "other",

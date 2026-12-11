@@ -346,6 +346,30 @@ export async function findMissingDecisionChecks(discussions, readText) {
     : `[결정적 검사 없음] ${m.discussionId} · ${m.label}: ${m.text} — 시험·검사 코드를 만들고 check.by에 적거나, 사람 판단이면 check = {deterministic: false, why}`));
 }
 
+/**
+ * 논의 기록 파일이 안 담긴 커밋 빈틈 막기(2026-12-11 bug-20261211-6): 반영된 결정의 check.by가 가리키는 시험·검사 파일이 이번 커밋에 담기는데
+ * 그 파일에서 has 글이 사라졌다면, 논의 기록(discussions)이 안 담겼어도 막는다. 다른 결정의 묵은 문제는 섞지 않도록
+ * `검사 코드 없음: <담긴 그 경로>` 글이 든 문제만 돌려준다. discussions는 HEAD의 논의 기록, stagedFiles는 담기거나 지워지는 파일 경로들.
+ */
+export async function findBrokenChecksForStaged(discussions, stagedFiles, readText) {
+  if (!Array.isArray(discussions)) return [];
+  const staged = new Set((Array.isArray(stagedFiles) ? stagedFiles : []).map((f) => String(f).replace(/\\/g, '/')));
+  const targets = new Set();
+  for (const d of discussions) {
+    if (!d || d.status !== 'applied') continue;
+    for (const meta of Object.values(d.appliedItems || {})) {
+      if (!meta || (meta.state || 'active') !== 'active') continue;
+      for (const w of Array.isArray(meta?.check?.by) ? meta.check.by : []) {
+        if (w?.path && staged.has(w.path)) targets.add(w.path);
+      }
+    }
+  }
+  if (!targets.size) return [];
+  const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const hit = new RegExp(`검사 코드 없음: (?:${[...targets].map(escape).join('|')})(?:에 "| / | — |$)`);
+  return (await findMissingDecisionChecks(discussions, readText)).filter((msg) => hit.test(msg));
+}
+
 export const AI_PAIR_FILES = Object.freeze(['knowledge/ai-pair-ledger.json', '.claude/settings.json', '.agents/hooks.json', 'CLAUDE.md']);
 export const AI_PAIR_PREFIXES = Object.freeze(['.agents/rules/']);
 
@@ -930,6 +954,9 @@ async function preCommit() {
     problems.push(...findMissingDiscussionPlans(staged, before));
     problems.push(...findMissingDiscussionComments(staged, before));
     problems.push(...findBadDiscussionMindmaps(staged, before));
+  } else if (stagedAcmr.length || deletedSet.size) {
+    // 논의 기록이 안 담긴 커밋도, 담긴 파일이 반영된 결정의 check.by 경로면 그 경로의 검사 글이 아직 있는지 본다(bug-20261211-6)
+    problems.push(...await findBrokenChecksForStaged(readJsonAt('HEAD:knowledge/workflow-map/discussions.json'), [...stagedAcmr, ...deletedSet], readCommitted));
   }
 
   // 클로드·제미나이 짝 장부와 두 훅 설정이 어긋나면 막는다(2026-12-11 묶음 1).

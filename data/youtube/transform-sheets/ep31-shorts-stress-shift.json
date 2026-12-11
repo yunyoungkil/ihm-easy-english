@@ -3,7 +3,7 @@
   "episodeId": "ep31-shorts-stress-shift",
   "sourceVideoId": "pvPBD9PLuyk",
   "createdAt": "2026-11-19",
-  "status": "approved",
+  "status": "published",
   "format": "SHORTS",
   "topic": "철자 하나 안 바뀌는데 힘주는 자리 하나로 뜻이 뒤집히는 영어 단어 세 개 (present · record · object)",
   "selfCritique": {
@@ -48,6 +48,90 @@
         "cut:0",
         "cut:1",
         "thumb:A"
+      ],
+      "evidenceLog": [
+        {
+          "date": "2026-12-11",
+          "videoId": "AkDKw4o_C58",
+          "metric": "views7d",
+          "value": 19,
+          "views": 19,
+          "lowSample": true,
+          "result": "평소보다 확실히 낮음 (신뢰 하향 기록)",
+          "usual": 1197,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 2619,
+          "promoteAbove": 2976.7618213660244,
+          "variables": [
+            "실사 이미지 2분할·풀블리드 탈템플릿 화면 + 검은 띠 없는 상단 타이포 훅",
+            "후반부 원리 적용 실전 소리 퀴즈(object, 1.5초 생각 창) + 무나레이션 2.5초 원어민 대비 플래시"
+          ]
+        },
+        {
+          "date": "2026-12-11",
+          "videoId": "AkDKw4o_C58",
+          "metric": "watchSeconds7d",
+          "value": 41,
+          "views": 19,
+          "lowSample": true,
+          "result": "평소 수준",
+          "usual": 29,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 44,
+          "promoteAbove": 46.93333333333333,
+          "variables": [
+            "실사 이미지 2분할·풀블리드 탈템플릿 화면 + 검은 띠 없는 상단 타이포 훅",
+            "후반부 원리 적용 실전 소리 퀴즈(object, 1.5초 생각 창) + 무나레이션 2.5초 원어민 대비 플래시"
+          ]
+        },
+        {
+          "date": "2026-12-11",
+          "videoId": "AkDKw4o_C58",
+          "metric": "subs7d",
+          "value": 0,
+          "views": 19,
+          "lowSample": true,
+          "result": "평소보다 확실히 낮음 (신뢰 하향 기록)",
+          "usual": 2,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 10,
+          "promoteAbove": 20,
+          "variables": [
+            "실사 이미지 2분할·풀블리드 탈템플릿 화면 + 검은 띠 없는 상단 타이포 훅",
+            "후반부 원리 적용 실전 소리 퀴즈(object, 1.5초 생각 창) + 무나레이션 2.5초 원어민 대비 플래시"
+          ]
+        },
+        {
+          "date": "2026-12-11",
+          "videoId": "AkDKw4o_C58",
+          "metric": "stayedToWatch",
+          "value": 31.25,
+          "views": 20,
+          "lowSample": true,
+          "period": "4_weeks",
+          "approxNote": "공개 7일 값이 아니라 기간 값(가설)",
+          "result": "평소 수준",
+          "usual": 37.28,
+          "usualN": 10,
+          "lengthAdjusted": false,
+          "usualNote": "판정 폭 ±21.62%p(우리 편차 19.44%p, 우연 폭 21.62%p 중 큰 것, 가설)",
+          "baselineResult": "기준선 이하",
+          "baseline": 48.55,
+          "promoteAbove": 67.99,
+          "variables": [
+            "실사 이미지 2분할·풀블리드 탈템플릿 화면 + 검은 띠 없는 상단 타이포 훅",
+            "후반부 원리 적용 실전 소리 퀴즈(object, 1.5초 생각 창) + 무나레이션 2.5초 원어민 대비 플래시"
+          ]
+        }
       ]
     },
     {
@@ -63,6 +147,90 @@
         "cut:6",
         "cut:7",
         "thumb:B"
+      ],
+      "evidenceLog": [
+        {
+          "date": "2026-12-11",
+          "videoId": "AkDKw4o_C58",
+          "metric": "views7d",
+          "value": 19,
+          "views": 19,
+          "lowSample": true,
+          "result": "평소보다 확실히 낮음 (신뢰 하향 기록)",
+          "usual": 1197,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 2619,
+          "promoteAbove": 2976.7618213660244,
+          "variables": [
+            "실사 이미지 2분할·풀블리드 탈템플릿 화면 + 검은 띠 없는 상단 타이포 훅",
+            "후반부 원리 적용 실전 소리 퀴즈(object, 1.5초 생각 창) + 무나레이션 2.5초 원어민 대비 플래시"
+          ]
+        },
+        {
+          "date": "2026-12-11",
+          "videoId": "AkDKw4o_C58",
+          "metric": "watchSeconds7d",
+          "value": 41,
+          "views": 19,
+          "lowSample": true,
+          "result": "평소 수준",
+          "usual": 29,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 44,
+          "promoteAbove": 46.93333333333333,
+          "variables": [
+            "실사 이미지 2분할·풀블리드 탈템플릿 화면 + 검은 띠 없는 상단 타이포 훅",
+            "후반부 원리 적용 실전 소리 퀴즈(object, 1.5초 생각 창) + 무나레이션 2.5초 원어민 대비 플래시"
+          ]
+        },
+        {
+          "date": "2026-12-11",
+          "videoId": "AkDKw4o_C58",
+          "metric": "subs7d",
+          "value": 0,
+          "views": 19,
+          "lowSample": true,
+          "result": "평소보다 확실히 낮음 (신뢰 하향 기록)",
+          "usual": 2,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 10,
+          "promoteAbove": 20,
+          "variables": [
+            "실사 이미지 2분할·풀블리드 탈템플릿 화면 + 검은 띠 없는 상단 타이포 훅",
+            "후반부 원리 적용 실전 소리 퀴즈(object, 1.5초 생각 창) + 무나레이션 2.5초 원어민 대비 플래시"
+          ]
+        },
+        {
+          "date": "2026-12-11",
+          "videoId": "AkDKw4o_C58",
+          "metric": "stayedToWatch",
+          "value": 31.25,
+          "views": 20,
+          "lowSample": true,
+          "period": "4_weeks",
+          "approxNote": "공개 7일 값이 아니라 기간 값(가설)",
+          "result": "평소 수준",
+          "usual": 37.28,
+          "usualN": 10,
+          "lengthAdjusted": false,
+          "usualNote": "판정 폭 ±21.62%p(우리 편차 19.44%p, 우연 폭 21.62%p 중 큰 것, 가설)",
+          "baselineResult": "기준선 이하",
+          "baseline": 48.55,
+          "promoteAbove": 67.99,
+          "variables": [
+            "실사 이미지 2분할·풀블리드 탈템플릿 화면 + 검은 띠 없는 상단 타이포 훅",
+            "후반부 원리 적용 실전 소리 퀴즈(object, 1.5초 생각 창) + 무나레이션 2.5초 원어민 대비 플래시"
+          ]
+        }
       ]
     },
     {
@@ -76,6 +244,90 @@
         "cut:3",
         "title:1",
         "thumb:C"
+      ],
+      "evidenceLog": [
+        {
+          "date": "2026-12-11",
+          "videoId": "AkDKw4o_C58",
+          "metric": "views7d",
+          "value": 19,
+          "views": 19,
+          "lowSample": true,
+          "result": "평소보다 확실히 낮음 (신뢰 하향 기록)",
+          "usual": 1197,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 2619,
+          "promoteAbove": 2976.7618213660244,
+          "variables": [
+            "실사 이미지 2분할·풀블리드 탈템플릿 화면 + 검은 띠 없는 상단 타이포 훅",
+            "후반부 원리 적용 실전 소리 퀴즈(object, 1.5초 생각 창) + 무나레이션 2.5초 원어민 대비 플래시"
+          ]
+        },
+        {
+          "date": "2026-12-11",
+          "videoId": "AkDKw4o_C58",
+          "metric": "watchSeconds7d",
+          "value": 41,
+          "views": 19,
+          "lowSample": true,
+          "result": "평소 수준",
+          "usual": 29,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 44,
+          "promoteAbove": 46.93333333333333,
+          "variables": [
+            "실사 이미지 2분할·풀블리드 탈템플릿 화면 + 검은 띠 없는 상단 타이포 훅",
+            "후반부 원리 적용 실전 소리 퀴즈(object, 1.5초 생각 창) + 무나레이션 2.5초 원어민 대비 플래시"
+          ]
+        },
+        {
+          "date": "2026-12-11",
+          "videoId": "AkDKw4o_C58",
+          "metric": "subs7d",
+          "value": 0,
+          "views": 19,
+          "lowSample": true,
+          "result": "평소보다 확실히 낮음 (신뢰 하향 기록)",
+          "usual": 2,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 10,
+          "promoteAbove": 20,
+          "variables": [
+            "실사 이미지 2분할·풀블리드 탈템플릿 화면 + 검은 띠 없는 상단 타이포 훅",
+            "후반부 원리 적용 실전 소리 퀴즈(object, 1.5초 생각 창) + 무나레이션 2.5초 원어민 대비 플래시"
+          ]
+        },
+        {
+          "date": "2026-12-11",
+          "videoId": "AkDKw4o_C58",
+          "metric": "stayedToWatch",
+          "value": 31.25,
+          "views": 20,
+          "lowSample": true,
+          "period": "4_weeks",
+          "approxNote": "공개 7일 값이 아니라 기간 값(가설)",
+          "result": "평소 수준",
+          "usual": 37.28,
+          "usualN": 10,
+          "lengthAdjusted": false,
+          "usualNote": "판정 폭 ±21.62%p(우리 편차 19.44%p, 우연 폭 21.62%p 중 큰 것, 가설)",
+          "baselineResult": "기준선 이하",
+          "baseline": 48.55,
+          "promoteAbove": 67.99,
+          "variables": [
+            "실사 이미지 2분할·풀블리드 탈템플릿 화면 + 검은 띠 없는 상단 타이포 훅",
+            "후반부 원리 적용 실전 소리 퀴즈(object, 1.5초 생각 창) + 무나레이션 2.5초 원어민 대비 플래시"
+          ]
+        }
       ]
     },
     {
@@ -88,6 +340,90 @@
         "cut:9",
         "cut:10",
         "title:3"
+      ],
+      "evidenceLog": [
+        {
+          "date": "2026-12-11",
+          "videoId": "AkDKw4o_C58",
+          "metric": "views7d",
+          "value": 19,
+          "views": 19,
+          "lowSample": true,
+          "result": "평소보다 확실히 낮음 (신뢰 하향 기록)",
+          "usual": 1197,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 2619,
+          "promoteAbove": 2976.7618213660244,
+          "variables": [
+            "실사 이미지 2분할·풀블리드 탈템플릿 화면 + 검은 띠 없는 상단 타이포 훅",
+            "후반부 원리 적용 실전 소리 퀴즈(object, 1.5초 생각 창) + 무나레이션 2.5초 원어민 대비 플래시"
+          ]
+        },
+        {
+          "date": "2026-12-11",
+          "videoId": "AkDKw4o_C58",
+          "metric": "watchSeconds7d",
+          "value": 41,
+          "views": 19,
+          "lowSample": true,
+          "result": "평소 수준",
+          "usual": 29,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 44,
+          "promoteAbove": 46.93333333333333,
+          "variables": [
+            "실사 이미지 2분할·풀블리드 탈템플릿 화면 + 검은 띠 없는 상단 타이포 훅",
+            "후반부 원리 적용 실전 소리 퀴즈(object, 1.5초 생각 창) + 무나레이션 2.5초 원어민 대비 플래시"
+          ]
+        },
+        {
+          "date": "2026-12-11",
+          "videoId": "AkDKw4o_C58",
+          "metric": "subs7d",
+          "value": 0,
+          "views": 19,
+          "lowSample": true,
+          "result": "평소보다 확실히 낮음 (신뢰 하향 기록)",
+          "usual": 2,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 10,
+          "promoteAbove": 20,
+          "variables": [
+            "실사 이미지 2분할·풀블리드 탈템플릿 화면 + 검은 띠 없는 상단 타이포 훅",
+            "후반부 원리 적용 실전 소리 퀴즈(object, 1.5초 생각 창) + 무나레이션 2.5초 원어민 대비 플래시"
+          ]
+        },
+        {
+          "date": "2026-12-11",
+          "videoId": "AkDKw4o_C58",
+          "metric": "stayedToWatch",
+          "value": 31.25,
+          "views": 20,
+          "lowSample": true,
+          "period": "4_weeks",
+          "approxNote": "공개 7일 값이 아니라 기간 값(가설)",
+          "result": "평소 수준",
+          "usual": 37.28,
+          "usualN": 10,
+          "lengthAdjusted": false,
+          "usualNote": "판정 폭 ±21.62%p(우리 편차 19.44%p, 우연 폭 21.62%p 중 큰 것, 가설)",
+          "baselineResult": "기준선 이하",
+          "baseline": 48.55,
+          "promoteAbove": 67.99,
+          "variables": [
+            "실사 이미지 2분할·풀블리드 탈템플릿 화면 + 검은 띠 없는 상단 타이포 훅",
+            "후반부 원리 적용 실전 소리 퀴즈(object, 1.5초 생각 창) + 무나레이션 2.5초 원어민 대비 플래시"
+          ]
+        }
       ]
     },
     {
@@ -99,6 +435,90 @@
       "appliedTo": [
         "cut:11",
         "row:package"
+      ],
+      "evidenceLog": [
+        {
+          "date": "2026-12-11",
+          "videoId": "AkDKw4o_C58",
+          "metric": "views7d",
+          "value": 19,
+          "views": 19,
+          "lowSample": true,
+          "result": "평소보다 확실히 낮음 (신뢰 하향 기록)",
+          "usual": 1197,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 2619,
+          "promoteAbove": 2976.7618213660244,
+          "variables": [
+            "실사 이미지 2분할·풀블리드 탈템플릿 화면 + 검은 띠 없는 상단 타이포 훅",
+            "후반부 원리 적용 실전 소리 퀴즈(object, 1.5초 생각 창) + 무나레이션 2.5초 원어민 대비 플래시"
+          ]
+        },
+        {
+          "date": "2026-12-11",
+          "videoId": "AkDKw4o_C58",
+          "metric": "watchSeconds7d",
+          "value": 41,
+          "views": 19,
+          "lowSample": true,
+          "result": "평소 수준",
+          "usual": 29,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 44,
+          "promoteAbove": 46.93333333333333,
+          "variables": [
+            "실사 이미지 2분할·풀블리드 탈템플릿 화면 + 검은 띠 없는 상단 타이포 훅",
+            "후반부 원리 적용 실전 소리 퀴즈(object, 1.5초 생각 창) + 무나레이션 2.5초 원어민 대비 플래시"
+          ]
+        },
+        {
+          "date": "2026-12-11",
+          "videoId": "AkDKw4o_C58",
+          "metric": "subs7d",
+          "value": 0,
+          "views": 19,
+          "lowSample": true,
+          "result": "평소보다 확실히 낮음 (신뢰 하향 기록)",
+          "usual": 2,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 10,
+          "promoteAbove": 20,
+          "variables": [
+            "실사 이미지 2분할·풀블리드 탈템플릿 화면 + 검은 띠 없는 상단 타이포 훅",
+            "후반부 원리 적용 실전 소리 퀴즈(object, 1.5초 생각 창) + 무나레이션 2.5초 원어민 대비 플래시"
+          ]
+        },
+        {
+          "date": "2026-12-11",
+          "videoId": "AkDKw4o_C58",
+          "metric": "stayedToWatch",
+          "value": 31.25,
+          "views": 20,
+          "lowSample": true,
+          "period": "4_weeks",
+          "approxNote": "공개 7일 값이 아니라 기간 값(가설)",
+          "result": "평소 수준",
+          "usual": 37.28,
+          "usualN": 10,
+          "lengthAdjusted": false,
+          "usualNote": "판정 폭 ±21.62%p(우리 편차 19.44%p, 우연 폭 21.62%p 중 큰 것, 가설)",
+          "baselineResult": "기준선 이하",
+          "baseline": 48.55,
+          "promoteAbove": 67.99,
+          "variables": [
+            "실사 이미지 2분할·풀블리드 탈템플릿 화면 + 검은 띠 없는 상단 타이포 훅",
+            "후반부 원리 적용 실전 소리 퀴즈(object, 1.5초 생각 창) + 무나레이션 2.5초 원어민 대비 플래시"
+          ]
+        }
       ]
     }
   ],
@@ -539,5 +959,94 @@
   ],
   "titlePicks": [
     "똑같은 영어 단어, 앞을 세게 읽느냐 뒤를 세게 읽느냐로 뜻이 바뀝니다"
-  ]
+  ],
+  "results": [
+    {
+      "videoId": "AkDKw4o_C58",
+      "settledAt": "2026-12-11T16:03:08.110Z",
+      "format": "SHORTS",
+      "summary": "갱신 기준을 넘은 지표 없음",
+      "flags": [],
+      "studioNote": null,
+      "abTest": null,
+      "variables": [
+        "실사 이미지 2분할·풀블리드 탈템플릿 화면 + 검은 띠 없는 상단 타이포 훅",
+        "후반부 원리 적용 실전 소리 퀴즈(object, 1.5초 생각 창) + 무나레이션 2.5초 원어민 대비 플래시"
+      ],
+      "views7d": 19,
+      "lowSample": true,
+      "usualRule": {
+        "goodRatio": 1.5,
+        "lowRatio": 0.5
+      },
+      "metrics": {
+        "views7d": {
+          "value": 19,
+          "status": "기준선 이하",
+          "baseline": 2619,
+          "promoteAbove": 2976.7618213660244,
+          "usual": {
+            "value": 1197,
+            "n": 10,
+            "lengthAdjusted": true
+          },
+          "usualStatus": "평소보다 확실히 낮음 (신뢰 하향 기록)",
+          "usualNote": null
+        },
+        "watchSeconds7d": {
+          "value": 41,
+          "status": "기준선 이하",
+          "baseline": 44,
+          "promoteAbove": 46.93333333333333,
+          "usual": {
+            "value": 29,
+            "n": 10,
+            "lengthAdjusted": true
+          },
+          "usualStatus": "평소 수준",
+          "usualNote": null
+        },
+        "subs7d": {
+          "value": 0,
+          "status": "기준선 이하",
+          "baseline": 10,
+          "promoteAbove": 20,
+          "usual": {
+            "value": 2,
+            "n": 10,
+            "lengthAdjusted": true
+          },
+          "usualStatus": "평소보다 확실히 낮음 (신뢰 하향 기록)",
+          "usualNote": null
+        },
+        "stayedToWatch": {
+          "value": 31.25,
+          "status": "기준선 이하",
+          "baseline": 48.55,
+          "promoteAbove": 67.99,
+          "usual": {
+            "value": 37.28,
+            "n": 10,
+            "lengthAdjusted": false,
+            "rule": "points",
+            "lower": 20.53,
+            "upper": 39.97,
+            "spread": 19.44
+          },
+          "usualStatus": "평소 수준",
+          "usualNote": "판정 폭 ±21.62%p(우리 편차 19.44%p, 우연 폭 21.62%p 중 큰 것, 가설)"
+        }
+      }
+    }
+  ],
+  "borrowed": [],
+  "publishedVideoId": "AkDKw4o_C58",
+  "outcome": {
+    "views7d": 19,
+    "watchSeconds7d": 41,
+    "subs7d": 0,
+    "impressions7d": 14,
+    "ctr7d": 0,
+    "stayedToWatch": 31.25
+  }
 }

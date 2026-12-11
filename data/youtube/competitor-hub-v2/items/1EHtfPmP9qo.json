@@ -1,0 +1,155 @@
+{
+  "videoId": "1EHtfPmP9qo",
+  "matchedKeyword": "",
+  "sourceTag": "조사탭-쇼츠-최근",
+  "analysisModels": [
+    "gemini-4-hydrogen-high"
+  ],
+  "transcriptSource": "youtube",
+  "collectedVia": [
+    "인사이트 조사탭"
+  ],
+  "studioFoldsHint": 2,
+  "format": "쇼츠",
+  "title": "“망설임 없이 당장!” 영어로? 한국인이 의외로 모르는 3단어!",
+  "channelId": "UC7EwAqrMqlnTcLklQWqObkA",
+  "channelTitle": "10초 영어회화",
+  "publishedAt": "2026-11-30T22:53:07Z",
+  "durationSec": 8,
+  "stats": {
+    "viewCount": 54928,
+    "likeCount": 415,
+    "commentCount": 2
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-10T16:33:38.883Z",
+    "outlierRatio": 2,
+    "ratioDenominator": 30278,
+    "ratioPeerCount": 24,
+    "ratioStatus": "ok",
+    "ratioReason": null,
+    "ratioSource": "유튜브 스튜디오",
+    "computedRatio": 1.81
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 2,
+    "keptCount": 1,
+    "droppedByRule": {
+      "ownerOrLink": 1,
+      "praiseOrEmoji": 0,
+      "commercialInquiry": 0,
+      "techComplaint": 0,
+      "tooShort": 0
+    }
+  },
+  "quoteVerification": {
+    "total": 15,
+    "verified": 15,
+    "dropped": 0,
+    "passRate": 100
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "상황 제시형 의문문 + 한국인 타깃 결핍 자극 + 숫자 제한('3단어') 호기심 갭",
+        "why": "일상에서 자주 쓰지만 영어로 바로 떠오르지 않는 상황을 먼저 던져 인지적 공백을 만들고, '한국인이 의외로 모르는'이라는 집단 기준과 '3단어'라는 낮은 학습 부담을 함께 제시해 '짧은 시간 안에 남들이 모르는 핵심 표현을 얻을 수 있다'는 기대감으로 클릭을 유도한다.",
+        "quote": "“망설임 없이 당장!” 영어로? 한국인이 의외로 모르는 3단어!"
+      },
+      "descriptionPattern": {
+        "structure": "이모지 구분 기반 요약 학습 카드 구성: 질문형 도입(😊) → 핵심 표현 및 직관적 뜻(✅) → 실전 예문과 해석(✅) → 뉘앙스·어감 해설(💡) → 활용 독려 CTA → 주제·타깃·포맷 해시태그 묶음",
+        "tags": [
+          "#영어표현",
+          "#영어공부",
+          "#영어회화",
+          "#생활영어",
+          "#유용한영어표현",
+          "#패턴영어",
+          "#원어민표현",
+          "#시니어영어",
+          "#쇼츠",
+          "#영어쇼츠",
+          "#shorts",
+          "#원어민영어",
+          "#영어단어",
+          "#미드영어",
+          "#10초영어회화"
+        ],
+        "quote": "💡 In a heartbeat는 어떤 일을 주저하지 않고 바로 하겠다는 뜻으로 사용하는 자연스러운 미국 영어 표현이에요."
+      },
+      "synergy": "제목에서 '3단어' 호기심 갭으로 8초 쇼츠 시청을 유도하고, 설명란은 제목의 질문을 변주해 재확인한 뒤 정답('In a heartbeat')·예문·뉘앙스 설명을 한눈에 볼 수 있게 정리해 짧은 영상의 복습과 체류 시간을 보완한다. 아울러 '#10초영어회화'·'#쇼츠' 같은 포맷 태그와 '#시니어영어'·'#생활영어' 같은 타깃 태그를 함께 배치해 제목의 한국인 학습자 소구점을 검색·추천 노출로 확장한다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "시청자가 일상에서 자주 쓰는 '당장'의 영어 표현을 직접 질문하며 3초 안에 즉각적인 호기심을 자극하는 도입 훅",
+        "quote": "당장이 영어로 뭐야?"
+      },
+      "curiosityOpenClose": {
+        "what": "'당장이 영어로 뭐야?'로 궁금증을 연 뒤, 자막상 생략된 영어 표현에 이어 '>> 라고 해.'로 답변을 닫아주며 호기심을 해소하는 구조",
+        "quote": "당장이 영어로 뭐야? >> 라고 해."
+      },
+      "causality": {
+        "what": "'당장'이라는 표현을 알려준 직후, 해당 표현이 실제로 쓰이는 예문 상황('나라면 당장 갈아타')으로 자연스럽게 이어지는 학습-예문 연결",
+        "quote": "라고 해. >> 야, 뭘 고민해? 나라면 당장 갈아타."
+      },
+      "openLoops": [
+        {
+          "what": "단어의 영어 표현을 먼저 질문해 정답을 기다리게 만드는 초반 오픈 루프",
+          "quote": "당장이 영어로 뭐야?"
+        },
+        {
+          "what": "'갈아타'를 통신사 이동으로 받아치는 엉뚱한 반문으로 뒷반응의 여운을 남기는 루프",
+          "quote": "야, 남친이 무슨 통신사냐?"
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "화자 전환(>>)과 함께 표현 풀이에서 일상 구어체 상황극 대화로 분위기를 급전환함",
+          "quote": ">> 야, 뭘 고민해? 나라면 당장 갈아타."
+        },
+        {
+          "what": "진지한 연애 조언 맥락을 통신사 번호이동 말장난으로 비트는 코믹 변주",
+          "quote": ">> 야, 남친이 무슨 통신사냐?"
+        }
+      ],
+      "viewerActions": [
+        {
+          "what": "구독·좋아요·댓글 같은 명시적 행동 유도는 없으나, 첫 질문으로 시청자가 스스로 영어 표현을 떠올려 보도록 사고 참여를 유도함",
+          "quote": "당장이 영어로 뭐야?"
+        }
+      ],
+      "evidenceOrAnalogy": {
+        "what": "단순 뜻풀이 대신 실제 친구 간 고민 상담 예문('당장 갈아타')을 구체적 사용 사례로 제시하고, 이를 '통신사'라는 중의적 비유로 연결함",
+        "quote": "야, 뭘 고민해? 나라면 당장 갈아타. >> 야, 남친이 무슨 통신사냐?"
+      },
+      "speechAndPacing": {
+        "what": "짧은 문장과 빈번한 화자 교대(>>), 친근한 반말 구어체('야, 뭘 고민해?')를 통해 군더더기 없이 빠른 호흡과 리듬감을 형성함",
+        "quote": "당장이 영어로 뭐야? >> 라고 해. >> 야, 뭘 고민해? 나라면 당장 갈아타. >> 야, 남친이 무슨 통신사냐?"
+      },
+      "endingPayoff": {
+        "what": "앞선 예문의 '갈아타'라는 표현을 '통신사'라는 엉뚱한 펀치라인으로 회수하며 웃음으로 마무리함",
+        "quote": "야, 남친이 무슨 통신사냐?"
+      }
+    },
+    "comments": {
+      "resonated": [
+        {
+          "point": "제안된 대안이나 선택지로 망설임 없이 바로 바꾸고 싶다는 강한 호감과 공감",
+          "quote": "I'd switch in a heartbeat! 😊❤"
+        }
+      ],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": [
+        {
+          "word": "in a heartbeat",
+          "quote": "I'd switch in a heartbeat! 😊❤"
+        }
+      ],
+      "sceneToCommentLinks": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-10T16:33:38.883Z"
+}

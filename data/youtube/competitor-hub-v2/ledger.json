@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-10T16:07:29.312Z",
+  "updatedAt": "2026-12-11T16:07:33.501Z",
   "entries": {
     "p_7llCpMpC0": {
       "status": "analyzed",
@@ -1687,6 +1687,76 @@
       "outlierRatio": 59.4,
       "adTier": "clean",
       "analyzedAt": "2026-12-10T16:02:37.865Z"
+    },
+    "1EHtfPmP9qo": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-최근",
+      "studioFoldsHint": 2,
+      "matchedKeyword": "",
+      "outlierRatio": 2,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-10T16:33:38.883Z"
+    },
+    "bEQMAaLOsOA": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-최근",
+      "studioFoldsHint": 2,
+      "matchedKeyword": "",
+      "outlierRatio": 2,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-10T17:54:17.514Z"
+    },
+    "8DInj0079TY": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-최근",
+      "studioFoldsHint": 2,
+      "matchedKeyword": "",
+      "outlierRatio": 2,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-10T19:05:38.523Z"
+    },
+    "yjsP7OZ-1qc": {
+      "status": "excluded-non-edu",
+      "format": "쇼츠",
+      "reason": "성인 영어 소리 교육이 아닌 예능·아이돌·클립 추정",
+      "checkedAt": "2026-12-11T16:01:12.979Z",
+      "trendMaterial": true,
+      "title": "음색천재 태연 쫀득한 영어발음에 치이는 In My Head 쌩라이브 #shorts",
+      "channelTitle": "출구없태연",
+      "viewCount": 56081
+    },
+    "5HVvz7VWDMg": {
+      "status": "excluded-non-edu",
+      "format": "쇼츠",
+      "reason": "성인 영어 소리 교육이 아닌 예능·아이돌·클립 추정",
+      "checkedAt": "2026-12-11T16:01:12.979Z",
+      "trendMaterial": true,
+      "title": "명예영국인 발음 놀리다가 영어 참교육당한 존박 | 존박·백진경",
+      "channelTitle": "데이톤바이브",
+      "viewCount": 25449
+    },
+    "SrOCg18aZrk": {
+      "status": "excluded-non-edu",
+      "format": "쇼츠",
+      "reason": "성인 영어 소리 교육이 아닌 예능·아이돌·클립 추정",
+      "checkedAt": "2026-12-11T16:01:12.979Z",
+      "trendMaterial": true,
+      "title": "미국 원어민 발음 치트키 7탄 - 명품  #웃긴동영상 #재밌는영상 #코미디 #좋아요 #공감 #유머 #라디오 #엘에이 #유머 #각종유머 #영어회화 #영어공부",
+      "channelTitle": "하이파이브 : LA 최고 예능라디오",
+      "viewCount": 2355404
+    },
+    "Y6Di4o00mVA": {
+      "status": "excluded-non-edu",
+      "format": "쇼츠",
+      "reason": "성인 영어 소리 교육이 아닌 예능·아이돌·클립 추정",
+      "checkedAt": "2026-12-11T16:01:12.979Z",
+      "trendMaterial": true,
+      "title": "영어 발음은 교포 언니인데 한국어만 쓰면 5살 아기 되는 13살 아이찡ㅋㅋ #에투라",
+      "channelTitle": "시티웨이브",
+      "viewCount": 24465
     }
   },
   "channelDefense": {
@@ -1706,7 +1776,7 @@
           "at": "2026-11-18T11:00:35Z"
         }
       ],
-      "updatedAt": "2026-12-10T16:07:29.312Z"
+      "updatedAt": "2026-12-11T16:07:33.501Z"
     },
     "UCR8fzJ6zX3HeC2n-agUtyzg": {
       "channelId": "UCR8fzJ6zX3HeC2n-agUtyzg",
@@ -1724,7 +1794,7 @@
           "at": "2026-11-18T11:00:35Z"
         }
       ],
-      "updatedAt": "2026-12-10T16:07:29.312Z"
+      "updatedAt": "2026-12-11T16:07:33.501Z"
     },
     "UCE7K7KI2DVAUxleiclgFukA": {
       "channelId": "UCE7K7KI2DVAUxleiclgFukA",
@@ -1742,18 +1812,18 @@
           "at": "2026-11-18T11:00:35Z"
         }
       ],
-      "updatedAt": "2026-12-10T16:07:29.312Z"
+      "updatedAt": "2026-12-11T16:07:33.501Z"
     }
   },
   "outcomeFeedbackSummary": {
-    "updatedAt": "2026-12-10T16:07:29.312Z",
-    "recordedCount": 27,
+    "updatedAt": "2026-12-11T16:07:33.501Z",
+    "recordedCount": 28,
     "counts": {
-      "record_only": 12,
+      "record_only": 13,
       "underperformed_rest": 9,
       "topic_worked_fix_content": 2,
       "true_winner": 4,
-      "pending": 9
+      "pending": 8
     }
   }
 }

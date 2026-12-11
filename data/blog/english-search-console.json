@@ -1,10 +1,10 @@
 {
-  "collectedAt": "2026-12-10T16:06:28.123Z",
+  "collectedAt": "2026-12-11T16:06:34.052Z",
   "site": "sc-domain:d40m.com",
   "host": "english.d40m.com",
   "range": {
-    "startDate": "2026-11-14",
-    "endDate": "2026-12-11"
+    "startDate": "2026-11-15",
+    "endDate": "2026-12-12"
   },
   "totals": {
     "clicks": 0,
@@ -19,9 +19,9 @@
       "impressions": 0,
       "position": null,
       "index": {
-        "verdict": "NEUTRAL",
-        "coverageState": "발견됨 - 현재 색인이 생성되지 않음",
-        "lastCrawlTime": null
+        "verdict": "PASS",
+        "coverageState": "제출되고 색인이 생성되었습니다.",
+        "lastCrawlTime": "2026-12-11T08:40:26Z"
       }
     },
     {
@@ -32,9 +32,9 @@
       "impressions": 0,
       "position": null,
       "index": {
-        "verdict": "NEUTRAL",
-        "coverageState": "Google에는 아직 알려지지 않은 URL입니다.",
-        "lastCrawlTime": null
+        "verdict": "PASS",
+        "coverageState": "제출되고 색인이 생성되었습니다.",
+        "lastCrawlTime": "2026-12-11T08:40:36Z"
       }
     },
     {
@@ -45,9 +45,9 @@
       "impressions": 0,
       "position": null,
       "index": {
-        "verdict": "NEUTRAL",
-        "coverageState": "발견됨 - 현재 색인이 생성되지 않음",
-        "lastCrawlTime": null
+        "verdict": "PASS",
+        "coverageState": "제출되고 색인이 생성되었습니다.",
+        "lastCrawlTime": "2026-12-11T08:41:21Z"
       }
     },
     {
@@ -58,9 +58,9 @@
       "impressions": 0,
       "position": null,
       "index": {
-        "verdict": "NEUTRAL",
-        "coverageState": "발견됨 - 현재 색인이 생성되지 않음",
-        "lastCrawlTime": null
+        "verdict": "PASS",
+        "coverageState": "제출되고 색인이 생성되었습니다.",
+        "lastCrawlTime": "2026-12-11T08:42:05Z"
       }
     },
     {

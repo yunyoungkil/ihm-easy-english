@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T16:05:46.324Z",
+  "generatedAt": "2026-12-11T16:03:08.592Z",
   "note": "공개한 영상 한 편 = 한 줄. 넣은 재료(비교 시트·기획 근거·디자인 서랍), 공개 후 7일 결과, 공식 4축 단계별 진단(롱폼: 노출·클릭률·시청비율·구독 / 쇼츠: 조회·초반 훅·시청비율·구독)과 구 기획 분리 꼬리표를 기록한다. 찾을 수 없는 칸은 \"기록 없음\"이고 짐작으로 채우지 않는다. 매일 새벽 루프가 만든다(손으로 고치지 않는다).",
   "stageBaselines": {
     "LONGFORM": {
@@ -24,10 +24,10 @@
     }
   },
   "ingredientComparison": {
-    "totalReady": 92,
+    "totalReady": 93,
     "newWorkflowComparable": 2,
     "legacyExcluded": 90,
-    "lowSampleExcluded": 0,
+    "lowSampleExcluded": 1,
     "entries": [
       {
         "format": "SHORTS",
@@ -5086,9 +5086,9 @@
       },
       "verdicts": {
         "planning": {
-          "label": "보통",
-          "verdict": "neutral",
-          "why": "7일 조회 676회, 같은 형식 중앙값 1184회의 0.6배"
+          "label": "보류",
+          "verdict": "hold",
+          "why": "작은 표본 — 같은 형식 최근 3편 7일 조회 중앙값 159회(300회 미만), 배수는 참고만"
         },
         "twoAxis": {
           "category": "underperformed_rest",
@@ -5228,15 +5228,15 @@
       },
       "verdicts": {
         "planning": {
-          "label": "보통",
-          "verdict": "neutral",
-          "why": "7일 조회 1286회, 같은 형식 중앙값 1163회의 1.1배"
+          "label": "보류",
+          "verdict": "hold",
+          "why": "작은 표본 — 같은 형식 최근 3편 7일 조회 중앙값 159회(300회 미만), 배수는 참고만"
         },
         "twoAxis": {
           "category": "true_winner",
           "label": "⭐ 진짜 효자"
         },
-        "disagree": true,
+        "disagree": false,
         "unified": "일부 막힘"
       },
       "reason": "공식 판정(`planning-outcome.mjs`): **보통** — 7일 조회 1,286회, 같은 형식 중앙값 1,227.5회의 1배.\n예측과 실제: 기준(500회) 넘음, 조회는 평소 수준.\n세 쇼츠 비교(7일 평균 시청률): EP24 69% · **EP25 44%** · EP26 40%. 계속 시청함은 EP25 48.55% · EP26 20.53%(EP24는 기간 값 없음).",
@@ -5370,9 +5370,9 @@
       },
       "verdicts": {
         "planning": {
-          "label": "안 통함",
-          "verdict": "failed",
-          "why": "7일 조회 537회, 같은 형식 중앙값 1184회의 0.5배"
+          "label": "보류",
+          "verdict": "hold",
+          "why": "작은 표본 — 같은 형식 최근 3편 7일 조회 중앙값 159회(300회 미만), 배수는 참고만"
         },
         "twoAxis": {
           "category": "underperformed_rest",
@@ -5499,15 +5499,15 @@
       },
       "verdicts": {
         "planning": {
-          "label": "보통",
-          "verdict": "neutral",
-          "why": "7일 조회 1281회, 같은 형식 중앙값 1163회의 1.1배"
+          "label": "보류",
+          "verdict": "hold",
+          "why": "작은 표본 — 같은 형식 최근 3편 7일 조회 중앙값 159회(300회 미만), 배수는 참고만"
         },
         "twoAxis": {
           "category": "true_winner",
           "label": "⭐ 진짜 효자"
         },
-        "disagree": true,
+        "disagree": false,
         "unified": "전반 양호"
       },
       "reason": "공식 판정(`planning-outcome.mjs`): **보통** — 7일 조회 1,281회, 같은 형식 중앙값 1,227.5회의 1배.\n예측과 실제: 배수 예측이 없어 맞고 틀림을 가를 수 없다. 시험 기준(우리 쇼츠 중앙값 1,141회, n=51)과 견주면 1.12배로 평소 수준이다.\n시험 변수(장면 안 움직임)와 비교: 1차 지표 계속 시청함은 평소 수준(+11.06%p, 판정 폭 16.75%p 안) → `style-experiments.md` 규칙대로 **보류**. 이 편은 소재(아는 단어 5개)·길이(72초, 이전 쇼츠 45초 안팎)·움직임이 한꺼번에 달라서 움직임 하나의 효과로 읽을 수 없다.",
@@ -5641,15 +5641,15 @@
       },
       "verdicts": {
         "planning": {
-          "label": "보통",
-          "verdict": "neutral",
-          "why": "7일 조회 1171회, 같은 형식 중앙값 1176회의 1배"
+          "label": "보류",
+          "verdict": "hold",
+          "why": "작은 표본 — 같은 형식 최근 3편 7일 조회 중앙값 159회(300회 미만), 배수는 참고만"
         },
         "twoAxis": {
           "category": "true_winner",
           "label": "⭐ 진짜 효자"
         },
-        "disagree": true,
+        "disagree": false,
         "unified": "전반 양호"
       },
       "reason": "기록 없음",
@@ -5783,15 +5783,15 @@
       },
       "verdicts": {
         "planning": {
-          "label": "보통",
-          "verdict": "neutral",
-          "why": "7일 조회 1221회, 같은 형식 중앙값 1163회의 1배"
+          "label": "보류",
+          "verdict": "hold",
+          "why": "작은 표본 — 같은 형식 최근 3편 7일 조회 중앙값 159회(300회 미만), 배수는 참고만"
         },
         "twoAxis": {
           "category": "true_winner",
           "label": "⭐ 진짜 효자"
         },
-        "disagree": true,
+        "disagree": false,
         "unified": "전반 양호"
       },
       "reason": "공식 판정: **보통** — 조회 1.07배, 평균 시청 0.97배.\n예측과 실제: 예측이 없어 가를 수 없다.\n기획 근거: 퀴즈형 vs 반전형 비교(EP24~29) → 이 편은 평소 수준, 한 편으로는 보류",
@@ -5925,9 +5925,9 @@
       },
       "verdicts": {
         "planning": {
-          "label": "안 통함",
-          "verdict": "failed",
-          "why": "7일 조회 159회, 같은 형식 중앙값 1184회의 0.1배"
+          "label": "보류",
+          "verdict": "hold",
+          "why": "작은 표본 — 같은 형식 최근 3편 7일 조회 중앙값 159회(300회 미만), 배수는 참고만"
         },
         "twoAxis": {
           "category": "underperformed_rest",
@@ -6164,34 +6164,42 @@
         "designDrawerRefs": "기록 없음"
       },
       "results": {
-        "ready": false,
-        "views7d": null,
-        "impressions7d": null,
-        "ctr7d": null,
-        "avgViewSec": null,
-        "avgViewPct": null,
-        "stayedPct": null,
-        "subs7d": null
+        "ready": true,
+        "views7d": 19,
+        "impressions7d": 14,
+        "ctr7d": 0,
+        "avgViewSec": 41,
+        "avgViewPct": 100,
+        "stayedPct": 31.25,
+        "subs7d": 0
       },
       "verdicts": {
         "planning": {
-          "label": "집계 전",
-          "verdict": "pending",
-          "why": "7일 조회 집계 전(공개 10일 뒤 자동으로 받음)"
+          "label": "보류",
+          "verdict": "hold",
+          "why": "7일 조회 19회 — 100회 미만이라 운과 실력을 가릴 수 없음"
         },
-        "twoAxis": "기록 없음",
+        "twoAxis": {
+          "category": "record_only",
+          "label": "기록만 (표본 100회 미만)"
+        },
         "disagree": false,
-        "unified": "집계 전"
+        "unified": "표본 작음"
       },
       "reason": "기록 없음",
       "legacyPlan": false,
       "diagnosis": {
-        "unifiedVerdict": "집계 전",
-        "bottleneck": "7일 성적 집계 전",
+        "unifiedVerdict": "표본 작음",
+        "bottleneck": "표본 작음 — 방향만 참고(단정 금지)",
         "lowSample": true,
         "legacyPlan": false,
-        "confidence": "집계 전",
-        "stages": null
+        "confidence": "방향만(소표본)",
+        "stages": {
+          "reach": "아래",
+          "hook": "보통",
+          "retention": "위",
+          "subs": "0명"
+        }
       }
     },
     {

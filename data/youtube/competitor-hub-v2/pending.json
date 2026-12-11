@@ -2,44 +2,14 @@
   "version": 1,
   "items": [
     {
-      "videoId": "1EHtfPmP9qo",
-      "multiplier": 2,
-      "capped": false,
-      "sourceTag": "조사탭-쇼츠-최근",
-      "query": "",
-      "addedAt": "2026-12-10T02:46:14.774Z",
-      "attempts": 0,
-      "lastReason": ""
-    },
-    {
-      "videoId": "bEQMAaLOsOA",
-      "multiplier": 2,
-      "capped": false,
-      "sourceTag": "조사탭-쇼츠-최근",
-      "query": "",
-      "addedAt": "2026-12-10T02:46:14.774Z",
-      "attempts": 0,
-      "lastReason": ""
-    },
-    {
-      "videoId": "8DInj0079TY",
-      "multiplier": 2,
-      "capped": false,
-      "sourceTag": "조사탭-쇼츠-최근",
-      "query": "",
-      "addedAt": "2026-12-10T02:46:14.782Z",
-      "attempts": 0,
-      "lastReason": ""
-    },
-    {
       "videoId": "KxMBSzKrREs",
       "multiplier": 2,
       "capped": false,
       "sourceTag": "조사탭-쇼츠-최근",
       "query": "",
       "addedAt": "2026-12-10T02:46:14.782Z",
-      "attempts": 0,
-      "lastReason": ""
+      "attempts": 2,
+      "lastReason": "AI 분석 실패: 제미나이 한도: agy(gemini-4-neon-high) 종료 코드 3: \nAGY_ERROR: {\"short_error\":\"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please upgrade your subscription "
     }
   ]
 }

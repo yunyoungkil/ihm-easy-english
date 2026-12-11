@@ -6278,9 +6278,81 @@
           "views": null
         }
       ]
+    },
+    "AkDKw4o_C58": {
+      "startDate": "2026-12-01",
+      "endDate": "2026-12-07",
+      "fetchedAt": "2026-12-11T16:02:06.501Z",
+      "source": "studio-video-day-table",
+      "impressions": 14,
+      "clicks": 0,
+      "ctrPercent": 0,
+      "ctrMethod": "exact-clicks",
+      "viewsSum": 19,
+      "apiViews7d": 19,
+      "windowCheck": {
+        "status": "match",
+        "best": 0,
+        "diffByShift": {
+          "0": 0,
+          "1": 8,
+          "-1": 1
+        }
+      },
+      "missingDays": [
+        "2026-12-05"
+      ],
+      "uncomputableDays": [],
+      "missingTreatedAsZero": true,
+      "usable": true,
+      "unusableReason": null,
+      "days": [
+        {
+          "date": "2026-12-01",
+          "impressions": 2,
+          "ctrPercent": 0,
+          "views": 9
+        },
+        {
+          "date": "2026-12-02",
+          "impressions": 2,
+          "ctrPercent": 0,
+          "views": 8
+        },
+        {
+          "date": "2026-12-03",
+          "impressions": 1,
+          "ctrPercent": 0,
+          "views": 1
+        },
+        {
+          "date": "2026-12-04",
+          "impressions": 1,
+          "ctrPercent": 0,
+          "views": null
+        },
+        {
+          "date": "2026-12-06",
+          "impressions": 3,
+          "ctrPercent": 0,
+          "views": null
+        },
+        {
+          "date": "2026-12-07",
+          "impressions": 5,
+          "ctrPercent": 0,
+          "views": 1
+        },
+        {
+          "date": "2026-12-08",
+          "impressions": 3,
+          "ctrPercent": 0,
+          "views": 1
+        }
+      ]
     }
   },
   "failures": {},
   "channelId": "UCwNrEdm2jYAtUlfHVvH3WQw",
-  "updatedAt": "2026-12-10T16:04:33.497Z"
+  "updatedAt": "2026-12-11T16:02:06.501Z"
 }

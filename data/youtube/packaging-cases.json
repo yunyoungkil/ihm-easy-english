@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-12",
   "note": "썸네일·문구·제목 사례집. 읽는 법: npm run packaging-cases(목록 전체) → --show로 고른 3~5개 원본과 그림을 직접 연다. 숫자는 유튜브 연동 실측값.",
   "cases": [
     {
@@ -1320,7 +1320,7 @@
     },
     {
       "id": "auto-sh-cewfcwl2aa",
-      "status": "active",
+      "status": "archived",
       "addedAt": "2026-12-02",
       "addedBy": "자동 수집 (gemini-3.5-flash-lite)",
       "source": "competitor",
@@ -1387,7 +1387,7 @@
     },
     {
       "id": "auto-sh-d9vwu7p4y0u",
-      "status": "active",
+      "status": "archived",
       "addedAt": "2026-12-02",
       "addedBy": "자동 수집 (gemini-3.5-flash-lite)",
       "source": "competitor",
@@ -2828,6 +2828,142 @@
         "xMedian": 1.14,
         "image": "images/packaging-cases/auto-sh-dcwd1atniis-contrast.jpg",
         "diff": "대조 영상은 탁구대 앞의 평범한 로봇 팔 구도였으나, 잘된 영상은 체형이 드러나는 독특한 휴머노이드 로봇 비주얼과 '체온 37°C'라는 파격적인 키워드를 상단에 강조했습니다."
+      }
+    },
+    {
+      "id": "auto-sh-4kwkmhw0o9m",
+      "status": "active",
+      "addedAt": "2026-12-12",
+      "addedBy": "자동 수집 (gemini-3.5-flash)",
+      "source": "trend",
+      "videoId": "4KWKMhW0o9M",
+      "channel": "1분요리 뚝딱이형",
+      "genre": "요리",
+      "format": "SHORTS",
+      "images": [
+        "images/packaging-cases/auto-sh-4kwkmhw0o9m-default.jpg"
+      ],
+      "title": "아니, 이거 진짜 거의 똑같다니까요?",
+      "thumbText": "순살 / 허니콤보",
+      "variants": "",
+      "numbers": {
+        "views": 1811210,
+        "subs": 3050000,
+        "channelMedian": 88033,
+        "xMedian": 20.57,
+        "checkedAt": "2026-12-12",
+        "note": "같은 채널·형식 최근 21편 중앙값 대비(공개 10일째)."
+      },
+      "credit": "mixed",
+      "creditWhy": "대조 영상은 무난한 돼지고기찜 레시피인 반면, 흥한 영상은 대중적 인기 메뉴인 교촌 '순살 허니콤보' 재현이라는 강력한 주제와 '진짜 똑같다'는 호기심 유발 제목이 완벽한 시너지를 냈기 때문입니다.",
+      "analysis": {
+        "synergy": "썸네일은 누구나 아는 대표 치킨 메뉴(순살 허니콤보) 포장 비주얼을 직관적으로 보여주고, 제목은 '이거 진짜 거의 똑같다'며 완벽한 맛 복사에 성공했음을 강조해 클릭을 유도합니다.",
+        "curiosity": "집에서 만드는 순살 허니콤보가 과연 실제 유명 브랜드 치킨 맛과 얼마나 똑같을지에 대한 궁금증.",
+        "clickDesire": "비싼 배달 치킨을 집에서 직접 완벽하게 재현해 먹을 수 있다는 실용적 이득과 맛에 대한 호기심.",
+        "camera": "치킨을 박스에 담는 현장감을 살린 앵글로, 따끈하고 바삭한 질감을 가깝게 담아 식욕을 극대화했습니다.",
+        "graphics": "어두운 배경 상단에 굵고 선명한 흰색 폰트로 '순살 허니콤보'를 적어 모바일 피드에서도 단번에 눈에 띄게 구성했습니다.",
+        "emotion": "유명 맛집 메뉴에 대한 식욕과 나도 따라 해보고 싶은 도전 욕구.",
+        "promise": "영상을 보면 시판 인기 치킨의 맛을 그대로 따라 할 수 있는 핵심 비법을 배울 수 있다는 신뢰감.",
+        "aiLook": "실제 조리 현장을 담아 인위적이지 않고 자연스러우며, 모바일 작은 화면에서도 글자와 음식이 명확히 구분됩니다.",
+        "eyeOrder": {
+          "first": "상단의 굵은 텍스트 '순살 허니콤보'",
+          "second": "상자에 담기는 노릇하고 바삭한 치킨 튀김",
+          "shrink": "세부 레시피나 재료 설명"
+        }
+      },
+      "transfer": "누구나 아는 유명 대상(원어민·유명인 등)의 특성을 그대로 똑같이 복사하는 핵심 팁임을 제목과 visual로 강조하기",
+      "notTransferable": "교촌 순살 허니콤보라는 대중적 인기 배달 메뉴 자체가 가진 독보적인 식욕 유발력과 대중성",
+      "makeWith": [
+        "knowledge/thumbnail-strategy.md"
+      ],
+      "tags": {
+        "emotion": [
+          "호기심",
+          "식욕"
+        ],
+        "device": [
+          "카피캣",
+          "역할분담"
+        ],
+        "situation": [
+          "인기메뉴재현"
+        ]
+      },
+      "usedIn": [],
+      "contrast": {
+        "videoId": "1_oz3nqRdak",
+        "title": "찜닭에 왜 꼭 닭을 넣어야 합니까?",
+        "views": 88033,
+        "xMedian": 1,
+        "image": "images/packaging-cases/auto-sh-4kwkmhw0o9m-contrast.jpg",
+        "diff": "대조 영상은 '간장 돼지고기찜'이라는 일반적인 메뉴명과 평범한 질문형 제목을 쓴 반면, 흥한 영상은 누구나 좋아하는 특정 배달 치킨 비주얼과 함께 '거의 똑같다'는 확신형 문구로 대중의 반응을 이끌어냈습니다."
+      }
+    },
+    {
+      "id": "auto-sh-ens4mptbsv4",
+      "status": "active",
+      "addedAt": "2026-12-12",
+      "addedBy": "자동 수집 (gemini-3.5-flash-lite)",
+      "source": "trend",
+      "videoId": "eNS4mptbsv4",
+      "channel": "진짜꿀팁 Realtips",
+      "genre": "살림·생활",
+      "format": "SHORTS",
+      "images": [
+        "images/packaging-cases/auto-sh-ens4mptbsv4-default.jpg"
+      ],
+      "title": "알아두면 쓸모있는 생활 꿀팁 10가지 #살림팁 #꿀팁 #생활꿀팁",
+      "thumbText": "알아두면 / 쓸모있는 / 생활 꿀팁 10가지",
+      "variants": "",
+      "numbers": {
+        "views": 2046163,
+        "subs": 452000,
+        "channelMedian": 115414,
+        "xMedian": 17.73,
+        "checkedAt": "2026-12-12",
+        "note": "같은 채널·형식 최근 47편 중앙값 대비(공개 106일째)."
+      },
+      "credit": "cast-topic",
+      "creditWhy": "두 영상 모두 같은 채널에서 동일한 제목과 형식으로 업로드되었으며 썸네일 문구와 디자인 구조까지 거의 동일하다. 조회수 차이를 만든 핵심 원인은 썸네일 자체의 구성 변화가 아니라 다룬 특정 꿀팁 소재와 아이디어가 대중의 큰 호응을 얻었기 때문이다.",
+      "analysis": {
+        "synergy": "제목은 전체 꿀팁 모음임을 알리고, 썸네일은 그중 가장 호기심을 끄는 실제 행동 장면을 시각적으로 보여주어 기대감을 높인다.",
+        "curiosity": "조리기구 위에서 고기를 구울 때 연기를 흡수하는 저 기계의 정체와 사용법이 무엇인지 궁금증을 유발한다.",
+        "clickDesire": "집에서 요리할 때 냄새와 연기를 잡는 유용한 도구 정보를 빠르게 확인하고 싶은 실용적 이득을 제공한다.",
+        "camera": "주방 조리대 위 고기와 연기 흡수 장치를 정면 가까이서 클로즈업하여 시선을 집중시킨다.",
+        "graphics": "노란색 강조 글씨와 검은색 윤곽선을 사용하여 모바일 화면에서 문구가 한눈에 선명하게 읽힌다.",
+        "emotion": "실생활의 불편함을 해소해 줄 기발한 아이디어에 대한 호기심과 기대감",
+        "promise": "영상을 누르면 답답한 주방 문제를 시원하게 해결해 주는 꿀팁을 바로 볼 수 있을 것이라는 확신",
+        "aiLook": "실제 주방 환경을 가공 없이 깔끔하게 촬영하여 인위적인 느낌 없이 자연스럽다.",
+        "eyeOrder": {
+          "first": "중앙의 노란색 굵은 텍스트와 고기 위로 향하는 흡수 장치",
+          "second": "후라이팬 안의 생고기 비주얼",
+          "shrink": "배경의 어두운 주변부"
+        }
+      },
+      "transfer": "우리 채널에서도 사람들이 평소 궁금해하는 영어 표현이나 상황을 시각적으로 명확히 보여주는 소재를 택한다.",
+      "notTransferable": "특정 생활용품의 기발한 사용법이라는 살림 채널 고유의 아이디어와 대중적 소재 의존도가 높다.",
+      "makeWith": [
+        "knowledge/thumbnail-strategy.md"
+      ],
+      "tags": {
+        "emotion": [
+          "호기심"
+        ],
+        "device": [
+          "시각화"
+        ],
+        "situation": [
+          "생활밀착"
+        ]
+      },
+      "usedIn": [],
+      "contrast": {
+        "videoId": "GH6YKcF3Zns",
+        "title": "알아두면 쓸모있는 생활 꿀팁 10가지 #살림팁 #꿀팁 #생활꿀팁",
+        "views": 115414,
+        "xMedian": 1,
+        "image": "images/packaging-cases/auto-sh-ens4mptbsv4-contrast.jpg",
+        "diff": "두 영상의 제목과 썸네일 문구(알아두면 쓸모있는 생활 꿀팁 10가지)는 완벽히 일치한다. 대조 영상은 가스레인지 부품 분해 장면을 보여주며, 잘된 영상은 고기 팬 위에 특이한 후드 기계를 들이대는 생활 밀착형 아이디어 장면을 포착하여 일상 속 궁금증을 자극했다."
       }
     }
   ]

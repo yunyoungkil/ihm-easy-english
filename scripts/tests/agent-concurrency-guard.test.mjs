@@ -57,6 +57,24 @@ test('isSubagentFinished: 마지막 줄(EPHEMERAL_MESSAGE는 뺌)이 도구 호�
   assert.equal(isSubagentFinished(''), false, '읽을 줄이 없으면 일하는 것으로');
 });
 
+test('geminiSubagentState: 멈추거나 끝난 뒤 메시지만 받은 보조는 기록이 30분 넘게 안 바뀌면 끝난 것으로 센다(12/12 검사 지적)', () => {
+  // 이 PC 실제 모양 3가지(보조 121개 중 3개): 마지막 줄이 SYSTEM_MESSAGE(status DONE)인 채 며칠 멈춤
+  const gSystem = JSON.stringify({type: 'SYSTEM_MESSAGE', status: 'DONE', content: '[Message] sender=parent'});
+  const stoppedAfterTool = [gOther, gPlanner(1), gOther, gSystem].join('\n'); // e05c04be·2fcfea52 모양: 도구 결과 뒤 SYSTEM_MESSAGE로 끝남
+  const doneThenMessaged = [gPlanner(1), gOther, gPlanner(0), gSystem, gSystem].join('\n'); // 5909d4d3 모양: 끝난 답 뒤 부모 메시지만 받음
+  const now = Date.parse('2026-12-12T01:00:00Z');
+  const old = now - 2 * 24 * 3600 * 1000; // 이틀 전
+  const fresh = now - 5 * 60 * 1000; // 5분 전
+  const parent = [gCreated('s1'), gCreated('s2'), gPlanner(2)];
+  assert.deepEqual(geminiSubagentState(parent, {now, readSub: readSubFrom({s1: {text: stoppedAfterTool, mtimeMs: old}, s2: {text: doneThenMessaged, mtimeMs: old}})}), {working: 0, requested: 2, total: 2}, '오래 멈춘 보조 둘은 안 센다');
+  assert.deepEqual(geminiSubagentState(parent, {now, max: 99, readSub: readSubFrom({s1: {text: stoppedAfterTool, mtimeMs: fresh}, s2: {text: WORKING, mtimeMs: fresh}})}), {working: 2, requested: 2, total: 4}, '방금까지 바뀐 기록은 여전히 일하는 중');
+  // 시간을 모르면(글만 받음) 지금처럼 마지막 줄로만 가린다
+  assert.equal(geminiSubagentState([gCreated('s1'), gPlanner(1)], {now, readSub: readSubFrom({s1: stoppedAfterTool})}).working, 1);
+  // 30분 경계: 29분은 일하는 중, 31분은 끝남
+  assert.equal(geminiSubagentState([gCreated('s1'), gPlanner(1)], {now, readSub: readSubFrom({s1: {text: WORKING, mtimeMs: now - 29 * 60 * 1000}})}).working, 1);
+  assert.equal(geminiSubagentState([gCreated('s1'), gPlanner(1)], {now, readSub: readSubFrom({s1: {text: WORKING, mtimeMs: now - 31 * 60 * 1000}})}).working, 0);
+});
+
 test('geminiSubagentState: 일하는 수 R·새로 띄우려는 수 N을 센다', () => {
   // 일하는 보조 2 + 새 호출 1
   const two = [gCreated('s1'), gCreated('s2'), gPlanner(1)];

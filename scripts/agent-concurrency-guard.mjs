@@ -5,7 +5,7 @@
 // 한계: 백그라운드로 띄운 에이전트는 시작 직후 결과가 와서 세지 못한다.
 // 2026-12-11 묶음 2-4: 제미나이(--agy)는 invoke_subagent 도구 전 훅에서 같은 막기를 한다. 제미나이 보조는 띄우면 바로 돌아오고
 // 자기 기록(~/.gemini/antigravity/brain/<번호>/.system_generated/logs/transcript.jsonl)에서 따로 일하므로, 그 기록 끝을 보고 일하는 중인지 가린다.
-import { closeSync, fstatSync, openSync, readFileSync, readSync } from 'node:fs';
+import { closeSync, fstatSync, openSync, readFileSync, readSync, statSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 
@@ -38,6 +38,10 @@ export function checkAgentLimit(lines, selfId, max = MAX_CONCURRENT_AGENTS) {
 }
 
 const SUBAGENT_TAIL_BYTES = 256 * 1024; // allow-literal: 보조 기록은 끝부분만 읽는다
+// 보조 기록이 이만큼 안 바뀌었으면 끝난 것으로 본다(12/12 묶음 2 검사 지적: 실제 보조 121개 중 3개가 도중에 멈추거나 끝난 뒤 메시지만 받아
+// 마지막 줄이 SYSTEM_MESSAGE인 채 며칠 남음 → 그 대화가 끝날 때까지 '일하는 중'으로 세어 정상 호출을 막았다). 30분: 보조가 긴 명령을 돌리는
+// 동안은 기록이 멈출 수 있어 넉넉히 잡았다(작업 쪽지 IDLE 15분의 두 배).
+export const SUBAGENT_IDLE_MS = 30 * 60 * 1000; // allow-literal: 보조가 끝난 것으로 볼 무변화 시간
 const parseLine = (line) => { try { const v = JSON.parse(line); return v && typeof v === 'object' ? v : null; } catch { return null; } };
 
 /**
@@ -61,9 +65,10 @@ const SUBAGENT_CREATED_RE = /Created the following subagent:[\s\S]*?"conversatio
  * 제미나이 부모 대화 기록 줄들에서 보조 에이전트 상태를 센다(순수 함수).
  *  N = 마지막 PLANNER_RESPONSE의 invoke_subagent 호출 수(0이면 1로 침, 지금 막 띄우려는 묶음)
  *  R = 그 PLANNER_RESPONSE 앞 결과 줄에서 만든 보조 중 아직 일하는 수. readSub(번호)가 null/undefined면 기록 파일이 없는 것(일하는 것으로 셈),
- *      아니면 기록 끝부분 글. R + N이 한도를 넘는 순간 더 안 센다.
+ *      아니면 기록 끝부분 글 또는 {text, mtimeMs}. 끝난 답으로 끝났거나 기록이 SUBAGENT_IDLE_MS 넘게 안 바뀌었으면 끝남.
+ *      R + N이 한도를 넘는 순간 더 안 센다.
  */
-export function geminiSubagentState(lines, {readSub = () => null, max = MAX_CONCURRENT_AGENTS} = {}) {
+export function geminiSubagentState(lines, {readSub = () => null, max = MAX_CONCURRENT_AGENTS, now = Date.now(), idleMs = SUBAGENT_IDLE_MS} = {}) {
   let lastIdx = -1;
   let calls = 0;
   const entries = [];
@@ -87,8 +92,11 @@ export function geminiSubagentState(lines, {readSub = () => null, max = MAX_CONC
   });
   let working = 0;
   for (const id of ids) {
-    const text = readSub(id);
-    if (text == null || !isSubagentFinished(text)) working += 1;
+    const got = readSub(id);
+    const text = got != null && typeof got === 'object' ? got.text : got;
+    const mtimeMs = got != null && typeof got === 'object' ? got.mtimeMs : null;
+    const idle = Number.isFinite(mtimeMs) && now - mtimeMs > idleMs;
+    if (text == null || (!isSubagentFinished(text) && !idle)) working += 1;
     if (working + n > max) break;
   }
   return {working, requested: n, total: working + n};
@@ -120,7 +128,8 @@ export function decideGeminiSubagent(input, {brainDir} = {}) {
     const brain = brainDir ?? (input.transcriptPath ? dirname(dirname(dirname(dirname(input.transcriptPath)))) : join(homedir(), '.gemini', 'antigravity', 'brain'));
     const lines = readFileSync(path, 'utf8').split('\n');
     const readSub = (id) => {
-      try { return readFileTail(join(brain, id, '.system_generated', 'logs', 'transcript.jsonl')); } catch { return null; }
+      const file = join(brain, id, '.system_generated', 'logs', 'transcript.jsonl');
+      try { return {text: readFileTail(file), mtimeMs: statSync(file).mtimeMs}; } catch { return null; }
     };
     const state = geminiSubagentState(lines, {readSub});
     if (state.total > MAX_CONCURRENT_AGENTS) return JSON.stringify({decision: 'deny', reason: geminiDenyText(state.working, state.requested)});

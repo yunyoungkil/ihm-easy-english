@@ -345,9 +345,10 @@ test('6) 실제 저장소 스모크: EP30·31·36·37 공개·EP34·35·38·39·
   assert.equal(ep32?.ingredients?.pitchReason, null, '쇼츠 EP32에 롱폼 피치가 잘못 붙으면 안 된다');
   assert.match(String(ep36?.ingredients?.pitchReason || ''), /EP30 초콜릿/, 'EP36 롱폼에 자기 피치가 붙어야 한다');
 
-  // 3) EP31 사후 마무리 완료 판정
+  // 3) EP31 사후 마무리 완료 판정 — 실제 저장소라 시간이 지나면 7일 정산까지 앞으로 나아간다(12/12 새벽 루프에서 '7일 정산 완료'로 바뀌어
+  //    이 줄이 실패). 마무리 전 단계로 뒤로 가거나 다른 판정이 나오면 여전히 실패한다.
   const ep31 = b.items.find((x) => x.key === 'yt:ep31-shorts-stress-shift');
-  assert.equal(ep31?.subStage, '공개·마무리 완료');
+  assert.ok(['공개·마무리 완료', '7일 정산 완료'].includes(ep31?.subStage), `EP31 판정: ${ep31?.subStage}`);
 
   // 4) 예약 시각이 지난 영어 블로그 3편은 발행 완료로 자동 판정
   for (const tid of ['ep18-silent-consonants', 'ep21-flap-t', 'ep22-ed-ending']) {

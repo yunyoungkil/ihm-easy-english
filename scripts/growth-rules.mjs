@@ -83,7 +83,7 @@ const SLOW_FIX_MARK = '(차차)';
 
 // 새 대화마다 전부 넘기면 22개 항목이 약 1만 토큰이다(2026-11-16). 앞 8개만, 항목당 260자까지 보여 주고 나머지는 now.md에서 필요할 때 읽는다.
 const MAX_ACTIONS_SHOWN = 8;
-const MAX_ACTION_CHARS = 260;
+const MAX_ACTION_CHARS = 230; // 12/11 브리핑 6,000자 상한 넘김(6,192자) → 260에서 줄임, 전문은 now.md
 const shortenAction = (text) => (text.length > MAX_ACTION_CHARS ? `${text.slice(0, MAX_ACTION_CHARS).trimEnd()}… (전문은 now.md)` : text);
 
 const nextActionLines = (actions) =>
@@ -407,7 +407,9 @@ const briefingLines = (check, briefing) => {
   }
 
   if (recentChanges && (recentChanges.recentCommits?.length || recentChanges.dirtyCount > 0)) {
-    const subjs = (recentChanges.recentCommits || []).slice(0, 3).map((c) => c.subject).filter(Boolean); // allow-literal: 상위 3건 요약
+    // 커밋 제목이 길면 이 한 줄이 브리핑 6,000자 상한을 넘긴다(12/11 묶음 8 커밋 제목 3개로 477자) → 제목마다 60자까지만.
+    const clip = (s) => (s.length > 60 ? `${s.slice(0, 60)}…` : s); // allow-literal: 브리핑 한 줄 요약 길이
+    const subjs = (recentChanges.recentCommits || []).slice(0, 3).map((c) => c.subject).filter(Boolean).map(clip); // allow-literal: 상위 3건 요약
     lines.push(`- 최근 변경: 커밋 ${recentChanges.recentCommits?.length || 0}건${subjs.length ? `(${subjs.join(' · ')})` : ''}, 미커밋 파일 ${recentChanges.dirtyCount || 0}개`);
   }
 

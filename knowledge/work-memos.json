@@ -2172,6 +2172,30 @@
           "at": "2026-12-11T15:45:16+09:00"
         }
       ]
+    },
+    {
+      "id": "bug-20261211-5",
+      "kind": "bug",
+      "title": "안보였떤 것 같은데? (클로드 안내판이 대표님 화면에 안 뜸)",
+      "detail": "묶음 8 안내판(요청 받을 때 훅)의 systemMessage가 편집기 안 클로드 창에서 대표님 화면에 안 보임. AI에게 붙는 글(additionalContext)로만 도착. 같은 신고 여럿(claudeissues 78266·47692: VS Code 확장·데스크톱 앱은 이 훅의 systemMessage를 안 그림, 터미널은 그림).",
+      "stageIds": [
+        "S_REVIEW"
+      ],
+      "createdAt": "2026-12-11T16:10:49+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "처리 방식: 바로 고침(5분). 화면 표시는 클로드 앱 쪽 한계라 우리가 못 고친다 → 안내판이 AI에게 붙을 때 '대표님 화면엔 안 보이니 답 맨 위에 그대로 옮겨 보여 주라'를 함께 붙인다. 안내판은 바뀌었을 때만 뜨므로 답마다 반복되지 않는다. 제미나이 쪽(user_markdown)은 화면 표시가 공식 안내에 있어 검사 대화에서 확인한다.",
+          "by": "AI",
+          "at": "2026-12-11T16:10:56+09:00"
+        }
+      ]
     }
   ],
   "todoComments": {

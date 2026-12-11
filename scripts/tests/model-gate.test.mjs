@@ -332,7 +332,8 @@ test('runHook: 안내판은 바뀌었을 때만 띄운다', async () => {
     assert.match(out.systemMessage, /지금 모델·강도: 클로드 opus · 엑스트라 높음/);
     assert.match(out.systemMessage, /구현 기다림 · 안내판 시험/);
     assert.equal(out.hookSpecificOutput.hookEventName, 'UserPromptSubmit');
-    assert.equal(out.hookSpecificOutput.additionalContext, out.systemMessage);
+    assert.ok(out.hookSpecificOutput.additionalContext.startsWith('[안내판 — 대표님 화면'), 'AI에게 옮겨 보여 주라는 글이 맨 앞');
+    assert.ok(out.hookSpecificOutput.additionalContext.endsWith(out.systemMessage), '안내판 본문은 그대로');
     const second = await runHook(claudeRaw, opts);
     assert.deepEqual(second, {stdout: '', stderr: '', code: 0}, '같은 상태면 두 번째는 안 띄운다');
     const changed = await runHook(claudeRaw, {...opts, readCurrent: fake('claude', 'opus', 'high')});

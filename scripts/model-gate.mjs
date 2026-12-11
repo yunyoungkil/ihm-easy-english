@@ -306,6 +306,8 @@ export function decideTool(input, {projectDir = REPO_DIR, tiers, now, readCurren
 
 const WAIT_TEXT = {ready: '구현 기다림', implemented: '검사 기다림', reviewed: '마감 기다림'};
 
+export const BOARD_RELAY = '[안내판 — 대표님 화면(편집기 안 클로드 창)에는 이 글이 안 보입니다. 이번 답 맨 위에 아래 안내판을 그대로 옮겨 보여 준 뒤 본론을 시작하세요. 붙여 넣을 글이 있으면 복사용 한 덩어리로.]';
+
 export function buildBoard({current, slips, tiers}) {
   const lines = [`지금 모델·강도: ${current ? describeCurrent(current) : '아직 모름(첫 답 뒤에 보입니다)'}`];
   const waiting = (Array.isArray(slips) ? slips : []).filter((s) => WAIT_TEXT[s.status]);
@@ -369,7 +371,9 @@ export async function runHook(raw, {projectDir = REPO_DIR, now, readCurrent = de
       if (input.agy) {
         return {stdout: JSON.stringify({injectSteps: [{systemMessage: {systemMessage: text, metadata: {user_markdown: text}}}]}), stderr: '', code: 0};
       }
-      return {stdout: JSON.stringify({systemMessage: text, hookSpecificOutput: {hookEventName: 'UserPromptSubmit', additionalContext: text}}), stderr: '', code: 0};
+      // 편집기 안 클로드 창은 이 훅의 systemMessage를 대표님 화면에 띄우지 않는다(12/11 대표님 확인, 같은 신고 여럿: claudeissues.com 78266·47692).
+      // 그래서 AI에게 붙는 글에 "답 맨 위에 그대로 옮겨 보여 주라"를 함께 넣는다. 터미널 클로드에서는 systemMessage가 그대로 보인다.
+      return {stdout: JSON.stringify({systemMessage: text, hookSpecificOutput: {hookEventName: 'UserPromptSubmit', additionalContext: `${BOARD_RELAY}\n${text}`}}), stderr: '', code: 0};
     }
 
     const decision = decideTool(input, {projectDir, tiers, now: nowIso(now), readCurrent});

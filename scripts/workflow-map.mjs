@@ -934,6 +934,8 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/growth-rules.mjs', label: '성장 규칙·시작 안내 문구'},
       {path: 'scripts/repair-records.mjs', label: '수리 근거 기록·자동 판정'},
       {path: 'scripts/stage-history.mjs', label: '단계 불 색깔 이력(30회)'},
+      {path: 'scripts/model-stamp.mjs', label: '대화 기록에서 지금 모델·강도·대화창 읽기와 기준 판정(knowledge/model-tiers.json)'},
+      {path: 'scripts/route-slip.mjs', label: '길 안내 한 장 만들기·도장·붙여 넣을 문구·측정(npm run route)'},
     ],
     checks: [
       '공통 규칙 문서 190줄·22KB·실수 정원 10개 상한(AGENTS.md)',

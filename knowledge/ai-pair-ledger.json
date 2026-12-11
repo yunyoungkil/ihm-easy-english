@@ -297,14 +297,14 @@
       "purpose": "설계·구현·검사별 모델과 강도 기준",
       "kind": "other",
       "claude": {
-        "mode": "planned",
-        "plannedIn": "8-1",
-        "reason": "모델 분업·강도 기준을 공통 규칙 한 표로 정한 뒤 채운다"
+        "mode": "same",
+        "file": "knowledge/model-tiers.json",
+        "how": "설계·구현·검사별 모델·강도 기준 원본(묶음 8)"
       },
       "gemini": {
-        "mode": "planned",
-        "plannedIn": "8-1",
-        "reason": "모델 분업·강도 기준을 공통 규칙 한 표로 정한 뒤 채운다"
+        "mode": "same",
+        "file": "knowledge/model-tiers.json",
+        "how": "설계·구현·검사별 모델·강도 기준 원본(묶음 8)"
       },
       "lastVerified": null
     }

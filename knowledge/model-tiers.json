@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "updated": "2026-12-11",
+  "note": "설계·구현·검사별 모델·강도 기준(최소값). 대표님 12/11 승인, 논의 2026-12-11-plan-ai-parity-takeover 묶음 8-1. 맥스는 기본값이 아니라 올리는 조건이다.",
+  "effortOrder": ["low", "medium", "high", "xhigh", "max"],
+  "roles": {
+    "design": {"label": "설계", "claude": {"families": ["opus"], "minEffort": "xhigh"}, "gemini": {"families": ["neon"], "minEffort": "xhigh"}},
+    "implement": {"label": "구현", "claude": {"families": ["sonnet", "opus"], "minEffort": "high"}, "gemini": {"families": ["hydrogen", "neon"], "minEffort": "high"}},
+    "review": {"label": "검사", "claude": {"families": ["opus"], "minEffort": "xhigh"}, "gemini": {"families": ["neon"], "minEffort": "xhigh"}, "newSession": true}
+  },
+  "reviewer": {
+    "both": {"app": "gemini", "label": "제미나이 Gemini 4 Neon (XHigh)"},
+    "gemini-out": {"app": "claude", "label": "클로드 Opus 5.5 · 엑스트라 높음 (설계·구현에 안 낀 새 대화)"},
+    "claude-out": {"app": "gemini", "label": "제미나이 Gemini 4 Neon (XHigh)"}
+  },
+  "implementer": {
+    "claude": {"label": "클로드 Sonnet 5.5 · 높음 (구현 보조 sonnet-worker, effort: high)"},
+    "gemini": {"label": "제미나이 Gemini 4 Hydrogen (High)"}
+  },
+  "maxWhen": ["같은 문제를 두 번 틀렸을 때", "계정·돈·되돌릴 수 없는 일이 걸린 설계일 때"],
+  "howToChange": {
+    "claude": {
+      "effort": "입력창 오른쪽 아래 Auto 버튼 → 맨 아래 Effort 막대 (5칸 중 3번째 = 높음, 4번째 = 엑스트라 높음)",
+      "model": "입력창 아래 모델 이름을 눌러 바꾸고 새 대화를 연다"
+    },
+    "gemini": {
+      "effort": "모델 선택에서 괄호 안 강도까지 고른다 (예: Gemini 4 Neon (XHigh))",
+      "model": "모델 선택에서 고르고 새 대화를 연다"
+    }
+  }
+}

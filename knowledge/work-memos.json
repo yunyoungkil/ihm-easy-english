@@ -3390,6 +3390,36 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": ""
+    },
+    {
+      "id": "time-20261211-6",
+      "task": "묶음 8 사실 확인·설계(길 안내 작성)",
+      "estimateMin": [
+        30,
+        60
+      ],
+      "startedAt": "2026-12-11T15:05:19+09:00",
+      "endedAt": "2026-12-11T15:12:03+09:00",
+      "actualMin": 7,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
+    },
+    {
+      "id": "time-20261211-7",
+      "task": "묶음 8A 구현(sonnet-worker)·대조",
+      "estimateMin": [
+        20,
+        45
+      ],
+      "startedAt": "2026-12-11T15:12:03+09:00",
+      "endedAt": null,
+      "actualMin": null,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5"
     }
   ],
   "ideaComments": {

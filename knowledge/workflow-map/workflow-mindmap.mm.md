@@ -5,7 +5,7 @@ markmap:
 ---
 
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
-# 전체 운영 연결 지도 (2026-12-11 14:28 KST)
+# 전체 운영 연결 지도 (2026-12-11 15:23 KST)
 
 ## 🔁 유튜브 영상 루프 (Y1 → Y2 → Y3 → Y3-검수 → Y4 → Y4-검수 → Y5-검수 → Y5 → Y6)
 ### 🧭 시작: 새 편 기획을 시작할 때 · 재료는 매일 새벽 1시 자동 수집
@@ -1214,7 +1214,7 @@ markmap:
   - [🟢 가동 ✅] ④ 자동 시험 + 모바일/PC 실화면 비교 — ④ 디자인 토큰 중복 차단 자동 시험 + 400px 모바일/1400px PC 기존 글 깨짐 0건 검증
 - 붙는 스킬 (1)
   - 위키 정리(wiki-maintenance) (`wiki-maintenance/SKILL.md`)
-- 돌아가는 도구 (23)
+- 돌아가는 도구 (25)
   - 저장 전 안전 검사 (`commit-guard.mjs`)
   - 지식·스킬 거버넌스 검사 (`lint-knowledge.mjs`)
   - 데이터 소비 지도 시험 (`data-consumption-map.test.mjs`)
@@ -1238,6 +1238,8 @@ markmap:
   - 성장 규칙·시작 안내 문구 (`growth-rules.mjs`)
   - 수리 근거 기록·자동 판정 (`repair-records.mjs`)
   - 단계 불 색깔 이력(30회) (`stage-history.mjs`)
+  - 대화 기록에서 지금 모델·강도·대화창 읽기와 기준 판정(knowledge/model-tiers.json) (`model-stamp.mjs`)
+  - 길 안내 한 장 만들기·도장·붙여 넣을 문구·측정(npm run route) (`route-slip.mjs`)
 - 끌어오는 데이터 (입력 5 · 출력 1)
   - 입력: 매일 루프 실행 기록(루프 건강 점검) (`daily-loop.json`)
   - 입력: 매일 루프 실행 기록 PC 공유본(다른 PC가 지난 새벽 결과를 봄) (`daily-loop-shared.json`)

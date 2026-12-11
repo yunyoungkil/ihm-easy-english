@@ -8,9 +8,21 @@ import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import test from 'node:test';
 import {
-  activitiesByStage, addPcTrailer, collectActivities, commitActivities, gitLogArgs, kstShort, markSeen, parseGitLog,
+  activitiesByStage, activityText, addPcTrailer, collectActivities, commitActivities, gitLogArgs, kstShort, markSeen, parseGitLog,
   readLastSeen, recordActivity, renderActivityHtml, renderActivitySummary, renderOtherPcLines, stagesForPaths,
 } from '../pc-activity.mjs';
+import {findClaimWords} from '../commit-guard.mjs';
+
+test('기록 파일에서 온 바깥 글(지식서랍 제목 등)은 백틱 인용이라 지도 요약 커밋의 완료 표현 검사에 안 걸린다', () => {
+  const record = {at: '2026-12-11T11:31:07.032Z', pc: 'PC-A', kind: '지식서랍', stages: ['Y1'], text: 'LG 가전 구독 vs 삼성 AI 구독 완벽 비교 `x`', source: 'record'};
+  assert.equal(activityText(record), "`LG 가전 구독 vs 삼성 AI 구독 완벽 비교 'x'`");
+  const lines = renderActivitySummary([record]);
+  assert.ok(lines.some((l) => l.includes('완벽 비교')));
+  assert.deepEqual(lines.flatMap(findClaimWords), []);
+  // 커밋 제목은 이미 커밋 검사를 거쳤으니 그대로 둔다
+  assert.equal(activityText({text: '저장 제목', source: 'commit'}), '저장 제목');
+  assert.equal(activityText({text: '', source: 'record'}), '');
+});
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const git = (cwd, ...args) => execFileSync('git', args, {cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']});

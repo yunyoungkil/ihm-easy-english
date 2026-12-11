@@ -5,7 +5,7 @@
 // 2026-12-04 개편: 대표님은 한눈에(고장·대표님 확인·점검·정리·최근 결정), AI는 진입점 한 장으로 원인·고칠 곳·정책을 찾는다.
 
 import {ownerWritesPendingLine, readOwnerWritesPending} from './owner-write-push.mjs';
-import {activitiesByStage, collectActivities, kstShort, renderActivityHtml, renderActivitySummary} from './pc-activity.mjs';
+import {activitiesByStage, activityText, collectActivities, kstShort, renderActivityHtml, renderActivitySummary} from './pc-activity.mjs';
 import {loadPcSetup, readSetupStatuses, renderSetupHtml, renderSetupSummary} from './pc-setup.mjs';
 import {dripHealth, readDripState} from './hub-drip.mjs';
 import {
@@ -3045,7 +3045,7 @@ export function renderAiSummary(state) {
     const slinks = sloganByStage.get(s.id) || [];
     if (slinks.length) lines.push(`- 슬로건 연결 고리: ${slinks.map((x) => x.line).join(' / ')}`);
     const acts = actByStage.get(s.id) || [];
-    if (acts.length) lines.push(`- 최근 한 일(${ACTIVITY_HOURS}시간 ${acts.length}건): ${acts.slice(0, 2).map((a) => `${kstShort(a.at)} ${a.pc || 'PC 기록 없음'} ${a.kind}: ${a.text}`).join(' / ')}`); // allow-literal: 단계마다 2줄
+    if (acts.length) lines.push(`- 최근 한 일(${ACTIVITY_HOURS}시간 ${acts.length}건): ${acts.slice(0, 2).map((a) => `${kstShort(a.at)} ${a.pc || 'PC 기록 없음'} ${a.kind}: ${activityText(a)}`).join(' / ')}`); // allow-literal: 단계마다 2줄
     if (s.unrecordedRecovery) lines.push(`- ⚠️ 근거 없음: ${s.unrecordedRecovery.text}`);
     const latestRep = (s.repairs?.own || [])[0];
     if (latestRep) lines.push(`- 지난 수리(${latestRep.statusLabel}): ${latestRep.symptom} → ${latestRep.cause} (같은 원인인지 먼저 확인)`);

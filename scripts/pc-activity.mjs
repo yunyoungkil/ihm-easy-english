@@ -191,6 +191,17 @@ export function renderOtherPcLines(entries, {me = hostname(), sinceIso, max = 8,
   return [head, ...lines].join('\n');
 }
 
+/**
+ * 한 일 글. 기록 파일(knowledge/activity/<PC>.jsonl)에서 온 글은 지식서랍 웹 글 제목·경쟁 영상 같은 바깥 글을 그대로 담으므로
+ * `백틱`으로 감싸 인용으로 표시한다. 커밋 검사의 완료 표현 검사는 백틱 안을 빼므로, 바깥 제목의 "완벽" 같은 말로
+ * 지도 요약 커밋이 막히지 않는다(2026-12-11 "LG 가전 구독 vs 삼성 AI 구독 완벽 비교" 제목으로 막힘). 커밋 제목은 이미 검사를 거쳐 그대로 둔다.
+ */
+export function activityText(a) {
+  const text = String(a?.text || '');
+  if (a?.source !== 'record' || !text) return text;
+  return `\`${text.replace(/`/g, "'")}\``;
+}
+
 /** 지도 요약(AI 진입점)용 절. */
 export function renderActivitySummary(entries, {hours = 48, max = 20, codeOf = (id) => id} = {}) { // allow-literal: 48시간·20줄
   const list = entries || [];
@@ -198,7 +209,7 @@ export function renderActivitySummary(entries, {hours = 48, max = 20, codeOf = (
   lines.push('> 어느 PC가 몇 시에 어느 단계에서 무엇을 했는지. 커밋(끝의 "PC: 이름")·조사탭 쌓기 기록·knowledge/activity/<PC>.jsonl에서 모은다. PC 기록 없음 = 이 기능(12/06) 전 커밋.');
   if (!list.length) lines.push('- 없음');
   else lines.push(`- PC별: ${pcCounts(list)}`);
-  for (const a of list.slice(0, max)) lines.push(`- ${kstShort(a.at)} ${a.pc || 'PC 기록 없음'}${stageText(a, codeOf)} ${a.kind}: ${a.text}${a.ref ? ` (${a.ref})` : ''}`);
+  for (const a of list.slice(0, max)) lines.push(`- ${kstShort(a.at)} ${a.pc || 'PC 기록 없음'}${stageText(a, codeOf)} ${a.kind}: ${activityText(a)}${a.ref ? ` (${a.ref})` : ''}`);
   if (list.length > max) lines.push(`- … 그 밖에 ${list.length - max}건`);
   lines.push('');
   return lines;

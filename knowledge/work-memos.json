@@ -2005,6 +2005,36 @@
           "at": "2026-12-10T22:17:41+09:00"
         }
       ]
+    },
+    {
+      "id": "bug-20261211-1",
+      "kind": "bug",
+      "title": "제미나이랑 안 맞춘 게 뭐야, 보고 스타일부터 다르고 조사탭 키워드도 안 나와",
+      "detail": "12/11 클로드 첫 대화: 시작 훅 안의 막힌 곳 점검(growth-check --json)이 실패해 브리핑 재료 묶음(7일 추이·최근 영상 성적·정산 도래·예약·블로그 숫자·조사탭 1단계 요청문) 전체가 빠짐. 훅은 실패 이유를 남기지 않고, 대신 안내문이 'npm run growth-check 직접 실행'이라 재료가 없는 명령으로 이어짐. 제미나이는 매번 npm run briefing:force를 직접 돌려 재료를 받음.",
+      "stageIds": [
+        "S_REVIEW"
+      ],
+      "createdAt": "2026-12-11T11:01:00+09:00",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "discussion",
+      "comments": [
+        {
+          "text": "고칠 것 2개(어림 20~40분, 짐작): ① 훅에서 점검이 실패하면 1번 더 돌리고 실패 이유를 훅 건강 기록에 남김 ② 실패 안내문을 'npm run briefing -- --force 실행'으로 바꿔 어느 AI든 재료와 조사탭 요청문을 받게 함. 시험에 '점검 실패 때 안내문' 1건 추가.",
+          "by": "AI",
+          "at": "2026-12-11T11:01:00+09:00"
+        },
+        {
+          "text": "논의 2026-12-11-plan-ai-parity-takeover 묶음 4(4-1 재료 받는 길 하나로·4-2 보고 틀 답변 끝 검사)로 옮겼습니다. 4-1은 버그라 승인 전에 먼저 고쳐도 됩니다.",
+          "by": "AI",
+          "at": "2026-12-11T11:28:34+09:00"
+        }
+      ],
+      "movedTo": "2026-12-11-plan-ai-parity-takeover"
     }
   ],
   "todoComments": {
@@ -3197,6 +3227,38 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": "12/10 시험 메모 5건 정리 + 가전 공개 8편 일괄 정비·실접속 8/8 검증 + 영어 블로그 3편(EP27·EP38·EP36) 작성·독자 검수·도해 3장 생성/검수/업로드·예약 발행 완료"
+    },
+    {
+      "id": "time-20261211-1",
+      "task": "제미나이·클로드 운영 맞춤 일주일 대화 파악",
+      "estimateMin": [
+        30,
+        60
+      ],
+      "startedAt": "2026-12-11T11:08:50+09:00",
+      "endedAt": "2026-12-11T11:11:20+09:00",
+      "actualMin": 3,
+      "memoId": "",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
+    },
+    {
+      "id": "time-20261211-2",
+      "task": "제미나이·클로드 맞춤 시스템 설계 논의 등록",
+      "estimateMin": [
+        15,
+        40
+      ],
+      "startedAt": "2026-12-11T11:20:29+09:00",
+      "endedAt": "2026-12-11T11:30:51+09:00",
+      "actualMin": 10,
+      "memoId": "",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
     }
   ],
   "ideaComments": {

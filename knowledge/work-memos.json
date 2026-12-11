@@ -2107,9 +2107,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-11T17:22:46+09:00",
+      "evidence": "4a510ecb·407303e0: 임시 저장소에서 받기 중 자동 기록 끼어듦 재현(수리 전 README 변경 사라짐) → 수리 후 원래 변경 제자리 복귀·보관함 비움 시험 통과, 실제 커밋 훅이 받기 중엔 rebase=true로 쓰기 건너뜀 확인, npm test 1601/0, 임시 보관함 6개 전후 그대로",
       "route": "now",
       "comments": [
         {
@@ -3591,11 +3591,13 @@
         60
       ],
       "startedAt": "2026-12-11T17:05:53+09:00",
-      "endedAt": null,
-      "actualMin": null,
+      "endedAt": "2026-12-11T17:22:50+09:00",
+      "actualMin": 17,
       "memoId": "bug-20261211-3",
       "pc": "DESKTOP-UA9AKL2",
-      "ai": "Claude Opus 5.5"
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
     }
   ],
   "ideaComments": {

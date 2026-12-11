@@ -1,5 +1,5 @@
 {
-  "collectedAt": "2026-12-10T17:00:00.783Z",
+  "collectedAt": "2026-12-11T01:43:16.150Z",
   "site": "sc-domain:d40m.com",
   "host": "tech.d40m.com",
   "range": {
@@ -72,7 +72,7 @@
       "position": null,
       "index": {
         "verdict": "NEUTRAL",
-        "coverageState": "Google에는 아직 알려지지 않은 URL입니다.",
+        "coverageState": "발견됨 - 현재 색인이 생성되지 않음",
         "lastCrawlTime": null
       }
     },
@@ -98,7 +98,7 @@
       "position": null,
       "index": {
         "verdict": "NEUTRAL",
-        "coverageState": "발견됨 - 현재 색인이 생성되지 않음",
+        "coverageState": "Google에는 아직 알려지지 않은 URL입니다.",
         "lastCrawlTime": null
       }
     },
@@ -111,7 +111,7 @@
       "position": null,
       "index": {
         "verdict": "NEUTRAL",
-        "coverageState": "Google에는 아직 알려지지 않은 URL입니다.",
+        "coverageState": "발견됨 - 현재 색인이 생성되지 않음",
         "lastCrawlTime": null
       }
     }

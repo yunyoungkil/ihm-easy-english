@@ -391,6 +391,18 @@
           {
             "name": "gemini-handoff-paste-ready-prompt.md",
             "reason": "클로드가 제미나이에게 넘길 때"
+          },
+          {
+            "name": "feedback_ask-opus-for-hard-judgments.md",
+            "reason": "클로드 보조 에이전트 opus-expert 부르기"
+          },
+          {
+            "name": "feedback_use-project-youtube-oauth-not-vidiq.md",
+            "reason": "클로드에만 붙은 vidIQ 커넥터"
+          },
+          {
+            "name": "feedback_briefing-run-full-collector.md",
+            "reason": "클로드 시작 훅 재료가 모자랄 때"
           }
         ]
       },

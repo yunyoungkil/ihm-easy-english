@@ -161,6 +161,10 @@ wscript scripts\run-hidden.vbs "<프로젝트 폴더>" "set PRODUCER_BROWSER_GPU
 해결: `pip install -r requirements.txt` (또는 `python -m pip install youtube_transcript_api`
 직접 실행). Node 쪽 `package.json`엔 안 잡히는 의존성이라 `npm install`만으로는 안 채워진다.
 
+## 노트북 DESKTOP-GPI3LM1 (디스크 작음)
+
+- AI 프로그램·웹 전용 노트북, C: 221GB(2026-11-24). 큰 미디어를 C:에 두는 계획을 세우지 않고, 구글 드라이브는 미러가 아니라 스트리밍 모드. 저장소를 드라이브 안에 두지 않는다. 원문 `knowledge/legacy/claude-memory-archive/pc-gpi3lm1-small-disk.md`.
+
 ## 관련 문서
 
 - [지금 할 일](now.md)

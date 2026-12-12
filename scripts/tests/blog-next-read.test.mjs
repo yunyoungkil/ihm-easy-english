@@ -21,6 +21,7 @@ import {
   screenNextReadLines,
 } from '../blog/next-read.mjs';
 import {checkReaderLine} from '../blog/check-post.mjs';
+import {checkAdSlotSafety, injectAdSlots, listAdSlotLetters, loadAdUnits, removeAdSlots} from '../blog/ad-slots.mjs';
 import {buildReaderReviewPrompt} from '../blog/reader-review.mjs';
 import {buildWriterPrompt, isPostLive} from '../blog/write-tech-post.mjs';
 
@@ -486,4 +487,59 @@ test('7-4) buildReaderReviewPrompt: 독자 눈 검수에 이어 읽기 연결 �
   assert.ok(withLines.includes('이어 읽기 연결 문장') && withLines.includes('다음 글에서 이어집니다.'));
   const without = buildReaderReviewPrompt({draft: {title: '제목', bodyHtml: '<p>본문</p>'}});
   assert.ok(without.includes('이어 읽기 연결 문장(nextRead, 글 중간에 다른 글 링크와 함께 실림): (없음)'));
+});
+
+// ---- 광고 자리와 함께 (2026-12-12 묶음 1)
+
+test('8) applyNextRead: 광고가 이미 든 글에 이어 읽기를 넣으면 이어 읽기와 광고가 모두 들어가고(같은 글자) 검사 0건이다', async () => {
+  const units = loadAdUnits('tech');
+  const longBody = [`<p>${'가'.repeat(200)}</p>`, ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].flatMap((i) => [`<h2>확인 순서 ${i}</h2>`, `<p>${'나'.repeat(230)}</p>`])].join('\n');
+  const withAds = injectAdSlots(`<p class="blog-disclosure">대가 문구</p>\n${longBody}\n<section class="blog-sources"><h2>참고 자료</h2><ul><li>출처</li></ul></section>`, {blog: 'tech', topicId: 'target', units});
+  assert.equal(withAds.placed.length, 2);
+
+  const dir = await mkdtemp(path.join(tmpdir(), 'next-read-ads-'));
+  try {
+    const blogDir = path.join(dir, 'data', 'blog');
+    await mkdir(blogDir, {recursive: true});
+    await writeFile(path.join(blogDir, 'blogs.json'), JSON.stringify({tech: {blogId: '1234567890', url: 'https://tech.d40m.com/', adsense: {client: units.client, inArticleUnits: units.units}}}), 'utf8');
+    const posts = [
+      post('target', {cluster: 'A', date: '2026-12-10', status: 'live'}),
+      post('sib-1', {cluster: 'A', date: '2026-12-08'}),
+      post('sib-2', {cluster: 'A', date: '2026-12-06'}),
+      post('far', {cluster: 'B', date: '2026-12-05'}),
+    ];
+    await writeFile(path.join(blogDir, 'tech-posts.json'), JSON.stringify(posts, null, 2), 'utf8');
+    const f = makeFakeFetch(withAds.html);
+    const res = await applyNextRead({
+      blog: 'tech', topicId: 'target', lines: [{topicId: 'sib-1', line: '이어서 볼 만한 글이 있습니다.'}], confirm: true,
+      projectDir: dir, now: NOW, fetchImpl: f.fetchImpl, token: 'tok', checkLine: async () => [],
+    });
+    assert.equal(res.ok, true);
+    assert.deepEqual(res.problems, []);
+    assert.equal(res.patched, true);
+    const sent = JSON.parse(f.calls.find((c) => c.method === 'PATCH').body).content;
+    assert.equal(sent.match(/class="next-read-inline"/g).length, 1);
+    assert.equal(sent.match(/<section class="next-read"/g).length, 1);
+    assert.deepEqual(listAdSlotLetters(sent), withAds.placed.map((p) => p.letter)); // 같은 글자로 다시 놓임
+    assert.equal(sent.match(/class="blog-ad-slot"/g).length, 2);
+    assert.deepEqual(checkAdSlotSafety(sent, {blog: 'tech', units}), []);
+    assert.equal(removeAdSlots(removeNextRead(sent)), removeAdSlots(withAds.html));
+  } finally {
+    await rm(dir, {recursive: true, force: true});
+  }
+});
+
+test('8-2) applyNextRead: 광고 상자가 든 글인데 광고 단위 설정을 못 읽으면 ad-config-missing 문제로 PATCH하지 않는다', async () => {
+  const units = loadAdUnits('tech');
+  const longBody = [`<p>${'가'.repeat(200)}</p>`, ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].flatMap((i) => [`<h2>확인 순서 ${i}</h2>`, `<p>${'나'.repeat(230)}</p>`])].join('\n');
+  const withAds = injectAdSlots(longBody, {blog: 'tech', topicId: 'target', units});
+  await withApplyProject(async (dir) => { // 이 프로젝트 blogs.json에는 adsense 칸이 없다
+    const f = makeFakeFetch(withAds.html);
+    const res = await applyNextRead({
+      blog: 'tech', topicId: 'target', lines: [], confirm: true, projectDir: dir, now: NOW, fetchImpl: f.fetchImpl, token: 'tok', checkLine: async () => [],
+    });
+    assert.equal(res.ok, false);
+    assert.ok(res.problems.some((p) => p.id === 'ad-config-missing'));
+    assert.equal(f.calls.filter((c) => c.method === 'PATCH').length, 0);
+  });
 });

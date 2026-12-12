@@ -9,6 +9,7 @@ import {findBannedTerms} from '../banned-terms.mjs';
 import {collectRecentUsedDrawerIds, validateKnowledgeSelection} from '../design-drawer.mjs';
 import {EXTERNAL_SLOP_SCRIPT} from '../production-gate.mjs';
 import {validateHeroBrief} from './hero-image.mjs';
+import {checkAdSlotSafety} from './ad-slots.mjs';
 import {SEARCH_DESCRIPTION_MAX_BYTES, utf8Bytes} from './blogger-post-settings.mjs';
 import {findKeywordCannibalization} from './blog-store.mjs';
 
@@ -534,52 +535,12 @@ export function checkRenderedHtml(html, {hero} = {}) {
   return problems;
 }
 
-const AD_SLOT_RE = /<!--\s*manual-adsense-slot[^>]*-->|<div\b[^>]*class=["'][^"']*\b(?:en-adsense-slot|blog-adsense-slot)\b[^"']*["'][^>]*>[\s\S]*?<\/div>|<ins\b[^>]*class=["'][^"']*\badsbygoogle\b[^"']*["'][^>]*>[\s\S]*?<\/ins>/gi;
-const INTERACTIVE_BLOCK_RE = /<section\b[^>]*class=["'][^"']*\b(?:en-video-wrap|en-study-room)\b[^"']*["'][^>]*>[\s\S]*?<\/section>|<details\b[\s\S]*?<\/details>/gi;
-
 /**
- * 영어 블로그 수동 애드센스 자리의 안전 이격(안전선 21)을 점검한다.
- * - 영상(.en-video-wrap)·미니 과외방(.en-study-room)·접이식 퀴즈(<details>) 내부 배치 금지
- * - 영상·iframe·버튼·details와 본문 문단 없이 바로 인접 배치 금지
- * - 광고 요소에 display:none / visibility:hidden 숨김 처리 금지
+ * 영어 블로그 광고 자리의 안전 이격(안전선 21)을 점검한다. 검사 본체는 두 블로그 공통 `ad-slots.mjs`의 checkAdSlotSafety로 옮겼다(묶음 1, 2026-12-12).
+ * 옛 표시(manual-adsense-slot)·`en-adsense-slot`도 계속 광고 자리로 보고, 숨김·영상 안·영상과 바로 붙음을 같은 문제 id로 돌려준다.
  */
 export function checkEnglishAdSlotSafety(html = '') {
-  const problems = [];
-  const src = String(html || '');
-
-  // 1) 광고 숨김 위반(계정 보호)
-  const hiddenAdRe = /<(?:ins|div)\b[^>]*class=["'][^"']*\b(?:adsbygoogle|en-adsense-slot|blog-adsense-slot)\b[^"']*["'][^>]*style=["'][^"']*(?:display\s*:\s*none|visibility\s*:\s*hidden)[^"']*["'][^>]*>/i;
-  if (hiddenAdRe.test(src)) {
-    problems.push({id: 'ad-hidden-violation', text: '애드센스 광고 슬롯에 display:none 또는 visibility:hidden 숨김 처리가 들어 있습니다(정책 위반).'});
-  }
-
-  // 2) 영상·과외방·퀴즈 블록 내부 삽입 금지
-  for (const block of src.matchAll(INTERACTIVE_BLOCK_RE)) {
-    if (AD_SLOT_RE.test(block[0])) {
-      problems.push({id: 'ad-inside-interactive', text: '애드센스 광고 슬롯이 영상·미니 과외방·퀴즈(<details>) 영역 안에 들어 있습니다.'});
-      break;
-    }
-    AD_SLOT_RE.lastIndex = 0;
-  }
-  AD_SLOT_RE.lastIndex = 0;
-
-  // 3) 영상·iframe·버튼·details와 문단 분리 없이 바로 붙어 있는지 점검
-  for (const m of src.matchAll(AD_SLOT_RE)) {
-    const before = src.slice(Math.max(0, m.index - 220), m.index).trim();
-    const after = src.slice(m.index + m[0].length, m.index + m[0].length + 220).trim();
-    const nearBefore = /(?:<\/section>|<\/iframe>|<\/details>|<\/button>)\s*$/i.test(before)
-      && /(?:en-video-wrap|en-study-room|iframe|details|button)/i.test(before);
-    const nearAfter = /^(?:<section\b[^>]*class=["'][^"']*\b(?:en-video-wrap|en-study-room)\b|<iframe\b|<details\b|<button\b)/i.test(after);
-    if (nearBefore || nearAfter) {
-      problems.push({
-        id: 'ad-near-video-or-button',
-        text: '애드센스 광고 슬롯이 유튜브 영상·퀴즈·버튼과 본문 문단 분리 없이 바로 붙어 있습니다(실수 클릭 정책 위험).',
-      });
-      break;
-    }
-  }
-  AD_SLOT_RE.lastIndex = 0;
-  return problems;
+  return checkAdSlotSafety(html, {blog: 'english'});
 }
 
 /** 영어 블로그 초안을 고정 라벨·메타·금지어·그림 세계관·광고 이격·AI 티로 점검한다. */

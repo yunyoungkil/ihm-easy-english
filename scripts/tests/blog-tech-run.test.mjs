@@ -28,6 +28,7 @@ import {
   runTechOnce,
 } from '../blog/tech-run.mjs';
 import {pickVariant} from '../blog/next-read.mjs';
+import {checkAdSlotSafety, measureAdSlots} from '../blog/ad-slots.mjs';
 
 const HOME_HOST = 'PC-HOME';
 const OTHER_HOST = 'PC-LAPTOP';
@@ -1463,4 +1464,82 @@ test('이어 읽기 4) 후보가 0개면 프롬프트에 nextRead 인자가 없�
   assert.equal(publishedHtml.includes('next-read'), false);
   assert.equal(Object.hasOwn(saved, 'nextRead'), false);
   assert.equal(res.nextReadSkipped, undefined);
+});
+
+// ---- 글 속 광고 자리 (2026-12-12 묶음 1)
+
+function adBody(count = 9, each = 230) {
+  const parts = [`<p>이 글은 직접 써 보지 않고 제조사 공식 안내를 정리했습니다. ${'가'.repeat(180)}</p>`];
+  for (let i = 1; i <= count; i += 1) parts.push(`<h2>확인 순서 ${i}</h2>`, `<p>${'나'.repeat(each)}</p>`);
+  return parts.join('\n');
+}
+
+async function runAdsCase({withConfig, live = true, posts = NR_POSTS, nextRead}) {
+  let result;
+  await withProject(async (projectDir, blogDir) => {
+    if (withConfig) {
+      const real = JSON.parse(await readFile(path.join(process.cwd(), 'data', 'blog', 'blogs.json'), 'utf8'));
+      await writeFile(
+        path.join(blogDir, 'blogs.json'),
+        JSON.stringify({tech: {blogId: '6595948324958151051', url: 'https://tech.d40m.com/', adsense: {...real.tech.adsense, inArticleLive: live}}}),
+        'utf8',
+      );
+    }
+    await writeFile(path.join(blogDir, 'tech-queue.json'), JSON.stringify([makeTopic(NR_TOPIC)]));
+    await writeFile(path.join(blogDir, 'tech-posts.json'), JSON.stringify(posts));
+    let publishedHtml = '';
+    const {deps} = makeBaseDeps({
+      runWriter: async () => ({ok: true, draft: {...nrDraft(nextRead), bodyHtml: adBody()}}),
+      publishToBlogger: async ({html}) => {
+        publishedHtml = html;
+        return {postId: 'post-ads', url: 'https://tech.d40m.com/'};
+      },
+    });
+    const res = await runTechOnce({projectDir, now: KST_WED_2AM, deps});
+    const saved = (await readPosts(blogDir)).find((p) => p.topicId === NR_TOPIC) || null;
+    result = {res, publishedHtml, saved};
+  });
+  return result;
+}
+
+test('광고 자리 1) 가전 글에 광고 2개가 들어가고 기록에 ads.letters 2개가 남으며, 이어 읽기 블록과 광고는 100자 이상 떨어지고 검사 0건', async () => {
+  const {res, publishedHtml, saved} = await runAdsCase({
+    withConfig: true,
+    nextRead: [{topicId: 'sib-1', line: '어댑터 말고 다른 곳이 막힌 경우도 있습니다.'}, {topicId: 'sib-2', line: '비슷한 막힘을 다른 글에서 풀어 봤습니다.'}],
+  });
+  assert.equal(res.outcome, 'published');
+  assert.equal(res.adsSkipped, undefined);
+  assert.equal(publishedHtml.match(/class="blog-ad-slot"/g).length, 2);
+  assert.equal(publishedHtml.match(/class="next-read-inline"/g).length, 2); // 이어 읽기도 그대로
+  assert.ok(publishedHtml.includes('data-ad-client="ca-pub-7817333569004487"'));
+  assert.equal((publishedHtml.match(/adsbygoogle\.js/g) || []).length, 1);
+  assert.equal(Array.isArray(saved.ads.letters) && saved.ads.letters.length, 2);
+  assert.equal(typeof saved.ads.at, 'string');
+  const real = JSON.parse(await readFile(path.join(process.cwd(), 'data', 'blog', 'blogs.json'), 'utf8'));
+  const units = {client: real.tech.adsense.client, units: real.tech.adsense.inArticleUnits};
+  assert.deepEqual(checkAdSlotSafety(publishedHtml, {blog: 'tech', units}), []); // 누르는 것(이어 읽기·제품·출처 링크)과 100자 이상
+  for (const m of measureAdSlots(publishedHtml, units)) {
+    assert.ok(m.charsAbove === null || m.charsAbove >= 100, `위 ${m.charsAbove}`); // allow-literal: 길 안내 ① 100자
+    assert.ok(m.charsBelow === null || m.charsBelow >= 100, `아래 ${m.charsBelow}`); // allow-literal: 길 안내 ① 100자
+  }
+  assert.equal(saved.nextRead.inline.length, 2); // 기존 이어 읽기 기록 그대로
+});
+
+test('광고 자리 3) 실제 반영 스위치(inArticleLive)가 꺼져 있으면 광고 0개·adsSkipped에 스위치 이유, 발행은 그대로 published·기록에 ads 칸 없음', async () => {
+  const {res, publishedHtml, saved} = await runAdsCase({withConfig: true, live: false});
+  assert.equal(res.outcome, 'published');
+  assert.equal(publishedHtml.includes('blog-ad-slot'), false);
+  assert.ok(Array.isArray(res.adsSkipped) && res.adsSkipped.length === 1);
+  assert.ok(res.adsSkipped[0].includes('inArticleLive'));
+  assert.equal(Object.hasOwn(saved, 'ads'), false);
+});
+
+test('광고 자리 2) 광고 단위 설정이 없으면 광고 0개·adsSkipped가 남지만 발행 흐름은 그대로 published이고 기록에 ads 칸이 없다', async () => {
+  const {res, publishedHtml, saved} = await runAdsCase({withConfig: false});
+  assert.equal(res.outcome, 'published');
+  assert.equal(publishedHtml.includes('blog-ad-slot'), false);
+  assert.ok(Array.isArray(res.adsSkipped) && res.adsSkipped.length === 1);
+  assert.ok(res.adsSkipped[0].includes('광고 단위 설정'));
+  assert.equal(res.reasons, undefined); // 실행 기록 reasons에는 섞지 않는다
+  assert.equal(Object.hasOwn(saved, 'ads'), false);
 });

@@ -34,6 +34,7 @@ import {SEASONAL_RISING_THRESHOLD, TRENDS_CACHE_REL_PATH} from './naver-api-hub.
 import {collectTopPostGapsForTopic} from './top-posts-gaps.mjs';
 import {collectCrossBlogHeroHashes} from './hero-image.mjs';
 import {buildCheckedNextReadBlocks, injectNextRead, pickNextReadCandidates, pickVariant, readBlogHost} from './next-read.mjs';
+import {injectAdSlots, loadAdUnits} from './ad-slots.mjs';
 import {syncPaths} from '../loop-data-sync.mjs';
 import {safePull} from '../safe-pull.mjs';
 import {getPillar1ChannelKeywords} from '../pillar1-keywords.mjs';
@@ -896,9 +897,26 @@ export async function runTechOnce({
     variant: nextReadPlan.variant,
     blogHost: nextReadPlan.blogHost,
   });
-  const html = injectNextRead(d.renderPostHtml(draft, {productLink, hero}), nextReadBlocks);
+  const nextReadHtml = injectNextRead(d.renderPostHtml(draft, {productLink, hero}), nextReadBlocks);
   const nextReadSkipped = nextReadBlocks.skipped;
   if (nextReadSkipped.length) extra = {...extra, nextReadSkipped};
+  // 글 속 광고 자리(2026-12-12 묶음 1): 이어 읽기 블록을 넣은 뒤 맨 마지막에 놓는다. 설정을 못 읽거나 검사에 걸린 광고는 그 광고만 빼고 발행은 계속한다(이유는 adsSkipped).
+  let adsPlaced = [];
+  let html = nextReadHtml;
+  try {
+    const adUnits = loadAdUnits('tech', projectDir);
+    if (!adUnits.live) {
+      // 실제 반영 스위치가 꺼져 있으면 광고 없이 발행(12/12: 다른 AI 검사 1회 통과 뒤 blogs.json tech.adsense.inArticleLive를 켠다).
+      extra = {...extra, adsSkipped: ['글 속 광고 스위치(data/blog/blogs.json tech.adsense.inArticleLive)가 꺼져 있어 광고를 넣지 않았습니다.']};
+    } else {
+      const adRes = injectAdSlots(nextReadHtml, {blog: 'tech', topicId, units: adUnits});
+      html = adRes.html;
+      adsPlaced = adRes.placed;
+      if (adRes.skipped.length) extra = {...extra, adsSkipped: adRes.skipped};
+    }
+  } catch (err) {
+    extra = {...extra, adsSkipped: [`광고 단위 설정을 읽지 못해 광고를 넣지 않았습니다: ${String(err?.message || err).slice(0, PULL_ERROR_MAX_CHARS)}`]};
+  }
   const finalProblems = d.checkRenderedHtml(html, heroRes.local ? {} : {hero});
   if (finalProblems.length > 0) {
     const reasons = finalProblems.map((p) => (typeof p === 'string' ? p : p?.text || p?.id)).filter(Boolean);
@@ -1022,6 +1040,7 @@ export async function runTechOnce({
     ...(nextReadBlocks.inline.length || nextReadBlocks.end.length
       ? {nextRead: {variant: nextReadBlocks.variant, inline: nextReadBlocks.inline, end: nextReadBlocks.end}}
       : {}),
+    ...(adsPlaced.length ? {ads: {letters: adsPlaced.map((p) => p.letter), at: new Date(now).toISOString()}} : {}),
   });
   await d.shiftQueue(blogDir, topicId);
 

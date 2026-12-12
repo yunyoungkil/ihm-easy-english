@@ -11,6 +11,7 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 
 import {checkReaderLine} from './check-post.mjs';
 import {renderPostHtml} from './publish-post.mjs';
+import {checkAdSlotSafety, listAdSlotLetters, loadAdUnits, reflowAdSlots} from './ad-slots.mjs';
 
 const MODULE_DIR = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT_DIR = path.resolve(MODULE_DIR, '..', '..');
@@ -476,7 +477,7 @@ export async function planNextRead({blog, topicId, projectDir = PROJECT_DIR, now
   };
 }
 
-async function loadBodyForPreview({blog, topicId, projectDir, posts}) {
+export async function loadBodyForPreview({blog, topicId, projectDir, posts}) {
   const own = posts.find((p) => p?.topicId === topicId) || null;
   if (blog === 'english') {
     const draft = await readJsonFile(path.join(projectDir, 'data', 'blog', 'english-drafts', `${topicId}.json`));
@@ -487,6 +488,23 @@ async function loadBodyForPreview({blog, topicId, projectDir, posts}) {
   const chosen = (draft.product?.candidates || []).find((c) => c?.productId === draft.product?.chosenProductId);
   const productLink = chosen ? {shortenUrl: chosen.productUrl, productName: chosen.productName} : null;
   return {html: renderPostHtml(draft, {productLink}), own, source: `data/blog/drafts/${topicId}.json`};
+}
+
+/**
+ * 이어 읽기를 넣은 뒤 광고(묶음 1)를 맨 마지막에 다시 놓는다: 이미 광고 상자가 있을 때만 지우고 같은 글자로 다시 놓고,
+ * 안전 검사 결과를 돌려준다. 광고 상자가 없는 글은 본문·검사 모두 지금과 똑같다.
+ * 돌려주는 값: {html, problems: [{id, text}], skipped: [이유]}
+ */
+function reflowAdsAfterNextRead(html, {blog, topicId, projectDir}) {
+  if (!listAdSlotLetters(html).length) return {html, problems: [], skipped: []};
+  let units;
+  try {
+    units = loadAdUnits(blog, projectDir);
+  } catch (err) {
+    return {html, problems: [{id: 'ad-config-missing', text: `광고 단위 설정을 읽지 못했습니다: ${err.message}`}], skipped: []};
+  }
+  const res = reflowAdSlots(html, {blog, topicId, units});
+  return {html: res.html, problems: checkAdSlotSafety(res.html, {blog, units}), skipped: res.skipped};
 }
 
 function summarize(blocks, problems) {
@@ -501,8 +519,13 @@ export async function renderNextReadPreview({blog, topicId, lines = [], projectD
   const candidates = pickNextReadCandidates({blog, topicId, posts, now, blogHost});
   const variant = pickVariant(topicId);
   const blocks = await buildCheckedNextReadBlocks({draftLines: lines, checkLine, candidates, variant, blogHost, selfUrl: own?.url || ''});
-  const out = injectNextRead(html, blocks);
-  const problems = checkNextReadSafety(out, {blogHost, liveUrls: candidates.map((c) => c.url), selfUrl: own?.url || ''});
+  const injected = injectNextRead(html, blocks);
+  const ads = reflowAdsAfterNextRead(injected, {blog, topicId, projectDir});
+  const out = ads.html;
+  const problems = [
+    ...checkNextReadSafety(out, {blogHost, liveUrls: candidates.map((c) => c.url), selfUrl: own?.url || ''}),
+    ...ads.problems,
+  ];
   const dir = previewDir || path.join(projectDir, 'output', 'blog', 'preview');
   await mkdir(dir, {recursive: true});
   const previewPath = path.join(dir, `${topicId}.next-read.html`);
@@ -552,8 +575,13 @@ export async function applyNextRead({
   const candidates = pickNextReadCandidates({blog, topicId, posts, now, blogHost});
   const variant = pickVariant(topicId);
   const blocks = await buildCheckedNextReadBlocks({draftLines: lines, checkLine, candidates, variant, blogHost, selfUrl: own.url});
-  const next = injectNextRead(original, blocks);
-  const problems = checkNextReadSafety(next, {blogHost, liveUrls: candidates.map((c) => c.url), selfUrl: own.url});
+  const injected = injectNextRead(original, blocks);
+  const ads = reflowAdsAfterNextRead(injected, {blog, topicId, projectDir});
+  const next = ads.html;
+  const problems = [
+    ...checkNextReadSafety(next, {blogHost, liveUrls: candidates.map((c) => c.url), selfUrl: own.url}),
+    ...ads.problems,
+  ];
 
   const dir = previewDir || path.join(projectDir, 'output', 'blog', 'preview');
   await mkdir(dir, {recursive: true});

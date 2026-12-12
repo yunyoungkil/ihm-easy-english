@@ -37,6 +37,24 @@ const REPORT_METRICS = Object.freeze([
   'ACTIVE_VIEW_VIEWABILITY',
 ]);
 
+// 광고 단위별·형식별 보고서(2026-12-12 묶음 1): 글 속 광고 자리(a·b·c)별 성적을 광고 단위 이름으로 따로 본다.
+// 거절되면 줄인 지표로 한 번만 다시 시도한다.
+export const AD_BREAKDOWN_METRICS = Object.freeze([
+  'AD_REQUESTS',
+  'IMPRESSIONS',
+  'ACTIVE_VIEW_VIEWABILITY',
+  'ACTIVE_VIEW_MEASURABILITY',
+  'CLICKS',
+  'ESTIMATED_EARNINGS',
+  'IMPRESSIONS_RPM',
+]);
+export const AD_BREAKDOWN_REDUCED_METRICS = Object.freeze(['IMPRESSIONS', 'CLICKS', 'ESTIMATED_EARNINGS']);
+export const AD_BREAKDOWNS = Object.freeze([
+  {key: 'byAdUnit', dimension: 'AD_UNIT_NAME'},
+  {key: 'byAdFormat', dimension: 'AD_FORMAT_NAME'},
+]);
+const HTTP_BAD_REQUEST = 400; // allow-literal: 지표·차원 조합이 거절될 때의 HTTP 코드
+
 const kstParts = (ms) => {
   const iso = new Date(ms + KST_MS).toISOString().slice(0, 10);
   const [year, month, day] = iso.split('-').map(Number);
@@ -198,6 +216,73 @@ export function parseAdSenseReport(reportJson, {trackedDomains = TRACKED_DOMAINS
   };
 }
 
+/** 광고 단위별·형식별 보고서(DOMAIN_NAME + 차원)를 풀어 줄 목록으로 만든다. 값은 받은 그대로, 없는 값은 null. */
+export function parseBreakdownReport(reportJson, dimension) {
+  const headers = (reportJson?.headers || []).map((h) => h?.name || '');
+  const currency = (reportJson?.headers || []).find((h) => h?.currencyCode)?.currencyCode || null;
+  const parseRow = (row) => {
+    const cells = row?.cells || [];
+    const map = {};
+    for (let i = 0; i < headers.length; i += 1) map[headers[i]] = cells[i]?.value ?? null;
+    return {
+      domain: map.DOMAIN_NAME || null,
+      name: map[dimension] || null,
+      adRequests: toNumberOrNull(map.AD_REQUESTS),
+      impressions: toNumberOrNull(map.IMPRESSIONS),
+      activeViewViewability: toNumberOrNull(map.ACTIVE_VIEW_VIEWABILITY),
+      activeViewMeasurability: toNumberOrNull(map.ACTIVE_VIEW_MEASURABILITY),
+      clicks: toNumberOrNull(map.CLICKS),
+      estimatedEarnings: toNumberOrNull(map.ESTIMATED_EARNINGS),
+      impressionsRpm: toNumberOrNull(map.IMPRESSIONS_RPM),
+    };
+  };
+  const totals = reportJson?.totals ? parseRow(reportJson.totals) : null;
+  if (totals) { delete totals.domain; delete totals.name; }
+  return {
+    dimension,
+    currency,
+    metrics: headers.filter((h) => h && h !== 'DOMAIN_NAME' && h !== dimension),
+    rows: (reportJson?.rows || []).map(parseRow),
+    totals,
+    totalMatchedRows: toNumberOrNull(reportJson?.totalMatchedRows),
+  };
+}
+
+const reportQuery = (range, dimensions, metrics) => {
+  const qs = new URLSearchParams();
+  qs.set('dateRange', 'CUSTOM');
+  qs.set('startDate.year', String(range.start.year));
+  qs.set('startDate.month', String(range.start.month));
+  qs.set('startDate.day', String(range.start.day));
+  qs.set('endDate.year', String(range.end.year));
+  qs.set('endDate.month', String(range.end.month));
+  qs.set('endDate.day', String(range.end.day));
+  for (const d of dimensions) qs.append('dimensions', d);
+  for (const m of metrics) qs.append('metrics', m);
+  return qs;
+};
+
+/**
+ * 추가 보고서 1개를 받는다. 오류가 나도 던지지 않고 {error}만 돌려준다(기존 수집은 성공으로 끝낸다).
+ * 지표·차원 조합이 거절되면(HTTP 400) 줄인 지표로 한 번만 다시 시도하고, 거절된 이름은 오류 글에 남긴다.
+ */
+async function fetchBreakdown({accountName, range, dimension, token, fetchImpl}) {
+  const url = (metrics) => `${ADSENSE_API_BASE}/${accountName}/reports:generate?${reportQuery(range, ['DOMAIN_NAME', dimension], metrics).toString()}`;
+  let firstError = null;
+  try {
+    return parseBreakdownReport(await apiGetJson(url(AD_BREAKDOWN_METRICS), {token, fetchImpl}), dimension);
+  } catch (err) {
+    if (err?.status !== HTTP_BAD_REQUEST) return {error: `${dimension}: ${err?.message || String(err)}`};
+    firstError = err.message;
+  }
+  try {
+    const parsed = parseBreakdownReport(await apiGetJson(url(AD_BREAKDOWN_REDUCED_METRICS), {token, fetchImpl}), dimension);
+    return {...parsed, reducedBecause: firstError};
+  } catch (err) {
+    return {error: `${dimension}: 거절됨(전체 지표 ${AD_BREAKDOWN_METRICS.join(',')}: ${firstError} / 줄인 지표 ${AD_BREAKDOWN_REDUCED_METRICS.join(',')}: ${err?.message || String(err)})`};
+  }
+}
+
 /** 최근 28일 애드센스 리포트와 계정 경고를 수집해 output/blog/private/adsense-reports.json에 저장한다. */
 export async function collectAdSenseReports({
   projectDir = process.cwd(),
@@ -250,6 +335,12 @@ export async function collectAdSenseReports({
   const reportJson = await apiGetJson(`${ADSENSE_API_BASE}/${accountName}/reports:generate?${qs.toString()}`, {token, fetchImpl});
   const parsed = parseAdSenseReport(reportJson, {trackedDomains});
 
+  // 3) 광고 단위별·형식별 보고서(추가): 오류가 나도 위 수집은 성공으로 끝낸다
+  const breakdowns = {};
+  for (const {key, dimension} of AD_BREAKDOWNS) {
+    breakdowns[key] = await fetchBreakdown({accountName, range, dimension, token, fetchImpl});
+  }
+
   const result = {
     collectedAt: new Date(now).toISOString(),
     source: 'google-adsense-api-v2',
@@ -266,6 +357,7 @@ export async function collectAdSenseReports({
       items: alerts,
     },
     report: parsed,
+    ...breakdowns,
   };
 
   const outPath = path.join(projectDir, ...OUT_REL.split('/'));
@@ -355,6 +447,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       const r = await collectAdSenseReports();
       const t = r.report.totals;
       console.log(`애드센스 수집 완료(${r.range.startDate}~${r.range.endDate}) · 계정 ${r.account.displayName || r.account.name} · 경고 ${r.alerts.count}건 · 전체 조회 ${t?.pageViews ?? '없음'} · 예상 수익 ${t?.estimatedEarnings ?? '없음'} ${r.report.currency || ''}`);
+      for (const {key, dimension} of AD_BREAKDOWNS) {
+        const b = r[key];
+        console.log(b?.error ? `${key}(${dimension}) 오류: ${b.error}` : `${key}(${dimension}) 줄 ${b.rows.length}개 · 지표 ${b.metrics.join(',')}${b.reducedBecause ? ` · 줄인 지표로 받음(처음 거절: ${b.reducedBecause})` : ''}`);
+      }
     } else {
       console.log('사용법: node scripts/blog/adsense-reports.mjs login | collect');
     }

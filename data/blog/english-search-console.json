@@ -1,10 +1,10 @@
 {
-  "collectedAt": "2026-12-11T16:06:34.052Z",
+  "collectedAt": "2026-12-12T16:05:16.634Z",
   "site": "sc-domain:d40m.com",
   "host": "english.d40m.com",
   "range": {
-    "startDate": "2026-11-15",
-    "endDate": "2026-12-12"
+    "startDate": "2026-11-16",
+    "endDate": "2026-12-13"
   },
   "totals": {
     "clicks": 0,
@@ -14,7 +14,7 @@
     {
       "url": "https://english.d40m.com/2026/12/ep37-listen-frozen-questions.html",
       "topicId": "ep37-listen-frozen-questions",
-      "cluster": null,
+      "cluster": "소리 변화·듣기",
       "clicks": 0,
       "impressions": 0,
       "position": null,
@@ -27,7 +27,7 @@
     {
       "url": "https://english.d40m.com/2026/12/ep18-silent-consonants.html",
       "topicId": "ep18-silent-consonants",
-      "cluster": null,
+      "cluster": "소리 변화·듣기",
       "clicks": 0,
       "impressions": 0,
       "position": null,
@@ -40,7 +40,7 @@
     {
       "url": "https://english.d40m.com/2026/12/ep21-flap-t.html",
       "topicId": "ep21-flap-t",
-      "cluster": null,
+      "cluster": "소리 변화·듣기",
       "clicks": 0,
       "impressions": 0,
       "position": null,
@@ -53,7 +53,7 @@
     {
       "url": "https://english.d40m.com/2026/12/ep22-ed-ending.html",
       "topicId": "ep22-ed-ending",
-      "cluster": null,
+      "cluster": "끝소리",
       "clicks": 0,
       "impressions": 0,
       "position": null,
@@ -66,7 +66,7 @@
     {
       "url": "https://english.d40m.com/2026/12/ep27-s-ending.html",
       "topicId": "ep27-s-ending",
-      "cluster": null,
+      "cluster": "끝소리",
       "clicks": 0,
       "impressions": 0,
       "position": null,
@@ -79,7 +79,7 @@
     {
       "url": "https://english.d40m.com/2026/12/ep38-long-words-beats.html",
       "topicId": "ep38-long-words-beats",
-      "cluster": null,
+      "cluster": "박자·강세",
       "clicks": 0,
       "impressions": 0,
       "position": null,
@@ -92,7 +92,7 @@
     {
       "url": "https://english.d40m.com/2026/12/ep36-loanword-pronunciation.html",
       "topicId": "ep36-loanword-pronunciation",
-      "cluster": null,
+      "cluster": "박자·강세",
       "clicks": 0,
       "impressions": 0,
       "position": null,

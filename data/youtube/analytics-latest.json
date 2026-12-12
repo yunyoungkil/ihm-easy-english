@@ -1,22 +1,56 @@
 {
   "schemaVersion": 1,
-  "snapshotId": "2026-12-11T16-00-11-025Z",
-  "syncedAt": "2026-12-11T16:00:11.025Z",
+  "snapshotId": "2026-12-12T16-00-16-172Z",
+  "syncedAt": "2026-12-12T16:00:16.172Z",
   "range": {
-    "startDate": "2026-09-11",
-    "endDate": "2026-12-09"
+    "startDate": "2026-09-12",
+    "endDate": "2026-12-10"
   },
   "channel": {
     "id": "UCwNrEdm2jYAtUlfHVvH3WQw",
     "title": "이해하면 쉬운 영어",
     "thumbnail": "https://yt3.ggpht.com/1Oo6_AfJXNpD3im1GJ6pdxVvlFw7-Nm8Be6PPzHGWS74k12n6xgdhUYHbFQLNO_1H1fWu1bv=s88-c-k-c0x00ffffff-no-rj",
-    "subscribers": 136,
-    "totalViews": 62616,
-    "videos": 96,
+    "subscribers": 138,
+    "totalViews": 62638,
+    "videos": 97,
     "url": "https://www.youtube.com/channel/UCwNrEdm2jYAtUlfHVvH3WQw",
     "subscribeUrl": "https://www.youtube.com/channel/UCwNrEdm2jYAtUlfHVvH3WQw?sub_confirmation=1"
   },
   "recentVideos": [
+    {
+      "videoId": "GudIUEIl2TI",
+      "title": "스트레스, 영어로는 왜 한 박자밖에 안 될까요?",
+      "publishedAt": "2026-12-12T11:00:05Z",
+      "thumbnail": "https://i.ytimg.com/vi/GudIUEIl2TI/maxresdefault.jpg",
+      "description": "스트레스, 스크린, 스프레이, 스트라이크. 한글로 적으면 세 글자에서 다섯 글자나 되는데, 영어에서는 전부 한 박자로 끝나요. 우리말 습관대로 자음 사이에 '으' 소리를 끼워 넣으면 박자가 길어져서 원어민 귀에 낯설게 들리기 쉬워요.\n\n영상 속 한 박자 단어 네 개\n- stress (/stres/, 스트레스 4글자 → 1박자): No stress. (부담 갖지 마세요)\n- screen (/skriːn/, 스크린 3글자 → 1박자): Big screen. (큰 화면)\n- spray (/spreɪ/, 스프레이 4글자 → 1박자): Hair spray. (헤어스프레이)\n- strike (/straɪk/, 스트라이크 5글자 → 1박자): Lucky strike. (운 좋은 한 방)\n\n앞쪽 자음(s, t, p, k)에 '으'를 붙이지 말고 숨만 가볍게 스쳐 보낸 뒤, 가운데 모음에 힘을 한 번만 실어 보세요. 같은 원리로 한 박자에 끝나는 네 단어는 고정 댓글에 모아 뒀어요.\n\n#영어발음 #영어외래어발음 #영어박자 #원어민영어발음 #shorts",
+      "tags": [
+        "스트라이크 영어 발음",
+        "영어 박자 발음",
+        "영어 음절 발음",
+        "영어 외래어 발음",
+        "영어 발음 안들리는 이유",
+        "원어민 영어 발음",
+        "미국식 영어 발음",
+        "영어 발음 교정",
+        "영어 자음 발음",
+        "영어발음"
+      ],
+      "categoryId": "27",
+      "defaultLanguage": "ko",
+      "duration": "PT41S",
+      "durationSeconds": 41,
+      "privacyStatus": "public",
+      "scheduledPublishAt": null,
+      "statistics": {
+        "viewCount": "1208",
+        "likeCount": "1",
+        "dislikeCount": "0",
+        "favoriteCount": "0",
+        "commentCount": "1"
+      },
+      "url": "https://youtu.be/GudIUEIl2TI",
+      "format": "SHORTS"
+    },
     {
       "videoId": "fVY5BNQ7Ciw",
       "title": "버튼과 커튼, 원어민은 '트'를 아예 안 읽고 코로 넘깁니다",
@@ -42,7 +76,7 @@
       "privacyStatus": "public",
       "scheduledPublishAt": null,
       "statistics": {
-        "viewCount": "1260",
+        "viewCount": "1278",
         "likeCount": "8",
         "dislikeCount": "0",
         "favoriteCount": "0",
@@ -123,7 +157,7 @@
       "videoId": "qh9CecnBP7U",
       "title": "버터에서 T가 사라졌다? 미국 영어와 영국 영어가 갈리는 순간 #영어발음 #shorts",
       "publishedAt": "2026-12-01T11:43:15Z",
-      "thumbnail": "https://i9.ytimg.com/vi/qh9CecnBP7U/maxresdefault.jpg?sqp=CIC88NgG&rs=AOn4CLDZhf9SyVXoulFhsuMS0tgVo9TQiA",
+      "thumbnail": "https://i9.ytimg.com/vi/qh9CecnBP7U/maxresdefault.jpg?sqp=CIDf9dgG&rs=AOn4CLCRsuppEeay3B_9_ZVAYdwnLP0qcw",
       "description": "영국 발음은 철자를 다 또박또박 읽을 것 같지만, chocolate과 camera는 미국과 영국 모두 가운데 글자를 빼고 읽습니다.\n진짜 갈리는 곳은 water와 butter의 가운데 t와 끝 r — 미국 티를 리을처럼 발음하고, 영국 표준 또박또박, 런던 일상 티 발음 생략까지 세 소리를 나란히 비교하고 마지막 세 문제로 귀를 확인해 보세요.\n\n참고: Cambridge Dictionary (chocolate·camera·water·butter UK/US) · BBC Learning English / Oxford (영국 현대 일상 T 발음)\n\n이 영상의 한국어 해설과 영어 음성은 AI 음성으로 만들었습니다.",
       "tags": [
         "영어 발음",
@@ -213,7 +247,7 @@
       "privacyStatus": "public",
       "scheduledPublishAt": null,
       "statistics": {
-        "viewCount": "115",
+        "viewCount": "116",
         "likeCount": "0",
         "dislikeCount": "0",
         "favoriteCount": "0",
@@ -226,7 +260,7 @@
       "videoId": "YapJ3UDPz3Q",
       "title": "해피 뉴 이어, 적힌 대로 읽으면 '새 귀 축하해요'가 됩니다 #영어발음 #shorts",
       "publishedAt": "2026-11-30T13:41:19Z",
-      "thumbnail": "https://i9.ytimg.com/vi/YapJ3UDPz3Q/maxresdefault.jpg?sqp=CIC88NgG&rs=AOn4CLA2WynOEghf0IqM7tOAQlu-9aFYTA",
+      "thumbnail": "https://i9.ytimg.com/vi/YapJ3UDPz3Q/maxresdefault.jpg?sqp=CIDf9dgG&rs=AOn4CLBPFqL6o2d4S_nHIGFHRqWTbDTplQ",
       "description": "해피 뉴 이어. 한글로 적힌 그대로 읽으면 소리로는 ear, 귀가 됩니다. 새해 year는 앞에 y 소리가 하나 더 붙어요.\n한글은 ㅏ에 획 하나를 더해 ㅑ를 만드는데, ㅣ에는 그런 짝 글자가 없어서 적는 순간 y 소리가 빠집니다.\n\n끝에 Happy New Year를 세 번 들려 드려요. 새해인지 귀인지 귀로만 맞혀 보세요.\n\n참고: 외래어 표기법 제9항(year[jiə] → 이어) · 한글 맞춤법 제4항(모음 글자) · Rachel's English \"Year vs. Ear\"\n\n이 영상의 한국어 해설과 영어 음성은 AI 음성으로 만들었습니다.",
       "tags": [
         "영어 발음",
@@ -260,7 +294,7 @@
       "videoId": "tB2ZbW0Ufgk",
       "title": "긴 영어 단어, 여태 한 글자씩 읽으셨나요? | 영어 단어 읽는법",
       "publishedAt": "2026-11-29T11:12:26Z",
-      "thumbnail": "https://i9.ytimg.com/vi/tB2ZbW0Ufgk/maxresdefault.jpg?sqp=CIC88NgG&rs=AOn4CLB_mDkqTKB6VJQgiLMZ05EB8tN4GA",
+      "thumbnail": "https://i9.ytimg.com/vi/tB2ZbW0Ufgk/maxresdefault.jpg?sqp=CIDf9dgG&rs=AOn4CLDI9zD25oPMY4Gj_SQHljo2vJblQQ",
       "description": "상자 뒷면에 적힌 INSTRUCTIONS. 열두 글자를 한 글자씩 따라가면 중간에서 막히는데, 소리로 세어 보면 박자는 셋뿐입니다.\n긴 영어 단어를 박자로 끊어 읽는 법, 세 걸음에 나눠 연습해요.\n\n모음 덩어리에 동그라미를 치고, 그중 힘주는 박자 하나를 찾고, 어색하면 붙은 모음을 따로 읽어 봅니다. 마지막에는 세제·영양제·로션·약국 단어를 직접 읽어 봐요.\n\n오늘 나온 단어의 박자와 힘주는 자리는 고정 댓글에 적어 뒀어요.\n\n[시간별 목차]\n0:00 상자 뒷면에서 막힌 영어\n0:34 글자 수 착시 퀴즈\n1:28 첫째 걸음: 모음 덩어리 세기\n2:30 둘째 걸음: 힘주는 박자 하나\n3:59 셋째 걸음: 어색하면 붙은 모음 따로 읽어 보기\n4:55 장바구니 직접 읽기\n6:10 처음 그 단어로\n\n참고: British Council LearnEnglish \"An easy way to work out how to pronounce new words\" / Kearns, D. M. (2020). Does English Have Useful Syllable Division Patterns? Reading Research Quarterly.\n\n이 영상의 한국어 해설과 영어 음성은 AI 음성으로 만들었습니다.",
       "tags": [
         "영어 읽는법",
@@ -360,7 +394,7 @@
       "privacyStatus": "public",
       "scheduledPublishAt": null,
       "statistics": {
-        "viewCount": "24",
+        "viewCount": "27",
         "likeCount": "1",
         "dislikeCount": "0",
         "favoriteCount": "0",
@@ -413,7 +447,7 @@
       "videoId": "4lKoVEXlm78",
       "title": "살몬에 L이 들어간 이유, 알고 보면 좀 억울해요",
       "publishedAt": "2026-11-24T09:35:00Z",
-      "thumbnail": "https://i9.ytimg.com/vi/4lKoVEXlm78/maxresdefault.jpg?sqp=CIC88NgG&rs=AOn4CLAHJe_N0fUoop8YAXjIGxFQtGW3Zg",
+      "thumbnail": "https://i9.ytimg.com/vi/4lKoVEXlm78/maxresdefault.jpg?sqp=CIDf9dgG&rs=AOn4CLCvNR1dfxZWRlxnkFDItEWILVIz5g",
       "description": "마트에서 자주 보는 살몬, 영수증에 적힌 리싯, 뉴스에 나오는 뎃, 그리고 아일랜드까지. 철자 속에 L, P, B, S가 버젓이 적혀 있는데 원어민은 이 네 글자를 소리 내지 않아요.\n\n오백 년쯤 전 영어 학자들이 라틴어 뿌리를 드러내고 싶어서 원래 발음에는 없던 글자를 철자에 끼워 넣은 흔적이에요. 심지어 아일랜드는 라틴어 단어와 착각해 S를 잘못 넣은 경우라 더 엉뚱하죠.\n\n영상 속 단어 다섯 개\n- salmon (/ˈsæmən/, L 안 읽음 → 새먼): Fresh salmon. (신선한 연어)\n- receipt (/rɪˈsiːt/, P 안 읽음 → 리싯): Need a receipt? (영수증 필요하세요?)\n- debt (/det/, B 안 읽음 → 뎃): No debt. (빚 없음)\n- island (/ˈaɪlənd/, S 안 읽음 → 아일랜드): Small island. (작은 섬)\n- doubt (/daʊt/, B 안 읽음 → 다웃): No doubt. (틀림없이)\n\n단어를 처음 볼 때 철자 그대로 다 읽으려 애쓰기보다, 가운데 조용히 빠져 있는 글자가 없는지 한 번만 살펴보세요. 비슷한 원리의 세 단어는 고정 댓글에 정리해 두었어요.\n\n#영어발음 #영어묵음 #원어민영어발음 #영어외래어발음 #shorts",
       "tags": [
         "영어 묵음 발음",
@@ -482,40 +516,6 @@
       },
       "url": "https://youtu.be/91aunP3N8mQ",
       "format": "LONGFORM"
-    },
-    {
-      "videoId": "GudIUEIl2TI",
-      "title": "스트레스, 영어로는 왜 한 박자밖에 안 될까요?",
-      "publishedAt": "2026-11-23T12:28:18Z",
-      "thumbnail": "https://i9.ytimg.com/vi/GudIUEIl2TI/maxresdefault.jpg?sqp=CIC88NgG&rs=AOn4CLANpcvc8VecE_CT_fDhQv4Jn-1W2Q",
-      "description": "스트레스, 스크린, 스프레이, 스트라이크. 한글로 적으면 세 글자에서 다섯 글자나 되는데, 영어에서는 전부 한 박자로 끝나요. 우리말 습관대로 자음 사이에 '으' 소리를 끼워 넣으면 박자가 길어져서 원어민 귀에 낯설게 들리기 쉬워요.\n\n영상 속 한 박자 단어 네 개\n- stress (/stres/, 스트레스 4글자 → 1박자): No stress. (부담 갖지 마세요)\n- screen (/skriːn/, 스크린 3글자 → 1박자): Big screen. (큰 화면)\n- spray (/spreɪ/, 스프레이 4글자 → 1박자): Hair spray. (헤어스프레이)\n- strike (/straɪk/, 스트라이크 5글자 → 1박자): Lucky strike. (운 좋은 한 방)\n\n앞쪽 자음(s, t, p, k)에 '으'를 붙이지 말고 숨만 가볍게 스쳐 보낸 뒤, 가운데 모음에 힘을 한 번만 실어 보세요. 같은 원리로 한 박자에 끝나는 네 단어는 고정 댓글에 모아 뒀어요.\n\n#영어발음 #영어외래어발음 #영어박자 #원어민영어발음 #shorts",
-      "tags": [
-        "스트라이크 영어 발음",
-        "영어 박자 발음",
-        "영어 음절 발음",
-        "영어 외래어 발음",
-        "영어 발음 안들리는 이유",
-        "원어민 영어 발음",
-        "미국식 영어 발음",
-        "영어 발음 교정",
-        "영어 자음 발음",
-        "영어발음"
-      ],
-      "categoryId": "27",
-      "defaultLanguage": "ko",
-      "duration": "PT41S",
-      "durationSeconds": 41,
-      "privacyStatus": "private",
-      "scheduledPublishAt": "2026-12-12T11:00:00Z",
-      "statistics": {
-        "viewCount": "0",
-        "likeCount": "0",
-        "dislikeCount": "0",
-        "favoriteCount": "0",
-        "commentCount": "0"
-      },
-      "url": "https://youtu.be/GudIUEIl2TI",
-      "format": "SHORTS"
     },
     {
       "videoId": "blowoldSorE",
@@ -2692,7 +2692,7 @@
       "videoId": "riZ2xrY67kU",
       "title": "영어 기초 배우기 | 영어 간판 다 읽히는 소리 변신 법칙 #50대영어, #왕초보영어, #알파벳읽는법, #시니어영어, #간판영어, #파닉스예외, #5060영어",
       "publishedAt": "2026-06-28T16:27:25Z",
-      "thumbnail": "https://i9.ytimg.com/vi/riZ2xrY67kU/maxresdefault.jpg?sqp=CIC88NgG&rs=AOn4CLBYMZ3ak03JB7v8fP8BHSGG4DGC5w",
+      "thumbnail": "https://i9.ytimg.com/vi/riZ2xrY67kU/maxresdefault.jpg?sqp=CIDf9dgG&rs=AOn4CLBSpM1Z_z5q8l3MbxUhSBIU24letA",
       "description": "영어 기초 배우기, 첫걸음이 막막하셨던 분들을 위해 준비했습니다. 😊\n\n요즘 동네 거리를 걷다 보면 영어로 된 간판이 정말 많이 보입니다. \n그럴 때마다 속으로 '저 간판은 도대체 어떻게 읽는 거지?, 이렇게 읽는 건가, 저렇게 읽는 건가' 하고 한 번쯤 고민해 보지 않으셨나요? \n\n그 궁금증을 완벽하게 해결해 드립니다. \n복잡하게 외우는 공부가 아니라, 영어가 왜 그렇게 소리 나는지 그 비밀을 아주 명쾌하게 풀어드립니다. \n\n딱 5분만 투자해 보세요. \n더 이상 주변 글자들 앞에서 머뭇거리거나 고민하지 않아도 됩니다. \n내 힘으로 주변 단어들을 직접 시원하게 읽어내고, 당당하게 주문하는 일상의 즐거움을 100% 누리게 도와드리겠습니다. \n\n오늘은 우리가 매일 마주치는 가장 흔한 글자들이 왜 자리를 바꾸면 카멜레온처럼 소리가 싹 변하는지, 그 숨겨진 소리 법칙을 다 알려드릴게요. 자, 지금 바로 출발합니다!\n\n💬 오늘 영상을 보시면서 가장 신기했거나 기억에 남는 규칙이 있다면 아래 댓글로 편하게 한 줄 남겨주세요. 제가 직접 확인하고, 응원의 하트 날려드리겠습니다! 늘 건강 유의하세요! ❤️\n\n#50대영어, #왕초보영어, #알파벳읽는법, #시니어영어, #기초영어회화, #간판영어, #파닉스예외, #5060영어, #성인영어과외, #혼자하는영어, #생활영어단어, #변신알파벳, #야매파닉스, #실버영어",
       "tags": [],
       "categoryId": "27",
@@ -3480,21 +3480,14 @@
   ],
   "classifications": {},
   "summary": {
-    "views": 9920,
-    "estimatedMinutesWatched": 2759,
+    "views": 9996,
+    "estimatedMinutesWatched": 2771,
     "averageViewDuration": 40,
-    "averageViewPercentage": 42.2,
-    "subscribersGained": 29,
+    "averageViewPercentage": 42.03,
+    "subscribersGained": 30,
     "subscribersLost": 2
   },
   "daily": [
-    {
-      "day": "2026-09-11",
-      "views": 2,
-      "estimatedMinutesWatched": 1,
-      "subscribersGained": 0,
-      "subscribersLost": 0
-    },
     {
       "day": "2026-09-12",
       "views": 6,
@@ -4110,20 +4103,27 @@
       "estimatedMinutesWatched": 204,
       "subscribersGained": 1,
       "subscribersLost": 0
+    },
+    {
+      "day": "2026-12-09",
+      "views": 78,
+      "estimatedMinutesWatched": 13,
+      "subscribersGained": 1,
+      "subscribersLost": 0
     }
   ],
   "contentTypes": [
     {
       "creatorContentType": "shorts",
-      "views": 9041,
-      "estimatedMinutesWatched": 1773,
-      "subscribersGained": 14,
+      "views": 9100,
+      "estimatedMinutesWatched": 1780,
+      "subscribersGained": 15,
       "subscribersLost": 0
     },
     {
       "creatorContentType": "videoOnDemand",
-      "views": 876,
-      "estimatedMinutesWatched": 985,
+      "views": 893,
+      "estimatedMinutesWatched": 991,
       "subscribersGained": 12,
       "subscribersLost": 0
     },
@@ -4145,33 +4145,33 @@
   "trafficSources": [
     {
       "insightTrafficSourceType": "SHORTS",
-      "views": 8345,
-      "estimatedMinutesWatched": 1615
+      "views": 8382,
+      "estimatedMinutesWatched": 1621
     },
     {
       "insightTrafficSourceType": "YT_SEARCH",
-      "views": 713,
+      "views": 718,
       "estimatedMinutesWatched": 153
     },
     {
       "insightTrafficSourceType": "SUBSCRIBER",
-      "views": 293,
-      "estimatedMinutesWatched": 125
+      "views": 304,
+      "estimatedMinutesWatched": 126
     },
     {
       "insightTrafficSourceType": "RELATED_VIDEO",
-      "views": 211,
-      "estimatedMinutesWatched": 641
+      "views": 213,
+      "estimatedMinutesWatched": 642
     },
     {
       "insightTrafficSourceType": "YT_OTHER_PAGE",
-      "views": 158,
+      "views": 157,
       "estimatedMinutesWatched": 50
     },
     {
       "insightTrafficSourceType": "YT_CHANNEL",
-      "views": 92,
-      "estimatedMinutesWatched": 81
+      "views": 110,
+      "estimatedMinutesWatched": 85
     },
     {
       "insightTrafficSourceType": "PLAYLIST",
@@ -4179,19 +4179,19 @@
       "estimatedMinutesWatched": 18
     },
     {
+      "insightTrafficSourceType": "NO_LINK_OTHER",
+      "views": 21,
+      "estimatedMinutesWatched": 8
+    },
+    {
       "insightTrafficSourceType": "NOTIFICATION",
       "views": 21,
       "estimatedMinutesWatched": 13
     },
     {
-      "insightTrafficSourceType": "NO_LINK_OTHER",
-      "views": 20,
-      "estimatedMinutesWatched": 8
-    },
-    {
       "insightTrafficSourceType": "EXT_URL",
       "views": 10,
-      "estimatedMinutesWatched": 20
+      "estimatedMinutesWatched": 19
     },
     {
       "insightTrafficSourceType": "SHORTS_CONTENT_LINKS",
@@ -4210,42 +4210,42 @@
     }
   ],
   "trafficSources7d": {
-    "startDate": "2026-12-03",
-    "endDate": "2026-12-09",
+    "startDate": "2026-12-04",
+    "endDate": "2026-12-10",
     "rows": [
       {
         "insightTrafficSourceType": "SHORTS",
-        "views": 2316,
-        "estimatedMinutesWatched": 278
+        "views": 2353,
+        "estimatedMinutesWatched": 285
       },
       {
         "insightTrafficSourceType": "YT_SEARCH",
-        "views": 97,
+        "views": 100,
         "estimatedMinutesWatched": 18
       },
       {
+        "insightTrafficSourceType": "YT_CHANNEL",
+        "views": 43,
+        "estimatedMinutesWatched": 9
+      },
+      {
         "insightTrafficSourceType": "YT_OTHER_PAGE",
-        "views": 28,
+        "views": 27,
         "estimatedMinutesWatched": 4
       },
       {
-        "insightTrafficSourceType": "YT_CHANNEL",
-        "views": 25,
-        "estimatedMinutesWatched": 5
-      },
-      {
         "insightTrafficSourceType": "SUBSCRIBER",
-        "views": 22,
-        "estimatedMinutesWatched": 3
+        "views": 25,
+        "estimatedMinutesWatched": 2
       },
       {
         "insightTrafficSourceType": "RELATED_VIDEO",
-        "views": 17,
-        "estimatedMinutesWatched": 64
+        "views": 18,
+        "estimatedMinutesWatched": 63
       },
       {
         "insightTrafficSourceType": "NO_LINK_OTHER",
-        "views": 3,
+        "views": 4,
         "estimatedMinutesWatched": 0
       },
       {
@@ -4256,6 +4256,11 @@
       {
         "insightTrafficSourceType": "NOTIFICATION",
         "views": 2,
+        "estimatedMinutesWatched": 0
+      },
+      {
+        "insightTrafficSourceType": "EXT_URL",
+        "views": 1,
         "estimatedMinutesWatched": 0
       }
     ]
@@ -4379,6 +4384,26 @@
       "url": "https://youtu.be/Ng6amm9qFrI"
     },
     {
+      "video": "fVY5BNQ7Ciw",
+      "views": 1247,
+      "estimatedMinutesWatched": 199,
+      "averageViewDuration": 21,
+      "averageViewPercentage": 53.449999999999996,
+      "subscribersGained": 2,
+      "subscribersLost": 0,
+      "likes": 7,
+      "comments": 1,
+      "title": "버튼과 커튼, 원어민은 '트'를 아예 안 읽고 코로 넘깁니다",
+      "publishedAt": "2026-12-08T11:00:14Z",
+      "thumbnail": "https://i.ytimg.com/vi/fVY5BNQ7Ciw/maxresdefault.jpg",
+      "durationSeconds": 41,
+      "creatorContentType": "SHORTS",
+      "subscriberNet": 2,
+      "subscribersPerThousandViews": 1.6038492381716118,
+      "classification": null,
+      "url": "https://youtu.be/fVY5BNQ7Ciw"
+    },
+    {
       "video": "bQNoYraxFY8",
       "views": 1222,
       "estimatedMinutesWatched": 264,
@@ -4417,26 +4442,6 @@
       "subscribersPerThousandViews": 0.823045267489712,
       "classification": null,
       "url": "https://youtu.be/YKaokru2ugg"
-    },
-    {
-      "video": "fVY5BNQ7Ciw",
-      "views": 1203,
-      "estimatedMinutesWatched": 192,
-      "averageViewDuration": 21,
-      "averageViewPercentage": 52.96999999999999,
-      "subscribersGained": 1,
-      "subscribersLost": 0,
-      "likes": 6,
-      "comments": 1,
-      "title": "버튼과 커튼, 원어민은 '트'를 아예 안 읽고 코로 넘깁니다",
-      "publishedAt": "2026-12-08T11:00:14Z",
-      "thumbnail": "https://i.ytimg.com/vi/fVY5BNQ7Ciw/maxresdefault.jpg",
-      "durationSeconds": 41,
-      "creatorContentType": "SHORTS",
-      "subscriberNet": 1,
-      "subscribersPerThousandViews": 0.8312551953449709,
-      "classification": null,
-      "url": "https://youtu.be/fVY5BNQ7Ciw"
     },
     {
       "video": "blowoldSorE",
@@ -4500,10 +4505,10 @@
     },
     {
       "video": "ROks87qezuU",
-      "views": 219,
+      "views": 220,
       "estimatedMinutesWatched": 368,
-      "averageViewDuration": 161,
-      "averageViewPercentage": 38.96,
+      "averageViewDuration": 160,
+      "averageViewPercentage": 38.71,
       "subscribersGained": 7,
       "subscribersLost": 0,
       "likes": 5,
@@ -4514,7 +4519,7 @@
       "durationSeconds": 415,
       "creatorContentType": "VIDEO_ON_DEMAND",
       "subscriberNet": 7,
-      "subscribersPerThousandViews": 31.963470319634702,
+      "subscribersPerThousandViews": 31.818181818181817,
       "classification": null,
       "url": "https://youtu.be/ROks87qezuU"
     },
@@ -4580,10 +4585,10 @@
     },
     {
       "video": "91aunP3N8mQ",
-      "views": 35,
-      "estimatedMinutesWatched": 44,
-      "averageViewDuration": 141,
-      "averageViewPercentage": 33.92,
+      "views": 40,
+      "estimatedMinutesWatched": 45,
+      "averageViewDuration": 128,
+      "averageViewPercentage": 30.94,
       "subscribersGained": 0,
       "subscribersLost": 0,
       "likes": 0,
@@ -4640,10 +4645,10 @@
     },
     {
       "video": "d9ywtP-2i2U",
-      "views": 24,
-      "estimatedMinutesWatched": 20,
-      "averageViewDuration": 94,
-      "averageViewPercentage": 25.03,
+      "views": 32,
+      "estimatedMinutesWatched": 21,
+      "averageViewDuration": 89,
+      "averageViewPercentage": 23.76,
       "subscribersGained": 0,
       "subscribersLost": 0,
       "likes": 1,
@@ -4760,7 +4765,7 @@
     },
     {
       "video": "pghOYvcjpIg",
-      "views": 15,
+      "views": 16,
       "estimatedMinutesWatched": 3,
       "averageViewDuration": 26,
       "averageViewPercentage": 51.93,
@@ -4839,26 +4844,6 @@
       "url": "https://youtu.be/--Ajwp-UvIk"
     },
     {
-      "video": "5MiM1tIpQQk",
-      "views": 13,
-      "estimatedMinutesWatched": 3,
-      "averageViewDuration": 27,
-      "averageViewPercentage": 52.019999999999996,
-      "subscribersGained": 0,
-      "subscribersLost": 0,
-      "likes": 1,
-      "comments": 0,
-      "title": "TREASURE를 ‘트레처’라고 읽으면 틀립니다 #영어발음 #shorts",
-      "publishedAt": "2026-08-13T13:55:16Z",
-      "thumbnail": "https://i.ytimg.com/vi/5MiM1tIpQQk/maxresdefault.jpg",
-      "durationSeconds": 53,
-      "creatorContentType": "SHORTS",
-      "subscriberNet": 0,
-      "subscribersPerThousandViews": 0,
-      "classification": null,
-      "url": "https://youtu.be/5MiM1tIpQQk"
-    },
-    {
       "video": "a4E6XlTbTW0",
       "views": 13,
       "estimatedMinutesWatched": 17,
@@ -4899,8 +4884,28 @@
       "url": "https://youtu.be/r7QQlVQtA1Y"
     },
     {
-      "video": "IfK4Itzgt6o",
+      "video": "5MiM1tIpQQk",
       "views": 12,
+      "estimatedMinutesWatched": 2,
+      "averageViewDuration": 22,
+      "averageViewPercentage": 42.08,
+      "subscribersGained": 0,
+      "subscribersLost": 0,
+      "likes": 1,
+      "comments": 0,
+      "title": "TREASURE를 ‘트레처’라고 읽으면 틀립니다 #영어발음 #shorts",
+      "publishedAt": "2026-08-13T13:55:16Z",
+      "thumbnail": "https://i.ytimg.com/vi/5MiM1tIpQQk/maxresdefault.jpg",
+      "durationSeconds": 53,
+      "creatorContentType": "SHORTS",
+      "subscriberNet": 0,
+      "subscribersPerThousandViews": 0,
+      "classification": null,
+      "url": "https://youtu.be/5MiM1tIpQQk"
+    },
+    {
+      "video": "IfK4Itzgt6o",
+      "views": 11,
       "estimatedMinutesWatched": 1,
       "averageViewDuration": 19,
       "averageViewPercentage": 37.66,
@@ -5079,6 +5084,26 @@
       "url": "https://youtu.be/7qSWJZqV14o"
     },
     {
+      "video": "LgEmfyQ41NI",
+      "views": 7,
+      "estimatedMinutesWatched": 0,
+      "averageViewDuration": 12,
+      "averageViewPercentage": 37.67,
+      "subscribersGained": 0,
+      "subscribersLost": 0,
+      "likes": 0,
+      "comments": 0,
+      "title": "50대, 영어를 다시 시작했습니다",
+      "publishedAt": "2026-06-21T15:52:40Z",
+      "thumbnail": "https://i.ytimg.com/vi/LgEmfyQ41NI/maxresdefault.jpg",
+      "durationSeconds": 34,
+      "creatorContentType": "SHORTS",
+      "subscriberNet": 0,
+      "subscribersPerThousandViews": 0,
+      "classification": null,
+      "url": "https://youtu.be/LgEmfyQ41NI"
+    },
+    {
       "video": "jRoYudL30DE",
       "views": 7,
       "estimatedMinutesWatched": 15,
@@ -5119,24 +5144,44 @@
       "url": "https://youtu.be/6ojF8F0dJ2E"
     },
     {
-      "video": "LgEmfyQ41NI",
+      "video": "7GJ6Iiy_THk",
       "views": 6,
       "estimatedMinutesWatched": 0,
-      "averageViewDuration": 12,
-      "averageViewPercentage": 37.67,
+      "averageViewDuration": 19,
+      "averageViewPercentage": 68.39,
       "subscribersGained": 0,
       "subscribersLost": 0,
-      "likes": 0,
+      "likes": 1,
       "comments": 0,
-      "title": "50대, 영어를 다시 시작했습니다",
-      "publishedAt": "2026-06-21T15:52:40Z",
-      "thumbnail": "https://i.ytimg.com/vi/LgEmfyQ41NI/maxresdefault.jpg",
-      "durationSeconds": 34,
+      "title": "H는 에이치가 아닙니다? #50대영어 #영어공부 #영어독학 #50대영어 #영어공부 #영어독학 #영어초보 #파닉스 #영어초보 #파닉스",
+      "publishedAt": "2026-06-23T12:19:14Z",
+      "thumbnail": "https://i.ytimg.com/vi/7GJ6Iiy_THk/maxresdefault.jpg",
+      "durationSeconds": 29,
       "creatorContentType": "SHORTS",
       "subscriberNet": 0,
       "subscribersPerThousandViews": 0,
       "classification": null,
-      "url": "https://youtu.be/LgEmfyQ41NI"
+      "url": "https://youtu.be/7GJ6Iiy_THk"
+    },
+    {
+      "video": "JOyI0DWGzEM",
+      "views": 6,
+      "estimatedMinutesWatched": 16,
+      "averageViewDuration": 166,
+      "averageViewPercentage": 60.47,
+      "subscribersGained": 0,
+      "subscribersLost": 0,
+      "likes": 1,
+      "comments": 0,
+      "title": "영어 기초 배우기 | 왜 CAKE는 케이크일까? #영어기초,#영어읽기,#영어공부,#알파벳소리,#영어발음,#영어왕초보,#기초영어,#중년영어,#영어배우기,#영어독학",
+      "publishedAt": "2026-06-30T21:00:38Z",
+      "thumbnail": "https://i.ytimg.com/vi/JOyI0DWGzEM/maxresdefault.jpg",
+      "durationSeconds": 276,
+      "creatorContentType": "VIDEO_ON_DEMAND",
+      "subscriberNet": 0,
+      "subscribersPerThousandViews": 0,
+      "classification": null,
+      "url": "https://youtu.be/JOyI0DWGzEM"
     },
     {
       "video": "beKA35yvxdk",
@@ -5177,6 +5222,26 @@
       "subscribersPerThousandViews": 0,
       "classification": null,
       "url": "https://youtu.be/dqUv-iFpy2g"
+    },
+    {
+      "video": "hsqsL6vneCk",
+      "views": 6,
+      "estimatedMinutesWatched": 0,
+      "averageViewDuration": 27,
+      "averageViewPercentage": 119.59,
+      "subscribersGained": 0,
+      "subscribersLost": 0,
+      "likes": 1,
+      "comments": 0,
+      "title": "X는 어떻게 읽을까요 X가 앞에 올 때 #영어초보 #영어 #파닉스 #영어초보 #영어 #파닉스 #영어공부",
+      "publishedAt": "2026-06-26T13:00:07Z",
+      "thumbnail": "https://i.ytimg.com/vi/hsqsL6vneCk/maxresdefault.jpg",
+      "durationSeconds": 23,
+      "creatorContentType": "SHORTS",
+      "subscriberNet": 0,
+      "subscribersPerThousandViews": 0,
+      "classification": null,
+      "url": "https://youtu.be/hsqsL6vneCk"
     },
     {
       "video": "nVrCk8IZFGA",
@@ -5279,6 +5344,26 @@
       "url": "https://youtu.be/2lae1vhl53s"
     },
     {
+      "video": "2xir5cjFcsg",
+      "views": 5,
+      "estimatedMinutesWatched": 0,
+      "averageViewDuration": 17,
+      "averageViewPercentage": 76.74,
+      "subscribersGained": 0,
+      "subscribersLost": 0,
+      "likes": 1,
+      "comments": 0,
+      "title": "Y는 어떻게 읽을까요? | Y가 뒤에 올 때 #영어초보 #영어 #영어인강 #영어초보 #영어 #영어인강",
+      "publishedAt": "2026-06-26T16:00:09Z",
+      "thumbnail": "https://i.ytimg.com/vi/2xir5cjFcsg/maxresdefault.jpg",
+      "durationSeconds": 23,
+      "creatorContentType": "SHORTS",
+      "subscriberNet": 0,
+      "subscribersPerThousandViews": 0,
+      "classification": null,
+      "url": "https://youtu.be/2xir5cjFcsg"
+    },
+    {
       "video": "3PkSwrFIcRE",
       "views": 5,
       "estimatedMinutesWatched": 3,
@@ -5297,6 +5382,26 @@
       "subscribersPerThousandViews": 0,
       "classification": null,
       "url": "https://youtu.be/3PkSwrFIcRE"
+    },
+    {
+      "video": "51fLblzetS0",
+      "views": 5,
+      "estimatedMinutesWatched": 0,
+      "averageViewDuration": 29,
+      "averageViewPercentage": 100.34,
+      "subscribersGained": 0,
+      "subscribersLost": 0,
+      "likes": 1,
+      "comments": 0,
+      "title": "I는 아이가 아닙니다? #50대영어 #영어공부 #영어독학 #50대영어 #영어공부 #영어독학 #영어초보 #파닉스 #영어초보 #파닉스",
+      "publishedAt": "2026-06-23T13:00:28Z",
+      "thumbnail": "https://i.ytimg.com/vi/51fLblzetS0/maxresdefault.jpg",
+      "durationSeconds": 29,
+      "creatorContentType": "SHORTS",
+      "subscriberNet": 0,
+      "subscribersPerThousandViews": 0,
+      "classification": null,
+      "url": "https://youtu.be/51fLblzetS0"
     },
     {
       "video": "c7Mp5L8HSXE",
@@ -5359,64 +5464,24 @@
       "url": "https://youtu.be/ewv3GcXNLsE"
     },
     {
-      "video": "hsqsL6vneCk",
-      "views": 5,
-      "estimatedMinutesWatched": 0,
-      "averageViewDuration": 27,
-      "averageViewPercentage": 119.59,
-      "subscribersGained": 0,
-      "subscribersLost": 0,
-      "likes": 1,
-      "comments": 0,
-      "title": "X는 어떻게 읽을까요 X가 앞에 올 때 #영어초보 #영어 #파닉스 #영어초보 #영어 #파닉스 #영어공부",
-      "publishedAt": "2026-06-26T13:00:07Z",
-      "thumbnail": "https://i.ytimg.com/vi/hsqsL6vneCk/maxresdefault.jpg",
-      "durationSeconds": 23,
-      "creatorContentType": "SHORTS",
-      "subscriberNet": 0,
-      "subscribersPerThousandViews": 0,
-      "classification": null,
-      "url": "https://youtu.be/hsqsL6vneCk"
-    },
-    {
-      "video": "2xir5cjFcsg",
+      "video": "4LQ9epVVahA",
       "views": 4,
       "estimatedMinutesWatched": 0,
-      "averageViewDuration": 17,
-      "averageViewPercentage": 76.74,
+      "averageViewDuration": 20,
+      "averageViewPercentage": 33.38,
       "subscribersGained": 0,
       "subscribersLost": 0,
-      "likes": 1,
+      "likes": 0,
       "comments": 0,
-      "title": "Y는 어떻게 읽을까요? | Y가 뒤에 올 때 #영어초보 #영어 #영어인강 #영어초보 #영어 #영어인강",
-      "publishedAt": "2026-06-26T16:00:09Z",
-      "thumbnail": "https://i.ytimg.com/vi/2xir5cjFcsg/maxresdefault.jpg",
-      "durationSeconds": 23,
+      "title": "영어 읽기 실력, C와 K 10초 만에 확인하기 ⏱️ #영어공부 #테스트 #쇼츠 #파닉스",
+      "publishedAt": "2026-07-12T03:33:59Z",
+      "thumbnail": "https://i.ytimg.com/vi/4LQ9epVVahA/maxresdefault.jpg",
+      "durationSeconds": 60,
       "creatorContentType": "SHORTS",
       "subscriberNet": 0,
       "subscribersPerThousandViews": 0,
       "classification": null,
-      "url": "https://youtu.be/2xir5cjFcsg"
-    },
-    {
-      "video": "7GJ6Iiy_THk",
-      "views": 4,
-      "estimatedMinutesWatched": 0,
-      "averageViewDuration": 19,
-      "averageViewPercentage": 68.39,
-      "subscribersGained": 0,
-      "subscribersLost": 0,
-      "likes": 1,
-      "comments": 0,
-      "title": "H는 에이치가 아닙니다? #50대영어 #영어공부 #영어독학 #50대영어 #영어공부 #영어독학 #영어초보 #파닉스 #영어초보 #파닉스",
-      "publishedAt": "2026-06-23T12:19:14Z",
-      "thumbnail": "https://i.ytimg.com/vi/7GJ6Iiy_THk/maxresdefault.jpg",
-      "durationSeconds": 29,
-      "creatorContentType": "SHORTS",
-      "subscriberNet": 0,
-      "subscribersPerThousandViews": 0,
-      "classification": null,
-      "url": "https://youtu.be/7GJ6Iiy_THk"
+      "url": "https://youtu.be/4LQ9epVVahA"
     },
     {
       "video": "7LrJxl9Mzi0",
@@ -5457,6 +5522,26 @@
       "subscribersPerThousandViews": 0,
       "classification": null,
       "url": "https://youtu.be/AcNSDMpkR_A"
+    },
+    {
+      "video": "GlOrcx3y1rE",
+      "views": 4,
+      "estimatedMinutesWatched": 0,
+      "averageViewDuration": 22,
+      "averageViewPercentage": 65.29,
+      "subscribersGained": 0,
+      "subscribersLost": 0,
+      "likes": 0,
+      "comments": 0,
+      "title": "G는 '지'가 아닙니다? #50대영어 #영어공부 #영어독학 #50대영어 #영어공부 #영어독학 #영어초보 #파닉스 #영어초보 #파닉스",
+      "publishedAt": "2026-06-23T10:11:52Z",
+      "thumbnail": "https://i.ytimg.com/vi/GlOrcx3y1rE/maxresdefault.jpg",
+      "durationSeconds": 34,
+      "creatorContentType": "SHORTS",
+      "subscriberNet": 0,
+      "subscribersPerThousandViews": 0,
+      "classification": null,
+      "url": "https://youtu.be/GlOrcx3y1rE"
     },
     {
       "video": "Ha_7wdnFNmo",
@@ -5559,6 +5644,26 @@
       "url": "https://youtu.be/kfVJAJTmLpU"
     },
     {
+      "video": "qf38zv-SVNo",
+      "views": 4,
+      "estimatedMinutesWatched": 0,
+      "averageViewDuration": 6,
+      "averageViewPercentage": 15.109999999999998,
+      "subscribersGained": 0,
+      "subscribersLost": 0,
+      "likes": 0,
+      "comments": 0,
+      "title": "A는 에이가 아닙니다? | Apple로 배우는 영어 첫걸음 #50대영어 #영어공부 #영어독학 #영어초보 #파닉스",
+      "publishedAt": "2026-06-22T01:03:47Z",
+      "thumbnail": "https://i.ytimg.com/vi/qf38zv-SVNo/maxresdefault.jpg",
+      "durationSeconds": 46,
+      "creatorContentType": "SHORTS",
+      "subscriberNet": 0,
+      "subscribersPerThousandViews": 0,
+      "classification": null,
+      "url": "https://youtu.be/qf38zv-SVNo"
+    },
+    {
       "video": "-UHrFcMRsEY",
       "views": 3,
       "estimatedMinutesWatched": 0,
@@ -5639,26 +5744,6 @@
       "url": "https://youtu.be/1EtmmvExoLg"
     },
     {
-      "video": "4LQ9epVVahA",
-      "views": 3,
-      "estimatedMinutesWatched": 0,
-      "averageViewDuration": 18,
-      "averageViewPercentage": 30.260000000000005,
-      "subscribersGained": 0,
-      "subscribersLost": 0,
-      "likes": 0,
-      "comments": 0,
-      "title": "영어 읽기 실력, C와 K 10초 만에 확인하기 ⏱️ #영어공부 #테스트 #쇼츠 #파닉스",
-      "publishedAt": "2026-07-12T03:33:59Z",
-      "thumbnail": "https://i.ytimg.com/vi/4LQ9epVVahA/maxresdefault.jpg",
-      "durationSeconds": 60,
-      "creatorContentType": "SHORTS",
-      "subscriberNet": 0,
-      "subscribersPerThousandViews": 0,
-      "classification": null,
-      "url": "https://youtu.be/4LQ9epVVahA"
-    },
-    {
       "video": "FK-JWJ_7vq4",
       "views": 3,
       "estimatedMinutesWatched": 1,
@@ -5677,46 +5762,6 @@
       "subscribersPerThousandViews": 0,
       "classification": null,
       "url": "https://youtu.be/FK-JWJ_7vq4"
-    },
-    {
-      "video": "GlOrcx3y1rE",
-      "views": 3,
-      "estimatedMinutesWatched": 0,
-      "averageViewDuration": 22,
-      "averageViewPercentage": 65.29,
-      "subscribersGained": 0,
-      "subscribersLost": 0,
-      "likes": 0,
-      "comments": 0,
-      "title": "G는 '지'가 아닙니다? #50대영어 #영어공부 #영어독학 #50대영어 #영어공부 #영어독학 #영어초보 #파닉스 #영어초보 #파닉스",
-      "publishedAt": "2026-06-23T10:11:52Z",
-      "thumbnail": "https://i.ytimg.com/vi/GlOrcx3y1rE/maxresdefault.jpg",
-      "durationSeconds": 34,
-      "creatorContentType": "SHORTS",
-      "subscriberNet": 0,
-      "subscribersPerThousandViews": 0,
-      "classification": null,
-      "url": "https://youtu.be/GlOrcx3y1rE"
-    },
-    {
-      "video": "JOyI0DWGzEM",
-      "views": 3,
-      "estimatedMinutesWatched": 13,
-      "averageViewDuration": 262,
-      "averageViewPercentage": 95.1,
-      "subscribersGained": 0,
-      "subscribersLost": 0,
-      "likes": 1,
-      "comments": 0,
-      "title": "영어 기초 배우기 | 왜 CAKE는 케이크일까? #영어기초,#영어읽기,#영어공부,#알파벳소리,#영어발음,#영어왕초보,#기초영어,#중년영어,#영어배우기,#영어독학",
-      "publishedAt": "2026-06-30T21:00:38Z",
-      "thumbnail": "https://i.ytimg.com/vi/JOyI0DWGzEM/maxresdefault.jpg",
-      "durationSeconds": 276,
-      "creatorContentType": "VIDEO_ON_DEMAND",
-      "subscriberNet": 0,
-      "subscribersPerThousandViews": 0,
-      "classification": null,
-      "url": "https://youtu.be/JOyI0DWGzEM"
     },
     {
       "video": "Zh8_xYi_Gu0",
@@ -5757,6 +5802,26 @@
       "subscribersPerThousandViews": 0,
       "classification": null,
       "url": "https://youtu.be/a1d1lxLd68k"
+    },
+    {
+      "video": "dwe9WPIHi5k",
+      "views": 3,
+      "estimatedMinutesWatched": 0,
+      "averageViewDuration": 32,
+      "averageViewPercentage": 97.58,
+      "subscribersGained": 0,
+      "subscribersLost": 0,
+      "likes": 1,
+      "comments": 0,
+      "title": "J는 제이가 아닙니다? #50대영어 #영어공부 #영어독학 #영어초보 #파닉스 #영어초보 #파닉스",
+      "publishedAt": "2026-06-23T14:00:32Z",
+      "thumbnail": "https://i.ytimg.com/vi/dwe9WPIHi5k/maxresdefault.jpg",
+      "durationSeconds": 33,
+      "creatorContentType": "SHORTS",
+      "subscriberNet": 0,
+      "subscribersPerThousandViews": 0,
+      "classification": null,
+      "url": "https://youtu.be/dwe9WPIHi5k"
     },
     {
       "video": "k8T7chDCj3Q",
@@ -5839,26 +5904,6 @@
       "url": "https://youtu.be/1BslXwjEbOI"
     },
     {
-      "video": "51fLblzetS0",
-      "views": 2,
-      "estimatedMinutesWatched": 0,
-      "averageViewDuration": 29,
-      "averageViewPercentage": 100.34,
-      "subscribersGained": 0,
-      "subscribersLost": 0,
-      "likes": 1,
-      "comments": 0,
-      "title": "I는 아이가 아닙니다? #50대영어 #영어공부 #영어독학 #50대영어 #영어공부 #영어독학 #영어초보 #파닉스 #영어초보 #파닉스",
-      "publishedAt": "2026-06-23T13:00:28Z",
-      "thumbnail": "https://i.ytimg.com/vi/51fLblzetS0/maxresdefault.jpg",
-      "durationSeconds": 29,
-      "creatorContentType": "SHORTS",
-      "subscriberNet": 0,
-      "subscribersPerThousandViews": 0,
-      "classification": null,
-      "url": "https://youtu.be/51fLblzetS0"
-    },
-    {
       "video": "BLinHY3p4yc",
       "views": 2,
       "estimatedMinutesWatched": 0,
@@ -5877,6 +5922,26 @@
       "subscribersPerThousandViews": 0,
       "classification": null,
       "url": "https://youtu.be/BLinHY3p4yc"
+    },
+    {
+      "video": "FwBboz1jenA",
+      "views": 2,
+      "estimatedMinutesWatched": 0,
+      "averageViewDuration": 20,
+      "averageViewPercentage": 97.24,
+      "subscribersGained": 0,
+      "subscribersLost": 0,
+      "likes": 0,
+      "comments": 0,
+      "title": "CELEBRATE, 강세 위치 1초 안에 맞힐 수 있나요? ⏱️ #shorts #영어공부 #영어발음",
+      "publishedAt": "2026-08-08T12:53:41Z",
+      "thumbnail": "https://i.ytimg.com/vi/FwBboz1jenA/maxresdefault.jpg",
+      "durationSeconds": 21,
+      "creatorContentType": "SHORTS",
+      "subscriberNet": 0,
+      "subscribersPerThousandViews": 0,
+      "classification": null,
+      "url": "https://youtu.be/FwBboz1jenA"
     },
     {
       "video": "XrjSTAggQc8",
@@ -5939,26 +6004,6 @@
       "url": "https://youtu.be/oZUhK2YKW8w"
     },
     {
-      "video": "qf38zv-SVNo",
-      "views": 2,
-      "estimatedMinutesWatched": 0,
-      "averageViewDuration": 6,
-      "averageViewPercentage": 13.91,
-      "subscribersGained": 0,
-      "subscribersLost": 0,
-      "likes": 0,
-      "comments": 0,
-      "title": "A는 에이가 아닙니다? | Apple로 배우는 영어 첫걸음 #50대영어 #영어공부 #영어독학 #영어초보 #파닉스",
-      "publishedAt": "2026-06-22T01:03:47Z",
-      "thumbnail": "https://i.ytimg.com/vi/qf38zv-SVNo/maxresdefault.jpg",
-      "durationSeconds": 46,
-      "creatorContentType": "SHORTS",
-      "subscriberNet": 0,
-      "subscribersPerThousandViews": 0,
-      "classification": null,
-      "url": "https://youtu.be/qf38zv-SVNo"
-    },
-    {
       "video": "tFe-cB__uns",
       "views": 2,
       "estimatedMinutesWatched": 1,
@@ -6019,6 +6064,26 @@
       "url": "https://youtu.be/wHoTmrRbf6k"
     },
     {
+      "video": "xVXqGbOHpbM",
+      "views": 2,
+      "estimatedMinutesWatched": 0,
+      "averageViewDuration": 46,
+      "averageViewPercentage": 97.29,
+      "subscribersGained": 0,
+      "subscribersLost": 0,
+      "likes": 0,
+      "comments": 0,
+      "title": "B는 무슨 소리일까요? | Ball로 배우는 영어 첫걸음 #50대영어 #영어공부 #영어독학 #50대영어 #영어공부 #영어독학 #영어초보 #파닉스 #영어초보 #파닉스",
+      "publishedAt": "2026-06-22T06:19:46Z",
+      "thumbnail": "https://i.ytimg.com/vi/xVXqGbOHpbM/maxresdefault.jpg",
+      "durationSeconds": 48,
+      "creatorContentType": "SHORTS",
+      "subscriberNet": 0,
+      "subscribersPerThousandViews": 0,
+      "classification": null,
+      "url": "https://youtu.be/xVXqGbOHpbM"
+    },
+    {
       "video": "yu9jZesTwYs",
       "views": 2,
       "estimatedMinutesWatched": 0,
@@ -6077,26 +6142,6 @@
       "subscribersPerThousandViews": 0,
       "classification": null,
       "url": "https://youtu.be/4EGKRM-m77w"
-    },
-    {
-      "video": "FwBboz1jenA",
-      "views": 1,
-      "estimatedMinutesWatched": 0,
-      "averageViewDuration": 20,
-      "averageViewPercentage": 97.24,
-      "subscribersGained": 0,
-      "subscribersLost": 0,
-      "likes": 0,
-      "comments": 0,
-      "title": "CELEBRATE, 강세 위치 1초 안에 맞힐 수 있나요? ⏱️ #shorts #영어공부 #영어발음",
-      "publishedAt": "2026-08-08T12:53:41Z",
-      "thumbnail": "https://i.ytimg.com/vi/FwBboz1jenA/maxresdefault.jpg",
-      "durationSeconds": 21,
-      "creatorContentType": "SHORTS",
-      "subscriberNet": 0,
-      "subscribersPerThousandViews": 0,
-      "classification": null,
-      "url": "https://youtu.be/FwBboz1jenA"
     },
     {
       "video": "KpVpLURLtzo",
@@ -6199,26 +6244,6 @@
       "url": "https://youtu.be/d7lre1PlsEo"
     },
     {
-      "video": "dwe9WPIHi5k",
-      "views": 1,
-      "estimatedMinutesWatched": 0,
-      "averageViewDuration": 32,
-      "averageViewPercentage": 97.58,
-      "subscribersGained": 0,
-      "subscribersLost": 0,
-      "likes": 1,
-      "comments": 0,
-      "title": "J는 제이가 아닙니다? #50대영어 #영어공부 #영어독학 #영어초보 #파닉스 #영어초보 #파닉스",
-      "publishedAt": "2026-06-23T14:00:32Z",
-      "thumbnail": "https://i.ytimg.com/vi/dwe9WPIHi5k/maxresdefault.jpg",
-      "durationSeconds": 33,
-      "creatorContentType": "SHORTS",
-      "subscriberNet": 0,
-      "subscribersPerThousandViews": 0,
-      "classification": null,
-      "url": "https://youtu.be/dwe9WPIHi5k"
-    },
-    {
       "video": "l_9PYWiORjE",
       "views": 1,
       "estimatedMinutesWatched": 0,
@@ -6257,26 +6282,6 @@
       "subscribersPerThousandViews": 0,
       "classification": null,
       "url": "https://youtu.be/qb-vO3Qubec"
-    },
-    {
-      "video": "xVXqGbOHpbM",
-      "views": 1,
-      "estimatedMinutesWatched": 0,
-      "averageViewDuration": 46,
-      "averageViewPercentage": 97.29,
-      "subscribersGained": 0,
-      "subscribersLost": 0,
-      "likes": 0,
-      "comments": 0,
-      "title": "B는 무슨 소리일까요? | Ball로 배우는 영어 첫걸음 #50대영어 #영어공부 #영어독학 #50대영어 #영어공부 #영어독학 #영어초보 #파닉스 #영어초보 #파닉스",
-      "publishedAt": "2026-06-22T06:19:46Z",
-      "thumbnail": "https://i.ytimg.com/vi/xVXqGbOHpbM/maxresdefault.jpg",
-      "durationSeconds": 48,
-      "creatorContentType": "SHORTS",
-      "subscriberNet": 0,
-      "subscribersPerThousandViews": 0,
-      "classification": null,
-      "url": "https://youtu.be/xVXqGbOHpbM"
     }
   ],
   "topVideos": [
@@ -6321,6 +6326,26 @@
       "url": "https://youtu.be/Ng6amm9qFrI"
     },
     {
+      "video": "fVY5BNQ7Ciw",
+      "views": 1247,
+      "estimatedMinutesWatched": 199,
+      "averageViewDuration": 21,
+      "averageViewPercentage": 53.449999999999996,
+      "subscribersGained": 2,
+      "subscribersLost": 0,
+      "likes": 7,
+      "comments": 1,
+      "title": "버튼과 커튼, 원어민은 '트'를 아예 안 읽고 코로 넘깁니다",
+      "publishedAt": "2026-12-08T11:00:14Z",
+      "thumbnail": "https://i.ytimg.com/vi/fVY5BNQ7Ciw/maxresdefault.jpg",
+      "durationSeconds": 41,
+      "creatorContentType": "SHORTS",
+      "subscriberNet": 2,
+      "subscribersPerThousandViews": 1.6038492381716118,
+      "classification": null,
+      "url": "https://youtu.be/fVY5BNQ7Ciw"
+    },
+    {
       "video": "bQNoYraxFY8",
       "views": 1222,
       "estimatedMinutesWatched": 264,
@@ -6359,26 +6384,6 @@
       "subscribersPerThousandViews": 0.823045267489712,
       "classification": null,
       "url": "https://youtu.be/YKaokru2ugg"
-    },
-    {
-      "video": "fVY5BNQ7Ciw",
-      "views": 1203,
-      "estimatedMinutesWatched": 192,
-      "averageViewDuration": 21,
-      "averageViewPercentage": 52.96999999999999,
-      "subscribersGained": 1,
-      "subscribersLost": 0,
-      "likes": 6,
-      "comments": 1,
-      "title": "버튼과 커튼, 원어민은 '트'를 아예 안 읽고 코로 넘깁니다",
-      "publishedAt": "2026-12-08T11:00:14Z",
-      "thumbnail": "https://i.ytimg.com/vi/fVY5BNQ7Ciw/maxresdefault.jpg",
-      "durationSeconds": 41,
-      "creatorContentType": "SHORTS",
-      "subscriberNet": 1,
-      "subscribersPerThousandViews": 0.8312551953449709,
-      "classification": null,
-      "url": "https://youtu.be/fVY5BNQ7Ciw"
     },
     {
       "video": "blowoldSorE",
@@ -6442,10 +6447,10 @@
     },
     {
       "video": "ROks87qezuU",
-      "views": 219,
+      "views": 220,
       "estimatedMinutesWatched": 368,
-      "averageViewDuration": 161,
-      "averageViewPercentage": 38.96,
+      "averageViewDuration": 160,
+      "averageViewPercentage": 38.71,
       "subscribersGained": 7,
       "subscribersLost": 0,
       "likes": 5,
@@ -6456,7 +6461,7 @@
       "durationSeconds": 415,
       "creatorContentType": "VIDEO_ON_DEMAND",
       "subscriberNet": 7,
-      "subscribersPerThousandViews": 31.963470319634702,
+      "subscribersPerThousandViews": 31.818181818181817,
       "classification": null,
       "url": "https://youtu.be/ROks87qezuU"
     },
@@ -6522,10 +6527,10 @@
     },
     {
       "video": "91aunP3N8mQ",
-      "views": 35,
-      "estimatedMinutesWatched": 44,
-      "averageViewDuration": 141,
-      "averageViewPercentage": 33.92,
+      "views": 40,
+      "estimatedMinutesWatched": 45,
+      "averageViewDuration": 128,
+      "averageViewPercentage": 30.94,
       "subscribersGained": 0,
       "subscribersLost": 0,
       "likes": 0,
@@ -6594,16 +6599,16 @@
       "classification": {},
       "confidence": "medium",
       "metrics": {
-        "views": 219,
-        "averageViewPercentage": 38.96,
+        "views": 220,
+        "averageViewPercentage": 38.71,
         "subscriberNet": 0,
         "subscribersPerThousandViews": 0,
-        "evidenceViews": 219,
-        "weightedRetention": 38.96,
+        "evidenceViews": 220,
+        "weightedRetention": 38.71,
         "evidenceSubscribers": 7,
-        "evidenceSubscriberRate": 31.963470319634702
+        "evidenceSubscriberRate": 31.818181818181817
       },
-      "reason": "근거 조회수 219 · 가중 시청률 39.0%"
+      "reason": "근거 조회수 220 · 가중 시청률 38.7%"
     },
     {
       "rank": 2,
@@ -6745,7 +6750,7 @@
     },
     {
       "rank": 8,
-      "score": 34,
+      "score": 35,
       "videoId": "91aunP3N8mQ",
       "title": "원어민이 F와 P를 0.1초 만에 구별하는 법 | F vs P 24쌍 반복 듣기",
       "url": "https://youtu.be/91aunP3N8mQ",
@@ -6755,20 +6760,20 @@
       "classification": {},
       "confidence": "low",
       "metrics": {
-        "views": 35,
-        "averageViewPercentage": 33.92,
+        "views": 40,
+        "averageViewPercentage": 30.94,
         "subscriberNet": 0,
         "subscribersPerThousandViews": 0,
-        "evidenceViews": 35,
-        "weightedRetention": 33.92,
+        "evidenceViews": 40,
+        "weightedRetention": 30.940000000000005,
         "evidenceSubscribers": 0,
         "evidenceSubscriberRate": 0
       },
-      "reason": "근거 조회수 35 · 가중 시청률 33.9% · 표본 부족"
+      "reason": "근거 조회수 40 · 가중 시청률 30.9% · 표본 부족"
     },
     {
       "rank": 9,
-      "score": 31,
+      "score": 33,
       "videoId": "d9ywtP-2i2U",
       "title": "평생 초콜릿·비타민이라 읽었는데… 원어민 영어 발음은 아예 딴 단어",
       "url": "https://youtu.be/d9ywtP-2i2U",
@@ -6778,16 +6783,16 @@
       "classification": {},
       "confidence": "low",
       "metrics": {
-        "views": 24,
-        "averageViewPercentage": 25.03,
+        "views": 32,
+        "averageViewPercentage": 23.76,
         "subscriberNet": 0,
         "subscribersPerThousandViews": 0,
-        "evidenceViews": 24,
-        "weightedRetention": 25.03,
+        "evidenceViews": 32,
+        "weightedRetention": 23.76,
         "evidenceSubscribers": 0,
         "evidenceSubscriberRate": 0
       },
-      "reason": "근거 조회수 24 · 가중 시청률 25.0% · 표본 부족"
+      "reason": "근거 조회수 32 · 가중 시청률 23.8% · 표본 부족"
     },
     {
       "rank": 10,
@@ -7380,13 +7385,13 @@
     ],
     "waiting": [],
     "archived": 0,
-    "directory": "C:\\Users\\yunyo\\Downloads\\project\\imports\\youtube-studio",
+    "directory": "c:\\Users\\yunyo\\Downloads\\project\\imports\\youtube-studio",
     "autoProcessed": true,
     "totalScanned": 52
   },
   "videoReachManual": {
     "schemaVersion": 1,
-    "updatedAt": "2026-12-11T15:17:58.201Z",
+    "updatedAt": "2026-12-12T15:09:21.106Z",
     "videos": {
       "YoaCRYCWpws": {
         "videoId": "YoaCRYCWpws",
@@ -7543,13 +7548,13 @@
             "importedAt": "2026-11-11T04:28:17.494Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 91,
             "ctr": 1.1,
             "packageId": "youtube-YoaCRYCWpws",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -7718,13 +7723,13 @@
             "importedAt": "2026-11-11T04:28:17.502Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 53,
             "ctr": 1.89,
             "packageId": "youtube-BLinHY3p4yc",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -7893,13 +7898,13 @@
             "importedAt": "2026-11-11T04:28:17.499Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
-            "impressions": 47,
-            "ctr": 4.26,
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
+            "impressions": 48,
+            "ctr": 4.17,
             "packageId": "youtube-r2dDUxflF0Y",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -8068,13 +8073,13 @@
             "importedAt": "2026-11-11T04:28:17.505Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 33,
             "ctr": 6.06,
             "packageId": "youtube-wHoTmrRbf6k",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -8243,13 +8248,13 @@
             "importedAt": "2026-11-11T04:28:17.501Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 46,
             "ctr": 2.17,
             "packageId": "youtube--V1lwpEF7Ik",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -8418,13 +8423,13 @@
             "importedAt": "2026-11-11T04:28:17.501Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 103,
             "ctr": 4.85,
             "packageId": "youtube-jRoYudL30DE",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -8593,13 +8598,13 @@
             "importedAt": "2026-11-11T04:28:17.494Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
-            "impressions": 91,
-            "ctr": 4.4,
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
+            "impressions": 92,
+            "ctr": 4.35,
             "packageId": "youtube-BsyRH8GWYJ4",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -8768,13 +8773,13 @@
             "importedAt": "2026-11-11T04:28:17.502Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 82,
             "ctr": 2.44,
             "packageId": "youtube-cu3EB5OJdMM",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -8943,13 +8948,13 @@
             "importedAt": "2026-11-11T04:28:17.505Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 41,
             "ctr": 2.44,
             "packageId": "youtube-Ha_7wdnFNmo",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -9118,13 +9123,13 @@
             "importedAt": "2026-11-11T04:28:17.499Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 48,
             "ctr": 0,
             "packageId": "youtube-f4wkmIvplCc",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -9399,13 +9404,13 @@
             "importedAt": "2026-11-11T04:28:17.499Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 19,
             "ctr": 31.58,
             "packageId": "youtube-JOyI0DWGzEM",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -9564,13 +9569,13 @@
             "importedAt": "2026-11-11T04:28:17.499Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
-            "impressions": 88,
-            "ctr": 5.68,
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
+            "impressions": 89,
+            "ctr": 5.62,
             "packageId": "youtube-hu4GNC7peTY",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -9729,13 +9734,13 @@
             "importedAt": "2026-11-11T04:28:17.502Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 47,
             "ctr": 4.26,
             "packageId": "youtube-u2WOzu-0Hxc",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -9894,13 +9899,13 @@
             "importedAt": "2026-11-11T04:28:17.502Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 25,
             "ctr": 4,
             "packageId": "youtube-qf38zv-SVNo",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -10059,13 +10064,13 @@
             "importedAt": "2026-11-11T04:28:17.494Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 11,
             "ctr": 0,
             "packageId": "youtube-xVXqGbOHpbM",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -10224,13 +10229,13 @@
             "importedAt": "2026-11-11T04:28:17.494Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
-            "impressions": 71,
-            "ctr": 4.23,
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
+            "impressions": 70,
+            "ctr": 4.29,
             "packageId": "youtube-pghOYvcjpIg",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -10389,13 +10394,13 @@
             "importedAt": "2026-11-11T04:28:17.502Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 24,
             "ctr": 4.17,
             "packageId": "youtube-c7Mp5L8HSXE",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -10554,13 +10559,13 @@
             "importedAt": "2026-11-11T04:28:17.502Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
-            "impressions": 8,
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
+            "impressions": 10,
             "ctr": 0,
             "packageId": "youtube-4EGKRM-m77w",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           }
         }
       },
@@ -10709,13 +10714,13 @@
             "importedAt": "2026-11-11T04:28:17.502Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 16,
             "ctr": 0,
             "packageId": "youtube-l8w3SlUnm3Y",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -10874,13 +10879,13 @@
             "importedAt": "2026-11-11T04:28:17.502Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 14,
             "ctr": 0,
             "packageId": "youtube-GlOrcx3y1rE",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -11039,13 +11044,13 @@
             "importedAt": "2026-11-11T04:28:17.502Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 27,
             "ctr": 7.41,
             "packageId": "youtube-7GJ6Iiy_THk",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -11204,13 +11209,13 @@
             "importedAt": "2026-11-11T04:28:17.502Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 10,
             "ctr": 0,
             "packageId": "youtube-51fLblzetS0",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           }
         }
       },
@@ -11359,13 +11364,13 @@
             "importedAt": "2026-11-11T04:28:17.505Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 19,
             "ctr": 0,
             "packageId": "youtube-dwe9WPIHi5k",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -11524,13 +11529,13 @@
             "importedAt": "2026-11-11T04:28:17.502Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 11,
             "ctr": 0,
             "packageId": "youtube-_TEGdCgLmYE",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -11689,13 +11694,13 @@
             "importedAt": "2026-11-11T04:28:17.502Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
-            "impressions": 45,
-            "ctr": 8.89,
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
+            "impressions": 47,
+            "ctr": 8.51,
             "packageId": "youtube-r7QQlVQtA1Y",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -11854,13 +11859,13 @@
             "importedAt": "2026-11-11T04:28:17.505Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 10,
             "ctr": 0,
             "packageId": "youtube-KpVpLURLtzo",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -12019,13 +12024,13 @@
             "importedAt": "2026-11-11T04:28:17.505Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
-            "impressions": 17,
-            "ctr": 5.88,
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
+            "impressions": 18,
+            "ctr": 5.56,
             "packageId": "youtube-XrjSTAggQc8",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -12184,13 +12189,13 @@
             "importedAt": "2026-11-11T04:28:17.502Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 44,
             "ctr": 4.55,
             "packageId": "youtube-k8T7chDCj3Q",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -12349,13 +12354,13 @@
             "importedAt": "2026-11-11T04:28:17.502Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 46,
             "ctr": 2.17,
             "packageId": "youtube-6nANjHxy2Lc",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -12514,13 +12519,13 @@
             "importedAt": "2026-11-11T04:28:17.502Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 38,
             "ctr": 2.63,
             "packageId": "youtube-FwBboz1jenA",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -12679,13 +12684,13 @@
             "importedAt": "2026-11-11T04:28:17.499Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 58,
             "ctr": 1.72,
             "packageId": "youtube-tFe-cB__uns",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -12844,13 +12849,13 @@
             "importedAt": "2026-11-11T04:28:17.494Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 67,
             "ctr": 2.99,
             "packageId": "youtube-M9ru03p3QoE",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -13009,13 +13014,13 @@
             "importedAt": "2026-11-11T04:28:17.502Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 58,
             "ctr": 6.9,
             "packageId": "youtube-dijhGjxOQOw",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -13174,13 +13179,13 @@
             "importedAt": "2026-11-11T04:28:17.505Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 14,
             "ctr": 0,
             "packageId": "youtube-yu9jZesTwYs",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -13339,13 +13344,13 @@
             "importedAt": "2026-11-11T04:28:17.505Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 20,
             "ctr": 0,
             "packageId": "youtube-oZUhK2YKW8w",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -13504,13 +13509,13 @@
             "importedAt": "2026-11-11T04:28:17.502Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 14,
             "ctr": 14.29,
             "packageId": "youtube-kfVJAJTmLpU",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -13669,13 +13674,13 @@
             "importedAt": "2026-11-11T04:28:17.494Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 156,
             "ctr": 1.92,
             "packageId": "youtube-IfK4Itzgt6o",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -13834,13 +13839,13 @@
             "importedAt": "2026-11-11T04:28:17.505Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 15,
             "ctr": 0,
             "packageId": "youtube-qb-vO3Qubec",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -13999,13 +14004,13 @@
             "importedAt": "2026-11-11T04:28:17.494Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 53,
             "ctr": 3.77,
             "packageId": "youtube-h-UUbuWQuag",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -14164,13 +14169,13 @@
             "importedAt": "2026-11-11T04:28:17.494Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
-            "impressions": 66,
-            "ctr": 4.55,
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
+            "impressions": 65,
+            "ctr": 4.62,
             "packageId": "youtube-Si88xXt-EQc",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -14329,13 +14334,13 @@
             "importedAt": "2026-11-11T04:28:17.502Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 22,
             "ctr": 4.55,
             "packageId": "youtube-FK-JWJ_7vq4",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -14494,13 +14499,13 @@
             "importedAt": "2026-11-11T04:28:17.494Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 72,
             "ctr": 5.56,
             "packageId": "youtube-7qSWJZqV14o",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -14659,13 +14664,13 @@
             "importedAt": "2026-11-11T04:28:17.502Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 73,
             "ctr": 6.85,
             "packageId": "youtube-F-o7EmQL3zY",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -14824,13 +14829,13 @@
             "importedAt": "2026-11-11T04:28:17.501Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 48,
             "ctr": 4.17,
             "packageId": "youtube-4LQ9epVVahA",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -14989,13 +14994,13 @@
             "importedAt": "2026-11-11T04:28:17.494Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 74,
             "ctr": 6.76,
             "packageId": "youtube-5MiM1tIpQQk",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -15154,13 +15159,13 @@
             "importedAt": "2026-11-11T04:28:17.502Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 39,
             "ctr": 7.69,
             "packageId": "youtube-7LrJxl9Mzi0",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -15319,13 +15324,13 @@
             "importedAt": "2026-11-11T04:28:17.502Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
-            "impressions": 19,
-            "ctr": 5.26,
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
+            "impressions": 14,
+            "ctr": 0,
             "packageId": "youtube-Zh8_xYi_Gu0",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -15484,13 +15489,13 @@
             "importedAt": "2026-11-11T04:28:17.502Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 21,
             "ctr": 9.52,
             "packageId": "youtube-hsqsL6vneCk",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -15649,13 +15654,13 @@
             "importedAt": "2026-11-11T04:28:17.502Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 14,
             "ctr": 7.14,
             "packageId": "youtube-1BslXwjEbOI",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -15814,13 +15819,13 @@
             "importedAt": "2026-11-11T04:28:17.502Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 38,
             "ctr": 7.89,
             "packageId": "youtube-ewv3GcXNLsE",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -15979,13 +15984,13 @@
             "importedAt": "2026-11-11T04:28:17.502Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 10,
             "ctr": 0,
             "packageId": "youtube-d7lre1PlsEo",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -16144,13 +16149,13 @@
             "importedAt": "2026-11-11T04:28:17.502Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 25,
             "ctr": 24,
             "packageId": "youtube-dqUv-iFpy2g",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -16309,13 +16314,13 @@
             "importedAt": "2026-11-11T04:28:17.502Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
-            "impressions": 14,
-            "ctr": 7.14,
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
+            "impressions": 13,
+            "ctr": 7.69,
             "packageId": "youtube-LgEmfyQ41NI",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -16474,13 +16479,13 @@
             "importedAt": "2026-11-11T04:28:17.502Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 8,
             "ctr": 0,
             "packageId": "youtube-l_9PYWiORjE",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -16639,13 +16644,13 @@
             "importedAt": "2026-11-11T04:28:17.502Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 31,
             "ctr": 3.23,
             "packageId": "youtube-a1d1lxLd68k",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -16804,13 +16809,13 @@
             "importedAt": "2026-11-11T04:28:17.502Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 18,
             "ctr": 0,
             "packageId": "youtube-w0xvwLiOX1U",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -16969,13 +16974,13 @@
             "importedAt": "2026-11-11T04:28:17.502Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
-            "impressions": 19,
-            "ctr": 5.26,
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
+            "impressions": 18,
+            "ctr": 5.56,
             "packageId": "youtube-2lae1vhl53s",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -17134,13 +17139,13 @@
             "importedAt": "2026-11-11T04:28:17.502Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 19,
             "ctr": 10.53,
             "packageId": "youtube-6ojF8F0dJ2E",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -17299,13 +17304,13 @@
             "importedAt": "2026-11-11T04:28:17.502Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 11,
             "ctr": 0,
             "packageId": "youtube--oEAORG6oYE",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           }
         }
       },
@@ -17454,13 +17459,13 @@
             "importedAt": "2026-11-11T04:28:17.502Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 22,
             "ctr": 4.55,
             "packageId": "youtube-2xir5cjFcsg",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -17831,13 +17836,13 @@
             "importedAt": "2026-11-11T04:28:17.494Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
-            "impressions": 74,
-            "ctr": 4.05,
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
+            "impressions": 73,
+            "ctr": 4.11,
             "packageId": "youtube-sNNufVhkjT8",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -17996,13 +18001,13 @@
             "importedAt": "2026-11-11T04:28:17.505Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 20,
             "ctr": 0,
             "packageId": "youtube-1EtmmvExoLg",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -18161,13 +18166,13 @@
             "importedAt": "2026-11-11T04:28:17.494Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 58,
             "ctr": 3.45,
             "packageId": "youtube-nVrCk8IZFGA",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -18326,13 +18331,13 @@
             "importedAt": "2026-11-11T04:28:17.494Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 146,
             "ctr": 0.68,
             "packageId": "youtube-LdiZKCzKf0c",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -18471,13 +18476,13 @@
             "importedAt": "2026-11-11T04:28:17.502Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
-            "impressions": 53,
-            "ctr": 3.77,
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
+            "impressions": 52,
+            "ctr": 3.85,
             "packageId": "youtube-3PkSwrFIcRE",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -18576,13 +18581,13 @@
             "importedAt": "2026-11-11T04:28:17.494Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 50,
             "ctr": 2,
             "packageId": "youtube-a2VrFQVjImI",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -18671,13 +18676,13 @@
             "importedAt": "2026-11-11T04:28:17.502Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
-            "impressions": 64,
-            "ctr": 1.56,
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
+            "impressions": 63,
+            "ctr": 1.59,
             "packageId": "youtube-W7toujk6ER8",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -18756,13 +18761,13 @@
             "importedAt": "2026-11-11T04:28:17.502Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 68,
             "ctr": 4.41,
             "packageId": "youtube-beKA35yvxdk",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -18841,13 +18846,13 @@
             "importedAt": "2026-11-11T04:28:17.502Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 63,
             "ctr": 4.76,
             "packageId": "youtube-uqmVMRhT_1A",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -18926,13 +18931,13 @@
             "importedAt": "2026-11-11T04:28:17.502Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
-            "impressions": 74,
-            "ctr": 4.05,
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
+            "impressions": 73,
+            "ctr": 4.11,
             "packageId": "youtube-AcNSDMpkR_A",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -19001,13 +19006,13 @@
             "importedAt": "2026-11-11T04:28:17.494Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 2420,
             "ctr": 4.09,
             "packageId": "youtube-ROks87qezuU",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -19076,13 +19081,13 @@
             "importedAt": "2026-11-11T04:28:17.499Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 100,
             "ctr": 6,
             "packageId": "youtube-MdLjt4zvg8g",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -19151,13 +19156,13 @@
             "importedAt": "2026-11-11T04:28:17.494Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 452,
             "ctr": 4.42,
             "packageId": "youtube-VwEkIUluszw",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -19226,13 +19231,13 @@
             "importedAt": "2026-11-11T04:28:17.502Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 940,
             "ctr": 0.21,
             "packageId": "youtube-4of_mgeLazQ",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -19291,13 +19296,13 @@
             "importedAt": "2026-11-11T04:28:17.502Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 76,
             "ctr": 1.32,
             "packageId": "youtube--UHrFcMRsEY",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -19336,13 +19341,13 @@
             "importedAt": "2026-11-11T04:28:17.499Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 141,
             "ctr": 4.26,
             "packageId": "youtube-bPTAnjMT7xc",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -19381,13 +19386,13 @@
             "importedAt": "2026-11-11T04:28:17.499Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 202,
             "ctr": 1.98,
             "packageId": "youtube-EDjmQmvGA1o",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -19426,13 +19431,13 @@
             "importedAt": "2026-11-11T04:28:17.499Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 148,
             "ctr": 2.03,
             "packageId": "youtube-9d9m869BCTI",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -19461,13 +19466,13 @@
             "importedAt": "2026-11-11T04:28:17.502Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 440,
             "ctr": 0.91,
             "packageId": "youtube---Ajwp-UvIk",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -19496,13 +19501,13 @@
             "importedAt": "2026-11-13T11:39:18.921Z"
           },
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 83,
             "ctr": 2.41,
             "packageId": "youtube-oMrCtSBbibc",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           }
         }
       },
@@ -19511,13 +19516,13 @@
         "windows": {},
         "periods": {
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 358,
             "ctr": 1.68,
             "packageId": "youtube-8Ul_lkCkUCI",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           },
           "2026-10-16_2026-11-13": {
             "startDate": "2026-10-16",
@@ -19536,13 +19541,13 @@
         "windows": {},
         "periods": {
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
-            "impressions": 364,
-            "ctr": 4.12,
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
+            "impressions": 367,
+            "ctr": 4.09,
             "packageId": "youtube-ogCglr1VNYE",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           }
         }
       },
@@ -19551,13 +19556,13 @@
         "windows": {},
         "periods": {
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 1964,
             "ctr": 0.81,
             "packageId": "youtube-UDwLERu-Tu8",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           }
         }
       },
@@ -19566,13 +19571,13 @@
         "windows": {},
         "periods": {
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
-            "impressions": 138,
-            "ctr": 2.17,
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
+            "impressions": 141,
+            "ctr": 2.13,
             "packageId": "youtube-Ng6amm9qFrI",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           }
         }
       },
@@ -19581,13 +19586,13 @@
         "windows": {},
         "periods": {
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 41,
             "ctr": 2.44,
             "packageId": "youtube-OnhkMmAE5ZA",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           }
         }
       },
@@ -19596,13 +19601,13 @@
         "windows": {},
         "periods": {
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 264,
             "ctr": 1.89,
             "packageId": "youtube-a4E6XlTbTW0",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           }
         }
       },
@@ -19611,13 +19616,13 @@
         "windows": {},
         "periods": {
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 30,
             "ctr": 6.67,
             "packageId": "youtube-blowoldSorE",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           }
         }
       },
@@ -19626,13 +19631,13 @@
         "windows": {},
         "periods": {
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 681,
             "ctr": 2.5,
             "packageId": "youtube-91aunP3N8mQ",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           }
         }
       },
@@ -19641,13 +19646,13 @@
         "windows": {},
         "periods": {
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 32,
             "ctr": 0,
             "packageId": "youtube-bQNoYraxFY8",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           }
         }
       },
@@ -19671,13 +19676,13 @@
         "windows": {},
         "periods": {
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
-            "impressions": 275,
-            "ctr": 1.45,
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
+            "impressions": 278,
+            "ctr": 1.44,
             "packageId": "youtube-cW9pREzzrt0",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           }
         }
       },
@@ -19686,13 +19691,13 @@
         "windows": {},
         "periods": {
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 0,
             "ctr": null,
             "packageId": "youtube-0TF4pmDy3eQ",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           }
         }
       },
@@ -19701,13 +19706,13 @@
         "windows": {},
         "periods": {
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
-            "impressions": 56,
-            "ctr": 3.57,
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
+            "impressions": 58,
+            "ctr": 3.45,
             "packageId": "youtube-JL_yQNB7TWY",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           }
         }
       },
@@ -19716,13 +19721,13 @@
         "windows": {},
         "periods": {
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
-            "impressions": 759,
-            "ctr": 2.77,
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
+            "impressions": 766,
+            "ctr": 2.74,
             "packageId": "youtube-0YdM-5SACVw",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           }
         }
       },
@@ -19731,13 +19736,13 @@
         "windows": {},
         "periods": {
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 19,
             "ctr": 0,
             "packageId": "youtube-AkDKw4o_C58",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           }
         }
       },
@@ -19746,13 +19751,13 @@
         "windows": {},
         "periods": {
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
-            "impressions": 1157,
-            "ctr": 1.04,
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
+            "impressions": 1160,
+            "ctr": 1.03,
             "packageId": "youtube-d9ywtP-2i2U",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           }
         }
       },
@@ -19761,13 +19766,13 @@
         "windows": {},
         "periods": {
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
-            "impressions": 30,
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
+            "impressions": 31,
             "ctr": 0,
             "packageId": "youtube-YKaokru2ugg",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           }
         }
       },
@@ -19776,13 +19781,13 @@
         "windows": {},
         "periods": {
           "studio-auto-quarter": {
-            "startDate": "2026-09-12",
-            "endDate": "2026-12-11",
+            "startDate": "2026-09-13",
+            "endDate": "2026-12-12",
             "impressions": 14,
             "ctr": 7.14,
             "packageId": "youtube-fVY5BNQ7Ciw",
             "source": "studio-export-rolling",
-            "fetchedAt": "2026-12-11T15:17:58.201Z"
+            "fetchedAt": "2026-12-12T15:09:21.106Z"
           }
         }
       }

@@ -1,0 +1,190 @@
+{
+  "videoId": "KxMBSzKrREs",
+  "matchedKeyword": "",
+  "sourceTag": "조사탭-쇼츠-최근",
+  "analysisModels": [
+    "claude-sonnet-5-5-low"
+  ],
+  "transcriptSource": "youtube",
+  "collectedVia": [
+    "인사이트 조사탭"
+  ],
+  "studioFoldsHint": 2,
+  "format": "쇼츠",
+  "title": "Words that Sound Weird: Mispronouncing English Compound Words",
+  "channelId": "UCgIQvYuyeUbWgwB3RoK_96g",
+  "channelTitle": "OurEnglish",
+  "publishedAt": "2026-11-29T13:27:37Z",
+  "durationSec": 22,
+  "stats": {
+    "viewCount": 232886,
+    "likeCount": 1053,
+    "commentCount": 12
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-11T18:01:18.912Z",
+    "outlierRatio": 2,
+    "ratioDenominator": 220252,
+    "ratioPeerCount": 27,
+    "ratioStatus": "ok",
+    "ratioReason": null,
+    "ratioSource": "유튜브 스튜디오",
+    "computedRatio": 1.06
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 10,
+    "keptCount": 7,
+    "droppedByRule": {
+      "ownerOrLink": 0,
+      "praiseOrEmoji": 0,
+      "commercialInquiry": 0,
+      "techComplaint": 0,
+      "tooShort": 3
+    }
+  },
+  "quoteVerification": {
+    "total": 25,
+    "verified": 24,
+    "dropped": 1,
+    "passRate": 96
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "공감형 오류 지적 + 호기심 갭: 내가 틀리게 발음하고 있을지 모른다는 암시를 '이상하게 들리는 단어'라는 구체적 주제와 결합",
+        "why": "학습자는 자신의 발음 실수를 확인하고 싶은 욕구(손실 회피, 자기 점검 욕구)가 강하다. 'Weird'는 궁금증을 만들고, 콜론 뒤 'Mispronouncing English Compound Words'가 구체적 주제를 알려 22초짜리 쇼츠를 끝까지 볼 이유를 준다.",
+        "quote": "Words that Sound Weird: Mispronouncing English Compound Words"
+      },
+      "descriptionPattern": {
+        "structure": "설명란이 비어 있어 구성 분석 불가 (본문, 링크, 타임스탬프, 해시태그 모두 없음)",
+        "tags": [],
+        "quote": ""
+      },
+      "synergy": "설명란이 비어 있어 제목과의 시너지는 확인되지 않으며, 제목이 모든 클릭 유도를 단독으로 맡고 있다. 설명란에 예시 단어와 해시태그(#shorts #englishpronunciation 등)를 추가하면 검색·추천 노출을 보완할 여지가 있다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "초반 3초 훅",
+        "quote": "귀. 둥지. 귀 둥지."
+      },
+      "curiosityOpenClose": {
+        "what": "호기심 열기/해소",
+        "quote": "콘 사이언스. 콘 사이언스. 의식 하는."
+      },
+      "causality": {
+        "what": "인과 연결",
+        "quote": "드레스 더하기. 드레스 더하기. 주소."
+      },
+      "openLoops": [
+        {
+          "what": "오픈 루프",
+          "quote": "진지한. 남자. 가다."
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "전환/변주",
+          "quote": "망고. 망고."
+        }
+      ],
+      "viewerActions": [
+        {
+          "what": "시청자 행동 유도",
+          "quote": ""
+        }
+      ],
+      "evidenceOrAnalogy": {
+        "what": "비유·증거",
+        "quote": "드레스 더하기."
+      },
+      "speechAndPacing": {
+        "what": "말투·호흡 리듬",
+        "quote": "콘 사이언스. 콘 사이언스."
+      },
+      "endingPayoff": {
+        "what": "마무리 회수",
+        "quote": "의식 하는."
+      }
+    },
+    "comments": {
+      "resonated": [
+        {
+          "point": "영어 발음 영상 속 'mango' 발음을 밈처럼 받아들이며 웃음으로 공감",
+          "quote": "Saying mango in the big 26 be like:"
+        },
+        {
+          "point": "밈 표현(Wild + 🥀)으로 mango 발음에 대한 놀라움을 공유",
+          "quote": "Mango is. Wild.🥀🥀🥀🥀🥀"
+        },
+        {
+          "point": "유행 밈 '67'이 식상해졌다는 세대 공감",
+          "quote": "67 is dead bruv"
+        }
+      ],
+      "painPoints": [
+        {
+          "pain": "AI 음성이 고유명사(Star Butterfly)를 잘못 발음하면서 정작 올바른 발음을 설명하는 모순에 대한 불만",
+          "quote": "Do mispronouncing star butterfly when the man say star butterfly in ai, and then he says star butterfly from Disney is pronounced"
+        }
+      ],
+      "unanswered": [
+        {
+          "question": "영상 속 소리/음성이 왜 Roblox의 Dress to Impress 게임 소리와 같은지 의문",
+          "quote": "Why does sound dress to impress from Roblox?"
+        },
+        {
+          "question": "Blue Lock 경기 장면에 왜 해당 인물이 등장하는지 의문",
+          "quote": "Why bro in blue lock match"
+        },
+        {
+          "question": "'Animal hospital'이 올바른 표현/발음인지 확인하고 싶은 의문",
+          "quote": "Animal hospital !?"
+        }
+      ],
+      "rawVocabulary": [
+        {
+          "word": "bruv",
+          "quote": "67 is dead bruv"
+        },
+        {
+          "word": "Wild.🥀",
+          "quote": "Mango is. Wild.🥀🥀🥀🥀🥀"
+        },
+        {
+          "word": "be like:",
+          "quote": "Saying mango in the big 26 be like:"
+        },
+        {
+          "word": "Why bro",
+          "quote": "Why bro in blue lock match"
+        }
+      ],
+      "sceneToCommentLinks": [
+        {
+          "cause": "영상에서 mango 단어를 발음하는 장면",
+          "reaction": "밈 형식으로 패러디하며 반응",
+          "quote": "Saying mango in the big 26 be like:"
+        },
+        {
+          "cause": "AI 음성이 Star Butterfly를 발음하고 설명하는 장면",
+          "reaction": "발음 오류와 설명의 모순을 지적",
+          "quote": "Do mispronouncing star butterfly when the man say star butterfly in ai, and then he says star butterfly from Disney is pronounced"
+        },
+        {
+          "cause": "영상에 쓰인 효과음/사운드",
+          "reaction": "Roblox Dress to Impress 사운드와 같다고 의아해함",
+          "quote": "Why does sound dress to impress from Roblox?"
+        },
+        {
+          "cause": "영상에서 animal hospital 단어가 나오는 장면",
+          "reaction": "당황·의문의 반응",
+          "quote": "Animal hospital !?"
+        }
+      ]
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-11T18:01:18.912Z"
+}

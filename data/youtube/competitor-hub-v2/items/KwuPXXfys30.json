@@ -1,0 +1,265 @@
+{
+  "videoId": "KwuPXXfys30",
+  "matchedKeyword": "영어 듣기",
+  "sourceTag": "초기키워드검색",
+  "analysisModels": [
+    "gemini-4-hydrogen-high"
+  ],
+  "transcriptSource": "youtube",
+  "collectedVia": [
+    "API 자동 수집"
+  ],
+  "format": "롱폼",
+  "title": "영어회화 300문장 틀어놓고 듣기만 하세요 영어에 자신감이 생겨요 | #152~161통합 | 생활영어 | 영어듣기",
+  "channelId": "UCggR1BSIKXtIT6nMhcvzFYA",
+  "channelTitle": "1일1영어",
+  "publishedAt": "2025-02-02T08:00:22Z",
+  "durationSec": 4806,
+  "stats": {
+    "viewCount": 788034,
+    "likeCount": 5574,
+    "commentCount": 97
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-12T16:00:40.787Z",
+    "outlierRatio": 42.55,
+    "ratioDenominator": 18521,
+    "ratioPeerCount": 26,
+    "ratioStatus": "ok",
+    "ratioReason": null,
+    "ratioSource": "우리 계산"
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 59,
+    "keptCount": 22,
+    "droppedByRule": {
+      "ownerOrLink": 1,
+      "praiseOrEmoji": 14,
+      "commercialInquiry": 0,
+      "techComplaint": 0,
+      "tooShort": 22
+    }
+  },
+  "quoteVerification": {
+    "total": 45,
+    "verified": 45,
+    "dropped": 0,
+    "passRate": 100
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "구체적 분량 제시('300문장') + 저노력 행동 유도('틀어놓고 듣기만 하세요') + 정서적 보상('자신감이 생겨요') + 합본 번호·검색 키워드 병렬 배치",
+        "why": "4806초에 달하는 긴 영상의 학습 부담을 '듣기만 하면 된다'는 낮은 진입장벽으로 상쇄하고, 300문장·10회분 통합(#152~161)이라는 풍성한 분량과 '자신감'이라는 심리적 보상을 결합해 클릭과 장시간 재생을 유도한다.",
+        "quote": "영어회화 300문장 틀어놓고 듣기만 하세요 영어에 자신감이 생겨요"
+      },
+      "descriptionPattern": {
+        "structure": "목차·타임스탬프·학습 안내·해시태그를 모두 생략하고 비즈니스 문의 이메일만 한 줄로 배치한 극단적 미니멀 단일 행 구조",
+        "tags": [],
+        "quote": "광고·협업·출간 문의 grida801@gmail.com"
+      },
+      "synergy": "제목과 키워드(#152~161통합, 생활영어, 영어듣기)만으로 영상의 범위와 활용법을 완결형으로 전달해 설명란을 읽을 필요성을 없애고, 백그라운드 청취용 롱폼 포맷에 맞춰 설명란은 최소한의 연락처만 남겨 재생 몰입을 방해하지 않는다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "별도의 인삿말이나 영상 소개 없이 배경 음악과 함께 일상 회화 표현('휴가 중이에요')과 3회 반복 영문 섀도잉으로 즉시 진입하는 직관적 훅",
+        "quote": "[음악] 휴가 중이에요 on holiday I'm on holid I'm on holid"
+      },
+      "curiosityOpenClose": {
+        "what": "한국어 문장을 먼저 제시해 '이 말을 영어로 어떻게 표현할까'라는 번역 호기심을 연 뒤, 곧바로 영어 문장을 3회 반복 들려주어 즉각 해소하는 문답형 드릴 구조",
+        "quote": "단어가 생각이 안 나네요 I can't think of the word I can't think of the word can't think the word"
+      },
+      "causality": {
+        "what": "강의식 논리 전개 대신, 문장 자체에 원인과 결과('너무 피곤해서 ~할 수가 없어요')가 담긴 실용 예문을 통해 상황 맥락과 표현 사이의 인과를 직관적으로 연결",
+        "quote": "너무 피곤해서 더 이상 할 수가 없어요 I'm too tired to do it anymore I'm too tired to do it anymore to do itm"
+      },
+      "openLoops": [
+        {
+          "what": "상대의 기대를 자극하며 정답을 맞혀 보라고 유도하는 미완결 질문형 문장으로 호기심을 유발",
+          "quote": "을 기대하셨을 가져왔는지 맞춰 봐 Guess what I've brought Guess what I've brought"
+        },
+        {
+          "what": "화자가 갑작스러운 궁금증을 드러내며 다음 대화나 이유에 대한 기대감을 남기는 표현",
+          "quote": "갑자기 궁금해졌어요 curious I'm suddenly curious I'm suddenly curious"
+        },
+        {
+          "what": "상대의 의도나 만남의 목적을 묻는 질문으로 상황적 긴장감과 오픈 루프를 형성",
+          "quote": "왜 보자고 그런 거야 Why did you want to see me why did you want to see me"
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "단조로운 문장 반복 사이에 [음악] 구간 전환이 삽입되며 분위기와 예문 흐름을 환기",
+          "quote": "늘 가던 곳은 이제 지겨워요 getting us spots [음악] 확실히 봤어요 for saw for for"
+        },
+        {
+          "what": "'한국어 1회 + 영어 3회' 기본 패턴에서 벗어나 영어 반복이 생략된 한국어 단독 구절이 나온 뒤 바로 다음 질문형 예문으로 전환",
+          "quote": "어떻게 된 일인지 모르겠어요 잠은 충분히 잤나요 Did you get enough sleep Did you get enough sleep Did you get enough sleep"
+        },
+        {
+          "what": "한국어 발화 도중 [음악] 효과가 끼어들고 영문 반복 횟수가 2회로 줄어들며 리듬에 변주를 줌",
+          "quote": "다른 건 더 필요하지 [음악] 않아요 I don't need anything else I don't need anything else"
+        }
+      ],
+      "viewerActions": [
+        {
+          "what": "명시적인 구독·좋아요 유도는 없으며, 학습자의 영어 공부 방식을 직접 묻는 2인칭 질문으로 참여감을 유도",
+          "quote": "영어 공부를 어떻게 하세요 How do you study English How do you study English How do you study English"
+        },
+        {
+          "what": "배움에 대한 의지를 되묻는 예문을 통해 시청자가 스스로 학습 동기를 점검하게 만듦",
+          "quote": "더 배우고 싶어요 Do you want to learn more Do you want to learn more want learn more"
+        },
+        {
+          "what": "다음 날 같은 시간 재방문을 권유하는 회화 표현으로 반복 학습 루틴과 재시청 행동을 자연스럽게 연상시킴",
+          "quote": "내일이 시간에 다시 오세요 Come back time come Come back time tomorrow"
+        }
+      ],
+      "evidenceOrAnalogy": {
+        "what": "외부 통계나 명시적 비유·근거 제시는 없으며, 학습자의 실력 향상을 체감하게 하는 구체적 일상 상황 예문을 실전 근거처럼 배치",
+        "quote": "점점 영어 실력이 늘어가고 있어요 getting better and better English I'm getting better and better in English I'm getting better and better [음악] English"
+      },
+      "speechAndPacing": {
+        "what": "한국어 뜻 1회 제시 후 동일 영어 문장을 3연속 반복(마지막 2~3회차는 연음·축약 속도가 빨라지는 리듬)하는 일정하고 군더더기 없는 섀도잉 호흡",
+        "quote": "말하기 싫어요 I don't want to say I don't want to say I don't want to say"
+      },
+      "endingPayoff": {
+        "what": "별도의 마무리 요약이나 클로징 멘트 회수 없이, 긍정적 감정을 묻는 드릴 문장 도중에 자막이 그대로 종료됨",
+        "quote": "생각보다 괜찮아요 better than expected better than what I expected better than what expected 왜 기분이 좋아요 Why are you in a good m Why are you in a"
+      }
+    },
+    "comments": {
+      "resonated": [
+        {
+          "point": "실생활 활용도가 높은 유용한 표현 중심 구성",
+          "quote": "실생활에 유용한 표현이 많은거 같아요👍🏻👍🏻 출퇴근 시간에 봐야겠어요"
+        },
+        {
+          "point": "유용한 표현이 풍부하게 담겨 있음",
+          "quote": "유용한 표현이 많네요^^"
+        },
+        {
+          "point": "출퇴근 시간에 부담 없이 듣기 좋은 포맷",
+          "quote": "출퇴근때 들으니 굿입니다"
+        },
+        {
+          "point": "간단하고 가볍게 청취할 수 있는 구성",
+          "quote": "간단히 듣기 너무 좋네요~!"
+        },
+        {
+          "point": "문장당 3회 반복이 지루하지 않고 적당한 호흡",
+          "quote": "3회씩 적당하고 참 듣기좋네요. 타유튜브 4회 지겨워서 못듣겠더라구요. 굿입니다~~"
+        },
+        {
+          "point": "설명이 직관적이어서 머리에 잘 들어옴",
+          "quote": "머리에 쏙쏙들어가요❤😊"
+        },
+        {
+          "point": "매일 반복 청취로 루틴을 만들고 싶게 하는 학습 동기",
+          "quote": "매일 열흘동안 듣기 !! 1일차~"
+        },
+        {
+          "point": "실질적인 영어 학습에 도움이 됨",
+          "quote": "많은 도움이 되고 있어요."
+        }
+      ],
+      "painPoints": [
+        {
+          "pain": "영상 중간 효과음(띵소리) 볼륨이 너무 커서 청취 시 거슬리거나 놀람",
+          "quote": "중간에 띵소리가 너무 커요ㅠ"
+        },
+        {
+          "pain": "한국어 해석이 지나치게 축약되어 의미가 오히려 헷갈림",
+          "quote": "해석을 ㅜ먼가 너무 한국식으로 줄여서 조금 헷갈리네요 ㅠ"
+        },
+        {
+          "pain": "5번 문장의 표현/철자('let me past' vs 'Let me pass') 오류로 인한 혼란",
+          "quote": "5번문장 let me past가 아니고 Let me pass아닌가여"
+        },
+        {
+          "pain": "08:00 구간의 직설적 표현이 연인 사이에서는 감정 싸움으로 번질 수 있다는 실사용 부담",
+          "quote": "08:00 이부분은 약간 T 스럽다고 해야되나 ㅋㅋㅋ 연인끼리 늘 가던데 좀 지겹네? 이러면 아 내가 지겨워? 그동안 어떻게 참았대? 이런식으로 번질 위험이 있기 때문에 차라리 Lets try something new 이게 훨 나을거같음 !!"
+        },
+        {
+          "pain": "바쁜 일상으로 인해 영어 공부를 중간에 멈췄다 다시 시작해야 하는 지속의 어려움",
+          "quote": "작년에 연초에 공부하다가 바빠져서 멈췄다가 다시 시작하겠됐네요 올해는 포기하지말고 열심히 ㄱㄱ"
+        },
+        {
+          "pain": "타 영어 학습 영상들의 4회 반복 방식에서 느끼는 지루함",
+          "quote": "3회씩 적당하고 참 듣기좋네요. 타유튜브 4회 지겨워서 못듣겠더라구요. 굿입니다~~"
+        }
+      ],
+      "unanswered": [
+        {
+          "question": "영상에 나오는 문장·표현 스크립트(별도 자료) 제공 여부 요청",
+          "quote": "자료 감사합니다. 혹시 영상에 나오는 문장표현 스크립트가 별도로 있을까요?"
+        },
+        {
+          "question": "5번 문장이 'let me past'가 아니라 'Let me pass'가 맞는지 정오 확인 요청",
+          "quote": "5번문장 let me past가 아니고 Let me pass아닌가여"
+        }
+      ],
+      "rawVocabulary": [
+        {
+          "word": "머리에 쏙쏙",
+          "quote": "머리에 쏙쏙들어가요❤😊"
+        },
+        {
+          "word": "3회씩 적당 / 4회 지겨워서",
+          "quote": "3회씩 적당하고 참 듣기좋네요. 타유튜브 4회 지겨워서 못듣겠더라구요. 굿입니다~~"
+        },
+        {
+          "word": "띵소리",
+          "quote": "중간에 띵소리가 너무 커요ㅠ"
+        },
+        {
+          "word": "한국식으로 줄여서",
+          "quote": "해석을 ㅜ먼가 너무 한국식으로 줄여서 조금 헷갈리네요 ㅠ"
+        },
+        {
+          "word": "약간 T 스럽다고 해야되나 / Lets try something new",
+          "quote": "08:00 이부분은 약간 T 스럽다고 해야되나 ㅋㅋㅋ 연인끼리 늘 가던데 좀 지겹네? 이러면 아 내가 지겨워? 그동안 어떻게 참았대? 이런식으로 번질 위험이 있기 때문에 차라리 Lets try something new 이게 훨 나을거같음 !!"
+        },
+        {
+          "word": "부지런히 듣고 싶으네요",
+          "quote": "고마워요 부지런히 듣고 싶으네요"
+        },
+        {
+          "word": "포기하지말고 열심히 ㄱㄱ",
+          "quote": "작년에 연초에 공부하다가 바빠져서 멈췄다가 다시 시작하겠됐네요 올해는 포기하지말고 열심히 ㄱㄱ"
+        }
+      ],
+      "sceneToCommentLinks": [
+        {
+          "cause": "5번 문장에서 'let me past'가 제시됨",
+          "reaction": "오타 또는 문법 오류를 지적하며 'Let me pass'가 맞는지 확인 질문",
+          "quote": "5번문장 let me past가 아니고 Let me pass아닌가여"
+        },
+        {
+          "cause": "08:00 구간에서 '늘 가던 곳이 좀 지겹다'는 취지의 직설적 표현 제시",
+          "reaction": "연인 간에는 오해와 다툼을 유발할 수 있는 'T스러운' 말투라며 'Lets try something new'를 대안 표현으로 제안",
+          "quote": "08:00 이부분은 약간 T 스럽다고 해야되나 ㅋㅋㅋ 연인끼리 늘 가던데 좀 지겹네? 이러면 아 내가 지겨워? 그동안 어떻게 참았대? 이런식으로 번질 위험이 있기 때문에 차라리 Lets try something new 이게 훨 나을거같음 !!"
+        },
+        {
+          "cause": "영상 중간 구간 전환·구분용 '띵' 효과음 삽입",
+          "reaction": "효과음 음량이 본편 음성 대비 너무 커서 불편함을 호소",
+          "quote": "중간에 띵소리가 너무 커요ㅠ"
+        },
+        {
+          "cause": "문장당 3회 반복 청취 포맷 구성",
+          "reaction": "타 유튜브의 4회 반복보다 지루하지 않고 딱 적당하다는 호평",
+          "quote": "3회씩 적당하고 참 듣기좋네요. 타유튜브 4회 지겨워서 못듣겠더라구요. 굿입니다~~"
+        },
+        {
+          "cause": "영어 문장에 대한 한국어 축약·의역 해석 제시",
+          "reaction": "한국식으로 지나치게 줄여 해석해 오히려 의미 파악이 헷갈린다는 반응",
+          "quote": "해석을 ㅜ먼가 너무 한국식으로 줄여서 조금 헷갈리네요 ㅠ"
+        }
+      ]
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-12T16:00:40.787Z"
+}

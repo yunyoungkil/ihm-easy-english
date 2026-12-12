@@ -274,31 +274,31 @@
     "uqmVMRhT_1A": {
       "state": "completed",
       "firstSeenAt": "2026-11-13T14:01:41.528Z",
-      "lastSeenAt": "2026-12-11T16:02:20.417Z",
+      "lastSeenAt": "2026-12-12T16:03:30.825Z",
       "kind": []
     },
     "beKA35yvxdk": {
       "state": "completed",
       "firstSeenAt": "2026-11-13T14:01:41.528Z",
-      "lastSeenAt": "2026-12-11T16:02:20.417Z",
+      "lastSeenAt": "2026-12-12T16:03:30.825Z",
       "kind": []
     },
     "AcNSDMpkR_A": {
       "state": "completed",
       "firstSeenAt": "2026-11-13T14:01:41.528Z",
-      "lastSeenAt": "2026-12-11T16:02:20.417Z",
+      "lastSeenAt": "2026-12-12T16:03:30.825Z",
       "kind": []
     },
     "W7toujk6ER8": {
       "state": "completed",
       "firstSeenAt": "2026-11-13T14:01:41.528Z",
-      "lastSeenAt": "2026-12-11T16:02:20.417Z",
+      "lastSeenAt": "2026-12-12T16:03:30.825Z",
       "kind": []
     },
     "a2VrFQVjImI": {
       "state": "completed",
       "firstSeenAt": "2026-11-13T14:01:41.528Z",
-      "lastSeenAt": "2026-12-11T16:02:20.417Z",
+      "lastSeenAt": "2026-12-12T16:03:30.825Z",
       "kind": []
     },
     "f4wkmIvplCc": {
@@ -378,7 +378,7 @@
     "cu3EB5OJdMM": {
       "state": "completed",
       "firstSeenAt": "2026-11-13T14:01:41.528Z",
-      "lastSeenAt": "2026-12-11T16:02:20.417Z",
+      "lastSeenAt": "2026-12-12T16:03:30.825Z",
       "kind": []
     },
     "jRoYudL30DE": {
@@ -478,7 +478,7 @@
         "title"
       ],
       "firstSeenAt": "2026-11-27T16:10:46.590Z",
-      "lastSeenAt": "2026-12-11T16:02:20.417Z",
+      "lastSeenAt": "2026-12-12T16:03:30.825Z",
       "outcome": "running",
       "winnerIndex": null,
       "report": {
@@ -512,8 +512,8 @@
             "isWinner": false
           }
         ],
-        "periodText": "남은 예상 시간: 2일 21시간…",
-        "checkedAt": "2026-12-11T16:02:20.417Z"
+        "periodText": "남은 예상 시간: 1일 21시간…",
+        "checkedAt": "2026-12-12T16:03:30.825Z"
       }
     },
     "tB2ZbW0Ufgk": {
@@ -558,13 +558,13 @@
           }
         ],
         "periodText": null,
-        "checkedAt": "2026-12-10T16:04:47.313Z"
+        "checkedAt": "2026-12-12T16:03:30.825Z"
       }
     },
     "d9ywtP-2i2U": {
       "state": "running",
       "firstSeenAt": "2026-12-07T15:27:20.061Z",
-      "lastSeenAt": "2026-12-11T16:02:20.417Z",
+      "lastSeenAt": "2026-12-12T16:03:30.825Z",
       "kind": [
         "thumbnail",
         "title"
@@ -602,13 +602,13 @@
             "isWinner": false
           }
         ],
-        "periodText": "남은 예상 시간: 9일 23시간…",
-        "checkedAt": "2026-12-11T16:02:20.417Z"
+        "periodText": "남은 예상 시간: 8일 23시간…",
+        "checkedAt": "2026-12-12T16:03:30.825Z"
       }
     }
   },
   "channelId": "UCwNrEdm2jYAtUlfHVvH3WQw",
-  "updatedAt": "2026-12-11T16:02:20.417Z",
+  "updatedAt": "2026-12-12T16:03:30.825Z",
   "scanned": {
     "8Ul_lkCkUCI": {
       "at": "2026-11-24T16:09:32.426Z",
@@ -773,17 +773,17 @@
       "hasTest": false
     },
     "d9ywtP-2i2U": {
-      "at": "2026-12-11T16:02:20.417Z",
+      "at": "2026-12-12T16:03:30.825Z",
       "hasTest": true,
       "reportChecked": true
     },
     "0YdM-5SACVw": {
-      "at": "2026-12-11T16:02:20.417Z",
+      "at": "2026-12-12T16:03:30.825Z",
       "hasTest": true,
       "reportChecked": true
     },
     "tB2ZbW0Ufgk": {
-      "at": "2026-12-10T16:04:47.313Z",
+      "at": "2026-12-12T16:03:30.825Z",
       "hasTest": true,
       "reportChecked": true
     }

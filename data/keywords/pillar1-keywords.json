@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-11T16:07:33.501Z",
+  "updatedAt": "2026-12-12T16:06:17.415Z",
   "dailyUsage": {
     "2026-12-03": 2,
     "2026-12-04": 4,
@@ -11,7 +11,8 @@
     "2026-12-09": 7,
     "2026-12-10": 13,
     "2026-12-11": 6,
-    "2026-12-12": 0
+    "2026-12-12": 0,
+    "2026-12-13": 0
   },
   "cache": {
     "naver-related:영어 발음": {
@@ -5010,7 +5011,7 @@
     {
       "seed": "영어 발음",
       "tag": "유튜브",
-      "updatedAt": "2026-12-11T16:00:13.666Z",
+      "updatedAt": "2026-12-12T16:00:32.445Z",
       "naverRelatedTop": [
         {
           "keyword": "영어",
@@ -5151,8 +5152,8 @@
           ],
           "volume": {
             "pc": 90,
-            "mobile": 1050,
-            "total": 1140,
+            "mobile": 1080,
+            "total": 1170,
             "lowerBound": false,
             "compIdx": "낮음"
           }
@@ -5168,9 +5169,9 @@
             "네이버"
           ],
           "volume": {
-            "pc": 970,
-            "mobile": 3470,
-            "total": 4440,
+            "pc": 940,
+            "mobile": 3480,
+            "total": 4420,
             "lowerBound": false,
             "compIdx": "높음"
           }
@@ -5186,8 +5187,8 @@
           ],
           "volume": {
             "pc": 80,
-            "mobile": 200,
-            "total": 280,
+            "mobile": 190,
+            "total": 270,
             "lowerBound": false,
             "compIdx": "낮음"
           }
@@ -5202,9 +5203,9 @@
             "네이버"
           ],
           "volume": {
-            "pc": 560,
-            "mobile": 1750,
-            "total": 2310,
+            "pc": 550,
+            "mobile": 1710,
+            "total": 2260,
             "lowerBound": false,
             "compIdx": "높음"
           }
@@ -5235,9 +5236,9 @@
             "구글"
           ],
           "volume": {
-            "pc": "<10",
+            "pc": 10,
             "mobile": "<10",
-            "total": 0,
+            "total": 10,
             "lowerBound": true,
             "compIdx": "낮음"
           }
@@ -5251,10 +5252,10 @@
             "구글"
           ],
           "volume": {
-            "pc": 10,
+            "pc": "<10",
             "mobile": 20,
-            "total": 30,
-            "lowerBound": false,
+            "total": 20,
+            "lowerBound": true,
             "compIdx": "높음"
           }
         },
@@ -5315,13 +5316,13 @@
         "views7d": 159,
         "ratio": 0.1,
         "harvestMode": false,
-        "updatedAt": "2026-12-11T16:07:33.501Z"
+        "updatedAt": "2026-12-12T16:06:17.415Z"
       }
     },
     {
       "seed": "영어 듣기",
       "tag": "유튜브",
-      "updatedAt": "2026-12-11T16:00:13.666Z",
+      "updatedAt": "2026-12-12T16:00:32.445Z",
       "naverRelatedTop": [
         {
           "keyword": "영어",
@@ -5460,9 +5461,9 @@
             "네이버"
           ],
           "volume": {
-            "pc": 360,
-            "mobile": 2810,
-            "total": 3170,
+            "pc": 350,
+            "mobile": 2720,
+            "total": 3070,
             "lowerBound": false,
             "compIdx": "높음"
           }
@@ -5477,9 +5478,9 @@
             "유튜브"
           ],
           "volume": {
-            "pc": 440,
+            "pc": 430,
             "mobile": 840,
-            "total": 1280,
+            "total": 1270,
             "lowerBound": false,
             "compIdx": "높음"
           }
@@ -5495,8 +5496,8 @@
           ],
           "volume": {
             "pc": 30,
-            "mobile": 680,
-            "total": 710,
+            "mobile": 650,
+            "total": 680,
             "lowerBound": false,
             "compIdx": "중간"
           }
@@ -5512,8 +5513,8 @@
           ],
           "volume": {
             "pc": 220,
-            "mobile": 490,
-            "total": 710,
+            "mobile": 480,
+            "total": 700,
             "lowerBound": false,
             "compIdx": "중간"
           }
@@ -5529,8 +5530,8 @@
           ],
           "volume": {
             "pc": 10,
-            "mobile": 70,
-            "total": 80,
+            "mobile": 60,
+            "total": 70,
             "lowerBound": false,
             "compIdx": "중간"
           }
@@ -5593,8 +5594,8 @@
           ],
           "volume": {
             "pc": 10,
-            "mobile": 60,
-            "total": 70,
+            "mobile": 50,
+            "total": 60,
             "lowerBound": false,
             "compIdx": "높음"
           }
@@ -5620,7 +5621,7 @@
     {
       "seed": "교통카드 안됨",
       "tag": "가전블로그",
-      "updatedAt": "2026-12-11T16:00:13.666Z",
+      "updatedAt": "2026-12-12T16:00:32.445Z",
       "naverRelatedTop": [
         {
           "keyword": "교통카드안됨",
@@ -5648,8 +5649,8 @@
           ],
           "volume": {
             "pc": 10,
-            "mobile": 180,
-            "total": 190,
+            "mobile": 160,
+            "total": 170,
             "lowerBound": false,
             "compIdx": "중간"
           }
@@ -5665,8 +5666,8 @@
           ],
           "volume": {
             "pc": "<10",
-            "mobile": 20,
-            "total": 20,
+            "mobile": 10,
+            "total": 10,
             "lowerBound": true,
             "compIdx": "낮음"
           }
@@ -5681,8 +5682,8 @@
           ],
           "volume": {
             "pc": "<10",
-            "mobile": 50,
-            "total": 50,
+            "mobile": 40,
+            "total": 40,
             "lowerBound": true,
             "compIdx": "낮음"
           }
@@ -5804,7 +5805,7 @@
     {
       "seed": "영어 발음 규칙",
       "tag": "영어블로그",
-      "updatedAt": "2026-12-11T16:00:13.666Z",
+      "updatedAt": "2026-12-12T16:00:32.445Z",
       "naverRelatedTop": [
         {
           "keyword": "영어발음규칙",
@@ -5832,8 +5833,8 @@
           ],
           "volume": {
             "pc": "<10",
-            "mobile": 10,
-            "total": 10,
+            "mobile": "<10",
+            "total": 0,
             "lowerBound": true,
             "compIdx": "낮음"
           }
@@ -5891,7 +5892,7 @@
     {
       "seed": "영어 묵음",
       "tag": "영어블로그",
-      "updatedAt": "2026-12-11T16:00:13.666Z",
+      "updatedAt": "2026-12-12T16:00:32.445Z",
       "naverRelatedTop": [
         {
           "keyword": "영어묵음",
@@ -7437,7 +7438,7 @@
         "views7d": 46,
         "ratio": 4.8,
         "harvestMode": false,
-        "updatedAt": "2026-12-11T16:07:33.501Z"
+        "updatedAt": "2026-12-12T16:06:17.415Z"
       }
     },
     {
@@ -9924,7 +9925,7 @@
     {
       "seed": "세탁기 설치",
       "tag": "가전블로그",
-      "updatedAt": "2026-12-11T16:00:13.666Z",
+      "updatedAt": "2026-12-12T16:00:32.445Z",
       "naverRelatedTop": [
         {
           "keyword": "세탁기",
@@ -10098,10 +10099,10 @@
             "유튜브"
           ],
           "volume": {
-            "pc": 10,
+            "pc": "<10",
             "mobile": 50,
-            "total": 60,
-            "lowerBound": false,
+            "total": 50,
+            "lowerBound": true,
             "compIdx": "중간"
           }
         },
@@ -10867,7 +10868,7 @@
     }
   ],
   "outcomeFeedback": {
-    "updatedAt": "2026-12-11T16:07:33.501Z",
+    "updatedAt": "2026-12-12T16:06:17.415Z",
     "recordedCount": 28,
     "harvestKeywords": [],
     "byEpisode": [

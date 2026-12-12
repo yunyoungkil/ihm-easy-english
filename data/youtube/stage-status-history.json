@@ -284,11 +284,49 @@
         "Y1:waiting→broken",
         "S_REVIEW:ok→stale"
       ]
+    },
+    {
+      "at": "2026-12-12T16:06:16.343Z",
+      "host": "DESKTOP-UA9AKL2",
+      "source": "daily-loop",
+      "counts": {
+        "waiting": 1,
+        "ok": 20,
+        "stale": 1,
+        "broken": 1
+      },
+      "stages": {
+        "Y1": "waiting",
+        "Y2": "ok",
+        "Y3": "ok",
+        "Y3_REVIEW": "ok",
+        "Y4": "ok",
+        "Y4_REVIEW": "ok",
+        "Y5_REVIEW": "ok",
+        "Y5": "ok",
+        "Y6": "ok",
+        "B1": "ok",
+        "B2": "ok",
+        "B2_REVIEW": "ok",
+        "B3": "ok",
+        "B4": "ok",
+        "B4_REVIEW": "stale",
+        "E1": "ok",
+        "E2": "ok",
+        "E2_REVIEW": "ok",
+        "E3": "ok",
+        "C1": "ok",
+        "C1_REVIEW": "ok",
+        "C2": "ok",
+        "S_REVIEW": "broken"
+      },
+      "changed": [
+        "Y1:broken→waiting",
+        "S_REVIEW:stale→broken"
+      ]
     }
   ],
   "todoFirstSeen": {
-    "todo-stale-fa4a0c2bcd": "2026-12-11",
-    "todo-stale-48f4fcc9b1": "2026-12-12",
-    "todo-stale-557e9d8adc": "2026-12-12"
+    "todo-stale-fa4a0c2bcd": "2026-12-11"
   }
 }

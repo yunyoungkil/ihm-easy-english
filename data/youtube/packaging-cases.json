@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-12",
+  "updatedAt": "2026-12-13",
   "note": "썸네일·문구·제목 사례집. 읽는 법: npm run packaging-cases(목록 전체) → --show로 고른 3~5개 원본과 그림을 직접 연다. 숫자는 유튜브 연동 실측값.",
   "cases": [
     {
@@ -1454,7 +1454,7 @@
     },
     {
       "id": "auto-sh-g8buhxw7m3c",
-      "status": "active",
+      "status": "archived",
       "addedAt": "2026-12-03",
       "addedBy": "자동 수집 (gemini-3.5-flash)",
       "source": "trend",
@@ -1523,7 +1523,7 @@
     },
     {
       "id": "auto-sh-9awjzehjdm",
-      "status": "active",
+      "status": "archived",
       "addedAt": "2026-12-03",
       "addedBy": "자동 수집 (gemini-3.5-flash)",
       "source": "trend",
@@ -2964,6 +2964,144 @@
         "xMedian": 1,
         "image": "images/packaging-cases/auto-sh-ens4mptbsv4-contrast.jpg",
         "diff": "두 영상의 제목과 썸네일 문구(알아두면 쓸모있는 생활 꿀팁 10가지)는 완벽히 일치한다. 대조 영상은 가스레인지 부품 분해 장면을 보여주며, 잘된 영상은 고기 팬 위에 특이한 후드 기계를 들이대는 생활 밀착형 아이디어 장면을 포착하여 일상 속 궁금증을 자극했다."
+      }
+    },
+    {
+      "id": "auto-lf-ynuzoeqi0ei",
+      "status": "active",
+      "addedAt": "2026-12-13",
+      "addedBy": "자동 수집 (gemini-3.5-flash)",
+      "source": "trend",
+      "videoId": "YnUZoEqi0eI",
+      "channel": "정리마켓",
+      "genre": "살림·생활",
+      "format": "LONGFORM",
+      "images": [
+        "images/packaging-cases/auto-lf-ynuzoeqi0ei-default.jpg"
+      ],
+      "title": "“주어진 환경에서 최대한의 만족을 내는 것”, 무소유 주부의 미니멀라이프 | 전국살림자랑 ep.136",
+      "thumbText": "(91년생 주부) / (23평 아파트) / “불편한 것보다 얻는 것이 더 많은 삶이에요” / 무소유 주부의 살림 철학",
+      "variants": "",
+      "numbers": {
+        "views": 2015368,
+        "subs": 755000,
+        "channelMedian": 354784,
+        "xMedian": 5.68,
+        "checkedAt": "2026-12-13",
+        "note": "같은 채널·형식 최근 15편 중앙값 대비(공개 32일째)."
+      },
+      "credit": "mixed",
+      "creditWhy": "30대(91년생)라는 젊은 연령층과 '무소유'라는 파격적인 가치관 키워드가 비워진 주방 배경과 시너지를 이루며, 일반적인 수납 팁을 다룬 대조군보다 훨씬 강한 호기심을 유발했습니다.",
+      "analysis": {
+        "synergy": "썸네일은 '91년생 주부', '23평', '무소유'라는 인물 프로필과 핵심 테마를 직관적으로 짚고, 제목은 주어진 환경 속 만족감이라는 메시지를 보완해 영상 내용에 대한 기대감을 완성합니다.",
+        "curiosity": "살림거리가 거의 없는 깔끔한 공간과 '불편보다 얻는 게 많다'는 말을 보고, 정말 물건 없이 살면 삶이 어떻게 달라지는지 알고 싶어지게 만듭니다.",
+        "clickDesire": "물건을 비우고 가볍게 사는 미니멀 라이프의 대리만족과 함께, 본인 살림에도 적용할 수 있는 삶의 태도를 배우고 싶은 심리를 자극합니다.",
+        "camera": "비워진 주방 환풍기와 깔끔한 벽면을 배경으로 한 미디엄 샷으로, 인물의 맑은 표정과 미니멀한 공간이 자연스럽게 조화를 이룹니다.",
+        "graphics": "하단에는 굵은 노란색 필기체 폰트로 메인 키워드를 강렬하게 박았고, 상단에는 괄호 태그 형식으로 91년생, 23평이라는 구체적 스펙을 명확히 정리했습니다.",
+        "emotion": "복잡한 맥시멀 살림에 지친 이들에게 비움이 주는 홀가분함과 평온함, 시원한 해방감을 전달합니다.",
+        "promise": "무소유를 실천하면서 얻은 구체적인 살림 노하우와 마음가짐을 공유할 것임을 암시합니다.",
+        "aiLook": "실제 주방 환경과 자연스러운 텍스트 배치로 인위적인 연출 느낌 없이 모바일 가독성이 뛰어납니다.",
+        "eyeOrder": {
+          "first": "하단 노란색 강조 문구 '무소유 주부의 살림 철학'",
+          "second": "상단 괄호 태그 '(91년생 주부)'와 인물의 표정",
+          "shrink": "뒤쪽 주방 타일과 후드 등 배경 요소"
+        }
+      },
+      "transfer": "대상 프로필(3060)과 가치관 기반 문구를 조합해 단순 팁 전달이 아닌 '왜 이 방식으로 학습해야 하는지' 본질적 호기심 유발하기",
+      "notTransferable": "살림·인테리어 장르 특유의 비워진 실내 공간이 주는 시각적 쾌감과 미니멀 라이프 소재 자체의 대중적 화제성",
+      "makeWith": [
+        "knowledge/thumbnail-strategy.md"
+      ],
+      "tags": {
+        "emotion": [
+          "호기심",
+          "해방감"
+        ],
+        "device": [
+          "프로필태그",
+          "가치관제시"
+        ],
+        "situation": [
+          "미니멀대조"
+        ]
+      },
+      "usedIn": [],
+      "contrast": {
+        "videoId": "r9OwIivIZVo",
+        "title": "‘물욕이 많은 나를 인정하자..’ 58세 맥시멀리스트 워킹맘의 정리 노하우 | 전국살림자랑 ep.134",
+        "views": 354784,
+        "xMedian": 1,
+        "image": "images/packaging-cases/auto-lf-ynuzoeqi0ei-contrast.jpg",
+        "diff": "대조군은 '맥시멀리스트의 수납 노하우'라는 흔한 살림 팁 구성을 보여준 반면, 본 영상은 '무소유'와 '살림 철학'이라는 라이프스타일 중심의 가치관 대조를 극명하게 보여주었습니다."
+      }
+    },
+    {
+      "id": "auto-sh-pfsrjgyevke",
+      "status": "active",
+      "addedAt": "2026-12-13",
+      "addedBy": "자동 수집 (gemini-3.5-flash)",
+      "source": "trend",
+      "videoId": "PFsrJGyEvkE",
+      "channel": "닥터프렌즈",
+      "genre": "건강·의학",
+      "format": "SHORTS",
+      "images": [
+        "images/packaging-cases/auto-sh-pfsrjgyevke-default.jpg"
+      ],
+      "title": "마약은 진짜 단 한 번만 해도 중독될까?",
+      "thumbText": "마약은 진짜 / 한 번만 해도 중독될까? / 한 번도 안 됩니다. / 유튜브 / '닥터프렌즈'",
+      "variants": "",
+      "numbers": {
+        "views": 3098521,
+        "subs": 1430000,
+        "channelMedian": 20991,
+        "xMedian": 147.61,
+        "checkedAt": "2026-12-13",
+        "note": "같은 채널·형식 최근 27편 중앙값 대비(공개 45일째)."
+      },
+      "credit": "mixed",
+      "creditWhy": "대중적 관심과 경각심이 높은 '마약'이라는 파격적 주제와 '단 한 번으로도 중독되나?'라는 직관적 호기심을 굵은 대조 문구로 선명하게 제시한 썸네일 기획이 맞아떨어졌습니다.",
+      "analysis": {
+        "synergy": "상단 텍스트로 '단 한 번만 해도 중독될까?'라는 질문을 던지고, 아래에 필기체로 '한 번도 안 됩니다'라는 경고성 답변을 함께 놓아 클릭 전 결론과 이유를 알고 싶게 만듭니다.",
+        "curiosity": "'딱 한 번쯤은 괜찮지 않을까?' 혹은 '정말 1회 투약만으로 뇌가 바뀌나?'라는 대중의 숨겨진 호기심을 직격합니다.",
+        "clickDesire": "의사들의 전문적인 설명을 통해 자극적이고 위험한 주제의 진실을 빠르게 확인하고 싶어집니다.",
+        "camera": "중앙 영상 프레임 속 출연자가 손짓을 하며 진지하게 설명하는 모습을 담아 전문성과 긴박감을 전달합니다.",
+        "graphics": "검은 배경 상단에 '마약은 진짜'를 강렬한 붉은색 폰트로 강조하고, 핵심 질문을 하얀색 굵은 글씨로 크게 배치하여 visual impact를 극대화했습니다.",
+        "emotion": "금기 요소에 대한 호기심과 위험성에 대한 경각심이 동시에 작동합니다.",
+        "promise": "마약이 뇌와 신체에 미치는 치명적 영향과 중독 메커니즘을 명확하게 밝혀줄 것 같은 확신을 줍니다.",
+        "aiLook": "모바일 숏폼 피드에서 매우 직관적으로 읽히는 굵은 텍스트 배치를 사용하여 인위적인 느낌 없이 가독성이 높습니다.",
+        "eyeOrder": {
+          "first": "상단 붉은색 글자 '마약은 진짜'",
+          "second": "'한 번만 해도 중독될까?' 질문과 손글씨 답",
+          "shrink": "하단 채널 표시 '유튜브 닥터프렌즈'"
+        }
+      },
+      "transfer": "사람들이 은연중에 품는 직관적 질문을 상단에 크게 띄우고, 결론을 살짝 얹어 궁금증을 폭발시키는 구조를 활용한다.",
+      "notTransferable": "마약이라는 파격적 대중 이슈 키워드 및 현직 의사 채널이 주는 독보적 신뢰도.",
+      "makeWith": [
+        "knowledge/thumbnail-strategy.md"
+      ],
+      "tags": {
+        "emotion": [
+          "호기심",
+          "경각심"
+        ],
+        "device": [
+          "질문답변",
+          "색상대비"
+        ],
+        "situation": [
+          "금기주제"
+        ]
+      },
+      "usedIn": [],
+      "contrast": {
+        "videoId": "pc2mv5Ud-C4",
+        "title": "살 빠진다고 육식 위주 저탄고지 무작정 했다가 생기는 일",
+        "views": 20991,
+        "xMedian": 1,
+        "image": "images/packaging-cases/auto-sh-pfsrjgyevke-contrast.jpg",
+        "diff": "대조 영상은 저탄고지와 심혈관질환이라는 특정 관심층 대상의 건강 정보였으나, 잘된 영상은 '마약 중독'이라는 보편적 금기 키워드와 붉은색 강렬한 텍스트로 눈길을 끌었습니다."
       }
     }
   ]

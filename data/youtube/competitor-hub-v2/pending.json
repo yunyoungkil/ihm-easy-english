@@ -1,15 +1,4 @@
 {
   "version": 1,
-  "items": [
-    {
-      "videoId": "KxMBSzKrREs",
-      "multiplier": 2,
-      "capped": false,
-      "sourceTag": "조사탭-쇼츠-최근",
-      "query": "",
-      "addedAt": "2026-12-10T02:46:14.782Z",
-      "attempts": 2,
-      "lastReason": "AI 분석 실패: 제미나이 한도: agy(gemini-4-neon-high) 종료 코드 3: \nAGY_ERROR: {\"short_error\":\"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please upgrade your subscription "
-    }
-  ]
+  "items": []
 }

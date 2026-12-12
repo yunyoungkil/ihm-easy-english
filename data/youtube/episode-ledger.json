@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T16:03:08.592Z",
+  "generatedAt": "2026-12-12T16:04:30.205Z",
   "note": "공개한 영상 한 편 = 한 줄. 넣은 재료(비교 시트·기획 근거·디자인 서랍), 공개 후 7일 결과, 공식 4축 단계별 진단(롱폼: 노출·클릭률·시청비율·구독 / 쇼츠: 조회·초반 훅·시청비율·구독)과 구 기획 분리 꼬리표를 기록한다. 찾을 수 없는 칸은 \"기록 없음\"이고 짐작으로 채우지 않는다. 매일 새벽 루프가 만든다(손으로 고치지 않는다).",
   "stageBaselines": {
     "LONGFORM": {
@@ -5936,7 +5936,7 @@
         "disagree": false,
         "unified": "일부 막힘"
       },
-      "reason": "공식 판정: **부진 (가설)** — 조회(0.14배)·평균 시청(0.70배)·계속 시청함(15.48%, 쇼츠 중앙값의 절반 이하) 모두 기준선 하회.\n예측과 실제: 공개 전 예측 기록이 없어 대조 불가.\n해석: 계속 시청함이 15.48%로 크게 낮아, 초반 1~2초 이탈 때문에 쇼츠 피드 확산이 초기에 멈춘 것으로 보임(12/09 새벽 공식 `first7d` 수치 확인 후 확정 줄만 보강).",
+      "reason": "공식 판정: **부진 (가설)** — 조회(0.14배)·평균 시청(0.70배)·계속 시청함(15.48%, 쇼츠 중앙값의 절반 이하) 모두 기준선 하회.\n예측과 실제: 공개 전 예측 기록이 없어 대조 불가.\n해석: 계속 시청함이 15.48%로 크게 낮아, 초반 1~2초 이탈 때문에 쇼츠 피드 확산이 초기에 멈춘 것으로 보임 — 12/12 보강: 공식 7일 숫자가 1차와 같고, 유입 경로로 피드 첫 시험 정지를 확인(원인은 가설 그대로).",
       "legacyPlan": true,
       "diagnosis": {
         "unifiedVerdict": "일부 막힘",
@@ -6046,7 +6046,7 @@
         "disagree": false,
         "unified": "전반 양호"
       },
-      "reason": "기록 없음",
+      "reason": "예측과 실제: **맞음, 단 예측 범위를 크게 넘음(가설)** — 예측 11~44회, 실제 112회. 롱폼 최근 20편 첫 7일 조회 중앙값 5.5회 대비 약 20.4배(112 ÷ 5.5, 예측 상한 8배의 약 2.5배). 12/10 자동 정산 장부는 \"평소 7회(최근 10편, 길이 보정) 대비 약 16배, 갱신 기준 초과\"로 같은 방향이다. 다만 노출 클릭(20회)보다 노출 밖 조회(92회)가 훨씬 많아, 이 조회가 제목·썸네일 덕인지 형식 덕인지는 이 자료로 가릴 수 없다.\n클러스터 판정(Phase 3): 판단 보류 — 경쟁 배수(21.9·19.78·13.92배)는 그 채널 평소 대비라 우리 채널에 그대로 옮길 수 없다고 예측 때 적어 두었고, 이 편 하나로는 가를 수 없다.\n기획 근거: 경쟁 영상 `_VUMngGcI6U`·`4LShGRVrbuQ`·`xaTAV--wNxg` → 통함(가설, 롱폼 중앙값 대비 20.4배라 1.5배 이상이나 같은 방식 기준선이 0편이고 노출 701회로 표본이 작음) / 반대 근거 `eTPdrIDHyig` → 보류. 시청자 고민 \"백날 틀어놔도 귀가 안 뚫리는 벽\"·\"머리가 하얘짐\" → 보류(조회는 났으나 이 고민 때문인지 가릴 수 없고 댓글은 1건).",
       "legacyPlan": false,
       "diagnosis": {
         "unifiedVerdict": "전반 양호",
@@ -6186,7 +6186,7 @@
         "disagree": false,
         "unified": "표본 작음"
       },
-      "reason": "기록 없음",
+      "reason": "공식 판정: **부진 (가설)** — 조회 19회, 쇼츠 7일 중앙값의 약 0.02배.\n예측과 실제: 공개 전 예측 기록 없음 — 대조 불가.\n원인 (확인한 사실): 쇼츠 피드가 첫 시험 노출에서 멈췄다. 피드 조회 15회로, 같은 시기 다른 쇼츠(1,122~1,199회)의 약 1/75. 채널 전체가 막힌 게 아니다(바로 뒤 EP32·EP33은 정상 배포). 바로 앞 쇼츠 EP29 짝도 피드 145회로 같은 모양이라 두 편 연속이다.",
       "legacyPlan": false,
       "diagnosis": {
         "unifiedVerdict": "표본 작음",
@@ -6479,6 +6479,112 @@
           "chars": 33
         },
         "thumbnail": "https://i.ytimg.com/vi/fVY5BNQ7Ciw/maxresdefault.jpg",
+        "designDrawerRefs": "기록 없음"
+      },
+      "results": {
+        "ready": false,
+        "views7d": null,
+        "impressions7d": null,
+        "ctr7d": null,
+        "avgViewSec": null,
+        "avgViewPct": null,
+        "stayedPct": null,
+        "subs7d": null
+      },
+      "verdicts": {
+        "planning": {
+          "label": "집계 전",
+          "verdict": "pending",
+          "why": "7일 조회 집계 전(공개 10일 뒤 자동으로 받음)"
+        },
+        "twoAxis": "기록 없음",
+        "disagree": false,
+        "unified": "집계 전"
+      },
+      "reason": "기록 없음",
+      "legacyPlan": false,
+      "diagnosis": {
+        "unifiedVerdict": "집계 전",
+        "bottleneck": "7일 성적 집계 전",
+        "lowSample": true,
+        "legacyPlan": false,
+        "confidence": "집계 전",
+        "stages": null
+      }
+    },
+    {
+      "videoId": "GudIUEIl2TI",
+      "episode": "EP34",
+      "folder": "ep34-shorts-consonant-cluster",
+      "format": "SHORTS",
+      "title": "스트레스, 영어로는 왜 한 박자밖에 안 될까요?",
+      "published": {
+        "date": "2026-12-12",
+        "weekday": "토",
+        "time": "20:00"
+      },
+      "ingredients": {
+        "topic": "스트레스·스크린·스프레이·스트라이크 — 한글로는 세 글자에서 다섯 글자인데 영어 원어민은 단 한 박자로 압축해 말하는 일상 외래어 네 가지",
+        "sourcesFromBrief": {
+          "competitors": [],
+          "audience": "Film, Vulnerable처럼 자음이 연달아 나오거나 혀 위치 조절이 어려운 단어에서 혀가 꼬여 말을 잇지 못하는 좌절감",
+          "track": "기록 없음"
+        },
+        "sheetRows": {
+          "title": {
+            "origin": "mixed",
+            "why": "dYrD_e1aLCw의 호기심 반전, AAjB95YXQxc의 '으' 삽입·박자 공감, w8g6-e9yLP4의 5글자 1박자 도전을 서로 다른 3개 구어체 앵글로 풀고, slop-rewrite(67규칙 + writing-taste W-03·W-04) 0건 통과 및 우리 쇼츠 상위 3편 데이터(영어로 시작 0/3)를 반영했다."
+          },
+          "thumbnail": {
+            "origin": "mixed",
+            "why": "Pinterest 스위스 키네틱 포스터(pinterest-kinetic) 색감 위에 dYrD_e1aLCw의 고대비 1초점(A안), 스위스 2D 타이포(B안), Ux_M00VVmEU·w8g6-e9yLP4의 3D 레인 도전(C안)을 분리 설계하되, writing-taste W-03·W-05에 따라 메타 라벨('영어 박자 테스트 · 4단어')과 하단 홍보 배너…"
+          },
+          "opening": {
+            "origin": "mixed",
+            "why": "dYrD_e1aLCw의 0.5초 고대비 훅과 스위스 키네틱 유압 압축 비유를 결합해, 첫 7.3초 안에 '스트레스, 영어로는 한 번에 끝나요'(3.8s) → '자음 사이 으만 쏙 빼면 되거든요'(3.5s)로 교과서 어투 없이 곧장 원리를 건넨다."
+          },
+          "flow": {
+            "origin": "ours",
+            "why": "유압 압축 훅(3.8s) → '으' 빼기 원리(3.5s) → stress 제시·압축(2.8s+3.9s) → screen 제시·압축(3.0s+3.8s) → spray 제시·압축(2.8s+3.9s) → 무나레이션 3연속 1박자 메트로놈 플래시(3.7s) → strike 5칸→1칸 1.5초 직접 읽기 도전(5.3s) → 스트라이크 스탬프 페이오프(3.7s) →…"
+          },
+          "visual": {
+            "origin": "ours",
+            "why": "Pinterest 스위스 키네틱 포스터(일렉트릭 코발트 #1432FF × 웜 페이퍼 #F5F3EE × 시그널 오렌지 #FF4D1A)와 2×2 연속 스토리보드 그리드로 통일한 실물 매크로 5장(승인 후 4컷 Omni 영상화)을 결합한 3중 하이브리드 설계다."
+          },
+          "reaction": {
+            "origin": "mixed",
+            "why": "w8g6-e9yLP4·Ux_M00VVmEU의 직접 따라 말하기 원샷 챌린지와 Bxd1XRx25KQ의 고정 댓글 확인 행동을 결합했다."
+          },
+          "ending": {
+            "origin": "mixed",
+            "why": "Bxd1XRx25KQ의 4~5행 체크리스트 1장 요약을 Pinterest 스위스 에디토리얼 포스터 양식으로 재해석해 3.8초 저장·재시청 루프를 만든다."
+          },
+          "package": {
+            "origin": "ours",
+            "why": "YouTube 한국 검색 API 실측(2026-11-22)에서 실제 영어 발음·음절·박자·외래어 강의가 상단 적중한 10개 태그만 선별했고('스트레스 영어 발음'은 심리 스트레스 해소 영상이 섞여 제외), slop-rewrite(67규칙·writing-taste·check_fidelity)와 해요체 통일로 설명글·고정 댓글의 줄표 남용과 딱딱한 어투를 정…"
+          }
+        },
+        "testVariables": [
+          {
+            "variable": "Pinterest 스위스 키네틱 '4칸→1칸 유압 압축' 2D 모션 × 3중 하이브리드(실물 매크로 Omni 클립 4컷 + 2D 키네틱 타이포)",
+            "hypothesis": "정지 사진 위 2D 카드 대신, 2×2 연속 스토리보드로 광원을 통일한 실물 압착·분사 Omni 영상 클립 위에 스위스 그리드 4칸→1칸 압축 키네틱 모션을 얹으면, 첫 3초 스와이프 이탈이 줄어 계속 시청함(stayedToWatch)이 평소 쇼츠 중앙값(36.33%)보다 판정 폭(±3.07%p) 이상 높아질 것이다(가설)."
+          },
+          {
+            "variable": "1박자 메트로놈 3연속 귀 트임(컷 8) + 5칸→1칸 'STRIKE' 1.5초 원샷 발음 챌린지(컷 9)",
+            "hypothesis": "372만·418만 회 발음 챌린지 명작의 타이머·3D 레인 긴장감을 '다섯 글자 스트라이크를 한 박자에 끊어 말하기' 게임으로 변형해 31.2초에 배치하면, 시청자가 직접 소리 내어 따라 읽으며 완주율과 구독 전환(subs7d)이 함께 오를 것이다(가설)."
+          }
+        ],
+        "lengthSec": 41,
+        "narrationTone": "기록 없음",
+        "publishSlot": "토 20:00",
+        "hook": "기록 없음",
+        "titleShape": {
+          "question": true,
+          "number": false,
+          "quote": false,
+          "chars": 26
+        },
+        "thumbnail": "https://i.ytimg.com/vi/GudIUEIl2TI/maxresdefault.jpg",
         "designDrawerRefs": "기록 없음"
       },
       "results": {

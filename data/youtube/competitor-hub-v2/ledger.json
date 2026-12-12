@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-11T16:07:33.501Z",
+  "updatedAt": "2026-12-12T16:06:17.415Z",
   "entries": {
     "p_7llCpMpC0": {
       "status": "analyzed",
@@ -1757,6 +1757,34 @@
       "title": "영어 발음은 교포 언니인데 한국어만 쓰면 5살 아기 되는 13살 아이찡ㅋㅋ #에투라",
       "channelTitle": "시티웨이브",
       "viewCount": 24465
+    },
+    "KxMBSzKrREs": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-최근",
+      "studioFoldsHint": 2,
+      "matchedKeyword": "",
+      "outlierRatio": 2,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-11T18:01:18.912Z"
+    },
+    "KwuPXXfys30": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "초기키워드검색",
+      "matchedKeyword": "영어 듣기",
+      "outlierRatio": 42.55,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-12T16:00:40.787Z"
+    },
+    "5b_IVVmj92Q": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "초기키워드검색",
+      "matchedKeyword": "영어 듣기",
+      "outlierRatio": 33.9,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-12T16:00:40.787Z"
     }
   },
   "channelDefense": {
@@ -1776,7 +1804,7 @@
           "at": "2026-11-18T11:00:35Z"
         }
       ],
-      "updatedAt": "2026-12-11T16:07:33.501Z"
+      "updatedAt": "2026-12-12T16:06:17.415Z"
     },
     "UCR8fzJ6zX3HeC2n-agUtyzg": {
       "channelId": "UCR8fzJ6zX3HeC2n-agUtyzg",
@@ -1794,7 +1822,7 @@
           "at": "2026-11-18T11:00:35Z"
         }
       ],
-      "updatedAt": "2026-12-11T16:07:33.501Z"
+      "updatedAt": "2026-12-12T16:06:17.415Z"
     },
     "UCE7K7KI2DVAUxleiclgFukA": {
       "channelId": "UCE7K7KI2DVAUxleiclgFukA",
@@ -1812,11 +1840,11 @@
           "at": "2026-11-18T11:00:35Z"
         }
       ],
-      "updatedAt": "2026-12-11T16:07:33.501Z"
+      "updatedAt": "2026-12-12T16:06:17.415Z"
     }
   },
   "outcomeFeedbackSummary": {
-    "updatedAt": "2026-12-11T16:07:33.501Z",
+    "updatedAt": "2026-12-12T16:06:17.415Z",
     "recordedCount": 28,
     "counts": {
       "record_only": 13,

@@ -33,6 +33,7 @@ export const AD_BOX_CLASS = 'blog-ad-slot';
 export const AD_CLIENT_PATTERN = /^ca-pub-\d+$/;
 export const AD_SLOT_PATTERN = /^\d+$/;
 const PUSH_RE = /^\s*<script>\s*\(adsbygoogle\s*=\s*window\.adsbygoogle\s*\|\|\s*\[\]\)\.push\(\{\}\);?\s*<\/script>/i;
+const TABLE_NOTE_RE = /^\s*<p\b[^>]*>\s*※[\s\S]*?<\/p>/i; // 표 밑 출처 줄(표에 딸림)
 const AD_PAIRS = [['a', 'b'], ['a', 'c'], ['b', 'c']];
 
 // ---------------------------------------------------------------- 작은 도우미
@@ -231,7 +232,9 @@ export function findAdBoundaries(html) {
   const firstH2 = Math.min(...h2s);
   const found = h2s.map((offset) => ({offset, kind: 'h2'}));
   for (const m of src.matchAll(/<\/table\s*>/gi)) {
-    const offset = m.index + m[0].length;
+    let offset = m.index + m[0].length;
+    // 표 바로 밑 출처 줄(※ …)은 표에 딸린 글이라 광고가 사이에 끼지 않게 그 뒤로 민다(12/13 실제 글 확인: 표 18개 중 16개에 붙어 있음).
+    for (let note = TABLE_NOTE_RE.exec(src.slice(offset)); note; note = TABLE_NOTE_RE.exec(src.slice(offset))) offset += note[0].length;
     if (!insideAny(guarded, m.index) && offset >= firstH2) found.push({offset, kind: 'table'});
   }
   const seen = new Set();

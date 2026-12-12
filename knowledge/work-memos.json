@@ -2988,6 +2988,31 @@
           "at": "2026-12-12T23:36:50+09:00"
         }
       ]
+    },
+    {
+      "id": "test-20261213-1",
+      "kind": "test",
+      "title": "블로그 글 속 광고 6단위가 실제로 채워지고 애드센스에 자리별로 잡히는지",
+      "detail": "12/13 0시 두 블로그 15편에 콘텐츠 내 광고(가전 native-tech-a·b·c, 영어 native-en-a·b·c)를 넣음(inArticleLive 켬). 확인: ① 다음 애드센스 수집(adsense-reports collect)의 byAdUnit에 native- 줄이 생기고 요청·노출이 0을 벗어나는지 ② 영어 노출 0 탈출(bug-20261212-6 닫는 근거) ③ 정책 경고 새로 없음 ④ 가전 새벽 발행 새 글에 ads 기록이 남는지(test-20261210-1과 함께).",
+      "stageIds": [
+        "B4"
+      ],
+      "createdAt": "2026-12-13T00:32:00+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "checkOn": "2026-12-15",
+      "route": "now",
+      "comments": [
+        {
+          "text": "광고 요청은 방문이 있어야 생기니 하루 이틀 뒤 수집으로 확인. 0줄이면 실제 화면(광고 받기 허용)에서 ins 상태(data-ad-status)부터 본다. 자리별 성적 판정은 자리당 노출 171회 전에는 보류(논의 근거).",
+          "by": "AI",
+          "at": "2026-12-13T00:32:00+09:00"
+        }
+      ]
     }
   ],
   "todoComments": {

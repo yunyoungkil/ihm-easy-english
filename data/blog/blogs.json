@@ -18,7 +18,7 @@
       "daum": {"date": "2026-11-25", "status": "verified"},
       "bing": {"date": "2026-11-26", "status": "sitemap-submitted-under-domain", "property": "d40m.com (imported from Google Search Console)", "sitemap": "https://tech.d40m.com/sitemap.xml", "note": "tech.d40m.com 단독 항목은 Not verified로 남음, 사이트맵은 d40m.com 아래에서 받아들여짐"}
     },
-    "adsense": {"date": "2026-11-25", "autoAds": true, "inArticleLive": false, "client": "ca-pub-7817333569004487", "inArticleUnits": {"a": {"name": "native-tech-a", "slot": "9460327009"}, "b": {"name": "native-tech-b", "slot": "7410934075"}, "c": {"name": "native-tech-c", "slot": "9901366041"}}},
+    "adsense": {"date": "2026-11-25", "autoAds": true, "inArticleLive": true, "client": "ca-pub-7817333569004487", "inArticleUnits": {"a": {"name": "native-tech-a", "slot": "9460327009"}, "b": {"name": "native-tech-b", "slot": "7410934075"}, "c": {"name": "native-tech-c", "slot": "9901366041"}}},
     "clarity": {"date": "2026-12-12", "projectId": "zrtgeg5uul", "placement": "테마 HTML </head> 바로 앞(대표님 설치, 휴대폰 화면 포함 확인)"}
   },
   "english": {
@@ -35,7 +35,7 @@
       "naver": {"date": "2026-11-25", "status": "verified-pending-first-post-feed"},
       "daum": {"date": "2026-11-25", "status": "verified"}
     },
-    "adsense": {"date": "2026-11-25", "autoAds": true, "note": "11/28~12/12 d40m.com 자동 광고 페이지 제외에 english.d40m.com 섹션이 있어 11/14~12/11 영어 광고 요청 0회. 12/12 밤 대표님이 제외를 지움 → 영어 글에서 광고 요청 나감 확인(본문 속 자동 자리 0개, 전면 광고만). 글 중간 광고는 inArticleUnits(ad-slots.mjs).", "inArticleLive": false, "client": "ca-pub-7817333569004487", "inArticleUnits": {"a": {"name": "native-en-a", "slot": "2238498449"}, "b": {"name": "native-en-b", "slot": "6502991171"}, "c": {"name": "native-en-c", "slot": "5770549340"}}},
+    "adsense": {"date": "2026-11-25", "autoAds": true, "note": "11/28~12/12 d40m.com 자동 광고 페이지 제외에 english.d40m.com 섹션이 있어 11/14~12/11 영어 광고 요청 0회. 12/12 밤 대표님이 제외를 지움 → 영어 글에서 광고 요청 나감 확인(본문 속 자동 자리 0개, 전면 광고만). 글 중간 광고는 inArticleUnits(ad-slots.mjs).", "inArticleLive": true, "client": "ca-pub-7817333569004487", "inArticleUnits": {"a": {"name": "native-en-a", "slot": "2238498449"}, "b": {"name": "native-en-b", "slot": "6502991171"}, "c": {"name": "native-en-c", "slot": "5770549340"}}},
     "clarity": {"date": "2026-12-12", "projectId": "zrth8dbonc", "placement": "테마 HTML </head> 바로 앞(대표님 설치, 휴대폰 화면 포함 확인)"}
   }
 }

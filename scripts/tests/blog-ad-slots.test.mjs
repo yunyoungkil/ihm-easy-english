@@ -114,6 +114,22 @@ function makeVideoTailBody({head = 900, sections = 4, tail = 'video'} = {}) {
   return parts.join('\n');
 }
 
+test('2-note) 표 밑 출처 줄(※)이 있으면 표 뒤 경계는 그 줄 다음이고, 광고는 표와 출처 줄 사이에 끼지 않는다(12/13 실제 글 16곳)', () => {
+  const table = '<table><tr><td>비교</td></tr></table>';
+  const notes = '\n<p>※ 2026년 12월 공식 안내 기준</p>\n<p>※ 값은 계산한 값입니다</p>';
+  const html = [`<h2>시작</h2>`, para(420), table + notes, para(420), `<h2>둘째</h2>`, para(420), `<h2>셋째</h2>`, para(420), `<h2>넷째</h2>`, para(420)].join('\n');
+  const tableEnd = html.indexOf('</table>') + '</table>'.length;
+  const afterNotes = html.indexOf(notes) + notes.length;
+  const tb = findAdBoundaries(html).filter((b) => b.kind === 'table');
+  assert.equal(tb.length, 1);
+  assert.equal(tb[0].offset, afterNotes);
+  assert.ok(!findAdBoundaries(html).some((b) => b.offset >= tableEnd && b.offset < afterNotes));
+  for (const letters of [['a'], ['b'], ['c'], ['a', 'b'], ['a', 'c'], ['b', 'c']]) {
+    const res = injectAdSlots(html, {blog: 'tech', topicId: 'note-topic', units: TECH, letters});
+    assert.ok(res.html.includes(table + notes), `${letters.join('')}: 표와 출처 줄이 붙어 있어야 함`);
+  }
+});
+
 test('15-1) ㉠ 차례로 고르면 둘째가 600자를 못 채우지만 함께 고르면 2개가 들어가는 본문은 2개가 들어간다', () => {
   // 구간 깊이 0.405·0.555·0.725 자리에 경계가 있는 2,000자 글: b를 목표(0.55)에 가까운 0.555에 먼저 놓으면 c(0.65~0.95)는 600자 간격을 못 채운다
   const parts = [para(200)];

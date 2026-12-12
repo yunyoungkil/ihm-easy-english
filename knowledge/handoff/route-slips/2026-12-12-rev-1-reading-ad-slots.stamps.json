@@ -22,8 +22,26 @@
       "session": "348817ec-6673-4a2a-90c8-9fc141097a7d",
       "at": "2026-12-12T14:17:55.828Z",
       "via": "claude-agent"
+    },
+    {
+      "role": "review",
+      "step": "start",
+      "app": "claude",
+      "family": "opus",
+      "effort": "xhigh",
+      "model": "claude-opus-5-5",
+      "session": "0a5b8e42-9591-4729-8f26-77f0470b95e5",
+      "at": "2026-12-12T15:16:57.874Z",
+      "via": "claude-hook"
     }
   ],
-  "review": null,
-  "closed": null
+  "review": {
+    "findings": 0,
+    "design": 0,
+    "impl": 0,
+    "at": "2026-12-12T15:24:46.267Z"
+  },
+  "closed": {
+    "at": "2026-12-12T15:32:16.103Z"
+  }
 }

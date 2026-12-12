@@ -82,7 +82,7 @@ const runStudioExportChild = (timeoutMs) =>
   });
 
 /**
- * 대시보드(3001)가 꺼져 있으면 뒤에서 켠다(AGENTS.md 1절 2번 "대시보드가 안 떠 있으면 띄워 둔다", 2026-12-04 코드로 옮김).
+ * 대시보드(3001)가 꺼져 있으면 뒤에서 켠다(옛 AGENTS.md 1절 2번 "대시보드가 안 떠 있으면 띄워 둔다", 2026-12-04 코드로 옮김 · 12/12 정원에서 뺌, knowledge/legacy/agents-retired-mistakes.md).
  * 대화 시작을 막지 않게 대화와 떨어진 프로세스로 띄우고, 뜰 때까지 최대 waitMs만 기다린다.
  */
 export async function ensureDashboard({

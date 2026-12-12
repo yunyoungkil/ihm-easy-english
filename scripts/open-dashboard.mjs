@@ -11,7 +11,7 @@ import {ensureDashboard} from './briefing-sync.mjs';
 import {describeResult, safePull} from './safe-pull.mjs';
 
 const projectDir = join(dirname(fileURLToPath(import.meta.url)), '..');
-const PORT = 3001; // allow-literal: 대시보드 기본 포트(AGENTS.md 1절 2번)
+const PORT = 3001; // allow-literal: 대시보드 기본 포트(옛 AGENTS.md 1절 2번, knowledge/legacy/agents-retired-mistakes.md)
 const DASHBOARD_URL = `http://localhost:${PORT}/`;
 
 /** --map 인자가 있으면 연결 지도 주소를, 없으면 대시보드 주소를 돌려준다(2026-12-08 안랩 wscript 차단 수리). */

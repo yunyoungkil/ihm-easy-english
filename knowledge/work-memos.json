@@ -2892,9 +2892,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Gemini 4 Neon",
       "source": "auto-test:daily-loop",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-13T01:09:17+09:00",
+      "evidence": "매일 자동 루프(2026-12-12T16:09:17.869Z) 단계 [codePull, workflowMap, tests] 전원 성공 자동 확인",
       "checkOn": "2026-12-13",
       "route": "now",
       "comments": [
@@ -4791,6 +4791,20 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": "이어 읽기 13편 반영 + 광고 밀림 사고 진단·수리(광고 먼저 자리 잡기)·5편 다시 반영·중복 링크 2문장 뺌"
+    },
+    {
+      "id": "time-20261213-2",
+      "task": "블로그 묶음 3 Clarity 매일 받아오기(구간 이름표·매일 수집·해석 기준)",
+      "estimateMin": [
+        40,
+        80
+      ],
+      "startedAt": "2026-12-13T01:04:55+09:00",
+      "endedAt": null,
+      "actualMin": null,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5"
     }
   ],
   "ideaComments": {

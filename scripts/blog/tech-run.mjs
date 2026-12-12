@@ -33,8 +33,8 @@ import {collectCoupangReports} from './coupang-reports.mjs';
 import {SEASONAL_RISING_THRESHOLD, TRENDS_CACHE_REL_PATH} from './naver-api-hub.mjs';
 import {collectTopPostGapsForTopic} from './top-posts-gaps.mjs';
 import {collectCrossBlogHeroHashes} from './hero-image.mjs';
-import {buildCheckedNextReadBlocks, injectNextRead, pickNextReadCandidates, pickVariant, readBlogHost} from './next-read.mjs';
-import {injectAdSlots, loadAdUnits} from './ad-slots.mjs';
+import {buildCheckedNextReadBlocks, injectNextRead, pickNextReadCandidates, pickVariant, placeNextReadWithAds, readBlogHost} from './next-read.mjs';
+import {loadAdUnits} from './ad-slots.mjs';
 import {syncPaths} from '../loop-data-sync.mjs';
 import {safePull} from '../safe-pull.mjs';
 import {getPillar1ChannelKeywords} from '../pillar1-keywords.mjs';
@@ -897,22 +897,27 @@ export async function runTechOnce({
     variant: nextReadPlan.variant,
     blogHost: nextReadPlan.blogHost,
   });
-  const nextReadHtml = injectNextRead(d.renderPostHtml(draft, {productLink, hero}), nextReadBlocks);
+  const baseHtml = d.renderPostHtml(draft, {productLink, hero});
+  const nextReadHtml = injectNextRead(baseHtml, nextReadBlocks);
   const nextReadSkipped = nextReadBlocks.skipped;
   if (nextReadSkipped.length) extra = {...extra, nextReadSkipped};
-  // 글 속 광고 자리(2026-12-12 묶음 1): 이어 읽기 블록을 넣은 뒤 맨 마지막에 놓는다. 설정을 못 읽거나 검사에 걸린 광고는 그 광고만 빼고 발행은 계속한다(이유는 adsSkipped).
+  // 글 속 광고 자리(2026-12-12 묶음 1): 광고가 먼저다(12/13 고침, 논의 우선순위 묶음 1 > 묶음 2). 광고 자리를 먼저 정하고 이어 읽기 문장은
+  // 광고를 잃지 않는 제목 앞으로 밀거나 뺀다(placeNextReadWithAds, 뺀 이유는 nextReadDropped). 설정을 못 읽거나 검사에 걸린 광고는 그 광고만 빼고 발행은 계속한다(이유는 adsSkipped).
   let adsPlaced = [];
   let html = nextReadHtml;
+  let recordedNextRead = nextReadBlocks;
   try {
     const adUnits = loadAdUnits('tech', projectDir);
     if (!adUnits.live) {
       // 실제 반영 스위치가 꺼져 있으면 광고 없이 발행(12/12: 다른 AI 검사 1회 통과 뒤 blogs.json tech.adsense.inArticleLive를 켠다).
       extra = {...extra, adsSkipped: ['글 속 광고 스위치(data/blog/blogs.json tech.adsense.inArticleLive)가 꺼져 있어 광고를 넣지 않았습니다.']};
     } else {
-      const adRes = injectAdSlots(nextReadHtml, {blog: 'tech', topicId, units: adUnits});
+      const adRes = placeNextReadWithAds(baseHtml, nextReadBlocks, {blog: 'tech', topicId, units: adUnits});
       html = adRes.html;
       adsPlaced = adRes.placed;
-      if (adRes.skipped.length) extra = {...extra, adsSkipped: adRes.skipped};
+      if (adRes.adsSkipped.length) extra = {...extra, adsSkipped: adRes.adsSkipped};
+      if (adRes.dropped.length) extra = {...extra, nextReadDropped: adRes.dropped};
+      recordedNextRead = {...nextReadBlocks, inline: adRes.kept.inline ? nextReadBlocks.inline : [], end: adRes.kept.end ? nextReadBlocks.end : []};
     }
   } catch (err) {
     extra = {...extra, adsSkipped: [`광고 단위 설정을 읽지 못해 광고를 넣지 않았습니다: ${String(err?.message || err).slice(0, PULL_ERROR_MAX_CHARS)}`]};
@@ -1037,8 +1042,8 @@ export async function runTechOnce({
     description: draft.description || null,
     hero: {url: hero.url, hash: hero.hash, brief: hero.brief},
     ...(knowledgeCardIds.length ? {knowledgeCardIds} : {}),
-    ...(nextReadBlocks.inline.length || nextReadBlocks.end.length
-      ? {nextRead: {variant: nextReadBlocks.variant, inline: nextReadBlocks.inline, end: nextReadBlocks.end}}
+    ...(recordedNextRead.inline.length || recordedNextRead.end.length
+      ? {nextRead: {variant: recordedNextRead.variant, inline: recordedNextRead.inline, end: recordedNextRead.end}}
       : {}),
     ...(adsPlaced.length ? {ads: {letters: adsPlaced.map((p) => p.letter), at: new Date(now).toISOString()}} : {}),
   });

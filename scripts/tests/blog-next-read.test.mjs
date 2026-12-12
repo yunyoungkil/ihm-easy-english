@@ -15,6 +15,7 @@ import {
   injectNextRead,
   isPublicPost,
   pickNextReadCandidates,
+  placeNextReadWithAds,
   pickVariant,
   removeNextRead,
   renderNextRead,
@@ -376,11 +377,12 @@ test('6) applyNextRead: --confirm 없으면 PATCH 0회·미리보기만, 있으�
     const rawAfter = await readFile(path.join(blogDir, 'tech-posts.json'), 'utf8');
     assert.equal(rawAfter.replace(/\r\n/g, '').includes('\n'), false); // 줄바꿈 방식(CRLF) 유지
 
-    // ② 이미 블록이 든 글에 다시 해도 블록은 하나씩
+    // ② 이미 블록이 든 글에 다시 해도 블록은 하나씩 — 결과가 지금 본문과 똑같으면 보내지 않는다(12/13)
     const again = makeFakeFetch(sent);
-    await applyNextRead({blog: 'tech', topicId: 'target', lines, confirm: true, projectDir: dir, now: NOW, fetchImpl: again.fetchImpl, token: 'tok', checkLine});
-    const resent = JSON.parse(again.calls.find((c) => c.method === 'PATCH').body).content;
-    assert.equal(resent, sent);
+    const rAgain = await applyNextRead({blog: 'tech', topicId: 'target', lines, confirm: true, projectDir: dir, now: NOW, fetchImpl: again.fetchImpl, token: 'tok', checkLine});
+    assert.equal(await readFile(rAgain.previewPath, 'utf8'), sent);
+    assert.equal(rAgain.nothingToAdd, true);
+    assert.equal(again.calls.filter((c) => c.method === 'PATCH').length, 0);
 
     // ③ 검사 실패(문장에 '광고')면 블로거에 아무것도 보내지 않는다
     const badFetch = makeFakeFetch(PUBLISHED);
@@ -540,6 +542,96 @@ test('8-2) applyNextRead: 광고 상자가 든 글인데 광고 단위 설정을
     });
     assert.equal(res.ok, false);
     assert.ok(res.problems.some((p) => p.id === 'ad-config-missing'));
+    assert.equal(f.calls.filter((c) => c.method === 'PATCH').length, 0);
+  });
+});
+
+// ---- 광고가 먼저(2026-12-13 실제 반영 사고: 본문 속 문장이 광고 a·b 자리를 차지해 광고 21개 중 3개가 빠짐)
+
+const SIB = (id) => `https://tech.d40m.com/2026/12/${id}.html`;
+const NR_BLOCKS = renderNextRead({
+  inline: [{url: SIB('sib-1'), title: 'sib-1 제목', line: '이어서 볼 만한 글이 있습니다.'}],
+  end: [{url: SIB('sib-1'), title: 'sib-1 제목'}, {url: SIB('sib-2'), title: 'sib-2 제목'}],
+  variant: 'curious',
+});
+// 광고 a 자리가 정확히 두 번째 <h2> 앞인 본문(실제 영어 ep27·가전 애플페이와 같은 모양)
+const AD_AT_SECOND_H2 = [`<p>${'가'.repeat(150)}</p>`, '<h2>첫 제목</h2>', `<p>${'나'.repeat(420)}</p>`, '<h2>둘째 제목</h2>', `<p>${'다'.repeat(300)}</p>`,
+  '<h2>셋째 제목</h2>', `<p>${'라'.repeat(300)}</p>`, '<h2>넷째 제목</h2>', `<p>${'마'.repeat(300)}</p>`, '<h2>다섯째 제목</h2>', `<p>${'바'.repeat(300)}</p>`].join('\n');
+
+test('8-3) placeNextReadWithAds: 본문 속 문장이 광고 자리와 겹치면 광고 글자는 그대로 두고 문장을 다음 제목 앞으로 민다(예전 길은 광고가 a→b로 밀림)', () => {
+  const units = loadAdUnits('tech');
+  const withAd = injectAdSlots(AD_AT_SECOND_H2, {blog: 'tech', topicId: 'target', units, letters: ['a']});
+  assert.deepEqual(withAd.placed.map((p) => p.letter), ['a']);
+  assert.ok(withAd.html.indexOf('blog-ad-slot') < withAd.html.indexOf('<h2>둘째 제목'), '전제: 광고 a가 두 번째 제목 바로 앞');
+  // 예전 길(문장을 두 번째 제목 앞에 넣고 광고를 다시 놓기)은 광고가 다른 글자로 밀린다 — 이 시험이 잡는 사고
+  const oldWay = injectAdSlots(injectNextRead(withAd.html, NR_BLOCKS), {blog: 'tech', topicId: 'target', units, letters: ['a']});
+  assert.notDeepEqual(oldWay.placed.map((p) => p.letter), ['a']);
+
+  const res = placeNextReadWithAds(withAd.html, NR_BLOCKS, {blog: 'tech', topicId: 'target', units, letters: ['a']});
+  assert.deepEqual(res.placed.map((p) => p.letter), ['a']);
+  assert.equal(res.inlineAt, 2);
+  assert.deepEqual(res.kept, {inline: true, end: true});
+  assert.deepEqual(res.dropped, []);
+  assert.ok(res.html.indexOf('next-read-inline') < res.html.indexOf('<h2>셋째 제목') && res.html.indexOf('next-read-inline') > res.html.indexOf('<h2>둘째 제목'));
+  assert.deepEqual(checkAdSlotSafety(res.html, {blog: 'tech', units}), []);
+  assert.equal(removeAdSlots(removeNextRead(res.html)), AD_AT_SECOND_H2); // 광고·연결 블록 말고는 한 글자도 안 바뀜
+});
+
+test('8-4) placeNextReadWithAds: 광고를 안 잃는 제목 앞이 없으면 본문 속 문장만 빼고(이유 남김) 글 끝 목록·광고는 그대로, 참고 자료 안 제목 앞에는 넣지 않는다', () => {
+  const units = loadAdUnits('tech');
+  const body = [`<p>${'가'.repeat(150)}</p>`, '<h2>첫 제목</h2>', `<p>${'나'.repeat(420)}</p>`, '<h2>둘째 제목</h2>', `<p>${'다'.repeat(600)}</p>`,
+    '<section class="blog-sources"><h2>참고 자료</h2><ul><li>출처</li></ul></section>'].join('\n');
+  const res = placeNextReadWithAds(body, NR_BLOCKS, {blog: 'tech', topicId: 'target', units, letters: ['b']});
+  assert.deepEqual(res.placed.map((p) => p.letter), ['b']);
+  assert.deepEqual(res.kept, {inline: false, end: true});
+  assert.equal(res.inlineAt, null);
+  assert.equal(res.dropped.length, 1);
+  assert.equal(res.html.includes('next-read-inline'), false);
+  assert.equal((res.html.match(/<section class="next-read"/g) || []).length, 1);
+  assert.ok(res.html.indexOf('<section class="next-read"') < res.html.indexOf('blog-sources'));
+});
+
+async function withLiveAdsProject(posts, fn) {
+  const units = loadAdUnits('tech');
+  const dir = await mkdtemp(path.join(tmpdir(), 'next-read-ads-live-'));
+  try {
+    const blogDir = path.join(dir, 'data', 'blog');
+    await mkdir(blogDir, {recursive: true});
+    await writeFile(path.join(blogDir, 'blogs.json'), JSON.stringify({tech: {blogId: '1234567890', url: 'https://tech.d40m.com/', adsense: {client: units.client, inArticleLive: true, inArticleUnits: units.units}}}), 'utf8');
+    await writeFile(path.join(blogDir, 'tech-posts.json'), JSON.stringify(posts, null, 2), 'utf8');
+    await fn(dir, blogDir, units);
+  } finally {
+    await rm(dir, {recursive: true, force: true});
+  }
+}
+
+test('8-5) applyNextRead: 스위치가 켜져 있으면 글 기록의 광고 글자를 지켜 빠졌던 광고를 되살리고, 지금보다 광고가 줄면 ad-lost로 보내지 않는다', async () => {
+  const sibs = [post('sib-1', {cluster: 'A', date: '2026-12-08'}), post('sib-2', {cluster: 'A', date: '2026-12-06'})];
+  const lines = [{topicId: 'sib-1', line: '이어서 볼 만한 글이 있습니다.'}];
+  // ① 지금 본문엔 광고가 빠져 있고(12/13 ep27 모양) 기록은 a → a를 되살리고 문장은 세 번째 제목 앞
+  await withLiveAdsProject([post('target', {cluster: 'A', date: '2026-12-10', status: 'live', ads: {letters: ['a'], at: '2026-12-12T15:30:00.000Z'}}), ...sibs], async (dir, blogDir, units) => {
+    const broken = injectNextRead(AD_AT_SECOND_H2, NR_BLOCKS); // 광고 없음 + 두 번째 제목 앞 문장
+    const f = makeFakeFetch(broken);
+    const res = await applyNextRead({blog: 'tech', topicId: 'target', lines, confirm: true, projectDir: dir, now: NOW, fetchImpl: f.fetchImpl, token: 'tok', checkLine: async () => []});
+    assert.equal(res.ok, true);
+    assert.deepEqual(res.problems, []);
+    assert.deepEqual(res.ads.letters, ['a']);
+    assert.equal(res.ads.inlineAt, 2);
+    const sent = JSON.parse(f.calls.find((c) => c.method === 'PATCH').body).content;
+    assert.deepEqual(listAdSlotLetters(sent), ['a']);
+    assert.deepEqual(checkAdSlotSafety(sent, {blog: 'tech', units}), []);
+    const saved = JSON.parse(await readFile(path.join(blogDir, 'tech-posts.json'), 'utf8')).find((p) => p.topicId === 'target');
+    assert.deepEqual(saved.ads.letters, ['a']);
+    assert.equal(saved.ads.at, '2026-12-12T15:30:00.000Z'); // 글자가 같으면 기록 그대로
+  });
+  // ② 기록은 a 하나인데 지금 본문엔 광고 2개 → 줄어드는 결과라 막는다
+  await withLiveAdsProject([post('target', {cluster: 'A', date: '2026-12-10', status: 'live', ads: {letters: ['a'], at: '2026-12-12T15:30:00.000Z'}}), ...sibs], async (dir, blogDir, units) => {
+    const two = injectAdSlots(AD_AT_SECOND_H2, {blog: 'tech', topicId: 'target', units, letters: ['a', 'c']});
+    assert.equal(two.placed.length, 2);
+    const f = makeFakeFetch(two.html);
+    const res = await applyNextRead({blog: 'tech', topicId: 'target', lines, confirm: true, projectDir: dir, now: NOW, fetchImpl: f.fetchImpl, token: 'tok', checkLine: async () => []});
+    assert.equal(res.ok, false);
+    assert.ok(res.problems.some((p) => p.id === 'ad-lost'));
     assert.equal(f.calls.filter((c) => c.method === 'PATCH').length, 0);
   });
 });

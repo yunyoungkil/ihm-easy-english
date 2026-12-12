@@ -11,7 +11,7 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 
 import {checkReaderLine} from './check-post.mjs';
 import {renderPostHtml} from './publish-post.mjs';
-import {checkAdSlotSafety, listAdSlotLetters, loadAdUnits, reflowAdSlots} from './ad-slots.mjs';
+import {checkAdSlotSafety, injectAdSlots, listAdSlotLetters, loadAdUnits, readingZone, removeAdSlots} from './ad-slots.mjs';
 
 const MODULE_DIR = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT_DIR = path.resolve(MODULE_DIR, '..', '..');
@@ -218,6 +218,7 @@ function findBlockRanges(html, openRe, tag) {
 
 const PROTECTED_SECTION_OPEN_RE = /<section\b[^>]*class\s*=\s*(?:"[^"]*\b(?:en-video-wrap|en-study-room|blog-product)\b[^"]*"|'[^']*\b(?:en-video-wrap|en-study-room|blog-product)\b[^']*')[^>]*>/gi;
 const DETAILS_OPEN_RE = /<details\b[^>]*>/gi;
+const SOURCES_OPEN_RE = /<section\b[^>]*class\s*=\s*(?:"[^"]*\bblog-sources\b[^"]*"|'[^']*\bblog-sources\b[^']*')[^>]*>/gi;
 
 /** 영상·미니 과외방·쿠팡 상품 상자·접이식 안은 연결 블록을 넣지 않는 자리다. */
 function protectedRanges(html) {
@@ -234,17 +235,24 @@ export function removeNextRead(html) {
     .replace(/\n?<section\b[^>]*class\s*=\s*(?:"(?:[^"]*\s)?next-read(?:\s[^"]*)?"|'(?:[^']*\s)?next-read(?:\s[^']*)?')[^>]*>[\s\S]*?<\/section>/gi, '');
 }
 
+/** 보호 자리(영상·과외방·상품 상자·접이식) 밖의 <h2> 시작 위치들. */
+function openH2s(html) {
+  const guarded = protectedRanges(html);
+  return [...html.matchAll(/<h2\b[^>]*>/gi)].filter((m) => !guarded.some((r) => m.index >= r.start && m.index < r.end));
+}
+
 /**
  * 연결 블록을 넣는다. 본문 속 문장은 첫 <h2> 묶음이 끝난 뒤 두 번째 <h2> 바로 앞(보호 자리 밖의 <h2>만 센다, 두 번째가 없으면 안 넣음),
  * 글 끝 목록은 `참고 자료`(blog-sources) 바로 앞, 없으면 맨 끝. 먼저 기존 블록을 지워서 두 번 넣어도 하나씩만 남는다.
+ * inlineAt: 본문 속 문장을 넣을 <h2> 번호(0부터, 기본 1 = 두 번째). 광고 자리와 겹칠 때 placeNextReadWithAds가 뒤로 민다(12/13).
  */
-export function injectNextRead(bodyHtml, {inlineHtml = '', endHtml = ''} = {}) {
+export function injectNextRead(bodyHtml, {inlineHtml = '', endHtml = '', inlineAt = 1} = {}) {
   let html = removeNextRead(bodyHtml);
   if (inlineHtml) {
-    const guarded = protectedRanges(html);
-    const h2s = [...html.matchAll(/<h2\b[^>]*>/gi)].filter((m) => !guarded.some((r) => m.index >= r.start && m.index < r.end));
-    if (h2s.length >= 2) {
-      const at = h2s[1].index;
+    const h2s = openH2s(html);
+    const k = Number.isInteger(inlineAt) && inlineAt >= 1 ? inlineAt : 1;
+    if (h2s.length > k) {
+      const at = h2s[k].index;
       html = `${html.slice(0, at)}${inlineHtml}\n${html.slice(at)}`;
     }
   }
@@ -490,25 +498,93 @@ export async function loadBodyForPreview({blog, topicId, projectDir, posts}) {
   return {html: renderPostHtml(draft, {productLink}), own, source: `data/blog/drafts/${topicId}.json`};
 }
 
+const sameLetters = (a, b) => [...a].sort().join('') === [...b].sort().join('');
+
 /**
- * 이어 읽기를 넣은 뒤 광고(묶음 1)를 맨 마지막에 다시 놓는다: 이미 광고 상자가 있을 때만 지우고 같은 글자로 다시 놓고,
- * 안전 검사 결과를 돌려준다. 광고 상자가 없는 글은 본문·검사 모두 지금과 똑같다.
- * 돌려주는 값: {html, problems: [{id, text}], skipped: [이유]}
+ * 광고가 먼저다(논의 2026-12-12-plan-blog-revenue-ads-learning 우선순위: 묶음 1 광고 > 묶음 2 이어 읽기, 12/13 실제 반영에서
+ * 본문 속 문장이 광고 a·b 자리(두 번째 <h2> 앞)를 차지해 광고 21개 중 3개가 빠진 사고 뒤 고침).
+ * 1) 연결 블록 없이 광고를 먼저 놓아 지킬 글자를 정한다(letters를 주면 그 글자로, 안 주면 pickAdLetters).
+ * 2) 본문 속 문장은 그 광고 글자를 하나도 잃지 않는 <h2> 앞 중 가장 앞(두 번째 <h2>부터, 읽기 구간 안)에 넣는다.
+ * 3) 어느 자리도 안 되면 본문 속 문장을 빼고, 글 끝 목록까지 광고를 줄이면 글 끝 목록도 뺀다.
+ * 돌려주는 값: {html, placed: [광고], adsSkipped: [이유], inlineAt: <h2 번호|null>, kept: {inline, end}, dropped: [이유]}
  */
-function reflowAdsAfterNextRead(html, {blog, topicId, projectDir}) {
-  if (!listAdSlotLetters(html).length) return {html, problems: [], skipped: []};
-  let units;
+export function placeNextReadWithAds(bodyHtml, blocks, {blog, topicId, units, letters} = {}) {
+  const inlineHtml = blocks?.inlineHtml || '';
+  const endHtml = blocks?.endHtml || '';
+  const clean = removeAdSlots(removeNextRead(bodyHtml));
+  const target = injectAdSlots(clean, {blog, topicId, units, ...(Array.isArray(letters) && letters.length ? {letters} : {})});
+  const goal = target.placed.map((p) => p.letter);
+  const result = (res, inlineAt, kept, dropped = []) => ({html: res.html, placed: res.placed, adsSkipped: res.skipped, inlineAt, kept, dropped});
+  if (!goal.length) {
+    // 광고가 하나도 안 들어가는 글: 연결 블록은 예전 자리 그대로
+    return result({html: injectNextRead(clean, {inlineHtml, endHtml}), placed: [], skipped: target.skipped}, inlineHtml && openH2s(clean).length > 1 ? 1 : null, {inline: Boolean(inlineHtml), end: Boolean(endHtml)});
+  }
+  const tryWith = (opts) => {
+    const res = injectAdSlots(injectNextRead(clean, opts), {blog, topicId, units, letters: goal});
+    return sameLetters(res.placed.map((p) => p.letter), goal) ? res : null;
+  };
+  if (inlineHtml) {
+    const zoneEnd = readingZone(clean).end;
+    const h2s = openH2s(clean);
+    const sources = findBlockRanges(clean, SOURCES_OPEN_RE, 'section'); // `참고 자료` 묶음 안 제목 앞은 본문 흐름이 아니다
+    for (let k = 1; k < h2s.length && h2s[k].index <= zoneEnd; k += 1) {
+      if (sources.some((r) => h2s[k].index >= r.start && h2s[k].index < r.end)) continue;
+      const res = tryWith({inlineHtml, endHtml, inlineAt: k});
+      if (res) return result(res, k, {inline: true, end: Boolean(endHtml)});
+    }
+  }
+  const dropped = inlineHtml ? ['본문 속 이어 읽기 문장이 들어갈 제목 앞마다 광고 자리와 겹쳐 뺐습니다(광고 우선, 글 끝 목록만).'] : [];
+  if (endHtml) {
+    const res = tryWith({endHtml});
+    if (res) return result(res, null, {inline: false, end: true}, dropped);
+    dropped.push('글 끝 목록도 광고 자리를 줄여 뺐습니다(광고 우선).');
+  }
+  return result(target, null, {inline: false, end: false}, dropped);
+}
+
+/**
+ * 이어 읽기와 광고(묶음 1)를 함께 놓는다. 지킬 광고 글자: 실제 반영 스위치가 켜져 있고 글 기록에 광고 글자(ads.letters)가 있으면 그것,
+ * 아니면 지금 본문에 든 광고 상자 글자. 지킬 광고가 없으면 연결 블록만 예전 자리에 넣는다.
+ * 지금 본문보다 광고가 줄어드는 결과는 ad-lost 문제로 돌려 반영을 막는다.
+ * 돌려주는 값: {html, problems: [{id, text}], adsSkipped, adLetters, inlineAt, kept, dropped}
+ */
+function composeNextReadWithAds(html, blocks, {blog, topicId, projectDir, recordedLetters = []}) {
+  const liveLetters = listAdSlotLetters(html);
+  let units = null;
   try {
     units = loadAdUnits(blog, projectDir);
   } catch (err) {
-    return {html, problems: [{id: 'ad-config-missing', text: `광고 단위 설정을 읽지 못했습니다: ${err.message}`}], skipped: []};
+    if (liveLetters.length) {
+      return {html: injectNextRead(html, blocks), problems: [{id: 'ad-config-missing', text: `광고 단위 설정을 읽지 못했습니다: ${err.message}`}], adsSkipped: [], adLetters: liveLetters, inlineAt: null, kept: {inline: Boolean(blocks.inlineHtml), end: Boolean(blocks.endHtml)}, dropped: []};
+    }
   }
-  const res = reflowAdSlots(html, {blog, topicId, units});
-  return {html: res.html, problems: checkAdSlotSafety(res.html, {blog, units}), skipped: res.skipped};
+  const letters = units?.live && recordedLetters.length ? recordedLetters : liveLetters;
+  if (!units || !letters.length) {
+    return {html: injectNextRead(html, blocks), problems: [], adsSkipped: [], adLetters: liveLetters, inlineAt: null, kept: {inline: Boolean(blocks.inlineHtml), end: Boolean(blocks.endHtml)}, dropped: []};
+  }
+  const placed = placeNextReadWithAds(html, blocks, {blog, topicId, units, letters});
+  const adLetters = placed.placed.map((p) => p.letter);
+  const problems = checkAdSlotSafety(placed.html, {blog, units});
+  if (adLetters.length < liveLetters.length) {
+    problems.push({id: 'ad-lost', text: `이어 읽기를 넣으면 광고가 ${liveLetters.length}개 → ${adLetters.length}개로 줄어 보내지 않습니다(${liveLetters.join('')} → ${adLetters.join('') || '없음'}).`});
+  }
+  return {html: placed.html, problems, adsSkipped: placed.adsSkipped, adLetters, inlineAt: placed.inlineAt, kept: placed.kept, dropped: placed.dropped};
 }
 
-function summarize(blocks, problems) {
-  return {variant: blocks.variant, inline: blocks.inline, end: blocks.end, skipped: blocks.skipped, problems};
+/** 광고 자리 때문에 뺀 블록을 기록·보고에서도 뺀다. */
+function keptBlocks(blocks, kept) {
+  return {
+    ...blocks,
+    inline: kept.inline ? blocks.inline : [],
+    end: kept.end ? blocks.end : [],
+  };
+}
+
+function summarize(blocks, problems, ads) {
+  return {
+    variant: blocks.variant, inline: blocks.inline, end: blocks.end, skipped: blocks.skipped, problems,
+    ...(ads ? {ads: {letters: ads.adLetters, skipped: ads.adsSkipped, inlineAt: ads.inlineAt, dropped: ads.dropped}} : {}),
+  };
 }
 
 /** 미리보기만 만든다(블로거에는 아무것도 쓰지 않는다). 결과 파일: output/blog/preview/<id>.next-read.html */
@@ -519,8 +595,7 @@ export async function renderNextReadPreview({blog, topicId, lines = [], projectD
   const candidates = pickNextReadCandidates({blog, topicId, posts, now, blogHost});
   const variant = pickVariant(topicId);
   const blocks = await buildCheckedNextReadBlocks({draftLines: lines, checkLine, candidates, variant, blogHost, selfUrl: own?.url || ''});
-  const injected = injectNextRead(html, blocks);
-  const ads = reflowAdsAfterNextRead(injected, {blog, topicId, projectDir});
+  const ads = composeNextReadWithAds(html, blocks, {blog, topicId, projectDir}); // 미리보기는 본문에 든 광고 상자 글자만 지킨다
   const out = ads.html;
   const problems = [
     ...checkNextReadSafety(out, {blogHost, liveUrls: candidates.map((c) => c.url), selfUrl: own?.url || ''}),
@@ -530,7 +605,7 @@ export async function renderNextReadPreview({blog, topicId, lines = [], projectD
   await mkdir(dir, {recursive: true});
   const previewPath = path.join(dir, `${topicId}.next-read.html`);
   await writeFile(previewPath, out, 'utf8');
-  return {previewPath, bodySource: source, ...summarize(blocks, problems)};
+  return {previewPath, bodySource: source, ...summarize(keptBlocks(blocks, ads.kept), problems, ads)};
 }
 
 async function bloggerFetch(fetchImpl, url, init, what) {
@@ -543,21 +618,22 @@ async function bloggerFetch(fetchImpl, url, init, what) {
   return res.json();
 }
 
-async function saveNextReadRecord(projectDir, blog, topicId, record) {
+async function saveNextReadRecord(projectDir, blog, topicId, record, adsRecord = null) {
   const file = postsFile(projectDir, blog);
   const raw = await readFile(file, 'utf8');
   const eol = raw.includes('\r\n') ? '\r\n' : '\n';
   const posts = JSON.parse(raw);
   const idx = posts.findIndex((p) => p?.topicId === topicId);
   if (idx < 0) throw new Error(`${blog} 글 기록에서 ${topicId}를 찾지 못했습니다.`);
-  posts[idx] = {...posts[idx], nextRead: record};
+  posts[idx] = {...posts[idx], nextRead: record, ...(adsRecord ? {ads: adsRecord} : {})};
   const text = JSON.stringify(posts, null, 2).replace(/\n/g, eol) + (raw.endsWith('\n') ? eol : '');
   await writeFile(file, text, 'utf8');
 }
 
 /**
  * 이미 공개된 글에 연결 블록을 넣는다. 기본은 미리보기만이고, confirm이 있을 때만 블로거 글 `content` 한 칸을 PATCH로 바꾼다.
- * 검사에 걸리면 어떤 경우에도 PATCH하지 않는다.
+ * 검사에 걸리면 어떤 경우에도 PATCH하지 않는다. 광고(묶음 1)가 먼저다: 글 기록의 광고 글자(ads.letters)를 지키고(스위치가 켜져 있을 때),
+ * 지금 본문보다 광고가 줄면 ad-lost로 막는다. 본문 속 문장이 광고 자리와 겹치면 뒤 제목 앞으로 밀거나 뺀다(placeNextReadWithAds).
  */
 export async function applyNextRead({
   blog, topicId, lines = [], confirm = false, projectDir = PROJECT_DIR, now = new Date(), fetchImpl = fetch, token, previewDir, checkLine,
@@ -575,8 +651,9 @@ export async function applyNextRead({
   const candidates = pickNextReadCandidates({blog, topicId, posts, now, blogHost});
   const variant = pickVariant(topicId);
   const blocks = await buildCheckedNextReadBlocks({draftLines: lines, checkLine, candidates, variant, blogHost, selfUrl: own.url});
-  const injected = injectNextRead(original, blocks);
-  const ads = reflowAdsAfterNextRead(injected, {blog, topicId, projectDir});
+  const recordedLetters = Array.isArray(own.ads?.letters) ? own.ads.letters : [];
+  const ads = composeNextReadWithAds(original, blocks, {blog, topicId, projectDir, recordedLetters});
+  const kept = keptBlocks(blocks, ads.kept);
   const next = ads.html;
   const problems = [
     ...checkNextReadSafety(next, {blogHost, liveUrls: candidates.map((c) => c.url), selfUrl: own.url}),
@@ -587,10 +664,11 @@ export async function applyNextRead({
   await mkdir(dir, {recursive: true});
   const previewPath = path.join(dir, `${topicId}.next-read.html`);
   await writeFile(previewPath, next, 'utf8');
-  const base = {patched: false, previewPath, charDelta: next.length - original.length, ...summarize(blocks, problems)};
+  const base = {patched: false, previewPath, charDelta: next.length - original.length, ...summarize(kept, problems, ads)};
   // 손으로 하는 반영은 엄격하다: 검사에 걸리거나 문장이 하나라도 버려졌으면 고치라고 알리고 블로거에는 아무것도 보내지 않는다.
+  // (광고 자리 때문에 뺀 블록은 버린 문장이 아니라 자리 판단이라 막지 않고 결과 ads.dropped에 보인다.)
   if (problems.length || blocks.skipped.length) return {...base, ok: false};
-  if (!blocks.inlineHtml && !blocks.endHtml) return {...base, ok: true, nothingToAdd: true};
+  if ((!blocks.inlineHtml && !blocks.endHtml) || next === original) return {...base, ok: true, nothingToAdd: true};
   if (!confirm) return {...base, ok: true};
 
   await bloggerFetch(fetchImpl, postUrl, {
@@ -598,7 +676,9 @@ export async function applyNextRead({
     headers: {Authorization: `Bearer ${token}`, 'Content-Type': 'application/json'},
     body: JSON.stringify({content: next}),
   }, 'Blogger 글 content 바꾸기');
-  await saveNextReadRecord(projectDir, blog, topicId, {variant, inline: blocks.inline, end: blocks.end});
+  const adsChanged = ads.adLetters.length && !sameLetters(ads.adLetters, recordedLetters);
+  await saveNextReadRecord(projectDir, blog, topicId, {variant, inline: kept.inline, end: kept.end},
+    adsChanged ? {letters: ads.adLetters, at: (now instanceof Date ? now : new Date(now)).toISOString()} : null);
   return {...base, ok: true, patched: true};
 }
 

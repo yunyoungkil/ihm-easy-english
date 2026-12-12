@@ -32,6 +32,18 @@
         "b"
       ],
       "at": "2026-12-12T15:30:31.503Z"
+    },
+    "nextRead": {
+      "variant": "summary",
+      "inline": [
+        "iphone-apple-pay-transit-not-working",
+        "samsung-pay-transit-card-error"
+      ],
+      "end": [
+        "power-bank-in-flight-rules-wh-check",
+        "iphone-apple-pay-transit-not-working",
+        "samsung-pay-transit-card-error"
+      ]
     }
   },
   {
@@ -66,6 +78,15 @@
         "b"
       ],
       "at": "2026-12-12T15:30:31.503Z"
+    },
+    "nextRead": {
+      "variant": "summary",
+      "inline": [],
+      "end": [
+        "power-bank-in-flight-rules-wh-check",
+        "lg-membership-points-use-and-convert",
+        "iphone-apple-pay-transit-not-working"
+      ]
     }
   },
   {
@@ -98,6 +119,15 @@
         "c"
       ],
       "at": "2026-12-12T15:30:31.503Z"
+    },
+    "nextRead": {
+      "variant": "next-problem",
+      "inline": [],
+      "end": [
+        "lg-membership-points-use-and-convert",
+        "home-cam-install-cost-check",
+        "power-bank-in-flight-rules-wh-check"
+      ]
     }
   },
   {
@@ -135,6 +165,18 @@
         "b"
       ],
       "at": "2026-12-12T15:30:31.503Z"
+    },
+    "nextRead": {
+      "variant": "curious",
+      "inline": [
+        "iphone-apple-pay-transit-not-working",
+        "magsafe-wallet-transit-card-not-read"
+      ],
+      "end": [
+        "power-bank-in-flight-rules-wh-check",
+        "iphone-apple-pay-transit-not-working",
+        "magsafe-wallet-transit-card-not-read"
+      ]
     }
   },
   {
@@ -171,6 +213,15 @@
         "c"
       ],
       "at": "2026-12-12T15:30:31.503Z"
+    },
+    "nextRead": {
+      "variant": "next-problem",
+      "inline": [],
+      "end": [
+        "lg-membership-points-use-and-convert",
+        "bespoke-ai-combo-install-space-check",
+        "power-bank-in-flight-rules-wh-check"
+      ]
     }
   },
   {
@@ -205,6 +256,17 @@
         "c"
       ],
       "at": "2026-12-12T15:30:31.503Z"
+    },
+    "nextRead": {
+      "variant": "curious",
+      "inline": [
+        "samsung-pay-transit-card-error"
+      ],
+      "end": [
+        "power-bank-in-flight-rules-wh-check",
+        "samsung-pay-transit-card-error",
+        "magsafe-wallet-transit-card-not-read"
+      ]
     }
   },
   {
@@ -240,6 +302,15 @@
         "b"
       ],
       "at": "2026-12-12T15:30:31.503Z"
+    },
+    "nextRead": {
+      "variant": "curious",
+      "inline": [],
+      "end": [
+        "home-cam-install-cost-check",
+        "bespoke-ai-combo-install-space-check",
+        "power-bank-in-flight-rules-wh-check"
+      ]
     }
   },
   {
@@ -278,6 +349,15 @@
         "c"
       ],
       "at": "2026-12-12T15:30:31.503Z"
+    },
+    "nextRead": {
+      "variant": "summary",
+      "inline": [],
+      "end": [
+        "iphone-apple-pay-transit-not-working",
+        "samsung-pay-transit-card-error",
+        "magsafe-wallet-transit-card-not-read"
+      ]
     }
   }
 ]

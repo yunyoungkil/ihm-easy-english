@@ -18,6 +18,18 @@
         "c"
       ],
       "at": "2026-12-12T15:30:51.913Z"
+    },
+    "nextRead": {
+      "variant": "curious",
+      "inline": [
+        "ep21-flap-t",
+        "ep18-silent-consonants"
+      ],
+      "end": [
+        "ep21-flap-t",
+        "ep18-silent-consonants",
+        "ep27-s-ending"
+      ]
     }
   },
   {
@@ -39,6 +51,18 @@
         "b"
       ],
       "at": "2026-12-12T15:30:51.913Z"
+    },
+    "nextRead": {
+      "variant": "curious",
+      "inline": [
+        "ep21-flap-t",
+        "ep37-listen-frozen-questions"
+      ],
+      "end": [
+        "ep21-flap-t",
+        "ep37-listen-frozen-questions",
+        "ep27-s-ending"
+      ]
     }
   },
   {
@@ -60,6 +84,18 @@
         "c"
       ],
       "at": "2026-12-12T15:30:51.913Z"
+    },
+    "nextRead": {
+      "variant": "next-problem",
+      "inline": [
+        "ep18-silent-consonants",
+        "ep37-listen-frozen-questions"
+      ],
+      "end": [
+        "ep18-silent-consonants",
+        "ep37-listen-frozen-questions",
+        "ep27-s-ending"
+      ]
     }
   },
   {
@@ -81,6 +117,17 @@
         "b"
       ],
       "at": "2026-12-12T15:30:51.913Z"
+    },
+    "nextRead": {
+      "variant": "next-problem",
+      "inline": [
+        "ep27-s-ending"
+      ],
+      "end": [
+        "ep27-s-ending",
+        "ep21-flap-t",
+        "ep18-silent-consonants"
+      ]
     }
   },
   {
@@ -103,6 +150,15 @@
         "b"
       ],
       "at": "2026-12-12T15:30:51.913Z"
+    },
+    "nextRead": {
+      "variant": "next-problem",
+      "inline": [],
+      "end": [
+        "ep22-ed-ending",
+        "ep21-flap-t",
+        "ep18-silent-consonants"
+      ]
     }
   },
   {

@@ -55,10 +55,18 @@
   - ⑤ 흐름 개선 메모함·적정선 점검·검수 3대 편향 금지 — 흐름 개선은 메모함에 먼저 적고(동결 기간 준수), AI 자기 진화 제안은 3중 브레이크(3건 상한·수치 근거·동결 꼬리표)를 지키며, 구현 전 과잉 구축 적정선을 점검하고 완성 검수 시 억지 제안을 금지한다 [S_REVIEW] ✅ `scripts/tests/organic-engine.test.mjs` · 👤 아이디어 의도·적정선 판단과 완성 검수의 억지 제안 여부는 대화 판단이라 기계가 가릴 수 없다.
   - ⑥ 예상 시간 실측·사본 동시 수정·완료 보고 틀 — 예상 시간은 시작·끝을 재서 쌓고, 한 곳을 고치면 같은 내용 사본을 함께 고치며, 보고 맨 아래에 바꾼 파일·명령 출력·미확인 항목을 분리한다 [S_REVIEW] ✅ `scripts/commit-guard.mjs` · 👤 양쪽 스킬 사본 일치·링크는 코드가 막고, 시간 기록(time-start/time-end)과 완료 보고 틀은 AI·사람이 확인한다.
 
-## 최근 한 일 (PC별 · 48시간 · 232건)
+## 최근 한 일 (PC별 · 48시간 · 240건)
 
 > 어느 PC가 몇 시에 어느 단계에서 무엇을 했는지. 커밋(끝의 "PC: 이름")·조사탭 쌓기 기록·knowledge/activity/<PC>.jsonl에서 모은다. PC 기록 없음 = 이 기능(12/06) 전 커밋.
-- PC별: DESKTOP-GPI3LM1 36 · DESKTOP-UA9AKL2 186 · PC 기록 없음 10
+- PC별: DESKTOP-GPI3LM1 44 · DESKTOP-UA9AKL2 186 · PC 기록 없음 10
+- 12/12 14:59 DESKTOP-GPI3LM1 저장: docs(now): 한 몸 운영 줄을 묶음 6 끝·다음 묶음 7로 정리 (03d79a17)
+- 12/12 14:59 DESKTOP-GPI3LM1 저장: docs(review): EP30 기획 근거 경쟁 영상 새 방식 배수 보강 — SbQVBQoRciA 67.42배(옛 570배), 판정 보류 그대로 (d215d97f)
+- 12/12 14:58 DESKTOP-GPI3LM1 저장: docs(review): EP29 짝 쇼츠 공식 첫 7일 보강 — 159회·21초·구독 0, 쇼츠 피드 145회(EP31과 두 편 연속 피드 첫 시험 정지) (0a4bb064)
+- 12/12 14:57 DESKTOP-GPI3LM1 저장: docs(memo): 제미나이 쪽 실전 확인 3건 12/14로 미룸 + 제미나이 새 대화 한 번에 묶어 볼 글 (ac8042f0)
+- 12/12 14:50 DESKTOP-GPI3LM1 저장: docs(handoff): 12/12 낮 논의 그림 고침·EP31 정산 기록 (85691ad1)
+- 12/12 14:50 DESKTOP-GPI3LM1 저장: docs(review): EP31 쇼츠 7일 정산 — 부진(가설), 쇼츠 피드 첫 시험 정지(피드 15회) (cf99ec14)
+- 12/12 14:44 DESKTOP-GPI3LM1 저장: docs(workflow-map): 큰 그림 순서도 갱신(버그 1건 닫음 반영) (1db97270)
+- 12/12 14:43 DESKTOP-GPI3LM1 저장: docs(memo): bug-20261211-2 닫음 + 수리 기록(논의 그림 흐름도 형식 3건) (34b9cf9d)
 - 12/12 14:38 DESKTOP-GPI3LM1 저장: fix(workflow-map): 반영 완료 논의 3건 그림이 빈 칸 — 흐름도 형식을 제목·목록 마크다운으로 옮김 (10d89bf5)
 - 12/12 14:25 DESKTOP-GPI3LM1 [S-검수] 저장: fix(pc-setup): 묶음 6 검사 지적 — 계정·설치 플러그인 훅도 점검, 장부 허용 목록(allowedPluginHooks)으로 관리 (744e1304)
 - 12/12 14:00 DESKTOP-GPI3LM1 저장: PC 기록 자동 올림: 한 일: 경쟁 분석(45~90분 랜덤) (DESKTOP-GPI3LM1.jsonl) (30fd3cfe)
@@ -71,15 +79,7 @@
 - 12/12 13:00 DESKTOP-GPI3LM1 [S-검수] 저장: docs(wiki): 실수 정원 2번(대시보드 켜기)도 빼기 — 브리핑 수집·바탕화면 아이콘이 켬(9→8) (fabedf11)
 - 12/12 12:44 DESKTOP-GPI3LM1 저장: PC 기록 자동 올림: 한 일: 경쟁 분석(45~90분 랜덤) (DESKTOP-GPI3LM1.jsonl) (b568eb46)
 - 12/12 12:44 DESKTOP-GPI3LM1 [Y1] 경쟁 분석(45~90분 랜덤): `1편 분석 · 남음 11편`
-- 12/12 11:55 DESKTOP-GPI3LM1 [S-검수] 저장: docs(wiki): 14일 지침 정리 — 코드가 막는 실수 규칙 정원에서 빼기(10→9), 공통 규칙 파일 여유 확보 (b5970c46)
-- 12/12 11:48 DESKTOP-GPI3LM1 [Y6] 저장: docs(settlement): EP37 첫 7일 정산(조회 112·노출 클릭률 2.85%, 판정 가설) + 초콜릿 롱폼 클릭률 가설 메모 (2383136e)
-- 12/12 11:37 DESKTOP-GPI3LM1 [Y1] 조사탭 쌓기: 조사탭 파일 6개 · 새로 0 · 갱신 21 · 분석 대기 42
-- 12/12 11:15 DESKTOP-GPI3LM1 [Y1] 경쟁 분석(45~90분 랜덤): `0편 분석 · 남음 1편`
-- 12/12 03:01 DESKTOP-UA9AKL2 [Y1] 경쟁 분석(45~90분 랜덤): `1편 분석 · 남음 0편`
-- 12/12 03:01 DESKTOP-UA9AKL2 저장: PC 기록 자동 올림: 한 일: 경쟁 분석(45~90분 랜덤) (DESKTOP-UA9AKL2.jsonl) (75893dff)
-- 12/12 02:18 DESKTOP-UA9AKL2 저장: docs(handoff): 12/12 지도에 남은 자동 시험 실패 줄은 다음 새벽 루프에서 사라짐 (b6f81462)
-- 12/12 02:17 DESKTOP-UA9AKL2 [S-검수] 저장: docs: 묶음 2 닫음·새벽 루프 고장 2개 수리 기록 — 검사 결과·수리 근거·메모·인수인계·지도 갱신 (d768e3d6)
-- … 그 밖에 212건
+- … 그 밖에 220건
 
 ## PC별 준비 상태
 
@@ -116,9 +116,9 @@
 - 🧪 테스트 · 단계 S-검수 · ⚡ 바로 처리 · 커밋 구멍 차단(짝 파일 누락·올릴 파일 기준·자동 올리기 분리) 두 PC 실전 확인 (`test-20261210-2`) · 💬2
 - 🧪 테스트 · 단계 Y2 · ⚡ 바로 처리 · 경쟁 154편·썸네일 38건 4단계 원리 요약 12/14 이후 첫 새 롱폼 기획 실전 검증 (`test-20261210-3`) · 💬1
 - 🧪 테스트 · 단계 B4, E3 · ⚡ 바로 처리 · 두 블로그 3대 논의(7요소·디자인분리·수익화) 12/24 첫 4주 색인·RPM·블로거 스킨 실전 확인 (`test-20261210-5`) · 💬1
-- 🧪 테스트 · 단계 S-검수 · 묶음 8 문지기·안내판 실전 확인(제미나이 검사 대화가 첫 실전) (`test-20261211-2`) · 💬3
-- 🧪 테스트 · 단계 S-검수 · ⚡ 바로 처리 · 답이 끝날 때 보고 틀 검사가 두 AI 실제 대화에서 도는지(묶음 4) (`test-20261211-5`) · 💬2
-- 🧪 테스트 · 단계 S-검수 · ⚡ 바로 처리 · 묶음 3 실전 확인: 제미나이 새 대화에 공용 규칙 3개 본문이 들어가는지 + 노트북 클로드 기억 옮기기 (`test-20261211-6`) · 💬3
+- 🧪 테스트 · 단계 S-검수 · 묶음 8 문지기·안내판 실전 확인(제미나이 검사 대화가 첫 실전) (`test-20261211-2`) · 💬4
+- 🧪 테스트 · 단계 S-검수 · ⚡ 바로 처리 · 답이 끝날 때 보고 틀 검사가 두 AI 실제 대화에서 도는지(묶음 4) (`test-20261211-5`) · 💬3
+- 🧪 테스트 · 단계 S-검수 · ⚡ 바로 처리 · 묶음 3 실전 확인: 제미나이 새 대화에 공용 규칙 3개 본문이 들어가는지 + 노트북 클로드 기억 옮기기 (`test-20261211-6`) · 💬4
 - 🧪 테스트 · 단계 S-검수 · ⚡ 바로 처리 · 묶음 5 실전 확인: 한도에 걸린 AI의 하던 일 쪽지가 생기고 다른 AI가 이어받는지 (`test-20261211-7`) · 💬1
 - 🧪 테스트 · 단계 S-검수 · ⚡ 바로 처리 · 묶음 2 제미나이 보완 훅·커밋 서명 대조 실전 확인 (`test-20261211-8`) · 💬1
 - 🧪 테스트 · 단계 S-검수 · ⚡ 바로 처리 · 묶음 6 PC별 AI 설정 점검이 두 AI·두 PC에서 실제로 맞게 뜨는지 (`test-20261212-1`) · 💬1
@@ -1340,7 +1340,7 @@
 | 🟢 정상 | 매일 루프 실행 기록(`data/youtube/daily-loop.json`) | 매일 루프가 끝날 때 · 14시간 전 | Y1 | 단계 S_REVIEW / 코드 루프·위생 화재경보기(loop-health.mjs), 새벽 루프 결과 PC 공유본(loop-report.mjs) | 운영 — 브리핑의 자동 루프 점검 줄 · 연결 지도의 루프 상태. 아래 공유본과 견줘 더 최근 실행을 쓴다 |
 | 🟢 정상 | 매일 루프 실행 기록 PC 공유본(담당 PC가 올림)(`data/youtube/daily-loop-shared.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 4시간 전 | Y1 | 단계 S_REVIEW / 코드 매일 자동 루프(daily-loop.mjs), 새벽 루프 결과 PC 공유본(loop-report.mjs) | 운영 — 실행 기록의 PC 공유본. 루프를 안 돌리는 PC도 지난 새벽 결과(단계별 성공·실패·검사 수)를 본다. 전에는 노트북이 옛 기록으로 "16일째 안 돎"이라 잘못 알렸다 |
 | 🟢 정상 | 새 기둥 1 · 키워드·롱테일 실측(`data/keywords/pillar1-keywords.json`) | 매일 · 2시간 전 | Y1, 매일 루프 기둥 1 키워드 창고 갱신(pillar1) | 단계 Y1, Y2, E1, C1 / 코드 성적 장부 만들기(episode-ledger.mjs), 다음 기획 입력 생성(next-episode-input.mjs), 기둥 2 경쟁 허브(자막 없음 시 5분 이하 기존 .whisper 음성인식·댓글 15+ 제목·댓글 저장)(pillar2-competitor-hub.mjs), 기획 방화벽(후보가 최근 영상과 겹치면 막고 재료 신선도 확인 · npm run plan-check)(planning-firewall.mjs) / 문서 references/07-packaging-check.md | - |
-| 🟢 정상 | 새 기둥 2 · 경쟁 허브 대장(`data/youtube/competitor-hub-v2/ledger.json`) | 매일(14일 넘으면 오래됨) · 방금 | Y1, 매일 루프 기둥 2 경쟁 채널 수집(pillar2Hub) | 단계 Y1, Y2 / 코드 매일 자동 루프(daily-loop.mjs), 경쟁 영상 분석 대기 목록(가져오기는 줄만 쌓음)(hub-pending.mjs), 🙋 조사탭 결과 가져오기(대표님 손작업, 아침 하루 1회 · npm run studio-import)(import-studio-research.mjs), 루프·위생 화재경보기(loop-health.mjs) 외 2 / 문서 references/01-topic-and-data.md | - |
+| 🟢 정상 | 새 기둥 2 · 경쟁 허브 대장(`data/youtube/competitor-hub-v2/ledger.json`) | 매일(14일 넘으면 오래됨) · 1시간 전 | Y1, 매일 루프 기둥 2 경쟁 채널 수집(pillar2Hub) | 단계 Y1, Y2 / 코드 매일 자동 루프(daily-loop.mjs), 경쟁 영상 분석 대기 목록(가져오기는 줄만 쌓음)(hub-pending.mjs), 🙋 조사탭 결과 가져오기(대표님 손작업, 아침 하루 1회 · npm run studio-import)(import-studio-research.mjs), 루프·위생 화재경보기(loop-health.mjs) 외 2 / 문서 references/01-topic-and-data.md | - |
 | 🟢 정상 | 🙋 지식서랍(영상·이미지·웹·글 4종 수시 입력 · 원리 3줄·3060 번역·지정 시점 캡처, 그림은 public/reference/design-drawer)(`data/youtube/design-drawer.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 4시간 전 | Y1, Y6, B4, E3 | 단계 Y1, Y2, Y3, Y4, B2, E1, E2 / 코드 🙋 지식서랍 4종 입력·대기열(3편씩)·원리 분석·지정 시점 원본 캡처·자동 선별(npm run drawer -- batch/analyze/capture/select)(design-drawer.mjs), 대표님 글 바로 올리기(owner-write-push.mjs), 통합 기획 리스트(대시보드 전체 관제 옆 · 실제 증거 역순 판정 · 파생 매칭 · 대표님 메모)(planning-board.mjs), 대시보드 서버(포트 3001)(youtube-analytics-server.mjs) / 문서 playbooks/design-drawer-policy.md | 기획 입력(자동) — 디자인 재료 서랍(2026-12-06 대표님): 영상마다 장면 목록·가져온 의도(5대 카테고리 자동 분류)·꼬리표(옮길 원리/두고 올 것)·고른 장면과 이유·프레임 단위 프롬프트·7일 시청 단계 결과. 장면 그림은 `public/ |
 | 🟢 정상 | 디자인 재료 서랍 요약 카탈로그(`data/youtube/design-drawer-catalog.md`) | 정해 두지 않음(일이 있을 때만 바뀜) · 4시간 전 | Y1 | 단계 Y3 / 코드 🙋 지식서랍 4종 입력·대기열(3편씩)·원리 분석·지정 시점 원본 캡처·자동 선별(npm run drawer -- batch/analyze/capture/select)(design-drawer.mjs), 대표님 글 바로 올리기(owner-write-push.mjs) / 문서 AGENTS.md, playbooks/design-drawer-policy.md | 기획 입력(지시) — 디자인 재료 서랍 요약 카탈로그(카테고리별 항목·의도·꼬리표 원리·7일 사용 편수·그림 폴더 경로) |
 | 🟢 정상 | 통한 요소 누적(기획 요약용)(`data/youtube/success-patterns.json`) | "통함" 판정이 날 때만 · 3시간 전 | Y6, 매일 루프 유튜브 성과 동기화 · 7일 판정(sync) | 단계 Y1 / 코드 성적 장부 만들기(episode-ledger.mjs), 루프·위생 화재경보기(loop-health.mjs), 다음 기획 입력 생성(next-episode-input.mjs), 통한 요소 기록(success-patterns.mjs) 외 1 / 문서 knowledge/youtube-operations.md, references/01-topic-and-data.md 외 6 | 기획 입력(자동) — 2026-11-12 기준 0개. 표본이 작아 판정이 대부분 보류라서 생긴 정직한 빈칸이다. 개수가 다음 기획 입력 1절에 나온다 |
@@ -1354,7 +1354,7 @@
 | 🟢 정상 | 트렌드 양념(수동 1회 조사 · 12/03 매일 수집 중단)(`data/youtube/korean-trends.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 5일 전 | - | 단계 Y2 / 코드 사례집 자동 수집(collect-packaging-cases.mjs), 국내 인기 급상승 조사(기획 시작 때 비었거나 14일 지나면 1회 · npm run korean-trends)(korean-trends.mjs), 루프·위생 화재경보기(loop-health.mjs), 다음 기획 입력 생성(next-episode-input.mjs) 외 1 / 문서 episode-planning/SKILL.md | 기획 입력(지시) — 국내·해외 한국 콘텐츠 화제를 최근 14일 누적으로 보관(관련 보도·조회수·확인 시각 포함). 임의 필터·창작 공식을 하드코딩하지 않고 원재료 그대로 제공하며, 매 기획마다 14절(스튜디오 조사)과 함께 살피고 시트 `trendR |
 | 🟢 정상 | 기획 리스트 대표님 우선순위·한 줄 메모(`data/planning-notes.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 2일 전 | - | 단계 Y2 / 코드 대표님 글 바로 올리기(owner-write-push.mjs), 통합 기획 리스트(대시보드 전체 관제 옆 · 실제 증거 역순 판정 · 파생 매칭 · 대표님 메모)(planning-board.mjs) | - |
 | 🟢 정상 | 비교 시트 저장소(`data/youtube/transform-sheets`) | 첫 7일 수치가 생긴 영상이 있을 때 · 4시간 전 | Y3, Y3_REVIEW, Y6, 매일 루프 비교 시트에 결과 기록(sheetOutcomes) | 단계 Y3_REVIEW, Y4, Y5_REVIEW / 코드 구글 드라이브 2단 냉장 보관(archive-cold-media.mjs), 소재·단어 중복 검사(check-sameness.mjs), 사례집 자동 수집(collect-packaging-cases.mjs), 저장 전 안전 검사(commit-guard.mjs) 외 13 / 문서 playbooks/comparison-sheet-playbook.md, blind-review/SKILL.md 외 2 | 기획 입력(자동) — 경쟁 소재를 쓰는 편은 대본 전에 이 시트를 만든다(좌우 비교, 항목마다 바꾼 이유, 다른 경쟁 영상에서 가져온 것·뺀 것을 이유·근거와 함께). 정산 끝난 컷 그림은 `scripts/archive-cold-media.mjs`로  |
-| 🟢 정상 | 새 경쟁 허브 분석본(`data/youtube/competitor-hub-v2/items`) | 새 경쟁 영상이 들어올 때 · 방금 | 매일 루프 기둥 2 경쟁 채널 수집(pillar2Hub) | 단계 Y3 / 코드 초안 작성(write-tech-post.mjs), 사례집 자동 수집(collect-packaging-cases.mjs), 매일 자동 루프(daily-loop.mjs), 경쟁 영상 분석 대기 목록(가져오기는 줄만 쌓음)(hub-pending.mjs) 외 5 / 문서 playbooks/comparison-sheet-playbook.md, references/01-topic-and-data.md 외 4 | - |
+| 🟢 정상 | 새 경쟁 허브 분석본(`data/youtube/competitor-hub-v2/items`) | 새 경쟁 영상이 들어올 때 · 1시간 전 | 매일 루프 기둥 2 경쟁 채널 수집(pillar2Hub) | 단계 Y3 / 코드 초안 작성(write-tech-post.mjs), 사례집 자동 수집(collect-packaging-cases.mjs), 매일 자동 루프(daily-loop.mjs), 경쟁 영상 분석 대기 목록(가져오기는 줄만 쌓음)(hub-pending.mjs) 외 5 / 문서 playbooks/comparison-sheet-playbook.md, references/01-topic-and-data.md 외 4 | - |
 | 🟢 정상 | 트렌드 섞기 재료(허브에서 뺀 예능 클립)(`data/youtube/competitor-hub-v2/trend-clips`) | 정해 두지 않음(일이 있을 때만 바뀜) · 5일 전 | - | 단계 Y3 / 코드 기둥 2 경쟁 허브(자막 없음 시 5분 이하 기존 .whisper 음성인식·댓글 15+ 제목·댓글 저장)(pillar2-competitor-hub.mjs) | 기획 입력(자동) — 2026-12-06 대표님: 예능도 채널 성격과 맞으면 쓸 수 있다 → 배수 비교에서는 빼고 트렌드 섞기 재료로 |
 | 🟢 정상 | 대표님 고친 말 짝(`data/youtube/narration-fix-pairs.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 10일 전 | - | 단계 Y3, Y3_REVIEW / 코드 짚은 티·고침 짝 검사(narration-tells.mjs), 다음 기획 입력 생성(next-episode-input.mjs) / 문서 references/03-script-and-narration.md | 자동 결정 — 대표님이 고친 말 짝(`고치기 전 → 고친 뒤`)을 누적해 다음 편 비교 시트 대본 칸 분홍 형광펜·AI 확인·전체 검수 프롬프트와 기획 출발 문서에 자동 반영한다. |
 | 🟢 정상 | 대표님 발음 과외방(`data/youtube/creator-study`) | 정해 두지 않음(일이 있을 때만 바뀜) · 11일 전 | - | 단계 Y3 / 코드 creator-study-view.mjs, creator-study.mjs, 다음 기획 입력 생성(next-episode-input.mjs), 비교 시트 승인 화면·지식서랍 5초 확인 표시(outlier-report-view.mjs) 외 1 / 문서 playbooks/comparison-sheet-playbook.md, blind-review/SKILL.md | 기획 입력(자동) — 기존 제작·승인 흐름과 완전 분리된 대표님 개인 발음 학습 기록(시청자 순서 대본 수정·질문·핵심 단어 입모양 과외·시청자 질문 10가지). |

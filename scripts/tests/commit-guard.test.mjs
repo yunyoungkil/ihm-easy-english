@@ -203,6 +203,12 @@ test('findBadDiscussionMindmaps: 흐름도 형식 논의 그림은 화면에 빈
   assert.deepEqual(findBadDiscussionMindmaps([{...flow, mindmapMd: '# 제목\n## 묶음\n- 내용'}], []), []);
 });
 
+test('실제 논의 파일: 옛 논의를 포함해 흐름도 형식 그림이 하나도 없다(빈 칸 3건 고침, bug-20261211-2 · 2026-12-12)', () => {
+  const real = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'knowledge', 'workflow-map', 'discussions.json'), 'utf8'));
+  assert.ok(real.length > 0);
+  assert.deepEqual(findBadDiscussionMindmaps(real, []), []);
+});
+
 test('findMissingDiscussionComments: 새로 올리는 큰 구조 논의에 초기 대화 맥락 코멘트가 비어 있으면 막는다(2026-12-08)', () => {
   const base = {
     id: '2026-12-08-plan-sample',

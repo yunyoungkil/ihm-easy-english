@@ -4017,7 +4017,7 @@ function renderPlanningTab() {
       } else if (it.channel === 'blog_english') {
         loopColHtml = '<div style="display:flex;gap:4px;flex-wrap:wrap;">' +
           (it.links?.youtubeUrl ? '<span class="plan-chip info">🎬 유튜브 연계</span>' : '<span class="plan-chip muted">단독</span>') +
-          (it.blogSignals?.hasDraft ? '<span class="plan-chip ok">📄 초안</span>' : '') +
+          (it.blogSignals?.hasDraft && it.state !== 'published' && it.state !== 'scheduled' ? '<span class="plan-chip ok">📄 초안</span>' : '') +
         '</div>';
       } else {
         loopColHtml = '<div style="display:flex;gap:4px;flex-wrap:wrap;">' +

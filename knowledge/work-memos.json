@@ -2668,6 +2668,56 @@
           "at": "2026-12-12T14:26:41+09:00"
         }
       ]
+    },
+    {
+      "id": "test-20261212-2",
+      "kind": "test",
+      "title": "대시보드 서버·실화면 동작 확인",
+      "detail": "대시보드 서버·실화면 동작 확인 (대상: scripts/youtube-analytics-server.mjs)",
+      "stageIds": [
+        "Y1"
+      ],
+      "createdAt": "2026-12-12T15:26:08+09:00",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "source": "auto-test:dashboard-ui",
+      "status": "done",
+      "doneAt": "2026-12-12T15:35:42+09:00",
+      "evidence": "12/12 영어 블로그 '초안' 표시 수정 후 서버 재시작, test-client-syntax ALL CLIENT TABS VERIFIED, 크롬 실화면 기획 리스트 영어 블로그 12줄 중 초안 표시 0줄(공개 5·예약 2·후보 5), 줄 겹침 없음",
+      "checkOn": "2026-12-13",
+      "route": "now",
+      "comments": [
+        {
+          "text": "실전 위험 구역(dashboard-ui) 변경으로 자동 생성됨. 사람·실화면 확인 후 근거와 함께 닫습니다.",
+          "by": "AI",
+          "at": "2026-12-12T15:26:08+09:00"
+        }
+      ],
+      "autoZone": "dashboard-ui"
+    },
+    {
+      "id": "bug-20261212-5",
+      "kind": "bug",
+      "title": "영어 블로그 애드센스: 문서는 '자동 광고 끄고 수동만'인데 실제 글에는 자동 광고 코드가 실림",
+      "detail": "12/12 확인: english.d40m.com 글(ep27)에 ca-pub-7817 자동 광고 스크립트가 실리고 수동 광고 자리는 0개. blog-operations.md 영어 블로그 '검수·안전선' 줄은 '자동 광고는 끄고 수동만'이라 적었지만, 같은 문서 5절은 자동 광고 설정이 d40m.com 전체 단위라 하위 블로그만 끌 수 없다고 적음. 문서 두 곳이 서로 안 맞음.",
+      "stageIds": [
+        "B3"
+      ],
+      "createdAt": "2026-12-12T15:42:17+09:00",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "done",
+      "doneAt": "2026-12-12T15:46:49+09:00",
+      "evidence": "12/12 대표님 확인: 자동 광고는 애드센스 계정에서 d40m.com 전체 단위로만 설정돼 하위 블로그별로 끌 수 없음. blog-operations.md 영어 블로그 '검수·안전선' 줄을 실제(자동 광고 항상 실림 + 수동 1자리만 추가 가능)로 고쳐 5절과 일치시킴",
+      "route": "decision",
+      "comments": [
+        {
+          "text": "영어 블로그만 자동 광고를 끄려면 그 블로거 블로그의 수익 설정에서 애드센스 연결을 끊는 방법뿐으로 보이나 확인 전(가설). 끊으면 12/24 이후 넣을 수동 광고도 같이 못 씀. 12/24 4주 점검 때 애드센스 실측(페이지 RPM·화면 노출률)과 함께 대표님이 정하고, 그 전까지는 문서 문구만 실제와 맞추는 게 가벼운 안.",
+          "by": "AI",
+          "at": "2026-12-12T15:42:17+09:00"
+        }
+      ]
     }
   ],
   "todoComments": {
@@ -4143,6 +4193,38 @@
       "startedAt": "2026-12-12T14:45:31+09:00",
       "endedAt": "2026-12-12T14:50:22+09:00",
       "actualMin": 5,
+      "memoId": "",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
+    },
+    {
+      "id": "time-20261212-4",
+      "task": "한 몸 운영 논의 마감 기록(appliedItems)",
+      "estimateMin": [
+        20,
+        40
+      ],
+      "startedAt": "2026-12-12T15:21:15+09:00",
+      "endedAt": "2026-12-12T15:37:35+09:00",
+      "actualMin": 16,
+      "memoId": "",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
+    },
+    {
+      "id": "time-20261212-5",
+      "task": "블로그 본문 수동 광고 위치 조사·지금 시작 여부 의견",
+      "estimateMin": [
+        10,
+        25
+      ],
+      "startedAt": "2026-12-12T15:56:13+09:00",
+      "endedAt": "2026-12-12T15:57:41+09:00",
+      "actualMin": 1,
       "memoId": "",
       "pc": "DESKTOP-GPI3LM1",
       "ai": "Claude Opus 5.5",

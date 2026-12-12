@@ -1,10 +1,23 @@
 {
   "pc": "DESKTOP-UA9AKL2",
-  "checkedAt": "2026-12-07T07:03:38.049Z",
+  "checkedAt": "2026-12-12T13:05:59.816Z",
   "items": {
     "desktop-icon": {
       "ok": true,
       "note": ""
+    },
+    "ai-personal-hooks": {
+      "ok": true,
+      "note": "개인 훅 없음 · 허용 플러그인 훅: 클로드 superpowers, 클로드 watch"
+    },
+    "ai-hooks-firing": {
+      "ok": true,
+      "note": "클로드 ✓ · 제미나이 흔적 기록 시작 전 대화(판정 안 함)"
+    },
+    "whisper-cpp": {
+      "ok": true,
+      "note": "",
+      "optional": true
     },
     "ffmpeg": {
       "ok": true,
@@ -13,11 +26,6 @@
     "git-hooks": {
       "ok": true,
       "note": "지금 .githooks"
-    },
-    "whisper-cpp": {
-      "ok": true,
-      "note": "",
-      "optional": true
     },
     "yt-dlp": {
       "ok": true,

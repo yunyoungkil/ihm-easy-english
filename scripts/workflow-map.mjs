@@ -88,6 +88,8 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/daily-loop.mjs', label: '매일 자동 루프'},
       {path: 'scripts/hub-pending.mjs', label: '경쟁 영상 분석 대기 목록(가져오기는 줄만 쌓음)'},
       {path: 'scripts/hub-drip.mjs', label: '경쟁 영상 조금씩 분석(45~90분 랜덤 · 1회 1편 · 하루 최대 6편 · 막히면 쉼)'},
+      {path: 'scripts/hub-merge.mjs', label: '두 PC 경쟁 영상 데이터 영상별 합치기(대기 목록·장부·분석 파일, 받을 때 자동)'},
+      {path: 'scripts/loop-data-sync.mjs', label: '루프가 모은 데이터 깃에 올리기(다른 PC가 같은 일 반복 안 하게)'},
       {path: 'scripts/growth-check.mjs', label: '성장 점검(npm run growth-check)'},
       {path: 'scripts/design-drawer.mjs', label: '🙋 지식서랍 4종 입력·대기열(3편씩)·원리 분석·지정 시점 원본 캡처·자동 선별(npm run drawer -- batch/analyze/capture/select)'},
       {path: 'scripts/import-studio-research.mjs', label: '🙋 조사탭 결과 가져오기(대표님 손작업, 아침 하루 1회 · npm run studio-import)'},

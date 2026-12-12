@@ -71,7 +71,7 @@
           },
           {
             "path": "scripts/import-studio-research.mjs",
-            "has": "await pushImportRecord({projectDir, push: pushOwnerWrites, pull: safePull})"
+            "has": "await pushImportRecord({projectDir, push: pushOwnerWrites, pull: safePull, files: itemFiles})"
           },
           {
             "path": "scripts/owner-write-push.mjs",
@@ -167,8 +167,71 @@
             "text": "12/12 밤 대화에서 등록. 대표님 결정: '넣었음' 기록 바로 올리기(1번)는 바로 고치고(2026-12-12-chat-studio-import-record-push), 데이터 합치기·브리핑 수집 한 번만(2번)은 논의로. AI 추천 순서: 노트북 데이터가 밀려나는 위험이 있는 묶음 1부터.",
             "by": "AI",
             "at": "2026-12-12T22:45:00+09:00"
+          },
+          {
+            "text": "12/12 밤 묶음 1 끝(1-1·1-2, 1-3 살리기 명령 준비). 커밋 42d5d660 + 검사 반영. 다른 AI(클로드 Opus 엑스트라 높음 새 대화) 검사 1회 지적 1건(설계 탓): 서버가 분석 결과 뒤에 한 일 기록도 올려 둘 다 거부되면 섞인 커밋을 못 풀어 멈춤 → 이 PC 자기 기록도 풀게 고침. 고치다 원래 있던 구멍(보류 목록에 파일 이름 없는 기록이 섞이면 다른 파일을 빠뜨림)도 고침. 연습 저장소 재현·시험 통과. 남은 것: 노트북 살리기(1-3, 노트북 다음 대화), 12/13 두 PC 실전 확인(3-2), 묶음 2.",
+            "by": "AI",
+            "at": "2026-12-12T23:46:00+09:00"
           }
         ]
+      }
+    },
+    "appliedItems": {
+      "merge-1-hub-data": {
+        "state": "active",
+        "note": "받을 때 경쟁 영상 데이터 4종(대기 목록·장부·가져오기 기록·영상 분석 파일)은 덮지 않고 영상별로 합침, 조사탭 넣기·경쟁 분석이 끝나면 그 자리에서 바로 올림, 못 올린 자동 커밋은 받기가 풀어 합침, 새벽 올리기 전 합치기 받기, 노트북 살리기 명령(hub-merge rescue)",
+        "wiredIn": [
+          {
+            "path": "scripts/hub-merge.mjs",
+            "has": "export function mergeSharedFiles("
+          },
+          {
+            "path": "scripts/safe-pull.mjs",
+            "has": "mergeSharedFiles(toMerge"
+          },
+          {
+            "path": "scripts/safe-pull.mjs",
+            "has": "const ownFiles = new Set(pcOwnFiles(pc));"
+          },
+          {
+            "path": "scripts/owner-write-push.mjs",
+            "has": "export function isSharedRecordPath("
+          },
+          {
+            "path": "scripts/hub-drip.mjs",
+            "has": "pushHubResults({projectDir, pushAfterRun})"
+          },
+          {
+            "path": "scripts/youtube-analytics-server.mjs",
+            "has": "pullBeforeRun: true, pushAfterRun: true"
+          },
+          {
+            "path": "scripts/loop-data-sync.mjs",
+            "has": "hubMergeOnly: true"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/hub-merge.test.mjs",
+              "has": "mergePending"
+            },
+            {
+              "path": "scripts/tests/safe-pull.test.mjs",
+              "has": "㉞-3 서버 순서 그대로"
+            },
+            {
+              "path": "scripts/tests/owner-write-push.test.mjs",
+              "has": "㉞-3 보류 목록에 파일 이름 없는 한 일 기록이 섞여도"
+            }
+          ]
+        },
+        "verify": {
+          "kind": "pending",
+          "memo": "test-20261212-3"
+        },
+        "stageBodyNone": "Y1 단계 절차(조사탭 받기→가져오기→경쟁 분석)는 그대로이고, 받기·올리기 안쪽 동작만 달라진다(받기 결과에 \"영상별로 합침\" 줄, 가져오기 출력에 \"가져오기 기록 올림\" 줄)"
       }
     }
   },

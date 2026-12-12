@@ -19,14 +19,7 @@
   - **영상 분석 파일**: `analyzedAt`이 있는 쪽이 주판(둘 다 있으면 늦은 쪽, 같거나 둘 다 없으면 원격). 결과 = `{...부판, ...주판}`, 단 `studioSnapshots.first`는 두 `first` 중 `date`가 이른 것, `latest`는 두 `latest` 중 `date`가 늦은 것(같으면 주판).
   - 어느 쪽이든 JSON을 못 읽으면 합치지 않고 **지금처럼 원격 것 + 백업**(던지지 않음). 충돌 표시(UU)가 남은 파일도 합치지 않는다.
 - **받는 순서(`safe-pull.mjs`)**: 지금 `dataConflicts` 처리(백업 → `reset` → `checkout HEAD` 또는 지우기)는 그대로 두되, 4종 파일은 그 전에 내 판 글자·`baseOurs`·`baseTheirs`를 메모리에 잡아 두고, `pullRebaseKeepingLocal`이 **성공한 뒤** 작업 폴더의 원격 판과 합쳐 그 자리에 쓴다(저장 안 한 변경으로 남김 — 다음 바로 올리기가 올림). 장부를 먼저 합치고 그 결과로 대기 목록을 합친다. 받기가 실패하면 합치지 않는다(백업은 이미 있음). 결과에 `merged: [경로]`를 더하고, 합친 파일은 `restored`에서 뺀다. `describeResult`에 "경쟁 영상 데이터 N개는 영상별로 합침(백업: …)" 한 줄.
-- **바로 올리기 넓히기(`owner-write-push.mjs`)**: 자동으로 올려도 되는 파일에 위 4종을 넣는다 — `SHARED_RECORD_FILES`(고정 3개: 가져오기 기록·대기 목록·장부) + 새 내보내기 `isSharedRecordPath(rel)`(고정 3개 또는 `^data/youtube/competitor-hub-v2/items/[A-Za-z0-9_-]{11}\.json# 길 안내 한 장 · 묶음 1 경쟁 영상 데이터 합치기(두 PC 대기 목록·장부·분석 결과)
-
-- 논의: 2026-12-12-plan-two-pc-data-merge
-- 단계: Y1, S_REVIEW
-- 만든 때: 2026-12-12
-- 도장: 2026-12-12-merge-1-hub-data.stamps.json (문지기 장치만 쓴다)
-
-). `resolveTargetPushFiles`의 허용 검사에 이 함수를 쓴다. `audience-needs.json`·`trend-clips/`·그 밖의 허브 파일은 허용하지 않는다(새벽 `dataSync`가 올림).
+- **바로 올리기 넓히기(`owner-write-push.mjs`)**: 자동으로 올려도 되는 파일에 위 4종을 넣는다 — `SHARED_RECORD_FILES`(고정 3개: 가져오기 기록·대기 목록·장부) + 새 내보내기 `isSharedRecordPath(rel)`(고정 3개 또는 `^data/youtube/competitor-hub-v2/items/[A-Za-z0-9_-]{11}\.json$`). `resolveTargetPushFiles`의 허용 검사에 이 함수를 쓴다. `audience-needs.json`·`trend-clips/`·그 밖의 허브 파일은 허용하지 않는다(새벽 `dataSync`가 올림).
 - **조사탭 가져오기(`import-studio-research.mjs`)**: `updateExistingItems` 반환에 `changedIds`(쓴 영상 번호 배열, dry-run이면 바뀔 번호)를 더하고, `pushImportRecord({projectDir, push, pull, files = []})`가 `entry = {kind: '조사탭 가져오기 기록', file: STUDIO_IMPORT_LOG_REL, files: [STUDIO_IMPORT_LOG_REL, PENDING_REL, ...files]}`로 올린다. 명령 줄은 `files`에 `changedIds`의 `items/<id>.json` 경로를 넘긴다.
 - **경쟁 분석 조금씩(`hub-drip.mjs` `runHubDrip`)**: 새 인자 `pushAfterRun = null`(`null`이면 `pullBeforeRun`과 같은 기본: `runHub`를 안 넘긴 실제 실행만 켬, `true`면 실제 `pushOwnerWrites`, 함수면 그 함수, `false`면 끔). 분석을 실제로 돌렸으면(`ran`) 끝에 `git status --porcelain --untracked-files=all -- data/youtube/competitor-hub-v2/pending.json data/youtube/competitor-hub-v2/ledger.json data/youtube/competitor-hub-v2/items`로 바뀐 파일 중 `isSharedRecordPath`인 것만 모아 `entry = {kind: '경쟁 분석 결과', file: <첫 파일>, files: [...]}`로 올린다. 올리기 실패는 결과에 `pushed:false, pushError`로만 남기고 던지지 않는다(분석 결과는 안 잃음 — 다음 올리기·새벽 동기화가 올림). 잠금 안에서 부르지 말고 잠금 파일을 지운 뒤(`finally` 다음) 부른다.
 - **서버(`youtube-analytics-server.mjs` 9603줄)**: `runHubDrip({ projectDir, maxItems: DRIP_BATCH, now: new Date(), runHub: runPillar2Hub, pullBeforeRun: true, pushAfterRun: true })` — 이 한 줄만 바꾼다(분석 전 받기 + 분석 뒤 바로 올리기). `pullBeforeRun: true`가 지금 코드에서 실제 `safePull`을 부르는지(함수가 아니면 `(await import('./safe-pull.mjs')).safePull`) 확인하고, 안 되면 그 분기만 고친다.
@@ -96,3 +89,9 @@
 - 데이터: 읽음 data/youtube/daily-loop.json, data/youtube/daily-loop-shared.json, knowledge/wiki-maintenance-state.json, knowledge/data-consumption-map.md, knowledge/workflow-map/discussions.json · 씀 knowledge/workflow-map/README.md
 - 검사: 공통 규칙 문서 190줄·22KB·실수 정원 10개 상한(AGENTS.md) / 스킬 260줄 이하·두 AI 사본 일치(.agents/.claude) / 지식 문서 깨진 링크·목차에서 빠진 핵심 문서 0건(knowledge) / 저장 안전선(비밀·참고자료·10MB+·미디어·위험 git 명령·가짜 성과 숫자·과장 완료 표현 차단) / 결정 반영(wiredIn)·결정적 검사(check)·단계 본문(stageBody)·원본↔대장 동기화 잠금(charter.json) / 옛 도구 30개 재발 차단 및 지도 최신 생성(npm run workflow-map)·수리 근거 기록(repairs.json) / 버그 수정 3종 기록(수리 근거 repairs.json + 메모함 버그 work-memos.json + 관련 진행 중 논의 코멘트 discussions.json) 및 화면 변경 시 서버 재시작·브라우저 직접 확인 … 외 5개
 - 지키는 것: ④ 성과 숫자 진실성, ⑤ 공개 뒤 예측 고정, ⑧ 비밀·참고자료·큰 파일·위험 명령 차단
+
+## 검사 지적 반영 (메인, 12/12 밤)
+- 지적 1(설계 탓) 채택: `safe-pull.mjs` 풀기 허용 파일에 이 PC 자기 기록(`pcOwnFiles(pc)`, 새 인자 `pc = hostname()`)을 더함. 경쟁 영상 데이터가 하나는 있어야 풂. 시험 ㉞-3(서버 순서: 분석 결과 거부 → 한 일 기록 거부 → 받기 → 다시 올리기), ㉞-4(다른 PC 기록이 섞이면 안 풂).
+- ㉞-3을 돌리다 원래 있던 구멍 1개를 더 찾음: `owner-write-push.mjs` `resolveTargetPushFiles`가 보류 목록에 파일 이름 없는 기록(한 일)이 하나라도 있으면 다른 기록에 적힌 파일을 건너뛰어, 합친 대기 목록·장부가 다음 올리기까지 늦게 올라감. 섞여도 함께 고르게 고침(시험 추가).
+- 참고 1(길 안내 22줄 머리말 겹침): 원인은 글자 바꾸기(String.replace)의 바꿀 글자 안 달러+백틱이 '앞부분 끼워 넣기'로 읽힌 것(메인이 고치다 같은 일을 한 번 더 겪어 확인). 줄을 잘라 붙이는 방식으로 바로잡음.
+- 참고 2(분석 전 받기 실패가 안 보임): 이번 고침으로 멈춤 자체를 막았으므로 따로 손대지 않음.

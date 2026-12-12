@@ -239,6 +239,20 @@ test('대시보드 자동 올리기 범위 축소(지식서랍 삭제 시 discus
   } finally { t.cleanup(); }
 });
 
+test('㉞-3 보류 목록에 파일 이름 없는 한 일 기록이 섞여도 다른 기록에 적힌 경쟁 영상 데이터 파일을 함께 고른다(2026-12-12 검사 지적 1)', () => {
+  const PEND = 'data/youtube/competitor-hub-v2/pending.json';
+  const LEDG = 'data/youtube/competitor-hub-v2/ledger.json';
+  const files = resolveTargetPushFiles({entry: null, pc: 'PC-X', pendingItems: [
+    {kind: '경쟁 분석 결과', file: PEND, files: [PEND, LEDG]},
+    {kind: '한 일: 경쟁 분석'},
+  ]});
+  for (const f of [PEND, LEDG, ...OWNER_WRITE_FILES]) assert.ok(files.includes(f), f);
+  // 파일 이름 없는 기록이 없으면 예전처럼 대표님 글 파일은 고르지 않는다
+  const only = resolveTargetPushFiles({entry: null, pc: 'PC-X', pendingItems: [{kind: '경쟁 분석 결과', file: PEND, files: [PEND, LEDG]}]});
+  assert.ok(only.includes(PEND) && only.includes(LEDG));
+  assert.ok(!OWNER_WRITE_FILES.some((f) => only.includes(f)));
+});
+
 test('하던 일 쪽지(묶음 5): 쪽지 모양 파일은 어느 PC 것이든 올리고, 쪽지 폴더 밖·다른 모양 경로는 받지 않는다', async () => {
   const mine = 'knowledge/handoff/work-notes/2026-12-11-2210-PC-X-claude.md';
   assert.deepEqual(resolveTargetPushFiles({entry: {kind: '하던 일 쪽지', file: mine}, pc: 'PC-X'}), [mine]);

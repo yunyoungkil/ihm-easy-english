@@ -16,12 +16,13 @@
 
 import {execFile} from 'node:child_process';
 import {copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync} from 'node:fs';
-import {tmpdir} from 'node:os';
+import {hostname, tmpdir} from 'node:os';
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {promisify} from 'node:util';
 import {withGitLock} from './git-lock.mjs';
 import {LEDGER_REL, mergeKindFor, mergeSharedFiles} from './hub-merge.mjs';
+import {pcOwnFiles} from './owner-write-push.mjs';
 import {SYNC_INCLUDE} from './loop-data-sync.mjs';
 import {pullRebaseKeepingLocal} from './pull-rebase-keep.mjs';
 import {WORKFLOW_MAP_OUTPUT_PATHS} from './workflow-map-outputs.mjs';
@@ -109,8 +110,9 @@ function pruneBackups(backupRoot, keep) {
  *   {skipped:'원격 없음'} | {ok:false, stage:'fetch'|'conflict'|'pull', error, restored?, backupDir?, conflictsNonData?}
  *   | {ok:true, restored:[경로], merged:[경로], backupDir:string|null, conflictsNonData:[경로], upToDate:boolean, map?:'redrawn'|'no-map-script'|실패 이유}
  * merged = 원격 것으로 덮지 않고 영상별로 합쳐 쓴 경쟁 영상 데이터 파일(restored에서는 빠진다).
- * unwound = 안 올린 자동 커밋(바로 올리기 push가 거부돼 남은 커밋)을 푼 개수(없으면 0). 그 커밋이 경쟁 영상 데이터 4종만 바꿨을 때만 풀어서
- *   같은 줄을 둘 다 고친 커밋이 pull --rebase에서 부딪혀 영구히 멈추는 일(ahead 1·behind 1)을 막는다. 다른 파일이 하나라도 섞였으면 풀지 않는다.
+ * unwound = 안 올린 자동 커밋(바로 올리기 push가 거부돼 남은 커밋)을 푼 개수(없으면 0). 그 커밋이 경쟁 영상 데이터 4종(+ 이 PC 자기 기록
+ *   pcOwnFiles(pc))만 바꿨을 때만 풀어서 같은 줄을 둘 다 고친 커밋이 pull --rebase에서 부딪혀 영구히 멈추는 일(ahead 1·behind 1)을 막는다.
+ *   그 밖의 파일이 하나라도 섞였으면 풀지 않는다. pc = 이 PC 이름(시험은 바꿔 끼운다).
  * redrawMap: 'auto'(새로 받은 것이 있을 때만 지도 다시 그리기, 기본) | 'always'(받을 게 없어도 그리기: 대화 시작) | false
  * hubMergeOnly(기본 false, 2026-12-12): 켜면 부딪힌 파일 중 경쟁 영상 데이터 4종만 합치고, 그 밖의 자동 데이터·지도 파일이 하나라도 부딪히면
  *   백업·덮기를 하지 않고 아무것도 건드리지 않은 채 {ok:false, stage:'conflict', conflictsData:[경로]}로 돌려준다(새벽 데이터 올리기 전 받기용:
@@ -125,6 +127,7 @@ export async function safePull({
   keep = BACKUP_KEEP,
   redrawMap = 'auto',
   hubMergeOnly = false,
+  pc = hostname(),
   redraw = redrawWorkflowMap,
   useLock = git === defaultGit,
   lockOptions = {},
@@ -168,7 +171,10 @@ export async function safePull({
         if (aheadN > 0) {
           const aheadDiff = await run('-c', 'core.quotepath=false', 'diff', '--no-renames', '--name-only', '-z', baseSha, 'HEAD');
           const aheadFiles = aheadDiff.code === 0 ? splitZ(aheadDiff.out).map(toPosix) : [];
-          if (aheadFiles.length > 0 && aheadFiles.every((f) => mergeKindFor(f))) {
+          // 이 PC 자기 기록(한 일·준비 상태)도 풀어도 된다: 서버가 분석 결과 바로 뒤에 같은 올리기 길로 올려(서버 runHubDripTick → recordPcActivity)
+          // 둘 다 거부되면 섞이는데, 그 PC만 쓰는 파일이라 원격과 부딪히지 않는다(2026-12-12 검사 지적 1). 경쟁 영상 데이터가 하나는 있어야 푼다.
+          const ownFiles = new Set(pcOwnFiles(pc));
+          if (aheadFiles.some((f) => mergeKindFor(f)) && aheadFiles.every((f) => mergeKindFor(f) || ownFiles.has(f))) {
             const soft = await run('reset', '--soft', baseSha);
             if (soft.code === 0) {
               await run('reset', '-q', baseSha, '--', ...aheadFiles); // 그 파일들만 담김에서 빼 저장 안 한 변경으로 돌린다(다른 담긴 파일은 그대로)

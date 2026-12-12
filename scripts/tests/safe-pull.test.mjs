@@ -568,6 +568,52 @@ test('㉞-2 hubMergeOnly를 켜도 안 올린 경쟁 영상 데이터 커밋은 
   assert.deepEqual(Object.keys(parse(b, LEDG).entries).sort(), [AAA, CCC]);
 });
 
+test('㉞-3 서버 순서 그대로(분석 결과 올리기 거부 → 이 PC 한 일 기록 올리기도 거부)여도 받기가 두 커밋을 풀어 합치고 이어서 올라간다(12/12 검사 지적 1)', async () => {
+  const {pushOwnerWrites, pcOwnFiles} = await import('../owner-write-push.mjs');
+  const {a, b, backupRoot} = setup();
+  pushFromA(a, {[PEND]: J({version: 1, items: [pitem(AAA), pitem(BBB), pitem(CCC)]}), [LEDG]: J({version: 1, updatedAt: '2026-12-12T00:00:00.000Z', entries: {}})}, 'hub seed');
+  git(b, 'pull', '-q');
+  const entry = {kind: '경쟁 분석 결과', file: PEND, files: [PEND, LEDG]};
+  write(a, PEND, J({version: 1, items: [pitem(BBB), pitem(CCC)]}));
+  write(a, LEDG, J({version: 1, updatedAt: '2026-12-12T10:00:00.000Z', entries: {[AAA]: lentry('2026-12-12T10:00:00.000Z')}}));
+  assert.equal((await pushOwnerWrites({projectDir: a, entry, pc: 'A'})).pushed, true);
+  // B: 분석 결과 올리기 거부 → 곧이어 서버가 한 일 기록을 같은 길로 올림(entry에 file 없음 = 이 PC 기록 파일만) → 이것도 거부
+  write(b, PEND, J({version: 1, items: [pitem(AAA), pitem(BBB), pitem(DDD)]}));
+  write(b, LEDG, J({version: 1, updatedAt: '2026-12-12T11:00:00.000Z', entries: {[CCC]: lentry('2026-12-12T11:00:00.000Z')}}));
+  assert.equal((await pushOwnerWrites({projectDir: b, entry, pc: 'B'})).stage, 'push');
+  const [activityRel] = pcOwnFiles('B');
+  write(b, activityRel, '{"kind":"경쟁 분석(45~90분 랜덤)","text":"1편 분석"}\n');
+  assert.equal((await pushOwnerWrites({projectDir: b, entry: {kind: '한 일: 경쟁 분석'}, pc: 'B'})).stage, 'push');
+  assert.match(git(b, 'status', '-sb').split('\n')[0], /ahead 2/);
+
+  const r = await safePull({projectDir: b, redrawMap: false, backupRoot, pc: 'B'});
+  assert.equal(r.ok, true, describeResult(r));
+  assert.equal(r.unwound, 2);
+  assert.deepEqual([...r.merged].sort(), [LEDG, PEND].sort());
+  const again = await pushOwnerWrites({projectDir: b, pc: 'B'});
+  assert.deepEqual([again.ok, again.pushed], [true, true], JSON.stringify(again));
+  assert.doesNotMatch(git(b, 'status', '-sb').split('\n')[0], /ahead|behind/);
+  assert.deepEqual(JSON.parse(git(b, 'show', `origin/main:${PEND}`)).items.map((i) => i.videoId).sort(), [BBB, DDD]);
+  assert.deepEqual(Object.keys(JSON.parse(git(b, 'show', `origin/main:${LEDG}`)).entries).sort(), [AAA, CCC]);
+  assert.match(git(b, 'show', `origin/main:${activityRel}`), /1편 분석/);
+});
+
+test('㉞-4 다른 PC의 기록 파일이 섞이면 풀지 않는다(이 PC 자기 기록만 허용)', async () => {
+  const {pcOwnFiles} = await import('../owner-write-push.mjs');
+  const {a, b, backupRoot} = setup();
+  pushFromA(a, {[LEDG]: J({version: 1, updatedAt: '2026-12-12T00:00:00.000Z', entries: {}})}, 'hub seed');
+  git(b, 'pull', '-q');
+  pushFromA(a, {[LEDG]: J({version: 1, updatedAt: '2026-12-12T10:00:00.000Z', entries: {[AAA]: lentry('2026-12-12T10:00:00.000Z')}})}, 'A ledger');
+  write(b, LEDG, J({version: 1, updatedAt: '2026-12-12T11:00:00.000Z', entries: {[CCC]: lentry('2026-12-12T11:00:00.000Z')}}));
+  const [otherRel] = pcOwnFiles('OTHER');
+  write(b, otherRel, '{"x":1}\n');
+  git(b, 'add', LEDG, otherRel); git(b, 'commit', '-q', '-m', 'B local with other pc record');
+  const headBefore = git(b, 'rev-parse', 'HEAD');
+  const r = await safePull({projectDir: b, redrawMap: false, backupRoot, pc: 'B'});
+  assert.equal(r.unwound, 0);
+  assert.equal(git(b, 'rev-parse', 'HEAD'), headBefore);
+});
+
 test('㉟ 안 올린 커밋에 경쟁 영상 데이터가 아닌 파일이 같이 있으면 풀지 않는다(unwound 0, HEAD 그대로)', async () => {
   const {a, b, backupRoot} = setup();
   pushFromA(a, {[PEND]: J({version: 1, items: [pitem(AAA), pitem(BBB)]})}, 'hub seed');

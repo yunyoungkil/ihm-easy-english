@@ -120,13 +120,12 @@ export function resolveTargetPushFiles({entry = null, pendingItems = [], pc = ho
   for (const f of pcFiles) target.add(f);
   const pending = Array.isArray(pendingItems) ? pendingItems : [];
   const hasLegacyWithoutFile = pending.some((p) => !p?.file && !(Array.isArray(p?.files) && p.files.length));
-  if (hasLegacyWithoutFile) {
-    for (const f of OWNER_WRITE_FILES) target.add(f);
-  } else {
-    for (const p of pending) {
-      if (Array.isArray(p?.files)) for (const f of p.files) addFile(f);
-      if (p?.file) addFile(p.file);
-    }
+  if (hasLegacyWithoutFile) for (const f of OWNER_WRITE_FILES) target.add(f);
+  // 파일 이름 없는 기록(서버 '한 일' 기록 등)이 섞여도 다른 기록에 적힌 파일은 함께 고른다. 예전엔 건너뛰어, 분석 결과 올리기 거부 → 한 일 기록
+  // 거부 → 받기 뒤 다시 올리기에서 합친 대기 목록·장부가 빠지고 한 일 기록만 올라갔다(2026-12-12 검사 지적 1 시험 ㉞-3에서 발견).
+  for (const p of pending) {
+    if (Array.isArray(p?.files)) for (const f of p.files) addFile(f);
+    if (p?.file) addFile(p.file);
   }
   return [...target];
 }

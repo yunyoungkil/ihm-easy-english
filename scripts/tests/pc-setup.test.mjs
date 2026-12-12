@@ -7,7 +7,7 @@ import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import test from 'node:test';
 import {
-  HOOK_SEEN_REL, checkSetupItem, findPcSetupMismatches, loadPcSetup, readSetupStatuses, recordHookSeen, renderSetupBriefing, renderSetupHtml, renderSetupSummary, runPcSetup, saveSetupStatus, setupStatusRel, validatePcSetup,
+  HOOK_SEEN_REL, checkSetupItem, findPcSetupMismatches, findPluginHooks, loadPcSetup, readSetupStatuses, recordHookSeen, renderSetupBriefing, renderSetupHtml, renderSetupSummary, runPcSetup, saveSetupStatus, setupStatusRel, validatePcSetup,
 } from '../pc-setup.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -150,6 +150,38 @@ test('ai-personal-hooks: 개인 훅이 없거나 장부 안 훅만이면 ok, 장
     rmSync(join(sb.project, '.claude'), {recursive: true, force: true});
     writeJson(join(sb.home, '.gemini', 'config', 'hooks.json'), '{깨진');
     assert.deepEqual(await run(), {ok: true, note: '개인 훅 없음 (읽기 실패: ~/.gemini/config/hooks.json)'});
+  } finally { rmSync(sb.base, {recursive: true, force: true}); }
+});
+
+test('ai-personal-hooks: 계정·설치로 붙은 플러그인 훅도 본다 — 장부 허용 목록(allowedPluginHooks) 안이면 ok·note에 표시, 밖이면 ok:false(묶음 6 검사 지적 12/12)', async () => {
+  const sb = makeSandbox();
+  try {
+    const item = realItem('ai-personal-hooks');
+    const run = () => checkSetupItem(item, {projectDir: sb.project, home: sb.home, now: NOW});
+    const syncRoot = join(sb.home, '.claude', 'plugins', 'synced', 'acct_1');
+    const sessionHook = {hooks: {SessionStart: [{matcher: 'startup', hooks: [{type: 'command', command: '"${CLAUDE_PLUGIN_ROOT}/hooks/run-hook.cmd" session-start'}]}]}};
+    // 허용된 두 플러그인(이름은 plugin.json에서, 판 사본 ~g2는 하나로) + 제미나이 허용 플러그인
+    writeJson(join(syncRoot, 'uuid-1', '.claude-plugin', 'plugin.json'), {name: 'superpowers'});
+    writeJson(join(syncRoot, 'uuid-1', 'hooks', 'hooks.json'), sessionHook);
+    writeJson(join(syncRoot, 'uuid-1~g2', '.claude-plugin', 'plugin.json'), {name: 'superpowers'});
+    writeJson(join(syncRoot, 'uuid-1~g2', 'hooks', 'hooks.json'), sessionHook);
+    writeJson(join(syncRoot, 'watch', 'hooks', 'hooks.json'), sessionHook);
+    writeJson(join(sb.home, '.gemini', 'config', 'plugins', 'superpowers', 'hooks.json'), {'superpowers-session-start': {SessionStart: [{type: 'command', command: 'bash ./hooks/session-start-jetski.sh'}]}});
+    // 휴지통·훅 없는 플러그인은 안 센다
+    writeJson(join(sb.home, '.claude', 'plugins', '.trash', 'old', 'hooks', 'hooks.json'), sessionHook);
+    writeJson(join(syncRoot, 'skills-only', '.claude-plugin', 'plugin.json'), {name: 'skills-only'});
+    const ok = await run();
+    assert.equal(ok.ok, true);
+    assert.equal(ok.note, '개인 훅 없음 · 허용 플러그인 훅: 클로드 superpowers, 클로드 watch, 제미나이 superpowers');
+    // 목록 밖 플러그인 훅(클로드·제미나이 각각)
+    writeJson(join(syncRoot, 'uuid-2', '.claude-plugin', 'plugin.json'), {name: 'mystery'});
+    writeJson(join(syncRoot, 'uuid-2', 'hooks', 'hooks.json'), sessionHook);
+    writeJson(join(sb.home, '.gemini', 'config', 'plugins', 'other', 'hooks', 'hooks.json'), sessionHook);
+    const bad = await run();
+    assert.equal(bad.ok, false);
+    assert.match(bad.note, /클로드 플러그인 mystery 훅\(장부 허용 목록 밖\)/);
+    assert.match(bad.note, /제미나이 플러그인 other 훅\(장부 허용 목록 밖\)/);
+    assert.deepEqual(findPluginHooks(sb.home).map((h) => `${h.ai}:${h.plugin}`), ['claude:mystery', 'claude:superpowers', 'claude:watch', 'gemini:other', 'gemini:superpowers']);
   } finally { rmSync(sb.base, {recursive: true, force: true}); }
 });
 

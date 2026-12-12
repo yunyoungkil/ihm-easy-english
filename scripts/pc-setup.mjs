@@ -131,6 +131,60 @@ function ledgerScriptNames(projectDir, readText) {
   return names;
 }
 
+/** 장부 pc-settings 행의 AI별 플러그인 훅 허용 목록(allowedPluginHooks: [{plugin, reason}]) → {claude:Set, gemini:Set} */
+function ledgerAllowedPlugins(projectDir, readText) {
+  const out = {claude: new Set(), gemini: new Set()};
+  try {
+    const ledger = JSON.parse(readText(join(projectDir, 'knowledge', 'ai-pair-ledger.json')));
+    const row = (ledger?.rows || []).find((r) => r?.id === 'pc-settings');
+    for (const ai of ['claude', 'gemini']) for (const x of row?.[ai]?.allowedPluginHooks || []) if (x?.plugin) out[ai].add(String(x.plugin));
+  } catch { /* 장부를 못 읽으면 모든 플러그인 훅이 허용 목록 밖으로 보인다 */ }
+  return out;
+}
+
+const PLUGIN_SKIP_DIRS = new Set(['.trash', 'marketplaces', 'data', 'store', 'node_modules', '.git']);
+const PLUGIN_WALK_DEPTH = 4; // allow-literal: ~/.claude/plugins/synced/<계정>/<플러그인>/hooks 까지
+
+function dirsOf(abs) {
+  try { return readdirSync(abs, {withFileTypes: true}).filter((d) => d.isDirectory()).map((d) => d.name); } catch { return []; }
+}
+
+function pluginNameOf(root, readText) {
+  for (const f of [join(root, '.claude-plugin', 'plugin.json'), join(root, 'plugin.json')]) {
+    if (!existsSync(f)) continue;
+    try { const n = JSON.parse(readText(f))?.name; if (typeof n === 'string' && n.trim()) return n.trim(); } catch { /* 이름 못 읽음 */ }
+  }
+  return root.replace(/\\/g, '/').split('/').pop().replace(/~g\d+$/, '');
+}
+
+function hasHookCommands(file, readText) {
+  try { return collectCommands(JSON.parse(readText(file))).length > 0; } catch { return false; }
+}
+
+/**
+ * 계정·설치로 붙은 플러그인 훅 찾기(묶음 6 검사 지적 12/12): 설정 파일에는 안 보이지만 대화 시작 때 실제로 돈다.
+ * 클로드 = ~/.claude/plugins 아래(휴지통·목록 사본 제외) <플러그인>/hooks/hooks.json, 제미나이 = ~/.gemini/config/plugins/<플러그인>/(hooks.json|hooks/hooks.json).
+ * 반환 [{ai, plugin, file}] — 같은 AI·같은 이름(판 사본 ~g2 등)은 하나로.
+ */
+export function findPluginHooks(home, {readText = defaultReadText} = {}) {
+  const found = new Map();
+  const add = (ai, plugin, file) => { const k = `${ai}:${plugin}`; if (!found.has(k)) found.set(k, {ai, plugin, file}); };
+  const walk = (abs, depth) => {
+    if (depth > PLUGIN_WALK_DEPTH) return;
+    const hooksFile = join(abs, 'hooks', 'hooks.json');
+    if (depth > 0 && existsSync(hooksFile) && hasHookCommands(hooksFile, readText)) { add('claude', pluginNameOf(abs, readText), hooksFile); return; }
+    for (const name of dirsOf(abs)) if (!PLUGIN_SKIP_DIRS.has(name) && name !== 'hooks') walk(join(abs, name), depth + 1);
+  };
+  walk(join(home, '.claude', 'plugins'), 0);
+  const gRoot = join(home, '.gemini', 'config', 'plugins');
+  for (const name of dirsOf(gRoot)) {
+    const root = join(gRoot, name);
+    const file = [join(root, 'hooks.json'), join(root, 'hooks', 'hooks.json')].find((f) => existsSync(f) && hasHookCommands(f, readText));
+    if (file) add('gemini', name, file);
+  }
+  return [...found.values()].sort((a, b) => `${a.ai}:${a.plugin}`.localeCompare(`${b.ai}:${b.plugin}`));
+}
+
 function checkPersonalHooks({projectDir, home, readText}) {
   const allowed = ledgerScriptNames(projectDir, readText);
   const targets = [
@@ -151,7 +205,13 @@ function checkPersonalHooks({projectDir, home, readText}) {
       if (!m || !allowed.has(m[1])) outside.push(`${t.label}: ${String(cmd).slice(0, 60)}`); // allow-literal: 명령 앞부분 길이
     }
   }
-  const tail = failed.length ? ` (읽기 실패: ${failed.join(', ')})` : '';
+  const allowedPlugins = ledgerAllowedPlugins(projectDir, readText);
+  const okPlugins = [];
+  for (const h of findPluginHooks(home, {readText})) {
+    if (allowedPlugins[h.ai].has(h.plugin)) okPlugins.push(`${AI_NAME_KO[h.ai]} ${h.plugin}`);
+    else outside.push(`${AI_NAME_KO[h.ai]} 플러그인 ${h.plugin} 훅(장부 허용 목록 밖)`);
+  }
+  const tail = `${okPlugins.length ? ` · 허용 플러그인 훅: ${okPlugins.join(', ')}` : ''}${failed.length ? ` (읽기 실패: ${failed.join(', ')})` : ''}`;
   if (!outside.length) return {ok: true, note: `${total ? '장부 안 훅만' : '개인 훅 없음'}${tail}`};
   const shown = outside.slice(0, 3).join(' / '); // allow-literal: 보여 주는 개수
   return {ok: false, note: `${shown}${outside.length > 3 ? ` 외 ${outside.length - 3}개` : ''}${tail}`};

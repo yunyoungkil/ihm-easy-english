@@ -447,17 +447,33 @@
     },
     {
       "id": "pc-settings",
-      "purpose": "PC마다 다른 AI 개인 설정(모델 선택·개인 훅) 점검",
+      "purpose": "PC마다 다른 AI 개인 설정(개인 훅·계정 플러그인 훅) 점검",
       "kind": "other",
       "claude": {
         "mode": "same",
         "file": "scripts/pc-setup.mjs",
-        "how": "PC 준비 점검 항목 ai-personal-hooks·ai-hooks-firing(대화 시작·새벽 루프), 어긋나면 지도 '지금 고칠 곳'"
+        "how": "PC 준비 점검 항목 ai-personal-hooks·ai-hooks-firing(대화 시작·새벽 루프), 어긋나면 지도 '지금 고칠 곳'. 플러그인 훅은 allowedPluginHooks에 있는 것만 허용(12/12 대표님: 허용 목록으로 관리)",
+        "allowedPluginHooks": [
+          {
+            "plugin": "superpowers",
+            "reason": "대표님이 두 AI에 모두 설치(제미나이도 같은 플러그인 시작 훅) — 시작 때 스킬 사용 안내를 넣는다"
+          },
+          {
+            "plugin": "watch",
+            "reason": "영상 보기 도구(/watch) 시작 훅은 설치 확인만 한다, 클로드 전용 스킬"
+          }
+        ]
       },
       "gemini": {
         "mode": "same",
         "file": "scripts/pc-setup.mjs",
-        "how": "PC 준비 점검 항목 ai-personal-hooks·ai-hooks-firing(대화 시작·새벽 루프), 어긋나면 지도 '지금 고칠 곳'"
+        "how": "PC 준비 점검 항목 ai-personal-hooks·ai-hooks-firing(대화 시작·새벽 루프), 어긋나면 지도 '지금 고칠 곳'. 플러그인 훅은 allowedPluginHooks에 있는 것만 허용(12/12 대표님: 허용 목록으로 관리)",
+        "allowedPluginHooks": [
+          {
+            "plugin": "superpowers",
+            "reason": "대표님이 두 AI에 모두 설치(클로드도 같은 플러그인 시작 훅) — 시작 때 스킬 사용 안내를 넣는다"
+          }
+        ]
       },
       "lastVerified": null
     },

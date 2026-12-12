@@ -58,9 +58,12 @@ async function defaultGit(args, cwd) {
 
 /**
  * 데이터를 커밋하고 푸시한다. git 호출을 바꿔 끼울 수 있게 해 둔다(시험용).
- * 돌려주는 값: {skipped: '이유'} | {committed: 파일 수, pushed: true}
+ * 돌려주는 값: {skipped: '이유'} | {committed: 파일 수, pushed: true, prePull?}
+ * pull(2026-12-12 묶음 1): 올리기 전에 합치기 받기를 한 번 한다(노트북이 경쟁 영상 데이터를 바로 올리기 시작하면, 푸시 거부 뒤 pull --rebase가
+ * 같은 파일에서 부딪혀 새벽 올리기가 실패하기 때문). null이면 진짜 git일 때만 safe-pull.mjs safePull, 함수면 그 함수, 시험의 가짜 git이면 안 한다.
+ * 받기가 실패해도 올리기는 계속하고 결과에 prePull 요약만 남긴다.
  */
-export async function syncData({projectDir, now = new Date(), thisHost = hostname(), git = defaultGit} = {}) {
+export async function syncData({projectDir, now = new Date(), thisHost = hostname(), git = defaultGit, pull = null} = {}) {
   const run = (args) => git(args, projectDir);
   const decision = decideHost(projectDir, thisHost);
   if (!decision.allowed) return {skipped: `루프 담당 PC가 아님(담당: ${decision.host}, 이 PC: ${thisHost})`};
@@ -73,14 +76,27 @@ export async function syncData({projectDir, now = new Date(), thisHost = hostnam
     writeFileSync(hostFilePath(projectDir), `${JSON.stringify({host: thisHost, claimedAt: now.toISOString(), note: '매일 루프가 데이터를 깃에 올리는 PC. 바꾸려면 host를 새 PC 이름(os.hostname)으로 고친다.'}, null, 2)}\n`, 'utf8');
   }
 
+  // safe-pull.mjs가 이 파일의 SYNC_INCLUDE를 불러오므로 함수 안에서 동적으로 불러와 순환을 피한다.
+  let prePull = null;
+  try {
+    const pullFn = typeof pull === 'function' ? pull : (pull === null && git === defaultGit ? ((o) => import('./safe-pull.mjs').then((m) => m.safePull({...o, hubMergeOnly: true}))) : null); // 경쟁 영상 데이터만 합치고 다른 데이터 부딪힘은 덮지 않는다(받기 건너뜀 → 올리기 단계에서 예전처럼 알림)
+    if (pullFn) {
+      const r = await pullFn({projectDir, redrawMap: false});
+      if (r && r.ok === false) prePull = `합치기 받기 실패(${r.stage || '?'}): ${String(r.error || '').slice(0, 200)}`;
+    }
+  } catch (err) {
+    prePull = `합치기 받기 예외: ${String(err?.message || err).slice(0, 200)}`;
+  }
+
   const stamp = now.toISOString().slice(0, 10);
-  return commitAndPush({
+  const synced = await commitAndPush({
     run,
     projectDir,
     includes: SYNC_INCLUDE,
     excludes: SYNC_EXCLUDE,
     messageFor: (files) => `chore(data): 매일 루프 데이터 자동 동기화 ${stamp} (${files.length}개, ${thisHost})`,
   });
+  return prePull ? {...synced, prePull} : synced;
 }
 
 /**

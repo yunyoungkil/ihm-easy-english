@@ -277,7 +277,9 @@ test('가져오기 기록 올리기: 바로 올리고, 다른 PC가 먼저 올�
   let f = fake([{ok: true, pushed: true, committed: true}]);
   let r = await pushImportRecord({projectDir: 'P', push: f.push, pull: f.pull});
   assert.deepEqual([r.ok, r.pushed, r.retried, f.calls.pull], [true, true, false, 0]);
-  assert.deepEqual(f.calls.push[0], {projectDir: 'P', entry: {kind: '조사탭 가져오기 기록', file: STUDIO_IMPORT_LOG_REL}});
+  // 2026-12-12 묶음 1: 기록과 함께 분석 대기 목록도 같이 올린다(영상 파일은 files 인자로 받는다)
+  const {PENDING_REL} = await import('../hub-pending.mjs');
+  assert.deepEqual(f.calls.push[0], {projectDir: 'P', entry: {kind: '조사탭 가져오기 기록', file: STUDIO_IMPORT_LOG_REL, files: [STUDIO_IMPORT_LOG_REL, PENDING_REL]}});
   // 2) 푸시가 막힘 → 한 번 받고, 남은 기록(방금 커밋 포함)을 다시 올린다
   f = fake([{ok: false, stage: 'push', error: 'rejected'}, {ok: true, pushed: true, committed: false}]);
   r = await pushImportRecord({projectDir: 'P', push: f.push, pull: f.pull});
@@ -290,4 +292,51 @@ test('가져오기 기록 올리기: 바로 올리고, 다른 PC가 먼저 올�
   // 4) 예외가 나도 가져오기를 깨뜨리지 않는다
   r = await pushImportRecord({projectDir: 'P', push: async () => { throw new Error('boom'); }, pull: f.pull});
   assert.deepEqual([r.ok, r.stage, r.error], [false, 'exception', 'boom']);
+});
+
+test('㉓ updateExistingItems가 쓴 영상 번호 changedIds를 돌려준다(dry-run이면 바뀔 번호, 안 바뀌면 빈 배열)', async () => {
+  const {updateExistingItems} = await import('../import-studio-research.mjs');
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'studio-changed-'));
+  try {
+    const itemsDir = path.join(dir, 'data', 'youtube', 'competitor-hub-v2', 'items');
+    mkdirSync(itemsDir, {recursive: true});
+    for (const id of ['EXISTING001', 'EXISTING002']) writeFileSyncFs(path.join(itemsDir, `${id}.json`), `${JSON.stringify({videoId: id, analysis: {x: 1}}, null, 2)}\n`);
+    const batches = [{sourceTag: '조사탭-롱폼-키워드', videos: [
+      {videoId: 'EXISTING001', title: '영어 발음 교정', multiplier: 12.5, capped: false, viewsText: '5.1만회'},
+      {videoId: 'NEWVIDEO001', title: '새 영상(허브에 없음)', multiplier: 8, capped: false, viewsText: '2만회'},
+      {videoId: 'EXISTING001', title: '영어 발음 교정', multiplier: 12.5, capped: false, viewsText: '5.1만회'},
+    ]}];
+    const now = new Date('2026-12-12T01:00:00Z');
+    const dry = updateExistingItems({projectDir: dir, batches, now, dryRun: true});
+    assert.deepEqual([dry.updated, dry.changedIds], [1, ['EXISTING001']]);
+    assert.equal(JSON.parse(readFileSyncFs(path.join(itemsDir, 'EXISTING001.json'), 'utf8')).studioSnapshots, undefined, 'dry-run은 쓰지 않는다');
+    const real = updateExistingItems({projectDir: dir, batches, now});
+    assert.deepEqual([real.updated, real.changedIds], [1, ['EXISTING001']]);
+    assert.ok(JSON.parse(readFileSyncFs(path.join(itemsDir, 'EXISTING001.json'), 'utf8')).studioSnapshots);
+    const again = updateExistingItems({projectDir: dir, batches, now});
+    assert.deepEqual([again.updated, again.changedIds], [0, []]);
+  } finally {
+    rmSyncFs(dir, {recursive: true, force: true});
+  }
+});
+
+test('㉔ pushImportRecord: files를 넘기면 첫 호출 entry.files = [가져오기 기록, 대기 목록, 영상 파일], 막힘 → 받기 → 다시 올리기 흐름은 그대로', async () => {
+  const {pushImportRecord, STUDIO_IMPORT_LOG_REL} = await import('../import-studio-research.mjs');
+  const {PENDING_REL} = await import('../hub-pending.mjs');
+  const itemRel = 'data/youtube/competitor-hub-v2/items/EXISTING001.json';
+  const calls = {push: [], pull: 0};
+  const results = [{ok: false, stage: 'push', error: 'rejected'}, {ok: true, pushed: true, committed: false}];
+  const r = await pushImportRecord({
+    projectDir: 'P',
+    files: [itemRel],
+    push: async (opts) => { calls.push.push(opts); return results.shift(); },
+    pull: async () => { calls.pull += 1; return {ok: true}; },
+  });
+  assert.deepEqual(calls.push[0].entry, {kind: '조사탭 가져오기 기록', file: STUDIO_IMPORT_LOG_REL, files: [STUDIO_IMPORT_LOG_REL, PENDING_REL, itemRel]});
+  assert.deepEqual([r.ok, r.pushed, r.retried, calls.pull, calls.push.length], [true, true, true, 1, 2]);
+  assert.deepEqual(calls.push[1], {projectDir: 'P'});
+  // 명령 줄이 바뀐 영상 파일 경로를 넘기는지(코드 계약)
+  const src = readFileSyncFs(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'import-studio-research.mjs'), 'utf8');
+  assert.match(src, /pushImportRecord\(\{projectDir, push: pushOwnerWrites, pull: safePull, files: itemFiles\}\)/);
+  assert.match(src, /upd\.changedIds/);
 });

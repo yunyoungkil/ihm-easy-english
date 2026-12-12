@@ -122,9 +122,11 @@ export function recordDripBlock({statePath = dripStatePath(), now = new Date()} 
 /**
  * 분석 대기를 최대 maxItems편만 분석한다(중요한 순). 쉬는 중이거나 대기가 없거나 다른 실행이 돌고 있으면 건너뛴다.
  * 자막 받기가 막히면 이 PC를 BLOCK_REST_HOURS시간 쉬게 한다. 어떤 오류도 던지지 않는다.
- * 돌려주는 값: {ran, skippedReason('쉬는 중'|'대기 없음'|'다른 실행 중'), done, left, blocked, blockedUntil, result(processPending 결과), error}
+ * 돌려주는 값: {ran, skippedReason('쉬는 중'|'대기 없음'|'다른 실행 중'), done, left, blocked, blockedUntil, result(processPending 결과), error, pushed?, pushError?}
+ * pushAfterRun(2026-12-12 묶음 1): 분석을 실제로 돌렸으면 끝에 바뀐 경쟁 영상 데이터(대기 목록·장부·영상 파일)를 바로 올린다. null이면 pullBeforeRun과 같은 기본
+ * (runHub를 안 넘긴 실제 실행만 켬), true면 실제 pushOwnerWrites, 함수면 그 함수, false면 끔. 올리기 실패는 던지지 않고 pushed:false·pushError로만 남긴다.
  */
-export async function runHubDrip({projectDir = process.cwd(), maxItems = DRIP_BATCH, dailyLimit = DAILY_DRIP_LIMIT, now = new Date(), runHub = null, pullBeforeRun = null, statePath = dripStatePath(), lockPath = dripLockPath()} = {}) {
+export async function runHubDrip({projectDir = process.cwd(), maxItems = DRIP_BATCH, dailyLimit = DAILY_DRIP_LIMIT, now = new Date(), runHub = null, pullBeforeRun = null, pushAfterRun = null, statePath = dripStatePath(), lockPath = dripLockPath()} = {}) {
   const base = {ran: false, skippedReason: null, done: 0, left: null, blocked: false, blockedUntil: null, result: null, error: null};
   const state = readDripState(statePath);
   const rest = restUntil(state, now);
@@ -134,6 +136,7 @@ export async function runHubDrip({projectDir = process.cwd(), maxItems = DRIP_BA
   const todayCount = state?.dailyDate === today ? Number(state?.dailyCount || 0) : 0;
   if (dailyLimit > 0 && todayCount >= dailyLimit) return {...base, skippedReason: '오늘 상한 도달', left: countLeft()};
   if (!acquireDripLock(lockPath, {nowMs: now.getTime()})) return {...base, skippedReason: '다른 실행 중', left: countLeft()};
+  let ranResult = null;
   try {
     // 2026-12-09 묶음 D: 실제 실행 시 분석 전에 최신 받기를 1회 시도해 다른 PC가 이미 끝낸 분석 결과를 먼저 반영한다.
     const shouldPull = pullBeforeRun === null ? !runHub : Boolean(pullBeforeRun);
@@ -158,11 +161,36 @@ export async function runHubDrip({projectDir = process.cwd(), maxItems = DRIP_BA
     const summary = {done: result.pendingDone, dropped: result.pendingDropped.length, gaveUp: result.pendingGaveUp.length, left: result.pendingLeft, blocked};
     const nextDailyCount = todayCount + Math.max(1, Number(result.pendingDone || 0));
     writeDripState(statePath, {blockedUntil, blockStreak, dailyDate: today, dailyCount: nextDailyCount, lastRunAt: now.toISOString(), lastResult: summary});
-    return {...base, ran: true, done: result.pendingDone, left: result.pendingLeft, blocked, blockedUntil, result, error: result.error || null};
+    ranResult = {...base, ran: true, done: result.pendingDone, left: result.pendingLeft, blocked, blockedUntil, result, error: result.error || null};
   } catch (err) {
     return {...base, error: `분석 대기 처리 실패: ${err.message}`, left: countLeft()};
   } finally {
     try { unlinkSync(lockPath); } catch { /* 이미 없음 */ }
+  }
+  // 잠금을 푼 뒤에 올린다(올리는 동안 다음 분석이 막히지 않게). 분석 결과는 이미 파일에 있어 올리기가 실패해도 잃지 않는다.
+  const shouldPush = pushAfterRun === null ? !runHub : pushAfterRun !== false;
+  if (!shouldPush) return ranResult;
+  return {...ranResult, ...(await pushHubResults({projectDir, pushAfterRun}))};
+}
+
+const HUB_PUSH_PATHS = ['data/youtube/competitor-hub-v2/pending.json', 'data/youtube/competitor-hub-v2/ledger.json', 'data/youtube/competitor-hub-v2/items'];
+export const HUB_PUSH_KIND = '경쟁 분석 결과';
+
+/** 분석으로 바뀐 경쟁 영상 데이터만 골라 올린다. 바뀐 게 없으면 올리지 않는다({}). 던지지 않는다. */
+async function pushHubResults({projectDir, pushAfterRun}) {
+  try {
+    const {execFile} = await import('node:child_process');
+    const {promisify} = await import('node:util');
+    const {isSharedRecordPath, pushOwnerWrites} = await import('./owner-write-push.mjs');
+    const push = typeof pushAfterRun === 'function' ? pushAfterRun : pushOwnerWrites;
+    const status = await promisify(execFile)('git', ['-c', 'core.quotepath=false', 'status', '--porcelain', '--untracked-files=all', '--', ...HUB_PUSH_PATHS], {cwd: projectDir, windowsHide: true, maxBuffer: 16 * 1024 * 1024}); // allow-literal: git 출력 상한 16MB
+    const files = String(status.stdout).split(/\r?\n/).map((l) => l.slice(3).trim()).filter((f) => f && isSharedRecordPath(f));
+    if (!files.length) return {};
+    const r = await push({projectDir, entry: {kind: HUB_PUSH_KIND, file: files[0], files}});
+    if (r?.ok === false) return {pushed: false, pushError: String(r.error || r.stage || '올리기 실패').slice(0, 300)};
+    return {pushed: Boolean(r?.pushed)};
+  } catch (err) {
+    return {pushed: false, pushError: String(err?.message || err).slice(0, 300)};
   }
 }
 

@@ -251,3 +251,134 @@ test('경쟁 분석(45~90분 랜덤)이 하루 3번 넘게 돌고도 0편이면 
   assert.equal(dripHealth({activities: [...three, act('2026-12-06T18:00:00+09:00', '3편 분석 · 남음 35편')], state: {}, now}), null);
   assert.equal(dripHealth({activities: [], state: {}, now}), null);
 });
+
+// ---- 분석 뒤 바로 올리기(pushAfterRun, 2026-12-12 묶음 1) ----
+import {execFileSync} from 'node:child_process';
+const HUB_DIR = 'data/youtube/competitor-hub-v2';
+const gitIn = (cwd, ...args) => execFileSync('git', ['-c', 'core.autocrlf=false', ...args], {cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']});
+const writeIn = (root, rel, text) => { mkdirSync(path.dirname(path.join(root, rel)), {recursive: true}); writeFileSync(path.join(root, rel), text, 'utf8'); };
+
+/** 진짜 임시 git 저장소에 허브 파일(대기 1편 + 장부 + 건드리면 안 되는 허브 파일들)을 커밋해 둔다. */
+function setupRepo() {
+  const t = setup();
+  gitIn(t.projectDir, 'init', '-q', '-b', 'main');
+  gitIn(t.projectDir, 'config', 'user.name', 'test'); gitIn(t.projectDir, 'config', 'user.email', 't@example.com');
+  savePending(t.projectDir, addPending({version: 1, items: []}, [entry('aaaaaaaaaaa', 50)], {now: new Date('2026-12-05T01:00:00Z')}));
+  writeIn(t.projectDir, `${HUB_DIR}/ledger.json`, '{"version":1,"updatedAt":"2026-12-05T00:00:00.000Z","entries":{}}\n');
+  writeIn(t.projectDir, `${HUB_DIR}/audience-needs.json`, '{"v":1}\n');
+  writeIn(t.projectDir, `${HUB_DIR}/trend-clips/x.json`, '{"v":1}\n');
+  writeIn(t.projectDir, 'scripts/other.mjs', 'v1\n');
+  gitIn(t.projectDir, 'add', '--', `${HUB_DIR}/pending.json`, `${HUB_DIR}/ledger.json`, `${HUB_DIR}/audience-needs.json`, `${HUB_DIR}/trend-clips/x.json`, 'scripts/other.mjs');
+  gitIn(t.projectDir, 'commit', '-q', '-m', 'init');
+  return t;
+}
+/** 영상 한 편을 분석한 것처럼 영상 파일·장부를 쓰는 가짜 허브(그 밖의 허브 파일·코드는 일부러 같이 건드려 본다). */
+const analyzingHub = (t) => async () => {
+  writeIn(t.projectDir, `${HUB_DIR}/items/aaaaaaaaaaa.json`, '{"videoId":"aaaaaaaaaaa","analyzedAt":"2026-12-06T03:00:00.000Z"}\n');
+  writeIn(t.projectDir, `${HUB_DIR}/ledger.json`, '{"version":1,"updatedAt":"2026-12-06T03:00:00.000Z","entries":{"aaaaaaaaaaa":{"status":"analyzed","analyzedAt":"2026-12-06T03:00:00.000Z"}}}\n');
+  writeIn(t.projectDir, `${HUB_DIR}/audience-needs.json`, '{"v":2}\n');
+  writeIn(t.projectDir, `${HUB_DIR}/trend-clips/x.json`, '{"v":2}\n');
+  writeIn(t.projectDir, 'scripts/other.mjs', 'half-done\n');
+  return {skipped: []};
+};
+
+test('㉕ pushAfterRun: 분석을 돌렸으면 바뀐 경쟁 영상 데이터(대기 목록·장부·그 영상 파일)만 모아 1번 올린다', async () => {
+  const t = setupRepo();
+  try {
+    const calls = [];
+    const r = await runHubDrip({projectDir: t.projectDir, now: NOW, runHub: analyzingHub(t), pushAfterRun: async (opts) => { calls.push(opts); return {ok: true, pushed: true}; }, statePath: t.statePath, lockPath: t.lockPath});
+    assert.equal(r.ran, true);
+    assert.equal(r.done, 1);
+    assert.equal(calls.length, 1);
+    assert.equal(calls[0].projectDir, t.projectDir);
+    assert.equal(calls[0].entry.kind, '경쟁 분석 결과');
+    assert.deepEqual([...calls[0].entry.files].sort(), [`${HUB_DIR}/items/aaaaaaaaaaa.json`, `${HUB_DIR}/ledger.json`, `${HUB_DIR}/pending.json`]);
+    assert.equal(calls[0].entry.file, calls[0].entry.files[0]);
+    assert.equal(r.pushed, true);
+    assert.equal(r.pushError, undefined);
+    assert.equal(existsSync(t.lockPath), false, '올리기는 잠금을 푼 뒤에 한다');
+  } finally { rmSync(t.root, {recursive: true, force: true}); }
+});
+
+test('㉕-2 pushAfterRun: true면 진짜 pushOwnerWrites로 임시 원격에 그 파일들만 올라간다', async () => {
+  const t = setupRepo();
+  try {
+    const remote = path.join(t.root, 'remote.git');
+    gitIn(t.root, 'init', '-q', '--bare', '-b', 'main', remote);
+    gitIn(t.projectDir, 'remote', 'add', 'origin', remote);
+    gitIn(t.projectDir, 'config', 'core.hooksPath', path.join(t.root, 'no-hooks'));
+    gitIn(t.projectDir, 'push', '-q', '-u', 'origin', 'main');
+    const r = await runHubDrip({projectDir: t.projectDir, now: NOW, runHub: analyzingHub(t), pushAfterRun: true, statePath: t.statePath, lockPath: t.lockPath});
+    assert.equal(r.ran, true);
+    assert.equal(r.pushed, true, r.pushError);
+    const shown = gitIn(remote, 'show', '--name-only', '--format=%s', 'main').trim().split(/\r?\n/);
+    assert.match(shown[0], /^PC 기록 자동 올림: 경쟁 분석 결과/);
+    assert.deepEqual(shown.slice(1).filter(Boolean).sort(), [`${HUB_DIR}/items/aaaaaaaaaaa.json`, `${HUB_DIR}/ledger.json`, `${HUB_DIR}/pending.json`]);
+    const left = gitIn(t.projectDir, 'status', '--porcelain', '--untracked-files=all');
+    assert.match(left, /audience-needs\.json/);
+    assert.match(left, /trend-clips\/x\.json/);
+    assert.match(left, /scripts\/other\.mjs/);
+  } finally { rmSync(t.root, {recursive: true, force: true}); }
+});
+
+test('㉖ pushAfterRun: 대기 없음·쉬는 중·오늘 상한·다른 실행 중이면 올리지 않는다(0번)', async () => {
+  const t = setupRepo();
+  try {
+    let calls = 0;
+    const push = async () => { calls += 1; return {ok: true, pushed: true}; };
+    // 쉬는 중
+    mkdirSync(path.dirname(t.statePath), {recursive: true});
+    writeFileSync(t.statePath, JSON.stringify({blockedUntil: new Date(NOW.getTime() + 3600 * 1000).toISOString()}));
+    const rest = await runHubDrip({projectDir: t.projectDir, now: NOW, runHub: analyzingHub(t), pushAfterRun: push, statePath: t.statePath, lockPath: t.lockPath});
+    assert.equal(rest.skippedReason, '쉬는 중');
+    // 대기 없음
+    writeFileSync(t.statePath, '{}');
+    savePending(t.projectDir, {version: 1, items: []});
+    const empty = await runHubDrip({projectDir: t.projectDir, now: NOW, runHub: analyzingHub(t), pushAfterRun: push, statePath: t.statePath, lockPath: t.lockPath});
+    assert.equal(empty.skippedReason, '대기 없음');
+    // 다른 실행 중
+    assert.equal(acquireDripLock(t.lockPath), true);
+    const busy = await runHubDrip({projectDir: t.projectDir, now: NOW, runHub: analyzingHub(t), pushAfterRun: push, statePath: t.statePath, lockPath: t.lockPath});
+    assert.equal(busy.skippedReason, '다른 실행 중');
+    assert.equal(calls, 0);
+    for (const r of [rest, empty, busy]) assert.equal('pushed' in r, false);
+  } finally { rmSync(t.root, {recursive: true, force: true}); }
+});
+
+test('㉗ pushAfterRun이 던지거나 {ok:false}여도 던지지 않고 pushed:false·pushError만 남기며 분석 결과(ran·done)는 그대로다', async () => {
+  const thrown = setupRepo();
+  const failed = setupRepo();
+  try {
+    const a = await runHubDrip({projectDir: thrown.projectDir, now: NOW, runHub: analyzingHub(thrown), pushAfterRun: async () => { throw new Error('네트워크 끊김'); }, statePath: thrown.statePath, lockPath: thrown.lockPath});
+    assert.deepEqual([a.ran, a.done, a.pushed], [true, 1, false]);
+    assert.match(a.pushError, /네트워크 끊김/);
+    const b = await runHubDrip({projectDir: failed.projectDir, now: NOW, runHub: analyzingHub(failed), pushAfterRun: async () => ({ok: false, stage: 'push', error: 'rejected'}), statePath: failed.statePath, lockPath: failed.lockPath});
+    assert.deepEqual([b.ran, b.done, b.pushed], [true, 1, false]);
+    assert.match(b.pushError, /rejected/);
+    // 분석 결과 파일은 그대로 남아 있다(다음 올리기·새벽 동기화가 올린다)
+    assert.equal(existsSync(path.join(failed.projectDir, HUB_DIR, 'items', 'aaaaaaaaaaa.json')), true);
+  } finally { rmSync(thrown.root, {recursive: true, force: true}); rmSync(failed.root, {recursive: true, force: true}); }
+});
+
+test('㉘ runHub를 넘기고 pushAfterRun을 안 넘기면 올리지 않는다(새벽 루프 방식 유지), false도 끈다', async () => {
+  const t = setupRepo();
+  try {
+    const noArg = await runHubDrip({projectDir: t.projectDir, now: NOW, runHub: analyzingHub(t), statePath: t.statePath, lockPath: t.lockPath});
+    assert.equal(noArg.ran, true);
+    assert.equal('pushed' in noArg, false);
+  } finally { rmSync(t.root, {recursive: true, force: true}); }
+  const u = setupRepo();
+  try {
+    const off = await runHubDrip({projectDir: u.projectDir, now: NOW, runHub: analyzingHub(u), pushAfterRun: false, statePath: u.statePath, lockPath: u.lockPath});
+    assert.equal(off.ran, true);
+    assert.equal('pushed' in off, false);
+  } finally { rmSync(u.root, {recursive: true, force: true}); }
+});
+
+test('서버 경쟁 분석: 분석 전 받기와 분석 뒤 바로 올리기를 켠다(youtube-analytics-server.mjs 코드 계약)', () => {
+  const src = readFileSync(new URL('../youtube-analytics-server.mjs', import.meta.url), 'utf8');
+  assert.match(src, /runHubDrip\(\{ projectDir, maxItems: DRIP_BATCH, now: new Date\(\), runHub: runPillar2Hub, pullBeforeRun: true, pushAfterRun: true \}\)/);
+  // 새벽 루프(daily-loop)는 runHub만 넘긴다: 올리기는 새벽 데이터 올리기가 맡는다
+  const daily = readFileSync(new URL('../daily-loop.mjs', import.meta.url), 'utf8');
+  assert.equal(/runHubDrip\([^)]*pushAfterRun/.test(daily), false);
+});

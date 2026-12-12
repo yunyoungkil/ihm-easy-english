@@ -39,7 +39,21 @@ export const pcOwnFiles = (pc = hostname()) => [activityFileRel(pc), activityFil
  * 올라가서, 다른 PC 브리핑이 '오늘 조사탭 아직'으로 보고 또 달라고 했다. 만든 PC가 그 자리에서 올린다.
  * 경로는 import-studio-research.mjs STUDIO_IMPORT_LOG_REL과 같다(서로 불러오면 순환이라 적어 두고 시험이 맞춘다).
  */
-export const SHARED_RECORD_FILES = Object.freeze(['data/youtube/studio-import-log.json']);
+export const SHARED_RECORD_FILES = Object.freeze([
+  'data/youtube/studio-import-log.json',
+  'data/youtube/competitor-hub-v2/pending.json',
+  'data/youtube/competitor-hub-v2/ledger.json',
+]);
+
+/**
+ * 두 PC가 영상별로 합쳐 받는(scripts/hub-merge.mjs) 경쟁 영상 데이터인가(2026-12-12 묶음 1): 고정 3개 + 영상 한 편 분석본(영상 번호 11자).
+ * audience-needs.json·trend-clips/·그 밖의 허브 파일은 여기 넣지 않는다(새벽 데이터 올리기가 올린다).
+ */
+const SHARED_ITEM_RE = /^data\/youtube\/competitor-hub-v2\/items\/[A-Za-z0-9_-]{11}\.json$/;
+export function isSharedRecordPath(rel) {
+  const key = String(rel || '').replace(/\\/g, '/').trim();
+  return SHARED_RECORD_FILES.includes(key) || SHARED_ITEM_RE.test(key);
+}
 
 /** 자동으로 올리는 파일 전부 */
 export const autoPushFiles = (pc = hostname()) => [...OWNER_WRITE_FILES, ...SHARED_RECORD_FILES, ...pcOwnFiles(pc)];
@@ -84,7 +98,7 @@ export function resolveTargetPushFiles({entry = null, pendingItems = [], pc = ho
   const target = new Set();
   const addFile = (rel) => {
     const key = String(rel || '').replace(/\\/g, '/').trim();
-    if (!key || !(allowed.has(key) || isWorkNotePath(key))) return;
+    if (!key || !(allowed.has(key) || isSharedRecordPath(key) || isWorkNotePath(key))) return;
     target.add(key);
     for (const comp of OWNER_WRITE_COMPANIONS[key] || []) {
       if (allowed.has(comp)) target.add(comp);

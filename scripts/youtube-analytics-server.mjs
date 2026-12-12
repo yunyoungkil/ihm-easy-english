@@ -9600,7 +9600,7 @@ async function runHubDripTick() {
   if (hubDripRunning) return;
   hubDripRunning = true;
   try {
-    const r = await runHubDrip({ projectDir, maxItems: DRIP_BATCH, now: new Date(), runHub: runPillar2Hub });
+    const r = await runHubDrip({ projectDir, maxItems: DRIP_BATCH, now: new Date(), runHub: runPillar2Hub, pullBeforeRun: true, pushAfterRun: true });
     if (r.ran) console.log(`[분석 대기] ${r.done}편 분석 · 남음 ${r.left}편${r.blocked ? ' · 유튜브 막힘, 쉼' : ''}`);
     if (r.ran) recordPcActivity({ kind: DRIP_ACTIVITY_KIND, stage: 'Y1', text: `${r.done}편 분석 · 남음 ${r.left}편${r.blocked ? ' · 자막 막힘으로 쉼' : ''}` });
     if (r.error) console.error('[분석 대기] 오류:', r.error);

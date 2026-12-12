@@ -10,15 +10,18 @@
 //     git이 멈추면 그 오류를 그대로 돌려준다.
 //   - 받은 뒤 치워 둔(autostash) 변경이 보관함에 남았는지 직접 확인한다(2026-12-11 bug-20261211-3): 다시 쌓는 중 커밋 직후 훅이 자동 파일에 써서
 //     되돌려 놓기가 실패해도 git은 종료 코드 0이라, 그냥 두면 저장 안 한 변경이 작업 폴더에서 사라진다(scripts/pull-rebase-keep.mjs).
+//   - 경쟁 영상 데이터 4종(분석 대기 목록·허브 장부·영상별 분석 파일·가져오기 기록, scripts/hub-merge.mjs)은 부딪혀도 원격 것으로 덮지 않고
+//     받은 뒤 영상별로 합쳐 작업 폴더에 쓴다(2026-12-12 묶음 1, bug-20261212-10). 내 판은 백업에도 남기고, 못 읽는 JSON이면 지금처럼 원격 것 + 백업.
 //   - 던지지 않는다. 실패는 {ok:false, stage, error}로 알린다. force 동작은 없다.
 
 import {execFile} from 'node:child_process';
-import {copyFileSync, existsSync, mkdirSync, readdirSync, rmSync} from 'node:fs';
+import {copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {promisify} from 'node:util';
 import {withGitLock} from './git-lock.mjs';
+import {LEDGER_REL, mergeKindFor, mergeSharedFiles} from './hub-merge.mjs';
 import {SYNC_INCLUDE} from './loop-data-sync.mjs';
 import {pullRebaseKeepingLocal} from './pull-rebase-keep.mjs';
 import {WORKFLOW_MAP_OUTPUT_PATHS} from './workflow-map-outputs.mjs';
@@ -104,8 +107,14 @@ function pruneBackups(backupRoot, keep) {
 /**
  * 원격 최신을 받는다. 반환:
  *   {skipped:'원격 없음'} | {ok:false, stage:'fetch'|'conflict'|'pull', error, restored?, backupDir?, conflictsNonData?}
- *   | {ok:true, restored:[경로], backupDir:string|null, conflictsNonData:[경로], upToDate:boolean, map?:'redrawn'|'no-map-script'|실패 이유}
+ *   | {ok:true, restored:[경로], merged:[경로], backupDir:string|null, conflictsNonData:[경로], upToDate:boolean, map?:'redrawn'|'no-map-script'|실패 이유}
+ * merged = 원격 것으로 덮지 않고 영상별로 합쳐 쓴 경쟁 영상 데이터 파일(restored에서는 빠진다).
+ * unwound = 안 올린 자동 커밋(바로 올리기 push가 거부돼 남은 커밋)을 푼 개수(없으면 0). 그 커밋이 경쟁 영상 데이터 4종만 바꿨을 때만 풀어서
+ *   같은 줄을 둘 다 고친 커밋이 pull --rebase에서 부딪혀 영구히 멈추는 일(ahead 1·behind 1)을 막는다. 다른 파일이 하나라도 섞였으면 풀지 않는다.
  * redrawMap: 'auto'(새로 받은 것이 있을 때만 지도 다시 그리기, 기본) | 'always'(받을 게 없어도 그리기: 대화 시작) | false
+ * hubMergeOnly(기본 false, 2026-12-12): 켜면 부딪힌 파일 중 경쟁 영상 데이터 4종만 합치고, 그 밖의 자동 데이터·지도 파일이 하나라도 부딪히면
+ *   백업·덮기를 하지 않고 아무것도 건드리지 않은 채 {ok:false, stage:'conflict', conflictsData:[경로]}로 돌려준다(새벽 데이터 올리기 전 받기용:
+ *   집 PC가 새로 모은 다른 데이터를 조용히 원격 것으로 덮지 않고 예전처럼 올리기 단계에서 크게 실패하게 한다).
  */
 export async function safePull({
   projectDir,
@@ -115,6 +124,7 @@ export async function safePull({
   log = () => {},
   keep = BACKUP_KEEP,
   redrawMap = 'auto',
+  hubMergeOnly = false,
   redraw = redrawWorkflowMap,
   useLock = git === defaultGit,
   lockOptions = {},
@@ -133,6 +143,8 @@ export async function safePull({
     const upToDate = incoming.code === 0 && Number(incoming.out.trim()) === 0;
 
     let restored = [];
+    let merged = [];
+    let unwound = 0;
     let backupDir = null;
     let conflictsNonData = [];
     let autostashRecovered = [];
@@ -146,6 +158,26 @@ export async function safePull({
         if (d.code === 0) remoteChanged = splitZ(d.out);
       }
       const remoteSet = new Set(remoteChanged.map(toPosix));
+
+      // 안 올린 자동 커밋 풀기(2026-12-12): 바로 올리기(owner-write-push)가 거부돼 커밋만 남아 있고, 그 커밋이 경쟁 영상 데이터 4종만 바꿨다면
+      // 커밋을 풀어 저장 안 한 변경으로 돌린다(내 판 = 기준 판 위의 변경). 그래야 아래에서 영상별로 합칠 수 있다. 풀기 전에 파일을 지우거나 덮지 않는다.
+      if (base.code === 0) {
+        const baseSha = base.out.trim();
+        const ahead = await run('rev-list', '--count', '@{u}..HEAD');
+        const aheadN = ahead.code === 0 ? Number(ahead.out.trim()) : 0;
+        if (aheadN > 0) {
+          const aheadDiff = await run('-c', 'core.quotepath=false', 'diff', '--no-renames', '--name-only', '-z', baseSha, 'HEAD');
+          const aheadFiles = aheadDiff.code === 0 ? splitZ(aheadDiff.out).map(toPosix) : [];
+          if (aheadFiles.length > 0 && aheadFiles.every((f) => mergeKindFor(f))) {
+            const soft = await run('reset', '--soft', baseSha);
+            if (soft.code === 0) {
+              await run('reset', '-q', baseSha, '--', ...aheadFiles); // 그 파일들만 담김에서 빼 저장 안 한 변경으로 돌린다(다른 담긴 파일은 그대로)
+              unwound = aheadN;
+              log(`안 올린 경쟁 영상 데이터 커밋 ${aheadN}개를 풀어 저장 안 한 변경으로 돌림: ${aheadFiles.join(', ')}`);
+            }
+          }
+        }
+      }
 
       const unstaged = await run('-c', 'core.quotepath=false', 'diff', '--no-renames', '--name-only', '-z');
       const staged = await run('-c', 'core.quotepath=false', 'diff', '--no-renames', '--cached', '--name-only', '-z');
@@ -170,9 +202,43 @@ export async function safePull({
           stage: 'conflict',
           error: `이 PC에서 고친 코드·문서 ${conflictsNonData.length}개(${conflictsNonData.join(', ')})를 원격도 바꿨다. 먼저 커밋하거나 정리한 뒤 다시 받는다.`,
           restored,
+          unwound,
           backupDir,
           conflictsNonData,
         };
+      }
+
+      // 합치기 대상(경쟁 영상 데이터 4종)은 지우기 전에 내 판 글자와 기준본 둘(내 HEAD 판·원격 변경의 출발점 판)을 메모리에 잡아 둔다.
+      // 충돌 표시(UU)가 남은 파일은 합치지 않는다.
+      const mergeInputs = {};
+      const unmergedSet = new Set(splitZ(unmerged.out).map(toPosix));
+      for (const rel of dataConflicts) {
+        if (!mergeKindFor(rel) || unmergedSet.has(rel)) continue;
+        const srcFile = join(projectDir, rel);
+        if (!existsSync(srcFile)) continue;
+        let oursText;
+        try { oursText = readFileSync(srcFile, 'utf8'); } catch { continue; }
+        const headShow = await run('show', `HEAD:${rel}`);
+        const baseShow = base.code === 0 ? await run('show', `${base.out.trim()}:${rel}`) : {code: 1, out: ''};
+        mergeInputs[rel] = {oursText, baseOursText: headShow.code === 0 ? headShow.out : null, baseTheirsText: baseShow.code === 0 ? baseShow.out : null};
+      }
+
+      if (hubMergeOnly) {
+        const conflictsData = dataConflicts.filter((f) => !mergeKindFor(f));
+        if (conflictsData.length > 0) {
+          log(`경쟁 영상 데이터가 아닌 자동 파일 ${conflictsData.length}개가 부딪혀 받지 않음: ${conflictsData.join(', ')}`);
+          return {
+            ok: false,
+            stage: 'conflict',
+            error: `경쟁 영상 데이터가 아닌 자동 파일 ${conflictsData.length}개(${conflictsData.join(', ')})가 원격과 부딪혀 덮지 않고 받지 않았다.`,
+            restored,
+            merged,
+            unwound,
+            backupDir,
+            conflictsNonData,
+            conflictsData,
+          };
+        }
       }
 
       if (dataConflicts.length > 0) {
@@ -188,7 +254,7 @@ export async function safePull({
           const inHead = await run('cat-file', '-e', `HEAD:${rel}`);
           if (inHead.code === 0) {
             const co = await run('checkout', '--', rel);
-            if (co.code !== 0) return {ok: false, stage: 'pull', error: errText(co.out), restored, backupDir};
+            if (co.code !== 0) return {ok: false, stage: 'pull', error: errText(co.out), restored, unwound, backupDir};
           } else {
             // 이 PC에서만 새로 만든(HEAD에 없는) 파일이 원격과 부딪히면 백업 후 치운다.
             rmSync(src, {force: true});
@@ -200,13 +266,39 @@ export async function safePull({
       }
       const pulled = await pullRebaseKeepingLocal((args) => run(...args), {projectDir, backupRoot, now, log});
       if (!pulled.ok) {
-        return {ok: false, stage: pulled.stage, error: pulled.error, stashRef: pulled.stashRef ?? null, stashHash: pulled.stashHash ?? null, autostashBackupDir: pulled.backupDir ?? null, restored, backupDir, conflictsNonData};
+        return {ok: false, stage: pulled.stage, error: pulled.error, stashRef: pulled.stashRef ?? null, stashHash: pulled.stashHash ?? null, autostashBackupDir: pulled.backupDir ?? null, restored, unwound, backupDir, conflictsNonData};
       }
       autostashRecovered = pulled.recovered;
       autostashBackupDir = pulled.backupDir;
+
+      // 받기가 성공한 뒤: 작업 폴더에 와 있는 원격 판과 내 판을 영상별로 합쳐 그 자리에 쓴다(저장 안 한 변경으로 남김 — 다음 바로 올리기가 올린다).
+      // 장부를 먼저 합치고 그 결과로 대기 목록을 합친다. 못 읽거나 원격 판이 없으면 합치지 않고 지금처럼 원격 것 + 백업(restored)으로 둔다.
+      const toMerge = {};
+      for (const [rel, input] of Object.entries(mergeInputs)) {
+        const file = join(projectDir, rel);
+        if (!existsSync(file)) continue;
+        try { toMerge[rel] = {...input, theirsText: readFileSync(file, 'utf8')}; } catch { /* 읽기 실패: 합치지 않음 */ }
+      }
+      if (Object.keys(toMerge).length > 0) {
+        const ledgerFile = join(projectDir, LEDGER_REL);
+        let ledgerNow = null;
+        try { ledgerNow = existsSync(ledgerFile) ? readFileSync(ledgerFile, 'utf8') : null; } catch { ledgerNow = null; }
+        const results = mergeSharedFiles(toMerge, {ledgerTextForAnalyzed: ledgerNow});
+        for (const [rel, text] of Object.entries(results)) {
+          if (text == null) continue;
+          try {
+            if (text !== toMerge[rel].theirsText) writeFileSync(join(projectDir, rel), text, 'utf8');
+            merged.push(rel);
+          } catch { /* 쓰기 실패: 원격 것 + 백업으로 둔다 */ }
+        }
+        if (merged.length > 0) {
+          restored = restored.filter((rel) => !merged.includes(rel));
+          log(`경쟁 영상 데이터 ${merged.length}개는 원격 것으로 덮지 않고 영상별로 합침: ${merged.join(', ')}`);
+        }
+      }
     }
 
-    const result = {ok: true, restored, backupDir, conflictsNonData, upToDate, autostashRecovered, autostashBackupDir};
+    const result = {ok: true, restored, merged, unwound, backupDir, conflictsNonData, upToDate, autostashRecovered, autostashBackupDir};
     if (redrawMap === 'always' || (redrawMap === 'auto' && !upToDate)) result.map = await redraw(projectDir);
     return result;
   };
@@ -223,10 +315,13 @@ export function describeResult(r) {
   if (r.skipped) return `받기 건너뜀: ${r.skipped}`;
   if (!r.ok) {
     const restored = r.restored?.length ? ` (자동 파일(데이터·연결 지도) ${r.restored.length}개는 원격 것으로 맞춤, 백업: ${r.backupDir})` : '';
-    return `받기 실패(${r.stage}): ${r.error}${restored}`;
+    const unwoundNote = r.unwound > 0 ? ` (안 올린 경쟁 영상 데이터 커밋 ${r.unwound}개를 풀어 저장 안 한 변경으로 돌려 둠)` : '';
+    return `받기 실패(${r.stage}): ${r.error}${restored}${unwoundNote}`;
   }
   const parts = [r.upToDate ? '받기 완료(이미 최신).' : '받기 완료.'];
   if (r.restored.length > 0) parts.push(`부딪힌 자동 파일(데이터·연결 지도) ${r.restored.length}개는 원격 것으로 맞추고 백업: ${r.backupDir}`);
+  if (r.unwound > 0) parts.push(`안 올린 경쟁 영상 데이터 커밋 ${r.unwound}개를 풀어 영상별로 합침`);
+  if (r.merged?.length > 0) parts.push(`경쟁 영상 데이터 ${r.merged.length}개는 영상별로 합침(백업: ${r.backupDir})`);
   if (r.autostashRecovered?.length) parts.push(`받는 중 자동 기록 파일 ${r.autostashRecovered.length}개가 끼어들어 원래 변경을 다시 돌려놓음(끼어든 것 백업: ${r.autostashBackupDir})`);
   if (r.map && r.map !== 'redrawn' && r.map !== 'no-map-script') parts.push(r.map);
   if (r.conflictsNonData.length > 0) parts.push(`주의: 코드·문서 ${r.conflictsNonData.length}개(${r.conflictsNonData.join(', ')})는 원격과 부딪혀 자동으로 손대지 않음. 충돌 표시가 남았는지 직접 확인 필요`);

@@ -8,7 +8,7 @@ import {existsSync, mkdirSync, readdirSync, readFileSync, renameSync, unlinkSync
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {addPending, isRetryableReason, loadPending, PENDING_QUEUE_CAP, savePending, trimPendingQueue} from './hub-pending.mjs';
+import {addPending, isRetryableReason, loadPending, PENDING_QUEUE_CAP, PENDING_REL, savePending, trimPendingQueue} from './hub-pending.mjs';
 import {DRIP_BATCH, DRIP_INTERVAL_MAX, DRIP_INTERVAL_MIN} from './hub-drip.mjs';
 
 export const HIGH_PICK = 5; // allow-literal: 단계별 고배수 5편(브리핑 지침 6단계 릴레이)
@@ -54,10 +54,12 @@ export const STUDIO_IMPORT_PUSH_KIND = '조사탭 가져오기 기록';
  * 다른 PC 브리핑이 '오늘 조사탭 아직'으로 보고 또 달라고 했다). 다른 PC가 먼저 올려 푸시가 막히면 한 번 받고 다시 올린다.
  * 그래도 못 올리면 owner-write-push의 '안 올린 기록'으로 남아 다음 대화 시작 때 다시 올라간다. 던지지 않는다.
  * push = owner-write-push.mjs pushOwnerWrites, pull = safe-pull.mjs safePull (시험은 가짜를 넣는다).
+ * files = 이번에 숫자를 고친 영상 파일 경로들(2026-12-12 묶음 1): 기록과 함께 분석 대기 목록·영상 파일도 올려 다른 PC가 같은 몫을 다시 달라지 않게 한다.
  */
-export async function pushImportRecord({projectDir, push, pull}) {
+export async function pushImportRecord({projectDir, push, pull, files = []}) {
   try {
-    const first = await push({projectDir, entry: {kind: STUDIO_IMPORT_PUSH_KIND, file: STUDIO_IMPORT_LOG_REL}});
+    const entry = {kind: STUDIO_IMPORT_PUSH_KIND, file: STUDIO_IMPORT_LOG_REL, files: [STUDIO_IMPORT_LOG_REL, PENDING_REL, ...files]};
+    const first = await push({projectDir, entry});
     if (first?.ok || first?.stage !== 'push') return {...first, retried: false};
     await pull({projectDir, redrawMap: false});
     const second = await push({projectDir}); // 남은 기록(방금 만든 커밋 포함)을 다시 올린다
@@ -171,7 +173,7 @@ export function updateExistingItems({projectDir, batches, now = new Date(), dryR
   if (!dryRun) {
     for (const id of changedIds) writeFileSync(path.join(itemsDir, `${id}.json`), JSON.stringify(cache.get(id), null, 2) + '\n', 'utf8');
   }
-  return {updated: changedIds.size, failed};
+  return {updated: changedIds.size, changedIds: [...changedIds], failed}; // changedIds: 쓴 영상 번호(dry-run이면 바뀔 번호) — 바로 올릴 영상 파일을 고른다
 }
 
 /** 칸 이름이 파일마다 달라도(link/url, performance_multiplier/multiplier/배수) 같은 모양으로 맞춘다. */
@@ -338,7 +340,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (!rec.ok) console.log(`가져오기 기록을 못 남김: ${rec.error}`);
   else {
     const [{pushOwnerWrites}, {safePull}] = await Promise.all([import('./owner-write-push.mjs'), import('./safe-pull.mjs')]);
-    const up = await pushImportRecord({projectDir, push: pushOwnerWrites, pull: safePull});
+    const itemFiles = (upd.changedIds || []).map((id) => path.posix.join('data', 'youtube', 'competitor-hub-v2', 'items', `${id}.json`));
+    const up = await pushImportRecord({projectDir, push: pushOwnerWrites, pull: safePull, files: itemFiles});
     console.log(up.ok
       ? `가져오기 기록 올림${up.pushed ? '' : `(${up.skipped || '올릴 것 없음'})`} — 다른 PC 브리핑도 오늘 조사탭을 한 것으로 봅니다.`
       : `가져오기 기록을 못 올림(${up.stage}: ${up.error}) — 다음 대화 시작 때 다시 올립니다.`);

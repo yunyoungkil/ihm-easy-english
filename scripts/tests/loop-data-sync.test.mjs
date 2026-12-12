@@ -195,3 +195,85 @@ test('푸시 거부 뒤 받은 다음 치워 둔 변경을 돌려놓지 못하�
   };
   await assert.rejects(() => syncPaths({projectDir: dir, paths: ['data/blog'], thisHost: 'PC-B', git}), /임시 보관함/);
 });
+
+// ---- 새벽 올리기 전 합치기 받기(pull 인자, 2026-12-12 묶음 1) ----
+
+test('㉙ syncData: 커밋 명령보다 먼저 합치기 받기를 1번 부른다(redrawMap:false)', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'loop-prepull-'));
+  const {git, calls} = fakeGit({diffOut: 'data/youtube/x.json\n'});
+  const pullCalls = [];
+  const pull = async (opts) => { pullCalls.push(opts); calls.push(['PULL']); return {ok: true, restored: [], merged: []}; };
+  const r = await syncData({projectDir: dir, thisHost: 'PC-A', git, pull});
+  assert.deepEqual([r.committed, r.pushed], [1, true]);
+  assert.equal(r.prePull, undefined, '받기가 성공하면 결과에 prePull을 남기지 않는다');
+  assert.equal(pullCalls.length, 1);
+  assert.deepEqual(pullCalls[0], {projectDir: dir, redrawMap: false});
+  const iPull = calls.findIndex((c) => c[0] === 'PULL');
+  const iAdd = calls.findIndex((c) => c[0] === 'add');
+  const iCommit = calls.findIndex((c) => c[0] === 'commit');
+  assert.ok(iPull >= 0 && iPull < iAdd && iPull < iCommit, '담기·커밋보다 먼저 받는다');
+  // 시험의 가짜 git이면 pull을 안 넘겨도 진짜 받기를 하지 않는다(null 기본)
+  const plain = fakeGit({diffOut: 'data/youtube/x.json\n'});
+  assert.deepEqual(await syncData({projectDir: dir, thisHost: 'PC-A', git: plain.git}), {committed: 1, pushed: true});
+});
+
+test('㉚ 합치기 받기가 실패하거나 던져도 커밋·푸시는 계속하고 결과에 prePull 요약만 남긴다', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'loop-prepull-'));
+  const failed = fakeGit({diffOut: 'data/youtube/x.json\n'});
+  const r1 = await syncData({projectDir: dir, thisHost: 'PC-A', git: failed.git, pull: async () => ({ok: false, stage: 'conflict', error: '코드 부딪힘'})});
+  assert.deepEqual([r1.committed, r1.pushed], [1, true]);
+  assert.match(r1.prePull, /conflict/);
+  assert.match(r1.prePull, /코드 부딪힘/);
+  assert.ok(failed.calls.some((c) => c[0] === 'commit') && failed.calls.some((c) => c[0] === 'push'));
+  const thrown = fakeGit({diffOut: 'data/youtube/x.json\n'});
+  const r2 = await syncData({projectDir: dir, thisHost: 'PC-A', git: thrown.git, pull: async () => { throw new Error('네트워크'); }});
+  assert.deepEqual([r2.committed, r2.pushed], [1, true]);
+  assert.match(r2.prePull, /네트워크/);
+});
+
+test('㉛ 담당 PC가 아니거나 원격이 없으면 합치기 받기도 부르지 않는다', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'loop-prepull-'));
+  mkdirSync(join(dir, 'data'), {recursive: true});
+  writeFileSync(hostFilePath(dir), JSON.stringify({host: 'PC-A'}), 'utf8');
+  let pulls = 0;
+  const pull = async () => { pulls += 1; return {ok: true}; };
+  const notHost = await syncData({projectDir: dir, thisHost: 'PC-B', git: fakeGit({diffOut: 'data/youtube/x.json\n'}).git, pull});
+  assert.match(notHost.skipped, /담당 PC가 아님/);
+  const noUpstream = await syncData({projectDir: dir, thisHost: 'PC-A', git: fakeGit({upstream: 1}).git, pull});
+  assert.match(noUpstream.skipped, /upstream/);
+  assert.equal(pulls, 0);
+});
+
+test('㉜ 노트북(A)이 대기 목록에 Y1을 바로 올린 뒤 집 PC(B)가 Y0을 분석해 새벽 올리기를 하면 부딪히지 않고 원격 대기 = Y1만, A가 받아도 같다', async () => {
+  const {safePull} = await import('../safe-pull.mjs');
+  const {pushOwnerWrites} = await import('../owner-write-push.mjs');
+  const backupRoot = mkdtempSync(join(tmpdir(), 'loop-prepull-backup-')); // 진짜 백업 폴더(%LOCALAPPDATA%)를 건드리지 않게 임시 폴더로
+  const PEND = 'data/youtube/competitor-hub-v2/pending.json';
+  const LEDG = 'data/youtube/competitor-hub-v2/ledger.json';
+  const pit = (id) => ({videoId: id, multiplier: 3, capped: false, sourceTag: '조사탭-쇼츠-최근', query: '', addedAt: '2026-12-12T01:00:00.000Z', attempts: 0, lastReason: ''});
+  const J = (x) => `${JSON.stringify(x, null, 2)}\n`;
+  const ids = (root) => JSON.parse(readFileSync(join(root, PEND), 'utf8')).items.map((i) => i.videoId).sort();
+  const {remote, a, b} = setup();
+  // 집 PC(B)가 담당: 대기 Y0 한 편 + 빈 장부를 먼저 올려 두 PC가 같은 시작점에 선다
+  write(b, PEND, J({version: 1, items: [pit('Y0000000000')]}));
+  write(b, LEDG, J({version: 1, updatedAt: '2026-12-12T00:00:00.000Z', entries: {}}));
+  const base = await syncData({projectDir: b, thisHost: 'PC-B', pull: (o) => safePull({...o, backupRoot})});
+  assert.equal(base.pushed, true);
+  git(a, 'pull', '--rebase');
+  // 노트북(A): 대기에 Y1을 넣고 그 자리에서 바로 올린다(담당 PC가 아니어도 올라가는 길)
+  write(a, PEND, J({version: 1, items: [pit('Y0000000000'), pit('Y1111111111')]}));
+  const up = await pushOwnerWrites({projectDir: a, pc: 'PC-A', entry: {kind: '조사탭 가져오기 기록', file: PEND, files: [PEND]}});
+  assert.deepEqual([up.ok, up.pushed], [true, true]);
+  // 집 PC(B): Y0을 분석 끝내(대기에서 빼고 장부에 analyzed) 새벽 올리기를 한다
+  write(b, PEND, J({version: 1, items: []}));
+  write(b, LEDG, J({version: 1, updatedAt: '2026-12-12T05:00:00.000Z', entries: {Y0000000000: {status: 'analyzed', analyzedAt: '2026-12-12T04:00:00.000Z'}}}));
+  const r = await syncData({projectDir: b, thisHost: 'PC-B', pull: (o) => safePull({...o, backupRoot})});
+  assert.equal(r.pushed, true, JSON.stringify(r));
+  assert.equal(r.prePull, undefined);
+  const remotePending = JSON.parse(git(remote, 'show', `main:${PEND}`)).items.map((i) => i.videoId);
+  assert.deepEqual(remotePending, ['Y1111111111'], 'Y0은 B가 분석 끝냈고 Y1은 A가 넣은 것 — 둘 다 살아남는다');
+  assert.ok(JSON.parse(git(remote, 'show', `main:${LEDG}`)).entries.Y0000000000, '장부에도 B의 분석 결과');
+  git(a, 'pull', '--rebase');
+  assert.deepEqual(ids(a), ['Y1111111111']);
+  assert.deepEqual(ids(b), ['Y1111111111']);
+});

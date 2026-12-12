@@ -321,3 +321,41 @@ test('조사탭 가져오기 기록은 그 자리에서 그 파일만 올라간�
     assert.match(readFileSync(join(t.b, STUDIO_IMPORT_LOG_REL), 'utf8'), /PC-X/); // 다른 PC는 받으면 오늘 기록을 본다
   } finally { t.cleanup(); }
 });
+
+test('㉑ 경쟁 영상 데이터 바로 올리기 허용 범위: 대기 목록·장부·영상 파일(번호 11자)만 받고 그 밖의 허브 파일은 버린다(2026-12-12 묶음 1)', async () => {
+  const {isSharedRecordPath, SHARED_RECORD_FILES, autoPushFiles} = await import('../owner-write-push.mjs');
+  const hub = 'data/youtube/competitor-hub-v2';
+  const entry = {kind: '경쟁 분석 결과', file: `${hub}/pending.json`, files: [`${hub}/pending.json`, `${hub}/ledger.json`, `${hub}/items/AAAAAAAAAA1.json`, `${hub}/audience-needs.json`, `${hub}/trend-clips/x.json`, `${hub}/items/bad.json`, `${hub}/items/../ledger.json`]};
+  assert.deepEqual(resolveTargetPushFiles({entry, pc: 'PC-X'}), [`${hub}/pending.json`, `${hub}/ledger.json`, `${hub}/items/AAAAAAAAAA1.json`]);
+  // 윈도우 구분자도 받는다
+  assert.deepEqual(resolveTargetPushFiles({entry: {kind: 'x', file: `${hub}\\items\\AAAAAAAAAA1.json`}, pc: 'PC-X'}), [`${hub}/items/AAAAAAAAAA1.json`]);
+  assert.deepEqual([...SHARED_RECORD_FILES], ['data/youtube/studio-import-log.json', `${hub}/pending.json`, `${hub}/ledger.json`]);
+  // 새벽 자동 올리기 목록에는 고정 3개만 더한다(영상 파일은 넣지 않는다)
+  assert.ok(autoPushFiles('PC-X').includes(`${hub}/ledger.json`));
+  assert.equal(autoPushFiles('PC-X').some((f) => f.includes('/items/')), false);
+  assert.equal(isSharedRecordPath(`${hub}/items/AAAAAAAAAA1.json`), true);
+  assert.equal(isSharedRecordPath(`${hub}/items/AAAAAAAAAA12.json`), false);
+  // 올리지 못해 남은 기록도 다음 대화 시작 때 같은 범위로 다시 올라간다
+  assert.ok(resolveTargetPushFiles({pendingItems: [entry], pc: 'PC-X'}).includes(`${hub}/items/AAAAAAAAAA1.json`));
+});
+
+test('㉒ 경쟁 분석 결과: 진짜 임시 저장소에서 대기 목록·장부·영상 파일 3개만 커밋·푸시하고 다른 허브 파일은 남긴다', async () => {
+  const t = setup();
+  try {
+    const hub = 'data/youtube/competitor-hub-v2';
+    const files = [`${hub}/pending.json`, `${hub}/ledger.json`, `${hub}/items/AAAAAAAAAA1.json`];
+    for (const f of [...files, `${hub}/audience-needs.json`]) { mkdirSync(join(t.a, dirname(f)), {recursive: true}); writeFileSync(join(t.a, f), 'v1\n'); }
+    git(t.a, 'add', '--', ...files, `${hub}/audience-needs.json`); git(t.a, 'commit', '-q', '-m', 'hub base'); git(t.a, 'push', '-q');
+    for (const f of [...files, `${hub}/audience-needs.json`]) writeFileSync(join(t.a, f), 'v2\n');
+    writeFileSync(join(t.a, `${hub}/items/BBBBBBBBBB2.json`), 'new item not in entry\n'); // 이번에 넘기지 않은 영상 파일
+    const r = await pushOwnerWrites({projectDir: t.a, pc: 'PC-X', entry: {kind: '경쟁 분석 결과', file: files[0], files}});
+    assert.deepEqual([r.ok, r.committed, r.pushed], [true, true, true]);
+    const shown = git(t.remote, 'show', '--name-only', '--format=%s', 'main').trim().split(/\r?\n/);
+    assert.match(shown[0], /^PC 기록 자동 올림: 경쟁 분석 결과 \(/);
+    for (const name of ['pending.json', 'ledger.json', 'AAAAAAAAAA1.json']) assert.ok(shown[0].includes(name), `제목에 ${name}`);
+    assert.deepEqual(shown.slice(1).filter(Boolean).sort(), [...files].sort());
+    const left = git(t.a, 'status', '--porcelain', '--untracked-files=all');
+    assert.match(left, /audience-needs\.json/); // 새벽 동기화가 올릴 파일은 덩달아 안 올라간다
+    assert.match(left, /BBBBBBBBBB2\.json/);
+  } finally { t.cleanup(); }
+});

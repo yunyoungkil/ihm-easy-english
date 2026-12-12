@@ -283,14 +283,15 @@ test('대화 시작 훅은 받을 게 없어도 지도를 그리고, 같은 날 
 
 test('⑩ 원격과 겹치는 새로 생긴(untracked) 자동 데이터 파일도 백업 후 치우고 받는다(12/09 묶음 B)', async () => {
   const {a, b, backupRoot} = setup();
-  // 두 PC가 같은 경쟁 영상 결과 파일을 각자 새로 만든 상황(HEAD에 없음)
-  write(b, 'data/youtube/competitor-hub-v2/items/newVid1.json', '{"pc":"b"}\n');
-  pushFromA(a, {'data/youtube/competitor-hub-v2/items/newVid1.json': '{"pc":"a"}\n'}, 'add newVid1');
+  // 두 PC가 같은 자동 데이터 파일을 각자 새로 만든 상황(HEAD에 없음). 경쟁 영상 데이터 4종은 영상별로 합치므로(2026-12-12 묶음 1) 합치기 대상이 아닌 경로를 쓴다.
+  const rel = 'data/youtube/competitor-hub-v2/trend-clips/newVid1.json';
+  write(b, rel, '{"pc":"b"}\n');
+  pushFromA(a, {[rel]: '{"pc":"a"}\n'}, 'add newVid1');
   const r = await safePull({projectDir: b, backupRoot});
   assert.equal(r.ok, true, describeResult(r));
-  assert.deepEqual(r.restored, ['data/youtube/competitor-hub-v2/items/newVid1.json']);
-  assert.equal(read(b, 'data/youtube/competitor-hub-v2/items/newVid1.json'), '{"pc":"a"}\n');
-  assert.equal(read(r.backupDir, 'data/youtube/competitor-hub-v2/items/newVid1.json'), '{"pc":"b"}\n');
+  assert.deepEqual(r.restored, [rel]);
+  assert.equal(read(b, rel), '{"pc":"a"}\n');
+  assert.equal(read(r.backupDir, rel), '{"pc":"b"}\n');
 });
 
 test('⑪ 공용 깃 잠금: 죽은 PID 잠금은 즉시 회수하고, 동시 실행은 순차적으로 통과한다(12/09 묶음 B)', async () => {
@@ -364,4 +365,222 @@ test('⑫ 되돌려 놓지 못하면 받기 실패(autostash)로 크게 알리�
   assert.match(r.error, /임시 보관함/);
   assert.match(describeResult(r), /^받기 실패\(autostash\)/);
   assert.equal(git(b, 'stash', 'list').split('\n').length, 1);
+});
+
+// ---- 경쟁 영상 데이터 영상별 합치기(2026-12-12 묶음 1, bug-20261212-10) ----
+const HUB = 'data/youtube/competitor-hub-v2';
+const PEND = `${HUB}/pending.json`;
+const LEDG = `${HUB}/ledger.json`;
+const ILOG = 'data/youtube/studio-import-log.json';
+const ITEM0 = `${HUB}/items/X0000000000.json`;
+const pitem = (id, extra = {}) => ({videoId: id, multiplier: 3, capped: false, sourceTag: '조사탭-쇼츠-최근', query: '', addedAt: '2026-12-12T01:00:00.000Z', attempts: 0, lastReason: '', ...extra});
+const J = (x) => `${JSON.stringify(x, null, 2)}\n`;
+const parse = (root, rel) => JSON.parse(read(root, rel));
+
+// 두 PC가 같은 시작점(대기 X0 한 편, 장부·기록 비어 있음, 영상 파일 X0 미분석)에서 출발한 상태를 만든다.
+function hubSetup() {
+  const t = setup();
+  pushFromA(t.a, {
+    [PEND]: J({version: 1, items: [pitem('X0000000000')]}),
+    [LEDG]: J({version: 1, updatedAt: '2026-12-12T00:00:00.000Z', entries: {}}),
+    [ILOG]: J({runs: []}),
+    [ITEM0]: J({videoId: 'X0000000000', title: '시작점'}),
+  }, 'hub base');
+  git(t.b, 'pull', '-q');
+  return t;
+}
+
+test('⑰ 노트북 시나리오: 부딪힌 경쟁 영상 데이터 4종은 원격 것으로 덮지 않고 영상별로 합치고, 내 원래 판은 백업에 남긴다', async () => {
+  const {a, b, backupRoot} = hubSetup();
+  // B(노트북): 대기에 X1·X2를 더하고(저장 안 함), 장부·가져오기 기록·영상 파일 X0의 스냅샷을 고침. 카탈로그도 고침.
+  write(b, PEND, J({version: 1, items: [pitem('X0000000000'), pitem('X1111111111'), pitem('X2222222222')]}));
+  write(b, LEDG, J({version: 1, updatedAt: '2026-12-12T12:00:00.000Z', entries: {N0000000000: {status: 'analyzed', analyzedAt: '2026-12-12T11:00:00.000Z'}}}));
+  write(b, ILOG, J({runs: [{at: '2026-12-12T03:00:00.000Z', pc: 'NOTEBOOK', files: 1, saved: 0, updated: 1, pending: 2, deleted: 1}]}));
+  write(b, ITEM0, J({videoId: 'X0000000000', title: '시작점', studioSnapshots: {first: {date: '2026-12-08', views: 1}, latest: {date: '2026-12-12', views: 9}}}));
+  write(b, 'data/youtube/catalog.json', '{"v":"notebook"}\n');
+  const bOriginal = {[PEND]: read(b, PEND), [LEDG]: read(b, LEDG), [ILOG]: read(b, ILOG), [ITEM0]: read(b, ITEM0)};
+  // A(집 PC): X0을 분석 끝내(대기에서 빼고) 장부·영상 파일·기록을 올림
+  pushFromA(a, {
+    [PEND]: J({version: 1, items: []}),
+    [LEDG]: J({version: 1, updatedAt: '2026-12-12T06:00:00.000Z', entries: {X0000000000: {status: 'analyzed', analyzedAt: '2026-12-12T05:00:00.000Z'}}}),
+    [ILOG]: J({runs: [{at: '2026-12-12T02:00:00.000Z', pc: 'HOME', files: 2, saved: 0, updated: 0, pending: 1, deleted: 2}]}),
+    [ITEM0]: J({videoId: 'X0000000000', title: '시작점', analyzedAt: '2026-12-12T05:00:00.000Z', analysis: {ok: 1}}),
+    'data/youtube/catalog.json': '{"v":2}\n',
+  }, 'A analyzed X0');
+  const logs = [];
+  const r = await safePull({projectDir: b, backupRoot, now: new Date('2026-12-12T13:00:00Z'), log: (m) => logs.push(m)});
+  assert.equal(r.ok, true, describeResult(r));
+  assert.deepEqual(parse(b, PEND).items.map((i) => i.videoId), ['X1111111111', 'X2222222222']); // X0은 다른 PC가 끝냄
+  const ledger = parse(b, LEDG);
+  assert.equal(ledger.entries.X0000000000.status, 'analyzed'); // 집 PC 몫
+  assert.equal(ledger.entries.N0000000000.status, 'analyzed'); // 노트북 몫
+  assert.equal(ledger.updatedAt, '2026-12-12T12:00:00.000Z');
+  assert.deepEqual(parse(b, ILOG).runs.map((x) => x.pc), ['HOME', 'NOTEBOOK']);
+  const item = parse(b, ITEM0);
+  assert.equal(item.analyzedAt, '2026-12-12T05:00:00.000Z'); // 집 PC 분석본
+  assert.equal(item.studioSnapshots.latest.views, 9); // 노트북이 쌓은 스튜디오 숫자
+  assert.deepEqual([...r.merged].sort(), [PEND, LEDG, ILOG, ITEM0].sort());
+  for (const rel of [PEND, LEDG, ILOG, ITEM0]) assert.equal(r.restored.includes(rel), false, `${rel}는 restored에 없어야 한다`);
+  // ⑱ 합치기 대상이 아닌 자동 데이터(카탈로그)는 지금처럼 원격 것 + restored
+  assert.deepEqual(r.restored, ['data/youtube/catalog.json']);
+  assert.equal(read(b, 'data/youtube/catalog.json'), '{"v":2}\n');
+  assert.equal(read(r.backupDir, 'data/youtube/catalog.json'), '{"v":"notebook"}\n');
+  // 백업 폴더에 노트북 원래 판 4개
+  for (const [rel, original] of Object.entries(bOriginal)) assert.equal(read(r.backupDir, rel), original, `${rel} 백업`);
+  assert.ok(logs.some((m) => /영상별로 합침/.test(m)));
+  // 합친 결과는 저장 안 한 변경으로 남는다(다음 바로 올리기가 올림)
+  const status = git(b, 'status', '--porcelain', '--untracked-files=no');
+  for (const rel of [PEND, LEDG, ILOG, ITEM0]) assert.match(status, new RegExp(rel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  // ⑳ 요약 문구
+  assert.match(describeResult(r), /경쟁 영상 데이터 4개는 영상별로 합침\(백업: /);
+
+  // 합친 뒤 다음 받기도 막히지 않는다: 집 PC가 대기에 X9를 더하면 내 X1·X2와 같이 남는다
+  pushFromA(a, {[PEND]: J({version: 1, items: [pitem('X9999999999')]})}, 'A queued X9');
+  const r2 = await safePull({projectDir: b, backupRoot, now: new Date('2026-12-12T14:00:00Z')});
+  assert.equal(r2.ok, true, describeResult(r2));
+  assert.deepEqual(parse(b, PEND).items.map((i) => i.videoId).sort(), ['X1111111111', 'X2222222222', 'X9999999999']);
+  assert.deepEqual(r2.merged, [PEND]);
+});
+
+test('⑲ 내 대기 목록이 깨진 JSON이면 합치지 않고 지금처럼 원격 것 + restored + 백업(던지지 않음)', async () => {
+  const {a, b, backupRoot} = hubSetup();
+  write(b, PEND, '{"version":1,"items":[{깨짐');
+  write(b, ILOG, J({runs: [{at: '2026-12-12T03:00:00.000Z', pc: 'NOTEBOOK'}]}));
+  pushFromA(a, {
+    [PEND]: J({version: 1, items: [pitem('X7777777777')]}),
+    [ILOG]: J({runs: [{at: '2026-12-12T02:00:00.000Z', pc: 'HOME'}]}),
+  }, 'A changes');
+  const r = await safePull({projectDir: b, backupRoot, now: new Date('2026-12-12T13:00:00Z')});
+  assert.equal(r.ok, true, describeResult(r));
+  assert.deepEqual(r.restored, [PEND]);
+  assert.deepEqual(r.merged, [ILOG]); // 읽을 수 있는 것만 합친다
+  assert.deepEqual(parse(b, PEND).items.map((i) => i.videoId), ['X7777777777']);
+  assert.equal(read(r.backupDir, PEND), '{"version":1,"items":[{깨짐');
+  assert.match(describeResult(r), /원격 것으로 맞추고 백업/);
+});
+
+test('합치기 대상 파일을 이 PC만 고친 경우는 받기가 건드리지 않는다(원격이 안 바꿨으면 합칠 일이 없음)', async () => {
+  const {a, b, backupRoot} = hubSetup();
+  write(b, PEND, J({version: 1, items: [pitem('X0000000000'), pitem('X1111111111')]}));
+  pushFromA(a, {'data/youtube/catalog.json': '{"v":3}\n'}, 'A catalog only');
+  const r = await safePull({projectDir: b, backupRoot});
+  assert.equal(r.ok, true, describeResult(r));
+  assert.deepEqual([r.restored, r.merged], [[], []]);
+  assert.deepEqual(parse(b, PEND).items.map((i) => i.videoId), ['X0000000000', 'X1111111111']);
+});
+
+test('hubMergeOnly: 경쟁 영상 데이터가 아닌 자동 데이터가 부딪히면 백업·덮기 없이 conflict로 돌려주고 작업 파일은 그대로다(2026-12-12)', async () => {
+  const {a, b, backupRoot} = hubSetup();
+  write(b, PEND, J({version: 1, items: [pitem('X0000000000'), pitem('X1111111111')]}));
+  write(b, 'data/youtube/catalog.json', '{"v":"home-night"}\n');
+  const bPending = read(b, PEND);
+  pushFromA(a, {[PEND]: J({version: 1, items: []}), 'data/youtube/catalog.json': '{"v":2}\n'}, 'A changes both');
+  const headBefore = git(b, 'rev-parse', 'HEAD');
+  const r = await safePull({projectDir: b, backupRoot, hubMergeOnly: true});
+  assert.equal(r.ok, false);
+  assert.equal(r.stage, 'conflict');
+  assert.deepEqual(r.conflictsData, ['data/youtube/catalog.json']);
+  assert.deepEqual([r.restored, r.merged, r.backupDir], [[], [], null]);
+  assert.equal(existsSync(backupRoot), false, '백업 폴더를 만들지 않는다');
+  assert.equal(read(b, 'data/youtube/catalog.json'), '{"v":"home-night"}\n');
+  assert.equal(read(b, PEND), bPending, '허브 파일도 건드리지 않는다');
+  assert.equal(git(b, 'rev-parse', 'HEAD'), headBefore, '받지 않았다');
+  // 같은 상황에서 옵션을 끄면(기본) 지금처럼 백업 뒤 원격 것으로 맞추고 허브는 합친다
+  const normal = await safePull({projectDir: b, backupRoot});
+  assert.equal(normal.ok, true, describeResult(normal));
+  assert.deepEqual(normal.restored, ['data/youtube/catalog.json']);
+  assert.deepEqual(normal.merged, [PEND]);
+});
+
+test('hubMergeOnly: 경쟁 영상 데이터 4종만 부딪히면 켜져 있어도 영상별로 합친다', async () => {
+  const {a, b, backupRoot} = hubSetup();
+  write(b, PEND, J({version: 1, items: [pitem('X0000000000'), pitem('X1111111111')]}));
+  pushFromA(a, {[PEND]: J({version: 1, items: []}), [LEDG]: J({version: 1, updatedAt: '2026-12-12T06:00:00.000Z', entries: {X0000000000: {status: 'analyzed', analyzedAt: '2026-12-12T05:00:00.000Z'}}})}, 'A analyzed X0');
+  const r = await safePull({projectDir: b, backupRoot, hubMergeOnly: true});
+  assert.equal(r.ok, true, describeResult(r));
+  assert.deepEqual(r.merged, [PEND]);
+  assert.deepEqual(r.restored, []);
+  assert.deepEqual(parse(b, PEND).items.map((i) => i.videoId), ['X1111111111']);
+});
+
+// ---- 안 올린 자동 커밋 풀기(2026-12-12): 바로 올리기가 거부돼 커밋만 남은 PC가 영구히 ahead 1·behind 1로 멈추는 일 ----
+const AAA = 'aaaaaaaaaaa';
+const BBB = 'bbbbbbbbbbb';
+const CCC = 'ccccccccccc';
+const DDD = 'ddddddddddd';
+const lentry = (at) => ({status: 'analyzed', analyzedAt: at});
+
+test('㉞ 바로 올리기가 거부돼 커밋만 남아도(장부 updatedAt 줄을 둘 다 고침) 받기가 그 커밋을 풀어 영상별로 합치고, 이어서 올라가며 ahead·behind가 없다', async () => {
+  const {pushOwnerWrites} = await import('../owner-write-push.mjs');
+  const {a, b, backupRoot} = setup();
+  const seedLedger = J({version: 1, updatedAt: '2026-12-12T00:00:00.000Z', entries: {}});
+  pushFromA(a, {[PEND]: J({version: 1, items: [pitem(AAA), pitem(BBB), pitem(CCC)]}), [LEDG]: seedLedger}, 'hub seed');
+  git(b, 'pull', '-q');
+  // A: aaa 분석 끝 → 대기에서 빼고 장부 updatedAt T10 + aaa analyzed
+  write(a, PEND, J({version: 1, items: [pitem(BBB), pitem(CCC)]}));
+  write(a, LEDG, J({version: 1, updatedAt: '2026-12-12T10:00:00.000Z', entries: {[AAA]: lentry('2026-12-12T10:00:00.000Z')}}));
+  const entry = {kind: '경쟁 분석 결과', file: PEND, files: [PEND, LEDG]};
+  const upA = await pushOwnerWrites({projectDir: a, entry, pc: 'A'});
+  assert.deepEqual([upA.ok, upA.pushed], [true, true]);
+  // B: ccc 분석 끝 + ddd 새로 → 장부 updatedAt T11 + ccc analyzed. A가 먼저 올렸으니 푸시가 거부되고 커밋만 남는다
+  write(b, PEND, J({version: 1, items: [pitem(AAA), pitem(BBB), pitem(DDD)]}));
+  write(b, LEDG, J({version: 1, updatedAt: '2026-12-12T11:00:00.000Z', entries: {[CCC]: lentry('2026-12-12T11:00:00.000Z')}}));
+  const upB = await pushOwnerWrites({projectDir: b, entry, pc: 'B'});
+  assert.equal(upB.ok, false);
+  assert.equal(upB.stage, 'push');
+  assert.match(git(b, 'status', '-sb').split('\n')[0], /ahead 1/);
+
+  const r = await safePull({projectDir: b, redrawMap: false, backupRoot});
+  assert.equal(r.ok, true, describeResult(r));
+  assert.equal(r.unwound, 1);
+  assert.deepEqual([...r.merged].sort(), [LEDG, PEND].sort());
+  assert.match(describeResult(r), /안 올린 경쟁 영상 데이터 커밋 1개를 풀어 영상별로 합침/);
+  // 풀린 뒤에도 내 판은 백업에 남는다
+  assert.equal(JSON.parse(read(r.backupDir, PEND)).items.length, 3);
+
+  const again = await pushOwnerWrites({projectDir: b, pc: 'B'}); // entry 없음: 남은 기록으로 올림
+  assert.deepEqual([again.ok, again.pushed], [true, true], JSON.stringify(again));
+  assert.doesNotMatch(git(b, 'status', '-sb').split('\n')[0], /ahead|behind/);
+  git(a, 'pull', '-q');
+  const remotePending = JSON.parse(git(b, 'show', `origin/main:${PEND}`)).items.map((i) => i.videoId).sort();
+  assert.deepEqual(remotePending, [BBB, DDD]);
+  const remoteLedger = JSON.parse(git(b, 'show', `origin/main:${LEDG}`));
+  assert.equal(remoteLedger.entries[AAA].status, 'analyzed');
+  assert.equal(remoteLedger.entries[CCC].status, 'analyzed');
+  assert.equal(remoteLedger.updatedAt, '2026-12-12T11:00:00.000Z');
+  // hubMergeOnly(새벽 올리기 전 받기)도 같은 상황에서 똑같이 푼다
+  assert.equal(read(a, PEND), read(b, PEND));
+});
+
+test('㉞-2 hubMergeOnly를 켜도 안 올린 경쟁 영상 데이터 커밋은 똑같이 풀어 합친다', async () => {
+  const {pushOwnerWrites} = await import('../owner-write-push.mjs');
+  const {a, b, backupRoot} = setup();
+  pushFromA(a, {[LEDG]: J({version: 1, updatedAt: '2026-12-12T00:00:00.000Z', entries: {}})}, 'hub seed');
+  git(b, 'pull', '-q');
+  write(a, LEDG, J({version: 1, updatedAt: '2026-12-12T10:00:00.000Z', entries: {[AAA]: lentry('2026-12-12T10:00:00.000Z')}}));
+  await pushOwnerWrites({projectDir: a, entry: {kind: '경쟁 분석 결과', file: LEDG, files: [LEDG]}, pc: 'A'});
+  write(b, LEDG, J({version: 1, updatedAt: '2026-12-12T11:00:00.000Z', entries: {[CCC]: lentry('2026-12-12T11:00:00.000Z')}}));
+  const upB = await pushOwnerWrites({projectDir: b, entry: {kind: '경쟁 분석 결과', file: LEDG, files: [LEDG]}, pc: 'B'});
+  assert.equal(upB.stage, 'push');
+  const r = await safePull({projectDir: b, redrawMap: false, backupRoot, hubMergeOnly: true});
+  assert.equal(r.ok, true, describeResult(r));
+  assert.deepEqual([r.unwound, r.merged], [1, [LEDG]]);
+  assert.deepEqual(Object.keys(parse(b, LEDG).entries).sort(), [AAA, CCC]);
+});
+
+test('㉟ 안 올린 커밋에 경쟁 영상 데이터가 아닌 파일이 같이 있으면 풀지 않는다(unwound 0, HEAD 그대로)', async () => {
+  const {a, b, backupRoot} = setup();
+  pushFromA(a, {[PEND]: J({version: 1, items: [pitem(AAA), pitem(BBB)]})}, 'hub seed');
+  git(b, 'pull', '-q');
+  pushFromA(a, {[PEND]: J({version: 1, items: [pitem(AAA), pitem(BBB, {multiplier: 7})]})}, 'A changes bbb');
+  write(b, PEND, J({version: 1, items: [pitem(AAA), pitem(BBB, {multiplier: 9})]}));
+  write(b, 'knowledge/now.md', '# 오늘\n');
+  git(b, 'add', PEND, 'knowledge/now.md'); git(b, 'commit', '-q', '-m', 'B local commit with docs');
+  const headBefore = git(b, 'rev-parse', 'HEAD');
+  const r = await safePull({projectDir: b, redrawMap: false, backupRoot});
+  assert.equal(r.unwound, 0);
+  assert.equal(git(b, 'rev-parse', 'HEAD'), headBefore, 'HEAD가 그대로');
+  assert.equal(r.ok, false); // 커밋이 부딪혀 지금처럼 받기 실패(rebase는 취소됨)
+  assert.equal(r.stage, 'pull');
+  assert.equal(read(b, 'knowledge/now.md'), '# 오늘\n');
 });

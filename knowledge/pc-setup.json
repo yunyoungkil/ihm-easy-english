@@ -1,5 +1,5 @@
 {
-  "about": "PC마다 할 일 목록(2026-12-06 PC 맥락 잇기 ⑤, 논의 2026-12-06-plan-pc-context-relay). 대화를 시작할 때마다 scripts/pc-setup.mjs가 이 PC에서 항목마다 확인한다. auto=true(되돌리기 쉬운 것)는 없으면 바로 하고 한 줄로 알리고, auto=false(설치·로그인)는 브리핑 할 일로 띄운다. PC별 상태는 knowledge/activity/<PC>.setup.json에 남아 지도 '최근 한 일' 판과 요약 'PC별 준비 상태'에 보인다. 새 도구에 'PC마다 한 번'이라고 쓰면 여기 sources에도 그 파일을 올려야 시험이 통과한다(scripts/tests/pc-setup.test.mjs).",
+  "about": "PC마다 할 일 목록(2026-12-06 PC 맥락 잇기 ⑤, 논의 2026-12-06-plan-pc-context-relay). 대화를 시작할 때마다 scripts/pc-setup.mjs가 이 PC에서 항목마다 확인한다. auto=true(되돌리기 쉬운 것, 무료 파이썬 도구 포함)는 없으면 바로 하고 한 줄로 알리고, auto=false(큰 설치·로그인)는 브리핑 할 일로 띄운다. pip로 까는 도구는 auto=true + scripts/ensure-pip-tool.mjs로 PATH까지 맞춘다(2026-12-12 대표님: 다른 PC와 도구는 명령 없이도 맞춘다, 시험이 막음). PC별 상태는 knowledge/activity/<PC>.setup.json에 남아 지도 '최근 한 일' 판과 요약 'PC별 준비 상태'에 보인다. 새 도구에 'PC마다 한 번'이라고 쓰면 여기 sources에도 그 파일을 올려야 시험이 통과한다(scripts/tests/pc-setup.test.mjs).",
   "items": [
     {
       "id": "git-hooks",
@@ -35,19 +35,21 @@
       "name": "영상 받기 도구(yt-dlp)",
       "why": "디자인 서랍에 링크로 영상을 넣을 때 로그인 없이 받는다.",
       "check": {"type": "command", "cmd": "yt-dlp", "args": ["--version"]},
-      "auto": false,
-      "how": "python -m pip install --user yt-dlp",
-      "sources": ["scripts/design-drawer.mjs"]
+      "auto": true,
+      "fix": {"cmd": "node", "args": ["scripts/ensure-pip-tool.mjs", "yt-dlp"]},
+      "how": "node scripts/ensure-pip-tool.mjs yt-dlp (pip --user 설치 + 사용자 PATH에 파이썬 Scripts 폴더, 새 터미널부터)",
+      "sources": ["scripts/design-drawer.mjs", "scripts/pillar2-competitor-hub.mjs", "scripts/ensure-pip-tool.mjs"]
     },
     {
       "id": "scenedetect",
       "name": "장면 찾기 도구(PySceneDetect)",
       "why": "디자인 서랍이 장면 전환을 찾는다. 없으면 영상 편집 도구로 대신 찾지만 덜 정확하다.",
       "check": {"type": "command", "cmd": "python", "args": ["-m", "scenedetect", "version"]},
-      "auto": false,
+      "auto": true,
+      "fix": {"cmd": "node", "args": ["scripts/ensure-pip-tool.mjs", "scenedetect[opencv]"]},
       "optional": true,
-      "how": "python -m pip install --user \"scenedetect[opencv]\"",
-      "sources": ["scripts/design-drawer.mjs"]
+      "how": "node scripts/ensure-pip-tool.mjs \"scenedetect[opencv]\"",
+      "sources": ["scripts/design-drawer.mjs", "scripts/ensure-pip-tool.mjs"]
     },
     {
       "id": "whisper-cpp",

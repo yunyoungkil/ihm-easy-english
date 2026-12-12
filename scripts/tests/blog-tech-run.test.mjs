@@ -27,6 +27,7 @@ import {
   pickNextQueueTopic,
   runTechOnce,
 } from '../blog/tech-run.mjs';
+import {pickVariant} from '../blog/next-read.mjs';
 
 const HOME_HOST = 'PC-HOME';
 const OTHER_HOST = 'PC-LAPTOP';
@@ -131,6 +132,7 @@ function makeBaseDeps(overrides = {}) {
       return {ok: true, hero: {...FAKE_HERO}};
     },
     checkTechPost: async () => ({ok: true, problems: []}),
+    checkReaderLine: async () => [], // 이어 읽기 연결 문장 글 검사(실제 파이썬 검사기는 부르지 않는다)
     reviewBlogDraft: async () => {
       calls.reviewBlogDraft = (calls.reviewBlogDraft || 0) + 1;
       return {ok: true, verdict: 'pass', summary: '통과', issues: []};
@@ -1330,4 +1332,135 @@ test('pickNextQueueTopic & runTechOnce: 계절 상승(1.15배+) 주제를 자동
     assert.equal(res.topicId, 'seasonal-star');
     assert.deepEqual(chosen, ['seasonal-star']);
   });
+});
+
+// ---- 이어 읽기 연결 블록 (2026-12-12 묶음 2)
+
+const NR_TOPIC = 'dyson-v8-red-blink';
+const NR_CLUSTER = '큰 가전 설치 전 확인';
+
+function nrPost(topicId, cluster, date) {
+  return {
+    date,
+    topicId,
+    cluster,
+    title: `${topicId} 글 제목`,
+    url: `https://tech.d40m.com/2026/11/${topicId}.html`,
+    postId: `id-${topicId}`,
+    description: `${topicId} 설명`,
+  };
+}
+
+function nrDraft(nextRead) {
+  return {
+    ...makeDraft(NR_TOPIC),
+    bodyHtml: '<p>이 글은 직접 써 보지 않고 제조사 공식 안내를 정리했습니다.</p><h2>첫 확인</h2><p>충전 어댑터를 다시 연결합니다.</p><h2>다음 확인</h2><p>불이 들어오는지 봅니다.</p>',
+    ...(nextRead === undefined ? {} : {nextRead}),
+  };
+}
+
+async function runNextReadCase({posts, nextRead, checkReaderLine}) {
+  let result;
+  await withProject(async (projectDir, blogDir) => {
+    await writeFile(path.join(blogDir, 'tech-queue.json'), JSON.stringify([makeTopic(NR_TOPIC)]));
+    if (posts) await writeFile(path.join(blogDir, 'tech-posts.json'), JSON.stringify(posts));
+    let publishedHtml = '';
+    const promptArgs = [];
+    const {deps} = makeBaseDeps({
+      buildWriterPrompt: async (topic, args) => {
+        promptArgs.push(args);
+        return `PROMPT:${topic.topicId}`;
+      },
+      runWriter: async () => ({ok: true, draft: nrDraft(nextRead)}),
+      publishToBlogger: async ({html}) => {
+        publishedHtml = html;
+        return {postId: 'post-nr', url: 'https://tech.d40m.com/'};
+      },
+      ...(checkReaderLine ? {checkReaderLine} : {}),
+    });
+    const res = await runTechOnce({projectDir, now: KST_WED_2AM, deps});
+    const saved = (await readPosts(blogDir)).find((p) => p.topicId === NR_TOPIC) || null;
+    result = {res, publishedHtml, promptArgs, saved};
+  });
+  return result;
+}
+
+const NR_POSTS = [
+  nrPost('sib-1', NR_CLUSTER, '2026-11-20'),
+  nrPost('sib-2', NR_CLUSTER, '2026-11-19'),
+  nrPost('far-1', '휴대폰·TV 연결', '2026-11-18'),
+];
+
+test('이어 읽기 1) 초안에 올바른 nextRead가 있으면 최종 HTML에 본문 속 문장 1~2개와 글 끝 목록이 들어가고 기록에 variant가 남는다', async () => {
+  const {res, publishedHtml, promptArgs, saved} = await runNextReadCase({
+    posts: NR_POSTS,
+    nextRead: [{topicId: 'sib-1', line: '어댑터 말고 다른 곳이 막힌 경우도 있습니다.'}, {topicId: 'sib-2', line: '비슷한 막힘을 다른 글에서 풀어 봤습니다.'}],
+  });
+  assert.equal(res.outcome, 'published');
+  assert.equal(res.nextReadSkipped, undefined);
+  // 글쓰기 AI에게 후보(같은 갈래 먼저)와 종류가 넘어간다
+  assert.deepEqual(promptArgs[0].nextRead.candidates.map((c) => c.topicId), ['sib-1', 'sib-2', 'far-1']);
+  assert.equal(promptArgs[0].nextRead.variant, pickVariant(NR_TOPIC));
+  const variant = pickVariant(NR_TOPIC);
+  assert.equal(publishedHtml.match(/class="next-read-inline"/g).length, 2);
+  assert.ok(publishedHtml.indexOf('class="next-read-inline"') < publishedHtml.indexOf('<h2>다음 확인</h2>'));
+  assert.ok(publishedHtml.indexOf('class="next-read-inline"') > publishedHtml.indexOf('<h2>첫 확인</h2>'));
+  assert.ok(publishedHtml.includes('어댑터 말고 다른 곳이 막힌 경우도 있습니다.'));
+  assert.ok(publishedHtml.includes(`sib-1.html#nr-${variant}-in`));
+  assert.equal(publishedHtml.match(/<section class="next-read"/g).length, 1);
+  assert.ok(publishedHtml.includes(`far-1.html#nr-${variant}-end`));
+  assert.ok(publishedHtml.indexOf('<section class="next-read"') < publishedHtml.indexOf('<section class="blog-sources"'));
+  assert.deepEqual(saved.nextRead, {variant, inline: ['sib-1', 'sib-2'], end: ['sib-1', 'sib-2', 'far-1']});
+});
+
+test('이어 읽기 2) 초안에 nextRead가 없으면 글 끝 목록만 들어가고, nextReadSkipped는 남지 않는다', async () => {
+  const {res, publishedHtml, saved} = await runNextReadCase({posts: NR_POSTS, nextRead: undefined});
+  assert.equal(res.outcome, 'published');
+  assert.equal(res.nextReadSkipped, undefined);
+  assert.equal(publishedHtml.includes('next-read-inline'), false);
+  assert.equal(publishedHtml.match(/<section class="next-read"/g).length, 1);
+  assert.deepEqual(saved.nextRead.inline, []);
+  assert.deepEqual(saved.nextRead.end, ['sib-1', 'sib-2', 'far-1']);
+});
+
+test("이어 읽기 3) 초안 문장에 '광고'가 있으면 본문 속 문장은 빠지고 nextReadSkipped가 남지만 발행 흐름은 그대로 published", async () => {
+  const {res, publishedHtml, saved} = await runNextReadCase({
+    posts: NR_POSTS,
+    nextRead: [{topicId: 'sib-1', line: '광고를 눌러 보면 이어집니다.'}],
+  });
+  assert.equal(res.outcome, 'published');
+  assert.equal(publishedHtml.includes('next-read-inline'), false);
+  assert.equal(publishedHtml.includes('광고를 눌러'), false);
+  assert.equal(publishedHtml.match(/<section class="next-read"/g).length, 1);
+  assert.ok(Array.isArray(res.nextReadSkipped) && res.nextReadSkipped.length === 1);
+  assert.ok(res.nextReadSkipped[0].includes('광고'));
+  assert.equal(res.reasons, undefined); // 실행 기록 reasons에는 섞지 않는다
+  assert.deepEqual(saved.nextRead.inline, []);
+});
+
+test('이어 읽기 5) 연결 문장도 본문과 같은 글 검사를 거쳐, 걸린 문장만 빠지고 발행은 계속된다(12/12 검수 지적 1)', async () => {
+  const seen = [];
+  const {res, publishedHtml, saved} = await runNextReadCase({
+    posts: NR_POSTS,
+    nextRead: [{topicId: 'sib-1', line: '직접 써 보니 이쪽이 낫습니다.'}, {topicId: 'sib-2', line: '비슷한 막힘을 다른 글에서 풀어 봤습니다.'}],
+    checkReaderLine: async (line) => {
+      seen.push(line);
+      return line.includes('써 보니') ? [{id: 'experience-claim', text: '써 본 척 표현이 포함됐습니다: 써 보니'}] : [];
+    },
+  });
+  assert.equal(res.outcome, 'published');
+  assert.deepEqual(seen, ['직접 써 보니 이쪽이 낫습니다.', '비슷한 막힘을 다른 글에서 풀어 봤습니다.']);
+  assert.equal(publishedHtml.includes('써 보니'), false);
+  assert.equal(publishedHtml.match(/class="next-read-inline"/g).length, 1);
+  assert.ok(Array.isArray(res.nextReadSkipped) && res.nextReadSkipped.some((t) => t.includes('써 본 척')));
+  assert.deepEqual(saved.nextRead.inline, ['sib-2']);
+});
+
+test('이어 읽기 4) 후보가 0개면 프롬프트에 nextRead 인자가 없고(기존 프롬프트와 같음) 글에 연결 블록·기록 칸도 없다', async () => {
+  const {res, publishedHtml, promptArgs, saved} = await runNextReadCase({posts: undefined, nextRead: [{topicId: 'x', line: '아무 문장'}]});
+  assert.equal(res.outcome, 'published');
+  assert.equal(Object.hasOwn(promptArgs[0], 'nextRead'), false);
+  assert.equal(publishedHtml.includes('next-read'), false);
+  assert.equal(Object.hasOwn(saved, 'nextRead'), false);
+  assert.equal(res.nextReadSkipped, undefined);
 });

@@ -625,6 +625,32 @@ export async function checkEnglishPost(
 }
 
 /**
+ * 본문 검사가 끝난 뒤 글에 붙는 짧은 독자용 문장 한 줄(이어 읽기 연결 문장)을 본문과 같은 기준으로 본다:
+ * 써 본 척 표현·금지어·AI 티 71규칙. 기준은 checkTechPost·checkEnglishPost와 같고 입력만 한 줄이다
+ * (2026-12-12 묶음 2 검수 지적 1: 연결 문장이 발행 전 글 검사를 하나도 거치지 않았다). 돌려주는 값: 문제 목록 [{id, text}].
+ */
+export async function checkReaderLine(line, {runSlop = defaultRunSlop} = {}) {
+  const text = normalizeWs(line);
+  const problems = [];
+  const expMatch = EXPERIENCE_PATTERNS.map((re) => text.match(re)).find(Boolean);
+  if (expMatch) problems.push({id: 'experience-claim', text: `써 본 척 표현이 포함됐습니다: ${expMatch[0]}`});
+  const banned = findBannedTerms(text);
+  if (banned.length) {
+    problems.push({id: 'banned-term', text: `금지어 포함: ${[...new Set(banned.map((h) => h.term))].join(', ')}`});
+  }
+  const safe = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const slop = await runSlop({title: '', bodyHtml: `<p>${safe}</p>`});
+  if (slop?.missing) {
+    problems.push({id: 'slop-checker-missing', text: '외부 AI 티 검사기(slop-rewrite)를 찾지 못했습니다.'});
+  } else if (!slop?.ok) {
+    // 한 줄 검사라 걸린 규칙을 바로 적는다(명령 실패 글만 남으면 왜 빠졌는지 모른다)
+    const hits = (slop?.report?.findings || []).map((f) => `${f.rule} ${f.detail || ''}`.trim());
+    problems.push({id: 'slop', text: hits.length ? `AI 티: ${hits.join(' / ')}` : (slop?.reason || '한국어 AI 티 검사(slop-rewrite)를 통과하지 못했습니다.')});
+  }
+  return problems;
+}
+
+/**
  * 블로그 글쓰기 직전 0.1초 기계식 자동 방화벽:
  * - 본문 복붙/HTML 덩어리/300자 초과 초안 차단
  * - 공식 출처(sourceHints) 누락 차단

@@ -1,6 +1,6 @@
 {
   "pc": "DESKTOP-GPI3LM1",
-  "checkedAt": "2026-12-12T04:44:39.718Z",
+  "checkedAt": "2026-12-12T09:06:57.144Z",
   "items": {
     "desktop-icon": {
       "ok": true,
@@ -8,33 +8,34 @@
     },
     "ai-personal-hooks": {
       "ok": true,
-      "note": "개인 훅 없음"
+      "note": "개인 훅 없음 · 허용 플러그인 훅: 클로드 superpowers, 클로드 watch, 제미나이 superpowers"
     },
     "ai-hooks-firing": {
       "ok": true,
-      "note": "훅 흔적 기록 시작 전(판정 안 함)"
-    },
-    "yt-dlp": {
-      "ok": false,
-      "note": "설치 안 됨(명령이 안 돎)"
-    },
-    "git-hooks": {
-      "ok": true,
-      "note": "지금 .githooks"
-    },
-    "ffmpeg": {
-      "ok": true,
-      "note": "ffmpeg version 9.0.1-full_build-www.gyan.dev Copyright (c) 2"
-    },
-    "scenedetect": {
-      "ok": false,
-      "note": "설치 안 됨(명령이 안 돎)",
-      "optional": true
+      "note": "클로드 ✓ · 제미나이 흔적 기록 시작 전 대화(판정 안 함)"
     },
     "whisper-cpp": {
       "ok": true,
       "note": "",
       "optional": true
+    },
+    "ffmpeg": {
+      "ok": true,
+      "note": "ffmpeg version 9.0.1-full_build-www.gyan.dev Copyright (c) 2"
+    },
+    "git-hooks": {
+      "ok": true,
+      "note": "지금 .githooks"
+    },
+    "scenedetect": {
+      "ok": true,
+      "note": "[PySceneDetect] PySceneDetect 0.7.4",
+      "optional": true
+    },
+    "yt-dlp": {
+      "ok": true,
+      "note": "2026.10.26",
+      "fixed": "2026-12-12T09:06:57.144Z"
     }
   }
 }

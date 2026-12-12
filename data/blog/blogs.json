@@ -18,7 +18,8 @@
       "daum": {"date": "2026-11-25", "status": "verified"},
       "bing": {"date": "2026-11-26", "status": "sitemap-submitted-under-domain", "property": "d40m.com (imported from Google Search Console)", "sitemap": "https://tech.d40m.com/sitemap.xml", "note": "tech.d40m.com 단독 항목은 Not verified로 남음, 사이트맵은 d40m.com 아래에서 받아들여짐"}
     },
-    "adsense": {"date": "2026-11-25", "autoAds": true}
+    "adsense": {"date": "2026-11-25", "autoAds": true},
+    "clarity": {"date": "2026-12-12", "projectId": "zrtgeg5uul", "placement": "테마 HTML </head> 바로 앞(대표님 설치, 휴대폰 화면 포함 확인)"}
   },
   "english": {
     "blogId": "3734608323445645579",
@@ -34,6 +35,7 @@
       "naver": {"date": "2026-11-25", "status": "verified-pending-first-post-feed"},
       "daum": {"date": "2026-11-25", "status": "verified"}
     },
-    "adsense": {"date": "2026-11-25", "autoAds": false, "excludedSection": "english.d40m.com"}
+    "adsense": {"date": "2026-11-25", "autoAds": false, "excludedSection": "english.d40m.com", "note": "d40m.com 자동 광고의 페이지 제외 '섹션에 포함된 모든 페이지'에 english.d40m.com이 들어 있음(2026-12-12 대표님 화면 확인). 그래서 11/14~12/11 영어 광고 요청 0회."},
+    "clarity": {"date": "2026-12-12", "projectId": "zrth8dbonc", "placement": "테마 HTML </head> 바로 앞(대표님 설치, 휴대폰 화면 포함 확인)"}
   }
 }

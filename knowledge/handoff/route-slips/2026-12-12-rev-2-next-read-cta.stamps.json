@@ -1,0 +1,47 @@
+{
+  "slip": "2026-12-12-rev-2-next-read-cta.md",
+  "stamps": [
+    {
+      "role": "design",
+      "step": "ready",
+      "app": "claude",
+      "family": "opus",
+      "effort": "xhigh",
+      "model": "claude-opus-5-5",
+      "session": "4cb61ed1-6884-4e56-9bea-3711ea715375",
+      "at": "2026-12-12T07:59:16.177Z",
+      "via": "claude-hook"
+    },
+    {
+      "role": "implement",
+      "step": "start",
+      "app": "claude",
+      "family": "sonnet",
+      "effort": "high",
+      "model": "sonnet-worker",
+      "session": "4cb61ed1-6884-4e56-9bea-3711ea715375",
+      "at": "2026-12-12T08:01:01.702Z",
+      "via": "claude-agent"
+    },
+    {
+      "role": "review",
+      "step": "start",
+      "app": "claude",
+      "family": "opus",
+      "effort": "xhigh",
+      "model": "claude-opus-5-5",
+      "session": "9960ae0c-4d7e-4d89-9142-ec676c07aa5a",
+      "at": "2026-12-12T08:27:16.852Z",
+      "via": "claude-hook"
+    }
+  ],
+  "review": {
+    "findings": 2,
+    "design": 2,
+    "impl": 0,
+    "at": "2026-12-12T08:41:12.128Z"
+  },
+  "closed": {
+    "at": "2026-12-12T09:45:41.906Z"
+  }
+}

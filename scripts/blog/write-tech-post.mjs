@@ -26,6 +26,7 @@ import {formatTopPostGapsPromptSection} from './top-posts-gaps.mjs';
 import {formatVolume, normalizeKeyword} from './keyword-volume.mjs';
 import {loadFilteredOldScQueries} from './old-sc-queries.mjs';
 import {getPillar1ChannelKeywords} from '../pillar1-keywords.mjs';
+import {buildNextReadPromptSection} from './next-read.mjs';
 import {
   collectRecentUsedDrawerIds,
   loadDrawer,
@@ -374,6 +375,7 @@ export async function buildWriterPrompt(
     topPostGapsSummary,
     stage = 'B2',
     drawer = null,
+    nextRead = null,
   } = {},
 ) {
   const guide = await readFile(PROMPT_TEMPLATE_PATH, 'utf8');
@@ -459,6 +461,8 @@ export async function buildWriterPrompt(
       ]
       : []),
     ...(drawerSection ? [drawerSection] : []),
+    // 이어 읽기 후보가 있을 때만 덧붙인다(없으면 예전과 똑같은 프롬프트, 2026-12-12 묶음 2).
+    ...(nextRead?.candidates?.length ? ['', buildNextReadPromptSection(nextRead)] : []),
   ].join('\n');
 }
 

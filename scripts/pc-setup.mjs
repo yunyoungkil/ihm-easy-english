@@ -1,7 +1,8 @@
 // PC 맥락 잇기 5묶음: PC마다 할 일 넘겨주기(2026-12-06 대표님: 다른 PC가 아이콘을 만들었으면 이 PC 브리핑이 알아서 설치했어야 한다).
 // 목록은 knowledge/pc-setup.json 하나. 대화를 시작할 때 이 PC에서 항목마다 확인하고,
-//   auto=true(되돌리기 쉬운 것: 검사 켜기·바탕화면 아이콘)는 없으면 바로 하고 한 줄로 알린다.
-//   auto=false(설치·로그인 같은 것)는 하지 않고 브리핑 할 일로 띄운다.
+//   auto=true(되돌리기 쉬운 것: 검사 켜기·바탕화면 아이콘·무료 파이썬 도구)는 없으면 바로 하고 한 줄로 알린다.
+//     무료 파이썬 도구(pip --user)는 scripts/ensure-pip-tool.mjs가 PATH까지 맞춘다(2026-12-12 대표님: 다른 PC와 도구는 명령 없이도 맞춘다).
+//   auto=false(큰 설치·로그인 같은 것)는 하지 않고 브리핑 할 일로 띄운다.
 // PC별 결과는 knowledge/activity/<PC>.setup.json에 남겨(바뀔 때만 씀) 다른 PC 지도에서도 'PC별 준비 상태'로 본다.
 import {execFile} from 'node:child_process';
 import {existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync} from 'node:fs';
@@ -268,6 +269,27 @@ export async function checkSetupItem(item, {projectDir, exec = defaultExec, desk
 }
 
 /**
+ * 바로 하기 명령이 'PATH_ADD=<폴더>' 줄을 내면 이 실행의 PATH 앞에 붙인다(같은 실행 안에서 다시 확인할 때 새 명령이 보이게).
+ * 사용자 PATH에 영구로 넣는 일은 그 명령(scripts/ensure-pip-tool.mjs)이 한다. 반환: 붙인 폴더 목록.
+ */
+export function applyPathHints(out, env = process.env, {win = process.platform === 'win32'} = {}) {
+  const sep = win ? ';' : ':';
+  const added = [];
+  for (const line of String(out || '').split(/\r?\n/)) {
+    const m = /^PATH_ADD=(.+)$/.exec(line.trim());
+    if (!m) continue;
+    const dir = m[1].trim();
+    const norm = (s) => (win ? s.toLowerCase() : s).replace(/[\\/]+$/, '');
+    const cur = String(env.PATH || env.Path || '');
+    if (cur.split(sep).some((p) => norm(p.trim()) === norm(dir))) continue;
+    const key = 'PATH' in env || !('Path' in env) ? 'PATH' : 'Path';
+    env[key] = cur ? `${dir}${sep}${cur}` : dir;
+    added.push(dir);
+  }
+  return added;
+}
+
+/**
  * 모든 항목을 확인하고, auto 항목은 없으면 바로 한 뒤 다시 확인한다. 던지지 않는다.
  * 반환: {pc, checkedAt, items: {id: {ok, note, fixed?, optional?}}, fixed: [이름], todo: [{name, how, optional}]}
  */
@@ -279,9 +301,13 @@ export async function runPcSetup({projectDir, items = loadPcSetup(projectDir), e
     let r = await checkSetupItem(it, {projectDir, exec, desktops, home, now, readText}).catch(() => ({ok: false, note: '확인 실패'}));
     if (!r.ok && it.auto && autoFix && it.fix?.cmd) {
       const f = await exec(it.fix.cmd, it.fix.args || [], {cwd: projectDir, timeout: FIX_TIMEOUT_MS});
+      applyPathHints(f.out);
       const again = await checkSetupItem(it, {projectDir, exec, desktops, home, now, readText}).catch(() => ({ok: false, note: '확인 실패'}));
       if (again.ok) { r = {...again, fixed: now.toISOString()}; fixed.push(it.name); }
-      else r = {...again, note: `바로 하기 실패: ${(f.out || again.note).slice(0, 120)}`}; // allow-literal: 이유 길이
+      else {
+        const said = String(f.out || '').split(/\r?\n/).filter((l) => l.trim() && !l.startsWith('PATH_ADD=')).join(' ') || again.note;
+        r = {...again, note: `${f.code === 0 ? '바로 하기 시작함' : '바로 하기 실패'}: ${said.slice(0, 120)}`}; // allow-literal: 이유 길이
+      }
     }
     if (!r.ok) todo.push({name: it.name, how: it.how, optional: Boolean(it.optional)});
     results[it.id] = {ok: r.ok, note: r.note || '', ...(r.fixed ? {fixed: r.fixed} : {}), ...(it.optional ? {optional: true} : {})};

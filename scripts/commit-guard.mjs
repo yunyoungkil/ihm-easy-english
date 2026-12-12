@@ -342,16 +342,19 @@ const runNode = (args, env = {}, timeoutMs = 5 * 60 * 1000) => new Promise((reso
     (err, stdout, stderr) => resolve({code: err ? (err.code ?? 1) : 0, out: `${stdout || ''}${stderr || ''}`}));
 });
 
+const UNIT_TEST_TIMEOUT_MS = 10 * 60 * 1000; // allow-literal: 전체 단위 시험 제한 시간 10분(12/12 실측 327~470초, 부하 걸린 PC 여유)
 const GUARD_PORT = 3091; // 사용자 대시보드(3001)는 건드리지 않고, 지금 고친 코드로 검사용 서버를 따로 띄운다
 
 async function runUnitTests() {
   const testScript = JSON.parse(readFileSync(join(projectDir, 'package.json'), 'utf8')).scripts?.test || '';
   const files = testScript.split(/\s+/).filter((t) => t.endsWith('.test.mjs'));
-  const res = await runNode(['--test', ...files]);
+  // 2026-12-12: 시험 1,737개 전체가 이 PC(CPU 94% 부하)에서 327~470초 걸려 예전 5분 제한에 잘려 결과를 못 읽었다.
+  const res = await runNode(['--test', ...files], {}, UNIT_TEST_TIMEOUT_MS);
   const {pass, fail} = parseTestCounts(res.out);
   if (res.code !== 0 || fail > 0 || pass === 0) {
     const failed = (res.out.match(/^(?:not ok|✖) .+$/gm) || []).slice(0, 5).join('\n    ');
-    return [`단위 테스트: 통과 ${pass}, 실패 ${fail}${pass === 0 && fail === 0 ? ' (결과를 읽지 못함)' : ''}${failed ? `\n    ${failed}` : ''}`];
+    const unread = pass === 0 && fail === 0 ? ` (결과를 읽지 못함 — ${UNIT_TEST_TIMEOUT_MS / 60000}분 제한을 넘겼거나 시험이 시작부터 실패)` : '';
+    return [`단위 테스트: 통과 ${pass}, 실패 ${fail}${unread}${failed ? `\n    ${failed}` : ''}`];
   }
   console.log(`  단위 테스트: # pass ${pass}, # fail ${fail}`);
   return [];

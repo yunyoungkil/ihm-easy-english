@@ -138,6 +138,8 @@ export function buildReaderReviewPrompt({
     `- 첫 그림 설명(heroImage.alt): ${draft?.heroImage?.alt || ''}`,
     `- 미사용 안내(notUsedNote): ${draft?.notUsedNote || ''}`,
     `- 연결 상품(product): ${draft?.product ? `${draft.product.query || ''} — ${draft.product.why || ''}` : '(없음)'}`,
+    // 이어 읽기 연결 문장도 글 중간에 함께 실리므로 독자 눈 검수에 보여 준다(12/12 묶음 2 검수 지적 1).
+    `- 이어 읽기 연결 문장(nextRead, 글 중간에 다른 글 링크와 함께 실림): ${Array.isArray(draft?.nextRead) && draft.nextRead.some((n) => n?.line) ? draft.nextRead.map((n) => n?.line).filter(Boolean).join(' / ') : '(없음)'}`,
     '',
     '### 본문 HTML(bodyHtml)',
     String(draft?.bodyHtml || ''),

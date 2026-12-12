@@ -20,7 +20,7 @@ import {
   shiftQueue,
   writePause,
 } from './blog-store.mjs';
-import {checkRenderedHtml, checkTechPost, runBlogPreWriteFirewall} from './check-post.mjs';
+import {checkReaderLine, checkRenderedHtml, checkTechPost, runBlogPreWriteFirewall} from './check-post.mjs';
 import {produceHero} from './hero-stage.mjs';
 import {deeplink, searchProducts} from './coupang-partners.mjs';
 import {getBlogAccessToken} from './google-auth.mjs';
@@ -33,6 +33,7 @@ import {collectCoupangReports} from './coupang-reports.mjs';
 import {SEASONAL_RISING_THRESHOLD, TRENDS_CACHE_REL_PATH} from './naver-api-hub.mjs';
 import {collectTopPostGapsForTopic} from './top-posts-gaps.mjs';
 import {collectCrossBlogHeroHashes} from './hero-image.mjs';
+import {buildCheckedNextReadBlocks, injectNextRead, pickNextReadCandidates, pickVariant, readBlogHost} from './next-read.mjs';
 import {syncPaths} from '../loop-data-sync.mjs';
 import {safePull} from '../safe-pull.mjs';
 import {getPillar1ChannelKeywords} from '../pillar1-keywords.mjs';
@@ -159,6 +160,22 @@ async function resolveTechBlogId(projectDir, depsBlogId) {
     }
   }
   throw new Error('data/blog/blogs.json에서 tech.blogId를 찾을 수 없습니다.');
+}
+
+/**
+ * 이어 읽기 후보·종류를 정한다(2026-12-12 묶음 2). 블로그 주소를 못 읽는 등 어떤 문제가 나도 글 발행은 막지 않고 후보 없음으로 돌려준다.
+ */
+function planNextRead(projectDir, posts, topicId, cluster, now) {
+  try {
+    const blogHost = readBlogHost('tech', projectDir);
+    return {
+      candidates: pickNextReadCandidates({blog: 'tech', topicId, posts, now, cluster, blogHost}),
+      variant: pickVariant(topicId),
+      blogHost,
+    };
+  } catch {
+    return {candidates: [], variant: pickVariant(topicId), blogHost: ''};
+  }
 }
 
 async function persistDraft(absDraftPath, draft) {
@@ -359,6 +376,7 @@ function buildDeps(deps = {}) {
     deeplink,
     checkTechPost,
     checkRenderedHtml,
+    checkReaderLine,
     runBlogPreWriteFirewall,
     renderPostHtml,
     publishToBlogger,
@@ -628,7 +646,11 @@ export async function runTechOnce({
       }
       const recentBriefs = posts.slice(-5).map((p) => p?.hero?.brief).filter(Boolean); // allow-literal: 설계 C절 최근 설계도 5개
       const pillar1Context = (d.getPillar1ChannelKeywords || getPillar1ChannelKeywords)(projectDir, '가전블로그');
-      const prompt = await d.buildWriterPrompt(topic, {posts, draftPath: relDraftPath, recentBriefs, pillar1Context, now, projectDir});
+      const nextReadPlan = planNextRead(projectDir, posts, topicId, topic?.cluster, now);
+      const prompt = await d.buildWriterPrompt(topic, {
+        posts, draftPath: relDraftPath, recentBriefs, pillar1Context, now, projectDir,
+        ...(nextReadPlan.candidates.length ? {nextRead: nextReadPlan} : {}),
+      });
       const writerRes = await d.runWriter({exe, prompt, draftPath: absDraftPath, cwd: projectDir, logPath: await writerLogPath(projectDir, date, topicId)});
       if (!writerRes?.ok) {
         return recordAndReturn({
@@ -863,7 +885,20 @@ export async function runTechOnce({
     return syncAfter(rec);
   }
   const hero = heroRes.hero;
-  const html = d.renderPostHtml(draft, {productLink, hero});
+  // 이어 읽기 연결 블록(2026-12-12 묶음 2): 문장이 없거나 검사에 걸리면 본문 속 문장은 빼고 글 끝 목록만, 그것도 안 되면 전부 빼고 계속한다.
+  const queueTopicForCluster = (await d.readQueue(blogDir)).find((t) => t?.topicId === topicId) || null;
+  const nextReadPlan = planNextRead(projectDir, posts, topicId, queueTopicForCluster?.cluster ?? draft?.cluster, now);
+  // 연결 문장도 본문과 같은 글 검사(써 본 척·금지어·AI 티 71규칙)를 한 줄씩 거친다(12/12 검수 지적 1).
+  const nextReadBlocks = await buildCheckedNextReadBlocks({
+    draftLines: draft?.nextRead,
+    checkLine: d.checkReaderLine,
+    candidates: nextReadPlan.candidates,
+    variant: nextReadPlan.variant,
+    blogHost: nextReadPlan.blogHost,
+  });
+  const html = injectNextRead(d.renderPostHtml(draft, {productLink, hero}), nextReadBlocks);
+  const nextReadSkipped = nextReadBlocks.skipped;
+  if (nextReadSkipped.length) extra = {...extra, nextReadSkipped};
   const finalProblems = d.checkRenderedHtml(html, heroRes.local ? {} : {hero});
   if (finalProblems.length > 0) {
     const reasons = finalProblems.map((p) => (typeof p === 'string' ? p : p?.text || p?.id)).filter(Boolean);
@@ -984,6 +1019,9 @@ export async function runTechOnce({
     description: draft.description || null,
     hero: {url: hero.url, hash: hero.hash, brief: hero.brief},
     ...(knowledgeCardIds.length ? {knowledgeCardIds} : {}),
+    ...(nextReadBlocks.inline.length || nextReadBlocks.end.length
+      ? {nextRead: {variant: nextReadBlocks.variant, inline: nextReadBlocks.inline, end: nextReadBlocks.end}}
+      : {}),
   });
   await d.shiftQueue(blogDir, topicId);
 

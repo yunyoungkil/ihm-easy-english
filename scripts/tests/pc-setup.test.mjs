@@ -16,8 +16,57 @@ test('실제 목록: 항목마다 확인 방법·저절로 해도 되는지·하
   const items = loadPcSetup(root);
   assert.ok(items.length >= 5);
   assert.deepEqual(validatePcSetup(items, {exists: (p) => existsSync(join(root, p))}), []);
-  // 저절로 하는 것은 되돌리기 쉬운 것만(설치·로그인은 사람이)
-  assert.deepEqual(items.filter((i) => i.auto).map((i) => i.id).sort(), ['desktop-icon', 'git-hooks']);
+  // 저절로 하는 것은 되돌리기 쉬운 것만: 검사 켜기·아이콘·무료 파이썬 도구(큰 설치·로그인은 사람이)
+  assert.deepEqual(items.filter((i) => i.auto).map((i) => i.id).sort(), ['desktop-icon', 'git-hooks', 'scenedetect', 'yt-dlp']);
+});
+
+test('pip로 까는 도구는 다른 PC와 저절로 맞춘다: auto=true이고 ensure-pip-tool로 PATH까지 잡는다(2026-12-12 대표님)', () => {
+  const pipItems = loadPcSetup(root).filter((i) => /pip install|ensure-pip-tool/.test(`${i.how || ''} ${JSON.stringify(i.fix || {})}`));
+  assert.ok(pipItems.length >= 2, 'yt-dlp·scenedetect가 목록에 있어야 한다');
+  const bad = pipItems.filter((i) => !(i.auto === true && i.fix?.cmd === 'node' && i.fix.args?.[0] === 'scripts/ensure-pip-tool.mjs' && i.fix.args?.[1]))
+    .map((i) => i.id);
+  assert.deepEqual(bad, [], `pip 도구는 auto:true + fix {node scripts/ensure-pip-tool.mjs <패키지>}로: ${bad.join(', ')}`);
+});
+
+test('ensure-pip-tool: PATH 비교는 대소문자·끝 \\ 무시, 붙일 때 원래 %변수% 글자를 보존, 모듈 이름 짐작', async () => {
+  const {pathHasDir, appendDir, guessModule} = await import('../ensure-pip-tool.mjs');
+  const dir = 'C:\\Users\\a\\AppData\\Roaming\\Python\\Python311\\Scripts';
+  assert.equal(pathHasDir(`%NVM_HOME%;${dir.toLowerCase()}\\`, dir, {win: true}), true);
+  assert.equal(pathHasDir('%NVM_HOME%;C:\\other', dir, {win: true}), false);
+  assert.equal(appendDir('%NVM_HOME%;C:\\other;', dir, {win: true}), `%NVM_HOME%;C:\\other;${dir}`);
+  assert.equal(appendDir(`${dir}`, dir, {win: true}), dir, '이미 있으면 그대로');
+  assert.equal(appendDir('', dir, {win: true}), dir);
+  assert.equal(guessModule('yt-dlp'), 'yt_dlp');
+  assert.equal(guessModule('scenedetect[opencv]'), 'scenedetect');
+});
+
+test('runPcSetup: 바로 하기가 PATH_ADD를 내면 같은 실행에서 PATH에 붙여 다시 확인하고, 뒤에서 설치 중이면 "시작함"으로 적는다', async () => {
+  const {applyPathHints} = await import('../pc-setup.mjs');
+  const env = {PATH: 'C:\\a'};
+  assert.deepEqual(applyPathHints('yt-dlp: 이미 설치됨\nPATH_ADD=C:\\py\\Scripts', env, {win: true}), ['C:\\py\\Scripts']);
+  assert.equal(env.PATH, 'C:\\py\\Scripts;C:\\a');
+  assert.deepEqual(applyPathHints('PATH_ADD=c:\\py\\scripts\\', env, {win: true}), [], '이미 있으면 다시 안 붙인다');
+
+  const items = [
+    {id: 'yt', name: '영상 받기', check: {type: 'command', cmd: 'yt', args: ['--version']}, auto: true, fix: {cmd: 'node', args: ['scripts/ensure-pip-tool.mjs', 'yt']}, how: 'node scripts/ensure-pip-tool.mjs yt'},
+    {id: 'sd', name: '장면 찾기', check: {type: 'command', cmd: 'sd'}, auto: true, optional: true, fix: {cmd: 'node', args: ['scripts/ensure-pip-tool.mjs', 'sd']}, how: 'node scripts/ensure-pip-tool.mjs sd'},
+  ];
+  let ytReady = false;
+  const exec = async (cmd, args) => {
+    if (cmd === 'node' && args[1] === 'yt') { ytReady = true; return {code: 0, out: 'yt: 이미 설치됨\nPATH_ADD=C:\\none-test-dir'}; }
+    if (cmd === 'node' && args[1] === 'sd') return {code: 0, out: 'sd: 설치를 뒤에서 시작함(다음 대화부터 잡힘)\nPATH_ADD=C:\\none-test-dir'};
+    if (cmd === 'yt') return ytReady ? {code: 0, out: '2026.10.26'} : {code: 1, out: 'not found'};
+    return {code: 1, out: 'not found'};
+  };
+  const savedPath = process.env.PATH;
+  try {
+    const st = await runPcSetup({projectDir: tmpdir(), items, exec, desktops: [], now: new Date('2026-12-12T09:00:00Z'), pc: 'PC-T'});
+    assert.deepEqual(st.fixed, ['영상 받기']);
+    assert.equal(st.items.yt.ok, true);
+    assert.equal(st.items.sd.ok, false);
+    assert.match(st.items.sd.note, /^바로 하기 시작함: sd: 설치를 뒤에서 시작함/);
+    assert.ok(!st.items.sd.note.includes('PATH_ADD='));
+  } finally { process.env.PATH = savedPath; }
 });
 
 test("도구에 'PC마다 한 번'이라고 적었으면 PC마다 할 일 목록(sources)에 올라 있어야 한다", () => {

@@ -153,3 +153,4 @@
 }
 ```
 (`fix`·`before-buy`는 `product`를 반드시 채운다. `info`만 `"product": null`. `heroImage`는 `info`를 포함한 모든 글에 반드시 채운다.)
+(선택 칸 `nextRead: [{"topicId": "후보 글 id", "line": "연결 문장 한 문장"}]` — 작업 정보에 "이어 읽기 문장" 후보가 있을 때만 쓴다. 문장만 쓰고 링크·주소는 쓰지 않는다.)

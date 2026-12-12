@@ -129,6 +129,21 @@
             "text": "12/12 대화에서 대표님과 논의해 등록. 대표님 방향: 한 자리 고정이 아니라 자리·연결 문장을 시험하며 만들고, 방문자가 늘 때를 대비해 작은 숫자부터 자동으로 돌리고, Clarity로 글 어느 구간이 문제인지 보고, 다음 글로 넘기는 장치로 전면 광고까지 살린다. AI 직언: 수익 크기는 방문자 수가 좌우하므로 장치는 가볍게(방문자마다 광고 바꾸기·자동 위치 조정은 안 만듦), 목표는 클릭률이 아니라 실제로 보인 비율. 대표님 결정 대기: 광고 단위 6개, 자동 광고 아래 띠·본문 배너 켤지, Clarity 설치.",
             "by": "AI",
             "at": "2026-12-12T17:30:00+09:00"
+          },
+          {
+            "text": "12/12 대화에서 대표님 진행 승인: 묶음마다 길 안내 → 만들면서 자동 시험 → 실제 블로그 반영 전 다른 AI 검수 1회(계정 위험·되돌릴 수 없는 사고·클릭/수익 하락만) → 실제 적용 → 2차 검수 없이 실전 숫자로 확인. 대표님 손이 필요 없는 묶음 2(다음 글 연결 문장)부터 시작.",
+            "by": "AI",
+            "at": "2026-12-12T16:55:56+09:00"
+          },
+          {
+            "text": "묶음 2 진행(12/12 저녁): 이어 읽기 장치 구현·자동 시험 통과(전체 1715 통과, 새 시험 15개+새벽 발행 4개). 가전 새벽 발행은 다음 글부터 자동으로 연결 블록을 넣고, 영어는 손 발행 때 plan→render로 쓴다(blog-operations.md 7절). 실제 블로그 기존 15편 반영은 다른 대화 검수 1회 뒤(제미나이 토큰 없어 클로드 새 대화). 실전 확인은 12/13 새벽 가전 발행(test-20261210-1). 묶음 3 Clarity는 대표님 가입 중.",
+            "by": "AI",
+            "at": "2026-12-12T17:42:17+09:00"
+          },
+          {
+            "text": "12/12 저녁: 대표님이 메모함에 가전·디지털 노트 블로그용 Clarity 코드를 올림(idea-2026-12-12-1b88c62017) → 묶음 3-1 대표님 몫 끝. 묶음 1·2 다음에 3-2부터 진행.",
+            "by": "AI",
+            "at": "2026-12-12T18:32:16+09:00"
           }
         ]
       }
@@ -14898,6 +14913,96 @@
           "evidence": "Playwright 400x844 및 1400x900 실글 HTML 렌더링 검사 통과(overflow:false, errors:0)"
         },
         "stageBodyNone": "S_REVIEW 본문 절차 변경 없이 단위 시험과 실화면 검증으로 완결됨"
+      }
+    }
+  },
+  {
+    "id": "2026-12-12-chat-pc-tool-parity-pip-auto",
+    "date": "2026-12-12",
+    "status": "applied",
+    "source": "chat",
+    "title": "대화 결정: 다른 PC와 도구는 명령 없이도 맞춘다 — 무료 파이썬 도구(영상 받기·장면 찾기)는 대화 시작 점검이 없으면 저절로 설치하고 명령 경로까지 잡는다",
+    "summary": "대표님 확정(2026-12-12): 노트북에 영상 받기 도구가 없어 지식서랍 캡처 그림이 0장이었다. 집 PC에는 있었다. PC 준비 목록은 12/12 새벽부터 \"설치 안 됨\"을 알고 있었지만 설치는 사람이 할 일로만 띄워 아무도 안 깔았다. 이제 무료 파이썬 도구는 저절로 깔고, 설치 폴더를 사용자 명령 경로에 넣는다.",
+    "why": "pip 사용자 설치는 명령을 사용자 Scripts 폴더에 두는데 이 폴더가 명령 경로에 없으면 프로그램이 도구를 못 찾는다(노트북 실측). 할 일 줄만 띄우면 다른 PC와 어긋난 채로 남는다.",
+    "currentAndGaps": [
+      "전: 영상 받기·장면 찾기 도구가 auto=false라 브리핑 할 일로만 떴다. 노트북은 둘 다 없음, 집 PC는 둘 다 있음.",
+      "전: 설치법이 pip 한 줄뿐이라 깔아도 명령 경로에 안 잡혔다."
+    ],
+    "proposal": [
+      "scripts/ensure-pip-tool.mjs: 사용자 Scripts 폴더를 사용자 명령 경로 끝에 붙이고(원래 %변수% 글자 보존·설정 바뀜 알림), 패키지가 없으면 pip 사용자 설치를 뒤에서 시작(대화 시작 훅 60초 안).",
+      "pc-setup.json: yt-dlp·scenedetect를 auto=true + 위 명령으로. pc-setup.mjs: 명령이 낸 PATH_ADD 줄을 같은 실행 PATH에 붙여 바로 다시 확인.",
+      "시험: pip 도구가 auto=true가 아니거나 다른 명령으로 깔면 npm test가 막는다."
+    ],
+    "tradeoffs": [
+      "PC에 깔렸는지는 PC마다 달라 npm test로 보지 않는다(한 PC만 실패해 커밋이 막히면 엉뚱한 곳에서 일이 멈춤). 대신 대화 시작 점검이 PC마다 보고, 시험은 목록 규칙만 지킨다.",
+      "큰 설치(ffmpeg 같은 winget 설치)와 로그인은 그대로 사람 할 일로 둔다.",
+      "이미 켜져 있던 대시보드 서버는 새 경로를 모르므로 다시 켜야 캡처가 된다."
+    ],
+    "relatedFiles": [
+      {
+        "path": "scripts/ensure-pip-tool.mjs",
+        "label": "무료 파이썬 도구 맞추기"
+      },
+      {
+        "path": "knowledge/pc-setup.json",
+        "label": "PC마다 할 일 목록"
+      },
+      {
+        "path": "scripts/pc-setup.mjs",
+        "label": "대화 시작 PC 점검"
+      }
+    ],
+    "linkItems": [
+      {
+        "id": "pip-tools-auto-install",
+        "label": "✅ PC끼리 무료 파이썬 도구 저절로 맞추기"
+      }
+    ],
+    "suggestedLinks": [
+      {
+        "itemId": "pip-tools-auto-install",
+        "stageId": "S_REVIEW"
+      }
+    ],
+    "mindmapMd": "# 12/12 PC끼리 도구 맞추기\n## 문제\n- 노트북에 영상 받기 도구 없음\n- 집 PC엔 있음\n- 점검은 알았지만 할 일로만 띄움\n## 해결\n- 무료 파이썬 도구는 저절로 설치\n- 설치 폴더를 명령 경로에 넣기\n- 같은 실행에서 바로 다시 확인\n## 그대로 사람 몫\n- 큰 설치·로그인",
+    "comments": {},
+    "appliedItems": {
+      "pip-tools-auto-install": {
+        "state": "active",
+        "note": "무료 파이썬 도구는 대화 시작 점검이 없으면 저절로 설치·명령 경로 설정",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/pc-setup.test.mjs",
+              "has": "pip로 까는 도구는 다른 PC와 저절로 맞춘다"
+            },
+            {
+              "path": "scripts/tests/pc-setup.test.mjs",
+              "has": "runPcSetup: 바로 하기가 PATH_ADD를 내면"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "knowledge/pc-setup.json",
+            "has": "scripts/ensure-pip-tool.mjs"
+          },
+          {
+            "path": "scripts/pc-setup.mjs",
+            "has": "export function applyPathHints("
+          },
+          {
+            "path": "scripts/ensure-pip-tool.mjs",
+            "has": "export function appendDir("
+          }
+        ],
+        "stageBodyNone": "단계 본문 절차는 그대로이고, 결과는 지도 PC별 준비 상태 판(knowledge/activity/<PC>.setup.json)에 보인다",
+        "verify": {
+          "kind": "real",
+          "at": "2026-12-12",
+          "evidence": "노트북 DESKTOP-GPI3LM1: 도구를 못 찾는 상태에서 runPcSetup이 ensure-pip-tool을 돌려 fixed [\"영상 받기 도구(yt-dlp)\"], yt-dlp 2026.10.26·PySceneDetect 0.7.4 확인, 새 셸에서 사용자 PATH로 yt-dlp 실행됨, 사용자 PATH 종류 ExpandString 유지"
+        }
       }
     }
   }

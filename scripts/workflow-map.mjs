@@ -930,6 +930,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/git-lock.mjs', label: '공용 깃 실행 잠금(동시 실행 충돌 차단)'},
       {path: 'scripts/pc-sync.mjs', label: 'PC 2대 대용량 자료·대화 공유 및 공식 폐기 명부(npm run pc-sync)'},
       {path: 'scripts/pc-setup.mjs', label: 'PC 준비 상태 점검 및 미감지 일치 검사 · AI 개인 훅·훅이 실제로 도는지(묶음 6)'},
+      {path: 'scripts/ensure-pip-tool.mjs', label: 'PC끼리 무료 파이썬 도구 맞추기(영상 받기·장면 찾기 저절로 설치·명령 경로, 12/12)'},
       {path: 'scripts/loop-report.mjs', label: '새벽 루프 결과 PC 공유본'},
       {path: 'scripts/growth-rules.mjs', label: '성장 규칙·시작 안내 문구'},
       {path: 'scripts/repair-records.mjs', label: '수리 근거 기록·자동 판정'},

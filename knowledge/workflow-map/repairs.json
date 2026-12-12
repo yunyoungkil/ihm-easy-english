@@ -675,6 +675,29 @@
           "scripts/tests/agent-concurrency-guard.test.mjs"
         ]
       }
+    },
+    {
+      "id": "rep-20261212-discussion-mindmap-flowchart",
+      "stage": "S_REVIEW",
+      "relatedStages": [],
+      "memoId": "bug-20261211-2",
+      "discussionNoneReason": "반영 완료 논의 3건의 그림 형식만 고침 — 진행 중 논의 내용과 무관",
+      "symptom": "연결 지도 논의 과정에서 반영 완료 논의 3건(organic-engine·system-sync·gemini-parity)의 그림이 빈 칸으로 나옴",
+      "cause": "화면은 마크맵(제목·목록 마크다운)으로 그리는데 세 논의 그림이 흐름도(flowchart) 형식이었음. 12/11 저장 검사는 새로 올리거나 바꾼 논의만 봐서 옛 논의는 남아 있었음",
+      "fix": {
+        "commits": [
+          "10d89bf5"
+        ],
+        "files": [
+          "knowledge/workflow-map/discussions.json"
+        ]
+      },
+      "verify": {
+        "type": "test",
+        "files": [
+          "scripts/tests/commit-guard.test.mjs"
+        ]
+      }
     }
   ]
 }

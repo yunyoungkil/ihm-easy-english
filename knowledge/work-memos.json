@@ -4117,6 +4117,22 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": ""
+    },
+    {
+      "id": "time-20261212-3",
+      "task": "EP31 쇼츠 7일 성과 정산",
+      "estimateMin": [
+        20,
+        40
+      ],
+      "startedAt": "2026-12-12T14:45:31+09:00",
+      "endedAt": "2026-12-12T14:50:22+09:00",
+      "actualMin": 5,
+      "memoId": "",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
     }
   ],
   "ideaComments": {

@@ -929,7 +929,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/safe-pull.mjs', label: '안전하게 받기(npm run pull)'},
       {path: 'scripts/git-lock.mjs', label: '공용 깃 실행 잠금(동시 실행 충돌 차단)'},
       {path: 'scripts/pc-sync.mjs', label: 'PC 2대 대용량 자료·대화 공유 및 공식 폐기 명부(npm run pc-sync)'},
-      {path: 'scripts/pc-setup.mjs', label: 'PC 준비 상태 점검 및 미감지 일치 검사'},
+      {path: 'scripts/pc-setup.mjs', label: 'PC 준비 상태 점검 및 미감지 일치 검사 · AI 개인 훅·훅이 실제로 도는지(묶음 6)'},
       {path: 'scripts/loop-report.mjs', label: '새벽 루프 결과 PC 공유본'},
       {path: 'scripts/growth-rules.mjs', label: '성장 규칙·시작 안내 문구'},
       {path: 'scripts/repair-records.mjs', label: '수리 근거 기록·자동 판정'},
@@ -939,6 +939,9 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/model-gate.mjs', label: '모델·강도 문지기 훅(길 안내 도장·기준 미달 막기·안내판)'},
       {path: 'scripts/report-check.mjs', label: '답이 끝날 때 브리핑·작업 보고 틀 검사 훅(빠진 것만 한 번 되돌림)'},
       {path: 'scripts/agy-compact-watch.mjs', label: '제미나이 대화 압축 흔적을 알아채 열린 메모·하던 일 쪽지 다시 넣는 훅(묶음 2-2)'},
+      {path: 'scripts/ai-pair-ledger.mjs', label: '클로드·제미나이 짝 장부 검사·두 훅 설정 자동 생성·공용 규칙 문서 점검(묶음 1·3)'},
+      {path: 'scripts/work-note.mjs', label: '하던 일 쪽지·상대 AI 대화 기록 읽기·넘겨받기(npm run note, 묶음 5)'},
+      {path: 'scripts/agent-concurrency-guard.mjs', label: '보조 에이전트 동시 실행 2명 상한 훅(클로드 Agent·제미나이 invoke_subagent, 묶음 2)'},
     ],
     checks: [
       '공통 규칙 문서 190줄·22KB·실수 정원 10개 상한(AGENTS.md)',

@@ -377,6 +377,344 @@
             "text": "12/12 남은 것 정리: 묶음 1~6·8 끝(✅ 표시). 마감 조건 3가지 — ① 제미나이 쪽 실전 확인 5건(제미나이 새 대화 1번, 붙여 넣을 글 handoff/2026-12-12.md) ② 묶음 7 양방향 넘겨받기 훈련(제미나이 토큰 필요·대표님 약 10분, 묶음 5 실전 확인 test-20261211-7도 여기서 같이 닫힘) ③ AI가 반영 항목(붙인 곳·검사 코드·실전 근거) 기록 → 자동 마감. 집 PC 새벽 루프의 PC 점검 칸은 12/13 새벽 자동.",
             "by": "AI",
             "at": "2026-12-12T15:04:22+09:00"
+          },
+          {
+            "text": "12/12 마감 기록 미리 씀: 묶음 1~6·8 반영 항목(붙인 곳·검사 코드·실전 근거·단계 본문) 7개 기록, 지도 검사 빠짐 0. 묶음 1은 실전 끝(일부러 한쪽 훅 설정만 고친 커밋이 '[AI 짝 어긋남]'으로 막힘 확인), 나머지 6개는 열린 시험 메모에 연결. 지도 검수 단계 도구 목록에 빠져 있던 짝 장부·넘겨받기·동시 실행 막기 도구 3개 추가. 남은 것: 제미나이 실전 확인 묶음 + 묶음 7 훈련 → 묶음 7 반영 항목 쓰면 자동 마감.",
+            "by": "AI",
+            "at": "2026-12-12T15:37:24+09:00"
+          }
+        ]
+      }
+    },
+    "appliedItems": {
+      "par-1-ledger": {
+        "state": "active",
+        "note": "짝 장부(knowledge/ai-pair-ledger.json) 한 장에서 두 AI 훅 설정을 자동 생성(npm run ai-pair -- --write). 장부와 다르거나 빈칸·이유 없는 해당 없음이면 커밋이 막힘",
+        "wiredIn": [
+          {
+            "path": "scripts/ai-pair-ledger.mjs",
+            "has": "function buildAgentHooks"
+          },
+          {
+            "path": "scripts/ai-pair-ledger.mjs",
+            "has": "function validateLedger"
+          },
+          {
+            "path": "scripts/commit-guard.mjs",
+            "has": "function findAiPairProblems"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/ai-pair-ledger.test.mjs",
+              "has": "validateLedger"
+            },
+            {
+              "path": "scripts/tests/commit-guard.test.mjs",
+              "has": "findAiPairProblems"
+            }
+          ]
+        },
+        "verify": {
+          "kind": "real",
+          "evidence": "12/12 실전: .agents/hooks.json 숫자 하나만 일부러 바꿔 git commit → 커밋 검사가 \"[AI 짝 어긋남] .agents/hooks.json 훅이 장부(knowledge/ai-pair-ledger.json)와 다릅니다\"로 막음, 되돌린 뒤 node scripts/ai-pair-ledger.mjs → \"훅 13줄 · 문서 10줄 · 두 설정 일치\". 12/11 제미나이 Neon 검사 1회(test-20261211-1) 지적 2건 고침 41c46be7"
+        },
+        "stageBody": [
+          {
+            "stage": "S_REVIEW",
+            "has": "scripts/ai-pair-ledger.mjs"
+          }
+        ]
+      },
+      "par-2-gemini-fill": {
+        "state": "active",
+        "note": "제미나이가 못 하는 기능을 목적으로 짝지음: 압축 흔적 감시(agy-compact-watch)·멈춤 훅 인수인계 답끝 줄·보조 동시 실행 막기(invoke_subagent)·커밋 서명과 실제 모델 대조",
+        "wiredIn": [
+          {
+            "path": "scripts/agy-compact-watch.mjs",
+            "has": "function checkCompaction"
+          },
+          {
+            "path": "scripts/commit-guard.mjs",
+            "has": "function findSignatureModelProblems"
+          },
+          {
+            "path": "scripts/agent-concurrency-guard.mjs",
+            "has": "invoke_subagent"
+          },
+          {
+            "path": "scripts/handoff-auto.mjs",
+            "has": "답끝"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/agy-compact-watch.test.mjs",
+              "has": "checkCompaction"
+            },
+            {
+              "path": "scripts/tests/commit-guard.test.mjs",
+              "has": "findSignatureModelProblems"
+            },
+            {
+              "path": "scripts/tests/agent-concurrency-guard.test.mjs",
+              "has": "invoke_subagent"
+            },
+            {
+              "path": "scripts/tests/handoff-auto.test.mjs",
+              "has": "답끝"
+            }
+          ]
+        },
+        "verify": {
+          "kind": "pending",
+          "memo": "test-20261211-8"
+        },
+        "stageBody": [
+          {
+            "stage": "S_REVIEW",
+            "has": "scripts/agy-compact-watch.mjs"
+          }
+        ]
+      },
+      "par-3-rules-memory": {
+        "state": "active",
+        "note": "공통 규칙은 AGENTS.md, 두 AI 공용 규칙·기억은 .agents/rules/(common-context.md·shared-memory.md, 기억 상한 16,000바이트), 클로드 전용 기억은 장부 onlyFiles. 안 옮긴 클로드 기억은 브리핑에 뜸(12/12 노트북 18개 정리 03c1652b)",
+        "wiredIn": [
+          {
+            "path": "scripts/ai-pair-ledger.mjs",
+            "has": "function checkRuleDocs"
+          },
+          {
+            "path": "scripts/ai-pair-ledger.mjs",
+            "has": "function unmovedClaudeMemories"
+          },
+          {
+            "path": "CLAUDE.md",
+            "has": "@.agents/rules/shared-memory.md"
+          },
+          {
+            "path": ".agents/rules/shared-memory.md",
+            "has": "두 AI 공용 기억"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/ai-pair-ledger.test.mjs",
+              "has": "checkRuleDocs"
+            },
+            {
+              "path": "scripts/tests/ai-pair-ledger.test.mjs",
+              "has": "unmovedClaudeMemories"
+            }
+          ]
+        },
+        "verify": {
+          "kind": "pending",
+          "memo": "test-20261211-6"
+        },
+        "stageBody": [
+          {
+            "stage": "S_REVIEW",
+            "has": "공용 규칙 문서 점검"
+          }
+        ]
+      },
+      "par-4-report-frame": {
+        "state": "active",
+        "note": "브리핑 재료 받는 길 하나로(시작 훅 실패 시 한 번 더·마지막 성공 재료), 두 AI 멈춤 훅이 답 끝 보고 틀 검사 — 빠진 칸만 한 번 되돌림(12/12 클로드 편집기 창 실전 확인)",
+        "wiredIn": [
+          {
+            "path": "scripts/report-check.mjs",
+            "has": "function decideStop"
+          },
+          {
+            "path": "scripts/report-check.mjs",
+            "has": "function checkWorkReport"
+          },
+          {
+            "path": ".claude/settings.json",
+            "has": "report-check.mjs"
+          },
+          {
+            "path": ".agents/hooks.json",
+            "has": "report-check.mjs"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/report-check.test.mjs",
+              "has": "decideStop"
+            },
+            {
+              "path": "scripts/tests/report-check.test.mjs",
+              "has": "checkWorkReport"
+            }
+          ]
+        },
+        "verify": {
+          "kind": "pending",
+          "memo": "test-20261211-5"
+        },
+        "stageBody": [
+          {
+            "stage": "S_REVIEW",
+            "has": "scripts/report-check.mjs"
+          }
+        ]
+      },
+      "par-5-takeover": {
+        "state": "active",
+        "note": "한도·오류로 멈추면 하던 일 쪽지(knowledge/handoff/work-notes/), 다음 대화 시작 훅이 상대 AI 기록을 읽어 쪽지를 쓰고 안내판에 넘겨받을 일로 띄움, npm run note -- done으로 닫음",
+        "wiredIn": [
+          {
+            "path": "scripts/work-note.mjs",
+            "has": "function handleStopFailure"
+          },
+          {
+            "path": "scripts/work-note.mjs",
+            "has": "function findOtherConversation"
+          },
+          {
+            "path": ".agents/rules/common-context.md",
+            "has": "다른 AI가 하다 멈춘 일 넘겨받기"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/work-note.test.mjs",
+              "has": "handleStopFailure"
+            },
+            {
+              "path": "scripts/tests/work-note.test.mjs",
+              "has": "findOtherConversation"
+            }
+          ]
+        },
+        "verify": {
+          "kind": "pending",
+          "memo": "test-20261211-7"
+        },
+        "stageBody": [
+          {
+            "stage": "S_REVIEW",
+            "has": "scripts/work-note.mjs"
+          }
+        ]
+      },
+      "par-6-pc-daily": {
+        "state": "active",
+        "note": "새벽 루프 pcSetup 단계: 장부 밖 개인 훅·허용 목록 밖 플러그인 훅(allowedPluginHooks)·두 AI 훅이 이 PC에서 실제로 도는지(tmp/ai-hook-seen.json). 어긋나면 지도 맨 위 AI 짝 어긋남",
+        "wiredIn": [
+          {
+            "path": "scripts/pc-setup.mjs",
+            "has": "function findPluginHooks"
+          },
+          {
+            "path": "scripts/pc-setup.mjs",
+            "has": "function recordHookSeen"
+          },
+          {
+            "path": "scripts/daily-loop.mjs",
+            "has": "'pcSetup'"
+          },
+          {
+            "path": "knowledge/pc-setup.json",
+            "has": "ai-hooks-firing"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/pc-setup.test.mjs",
+              "has": "findPluginHooks"
+            },
+            {
+              "path": "scripts/tests/pc-setup.test.mjs",
+              "has": "recordHookSeen"
+            },
+            {
+              "path": "scripts/tests/daily-loop.test.mjs",
+              "has": "pcSetup"
+            }
+          ]
+        },
+        "verify": {
+          "kind": "pending",
+          "memo": "test-20261212-1"
+        },
+        "stageBody": [
+          {
+            "stage": "S_REVIEW",
+            "has": "AI 개인 훅·훅이 실제로 도는지"
+          }
+        ]
+      },
+      "par-8-model-tier": {
+        "state": "active",
+        "note": "모델 분업 기준표(knowledge/model-tiers.json)·대화 기록에서 모델·강도 읽기·길 안내 한 장(npm run route)·문지기 훅 도장과 기준 미달 막기·안내판·도장 없는 아래 모델 커밋 막기",
+        "wiredIn": [
+          {
+            "path": "scripts/model-gate.mjs",
+            "has": "function decideTool"
+          },
+          {
+            "path": "scripts/model-stamp.mjs",
+            "has": "function readClaudeCurrent"
+          },
+          {
+            "path": "scripts/route-slip.mjs",
+            "has": "function createSlip"
+          },
+          {
+            "path": "scripts/commit-guard.mjs",
+            "has": "function findLowerModelSlipProblems"
+          },
+          {
+            "path": "knowledge/model-tiers.json",
+            "has": "xhigh"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/model-gate.test.mjs",
+              "has": "decideTool"
+            },
+            {
+              "path": "scripts/tests/model-stamp.test.mjs",
+              "has": "readClaudeCurrent"
+            },
+            {
+              "path": "scripts/tests/route-slip.test.mjs",
+              "has": "createSlip"
+            },
+            {
+              "path": "scripts/tests/commit-guard.test.mjs",
+              "has": "findLowerModelSlipProblems"
+            }
+          ]
+        },
+        "verify": {
+          "kind": "pending",
+          "memo": "test-20261211-2"
+        },
+        "stageBody": [
+          {
+            "stage": "S_REVIEW",
+            "has": "scripts/route-slip.mjs"
           }
         ]
       }

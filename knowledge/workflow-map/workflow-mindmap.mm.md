@@ -5,7 +5,7 @@ markmap:
 ---
 
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
-# 전체 운영 연결 지도 (2026-12-12 13:39 KST)
+# 전체 운영 연결 지도 (2026-12-12 15:31 KST)
 
 ## 🔁 유튜브 영상 루프 (Y1 → Y2 → Y3 → Y3-검수 → Y4 → Y4-검수 → Y5-검수 → Y5 → Y6)
 ### 🧭 시작: 새 편 기획을 시작할 때 · 재료는 매일 새벽 1시 자동 수집
@@ -1214,7 +1214,7 @@ markmap:
   - [🟢 가동 ✅] ④ 자동 시험 + 모바일/PC 실화면 비교 — ④ 디자인 토큰 중복 차단 자동 시험 + 400px 모바일/1400px PC 기존 글 깨짐 0건 검증
 - 붙는 스킬 (1)
   - 위키 정리(wiki-maintenance) (`wiki-maintenance/SKILL.md`)
-- 돌아가는 도구 (28)
+- 돌아가는 도구 (31)
   - 저장 전 안전 검사 (`commit-guard.mjs`)
   - 지식·스킬 거버넌스 검사 (`lint-knowledge.mjs`)
   - 데이터 소비 지도 시험 (`data-consumption-map.test.mjs`)
@@ -1233,7 +1233,7 @@ markmap:
   - 안전하게 받기(npm run pull) (`safe-pull.mjs`)
   - 공용 깃 실행 잠금(동시 실행 충돌 차단) (`git-lock.mjs`)
   - PC 2대 대용량 자료·대화 공유 및 공식 폐기 명부(npm run pc-sync) (`pc-sync.mjs`)
-  - PC 준비 상태 점검 및 미감지 일치 검사 (`pc-setup.mjs`)
+  - PC 준비 상태 점검 및 미감지 일치 검사 · AI 개인 훅·훅이 실제로 도는지(묶음 6) (`pc-setup.mjs`)
   - 새벽 루프 결과 PC 공유본 (`loop-report.mjs`)
   - 성장 규칙·시작 안내 문구 (`growth-rules.mjs`)
   - 수리 근거 기록·자동 판정 (`repair-records.mjs`)
@@ -1243,6 +1243,9 @@ markmap:
   - 모델·강도 문지기 훅(길 안내 도장·기준 미달 막기·안내판) (`model-gate.mjs`)
   - 답이 끝날 때 브리핑·작업 보고 틀 검사 훅(빠진 것만 한 번 되돌림) (`report-check.mjs`)
   - 제미나이 대화 압축 흔적을 알아채 열린 메모·하던 일 쪽지 다시 넣는 훅(묶음 2-2) (`agy-compact-watch.mjs`)
+  - 클로드·제미나이 짝 장부 검사·두 훅 설정 자동 생성·공용 규칙 문서 점검(묶음 1·3) (`ai-pair-ledger.mjs`)
+  - 하던 일 쪽지·상대 AI 대화 기록 읽기·넘겨받기(npm run note, 묶음 5) (`work-note.mjs`)
+  - 보조 에이전트 동시 실행 2명 상한 훅(클로드 Agent·제미나이 invoke_subagent, 묶음 2) (`agent-concurrency-guard.mjs`)
 - 끌어오는 데이터 (입력 5 · 출력 1)
   - 입력: 매일 루프 실행 기록(루프 건강 점검) (`daily-loop.json`)
   - 입력: 매일 루프 실행 기록 PC 공유본(다른 PC가 지난 새벽 결과를 봄) (`daily-loop-shared.json`)

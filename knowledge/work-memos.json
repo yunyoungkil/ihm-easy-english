@@ -2861,6 +2861,71 @@
           "text": "노트북(GPI3LM1) AI에게: 이 PC에서 다음 대화를 열면 시작 받기가 data/youtube 충돌을 원격 것으로 맞추고 백업했을 수 있다(백업은 %LOCALAPPDATA%/ihm-easy-english/pull-backup, 최근 10회만 남음). 노트북에서 12/12 낮에 쌓은 조사탭 몫 — 가져오기 기록 1회분(studio-import-log.json runs), 분석 대기 약 10편(competitor-hub-v2/pending.json), 장부 변경(ledger.json), 새 분석 파일(items/*.json) — 이 원격에 없으면 백업·작업 폴더에서 영상 번호별로 합쳐 올린다(덮어쓰기 금지). 다 올렸으면 이 코멘트에 결과를 단다.",
           "by": "AI",
           "at": "2026-12-12T22:23:28+09:00"
+        },
+        {
+          "text": "12/12 밤 대표님 결정 '1번 지금, 2번 논의로'. 1번 고침: 조사탭 가져오기가 끝나면 '넣었음' 기록을 그 자리에서 올림(다른 PC가 먼저 올려 막히면 한 번 받고 다시). 연습 저장소 두 개로 바로 올림·막힌 뒤 다시 올림 둘 다 통과, npm test 1742/0. 실전 확인은 test-20261212-4. 2번(대기 목록·장부·분석 결과 합치기 + 브리핑 수집 한 번만)은 논의 2026-12-12-plan-two-pc-data-merge로 옮김. 노트북 12/12 몫 살리기는 그 논의 1-3.",
+          "by": "AI",
+          "at": "2026-12-12T22:33:34+09:00"
+        }
+      ]
+    },
+    {
+      "id": "test-20261212-3",
+      "kind": "test",
+      "title": "새벽 자동 루프·안전 동기화 실전 실행 확인",
+      "detail": "새벽 자동 루프·안전 동기화 실전 실행 확인",
+      "stageIds": [
+        "S_REVIEW",
+        "Y1"
+      ],
+      "createdAt": "2026-12-12T22:29:23+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Gemini 4 Neon",
+      "source": "auto-test:daily-loop",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "checkOn": "2026-12-13",
+      "route": "now",
+      "comments": [
+        {
+          "text": "실전 위험 구역(daily-loop) 변경으로 자동 생성됨. 다음 정상 실행 확인 시 근거와 함께 자동 마감됩니다.",
+          "by": "AI",
+          "at": "2026-12-12T22:29:23+09:00"
+        }
+      ],
+      "autoZone": "daily-loop",
+      "autoClose": {
+        "kind": "daily-loop-step",
+        "steps": [
+          "codePull",
+          "workflowMap",
+          "tests"
+        ]
+      }
+    },
+    {
+      "id": "test-20261212-4",
+      "kind": "test",
+      "title": "다음 실제 조사탭 가져오기 때 '넣었음' 기록이 바로 올라가고, 다른 PC 브리핑이 오늘 조사탭을 다시 달라지 않는지",
+      "detail": "bug-20261212-10 1번 수리 실전 확인. 볼 것: 가져오기 출력 끝 '가져오기 기록 올림' 줄, 원격에 'PC 기록 자동 올림: 조사탭 가져오기 기록' 커밋, 그날 다른 PC 첫 브리핑에 1단계 요청문 대신 '오늘 조사탭 함(PC·시각)' 줄.",
+      "stageIds": [
+        "Y1"
+      ],
+      "createdAt": "2026-12-12T22:29:35+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "checkOn": "2026-12-13",
+      "route": "now",
+      "comments": [
+        {
+          "text": "어떻게: 다음 조사탭 가져오기 때 출력 줄과 원격 커밋을 보고, 그날 다른 PC 첫 브리핑에서 요청문이 안 나오면 닫는다. 연습용 저장소 두 개로 바로 올림·다른 PC가 먼저 올려 막힌 뒤 다시 올림 둘 다 통과함(12/12 22시).",
+          "by": "AI",
+          "at": "2026-12-12T22:29:35+09:00"
         }
       ]
     }
@@ -4500,6 +4565,22 @@
       "actualMin": 48,
       "memoId": "",
       "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
+    },
+    {
+      "id": "time-20261212-14",
+      "task": "조사탭 넣었음 기록 바로 올리기(bug-20261212-10 1번)",
+      "estimateMin": [
+        20,
+        40
+      ],
+      "startedAt": "2026-12-12T22:25:06+09:00",
+      "endedAt": "2026-12-12T22:33:34+09:00",
+      "actualMin": 8,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": ""

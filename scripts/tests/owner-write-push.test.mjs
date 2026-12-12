@@ -296,3 +296,28 @@ test('하던 일 쪽지(묶음 5 검사 지적 2): PC-A가 만든 쪽지를 PC-B
     assert.match(readFileSync(join(t.a, rel), 'utf8'), /- 상태: 닫힘 · .* · `PC-B에서 시험 돌려 이어서 끝냄`/);
   } finally { t.cleanup(); }
 });
+
+test('조사탭 가져오기 기록은 그 자리에서 그 파일만 올라간다 — 다른 PC 브리핑이 오늘 조사탭을 다시 달라고 하지 않게(bug-20261212-10)', async () => {
+  const {SHARED_RECORD_FILES} = await import('../owner-write-push.mjs');
+  const {STUDIO_IMPORT_LOG_REL} = await import('../import-studio-research.mjs');
+  assert.ok(SHARED_RECORD_FILES.includes(STUDIO_IMPORT_LOG_REL), '가져오기 기록 경로가 두 파일에서 어긋나면 안 된다');
+  const entry = {kind: '조사탭 가져오기 기록', file: STUDIO_IMPORT_LOG_REL};
+  assert.deepEqual(resolveTargetPushFiles({entry, pc: 'PC-X'}), [STUDIO_IMPORT_LOG_REL]);
+  // 올리지 못해 남은 기록도 다음 대화 시작 때 다시 올라간다
+  assert.ok(resolveTargetPushFiles({pendingItems: [entry], pc: 'PC-X'}).includes(STUDIO_IMPORT_LOG_REL));
+
+  const t = setup();
+  try {
+    mkdirSync(join(t.a, dirname(STUDIO_IMPORT_LOG_REL)), {recursive: true});
+    writeFileSync(join(t.a, STUDIO_IMPORT_LOG_REL), '{"runs":[{"at":"2026-12-12T02:30:00.000Z","pc":"PC-X"}]}\n');
+    writeFileSync(join(t.a, 'scripts/other.mjs'), 'ai half-done work\n');
+    const r = await pushOwnerWrites({projectDir: t.a, entry, pc: 'PC-X'});
+    assert.deepEqual([r.ok, r.committed, r.pushed], [true, true, true]);
+    const files = git(t.remote, 'show', '--name-only', '--format=%s', 'main').trim().split(/\r?\n/);
+    assert.match(files[0], /^PC 기록 자동 올림: 조사탭 가져오기 기록 \(studio-import-log\.json\)/);
+    assert.deepEqual(files.slice(1).filter(Boolean), [STUDIO_IMPORT_LOG_REL]);
+    assert.match(git(t.a, 'status', '--porcelain'), /scripts\/other\.mjs/); // 하던 일은 그대로 남는다
+    git(t.b, 'pull', '-q');
+    assert.match(readFileSync(join(t.b, STUDIO_IMPORT_LOG_REL), 'utf8'), /PC-X/); // 다른 PC는 받으면 오늘 기록을 본다
+  } finally { t.cleanup(); }
+});

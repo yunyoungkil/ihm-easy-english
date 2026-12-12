@@ -262,3 +262,32 @@ test('가져오기 실행: 새 영상은 분석 대기 목록에 넣고(분석 �
     rmSyncFs(root, {recursive: true, force: true});
   }
 });
+
+test('가져오기 기록 올리기: 바로 올리고, 다른 PC가 먼저 올려 막히면 한 번 받고 다시 올린다(bug-20261212-10)', async () => {
+  const {pushImportRecord, STUDIO_IMPORT_LOG_REL} = await import('../import-studio-research.mjs');
+  const fake = (results) => {
+    const calls = {push: [], pull: 0};
+    return {
+      calls,
+      push: async (opts) => { calls.push.push(opts); return results.shift(); },
+      pull: async () => { calls.pull += 1; return {ok: true}; },
+    };
+  };
+  // 1) 한 번에 올라감 — 받기는 하지 않는다
+  let f = fake([{ok: true, pushed: true, committed: true}]);
+  let r = await pushImportRecord({projectDir: 'P', push: f.push, pull: f.pull});
+  assert.deepEqual([r.ok, r.pushed, r.retried, f.calls.pull], [true, true, false, 0]);
+  assert.deepEqual(f.calls.push[0], {projectDir: 'P', entry: {kind: '조사탭 가져오기 기록', file: STUDIO_IMPORT_LOG_REL}});
+  // 2) 푸시가 막힘 → 한 번 받고, 남은 기록(방금 커밋 포함)을 다시 올린다
+  f = fake([{ok: false, stage: 'push', error: 'rejected'}, {ok: true, pushed: true, committed: false}]);
+  r = await pushImportRecord({projectDir: 'P', push: f.push, pull: f.pull});
+  assert.deepEqual([r.ok, r.pushed, r.retried, f.calls.pull, f.calls.push.length], [true, true, true, 1, 2]);
+  assert.deepEqual(f.calls.push[1], {projectDir: 'P'});
+  // 3) 커밋부터 실패하면 받지 않는다(받아도 풀리지 않는다)
+  f = fake([{ok: false, stage: 'commit', error: 'hook'}]);
+  r = await pushImportRecord({projectDir: 'P', push: f.push, pull: f.pull});
+  assert.deepEqual([r.ok, r.stage, r.retried, f.calls.pull], [false, 'commit', false, 0]);
+  // 4) 예외가 나도 가져오기를 깨뜨리지 않는다
+  r = await pushImportRecord({projectDir: 'P', push: async () => { throw new Error('boom'); }, pull: f.pull});
+  assert.deepEqual([r.ok, r.stage, r.error], [false, 'exception', 'boom']);
+});

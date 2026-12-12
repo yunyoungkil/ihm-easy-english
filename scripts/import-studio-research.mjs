@@ -47,6 +47,26 @@ export function recordStudioImportRun(projectDir, run) {
   }
 }
 
+export const STUDIO_IMPORT_PUSH_KIND = '조사탭 가져오기 기록';
+
+/**
+ * 가져오기 기록을 그 자리에서 올린다(2026-12-12 bug-20261212-10: 노트북에서 쌓은 기록이 집 PC 새벽 동기화 때만 올라가
+ * 다른 PC 브리핑이 '오늘 조사탭 아직'으로 보고 또 달라고 했다). 다른 PC가 먼저 올려 푸시가 막히면 한 번 받고 다시 올린다.
+ * 그래도 못 올리면 owner-write-push의 '안 올린 기록'으로 남아 다음 대화 시작 때 다시 올라간다. 던지지 않는다.
+ * push = owner-write-push.mjs pushOwnerWrites, pull = safe-pull.mjs safePull (시험은 가짜를 넣는다).
+ */
+export async function pushImportRecord({projectDir, push, pull}) {
+  try {
+    const first = await push({projectDir, entry: {kind: STUDIO_IMPORT_PUSH_KIND, file: STUDIO_IMPORT_LOG_REL}});
+    if (first?.ok || first?.stage !== 'push') return {...first, retried: false};
+    await pull({projectDir, redrawMap: false});
+    const second = await push({projectDir}); // 남은 기록(방금 만든 커밋 포함)을 다시 올린다
+    return {...second, retried: true};
+  } catch (err) {
+    return {ok: false, stage: 'exception', error: err.message, retried: false};
+  }
+}
+
 /**
  * 허브 실행 함수를 감싸 분석 길잡이(AI 사용량 확인 결과)를 한 번만 만들어 매 묶음에 이어 쓰게 한다(daily-loop 처리 방식과 같음).
  * 묶음마다 새로 만들면 클로드 사용량 확인이 묶음 수만큼 반복된다.
@@ -316,4 +336,11 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const brokenLog = unreadable.map((u) => ({file: u.file, kind: u.kind, label: u.label, title: u.title}));
   const rec = recordStudioImportRun(projectDir, {at: new Date().toISOString(), pc: os.hostname(), files: files.length, saved: 0, updated: upd.updated, pending: queued, deleted, broken: brokenLog});
   if (!rec.ok) console.log(`가져오기 기록을 못 남김: ${rec.error}`);
+  else {
+    const [{pushOwnerWrites}, {safePull}] = await Promise.all([import('./owner-write-push.mjs'), import('./safe-pull.mjs')]);
+    const up = await pushImportRecord({projectDir, push: pushOwnerWrites, pull: safePull});
+    console.log(up.ok
+      ? `가져오기 기록 올림${up.pushed ? '' : `(${up.skipped || '올릴 것 없음'})`} — 다른 PC 브리핑도 오늘 조사탭을 한 것으로 봅니다.`
+      : `가져오기 기록을 못 올림(${up.stage}: ${up.error}) — 다음 대화 시작 때 다시 올립니다.`);
+  }
 }

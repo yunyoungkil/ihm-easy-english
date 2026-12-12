@@ -34,8 +34,15 @@ export const OWNER_WRITE_COMPANIONS = Object.freeze({
  * 대표님 글과 같은 길로 올라간다.
  */
 export const pcOwnFiles = (pc = hostname()) => [activityFileRel(pc), activityFileRel(pc).replace(/[.]jsonl$/, '.setup.json')];
+/**
+ * 두 PC가 같이 보는 '오늘 했음' 기록(2026-12-12 bug-20261212-10): 노트북에서 쌓은 조사탭 가져오기 기록이 집 PC 새벽 동기화 때만
+ * 올라가서, 다른 PC 브리핑이 '오늘 조사탭 아직'으로 보고 또 달라고 했다. 만든 PC가 그 자리에서 올린다.
+ * 경로는 import-studio-research.mjs STUDIO_IMPORT_LOG_REL과 같다(서로 불러오면 순환이라 적어 두고 시험이 맞춘다).
+ */
+export const SHARED_RECORD_FILES = Object.freeze(['data/youtube/studio-import-log.json']);
+
 /** 자동으로 올리는 파일 전부 */
-export const autoPushFiles = (pc = hostname()) => [...OWNER_WRITE_FILES, ...pcOwnFiles(pc)];
+export const autoPushFiles = (pc = hostname()) => [...OWNER_WRITE_FILES, ...SHARED_RECORD_FILES, ...pcOwnFiles(pc)];
 
 /**
  * 하던 일 쪽지(묶음 5)는 만든 PC 이름이 파일 이름에 들어 있다(이 PC가 만든 쪽지인지 가릴 때 쓴다).
@@ -73,7 +80,7 @@ export function isOwnWorkNote(rel, pc = hostname()) {
  */
 export function resolveTargetPushFiles({entry = null, pendingItems = [], pc = hostname()} = {}) {
   const pcFiles = pcOwnFiles(pc);
-  const allowed = new Set([...OWNER_WRITE_FILES, ...pcFiles]);
+  const allowed = new Set([...OWNER_WRITE_FILES, ...SHARED_RECORD_FILES, ...pcFiles]);
   const target = new Set();
   const addFile = (rel) => {
     const key = String(rel || '').replace(/\\/g, '/').trim();

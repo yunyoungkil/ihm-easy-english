@@ -388,6 +388,47 @@ test('runHook: 안내판은 바뀌었을 때만 띄운다', async () => {
   }
 });
 
+test('runHook 안내판: 요청마다 훅이 돌았다는 흔적(tmp/ai-hook-seen.json)을 남기고, 흔적 쓰기가 던져도 안내판 출력은 그대로다(묶음 6)', async () => {
+  const dir = makeProject();
+  const art = mkdtempSync(join(tmpdir(), 'mg-art-'));
+  const uid = `${process.pid}-${Date.now()}`;
+  const states = [join(tmpdir(), `ihm-model-board-seen-c-${uid}.json`), join(tmpdir(), `ihm-model-board-seen-g-${uid}.json`), join(tmpdir(), `ihm-model-board-seen-x-${uid}.json`)];
+  const seenPath = join(dir, 'tmp', 'ai-hook-seen.json');
+  const prevNoSync = process.env.BRIEFING_NO_SYNC;
+  delete process.env.BRIEFING_NO_SYNC; // 다른 시험이 켜 둔 값이 이 시험의 흔적 쓰기를 막지 않게(임시 폴더에만 쓴다)
+  try {
+    const claudeRaw = JSON.stringify({session_id: `seen-c-${uid}`, transcript_path: 'x.jsonl', hook_event_name: 'UserPromptSubmit', prompt: '안녕'});
+    const c = await runHook(claudeRaw, {projectDir: dir, board: true, readCurrent: fake('claude', 'opus', 'xhigh', `seen-c-${uid}`), now: NOW});
+    assert.equal(c.code, 0);
+    assert.ok(JSON.parse(c.stdout).systemMessage, '안내판은 그대로 뜬다');
+    const gemRaw = (n) => JSON.stringify({hookEventName: 'PreInvocation', conversationId: `seen-g-${uid}`, transcriptPath: 'g.jsonl', artifactDirectoryPath: art, invocationNum: n});
+    await runHook(gemRaw(2), {projectDir: dir, board: true, readCurrent: fake('gemini', 'neon', 'xhigh', `seen-g-${uid}`), now: NOW});
+    let seen = JSON.parse(readFileSync(seenPath, 'utf8'));
+    assert.equal(seen.gemini, undefined, '제미나이 두 번째 이후 호출(invocationNum≠0)은 흔적도 안 남긴다');
+    await runHook(gemRaw(0), {projectDir: dir, board: true, readCurrent: fake('gemini', 'neon', 'xhigh', `seen-g-${uid}`), now: NOW});
+    seen = JSON.parse(readFileSync(seenPath, 'utf8'));
+    assert.deepEqual(seen.claude.sessions, [`seen-c-${uid}`]);
+    assert.deepEqual(seen.gemini.sessions, [`seen-g-${uid}`]);
+    assert.equal(seen.claude.at, NOW instanceof Date ? NOW.toISOString() : new Date(NOW).toISOString());
+
+    // 서명이 같아 일찍 돌아가는 경우에도 흔적은 남는다(같은 대화 두 번째 요청)
+    rmSync(seenPath);
+    await runHook(claudeRaw, {projectDir: dir, board: true, readCurrent: fake('claude', 'opus', 'xhigh', `seen-c-${uid}`), now: NOW});
+    assert.deepEqual(JSON.parse(readFileSync(seenPath, 'utf8')).claude.sessions, [`seen-c-${uid}`]);
+
+    // 흔적 쓰기가 던져도 안내판은 그대로
+    const raw3 = JSON.stringify({session_id: `seen-x-${uid}`, transcript_path: 'x.jsonl', hook_event_name: 'UserPromptSubmit', prompt: '안녕'});
+    const boom = await runHook(raw3, {projectDir: dir, board: true, readCurrent: fake('claude', 'opus', 'xhigh', `seen-x-${uid}`), now: NOW, recordSeen: () => { throw new Error('디스크 가득'); }});
+    assert.equal(boom.code, 0);
+    assert.match(JSON.parse(boom.stdout).systemMessage, /지금 모델·강도: 클로드 opus/);
+  } finally {
+    if (prevNoSync === undefined) delete process.env.BRIEFING_NO_SYNC; else process.env.BRIEFING_NO_SYNC = prevNoSync;
+    rmSync(dir, {recursive: true, force: true});
+    rmSync(art, {recursive: true, force: true});
+    for (const p of states) rmSync(p, {force: true});
+  }
+});
+
 test('NEW_CHAT_MARKER는 검사 글(buildHandoffText review)에 들어 있다', () => {
   const text = buildHandoffText({slipRel: `${SLIP_DIR}/zz.md`, to: 'review', tokens: 'both', app: 'gemini', tiers});
   assert.ok(text.includes(NEW_CHAT_MARKER));

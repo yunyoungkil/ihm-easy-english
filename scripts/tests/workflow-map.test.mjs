@@ -560,6 +560,35 @@ test('buildDataFlowModel·buildFixList: 매일 루프 실패는 고칠 도구와
   assert.ok(fix.broken.find((x) => x.text.includes('pillar2Hub')).raw.includes('EBUSY'), '오류 원문을 같이 남긴다');
 });
 
+test('buildFixList: AI 개인 훅·훅 작동 점검이 ok:false인 PC마다 맨 위 고장 한 줄(AI 짝 어긋남), ok거나 다른 항목 실패는 안 띄운다(묶음 6)', () => {
+  const state = flowState();
+  const items = [
+    {id: 'ai-hooks-firing', name: '두 AI 훅이 이 PC에서 실제로 돎', fixFiles: ['.agents/hooks.json', '.claude/settings.json', 'scripts/model-gate.mjs']},
+    {id: 'ai-personal-hooks', name: 'AI 개인 훅이 장부 밖에 없음', fixFiles: ['~/.claude/settings.json']},
+    {id: 'yt-dlp', name: '영상 받기 도구(yt-dlp)', fixFiles: []},
+  ];
+  state.pcSetupItems = items;
+  const base = flowState();
+  const before = buildFixList(base, buildDataFlowModel(base)).broken.length;
+  state.pcSetupStatuses = [
+    {pc: 'PC-A', checkedAt: '2026-12-12T00:00:00Z', items: {'ai-hooks-firing': {ok: false, note: '제미나이 ✗ 12/11 22:10 대화에 훅 흔적 없음'}, 'ai-personal-hooks': {ok: true, note: '개인 훅 없음'}, 'yt-dlp': {ok: false, note: '설치 안 됨'}}},
+    {pc: 'PC-B', checkedAt: '2026-12-12T00:00:00Z', items: {'ai-hooks-firing': {ok: true, note: '클로드 ✓ · 제미나이 ✓'}}},
+  ];
+  const fix = buildFixList(state, buildDataFlowModel(state));
+  const mine = fix.broken.filter((x) => String(x.cause).startsWith('ai-pair-pc:'));
+  assert.equal(mine.length, 1);
+  assert.equal(fix.broken.length, before + 1, '다른 항목(yt-dlp) 실패는 broken에 안 들어간다');
+  assert.equal(mine[0].where, 'AI 짝 어긋남 · PC-A');
+  assert.equal(mine[0].target, 'S_REVIEW');
+  assert.equal(mine[0].who, 'AI');
+  assert.equal(mine[0].fix, '.agents/hooks.json, .claude/settings.json, scripts/model-gate.mjs');
+  assert.match(mine[0].text, /^두 AI 훅이 이 PC에서 실제로 돎: 제미나이 ✗ 12\/11 22:10 대화에 훅 흔적 없음$/);
+  assert.equal(mine[0].cause, 'ai-pair-pc:ai-hooks-firing');
+  for (const k of ['target', 'where', 'also', 'alsoTargets', 'bucket', 'text', 'who', 'fix', 'raw', 'cause', 'files']) assert.ok(k in mine[0], k);
+  state.pcSetupStatuses = [{pc: 'PC-A', checkedAt: '2026-12-12T00:00:00Z', items: {'ai-hooks-firing': {ok: true, note: ''}, 'ai-personal-hooks': {ok: true, note: ''}}}];
+  assert.equal(buildFixList(state, buildDataFlowModel(state)).broken.length, before, 'ok면 0줄');
+});
+
 test('buildFixList: 루프가 안 돌면 오래된 파일마다가 아니라 "매일 루프가 안 돎" 한 줄로 알린다', () => {
   const state = flowState({ageHours: 80});
   const model = buildDataFlowModel(state);

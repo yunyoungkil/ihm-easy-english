@@ -6,14 +6,22 @@
 import {execFile} from 'node:child_process';
 import {existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {homedir, hostname} from 'node:os';
-import {join} from 'node:path';
+import {dirname, join} from 'node:path';
 import {ACTIVITY_DIR_REL, activityFileRel, kstShort} from './pc-activity.mjs';
 
 export const PC_SETUP_REL = 'knowledge/pc-setup.json';
 export const setupStatusRel = (pc = hostname()) => activityFileRel(pc).replace(/[.]jsonl$/, '.setup.json');
 const CHECK_TIMEOUT_MS = 10000; // allow-literal: 도구 확인 한 번 상한(대화 시작 훅 60초 안)
 const FIX_TIMEOUT_MS = 20000; // allow-literal: 바로 하기 한 번 상한
-const CHECK_TYPES = ['git-config', 'desktop-file', 'command'];
+const CHECK_TYPES = ['git-config', 'desktop-file', 'command', 'ai-personal-hooks', 'ai-hooks-firing'];
+
+// 묶음 6(2026-12-12): 훅이 이 PC에서 실제로 돌았다는 흔적. 이 PC 전용 파일이라 git에 안 올라간다(.gitignore의 tmp).
+export const HOOK_SEEN_REL = 'tmp/ai-hook-seen.json';
+const HOOK_SEEN_MAX_SESSIONS = 30; // allow-literal: AI마다 기억하는 최근 대화 수
+const FIRING_RECENT_MS = 7 * 24 * 3600 * 1000; // allow-literal: 이보다 오래된 대화는 판정 안 함
+const FIRING_FRESH_MS = 10 * 60 * 1000; // allow-literal: 막 열린 대화는 판정 안 함
+const AI_NAME_KO = {claude: '클로드', gemini: '제미나이'};
+const SCRIPT_RE = /scripts\/([\w.-]+\.mjs)/;
 
 export function loadPcSetup(projectDir) {
   try {
@@ -67,9 +75,122 @@ export function desktopDirs(env = process.env) {
   return [join(home, 'Desktop'), join(home, 'OneDrive', 'Desktop'), join(home, 'OneDrive', '바탕 화면'), join(home, '바탕 화면')];
 }
 
-/** 한 항목 확인 → {ok, note} */
-export async function checkSetupItem(item, {projectDir, exec = defaultExec, desktops = desktopDirs()} = {}) {
+/**
+ * 훅이 돌았다는 흔적 쓰기: {since, claude:{at, sessions:[최근 30개]}, gemini:{…}}. 그 AI 칸의 at을 지금으로, 대화 번호를 맨 앞에 넣는다.
+ * since = 이 PC에서 흔적을 처음 쓴 때(한 번 정하면 안 바뀜). 그 전에 끝난 대화는 판정하지 않는다(기록 시작 전이라 흔적이 없는 게 정상).
+ * 시험 모드(BRIEFING_NO_SYNC=1)나 쓰기 실패는 조용히 false. 던지지 않는다.
+ */
+export function recordHookSeen(projectDir, ai, session, now = new Date(), {env = process.env} = {}) {
+  try {
+    if (env.BRIEFING_NO_SYNC === '1') return false;
+    if (ai !== 'claude' && ai !== 'gemini') return false;
+    const abs = join(projectDir, ...HOOK_SEEN_REL.split('/'));
+    let data = {};
+    try { data = JSON.parse(readFileSync(abs, 'utf8')) || {}; } catch { data = {}; }
+    const cell = data[ai] && typeof data[ai] === 'object' ? data[ai] : {};
+    let sessions = Array.isArray(cell.sessions) ? cell.sessions.filter((x) => typeof x === 'string' && x) : [];
+    if (typeof session === 'string' && session.trim()) sessions = [session, ...sessions.filter((x) => x !== session)].slice(0, HOOK_SEEN_MAX_SESSIONS);
+    const nowIso = (now instanceof Date ? now : new Date(now)).toISOString();
+    if (typeof data.since !== 'string' || !Number.isFinite(Date.parse(data.since))) data.since = nowIso;
+    data[ai] = {at: nowIso, sessions};
+    mkdirSync(dirname(abs), {recursive: true});
+    writeFileSync(abs, `${JSON.stringify(data, null, 2)}\n`, 'utf8');
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+const defaultReadText = (p) => readFileSync(p, 'utf8');
+
+/** 설정 글 안의 모든 "command" 글을 모은다(클로드·제미나이 훅 모양이 달라도 같이 읽는다). */
+function collectCommands(node, out = []) {
+  if (Array.isArray(node)) { for (const x of node) collectCommands(x, out); }
+  else if (node && typeof node === 'object') {
+    for (const [k, v] of Object.entries(node)) {
+      if (k === 'command' && typeof v === 'string') out.push(v);
+      else collectCommands(v, out);
+    }
+  }
+  return out;
+}
+
+/** 장부(ai-pair-ledger.json) 훅 행이 쓰는 스크립트 이름 집합. 장부를 못 읽으면 빈 집합. */
+function ledgerScriptNames(projectDir, readText) {
+  const names = new Set();
+  try {
+    const ledger = JSON.parse(readText(join(projectDir, 'knowledge', 'ai-pair-ledger.json')));
+    for (const row of ledger?.rows || []) {
+      if (row?.kind !== 'hook') continue;
+      for (const side of ['claude', 'gemini']) {
+        const m = typeof row[side]?.script === 'string' ? row[side].script.match(SCRIPT_RE) : null;
+        if (m) names.add(m[1]);
+      }
+    }
+  } catch { /* 장부를 못 읽으면 모든 개인 훅이 장부 밖으로 보인다 */ }
+  return names;
+}
+
+function checkPersonalHooks({projectDir, home, readText}) {
+  const allowed = ledgerScriptNames(projectDir, readText);
+  const targets = [
+    {label: '~/.claude/settings.json', abs: join(home, '.claude', 'settings.json'), pick: (j) => j?.hooks},
+    {label: '.claude/settings.local.json', abs: join(projectDir, '.claude', 'settings.local.json'), pick: (j) => j?.hooks},
+    {label: '~/.gemini/config/hooks.json', abs: join(home, '.gemini', 'config', 'hooks.json'), pick: (j) => j},
+  ];
+  const outside = [];
+  let total = 0;
+  const failed = [];
+  for (const t of targets) {
+    if (!existsSync(t.abs)) continue;
+    let json;
+    try { json = JSON.parse(readText(t.abs)); } catch { failed.push(t.label); continue; }
+    for (const cmd of collectCommands(t.pick(json))) {
+      total += 1;
+      const m = String(cmd).replace(/\\/g, '/').match(SCRIPT_RE);
+      if (!m || !allowed.has(m[1])) outside.push(`${t.label}: ${String(cmd).slice(0, 60)}`); // allow-literal: 명령 앞부분 길이
+    }
+  }
+  const tail = failed.length ? ` (읽기 실패: ${failed.join(', ')})` : '';
+  if (!outside.length) return {ok: true, note: `${total ? '장부 안 훅만' : '개인 훅 없음'}${tail}`};
+  const shown = outside.slice(0, 3).join(' / '); // allow-literal: 보여 주는 개수
+  return {ok: false, note: `${shown}${outside.length > 3 ? ` 외 ${outside.length - 3}개` : ''}${tail}`};
+}
+
+async function checkHooksFiring({projectDir, home, now, readText}) {
+  let seen = {};
+  try { seen = JSON.parse(readText(join(projectDir, ...HOOK_SEEN_REL.split('/')))) || {}; } catch { seen = {}; }
+  const nowMs = now.getTime();
+  // 흔적 파일이 없거나 시작 시각이 없으면 판정하지 않는다(새로 받은 PC·기록 시작 전, 거짓 경보 방지 12/12)
+  const sinceMs = typeof seen?.since === 'string' ? Date.parse(seen.since) : NaN;
+  if (!Number.isFinite(sinceMs)) return {ok: true, note: '훅 흔적 기록 시작 전(판정 안 함)'};
+  let wn = null;
+  try { wn = await import('./work-note.mjs'); } catch { wn = null; }
+  const parts = [];
+  let ok = true;
+  for (const ai of ['claude', 'gemini']) {
+    const name = AI_NAME_KO[ai];
+    // 이름과 반대: me가 상대 AI인 대화를 돌려준다(me:'gemini' → 클로드 대화)
+    const conv = wn ? wn.findOtherConversation({me: ai === 'claude' ? 'gemini' : 'claude', projectDir, home}) : null;
+    if (!conv) { parts.push(`${name} 최근 대화 없음`); continue; }
+    const sessions = Array.isArray(seen?.[ai]?.sessions) ? seen[ai].sessions : [];
+    if (sessions.includes(conv.session)) { parts.push(`${name} ✓`); continue; }
+    if (nowMs - conv.mtimeMs > FIRING_RECENT_MS) { parts.push(`${name} 최근 7일 대화 없음`); continue; }
+    if (conv.mtimeMs < sinceMs) { parts.push(`${name} 흔적 기록 시작 전 대화(판정 안 함)`); continue; }
+    const read = wn.readConversation(conv.transcriptPath, {ai: conv.ai});
+    const firstMs = read?.firstAt && Number.isFinite(Date.parse(read.firstAt)) ? Date.parse(read.firstAt) : conv.mtimeMs;
+    if (nowMs - firstMs < FIRING_FRESH_MS) { parts.push(`${name} 막 연 대화(판정 안 함)`); continue; }
+    ok = false;
+    parts.push(`${name} ✗ ${kstShort(new Date(firstMs).toISOString())} 대화에 훅 흔적 없음`);
+  }
+  return {ok, note: parts.join(' · ')};
+}
+
+/** 한 항목 확인 → {ok, note}. home·now·readText는 시험이 임시 값으로 바꾼다. */
+export async function checkSetupItem(item, {projectDir, exec = defaultExec, desktops = desktopDirs(), home = homedir(), now = new Date(), readText = defaultReadText} = {}) {
   const c = item?.check || {};
+  if (c.type === 'ai-personal-hooks') return checkPersonalHooks({projectDir, home, readText});
+  if (c.type === 'ai-hooks-firing') return checkHooksFiring({projectDir, home, now, readText});
   if (c.type === 'git-config') {
     const r = await exec('git', ['config', '--get', c.key], {cwd: projectDir});
     const val = r.out.split(/\r?\n/)[0].trim();
@@ -90,15 +211,15 @@ export async function checkSetupItem(item, {projectDir, exec = defaultExec, desk
  * 모든 항목을 확인하고, auto 항목은 없으면 바로 한 뒤 다시 확인한다. 던지지 않는다.
  * 반환: {pc, checkedAt, items: {id: {ok, note, fixed?, optional?}}, fixed: [이름], todo: [{name, how, optional}]}
  */
-export async function runPcSetup({projectDir, items = loadPcSetup(projectDir), exec = defaultExec, desktops = desktopDirs(), autoFix = true, now = new Date(), pc = hostname()} = {}) {
+export async function runPcSetup({projectDir, items = loadPcSetup(projectDir), exec = defaultExec, desktops = desktopDirs(), autoFix = true, now = new Date(), pc = hostname(), home = homedir(), readText = defaultReadText} = {}) {
   const results = {};
   const fixed = [];
   const todo = [];
   await Promise.all(items.map(async (it) => {
-    let r = await checkSetupItem(it, {projectDir, exec, desktops}).catch(() => ({ok: false, note: '확인 실패'}));
+    let r = await checkSetupItem(it, {projectDir, exec, desktops, home, now, readText}).catch(() => ({ok: false, note: '확인 실패'}));
     if (!r.ok && it.auto && autoFix && it.fix?.cmd) {
       const f = await exec(it.fix.cmd, it.fix.args || [], {cwd: projectDir, timeout: FIX_TIMEOUT_MS});
-      const again = await checkSetupItem(it, {projectDir, exec, desktops}).catch(() => ({ok: false, note: '확인 실패'}));
+      const again = await checkSetupItem(it, {projectDir, exec, desktops, home, now, readText}).catch(() => ({ok: false, note: '확인 실패'}));
       if (again.ok) { r = {...again, fixed: now.toISOString()}; fixed.push(it.name); }
       else r = {...again, note: `바로 하기 실패: ${(f.out || again.note).slice(0, 120)}`}; // allow-literal: 이유 길이
     }

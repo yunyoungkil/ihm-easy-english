@@ -5,7 +5,7 @@ markmap:
 ---
 
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
-# 전체 운영 연결 지도 (2026-12-12 12:53 KST)
+# 전체 운영 연결 지도 (2026-12-12 13:39 KST)
 
 ## 🔁 유튜브 영상 루프 (Y1 → Y2 → Y3 → Y3-검수 → Y4 → Y4-검수 → Y5-검수 → Y5 → Y6)
 ### 🧭 시작: 새 편 기획을 시작할 때 · 재료는 매일 새벽 1시 자동 수집
@@ -1072,9 +1072,10 @@ markmap:
 - 언제 켜짐: 저장(커밋) 시 · 테스트 시 · 14일 주기 위키 점검 시
 - 승인·자동: 자동 차단(줄 수·깨진 링크·양쪽 스킬 일치·가짜 숫자) + 14일 정리 초안
 - 루프 위치: 다음 Y3-검수, B2-검수, E2-검수
-- 매일 새벽 루프가 하는 일 (8)
+- 매일 새벽 루프가 하는 일 (9)
   - 🟢 다른 PC가 고친 코드 먼저 받기 (codePull)
   - 🟢 저장 전 자동 검사 연결 (gitHooks)
+  - ⚪ PC별 AI 개인 설정·훅 점검 (pcSetup)
   - 🟢 오래된 대용량 파일 드라이브 보관 (coldArchive)
   - 🟢 연결 지도 갱신 (workflowMap)
   - 🟢 대시보드 데이터 통로 검사 (dashboard)
@@ -1260,31 +1261,32 @@ markmap:
 - 🟢 1. 다른 PC가 고친 코드 먼저 받기 (codePull) → S-검수
 - 🟢 2. 대시보드 서버 켜기 (server) → Y1
 - 🟢 3. 저장 전 자동 검사 연결 (gitHooks) → S-검수
-- 🟢 4. 유튜브 성과 동기화 · 7일 판정 (sync) → Y1·Y6
-- 🟢 5. 공개 뒤 자동 정리 · 재생목록·고정 댓글·커뮤니티 게시·후보 등록 (postPublish) → Y5·C2·C1·E1
-- 🟢 6. 기둥 1 키워드 창고 갱신 (pillar1) → Y1
-- 🟢 7. 기둥 2 경쟁 채널 수집 (pillar2Hub) → Y1
-- 🟢 8. 영상 전체 기간 지표 (lifetime) → Y1
-- 🟢 9. 나라별 시청 비율 (audienceCountries) → Y1
-- 🟢 10. 스튜디오 28일·90일 지표 (studioExport) → Y1
-- 🟢 11. 공개 첫 7일 노출·클릭률 (studioFirst7d) → Y1
-- 🟢 12. A/B 테스트 목록 (studioAbTests) → Y1
-- 🟢 13. 비교 시트에 결과 기록 (sheetOutcomes) → Y6
-- 🟢 14. 형식별 기준선 계산 (baselines) → Y6
-- 🟢 15. 성과 2축 되먹임 (outcomeFeedback) → Y6
-- 🟢 16. 성적 장부(넣은 재료·7일 결과·판정) (episodeLedger) → Y6
-- 🟢 17. 오래된 대용량 파일 드라이브 보관 (coldArchive) → S-검수
-- 🟢 18. 시청 유지 곡선 (retention) → Y1
-- 🟢 19. 썸네일·제목 사례 수집 (packagingCases) → Y1
-- 🟢 20. 영어 블로그 구글 실측 (englishSearchConsole) → E3
-- 🟢 21. 네이버 검색어트렌드 계절 선점(14일 캐시) (naverTrends) → B1
-- 🟢 22. 가전 대기열 상위 글 빈틈 3개 보충(90일 캐시) (blogTopPostGaps) → B1·B2
-- 🟢 23. 다음 기획 입력 요약 만들기 (nextInput) → Y1
-- 🟢 24. 연결 지도 갱신 (workflowMap) → S-검수
-- 🟢 25. 대시보드 데이터 통로 검사 (dashboard) → S-검수
-- 🔴 26. 자동 시험(단위·화면) (tests) → S-검수
-- 🟢 27. 실전 확인 통과 테스트 메모 자동 마감 (autoCloseTests) → S-검수
-- 🟢 28. 데이터 저장·올리기 (dataSync) → S-검수
+- ⚪ 4. PC별 AI 개인 설정·훅 점검 (pcSetup) → S-검수
+- 🟢 5. 유튜브 성과 동기화 · 7일 판정 (sync) → Y1·Y6
+- 🟢 6. 공개 뒤 자동 정리 · 재생목록·고정 댓글·커뮤니티 게시·후보 등록 (postPublish) → Y5·C2·C1·E1
+- 🟢 7. 기둥 1 키워드 창고 갱신 (pillar1) → Y1
+- 🟢 8. 기둥 2 경쟁 채널 수집 (pillar2Hub) → Y1
+- 🟢 9. 영상 전체 기간 지표 (lifetime) → Y1
+- 🟢 10. 나라별 시청 비율 (audienceCountries) → Y1
+- 🟢 11. 스튜디오 28일·90일 지표 (studioExport) → Y1
+- 🟢 12. 공개 첫 7일 노출·클릭률 (studioFirst7d) → Y1
+- 🟢 13. A/B 테스트 목록 (studioAbTests) → Y1
+- 🟢 14. 비교 시트에 결과 기록 (sheetOutcomes) → Y6
+- 🟢 15. 형식별 기준선 계산 (baselines) → Y6
+- 🟢 16. 성과 2축 되먹임 (outcomeFeedback) → Y6
+- 🟢 17. 성적 장부(넣은 재료·7일 결과·판정) (episodeLedger) → Y6
+- 🟢 18. 오래된 대용량 파일 드라이브 보관 (coldArchive) → S-검수
+- 🟢 19. 시청 유지 곡선 (retention) → Y1
+- 🟢 20. 썸네일·제목 사례 수집 (packagingCases) → Y1
+- 🟢 21. 영어 블로그 구글 실측 (englishSearchConsole) → E3
+- 🟢 22. 네이버 검색어트렌드 계절 선점(14일 캐시) (naverTrends) → B1
+- 🟢 23. 가전 대기열 상위 글 빈틈 3개 보충(90일 캐시) (blogTopPostGaps) → B1·B2
+- 🟢 24. 다음 기획 입력 요약 만들기 (nextInput) → Y1
+- 🟢 25. 연결 지도 갱신 (workflowMap) → S-검수
+- 🟢 26. 대시보드 데이터 통로 검사 (dashboard) → S-검수
+- 🔴 27. 자동 시험(단위·화면) (tests) → S-검수
+- 🟢 28. 실전 확인 통과 테스트 메모 자동 마감 (autoCloseTests) → S-검수
+- 🟢 29. 데이터 저장·올리기 (dataSync) → S-검수
 
 ## 🔴 미연결·주의 구역
 - 멈춤·점검 필요 단계 (2건)

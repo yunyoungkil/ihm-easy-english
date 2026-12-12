@@ -2589,6 +2589,31 @@
           "at": "2026-12-12T13:11:01+09:00"
         }
       ]
+    },
+    {
+      "id": "test-20261212-1",
+      "kind": "test",
+      "title": "묶음 6 PC별 AI 설정 점검이 두 AI·두 PC에서 실제로 맞게 뜨는지",
+      "detail": "① 이 노트북에서 제미나이 새 대화를 열고 요청을 한 번 보낸 뒤 tmp/ai-hook-seen.json에 gemini 칸이 생기는지(안 생기면 제미나이 안내판 훅이 이 PC에서 안 도는 것 → 지도 맨 위 'AI 짝 어긋남'으로 떠야 함) ② 집 PC(UA9AKL2) 새벽 루프에 pcSetup 단계가 돌고 setup.json에 새 두 칸이 기록되는지 ③ 지도 맨 위에 거짓 경보가 없는지",
+      "stageIds": [
+        "S_REVIEW"
+      ],
+      "createdAt": "2026-12-12T13:48:14+09:00",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "checkOn": "2026-12-14",
+      "route": "now",
+      "comments": [
+        {
+          "text": "어떻게: 제미나이 새 대화 1번 + 12/13 새벽 루프 공유본 확인. 얼마나: 10분(짐작). 왜: 시험은 임시 폴더로만 봤고, 진짜 훅 흔적은 클로드 쪽만 확인됨(12/12 클로드 ✓)",
+          "by": "AI",
+          "at": "2026-12-12T13:48:14+09:00"
+        }
+      ]
     }
   ],
   "todoComments": {
@@ -4021,6 +4046,20 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 138,
       "note": "검사 대화·대표님 계정 확인을 기다린 시간(약 138분, 짐작) 뺌. 마감 때 검사 지적 1건 고침 포함"
+    },
+    {
+      "id": "time-20261212-1",
+      "task": "묶음 6 PC별 AI 설정 매일 점검 구현·대조",
+      "estimateMin": [
+        30,
+        60
+      ],
+      "startedAt": "2026-12-12T13:34:17+09:00",
+      "endedAt": null,
+      "actualMin": null,
+      "memoId": "",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5"
     }
   ],
   "ideaComments": {

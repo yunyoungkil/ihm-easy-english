@@ -58,6 +58,26 @@
       "optional": true,
       "how": "프로젝트 .whisper 폴더(영상 제작용과 공용)",
       "sources": ["scripts/pillar2-competitor-hub.mjs"]
+    },
+    {
+      "id": "ai-personal-hooks",
+      "name": "AI 개인 훅이 장부 밖에 없음",
+      "why": "클로드 개인 설정·제미나이 전역 훅은 PC마다 따로라 장부·시험이 못 본다(묶음 6).",
+      "check": {"type": "ai-personal-hooks"},
+      "auto": false,
+      "how": "그 훅을 개인 설정 파일에서 지우거나 장부(knowledge/ai-pair-ledger.json)에 올린다",
+      "fixFiles": ["~/.claude/settings.json", ".claude/settings.local.json", "~/.gemini/config/hooks.json"],
+      "sources": ["scripts/pc-setup.mjs", "knowledge/ai-pair-ledger.json"]
+    },
+    {
+      "id": "ai-hooks-firing",
+      "name": "두 AI 훅이 이 PC에서 실제로 돎",
+      "why": "윈도우 편집기에서 프로젝트 훅이 안 도는 사례가 있다(12/12 확인). 설정이 맞아도 안 돌면 그 AI만 규칙을 모른다.",
+      "check": {"type": "ai-hooks-firing"},
+      "auto": false,
+      "how": "제미나이: 편집기에서 이 폴더를 프로젝트로 열었는지·훅 허용을 확인하고 새 대화를 연다 / 클로드: .claude/settings.json 훅이 켜졌는지(/hooks) 확인",
+      "fixFiles": [".agents/hooks.json", ".claude/settings.json", "scripts/model-gate.mjs"],
+      "sources": ["scripts/pc-setup.mjs", "scripts/model-gate.mjs", "scripts/work-note.mjs"]
     }
   ]
 }

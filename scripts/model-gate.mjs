@@ -572,7 +572,7 @@ async function readNotesForBoard(input, projectDir, notePush) {
   }
 }
 
-export async function runHook(raw, {projectDir = REPO_DIR, now, readCurrent = defaultReadCurrent, readFirst = defaultReadFirst, readActor = readActorModel, board = false, agy = false, notePush = null} = {}) {
+export async function runHook(raw, {projectDir = REPO_DIR, now, readCurrent = defaultReadCurrent, readFirst = defaultReadFirst, readActor = readActorModel, board = false, agy = false, notePush = null, recordSeen = null} = {}) {
   let input = null;
   try {
     input = parseHookInput(raw);
@@ -581,6 +581,11 @@ export async function runHook(raw, {projectDir = REPO_DIR, now, readCurrent = de
 
     if (board) {
       if (input.agy && input.invocationNum !== 0) return {stdout: '{}', stderr: '', code: 0};
+      // 훅이 이 PC에서 실제로 돌았다는 흔적(묶음 6): 안내판은 두 AI 모두 요청마다 돈다. 흔적 쓰기가 실패해도 안내판은 그대로.
+      try {
+        const record = recordSeen ?? (await import('./pc-setup.mjs')).recordHookSeen;
+        record(projectDir, input.agy ? 'gemini' : 'claude', input.session, typeof now === 'function' ? new Date(now()) : now instanceof Date ? now : now ? new Date(now) : new Date());
+      } catch { /* 흔적 실패는 무시 */ }
       const current = safeRead(readCurrent, input, {wait: false});
       const slips = listSlips(projectDir);
       const notes = await readNotesForBoard(input, projectDir, notePush);

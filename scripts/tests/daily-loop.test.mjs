@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
@@ -64,4 +65,11 @@ test('2026-12-04 통합 통로 점검: /api/hub-v2, /next-input, /transform-shee
   assert.equal(DASHBOARD_CHECKS.find((c) => c.path === '/transform-sheets').html, true);
   const got = dashboardApiProblems(resp({'/transform-sheets': {body: '<h1>오류</h1>'}}));
   assert.ok(got.some((p) => p.includes('/transform-sheets') && p.includes('비어')));
+});
+
+test('새벽 루프에 PC별 AI 설정·훅 점검(pcSetup) 단계가 저장 전 검사 연결(gitHooks) 바로 뒤에 있다(묶음 6)', () => {
+  const src = readFileSync(new URL('../daily-loop.mjs', import.meta.url), 'utf8');
+  const steps = [...src.matchAll(/await step\('([^']+)'/g)].map((m) => m[1]);
+  assert.equal(steps.indexOf('pcSetup'), steps.indexOf('gitHooks') + 1);
+  assert.ok(steps.indexOf('gitHooks') > 0);
 });

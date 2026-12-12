@@ -1090,6 +1090,7 @@ export const DAILY_LOOP_STEPS = Object.freeze([
   {key: 'codePull', label: '다른 PC가 고친 코드 먼저 받기', script: 'scripts/safe-pull.mjs', stages: ['S_REVIEW'], outputs: []},
   {key: 'server', label: '대시보드 서버 켜기', script: 'scripts/youtube-analytics-server.mjs', stages: ['Y1'], outputs: []},
   {key: 'gitHooks', label: '저장 전 자동 검사 연결', script: 'scripts/ensure-git-hooks.mjs', stages: ['S_REVIEW'], outputs: []},
+  {key: 'pcSetup', label: 'PC별 AI 개인 설정·훅 점검', script: 'scripts/pc-setup.mjs', stages: ['S_REVIEW'], outputs: []},
   {key: 'sync', label: '유튜브 성과 동기화 · 7일 판정', script: 'scripts/youtube-analytics-server.mjs', stages: ['Y1', 'Y6'], outputs: [
     {path: 'data/youtube/analytics-latest.json', maxAgeHours: LIMITS.syncHours, cadence: '매일'},
     {path: 'data/youtube/catalog.json', maxAgeHours: LIMITS.syncHours, cadence: '매일'},
@@ -3584,6 +3585,8 @@ export function buildDataFlowModel(state) {
   };
 }
 
+const AI_PAIR_PC_ITEM_IDS = Object.freeze(['ai-personal-hooks', 'ai-hooks-firing']); // PC 준비 점검 중 지도 맨 위에 띄우는 두 항목(묶음 6)
+
 /** 한눈에 보는 할 일 목록: 고장(AI) · 대표님 확인 대기 · 점검(AI) · 정리 후보 · 최근 바뀐 것. 화면 위 띠와 AI 진입점 파일이 같은 목록을 쓴다. */
 export function buildFixList(state, model = buildDataFlowModel(state)) {
   const out = {broken: [], waiting: [], stale: [], cleanup: [], recent: []};
@@ -3646,6 +3649,16 @@ export function buildFixList(state, model = buildDataFlowModel(state)) {
   }
   for (const it of dueWorkMemos(state.workMemos, new Date(state.nowIso || Date.now())).overdue) {
     out.stale.push({target: '', where: `확인 기한 지남(${it.checkOn.slice(5).replace('-', '/')})`, also: [], alsoTargets: [], bucket: 'stale', text: `${it.title} (${it.id}) — 확인하고 근거와 함께 닫거나(npm run memo -- done) 날짜를 다시 잡는다(npm run memo -- due ${it.id} --on=YYYY-MM-DD)`, who: 'AI', fix: 'knowledge/work-memos.json', raw: '', cause: 'memo-overdue', files: []});
+  }
+  // PC마다 다른 AI 개인 설정·훅 점검(묶음 6, 2026-12-12): 개인 훅이 장부 밖에 있거나 훅이 이 PC에서 안 돈 흔적이면 맨 위 고장에 띄운다.
+  const aiPairItems = new Map((state.pcSetupItems || []).filter((it) => AI_PAIR_PC_ITEM_IDS.includes(it.id)).map((it) => [it.id, it]));
+  for (const status of state.pcSetupStatuses || []) {
+    for (const id of AI_PAIR_PC_ITEM_IDS) {
+      const v = status.items?.[id];
+      const it = aiPairItems.get(id);
+      if (!v || v.ok !== false || !it) continue;
+      out.broken.push({target: 'S_REVIEW', where: `AI 짝 어긋남 · ${status.pc}`, also: [], alsoTargets: [], bucket: 'broken', text: `${it.name}: ${v.note || '이유 기록 없음'}`, who: 'AI', fix: (it.fixFiles || []).join(', '), raw: '', cause: `ai-pair-pc:${id}`, files: []});
+    }
   }
   if (state.dripHealth) {
     const item = {target: '', where: '경쟁 분석(45~90분 랜덤)(Y1)', also: [], alsoTargets: [], bucket: state.dripHealth.level, text: state.dripHealth.text, who: 'AI', fix: 'scripts/hub-drip.mjs, scripts/pillar2-competitor-hub.mjs', raw: '', cause: 'hub-drip-zero', files: []};

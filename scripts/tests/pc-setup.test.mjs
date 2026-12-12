@@ -1,13 +1,13 @@
 // PC 맥락 잇기 5묶음(2026-12-06): PC마다 할 일 넘겨주기. 목록이 맞는지, 되돌리기 쉬운 것만 바로 하는지,
 // 'PC마다 한 번'이라고 적은 도구가 목록에 올라 있는지(안 올리면 이 시험이 막는다).
 import assert from 'node:assert/strict';
-import {existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, utimesSync, writeFileSync} from 'node:fs';
 import {hostname, tmpdir} from 'node:os';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import test from 'node:test';
 import {
-  findPcSetupMismatches, loadPcSetup, readSetupStatuses, renderSetupBriefing, renderSetupHtml, renderSetupSummary, runPcSetup, saveSetupStatus, setupStatusRel, validatePcSetup,
+  HOOK_SEEN_REL, checkSetupItem, findPcSetupMismatches, loadPcSetup, readSetupStatuses, recordHookSeen, renderSetupBriefing, renderSetupHtml, renderSetupSummary, runPcSetup, saveSetupStatus, setupStatusRel, validatePcSetup,
 } from '../pc-setup.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -81,4 +81,197 @@ test('PC 준비 목록(pc-setup.json)의 모든 항목이 현재 PC 상태(.setu
     const missing = findPcSetupMismatches(items, currentStatus);
     assert.deepEqual(missing, [], `${currentRel}에 미감지 항목이 있습니다(runPcSetup 실행 필요): ${missing.join(', ')}`);
   }
+});
+
+// ───────── 묶음 6(2026-12-12): AI 개인 훅·훅이 도는지 ─────────
+// 시험은 진짜 집 폴더·진짜 tmp/ai-hook-seen.json을 건드리지 않는다: 임시 집 폴더·임시 프로젝트 폴더만 쓴다.
+const realItem = (id) => loadPcSetup(root).find((i) => i.id === id);
+const MIN = 60 * 1000;
+const NOW = new Date('2026-12-12T12:00:00Z');
+
+function makeSandbox() {
+  const base = mkdtempSync(join(tmpdir(), 'pcs6-'));
+  const home = join(base, 'home');
+  const project = join(base, 'project');
+  mkdirSync(join(project, 'knowledge'), {recursive: true});
+  mkdirSync(home, {recursive: true});
+  copyFileSync(join(root, 'knowledge', 'ai-pair-ledger.json'), join(project, 'knowledge', 'ai-pair-ledger.json'));
+  return {base, home, project};
+}
+const writeJson = (path, value) => { mkdirSync(dirname(path), {recursive: true}); writeFileSync(path, typeof value === 'string' ? value : JSON.stringify(value)); };
+const claudeHooks = (command) => ({hooks: {PreToolUse: [{matcher: 'Bash', hooks: [{type: 'command', command}]}]}});
+
+function addGeminiConversation({home, project}, id, {firstAt, mtime}) {
+  const path = join(home, '.gemini', 'antigravity', 'brain', id, '.system_generated', 'logs', 'transcript.jsonl');
+  const lines = [{type: 'USER_INPUT', content: `<USER_REQUEST>${project} 안의 일</USER_REQUEST>`, created_at: firstAt}, {type: 'PLANNER_RESPONSE', content: '네', created_at: firstAt}];
+  writeJson(path, `${lines.map((l) => JSON.stringify(l)).join('\n')}\n`);
+  utimesSync(path, mtime, mtime);
+  return path;
+}
+function addClaudeConversation({home, project}, id, {firstAt, mtime}) {
+  const dirName = String(project).replace(/[^A-Za-z0-9]/g, '-');
+  const path = join(home, '.claude', 'projects', dirName, `${id}.jsonl`);
+  const lines = [{type: 'user', timestamp: firstAt, message: {role: 'user', content: '안녕'}}, {type: 'assistant', timestamp: firstAt, message: {role: 'assistant', content: [{type: 'text', text: '네'}]}}];
+  writeJson(path, `${lines.map((l) => JSON.stringify(l)).join('\n')}\n`);
+  utimesSync(path, mtime, mtime);
+  return path;
+}
+const seenFile = (project, data) => writeJson(join(project, ...HOOK_SEEN_REL.split('/')), {since: new Date(NOW.getTime() - 30 * 24 * 60 * MIN).toISOString(), ...data});
+const minsAgo = (m) => new Date(NOW.getTime() - m * MIN);
+
+test('ai-personal-hooks: 개인 훅이 없거나 장부 안 훅만이면 ok, 장부 밖 훅이면 ok:false, 깨진 파일은 건너뛴다', async () => {
+  const sb = makeSandbox();
+  try {
+    const item = realItem('ai-personal-hooks');
+    const run = () => checkSetupItem(item, {projectDir: sb.project, home: sb.home, now: NOW});
+    assert.deepEqual(await run(), {ok: true, note: '개인 훅 없음'}, '파일이 없을 때');
+    writeJson(join(sb.home, '.claude', 'settings.json'), {hooks: {}});
+    assert.deepEqual(await run(), {ok: true, note: '개인 훅 없음'}, '훅이 비어 있을 때');
+    writeJson(join(sb.home, '.claude', 'settings.json'), claudeHooks('node "$CLAUDE_PROJECT_DIR/scripts/model-gate.mjs" --board'));
+    assert.deepEqual(await run(), {ok: true, note: '장부 안 훅만'});
+    writeJson(join(sb.home, '.claude', 'settings.json'), claudeHooks('node C:/mine/other.mjs --x'));
+    const bad = await run();
+    assert.equal(bad.ok, false);
+    assert.match(bad.note, /~\/\.claude\/settings\.json: node C:\/mine\/other\.mjs --x/);
+    writeJson(join(sb.home, '.claude', 'settings.json'), claudeHooks('echo scripts 없는 명령'));
+    assert.equal((await run()).ok, false, 'scripts/…mjs가 없는 훅도 장부 밖');
+    writeJson(join(sb.home, '.claude', 'settings.json'), {hooks: {}});
+    // 제미나이 전역 훅: 이름→이벤트→명령 모양
+    writeJson(join(sb.home, '.gemini', 'config', 'hooks.json'), {mine: {PreInvocation: [{type: 'command', command: 'node D:/x/evil.mjs'}]}});
+    const g = await run();
+    assert.equal(g.ok, false);
+    assert.match(g.note, /~\/\.gemini\/config\/hooks\.json: node D:\/x\/evil\.mjs/);
+    // 프로젝트 개인 설정(settings.local.json)도 본다. 4개 넘으면 '외 N개'
+    writeJson(join(sb.project, '.claude', 'settings.local.json'), {hooks: {Stop: [1, 2, 3, 4].map((n) => ({hooks: [{type: 'command', command: `node a${n}.mjs`}]}))}});
+    const many = await run();
+    assert.match(many.note, /\.claude\/settings\.local\.json: node a1\.mjs/);
+    assert.match(many.note, / 외 2개$/);
+    // 깨진 JSON: 건너뛰고 note에 읽기 실패
+    rmSync(join(sb.project, '.claude'), {recursive: true, force: true});
+    writeJson(join(sb.home, '.gemini', 'config', 'hooks.json'), '{깨진');
+    assert.deepEqual(await run(), {ok: true, note: '개인 훅 없음 (읽기 실패: ~/.gemini/config/hooks.json)'});
+  } finally { rmSync(sb.base, {recursive: true, force: true}); }
+});
+
+test('ai-hooks-firing: 가장 최근 대화 번호가 흔적에 있으면 ✓, 없으면 ✗, 오래됐거나 막 열었으면 판정 안 함(제미나이)', async () => {
+  const sb = makeSandbox();
+  try {
+    const item = realItem('ai-hooks-firing');
+    const run = () => checkSetupItem(item, {projectDir: sb.project, home: sb.home, now: NOW});
+    assert.deepEqual(await run(), {ok: true, note: '훅 흔적 기록 시작 전(판정 안 함)'}, '흔적 파일이 없으면(새로 받은 PC) 판정하지 않는다');
+    seenFile(sb.project, {});
+    assert.deepEqual(await run(), {ok: true, note: '클로드 최근 대화 없음 · 제미나이 최근 대화 없음'});
+
+    addGeminiConversation(sb, 'g-1', {firstAt: minsAgo(20).toISOString(), mtime: minsAgo(5)});
+    seenFile(sb.project, {gemini: {at: minsAgo(30).toISOString(), sessions: ['g-1']}});
+    const ok = await run();
+    assert.equal(ok.ok, true);
+    assert.match(ok.note, /제미나이 ✓/, '흔적 at이 대화 첫 시각보다 30분 이르더라도 번호가 있으면 ✓(시각으로 판정하지 않음)');
+
+    seenFile(sb.project, {gemini: {at: minsAgo(1).toISOString(), sessions: ['g-other']}});
+    const bad = await run();
+    assert.equal(bad.ok, false);
+    assert.match(bad.note, /제미나이 ✗ \d\d\/\d\d \d\d:\d\d 대화에 훅 흔적 없음/);
+
+    seenFile(sb.project, {since: minsAgo(2).toISOString(), gemini: {at: minsAgo(1).toISOString(), sessions: []}});
+    const before = await run();
+    assert.equal(before.ok, true, '흔적 기록을 시작하기 전에 마지막으로 쓴 대화는 판정 안 함(거짓 경보 방지)');
+    assert.match(before.note, /제미나이 흔적 기록 시작 전 대화/);
+    rmSync(join(sb.project, 'tmp'), {recursive: true, force: true});
+    assert.equal((await run()).ok, true, '흔적 파일이 없으면 판정 대상이 있어도 판정 안 함');
+    seenFile(sb.project, {gemini: {at: minsAgo(1).toISOString(), sessions: []}});
+
+    addGeminiConversation(sb, 'g-1', {firstAt: minsAgo(8 * 24 * 60).toISOString(), mtime: new Date(NOW.getTime() - 8 * 24 * 60 * MIN)});
+    const old = await run();
+    assert.equal(old.ok, true, '수정 시각 8일 전이면 판정 안 함');
+    assert.match(old.note, /제미나이 최근 7일 대화 없음/);
+
+    addGeminiConversation(sb, 'g-1', {firstAt: minsAgo(3).toISOString(), mtime: minsAgo(1)});
+    const fresh = await run();
+    assert.equal(fresh.ok, true, '첫 시각 3분 전이면 판정 안 함');
+    assert.match(fresh.note, /제미나이 막 연 대화/);
+  } finally { rmSync(sb.base, {recursive: true, force: true}); }
+});
+
+test('ai-hooks-firing: 클로드 쪽도 같은 판정이 대칭으로 돈다', async () => {
+  const sb = makeSandbox();
+  try {
+    const item = realItem('ai-hooks-firing');
+    const run = () => checkSetupItem(item, {projectDir: sb.project, home: sb.home, now: NOW});
+    addClaudeConversation(sb, 'c-1', {firstAt: minsAgo(40).toISOString(), mtime: minsAgo(2)});
+    seenFile(sb.project, {claude: {at: minsAgo(1).toISOString(), sessions: ['c-1']}});
+    const ok = await run();
+    assert.equal(ok.ok, true);
+    assert.match(ok.note, /클로드 ✓/);
+    seenFile(sb.project, {claude: {at: minsAgo(1).toISOString(), sessions: ['c-zzz']}});
+    const bad = await run();
+    assert.equal(bad.ok, false);
+    assert.match(bad.note, /클로드 ✗ \d\d\/\d\d \d\d:\d\d 대화에 훅 흔적 없음/);
+    // 두 AI 모두 있고 한쪽만 어긋나면 그쪽만 ✗
+    addGeminiConversation(sb, 'g-1', {firstAt: minsAgo(20).toISOString(), mtime: minsAgo(5)});
+    seenFile(sb.project, {claude: {at: minsAgo(1).toISOString(), sessions: ['c-1']}, gemini: {at: minsAgo(1).toISOString(), sessions: []}});
+    const mixed = await run();
+    assert.equal(mixed.ok, false);
+    assert.match(mixed.note, /클로드 ✓ · 제미나이 ✗/);
+  } finally { rmSync(sb.base, {recursive: true, force: true}); }
+});
+
+test('runPcSetup: 새 두 항목은 auto:false라 고치려 들지 않고 todo에 넣는다', async () => {
+  const sb = makeSandbox();
+  try {
+    writeJson(join(sb.home, '.claude', 'settings.json'), claudeHooks('node C:/mine/other.mjs'));
+    const items = ['ai-personal-hooks', 'ai-hooks-firing'].map(realItem);
+    addGeminiConversation(sb, 'g-1', {firstAt: minsAgo(20).toISOString(), mtime: minsAgo(5)});
+    seenFile(sb.project, {});
+    const calls = [];
+    const st = await runPcSetup({projectDir: sb.project, items, exec: async (cmd) => { calls.push(cmd); return {code: 0, out: ''}; }, home: sb.home, now: NOW, pc: 'PC-A'});
+    assert.deepEqual(calls, [], '아무 명령도 돌리지 않는다');
+    assert.deepEqual(st.fixed, []);
+    assert.equal(st.items['ai-personal-hooks'].ok, false);
+    assert.equal(st.items['ai-hooks-firing'].ok, false);
+    assert.deepEqual(st.todo.map((t) => t.name).sort(), items.map((i) => i.name).sort());
+  } finally { rmSync(sb.base, {recursive: true, force: true}); }
+});
+
+test('실제 목록: 새 두 항목은 검사 종류·고칠 파일(fixFiles)이 있고 validatePcSetup을 통과한다', () => {
+  const items = loadPcSetup(root);
+  assert.deepEqual(validatePcSetup(items, {exists: (p) => existsSync(join(root, p))}), []);
+  for (const id of ['ai-personal-hooks', 'ai-hooks-firing']) {
+    const it = items.find((i) => i.id === id);
+    assert.ok(it, id);
+    assert.equal(it.auto, false);
+    assert.ok(!it.optional);
+    assert.ok(Array.isArray(it.fixFiles) && it.fixFiles.length >= 1, `${id} fixFiles`);
+  }
+});
+
+test('recordHookSeen: 두 AI 칸이 따로 남고, 같은 번호는 한 번만(맨 앞), 31개째부터는 뒤를 버리며, 시험 모드·AI 이름 틀림은 안 쓴다', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'seen-'));
+  try {
+    const read = () => JSON.parse(readFileSync(join(dir, ...HOOK_SEEN_REL.split('/')), 'utf8'));
+    assert.equal(recordHookSeen(dir, 'claude', 'c-1', NOW, {env: {}}), true);
+    assert.equal(recordHookSeen(dir, 'gemini', 'g-1', NOW, {env: {}}), true);
+    assert.deepEqual(Object.keys(read()).sort(), ['claude', 'gemini', 'since']);
+    assert.equal(read().since, NOW.toISOString(), '처음 쓴 때가 since');
+    assert.deepEqual(read().claude.sessions, ['c-1']);
+    assert.equal(read().gemini.at, NOW.toISOString());
+    recordHookSeen(dir, 'claude', 'c-2', NOW, {env: {}});
+    recordHookSeen(dir, 'claude', 'c-1', NOW, {env: {}});
+    assert.deepEqual(read().claude.sessions, ['c-1', 'c-2'], '같은 번호는 한 번만, 맨 앞으로');
+    for (let i = 0; i < 31; i += 1) recordHookSeen(dir, 'gemini', `n-${i}`, NOW, {env: {}});
+    assert.equal(read().gemini.sessions.length, 30);
+    assert.equal(read().gemini.sessions[0], 'n-30');
+    assert.ok(!read().gemini.sessions.includes('g-1'), '오래된 것부터 버린다');
+    // 대화 번호가 비면 at만 갱신
+    const later = new Date(NOW.getTime() + 5 * MIN);
+    recordHookSeen(dir, 'claude', '', later, {env: {}});
+    assert.equal(read().claude.at, later.toISOString());
+    assert.equal(read().since, NOW.toISOString(), 'since는 한 번 정하면 안 바뀐다');
+    assert.deepEqual(read().claude.sessions, ['c-1', 'c-2']);
+    // 시험 모드·모르는 AI
+    const before = readFileSync(join(dir, ...HOOK_SEEN_REL.split('/')), 'utf8');
+    assert.equal(recordHookSeen(dir, 'claude', 'x', NOW, {env: {BRIEFING_NO_SYNC: '1'}}), false);
+    assert.equal(recordHookSeen(dir, 'gpt', 'x', NOW, {env: {}}), false);
+    assert.equal(readFileSync(join(dir, ...HOOK_SEEN_REL.split('/')), 'utf8'), before);
+  } finally { rmSync(dir, {recursive: true, force: true}); }
 });

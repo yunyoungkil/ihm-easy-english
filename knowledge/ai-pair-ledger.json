@@ -450,14 +450,14 @@
       "purpose": "PC마다 다른 AI 개인 설정(모델 선택·개인 훅) 점검",
       "kind": "other",
       "claude": {
-        "mode": "planned",
-        "plannedIn": "6-1",
-        "reason": "PC별 클로드 개인 설정을 매일 점검하는 칸이 아직 없다"
+        "mode": "same",
+        "file": "scripts/pc-setup.mjs",
+        "how": "PC 준비 점검 항목 ai-personal-hooks·ai-hooks-firing(대화 시작·새벽 루프), 어긋나면 지도 '지금 고칠 곳'"
       },
       "gemini": {
-        "mode": "planned",
-        "plannedIn": "6-1",
-        "reason": "PC별 제미나이 설정·모델 선택을 매일 점검하는 칸이 아직 없다"
+        "mode": "same",
+        "file": "scripts/pc-setup.mjs",
+        "how": "PC 준비 점검 항목 ai-personal-hooks·ai-hooks-firing(대화 시작·새벽 루프), 어긋나면 지도 '지금 고칠 곳'"
       },
       "lastVerified": null
     },

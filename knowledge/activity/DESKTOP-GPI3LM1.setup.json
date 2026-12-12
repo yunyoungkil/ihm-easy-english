@@ -1,10 +1,18 @@
 {
   "pc": "DESKTOP-GPI3LM1",
-  "checkedAt": "2026-12-08T03:15:46.216Z",
+  "checkedAt": "2026-12-12T04:44:39.718Z",
   "items": {
     "desktop-icon": {
       "ok": true,
       "note": ""
+    },
+    "ai-personal-hooks": {
+      "ok": true,
+      "note": "개인 훅 없음"
+    },
+    "ai-hooks-firing": {
+      "ok": true,
+      "note": "훅 흔적 기록 시작 전(판정 안 함)"
     },
     "yt-dlp": {
       "ok": false,

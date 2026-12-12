@@ -124,6 +124,13 @@ async function run() {
     if (result.startsWith('실패')) throw new Error(`커밋 전 자동 검사 켜기 ${result}`);
     return result;
   });
+  // PC마다 다른 AI 개인 설정·훅이 실제로 도는지(묶음 6): 어긋나면 지도 '지금 고칠 곳'에 뜬다. 실패해도 루프는 계속.
+  await step('pcSetup', async () => {
+    const {runPcSetup, saveSetupStatus} = await import('./pc-setup.mjs');
+    const status = await runPcSetup({projectDir});
+    saveSetupStatus(projectDir, status);
+    return {pc: status.pc, bad: Object.entries(status.items).filter(([, v]) => !v.ok).map(([id]) => id)};
+  });
 
   const prevLoop = readJson(join(dataDir, 'daily-loop.json'), {});
   const hubLedger = readJson(join(dataDir, 'competitor-hub-v2', 'ledger.json'), {});

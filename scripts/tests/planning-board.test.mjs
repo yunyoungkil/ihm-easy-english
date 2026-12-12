@@ -360,9 +360,11 @@ test('6) 실제 저장소 스모크: EP30·31·36·37 공개·EP34·35·38·39·
     const it = b.items.find((x) => x.key === `yt:${slug}`);
     assert.equal(it?.state, 'published', `${slug}는 공개 완료여야 한다`);
   }
+  // 실제 저장소라 예약 시각이 지나면 공개로 앞으로 나아간다(12/12 20:00 EP34 공개 뒤 새벽 루프에서 이 줄이 실패, EP31과 같은 날짜 묶임).
+  // 예약·공개만 허용하고, 승인 대기·진행 중처럼 뒤로 가거나 줄이 사라지면 여전히 실패한다.
   for (const slug of ['ep34-shorts-consonant-cluster', 'ep35-shorts-ghost-letters', 'ep38-long-words-beats', 'ep39-shorts-happy-new-year', 'ep40-shorts-uk-us-chocolate']) {
     const it = b.items.find((x) => x.key === `yt:${slug}`);
-    assert.equal(it?.state, 'scheduled', `${slug}는 예약됨이어야 한다`);
+    assert.ok(['scheduled', 'published'].includes(it?.state), `${slug}는 예약됨 또는 공개여야 한다: ${it?.state}`);
   }
   assert.ok(b.loopSignals.readiness.readyDrawerCards >= 1);
 });

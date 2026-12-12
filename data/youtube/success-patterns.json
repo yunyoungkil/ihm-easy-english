@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-10T16:05:46.324Z",
+  "updatedAt": "2026-12-12T02:46:33.794Z",
   "entries": [
     {
       "id": "Ng6amm9qFrI",
@@ -42,7 +42,14 @@
       "reusableAnalogy": "",
       "source": "ledger-auto",
       "diagnosedAt": "2026-12-10T16:05:46.324Z",
-      "updatedAt": "2026-12-10T16:05:46.324Z"
+      "updatedAt": "2026-12-10T16:05:46.324Z",
+      "method": "혼합",
+      "ratio": 20.4,
+      "medianViews": 5.5,
+      "sampleSize": 20,
+      "review": "videos/ep37-listen-frozen-questions/REVIEW.md",
+      "note": "2026-12-12 7일 정산(가설): 첫 7일 조회 112회=롱폼 최근 20편 중앙값 5.5회의 약 20.4배, 노출 701회·클릭률 2.85%(롱폼 중앙값 3.37% 미달·A/B 시안 섞임)·평균 시청 333초·구독 +1. 조회 112 중 노출 클릭 20 밖 92회(경로 원인 미확인). 같은 방식 기준선 0편(이 편이 기준선)이라 확정으로 올리지 않는다.",
+      "settledAt": "2026-12-12"
     }
   ]
 }

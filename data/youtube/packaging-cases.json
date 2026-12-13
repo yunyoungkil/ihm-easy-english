@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-13",
+  "updatedAt": "2026-12-14",
   "note": "썸네일·문구·제목 사례집. 읽는 법: npm run packaging-cases(목록 전체) → --show로 고른 3~5개 원본과 그림을 직접 연다. 숫자는 유튜브 연동 실측값.",
   "cases": [
     {
@@ -1592,7 +1592,7 @@
     },
     {
       "id": "auto-sh-wn8gulimws",
-      "status": "active",
+      "status": "archived",
       "addedAt": "2026-12-03",
       "addedBy": "자동 수집 (gemini-3.5-flash-lite)",
       "source": "competitor",
@@ -1659,7 +1659,7 @@
     },
     {
       "id": "auto-sh-nnwyhfkw14",
-      "status": "active",
+      "status": "archived",
       "addedAt": "2026-12-03",
       "addedBy": "자동 수집 (gemini-3.5-flash-lite)",
       "source": "competitor",
@@ -3102,6 +3102,145 @@
         "xMedian": 1,
         "image": "images/packaging-cases/auto-sh-pfsrjgyevke-contrast.jpg",
         "diff": "대조 영상은 저탄고지와 심혈관질환이라는 특정 관심층 대상의 건강 정보였으나, 잘된 영상은 '마약 중독'이라는 보편적 금기 키워드와 붉은색 강렬한 텍스트로 눈길을 끌었습니다."
+      }
+    },
+    {
+      "id": "auto-lf-jx6pglexaig",
+      "status": "active",
+      "addedAt": "2026-12-14",
+      "addedBy": "자동 수집 (gemini-3.5-flash-lite)",
+      "source": "trend",
+      "videoId": "jX6PgleXAIg",
+      "channel": "약사가 들려주는 약 이야기",
+      "genre": "건강·약학",
+      "format": "LONGFORM",
+      "images": [
+        "images/packaging-cases/auto-lf-jx6pglexaig-default.jpg"
+      ],
+      "title": "가성비의 대명사 코스트코 영양제, 최고의 제품은 이겁니다",
+      "thumbText": "KIRKLAND Signature / DAILY PROBIOTIC 10 Billion / 데일리 프로바이오틱 100억 / KIRKLAND Signature / Super Omega-3 / 슈퍼 오메가3 / KIRKLAND Signature / SUPER B-COMPLEX / KIRKLAND Signature / DAILY MULTI / 코스트코 영양제",
+      "variants": "",
+      "numbers": {
+        "views": 495234,
+        "subs": 2020000,
+        "channelMedian": 106898.5,
+        "xMedian": 4.63,
+        "checkedAt": "2026-12-14",
+        "note": "같은 채널·형식 최근 22편 중앙값 대비(공개 19일째)."
+      },
+      "credit": "cast-topic",
+      "creditWhy": "대조 영상은 전문적인 탈모 신약 팩트체크로 다소 무거울 수 있는 반면, 본 영상은 누구나 일상에서 소비하는 대중적인 '코스트코 영양제' 가성비 비교라는 친숙하고 실용적인 주제를 다루어 대중적 관심과 클릭을 폭발적으로 이끌어냈다.",
+      "analysis": {
+        "synergy": "제목은 '최고의 제품은 이겁니다'로 궁금증을 유발하고, 썸네일은 코스트코 대표 영양제 4종을 실물로 미리 보여주어 시청자가 궁금해하는 제품군이 화면에 있음을 곧바로 증명한다.",
+        "curiosity": "'내가 먹는 혹은 사려던 코스트코 영양제가 과연 최고의 가성비 제품에 포함될까?'라는 궁금증을 자극한다.",
+        "clickDesire": "수많은 코스트코 영양제 중 돈 아깝지 않은 진짜 알짜배기 제품을 실패 없이 고를 수 있는 확실한 실용적 이득을 제공한다.",
+        "camera": "진행자가 정면을 향해 상반신을 드러내고 양손을 벌린 채, 주변에 실제 영양제 통들을 크고 선명하게 배치해 신뢰감과 현장감을 높였다.",
+        "graphics": "빨간색과 파란색의 선명한 대비를 준 타이포그래피와 제품명을 한눈에 알아볼 수 있는 직관적인 배치를 사용하여 모바일 화면에서도 가독성이 매우 높다.",
+        "emotion": "현명하게 돈을 아끼고 싶어 하는 실속형 소비자의 기대감과 호기심을 건드린다.",
+        "promise": "영상 속에서 코스트코 영양제들의 성분과 가성비를 냉정하게 비교해 최고를 짚어줄 것이라는 기대",
+        "aiLook": "실제 제품 패키지와 전문 약사의 신뢰감 있는 스튜디오 컷을 조합해 인위적인 느낌 없이 자연스럽고 깔끔하다.",
+        "eyeOrder": {
+          "first": "가장 크게 강조된 빨간색 '코스트코 영양제' 글자",
+          "second": "화면 좌우에 나란히 배치된 큼직한 코스트코 영양제 제품들",
+          "shrink": "배경의 창고 적재함과 세부 영양 성분 텍스트"
+        }
+      },
+      "transfer": "시청자들이 일상에서 자주 소비하는 대중적 브랜드와 제품을 전면에 배치해 호기심과 실용적 가치를 동시에 자극한다.",
+      "notTransferable": "코스트코라는 특정 유통 브랜드의 대중성과 높은 인지도에 기댄 주제 선정이므로 우리 채널의 영어 학습 콘텐츠에 직접 적용하기는 어렵다.",
+      "makeWith": [
+        "knowledge/thumbnail-strategy.md"
+      ],
+      "tags": {
+        "emotion": [
+          "실속",
+          "호기심"
+        ],
+        "device": [
+          "제품나열",
+          "직관성"
+        ],
+        "situation": [
+          "비교분석",
+          "생활정보"
+        ]
+      },
+      "usedIn": [],
+      "contrast": {
+        "videoId": "nhhfcrOtknE",
+        "title": "새로운 탈모약 나왔다? 탈모전문 의사가 말하는 탈모 팩트체크 (프로페시아, 아보다트, 신약 총정리)",
+        "views": 102865,
+        "xMedian": 0.96,
+        "image": "images/packaging-cases/auto-lf-jx6pglexaig-contrast.jpg",
+        "diff": "대조 영상은 탈모 신약이라는 의학적·치료적 정보성 주제에 가깝고 푸른 계열의 배경을 사용한 반면, 본 영상은 창고형 마트 배경에 대중적인 코스트코 인기 영양제 제품들을 전면에 나열하여 직관적인 쇼핑 가이드 형태를 띠고 있다."
+      }
+    },
+    {
+      "id": "auto-sh-v0evn0oojqo",
+      "status": "active",
+      "addedAt": "2026-12-14",
+      "addedBy": "자동 수집 (gemini-3.5-flash-lite)",
+      "source": "trend",
+      "videoId": "v0evn0oOjqo",
+      "channel": "닥터딩요",
+      "genre": "건강·의학",
+      "format": "SHORTS",
+      "images": [
+        "images/packaging-cases/auto-sh-v0evn0oojqo-default.jpg"
+      ],
+      "title": "아침식사는 그냥 이게 정답입니다 #shorts",
+      "thumbText": "아침식사는 / 그냥 이게 정답입니다",
+      "variants": "",
+      "numbers": {
+        "views": 254017,
+        "subs": 977000,
+        "channelMedian": 17285,
+        "xMedian": 14.7,
+        "checkedAt": "2026-12-14",
+        "note": "같은 채널·형식 최근 17편 중앙값 대비(공개 32일째)."
+      },
+      "credit": "thumbnail",
+      "creditWhy": "평소 대조 영상의 제목과 형식이 비슷함에도 아침 식사라는 보편적이고 강렬한 정답 제시형 문구가 시청자의 궁금증을 극대화해 조회수 격차를 만들었습니다.",
+      "analysis": {
+        "synergy": "썸네일에서 아침 식사의 정답을 단언하고, 제목에서는 호기심을 마무리하며 클릭을 유도합니다.",
+        "curiosity": "도대체 무엇이 아침 식사의 진짜 정답인지 확인하고 싶은 궁금증을 자극합니다.",
+        "clickDesire": "매일 하는 아침 식사 고민을 한 번에 해결할 수 있다는 명확한 실용적 이득을 기대하게 만듭니다.",
+        "camera": "전문가가 정면을 응시하며 신뢰감을 주는 안정적인 상반신 구도입니다.",
+        "graphics": "상단에 굵은 고딕체와 녹색 강조 포인트를 사용하여 모바일 화면에서 시선이 바로 꽂히도록 배치했습니다.",
+        "emotion": "답답함 해소 및 정답에 대한 기대감",
+        "promise": "영상을 누르면 아침 식사로 무엇을 어떻게 먹어야 하는지 바로 알려줄 것이라는 약속",
+        "aiLook": "인위적인 느낌 없이 깔끔한 자막 배치로 가독성이 높습니다.",
+        "eyeOrder": {
+          "first": "상단 녹색 강조 썸네일 텍스트",
+          "second": "말을 건네는 전문가의 표정과 제스처",
+          "shrink": "배경 및 하단의 작은 자막"
+        }
+      },
+      "transfer": "모두가 궁금해하는 일상적 고민에 대해 썸네일에서 단호한 결론을 제시해 클릭을 유도하세요.",
+      "notTransferable": "닥터딩요 브랜드가 가진 의학적 권위와 신뢰도",
+      "makeWith": [
+        "knowledge/thumbnail-strategy.md"
+      ],
+      "tags": {
+        "emotion": [
+          "궁금증",
+          "기대감"
+        ],
+        "device": [
+          "결론 제시",
+          "시선 집중"
+        ],
+        "situation": [
+          "상식 반전"
+        ]
+      },
+      "usedIn": [],
+      "contrast": {
+        "videoId": "Zfg1Fvk-AwU",
+        "title": "슬로 조깅 정확한 자세 #shorts",
+        "views": 17285,
+        "xMedian": 1,
+        "image": "images/packaging-cases/auto-sh-v0evn0oojqo-contrast.jpg",
+        "diff": "대조 영상은 구체적 동작과 세부 자세를 설명하는 정보형인 반면, 성공 영상은 아침 식사에 대한 단호하고 명확한 결론을 썸네일 상단에 배치해 즉각적인 클릭을 유도했습니다."
       }
     }
   ]

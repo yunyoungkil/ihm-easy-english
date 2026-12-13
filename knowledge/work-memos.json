@@ -4915,11 +4915,29 @@
         60
       ],
       "startedAt": "2026-12-14T02:12:00+09:00",
-      "endedAt": null,
-      "actualMin": null,
+      "endedAt": "2026-12-14T02:29:39+09:00",
+      "actualMin": 18,
       "memoId": "",
       "pc": "DESKTOP-UA9AKL2",
-      "ai": "Claude Opus 5.5"
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": "설계·질문·구현 담당 6.5분·실제 1회·커밋 포함, 검사 전"
+    },
+    {
+      "id": "time-20261214-2",
+      "task": "제미나이 명령줄 도구(agy) 설치·로그인·시험 1번",
+      "estimateMin": [
+        15,
+        40
+      ],
+      "startedAt": "2026-12-14T02:31:53+09:00",
+      "endedAt": "2026-12-14T02:35:34+09:00",
+      "actualMin": 4,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
     }
   ],
   "ideaComments": {

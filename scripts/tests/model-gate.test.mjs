@@ -949,6 +949,9 @@ test('decideTool 5-3: 구현 일꾼 대화(첫 줄 표시+길 안내)가 바꿀 
     assert.deepEqual([ok.stamp.role, ok.stamp.step, ok.stamp.app, ok.stamp.family, ok.stamp.effort, ok.stamp.session, ok.stamp.via], ['implement', 'start', 'gemini', 'hydrogen', 'high', 'G-impl', 'gemini-hook']);
     assert.equal(decideTool(geminiWrite('scripts/a.mjs', 'G-impl'), {...base, readCurrent: hydrogen}).action, 'stamp', '상대 경로');
     assert.equal(decideTool(geminiWrite(target.replace(/\\/g, '/'), 'G-impl', 'edit_file'), {...base, readCurrent: hydrogen}).action, 'stamp', '슬래시 경로·edit_file');
+    // 제미나이 명령줄 대화 기록은 첫 글을 <USER_REQUEST> 꼬리표로 감싼다(12/14 2-3 첫 실전 실측) — 그래도 도장
+    const wrapped = () => ({text: `<USER_REQUEST>\n${implFirst().text}\n</USER_REQUEST>`, compacted: false});
+    assert.equal(decideTool(geminiWrite(target, 'G-impl'), {...base, readFirst: wrapped, readCurrent: hydrogen}).action, 'stamp', '<USER_REQUEST> 꼬리표');
     // 보고 파일(.impl.md)도 허용
     const report = decideTool(geminiWrite(join(dir, SLIP_DIR, 'zz-impl.impl.md'), 'G-impl'), {...base, readCurrent: hydrogen});
     assert.equal(report.action, 'stamp', '보고 파일 쓰기도 허용(첫 쓰기면 도장)');

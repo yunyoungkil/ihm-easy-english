@@ -429,6 +429,40 @@ test('createGeminiTracker: 대화 번호·결과 파일 쓰기 성공/실패·�
   assert.deepEqual(failed.state.reviewWrite, {ok: false, error: 'denied'});
 });
 
+test('createGeminiTracker({watchWrites: true}): 바꿀 파일 쓰기 DONE만 state.writes(중복 제거·슬래시)와 알림 줄로 뽑고, 옵션이 없으면 뽑지 않는다', () => {
+  const stepRaw = (index, state, tool, parameters, error) => line({
+    event: 'step_update',
+    step_update: {conversation_id: 'conv-w', step_index: index, state, step_type: 'tool', tool_name: tool, tool_info: {name: tool, parameters, ...(error ? {error: {type: 'TOOL_ERROR', message: error}} : {})}},
+  });
+  const sampleLines = [
+    stepRaw(1, 'DONE', 'view_file', {Path: 'scripts/read.mjs'}),
+    stepRaw(2, 'DONE', 'write_file', {Path: 'C:\\repo\\scripts\\a.mjs'}),
+    stepRaw(3, 'DONE', 'edit_file', {path: 'C:/repo/scripts/a.mjs'}),
+    stepRaw(4, 'DONE', 'write_to_file', {TargetFile: 'scripts\\b.mjs'}),
+    stepRaw(5, 'DONE', 'edit_file', {file_path: 'scripts/c.mjs'}),
+    stepRaw(6, 'DONE', 'write_file', {}),
+    stepRaw(7, 'DONE', 'write_file', {Path: 'knowledge\\handoff\\route-slips\\z.review.md'}),
+    stepRaw(8, 'ERROR', 'write_file', {Path: 'scripts/fail.mjs'}, 'denied'),
+  ];
+  const tr = createGeminiTracker({watchWrites: true});
+  const events = sampleLines.flatMap((l) => tr.feed(l));
+  assert.deepEqual(tr.state.writes, ['C:/repo/scripts/a.mjs', 'scripts/b.mjs', 'scripts/c.mjs', '?']);
+  assert.deepEqual(tr.state.reviewWrite, {ok: true, error: null});
+  assert.ok(events.includes('✔ 파일 쓰기: C:/repo/scripts/a.mjs (write_file)'));
+  assert.ok(events.includes('✔ 파일 쓰기: C:/repo/scripts/a.mjs (edit_file)'));
+  assert.ok(events.includes('✔ 파일 쓰기: scripts/b.mjs (write_to_file)'));
+  assert.ok(events.includes('✔ 파일 쓰기: scripts/c.mjs (edit_file)'));
+  assert.ok(events.includes('✔ 파일 쓰기: ? (write_file)'));
+  assert.ok(events.includes('✔ 결과 파일 쓰기 성공 (write_file)'));
+  assert.ok(!events.some((e) => e.includes('view_file') || e.includes('fail.mjs') || (e.startsWith('✔ 파일 쓰기') && e.includes('z.review.md'))));
+
+  const plain = createGeminiTracker();
+  const plainEvents = sampleLines.flatMap((l) => plain.feed(l));
+  assert.deepEqual(plain.state.writes, []);
+  assert.deepEqual(plain.state.reviewWrite, {ok: true, error: null});
+  assert.ok(!plainEvents.some((e) => e.startsWith('✔ 파일 쓰기:')));
+});
+
 test('revertUnexpected: 띄우기 전에 깨끗했던 파일만 되돌리고(추적은 checkout·새 파일은 지움), 이미 바뀌어 있던 파일은 알리기만 한다', () => {
   const before = new Map([['dirty.txt', ' M|1']]);
   const after = new Map([['dirty.txt', ' M|2'], ['tracked.txt', ' M|5'], ['fresh.txt', '??|6'], ['../escape.txt', '??|7']]);

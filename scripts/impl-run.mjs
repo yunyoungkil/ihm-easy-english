@@ -201,7 +201,7 @@ export async function runImpl(argv, {
     streamPaths.push(streamPath);
     if (n > 1) log(`고쳐 쓰기 대화(${n}번째)를 띄웁니다(시험이 실패했습니다)`);
     const before = snapshotChanges(projectDir); // 띄우기 바로 직전에 찍는다(앞 대화·시험이 바꾼 것은 이 대화 탓이 아니다)
-    const tracker = createGeminiTracker();
+    const tracker = createGeminiTracker({watchWrites: true});
     const run = await runAgyConversation({exe, args, projectDir, streamPath, tracker, log, limitMs, spawnImpl});
     const after = snapshotChanges(projectDir);
     const changes = classifyChanges(before, after, {reviewRel: implRel, stampsRel, extraExpected: files});
@@ -246,7 +246,7 @@ export async function runImpl(argv, {
   log('— 구현 일꾼 정리 —');
   for (const c of convs) {
     const r = c.t.result;
-    log(`대화 ${c.n}번째: ${String(c.t.conversationId ?? '모름').slice(0, 8)} · 끝 ${r?.status ?? (c.run.timedOut ? '시간 초과' : '모름')} · ${r?.minutes ?? '?'}분 · 거절 ${r?.denied?.length ?? 0}건 · 구현 도장 ${c.stamps.length}개`);
+    log(`대화 ${c.n}번째: ${String(c.t.conversationId ?? '모름').slice(0, 8)} · 끝 ${r?.status ?? (c.run.timedOut ? '시간 초과' : '모름')} · ${r?.minutes ?? '?'}분 · 거절 ${r?.denied?.length ?? 0}건 · 구현 도장 ${c.stamps.length}개 · 파일 쓰기 ${c.t.writes.length}번`);
   }
   log(`구현 도장: ${stampList.length ? stampList.map((s) => `${ENGINE_LABEL[s.app] ?? s.app} ${s.family} · ${s.effort}(대화 ${String(s.session).slice(0, 8)})`).join(' / ') : '안 찍힘'}`);
   log(`바뀐 파일: ${changedAll.join(', ') || '없음'}`);

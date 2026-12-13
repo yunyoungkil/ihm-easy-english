@@ -488,7 +488,8 @@ export function decideTool(input, {projectDir = REPO_DIR, tiers, now, readCurren
   //       제미나이 구현 대화는 명령(터미널)을 못 쓰므로 `stamp --role=implement` 대신 이 쓰기를 본다. 첫 줄 표시가 없는 쓰기는 이 갈래를 타지 않는다.
   if (input.agy && WRITE_TOOLS.includes(input.tool) && typeof input.filePath === 'string') {
     const first = safeRead(readFirst, input);
-    const firstLine = typeof first?.text === 'string' ? first.text.split(/\r?\n/, 1)[0] : '';
+    // 제미나이 명령줄 대화 기록은 첫 글을 `<USER_REQUEST>` 꼬리표로 감싼다(12/14 2-3 첫 실전에서 이 때문에 도장이 안 찍힘) — 꼬리표를 떼고 첫 줄을 본다
+    const firstLine = typeof first?.text === 'string' ? first.text.replace(/^\s*<USER_REQUEST>\s*/, '').split(/\r?\n/, 1)[0] : '';
     const slipRel = first && !first.compacted && firstLine.startsWith(IMPL_CHAT_MARKER) ? findSlipInText(first.text) : null;
     const slipPath = slipRel ? join(projectDir, slipRel) : null;
     let slipText = null;

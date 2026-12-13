@@ -205,6 +205,8 @@ test('runImpl ①: 클로드 주간 0.84면 auto가 제미나이 — 설정·글
     assert.equal(stamps.length, 1);
     assert.match(text, /구현 도장: 제미나이 hydrogen · high\(대화 conv-111\)/);
     assert.match(text, /대화 1번째: conv-111 · 끝 SUCCESS · 6\.2분 · 거절 0건 · 구현 도장 1개/);
+    assert.match(text, /대화 1번째:.*파일 쓰기 1번/);
+    assert.match(text, /✔ 파일 쓰기: scripts\/a\.mjs \(write_file\)/);
     assert.match(text, /바뀐 파일: .*scripts\/a\.mjs/);
     assert.match(text, /시험 결과: npm test → 0 · node --check scripts\/a\.mjs → 0/);
     assert.match(text, /보고 파일: knowledge\/handoff\/route-slips\/2026-12-14-zz-impl-trial\.impl\.md · 첫 줄: 구현 끝/);

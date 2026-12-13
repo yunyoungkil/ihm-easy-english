@@ -353,9 +353,21 @@ export function parseReviewHeadline(text) {
   return null;
 }
 
-// 제미나이 흐름(stream-json 한 줄씩)에서 알릴 것만 뽑는다: 대화 번호, 결과 파일 쓰기 성공·실패, 막힌 단계, 끝.
-export function createGeminiTracker() {
-  const state = {conversationId: null, reviewWrite: null, errors: [], result: null};
+const isGeminiWriteTool = (tool) => tool === 'write_file' || tool === 'edit_file'
+  || (typeof tool === 'string' && tool.endsWith('_file') && !/^(view|read|list|find|search|stat|inspect|open|get|check|show|cat|grep|glob)_/i.test(tool));
+
+function extractWritePath(parameters) {
+  const p = parameters ?? {};
+  for (const key of ['Path', 'path', 'TargetFile', 'file_path']) {
+    const v = p[key];
+    if (typeof v === 'string' && v.trim() !== '') return v.trim().replace(/\\/g, '/');
+  }
+  return '?';
+}
+
+// 제미나이 흐름(stream-json 한 줄씩)에서 알릴 것만 뽑는다: 대화 번호, 결과 파일 쓰기 성공·실패, (옵션 시) 파일 쓰기, 막힌 단계, 끝.
+export function createGeminiTracker({watchWrites = false} = {}) {
+  const state = {conversationId: null, reviewWrite: null, writes: [], errors: [], result: null};
   const seen = new Set();
   function feed(line) {
     let o;
@@ -368,7 +380,9 @@ export function createGeminiTracker() {
       const su = o.step_update ?? {};
       const tool = su.tool_name ?? su.tool_info?.name ?? '?';
       const params = JSON.stringify(su.tool_info?.parameters ?? {}).replace(/\\\\/g, '/');
-      const isReviewWrite = (tool === 'write_file' || tool === 'edit_file') && params.includes('.review.md');
+      const writePath = extractWritePath(su.tool_info?.parameters);
+      const isReviewPath = writePath !== '?' ? writePath.endsWith('.review.md') : params.includes('.review.md');
+      const isReviewWrite = (tool === 'write_file' || tool === 'edit_file') && isReviewPath;
       if (su.state === 'ERROR') {
         const key = `${su.step_index}:${su.state}`;
         const message = short(su.tool_info?.error?.message, 200);
@@ -378,9 +392,18 @@ export function createGeminiTracker() {
           state.errors.push(`${tool}: ${message}`);
           events.push(`✖ 막힘 ${tool}: ${message}`);
         }
-      } else if (su.state === 'DONE' && isReviewWrite) {
-        state.reviewWrite = {ok: true, error: null};
-        events.push(`✔ 결과 파일 쓰기 성공 (${tool})`);
+      } else if (su.state === 'DONE') {
+        if (isReviewWrite) {
+          state.reviewWrite = {ok: true, error: null};
+          events.push(`✔ 결과 파일 쓰기 성공 (${tool})`);
+        } else if (watchWrites && isGeminiWriteTool(tool) && !isReviewPath) {
+          const key = su.step_index != null ? `${su.step_index}:${su.state}` : null;
+          if (!key || !seen.has(key)) {
+            if (key) seen.add(key);
+            if (!state.writes.includes(writePath)) state.writes.push(writePath);
+            events.push(`✔ 파일 쓰기: ${writePath} (${tool})`);
+          }
+        }
       }
     } else if (o.event === 'result') {
       const r = o.result ?? {};

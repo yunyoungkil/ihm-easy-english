@@ -614,10 +614,15 @@ export const WORKFLOW_STAGES = Object.freeze([
     skills: [],
     dataInputs: [
       {path: 'data/blog/tech-posts.json', label: '발행 글 주소 목록'},
+      {path: 'data/blog/clarity-daily.json', label: 'Clarity 받은 기록(요약이 읽어 글별 누적을 만듦)', optional: true},
+      {path: 'data/blog/section-maps.json', label: '글 구간 지도(요약이 읽어 스크롤 %를 구간 이름으로 바꿈)', optional: true},
     ],
     dataOutputs: [
       {path: 'data/blog/search-console.json', label: '구글 색인·노출·클릭'},
       {path: 'data/blog/english-search-console.json', label: '영어 블로그 구글 실측', optional: true},
+      {path: 'data/blog/clarity-daily.json', label: '블로그 Clarity 글별 스크롤 깊이·머문 시간·들어온 곳 매일 기록(수익 숫자 없음)', optional: true},
+      {path: 'data/blog/section-maps.json', label: '글 구간 지도(휴대폰·PC에서 각 구간이 문서 높이 몇 %에서 시작하는지)', optional: true},
+      {path: 'data/blog/clarity-summary.json', label: 'Clarity 글별 누적·읽은 구간 이름·보류/판정', optional: true},
       {path: 'output/blog/private/coupang-reports.json', label: '쿠팡 실적 (비공개 드라이브)', optional: true},
       {path: 'output/blog/private/adsense-reports.json', label: '애드센스 실적·경고 (비공개 드라이브)', optional: true},
       {path: 'data/youtube/design-drawer.json', label: '지식서랍 B4 블로그 30일 서치 콘솔 분리 검증', optional: true},
@@ -630,10 +635,13 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/blog/coupang-reports.mjs', label: '쿠팡 실적 수집'},
       {path: 'scripts/blog/adsense-reports.mjs', label: '애드센스 읽기 전용 수집·경고 감시'},
       {path: 'scripts/blog/blog-status.mjs', label: '브리핑 상태 요약'},
+      {path: 'scripts/blog/clarity-daily.mjs', label: 'Clarity 매일 받기·해석 기준(방문 100회 전 판정 보류)'},
+      {path: 'scripts/blog/section-map.mjs', label: '글 구간 지도 재기(휴대폰·PC 실제 화면)'},
     ],
     checks: [
       '구글 서치 콘솔·쿠팡·애드센스 통합 Effective Page RPM 정산 → 아침 브리핑·B1 주제 선정 반영',
       '지식서랍 B4 30일 이상 발행 글 서치 콘솔 분리 검증(30일 미만 대기 보호)',
+      'Clarity 글별 스크롤·머문 시간·들어온 곳 매일 수집(방문 100회 전 판정 보류)',
     ],
   },
   {
@@ -1150,6 +1158,11 @@ export const DAILY_LOOP_STEPS = Object.freeze([
   ]},
   {key: 'englishSearchConsole', label: '영어 블로그 구글 실측', script: 'scripts/blog/search-console.mjs', stages: ['E3'], outputs: [
     {path: 'data/blog/english-search-console.json', maxAgeHours: DAILY_H, cadence: '매일'},
+  ]},
+  {key: 'blogClarity', label: '블로그 Clarity 글별 읽힘 기록·구간 지도', script: 'scripts/blog/clarity-daily.mjs', stages: ['B4', 'E3'], outputs: [
+    {path: 'data/blog/clarity-daily.json', cadence: '매일(루프 담당 PC만 · 열쇠 없으면 안전 건너뜀)'},
+    {path: 'data/blog/clarity-summary.json', cadence: '매일'},
+    {path: 'data/blog/section-maps.json', cadence: '글마다 7일에 한 번 다시 잼'},
   ]},
   {key: 'naverTrends', label: '네이버 검색어트렌드 계절 선점(14일 캐시)', script: 'scripts/blog/naver-api-hub.mjs', stages: ['B1'], outputs: [
     {path: 'data/blog/naver-trends-cache.json', cadence: '14일마다(월 2회 · 키 없으면 안전 건너뜀)'},

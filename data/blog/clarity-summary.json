@@ -1,0 +1,218 @@
+{
+  "generatedAt": "2026-12-13T16:37:28.437Z",
+  "weighting": "sessions-approx",
+  "rules": {
+    "minSessionsForVerdict": 100,
+    "slowLoadActiveSec": 10,
+    "satisfiedLeaveActiveSec": 30,
+    "earlyLeaveGapPct": 15,
+    "scrollDefinition": "가설: 문서 높이 대비 %(Clarity 문서에 정확한 정의 없음)",
+    "entryRules": "가설: Source 가르기 — 자기 블로그 호스트 → 블로그 안 이동, www.blogger.com → 관리 화면(셈에서 뺌), youtube → 유튜브, google·naver·daum·bing → 검색, 그 밖/빈 값 → 기타"
+  },
+  "blogs": {
+    "tech": {
+      "projectId": "zrtgeg5uul",
+      "fetches": 1,
+      "firstFetchAt": "2026-12-13T16:37:28.437Z",
+      "lastFetchAt": "2026-12-13T16:37:28.437Z",
+      "gaps": [],
+      "truncatedFetches": 0,
+      "sessions": 1,
+      "adminSessions": 1,
+      "vignetteSessions": 1,
+      "entries": {
+        "관리 화면": 1,
+        "블로그 안 이동": 1
+      },
+      "nrVariants": {},
+      "blogScroll": {
+        "mobile": 100,
+        "pc": null
+      },
+      "posts": [
+        {
+          "topicId": "power-bank-in-flight-rules-wh-check",
+          "url": "https://tech.d40m.com/2026/12/power-bank-in-flight-rules-wh-check.html",
+          "sessions": 1,
+          "adminSessions": 0,
+          "vignetteSessions": 0,
+          "entries": {
+            "블로그 안 이동": 1
+          },
+          "scrollDepth": 100,
+          "activeTime": 154,
+          "totalTime": 309,
+          "quickbackPct": 0,
+          "deadClickPct": 0,
+          "rageClickPct": 0,
+          "devices": {
+            "mobile": {
+              "sessions": 1,
+              "scrollDepth": 100,
+              "activeTime": 154,
+              "reach": {
+                "scrollPct": 100,
+                "reached": {
+                  "kind": "comments",
+                  "label": null,
+                  "topPct": 81.3
+                },
+                "next": null,
+                "text": "휴대폰 100%: '댓글' 구간까지, 다음 구간 없음",
+                "hypothesis": "가설: 문서 높이 대비 %(Clarity 문서에 정확한 정의 없음)"
+              }
+            }
+          },
+          "verdict": {
+            "state": "보류",
+            "reasons": [
+              "글 방문 1회 — 100회 전이라 판정 보류(기록만 쌓음)"
+            ]
+          }
+        }
+      ]
+    },
+    "english": {
+      "projectId": "zrth8dbonc",
+      "fetches": 1,
+      "firstFetchAt": "2026-12-13T16:37:28.437Z",
+      "lastFetchAt": "2026-12-13T16:37:28.437Z",
+      "gaps": [],
+      "truncatedFetches": 0,
+      "sessions": 5,
+      "adminSessions": 1,
+      "vignetteSessions": 1,
+      "entries": {
+        "블로그 안 이동": 5,
+        "관리 화면": 1
+      },
+      "nrVariants": {},
+      "blogScroll": {
+        "mobile": 90.3,
+        "pc": null
+      },
+      "posts": [
+        {
+          "topicId": "ep21-flap-t",
+          "url": "https://english.d40m.com/2026/12/ep21-flap-t.html",
+          "sessions": 1,
+          "adminSessions": 0,
+          "vignetteSessions": 0,
+          "entries": {
+            "블로그 안 이동": 1
+          },
+          "scrollDepth": 90,
+          "activeTime": 15,
+          "totalTime": 15,
+          "quickbackPct": 0,
+          "deadClickPct": 0,
+          "rageClickPct": 0,
+          "devices": {
+            "mobile": {
+              "sessions": 1,
+              "scrollDepth": 90,
+              "activeTime": 15,
+              "reach": {
+                "scrollPct": 90,
+                "reached": {
+                  "kind": "comments",
+                  "label": null,
+                  "topPct": 80.7
+                },
+                "next": null,
+                "text": "휴대폰 90%: '댓글' 구간까지, 다음 구간 없음",
+                "hypothesis": "가설: 문서 높이 대비 %(Clarity 문서에 정확한 정의 없음)"
+              }
+            }
+          },
+          "verdict": {
+            "state": "보류",
+            "reasons": [
+              "글 방문 1회 — 100회 전이라 판정 보류(기록만 쌓음)"
+            ]
+          }
+        },
+        {
+          "topicId": "ep22-ed-ending",
+          "url": "https://english.d40m.com/2026/12/ep22-ed-ending.html",
+          "sessions": 1,
+          "adminSessions": 0,
+          "vignetteSessions": 0,
+          "entries": {
+            "블로그 안 이동": 1
+          },
+          "scrollDepth": 85,
+          "activeTime": 10,
+          "totalTime": 10,
+          "quickbackPct": 100,
+          "deadClickPct": 0,
+          "rageClickPct": 0,
+          "devices": {
+            "mobile": {
+              "sessions": 1,
+              "scrollDepth": 85,
+              "activeTime": 10,
+              "reach": {
+                "scrollPct": 85,
+                "reached": {
+                  "kind": "comments",
+                  "label": null,
+                  "topPct": 82.7
+                },
+                "next": null,
+                "text": "휴대폰 85%: '댓글' 구간까지, 다음 구간 없음",
+                "hypothesis": "가설: 문서 높이 대비 %(Clarity 문서에 정확한 정의 없음)"
+              }
+            }
+          },
+          "verdict": {
+            "state": "보류",
+            "reasons": [
+              "글 방문 1회 — 100회 전이라 판정 보류(기록만 쌓음)"
+            ]
+          }
+        },
+        {
+          "topicId": "ep27-s-ending",
+          "url": "https://english.d40m.com/2026/12/ep27-s-ending.html",
+          "sessions": 1,
+          "adminSessions": 0,
+          "vignetteSessions": 0,
+          "entries": {
+            "블로그 안 이동": 1
+          },
+          "scrollDepth": 96,
+          "activeTime": 23,
+          "totalTime": 23,
+          "quickbackPct": 0,
+          "deadClickPct": 0,
+          "rageClickPct": 0,
+          "devices": {
+            "mobile": {
+              "sessions": 1,
+              "scrollDepth": 96,
+              "activeTime": 23,
+              "reach": {
+                "scrollPct": 96,
+                "reached": {
+                  "kind": "comments",
+                  "label": null,
+                  "topPct": 85.5
+                },
+                "next": null,
+                "text": "휴대폰 96%: '댓글' 구간까지, 다음 구간 없음",
+                "hypothesis": "가설: 문서 높이 대비 %(Clarity 문서에 정확한 정의 없음)"
+              }
+            }
+          },
+          "verdict": {
+            "state": "보류",
+            "reasons": [
+              "글 방문 1회 — 100회 전이라 판정 보류(기록만 쌓음)"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

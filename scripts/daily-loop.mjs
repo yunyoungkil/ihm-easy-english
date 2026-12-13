@@ -295,6 +295,18 @@ async function run() {
     return {pages: r.pages?.length || 0, queries: r.queries?.length || 0, clicks: r.totals?.clicks || 0};
   });
 
+  // 블로그 Clarity 글별 스크롤 깊이·머문 시간·들어온 곳을 매일 받아 쌓고 글 구간 지도를 7일마다 다시 잰다(2026-12-14 묶음 3).
+  // 루프 담당 PC만 받는다(다른 PC가 같은 파일을 따로 쌓아 부딪히지 않게). 방문이 글 한 편 100회 전이면 판정은 '보류'. 하루 호출 한도(10번) 보호로 블로그당 4번 상한.
+  await step('blogClarity', async () => {
+    const {decideHost} = await import('./loop-data-sync.mjs');
+    const {hostname} = await import('node:os');
+    if (!decideHost(projectDir, hostname()).allowed) return {skipped: 'not-loop-host'};
+    const {runClarityDaily} = await import('./blog/clarity-daily.mjs');
+    const r = await runClarityDaily({projectDir, now: new Date()});
+    if (r.errors.length) throw new Error(r.errors.join(' / ').slice(0, 300));
+    return {collect: r.collect, maps: r.maps};
+  });
+
   // 네이버 API 허브 검색어트렌드 계절 선점(2026-12-08, 14일 캐시로 월 2회만 실제 호출, 키 없으면 안전 건너뜀).
   await step('naverTrends', async () => {
     const {collectQueueSeasonalTrends} = await import('./blog/naver-api-hub.mjs');

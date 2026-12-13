@@ -91,8 +91,13 @@ function findClaudeCurrent(text) {
   return null;
 }
 
-export function geminiTranscriptPath(conversationId, homeDir = homedir()) {
-  return join(homeDir, '.gemini', 'antigravity', 'brain', conversationId, '.system_generated', 'logs', 'transcript.jsonl');
+// 편집기 대화는 ~/.gemini/antigravity/brain, 명령줄(agy -p로 뒤에서 띄운) 대화는 ~/.gemini/antigravity-cli/brain에
+// 같은 모양으로 남는다(2026-12-14 실측, 한 창 지휘 2-2). 편집기 쪽에 없고 명령줄 쪽에 있으면 명령줄 쪽을 돌려준다.
+// 둘 다 없으면 편집기 쪽(지금까지의 기본 자리).
+export const GEMINI_BRAIN_ROOTS = Object.freeze(['antigravity', 'antigravity-cli']);
+export function geminiTranscriptPath(conversationId, homeDir = homedir(), exists = existsSync) {
+  const paths = GEMINI_BRAIN_ROOTS.map((root) => join(homeDir, '.gemini', root, 'brain', conversationId, '.system_generated', 'logs', 'transcript.jsonl'));
+  return paths.find((p) => exists(p)) ?? paths[0];
 }
 
 // 화면에 보이는 모델 이름("Gemini 4 Neon (XHigh)", "Claude Sonnet 5.5 (High)")을 모델 계열·강도로 나눈다. 못 알아보면 null.

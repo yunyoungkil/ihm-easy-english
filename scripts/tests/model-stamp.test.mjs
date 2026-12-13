@@ -60,6 +60,25 @@ test('readClaudeCurrent: 기록 끝에서부터 마지막 답의 모델·강도�
   }
 });
 
+test('geminiTranscriptPath: 편집기 기록이 없고 명령줄(agy -p) 기록만 있으면 명령줄 쪽, 둘 다 없거나 둘 다 있으면 편집기 쪽 (12/14 2-2)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ms-gemini-cli-'));
+  try {
+    const editor = join(dir, '.gemini', 'antigravity', 'brain', 'cli-1', '.system_generated', 'logs', 'transcript.jsonl');
+    const cli = join(dir, '.gemini', 'antigravity-cli', 'brain', 'cli-1', '.system_generated', 'logs', 'transcript.jsonl');
+    assert.equal(geminiTranscriptPath('cli-1', dir), editor, '둘 다 없으면 편집기 쪽');
+    mkdirSync(dirname(cli), {recursive: true});
+    writeFileSync(cli, '{"type":"PLANNER_RESPONSE","step_index":1,"model":"gemini-4-neon-xhigh","content":"a"}\n');
+    assert.equal(geminiTranscriptPath('cli-1', dir), cli, '명령줄 기록만 있으면 명령줄 쪽');
+    const cur = readGeminiCurrent(geminiTranscriptPath('cli-1', dir));
+    assert.deepEqual([cur.app, cur.family, cur.effort, cur.session], ['gemini', 'neon', 'xhigh', 'cli-1'], '명령줄 대화도 모델·강도·대화 번호를 읽는다');
+    mkdirSync(dirname(editor), {recursive: true});
+    writeFileSync(editor, '{"type":"PLANNER_RESPONSE","step_index":1,"model":"gemini-4-hydrogen-high","content":"a"}\n');
+    assert.equal(geminiTranscriptPath('cli-1', dir), editor, '둘 다 있으면 편집기 쪽 먼저');
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
+});
+
 test('readGeminiCurrent: 기록의 마지막 모델 문자열과 대화 번호를 읽는다', () => {
   const dir = mkdtempSync(join(tmpdir(), 'ms-gemini-'));
   try {

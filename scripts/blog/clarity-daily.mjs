@@ -88,12 +88,16 @@ export function classifyEntry(source, blogHost) {
 
 // ---- 받을 기간 -------------------------------------------------------------------------------
 
-/** 마지막으로 받은 때부터 지난 날 수(올림)로 numOfDays를 고른다(처음 1, 최대 3). 3일 넘게 비면 gapDays에 빈 날 수. */
+/**
+ * 마지막으로 받은 때부터 지난 날 수(반올림)로 numOfDays를 고른다(처음 1, 최대 3). 3일 넘게 비면 gapDays에 빈 날 수.
+ * numOfDays는 "부른 때부터 거꾸로 24·48·72시간"이라(공식 문서) 올림을 쓰면 매일 같은 시각 루프가 24시간을 몇 분만 넘겨도
+ * 2가 되어 앞서 받은 하루와 통째로 겹친다(같은 방문 두 번 셈) — 12/14 검사 지적. 반올림은 몇 분 빠지거나 겹치는 데 그친다.
+ */
 export function pickNumOfDays(lastFetchAt, now) {
   const last = lastFetchAt ? toMs(lastFetchAt) : NaN;
   if (!Number.isFinite(last)) return {numOfDays: 1, gapDays: 0};
   const elapsed = Math.max(0, toMs(now) - last);
-  const days = Math.max(1, Math.ceil(elapsed / DAY_MS));
+  const days = Math.max(1, Math.round(elapsed / DAY_MS));
   return {numOfDays: Math.min(MAX_NUM_OF_DAYS, days), gapDays: Math.max(0, days - MAX_NUM_OF_DAYS)};
 }
 

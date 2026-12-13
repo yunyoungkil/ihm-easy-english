@@ -196,6 +196,9 @@ test('collectClarity: 다음 날은 겹치지 않게 기간을 고르고, 3일 �
     await collectClarity({projectDir: dir, now: NOW, fetchImpl: f, env: ENV_BOTH, blogs: ['tech']});
     await collectClarity({projectDir: dir, now: NOW + 24 * 3_600_000 - 60_000, fetchImpl: f, env: ENV_BOTH, blogs: ['tech']});
     assert.match(f.calls[1].url, /numOfDays=1&/);
+    // 12/14 검사 지적: 매일 같은 시각 루프는 24시간을 몇 분 넘기는 게 보통이다 — 그래도 1이어야 앞날과 통째로 겹치지 않는다
+    for (const hours of [24 + 5 / 60, 24.07, 23.9]) assert.equal(pickNumOfDays(new Date(NOW).toISOString(), NOW + hours * 3_600_000).numOfDays, 1, `${hours}시간 뒤`);
+    assert.equal(pickNumOfDays(new Date(NOW).toISOString(), NOW + (48 + 5 / 60) * 3_600_000).numOfDays, 2, '하루 건너뛰면 2');
     await collectClarity({projectDir: dir, now: NOW + 7 * 24 * 3_600_000, fetchImpl: f, env: ENV_BOTH, blogs: ['tech']});
     assert.match(f.calls[2].url, /numOfDays=3&/);
     const last = (await readClarityDaily(dir)).blogs.tech.fetches.at(-1);

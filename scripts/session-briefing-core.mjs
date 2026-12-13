@@ -6,6 +6,7 @@ import {execFileSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {claudeMemoryDir, unmovedClaudeMemories, unmovedMemoryLine} from './ai-pair-ledger.mjs';
+import {splitBriefingLine} from './ai-split.mjs';
 import {ensureDashboard} from './briefing-sync.mjs';
 import {ensureGitHooks} from './ensure-git-hooks.mjs';
 import {kstDateOf} from './growth-rules.mjs';
@@ -263,6 +264,12 @@ export function decorateBriefingText(
     unmovedLine = unmovedMemoryLine(names);
   } catch {}
 
+  // 2-3. 두 통(클로드·제미나이) 남은 양과 맡긴 일(묶음 1) — 저장소·기록만 읽고 아무것도 띄우지 않는다. 못 읽으면 빈 줄
+  let splitLine = '';
+  try {
+    splitLine = splitBriefingLine({projectDir});
+  } catch {}
+
   // 3. 직전 자동 인수인계
   let autoHandoffObj = null;
   let autoHandoffLine = '';
@@ -275,6 +282,7 @@ export function decorateBriefingText(
 
   const assemble = (memoText, handoffText) => {
     let text = base;
+    text = insertAfterFirstLine(text, splitLine); // 가장 먼저 넣어 덧붙인 줄 무리의 맨 아래에 온다
     text = insertAfterFirstLine(text, unmovedLine);
     text = insertAfterFirstLine(text, memoText);
     text = insertAfterFirstLine(text, pendingLine);
@@ -310,6 +318,11 @@ export function decorateBriefingText(
     // 4단계 압축: 안 옮긴 기억 줄을 개수만 남긴 짧은 줄로
     if (out.length > maxChars && unmovedLine) {
       unmovedLine = `🧠 아직 공용으로 안 옮긴 클로드 기억 ${unmovedCount}개`;
+      out = assemble(memoSection, autoHandoffLine);
+    }
+    // 5단계 압축: 그래도 넘치면 두 통 줄을 뺀다
+    if (out.length > maxChars && splitLine) {
+      splitLine = '';
       out = assemble(memoSection, autoHandoffLine);
     }
   }

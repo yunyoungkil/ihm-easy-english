@@ -5,7 +5,7 @@ markmap:
 ---
 
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
-# 전체 운영 연결 지도 (2026-12-14 03:06 KST)
+# 전체 운영 연결 지도 (2026-12-14 03:44 KST)
 
 ## 🔁 유튜브 영상 루프 (Y1 → Y2 → Y3 → Y3-검수 → Y4 → Y4-검수 → Y5-검수 → Y5 → Y6)
 ### 🧭 시작: 새 편 기획을 시작할 때 · 재료는 매일 새벽 1시 자동 수집
@@ -1103,7 +1103,7 @@ markmap:
   - 🟢 자동 시험(단위·화면) (tests)
   - 🟢 실전 확인 통과 테스트 메모 자동 마감 (autoCloseTests)
   - 🟢 데이터 저장·올리기 (dataSync)
-- 검수 세부 항목 (14)
+- 검수 세부 항목 (15)
   - 공통 규칙 문서 190줄·22KB·실수 정원 10개 상한(AGENTS.md)
   - 스킬 260줄 이하·두 AI 사본 일치(.agents/.claude)
   - 지식 문서 깨진 링크·목차에서 빠진 핵심 문서 0건(knowledge)
@@ -1115,6 +1115,7 @@ markmap:
   - 메모·아이디어 마감↔논의 과정·지도 5대 판 유기적 자동 연동 및 저장 전 일치 잠금(work-memo.mjs · commit-guard.mjs)
   - 실전 확인 3갈래(real·pending·unit-is-real) 강제 및 서버·훅·루프·실행기 단위시험 단독 완료 차단(checkDecisionVerify)
   - 새 논의 초기 대화 맥락 코멘트 누락 차단(commit-guard.mjs)
+  - 두 통 나누기 규칙(5시간 80%·주간 예비 25%·검사는 구현 반대 회사·모르면 기본 순서) 시험(ai-split.test.mjs)
   - 14일 주기 위키 정리 도래 확인
   - 큰 구조 변경 전 논의 과정(discussions.json) 먼저 올리고 합의 후 반영
   - 반영됨(applied) 논의의 전체 지도 자동 전파 누락 여부 점검
@@ -1237,7 +1238,7 @@ markmap:
   - [🟢 가동 ✅] ✅ 클로드 검사는 메인이 화면 없는 새 대화로 띄우기 — 클로드 검사는 npm run review-run -- <길 안내>로 메인이 화면 없는 Opus 엑스트라 높음 새 대화를 띄운다
 - 붙는 스킬 (1)
   - 위키 정리(wiki-maintenance) (`wiki-maintenance/SKILL.md`)
-- 돌아가는 도구 (33)
+- 돌아가는 도구 (34)
   - 저장 전 안전 검사 (`commit-guard.mjs`)
   - 지식·스킬 거버넌스 검사 (`lint-knowledge.mjs`)
   - 데이터 소비 지도 시험 (`data-consumption-map.test.mjs`)
@@ -1265,19 +1266,22 @@ markmap:
   - 대화 기록에서 지금 모델·강도·대화창 읽기와 기준 판정(knowledge/model-tiers.json) (`model-stamp.mjs`)
   - 길 안내 한 장 만들기·도장·붙여 넣을 문구·측정(npm run route) (`route-slip.mjs`)
   - 클로드 검사 대화를 메인이 화면 없이 띄우기(붙여 넣기 없이 Opus 엑스트라 높음 새 대화, npm run review-run, 12/14) (`review-run.mjs`)
+  - 두 통(클로드·제미나이) 남은 양 읽기·덜 쓴 쪽에 맡기는 규칙·맡긴 일 기록(npm run split, 묶음 1) (`ai-split.mjs`)
   - 모델·강도 문지기 훅(길 안내 도장·기준 미달 막기·안내판) (`model-gate.mjs`)
   - 답이 끝날 때 브리핑·작업 보고 틀 검사 훅(빠진 것만 한 번 되돌림) (`report-check.mjs`)
   - 제미나이 대화 압축 흔적을 알아채 열린 메모·하던 일 쪽지 다시 넣는 훅(묶음 2-2) (`agy-compact-watch.mjs`)
   - 클로드·제미나이 짝 장부 검사·두 훅 설정 자동 생성·공용 규칙 문서 점검(묶음 1·3) (`ai-pair-ledger.mjs`)
   - 하던 일 쪽지·상대 AI 대화 기록 읽기·넘겨받기(npm run note, 묶음 5) (`work-note.mjs`)
   - 보조 에이전트 동시 실행 2명 상한 훅(클로드 Agent·제미나이 invoke_subagent, 묶음 2) (`agent-concurrency-guard.mjs`)
-- 끌어오는 데이터 (입력 5 · 출력 1)
+- 끌어오는 데이터 (입력 6 · 출력 2)
   - 입력: 매일 루프 실행 기록(루프 건강 점검) (`daily-loop.json`)
   - 입력: 매일 루프 실행 기록 PC 공유본(다른 PC가 지난 새벽 결과를 봄) (`daily-loop-shared.json`)
   - 입력: 마지막 위키 정리일 (`wiki-maintenance-state.json`)
   - 입력: 데이터 소비 지도 (`data-consumption-map.md`)
   - 입력: 설계 논의 과정 기록 (`discussions.json`)
+  - 입력: 맡긴 일 기록(브리핑 ⚖️ 줄·npm run split -- list가 읽음) (`ai-split`)
   - 출력: 전체 연결 지도 허브 (`README.md`)
+  - 출력: 맡긴 일 기록(PC별, 누가·무슨 일·몇 분·전후 남은 양) (`ai-split`)
 - 참고자료·규칙 (2)
   - 공통 운영 지도 (190줄 상한) (`AGENTS.md`)
   - 지식 전체 목차 (`index.md`)

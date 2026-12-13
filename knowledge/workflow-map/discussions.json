@@ -114,8 +114,76 @@
             "text": "12/14 대표님: 구현 진행, 새 대화에서(이 대화는 조사·도구 출력이 쌓여 매 답마다 읽는 양이 큼). 실행 순서는 계획대로 묶음 1부터. 새 대화는 시작할 때 두 통 남은 양을 다시 읽는다(03:04 클로드 계정 바뀜). 구현은 제미나이 Hydrogen = 클로드 소네트 자리(기준표 12/11).",
             "by": "AI",
             "at": "2026-12-14T03:13:16+09:00"
+          },
+          {
+            "text": "12/14 03:40 묶음 1 구현(길 안내 2026-12-14-split-1-quota-rule, 소네트 높음 8.6분). 시작 때 두 통 다시 읽음: 클로드 새 계정 주간 80%·5시간 10%(03:15) / 제미나이 1%·3%. 클로드가 예비선(25%) 아래라 대표님 결정: 구현은 소네트, 검사는 클로드 오푸스 대신 제미나이로 미뤄 2-2·2-1을 만든 뒤 그 첫 실전으로. 실제 status: 23분 뒤 클로드 주간 82%·5시간 25%(소네트 구현+메인 포함 +2%p·+15%p) → 규칙상 구현·조사·검사 모두 제미나이 차례, 제미나이 구현 검사는 12/18 01시까지 기다림. 시험 1878개 통과. 다음: 2-2(도장이 명령줄 대화 인정).",
+            "by": "AI",
+            "at": "2026-12-14T03:43:22+09:00"
           }
         ]
+      }
+    },
+    "appliedItems": {
+      "split-1-quota-rule": {
+        "state": "active",
+        "note": "두 통 남은 양 읽기(클로드 하이쿠 작은 호출·제미나이 agy usage, 10분 저장소) · 덜 쓴 쪽에 맡기는 규칙(주간 쓴 비율 낮은 쪽, 5시간 80% 넘음·주간 남은 25% 아래 뺌, 검사는 구현 반대 회사, 모르면 기본 순서, 다 막히면 기다림) · 맡긴 일 기록(data/ai-split/<PC>.jsonl, 덮어쓰기 이유까지) · 브리핑 ⚖️ 줄 · review-run이 규칙 줄·기록을 스스로 남김(막지는 않음, 2-1에서 고르게 됨). npm run split -- status|pick|start|end|list",
+        "wiredIn": [
+          {
+            "path": "scripts/ai-split.mjs",
+            "has": "export function pickEngine("
+          },
+          {
+            "path": "scripts/review-run.mjs",
+            "has": "recordDelegationRun({"
+          },
+          {
+            "path": "scripts/session-briefing-core.mjs",
+            "has": "splitBriefingLine({projectDir})"
+          },
+          {
+            "path": "package.json",
+            "has": "\"split\": \"node scripts/ai-split.mjs\""
+          },
+          {
+            "path": "scripts/workflow-map.mjs",
+            "has": "path: 'scripts/ai-split.mjs'"
+          },
+          {
+            "path": "CLAUDE.md",
+            "has": "npm run split -- start --role="
+          },
+          {
+            "path": ".agents/rules/gemini-only.md",
+            "has": "npm run split -- status"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/ai-split.test.mjs",
+              "has": "pickEngine 표: 실측·여유·동점·경계·검사 반대쪽·둘 다 막힘·모름·기준표 모델"
+            },
+            {
+              "path": "scripts/tests/ai-split.test.mjs",
+              "has": "tankState: 경계값(5시간 0.8 · 주간 0.75는 안 빠짐)과 막힘 이유"
+            },
+            {
+              "path": "scripts/tests/ai-split.test.mjs",
+              "has": "맡긴 일 기록: 시작(규칙·덮어쓰기)·끝(분·차이)·다른 PC 파일·깨진 줄·한 번에 두 줄"
+            },
+            {
+              "path": "scripts/tests/ai-split.test.mjs",
+              "has": "splitBriefingLine·decorateBriefingText: 없으면 줄 없음 · 실측 값 줄 · 오래된 값 · 7일 · 깨진 파일"
+            }
+          ]
+        },
+        "stageBodyNone": "S_REVIEW 단계 본문 절차는 그대로이고, 새 명령(npm run split)과 검사 항목은 S_REVIEW 스크립트·검사 목록에 보인다",
+        "verify": {
+          "kind": "pending",
+          "memo": "test-20261214-4",
+          "evidence": "12/14 03:38 실제 npm run split -- status --fresh(7.6초): 클로드 주간 82%·5시간 25%(예비선 아래로 뺌), 제미나이 주간 1%·5시간 3% → 구현·조사·검사(구현자 클로드) 모두 제미나이, 검사(구현자 제미나이)는 12/18 01:00까지 기다림. splitBriefingLine 실제 줄 출력, 소네트 구현 1건 기록(덮어쓰기). review-run 실전 기록은 test-20261214-4에서 확인"
+        }
       }
     }
   },

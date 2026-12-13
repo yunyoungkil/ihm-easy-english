@@ -6,6 +6,7 @@
 // 허락 창을 띄울 수 없으니 허락 목록 밖 도구는 저절로 막힌다(dontAsk): 읽기, 결과 파일 1개 쓰기, 시험·도장·메모·git 읽기만.
 // 끝나면 띄우기 전과 바뀐 파일을 비교해, 결과 파일·도장 파일·훅이 늘 쓰는 파일 말고 바뀐 것이 있으면 알린다.
 // 12/14 묶음 4 실측: 49번 주고받기 · 6.6분 · 막힘 0 · 검사 도장 opus·xhigh 찍힘 · 지적 0건.
+// 나누는 규칙(두 통 남은 양)·맡긴 일 기록은 scripts/ai-split.mjs.
 // 제미나이로 검사할 때는 지금처럼 npm run route -- handoff <길 안내> --to=review 글을 대표님이 새 대화에 붙여 넣는다.
 import {spawn, spawnSync} from 'node:child_process';
 import {randomUUID} from 'node:crypto';
@@ -15,6 +16,7 @@ import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {SLIP_DIR, buildHandoffText, readStamps, resolveSlip, slipStatus, stampsPathOf} from './route-slip.mjs';
 import {loadTiers} from './model-stamp.mjs';
+import {parseClaudeTank, pickEngine, readTanks, recordDelegationRun, updateTankCache} from './ai-split.mjs';
 
 const REPO_DIR = dirname(dirname(fileURLToPath(import.meta.url)));
 
@@ -153,11 +155,12 @@ const short = (s, n) => String(s ?? '').replace(/\s+/g, ' ').slice(0, n);
 // 검사 대화 흐름(stream-json 한 줄씩)에서 알릴 것만 뽑는다: 도장, 검사 마감, 막힌 호출, 끝.
 export function createStreamTracker() {
   const pending = new Map();
-  const state = {stamp: null, reviewDone: null, denied: [], result: null};
+  const state = {stamp: null, reviewDone: null, denied: [], result: null, rateLimitLine: null};
   function feed(line) {
     let o;
     try { o = JSON.parse(line); } catch { return []; }
     const events = [];
+    if (o.type === 'rate_limit_event') state.rateLimitLine = line; // 끝난 뒤 두 통 남은 양을 읽는다(묶음 1)
     if (o.type === 'assistant') {
       for (const c of o.message?.content ?? []) {
         if (c.type === 'tool_use') pending.set(c.id, {name: c.name, cmd: String(c.input?.command ?? c.input?.file_path ?? '')});
@@ -187,14 +190,15 @@ export function createStreamTracker() {
   return {feed, state};
 }
 
-export async function runReview(argv, {projectDir = REPO_DIR, log = console.log, spawnImpl = spawn, findExe = findClaudeExe, logDir = join(tmpdir(), 'ihm-review-runs')} = {}) {
+export async function runReview(argv, {projectDir = REPO_DIR, log = console.log, spawnImpl = spawn, findExe = findClaudeExe, logDir = join(tmpdir(), 'ihm-review-runs'), readTanksImpl = readTanks, now = () => new Date()} = {}) {
   const dryRun = argv.includes('--dry-run');
   const slipArg = argv.find((a) => !a.startsWith('--'));
   if (!slipArg) { log('쓰는 법: node scripts/review-run.mjs <길 안내> [--dry-run]'); return 2; }
   let slip;
   try { slip = resolveSlip(slipArg, projectDir); } catch (e) { log(e.message); return 2; }
   const slipRel = `${SLIP_DIR}/${slip.split(/[\\/]/).pop()}`;
-  const ready = readyForReview(readStamps(slip));
+  const stampsDoc = readStamps(slip);
+  const ready = readyForReview(stampsDoc);
   if (!ready.ok) { log(`검사를 띄우지 않았습니다: ${ready.why}`); return 2; }
   const reviewRel = reviewRelOf(slipRel);
   const stampsRel = `${SLIP_DIR}/${stampsPathOf(slip).split(/[\\/]/).pop()}`;
@@ -205,6 +209,18 @@ export async function runReview(argv, {projectDir = REPO_DIR, log = console.log,
   try { tiers = loadTiers(projectDir); } catch { tiers = loadTiers(REPO_DIR); } // 시험용 임시 폴더엔 기준표가 없다
   const prompt = buildReviewPrompt({slipRel, tiers});
   const args = buildReviewArgs({sessionId, reviewRel});
+  // 나누는 규칙(묶음 1): 구현한 회사의 반대쪽이 검사 차례. 막지는 않는다(제미나이 검사 띄우기는 묶음 2-1에서 붙는다).
+  const implementer = [...stampsDoc.stamps].reverse().find((st) => st.role === 'implement')?.app ?? null;
+  let tanksBefore = null;
+  try { tanksBefore = await readTanksImpl({projectDir}); } catch { tanksBefore = null; }
+  let pick;
+  if (['claude', 'gemini'].includes(implementer) && tanksBefore) {
+    try {
+      pick = pickEngine({role: 'review', implementer, tanks: tanksBefore, tiers});
+      log(`나누는 규칙: ${pick.reason}`);
+      if (pick.engine !== 'claude') log(`⚠ 규칙상 이 검사는 ${pick.engine === 'gemini' ? '제미나이' : '기다림'} 차례입니다 — 제미나이 검사 띄우기(묶음 2-1) 전까지는 메인 판단으로 클로드 검사를 띄웁니다`);
+    } catch (e) { pick = undefined; log(`나누는 규칙을 못 읽었습니다: ${short(e?.message, 120)}`); }
+  }
   log(`검사 대화를 띄웁니다: ${slipRel} · 클로드 Opus 5.5 · 엑스트라 높음 · 대화 번호 ${sessionId}`);
   if (dryRun) {
     log(`프로그램: ${exe}`);
@@ -250,6 +266,20 @@ export async function runReview(argv, {projectDir = REPO_DIR, log = console.log,
   log(`결과 파일: ${reviewRel}`);
   log(`흐름 기록: ${streamPath}`);
   const ok = code === 0 && s.result && !s.result.isError && s.reviewDone && changes.unexpected.length === 0;
+  // 맡긴 일 기록(묶음 1): 끝난 뒤 흐름의 남은 양을 저장소에 갱신하고, 시작·끝 두 줄을 적는다. 실패해도 검사 결과는 그대로.
+  try {
+    const afterTank = s.rateLimitLine ? parseClaudeTank(s.rateLimitLine) : null;
+    if (afterTank?.known) updateTankCache(projectDir, 'claude', afterTank, now());
+    const override = pick !== undefined && pick.engine !== 'claude';
+    const rec = recordDelegationRun({
+      projectDir, role: 'review', engine: 'claude', family: REVIEW_FAMILY, effort: REVIEW_EFFORT,
+      task: `검사 ${slipRel.split('/').pop()}`, slip: slipRel, implementer, picked: pick === undefined ? undefined : pick.engine,
+      why: override ? '제미나이 검사 띄우기(묶음 2-1) 전 — 메인 판단' : null,
+      before: tanksBefore, after: {claude: afterTank?.known ? afterTank : null},
+      minutes: s.result?.minutes ?? null, turns: s.result?.turns ?? null, result: ok ? 'ok' : 'fail', session: sessionId, now: now(),
+    });
+    log(`맡긴 일 기록: ${rec.id}`);
+  } catch (e) { log(`맡긴 일 기록을 못 남겼습니다: ${short(e?.message, 120)}`); }
   return ok ? 0 : 1;
 }
 

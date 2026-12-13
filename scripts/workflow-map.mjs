@@ -917,9 +917,11 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'knowledge/wiki-maintenance-state.json', label: '마지막 위키 정리일'},
       {path: 'knowledge/data-consumption-map.md', label: '데이터 소비 지도'},
       {path: 'knowledge/workflow-map/discussions.json', label: '설계 논의 과정 기록', optional: true},
+      {path: 'data/ai-split/', label: '맡긴 일 기록(브리핑 ⚖️ 줄·npm run split -- list가 읽음)', optional: true},
     ],
     dataOutputs: [
       {path: 'knowledge/workflow-map/README.md', label: '전체 연결 지도 허브', optional: true},
+      {path: 'data/ai-split/', label: '맡긴 일 기록(PC별, 누가·무슨 일·몇 분·전후 남은 양)', optional: true},
     ],
     refsAndRules: [
       {path: 'AGENTS.md', label: '공통 운영 지도 (190줄 상한)'},
@@ -953,6 +955,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/model-stamp.mjs', label: '대화 기록에서 지금 모델·강도·대화창 읽기와 기준 판정(knowledge/model-tiers.json)'},
       {path: 'scripts/route-slip.mjs', label: '길 안내 한 장 만들기·도장·붙여 넣을 문구·측정(npm run route)'},
       {path: 'scripts/review-run.mjs', label: '클로드 검사 대화를 메인이 화면 없이 띄우기(붙여 넣기 없이 Opus 엑스트라 높음 새 대화, npm run review-run, 12/14)'},
+      {path: 'scripts/ai-split.mjs', label: '두 통(클로드·제미나이) 남은 양 읽기·덜 쓴 쪽에 맡기는 규칙·맡긴 일 기록(npm run split, 묶음 1)'},
       {path: 'scripts/model-gate.mjs', label: '모델·강도 문지기 훅(길 안내 도장·기준 미달 막기·안내판)'},
       {path: 'scripts/report-check.mjs', label: '답이 끝날 때 브리핑·작업 보고 틀 검사 훅(빠진 것만 한 번 되돌림)'},
       {path: 'scripts/agy-compact-watch.mjs', label: '제미나이 대화 압축 흔적을 알아채 열린 메모·하던 일 쪽지 다시 넣는 훅(묶음 2-2)'},
@@ -972,6 +975,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       '메모·아이디어 마감↔논의 과정·지도 5대 판 유기적 자동 연동 및 저장 전 일치 잠금(work-memo.mjs · commit-guard.mjs)',
       '실전 확인 3갈래(real·pending·unit-is-real) 강제 및 서버·훅·루프·실행기 단위시험 단독 완료 차단(checkDecisionVerify)',
       '새 논의 초기 대화 맥락 코멘트 누락 차단(commit-guard.mjs)',
+      '두 통 나누기 규칙(5시간 80%·주간 예비 25%·검사는 구현 반대 회사·모르면 기본 순서) 시험(ai-split.test.mjs)',
       '14일 주기 위키 정리 도래 확인',
     ],
   },

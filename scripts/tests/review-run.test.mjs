@@ -1,12 +1,13 @@
 // 검사 대화를 메인이 뒤에서 띄우는 명령 시험 (2026-12-14 대표님 결정 · 논의 2026-12-14-chat-review-run-background).
 import assert from 'node:assert/strict';
 import {EventEmitter} from 'node:events';
-import {mkdirSync, mkdtempSync, rmSync, writeFileSync} from 'node:fs';
+import {existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {dirname, join, resolve} from 'node:path';
 import {PassThrough} from 'node:stream';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
+import {ledgerFileName, readTanksCache} from '../ai-split.mjs';
 import {NEW_CHAT_MARKER} from '../model-gate.mjs';
 import {effortRank, loadTiers} from '../model-stamp.mjs';
 import {SLIP_DIR, writeStamp} from '../route-slip.mjs';
@@ -30,6 +31,7 @@ const makeSlip = (dir, roles) => {
   for (const [role, step] of roles) writeStamp(path, stamp(role, step));
   return path;
 };
+const noTanks = async () => null; // 시험은 진짜 두 통 읽기(claude·agy 띄우기)를 하지 않는다
 const line = (o) => JSON.stringify(o);
 const toolUse = (id, name, command) => line({type: 'assistant', message: {content: [{type: 'tool_use', id, name, input: {command}}]}});
 const toolResult = (id, text, isError = false) => line({type: 'user', message: {content: [{type: 'tool_result', tool_use_id: id, content: text, is_error: isError}]}});
@@ -138,7 +140,7 @@ test('runReview: 검사 차례면 첫 글을 표준 입력으로 넣어 띄우�
     makeSlip(dir, [['design', 'ready'], ['implement', 'start']]);
     const calls = [];
     const logs = [];
-    const code = await runReview([SLIP_REL], {projectDir: dir, log: (s) => logs.push(s), spawnImpl: fakeSpawn(SAMPLE, calls), findExe: () => 'C:/fake/claude.exe', logDir: join(dir, 'logs')});
+    const code = await runReview([SLIP_REL], {projectDir: dir, log: (s) => logs.push(s), spawnImpl: fakeSpawn(SAMPLE, calls), findExe: () => 'C:/fake/claude.exe', readTanksImpl: noTanks, logDir: join(dir, 'logs')});
     assert.equal(code, 0, logs.join('\n'));
     assert.equal(calls.length, 1);
     assert.equal(calls[0].exe, 'C:/fake/claude.exe');
@@ -157,7 +159,7 @@ test('runReview: 검사 차례가 아니거나 마감을 안 했거나 미리 �
     makeSlip(dir, [['design', 'ready']]);
     const calls = [];
     const logs = [];
-    assert.equal(await runReview([SLIP_REL], {projectDir: dir, log: (s) => logs.push(s), spawnImpl: fakeSpawn(SAMPLE, calls), findExe: () => 'x'}), 2);
+    assert.equal(await runReview([SLIP_REL], {projectDir: dir, log: (s) => logs.push(s), spawnImpl: fakeSpawn(SAMPLE, calls), findExe: () => 'x', readTanksImpl: noTanks}), 2);
     assert.equal(calls.length, 0);
     assert.match(logs.join('\n'), /검사를 띄우지 않았습니다: 구현 도장이 없습니다/);
   });
@@ -165,11 +167,89 @@ test('runReview: 검사 차례가 아니거나 마감을 안 했거나 미리 �
     makeSlip(dir, [['design', 'ready'], ['implement', 'start']]);
     const calls = [];
     const noDone = SAMPLE.filter((l) => !l.includes('review-done') && !l.includes('검사 결과를 적었습니다'));
-    assert.equal(await runReview([SLIP_REL], {projectDir: dir, log: () => {}, spawnImpl: fakeSpawn(noDone, calls), findExe: () => 'x', logDir: join(dir, 'logs')}), 1, '마감 안 하면 실패');
+    assert.equal(await runReview([SLIP_REL], {projectDir: dir, log: () => {}, spawnImpl: fakeSpawn(noDone, calls), findExe: () => 'x', readTanksImpl: noTanks, logDir: join(dir, 'logs')}), 1, '마감 안 하면 실패');
     const logs = [];
-    assert.equal(await runReview([SLIP_REL, '--dry-run'], {projectDir: dir, log: (s) => logs.push(s), spawnImpl: fakeSpawn(SAMPLE, calls), findExe: () => 'x'}), 0);
+    assert.equal(await runReview([SLIP_REL, '--dry-run'], {projectDir: dir, log: (s) => logs.push(s), spawnImpl: fakeSpawn(SAMPLE, calls), findExe: () => 'x', readTanksImpl: noTanks}), 0);
     assert.equal(calls.length, 1, '미리 보기는 띄우지 않음');
     assert.ok(logs.join('\n').includes(NEW_CHAT_MARKER));
-    assert.equal(await runReview([SLIP_REL], {projectDir: dir, log: () => {}, spawnImpl: fakeSpawn(SAMPLE, calls), findExe: () => null}), 2, '프로그램 못 찾으면 2');
+    assert.equal(await runReview([SLIP_REL], {projectDir: dir, log: () => {}, spawnImpl: fakeSpawn(SAMPLE, calls), findExe: () => null, readTanksImpl: noTanks}), 2, '프로그램 못 찾으면 2');
+  });
+});
+
+const RATE_LINE = '{"type":"rate_limit_event","rate_limit_info":{"status":"allowed_warning","resetsAt":1797523200,"rateLimitType":"seven_day","utilization":0.8,"overageStatus":"rejected","isUsingOverage":false,"surpassedThreshold":0.75,"unifiedWindows":{"five_hour":{"utilization":0.1,"resetsAt":1797202800,"status":"allowed"},"seven_day":{"utilization":0.8,"resetsAt":1797523200,"status":"allowed_warning","surpassedThreshold":0.75}},"overageEnabled":false},"uuid":"x","session_id":"y"}';
+const tankOf = (week, five) => ({known: true, weekUsed: week, fiveHourUsed: five, weekResetsAt: null, fiveHourResetsAt: null});
+const geminiImplTanks = async () => ({claude: tankOf(0.3, 0.1), gemini: tankOf(0.5, 0.1), agyOther: {known: false, error: 'x'}});
+const realTanks = async () => ({claude: tankOf(0.8, 0.1), gemini: tankOf(0.01, 0.03), agyOther: {known: false, error: 'x'}});
+const NOW = () => new Date('2026-12-14T03:00:00Z');
+const ledgerFileOf = (dir) => join(dir, 'data', 'ai-split', ledgerFileName());
+const readLedgerLines = (dir) => readFileSync(ledgerFileOf(dir), 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+
+test('runReview(묶음 1): 구현자 클로드·클로드 주간 0.8이면 규칙은 제미나이 차례라 알리고, 그래도 띄우고, 맡긴 일 두 줄과 남은 양 저장소를 갱신한다', async () => {
+  await withTmp(async (dir) => {
+    makeSlip(dir, [['design', 'ready'], ['implement', 'start']]);
+    const calls = [];
+    const logs = [];
+    const lines = [SAMPLE[0], RATE_LINE, ...SAMPLE.slice(1)];
+    const code = await runReview([SLIP_REL], {projectDir: dir, log: (s) => logs.push(s), spawnImpl: fakeSpawn(lines, calls), findExe: () => 'x', logDir: join(dir, 'logs'), readTanksImpl: realTanks, now: NOW});
+    const text = logs.join('\n');
+    assert.equal(code, 0, text);
+    assert.equal(calls.length, 1, '규칙이 제미나이를 가리켜도 막지 않고 띄운다');
+    assert.match(text, /나누는 규칙: 검사 → 제미나이/);
+    assert.match(text, /⚠ 규칙상 이 검사는 제미나이 차례/);
+    assert.match(text, /맡긴 일 기록: split-/);
+    const rows = readLedgerLines(dir);
+    assert.equal(rows.length, 2);
+    assert.equal(rows[0].type, 'start');
+    assert.equal(rows[0].role, 'review');
+    assert.equal(rows[0].engine, 'claude');
+    assert.equal(rows[0].picked, 'gemini');
+    assert.equal(rows[0].override, true);
+    assert.equal(rows[0].implementer, 'claude');
+    assert.equal(rows[0].before.claude.weekUsed, 0.8);
+    assert.equal(rows[1].type, 'end');
+    assert.equal(rows[1].result, 'ok');
+    assert.equal(rows[1].turns, 49);
+    assert.equal(rows[1].after.claude.weekUsed, 0.8);
+    const cache = readTanksCache(dir);
+    assert.equal(cache.claude.weekUsed, 0.8);
+    assert.equal(cache.claude.readAt, '2026-12-14T03:00:00.000Z');
+  });
+});
+
+test('runReview(묶음 1): 구현자 제미나이면 규칙은 클로드 차례라 경고 없이 기록하고, 미리 보기는 규칙 줄은 내되 기록하지 않으며, 남은 양 읽기가 던져도 검사는 그대로', async () => {
+  await withTmp(async (dir) => {
+    makeSlip(dir, []);
+    const slipPath = join(dir, SLIP_REL);
+    writeStamp(slipPath, {...stamp('design', 'ready')});
+    writeStamp(slipPath, {...stamp('implement', 'start'), app: 'gemini', family: 'hydrogen', effort: 'high'});
+    const logs = [];
+    const code = await runReview([SLIP_REL], {projectDir: dir, log: (s) => logs.push(s), spawnImpl: fakeSpawn(SAMPLE, []), findExe: () => 'x', logDir: join(dir, 'logs'), readTanksImpl: geminiImplTanks, now: NOW});
+    assert.equal(code, 0, logs.join('\n'));
+    assert.match(logs.join('\n'), /나누는 규칙: 검사 → 클로드/);
+    assert.ok(!logs.join('\n').includes('⚠ 규칙상'));
+    const rows = readLedgerLines(dir);
+    assert.equal(rows[0].picked, 'claude');
+    assert.equal(rows[0].override, false);
+    assert.equal(rows[0].implementer, 'gemini');
+  });
+  await withTmp(async (dir) => {
+    makeSlip(dir, [['design', 'ready'], ['implement', 'start']]);
+    const calls = [];
+    const logs = [];
+    assert.equal(await runReview([SLIP_REL, '--dry-run'], {projectDir: dir, log: (s) => logs.push(s), spawnImpl: fakeSpawn(SAMPLE, calls), findExe: () => 'x', readTanksImpl: realTanks, now: NOW}), 0);
+    assert.equal(calls.length, 0);
+    assert.match(logs.join('\n'), /나누는 규칙:/);
+    assert.ok(!existsSync(ledgerFileOf(dir)), '미리 보기는 기록하지 않음');
+    assert.equal(readTanksCache(dir), null);
+  });
+  await withTmp(async (dir) => {
+    makeSlip(dir, [['design', 'ready'], ['implement', 'start']]);
+    const logs = [];
+    const code = await runReview([SLIP_REL], {projectDir: dir, log: (s) => logs.push(s), spawnImpl: fakeSpawn(SAMPLE, []), findExe: () => 'x', logDir: join(dir, 'logs'), readTanksImpl: async () => { throw new Error('읽기 고장'); }, now: NOW});
+    assert.equal(code, 0, '남은 양 읽기가 던져도 검사 결과 그대로');
+    assert.ok(!logs.join('\n').includes('나누는 규칙:'));
+    const rows = readLedgerLines(dir);
+    assert.equal(rows[0].picked, null);
+    assert.equal(rows[0].override, false);
   });
 });

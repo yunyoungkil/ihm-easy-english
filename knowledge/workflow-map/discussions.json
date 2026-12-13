@@ -70,6 +70,11 @@
             "text": "12/14 새벽 대화에서 등록. 대표님 결정: 맡길 범위는 검사만, 설치·시험 1번은 바로. 설치·시험 결과는 위 실측 1~4. 설계 전 대표님 확인을 기다림.",
             "by": "AI",
             "at": "2026-12-14T02:40:00+09:00"
+          },
+          {
+            "text": "12/14 새벽 3시쯤 다른 대화(묶음 4 검사)에서 같은 고민의 클로드 쪽을 먼저 만들었다: scripts/review-run.mjs(npm run review-run -- <길 안내>)가 클로드 프로그램을 화면 없이 Opus 엑스트라 높음 새 대화로 띄워 검사한다(결정 2026-12-14-chat-review-run-background). 실측: 묶음 4 검사 도장 opus·xhigh 찍힘, 49번 주고받기·6.6분·막힘 0·지적 0. 이 논의에 쓸 것: ① 1-1은 같은 틀(검사 차례 확인·첫 글은 검사 글 그대로 표준 입력·허락 묶기·끝난 뒤 바뀐 파일 비교·정리 줄)에 띄우는 프로그램만 agy로 바꿔 끼우면 된다 ② 1-3에서 실패하면 되돌아갈 곳이 대표님 붙여 넣기 대신 클로드 review-run이 될 수 있다 ③ 이 PC(DESKTOP-UA9AKL2)도 C:\\Users\\yunyo\\.gemini\\bin\\agy.exe 1.5.30이 깔려 있으나, 설치 전에 켠 편집기는 명령 경로에 안 잡힌다(전체 경로로 부르거나 편집기를 다시 켜야 함). 설계는 여전히 대표님 확인 뒤.",
+            "by": "AI",
+            "at": "2026-12-14T02:55:34+09:00"
           }
         ]
       }
@@ -15381,6 +15386,109 @@
           "kind": "real",
           "at": "2026-12-12",
           "evidence": "노트북 DESKTOP-GPI3LM1: 도구를 못 찾는 상태에서 runPcSetup이 ensure-pip-tool을 돌려 fixed [\"영상 받기 도구(yt-dlp)\"], yt-dlp 2026.10.26·PySceneDetect 0.7.4 확인, 새 셸에서 사용자 PATH로 yt-dlp 실행됨, 사용자 PATH 종류 ExpandString 유지"
+        }
+      }
+    }
+  },
+  {
+    "id": "2026-12-14-chat-review-run-background",
+    "date": "2026-12-14",
+    "status": "applied",
+    "source": "chat",
+    "title": "대화 결정: 클로드 검사는 대표님이 붙여 넣지 않고, 메인이 화면 없는 새 대화로 직접 띄운다",
+    "summary": "대표님 확정(2026-12-14): 길 안내 검사 때마다 검사 글을 새 창에 붙여 넣는 일이 번거롭다. 보조 에이전트로 넘기면 새 대화가 아니냐는 물음에, 보조는 도장이 거짓이 되어(훅에는 부른 대화의 모델이 보임) 못 쓰고, 대신 클로드 프로그램을 화면 없이 따로 띄우는 길을 묶음 4 검사로 시험했다. 도장·검사·마감이 모두 정상이라, 앞으로 클로드 검사는 메인이 npm run review-run으로 띄운다.",
+    "why": "검사를 새 대화에서 하는 목적(앞 대화 흐름에 안 끌려감, 설계자와 다른 눈)은 첫 글이 검사 글뿐인 따로 도는 대화로도 지켜진다. 바뀌는 것은 띄우는 손뿐이다. 보조 에이전트는 결과가 설계한 대화로 돌아오고 지시문을 설계자가 써서 맞지 않는다.",
+    "currentAndGaps": [
+      "전: 검사 글(npm run route -- handoff --to=review)을 대표님이 새 대화 창에 손으로 붙여 넣었다(묶음 3·4).",
+      "전: 보조 에이전트 안에서는 문지기가 도장을 막는다(model-gate 407줄) — 보조로 대신할 수 없다.",
+      "빈 곳: 화면 없이 띄우면 허락 창을 못 띄우므로, 무엇을 열어 둘지 정해야 했다."
+    ],
+    "proposal": [
+      "scripts/review-run.mjs: 길 안내가 검사 차례(구현 도장 있음·검사 결과 없음)일 때만, 편집기 확장 안의 클로드 프로그램을 -p · Opus 5.5 · 엑스트라 높음 · 새 대화 번호로 띄우고 첫 글로 검사 글을 그대로 넣는다.",
+      "허락은 dontAsk + 목록: 읽기, 결과 파일 1개 쓰기, 시험·도장·메모·git 읽기만. 그 밖은 저절로 막힌다. 덧붙이는 말은 화면 없이 도는 환경 안내뿐(어디를 보라는 말 없음).",
+      "끝나면 정리 줄: 검사 도장·검사 마감·막힌 호출·검사가 바꾼 파일·예상 밖으로 바뀐 파일. 예상 밖 파일이 있거나 마감을 안 했으면 실패로 끝난다."
+    ],
+    "tradeoffs": [
+      "12/11 결정의 제미나이 우선(두 AI 토큰이 있으면 제미나이 Neon 검사)은 그대로다. 제미나이 검사를 클로드가 띄우는 길은 논의 2026-12-14-plan-claude-runs-gemini-review(agy, 약관·한도 안전 장치 포함)에서 따로 정한다. 그 전까지 제미나이로 볼 때는 붙여 넣는다.",
+      "대표님이 검사 과정을 실시간으로 못 본다. 대신 결과 파일·대화 기록(대화 번호)·흐름 기록이 남는다. 토큰은 붙여 넣을 때와 같다(묶음 4: 49번 주고받기·6.6분).",
+      "node -e를 열어 둬 검사자가 재현 계산을 할 수 있다. 그 대신 끝난 뒤 예상 밖 파일 변경을 비교해 알린다."
+    ],
+    "relatedFiles": [
+      {
+        "path": "scripts/review-run.mjs",
+        "label": "검사 대화 화면 없이 띄우기"
+      },
+      {
+        "path": "scripts/tests/review-run.test.mjs",
+        "label": "띄우기 시험(모델·강도·허락 목록·첫 글·정리)"
+      },
+      {
+        "path": "CLAUDE.md",
+        "label": "클로드 분업 규칙(검사 띄우기)"
+      },
+      {
+        "path": ".agents/rules/gemini-only.md",
+        "label": "제미나이 규칙(클로드 검사로 넘길 때)"
+      }
+    ],
+    "linkItems": [
+      {
+        "id": "review-run-background",
+        "label": "✅ 클로드 검사는 메인이 화면 없는 새 대화로 띄우기"
+      }
+    ],
+    "suggestedLinks": [
+      {
+        "itemId": "review-run-background",
+        "stageId": "S_REVIEW"
+      }
+    ],
+    "mindmapMd": "# 12/14 검사 붙여 넣기 없애기\n## 문제\n- 검사 때마다 대표님이 새 창에 붙여 넣음\n## 보조 에이전트는 안 됨\n- 도장이 거짓(부른 대화 모델)\n- 결과가 설계한 대화로 돌아옴\n## 해결\n- 메인이 화면 없는 새 대화를 직접 띄움\n- 첫 글은 검사 글 그대로\n- Opus 엑스트라 높음 · 허락 목록만\n## 그대로\n- 제미나이 검사는 붙여 넣기",
+    "comments": {},
+    "appliedItems": {
+      "review-run-background": {
+        "state": "active",
+        "note": "클로드 검사는 npm run review-run -- <길 안내>로 메인이 화면 없는 Opus 엑스트라 높음 새 대화를 띄운다",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/review-run.test.mjs",
+              "has": "검사 대화는 Opus 엑스트라 높음 새 대화로, 검사 기준표를 넘는 모델·강도로 띄운다"
+            },
+            {
+              "path": "scripts/tests/review-run.test.mjs",
+              "has": "허락 목록은 결과 파일 한 개 쓰기와 읽기·시험·도장·메모·git 읽기만 연다"
+            },
+            {
+              "path": "scripts/tests/review-run.test.mjs",
+              "has": "첫 글은 길 안내 검사 글 그대로"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "CLAUDE.md",
+            "has": "npm run review-run -- <길 안내>"
+          },
+          {
+            "path": ".agents/rules/gemini-only.md",
+            "has": "npm run review-run -- <길 안내>"
+          },
+          {
+            "path": "package.json",
+            "has": "\"review-run\": \"node scripts/review-run.mjs\""
+          },
+          {
+            "path": "scripts/workflow-map.mjs",
+            "has": "path: 'scripts/review-run.mjs'"
+          }
+        ],
+        "stageBodyNone": "단계 본문 절차(새 대화에서 검사 1회)는 그대로이고 띄우는 손만 메인으로 바뀐다. 새 명령은 S_REVIEW 스크립트 목록에 보인다",
+        "verify": {
+          "kind": "real",
+          "memo": "test-20261214-2",
+          "evidence": "2026-12-14 묶음 4 길 안내(2026-12-14-rev-4-light-watch)를 같은 인자로 화면 없이 띄운 Opus 5.5·엑스트라 높음 새 대화(e4925365)가 검사: 도장 \"검사 · 클로드 opus · 엑스트라 높음\" 찍힘, 주고받기 49번·6.6분·막힌 호출 0, review-done 지적 0건, 바뀐 파일은 결과 파일·도장 파일뿐. 명령으로 묶은 첫 실제 띄우기는 test-20261214-2"
         }
       }
     }

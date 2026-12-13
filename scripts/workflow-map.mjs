@@ -952,6 +952,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/stage-history.mjs', label: '단계 불 색깔 이력(30회)'},
       {path: 'scripts/model-stamp.mjs', label: '대화 기록에서 지금 모델·강도·대화창 읽기와 기준 판정(knowledge/model-tiers.json)'},
       {path: 'scripts/route-slip.mjs', label: '길 안내 한 장 만들기·도장·붙여 넣을 문구·측정(npm run route)'},
+      {path: 'scripts/review-run.mjs', label: '클로드 검사 대화를 메인이 화면 없이 띄우기(붙여 넣기 없이 Opus 엑스트라 높음 새 대화, npm run review-run, 12/14)'},
       {path: 'scripts/model-gate.mjs', label: '모델·강도 문지기 훅(길 안내 도장·기준 미달 막기·안내판)'},
       {path: 'scripts/report-check.mjs', label: '답이 끝날 때 브리핑·작업 보고 틀 검사 훅(빠진 것만 한 번 되돌림)'},
       {path: 'scripts/agy-compact-watch.mjs', label: '제미나이 대화 압축 흔적을 알아채 열린 메모·하던 일 쪽지 다시 넣는 훅(묶음 2-2)'},

@@ -4,7 +4,7 @@
 > 읽는 법(토큰 절약): 전체를 읽지 않는다. ① 아래 "지금 고칠 곳"만 읽는다 → ② 그 단계는 `### Y1`처럼 주소로 찾아 그 절만 읽는다 → ③ 루프 전체를 따라갈 때는 `### 루프 · 유튜브 영상 루프`처럼 루프 이름으로 찾는다 → ④ 데이터 문제는 "데이터 대장"에서 파일 이름으로 찾는다.
 > 수리 순서: 빨간불이면 그 단계 지난 수리 근거부터 읽고 → 같은 원인인지 확인한 뒤 고친다 → 버그를 고치면 수리 근거(repairs.json) + 메모함 버그 등록·완료(work-memos.json) + 관련 진행 중 논의 코멘트(discussions.json) 3종을 함께 남기고 npm run workflow-map으로 갱신한다 → 같은 원인이 두 번째면 자동 검사로 올릴지 대표님께 제안한다.
 > 여기 적힌 경로로 바로 가서 고치고, 다른 문서를 뒤지지 않는다. 고친 뒤 `npm run workflow-map`으로 이 파일을 다시 만들어 확인한다. 정책·규칙은 각 단계의 "정책·규칙"과 "반영된 결정"에 있다.
-> 작업 단계 23개: 정상 21 · 점검 필요 1 · 대표님 확인 대기 1 · 고장 0 / 데이터 파일 59개 / 매일 루프 30단계(마지막 실행 1시간 전, 실패 0)
+> 작업 단계 23개: 정상 21 · 점검 필요 1 · 대표님 확인 대기 1 · 고장 0 / 데이터 파일 60개 / 매일 루프 31단계(마지막 실행 1시간 전, 실패 0)
 > 결정 반영 확인: 확인됨 210 · ❌ 빠짐 0 · 반영 위치 미기록 7 (결정마다 discussions.json appliedItems.wiredIn = [{path, has}]에 붙은 곳을 적으면 지도가 매번 확인한다)
 > 결정적 검사: 검사 코드 확인 176 · 판단 항목 8 · ❌ 검사 없음 0 (2026-12-04 이후 결정은 항목마다 check = {deterministic: true, by: [{path, has}]} 또는 {deterministic: false, why}. 결정적이면 시험·검사 코드까지 만들어야 반영 완료)
 
@@ -55,10 +55,11 @@
   - ⑤ 흐름 개선 메모함·적정선 점검·검수 3대 편향 금지 — 흐름 개선은 메모함에 먼저 적고(동결 기간 준수), AI 자기 진화 제안은 3중 브레이크(3건 상한·수치 근거·동결 꼬리표)를 지키며, 구현 전 과잉 구축 적정선을 점검하고 완성 검수 시 억지 제안을 금지한다 [S_REVIEW] ✅ `scripts/tests/organic-engine.test.mjs` · 👤 아이디어 의도·적정선 판단과 완성 검수의 억지 제안 여부는 대화 판단이라 기계가 가릴 수 없다.
   - ⑥ 예상 시간 실측·사본 동시 수정·완료 보고 틀 — 예상 시간은 시작·끝을 재서 쌓고, 한 곳을 고치면 같은 내용 사본을 함께 고치며, 보고 맨 아래에 바꾼 파일·명령 출력·미확인 항목을 분리한다 [S_REVIEW] ✅ `scripts/commit-guard.mjs` · 👤 양쪽 스킬 사본 일치·링크는 코드가 막고, 시간 기록(time-start/time-end)과 완료 보고 틀은 AI·사람이 확인한다.
 
-## 최근 한 일 (PC별 · 48시간 · 81건)
+## 최근 한 일 (PC별 · 48시간 · 79건)
 
 > 어느 PC가 몇 시에 어느 단계에서 무엇을 했는지. 커밋(끝의 "PC: 이름")·조사탭 쌓기 기록·knowledge/activity/<PC>.jsonl에서 모은다. PC 기록 없음 = 이 기능(12/06) 전 커밋.
-- PC별: PC 기록 없음 1 · DESKTOP-UA9AKL2 38 · DESKTOP-GPI3LM1 42
+- PC별: DESKTOP-UA9AKL2 36 · PC 기록 없음 1 · DESKTOP-GPI3LM1 42
+- 12/14 02:12 DESKTOP-UA9AKL2 저장: docs(memo): 제미나이 실전 확인 묶음 판정 기록 — test-20261211-6 닫음, 4건은 남은 칸만 남김 (19a14132)
 - 12/14 02:05 PC 기록 없음 저장: chore(memo): test-20261211-8 제미나이 실전 확인 코멘트 기록 (b546010e)
 - 12/14 02:02 DESKTOP-UA9AKL2 [B4] 저장: fix(blog): Clarity 받을 기간 반올림 — 매일 같은 시각 루프가 하루 방문을 두 번 세지 않게 (묶음 3 검사 반영) (66c93500)
 - 12/14 01:48 DESKTOP-UA9AKL2 [Y1·B4·S-검수] 저장: feat(blog): Clarity 글별 읽힘 매일 받기 · 글 구간 지도 · 해석 기준 (묶음 3) (673e2961)
@@ -78,8 +79,7 @@
 - 12/12 23:48 DESKTOP-UA9AKL2 저장: PC 기록 자동 올림: 하던 일 쪽지 (2026-12-12-2348-DESKTOP-UA9AKL2-claude.md) (8530893c)
 - 12/12 23:27 DESKTOP-UA9AKL2 저장: docs(handoff): 12/12 묶음 1 구현 끝·검사 대기 기록 (3911a627)
 - 12/12 23:23 DESKTOP-UA9AKL2 [Y1·S-검수] 저장: fix(hub): 두 PC 경쟁 영상 데이터를 영상별로 합치고 바로 올림 (묶음 1, bug-20261212-10) (42d5d660)
-- 12/12 23:09 DESKTOP-UA9AKL2 대표님 글: 대표님 글 자동 올림: 아이디어 (idea-memo.md) (f741245b)
-- … 그 밖에 61건
+- … 그 밖에 59건
 
 ## PC별 준비 상태
 
@@ -106,8 +106,8 @@
 - 확인 기한 지남(12/13) [AI]: 다음 실제 조사탭 가져오기 때 '넣었음' 기록이 바로 올라가고, 다른 PC 브리핑이 오늘 조사탭을 다시 달라지 않는지 (test-20261212-4) — 확인하고 근거와 함께 닫거나(npm run memo -- done) 날짜를 다시 잡는다(npm run memo -- due test-20261212-4 --on=YYYY-MM-DD) → 고칠 곳 `knowledge/work-memos.json` · 💬 열쇠 `todo-stale-557e9d8adc`
 - 확인 기한 지남(12/13) [AI]: 대시보드 서버·실화면 동작 확인 (test-20261212-5) — 확인하고 근거와 함께 닫거나(npm run memo -- done) 날짜를 다시 잡는다(npm run memo -- due test-20261212-5 --on=YYYY-MM-DD) → 고칠 곳 `knowledge/work-memos.json` · 💬 열쇠 `todo-stale-557e9d8adc`
 
-### 🧹 정리 후보 — AI가 초안을 만들고 대표님이 확인 (1)
-- Clarity 글별 누적·읽은 구간 이름·보류/판정(clarity-summary.json) [AI 초안 → 대표님 확인]: 쓰는 곳을 못 찾음(지도·코드·문서 모두) — 연결하거나 지울지 확인 → 고칠 곳 `data/blog/clarity-summary.json` · 💬 코멘트 1개 · 열쇠 `todo-cleanup-a3f545198e`
+### 🧹 정리 후보 — AI가 초안을 만들고 대표님이 확인 (0)
+- 없음
 
 ## 열린 메모 (버그·기능·테스트) (26)
 
@@ -166,7 +166,7 @@
 - 되돌림: B4→B1(색인·쿠팡 실적을 주제 고르기에 반영), B4-검수→B3(경고가 나오면 자동 발행 멈춤)
 - 다른 루프로 나감: B4-검수→Y5(같은 애드센스 계정 보호) [유튜브 영상 루프]
 - 다른 루프에서 들어옴: S-검수→B2-검수(저장·규칙 보호) [공통 안전선]
-- 매일 새벽 루프가 하는 이 루프 일(3단계, 실패 0): blogClarity⚪ naverTrends🟢 blogTopPostGaps🟢 → 아래 "매일 자동 루프" 표
+- 매일 새벽 루프가 하는 이 루프 일(4단계, 실패 0): blogClarity⚪ blogAdsense⚪ naverTrends🟢 blogTopPostGaps🟢 → 아래 "매일 자동 루프" 표
 - 지금 문제: 🟠 B4-검수 → 위 "지금 고칠 곳"
 
 ### 루프 · 영어 블로그 루프
@@ -194,7 +194,7 @@
 
 ### 루프 · 매일 자동 루프 (새벽 1시)
 - 시작: 매일 새벽 1시 작업 예약 IHM-Daily-Growth-Loop(`scripts/register-daily-loop.ps1`) → `scripts/daily-loop.mjs` · 마지막 실행 1시간 전
-- 단계별 결과·하는 일의 단계·결과를 쓰는 단계: 아래 "## 매일 자동 루프" 표 (30단계, 실패 0)
+- 단계별 결과·하는 일의 단계·결과를 쓰는 단계: 아래 "## 매일 자동 루프" 표 (31단계, 실패 0)
 
 ## 최근 7일 결정 (논의 과정 원본: `knowledge/workflow-map/discussions.json`)
 
@@ -837,12 +837,12 @@
 - 누가·언제: 무인 실행 때마다 자동 수집 / 무인 실행마다 또는 수동 수집 시
 - 승인·자동: 실측 수집 후 아침 브리핑과 B1 주제 선정에 반영
 - 열린 메모: 🧪 ⚡ 두 블로그 3대 논의(7요소·디자인분리·수익화) 12/24 첫 4주 색인·RPM·블로거 스킨 실전 확인(`test-20261210-5`) / 🐞 ⚡ 우리 점검 방문이 애드센스·클래리티 숫자에 섞임(`bug-20261212-9`) / 🧪 ⚡ 블로그 글 속 광고 6단위가 실제로 채워지고 애드센스에 자리별로 잡히는지(`test-20261213-1`)
-- 받는 데이터: 기존 발행 글 목록(`data/blog/tech-posts.json`), 블로그 Clarity 글별 스크롤 깊이·머문 시간·들어온 곳 매일 기록(수익 숫자 없음)(`data/blog/clarity-daily.json`), 글 구간 지도(휴대폰·PC에서 각 구간이 문서 높이 몇 %에서 시작하는지)(`data/blog/section-maps.json`)
-- 내보내는 데이터: 🙋 지식서랍(영상·이미지·웹·글 4종 수시 입력 · 원리 3줄·3060 번역·지정 시점 캡처, 그림은 public/reference/design-drawer)(`data/youtube/design-drawer.json`), 영어 블로그 구글 실측(`data/blog/english-search-console.json`), 구글 색인·노출 실측(`data/blog/search-console.json`), 블로그 Clarity 글별 스크롤 깊이·머문 시간·들어온 곳 매일 기록(수익 숫자 없음)(`data/blog/clarity-daily.json`), 글 구간 지도(휴대폰·PC에서 각 구간이 문서 높이 몇 %에서 시작하는지)(`data/blog/section-maps.json`), Clarity 글별 누적·읽은 구간 이름·보류/판정(`data/blog/clarity-summary.json`), 쿠팡 실적 (비공개 드라이브)(`output/blog/private/coupang-reports.json`), 애드센스 실적·경고 (비공개 드라이브)(`output/blog/private/adsense-reports.json`)
-- 도구: 구글 서치 콘솔 수집 (가전·영어)(`scripts/blog/search-console.mjs`), 쿠팡 실적 수집(`scripts/blog/coupang-reports.mjs`), 애드센스 읽기 전용 수집·경고 감시(`scripts/blog/adsense-reports.mjs`), 브리핑 상태 요약(`scripts/blog/blog-status.mjs`), Clarity 매일 받기·해석 기준(방문 100회 전 판정 보류)(`scripts/blog/clarity-daily.mjs`), 글 구간 지도 재기(휴대폰·PC 실제 화면)(`scripts/blog/section-map.mjs`)
+- 받는 데이터: 기존 발행 글 목록(`data/blog/tech-posts.json`), 블로그 Clarity 글별 스크롤 깊이·머문 시간·들어온 곳 매일 기록(수익 숫자 없음)(`data/blog/clarity-daily.json`), 글 구간 지도(휴대폰·PC에서 각 구간이 문서 높이 몇 %에서 시작하는지)(`data/blog/section-maps.json`), Clarity 글별 누적·읽은 구간 이름·보류/판정(`data/blog/clarity-summary.json`), 애드센스 클릭 경보·기록(비공개 드라이브)(`output/blog/private/adsense-watch.json`)
+- 내보내는 데이터: 🙋 지식서랍(영상·이미지·웹·글 4종 수시 입력 · 원리 3줄·3060 번역·지정 시점 캡처, 그림은 public/reference/design-drawer)(`data/youtube/design-drawer.json`), 영어 블로그 구글 실측(`data/blog/english-search-console.json`), 구글 색인·노출 실측(`data/blog/search-console.json`), 블로그 Clarity 글별 스크롤 깊이·머문 시간·들어온 곳 매일 기록(수익 숫자 없음)(`data/blog/clarity-daily.json`), 글 구간 지도(휴대폰·PC에서 각 구간이 문서 높이 몇 %에서 시작하는지)(`data/blog/section-maps.json`), Clarity 글별 누적·읽은 구간 이름·보류/판정(`data/blog/clarity-summary.json`), 쿠팡 실적 (비공개 드라이브)(`output/blog/private/coupang-reports.json`), 애드센스 실적·경고 (비공개 드라이브)(`output/blog/private/adsense-reports.json`), 애드센스 클릭 경보·기록(비공개 드라이브)(`output/blog/private/adsense-watch.json`)
+- 도구: 구글 서치 콘솔 수집 (가전·영어)(`scripts/blog/search-console.mjs`), 쿠팡 실적 수집(`scripts/blog/coupang-reports.mjs`), 애드센스 읽기 전용 수집·경고 감시(`scripts/blog/adsense-reports.mjs`), 애드센스 매일 받기·클릭 급증 경보(`scripts/blog/ad-watch.mjs`), 브리핑 상태 요약(`scripts/blog/blog-status.mjs`), Clarity 매일 받기·해석 기준(방문 100회 전 판정 보류)(`scripts/blog/clarity-daily.mjs`), 글 구간 지도 재기(휴대폰·PC 실제 화면)(`scripts/blog/section-map.mjs`)
 - 정책·규칙: 색인 벽·실적 기준(`knowledge/playbooks/blog-operations.md`)
 - 최근 한 일(48시간 6건): 12/14 02:02 DESKTOP-UA9AKL2 저장: fix(blog): Clarity 받을 기간 반올림 — 매일 같은 시각 루프가 하루 방문을 두 번 세지 않게 (묶음 3 검사 반영) / 12/14 01:48 DESKTOP-UA9AKL2 저장: feat(blog): Clarity 글별 읽힘 매일 받기 · 글 구간 지도 · 해석 기준 (묶음 3)
-- 점검 항목: 구글 서치 콘솔·쿠팡·애드센스 통합 Effective Page RPM 정산 → 아침 브리핑·B1 주제 선정 반영 / 지식서랍 B4 30일 이상 발행 글 서치 콘솔 분리 검증(30일 미만 대기 보호) / Clarity 글별 스크롤·머문 시간·들어온 곳 매일 수집(방문 100회 전 판정 보류)
+- 점검 항목: 구글 서치 콘솔·쿠팡·애드센스 통합 Effective Page RPM 정산 → 아침 브리핑·B1 주제 선정 반영 / 지식서랍 B4 30일 이상 발행 글 서치 콘솔 분리 검증(30일 미만 대기 보호) / Clarity 글별 스크롤·머문 시간·들어온 곳 매일 수집(방문 100회 전 판정 보류) / 애드센스 매일 받기·클릭 급증 경보(실수 클릭 의심, 알리기만) · 브리핑 판정까지 남은 숫자
 - 반영된 결정 — 논의 «두 블로그(가전·영어) 애드센스·쿠팡 제휴 수익화 구조 설계 (글 유형 분리 · 비교표 CTA · 가시성 · 4주 수익 루프)» (2026-12-10, id 2026-12-10-plan-blog-adsense-affiliate-revenue):
   - [🟢 가동] ④ 통합 수익 정산(Effective Page RPM: 쿠팡+애드센스+유튜브 유입) · 자동 시험 및 12/24 실측 검증 — ④ 통합 수익 정산(Effective Page RPM: 애드센스 API v2 + 쿠팡 + 서치 콘솔 + 유튜브 유입) · 반영 위치: ✅ scripts/blog/blog-status.mjs · 검사 코드 ✅ scripts/tests/blog-status.test.mjs · 단계 본문 ✅ B4 · 🧪 실전 확인 대기(test-20261210-5)
 - 반영된 결정 — 논의 «대시보드 '기획 리스트' 탭 신설 (유튜브·블로그 루프 통합 목록 · 파생 체인 · 3층 상세 · 대표님 메모)» (2026-12-09, id 2026-12-09-plan-unified-planning-list-tab):
@@ -862,7 +862,7 @@
 - 그 밖의 관련 논의: 2026-12-12 블로그 수익 설계: 읽는 동안 광고 자리 · 다음 글로 넘기는 장치 · 글 진단 · 작은 숫자 자동 학습(논의 중, id 2026-12-12-plan-blog-revenue-ads-learning) / 2026-12-10 두 블로그(가전·영어) 키워드·롱테일 기반 7요소(제목·메타·이미지·훅·스크롤·태그) + 데이터 직결 전면 설계(반영됨, id 2026-12-10-plan-two-blogs-data-visual-voice) / 2026-12-02 전체 데이터 수집 · 거름망 · 4채널 연결 통합 정비(반영됨, id 2026-12-02-data-filter-overhaul) / 2026-12-02 키워드 조사 → 잡음 제거 → 유튜브·블로그 전체 연결(반영됨, id 2026-12-02-keyword-pool-expansion) / 2026-12-06 대화 결정: 커뮤니티 자동 예약에 AI 티 바닥선 검사를 코드로 붙이고, 블로그 글말 진단은 선택으로 낮춘다(반영됨, id 2026-12-06-chat-community-slop-blog-korean-optional) / 2026-12-10 두 블로그(가전·영어) 메인 이미지 세계관 & 블로그 디자인(색·글꼴·틀·카드) 전면 분리 설계(반영됨, id 2026-12-10-plan-two-blogs-visual-design-split)
 - 💡 최근 14일 핵심 교훈: 두 블로그(가전·영어) 애드센스·쿠팡 제휴 수익화 구조 설계 (글 유형 분리 · 비교표 CTA · 가시성 … / 두 블로그(가전·영어) 키워드·롱테일 기반 7요소(제목·메타·이미지·훅·스크롤·태그) + 데이터 직결 전면… / 대시보드 '기획 리스트' 탭 신설 (유튜브·블로그 루프 통합 목록 · 파생 체인 · 3층 상세 · 대표님 …
 - 루프 위치: 루프 «가전 블로그 무인 루프» · 앞: B3 · 다음: B4-검수, B1(색인·쿠팡 실적을 주제 고르기에 반영)
-- 매일 새벽 루프가 하는 이 단계 일: 블로그 Clarity 글별 읽힘 기록·구간 지도(blogClarity)⚪
+- 매일 새벽 루프가 하는 이 단계 일: 블로그 Clarity 글별 읽힘 기록·구간 지도(blogClarity)⚪, 애드센스 매일 받기·클릭 급증 경보(blogAdsense)⚪
 
 ### B4-검수 주간 3대 경고 점검 (승인 관문) — 가전 블로그 · 🤖 AI 작업 · 🟠 점검 필요
 - 누가·언제: 주 1회 AI가 실제 화면 점검, 경고가 나오면 대표님 승인 / 주 1회(7일마다) 또는 아침 브리핑 경고 점검 알림 시
@@ -1109,7 +1109,7 @@
 - 스킬: 위키 정리(wiki-maintenance)(`.agents/skills/wiki-maintenance/SKILL.md`)
 - 정책·규칙: 공통 운영 지도 (190줄 상한)(`AGENTS.md`), 지식 전체 목차(`knowledge/index.md`)
 - 지키는 안전선: ④ 성과 숫자 진실성 ✅ · ⑤ 공개 뒤 예측 고정 ✅ · ⑧ 비밀·참고자료·큰 파일·위험 명령 차단 ✅ (맨 위 "지키는 것" 참고)
-- 최근 한 일(48시간 13건): 12/14 01:48 DESKTOP-UA9AKL2 저장: feat(blog): Clarity 글별 읽힘 매일 받기 · 글 구간 지도 · 해석 기준 (묶음 3) / 12/13 00:04 DESKTOP-UA9AKL2 저장: fix(hub): 검사 지적 반영 — 분석 결과·한 일 기록이 함께 거부돼도 받기가 풀어 합침 (묶음 1 마감)
+- 최근 한 일(48시간 11건): 12/14 01:48 DESKTOP-UA9AKL2 저장: feat(blog): Clarity 글별 읽힘 매일 받기 · 글 구간 지도 · 해석 기준 (묶음 3) / 12/13 00:04 DESKTOP-UA9AKL2 저장: fix(hub): 검사 지적 반영 — 분석 결과·한 일 기록이 함께 거부돼도 받기가 풀어 합침 (묶음 1 마감)
 - 지난 수리(수리 완료): 12/05 PC 사이 받기(npm run pull) 때 지도 파일 9개에서 맨 위 시각만 달라 충돌로 막힘 → 내용이 같아도 매번 새 시각으로 지도 9개를 덮어써서 양쪽 PC가 같은 파일을 다르게 고친 것으로 잡힘 (같은 원인인지 먼저 확인)
 - 점검 항목: 공통 규칙 문서 190줄·22KB·실수 정원 10개 상한(AGENTS.md) / 스킬 260줄 이하·두 AI 사본 일치(.agents/.claude) / 지식 문서 깨진 링크·목차에서 빠진 핵심 문서 0건(knowledge) / 저장 안전선(비밀·참고자료·10MB+·미디어·위험 git 명령·가짜 성과 숫자·과장 완료 표현 차단) / 결정 반영(wiredIn)·결정적 검사(check)·단계 본문(stageBody)·원본↔대장 동기화 잠금(charter.json) / 옛 도구 30개 재발 차단 및 지도 최신 생성(npm run workflow-map)·수리 근거 기록(repairs.json) / 버그 수정 3종 기록(수리 근거 repairs.json + 메모함 버그 work-memos.json + 관련 진행 중 논의 코멘트 discussions.json) 및 화면 변경 시 서버 재시작·브라우저 직접 확인 / 클로드·제미나이 4대 감시 훅·시작 브리핑 7기능 동일성 및 제미나이 커밋 1회 검수 알림(ai-parity.test.mjs) / 메모·아이디어 마감↔논의 과정·지도 5대 판 유기적 자동 연동 및 저장 전 일치 잠금(work-memo.mjs · commit-guard.mjs) / 실전 확인 3갈래(real·pending·unit-is-real) 강제 및 서버·훅·루프·실행기 단위시험 단독 완료 차단(checkDecisionVerify) / 새 논의 초기 대화 맥락 코멘트 누락 차단(commit-guard.mjs) / 14일 주기 위키 정리 도래 확인 / 큰 구조 변경 전 논의 과정(discussions.json) 먼저 올리고 합의 후 반영 / 반영됨(applied) 논의의 전체 지도 자동 전파 누락 여부 점검
 - 반영된 결정 — 논의 «두 블로그(가전·영어) 애드센스·쿠팡 제휴 수익화 구조 설계 (글 유형 분리 · 비교표 CTA · 가시성 · 4주 수익 루프)» (2026-12-10, id 2026-12-10-plan-blog-adsense-affiliate-revenue):
@@ -1311,14 +1311,15 @@
 | 20 | 썸네일·제목 사례 수집(packagingCases) | 🟢 성공 | Y1 | 썸네일·제목 사례집 → Y3 | `scripts/collect-packaging-cases.mjs` |
 | 21 | 영어 블로그 구글 실측(englishSearchConsole) | 🟢 성공 | E3 | 영어 블로그 구글 실측 → Y1, E1 | `scripts/blog/search-console.mjs` |
 | 22 | 블로그 Clarity 글별 읽힘 기록·구간 지도(blogClarity) | ⚪ 기록 없음 | B4, E3 | 블로그 Clarity 글별 스크롤 깊이·머문 시간·들어온 곳 매일 기록(수익 숫자 없음), Clarity 글별 누적·읽은 구간 이름·보류/판정, 글 구간 지도(휴대폰·PC에서 각 구간이 문서 높이 몇 %에서 시작하는지) | `scripts/blog/clarity-daily.mjs` |
-| 23 | 네이버 검색어트렌드 계절 선점(14일 캐시)(naverTrends) | 🟢 성공 | B1 | 네이버 검색어트렌드 계절 선점 캐시(14일) → B2 | `scripts/blog/naver-api-hub.mjs` |
-| 24 | 가전 대기열 상위 글 빈틈 3개 보충(90일 캐시)(blogTopPostGaps) | 🟢 성공 | B1, B2 | 상위 글 2층 광고 거름망·빈틈 3개 캐시(90일 · 원문 미저장) | `scripts/blog/top-posts-gaps.mjs` |
-| 25 | 다음 기획 입력 요약 만들기(nextInput) | 🟢 성공 | Y1 | 다음 기획 입력 요약 1장 → Y2 | `scripts/next-episode-input.mjs` |
-| 26 | 연결 지도 갱신(workflowMap) | 🟢 성공 | S-검수 | 전체 연결 지도 허브 | `scripts/workflow-map.mjs` |
-| 27 | 대시보드 데이터 통로 검사(dashboard) | 🟢 성공 | S-검수 | - | `scripts/daily-loop.mjs` |
-| 28 | 자동 시험(단위·화면)(tests) | 🟢 성공 | S-검수 | - | `scripts/daily-loop.mjs` |
-| 29 | 실전 확인 통과 테스트 메모 자동 마감(autoCloseTests) | 🟢 성공 | S-검수 | - | `scripts/work-memo.mjs` |
-| 30 | 데이터 저장·올리기(dataSync) | 🟢 성공 | S-검수 | - | `scripts/loop-data-sync.mjs` |
+| 23 | 애드센스 매일 받기·클릭 급증 경보(blogAdsense) | ⚪ 기록 없음 | B4 | 애드센스 실적·경고 (비공개 드라이브), 애드센스 클릭 경보·기록(비공개 드라이브) → B4-검수 | `scripts/blog/ad-watch.mjs` |
+| 24 | 네이버 검색어트렌드 계절 선점(14일 캐시)(naverTrends) | 🟢 성공 | B1 | 네이버 검색어트렌드 계절 선점 캐시(14일) → B2 | `scripts/blog/naver-api-hub.mjs` |
+| 25 | 가전 대기열 상위 글 빈틈 3개 보충(90일 캐시)(blogTopPostGaps) | 🟢 성공 | B1, B2 | 상위 글 2층 광고 거름망·빈틈 3개 캐시(90일 · 원문 미저장) | `scripts/blog/top-posts-gaps.mjs` |
+| 26 | 다음 기획 입력 요약 만들기(nextInput) | 🟢 성공 | Y1 | 다음 기획 입력 요약 1장 → Y2 | `scripts/next-episode-input.mjs` |
+| 27 | 연결 지도 갱신(workflowMap) | 🟢 성공 | S-검수 | 전체 연결 지도 허브 | `scripts/workflow-map.mjs` |
+| 28 | 대시보드 데이터 통로 검사(dashboard) | 🟢 성공 | S-검수 | - | `scripts/daily-loop.mjs` |
+| 29 | 자동 시험(단위·화면)(tests) | 🟢 성공 | S-검수 | - | `scripts/daily-loop.mjs` |
+| 30 | 실전 확인 통과 테스트 메모 자동 마감(autoCloseTests) | 🟢 성공 | S-검수 | - | `scripts/work-memo.mjs` |
+| 31 | 데이터 저장·올리기(dataSync) | 🟢 성공 | S-검수 | - | `scripts/loop-data-sync.mjs` |
 
 ## 데이터 대장 (파일 이름으로 찾기)
 
@@ -1345,7 +1346,7 @@
 | 🟢 정상 | 시청자 댓글 고민(`data/youtube/competitor-hub-v2/audience-needs.json`) | 새 경쟁 영상이 들어올 때 · 10일 전 | 매일 루프 기둥 2 경쟁 채널 수집(pillar2Hub) | 단계 Y1, Y2, C1 / 코드 초안 작성(write-tech-post.mjs), 다음 기획 입력 생성(next-episode-input.mjs), 대표님 글 바로 올리기(owner-write-push.mjs) / 문서 references/01-topic-and-data.md, references/03-script-and-narration.md 외 3 | - |
 | 🟢 정상 | 이웃 채널 사례 출처(`data/youtube/packaging-case-sources.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 1시간 전 | - | 단계 Y1 / 코드 사례집 자동 수집(collect-packaging-cases.mjs) | 운영 — 3060 이웃 분야 개인·팀 유튜버 채널 목록(한국 15 + 해외 5, 75:25 비율)과 마지막 스캔 시각·영구 실패 쿨다운 기록(방송국·언론·음원·영화사·게임 제외) |
 | 🟢 정상 | 성적 장부(다음 기획 입력 요약·4축 진단·이중 판정 대조용)(`data/youtube/episode-ledger.json`) | 공개 영상이나 결과·판정이 바뀔 때 · 25시간 전 | Y6, 매일 루프 성적 장부(넣은 재료·7일 결과·판정)(episodeLedger) | 단계 Y1, Y2 / 코드 🙋 지식서랍 4종 입력·대기열(3편씩)·원리 분석·지정 시점 원본 캡처·자동 선별(npm run drawer -- batch/analyze/capture/select)(design-drawer.mjs), 다음 기획 입력 생성(next-episode-input.mjs), 통합 기획 리스트(대시보드 전체 관제 옆 · 실제 증거 역순 판정 · 파생 매칭 · 대표님 메모)(planning-board.mjs) / 문서 playbooks/comparison-sheet-playbook.md | 기획 입력(자동) — 성적 장부(2026-12-06 · 12/09 4~7묶음 완료): 공개한 영상 한 편 = 한 줄로 넣은 재료(비교 시트 8줄·시험 변수·기획 근거·디자인 서랍 참조)·7일 결과·4축 공식 진단·판정·이유(REVIEW 판정 절). 기 |
-| 🟢 정상 | 영어 블로그 구글 실측(`data/blog/english-search-console.json`) | 매일 · 1시간 전 | B4, E3, 매일 루프 영어 블로그 구글 실측(englishSearchConsole) | 단계 Y1, E1 / 코드 통합 기획 리스트(대시보드 전체 관제 옆 · 실제 증거 역순 판정 · 파생 매칭 · 대표님 메모)(planning-board.mjs) | - |
+| 🟢 정상 | 영어 블로그 구글 실측(`data/blog/english-search-console.json`) | 매일 · 1시간 전 | B4, E3, 매일 루프 영어 블로그 구글 실측(englishSearchConsole) | 단계 Y1, E1 / 코드 브리핑 상태 요약(blog-status.mjs), 통합 기획 리스트(대시보드 전체 관제 옆 · 실제 증거 역순 판정 · 파생 매칭 · 대표님 메모)(planning-board.mjs) | - |
 | 🟢 정상 | 선택 소재 등록(`data/youtube/idea-board-history.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 8일 전 | Y2 | 단계 Y2 / 코드 소재·단어 중복 검사(check-sameness.mjs), 다음 기획 입력 생성(next-episode-input.mjs), 대시보드 서버(포트 3001)(youtube-analytics-server.mjs) / 문서 playbooks/2026-11-25-listen-longform-design.md, playbooks/comparison-sheet-playbook.md 외 5 | 기획 입력(자동) — 같은 소재를 다시 고르지 않게 막는 목록. 다음 기획 입력 21절과 시트 반복 검사(`topicOverlapWarnings`)가 최근 15편 기출 영어 단어 중복을 비차단 경고로 알린다(2026-12-01 연결) |
 | 🟢 정상 | 피치 검증 기록(`data/youtube/pitch-log.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 13일 전 | Y2 | 단계 Y2 / 코드 다음 기획 입력 생성(next-episode-input.mjs), 피치 기록(pitch-log.mjs), 통합 기획 리스트(대시보드 전체 관제 옆 · 실제 증거 역순 판정 · 파생 매칭 · 대표님 메모)(planning-board.mjs) / 문서 playbooks/2026-11-25-listen-longform-design.md, playbooks/comparison-sheet-playbook.md 외 2 | 기획 입력(자동) — 2026-11-23 신설. 비교 시트 작성 전 AI가 후보를 빠르게 검증해 채택·폐기한 이유(연결 고리·한 줄 요약·핵심 시각·시리즈 축)를 기록. 다음 기획 입력 17절로 되먹임 |
 | 🟢 정상 | 트렌드 양념(수동 1회 조사 · 12/03 매일 수집 중단)(`data/youtube/korean-trends.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 7일 전 | - | 단계 Y2 / 코드 사례집 자동 수집(collect-packaging-cases.mjs), 국내 인기 급상승 조사(기획 시작 때 비었거나 14일 지나면 1회 · npm run korean-trends)(korean-trends.mjs), 루프·위생 화재경보기(loop-health.mjs), 다음 기획 입력 생성(next-episode-input.mjs) 외 1 / 문서 episode-planning/SKILL.md | 기획 입력(지시) — 국내·해외 한국 콘텐츠 화제를 최근 14일 누적으로 보관(관련 보도·조회수·확인 시각 포함). 임의 필터·창작 공식을 하드코딩하지 않고 원재료 그대로 제공하며, 매 기획마다 14절(스튜디오 조사)과 함께 살피고 시트 `trendR |
@@ -1369,12 +1370,13 @@
 | 🟢 정상 | 상위 글 2층 광고 거름망·빈틈 3개 캐시(90일 · 원문 미저장)(`data/blog/top-posts-gaps.json`) | 미수집 대기열만 90일 캐시(키 없으면 안전 건너뜀) · 3일 전 | 매일 루프 가전 대기열 상위 글 빈틈 3개 보충(90일 캐시)(blogTopPostGaps) | 단계 B2 / 코드 통합 기획 리스트(대시보드 전체 관제 옆 · 실제 증거 역순 판정 · 파생 매칭 · 대표님 메모)(planning-board.mjs) | - |
 | 🟢 정상 | 3연속 실패 시 멈춤 기록(`data/blog/tech-paused.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 9일 전 | B2_REVIEW, B4_REVIEW | 단계 B3 / 코드 멈춤 해제 대표님 명시 승인 도장(npm run blog-resume)(blog-resume.mjs), 브리핑 상태 요약(blog-status.mjs), 멈춤 상태 저장(blog-store.mjs), 통합 기획 리스트(대시보드 전체 관제 옆 · 실제 증거 역순 판정 · 파생 매칭 · 대표님 메모)(planning-board.mjs) / 문서 playbooks/blog-operations.md | - |
 | 🟢 정상 | 실행 결과 이력(`data/blog/tech-runs.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 3일 전 | B3 | 단계 B4_REVIEW / 코드 브리핑 상태 요약(blog-status.mjs), 멈춤 상태 저장(blog-store.mjs) | - |
-| 🟢 정상 | 블로그 계정·ID 정보(`data/blog/blogs.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 26시간 전 | - | 단계 B3, E3 / 코드 ad-slots.mjs, 브리핑 상태 요약(blog-status.mjs), Clarity 매일 받기·해석 기준(방문 100회 전 판정 보류)(clarity-daily.mjs), next-read.mjs 외 1 / 문서 playbooks/blog-operations.md | - |
+| 🟢 정상 | 블로그 계정·ID 정보(`data/blog/blogs.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 26시간 전 | - | 단계 B3, E3 / 코드 ad-slots.mjs, 애드센스 매일 받기·클릭 급증 경보(ad-watch.mjs), 브리핑 상태 요약(blog-status.mjs), Clarity 매일 받기·해석 기준(방문 100회 전 판정 보류)(clarity-daily.mjs) 외 2 / 문서 playbooks/blog-operations.md | - |
 | 🟢 정상 | 블로그 Clarity 글별 스크롤 깊이·머문 시간·들어온 곳 매일 기록(수익 숫자 없음)(`data/blog/clarity-daily.json`) | 매일(루프 담당 PC만 · 열쇠 없으면 안전 건너뜀) · 방금 | B4, 매일 루프 블로그 Clarity 글별 읽힘 기록·구간 지도(blogClarity) | 단계 B4 / 문서 playbooks/blog-operations.md | - |
 | 🟢 정상 | 글 구간 지도(휴대폰·PC에서 각 구간이 문서 높이 몇 %에서 시작하는지)(`data/blog/section-maps.json`) | 글마다 7일에 한 번 다시 잼 · 방금 | B4, 매일 루프 블로그 Clarity 글별 읽힘 기록·구간 지도(blogClarity) | 단계 B4 / 코드 글 구간 지도 재기(휴대폰·PC 실제 화면)(section-map.mjs) / 문서 playbooks/blog-operations.md | - |
-| 🟢 정상: 쓰는 곳을 못 찾음(지도·코드·문서 모두) — 연결하거나 지울지 확인 | Clarity 글별 누적·읽은 구간 이름·보류/판정(`data/blog/clarity-summary.json`) | 매일 · 방금 | B4, 매일 루프 블로그 Clarity 글별 읽힘 기록·구간 지도(blogClarity) | 없음 | - |
+| 🟢 정상 | Clarity 글별 누적·읽은 구간 이름·보류/판정(`data/blog/clarity-summary.json`) | 매일 · 방금 | B4, 매일 루프 블로그 Clarity 글별 읽힘 기록·구간 지도(blogClarity) | 단계 B4 / 코드 브리핑 상태 요약(blog-status.mjs) | - |
 | 🟢 정상 | 쿠팡 실적 (비공개 드라이브)(`output/blog/private/coupang-reports.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 3일 전 | B4 | 단계 B4_REVIEW / 코드 브리핑 상태 요약(blog-status.mjs), 쿠팡 실적 수집(coupang-reports.mjs), 통합 기획 리스트(대시보드 전체 관제 옆 · 실제 증거 역순 판정 · 파생 매칭 · 대표님 메모)(planning-board.mjs) / 문서 playbooks/blog-operations.md | - |
-| 🟢 정상 | 애드센스 실적·경고 (비공개 드라이브)(`output/blog/private/adsense-reports.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 26시간 전 | B4 | 단계 B4_REVIEW / 코드 애드센스 읽기 전용 수집·경고 감시(adsense-reports.mjs), 브리핑 상태 요약(blog-status.mjs) / 문서 playbooks/blog-operations.md | - |
+| 🟢 정상 | 애드센스 실적·경고 (비공개 드라이브)(`output/blog/private/adsense-reports.json`) | 매일(루프 담당 PC만 · 애드센스 로그인 필요) · 방금 | B4, 매일 루프 애드센스 매일 받기·클릭 급증 경보(blogAdsense) | 단계 B4_REVIEW / 코드 애드센스 읽기 전용 수집·경고 감시(adsense-reports.mjs), 브리핑 상태 요약(blog-status.mjs) / 문서 playbooks/blog-operations.md | - |
+| 🟢 정상 | 애드센스 클릭 경보·기록(비공개 드라이브)(`output/blog/private/adsense-watch.json`) | 매일(클릭 급증 경보·기록 60개) · 방금 | B4, 매일 루프 애드센스 매일 받기·클릭 급증 경보(blogAdsense) | 단계 B4 / 코드 브리핑 상태 요약(blog-status.mjs) / 문서 playbooks/blog-operations.md | - |
 | 🟢 정상 | 서치 콘솔·애드센스·쿠팡 점검표(`data/blog/signal-checks.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 9일 전 | - | 단계 B4_REVIEW / 코드 브리핑 상태 요약(blog-status.mjs) / 문서 playbooks/blog-operations.md | - |
 | 🟢 정상 | 영어 블로그 초안 보관(`data/blog/english-drafts`) | 정해 두지 않음(일이 있을 때만 바뀜) · 3일 전 | E1, E2 | 단계 E2, E2_REVIEW, E3 / 코드 구글 드라이브 2단 냉장 보관(archive-cold-media.mjs), next-read.mjs, 통합 기획 리스트(대시보드 전체 관제 옆 · 실제 증거 역순 판정 · 파생 매칭 · 대표님 메모)(planning-board.mjs) | - |
 | 🟢 정상 | 영어 블로그 글 목록·자동 후보(`data/blog/english-posts.json`) | 공개 30일 안 롱폼이 새로 생길 때(복습 글 후보) · 25시간 전 | E3, 매일 루프 공개 뒤 자동 정리 · 재생목록·고정 댓글·커뮤니티 게시·후보 등록(postPublish) | 단계 E1, E2 / 코드 구글 드라이브 2단 냉장 보관(archive-cold-media.mjs), Clarity 매일 받기·해석 기준(방문 100회 전 판정 보류)(clarity-daily.mjs), 구글 서치 콘솔 수집 (가전·영어)(search-console.mjs), 글 구간 지도 재기(휴대폰·PC 실제 화면)(section-map.mjs) 외 4 | - |

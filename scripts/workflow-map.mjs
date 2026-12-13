@@ -616,6 +616,8 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'data/blog/tech-posts.json', label: '발행 글 주소 목록'},
       {path: 'data/blog/clarity-daily.json', label: 'Clarity 받은 기록(요약이 읽어 글별 누적을 만듦)', optional: true},
       {path: 'data/blog/section-maps.json', label: '글 구간 지도(요약이 읽어 스크롤 %를 구간 이름으로 바꿈)', optional: true},
+      {path: 'data/blog/clarity-summary.json', label: "브리핑 '판정까지 남은 숫자'가 읽음", optional: true},
+      {path: 'output/blog/private/adsense-watch.json', label: '애드센스 클릭 경보 기록(브리핑이 3일 이내 경보를 보여 줌, 비공개 드라이브)', optional: true},
     ],
     dataOutputs: [
       {path: 'data/blog/search-console.json', label: '구글 색인·노출·클릭'},
@@ -625,6 +627,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'data/blog/clarity-summary.json', label: 'Clarity 글별 누적·읽은 구간 이름·보류/판정', optional: true},
       {path: 'output/blog/private/coupang-reports.json', label: '쿠팡 실적 (비공개 드라이브)', optional: true},
       {path: 'output/blog/private/adsense-reports.json', label: '애드센스 실적·경고 (비공개 드라이브)', optional: true},
+      {path: 'output/blog/private/adsense-watch.json', label: '애드센스 클릭 경보·기록(비공개 드라이브)', optional: true},
       {path: 'data/youtube/design-drawer.json', label: '지식서랍 B4 블로그 30일 서치 콘솔 분리 검증', optional: true},
     ],
     refsAndRules: [
@@ -634,6 +637,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/blog/search-console.mjs', label: '구글 서치 콘솔 수집 (가전·영어)'},
       {path: 'scripts/blog/coupang-reports.mjs', label: '쿠팡 실적 수집'},
       {path: 'scripts/blog/adsense-reports.mjs', label: '애드센스 읽기 전용 수집·경고 감시'},
+      {path: 'scripts/blog/ad-watch.mjs', label: '애드센스 매일 받기·클릭 급증 경보'},
       {path: 'scripts/blog/blog-status.mjs', label: '브리핑 상태 요약'},
       {path: 'scripts/blog/clarity-daily.mjs', label: 'Clarity 매일 받기·해석 기준(방문 100회 전 판정 보류)'},
       {path: 'scripts/blog/section-map.mjs', label: '글 구간 지도 재기(휴대폰·PC 실제 화면)'},
@@ -642,6 +646,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       '구글 서치 콘솔·쿠팡·애드센스 통합 Effective Page RPM 정산 → 아침 브리핑·B1 주제 선정 반영',
       '지식서랍 B4 30일 이상 발행 글 서치 콘솔 분리 검증(30일 미만 대기 보호)',
       'Clarity 글별 스크롤·머문 시간·들어온 곳 매일 수집(방문 100회 전 판정 보류)',
+      '애드센스 매일 받기·클릭 급증 경보(실수 클릭 의심, 알리기만) · 브리핑 판정까지 남은 숫자',
     ],
   },
   {
@@ -1163,6 +1168,10 @@ export const DAILY_LOOP_STEPS = Object.freeze([
     {path: 'data/blog/clarity-daily.json', cadence: '매일(루프 담당 PC만 · 열쇠 없으면 안전 건너뜀)'},
     {path: 'data/blog/clarity-summary.json', cadence: '매일'},
     {path: 'data/blog/section-maps.json', cadence: '글마다 7일에 한 번 다시 잼'},
+  ]},
+  {key: 'blogAdsense', label: '애드센스 매일 받기·클릭 급증 경보', script: 'scripts/blog/ad-watch.mjs', stages: ['B4'], outputs: [
+    {path: 'output/blog/private/adsense-reports.json', cadence: '매일(루프 담당 PC만 · 애드센스 로그인 필요)'},
+    {path: 'output/blog/private/adsense-watch.json', cadence: '매일(클릭 급증 경보·기록 60개)'},
   ]},
   {key: 'naverTrends', label: '네이버 검색어트렌드 계절 선점(14일 캐시)', script: 'scripts/blog/naver-api-hub.mjs', stages: ['B1'], outputs: [
     {path: 'data/blog/naver-trends-cache.json', cadence: '14일마다(월 2회 · 키 없으면 안전 건너뜀)'},

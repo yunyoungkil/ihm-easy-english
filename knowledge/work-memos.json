@@ -3122,7 +3122,7 @@
       "id": "test-20261214-1",
       "kind": "test",
       "title": "새벽 자동 루프·안전 동기화 실전 실행 확인",
-      "detail": "새벽 자동 루프·안전 동기화 실전 실행 확인 (대상: scripts/daily-loop.mjs, scripts/blog/clarity-daily.mjs, scripts/blog/section-map.mjs)",
+      "detail": "새벽 자동 루프·안전 동기화 실전 실행 확인 (대상: scripts/daily-loop.mjs, scripts/blog/clarity-daily.mjs, scripts/blog/section-map.mjs) / 추가 변경: scripts/blog/ad-watch.mjs",
       "stageIds": [
         "S_REVIEW",
         "Y1"

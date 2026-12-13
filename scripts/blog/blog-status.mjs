@@ -4,6 +4,7 @@ import path from 'node:path';
 
 import {effectivePause, findKeywordCannibalization, kstDate} from './blog-store.mjs';
 import {getPillar1ChannelKeywords} from '../pillar1-keywords.mjs';
+import {ourBlogs} from './ad-watch.mjs';
 
 export const QUEUE_LOW = 6; // allow-literal: 설계 6-2 2주 분량
 export const SIGNAL_CHECK_DAYS = 7; // allow-literal: 설계 6-7 주 1회
@@ -19,6 +20,18 @@ const OPERATIONAL_FILES = Object.freeze({
 });
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
+const AD_ALARM_FRESH_DAYS = 3; // allow-literal: 클릭 경보 기록이 3일 넘게 묵으면 브리핑에 보이지 않는다
+
+// 미룬 일(학습 뽑기·구간 판정·문장 비교·하락 경보)을 시작할 숫자 조건. 모두 가설(2026-12-14 묶음 4).
+// 171은 논의 근거(보인 비율 40%→55%를 가리는 표본). 실측이 쌓이면 이 상수 하나만 조정한다.
+export const LEARNING_THRESHOLDS = Object.freeze({
+  adLearnStart: 50, // 가설: 광고 자리 하나당 28일 노출 — 학습 뽑기 시작
+  adJudge: 171, // 가설(논의 근거): 광고 자리 하나당 28일 노출 — 판정
+  clarityJudge: 100, // 가설: 글 한 편 Clarity 방문 — 구간 판정
+  nrCompare: 50, // 가설: 이어 읽기로 넘어온 방문 합 — 문장 비교
+  searchDrop: 40, // 가설: 구글 검색 클릭 28일 — 하락 경보 시작
+  coupangDrop: 20, // 가설: 쿠팡 블로그 링크 클릭 28일 — 하락 경보 시작
+});
 
 function readJsonSync(filePath, fallback) {
   if (!existsSync(filePath)) return fallback;
@@ -76,6 +89,104 @@ function latestSignalCheck(signalChecks) {
   return latest;
 }
 
+function nonNegNumOrNull(v) {
+  if (v === null || v === undefined || v === '') return null;
+  const n = Number(v);
+  return Number.isFinite(n) ? n : null;
+}
+
+/**
+ * '판정까지 남은 숫자' 줄(순수 함수). 실제 파일 값만 쓰고, 파일·값이 없으면 `미확인`(0으로 채우지 않는다).
+ * 조건을 넘은 항목은 `✅ 조건 참 — <무엇을 만들 때>`로 바꿔 보이고 ready 목록에 넣는다.
+ * 입력(애드센스 보고·Clarity 요약·서치 콘솔·쿠팡)이 하나도 없으면 parts는 빈 목록.
+ */
+export function summarizeLearningProgress({
+  adsenseReports = null,
+  claritySummary = null,
+  searchConsole = null,
+  englishSearchConsole = null,
+  coupangReports = null,
+  blogsConfig = null,
+  thresholds = LEARNING_THRESHOLDS,
+} = {}) {
+  const parts = [];
+  const ready = [];
+  if (!adsenseReports && !claritySummary && !searchConsole && !englishSearchConsole && !coupangReports) {
+    return {parts, ready};
+  }
+  const t = thresholds;
+  const rows = Array.isArray(adsenseReports?.byAdUnit?.rows) ? adsenseReports.byAdUnit.rows : null;
+  const scByBlog = {tech: searchConsole, english: englishSearchConsole};
+
+  for (const b of ourBlogs(blogsConfig)) {
+    const items = [];
+    const mark = (blog, key, label) => ready.push({blog, key, label});
+
+    // 글 속 광고 자리 a·b·c 28일 노출(도메인+이름이 모두 맞는 줄만)
+    const letters = ['a', 'b', 'c'];
+    const imps = letters.map((letter) => {
+      const name = b.units[letter];
+      if (!rows || !name) return null;
+      const mine = rows.filter((r) => r?.domain === b.domain && r?.name === name);
+      const vals = mine.map((r) => nonNegNumOrNull(r.impressions)).filter((v) => v !== null);
+      return vals.length ? vals.reduce((a, v) => a + v, 0) : null;
+    });
+    const impText = imps.map((v) => (v === null ? '미확인' : String(v))).join('·');
+    // 세 자리 모두 값이 있고 가장 적은 자리도 학습 시작 숫자를 넘어야 학습 뽑기 조건이 참이다(자리끼리 비교하므로).
+    if (imps.every((v) => v !== null) && Math.min(...imps) >= t.adLearnStart) {
+      mark(b.blog, 'learning', '학습 뽑기');
+      items.push(`광고 자리 a·b·c 28일 노출 ${impText} ✅ 조건 참 — 학습 뽑기${Math.min(...imps) >= t.adJudge ? '(판정 숫자도 넘음)' : ''}`);
+    } else {
+      items.push(`광고 자리 a·b·c 28일 노출 ${impText}(학습 시작 ${t.adLearnStart} · 판정 ${t.adJudge})`);
+    }
+
+    // Clarity 글 방문 최다 · 이어 읽기 도착
+    const cb = claritySummary?.blogs?.[b.blog] || null;
+    const sessions = Array.isArray(cb?.posts)
+      ? cb.posts.map((p) => nonNegNumOrNull(p?.sessions)).filter((v) => v !== null)
+      : [];
+    const maxSessions = sessions.length ? Math.max(...sessions) : null;
+    if (maxSessions !== null && maxSessions >= t.clarityJudge) {
+      mark(b.blog, 'clarity', '구간 판정(광고 높이 보정 먼저)');
+      items.push(`Clarity 글 방문 최다 ${maxSessions} ✅ 조건 참 — 구간 판정(광고 높이 보정 먼저)`);
+    } else {
+      items.push(`Clarity 글 방문 최다 ${maxSessions === null ? '미확인' : maxSessions}(구간 판정 ${t.clarityJudge})`);
+    }
+    const nr = cb?.nrVariants && typeof cb.nrVariants === 'object'
+      ? Object.values(cb.nrVariants).reduce((a, v) => a + (nonNegNumOrNull(v) ?? 0), 0)
+      : null;
+    if (nr !== null && nr >= t.nrCompare) {
+      mark(b.blog, 'nr', '문장 비교');
+      items.push(`이어 읽기 도착 ${nr} ✅ 조건 참 — 문장 비교`);
+    } else {
+      items.push(`이어 읽기 도착 ${nr === null ? '미확인' : nr}(문장 비교 ${t.nrCompare})`);
+    }
+
+    // 구글 검색 클릭 28일
+    const scClicks = nonNegNumOrNull(scByBlog[b.blog]?.totals?.clicks);
+    if (scClicks !== null && scClicks >= t.searchDrop) {
+      mark(b.blog, 'search', '검색 하락 경보');
+      items.push(`구글 검색 클릭 ${scClicks} ✅ 조건 참 — 검색 하락 경보`);
+    } else {
+      items.push(`구글 검색 클릭 ${scClicks === null ? '미확인' : scClicks}(하락 경보 시작 ${t.searchDrop})`);
+    }
+
+    // 쿠팡 블로그 링크 클릭 28일(가전만)
+    if (b.blog === 'tech') {
+      const cpClicks = nonNegNumOrNull(coupangReports?.blog?.totals?.clicks);
+      if (cpClicks !== null && cpClicks >= t.coupangDrop) {
+        mark(b.blog, 'coupang', '쿠팡 하락 경보');
+        items.push(`쿠팡 링크 클릭 ${cpClicks} ✅ 조건 참 — 쿠팡 하락 경보`);
+      } else {
+        items.push(`쿠팡 링크 클릭 ${cpClicks === null ? '미확인' : cpClicks}(하락 경보 시작 ${t.coupangDrop})`);
+      }
+    }
+
+    parts.push(`판정까지 남은 숫자 ${b.label}: ${items.join(' · ')}`);
+  }
+  return {parts, ready};
+}
+
 /**
  * 쿠팡 블로그 운영 데이터를 시작 브리핑용 한 줄로 요약한다.
  * 운영 데이터가 전혀 없으면 null을 반환한다.
@@ -89,6 +200,10 @@ export function summarizeBlogStatus({
   searchConsole = null,
   coupangReports = null,
   adsenseReports = null,
+  adsenseWatch = null,
+  claritySummary = null,
+  englishSearchConsole = null,
+  blogsConfig = null,
   benchmarkDate = null,
   pillar1Count = 0,
   since = null,
@@ -200,6 +315,20 @@ export function summarizeBlogStatus({
     }
   }
 
+  // 애드센스 클릭 급증 경보(실수 클릭 의심, 알리기만, 2026-12-14). 기록이 3일 넘게 묵었으면 보이지 않는다.
+  if (Array.isArray(adsenseWatch?.alarms) && adsenseWatch.alarms.length > 0) {
+    const checkedMs = toEpochMs(adsenseWatch.checkedAt);
+    const nowMs = now instanceof Date ? now.getTime() : toEpochMs(now);
+    if (Number.isFinite(checkedMs) && Number.isFinite(nowMs) && nowMs - checkedMs <= AD_ALARM_FRESH_DAYS * MS_PER_DAY) {
+      for (const a of adsenseWatch.alarms) if (a?.text) parts.push(a.text);
+    }
+  }
+
+  // 판정까지 남은 숫자(2026-12-14). 새 입력을 하나도 안 받으면 줄을 내지 않아 기존 출력이 그대로다.
+  if (claritySummary || englishSearchConsole || blogsConfig) {
+    parts.push(...summarizeLearningProgress({adsenseReports, claritySummary, searchConsole, englishSearchConsole, coupangReports, blogsConfig}).parts);
+  }
+
   if (isPaused) {
     parts.push(`멈춤(${pause.reason || '사유 미기록'}) — 다시 켜기는 사용자 승인`);
   }
@@ -248,6 +377,10 @@ export function loadBlogStatus(projectDir, {since = null, now = new Date()} = {}
   // 수익 숫자는 공개 저장소에 두지 않고 드라이브 공유 폴더에 있다(coupang-reports.mjs·adsense-reports.mjs).
   const coupangReports = readJsonSync(path.join(projectDir, 'output', 'blog', 'private', 'coupang-reports.json'), null);
   const adsenseReports = readJsonSync(path.join(projectDir, 'output', 'blog', 'private', 'adsense-reports.json'), null);
+  const adsenseWatch = readJsonSync(path.join(projectDir, 'output', 'blog', 'private', 'adsense-watch.json'), null);
+  const claritySummary = readJsonSync(path.join(blogDir, 'clarity-summary.json'), null);
+  const englishSearchConsole = readJsonSync(path.join(blogDir, 'english-search-console.json'), null);
+  const blogsConfig = readJsonSync(path.join(blogDir, 'blogs.json'), null);
   const benchDir = path.join(blogDir, 'benchmarks');
   const benchmarkDate = existsSync(benchDir)
     ? readdirSync(benchDir).map((n) => (n.match(/^(\d{4}-\d{2}-\d{2})-summary\./) || [])[1]).filter(Boolean).sort().pop() || null
@@ -264,6 +397,10 @@ export function loadBlogStatus(projectDir, {since = null, now = new Date()} = {}
     searchConsole,
     coupangReports,
     adsenseReports,
+    adsenseWatch,
+    claritySummary,
+    englishSearchConsole,
+    blogsConfig,
     benchmarkDate,
     pillar1Count,
     since,

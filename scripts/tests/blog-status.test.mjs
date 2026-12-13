@@ -283,3 +283,31 @@ test('buildEffectiveRpmSummary 및 summarizeBlogStatus 애드센스 실측·심�
   assert.doesNotMatch(statusLine, /3152/);
   assert.match(statusLine, /애드센스 심각 경고 감지/);
 });
+
+// ---- 묶음 4 가벼운 판: 클릭 경보·판정까지 남은 숫자 연결(2026-12-14) ----
+const AD_BLOGS = {
+  tech: {url: 'https://tech.d40m.com/', adsense: {inArticleUnits: {a: {name: 'native-tech-a'}, b: {name: 'native-tech-b'}, c: {name: 'native-tech-c'}}}},
+  english: {url: 'https://english.d40m.com/', adsense: {inArticleUnits: {a: {name: 'native-en-a'}, b: {name: 'native-en-b'}, c: {name: 'native-en-c'}}}},
+};
+const clarityOf = (techPosts) => ({blogs: {tech: {posts: techPosts, nrVariants: {}}, english: {posts: [], nrVariants: {}}}});
+const baseStatus = {runs: [], posts: [], queue: [], signalChecks: [{date: '2026-12-14', searchConsole: 'ok'}], now: new Date('2026-12-14T09:00:00+09:00')};
+
+test('summarizeBlogStatus: 새 인자를 안 주면 출력이 그대로, 주면 진행 줄이 붙는다', () => {
+  const plain = summarizeBlogStatus(baseStatus);
+  assert.ok(!plain.includes('판정까지 남은 숫자'));
+  assert.ok(!plain.includes('클릭 급증'));
+  const withInputs = summarizeBlogStatus({...baseStatus, blogsConfig: AD_BLOGS, claritySummary: clarityOf([{sessions: 3}])});
+  assert.match(withInputs, /판정까지 남은 숫자 가전/);
+  assert.match(withInputs, /판정까지 남은 숫자 영어/);
+});
+
+test('summarizeBlogStatus: 경보는 3일 이내 기록만 보이고 4일 지난 기록은 숨긴다', () => {
+  const alarm = {kind: 'rate', blog: 'tech', text: '⚠ 애드센스 클릭 급증(실수 클릭 의심) 가전: 28일 클릭 4·노출 30(13.3%) — 확인'};
+  const fresh = summarizeBlogStatus({...baseStatus, adsenseWatch: {checkedAt: '2026-12-12T09:00:00+09:00', alarms: [alarm]}});
+  assert.ok(fresh.includes(alarm.text));
+  const stale = summarizeBlogStatus({...baseStatus, adsenseWatch: {checkedAt: '2026-12-10T08:00:00+09:00', alarms: [alarm]}});
+  assert.ok(!stale.includes('클릭 급증'));
+  const none = summarizeBlogStatus({...baseStatus, adsenseWatch: {checkedAt: '2026-12-14T08:00:00+09:00', alarms: []}});
+  assert.ok(!none.includes('클릭 급증'));
+});
+

@@ -307,6 +307,17 @@ async function run() {
     return {collect: r.collect, maps: r.maps};
   });
 
+  // 블로그 애드센스 28일 보고를 매일 받아 클릭 급증(실수 클릭 의심)을 알린다(2026-12-14 묶음 4 가벼운 판). 알리기만 한다.
+  // 루프 담당 PC만(blogClarity와 같은 모양). 로그인 토큰이 없거나 만료면 단계 실패로 남아 루프 점검에 뜬다.
+  // 돌려주는 값에는 수집 기간·경보 개수·종류만 — 수익·클릭·노출 숫자는 넣지 않는다(루프 기록은 git에 올라감).
+  await step('blogAdsense', async () => {
+    const {decideHost} = await import('./loop-data-sync.mjs');
+    const {hostname} = await import('node:os');
+    if (!decideHost(projectDir, hostname()).allowed) return {skipped: 'not-loop-host'};
+    const {runAdsenseDaily} = await import('./blog/ad-watch.mjs');
+    return runAdsenseDaily({projectDir, now: new Date()});
+  });
+
   // 네이버 API 허브 검색어트렌드 계절 선점(2026-12-08, 14일 캐시로 월 2회만 실제 호출, 키 없으면 안전 건너뜀).
   await step('naverTrends', async () => {
     const {collectQueueSeasonalTrends} = await import('./blog/naver-api-hub.mjs');

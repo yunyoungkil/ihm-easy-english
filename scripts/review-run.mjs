@@ -14,7 +14,7 @@
 //   끝난 뒤 바뀐 파일을 대조해 띄우기 전에 깨끗했던 파일만 되돌린다(이미 바뀌어 있던 파일은 알리기만).
 import {spawn, spawnSync} from 'node:child_process';
 import {randomUUID} from 'node:crypto';
-import {existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync, appendFileSync} from 'node:fs';
+import {existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, unlinkSync, writeFileSync, appendFileSync} from 'node:fs';
 import {homedir, tmpdir} from 'node:os';
 import {basename, dirname, isAbsolute, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -142,7 +142,8 @@ function defaultOnPath(cmd) {
 
 // 바뀐 파일 목록(경로 → 상태+고친 시각). 검사 앞뒤로 비교해 검사 대화가 바꾼 파일을 찾는다.
 export function snapshotChanges(projectDir) {
-  const r = spawnSync('git', ['status', '--porcelain', '--untracked-files=all'], {cwd: projectDir, encoding: 'utf8'});
+  // 한글 같은 비ASCII 이름이 \355… 이스케이프로 나오지 않게 quotePath를 끈다(12/14 제미나이 검사 지적 5, commit-guard와 같은 방법)
+  const r = spawnSync('git', ['-c', 'core.quotePath=false', 'status', '--porcelain', '--untracked-files=all'], {cwd: projectDir, encoding: 'utf8'});
   const map = new Map();
   for (const line of String(r.stdout ?? '').split('\n')) {
     if (line.length < 4) continue;
@@ -264,8 +265,12 @@ export function buildReviewInput({slipPath, slipRel, projectDir, runCommand, now
     const r = runCommand(cmd.split(' '));
     let lines = tailLines(r.output, Infinity);
     if (cmd === 'npm test') {
-      const key = lines.filter((l) => /^\s*ℹ\s+(tests|pass|fail|cancelled|skipped)\b/.test(l) || /^\s*not ok\b/.test(l)).slice(0, MATERIAL_NPM_TEST_LINES);
-      lines = key.length ? key : lines.slice(-MATERIAL_TAIL_LINES); // 요약 줄이 없으면(시험 실행기가 죽었을 때) 끝 줄을 그대로
+      // spec 기록기는 요약 ℹ·실패 ✖, TAP는 요약 #·실패 not ok(12/14 제미나이 검사 지적 2: ✖ 줄이 빠져 어느 시험이 깨졌는지 몰랐다)
+      const summary = lines.filter((l) => /^\s*[ℹ#]\s+(tests|pass|fail|cancelled|skipped)\b/.test(l));
+      const failures = lines.filter((l) => /^\s*(?:not ok\b|✖)/.test(l));
+      const kept = failures.slice(0, MATERIAL_NPM_TEST_LINES);
+      const key = [...kept, ...(failures.length > kept.length ? [`… 실패 줄 ${failures.length - kept.length}개 더`] : []), ...summary];
+      lines = summary.length || failures.length ? key : lines.slice(-MATERIAL_TAIL_LINES); // 요약 줄이 없으면(시험 실행기가 죽었을 때) 끝 줄을 그대로
     } else {
       lines = lines.slice(-MATERIAL_TAIL_LINES);
     }
@@ -380,10 +385,13 @@ export function createGeminiTracker() {
 
 export function defaultRevert({path, untracked, projectDir}) {
   if (untracked) {
-    rmSync(join(projectDir, path), {force: true});
-    return {ok: true};
+    const abs = join(projectDir, path);
+    if (!existsSync(abs)) return {ok: false, error: '파일을 못 찾음(경로 확인 필요)'};
+    // rmSync는 이 PC 노드(24.7.0)에서 한글 이름 파일을 지울 때 프로세스가 통째로 죽는다(12/14 실측, unlinkSync는 됨)
+    try { unlinkSync(abs); } catch (e) { return {ok: false, error: short(e?.message, 120)}; }
+    return existsSync(abs) ? {ok: false, error: '지운 뒤에도 남아 있음'} : {ok: true};
   }
-  const r = spawnSync('git', ['checkout', '--', path], {cwd: projectDir, encoding: 'utf8'});
+  const r = spawnSync('git', ['-c', 'core.quotePath=false', 'checkout', '--', path], {cwd: projectDir, encoding: 'utf8'});
   return r.status === 0 ? {ok: true} : {ok: false, error: short(r.stderr, 120)};
 }
 
@@ -409,7 +417,7 @@ export function revertUnexpected({before, after, unexpected, projectDir, revertI
 const NEXT_ROAD = (slipRel) => `다음 길: 결과 파일을 메인이 읽고 판단하거나, npm run route -- handoff ${slipRel} --to=review 글을 제미나이 새 대화에 붙여 넣기`;
 
 async function runGeminiReview(ctx) {
-  const {projectDir, log, spawnImpl, findAgy, logDir, tiers, slip, slipRel, reviewRel, stampsRel, implementer, tanksBefore, pick, why, dryRun, readGeminiTank, runCommandImpl, revertImpl, now} = ctx;
+  const {projectDir, log, spawnImpl, findAgy, logDir, tiers, slip, slipRel, reviewRel, stampsRel, implementer, tanksBefore, ruleEngine, why, dryRun, readGeminiTank, runCommandImpl, revertImpl, now} = ctx;
   const inputRel = slipRel.replace(/\.md$/, '.review-input.md');
   const exe = await findAgy();
   if (!exe) { log(`제미나이 명령줄(agy)을 못 찾았습니다. ${NEXT_ROAD(slipRel)}`); return 2; }
@@ -470,13 +478,18 @@ async function runGeminiReview(ctx) {
   const changes = classifyChanges(before, afterSnap, {reviewRel, stampsRel, extraExpected: [inputRel]});
   const undone = revertUnexpected({before, after: afterSnap, unexpected: changes.unexpected, projectDir, revertImpl});
   const t = tracker.state;
-  // 검사 마감: 결과 파일 첫 줄로 읽어 적는다(검사 도장이 없으면 recordReview가 거절한다)
+  // 검사 마감: 결과 파일 첫 줄로 읽어 적는다. 이 대화의 도장·빈 답·이 대화의 결과 파일 쓰기를 먼저 본다
+  // (recordReview는 아무 검사 도장 하나만 보므로, 옛 실패 대화의 도장으로 마감해 '마감 기다림'에 굳지 않게 — 12/14 제미나이 검사 지적 1)
+  const myStamp = t.conversationId ? readStamps(slip).stamps.find((s) => s.role === 'review' && s.session === t.conversationId) : null;
   let closeText = '안 함';
   let closed = false;
   if (run.code === 0 && t.result?.status === 'SUCCESS') {
     const reviewPath = join(projectDir, reviewRel);
     const headline = existsSync(reviewPath) ? parseReviewHeadline(readFileSync(reviewPath, 'utf8')) : null;
-    if (!existsSync(reviewPath)) closeText = '안 함 — 결과 파일이 없습니다';
+    if (t.result.responseEmpty) closeText = '안 함 — 검사 대화의 마지막 답이 비었습니다';
+    else if (!myStamp) closeText = `안 함 — 검사 도장이 없습니다(이 대화 ${String(t.conversationId ?? '모름').slice(0, 8)}에서 찍힌 도장이 없음, 옛 대화 도장으로는 마감하지 않음)`;
+    else if (!t.reviewWrite?.ok) closeText = '안 함 — 이 대화가 결과 파일을 쓰지 않았습니다';
+    else if (!existsSync(reviewPath)) closeText = '안 함 — 결과 파일이 없습니다';
     else if (!headline) closeText = '안 함 — 결과 파일 첫 줄에서 "지적: N건 (설계 탓 a · 구현 탓 b)"를 못 읽었습니다';
     else {
       try {
@@ -486,7 +499,6 @@ async function runGeminiReview(ctx) {
       } catch (e) { closeText = `안 함 — ${short(e?.message, 160)}`; }
     }
   }
-  const myStamp = t.conversationId ? readStamps(slip).stamps.find((s) => s.role === 'review' && s.session === t.conversationId) : null;
   log('— 검사 대화 정리 —');
   log(`검사 도장: ${myStamp ? `${ENGINE_LABEL[myStamp.app] ?? myStamp.app} ${myStamp.family} · ${myStamp.effort}(대화 ${String(t.conversationId).slice(0, 8)})` : '안 찍힘'}`);
   log(`검사 마감: ${closeText}`);
@@ -508,7 +520,7 @@ async function runGeminiReview(ctx) {
     } catch { /* 남은 양을 못 읽어도 기록은 남긴다 */ }
     const rec = recordDelegationRun({
       projectDir, role: 'review', engine: 'gemini', family: GEMINI_REVIEW_FAMILY, effort: GEMINI_REVIEW_EFFORT,
-      task: `검사 ${slipRel.split('/').pop()}`, slip: slipRel, implementer, picked: pick === undefined ? undefined : pick.engine,
+      task: `검사 ${slipRel.split('/').pop()}`, slip: slipRel, implementer, picked: ruleEngine, // 규칙 쪽(남은 양을 못 읽었거나 구현자를 몰라도 정한 쪽) — 덮어쓰기가 기록에 남게(12/14 제미나이 검사 지적 4)
       why, before: tanksBefore, after: {gemini: afterTank},
       minutes: t.result?.minutes ?? null, turns: t.result?.turns ?? null, result: ok ? 'ok' : 'fail', session: t.conversationId, now: now(),
     });
@@ -566,7 +578,7 @@ export async function runReview(argv, {
     return 2;
   }
   if (override) log(`⚠ 규칙은 ${ruleEngine ? `${ENGINE_LABEL[ruleEngine]} 차례` : '기다림'} — 덮어쓰기: ${why}`);
-  const ctx = {projectDir, log, slip, slipRel, reviewRel, stampsRel, stampsDoc, tiers, implementer, tanksBefore, pick, why, dryRun, now};
+  const ctx = {projectDir, log, slip, slipRel, reviewRel, stampsRel, stampsDoc, tiers, implementer, tanksBefore, ruleEngine, why, dryRun, now};
   if (engine === 'gemini') return runGeminiReview({...ctx, spawnImpl, findAgy, logDir, readGeminiTank, runCommandImpl, revertImpl});
   return runClaudeReview({...ctx, spawnImpl, findExe, logDir});
 }
@@ -575,7 +587,7 @@ async function defaultFindAgy() {
   return (await import('./blog/write-tech-post.mjs')).resolveAgyExe();
 }
 
-async function runClaudeReview({projectDir, log, slip, slipRel, reviewRel, stampsRel, stampsDoc, tiers, implementer, tanksBefore, pick, why, dryRun, now, spawnImpl, findExe, logDir}) {
+async function runClaudeReview({projectDir, log, slip, slipRel, reviewRel, stampsRel, stampsDoc, tiers, implementer, tanksBefore, ruleEngine, why, dryRun, now, spawnImpl, findExe, logDir}) {
   const exe = findExe();
   if (!exe) { log('클로드 프로그램을 못 찾았습니다 — CLAUDE_CLI에 claude 실행 파일 경로를 넣거나, 검사 글을 새 대화에 붙여 넣으세요(npm run route -- handoff <길 안내> --to=review).'); return 2; }
   const sessionId = randomUUID();
@@ -632,7 +644,7 @@ async function runClaudeReview({projectDir, log, slip, slipRel, reviewRel, stamp
     if (afterTank?.known) updateTankCache(projectDir, 'claude', afterTank, now());
     const rec = recordDelegationRun({
       projectDir, role: 'review', engine: 'claude', family: REVIEW_FAMILY, effort: REVIEW_EFFORT,
-      task: `검사 ${slipRel.split('/').pop()}`, slip: slipRel, implementer, picked: pick === undefined ? undefined : pick.engine,
+      task: `검사 ${slipRel.split('/').pop()}`, slip: slipRel, implementer, picked: ruleEngine, // 규칙 쪽(남은 양을 못 읽었거나 구현자를 몰라도 정한 쪽) — 덮어쓰기가 기록에 남게(12/14 제미나이 검사 지적 4)
       why,
       before: tanksBefore, after: {claude: afterTank?.known ? afterTank : null},
       minutes: s.result?.minutes ?? null, turns: s.result?.turns ?? null, result: ok ? 'ok' : 'fail', session: sessionId, now: now(),

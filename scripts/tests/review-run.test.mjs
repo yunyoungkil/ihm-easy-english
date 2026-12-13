@@ -252,8 +252,9 @@ test('runReview(묶음 1): 구현자 제미나이면 규칙은 클로드 차례�
     assert.equal(code, 0, '남은 양 읽기가 던져도 검사 결과 그대로');
     assert.ok(!logs.join('\n').includes('나누는 규칙:'));
     const rows = readLedgerLines(dir);
-    assert.equal(rows[0].picked, null);
-    assert.equal(rows[0].override, false);
+    // 남은 양을 못 읽어도 규칙 쪽(구현 반대 회사 = 제미나이)을 기록해, 덮어쓰기가 집계에 남는다(12/14 제미나이 검사 지적 4)
+    assert.equal(rows[0].picked, 'gemini');
+    assert.equal(rows[0].override, true);
   });
 });
 
@@ -320,6 +321,22 @@ test('buildReviewInput: 커밋 줄·--stat·명령별 종료 코드·끝 40줄, 
     assert.ok(checkPart.includes('출력 60번째 줄') && checkPart.includes('출력 21번째 줄'), '끝 40줄');
     assert.ok(!checkPart.includes('출력 20번째 줄'), '그 앞은 자른다');
     assert.ok(!ran.some((c) => /never|split|rm -rf/.test(c)), '허용 목록 밖은 돌리지 않는다');
+
+    // 실제 spec 기록기 모양: 실패는 ✖, 요약은 ℹ(12/14 제미나이 검사 지적 2)
+    const spec = buildReviewInput({slipPath, slipRel: SLIP_REL, projectDir: dir, now: NOW, runCommand: (argv) => {
+      if (argv[0] === 'git') return {code: 0, output: ''};
+      if (argv.join(' ') === 'npm test') return {code: 1, output: '▶ 묶음\n  ✔ 통과한 시험 (1ms)\n  ✖ 깨진 시험 (2ms)\n    AssertionError: 값이 다름\nℹ tests 2\nℹ pass 1\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\n\n✖ failing tests:\n\ntest at a.test.mjs:1:1\n✖ 깨진 시험 (2ms)\n'};
+      return {code: 0, output: 'x'};
+    }});
+    const specPart = spec.slice(spec.indexOf('### `npm test`'), spec.indexOf('### `node --test'));
+    assert.match(specPart, /✖ 깨진 시험/);
+    assert.match(specPart, /ℹ fail 1/);
+    assert.ok(!specPart.includes('✔ 통과한 시험') && !specPart.includes('AssertionError'), specPart);
+    assert.ok(specPart.indexOf('✖ 깨진 시험') < specPart.indexOf('ℹ tests 2'), '실패 줄 뒤에 요약 줄');
+    // TAP 모양(# 요약)도 읽는다
+    const tap = buildReviewInput({slipPath, slipRel: SLIP_REL, projectDir: dir, now: NOW, runCommand: (argv) => (argv[0] === 'git' ? {code: 0, output: ''} : argv.join(' ') === 'npm test' ? {code: 1, output: 'ok 1 - a\nnot ok 2 - b\n# tests 2\n# pass 1\n# fail 1\n'} : {code: 0, output: 'x'})});
+    assert.match(tap, /not ok 2 - b/);
+    assert.match(tap, /# fail 1/);
 
     const none = buildReviewInput({slipPath, slipRel: SLIP_REL, projectDir: dir, runCommand: (argv) => (argv[0] === 'git' ? {code: 0, output: ''} : {code: 0, output: 'x'}), now: NOW});
     assert.match(none, /커밋 없음 — 바뀐 파일은 작업 폴더에 있다/);
@@ -561,6 +578,23 @@ test('runReview 제미나이 길: 결과 파일 첫 줄이 깨지면 마감하�
     const r = await run(dir, logDir, {lines: gemLines({response: ''})});
     assert.equal(r.code, 1, '응답이 비면 실패');
     assert.match(r.text, /다음 길:/);
+    assert.match(r.text, /검사 마감: 안 함 — 검사 대화의 마지막 답이 비었습니다/);
+    assert.equal(readStamps(join(dir, SLIP_REL)).review, null, '빈 답이면 마감하지 않는다(12/14 제미나이 검사 지적 1)');
+  });
+  await withGemTmp(async (dir, logDir) => {
+    // 옛 실패 대화의 검사 도장만 있고 이번 대화 도장이 없으면 마감하지 않는다(12/14 제미나이 검사 지적 1)
+    makeSlip(dir, [['design', 'ready'], ['implement', 'start']]);
+    const r = await run(dir, logDir, {stampSession: 'old-failed-conv'});
+    assert.equal(r.code, 1, r.text);
+    assert.match(r.text, /검사 마감: 안 함 — 검사 도장이 없습니다\(이 대화 conv-777/);
+    assert.equal(readStamps(join(dir, SLIP_REL)).review, null, '옛 도장으로 마감하지 않는다');
+  });
+  await withGemTmp(async (dir, logDir) => {
+    // 이번 대화가 결과 파일 쓰기에 실패했으면(옛 결과 파일·도장이 있어도) 마감하지 않는다
+    makeSlip(dir, [['design', 'ready'], ['implement', 'start']]);
+    const r = await run(dir, logDir, {lines: gemLines({writeState: 'ERROR'})});
+    assert.equal(r.code, 1, r.text);
+    assert.equal(readStamps(join(dir, SLIP_REL)).review, null);
   });
   await withGemTmp(async (dir, logDir) => {
     makeSlip(dir, [['design', 'ready'], ['implement', 'start']]);
@@ -584,6 +618,7 @@ test('runReview 제미나이 길: 검사 대화가 밖 파일을 바꾸면 깨�
         writeReview(dir, '지적: 0건 (설계 탓 0 · 구현 탓 0)');
         writeFileSync(join(dir, 'a.txt'), 'a-검사가 몰래 고침', 'utf8'); // 깨끗했던 추적 파일
         writeFileSync(join(dir, 'new.txt'), '새로 생김', 'utf8'); // 새 파일
+        writeFileSync(join(dir, '한글이름.txt'), '새로 생김', 'utf8'); // 한글 이름 새 파일(12/14 제미나이 검사 지적 5)
         writeFileSync(join(dir, 'b.txt'), 'b-검사가 또 고침', 'utf8'); // 이미 바뀌어 있던 파일
       }}),
     });
@@ -591,6 +626,8 @@ test('runReview 제미나이 길: 검사 대화가 밖 파일을 바꾸면 깨�
     assert.equal(code, 1, text);
     assert.equal(readFileSync(join(dir, 'a.txt'), 'utf8'), 'a0', '내용이 원래대로');
     assert.ok(!existsSync(join(dir, 'new.txt')), '새 파일은 지워졌다');
+    assert.ok(!existsSync(join(dir, '한글이름.txt')), '한글 이름 새 파일도 지워졌다');
+    assert.match(text, /되돌린 파일.*한글이름\.txt/);
     assert.equal(readFileSync(join(dir, 'b.txt'), 'utf8'), 'b-검사가 또 고침', '이미 바뀌어 있던 파일은 건드리지 않았다');
     assert.match(text, /되돌린 파일.*a\.txt/);
     assert.match(text, /되돌린 파일.*new\.txt/);

@@ -889,6 +889,11 @@ test('decideTool 5-2: 클로드 Write·Edit도 같은 규칙, runHook이 도장 
     assert.equal(decideTool(claudeWrite(reviewAbs, 'S-rev', 'Edit'), {...base, readCurrent: opus}).action, 'stamp');
     assert.equal(decideTool(claudeWrite(reviewAbs, 'I-1'), {...base, readCurrent: fake('claude', 'opus', 'xhigh', 'I-1')}).action, 'deny', '구현한 대화');
     assert.equal(decideTool(claudeWrite(reviewAbs, 'S-rev'), {...base, readCurrent: fake('claude', 'sonnet', 'high', 'S-rev')}).action, 'deny', '기준 미달');
+    // 보조 에이전트 안의 쓰기는 부른 대화가 Opus여도 막는다(12/14 제미나이 검사 지적 3)
+    const sub = parseHookInput(JSON.stringify({session_id: 'S-rev', transcript_path: 'x.jsonl', hook_event_name: 'PreToolUse', tool_name: 'Write', agent_id: 'agent-1', agent_type: 'sonnet-worker', tool_input: {file_path: reviewAbs, content: 'x'}}));
+    const subRes = decideTool(sub, {...base, readCurrent: opus});
+    assert.equal(subRes.action, 'deny');
+    assert.match(subRes.message, /보조 에이전트\(sonnet-worker\) 안에서 쓸 수 없습니다/);
 
     const raw = JSON.stringify({session_id: 'S-rev', transcript_path: 'x.jsonl', hook_event_name: 'PreToolUse', tool_name: 'Write', tool_input: {file_path: reviewAbs, content: '지적: 0건 (설계 탓 0 · 구현 탓 0)'}});
     const res = await runHook(raw, {projectDir: dir, now: NOW, readCurrent: opus, readFirst: fresh});

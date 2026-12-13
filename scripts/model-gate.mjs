@@ -452,6 +452,10 @@ export function decideTool(input, {projectDir = REPO_DIR, tiers, now, readCurren
     if (slipPath) {
       const doc = readStamps(slipPath);
       if (slipStatus(doc) === 'implemented') {
+        // 보조 에이전트 안의 쓰기는 도장이 거짓이 된다(2-1과 같은 이유, 12/14 제미나이 검사 지적 3)
+        if (input.subagent) {
+          return {action: 'deny', message: `검사 결과 파일은 보조 에이전트(${input.subagent.type || '이름 모름'}) 안에서 쓸 수 없습니다. 이 쓰기가 검사 도장이 되는데, 보조 에이전트의 도구도 훅에는 부른 대화의 모델로 보여 도장이 거짓이 됩니다. 검사 대화(메인)에서 직접 쓰세요.`};
+        }
         const current = safeRead(readCurrent, input);
         const check = meetsTier(tierTable, 'review', current);
         if (!check.ok) return guide('review', current, check);

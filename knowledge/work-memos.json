@@ -3266,6 +3266,30 @@
           "at": "2026-12-14T07:53:34+09:00"
         }
       ]
+    },
+    {
+      "id": "bug-20261214-2",
+      "kind": "bug",
+      "title": "노드 24.7.0 rmSync가 한글 이름 파일을 지우면 프로세스가 통째로 죽음",
+      "detail": "12/14 2-1 검사 지적 5 고치다 실측: rmSync(한글경로,{force:true})는 종료 코드 0xC0000409(출력 없음), unlinkSync는 정상, 영문 이름은 rmSync 정상. review-run.mjs는 unlinkSync로 바꿈. 다른 스크립트(영상 폴더 정리·임시 폴더 지우기 등)에서 한글 경로에 rmSync가 닿는 곳이 있는지 아직 안 찾음",
+      "stageIds": [
+        "S_REVIEW"
+      ],
+      "createdAt": "2026-12-14T08:15:05+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "rmSync 쓰는 곳을 grep해 한글 경로가 닿을 수 있는 곳만 unlinkSync/rmdirSync로 바꾸거나 노드를 고쳐진 판으로 올리는 쪽 — 30분 안팎 짐작. 지금 묶음 순서를 끊지 않으려고 메모로",
+          "by": "AI",
+          "at": "2026-12-14T08:15:05+09:00"
+        }
+      ]
     }
   ],
   "todoComments": {
@@ -5076,6 +5100,20 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": ""
+    },
+    {
+      "id": "time-20261214-6",
+      "task": "2-1 제미나이 검사 띄우기 자체 검사(review-run auto)",
+      "estimateMin": [
+        8,
+        15
+      ],
+      "startedAt": "2026-12-14T08:00:30+09:00",
+      "endedAt": null,
+      "actualMin": null,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5"
     }
   ],
   "ideaComments": {

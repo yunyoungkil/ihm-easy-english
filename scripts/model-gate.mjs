@@ -188,6 +188,7 @@ const STAMP_WRITE_RE = />{1,2}\s*["']?[^\s"'|;&<>]*\.stamps\.json|(?:\bOut-File\
 const STAMP_FILE_DENY = '도장 파일은 문지기 장치만 씁니다. 손으로 쓴 도장은 믿을 수 없어 막았습니다.';
 // buildHandoffText의 검사 글 첫 줄에 있는 글자(시험으로 못 박음). 검사 도장은 이 글로 시작한 새 대화에서만 찍는다.
 export const NEW_CHAT_MARKER = '새 대화에 붙여 넣습니다';
+const WRITE_TOOLS = ['Write', 'Edit', 'write_file', 'edit_file'];
 const NEED_DESIGN_STAMP = '설계 완료 도장이 없는 길 안내입니다 — 설계한 대화에서 ready부터.';
 
 // ───────── 새 대화 첫 명령: 기록이 조금 늦게 써져 모델을 못 읽을 때 다시 읽기 (2026-12-11 bug-20261211-9) ─────────
@@ -381,6 +382,36 @@ function slipPathOf(arg, projectDir) {
   }
 }
 
+// 검사 결과 파일(<길 안내>.review.md) 경로면 짝 길 안내(<이름>.md)의 절대 경로를, 아니면 null (2026-12-14 묶음 2-1).
+// 경로는 역슬래시·절대 경로 모두 받는다. 파일 옆에 짝이 있으면 그것을, 없으면 저장소의 길 안내 폴더에서 찾는다.
+export function reviewSlipOfFile(filePath, projectDir = REPO_DIR) {
+  if (isBlank(filePath)) return null;
+  const norm = filePath.replace(/\\/g, '/');
+  const m = /(?:^|\/)knowledge\/handoff\/route-slips\/([^/]+)\.review\.md$/.exec(norm);
+  if (!m) return null;
+  const candidates = [];
+  if (/^([A-Za-z]:)?\//.test(norm)) candidates.push(norm.replace(/\.review\.md$/, '.md'));
+  candidates.push(join(projectDir, SLIP_DIR, `${m[1]}.md`));
+  const hit = candidates.find((c) => existsSync(c));
+  return hit ? resolve(hit) : null;
+}
+
+// 검사 도장을 찍기 전 대화 조건: 설계·구현한 대화가 아니고, 검사 글로 시작한 새 대화여야 한다. 막을 글(없으면 null).
+function reviewSessionProblem({doc, session, input, readFirst, slipRel, current, tierTable}) {
+  const used = doc.stamps.filter((s) => (s.role === 'design' || s.role === 'implement') && !isBlank(s.session)).map((s) => s.session);
+  if (!isBlank(session) && used.includes(session)) {
+    const text = buildHandoffText({slipRel, to: 'review', tokens: 'both', app: current.app, tiers: tierTable});
+    return `이 창은 이 길 안내를 설계(또는 구현)한 창입니다. 새 대화를 열고 아래 글만 붙여 넣으세요.\n${text}`;
+  }
+  // 검사는 '검사 글로 시작한 새 대화'에서만: 앞 흐름이 섞이지 않게 하는 것이 새 대화의 목적이다
+  const first = safeRead(readFirst, input);
+  if (!first || first.compacted || typeof first.text !== 'string' || !first.text.includes(NEW_CHAT_MARKER)) {
+    const text = buildHandoffText({slipRel, to: 'review', tokens: 'both', app: current.app, tiers: tierTable});
+    return `이 대화는 검사 글로 시작한 새 대화가 아닙니다 — 앞 대화의 흐름이 검사에 섞입니다. 새 대화를 열고 아래 글만 붙여 넣으세요.\n${text}`;
+  }
+  return null;
+}
+
 // 이 대화의 첫 사용자 글. 제미나이는 transcriptPath로 못 읽으면 대화 번호로 만든 기본 경로를 쓴다.
 function defaultReadFirst(input) {
   const app = input.agy ? 'gemini' : 'claude';
@@ -413,6 +444,29 @@ export function decideTool(input, {projectDir = REPO_DIR, tiers, now, readCurren
     action: 'deny',
     message: buildGuide({role, current, tiers: tierTable, check, app: current?.app ?? (input.agy ? 'gemini' : 'claude'), transcriptPath: input.transcriptPath, unread: current ? undefined : diagnoseUnread(input), ...extra}),
   });
+
+  // 5-2. 검사 결과 파일(<길 안내>.review.md)을 처음 쓰는 순간이 검사 시작 도장이다 (2026-12-14 묶음 2-1).
+  //       제미나이 검사 대화는 명령(터미널)을 못 쓰므로 `stamp --role=review` 대신 이 쓰기를 본다. 조건은 5번과 같다.
+  if (WRITE_TOOLS.includes(input.tool) && typeof input.filePath === 'string' && input.filePath.endsWith('.review.md')) {
+    const slipPath = reviewSlipOfFile(input.filePath, projectDir);
+    if (slipPath) {
+      const doc = readStamps(slipPath);
+      if (slipStatus(doc) === 'implemented') {
+        const current = safeRead(readCurrent, input);
+        const check = meetsTier(tierTable, 'review', current);
+        if (!check.ok) return guide('review', current, check);
+        const session = current.session ?? input.session;
+        if (!isBlank(session) && doc.stamps.some((s) => s.role === 'review' && s.session === session)) return pass; // 이 대화는 이미 검사 도장이 있다
+        const problem = reviewSessionProblem({doc, session, input, readFirst, slipRel: `${SLIP_DIR}/${basename(slipPath)}`, current, tierTable});
+        if (problem) return {action: 'deny', message: problem};
+        return {
+          action: 'stamp',
+          slipPath,
+          stamp: {role: 'review', step: 'start', app: current.app, family: current.family, effort: current.effort, model: current.raw ?? null, session, at, via},
+        };
+      }
+    }
+  }
 
   if (route) {
     // 3. 길 안내 새로 만들기는 설계 기준 모델에서만
@@ -450,18 +504,8 @@ export function decideTool(input, {projectDir = REPO_DIR, tiers, now, readCurren
       if (!check.ok) return guide(route.role, current, check);
       const session = current.session ?? input.session;
       if (route.role === 'review') {
-        const slipRel = `${SLIP_DIR}/${basename(slipPath)}`;
-        const used = doc.stamps.filter((s) => (s.role === 'design' || s.role === 'implement') && !isBlank(s.session)).map((s) => s.session);
-        if (!isBlank(session) && used.includes(session)) {
-          const text = buildHandoffText({slipRel, to: 'review', tokens: 'both', app: current.app, tiers: tierTable});
-          return {action: 'deny', message: `이 창은 이 길 안내를 설계(또는 구현)한 창입니다. 새 대화를 열고 아래 글만 붙여 넣으세요.\n${text}`};
-        }
-        // 검사는 '검사 글로 시작한 새 대화'에서만: 앞 흐름이 섞이지 않게 하는 것이 새 대화의 목적이다
-        const first = safeRead(readFirst, input);
-        if (!first || first.compacted || typeof first.text !== 'string' || !first.text.includes(NEW_CHAT_MARKER)) {
-          const text = buildHandoffText({slipRel, to: 'review', tokens: 'both', app: current.app, tiers: tierTable});
-          return {action: 'deny', message: `이 대화는 검사 글로 시작한 새 대화가 아닙니다 — 앞 대화의 흐름이 검사에 섞입니다. 새 대화를 열고 아래 글만 붙여 넣으세요.\n${text}`};
-        }
+        const problem = reviewSessionProblem({doc, session, input, readFirst, slipRel: `${SLIP_DIR}/${basename(slipPath)}`, current, tierTable});
+        if (problem) return {action: 'deny', message: problem};
       }
       return {
         action: 'stamp',
@@ -519,9 +563,10 @@ export function buildBoard({current, slips, tiers, notes}) {
   }
   const toReview = waiting.find((s) => s.status === 'implemented'); // listSlips가 이름순(날짜순)이라 첫 번째가 가장 오래된 것
   if (toReview) {
-    lines.push(`검사는 새 대화에서 합니다. 고를 모델: ${tiers.reviewer.both.label} (제미나이 토큰이 없으면 ${tiers.reviewer['gemini-out'].label})`);
-    lines.push('새 대화에 그대로 붙여 넣을 글:');
-    lines.push(buildHandoffText({slipRel: `${SLIP_DIR}/${toReview.name}`, to: 'review', tokens: 'both', app: current?.app ?? 'claude', tiers}));
+    // 검사는 메인이 review-run으로 뒤에서 띄운다(12/14 묶음 2-1: 두 통 규칙으로 구현과 다른 회사, 클로드·제미나이 모두 화면 없이). 붙여 넣기 글은 띄우기가 안 될 때만.
+    const rel = `${SLIP_DIR}/${toReview.name}`;
+    lines.push(`검사는 메인 AI가 뒤에서 띄웁니다(대표님 붙여 넣기 없음): npm run review-run -- ${rel}`);
+    lines.push(`띄우기가 안 될 때만 새 대화에 붙여 넣을 글: npm run route -- handoff ${rel} --to=review`);
   }
   return lines.join('\n');
 }

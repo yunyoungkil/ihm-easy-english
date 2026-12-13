@@ -5,7 +5,7 @@ markmap:
 ---
 
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
-# 전체 운영 연결 지도 (2026-12-14 03:44 KST)
+# 전체 운영 연결 지도 (2026-12-14 07:23 KST)
 
 ## 🔁 유튜브 영상 루프 (Y1 → Y2 → Y3 → Y3-검수 → Y4 → Y4-검수 → Y5-검수 → Y5 → Y6)
 ### 🧭 시작: 새 편 기획을 시작할 때 · 재료는 매일 새벽 1시 자동 수집
@@ -1103,7 +1103,7 @@ markmap:
   - 🟢 자동 시험(단위·화면) (tests)
   - 🟢 실전 확인 통과 테스트 메모 자동 마감 (autoCloseTests)
   - 🟢 데이터 저장·올리기 (dataSync)
-- 검수 세부 항목 (15)
+- 검수 세부 항목 (16)
   - 공통 규칙 문서 190줄·22KB·실수 정원 10개 상한(AGENTS.md)
   - 스킬 260줄 이하·두 AI 사본 일치(.agents/.claude)
   - 지식 문서 깨진 링크·목차에서 빠진 핵심 문서 0건(knowledge)
@@ -1116,6 +1116,7 @@ markmap:
   - 실전 확인 3갈래(real·pending·unit-is-real) 강제 및 서버·훅·루프·실행기 단위시험 단독 완료 차단(checkDecisionVerify)
   - 새 논의 초기 대화 맥락 코멘트 누락 차단(commit-guard.mjs)
   - 두 통 나누기 규칙(5시간 80%·주간 예비 25%·검사는 구현 반대 회사·모르면 기본 순서) 시험(ai-split.test.mjs)
+  - 제미나이 검사 띄우기: 명령 막기·결과 파일 쓰기 때 검사 도장·첫 줄로 마감·밖 파일 되돌리기 시험(review-run.test.mjs·model-gate.test.mjs)
   - 14일 주기 위키 정리 도래 확인
   - 큰 구조 변경 전 논의 과정(discussions.json) 먼저 올리고 합의 후 반영
   - 반영됨(applied) 논의의 전체 지도 자동 전파 누락 여부 점검
@@ -1265,7 +1266,7 @@ markmap:
   - 단계 불 색깔 이력(30회) (`stage-history.mjs`)
   - 대화 기록에서 지금 모델·강도·대화창 읽기와 기준 판정(knowledge/model-tiers.json) (`model-stamp.mjs`)
   - 길 안내 한 장 만들기·도장·붙여 넣을 문구·측정(npm run route) (`route-slip.mjs`)
-  - 클로드 검사 대화를 메인이 화면 없이 띄우기(붙여 넣기 없이 Opus 엑스트라 높음 새 대화, npm run review-run, 12/14) (`review-run.mjs`)
+  - 검사 대화를 메인이 화면 없이 띄우기 — 덜 쓴 쪽(구현 반대 회사): 클로드 Opus 엑스트라 높음 / 제미나이 Neon XHigh 명령 없이(npm run review-run, 12/14) (`review-run.mjs`)
   - 두 통(클로드·제미나이) 남은 양 읽기·덜 쓴 쪽에 맡기는 규칙·맡긴 일 기록(npm run split, 묶음 1) (`ai-split.mjs`)
   - 모델·강도 문지기 훅(길 안내 도장·기준 미달 막기·안내판) (`model-gate.mjs`)
   - 답이 끝날 때 브리핑·작업 보고 틀 검사 훅(빠진 것만 한 번 되돌림) (`report-check.mjs`)

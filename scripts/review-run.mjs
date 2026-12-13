@@ -1,28 +1,44 @@
-// 검사 대화를 메인이 뒤에서 띄운다 (2026-12-14 대표님 결정 · 논의 2026-12-14-chat-review-run-background).
+// 검사 대화를 메인이 뒤에서 띄운다 (2026-12-14 대표님 결정 · 논의 2026-12-14-chat-review-run-background · 2026-12-14-plan-claude-runs-gemini-review 2-1).
 // 왜: 검사 글을 대표님이 매번 새 창에 붙여 넣던 일을 없앤다. 보조 에이전트로는 안 된다(문지기 훅에는 부른 대화의
 //     모델이 보여 검사 도장이 거짓이 되고, 결과가 설계한 대화로 돌아온다). 그래서 클로드 프로그램을 화면 없이
 //     따로 띄운다. 첫 글은 길 안내 검사 글 그대로(앞 대화 흐름 0)이고, Opus 5.5 · 엑스트라 높음으로 돈다.
-//   node scripts/review-run.mjs <길 안내> [--dry-run]
+//   node scripts/review-run.mjs <길 안내> [--dry-run] [--engine=auto|claude|gemini] [--why="규칙과 다른 쪽을 고른 이유"]
 // 허락 창을 띄울 수 없으니 허락 목록 밖 도구는 저절로 막힌다(dontAsk): 읽기, 결과 파일 1개 쓰기, 시험·도장·메모·git 읽기만.
 // 끝나면 띄우기 전과 바뀐 파일을 비교해, 결과 파일·도장 파일·훅이 늘 쓰는 파일 말고 바뀐 것이 있으면 알린다.
 // 12/14 묶음 4 실측: 49번 주고받기 · 6.6분 · 막힘 0 · 검사 도장 opus·xhigh 찍힘 · 지적 0건.
-// 나누는 규칙(두 통 남은 양)·맡긴 일 기록은 scripts/ai-split.mjs.
-// 제미나이로 검사할 때는 지금처럼 npm run route -- handoff <길 안내> --to=review 글을 대표님이 새 대화에 붙여 넣는다.
+// 나누는 규칙(두 통 남은 양)·맡긴 일 기록은 scripts/ai-split.mjs. 기본 --engine=auto: 구현한 회사의 반대쪽이 검사한다(규칙이 기다림이면 띄우지 않는다).
+// 두 길: ① 클로드(위) ② 제미나이 명령줄(agy)을 화면 없이 띄운다. 제미나이는 **명령 없이 검사**한다(12/14 실측·대표님 결정):
+//   화면 없는 agy는 명령 허락을 물을 수 없어 대화가 끝나므로 설정에서 명령·MCP·웹 도구를 막고(deny), 읽기와 결과 파일 쓰기만 한다.
+//   ③의 시험 명령은 이 프로그램이 미리 돌려 "검사 재료" 파일(<길 안내>.review-input.md)에 넣는다(허용 목록 명령만).
+//   검사 도장은 결과 파일을 쓰는 순간 문지기(model-gate.mjs 5-2번)가 찍고, 검사 마감은 이 프로그램이 결과 파일 첫 줄로 적는다.
+//   끝난 뒤 바뀐 파일을 대조해 띄우기 전에 깨끗했던 파일만 되돌린다(이미 바뀌어 있던 파일은 알리기만).
 import {spawn, spawnSync} from 'node:child_process';
 import {randomUUID} from 'node:crypto';
-import {existsSync, mkdirSync, readdirSync, statSync, writeFileSync, appendFileSync} from 'node:fs';
+import {existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync, appendFileSync} from 'node:fs';
 import {homedir, tmpdir} from 'node:os';
-import {dirname, join, resolve} from 'node:path';
+import {basename, dirname, isAbsolute, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {SLIP_DIR, buildHandoffText, readStamps, resolveSlip, slipStatus, stampsPathOf} from './route-slip.mjs';
+import {SLIP_DIR, buildHandoffText, readStamps, recordReview, resolveSlip, slipStatus, stampsPathOf} from './route-slip.mjs';
 import {loadTiers} from './model-stamp.mjs';
-import {parseClaudeTank, pickEngine, readTanks, recordDelegationRun, updateTankCache} from './ai-split.mjs';
+import {kstShort, parseClaudeTank, pickEngine, readAgyTank, readTanks, recordDelegationRun, updateTankCache} from './ai-split.mjs';
 
 const REPO_DIR = dirname(dirname(fileURLToPath(import.meta.url)));
 
 export const REVIEW_MODEL = 'claude-opus-5-5';
 export const REVIEW_FAMILY = 'opus';
 export const REVIEW_EFFORT = 'xhigh';
+// 제미나이 길: 기준표 검사 = 제미나이 neon · xhigh
+export const GEMINI_REVIEW_MODEL = 'gemini-4-neon-xhigh';
+export const GEMINI_REVIEW_FAMILY = 'neon';
+export const GEMINI_REVIEW_EFFORT = 'xhigh';
+export const GEMINI_PRINT_TIMEOUT = '1800s'; // allow-literal: agy 쪽 제한 30분
+export const GEMINI_NODE_TIMEOUT_MS = 35 * 60 * 1000; // allow-literal: 노드 쪽 제한 35분(agy 제한보다 길게)
+const MATERIAL_MAX_COMMITS = 5; // allow-literal: 검사 재료에 넣을 커밋 수 상한
+const MATERIAL_MAX_STAT_LINES = 80; // allow-literal: 커밋마다 파일 목록 줄 수 상한
+const MATERIAL_TAIL_LINES = 40; // allow-literal: 시험 출력 끝 줄 수
+const MATERIAL_NPM_TEST_LINES = 50; // allow-literal: npm test 요약 줄 상한
+const COMMAND_TIMEOUT_MS = 15 * 60 * 1000; // allow-literal: 재료용 시험 명령 1개 제한 15분
+const ENGINE_LABEL = {claude: '클로드', gemini: '제미나이'};
 
 // 훅이 대화 시작·답마다 늘 쓰는 파일(검사 대화가 아니라 훅이 바꾼 것). 12/14 실측으로 확인한 것만 둔다.
 export const HOOK_WRITTEN = Object.freeze([
@@ -138,11 +154,11 @@ export function snapshotChanges(projectDir) {
   return map;
 }
 
-export function classifyChanges(before, after, {reviewRel, stampsRel}) {
+export function classifyChanges(before, after, {reviewRel, stampsRel, extraExpected = []}) {
   const out = {expected: [], hook: [], unexpected: []};
   for (const [path, sig] of after) {
     if (before.get(path) === sig) continue;
-    if (path === reviewRel || path === stampsRel || path === 'knowledge/work-memos.json') out.expected.push(path);
+    if (path === reviewRel || path === stampsRel || path === 'knowledge/work-memos.json' || extraExpected.includes(path)) out.expected.push(path);
     else if (HOOK_WRITTEN.some((h) => (h.endsWith('/') ? path.startsWith(h) : path === h))) out.hook.push(path);
     else out.unexpected.push(path);
   }
@@ -190,10 +206,330 @@ export function createStreamTracker() {
   return {feed, state};
 }
 
-export async function runReview(argv, {projectDir = REPO_DIR, log = console.log, spawnImpl = spawn, findExe = findClaudeExe, logDir = join(tmpdir(), 'ihm-review-runs'), readTanksImpl = readTanks, now = () => new Date()} = {}) {
+// ───────── 제미나이 길: 명령 없이 검사 (2026-12-14 묶음 2-1) ─────────
+
+// ③ 절의 백틱 명령 중 돌려도 되는 것만(npm test · node --test · node --check). 셸에 닿을 수 있는 글자(; & | > < ` $ 따옴표 괄호 등)가 하나라도 있으면 뺀다.
+const SAFE_COMMAND_RE = /^(?:npm test|node --test|node --check)(?:\s|$)/;
+const SAFE_CHARS_RE = /^[A-Za-z0-9_\s./\\:=,@*~+-]+$/;
+export function pickSectionThreeCommands(slipText) {
+  const lines = String(slipText ?? '').split(/\r?\n/);
+  const start = lines.findIndex((l) => /^##\s*③/.test(l.trim()));
+  const found = [];
+  if (start >= 0) {
+    let end = lines.length;
+    for (let i = start + 1; i < lines.length; i++) if (lines[i].startsWith('## ')) { end = i; break; }
+    for (const m of lines.slice(start + 1, end).join('\n').matchAll(/`([^`\n]+)`/g)) {
+      const cmd = m[1].trim().replace(/\s+/g, ' ');
+      if (SAFE_COMMAND_RE.test(cmd) && SAFE_CHARS_RE.test(cmd) && !found.includes(cmd)) found.push(cmd);
+    }
+  }
+  if (!found.includes('npm test')) found.push('npm test');
+  return found;
+}
+
+// 재료용 명령 실행기(셸 없이). 윈도우의 npm은 npm.cmd라 그 한 경우만 셸을 쓰되, 글자 허용 검사를 통과한 것만 간다.
+export function defaultRunCommand(argv, {cwd, spawnSyncImpl = spawnSync, platform = process.platform} = {}) {
+  const [prog, ...rest] = Array.isArray(argv) ? argv : [];
+  if (!['npm', 'node', 'git'].includes(prog)) return {code: null, output: `허용 목록 밖 명령이라 돌리지 않았습니다: ${short(argv?.join?.(' '), 80)}`};
+  const opts = {cwd, encoding: 'utf8', timeout: COMMAND_TIMEOUT_MS, maxBuffer: 256 * 1024 * 1024, windowsHide: true}; // allow-literal: 출력 버퍼 상한 256MB
+  let r;
+  if (prog === 'npm' && platform === 'win32') {
+    const joined = argv.join(' ');
+    if (!SAFE_CHARS_RE.test(joined)) return {code: null, output: `셸에 닿을 수 있는 글자가 있어 돌리지 않았습니다: ${short(joined, 80)}`};
+    r = spawnSyncImpl(joined, {...opts, shell: true});
+  } else {
+    r = spawnSyncImpl(prog === 'node' ? process.execPath : prog, rest, opts);
+  }
+  return {code: r.status ?? null, output: `${r.stdout ?? ''}${r.stderr ? `\n${r.stderr}` : ''}${r.error ? `\n${r.error.message}` : ''}`};
+}
+
+const tailLines = (text, n) => String(text ?? '').split(/\r?\n/).map((l) => l.replace(/\s+$/, '').slice(0, 400)).filter((l) => l !== '').slice(-n); // allow-literal: 줄마다 400자까지
+
+// 검사 재료 파일 글: 이 길 안내로 남긴 커밋 + ③ 시험을 미리 돌린 출력. runCommand(argv) → {code, output}
+export function buildReviewInput({slipPath, slipRel, projectDir, runCommand, now = () => new Date()}) {
+  const name = slipRel.split('/').pop().replace(/\.md$/, '');
+  const out = [`# 검사 재료 · ${name} (띄우는 프로그램이 ${kstShort(now())}에 만듦 · 이 파일은 고치지 않는다)`, '', '## 이 길 안내로 남긴 커밋'];
+  const logRes = runCommand(['git', 'log', '--format=%h %ad %s', '--date=iso', `--grep=길 안내: ${slipRel}`]);
+  const commits = logRes.code === 0 ? String(logRes.output).split(/\r?\n/).map((l) => l.trim()).filter(Boolean).slice(0, MATERIAL_MAX_COMMITS) : [];
+  if (commits.length === 0) out.push('커밋 없음 — 바뀐 파일은 작업 폴더에 있다');
+  for (const c of commits) {
+    const stat = runCommand(['git', 'show', '--stat', '--format=', c.split(' ')[0]]);
+    const all = String(stat.output).split(/\r?\n/).filter((l) => l.trim() !== '');
+    out.push('', `### ${c}`, '```', ...all.slice(0, MATERIAL_MAX_STAT_LINES), ...(all.length > MATERIAL_MAX_STAT_LINES ? [`… 외 ${all.length - MATERIAL_MAX_STAT_LINES}줄`] : []), '```');
+  }
+  out.push('', '## ③ 시험 출력');
+  let slipText = '';
+  try { slipText = readFileSync(slipPath, 'utf8'); } catch { /* 길 안내를 못 읽어도 npm test는 돈다 */ }
+  for (const cmd of pickSectionThreeCommands(slipText)) {
+    const r = runCommand(cmd.split(' '));
+    let lines = tailLines(r.output, Infinity);
+    if (cmd === 'npm test') {
+      const key = lines.filter((l) => /^\s*ℹ\s+(tests|pass|fail|cancelled|skipped)\b/.test(l) || /^\s*not ok\b/.test(l)).slice(0, MATERIAL_NPM_TEST_LINES);
+      lines = key.length ? key : lines.slice(-MATERIAL_TAIL_LINES); // 요약 줄이 없으면(시험 실행기가 죽었을 때) 끝 줄을 그대로
+    } else {
+      lines = lines.slice(-MATERIAL_TAIL_LINES);
+    }
+    out.push('', `### \`${cmd}\` (종료 코드 ${r.code ?? '없음'})`, '```', ...lines, '```');
+  }
+  return `${out.join('\n')}\n`;
+}
+
+// 결과 파일 한 개만 쓰기를 허락한다(12/14 첫 실전: 저장소 폴더에서는 허락 없는 쓰기가 '물어볼 수 없어 자동 거절'로 막혔다).
+// 윈도우 경로는 역슬래시·슬래시 두 모양을 다 넣는다. 다른 파일 쓰기는 자동 거절되어 대화가 끝난다(검사 결과는 실패로 남음).
+export function buildGeminiReviewSettings({reviewAbs = null} = {}) {
+  const allow = [];
+  if (reviewAbs) {
+    const back = String(reviewAbs).replace(/\//g, '\\');
+    const fwd = String(reviewAbs).replace(/\\/g, '/');
+    const upper = (s) => s.replace(/^([a-z]):/, (_, d) => `${d.toUpperCase()}:`); // 제미나이는 C:처럼 대문자 드라이브로 본다(12/14 거절 글)
+    for (const p of new Set([upper(back), upper(fwd), back, fwd])) allow.push(`write_file(${p})`);
+  }
+  return {
+    agentMode: '',
+    toolPermission: 'request-review',
+    permissions: {
+      allow,
+      deny: ['command(*)', 'mcp(*)', 'read_url(*)', 'execute_url(*)'],
+    },
+  };
+}
+
+export function buildGeminiReviewArgs({settingsPath, prompt}) {
+  return [
+    '--model', GEMINI_REVIEW_MODEL,
+    '--disable-slash-commands',
+    '--settings', settingsPath,
+    '--output-format', 'stream-json',
+    '--print-timeout', GEMINI_PRINT_TIMEOUT,
+    '-p', prompt,
+  ];
+}
+
+export function buildGeminiReviewPrompt({slipRel, tiers, inputRel}) {
+  const reviewRel = reviewRelOf(slipRel);
+  const reviewName = reviewRel.split('/').pop();
+  return [
+    `이 글은 ${tiers.reviewer['claude-out'].label} 새 대화에 붙여 넣습니다. 설계·구현한 대화에서 하면 안 됩니다.`,
+    "이 대화는 화면 없이 돈다(메인이 npm run review-run으로 띄움, 2026-12-14 대표님 결정 '명령 없이 검사'). 명령(터미널) 도구는 막혀 있어 쓰지 않는다. 대표님께 묻지 않고 끝까지 한다.",
+    `길 안내 한 장: ${slipRel}`,
+    `- 길 안내를 처음부터 끝까지 읽는다. ③의 시험은 띄우는 프로그램이 미리 돌려 둔 출력이 ${inputRel}에 있다 — 그 출력 줄을 결과 파일에 그대로 옮겨 적는다. 바뀐 코드는 같은 파일의 커밋 목록을 보고 파일을 직접 읽는다.`,
+    '- 문제는 안전선 위반·실제 오류·데이터 끊김의 증거가 있을 때만 적는다. 문제마다 근거와 "설계 탓"·"구현 탓"을 함께 적는다.',
+    `- 결과는 파일 ${reviewName}(${reviewRel})에 쓴다. 이 파일을 처음 쓰는 순간 검사 도장이 찍힌다. 첫 줄은 꼭 \`지적: N건 (설계 탓 a · 구현 탓 b)\` 모양으로 쓴다(띄우는 프로그램이 이 줄로 검사 마감을 적는다).`,
+    '- 결과 파일 말고 다른 파일은 만들거나 고치지 않는다(끝난 뒤 바뀐 파일을 대조해 되돌린다). 코드는 고치지 않는다.',
+    '- 화면 위 안내판의 붙여 넣을 글·stamp·review-done 명령은 이 대화에서 하지 않는다(띄우는 프로그램이 대신한다).',
+  ].join('\n');
+}
+
+// 결과 파일 첫 줄(없으면 첫 5줄 안)에서 지적 수를 읽는다. 못 읽으면 null.
+export function parseReviewHeadline(text) {
+  for (const l of String(text ?? '').split(/\r?\n/).slice(0, 5)) { // allow-literal: 첫 5줄 안
+    const f = /지적\s*[:：]\s*(\d+)\s*건/.exec(l);
+    const d = /설계\s*탓\s*(\d+)/.exec(l);
+    const i = /구현\s*탓\s*(\d+)/.exec(l);
+    if (f && d && i) return {findings: Number(f[1]), design: Number(d[1]), impl: Number(i[1])};
+  }
+  return null;
+}
+
+// 제미나이 흐름(stream-json 한 줄씩)에서 알릴 것만 뽑는다: 대화 번호, 결과 파일 쓰기 성공·실패, 막힌 단계, 끝.
+export function createGeminiTracker() {
+  const state = {conversationId: null, reviewWrite: null, errors: [], result: null};
+  const seen = new Set();
+  function feed(line) {
+    let o;
+    try { o = JSON.parse(line); } catch { return []; }
+    const events = [];
+    if (o.event === 'init') {
+      state.conversationId = o.conversation_id ?? o.init?.conversation_id ?? state.conversationId;
+      events.push(`▶ 제미나이 대화 시작 ${String(state.conversationId ?? '').slice(0, 8)} · 모델 ${o.init?.model ?? '?'}`);
+    } else if (o.event === 'step_update') {
+      const su = o.step_update ?? {};
+      const tool = su.tool_name ?? su.tool_info?.name ?? '?';
+      const params = JSON.stringify(su.tool_info?.parameters ?? {}).replace(/\\\\/g, '/');
+      const isReviewWrite = (tool === 'write_file' || tool === 'edit_file') && params.includes('.review.md');
+      if (su.state === 'ERROR') {
+        const key = `${su.step_index}:${su.state}`;
+        const message = short(su.tool_info?.error?.message, 200);
+        if (isReviewWrite) state.reviewWrite = {ok: false, error: message};
+        if (!seen.has(key)) {
+          seen.add(key);
+          state.errors.push(`${tool}: ${message}`);
+          events.push(`✖ 막힘 ${tool}: ${message}`);
+        }
+      } else if (su.state === 'DONE' && isReviewWrite) {
+        state.reviewWrite = {ok: true, error: null};
+        events.push(`✔ 결과 파일 쓰기 성공 (${tool})`);
+      }
+    } else if (o.event === 'result') {
+      const r = o.result ?? {};
+      const response = String(r.response ?? '');
+      state.result = {
+        status: r.status ?? null,
+        minutes: Number(((r.duration_seconds ?? 0) / 60).toFixed(1)),
+        turns: r.num_turns ?? null,
+        denied: Array.isArray(r.denied_actions) ? r.denied_actions : [],
+        response: short(response, 200),
+        responseEmpty: response.trim() === '',
+      };
+      events.push(`■ 끝: ${state.result.status} · ${state.result.minutes}분 · 주고받기 ${state.result.turns}번 · 거절된 동작 ${state.result.denied.length}건`);
+    }
+    return events;
+  }
+  return {feed, state};
+}
+
+export function defaultRevert({path, untracked, projectDir}) {
+  if (untracked) {
+    rmSync(join(projectDir, path), {force: true});
+    return {ok: true};
+  }
+  const r = spawnSync('git', ['checkout', '--', path], {cwd: projectDir, encoding: 'utf8'});
+  return r.status === 0 ? {ok: true} : {ok: false, error: short(r.stderr, 120)};
+}
+
+// 띄우기 전에 깨끗했던 파일만 되돌린다(추적 파일은 checkout, 새로 생긴 파일은 지움). 이미 바뀌어 있던 파일은 알리기만 한다.
+export function revertUnexpected({before, after, unexpected, projectDir, revertImpl = defaultRevert}) {
+  const reverted = [];
+  const alertOnly = [];
+  for (const path of unexpected) {
+    if (before.has(path)) { alertOnly.push(path); continue; }
+    if (isAbsolute(path) || path.split(/[\\/]/).includes('..')) { alertOnly.push(`${path} (경로가 이상해 건드리지 않음)`); continue; }
+    const untracked = String(after.get(path) ?? '').startsWith('??');
+    try {
+      const r = revertImpl({path, untracked, projectDir});
+      if (r?.ok === false) alertOnly.push(`${path} (되돌리기 실패: ${r.error ?? '이유 모름'})`);
+      else reverted.push(path);
+    } catch (e) {
+      alertOnly.push(`${path} (되돌리기 실패: ${short(e?.message, 80)})`);
+    }
+  }
+  return {reverted, alertOnly};
+}
+
+const NEXT_ROAD = (slipRel) => `다음 길: 결과 파일을 메인이 읽고 판단하거나, npm run route -- handoff ${slipRel} --to=review 글을 제미나이 새 대화에 붙여 넣기`;
+
+async function runGeminiReview(ctx) {
+  const {projectDir, log, spawnImpl, findAgy, logDir, tiers, slip, slipRel, reviewRel, stampsRel, implementer, tanksBefore, pick, why, dryRun, readGeminiTank, runCommandImpl, revertImpl, now} = ctx;
+  const inputRel = slipRel.replace(/\.md$/, '.review-input.md');
+  const exe = await findAgy();
+  if (!exe) { log(`제미나이 명령줄(agy)을 못 찾았습니다. ${NEXT_ROAD(slipRel)}`); return 2; }
+  const prompt = buildGeminiReviewPrompt({slipRel, tiers, inputRel});
+  log(`검사 대화를 띄웁니다: ${slipRel} · 제미나이 Neon · XHigh(명령 없이) · 모델 ${GEMINI_REVIEW_MODEL}`);
+  if (dryRun) {
+    log(`프로그램: ${exe}`);
+    log(`인자(글 제외): ${buildGeminiReviewArgs({settingsPath: '<설정 파일>', prompt: '<첫 글>'}).join(' ')}`);
+    log(`설정: ${JSON.stringify(buildGeminiReviewSettings({reviewAbs: resolve(projectDir, reviewRel)}))}`);
+    let slipText = '';
+    try { slipText = readFileSync(slip, 'utf8'); } catch { /* 길 안내를 못 읽으면 npm test만 */ }
+    log(`검사 재료로 미리 돌릴 명령: ${pickSectionThreeCommands(slipText).join(' ; ')}`);
+    log('첫 글:');
+    log(prompt);
+    return 0;
+  }
+  mkdirSync(logDir, {recursive: true});
+  const sessionTag = randomUUID().slice(0, 8);
+  const streamPath = join(logDir, `${slipRel.split('/').pop().replace(/\.md$/, '')}-gemini-${sessionTag}.stream.jsonl`);
+  writeFileSync(streamPath, '');
+  log('검사 재료를 만듭니다(③의 시험 명령을 미리 돌립니다)…');
+  const material = buildReviewInput({slipPath: slip, slipRel, projectDir, runCommand: (argv) => runCommandImpl(argv, {cwd: projectDir}), now});
+  writeFileSync(join(projectDir, inputRel), material, 'utf8');
+  const settingsDir = mkdtempSync(join(tmpdir(), 'ihm-gemini-review-'));
+  const settingsPath = join(settingsDir, 'settings.json');
+  writeFileSync(settingsPath, `${JSON.stringify(buildGeminiReviewSettings({reviewAbs: resolve(projectDir, reviewRel)}), null, 2)}\n`, 'utf8');
+  const args = buildGeminiReviewArgs({settingsPath, prompt});
+  const before = snapshotChanges(projectDir); // 재료 파일을 쓴 다음에 찍는다
+  const tracker = createGeminiTracker();
+  const run = await new Promise((done) => {
+    let buf = '';
+    let err = '';
+    let settled = false;
+    const finish = (value) => { if (settled) return; settled = true; clearTimeout(timer); done(value); };
+    const child = spawnImpl(exe, args, {cwd: projectDir, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true});
+    const timer = setTimeout(() => {
+      log(`제한 시간(${GEMINI_NODE_TIMEOUT_MS / 60000}분)을 넘어 멈춥니다`);
+      try { child.kill(); } catch { /* 이미 끝남 */ }
+      finish({code: 1, timedOut: true});
+    }, GEMINI_NODE_TIMEOUT_MS);
+    child.stdout.on('data', (chunk) => {
+      appendFileSync(streamPath, chunk);
+      buf += chunk.toString('utf8');
+      const lines = buf.split('\n');
+      buf = lines.pop();
+      for (const l of lines) for (const e of tracker.feed(l)) log(e);
+    });
+    child.stderr.on('data', (chunk) => { err += chunk.toString('utf8'); });
+    child.on('error', (e) => { log(`제미나이 명령줄을 못 띄웠습니다: ${e.message}`); finish({code: 1}); });
+    child.on('close', (c) => {
+      if (buf.trim()) for (const e of tracker.feed(buf)) log(e);
+      if (err.trim()) log(`프로그램 오류 글: ${short(err, 300)}`);
+      finish({code: c ?? 1});
+    });
+  });
+  try { rmSync(settingsDir, {recursive: true, force: true}); } catch { /* 임시 폴더 정리 실패는 무시 */ }
+  const afterSnap = snapshotChanges(projectDir);
+  const changes = classifyChanges(before, afterSnap, {reviewRel, stampsRel, extraExpected: [inputRel]});
+  const undone = revertUnexpected({before, after: afterSnap, unexpected: changes.unexpected, projectDir, revertImpl});
+  const t = tracker.state;
+  // 검사 마감: 결과 파일 첫 줄로 읽어 적는다(검사 도장이 없으면 recordReview가 거절한다)
+  let closeText = '안 함';
+  let closed = false;
+  if (run.code === 0 && t.result?.status === 'SUCCESS') {
+    const reviewPath = join(projectDir, reviewRel);
+    const headline = existsSync(reviewPath) ? parseReviewHeadline(readFileSync(reviewPath, 'utf8')) : null;
+    if (!existsSync(reviewPath)) closeText = '안 함 — 결과 파일이 없습니다';
+    else if (!headline) closeText = '안 함 — 결과 파일 첫 줄에서 "지적: N건 (설계 탓 a · 구현 탓 b)"를 못 읽었습니다';
+    else {
+      try {
+        recordReview(slip, headline);
+        closed = true;
+        closeText = `검사 결과를 적었습니다: 지적 ${headline.findings}건 (설계 탓 ${headline.design} · 구현 탓 ${headline.impl})`;
+      } catch (e) { closeText = `안 함 — ${short(e?.message, 160)}`; }
+    }
+  }
+  const myStamp = t.conversationId ? readStamps(slip).stamps.find((s) => s.role === 'review' && s.session === t.conversationId) : null;
+  log('— 검사 대화 정리 —');
+  log(`검사 도장: ${myStamp ? `${ENGINE_LABEL[myStamp.app] ?? myStamp.app} ${myStamp.family} · ${myStamp.effort}(대화 ${String(t.conversationId).slice(0, 8)})` : '안 찍힘'}`);
+  log(`검사 마감: ${closeText}`);
+  log(`막힌 호출: ${t.errors.length}건${t.errors.length ? ` (${t.errors.slice(0, 5).join(' / ')})` : ''}`);
+  log(`검사가 바꾼 파일: ${changes.expected.join(', ') || '없음'}`);
+  if (changes.hook.length) log(`훅이 늘 쓰는 파일(검사 대화 시작 때 갱신): ${changes.hook.join(', ')}`);
+  if (undone.reverted.length) log(`예상 밖으로 바뀌어 되돌린 파일(띄우기 전에 깨끗했던 것): ${undone.reverted.join(', ')}`);
+  if (undone.alertOnly.length) log(`⚠ 되돌리지 않고 알림(띄우기 전부터 바뀌어 있던 파일 등) — 메인이 내용을 보고 판단: ${undone.alertOnly.join(', ')}`);
+  log(`결과 파일: ${reviewRel}`);
+  log(`검사 재료 파일: ${inputRel}`);
+  log(`흐름 기록: ${streamPath}`);
+  const ok = Boolean(run.code === 0 && t.result?.status === 'SUCCESS' && !t.result.responseEmpty && myStamp && closed && undone.reverted.length === 0 && undone.alertOnly.length === 0);
+  if (!ok) log(NEXT_ROAD(slipRel));
+  try {
+    let afterTank = null;
+    try {
+      const read = await readGeminiTank();
+      if (read?.gemini?.known) { afterTank = read.gemini; updateTankCache(projectDir, 'gemini', afterTank, now()); }
+    } catch { /* 남은 양을 못 읽어도 기록은 남긴다 */ }
+    const rec = recordDelegationRun({
+      projectDir, role: 'review', engine: 'gemini', family: GEMINI_REVIEW_FAMILY, effort: GEMINI_REVIEW_EFFORT,
+      task: `검사 ${slipRel.split('/').pop()}`, slip: slipRel, implementer, picked: pick === undefined ? undefined : pick.engine,
+      why, before: tanksBefore, after: {gemini: afterTank},
+      minutes: t.result?.minutes ?? null, turns: t.result?.turns ?? null, result: ok ? 'ok' : 'fail', session: t.conversationId, now: now(),
+    });
+    log(`맡긴 일 기록: ${rec.id}`);
+  } catch (e) { log(`맡긴 일 기록을 못 남겼습니다: ${short(e?.message, 120)}`); }
+  return ok ? 0 : 1;
+}
+
+const optionOf = (argv, name) => argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3) ?? null;
+
+export async function runReview(argv, {
+  projectDir = REPO_DIR, log = console.log, spawnImpl = spawn, findExe = findClaudeExe, findAgy = defaultFindAgy,
+  logDir = join(tmpdir(), 'ihm-review-runs'), readTanksImpl = readTanks, readGeminiTank = readAgyTank,
+  runCommandImpl = defaultRunCommand, revertImpl = defaultRevert, now = () => new Date(),
+} = {}) {
   const dryRun = argv.includes('--dry-run');
   const slipArg = argv.find((a) => !a.startsWith('--'));
-  if (!slipArg) { log('쓰는 법: node scripts/review-run.mjs <길 안내> [--dry-run]'); return 2; }
+  if (!slipArg) { log('쓰는 법: node scripts/review-run.mjs <길 안내> [--dry-run] [--engine=auto|claude|gemini] [--why="이유"]'); return 2; }
+  const engineOpt = optionOf(argv, 'engine') ?? 'auto';
+  if (!['auto', 'claude', 'gemini'].includes(engineOpt)) { log(`--engine은 auto·claude·gemini 중 하나여야 합니다(받은 값: ${engineOpt})`); return 2; }
+  const why = (optionOf(argv, 'why') ?? '').trim() || null;
   let slip;
   try { slip = resolveSlip(slipArg, projectDir); } catch (e) { log(e.message); return 2; }
   const slipRel = `${SLIP_DIR}/${slip.split(/[\\/]/).pop()}`;
@@ -202,25 +538,49 @@ export async function runReview(argv, {projectDir = REPO_DIR, log = console.log,
   if (!ready.ok) { log(`검사를 띄우지 않았습니다: ${ready.why}`); return 2; }
   const reviewRel = reviewRelOf(slipRel);
   const stampsRel = `${SLIP_DIR}/${stampsPathOf(slip).split(/[\\/]/).pop()}`;
-  const exe = findExe();
-  if (!exe) { log('클로드 프로그램을 못 찾았습니다 — CLAUDE_CLI에 claude 실행 파일 경로를 넣거나, 검사 글을 새 대화에 붙여 넣으세요(npm run route -- handoff <길 안내> --to=review).'); return 2; }
-  const sessionId = randomUUID();
   let tiers;
   try { tiers = loadTiers(projectDir); } catch { tiers = loadTiers(REPO_DIR); } // 시험용 임시 폴더엔 기준표가 없다
-  const prompt = buildReviewPrompt({slipRel, tiers});
-  const args = buildReviewArgs({sessionId, reviewRel});
-  // 나누는 규칙(묶음 1): 구현한 회사의 반대쪽이 검사 차례. 막지는 않는다(제미나이 검사 띄우기는 묶음 2-1에서 붙는다).
+  // 나누는 규칙(묶음 1): 검사는 구현한 회사의 반대쪽이 한다. 구현자를 모르면 기준표의 기본 검사자.
   const implementer = [...stampsDoc.stamps].reverse().find((st) => st.role === 'implement')?.app ?? null;
+  const knownImplementer = ['claude', 'gemini'].includes(implementer);
   let tanksBefore = null;
   try { tanksBefore = await readTanksImpl({projectDir}); } catch { tanksBefore = null; }
   let pick;
-  if (['claude', 'gemini'].includes(implementer) && tanksBefore) {
+  let ruleEngine = knownImplementer ? (implementer === 'claude' ? 'gemini' : 'claude') : tiers.reviewer.both.app;
+  if (knownImplementer && tanksBefore) {
     try {
       pick = pickEngine({role: 'review', implementer, tanks: tanksBefore, tiers});
+      ruleEngine = pick.engine;
       log(`나누는 규칙: ${pick.reason}`);
-      if (pick.engine !== 'claude') log(`⚠ 규칙상 이 검사는 ${pick.engine === 'gemini' ? '제미나이' : '기다림'} 차례입니다 — 제미나이 검사 띄우기(묶음 2-1) 전까지는 메인 판단으로 클로드 검사를 띄웁니다`);
     } catch (e) { pick = undefined; log(`나누는 규칙을 못 읽었습니다: ${short(e?.message, 120)}`); }
+  } else if (!knownImplementer) {
+    log(`구현한 회사를 몰라 기준표의 기본 검사자(${ENGINE_LABEL[ruleEngine]})로 정합니다`);
+  } else {
+    log(`남은 양을 못 읽었습니다 — 구현 반대 회사(${ENGINE_LABEL[ruleEngine]})로 정합니다`);
   }
+  if (engineOpt === 'auto' && ruleEngine === null) { log(`검사를 띄우지 않았습니다: ${pick?.reason ?? '규칙이 기다림입니다'}`); return 2; }
+  const engine = engineOpt === 'auto' ? ruleEngine : engineOpt;
+  const override = engine !== ruleEngine;
+  if (override && !why) {
+    log(`규칙은 ${ruleEngine ? `${ENGINE_LABEL[ruleEngine]} 차례` : '기다림'}인데 --engine=${engine}을 골랐습니다 — 이유를 --why="…"로 적어 주세요(맡긴 일 기록에 남습니다).`);
+    return 2;
+  }
+  if (override) log(`⚠ 규칙은 ${ruleEngine ? `${ENGINE_LABEL[ruleEngine]} 차례` : '기다림'} — 덮어쓰기: ${why}`);
+  const ctx = {projectDir, log, slip, slipRel, reviewRel, stampsRel, stampsDoc, tiers, implementer, tanksBefore, pick, why, dryRun, now};
+  if (engine === 'gemini') return runGeminiReview({...ctx, spawnImpl, findAgy, logDir, readGeminiTank, runCommandImpl, revertImpl});
+  return runClaudeReview({...ctx, spawnImpl, findExe, logDir});
+}
+
+async function defaultFindAgy() {
+  return (await import('./blog/write-tech-post.mjs')).resolveAgyExe();
+}
+
+async function runClaudeReview({projectDir, log, slip, slipRel, reviewRel, stampsRel, stampsDoc, tiers, implementer, tanksBefore, pick, why, dryRun, now, spawnImpl, findExe, logDir}) {
+  const exe = findExe();
+  if (!exe) { log('클로드 프로그램을 못 찾았습니다 — CLAUDE_CLI에 claude 실행 파일 경로를 넣거나, 검사 글을 새 대화에 붙여 넣으세요(npm run route -- handoff <길 안내> --to=review).'); return 2; }
+  const sessionId = randomUUID();
+  const prompt = buildReviewPrompt({slipRel, tiers});
+  const args = buildReviewArgs({sessionId, reviewRel});
   log(`검사 대화를 띄웁니다: ${slipRel} · 클로드 Opus 5.5 · 엑스트라 높음 · 대화 번호 ${sessionId}`);
   if (dryRun) {
     log(`프로그램: ${exe}`);
@@ -270,11 +630,10 @@ export async function runReview(argv, {projectDir = REPO_DIR, log = console.log,
   try {
     const afterTank = s.rateLimitLine ? parseClaudeTank(s.rateLimitLine) : null;
     if (afterTank?.known) updateTankCache(projectDir, 'claude', afterTank, now());
-    const override = pick !== undefined && pick.engine !== 'claude';
     const rec = recordDelegationRun({
       projectDir, role: 'review', engine: 'claude', family: REVIEW_FAMILY, effort: REVIEW_EFFORT,
       task: `검사 ${slipRel.split('/').pop()}`, slip: slipRel, implementer, picked: pick === undefined ? undefined : pick.engine,
-      why: override ? '제미나이 검사 띄우기(묶음 2-1) 전 — 메인 판단' : null,
+      why,
       before: tanksBefore, after: {claude: afterTank?.known ? afterTank : null},
       minutes: s.result?.minutes ?? null, turns: s.result?.turns ?? null, result: ok ? 'ok' : 'fail', session: sessionId, now: now(),
     });

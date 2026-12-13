@@ -22,8 +22,37 @@
       "session": "b7ff907d-5897-43b4-bdc5-877aa03535ec",
       "at": "2026-12-13T18:29:43.943Z",
       "via": "claude-agent"
+    },
+    {
+      "role": "review",
+      "step": "start",
+      "app": "gemini",
+      "family": "neon",
+      "effort": "xhigh",
+      "model": "gemini-4-neon-xhigh",
+      "session": "fbd031f4-890b-4020-bfc9-72507802fb98",
+      "at": "2026-12-13T22:36:36.248Z",
+      "via": "gemini-hook"
+    },
+    {
+      "role": "review",
+      "step": "start",
+      "app": "gemini",
+      "family": "neon",
+      "effort": "xhigh",
+      "model": "gemini-4-neon-xhigh",
+      "session": "9546fa54-36ad-44d9-9822-4d4ccc66dd66",
+      "at": "2026-12-13T22:47:35.881Z",
+      "via": "gemini-hook"
     }
   ],
-  "review": null,
-  "closed": null
+  "review": {
+    "findings": 2,
+    "design": 1,
+    "impl": 1,
+    "at": "2026-12-13T22:47:59.461Z"
+  },
+  "closed": {
+    "at": "2026-12-13T22:50:41.597Z"
+  }
 }

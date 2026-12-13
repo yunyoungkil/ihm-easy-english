@@ -112,6 +112,8 @@ export function parseClaudeTank(text = '') {
     weekUsed: week.used,
     fiveHourResetsAt: five.resetsAt,
     weekResetsAt: week.resetsAt,
+    fiveHourStatus: five.status, // 창마다 따로 둔다: 5시간만 걸렸을 때 주간 풀림까지 기다리지 않게(12/14 제미나이 검사 지적 1)
+    weekStatus: week.status,
     status: rejected ? 'rejected' : (last.status ?? null),
   };
 }
@@ -239,10 +241,6 @@ export function tankState(tank, rules = SPLIT_RULES) {
     const times = keys.map((k) => tank[k]).filter(Boolean).map((v) => Date.parse(v)).filter(Number.isFinite);
     return times.length ? new Date(Math.max(...times)).toISOString() : null;
   };
-  if (tank.status === 'rejected') {
-    return {state: 'blocked', why: '한도 걸림', resumeAt: resets('fiveHourResetsAt', 'weekResetsAt'), marks: ['한도 걸림']};
-  }
-  if (five == null && week == null) return {state: 'unknown', why: '모름', resumeAt: null, marks: []};
   const why = [];
   const marks = [];
   const resumeKeys = [];
@@ -256,6 +254,13 @@ export function tankState(tank, rules = SPLIT_RULES) {
     marks.push('예비선 아래');
     resumeKeys.push('weekResetsAt');
   }
+  if (tank.status === 'rejected') {
+    // 막은 창(rejected)과 기준을 넘은 창의 풀림 시각만 센다. 창마다 상태가 없는 값(바깥 칸만 있는 줄·옛 저장 값)만 두 시각 중 늦은 쪽(12/14 제미나이 검사 지적 1)
+    const rejectedKeys = [['fiveHourStatus', 'fiveHourResetsAt'], ['weekStatus', 'weekResetsAt']].filter(([st]) => tank[st] === 'rejected').map(([, k]) => k);
+    const keys = rejectedKeys.length ? [...new Set([...rejectedKeys, ...resumeKeys])] : ['fiveHourResetsAt', 'weekResetsAt'];
+    return {state: 'blocked', why: '한도 걸림', resumeAt: resets(...keys), marks: ['한도 걸림']};
+  }
+  if (five == null && week == null) return {state: 'unknown', why: '모름', resumeAt: null, marks: []};
   if (why.length) return {state: 'blocked', why: why.join(' · '), resumeAt: resets(...resumeKeys), marks};
   const parts = [];
   if (week != null) parts.push(`주간 ${pct(week)}`);
@@ -419,7 +424,7 @@ function tankText(name, tank, rules) {
   const parts = [];
   if (isNum(tank.weekUsed)) parts.push(`주간 ${pct(tank.weekUsed)}`);
   if (isNum(tank.fiveHourUsed)) parts.push(`5시간 ${pct(tank.fiveHourUsed)}`);
-  if (!parts.length) return `${name} 모름`;
+  if (!parts.length) return st.marks.length ? `${name} ${st.marks.join('·')}` : `${name} 모름`; // 비율 없이 한도만 걸린 값도 '모름'이 아니라 막힘으로(12/14 제미나이 검사 지적 2)
   return `${name} ${parts.join('·')} 씀${st.marks.length ? `(${st.marks.join('·')})` : ''}`;
 }
 

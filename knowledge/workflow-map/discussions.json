@@ -124,6 +124,16 @@
             "text": "12/14 04시 2-2 끝·2-1 앞 실측(임시 폴더 시험 4번, 제미나이 Hydrogen, 각 11초 안팎). ① 2-2: 명령줄 대화 기록은 ~/.gemini/antigravity-cli/brain/<번호>/.system_generated/logs/transcript.jsonl(편집기와 같은 모양), 12/14 시험 대화의 안내판이 gemini·neon·xhigh를 읽어 훅이 기록 경로를 받는 것 확인 → 대신 찾는 자리(geminiTranscriptPath)만 두 폴더를 보게 고침. ② 2-1 걸림돌: 윈도우 개인 계정 화면 없는 모드에서 명령 허락 목록(command(node -e))이 안 먹음 — '모래상자 밖 명령은 물어볼 수 없어 자동 거절'로 막히고 대화가 그 자리에서 끝남(--sandbox·proceed-in-sandbox도 같음, agy 이슈 #565와 같은 증상). 파일 읽기·쓰기는 되지만 쓰기는 한 파일로 못 묶음(허락 안 한 no.txt도 써짐). ③ 그래서 길은 둘: (가) 명령 없이 검사 — 제미나이는 읽기와 결과 파일 쓰기만, 시험 출력은 띄우는 쪽이 미리 돌려 파일로 주고, 도장은 결과 파일 쓰기 때 찍게 문지기를 고침(제미나이가 재현 계산을 못 함) (나) 모두 허락(--dangerously-skip-permissions)+막기 목록+끝난 뒤 바뀐 파일 대조·되돌리기 — 막기 목록이 모두 허락 아래에서도 지켜지는지는 아직 모름. (나) 시험 실행은 클로드 자동 안전 검사가 막아 대표님 확인이 필요.",
             "by": "AI",
             "at": "2026-12-14T03:54:06+09:00"
+          },
+          {
+            "text": "12/14 04시 (나) 시험(대표님 허락, 임시 폴더, 모두 허락+막기 목록): node -e 됨 · ok.txt 됨 · no.txt(막기 목록) 막힘 · git --version(막기 목록 command(git)) 실행됨. → 모두 허락 상태에서 파일 쓰기 막기는 지켜지지만 명령 막기는 안 지켜짐. (나)로 가면 검사 대화의 git push·지우기를 설정으로 못 막음(끝난 뒤 대조로 파일은 되돌려도 푸시는 못 되돌림). 대표님께 2-1 길 선택 여쭘.",
+            "by": "AI",
+            "at": "2026-12-14T04:49:28+09:00"
+          },
+          {
+            "text": "2-1 끝(제미나이 검사 띄우기, 명령 없이 검사): 묶음 1을 첫 실전으로 검사 — 7.4분·지적 2건 모두 채택해 고침(① 5시간만 한도에 걸렸을 때 주간 풀림(며칠 뒤)까지 기다리라던 것 → 막은 창만 기다림 ② 비율 없이 한도만 걸린 값이 브리핑에 '모름'으로 뜨던 것 → '한도 걸림'). 한 번 검사에 제미나이 5시간 몫 약 7%·주간 1~2%. 안내판도 붙여 넣을 긴 글 대신 띄우기 명령 한 줄로 바꿈. 다음: 2-1 자체 검사를 제미나이로 띄우고, 4-1 일부 시험 → 2-3",
+            "by": "AI",
+            "at": "2026-12-14T07:53:39+09:00"
           }
         ]
       }
@@ -180,6 +190,10 @@
             {
               "path": "scripts/tests/ai-split.test.mjs",
               "has": "splitBriefingLine·decorateBriefingText: 없으면 줄 없음 · 실측 값 줄 · 오래된 값 · 7일 · 깨진 파일"
+            },
+            {
+              "path": "scripts/tests/ai-split.test.mjs",
+              "has": "tankState: 한도 걸림(rejected)이면 막은 창이 풀리는 시각만 기다린다"
             }
           ]
         },
@@ -188,6 +202,90 @@
           "kind": "pending",
           "memo": "test-20261214-4",
           "evidence": "12/14 03:38 실제 npm run split -- status --fresh(7.6초): 클로드 주간 82%·5시간 25%(예비선 아래로 뺌), 제미나이 주간 1%·5시간 3% → 구현·조사·검사(구현자 클로드) 모두 제미나이, 검사(구현자 제미나이)는 12/18 01:00까지 기다림. splitBriefingLine 실제 줄 출력, 소네트 구현 1건 기록(덮어쓰기). review-run 실전 기록은 test-20261214-4에서 확인"
+        }
+      },
+      "split-2-2-cli-stamp": {
+        "state": "active",
+        "note": "도장 장치가 제미나이 명령줄(agy -p) 대화 기록 폴더(~/.gemini/antigravity-cli/brain)도 찾는다 — 편집기 기록이 없으면 명령줄 쪽. 그래서 화면 없이 띄운 제미나이 검사 대화에도 검사 도장이 찍힌다",
+        "wiredIn": [
+          {
+            "path": "scripts/model-stamp.mjs",
+            "has": "GEMINI_BRAIN_ROOTS = Object.freeze(['antigravity', 'antigravity-cli'])"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/model-stamp.test.mjs",
+              "has": "geminiTranscriptPath: 편집기 기록이 없고 명령줄(agy -p) 기록만 있으면 명령줄 쪽"
+            }
+          ]
+        },
+        "stageBodyNone": "S_REVIEW 단계 절차는 그대로이고 도장 장치가 찾는 폴더만 늘었다",
+        "verify": {
+          "kind": "real",
+          "evidence": "12/14 07:48 실제 제미나이 검사 대화(9546fa54, agy -p 명령줄)에서 결과 파일을 쓸 때 문지기가 이 대화 기록을 찾아 검사 도장(gemini neon xhigh, via gemini-hook)을 찍음 — 2026-12-14-split-1-quota-rule.stamps.json"
+        }
+      },
+      "split-2-1-gemini-review": {
+        "state": "active",
+        "note": "npm run review-run이 두 통 규칙으로 검사할 쪽(구현과 다른 회사)을 고른다(--engine=auto|claude|gemini, 규칙과 다르면 --why). 제미나이는 Neon (XHigh) 명령줄 대화를 화면 없이 띄우되 명령 없이 검사: ③ 절 시험을 띄우기 전에 돌려 재료 파일(.review-input.md)로 넘기고, 명령·MCP·웹은 막고 결과 파일 한 개만 쓰기 허락. 결과 파일을 처음 쓸 때 문지기가 검사 도장(5-2), 끝나면 첫 줄로 마감·맡긴 일 기록, 검사 대화가 밖 파일을 바꾸면 되돌림. 안내판은 붙여 넣을 긴 글 대신 띄우기 명령 한 줄",
+        "wiredIn": [
+          {
+            "path": "scripts/review-run.mjs",
+            "has": "export function buildGeminiReviewSettings("
+          },
+          {
+            "path": "scripts/review-run.mjs",
+            "has": "GEMINI_REVIEW_MODEL = 'gemini-4-neon-xhigh'"
+          },
+          {
+            "path": "scripts/model-gate.mjs",
+            "has": "export function reviewSlipOfFile("
+          },
+          {
+            "path": "scripts/model-gate.mjs",
+            "has": "검사는 메인 AI가 뒤에서 띄웁니다(대표님 붙여 넣기 없음)"
+          },
+          {
+            "path": "CLAUDE.md",
+            "has": "제미나이면 Neon (XHigh) 명령줄 대화(명령 없이 파일 읽기·결과 파일 쓰기만"
+          },
+          {
+            "path": ".agents/rules/gemini-only.md",
+            "has": "제미나이면 명령 없이 검사하는 명령줄 대화를 화면 없이 띄운다"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/review-run.test.mjs",
+              "has": "제미나이 첫 글·인자·설정: 줄 순서 고정, 새 대화 표시, 명령 줄 없음, 위험 옵션 없음, 명령·MCP·웹 막기"
+            },
+            {
+              "path": "scripts/tests/review-run.test.mjs",
+              "has": "runReview 제미나이 길: 규칙이 기다림이면 띄우지 않고 2"
+            },
+            {
+              "path": "scripts/tests/review-run.test.mjs",
+              "has": "revertUnexpected: 띄우기 전에 깨끗했던 파일만 되돌리고"
+            },
+            {
+              "path": "scripts/tests/model-gate.test.mjs",
+              "has": "decideTool 5-2: 길 안내 상태 implemented에서 결과 파일을 처음 쓰면 검사 도장"
+            },
+            {
+              "path": "scripts/tests/model-gate.test.mjs",
+              "has": "검사는 메인 AI가 뒤에서 띄웁니다"
+            }
+          ]
+        },
+        "stageBodyNone": "S_REVIEW 단계 본문 절차(새 대화 1회 검사·마감)는 그대로이고, 띄우는 길이 하나 늘었다(스크립트·검사 목록에 보임)",
+        "verify": {
+          "kind": "real",
+          "evidence": "12/14 07:40~07:48 실제 npm run review-run -- 묶음 1 길 안내: auto가 제미나이(클로드 주간 86%), 대화 9546fa54 SUCCESS 7.4분·거절 0건, 결과 파일 쓰기 성공, 검사 도장 gemini neon xhigh, 마감 \"지적 2건(설계 1·구현 1)\", 바뀐 파일은 도장·결과 파일뿐, 맡긴 일 기록 split-20261214-074805-8f2e 두 줄·제미나이 남은 양 갱신. 첫 시도(fbd031f4)는 저장소 폴더에서 허락 없는 쓰기가 막혀 결과 파일 경로만 허락하도록 고친 뒤 성공"
         }
       }
     }

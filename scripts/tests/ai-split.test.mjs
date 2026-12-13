@@ -63,6 +63,8 @@ test('parseClaudeTank: 실측 줄·마지막 줄·rejected·줄 없음·깨진 �
   assert.equal(parseClaudeTank(`${RATE_LINE}\n${older}`).weekUsed, 0.3);
   const rej = RATE_LINE.replace('"five_hour":{"utilization":0.1,"resetsAt":1797202800,"status":"allowed"', '"five_hour":{"utilization":0.1,"resetsAt":1797202800,"status":"rejected"');
   assert.equal(parseClaudeTank(rej).status, 'rejected');
+  assert.equal(parseClaudeTank(rej).fiveHourStatus, 'rejected', '창마다 상태를 따로 돌려준다');
+  assert.equal(parseClaudeTank(rej).weekStatus, 'allowed_warning');
   assert.deepEqual(parseClaudeTank('{"type":"result"}'), {known: false, error: '사용량 줄 없음'});
   assert.equal(parseClaudeTank('').known, false);
   const outerOnly = JSON.stringify({type: 'rate_limit_event', rate_limit_info: {status: 'allowed', resetsAt: 1797523200, rateLimitType: 'seven_day', utilization: 0.4}});
@@ -82,6 +84,21 @@ test('tankState: 경계값(5시간 0.8 · 주간 0.75는 안 빠짐)과 막힘 �
   assert.equal(tankState({known: true, weekUsed: null, fiveHourUsed: null}).state, 'unknown');
   assert.equal(tankState(undefined).state, 'unknown');
   assert.match(tankState(REAL.claude).why, /예비 25% 아래/);
+});
+
+test('tankState: 한도 걸림(rejected)이면 막은 창이 풀리는 시각만 기다린다(12/14 제미나이 검사 지적 1)', () => {
+  const soon = '2026-12-14T05:00:00.000Z';
+  const later = '2026-12-19T16:00:00.000Z';
+  // 주초에 5시간만 다 씀: 주간은 20%라 여유 → 몇 시간 뒤(5시간 풀림)
+  const fiveOnly = tank(0.2, 1, {status: 'rejected', fiveHourStatus: 'rejected', weekStatus: 'allowed', fiveHourResetsAt: soon, weekResetsAt: later});
+  assert.equal(tankState(fiveOnly).state, 'blocked');
+  assert.equal(tankState(fiveOnly).resumeAt, soon);
+  // 주간이 걸림 → 주간 풀림
+  assert.equal(tankState(tank(1, 0.3, {status: 'rejected', fiveHourStatus: 'allowed', weekStatus: 'rejected', fiveHourResetsAt: soon, weekResetsAt: later})).resumeAt, later);
+  // 5시간이 걸렸고 주간도 예비선 아래 → 둘 다 풀려야 하니 늦은 쪽
+  assert.equal(tankState(tank(0.9, 1, {status: 'rejected', fiveHourStatus: 'rejected', weekStatus: 'allowed_warning', fiveHourResetsAt: soon, weekResetsAt: later})).resumeAt, later);
+  // 창마다 상태가 없는 값(바깥 칸만·옛 저장 값)은 전처럼 늦은 쪽
+  assert.equal(tankState(tank(0.2, 1, {status: 'rejected', fiveHourResetsAt: soon, weekResetsAt: later})).resumeAt, later);
   assert.equal(SPLIT_RULES.fiveHourMax, 0.8);
   assert.equal(SPLIT_RULES.weeklyReserve, 0.25);
 });
@@ -350,6 +367,10 @@ test('splitBriefingLine·decorateBriefingText: 없으면 줄 없음 · 실측 �
     assert.ok(splitBriefingLine({projectDir: dir, now, tiers}).includes('(5시간 80% 넘음)'));
     updateTankCache(dir, 'claude', tank(0.1, 0.1, {status: 'rejected'}), new Date(now.getTime() - 60000));
     assert.ok(splitBriefingLine({projectDir: dir, now, tiers}).includes('(한도 걸림)'));
+    // 비율 없이 한도만 걸린 값: '모름'이 아니라 '한도 걸림'(12/14 제미나이 검사 지적 2)
+    updateTankCache(dir, 'claude', {known: true, weekUsed: null, fiveHourUsed: null, weekResetsAt: null, fiveHourResetsAt: null, status: 'rejected'}, new Date(now.getTime() - 60000));
+    const rejOnly = splitBriefingLine({projectDir: dir, now, tiers});
+    assert.ok(rejOnly.includes('클로드 한도 걸림') && !rejOnly.includes('클로드 모름'), rejOnly);
     updateTankCache(dir, 'claude', tank(0.9, 0.1, {weekResetsAt: '2026-12-16T08:00:00.000Z'}), new Date(now.getTime() - 60000));
     updateTankCache(dir, 'gemini', tank(0.9, 0.1, {weekResetsAt: '2026-12-20T08:00:00.000Z'}), new Date(now.getTime() - 60000));
     assert.ok(splitBriefingLine({projectDir: dir, now, tiers}).includes('→ 둘 다 막힘, 12/16 17:00까지 기다림'));

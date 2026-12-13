@@ -7,9 +7,9 @@ import {tmpdir} from 'node:os';
 import {dirname, join, resolve} from 'node:path';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
-import {BOARD_RELAY_AGY, COMMIT_NOTE_MAX_AGE_MS, NEW_CHAT_MARKER, boardSignature, buildBoard, buildGuide, decideTool, defaultReadCurrent, diagnoseUnread, findRouteCommand, findSlipInText, isFreshCommitNote, isGitCommitCommand, parseHookInput, readActorModel, readCommitModelNote, readWithRetry, runHook} from '../model-gate.mjs';
+import {BOARD_RELAY_AGY, COMMIT_NOTE_MAX_AGE_MS, NEW_CHAT_MARKER, boardSignature, buildBoard, buildGuide, decideTool, defaultReadCurrent, diagnoseUnread, findRouteCommand, findSlipInText, isFreshCommitNote, isGitCommitCommand, parseHookInput, readActorModel, readCommitModelNote, readWithRetry, reviewSlipOfFile, runHook} from '../model-gate.mjs';
 import {loadTiers, meetsTier} from '../model-stamp.mjs';
-import {SECTION_TITLES, SLIP_DIR, buildHandoffText, listSlips, readStamps, slipStatus, stampsPathOf, writeStamp} from '../route-slip.mjs';
+import {SECTION_TITLES, SLIP_DIR, buildHandoffText, closeSlip, listSlips, readStamps, recordReview, slipStatus, stampsPathOf, writeStamp} from '../route-slip.mjs';
 import {NOTE_DIR, listNotes, openNotes, writeNote} from '../work-note.mjs';
 
 const repoDir = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -450,10 +450,11 @@ test('buildBoard·boardSignature', () => {
   assert.match(text, /구현 기다림 · 막 설계한 일/);
   assert.match(text, /마감 기다림 · 검사 끝난 일 \(node scripts\/route-slip\.mjs done 2026-12-09-d\.md\)/);
   assert.ok(!text.includes('닫힌 일'));
-  assert.match(text, /검사는 새 대화에서 합니다\. 고를 모델: 제미나이 Gemini 4 Neon \(XHigh\)/);
-  assert.match(text, /새 대화에 그대로 붙여 넣을 글:/);
-  assert.match(text, /stamp knowledge\/handoff\/route-slips\/2026-12-10-a\.md --role=review/);
-  assert.ok(!text.includes('route-slips/2026-12-11-b.md --role=review'), '가장 오래된 하나만 붙여 넣을 글을 만든다');
+  // 12/14 묶음 2-1: 검사는 메인이 뒤에서 띄우므로 안내판에 붙여 넣을 긴 글을 싣지 않는다
+  assert.match(text, /검사는 메인 AI가 뒤에서 띄웁니다\(대표님 붙여 넣기 없음\): npm run review-run -- knowledge\/handoff\/route-slips\/2026-12-10-a\.md/);
+  assert.match(text, /띄우기가 안 될 때만 새 대화에 붙여 넣을 글: npm run route -- handoff knowledge\/handoff\/route-slips\/2026-12-10-a\.md --to=review/);
+  assert.ok(!text.includes('새 대화에 그대로 붙여 넣을 글'), '긴 붙여 넣기 글은 안내판에 없다');
+  assert.ok(!text.includes('route-slips/2026-12-11-b.md'), '가장 오래된 하나만 띄우기 줄을 만든다');
   assert.equal(buildBoard({current, slips: [], tiers}), '지금 모델·강도: 제미나이 neon · 엑스트라 높음');
   assert.equal(buildBoard({current: null, slips: [{name: 'x.md', title: 't', status: 'closed'}], tiers}), '지금 모델·강도: 아직 모름(첫 답 뒤에 보입니다)');
   assert.equal(boardSignature({current, slips: slips.slice(0, 2)}), 'gemini·neon·xhigh|2026-12-10-a.md:implemented|2026-12-11-b.md:implemented');
@@ -786,4 +787,124 @@ test('끝단 E1: 커밋 명령을 문지기 훅에 표준 입력으로 주면 �
     // 다른 검사(코드 변경에 길 안내가 있는지 등)는 이 시험이 보지 않는다: 이번 검사의 문제 글만 없는지 본다
     assert.doesNotMatch(`${good.stdout}\n${good.stderr}`, /실제로 부른 모델|서명이 없습니다/);
   } finally { rmSync(base, {recursive: true, force: true}); }
+});
+
+// ───────── 5-2: 검사 결과 파일을 처음 쓰는 순간이 검사 시작 도장 (2026-12-14 묶음 2-1) ─────────
+const geminiWrite = (filePath, conversationId = 'G-now', tool = 'write_file') => parseHookInput(JSON.stringify({hookEventName: 'PreToolUse', conversationId, transcriptPath: 'g.jsonl', toolCall: {name: tool, args: {Path: filePath}}}));
+const claudeWrite = (filePath, session = 'S-now', tool = 'Write') => parseHookInput(JSON.stringify({session_id: session, transcript_path: 'x.jsonl', hook_event_name: 'PreToolUse', tool_name: tool, tool_input: {file_path: filePath, content: 'x'}}));
+
+test('reviewSlipOfFile: .review.md 경로(역슬래시·절대·상대)에서 짝 길 안내를 찾고, 아니면 null', () => {
+  const dir = makeProject();
+  try {
+    const slip = makeSlip(dir, 'zz-rf');
+    assert.equal(reviewSlipOfFile(join(dir, SLIP_DIR, 'zz-rf.review.md'), dir), slip.abs, '윈도우 절대 경로(역슬래시)');
+    assert.equal(reviewSlipOfFile(`${SLIP_DIR}/zz-rf.review.md`, dir), slip.abs, '저장소 기준 상대 경로');
+    assert.equal(reviewSlipOfFile(`${SLIP_DIR.replace(/\//g, '\\')}\\zz-rf.review.md`, dir), slip.abs, '역슬래시 상대 경로');
+    assert.equal(reviewSlipOfFile(`${SLIP_DIR}/없는-이름.review.md`, dir), null, '짝 길 안내가 없음');
+    assert.equal(reviewSlipOfFile(`${SLIP_DIR}/zz-rf.md`, dir), null, '.review.md가 아님');
+    assert.equal(reviewSlipOfFile('knowledge/other/zz-rf.review.md', dir), null, '길 안내 폴더가 아님');
+    assert.equal(reviewSlipOfFile(null, dir), null);
+  } finally { rmSync(dir, {recursive: true, force: true}); }
+});
+
+test('decideTool 5-2: 길 안내 상태 implemented에서 결과 파일을 처음 쓰면 검사 도장 — 제미나이·클로드 같은 규칙', () => {
+  const dir = makeProject();
+  try {
+    const slip = makeSlip(dir, 'zz-w');
+    const reviewAbs = join(dir, SLIP_DIR, 'zz-w.review.md'); // 윈도우 절대 경로(역슬래시)
+    const fresh = () => ({text: `${NEW_CHAT_MARKER} — 검사 글`, compacted: false});
+    const base = {projectDir: dir, tiers, now: NOW, readFirst: fresh};
+    const gemOk = fake('gemini', 'neon', 'xhigh', 'G-rev');
+    // 상태가 아직 design이면 손대지 않고 통과
+    assert.equal(decideTool(geminiWrite(reviewAbs, 'G-rev'), {...base, readCurrent: gemOk}).action, 'pass');
+    writeStamp(slip.abs, stampOf('design', 'ready', 'D-1'));
+    assert.equal(slipStatus(readStamps(slip.abs)), 'ready');
+    assert.equal(decideTool(geminiWrite(reviewAbs, 'G-rev'), {...base, readCurrent: gemOk}).action, 'pass', '구현 전(ready)에는 통과');
+    writeStamp(slip.abs, stampOf('implement', 'start', 'I-1', {family: 'sonnet', effort: 'high'}));
+    assert.equal(slipStatus(readStamps(slip.abs)), 'implemented');
+
+    // ① 제미나이 neon·xhigh + 새 대화 + 첫 글 표시 → 검사 도장
+    const ok = decideTool(geminiWrite(reviewAbs, 'G-rev'), {...base, readCurrent: gemOk});
+    assert.equal(ok.action, 'stamp');
+    assert.equal(ok.slipPath, slip.abs);
+    assert.deepEqual([ok.stamp.role, ok.stamp.step, ok.stamp.app, ok.stamp.family, ok.stamp.effort, ok.stamp.session, ok.stamp.via], ['review', 'start', 'gemini', 'neon', 'xhigh', 'G-rev', 'gemini-hook']);
+    assert.equal(decideTool(geminiWrite(reviewAbs, 'G-rev', 'edit_file'), {...base, readCurrent: gemOk}).action, 'stamp', 'edit_file도 같음');
+    assert.equal(decideTool(geminiWrite(`${SLIP_DIR}/zz-w.review.md`, 'G-rev'), {...base, readCurrent: gemOk}).action, 'stamp', '상대 경로도 같음');
+
+    // ③ 설계·구현 대화가 쓰면 막음
+    const sameDesign = decideTool(geminiWrite(reviewAbs, 'D-1'), {...base, readCurrent: fake('gemini', 'neon', 'xhigh', 'D-1')});
+    assert.equal(sameDesign.action, 'deny');
+    assert.match(sameDesign.message, /설계\(또는 구현\)한 창/);
+    assert.equal(decideTool(geminiWrite(reviewAbs, 'I-1'), {...base, readCurrent: fake('gemini', 'neon', 'xhigh', 'I-1')}).action, 'deny');
+    // ④ 첫 글에 표시가 없으면 막음(못 읽음·압축 포함)
+    const noMark = decideTool(geminiWrite(reviewAbs, 'G-rev'), {...base, readCurrent: gemOk, readFirst: () => ({text: '앞 대화에서 이어서', compacted: false})});
+    assert.equal(noMark.action, 'deny');
+    assert.match(noMark.message, /새 대화가 아닙니다/);
+    assert.equal(decideTool(geminiWrite(reviewAbs, 'G-rev'), {...base, readCurrent: gemOk, readFirst: () => null}).action, 'deny');
+    assert.equal(decideTool(geminiWrite(reviewAbs, 'G-rev'), {...base, readCurrent: gemOk, readFirst: () => ({text: NEW_CHAT_MARKER, compacted: true})}).action, 'deny');
+    // ⑤ 기준 미달(제미나이 hydrogen·high, 강도 모자람, 못 읽음)
+    const lowModel = decideTool(geminiWrite(reviewAbs, 'G-rev'), {...base, readCurrent: fake('gemini', 'hydrogen', 'high', 'G-rev')});
+    assert.equal(lowModel.action, 'deny');
+    assert.match(lowModel.message, /Neon/);
+    const lowEffort = decideTool(geminiWrite(reviewAbs, 'G-rev'), {...base, readCurrent: fake('gemini', 'neon', 'high', 'G-rev')});
+    assert.equal(lowEffort.action, 'deny');
+    assert.match(lowEffort.message, /강도를 올려 주세요/);
+    assert.equal(decideTool(geminiWrite(reviewAbs, 'G-rev'), {...base, readCurrent: () => null}).action, 'deny', '모델을 못 읽으면 도장을 안 찍는다');
+
+    // ② 이 대화에 이미 검사 도장이 있으면 통과(도장이 두 번 안 찍힘)
+    writeStamp(slip.abs, {...stampOf('review', 'start', 'G-rev'), app: 'gemini', family: 'neon'});
+    assert.equal(decideTool(geminiWrite(reviewAbs, 'G-rev'), {...base, readCurrent: gemOk}).action, 'pass');
+    assert.equal(decideTool(geminiWrite(reviewAbs, 'G-rev'), {...base, readCurrent: gemOk, readFirst: () => null}).action, 'pass', '이미 도장이 있으면 첫 글을 다시 보지 않는다');
+    // ⑥ 검사 마감·닫힘 뒤에는 손대지 않고 통과
+    recordReview(slip.abs, {findings: 0, design: 0, impl: 0});
+    assert.equal(slipStatus(readStamps(slip.abs)), 'reviewed');
+    assert.equal(decideTool(geminiWrite(reviewAbs, 'G-other'), {...base, readCurrent: fake('gemini', 'neon', 'xhigh', 'G-other')}).action, 'pass');
+    closeSlip(slip.abs, {});
+    assert.equal(decideTool(geminiWrite(reviewAbs, 'G-other'), {...base, readCurrent: fake('gemini', 'neon', 'xhigh', 'G-other')}).action, 'pass');
+
+    // ⑦ 길 안내 아닌 파일·.review.md가 아닌 파일·짝 없는 .review.md는 통과(읽기도 하지 않음)
+    const boom = () => { throw new Error('불리면 안 됨'); };
+    const strict = {...base, readCurrent: boom, readFirst: boom};
+    assert.equal(decideTool(geminiWrite(join(dir, SLIP_DIR, 'zz-w.md')), strict).action, 'pass');
+    assert.equal(decideTool(geminiWrite(join(dir, SLIP_DIR, 'zz-w.review-input.md')), strict).action, 'pass');
+    assert.equal(decideTool(geminiWrite(join(dir, SLIP_DIR, '없는-짝.review.md')), strict).action, 'pass');
+    assert.equal(decideTool(geminiWrite(join(dir, 'a', 'b.review.md')), strict).action, 'pass');
+    assert.equal(decideTool(geminiRun('node x.mjs'), strict).action, 'pass', '명령 도구는 이 갈래에 안 걸린다');
+  } finally { rmSync(dir, {recursive: true, force: true}); }
+});
+
+test('decideTool 5-2: 클로드 Write·Edit도 같은 규칙, runHook이 도장 파일에 검사 도장을 쓴다', async () => {
+  const dir = makeProject();
+  try {
+    const slip = makeSlip(dir, 'zz-wc');
+    writeStamp(slip.abs, stampOf('design', 'ready', 'D-1'));
+    writeStamp(slip.abs, stampOf('implement', 'start', 'I-1', {family: 'sonnet', effort: 'high'}));
+    const reviewAbs = join(dir, SLIP_DIR, 'zz-wc.review.md');
+    const fresh = () => ({text: `${NEW_CHAT_MARKER} — 검사 글`, compacted: false});
+    const base = {projectDir: dir, tiers, now: NOW, readFirst: fresh};
+    const opus = fake('claude', 'opus', 'xhigh', 'S-rev');
+    const w = decideTool(claudeWrite(reviewAbs, 'S-rev'), {...base, readCurrent: opus});
+    assert.equal(w.action, 'stamp');
+    assert.deepEqual([w.stamp.role, w.stamp.app, w.stamp.family, w.stamp.session, w.stamp.via], ['review', 'claude', 'opus', 'S-rev', 'claude-hook']);
+    assert.equal(decideTool(claudeWrite(reviewAbs, 'S-rev', 'Edit'), {...base, readCurrent: opus}).action, 'stamp');
+    assert.equal(decideTool(claudeWrite(reviewAbs, 'I-1'), {...base, readCurrent: fake('claude', 'opus', 'xhigh', 'I-1')}).action, 'deny', '구현한 대화');
+    assert.equal(decideTool(claudeWrite(reviewAbs, 'S-rev'), {...base, readCurrent: fake('claude', 'sonnet', 'high', 'S-rev')}).action, 'deny', '기준 미달');
+
+    const raw = JSON.stringify({session_id: 'S-rev', transcript_path: 'x.jsonl', hook_event_name: 'PreToolUse', tool_name: 'Write', tool_input: {file_path: reviewAbs, content: '지적: 0건 (설계 탓 0 · 구현 탓 0)'}});
+    const res = await runHook(raw, {projectDir: dir, now: NOW, readCurrent: opus, readFirst: fresh});
+    assert.deepEqual([res.stdout, res.stderr, res.code], ['', '', 0]);
+    const reviewStamps = readStamps(slip.abs).stamps.filter((s) => s.role === 'review');
+    assert.equal(reviewStamps.length, 1);
+    assert.equal(reviewStamps[0].session, 'S-rev');
+    // 같은 대화가 다시 쓰면(결과 파일 고치기) 도장은 늘지 않는다
+    await runHook(raw, {projectDir: dir, now: NOW, readCurrent: opus, readFirst: fresh});
+    assert.equal(readStamps(slip.abs).stamps.filter((s) => s.role === 'review').length, 1);
+    // 막힐 때는 제미나이면 deny JSON, 클로드면 종료 코드 2
+    const slip2 = makeSlip(dir, 'zz-wd');
+    writeStamp(slip2.abs, stampOf('design', 'ready', 'D-1'));
+    writeStamp(slip2.abs, stampOf('implement', 'start', 'I-1', {family: 'sonnet', effort: 'high'}));
+    const denied = await runHook(JSON.stringify({session_id: 'S-x', transcript_path: 'x.jsonl', hook_event_name: 'PreToolUse', tool_name: 'Write', tool_input: {file_path: join(dir, SLIP_DIR, 'zz-wd.review.md'), content: 'x'}}), {projectDir: dir, now: NOW, readCurrent: fake('claude', 'sonnet', 'high', 'S-x'), readFirst: fresh});
+    assert.equal(denied.code, 2);
+    assert.equal(readStamps(slip2.abs).stamps.filter((s) => s.role === 'review').length, 0);
+  } finally { rmSync(dir, {recursive: true, force: true}); }
 });

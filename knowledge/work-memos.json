@@ -3259,6 +3259,11 @@
           "text": "2-1을 만들면 묶음 1 검사가 첫 실전이라 그때 같이 확인한다(10~20분, 짐작). 클로드 review-run 쪽은 클로드가 예비선 아래라 12/18 전엔 돌 일이 적어 늦게 확인될 수 있음.",
           "by": "AI",
           "at": "2026-12-14T03:42:26+09:00"
+        },
+        {
+          "text": "제미나이 쪽 절반 확인(12/14 07:48): 실제 review-run이 data/ai-split에 시작·끝 두 줄(split-20261214-074805-8f2e)과 제미나이 남은 양(output/ai-split/tanks.json 22:48Z)을 남김. 클로드 검사 길(review-run --engine=claude)은 아직 실전 전이라 열어 둠 — 제미나이가 구현한 건의 첫 검사 때 확인",
+          "by": "AI",
+          "at": "2026-12-14T07:53:34+09:00"
         }
       ]
     }
@@ -5064,11 +5069,13 @@
         90
       ],
       "startedAt": "2026-12-14T03:23:16+09:00",
-      "endedAt": null,
-      "actualMin": null,
+      "endedAt": "2026-12-14T03:47:58+09:00",
+      "actualMin": 25,
       "memoId": "",
       "pc": "DESKTOP-UA9AKL2",
-      "ai": "Claude Opus 5.5"
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
     }
   ],
   "ideaComments": {

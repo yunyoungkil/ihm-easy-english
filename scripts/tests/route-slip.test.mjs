@@ -6,7 +6,7 @@ import {dirname, join, resolve} from 'node:path';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {loadTiers} from '../model-stamp.mjs';
-import {SECTION_TITLES, buildHandoffText, buildReport, checkSlipFilled, closeSlip, createSlip, extractFromMap, listSlips, readStamps, recordReview, runCli, slipStatus, writeStamp} from '../route-slip.mjs';
+import {SECTION_TITLES, buildHandoffText, buildReport, checkSlipFilled, closeSlip, createSlip, extractFromMap, implRelOf, listSlips, pickChangeableFiles, readStamps, recordReview, runCli, slipStatus, writeStamp} from '../route-slip.mjs';
 
 const repoDir = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const tiers = loadTiers(repoDir);
@@ -153,6 +153,43 @@ test('명령 줄: new → ready(빈 칸이면 1) · stamp(최근 2분 도장만)
     assert.equal(await runCli(['handoff', slipName, '--to=review'], {projectDir: dir, log}), 0);
     assert.ok(out[0].startsWith('```') && out[0].includes('review-done') && out[0].trimEnd().endsWith('```'));
   });
+});
+
+// ───────── 제미나이 구현 일꾼: 바꿀 파일 뽑기·보고 파일 이름 (2026-12-14 묶음 2-3) ─────────
+test('pickChangeableFiles: 실제 길 안내(2-1)에서 바꿀 파일만 뽑고, 함수 이름·꺾쇠 경로·도장 파일은 안 뽑는다', () => {
+  const text = readFileSync(join(repoDir, 'knowledge/handoff/route-slips/2026-12-14-split-2-1-gemini-review.md'), 'utf8');
+  const files = pickChangeableFiles(text);
+  assert.ok(files.includes('scripts/model-gate.mjs'));
+  assert.ok(files.includes('scripts/review-run.mjs'));
+  assert.ok(!files.includes('decideTool'), '함수 이름');
+  assert.ok(!files.some((f) => f.includes('<') || f.includes('>')), '꺾쇠 경로(<이름>.review.md)');
+  assert.ok(!files.some((f) => f.endsWith('.stamps.json')), '도장 파일');
+  assert.ok(!files.includes('scripts/route-slip.mjs'), '건드리면 안 되는 파일 줄 뒤의 경로');
+  assert.ok(!files.includes('knowledge/model-tiers.json'));
+});
+
+test('pickChangeableFiles: 손으로 만든 글 — 뿌리 파일은 받고 폴더 없는 파일은 빼고, ./는 떼고, 중복은 하나, 바꿀 파일 줄이 없으면 빈 목록', () => {
+  const text = [
+    '# 길 안내 한 장 · 시험', '', '## ① 지킬 규칙 줄', '- `scripts/before.mjs`는 ② 밖이라 안 뽑는다', '',
+    '## ② 읽을 파일 · 바꿀 파일 · 건드리면 안 되는 파일', '**읽을 파일**: `scripts/read-only.mjs`', '',
+    '**바꿀 파일**', '1. `./scripts/a.mjs` — 새', '2. `scripts/a.mjs` 또 (중복)', '3. `package.json`', '4. `model-gate.mjs`(폴더 없음)',
+    '5. `CLAUDE.md` · `.gitignore` · `.stamps.json` · `x/y.stamps.json` · `decideTool` · `scripts/b.test.mjs` · `npm test` · `a b/c.mjs`', '',
+    '**건드리면 안 되는 파일**: `scripts/forbidden.mjs`, `knowledge/x.json`', '',
+    '## ③ 끝단 시험', '- `scripts/after.mjs`', '',
+  ].join('\n');
+  assert.deepEqual(pickChangeableFiles(text), ['scripts/a.mjs', 'package.json', 'CLAUDE.md', '.gitignore', 'scripts/b.test.mjs']);
+  assert.deepEqual(pickChangeableFiles(text.replace('**바꿀 파일**', '바꿀 것')), [], '바꿀 파일 줄이 없으면 빈 목록');
+  assert.deepEqual(pickChangeableFiles('## ③ 끝단\n- `scripts/a.mjs`'), [], '② 절이 없으면 빈 목록');
+  // 건드리면 안 되는 줄이 없으면 ② 절 끝(다음 ## )까지
+  const noForbid = text.replace(/\*\*건드리면 안 되는 파일\*\*[^\n]*\n/, '');
+  assert.ok(pickChangeableFiles(noForbid).includes('scripts/b.test.mjs'));
+  assert.ok(!pickChangeableFiles(noForbid).includes('scripts/after.mjs'), '③ 절은 안 넘어간다');
+  assert.deepEqual(pickChangeableFiles(''), []);
+  assert.deepEqual(pickChangeableFiles(null), []);
+});
+
+test('implRelOf: 길 안내 경로 → 보고 파일 경로(<이름>.impl.md)', () => {
+  assert.equal(implRelOf('knowledge/handoff/route-slips/x.md'), 'knowledge/handoff/route-slips/x.impl.md');
 });
 
 function readdirNames(dir) {

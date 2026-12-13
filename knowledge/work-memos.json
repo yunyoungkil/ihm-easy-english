@@ -5109,6 +5109,22 @@
         15
       ],
       "startedAt": "2026-12-14T08:00:30+09:00",
+      "endedAt": "2026-12-14T08:18:51+09:00",
+      "actualMin": 18,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": "검사 8.3분 + 지적 5건 대조·수정·rmSync 한글 원인 찾기 포함"
+    },
+    {
+      "id": "time-20261214-7",
+      "task": "2-3 제미나이 구현 일꾼(소네트 구현+메인 대조)",
+      "estimateMin": [
+        40,
+        90
+      ],
+      "startedAt": "2026-12-14T08:24:58+09:00",
       "endedAt": null,
       "actualMin": null,
       "memoId": "",

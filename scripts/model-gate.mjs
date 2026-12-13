@@ -9,7 +9,7 @@ import {hostname, tmpdir} from 'node:os';
 import {basename, dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {describeCurrent, effortRank, geminiTranscriptPath, loadTiers, meetsTier, normalizeModel, readClaudeCurrent, readFirstUserText, readGeminiCurrent, readTail} from './model-stamp.mjs';
-import {SLIP_DIR, buildHandoffText, checkSlipFilled, listSlips, readStamps, resolveSlip, slipStatus, writeStamp} from './route-slip.mjs';
+import {SLIP_DIR, buildHandoffText, checkSlipFilled, implRelOf, listSlips, pickChangeableFiles, readStamps, resolveSlip, slipStatus, writeStamp} from './route-slip.mjs';
 
 const REPO_DIR = dirname(dirname(fileURLToPath(import.meta.url)));
 const isBlank = (v) => typeof v !== 'string' || v.trim() === '';
@@ -188,6 +188,9 @@ const STAMP_WRITE_RE = />{1,2}\s*["']?[^\s"'|;&<>]*\.stamps\.json|(?:\bOut-File\
 const STAMP_FILE_DENY = '도장 파일은 문지기 장치만 씁니다. 손으로 쓴 도장은 믿을 수 없어 막았습니다.';
 // buildHandoffText의 검사 글 첫 줄에 있는 글자(시험으로 못 박음). 검사 도장은 이 글로 시작한 새 대화에서만 찍는다.
 export const NEW_CHAT_MARKER = '새 대화에 붙여 넣습니다';
+// 메인이 화면 없이 띄우는 제미나이 구현 일꾼 대화의 첫 줄 표시(impl-run이 첫 글 맨 앞에 넣는다, 2026-12-14 묶음 2-3)
+export const IMPL_CHAT_MARKER = '화면 없이 띄운 구현 일꾼 대화입니다';
+const IMPL_CLOSED_DENY = '검사가 끝난 길 안내는 구현 일꾼이 고치지 않습니다.';
 const WRITE_TOOLS = ['Write', 'Edit', 'write_file', 'edit_file'];
 const NEED_DESIGN_STAMP = '설계 완료 도장이 없는 길 안내입니다 — 설계한 대화에서 ready부터.';
 
@@ -412,6 +415,15 @@ function reviewSessionProblem({doc, session, input, readFirst, slipRel, current,
   return null;
 }
 
+// 쓰려는 파일이 목록의 파일인지(저장소 기준 상대·절대·역슬래시 모두, 윈도우는 대소문자 무시). 5-3의 두 번째 울타리.
+function samePath(projectDir, filePath, rel) {
+  const norm = (p) => {
+    const abs = resolve(projectDir, String(p).replace(/\\/g, '/')).replace(/\\/g, '/');
+    return process.platform === 'win32' ? abs.toLowerCase() : abs;
+  };
+  return norm(filePath) === norm(rel);
+}
+
 // 이 대화의 첫 사용자 글. 제미나이는 transcriptPath로 못 읽으면 대화 번호로 만든 기본 경로를 쓴다.
 function defaultReadFirst(input) {
   const app = input.agy ? 'gemini' : 'claude';
@@ -469,6 +481,39 @@ export function decideTool(input, {projectDir = REPO_DIR, tiers, now, readCurren
           stamp: {role: 'review', step: 'start', app: current.app, family: current.family, effort: current.effort, model: current.raw ?? null, session, at, via},
         };
       }
+    }
+  }
+
+  // 5-3. 화면 없이 띄운 제미나이 구현 일꾼(첫 글 첫 줄이 IMPL_CHAT_MARKER)의 쓰기 — 구현 도장·바꿀 파일 울타리 (2026-12-14 묶음 2-3).
+  //       제미나이 구현 대화는 명령(터미널)을 못 쓰므로 `stamp --role=implement` 대신 이 쓰기를 본다. 첫 줄 표시가 없는 쓰기는 이 갈래를 타지 않는다.
+  if (input.agy && WRITE_TOOLS.includes(input.tool) && typeof input.filePath === 'string') {
+    const first = safeRead(readFirst, input);
+    const firstLine = typeof first?.text === 'string' ? first.text.split(/\r?\n/, 1)[0] : '';
+    const slipRel = first && !first.compacted && firstLine.startsWith(IMPL_CHAT_MARKER) ? findSlipInText(first.text) : null;
+    const slipPath = slipRel ? join(projectDir, slipRel) : null;
+    let slipText = null;
+    if (slipPath && existsSync(slipPath)) {
+      try { slipText = readFileSync(slipPath, 'utf8'); } catch { slipText = null; }
+    }
+    if (slipText !== null) {
+      const doc = readStamps(slipPath);
+      const status = slipStatus(doc);
+      if (status === 'design') return {action: 'deny', message: NEED_DESIGN_STAMP};
+      if (status === 'reviewed' || status === 'closed') return {action: 'deny', message: IMPL_CLOSED_DENY};
+      const allowed = [...pickChangeableFiles(slipText), implRelOf(slipRel)];
+      if (!allowed.some((rel) => samePath(projectDir, input.filePath, rel))) {
+        return {action: 'deny', message: `길 안내 ②의 바꿀 파일이 아닙니다: ${input.filePath}. 바꿀 수 있는 파일: ${allowed.join(', ')}`};
+      }
+      const current = safeRead(readCurrent, input);
+      const check = meetsTier(tierTable, 'implement', current);
+      if (!check.ok) return guide('implement', current, check);
+      const session = current.session ?? input.session;
+      if (!isBlank(session) && doc.stamps.some((s) => s.role === 'implement' && s.session === session)) return pass; // 이 대화는 이미 구현 도장이 있다
+      return {
+        action: 'stamp',
+        slipPath,
+        stamp: {role: 'implement', step: 'start', app: current.app, family: current.family, effort: current.effort, model: current.raw ?? null, session, at, via},
+      };
     }
   }
 

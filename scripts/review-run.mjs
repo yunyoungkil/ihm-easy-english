@@ -33,6 +33,7 @@ export const GEMINI_REVIEW_FAMILY = 'neon';
 export const GEMINI_REVIEW_EFFORT = 'xhigh';
 export const GEMINI_PRINT_TIMEOUT = '1800s'; // allow-literal: agy 쪽 제한 30분
 export const GEMINI_NODE_TIMEOUT_MS = 35 * 60 * 1000; // allow-literal: 노드 쪽 제한 35분(agy 제한보다 길게)
+export const CLAUDE_REVIEW_TIMEOUT_MS = 45 * 60 * 1000; // allow-literal: 클로드 검사 대화 제한 45분(12/14 4-1: 전에는 제한이 없어 멈춘 대화를 끝없이 기다릴 수 있었다)
 const MATERIAL_MAX_COMMITS = 5; // allow-literal: 검사 재료에 넣을 커밋 수 상한
 const MATERIAL_MAX_STAT_LINES = 80; // allow-literal: 커밋마다 파일 목록 줄 수 상한
 const MATERIAL_TAIL_LINES = 40; // allow-literal: 시험 출력 끝 줄 수
@@ -246,6 +247,28 @@ export function defaultRunCommand(argv, {cwd, spawnSyncImpl = spawnSync, platfor
 
 const tailLines = (text, n) => String(text ?? '').split(/\r?\n/).map((l) => l.replace(/\s+$/, '').slice(0, 400)).filter((l) => l !== '').slice(-n); // allow-literal: 줄마다 400자까지
 
+// ③ 절의 허용 명령을 돌려 명령별 {cmd, code, lines}를 돌려준다(검사 재료와 구현 일꾼의 시험이 함께 씀, 2-3). runCommand(argv) → {code, output}
+// lines: npm test는 요약 줄과 실패 줄만, 나머지는 끝 40줄. allOk: 모든 명령의 종료 코드가 0.
+export function runSectionThree({slipText, runCommand}) {
+  const blocks = [];
+  for (const cmd of pickSectionThreeCommands(slipText)) {
+    const r = runCommand(cmd.split(' '));
+    let lines = tailLines(r.output, Infinity);
+    if (cmd === 'npm test') {
+      // spec 기록기는 요약 ℹ·실패 ✖, TAP는 요약 #·실패 not ok(12/14 제미나이 검사 지적 2: ✖ 줄이 빠져 어느 시험이 깨졌는지 몰랐다)
+      const summary = lines.filter((l) => /^\s*[ℹ#]\s+(tests|pass|fail|cancelled|skipped)\b/.test(l));
+      const failures = lines.filter((l) => /^\s*(?:not ok\b|✖)/.test(l));
+      const kept = failures.slice(0, MATERIAL_NPM_TEST_LINES);
+      const key = [...kept, ...(failures.length > kept.length ? [`… 실패 줄 ${failures.length - kept.length}개 더`] : []), ...summary];
+      lines = summary.length || failures.length ? key : lines.slice(-MATERIAL_TAIL_LINES); // 요약 줄이 없으면(시험 실행기가 죽었을 때) 끝 줄을 그대로
+    } else {
+      lines = lines.slice(-MATERIAL_TAIL_LINES);
+    }
+    blocks.push({cmd, code: r.code ?? null, lines});
+  }
+  return {blocks, allOk: blocks.every((b) => b.code === 0)};
+}
+
 // 검사 재료 파일 글: 이 길 안내로 남긴 커밋 + ③ 시험을 미리 돌린 출력. runCommand(argv) → {code, output}
 export function buildReviewInput({slipPath, slipRel, projectDir, runCommand, now = () => new Date()}) {
   const name = slipRel.split('/').pop().replace(/\.md$/, '');
@@ -261,34 +284,28 @@ export function buildReviewInput({slipPath, slipRel, projectDir, runCommand, now
   out.push('', '## ③ 시험 출력');
   let slipText = '';
   try { slipText = readFileSync(slipPath, 'utf8'); } catch { /* 길 안내를 못 읽어도 npm test는 돈다 */ }
-  for (const cmd of pickSectionThreeCommands(slipText)) {
-    const r = runCommand(cmd.split(' '));
-    let lines = tailLines(r.output, Infinity);
-    if (cmd === 'npm test') {
-      // spec 기록기는 요약 ℹ·실패 ✖, TAP는 요약 #·실패 not ok(12/14 제미나이 검사 지적 2: ✖ 줄이 빠져 어느 시험이 깨졌는지 몰랐다)
-      const summary = lines.filter((l) => /^\s*[ℹ#]\s+(tests|pass|fail|cancelled|skipped)\b/.test(l));
-      const failures = lines.filter((l) => /^\s*(?:not ok\b|✖)/.test(l));
-      const kept = failures.slice(0, MATERIAL_NPM_TEST_LINES);
-      const key = [...kept, ...(failures.length > kept.length ? [`… 실패 줄 ${failures.length - kept.length}개 더`] : []), ...summary];
-      lines = summary.length || failures.length ? key : lines.slice(-MATERIAL_TAIL_LINES); // 요약 줄이 없으면(시험 실행기가 죽었을 때) 끝 줄을 그대로
-    } else {
-      lines = lines.slice(-MATERIAL_TAIL_LINES);
-    }
-    out.push('', `### \`${cmd}\` (종료 코드 ${r.code ?? '없음'})`, '```', ...lines, '```');
+  for (const b of runSectionThree({slipText, runCommand}).blocks) {
+    out.push('', `### \`${b.cmd}\` (종료 코드 ${b.code ?? '없음'})`, '```', ...b.lines, '```');
   }
   return `${out.join('\n')}\n`;
 }
 
-// 결과 파일 한 개만 쓰기를 허락한다(12/14 첫 실전: 저장소 폴더에서는 허락 없는 쓰기가 '물어볼 수 없어 자동 거절'로 막혔다).
-// 윈도우 경로는 역슬래시·슬래시 두 모양을 다 넣는다. 다른 파일 쓰기는 자동 거절되어 대화가 끝난다(검사 결과는 실패로 남음).
-export function buildGeminiReviewSettings({reviewAbs = null} = {}) {
+// 파일마다 write_file(경로) 허락을 모양별로 만든다(대문자 드라이브 역슬래시·슬래시 먼저, 같은 글은 한 번만). 구현 일꾼(impl-run)도 쓴다(2-3).
+// 12/14 첫 실전: 저장소 폴더에서는 허락 없는 쓰기가 '물어볼 수 없어 자동 거절'로 막혔다. 윈도우 경로는 역슬래시·슬래시 두 모양을 다 넣는다.
+export function geminiWriteAllow(absPaths = []) {
   const allow = [];
-  if (reviewAbs) {
-    const back = String(reviewAbs).replace(/\//g, '\\');
-    const fwd = String(reviewAbs).replace(/\\/g, '/');
+  for (const abs of absPaths) {
+    const back = String(abs).replace(/\//g, '\\');
+    const fwd = String(abs).replace(/\\/g, '/');
     const upper = (s) => s.replace(/^([a-z]):/, (_, d) => `${d.toUpperCase()}:`); // 제미나이는 C:처럼 대문자 드라이브로 본다(12/14 거절 글)
     for (const p of new Set([upper(back), upper(fwd), back, fwd])) allow.push(`write_file(${p})`);
   }
+  return allow;
+}
+
+// 결과 파일 한 개만 쓰기를 허락한다. 다른 파일 쓰기는 자동 거절되어 대화가 끝난다(검사 결과는 실패로 남음).
+export function buildGeminiReviewSettings({reviewAbs = null} = {}) {
+  const allow = geminiWriteAllow(reviewAbs ? [reviewAbs] : []);
   return {
     agentMode: '',
     toolPermission: 'request-review',
@@ -414,10 +431,41 @@ export function revertUnexpected({before, after, unexpected, projectDir, revertI
   return {reverted, alertOnly};
 }
 
+// agy 대화 하나를 띄워 끝날 때까지 기다린다(제한 시간이 넘으면 끈다). 흐름 한 줄씩 tracker.feed로 알린다. 검사·구현 일꾼이 함께 쓴다(2-3).
+export function runAgyConversation({exe, args, projectDir, streamPath, tracker, log, limitMs, spawnImpl = spawn}) {
+  return new Promise((done) => {
+    let buf = '';
+    let err = '';
+    let settled = false;
+    const finish = (value) => { if (settled) return; settled = true; clearTimeout(timer); done(value); };
+    const child = spawnImpl(exe, args, {cwd: projectDir, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true});
+    const timer = setTimeout(() => {
+      log(`제한 시간(${Math.round(limitMs / 60000)}분)을 넘어 멈춥니다`);
+      try { child.kill(); } catch { /* 이미 끝남 */ }
+      finish({code: 1, timedOut: true});
+    }, limitMs);
+    child.stdout.on('data', (chunk) => {
+      appendFileSync(streamPath, chunk);
+      buf += chunk.toString('utf8');
+      const lines = buf.split('\n');
+      buf = lines.pop();
+      for (const l of lines) for (const e of tracker.feed(l)) log(e);
+    });
+    child.stderr.on('data', (chunk) => { err += chunk.toString('utf8'); });
+    child.on('error', (e) => { log(`제미나이 명령줄을 못 띄웠습니다: ${e.message}`); finish({code: 1}); });
+    child.on('close', (c) => {
+      if (buf.trim()) for (const e of tracker.feed(buf)) log(e);
+      if (err.trim()) log(`프로그램 오류 글: ${short(err, 300)}`);
+      finish({code: c ?? 1});
+    });
+  });
+}
+
 const NEXT_ROAD = (slipRel) => `다음 길: 결과 파일을 메인이 읽고 판단하거나, npm run route -- handoff ${slipRel} --to=review 글을 제미나이 새 대화에 붙여 넣기`;
 
 async function runGeminiReview(ctx) {
   const {projectDir, log, spawnImpl, findAgy, logDir, tiers, slip, slipRel, reviewRel, stampsRel, implementer, tanksBefore, ruleEngine, why, dryRun, readGeminiTank, runCommandImpl, revertImpl, now} = ctx;
+  const limitMs = ctx.timeoutMs ?? GEMINI_NODE_TIMEOUT_MS;
   const inputRel = slipRel.replace(/\.md$/, '.review-input.md');
   const exe = await findAgy();
   if (!exe) { log(`제미나이 명령줄(agy)을 못 찾았습니다. ${NEXT_ROAD(slipRel)}`); return 2; }
@@ -447,32 +495,7 @@ async function runGeminiReview(ctx) {
   const args = buildGeminiReviewArgs({settingsPath, prompt});
   const before = snapshotChanges(projectDir); // 재료 파일을 쓴 다음에 찍는다
   const tracker = createGeminiTracker();
-  const run = await new Promise((done) => {
-    let buf = '';
-    let err = '';
-    let settled = false;
-    const finish = (value) => { if (settled) return; settled = true; clearTimeout(timer); done(value); };
-    const child = spawnImpl(exe, args, {cwd: projectDir, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true});
-    const timer = setTimeout(() => {
-      log(`제한 시간(${GEMINI_NODE_TIMEOUT_MS / 60000}분)을 넘어 멈춥니다`);
-      try { child.kill(); } catch { /* 이미 끝남 */ }
-      finish({code: 1, timedOut: true});
-    }, GEMINI_NODE_TIMEOUT_MS);
-    child.stdout.on('data', (chunk) => {
-      appendFileSync(streamPath, chunk);
-      buf += chunk.toString('utf8');
-      const lines = buf.split('\n');
-      buf = lines.pop();
-      for (const l of lines) for (const e of tracker.feed(l)) log(e);
-    });
-    child.stderr.on('data', (chunk) => { err += chunk.toString('utf8'); });
-    child.on('error', (e) => { log(`제미나이 명령줄을 못 띄웠습니다: ${e.message}`); finish({code: 1}); });
-    child.on('close', (c) => {
-      if (buf.trim()) for (const e of tracker.feed(buf)) log(e);
-      if (err.trim()) log(`프로그램 오류 글: ${short(err, 300)}`);
-      finish({code: c ?? 1});
-    });
-  });
+  const run = await runAgyConversation({exe, args, projectDir, streamPath, tracker, log, limitMs, spawnImpl});
   try { rmSync(settingsDir, {recursive: true, force: true}); } catch { /* 임시 폴더 정리 실패는 무시 */ }
   const afterSnap = snapshotChanges(projectDir);
   const changes = classifyChanges(before, afterSnap, {reviewRel, stampsRel, extraExpected: [inputRel]});
@@ -534,7 +557,7 @@ const optionOf = (argv, name) => argv.find((a) => a.startsWith(`--${name}=`))?.s
 export async function runReview(argv, {
   projectDir = REPO_DIR, log = console.log, spawnImpl = spawn, findExe = findClaudeExe, findAgy = defaultFindAgy,
   logDir = join(tmpdir(), 'ihm-review-runs'), readTanksImpl = readTanks, readGeminiTank = readAgyTank,
-  runCommandImpl = defaultRunCommand, revertImpl = defaultRevert, now = () => new Date(),
+  runCommandImpl = defaultRunCommand, revertImpl = defaultRevert, now = () => new Date(), timeoutMs = null,
 } = {}) {
   const dryRun = argv.includes('--dry-run');
   const slipArg = argv.find((a) => !a.startsWith('--'));
@@ -578,16 +601,17 @@ export async function runReview(argv, {
     return 2;
   }
   if (override) log(`⚠ 규칙은 ${ruleEngine ? `${ENGINE_LABEL[ruleEngine]} 차례` : '기다림'} — 덮어쓰기: ${why}`);
-  const ctx = {projectDir, log, slip, slipRel, reviewRel, stampsRel, stampsDoc, tiers, implementer, tanksBefore, ruleEngine, why, dryRun, now};
+  const ctx = {projectDir, log, slip, slipRel, reviewRel, stampsRel, stampsDoc, tiers, implementer, tanksBefore, ruleEngine, why, dryRun, now, timeoutMs};
   if (engine === 'gemini') return runGeminiReview({...ctx, spawnImpl, findAgy, logDir, readGeminiTank, runCommandImpl, revertImpl});
   return runClaudeReview({...ctx, spawnImpl, findExe, logDir});
 }
 
-async function defaultFindAgy() {
+export async function defaultFindAgy() {
   return (await import('./blog/write-tech-post.mjs')).resolveAgyExe();
 }
 
-async function runClaudeReview({projectDir, log, slip, slipRel, reviewRel, stampsRel, stampsDoc, tiers, implementer, tanksBefore, ruleEngine, why, dryRun, now, spawnImpl, findExe, logDir}) {
+async function runClaudeReview({projectDir, log, slip, slipRel, reviewRel, stampsRel, stampsDoc, tiers, implementer, tanksBefore, ruleEngine, why, dryRun, now, timeoutMs, spawnImpl, findExe, logDir}) {
+  const limitMs = timeoutMs ?? CLAUDE_REVIEW_TIMEOUT_MS;
   const exe = findExe();
   if (!exe) { log('클로드 프로그램을 못 찾았습니다 — CLAUDE_CLI에 claude 실행 파일 경로를 넣거나, 검사 글을 새 대화에 붙여 넣으세요(npm run route -- handoff <길 안내> --to=review).'); return 2; }
   const sessionId = randomUUID();
@@ -607,7 +631,14 @@ async function runClaudeReview({projectDir, log, slip, slipRel, reviewRel, stamp
   const before = snapshotChanges(projectDir);
   const tracker = createStreamTracker();
   const code = await new Promise((done) => {
+    let settled = false;
+    const finish = (value) => { if (settled) return; settled = true; clearTimeout(timer); done(value); };
     const child = spawnImpl(exe, args, {cwd: projectDir, stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true});
+    const timer = setTimeout(() => {
+      log(`제한 시간(${Math.round(limitMs / 60000)}분)을 넘어 멈춥니다`);
+      try { child.kill(); } catch { /* 이미 끝남 */ }
+      finish(1);
+    }, limitMs);
     let buf = '';
     let err = '';
     child.stdout.on('data', (chunk) => {
@@ -618,11 +649,11 @@ async function runClaudeReview({projectDir, log, slip, slipRel, reviewRel, stamp
       for (const l of lines) for (const e of tracker.feed(l)) log(e);
     });
     child.stderr.on('data', (chunk) => { err += chunk.toString('utf8'); });
-    child.on('error', (e) => { log(`클로드 프로그램을 못 띄웠습니다: ${e.message}`); done(1); });
+    child.on('error', (e) => { log(`클로드 프로그램을 못 띄웠습니다: ${e.message}`); finish(1); });
     child.on('close', (c) => {
       if (buf.trim()) for (const e of tracker.feed(buf)) log(e);
       if (err.trim()) log(`프로그램 오류 글: ${short(err, 300)}`);
-      done(c ?? 1);
+      finish(c ?? 1);
     });
     child.stdin.end(prompt, 'utf8');
   });

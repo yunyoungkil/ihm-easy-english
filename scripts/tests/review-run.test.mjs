@@ -15,7 +15,7 @@ import {SLIP_DIR, readStamps, writeStamp} from '../route-slip.mjs';
 import {
   GEMINI_REVIEW_MODEL, REVIEW_EFFORT, REVIEW_FAMILY, REVIEW_MODEL, allowedTools, buildGeminiReviewArgs, buildGeminiReviewPrompt, buildGeminiReviewSettings,
   buildReviewArgs, buildReviewInput, buildReviewPrompt, classifyChanges, createGeminiTracker, createStreamTracker, defaultRunCommand, findClaudeExe,
-  parseReviewHeadline, pickSectionThreeCommands, readyForReview, reviewRelOf, revertUnexpected, runReview,
+  geminiWriteAllow, parseReviewHeadline, pickSectionThreeCommands, readyForReview, reviewRelOf, revertUnexpected, runAgyConversation, runReview, runSectionThree,
 } from '../review-run.mjs';
 
 const repoDir = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -701,4 +701,90 @@ test('runReview 제미나이 길: 미리 보기는 아무것도 띄우지 않고
     assert.match(logs.join('\n'), /제미나이 명령줄\(agy\)을 못 찾았습니다.*다음 길:/);
     assert.equal(calls.length, 0);
   });
+});
+
+// ───────── 시간 제한 (2026-12-14 묶음 4-1) ─────────
+
+test('시간 제한(4-1): 검사 대화가 끝나지 않으면 제한 시간에 멈추고 1, 마감 안 함·맡긴 일은 실패 — 클로드·제미나이 모두', async () => {
+  const hang = (killed) => (exe) => {
+    const child = new EventEmitter();
+    child.stdout = new PassThrough();
+    child.stderr = new PassThrough();
+    child.kill = () => { killed.push(exe); };
+    child.stdin = {end: () => {}}; // 아무것도 내보내지 않고 끝나지도 않는다
+    return child;
+  };
+  await withTmp(async (dir) => {
+    makeSlip(dir, [['design', 'ready'], ['implement', 'start']]);
+    const killed = [];
+    const logs = [];
+    const code = await runReview([SLIP_REL, '--engine=claude', '--why=시험: 시간 제한'], {projectDir: dir, log: (s) => logs.push(s), spawnImpl: hang(killed), findExe: () => 'claude-x', logDir: join(dir, 'logs'), readTanksImpl: noTanks, now: NOW, timeoutMs: 30});
+    assert.equal(code, 1, logs.join('\n'));
+    assert.deepEqual(killed, ['claude-x'], '멈춘 대화를 끈다');
+    assert.match(logs.join('\n'), /제한 시간\(\d+분\)을 넘어 멈춥니다/);
+    assert.equal(readStamps(join(dir, SLIP_REL)).review, null);
+    assert.equal(readLedgerLines(dir)[1].result, 'fail');
+  });
+  await withGemTmp(async (dir, logDir) => {
+    makeSlip(dir, [['design', 'ready'], ['implement', 'start']]);
+    const killed = [];
+    const logs = [];
+    const code = await runReview([SLIP_REL], {projectDir: dir, log: (s) => logs.push(s), logDir, now: NOW, readTanksImpl: gemTanks(), readGeminiTank: gemRead, findAgy: () => 'agy-x', runCommandImpl: fakeRunCommand([]), spawnImpl: hang(killed), timeoutMs: 30});
+    assert.equal(code, 1, logs.join('\n'));
+    assert.deepEqual(killed, ['agy-x']);
+    assert.match(logs.join('\n'), /제한 시간\(\d+분\)을 넘어 멈춥니다/);
+    assert.equal(readStamps(join(dir, SLIP_REL)).review, null);
+    assert.equal(readLedgerLines(dir)[1].result, 'fail');
+  });
+});
+
+// ───────── 구현 일꾼(impl-run)과 함께 쓰려고 빼낸 것 (2026-12-14 묶음 2-3) ─────────
+
+test('geminiWriteAllow: 파일마다 write_file 허락을 모양별로(대문자 드라이브 먼저·같은 글은 한 번) — 검사 설정의 허락과 같은 글', () => {
+  assert.deepEqual(geminiWriteAllow(), []);
+  assert.deepEqual(geminiWriteAllow(['c:\\r\\a.md', 'D:\\r\\b.md']), [
+    'write_file(C:\\r\\a.md)', 'write_file(C:/r/a.md)', 'write_file(c:\\r\\a.md)', 'write_file(c:/r/a.md)',
+    'write_file(D:\\r\\b.md)', 'write_file(D:/r/b.md)',
+  ]);
+  const abs = 'c:\\repo\\x.review.md';
+  assert.deepEqual(buildGeminiReviewSettings({reviewAbs: abs}).permissions.allow, geminiWriteAllow([abs]));
+});
+
+test('runSectionThree: ③ 허용 명령을 돌려 명령별 종료 코드·줄을 주고(npm test는 요약·실패 줄만), 모두 0일 때만 allOk', () => {
+  const out = {
+    'npm test': {code: 1, output: '✖ 깨진 시험\nℹ tests 3\nℹ pass 2\nℹ fail 1\n지나가는 줄'},
+    'node --test scripts/tests/a.test.mjs scripts/tests/b.test.mjs': {code: 0, output: '통과'},
+    'node --check scripts/x.mjs': {code: null, output: ''},
+  };
+  const ran = [];
+  const r = runSectionThree({slipText: SLIP_TEXT, runCommand: (argv) => { ran.push(argv.join(' ')); return out[argv.join(' ')]; }});
+  assert.deepEqual(ran, Object.keys(out));
+  assert.deepEqual(r.blocks.map((b) => [b.cmd, b.code]), [['npm test', 1], ['node --test scripts/tests/a.test.mjs scripts/tests/b.test.mjs', 0], ['node --check scripts/x.mjs', null]]);
+  assert.deepEqual(r.blocks[0].lines, ['✖ 깨진 시험', 'ℹ tests 3', 'ℹ pass 2', 'ℹ fail 1']);
+  assert.equal(r.allOk, false);
+  const ok = runSectionThree({slipText: SLIP_TEXT, runCommand: () => ({code: 0, output: 'ℹ tests 1\nℹ pass 1\nℹ fail 0'})});
+  assert.equal(ok.allOk, true);
+});
+
+test('runAgyConversation: 흐름을 한 줄씩 tracker에 넣고 끝나면 {code}, 제한 시간이 넘으면 끄고 {code: 1, timedOut: true}', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'agy-conv-'));
+  try {
+    const streamPath = join(dir, 's.jsonl');
+    writeFileSync(streamPath, '');
+    const logs = [];
+    const tracker = createGeminiTracker();
+    const lines = gemLines();
+    const calls = [];
+    const done = await runAgyConversation({exe: 'agy', args: ['x'], projectDir: dir, streamPath, tracker, log: (s) => logs.push(s), limitMs: 60000, spawnImpl: fakeGeminiSpawn(lines, calls)});
+    assert.deepEqual(done, {code: 0});
+    assert.equal(tracker.state.conversationId, CONV);
+    assert.equal(tracker.state.result.status, 'SUCCESS');
+    assert.equal(readFileSync(streamPath, 'utf8').trim().split('\n').length, lines.length, '흐름 기록 파일에 그대로 쌓인다');
+    assert.equal(calls[0].opts.cwd, dir);
+    const killed = [];
+    const hang = (exe) => { const c = new EventEmitter(); c.stdout = new PassThrough(); c.stderr = new PassThrough(); c.kill = () => killed.push(exe); return c; };
+    const late = await runAgyConversation({exe: 'agy-x', args: [], projectDir: dir, streamPath, tracker: createGeminiTracker(), log: (s) => logs.push(s), limitMs: 20, spawnImpl: hang});
+    assert.deepEqual(late, {code: 1, timedOut: true});
+    assert.deepEqual(killed, ['agy-x']);
+  } finally { rmSync(dir, {recursive: true, force: true}); }
 });

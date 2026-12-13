@@ -7,7 +7,7 @@ import {tmpdir} from 'node:os';
 import {dirname, join, resolve} from 'node:path';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
-import {BOARD_RELAY_AGY, COMMIT_NOTE_MAX_AGE_MS, NEW_CHAT_MARKER, boardSignature, buildBoard, buildGuide, decideTool, defaultReadCurrent, diagnoseUnread, findRouteCommand, findSlipInText, isFreshCommitNote, isGitCommitCommand, parseHookInput, readActorModel, readCommitModelNote, readWithRetry, reviewSlipOfFile, runHook} from '../model-gate.mjs';
+import {BOARD_RELAY_AGY, COMMIT_NOTE_MAX_AGE_MS, IMPL_CHAT_MARKER, NEW_CHAT_MARKER, boardSignature, buildBoard, buildGuide, decideTool, defaultReadCurrent, diagnoseUnread, findRouteCommand, findSlipInText, isFreshCommitNote, isGitCommitCommand, parseHookInput, readActorModel, readCommitModelNote, readWithRetry, reviewSlipOfFile, runHook} from '../model-gate.mjs';
 import {loadTiers, meetsTier} from '../model-stamp.mjs';
 import {SECTION_TITLES, SLIP_DIR, buildHandoffText, closeSlip, listSlips, readStamps, recordReview, slipStatus, stampsPathOf, writeStamp} from '../route-slip.mjs';
 import {NOTE_DIR, listNotes, openNotes, writeNote} from '../work-note.mjs';
@@ -911,5 +911,123 @@ test('decideTool 5-2: 클로드 Write·Edit도 같은 규칙, runHook이 도장 
     const denied = await runHook(JSON.stringify({session_id: 'S-x', transcript_path: 'x.jsonl', hook_event_name: 'PreToolUse', tool_name: 'Write', tool_input: {file_path: join(dir, SLIP_DIR, 'zz-wd.review.md'), content: 'x'}}), {projectDir: dir, now: NOW, readCurrent: fake('claude', 'sonnet', 'high', 'S-x'), readFirst: fresh});
     assert.equal(denied.code, 2);
     assert.equal(readStamps(slip2.abs).stamps.filter((s) => s.role === 'review').length, 0);
+  } finally { rmSync(dir, {recursive: true, force: true}); }
+});
+
+// ───────── 5-3: 화면 없이 띄운 제미나이 구현 일꾼 — 바꿀 파일 쓰기 때 구현 도장 (2026-12-14 묶음 2-3) ─────────
+function makeImplSlip(dir, name) {
+  const rel = `${SLIP_DIR}/${name}.md`;
+  const text = [
+    '# 길 안내 한 장 · 구현 일꾼 시험', '',
+    ...SECTION_TITLES.map((t) => (t.startsWith('②')
+      ? `## ${t}\n**읽을 파일**: \`scripts/read-only.mjs\`\n\n**바꿀 파일**\n1. \`scripts/a.mjs\` — 새\n2. \`scripts/tests/a.test.mjs\`\n\n**건드리면 안 되는 파일**: \`scripts/never.mjs\`\n`
+      : `## ${t}\n내용\n`)),
+  ].join('\n');
+  writeFileSync(join(dir, rel), text);
+  return {rel, abs: join(dir, rel)};
+}
+
+test('decideTool 5-3: 구현 일꾼 대화(첫 줄 표시+길 안내)가 바꿀 파일을 처음 쓰면 구현 도장, 같은 대화는 통과, 보고 파일은 허용, 목록 밖은 막는다', () => {
+  const dir = makeProject();
+  try {
+    const slip = makeImplSlip(dir, 'zz-impl');
+    const implFirst = () => ({text: `${IMPL_CHAT_MARKER} — 제미나이 Hydrogen (High) 구현 일꾼\n길 안내 한 장: ${slip.rel}\n이 길 안내를 읽고 구현한다.`, compacted: false});
+    const base = {projectDir: dir, tiers, now: NOW, readFirst: implFirst};
+    const hydrogen = fake('gemini', 'hydrogen', 'high', 'G-impl');
+    const target = join(dir, 'scripts', 'a.mjs'); // 윈도우 절대 경로(역슬래시)
+    // 상태 design → 막음(설계 도장 먼저)
+    const design = decideTool(geminiWrite(target, 'G-impl'), {...base, readCurrent: hydrogen});
+    assert.equal(design.action, 'deny');
+    assert.match(design.message, /설계 완료 도장이 없는 길 안내/);
+    writeStamp(slip.abs, stampOf('design', 'ready', 'D-1'));
+    assert.equal(slipStatus(readStamps(slip.abs)), 'ready');
+
+    // ① 바꿀 파일을 처음 쓰면 구현 도장 (절대·상대·슬래시 모두, 쓰기·고치기 모두)
+    const ok = decideTool(geminiWrite(target, 'G-impl'), {...base, readCurrent: hydrogen});
+    assert.equal(ok.action, 'stamp');
+    assert.equal(ok.slipPath, slip.abs);
+    assert.deepEqual([ok.stamp.role, ok.stamp.step, ok.stamp.app, ok.stamp.family, ok.stamp.effort, ok.stamp.session, ok.stamp.via], ['implement', 'start', 'gemini', 'hydrogen', 'high', 'G-impl', 'gemini-hook']);
+    assert.equal(decideTool(geminiWrite('scripts/a.mjs', 'G-impl'), {...base, readCurrent: hydrogen}).action, 'stamp', '상대 경로');
+    assert.equal(decideTool(geminiWrite(target.replace(/\\/g, '/'), 'G-impl', 'edit_file'), {...base, readCurrent: hydrogen}).action, 'stamp', '슬래시 경로·edit_file');
+    // 보고 파일(.impl.md)도 허용
+    const report = decideTool(geminiWrite(join(dir, SLIP_DIR, 'zz-impl.impl.md'), 'G-impl'), {...base, readCurrent: hydrogen});
+    assert.equal(report.action, 'stamp', '보고 파일 쓰기도 허용(첫 쓰기면 도장)');
+
+    // ② 목록 밖 파일은 막음
+    const outside = decideTool(geminiWrite(join(dir, 'scripts', 'other.mjs'), 'G-impl'), {...base, readCurrent: hydrogen});
+    assert.equal(outside.action, 'deny');
+    assert.match(outside.message, /바꿀 파일이 아닙니다/);
+    assert.equal(decideTool(geminiWrite(join(dir, 'scripts', 'never.mjs'), 'G-impl'), {...base, readCurrent: hydrogen}).action, 'deny', '건드리면 안 되는 파일');
+    assert.equal(decideTool(geminiWrite(join(dir, SLIP_DIR, 'zz-impl.stamps.json'), 'G-impl'), {...base, readCurrent: hydrogen}).action, 'deny', '도장 파일은 1·2번이 먼저 막음');
+
+    // ③ 기준 미달: flash·medium, 강도 모자람, 못 읽음
+    const flash = decideTool(geminiWrite(target, 'G-impl'), {...base, readCurrent: fake('gemini', 'flash', 'medium', 'G-impl')});
+    assert.equal(flash.action, 'deny');
+    assert.match(flash.message, /구현/);
+    assert.equal(decideTool(geminiWrite(target, 'G-impl'), {...base, readCurrent: fake('gemini', 'hydrogen', 'medium', 'G-impl')}).action, 'deny', '강도 모자람');
+    assert.equal(decideTool(geminiWrite(target, 'G-impl'), {...base, readCurrent: () => null}).action, 'deny', '못 읽으면 도장을 안 찍는다');
+
+    // ④ 이 대화에 이미 구현 도장이 있으면 통과(도장이 두 번 안 찍힘), 다른 대화(고쳐 쓰기)는 다시 도장
+    writeStamp(slip.abs, {...stampOf('implement', 'start', 'G-impl'), app: 'gemini', family: 'hydrogen', effort: 'high'});
+    assert.equal(slipStatus(readStamps(slip.abs)), 'implemented');
+    assert.equal(decideTool(geminiWrite(target, 'G-impl'), {...base, readCurrent: hydrogen}).action, 'pass');
+    assert.equal(decideTool(geminiWrite(join(dir, SLIP_DIR, 'zz-impl.impl.md'), 'G-impl'), {...base, readCurrent: hydrogen}).action, 'pass');
+    assert.equal(decideTool(geminiWrite(target, 'G-fix'), {...base, readCurrent: fake('gemini', 'hydrogen', 'high', 'G-fix')}).action, 'stamp', '고쳐 쓰기 대화는 새 도장');
+    assert.equal(decideTool(geminiWrite(join(dir, 'scripts', 'other.mjs'), 'G-impl'), {...base, readCurrent: hydrogen}).action, 'deny', '도장이 있어도 목록 밖은 막음');
+
+    // ⑤ 검사가 끝난 뒤에는 구현 일꾼이 못 고친다
+    writeStamp(slip.abs, {...stampOf('review', 'start', 'G-rev'), app: 'gemini', family: 'neon'});
+    recordReview(slip.abs, {findings: 0, design: 0, impl: 0});
+    const reviewed = decideTool(geminiWrite(target, 'G-impl'), {...base, readCurrent: hydrogen});
+    assert.equal(reviewed.action, 'deny');
+    assert.match(reviewed.message, /검사가 끝난 길 안내는 구현 일꾼이 고치지 않습니다/);
+    closeSlip(slip.abs, {});
+    assert.equal(decideTool(geminiWrite(target, 'G-impl'), {...base, readCurrent: hydrogen}).action, 'deny', '닫힌 길 안내도 같음');
+  } finally { rmSync(dir, {recursive: true, force: true}); }
+});
+
+test('decideTool 5-3: 첫 글에 구현 일꾼 표시가 없거나 압축·못 읽음이면, 클로드 쓰기면, 길 안내가 없으면 이 갈래를 타지 않는다(지금 동작 그대로)', () => {
+  const dir = makeProject();
+  try {
+    const slip = makeImplSlip(dir, 'zz-impl2');
+    writeStamp(slip.abs, stampOf('design', 'ready', 'D-1'));
+    const hydrogen = fake('gemini', 'hydrogen', 'high', 'G-impl');
+    const implText = `${IMPL_CHAT_MARKER} — 제미나이 Hydrogen (High) 구현 일꾼\n길 안내 한 장: ${slip.rel}`;
+    const target = join(dir, 'scripts', 'other.mjs'); // 목록 밖 — 5-3이면 deny, 안 타면 pass
+    const run = (readFirst, input = geminiWrite(target, 'G-impl'), readCurrent = hydrogen) => decideTool(input, {projectDir: dir, tiers, now: NOW, readFirst, readCurrent});
+    assert.equal(run(() => ({text: implText, compacted: false})).action, 'deny', '표시가 있으면 5-3');
+    assert.equal(run(() => ({text: `앞 대화에서 이어서\n${implText}`, compacted: false})).action, 'pass', '첫 줄이 표시가 아님');
+    assert.equal(run(() => ({text: `${NEW_CHAT_MARKER} — 검사 글\n길 안내 한 장: ${slip.rel}`, compacted: false})).action, 'pass', '검사 글은 아님');
+    assert.equal(run(() => ({text: implText, compacted: true})).action, 'pass', '압축된 대화');
+    assert.equal(run(() => null).action, 'pass', '첫 글을 못 읽음');
+    assert.equal(run(() => { throw new Error('기록이 깨짐'); }).action, 'pass', '읽다가 던져도 통과(고장 난 훅은 막지 않는다)');
+    assert.equal(run(() => ({text: `${IMPL_CHAT_MARKER} — 길 안내 없는 글`, compacted: false})).action, 'pass', '길 안내를 못 찾음');
+    assert.equal(run(() => ({text: `${IMPL_CHAT_MARKER}\n길 안내 한 장: ${SLIP_DIR}/없는-길-안내.md`, compacted: false})).action, 'pass', '길 안내 파일이 없음');
+    // 클로드 쓰기(agy 아님)는 이 갈래를 안 탄다
+    assert.equal(run(() => ({text: implText, compacted: false}), claudeWrite(target, 'S-now'), fake('claude', 'sonnet', 'high', 'S-now')).action, 'pass', '클로드 Write');
+    // 제미나이 명령 도구는 이 갈래를 안 탄다
+    assert.equal(run(() => ({text: implText, compacted: false}), geminiRun('node x.mjs')).action, 'pass', '명령 도구');
+  } finally { rmSync(dir, {recursive: true, force: true}); }
+});
+
+test('decideTool 5-3: runHook이 구현 도장을 도장 파일에 쓰고(한 번만), 목록 밖 쓰기는 제미나이 deny JSON으로 막는다', async () => {
+  const dir = makeProject();
+  try {
+    const slip = makeImplSlip(dir, 'zz-impl3');
+    writeStamp(slip.abs, stampOf('design', 'ready', 'D-1'));
+    const implFirst = () => ({text: `${IMPL_CHAT_MARKER} — 제미나이 Hydrogen (High) 구현 일꾼\n길 안내 한 장: ${slip.rel}`, compacted: false});
+    const hydrogen = fake('gemini', 'hydrogen', 'high', 'G-impl');
+    const raw = (path) => JSON.stringify({hookEventName: 'PreToolUse', conversationId: 'G-impl', transcriptPath: 'g.jsonl', toolCall: {name: 'write_file', args: {Path: path}}});
+    const res = await runHook(raw(join(dir, 'scripts', 'a.mjs')), {projectDir: dir, now: NOW, readCurrent: hydrogen, readFirst: implFirst});
+    assert.deepEqual([res.stdout, res.stderr, res.code], ['', '', 0]);
+    await runHook(raw(join(dir, 'scripts', 'tests', 'a.test.mjs')), {projectDir: dir, now: NOW, readCurrent: hydrogen, readFirst: implFirst});
+    const stamps = readStamps(slip.abs).stamps.filter((s) => s.role === 'implement');
+    assert.equal(stamps.length, 1, '같은 대화는 도장이 한 번만');
+    assert.deepEqual([stamps[0].app, stamps[0].family, stamps[0].effort, stamps[0].session, stamps[0].via], ['gemini', 'hydrogen', 'high', 'G-impl', 'gemini-hook']);
+    const denied = await runHook(raw(join(dir, 'scripts', 'other.mjs')), {projectDir: dir, now: NOW, readCurrent: hydrogen, readFirst: implFirst});
+    assert.equal(denied.code, 0);
+    const out = JSON.parse(denied.stdout);
+    assert.equal(out.decision, 'deny');
+    assert.match(out.reason, /바꿀 파일이 아닙니다/);
   } finally { rmSync(dir, {recursive: true, force: true}); }
 });

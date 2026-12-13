@@ -136,6 +136,35 @@ export function checkSlipFilled(text) {
 
 export const stampsPathOf = (slipPath) => slipPath.replace(/\.md$/, '.stamps.json');
 const reviewPathOf = (slipPath) => slipPath.replace(/\.md$/, '.review.md');
+// 제미나이 구현 일꾼의 보고 파일(<길 안내>.impl.md, 2026-12-14 묶음 2-3)
+export const implRelOf = (slipRel) => slipRel.replace(/\.md$/, '.impl.md');
+
+// 길 안내 ② 절의 `**바꿀 파일**` 줄부터 `**건드리면 안 되는 파일**` 줄(없으면 절 끝) 앞까지에서, 백틱으로 감싼 경로만 뽑는다(2-3).
+// 경로 모양이고(`/`가 있거나 뿌리 파일) `.stamps.json`이 아닌 것만, 앞의 `./`는 떼고, 나온 순서대로 중복 없이.
+const CHANGEABLE_PATH_RE = /^[A-Za-z0-9._\-/]+\.[A-Za-z0-9]+$/;
+const ROOT_FILES = ['package.json', 'CLAUDE.md', 'AGENTS.md', 'GEMINI.md', '.gitignore'];
+export function pickChangeableFiles(slipText) {
+  const lines = String(slipText ?? '').split(/\r?\n/);
+  const sec = lines.findIndex((l) => /^##\s*②/.test(l.trim()));
+  if (sec < 0) return [];
+  let end = lines.length;
+  for (let i = sec + 1; i < lines.length; i++) if (lines[i].startsWith('## ')) { end = i; break; }
+  const body = lines.slice(sec + 1, end);
+  const from = body.findIndex((l) => l.includes('**바꿀 파일**'));
+  if (from < 0) return [];
+  let to = body.length;
+  for (let i = from + 1; i < body.length; i++) if (body[i].includes('**건드리면 안 되는 파일**')) { to = i; break; }
+  const found = [];
+  for (const m of body.slice(from, to).join('\n').matchAll(/`([^`\n]+)`/g)) {
+    const path = m[1].trim().replace(/^\.\//, '');
+    // 정규식은 `.gitignore`처럼 앞이 비는 이름을 못 맞춘다 — 뿌리 파일 목록에 적힌 이름은 그대로 받는다
+    const shaped = CHANGEABLE_PATH_RE.test(path) || ROOT_FILES.includes(path);
+    if (!shaped || path.endsWith('.stamps.json')) continue;
+    if (!(path.includes('/') || ROOT_FILES.includes(path))) continue;
+    if (!found.includes(path)) found.push(path);
+  }
+  return found;
+}
 
 function emptyDoc(slipPath) {
   return {slip: basename(slipPath), stamps: [], review: null, closed: null};

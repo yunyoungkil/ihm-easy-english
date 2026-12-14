@@ -6,8 +6,8 @@
 //   설정에서 명령·MCP·웹 도구를 막고(deny), 쓰기는 길 안내 ②의 "바꿀 파일"과 보고 파일(<길 안내>.impl.md)만 허락한다.
 //   시험(③의 허용 명령, npm test 포함)은 대화가 끝난 뒤 이 프로그램이 돌린다. 하나라도 실패하면 고쳐 쓰기 대화를 딱 1번만 더 띄운다.
 //   구현 도장은 바꿀 파일을 처음 쓰는 순간 문지기(model-gate.mjs 5-3번)가 찍는다(첫 글 첫 줄이 IMPL_CHAT_MARKER일 때만).
-//   끝난 뒤 바뀐 파일을 대조해 바꿀 파일·보고 파일·도장 파일 말고 바뀐 것은, 띄우기 전에 깨끗했던 것만 되돌린다(이미 바뀌어 있던 파일은 알리기만).
-// 종료 코드: 0 = 시험 모두 통과 + 구현 도장 1개 이상 + 되돌린·알림 파일 없음 / 1 = 그 밖의 실패 / 2 = 띄우지 않음 / 3 = 클로드 차례·멈춤 보고.
+//   끝난 뒤 바뀐 파일을 대조해 바꿀 파일·보고 파일·도장 파일 말고 일꾼 밖에서 바뀐 것은 되돌리지 않고 알리기만 한다(bug-20261214-8).
+// 종료 코드: 0 = 시험 모두 통과 + 구현 도장 1개 이상 / 1 = 그 밖의 실패 / 2 = 띄우지 않음 / 3 = 클로드 차례·멈춤 보고.
 import {spawn} from 'node:child_process';
 import {randomUUID} from 'node:crypto';
 import {existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync} from 'node:fs';
@@ -19,7 +19,7 @@ import {SLIP_DIR, implRelOf, pickChangeableFiles, readStamps, resolveSlip, slipS
 import {loadTiers} from './model-stamp.mjs';
 import {pickEngine, readAgyTank, readTanks, recordDelegationRun, updateTankCache} from './ai-split.mjs';
 import {
-  classifyChanges, createGeminiTracker, defaultFindAgy, defaultRevert, defaultRunCommand, geminiWriteAllow, pickSectionThreeCommands, revertUnexpected,
+  classifyChanges, createGeminiTracker, defaultFindAgy, defaultRunCommand, geminiWriteAllow, pickSectionThreeCommands,
   runAgyConversation, runSectionThree, snapshotChanges,
 } from './review-run.mjs';
 
@@ -103,7 +103,7 @@ const sumOrNull = (list) => {
 export async function runImpl(argv, {
   projectDir = REPO_DIR, log = console.log, spawnImpl = spawn, findAgy = defaultFindAgy,
   logDir = join(tmpdir(), 'ihm-impl-runs'), readTanksImpl = readTanks, readGeminiTank = readAgyTank,
-  runCommandImpl = defaultRunCommand, revertImpl = defaultRevert, now = () => new Date(), timeoutMs = null,
+  runCommandImpl = defaultRunCommand, now = () => new Date(), timeoutMs = null,
 } = {}) {
   const dryRun = argv.includes('--dry-run');
   const slipArg = argv.find((a) => !a.startsWith('--'));
@@ -198,8 +198,7 @@ export async function runImpl(argv, {
   const settingsPath = join(settingsDir, 'settings.json');
   writeFileSync(settingsPath, `${JSON.stringify(buildGeminiImplSettings({absPaths}), null, 2)}\n`, 'utf8');
   const convs = [];
-  const revertedAll = [];
-  const alertAll = [];
+  const unexpectedAll = [];
   const changedAll = [];
   const streamPaths = [];
   const reportSig = existsSync(implAbs) ? String(statSync(implAbs).mtimeMs) : null;
@@ -218,13 +217,11 @@ export async function runImpl(argv, {
     const run = await runAgyConversation({exe, args, projectDir, streamPath, tracker, log, limitMs, spawnImpl});
     const after = snapshotChanges(projectDir);
     const changes = classifyChanges(before, after, {reviewRel: implRel, stampsRel, extraExpected: files});
-    const undone = revertUnexpected({before, after, unexpected: changes.unexpected, projectDir, revertImpl});
     const t = tracker.state;
     const stamps = t.conversationId ? readStamps(slip).stamps.filter((s) => s.role === 'implement' && s.session === t.conversationId) : [];
-    revertedAll.push(...undone.reverted);
-    alertAll.push(...undone.alertOnly);
+    for (const p of changes.unexpected) if (!unexpectedAll.includes(p)) unexpectedAll.push(p);
     for (const p of changes.expected) if (!changedAll.includes(p)) changedAll.push(p);
-    const conv = {n, run, t, stamps, changes, undone};
+    const conv = {n, run, t, stamps, changes};
     convs.push(conv);
     return conv;
   }
@@ -274,15 +271,14 @@ export async function runImpl(argv, {
   log(`구현 도장: ${stampList.length ? stampList.map((s) => `${ENGINE_LABEL[s.app] ?? s.app} ${s.family} · ${s.effort}(대화 ${String(s.session).slice(0, 8)})`).join(' / ') : '안 찍힘'}`);
   log(`바뀐 파일: ${changedAll.join(', ') || '없음'}`);
   log(`막힌 호출: ${errors.length}건${errors.length ? ` (${errors.slice(0, 5).join(' / ')})` : ''}`);
-  if (revertedAll.length) log(`예상 밖으로 바뀌어 되돌린 파일(띄우기 전에 깨끗했던 것): ${revertedAll.join(', ')}`);
-  if (alertAll.length) log(`⚠ 되돌리지 않고 알림(띄우기 전부터 바뀌어 있던 파일 등) — 메인이 내용을 보고 판단: ${alertAll.join(', ')}`);
+  if (unexpectedAll.length) log(`⚠ 일꾼 밖에서 바뀐 파일(되돌리지 않음 — 메인·자동 일이 바꾼 것으로 봄) — 메인이 내용을 보고 판단: ${unexpectedAll.join(', ')}`);
   log(`시험 결과: ${sect ? testLine(sect) : '돌리지 않음'}`);
   log(`보고 파일: ${implRel} · 첫 줄: ${reportFirst ?? '없음(이번 대화가 쓰지 않음)'}`);
   for (const p of streamPaths) log(`흐름 기록: ${p}`);
 
   const reportDone = Boolean(reportFirst && /^구현\s*끝/.test(reportFirst));
   if (!stopped && !broken && !timedOut && !reportDone) log('⚠ 보고 파일 첫 줄이 `구현 끝`이 아닙니다(이번 실행이 쓰지 않았거나 다른 글) — 성공으로 치지 않습니다');
-  const ok = Boolean(!timedOut && !stopped && !broken && reportDone && sect?.allOk && stampList.length >= 1 && revertedAll.length === 0 && alertAll.length === 0);
+  const ok = Boolean(!timedOut && !stopped && !broken && reportDone && sect?.allOk && stampList.length >= 1);
   const code = stopped ? 3 : ok ? 0 : 1;
   if (stopped) log(`멈춤 보고: ${short(stopped, 200)} — ${NEXT_ROAD(slipRel)}`);
   else if (!ok) log(NEXT_ROAD(slipRel));

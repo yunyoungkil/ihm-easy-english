@@ -3763,9 +3763,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-14T20:12:27+09:00",
+      "evidence": "12/14 20시 원인: 400px에서 서랍(최소 폭 400px)이 지도 칸 폭을 0으로 줄일 때 머메이드(흐름 탭 전환 시)·마크맵(자동 그리기, CDN 약 9초 뒤)이 폭 0 칸에 그려 translate(NaN). 수리 db79574a: 폭이 생긴 뒤 그리기(whenWide), 마크맵은 손으로 그리기+준비 끝 뒤. 재현 스크립트(Playwright 400px, 13초 대기): 메모함 전체 15→0줄·관리 코드 칸 18→0줄, 서랍 연 채 흐름 탭 전환 후 닫으면 순서도 그려짐(화면 확인), PC 1280 마인드맵 17개 정상·NaN 0, 지도 시험 46 통과",
       "route": "now",
       "comments": [
         {
@@ -3812,9 +3812,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-14T20:21:48+09:00",
+      "evidence": "12/14 길 안내 2026-12-14-split-pick-expiring(제미나이 Hydrogen 구현, 3.3분): review-run·impl-run에서 되돌리기(revertUnexpected·defaultRevert) 제거, 일꾼 밖 파일은 '⚠ 일꾼 밖에서 바뀐 파일(되돌리지 않음…' 알림 한 줄만, 성공 판정에서 뺌. 시험 review-run·impl-run(밖 파일이 그대로 남고 종료 코드 성공) 통과, npm test 실패 0",
       "route": "now",
       "comments": [
         {
@@ -4012,6 +4012,16 @@
           "text": "대표님이 하실 일: 서랍에서 찾던 카드를 못 찾거나 헷갈린 적이 있으면 한 줄만 남겨 주세요. 없으면 그대로 둡니다. 실측(12/14): 카드 34장(조건 '30~50장'에 들어옴), 같은 출처가 겹친 카드 0장. 조건의 나머지 절반('검색으로도 헷갈릴 때')은 아직 증거가 없어 무거운 장치(넣기 전 중복 알림·자동 합치기)는 만들지 않는 것을 추천합니다. 다음 검토: 50장이 되거나 12/28.",
           "by": "AI",
           "at": "2026-12-14T19:45:20+09:00"
+        }
+      ]
+    },
+    "todo-cleanup-28fa210dfe": {
+      "title": "정리 후보: 오늘 브리핑 수집 끝 표시(briefing-collect.json) 지도 보강",
+      "comments": [
+        {
+          "text": "처리했습니다(db79574a): S-검수 단계의 읽는 데이터에 이 파일을 올렸습니다(두 번째 PC가 이걸 보고 다시 모으지 않음). 지도 정리 후보 0.",
+          "by": "AI",
+          "at": "2026-12-14T20:12:33+09:00"
         }
       ]
     }

@@ -173,6 +173,69 @@ test('pickEngine 표: 실측·여유·동점·경계·검사 반대쪽·둘 다 
   assert.throws(() => pickEngine({role: 'review', implementer: 'both', tanks: ok, tiers}));
 });
 
+test('pickEngine(시간당 남는 몫): 다시 채워지기 전에 버려질 몫이 큰 쪽을 먼저 고른다', () => {
+  const now = new Date('2026-12-14T10:00:00.000Z');
+  const inHours = (h) => new Date(now.getTime() + h * 3600000).toISOString();
+  // (가) 12/14 실측 꼴: 클로드 weekUsed 0.42·9시간 뒤·5시간 0.5, 제미나이 0.14·6일 뒤·0.06 → 구현·조사 모두 클로드
+  const real1214 = {
+    claude: tank(0.42, 0.5, {weekResetsAt: inHours(9)}),
+    gemini: tank(0.14, 0.06, {weekResetsAt: inHours(6 * 24)}),
+  };
+  const imp = pickEngine({role: 'implement', tanks: real1214, tiers, now});
+  assert.equal(imp.engine, 'claude');
+  assert.match(imp.reason, /다시 채워지기 전 시간당 남는 몫 클로드 6\.4% · 제미나이 0\.6%/);
+  const res = pickEngine({role: 'research', tanks: real1214, tiers, now});
+  assert.equal(res.engine, 'claude');
+  assert.match(res.reason, /다시 채워지기 전 시간당 남는 몫 제미나이 0\.6% · 클로드 6\.4%/);
+
+  // (나) 한쪽에 weekResetsAt이 없으면 옛 규칙(주간 낮은 쪽)이고 시간당 남는 몫 문구가 붙지 않는다
+  const missingReset = {
+    claude: tank(0.42, 0.5, {weekResetsAt: inHours(9)}),
+    gemini: tank(0.14, 0.06),
+  };
+  const fallback = pickEngine({role: 'implement', tanks: missingReset, tiers, now});
+  assert.equal(fallback.engine, 'gemini');
+  assert.ok(!fallback.reason.includes('시간당 남는 몫'));
+
+  // (다) rate가 큰 쪽이라도 5시간 0.85면 빠짐
+  const fiveBlocked = {
+    claude: tank(0.42, 0.85, {weekResetsAt: inHours(9)}),
+    gemini: tank(0.14, 0.06, {weekResetsAt: inHours(6 * 24)}),
+  };
+  assert.equal(pickEngine({role: 'implement', tanks: fiveBlocked, tiers, now}).engine, 'gemini');
+
+  // (라) 같은 채워짐 시각이면 옛 규칙과 같은 순서(주간 낮은 쪽 → 5시간 낮은 쪽 → 기본 순서)
+  const sameReset = inHours(24);
+  assert.equal(pickEngine({
+    role: 'implement',
+    tanks: {claude: tank(0.3, 0.1, {weekResetsAt: sameReset}), gemini: tank(0.5, 0.1, {weekResetsAt: sameReset})},
+    tiers,
+    now,
+  }).engine, 'claude');
+  assert.equal(pickEngine({
+    role: 'implement',
+    tanks: {claude: tank(0.4, 0.5, {weekResetsAt: sameReset}), gemini: tank(0.4, 0.2, {weekResetsAt: sameReset})},
+    tiers,
+    now,
+  }).engine, 'gemini');
+  assert.equal(pickEngine({
+    role: 'research',
+    tanks: {claude: tank(0.4, 0.2, {weekResetsAt: sameReset}), gemini: tank(0.4, 0.2, {weekResetsAt: sameReset})},
+    tiers,
+    now,
+  }).engine, 'gemini');
+
+  // 채워지기까지 1시간 아래는 1시간으로 묶어 계산한다
+  const underOneHour = pickEngine({
+    role: 'implement',
+    tanks: {claude: tank(0.5, 0.1, {weekResetsAt: inHours(0.2)}), gemini: tank(0.1, 0.1, {weekResetsAt: inHours(2)})},
+    tiers,
+    now,
+  });
+  assert.equal(underOneHour.engine, 'claude');
+  assert.match(underOneHour.reason, /클로드 50\.0% · 제미나이 45\.0%/);
+});
+
 test('readTanks: 10분 저장소·force·읽기가 던져도 그쪽만 모름', async () => {
   await withTmp(async (dir) => {
     let c = 0;

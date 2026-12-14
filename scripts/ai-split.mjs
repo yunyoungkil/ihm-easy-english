@@ -1,6 +1,6 @@
-// 클로드·제미나이 두 통(주간·5시간 한도) 남은 양 읽기 · 덜 쓴 쪽에 맡기는 규칙 · 맡긴 일 기록 · 브리핑 한 줄
-// (2026-12-14 대표님 결정 · 논의 2026-12-14-plan-claude-runs-gemini-review 묶음 1 · 길 안내 2026-12-14-split-1-quota-rule).
-// 왜: 메인 대화 하나에서 설계하고, 구현·검사·조사는 주간 몫을 덜 쓴 쪽 AI에 맡긴다. 이 파일은 그 바닥만 만든다
+// 클로드·제미나이 두 통(주간·5시간 한도) 남은 양 읽기 · 다시 채워지기 전에 버려질 몫이 큰 쪽에 맡기는 규칙 · 맡긴 일 기록 · 브리핑 한 줄
+// (2026-12-14 대표님 결정 · 논의 2026-12-14-plan-claude-runs-gemini-review 묶음 1 · 길 안내 2026-12-14-split-1-quota-rule · 2026-12-14-split-pick-expiring).
+// 왜: 메인 대화 하나에서 설계하고, 구현·검사·조사는 다시 채워지기 전에 버려질 몫(시간당 남는 몫)이 큰 쪽 AI에 맡긴다. 이 파일은 그 바닥만 만든다
 //     (남은 양 읽기 → 누구에게 줄지 고르는 순수 함수 → 맡긴 일 기록 + 브리핑 한 줄). 제미나이를 실제로 띄우는 길은 만들지 않는다.
 //   node scripts/ai-split.mjs status [--fresh] | pick --role=… | start … | end <id> | list [--days=7]
 // 모든 값은 "쓴 비율(0~1)"로 맞춘다. 못 읽은 값은 0으로 채우지 않고 "모름"으로 둔다.
@@ -275,7 +275,11 @@ function labelOf(tiers, role, engine) {
   return tiers?.reviewer?.[engine === 'gemini' ? 'claude-out' : 'gemini-out']?.label ?? null;
 }
 
-export function pickEngine({role, tanks, implementer = null, tiers, rules = SPLIT_RULES} = {}) {
+const MS_PER_HOUR = 3600000; // allow-literal: 1시간 밀리초
+const MIN_RESET_HOURS = 1; // allow-literal: 채워지기까지 1시간 아래는 1시간으로 묶어 0으로 나눔·폭주를 막는다
+const RATE_TIE_EPS = 1e-9; // allow-literal: 시간당 남는 몫 부동소수 오차 범위 안은 동점으로 본다
+
+export function pickEngine({role, tanks, implementer = null, tiers, rules = SPLIT_RULES, now = new Date()} = {}) {
   if (!ROLES.includes(role)) throw new Error(`일 종류는 ${ROLES.join('·')} 중 하나여야 합니다(받은 값: ${role})`);
   if (role === 'review' && !['claude', 'gemini'].includes(implementer)) throw new Error('검사는 구현한 회사(implementer: claude|gemini)를 알아야 반대쪽을 고를 수 있습니다');
   const order = role === 'review' ? [implementer === 'claude' ? 'gemini' : 'claude'] : DEFAULT_ORDER[role];
@@ -297,16 +301,36 @@ export function pickEngine({role, tanks, implementer = null, tiers, rules = SPLI
   };
   const ok = states.filter((s) => s.state === 'ok');
   if (ok.length) {
-    const key = (s) => {
-      const t = tanks[s.engine];
-      return [isNum(t.weekUsed) ? t.weekUsed : Infinity, isNum(t.fiveHourUsed) ? t.fiveHourUsed : Infinity];
+    const nowMs = (now instanceof Date ? now : new Date(now)).getTime();
+    const rateOf = (s) => {
+      const t = tanks?.[s.engine];
+      if (!isNum(t?.weekUsed) || typeof t?.weekResetsAt !== 'string') return null;
+      const resetMs = Date.parse(t.weekResetsAt);
+      if (!Number.isFinite(resetMs) || !Number.isFinite(nowMs)) return null;
+      const hoursLeft = Math.max((resetMs - nowMs) / MS_PER_HOUR, MIN_RESET_HOURS);
+      return (1 - t.weekUsed) / hoursLeft;
     };
+    const rates = ok.length > 1 ? ok.map((s) => ({engine: s.engine, rate: rateOf(s)})) : null;
+    const useRate = Boolean(rates && rates.every((r) => r.rate !== null));
+    const rateMap = useRate ? new Map(rates.map((r) => [r.engine, r.rate])) : null;
+    const weekOf = (s) => (isNum(tanks?.[s.engine]?.weekUsed) ? tanks[s.engine].weekUsed : Infinity);
+    const fiveOf = (s) => (isNum(tanks?.[s.engine]?.fiveHourUsed) ? tanks[s.engine].fiveHourUsed : Infinity);
     const best = [...ok].sort((a, b) => {
-      const [aw, af] = key(a);
-      const [bw, bf] = key(b);
-      return aw - bw || af - bf || order.indexOf(a.engine) - order.indexOf(b.engine);
+      if (useRate) {
+        const diffRate = rateMap.get(b.engine) - rateMap.get(a.engine);
+        if (Math.abs(diffRate) > RATE_TIE_EPS) return diffRate;
+      } else {
+        const wDiff = weekOf(a) === weekOf(b) ? 0 : weekOf(a) - weekOf(b);
+        if (wDiff) return wDiff;
+      }
+      const fDiff = fiveOf(a) === fiveOf(b) ? 0 : fiveOf(a) - fiveOf(b);
+      if (fDiff) return fDiff;
+      return order.indexOf(a.engine) - order.indexOf(b.engine);
     })[0];
-    return finish(best.engine, {reason: `${roleLabel} → ${ENGINE_LABEL[best.engine]}: ${summary}`});
+    const rateText = useRate
+      ? ` · 다시 채워지기 전 시간당 남는 몫 ${rates.map((r) => `${ENGINE_LABEL[r.engine]} ${(r.rate * 100).toFixed(1)}%`).join(' · ')}`
+      : '';
+    return finish(best.engine, {reason: `${roleLabel} → ${ENGINE_LABEL[best.engine]}: ${summary}${rateText}`});
   }
   const unknown = states.filter((s) => s.state === 'unknown');
   if (unknown.length) {
@@ -360,7 +384,7 @@ const diff = (after, before) => (isNum(after) && isNum(before) ? round4(after - 
 const deltaOf = (after, before) => ({fiveHourUsed: diff(after?.fiveHourUsed, before?.fiveHourUsed), weekUsed: diff(after?.weekUsed, before?.weekUsed)});
 
 export function startDelegation({projectDir, role, task, implementer = null, engine = null, why = null, slip = null, tanks, tiers, now = new Date(), pc = os.hostname()}) {
-  const pick = pickEngine({role, tanks, implementer, tiers});
+  const pick = pickEngine({role, tanks, implementer, tiers, now});
   if (engine && !['claude', 'gemini'].includes(engine)) throw new Error('engine은 claude 또는 gemini여야 합니다');
   if (pick.wait && !engine) return {recorded: false, pick};
   const chosen = engine ?? pick.engine;
@@ -452,7 +476,7 @@ export function splitBriefingLine({projectDir, now = new Date(), tiers, rules = 
       }
     }
     try {
-      const pick = pickEngine({role: 'implement', tanks: cache, tiers: usable});
+      const pick = pickEngine({role: 'implement', tanks: cache, tiers: usable, rules, now});
       text += pick.wait
         ? ` → 둘 다 막힘${pick.resumeAt ? `, ${kstShort(pick.resumeAt)}까지 기다림` : ''}`
         : (usable ? ` → 새 구현은 ${ENGINE_LABEL[pick.engine]}` : '');

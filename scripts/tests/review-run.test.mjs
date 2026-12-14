@@ -15,7 +15,7 @@ import {SLIP_DIR, readStamps, writeStamp} from '../route-slip.mjs';
 import {
   GEMINI_REVIEW_MODEL, REVIEW_EFFORT, REVIEW_FAMILY, REVIEW_MODEL, allowedTools, buildGeminiReviewArgs, buildGeminiReviewPrompt, buildGeminiReviewSettings,
   buildReviewArgs, buildReviewInput, buildReviewPrompt, classifyChanges, createGeminiTracker, createStreamTracker, defaultRunCommand, findClaudeExe,
-  geminiWriteAllow, parseReviewHeadline, pickSectionThreeCommands, readyForReview, reviewRelOf, revertUnexpected, runAgyConversation, runReview, runSectionThree,
+  geminiWriteAllow, parseReviewHeadline, pickSectionThreeCommands, readyForReview, reviewRelOf, runAgyConversation, runReview, runSectionThree,
 } from '../review-run.mjs';
 
 const repoDir = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -463,21 +463,6 @@ test('createGeminiTracker({watchWrites: true}): 바꿀 파일 쓰기 DONE만 sta
   assert.ok(!plainEvents.some((e) => e.startsWith('✔ 파일 쓰기:')));
 });
 
-test('revertUnexpected: 띄우기 전에 깨끗했던 파일만 되돌리고(추적은 checkout·새 파일은 지움), 이미 바뀌어 있던 파일은 알리기만 한다', () => {
-  const before = new Map([['dirty.txt', ' M|1']]);
-  const after = new Map([['dirty.txt', ' M|2'], ['tracked.txt', ' M|5'], ['fresh.txt', '??|6'], ['../escape.txt', '??|7']]);
-  const calls = [];
-  const out = revertUnexpected({before, after, unexpected: ['dirty.txt', 'tracked.txt', 'fresh.txt', '../escape.txt'], projectDir: 'P', revertImpl: (a) => { calls.push(a); return {ok: true}; }});
-  assert.deepEqual(calls, [{path: 'tracked.txt', untracked: false, projectDir: 'P'}, {path: 'fresh.txt', untracked: true, projectDir: 'P'}]);
-  assert.deepEqual(out.reverted, ['tracked.txt', 'fresh.txt']);
-  assert.equal(out.alertOnly[0], 'dirty.txt');
-  assert.match(out.alertOnly[1], /^\.\.\/escape\.txt \(경로가 이상해/);
-  const bad = revertUnexpected({before: new Map(), after: new Map([['a.txt', ' M|1'], ['b.txt', ' M|1']]), unexpected: ['a.txt', 'b.txt'], projectDir: 'P', revertImpl: ({path}) => { if (path === 'a.txt') return {ok: false, error: '막힘'}; throw new Error('던짐'); }});
-  assert.deepEqual(bad.reverted, []);
-  assert.match(bad.alertOnly[0], /a\.txt \(되돌리기 실패: 막힘\)/);
-  assert.match(bad.alertOnly[1], /b\.txt \(되돌리기 실패: 던짐\)/);
-});
-
 // 제미나이 길 흐름 시험(가짜 agy·가짜 명령 실행기·임시 git 저장소). 진짜 agy·npm test는 돌리지 않는다.
 const CONV = 'conv-7777-aaaa-bbbb';
 const GEM_REVIEW_REL = reviewRelOf(SLIP_REL);
@@ -640,7 +625,7 @@ test('runReview 제미나이 길: 결과 파일 첫 줄이 깨지면 마감하�
   });
 });
 
-test('runReview 제미나이 길: 검사 대화가 밖 파일을 바꾸면 깨끗했던 파일은 되돌리고(새 파일은 지움), 이미 바뀌어 있던 파일은 그대로 두고 알리며 1', async () => {
+test('runReview 제미나이 길: 일꾼 밖에서 파일이 바뀌어도 되돌리거나 지우지 않고 알림만 찍고, 검사 성공이면 종료 0', async () => {
   await withGemTmp(async (dir, logDir) => {
     makeGitRepo(dir);
     makeSlip(dir, [['design', 'ready'], ['implement', 'start']]);
@@ -657,19 +642,19 @@ test('runReview 제미나이 길: 검사 대화가 밖 파일을 바꾸면 깨�
       }}),
     });
     const text = logs.join('\n');
-    assert.equal(code, 1, text);
-    assert.equal(readFileSync(join(dir, 'a.txt'), 'utf8'), 'a0', '내용이 원래대로');
-    assert.ok(!existsSync(join(dir, 'new.txt')), '새 파일은 지워졌다');
-    assert.ok(!existsSync(join(dir, '한글이름.txt')), '한글 이름 새 파일도 지워졌다');
-    assert.match(text, /되돌린 파일.*한글이름\.txt/);
-    assert.equal(readFileSync(join(dir, 'b.txt'), 'utf8'), 'b-검사가 또 고침', '이미 바뀌어 있던 파일은 건드리지 않았다');
-    assert.match(text, /되돌린 파일.*a\.txt/);
-    assert.match(text, /되돌린 파일.*new\.txt/);
-    assert.match(text, /되돌리지 않고 알림.*b\.txt/);
+    assert.equal(code, 0, text);
+    assert.equal(readFileSync(join(dir, 'a.txt'), 'utf8'), 'a-검사가 몰래 고침', '추적 파일도 되돌리지 않는다');
+    assert.ok(existsSync(join(dir, 'new.txt')), '새 파일도 그대로 남는다');
+    assert.ok(existsSync(join(dir, '한글이름.txt')), '한글 이름 새 파일도 그대로 남는다');
+    assert.equal(readFileSync(join(dir, 'b.txt'), 'utf8'), 'b-검사가 또 고침', '이미 바뀌어 있던 파일도 건드리지 않는다');
+    assert.match(text, /⚠ 일꾼 밖에서 바뀐 파일\(되돌리지 않음 — 메인·자동 일이 바꾼 것으로 봄\) — 메인이 내용을 보고 판단: .*a\.txt/);
+    assert.match(text, /⚠ 일꾼 밖에서 바뀐 파일\(되돌리지 않음 — 메인·자동 일이 바꾼 것으로 봄\) — 메인이 내용을 보고 판단: .*new\.txt/);
+    assert.match(text, /⚠ 일꾼 밖에서 바뀐 파일\(되돌리지 않음 — 메인·자동 일이 바꾼 것으로 봄\) — 메인이 내용을 보고 판단: .*한글이름\.txt/);
+    assert.match(text, /⚠ 일꾼 밖에서 바뀐 파일\(되돌리지 않음 — 메인·자동 일이 바꾼 것으로 봄\) — 메인이 내용을 보고 판단: .*b\.txt/);
     assert.ok(existsSync(join(dir, SLIP_REL.replace(/\.md$/, '.review-input.md'))), '재료 파일은 예상한 파일이라 남는다');
     assert.ok(existsSync(join(dir, GEM_REVIEW_REL)), '결과 파일도 남는다');
-    assert.equal(readStamps(join(dir, SLIP_REL)).review.findings, 0, '마감은 적혔다(실패는 밖 파일 때문)');
-    assert.match(text, /다음 길:/);
+    assert.equal(readStamps(join(dir, SLIP_REL)).review.findings, 0, '마감은 적혔다');
+    assert.ok(!text.includes('다음 길:'), '성공이므로 다음 길 안내가 없다');
   });
 });
 

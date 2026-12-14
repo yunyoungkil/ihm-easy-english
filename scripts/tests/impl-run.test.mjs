@@ -116,7 +116,7 @@ function fakeRunCommand(ran, npmCodes = [0]) {
 }
 const baseOpts = (dir, logDir, logs, extra = {}) => ({
   projectDir: dir, log: (s) => logs.push(s), logDir, now: NOW, readTanksImpl: geminiTurnTanks, readGeminiTank: gemRead,
-  findAgy: () => 'C:/fake/agy.exe', runCommandImpl: fakeRunCommand([]), ...extra, // 되돌리기는 기본(진짜 git/지우기)을 쓰되 임시 폴더 안에서만 돈다
+  findAgy: () => 'C:/fake/agy.exe', runCommandImpl: fakeRunCommand([]), ...extra,
 });
 const run = (args, opts) => runImpl(args, opts);
 
@@ -371,7 +371,7 @@ test('runImpl ④: 보고 파일 첫 줄이 `멈춤:`이면 시험도 고쳐 쓰
   });
 });
 
-test('runImpl ⑤: 구현 대화가 밖 파일을 바꾸면 깨끗했던 파일은 되돌리고(새 파일은 지움), 이미 바뀌어 있던 파일은 그대로 두고 알리며 종료 1', async () => {
+test('runImpl ⑤: 일꾼 밖에서 파일이 바뀌어도 되돌리거나 지우지 않고 알림만 찍고, 시험 통과·도장 있음이면 종료 0', async () => {
   await withImplTmp(async (dir, logDir) => {
     makeGitRepo(dir);
     writeFileSync(join(dir, 'b.txt'), 'b-사람이 먼저 바꿈', 'utf8'); // 띄우기 전부터 바뀌어 있던 파일
@@ -385,16 +385,16 @@ test('runImpl ⑤: 구현 대화가 밖 파일을 바꾸면 깨끗했던 파일�
       }})}], []),
     }));
     const text = logs.join('\n');
-    assert.equal(code, 1, text);
-    assert.equal(readFileSync(join(dir, 'a.txt'), 'utf8'), 'a0', '내용이 원래대로');
-    assert.ok(!existsSync(join(dir, 'new.txt')), '새 파일은 지워졌다');
-    assert.equal(readFileSync(join(dir, 'b.txt'), 'utf8'), 'b-일꾼이 또 고침', '이미 바뀌어 있던 파일은 건드리지 않았다');
-    assert.match(text, /되돌린 파일.*a\.txt/);
-    assert.match(text, /되돌린 파일.*new\.txt/);
-    assert.match(text, /되돌리지 않고 알림.*b\.txt/);
+    assert.equal(code, 0, text);
+    assert.equal(readFileSync(join(dir, 'a.txt'), 'utf8'), 'a-일꾼이 몰래 고침', '추적 파일도 되돌리지 않는다');
+    assert.ok(existsSync(join(dir, 'new.txt')), '새 파일도 그대로 남는다');
+    assert.equal(readFileSync(join(dir, 'b.txt'), 'utf8'), 'b-일꾼이 또 고침', '이미 바뀌어 있던 파일도 건드리지 않았다');
+    assert.match(text, /⚠ 일꾼 밖에서 바뀐 파일\(되돌리지 않음 — 메인·자동 일이 바꾼 것으로 봄\) — 메인이 내용을 보고 판단: .*a\.txt/);
+    assert.match(text, /⚠ 일꾼 밖에서 바뀐 파일\(되돌리지 않음 — 메인·자동 일이 바꾼 것으로 봄\) — 메인이 내용을 보고 판단: .*new\.txt/);
+    assert.match(text, /⚠ 일꾼 밖에서 바뀐 파일\(되돌리지 않음 — 메인·자동 일이 바꾼 것으로 봄\) — 메인이 내용을 보고 판단: .*b\.txt/);
     assert.ok(existsSync(join(dir, 'scripts', 'a.mjs')), '바꿀 파일은 남는다');
     assert.ok(existsSync(join(dir, IMPL_REL)), '보고 파일도 남는다');
-    assert.match(text, /다음 길:/);
+    assert.ok(!text.includes('다음 길:'), '성공이므로 다음 길 안내가 없다');
   });
 });
 

@@ -1,0 +1,29 @@
+{
+  "slip": "2026-12-14-split-pick-expiring.md",
+  "stamps": [
+    {
+      "role": "design",
+      "step": "ready",
+      "app": "claude",
+      "family": "opus",
+      "effort": "xhigh",
+      "model": "claude-opus-5-5",
+      "session": "65b16ae1-9a68-48da-8d0e-435e27750b10",
+      "at": "2026-12-14T11:14:20.037Z",
+      "via": "claude-hook"
+    },
+    {
+      "role": "implement",
+      "step": "start",
+      "app": "gemini",
+      "family": "hydrogen",
+      "effort": "high",
+      "model": "gemini-4-hydrogen-high",
+      "session": "7736486a-7ebe-43db-8e9f-3a0ce421e75a",
+      "at": "2026-12-14T11:16:48.657Z",
+      "via": "gemini-hook"
+    }
+  ],
+  "review": null,
+  "closed": null
+}

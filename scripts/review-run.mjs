@@ -11,12 +11,12 @@
 //   화면 없는 agy는 명령 허락을 물을 수 없어 대화가 끝나므로 설정에서 명령·MCP·웹 도구를 막고(deny), 읽기와 결과 파일 쓰기만 한다.
 //   ③의 시험 명령은 이 프로그램이 미리 돌려 "검사 재료" 파일(<길 안내>.review-input.md)에 넣는다(허용 목록 명령만).
 //   검사 도장은 결과 파일을 쓰는 순간 문지기(model-gate.mjs 5-2번)가 찍고, 검사 마감은 이 프로그램이 결과 파일 첫 줄로 적는다.
-//   끝난 뒤 바뀐 파일을 대조해 띄우기 전에 깨끗했던 파일만 되돌린다(이미 바뀌어 있던 파일은 알리기만).
+//   끝난 뒤 바뀐 파일을 대조해 일꾼 밖에서 바뀐 파일은 되돌리지 않고 알리기만 한다(bug-20261214-8).
 import {spawn, spawnSync} from 'node:child_process';
 import {randomUUID} from 'node:crypto';
-import {existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, unlinkSync, writeFileSync, appendFileSync} from 'node:fs';
+import {existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync, appendFileSync} from 'node:fs';
 import {homedir, tmpdir} from 'node:os';
-import {basename, dirname, isAbsolute, join, resolve} from 'node:path';
+import {basename, dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {SLIP_DIR, buildHandoffText, readStamps, recordReview, resolveSlip, slipStatus, stampsPathOf} from './route-slip.mjs';
 import {loadTiers} from './model-stamp.mjs';
@@ -340,7 +340,7 @@ export function buildGeminiReviewPrompt({slipRel, tiers, inputRel}) {
     `- 길 안내를 처음부터 끝까지 읽는다. ③의 시험은 띄우는 프로그램이 미리 돌려 둔 출력이 ${inputRel}에 있다 — 그 출력 줄을 결과 파일에 그대로 옮겨 적는다. 바뀐 코드는 같은 파일의 커밋 목록을 보고 파일을 직접 읽는다.`,
     '- 문제는 안전선 위반·실제 오류·데이터 끊김의 증거가 있을 때만 적는다. 문제마다 근거와 "설계 탓"·"구현 탓"을 함께 적는다.',
     `- 결과는 파일 ${reviewName}(${reviewRel})에 쓴다. 이 파일을 처음 쓰는 순간 검사 도장이 찍힌다. 첫 줄은 꼭 \`지적: N건 (설계 탓 a · 구현 탓 b)\` 모양으로 쓴다(띄우는 프로그램이 이 줄로 검사 마감을 적는다).`,
-    '- 결과 파일 말고 다른 파일은 만들거나 고치지 않는다(끝난 뒤 바뀐 파일을 대조해 되돌린다). 코드는 고치지 않는다.',
+    '- 결과 파일 말고 다른 파일은 만들거나 고치지 않는다(끝난 뒤 바뀐 파일을 대조해 메인이 본다). 코드는 고치지 않는다.',
     '- 화면 위 안내판의 붙여 넣을 글·stamp·review-done 명령은 이 대화에서 하지 않는다(띄우는 프로그램이 대신한다).',
   ].join('\n');
 }
@@ -426,37 +426,6 @@ export function createGeminiTracker({watchWrites = false} = {}) {
   return {feed, state};
 }
 
-export function defaultRevert({path, untracked, projectDir}) {
-  if (untracked) {
-    const abs = join(projectDir, path);
-    if (!existsSync(abs)) return {ok: false, error: '파일을 못 찾음(경로 확인 필요)'};
-    // rmSync는 이 PC 노드(24.7.0)에서 한글 이름 파일을 지울 때 프로세스가 통째로 죽는다(12/14 실측, unlinkSync는 됨)
-    try { unlinkSync(abs); } catch (e) { return {ok: false, error: short(e?.message, 120)}; }
-    return existsSync(abs) ? {ok: false, error: '지운 뒤에도 남아 있음'} : {ok: true};
-  }
-  const r = spawnSync('git', ['-c', 'core.quotePath=false', 'checkout', '--', path], {cwd: projectDir, encoding: 'utf8'});
-  return r.status === 0 ? {ok: true} : {ok: false, error: short(r.stderr, 120)};
-}
-
-// 띄우기 전에 깨끗했던 파일만 되돌린다(추적 파일은 checkout, 새로 생긴 파일은 지움). 이미 바뀌어 있던 파일은 알리기만 한다.
-export function revertUnexpected({before, after, unexpected, projectDir, revertImpl = defaultRevert}) {
-  const reverted = [];
-  const alertOnly = [];
-  for (const path of unexpected) {
-    if (before.has(path)) { alertOnly.push(path); continue; }
-    if (isAbsolute(path) || path.split(/[\\/]/).includes('..')) { alertOnly.push(`${path} (경로가 이상해 건드리지 않음)`); continue; }
-    const untracked = String(after.get(path) ?? '').startsWith('??');
-    try {
-      const r = revertImpl({path, untracked, projectDir});
-      if (r?.ok === false) alertOnly.push(`${path} (되돌리기 실패: ${r.error ?? '이유 모름'})`);
-      else reverted.push(path);
-    } catch (e) {
-      alertOnly.push(`${path} (되돌리기 실패: ${short(e?.message, 80)})`);
-    }
-  }
-  return {reverted, alertOnly};
-}
-
 // agy 대화 하나를 띄워 끝날 때까지 기다린다(제한 시간이 넘으면 끈다). 흐름 한 줄씩 tracker.feed로 알린다. 검사·구현 일꾼이 함께 쓴다(2-3).
 export function runAgyConversation({exe, args, projectDir, streamPath, tracker, log, limitMs, spawnImpl = spawn}) {
   return new Promise((done) => {
@@ -490,7 +459,7 @@ export function runAgyConversation({exe, args, projectDir, streamPath, tracker, 
 const NEXT_ROAD = (slipRel) => `다음 길: 결과 파일을 메인이 읽고 판단하거나, npm run route -- handoff ${slipRel} --to=review 글을 제미나이 새 대화에 붙여 넣기`;
 
 async function runGeminiReview(ctx) {
-  const {projectDir, log, spawnImpl, findAgy, logDir, tiers, slip, slipRel, reviewRel, stampsRel, implementer, tanksBefore, ruleEngine, why, dryRun, readGeminiTank, runCommandImpl, revertImpl, now} = ctx;
+  const {projectDir, log, spawnImpl, findAgy, logDir, tiers, slip, slipRel, reviewRel, stampsRel, implementer, tanksBefore, ruleEngine, why, dryRun, readGeminiTank, runCommandImpl, now} = ctx;
   const limitMs = ctx.timeoutMs ?? GEMINI_NODE_TIMEOUT_MS;
   const inputRel = slipRel.replace(/\.md$/, '.review-input.md');
   let exe;
@@ -535,7 +504,6 @@ async function runGeminiReview(ctx) {
   try { rmSync(settingsDir, {recursive: true, force: true}); } catch { /* 임시 폴더 정리 실패는 무시 */ }
   const afterSnap = snapshotChanges(projectDir);
   const changes = classifyChanges(before, afterSnap, {reviewRel, stampsRel, extraExpected: [inputRel]});
-  const undone = revertUnexpected({before, after: afterSnap, unexpected: changes.unexpected, projectDir, revertImpl});
   const t = tracker.state;
   // 검사 마감: 결과 파일 첫 줄로 읽어 적는다. 이 대화의 도장·빈 답·이 대화의 결과 파일 쓰기를 먼저 본다
   // (recordReview는 아무 검사 도장 하나만 보므로, 옛 실패 대화의 도장으로 마감해 '마감 기다림'에 굳지 않게 — 12/14 제미나이 검사 지적 1)
@@ -564,12 +532,11 @@ async function runGeminiReview(ctx) {
   log(`막힌 호출: ${t.errors.length}건${t.errors.length ? ` (${t.errors.slice(0, 5).join(' / ')})` : ''}`);
   log(`검사가 바꾼 파일: ${changes.expected.join(', ') || '없음'}`);
   if (changes.hook.length) log(`훅이 늘 쓰는 파일(검사 대화 시작 때 갱신): ${changes.hook.join(', ')}`);
-  if (undone.reverted.length) log(`예상 밖으로 바뀌어 되돌린 파일(띄우기 전에 깨끗했던 것): ${undone.reverted.join(', ')}`);
-  if (undone.alertOnly.length) log(`⚠ 되돌리지 않고 알림(띄우기 전부터 바뀌어 있던 파일 등) — 메인이 내용을 보고 판단: ${undone.alertOnly.join(', ')}`);
+  if (changes.unexpected.length) log(`⚠ 일꾼 밖에서 바뀐 파일(되돌리지 않음 — 메인·자동 일이 바꾼 것으로 봄) — 메인이 내용을 보고 판단: ${changes.unexpected.join(', ')}`);
   log(`결과 파일: ${reviewRel}`);
   log(`검사 재료 파일: ${inputRel}`);
   log(`흐름 기록: ${streamPath}`);
-  const ok = Boolean(run.code === 0 && t.result?.status === 'SUCCESS' && !t.result.responseEmpty && myStamp && closed && undone.reverted.length === 0 && undone.alertOnly.length === 0);
+  const ok = Boolean(run.code === 0 && t.result?.status === 'SUCCESS' && !t.result.responseEmpty && myStamp && closed);
   if (!ok) log(NEXT_ROAD(slipRel));
   try {
     let afterTank = null;
@@ -593,7 +560,7 @@ const optionOf = (argv, name) => argv.find((a) => a.startsWith(`--${name}=`))?.s
 export async function runReview(argv, {
   projectDir = REPO_DIR, log = console.log, spawnImpl = spawn, findExe = findClaudeExe, findAgy = defaultFindAgy,
   logDir = join(tmpdir(), 'ihm-review-runs'), readTanksImpl = readTanks, readGeminiTank = readAgyTank,
-  runCommandImpl = defaultRunCommand, revertImpl = defaultRevert, now = () => new Date(), timeoutMs = null,
+  runCommandImpl = defaultRunCommand, now = () => new Date(), timeoutMs = null,
 } = {}) {
   const dryRun = argv.includes('--dry-run');
   const slipArg = argv.find((a) => !a.startsWith('--'));
@@ -638,7 +605,7 @@ export async function runReview(argv, {
   }
   if (override) log(`⚠ 규칙은 ${ruleEngine ? `${ENGINE_LABEL[ruleEngine]} 차례` : '기다림'} — 덮어쓰기: ${why}`);
   const ctx = {projectDir, log, slip, slipRel, reviewRel, stampsRel, stampsDoc, tiers, implementer, tanksBefore, ruleEngine, why, dryRun, now, timeoutMs};
-  if (engine === 'gemini') return runGeminiReview({...ctx, spawnImpl, findAgy, logDir, readGeminiTank, runCommandImpl, revertImpl});
+  if (engine === 'gemini') return runGeminiReview({...ctx, spawnImpl, findAgy, logDir, readGeminiTank, runCommandImpl});
   return runClaudeReview({...ctx, spawnImpl, findExe, logDir});
 }
 
@@ -707,10 +674,10 @@ async function runClaudeReview({projectDir, log, slip, slipRel, reviewRel, stamp
   log(`막힌 호출: ${s.denied.length}건${s.denied.length ? ` (${s.denied.slice(0, 5).join(' / ')})` : ''}`);
   log(`검사가 바꾼 파일: ${changes.expected.join(', ') || '없음'}`);
   if (changes.hook.length) log(`훅이 늘 쓰는 파일(검사 대화 시작 때 갱신): ${changes.hook.join(', ')}`);
-  if (changes.unexpected.length) log(`⚠ 예상 밖으로 바뀐 파일 — 메인이 내용을 보고 판단: ${changes.unexpected.join(', ')}`);
+  if (changes.unexpected.length) log(`⚠ 일꾼 밖에서 바뀐 파일(되돌리지 않음 — 메인·자동 일이 바꾼 것으로 봄) — 메인이 내용을 보고 판단: ${changes.unexpected.join(', ')}`);
   log(`결과 파일: ${reviewRel}`);
   log(`흐름 기록: ${streamPath}`);
-  const ok = code === 0 && s.result && !s.result.isError && s.reviewDone && changes.unexpected.length === 0;
+  const ok = Boolean(code === 0 && s.result && !s.result.isError && s.reviewDone);
   // 맡긴 일 기록(묶음 1): 끝난 뒤 흐름의 남은 양을 저장소에 갱신하고, 시작·끝 두 줄을 적는다. 실패해도 검사 결과는 그대로.
   try {
     const afterTank = s.rateLimitLine ? parseClaudeTank(s.rateLimitLine) : null;

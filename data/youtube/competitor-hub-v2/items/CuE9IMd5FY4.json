@@ -1,0 +1,162 @@
+{
+  "videoId": "CuE9IMd5FY4",
+  "matchedKeyword": "",
+  "sourceTag": "조사탭-쇼츠-키워드",
+  "analysisModels": [
+    "gemini-4-hydrogen-high"
+  ],
+  "transcriptSource": "whisper-cpp",
+  "collectedVia": [
+    "인사이트 조사탭"
+  ],
+  "studioFoldsHint": 27,
+  "format": "쇼츠",
+  "title": "매일 쓰는 표현 영단어 12개 #280 | 영어단어 발음 #Shorts",
+  "channelId": "UCWiP0omva5Ex1ZlmR2gcIhg",
+  "channelTitle": "yummyenglish",
+  "publishedAt": "2026-11-22T22:02:42Z",
+  "durationSec": 9,
+  "stats": {
+    "viewCount": 145525,
+    "likeCount": 489,
+    "commentCount": 5
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-14T06:19:30.828Z",
+    "outlierRatio": 27,
+    "ratioDenominator": 2312,
+    "ratioPeerCount": 16,
+    "ratioStatus": "ok",
+    "ratioReason": null,
+    "ratioSource": "유튜브 스튜디오",
+    "computedRatio": 62.94
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 3,
+    "keptCount": 2,
+    "droppedByRule": {
+      "ownerOrLink": 1,
+      "praiseOrEmoji": 0,
+      "commercialInquiry": 0,
+      "techComplaint": 0,
+      "tooShort": 0
+    }
+  },
+  "quoteVerification": {
+    "total": 18,
+    "verified": 18,
+    "dropped": 0,
+    "passRate": 100
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "빈도·수량 강조('매일 쓰는', '12개') + 연재 번호('#280') + 포맷·핵심 키워드 병기('| 영어단어 발음 #Shorts')",
+        "why": "'매일 쓰는'이라는 실용성과 '12개'라는 구체적 수량이 짧은 시간 대비 높은 학습 효율을 기대하게 만들고, '#280' 연재 표기가 꾸준히 축적된 채널 신뢰감을 주며, '영어단어 발음 #Shorts'가 9초 쇼츠에서 부담 없이 발음을 익힐 수 있다는 진입 장벽 완화 심리를 자극한다.",
+        "quote": "매일 쓰는 표현 영단어 12개 #280 | 영어단어 발음 #Shorts"
+      },
+      "descriptionPattern": {
+        "structure": "1) 제목 핵심을 재확인하는 도입 문장 → 2) 가운뎃점(·)으로 구분한 12개 영어 표현 전체 나열 → 3) 좋아요·구독 행동 유도(CTA) 문구 → 4) 주제·채널명·포맷 해시태그 7개 배치",
+        "tags": [
+          "#영단어",
+          "#영어발음",
+          "#기초영어",
+          "#생활영어",
+          "#영어공부",
+          "#야미영어",
+          "#Shorts"
+        ],
+        "quote": "매일 쓰는 표현 영단어 12개를 한 번에 익혀보세요. Got it · What did you say · Hold on · Almost there · Can't be helped · That's it · Me too · That's not right · I'm thinking · Say"
+      },
+      "synergy": "제목에서 제시한 '매일 쓰는 표현 영단어 12개'를 설명란 도입부와 12개 표현 일괄 리스트로 곧바로 구현해, 9초 쇼츠 시청자가 설명란에서 전체 표현을 한눈에 복습하며 영상과 함께 활용하기 좋게 연결한다. 또한 제목의 '영어단어 발음 #Shorts'와 설명란의 '#영단어', '#영어발음', '#생활영어', '#Shorts' 태그가 주제와 포맷 신호를 일관되게 맞춰 타깃 학습자의 탐색·유입 흐름을 뒷받침한다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "발화 나레이션 없이 경쾌한 배경음악 표기만 존재하여 언어적 초반 3초 훅은 확인되지 않음",
+        "quote": "(upbeat music)"
+      },
+      "curiosityOpenClose": {
+        "what": "자막 원문에 음성 나레이션이 없고 배경음악 표기만 있어 호기심 열기 및 해소 구조를 확인할 수 없음",
+        "quote": "(upbeat music)"
+      },
+      "causality": {
+        "what": "자막 원문에 발화 문장이 없고 배경음악 표기만 존재하여 인과 연결이 나타나지 않음",
+        "quote": "(upbeat music)"
+      },
+      "openLoops": [
+        {
+          "what": "자막 원문에 음성 나레이션이 없고 배경음악 표기만 있어 오픈 루프가 확인되지 않음",
+          "quote": "(upbeat music)"
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "발화 전환이나 변주 없이 동일한 배경음악 표기만 반복됨",
+          "quote": "(upbeat music) (upbeat music) (upbeat music)"
+        }
+      ],
+      "viewerActions": [
+        {
+          "what": "자막 원문에 발화 지시나 질문이 없고 배경음악 표기만 있어 시청자 행동 유도가 확인되지 않음",
+          "quote": "(upbeat music)"
+        }
+      ],
+      "evidenceOrAnalogy": {
+        "what": "자막 원문에 음성 나레이션이 없고 배경음악 표기만 있어 비유나 증거 제시가 확인되지 않음",
+        "quote": "(upbeat music)"
+      },
+      "speechAndPacing": {
+        "what": "음성 발화 없이 배경음악 표기만 일정하게 반복되어 말투와 호흡 리듬을 분석할 발화 데이터가 없음",
+        "quote": "(upbeat music) (upbeat music) (upbeat music)"
+      },
+      "endingPayoff": {
+        "what": "자막 원문에 마무리 발화가 없고 배경음악 표기만 이어져 마무리 회수 요소가 확인되지 않음",
+        "quote": "(upbeat music)"
+      }
+    },
+    "comments": {
+      "resonated": [],
+      "painPoints": [
+        {
+          "pain": "일상 영단어조차 인간의 언어처럼 느껴지지 않을 정도로 낯설고 이질적으로 다가오는 언어 장벽",
+          "quote": "일상 영단어 보니 영어가 사람의 말 같지 않다."
+        },
+        {
+          "pain": "한국에서 우리말을 두고 영어를 굳이 익혀야 하는 필요성을 느끼지 못하는 데서 오는 강한 거부감",
+          "quote": "여기는 한국이다. 우리말이 없냐, 글이 없냐. 이딴 것을 왜 알아야 하지?"
+        }
+      ],
+      "unanswered": [
+        {
+          "question": "한국 환경에서 우리말 대신 해당 영어 표현을 왜 알아야 하는지에 대한 근본적 필요성 의문",
+          "quote": "여기는 한국이다. 우리말이 없냐, 글이 없냐. 이딴 것을 왜 알아야 하지?"
+        }
+      ],
+      "rawVocabulary": [
+        {
+          "word": "사람의 말 같지 않다",
+          "quote": "일상 영단어 보니 영어가 사람의 말 같지 않다."
+        },
+        {
+          "word": "우리말이 없냐, 글이 없냐",
+          "quote": "여기는 한국이다. 우리말이 없냐, 글이 없냐. 이딴 것을 왜 알아야 하지?"
+        },
+        {
+          "word": "이딴 것",
+          "quote": "여기는 한국이다. 우리말이 없냐, 글이 없냐. 이딴 것을 왜 알아야 하지?"
+        }
+      ],
+      "sceneToCommentLinks": [
+        {
+          "cause": "영상에서 '일상 영단어'를 소개한 내용",
+          "reaction": "일상 단어임에도 지나치게 생소해 사람의 말 같지 않다는 괴리감을 표현함",
+          "quote": "일상 영단어 보니 영어가 사람의 말 같지 않다."
+        }
+      ]
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-14T06:19:30.828Z"
+}

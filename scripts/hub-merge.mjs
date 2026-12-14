@@ -371,5 +371,7 @@ async function cli(argv) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url))) {
-  process.exit(await cli(process.argv.slice(2)));
+  // 맨 위 await를 쓰지 않는다: rescue --latest가 부르는 safe-pull.mjs가 이 파일을 다시 불러오므로, 이 파일의 평가가
+  // await에 걸려 있으면 서로 기다리다 출력 없이 끝난다(2026-12-14 실전, 시험 ㉝-1).
+  cli(process.argv.slice(2)).then((code) => process.exit(code));
 }

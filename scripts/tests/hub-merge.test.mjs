@@ -283,6 +283,23 @@ test('㉝ rescue: 백업 폴더(내 원래 판)와 작업 폴더(원격 판)를 
   } finally { t.cleanup(); }
 });
 
+test('㉝-1 rescue --latest: 받기 백업 위치를 찾느라 safe-pull을 불러도 멈추지 않는다(2026-12-14 실전: 순환 불러오기 + 맨 위 await로 출력 없이 끝남)', () => {
+  const t = tempProject();
+  try {
+    const backupRoot = join(t.dir, 'local', 'ihm-easy-english', 'pull-backup');
+    const backup = join(backupRoot, '2026-12-14T00-00-00-000Z');
+    const work = join(t.dir, 'work');
+    put(backup, PENDING_REL, text(doc([pi('L1111111111')])));
+    put(work, PENDING_REL, text(doc([])));
+    const out = execFileSync(process.execPath, [join(scriptsDir, 'hub-merge.mjs'), 'rescue', '--latest', '--no-push'], {
+      cwd: work, encoding: 'utf8', env: {...process.env, LOCALAPPDATA: join(t.dir, 'local')},
+    });
+    assert.ok(out.includes(backup), `--latest가 고른 백업 폴더가 출력에 있어야 함: ${out}`);
+    assert.match(out, /바뀐 파일 1개/);
+    assert.deepEqual(ids(JSON.parse(readFileSync(join(work, PENDING_REL), 'utf8'))), ['L1111111111']);
+  } finally { t.cleanup(); }
+});
+
 test('㉝-2 rescue(올리기 포함): 진짜 임시 저장소에서 바뀐 4종만 커밋·푸시한다', () => {
   const t = tempProject();
   try {

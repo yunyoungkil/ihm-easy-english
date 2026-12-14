@@ -1,13 +1,13 @@
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
 # 00. 채널 전체 운영 큰 그림 (순서도)
 
-> 갱신: 2026-12-14 09:28 KST · 작업 단계 23개: 정상 21 · 점검 필요 1 · 대표님 확인 대기 1 · 고장 0
+> 갱신: 2026-12-14 12:18 KST · 작업 단계 23개: 정상 22 · 점검 필요 1 · 대표님 확인 대기 0 · 고장 0
 
 ```mermaid
 flowchart TB
   subgraph YT["🔁 유튜브 영상 루프"]
     direction TB
-  Y1["⏸️ Y1 매일 수집 (새벽 자동 + 아침 조사탭 수동)<br/>⚙️ 자동<br/>🐞2 🧪4"]
+  Y1["🟠 Y1 매일 수집 (새벽 자동 + 아침 조사탭 수동)<br/>⚙️ 자동<br/>🐞2 🧪4"]
   Y2["Y2 기획·소재 고르기<br/>🙋 대표님 승인·선택<br/>🧪1"]
   Y3["Y3 비교 시트·대본 작성<br/>🤖 AI 작업"]
   Y3_REVIEW["Y3-검수 시트·대본 검수 (승인 관문 1)<br/>🙋 대표님 승인·선택"]
@@ -22,9 +22,9 @@ flowchart TB
   B1["B1 블로그 주제·검색량 보충<br/>🤖 AI 작업"]
   B2["B2 블로그 초안·대표 이미지 작성<br/>⚙️ 자동<br/>✨1"]
   B2_REVIEW["B2-검수 발행 전 2중 검수<br/>⚙️ 자동"]
-  B3["B3 블로그 자동 발행<br/>⚙️ 자동<br/>🐞2 🧪2"]
+  B3["B3 블로그 자동 발행<br/>⚙️ 자동<br/>🐞3 🧪2"]
   B4["B4 구글 색인·쿠팡 실적 수집<br/>⚙️ 자동<br/>🐞1 🧪2"]
-  B4_REVIEW["🟠 B4-검수 주간 3대 경고 점검 (승인 관문)<br/>🤖 AI 작업"]
+  B4_REVIEW["B4-검수 주간 3대 경고 점검 (승인 관문)<br/>🤖 AI 작업"]
   end
   subgraph EBL["🔁 영어 블로그 루프"]
     direction TB
@@ -84,7 +84,7 @@ flowchart TB
   classDef broken fill:#fff5f5,stroke:#c53030,color:#742a2a,stroke-width:3px
   classDef waiting fill:#f5f3ff,stroke:#7c3aed,color:#4c1d95,stroke-width:2.5px
   classDef otherLoop fill:#f1f5f9,stroke:#94a3b8,color:#64748b,stroke-dasharray:4 3
-  class Y1 waiting
+  class Y1 stale
   class Y2 stepOk
   class Y3 stepOk
   class Y3_REVIEW gateOk
@@ -98,7 +98,7 @@ flowchart TB
   class B2_REVIEW reviewOk
   class B3 stepOk
   class B4 stepOk
-  class B4_REVIEW stale
+  class B4_REVIEW gateOk
   class E1 stepOk
   class E2 stepOk
   class E2_REVIEW reviewOk

@@ -181,3 +181,45 @@ test('ensureTermsOk ⑥: 26시간 안 캐시, 27시간 경과 재확인, ok fals
     assert.match(res.reason, /없음/);
   });
 });
+
+test('⑦ 사라짐 뒤 읽기 실패(2-4 검사 지적 1-1): 사라짐 판정을 이어받아 띄우기는 계속 막히고, 다시 있음으로 읽혀야 풀린다', async () => {
+  await withTmp(async (dir) => {
+    const at = (s) => new Date(s);
+    const good = async () => ({ok: true, status: 200, text: async () => GOOD_FAQ});
+    const missingSecond = async () => ({ok: true, status: 200, text: async () => GOOD_FAQ.replace('calling it as a tool or subagent from another harness', 'running interactively')});
+    const offline = async () => { throw new Error('fetch failed'); };
+
+    const r1 = await checkTerms({projectDir: dir, now: at('2026-12-14T00:00:00.000Z'), fetchImpl: good});
+    assert.equal(r1.ok, true);
+    assert.equal(r1.missingSince, null);
+
+    const r2 = await checkTerms({projectDir: dir, now: at('2026-12-15T00:00:00.000Z'), fetchImpl: missingSecond});
+    assert.equal(r2.ok, false);
+    assert.equal(r2.missingSince, '2026-12-15T00:00:00.000Z');
+
+    // 다음 날 새벽 루프 읽기가 실패해도 사라짐 판정 유지(새벽 루프 agyTerms 단계는 ok false면 실패로 남는다)
+    const r3 = await checkTerms({projectDir: dir, now: at('2026-12-16T03:00:00.000Z'), fetchImpl: offline});
+    assert.equal(r3.ok, false);
+    assert.deepEqual(r3.missing, ['calling it as a tool or subagent from another harness']);
+    assert.equal(r3.missingSince, '2026-12-15T00:00:00.000Z');
+    assert.equal(r3.lastOkAt, '2026-12-14T00:00:00.000Z');
+    assert.match(r3.reason, /^못 읽음: fetch failed — 마지막으로 읽었을 때의 사라짐 판정 유지$/);
+
+    // 한 시간 뒤 띄우기 판정: lastOkAt이 7일 안이어도 막힌다
+    const gate = await ensureTermsOk({projectDir: dir, now: at('2026-12-16T04:00:00.000Z'), fetchImpl: async () => { throw new Error('should not fetch'); }});
+    assert.equal(gate.ok, false);
+    assert.match(gate.reason, /허용 문장이 사라졌습니다/);
+
+    // 실패가 이어져도 사라짐 시작 시각은 그대로
+    const r4 = await checkTerms({projectDir: dir, now: at('2026-12-17T03:00:00.000Z'), fetchImpl: async () => ({ok: false, status: 404, text: async () => ''})});
+    assert.equal(r4.ok, false);
+    assert.equal(r4.missingSince, '2026-12-15T00:00:00.000Z');
+
+    // 다시 있음으로 읽히면 풀린다
+    const r5 = await checkTerms({projectDir: dir, now: at('2026-12-18T03:00:00.000Z'), fetchImpl: good});
+    assert.equal(r5.ok, true);
+    assert.equal(r5.missingSince, null);
+    const open = await ensureTermsOk({projectDir: dir, now: at('2026-12-18T04:00:00.000Z'), fetchImpl: async () => { throw new Error('should not fetch'); }});
+    assert.equal(open.ok, true);
+  });
+});

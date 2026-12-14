@@ -83,7 +83,7 @@ test('허락 목록은 결과 파일 한 개 쓰기와 읽기·시험·도장·�
   assert.deepEqual(allowed.filter((t) => /^(Write|Edit)\(/.test(t)), [`Write(${reviewRel})`, `Edit(${reviewRel})`]);
   assert.ok(!allowed.some((t) => /git (add|commit|push|checkout|reset|restore|stash|rm)\b/.test(t)), 'git 쓰기 명령 없음');
   assert.ok(!allowed.some((t) => /PowerShell|rm |Remove-Item/.test(t)));
-  for (const need of ['Bash(node scripts/route-slip.mjs *)', 'Bash(npm test)', 'Bash(npm run memo *)', 'Read']) assert.ok(allowed.includes(need), need);
+  for (const need of ['Bash(node scripts/route-slip.mjs *)', 'Bash(npm test)', 'Bash(npm run memo *)', 'Read', 'Bash(node --check *)']) assert.ok(allowed.includes(need), need);
 });
 
 test('첫 글은 길 안내 검사 글 그대로: 새 대화 표시·검사 도장·마감 명령·결과 파일이 들어 있다', () => {

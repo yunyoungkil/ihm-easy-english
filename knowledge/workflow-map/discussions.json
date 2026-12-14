@@ -355,12 +355,12 @@
         "stageBodyNone": "S_REVIEW 단계 절차는 그대로이고, 구현을 띄우는 길이 하나 늘었다(스크립트·검사 목록에 보임)",
         "verify": {
           "kind": "real",
-          "evidence": "12/14 08:46·08:52 실제 npm run impl-run -- 2026-12-14-split-2-3-trial-write-lines.md 두 번: auto가 제미나이(클로드 주간 91%), Hydrogen High 대화 1.7·1.8분·거절 0, 있는 파일 고치기(edit_file) 4번·보고 파일 쓰기 성공(쓰기 허락이 고치기 도구도 덮음), 띄우는 쪽이 돌린 npm test 통과. 1번째는 구현 도장이 안 찍힘(명령줄 기록이 첫 글을 <USER_REQUEST>로 감쌈) → 문지기 5-3 고친 뒤 2번째(8d04f955) 구현 도장 gemini hydrogen high·종료 0·맡긴 일 split-20261214-085157-c405"
+          "evidence": "12/14 08:46·08:52 실제 npm run impl-run -- 2026-12-14-split-2-3-trial-write-lines.md 두 번: auto가 제미나이(클로드 주간 91%), Hydrogen High 대화 1.7·1.8분·거절 0, 있는 파일 고치기(edit_file) 4번·보고 파일 쓰기 성공(쓰기 허락이 고치기 도구도 덮음), 띄우는 쪽이 돌린 npm test 통과. 1번째는 구현 도장이 안 찍힘(명령줄 기록이 첫 글을 <USER_REQUEST>로 감쌈) → 문지기 5-3 고친 뒤 2번째(8d04f955) 구현 도장 gemini hydrogen high·종료 0·맡긴 일 split-20261214-085157-c405 · 12/14 11:40~11:52 검사(review-run, 클로드 Opus 엑스트라 높음 새 대화 c5d0a031, 12분): 지적 0건, 검사 안 npm test 1929/0, 길 안내 닫음. 검사 대화가 node --check를 못 돌리던 허락 목록 구멍은 review-run allowedTools에 더함(bug-20261214-4)"
         }
       },
       "split-2-4-terms-watch": {
         "state": "active",
-        "note": "제미나이 명령줄(agy -p)을 화면 없이 띄우는 근거인 공식 FAQ 허용 문장 세 개를 새벽 루프(agyTerms 단계)가 매일 읽어 output/ai-split/terms-watch.json에 남긴다. 사라지면 새벽 루프 실패 단계로 지도 맨 위에 뜨고, 검사·구현 띄우기(review-run·impl-run)는 띄우기 직전 확인에서 멈춰 붙여 넣기 길을 안내한다. 못 읽은 날은 마지막 확인이 7일 안이면 그대로 띄운다. 블로그·경쟁 분석의 agy 호출은 이번 범위 밖.",
+        "note": "제미나이 명령줄(agy -p)을 화면 없이 띄우는 근거인 공식 FAQ 허용 문장 세 개를 새벽 루프(agyTerms 단계)가 매일 읽어 output/ai-split/terms-watch.json에 남긴다. 사라지면 새벽 루프 실패 단계로 지도 맨 위에 뜨고, 검사·구현 띄우기(review-run·impl-run)는 띄우기 직전 확인에서 멈춰 붙여 넣기 길을 안내한다. 못 읽은 날은 마지막 확인이 7일 안이면 그대로 띄운다. 단 마지막으로 읽었을 때 사라짐이었으면 못 읽은 날에도 그 판정을 이어받아 계속 막고(missingSince), 다시 있음으로 읽혀야 풀린다(12/14 검사 지적 1-1 채택). 블로그·경쟁 분석의 agy 호출은 이번 범위 밖.",
         "wiredIn": [
           {
             "path": "scripts/agy-terms-watch.mjs",
@@ -407,7 +407,7 @@
         "stageBodyNone": "S_REVIEW 단계 절차는 그대로이고, 새벽 루프에 확인 단계 하나와 띄우기 직전 확인이 늘었다(스크립트·검사 목록·매일 루프 표에 보임)",
         "verify": {
           "kind": "real",
-          "evidence": "12/14 09:27 실제 node scripts/agy-terms-watch.mjs --check → \"있음\"·상태 파일 생김(종료 0), 이어서 review-run --dry-run --engine=gemini가 약관 확인을 지나 agy 띄우기 직전까지 감. 구현은 제미나이 Hydrogen High가 화면 없이(impl-run 2번째 실전, 대화 a697fe82 2.9분·파일 쓰기 11번·거절 0) — 첫 시험 실패 3건은 메인이 길 안내에 옮겨 적은 마크다운 링크가 지식 문서 깨진 링크로 잡힌 것이라 일꾼이 ④대로 멈춤 보고, 메인이 링크 꼴을 풀어 관련 시험 121개 통과"
+          "evidence": "12/14 09:27 실제 node scripts/agy-terms-watch.mjs --check → \"있음\"·상태 파일 생김(종료 0), 이어서 review-run --dry-run --engine=gemini가 약관 확인을 지나 agy 띄우기 직전까지 감. 구현은 제미나이 Hydrogen High가 화면 없이(impl-run 2번째 실전, 대화 a697fe82 2.9분·파일 쓰기 11번·거절 0) — 첫 시험 실패 3건은 메인이 길 안내에 옮겨 적은 마크다운 링크가 지식 문서 깨진 링크로 잡힌 것이라 일꾼이 ④대로 멈춤 보고, 메인이 링크 꼴을 풀어 관련 시험 121개 통과 · 12/14 11:52~12:08 검사(review-run, 클로드 Opus 엑스트라 높음 새 대화 8d89d0da, 15.8분): 지적 1건(설계 탓) — 사라짐 뒤 읽기 한 번 실패로 띄우기가 다시 열림 → 채택·고침, 시험 ⑦(고치기 전 모듈에선 실패), npm test 1931/0, 길 안내 닫음"
         }
       }
     }

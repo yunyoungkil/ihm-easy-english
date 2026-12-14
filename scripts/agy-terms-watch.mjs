@@ -92,6 +92,17 @@ export async function checkTerms({
     reason = `못 읽음: ${String(e?.message ?? e ?? '').replace(/\s+/g, ' ').trim().slice(0, ERROR_MSG_MAX)}`;
   }
 
+  // 못 읽은 날은, 직전에 실제로 읽어 낸 판정이 '사라짐'이면 그 판정을 이어받는다(2026-12-14 2-4 검사 지적 1-1:
+  // 사라짐으로 막힌 뒤 한 번의 읽기 실패로 ok null이 되어 lastOkAt 유예로 띄우기가 다시 열리고, 새벽 루프 경고도 지워졌다).
+  // 다시 '있음'으로 읽혀야만 풀린다.
+  if (ok === null && prev?.ok === false) {
+    ok = false;
+    missing = Array.isArray(prev.missing) ? prev.missing : [];
+    reason = `${reason ?? '못 읽음'} — 마지막으로 읽었을 때의 사라짐 판정 유지`;
+  }
+  const missingSince = ok === false
+    ? (prev?.ok === false && typeof prev.missingSince === 'string' && prev.missingSince ? prev.missingSince : checkedAt)
+    : null;
   const lastOkAt = ok === true ? checkedAt : prevLastOkAt;
   const state = {
     url: TERMS_URL,
@@ -100,6 +111,7 @@ export async function checkTerms({
     missing,
     reason,
     lastOkAt,
+    missingSince,
   };
 
   if (projectDir) {
@@ -153,7 +165,7 @@ function formatStateLine(state) {
   const status = state?.ok === true
     ? '있음'
     : state?.ok === false
-      ? `사라짐(${(state.missing || []).join(' / ')})`
+      ? `사라짐(${(state.missing || []).join(' / ')}${state.missingSince ? ` · ${state.missingSince}부터` : ''}${state.reason ? ` · ${state.reason}` : ''})`
       : `못 읽음(${state?.reason || '저장 상태 없음'})`;
   return `제미나이 띄우기 약관 문장: ${status} · 확인 시각 ${state?.checkedAt || '없음'} · 마지막 확인 ${state?.lastOkAt || '없음'}`;
 }

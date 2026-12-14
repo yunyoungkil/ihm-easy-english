@@ -61,9 +61,11 @@ export function allowedTools(reviewRel) {
     `Write(${reviewRel})`, `Edit(${reviewRel})`,
     'Bash(node scripts/route-slip.mjs *)',
     'Bash(npm test)', 'Bash(npm test *)', 'Bash(node --test *)',
+    // 길 안내 ③에 자주 있는 문법 확인(실행하지 않고 읽기만). 12/14 2-3·2-4 검사에서 10번 막혀 헛돌았다(bug-20261214-4).
+    'Bash(node --check *)',
     'Bash(node -e *)', 'Bash(node --input-type=module -e *)',
     'Bash(npm run memo *)',
-    'Bash(git diff *)', 'Bash(git show *)', 'Bash(git log *)', 'Bash(git status)', 'Bash(git status *)',
+    'Bash(git diff *)', 'Bash(git show *)', 'Bash(git log *)', 'Bash(git status)', 'Bash(git status *)', 'Bash(git check-ignore *)',
     'Bash(cat *)', 'Bash(sed -n *)', 'Bash(head *)', 'Bash(tail *)', 'Bash(wc *)', 'Bash(grep *)', 'Bash(ls *)',
   ];
 }

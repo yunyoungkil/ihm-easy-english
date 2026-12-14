@@ -13,11 +13,16 @@ import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {
   DEFAULT_BRIEFING_STATE_PATH,
+  decideCollectForce,
   hasBriefedToday,
+  pushBriefingCollect,
+  readBriefingCollect,
   readBriefingState,
   recordBriefingDone,
+  sharedCollectNote,
   syncIfStale,
   syncStudioMetricsIfStale,
+  writeBriefingCollect,
 } from './briefing-sync.mjs';
 import {buildBriefingContext, buildContinuationContext, extractNextActions} from './growth-rules.mjs';
 import {handoffLine, latestHandoff} from './handoff.mjs';
@@ -36,6 +41,9 @@ const args = process.argv.slice(2);
 const noSync = args.includes('--no-sync');
 const skipSync = noSync || process.env.BRIEFING_NO_SYNC === '1';
 const force = args.includes('--force');
+// 대화 시작 훅이 뒤에서 띄우는 수집(2026-12-14 두 PC 묶음 2): 하루 1회 가드는 건너뛰되(훅이 이미 첫 대화로 판정),
+// 다른 PC가 오늘 모아 올린 표시가 있으면 억지로 다시 모으지 않는다. 예전엔 --force라 두 번째 PC도 늘 다시 모으고 스튜디오 창을 띄웠다.
+const background = args.includes('--background');
 const asJson = args.includes('--json');
 const statePath = process.env.BRIEFING_STATE_FILE || DEFAULT_BRIEFING_STATE_PATH;
 
@@ -48,7 +56,7 @@ const {pullResult, pullNote, otherPcNote} = await runSharedStartupPrep({
 
 // 1.5. 하루 1회 브리핑 가드: 같은 날 이미 브리핑을 마쳤으면 수집·성장 점검을 건너뛰고 바로 작업 이어가기 안내만 출력한다.
 // (--no-sync는 테스트/드라이런 용도로 상태 기록을 읽거나 덮어쓰지 않고 전체 컨텍스트를 확인한다.)
-const checkDaily = !force && (!skipSync || Boolean(process.env.BRIEFING_STATE_FILE));
+const checkDaily = !force && !background && (!skipSync || Boolean(process.env.BRIEFING_STATE_FILE));
 if (checkDaily) {
   const state = await readBriefingState(statePath);
   if (await hasBriefedToday({state})) {
@@ -72,13 +80,31 @@ if (checkDaily) {
 let syncNote = '동기화 생략(--no-sync)';
 let studioSyncNote = '스튜디오 수집 생략(--no-sync)';
 if (!skipSync) {
+  const collectRecord = readBriefingCollect(projectDir); // 공통 시작 준비가 방금 받은 뒤라 다른 PC 표시가 보인다
+  const collectForce = decideCollectForce({force, background, record: collectRecord});
   [syncNote, studioSyncNote] = await Promise.all([
     ensureDashboard({waitMs: 12000}) // allow-literal: 대시보드 켜기 대기
-      .then(() => syncIfStale({timeoutMs: 60000, force}))
+      .then(() => syncIfStale({timeoutMs: 60000, force: collectForce}))
       .catch((err) => `동기화 실패(${err.message})`),
-    syncStudioMetricsIfStale({timeoutMs: 120000, force}).catch((err) => `스튜디오 지표 수집 실패(${err.message})`),
+    syncStudioMetricsIfStale({timeoutMs: 120000, force: collectForce}).catch((err) => `스튜디오 지표 수집 실패(${err.message})`),
   ]);
-  if (syncNote === '방금 동기화함') {
+  const apiCollected = syncNote === '방금 동기화함';
+  const studioCollected = studioSyncNote === '방금 스튜디오 지표 수집함';
+  // 방금 모았으면 '오늘 수집 끝' 표시와 숫자를 바로 올려 다른 PC가 다시 모으지 않게 한다(못 올리면 다음 대화 시작 때 다시 올림).
+  const collected = writeBriefingCollect(projectDir, {api: apiCollected, studio: studioCollected});
+  if (collected) {
+    const up = await pushBriefingCollect({projectDir});
+    const upNote = up.ok
+      ? `오늘 수집 표시·숫자 올림${up.pushed ? '' : '(올릴 변경 없음)'} — 다른 PC는 다시 모으지 않습니다`
+      : `오늘 수집 표시를 못 올림(${up.stage}: ${String(up.error || '').slice(0, 120)}) — 다음 대화 시작 때 다시 올립니다`;
+    console.warn(`[Briefing] ${upNote}`);
+  }
+  const sharedNote = collectForce ? '' : sharedCollectNote(collectRecord);
+  if (sharedNote) {
+    if (!apiCollected && collectRecord.api) syncNote = sharedNote; // 다른 PC가 오늘 모아 올린 숫자로 브리핑한다
+    if (!studioCollected && collectRecord.studio) studioSyncNote = `스튜디오 지표도 ${collectRecord.pc}가 오늘 모음 — 창을 열지 않음`;
+  }
+  if (apiCollected) {
     try {
       const {runPostPublishPipeline} = await import('./post-publish-pipeline.mjs');
       await runPostPublishPipeline({pullResult}).catch((err) =>

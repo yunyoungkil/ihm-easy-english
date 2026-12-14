@@ -55,8 +55,23 @@ export function isSharedRecordPath(rel) {
   return SHARED_RECORD_FILES.includes(key) || SHARED_ITEM_RE.test(key);
 }
 
+/**
+ * 브리핑 수집 결과(2026-12-14 두 PC 묶음 2): 그날 첫 PC가 대시보드 동기화·스튜디오 지표를 모으면 '오늘 수집 끝' 표시와 그 숫자를 바로 올려,
+ * 두 번째 PC는 받은 숫자로 브리핑하고 수집·스튜디오 창 열기를 건너뛴다(bug-20261212-4·10). 맨 앞이 표시 파일이다.
+ * 7일 조회·성공 패턴 같은 뒤따르는 계산 파일은 넣지 않는다(새벽 루프 담당 PC가 다시 계산해 올린다).
+ */
+export const BRIEFING_COLLECT_REL = 'data/youtube/briefing-collect.json';
+export const BRIEFING_COLLECT_FILES = Object.freeze([
+  BRIEFING_COLLECT_REL,
+  'data/youtube/analytics-latest.json',
+  'data/youtube/catalog.json',
+  'data/youtube/comments.json',
+  'data/youtube/studio-metrics.json',
+  'data/youtube/video-reach-manual.json',
+]);
+
 /** 자동으로 올리는 파일 전부 */
-export const autoPushFiles = (pc = hostname()) => [...OWNER_WRITE_FILES, ...SHARED_RECORD_FILES, ...pcOwnFiles(pc)];
+export const autoPushFiles = (pc = hostname()) => [...OWNER_WRITE_FILES, ...SHARED_RECORD_FILES, ...BRIEFING_COLLECT_FILES, ...pcOwnFiles(pc)];
 
 /**
  * 하던 일 쪽지(묶음 5)는 만든 PC 이름이 파일 이름에 들어 있다(이 PC가 만든 쪽지인지 가릴 때 쓴다).
@@ -94,7 +109,7 @@ export function isOwnWorkNote(rel, pc = hostname()) {
  */
 export function resolveTargetPushFiles({entry = null, pendingItems = [], pc = hostname()} = {}) {
   const pcFiles = pcOwnFiles(pc);
-  const allowed = new Set([...OWNER_WRITE_FILES, ...SHARED_RECORD_FILES, ...pcFiles]);
+  const allowed = new Set([...OWNER_WRITE_FILES, ...SHARED_RECORD_FILES, ...BRIEFING_COLLECT_FILES, ...pcFiles]);
   const target = new Set();
   const addFile = (rel) => {
     const key = String(rel || '').replace(/\\/g, '/').trim();

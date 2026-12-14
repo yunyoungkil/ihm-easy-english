@@ -135,3 +135,101 @@ test('오늘 브리핑 완료를 기록하면 같은 날 true, 다음 날 false�
     await rm(dir, {recursive: true, force: true});
   }
 });
+
+// ---- 두 PC 브리핑 수집 한 번만(2026-12-14 논의 2026-12-12-plan-two-pc-data-merge 묶음 2) ----
+import {readFileSync as readFileSyncB, mkdtempSync as mkdtempSyncB, rmSync as rmSyncB} from 'node:fs';
+import {
+  BRIEFING_COLLECT_FILES,
+  BRIEFING_COLLECT_REL,
+  collectedToday,
+  decideCollectForce,
+  pushBriefingCollect,
+  readBriefingCollect,
+  sharedCollectNote,
+  writeBriefingCollect,
+} from '../briefing-sync.mjs';
+import {resolveTargetPushFiles} from '../owner-write-push.mjs';
+
+const projectRootB = join(import.meta.dirname, '..', '..');
+
+test('두 PC 묶음 2: 대표님 --force는 늘 다시, 시작 훅 뒤쪽 수집은 오늘 표시가 없을 때만 다시, 그 밖엔 억지로 안 모음', () => {
+  const today = {date: '2026-11-09', at: '2026-11-09T09:30:00+09:00', pc: 'LAPTOP', api: true, studio: true};
+  const yesterday = {...today, date: '2026-11-08', at: '2026-11-08T09:30:00+09:00'};
+  assert.equal(decideCollectForce({force: true, background: true, record: today, now: NOW}), true);
+  assert.equal(decideCollectForce({background: true, record: null, now: NOW}), true, '그날 첫 PC는 아침 숫자를 새로 모은다');
+  assert.equal(decideCollectForce({background: true, record: yesterday, now: NOW}), true);
+  assert.equal(decideCollectForce({background: true, record: today, now: NOW}), false, '다른 PC가 오늘 모았으면 다시 안 모음');
+  assert.equal(decideCollectForce({record: null, now: NOW}), false);
+  // 날짜 칸이 없으면 시각으로 KST 날짜를 본다(자정 넘긴 UTC 시각도 KST로)
+  assert.equal(collectedToday({at: '2026-11-08T15:30:00Z'}, NOW), true);
+  assert.equal(collectedToday({at: '2026-11-08T14:30:00Z'}, NOW), false);
+  assert.equal(collectedToday(null, NOW), false);
+});
+
+test('두 PC 묶음 2: 방금 모았을 때만 표시를 쓰고, 같은 날 다른 칸을 먼저 모았으면 이어 적는다', () => {
+  const dir = mkdtempSyncB(join(tmpdir(), 'briefing-collect-'));
+  try {
+    assert.equal(writeBriefingCollect(dir, {now: NOW, pc: 'HOME'}), null, '아무것도 안 모았으면 안 씀');
+    assert.equal(readBriefingCollect(dir), null);
+    const first = writeBriefingCollect(dir, {now: NOW, pc: 'HOME', api: false, studio: true});
+    assert.deepEqual({date: first.date, pc: first.pc, api: first.api, studio: first.studio}, {date: '2026-11-09', pc: 'HOME', api: false, studio: true});
+    const second = writeBriefingCollect(dir, {now: new Date(NOW.getTime() + 60_000), pc: 'HOME', api: true});
+    assert.equal(second.api, true);
+    assert.equal(second.studio, true, '같은 날 먼저 모은 스튜디오 칸을 지우지 않음');
+    const onDisk = JSON.parse(readFileSyncB(join(dir, ...BRIEFING_COLLECT_REL.split('/')), 'utf8'));
+    assert.equal(onDisk.at, second.at);
+    const nextDay = writeBriefingCollect(dir, {now: new Date('2026-11-10T08:00:00+09:00'), pc: 'LAPTOP', api: true});
+    assert.equal(nextDay.studio, false, '다음 날은 어제 칸을 이어받지 않음');
+  } finally {
+    rmSyncB(dir, {recursive: true, force: true});
+  }
+});
+
+test('두 PC 묶음 2: 올리기는 표시+숫자 파일만 담고, 원격이 앞서 거부되면 받은 뒤 한 번 더 올린다', async () => {
+  const calls = [];
+  const okPush = async (o) => { calls.push(['push', o.entry]); return {ok: true, pushed: true}; };
+  const r1 = await pushBriefingCollect({projectDir: 'X', push: okPush, pull: async () => calls.push(['pull'])});
+  assert.equal(r1.ok, true);
+  assert.equal(r1.retried, false);
+  assert.deepEqual(calls[0][1].files, [...BRIEFING_COLLECT_FILES]);
+  assert.equal(calls[0][1].files[0], BRIEFING_COLLECT_REL);
+  assert.equal(calls.some((c) => c[0] === 'pull'), false);
+
+  const seq = [];
+  let n = 0;
+  const rejectOnce = async (o) => { seq.push(['push', Boolean(o.entry)]); n += 1; return n === 1 ? {ok: false, stage: 'push', error: 'rejected'} : {ok: true, pushed: true}; };
+  const r2 = await pushBriefingCollect({projectDir: 'X', push: rejectOnce, pull: async () => seq.push(['pull'])});
+  assert.deepEqual(seq, [['push', true], ['pull'], ['push', false]]);
+  assert.equal(r2.ok, true);
+  assert.equal(r2.retried, true);
+
+  const commitFail = await pushBriefingCollect({projectDir: 'X', push: async () => ({ok: false, stage: 'commit', error: 'x'}), pull: async () => { throw new Error('부르면 안 됨'); }});
+  assert.equal(commitFail.ok, false);
+  assert.equal(commitFail.retried, false);
+  const thrown = await pushBriefingCollect({projectDir: 'X', push: async () => { throw new Error('잠금'); }, pull: async () => {}});
+  assert.deepEqual([thrown.ok, thrown.stage], [false, 'exception']);
+});
+
+test('두 PC 묶음 2: 자동 올리기 허용 목록에 표시·숫자 파일이 들고, 그 밖의 데이터 파일은 안 든다', () => {
+  const files = resolveTargetPushFiles({entry: {kind: '브리핑 수집', files: [...BRIEFING_COLLECT_FILES, 'data/youtube/views-7d.json', 'scripts/briefing.mjs']}, pc: 'HOME'});
+  assert.deepEqual(files.sort(), [...BRIEFING_COLLECT_FILES].sort());
+});
+
+test('두 PC 묶음 2: 다른 PC가 오늘 모았을 때만 브리핑 안내 줄을 만든다', () => {
+  const rec = {date: '2026-11-09', at: '2026-11-09T00:35:00Z', pc: 'LAPTOP', api: true, studio: true};
+  assert.match(sharedCollectNote(rec, {now: NOW, pc: 'HOME'}), /^오늘 수집은 LAPTOP가 09:35에 함/);
+  assert.equal(sharedCollectNote(rec, {now: NOW, pc: 'LAPTOP'}), '', '자기 PC가 모은 건 안내 안 함');
+  assert.equal(sharedCollectNote({...rec, date: '2026-11-08', at: '2026-11-08T00:35:00Z'}, {now: NOW, pc: 'HOME'}), '');
+});
+
+test('두 PC 묶음 2: 시작 훅은 뒤쪽 수집을 --background로 띄우고, briefing.mjs는 그때 하루 1회 가드를 건너뛰며 표시를 읽어 억지 수집을 정한다', () => {
+  const hook = readFileSyncB(join(projectRootB, 'scripts', 'session-briefing-hook.mjs'), 'utf8');
+  assert.match(hook, /'briefing\.mjs'\), '--background'\]/);
+  assert.doesNotMatch(hook, /'briefing\.mjs'\), '--force'\]/);
+  const cli = readFileSyncB(join(projectRootB, 'scripts', 'briefing.mjs'), 'utf8');
+  assert.match(cli, /const checkDaily = !force && !background &&/);
+  assert.match(cli, /decideCollectForce\(\{force, background, record: collectRecord\}\)/);
+  assert.match(cli, /syncIfStale\(\{timeoutMs: 60000, force: collectForce\}\)/);
+  assert.match(cli, /syncStudioMetricsIfStale\(\{timeoutMs: 120000, force: collectForce\}\)/);
+  assert.match(cli, /pushBriefingCollect\(\{projectDir\}\)/);
+});

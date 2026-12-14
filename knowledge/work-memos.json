@@ -3452,6 +3452,32 @@
           "at": "2026-12-14T13:57:15+09:00"
         }
       ]
+    },
+    {
+      "id": "test-20261214-6",
+      "kind": "test",
+      "title": "두 PC 브리핑 수집 한 번만 실전: 첫 PC가 수집 뒤 '오늘 수집 끝' 표시·숫자를 올리고, 두 번째 PC 첫 대화가 다시 모으지 않고 스튜디오 창도 안 띄우는지",
+      "detail": "그날 첫 PC 대화 시작 뒤 원격에 'PC 기록 자동 올림: 브리핑 수집' 커밋(briefing-collect.json 포함)이 생기는지, 두 번째 PC 첫 대화 브리핑에 '오늘 수집은 <PC>가 <시각>에 함' 줄이 뜨고 스튜디오 지표 수집(자동화 크롬 창)이 0번인지 본다. 두 PC를 같은 날 쓰는 날 확인",
+      "stageIds": [
+        "S_REVIEW",
+        "Y1"
+      ],
+      "createdAt": "2026-12-14T14:24:38+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "checkOn": "2026-12-16",
+      "route": "now",
+      "comments": [
+        {
+          "text": "12/14 구현(논의 2026-12-12-plan-two-pc-data-merge 묶음 2). 노트북을 같은 날 켜는 날에만 볼 수 있어 12/16로 잡음. 안 켜면 날짜만 미룸",
+          "by": "AI",
+          "at": "2026-12-14T14:24:38+09:00"
+        }
+      ]
     }
   ],
   "todoComments": {
@@ -5374,6 +5400,20 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": ""
+    },
+    {
+      "id": "time-20261214-13",
+      "task": "논의 마감 ② 두 PC 묶음 2 브리핑 수집 한 번만(설계·구현·검사)",
+      "estimateMin": [
+        40,
+        90
+      ],
+      "startedAt": "2026-12-14T14:19:11+09:00",
+      "endedAt": null,
+      "actualMin": null,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5"
     }
   ],
   "ideaComments": {

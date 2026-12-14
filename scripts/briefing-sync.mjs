@@ -5,12 +5,18 @@
 // 대시보드 서버(request-guard)는 Origin이 없는 터미널 요청을 허용한다.
 
 import {execFile} from 'node:child_process';
+import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
+import {hostname} from 'node:os';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {kstDateOf, needsDailyRun} from './growth-rules.mjs';
+import {BRIEFING_COLLECT_FILES, BRIEFING_COLLECT_REL} from './owner-write-push.mjs';
+
+export {BRIEFING_COLLECT_FILES, BRIEFING_COLLECT_REL};
 
 const projectDir = dirname(dirname(fileURLToPath(import.meta.url)));
+const PROJECT_DIR = projectDir;
 export const DEFAULT_BRIEFING_STATE_PATH = join(projectDir, 'data', 'youtube', 'briefing-state.json');
 
 export async function readBriefingState(statePath = DEFAULT_BRIEFING_STATE_PATH) {
@@ -50,6 +56,88 @@ export async function recordBriefingDone({
     // 상태 파일 저장 실패가 브리핑을 막지 않게 둔다.
   }
   return payload;
+}
+
+// ---- 두 PC 브리핑 수집 한 번만(2026-12-14 논의 2026-12-12-plan-two-pc-data-merge 묶음 2) ----------------------------
+// 그날 첫 PC가 수집을 끝내면 '오늘 수집 끝(PC·시각)' 표시를 숫자와 함께 바로 올리고, 두 번째 PC의 대화 시작 수집은
+// 받은 표시가 오늘 것이면 억지로 다시 모으지 않는다(받은 숫자가 오늘 것이라 수집·스튜디오 창이 저절로 건너뛰어진다).
+// 대표님이 '브리핑해'(npm run briefing -- --force)라고 하면 지금처럼 다시 모은다.
+
+/** 올라온 '오늘 수집 끝' 표시를 읽는다. 없거나 깨졌으면 null. */
+export function readBriefingCollect(projectDir = PROJECT_DIR) {
+  try {
+    const parsed = JSON.parse(readFileSync(join(projectDir, ...BRIEFING_COLLECT_REL.split('/')), 'utf8').replace(/^﻿/, ''));
+    return parsed && typeof parsed === 'object' ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+/** 표시가 오늘(KST) 것인가. */
+export function collectedToday(record, now = new Date()) {
+  const today = kstDateOf(now);
+  return Boolean(record && today && (record.date || kstDateOf(record.at)) === today);
+}
+
+/**
+ * 이번 실행이 수집을 억지로 다시 할지. 대표님 --force는 늘 다시, 대화 시작 훅이 띄운 뒤쪽 수집(--background)은
+ * 오늘 표시가 없을 때만 다시(그날 첫 PC는 새벽 값 대신 아침 숫자를 새로 모은다 — 12/09 묶음 C의 강제 수집 뜻 유지).
+ */
+export function decideCollectForce({force = false, background = false, record = null, now = new Date()} = {}) {
+  if (force) return true;
+  if (background) return !collectedToday(record, now);
+  return false;
+}
+
+/** 방금 모았으면 표시를 쓴다. 아무것도 새로 안 모았으면 쓰지 않는다(null). */
+export function writeBriefingCollect(projectDir = PROJECT_DIR, {now = new Date(), pc = hostname(), api = false, studio = false} = {}) {
+  if (!api && !studio) return null;
+  const prev = readBriefingCollect(projectDir);
+  const today = kstDateOf(now);
+  const keep = collectedToday(prev, now) ? prev : null; // 같은 날 다른 칸을 먼저 모았으면 이어서 적는다
+  const record = {
+    date: today,
+    at: now.toISOString(),
+    pc,
+    api: Boolean(api) || Boolean(keep?.api),
+    studio: Boolean(studio) || Boolean(keep?.studio),
+  };
+  try {
+    const file = join(projectDir, ...BRIEFING_COLLECT_REL.split('/'));
+    mkdirSync(dirname(file), {recursive: true});
+    writeFileSync(file, `${JSON.stringify(record, null, 2)}\n`, 'utf8');
+  } catch {
+    return null; // 표시를 못 써도 브리핑은 나간다(다음 PC가 한 번 더 모을 뿐)
+  }
+  return record;
+}
+
+/** 표시와 숫자를 올린다. 원격이 앞서 거부되면 안전 받기 뒤 한 번 더(조사탭 기록 올리기와 같은 길). 던지지 않는다. */
+export async function pushBriefingCollect({projectDir = PROJECT_DIR, push = null, pull = null} = {}) {
+  try {
+    const pushFn = push || (await import('./owner-write-push.mjs')).pushOwnerWrites;
+    const pullFn = pull || (await import('./safe-pull.mjs')).safePull;
+    const entry = {kind: BRIEFING_COLLECT_PUSH_KIND, file: BRIEFING_COLLECT_REL, files: [...BRIEFING_COLLECT_FILES]};
+    const first = await pushFn({projectDir, entry});
+    if (first?.ok || first?.stage !== 'push') return {...first, retried: false};
+    await pullFn({projectDir, redrawMap: false});
+    const second = await pushFn({projectDir}); // 남은 기록(방금 만든 커밋 포함)을 다시 올린다
+    return {...second, retried: true};
+  } catch (err) {
+    return {ok: false, stage: 'exception', error: err?.message || String(err), retried: false};
+  }
+}
+
+export const BRIEFING_COLLECT_PUSH_KIND = '브리핑 수집';
+
+/** 두 번째 PC 브리핑에 보일 한 줄. 다른 PC가 오늘 모았을 때만. */
+export function sharedCollectNote(record, {now = new Date(), pc = hostname()} = {}) {
+  if (!collectedToday(record, now) || !record.pc || record.pc === pc) return '';
+  const at = new Date(record.at);
+  const hhmm = Number.isFinite(at.getTime())
+    ? new Intl.DateTimeFormat('ko-KR', {timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hour12: false}).format(at)
+    : '오늘';
+  return `오늘 수집은 ${record.pc}가 ${hhmm}에 함 — 받은 숫자로 브리핑(다시 모으려면 npm run briefing -- --force)`;
 }
 
 const readLatestSyncedAt = () =>

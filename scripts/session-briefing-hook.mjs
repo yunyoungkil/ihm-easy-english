@@ -123,7 +123,8 @@ try {
 
 const startBackgroundBriefingSync = () => {
   try {
-    const child = spawn(process.execPath, [join(projectDir, 'scripts', 'briefing.mjs'), '--force'], {
+    // --background: 하루 1회 가드는 건너뛰되, 다른 PC가 오늘 모아 올렸으면 다시 모으지 않는다(2026-12-14 두 PC 묶음 2, 예전 --force는 늘 다시 모았다)
+    const child = spawn(process.execPath, [join(projectDir, 'scripts', 'briefing.mjs'), '--background'], {
       cwd: projectDir,
       env: {...process.env, BRIEFING_NO_MARKER: '1'}, // 뒤에서 도는 수집이 보고 틀 검사용 표시를 덮어쓰지 않게
       detached: true,

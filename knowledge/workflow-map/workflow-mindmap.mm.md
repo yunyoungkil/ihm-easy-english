@@ -5,7 +5,7 @@ markmap:
 ---
 
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
-# 전체 운영 연결 지도 (2026-12-14 14:15 KST)
+# 전체 운영 연결 지도 (2026-12-14 14:24 KST)
 
 ## 🔁 유튜브 영상 루프 (Y1 → Y2 → Y3 → Y3-검수 → Y4 → Y4-검수 → Y5-검수 → Y5 → Y6)
 ### 🧭 시작: 새 편 기획을 시작할 때 · 재료는 매일 새벽 1시 자동 수집
@@ -1258,7 +1258,7 @@ markmap:
   - [🟢 가동 ✅] ✅ 클로드 검사는 메인이 화면 없는 새 대화로 띄우기 — 클로드 검사는 npm run review-run -- <길 안내>로 메인이 화면 없는 Opus 엑스트라 높음 새 대화를 띄운다
 - 붙는 스킬 (1)
   - 위키 정리(wiki-maintenance) (`wiki-maintenance/SKILL.md`)
-- 돌아가는 도구 (36)
+- 돌아가는 도구 (37)
   - 저장 전 안전 검사 (`commit-guard.mjs`)
   - 지식·스킬 거버넌스 검사 (`lint-knowledge.mjs`)
   - 데이터 소비 지도 시험 (`data-consumption-map.test.mjs`)
@@ -1273,6 +1273,7 @@ markmap:
   - 대화 시작 훅(클로드·제미나이 공용 브리핑·메모 알림) (`session-briefing-hook.mjs`)
   - 클로드·제미나이 공통 시작 브리핑 7기능 모듈 (`session-briefing-core.mjs`)
   - 수동 시작 브리핑(npm run briefing · 공통 7기능) (`briefing.mjs`)
+  - 하루 1회 수집 · 두 PC 브리핑 수집 한 번만(오늘 수집 끝 표시를 숫자와 함께 바로 올림) (`briefing-sync.mjs`)
   - AI 작업 인수인계 자동 기록(PC별 파일 분리·커밋 직후·압축 직전) (`handoff-auto.mjs`)
   - 안전하게 받기(npm run pull) (`safe-pull.mjs`)
   - 공용 깃 실행 잠금(동시 실행 충돌 차단) (`git-lock.mjs`)
@@ -1295,7 +1296,7 @@ markmap:
   - 클로드·제미나이 짝 장부 검사·두 훅 설정 자동 생성·공용 규칙 문서 점검(묶음 1·3) (`ai-pair-ledger.mjs`)
   - 하던 일 쪽지·상대 AI 대화 기록 읽기·넘겨받기(npm run note, 묶음 5) (`work-note.mjs`)
   - 보조 에이전트 동시 실행 2명 상한 훅(클로드 Agent·제미나이 invoke_subagent, 묶음 2) (`agent-concurrency-guard.mjs`)
-- 끌어오는 데이터 (입력 6 · 출력 2)
+- 끌어오는 데이터 (입력 6 · 출력 3)
   - 입력: 매일 루프 실행 기록(루프 건강 점검) (`daily-loop.json`)
   - 입력: 매일 루프 실행 기록 PC 공유본(다른 PC가 지난 새벽 결과를 봄) (`daily-loop-shared.json`)
   - 입력: 마지막 위키 정리일 (`wiki-maintenance-state.json`)
@@ -1304,6 +1305,7 @@ markmap:
   - 입력: 맡긴 일 기록(브리핑 ⚖️ 줄·npm run split -- list가 읽음) (`ai-split`)
   - 출력: 전체 연결 지도 허브 (`README.md`)
   - 출력: 맡긴 일 기록(PC별, 누가·무슨 일·몇 분·전후 남은 양) (`ai-split`)
+  - 출력: 오늘 브리핑 수집 끝 표시(PC·시각) — 두 번째 PC는 받은 숫자로 브리핑하고 스튜디오 창을 열지 않음 (`briefing-collect.json`)
 - 참고자료·규칙 (2)
   - 공통 운영 지도 (190줄 상한) (`AGENTS.md`)
   - 지식 전체 목차 (`index.md`)

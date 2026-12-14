@@ -928,6 +928,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     dataOutputs: [
       {path: 'knowledge/workflow-map/README.md', label: '전체 연결 지도 허브', optional: true},
       {path: 'data/ai-split/', label: '맡긴 일 기록(PC별, 누가·무슨 일·몇 분·전후 남은 양)', optional: true},
+      {path: 'data/youtube/briefing-collect.json', label: '오늘 브리핑 수집 끝 표시(PC·시각) — 두 번째 PC는 받은 숫자로 브리핑하고 스튜디오 창을 열지 않음', optional: true},
     ],
     refsAndRules: [
       {path: 'AGENTS.md', label: '공통 운영 지도 (190줄 상한)'},
@@ -948,6 +949,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/session-briefing-hook.mjs', label: '대화 시작 훅(클로드·제미나이 공용 브리핑·메모 알림)'},
       {path: 'scripts/session-briefing-core.mjs', label: '클로드·제미나이 공통 시작 브리핑 7기능 모듈'},
       {path: 'scripts/briefing.mjs', label: '수동 시작 브리핑(npm run briefing · 공통 7기능)'},
+      {path: 'scripts/briefing-sync.mjs', label: '하루 1회 수집 · 두 PC 브리핑 수집 한 번만(오늘 수집 끝 표시를 숫자와 함께 바로 올림)'},
       {path: 'scripts/handoff-auto.mjs', label: 'AI 작업 인수인계 자동 기록(PC별 파일 분리·커밋 직후·압축 직전)'},
       {path: 'scripts/safe-pull.mjs', label: '안전하게 받기(npm run pull)'},
       {path: 'scripts/git-lock.mjs', label: '공용 깃 실행 잠금(동시 실행 충돌 차단)'},

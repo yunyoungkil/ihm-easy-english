@@ -6101,11 +6101,13 @@
         60
       ],
       "startedAt": "2026-12-15T00:23:19+09:00",
-      "endedAt": null,
-      "actualMin": null,
+      "endedAt": "2026-12-15T01:02:06+09:00",
+      "actualMin": 39,
       "memoId": "",
       "pc": "DESKTOP-UA9AKL2",
-      "ai": "Claude Opus 5.5"
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
     }
   ],
   "ideaComments": {

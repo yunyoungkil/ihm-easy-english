@@ -1,11 +1,21 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-14T16:40:04.196Z",
+  "updatedAt": "2026-12-14T16:40:10.244Z",
   "notes": {
     "pick:yt:CuE9IMd5FY4": {
       "priority": "focus",
       "memo": "",
       "updatedAt": "2026-12-14T16:40:04.196Z"
+    },
+    "pick:tech:washer-dryer-stack-vs-side-by-side": {
+      "priority": "focus",
+      "memo": "",
+      "updatedAt": "2026-12-14T16:40:08.883Z"
+    },
+    "pick:eng:4of_mgeLazQ": {
+      "priority": "focus",
+      "memo": "",
+      "updatedAt": "2026-12-14T16:40:10.244Z"
     }
   }
 }

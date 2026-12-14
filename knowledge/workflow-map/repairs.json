@@ -727,6 +727,33 @@
           "scripts/tests/data-consumption-map.test.mjs"
         ]
       }
+    },
+    {
+      "id": "rep-20261214-handover-waiting-and-window",
+      "stage": "S_REVIEW",
+      "relatedStages": [],
+      "memoId": "bug-20261214-6",
+      "discussionRef": {
+        "id": "2026-12-11-plan-ai-parity-takeover",
+        "key": "_전체"
+      },
+      "symptom": "질문 창을 띄우고 대표님 답을 기다리던 제미나이 대화가 23분 뒤 '하다 멈춘 일' 쪽지로 잡힘(2026-12-14-1444), 다른 쪽지(1641)에는 멈춘 뒤 다른 훅이 고친 .env.example·장부가 그 대화 몫으로 적혀 '이 PC에서 이어야 함'이 됨",
+      "cause": "끝 판정이 질문 창·계획 승인 도구도 '도구 부르고 답 없음'으로 봤고, 시작 훅이 쪽지를 나중에 쓸 때 바뀐 파일을 대화 시작부터 지금까지로 셌다(끝을 대화가 멈춘 때로 두지 않음)",
+      "fix": {
+        "commits": [
+          "c030856d"
+        ],
+        "files": [
+          "scripts/work-note.mjs",
+          "scripts/tests/work-note.test.mjs"
+        ]
+      },
+      "verify": {
+        "type": "test",
+        "files": [
+          "scripts/tests/work-note.test.mjs"
+        ]
+      }
     }
   ]
 }

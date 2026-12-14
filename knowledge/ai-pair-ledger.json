@@ -22,7 +22,7 @@
         "args": "--agy",
         "timeout": 60
       },
-      "lastVerified": null
+      "lastVerified": "2026-12-14"
     },
     {
       "id": "memo-brief-after-compact",
@@ -217,7 +217,7 @@
         "args": "--board --agy",
         "timeout": 15
       },
-      "lastVerified": null
+      "lastVerified": "2026-12-14"
     },
     {
       "id": "report-turn-start",

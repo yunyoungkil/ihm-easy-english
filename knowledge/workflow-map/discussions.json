@@ -519,7 +519,7 @@
   {
     "id": "2026-12-12-plan-two-pc-data-merge",
     "date": "2026-12-12",
-    "status": "discussing",
+    "status": "applied",
     "source": "plan",
     "title": "두 PC가 모은 데이터를 바로 나누고, 부딪히면 덮지 않고 합치기 — 조사탭 대기 목록·경쟁 분석 결과·브리핑 수집",
     "summary": "한 PC가 모은 경쟁 영상 데이터(조사탭 대기 목록·장부·분석 결과)와 아침 브리핑 수집 결과는 집 PC 새벽 1시 정리 때만 올라간다. 그래서 다른 PC는 같은 일을 또 하고(조사탭 다시 요청·같은 영상 두 번 분석·스튜디오 창 다시 열기), 받을 때 두 PC가 같은 파일을 고쳤으면 한쪽 것이 백업으로 밀려난다. 끝나는 즉시 올리고, 부딪히면 영상별로 합친다.",
@@ -560,17 +560,17 @@
     "linkItems": [
       {
         "id": "merge-1-hub-data",
-        "label": "① 경쟁 영상 데이터 합치기",
+        "label": "✅ ① 경쟁 영상 데이터 합치기 (12/12 묶음 1 · 12/14 노트북 살리기 끝)",
         "detail": "받을 때 대기 목록·장부·가져오기 기록은 영상별로 합치기, 가져오기·분석 결과 바로 올리기, 노트북 12/12 몫 살리기"
       },
       {
         "id": "merge-2-briefing-once",
-        "label": "② 브리핑 수집 한 번만",
+        "label": "✅ ② 브리핑 수집 한 번만 (12/14 · 두 PC 실전 test-20261214-6)",
         "detail": "첫 PC가 수집 숫자와 '오늘 수집 끝' 표시를 바로 올리고, 두 번째 PC는 수집·스튜디오 창을 건너뜀"
       },
       {
         "id": "merge-3-tests",
-        "label": "③ 시험·실전 확인",
+        "label": "✅ ③ 시험·실전 확인 (12/14)",
         "detail": "연습용 저장소 두 개로 합치기 시험, 다음 날 두 PC 실전 확인"
       }
     ],
@@ -612,6 +612,11 @@
             "text": "12/14 남은 일 점검: 묶음 1(1-1·1-2) 끝. 남은 것 ① 1-3 노트북 12/12 몫 살리기 — 노트북 흔적이 12/12 16:28 뒤로 없음, 저장소 가져오기 기록 마지막 12/10·집 PC 대기 목록 0편이라 노트북 몫은 아직 노트북에만(노트북 다음 대화에서 hub-merge rescue --latest) ② 묶음 2 브리핑 수집 한 번만 — 시작 전(오늘 브리핑 표시 파일이 아직 저장소 밖) ③ 3-2 두 PC 실전 확인 — 노트북이 안 켜져 기회 없었음(test-20261212-4 기한 지남은 이 때문).",
             "by": "AI",
             "at": "2026-12-14T01:55:51+09:00"
+          },
+          {
+            "text": "12/14 마감(대표님 '논의 빨리 끝내기' 순서 ②): 묶음 2 구현·실제 실행 — 원인은 대화 시작 훅이 뒤쪽 수집을 늘 강제로 다시 한 것. 이제 그날 첫 PC가 '오늘 수집 끝' 표시와 숫자를 바로 올리고(실제 5d75e59e), 표시가 있으면 다시 모으지 않음(이 PC에서 실제로 '생략' 확인). 묶음 1 노트북 살리기(37dedf42)·조사탭 두 번 받기 버그(bug-20261212-10) 닫음. 남은 두 PC 실전은 test-20261214-6(12/16), 첫 PC 창 포커스 문제는 bug-20261212-4(대표님 결정)로 이어짐.",
+            "by": "AI",
+            "at": "2026-12-14T14:32:27+09:00"
           }
         ]
       }
@@ -673,8 +678,87 @@
           "evidence": "2026-12-13 실전 확인(test-20261212-3 마감): 매일 자동 루프(2026-12-12T16:09:17.869Z) 단계 [codePull, workflowMap, tests] 전원 성공 자동 확인"
         },
         "stageBodyNone": "Y1 단계 절차(조사탭 받기→가져오기→경쟁 분석)는 그대로이고, 받기·올리기 안쪽 동작만 달라진다(받기 결과에 \"영상별로 합침\" 줄, 가져오기 출력에 \"가져오기 기록 올림\" 줄)"
+      },
+      "merge-2-briefing-once": {
+        "state": "active",
+        "note": "그날 첫 PC가 대화 시작 수집(대시보드 동기화·스튜디오 지표)을 끝내면 '오늘 수집 끝'(data/youtube/briefing-collect.json: 날짜·PC·시각·어느 칸) 표시와 숫자 파일 5개(analytics-latest·catalog·comments·studio-metrics·video-reach-manual)를 바로 올린다(거부되면 안전 받기 뒤 한 번 더, 못 올리면 다음 대화 시작 때). 원인은 시작 훅이 뒤쪽 수집을 --force로 띄워 다른 PC 숫자가 있어도 늘 다시 모은 것 → --background로 바꿔 하루 1회 가드는 건너뛰되 오늘 표시가 있으면 억지 수집을 안 한다(받은 숫자가 오늘 것이라 수집·스튜디오 창이 저절로 건너뛰어짐). 두 번째 PC 브리핑에 '오늘 수집은 <PC>가 <시각>에 함' 줄. 대표님 npm run briefing -- --force는 지금처럼 다시 모음. 7일 조회·성공 패턴 같은 뒤따르는 계산은 새벽 루프 담당 PC 몫.",
+        "wiredIn": [
+          {
+            "path": "scripts/briefing-sync.mjs",
+            "has": "export function decideCollectForce("
+          },
+          {
+            "path": "scripts/briefing-sync.mjs",
+            "has": "export async function pushBriefingCollect("
+          },
+          {
+            "path": "scripts/briefing.mjs",
+            "has": "decideCollectForce({force, background, record: collectRecord})"
+          },
+          {
+            "path": "scripts/session-briefing-hook.mjs",
+            "has": "'briefing.mjs'), '--background']"
+          },
+          {
+            "path": "scripts/owner-write-push.mjs",
+            "has": "export const BRIEFING_COLLECT_FILES"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/briefing-sync.test.mjs",
+              "has": "두 PC 묶음 2"
+            }
+          ]
+        },
+        "stageBody": [
+          {
+            "stage": "S_REVIEW",
+            "has": "scripts/briefing-sync.mjs"
+          }
+        ],
+        "verify": {
+          "kind": "pending",
+          "memo": "test-20261214-6",
+          "evidence": "12/14 이 PC 실제 실행: 오늘 아침 수집분으로 표시를 쓰고 올리기 → 원격 커밋 5d75e59e 'PC 기록 자동 올림: 브리핑 수집'(파일 6개), 이어서 node scripts/briefing.mjs --background가 표시를 읽고 '오늘 이미 동기화돼 있어 생략'·'오늘 이미 스튜디오 지표 수집됨 — 생략'(억지 수집·스튜디오 창 없음, 종료 0). 두 번째 PC 실전은 test-20261214-6(12/16)"
+        }
+      },
+      "merge-3-tests": {
+        "state": "active",
+        "note": "3-1 자동 시험: 연습용 저장소 두 개로 대기 목록·장부를 고친 뒤 받기(묶음 1, 시험 ㉞), 오늘 수집 표시·억지 수집 판단·올리기 재시도·허용 파일 목록(묶음 2, 시험 6개). 3-2 실전: 묶음 1은 12/14 노트북 실전으로 확인, 묶음 2 두 PC 실전은 메모 test-20261214-6.",
+        "wiredIn": [
+          {
+            "path": "scripts/tests/safe-pull.test.mjs",
+            "has": "㉞-3 서버 순서 그대로"
+          },
+          {
+            "path": "scripts/tests/briefing-sync.test.mjs",
+            "has": "두 PC 묶음 2"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/safe-pull.test.mjs",
+              "has": "㉞-3 서버 순서 그대로"
+            },
+            {
+              "path": "scripts/tests/briefing-sync.test.mjs",
+              "has": "두 PC 묶음 2"
+            }
+          ]
+        },
+        "stageBodyNone": "시험·실전 확인 묶음이라 단계 절차는 바뀌지 않는다(묶음 1·2가 바꾼 것은 각 항목에 적음)",
+        "verify": {
+          "kind": "real",
+          "evidence": "12/14 11:42 노트북 실제 조사탭 가져오기: 출력 끝 '가져오기 기록 올림' 줄·원격 커밋 6f559d71, 집 PC 브리핑이 조사탭을 다시 달라지 않음(test-20261212-4 마감). 노트북 12/12 몫 살리기 rescue로 합쳐 올림 37dedf42(분석 대기 7편·장부 2건·분석 결과 1편 되살림). 오늘 14:30 받기에서 '경쟁 영상 데이터 1개는 영상별로 합침' 실제 출력"
+        }
       }
-    }
+    },
+    "appliedAt": "2026-12-14T05:32:03.645Z"
   },
   {
     "id": "2026-12-12-plan-blog-revenue-ads-learning",

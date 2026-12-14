@@ -3634,9 +3634,10 @@ function renderMarketDemandTab() {
       '<span class="card-title">💬 검증된 시청자 고민·질문 (' + audienceNeeds.length + '건)</span>' +
       '<span class="card-subtext">댓글 원문 확인 기반</span>' +
     '</div>' +
-    '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
-      (audienceNeeds.slice(0, 12).map((n) =>
-        '<span class="tag-chip" style="font-size:11px;padding:4px 9px;background:#05070c">' + esc(n.text || '') + ' (' + Number(n.occurrences || 1) + ')</span>'
+    // 12/15 대표님: 105건 중 앞 12건만 보이던 것을 전부 보이게(많이 나온 순, 상자 안에서 내려 보기)
+    '<div id="hub-audience-needs" style="display:flex;gap:8px;flex-wrap:wrap;max-height:360px;overflow-y:auto;padding-right:4px">' +
+      ([...audienceNeeds].sort((a, b) => Number(b.occurrences || 0) - Number(a.occurrences || 0)).map((n) =>
+        '<span class="tag-chip" style="font-size:11px;padding:4px 9px;background:#05070c;white-space:normal;text-align:left;max-width:100%">' + esc(n.text || '') + ' (' + Number(n.occurrences || 1) + ')</span>'
       ).join('') || '<span class="card-subtext">수집된 시청자 고민이 아직 없습니다.</span>') +
     '</div>' +
   '</div>';

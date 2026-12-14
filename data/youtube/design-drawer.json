@@ -11504,8 +11504,8 @@
         "analyzedBy": "제미나이 스킬(초안)"
       },
       "reinforcements": [],
-      "updatedAt": "2026-12-12T08:52:40.311Z",
-      "externalDraft": true,
+      "updatedAt": "2026-12-14T04:59:55.820Z",
+      "externalDraft": false,
       "externalDraftAt": "2026-12-12T08:52:40.311Z",
       "manualCaptures": [
         {
@@ -11723,7 +11723,9 @@
           "text": "엔딩 메시지 도장 마무리: 중앙 'AI 숨기기'에 빨간 취소선을 긋고 아래에 빨간 사각 도장 '읽기 좋은 글'이 찍히며 완결",
           "frames": []
         }
-      ]
+      ],
+      "factCheckedAt": "2026-12-14T04:59:55.820Z",
+      "factCheckedBy": "대표님"
     },
     {
       "id": "dd-20261212-2",

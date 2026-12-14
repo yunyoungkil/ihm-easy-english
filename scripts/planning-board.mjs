@@ -10,6 +10,7 @@ import {existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync} from 'n
 import {dirname, join} from 'node:path';
 import {classifySheetProblems, loadSheets} from './transform-sheet.mjs';
 import {RENDER_APPROVAL_FILE} from './render-approval.mjs';
+import {buildPublishCalendar} from './publish-calendar.mjs';
 
 export const PLANNING_NOTES_REL = 'data/planning-notes.json';
 export const PLANNING_PRIORITIES = Object.freeze(['urgent', 'focus', 'hold']);
@@ -42,6 +43,16 @@ function readJsonSafe(filePath, fallback = null) {
     return JSON.parse(readFileSync(filePath, 'utf8'));
   } catch {
     return fallback;
+  }
+}
+
+function readTextSafe(filePath) {
+  if (!filePath || !existsSync(filePath)) return null;
+  try {
+    const text = readFileSync(filePath, 'utf8').replace(/^\uFEFF/, '').trim();
+    return text || null;
+  } catch {
+    return null;
   }
 }
 
@@ -250,12 +261,33 @@ function loadUploadPackageStatuses(projectDir) {
   const pkgRoot = join(projectDir, 'output', 'upload-packages');
   const bySlug = new Map();
   const byVideoId = new Map();
-  if (!existsSync(pkgRoot)) return {bySlug, byVideoId};
+  const pkgBySlug = new Map();
+  const pkgByVideoId = new Map();
+  if (!existsSync(pkgRoot)) return {bySlug, byVideoId, pkgBySlug, pkgByVideoId};
   for (const ent of readdirSync(pkgRoot, {withFileTypes: true})) {
     if (!ent.isDirectory()) continue;
     const slug = ent.name;
     const dir = join(pkgRoot, slug);
     const st = readJsonSafe(join(dir, 'status.json')) || readJsonSafe(join(dir, 'shorts-status.json')) || null;
+    let files = [];
+    try {
+      files = readdirSync(dir);
+    } catch {
+      files = [];
+    }
+    const uploadPackage = {
+      dir: slug,
+      title: readTextSafe(join(dir, 'title.txt')),
+      description: readTextSafe(join(dir, 'description.txt')),
+      tags: readTextSafe(join(dir, 'tags.txt')),
+      pinnedComment: readTextSafe(join(dir, 'pinned-comment.txt')),
+      hasThumbnail: files.some((f) => /^thumbnail.*\.(jpg|jpeg|png)$/i.test(f)),
+      status: st?.status || null,
+      scheduledFor: st?.scheduledFor || st?.scheduledPublishAt || null,
+    };
+    pkgBySlug.set(slug, uploadPackage);
+    if (st?.episodeId) pkgBySlug.set(st.episodeId, uploadPackage);
+    if (st?.videoId) pkgByVideoId.set(st.videoId, uploadPackage);
     if (!st) continue;
     const meta = readJsonSafe(join(dir, 'metadata.json'));
     const entry = {
@@ -267,7 +299,7 @@ function loadUploadPackageStatuses(projectDir) {
     if (st.episodeId) bySlug.set(st.episodeId, entry);
     if (st.videoId) byVideoId.set(st.videoId, entry);
   }
-  return {bySlug, byVideoId};
+  return {bySlug, byVideoId, pkgBySlug, pkgByVideoId};
 }
 
 const PITCH_GENERIC_TOKENS = new Set(['영어', '단어', '발음', '원어민', '왕초보', '3060', '읽기', '듣기', '표현', '문장', '가지', '이유', '쇼츠', '롱폼']);
@@ -450,6 +482,23 @@ export function buildPlanningBoard(projectDir, {now = new Date(), includeCoupang
     if (isLegacy) confidence = '구 기획(참고)';
     else if (ready) confidence = newWorkflowReadyCount < MIN_NEW_WORKFLOW_SAMPLE ? '가설(표본 부족)' : '확인됨';
 
+    const rawSources = ledgerRow?.ingredients?.sourcesFromBrief;
+    const sources = rawSources && typeof rawSources === 'object'
+      ? {
+          competitors: Array.isArray(rawSources.competitors)
+            ? rawSources.competitors
+                .map((c) => ({
+                  channelTitle: c?.channelTitle || null,
+                  sourceRatio: typeof c?.sourceRatio === 'number' ? c.sourceRatio : null,
+                }))
+                .filter((c) => c.channelTitle)
+            : [],
+          audience: typeof rawSources.audience === 'string' && rawSources.audience !== '기록 없음'
+            ? rawSources.audience
+            : null,
+        }
+      : null;
+
     return {
       videoId: videoId || null,
       ready,
@@ -463,6 +512,8 @@ export function buildPlanningBoard(projectDir, {now = new Date(), includeCoupang
       subs7d: typeof ledgerRow?.results?.subs7d === 'number' ? ledgerRow.results.subs7d : null,
       unifiedVerdict: ledgerRow?.diagnosis?.unifiedVerdict || ledgerRow?.verdicts?.unified || null,
       bottleneck: ledgerRow?.diagnosis?.bottleneck || null,
+      verdicts: ledgerRow?.verdicts ?? null,
+      sources,
       confidence,
       abTest,
     };
@@ -537,6 +588,10 @@ export function buildPlanningBoard(projectDir, {now = new Date(), includeCoupang
     const testVars = summarizeTestVariables(sheet.testVariables);
     const title = ledgerRow?.title || pkgStatus?.title || pkgStatus?.metaTitle || sheet.aiRecommendation?.title || sheet.topic || slug;
     const coreLine = testVars[0] || sheet.audienceBridge || sheet.topic || '';
+    const uploadPackage = pkgIndex.pkgBySlug.get(sheetRouteId)
+      || pkgIndex.pkgBySlug.get(slug)
+      || (videoId ? pkgIndex.pkgByVideoId.get(videoId) : null)
+      || null;
 
     const item = {
       key: `yt:${slug}`,
@@ -559,6 +614,7 @@ export function buildPlanningBoard(projectDir, {now = new Date(), includeCoupang
       derivatives: null,
       blogSignals: null,
       youtubeOutcome: buildYoutubeOutcome(ledgerRow, videoId, false),
+      uploadPackage,
       gates: {
         sheetApproved: Boolean(sheet.status === 'approved' || sheet.approvedAt || stageInfo.state === 'scheduled' || stageInfo.state === 'published'),
         renderApproved: Boolean(hasRenderApproval || stageInfo.state === 'scheduled' || stageInfo.state === 'published'),
@@ -615,6 +671,7 @@ export function buildPlanningBoard(projectDir, {now = new Date(), includeCoupang
       derivatives: null,
       blogSignals: null,
       youtubeOutcome: null,
+      uploadPackage: null,
       gates: {
         sheetApproved: false,
         renderApproved: false,
@@ -651,6 +708,9 @@ export function buildPlanningBoard(projectDir, {now = new Date(), includeCoupang
     const stageInfo = resolveYoutubeStage({ledgerRow: row, pkgStatus, afterPublishComplete: afterPublish.complete});
     const isLegacy = Boolean(row.legacyPlan === true);
     const key = `yt:${slug}`;
+    const uploadPackage = (row.videoId ? pkgIndex.pkgByVideoId.get(row.videoId) : null)
+      || pkgIndex.pkgBySlug.get(slug)
+      || null;
     const item = {
       key,
       channel: isShorts ? 'youtube_shorts' : 'youtube_longform',
@@ -672,6 +732,7 @@ export function buildPlanningBoard(projectDir, {now = new Date(), includeCoupang
       derivatives: null,
       blogSignals: null,
       youtubeOutcome: buildYoutubeOutcome(row, row.videoId, isLegacy),
+      uploadPackage,
       gates: {
         sheetApproved: !isLegacy,
         renderApproved: true,
@@ -773,23 +834,31 @@ export function buildPlanningBoard(projectDir, {now = new Date(), includeCoupang
     const gapRec = topGaps?.topics?.[topicId] || null;
     const gapList = Array.isArray(gapRec?.gaps) ? gapRec.gaps : (Array.isArray(gapRec?.missingPoints) ? gapRec.missingPoints : []);
 
+    const pSchedMs = p?.scheduledAt ? Date.parse(p.scheduledAt) : NaN;
+    const pIsFutureSched = Boolean(p && !Number.isNaN(pSchedMs) && pSchedMs > nowDate.getTime());
+    const pStRaw = String(p?.status || '').toLowerCase();
     let state = 'in_progress';
     let subStage = '기획 대기열';
     if (p) {
-      state = 'published';
-      subStage = '발행 완료';
+      if (pIsFutureSched || (pStRaw === 'scheduled' && !p.scheduledAt)) {
+        state = 'scheduled';
+        subStage = '발행 예약됨';
+      } else {
+        state = 'published';
+        subStage = '발행 완료';
+      }
     } else if (d) {
       state = 'in_progress';
       subStage = '초안 완료';
     }
 
     const indexRaw = sc?.index?.coverageState || '';
-    const indexState = p ? mapIndexState(indexRaw) : '집계 전';
+    const indexState = (state === 'published' && p) ? mapIndexState(indexRaw) : '집계 전';
     const blockers = [];
     const warnings = [];
     if (indexState === '리디렉션 오류') blockers.push('구글 색인 리디렉션 오류 — 확인 필요');
     if (techPaused?.paused === true && state !== 'published') blockers.push(`가전 블로그 무인 발행 멈춤(${techPaused.reason || '승인 대기'})`);
-    if (p && (indexState === '미색인' || indexState === '미등록')) warnings.push(`구글 ${indexState}`);
+    if (state === 'published' && p && (indexState === '미색인' || indexState === '미등록')) warnings.push(`구글 ${indexState}`);
 
     const volTotal = typeof q?.searchVolume?.total === 'number' ? q.searchVolume.total : null;
     const seasonalLift = typeof trend?.seasonalLift === 'number' ? trend.seasonalLift : null;
@@ -819,9 +888,9 @@ export function buildPlanningBoard(projectDir, {now = new Date(), includeCoupang
       coreLine: coreParts.join(' · ') || p?.description || d?.description || '',
       blockers,
       warnings,
-      scheduledAt: null,
-      publishedAt: p?.date || null,
-      updatedAt: p?.date || q?.searchVolume?.checkedAt || null,
+      scheduledAt: p?.scheduledAt || null,
+      publishedAt: state === 'published' ? (p?.date || null) : null,
+      updatedAt: p?.scheduledAt || p?.date || q?.searchVolume?.checkedAt || null,
       derivatives: null,
       blogSignals: {
         cluster,
@@ -1003,6 +1072,13 @@ export function buildPlanningBoard(projectDir, {now = new Date(), includeCoupang
     }
   }
 
+  const planKeyByVideoId = new Map();
+  for (const it of items) {
+    const vid = it?.youtubeOutcome?.videoId;
+    if (vid && !planKeyByVideoId.has(vid)) planKeyByVideoId.set(vid, it.key);
+  }
+  const calendar = buildPublishCalendar(projectDir, {now: nowDate, planKeyByVideoId});
+
   return {
     generatedAt: nowDate.toISOString(),
     totalActive: activeItems.length,
@@ -1043,6 +1119,7 @@ export function buildPlanningBoard(projectDir, {now = new Date(), includeCoupang
       },
     },
     coupangLocalSummary,
+    calendar,
     items,
   };
 }

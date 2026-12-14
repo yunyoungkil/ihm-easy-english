@@ -368,3 +368,98 @@ test('6) 실제 저장소 스모크: EP30·31·36·37 공개·EP34·35·38·39·
   }
   assert.ok(b.loopSignals.readiness.readyDrawerCards >= 1);
 });
+
+test('7) 가전 미래 예약·uploadPackage 글 칸·youtubeOutcome verdicts/sources·calendar 통합 응답', () => {
+  const f = makeFixtureRepo();
+  try {
+    // 가전 미래 예약 글 추가
+    writeJson(f.dir, 'data/blog/tech-posts.json', [
+      {
+        topicId: 'magsafe-card',
+        cluster: '휴대폰 결제·교통카드·액세서리',
+        title: '맥세이프 교통카드 오류',
+        date: '2026-11-26',
+        url: 'https://tech.d40m.com/2026/11/magsafe.html',
+      },
+      {
+        topicId: 'future-washer',
+        cluster: '큰 가전 설치 전 확인',
+        title: '미래 예약 가전 글',
+        date: '2026-12-16',
+        scheduledAt: '2026-12-16T20:00:00+09:00',
+        status: 'scheduled',
+      },
+    ]);
+
+    // ep41 업로드 패키지 글 파일 + 썸네일 추가 (ep43은 폴더 없음 → null)
+    writeFileSync(join(f.dir, 'output/upload-packages/ep41-long-test/title.txt'), 'EP41 패키지 제목\n', 'utf8');
+    writeFileSync(join(f.dir, 'output/upload-packages/ep41-long-test/description.txt'), '설명 첫줄\n둘째줄\n', 'utf8');
+    writeFileSync(join(f.dir, 'output/upload-packages/ep41-long-test/tags.txt'), '영어,박자\n', 'utf8');
+    writeFileSync(join(f.dir, 'output/upload-packages/ep41-long-test/pinned-comment.txt'), '고정 댓글 본문\n', 'utf8');
+    writeFileSync(join(f.dir, 'output/upload-packages/ep41-long-test/thumbnail.jpg'), 'fakeimg', 'utf8');
+
+    // 장부 verdicts + ingredients.sourcesFromBrief 추가
+    writeJson(f.dir, 'data/youtube/episode-ledger.json', {
+      rows: [
+        {
+          videoId: 'VID42S',
+          episode: 'EP42',
+          folder: 'ep42-shorts-pair',
+          format: 'SHORTS',
+          title: 'EP42 짝 쇼츠',
+          published: {date: '2026-12-08'},
+          ingredients: {
+            sourcesFromBrief: {
+              competitors: [{channelTitle: '경쟁채널A', channelId: 'UC123', videoId: 'VIDCOMP1', sourceRatio: 14.2}],
+              audience: '원어민 연음이 안 들림',
+            },
+          },
+          results: {ready: true, views7d: 1400, impressions7d: 200, ctr7d: 4.5, avgViewPct: 72.1, subs7d: 3},
+          verdicts: {planning: {label: '통함', verdict: 'worked', why: '조회수 2배'}, twoAxis: {category: 'true_winner', label: '효자'}, disagree: false, unified: '전반 양호'},
+          diagnosis: {unifiedVerdict: '전반 양호', bottleneck: '전반 양호(재현 후보)'},
+          legacyPlan: false,
+        },
+      ],
+    });
+
+    const b = buildPlanningBoard(f.dir, {now: new Date('2026-12-10T10:00:00+09:00')});
+
+    // 가전 미래 예약 글
+    const futureTech = b.items.find((x) => x.key === 'tech:future-washer');
+    assert.equal(futureTech?.state, 'scheduled');
+    assert.equal(futureTech?.subStage, '발행 예약됨');
+    assert.equal(futureTech?.scheduledAt, '2026-12-16T20:00:00+09:00');
+    assert.equal(futureTech?.publishedAt, null);
+
+    // uploadPackage
+    const ep41 = b.items.find((x) => x.key === 'yt:ep41-long-test');
+    const ep43 = b.items.find((x) => x.key === 'yt:ep43-shorts-draft');
+    assert.deepEqual(ep41?.uploadPackage, {
+      dir: 'ep41-long-test',
+      title: 'EP41 패키지 제목',
+      description: '설명 첫줄\n둘째줄',
+      tags: '영어,박자',
+      pinnedComment: '고정 댓글 본문',
+      hasThumbnail: true,
+      status: 'scheduled',
+      scheduledFor: '2026-12-18T14:00:00Z',
+    });
+    assert.equal(ep43?.uploadPackage, null);
+
+    // youtubeOutcome verdicts & sources
+    const ep42s = b.items.find((x) => x.key === 'yt:ep42-shorts-pair');
+    assert.equal(ep42s?.youtubeOutcome?.verdicts?.unified, '전반 양호');
+    assert.deepEqual(ep42s?.youtubeOutcome?.sources, {
+      competitors: [{channelTitle: '경쟁채널A', sourceRatio: 14.2}],
+      audience: '원어민 연음이 안 들림',
+    });
+
+    // calendar 응답 포함 및 가전 미래 예약 달력 반영
+    assert.ok(b.calendar && Array.isArray(b.calendar.entries));
+    const calTech = b.calendar.entries.find((e) => e.planKey === 'tech:future-washer');
+    assert.equal(calTech?.status, 'scheduled');
+    assert.equal(calTech?.dateKst, '2026-12-16');
+  } finally {
+    f.cleanup();
+  }
+});

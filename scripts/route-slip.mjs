@@ -525,7 +525,13 @@ export async function runCli(argv, {projectDir = REPO_DIR, log = console.log, no
     }
     if (cmd === 'ready') {
       const slip = resolveSlip(pos[0], projectDir);
-      const missing = checkSlipFilled(readFileSync(slip, 'utf8'));
+      const slipText = readFileSync(slip, 'utf8');
+      const missing = checkSlipFilled(slipText);
+      // 바꿀 파일을 못 읽으면 impl-run이 안 뜨고 일꾼 쓰기 허락도 빈다(12/14 planning-hub-merge에서 띄우기 실패) — 설계 끝에서 먼저 알린다.
+      if (missing.length === 0 && pickChangeableFiles(slipText).length === 0) {
+        log(`② 바꿀 파일을 못 읽었습니다: "**바꿀 파일**" 줄부터 "**건드리면 안 되는 파일**" 줄 전까지 경로를 백틱으로 감싸 적으세요(예: **바꿀 파일**: \`scripts/a.mjs\`, \`scripts/tests/a.test.mjs\`) — ${slip}`);
+        return 1;
+      }
       if (missing.length === 0) { log(`길 안내 칸 6개가 다 찼습니다: ${slip}`); return 0; }
       log(`아직 비어 있는 칸 ${missing.length}개: ${slip}`);
       for (const m of missing) log(`- ${m}`);

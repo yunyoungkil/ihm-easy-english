@@ -1,0 +1,40 @@
+{
+  "slip": "2026-12-14-planning-hub-merge.md",
+  "stamps": [
+    {
+      "role": "design",
+      "step": "ready",
+      "app": "claude",
+      "family": "opus",
+      "effort": "xhigh",
+      "model": "claude-opus-5-5",
+      "session": "65b16ae1-9a68-48da-8d0e-435e27750b10",
+      "at": "2026-12-14T14:28:03.714Z",
+      "via": "claude-hook"
+    },
+    {
+      "role": "design",
+      "step": "ready",
+      "app": "claude",
+      "family": "opus",
+      "effort": "xhigh",
+      "model": "claude-opus-5-5",
+      "session": "65b16ae1-9a68-48da-8d0e-435e27750b10",
+      "at": "2026-12-14T14:29:40.770Z",
+      "via": "claude-hook"
+    },
+    {
+      "role": "implement",
+      "step": "start",
+      "app": "gemini",
+      "family": "hydrogen",
+      "effort": "high",
+      "model": "gemini-4-hydrogen-high",
+      "session": "d3f04787-0d31-4588-8c43-7e163a8c5592",
+      "at": "2026-12-14T14:34:33.193Z",
+      "via": "gemini-hook"
+    }
+  ],
+  "review": null,
+  "closed": null
+}

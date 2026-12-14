@@ -378,3 +378,19 @@ test('done --no-review: 작은 일 통과(closed.noReview) · 위험 파일/120�
     assert.throws(() => closeSlip(s5, {noReview: {lines: 25, testLines: 0, files: ['scripts/check-sameness.mjs'], rule: 'r'}}), /구현 도장이 없습니다/);
   });
 });
+
+test('명령 줄 ready: 6칸이 다 차도 ② 바꿀 파일 경로를 못 읽으면 1과 적는 법 안내', async () => {
+  await withTmp(async (dir) => {
+    const out = [];
+    const log = (m) => out.push(m);
+    assert.equal(await runCli(['new', '--title=시험', '--slug=paths-check', '--stages=S_REVIEW'], {projectDir: dir, log}), 0);
+    const slipName = readdirNames(dir).find((n) => n.endsWith('paths-check.md'));
+    const slipPath = join(dir, 'knowledge/handoff/route-slips', slipName);
+    const base = readFileSync(slipPath, 'utf8');
+    writeFileSync(slipPath, base.split('(채우기)').join('**바꿀 파일 (이것만)**: scripts/a.mjs, scripts/tests/a.test.mjs'), 'utf8');
+    assert.equal(await runCli(['ready', slipName], {projectDir: dir, log}), 1);
+    assert.ok(out.some((l) => l.includes('② 바꿀 파일을 못 읽었습니다')), out.join('\n'));
+    writeFileSync(slipPath, base.split('(채우기)').join('**바꿀 파일**: `scripts/a.mjs`, `scripts/tests/a.test.mjs`'), 'utf8');
+    assert.equal(await runCli(['ready', slipName], {projectDir: dir, log}), 0);
+  });
+});

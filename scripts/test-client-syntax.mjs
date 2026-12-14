@@ -132,7 +132,7 @@ async function main() {
           ],
         },
       },
-      // renderOverviewTab, renderEpisodesTab
+      // renderOverviewTab, 기획 서랍(findEpisodeByContentId)
       gEpisodes: [
         {
           season: '단편',
@@ -143,6 +143,18 @@ async function main() {
               status: 'ready_to_upload',
               statusLabel: '업로드 대기 · 예약 권장: 9/20(일) 20:00 KST',
               youtube: { title: 'EP16 Test Title', description: 'Test description', tags: ['tag1'], thumbnailCandidates: ['/thumb.jpg'] },
+            },
+          },
+        },
+        {
+          season: '단편',
+          episode: 'EP36',
+          tracks: {
+            longform: {
+              contentId: 'ep36-test',
+              status: 'published',
+              statusLabel: '공개 완료',
+              youtube: { title: 'TEST_PKG_TITLE', description: 'Test description', tags: ['영어발음'], thumbnailCandidates: ['/thumb.jpg'] },
             },
           },
         },
@@ -201,7 +213,7 @@ async function main() {
           ],
         },
       },
-      // renderMarketDemandTab / renderBenchmarkTab 호환용 최소 객체
+      // renderMarketDemandTab 호환용 최소 객체
       // renderAbSimulatorTab(실제 검색 피드 & 잘된 썸네일) — shape matches /api/thumb-feed/packages, /api/thumb-feed
       gThumbFeedPackages: [{name: 'ep99-test', title: 'TEST_FEED_OUR_TITLE', format: 'LONGFORM', status: 'scheduled', when: null,
         thumbnails: [{file: 'thumbnail.jpg', url: '/api/upload-package-asset/ep99-test/thumbnail.jpg'}], queries: ['test query']}],
@@ -419,12 +431,12 @@ async function main() {
       gPlanSelectedKey: 'yt:ep36-test',
       gPlanningBoard: {
         generatedAt: '2026-12-10T00:00:00.000Z',
-        totalActive: 2,
+        totalActive: 3,
         legacyCount: 90,
-        newWorkflowReadyCount: 1,
+        newWorkflowReadyCount: 2,
         blogPaused: false,
-        countsByState: { approval: 0, in_progress: 1, scheduled: 0, published: 1, dropped: 0 },
-        countsByChannel: { youtube_longform: 1, youtube_shorts: 0, blog_tech: 1, blog_english: 0 },
+        countsByState: { approval: 0, in_progress: 1, scheduled: 0, published: 2, dropped: 0 },
+        countsByChannel: { youtube_longform: 2, youtube_shorts: 0, blog_tech: 1, blog_english: 0 },
         loopSignals: {
           decisions: { count: 0, approvalCount: 0, blockedCount: 0, blogPaused: false, keys: [] },
           outcomesDue: { count: 1, settlingSoonCount: 1, abRunningCount: 1, keys: ['yt:ep36-test'] },
@@ -432,6 +444,39 @@ async function main() {
           readiness: { count: 1, nextLongformTarget: '2026-12-28', readyDrawerCards: 12, unusedDrawerCards: 12, techQueueCount: 1, openPitchesCount: 0, keys: ['tech:pb-test'] },
         },
         coupangLocalSummary: { localOnly: true, clicks: 0, orders: 0, commission: 0 },
+        calendar: {
+          generatedAt: '2026-12-10T00:00:00.000Z',
+          window: { from: '2026-11-26', to: '2027-01-24' },
+          rules: {
+            tech: { writingWeekdays: [0, 3], publishHourKst: 7, nextPublishSlot: { date: '2026-12-13', slot: '2026-12-13T07:00:00+09:00' } },
+            youtube: { autoUploadEnabled: true, allowedDaysOfWeek: [2, 6], publishTimeKst: '23:00' },
+          },
+          missingSources: [],
+          entries: [
+            {
+              id: 'tech-blog:pb-test',
+              channel: 'tech-blog',
+              channelLabel: '가전 블로그',
+              title: 'TEST_CAL_TECH_TITLE',
+              status: 'scheduled',
+              at: '2026-12-13T07:00:00+09:00',
+              dateKst: '2026-12-13',
+              url: null,
+              planKey: 'tech:pb-test',
+            },
+            {
+              id: 'community:comm-test',
+              channel: 'community',
+              channelLabel: '커뮤니티',
+              title: 'TEST_CAL_COMMUNITY_TITLE',
+              status: 'scheduled',
+              at: '2026-12-12T20:00:00+09:00',
+              dateKst: '2026-12-12',
+              url: null,
+              planKey: 'yt:ep36-test',
+            },
+          ],
+        },
         items: [
           {
             key: 'yt:ep36-test',
@@ -442,10 +487,21 @@ async function main() {
             subStage: '공개·마무리 완료',
             isLegacy: false,
             code: 'EP36',
+            publishedAt: '2026-12-07',
             title: 'TEST_PLAN_LONGFORM_TITLE',
             coreLine: 'Before/After 귀 증명',
             blockers: [],
             warnings: [],
+            uploadPackage: {
+              dir: 'ep36-test',
+              title: 'TEST_PKG_TITLE',
+              description: '설명 1줄\n설명 2줄\n설명 3줄\n설명 4줄',
+              tags: '영어발음, 리스닝',
+              pinnedComment: '고정 댓글 본문',
+              hasThumbnail: true,
+              status: 'published',
+              scheduledFor: '2026-12-07T23:00:00+09:00',
+            },
             derivatives: {
               shorts: { status: 'none', label: '없음' },
               englishBlog: { status: 'candidate', label: '후보 대기' },
@@ -468,6 +524,44 @@ async function main() {
             ingredients: { audienceBridge: 'TEST_BRIDGE', testVariables: ['Before/After'], drawerRefs: [] },
             links: { sheetUrl: '/transform-sheets/ep36-test', youtubeUrl: 'https://youtu.be/TESTV36', blogUrl: null },
             ownerNote: { priority: 'urgent', memo: 'TEST_PLAN_MEMO' },
+          },
+          {
+            key: 'yt:ep35-test',
+            channel: 'youtube_longform',
+            channelLabel: '🎬 롱폼',
+            state: 'published',
+            stateLabel: '공개 완료',
+            subStage: '7일 정산 완료',
+            isLegacy: false,
+            code: 'EP35',
+            publishedAt: '2026-12-01',
+            title: 'TEST_SCORE_LONGFORM_TITLE',
+            coreLine: '성적표 테스트',
+            blockers: [],
+            warnings: [],
+            youtubeOutcome: {
+              videoId: 'TESTV35',
+              ready: true,
+              settleDueDate: '2026-12-08',
+              daysUntilSettle: 0,
+              views7d: 520,
+              impressions7d: 6400,
+              ctr7d: 5.1,
+              avgViewPct: 48.2,
+              subs7d: 6,
+              confidence: '높음',
+              unifiedVerdict: '전반 양호',
+              verdicts: { titleThumb: 'worked', hook: 'worked', body: 'neutral', unified: '전반 양호' },
+              bottleneck: '중반 이탈',
+              sources: {
+                competitors: [{ channelTitle: 'TEST_SCORE_COMPETITOR', sourceRatio: 2.1 }],
+                audience: 'TEST_SCORE_AUDIENCE',
+              },
+            },
+            gates: { sheetApproved: true, renderApproved: true, uploadedOrScheduled: true, afterPublish: { posted: true, pinned: true, aiMarked: true, playlistLinked: true, subtitlesPublished: true } },
+            ingredients: { audienceBridge: 'TEST_BRIDGE_35', testVariables: [], drawerRefs: [] },
+            links: { sheetUrl: null, youtubeUrl: 'https://youtu.be/TESTV35', blogUrl: null },
+            ownerNote: { priority: '', memo: '' },
           },
           {
             key: 'tech:pb-test',
@@ -502,23 +596,19 @@ async function main() {
     // above (e.g. renderDesignSystemTab is self-contained).
     const expectedMarkers = {
       renderOverviewTab: ['Top Video', '키워드·경쟁 허브 현황', 'TEST_NEXT_INPUT_Q', 'TEST_NEXT_INPUT_HOLD', 'TEST_NEXT_INPUT_REPORT'],
-      renderPlanningTab: ['통합 기획 리스트', '지금 루프 신호', 'TEST_PLAN_LONGFORM_TITLE', 'TEST_PLAN_TECH_TITLE', 'TEST_PLAN_MEMO', '대표님 우선순위', '3대 관문'],
+      renderPlanningTab: ['기획 리스트', '지금 루프 신호', 'TEST_PLAN_LONGFORM_TITLE', 'TEST_PLAN_TECH_TITLE', 'TEST_PLAN_MEMO', '대표님 우선순위', '3대 관문', 'TEST_PKG_TITLE', '📦 패키지 창 열기'],
       renderMarketDemandTab: ['키워드·경쟁 허브', 'TEST_HUB_SEED_발음', 'TEST_HUB_COMPETITOR_VIDEO', 'TEST_HUB_AUDIENCE_NEED'],
-      renderBenchmarkTab: ['TEST_OUTCOME_LABEL', 'TEST_OUTCOME_CHANNEL', 'TEST_HUB_AUDIENCE_NEED'],
       renderAbSimulatorTab: ['TEST_FEED_OUR_TITLE', 'TEST_FEED_RESULT', 'TEST_FEED_WINNER', 'TEST_FEED_OUTLIER'],
-      renderEpisodesTab: ['EP16 Test Title'],
       renderStudioTab: ['Video 1'],
       renderKnowledgeDrawerTab: ['TEST_DRAWER_IMAGE_TITLE', 'TEST_DRAWER_WEB_TITLE', '블로그 노하우', '이미지', 'Y3', '연결된 기존 위키·외부 참고자료 색인', '원리 준비됨', '사례 보강', 'TEST_3060_TRANSLATION', '그림 1장', 'TEST_LEARNING_NOTE', '통한 카드 조합', '원본 보기', '/api/design-drawer/media', '성적 좋음(자동 복구)', '숨김 보기', 'href="https://i.pinimg.com/736x/fe/97/97/TEST_DRAWER_LONG_URL_IMAGE.jpg"'],
     };
 
-    // Test rendering every active tab!
+    // Test rendering every active tab! (6 tabs)
     const tabsToTest = [
       'renderOverviewTab',
       'renderPlanningTab',
-      'renderEpisodesTab',
       'renderStudioTab',
       'renderMarketDemandTab',
-      'renderBenchmarkTab',
       'renderAbSimulatorTab',
       'renderKnowledgeDrawerTab',
     ];
@@ -550,6 +640,36 @@ async function main() {
       console.error('\n❌ One or more tabs rendered without reaching their real-data branch — fixture injection regressed.');
       process.exit(1);
     }
+
+    // Test planning sub-views (calendar & scorecard) + legacy tab-episodes/tab-benchmark redirects
+    const planViewChecks = [
+      { view: 'calendar', markers: ['TEST_CAL_TECH_TITLE', 'TEST_CAL_COMMUNITY_TITLE', '유튜브 자동 예약 설정'] },
+      { view: 'scorecard', markers: ['TEST_SCORE_COMPETITOR', 'TEST_SCORE_AUDIENCE', '전반 양호'] },
+    ];
+    for (const vc of planViewChecks) {
+      new vm.Script(`gPlanView = ${JSON.stringify(vc.view)};`, { filename: 'plan-view-switch.js' }).runInContext(vmContext);
+      const out = vmContext.renderPlanningTab();
+      const missing = vc.markers.filter((m) => !out.includes(m));
+      if (missing.length > 0) {
+        console.error(`❌ renderPlanningTab(${vc.view}) missing markers: ${missing.join(', ')}`);
+        process.exit(1);
+      }
+      console.log(`  ✓ renderPlanningTab(${vc.view}) rendered cleanly with markers: ${vc.markers.join(', ')}`);
+    }
+    vmContext.switchTab('tab-episodes');
+    const epRedir = new vm.Script('({ tab: gCurrentTab, view: gPlanView });', { filename: 'redir-ep.js' }).runInContext(vmContext);
+    if (epRedir.tab !== 'tab-planning' || epRedir.view !== 'calendar') {
+      console.error('❌ Legacy tab-episodes redirect failed:', epRedir);
+      process.exit(1);
+    }
+    vmContext.switchTab('tab-benchmark');
+    const bmRedir = new vm.Script('({ tab: gCurrentTab, view: gPlanView });', { filename: 'redir-bm.js' }).runInContext(vmContext);
+    if (bmRedir.tab !== 'tab-planning' || bmRedir.view !== 'scorecard') {
+      console.error('❌ Legacy tab-benchmark redirect failed:', bmRedir);
+      process.exit(1);
+    }
+    new vm.Script('gPlanView = "list";', { filename: 'plan-view-reset.js' }).runInContext(vmContext);
+    console.log('  ✓ Legacy tab-episodes → calendar / tab-benchmark → scorecard redirects verified');
 
     const analysisHandler = sseListeners.get('analysis-updated');
     if (typeof analysisHandler !== 'function') {

@@ -23,8 +23,8 @@ const catalogVideos = () => {
 
 test('대시보드는 6개 현황 탭만 가진다 [2026-11-11 탭 압축·대청소 결정]', () => {
   const tabs = [...new Set([...server.matchAll(/data-tab="(tab-[a-z-]+)"/g)].map((m) => m[1]))].sort();
-  assert.deepEqual(tabs, ['tab-ab-simulator', 'tab-benchmark', 'tab-demand', 'tab-episodes', 'tab-knowledge-drawer', 'tab-overview', 'tab-planning', 'tab-studio'],
-    '탭이 늘거나 줄었다 — 사용자 확인 없이 탭을 바꾸지 않는다'); // tab-knowledge-drawer: 2026-12-07 대표님 확정, tab-planning: 2026-12-10 대표님 확정(2026-12-09-plan-unified-planning-list-tab)
+  assert.deepEqual(tabs, ['tab-ab-simulator', 'tab-demand', 'tab-knowledge-drawer', 'tab-overview', 'tab-planning', 'tab-studio'],
+    '탭이 늘거나 줄었다 — 사용자 확인 없이 탭을 바꾸지 않는다'); // tab-knowledge-drawer: 2026-12-07 대표님 확정, tab-planning: 2026-12-10 대표님 확정(2026-12-09-plan-unified-planning-list-tab), tab-episodes·tab-benchmark 없앰(기획 리스트로 합침): 2026-12-14 대표님 확정(2026-12-14-plan-unified-planning-hub-and-auto-picks 묶음 2)
 });
 
 test('데이터를 바꾸는 서버 통로는 허용 목록 안에서만 늘린다 [자동화 우선 원칙 2026-11-11: 사람이 관리하는 입력 UI 금지]', () => {

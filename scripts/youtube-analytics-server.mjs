@@ -2546,6 +2546,14 @@ input:disabled, select:disabled {
 .plan-drawer-body { padding:16px 20px 32px; overflow-y:auto; display:flex; flex-direction:column; gap:14px; }
 .plan-drawer-sec { background:rgba(15,23,42,0.72); border:1px solid var(--border-subtle); border-radius:10px; padding:12px 14px; }
 .plan-drawer-sec h4 { font-size:12px; font-weight:800; color:var(--accent-cyan); margin:0 0 8px 0; letter-spacing:0.3px; }
+.plan-view-tabs { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.plan-cal-day { background:rgba(13,19,32,0.92); border:1px solid var(--border-subtle); border-radius:11px; padding:12px 14px; display:flex; flex-direction:column; gap:8px; }
+.plan-cal-day.today { border-color:var(--accent-cyan); box-shadow:0 0 14px rgba(0,229,255,0.12); }
+.plan-cal-row { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding:8px 10px; border-radius:8px; background:rgba(15,23,42,0.72); border:1px solid rgba(148,163,184,0.14); }
+.plan-cal-row.clickable { cursor:pointer; transition:border-color .14s ease, background .14s ease; }
+.plan-cal-row.clickable:hover { border-color:rgba(0,229,255,0.55); background:rgba(19,29,48,0.95); }
+.plan-score-row { cursor:pointer; transition:background .12s ease; }
+.plan-score-row:hover { background:rgba(0,229,255,0.08); }
 </style>
 </head>
 <body>
@@ -2557,9 +2565,6 @@ input:disabled, select:disabled {
   </button>
   <button class="rail-btn" data-tab="tab-planning" title="기획 리스트 (유튜브·블로그 루프 통합)">
     📋<span class="label">Plans</span>
-  </button>
-  <button class="rail-btn" data-tab="tab-episodes" title="에피소드 & 업로드 패키징 (롱폼 / 쇼츠)">
-    🎬<span class="label">Packages</span>
   </button>
   <button class="rail-btn" data-tab="tab-studio" title="Studio CSV CTR 트래커">
     📁<span class="label">Studio</span>
@@ -2601,10 +2606,8 @@ input:disabled, select:disabled {
     <nav class="category-tabs" id="category-tabs-nav">
       <button class="tab-pill active" data-tab="tab-overview">⚡ 전체 관제 (Overview)</button>
       <button class="tab-pill" data-tab="tab-planning">📋 기획 리스트</button>
-      <button class="tab-pill" data-tab="tab-episodes">🎬 에피소드 & 업로드 패키지</button>
       <button class="tab-pill" data-tab="tab-studio">📁 Studio CTR 트래커</button>
       <button class="tab-pill" data-tab="tab-demand">🎯 키워드·경쟁 허브</button>
-      <button class="tab-pill" data-tab="tab-benchmark">💡 기획 근거 성적표</button>
       <button class="tab-pill" data-tab="tab-ab-simulator">🔍 검색 피드 & 잘된 썸네일</button>
       <button class="tab-pill" data-tab="tab-knowledge-drawer">📚 지식서랍</button>
     </nav>
@@ -2651,6 +2654,15 @@ let gPlanShowLegacy = false;
 let gPlanSort = 'stage';
 let gPlanSelectedKey = null;
 let gPlanNoteStatus = '';
+let gPlanView = (function() {
+  try {
+    const v = localStorage.getItem('ihm_plan_view');
+    return (v === 'list' || v === 'calendar' || v === 'scorecard') ? v : 'list';
+  } catch (_) { return 'list'; }
+})();
+let gPlanScheduleOpen = false;
+let gSchedulePanelCache = null;
+const SCHEDULE_CACHE_TTL_MS = 60 * 1000; // allow-literal: 달력 보기 스케줄 API 60초 재사용
 let gDrawerCatFilter = 'ALL';
 let gDrawerSearchQuery = '';
 let gDrawerComposing = false;
@@ -2686,7 +2698,6 @@ let gHubPillar1Tag = 'ALL'; // 'ALL' | '유튜브' | '가전블로그' | '영어
 let gHubFormatFilter = 'ALL'; // 'ALL' | '롱폼' | '쇼츠'
 let gHubRatioFilter = 'ALL'; // 'ALL' | 'HIGH' | 'LOW'
 let gEpisodes = null;
-let gEpisodeFilter = 'ALL'; // 'ALL' | 'LONGFORM' | 'SHORTS'
 let gKnowledgeDb = null;
 let gNextInput = null; // 다음 기획 입력 요약(/api/next-input, 2026-11-12)
 let gDemandRefreshSeq = 0;
@@ -2702,9 +2713,6 @@ let gSelectedDemandChannel = (function() {
 })();
 let gCurrentTab = (function() {
   try { return localStorage.getItem('ihm_active_tab') || 'tab-overview'; } catch (_) { return 'tab-overview'; }
-})();
-let gBenchmarkDnaFilter = (function() {
-  try { return localStorage.getItem('ihm_benchmark_dna_filter') || 'ALL'; } catch (_) { return 'ALL'; }
 })();
 let gStudioFilter = (function() {
   try { return localStorage.getItem('ihm_studio_filter') || 'LONGFORM'; } catch (_) { return 'LONGFORM'; }
@@ -2735,7 +2743,7 @@ let gAbVisionFilter = 'normal'; // 'normal' | 'blur' | 'grayscale' — 새 피�
 
 function updateClock() {
   const now = new Date();
-  const kst = new Date(now.getTime() + (9 * 60 + now.getTimezoneOffset()) * 60000);
+  const kst = new Date(now.getTime() + 9 * 60 * 60000); // toISOString은 UTC라 9시간만 더한다(브라우저 시간대를 더하면 한국 PC에서 UTC가 KST로 보였음, 12/14)
   const timeStr = kst.toISOString().replace('T', ' ').slice(0, 19) + ' KST';
   const el = document.getElementById('live-clock');
   if (el) el.textContent = timeStr;
@@ -2819,9 +2827,7 @@ function generateSparklineSvg(dataPoints, strokeColor = '#ff2a6d') {
   '</svg>';
 }
 
-function switchTab(tabId) {
-  gCurrentTab = tabId;
-  try { localStorage.setItem('ihm_active_tab', tabId); } catch (_) {}
+function syncActiveTabButtons(tabId) {
   document.querySelectorAll('.rail-btn').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.tab === tabId);
   });
@@ -2832,6 +2838,21 @@ function switchTab(tabId) {
       btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
     }
   });
+}
+
+function switchTab(tabId) {
+  if (tabId === 'tab-episodes') {
+    tabId = 'tab-planning';
+    gPlanView = 'calendar';
+    try { localStorage.setItem('ihm_plan_view', gPlanView); } catch (_) {}
+  } else if (tabId === 'tab-benchmark') {
+    tabId = 'tab-planning';
+    gPlanView = 'scorecard';
+    try { localStorage.setItem('ihm_plan_view', gPlanView); } catch (_) {}
+  }
+  gCurrentTab = tabId;
+  try { localStorage.setItem('ihm_active_tab', tabId); } catch (_) {}
+  syncActiveTabButtons(tabId);
   renderCurrentTab();
   updateTabScrollButtons();
 }
@@ -3010,12 +3031,7 @@ async function loadAll() {
       document.getElementById('btn-logout').style.display = 'inline-flex';
     }
 
-    document.querySelectorAll('.rail-btn').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.tab === gCurrentTab);
-    });
-    document.querySelectorAll('.tab-pill').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.tab === gCurrentTab);
-    });
+    syncActiveTabButtons(gCurrentTab);
     renderCurrentTab();
   } catch (err) {
     document.getElementById('tab-content-root').innerHTML = '<div class="bento-card" style="color:#ff7676;padding:40px">❌ 데이터 로드 오류: ' + esc(err.message) + '</div>';
@@ -3047,8 +3063,13 @@ function renderCurrentTab() {
         bindPlanningEvents();
         break;
       case 'tab-episodes':
-        root.innerHTML = renderEpisodesTab();
-        bindEpisodeEvents();
+        gPlanView = 'calendar';
+        try { localStorage.setItem('ihm_plan_view', gPlanView); } catch (_) {}
+        gCurrentTab = 'tab-planning';
+        try { localStorage.setItem('ihm_active_tab', gCurrentTab); } catch (_) {}
+        syncActiveTabButtons('tab-planning');
+        root.innerHTML = renderPlanningTab();
+        bindPlanningEvents();
         break;
       case 'tab-studio':
         root.innerHTML = renderStudioTab();
@@ -3060,8 +3081,13 @@ function renderCurrentTab() {
         bindMarketDemandEvents();
         break;
       case 'tab-benchmark':
-        root.innerHTML = renderBenchmarkTab();
-        bindBenchmarkEvents();
+        gPlanView = 'scorecard';
+        try { localStorage.setItem('ihm_plan_view', gPlanView); } catch (_) {}
+        gCurrentTab = 'tab-planning';
+        try { localStorage.setItem('ihm_active_tab', gCurrentTab); } catch (_) {}
+        syncActiveTabButtons('tab-planning');
+        root.innerHTML = renderPlanningTab();
+        bindPlanningEvents();
         break;
       case 'tab-ab-simulator':
         root.innerHTML = renderAbSimulatorTab();
@@ -3707,6 +3733,48 @@ function planPriorityBadgeHtml(note) {
   return '';
 }
 
+function findEpisodeByContentId(dir) {
+  if (!dir || !Array.isArray(gEpisodes)) return null;
+  return gEpisodes.find(ep =>
+    Object.values(ep?.tracks || {}).some(tr => tr && tr.contentId === dir)
+  ) || null;
+}
+
+function formatVerdictLabel(raw) {
+  if (!raw) return '';
+  const map = { worked: '통함', neutral: '보통', failed: '안 통함', hold: '보류', pending: '집계 전' };
+  return map[raw] || String(raw);
+}
+
+function verdictChipClass(label) {
+  if (label === '전반 양호' || label === '통함') return 'ok';
+  if (label === '일부 막힘' || label === '보류' || label === '표본 작음') return 'warn';
+  if (label === '재검토' || label === '안 통함') return 'danger';
+  return 'muted';
+}
+
+function formatSourcesSummary(sources) {
+  if (!sources || typeof sources !== 'object') return [];
+  const comps = Array.isArray(sources.competitors) ? sources.competitors : [];
+  const parts = [];
+  if (comps.length) {
+    parts.push(comps.map(c => (c.channelTitle || '') + (c.sourceRatio != null ? ' (' + c.sourceRatio + '배)' : '')).filter(Boolean).join(', '));
+  }
+  if (sources.audience) parts.push('고민: ' + sources.audience);
+  return parts;
+}
+
+function formatCalendarDateHeading(dateKst, todayKst) {
+  if (!dateKst) return '';
+  const parts = String(dateKst).split('-');
+  if (parts.length !== 3) return dateKst;
+  const d = new Date(Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])));
+  const days = ['일', '월', '화', '수', '목', '금', '토'];
+  const wd = days[d.getUTCDay()] || '';
+  const tag = dateKst === todayKst ? ' · 오늘' : '';
+  return Number(parts[1]) + '월 ' + Number(parts[2]) + '일 (' + wd + ')' + tag;
+}
+
 function getFilteredPlanningItems(board) {
   const all = Array.isArray(board?.items) ? board.items : [];
   let list = gPlanShowLegacy ? all.slice() : all.filter(it => !it.isLegacy);
@@ -3806,6 +3874,8 @@ function renderPlanningDetailDrawer(item) {
 
     if (yo) {
       const nOr = (v, suffix) => (typeof v === 'number' ? fmt.format(v) + (suffix || '') : '집계 중');
+      const verdictLabel = formatVerdictLabel(yo.verdicts?.unified || yo.unifiedVerdict);
+      const srcParts = formatSourcesSummary(yo.sources);
       bodyHtml += '<div class="plan-drawer-sec">' +
         '<h4>📊 7일 실측 · 3쌍 A/B · 4축 병목 <span class="plan-chip ' + (yo.ready ? 'ok' : 'warn') + '" style="margin-left:6px">' + esc(yo.confidence || '집계 전') + '</span></h4>' +
         '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px;font-size:12px;">' +
@@ -3813,11 +3883,49 @@ function renderPlanningDetailDrawer(item) {
           '<div><div style="color:var(--text-muted);font-size:11px">노출 / CTR</div><b>' + esc(yo.impressions7d != null ? fmt.format(yo.impressions7d) + ' / ' + (yo.ctr7d != null ? yo.ctr7d + '%' : '-') : '집계 중') + '</b></div>' +
           '<div><div style="color:var(--text-muted);font-size:11px">시청 지속 / 구독</div><b>' + esc((yo.avgViewPct != null ? yo.avgViewPct + '%' : '집계 중') + (yo.subs7d != null ? ' · +' + yo.subs7d : '')) + '</b></div>' +
         '</div>' +
+        (verdictLabel ? '<div style="font-size:12px;margin-bottom:6px;"><b>판정:</b> <span class="plan-chip ' + verdictChipClass(verdictLabel) + '">' + esc(verdictLabel) + '</span></div>' : '') +
         (yo.bottleneck ? '<div style="font-size:12px;color:#fcd34d;margin-bottom:6px;"><b>4축 병목:</b> ' + esc(yo.bottleneck) + '</div>' : '') +
+        (srcParts.length ? '<div style="font-size:12px;color:var(--text-normal);margin-bottom:6px;"><b>기획 근거:</b> ' + esc(srcParts.join(' · ')) + '</div>' : '') +
         (yo.abTest ? '<div style="font-size:12px;color:#67e8f9;"><b>3쌍 A/B:</b> ' + esc(yo.abTest.state === 'running' ? '진행 중' : '완료') + (yo.abTest.headline ? ' — ' + esc(yo.abTest.headline) : '') + '</div>' : '') +
         (!yo.ready && yo.settleDueDate ? '<div style="font-size:11px;color:var(--text-muted);margin-top:4px;">7일 정산 예정: ' + esc(yo.settleDueDate) + (yo.daysUntilSettle != null ? ' (' + (yo.daysUntilSettle <= 0 ? '정산 가능' : 'D-' + yo.daysUntilSettle) + ')' : '') + '</div>' : '') +
       '</div>';
     }
+
+    const up = item.uploadPackage || null;
+    const matchedEp = up?.dir ? findEpisodeByContentId(up.dir) : null;
+    const descLines = up?.description ? String(up.description).split(/\\r?\\n/) : [];
+    const descPreview = descLines.slice(0, 3).join('\\n') + (descLines.length > 3 ? '\\n…' : '');
+    bodyHtml += '<div class="plan-drawer-sec">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">' +
+        '<h4 style="margin:0;">📦 업로드 패키지' + (up?.dir ? ' (' + esc(up.dir) + ')' : '') + '</h4>' +
+        (matchedEp ? '<button type="button" class="btn btn-sm btn-magenta btn-plan-open-inspector" data-pkg-dir="' + esc(up.dir) + '">📦 패키지 창 열기</button>' : '') +
+      '</div>' +
+      (up
+        ? '<div style="display:flex;flex-direction:column;gap:8px;font-size:12px;">' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+              '<span class="plan-chip ' + (up.hasThumbnail ? 'ok' : 'danger') + '">' + (up.hasThumbnail ? '🖼️ 썸네일 있음' : '⚠️ 썸네일 없음') + '</span>' +
+              '<span class="plan-chip info">상태: ' + esc(up.status || '미정') + '</span>' +
+              (up.scheduledFor ? '<span class="plan-chip warn">📅 예약: ' + esc(formatPlanDateKst(up.scheduledFor)) + '</span>' : '') +
+            '</div>' +
+            '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">' +
+              '<div style="min-width:0;flex:1;"><b style="color:var(--text-bright)">제목:</b> ' + (up.title ? esc(up.title) : '<span style="color:var(--text-muted)">없음</span>') + '</div>' +
+              (up.title ? '<button type="button" class="btn btn-sm btn-copy-text" data-text="' + encodeURIComponent(up.title) + '">복사</button>' : '') +
+            '</div>' +
+            '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">' +
+              '<div style="min-width:0;flex:1;"><b style="color:var(--text-bright)">태그:</b> ' + (up.tags ? esc(up.tags) : '<span style="color:var(--text-muted)">없음</span>') + '</div>' +
+              (up.tags ? '<button type="button" class="btn btn-sm btn-copy-text" data-text="' + encodeURIComponent(up.tags) + '">복사</button>' : '') +
+            '</div>' +
+            '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">' +
+              '<div style="min-width:0;flex:1;"><b style="color:var(--text-bright)">고정 댓글:</b> ' + (up.pinnedComment ? '<div style="white-space:pre-wrap;color:var(--text-normal);margin-top:2px;">' + esc(up.pinnedComment) + '</div>' : '<span style="color:var(--text-muted)">없음</span>') + '</div>' +
+              (up.pinnedComment ? '<button type="button" class="btn btn-sm btn-copy-text" data-text="' + encodeURIComponent(up.pinnedComment) + '">복사</button>' : '') +
+            '</div>' +
+            '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">' +
+              '<div style="min-width:0;flex:1;"><b style="color:var(--text-bright)">설명 (앞 3줄):</b> ' + (up.description ? '<div style="white-space:pre-wrap;color:var(--text-muted);margin-top:2px;">' + esc(descPreview) + '</div>' : '<span style="color:var(--text-muted)">없음</span>') + '</div>' +
+              (up.description ? '<button type="button" class="btn btn-sm btn-copy-text" data-text="' + encodeURIComponent(up.description) + '">전체 복사</button>' : '') +
+            '</div>' +
+          '</div>'
+        : '<div style="font-size:12px;color:var(--text-muted);">업로드 패키지 폴더가 아직 없습니다.</div>') +
+    '</div>';
 
     if (item.derivatives) {
       const dv = item.derivatives;
@@ -3887,6 +3995,180 @@ function renderPlanningDetailDrawer(item) {
     '</aside>';
 }
 
+function renderPlanningCalendarView(board) {
+  const cal = board.calendar || { entries: [], rules: {}, missingSources: [] };
+  const entries = Array.isArray(cal.entries) ? cal.entries : [];
+  const itemKeys = new Set((board.items || []).map(it => it.key));
+  const refMs = Date.parse(cal.generatedAt || board.generatedAt || '') || Date.now();
+  const todayKst = new Date(refMs + 9 * 3600 * 1000).toISOString().slice(0, 10);
+
+  const upcoming = [];
+  const past = [];
+  for (const e of entries) {
+    if (!e || !e.dateKst) continue;
+    if (e.dateKst >= todayKst) upcoming.push(e);
+    else past.push(e);
+  }
+
+  const groupByDate = (list, desc) => {
+    const map = new Map();
+    for (const e of list) {
+      if (!map.has(e.dateKst)) map.set(e.dateKst, []);
+      map.get(e.dateKst).push(e);
+    }
+    const dates = [...map.keys()].sort((a, b) => (desc ? b.localeCompare(a) : a.localeCompare(b)));
+    return dates.map(d => ({ dateKst: d, rows: map.get(d) }));
+  };
+
+  const renderEntryRow = (e) => {
+    const canOpen = Boolean(e.planKey && itemKeys.has(e.planKey));
+    const timePart = (e.at && e.at.length >= 16) ? e.at.slice(11, 16) : '';
+    const statusBadge = e.status === 'scheduled'
+      ? '<span class="plan-chip warn">예약</span>'
+      : '<span class="plan-chip ok">공개</span>';
+    return '<div class="plan-cal-row' + (canOpen ? ' clickable' : '') + '"' + (canOpen ? ' data-plan-open="' + esc(e.planKey) + '"' : '') + '>' +
+      '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;flex:1;">' +
+        (timePart ? '<span style="font-family:var(--font-mono);font-size:11.5px;color:var(--text-muted);min-width:40px;">' + esc(timePart) + '</span>' : '') +
+        '<span class="plan-chip info">' + esc(e.channelLabel || e.channel) + '</span>' +
+        statusBadge +
+        '<span style="font-size:13px;font-weight:700;color:var(--text-bright);overflow-wrap:anywhere;">' + esc(e.title) + '</span>' +
+      '</div>' +
+      '<div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">' +
+        (e.url ? '<a class="btn btn-sm" href="' + esc(e.url) + '" target="_blank" rel="noopener" style="font-size:11px;padding:3px 8px;text-decoration:none;">열기 ↗</a>' : '') +
+        (canOpen ? '<span style="font-size:11px;color:var(--accent-cyan);">상세 →</span>' : '') +
+      '</div>' +
+    '</div>';
+  };
+
+  const renderDayCards = (groups) => groups.map(g =>
+    '<div class="plan-cal-day' + (g.dateKst === todayKst ? ' today' : '') + '">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+        '<span style="font-size:13px;font-weight:800;color:var(--text-bright);">📅 ' + esc(formatCalendarDateHeading(g.dateKst, todayKst)) + '</span>' +
+        '<span style="font-size:11px;color:var(--text-muted);">' + g.rows.length + '건</span>' +
+      '</div>' +
+      '<div style="display:flex;flex-direction:column;gap:6px;">' + g.rows.map(renderEntryRow).join('') + '</div>' +
+    '</div>'
+  ).join('');
+
+  const wdNames = ['일', '월', '화', '수', '목', '금', '토'];
+  const techR = cal.rules?.tech || null;
+  const ytR = cal.rules?.youtube || null;
+  const missing = Array.isArray(cal.missingSources) ? cal.missingSources : [];
+
+  const ruleChips = [];
+  if (techR) {
+    const daysText = Array.isArray(techR.writingWeekdays) ? techR.writingWeekdays.map(d => wdNames[d] || d).join('·') : '';
+    const slotText = techR.nextPublishSlot?.date ? (' · 다음 빈 예약 자리: ' + techR.nextPublishSlot.date + ' ' + (techR.publishHourKst ?? '') + ':00') : '';
+    ruleChips.push('<span class="plan-chip info">🔌 가전: ' + esc((daysText ? '매주 ' + daysText + ' ' : '') + (techR.publishHourKst != null ? techR.publishHourKst + ':00' : '') + slotText) + '</span>');
+  }
+  if (ytR) {
+    const ytDays = Array.isArray(ytR.allowedDaysOfWeek) ? ytR.allowedDaysOfWeek.map(d => wdNames[d] || d).join('·') : '';
+    ruleChips.push('<span class="plan-chip ' + (ytR.autoUploadEnabled ? 'ok' : 'muted') + '">🎬 유튜브 자동 업로드: ' + (ytR.autoUploadEnabled ? '켜짐' : '꺼짐') + (ytDays ? ' (' + esc(ytDays) + ' ' + esc(ytR.publishTimeKst || '') + ')' : '') + '</span>');
+  }
+
+  const upcomingGroups = groupByDate(upcoming, false);
+  const pastGroups = groupByDate(past, true);
+
+  return '<div class="bento-card col-12" style="display:flex;flex-direction:column;gap:12px;padding:16px;">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
+        (ruleChips.length ? ruleChips.join('') : '<span class="card-subtext">발행 규칙 정보를 불러오는 중입니다.</span>') +
+      '</div>' +
+      '<button type="button" class="btn btn-cyan btn-sm" id="btn-open-faceless-guide">💡 Faceless 비디오 제작 가이드</button>' +
+    '</div>' +
+    (missing.length
+      ? '<div style="padding:8px 12px;border-radius:8px;border:1px solid rgba(245,158,11,0.5);background:rgba(245,158,11,0.12);font-size:12px;color:#fcd34d;">⚠️ 읽지 못한 일정 파일: ' + esc(missing.join(', ')) + '</div>'
+      : '') +
+    '<div>' +
+      '<div style="font-size:13px;font-weight:800;color:var(--accent-cyan);margin-bottom:8px;">🗓️ 오늘 이후 예정 · 공개 (' + upcoming.length + '건)</div>' +
+      (upcomingGroups.length
+        ? '<div style="display:flex;flex-direction:column;gap:10px;">' + renderDayCards(upcomingGroups) + '</div>'
+        : '<div style="padding:20px;text-align:center;color:var(--text-muted);border:1px dashed var(--border-subtle);border-radius:10px;">오늘 이후 예정된 발행이 없습니다.</div>') +
+    '</div>' +
+    '<details style="background:rgba(15,23,42,0.55);border:1px solid var(--border-subtle);border-radius:10px;padding:10px 14px;">' +
+      '<summary style="cursor:pointer;font-size:13px;font-weight:700;color:var(--text-normal);">🕘 지난 14일 기록 (' + past.length + '건)</summary>' +
+      '<div style="margin-top:10px;display:flex;flex-direction:column;gap:10px;">' +
+        (pastGroups.length ? renderDayCards(pastGroups) : '<div style="color:var(--text-muted);font-size:12px;">지난 14일 발행 기록이 없습니다.</div>') +
+      '</div>' +
+    '</details>' +
+    '<details id="plan-schedule-details"' + (gPlanScheduleOpen ? ' open' : '') + ' style="background:linear-gradient(180deg, rgba(16,22,34,0.95) 0%, rgba(10,14,24,0.95) 100%);border:1px solid rgba(0,229,255,0.25);border-radius:12px;padding:12px 16px;">' +
+      '<summary style="cursor:pointer;font-size:14px;font-weight:800;color:var(--accent-cyan);">⚙️ 유튜브 자동 예약 설정 · 업로드 대기</summary>' +
+      '<div id="schedule-panel-container" style="margin-top:14px;">' +
+        '<div style="display:flex;align-items:center;gap:10px;color:var(--text-muted);font-size:13px">' +
+          '<div class="loading-spinner" style="width:16px;height:16px;border:2px solid var(--accent-cyan);border-top-color:transparent;border-radius:50%;animation:spin 1s linear infinite"></div>' +
+          '<span>발행 스케줄 및 업로드 대기 큐 로딩 중...</span>' +
+        '</div>' +
+      '</div>' +
+    '</details>' +
+  '</div>';
+}
+
+function renderPlanningScorecardView(board) {
+  const rows = (board.items || [])
+    .filter(it => (it.channel === 'youtube_longform' || it.channel === 'youtube_shorts') && it.youtubeOutcome?.ready === true)
+    .slice()
+    .sort((a, b) => String(b.publishedAt || '').localeCompare(String(a.publishedAt || '')));
+
+  const numCell = (v, suffix) => (typeof v === 'number' ? fmt.format(v) + (suffix || '') : '—');
+  const pctCell = (v) => (typeof v === 'number' ? v + '%' : '—');
+
+  return '<div class="bento-card col-12" style="padding:16px;">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">' +
+      '<div>' +
+        '<div style="font-size:15px;font-weight:800;color:var(--text-bright);">💡 유튜브 7일 성적표 (' + rows.length + '편)</div>' +
+        '<div class="card-subtext">성적 장부의 공개 7일 실측·4축 판정·기획 근거를 공개일 최신순으로 보여 줍니다. 줄을 누르면 상세 서랍이 열립니다.</div>' +
+      '</div>' +
+    '</div>' +
+    (!rows.length
+      ? '<div style="padding:36px;text-align:center;color:var(--text-muted);">7일 성적이 집계된 유튜브 영상이 아직 없습니다.</div>'
+      : '<div style="overflow-x:auto;"><table style="width:100%;min-width:980px;border-collapse:collapse;font-size:12px;text-align:left;">' +
+          '<thead><tr style="border-bottom:1px solid var(--border-subtle);color:var(--text-muted);">' +
+            '<th style="padding:8px 10px;">편</th>' +
+            '<th style="padding:8px 10px;white-space:nowrap;">공개일</th>' +
+            '<th style="padding:8px 10px;text-align:right;white-space:nowrap;">7일 조회</th>' +
+            '<th style="padding:8px 10px;text-align:right;white-space:nowrap;">노출</th>' +
+            '<th style="padding:8px 10px;text-align:right;white-space:nowrap;">클릭률</th>' +
+            '<th style="padding:8px 10px;text-align:right;white-space:nowrap;">평균 시청 비율</th>' +
+            '<th style="padding:8px 10px;text-align:right;white-space:nowrap;">구독</th>' +
+            '<th style="padding:8px 10px;text-align:center;white-space:nowrap;">판정</th>' +
+            '<th style="padding:8px 10px;">병목</th>' +
+            '<th style="padding:8px 10px;">기획 근거</th>' +
+          '</tr></thead><tbody>' +
+          rows.map(it => {
+            const yo = it.youtubeOutcome || {};
+            const verdictLabel = formatVerdictLabel(yo.verdicts?.unified || yo.unifiedVerdict);
+            const comps = Array.isArray(yo.sources?.competitors) ? yo.sources.competitors : [];
+            const srcHtml = (comps.length || yo.sources?.audience)
+              ? (comps.length ? comps.slice(0, 2).map(c => esc(c.channelTitle) + (c.sourceRatio != null ? ' <span style="color:var(--text-muted)">(' + esc(c.sourceRatio) + '배)</span>' : '')).join('<br>') + (comps.length > 2 ? '<div style="color:var(--text-muted)">외 ' + (comps.length - 2) + '곳(서랍에서 전체)</div>' : '') : '') + // 줄이 길어 휴대폰에서 빈칸이 커지지 않게 2곳만(12/14 화면 확인)
+                (yo.sources?.audience ? '<div style="color:var(--text-muted);margin-top:2px;">고민: ' + esc(yo.sources.audience) + '</div>' : '')
+              : '<span style="color:var(--text-muted)">—</span>';
+            const subsText = typeof yo.subs7d === 'number' ? ((yo.subs7d > 0 ? '+' : '') + yo.subs7d + '명') : '—';
+            return '<tr class="plan-score-row" data-plan-open="' + esc(it.key) + '" style="border-bottom:1px solid rgba(255,255,255,0.05);">' +
+              '<td style="padding:8px 10px;">' +
+                '<div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;">' +
+                  '<span class="plan-chip info" style="font-size:10px;">' + esc(it.channelLabel) + '</span>' +
+                  '<b style="color:var(--accent-cyan);">' + esc(it.code) + '</b>' +
+                  (it.isLegacy ? '<span class="plan-chip muted" style="font-size:10px;">구 기획</span>' : '') +
+                '</div>' +
+                '<div style="font-size:11.5px;color:var(--text-bright);margin-top:2px;max-width:260px;">' + esc(it.title) + '</div>' +
+              '</td>' +
+              '<td style="padding:8px 10px;white-space:nowrap;color:var(--text-muted);">' + esc(it.publishedAt || '—') + '</td>' +
+              '<td style="padding:8px 10px;text-align:right;white-space:nowrap;"><b>' + esc(numCell(yo.views7d, '회')) + '</b></td>' +
+              '<td style="padding:8px 10px;text-align:right;white-space:nowrap;">' + esc(numCell(yo.impressions7d, '회')) + '</td>' +
+              '<td style="padding:8px 10px;text-align:right;white-space:nowrap;">' + esc(pctCell(yo.ctr7d)) + '</td>' +
+              '<td style="padding:8px 10px;text-align:right;white-space:nowrap;">' + esc(pctCell(yo.avgViewPct)) + '</td>' +
+              '<td style="padding:8px 10px;text-align:right;white-space:nowrap;">' + esc(subsText) + '</td>' +
+              '<td style="padding:8px 10px;text-align:center;white-space:nowrap;">' +
+                (verdictLabel ? '<span class="plan-chip ' + verdictChipClass(verdictLabel) + '">' + esc(verdictLabel) + '</span>' : '<span style="color:var(--text-muted)">—</span>') +
+              '</td>' +
+              '<td style="padding:8px 10px;font-size:11.5px;color:var(--text-muted);max-width:210px;">' + esc(yo.bottleneck || '—') + '</td>' +
+              '<td style="padding:8px 10px;font-size:11.5px;max-width:220px;">' + srcHtml + '</td>' +
+            '</tr>';
+          }).join('') +
+        '</tbody></table></div>') +
+  '</div>';
+}
+
 function renderPlanningTab() {
   const board = gPlanningBoard;
   if (!board) {
@@ -3905,6 +4187,9 @@ function renderPlanningTab() {
   const cc = board.countsByChannel || {};
   const filtered = getFilteredPlanningItems(board);
   const selectedItem = gPlanSelectedKey ? (board.items || []).find(it => it.key === gPlanSelectedKey) || null : null;
+
+  const viewBtn = (val, label) =>
+    '<button type="button" class="btn btn-sm ' + (gPlanView === val ? 'btn-cyan' : '') + ' btn-plan-view" data-plan-view="' + val + '">' + esc(label) + '</button>';
 
   const sigCard = (key, icon, title, num, sub, accent) =>
     '<button type="button" class="plan-signal-card ' + (gPlanSignalFilter === key ? 'active' : '') + '" data-plan-signal="' + esc(key) + '">' +
@@ -3929,8 +4214,29 @@ function renderPlanningTab() {
           '<button type="button" class="btn btn-sm" id="btn-plan-refresh">↻ 새로고침</button>' +
         '</div>' +
       '</div>' +
+      '<div class="plan-view-tabs">' +
+        viewBtn('list', '📋 목록') +
+        viewBtn('calendar', '📅 통합 발행 달력') +
+        viewBtn('scorecard', '💡 성적표') +
+      '</div>';
 
-      '<div>' +
+  if (gPlanView === 'calendar') {
+    html += '</div>' +
+      renderPlanningCalendarView(board) +
+    '</div>' +
+    '<div id="plan-drawer-host">' + (selectedItem ? renderPlanningDetailDrawer(selectedItem) : '') + '</div>';
+    return html;
+  }
+
+  if (gPlanView === 'scorecard') {
+    html += '</div>' +
+      renderPlanningScorecardView(board) +
+    '</div>' +
+    '<div id="plan-drawer-host">' + (selectedItem ? renderPlanningDetailDrawer(selectedItem) : '') + '</div>';
+    return html;
+  }
+
+  html += '<div>' +
         '<div style="font-size:11px;font-weight:800;color:var(--text-muted);margin-bottom:8px;">⚡ 지금 루프 신호 (카드를 누르면 해당 항목만 바로 걸러 봅니다)</div>' +
         '<div class="plan-signal-grid">' +
           sigCard('decisions', '🚦', '대표님 결정 · 막힘', dec.count, '승인 대기 ' + (dec.approvalCount || 0) + ' · 차단 사유 ' + (dec.blockedCount || 0) + (dec.blogPaused ? ' · 블로그 멈춤' : ''), '#fda4af') +
@@ -4100,6 +4406,38 @@ function bindPlanningEvents() {
   const root = document.getElementById('tab-content-root');
   if (!root) return;
 
+  root.querySelectorAll('.btn-plan-view').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const v = btn.dataset.planView;
+      if (v === 'list' || v === 'calendar' || v === 'scorecard') {
+        gPlanView = v;
+        try { localStorage.setItem('ihm_plan_view', gPlanView); } catch (_) {}
+        renderCurrentTab();
+      }
+    });
+  });
+
+  const guideBtn = document.getElementById('btn-open-faceless-guide');
+  if (guideBtn) guideBtn.addEventListener('click', () => openFacelessGuideModal());
+
+  const schedDetails = document.getElementById('plan-schedule-details');
+  if (schedDetails) {
+    schedDetails.addEventListener('toggle', () => {
+      gPlanScheduleOpen = Boolean(schedDetails.open);
+      if (gPlanScheduleOpen) loadAndBindSchedulePanel();
+    });
+    if (gPlanScheduleOpen) {
+      loadAndBindSchedulePanel();
+    }
+  }
+
+  root.querySelectorAll('.btn-plan-open-inspector').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const ep = findEpisodeByContentId(btn.dataset.pkgDir || '');
+      if (ep) openEpisodeInspectorModal(ep);
+    });
+  });
+
   root.querySelectorAll('[data-plan-signal]').forEach(btn => {
     btn.addEventListener('click', () => {
       const k = btn.dataset.planSignal || '';
@@ -4138,6 +4476,7 @@ function bindPlanningEvents() {
 
   root.querySelectorAll('[data-plan-open]').forEach(el => {
     el.addEventListener('click', (e) => {
+      if (e.target && e.target.closest && e.target.closest('a')) return;
       e.stopPropagation();
       gPlanSelectedKey = el.dataset.planOpen || null;
       gPlanNoteStatus = '';
@@ -5670,131 +6009,6 @@ function bindDesignDrawerEvents() {
   }
 }
 
-/* TAB: 기획 근거 성적표 (보기 전용) */
-function renderBenchmarkTab() {
-  const hubOutcomes = Array.isArray(gHubV2?.outcomeFeedback?.evaluated) ? gHubV2.outcomeFeedback.evaluated : null;
-  const md = gMarketDemand || { trackedChannels: [] };
-  const outcomes = hubOutcomes || (Array.isArray(md.episodeOutcomes) ? md.episodeOutcomes : []);
-  const hubAudience = Array.isArray(gHubV2?.pillar2?.audienceNeeds) ? gHubV2.pillar2.audienceNeeds : null;
-  const dnaEntries = hubAudience || (gKnowledgeDb && gKnowledgeDb.audienceDna && gKnowledgeDb.audienceDna.entries) || [];
-  const painPoints = dnaEntries.filter(e => e.type === 'painPoint');
-  const questions = dnaEntries.filter(e => e.type === 'question');
-  let displayedDna = [];
-  if (gBenchmarkDnaFilter === 'painPoint') displayedDna = painPoints;
-  else if (gBenchmarkDnaFilter === 'question') displayedDna = questions;
-  else displayedDna = dnaEntries.filter(e => e.type === 'painPoint' || e.type === 'question');
-
-  const verdictBadge = (v) => {
-    const map = {
-      worked: ['통함', 'rgba(34,197,94,0.18)', '#4ade80', '#22c55e'],
-      neutral: ['보통', 'rgba(148,163,184,0.15)', '#cbd5e1', '#64748b'],
-      failed: ['안 통함', 'rgba(239,68,68,0.18)', '#f87171', '#ef4444'],
-      hold: ['보류', 'rgba(245,158,11,0.15)', '#fbbf24', '#f59e0b'],
-    };
-    const m = map[v] || ['대기', 'rgba(148,163,184,0.1)', '#94a3b8', '#475569'];
-    return '<span class="tag-chip" style="background:' + m[1] + ';color:' + m[2] + ';border:1px solid ' + m[3] + ';font-weight:700;white-space:nowrap">' + m[0] + '</span>';
-  };
-  const counts = outcomes.reduce((acc, o) => { acc[o.verdict] = (acc[o.verdict] || 0) + 1; return acc; }, {});
-  const withSources = outcomes.filter(o => o.hasSources).length;
-  const lastRun = md.d7AutonomousCycle?.lastRunAt ? md.d7AutonomousCycle.lastRunAt.slice(0, 16).replace('T', ' ') + ' UTC' : '아직 안 돎';
-
-  let html = '<div class="bento-grid">' +
-    '<div class="bento-card col-12" style="padding:18px 22px">' +
-      '<div class="card-title" style="color:var(--accent-amber);font-size:12px">PLANNING OUTCOME (READ-ONLY)</div>' +
-      '<h2 style="font-family:var(--font-display);font-size:20px;color:var(--text-bright);margin-top:2px">💡 기획 근거 성적표</h2>' +
-      '<div class="card-subtext" style="margin-top:6px;line-height:1.6">' +
-        '우리 영상이 공개 7일 뒤 통했는지, 그리고 그 영상을 기획할 때 어느 경쟁 영상·시청자 고민을 근거로 썼는지 보여 줍니다. ' +
-        '동기화할 때마다 자동으로 계산하며, 여기서 누를 것은 없습니다.' +
-      '</div>' +
-      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;font-size:11px">' +
-        '<span class="tag-chip">비교 숫자 = 공개 후 첫 7일 조회수 (같은 형식끼리)</span>' +
-        '<span class="tag-chip">통함 = 같은 형식 중앙값의 1.5배 이상</span>' +
-        '<span class="tag-chip">안 통함 = 0.5배 미만</span>' +
-        '<span class="tag-chip">보류 = 7일 조회 100회 미만, 또는 같은 형식 최근 3편 중앙값 300회 미만(작은 표본)</span>' +
-        '<span class="tag-chip">마지막 계산: ' + esc(lastRun) + '</span>' +
-      '</div>' +
-    '</div>' +
-    '<div class="bento-card col-12">' +
-      '<div class="card-header"><div>' +
-        '<span class="card-title" style="color:var(--text-bright)">📊 공개 7일이 지난 영상 ' + outcomes.length + '편</span>' +
-        '<div class="card-subtext">통함 ' + (counts.worked || 0) + ' · 보통 ' + (counts.neutral || 0) + ' · 안 통함 ' + (counts.failed || 0) + ' · 보류 ' + (counts.hold || 0) +
-          ' · 기획 근거가 기록된 편 ' + withSources + '편 (BRIEF.md "기획 근거" 칸, 다음 기획부터 스킬이 자동으로 적음)</div>' +
-      '</div></div>' +
-      (outcomes.length === 0
-        ? '<div style="padding:30px;text-align:center;color:var(--text-muted)">아직 계산된 판정이 없습니다. 다음 동기화 때 자동으로 채워집니다.</div>'
-        : '<div style="overflow-x:auto;margin-top:10px"><table style="width:100%;border-collapse:collapse;font-size:12px;text-align:left">' +
-            '<thead><tr style="border-bottom:1px solid var(--border-subtle);color:var(--text-muted)">' +
-              '<th style="padding:8px 10px">편</th><th style="padding:8px 10px;min-width:110px;white-space:nowrap">기획 근거</th>' +
-              '<th style="padding:8px 10px;text-align:center">판정</th><th style="padding:8px 10px;text-align:center">배수(참고)</th>' +
-              '<th style="padding:8px 10px">이유</th></tr></thead><tbody>' +
-            outcomes.map(o => {
-              const sources = (o.competitors || []).length
-                ? o.competitors.map(c => esc(c.channelTitle) + ' <span style="color:var(--text-muted)">(' + esc(c.sourceRatio) + '배 영상)</span>').join('<br>')
-                : (o.hasSources ? '<span style="white-space:nowrap">경쟁 근거 없음</span>' : '<span style="color:var(--text-muted);white-space:nowrap">기록 없음</span>');
-              return '<tr style="border-bottom:1px solid rgba(255,255,255,0.04)">' +
-                '<td style="padding:8px 10px"><div style="font-weight:700;color:var(--accent-cyan)">' + esc(o.label) + '</div>' +
-                  '<div style="font-size:11px;color:var(--text-muted);max-width:320px">' + esc((o.title || '').slice(0, 48)) + '</div></td>' +
-                '<td style="padding:8px 10px;font-size:11px">' + sources + (o.audience ? '<div style="color:var(--text-muted);margin-top:2px">고민: ' + esc(o.audience) + '</div>' : '') + '</td>' +
-                '<td style="padding:8px 10px;text-align:center">' + verdictBadge(o.verdict) + '</td>' +
-                '<td style="padding:8px 10px;text-align:center;color:var(--text-muted)">' + (o.ratio == null ? '-' : esc(o.ratio) + '배') + '</td>' +
-                '<td style="padding:8px 10px;font-size:11px;color:var(--text-muted)">' + esc(o.reason || '') + '</td>' +
-              '</tr>';
-            }).join('') +
-          '</tbody></table></div>') +
-    '</div>';
-
-  // 4. Section 2: 💬 아웃라이어 시청자 결핍 TOP & Section 3: 📜 대본 4단계 공식 (2 columns)
-  html += '<div class="bento-card col-12" style="background:#090e18;border:1px solid var(--border-subtle)">' +
-    '<div class="card-header">' +
-      '<div>' +
-        '<span class="card-title" style="color:var(--accent-magenta)">💬 아웃라이어 시청자 결핍 & 혼란점 (' + displayedDna.length + '건)</span>' +
-        '<div class="card-subtext">경쟁 채널 댓글에서 시청자들이 가장 공감·질문한 결핍으로, 다음 영상의 고유 코너 소재입니다.</div>' +
-      '</div>' +
-    '</div>' +
-    '<div style="display:flex;gap:6px;margin:10px 0 12px;flex-wrap:wrap">' +
-      '<button class="btn btn-sm btn-benchmark-dna-filter ' + (gBenchmarkDnaFilter === 'ALL' ? 'btn-magenta' : '') + '" data-filter="ALL">전체 (' + (painPoints.length + questions.length) + ')</button>' +
-      '<button class="btn btn-sm btn-benchmark-dna-filter ' + (gBenchmarkDnaFilter === 'painPoint' ? 'btn-magenta' : '') + '" data-filter="painPoint">🔥 혼란·결핍 (' + painPoints.length + ')</button>' +
-      '<button class="btn btn-sm btn-benchmark-dna-filter ' + (gBenchmarkDnaFilter === 'question' ? 'btn-magenta' : '') + '" data-filter="question">❓ 핵심 질문 (' + questions.length + ')</button>' +
-    '</div>' +
-    '<div style="max-height:420px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-right:4px">' +
-      (displayedDna.length > 0 ? displayedDna.slice(0, 15).map(e => {
-        const isPain = e.type === 'painPoint';
-        const tagBadge = isPain
-          ? '<span class="tag-chip" style="background:rgba(239,68,68,0.15);color:#f87171;border:1px solid #ef4444;font-size:10px;padding:2px 6px;font-weight:700">🔥 결핍</span>'
-          : '<span class="tag-chip" style="background:rgba(6,182,212,0.15);color:#38bdf8;border:1px solid #06b6d4;font-size:10px;padding:2px 6px;font-weight:700">❓ 질문</span>';
-        return '<div style="background:#05070c;border:1px solid var(--border-subtle);border-radius:8px;padding:10px 12px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px">' +
-          '<div style="flex:1">' +
-            '<div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">' + tagBadge + '</div>' +
-            '<div style="font-size:12px;color:var(--text-bright);line-height:1.5">' + esc(e.text) + '</div>' +
-          '</div>' +
-          '<button class="btn btn-sm copy-chip" data-copy="' + esc(e.text) + '" style="font-size:10px;padding:4px 8px;flex-shrink:0;background:rgba(255,255,255,0.06);border:1px solid var(--border-subtle);color:var(--text-bright)">📋 복사</button>' +
-        '</div>';
-      }).join('') : '<div style="text-align:center;padding:40px;color:var(--text-muted)">표시할 시청자 결핍 데이터가 없습니다.</div>') +
-    '</div>' +
-  '</div>';
-
-  html += '</div>'; // close bento-grid
-  return html;
-}
-
-function bindBenchmarkEvents() {
-  document.querySelectorAll('.btn-benchmark-dna-filter').forEach(btn => {
-    btn.onclick = () => {
-      gBenchmarkDnaFilter = btn.dataset.filter || 'ALL';
-      try { localStorage.setItem('ihm_benchmark_dna_filter', gBenchmarkDnaFilter); } catch (_) {}
-      renderCurrentTab();
-    };
-  });
-
-  document.querySelectorAll('.copy-chip').forEach(chip => {
-    chip.onclick = (e) => {
-      e.stopPropagation();
-      copyToClipboard(chip.dataset.copy, chip);
-    };
-  });
-}
-
-
 // 댓글/대본 분석이 끝난 직후 그 결과로 갱신되는 두 화면(시장 수요 레이더 / 데이터 자산)의 캐시를
 // 조용히 새로고침한다 — 분석은 보통 시장 수요 카드에서 시작해서 아웃라이어 랩 탭으로 넘어와
 // 진행되는데, 분석 전에 불러온 gMarketDemand/gKnowledgeDb는 새로 생긴 리포트 파일과
@@ -5819,113 +6033,7 @@ async function refreshAnalysisDerivedDataSilently() {
   }
 }
 
-/* TAB 4: EPISODES & UPLOAD PACKAGING */
-function renderEpisodesTab() {
-  const eps = gEpisodes || [];
-  let html = '<div class="bento-grid">' +
-    '<div class="bento-card col-12" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">' +
-      '<div>' +
-        '<div class="card-title" style="color:var(--accent-magenta)">PIPELINE & PACKAGING</div>' +
-        '<h2 style="font-family:var(--font-display);font-size:22px;color:var(--text-bright);margin-top:2px">🎬 에피소드 제작 파이프라인 & 1-Click 업로드 패키징</h2>' +
-        '<div class="card-subtext">시즌1 완결 및 시즌2 기획 허브 · 제목, 설명문, 태그, 고정댓글 1클릭 복사 인스펙터</div>' +
-      '</div>' +
-      '<button class="btn btn-cyan btn-sm" onclick="openFacelessGuideModal()">💡 Faceless 비디오 제작 가이드</button>' +
-    '</div>' +
-    '<div id="schedule-panel-container" class="bento-card col-12" style="background:linear-gradient(180deg, rgba(16,22,34,0.95) 0%, rgba(10,14,24,0.95) 100%);border:1px solid rgba(0,229,255,0.25);border-radius:12px;padding:20px;margin-bottom:8px">' +
-      '<div style="display:flex;align-items:center;gap:10px;color:var(--text-muted);font-size:13px">' +
-        '<div class="loading-spinner" style="width:16px;height:16px;border:2px solid var(--accent-cyan);border-top-color:transparent;border-radius:50%;animation:spin 1s linear infinite"></div>' +
-        '<span>발행 스케줄 및 업로드 대기 큐 로딩 중...</span>' +
-      '</div>' +
-    '</div>';
-
-  const isShortsEp = (ep) => ep.kind === 'shorts' || ep.season === '쇼츠' || (!ep.tracks?.longform && (ep.tracks?.['shorts-a'] || ep.tracks?.['shorts-b']));
-  const totalCount = eps.length;
-  const longCount = eps.filter(e => !isShortsEp(e)).length;
-  const shortsCount = eps.filter(e => isShortsEp(e)).length;
-
-  html += '<div class="bento-card col-12" style="display:flex;justify-content:space-between;align-items:center;padding:12px 20px;margin-bottom:12px;background:rgba(15,20,32,0.85);border:1px solid var(--border-subtle);border-radius:12px;">' +
-    '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">' +
-      '<span style="font-size:13px;font-weight:700;color:var(--text-muted);margin-right:4px;">포맷 필터:</span>' +
-      '<button class="btn btn-sm ' + (gEpisodeFilter === 'ALL' ? 'btn-cyan' : '') + ' btn-ep-filter" data-filter="ALL">전체 (' + totalCount + ')</button>' +
-      '<button class="btn btn-sm ' + (gEpisodeFilter === 'LONGFORM' ? 'btn-cyan' : '') + ' btn-ep-filter" data-filter="LONGFORM">🎬 롱폼 (' + longCount + ')</button>' +
-      '<button class="btn btn-sm ' + (gEpisodeFilter === 'SHORTS' ? 'btn-magenta' : '') + ' btn-ep-filter" data-filter="SHORTS">📱 쇼츠 (' + shortsCount + ')</button>' +
-    '</div>' +
-    '<div class="card-subtext" style="font-size:12px;">💡 쇼츠와 롱폼이 분리되어 독립 카드로 표시됩니다.</div>' +
-  '</div>';
-
-  eps.forEach(ep => {
-    const isEpShorts = isShortsEp(ep);
-    if (gEpisodeFilter === 'LONGFORM' && isEpShorts) return;
-    if (gEpisodeFilter === 'SHORTS' && !isEpShorts) return;
-
-    if (isEpShorts) {
-      const track = ep.tracks?.shorts || ep.tracks?.longform || ep.tracks?.['shorts-a'] || ep.tracks?.['shorts-b'] || {};
-      const yt = track.youtube || {};
-      const thumbUrl = yt.thumbnailCandidates?.[0]
-        || (yt.videoId ? 'https://i.ytimg.com/vi/' + yt.videoId + '/mqdefault.jpg' : '');
-      const isCandidateThumb = !yt.videoId;
-      const statusText = track.statusLabel || track.status || 'READY';
-
-      html += '<div class="bento-card col-3" style="border-top:3px solid var(--accent-magenta);">' +
-        (thumbUrl ? '<div style="position:relative;margin-bottom:14px;background:#05070c;border-radius:10px;overflow:hidden;display:flex;justify-content:center;align-items:center;height:210px;border:1px solid var(--border-subtle);">' +
-          '<img src="' + esc(thumbUrl) + '" style="height:100%;max-width:100%;aspect-ratio:9/16;object-fit:contain;border-radius:6px;display:block;" alt="">' +
-          (isCandidateThumb ? '<span style="position:absolute;top:8px;left:8px;background:rgba(5,7,12,0.85);color:var(--text-bright);font-size:11px;padding:3px 8px;border-radius:6px">시안 후보</span>' : '') +
-          '<span style="position:absolute;top:8px;right:8px;background:var(--accent-magenta);color:#fff;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px">SHORTS (9:16)</span>' +
-        '</div>' : '') +
-        '<div class="card-header">' +
-          '<span style="font-family:var(--font-display);font-size:16px;font-weight:800;color:var(--accent-magenta);white-space:nowrap">📱 ' + esc(ep.episode) + '</span>' +
-          '<span class="badge badge-pass" style="white-space:nowrap">' + esc(statusText) + '</span>' +
-        '</div>' +
-        '<div style="font-weight:700;font-size:14px;color:var(--text-normal);margin-bottom:10px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">' + esc(yt.title || '(제목 미지정)') + '</div>' +
-        '<div style="display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap">' +
-          (ep.parentEpisode ? '<span class="tag-chip btn-filter-to-longform" style="border-color:var(--accent-cyan);color:var(--accent-cyan);font-size:11px;cursor:pointer;">🔗 ' + esc(ep.parentEpisode) + ' 롱폼 연계</span>' : '') +
-          (yt.videoId ? '<span class="tag-chip" style="font-size:11px;">쇼츠 ID: ' + esc(yt.videoId) + '</span>' : '') +
-        '</div>' +
-        '<div style="display:flex;gap:8px">' +
-          '<button class="btn btn-sm btn-magenta btn-inspect-pkg" data-season="' + esc(ep.season) + '" data-ep="' + esc(ep.episode) + '" style="width:100%;justify-content:center;">📦 쇼츠 패키지 열기</button>' +
-        '</div>' +
-      '</div>';
-      return;
-    }
-
-    const long = ep.tracks?.longform?.youtube || {};
-    const thumbUrl = long.thumbnailCandidates?.[0]
-      || (long.videoId ? 'https://i.ytimg.com/vi/' + long.videoId + '/mqdefault.jpg' : '');
-    const isCandidateThumb = !long.videoId;
-    const statusText = ep.tracks?.longform?.statusLabel || ep.tracks?.longform?.status || 'READY';
-    const relatedCount = ep.relatedShorts?.length || (ep.tracks?.['shorts-b'] ? 2 : (ep.tracks?.['shorts-a'] ? 1 : 0));
-    const reach = long.videoId ? (gDashboard?.videoReachManual?.videos || {})[long.videoId] : null;
-    const latestPeriod = reach ? pickLatestPeriod(reach.periods) : null;
-    const ctrChip = (latestPeriod && latestPeriod.ctr != null)
-      ? '<span class="tag-chip" style="border-color:var(--accent-cyan);color:var(--accent-cyan);font-size:11px;" title="' + esc(latestPeriod.startDate || '') + ' ~ ' + esc(latestPeriod.endDate || '') + ' 성과">📊 최근 CTR ' + Number(latestPeriod.ctr).toFixed(2) + '% (' + fmt.format(latestPeriod.impressions || 0) + '회)</span>'
-      : '';
-
-    html += '<div class="bento-card col-3" style="border-top:3px solid var(--accent-cyan);">' +
-      (thumbUrl ? '<div style="position:relative;margin-bottom:14px;background:#05070c;border-radius:10px;overflow:hidden;border:1px solid var(--border-subtle);">' +
-        '<img class="thumb-img" src="' + esc(thumbUrl) + '" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;" alt="">' +
-        (isCandidateThumb ? '<span style="position:absolute;top:8px;left:8px;background:rgba(5,7,12,0.85);color:var(--text-bright);font-size:11px;padding:3px 8px;border-radius:6px">시안 후보</span>' : '') +
-        '<span style="position:absolute;top:8px;right:8px;background:var(--accent-cyan);color:#000;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px">LONGFORM (16:9)</span>' +
-      '</div>' : '') +
-      '<div class="card-header">' +
-        '<span style="font-family:var(--font-display);font-size:17px;font-weight:800;color:var(--text-bright);white-space:nowrap">' + esc(ep.season.toUpperCase()) + ' · ' + esc(ep.episode.toUpperCase()) + '</span>' +
-        '<span class="badge badge-pass" style="white-space:nowrap">' + esc(statusText) + '</span>' +
-      '</div>' +
-      '<div style="font-weight:700;font-size:15px;color:var(--text-normal);margin-bottom:10px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">' + esc(long.title || '(제목 미지정)') + '</div>' +
-      '<div style="display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap">' +
-        (long.videoId ? '<span class="tag-chip" style="font-size:11px;">롱폼: ' + esc(long.videoId) + '</span>' : '') +
-        ctrChip +
-        (relatedCount > 0 ? '<span class="tag-chip btn-filter-to-shorts" style="border-color:var(--accent-magenta);color:var(--accent-magenta);font-size:11px;cursor:pointer;">📱 쇼츠 ' + relatedCount + '개</span>' : '') +
-      '</div>' +
-      '<div style="display:flex;gap:8px">' +
-        '<button class="btn btn-sm btn-cyan btn-inspect-pkg" data-season="' + esc(ep.season) + '" data-ep="' + esc(ep.episode) + '" style="width:100%;justify-content:center;">📦 롱폼 패키지 열기</button>' +
-      '</div>' +
-    '</div>';
-  });
-
-  html += '</div>';
-  return html;
-}
-
+/* 업로드 스케줄 패널 & 패키지 인스펙터 모달 (기획 리스트 달력 보기 · 전체 관제 배너 · 서랍에서 공용 사용) */
 function renderSchedulePanelHtml(data) {
   if (!data || !data.rules) return '<div style="color:var(--text-muted)">스케줄 데이터를 불러올 수 없습니다.</div>';
   const rules = data.rules;
@@ -6074,12 +6182,20 @@ function renderSchedulePanelHtml(data) {
   '</div>';
 }
 
-async function loadAndBindSchedulePanel() {
+async function loadAndBindSchedulePanel(opts = {}) {
   const container = document.getElementById('schedule-panel-container');
   if (!container) return;
+  const force = opts && opts.force === true;
   try {
-    const res = await fetch('/api/schedule/queue');
-    const data = await res.json();
+    const nowMs = Date.now();
+    let data = (!force && gSchedulePanelCache && (nowMs - gSchedulePanelCache.fetchedAt) < SCHEDULE_CACHE_TTL_MS)
+      ? gSchedulePanelCache.data
+      : null;
+    if (!data) {
+      const res = await fetch('/api/schedule/queue');
+      data = await res.json();
+      gSchedulePanelCache = { data, fetchedAt: Date.now() };
+    }
     container.innerHTML = renderSchedulePanelHtml(data);
 
     // Toggle switch
@@ -6096,7 +6212,7 @@ async function loadAndBindSchedulePanel() {
             body: JSON.stringify({ ...data.rules, autoUploadEnabled: nextState }),
           });
           if (!toggleRes.ok) throw new Error((await toggleRes.json()).error || '요청 실패');
-          await loadAndBindSchedulePanel();
+          await loadAndBindSchedulePanel({ force: true });
         } catch (err) {
           alert('설정 변경 실패: ' + err.message);
         } finally {
@@ -6126,7 +6242,7 @@ async function loadAndBindSchedulePanel() {
             }),
           });
           alert('발행 스케줄 설정이 저장되었습니다.');
-          await loadAndBindSchedulePanel();
+          await loadAndBindSchedulePanel({ force: true });
         } catch (err) {
           alert('저장 실패: ' + err.message);
         } finally {
@@ -6147,7 +6263,7 @@ async function loadAndBindSchedulePanel() {
             body: JSON.stringify({ episodeId: btn.dataset.epid }),
           });
           if (!approveRes.ok) throw new Error((await approveRes.json()).error || '승인 실패');
-          await loadAndBindSchedulePanel();
+          await loadAndBindSchedulePanel({ force: true });
         } catch (err) {
           alert('썸네일 승인 실패: ' + err.message);
           btn.disabled = false;
@@ -6166,7 +6282,7 @@ async function loadAndBindSchedulePanel() {
             body: JSON.stringify({ episodeId: btn.dataset.epid }),
           });
           if (!doneRes.ok) throw new Error((await doneRes.json()).error || '처리 실패');
-          await loadAndBindSchedulePanel();
+          await loadAndBindSchedulePanel({ force: true });
         } catch (err) {
           alert('처리 실패: ' + err.message);
           btn.disabled = false;
@@ -6185,7 +6301,7 @@ async function loadAndBindSchedulePanel() {
             body: JSON.stringify({ episodeId: btn.dataset.epid, action: btn.dataset.action }),
           });
           if (!resolveRes.ok) throw new Error((await resolveRes.json()).error || '처리 실패');
-          await loadAndBindSchedulePanel();
+          await loadAndBindSchedulePanel({ force: true });
         } catch (err) {
           alert('처리 실패: ' + err.message);
           btn.disabled = false;
@@ -6211,7 +6327,7 @@ async function loadAndBindSchedulePanel() {
           if (!upRes.ok) throw new Error(upData.error || '업로드 실패');
           const warnings = upData.result?.warnings || [];
           alert('[' + epId + '] YouTube 예약 업로드 성공! (Video ID: ' + (upData.result?.videoId || '') + ')' + (warnings.length ? ' 주의: ' + warnings.join(' / ') : ''));
-          await loadAndBindSchedulePanel();
+          await loadAndBindSchedulePanel({ force: true });
           if (typeof fetchDashboardData === 'function') fetchDashboardData();
         } catch (err) {
           alert('업로드 실패: ' + err.message);
@@ -6224,41 +6340,6 @@ async function loadAndBindSchedulePanel() {
     container.innerHTML = '<div style="color:var(--accent-red)">스케줄러 데이터를 불러오지 못했습니다: ' + esc(err.message) + '</div>';
   }
 }
-
-function bindEpisodeEvents() {
-  loadAndBindSchedulePanel();
-  document.querySelectorAll('.btn-ep-filter').forEach(btn => {
-    btn.onclick = () => {
-      gEpisodeFilter = btn.dataset.filter;
-      renderCurrentTab();
-    };
-  });
-  document.querySelectorAll('.btn-filter-to-shorts').forEach(btn => {
-    btn.onclick = () => {
-      gEpisodeFilter = 'SHORTS';
-      renderCurrentTab();
-    };
-  });
-  document.querySelectorAll('.btn-filter-to-longform').forEach(btn => {
-    btn.onclick = () => {
-      gEpisodeFilter = 'LONGFORM';
-      renderCurrentTab();
-    };
-  });
-  document.querySelectorAll('.btn-inspect-pkg').forEach(btn => {
-    btn.onclick = () => {
-      const season = btn.dataset.season;
-      const ep = btn.dataset.ep;
-      const epData = (gEpisodes || []).find(e => e.season === season && e.episode === ep);
-      if (!epData) return;
-      openEpisodeInspectorModal(epData);
-    };
-  });
-}
-window.setEpisodeFilter = (filter) => {
-  gEpisodeFilter = filter;
-  renderCurrentTab();
-};
 
 function openEpisodeInspectorModal(epData) {
   const tracks = epData.tracks || {};
@@ -7689,7 +7770,8 @@ if (window.EventSource) {
     });
     evtSource.addEventListener('schedule-updated', (e) => {
       try {
-        if (typeof loadAndBindSchedulePanel === 'function') loadAndBindSchedulePanel();
+        gSchedulePanelCache = null;
+        if (gPlanScheduleOpen && typeof loadAndBindSchedulePanel === 'function') loadAndBindSchedulePanel({ force: true });
         if (typeof showToast === 'function') showToast('🚀 유튜브 예약 업로드가 완료되었습니다!');
       } catch (err) {
         console.error('SSE schedule-updated error:', err);
@@ -7700,7 +7782,7 @@ if (window.EventSource) {
         const applied = await refreshAnalysisDerivedDataSilently();
         if (!applied) return;
         const activeTag = document.activeElement && document.activeElement.tagName;
-        const shouldRefreshTab = gCurrentTab === 'tab-demand' || gCurrentTab === 'tab-benchmark';
+        const shouldRefreshTab = gCurrentTab === 'tab-demand';
         if (shouldRefreshTab && activeTag !== 'INPUT' && activeTag !== 'TEXTAREA') {
           const kwScrollEl = document.querySelectorAll('.demand-kw-scroll')[0];
           const prevScrollTop = kwScrollEl ? kwScrollEl.scrollTop : 0;

@@ -188,6 +188,31 @@ test('pickChangeableFiles: 손으로 만든 글 — 뿌리 파일은 받고 폴�
   assert.deepEqual(pickChangeableFiles(null), []);
 });
 
+test('pickChangeableFiles(2-3 검사 지적 3): 건드리면 안 되는 파일의 경로·폴더(dir/*)는 빼고, 위로 나가는 경로·맨 앞 /·비밀 파일·비공개 수익 기록은 늘 뺀다', () => {
+  const text = [
+    '## ② 읽을 파일 · 바꿀 파일 · 건드리면 안 되는 파일',
+    '**바꿀 파일**',
+    '1. `scripts/a.mjs` — 결과는 `data/blog/out.json`에 쓰고 `output/x/y.json`도 본다, 비공개 `output/blog/private/adsense-watch.json`',
+    '2. `../outside.mjs` · `/etc/passwd.txt` · `scripts/../x.mjs` · `.env` · `config/.env.local` · `secrets/client_secret_1.json` · `a/.adsense-oauth-token.json` · `certs/k.pem` · `scripts/b.mjs`',
+    '',
+    '**건드리면 안 되는 파일**: `data/blog/out.json`(실행 때 생김), `output/*`, `knowledge/handoff/route-slips/**`, `scripts/c.mjs`',
+    '- `.agents/rules/` 글은 메인이',
+    '',
+    '## ③ 끝단',
+  ].join('\n');
+  assert.deepEqual(pickChangeableFiles(text), ['scripts/a.mjs', 'scripts/b.mjs']);
+  // 폴더 접두사는 그 폴더 안만 — 이름이 비슷한 다른 폴더는 막지 않는다
+  const sibling = text.replace('`scripts/b.mjs`', '`output2/z.mjs` · `knowledge/handoff/route-slips2/q.md`');
+  assert.deepEqual(pickChangeableFiles(sibling), ['scripts/a.mjs', 'output2/z.mjs', 'knowledge/handoff/route-slips2/q.md']);
+});
+
+test('pickChangeableFiles(2-3 검사 지적 3): 실제 길 안내 rev-4에서 비공개 애드센스 기록이 빠지고 코드·시험 파일은 남는다', () => {
+  const text = readFileSync(join(repoDir, 'knowledge/handoff/route-slips/2026-12-14-rev-4-light-watch.md'), 'utf8');
+  const files = pickChangeableFiles(text);
+  assert.ok(!files.includes('output/blog/private/adsense-watch.json'), '비공개 수익 기록(건드리면 안 되는 `output/blog/private/*`)');
+  for (const f of ['scripts/blog/ad-watch.mjs', 'scripts/blog/blog-status.mjs', 'scripts/daily-loop.mjs', 'scripts/tests/blog-ad-watch.test.mjs', 'package.json']) assert.ok(files.includes(f), f);
+});
+
 test('implRelOf: 길 안내 경로 → 보고 파일 경로(<이름>.impl.md)', () => {
   assert.equal(implRelOf('knowledge/handoff/route-slips/x.md'), 'knowledge/handoff/route-slips/x.impl.md');
 });

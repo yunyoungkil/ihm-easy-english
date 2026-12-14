@@ -141,8 +141,23 @@ export const implRelOf = (slipRel) => slipRel.replace(/\.md$/, '.impl.md');
 
 // 길 안내 ② 절의 `**바꿀 파일**` 줄부터 `**건드리면 안 되는 파일**` 줄(없으면 절 끝) 앞까지에서, 백틱으로 감싼 경로만 뽑는다(2-3).
 // 경로 모양이고(`/`가 있거나 뿌리 파일) `.stamps.json`이 아닌 것만, 앞의 `./`는 떼고, 나온 순서대로 중복 없이.
+// 건드리면 안 되는 파일에 적힌 경로·폴더(`dir/*`)와 NEVER_CHANGEABLE_RE는 빼므로, 설명 속 데이터·실행 결과 파일은 그 줄에도 적는다.
 const CHANGEABLE_PATH_RE = /^[A-Za-z0-9._\-/]+\.[A-Za-z0-9]+$/;
 const ROOT_FILES = ['package.json', 'CLAUDE.md', 'AGENTS.md', 'GEMINI.md', '.gitignore'];
+// 설명 문장 속 경로까지 뽑히므로(12/14 2-3 검사 지적 3) 어떤 길 안내든 쓰기를 열지 않는 경로: 위로 나가는 것·맨 앞 /·비밀 파일·비공개 수익 기록
+const NEVER_CHANGEABLE_RE = /(^\/|(^|\/)\.\.(\/|$)|(^|\/)(\.env(\..*)?|client_secret[^/]*\.json|[^/]*oauth-token[^/]*\.json|coupang-reports\.json|adsense-reports\.json|[^/]*\.(pem|key|p12))$|^output\/blog\/private\/)/i;
+// `**건드리면 안 되는 파일**` 줄부터 절 끝까지 백틱 글 → 정확한 경로와 폴더 접두사(`dir/*`·`dir/**`·`dir/`)
+function forbiddenMatchers(lines) {
+  const exact = new Set();
+  const prefixes = [];
+  for (const m of lines.join('\n').matchAll(/`([^`\n]+)`/g)) {
+    const raw = m[1].trim().replace(/^\.\//, '');
+    const prefix = raw.match(/^([A-Za-z0-9._\-/]+\/)(\*{1,2})?$/);
+    if (prefix) prefixes.push(prefix[1]);
+    else if (CHANGEABLE_PATH_RE.test(raw) || ROOT_FILES.includes(raw)) exact.add(raw);
+  }
+  return (path) => exact.has(path) || prefixes.some((p) => path.startsWith(p));
+}
 export function pickChangeableFiles(slipText) {
   const lines = String(slipText ?? '').split(/\r?\n/);
   const sec = lines.findIndex((l) => /^##\s*②/.test(l.trim()));
@@ -154,12 +169,14 @@ export function pickChangeableFiles(slipText) {
   if (from < 0) return [];
   let to = body.length;
   for (let i = from + 1; i < body.length; i++) if (body[i].includes('**건드리면 안 되는 파일**')) { to = i; break; }
+  const isForbidden = forbiddenMatchers(body.slice(to));
   const found = [];
   for (const m of body.slice(from, to).join('\n').matchAll(/`([^`\n]+)`/g)) {
     const path = m[1].trim().replace(/^\.\//, '');
     // 정규식은 `.gitignore`처럼 앞이 비는 이름을 못 맞춘다 — 뿌리 파일 목록에 적힌 이름은 그대로 받는다
     const shaped = CHANGEABLE_PATH_RE.test(path) || ROOT_FILES.includes(path);
     if (!shaped || path.endsWith('.stamps.json')) continue;
+    if (NEVER_CHANGEABLE_RE.test(path) || isForbidden(path)) continue;
     if (!(path.includes('/') || ROOT_FILES.includes(path))) continue;
     if (!found.includes(path)) found.push(path);
   }

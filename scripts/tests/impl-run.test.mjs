@@ -279,6 +279,79 @@ test('runImpl ③: 고쳐 쓴 뒤에도 시험이 실패하면 종료 1·다음 
   });
 });
 
+test('runImpl(2-3 검사 지적 1): 첫 대화가 오류·빈 답으로 끝나면 바꿀 파일을 하나 썼어도 시험·고쳐 쓰기 없이 종료 1, 보고 파일이 `구현 끝`이 아니면 시험이 통과해도 실패', async () => {
+  for (const [label, lines] of [
+    ['끝 ERROR', implLines({status: 'ERROR'})],
+    ['마지막 답 비었음', implLines({response: '  '})],
+  ]) {
+    await withImplTmp(async (dir, logDir) => {
+      const logs = [];
+      const calls = [];
+      const ran = [];
+      const code = await run([SLIP_REL], baseOpts(dir, logDir, logs, {
+        runCommandImpl: fakeRunCommand(ran),
+        spawnImpl: fakeAgy([{lines, onStart: doWork(dir, {report: '구현 끝\n(반쯤 하다 끊김)\n'})}], calls),
+      }));
+      const text = logs.join('\n');
+      assert.equal(code, 1, `${label}\n${text}`);
+      assert.equal(calls.length, 1, `${label}: 고쳐 쓰기 대화를 띄우지 않는다`);
+      assert.deepEqual(ran, [], `${label}: 시험을 돌리지 않는다`);
+      assert.match(text, /⛔ 1번째 대화가 제대로 끝나지 않았습니다/);
+      assert.match(text, /다음 길:/);
+      assert.equal(readLedger(dir)[1].result, 'fail');
+    });
+  }
+  // 대화·시험은 다 좋은데 보고 파일을 안 썼다 → 실패
+  await withImplTmp(async (dir, logDir) => {
+    const logs = [];
+    const ran = [];
+    const noReport = () => {
+      mkdirSync(join(dir, 'scripts', 'tests'), {recursive: true});
+      writeFileSync(join(dir, 'scripts', 'a.mjs'), 'export const a = 1;\n', 'utf8');
+      writeStamp(join(dir, SLIP_REL), stampOf('implement', 'start', {app: 'gemini', family: 'hydrogen', effort: 'high', session: CONV1}));
+    };
+    const code = await run([SLIP_REL], baseOpts(dir, logDir, logs, {runCommandImpl: fakeRunCommand(ran), spawnImpl: fakeAgy([{lines: implLines(), onStart: noReport}], [])}));
+    const text = logs.join('\n');
+    assert.equal(code, 1, text);
+    assert.deepEqual(ran, ['npm test', 'node --check scripts/a.mjs'], '시험은 돌렸다');
+    assert.match(text, /⚠ 보고 파일 첫 줄이 `구현 끝`이 아닙니다/);
+    assert.equal(readLedger(dir)[1].result, 'fail');
+  });
+});
+
+test('runImpl(2-3 검사 지적 1): 고쳐 쓰기 대화가 보고 파일을 `멈춤:`으로 바꾸면 최종 시험 없이 종료 3, 오류로 끝나면 종료 1', async () => {
+  await withImplTmp(async (dir, logDir) => {
+    const logs = [];
+    const ran = [];
+    const code = await run([SLIP_REL], baseOpts(dir, logDir, logs, {
+      runCommandImpl: fakeRunCommand(ran, [1]),
+      spawnImpl: fakeAgy([
+        {lines: implLines({conv: CONV1}), onStart: doWork(dir, {conv: CONV1})},
+        {lines: implLines({conv: CONV2}), onStart: () => writeFileSync(join(dir, IMPL_REL), '멈춤: 기존 시험 기대값을 바꿔야 함\n', 'utf8')},
+      ], []),
+    }));
+    const text = logs.join('\n');
+    assert.equal(code, 3, text);
+    assert.deepEqual(ran, ['npm test', 'node --check scripts/a.mjs'], '최종 시험은 안 돌린다');
+    assert.match(text, /멈춤 보고: 멈춤: 기존 시험 기대값을 바꿔야 함/);
+  });
+  await withImplTmp(async (dir, logDir) => {
+    const logs = [];
+    const ran = [];
+    const code = await run([SLIP_REL], baseOpts(dir, logDir, logs, {
+      runCommandImpl: fakeRunCommand(ran, [1, 0]),
+      spawnImpl: fakeAgy([
+        {lines: implLines({conv: CONV1}), onStart: doWork(dir, {conv: CONV1})},
+        {lines: implLines({conv: CONV2, status: 'ERROR'}), onStart: doWork(dir, {conv: CONV2})},
+      ], []),
+    }));
+    const text = logs.join('\n');
+    assert.equal(code, 1, text);
+    assert.match(text, /⛔ 2번째 대화가 제대로 끝나지 않았습니다/);
+    assert.deepEqual(ran, ['npm test', 'node --check scripts/a.mjs'], '끊긴 고쳐 쓰기 뒤에는 시험을 다시 안 돌린다');
+  });
+});
+
 test('runImpl ④: 보고 파일 첫 줄이 `멈춤:`이면 시험도 고쳐 쓰기도 없이 종료 3(메인이 판단)·기록은 실패로 남는다', async () => {
   await withImplTmp(async (dir, logDir) => {
     const logs = [];

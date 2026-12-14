@@ -83,6 +83,9 @@ export function buildFailureText(blocks) {
 
 const NEXT_ROAD = (slipRel) => `다음 길: 메인이 보고 파일·바뀐 파일·시험 출력을 보고 직접 고치거나, sonnet-worker를 부릅니다(프롬프트 첫 줄 \`${slipRel}\`, effort: "high")`;
 
+// 대화가 제대로 끝났는지: 종료 코드 0·끝 SUCCESS·마지막 답이 비지 않음 (검사 띄우기 review-run과 같은 기준, 2-3 검사 지적 1)
+const convEndedWell = (c) => c.run.code === 0 && !c.run.timedOut && c.t.result?.status === 'SUCCESS' && !c.t.result.responseEmpty;
+
 // 보고 파일 첫 줄(비어 있지 않은 첫 줄). 이번 실행에서 쓴 것만(띄우기 전에 있던 것이 안 바뀌었으면 null).
 function readReportFirstLine(abs, sigBefore) {
   if (!existsSync(abs)) return null;
@@ -217,20 +220,30 @@ export async function runImpl(argv, {
   }
 
   let stopped = null; // 보고 파일 첫 줄이 `멈춤:`이면 그 줄
+  let broken = null; // 오류·거절·빈 답으로 제대로 안 끝난 대화 (12/14 2-3 검사 지적 1 — 반쯤 고친 채 끊긴 구현이 성공으로 잡히지 않게)
   let timedOut = false;
   let sect = null;
+  // 대화 하나를 본 뒤: 시간 초과·`멈춤:` 보고·제대로 안 끝남을 가린다. 셋 다 아니면 true(시험으로 간다)
+  const settle = (c) => {
+    timedOut = Boolean(c.run.timedOut);
+    if (timedOut) return false;
+    const first = readReportFirstLine(implAbs, reportSig);
+    if (first && /^멈춤\s*[:：]/.test(first)) { stopped = first; return false; }
+    if (!convEndedWell(c)) {
+      broken = c;
+      log(`⛔ ${c.n}번째 대화가 제대로 끝나지 않았습니다(끝 ${c.t.result?.status ?? '모름'} · 종료 코드 ${c.run.code ?? '없음'}${c.t.result?.responseEmpty ? ' · 마지막 답 비었음' : ''}) — 시험·고쳐 쓰기를 하지 않습니다`);
+      return false;
+    }
+    return true;
+  };
   try {
     const c1 = await converse(1, null);
-    timedOut = Boolean(c1.run.timedOut);
-    const first = timedOut ? null : readReportFirstLine(implAbs, reportSig);
-    if (first && /^멈춤\s*[:：]/.test(first)) stopped = first;
-    if (!timedOut && !stopped) {
+    if (settle(c1)) {
       sect = runTests();
       log(`시험(이 프로그램이 돌림): ${testLine(sect)}`);
       if (!sect.allOk) {
         const c2 = await converse(2, buildFailureText(sect.blocks));
-        timedOut = Boolean(c2.run.timedOut);
-        if (!timedOut) {
+        if (settle(c2)) {
           sect = runTests();
           log(`시험(고쳐 쓰기 뒤 최종): ${testLine(sect)}`);
         }
@@ -257,7 +270,9 @@ export async function runImpl(argv, {
   log(`보고 파일: ${implRel} · 첫 줄: ${reportFirst ?? '없음(이번 대화가 쓰지 않음)'}`);
   for (const p of streamPaths) log(`흐름 기록: ${p}`);
 
-  const ok = Boolean(!timedOut && !stopped && sect?.allOk && stampList.length >= 1 && revertedAll.length === 0 && alertAll.length === 0);
+  const reportDone = Boolean(reportFirst && /^구현\s*끝/.test(reportFirst));
+  if (!stopped && !broken && !timedOut && !reportDone) log('⚠ 보고 파일 첫 줄이 `구현 끝`이 아닙니다(이번 실행이 쓰지 않았거나 다른 글) — 성공으로 치지 않습니다');
+  const ok = Boolean(!timedOut && !stopped && !broken && reportDone && sect?.allOk && stampList.length >= 1 && revertedAll.length === 0 && alertAll.length === 0);
   const code = stopped ? 3 : ok ? 0 : 1;
   if (stopped) log(`멈춤 보고: ${short(stopped, 200)} — ${NEXT_ROAD(slipRel)}`);
   else if (!ok) log(NEXT_ROAD(slipRel));

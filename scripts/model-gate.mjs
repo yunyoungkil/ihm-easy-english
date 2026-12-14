@@ -508,6 +508,8 @@ export function decideTool(input, {projectDir = REPO_DIR, tiers, now, readCurren
       const current = safeRead(readCurrent, input);
       const check = meetsTier(tierTable, 'implement', current);
       if (!check.ok) return guide('implement', current, check);
+      // 보고 파일(.impl.md) 쓰기는 허용만 하고 도장은 안 찍는다 — `멈춤:` 보고만 쓰고 끝난 길 안내가 구현 끝(검사 기다림)으로 굳지 않게 (12/14 2-3 검사 지적 2)
+      if (samePath(projectDir, input.filePath, implRelOf(slipRel))) return pass;
       const session = current.session ?? input.session;
       if (!isBlank(session) && doc.stamps.some((s) => s.role === 'implement' && s.session === session)) return pass; // 이 대화는 이미 구현 도장이 있다
       return {

@@ -952,9 +952,12 @@ test('decideTool 5-3: 구현 일꾼 대화(첫 줄 표시+길 안내)가 바꿀 
     // 제미나이 명령줄 대화 기록은 첫 글을 <USER_REQUEST> 꼬리표로 감싼다(12/14 2-3 첫 실전 실측) — 그래도 도장
     const wrapped = () => ({text: `<USER_REQUEST>\n${implFirst().text}\n</USER_REQUEST>`, compacted: false});
     assert.equal(decideTool(geminiWrite(target, 'G-impl'), {...base, readFirst: wrapped, readCurrent: hydrogen}).action, 'stamp', '<USER_REQUEST> 꼬리표');
-    // 보고 파일(.impl.md)도 허용
+    // 보고 파일(.impl.md)은 허용만 하고 도장은 안 찍는다 — `멈춤:`만 쓴 길 안내가 구현 끝으로 굳지 않게(2-3 검사 지적 2)
     const report = decideTool(geminiWrite(join(dir, SLIP_DIR, 'zz-impl.impl.md'), 'G-impl'), {...base, readCurrent: hydrogen});
-    assert.equal(report.action, 'stamp', '보고 파일 쓰기도 허용(첫 쓰기면 도장)');
+    assert.equal(report.action, 'pass', '보고 파일 쓰기는 통과(도장 없음)');
+    assert.equal(decideTool(geminiWrite(`${SLIP_DIR}/zz-impl.impl.md`, 'G-impl', 'edit_file'), {...base, readCurrent: hydrogen}).action, 'pass', '상대 경로·edit_file도 통과');
+    assert.equal(decideTool(geminiWrite(join(dir, SLIP_DIR, 'zz-impl.impl.md'), 'G-impl'), {...base, readCurrent: fake('gemini', 'flash', 'medium', 'G-impl')}).action, 'deny', '기준 미달 모델은 보고 파일도 못 씀');
+    assert.equal(slipStatus(readStamps(slip.abs)), 'ready', '보고 파일만으로는 상태가 안 바뀜');
 
     // ② 목록 밖 파일은 막음
     const outside = decideTool(geminiWrite(join(dir, 'scripts', 'other.mjs'), 'G-impl'), {...base, readCurrent: hydrogen});
@@ -1021,6 +1024,10 @@ test('decideTool 5-3: runHook이 구현 도장을 도장 파일에 쓰고(한 �
     const implFirst = () => ({text: `${IMPL_CHAT_MARKER} — 제미나이 Hydrogen (High) 구현 일꾼\n길 안내 한 장: ${slip.rel}`, compacted: false});
     const hydrogen = fake('gemini', 'hydrogen', 'high', 'G-impl');
     const raw = (path) => JSON.stringify({hookEventName: 'PreToolUse', conversationId: 'G-impl', transcriptPath: 'g.jsonl', toolCall: {name: 'write_file', args: {Path: path}}});
+    // 보고 파일만 쓰면(④ `멈춤:`) 도장 파일에 아무것도 안 남아 다시 띄울 수 있다(2-3 검사 지적 2)
+    const onlyReport = await runHook(raw(join(dir, SLIP_DIR, 'zz-impl3.impl.md')), {projectDir: dir, now: NOW, readCurrent: hydrogen, readFirst: implFirst});
+    assert.deepEqual([onlyReport.stdout, onlyReport.code], ['', 0]);
+    assert.equal(slipStatus(readStamps(slip.abs)), 'ready', '보고 파일만 쓰면 여전히 ready');
     const res = await runHook(raw(join(dir, 'scripts', 'a.mjs')), {projectDir: dir, now: NOW, readCurrent: hydrogen, readFirst: implFirst});
     assert.deepEqual([res.stdout, res.stderr, res.code], ['', '', 0]);
     await runHook(raw(join(dir, 'scripts', 'tests', 'a.test.mjs')), {projectDir: dir, now: NOW, readCurrent: hydrogen, readFirst: implFirst});

@@ -94,9 +94,9 @@ test('바뀐 대표님 글이 없고 앞선 커밋도 없으면 아무것도 하
   } finally { t.cleanup(); }
 });
 
-test('서버의 대표님 글 저장 자리 다섯 곳과 대화 시작 훅이 바로 올리기를 부른다', () => {
+test('서버의 대표님 글 저장 자리 여섯 곳과 대화 시작 훅이 바로 올리기를 부른다', () => {
   const server = readFileSync(join(root, 'scripts', 'youtube-analytics-server.mjs'), 'utf8');
-  for (const route of ['/api/workflow-map/comment', '/api/workflow-map/work-memo-comment', '/api/workflow-map/owner-idea', '/api/workflow-map/owner-bug', '/api/workflow-map/apply']) {
+  for (const route of ['/api/workflow-map/comment', '/api/workflow-map/work-memo-comment', '/api/workflow-map/owner-idea', '/api/workflow-map/owner-bug', '/api/workflow-map/owner-code', '/api/workflow-map/apply']) {
     const start = server.indexOf(`url.pathname === '${route}'`);
     assert.ok(start > 0, route);
     const block = server.slice(start, server.indexOf('return json(res, 200', start));

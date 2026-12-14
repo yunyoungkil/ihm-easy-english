@@ -192,3 +192,9 @@
    - **통합 수익 정산(`buildEffectiveRpmSummary`)**: 애드센스 API v2(`output/blog/private/adsense-reports.json`) + 쿠팡 실적 + 서치 콘솔(가전·영어) + 유튜브 외부 유입을 4주 정산(12/24~)마다 실측 숫자로만 합산한다(수익 파일은 Git 비공개).
 4. **2026-12-10 라이브 리디렉션·`robots.txt` 실측 확인 기록**:
    - 가전 서치 콘솔 "리디렉션 오류" 3편(`blog-post.html`, `tv.html`, `bespoke-ai-combo-install-space-check.html`)은 모바일 User-Agent 요청 시 블로거 표준 모바일 리디렉션(`302 → ?m=1`)을 반환하는 정상 동작이며, 데스크톱 User-Agent 기준 `tech.d40m.com/robots.txt`와 `english.d40m.com/robots.txt` 모두 `HTTP 200`, `Allow: /`, `Disallow: /search`, `Sitemap:` 정상 설정을 확인했다. 따라서 `robots.txt`는 임의로 건드리지 않는다.
+
+## 9. 광고·분석 관리 코드 칸 (2026-12-14 대표님 확정)
+
+- 애드센스 광고 자리·클래리티·구글 애널리틱스·서치 콘솔처럼 **사이트에 까는 코드·번호**는 아이디어가 아니라 지도 메모함 **'🔑 관리 코드'** 칸에 넣는다(아이디어 칸에 코드를 붙이면 저장이 막힌다). 칸 위 '지금 블로그에 깔린 번호' 표는 `data/blog/blogs.json`을 읽어 보여 줄 뿐이고, 번호의 원본은 그 파일 하나다(`scripts/site-codes.mjs` `siteCodesFromBlogs`).
+- API 열쇠·토큰·비밀번호는 관리 코드·아이디어·버그·코멘트 어디에도 저장되지 않는다(`findSecretInText`가 막음). 비밀값은 그 PC의 `.env`에만 둔다.
+- 대표님이 코드를 넣으면 브리핑에 "💬 대표님 코멘트 답 필요"로 뜬다. AI가 할 일: ① 코드에서 번호를 읽는다(메모 카드에 서비스·번호가 보임) ② 그 블로그 실제 페이지(PC·`?m=1`)에서 깔렸는지 확인한다(테마 `</head>` 코드는 대표님이 블로거 테마에 붙이고, 글 속 광고는 `ad-slots.mjs`가 `blogs.json` 번호로 넣는다) ③ `data/blog/blogs.json` 해당 칸에 반영한다(애드센스 `adsense.client`·`adsense.inArticleUnits.<글자>`, 클래리티 `clarity.projectId`, 애널리틱스 `analytics.measurementId`, 서치 콘솔 `registrations.google.property`) ④ `npm run memo -- comment <id> --text="..."`로 답 ⑤ `npm run memo -- done <id> --evidence="확인한 화면·반영한 칸"`으로 끝낸다. 아직 안 깔렸으면 무엇을 어디에 붙일지 답에 적고 열어 둔다.

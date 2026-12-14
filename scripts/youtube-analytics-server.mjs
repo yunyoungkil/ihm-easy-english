@@ -116,7 +116,7 @@ import { findNarrationTells, extractFixPairs, loadFixPairs, appendFixPairs } fro
 import { queueOwnerWritePush } from './owner-write-push.mjs';
 import { recordActivity } from './pc-activity.mjs';
 import { pinnedDoneKey } from './post-publish-pipeline.mjs';
-import { IDEA_MEMO_REL, applyDiscussionComment, applyOwnerBug, applyOwnerComment, applyOwnerIdea, discussionThreadsForView, kstIso, loadDiscussions, loadWorkMemos, parseIdeaMemo, saveDiscussions, saveWorkMemos, syncIdeasOnDiscussionApplied, syncMemosOnDiscussionApplied } from './work-memo.mjs';
+import { IDEA_MEMO_REL, applyDiscussionComment, applyOwnerBug, applyOwnerCode, applyOwnerComment, applyOwnerIdea, discussionThreadsForView, kstIso, loadDiscussions, loadWorkMemos, parseIdeaMemo, saveDiscussions, saveWorkMemos, syncIdeasOnDiscussionApplied, syncMemosOnDiscussionApplied } from './work-memo.mjs';
 import { buildPlanningBoard, savePlanningNote, PLANNING_NOTES_REL } from './planning-board.mjs';
 
 function hubItemToReportShape(item) {
@@ -8363,6 +8363,15 @@ const server = createServer(async (req, res) => {
       saveWorkMemos(projectDir, out.store);
       await regenerateWorkflowMap();
       queueOwnerWritePush(projectDir, {kind: '버그', file: 'knowledge/work-memos.json'});
+      return json(res, 200, {ok: true, id: out.id});
+    }
+    if (req.method === 'POST' && url.pathname === '/api/workflow-map/owner-code') {
+      const body = await readJsonBody(req);
+      const out = applyOwnerCode(loadWorkMemos(projectDir), body, {now: new Date()});
+      if (out.status !== 200) return json(res, out.status, {error: out.error});
+      saveWorkMemos(projectDir, out.store);
+      await regenerateWorkflowMap();
+      queueOwnerWritePush(projectDir, {kind: '관리 코드', file: 'knowledge/work-memos.json'});
       return json(res, 200, {ok: true, id: out.id});
     }
     if (req.method === 'POST' && url.pathname === '/api/workflow-map/apply') {

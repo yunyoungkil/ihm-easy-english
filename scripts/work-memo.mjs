@@ -14,6 +14,7 @@ import {hostname} from 'node:os';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {renderSessionStartOutput} from './growth-rules.mjs';
+import {describeSiteCode, findSecretInText, looksLikeSiteCode} from './site-codes.mjs';
 
 export const WORK_MEMO_FILE = ['knowledge', 'work-memos.json'];
 
@@ -21,6 +22,7 @@ export const WORK_MEMO_KINDS = Object.freeze({
   bug: {icon: '🐞', label: '버그'},
   feature: {icon: '✨', label: '기능'},
   test: {icon: '🧪', label: '테스트'},
+  code: {icon: '🔑', label: '관리 코드', optional: true},
 });
 const KIND_ORDER = Object.keys(WORK_MEMO_KINDS);
 
@@ -494,6 +496,9 @@ export const withCommentLocks = (comments, {closed = false} = {}) => (comments |
 
 /** 코멘트 목록에 대표님 글을 더하거나(index 없음) 고친다. {next} 또는 {status, error} */
 function editComments(comments, text, body, {closed, now}) {
+  // 메모·아이디어·지금 할 일·논의 코멘트가 모두 이 한 곳을 거친다. 비밀값은 여기서 막는다(2026-12-14 검사 지적: 관리 코드 메모의 코멘트 칸으로 열쇠가 원격까지 올라감).
+  const secret = findSecretInText(text);
+  if (secret) return {status: 400, error: secretError(secret)};
   if (body.index === undefined || body.index === null) return {next: [...comments, {text, by: '대표님', at: kstIso(now)}]};
   const index = Number(body.index);
   if (!Number.isInteger(index) || !comments[index]) return {status: 404, error: '해당 코멘트를 찾지 못했습니다.'};
@@ -545,7 +550,10 @@ export function applyOwnerComment(store, ideaMemos, body, {now} = {}) {
 export const OWNER = '대표님';
 export const OWNER_IDEA_TRIGGER = '대시보드 직접 입력';
 export const OWNER_BUG_SOURCE = '대표님 대시보드 직접 입력';
+export const OWNER_CODE_SOURCE = '대표님 대시보드 직접 입력(관리 코드)';
 const OWNER_TEXT_MAX = 2000; // allow-literal: 한 번에 쓸 수 있는 글 길이 상한(표 한 줄이 끝없이 길어지는 것을 막는다)
+const OWNER_CODE_MAX = 6000; // allow-literal: 광고·분석 코드 한 덩어리 상한
+const secretError = (kind) => `비밀값(${kind})으로 보이는 글이 있어 저장하지 않았습니다. API 열쇠·토큰·비밀번호는 두 PC가 함께 쓰는 파일에 넣으면 밖으로 샐 수 있어, 이 PC의 .env에만 넣습니다.`;
 
 /** 표 칸에 넣을 글: 줄바꿈은 공백 하나로, 표 칸 구분 글자 | 는 / 로 바꾼다. */
 export function cleanIdeaCell(raw) {
@@ -597,6 +605,11 @@ export function applyOwnerIdea(md, store, body, {now} = {}) {
   const triggerRaw = body?.trigger;
   const trigger = cleanIdeaCell(triggerRaw);
   if (trigger.length > OWNER_TEXT_MAX) return {status: 400, error: `계기가 너무 깁니다(${OWNER_TEXT_MAX}자까지).`};
+  if (action === 'add' || action === 'edit') {
+    const secret = findSecretInText(`${text} ${trigger}`);
+    if (secret) return {status: 400, error: secretError(secret)};
+    if (looksLikeSiteCode(text)) return {status: 400, error: "광고·분석 코드가 들어 있어요. 코드는 메모함 '🔑 관리 코드' 칸에 넣고, 아이디어에는 하고 싶은 일만 적어 주세요."};
+  }
   const write = (lines) => lines.join(table.eol);
 
   if (action === 'add') {
@@ -713,6 +726,10 @@ export function applyOwnerBug(store, body, {now, pc = hostname()} = {}) {
   const title = cleanIdeaCell(body?.title);
   const detail = String(body?.detail ?? '').trim();
   if (title.length > OWNER_TEXT_MAX || detail.length > OWNER_TEXT_MAX) return {status: 400, error: `글이 너무 깁니다(${OWNER_TEXT_MAX}자까지).`};
+  if (action === 'add' || action === 'edit') {
+    const secret = findSecretInText(`${title} ${detail}`);
+    if (secret) return {status: 400, error: secretError(secret)};
+  }
 
   if (action === 'add') {
     if (!title) return {status: 400, error: '버그 제목을 적어 주세요.'};
@@ -739,6 +756,69 @@ export function applyOwnerBug(store, body, {now, pc = hostname()} = {}) {
     ? comments.map((c, i) => (i === 0 ? {...c, text: firstText, editedAt: kstIso(now)} : c))
     : [{by: OWNER, text: firstText, at: kstIso(now)}];
   const items = store.items.map((it) => (it.id === id ? {...it, title, detail, comments: nextComments} : it));
+  return {status: 200, store: {...store, items}, id};
+}
+
+/** 대표님이 쓴 관리 코드만, 열려 있고 AI가 아직 답하지 않았을 때만 고치고 지울 수 있다. 고칠 수 있으면 '', 아니면 이유. */
+export function ownerCodeLockReason(item) {
+  if (!item) return '해당 관리 코드를 찾지 못했습니다.';
+  if (item.kind !== 'code' || item.createdBy !== OWNER) return `${OWNER}이 직접 쓴 관리 코드만 고치거나 지울 수 있습니다.`;
+  if (item.status !== 'open') return '끝난 관리 코드는 기록이라 고칠 수 없습니다.';
+  if (commentsOf(item).some((c) => c.by === 'AI')) return 'AI가 이미 답하기 시작해 고칠 수 없습니다. 바꾸려면 코멘트를 달아 주세요.';
+  return '';
+}
+
+/**
+ * 관리 코드 직접 쓰기·고치기·지우기. body = {action: 'add'|'edit'|'delete', id?, title?, code?, note?}
+ * 돌려주는 값: {status: 200, store, id} 또는 {status: 400|403|404, error}
+ */
+export function applyOwnerCode(store, body, {now, pc = hostname()} = {}) {
+  const action = String(body?.action ?? '');
+  const rawTitle = cleanIdeaCell(body?.title);
+  if (rawTitle.length > OWNER_TEXT_MAX) return {status: 400, error: `이름이 너무 깁니다(${OWNER_TEXT_MAX}자까지).`};
+  const code = String(body?.code ?? '').trim();
+  if (code.length > OWNER_CODE_MAX) return {status: 400, error: `코드가 너무 깁니다(${OWNER_CODE_MAX}자까지).`};
+  const note = String(body?.note ?? '').trim();
+  if (note.length > OWNER_TEXT_MAX) return {status: 400, error: `메모가 너무 깁니다(${OWNER_TEXT_MAX}자까지).`};
+
+  const resolveCodeTitle = () => {
+    if (rawTitle) return rawTitle;
+    const info = describeSiteCode(code);
+    const auto = info.service ? `${info.service} ${info.label || info.ids[0] || ''}`.trim() : '';
+    return auto || '관리 코드';
+  };
+
+  if (action === 'add') {
+    if (!code) return {status: 400, error: '코드를 붙여 넣어 주세요.'};
+    const secret = findSecretInText(`${code} ${rawTitle} ${note}`);
+    if (secret) return {status: 400, error: secretError(secret)};
+    const title = resolveCodeTitle();
+    const added = addWorkMemo(store, {kind: 'code', title, detail: code, now, pc, ai: '', source: OWNER_CODE_SOURCE, route: 'now'});
+    const item = added.items.at(-1);
+    const firstComment = note || `${title} — 확인하고 반영해 주세요`;
+    const items = added.items.map((it) => (it === item ? {...it, createdBy: OWNER, comments: [{by: OWNER, text: firstComment, at: it.createdAt}]} : it));
+    return {status: 200, store: {...added, items}, id: item.id};
+  }
+
+  if (action !== 'edit' && action !== 'delete') return {status: 400, error: 'action 은 add / edit / delete 중 하나여야 합니다.'};
+  const id = String(body?.id ?? '').trim();
+  if (!id) return {status: 400, error: '관리 코드 번호(id)가 필요합니다.'};
+  const item = (store?.items || []).find((it) => it.id === id);
+  if (!item) return {status: 404, error: '해당 관리 코드를 찾지 못했습니다. 새로 고친 뒤 다시 해 주세요.'};
+  const lock = ownerCodeLockReason(item);
+  if (lock) return {status: 403, error: lock};
+  if (action === 'delete') return {status: 200, store: {...store, items: store.items.filter((it) => it.id !== id)}, id};
+
+  if (!code) return {status: 400, error: '코드를 붙여 넣어 주세요.'};
+  const secret = findSecretInText(`${code} ${rawTitle} ${note}`);
+  if (secret) return {status: 400, error: secretError(secret)};
+  const title = resolveCodeTitle();
+  const comments = commentsOf(item);
+  const editedAt = kstIso(now);
+  const nextComments = note
+    ? (comments.length ? comments.map((c, i) => (i === 0 ? {...c, text: note, editedAt} : c)) : [{by: OWNER, text: note, at: editedAt}])
+    : comments;
+  const items = store.items.map((it) => (it.id === id ? {...it, title, detail: code, comments: nextComments} : it));
   return {status: 200, store: {...store, items}, id};
 }
 
@@ -1155,7 +1235,8 @@ export function renderWorkMemoBrief(store, {max = 8, discussions = [], ideaMemos
   if (!open.length && !ideas.length && !disc.length) return timeLine;
   const counts = summarizeWorkMemos(store);
   const unanswered = countUnanswered(store) + ideas.length + disc.length;
-  const head = `열린 메모: ${KIND_ORDER.map((k) => `${WORK_MEMO_KINDS[k].icon} ${WORK_MEMO_KINDS[k].label} ${counts[k]}`).join(' · ')}${unanswered ? ` · 💬 답할 코멘트 ${unanswered}` : ''}`;
+  const headKinds = KIND_ORDER.filter((k) => !WORK_MEMO_KINDS[k].optional || counts[k] > 0);
+  const head = `열린 메모: ${headKinds.map((k) => `${WORK_MEMO_KINDS[k].icon} ${WORK_MEMO_KINDS[k].label} ${counts[k]}`).join(' · ')}${unanswered ? ` · 💬 답할 코멘트 ${unanswered}` : ''}`;
   // 대표님 코멘트에 답하지 않은 것을 먼저 보여 줘서 줄 수 제한에 잘리지 않게 한다.
   const sorted = [...open].sort((a, b) => (needsAnswer(b) - needsAnswer(a)) || (KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind)));
   const discLines = disc.map((x) => `🗂️ [논의] ${String(x.title).slice(0, 60)} — ${x.key === DISCUSSION_WHOLE_KEY ? '논의 전체' : String(x.targetText || x.key).slice(0, 40)} (npm run memo -- discuss ${x.id} --key=${x.key})${NEEDS_ANSWER_MARK}`); // allow-literal: 한 줄 길이
@@ -1360,7 +1441,7 @@ async function runCli(argv) {
     console.log(renderWorkMemoBrief(store, {discussions: loadDiscussions(projectDir)}) || '열린 메모가 없습니다.');
     return;
   }
-  console.log('쓰는 법: add --kind=bug|feature|test --title="..." --detail="..."  [--stage=Y1,S_REVIEW] [--source=...] [--check-on=2026-12-07(테스트는 필수)] / due <id> --on=2026-12-07 / route <id> --route=now|discussion|decision [--moved-to=<논의 id>] / comment <id> --text="..." [--by=AI] / done <id> --evidence="..." / list [--all] / brief [--hook] / time-start --task="..." --estimate=30-90 [--memo=<id>] / time-end <time id> [--pause=분] [--note=...] / time-report');
+  console.log('쓰는 법: add --kind=bug|feature|test|code --title="..." --detail="..."  [--stage=Y1,S_REVIEW] [--source=...] [--check-on=2026-12-07(테스트는 필수)] / due <id> --on=2026-12-07 / route <id> --route=now|discussion|decision [--moved-to=<논의 id>] / comment <id> --text="..." [--by=AI] / done <id> --evidence="..." / list [--all] / brief [--hook] / time-start --task="..." --estimate=30-90 [--memo=<id>] / time-end <time id> [--pause=분] [--note=...] / time-report');
   process.exitCode = 1;
 }
 

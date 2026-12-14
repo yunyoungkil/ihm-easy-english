@@ -1,0 +1,47 @@
+{
+  "slip": "2026-12-14-memo-site-codes.md",
+  "stamps": [
+    {
+      "role": "design",
+      "step": "ready",
+      "app": "claude",
+      "family": "opus",
+      "effort": "xhigh",
+      "model": "claude-opus-5-5",
+      "session": "66d33867-2ca7-4507-90e0-5fb8edc0345c",
+      "at": "2026-12-14T09:26:16.657Z",
+      "via": "claude-hook"
+    },
+    {
+      "role": "implement",
+      "step": "start",
+      "app": "gemini",
+      "family": "hydrogen",
+      "effort": "high",
+      "model": "gemini-4-hydrogen-high",
+      "session": "5c2045d2-5ebd-4789-932e-29b89a0ee5c9",
+      "at": "2026-12-14T09:29:54.237Z",
+      "via": "gemini-hook"
+    },
+    {
+      "role": "review",
+      "step": "start",
+      "app": "claude",
+      "family": "opus",
+      "effort": "xhigh",
+      "model": "claude-opus-5-5",
+      "session": "33b9fb75-1d0f-47da-93dc-77bea48377e8",
+      "at": "2026-12-14T09:35:46.398Z",
+      "via": "claude-hook"
+    }
+  ],
+  "review": {
+    "findings": 1,
+    "design": 1,
+    "impl": 0,
+    "at": "2026-12-14T09:42:04.357Z"
+  },
+  "closed": {
+    "at": "2026-12-14T09:53:08.434Z"
+  }
+}

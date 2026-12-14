@@ -25,7 +25,8 @@ import {COUNTRIES_REFRESH_DAYS} from './audience-countries.mjs';
 import {LIMITS, PILLAR2_FRESH_DAYS, loadLoopHealth, scanCodebaseHygiene} from './loop-health.mjs';
 import {SHARED_LOOP_REPORT, readLatestLoopReport} from './loop-report.mjs';
 import {WORKFLOW_MAP_OUTPUT_FILES} from './workflow-map-outputs.mjs';
-import {DISCUSSION_WHOLE_KEY, NEEDS_ANSWER_MARK, OWNER, ownerBugLockReason, ownerIdeaLockReason, WORK_MEMO_KINDS, WORK_MEMO_ROUTES, commentsOf, discussionThreadsForView, unansweredDiscussionComments, ideaKeyOf, todoKeyOf, withCommentLocks, parseIdeaMemo, unansweredOwnerIdeas, loadWorkMemos, memoBadgeText, needsAnswer, openMemosByStage, openWorkMemos, summarizeWorkMemos, dueWorkMemos, kstDayOf} from './work-memo.mjs';
+import {DISCUSSION_WHOLE_KEY, NEEDS_ANSWER_MARK, OWNER, ownerBugLockReason, ownerCodeLockReason, ownerIdeaLockReason, WORK_MEMO_KINDS, WORK_MEMO_ROUTES, commentsOf, discussionThreadsForView, unansweredDiscussionComments, ideaKeyOf, todoKeyOf, withCommentLocks, parseIdeaMemo, unansweredOwnerIdeas, loadWorkMemos, memoBadgeText, needsAnswer, openMemosByStage, openWorkMemos, summarizeWorkMemos, dueWorkMemos, kstDayOf} from './work-memo.mjs';
+import {describeSiteCode, siteCodesFromBlogs} from './site-codes.mjs';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const HOUR_MS = 60 * 60 * 1000;
@@ -944,6 +945,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/youtube-analytics-server.mjs', label: '대시보드 서버(포트 3001)'},
       {path: 'scripts/open-dashboard.mjs', label: '대시보드 켜기·바탕화면 아이콘(열 때 다른 PC 내용 자동 받기)'},
       {path: 'scripts/work-memo.mjs', label: '놓친 일 메모장(npm run memo)'},
+      {path: 'scripts/site-codes.mjs', label: '메모함 관리 코드 칸(광고·분석 번호 읽기·비밀값 막기)'},
       {path: 'scripts/owner-comment-watch.mjs', label: '대표님 글 알림(대화 중)'},
       {path: 'scripts/owner-write-push.mjs', label: '대표님 글 바로 올리기'},
       {path: 'scripts/session-briefing-hook.mjs', label: '대화 시작 훅(클로드·제미나이 공용 브리핑·메모 알림)'},
@@ -1937,6 +1939,7 @@ export function evaluateWorkflowState(snapshot = {}) {
     dailyLoop = null,
     ideaMemos = [],
     workMemos = {version: 1, items: []},
+    siteCodes = [],
   } = snapshot;
 
   const nowDate = now instanceof Date ? now : new Date(now);
@@ -2136,6 +2139,7 @@ export function evaluateWorkflowState(snapshot = {}) {
     researchStats,
     ideaMemos: Array.isArray(ideaMemos) ? ideaMemos : [],
     workMemos: workMemos && Array.isArray(workMemos.items) ? workMemos : {version: 1, items: []},
+    siteCodes: Array.isArray(siteCodes) ? siteCodes : [],
     // 지도 내용 지문: 단계 상태·할 일이 바뀔 때만 달라진다(갱신 시각은 넣지 않음). 열어 둔 화면이 "새 지도 있음"을 알아차리는 데 쓴다(2026-12-04).
     contentSignature: createHash('sha1')
       .update(JSON.stringify({
@@ -2277,6 +2281,7 @@ export async function scanWorkflowState(projectDir, {now = new Date()} = {}) {
   const dailyLoop = latestLoop.report;
   const ideaMemos = parseIdeaMemo(readTextSafe(join(projectDir, 'knowledge', 'idea-memo.md')), {now: nowDate});
   const workMemos = loadWorkMemos(projectDir);
+  const siteCodes = siteCodesFromBlogs(readJsonSafe(join(projectDir, 'data', 'blog', 'blogs.json'), null));
 
   const evaluated = evaluateWorkflowState({
     now: nowDate,
@@ -2299,6 +2304,7 @@ export async function scanWorkflowState(projectDir, {now = new Date()} = {}) {
     dailyLoop,
     ideaMemos,
     workMemos,
+    siteCodes,
   });
   evaluated.fileInfo = fileInfo;
   evaluated.usage = usage;
@@ -3009,7 +3015,8 @@ export function renderAiSummary(state) {
   const workCounts = summarizeWorkMemos(state.workMemos);
   lines.push(`## 열린 메모 (버그·기능·테스트) (${openWork.length})`, '');
   if (openWork.length) {
-    lines.push(`> ${Object.keys(WORK_MEMO_KINDS).map((k) => `${WORK_MEMO_KINDS[k].icon} ${WORK_MEMO_KINDS[k].label} ${workCounts[k]}`).join(' · ')} — 끝낼 때는 근거를 적는다(${code('npm run memo -- done <id> --evidence="..."')})`);
+    const shownKinds = Object.keys(WORK_MEMO_KINDS).filter((k) => !WORK_MEMO_KINDS[k].optional || workCounts[k] > 0);
+    lines.push(`> ${shownKinds.map((k) => `${WORK_MEMO_KINDS[k].icon} ${WORK_MEMO_KINDS[k].label} ${workCounts[k]}`).join(' · ')} — 끝낼 때는 근거를 적는다(${code('npm run memo -- done <id> --evidence="..."')})`);
     for (const kind of Object.keys(WORK_MEMO_KINDS)) {
       for (const it of openWork.filter((m) => m.kind === kind)) {
         const stageCodes = (it.stageIds || []).map((id) => model.stages.find((x) => x.id === id)?.code || id);
@@ -4260,7 +4267,7 @@ export function renderViewerHtml(state) {
       const key = ideaKeyOf(m);
       return {...m, key, ownerLock: ownerIdeaLockReason(m), comments: withCommentLocks(commentsOf(state.workMemos?.ideaComments?.[key]), {closed: !m.pending})};
     }),
-    workMemos: {routes: WORK_MEMO_ROUTES, items: workMemoItems.map((w) => ({...w, ownerLock: ownerBugLockReason(w), comments: withCommentLocks(commentsOf(w), {closed: w.status !== 'open'})})), stageCodes: Object.fromEntries(WORKFLOW_STAGES.map((st) => [st.id, st.code])), stageTitles: Object.fromEntries(WORKFLOW_STAGES.map((st) => [st.id, String(st.title || '').split(' (')[0]])), today: kstDayOf(new Date(state.nowIso || Date.now()))},
+    workMemos: {routes: WORK_MEMO_ROUTES, siteCodes: state.siteCodes || [], items: workMemoItems.map((w) => ({...w, ...(w.kind === 'code' ? {codeInfo: describeSiteCode(w.detail)} : {}), ownerLock: w.kind === 'code' ? ownerCodeLockReason(w) : ownerBugLockReason(w), comments: withCommentLocks(commentsOf(w), {closed: w.status !== 'open'})})), stageCodes: Object.fromEntries(WORKFLOW_STAGES.map((st) => [st.id, st.code])), stageTitles: Object.fromEntries(WORKFLOW_STAGES.map((st) => [st.id, String(st.title || '').split(' (')[0]])), today: kstDayOf(new Date(state.nowIso || Date.now()))},
     discussions: discussions.map((d) => ({
       id: d.id,
       date: d.date,
@@ -4379,6 +4386,10 @@ ${mm}
     .memo-item.work.bug { border-left-color: #dc2626; }
     .memo-item.work.feature { border-left-color: #7c3aed; }
     .memo-item.work.test { border-left-color: #0284c7; }
+    .memo-item.work.code { border-left-color: #d97706; }
+    .site-codes-wrap { overflow-x: auto; margin-bottom: 6px; }
+    .f-table.site-codes-table th { width: auto; white-space: nowrap; }
+    .f-table.site-codes-table td.site-code-value { white-space: nowrap; word-break: normal; font-family: ui-monospace, Consolas, monospace; }
     .memo-item.work.done { border-left-color: #94a3b8; }
     .memo-cmt { border: 1px solid #e2e8f0; border-radius: 7px; padding: 6px 9px; margin-bottom: 6px; background: #fff; }
     .memo-cmt.owner { border-left: 4px solid #0d9488; background: #f0fdfa; }
@@ -6106,7 +6117,7 @@ ${mindmapBody}
       };
       const WORK = (DATA.workMemos && DATA.workMemos.items) || [];
       const WORK_STAGE_CODES = (DATA.workMemos && DATA.workMemos.stageCodes) || {};
-      const WORK_KINDS = [['bug', '🐞', '버그'], ['feature', '✨', '기능'], ['test', '🧪', '테스트']];
+      const WORK_KINDS = [['bug', '🐞', '버그'], ['feature', '✨', '기능'], ['test', '🧪', '테스트'], ['code', '🔑', '관리 코드']];
       const workStageText = (w) => (w.stageIds || []).map((id) => WORK_STAGE_CODES[id] || id).join(', ');
       const WORK_ROUTES = (DATA.workMemos && DATA.workMemos.routes) || {};
       const workRouteText = (w) => { const r = WORK_ROUTES[w.route]; return r ? r.icon + ' ' + r.label : '❔ 처리 길 미정'; };
@@ -6180,6 +6191,32 @@ ${mindmapBody}
           const msg = drawerBody.querySelector('#owner-bug-msg');
           if (!title) { msg.textContent = '무엇이 잘못됐는지 먼저 적어 주세요.'; return; }
           ownerSend('/api/workflow-map/owner-bug', {action: 'add', title, detail: drawerBody.querySelector('#owner-bug-detail').value.trim()}, 'bug', msg, [btn]);
+        };
+      };
+      const SITE_CODES = (DATA.workMemos && DATA.workMemos.siteCodes) || [];
+      const siteCodesHtml = () => {
+        const body = SITE_CODES.length
+          ? '<div class="site-codes-wrap"><table class="f-table site-codes-table"><tr><th>블로그</th><th>서비스</th><th>이름</th><th>번호</th></tr>'
+            + SITE_CODES.map((c) => '<tr><td>' + esc(c.blogName || c.blog) + '</td><td>' + esc(c.service) + '</td><td>' + esc(c.label) + '</td><td class="site-code-value">' + esc(c.value) + '</td></tr>').join('')
+            + '</table></div>'
+          : '<div class="df-sub" style="margin-bottom:6px;">블로그 설정 파일에서 읽은 번호가 없습니다.</div>';
+        return '<div style="' + ownerBoxStyle + '"><div style="font-weight:700;font-size:13px;margin-bottom:6px;">🔑 지금 블로그에 깔린 번호 (블로그 설정 파일에서 자동으로 읽음)</div>'
+          + body + '<button class="btn-light" data-open="data/blog/blogs.json">📄 블로그 설정 파일</button></div>';
+      };
+      const codeWriteHtml = () => '<div style="' + ownerBoxStyle + '"><div style="font-weight:700;font-size:13px;margin-bottom:6px;">🔑 관리 코드 넣기</div>'
+        + '<input id="owner-code-title" type="text" style="' + commentInputStyle + '" placeholder="무슨 코드인지 (예: 영어 블로그 클래리티) — 비워 두면 코드를 보고 붙입니다">'
+        + '<textarea id="owner-code-text" rows="5" style="' + commentInputStyle + 'margin-top:6px;font-family:ui-monospace,Consolas,monospace;" placeholder="받은 코드나 번호를 그대로 붙여 넣어 주세요"></textarea>'
+        + '<input id="owner-code-note" type="text" style="' + commentInputStyle + 'margin-top:6px;" placeholder="어디에 쓸지 등 남길 말 (적지 않아도 됩니다)">'
+        + '<div class="df-sub" style="margin-top:4px;">저장하면 AI가 다음 대화에서 블로그에 실제로 깔렸는지 확인하고 블로그 설정 파일에 반영한 뒤 \\'끝남\\'으로 바꿉니다. API 열쇠·토큰·비밀번호 같은 비밀값은 넣지 마세요(저장이 막힙니다).</div>'
+        + '<div style="margin-top:6px;"><button class="btn-light" id="owner-code-add">🔑 코드 저장</button> <span id="owner-code-msg" class="df-sub"></span></div></div>';
+      const wireCodeWrite = () => {
+        const btn = drawerBody.querySelector('#owner-code-add');
+        if (!btn) return;
+        btn.onclick = () => {
+          const code = drawerBody.querySelector('#owner-code-text').value.trim();
+          const msg = drawerBody.querySelector('#owner-code-msg');
+          if (!code) { msg.textContent = '코드를 먼저 붙여 넣어 주세요.'; return; }
+          ownerSend('/api/workflow-map/owner-code', {action: 'add', title: drawerBody.querySelector('#owner-code-title').value.trim(), code, note: drawerBody.querySelector('#owner-code-note').value.trim()}, 'code', msg, [btn]);
         };
       };
       // 대표님이 쓴 줄의 고치기·지우기 단추 자리. spec = {path, base(보낼 값), fields: [[칸 이름, 안내, 현재 값, 여러 줄 여부]], reopen, askDelete}
@@ -6296,7 +6333,9 @@ ${mindmapBody}
           + (workStageText(w) ? sec('걸린 단계') + '<div>' + (w.stageIds || []).map((id) => '<span class="df-link" data-df="S_' + esc(id) + '">' + esc(WORK_STAGE_CODES[id] || id) + '</span>').join(', ') + '</div>' : '')
           + '</div>';
         let moreWork = sec('처리 길') + '<div>' + esc(workRouteFull(w)) + '</div>'
-          + sec('자세한 내용') + '<div class="memo-full-box">' + formatReadableLineHtml(w.detail || '(자세한 내용 없음)') + '</div>';
+          + (w.kind === 'code'
+            ? sec('코드') + '<pre class="memo-code" style="white-space:pre-wrap;word-break:break-all;font-family:ui-monospace,Consolas,monospace;font-size:12px;background:#f1f5f9;padding:8px;border-radius:6px;">' + esc(w.detail || '') + '</pre>'
+            : sec('자세한 내용') + '<div class="memo-full-box">' + formatReadableLineHtml(w.detail || '(자세한 내용 없음)') + '</div>');
         if (w.source) moreWork += sec('어디서 나온 이야기') + '<div class="memo-full-box">' + formatReadableLineHtml(w.source) + '</div>';
         if (!isOpen) moreWork += sec('끝낸 근거 (' + esc(String(w.doneAt || '').slice(0, 10)) + ')') + '<div class="memo-full-box">' + formatReadableLineHtml(w.evidence || '') + '</div>';
         moreWork += srcHtml;
@@ -6305,7 +6344,8 @@ ${mindmapBody}
         html += commentSectionHtml(w);
         show(kind[1] + ' ' + w.title, html);
         wireComments(w, {id: w.id});
-        if (w.createdBy === OWNER_NAME && !w.ownerLock) wireOwnerAct({path: '/api/workflow-map/owner-bug', base: {id: w.id}, reopen: 'bug', askDelete: '이 버그 메모를 지울까요? 되돌릴 수 없습니다.', askEdit: '이 버그 메모를 고칠까요?', fields: [['title', '제목', w.title, false], ['detail', '자세한 내용', w.detail || '', true]]});
+        if (w.createdBy === OWNER_NAME && !w.ownerLock && w.kind === 'bug') wireOwnerAct({path: '/api/workflow-map/owner-bug', base: {id: w.id}, reopen: 'bug', askDelete: '이 버그 메모를 지울까요? 되돌릴 수 없습니다.', askEdit: '이 버그 메모를 고칠까요?', fields: [['title', '제목', w.title, false], ['detail', '자세한 내용', w.detail || '', true]]});
+        if (w.createdBy === OWNER_NAME && !w.ownerLock && w.kind === 'code') wireOwnerAct({path: '/api/workflow-map/owner-code', base: {id: w.id}, reopen: 'code', askDelete: '이 관리 코드 메모를 지울까요? 되돌릴 수 없습니다.', askEdit: '이 관리 코드 메모를 고칠까요?', fields: [['title', '이름', w.title, false], ['code', '코드', w.detail || '', true]]});
       };
       // 메모함 거름(2026-12-06 대표님: 메모가 쌓이기만 해서 한눈에 못 찾는다 → 한 목록에 모아 거르기).
       // 종류 탭(전체·아이디어·버그·기능·테스트) 위에 열린/끝난 · 내가 정할 것 · 처리 방식 · 단계 · 낱말 찾기를 겹쳐 건다.
@@ -6353,7 +6393,12 @@ ${mindmapBody}
         const w = r.item;
         const isOpen = r.isOpen;
         const plain = String(w.detail || '');
-        const preview = plain.length > 110 ? plain.slice(0, 109) + '…' : plain;
+        const codePreview = () => {
+          const ci = w.codeInfo || {};
+          const parts = [ci.service, (ci.ids || []).join(', ')].filter(Boolean);
+          return parts.length ? parts.join(' · ') : '코드 1개';
+        };
+        const preview = w.kind === 'code' ? codePreview() : (plain.length > 110 ? plain.slice(0, 109) + '…' : plain);
         const ev = String(w.evidence || '');
         const routePill = w.route === 'decision' ? '<span class="ui-pill owner">대표님 결정</span>' : '<span class="ui-pill ai">' + esc(workRouteFull(w)) + '</span>';
         return '<div class="memo-item work ' + esc(w.kind) + (isOpen ? '' : ' done') + '" data-work-memo="' + r.idx + '">'
@@ -6406,6 +6451,7 @@ ${mindmapBody}
           + '</div>';
         if (MF.kind === 'idea') h += ideaWriteHtml();
         if (MF.kind === 'bug') h += bugWriteHtml();
+        if (MF.kind === 'code') h += siteCodesHtml() + codeWriteHtml();
         return h + '<div id="memo-board-list">' + memoListHtml(rows) + '</div>';
       };
       const memoBoardTitle = () => '📝 메모함 · ' + MF_KIND_INFO[MF.kind][1];
@@ -6439,6 +6485,7 @@ ${mindmapBody}
         }
         if (MF.kind === 'idea') wireIdeaWrite('pending');
         if (MF.kind === 'bug') wireBugWrite();
+        if (MF.kind === 'code') wireCodeWrite();
       };
       // 바깥(메모함 단추·다른 화면 링크·저장 뒤 다시 열기)에서 여는 길. 옛 이름(pending·all·done·bug·bug-all …)도 그대로 받는다.
       window.showMemoList = (mode) => {

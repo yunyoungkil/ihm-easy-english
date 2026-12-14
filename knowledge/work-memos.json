@@ -3276,7 +3276,7 @@
       "id": "test-20261214-3",
       "kind": "test",
       "title": "세션 시작 훅·메모장 실전 10초 내 응답 확인",
-      "detail": "세션 시작 훅·메모장 실전 10초 내 응답 확인 (대상: scripts/session-briefing-core.mjs, scripts/ai-split.mjs)",
+      "detail": "세션 시작 훅·메모장 실전 10초 내 응답 확인 (대상: scripts/session-briefing-core.mjs, scripts/ai-split.mjs) / 추가 변경: scripts/work-memo.mjs",
       "stageIds": [
         "S_REVIEW"
       ],
@@ -3584,6 +3584,209 @@
           "text": "바로 고침(30분 안팎 짐작): 대표님 답을 기다리는 도구로만 끝난 대화는 멈춤이 아니게, 쪽지의 바뀐 파일은 대화가 멈춘 때(+1분)까지만 세게. 실제 대화 4개로 판정 전후를 대조하고 시험 2개를 더한다.",
           "by": "AI",
           "at": "2026-12-14T18:06:25+09:00"
+        }
+      ]
+    },
+    {
+      "id": "code-20261212-1",
+      "kind": "code",
+      "title": "애드센스 글 속 광고 native-tech-a (가전 블로그)",
+      "detail": "<!-- native-tech-a 가전,디지털 노트--> <script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817333569004487\" crossorigin=\"anonymous\"></script> <ins class=\"adsbygoogle\" style=\"display:block; text-align:center;\" data-ad-layout=\"in-article\" data-ad-format=\"fluid\" data-ad-client=\"ca-pub-7817333569004487\" data-ad-slot=\"9460327009\"></ins> <script> (adsbygoogle = window.adsbygoogle || []).push({}); </script>",
+      "stageIds": [],
+      "createdAt": "2026-12-12T00:00:00+09:00",
+      "pc": "",
+      "ai": "",
+      "source": "아이디어 메모 2026-12-12 대표님 줄에서 옮김(시각 모름)",
+      "status": "done",
+      "doneAt": "2026-12-14T18:43:46+09:00",
+      "evidence": "data/blog/blogs.json tech.adsense.inArticleUnits.a = native-tech-a · 9460327009 로 반영돼 있음(글 속 광고는 ad-slots.mjs가 넣음). 12/14 아이디어 메모에서 관리 코드 칸으로 옮김",
+      "route": "now",
+      "createdBy": "대표님"
+    },
+    {
+      "id": "code-20261212-2",
+      "kind": "code",
+      "title": "애드센스 글 속 광고 native-tech-b (가전 블로그)",
+      "detail": "<!-- native-tech-b 가전,디지털 노트 --> <script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817333569004487\" crossorigin=\"anonymous\"></script> <ins class=\"adsbygoogle\" style=\"display:block; text-align:center;\" data-ad-layout=\"in-article\" data-ad-format=\"fluid\" data-ad-client=\"ca-pub-7817333569004487\" data-ad-slot=\"7410934075\"></ins> <script> (adsbygoogle = window.adsbygoogle || []).push({}); </script>",
+      "stageIds": [],
+      "createdAt": "2026-12-12T00:00:00+09:00",
+      "pc": "",
+      "ai": "",
+      "source": "아이디어 메모 2026-12-12 대표님 줄에서 옮김(시각 모름)",
+      "status": "done",
+      "doneAt": "2026-12-14T18:43:46+09:00",
+      "evidence": "data/blog/blogs.json tech.adsense.inArticleUnits.b = native-tech-b · 7410934075 로 반영돼 있음(글 속 광고는 ad-slots.mjs가 넣음). 12/14 아이디어 메모에서 관리 코드 칸으로 옮김",
+      "route": "now",
+      "createdBy": "대표님"
+    },
+    {
+      "id": "code-20261212-3",
+      "kind": "code",
+      "title": "애드센스 글 속 광고 native-tech-c (가전 블로그)",
+      "detail": "<!-- native-tech-c 가전,디지털 노트 --> <script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817333569004487\" crossorigin=\"anonymous\"></script> <ins class=\"adsbygoogle\" style=\"display:block; text-align:center;\" data-ad-layout=\"in-article\" data-ad-format=\"fluid\" data-ad-client=\"ca-pub-7817333569004487\" data-ad-slot=\"9901366041\"></ins> <script> (adsbygoogle = window.adsbygoogle || []).push({}); </script>",
+      "stageIds": [],
+      "createdAt": "2026-12-12T00:00:00+09:00",
+      "pc": "",
+      "ai": "",
+      "source": "아이디어 메모 2026-12-12 대표님 줄에서 옮김(시각 모름)",
+      "status": "done",
+      "doneAt": "2026-12-14T18:43:46+09:00",
+      "evidence": "data/blog/blogs.json tech.adsense.inArticleUnits.c = native-tech-c · 9901366041 로 반영돼 있음(글 속 광고는 ad-slots.mjs가 넣음). 12/14 아이디어 메모에서 관리 코드 칸으로 옮김",
+      "route": "now",
+      "createdBy": "대표님"
+    },
+    {
+      "id": "code-20261212-4",
+      "kind": "code",
+      "title": "애드센스 글 속 광고 native-en-a (영어 블로그)",
+      "detail": "<!-- native-en-a 영어블로그 --> <script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817333569004487\" crossorigin=\"anonymous\"></script> <ins class=\"adsbygoogle\" style=\"display:block; text-align:center;\" data-ad-layout=\"in-article\" data-ad-format=\"fluid\" data-ad-client=\"ca-pub-7817333569004487\" data-ad-slot=\"2238498449\"></ins> <script> (adsbygoogle = window.adsbygoogle || []).push({}); </script>",
+      "stageIds": [],
+      "createdAt": "2026-12-12T00:00:00+09:00",
+      "pc": "",
+      "ai": "",
+      "source": "아이디어 메모 2026-12-12 대표님 줄에서 옮김(시각 모름)",
+      "status": "done",
+      "doneAt": "2026-12-14T18:43:46+09:00",
+      "evidence": "data/blog/blogs.json english.adsense.inArticleUnits.a = native-en-a · 2238498449 로 반영돼 있음(글 속 광고는 ad-slots.mjs가 넣음). 12/14 아이디어 메모에서 관리 코드 칸으로 옮김",
+      "route": "now",
+      "createdBy": "대표님"
+    },
+    {
+      "id": "code-20261212-5",
+      "kind": "code",
+      "title": "애드센스 글 속 광고 native-en-b (영어 블로그)",
+      "detail": "<!-- native-en-b  영어 블로그  --> <script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817333569004487\" crossorigin=\"anonymous\"></script> <ins class=\"adsbygoogle\" style=\"display:block; text-align:center;\" data-ad-layout=\"in-article\" data-ad-format=\"fluid\" data-ad-client=\"ca-pub-7817333569004487\" data-ad-slot=\"6502991171\"></ins> <script> (adsbygoogle = window.adsbygoogle || []).push({}); </script>",
+      "stageIds": [],
+      "createdAt": "2026-12-12T00:00:00+09:00",
+      "pc": "",
+      "ai": "",
+      "source": "아이디어 메모 2026-12-12 대표님 줄에서 옮김(시각 모름)",
+      "status": "done",
+      "doneAt": "2026-12-14T18:43:46+09:00",
+      "evidence": "data/blog/blogs.json english.adsense.inArticleUnits.b = native-en-b · 6502991171 로 반영돼 있음(글 속 광고는 ad-slots.mjs가 넣음). 12/14 아이디어 메모에서 관리 코드 칸으로 옮김",
+      "route": "now",
+      "createdBy": "대표님"
+    },
+    {
+      "id": "code-20261212-6",
+      "kind": "code",
+      "title": "애드센스 글 속 광고 native-en-c (영어 블로그)",
+      "detail": "<!-- native-en-c  영어 블로그 --> <script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817333569004487\" crossorigin=\"anonymous\"></script> <ins class=\"adsbygoogle\" style=\"display:block; text-align:center;\" data-ad-layout=\"in-article\" data-ad-format=\"fluid\" data-ad-client=\"ca-pub-7817333569004487\" data-ad-slot=\"5770549340\"></ins> <script> (adsbygoogle = window.adsbygoogle || []).push({}); </script>",
+      "stageIds": [],
+      "createdAt": "2026-12-12T00:00:00+09:00",
+      "pc": "",
+      "ai": "",
+      "source": "아이디어 메모 2026-12-12 대표님 줄에서 옮김(시각 모름)",
+      "status": "done",
+      "doneAt": "2026-12-14T18:43:46+09:00",
+      "evidence": "data/blog/blogs.json english.adsense.inArticleUnits.c = native-en-c · 5770549340 로 반영돼 있음(글 속 광고는 ad-slots.mjs가 넣음). 12/14 아이디어 메모에서 관리 코드 칸으로 옮김",
+      "route": "now",
+      "createdBy": "대표님"
+    },
+    {
+      "id": "code-20261214-1",
+      "kind": "code",
+      "title": "클래리티 영어 블로그 (zrth8dbonc)",
+      "detail": "프로젝트 id:zrth8dbonc <!-- 이해하면쉬운영어 --> <script type=\"text/javascript\"> (function(c,l,a,r,i,t,y){ c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)}; t=l.createElement(r);t.async=1;t.src=\"https://www.clarity.ms/tag/\"+i; y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y); })(window, document, \"clarity\", \"script\", \"zrth8dbonc\"); </script>",
+      "stageIds": [],
+      "createdAt": "2026-12-14T00:00:00+09:00",
+      "pc": "",
+      "ai": "",
+      "source": "아이디어 메모 2026-12-14 대표님 줄에서 옮김(시각 모름)",
+      "status": "done",
+      "doneAt": "2026-12-14T18:43:46+09:00",
+      "evidence": "data/blog/blogs.json english.clarity.projectId = zrth8dbonc 로 반영돼 있음. 12/14 두 화면(PC·?m=1)에 같은 번호로 깔린 것 확인(아이디어 코멘트). 12/14 아이디어 메모에서 관리 코드 칸으로 옮김",
+      "route": "now",
+      "createdBy": "대표님"
+    },
+    {
+      "id": "code-20261214-2",
+      "kind": "code",
+      "title": "클래리티 가전 블로그 (zrtgeg5uul)",
+      "detail": "프로젝트 id:zrtgeg5uul <!-- 가전디지털해결노트 --> <script type=\"text/javascript\"> (function(c,l,a,r,i,t,y){ c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)}; t=l.createElement(r);t.async=1;t.src=\"https://www.clarity.ms/tag/\"+i; y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y); })(window, document, \"clarity\", \"script\", \"zrtgeg5uul\"); </script>",
+      "stageIds": [],
+      "createdAt": "2026-12-14T00:00:00+09:00",
+      "pc": "",
+      "ai": "",
+      "source": "아이디어 메모 2026-12-14 대표님 줄에서 옮김(시각 모름)",
+      "status": "done",
+      "doneAt": "2026-12-14T18:43:46+09:00",
+      "evidence": "data/blog/blogs.json tech.clarity.projectId = zrtgeg5uul 로 반영돼 있음. 12/14 두 화면(PC·?m=1)에 같은 번호로 깔린 것 확인(아이디어 코멘트). 12/14 아이디어 메모에서 관리 코드 칸으로 옮김",
+      "route": "now",
+      "createdBy": "대표님"
+    },
+    {
+      "id": "test-20261214-8",
+      "kind": "test",
+      "title": "대시보드 서버·실화면 동작 확인",
+      "detail": "대시보드 서버·실화면 동작 확인 (대상: scripts/youtube-analytics-server.mjs, scripts/workflow-map.mjs, scripts/site-codes.mjs)",
+      "stageIds": [
+        "Y1"
+      ],
+      "createdAt": "2026-12-14T18:44:18+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Gemini 4 Neon",
+      "source": "auto-test:dashboard-ui",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "checkOn": "2026-12-15",
+      "route": "now",
+      "comments": [
+        {
+          "text": "실전 위험 구역(dashboard-ui) 변경으로 자동 생성됨. 사람·실화면 확인 후 근거와 함께 닫습니다.",
+          "by": "AI",
+          "at": "2026-12-14T18:44:18+09:00"
+        }
+      ],
+      "autoZone": "dashboard-ui"
+    },
+    {
+      "id": "bug-20261214-7",
+      "kind": "bug",
+      "title": "연결 지도를 휴대폰 폭(400px)에서 열자마자 메모함 서랍을 열면 지도 그림 오류(translate NaN)가 12~18줄 찍힘",
+      "detail": "12/14 관리 코드 칸 브라우저 확인 중 발견. 커밋된 옛 화면(viewer.html HEAD)에서도 같은 오류 18줄이라 이번 변경 탓은 아님. 페이지를 연 뒤 2.5초 기다렸다 서랍을 열면 0줄 — 지도 그림이 자리 잡기 전에 서랍이 지도 폭을 줄여 계산이 NaN이 되는 것으로 보임(가설). 화면에 보이는 고장인지는 아직 안 봄.",
+      "stageIds": [
+        "S_REVIEW"
+      ],
+      "createdAt": "2026-12-14T18:47:07+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "콘솔 오류뿐이고 메모함 동작(탭·표·저장 막힘)은 정상이라 급하지 않습니다. 다음에 지도 화면을 만질 때 서랍 열기 뒤 지도 다시 맞추기를 늦추거나 폭 0일 때 건너뛰게 고치면 됩니다(30분 안팎, 짐작).",
+          "by": "AI",
+          "at": "2026-12-14T18:47:07+09:00"
+        }
+      ]
+    },
+    {
+      "id": "test-20261214-9",
+      "kind": "test",
+      "title": "대표님이 '🔑 관리 코드' 칸에 새 코드를 처음 넣으면 브리핑에 '답 필요'로 뜨고 AI가 블로그 확인·설정 파일 반영 뒤 끝내는지",
+      "detail": "12/14 칸을 만들고 브라우저로 탭·번호 표·비밀값 막힘·아이디어 칸 막힘까지 봤지만, 실제로 대표님이 넣은 새 코드(예: 구글 애널리틱스 측정 번호)를 AI가 받아 처리한 사례는 아직 없음. 처음 넣은 날 브리핑에 뜨는지, AI가 blog-operations.md 9절 순서대로 반영·근거와 함께 끝내는지 본다.",
+      "stageIds": [
+        "S_REVIEW"
+      ],
+      "createdAt": "2026-12-14T18:49:53+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "checkOn": "2026-12-21",
+      "route": "now",
+      "comments": [
+        {
+          "text": "대표님이 다음에 관리 번호를 받으면 그 칸에 넣어 주시면 됩니다. 넣지 않으면 12/21에 '아직 사례 없음'으로 날짜만 미룹니다.",
+          "by": "AI",
+          "at": "2026-12-14T18:49:53+09:00"
         }
       ]
     }
@@ -5524,6 +5727,22 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": ""
+    },
+    {
+      "id": "time-20261214-14",
+      "task": "메모함 관리 코드 칸 분리(광고·분석 번호)",
+      "estimateMin": [
+        40,
+        120
+      ],
+      "startedAt": "2026-12-14T18:22:13+09:00",
+      "endedAt": "2026-12-14T18:53:15+09:00",
+      "actualMin": 31,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": "설계·길 안내·제미나이 구현 5.7분·클로드 검사 6.7분·지적 1건 반영·옮기기·실화면 표 수정 포함"
     }
   ],
   "ideaComments": {
@@ -5999,6 +6218,11 @@
           "text": "바로잡음: 바로 위 제 코멘트의 '넣는 시점은 묶음 1·2 다음'은 틀렸습니다. 다른 대화에서 18시쯤 두 블로그에 이미 설치·확인했고(앞 코멘트), 개인정보처리방침 안내도 올렸습니다. 남은 것은 묶음 3의 매일 기록 받기뿐입니다.",
           "by": "AI",
           "at": "2026-12-12T18:45:27+09:00"
+        },
+        {
+          "text": "이 줄의 클래리티 코드 두 개는 메모함 '🔑 관리 코드' 칸(code-20261214-1·code-20261214-2)에 있습니다. '광고 설계에 쓰기'는 블로그 묶음 3(구간 지도)·4(판정까지 남은 숫자)로 이어지고 있어 이 줄은 '적용'으로 닫았습니다.",
+          "by": "AI",
+          "at": "2026-12-14T18:43:46+09:00"
         }
       ]
     },
@@ -6009,6 +6233,11 @@
           "text": "광고 단위 코드 받았습니다. 가전 a·b·c, 영어 a·b·c 6개 모두 들어왔습니다. 지금 하는 두 PC 데이터 합치기(묶음 1)를 마친 다음, 블로그 수익 논의 묶음 1(글마다 광고 2자리·자리 간격·휴대폰 화면 비율 검사·자리별 기록)에서 이 번호로 넣겠습니다. 계정 번호가 든 코드라 설정 파일에만 두고 글에는 정해진 자리만 씁니다.",
           "by": "AI",
           "at": "2026-12-12T23:09:07+09:00"
+        },
+        {
+          "text": "메모함 '🔑 관리 코드' 칸으로 옮겼습니다(code-20261212-1). 블로그 설정 파일에 이미 반영된 코드라 '끝남'으로 두었고, 코드 속 || 도 원래대로 되돌렸습니다.",
+          "by": "AI",
+          "at": "2026-12-14T18:43:46+09:00"
         }
       ]
     },
@@ -6019,6 +6248,11 @@
           "text": "광고 단위 코드 받았습니다. 가전 a·b·c, 영어 a·b·c 6개 모두 들어왔습니다. 지금 하는 두 PC 데이터 합치기(묶음 1)를 마친 다음, 블로그 수익 논의 묶음 1(글마다 광고 2자리·자리 간격·휴대폰 화면 비율 검사·자리별 기록)에서 이 번호로 넣겠습니다. 계정 번호가 든 코드라 설정 파일에만 두고 글에는 정해진 자리만 씁니다.",
           "by": "AI",
           "at": "2026-12-12T23:09:13+09:00"
+        },
+        {
+          "text": "메모함 '🔑 관리 코드' 칸으로 옮겼습니다(code-20261212-2). 블로그 설정 파일에 이미 반영된 코드라 '끝남'으로 두었고, 코드 속 || 도 원래대로 되돌렸습니다.",
+          "by": "AI",
+          "at": "2026-12-14T18:43:46+09:00"
         }
       ]
     },
@@ -6029,6 +6263,11 @@
           "text": "광고 단위 코드 받았습니다. 가전 a·b·c, 영어 a·b·c 6개 모두 들어왔습니다. 지금 하는 두 PC 데이터 합치기(묶음 1)를 마친 다음, 블로그 수익 논의 묶음 1(글마다 광고 2자리·자리 간격·휴대폰 화면 비율 검사·자리별 기록)에서 이 번호로 넣겠습니다. 계정 번호가 든 코드라 설정 파일에만 두고 글에는 정해진 자리만 씁니다.",
           "by": "AI",
           "at": "2026-12-12T23:09:25+09:00"
+        },
+        {
+          "text": "메모함 '🔑 관리 코드' 칸으로 옮겼습니다(code-20261212-4). 블로그 설정 파일에 이미 반영된 코드라 '끝남'으로 두었고, 코드 속 || 도 원래대로 되돌렸습니다.",
+          "by": "AI",
+          "at": "2026-12-14T18:43:46+09:00"
         }
       ]
     },
@@ -6039,6 +6278,11 @@
           "text": "광고 단위 코드 받았습니다. 가전 a·b·c, 영어 a·b·c 6개 모두 들어왔습니다. 지금 하는 두 PC 데이터 합치기(묶음 1)를 마친 다음, 블로그 수익 논의 묶음 1(글마다 광고 2자리·자리 간격·휴대폰 화면 비율 검사·자리별 기록)에서 이 번호로 넣겠습니다. 계정 번호가 든 코드라 설정 파일에만 두고 글에는 정해진 자리만 씁니다.",
           "by": "AI",
           "at": "2026-12-12T23:09:33+09:00"
+        },
+        {
+          "text": "메모함 '🔑 관리 코드' 칸으로 옮겼습니다(code-20261212-5). 블로그 설정 파일에 이미 반영된 코드라 '끝남'으로 두었고, 코드 속 || 도 원래대로 되돌렸습니다.",
+          "by": "AI",
+          "at": "2026-12-14T18:43:46+09:00"
         }
       ]
     },
@@ -6049,6 +6293,11 @@
           "text": "광고 단위 코드 받았습니다. 가전 a·b·c, 영어 a·b·c 6개 모두 들어왔습니다. 지금 하는 두 PC 데이터 합치기(묶음 1)를 마친 다음, 블로그 수익 논의 묶음 1(글마다 광고 2자리·자리 간격·휴대폰 화면 비율 검사·자리별 기록)에서 이 번호로 넣겠습니다. 계정 번호가 든 코드라 설정 파일에만 두고 글에는 정해진 자리만 씁니다.",
           "by": "AI",
           "at": "2026-12-12T23:09:39+09:00"
+        },
+        {
+          "text": "메모함 '🔑 관리 코드' 칸으로 옮겼습니다(code-20261212-6). 블로그 설정 파일에 이미 반영된 코드라 '끝남'으로 두었고, 코드 속 || 도 원래대로 되돌렸습니다.",
+          "by": "AI",
+          "at": "2026-12-14T18:43:46+09:00"
         }
       ]
     },
@@ -6059,6 +6308,11 @@
           "text": "광고 단위 코드 받았습니다. 가전 a·b·c, 영어 a·b·c 6개 모두 들어왔습니다. 지금 하는 두 PC 데이터 합치기(묶음 1)를 마친 다음, 블로그 수익 논의 묶음 1(글마다 광고 2자리·자리 간격·휴대폰 화면 비율 검사·자리별 기록)에서 이 번호로 넣겠습니다. 계정 번호가 든 코드라 설정 파일에만 두고 글에는 정해진 자리만 씁니다.",
           "by": "AI",
           "at": "2026-12-12T23:09:19+09:00"
+        },
+        {
+          "text": "메모함 '🔑 관리 코드' 칸으로 옮겼습니다(code-20261212-3). 블로그 설정 파일에 이미 반영된 코드라 '끝남'으로 두었고, 코드 속 || 도 원래대로 되돌렸습니다.",
+          "by": "AI",
+          "at": "2026-12-14T18:43:46+09:00"
         }
       ]
     },
@@ -6069,6 +6323,11 @@
           "text": "확인했습니다(12/14). 가전 블로그 클래리티 코드(프로젝트 zrtgeg5uul)가 PC 화면·휴대폰 화면(?m=1) 둘 다 맞는 번호로 1개씩 깔려 있습니다. 같은 프로젝트 데이터 받기 열쇠도 .env에 들어가 실제로 3번 불러 모두 정상으로 받았습니다. 따로 고칠 것은 없고, 이 코드는 설치 기록으로만 둡니다. 매일 받아오기는 묶음 3으로 만들고 있습니다.",
           "by": "AI",
           "at": "2026-12-14T01:24:15+09:00"
+        },
+        {
+          "text": "메모함 '🔑 관리 코드' 칸으로 옮겼습니다(code-20261214-2). 블로그 설정 파일에 이미 반영된 코드라 '끝남'으로 두었고, 코드 속 || 도 원래대로 되돌렸습니다.",
+          "by": "AI",
+          "at": "2026-12-14T18:43:46+09:00"
         }
       ]
     },
@@ -6089,6 +6348,11 @@
           "text": "확인했습니다(12/14). 프로젝트 번호 zrth8dbonc가 영어 블로그 PC·휴대폰 화면에 깔린 코드와 같고, 같은 프로젝트 데이터 받기 열쇠로 실제 받기도 정상입니다. 따로 할 일은 없고 설치 기록으로 둡니다.",
           "by": "AI",
           "at": "2026-12-14T01:39:44+09:00"
+        },
+        {
+          "text": "메모함 '🔑 관리 코드' 칸으로 옮겼습니다(code-20261214-1). 블로그 설정 파일에 이미 반영된 코드라 '끝남'으로 두었고, 코드 속 || 도 원래대로 되돌렸습니다.",
+          "by": "AI",
+          "at": "2026-12-14T18:43:46+09:00"
         }
       ]
     }

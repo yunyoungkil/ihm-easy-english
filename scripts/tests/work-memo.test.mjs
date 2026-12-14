@@ -15,10 +15,12 @@ import {
   renderWorkMemoBrief as renderBriefWithDiscussions,
   unansweredDiscussionComments,
   applyOwnerBug,
+  applyOwnerCode,
   applyOwnerComment,
   applyOwnerIdea,
   needsAnswer,
   ownerBugLockReason,
+  ownerCodeLockReason,
   ownerIdeaLockReason,
   parseIdeaMemo,
   commentLockReason,
@@ -66,7 +68,7 @@ test('실제 메모장 파일의 칸 이름과 종류가 이 도구가 쓰는 �
     for (const key of ['id', 'kind', 'title', 'detail', 'stageIds', 'createdAt', 'pc', 'ai', 'source', 'status', 'doneAt', 'evidence']) {
       assert.ok(key in it, `${it.id}에 ${key} 칸이 있어야 한다`);
     }
-    assert.ok(['bug', 'feature', 'test'].includes(it.kind));
+    assert.ok(['bug', 'feature', 'test', 'code'].includes(it.kind));
     assert.ok(['open', 'done'].includes(it.status));
   }
 });
@@ -114,9 +116,9 @@ test('summarize·openMemosByStage·memoBadgeText: 열린 것만 종류별로 센
   store = addWorkMemo(store, {...base, kind: 'test', checkOn: '2026-12-07', title: 'b', stageIds: ['Y1', 'S_REVIEW']});
   store = addWorkMemo(store, {...base, kind: 'test', checkOn: '2026-12-07', title: 'c', stageIds: ['Y1']});
   store = closeWorkMemo(store, 'bug-20261205-1', {evidence: '확인', now: NOW});
-  assert.deepEqual(summarizeWorkMemos(store), {bug: 0, feature: 0, test: 2});
+  assert.deepEqual(summarizeWorkMemos(store), {bug: 0, feature: 0, test: 2, code: 0});
   assert.equal(openWorkMemos(store).length, 2);
-  assert.deepEqual(openMemosByStage(store).Y1, {bug: 0, feature: 0, test: 2});
+  assert.deepEqual(openMemosByStage(store).Y1, {bug: 0, feature: 0, test: 2, code: 0});
   assert.equal(memoBadgeText(openMemosByStage(store).Y1), '🧪2');
   assert.equal(memoBadgeText(undefined), '');
 });
@@ -158,7 +160,7 @@ test('CLI: add → list → done 이 실제 파일에 반영된다(근거 없이
   try {
     mkdirSync(join(dir, 'scripts'), {recursive: true});
     mkdirSync(join(dir, 'knowledge'), {recursive: true});
-    for (const f of ['work-memo.mjs', 'growth-rules.mjs', 'studio-reach.mjs']) {
+    for (const f of ['work-memo.mjs', 'growth-rules.mjs', 'studio-reach.mjs', 'site-codes.mjs']) {
       writeFileSync(join(dir, 'scripts', f), readFileSync(join(root, 'scripts', f)));
     }
     const run = (...args) => spawnSync(process.execPath, [join(dir, 'scripts', 'work-memo.mjs'), ...args], {encoding: 'utf8'});
@@ -549,7 +551,7 @@ test('직접 쓰기 통로: 서버 라우트는 판정 함수 한 곳만 거치�
   const bug = server.slice(server.indexOf("url.pathname === '/api/workflow-map/owner-bug'"));
   assert.ok(bug.slice(0, 900).includes('applyOwnerBug') && bug.slice(0, 900).includes('saveWorkMemos'));
   const map = readFileSync(join(root, 'scripts', 'workflow-map.mjs'), 'utf8');
-  assert.ok(map.includes('ownerLock: ownerIdeaLockReason(m)') && map.includes('ownerLock: ownerBugLockReason(w)'));
+  assert.ok(map.includes('ownerLock: ownerIdeaLockReason(m)') && map.includes('ownerCodeLockReason(w)') && map.includes('ownerBugLockReason(w)'));
 });
 
 test('아이디어 직접 고치기: "대표님 · AI 이름" 줄도 대표님 글, AI만 쓴 줄은 잠김(2026-12-06)', () => {
@@ -599,4 +601,96 @@ test('확인할 날짜(feature-20261206-2): 테스트 메모는 날짜가 있어
   assert.match(brief, /⏰ 확인 기한 지남 1: 지난 것/);
   assert.match(brief, /📅 오늘 확인할 것 1: 오늘 것/);
   assert.match(brief, /📅 12\/09 확인/, '메모 한 줄에도 날짜가 붙는다');
+});
+
+const SAMPLE_CLARITY = '<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "zrth8dbonc");</script>';
+const SAMPLE_ADSENSE = '<!-- native-tech-a 가전,디지털 노트--> <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817333569004487" crossorigin="anonymous"></script> <ins class="adsbygoogle" data-ad-client="ca-pub-7817333569004487" data-ad-slot="9460327009"></ins>';
+
+test('applyOwnerCode: 이름 자동 채움·원문(||) 보존·첫 코멘트·브리핑 표시·비밀·길이·잠금·아이디어/버그 검사', () => {
+  const added = applyOwnerCode(BUG_BASE, {action: 'add', code: SAMPLE_CLARITY, note: '영어 블로그 확인'}, {now: NOW, pc: 'TEST-PC'});
+  assert.equal(added.status, 200);
+  const it = added.store.items[0];
+  assert.equal(it.id, added.id);
+  assert.equal(it.kind, 'code');
+  assert.equal(it.route, 'now');
+  assert.equal(it.createdBy, '대표님');
+  assert.match(it.title, /^클래리티 /);
+  assert.ok(it.detail.includes('||'), '코드 안의 ||가 그대로 남아야 한다');
+  assert.equal(it.comments[0].by, '대표님');
+  assert.equal(it.comments[0].text, '영어 블로그 확인');
+  const brief = renderWorkMemoBrief(added.store, {now: NOW});
+  assert.ok(brief.split('\n')[0].includes(' · 🔑 관리 코드 1'), brief);
+  assert.ok(brief.includes('💬 대표님 코멘트 답 필요'));
+
+  const plainCode = addWorkMemo(BUG_BASE, {...base, kind: 'code', title: '직접 넣은 코드', detail: SAMPLE_CLARITY});
+  assert.ok(renderWorkMemoBrief(plainCode, {now: NOW}).split('\n')[0].endsWith(' · 🔑 관리 코드 1'));
+
+  assert.equal(applyOwnerCode(BUG_BASE, {action: 'add', code: '   '}, {now: NOW}).status, 400);
+  assert.equal(applyOwnerCode(BUG_BASE, {action: 'add', code: 'x'.repeat(6001)}, {now: NOW}).status, 400);
+  const secAdd = applyOwnerCode(BUG_BASE, {action: 'add', code: 'api_key=abcd1234efgh5678'}, {now: NOW});
+  assert.equal(secAdd.status, 400);
+  assert.equal(secAdd.store, undefined);
+  assert.match(secAdd.error, /비밀값/);
+
+  const edited = applyOwnerCode(added.store, {action: 'edit', id: it.id, title: '영어 클래리티', code: SAMPLE_ADSENSE, note: '메모 수정'}, {now: LATER});
+  assert.equal(edited.status, 200);
+  assert.equal(edited.store.items[0].title, '영어 클래리티');
+  assert.equal(edited.store.items[0].detail, SAMPLE_ADSENSE);
+  assert.equal(edited.store.items[0].comments[0].text, '메모 수정');
+  const secEdit = applyOwnerCode(added.store, {action: 'edit', id: it.id, code: ['AI', 'zaSyD1234567890abcdefgHIJKLMNOPQRSTUV'].join('')}, {now: LATER});
+  assert.equal(secEdit.status, 400);
+  assert.equal(secEdit.store, undefined);
+
+  const answered = addWorkMemoComment(added.store, it.id, {text: '확인했습니다', by: 'AI', now: LATER});
+  assert.equal(applyOwnerCode(answered, {action: 'edit', id: it.id, code: SAMPLE_CLARITY}, {now: LATER}).status, 403);
+  assert.equal(applyOwnerCode(answered, {action: 'delete', id: it.id}, {now: LATER}).status, 403);
+  const closed = closeWorkMemo(added.store, it.id, {evidence: '반영 완료', now: LATER});
+  assert.equal(applyOwnerCode(closed, {action: 'delete', id: it.id}, {now: LATER}).status, 403);
+  const bugStore = applyOwnerBug(BUG_BASE, {action: 'add', title: '버그'}, {now: NOW}).store;
+  assert.equal(applyOwnerCode(bugStore, {action: 'edit', id: bugStore.items[0].id, code: SAMPLE_CLARITY}, {now: NOW}).status, 403);
+  assert.equal(applyOwnerCode(added.store, {action: 'delete', id: 'code-없음'}, {now: NOW}).status, 404);
+  assert.equal(ownerCodeLockReason(added.store.items[0]), '');
+  assert.equal(applyOwnerCode(added.store, {action: 'delete', id: it.id}, {now: LATER}).store.items.length, 0);
+
+  const ideaAd = applyOwnerIdea(IDEA_DOC, {}, {action: 'add', text: SAMPLE_ADSENSE}, {now: NOW});
+  assert.equal(ideaAd.status, 400);
+  assert.match(ideaAd.error, /🔑 관리 코드/);
+  const ideaSec = applyOwnerIdea(IDEA_DOC, {}, {action: 'add', text: '메모', trigger: ['s', 'k-1234567890abcdefghijklmnop'].join('')}, {now: NOW});
+  assert.equal(ideaSec.status, 400);
+  const editableKey = keyOfWho(IDEA_DOC, '대표님', '고칠');
+  assert.equal(applyOwnerIdea(IDEA_DOC, {}, {action: 'edit', ideaKey: editableKey, text: SAMPLE_ADSENSE}, {now: NOW}).status, 400);
+  assert.equal(applyOwnerIdea(IDEA_DOC, {}, {action: 'edit', ideaKey: editableKey, text: 'api_key=abcd1234efgh'}, {now: NOW}).status, 400);
+  assert.equal(applyOwnerIdea(IDEA_DOC, {}, {action: 'add', text: '보통 아이디어'}, {now: NOW}).status, 200);
+
+  assert.equal(applyOwnerBug(BUG_BASE, {action: 'add', title: '버그', detail: ['GOC', 'SPX-1234567890abc'].join('')}, {now: NOW}).status, 400);
+  assert.equal(applyOwnerBug(bugStore, {action: 'edit', id: bugStore.items[0].id, title: '버그', detail: ['ya', '29.a0AfH6SMC1234567890abcdef'].join('')}, {now: NOW}).status, 400);
+});
+
+test('코멘트 길도 비밀값을 막는다: 관리 코드·아이디어·논의 코멘트에 열쇠 모양 글 → 400, 보통 글 → 200 (2026-12-14 검사 지적)', () => {
+  const fakeJwt = ['ey', 'JhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U'].join('');
+  const made = applyOwnerCode(BUG_BASE, {action: 'add', code: SAMPLE_CLARITY}, {now: NOW}).store;
+  const id = made.items[0].id;
+  const blocked = applyOwnerComment(made, [], {id, text: `클래리티 데이터 열쇠 ${fakeJwt}`}, {now: NOW});
+  assert.equal(blocked.status, 400);
+  assert.match(blocked.error, /비밀값\(JWT 토큰\)/);
+  assert.equal(blocked.store, undefined);
+  // 이미 단 대표님 코멘트를 고칠 때도 막는다
+  const firstAt = made.items[0].comments[0].at;
+  assert.equal(applyOwnerComment(made, [], {id, text: fakeJwt, index: 0, at: firstAt}, {now: NOW}).status, 400);
+  assert.equal(applyOwnerComment(made, [], {id, text: '어디에 붙이면 되나요?'}, {now: NOW}).status, 200);
+  const ideas = parseIdeaMemo(IDEA_DOC);
+  const ideaKey = ideaKeyOf(ideas[0]);
+  assert.equal(applyOwnerComment({version: 1, items: []}, ideas, {ideaKey, text: fakeJwt}, {now: NOW}).status, 400);
+  const disc = [{id: 'd-open', title: '열린 논의', status: 'discussing', comments: {}}];
+  assert.equal(applyDiscussionComment(disc, {discussionId: 'd-open', text: `열쇠 ${fakeJwt}`}, {now: NOW}).status, 400);
+  assert.equal(applyDiscussionComment(disc, {discussionId: 'd-open', text: '보통 코멘트'}, {now: NOW}).status, 200);
+});
+
+test('서버 관리 코드 통로: /api/workflow-map/owner-code 가 판정·저장·지도 재생성·자동 올리기를 부른다', () => {
+  const root = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
+  const server = readFileSync(join(root, 'scripts', 'youtube-analytics-server.mjs'), 'utf8');
+  const start = server.indexOf("url.pathname === '/api/workflow-map/owner-code'");
+  assert.ok(start > 0, 'owner-code 라우트가 있어야 한다');
+  const block = server.slice(start, start + 900);
+  assert.ok(block.includes('applyOwnerCode') && block.includes('saveWorkMemos') && block.includes('regenerateWorkflowMap') && block.includes('queueOwnerWritePush'));
 });

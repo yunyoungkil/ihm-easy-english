@@ -1,12 +1,12 @@
 // 길 안내 한 장 도구 시험 (2026-12-11 논의 2026-12-11-plan-ai-parity-takeover 묶음 8).
 import assert from 'node:assert/strict';
-import {existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync} from 'node:fs';
+import {existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
-import {dirname, join, resolve} from 'node:path';
+import {basename, dirname, join, resolve} from 'node:path';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {loadTiers} from '../model-stamp.mjs';
-import {SECTION_TITLES, buildHandoffText, buildReport, checkSlipFilled, closeSlip, createSlip, extractFromMap, implRelOf, listSlips, pickChangeableFiles, readStamps, recordReview, runCli, slipStatus, writeStamp} from '../route-slip.mjs';
+import {NO_REVIEW_MAX_LINES, RISK_PATH_RES, SECTION_TITLES, buildHandoffText, buildReport, checkSlipFilled, closeSlip, createSlip, extractFromMap, implRelOf, isCodePath, isRiskPath, isTestPath, listSlips, measureSlipChange, pickChangeableFiles, readStamps, recordReview, runCli, slipStatus, writeStamp} from '../route-slip.mjs';
 
 const repoDir = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const tiers = loadTiers(repoDir);
@@ -221,3 +221,150 @@ function readdirNames(dir) {
   const p = join(dir, 'knowledge/handoff/route-slips');
   return existsSync(p) ? readdirSync(p) : [];
 }
+
+// ───────── 검사 없이 닫기(100줄·위험 코드 기준, 2026-12-14 대표님 결정 ②) ─────────
+
+test('isRiskPath · isTestPath · isCodePath: 훅·서버·발행·블로그·매일 루프는 위험, 메모 도구는 안전', () => {
+  assert.equal(NO_REVIEW_MAX_LINES, 100);
+  assert.ok(Array.isArray(RISK_PATH_RES) && RISK_PATH_RES.length >= 9);
+  for (const p of [
+    '.githooks/pre-commit',
+    '.claude/settings.json',
+    '.gemini/config.json',
+    'scripts/commit-guard.mjs',
+    'scripts/model-gate.mjs',
+    'scripts/agent-concurrency-guard.mjs',
+    'scripts/pc-sync.mjs',
+    'scripts/my-hook.mjs',
+    'scripts/publish-post.mjs',
+    'scripts/studio-upload.mjs',
+    'scripts/oauth-login.mjs',
+    'scripts/blog/ad-watch.mjs',
+    'scripts/youtube-analytics-server.mjs',
+    'scripts/daily-loop.mjs',
+  ]) {
+    assert.equal(isRiskPath(p), true, `위험 경로여야 함: ${p}`);
+  }
+  for (const p of ['scripts/work-memo.mjs', 'scripts/route-slip.mjs', 'scripts/tests/work-memo.test.mjs']) {
+    assert.equal(isRiskPath(p), false, `위험 경로가 아니어야 함: ${p}`);
+  }
+  assert.equal(isTestPath('scripts/tests/work-memo.test.mjs'), true);
+  assert.equal(isTestPath('scripts/foo.test.js'), true);
+  assert.equal(isTestPath('scripts/work-memo.mjs'), false);
+  assert.equal(isCodePath('scripts/work-memo.mjs'), true);
+  assert.equal(isCodePath('scripts/helper.py'), true);
+  assert.equal(isCodePath('knowledge/now.md'), false);
+  assert.equal(isCodePath('data/youtube/catalog.json'), false);
+});
+
+test('measureSlipChange: 커밋의 코드·시험·문서·이진 파일을 나눠 센다', async () => {
+  const seen = [];
+  const runGit = (args) => {
+    seen.push(args);
+    if (args[0] === 'log') return 'c1111111\n';
+    if (args[0] === 'show') {
+      return [
+        '30\t10\tscripts/a.mjs',
+        '150\t50\tscripts/tests/a.test.mjs',
+        '10\t0\tknowledge/doc.md',
+        '5\t0\tdata/x.json',
+        '-\t-\tscripts/bin.mjs',
+      ].join('\n');
+    }
+    return '';
+  };
+  const res = measureSlipChange({slipRel: 'knowledge/handoff/route-slips/x.md', files: ['scripts/a.mjs'], runGit});
+  assert.equal(res.lines, 40);
+  assert.equal(res.testLines, 200);
+  assert.deepEqual(res.codeFiles, ['scripts/a.mjs']);
+  assert.deepEqual(res.commits, ['c1111111']);
+  assert.ok(seen.some((a) => a[0] === 'log' && a.includes('--grep=길 안내: knowledge/handoff/route-slips/x.md')));
+
+  await withTmp(async (dir) => {
+    mkdirSync(join(dir, 'scripts'), {recursive: true});
+    writeFileSync(join(dir, 'scripts', 'new.mjs'), 'const a = 1;\nconst b = 2;\nconst c = 3;\n', 'utf8');
+    const local = measureSlipChange({
+      slipRel: 'knowledge/handoff/route-slips/y.md',
+      files: ['scripts/edit.mjs', 'scripts/new.mjs'],
+      projectDir: dir,
+      runGit: (args) => {
+        if (args[0] === 'diff') return '7\t3\tscripts/edit.mjs\n';
+        if (args[0] === 'ls-files') return 'scripts/new.mjs\n';
+        return '';
+      },
+    });
+    assert.equal(local.lines, 13);
+    assert.deepEqual(local.codeFiles, ['scripts/edit.mjs', 'scripts/new.mjs']);
+  });
+});
+
+test('done --no-review: 작은 일 통과(closed.noReview) · 위험 파일/120줄/0줄/구현 도장 없음 거절', async () => {
+  const makeSlip = async (dir, slug, filePaths, {withImpl = true} = {}) => {
+    const slipPath = await createSlip({title: '작은 일', slug, stages: [], projectDir: dir, today: '2026-12-14'});
+    const content = readFileSync(slipPath, 'utf8').replace(
+      '## ② 읽을 파일 · 바꿀 파일 · 건드리면 안 되는 파일\n(채우기)',
+      `## ② 읽을 파일 · 바꿀 파일 · 건드리면 안 되는 파일\n**바꿀 파일**\n${filePaths.map((f) => `- \`${f}\``).join('\n')}\n**건드리면 안 되는 파일**: 없음`,
+    );
+    writeFileSync(slipPath, content, 'utf8');
+    writeStamp(slipPath, stamp('design', 'ready', '2026-12-14T01:00:00.000Z'));
+    if (withImpl) writeStamp(slipPath, stamp('implement', 'start', '2026-12-14T01:10:00.000Z'));
+    return slipPath;
+  };
+  const fakeGit = (showOut) => (args) => {
+    if (args[0] === 'log') return 'abc123\n';
+    if (args[0] === 'show') return showOut;
+    return '';
+  };
+
+  await withTmp(async (dir) => {
+    const out = [];
+    const log = (m) => out.push(m);
+
+    // 1) 작은 일 통과 + closed.noReview 기록
+    const s1 = await makeSlip(dir, 'small-ok', ['scripts/work-memo.mjs', 'scripts/tests/work-memo.test.mjs']);
+    const code1 = await runCli(['done', basename(s1), '--no-review'], {
+      projectDir: dir,
+      log,
+      runGit: fakeGit('30\t10\tscripts/work-memo.mjs\n20\t0\tscripts/tests/work-memo.test.mjs\n'),
+    });
+    assert.equal(code1, 0);
+    assert.ok(out.some((l) => l.includes('검사 없이 닫았습니다: 코드 40줄(시험 20줄 따로)·위험 코드 없음')));
+    const doc1 = readStamps(s1);
+    assert.equal(slipStatus(doc1), 'closed');
+    assert.deepEqual(doc1.closed.noReview, {
+      lines: 40,
+      testLines: 20,
+      files: ['scripts/work-memo.mjs'],
+      rule: '2026-12-14 대표님: 100줄 이하·위험 코드 없음',
+    });
+
+    // 2) 위험 파일 거절
+    out.length = 0;
+    const s2 = await makeSlip(dir, 'risk-reject', ['scripts/youtube-analytics-server.mjs']);
+    assert.equal(await runCli(['done', basename(s2), '--no-review'], {projectDir: dir, log, runGit: fakeGit('10\t0\tscripts/youtube-analytics-server.mjs\n')}), 1);
+    assert.ok(out.some((l) => l.includes('위험 코드라 다른 회사 검사가 필요합니다') && l.includes('npm run review-run --')));
+    assert.equal(readStamps(s2).closed, null);
+
+    // 3) 120줄 거절
+    out.length = 0;
+    const s3 = await makeSlip(dir, 'over-100', ['scripts/work-memo.mjs']);
+    assert.equal(await runCli(['done', basename(s3), '--no-review'], {projectDir: dir, log, runGit: fakeGit('120\t0\tscripts/work-memo.mjs\n')}), 1);
+    assert.ok(out.some((l) => l.includes('코드 120줄(시험 빼고)이라 다른 회사 검사가 필요합니다(100줄 넘음)')));
+    assert.equal(readStamps(s3).closed, null);
+
+    // 4) 0줄 거절
+    out.length = 0;
+    const s4 = await makeSlip(dir, 'zero-lines', ['scripts/work-memo.mjs']);
+    assert.equal(await runCli(['done', basename(s4), '--no-review'], {projectDir: dir, log, runGit: () => ''}), 1);
+    assert.ok(out.some((l) => l.includes('바뀐 코드를 못 찾았습니다')));
+    assert.equal(readStamps(s4).closed, null);
+
+    // 5) 구현 도장 없음 거절
+    out.length = 0;
+    const s5 = await makeSlip(dir, 'no-impl', ['scripts/work-memo.mjs'], {withImpl: false});
+    assert.equal(await runCli(['done', basename(s5), '--no-review'], {projectDir: dir, log, runGit: fakeGit('25\t0\tscripts/work-memo.mjs\n')}), 1);
+    assert.ok(out.some((l) => l.includes('구현 도장이 없습니다')));
+    assert.equal(readStamps(s5).closed, null);
+    assert.throws(() => closeSlip(s5, {noReview: {lines: 25, testLines: 0, files: ['scripts/work-memo.mjs'], rule: 'r'}}), /구현 도장이 없습니다/);
+  });
+});

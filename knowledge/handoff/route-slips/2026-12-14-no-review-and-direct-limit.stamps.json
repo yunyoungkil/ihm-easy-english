@@ -1,0 +1,40 @@
+{
+  "slip": "2026-12-14-no-review-and-direct-limit.md",
+  "stamps": [
+    {
+      "role": "design",
+      "step": "ready",
+      "app": "claude",
+      "family": "opus",
+      "effort": "xhigh",
+      "model": "claude-opus-5-5",
+      "session": "65b16ae1-9a68-48da-8d0e-435e27750b10",
+      "at": "2026-12-14T11:32:27.589Z",
+      "via": "claude-hook"
+    },
+    {
+      "role": "implement",
+      "step": "start",
+      "app": "gemini",
+      "family": "hydrogen",
+      "effort": "high",
+      "model": "gemini-4-hydrogen-high",
+      "session": "d32b3a34-0900-49e6-94f5-d3ece60fa012",
+      "at": "2026-12-14T11:35:24.287Z",
+      "via": "gemini-hook"
+    },
+    {
+      "role": "implement",
+      "step": "start",
+      "app": "gemini",
+      "family": "hydrogen",
+      "effort": "high",
+      "model": "gemini-4-hydrogen-high",
+      "session": "2235e2b6-5173-4aeb-9b72-e7b974eed2ef",
+      "at": "2026-12-14T11:40:15.042Z",
+      "via": "gemini-hook"
+    }
+  ],
+  "review": null,
+  "closed": null
+}

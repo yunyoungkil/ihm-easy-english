@@ -16370,5 +16370,289 @@
         }
       }
     }
+  },
+  {
+    "id": "2026-12-14-chat-delegation-criteria",
+    "date": "2026-12-14",
+    "status": "applied",
+    "source": "chat",
+    "title": "대화 결정: 코드는 크기와 상관없이 맡기고(메인 직접은 30줄 이하), 따로 검사는 큰 일만(100줄·위험 코드), 맡길 쪽은 다시 채워지기 전에 버려질 몫이 큰 쪽",
+    "summary": "대표님 확정(2026-12-14 19시대): ① 코드를 고치는 일은 크기와 상관없이 두 통 규칙이 고른 쪽에 길 안내 한 장으로 맡긴다. 메인이 직접 고치는 코드는 시험을 빼고 30줄 이하·새 파일 없음뿐(넘으면 커밋 메시지에 길 안내 줄이나 \"직접 한 이유\" 줄). ② 다른 회사 새 대화 검사는 코드 100줄(시험 빼고)을 넘거나 위험 코드(훅·발행·업로드·서버·계정·돈·매일 루프)를 건드릴 때만, 작은 일은 done --no-review로 닫는다. ③ 맡길 쪽은 주간 쓴 비율이 아니라 다시 채워지기 전에 버려질 몫(남은 주간 몫 ÷ 채워지기까지 시간)이 큰 쪽. ④ 파일·기록·웹을 읽고 요약만 하는 조사는 research-run으로 창 없는 제미나이에게. ⑤ 일꾼이 도는 동안 일꾼 밖 파일은 되돌리지 않고 알림만. 예외: 명령을 그때그때 돌려 가며 원인을 찾는 디버깅·브라우저 확인은 클로드 쪽(창 없는 제미나이는 줄 전체가 같은 명령만 허락되고, 허락 밖 명령을 시도하면 대화가 빈 답으로 끝남 — test-20261214-10).",
+    "why": "12/14 실측: 최근 7일 메인 직접 코드 커밋 25개 중 31줄 넘는 것 11개가 메인(Opus) 5시간 몫을 먹었고, 클로드 검사 1번이 5시간 몫 7~17%를 씀. 검사 7번 중 지적이 나온 5번은 모두 큰 일. 고르는 규칙이 채워질 시각을 안 봐서 다음 날 04:00에 채워질 클로드 58%를 두고 6일 뒤 채워질 제미나이를 골랐음. 되돌리기 장치가 메인이 만든 길 안내를 지운 사고(bug-20261214-8).",
+    "currentAndGaps": [
+      "전: 메인이 30~100줄 코드도 직접 고침, 길 안내를 닫으려면 늘 검사 결과가 있어야 했음, 고르는 규칙은 주간 쓴 비율만 봄, 일꾼 밖 파일은 되돌림(메인 작업·뒤에서 도는 경쟁 분석 결과까지 지울 수 있음).",
+      "빈 곳: 30줄 선과 100줄 선을 사람 말로만 지키면 새기 쉬움 → 커밋 검사와 done --no-review가 코드로 잰다."
+    ],
+    "proposal": [
+      "commit-guard: 코드(시험 빼고) 30줄 넘거나 새 코드 파일이면 \"길 안내:\" 줄 또는 \"직접 한 이유:\" 줄이 있어야 저장(병합·되돌리기·골라 담기 커밋은 건너뜀).",
+      "route-slip done --no-review: 바꿀 파일에 위험 코드가 없고, 그 길 안내 커밋+아직 안 올린 변경의 코드가 100줄 이하일 때만 검사 없이 닫음.",
+      "ai-split pickEngine: (1-주간 쓴 비율)÷채워지기까지 시간(1시간 아래는 1)이 큰 쪽, 채워질 시각을 모르면 옛 규칙.",
+      "review-run·impl-run: 밖 파일 되돌리기 제거, 알림 한 줄만, 성공 판정에서 뺌.",
+      "research-run: 명령 없이 읽기·결과 파일 쓰기만(웹은 --web), 결과는 결론·확인한 사실+출처·가설·반대 근거·못 찾은 것 틀."
+    ],
+    "tradeoffs": [
+      "맡기면 길 안내 쓰기 시간이 든다 — 작은 일 여럿은 길 안내 한 장에 묶어 줄인다.",
+      "줄 수는 지운 줄까지 센다(더하기+빼기). 지우기 위주 변경도 100줄 넘으면 검사가 붙는다(3-가 127줄이 그 예).",
+      "검사를 줄이면 작은 일의 실수는 자동 시험과 메인 읽기만 잡는다 — 12/21 숫자 점검(test-20261214-13)에서 다시 본다."
+    ],
+    "relatedFiles": [
+      {
+        "path": "scripts/commit-guard.mjs",
+        "label": "메인 직접 수정 30줄 검사"
+      },
+      {
+        "path": "scripts/route-slip.mjs",
+        "label": "검사 없이 닫기(100줄·위험 코드)"
+      },
+      {
+        "path": "scripts/ai-split.mjs",
+        "label": "버려질 몫으로 고르기"
+      },
+      {
+        "path": "scripts/review-run.mjs",
+        "label": "밖 파일 알림만"
+      },
+      {
+        "path": "scripts/research-run.mjs",
+        "label": "조사 넘기기"
+      }
+    ],
+    "linkItems": [
+      {
+        "id": "direct-30-lines",
+        "label": "✅ 메인 직접 코드는 30줄 이하(넘으면 커밋 막힘)"
+      },
+      {
+        "id": "review-only-big",
+        "label": "✅ 따로 검사는 100줄·위험 코드만, 작은 일은 검사 없이 닫기"
+      },
+      {
+        "id": "pick-expiring",
+        "label": "✅ 맡길 쪽은 다시 채워지기 전에 버려질 몫이 큰 쪽"
+      },
+      {
+        "id": "no-revert",
+        "label": "✅ 일꾼 밖 파일은 되돌리지 않고 알림만"
+      },
+      {
+        "id": "research-run",
+        "label": "✅ 조사 넘기는 명령(research-run)"
+      }
+    ],
+    "suggestedLinks": [
+      {
+        "itemId": "direct-30-lines",
+        "stageId": "S_REVIEW"
+      },
+      {
+        "itemId": "review-only-big",
+        "stageId": "S_REVIEW"
+      },
+      {
+        "itemId": "pick-expiring",
+        "stageId": "S_REVIEW"
+      },
+      {
+        "itemId": "no-revert",
+        "stageId": "S_REVIEW"
+      },
+      {
+        "itemId": "research-run",
+        "stageId": "S_REVIEW"
+      }
+    ],
+    "mindmapMd": "# 12/14 맡기기 기준\n## 문제\n- 메인이 30~100줄도 직접 고침\n- 작은 일도 검사 기다림\n- 채워질 시각을 안 보고 고름\n- 밖 파일 되돌리기가 길 안내를 지움\n## 결정\n- 코드는 크기 상관없이 맡김\n  - 메인 직접은 30줄 이하\n- 검사는 100줄·위험 코드만\n- 버려질 몫이 큰 쪽에 맡김\n- 조사는 research-run\n- 밖 파일은 알림만\n## 예외\n- 디버깅·브라우저 확인은 클로드 쪽\n## 다시 보기\n- 12/21 1주 숫자 점검",
+    "comments": {},
+    "appliedItems": {
+      "direct-30-lines": {
+        "state": "active",
+        "note": "메인이 직접 고치는 코드는 시험 빼고 30줄 이하·새 코드 파일 없음. 넘으면 커밋 메시지에 \"길 안내:\" 줄 또는 \"직접 한 이유:\" 줄이 있어야 저장된다",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/commit-guard.test.mjs",
+              "has": "findDirectCodeOverLimit: 30줄 넘거나 새 코드 파일이면 길 안내·직접 한 이유 줄이 있어야 통과한다"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/commit-guard.mjs",
+            "has": "export const DIRECT_CODE_MAX_LINES = 30"
+          },
+          {
+            "path": "CLAUDE.md",
+            "has": "시험 파일을 빼고 30줄 이하·새 파일 없음"
+          },
+          {
+            "path": "AGENTS.md",
+            "has": "메인은 설계·대조·기록과 30줄 이하(시험 빼고) 수정만 하고"
+          }
+        ],
+        "stageBody": [
+          {
+            "stage": "S_REVIEW",
+            "has": "scripts/commit-guard.mjs"
+          }
+        ],
+        "verify": {
+          "kind": "real",
+          "evidence": "2026-12-14 20:5x 임시 저장소에 실제 커밋 검사 훅을 걸고 새 코드 파일을 이유 줄 없이 커밋 → \"[메인 직접 수정 30줄 넘음]\"으로 막힘(종료 1), \"직접 한 이유:\" 줄을 넣자 저장됨. 길 안내 3-나 커밋 자체가 \"길 안내:\" 줄로 통과."
+        }
+      },
+      "review-only-big": {
+        "state": "active",
+        "note": "다른 회사 새 대화 검사는 코드 100줄(시험 빼고, 더하기+빼기)을 넘거나 위험 코드를 건드릴 때만. 그 밖은 메인이 읽고 자동 시험 통과 뒤 npm run route -- done <길 안내> --no-review",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/route-slip.test.mjs",
+              "has": "done --no-review: 작은 일 통과(closed.noReview) · 위험 파일/120줄/0줄/구현 도장 없음 거절"
+            },
+            {
+              "path": "scripts/tests/route-slip.test.mjs",
+              "has": "isRiskPath · isTestPath · isCodePath"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/route-slip.mjs",
+            "has": "export const NO_REVIEW_MAX_LINES = 100"
+          },
+          {
+            "path": "CLAUDE.md",
+            "has": "따로 검사는 큰 일만 (2026-12-14 대표님 확정)"
+          }
+        ],
+        "stageBody": [
+          {
+            "stage": "S_REVIEW",
+            "has": "scripts/route-slip.mjs"
+          }
+        ],
+        "verify": {
+          "kind": "pending",
+          "memo": "test-20261214-12"
+        }
+      },
+      "pick-expiring": {
+        "state": "active",
+        "note": "맡길 쪽은 (1-주간 쓴 비율)÷다시 채워지기까지 시간이 큰 쪽. 5시간 80%·주간 남은 25% 빼기와 검사는 반대 회사는 그대로, 채워질 시각을 모르면 옛 규칙",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/ai-split.test.mjs",
+              "has": "pickEngine(시간당 남는 몫): 다시 채워지기 전에 버려질 몫이 큰 쪽을 먼저 고른다"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/ai-split.mjs",
+            "has": "다시 채워지기 전 시간당 남는 몫"
+          },
+          {
+            "path": "CLAUDE.md",
+            "has": "다시 채워지기 전에 버려질 몫이 큰 쪽"
+          },
+          {
+            "path": ".agents/rules/gemini-only.md",
+            "has": "다시 채워지기 전에 버려질 몫이 큰 쪽"
+          }
+        ],
+        "stageBody": [
+          {
+            "stage": "S_REVIEW",
+            "has": "scripts/ai-split.mjs"
+          }
+        ],
+        "verify": {
+          "kind": "real",
+          "evidence": "2026-12-14 20:2x 실제 저장된 두 통 값(output/ai-split/tanks.json, 클로드 5시간만 30%로 낮춤)으로 pickEngine → \"구현 → 클로드 … 다시 채워지기 전 시간당 남는 몫 클로드 7.2% · 제미나이 0.6%\". 지금 화면은 클로드 5시간 84%라 제미나이(빼기 규칙 그대로)."
+        }
+      },
+      "no-revert": {
+        "state": "active",
+        "note": "구현·검사 일꾼이 도는 동안 저장소에서 일꾼 밖으로 바뀐 파일은 되돌리거나 지우지 않고 알림 한 줄만, 성공 판정에서 뺀다(메인은 파일 이름을 하나씩 지정해 커밋)",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/review-run.test.mjs",
+              "has": "runReview 제미나이 길: 일꾼 밖에서 파일이 바뀌어도 되돌리거나 지우지 않고 알림만 찍고"
+            },
+            {
+              "path": "scripts/tests/impl-run.test.mjs",
+              "has": "runImpl ⑤: 일꾼 밖에서 파일이 바뀌어도 되돌리거나 지우지 않고 알림만 찍고"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/review-run.mjs",
+            "has": "일꾼 밖에서 바뀐 파일(되돌리지 않음"
+          },
+          {
+            "path": "scripts/impl-run.mjs",
+            "has": "일꾼 밖에서 바뀐 파일(되돌리지 않음"
+          }
+        ],
+        "stageBody": [
+          {
+            "stage": "S_REVIEW",
+            "has": "scripts/impl-run.mjs"
+          }
+        ],
+        "verify": {
+          "kind": "real",
+          "evidence": "2026-12-14 20:43 길 안내 3-나 impl-run 실전: 일꾼이 도는 동안 메인이 고친 CLAUDE.md·.agents/rules/gemini-only.md·scripts/workflow-map.mjs가 \"⚠ 일꾼 밖에서 바뀐 파일(되돌리지 않음…\" 알림으로만 뜨고 내용이 그대로 남음(종료 0)."
+        }
+      },
+      "research-run": {
+        "state": "active",
+        "note": "파일·기록·웹을 읽고 요약만 하면 되는 조사는 npm run research-run -- --question=\"…\" [--files=…] [--web]로 창 없는 제미나이에게 넘기고, 메인은 결론과 핵심 사실 2~3개만 대조한다",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/research-run.test.mjs",
+              "has": "sectionText · checkResearchResult: 통과 / 머리글 빠짐·순서 / 결론 4줄 / 출처 없는 사실 / 멈춤 보고"
+            },
+            {
+              "path": "scripts/tests/research-run.test.mjs",
+              "has": "buildGeminiResearchSettings · Args: --web 유무에 따른 권한"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/research-run.mjs",
+            "has": "export function checkResearchResult"
+          },
+          {
+            "path": "package.json",
+            "has": "\"research-run\": \"node scripts/research-run.mjs\""
+          },
+          {
+            "path": "CLAUDE.md",
+            "has": "npm run research-run -- --question="
+          }
+        ],
+        "stageBody": [
+          {
+            "stage": "S_REVIEW",
+            "has": "scripts/research-run.mjs"
+          }
+        ],
+        "verify": {
+          "kind": "pending",
+          "memo": "test-20261214-11"
+        }
+      }
+    }
   }
 ]

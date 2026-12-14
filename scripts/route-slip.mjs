@@ -4,10 +4,11 @@
 //   node scripts/route-slip.mjs stamp <길 안내> --role=<design|implement|review>
 //   node scripts/route-slip.mjs handoff <길 안내> --to=<implement|review> [--tokens=both|gemini-out|claude-out] [--app=claude|gemini]
 //   node scripts/route-slip.mjs review-done <길 안내> --findings=N --design=a --impl=b
-//   node scripts/route-slip.mjs done <길 안내>
+//   node scripts/route-slip.mjs done <길 안내> [--no-review]
 //   node scripts/route-slip.mjs list
 //   node scripts/route-slip.mjs report [<길 안내>]
 // 도장을 쓰는 명령은 만들지 않는다. 도장은 문지기 장치(8B)만 writeStamp로 쓴다.
+import {spawnSync} from 'node:child_process';
 import {existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
 import {basename, dirname, isAbsolute, join, resolve} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
@@ -224,12 +225,154 @@ export function recordReview(slipPath, {findings, design, impl, at}) {
   return doc;
 }
 
-export function closeSlip(slipPath, {at} = {}) {
+export function closeSlip(slipPath, {at, noReview} = {}) {
   const doc = readStamps(slipPath);
-  if (!doc.review) throw new Error('검사 결과가 없습니다');
-  doc.closed = {at: at ?? new Date().toISOString()};
+  if (noReview) {
+    const stamps = Array.isArray(doc.stamps) ? doc.stamps : [];
+    if (!stamps.some((s) => s?.role === 'implement')) throw new Error('구현 도장이 없습니다');
+    doc.closed = {at: at ?? new Date().toISOString(), noReview};
+  } else {
+    if (!doc.review) throw new Error('검사 결과가 없습니다');
+    doc.closed = {at: at ?? new Date().toISOString()};
+  }
   saveDoc(slipPath, doc);
   return doc;
+}
+
+// ───────── 검사 없이 닫기 기준(2026-12-14 대표님 결정 ②) ─────────
+
+export const NO_REVIEW_MAX_LINES = 100; // allow-literal: 대표님 12/14 결정
+export const RISK_PATH_RES = [
+  /^\.githooks\//,
+  /^\.claude\//,
+  /^\.gemini\//,
+  /^scripts\/(commit-guard|model-gate|agent-concurrency-guard|pc-sync)\.mjs$/,
+  /hook/i,
+  /publish|upload|studio|oauth|token|adsense|payment|billing/i,
+  /^scripts\/blog\//,
+  /server\.mjs$/,
+  /daily-loop/,
+];
+
+const normPath = (p) => String(p ?? '').replace(/\\/g, '/').replace(/^\.\//, '').trim();
+export const isRiskPath = (path) => {
+  const norm = normPath(path);
+  return Boolean(norm) && RISK_PATH_RES.some((re) => re.test(norm));
+};
+
+const TEST_PATH_RE = /(?:^scripts\/tests\/|\.test\.(?:mjs|js)$)/;
+const CODE_PATH_RE = /\.(?:mjs|js|cjs|ts|py|ps1|sh|bat|cmd)$/i;
+export const isTestPath = (path) => TEST_PATH_RE.test(normPath(path));
+export const isCodePath = (path) => CODE_PATH_RE.test(normPath(path));
+
+function parseNumstat(output) {
+  const rows = [];
+  for (const raw of String(output ?? '').split(/\r?\n/)) {
+    if (!raw.trim()) continue;
+    const parts = raw.split('\t');
+    if (parts.length < 3) continue;
+    if (parts[0] === '-' || parts[1] === '-') continue;
+    const added = Number(parts[0]) || 0;
+    const deleted = Number(parts[1]) || 0;
+    const path = normPath(parts.slice(2).join('\t'));
+    if (path) rows.push({path, added, deleted});
+  }
+  return rows;
+}
+
+function countFileLines(fullPath) {
+  const buf = readFileSync(fullPath);
+  if (buf.includes(0)) return 0; // 이진 파일은 0
+  const text = buf.toString('utf8');
+  if (!text) return 0;
+  return text.split(/\r?\n/).length - (text.endsWith('\n') ? 1 : 0);
+}
+
+function defaultRunGit(projectDir) {
+  return (args) => {
+    const res = spawnSync('git', ['-c', 'core.quotePath=false', ...args], {
+      cwd: projectDir,
+      encoding: 'utf8',
+      maxBuffer: 64 * 1024 * 1024,
+    });
+    if (res.error) throw res.error;
+    if (res.status !== 0) throw new Error((res.stderr || '').trim() || `git ${args[0]} failed`);
+    return res.stdout ?? '';
+  };
+}
+
+/**
+ * 길 안내 한 장이 바꾼 코드·시험 줄 수를 센다.
+ * ① "길 안내: <slipRel>" 커밋들의 numstat ② HEAD 대비 아직 안 올린 변경 ③ git이 모르는 새 파일.
+ * 코드 파일만 세고 시험 파일은 testLines로 따로, 문서·JSON·이진 파일(-)은 빼고 센다.
+ */
+export function measureSlipChange({slipRel, files = [], runGit, projectDir = REPO_DIR} = {}) {
+  const execGit = typeof runGit === 'function' ? runGit : defaultRunGit(projectDir);
+  const normSlip = normPath(slipRel);
+  const fileList = [...new Set((Array.isArray(files) ? files : []).map(normPath).filter(Boolean))];
+
+  let logOut = '';
+  if (normSlip) {
+    try {
+      logOut = execGit(['log', '--format=%H', '-F', `--grep=길 안내: ${normSlip}`]);
+    } catch (e) {
+      if (typeof runGit === 'function' || !/not a git repository|does not have any commits/i.test(e.message)) throw e;
+    }
+  }
+  const commits = String(logOut ?? '').split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+
+  let lines = 0;
+  let testLines = 0;
+  const codeFiles = [];
+  const tally = (path, count) => {
+    if (!isCodePath(path) || count <= 0) return;
+    if (isTestPath(path)) {
+      testLines += count;
+    } else {
+      lines += count;
+      if (!codeFiles.includes(path)) codeFiles.push(path);
+    }
+  };
+
+  for (const hash of commits) {
+    const showOut = execGit(['show', '--numstat', '--format=', hash]);
+    for (const row of parseNumstat(showOut)) tally(row.path, row.added + row.deleted);
+  }
+
+  if (fileList.length > 0) {
+    let diffOut = '';
+    try {
+      diffOut = execGit(['diff', '--numstat', 'HEAD', '--', ...fileList]);
+    } catch (e) {
+      if (typeof runGit !== 'function' && /bad revision 'HEAD'|ambiguous argument 'HEAD'/i.test(e.message)) {
+        diffOut = execGit(['diff', '--numstat', '--cached', '--', ...fileList]);
+      } else if (typeof runGit === 'function' || !/not a git repository/i.test(e.message)) {
+        throw e;
+      }
+    }
+    for (const row of parseNumstat(diffOut)) tally(row.path, row.added + row.deleted);
+
+    let untrackedOut = '';
+    let gitRepoAvailable = true;
+    try {
+      untrackedOut = execGit(['ls-files', '--others', '--exclude-standard', '--', ...fileList]);
+    } catch (e) {
+      if (typeof runGit !== 'function' && /not a git repository/i.test(e.message)) {
+        gitRepoAvailable = false;
+      } else {
+        throw e;
+      }
+    }
+    const untracked = gitRepoAvailable
+      ? String(untrackedOut ?? '').split(/\r?\n/).map(normPath).filter(Boolean)
+      : fileList;
+    for (const rel of untracked) {
+      const full = join(projectDir, rel);
+      if (existsSync(full)) tally(rel, countFileLines(full));
+    }
+  }
+
+  return {lines, testLines, codeFiles, commits};
 }
 
 export function listSlips(projectDir = REPO_DIR) {
@@ -367,7 +510,7 @@ function reportLine(name, rep) {
   return `${name} · 설계→준비 ${v(rep.minutesDesignToReady, '분')} · 준비→구현 ${v(rep.minutesReadyToImplement, '분')} · 구현→검사 ${v(rep.minutesImplementToReview, '분')} · 구현 ${rep.implementCount}번 · 검사 지적 ${v(rep.findings)}건(설계 탓 ${v(rep.design)} · 구현 탓 ${v(rep.impl)})`;
 }
 
-export async function runCli(argv, {projectDir = REPO_DIR, log = console.log, now = () => Date.now()} = {}) {
+export async function runCli(argv, {projectDir = REPO_DIR, log = console.log, now = () => Date.now(), runGit} = {}) {
   const [cmd, ...rest] = argv;
   const {pos, opt} = parseArgs(rest);
   try {
@@ -419,6 +562,34 @@ export async function runCli(argv, {projectDir = REPO_DIR, log = console.log, no
     }
     if (cmd === 'done') {
       const slip = resolveSlip(pos[0], projectDir);
+      if (opt['no-review'] === 'true') {
+        const slipRel = relOf(slip, projectDir);
+        const files = pickChangeableFiles(readFileSync(slip, 'utf8'));
+        const riskFiles = files.filter(isRiskPath);
+        if (riskFiles.length > 0) {
+          log(`위험 코드라 다른 회사 검사가 필요합니다: ${riskFiles.join(', ')} — npm run review-run -- ${slipRel}`);
+          return 1;
+        }
+        const {lines, testLines, codeFiles} = measureSlipChange({slipRel, files, runGit, projectDir});
+        if (lines === 0) {
+          log('바뀐 코드를 못 찾았습니다 — 커밋 메시지에 "길 안내: <경로>" 줄이 있는지, 아직 안 올린 변경이 있는지 확인');
+          return 1;
+        }
+        if (lines > NO_REVIEW_MAX_LINES) {
+          log(`코드 ${lines}줄(시험 빼고)이라 다른 회사 검사가 필요합니다(${NO_REVIEW_MAX_LINES}줄 넘음)`);
+          return 1;
+        }
+        closeSlip(slip, {
+          noReview: {
+            lines,
+            testLines,
+            files: codeFiles,
+            rule: '2026-12-14 대표님: 100줄 이하·위험 코드 없음',
+          },
+        });
+        log(`검사 없이 닫았습니다: 코드 ${lines}줄(시험 ${testLines}줄 따로)·위험 코드 없음`);
+        return 0;
+      }
       closeSlip(slip, {});
       log(`길 안내를 닫았습니다: ${basename(slip)}`);
       return 0;
@@ -435,7 +606,7 @@ export async function runCli(argv, {projectDir = REPO_DIR, log = console.log, no
       for (const name of targets) log(reportLine(name, buildReport(readStamps(join(projectDir, SLIP_DIR, name)))));
       return 0;
     }
-    log('명령: new · ready · stamp · handoff · review-done · done · list · report');
+    log('명령: new · ready · stamp · handoff · review-done · done <길 안내> [--no-review] · list · report');
     return cmd ? 1 : 0;
   } catch (e) {
     log(e.message);

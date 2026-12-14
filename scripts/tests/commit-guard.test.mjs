@@ -13,6 +13,7 @@ import {
   findMissingDiscussionPlans, findMissingDiscussionComments, findBadDiscussionMindmaps, findAiPairProblems, touchesAiPair,
   resolveCommittedContent, findMissingStagedImports, findUnstagedCodeDirty, collectLocalImportTargets,
   findStampProblems, findLowerModelSlipProblems, findBrokenChecksForStaged, findSignatureModelProblems, signatureFor,
+  DIRECT_CODE_MAX_LINES, findDirectCodeOverLimit,
 } from '../commit-guard.mjs';
 import {loadTiers} from '../model-stamp.mjs';
 
@@ -533,4 +534,54 @@ test('이 저장소의 정상 커밋 모양은 새 검사에 안 막힌다: Sonn
   const normal = 'feat(ai-pair): 묶음 2\n\n길 안내: knowledge/handoff/route-slips/2026-12-11-par-2-gemini-fill.md\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n';
   assert.deepEqual(findSignatureModelProblems(normal, opus, {now}), []);
   assert.deepEqual(findSignatureModelProblems('자동 인수인계: 커밋 기록\n', opus, {now}), []);
+});
+
+// ---- 메인 직접 수정 30줄·새 코드 파일 제한 (2026-12-14 대표님 결정 ①) -------------------------------------------------
+
+test('findDirectCodeOverLimit: 30줄 넘거나 새 코드 파일이면 길 안내·직접 한 이유 줄이 있어야 통과한다', () => {
+  assert.equal(DIRECT_CODE_MAX_LINES, 30);
+  const plainMsg = 'fix: 작은 수정\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n';
+  const slipMsg = `${plainMsg}길 안내: knowledge/handoff/route-slips/2026-12-14-x.md\n`;
+  const reasonMsg = `${plainMsg}직접 한 이유: 급한 서버 장애 복구\n`;
+
+  // 1) 코드 31줄 · 길 안내 줄 없음 → 문제 1
+  const over31 = [{path: 'scripts/work-memo.mjs', added: 20, deleted: 11, status: 'M'}];
+  const p1 = findDirectCodeOverLimit(plainMsg, over31);
+  assert.equal(p1.length, 1);
+  assert.match(p1[0], /\[메인 직접 수정 30줄 넘음\] 코드 31줄\(시험 빼고\)·새 코드 파일 0개/);
+
+  // 2) 같은 커밋 + 길 안내 줄 → 0
+  assert.deepEqual(findDirectCodeOverLimit(slipMsg, over31), []);
+
+  // 3) 같은 커밋 + 직접 한 이유 줄 → 0 (너무 짧거나 주석 줄은 거절)
+  assert.deepEqual(findDirectCodeOverLimit(reasonMsg, over31), []);
+  assert.equal(findDirectCodeOverLimit(`${plainMsg}직접 한 이유: x\n`, over31).length, 1);
+  assert.equal(findDirectCodeOverLimit(`${plainMsg}# 직접 한 이유: 주석 안\n`, over31).length, 1);
+
+  // 4) 시험 파일만 300줄(새 파일 포함) → 0
+  assert.deepEqual(findDirectCodeOverLimit(plainMsg, [{path: 'scripts/tests/x.test.mjs', added: 300, deleted: 0, status: 'A'}]), []);
+
+  // 5) 새 코드 파일 5줄 → 문제 1
+  const new5 = [{path: 'scripts/new-helper.mjs', added: 5, deleted: 0, status: 'A'}];
+  const p5 = findDirectCodeOverLimit(plainMsg, new5);
+  assert.equal(p5.length, 1);
+  assert.match(p5[0], /코드 5줄\(시험 빼고\)·새 코드 파일 1개/);
+
+  // 6) 코드 30줄 정확히 → 0
+  assert.deepEqual(findDirectCodeOverLimit(plainMsg, [{path: 'scripts/work-memo.mjs', added: 20, deleted: 10, status: 'M'}]), []);
+
+  // 7) 문서·JSON만 500줄 → 0
+  assert.deepEqual(findDirectCodeOverLimit(plainMsg, [
+    {path: 'knowledge/now.md', added: 300, deleted: 0, status: 'A'},
+    {path: 'data/youtube/catalog.json', added: 200, deleted: 0, status: 'M'},
+  ]), []);
+
+  // 8) noReview 마감이 담긴 도장 파일은 구현 도장이 있으면 findStampProblems 통과
+  const noRevDoc = {
+    slip: '2026-12-11-zz.md',
+    stamps: [stampRow('design', 'opus', 'xhigh', 'D-1', {step: 'ready'}), stampRow('implement', 'hydrogen', 'high', 'I-1', {app: 'gemini'})],
+    review: null,
+    closed: {at: '2026-12-14T12:00:00.000Z', noReview: {lines: 40, testLines: 20, files: ['scripts/a.mjs']}},
+  };
+  assert.deepEqual(findStampProblems([STAMP_REL], (rel) => (rel === STAMP_REL ? noRevDoc : null), stampTiers), []);
 });

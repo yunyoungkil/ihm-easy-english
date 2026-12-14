@@ -12,7 +12,7 @@
 
 import {execFileSync, execFile, spawn} from 'node:child_process';
 import {existsSync, readFileSync, writeFileSync} from 'node:fs';
-import {dirname, join, posix} from 'node:path';
+import {dirname, isAbsolute, join, posix, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {auditGovernance} from './lint-knowledge.mjs';
 import {checkAiPair} from './ai-pair-ledger.mjs';
@@ -225,7 +225,8 @@ export function findStampProblems(stagedPaths = [], readJson = () => null, tiers
     const reviews = doc.stamps.filter((s) => s?.role === 'review');
     if (reviews.some((s) => builders.includes(s.session))) add('검사를 설계·구현한 대화창에서 했습니다');
     if (doc.review && reviews.length === 0) add('검사 결과(review)는 있는데 검사 도장이 없습니다');
-    if (doc.closed && !doc.review) add('마감(closed)했는데 검사 결과(review)가 없습니다');
+    if (doc.closed && !doc.review && !doc.closed.noReview) add('마감(closed)했는데 검사 결과(review)가 없습니다');
+    if (doc.closed?.noReview && !doc.stamps.some((s) => s?.role === 'implement')) add('검사 없이 마감(noReview)했는데 구현 도장이 없습니다');
   }
   return problems;
 }
@@ -253,6 +254,56 @@ export function findLowerModelSlipProblems(message, stagedPaths = [], readStamps
   }
   if (slipRel && ['implemented', 'reviewed', 'closed'].includes(status)) return [];
   return [`아래 모델(${sigName})이 코드를 바꾼 커밋은 길 안내가 있어야 합니다 — 커밋 메시지에 "길 안내: knowledge/handoff/route-slips/<파일>.md" 줄을 넣고, 그 길 안내에 설계 완료·구현 도장이 있어야 합니다(지금: ${status ?? '없음'}).`];
+}
+
+export const DIRECT_CODE_MAX_LINES = 30; // allow-literal: 대표님 12/14 결정
+const DIRECT_REASON_LINE_RE = /^직접 한 이유:\s*\S.{3,}/m;
+const isDirectCheckedCode = (path) => {
+  const norm = String(path ?? '').replace(/\\/g, '/').replace(/^\.\//, '');
+  if (/^scripts\/tests\//.test(norm)) return false;
+  return /^scripts\/.*\.(?:mjs|js|cjs)$/.test(norm) || /^\.githooks\//.test(norm);
+};
+
+/**
+ * 메인이 직접 고치는 코드는 시험을 빼고 30줄 이하·새 코드 파일 없음뿐이다(2026-12-14 대표님 결정 ①).
+ * rows = [{path, added, deleted, status}]. 30줄을 넘거나 새 코드 파일이 있으면
+ * "길 안내: <경로>" 또는 "직접 한 이유: …" 줄이 있어야 저장된다.
+ */
+export function findDirectCodeOverLimit(message, rows = []) {
+  let lines = 0;
+  let newFiles = 0;
+  for (const r of Array.isArray(rows) ? rows : []) {
+    if (!isDirectCheckedCode(r?.path)) continue;
+    lines += (Number(r.added) || 0) + (Number(r.deleted) || 0);
+    if (r.status === 'A') newFiles += 1;
+  }
+  if (lines <= DIRECT_CODE_MAX_LINES && newFiles === 0) return [];
+  const body = String(message ?? '').split(/\r?\n/).filter((l) => !l.startsWith('#')).join('\n');
+  if (SLIP_LINE_RE.test(body) || DIRECT_REASON_LINE_RE.test(body)) return [];
+  return [`[메인 직접 수정 ${DIRECT_CODE_MAX_LINES}줄 넘음] 코드 ${lines}줄(시험 빼고)·새 코드 파일 ${newFiles}개 — 길 안내 한 장으로 맡기고 커밋 메시지에 "길 안내: knowledge/handoff/route-slips/<파일>.md" 줄을 넣거나, 메인이 꼭 해야 했으면 "직접 한 이유: …" 한 줄(2026-12-14 대표님 결정)`];
+}
+
+function parseCachedDiffRows(numstatOut, statusOut) {
+  const statusByPath = new Map();
+  for (const raw of String(statusOut ?? '').split(/\r?\n/)) {
+    if (!raw.trim()) continue;
+    const tab = raw.indexOf('\t');
+    if (tab < 0) continue;
+    const status = raw.slice(0, tab).trim();
+    const path = raw.slice(tab + 1).trim().replace(/\\/g, '/');
+    if (path) statusByPath.set(path, status);
+  }
+  const rows = [];
+  for (const raw of String(numstatOut ?? '').split(/\r?\n/)) {
+    if (!raw.trim()) continue;
+    const parts = raw.split('\t');
+    if (parts.length < 3) continue;
+    const added = parts[0] === '-' ? 0 : (Number(parts[0]) || 0);
+    const deleted = parts[1] === '-' ? 0 : (Number(parts[1]) || 0);
+    const path = parts.slice(2).join('\t').trim().replace(/\\/g, '/');
+    if (path) rows.push({path, added, deleted, status: statusByPath.get(path) ?? 'M'});
+  }
+  return rows;
 }
 
 // ---- 3-3) 서명과 실제 모델 대조 (2026-12-11 논의 2026-12-11-plan-ai-parity-takeover 묶음 2-5) ----------------
@@ -1143,13 +1194,31 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
       };
       lowerProblems = findLowerModelSlipProblems(message, stagedNow, readStampsDoc);
     } catch { /* 목록을 못 읽으면 이 검사만 건너뛴다 */ }
+    // 메인이 직접 고친 코드가 시험을 빼고 30줄을 넘거나 새 코드 파일이 있으면 길 안내 줄 또는 직접 한 이유를 본다(2026-12-14 대표님 결정 ①).
+    // 지금 커밋하는 저장소(작업 폴더)를 본다: 시험이 만든 임시 저장소 커밋이 진짜 저장소에 담긴 변경으로 판정받지 않게(서명 검사와 같은 이유).
+    let directProblems = [];
+    try {
+      const here = process.cwd();
+      const gitHere = (args) => execFileSync('git', ['-c', 'core.quotePath=false', ...args], {cwd: here, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024}); // allow-literal: git 출력 상한(위 git 도우미와 같음)
+      const rawGitDir = gitHere(['rev-parse', '--git-dir']).trim();
+      const gitDir = isAbsolute(rawGitDir) ? rawGitDir : resolve(here, rawGitDir);
+      const skipMerge = ['MERGE_HEAD', 'CHERRY_PICK_HEAD', 'REVERT_HEAD', 'rebase-merge', 'rebase-apply']
+        .some((name) => existsSync(join(gitDir, name)));
+      if (!skipMerge) {
+        const rows = parseCachedDiffRows(
+          gitHere(['diff', '--cached', '--numstat', '--no-renames']),
+          gitHere(['diff', '--cached', '--name-status', '--no-renames']),
+        );
+        directProblems = findDirectCodeOverLimit(message, rows);
+      }
+    } catch { /* 이 검사만 건너뛴다 */ }
     // 커밋 명령 직전에 문지기가 적은 실제 모델 쪽지와 서명을 맞춰 본다(2026-12-11 묶음 2-5). 쪽지를 못 읽으면 이 검사만 건너뛴다.
     // 쪽지는 지금 커밋하는 저장소(작업 폴더 기준)의 git 폴더에서 찾는다: 시험이 만든 임시 저장소가 진짜 저장소의 쪽지로 판정받지 않게.
     let signatureProblems = [];
     try {
       signatureProblems = findSignatureModelProblems(message, readCommitModelNote(commitModelNotePath(process.cwd())));
     } catch { /* 이 검사만 건너뛴다 */ }
-    const code = report('커밋 메시지 검사', [...checkCommitMessage(message), ...lowerProblems, ...signatureProblems]);
+    const code = report('커밋 메시지 검사', [...checkCommitMessage(message), ...lowerProblems, ...directProblems, ...signatureProblems]);
     // 통과한 커밋에는 끝에 "PC: 컴퓨터 이름"을 붙인다(2026-12-06 PC 맥락 잇기 ④): 다른 PC의 브리핑·지도가 누가 한 일인지 안다.
     if (code === 0) { try { writeFileSync(msgFile, addPcTrailer(message), 'utf8'); } catch { /* 못 붙여도 커밋은 막지 않는다 */ } }
     process.exit(code);

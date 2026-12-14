@@ -51,7 +51,8 @@ test('실제 커밋 검사 훅이 PC 이름을 붙이고, git 기록에서 PC·�
     mkdirSync(join(base, 'scripts'));
     writeFileSync(join(base, 'scripts', 'daily-loop.mjs'), 'x\n');
     git(base, 'add', 'scripts/daily-loop.mjs');
-    git(base, 'commit', '-q', '-m', '새벽 루프 고침\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>');
+    // 새 코드 파일 커밋이라 메인 직접 수정 검사(12/14)를 지나도록 "직접 한 이유" 줄을 넣는다 — 이 시험은 PC 이름 붙이기만 본다
+    git(base, 'commit', '-q', '-m', '새벽 루프 고침\n\n직접 한 이유: PC 이름 붙이기 시험용 커밋\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>');
     const msg = git(base, 'log', '-1', '--format=%B');
     assert.match(msg, /^PC: \S+/m, msg);
     const commits = parseGitLog(git(base, ...gitLogArgs('2000-01-01T00:00:00Z')));

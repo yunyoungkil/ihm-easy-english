@@ -239,10 +239,10 @@
       "sourceTag": "조사탭-롱폼-최근"
     },
     "latest": {
-      "date": "2026-12-10",
-      "views": 130000,
-      "viewsText": "13만회",
-      "multiplier": 14,
+      "date": "2026-12-14",
+      "views": 140000,
+      "viewsText": "14만회",
+      "multiplier": 16,
       "capped": false,
       "sourceTag": "조사탭-롱폼-최근"
     }

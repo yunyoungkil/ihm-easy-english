@@ -112,6 +112,36 @@
       "pending": 7,
       "deleted": 1,
       "broken": []
+    },
+    {
+      "at": "2026-12-11T02:51:34.151Z",
+      "pc": "DESKTOP-GPI3LM1",
+      "files": 7,
+      "saved": 0,
+      "updated": 31,
+      "pending": 49,
+      "deleted": 7,
+      "broken": []
+    },
+    {
+      "at": "2026-12-12T02:37:35.132Z",
+      "pc": "DESKTOP-GPI3LM1",
+      "files": 6,
+      "saved": 0,
+      "updated": 21,
+      "pending": 42,
+      "deleted": 6,
+      "broken": []
+    },
+    {
+      "at": "2026-12-14T02:42:03.355Z",
+      "pc": "DESKTOP-GPI3LM1",
+      "files": 6,
+      "saved": 0,
+      "updated": 20,
+      "pending": 42,
+      "deleted": 6,
+      "broken": []
     }
   ]
 }

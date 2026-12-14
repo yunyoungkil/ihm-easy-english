@@ -50,3 +50,28 @@ test('지도의 "쓰는 곳"은 실제로 있고, 그 데이터를 실제로 읽
   }
   assert.deepEqual(problems, []);
 });
+
+// 3) 아직 파일이 생기지 않았어도, 지도 단계에 적었거나 자동 올리기 목록에 넣은 data/youtube 파일은 미리 지도에 있어야 한다.
+//    (2026-12-14: briefing-collect.json을 코드·지도 단계에만 적고 커밋한 뒤, 실제 실행으로 파일이 생기자 지도 Y1이 '소비 지도 미등록'으로 빨간불 — 시험은 그때 디스크에 없어서 못 잡았다)
+test('지도 단계·자동 올리기 목록에 적은 data/youtube 파일은 파일이 생기기 전에도 소비 지도에 있다', async () => {
+  const {WORKFLOW_STAGES, parseConsumptionMapRows} = await import('../workflow-map.mjs');
+  const {BRIEFING_COLLECT_FILES, SHARED_RECORD_FILES} = await import('../owner-write-push.mjs');
+  const keys = new Set(parseConsumptionMapRows(readFileSync(mapPath, 'utf8')).map((r) => r.key));
+  const topName = (p) => {
+    const m = /^data\/youtube\/([^/]+)\/?/.exec(String(p || ''));
+    return m ? m[1] : null;
+  };
+  const declared = new Set();
+  for (const s of WORKFLOW_STAGES) {
+    for (const it of [...(s.dataInputs || []), ...(s.dataOutputs || [])]) {
+      const n = topName(it.path);
+      if (n) declared.add(n);
+    }
+  }
+  for (const p of [...BRIEFING_COLLECT_FILES, ...SHARED_RECORD_FILES]) {
+    const n = topName(p);
+    if (n) declared.add(n);
+  }
+  const missing = [...declared].filter((n) => !keys.has(n) && !keys.has(`${n}/`));
+  assert.deepEqual(missing, [], `소비 지도(knowledge/data-consumption-map.md)에 줄이 없는 data/youtube 이름: ${missing.join(', ')}`);
+});

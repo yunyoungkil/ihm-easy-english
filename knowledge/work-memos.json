@@ -3533,6 +3533,30 @@
           "at": "2026-12-14T14:36:57+09:00"
         }
       ]
+    },
+    {
+      "id": "bug-20261214-5",
+      "kind": "bug",
+      "title": "지도 빨간불: 새 데이터 파일(오늘 브리핑 수집 끝 표시 briefing-collect.json)이 소비 지도에 미등록",
+      "detail": "12/14 두 PC 묶음 2에서 data/youtube/briefing-collect.json을 코드·지도 단계에만 적고 소비 지도(knowledge/data-consumption-map.md)에 안 적음. 실제 실행으로 파일이 생기자 지도 Y1이 고장(소비 지도 미등록 1개). 제미나이 새 대화가 브리핑에서 먼저 발견",
+      "stageIds": [
+        "Y1"
+      ],
+      "createdAt": "2026-12-14T14:48:23+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "원인은 시험이 디스크에 있는 파일만 봐서 커밋 때는 못 잡은 것. 소비 지도에 줄 추가 + 지도 단계·자동 올리기 목록에 적은 이름도 미리 등록돼 있어야 하는 시험 추가(5분 안팎)",
+          "by": "AI",
+          "at": "2026-12-14T14:48:23+09:00"
+        }
+      ]
     }
   ],
   "todoComments": {

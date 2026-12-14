@@ -55,10 +55,11 @@
   - ⑤ 흐름 개선 메모함·적정선 점검·검수 3대 편향 금지 — 흐름 개선은 메모함에 먼저 적고(동결 기간 준수), AI 자기 진화 제안은 3중 브레이크(3건 상한·수치 근거·동결 꼬리표)를 지키며, 구현 전 과잉 구축 적정선을 점검하고 완성 검수 시 억지 제안을 금지한다 [S_REVIEW] ✅ `scripts/tests/organic-engine.test.mjs` · 👤 아이디어 의도·적정선 판단과 완성 검수의 억지 제안 여부는 대화 판단이라 기계가 가릴 수 없다.
   - ⑥ 예상 시간 실측·사본 동시 수정·완료 보고 틀 — 예상 시간은 시작·끝을 재서 쌓고, 한 곳을 고치면 같은 내용 사본을 함께 고치며, 보고 맨 아래에 바꾼 파일·명령 출력·미확인 항목을 분리한다 [S_REVIEW] ✅ `scripts/commit-guard.mjs` · 👤 양쪽 스킬 사본 일치·링크는 코드가 막고, 시간 기록(time-start/time-end)과 완료 보고 틀은 AI·사람이 확인한다.
 
-## 최근 한 일 (PC별 · 48시간 · 108건)
+## 최근 한 일 (PC별 · 48시간 · 109건)
 
 > 어느 PC가 몇 시에 어느 단계에서 무엇을 했는지. 커밋(끝의 "PC: 이름")·조사탭 쌓기 기록·knowledge/activity/<PC>.jsonl에서 모은다. PC 기록 없음 = 이 기능(12/06) 전 커밋.
-- PC별: DESKTOP-UA9AKL2 87 · DESKTOP-GPI3LM1 20 · PC 기록 없음 1
+- PC별: DESKTOP-UA9AKL2 88 · DESKTOP-GPI3LM1 20 · PC 기록 없음 1
+- 12/14 23:52 DESKTOP-UA9AKL2 [Y2·B1·E1·S-검수] 저장: feat(planning): 기획 리스트 통합 허브 묶음 1~2 — 4채널 발행 달력·업로드 패키지·성적표를 한 탭으로(8탭→6탭) (90b01684)
 - 12/14 22:54 DESKTOP-UA9AKL2 저장: docs(route): 창 가림 2차 수리 검사(제미나이 Neon, 지적 0건) 기록 + 길 안내 닫음 (7e32cf85)
 - 12/14 22:46 DESKTOP-UA9AKL2 저장: docs(handoff): 12/14 밤 검사 마감·창 가림 2차 수리 인수인계 + 길 안내 2장 닫음 + 시간 기록·맡긴 일 마감 (b306d058)
 - 12/14 22:40 DESKTOP-UA9AKL2 [Y1·Y2·Y4·B2-검수·E2-검수·S-검수] 저장: fix: 창 가림 수리 검사 지적 3건 + 초점 안 뺏는 내리기(실측) + 웹 조사 결과 판정 수리 (150d7530)
@@ -78,8 +79,7 @@
 - 12/14 17:32 DESKTOP-UA9AKL2 [Y1] 경쟁 분석(45~90분 랜덤): `0편 분석 · 남음 4편 · 자막 막힘으로 쉼`
 - 12/14 17:32 DESKTOP-UA9AKL2 저장: PC 기록 자동 올림: 한 일: 경쟁 분석(45~90분 랜덤) (DESKTOP-UA9AKL2.jsonl) (c1399a06)
 - 12/14 17:32 DESKTOP-UA9AKL2 [Y1] 저장: PC 기록 자동 올림: 경쟁 분석 결과 (ledger.json, pending.json) (70b21d21)
-- 12/14 17:31 DESKTOP-UA9AKL2 저장: PC 기록 자동 올림: 하던 일 쪽지 (2026-12-14-1641-DESKTOP-UA9AKL2-gemini.md) (ee6d5288)
-- … 그 밖에 88건
+- … 그 밖에 89건
 
 ## PC별 준비 상태
 
@@ -112,7 +112,7 @@
 - 🐞 버그 · 단계 S-검수 · 🙋 대표님 결정 필요 · 브리핑 때마다 제미나이 크롬 창·명령 프롬프트 창이 뜨고, 내가 쓰는 크롬을 조종하는 것 같음 (`bug-20261212-4`) · 💬9
 - 🐞 버그 · 단계 B3 · ⚡ 바로 처리 · 영어 블로그는 애드센스 페이지 조회 35회인데 광고 노출 0회 (`bug-20261212-6`) · 💬5
 - 🐞 버그 · 단계 B3 · ⚡ 바로 처리 · 가전 블로그 무인 발행 기록이 12/12~12/14 주력 PC(UA9AKL2)에서 0건 — 12/09 뒤로 새 글 없음 (`bug-20261214-3`) · 💬3
-- 🐞 버그 · 단계 Y6 · ⚡ 바로 처리 · 기획 근거 성적표 탭이 판정·이유를 못 읽음(실제 데이터에 없는 칸을 읽어 전부 '대기'·빈칸) (`bug-20261214-9`) · 💬1
+- 🐞 버그 · 단계 Y6 · ⚡ 바로 처리 · 기획 근거 성적표 탭이 판정·이유를 못 읽음(실제 데이터에 없는 칸을 읽어 전부 '대기'·빈칸) (`bug-20261214-9`) · 💬2
 - ✨ 기능 · 단계 B2 · ⚡ 바로 처리 · 영어 ep38(12/14 공개)·ep36(12/16 공개) 이어 읽기 문장 쓰고 반영 (`feature-20261213-1`) · 💬1
 - ✨ 기능 · 단계 S-검수 · 💬 논의 과정으로 · 블로그·경쟁 분석이 부르는 제미나이 명령줄에도 약관 문장 확인을 걸지 (`feature-20261214-1`) · 💬1
 - ✨ 기능 · 단계 S-검수 · ⚡ 바로 처리 · 한 창 지휘 묶음 3(한 번에 띄우기·안내판에 뒤에서 도는 일·경쟁 분석 나누기 규칙 합치기)은 필요가 보일 때만 만든다 (`feature-20261214-2`) · 💬1
@@ -384,7 +384,7 @@
 - 정책·규칙: 유튜브 운영 지도(`knowledge/youtube-operations.md`), 채널 데이터 현황(`knowledge/channel-data-snapshot.md`)
 - 지키는 안전선: ① 3060 국내파 고정 👤 (맨 위 "지키는 것" 참고)
 - 슬로건 연결 고리: 명작의 맛 흡수 = 디자인 재료 서랍(화면·모션 기법) · 성적 장부(통한 재료 패턴) · 이웃 썸네일 사례집·경쟁 허브를 꺼내 원리만 우리 내용에 녹인다
-- 최근 한 일(48시간 1건): 12/14 22:40 DESKTOP-UA9AKL2 저장: fix: 창 가림 수리 검사 지적 3건 + 초점 안 뺏는 내리기(실측) + 웹 조사 결과 판정 수리
+- 최근 한 일(48시간 2건): 12/14 23:52 DESKTOP-UA9AKL2 저장: feat(planning): 기획 리스트 통합 허브 묶음 1~2 — 4채널 발행 달력·업로드 패키지·성적표를 한 탭으로(8탭→6탭) / 12/14 22:40 DESKTOP-UA9AKL2 저장: fix: 창 가림 수리 검사 지적 3건 + 초점 안 뺏는 내리기(실측) + 웹 조사 결과 판정 수리
 - 지난 수리(연결): Y1 단계 수리와 연결 (12/04 새벽 경쟁 영상 수집(pillar2Hub)이 임시 폴더 잠김으로 단계 전체 실패)
 - 점검 항목: 기둥 1·2 및 성과 2축 되먹임 기준 반영 / 기획 방화벽(npm run plan-check) 중복·재료 신선도 통과 / 국내 인기 급상승(14일 주기) 확인 / 지식서랍 4기준 자동 선별(최대 3장 · 직전 3편 중복·보류 제외 · 억지 적용 금지) / 기획 전 기출 중복 확인 (21절 최근 소재·단어 표 · 자동 신선도 점검은 22절 삭제로 멈춤, 12/04 실측) / 2서랍 자유 조립(서랍 A 큰 주제 · 서랍 B 구체 소재) + 수확·탐색·휴식 3칸 확인 / 소재 후보 4가지 통과 검증(2초 포장 · 3층 확장 · 첫 15초 즉각 증명 · 과거 실패 대조)
 - 반영된 결정 — 논의 «이미 쌓인 경쟁 154편 · 썸네일 38건 4단계 원리 요약 집중 (1번 내부 추천·2번 커뮤니티 개편은 보류)» (2026-12-10, id 2026-12-10-plan-core-viewer-3pillar-data-loop):
@@ -708,6 +708,7 @@
 - 도구: 네이버 월 검색량 조회(`scripts/blog/keyword-volume.mjs`), 네이버 API 허브 공통 호출(월 500건 상한)·검색어트렌드 계절 선점(`scripts/blog/naver-api-hub.mjs`), 옛 검색어 금융·개발 잡음 자동 차단(`scripts/blog/old-sc-queries.mjs`), 통합 기획 리스트(가전 블로그 대기열·계절 상승·빈틈·색인 통합 조회)(`scripts/planning-board.mjs`)
 - 정책·규칙: 블로그 운영 지침(`knowledge/playbooks/blog-operations.md`), 블로그 검색 노출 실증 자료집(SEO)(`knowledge/blog-seo-affiliate-research-2026-11-26.md`), 11/28 블로그 벤치마크 요약 (글쓰기 연결)(`data/blog/benchmarks/2026-11-28-summary.md`)
 - 지키는 안전선: ⑳ 주 검색어 중복·위험 주제 차단 ✅ (맨 위 "지키는 것" 참고)
+- 최근 한 일(48시간 1건): 12/14 23:52 DESKTOP-UA9AKL2 저장: feat(planning): 기획 리스트 통합 허브 묶음 1~2 — 4채널 발행 달력·업로드 패키지·성적표를 한 탭으로(8탭→6탭)
 - 점검 항목: 핵심 주 검색어 중복(자기 잠식) 차단 / 대기열 6개 이상 유지 및 3편 버퍼 예약 준비 / 네이버 API 허브 월 500건 하드 브레이크 및 14일 추세 캐시
 - 반영된 결정 — 논의 «두 블로그(가전·영어) 애드센스·쿠팡 제휴 수익화 구조 설계 (글 유형 분리 · 비교표 CTA · 가시성 · 4주 수익 루프)» (2026-12-10, id 2026-12-10-plan-blog-adsense-affiliate-revenue):
   - [🟢 가동] ① 글 성격별 수익 역할 분리(구매 직전=쿠팡 / 정보형=애드센스) · 상품 매칭 미스매치 차단 — ① 글 성격별 수익 역할 분리 · 조건부 대가 문구 안전선 18 잠금 · 대형 가전 소품 미스매치 차단 · 반영 위치: ✅ scripts/blog/check-post.mjs, scripts/blog/check-post.mjs, knowledge/workflow-map/charter.json · 검사 코드 ✅ scripts/tests/blog-check-post.test.mjs, scripts/tests/blog-check-post.test.mjs · 단계 본문 ✅ B2 · 실전 확인 ✅(단위=실전)
@@ -922,6 +923,7 @@
 - 내보내는 데이터: 영어 블로그 초안 보관(`data/blog/english-drafts`)
 - 도구: 네이버 월 검색량 조회(`scripts/blog/keyword-volume.mjs`), 통합 기획 리스트(롱폼↔영어 블로그 파생 누락 확인)(`scripts/planning-board.mjs`)
 - 정책·규칙: 블로그 운영 지침(`knowledge/playbooks/blog-operations.md`)
+- 최근 한 일(48시간 1건): 12/14 23:52 DESKTOP-UA9AKL2 저장: feat(planning): 기획 리스트 통합 허브 묶음 1~2 — 4채널 발행 달력·업로드 패키지·성적표를 한 탭으로(8탭→6탭)
 - 점검 항목: 100% 발음 원리 통일(공개 30일 안 롱폼 복습 후보) / 검색 수요·구글 실측 확인
 - 반영된 결정 — 논의 «두 블로그(가전·영어) 키워드·롱테일 기반 7요소(제목·메타·이미지·훅·스크롤·태그) + 데이터 직결 전면 설계» (2026-12-10, id 2026-12-10-plan-two-blogs-data-visual-voice):
   - [🟢 가동] ① 이미 쌓인 데이터 → 주 키워드·서브 롱테일·상위 빈틈 자동 직결 (가전·영어) — ① 이미 쌓인 데이터 → 주 키워드·서브 롱테일·상위 빈틈 자동 직결 (가전·영어) · 반영 위치: ✅ scripts/blog/top-posts-gaps.mjs, scripts/blog/write-tech-post.mjs, scripts/blog/benchmark-summary.mjs, scripts/daily-loop.mjs · 검사 코드 ✅ scripts/tests/blog-naver-hub-gaps.test.mjs, scripts/tests/blog-write-publish.test.mjs, scripts/tests/blog-sources-benchmark.test.mjs · 단계 본문 ✅ B2 · 🧪 실전 확인 대기(test-20261210-5)
@@ -1146,7 +1148,7 @@
 - 스킬: 위키 정리(wiki-maintenance)(`.agents/skills/wiki-maintenance/SKILL.md`)
 - 정책·규칙: 공통 운영 지도 (190줄 상한)(`AGENTS.md`), 지식 전체 목차(`knowledge/index.md`)
 - 지키는 안전선: ④ 성과 숫자 진실성 ✅ · ⑤ 공개 뒤 예측 고정 ✅ · ⑧ 비밀·참고자료·큰 파일·위험 명령 차단 ✅ (맨 위 "지키는 것" 참고)
-- 최근 한 일(48시간 31건): 12/14 22:40 DESKTOP-UA9AKL2 저장: fix: 창 가림 수리 검사 지적 3건 + 초점 안 뺏는 내리기(실측) + 웹 조사 결과 판정 수리 / 12/14 22:16 DESKTOP-UA9AKL2 저장: fix(map): 지도 검사 설명을 실제 동작대로(밖 파일은 알림만·고르기는 버려질 몫) + 오늘 수리 기록 2건 + 3-가 검사 마감
+- 최근 한 일(48시간 32건): 12/14 23:52 DESKTOP-UA9AKL2 저장: feat(planning): 기획 리스트 통합 허브 묶음 1~2 — 4채널 발행 달력·업로드 패키지·성적표를 한 탭으로(8탭→6탭) / 12/14 22:40 DESKTOP-UA9AKL2 저장: fix: 창 가림 수리 검사 지적 3건 + 초점 안 뺏는 내리기(실측) + 웹 조사 결과 판정 수리
 - 지난 수리(수리 중): 제미나이 구현·검사 일꾼이 도는 동안 메인이 만든 길 안내 파일이 지워짐(뒤에서 도는 경쟁 분석 결과도 지워질 수 있었음) → 끝난 뒤 일꾼 밖에서 바뀐 파일을 띄우기 전에 깨끗했으면 되돌리거나 지웠는데, 일꾼은 허락된 파일만 쓸 수 있어 밖 변경은 메인·자동 일 것이었음 (같은 원인인지 먼저 확인)
 - 점검 항목: 공통 규칙 문서 190줄·22KB·실수 정원 10개 상한(AGENTS.md) / 스킬 260줄 이하·두 AI 사본 일치(.agents/.claude) / 지식 문서 깨진 링크·목차에서 빠진 핵심 문서 0건(knowledge) / 저장 안전선(비밀·참고자료·10MB+·미디어·위험 git 명령·가짜 성과 숫자·과장 완료 표현 차단) / 결정 반영(wiredIn)·결정적 검사(check)·단계 본문(stageBody)·원본↔대장 동기화 잠금(charter.json) / 옛 도구 30개 재발 차단 및 지도 최신 생성(npm run workflow-map)·수리 근거 기록(repairs.json) / 버그 수정 3종 기록(수리 근거 repairs.json + 메모함 버그 work-memos.json + 관련 진행 중 논의 코멘트 discussions.json) 및 화면 변경 시 서버 재시작·브라우저 직접 확인 / 클로드·제미나이 4대 감시 훅·시작 브리핑 7기능 동일성 및 제미나이 커밋 1회 검수 알림(ai-parity.test.mjs) / 메모·아이디어 마감↔논의 과정·지도 5대 판 유기적 자동 연동 및 저장 전 일치 잠금(work-memo.mjs · commit-guard.mjs) / 실전 확인 3갈래(real·pending·unit-is-real) 강제 및 서버·훅·루프·실행기 단위시험 단독 완료 차단(checkDecisionVerify) / 새 논의 초기 대화 맥락 코멘트 누락 차단(commit-guard.mjs) / 두 통 나누기 규칙(다시 채워지기 전 시간당 남는 몫이 큰 쪽·5시간 80%·주간 예비 25%·검사는 구현 반대 회사·모르면 기본 순서) 시험(ai-split.test.mjs) / 제미나이 검사 띄우기: 명령 막기·결과 파일 쓰기 때 검사 도장·첫 줄로 마감·일꾼 밖 파일은 되돌리지 않고 알림만 시험(review-run.test.mjs·model-gate.test.mjs) / 제미나이 구현 일꾼: 바꿀 파일만 쓰기·파일 쓰기 때 구현 도장·시험은 띄우는 쪽·고쳐 쓰기 1번 시험(impl-run.test.mjs·model-gate.test.mjs) / 14일 주기 위키 정리 도래 확인 / 제미나이 명령줄 띄우기 허용 문장(공식 FAQ) 매일 확인·사라지면 띄우기 멈춤(agy-terms-watch.test.mjs) / 큰 구조 변경 전 논의 과정(discussions.json) 먼저 올리고 합의 후 반영 / 반영됨(applied) 논의의 전체 지도 자동 전파 누락 여부 점검
 - 반영된 결정 — 논의 «한 창에서 지휘하고 일은 덜 쓴 쪽에 — 검사·구현을 클로드·제미나이 새 대화로 뒤에서 띄우고, 두 통을 같은 비율로 쓰기» (2026-12-14, id 2026-12-14-plan-claude-runs-gemini-review):
@@ -1437,7 +1439,7 @@
 | 🟢 정상 | 상위 글 2층 광고 거름망·빈틈 3개 캐시(90일 · 원문 미저장)(`data/blog/top-posts-gaps.json`) | 미수집 대기열만 90일 캐시(키 없으면 안전 건너뜀) · 4일 전 | 매일 루프 가전 대기열 상위 글 빈틈 3개 보충(90일 캐시)(blogTopPostGaps) | 단계 B2 / 코드 통합 기획 리스트(대시보드 전체 관제 옆 · 실제 증거 역순 판정 · 파생 매칭 · 대표님 메모)(planning-board.mjs) | - |
 | 🟢 정상 | 3연속 실패 시 멈춤 기록(`data/blog/tech-paused.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 10일 전 | B2_REVIEW, B4_REVIEW | 단계 B3 / 코드 멈춤 해제 대표님 명시 승인 도장(npm run blog-resume)(blog-resume.mjs), 브리핑 상태 요약(blog-status.mjs), 멈춤 상태 저장(blog-store.mjs), 통합 기획 리스트(대시보드 전체 관제 옆 · 실제 증거 역순 판정 · 파생 매칭 · 대표님 메모)(planning-board.mjs) / 문서 playbooks/blog-operations.md | - |
 | 🟢 정상 | 실행 결과 이력(`data/blog/tech-runs.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 15시간 전 | B3 | 단계 B4_REVIEW / 코드 브리핑 상태 요약(blog-status.mjs), 멈춤 상태 저장(blog-store.mjs), tech-run-log.mjs | - |
-| 🟢 정상 | 블로그 계정·ID 정보(`data/blog/blogs.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 47시간 전 | - | 단계 B3, E3 / 코드 글 속 광고 자리 넣기·안전 검사(ad-slots.mjs), 애드센스 매일 받기·클릭 급증 경보(ad-watch.mjs), 브리핑 상태 요약(blog-status.mjs), Clarity 매일 받기·해석 기준(방문 100회 전 판정 보류)(clarity-daily.mjs) 외 3 / 문서 playbooks/blog-operations.md | - |
+| 🟢 정상 | 블로그 계정·ID 정보(`data/blog/blogs.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 48시간 전 | - | 단계 B3, E3 / 코드 글 속 광고 자리 넣기·안전 검사(ad-slots.mjs), 애드센스 매일 받기·클릭 급증 경보(ad-watch.mjs), 브리핑 상태 요약(blog-status.mjs), Clarity 매일 받기·해석 기준(방문 100회 전 판정 보류)(clarity-daily.mjs) 외 3 / 문서 playbooks/blog-operations.md | - |
 | 🟢 정상 | 블로그 Clarity 글별 스크롤 깊이·머문 시간·들어온 곳 매일 기록(수익 숫자 없음)(`data/blog/clarity-daily.json`) | 매일(루프 담당 PC만 · 열쇠 없으면 안전 건너뜀) · 22시간 전 | B4, 매일 루프 블로그 Clarity 글별 읽힘 기록·구간 지도(blogClarity) | 단계 B4 / 문서 playbooks/blog-operations.md | - |
 | 🟢 정상 | 글 구간 지도(휴대폰·PC에서 각 구간이 문서 높이 몇 %에서 시작하는지)(`data/blog/section-maps.json`) | 글마다 7일에 한 번 다시 잼 · 22시간 전 | B4, 매일 루프 블로그 Clarity 글별 읽힘 기록·구간 지도(blogClarity) | 단계 B4 / 코드 글 구간 지도 재기(휴대폰·PC 실제 화면)(section-map.mjs) / 문서 playbooks/blog-operations.md | - |
 | 🟢 정상 | Clarity 글별 누적·읽은 구간 이름·보류/판정(`data/blog/clarity-summary.json`) | 매일 · 22시간 전 | B4, 매일 루프 블로그 Clarity 글별 읽힘 기록·구간 지도(blogClarity) | 단계 B4 / 코드 브리핑 상태 요약(blog-status.mjs) | - |

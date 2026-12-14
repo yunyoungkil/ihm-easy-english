@@ -5,7 +5,7 @@
 
 import {spawn} from 'node:child_process';
 import {existsSync, readFileSync, statSync, unlinkSync, writeFileSync as writeFileSyncRaw} from 'node:fs';
-import {mkdir, readFile, writeFile} from 'node:fs/promises';
+import {mkdir, readFile, rename, rm, writeFile} from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -237,18 +237,28 @@ function normalizeStore(data) {
   };
 }
 
-async function readStore(storePath) {
+// 파일이 있는데 못 읽으면 빈 창고로 덮어쓰지 않고 멈춘다(2026-12-15 사고: 다른 프로세스가 쓰는 도중 읽어 23개 시드·기록이 6개로 지워짐).
+export async function readStore(storePath) {
   if (!existsSync(storePath)) return emptyStore();
+  const raw = (await readFile(storePath, 'utf8')).replace(/^﻿/, '');
   try {
-    return normalizeStore(JSON.parse(await readFile(storePath, 'utf8')));
-  } catch {
-    return emptyStore();
+    return normalizeStore(JSON.parse(raw));
+  } catch (err) {
+    throw new Error(`키워드 창고 파일을 읽지 못해 이번 실행을 멈춥니다(덮어쓰지 않음): ${storePath} — ${err.message}`);
   }
 }
 
-async function writeStore(storePath, store) {
+// 임시 파일에 다 쓴 뒤 이름을 바꿔, 읽는 쪽이 반쯤 쓴 파일을 보지 않게 한다.
+export async function writeStore(storePath, store) {
   await mkdir(path.dirname(storePath), {recursive: true});
-  await writeFile(storePath, JSON.stringify(store, null, 2) + '\n', 'utf8');
+  const tmp = `${storePath}.${process.pid}.tmp`;
+  await writeFile(tmp, JSON.stringify(store, null, 2) + '\n', 'utf8');
+  for (let i = 0; ; i += 1) {
+    try { await rename(tmp, storePath); return; } catch (err) {
+      if (i >= 4 || !['EPERM', 'EBUSY', 'EACCES'].includes(err.code)) { await rm(tmp, {force: true}); throw err; }
+      await new Promise((r) => setTimeout(r, 100));
+    }
+  }
 }
 
 const totalSeedCount = (channelSeeds = {}) => Object.values(channelSeeds || {}).reduce((n, seeds) => n + (Array.isArray(seeds) ? seeds.length : 0), 0);

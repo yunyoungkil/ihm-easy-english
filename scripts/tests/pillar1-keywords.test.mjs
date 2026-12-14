@@ -10,7 +10,9 @@ import {
   classifyLongtail,
   fetchGoogleSuggest,
   isCacheFresh,
+  readStore,
   runPillar1,
+  writeStore,
 } from '../pillar1-keywords.mjs';
 import {normalizeKeyword} from '../blog/keyword-volume.mjs';
 
@@ -472,6 +474,24 @@ test('runNaverAuto(2026-12-10): 정상 응답으로 0개가 확인된 시드는 
     assert.deepEqual(asked2, ['지연 미응답 시드']);
     const afterBlocked = await readStoreFile(dir);
     assert.equal(afterBlocked.cache['naver-ac:지연 미응답 시드'], undefined); // 보안문자 차단 때는 쿨다운 미저장
+  } finally {
+    await rm(dir, {recursive: true, force: true});
+  }
+});
+
+test('readStore·writeStore: 깨진 창고 파일은 빈 창고로 덮어쓰지 않고 멈추며, 저장은 임시 파일을 남기지 않는다(12/15 23→6 사고)', async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'p1-store-'));
+  try {
+    const storePath = path.join(dir, 'pillar1-keywords.json');
+    const {writeFile, readdir} = await import('node:fs/promises');
+    await writeFile(storePath, '{"version":1,"seeds":[{"seed":"반쯤', 'utf8');
+    await assert.rejects(() => readStore(storePath), /덮어쓰지 않음/);
+    assert.equal(await readFile(storePath, 'utf8'), '{"version":1,"seeds":[{"seed":"반쯤'); // 원본 그대로
+    await writeStore(storePath, {version: 1, seeds: [{seed: 'a'}]});
+    assert.equal((await readStore(storePath)).seeds.length, 1);
+    await writeFile(storePath, '\uFEFF' + JSON.stringify({version: 1, seeds: [{seed: 'b'}, {seed: 'c'}]}), 'utf8');
+    assert.equal((await readStore(storePath)).seeds.length, 2); // BOM 붙은 파일도 읽는다
+    assert.deepEqual((await readdir(dir)).filter((f) => f.endsWith('.tmp')), []);
   } finally {
     await rm(dir, {recursive: true, force: true});
   }

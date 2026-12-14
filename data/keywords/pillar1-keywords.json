@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T16:07:19.977Z",
+  "updatedAt": "2026-12-14T16:06:48.416Z",
   "dailyUsage": {
     "2026-12-03": 2,
     "2026-12-04": 4,
@@ -13,223 +13,224 @@
     "2026-12-11": 6,
     "2026-12-12": 0,
     "2026-12-13": 0,
-    "2026-12-14": 0
+    "2026-12-14": 0,
+    "2026-12-15": 12
   },
   "cache": {
     "naver-related:영어 발음": {
-      "fetchedAt": "2026-12-03T10:11:55.894Z",
+      "fetchedAt": "2026-12-14T16:00:50.868Z",
       "items": [
         {
           "keyword": "영어학원",
-          "pc": 3110,
-          "mobile": 38600,
-          "total": 41710,
+          "pc": 3090,
+          "mobile": 41000,
+          "total": 44090,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "영어",
-          "pc": 7300,
-          "mobile": 29600,
-          "total": 36900,
-          "lowerBound": false,
-          "compIdx": "높음"
-        },
-        {
-          "keyword": "영어단어",
-          "pc": 3620,
-          "mobile": 12300,
-          "total": 15920,
-          "lowerBound": false,
-          "compIdx": "높음"
-        },
-        {
-          "keyword": "영어이름",
-          "pc": 5970,
-          "mobile": 9910,
-          "total": 15880,
+          "pc": 6630,
+          "mobile": 29900,
+          "total": 36530,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "해커스인강",
-          "pc": 8560,
-          "mobile": 6890,
-          "total": 15450,
+          "pc": 8810,
+          "mobile": 7140,
+          "total": 15950,
           "lowerBound": false,
           "compIdx": "중간"
         },
         {
-          "keyword": "영어공부혼자하기",
-          "pc": 4480,
-          "mobile": 9970,
-          "total": 14450,
+          "keyword": "영어단어",
+          "pc": 3520,
+          "mobile": 11900,
+          "total": 15420,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어이름",
+          "pc": 5510,
+          "mobile": 9870,
+          "total": 15380,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "화상영어",
-          "pc": 6340,
-          "mobile": 7990,
-          "total": 14330,
+          "pc": 5800,
+          "mobile": 8600,
+          "total": 14400,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어공부혼자하기",
+          "pc": 4200,
+          "mobile": 10100,
+          "total": 14300,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "로보카폴리",
+          "pc": 1780,
+          "mobile": 11500,
+          "total": 13280,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "오늘의회화",
-          "pc": 1110,
-          "mobile": 12100,
-          "total": 13210,
+          "pc": 1070,
+          "mobile": 11800,
+          "total": 12870,
           "lowerBound": false,
           "compIdx": "중간"
         },
         {
-          "keyword": "로보카폴리",
-          "pc": 1700,
-          "mobile": 10400,
-          "total": 12100,
-          "lowerBound": false,
-          "compIdx": "높음"
-        },
-        {
           "keyword": "영어도서관",
-          "pc": 1780,
-          "mobile": 8920,
-          "total": 10700,
+          "pc": 1840,
+          "mobile": 9260,
+          "total": 11100,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "여행영어",
-          "pc": 1340,
-          "mobile": 8180,
-          "total": 9520,
+          "pc": 1130,
+          "mobile": 8660,
+          "total": 9790,
           "lowerBound": false,
-          "compIdx": "낮음"
+          "compIdx": "높음"
         },
         {
           "keyword": "파닉스",
-          "pc": 1800,
-          "mobile": 6970,
-          "total": 8770,
+          "pc": 1710,
+          "mobile": 7200,
+          "total": 8910,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "형용사",
-          "pc": 1630,
-          "mobile": 7000,
-          "total": 8630,
+          "pc": 1660,
+          "mobile": 7170,
+          "total": 8830,
           "lowerBound": false,
-          "compIdx": "낮음"
+          "compIdx": "높음"
         },
         {
           "keyword": "영어회화학원",
           "pc": 1550,
-          "mobile": 6690,
-          "total": 8240,
+          "mobile": 6960,
+          "total": 8510,
           "lowerBound": false,
           "compIdx": "높음"
-        },
-        {
-          "keyword": "교육",
-          "pc": 3090,
-          "mobile": 4170,
-          "total": 7260,
-          "lowerBound": false,
-          "compIdx": "높음"
-        },
-        {
-          "keyword": "영어발음",
-          "pc": 2050,
-          "mobile": 4780,
-          "total": 6830,
-          "lowerBound": false,
-          "compIdx": "낮음"
         },
         {
           "keyword": "영어문장",
-          "pc": 1530,
-          "mobile": 5220,
-          "total": 6750,
+          "pc": 1230,
+          "mobile": 5610,
+          "total": 6840,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "어린이도서관",
-          "pc": 870,
-          "mobile": 5520,
-          "total": 6390,
+          "pc": 800,
+          "mobile": 5900,
+          "total": 6700,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
+          "keyword": "교육",
+          "pc": 2740,
+          "mobile": 3880,
+          "total": 6620,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어발음",
+          "pc": 1690,
+          "mobile": 4690,
+          "total": 6380,
+          "lowerBound": false,
+          "compIdx": "낮음"
+        },
+        {
           "keyword": "영어공부",
-          "pc": 2320,
-          "mobile": 3870,
-          "total": 6190,
+          "pc": 2270,
+          "mobile": 3790,
+          "total": 6060,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "명사",
+          "pc": 1220,
+          "mobile": 4680,
+          "total": 5900,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "영어단어장",
+          "pc": 1230,
+          "mobile": 4580,
+          "total": 5810,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "해커스영어",
-          "pc": 2680,
-          "mobile": 3510,
-          "total": 6190,
+          "pc": 2480,
+          "mobile": 3320,
+          "total": 5800,
           "lowerBound": false,
           "compIdx": "중간"
-        },
-        {
-          "keyword": "명사",
-          "pc": 1210,
-          "mobile": 4570,
-          "total": 5780,
-          "lowerBound": false,
-          "compIdx": "중간"
-        },
-        {
-          "keyword": "영어해석",
-          "pc": 2570,
-          "mobile": 3130,
-          "total": 5700,
-          "lowerBound": false,
-          "compIdx": "높음"
-        },
-        {
-          "keyword": "영어회화책",
-          "pc": 3900,
-          "mobile": 1720,
-          "total": 5620,
-          "lowerBound": false,
-          "compIdx": "높음"
-        },
-        {
-          "keyword": "영어단어장",
-          "pc": 1200,
-          "mobile": 4410,
-          "total": 5610,
-          "lowerBound": false,
-          "compIdx": "높음"
         },
         {
           "keyword": "어학연수",
-          "pc": 970,
-          "mobile": 4370,
-          "total": 5340,
+          "pc": 960,
+          "mobile": 4510,
+          "total": 5470,
           "lowerBound": false,
           "compIdx": "높음"
+        },
+        {
+          "keyword": "영어해석",
+          "pc": 2320,
+          "mobile": 3140,
+          "total": 5460,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "전치사",
+          "pc": 940,
+          "mobile": 4420,
+          "total": 5360,
+          "lowerBound": false,
+          "compIdx": "중간"
         }
       ]
     },
     "google-ac:영어 발음": {
-      "fetchedAt": "2026-12-03T10:11:55.894Z",
+      "fetchedAt": "2026-12-14T16:00:50.868Z",
       "items": [
         "영어 발음",
         "영어 발음기호",
+        "영어 발음 읽어주는 사이트",
         "영어 발음 테스트",
         "영어 발음 번역기",
         "영어 발음 변환기",
-        "영어 발음 읽어주는 사이트",
         "영어 발음 듣기",
         "영어 발음 국적 테스트",
         "영어 발음 사이트",
@@ -237,12 +238,12 @@
       ]
     },
     "youtube-ac:영어 발음": {
-      "fetchedAt": "2026-12-03T10:11:55.894Z",
+      "fetchedAt": "2026-12-14T16:00:50.868Z",
       "items": [
         "영어 발음",
         "영어 발음기호",
-        "영어 발음 연습",
         "영어 발음 좋아지는법",
+        "영어 발음 연습",
         "영어 발음기호 읽는법",
         "영어 발음 챌린지",
         "영어 발음 교정",
@@ -252,257 +253,257 @@
       ]
     },
     "naver-related:영어 듣기": {
-      "fetchedAt": "2026-12-03T10:11:55.894Z",
+      "fetchedAt": "2026-12-14T16:00:50.868Z",
       "items": [
         {
           "keyword": "영어",
-          "pc": 7300,
-          "mobile": 29600,
-          "total": 36900,
-          "lowerBound": false,
-          "compIdx": "높음"
-        },
-        {
-          "keyword": "영어단어",
-          "pc": 3620,
-          "mobile": 12300,
-          "total": 15920,
+          "pc": 6630,
+          "mobile": 29900,
+          "total": 36530,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "해커스인강",
-          "pc": 8560,
-          "mobile": 6890,
-          "total": 15450,
+          "pc": 8810,
+          "mobile": 7140,
+          "total": 15950,
           "lowerBound": false,
           "compIdx": "중간"
         },
         {
+          "keyword": "영어단어",
+          "pc": 3520,
+          "mobile": 11900,
+          "total": 15420,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
           "keyword": "영어공부혼자하기",
-          "pc": 4480,
-          "mobile": 9970,
-          "total": 14450,
+          "pc": 4200,
+          "mobile": 10100,
+          "total": 14300,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "파닉스",
-          "pc": 1800,
-          "mobile": 6970,
-          "total": 8770,
+          "pc": 1710,
+          "mobile": 7200,
+          "total": 8910,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "영어학습지",
-          "pc": 770,
-          "mobile": 6880,
-          "total": 7650,
+          "pc": 710,
+          "mobile": 6810,
+          "total": 7520,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "시니어",
+          "pc": 1810,
+          "mobile": 4850,
+          "total": 6660,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "영어발음",
-          "pc": 2050,
-          "mobile": 4780,
-          "total": 6830,
+          "pc": 1690,
+          "mobile": 4690,
+          "total": 6380,
           "lowerBound": false,
           "compIdx": "낮음"
         },
         {
-          "keyword": "시니어",
-          "pc": 1960,
-          "mobile": 4780,
-          "total": 6740,
-          "lowerBound": false,
-          "compIdx": "높음"
-        },
-        {
           "keyword": "영어공부",
-          "pc": 2320,
-          "mobile": 3870,
-          "total": 6190,
-          "lowerBound": false,
-          "compIdx": "높음"
-        },
-        {
-          "keyword": "해커스영어",
-          "pc": 2680,
-          "mobile": 3510,
-          "total": 6190,
-          "lowerBound": false,
-          "compIdx": "중간"
-        },
-        {
-          "keyword": "영어해석",
-          "pc": 2570,
-          "mobile": 3130,
-          "total": 5700,
+          "pc": 2270,
+          "mobile": 3790,
+          "total": 6060,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "영어단어장",
-          "pc": 1200,
-          "mobile": 4410,
-          "total": 5610,
+          "pc": 1230,
+          "mobile": 4580,
+          "total": 5810,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "해커스영어",
+          "pc": 2480,
+          "mobile": 3320,
+          "total": 5800,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "영어해석",
+          "pc": 2320,
+          "mobile": 3140,
+          "total": 5460,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "내신",
-          "pc": 660,
-          "mobile": 3780,
-          "total": 4440,
-          "lowerBound": false,
-          "compIdx": "높음"
-        },
-        {
-          "keyword": "성인영어학습지",
-          "pc": 940,
-          "mobile": 2170,
-          "total": 3110,
-          "lowerBound": false,
-          "compIdx": "높음"
-        },
-        {
-          "keyword": "어린이화상영어",
-          "pc": 630,
-          "mobile": 2350,
-          "total": 2980,
+          "pc": 700,
+          "mobile": 3790,
+          "total": 4490,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "기말고사",
-          "pc": 530,
-          "mobile": 2270,
-          "total": 2800,
+          "pc": 670,
+          "mobile": 3200,
+          "total": 3870,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "성인영어학습지",
+          "pc": 930,
+          "mobile": 2430,
+          "total": 3360,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "어린이화상영어",
+          "pc": 770,
+          "mobile": 2550,
+          "total": 3320,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "오늘의영어단어",
-          "pc": 470,
-          "mobile": 2180,
-          "total": 2650,
+          "pc": 490,
+          "mobile": 2100,
+          "total": 2590,
           "lowerBound": false,
           "compIdx": "낮음"
         },
         {
-          "keyword": "영어듣기",
-          "pc": 390,
-          "mobile": 2050,
-          "total": 2440,
+          "keyword": "성인영어회화",
+          "pc": 590,
+          "mobile": 1930,
+          "total": 2520,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "단어장",
-          "pc": 710,
-          "mobile": 1710,
+          "pc": 700,
+          "mobile": 1720,
           "total": 2420,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "입이트이는영어",
-          "pc": 840,
-          "mobile": 1560,
-          "total": 2400,
+          "pc": 820,
+          "mobile": 1570,
+          "total": 2390,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "영어발음듣기",
-          "pc": 580,
-          "mobile": 1800,
-          "total": 2380,
-          "lowerBound": false,
-          "compIdx": "높음"
-        },
-        {
-          "keyword": "성인영어회화",
-          "pc": 570,
-          "mobile": 1790,
-          "total": 2360,
+          "pc": 530,
+          "mobile": 1670,
+          "total": 2200,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "중3수학",
-          "pc": 270,
-          "mobile": 1650,
-          "total": 1920,
+          "pc": 300,
+          "mobile": 1800,
+          "total": 2100,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "왕초보영어공부혼자하기",
-          "pc": 670,
-          "mobile": 1190,
-          "total": 1860,
+          "pc": 740,
+          "mobile": 1270,
+          "total": 2010,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "영어화상수업",
-          "pc": 700,
-          "mobile": 1110,
-          "total": 1810,
+          "pc": 770,
+          "mobile": 1220,
+          "total": 1990,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어듣기",
+          "pc": 330,
+          "mobile": 1650,
+          "total": 1980,
           "lowerBound": false,
           "compIdx": "높음"
         }
       ]
     },
     "google-ac:영어 듣기": {
-      "fetchedAt": "2026-12-03T10:11:55.894Z",
+      "fetchedAt": "2026-12-14T16:00:50.868Z",
       "items": [
         "영어 듣기 시간",
         "영어 듣기",
-        "영어 듣기 평가",
         "영어 듣기 점수",
         "영어 듣기 잘하는 법",
         "영어 듣기 제외 시간",
+        "영어 듣기 평가",
+        "영어 듣기 공부법",
         "영어 듣기평가 시간",
         "영어 듣기 빼고 시간",
-        "영어 듣기 공부법",
         "영어 듣기 시작 시간"
       ]
     },
     "youtube-ac:영어 듣기": {
-      "fetchedAt": "2026-12-03T10:11:55.894Z",
+      "fetchedAt": "2026-12-14T16:00:50.868Z",
       "items": [
         "영어 듣기",
         "영어 듣기 연습",
+        "영어 듣기 훈련",
         "영어 듣기평가",
         "영어 듣기 공부법",
-        "영어 듣기 훈련",
         "영어 듣기평가 노래",
-        "영어 듣기 공부",
-        "영어 듣기 잘하는 방법",
+        "영어 듣기 벼락치기",
+        "영어 듣기 노래",
         "영어 듣기 평가 브금",
-        "영어 듣기 노래"
+        "영어 듣기 공부"
       ]
     },
     "naver-ac:영어 듣기": {
-      "fetchedAt": "2026-12-03T10:11:55.894Z",
+      "fetchedAt": "2026-12-14T15:13:19.519Z",
       "items": [
-        "수능 영어 듣기 시간",
+        "자이스토리 영어 듣기",
         "영어 듣기",
-        "영어 듣기 시간",
-        "영어 듣기 점수",
-        "2026 수능 영어 듣기",
-        "2027 수능 영어 듣기",
-        "영어 듣기평가 시간",
-        "ebs 중학 영어 듣기",
-        "영어 듣기 파일",
-        "영어 듣기 문제집"
+        "영어 듣기 문제집",
+        "2026 고1 3모 영어 듣기",
+        "능률 중학 영어 듣기",
+        "수능 영어 듣기",
+        "2027년 수능 영어 듣기",
+        "영어 듣기 연습",
+        "2026 고1 10모 영어 듣기",
+        "2027수능 영어 듣기"
       ]
     },
     "naver-related:교통카드 안됨": {
-      "fetchedAt": "2026-12-03T15:27:57.507Z",
+      "fetchedAt": "2026-12-14T16:00:50.868Z",
       "items": [
         {
           "keyword": "교통카드안됨",
@@ -515,7 +516,7 @@
       ]
     },
     "google-ac:교통카드 안됨": {
-      "fetchedAt": "2026-12-03T15:27:57.507Z",
+      "fetchedAt": "2026-12-14T16:00:50.868Z",
       "items": [
         "교통카드 안됨",
         "삼성 페이 교통카드 안됨",
@@ -530,7 +531,7 @@
       ]
     },
     "youtube-ac:교통카드 안됨": {
-      "fetchedAt": "2026-12-03T15:27:57.507Z",
+      "fetchedAt": "2026-12-14T16:00:50.868Z",
       "items": [
         "갤럭시 교통카드 안됨",
         "휴대폰 교통카드 안됨",
@@ -542,7 +543,7 @@
       ]
     },
     "naver-related:영어 발음 규칙": {
-      "fetchedAt": "2026-12-03T15:27:57.507Z",
+      "fetchedAt": "2026-12-14T16:00:50.868Z",
       "items": [
         {
           "keyword": "영어발음규칙",
@@ -555,7 +556,7 @@
       ]
     },
     "google-ac:영어 발음 규칙": {
-      "fetchedAt": "2026-12-03T15:27:57.507Z",
+      "fetchedAt": "2026-12-14T16:00:50.868Z",
       "items": [
         "영어 발음 규칙",
         "영어 발음 규칙 55개",
@@ -565,27 +566,27 @@
       ]
     },
     "youtube-ac:영어 발음 규칙": {
-      "fetchedAt": "2026-12-03T15:27:57.507Z",
+      "fetchedAt": "2026-12-14T16:00:50.868Z",
       "items": [
         "영어 발음 규칙",
         "영어 모음 발음 규칙"
       ]
     },
     "naver-related:영어 묵음": {
-      "fetchedAt": "2026-12-03T15:27:57.507Z",
+      "fetchedAt": "2026-12-14T16:00:50.868Z",
       "items": [
         {
           "keyword": "영어묵음",
           "pc": 10,
-          "mobile": 80,
-          "total": 90,
+          "mobile": 70,
+          "total": 80,
           "lowerBound": false,
           "compIdx": "낮음"
         }
       ]
     },
     "google-ac:영어 묵음": {
-      "fetchedAt": "2026-12-03T15:27:57.507Z",
+      "fetchedAt": "2026-12-14T16:00:50.868Z",
       "items": [
         "영어 묵음",
         "영어 묵음 규칙",
@@ -600,7 +601,7 @@
       ]
     },
     "youtube-ac:영어 묵음": {
-      "fetchedAt": "2026-12-03T15:27:57.507Z",
+      "fetchedAt": "2026-12-14T16:00:50.868Z",
       "items": [
         "영어 묵음",
         "영어 묵음 규칙",
@@ -642,22 +643,22 @@
       ]
     },
     "naver-ac:교통카드 안됨": {
-      "fetchedAt": "2026-12-05T12:37:55.818Z",
+      "fetchedAt": "2026-12-14T15:13:19.519Z",
       "items": [
         "토스 교통카드 안됨",
-        "카카오 교통카드 안됨",
         "삼성페이 교통카드 안됨",
-        "갤럭시 교통카드 안됨"
+        "교통카드 안됨",
+        "카카오 교통카드 안됨"
       ]
     },
     "naver-ac:영어 발음 규칙": {
-      "fetchedAt": "2026-12-05T12:37:55.818Z",
+      "fetchedAt": "2026-12-14T15:13:19.519Z",
       "items": [
         "영어 발음 규칙"
       ]
     },
     "naver-ac:영어 묵음": {
-      "fetchedAt": "2026-12-05T12:37:55.818Z",
+      "fetchedAt": "2026-12-14T15:13:19.519Z",
       "items": [
         "영어 묵음",
         "영어 묵음 단어",
@@ -4080,219 +4081,219 @@
       ]
     },
     "naver-ac:세탁기 설치": {
-      "fetchedAt": "2026-12-10T10:50:45.669Z",
+      "fetchedAt": "2026-12-14T15:13:19.519Z",
       "items": [
         "세탁기 설치비용",
         "세탁기 설치",
         "삼성 세탁기 설치",
+        "세탁기 설치방법",
+        "이사 세탁기 설치",
+        "세탁기 설치 시간",
         "화장실 세탁기 설치",
-        "드럼세탁기 설치",
-        "방에 세탁기 설치",
-        "세탁기 설치 업체",
-        "드럼세탁기 설치방법",
-        "세탁기 설치 불가",
-        "화장실에 세탁기 설치"
+        "주방 세탁기 설치",
+        "세탁기 설치 위치",
+        "드럼세탁기 설치방법"
       ]
     },
     "naver-related:세탁기 설치": {
-      "fetchedAt": "2026-12-10T10:53:15.577Z",
+      "fetchedAt": "2026-12-14T16:00:50.868Z",
       "items": [
         {
           "keyword": "세탁기",
-          "pc": 22900,
-          "mobile": 72100,
-          "total": 95000,
+          "pc": 21400,
+          "mobile": 73300,
+          "total": 94700,
           "lowerBound": false,
           "compIdx": "중간"
         },
         {
           "keyword": "건조기",
-          "pc": 14700,
-          "mobile": 56700,
-          "total": 71400,
+          "pc": 13700,
+          "mobile": 58500,
+          "total": 72200,
           "lowerBound": false,
-          "compIdx": "높음"
+          "compIdx": "중간"
         },
         {
           "keyword": "드럼세탁기",
-          "pc": 8230,
-          "mobile": 29500,
-          "total": 37730,
+          "pc": 7350,
+          "mobile": 29600,
+          "total": 36950,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "삼성케어플러스",
-          "pc": 6170,
-          "mobile": 25200,
-          "total": 31370,
+          "pc": 5780,
+          "mobile": 24700,
+          "total": 30480,
           "lowerBound": false,
           "compIdx": "중간"
         },
         {
           "keyword": "벽걸이에어컨",
-          "pc": 10600,
-          "mobile": 13300,
-          "total": 23900,
+          "pc": 9660,
+          "mobile": 13200,
+          "total": 22860,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "주방후드교체",
-          "pc": 1410,
-          "mobile": 7680,
-          "total": 9090,
+          "pc": 1330,
+          "mobile": 7790,
+          "total": 9120,
           "lowerBound": false,
           "compIdx": "중간"
         },
         {
           "keyword": "보일러분배기",
-          "pc": 1450,
-          "mobile": 7320,
-          "total": 8770,
-          "lowerBound": false,
-          "compIdx": "높음"
-        },
-        {
-          "keyword": "드럼세탁기청소",
-          "pc": 870,
-          "mobile": 7430,
+          "pc": 1350,
+          "mobile": 6950,
           "total": 8300,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
+          "keyword": "드럼세탁기청소",
+          "pc": 850,
+          "mobile": 7400,
+          "total": 8250,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
           "keyword": "세탁기통세척",
-          "pc": 470,
-          "mobile": 5570,
-          "total": 6040,
+          "pc": 370,
+          "mobile": 5440,
+          "total": 5810,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "통돌이세탁기청소",
-          "pc": 580,
-          "mobile": 4940,
-          "total": 5520,
+          "pc": 550,
+          "mobile": 4840,
+          "total": 5390,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "보일러분배기교체비용",
-          "pc": 570,
-          "mobile": 3360,
-          "total": 3930,
+          "pc": 520,
+          "mobile": 3130,
+          "total": 3650,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "콘센트교체",
-          "pc": 490,
-          "mobile": 2680,
-          "total": 3170,
+          "pc": 480,
+          "mobile": 2670,
+          "total": 3150,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "삼성건조기청소",
-          "pc": 210,
-          "mobile": 2640,
-          "total": 2850,
+          "pc": 200,
+          "mobile": 2690,
+          "total": 2890,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "건조기청소",
+          "pc": 280,
+          "mobile": 2260,
+          "total": 2540,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "도어락수리",
-          "pc": 80,
-          "mobile": 2590,
-          "total": 2670,
+          "pc": 70,
+          "mobile": 2410,
+          "total": 2480,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "냉장고청소",
-          "pc": 320,
-          "mobile": 2080,
-          "total": 2400,
-          "lowerBound": false,
-          "compIdx": "높음"
-        },
-        {
-          "keyword": "건조기청소",
-          "pc": 280,
-          "mobile": 2110,
-          "total": 2390,
-          "lowerBound": false,
-          "compIdx": "높음"
-        },
-        {
-          "keyword": "삼성가전구독",
-          "pc": 450,
-          "mobile": 1710,
-          "total": 2160,
+          "pc": 300,
+          "mobile": 2000,
+          "total": 2300,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "성북구폐기물신고",
-          "pc": 380,
-          "mobile": 1700,
-          "total": 2080,
+          "pc": 350,
+          "mobile": 1710,
+          "total": 2060,
           "lowerBound": false,
           "compIdx": "중간"
         },
         {
           "keyword": "현관등",
-          "pc": 450,
-          "mobile": 1620,
-          "total": 2070,
+          "pc": 430,
+          "mobile": 1600,
+          "total": 2030,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "세탁기청소업체",
           "pc": 260,
-          "mobile": 1770,
-          "total": 2030,
+          "mobile": 1750,
+          "total": 2010,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "전등교체",
-          "pc": 310,
-          "mobile": 1490,
-          "total": 1800,
+          "pc": 280,
+          "mobile": 1620,
+          "total": 1900,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
-          "keyword": "삼성세탁기청소",
-          "pc": 170,
-          "mobile": 1590,
-          "total": 1760,
+          "keyword": "삼성가전구독",
+          "pc": 350,
+          "mobile": 1470,
+          "total": 1820,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "삼성세탁기이전설치",
-          "pc": 230,
-          "mobile": 1510,
-          "total": 1740,
-          "lowerBound": false,
-          "compIdx": "높음"
-        },
-        {
-          "keyword": "집수리업체",
-          "pc": 260,
-          "mobile": 1450,
+          "pc": 210,
+          "mobile": 1500,
           "total": 1710,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
+          "keyword": "삼성세탁기청소",
+          "pc": 160,
+          "mobile": 1540,
+          "total": 1700,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "집수리업체",
+          "pc": 240,
+          "mobile": 1430,
+          "total": 1670,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
           "keyword": "세면대팝업교체",
-          "pc": 290,
-          "mobile": 1330,
+          "pc": 280,
+          "mobile": 1340,
           "total": 1620,
           "lowerBound": false,
           "compIdx": "높음"
@@ -4300,33 +4301,33 @@
       ]
     },
     "google-ac:세탁기 설치": {
-      "fetchedAt": "2026-12-10T10:53:15.577Z",
+      "fetchedAt": "2026-12-14T16:00:50.868Z",
       "items": [
         "세탁기 설치",
         "세탁기 설치 방법",
         "세탁기 설치 비용",
         "세탁기 설치 기사",
         "세탁기 설치 시간",
-        "세탁기 설치 공간",
         "세탁기 설치 조건",
+        "세탁기 설치 공간",
         "세탁기 설치 불가",
-        "세탁기 설치 후 바로 사용",
-        "세탁기 설치 위치"
+        "세탁기 설치시 기존 세탁기",
+        "세탁기 설치 단차"
       ]
     },
     "youtube-ac:세탁기 설치": {
-      "fetchedAt": "2026-12-10T10:53:15.577Z",
+      "fetchedAt": "2026-12-14T16:00:50.868Z",
       "items": [
         "세탁기 설치",
+        "세탁기 설치 방법",
         "세탁기 설치 공간",
         "세탁기 설치 불가",
-        "세탁기 설치 단차",
         "세탁기 설치법",
-        "세탁기 설치 바닥",
-        "세탁기 설치 위치",
-        "세탁기 설치 기사",
+        "세탁기 설치 단차",
         "세탁기 설치 수도꼭지",
-        "세탁기 설치하는법"
+        "세탁기 설치 기사",
+        "세탁기 설치 바닥",
+        "세탁기 설치 위치"
       ]
     },
     "naver-ac:성인영어회화": {
@@ -5012,125 +5013,125 @@
     {
       "seed": "영어 발음",
       "tag": "유튜브",
-      "updatedAt": "2026-12-13T16:00:21.268Z",
+      "updatedAt": "2026-12-14T16:00:50.868Z",
       "naverRelatedTop": [
         {
           "keyword": "영어",
-          "pc": 7300,
-          "mobile": 29600,
-          "total": 36900,
+          "pc": 6630,
+          "mobile": 29900,
+          "total": 36530,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "영어단어",
-          "pc": 3620,
-          "mobile": 12300,
-          "total": 15920,
-          "lowerBound": false,
-          "compIdx": "높음"
-        },
-        {
-          "keyword": "영어공부혼자하기",
-          "pc": 4480,
-          "mobile": 9970,
-          "total": 14450,
+          "pc": 3520,
+          "mobile": 11900,
+          "total": 15420,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "화상영어",
-          "pc": 6340,
-          "mobile": 7990,
-          "total": 14330,
+          "pc": 5800,
+          "mobile": 8600,
+          "total": 14400,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어공부혼자하기",
+          "pc": 4200,
+          "mobile": 10100,
+          "total": 14300,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "로보카폴리",
+          "pc": 1780,
+          "mobile": 11500,
+          "total": 13280,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "오늘의회화",
-          "pc": 1110,
-          "mobile": 12100,
-          "total": 13210,
+          "pc": 1070,
+          "mobile": 11800,
+          "total": 12870,
           "lowerBound": false,
           "compIdx": "중간"
         },
         {
-          "keyword": "로보카폴리",
-          "pc": 1700,
-          "mobile": 10400,
-          "total": 12100,
-          "lowerBound": false,
-          "compIdx": "높음"
-        },
-        {
           "keyword": "영어도서관",
-          "pc": 1780,
-          "mobile": 8920,
-          "total": 10700,
+          "pc": 1840,
+          "mobile": 9260,
+          "total": 11100,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "여행영어",
-          "pc": 1340,
-          "mobile": 8180,
-          "total": 9520,
+          "pc": 1130,
+          "mobile": 8660,
+          "total": 9790,
           "lowerBound": false,
-          "compIdx": "낮음"
+          "compIdx": "높음"
         },
         {
           "keyword": "파닉스",
-          "pc": 1800,
-          "mobile": 6970,
-          "total": 8770,
+          "pc": 1710,
+          "mobile": 7200,
+          "total": 8910,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "형용사",
-          "pc": 1630,
-          "mobile": 7000,
-          "total": 8630,
-          "lowerBound": false,
-          "compIdx": "낮음"
-        },
-        {
-          "keyword": "교육",
-          "pc": 3090,
-          "mobile": 4170,
-          "total": 7260,
+          "pc": 1660,
+          "mobile": 7170,
+          "total": 8830,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
-          "keyword": "영어발음",
-          "pc": 2050,
-          "mobile": 4780,
-          "total": 6830,
-          "lowerBound": false,
-          "compIdx": "낮음"
-        },
-        {
           "keyword": "영어문장",
-          "pc": 1530,
-          "mobile": 5220,
-          "total": 6750,
+          "pc": 1230,
+          "mobile": 5610,
+          "total": 6840,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "어린이도서관",
-          "pc": 870,
-          "mobile": 5520,
-          "total": 6390,
+          "pc": 800,
+          "mobile": 5900,
+          "total": 6700,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
+          "keyword": "교육",
+          "pc": 2740,
+          "mobile": 3880,
+          "total": 6620,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어발음",
+          "pc": 1690,
+          "mobile": 4690,
+          "total": 6380,
+          "lowerBound": false,
+          "compIdx": "낮음"
+        },
+        {
           "keyword": "영어공부",
-          "pc": 2320,
-          "mobile": 3870,
-          "total": 6190,
+          "pc": 2270,
+          "mobile": 3790,
+          "total": 6060,
           "lowerBound": false,
           "compIdx": "높음"
         }
@@ -5138,7 +5139,7 @@
       "autocompleteCounts": {
         "google": 10,
         "youtube": 10,
-        "naver": 10
+        "naver": 0
       },
       "longtails": [
         {
@@ -5148,13 +5149,12 @@
           "isCoreLongtail": true,
           "sources": [
             "구글",
-            "유튜브",
-            "네이버"
+            "유튜브"
           ],
           "volume": {
             "pc": 90,
-            "mobile": 1100,
-            "total": 1190,
+            "mobile": 1130,
+            "total": 1220,
             "lowerBound": false,
             "compIdx": "낮음"
           }
@@ -5166,14 +5166,29 @@
           "isCoreLongtail": false,
           "sources": [
             "구글",
-            "유튜브",
-            "네이버"
+            "유튜브"
           ],
           "volume": {
-            "pc": 930,
-            "mobile": 3490,
-            "total": 4420,
+            "pc": 920,
+            "mobile": 3480,
+            "total": 4400,
             "lowerBound": false,
+            "compIdx": "높음"
+          }
+        },
+        {
+          "text": "영어 발음 읽어주는 사이트",
+          "wordCount": 4,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": 20,
+            "total": 20,
+            "lowerBound": true,
             "compIdx": "높음"
           }
         },
@@ -5183,8 +5198,7 @@
           "isLongtail": true,
           "isCoreLongtail": true,
           "sources": [
-            "구글",
-            "네이버"
+            "구글"
           ],
           "volume": {
             "pc": 70,
@@ -5192,40 +5206,6 @@
             "total": 250,
             "lowerBound": false,
             "compIdx": "낮음"
-          }
-        },
-        {
-          "text": "영어 발음 듣기",
-          "wordCount": 3,
-          "isLongtail": true,
-          "isCoreLongtail": true,
-          "sources": [
-            "구글",
-            "네이버"
-          ],
-          "volume": {
-            "pc": 540,
-            "mobile": 1690,
-            "total": 2230,
-            "lowerBound": false,
-            "compIdx": "높음"
-          }
-        },
-        {
-          "text": "영어 발음기호 읽는법",
-          "wordCount": 3,
-          "isLongtail": true,
-          "isCoreLongtail": true,
-          "sources": [
-            "유튜브",
-            "네이버"
-          ],
-          "volume": {
-            "pc": 250,
-            "mobile": 970,
-            "total": 1220,
-            "lowerBound": false,
-            "compIdx": "중간"
           }
         },
         {
@@ -5245,18 +5225,18 @@
           }
         },
         {
-          "text": "영어 발음 읽어주는 사이트",
-          "wordCount": 4,
+          "text": "영어 발음 듣기",
+          "wordCount": 3,
           "isLongtail": true,
           "isCoreLongtail": true,
           "sources": [
             "구글"
           ],
           "volume": {
-            "pc": "<10",
-            "mobile": 20,
-            "total": 20,
-            "lowerBound": true,
+            "pc": 530,
+            "mobile": 1670,
+            "total": 2200,
+            "lowerBound": false,
             "compIdx": "높음"
           }
         },
@@ -5307,6 +5287,22 @@
             "lowerBound": true,
             "compIdx": "낮음"
           }
+        },
+        {
+          "text": "영어 발음 좋아지는법",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "유튜브"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": 10,
+            "total": 10,
+            "lowerBound": true,
+            "compIdx": "높음"
+          }
         }
       ],
       "ourOutcome": {
@@ -5317,130 +5313,130 @@
         "views7d": 159,
         "ratio": 0.1,
         "harvestMode": false,
-        "updatedAt": "2026-12-13T16:07:19.977Z"
+        "updatedAt": "2026-12-14T16:06:48.416Z"
       }
     },
     {
       "seed": "영어 듣기",
       "tag": "유튜브",
-      "updatedAt": "2026-12-13T16:00:21.268Z",
+      "updatedAt": "2026-12-14T16:00:50.868Z",
       "naverRelatedTop": [
         {
           "keyword": "영어",
-          "pc": 7300,
-          "mobile": 29600,
-          "total": 36900,
+          "pc": 6630,
+          "mobile": 29900,
+          "total": 36530,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "영어단어",
-          "pc": 3620,
-          "mobile": 12300,
-          "total": 15920,
+          "pc": 3520,
+          "mobile": 11900,
+          "total": 15420,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "영어공부혼자하기",
-          "pc": 4480,
-          "mobile": 9970,
-          "total": 14450,
+          "pc": 4200,
+          "mobile": 10100,
+          "total": 14300,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "파닉스",
-          "pc": 1800,
-          "mobile": 6970,
-          "total": 8770,
+          "pc": 1710,
+          "mobile": 7200,
+          "total": 8910,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "시니어",
+          "pc": 1810,
+          "mobile": 4850,
+          "total": 6660,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "영어발음",
-          "pc": 2050,
-          "mobile": 4780,
-          "total": 6830,
+          "pc": 1690,
+          "mobile": 4690,
+          "total": 6380,
           "lowerBound": false,
           "compIdx": "낮음"
         },
         {
-          "keyword": "시니어",
-          "pc": 1960,
-          "mobile": 4780,
-          "total": 6740,
-          "lowerBound": false,
-          "compIdx": "높음"
-        },
-        {
           "keyword": "영어공부",
-          "pc": 2320,
-          "mobile": 3870,
-          "total": 6190,
-          "lowerBound": false,
-          "compIdx": "높음"
-        },
-        {
-          "keyword": "영어해석",
-          "pc": 2570,
-          "mobile": 3130,
-          "total": 5700,
+          "pc": 2270,
+          "mobile": 3790,
+          "total": 6060,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "영어단어장",
-          "pc": 1200,
-          "mobile": 4410,
-          "total": 5610,
+          "pc": 1230,
+          "mobile": 4580,
+          "total": 5810,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "영어해석",
+          "pc": 2320,
+          "mobile": 3140,
+          "total": 5460,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "내신",
-          "pc": 660,
-          "mobile": 3780,
-          "total": 4440,
-          "lowerBound": false,
-          "compIdx": "높음"
-        },
-        {
-          "keyword": "어린이화상영어",
-          "pc": 630,
-          "mobile": 2350,
-          "total": 2980,
+          "pc": 700,
+          "mobile": 3790,
+          "total": 4490,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "기말고사",
-          "pc": 530,
-          "mobile": 2270,
-          "total": 2800,
+          "pc": 670,
+          "mobile": 3200,
+          "total": 3870,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
+          "keyword": "어린이화상영어",
+          "pc": 770,
+          "mobile": 2550,
+          "total": 3320,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "오늘의영어단어",
-          "pc": 470,
-          "mobile": 2180,
-          "total": 2650,
+          "pc": 490,
+          "mobile": 2100,
+          "total": 2590,
           "lowerBound": false,
           "compIdx": "낮음"
         },
         {
-          "keyword": "영어듣기",
-          "pc": 390,
-          "mobile": 2050,
-          "total": 2440,
+          "keyword": "성인영어회화",
+          "pc": 590,
+          "mobile": 1930,
+          "total": 2520,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "단어장",
-          "pc": 710,
-          "mobile": 1710,
+          "pc": 700,
+          "mobile": 1720,
           "total": 2420,
           "lowerBound": false,
           "compIdx": "높음"
@@ -5453,23 +5449,6 @@
       },
       "longtails": [
         {
-          "text": "영어 듣기 시간",
-          "wordCount": 3,
-          "isLongtail": true,
-          "isCoreLongtail": true,
-          "sources": [
-            "구글",
-            "네이버"
-          ],
-          "volume": {
-            "pc": 340,
-            "mobile": 2590,
-            "total": 2930,
-            "lowerBound": false,
-            "compIdx": "높음"
-          }
-        },
-        {
           "text": "영어 듣기 평가",
           "wordCount": 3,
           "isLongtail": true,
@@ -5479,45 +5458,11 @@
             "유튜브"
           ],
           "volume": {
-            "pc": 430,
-            "mobile": 810,
-            "total": 1240,
+            "pc": 420,
+            "mobile": 800,
+            "total": 1220,
             "lowerBound": false,
             "compIdx": "높음"
-          }
-        },
-        {
-          "text": "영어 듣기 점수",
-          "wordCount": 3,
-          "isLongtail": true,
-          "isCoreLongtail": true,
-          "sources": [
-            "구글",
-            "네이버"
-          ],
-          "volume": {
-            "pc": 20,
-            "mobile": 610,
-            "total": 630,
-            "lowerBound": false,
-            "compIdx": "중간"
-          }
-        },
-        {
-          "text": "영어 듣기평가 시간",
-          "wordCount": 3,
-          "isLongtail": true,
-          "isCoreLongtail": true,
-          "sources": [
-            "구글",
-            "네이버"
-          ],
-          "volume": {
-            "pc": 220,
-            "mobile": 480,
-            "total": 700,
-            "lowerBound": false,
-            "compIdx": "중간"
           }
         },
         {
@@ -5535,6 +5480,55 @@
             "total": 70,
             "lowerBound": false,
             "compIdx": "높음"
+          }
+        },
+        {
+          "text": "영어 듣기 연습",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "유튜브",
+            "네이버"
+          ],
+          "volume": {
+            "pc": 10,
+            "mobile": 60,
+            "total": 70,
+            "lowerBound": false,
+            "compIdx": "중간"
+          }
+        },
+        {
+          "text": "영어 듣기 시간",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": 340,
+            "mobile": 2480,
+            "total": 2820,
+            "lowerBound": false,
+            "compIdx": "높음"
+          }
+        },
+        {
+          "text": "영어 듣기 점수",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": 30,
+            "mobile": 570,
+            "total": 600,
+            "lowerBound": false,
+            "compIdx": "중간"
           }
         },
         {
@@ -5570,6 +5564,22 @@
           }
         },
         {
+          "text": "영어 듣기평가 시간",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글"
+          ],
+          "volume": {
+            "pc": 220,
+            "mobile": 470,
+            "total": 690,
+            "lowerBound": false,
+            "compIdx": "중간"
+          }
+        },
+        {
           "text": "영어 듣기 빼고 시간",
           "wordCount": 4,
           "isLongtail": true,
@@ -5594,27 +5604,11 @@
             "구글"
           ],
           "volume": {
-            "pc": 10,
-            "mobile": 40,
-            "total": 50,
-            "lowerBound": false,
+            "pc": "<10",
+            "mobile": 30,
+            "total": 30,
+            "lowerBound": true,
             "compIdx": "높음"
-          }
-        },
-        {
-          "text": "영어 듣기 연습",
-          "wordCount": 3,
-          "isLongtail": true,
-          "isCoreLongtail": true,
-          "sources": [
-            "유튜브"
-          ],
-          "volume": {
-            "pc": 10,
-            "mobile": 60,
-            "total": 70,
-            "lowerBound": false,
-            "compIdx": "중간"
           }
         }
       ]
@@ -5622,7 +5616,7 @@
     {
       "seed": "교통카드 안됨",
       "tag": "가전블로그",
-      "updatedAt": "2026-12-13T16:00:21.268Z",
+      "updatedAt": "2026-12-14T16:00:50.868Z",
       "naverRelatedTop": [
         {
           "keyword": "교통카드안됨",
@@ -5650,26 +5644,9 @@
           ],
           "volume": {
             "pc": 10,
-            "mobile": 160,
-            "total": 170,
+            "mobile": 170,
+            "total": 180,
             "lowerBound": false,
-            "compIdx": "낮음"
-          }
-        },
-        {
-          "text": "갤럭시 교통카드 안됨",
-          "wordCount": 3,
-          "isLongtail": true,
-          "isCoreLongtail": true,
-          "sources": [
-            "유튜브",
-            "네이버"
-          ],
-          "volume": {
-            "pc": "<10",
-            "mobile": 10,
-            "total": 10,
-            "lowerBound": true,
             "compIdx": "낮음"
           }
         },
@@ -5800,13 +5777,29 @@
             "lowerBound": true,
             "compIdx": "낮음"
           }
+        },
+        {
+          "text": "갤럭시 교통카드 안됨",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "유튜브"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": 20,
+            "total": 20,
+            "lowerBound": true,
+            "compIdx": "낮음"
+          }
         }
       ]
     },
     {
       "seed": "영어 발음 규칙",
       "tag": "영어블로그",
-      "updatedAt": "2026-12-13T16:00:21.268Z",
+      "updatedAt": "2026-12-14T16:00:50.868Z",
       "naverRelatedTop": [
         {
           "keyword": "영어발음규칙",
@@ -5893,13 +5886,13 @@
     {
       "seed": "영어 묵음",
       "tag": "영어블로그",
-      "updatedAt": "2026-12-13T16:00:21.268Z",
+      "updatedAt": "2026-12-14T16:00:50.868Z",
       "naverRelatedTop": [
         {
           "keyword": "영어묵음",
           "pc": 10,
-          "mobile": 80,
-          "total": 90,
+          "mobile": 70,
+          "total": 80,
           "lowerBound": false,
           "compIdx": "낮음"
         }
@@ -7439,7 +7432,7 @@
         "views7d": 46,
         "ratio": 4.8,
         "harvestMode": false,
-        "updatedAt": "2026-12-13T16:07:19.977Z"
+        "updatedAt": "2026-12-14T16:06:48.416Z"
       }
     },
     {
@@ -9926,125 +9919,125 @@
     {
       "seed": "세탁기 설치",
       "tag": "가전블로그",
-      "updatedAt": "2026-12-13T16:00:21.268Z",
+      "updatedAt": "2026-12-14T16:00:50.868Z",
       "naverRelatedTop": [
         {
           "keyword": "세탁기",
-          "pc": 22900,
-          "mobile": 72100,
-          "total": 95000,
+          "pc": 21400,
+          "mobile": 73300,
+          "total": 94700,
           "lowerBound": false,
           "compIdx": "중간"
         },
         {
           "keyword": "건조기",
-          "pc": 14700,
-          "mobile": 56700,
-          "total": 71400,
+          "pc": 13700,
+          "mobile": 58500,
+          "total": 72200,
           "lowerBound": false,
-          "compIdx": "높음"
+          "compIdx": "중간"
         },
         {
           "keyword": "드럼세탁기",
-          "pc": 8230,
-          "mobile": 29500,
-          "total": 37730,
+          "pc": 7350,
+          "mobile": 29600,
+          "total": 36950,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "삼성케어플러스",
-          "pc": 6170,
-          "mobile": 25200,
-          "total": 31370,
+          "pc": 5780,
+          "mobile": 24700,
+          "total": 30480,
           "lowerBound": false,
           "compIdx": "중간"
         },
         {
           "keyword": "벽걸이에어컨",
-          "pc": 10600,
-          "mobile": 13300,
-          "total": 23900,
+          "pc": 9660,
+          "mobile": 13200,
+          "total": 22860,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "주방후드교체",
-          "pc": 1410,
-          "mobile": 7680,
-          "total": 9090,
+          "pc": 1330,
+          "mobile": 7790,
+          "total": 9120,
           "lowerBound": false,
           "compIdx": "중간"
         },
         {
           "keyword": "보일러분배기",
-          "pc": 1450,
-          "mobile": 7320,
-          "total": 8770,
-          "lowerBound": false,
-          "compIdx": "높음"
-        },
-        {
-          "keyword": "드럼세탁기청소",
-          "pc": 870,
-          "mobile": 7430,
+          "pc": 1350,
+          "mobile": 6950,
           "total": 8300,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
+          "keyword": "드럼세탁기청소",
+          "pc": 850,
+          "mobile": 7400,
+          "total": 8250,
+          "lowerBound": false,
+          "compIdx": "높음"
+        },
+        {
           "keyword": "세탁기통세척",
-          "pc": 470,
-          "mobile": 5570,
-          "total": 6040,
+          "pc": 370,
+          "mobile": 5440,
+          "total": 5810,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "통돌이세탁기청소",
-          "pc": 580,
-          "mobile": 4940,
-          "total": 5520,
+          "pc": 550,
+          "mobile": 4840,
+          "total": 5390,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "보일러분배기교체비용",
-          "pc": 570,
-          "mobile": 3360,
-          "total": 3930,
+          "pc": 520,
+          "mobile": 3130,
+          "total": 3650,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "콘센트교체",
-          "pc": 490,
-          "mobile": 2680,
-          "total": 3170,
+          "pc": 480,
+          "mobile": 2670,
+          "total": 3150,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "삼성건조기청소",
-          "pc": 210,
-          "mobile": 2640,
-          "total": 2850,
+          "pc": 200,
+          "mobile": 2690,
+          "total": 2890,
+          "lowerBound": false,
+          "compIdx": "중간"
+        },
+        {
+          "keyword": "건조기청소",
+          "pc": 280,
+          "mobile": 2260,
+          "total": 2540,
           "lowerBound": false,
           "compIdx": "높음"
         },
         {
           "keyword": "도어락수리",
-          "pc": 80,
-          "mobile": 2590,
-          "total": 2670,
-          "lowerBound": false,
-          "compIdx": "높음"
-        },
-        {
-          "keyword": "냉장고청소",
-          "pc": 320,
-          "mobile": 2080,
-          "total": 2400,
+          "pc": 70,
+          "mobile": 2410,
+          "total": 2480,
           "lowerBound": false,
           "compIdx": "높음"
         }
@@ -10056,7 +10049,7 @@
       },
       "longtails": [
         {
-          "text": "세탁기 설치 불가",
+          "text": "세탁기 설치 방법",
           "wordCount": 3,
           "isLongtail": true,
           "isCoreLongtail": true,
@@ -10066,11 +10059,11 @@
             "네이버"
           ],
           "volume": {
-            "pc": "<10",
-            "mobile": "<10",
-            "total": 0,
-            "lowerBound": true,
-            "compIdx": "낮음"
+            "pc": 30,
+            "mobile": 190,
+            "total": 220,
+            "lowerBound": false,
+            "compIdx": "높음"
           }
         },
         {
@@ -10108,6 +10101,23 @@
           }
         },
         {
+          "text": "세탁기 설치 시간",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글",
+            "네이버"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": 90,
+            "total": 90,
+            "lowerBound": true,
+            "compIdx": "높음"
+          }
+        },
+        {
           "text": "세탁기 설치 공간",
           "wordCount": 3,
           "isLongtail": true,
@@ -10125,7 +10135,24 @@
           }
         },
         {
-          "text": "세탁기 설치 위치",
+          "text": "세탁기 설치 불가",
+          "wordCount": 3,
+          "isLongtail": true,
+          "isCoreLongtail": true,
+          "sources": [
+            "구글",
+            "유튜브"
+          ],
+          "volume": {
+            "pc": "<10",
+            "mobile": "<10",
+            "total": 0,
+            "lowerBound": true,
+            "compIdx": "낮음"
+          }
+        },
+        {
+          "text": "세탁기 설치 단차",
           "wordCount": 3,
           "isLongtail": true,
           "isCoreLongtail": true,
@@ -10142,33 +10169,18 @@
           }
         },
         {
-          "text": "세탁기 설치 방법",
+          "text": "세탁기 설치 위치",
           "wordCount": 3,
           "isLongtail": true,
           "isCoreLongtail": true,
           "sources": [
-            "구글"
-          ],
-          "volume": {
-            "pc": 30,
-            "mobile": 190,
-            "total": 220,
-            "lowerBound": false,
-            "compIdx": "높음"
-          }
-        },
-        {
-          "text": "세탁기 설치 시간",
-          "wordCount": 3,
-          "isLongtail": true,
-          "isCoreLongtail": true,
-          "sources": [
-            "구글"
+            "유튜브",
+            "네이버"
           ],
           "volume": {
             "pc": "<10",
-            "mobile": 90,
-            "total": 90,
+            "mobile": 20,
+            "total": 20,
             "lowerBound": true,
             "compIdx": "높음"
           }
@@ -10190,8 +10202,8 @@
           }
         },
         {
-          "text": "세탁기 설치 후 바로 사용",
-          "wordCount": 5,
+          "text": "세탁기 설치시 기존 세탁기",
+          "wordCount": 4,
           "isLongtail": true,
           "isCoreLongtail": true,
           "sources": [
@@ -10203,22 +10215,6 @@
             "total": 0,
             "lowerBound": true,
             "compIdx": "낮음"
-          }
-        },
-        {
-          "text": "세탁기 설치 단차",
-          "wordCount": 3,
-          "isLongtail": true,
-          "isCoreLongtail": true,
-          "sources": [
-            "유튜브"
-          ],
-          "volume": {
-            "pc": "<10",
-            "mobile": 10,
-            "total": 10,
-            "lowerBound": true,
-            "compIdx": "높음"
           }
         }
       ]
@@ -10869,7 +10865,7 @@
     }
   ],
   "outcomeFeedback": {
-    "updatedAt": "2026-12-13T16:07:19.977Z",
+    "updatedAt": "2026-12-14T16:06:48.416Z",
     "recordedCount": 28,
     "harvestKeywords": [],
     "byEpisode": [
@@ -11318,6 +11314,21 @@
       "collected": 3,
       "blocked": false,
       "reason": ""
+    },
+    {
+      "at": "2026-12-14T15:13:19.519Z",
+      "pc": "DESKTOP-UA9AKL2",
+      "seeds": [
+        "영어 발음",
+        "영어 듣기",
+        "교통카드 안됨",
+        "세탁기 설치",
+        "영어 발음 규칙",
+        "영어 묵음"
+      ],
+      "collected": 5,
+      "blocked": false,
+      "reason": "검색어와 상관없는 결과라 저장하지 않은 시드: 영어 발음(영화·영화순위)"
     }
   ],
   "ideaSeedHistory": [

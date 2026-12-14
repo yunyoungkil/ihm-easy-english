@@ -6,7 +6,8 @@
 // 아니면 ok:false로 크게 알리고 보관함은 지우지 않는다. 보관함은 되돌려 놓기가 성공했을 때만 지운다. force·reset --hard 없음.
 // safe-pull.mjs와 loop-data-sync.mjs가 같이 쓰므로 이 둘 중 어느 것도 불러오지 않는다(순환 방지).
 
-import {copyFileSync, existsSync, mkdirSync, rmSync} from 'node:fs';
+import {copyFileSync, existsSync, mkdirSync} from 'node:fs';
+import {removeFileSync} from './fs-safe.mjs';
 import {dirname, join} from 'node:path';
 import {WORKFLOW_MAP_OUTPUT_PATHS} from './workflow-map-outputs.mjs';
 
@@ -91,7 +92,7 @@ export async function pullRebaseKeepingLocal(git, {projectDir, backupRoot, now =
       const co = await git(['checkout', '--', rel]);
       if (co.code !== 0) return failure({backupDir, stashHash: after, files: [rel]});
     } else {
-      rmSync(src, {force: true});
+      removeFileSync(src); // 한글 이름 파일에서 rmSync가 프로세스를 죽임(bug-20261214-2)
     }
   }
 

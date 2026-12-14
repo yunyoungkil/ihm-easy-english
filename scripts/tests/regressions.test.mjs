@@ -131,3 +131,32 @@ test('안전선 L04: 제목·썸네일 시간 표기 추출은 0.1초 같은 감
   assert.equal(mismatch.length, 1);
   assert.match(mismatch[0], /길이 표기 불일치/);
 });
+
+test('파일 지우기는 removeFileSync(unlinkSync)로 — 노드 24.7.0 rmSync는 한글 경로에서 프로세스가 죽는다(bug-20261214-2)', async () => {
+  const {removeFileSync} = await import('../fs-safe.mjs');
+  const dir = mkdtempSync(join(tmpdir(), 'fs-safe-'));
+  try {
+    const ko = join(dir, '한글 이름 파일.txt');
+    writeFileSync(ko, 'x');
+    assert.equal(removeFileSync(ko), true);
+    assert.equal(existsSync(ko), false);
+    assert.equal(removeFileSync(join(dir, '없는 파일.txt')), false, '없으면 조용히 false');
+  } finally { rmSync(dir, {recursive: true, force: true}); } // 폴더 이름은 영문(안의 한글 파일은 괜찮음)
+  // 다시 생기지 않게: scripts 안(시험 제외)에서 recursive 없는 rmSync(= 파일 하나 지우기)를 쓰지 않는다
+  const {readdirSync, statSync} = await import('node:fs');
+  const root = join(import.meta.dirname, '..');
+  const offenders = [];
+  const walk = (d) => {
+    for (const name of readdirSync(d)) {
+      const p = join(d, name);
+      if (name === 'tests' || name === 'node_modules') continue;
+      if (statSync(p).isDirectory()) { walk(p); continue; }
+      if (!name.endsWith('.mjs')) continue;
+      readFileSync(p, 'utf8').split(/\r?\n/).forEach((line, i) => {
+        if (/\brmSync\(/.test(line) && !/recursive\s*:\s*true/.test(line) && !/^\s*\/\//.test(line)) offenders.push(`${p.slice(root.length + 1)}:${i + 1}`);
+      });
+    }
+  };
+  walk(root);
+  assert.deepEqual(offenders, [], '파일 하나는 scripts/fs-safe.mjs의 removeFileSync로 지운다');
+});

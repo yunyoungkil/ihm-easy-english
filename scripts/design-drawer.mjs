@@ -18,7 +18,8 @@
 //   show <id>                                 기획용 글(고른 장면·이유·프롬프트)
 //   query <키워드> [--stage=Y2] [--limit=5]    모든 에이전트용 지식서랍 검색 + 팩트체크 선별 수칙 출력
 import {execFile} from 'node:child_process';
-import {existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync} from 'node:fs';
+import {existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync} from 'node:fs';
+import {removeFileSync} from './fs-safe.mjs';
 import {basename, dirname, extname, isAbsolute, join, relative, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {hostname, tmpdir} from 'node:os';
@@ -625,7 +626,7 @@ export function deleteOrHideKnowledgeSourceIndex(projectDir, id, {action = 'dele
   }
   let removedLocal = false;
   if (existsSync(targetAbs)) {
-    rmSync(targetAbs, {force: true});
+    removeFileSync(targetAbs); // 한글 이름 파일에서 rmSync가 프로세스를 죽임(bug-20261214-2)
     removedLocal = true;
   }
   removed.add(cleanId);
@@ -1971,7 +1972,7 @@ export function renderDrawerCatalog(drawer) {
 export function cleanupDownloadedVideo(filePath, {isDownloaded = false} = {}) {
   if (!isDownloaded || !filePath) return false;
   if (!existsSync(filePath)) return false;
-  rmSync(filePath, {force: true});
+  removeFileSync(filePath);
   return true;
 }
 

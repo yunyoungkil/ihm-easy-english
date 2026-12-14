@@ -5,7 +5,8 @@
 // 나란히 비교해 "썸네일·제목·문구 시너지 덕인가, 인기 주제·시의성 아이디어 덕인가"를 판정한다.
 // 사용: node scripts/collect-packaging-cases.mjs [--limit 2] [--channels 4] [--dry-run]
 
-import {existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync} from 'node:fs';
+import {removeFileSync} from './fs-safe.mjs';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {
@@ -732,8 +733,8 @@ function createCaseSaver({
     const nextLib = {...lib, updatedAt: today, cases: [...(lib.cases || []), record]};
     const problems = validateCases(nextLib, {imageExists: (rel) => existsSync(join(imageBase, rel))});
     if (problems.length) {
-      rmSync(absImg, {force: true});
-      rmSync(absContrastImg, {force: true});
+      removeFileSync(absImg); // 한글 경로에서 rmSync가 프로세스를 죽임(bug-20261214-2)
+      removeFileSync(absContrastImg);
       const reason = `사례집 검사 실패: ${problems.slice(0, 3).join(' / ')}`;
       failures[target.videoId] = {failedAt: now.toISOString(), reason: reason.slice(0, 200)};
       rejected.push({videoId: target.videoId, reason});

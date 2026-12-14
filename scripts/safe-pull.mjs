@@ -15,7 +15,8 @@
 //   - 던지지 않는다. 실패는 {ok:false, stage, error}로 알린다. force 동작은 없다.
 
 import {execFile} from 'node:child_process';
-import {copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync} from 'node:fs';
+import {copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync} from 'node:fs';
+import {removeFileSync} from './fs-safe.mjs';
 import {hostname, tmpdir} from 'node:os';
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -263,7 +264,7 @@ export async function safePull({
             if (co.code !== 0) return {ok: false, stage: 'pull', error: errText(co.out), restored, unwound, backupDir};
           } else {
             // 이 PC에서만 새로 만든(HEAD에 없는) 파일이 원격과 부딪히면 백업 후 치운다.
-            rmSync(src, {force: true});
+            removeFileSync(src); // 한글 이름 파일에서 rmSync가 프로세스를 죽임(bug-20261214-2)
           }
           restored.push(rel);
         }

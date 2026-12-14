@@ -19,7 +19,7 @@
 //   query <키워드> [--stage=Y2] [--limit=5]    모든 에이전트용 지식서랍 검색 + 팩트체크 선별 수칙 출력
 import {execFile} from 'node:child_process';
 import {existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync} from 'node:fs';
-import {removeFileSync} from './fs-safe.mjs';
+import {removeFileSync, writeFileRetrySync} from './fs-safe.mjs';
 import {basename, dirname, extname, isAbsolute, join, relative, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {hostname, tmpdir} from 'node:os';
@@ -75,7 +75,7 @@ export function loadDrawer(projectDir) {
   }
 }
 
-export function saveDrawer(projectDir, drawer) {
+export function saveDrawer(projectDir, drawer, {writeFile = writeFileRetrySync} = {}) {
   const p = join(projectDir, DRAWER_INDEX_REL);
   mkdirSync(dirname(p), {recursive: true});
   const payload = {
@@ -87,9 +87,17 @@ export function saveDrawer(projectDir, drawer) {
     ...(Array.isArray(drawer.removedSourceIndexIds) && drawer.removedSourceIndexIds.length ? {removedSourceIndexIds: drawer.removedSourceIndexIds} : {}),
     ...(Array.isArray(drawer.hiddenSourceIndexIds) && drawer.hiddenSourceIndexIds.length ? {hiddenSourceIndexIds: drawer.hiddenSourceIndexIds} : {}),
   };
-  writeFileSync(p, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
+  // 카드 원본은 잠깐 잠겨도 몇 번 다시 쓴다(끝내 실패면 던짐 — 진짜 저장 실패).
+  writeFile(p, `${JSON.stringify(payload, null, 2)}\n`);
+  // 요약 목록은 원본에서 다시 만들 수 있으니, 끝내 못 써도 요청을 실패로 돌리지 않는다(카드는 이미 저장됨 → 화면에 오류가 뜨면 대표님이 또 넣어 같은 카드가 두 장 생김, bug-20261212-7).
   const catPath = join(projectDir, DRAWER_CATALOG_REL);
-  writeFileSync(catPath, `${renderDrawerCatalog(drawer)}\n`, 'utf8');
+  try {
+    writeFile(catPath, `${renderDrawerCatalog(drawer)}\n`);
+    return {catalogOk: true};
+  } catch (e) {
+    console.warn(`[지식서랍] 요약 목록(${DRAWER_CATALOG_REL}) 저장 실패 — 카드는 저장됨, 다음 저장 때 다시 씀: ${e?.message ?? e}`);
+    return {catalogOk: false, catalogError: String(e?.message ?? e)};
+  }
 }
 
 const CATEGORY_RULES = [
@@ -2848,6 +2856,18 @@ export function grabOriginalFrameArgs(file, t, out) {
 }
 
 /**
+ * 원본 한 장 뽑기. 실패하면 한 번 더 하고(12/12 전체 시험 중 가끔 0장, 단독·동시 8번은 재현 안 됨 — bug-20261212-8),
+ * 그래도 실패면 ffmpeg 오류 끝 두 줄을 남겨 다음에 원인을 볼 수 있게 한다. 성공하면 true.
+ */
+export async function grabFrameWithRetry(runImpl, file, t, absOut, log = console.log) {
+  let r = await runImpl('ffmpeg', grabOriginalFrameArgs(file, t, absOut));
+  if (r.code !== 0) r = await runImpl('ffmpeg', grabOriginalFrameArgs(file, t, absOut));
+  if (r.code === 0) return true;
+  log(`원본 한 장 뽑기 실패(${t}초, 두 번, 종료 ${r.code}): ${String(r.stderr || r.stdout || '').trim().split(/\r?\n/).slice(-2).join(' / ').slice(0, 300)}`);
+  return false;
+}
+
+/**
  * 지식서랍 묶음 3(3-1~3-2): 2-3단계에서 고른 지정 시점만 원본 해상도로 캡처하고,
  * URL 임시 영상은 finally에서 즉시 영구 삭제하며 공용 상대 경로만 남긴다.
  */
@@ -2926,8 +2946,7 @@ export async function extractCapturePointFrames(projectDir, itemId, {runImpl = r
         const tTag = String(t).replace(/\./g, '_');
         const rel = toCommonRelativeMediaPath(`${mediaRel}/captures/p${String(index).padStart(2, '0')}-t${tTag}.jpg`, projectDir);
         const absOut = join(projectDir, rel);
-        const r = await runImpl('ffmpeg', grabOriginalFrameArgs(file, t, absOut));
-        if (r.code === 0) {
+        if (await grabFrameWithRetry(runImpl, file, t, absOut, log)) {
           point.frames.push({t, path: rel});
           totalFrames += 1;
         }
@@ -3097,8 +3116,7 @@ export async function extractManualTimestampFrames(projectDir, itemId, {
         const tTag = String(t).replace(/\./g, '_');
         const rel = toCommonRelativeMediaPath(`${mediaRel}/manual/m${String(index).padStart(2, '0')}-t${tTag}.jpg`, projectDir);
         const absOut = join(projectDir, rel);
-        const r = await runImpl('ffmpeg', grabOriginalFrameArgs(file, t, absOut));
-        if (r.code === 0) {
+        if (await grabFrameWithRetry(runImpl, file, t, absOut, log)) {
           point.frames.push({t, path: rel});
           totalFrames += 1;
         }

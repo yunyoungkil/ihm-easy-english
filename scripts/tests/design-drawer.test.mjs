@@ -1932,3 +1932,46 @@ test('지식서랍 통합 태그·한 줄 요약(2026-12-10): 기존 위키·외
   const effects = KNOWLEDGE_SOURCE_INDEX.find((x) => x.id === 'wiki-effects');
   assert.match(effects.note, /카메라 샷 14종/);
 });
+
+test('saveDrawer(bug-20261212-7): 잠깐 잠긴 쓰기는 다시 쓰고, 요약 목록을 끝내 못 써도 카드는 저장되고 요청은 실패로 안 돌린다', async () => {
+  const {writeFileRetrySync} = await import('../fs-safe.mjs');
+  const lockErr = (code) => Object.assign(new Error(`${code}: unknown error, open 'design-drawer-catalog.md'`), {code});
+  // 다시 쓰기: 잠김 두 번 뒤 성공 → 3번째, 쉼은 150·300ms / 잠김 아닌 오류는 바로 던짐 / 끝까지 잠기면 정해진 횟수 뒤 던짐
+  let calls = 0;
+  const waits = [];
+  assert.equal(writeFileRetrySync('x', 'd', {write: () => { calls += 1; if (calls < 3) throw lockErr('UNKNOWN'); }, sleep: (ms) => waits.push(ms)}), 3);
+  assert.deepEqual(waits, [150, 300]);
+  assert.throws(() => writeFileRetrySync('x', 'd', {write: () => { throw lockErr('ENOENT'); }, sleep: () => assert.fail('잠김이 아니면 기다리지 않는다')}), /ENOENT/);
+  let tries = 0;
+  assert.throws(() => writeFileRetrySync('x', 'd', {tries: 4, write: () => { tries += 1; throw lockErr('EBUSY'); }, sleep: () => {}}), /EBUSY/);
+  assert.equal(tries, 4);
+  // saveDrawer: 요약 목록 쓰기만 끝내 실패 → 카드 원본은 저장, 결과는 catalogOk false, 던지지 않음
+  const dir = mkdtempSync(join(tmpdir(), 'drawer-lock-'));
+  try {
+    const item = {id: 'dd-20261212-2', title: '둘째 카드', intent: '모션 전환 참고', categories: ['모션그래픽'], mediaDir: `${DRAWER_MEDIA_REL}/dd-20261212-2`, scenes: [], picks: []};
+    const writeFile = (p, data) => { if (p.endsWith('design-drawer-catalog.md')) throw lockErr('UNKNOWN'); writeFileSync(p, data, 'utf8'); };
+    const res = saveDrawer(dir, {items: [item]}, {writeFile});
+    assert.equal(res.catalogOk, false);
+    assert.match(res.catalogError, /UNKNOWN/);
+    assert.equal(loadDrawer(dir).items[0].id, 'dd-20261212-2', '카드는 저장됨');
+    assert.equal(existsSync(join(dir, DRAWER_CATALOG_REL)), false);
+    // 다음 저장 때 요약 목록이 다시 써진다
+    assert.deepEqual(saveDrawer(dir, {items: [item]}), {catalogOk: true});
+    assert.match(readFileSync(join(dir, DRAWER_CATALOG_REL), 'utf8'), /dd-20261212-2/);
+  } finally { rmSync(dir, {recursive: true, force: true}); }
+});
+
+test('grabFrameWithRetry(bug-20261212-8): 원본 한 장 뽑기가 한 번 실패하면 한 번 더, 두 번 다 실패면 ffmpeg 오류 끝 줄을 남기고 false', async () => {
+  const {grabFrameWithRetry} = await import('../design-drawer.mjs');
+  let calls = 0;
+  const flaky = async (cmd) => { calls += 1; assert.equal(cmd, 'ffmpeg'); return calls === 1 ? {code: 1, stdout: '', stderr: 'busy'} : {code: 0, stdout: '', stderr: ''}; };
+  assert.equal(await grabFrameWithRetry(flaky, 'a.mp4', 2, 'o.jpg', () => assert.fail('성공이면 남기지 않는다')), true);
+  assert.equal(calls, 2);
+  const logs = [];
+  calls = 0;
+  const broken = async () => { calls += 1; return {code: 69, stdout: '', stderr: 'line1\nInput/output error\nConversion failed!'}; };
+  assert.equal(await grabFrameWithRetry(broken, 'a.mp4', 2, 'o.jpg', (s) => logs.push(s)), false);
+  assert.equal(calls, 2, '세 번째는 없다');
+  assert.equal(logs.length, 1);
+  assert.match(logs[0], /2초, 두 번, 종료 69\): Input\/output error \/ Conversion failed!/);
+});

@@ -925,6 +925,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'knowledge/data-consumption-map.md', label: '데이터 소비 지도'},
       {path: 'knowledge/workflow-map/discussions.json', label: '설계 논의 과정 기록', optional: true},
       {path: 'data/ai-split/', label: '맡긴 일 기록(브리핑 ⚖️ 줄·npm run split -- list가 읽음)', optional: true},
+      {path: 'data/youtube/briefing-collect.json', label: '오늘 브리핑 수집 끝 표시(있으면 두 번째 PC는 다시 모으지 않음 · briefing-sync·owner-write-push가 읽음)', optional: true},
     ],
     dataOutputs: [
       {path: 'knowledge/workflow-map/README.md', label: '전체 연결 지도 허브', optional: true},
@@ -966,6 +967,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/route-slip.mjs', label: '길 안내 한 장 만들기·도장·붙여 넣을 문구·측정(npm run route)'},
       {path: 'scripts/review-run.mjs', label: '검사 대화를 메인이 화면 없이 띄우기 — 덜 쓴 쪽(구현 반대 회사): 클로드 Opus 엑스트라 높음 / 제미나이 Neon XHigh 명령 없이(npm run review-run, 12/14)'},
       {path: 'scripts/impl-run.mjs', label: '제미나이 구현 일꾼을 메인이 화면 없이 띄우기 — 명령 없이·바꿀 파일만 쓰기·시험은 띄우는 쪽이 돌리고 고쳐 쓰기 1번(npm run impl-run, 12/14 묶음 2-3)'},
+      {path: 'scripts/research-run.mjs', label: '조사 넘기기 — 제미나이가 파일·기록·웹(--web)을 읽고 정해진 틀(결론·확인한 사실+출처·가설·반대 근거·못 찾은 것)로 요약만 씀, 메인은 대조만(npm run research-run, 12/14)'},
       {path: 'scripts/ai-split.mjs', label: '두 통(클로드·제미나이) 남은 양 읽기·덜 쓴 쪽에 맡기는 규칙·맡긴 일 기록(npm run split, 묶음 1)'},
       {path: 'scripts/agy-terms-watch.mjs', label: '제미나이 띄우기 약관 문장 매일 확인 — 공식 FAQ에서 사라지면 검사·구현 띄우기 멈춤(묶음 2-4)'},
       {path: 'scripts/model-gate.mjs', label: '모델·강도 문지기 훅(길 안내 도장·기준 미달 막기·안내판)'},
@@ -4555,7 +4557,7 @@ ${mm}
   </style>
   <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-  <script>window.markmap = { autoLoader: { manual: false } };</script>
+  <script>window.markmap = { autoLoader: { manual: true } };</script>
   <script src="https://cdn.jsdelivr.net/npm/markmap-autoloader@0.18"></script>
 </head>
 <body>
@@ -4674,10 +4676,23 @@ ${mindmapBody}
   <script>
     const DATA = ${payload};
     mermaid.initialize({ startOnLoad: false, securityLevel: 'loose', theme: 'default', maxTextSize: 300000, maxEdges: 3000 });
+    // 칸 폭이 0일 때(휴대폰 폭에서 서랍이 화면을 다 덮을 때) 그리면 머메이드·마크맵이 translate(NaN) 오류를 낸다 → 폭이 생긴 뒤 그린다(bug-20261214-7)
+    const whenWide = (box, fn) => {
+      if (!box || box.clientWidth || !window.ResizeObserver) return fn();
+      const ro = new ResizeObserver(() => { if (box.clientWidth) { ro.disconnect(); fn(); } });
+      ro.observe(box);
+    };
+    const runMermaid = (slot) => {
+      if (slot.dataset.waitWidth) return;
+      slot.dataset.waitWidth = '1';
+      whenWide(slot.closest('.pz-view') || slot.parentElement, () => { delete slot.dataset.waitWidth; if (!slot.hasAttribute('data-processed')) mermaid.run({ nodes: [slot] }).then(() => afterDiagramRender(slot)); });
+    };
+    const MM = window.markmap && window.markmap.autoLoader;
+    if (MM && MM.manual) Promise.resolve(MM.ready).then(() => document.querySelectorAll('.markmap').forEach((el) => whenWide(el, () => MM.render(el))));
     const renderActiveFlow = () => {
       requestAnimationFrame(() => {
         const activeSlot = document.querySelector('#panel-flow .flow-slot.active pre.mermaid:not([data-processed])');
-        if (activeSlot) mermaid.run({ nodes: [activeSlot] }).then(() => afterDiagramRender(activeSlot));
+        if (activeSlot) runMermaid(activeSlot);
       });
     };
     // 머메이드 그림을 실제 크기로 고정한 뒤 처음 보기로 맞춘다(다 들어가면 전체, 크면 글씨가 읽히는 크기로 왼쪽 위부터)
@@ -4746,7 +4761,7 @@ ${mindmapBody}
     const renderActiveDataFlow = () => {
       requestAnimationFrame(() => {
         const slot = document.querySelector('#panel-dataflow .df-slot.active pre.mermaid:not([data-processed])');
-        if (slot) mermaid.run({ nodes: [slot] }).then(() => afterDiagramRender(slot));
+        if (slot) runMermaid(slot);
       });
     };
 

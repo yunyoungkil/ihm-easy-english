@@ -143,3 +143,4 @@ output/blog/logs/
 output/blog/private/
 # 두 통 남은 양 읽은 값(PC마다 10분 저장소 · 2026-12-14 묶음 1)
 output/ai-split/
+output/research/

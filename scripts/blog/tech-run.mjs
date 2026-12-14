@@ -38,6 +38,7 @@ import {loadAdUnits} from './ad-slots.mjs';
 import {syncPaths} from '../loop-data-sync.mjs';
 import {safePull} from '../safe-pull.mjs';
 import {getPillar1ChannelKeywords} from '../pillar1-keywords.mjs';
+import {appendTechRunLog, buildTechRunLogEntry} from './tech-run-log.mjs';
 
 export const WRITING_WEEKDAYS = [1, 3, 5]; // allow-literal: 설계 6-2 처음 4주 주 3편 가설
 export const MAX_CONSECUTIVE_REJECTS = 3; // allow-literal: 설계 6-7
@@ -1142,14 +1143,19 @@ function parseCliArgs(argv) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  // 작업 스케줄러는 화면 출력을 남기지 않으므로 끝날 때마다 PC 로컬 기록에 한 줄 남긴다(2026-12-14, bug-20261214-3, tech-run-log.mjs).
+  let logMode = process.argv.slice(2).length ? 'manual' : 'auto';
   try {
     const opts = parseCliArgs(process.argv.slice(2));
+    logMode = opts.fillBuffer > 0 ? 'fill-buffer' : opts.mode;
     const result = opts.fillBuffer > 0
       ? await fillScheduleBuffer({targetCount: opts.fillBuffer})
       : await runTechOnce(opts);
+    appendTechRunLog(buildTechRunLogEntry({mode: logMode, result}));
     console.log(JSON.stringify(result, null, 2));
   } catch (err) {
-    console.error(err.message);
+    appendTechRunLog(buildTechRunLogEntry({mode: logMode, error: err}));
+    console.error(err?.stack || err?.message || String(err));
     process.exitCode = 1;
   }
 }

@@ -12,6 +12,7 @@ import {loadPending} from './hub-pending.mjs';
 import {STUDIO_IMPORT_LOG_REL} from './import-studio-research.mjs';
 import {loadHubAudienceNeeds, loadHubItems} from './pillar2-competitor-hub.mjs';
 import {readLatestLoopReport} from './loop-report.mjs';
+import {lastAutoTechRun, readTechRunLog, techRunCrashProblem} from './blog/tech-run-log.mjs';
 
 const H = 3600 * 1000;
 const D = 24 * H;
@@ -135,6 +136,7 @@ export function checkLoopHealth({
   audienceDnaUpdatedAt = null, competitorsAnalyzedAt = null, episodeOutcomes = [], successPatternIds = [],
   episodesMissingSources = [], nextInputGeneratedAt = undefined, episodesMissingInputRef = [], oldReportFiles = 0, studioResearch = null,
   scheduledLoopEnabled = false, pillar2UpdatedAt = null,
+  techRunLast = null, // 이 PC 가전 블로그 마지막 무인 실행 기록(tech-run-log.mjs). 오류면 고장 줄.
   y1 = undefined, // 있으면 매일 수집 갈래별 점검(checkY1Branches 재료)을 함께 한다. 없으면 건너뛴다.
 }) {
   const problems = [];
@@ -180,6 +182,9 @@ export function checkLoopHealth({
     add('old-reports-done', `합친 리포트가 예전 리포트 영상을 다 따라잡았다 — 예전 댓글·대본 리포트 코드와 파일 ${oldReportFiles}개를 지울 차례(knowledge/now.md 계획)`);
   }
   if (episodesMissingInputRef.length) add('brief-input', `BRIEF.md 기획 근거에 "다음 기획 입력" 인용이 없는 새 편: ${episodesMissingInputRef.join(', ')}`);
+
+  const techCrash = techRunCrashProblem(techRunLast);
+  if (techCrash) add(techCrash.id, techCrash.text);
 
   let waiting = [];
   if (y1) {
@@ -236,6 +241,7 @@ export function loadLoopHealth(projectDir, now = new Date(), {scheduledLoopEnabl
     oldReportFiles: 0,
     scheduledLoopEnabled,
     pillar2UpdatedAt: pillar2Ledger.updatedAt || null,
+    techRunLast: lastAutoTechRun(readTechRunLog()),
   });
 }
 

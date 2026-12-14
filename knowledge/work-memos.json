@@ -1859,7 +1859,7 @@
       "id": "test-20261210-1",
       "kind": "test",
       "title": "가전 블로그 무인 발행·중복 차단 실전 확인",
-      "detail": "가전 블로그 무인 발행·중복 차단 실전 확인 (대상: scripts/blog/tech-run.mjs)",
+      "detail": "가전 블로그 무인 발행·중복 차단 실전 확인 (대상: scripts/blog/tech-run.mjs) / 추가 변경: scripts/blog/tech-run-log.mjs, scripts/loop-health.mjs",
       "stageIds": [
         "B3"
       ],
@@ -3361,6 +3361,11 @@
           "text": "12/14 13시 집 PC(UA9AKL2)에서 확인: ① 예약 작업 IHM-Blog-Tech-Writer는 월·수·금 02:00만 돈다(Weekly MON,WED,FRI) → 12/12(토)·12/13(일) 기록 0건은 정상. ② 12/14(월) 02:00 실행은 마지막 결과 코드 1(오류로 끝남)인데 tech-runs.json에 이 PC 기록이 없다 → 기록을 남기기 전에 예외로 끝난 것. 받기 실패면 pull-failed를 남기므로 그 전·밖의 예외(가설). 같은 시각 이 PC에서 클로드 대화가 01:48~02:26 연달아 커밋 중이었음(겹침 가설). ③ 예약 작업 출력이 어디에도 저장되지 않아 오류 문장을 못 봄 — 이게 진짜 구멍. ④ 작업 폴더에서 data/blog/drafts/washer-dryer-stack-vs-side-by-side.json이 지워진 채(커밋 안 됨) 남아 있음, 지운 주체 미확인. 다음: 예약 작업 출력을 파일로 남기게 고치고(제미나이 구현 몫), 지워진 초안은 12/11 그림 미룸 이어받기에 필요하니 되살릴지 판단.",
           "by": "AI",
           "at": "2026-12-14T13:00:52+09:00"
+        },
+        {
+          "text": "12/14 고침: tech-run.mjs가 끝날 때마다(성공·오류) PC 로컬 %LOCALAPPDATA%\\ihm-easy-english\\tech-run-log.jsonl에 한 줄 남기고(오류면 문장·위치 6줄), 마지막 무인 실행이 오류면 브리핑 시스템 고장 줄(blog-tech-crash)로 뜬다(scripts/blog/tech-run-log.mjs, loop-health.mjs). 저장소 안에 안 쓰는 이유: 고장 순간 안 올린 변경이 다음 실행의 받기를 막을 수 있음. 지워졌던 초안 washer-dryer-stack-vs-side-by-side.json은 마지막 커밋본으로 되살림(다음 실행이 그림 단계부터 이어 가게). 남은 것: 12/16(수) 02:00 실행 뒤 기록 파일·tech-runs.json 확인 → 오류면 그 문장으로 원인 수리, 정상 발행이면 닫음.",
+          "by": "AI",
+          "at": "2026-12-14T13:26:04+09:00"
         }
       ]
     },
@@ -5240,6 +5245,22 @@
       "startedAt": "2026-12-14T09:18:07+09:00",
       "endedAt": "2026-12-14T09:32:16+09:00",
       "actualMin": 14,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
+    },
+    {
+      "id": "time-20261214-9",
+      "task": "가전 블로그 무인 실행 오류를 PC 로컬 기록에 남기고 브리핑 고장 줄로 띄우기",
+      "estimateMin": [
+        15,
+        40
+      ],
+      "startedAt": "2026-12-14T13:21:17+09:00",
+      "endedAt": "2026-12-14T13:26:09+09:00",
+      "actualMin": 5,
       "memoId": "",
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",

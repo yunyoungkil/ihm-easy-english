@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T05:26:01.794Z",
+  "updatedAt": "2026-12-14T05:31:18.999Z",
   "entries": {
     "p_7llCpMpC0": {
       "status": "analyzed",
@@ -1858,6 +1858,16 @@
       "status": "excluded-ad",
       "reason": "조회 10만+ 대비 좋아요 0.1% 미만·댓글 5개 미만(광고 집행 추정)",
       "checkedAt": "2026-12-14T05:26:01.794Z"
+    },
+    "rRiAjQ8azbo": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-키워드",
+      "studioFoldsHint": 32,
+      "matchedKeyword": "",
+      "outlierRatio": 32,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-14T05:31:18.999Z"
     }
   },
   "channelDefense": {
@@ -1877,7 +1887,7 @@
           "at": "2026-11-18T11:00:35Z"
         }
       ],
-      "updatedAt": "2026-12-14T03:56:48.241Z"
+      "updatedAt": "2026-12-14T04:56:12.440Z"
     },
     "UCR8fzJ6zX3HeC2n-agUtyzg": {
       "channelId": "UCR8fzJ6zX3HeC2n-agUtyzg",
@@ -1895,7 +1905,7 @@
           "at": "2026-11-18T11:00:35Z"
         }
       ],
-      "updatedAt": "2026-12-14T03:56:48.241Z"
+      "updatedAt": "2026-12-14T04:56:12.440Z"
     },
     "UCE7K7KI2DVAUxleiclgFukA": {
       "channelId": "UCE7K7KI2DVAUxleiclgFukA",
@@ -1913,7 +1923,7 @@
           "at": "2026-11-18T11:00:35Z"
         }
       ],
-      "updatedAt": "2026-12-14T03:56:48.241Z"
+      "updatedAt": "2026-12-14T04:56:12.440Z"
     }
   },
   "outcomeFeedbackSummary": {

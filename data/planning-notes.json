@@ -1,5 +1,11 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-14T15:52:44.519Z",
-  "notes": {}
+  "updatedAt": "2026-12-14T16:40:04.196Z",
+  "notes": {
+    "pick:yt:CuE9IMd5FY4": {
+      "priority": "focus",
+      "memo": "",
+      "updatedAt": "2026-12-14T16:40:04.196Z"
+    }
+  }
 }

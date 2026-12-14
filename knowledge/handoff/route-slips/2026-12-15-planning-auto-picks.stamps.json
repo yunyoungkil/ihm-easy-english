@@ -1,0 +1,40 @@
+{
+  "slip": "2026-12-15-planning-auto-picks.md",
+  "stamps": [
+    {
+      "role": "design",
+      "step": "ready",
+      "app": "gemini",
+      "family": "neon",
+      "effort": "xhigh",
+      "model": "gemini-4-neon-xhigh",
+      "session": "beba06b7-5899-43f2-82fb-e93cf156e650",
+      "at": "2026-12-14T15:27:35.958Z",
+      "via": "gemini-hook"
+    },
+    {
+      "role": "implement",
+      "step": "start",
+      "app": "gemini",
+      "family": "hydrogen",
+      "effort": "high",
+      "model": "gemini-4-hydrogen-high",
+      "session": "f8f2beaf-1db9-42b5-905f-6defb4849065",
+      "at": "2026-12-14T15:31:59.313Z",
+      "via": "gemini-hook"
+    },
+    {
+      "role": "implement",
+      "step": "start",
+      "app": "gemini",
+      "family": "hydrogen",
+      "effort": "high",
+      "model": "gemini-4-hydrogen-high",
+      "session": "585c9981-1259-44a4-ad25-0c2140e7f7d5",
+      "at": "2026-12-14T15:41:02.002Z",
+      "via": "gemini-hook"
+    }
+  ],
+  "review": null,
+  "closed": null
+}

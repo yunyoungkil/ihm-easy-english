@@ -2554,6 +2554,11 @@ input:disabled, select:disabled {
 .plan-cal-row.clickable:hover { border-color:rgba(0,229,255,0.55); background:rgba(19,29,48,0.95); }
 .plan-score-row { cursor:pointer; transition:background .12s ease; }
 .plan-score-row:hover { background:rgba(0,229,255,0.08); }
+.plan-autopicks-box { background:rgba(15,23,42,0.72); border:1px solid rgba(0,229,255,0.28); border-radius:12px; padding:12px 14px; min-width:0; }
+.plan-autopicks-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(270px, 100%), 1fr)); gap:10px; margin-top:10px; }
+.plan-autopick-card { background:rgba(10,15,28,0.94); border:1px solid var(--border-subtle); border-radius:10px; padding:12px; display:flex; flex-direction:column; gap:7px; min-width:0; }
+.plan-autopick-title { font-size:13.5px; font-weight:800; color:var(--text-bright); line-height:1.4; overflow-wrap:anywhere; word-break:break-word; }
+.plan-autopick-meta { font-size:11.5px; color:var(--text-normal); line-height:1.5; overflow-wrap:anywhere; word-break:break-word; }
 </style>
 </head>
 <body>
@@ -2661,6 +2666,7 @@ let gPlanView = (function() {
   } catch (_) { return 'list'; }
 })();
 let gPlanScheduleOpen = false;
+let gPlanAutoPicksOpen = true;
 let gSchedulePanelCache = null;
 const SCHEDULE_CACHE_TTL_MS = 60 * 1000; // allow-literal: 달력 보기 스케줄 API 60초 재사용
 let gDrawerCatFilter = 'ALL';
@@ -4169,6 +4175,54 @@ function renderPlanningScorecardView(board) {
   '</div>';
 }
 
+function renderPlanningAutoPicksHtml(board) {
+  const ap = board?.autoPicks || null;
+  const picks = Array.isArray(ap?.picks) ? ap.picks : [];
+  const dateTag = ap?.dateKst ? '<span class="plan-chip info">' + esc(ap.dateKst) + '</span>' : '';
+  const bodyHtml = !picks.length
+    ? '<div style="margin-top:10px;padding:14px;border:1px dashed var(--border-subtle);border-radius:8px;font-size:12px;color:var(--text-muted);text-align:center;">아직 생성된 추천 후보가 없습니다. 매일 새벽 1시 루프가 자동으로 채웁니다.</div>'
+    : '<div class="plan-autopicks-grid">' +
+        picks.map(p => {
+          const note = p.ownerNote || { priority: '', memo: '' };
+          const prio = note.priority || '';
+          const prioBtn = (val, label) =>
+            '<button type="button" class="btn btn-sm ' + (prio === val && val !== '' ? 'btn-cyan ' : '') + 'btn-pick-prio" data-key="' + esc(p.key) + '" data-prio="' + esc(val) + '" style="padding:3px 8px;font-size:11px;">' + esc(label) + '</button>';
+          return '<div class="plan-autopick-card">' +
+            '<div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">' +
+              '<span class="plan-chip info">' + esc(p.channelLabel || '추천') + '</span>' +
+              (p.sampleStatus === '보류' ? '<span class="plan-chip warn">⚠️ 표본 보류</span>' : '') +
+              planPriorityBadgeHtml(note) +
+            '</div>' +
+            '<div class="plan-autopick-title">' + esc(p.title || p.topic || '') + '</div>' +
+            '<div class="plan-autopick-meta" style="color:#67e8f9;"><b>🗓️ 권장 시기:</b> ' + esc(p.recommendedTiming || '확인 중') + '</div>' +
+            '<div class="plan-autopick-meta"><b>📌 근거:</b> ' + esc(p.reason || '') + '</div>' +
+            '<div class="plan-autopick-meta" style="color:var(--text-muted);font-size:11px;"><b>🔎 출처:</b> ' + esc(p.source || '') + (p.actionNote ? ' · ' + esc(p.actionNote) : '') + '</div>' +
+            '<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:auto;padding-top:4px;border-top:1px solid rgba(148,163,184,0.14);">' +
+              prioBtn('focus', '⭐ 관심') +
+              prioBtn('hold', '⏸️ 보류') +
+              prioBtn('', '✕ 해제') +
+            '</div>' +
+            '<div style="display:flex;gap:6px;align-items:center;min-width:0;">' +
+              '<input type="text" class="pick-memo-input" data-key="' + esc(p.key) + '" maxlength="300" value="' + esc(note.memo || '') + '" placeholder="한 줄 메모..." style="flex:1;min-width:0;padding:5px 8px;font-size:11.5px;background:#070c16;border:1px solid var(--border-subtle);border-radius:6px;color:var(--text-bright);">' +
+              '<button type="button" class="btn btn-sm btn-cyan btn-pick-save-note" data-key="' + esc(p.key) + '" data-prio="' + esc(prio) + '" style="padding:4px 9px;font-size:11px;white-space:nowrap;">💾 저장</button>' +
+            '</div>' +
+            '<div class="pick-save-status" style="font-size:10.5px;color:#fda4af;display:none;"></div>' +
+          '</div>';
+        }).join('') +
+      '</div>';
+
+  return '<details id="plan-autopicks-details" class="plan-autopicks-box"' + (gPlanAutoPicksOpen ? ' open' : '') + '>' +
+    '<summary style="cursor:pointer;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;list-style:none;">' +
+      '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+        '<span style="font-size:13px;font-weight:800;color:var(--text-bright);">✨ 오늘의 AI 추천 후보 (' + picks.length + '건)</span>' +
+        dateTag +
+      '</div>' +
+      '<span style="font-size:11px;color:var(--text-muted);">제안 전용 · 승인·제작·업로드는 기존 3대 안전선 그대로</span>' +
+    '</summary>' +
+    bodyHtml +
+  '</details>';
+}
+
 function renderPlanningTab() {
   const board = gPlanningBoard;
   if (!board) {
@@ -4235,6 +4289,8 @@ function renderPlanningTab() {
     '<div id="plan-drawer-host">' + (selectedItem ? renderPlanningDetailDrawer(selectedItem) : '') + '</div>';
     return html;
   }
+
+  html += renderPlanningAutoPicksHtml(board);
 
   html += '<div>' +
         '<div style="font-size:11px;font-weight:800;color:var(--text-muted);margin-bottom:8px;">⚡ 지금 루프 신호 (카드를 누르면 해당 항목만 바로 걸러 봅니다)</div>' +
@@ -4430,6 +4486,50 @@ function bindPlanningEvents() {
       loadAndBindSchedulePanel();
     }
   }
+
+  const autoPicksDetails = document.getElementById('plan-autopicks-details');
+  if (autoPicksDetails) {
+    autoPicksDetails.addEventListener('toggle', () => {
+      gPlanAutoPicksOpen = Boolean(autoPicksDetails.open);
+    });
+  }
+
+  const saveAutoPickNote = async (btn, key, priority) => {
+    const card = btn.closest('.plan-autopick-card');
+    const memoEl = card ? card.querySelector('.pick-memo-input') : null;
+    const statusEl = card ? card.querySelector('.pick-save-status') : null;
+    const memo = memoEl ? memoEl.value : '';
+    btn.disabled = true;
+    try {
+      const res = await fetch('/api/planning-board/note', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ key, priority, memo }),
+      });
+      const j = await res.json();
+      if (!res.ok) throw new Error(j.error || '저장 실패');
+      if (j.board) gPlanningBoard = j.board;
+      renderCurrentTab();
+    } catch (err) {
+      btn.disabled = false;
+      if (statusEl) {
+        statusEl.textContent = '오류: ' + err.message;
+        statusEl.style.display = 'block';
+      }
+    }
+  };
+
+  root.querySelectorAll('.btn-pick-prio').forEach(btn => {
+    btn.addEventListener('click', () => {
+      saveAutoPickNote(btn, btn.dataset.key || '', btn.dataset.prio || '');
+    });
+  });
+
+  root.querySelectorAll('.btn-pick-save-note').forEach(btn => {
+    btn.addEventListener('click', () => {
+      saveAutoPickNote(btn, btn.dataset.key || '', btn.dataset.prio || '');
+    });
+  });
 
   root.querySelectorAll('.btn-plan-open-inspector').forEach(btn => {
     btn.addEventListener('click', () => {

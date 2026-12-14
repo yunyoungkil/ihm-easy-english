@@ -1,12 +1,12 @@
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
 # 02. 블로그(가전·영어) · 커뮤니티 상세 흐름
 
-> 갱신: 2026-12-14 14:15 KST · [큰 그림으로 돌아가기](README.md)
+> 갱신: 2026-12-15 00:35 KST · [큰 그림으로 돌아가기](README.md)
 
 ```mermaid
 flowchart LR
   subgraph BLOG["🔁 가전 블로그 무인 루프 (tech.d40m.com)"]
-  B1["B1 블로그 주제·검색량 보충<br/>🤖 AI 작업<br/>도구 4개"]
+  B1["B1 블로그 주제·검색량 보충<br/>🤖 AI 작업<br/>도구 5개"]
   B2["B2 블로그 초안·대표 이미지 작성<br/>⚙️ 자동<br/>도구 7개<br/>✨1"]
   B2_REVIEW["B2-검수 발행 전 2중 검수<br/>⚙️ 자동<br/>도구 2개"]
   B3["B3 블로그 자동 발행<br/>⚙️ 자동<br/>도구 6개<br/>🐞3 🧪2"]
@@ -14,13 +14,13 @@ flowchart LR
   B4_REVIEW["B4-검수 주간 3대 경고 점검 (승인 관문)<br/>🤖 AI 작업<br/>도구 3개"]
   end
   subgraph EBLOG["🔁 영어 블로그 루프 (english.d40m.com)"]
-  E1["E1 영어 블로그 소재·검색어 선정<br/>🤖 AI 작업<br/>도구 2개"]
+  E1["E1 영어 블로그 소재·검색어 선정<br/>🤖 AI 작업<br/>도구 3개"]
   E2["E2 영어 복습 글·미니 과외방 작성<br/>🤖 AI 작업<br/>도구 3개"]
   E2_REVIEW["E2-검수 영어 블로그 2중 검수<br/>⚙️ 자동<br/>도구 2개"]
   E3["E3 영어 블로그 발행·유튜브 연계<br/>🤖 AI 작업<br/>도구 6개<br/>🧪1"]
   end
   subgraph COMM["🔁 커뮤니티 루프 (주 2~3회 독립 운영)"]
-  C1["C1 커뮤니티 퀴즈·투표·설문 초안<br/>🤖 AI 작업"]
+  C1["🟠 C1 커뮤니티 퀴즈·투표·설문 초안<br/>🤖 AI 작업"]
   C1_REVIEW["C1-검수 커뮤니티 자동 안전 검사<br/>⚙️ 자동"]
   C2["C2 커뮤니티 자동 게시·성과 확인<br/>⚙️ 자동"]
   end
@@ -65,7 +65,7 @@ flowchart LR
   class E2 stepOk
   class E2_REVIEW reviewOk
   class E3 stepOk
-  class C1 stepOk
+  class C1 stale
   class C1_REVIEW gateOk
   class C2 stepOk
   class REF_Y5 otherLoop

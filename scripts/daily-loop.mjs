@@ -362,6 +362,12 @@ async function run() {
     return {lines: markdown.split('\n').length};
   });
 
+  // 매일 새벽 추천 후보 2~3개 + 권장 공개 시기를 뽑아 둔다(제안 전용, 대기열·시트 자동 수정 없음, 2026-12-15).
+  await step('planningAutoPicks', async () => {
+    const {writeAutoPicks} = await import('./planning-auto-picks.mjs');
+    return writeAutoPicks(projectDir, {now: new Date()});
+  });
+
   // 전체 워크플로우·데이터·참고자료·검수 연결 지도를 최신 상태로 자동 갱신한다(2026-12-01).
   await step('workflowMap', async () => {
     const {generateWorkflowMaps} = await import('./workflow-map.mjs');

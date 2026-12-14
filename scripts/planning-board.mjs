@@ -11,6 +11,7 @@ import {dirname, join} from 'node:path';
 import {classifySheetProblems, loadSheets} from './transform-sheet.mjs';
 import {RENDER_APPROVAL_FILE} from './render-approval.mjs';
 import {buildPublishCalendar} from './publish-calendar.mjs';
+import {loadAutoPicks} from './planning-auto-picks.mjs';
 
 export const PLANNING_NOTES_REL = 'data/planning-notes.json';
 export const PLANNING_PRIORITIES = Object.freeze(['urgent', 'focus', 'hold']);
@@ -1078,6 +1079,16 @@ export function buildPlanningBoard(projectDir, {now = new Date(), includeCoupang
     if (vid && !planKeyByVideoId.has(vid)) planKeyByVideoId.set(vid, it.key);
   }
   const calendar = buildPublishCalendar(projectDir, {now: nowDate, planKeyByVideoId});
+  const rawAutoPicks = loadAutoPicks(projectDir);
+  const autoPicks = rawAutoPicks && typeof rawAutoPicks === 'object'
+    ? {
+        ...rawAutoPicks,
+        picks: (Array.isArray(rawAutoPicks.picks) ? rawAutoPicks.picks : []).map((p) => ({
+          ...p,
+          ownerNote: (p?.key && notesStore.notes[p.key]) || {priority: '', memo: '', updatedAt: null},
+        })),
+      }
+    : null;
 
   return {
     generatedAt: nowDate.toISOString(),
@@ -1120,6 +1131,7 @@ export function buildPlanningBoard(projectDir, {now = new Date(), includeCoupang
     },
     coupangLocalSummary,
     calendar,
+    autoPicks,
     items,
   };
 }
@@ -1131,6 +1143,16 @@ export function summarizePlanningNotesForNextInput(projectDir, {now = new Date()
   if (!entries.length) return [];
   const board = buildPlanningBoard(projectDir, {now, includeCoupang: false});
   const byKey = new Map(board.items.map((it) => [it.key, it]));
+  for (const p of Array.isArray(board.autoPicks?.picks) ? board.autoPicks.picks : []) {
+    if (p?.key && !byKey.has(p.key)) {
+      byKey.set(p.key, {
+        key: p.key,
+        channelLabel: p.channelLabel || 'AI 추천',
+        title: p.title || p.topic || p.key,
+        stateLabel: 'AI 추천 후보',
+      });
+    }
+  }
   return entries
     .map(([key, note]) => {
       const item = byKey.get(key);

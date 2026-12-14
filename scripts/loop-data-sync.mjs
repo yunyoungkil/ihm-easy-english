@@ -21,6 +21,7 @@ export const SYNC_INCLUDE = [
   'data/youtube',
   'data/keywords',
   'data/blog',
+  'data/planning',
   'data/loop-host.json',
   'output/upload-packages/*/status.json',
   'output/upload-packages/*/shorts-status.json',

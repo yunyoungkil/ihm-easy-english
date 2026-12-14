@@ -3202,7 +3202,7 @@
       "id": "test-20261214-1",
       "kind": "test",
       "title": "새벽 자동 루프·안전 동기화 실전 실행 확인",
-      "detail": "새벽 자동 루프·안전 동기화 실전 실행 확인 (대상: scripts/daily-loop.mjs, scripts/blog/clarity-daily.mjs, scripts/blog/section-map.mjs) / 추가 변경: scripts/blog/ad-watch.mjs",
+      "detail": "새벽 자동 루프·안전 동기화 실전 실행 확인 (대상: scripts/daily-loop.mjs, scripts/blog/clarity-daily.mjs, scripts/blog/section-map.mjs) / 추가 변경: scripts/blog/ad-watch.mjs / 추가 변경: scripts/planning-auto-picks.mjs, scripts/loop-data-sync.mjs",
       "stageIds": [
         "S_REVIEW",
         "Y1"
@@ -3739,7 +3739,7 @@
       "id": "test-20261214-8",
       "kind": "test",
       "title": "대시보드 서버·실화면 동작 확인",
-      "detail": "대시보드 서버·실화면 동작 확인 (대상: scripts/youtube-analytics-server.mjs, scripts/workflow-map.mjs, scripts/site-codes.mjs)",
+      "detail": "대시보드 서버·실화면 동작 확인 (대상: scripts/youtube-analytics-server.mjs, scripts/workflow-map.mjs, scripts/site-codes.mjs) / 추가 변경: scripts/planning-board.mjs",
       "stageIds": [
         "Y1"
       ],
@@ -4014,6 +4014,30 @@
           "text": "12/14 23:50 고침: 성적표를 기획 리스트 '성적표 보기'로 옮기며 성적 장부(verdicts·results)에서 읽음(커밋 90b01684). 브라우저 확인: 93편 판정 표시. 닫기는 클로드 다른 회사 검사(12/15 02:40 뒤) 뒤 수리 기록과 함께.",
           "by": "AI",
           "at": "2026-12-14T23:56:41+09:00"
+        }
+      ]
+    },
+    {
+      "id": "bug-20261215-1",
+      "kind": "bug",
+      "title": "브리핑 본문이 커지면 6,000자 압축 뒤에도 6,000자를 넘겨 시험이 실패함",
+      "detail": "2026-12-15 00:40 실측: decorateBriefingText 5단계 압축(메모장·두 통 축약) 뒤에도 base(성장 점검+now.md 8줄)가 6,050자로 남아 briefing-playbook-guard.test.mjs 실패. now.md 끝난 항목 정리로 해소했으나 base 자체 상한 보호 필요",
+      "stageIds": [
+        "S_REVIEW"
+      ],
+      "createdAt": "2026-12-15T00:48:09+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Gemini 4 Neon",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "어떻게: decorateBriefingText 6단계로 다음 할 일 줄 수/길이 축약 추가. 얼마나: 10~15분(짐작). 왜: 날짜가 바뀌어 정산/사후관리 줄이 늘면 커밋 시험이 막힘",
+          "by": "AI",
+          "at": "2026-12-15T00:48:09+09:00"
         }
       ]
     }
@@ -6068,6 +6092,20 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": ""
+    },
+    {
+      "id": "time-20261215-1",
+      "task": "기획 리스트 통합 허브 묶음 3: 매일 새벽 추천 후보 2~3개 + 권장 공개 시기",
+      "estimateMin": [
+        35,
+        60
+      ],
+      "startedAt": "2026-12-15T00:23:19+09:00",
+      "endedAt": null,
+      "actualMin": null,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5"
     }
   ],
   "ideaComments": {

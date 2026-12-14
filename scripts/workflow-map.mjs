@@ -108,6 +108,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/collect-packaging-cases.mjs', label: '사례집 자동 수집'},
       {path: 'scripts/pillar1-keywords.mjs', label: '기둥 1 키워드·롱테일 입구'},
       {path: 'scripts/pillar2-competitor-hub.mjs', label: '기둥 2 경쟁 허브(자막 없음 시 5분 이하 기존 .whisper 음성인식·댓글 15+ 제목·댓글 저장)'},
+      {path: 'scripts/planning-auto-picks.mjs', label: '매일 새벽 추천 후보 2~3개 + 권장 공개 시기 뽑기'},
       {path: 'scripts/outcome-feedback.mjs', label: '2축 성과 되먹임·3중 방어'},
       {path: 'scripts/archive-cold-media.mjs', label: '구글 드라이브 2단 냉장 보관'},
     ],
@@ -140,6 +141,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'data/youtube/design-drawer.json', label: '지식서랍 4기준 자동 선별(단계·의도·직전 3편 중복 배제·잘맞음+새카드)', optional: true},
       {path: 'data/youtube/episode-ledger.json', label: '성적 장부(통합 기획 리스트 4축 진단·재료 비교)', optional: true},
       {path: 'data/planning-notes.json', label: '기획 리스트 대표님 우선순위·한 줄 메모', optional: true},
+      {path: 'data/planning/auto-picks.json', label: '매일 AI 추천 후보·권장 시기', optional: true},
     ],
     dataOutputs: [
       {path: 'data/youtube/idea-board-history.json', label: '선택 소재 등록'},
@@ -156,6 +158,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/korean-trends.mjs', label: '국내 인기 급상승 조사(기획 시작 때 비었거나 14일 지나면 1회 · npm run korean-trends)'},
       {path: 'scripts/planning-firewall.mjs', label: '기획 방화벽(후보가 최근 영상과 겹치면 막고 재료 신선도 확인 · npm run plan-check)'},
       {path: 'scripts/planning-board.mjs', label: '통합 기획 리스트(대시보드 전체 관제 옆 · 실제 증거 역순 판정 · 파생 매칭 · 대표님 메모)'},
+      {path: 'scripts/planning-auto-picks.mjs', label: '매일 새벽 추천 후보 2~3개 + 권장 공개 시기 뽑기'},
     ],
     checks: [
       '기둥 1·2 및 성과 2축 되먹임 기준 반영',
@@ -464,6 +467,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'data/blog/search-console.json', label: '구글 색인·노출 실측'},
       {path: 'data/blog/tech-posts.json', label: '기존 발행 글 목록'},
       {path: 'data/blog/naver-hub-usage.json', label: '네이버 API 허브 월 500건 안전 상한 기록(호출 전 차단 확인)', optional: true},
+      {path: 'data/planning/auto-picks.json', label: '매일 AI 추천 후보·권장 시기', optional: true},
     ],
     dataOutputs: [
       {path: 'data/blog/tech-queue.json', label: '발행 대기열'},
@@ -480,6 +484,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/blog/naver-api-hub.mjs', label: '네이버 API 허브 공통 호출(월 500건 상한)·검색어트렌드 계절 선점'},
       {path: 'scripts/blog/old-sc-queries.mjs', label: '옛 검색어 금융·개발 잡음 자동 차단'},
       {path: 'scripts/planning-board.mjs', label: '통합 기획 리스트(가전 블로그 대기열·계절 상승·빈틈·색인 통합 조회)'},
+      {path: 'scripts/planning-auto-picks.mjs', label: '매일 새벽 추천 후보 2~3개 + 권장 공개 시기 뽑기'},
     ],
     checks: [
       '핵심 주 검색어 중복(자기 잠식) 차단',
@@ -703,6 +708,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'data/keywords/pillar1-keywords.json', label: '기둥 1 · 영어블로그 키워드'},
       {path: 'data/blog/english-search-console.json', label: '영어 블로그 구글 실측', optional: true},
       {path: 'data/youtube/design-drawer.json', label: '지식서랍 E3 영어 블로그 30일 분리 검증', optional: true},
+      {path: 'data/planning/auto-picks.json', label: '매일 AI 추천 후보·권장 시기', optional: true},
     ],
     dataOutputs: [
       {path: 'data/blog/english-drafts', label: '영어 블로그 초안 보관'},
@@ -713,6 +719,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     scripts: [
       {path: 'scripts/blog/keyword-volume.mjs', label: '네이버 월 검색량 조회'},
       {path: 'scripts/planning-board.mjs', label: '통합 기획 리스트(롱폼↔영어 블로그 파생 누락 확인)'},
+      {path: 'scripts/planning-auto-picks.mjs', label: '매일 새벽 추천 후보 2~3개 + 권장 공개 시기 뽑기'},
     ],
     checks: [
       '100% 발음 원리 통일(공개 30일 안 롱폼 복습 후보)',
@@ -1204,6 +1211,9 @@ export const DAILY_LOOP_STEPS = Object.freeze([
   ]},
   {key: 'nextInput', label: '다음 기획 입력 요약 만들기', script: 'scripts/next-episode-input.mjs', stages: ['Y1'], outputs: [
     {path: 'data/youtube/next-episode-input.md', maxAgeHours: DAILY_H, cadence: '매일'},
+  ]},
+  {key: 'planningAutoPicks', label: '매일 AI 추천 후보 2~3개·권장 시기 뽑기', script: 'scripts/planning-auto-picks.mjs', stages: ['Y2', 'B1', 'E1'], outputs: [
+    {path: 'data/planning/auto-picks.json', maxAgeHours: DAILY_H, cadence: '매일'},
   ]},
   {key: 'workflowMap', label: '연결 지도 갱신', script: 'scripts/workflow-map.mjs', stages: ['S_REVIEW'], outputs: [
     {path: 'knowledge/workflow-map/README.md', maxAgeHours: DAILY_H, cadence: '매일'},

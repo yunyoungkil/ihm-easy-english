@@ -463,3 +463,44 @@ test('7) 가전 미래 예약·uploadPackage 글 칸·youtubeOutcome verdicts/so
     f.cleanup();
   }
 });
+
+test('8) autoPicks 없을 때 null, 있으면 ownerNote 연결 및 summarizePlanningNotesForNextInput 반영', () => {
+  const f = makeFixtureRepo();
+  try {
+    const before = buildPlanningBoard(f.dir, {now: new Date('2026-12-15T01:00:00+09:00')});
+    assert.equal(before.autoPicks, null);
+
+    writeJson(f.dir, 'data/planning/auto-picks.json', {
+      schemaVersion: 1,
+      generatedAt: '2026-12-15T01:00:00+09:00',
+      dateKst: '2026-12-15',
+      counts: {total: 1, youtube: 1, blogTech: 0, blogEnglish: 0},
+      picks: [
+        {
+          key: 'pick:yt:VID_PICK_1',
+          channel: 'youtube_longform',
+          channelLabel: '🎬 유튜브 롱폼',
+          title: '추천 후보 테스트 제목',
+          recommendedTiming: '다음 빈 자리(상시형)',
+          reason: '경쟁 허브 5배',
+          source: 'competitor-hub-v2',
+        },
+      ],
+    });
+    savePlanningNote(f.dir, {key: 'pick:yt:VID_PICK_1', priority: 'focus', memo: '이 소재 먼저 검토'});
+
+    const after = buildPlanningBoard(f.dir, {now: new Date('2026-12-15T01:00:00+09:00')});
+    assert.equal(after.autoPicks?.picks.length, 1);
+    assert.equal(after.autoPicks.picks[0].ownerNote.priority, 'focus');
+    assert.equal(after.autoPicks.picks[0].ownerNote.memo, '이 소재 먼저 검토');
+
+    const summary = summarizePlanningNotesForNextInput(f.dir, {now: new Date('2026-12-15T01:00:00+09:00')});
+    const pickNote = summary.find((s) => s.key === 'pick:yt:VID_PICK_1');
+    assert.ok(pickNote);
+    assert.equal(pickNote.title, '추천 후보 테스트 제목');
+    assert.equal(pickNote.channelLabel, '🎬 유튜브 롱폼');
+    assert.equal(pickNote.priorityLabel, '⭐ 관심');
+  } finally {
+    f.cleanup();
+  }
+});

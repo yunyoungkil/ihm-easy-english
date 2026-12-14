@@ -1,0 +1,160 @@
+{
+  "videoId": "84YsNfTj0rE",
+  "matchedKeyword": "",
+  "sourceTag": "조사탭-쇼츠-키워드",
+  "analysisModels": [
+    "gemini-4-hydrogen-high"
+  ],
+  "transcriptSource": "youtube",
+  "collectedVia": [
+    "인사이트 조사탭"
+  ],
+  "studioFoldsHint": 2,
+  "format": "쇼츠",
+  "title": "주차장 누나와 실전 순수 영어",
+  "channelId": "UCONly-TvHc5HO3nStuoRMfg",
+  "channelTitle": "포포도도영어",
+  "publishedAt": "2026-11-27T23:00:07Z",
+  "durationSec": 12,
+  "stats": {
+    "viewCount": 88664,
+    "likeCount": 0,
+    "commentCount": 5
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-14T07:45:16.430Z",
+    "outlierRatio": 2,
+    "ratioDenominator": 21042,
+    "ratioPeerCount": 8,
+    "ratioStatus": "ok",
+    "ratioReason": null,
+    "ratioSource": "유튜브 스튜디오",
+    "computedRatio": 4.21
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 3,
+    "keptCount": 3,
+    "droppedByRule": {
+      "ownerOrLink": 0,
+      "praiseOrEmoji": 0,
+      "commercialInquiry": 0,
+      "techComplaint": 0,
+      "tooShort": 0
+    }
+  },
+  "quoteVerification": {
+    "total": 18,
+    "verified": 18,
+    "dropped": 0,
+    "passRate": 100
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "일상 공간('주차장')과 친근·흥미 유발 호칭('누나')을 결합한 상황 제시형 훅 뒤에 학습 효용 키워드('실전 순수 영어')를 병치한 구조",
+        "why": "문법 용어 대신 '주차장 누나'라는 구체적 인물·장소 설정으로 서사적 호기심과 친근감을 자극해 쇼츠 스크롤을 멈추게 하고, '실전 순수 영어'가 가벼운 숏폼 시청을 유익한 학습으로 정당화해 클릭 저항을 낮춘다.",
+        "quote": "주차장 누나와 실전 순수 영어"
+      },
+      "descriptionPattern": {
+        "structure": "도입 요약(10초 대화 타이틀 및 오늘의 표현 5문장) → 핵심 문법·구어 포인트 4단 해설(There's, I'll, 이중 부정 주의점, Where's) → 응용 따라 하기 및 표현 미니 목록 → 영상 고정 문구·한 줄 정리 → 한영 해시태그 8개",
+        "tags": [
+          "#영어공부",
+          "#영어회화",
+          "#영어쇼츠",
+          "#생활영어",
+          "#하루한문장",
+          "#영어표현",
+          "#EnglishShorts",
+          "#LearnEnglish"
+        ],
+        "quote": "🎧 10초 영어 대화 — \"There's a spider.\""
+      },
+      "synergy": "제목은 '주차장 누나'와 '실전 순수 영어'로 현장감과 호기심을 먼저 열어 12초·2배속 쇼츠 진입 장벽을 낮추고, 설명란은 영상의 빠른 대화를 대본·문법·이중 부정·응용 문장·한 줄 정리로 촘촘히 보완해 영상 반복 시청과 저장을 자연스럽게 유도한다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "긴박한 도움 요청(\"help me.\")과 문법 요소가 생략된 직관적 질문(\"Can you help me spider?\")으로 시작해 3초 안에 상황적 긴장감과 호기심을 유발함.",
+        "quote": "help me. Can you help me spider?"
+      },
+      "curiosityOpenClose": {
+        "what": "거미를 보라며 주의를 끈 뒤(\"Look.\") 위치를 찾아 돕겠다고 나서지만(\"I'll help you with your spider.\"), 끝내 거미가 보이지 않는다고 부인하며(\"I don't see no spider.\") 초기 호기심을 반전으로 연결함.",
+        "quote": "Look. >> Where? >> Where? I'll help you with your spider. What? I don't see no spider."
+      },
+      "causality": {
+        "what": "상대의 시선 유도(\"Look.\")가 원인이 되어 화자가 위치를 묻고(\"Where?\") 도움을 제안하는(\"I'll help you with your spider.\") 대화의 인과 관계가 이어짐.",
+        "quote": "Look. >> Where? >> Where? I'll help you with your spider."
+      },
+      "openLoops": [
+        {
+          "what": "무슨 일로 거미 때문에 도움을 청하는지 즉각적인 의문을 남기며 루프를 염.",
+          "quote": "Can you help me spider? >> What?"
+        },
+        {
+          "what": "거미가 보이지 않는다는 진술 뒤 재차 \"What?\"을 던져 실제 거미의 존재 여부와 결말에 대한 궁금증을 남김.",
+          "quote": "I don't see no spider. What?"
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "화자 전환(`>>`)과 짧은 의문사·명령문(\"What?\", \"Look.\", \"Where?\")의 연쇄 반복으로 속도를 급격히 끌어올림.",
+          "quote": "What? >> Look. >> Where? >> Where?"
+        },
+        {
+          "what": "거미를 처리해 주겠다는 협력적 태도에서 갑자기 거미가 전혀 보이지 않는다는 반전 상태로 국면을 전환함.",
+          "quote": "I'll help you with your spider. What? I don't see no spider."
+        }
+      ],
+      "viewerActions": [
+        {
+          "what": "영상 시청자를 직접 지목하는 메타 행동 유도(구독·댓글 등)는 자막에 포함되지 않았으며, 대화 내 시선 집중 지시어(\"Look.\")만 나타남.",
+          "quote": "Look."
+        }
+      ],
+      "evidenceOrAnalogy": {
+        "what": "비유나 외부 사례 제시는 없으며, 화자의 직접적인 목격 부재 진술(\"I don't see no spider.\")이 상황 판단의 근거이자 구어체 이중부정 표현으로 작용함.",
+        "quote": "I don't see no spider."
+      },
+      "speechAndPacing": {
+        "what": "짧은 단문과 잦은 화자 교대(`>>`), 동일 단어 반복(\"Where?\", \"What?\"), 구어체 이중부정(\"don't see no\")이 어우러져 다급하고 빠른 회화 리듬을 형성함.",
+        "quote": "help me. Can you help me spider? >> What? >> Look. >> Where? >> Where? I'll help you with your spider. What? I don't see no spider. What?"
+      },
+      "endingPayoff": {
+        "what": "거미가 보이지 않는다는 말과 마지막 반문(\"What?\")으로 상황을 닫으며 의외성과 코믹한 여운을 회수 지점으로 남김.",
+        "quote": "What? I don't see no spider. What?"
+      }
+    },
+    "comments": {
+      "resonated": [
+        {
+          "point": "영상 속 상황·수치를 영화 밈('살려는 드릴게?')과 블랙 유머로 재해석하며 호응함",
+          "quote": "신장 5천 각막 2천 음.. 살려는 드릴게? 라는 걸까?"
+        },
+        {
+          "point": "오해를 부르거나 난처한 맥락에 대해 인터넷 밈('판사님')으로 유쾌하게 반응함",
+          "quote": "이렇개 됀겁니다 판사님"
+        }
+      ],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": [
+        {
+          "word": "신장 5천 각막 2천 / 살려는 드릴게?",
+          "quote": "신장 5천 각막 2천 음.. 살려는 드릴게? 라는 걸까?"
+        },
+        {
+          "word": "이렇개 됀겁니다 판사님",
+          "quote": "이렇개 됀겁니다 판사님"
+        },
+        {
+          "word": "온팬",
+          "quote": "내일 온팬에 올라갈거야"
+        }
+      ],
+      "sceneToCommentLinks": []
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-14T07:45:16.430Z"
+}

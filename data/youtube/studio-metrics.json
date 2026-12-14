@@ -6,17 +6,17 @@
       "startDate": "2026-11-15",
       "endDate": "2026-12-13",
       "lastDay": "2026-12-12",
-      "fetchedAt": "2026-12-13T16:03:37.297Z",
+      "fetchedAt": "2026-12-14T03:56:40.186Z",
       "total": {
         "avgViewDurationSec": 34,
         "avgViewPercent": 41.83,
-        "newViewers": 2513,
-        "returningViewers": 47,
+        "newViewers": 2519,
+        "returningViewers": 48,
         "stayedToWatchPercent": 36.02,
         "views": 8629,
         "watchHours": 33.1237,
         "subscribers": 20,
-        "impressions": 7936,
+        "impressions": 7938,
         "ctrPercent": 1.93
       },
       "videos": {
@@ -37,8 +37,8 @@
         "fVY5BNQ7Ciw": {
           "avgViewDurationSec": 22,
           "avgViewPercent": 53.74,
-          "newViewers": 470,
-          "returningViewers": 27,
+          "newViewers": 476,
+          "returningViewers": 29,
           "stayedToWatchPercent": 41.53,
           "views": 1278,
           "watchHours": 3.4143,
@@ -56,7 +56,7 @@
           "stayedToWatchPercent": 33.41,
           "views": 1232,
           "watchHours": 1.8557,
-          "subscribers": null,
+          "subscribers": 0,
           "impressions": 6,
           "ctrPercent": 0,
           "durationSec": 41,
@@ -177,7 +177,7 @@
         "d9ywtP-2i2U": {
           "avgViewDurationSec": 93,
           "avgViewPercent": 24.71,
-          "newViewers": 11,
+          "newViewers": 12,
           "returningViewers": 3,
           "stayedToWatchPercent": null,
           "views": 43,
@@ -225,8 +225,8 @@
           "views": 27,
           "watchHours": 0.1335,
           "subscribers": 0,
-          "impressions": 282,
-          "ctrPercent": 1.42,
+          "impressions": 283,
+          "ctrPercent": 1.41,
           "durationSec": 413,
           "publishedAt": "2026-11-26"
         },
@@ -519,7 +519,7 @@
           "views": 3,
           "watchHours": 0.0041,
           "subscribers": 0,
-          "impressions": 70,
+          "impressions": 71,
           "ctrPercent": 0,
           "durationSec": 55,
           "publishedAt": "2026-08-31"
@@ -1399,17 +1399,17 @@
       "startDate": "2026-09-14",
       "endDate": "2026-12-13",
       "lastDay": "2026-12-12",
-      "fetchedAt": "2026-12-13T16:03:37.297Z",
+      "fetchedAt": "2026-12-14T03:56:40.186Z",
       "total": {
         "avgViewDurationSec": 38,
         "avgViewPercent": 41.19,
-        "newViewers": 3559,
-        "returningViewers": 59,
+        "newViewers": 3565,
+        "returningViewers": 60,
         "stayedToWatchPercent": 38.15,
         "views": 11282,
         "watchHours": 49.3117,
         "subscribers": 29,
-        "impressions": 14269,
+        "impressions": 14271,
         "ctrPercent": 2.64
       },
       "videos": {
@@ -1444,8 +1444,8 @@
         "fVY5BNQ7Ciw": {
           "avgViewDurationSec": 22,
           "avgViewPercent": 53.74,
-          "newViewers": 470,
-          "returningViewers": 27,
+          "newViewers": 476,
+          "returningViewers": 29,
           "stayedToWatchPercent": 41.53,
           "views": 1278,
           "watchHours": 3.4143,
@@ -1463,7 +1463,7 @@
           "stayedToWatchPercent": 33.41,
           "views": 1232,
           "watchHours": 1.8557,
-          "subscribers": null,
+          "subscribers": 0,
           "impressions": 6,
           "ctrPercent": 0,
           "durationSec": 41,
@@ -1598,7 +1598,7 @@
         "d9ywtP-2i2U": {
           "avgViewDurationSec": 93,
           "avgViewPercent": 24.71,
-          "newViewers": 11,
+          "newViewers": 12,
           "returningViewers": 3,
           "stayedToWatchPercent": null,
           "views": 43,
@@ -1660,8 +1660,8 @@
           "views": 27,
           "watchHours": 0.1335,
           "subscribers": 0,
-          "impressions": 282,
-          "ctrPercent": 1.42,
+          "impressions": 283,
+          "ctrPercent": 1.41,
           "durationSec": 413,
           "publishedAt": "2026-11-26"
         },
@@ -2192,8 +2192,8 @@
           "views": 5,
           "watchHours": 0.0107,
           "subscribers": 0,
-          "impressions": 148,
-          "ctrPercent": 0.68,
+          "impressions": 149,
+          "ctrPercent": 0.67,
           "durationSec": 55,
           "publishedAt": "2026-08-31"
         },
@@ -2789,5 +2789,5 @@
     }
   },
   "channelId": "UCwNrEdm2jYAtUlfHVvH3WQw",
-  "fetchedAt": "2026-12-13T16:03:37.297Z"
+  "fetchedAt": "2026-12-14T03:56:40.186Z"
 }

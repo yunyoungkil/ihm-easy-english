@@ -23,7 +23,10 @@ export function buildMinimizedLaunchCommand({ chromePath, args = [] }) {
     return eq > 0 ? `${text.slice(0, eq + 1)}"${text.slice(eq + 1)}"` : `"${text}"`;
   };
   const list = args.map((a) => single(oneArg(a))).join(',');
-  return `Start-Process -FilePath ${single(chromePath)} -ArgumentList ${list} -WindowStyle Minimized`;
+  // WScript.Shell Run의 7번 = 내린 채 띄우고 지금 쓰던 창은 그대로 활성(SW_SHOWMINNOACTIVE).
+  // Start-Process -WindowStyle Minimized는 '활성화하며 내리기'라 대표님이 입력 없이 영상을 볼 때 초점을 뺏을 수 있다(12/14 실측 1회). 스크립트 호스트가 막힌 PC면 그쪽으로 돌아간다.
+  const line = [`"${chromePath}"`, ...args.map(oneArg)].join(' ');
+  return `try { (New-Object -ComObject WScript.Shell).Run(${single(line)}, 7, $false) | Out-Null } catch { Start-Process -FilePath ${single(chromePath)} -ArgumentList ${list} -WindowStyle Minimized }`;
 }
 
 /**

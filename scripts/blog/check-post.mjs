@@ -201,7 +201,7 @@ async function defaultRunSlop({title = '', bodyHtml = ''} = {}) {
     const {stdout} = await execFileAsync(
       'python',
       ['-X', 'utf8', EXTERNAL_SLOP_SCRIPT, tmpFile, '--genre', '줄글', '--json', '--strict'],
-      {cwd: path.dirname(EXTERNAL_SLOP_SCRIPT), encoding: 'utf8', timeout: 20000}, // allow-literal: 외부 AI 티 검사기 제한 시간(ms)
+      {cwd: path.dirname(EXTERNAL_SLOP_SCRIPT), encoding: 'utf8', timeout: 20000, windowsHide: true}, // allow-literal: 외부 AI 티 검사기 제한 시간(ms)
     );
     let report = null;
     try { report = JSON.parse(stdout); } catch { /* ignore */ }

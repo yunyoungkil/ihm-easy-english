@@ -270,17 +270,20 @@ const downloadPeriod = (page, period, workDir) => downloadStudioCsv(page, buildS
  * 받은 기간은 일부만 성공해도 먼저 저장하고, 실패한 기간이 하나라도 있으면 마지막에 던져 매일 루프가 고장으로 알리게 한다.
  */
 export async function collectStudioMetrics({periods = STUDIO_PERIODS, now = new Date()} = {}) {
-  const chrome = await setupStudioChrome({launchIfDown: true});
-  if (!chrome.supported || chrome.login !== 'logged-in') {
-    throw new Error(`Studio-Automation 크롬에 채널 소유 계정 로그인이 필요함 (상태: ${chrome.login || chrome.error || chrome.reason}, 바탕화면 Studio-Automation 아이콘)`);
-  }
+  // 잠금을 먼저 잡는다: 다른 스튜디오 일이 돌고 있으면 크롬을 띄우지 않고 곧바로 실패한다. 크롬 준비·로그인 검사는 try 안에 둬서 실패해도 띄운 크롬을 닫는다.
   const release = acquireLock();
-  const work = mkdtempSync(join(tmpdir(), 'studio-export-'));
+  let chrome = null;
+  let work = null;
   const result = {done: [], failed: []};
   const tables = {};
   let browser = null;
   let page = null;
   try {
+    chrome = await setupStudioChrome({launchIfDown: true});
+    if (!chrome.supported || chrome.login !== 'logged-in') {
+      throw new Error(`Studio-Automation 크롬에 채널 소유 계정 로그인이 필요함 (상태: ${chrome.login || chrome.error || chrome.reason}, 바탕화면 Studio-Automation 아이콘)`);
+    }
+    work = mkdtempSync(join(tmpdir(), 'studio-export-'));
     browser = await chromium.connectOverCDP(`http://localhost:${STUDIO_PORT}`);
     // 사용자가 쓰던 스튜디오 탭을 건드리지 않게 항상 새 탭에서 한다.
     page = await browser.contexts()[0].newPage();
@@ -305,7 +308,7 @@ export async function collectStudioMetrics({periods = STUDIO_PERIODS, now = new 
     if (page) await page.close().catch(() => {});
     if (browser) await browser.close().catch(() => {}); // CDP 연결만 끊는다
     // 이번 실행이 직접 띄운 스튜디오 크롬이면 다 쓴 뒤 닫는다(보던 창 앞을 가리지 않게, 12/14 no-focus-steal). 이미 떠 있던 크롬은 둔다.
-    if (chrome.launchedNow) await closeStudioChrome().catch(() => {});
+    if (chrome?.launchedNow) await closeStudioChrome().catch(() => {});
     release();
   }
   // 받은 것을 먼저 저장하고 나서 임시 폴더를 지운다(지우기가 EBUSY로 실패해도 받은 결과를 버리지 않는다).
@@ -326,7 +329,7 @@ export async function collectStudioMetrics({periods = STUDIO_PERIODS, now = new 
       writeJsonAtomic(reachPath, reach);
     }
   }
-  try { rmSync(work, {recursive: true, force: true, maxRetries: 5, retryDelay: 200}); } catch {}
+  if (work) { try { rmSync(work, {recursive: true, force: true, maxRetries: 5, retryDelay: 200}); } catch {} }
   if (result.failed.length) {
     throw new Error(`스튜디오 표 일부 실패: ${result.failed.map((f) => `${f.period}(${f.error})`).join(', ')} / 받은 기간: ${result.done.map((d) => d.period).join(', ') || '없음'}`);
   }

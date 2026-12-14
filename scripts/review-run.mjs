@@ -241,9 +241,9 @@ export function defaultRunCommand(argv, {cwd, spawnSyncImpl = spawnSync, platfor
   if (prog === 'npm' && platform === 'win32') {
     const joined = argv.join(' ');
     if (!SAFE_CHARS_RE.test(joined)) return {code: null, output: `셸에 닿을 수 있는 글자가 있어 돌리지 않았습니다: ${short(joined, 80)}`};
-    r = spawnSyncImpl(joined, {...opts, shell: true});
+    r = spawnSyncImpl(joined, {...opts, shell: true}); // windows-hide: opts에 있음
   } else {
-    r = spawnSyncImpl(prog === 'node' ? process.execPath : prog, rest, opts);
+    r = spawnSyncImpl(prog === 'node' ? process.execPath : prog, rest, opts); // windows-hide: opts에 있음
   }
   return {code: r.status ?? null, output: `${r.stdout ?? ''}${r.stderr ? `\n${r.stderr}` : ''}${r.error ? `\n${r.error.message}` : ''}`};
 }

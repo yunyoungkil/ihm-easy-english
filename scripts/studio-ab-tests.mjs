@@ -266,14 +266,16 @@ async function readEditAndReport(page, videoId) {
 }
 
 export async function collectAbTests({now = new Date(), limit = SCAN_LIMIT} = {}) {
-  const chrome = await setupStudioChrome({launchIfDown: true});
-  if (!chrome.supported || chrome.login !== 'logged-in') {
-    throw new Error(`Studio-Automation 크롬에 채널 소유 계정 로그인이 필요함 (상태: ${chrome.login || chrome.error || chrome.reason})`);
-  }
+  // 잠금을 먼저 잡는다: 다른 스튜디오 일이 돌고 있으면 크롬을 띄우지 않고 곧바로 실패한다. 크롬 준비·로그인 검사는 try 안에 둬서 실패해도 띄운 크롬을 닫는다.
   const release = acquireLock();
+  let chrome = null;
   let browser = null, page = null;
   const result = {listed: 0, running: 0, completed: 0, scanned: 0, scanPending: 0};
   try {
+    chrome = await setupStudioChrome({launchIfDown: true});
+    if (!chrome.supported || chrome.login !== 'logged-in') {
+      throw new Error(`Studio-Automation 크롬에 채널 소유 계정 로그인이 필요함 (상태: ${chrome.login || chrome.error || chrome.reason})`);
+    }
     browser = await chromium.connectOverCDP(`http://localhost:${STUDIO_PORT}`);
     page = await browser.contexts()[0].newPage();
     await page.setViewportSize({width: 1700, height: 1000});
@@ -301,7 +303,7 @@ export async function collectAbTests({now = new Date(), limit = SCAN_LIMIT} = {}
     if (page) await page.close().catch(() => {});
     if (browser) await browser.close().catch(() => {});
     // 이번 실행이 직접 띄운 스튜디오 크롬이면 다 쓴 뒤 닫는다(보던 창 앞을 가리지 않게, 12/14 no-focus-steal). 이미 떠 있던 크롬은 둔다.
-    if (chrome.launchedNow) await closeStudioChrome().catch(() => {});
+    if (chrome?.launchedNow) await closeStudioChrome().catch(() => {});
     release();
   }
   return result;

@@ -28,22 +28,48 @@ export function judgeStudioLogin(urls = []) {
  * 이번 실행이 직접 띄운 스튜디오 자동화 크롬을 연결 통로(CDP)의 Browser.close로 닫는다.
  * 실패해도 던지지 않고 {closed:false, error}를 돌려준다(수집 결과를 버리지 않게).
  */
-export async function closeStudioChrome({ port = STUDIO_PORT, fetchFn = fetch, WebSocketImpl = globalThis.WebSocket } = {}) {
+export async function closeStudioChrome({
+  port = STUDIO_PORT,
+  fetchFn = fetch,
+  WebSocketImpl = globalThis.WebSocket,
+  sleepFn = (ms) => new Promise((r) => setTimeout(r, ms)),
+  pollMs = 200, // allow-literal: 포트 확인 간격 200ms
+  waitMs = 5000, // allow-literal: 닫기 응답·포트 닫힘 대기 최대 5초
+} = {}) {
   try {
-    const res = await fetchFn(`http://127.0.0.1:${port}/json/version`, { signal: AbortSignal.timeout(2000) }); // allow-literal: 연결 정보 확인 2초
+    const versionUrl = `http://127.0.0.1:${port}/json/version`;
+    const res = await fetchFn(versionUrl, { signal: AbortSignal.timeout(2000) }); // allow-literal: 연결 정보 확인 2초
+    if (!res.ok) return { closed: false, error: `연결 정보 응답 ${res.status}` };
     const info = await res.json();
     const url = info?.webSocketDebuggerUrl;
     if (!url) return { closed: false, error: 'webSocketDebuggerUrl 없음' };
     if (!WebSocketImpl) return { closed: false, error: 'WebSocket을 쓸 수 없음' };
     await new Promise((resolve, reject) => {
       const ws = new WebSocketImpl(url);
-      const timer = setTimeout(() => { try { ws.close(); } catch {} reject(new Error('닫기 응답 시간 초과')); }, 5000); // allow-literal: 닫기 응답 대기 5초
+      const timer = setTimeout(() => { try { ws.close(); } catch {} reject(new Error('닫기 응답 시간 초과')); }, waitMs);
       ws.onopen = () => ws.send(JSON.stringify({ id: 1, method: 'Browser.close' }));
-      ws.onmessage = () => { clearTimeout(timer); resolve(); };
+      // 접수 응답일 뿐이라 여기서 끝내지 않는다. 오류 응답이면 실패, 연결이 닫혀야(onclose) 다음으로 간다.
+      ws.onmessage = (event) => {
+        let msg = null;
+        try { msg = JSON.parse(typeof event?.data === 'string' ? event.data : String(event?.data ?? '')); } catch {}
+        if (msg?.error) { clearTimeout(timer); try { ws.close(); } catch {} reject(new Error(msg.error.message || '닫기 거부')); }
+      };
       ws.onclose = () => { clearTimeout(timer); resolve(); }; // 크롬이 응답 전에 닫혀도 닫힌 것
       ws.onerror = (event) => { clearTimeout(timer); reject(new Error(event?.message || '연결 오류')); };
     });
-    return { closed: true };
+    // 소켓이 닫힌 뒤에도 크롬이 끝나는 데 시간이 걸리니, 포트가 응답을 멈출 때까지 확인한다.
+    const attempts = Math.max(1, Math.ceil(waitMs / pollMs));
+    for (let i = 0; i < attempts; i++) {
+      let alive = true;
+      try {
+        await fetchFn(versionUrl, { signal: AbortSignal.timeout(1000) }); // allow-literal: 포트 확인 1초
+      } catch {
+        alive = false;
+      }
+      if (!alive) return { closed: true };
+      await sleepFn(pollMs);
+    }
+    return { closed: false, error: '포트가 아직 열려 있음' };
   } catch (err) {
     return { closed: false, error: err?.message || String(err) };
   }

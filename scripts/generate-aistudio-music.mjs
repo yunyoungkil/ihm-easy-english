@@ -107,7 +107,7 @@ export function stripAudioMetadata(filePath, runner = spawnSync) {
   const extMatch = String(filePath).match(/\.([A-Za-z0-9]+)$/);
   const ext = extMatch ? extMatch[1] : 'mp3';
   const tmpPath = `${filePath}.clean.${ext}`;
-  const res = runner('ffmpeg', ['-y', '-v', 'error', '-i', filePath, '-map', '0:a:0', '-c:a', 'copy', '-map_metadata', '-1', tmpPath], { encoding: 'utf8' });
+  const res = runner('ffmpeg', ['-y', '-v', 'error', '-i', filePath, '-map', '0:a:0', '-c:a', 'copy', '-map_metadata', '-1', tmpPath], { encoding: 'utf8', windowsHide: true });
   if (res.status !== 0) {
     if (existsSync(tmpPath)) unlinkSync(tmpPath);
     throw new Error(`메타데이터 정리(ffmpeg) 실패: ${(res.stderr || res.error?.message || '').trim()}`);

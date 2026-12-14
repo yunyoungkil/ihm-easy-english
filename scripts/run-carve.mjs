@@ -128,7 +128,7 @@ export function runCarve({
   const args = [carvePath, '--comp', resolved.compFile, '--bed', bed, '--strength', String(strength), '--core', resolvedCore];
   if (dryRun) args.push('--dry-run');
 
-  const res = runner(process.execPath, args, { cwd: resolved.compDir, encoding: 'utf8' });
+  const res = runner(process.execPath, args, { cwd: resolved.compDir, encoding: 'utf8', windowsHide: true });
   if (res.status !== 0) {
     const detail = (res.stderr || res.stdout || res.error?.message || '').trim();
     const msg = `carve 실패 (종료 코드 ${res.status}): ${detail}`;

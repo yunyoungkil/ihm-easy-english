@@ -156,3 +156,22 @@ test('acquireLock: 죽은 PID 잠금과 오래된 빈 잠금은 30분을 기다�
     rmSync(dir, {recursive: true, force: true});
   }
 });
+
+import {readFileSync as readSourceForOrderCheck} from 'node:fs';
+
+test('collectStudioMetrics: 잠금을 먼저 잡고, 크롬 준비·로그인 검사는 try 안, finally에서 띄운 크롬을 닫는다(소스 글 확인, 12/14 no-focus-steal-fix)', () => {
+  const source = readSourceForOrderCheck(new URL('../studio-export.mjs', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+  const start = source.indexOf('export async function collectStudioMetrics(');
+  assert.ok(start >= 0, '수집 함수를 찾지 못함');
+  const body = source.slice(start);
+  const lock = body.indexOf('acquireLock()');
+  const setup = body.indexOf('setupStudioChrome(');
+  assert.ok(lock >= 0 && setup >= 0 && lock < setup, 'acquireLock()이 setupStudioChrome(보다 앞에 있어야 함');
+  const tryOpen = body.lastIndexOf('try {', setup);
+  assert.ok(tryOpen > lock, 'setupStudioChrome(은 잠금을 잡은 뒤 열린 try { 안에 있어야 함');
+  const finallyAt = body.indexOf('} finally {', setup);
+  assert.ok(finallyAt > setup, 'finally가 setupStudioChrome( 뒤에 있어야 함');
+  const closeAt = body.indexOf('closeStudioChrome()', finallyAt);
+  assert.ok(closeAt > finallyAt, 'finally 안에서 closeStudioChrome()을 불러야 함');
+  assert.match(body.slice(finallyAt, closeAt), /chrome\?\.launchedNow/, '이번에 띄운 크롬(launchedNow)일 때만 닫아야 함');
+});

@@ -606,3 +606,38 @@ test('runResearch: 같은 이름 결과 파일이 미리 있으면 -2 이름을 
     assert.match(logs2.join('\n'), /새 조사의 핵심 원인은/);
   });
 });
+
+test('runResearch --web: 일꾼이 결과를 안 썼는데 그사이 저장소에 같은 이름 결과가 생겨도 이번 결과로 읽지 않는다', async () => {
+  await withTmp(async (dir, logDir) => {
+    const logs = [];
+    const code = await runResearch(['--question=웹 조사 빈손', '--web'], baseOpts(dir, logDir, logs, {
+      spawnImpl: fakeAgy([{lines: researchLines(), onStart: () => {
+        mkdirSync(join(dir, dirname(EXPECTED_RESULT_REL)), {recursive: true});
+        writeFileSync(join(dir, EXPECTED_RESULT_REL), VALID_RESULT, 'utf8'); // 다른 조사가 같은 이름을 만든 상황
+      }}], []),
+    }));
+    assert.equal(code, 1, logs.join('\n'));
+    assert.match(logs.join('\n'), /결과 파일이 없습니다/);
+  });
+});
+
+test('runResearch --web: 이름을 고른 뒤 띄우기 전에 같은 이름이 생겨도 일꾼이 쓴 결과는 빈 이름으로 옮겨 이번 결과로 읽는다', async () => {
+  await withTmp(async (dir, logDir) => {
+    const logs = [];
+    const code = await runResearch(['--question=웹 조사 겹침', '--web'], baseOpts(dir, logDir, logs, {
+      termsImpl: async () => {
+        mkdirSync(join(dir, dirname(EXPECTED_RESULT_REL)), {recursive: true});
+        writeFileSync(join(dir, EXPECTED_RESULT_REL), '남의 결과', 'utf8'); // 약관 확인 중 다른 조사가 같은 이름을 만듦
+        return {ok: true, reason: null};
+      },
+      spawnImpl: fakeAgy([{lines: researchLines(), onStart: ({opts}) => {
+        writeFileSync(join(opts.cwd, 'result.md'), VALID_RESULT, 'utf8');
+      }}], []),
+    }));
+    const text = logs.join('\n');
+    assert.equal(code, 0, text);
+    assert.match(text, /틀 검사: 통과/);
+    assert.equal(readFileSync(join(dir, EXPECTED_RESULT_REL), 'utf8'), '남의 결과', '남의 파일은 그대로');
+    assert.equal(readFileSync(join(dir, EXPECTED_RESULT_REL.replace(/\.md$/, '-2.md')), 'utf8'), VALID_RESULT);
+  });
+});

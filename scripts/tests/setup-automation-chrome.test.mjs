@@ -143,13 +143,14 @@ test('setupAutomationChrome: 띄울 때 launchImpl에 내려간 창용 플래그
   }
 });
 
-test('buildMinimizedLaunchCommand: 띄어쓰기·작은따옴표가 든 인자를 한 인자로 감싸고 -WindowStyle Minimized를 붙인다', () => {
+test('buildMinimizedLaunchCommand: 활성화하지 않고 내리기(WScript Run 7)를 먼저 쓰고, 막히면 -WindowStyle Minimized로 돌아간다 · 띄어쓰기·작은따옴표 인자를 감싼다', () => {
   const cmd = buildMinimizedLaunchCommand({
     chromePath: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     args: ['--remote-debugging-port=9222', 'C:\\Users\\a b\\AutomationProfile', "--user-data-dir=C:\\Users\\O'Neil x\\AutomationProfile"],
   });
-  assert.ok(cmd.startsWith("Start-Process -FilePath 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe' -ArgumentList "), cmd);
-  assert.ok(cmd.endsWith(' -WindowStyle Minimized'), cmd);
+  assert.ok(cmd.startsWith(`try { (New-Object -ComObject WScript.Shell).Run('"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe" --remote-debugging-port=9222 "C:\\Users\\a b\\AutomationProfile" --user-data-dir="C:\\Users\\O''Neil x\\AutomationProfile"', 7, $false) | Out-Null } catch { `), cmd);
+  assert.ok(cmd.includes("Start-Process -FilePath 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe' -ArgumentList "), cmd);
+  assert.ok(cmd.endsWith(' -WindowStyle Minimized }'), cmd);
   assert.ok(cmd.includes("'--remote-debugging-port=9222'"), cmd);
   assert.ok(cmd.includes(`'"C:\\Users\\a b\\AutomationProfile"'`), cmd);
   assert.ok(cmd.includes(`'--user-data-dir="C:\\Users\\O''Neil x\\AutomationProfile"'`), cmd);
@@ -166,6 +167,6 @@ test('launchMinimized: powershell을 숨김 실행으로 부른다(detached는 �
   const [cmd, args, opts] = calls[0];
   assert.equal(cmd, 'powershell');
   assert.deepEqual(args.slice(0, 2), ['-NoProfile', '-Command']);
-  assert.ok(args[2].includes('-WindowStyle Minimized'));
+  assert.ok(args[2].includes(', 7, $false)'), '활성화하지 않고 내리기');
   assert.deepEqual(opts, {stdio: 'ignore', windowsHide: true});
 });

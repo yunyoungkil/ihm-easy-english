@@ -121,3 +121,22 @@ test('주소는 hub_overview 형식이고 파일 이름은 "날짜 ..." 형식�
   assert.equal(url.searchParams.get('entity_id'), 'ROks87qezuU');
   assert.equal(isStudioZipName('날짜 2026-09-18_2026-11-13 여태 스펠링 다 읽으셨나요_ K, B, W 소리 안 나는 진짜 이유 _ 묵음 파닉스.zip'), true);
 });
+
+import {readFileSync as readSourceForOrderCheck} from 'node:fs';
+
+test('collectStudioFirst7d: 잠금을 먼저 잡고, 크롬 준비·로그인 검사는 try 안, finally에서 띄운 크롬을 닫는다(소스 글 확인, 12/14 no-focus-steal-fix)', () => {
+  const source = readSourceForOrderCheck(new URL('../studio-first7d.mjs', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+  const start = source.indexOf('export async function collectStudioFirst7d(');
+  assert.ok(start >= 0, '수집 함수를 찾지 못함');
+  const body = source.slice(start);
+  const lock = body.indexOf('acquireLock()');
+  const setup = body.indexOf('setupStudioChrome(');
+  assert.ok(lock >= 0 && setup >= 0 && lock < setup, 'acquireLock()이 setupStudioChrome(보다 앞에 있어야 함');
+  const tryOpen = body.lastIndexOf('try {', setup);
+  assert.ok(tryOpen > lock, 'setupStudioChrome(은 잠금을 잡은 뒤 열린 try { 안에 있어야 함');
+  const finallyAt = body.indexOf('} finally {', setup);
+  assert.ok(finallyAt > setup, 'finally가 setupStudioChrome( 뒤에 있어야 함');
+  const closeAt = body.indexOf('closeStudioChrome()', finallyAt);
+  assert.ok(closeAt > finallyAt, 'finally 안에서 closeStudioChrome()을 불러야 함');
+  assert.match(body.slice(finallyAt, closeAt), /chrome\?\.launchedNow/, '이번에 띄운 크롬(launchedNow)일 때만 닫아야 함');
+});

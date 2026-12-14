@@ -568,6 +568,7 @@ export async function fetchTranscriptPy(videoId) {
       maxBuffer: 10 * 1024 * 1024,
       encoding: 'utf8',
       env: {...process.env, PYTHONIOENCODING: 'utf-8', PYTHONUTF8: '1'},
+      windowsHide: true,
     });
     const parsed = JSON.parse(stdout);
     const text = (parsed.rows || []).map((r) => String(r.text || '').trim()).filter(Boolean).join(' ');

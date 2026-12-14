@@ -17,12 +17,12 @@ export async function extractZip(zipPath, targetDir) {
     await execFileAsync('powershell', [
       '-NoProfile', '-NonInteractive', '-Command',
       'Expand-Archive -LiteralPath $env:INGEST_ZIP_PATH -DestinationPath $env:INGEST_TARGET_DIR -Force',
-    ], { env: { ...process.env, INGEST_ZIP_PATH: zipPath, INGEST_TARGET_DIR: targetDir } });
+    ], { env: { ...process.env, INGEST_ZIP_PATH: zipPath, INGEST_TARGET_DIR: targetDir }, windowsHide: true });
     return true;
   } catch (err) {
     // Fallback to tar if powershell failed
     try {
-      await execFileAsync('tar', ['-xf', zipPath, '-C', targetDir]);
+      await execFileAsync('tar', ['-xf', zipPath, '-C', targetDir], { windowsHide: true });
       return true;
     } catch (tarErr) {
       throw new Error(`압축 해제 실패: ${err.message} (tar: ${tarErr.message})`);

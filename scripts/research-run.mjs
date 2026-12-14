@@ -478,7 +478,7 @@ export async function runResearch(argv, {
 
   const t = tracker.state;
   const r = t.result;
-  const hasResult = web ? webResultReady : (!preExisted && existsSync(resultAbs));
+  const hasResult = opts.web ? webResultReady : (!preExisted && existsSync(resultAbs)); // cleanWeb()이 web을 비운 뒤라 opts.web으로 가른다(검사 지적, 12/14)
   const resultText = hasResult ? readFileSync(resultAbs, 'utf8') : '';
   const check = hasResult ? checkResearchResult(resultText) : {ok: false, stopped: null, problems: ['결과 파일이 없습니다']};
 

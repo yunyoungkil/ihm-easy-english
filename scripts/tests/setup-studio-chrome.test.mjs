@@ -65,6 +65,7 @@ test('setupStudioChrome: 이미 떠 있었으면 launchedNow:false이고 띄우�
 test('closeStudioChrome: 연결 통로 주소로 연결해 Browser.close를 보낸다', async () => {
   const sent = [];
   const urls = [];
+  let closedSocket = false;
   class FakeWebSocket {
     constructor(url) {
       urls.push(url);
@@ -72,14 +73,23 @@ test('closeStudioChrome: 연결 통로 주소로 연결해 Browser.close를 보�
     }
     send(text) {
       sent.push(JSON.parse(text));
-      setTimeout(() => this.onmessage && this.onmessage({data: '{"id":1,"result":{}}'}), 0);
+      setTimeout(() => {
+        if (this.onmessage) this.onmessage({data: '{"id":1,"result":{}}'});
+        closedSocket = true;
+        if (this.onclose) this.onclose();
+      }, 0);
     }
     close() {}
   }
   const res = await closeStudioChrome({
     port: 9333,
-    fetchFn: async (url) => ({ok: true, json: async () => ({webSocketDebuggerUrl: 'ws://127.0.0.1:9333/devtools/browser/abc', seen: url})}),
+    // 소켓이 닫힌 뒤에는 포트가 응답하지 않는다(크롬이 끝난 것).
+    fetchFn: async (url) => {
+      if (closedSocket) throw new Error('ECONNREFUSED');
+      return {ok: true, json: async () => ({webSocketDebuggerUrl: 'ws://127.0.0.1:9333/devtools/browser/abc', seen: url})};
+    },
     WebSocketImpl: FakeWebSocket,
+    sleepFn: async () => {},
   });
   assert.deepEqual(res, {closed: true});
   assert.deepEqual(urls, ['ws://127.0.0.1:9333/devtools/browser/abc']);
@@ -103,4 +113,70 @@ test('closeStudioChrome: 실패해도 던지지 않고 closed:false와 이유를
   });
   assert.equal(broken.closed, false);
   assert.match(broken.error, /연결 거부/);
+});
+
+// 닫기 기다림 시험용 가짜: 연결 정보 응답과 소켓 동작을 고른다.
+function closeHarness({ack = true, error = null, closeSocket = true, portAliveChecks = 0, versionOk = true, versionStatus = 503} = {}) {
+  const state = {pollFetches: 0, sleeps: 0, sent: []};
+  class FakeWS {
+    constructor() { setTimeout(() => this.onopen && this.onopen(), 0); }
+    send(text) {
+      state.sent.push(JSON.parse(text));
+      setTimeout(() => {
+        if (ack && this.onmessage) this.onmessage({data: JSON.stringify(error ? {id: 1, error: {message: error}} : {id: 1, result: {}})});
+        if (closeSocket && this.onclose) this.onclose();
+      }, 0);
+    }
+    close() {}
+  }
+  let firstCall = true;
+  const fetchFn = async () => {
+    if (firstCall) {
+      firstCall = false;
+      if (!versionOk) return {ok: false, status: versionStatus, json: async () => ({})};
+      return {ok: true, json: async () => ({webSocketDebuggerUrl: 'ws://127.0.0.1:1/x'})};
+    }
+    state.pollFetches += 1;
+    if (portAliveChecks === Infinity || state.pollFetches <= portAliveChecks) return {ok: true};
+    throw new Error('ECONNREFUSED');
+  };
+  return {state, options: {fetchFn, WebSocketImpl: FakeWS, sleepFn: async () => { state.sleeps += 1; }, pollMs: 10, waitMs: 50}};
+}
+
+test('closeStudioChrome: 접수 응답만 오고 소켓이 안 닫히면 closed:true를 돌려주지 않는다', async () => {
+  const {options} = closeHarness({closeSocket: false});
+  const res = await closeStudioChrome(options);
+  assert.equal(res.closed, false);
+  assert.match(res.error, /시간 초과/);
+});
+
+test('closeStudioChrome: 소켓이 닫힌 뒤 포트가 두 번 더 응답하다 멈추면 closed:true, 확인은 3번', async () => {
+  const {state, options} = closeHarness({portAliveChecks: 2});
+  const res = await closeStudioChrome(options);
+  assert.deepEqual(res, {closed: true});
+  assert.equal(state.pollFetches, 3);
+  assert.equal(state.sleeps, 2);
+});
+
+test('closeStudioChrome: 포트가 계속 응답하면 closed:false', async () => {
+  const {state, options} = closeHarness({portAliveChecks: Infinity});
+  const res = await closeStudioChrome(options);
+  assert.equal(res.closed, false);
+  assert.match(res.error, /포트가 아직 열려 있음/);
+  assert.equal(state.pollFetches, 5); // waitMs 50 / pollMs 10
+});
+
+test('closeStudioChrome: CDP 응답에 error가 있으면 closed:false', async () => {
+  const {options} = closeHarness({error: '닫기 거부됨', closeSocket: false});
+  const res = await closeStudioChrome(options);
+  assert.equal(res.closed, false);
+  assert.match(res.error, /닫기 거부됨/);
+});
+
+test('closeStudioChrome: 연결 정보 응답이 ok가 아니면 closed:false', async () => {
+  const {state, options} = closeHarness({versionOk: false, versionStatus: 503});
+  const res = await closeStudioChrome(options);
+  assert.equal(res.closed, false);
+  assert.match(res.error, /503/);
+  assert.equal(state.sent.length, 0);
 });

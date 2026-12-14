@@ -109,7 +109,7 @@ export function extensionForVideo(mime, output) {
 export function stripVideoAudio(filePath, runner = spawnSync) {
   const ext = (String(filePath).match(/\.([A-Za-z0-9]+)$/) || [, 'mp4'])[1];
   const tmpPath = `${filePath}.muted.${ext}`;
-  const res = runner('ffmpeg', ['-y', '-v', 'error', '-i', filePath, '-an', '-c:v', 'copy', tmpPath], { encoding: 'utf8' });
+  const res = runner('ffmpeg', ['-y', '-v', 'error', '-i', filePath, '-an', '-c:v', 'copy', tmpPath], { encoding: 'utf8', windowsHide: true });
   if (res.status !== 0) {
     if (existsSync(tmpPath)) unlinkSync(tmpPath);
     throw new Error(`무음 정리(ffmpeg -an) 실패: ${(res.stderr || res.error?.message || '').trim()}`);

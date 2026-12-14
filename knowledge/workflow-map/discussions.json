@@ -1264,6 +1264,11 @@
             "text": "12/14 제미나이 실전 확인 묶음 결과(제미나이 Neon XHigh 새 대화 3e74073b, 집 PC): 통과 — 안내판 주입·모델 읽기, 공용 기억 본문 주입(test-20261211-6 닫음), 답끝 자동 인수인계, 보조 3명 막기(제미나이는 한 번에 부른 묶음째 막음), 실제 서명 커밋 통과, PC 점검 제미나이 ✓. 아직 못 본 것(이번 대화에서 안 걸림): 보고 틀 빠졌을 때 되돌리기(제미나이), 위험 명령 허락·모델 막기 겹침, 압축 뒤 메모 다시 넣기, 노트북 제미나이 ✓. 앞의 둘은 묶음 7 훈련에 끼워 본다.",
             "by": "AI",
             "at": "2026-12-14T02:11:46+09:00"
+          },
+          {
+            "text": "12/14 자동 연동(test-20261211-2 마감): ① 제미나이 검사 도장: 12/11 검사 대화 neon·xhigh 도장 + 12/14 화면 없는 검사 3번(9546fa54·7ebf77b9·18c870df) 모두 문지기가 도장 ② 제미나이 새 대화 안내판: 12/14 대화 3e74073b 첫 글 4초 뒤 '안내판 — 지금 모델·강도: 제미나이 neon · 엑스트라 높음' 주입, AI가 답 맨 위에 옮김 ③ allow·deny 겹침: production-gate는 run_command마다 막을 게 없으면 decision allow를 내는데, 12/11 검사 대화의 stamp 명령은 model-gate deny로 실제 막힘 → deny가 이김 ④ 클로드 안내판은 편집기 창 한계로 AI가 답 맨 위에 옮김(4a974629)",
+            "by": "AI",
+            "at": "2026-12-14T13:39:25+09:00"
           }
         ]
       }
@@ -1591,8 +1596,9 @@
           ]
         },
         "verify": {
-          "kind": "pending",
-          "memo": "test-20261211-2"
+          "kind": "real",
+          "memo": "test-20261211-2",
+          "evidence": "2026-12-14 실전 확인(test-20261211-2 마감): ① 제미나이 검사 도장: 12/11 검사 대화 neon·xhigh 도장 + 12/14 화면 없는 검사 3번(9546fa54·7ebf77b9·18c870df) 모두 문지기가 도장 ② 제미나이 새 대화 안내판: 12/14 대화 3e74073b 첫 글 4초 뒤 '안내판 — 지금 모델·강도: 제미나이 neon · 엑스트라 높음' 주입, AI가 답 맨 위에 옮김 ③ allow·deny 겹침: production-gate는 run_command마다 막을 게 없으면 decision allow를 내는데, 12/11 검사 대화의 stamp 명령은 model-gate deny로 실제 막힘 → deny가 이김 ④ 클로드 안내판은 편집기 창 한계로 AI가 답 맨 위에 옮김(4a974629)"
         },
         "stageBody": [
           {
@@ -2535,6 +2541,11 @@
             "text": "12/10 검수 보강 3건 반영 및 5묶음 80/80 시험 통과: ① daily-loop.mjs 새벽 자동 마감 시 논의 변경분(discussions.json) 함께 올리기(files 배열 전달) ② owner-write-push.mjs 보류 기록 오삭제 방지(파일명 없는 PC 기록 보류 보존) ③ commit-guard.mjs 위험 코드 실전 테스트 메모 커밋 기준 읽기 전환 + 역방향 짝 파일 깨짐 차단(270개 파일 정상 수정 오탐 0건·export 삭제 역방향 탐지 확인).",
             "by": "AI",
             "at": "2026-12-10T15:15:00+09:00"
+          },
+          {
+            "text": "12/14 자동 연동(test-20261210-2 마감): ① 이름 지정 커밋·전체 검사: GPI3LM1 12/12(2383136e 등) + UA9AKL2 12/14 커밋 전부(42869619·28a29620 등, # pass 1929·ALL CLIENT TABS AND FUNCTIONS VERIFIED) ② 대시보드 자동 올리기: 대표님 아이디어·메모 자동 커밋(3a7092cd~d3cfa270·859417d3)이 옆에 바뀐 파일(.env.example·hook-health.json 등)이 있는데도 idea-memo.md·work-memos.json·discussions.json만 담음 ③ 짝·잔존 차단: 12/14 UA9AKL2에서 코드 일부만 담은 실제 커밋이 [미커밋 코드 잔존]으로 막혀 한 커밋으로 합침(3f88a8b5 무렵, 같은 사전 검사 묶음). [짝 파일 누락] 문구 자체는 실커밋에서 아직 안 걸렸고 시험(commit-guard.test)으로만 확인",
+            "by": "AI",
+            "at": "2026-12-14T13:41:46+09:00"
           }
         ]
       }
@@ -2565,8 +2576,9 @@
           ]
         },
         "verify": {
-          "kind": "pending",
-          "memo": "test-20261210-2"
+          "kind": "real",
+          "memo": "test-20261210-2",
+          "evidence": "2026-12-14 실전 확인(test-20261210-2 마감): ① 이름 지정 커밋·전체 검사: GPI3LM1 12/12(2383136e 등) + UA9AKL2 12/14 커밋 전부(42869619·28a29620 등, # pass 1929·ALL CLIENT TABS AND FUNCTIONS VERIFIED) ② 대시보드 자동 올리기: 대표님 아이디어·메모 자동 커밋(3a7092cd~d3cfa270·859417d3)이 옆에 바뀐 파일(.env.example·hook-health.json 등)이 있는데도 idea-memo.md·work-memos.json·discussions.json만 담음 ③ 짝·잔존 차단: 12/14 UA9AKL2에서 코드 일부만 담은 실제 커밋이 [미커밋 코드 잔존]으로 막혀 한 커밋으로 합침(3f88a8b5 무렵, 같은 사전 검사 묶음). [짝 파일 누락] 문구 자체는 실커밋에서 아직 안 걸렸고 시험(commit-guard.test)으로만 확인"
         },
         "stageBodyNone": "S_REVIEW 커밋 관문 스크립트(commit-guard.mjs) 내부 판정 기준 강화로 단계 본문 구조 변경 없음"
       },
@@ -2593,8 +2605,9 @@
           ]
         },
         "verify": {
-          "kind": "pending",
-          "memo": "test-20261210-2"
+          "kind": "real",
+          "memo": "test-20261210-2",
+          "evidence": "2026-12-14 실전 확인(test-20261210-2 마감): ① 이름 지정 커밋·전체 검사: GPI3LM1 12/12(2383136e 등) + UA9AKL2 12/14 커밋 전부(42869619·28a29620 등, # pass 1929·ALL CLIENT TABS AND FUNCTIONS VERIFIED) ② 대시보드 자동 올리기: 대표님 아이디어·메모 자동 커밋(3a7092cd~d3cfa270·859417d3)이 옆에 바뀐 파일(.env.example·hook-health.json 등)이 있는데도 idea-memo.md·work-memos.json·discussions.json만 담음 ③ 짝·잔존 차단: 12/14 UA9AKL2에서 코드 일부만 담은 실제 커밋이 [미커밋 코드 잔존]으로 막혀 한 커밋으로 합침(3f88a8b5 무렵, 같은 사전 검사 묶음). [짝 파일 누락] 문구 자체는 실커밋에서 아직 안 걸렸고 시험(commit-guard.test)으로만 확인"
         },
         "stageBodyNone": "S_REVIEW 커밋 관문 스크립트(commit-guard.mjs) 내부 정적 import-export 검사 추가라 단계 본문 구조 변경 없음"
       },
@@ -2621,8 +2634,9 @@
           ]
         },
         "verify": {
-          "kind": "pending",
-          "memo": "test-20261210-2"
+          "kind": "real",
+          "memo": "test-20261210-2",
+          "evidence": "2026-12-14 실전 확인(test-20261210-2 마감): ① 이름 지정 커밋·전체 검사: GPI3LM1 12/12(2383136e 등) + UA9AKL2 12/14 커밋 전부(42869619·28a29620 등, # pass 1929·ALL CLIENT TABS AND FUNCTIONS VERIFIED) ② 대시보드 자동 올리기: 대표님 아이디어·메모 자동 커밋(3a7092cd~d3cfa270·859417d3)이 옆에 바뀐 파일(.env.example·hook-health.json 등)이 있는데도 idea-memo.md·work-memos.json·discussions.json만 담음 ③ 짝·잔존 차단: 12/14 UA9AKL2에서 코드 일부만 담은 실제 커밋이 [미커밋 코드 잔존]으로 막혀 한 커밋으로 합침(3f88a8b5 무렵, 같은 사전 검사 묶음). [짝 파일 누락] 문구 자체는 실커밋에서 아직 안 걸렸고 시험(commit-guard.test)으로만 확인"
         },
         "stageBodyNone": "S_REVIEW 자동 올리기 도구(owner-write-push.mjs) 내부 대상 파일 선별 범위 축소라 단계 본문 구조 변경 없음"
       },
@@ -2653,8 +2667,9 @@
           ]
         },
         "verify": {
-          "kind": "pending",
-          "memo": "test-20261210-2"
+          "kind": "real",
+          "memo": "test-20261210-2",
+          "evidence": "2026-12-14 실전 확인(test-20261210-2 마감): ① 이름 지정 커밋·전체 검사: GPI3LM1 12/12(2383136e 등) + UA9AKL2 12/14 커밋 전부(42869619·28a29620 등, # pass 1929·ALL CLIENT TABS AND FUNCTIONS VERIFIED) ② 대시보드 자동 올리기: 대표님 아이디어·메모 자동 커밋(3a7092cd~d3cfa270·859417d3)이 옆에 바뀐 파일(.env.example·hook-health.json 등)이 있는데도 idea-memo.md·work-memos.json·discussions.json만 담음 ③ 짝·잔존 차단: 12/14 UA9AKL2에서 코드 일부만 담은 실제 커밋이 [미커밋 코드 잔존]으로 막혀 한 커밋으로 합침(3f88a8b5 무렵, 같은 사전 검사 묶음). [짝 파일 누락] 문구 자체는 실커밋에서 아직 안 걸렸고 시험(commit-guard.test)으로만 확인"
         },
         "stageBodyNone": "자동 회귀 시험 추가 및 실전 확인 메모 등록이라 단계 본문 변경 없음"
       }
@@ -3888,6 +3903,11 @@
             "text": "묶음 A~D 전체 구현·단위 시험 통과 및 오늘 20시 가전 블로그 중복 예약 1편 삭제(1편 남음 실확인)·시작 훅 1.49초 단축 완료. 끝단 실전 확인은 test-20261209-1(12/10 확인)로 등록.",
             "by": "AI",
             "at": "2026-12-09T13:14:57+09:00"
+          },
+          {
+            "text": "12/14 자동 연동(test-20261209-1 마감): 마지막 남은 '새 제미나이 대화 10초 내 시작 알림' 실전 통과: 12/14 02:03:35 제미나이 새 대화 3e74073b 첫 글 → 02:03:38 시작 알림(놓치기 쉬운 일 메모장) 주입(3초), 대화 기록 ~/.gemini/antigravity/brain/3e74073b…/transcript_full.jsonl 1번 단계. 새벽 블로그 받기·두 PC 동시 받기는 12/10·12/12 코멘트대로 충돌 없음",
+            "by": "AI",
+            "at": "2026-12-14T13:39:20+09:00"
           }
         ]
       }
@@ -3925,8 +3945,9 @@
           ]
         },
         "verify": {
-          "kind": "pending",
-          "memo": "test-20261209-1"
+          "kind": "real",
+          "memo": "test-20261209-1",
+          "evidence": "2026-12-14 실전 확인(test-20261209-1 마감): 마지막 남은 '새 제미나이 대화 10초 내 시작 알림' 실전 통과: 12/14 02:03:35 제미나이 새 대화 3e74073b 첫 글 → 02:03:38 시작 알림(놓치기 쉬운 일 메모장) 주입(3초), 대화 기록 ~/.gemini/antigravity/brain/3e74073b…/transcript_full.jsonl 1번 단계. 새벽 블로그 받기·두 PC 동시 받기는 12/10·12/12 코멘트대로 충돌 없음"
         },
         "stageBodyNone": "B3 무인 블로그 내부 안전장치 보강으로 단계 안내 본문 문구는 변경하지 않음"
       },
@@ -3961,8 +3982,9 @@
           ]
         },
         "verify": {
-          "kind": "pending",
-          "memo": "test-20261209-1"
+          "kind": "real",
+          "memo": "test-20261209-1",
+          "evidence": "2026-12-14 실전 확인(test-20261209-1 마감): 마지막 남은 '새 제미나이 대화 10초 내 시작 알림' 실전 통과: 12/14 02:03:35 제미나이 새 대화 3e74073b 첫 글 → 02:03:38 시작 알림(놓치기 쉬운 일 메모장) 주입(3초), 대화 기록 ~/.gemini/antigravity/brain/3e74073b…/transcript_full.jsonl 1번 단계. 새벽 블로그 받기·두 PC 동시 받기는 12/10·12/12 코멘트대로 충돌 없음"
         },
         "stageBodyNone": "S-검수·Y1 내부 받기·잠금 수리로 단계 안내 본문 문구는 변경하지 않음"
       },
@@ -3997,8 +4019,9 @@
           ]
         },
         "verify": {
-          "kind": "pending",
-          "memo": "test-20261209-1"
+          "kind": "real",
+          "memo": "test-20261209-1",
+          "evidence": "2026-12-14 실전 확인(test-20261209-1 마감): 마지막 남은 '새 제미나이 대화 10초 내 시작 알림' 실전 통과: 12/14 02:03:35 제미나이 새 대화 3e74073b 첫 글 → 02:03:38 시작 알림(놓치기 쉬운 일 메모장) 주입(3초), 대화 기록 ~/.gemini/antigravity/brain/3e74073b…/transcript_full.jsonl 1번 단계. 새벽 블로그 받기·두 PC 동시 받기는 12/10·12/12 코멘트대로 충돌 없음"
         },
         "stageBodyNone": "Y1·S-검수 내부 훅 경량화 및 잠금 회수 수리로 단계 안내 본문 문구는 변경하지 않음"
       },

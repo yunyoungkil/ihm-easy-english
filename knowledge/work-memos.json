@@ -1248,9 +1248,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-15T01:31:55+09:00",
+      "evidence": "12/15 01:00 새벽 루프가 EP38(tB2ZbW0Ufgk) 미고정 댓글을 직접 고정(before: not-pinned, clicked: true, state: pinned), output/pin-checks/tB2ZbW0Ufgk.png에서 고정함 육안 확인 및 EP38-long:pinned 기록",
       "route": "now",
       "comments": [
         {
@@ -2364,6 +2364,11 @@
           "text": "12/14: 남은 ①·③은 제미나이가 보고 틀을 빠뜨려야만 볼 수 있음. 한 창 지휘 1주 실전(4-2) 동안 제미나이 대화에서 일부러 틀 없이 답하게 하는 한 번으로 확인 — 12/21 묶음 3 범위 정할 때까지",
           "by": "AI",
           "at": "2026-12-14T13:42:28+09:00"
+        },
+        {
+          "text": "12/15 제미나이 대화(beba06b7) 실전 확인: ① 멈춤 훅이 기록 파일에서 마지막 답 정상 읽음 ✓ ③ 보고 틀 누락 시 Stop hook blocked termination 발동해 빠진 것만 보완 유도 ✓. 남은 확인: ④ 클로드 편집기 창 되돌림.",
+          "by": "AI",
+          "at": "2026-12-15T01:32:38+09:00"
         }
       ]
     },
@@ -2580,6 +2585,11 @@
           "text": "12/14: 남은 ②(압축 뒤 메모 다시 넣기)·④(같은 답 두 번째 호출부터 새 글만)는 그 상황이 실제로 생길 때만 보임. 긴 제미나이 대화가 생기면 자동 인수인계·대화 기록으로 확인, 12/21까지 안 생기면 다시 미룸",
           "by": "AI",
           "at": "2026-12-14T13:42:39+09:00"
+        },
+        {
+          "text": "12/15 제미나이 대화(beba06b7) 실전 확인: ② 대화 압축 직후 PreInvocation 훅이 열린 메모 재주입 정상 동작 확인 ✓. 남은 확인: ④ 같은 답 두 번째 호출부터 새 글만.",
+          "by": "AI",
+          "at": "2026-12-15T01:32:29+09:00"
         }
       ]
     },
@@ -2845,6 +2855,11 @@
           "text": "12/12 밤 확인(페이지 제외 지운 뒤, 광고 받기 요청은 막고 400px·1400px로 열어 봄): 영어 ep27·ep22에서 이제 실제 광고 요청(googleads …/pagead/ads)이 나간다 → 제외 풀림 확인. 자동 광고가 본문 속에 넣은 자리 0개(본문 배너는 대표님 결정대로 꺼 둠), 화면 위에 겹치는 광고 1개 준비(전면 광고로 추정, 가전과 똑같은 모양). 영상·퀴즈 옆 자동 광고 없음 → 다시 제외할 필요 없음. 닫는 근거는 다음 애드센스 수집에서 영어 노출이 0을 벗어나는 것(콘텐츠 내 광고 6단위는 묶음 1에서 넣는 중).",
           "by": "AI",
           "at": "2026-12-12T23:40:22+09:00"
+        },
+        {
+          "text": "12/15 01:09 수집 실측: english.d40m.com 28일 페이지 조회 48·광고 노출 0. d40m.com·tech·english 3곳 ads.txt 모두 HTTP 200 정상 확인(pub-7817333569004487). 12/12 제외 해제·12/13 수동 단위 반영 뒤 48시간 경과 추적(output/research/2026-12-15-0124-adsense-subdomain-zero-impressions.md 참고).",
+          "by": "AI",
+          "at": "2026-12-15T01:32:20+09:00"
         }
       ]
     },
@@ -3111,6 +3126,11 @@
           "text": "12/14 묶음 4 검사(뒤에서 띄운 Opus 새 대화)에서 넘어온 확인 거리: 12/15에 byAdUnit에 우리 줄이 생기면 줄 이름이 blogs.json의 native-tech-a·b·c / native-en-a·b·c와 글자까지 똑같은지 함께 본다. 애드센스 화면 이름에 설명(예: '가전,디지털 노트')이 붙어 있으면 자리별 노출·자리 경보가 계속 '미확인'으로 남으니, 그때는 blogs.json 이름을 실제 이름에 맞춘다.",
           "by": "AI",
           "at": "2026-12-14T02:48:59+09:00"
+        },
+        {
+          "text": "12/15 01:09 수집 실측: tech.d40m.com byAdUnit에 native-tech-a·native-tech-b 줄이 blogs.json 이름과 글자까지 일치해 잡힘(요청 각 1·노출 0). native-tech-c 및 native-en-a·b·c는 아직 미집계. 노출이 0을 벗어날 때까지 열어 둡니다.",
+          "by": "AI",
+          "at": "2026-12-15T01:32:12+09:00"
         }
       ]
     },
@@ -3747,9 +3767,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Gemini 4 Neon",
       "source": "auto-test:dashboard-ui",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-15T01:31:46+09:00",
+      "evidence": "커밋 3a7a4bc4 뒤 test-client-syntax.mjs ALL CLIENT TABS AND FUNCTIONS VERIFIED 및 크롬 1400x900·400x844 실화면 확인(콘솔 오류 0)",
       "checkOn": "2026-12-15",
       "route": "now",
       "comments": [
@@ -3895,9 +3915,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-15T01:32:03+09:00",
+      "evidence": "node scripts/research-run.mjs --web --light 실전 1회 완료(대화 8676050a, split-20261215-012851-24c8, output/research/2026-12-15-0124-adsense-subdomain-zero-impressions.md, 5절 틀 검사 통과·거절 0건·웹 출처 링크 확인)",
       "checkOn": "2026-12-15",
       "route": "now",
       "comments": [
@@ -4029,9 +4049,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Gemini 4 Neon",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-15T01:31:29+09:00",
+      "evidence": "scripts/session-briefing-core.mjs 6단계 본문 압축 추가(필수 문구·조사탭 줄 보존) 및 briefing-playbook-guard.test.mjs 12/12 통과",
       "route": "now",
       "comments": [
         {
@@ -4053,9 +4073,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-15T01:31:38+09:00",
+      "evidence": "커밋 cac0dfc6 수리 확인, pillar1-keywords.test.mjs 19/19 통과, 시드 23·캐시 94 복구 및 12/15 01:00 새벽 루프 정상",
       "route": "now",
       "comments": [
         {
@@ -4088,6 +4108,36 @@
           "at": "2026-12-15T01:12:35+09:00"
         }
       ]
+    },
+    {
+      "id": "test-20261215-1",
+      "kind": "test",
+      "title": "세션 시작 훅·메모장 실전 10초 내 응답 확인",
+      "detail": "세션 시작 훅·메모장 실전 10초 내 응답 확인 (대상: scripts/session-briefing-core.mjs)",
+      "stageIds": [
+        "S_REVIEW"
+      ],
+      "createdAt": "2026-12-15T01:28:50+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Gemini 4 Neon",
+      "source": "auto-test:session-hook",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "checkOn": "2026-12-16",
+      "route": "now",
+      "comments": [
+        {
+          "text": "실전 위험 구역(session-hook) 변경으로 자동 생성됨. 다음 정상 실행 확인 시 근거와 함께 자동 마감됩니다.",
+          "by": "AI",
+          "at": "2026-12-15T01:28:50+09:00"
+        }
+      ],
+      "autoZone": "session-hook",
+      "autoClose": {
+        "kind": "hook-run",
+        "maxElapsedSec": 10
+      }
     }
   ],
   "todoComments": {

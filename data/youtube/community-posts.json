@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-14T15:15:11.423Z",
+  "updatedAt": "2026-12-14T16:32:00.000Z",
   "experiment": {
     "startedAt": "2026-11-24",
     "reviewAfter": "2026-12-22",
@@ -347,11 +347,19 @@
       "topicTrack": "english-fun",
       "sourceVideoId": "tB2ZbW0Ufgk",
       "sourceTitle": "긴 영어 단어, 여태 한 글자씩 읽으셨나요? | 영어 단어 읽는법",
-      "approved": false,
-      "status": "candidate",
-      "content": "[자동 후보] 긴 영어 단어, 여태 한 글자씩 읽으셨나요? | 영어 단어 읽는법 기반 3초 퀴즈 초안 작성 대기",
-      "options": [],
-      "createdAt": "2026-12-14T15:15:11.423Z"
+      "approved": true,
+      "status": "queued",
+      "content": "영어 단어 strengths(9글자)와 idea(4글자). 소리 내어 읽을 때 손뼉을 더 많이 치는 쪽은 어느 단어일까요?",
+      "options": [
+        "strengths (9글자 쪽이 더 많다)",
+        "idea (4글자 쪽이 더 많다)",
+        "둘 다 손뼉 횟수가 같다"
+      ],
+      "createdAt": "2026-12-14T15:15:11.423Z",
+      "targetPublishDate": "2026-12-17T09:00:00Z",
+      "correctIndex": 1,
+      "explanation": "글자 수와 박자 수는 따로 놉니다. strengths는 아홉 글자지만 모음이 하나라 손뼉 딱 한 번, idea는 네 글자지만 소리가 세 박자(i-DE-a)로 나뉘어 손뼉 세 번이에요. 긴 영어 단어에서 모음 박자 세는 법과 14개 라벨 단어는 '긴 영어 단어, 여태 한 글자씩 읽으셨나요?' 영상에서 들어 보세요.",
+      "writtenBy": "ai-auto (2026-12-04 대표님 승인 없이 자동 작성·발행 결정 · slop-rewrite 통과)"
     }
   ]
 }

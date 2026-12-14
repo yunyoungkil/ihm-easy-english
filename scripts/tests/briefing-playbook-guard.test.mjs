@@ -74,3 +74,25 @@ test('조사탭 재료 줄: 오늘 어느 PC든 쌓았으면 요청문 대신 �
   assert.ok(ctx(null).includes('((( 영어 듣기 )))'), '브리핑은 briefing 안의 오늘 키워드를 쓴다(예전엔 늘 기본 키워드)');
   assert.match(ctx(done), /오늘은 이미 쌓음/);
 });
+
+test('bug-20261215-1: decorateBriefingText는 base 본문이 6,000자를 넘겨도 6단계 압축으로 상한 안에 맞추고 필수 문구를 지킨다', async () => {
+  const {decorateBriefingText} = await import('../session-briefing-core.mjs');
+  const longItems = Array.from({length: 8}, (_, i) => `${i + 1}. ${'할 일 상세 설명 문장 '.repeat(35)}`).join('\n');
+  const hugeBullets = Array.from({length: 14}, (_, i) => `- 참고 항목 ${i + 1}: ${'긴 실측 설명 문자열입니다 '.repeat(30)}`).join('\n');
+  const hugeBase = [
+    '[시작 브리핑] 시작 문구: "**업데이트를 요약해서 먼저 보고드립니다.** (동기화 시각 · 통계 기준일)".',
+    '- 제목 줄: **업데이트를 요약해서 먼저 보고드립니다.** (동기화 12/15 01:00, 통계 ~2026-12-11)',
+    hugeBullets,
+    '- 📌 조사탭 데이터 보충(6단계 릴레이): 1단계 `===롱폼=== 주제 검색(수동 키워드) 조사해 주세요((( 영어 발음 )))`',
+    '다음 할 일(knowledge/now.md, 급한 순서):',
+    longItems,
+    '나머지 15개는 knowledge/now.md "▶ 다음 할 일"에서 필요할 때만 읽는다.',
+  ].join('\n');
+  assert.ok(hugeBase.length > 7000, `시험 입력 자체가 7,000자를 넘겨야 함 (실제: ${hugeBase.length}자)`);
+
+  const out = decorateBriefingText(hugeBase, {projectDir, maxChars: 5800});
+  assert.ok(out.length <= 5800, `6단계 압축 후 5,800자 이하여야 함 (실제: ${out.length}자)`);
+  assert.ok(out.includes('업데이트를 요약해서 먼저 보고드립니다.'), '시작 문구 유지');
+  assert.ok(out.includes('조사탭 데이터 보충'), '조사탭 데이터 보충 줄 유지');
+  assert.ok(out.includes('((( 영어 발음 )))'), '조사탭 1단계 요청문 유지');
+});

@@ -7725,6 +7725,11 @@
             "text": "12/06 ②~④ 끝. 새 명령 npm run pin-comment(확인만) / --yes(고정 누르기) / --audit(옛 기록 감사) / --video=ID(한 편 다시 확인). 새벽 루프가 하루 1편 고정을 누르고 다시 열어 '고정함'을 읽어야만 고정함으로 적고 사진을 남김. 실측 감사: 옛 '고정 완료' 13편 중 11편은 실제로 고정돼 있었고(처음 생각보다 많음), EP27 롱폼·쇼츠 2편만 아니어서 고정을 눌러 확인. 지금 13편 모두 고정. 새 편 실전은 test-20261206-12.",
             "by": "AI",
             "at": "2026-12-06T19:54:03+09:00"
+          },
+          {
+            "text": "12/15 자동 연동(test-20261206-12 마감): 12/15 01:00 새벽 루프가 EP38(tB2ZbW0Ufgk) 미고정 댓글을 직접 고정(before: not-pinned, clicked: true, state: pinned), output/pin-checks/tB2ZbW0Ufgk.png에서 고정함 육안 확인 및 EP38-long:pinned 기록",
+            "by": "AI",
+            "at": "2026-12-15T01:31:55+09:00"
           }
         ]
       }
@@ -7815,7 +7820,8 @@
           }
         ],
         "verify": {
-          "memo": "test-20261206-12"
+          "memo": "test-20261206-12",
+          "evidence": "2026-12-15 실전 확인(test-20261206-12 마감): 12/15 01:00 새벽 루프가 EP38(tB2ZbW0Ufgk) 미고정 댓글을 직접 고정(before: not-pinned, clicked: true, state: pinned), output/pin-checks/tB2ZbW0Ufgk.png에서 고정함 육안 확인 및 EP38-long:pinned 기록"
         }
       },
       "pin-eye-check": {
@@ -16644,6 +16650,16 @@
             "at": "2026-12-14T22:07:55+09:00"
           }
         ]
+      },
+      "_전체": {
+        "targetText": "논의 전체",
+        "comments": [
+          {
+            "text": "12/15 자동 연동(test-20261214-11 마감): node scripts/research-run.mjs --web --light 실전 1회 완료(대화 8676050a, split-20261215-012851-24c8, output/research/2026-12-15-0124-adsense-subdomain-zero-impressions.md, 5절 틀 검사 통과·거절 0건·웹 출처 링크 확인)",
+            "by": "AI",
+            "at": "2026-12-15T01:32:03+09:00"
+          }
+        ]
       }
     },
     "appliedItems": {
@@ -16832,8 +16848,9 @@
           }
         ],
         "verify": {
-          "kind": "pending",
-          "memo": "test-20261214-11"
+          "kind": "real",
+          "memo": "test-20261214-11",
+          "evidence": "2026-12-15 실전 확인(test-20261214-11 마감): node scripts/research-run.mjs --web --light 실전 1회 완료(대화 8676050a, split-20261215-012851-24c8, output/research/2026-12-15-0124-adsense-subdomain-zero-impressions.md, 5절 틀 검사 통과·거절 0건·웹 출처 링크 확인)"
         }
       }
     }

@@ -229,12 +229,32 @@ function trimMemoSectionToBudget(section, budget) {
   return picked.join('\n');
 }
 
+const KEEP_BASE_LINE_RE = /업데이트를 요약해서 먼저 보고드립니다\.|조사탭 데이터 보충/;
+function trimBriefingBaseToBudget(text, budget) {
+  if (!text || text.length <= budget) return text;
+  const lines = text.split('\n');
+  const nextIdx = lines.findIndex((l) => l.startsWith('다음 할 일(knowledge/now.md'));
+  if (nextIdx >= 0) {
+    let end = nextIdx + 1;
+    while (end < lines.length && (/^\d+\.\s/.test(lines[end]) || /^나머지 \d+개는/.test(lines[end]))) end += 1;
+    const top = lines.slice(nextIdx + 1, end).filter((l) => /^\d+\.\s/.test(l)).slice(0, 3).map((l) => clipLine(l, 90));
+    lines.splice(nextIdx + 1, end - nextIdx - 1, ...top, '… (전체는 knowledge/now.md)');
+  }
+  if (lines.join('\n').length <= budget) return lines.join('\n');
+  const clipped = lines.map((l, i) => (i === 0 || KEEP_BASE_LINE_RE.test(l) || l.length <= 120 ? l : clipLine(l, 120)));
+  if (clipped.join('\n').length <= budget) return clipped.join('\n');
+  for (let i = clipped.length - 1; i > 0 && clipped.join('\n').length > budget; i -= 1) {
+    if (!KEEP_BASE_LINE_RE.test(clipped[i])) clipped.splice(i, 1);
+  }
+  return clipped.join('\n');
+}
+
 /** 브리핑/이어가기 본문에 메모장·경쟁 분석 대기·다른 PC 활동·제미나이 검수 알림·받기 경고·직전 자동 인수인계를 붙인다. */
 export function decorateBriefingText(
   baseText,
   {projectDir, pullNote = '', otherPcNote = '', geminiReviewNote = '', takeoverNote = '', maxChars = 5800} = {},
 ) {
-  const base = String(baseText || '');
+  let base = String(baseText || '');
 
   // 1. 놓친 일 메모장 + 대표님 논의 코멘트·새 아이디어
   let memoStore = null;
@@ -324,6 +344,11 @@ export function decorateBriefingText(
     // 5단계 압축: 그래도 넘치면 두 통 줄을 뺀다
     if (out.length > maxChars && splitLine) {
       splitLine = '';
+      out = assemble(memoSection, autoHandoffLine);
+    }
+    // 6단계 압축: 본문(base) 자체가 넘치면 다음 할 일·비필수 긴 줄을 예산에 맞춰 줄인다(필수 문구·조사탭 줄 유지)
+    if (out.length > maxChars) {
+      base = trimBriefingBaseToBudget(base, Math.max(400, maxChars - (out.length - base.length)));
       out = assemble(memoSection, autoHandoffLine);
     }
   }

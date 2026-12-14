@@ -1,14 +1,14 @@
 {
-  "collectedAt": "2026-12-11T01:43:16.150Z",
+  "collectedAt": "2026-12-13T23:55:38.283Z",
   "site": "sc-domain:d40m.com",
   "host": "tech.d40m.com",
   "range": {
-    "startDate": "2026-11-14",
-    "endDate": "2026-12-11"
+    "startDate": "2026-11-17",
+    "endDate": "2026-12-14"
   },
   "totals": {
     "clicks": 0,
-    "impressions": 5
+    "impressions": 20
   },
   "pages": [
     {
@@ -16,8 +16,8 @@
       "topicId": "magsafe-wallet-transit-card-not-read",
       "cluster": "휴대폰 결제·교통카드·액세서리",
       "clicks": 0,
-      "impressions": 2,
-      "position": 8.5,
+      "impressions": 6,
+      "position": 10,
       "index": {
         "verdict": "PASS",
         "coverageState": "제출되고 색인이 생성되었습니다.",
@@ -27,10 +27,10 @@
     {
       "url": "https://tech.d40m.com/2026/11/tv.html",
       "topicId": "iphone-samsung-tv-mirroring-not-working",
-      "cluster": null,
+      "cluster": "휴대폰·TV 연결",
       "clicks": 0,
-      "impressions": 0,
-      "position": null,
+      "impressions": 1,
+      "position": 27,
       "index": {
         "verdict": "PASS",
         "coverageState": "제출되고 색인이 생성되었습니다.",
@@ -42,8 +42,8 @@
       "topicId": "bespoke-ai-combo-install-space-check",
       "cluster": "큰 가전 설치 전 확인",
       "clicks": 0,
-      "impressions": 0,
-      "position": null,
+      "impressions": 1,
+      "position": 6,
       "index": {
         "verdict": "PASS",
         "coverageState": "제출되고 색인이 생성되었습니다.",
@@ -55,12 +55,12 @@
       "topicId": "samsung-pay-transit-card-error",
       "cluster": "휴대폰 결제·교통카드·액세서리",
       "clicks": 0,
-      "impressions": 0,
-      "position": null,
+      "impressions": 5,
+      "position": 16.4,
       "index": {
-        "verdict": "NEUTRAL",
-        "coverageState": "발견됨 - 현재 색인이 생성되지 않음",
-        "lastCrawlTime": null
+        "verdict": "PASS",
+        "coverageState": "제출되고 색인이 생성되었습니다.",
+        "lastCrawlTime": "2026-12-11T08:37:58Z"
       }
     },
     {
@@ -71,9 +71,9 @@
       "impressions": 0,
       "position": null,
       "index": {
-        "verdict": "NEUTRAL",
-        "coverageState": "발견됨 - 현재 색인이 생성되지 않음",
-        "lastCrawlTime": null
+        "verdict": "PASS",
+        "coverageState": "제출되고 색인이 생성되었습니다.",
+        "lastCrawlTime": "2026-12-11T08:37:05Z"
       }
     },
     {
@@ -94,12 +94,12 @@
       "topicId": "lg-membership-points-use-and-convert",
       "cluster": "큰 가전 설치 전 확인",
       "clicks": 0,
-      "impressions": 0,
-      "position": null,
+      "impressions": 4,
+      "position": 8.25,
       "index": {
-        "verdict": "NEUTRAL",
-        "coverageState": "Google에는 아직 알려지지 않은 URL입니다.",
-        "lastCrawlTime": null
+        "verdict": "PASS",
+        "coverageState": "제출되고 색인이 생성되었습니다.",
+        "lastCrawlTime": "2026-12-11T08:36:38Z"
       }
     },
     {
@@ -110,11 +110,19 @@
       "impressions": 0,
       "position": null,
       "index": {
-        "verdict": "NEUTRAL",
-        "coverageState": "발견됨 - 현재 색인이 생성되지 않음",
-        "lastCrawlTime": null
+        "verdict": "PASS",
+        "coverageState": "제출되고 색인이 생성되었습니다.",
+        "lastCrawlTime": "2026-12-11T08:35:36Z"
       }
     }
   ],
-  "queries": []
+  "queries": [
+    {
+      "query": "삼성페이 교통카드 잔액부족",
+      "page": "https://tech.d40m.com/2026/11/samsung-pay-transit-card-error.html",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 9.5
+    }
+  ]
 }

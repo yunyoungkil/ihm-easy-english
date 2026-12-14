@@ -359,5 +359,15 @@
     ],
     "host": "DESKTOP-GPI3LM1",
     "pullFailed": true
+  },
+  {
+    "date": "2026-12-14",
+    "startedAt": "2026-12-13T23:55:38.283Z",
+    "outcome": "pull-failed",
+    "reasons": [
+      "Updating 9157d372..1939bb11\nFrom https://github.com/yunyoungkil/ihm-easy-english\n   2bd8271e..1939bb11  feat/card-style-mobile-legibility -> origin/feat/card-style-mobile-legibility\nCommand failed: git pull --rebase --autostash\nFrom https://github.com/yunyoungkil/ihm-easy-english\n   2bd8271e..1939bb"
+    ],
+    "host": "DESKTOP-GPI3LM1",
+    "pullFailed": true
   }
 ]

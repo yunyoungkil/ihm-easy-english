@@ -55,10 +55,11 @@
   - ⑤ 흐름 개선 메모함·적정선 점검·검수 3대 편향 금지 — 흐름 개선은 메모함에 먼저 적고(동결 기간 준수), AI 자기 진화 제안은 3중 브레이크(3건 상한·수치 근거·동결 꼬리표)를 지키며, 구현 전 과잉 구축 적정선을 점검하고 완성 검수 시 억지 제안을 금지한다 [S_REVIEW] ✅ `scripts/tests/organic-engine.test.mjs` · 👤 아이디어 의도·적정선 판단과 완성 검수의 억지 제안 여부는 대화 판단이라 기계가 가릴 수 없다.
   - ⑥ 예상 시간 실측·사본 동시 수정·완료 보고 틀 — 예상 시간은 시작·끝을 재서 쌓고, 한 곳을 고치면 같은 내용 사본을 함께 고치며, 보고 맨 아래에 바꾼 파일·명령 출력·미확인 항목을 분리한다 [S_REVIEW] ✅ `scripts/commit-guard.mjs` · 👤 양쪽 스킬 사본 일치·링크는 코드가 막고, 시간 기록(time-start/time-end)과 완료 보고 틀은 AI·사람이 확인한다.
 
-## 최근 한 일 (PC별 · 48시간 · 122건)
+## 최근 한 일 (PC별 · 48시간 · 123건)
 
 > 어느 PC가 몇 시에 어느 단계에서 무엇을 했는지. 커밋(끝의 "PC: 이름")·조사탭 쌓기 기록·knowledge/activity/<PC>.jsonl에서 모은다. PC 기록 없음 = 이 기능(12/06) 전 커밋.
-- PC별: DESKTOP-UA9AKL2 99 · DESKTOP-GPI3LM1 22 · PC 기록 없음 1
+- PC별: DESKTOP-UA9AKL2 100 · DESKTOP-GPI3LM1 22 · PC 기록 없음 1
+- 12/14 20:50 DESKTOP-UA9AKL2 [S-검수] 저장: feat(route-slip·commit-guard): 작은 일은 검사 없이 닫기(100줄·위험 코드) + 메인 직접 코드 30줄 넘으면 커밋 막기 · 12/14… (478efacb)
 - 12/14 20:28 DESKTOP-UA9AKL2 [S-검수] 저장: feat(ai-split): 맡길 쪽을 '다시 채워지기 전에 버려질 몫'으로 고르고, 일꾼 밖 파일은 되돌리지 않고 알리기만 (5932f50c)
 - 12/14 20:09 DESKTOP-UA9AKL2 [S-검수] 저장: feat(research-run): 조사 넘기는 명령 — 창 없는 제미나이가 파일·기록·웹을 읽고 정해진 틀로 요약만 쓴다 (db79574a)
 - 12/14 19:20 DESKTOP-UA9AKL2 대표님 글: 대표님 글 자동 올림: 메모 코멘트 (work-memos.json) (e2f52742)
@@ -78,8 +79,7 @@
 - 12/14 16:46 DESKTOP-UA9AKL2 [Y1] 경쟁 분석(45~90분 랜덤): `1편 분석 · 남음 5편`
 - 12/14 16:46 DESKTOP-UA9AKL2 [Y1] 저장: PC 기록 자동 올림: 경쟁 분석 결과 (ledger.json, pending.json, 84YsNfTj0rE.json) (28fbb120)
 - 12/14 15:21 DESKTOP-UA9AKL2 저장: PC 기록 자동 올림: 한 일: 경쟁 분석(45~90분 랜덤) (DESKTOP-UA9AKL2.jsonl) (23da257c)
-- 12/14 15:21 DESKTOP-UA9AKL2 [Y1] 경쟁 분석(45~90분 랜덤): `1편 분석 · 남음 6편`
-- … 그 밖에 102건
+- … 그 밖에 103건
 
 ## PC별 준비 상태
 
@@ -135,7 +135,7 @@
 - 🧪 테스트 · 단계 Y1 · ⚡ 바로 처리 · 대시보드 서버·실화면 동작 확인 (`test-20261214-8`) · 💬1
 - 🧪 테스트 · 단계 S-검수 · ⚡ 바로 처리 · 대표님이 '🔑 관리 코드' 칸에 새 코드를 처음 넣으면 브리핑에 '답 필요'로 뜨고 AI가 블로그 확인·설정 파일 반영 뒤 끝내는지 (`test-20261214-9`) · 💬1
 - 🧪 테스트 · 단계 S-검수 · ⚡ 바로 처리 · 조사 넘기는 명령(research-run) 실전 1번 — 웹 찾기 포함 (`test-20261214-11`) · 💬1
-- 🧪 테스트 · 단계 S-검수 · ⚡ 바로 처리 · 작은 길 안내를 검사 없이 닫기(done --no-review) 실전 1번 (`test-20261214-12`) · 💬1
+- 🧪 테스트 · 단계 S-검수 · ⚡ 바로 처리 · 작은 길 안내를 검사 없이 닫기(done --no-review) 실전 1번 (`test-20261214-12`) · 💬2
 - 🧪 테스트 · 단계 S-검수 · ⚡ 바로 처리 · 12/21 새 맡기기 기준 1주 숫자 점검 (`test-20261214-13`) · 💬1
 
 ## 논의 과정 · AI가 답할 대표님 코멘트 (0)
@@ -1133,7 +1133,7 @@
 - 스킬: 위키 정리(wiki-maintenance)(`.agents/skills/wiki-maintenance/SKILL.md`)
 - 정책·규칙: 공통 운영 지도 (190줄 상한)(`AGENTS.md`), 지식 전체 목차(`knowledge/index.md`)
 - 지키는 안전선: ④ 성과 숫자 진실성 ✅ · ⑤ 공개 뒤 예측 고정 ✅ · ⑧ 비밀·참고자료·큰 파일·위험 명령 차단 ✅ (맨 위 "지키는 것" 참고)
-- 최근 한 일(48시간 30건): 12/14 20:28 DESKTOP-UA9AKL2 저장: feat(ai-split): 맡길 쪽을 '다시 채워지기 전에 버려질 몫'으로 고르고, 일꾼 밖 파일은 되돌리지 않고 알리기만 / 12/14 20:09 DESKTOP-UA9AKL2 저장: feat(research-run): 조사 넘기는 명령 — 창 없는 제미나이가 파일·기록·웹을 읽고 정해진 틀로 요약만 쓴다
+- 최근 한 일(48시간 31건): 12/14 20:50 DESKTOP-UA9AKL2 저장: feat(route-slip·commit-guard): 작은 일은 검사 없이 닫기(100줄·위험 코드) + 메인 직접 코드 30줄 넘으면 커밋 막기 · 12/14… / 12/14 20:28 DESKTOP-UA9AKL2 저장: feat(ai-split): 맡길 쪽을 '다시 채워지기 전에 버려질 몫'으로 고르고, 일꾼 밖 파일은 되돌리지 않고 알리기만
 - 지난 수리(수리 중): 질문 창을 띄우고 대표님 답을 기다리던 제미나이 대화가 23분 뒤 '하다 멈춘 일' 쪽지로 잡힘(2026-12-14-1444), 다른 쪽지(1641)에는 멈춘 뒤 다른 훅이 고친 .env.example·장부가 그 대화 몫으로 적혀 '이 PC에서 이어야 함'이 됨 → 끝 판정이 질문 창·계획 승인 도구도 '도구 부르고 답 없음'으로 봤고, 시작 훅이 쪽지를 나중에 쓸 때 바뀐 파일을 대화 시작부터 지금까지로 셌다(끝을 대화가 멈춘 때로 두지 않음) (같은 원인인지 먼저 확인)
 - 점검 항목: 공통 규칙 문서 190줄·22KB·실수 정원 10개 상한(AGENTS.md) / 스킬 260줄 이하·두 AI 사본 일치(.agents/.claude) / 지식 문서 깨진 링크·목차에서 빠진 핵심 문서 0건(knowledge) / 저장 안전선(비밀·참고자료·10MB+·미디어·위험 git 명령·가짜 성과 숫자·과장 완료 표현 차단) / 결정 반영(wiredIn)·결정적 검사(check)·단계 본문(stageBody)·원본↔대장 동기화 잠금(charter.json) / 옛 도구 30개 재발 차단 및 지도 최신 생성(npm run workflow-map)·수리 근거 기록(repairs.json) / 버그 수정 3종 기록(수리 근거 repairs.json + 메모함 버그 work-memos.json + 관련 진행 중 논의 코멘트 discussions.json) 및 화면 변경 시 서버 재시작·브라우저 직접 확인 / 클로드·제미나이 4대 감시 훅·시작 브리핑 7기능 동일성 및 제미나이 커밋 1회 검수 알림(ai-parity.test.mjs) / 메모·아이디어 마감↔논의 과정·지도 5대 판 유기적 자동 연동 및 저장 전 일치 잠금(work-memo.mjs · commit-guard.mjs) / 실전 확인 3갈래(real·pending·unit-is-real) 강제 및 서버·훅·루프·실행기 단위시험 단독 완료 차단(checkDecisionVerify) / 새 논의 초기 대화 맥락 코멘트 누락 차단(commit-guard.mjs) / 두 통 나누기 규칙(5시간 80%·주간 예비 25%·검사는 구현 반대 회사·모르면 기본 순서) 시험(ai-split.test.mjs) / 제미나이 검사 띄우기: 명령 막기·결과 파일 쓰기 때 검사 도장·첫 줄로 마감·밖 파일 되돌리기 시험(review-run.test.mjs·model-gate.test.mjs) / 제미나이 구현 일꾼: 바꿀 파일만 쓰기·파일 쓰기 때 구현 도장·시험은 띄우는 쪽·고쳐 쓰기 1번 시험(impl-run.test.mjs·model-gate.test.mjs) / 14일 주기 위키 정리 도래 확인 / 제미나이 명령줄 띄우기 허용 문장(공식 FAQ) 매일 확인·사라지면 띄우기 멈춤(agy-terms-watch.test.mjs) / 큰 구조 변경 전 논의 과정(discussions.json) 먼저 올리고 합의 후 반영 / 반영됨(applied) 논의의 전체 지도 자동 전파 누락 여부 점검
 - 반영된 결정 — 논의 «한 창에서 지휘하고 일은 덜 쓴 쪽에 — 검사·구현을 클로드·제미나이 새 대화로 뒤에서 띄우고, 두 통을 같은 비율로 쓰기» (2026-12-14, id 2026-12-14-plan-claude-runs-gemini-review):
@@ -1429,8 +1429,8 @@
 | 🟢 정상 | 글 구간 지도(휴대폰·PC에서 각 구간이 문서 높이 몇 %에서 시작하는지)(`data/blog/section-maps.json`) | 글마다 7일에 한 번 다시 잼 · 19시간 전 | B4, 매일 루프 블로그 Clarity 글별 읽힘 기록·구간 지도(blogClarity) | 단계 B4 / 코드 글 구간 지도 재기(휴대폰·PC 실제 화면)(section-map.mjs) / 문서 playbooks/blog-operations.md | - |
 | 🟢 정상 | Clarity 글별 누적·읽은 구간 이름·보류/판정(`data/blog/clarity-summary.json`) | 매일 · 19시간 전 | B4, 매일 루프 블로그 Clarity 글별 읽힘 기록·구간 지도(blogClarity) | 단계 B4 / 코드 브리핑 상태 요약(blog-status.mjs) | - |
 | 🟢 정상 | 쿠팡 실적 (비공개 드라이브)(`output/blog/private/coupang-reports.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 12시간 전 | B4 | 단계 B4_REVIEW / 코드 브리핑 상태 요약(blog-status.mjs), 쿠팡 실적 수집(coupang-reports.mjs), 통합 기획 리스트(대시보드 전체 관제 옆 · 실제 증거 역순 판정 · 파생 매칭 · 대표님 메모)(planning-board.mjs) / 문서 playbooks/blog-operations.md | - |
-| 🟢 정상 | 애드센스 실적·경고 (비공개 드라이브)(`output/blog/private/adsense-reports.json`) | 매일(루프 담당 PC만 · 애드센스 로그인 필요) · 18시간 전 | B4, 매일 루프 애드센스 매일 받기·클릭 급증 경보(blogAdsense) | 단계 B4_REVIEW / 코드 애드센스 읽기 전용 수집·경고 감시(adsense-reports.mjs), 브리핑 상태 요약(blog-status.mjs) / 문서 playbooks/blog-operations.md | - |
-| 🟢 정상 | 애드센스 클릭 경보·기록(비공개 드라이브)(`output/blog/private/adsense-watch.json`) | 매일(클릭 급증 경보·기록 60개) · 18시간 전 | B4, 매일 루프 애드센스 매일 받기·클릭 급증 경보(blogAdsense) | 단계 B4 / 코드 브리핑 상태 요약(blog-status.mjs) / 문서 playbooks/blog-operations.md | - |
+| 🟢 정상 | 애드센스 실적·경고 (비공개 드라이브)(`output/blog/private/adsense-reports.json`) | 매일(루프 담당 PC만 · 애드센스 로그인 필요) · 19시간 전 | B4, 매일 루프 애드센스 매일 받기·클릭 급증 경보(blogAdsense) | 단계 B4_REVIEW / 코드 애드센스 읽기 전용 수집·경고 감시(adsense-reports.mjs), 브리핑 상태 요약(blog-status.mjs) / 문서 playbooks/blog-operations.md | - |
+| 🟢 정상 | 애드센스 클릭 경보·기록(비공개 드라이브)(`output/blog/private/adsense-watch.json`) | 매일(클릭 급증 경보·기록 60개) · 19시간 전 | B4, 매일 루프 애드센스 매일 받기·클릭 급증 경보(blogAdsense) | 단계 B4 / 코드 브리핑 상태 요약(blog-status.mjs) / 문서 playbooks/blog-operations.md | - |
 | 🟢 정상 | 서치 콘솔·애드센스·쿠팡 점검표(`data/blog/signal-checks.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 9시간 전 | - | 단계 B4_REVIEW / 코드 브리핑 상태 요약(blog-status.mjs) / 문서 playbooks/blog-operations.md | - |
 | 🟢 정상 | 영어 블로그 초안 보관(`data/blog/english-drafts`) | 정해 두지 않음(일이 있을 때만 바뀜) · 4일 전 | E1, E2 | 단계 E2, E2_REVIEW, E3 / 코드 구글 드라이브 2단 냉장 보관(archive-cold-media.mjs), 이어 읽기 문장·글 끝 다음 글(next-read.mjs), 통합 기획 리스트(대시보드 전체 관제 옆 · 실제 증거 역순 판정 · 파생 매칭 · 대표님 메모)(planning-board.mjs) | - |
 | 🟢 정상 | 영어 블로그 글 목록·자동 후보(`data/blog/english-posts.json`) | 공개 30일 안 롱폼이 새로 생길 때(복습 글 후보) · 44시간 전 | E3, 매일 루프 공개 뒤 자동 정리 · 재생목록·고정 댓글·커뮤니티 게시·후보 등록(postPublish) | 단계 E1, E2 / 코드 구글 드라이브 2단 냉장 보관(archive-cold-media.mjs), Clarity 매일 받기·해석 기준(방문 100회 전 판정 보류)(clarity-daily.mjs), 구글 서치 콘솔 수집 (가전·영어)(search-console.mjs), 글 구간 지도 재기(휴대폰·PC 실제 화면)(section-map.mjs) 외 4 | - |

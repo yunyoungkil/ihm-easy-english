@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T16:37:28.437Z",
+  "generatedAt": "2026-12-14T16:09:08.704Z",
   "weighting": "sessions-approx",
   "rules": {
     "minSessionsForVerdict": 100,
@@ -12,9 +12,9 @@
   "blogs": {
     "tech": {
       "projectId": "zrtgeg5uul",
-      "fetches": 1,
+      "fetches": 2,
       "firstFetchAt": "2026-12-13T16:37:28.437Z",
-      "lastFetchAt": "2026-12-13T16:37:28.437Z",
+      "lastFetchAt": "2026-12-14T16:09:08.704Z",
       "gaps": [],
       "truncatedFetches": 0,
       "sessions": 1,
@@ -74,9 +74,9 @@
     },
     "english": {
       "projectId": "zrth8dbonc",
-      "fetches": 1,
+      "fetches": 2,
       "firstFetchAt": "2026-12-13T16:37:28.437Z",
-      "lastFetchAt": "2026-12-13T16:37:28.437Z",
+      "lastFetchAt": "2026-12-14T16:09:08.704Z",
       "gaps": [],
       "truncatedFetches": 0,
       "sessions": 5,

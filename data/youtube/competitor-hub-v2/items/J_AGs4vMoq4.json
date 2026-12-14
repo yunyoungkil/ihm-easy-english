@@ -1,0 +1,173 @@
+{
+  "videoId": "J_AGs4vMoq4",
+  "matchedKeyword": "",
+  "sourceTag": "조사탭-쇼츠-키워드",
+  "analysisModels": [
+    "gemini-4-hydrogen-high"
+  ],
+  "transcriptSource": "youtube",
+  "collectedVia": [
+    "인사이트 조사탭"
+  ],
+  "studioFoldsHint": 2,
+  "format": "쇼츠",
+  "title": "왕초보 영어읽기 수업#이중모음ou가 들어가는 단어 읽기(2)#봄날영어학교#shorts",
+  "channelId": "UCYQt-GXpSQskD7mUZ5WMioA",
+  "channelTitle": "봄날영어학교",
+  "publishedAt": "2025-12-17T09:18:53Z",
+  "durationSec": 179,
+  "stats": {
+    "viewCount": 46136,
+    "likeCount": 0,
+    "commentCount": 10
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-14T16:01:27.217Z",
+    "outlierRatio": 2,
+    "ratioDenominator": 20792,
+    "ratioPeerCount": 15,
+    "ratioStatus": "ok",
+    "ratioReason": null,
+    "ratioSource": "유튜브 스튜디오",
+    "computedRatio": 2.22
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 7,
+    "keptCount": 1,
+    "droppedByRule": {
+      "ownerOrLink": 0,
+      "praiseOrEmoji": 1,
+      "commercialInquiry": 0,
+      "techComplaint": 0,
+      "tooShort": 5
+    }
+  },
+  "quoteVerification": {
+    "total": 22,
+    "verified": 22,
+    "dropped": 0,
+    "passRate": 100
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "학습 난이도 명시('왕초보') + 구체적 파닉스 주제 및 회차 표기('이중모음ou가 들어가는 단어 읽기(2)') + 해시태그 구분 결합('#봄날영어학교#shorts')",
+        "why": "'왕초보'라는 키워드로 영어 읽기에 막막함을 느끼는 입문자의 심리적 진입 장벽을 낮추고, '(2)'라는 회차 표시로 기존 시리즈 시청자의 연속 시청 욕구와 두 번째 발음 규칙에 대한 호기심을 자극한다.",
+        "quote": "왕초보 영어읽기 수업#이중모음ou가 들어가는 단어 읽기(2)"
+      },
+      "descriptionPattern": {
+        "structure": "쇼츠 회차 및 핵심 학습 내용 요약('26번째 쇼츠', '이중모음 ou의 두번째 소리') → '왕기초' 타깃을 겨냥한 재생목록 시청 유도 CTA('[봄날영어학교]') → 재생목록 URL 배치 순으로 구성되며, 설명란 내부에는 별도 해시태그 없이 해시태그를 제목 쪽에 배치했다.",
+        "tags": [
+          "#이중모음ou가",
+          "#봄날영어학교",
+          "#shorts"
+        ],
+        "quote": "26번째 쇼츠입니다~ 이번 쇼츠 수업에서는 이중모음 ou의 두번째 소리에 대해서 알려드릴게요 ^^"
+      },
+      "synergy": "제목의 '이중모음ou가 들어가는 단어 읽기(2)'와 '#봄날영어학교'가 설명란의 '이중모음 ou의 두번째 소리', '26번째 쇼츠', '[봄날영어학교]' 재생목록 CTA와 1:1로 맞물려 검색·피드 유입 기대를 그대로 충족한다. 짧은 쇼츠(179초)에서 다룬 단일 음가 학습을 왕기초 영어 읽기 재생목록으로 연결해 시리즈 정주행을 유도하는 구조다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "초반에 '왕기초 영어읽기 수업'으로 타겟을 명시하고 '이중몸 O유의 소리 중 두 번째로 많이 쓰이는 소리'라는 구체적 주제를 제시해 시청자의 관심을 잡는 훅",
+        "quote": "왕기초 영어읽기 수업. 오늘은 이중몸 O유의 소리 중 두 번째로 많이 쓰이는 소리를 공부해 보도록 하겠습니다."
+      },
+      "curiosityOpenClose": {
+        "what": "이전 수업 내용을 환기한 뒤 '또 어떤 소리가 나냐면'으로 궁금증을 열고 곧바로 '어 소리가 나기도 합니다'로 답을 제시하며 호기심을 해소하는 구조",
+        "quote": "지난 시간에 유는 소리가 난다고 말씀드렸죠? 그리고 또 어떤 소리가 나냐면 어 소리가 나기도 합니다."
+      },
+      "causality": {
+        "what": "한국식 표기('컨트리')와 달리 미국식 원어 발음이 다르게 들리는 이유를 t 뒤의 r, r 뒤의 y 결합이라는 음운 환경으로 인과를 연결해 설명하는 구간",
+        "quote": "실제 미국식 원어 발음으로는 이렇게 t의 뒤에 r이 오면이 t가 t 소리보다는 치으이 섞인듯한 소리가 납니다. 그리고 r 뒤에 e 소리 나는 y가 오면보다는 가깝게 소리가 나요. 그래서이 단어의 미국식 원어 발음은 country에 더 가깝습니다."
+      },
+      "openLoops": [
+        {
+          "what": "첫 번째 단어 발음 연습 직후 단어의 뜻을 묻는 질문으로 다음 해설을 기다리게 만드는 오픈 루프",
+          "quote": "더블의 의미가 뭔가요?"
+        },
+        {
+          "what": "한국식 표기를 짚은 뒤 단어의 의미를 질문해 시청자가 머릿속으로 뜻을 떠올리게 하는 오픈 루프",
+          "quote": "한국식으로는 보통 터치라고 표기하는이 단어 의미가 뭘까요?"
+        },
+        {
+          "what": "마지막 단어 발음 연습 뒤 의미를 질문하며 최종 정리를 예고하는 오픈 루프",
+          "quote": "country이 단어의 의미가 뭘까요?"
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "기초 음가 설명에서 첫 번째 단어 실전 읽기로 국면을 전환하는 도입 지시구",
+          "quote": "자, 첫 번째 단어부터 읽어 보세요."
+        },
+        {
+          "what": "앞선 두 단어 학습을 마치고 세 번째 단어로 자연스럽게 넘어가는 구간 전환구",
+          "quote": "이제 다음 단어 읽어 보세요."
+        },
+        {
+          "what": "발음 분석 중심에서 일상생활 속 실제 사용 예문으로 분위기를 환기하는 변주 구간",
+          "quote": "저희 생활 속에서도 정말 많이 쓰는 단어이죠.이 버튼을 터치해 보세요.이 화면을 터치해 보세요."
+        }
+      ],
+      "viewerActions": [
+        {
+          "what": "첫 번째 단어의 원어 발음을 직접 소리 내어 따라 하도록 유도하는 시청자 행동 지시",
+          "quote": "발음 따라해 보세요. Double. Double."
+        },
+        {
+          "what": "한국식 표기와 다른 센 발음 특징을 설명한 뒤 즉각 발음 모방을 요청하는 행동 유도",
+          "quote": "따라해 보세요. CLE c"
+        },
+        {
+          "what": "일상 예문 풀이 후 시청자가 함께 발음 연습에 참여하도록 이끄는 행동 유도",
+          "quote": "같이 바른 연습해 볼게요. Touch. Touch."
+        }
+      ],
+      "evidenceOrAnalogy": {
+        "what": "버튼·화면 조작이라는 일상적 사용 상황을 구체적 증거·예시로 들어 '터치'가 '손가락으로 건드려 눌러 보다'라는 의미임을 직관적으로 납득시키는 설명",
+        "quote": "이 버튼을 터치해 보세요.이 화면을 터치해 보세요. 이렇게 많이 말하잖아요. 그 의미는 손가락으로 그 화면을 건드려 봐라. 즉 눌러 봐라라는 의미가 됩니다."
+      },
+      "speechAndPacing": {
+        "what": "알파벳별 음가를 하나씩 끊어 짚은 뒤 연결 발음으로 묶어주고, 핵심 단어를 반복 발화해 학습자가 호흡을 맞추기 쉽게 조절하는 리듬",
+        "quote": "C는 키 소리 나고 U는 어 소리 나죠. N은 니은 소리. 그리고 T는 티 소리 소리 나고은 리을 소리. y는이 소리 나서 연결하면 country가 됩니다. country"
+      },
+      "endingPayoff": {
+        "what": "마지막 단어 'country' 발음 연습 후 앞서 던진 의미 질문에 '나라, 시골'이라는 명확한 답을 제시하며 수업을 회수·마무리하는 구간",
+        "quote": "country 같이 발음 연습해 볼게요. country이 단어의 의미가 뭘까요? country는 나라, 시골을 의미하는 단어입니다."
+      }
+    },
+    "comments": {
+      "resonated": [
+        {
+          "point": "영상에서 제시한 단어(double, couple, touch, country)의 발음과 뜻을 직접 받아 적으며 학습 내용에 호응함",
+          "quote": "double(더블)2개 couple(커플) 부부 touch(터취) 건드리다 접촉하다 country(컨트리)컨츄리, 나라 시골"
+        }
+      ],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": [
+        {
+          "word": "더블 / 2개",
+          "quote": "double(더블)2개"
+        },
+        {
+          "word": "터취",
+          "quote": "touch(터취) 건드리다 접촉하다"
+        },
+        {
+          "word": "컨트리 / 컨츄리",
+          "quote": "country(컨트리)컨츄리, 나라 시골"
+        }
+      ],
+      "sceneToCommentLinks": [
+        {
+          "cause": "영상에서 double, couple, touch, country 단어의 발음과 의미를 설명한 구간",
+          "reaction": "시청자가 단어별 한글 발음 표기와 핵심 뜻을 댓글에 그대로 필기하며 복습함",
+          "quote": "double(더블)2개 couple(커플) 부부 touch(터취) 건드리다 접촉하다 country(컨트리)컨츄리, 나라 시골"
+        }
+      ]
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-14T16:01:27.217Z"
+}

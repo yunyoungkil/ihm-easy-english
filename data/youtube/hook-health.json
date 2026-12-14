@@ -1,12 +1,6 @@
 {
-  "lastRunAt": "2026-12-13T16:00:52.613Z",
-  "elapsedSec": 4.62,
+  "lastRunAt": "2026-12-14T16:01:32.162Z",
+  "elapsedSec": 1.92,
   "ok": true,
-  "mode": "claude",
-  "growthCheck": {
-    "ok": true,
-    "attempts": 1,
-    "error": null,
-    "usedCacheFrom": null
-  }
+  "mode": "claude"
 }

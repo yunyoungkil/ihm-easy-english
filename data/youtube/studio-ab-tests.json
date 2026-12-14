@@ -274,31 +274,31 @@
     "uqmVMRhT_1A": {
       "state": "completed",
       "firstSeenAt": "2026-11-13T14:01:41.528Z",
-      "lastSeenAt": "2026-12-13T16:04:03.300Z",
+      "lastSeenAt": "2026-12-14T16:05:44.270Z",
       "kind": []
     },
     "beKA35yvxdk": {
       "state": "completed",
       "firstSeenAt": "2026-11-13T14:01:41.528Z",
-      "lastSeenAt": "2026-12-13T16:04:03.300Z",
+      "lastSeenAt": "2026-12-14T16:05:44.270Z",
       "kind": []
     },
     "AcNSDMpkR_A": {
       "state": "completed",
       "firstSeenAt": "2026-11-13T14:01:41.528Z",
-      "lastSeenAt": "2026-12-13T16:04:03.300Z",
+      "lastSeenAt": "2026-12-14T16:05:44.270Z",
       "kind": []
     },
     "W7toujk6ER8": {
       "state": "completed",
       "firstSeenAt": "2026-11-13T14:01:41.528Z",
-      "lastSeenAt": "2026-12-13T16:04:03.300Z",
+      "lastSeenAt": "2026-12-14T16:05:44.270Z",
       "kind": []
     },
     "a2VrFQVjImI": {
       "state": "completed",
       "firstSeenAt": "2026-11-13T14:01:41.528Z",
-      "lastSeenAt": "2026-12-13T16:04:03.300Z",
+      "lastSeenAt": "2026-12-14T16:05:44.270Z",
       "kind": []
     },
     "f4wkmIvplCc": {
@@ -378,7 +378,7 @@
     "cu3EB5OJdMM": {
       "state": "completed",
       "firstSeenAt": "2026-11-13T14:01:41.528Z",
-      "lastSeenAt": "2026-12-13T16:04:03.300Z",
+      "lastSeenAt": "2026-12-14T16:05:44.270Z",
       "kind": []
     },
     "jRoYudL30DE": {
@@ -472,29 +472,29 @@
       }
     },
     "0YdM-5SACVw": {
-      "state": "running",
+      "state": "completed",
       "kind": [
         "thumbnail",
         "title"
       ],
       "firstSeenAt": "2026-11-27T16:10:46.590Z",
-      "lastSeenAt": "2026-12-13T16:04:03.300Z",
-      "outcome": "running",
+      "lastSeenAt": "2026-12-14T16:05:44.270Z",
+      "outcome": "insufficient_impressions",
       "winnerIndex": null,
       "report": {
         "kinds": [
           "thumbnail",
           "title"
         ],
-        "headline": "테스트 실행 중…",
-        "outcome": "running",
+        "headline": "노출수가 충분하지 않아 최고의 옵션을 결정할 수 없습니다",
+        "outcome": "insufficient_impressions",
         "winnerIndex": null,
         "options": [
           {
             "index": 1,
             "title": "외국인이 영어로 말 걸면 머리가 하얘지는 이유 (틀어 두고 듣는 질문 30개)",
             "watchTimeSharePercent": null,
-            "isActive": false,
+            "isActive": true,
             "isWinner": false
           },
           {
@@ -512,27 +512,27 @@
             "isWinner": false
           }
         ],
-        "periodText": "남은 예상 시간: 21시간 55분…",
-        "checkedAt": "2026-12-13T16:04:03.300Z"
+        "periodText": "완료된 테스트입니다. 2026년 11월 30일 23:00부터 2026년 12월 14일 23:45까지 실행되었습니다.",
+        "checkedAt": "2026-12-14T16:05:44.270Z"
       }
     },
     "tB2ZbW0Ufgk": {
-      "state": "completed",
+      "state": "running",
       "kind": [
         "thumbnail",
         "title"
       ],
       "firstSeenAt": "2026-11-29T16:15:26.967Z",
-      "lastSeenAt": "2026-11-29T16:15:26.967Z",
-      "outcome": "unknown",
+      "lastSeenAt": "2026-12-14T16:05:44.270Z",
+      "outcome": "running",
       "winnerIndex": null,
       "report": {
         "kinds": [
           "thumbnail",
           "title"
         ],
-        "headline": "테스트가 아직 시작되지 않았습니다",
-        "outcome": "unknown",
+        "headline": "테스트 실행 중…",
+        "outcome": "running",
         "winnerIndex": null,
         "options": [
           {
@@ -557,14 +557,14 @@
             "isWinner": false
           }
         ],
-        "periodText": null,
-        "checkedAt": "2026-12-12T16:03:30.825Z"
+        "periodText": "남은 예상 시간: 13일 21시간…",
+        "checkedAt": "2026-12-14T16:05:44.270Z"
       }
     },
     "d9ywtP-2i2U": {
       "state": "running",
       "firstSeenAt": "2026-12-07T15:27:20.061Z",
-      "lastSeenAt": "2026-12-13T16:04:03.300Z",
+      "lastSeenAt": "2026-12-14T16:05:44.270Z",
       "kind": [
         "thumbnail",
         "title"
@@ -602,13 +602,13 @@
             "isWinner": false
           }
         ],
-        "periodText": "남은 예상 시간: 7일 23시간…",
-        "checkedAt": "2026-12-13T16:04:03.300Z"
+        "periodText": "남은 예상 시간: 6일 23시간…",
+        "checkedAt": "2026-12-14T16:05:44.270Z"
       }
     }
   },
   "channelId": "UCwNrEdm2jYAtUlfHVvH3WQw",
-  "updatedAt": "2026-12-13T16:04:03.300Z",
+  "updatedAt": "2026-12-14T16:05:44.270Z",
   "scanned": {
     "8Ul_lkCkUCI": {
       "at": "2026-11-24T16:09:32.426Z",
@@ -773,17 +773,17 @@
       "hasTest": false
     },
     "d9ywtP-2i2U": {
-      "at": "2026-12-13T16:04:03.300Z",
+      "at": "2026-12-14T16:05:44.270Z",
       "hasTest": true,
       "reportChecked": true
     },
     "0YdM-5SACVw": {
-      "at": "2026-12-13T16:04:03.300Z",
+      "at": "2026-12-14T16:05:44.270Z",
       "hasTest": true,
       "reportChecked": true
     },
     "tB2ZbW0Ufgk": {
-      "at": "2026-12-12T16:03:30.825Z",
+      "at": "2026-12-14T16:05:44.270Z",
       "hasTest": true,
       "reportChecked": true
     }

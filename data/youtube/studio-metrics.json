@@ -6,7 +6,7 @@
       "startDate": "2026-11-16",
       "endDate": "2026-12-14",
       "lastDay": "2026-12-13",
-      "fetchedAt": "2026-12-14T15:13:36.446Z",
+      "fetchedAt": "2026-12-14T16:05:17.086Z",
       "total": {
         "avgViewDurationSec": 34,
         "avgViewPercent": 41.69,
@@ -16,7 +16,7 @@
         "views": 8621,
         "watchHours": 32.9013,
         "subscribers": 20,
-        "impressions": 7884,
+        "impressions": 7885,
         "ctrPercent": 1.9
       },
       "videos": {
@@ -1275,7 +1275,7 @@
           "views": null,
           "watchHours": null,
           "subscribers": null,
-          "impressions": 5,
+          "impressions": 6,
           "ctrPercent": 0,
           "durationSec": 42,
           "publishedAt": "2026-06-22"
@@ -1399,7 +1399,7 @@
       "startDate": "2026-09-15",
       "endDate": "2026-12-14",
       "lastDay": "2026-12-13",
-      "fetchedAt": "2026-12-14T15:13:36.446Z",
+      "fetchedAt": "2026-12-14T16:05:17.086Z",
       "total": {
         "avgViewDurationSec": 38,
         "avgViewPercent": 41.24,
@@ -1409,7 +1409,7 @@
         "views": 11287,
         "watchHours": 49.3405,
         "subscribers": 29,
-        "impressions": 14320,
+        "impressions": 14321,
         "ctrPercent": 2.65
       },
       "videos": {
@@ -2486,7 +2486,7 @@
           "views": 3,
           "watchHours": 0.0116,
           "subscribers": 0,
-          "impressions": 16,
+          "impressions": 17,
           "ctrPercent": 0,
           "durationSec": 42,
           "publishedAt": "2026-06-22"
@@ -2789,5 +2789,5 @@
     }
   },
   "channelId": "UCwNrEdm2jYAtUlfHVvH3WQw",
-  "fetchedAt": "2026-12-14T15:13:36.446Z"
+  "fetchedAt": "2026-12-14T16:05:17.086Z"
 }

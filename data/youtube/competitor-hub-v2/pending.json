@@ -1,25 +1,4 @@
 {
   "version": 1,
-  "items": [
-    {
-      "videoId": "M4AtfbVeGgQ",
-      "multiplier": 14,
-      "capped": false,
-      "sourceTag": "조사탭-쇼츠-실적우수",
-      "query": "",
-      "addedAt": "2026-12-14T02:42:03.310Z",
-      "attempts": 0,
-      "lastReason": ""
-    },
-    {
-      "videoId": "J_AGs4vMoq4",
-      "multiplier": 2,
-      "capped": false,
-      "sourceTag": "조사탭-쇼츠-키워드",
-      "query": "영어 발음",
-      "addedAt": "2026-12-14T02:42:03.283Z",
-      "attempts": 0,
-      "lastReason": ""
-    }
-  ]
+  "items": []
 }

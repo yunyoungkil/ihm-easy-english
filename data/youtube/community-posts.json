@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-07T15:11:00.372Z",
+  "updatedAt": "2026-12-14T15:15:11.423Z",
   "experiment": {
     "startedAt": "2026-11-24",
     "reviewAfter": "2026-12-22",
@@ -339,6 +339,19 @@
       "explanation": "한국에서 쓰는 '비타민'은 독일어 소리가 굳어진 말이고, 미국 원어민은 '바이러민'처럼 말합니다. 초콜릿·카메라·알레르기까지 매일 쓰지만 원어민 소리가 딴판인 일곱 단어는 '평생 초콜릿·비타민이라 읽었는데…' 영상에서 바로 들어 보세요.",
       "scheduledAt": "2026-12-07T15:37:48.000Z",
       "writtenBy": "ai-auto (2026-12-04 대표님 승인 없이 자동 작성·예약 결정)"
+    },
+    {
+      "id": "cp-cand-tB2ZbW0Ufgk",
+      "format": "quiz",
+      "type": "video-followup-quiz",
+      "topicTrack": "english-fun",
+      "sourceVideoId": "tB2ZbW0Ufgk",
+      "sourceTitle": "긴 영어 단어, 여태 한 글자씩 읽으셨나요? | 영어 단어 읽는법",
+      "approved": false,
+      "status": "candidate",
+      "content": "[자동 후보] 긴 영어 단어, 여태 한 글자씩 읽으셨나요? | 영어 단어 읽는법 기반 3초 퀴즈 초안 작성 대기",
+      "options": [],
+      "createdAt": "2026-12-14T15:15:11.423Z"
     }
   ]
 }

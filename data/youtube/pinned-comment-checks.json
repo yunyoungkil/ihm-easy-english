@@ -142,5 +142,14 @@
     "checkedAt": "2026-12-12T16:00:16.670Z",
     "screenshot": "output/pin-checks/GudIUEIl2TI.png",
     "error": null
+  },
+  "tB2ZbW0Ufgk": {
+    "folder": "ep38-long-words-beats",
+    "state": "pinned",
+    "before": "not-pinned",
+    "clicked": true,
+    "checkedAt": "2026-12-14T16:00:17.633Z",
+    "screenshot": "output/pin-checks/tB2ZbW0Ufgk.png",
+    "error": null
   }
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-15",
   "note": "썸네일 사례집 새벽 자동 수집용 이웃 분야 개인·팀 유튜버 채널 목록(한국 15 + 해외 5, 75:25 비율) 및 실패 쿨다운 기록(방송국·언론·음원·영화사·게임 제외).",
   "channels": [
     {
@@ -71,21 +71,21 @@
       "title": "부읽남TV_내집마련부터건물주까지",
       "genre": "재테크·경제",
       "region": "kr",
-      "lastScannedAt": "2026-12-04T16:05:02.862Z"
+      "lastScannedAt": "2026-12-14T16:06:55.143Z"
     },
     {
       "channelId": "UC3pfEoxaRDT6hvZZjpHu7Tg",
       "title": "경제 읽어주는 남자(김광석TV)",
       "genre": "경제·지식",
       "region": "kr",
-      "lastScannedAt": "2026-12-04T16:05:02.862Z"
+      "lastScannedAt": "2026-12-14T16:06:55.143Z"
     },
     {
       "channelId": "UCsJ6RuBiTVWRX156FVbeaGg",
       "title": "슈카월드",
       "genre": "경제·시사",
       "region": "kr",
-      "lastScannedAt": "2026-12-05T16:08:32.100Z"
+      "lastScannedAt": "2026-12-14T16:06:55.143Z"
     },
     {
       "channelId": "UC7F6UDq3gykPZHWRhrj_BDw",

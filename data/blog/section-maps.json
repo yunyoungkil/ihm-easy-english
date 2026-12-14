@@ -870,6 +870,148 @@
       }
      ]
     }
+   },
+   "ep38-long-words-beats": {
+    "url": "https://english.d40m.com/2026/12/ep38-long-words-beats.html",
+    "measuredAt": "2026-12-14T16:09:08.704Z",
+    "mobile": {
+     "measuredAt": "2026-12-14T16:09:24.818Z",
+     "requestedUrl": "https://english.d40m.com/2026/12/ep38-long-words-beats.html",
+     "finalUrl": "https://english.d40m.com/2026/12/ep38-long-words-beats.html?m=1",
+     "mobileUrl": true,
+     "docHeight": 6966,
+     "sections": [
+      {
+       "kind": "body-start",
+       "label": null,
+       "topPct": 4.5
+      },
+      {
+       "kind": "hero",
+       "label": null,
+       "topPct": 4.5
+      },
+      {
+       "kind": "h2",
+       "label": "긴 영어 단어 읽기, 글자 수와 박자 수는 …",
+       "topPct": 12.9
+      },
+      {
+       "kind": "table",
+       "label": null,
+       "topPct": 17.9
+      },
+      {
+       "kind": "ad",
+       "label": "a",
+       "topPct": 28.4
+      },
+      {
+       "kind": "h2",
+       "label": "첫째 걸음: 모음 덩어리에 동그라미 치기",
+       "topPct": 29
+      },
+      {
+       "kind": "h2",
+       "label": "둘째·셋째 걸음: 힘주는 자리와 붙은 모음 …",
+       "topPct": 38.5
+      },
+      {
+       "kind": "video",
+       "label": null,
+       "topPct": 52.1
+      },
+      {
+       "kind": "study",
+       "label": null,
+       "topPct": 57.4
+      },
+      {
+       "kind": "sources",
+       "label": null,
+       "topPct": 79.5
+      },
+      {
+       "kind": "body-end",
+       "label": null,
+       "topPct": 82.1
+      },
+      {
+       "kind": "comments",
+       "label": null,
+       "topPct": 82.8
+      }
+     ]
+    },
+    "pc": {
+     "measuredAt": "2026-12-14T16:09:29.405Z",
+     "requestedUrl": "https://english.d40m.com/2026/12/ep38-long-words-beats.html",
+     "finalUrl": "https://english.d40m.com/2026/12/ep38-long-words-beats.html",
+     "mobileUrl": false,
+     "docHeight": 5822,
+     "sections": [
+      {
+       "kind": "body-start",
+       "label": null,
+       "topPct": 5.4
+      },
+      {
+       "kind": "hero",
+       "label": null,
+       "topPct": 5.4
+      },
+      {
+       "kind": "h2",
+       "label": "긴 영어 단어 읽기, 글자 수와 박자 수는 …",
+       "topPct": 16.6
+      },
+      {
+       "kind": "table",
+       "label": null,
+       "topPct": 20.7
+      },
+      {
+       "kind": "ad",
+       "label": "a",
+       "topPct": 28.9
+      },
+      {
+       "kind": "h2",
+       "label": "첫째 걸음: 모음 덩어리에 동그라미 치기",
+       "topPct": 29.8
+      },
+      {
+       "kind": "h2",
+       "label": "둘째·셋째 걸음: 힘주는 자리와 붙은 모음 …",
+       "topPct": 37.7
+      },
+      {
+       "kind": "video",
+       "label": null,
+       "topPct": 49.6
+      },
+      {
+       "kind": "study",
+       "label": null,
+       "topPct": 58.5
+      },
+      {
+       "kind": "sources",
+       "label": null,
+       "topPct": 77.3
+      },
+      {
+       "kind": "body-end",
+       "label": null,
+       "topPct": 79.8
+      },
+      {
+       "kind": "comments",
+       "label": null,
+       "topPct": 80.7
+      }
+     ]
+    }
    }
   },
   "tech": {

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T15:51:00.894Z",
+  "updatedAt": "2026-12-14T16:12:16.861Z",
   "entries": {
     "1Xhbp1MlHtQ": {
       "status": "analyzed",
@@ -21,6 +21,44 @@
       "outlierRatio": 14,
       "adTier": "clean",
       "analyzedAt": "2026-12-14T15:51:00.894Z"
+    },
+    "M4AtfbVeGgQ": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-실적우수",
+      "studioFoldsHint": 14,
+      "matchedKeyword": "",
+      "outlierRatio": 14,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-14T16:01:27.217Z"
+    },
+    "J_AGs4vMoq4": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-키워드",
+      "studioFoldsHint": 2,
+      "matchedKeyword": "",
+      "outlierRatio": 2,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-14T16:01:27.217Z"
+    },
+    "LoPh5lzmMpM": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "초기키워드검색",
+      "matchedKeyword": "영어 듣기",
+      "outlierRatio": 144.57,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-14T16:03:12.128Z"
+    },
+    "A7695NrFEu0": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "초기키워드검색",
+      "matchedKeyword": "영어 듣기",
+      "outlierRatio": 63.35,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-14T16:03:12.128Z"
     }
   },
   "channelDefense": {
@@ -40,7 +78,7 @@
           "at": "2026-11-18T11:00:35Z"
         }
       ],
-      "updatedAt": "2026-12-14T15:50:08.199Z"
+      "updatedAt": "2026-12-14T16:12:16.861Z"
     },
     "UCR8fzJ6zX3HeC2n-agUtyzg": {
       "channelId": "UCR8fzJ6zX3HeC2n-agUtyzg",
@@ -58,7 +96,7 @@
           "at": "2026-11-18T11:00:35Z"
         }
       ],
-      "updatedAt": "2026-12-14T15:50:08.199Z"
+      "updatedAt": "2026-12-14T16:12:16.861Z"
     },
     "UCE7K7KI2DVAUxleiclgFukA": {
       "channelId": "UCE7K7KI2DVAUxleiclgFukA",
@@ -76,11 +114,11 @@
           "at": "2026-11-18T11:00:35Z"
         }
       ],
-      "updatedAt": "2026-12-14T15:50:08.199Z"
+      "updatedAt": "2026-12-14T16:12:16.861Z"
     }
   },
   "outcomeFeedbackSummary": {
-    "updatedAt": "2026-12-14T15:50:08.199Z",
+    "updatedAt": "2026-12-14T16:12:16.861Z",
     "recordedCount": 28,
     "counts": {
       "record_only": 13,

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-15",
   "note": "썸네일·문구·제목 사례집. 읽는 법: npm run packaging-cases(목록 전체) → --show로 고른 3~5개 원본과 그림을 직접 연다. 숫자는 유튜브 연동 실측값.",
   "cases": [
     {
@@ -1729,7 +1729,7 @@
     },
     {
       "id": "auto-lf-s3pb1lsit8e",
-      "status": "active",
+      "status": "archived",
       "addedAt": "2026-12-04",
       "addedBy": "자동 수집 (gemini-3.5-flash)",
       "source": "trend",
@@ -1798,7 +1798,7 @@
     },
     {
       "id": "auto-sh-q9g9xnzvcng",
-      "status": "active",
+      "status": "archived",
       "addedAt": "2026-12-04",
       "addedBy": "자동 수집 (gemini-3.5-flash-lite)",
       "source": "trend",
@@ -3241,6 +3241,145 @@
         "xMedian": 1,
         "image": "images/packaging-cases/auto-sh-v0evn0oojqo-contrast.jpg",
         "diff": "대조 영상은 구체적 동작과 세부 자세를 설명하는 정보형인 반면, 성공 영상은 아침 식사에 대한 단호하고 명확한 결론을 썸네일 상단에 배치해 즉각적인 클릭을 유도했습니다."
+      }
+    },
+    {
+      "id": "auto-lf-aripr4ixgic",
+      "status": "active",
+      "addedAt": "2026-12-15",
+      "addedBy": "자동 수집 (gemini-3.5-flash-lite)",
+      "source": "trend",
+      "videoId": "aRipr4ixGic",
+      "channel": "경제 읽어주는 남자(김광석TV)",
+      "genre": "경제·지식",
+      "format": "LONGFORM",
+      "images": [
+        "images/packaging-cases/auto-lf-aripr4ixgic-default.jpg"
+      ],
+      "title": "[속보] 미국 은행 연쇄파산(뱅크데믹) 현실화 할까? 유나이티드피델리티은행 파산과 파장은? [즉시분석]",
+      "thumbText": "60억달러 은행파산 / 금융위기 오는가? / 속보",
+      "variants": "",
+      "numbers": {
+        "views": 693263,
+        "subs": 538000,
+        "channelMedian": 99980,
+        "xMedian": 6.93,
+        "checkedAt": "2026-12-15",
+        "note": "같은 채널·형식 최근 27편 중앙값 대비(공개 16일째)."
+      },
+      "credit": "mixed",
+      "creditWhy": "은행 파산이라는 강력한 시의적 이슈에 '60억 달러', '금융위기'라는 불안을 자극하는 문구가 더해져 클릭을 유도했다.",
+      "analysis": {
+        "synergy": "썸네일은 은행 파산 규모와 위기감을 시각적으로 압축하고, 제목은 구체적인 은행 이름과 파산의 파장을 예고해 호기심을 극대화했다.",
+        "curiosity": "내 자산이나 전체 경제에 미칠 실제 타격이 얼마나 클지 확인하고 싶어지는 틈새를 건드린다.",
+        "clickDesire": "지금 당장 내 돈이 안전한지, 거대한 금융위기가 진짜 오는지 빠르게 파악하려는 이득을 준다.",
+        "camera": "진지한 표정의 진행자 측면 샷과 하락하는 주가 그래프 배경을 배치해 긴장감을 높였다.",
+        "graphics": "빨간색 속보 바와 눈에 띄는 하늘색 및 흰색 대형 폰트로 모바일 가독성을 높였다.",
+        "emotion": "불안감, 위기감, 공포",
+        "promise": "영상을 누르면 이번 파산 사태의 원인과 내 경제에 미칠 영향이 명확하게 정리되어 있을 것이라는 기대",
+        "aiLook": "인위적인 느낌 없이 실제 뉴스 보도 같은 긴박한 분위기를 연출했다.",
+        "eyeOrder": {
+          "first": "우측 상단의 빨간색 '속보' 글자",
+          "second": "중앙의 '60억달러 은행파산' 대형 텍스트",
+          "shrink": "배경의 하락 그래프와 로고"
+        }
+      },
+      "transfer": "핵심 수치나 위험 요소를 빨간색 강조 바와 함께 썸네일 전면에 배치해 긴박감을 준다.",
+      "notTransferable": "특정 시점에 발생한 대형 경제 속보 및 은행 파산이라는 시의성 높은 단독 이슈",
+      "makeWith": [
+        "knowledge/thumbnail-strategy.md"
+      ],
+      "tags": {
+        "emotion": [
+          "불안",
+          "긴박"
+        ],
+        "device": [
+          "수치강조",
+          "속보배지"
+        ],
+        "situation": [
+          "이슈분석"
+        ]
+      },
+      "usedIn": [],
+      "contrast": {
+        "videoId": "spSggTCeyZI",
+        "title": "아직도 AI에게 질문만 하십니까? 2027년 완전히 달라지는 AI 시대| 경읽남과 토론합시다 | 김덕진 소장 [1편]",
+        "views": 99980,
+        "xMedian": 1,
+        "image": "images/packaging-cases/auto-lf-aripr4ixgic-contrast.jpg",
+        "diff": "대조 영상은 대담 중심의 차분한 토론형 제목과 인물 위주 썸네일인 반면, 잘된 영상은 '속보', '은행파산' 등 긴박감을 주는 빨간색 포인트와 수치가 강조되었다."
+      }
+    },
+    {
+      "id": "auto-sh-q1cyq6iocki",
+      "status": "active",
+      "addedAt": "2026-12-15",
+      "addedBy": "자동 수집 (gemini-flash-lite-latest)",
+      "source": "trend",
+      "videoId": "Q1CYq6iOcKI",
+      "channel": "슈카월드",
+      "genre": "경제·시사",
+      "format": "SHORTS",
+      "images": [
+        "images/packaging-cases/auto-sh-q1cyq6iocki-default.jpg"
+      ],
+      "title": "워렌 버핏 옹이 남긴 말",
+      "thumbText": "Goodbye, Legend. / 워렌 버핏 선생님이 / 실 / 픈 / 는어른",
+      "variants": "",
+      "numbers": {
+        "views": 786329,
+        "subs": 3750000,
+        "channelMedian": 134857.5,
+        "xMedian": 5.83,
+        "checkedAt": "2026-12-15",
+        "note": "같은 채널·형식 최근 14편 중앙값 대비(공개 12일째)."
+      },
+      "credit": "cast-topic",
+      "creditWhy": "두 영상 모두 슈카가 화면 하단에 나오고 관련 인물 사진과 자막을 배치하는 동일한 쇼츠 형식을 썼으나, '워렌 버핏'이라는 글로벌 거물 투자자의 상징성과 은퇴·작별의 시의성 있는 주제가 평소 대비 5배가 넘는 폭발적인 조회수를 이끌어냈다.",
+      "analysis": {
+        "synergy": "상단의 영어 작별 인사와 하단의 인물 찬사 자막이 어우러져 시청자에게 거물의 퇴장에 대한 궁금증을 자극한다.",
+        "curiosity": "세계 최고의 투자자가 남긴 마지막 메시지가 무엇인지 확인하고 싶어지는 호기심",
+        "clickDesire": "시대의 거물이 남긴 인생 교훈을 빠르게 습득하려는 심리",
+        "camera": "하단 크리에이터의 정면 바스트 샷과 상단 인물·현장 사진의 분할 배치",
+        "graphics": "노란색 강조 폰트와 검은색 외곽선으로 모바일 화면에서 또렷하게 읽히는 가독성",
+        "emotion": "경외감과 아쉬움",
+        "promise": "영상을 누르면 워렌 버핏의 명언과 그 이면의 의미를 바로 들려줄 것이라는 기대",
+        "aiLook": "일반적인 정보 전달형 쇼츠와 유사하며 자막과 인물 배치로 시선 유도",
+        "eyeOrder": {
+          "first": "상단의 'Goodbye, Legend' 노란색 영문 자막",
+          "second": "중앙의 워렌 버핏 인물 사진 및 하단 크리에이터 표정",
+          "shrink": "배경의 차트와 보조 텍스트"
+        }
+      },
+      "transfer": "우리 채널에서도 전 세계적으로 유명한 인물의 일화나 명언을 주제로 삼아 궁금증을 자극하는 제목을 구성한다.",
+      "notTransferable": "슈카라는 고정 진행자의 파급력과 워렌 버핏이라는 특정 인물에 대한 높은 대중적 관심도",
+      "makeWith": [
+        "knowledge/thumbnail-strategy.md"
+      ],
+      "tags": {
+        "emotion": [
+          "경외",
+          "아쉬움"
+        ],
+        "device": [
+          "인물배치",
+          "영문자막"
+        ],
+        "situation": [
+          "거물인물",
+          "작별"
+        ]
+      },
+      "usedIn": [],
+      "contrast": {
+        "videoId": "PPIMOKvuSDY",
+        "title": "교황님 말씀 \"젊은이들이여, 돈과 SNS에 사로잡히지 말라\"",
+        "views": 136153,
+        "xMedian": 1.01,
+        "image": "images/packaging-cases/auto-sh-q1cyq6iocki-contrast.jpg",
+        "diff": "대조 영상은 교황의 말씀과 젊은이들의 SNS 세태를 다룬 반면, 이번 영상은 전설적인 투자자 워렌 버핏을 조명하며 영어 자막(Goodbye, Legend)과 경의를 표하는 구도를 전면에 내세웠다."
       }
     }
   ]

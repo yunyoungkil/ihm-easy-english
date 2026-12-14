@@ -3,20 +3,23 @@
     "tech": {
       "projectId": "zrtgeg5uul",
       "calls": [
-      {"at":"2026-12-13T16:37:28.437Z","utcDay":"2026-12-13","status":200}
+      {"at":"2026-12-13T16:37:28.437Z","utcDay":"2026-12-13","status":200},
+      {"at":"2026-12-14T16:09:08.704Z","utcDay":"2026-12-14","status":200}
       ],
       "fetches": [
       {"head": {"at":"2026-12-13T16:37:28.437Z","numOfDays":1,"gapDays":0,"truncated":false}, "rows": [
         {"url":"https://tech.d40m.com/","topicId":null,"device":"Mobile","source":"www.blogger.com","entry":"관리 화면","sessions":1,"botSessions":0,"distinctUsers":1,"scrollDepth":96,"activeTime":2,"totalTime":2,"quickbackPct":0,"deadClickPct":0,"rageClickPct":0,"nrVariant":null,"vignette":true},
         {"url":"https://tech.d40m.com/","topicId":null,"device":"Mobile","source":"www.blogger.com","entry":"관리 화면","sessions":1,"botSessions":0,"distinctUsers":1,"scrollDepth":98,"activeTime":10,"totalTime":10,"quickbackPct":100,"deadClickPct":0,"rageClickPct":0,"nrVariant":null,"vignette":false},
         {"url":"https://tech.d40m.com/2026/12/power-bank-in-flight-rules-wh-check.html","topicId":"power-bank-in-flight-rules-wh-check","device":"Mobile","source":"tech.d40m.com","entry":"블로그 안 이동","sessions":1,"botSessions":0,"distinctUsers":1,"scrollDepth":100,"activeTime":154,"totalTime":309,"quickbackPct":0,"deadClickPct":0,"rageClickPct":0,"nrVariant":null,"vignette":false}
-      ]}
+      ]},
+      {"head": {"at":"2026-12-14T16:09:08.704Z","numOfDays":1,"gapDays":0,"truncated":false}, "rows": []}
       ]
     },
     "english": {
       "projectId": "zrth8dbonc",
       "calls": [
-      {"at":"2026-12-13T16:37:28.437Z","utcDay":"2026-12-13","status":200}
+      {"at":"2026-12-13T16:37:28.437Z","utcDay":"2026-12-13","status":200},
+      {"at":"2026-12-14T16:09:08.704Z","utcDay":"2026-12-14","status":200}
       ],
       "fetches": [
       {"head": {"at":"2026-12-13T16:37:28.437Z","numOfDays":1,"gapDays":0,"truncated":false}, "rows": [
@@ -26,7 +29,8 @@
         {"url":"https://english.d40m.com/2026/12/ep21-flap-t.html","topicId":"ep21-flap-t","device":"Mobile","source":"english.d40m.com","entry":"블로그 안 이동","sessions":1,"botSessions":0,"distinctUsers":1,"scrollDepth":90,"activeTime":15,"totalTime":15,"quickbackPct":0,"deadClickPct":0,"rageClickPct":0,"nrVariant":null,"vignette":false},
         {"url":"https://english.d40m.com/","topicId":null,"device":"Mobile","source":"www.blogger.com","entry":"관리 화면","sessions":1,"botSessions":0,"distinctUsers":1,"scrollDepth":97,"activeTime":7,"totalTime":7,"quickbackPct":100,"deadClickPct":0,"rageClickPct":0,"nrVariant":null,"vignette":false},
         {"url":"https://english.d40m.com/","topicId":null,"device":"Mobile","source":"english.d40m.com","entry":"블로그 안 이동","sessions":2,"botSessions":0,"distinctUsers":1,"scrollDepth":53.33,"activeTime":4,"totalTime":173,"quickbackPct":50,"deadClickPct":0,"rageClickPct":0,"nrVariant":null,"vignette":false}
-      ]}
+      ]},
+      {"head": {"at":"2026-12-14T16:09:08.704Z","numOfDays":1,"gapDays":0,"truncated":false}, "rows": []}
       ]
     }
   }

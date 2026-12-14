@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T02:49:04.425Z",
+  "updatedAt": "2026-12-14T03:01:30.855Z",
   "entries": {
     "p_7llCpMpC0": {
       "status": "analyzed",
@@ -1833,6 +1833,16 @@
       "title": "50대~80대 환영!  저절로 외워지는~  | 왕초보 100문장 | 2시간 | Basic English |",
       "channelTitle": "Goblin English 도깨비영어",
       "viewCount": 15491
+    },
+    "ildrkhlH7Qc": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-키워드",
+      "studioFoldsHint": 2,
+      "matchedKeyword": "",
+      "outlierRatio": 2,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-14T03:01:30.855Z"
     }
   },
   "channelDefense": {

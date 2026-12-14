@@ -23,6 +23,11 @@ const REPO_DIR = dirname(dirname(SELF_PATH));
 export const NOTE_DIR = 'knowledge/handoff/work-notes';
 export const IDLE_MIN = 15; // allow-literal: 답 없이 이만큼(분) 멈춰 있으면 하다 멈춘 것으로 본다
 export const RECENT_HOURS = 24; // allow-literal: 상대 AI 대화가 이 시간(시간) 안일 때만 쪽지를 쓴다
+export const WINDOW_GRACE_SEC = 60; // allow-literal: 상대 AI 기록이 멈춘 뒤 이만큼(초) 안에 바뀐 파일까지만 그 대화 몫으로 본다
+// 대표님 답을 기다리는 도구(질문 창·계획 승인)로 끝난 대화는 하다 멈춘 것이 아니다
+// (2026-12-14 넘겨받기 훈련: 질문 창을 띄우고 기다리던 제미나이 대화가 23분 뒤 '하다 멈춘 일' 쪽지로 잡힘).
+export const WAITING_FOR_USER_TOOLS = Object.freeze(['AskUserQuestion', 'ExitPlanMode', 'ask_question', 'exit_plan_mode']);
+const waitsForUser = (names) => names.length > 0 && names.every((n) => WAITING_FOR_USER_TOOLS.includes(n));
 export const NOTE_QUOTE_MAX = 400; // allow-literal: 쪽지에 옮기는 대화 글 길이 상한(자)
 
 const LIST_MAX = 12; // allow-literal: 쪽지 목록 한 칸 최대 줄 수
@@ -301,9 +306,9 @@ const isIgnoredForNote = (path) => REPORT_IGNORE_PREFIXES.some((p) => path.start
   || WORKFLOW_MAP_OUTPUT_PATHS.includes(path)
   || path.startsWith(`${NOTE_DIR}/`);
 
-/** since 이후 '서명(Co-Authored-By)이 붙은 내 커밋'의 짧은 번호들(받기·서명 없는 자동 커밋은 뺀다). */
-function aiCommitHashesSince(git, sinceIso) {
-  const out = String(git(['log', '-g', `--since=${sinceIso}`, '--format=%H%x00%gs%x00%B%x01', 'HEAD']));
+/** since(~until) 사이 '서명(Co-Authored-By)이 붙은 내 커밋'의 짧은 번호들(받기·서명 없는 자동 커밋은 뺀다). */
+function aiCommitHashesSince(git, sinceIso, untilIso = null) {
+  const out = String(git(['log', '-g', `--since=${sinceIso}`, ...(untilIso ? [`--until=${untilIso}`] : []), '--format=%H%x00%gs%x00%B%x01', 'HEAD']));
   const hashes = [];
   for (const item of out.split('\x01')) {
     const trimmed = item.replace(/^\s+/, '');
@@ -316,10 +321,13 @@ function aiCommitHashesSince(git, sinceIso) {
 
 /**
  * 이번 대화 구간의 바뀐 파일·저장 안 한 파일·올리지 않은 커밋.
- * unsaved = 저장소 상태에서 안 올린 파일 전부, changedFiles = 그중 sinceMs 뒤에 고친 것 + 그 사이 내 커밋의 파일.
+ * unsaved = 저장소 상태에서 안 올린 파일 중 구간 안에 고친 것, changedFiles = 그것 + 그 사이 내 커밋의 파일.
+ * 구간은 sinceMs(대화 첫 줄)부터 untilMs(대화가 멈춘 때, 없으면 지금)까지다. 시작 훅이 나중에 읽을 때 끝을 안 두면
+ * 멈춘 뒤 다른 AI·훅이 고친 파일까지 그 대화 몫으로 적혀 쪽지가 "이 PC에서"가 됐다(2026-12-14 넘겨받기 훈련).
  */
-export function changedInWindow({projectDir, git = quickGit(projectDir), sinceMs}) {
+export function changedInWindow({projectDir, git = quickGit(projectDir), sinceMs, untilMs}) {
   const since = Number.isFinite(sinceMs) ? sinceMs : Date.now() - RECENT_HOURS * 3600 * 1000;
+  const until = Number.isFinite(untilMs) ? untilMs : Infinity;
   const unsaved = [];
   const changed = [];
   try {
@@ -334,7 +342,8 @@ export function changedInWindow({projectDir, git = quickGit(projectDir), sinceMs
       // 저장 안 한 파일은 그 대화 구간(since 뒤)에 바뀐 것만 센다(검사 지적 1: 대화 전부터 남아 있던 영상 작업 찌꺼기·.env.example 같은
       // 무관한 변경 109개가 늘 잡혀 쪽지가 늘 "이 PC에서"가 됐다). 지운 파일은 언제 지웠는지 몰라 세지 않는다.
       try {
-        if (statSync(join(projectDir, path)).mtimeMs >= since) {
+        const mtimeMs = statSync(join(projectDir, path)).mtimeMs;
+        if (mtimeMs >= since && mtimeMs <= until) {
           unsaved.push(path);
           changed.push(path);
         }
@@ -342,7 +351,7 @@ export function changedInWindow({projectDir, git = quickGit(projectDir), sinceMs
     }
   } catch { /* git이 안 되면 빈 목록 */ }
   try {
-    for (const hash of aiCommitHashesSince(git, new Date(since).toISOString()).slice(0, 10)) { // allow-literal: 파일을 읽을 커밋 최대 개수
+    for (const hash of aiCommitHashesSince(git, new Date(since).toISOString(), Number.isFinite(until) ? new Date(until).toISOString() : null).slice(0, 10)) { // allow-literal: 파일을 읽을 커밋 최대 개수
       const files = String(git(['show', '--name-only', '--no-renames', '--format=', hash])).split(/\r?\n/).map((f) => f.trim()).filter(Boolean);
       for (const f of files) if (!isIgnoredForNote(f) && !changed.includes(f)) changed.push(f);
     }
@@ -420,8 +429,10 @@ function analyzeClaude(entries) {
         endState = 'error';
         errorText = claudeAnswerText(e) || null;
         errorCode = typeof e.error === 'string' ? e.error : null;
-      } else if (claudeBlocks(e).some((b) => b?.type === 'tool_use')) endState = 'interrupted';
-      else endState = claudeAnswerText(e) ? 'final' : 'interrupted';
+      } else if (claudeBlocks(e).some((b) => b?.type === 'tool_use')) {
+        const names = claudeBlocks(e).filter((b) => b?.type === 'tool_use').map((b) => b?.name);
+        endState = waitsForUser(names) ? 'final' : 'interrupted'; // 질문 창만 띄우고 답을 기다리는 중이면 멈춘 것이 아니다
+      } else endState = claudeAnswerText(e) ? 'final' : 'interrupted';
       break;
     }
     const c = e.message?.content;
@@ -471,6 +482,7 @@ function analyzeGemini(entries) {
       endState = 'error';
       errorText = (typeof last.content === 'string' && last.content.trim()) || (typeof last.error === 'string' ? last.error : null) || null;
     } else if (last.type === 'PLANNER_RESPONSE' && !(Array.isArray(last.tool_calls) ? last.tool_calls.length : last.tool_calls)) endState = 'final';
+    else if (last.type === 'PLANNER_RESPONSE' && Array.isArray(last.tool_calls) && waitsForUser(last.tool_calls.map((t) => t?.name))) endState = 'final';
     else endState = 'interrupted';
   }
   let reqIdx = -1;
@@ -651,7 +663,7 @@ export function scanStart({me, projectDir, home = homedir(), now = new Date(), g
       transcriptPath: other.transcriptPath,
       lastRequest: conv.lastRequest,
       lastAnswer: conv.lastAnswer,
-      ...changedInWindow({projectDir, git, sinceMs}),
+      ...changedInWindow({projectDir, git, sinceMs, untilMs: other.mtimeMs + WINDOW_GRACE_SEC * 1000}),
       source: 'start-scan',
     });
     if (wrote.skipped) return none;

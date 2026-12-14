@@ -10,7 +10,7 @@ import test, {after} from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {findClaimWords} from '../commit-guard.mjs';
 import {
-  IDLE_MIN, NOTE_DIR, RECENT_HOURS, buildNote, changedInWindow, closeNote, closeResumed, findOtherConversation, handleGeminiStop, handleStopFailure,
+  IDLE_MIN, NOTE_DIR, RECENT_HOURS, WAITING_FOR_USER_TOOLS, WINDOW_GRACE_SEC, buildNote, changedInWindow, closeNote, closeResumed, findOtherConversation, handleGeminiStop, handleStopFailure,
   listNotes, noteFileName, openNotes, parseNote, quickGit, quoteForNote, readConversation, scanStart, writeNote,
 } from '../work-note.mjs';
 
@@ -191,6 +191,66 @@ test('readConversation(제미나이): 오류·도구 부르기·글 답, 아는 
   const emptyConv = readConversation(empty, {ai: 'gemini'});
   assert.equal(emptyConv.ok, false);
   assert.equal(emptyConv.empty, true, '빈 파일은 기록 모양이 바뀐 것과 구별한다');
+});
+
+// ───────── 2026-12-14 넘겨받기 훈련에서 나온 두 오작동 ─────────
+const cAskTool = (names, ts = '2026-12-11T10:00:06.000Z') => ({type: 'assistant', timestamp: ts, message: {model: 'claude-opus-5-5', role: 'assistant', content: names.map((name, i) => ({type: 'tool_use', id: `toolu_q${i}`, name, input: {}}))}});
+
+test('질문 창·계획 승인을 띄우고 대표님 답을 기다리는 대화는 하다 멈춘 것이 아니다(2026-12-14 훈련: 질문 띄운 제미나이 대화가 쪽지로 잡힘)', () => {
+  assert.deepEqual([...WAITING_FOR_USER_TOOLS], ['AskUserQuestion', 'ExitPlanMode', 'ask_question', 'exit_plan_mode']);
+  // 클로드: 질문 창만 띄우고 끝 → 기다리는 중
+  assert.equal(readConversation(tmpFile('c-q.jsonl', [cu('시작해'), ca('브리핑입니다'), cAskTool(['AskUserQuestion']), ...noise]), {ai: 'claude'}).endState, 'final');
+  assert.equal(readConversation(tmpFile('c-plan.jsonl', [cu('계획 세워 줘'), cAskTool(['ExitPlanMode'])]), {ai: 'claude'}).endState, 'final');
+  // 질문과 다른 도구를 같이 불렀으면 일하던 중이다
+  assert.equal(readConversation(tmpFile('c-qmix.jsonl', [cu('시작해'), cAskTool(['AskUserQuestion', 'Bash'])]), {ai: 'claude'}).endState, 'interrupted');
+  // 대표님이 답한 뒤(tool_result) 답 없이 멈췄으면 멈춘 것
+  assert.equal(readConversation(tmpFile('c-qans.jsonl', [cu('시작해'), cAskTool(['AskUserQuestion']), cResult()]), {ai: 'claude'}).endState, 'interrupted');
+  // 제미나이: ask_question·exit_plan_mode만 부르고 끝 → 기다리는 중
+  assert.equal(readConversation(tmpFile('g-q.jsonl', [gUser('시작해'), gPlan('브리핑입니다', undefined, [{name: 'ask_question', args: {}}])]), {ai: 'gemini'}).endState, 'final');
+  assert.equal(readConversation(tmpFile('g-plan.jsonl', [gUser('계획'), gPlan('', undefined, [{name: 'exit_plan_mode'}])]), {ai: 'gemini'}).endState, 'final');
+  assert.equal(readConversation(tmpFile('g-qmix.jsonl', [gUser('시작해'), gPlan('', undefined, [{name: 'ask_question'}, {name: 'run_command'}])]), {ai: 'gemini'}).endState, 'interrupted');
+  assert.equal(readConversation(tmpFile('g-qans.jsonl', [gUser('시작해'), gPlan('', undefined, [{name: 'ask_question'}]), gGeneric()]), {ai: 'gemini'}).endState, 'interrupted', '답(GENERIC) 뒤에 멈춤');
+
+  // 시작 훅: 질문을 띄우고 20분째 기다리는 상대 대화에는 쪽지를 쓰지 않는다
+  const repo = makeRepo();
+  const home = makeHome();
+  const nowMs = Date.now();
+  writeGeminiConv(home, 'gem-wait', [gUser('시작해', repo), gPlan('브리핑', undefined, [{name: 'ask_question'}])], nowMs - 20 * 60 * 1000);
+  assert.deepEqual(scanStart({me: 'claude', projectDir: repo, home, now: new Date(nowMs), git: quickGit(repo), pc: 'TESTPC'}), {line: '', rel: null});
+  const home2 = makeHome();
+  writeClaudeConv(home2, repo, 'claude-wait', [cu('시작해'), cAskTool(['AskUserQuestion'])], nowMs - 20 * 60 * 1000);
+  assert.deepEqual(scanStart({me: 'gemini', projectDir: repo, home: home2, now: new Date(nowMs), git: quickGit(repo), pc: 'TESTPC'}), {line: '', rel: null});
+  assert.equal(listNotes(repo).length, 0);
+});
+
+test('changedInWindow·scanStart: 대화가 멈춘 뒤 다른 AI·훅이 고친 파일·커밋은 그 대화 몫이 아니다(2026-12-14 훈련: 쪽지가 남의 변경으로 "이 PC에서"가 됨)', () => {
+  assert.equal(WINDOW_GRACE_SEC, 60);
+  const repo = makeRepo();
+  const nowMs = Date.now();
+  const sinceMs = nowMs - 3600 * 1000;
+  const untilMs = nowMs - 10 * 60 * 1000;
+  writeFileSync(join(repo, 'during.txt'), 'd\n');
+  utimesSync(join(repo, 'during.txt'), new Date(nowMs - 30 * 60 * 1000), new Date(nowMs - 30 * 60 * 1000));
+  writeFileSync(join(repo, 'after.txt'), 'a\n'); // 멈춘 뒤(지금) 다른 쪽이 고침
+  writeFileSync(join(repo, 'signed-after.txt'), 's\n');
+  git(repo, 'add', 'signed-after.txt');
+  git(repo, 'commit', '-q', '-m', '멈춘 뒤 다른 대화의 커밋', '-m', 'Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>');
+  const w = changedInWindow({projectDir: repo, git: quickGit(repo), sinceMs, untilMs});
+  assert.deepEqual(w.changedFiles, ['during.txt'], JSON.stringify(w));
+  assert.deepEqual(w.unsaved, ['during.txt']);
+  const open = changedInWindow({projectDir: repo, git: quickGit(repo), sinceMs});
+  for (const f of ['during.txt', 'after.txt', 'signed-after.txt']) assert.ok(open.changedFiles.includes(f), `끝을 안 주면(멈춘 순간 훅) 지금까지: ${JSON.stringify(open)}`);
+
+  // 시작 훅 끝단: 20분 전에 멈춘 제미나이 대화 + 지금 고친 파일 → 쪽지에 안 적히고 "어느 PC에서나"
+  const repo2 = makeRepo();
+  const home = makeHome();
+  writeGeminiConv(home, 'gem-stop', [gUser('일해 줘', repo2), gPlan('', undefined, [{name: 'run_command'}]), gGeneric()], nowMs - 20 * 60 * 1000);
+  writeFileSync(join(repo2, 'hook-later.txt'), 'h\n');
+  const r = scanStart({me: 'claude', projectDir: repo2, home, now: new Date(nowMs), git: quickGit(repo2), pc: 'TESTPC'});
+  assert.match(r.line, /^🤝 다른 AI\(제미나이\)가 하다 멈춘 일: 답이 끝나기 전에 20분째 멈춤/);
+  const note = readFileSync(join(repo2, r.rel), 'utf8');
+  assert.ok(!note.includes('hook-later.txt'), note);
+  assert.match(note, /- 이어 갈 곳: 어느 PC에서나/);
 });
 
 // ───────── 4. 5-1 클로드 멈춘 순간 훅 ─────────

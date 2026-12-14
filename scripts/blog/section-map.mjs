@@ -9,6 +9,7 @@ import {existsSync} from 'node:fs';
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {isPublicPost} from './next-read.mjs';
+import {blockBlogTrackers} from './tracker-block.mjs';
 
 export const SECTION_MAPS_REL = 'data/blog/section-maps.json';
 export const SECTION_STALE_DAYS = 7; // allow-literal: 지도를 다시 재는 주기(7일)
@@ -155,8 +156,8 @@ export async function measureSectionMap({url, viewport = 'mobile', chromium = nu
       ...(vp.userAgent ? {userAgent: vp.userAgent} : {}),
       ...(vp.isMobile ? {isMobile: true, hasTouch: true} : {}),
     });
+    await blockBlogTrackers(ctx); // 우리 측정 방문이 애드센스·클래리티 숫자에 섞이지 않게(bug-20261212-9)
     const page = await ctx.newPage();
-    await page.route(/googlesyndication|doubleclick|googleads|adservice|clarity\.ms|google-analytics|googletagmanager/, (route) => route.abort());
     await page.goto(url, {waitUntil: 'load'});
     await page.waitForTimeout(settleMs);
     const r = await page.evaluate(extractInPage, {blockSelector: BLOCK_SELECTOR, nestedParentSelector: NESTED_PARENT_SELECTOR});

@@ -2830,9 +2830,9 @@
       "pc": "DESKTOP-GPI3LM1",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-14T13:57:09+09:00",
+      "evidence": "bcb397b5: saveDrawer가 잠깐 잠긴 쓰기를 몇 번 다시 쓰고, 요약 목록을 끝내 못 써도 카드가 저장됐으면 요청을 실패로 안 돌림(시험: 목록만 실패해도 카드 저장·다음 저장 때 목록 다시 씀). npm test 1934/0. 실화면(떠 있는 서버 재시작 뒤 두 장 연달아 넣기)은 test 메모로",
       "route": "now",
       "comments": [
         {
@@ -2854,9 +2854,9 @@
       "pc": "DESKTOP-GPI3LM1",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-14T13:57:20+09:00",
+      "evidence": "bcb397b5: 원본 한 장 뽑기(grabFrameWithRetry)가 실패하면 한 번 더 하고, 두 번 다 실패면 ffmpeg 오류 끝 두 줄을 남김(시험 추가). 재현 시도: 단독·동시 8번 모두 통과, 12/14 전체 시험 8번(커밋 검사) 모두 fail 0 — 원인 미확인이라 다시 나면 남는 줄로 원인을 본다",
       "route": "now",
       "comments": [
         {
@@ -2878,9 +2878,9 @@
       "pc": "DESKTOP-GPI3LM1",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-14T14:03:54+09:00",
+      "evidence": "공용 차단 목록 scripts/blog/tracker-block.mjs(blockBlogTrackers) 새로 만들고 구간 지도 측정이 context 전체에 걸게 바꿈. 실제 공개 글(ep37 영어 글, 휴대폰 크기)을 이 목록으로 열어 보니 adsbygoogle.js 4번·clarity.ms 태그·doubleclick 2건 모두 막힘(통과 0건). 시험 tracker-block.test.mjs 3개(막을 주소 14개·열 주소 8개·목록을 따로 적은 곳 0곳), npm test 1937 pass·0 fail. 클래리티 쪽 관리 화면 방문은 clarity-daily.mjs가 이미 판정 셈에서 뺌(adminSessions). 대표님 본인이 휴대폰·PC로 직접 보는 방문은 코드로 못 막음",
       "route": "now",
       "comments": [
         {
@@ -3334,9 +3334,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-14T13:51:09+09:00",
+      "evidence": "d08b16b3: 파일 하나 지우는 rmSync 6곳(safe-pull·pull-rebase-keep 받기 정리, 지식서랍 2, 사례집 2)을 removeFileSync(unlinkSync)로. 실측 rmSync는 한글 경로면 0xC0000409로 죽고 unlinkSync는 정상(nodejs/node#56049). 회귀 시험(한글 파일 지우기 + recursive 없는 rmSync 0곳) 추가, npm test 1932/0. 남은 한계: 폴더째 지우는 rmSync(recursive)는 영문 임시 폴더만 — 윈도우 사용자 이름이 한글인 PC면 임시 폴더 경로도 한글이라 다시 볼 일",
       "route": "now",
       "comments": [
         {
@@ -3425,6 +3425,31 @@
           "text": "review-run.mjs의 클로드 허락 목록에 Bash(node --check *) 한 줄 더하고 시험 추가(10~20분 짐작). 2-4 검사가 끝난 뒤 같이 본다.",
           "by": "AI",
           "at": "2026-12-14T12:07:14+09:00"
+        }
+      ]
+    },
+    {
+      "id": "test-20261214-5",
+      "kind": "test",
+      "title": "지식서랍 카드 두 장 연달아 넣기가 오류 없이 되는지(서버 재시작 뒤)",
+      "detail": "bcb397b5 고침은 떠 있는 3001 서버(12/12 23:21 시작)를 다시 켜야 적용된다. 다시 켠 뒤 지식서랍에 카드 두 장을 이어 넣어 둘째도 오류 없이 저장되고 같은 카드가 두 장 안 생기는지 본다. 목록 쓰기가 끝내 실패하면 서버 로그에 '[지식서랍] 요약 목록 … 저장 실패 — 카드는 저장됨' 줄",
+      "stageIds": [
+        "Y1"
+      ],
+      "createdAt": "2026-12-14T13:57:15+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "checkOn": "2026-12-17",
+      "route": "now",
+      "comments": [
+        {
+          "text": "다음에 대표님이 서랍에 카드를 넣을 때가 자연스러운 실전(5분). 새벽 루프는 서버가 떠 있으면 다시 켜지 않으니, 바탕화면 아이콘으로 서버를 다시 켠 뒤가 확실",
+          "by": "AI",
+          "at": "2026-12-14T13:57:15+09:00"
         }
       ]
     }
@@ -5312,6 +5337,22 @@
       "startedAt": "2026-12-14T13:37:00+09:00",
       "endedAt": "2026-12-14T13:43:04+09:00",
       "actualMin": 6,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
+    },
+    {
+      "id": "time-20261214-11",
+      "task": "바로 고칠 버그 메모(rmSync 한글·지식서랍 500·ffmpeg 시험·점검 방문 섞임)",
+      "estimateMin": [
+        30,
+        90
+      ],
+      "startedAt": "2026-12-14T13:43:58+09:00",
+      "endedAt": "2026-12-14T14:04:00+09:00",
+      "actualMin": 20,
       "memoId": "",
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",

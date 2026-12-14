@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T04:12:06.422Z",
+  "updatedAt": "2026-12-14T05:26:01.794Z",
   "entries": {
     "p_7llCpMpC0": {
       "status": "analyzed",
@@ -1853,6 +1853,11 @@
       "outlierRatio": 15,
       "adTier": "clean",
       "analyzedAt": "2026-12-14T04:12:06.422Z"
+    },
+    "-MFvUlIdzoI": {
+      "status": "excluded-ad",
+      "reason": "조회 10만+ 대비 좋아요 0.1% 미만·댓글 5개 미만(광고 집행 추정)",
+      "checkedAt": "2026-12-14T05:26:01.794Z"
     }
   },
   "channelDefense": {

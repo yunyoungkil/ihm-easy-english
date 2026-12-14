@@ -5358,6 +5358,22 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": ""
+    },
+    {
+      "id": "time-20261214-12",
+      "task": "논의 마감 ① 블로그 수익 반영 기록",
+      "estimateMin": [
+        20,
+        40
+      ],
+      "startedAt": "2026-12-14T14:12:58+09:00",
+      "endedAt": "2026-12-14T14:15:49+09:00",
+      "actualMin": 3,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
     }
   ],
   "ideaComments": {

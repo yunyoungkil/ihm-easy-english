@@ -679,7 +679,7 @@
   {
     "id": "2026-12-12-plan-blog-revenue-ads-learning",
     "date": "2026-12-12",
-    "status": "discussing",
+    "status": "applied",
     "source": "plan",
     "title": "블로그 수익 설계: 읽는 동안 광고 자리 · 다음 글로 넘기는 장치 · 글 진단 · 작은 숫자 자동 학습",
     "summary": "두 블로그 모두 지금 글을 읽는 동안 보이는 광고가 0개이고(자동 광고가 다른 글로 넘어갈 때만 뜨는 전면 광고 1개만 준비), 영어 블로그는 방문 35회에 광고 노출 0회였다. 본문 광고 자리를 블로그마다 후보 3곳으로 깔고, 다음 글로 넘어가게 하는 연결 문장을 바꿔 가며 시험하고, 무료 방문 기록 도구(Clarity)로 글의 어느 구간에서 떠나는지 보고, 숫자가 작을 때부터 스스로 좋은 자리·문장 쪽으로 기우는 학습 장치를 만든다.",
@@ -733,22 +733,22 @@
     "linkItems": [
       {
         "id": "rev-1-reading-ad-slots",
-        "label": "① 읽는 동안 광고 자리 + 자리별 기록",
+        "label": "✅ ① 읽는 동안 광고 자리 + 자리별 기록",
         "detail": "블로그마다 후보 3자리·글마다 2자리, 150px·30% 안전 검사, 기존 15편 적용, 수집기 광고 단위별·형식별"
       },
       {
         "id": "rev-2-next-read-cta",
-        "label": "② 다음 글로 넘기는 연결 문장 시험",
+        "label": "✅ ② 다음 글로 넘기는 연결 문장 시험",
         "detail": "본문 이어 읽기 + 글 끝 다음 글, 문장 후보 바꿔 달기, 광고 유도·글 쪼개기 금지"
       },
       {
         "id": "rev-3-clarity-diagnosis",
-        "label": "③ Clarity 글 구간 진단",
+        "label": "✅ ③ Clarity 글 구간 진단",
         "detail": "구간 이름표, 글별 스크롤 깊이·머문 시간 수집, 해석 기준(만족한 이탈·평균 곡선·들어온 곳)"
       },
       {
         "id": "rev-4-auto-learning",
-        "label": "④ 작은 숫자 자동 학습·판정·경보",
+        "label": "✅ ④ 작은 숫자 자동 학습·판정·경보 (가벼운 판: 매일 받기·클릭 급증 경보·남은 숫자, 나머지는 조건 참일 때)",
         "detail": "톰슨 샘플링 자리·문장 뽑기, 171회 판정 알림, 클릭률 급등·검색·쿠팡 하락 경보"
       }
     ],
@@ -861,10 +861,188 @@
             "text": "묶음 4 범위 대표님 결정(12/14 대화): '지금 쓸모 있는 것만'. 근거: 지난 4주 가전 광고 노출 6·클릭 0, 영어 노출 0, 검색 클릭 0, 쿠팡 블로그 클릭 0, 클래리티 글당 방문 1 — 계획의 자리당 노출 171회까지 지금 속도로 1년 넘게 걸림. 만드는 것: ① 애드센스 클릭 급증 경보(실수 클릭 의심, 계정 보호, 알리기만) ② 아침 브리핑 '판정까지 남은 숫자' 한 줄 ③ 그 둘이 돌게 애드센스 매일 받기(지금은 손으로만 받고 있어 12/12가 마지막). 미루는 것: 톰슨 샘플링 자리·문장 뽑기, 171회 판정 알림 장치, 검색·쿠팡 하락 경보, 광고 높이 보정 — 브리핑 줄에 시작 조건(자리 노출 50·글 방문 100·이어 읽기 도착 50·검색 클릭 40·쿠팡 클릭 20)을 숫자로 보여 '✅ 조건 참'이 뜨면 그때 만듭니다. 길 안내 route-slips/2026-12-14-rev-4-light-watch.md, 구현 담당 작업 중.",
             "by": "AI",
             "at": "2026-12-14T02:14:33+09:00"
+          },
+          {
+            "text": "12/14 마감(대표님 '논의 빨리 끝내기' 순서 ①): 묶음 1~4 모두 만들고 실제로 돌린 뒤라 반영 기록 4개를 적고 닫음. 묶음 4는 가벼운 판(매일 받기·클릭 급증 경보·판정까지 남은 숫자)만, 나머지는 브리핑 시작 조건이 참이 되면 만든다. 지도 B3(가전 발행)·E3(영어 발행) 단계에 광고 자리·이어 읽기 도구와 점검 줄을 더함. 남은 실전 확인은 메모로 이어짐: test-20261213-1(광고 6단위 채워짐, 12/15)·test-20261213-2(새벽 가전 새 글, 12/16)·test-20261214-1(새벽 루프, 12/15)·bug-20261212-6(영어 광고 노출 0 벗어나는지)·feature-20261213-1(ep38·ep36 이어 읽기, 12/17)",
+            "by": "AI",
+            "at": "2026-12-14T14:15:44+09:00"
           }
         ]
       }
-    }
+    },
+    "appliedItems": {
+      "rev-1-reading-ad-slots": {
+        "state": "active",
+        "note": "글 속 광고 자리: 자리 a·b·c는 읽기 구간 안 깊이(앞 0.30·가운데 0.55·뒤 0.80), 넣는 곳은 <h2> 앞·표 뒤(출처 줄 다음)뿐, 글마다 topicId로 2자리 조합을 고정(방문자마다 안 바꿈), 글자 수로 개수 상한(1,500자↑ 2개·700자↑ 1개). 안전 검사(단추·영상·쿠팡 상자·퀴즈와 거리, 광고 사이 간격, 숨김 금지)를 어기면 발행이 막힌다. 계획의 150px·30%는 실제 화면 대신 글자 수·깊이 기준으로 바꿔 구현. 가전 새벽 발행은 자동, 영어 손 발행은 이어 읽기 render 뒤 ad-slots. 기존 15편에 21개 반영(12/12). 애드센스 수집에 광고 단위별·형식별 칸(byAdUnit·byAdFormat).",
+        "wiredIn": [
+          {
+            "path": "scripts/blog/ad-slots.mjs",
+            "has": "export function checkAdSlotSafety("
+          },
+          {
+            "path": "scripts/blog/ad-slots.mjs",
+            "has": "export function injectAdSlots("
+          },
+          {
+            "path": "scripts/blog/tech-run.mjs",
+            "has": "placeNextReadWithAds(baseHtml"
+          },
+          {
+            "path": "scripts/blog/adsense-reports.mjs",
+            "has": "key: 'byAdUnit'"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/blog-ad-slots.test.mjs",
+              "has": "pickAdLetters"
+            }
+          ]
+        },
+        "stageBody": [
+          {
+            "stage": "B3",
+            "has": "scripts/blog/ad-slots.mjs"
+          },
+          {
+            "stage": "E3",
+            "has": "scripts/blog/ad-slots.mjs"
+          }
+        ],
+        "verify": {
+          "kind": "pending",
+          "memo": "test-20261213-1",
+          "evidence": "12/12 실제 반영: 길 안내 rev-1 검사 통과 뒤 스위치를 켜고 두 블로그 공개 15편에 광고 21개를 블로거 본문에 넣음(커밋 12fe7974). 광고 6단위가 실제로 채워지고 애드센스에 자리별로 잡히는지는 test-20261213-1(12/15)"
+        }
+      },
+      "rev-2-next-read-cta": {
+        "state": "active",
+        "note": "이어 읽기: 본문 속 연결 문장 1~2개 + 글 끝 '이어서 읽을 글' 2~3개(같은 블로그 공개 글만), 문장 종류 3가지(curious·next-problem·summary)를 글마다 고정 배정하고 링크에 #nr-<종류>-in/-end 표시로 넘어간 비율을 잰다. 광고 유도·글 쪼개기 표현 금지. 광고가 먼저 자리를 잡고 문장은 광고를 잃지 않는 제목 앞으로 밀거나 빼며, 광고가 줄면 ad-lost로 안 보낸다(12/13 사고 반영). 기존 13편 반영(글 끝 13편·본문 속 7편 12줄).",
+        "wiredIn": [
+          {
+            "path": "scripts/blog/next-read.mjs",
+            "has": "export function placeNextReadWithAds("
+          },
+          {
+            "path": "scripts/blog/tech-run.mjs",
+            "has": "placeNextReadWithAds(baseHtml"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/blog-next-read.test.mjs",
+              "has": "pickVariant"
+            }
+          ]
+        },
+        "stageBody": [
+          {
+            "stage": "B3",
+            "has": "scripts/blog/next-read.mjs"
+          },
+          {
+            "stage": "E3",
+            "has": "scripts/blog/next-read.mjs"
+          }
+        ],
+        "verify": {
+          "kind": "pending",
+          "memo": "test-20261213-2",
+          "evidence": "12/13 실제 반영: 공개 13편에 글 끝 이어 읽기(각 3개)와 본문 속 문장 7편 12줄을 블로거 본문에 넣음, 광고 21개 그대로 확인(커밋 464551ac). 새벽 가전 새 글에서 광고가 먼저 자리 잡는지는 test-20261213-2(12/16)"
+        }
+      },
+      "rev-3-clarity-diagnosis": {
+        "state": "active",
+        "note": "Clarity 글 진단: 새벽 루프 blogClarity 단계(루프 담당 PC만)가 블로그마다 하루 1번 글 주소·기기·들어온 곳별 스크롤 깊이·머문 시간을 받아 쌓는다(하루 10번 한도 중 자동 4번까지, 받을 기간 반올림으로 이틀 치 겹침 막음). 계획의 '글에 구간 이름표 넣기' 대신 이미 있는 모양(소제목·표·영상·과외방·광고 자리·이어 읽기·출처·댓글)을 실제 화면(휴대폰 400·PC 1400)에서 재 구간 지도를 만든다(재는 동안 광고·추적 요청은 tracker-block 공용 목록으로 막음). 블로거 관리 화면에서 들어온 방문은 셈에서 빼고, 글당 방문 100회 전에는 판정 보류.",
+        "wiredIn": [
+          {
+            "path": "scripts/blog/clarity-daily.mjs",
+            "has": "export async function runClarityDaily("
+          },
+          {
+            "path": "scripts/blog/section-map.mjs",
+            "has": "export async function measureSectionMap("
+          },
+          {
+            "path": "scripts/blog/section-map.mjs",
+            "has": "await blockBlogTrackers(ctx)"
+          },
+          {
+            "path": "scripts/daily-loop.mjs",
+            "has": "await step('blogClarity'"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/blog-clarity.test.mjs",
+              "has": "classifyEntry"
+            },
+            {
+              "path": "scripts/tests/tracker-block.test.mjs",
+              "has": "blockBlogTrackers"
+            }
+          ]
+        },
+        "stageBody": [
+          {
+            "stage": "B4",
+            "has": "scripts/blog/clarity-daily.mjs"
+          }
+        ],
+        "verify": {
+          "kind": "real",
+          "evidence": "12/14 새벽 실제 1회 실행: Clarity 내보내기를 블로그마다 불러 가전 3줄·영어 6줄을 data/blog/clarity-daily.json에 받고, 공개 13편의 휴대폰·PC 구간 지도를 실제 글을 열어 잼(영어 ep27 휴대폰 비교표 19.5%·영상 47.3%), 글별 요약이 모두 보류로 적힘. 새 대화 검사 1회 지적 1건 채택(66c93500). 12/14 실제 공개 글을 공용 차단 목록으로 열어 광고·추적 요청 7건 모두 막힘 확인(79bd24b2)"
+        }
+      },
+      "rev-4-auto-learning": {
+        "state": "active",
+        "note": "가벼운 판만(12/14 대표님 결정 '지금 쓸모 있는 것만'): 새벽 루프 blogAdsense 단계가 애드센스를 매일 받고, 클릭 급증(실수 클릭 의심)이면 알리기만 하며, 아침 브리핑에 '판정까지 남은 숫자' 한 줄. 미룬 것: 톰슨 샘플링 자리·문장 뽑기, 171회 판정 알림, 검색·쿠팡 하락 경보, 광고 높이 보정 — 브리핑 줄의 시작 조건(자리 노출 50·글 방문 100·이어 읽기 도착 50·검색 클릭 40·쿠팡 클릭 20)에 '조건 참'이 뜨면 그때 만든다.",
+        "wiredIn": [
+          {
+            "path": "scripts/blog/ad-watch.mjs",
+            "has": "export async function runAdsenseDaily("
+          },
+          {
+            "path": "scripts/blog/ad-watch.mjs",
+            "has": "export function judgeClickAlarms("
+          },
+          {
+            "path": "scripts/blog/blog-status.mjs",
+            "has": "export function summarizeLearningProgress("
+          },
+          {
+            "path": "scripts/daily-loop.mjs",
+            "has": "await step('blogAdsense'"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/blog-ad-watch.test.mjs",
+              "has": "judgeClickAlarms"
+            }
+          ]
+        },
+        "stageBody": [
+          {
+            "stage": "B4",
+            "has": "scripts/blog/ad-watch.mjs"
+          }
+        ],
+        "verify": {
+          "kind": "real",
+          "evidence": "12/14 02:21 실제 1회 실행: 애드센스 지난 4주를 받아 output/blog/private/adsense-watch.json에 두 도메인 기록 1건·경보 0 남김. 새 대화 검사(클로드 Opus 엑스트라 높음) 통과 기준 1~6 직접 돌려 통과·지적 0(길 안내 rev-4-light-watch). 새벽 루프에서 매일 도는지는 test-20261214-1(12/15)"
+        }
+      }
+    },
+    "appliedAt": "2026-12-14T14:15:00+09:00"
   },
   {
     "id": "2026-12-11-plan-ai-parity-takeover",

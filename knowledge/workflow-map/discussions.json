@@ -73,23 +73,74 @@
       }
     ],
     "suggestedLinks": [
-      { "itemId": "hub-1-calendar-pkg-outcome-data", "stageId": "Y2" },
-      { "itemId": "hub-1-calendar-pkg-outcome-data", "stageId": "Y5" },
-      { "itemId": "hub-1-calendar-pkg-outcome-data", "stageId": "Y6" },
-      { "itemId": "hub-1-calendar-pkg-outcome-data", "stageId": "B3" },
-      { "itemId": "hub-1-calendar-pkg-outcome-data", "stageId": "E3" },
-      { "itemId": "hub-1-calendar-pkg-outcome-data", "stageId": "C2" },
-      { "itemId": "hub-2-tabs-8-to-6-ui", "stageId": "Y2" },
-      { "itemId": "hub-2-tabs-8-to-6-ui", "stageId": "Y5" },
-      { "itemId": "hub-2-tabs-8-to-6-ui", "stageId": "Y6" },
-      { "itemId": "hub-2-tabs-8-to-6-ui", "stageId": "B1" },
-      { "itemId": "hub-2-tabs-8-to-6-ui", "stageId": "E1" },
-      { "itemId": "hub-2-tabs-8-to-6-ui", "stageId": "S_REVIEW" },
-      { "itemId": "hub-3-daily-auto-picks", "stageId": "Y1" },
-      { "itemId": "hub-3-daily-auto-picks", "stageId": "B1" },
-      { "itemId": "hub-3-daily-auto-picks", "stageId": "E1" },
-      { "itemId": "hub-3-daily-auto-picks", "stageId": "S_REVIEW" },
-      { "itemId": "hub-4-tests-and-verify", "stageId": "S_REVIEW" }
+      {
+        "itemId": "hub-1-calendar-pkg-outcome-data",
+        "stageId": "Y2"
+      },
+      {
+        "itemId": "hub-1-calendar-pkg-outcome-data",
+        "stageId": "Y5"
+      },
+      {
+        "itemId": "hub-1-calendar-pkg-outcome-data",
+        "stageId": "Y6"
+      },
+      {
+        "itemId": "hub-1-calendar-pkg-outcome-data",
+        "stageId": "B3"
+      },
+      {
+        "itemId": "hub-1-calendar-pkg-outcome-data",
+        "stageId": "E3"
+      },
+      {
+        "itemId": "hub-1-calendar-pkg-outcome-data",
+        "stageId": "C2"
+      },
+      {
+        "itemId": "hub-2-tabs-8-to-6-ui",
+        "stageId": "Y2"
+      },
+      {
+        "itemId": "hub-2-tabs-8-to-6-ui",
+        "stageId": "Y5"
+      },
+      {
+        "itemId": "hub-2-tabs-8-to-6-ui",
+        "stageId": "Y6"
+      },
+      {
+        "itemId": "hub-2-tabs-8-to-6-ui",
+        "stageId": "B1"
+      },
+      {
+        "itemId": "hub-2-tabs-8-to-6-ui",
+        "stageId": "E1"
+      },
+      {
+        "itemId": "hub-2-tabs-8-to-6-ui",
+        "stageId": "S_REVIEW"
+      },
+      {
+        "itemId": "hub-3-daily-auto-picks",
+        "stageId": "Y1"
+      },
+      {
+        "itemId": "hub-3-daily-auto-picks",
+        "stageId": "B1"
+      },
+      {
+        "itemId": "hub-3-daily-auto-picks",
+        "stageId": "E1"
+      },
+      {
+        "itemId": "hub-3-daily-auto-picks",
+        "stageId": "S_REVIEW"
+      },
+      {
+        "itemId": "hub-4-tests-and-verify",
+        "stageId": "S_REVIEW"
+      }
     ],
     "mindmapMd": "# 기획 리스트 통합 허브 & 매일 추천 후보 (12/14)\n## 지금 현실·근거\n- 대시보드 8탭 중복: 성적표·에피소드 목록이 기획 리스트·허브와 겹침\n- 발행 스케줄러는 유튜브만 표시(블로그·커뮤니티 빠짐, 자동 업로드 꺼짐)\n- 실시간 일반 트렌드 30건 중 영어 관련 0건 → 영어 경쟁 허브 200편(3배↑ 143편) 활용\n- 가전 블로그 네이버 계절 상승(1월 1.60~2.28배) 이미 실측 작동\n- 새 워크플로우 7일 정산 3편·블로그 클릭 0회 → 과잉 공식 금지\n## 묶음 1 · 통합 데이터 엔진 (1순위, 20~35분)\n- 4채널 통합 발행 달력(유튜브·가전·영어·커뮤니티)\n- 유튜브 업로드 패키지 복사·예약 상태 연결(단일 경로 유지)\n- 7일 성적·기획 근거 데이터 통합(옛 1.5배 안내 혼선 제거)\n## 묶음 2 · 8탭→6탭 통합 화면 (2순위, 25~45분)\n- 중복 탭 2개(에피소드&패키지·기획 근거 성적표) 폐지\n- 기획 리스트 3보기 전환: 목록 / 통합 발행 달력 / 성적표\n- 오른쪽 서랍에 업로드 패키지 1클릭 복사 추가\n- 비교 시트 본문은 분리 유지(1클릭 새 창)\n## 묶음 3 · 매일 추천 후보·권장 시기 (3순위, 20~35분)\n- 새벽 1시 루프가 추천 후보 2~3개 + 권장 시기 자동 등록\n- 유튜브: 영어 최근 급상승 + 시청자 고민(일반 트렌드 제외)\n- 가전: 정해진 2갈래 + 계절 상승(구글 대량 생성 스팸 방지)\n- 영어: 공개 롱폼 중 복습 글 미작성 편 추천\n- 승인·제작·업로드는 기존 3대 안전선 유지\n## 묶음 4 · 시험·실화면·지도 (4순위, 15~25분)\n- 단위 시험 + 6탭 화면 구문 검사 통과\n- PC·휴대폰 크롬 실화면 확인 + 새벽 루프 실전 메모",
     "comments": {
@@ -16568,7 +16619,18 @@
       }
     ],
     "mindmapMd": "# 12/14 맡기기 기준\n## 문제\n- 메인이 30~100줄도 직접 고침\n- 작은 일도 검사 기다림\n- 채워질 시각을 안 보고 고름\n- 밖 파일 되돌리기가 길 안내를 지움\n## 결정\n- 코드는 크기 상관없이 맡김\n  - 메인 직접은 30줄 이하\n- 검사는 100줄·위험 코드만\n- 버려질 몫이 큰 쪽에 맡김\n- 조사는 research-run\n- 밖 파일은 알림만\n## 예외\n- 디버깅·브라우저 확인은 클로드 쪽\n## 다시 보기\n- 12/21 1주 숫자 점검",
-    "comments": {},
+    "comments": {
+      "no-revert": {
+        "targetText": "일꾼 밖 파일은 되돌리지 않고 알림만",
+        "comments": [
+          {
+            "text": "12/14 수리 기록 rep-20261214-runner-no-revert(bug-20261214-8, 5932f50c): 일꾼 밖 파일 되돌리기를 없애고 알림 한 줄만. 실전: 3-나 실행 중 메인이 고친 문서 3개가 알림으로만 뜨고 그대로 남음.",
+            "by": "AI",
+            "at": "2026-12-14T22:07:55+09:00"
+          }
+        ]
+      }
+    },
     "appliedItems": {
       "direct-30-lines": {
         "state": "active",

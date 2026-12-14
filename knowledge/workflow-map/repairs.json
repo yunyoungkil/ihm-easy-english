@@ -754,6 +754,57 @@
           "scripts/tests/work-note.test.mjs"
         ]
       }
+    },
+    {
+      "id": "rep-20261214-map-nan-narrow",
+      "stage": "S_REVIEW",
+      "relatedStages": [],
+      "memoId": "bug-20261214-7",
+      "symptom": "휴대폰 폭(400px)에서 연결 지도를 열고 바로 메모함 서랍을 열면 지도 그림에 translate(NaN) 오류 15~18줄, 흐름 그림이 안 그려짐",
+      "cause": "서랍(최소 폭 400px)이 지도 칸 폭을 0으로 줄인 사이에 머메이드(탭 전환)·마크맵(CDN 자동 그리기 약 9초 뒤)이 폭 0 칸에 그림",
+      "fix": {
+        "commits": [
+          "db79574a"
+        ],
+        "files": [
+          "scripts/workflow-map.mjs"
+        ]
+      },
+      "verify": {
+        "type": "test",
+        "files": [
+          "scripts/tests/workflow-map.test.mjs"
+        ]
+      },
+      "discussionNoneReason": "화면 그리기 시점 버그(휴대폰 폭에서 서랍이 지도 칸 폭을 0으로 만들 때)라 진행 중 논의와 무관 — 대표님 예시 지시(12/14 19:33)로 바로 고침"
+    },
+    {
+      "id": "rep-20261214-runner-no-revert",
+      "stage": "S_REVIEW",
+      "relatedStages": [],
+      "memoId": "bug-20261214-8",
+      "discussionRef": {
+        "id": "2026-12-14-chat-delegation-criteria",
+        "key": "no-revert"
+      },
+      "symptom": "제미나이 구현·검사 일꾼이 도는 동안 메인이 만든 길 안내 파일이 지워짐(뒤에서 도는 경쟁 분석 결과도 지워질 수 있었음)",
+      "cause": "끝난 뒤 일꾼 밖에서 바뀐 파일을 띄우기 전에 깨끗했으면 되돌리거나 지웠는데, 일꾼은 허락된 파일만 쓸 수 있어 밖 변경은 메인·자동 일 것이었음",
+      "fix": {
+        "commits": [
+          "5932f50c"
+        ],
+        "files": [
+          "scripts/review-run.mjs",
+          "scripts/impl-run.mjs"
+        ]
+      },
+      "verify": {
+        "type": "test",
+        "files": [
+          "scripts/tests/review-run.test.mjs",
+          "scripts/tests/impl-run.test.mjs"
+        ]
+      }
     }
   ]
 }

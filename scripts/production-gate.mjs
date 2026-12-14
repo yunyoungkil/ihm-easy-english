@@ -196,6 +196,7 @@ export function runOptionalExternalSlop(scriptPath) {
       cwd: EXTERNAL_SLOP_DIR,
       encoding: 'utf8',
       timeout: 20000,
+      windowsHide: true,
     });
     return {available: true, blockers: [], note: '외부 slop-rewrite(71규칙) 통과'};
   } catch (err) {
@@ -212,7 +213,7 @@ export function runOptionalExternalSlop(scriptPath) {
 export function runTasteCheck(scriptPath, {
   tasteFile = TASTE_FILE,
   tasteScript = TASTE_SCRIPT,
-  run = (args) => execFileSync('python', args, {cwd: INTERNAL_SLOP_DIR, encoding: 'utf8', timeout: 20000}),
+  run = (args) => execFileSync('python', args, {cwd: INTERNAL_SLOP_DIR, encoding: 'utf8', timeout: 20000, windowsHide: true}),
 } = {}) {
   if (!existsSync(tasteScript) || !existsSync(tasteFile)) {
     return {warnings: [], note: '대표님 취향 검사: 이 PC에 취향 파일이 없어 건너뜀(npm run pc-sync 뒤 생김)'};

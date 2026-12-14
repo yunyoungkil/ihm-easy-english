@@ -382,14 +382,14 @@ export function parseTestCounts(output) {
 // ---- 실행 ------------------------------------------------------------------------------
 
 // core.quotePath=false: 한글 파일 이름을 "\355\225..."처럼 바꾸지 않고 그대로 받는다
-const git = (args) => execFileSync('git', ['-c', 'core.quotePath=false', ...args], {cwd: projectDir, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024});
+const git = (args) => execFileSync('git', ['-c', 'core.quotePath=false', ...args], {cwd: projectDir, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, windowsHide: true});
 
 /** 커밋에 담긴 파일 전부(추가·수정·삭제). 이름 바꾸기는 옛 이름과 새 이름이 둘 다 나오게 한다(--no-renames). */
-export const stagedChanges = (cwd = projectDir) => execFileSync('git', ['-c', 'core.quotePath=false', 'diff', '--cached', '--name-only', '--no-renames'], {cwd, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024})
+export const stagedChanges = (cwd = projectDir) => execFileSync('git', ['-c', 'core.quotePath=false', 'diff', '--cached', '--name-only', '--no-renames'], {cwd, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, windowsHide: true})
   .split(/\r?\n/).filter(Boolean);
 
 const runNode = (args, env = {}, timeoutMs = 5 * 60 * 1000) => new Promise((resolve) => {
-  execFile(process.execPath, args, {cwd: projectDir, env: {...process.env, ...env}, timeout: timeoutMs, maxBuffer: 64 * 1024 * 1024},
+  execFile(process.execPath, args, {cwd: projectDir, env: {...process.env, ...env}, timeout: timeoutMs, maxBuffer: 64 * 1024 * 1024, windowsHide: true},
     (err, stdout, stderr) => resolve({code: err ? (err.code ?? 1) : 0, out: `${stdout || ''}${stderr || ''}`}));
 });
 
@@ -1199,7 +1199,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     let directProblems = [];
     try {
       const here = process.cwd();
-      const gitHere = (args) => execFileSync('git', ['-c', 'core.quotePath=false', ...args], {cwd: here, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024}); // allow-literal: git 출력 상한(위 git 도우미와 같음)
+      const gitHere = (args) => execFileSync('git', ['-c', 'core.quotePath=false', ...args], {cwd: here, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, windowsHide: true}); // allow-literal: git 출력 상한(위 git 도우미와 같음)
       const rawGitDir = gitHere(['rev-parse', '--git-dir']).trim();
       const gitDir = isAbsolute(rawGitDir) ? rawGitDir : resolve(here, rawGitDir);
       const skipMerge = ['MERGE_HEAD', 'CHERRY_PICK_HEAD', 'REVERT_HEAD', 'rebase-merge', 'rebase-apply']

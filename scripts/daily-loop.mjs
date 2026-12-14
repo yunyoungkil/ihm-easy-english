@@ -394,7 +394,7 @@ async function run() {
   // 결과는 이 보고서에 남고, 브리핑의 loop-health가 실패를 알린다(2026-11-11 사용자 요청).
   await step('tests', async () => {
     const run = (args, timeoutMs) => new Promise((resolve) => {
-      execFile(process.execPath, args, {cwd: projectDir, timeout: timeoutMs, maxBuffer: 20 * 1024 * 1024}, (err, stdout, stderr) => {
+      execFile(process.execPath, args, {cwd: projectDir, timeout: timeoutMs, maxBuffer: 20 * 1024 * 1024, windowsHide: true}, (err, stdout, stderr) => {
         resolve({code: err ? (err.code ?? 1) : 0, out: String(stdout || '') + String(stderr || '')});
       });
     });

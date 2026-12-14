@@ -72,6 +72,7 @@ export function probeVideoDurationSec(videoPath) {
   const res = spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', videoPath], {
     encoding: 'utf8',
     timeout: 10000,
+    windowsHide: true,
   });
   if (res.error || res.status !== 0) return null;
   const n = Number(String(res.stdout || '').trim());

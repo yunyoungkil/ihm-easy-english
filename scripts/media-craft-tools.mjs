@@ -17,7 +17,7 @@ import { readLineageTree } from './aistudio-attachments.mjs';
 import { DEFAULT_TRIM_RATIO, cropWatermarkMedia, makeCornerCheckSheet } from './watermark-crop.mjs';
 
 function runBin(bin, args, opts = {}) {
-  const res = spawnSync(bin, args, { maxBuffer: 64 * 1024 * 1024, ...opts });
+  const res = spawnSync(bin, args, { maxBuffer: 64 * 1024 * 1024, windowsHide: true, ...opts });
   if (res.error) throw new Error(`${bin} 실행 실패: ${res.error.message}`);
   if (res.status !== 0) {
     const err = Buffer.isBuffer(res.stderr) ? res.stderr.toString('utf8') : String(res.stderr || '');

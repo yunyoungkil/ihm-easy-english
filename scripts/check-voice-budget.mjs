@@ -89,7 +89,7 @@ export function judgeVoiceBudget({clips = [], scenes = [], total = 0, timeline =
 }
 
 function probeSeconds(file) {
-  const res = spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file], {encoding: 'utf8'});
+  const res = spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file], {encoding: 'utf8', windowsHide: true});
   if (res.error) throw new Error(`ffprobe 실행 실패: ${res.error.message}`);
   const n = Number(String(res.stdout).trim());
   return Number.isFinite(n) ? n : NaN;

@@ -311,7 +311,7 @@ export function decideStop({input = {}, briefingMarker = null, turn = null, nowS
 }
 
 export function makeGit(cwd = projectDir) {
-  return (args) => execFileSync('git', args, {cwd, encoding: 'utf8', timeout: 5000, stdio: ['ignore', 'pipe', 'ignore']}); // allow-literal: git 호출 상한 5초
+  return (args) => execFileSync('git', args, {cwd, encoding: 'utf8', timeout: 5000, stdio: ['ignore', 'pipe', 'ignore'], windowsHide: true}); // allow-literal: git 호출 상한 5초
 }
 
 /** 표준 입력을 읽는다(끝나지 않아도 timeoutMs 뒤에는 있는 만큼만). 터미널이면 빈 글. */

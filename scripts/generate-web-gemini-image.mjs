@@ -66,6 +66,7 @@ async function ensureChromeRunning() {
   } catch { /* Not running */ }
 
   console.log('[Gemini Web] Chrome is not running. Launching Chrome with AutomationProfile...');
+  // window-visible: 크롬은 화면 프로그램이라 숨기면 자동화 창이 안 보임(12/14 no-focus-steal)
   const cp = spawn(CHROME_PATH, [
     `--remote-debugging-port=${DEBUG_PORT}`,
     '--remote-allow-origins=*',

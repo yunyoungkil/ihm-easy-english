@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { spawn, execSync } from 'node:child_process';
+import { execSync } from 'node:child_process';
+import { launchMinimized, MINIMIZED_LAUNCH_FLAGS } from './setup-automation-chrome.mjs';
 
 /**
  * 유튜브 스튜디오 읽기 전용 자동화용 크롬 프로필 (2026-11-13).
@@ -23,28 +24,64 @@ export function judgeStudioLogin(urls = []) {
   return 'unknown';
 }
 
-export async function setupStudioChrome({ launchIfDown = true } = {}) {
-  if (process.platform !== 'win32') return { supported: false, reason: 'Non-Windows OS' };
+/**
+ * 이번 실행이 직접 띄운 스튜디오 자동화 크롬을 연결 통로(CDP)의 Browser.close로 닫는다.
+ * 실패해도 던지지 않고 {closed:false, error}를 돌려준다(수집 결과를 버리지 않게).
+ */
+export async function closeStudioChrome({ port = STUDIO_PORT, fetchFn = fetch, WebSocketImpl = globalThis.WebSocket } = {}) {
+  try {
+    const res = await fetchFn(`http://127.0.0.1:${port}/json/version`, { signal: AbortSignal.timeout(2000) }); // allow-literal: 연결 정보 확인 2초
+    const info = await res.json();
+    const url = info?.webSocketDebuggerUrl;
+    if (!url) return { closed: false, error: 'webSocketDebuggerUrl 없음' };
+    if (!WebSocketImpl) return { closed: false, error: 'WebSocket을 쓸 수 없음' };
+    await new Promise((resolve, reject) => {
+      const ws = new WebSocketImpl(url);
+      const timer = setTimeout(() => { try { ws.close(); } catch {} reject(new Error('닫기 응답 시간 초과')); }, 5000); // allow-literal: 닫기 응답 대기 5초
+      ws.onopen = () => ws.send(JSON.stringify({ id: 1, method: 'Browser.close' }));
+      ws.onmessage = () => { clearTimeout(timer); resolve(); };
+      ws.onclose = () => { clearTimeout(timer); resolve(); }; // 크롬이 응답 전에 닫혀도 닫힌 것
+      ws.onerror = (event) => { clearTimeout(timer); reject(new Error(event?.message || '연결 오류')); };
+    });
+    return { closed: true };
+  } catch (err) {
+    return { closed: false, error: err?.message || String(err) };
+  }
+}
 
-  const localAppData = process.env.LOCALAPPDATA || path.join(process.env.USERPROFILE || 'C:\\Users\\Default', 'AppData', 'Local');
+export async function setupStudioChrome({
+  launchIfDown = true,
+  platform = process.platform,
+  env = process.env,
+  chromeCandidates = null,
+  fetchFn = fetch,
+  skipShortcut = false,
+  checkLogin = true,
+  launchImpl = launchMinimized,
+} = {}) {
+  if (platform !== 'win32') return { supported: false, reason: 'Non-Windows OS' };
+
+  const localAppData = env.LOCALAPPDATA || path.join(env.USERPROFILE || 'C:\\Users\\Default', 'AppData', 'Local');
   const profileDir = path.join(localAppData, 'Google', 'Chrome', 'StudioAutomationProfile');
-  const chromePath = [
+  const chromePath = (chromeCandidates ?? [
     'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
     'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
     path.join(localAppData, 'Google', 'Chrome', 'Application', 'chrome.exe'),
-  ].find((p) => fs.existsSync(p));
+  ]).find((p) => fs.existsSync(p));
   if (!chromePath) return { supported: false, error: 'Chrome executable not found' };
 
   fs.mkdirSync(profileDir, { recursive: true });
 
-  let desktopDir = path.join(process.env.USERPROFILE || 'C:\\Users\\Default', 'Desktop');
-  try {
-    const resolved = execSync('powershell -NoProfile -Command "[Environment]::GetFolderPath(\'Desktop\')"', { encoding: 'utf8' }).trim();
-    if (resolved && fs.existsSync(resolved)) desktopDir = resolved;
-  } catch {}
+  let desktopDir = path.join(env.USERPROFILE || 'C:\\Users\\Default', 'Desktop');
+  if (!skipShortcut) {
+    try {
+      const resolved = execSync('powershell -NoProfile -Command "[Environment]::GetFolderPath(\'Desktop\')"', { encoding: 'utf8', windowsHide: true }).trim();
+      if (resolved && fs.existsSync(resolved)) desktopDir = resolved;
+    } catch {}
+  }
   const shortcutPath = path.join(desktopDir, 'Studio-Automation.lnk');
   let shortcutCreated = false;
-  if (fs.existsSync(desktopDir) && !fs.existsSync(shortcutPath)) {
+  if (!skipShortcut && fs.existsSync(desktopDir) && !fs.existsSync(shortcutPath)) {
     try {
       const ps = `
         $wsh = New-Object -ComObject WScript.Shell;
@@ -54,29 +91,36 @@ export async function setupStudioChrome({ launchIfDown = true } = {}) {
         $s.Description = 'Chrome profile for read-only YouTube Studio automation';
         $s.Save();
       `.replace(/\r?\n/g, ' ');
-      execSync(`powershell -NoProfile -Command "${ps}"`, { stdio: 'ignore' });
+      execSync(`powershell -NoProfile -Command "${ps}"`, { stdio: 'ignore', windowsHide: true });
       shortcutCreated = true;
     } catch {}
   }
 
   const alive = async () => {
     try {
-      return (await fetch(`http://127.0.0.1:${STUDIO_PORT}/json/version`, { signal: AbortSignal.timeout(1500) })).ok;
+      return (await fetchFn(`http://127.0.0.1:${STUDIO_PORT}/json/version`, { signal: AbortSignal.timeout(1500) })).ok;
     } catch {
       return false;
     }
   };
   let isRunning = await alive();
+  let launchedNow = false;
   if (!isRunning && launchIfDown) {
     try {
-      spawn(chromePath, [
-        `--remote-debugging-port=${STUDIO_PORT}`,
-        '--remote-allow-origins=*',
-        `--user-data-dir=${profileDir}`,
-        '--no-first-run',
-        '--no-default-browser-check',
-        STUDIO_URL,
-      ], { detached: true, stdio: 'ignore' }).unref();
+      // 내려간 창으로 띄워 보던 창 앞을 가리지 않게 한다(길 안내 no-focus-steal). 이번에 띄웠다는 표시는 호출한 쪽이 다 쓰고 닫는 데 쓴다.
+      launchImpl({
+        chromePath,
+        args: [
+          `--remote-debugging-port=${STUDIO_PORT}`,
+          '--remote-allow-origins=*',
+          `--user-data-dir=${profileDir}`,
+          '--no-first-run',
+          '--no-default-browser-check',
+          ...MINIMIZED_LAUNCH_FLAGS,
+          STUDIO_URL,
+        ],
+      });
+      launchedNow = true;
       for (let i = 0; i < 10 && !isRunning; i++) {
         await new Promise((r) => setTimeout(r, 500));
         isRunning = await alive();
@@ -87,10 +131,10 @@ export async function setupStudioChrome({ launchIfDown = true } = {}) {
   }
 
   let login = 'unknown';
-  if (isRunning) {
+  if (isRunning && checkLogin) {
     try {
       // 새 프로필은 스튜디오 주소에서 로그인 화면으로 넘어가는 중간에 두 주소가 함께 보인다. 3초 간격으로 두 번 보고 둘 다 로그인됨일 때만 로그인됨으로 본다.
-      const sample = async () => judgeStudioLogin((await (await fetch(`http://127.0.0.1:${STUDIO_PORT}/json/list`, { signal: AbortSignal.timeout(2000) })).json()).filter((p) => p.type === 'page').map((p) => p.url));
+      const sample = async () => judgeStudioLogin((await (await fetchFn(`http://127.0.0.1:${STUDIO_PORT}/json/list`, { signal: AbortSignal.timeout(2000) })).json()).filter((p) => p.type === 'page').map((p) => p.url));
       await new Promise((r) => setTimeout(r, 3000));
       const first = await sample();
       await new Promise((r) => setTimeout(r, 3000));
@@ -98,7 +142,7 @@ export async function setupStudioChrome({ launchIfDown = true } = {}) {
       login = first === second ? second : 'unknown';
     } catch {}
   }
-  return { supported: true, profileDir, shortcutPath, shortcutCreated, port: STUDIO_PORT, isRunning, login };
+  return { supported: true, profileDir, shortcutPath, shortcutCreated, port: STUDIO_PORT, isRunning, launchedNow, login };
 }
 
 const currentFile = fileURLToPath(import.meta.url);

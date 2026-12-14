@@ -2,6 +2,45 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawn, execSync } from 'node:child_process';
 
+/** 내려간 창에서 자동화가 멈추지 않게 크롬을 띄울 때 함께 넣는 플래그(2026-12-14 길 안내 no-focus-steal ①). */
+export const MINIMIZED_LAUNCH_FLAGS = [
+  '--disable-backgrounding-occluded-windows',
+  '--disable-renderer-backgrounding',
+  '--disable-background-timer-throttling',
+];
+
+/**
+ * 크롬을 띄울 PowerShell 글을 만든다. Start-Process는 인자 목록을 따옴표 없이 이어 붙이므로,
+ * 띄어쓰기가 든 인자는 큰따옴표로 감싸야 크롬이 한 인자로 읽는다(--user-data-dir="C:\a b\c" 꼴).
+ * 인자마다 작은따옴표로 감싸고 안의 작은따옴표는 두 개로 쓴다.
+ */
+export function buildMinimizedLaunchCommand({ chromePath, args = [] }) {
+  const single = (text) => `'${String(text).replace(/'/g, "''")}'`;
+  const oneArg = (arg) => {
+    const text = String(arg);
+    if (!/\s/.test(text)) return text;
+    const eq = text.startsWith('--') ? text.indexOf('=') : -1;
+    return eq > 0 ? `${text.slice(0, eq + 1)}"${text.slice(eq + 1)}"` : `"${text}"`;
+  };
+  const list = args.map((a) => single(oneArg(a))).join(',');
+  return `Start-Process -FilePath ${single(chromePath)} -ArgumentList ${list} -WindowStyle Minimized`;
+}
+
+/**
+ * 창은 있되 내려간 채로 크롬을 띄운다(보던 창의 포커스를 뺏지 않음, 12/14 실측). 창 없는(headless) 크롬은 쓰지 않는다.
+ * detached는 켜지 않는다: powershell에 detached와 windowsHide를 함께 주면 이 PC에서 크롬이 안 뜨는 것을 실측했다(12/14).
+ * Start-Process가 크롬을 따로 띄우므로 부모가 끝나도 크롬은 남는다.
+ */
+export function launchMinimized({ chromePath, args = [], spawnImpl = spawn }) {
+  const cp = spawnImpl(
+    'powershell',
+    ['-NoProfile', '-Command', buildMinimizedLaunchCommand({ chromePath, args })],
+    { stdio: 'ignore', windowsHide: true },
+  );
+  if (cp && typeof cp.unref === 'function') cp.unref();
+  return cp;
+}
+
 /**
  * Automates Chrome AutomationProfile setup across any Windows PC.
  * 1. Resolves profile directory dynamically using %LOCALAPPDATA%
@@ -16,6 +55,7 @@ export async function setupAutomationChrome({
   chromeCandidates = null,
   fetchFn = fetch,
   skipShortcut = false,
+  launchImpl = launchMinimized,
 } = {}) {
   if (platform !== 'win32') {
     return { supported: false, reason: 'Non-Windows OS' };
@@ -46,7 +86,7 @@ export async function setupAutomationChrome({
   let desktopDir = path.join(userProfile, 'Desktop');
   if (!skipShortcut) {
     try {
-      const resolved = execSync('powershell -NoProfile -Command "[Environment]::GetFolderPath(\'Desktop\')"', { encoding: 'utf8' }).trim();
+      const resolved = execSync('powershell -NoProfile -Command "[Environment]::GetFolderPath(\'Desktop\')"', { encoding: 'utf8', windowsHide: true }).trim();
       if (resolved && fs.existsSync(resolved)) {
         desktopDir = resolved;
       }
@@ -65,7 +105,7 @@ export async function setupAutomationChrome({
         $s.Description = 'Chrome Automation Profile for Gemini Image Generation';
         $s.Save();
       `.replace(/\r?\n/g, ' ');
-      execSync(`powershell -NoProfile -Command "${psCommand}"`, { stdio: 'ignore' });
+      execSync(`powershell -NoProfile -Command "${psCommand}"`, { stdio: 'ignore', windowsHide: true });
       shortcutCreated = true;
     } catch (e) {
       // Ignore shortcut failure if permissions restrict
@@ -82,15 +122,19 @@ export async function setupAutomationChrome({
   // 4. Launch if not running
   if (!isRunning && launchIfDown) {
     try {
-      const cp = spawn(chromePath, [
-        '--remote-debugging-port=9222',
-        '--remote-allow-origins=*',
-        `--user-data-dir=${profileDir}`,
-        '--no-first-run',
-        '--no-default-browser-check',
-        'https://gemini.google.com/app'
-      ], { detached: true, stdio: 'ignore' });
-      cp.unref();
+      // 내려간 창으로 띄워 보던 창 앞을 가리지 않게 한다(길 안내 no-focus-steal).
+      launchImpl({
+        chromePath,
+        args: [
+          '--remote-debugging-port=9222',
+          '--remote-allow-origins=*',
+          `--user-data-dir=${profileDir}`,
+          '--no-first-run',
+          '--no-default-browser-check',
+          ...MINIMIZED_LAUNCH_FLAGS,
+          'https://gemini.google.com/app'
+        ],
+      });
 
       // Poll up to 3 seconds for port to open
       for (let i = 0; i < 6; i++) {
@@ -108,13 +152,10 @@ export async function setupAutomationChrome({
     }
   }
 
-  // 5. Check login status if running
+  // 5. 로그인 확인: 크롬이 떠 있지 않아도 프로필 Preferences로 판단한다(브리핑에서는 크롬을 안 띄우므로)
   let isLoggedIn = false;
-  if (isRunning) {
+  {
     try {
-      const listRes = await fetchFn('http://127.0.0.1:9222/json/list', { signal: AbortSignal.timeout(2000) });
-      await listRes.json();
-
       const defaultDir = path.join(profileDir, 'Default');
       if (fs.existsSync(defaultDir)) {
         const prefPath = path.join(defaultDir, 'Preferences');

@@ -4,7 +4,7 @@ import {basename, dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright-core';
 import {isPidAlive} from './git-lock.mjs';
-import {setupStudioChrome, STUDIO_PORT} from './setup-studio-chrome.mjs';
+import {setupStudioChrome, closeStudioChrome, STUDIO_PORT} from './setup-studio-chrome.mjs';
 import {extractZip} from './studio-auto-ingest.mjs';
 import {toStoredCtr} from './studio-reach.mjs';
 import {OUR_CHANNEL_ID} from './youtube-publisher.mjs';
@@ -303,7 +303,9 @@ export async function collectStudioMetrics({periods = STUDIO_PERIODS, now = new 
     }
   } finally {
     if (page) await page.close().catch(() => {});
-    if (browser) await browser.close().catch(() => {}); // CDP 연결만 끊고 크롬은 둔다
+    if (browser) await browser.close().catch(() => {}); // CDP 연결만 끊는다
+    // 이번 실행이 직접 띄운 스튜디오 크롬이면 다 쓴 뒤 닫는다(보던 창 앞을 가리지 않게, 12/14 no-focus-steal). 이미 떠 있던 크롬은 둔다.
+    if (chrome.launchedNow) await closeStudioChrome().catch(() => {});
     release();
   }
   // 받은 것을 먼저 저장하고 나서 임시 폴더를 지운다(지우기가 EBUSY로 실패해도 받은 결과를 버리지 않는다).

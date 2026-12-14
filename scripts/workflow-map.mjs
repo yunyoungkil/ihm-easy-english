@@ -2331,7 +2331,7 @@ export async function scanWorkflowState(projectDir, {now = new Date()} = {}) {
   const repairsDoc = loadRepairRecords(projectDir);
   const gitCommitExists = (hash) => {
     try {
-      execFileSync('git', ['cat-file', '-e', `${hash}^{commit}`], {cwd: projectDir, stdio: 'ignore'});
+      execFileSync('git', ['cat-file', '-e', `${hash}^{commit}`], {cwd: projectDir, stdio: 'ignore', windowsHide: true});
       return true;
     } catch {
       return false;
@@ -2339,7 +2339,7 @@ export async function scanWorkflowState(projectDir, {now = new Date()} = {}) {
   };
   const gitCommitDateIso = (hash) => {
     try {
-      return execFileSync('git', ['show', '-s', '--format=%cI', hash], {cwd: projectDir, encoding: 'utf8'}).trim();
+      return execFileSync('git', ['show', '-s', '--format=%cI', hash], {cwd: projectDir, encoding: 'utf8', windowsHide: true}).trim();
     } catch {
       return '';
     }

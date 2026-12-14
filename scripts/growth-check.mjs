@@ -242,12 +242,12 @@ const thumbnailItems = (existsSync(packagesDir) ? readdirSync(packagesDir, {with
   .filter(Boolean);
 function collectRecentChanges(dir) {
   try {
-    const rawLog = execFileSync('git', ['log', '-n', '5', '--pretty=format:%h\t%cs\t%s'], {cwd: dir, encoding: 'utf8', timeout: 3000});
+    const rawLog = execFileSync('git', ['log', '-n', '5', '--pretty=format:%h\t%cs\t%s'], {cwd: dir, encoding: 'utf8', timeout: 3000, windowsHide: true});
     const recentCommits = rawLog.split(/\r?\n/).filter(Boolean).map((line) => {
       const [hash, date, ...rest] = line.split('\t');
       return {hash, date, subject: rest.join('\t')};
     });
-    const statusOut = execFileSync('git', ['status', '--porcelain'], {cwd: dir, encoding: 'utf8', timeout: 3000});
+    const statusOut = execFileSync('git', ['status', '--porcelain'], {cwd: dir, encoding: 'utf8', timeout: 3000, windowsHide: true});
     const dirtyCount = statusOut.split(/\r?\n/).filter((l) => l.trim().length > 0).length;
     return {recentCommits, dirtyCount};
   } catch {

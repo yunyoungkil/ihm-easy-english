@@ -122,7 +122,7 @@ const runGrowthCheck = () =>
     execFile(
       process.execPath,
       [join(projectDir, 'scripts', 'growth-check.mjs'), '--json'],
-      {cwd: projectDir, timeout: 20000, maxBuffer: 10 * 1024 * 1024, encoding: 'utf8'},
+      {cwd: projectDir, timeout: 20000, maxBuffer: 10 * 1024 * 1024, encoding: 'utf8', windowsHide: true},
       (error, stdout) => {
         if (error) return resolve(null);
         try {

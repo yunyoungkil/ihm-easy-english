@@ -138,7 +138,7 @@ export function findClaudeExe({env = process.env, home = homedir(), platform = p
 }
 
 function defaultOnPath(cmd) {
-  const r = spawnSync(process.platform === 'win32' ? 'where' : 'which', [cmd], {encoding: 'utf8'});
+  const r = spawnSync(process.platform === 'win32' ? 'where' : 'which', [cmd], {encoding: 'utf8', windowsHide: true});
   if (r.status !== 0) return null;
   // npm이 깐 claude.cmd 같은 껍데기는 셸 없이 못 띄우므로 건너뛴다
   return String(r.stdout).split(/\r?\n/).map((s) => s.trim()).find((s) => s && !/\.(cmd|ps1|bat)$/i.test(s)) ?? null;
@@ -147,7 +147,7 @@ function defaultOnPath(cmd) {
 // 바뀐 파일 목록(경로 → 상태+고친 시각). 검사 앞뒤로 비교해 검사 대화가 바꾼 파일을 찾는다.
 export function snapshotChanges(projectDir) {
   // 한글 같은 비ASCII 이름이 \355… 이스케이프로 나오지 않게 quotePath를 끈다(12/14 제미나이 검사 지적 5, commit-guard와 같은 방법)
-  const r = spawnSync('git', ['-c', 'core.quotePath=false', 'status', '--porcelain', '--untracked-files=all'], {cwd: projectDir, encoding: 'utf8'});
+  const r = spawnSync('git', ['-c', 'core.quotePath=false', 'status', '--porcelain', '--untracked-files=all'], {cwd: projectDir, encoding: 'utf8', windowsHide: true});
   const map = new Map();
   for (const line of String(r.stdout ?? '').split('\n')) {
     if (line.length < 4) continue;

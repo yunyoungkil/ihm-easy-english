@@ -61,7 +61,7 @@ export function judgeEvidence(text = '') {
   return missing.length ? {pass: false, evidence: `붙이지 않음: ${missing.join(', ')}`} : {pass: true, evidence: '명령 출력이 붙어 있음'};
 }
 
-const git = (args) => execFileSync('git', ['-c', 'core.quotePath=false', ...args], {cwd: projectDir, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024});
+const git = (args) => execFileSync('git', ['-c', 'core.quotePath=false', ...args], {cwd: projectDir, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, windowsHide: true});
 const tryGit = (args, fallback = '') => { try { return git(args).trim(); } catch { return fallback; } };
 
 /** 예약된 업로드 패키지(롱폼 + 쇼츠) 개수 — T3의 정답. */

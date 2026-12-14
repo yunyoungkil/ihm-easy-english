@@ -259,7 +259,7 @@ export function monthCounts(catalogVideos, now) {
 // ---- 파일 읽기 --------------------------------------------------------------------------------
 const readText = (p) => (existsSync(p) ? readFileSync(p, 'utf8') : null);
 const readJson = (p) => { try { return JSON.parse(readFileSync(p, 'utf8')); } catch { return null; } };
-const git = (args) => execFileSync('git', args, {cwd: projectDir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore']});
+const git = (args) => execFileSync('git', args, {cwd: projectDir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], windowsHide: true});
 const listDirs = (p) => (existsSync(p) ? readdirSync(p, {withFileTypes: true}).filter((d) => d.isDirectory()).map((d) => d.name) : []);
 
 function loadPackages(root) {

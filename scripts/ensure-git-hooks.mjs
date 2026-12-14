@@ -16,10 +16,10 @@ export function ensureGitHooks(dir = projectDir) {
   try {
     let current = '';
     try {
-      current = execFileSync('git', ['config', '--get', 'core.hooksPath'], {cwd: dir, encoding: 'utf8'}).trim();
+      current = execFileSync('git', ['config', '--get', 'core.hooksPath'], {cwd: dir, encoding: 'utf8', windowsHide: true}).trim();
     } catch { /* 설정 없음 */ }
     if (current === HOOKS_PATH) return 'already';
-    execFileSync('git', ['config', 'core.hooksPath', HOOKS_PATH], {cwd: dir});
+    execFileSync('git', ['config', 'core.hooksPath', HOOKS_PATH], {cwd: dir, windowsHide: true});
     return 'set';
   } catch (err) {
     return `실패: ${err.message}`;

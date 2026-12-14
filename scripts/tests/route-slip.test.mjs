@@ -224,7 +224,7 @@ function readdirNames(dir) {
 
 // ───────── 검사 없이 닫기(100줄·위험 코드 기준, 2026-12-14 대표님 결정 ②) ─────────
 
-test('isRiskPath · isTestPath · isCodePath: 훅·서버·발행·블로그·매일 루프는 위험, 메모 도구는 안전', () => {
+test('isRiskPath · isTestPath · isCodePath: 훅·서버·발행·블로그·매일 루프·커밋 검사의 실전 위험 구역(메모 도구·당기기·올리기 포함)은 위험, 같은 꼴 검사 도구는 안전', () => {
   assert.equal(NO_REVIEW_MAX_LINES, 100);
   assert.ok(Array.isArray(RISK_PATH_RES) && RISK_PATH_RES.length >= 9);
   for (const p of [
@@ -242,10 +242,13 @@ test('isRiskPath · isTestPath · isCodePath: 훅·서버·발행·블로그·�
     'scripts/blog/ad-watch.mjs',
     'scripts/youtube-analytics-server.mjs',
     'scripts/daily-loop.mjs',
+    'scripts/work-memo.mjs',
+    'scripts/safe-pull.mjs',
+    'scripts/owner-write-push.mjs',
   ]) {
     assert.equal(isRiskPath(p), true, `위험 경로여야 함: ${p}`);
   }
-  for (const p of ['scripts/work-memo.mjs', 'scripts/route-slip.mjs', 'scripts/tests/work-memo.test.mjs']) {
+  for (const p of ['scripts/check-sameness.mjs', 'scripts/route-slip.mjs', 'scripts/tests/work-memo.test.mjs']) {
     assert.equal(isRiskPath(p), false, `위험 경로가 아니어야 함: ${p}`);
   }
   assert.equal(isTestPath('scripts/tests/work-memo.test.mjs'), true);
@@ -321,11 +324,11 @@ test('done --no-review: 작은 일 통과(closed.noReview) · 위험 파일/120�
     const log = (m) => out.push(m);
 
     // 1) 작은 일 통과 + closed.noReview 기록
-    const s1 = await makeSlip(dir, 'small-ok', ['scripts/work-memo.mjs', 'scripts/tests/work-memo.test.mjs']);
+    const s1 = await makeSlip(dir, 'small-ok', ['scripts/check-sameness.mjs', 'scripts/tests/check-sameness.test.mjs']);
     const code1 = await runCli(['done', basename(s1), '--no-review'], {
       projectDir: dir,
       log,
-      runGit: fakeGit('30\t10\tscripts/work-memo.mjs\n20\t0\tscripts/tests/work-memo.test.mjs\n'),
+      runGit: fakeGit('30\t10\tscripts/check-sameness.mjs\n20\t0\tscripts/tests/check-sameness.test.mjs\n'),
     });
     assert.equal(code1, 0);
     assert.ok(out.some((l) => l.includes('검사 없이 닫았습니다: 코드 40줄(시험 20줄 따로)·위험 코드 없음')));
@@ -334,7 +337,7 @@ test('done --no-review: 작은 일 통과(closed.noReview) · 위험 파일/120�
     assert.deepEqual(doc1.closed.noReview, {
       lines: 40,
       testLines: 20,
-      files: ['scripts/work-memo.mjs'],
+      files: ['scripts/check-sameness.mjs'],
       rule: '2026-12-14 대표님: 100줄 이하·위험 코드 없음',
     });
 
@@ -345,26 +348,33 @@ test('done --no-review: 작은 일 통과(closed.noReview) · 위험 파일/120�
     assert.ok(out.some((l) => l.includes('위험 코드라 다른 회사 검사가 필요합니다') && l.includes('npm run review-run --')));
     assert.equal(readStamps(s2).closed, null);
 
+    // 2-1) ②에는 안전 파일만 있어도 같은 길 안내 커밋에 매일 루프 코드가 실리면 거절(12/14 검사 지적 1)
+    out.length = 0;
+    const s2b = await makeSlip(dir, 'risk-in-commit', ['scripts/check-sameness.mjs']);
+    assert.equal(await runCli(['done', basename(s2b), '--no-review'], {projectDir: dir, log, runGit: fakeGit('6\t0\tscripts/check-sameness.mjs\n15\t0\tscripts/daily-loop.mjs\n')}), 1);
+    assert.ok(out.some((l) => l.includes('위험 코드라 다른 회사 검사가 필요합니다: scripts/daily-loop.mjs')));
+    assert.equal(readStamps(s2b).closed, null);
+
     // 3) 120줄 거절
     out.length = 0;
-    const s3 = await makeSlip(dir, 'over-100', ['scripts/work-memo.mjs']);
-    assert.equal(await runCli(['done', basename(s3), '--no-review'], {projectDir: dir, log, runGit: fakeGit('120\t0\tscripts/work-memo.mjs\n')}), 1);
+    const s3 = await makeSlip(dir, 'over-100', ['scripts/check-sameness.mjs']);
+    assert.equal(await runCli(['done', basename(s3), '--no-review'], {projectDir: dir, log, runGit: fakeGit('120\t0\tscripts/check-sameness.mjs\n')}), 1);
     assert.ok(out.some((l) => l.includes('코드 120줄(시험 빼고)이라 다른 회사 검사가 필요합니다(100줄 넘음)')));
     assert.equal(readStamps(s3).closed, null);
 
     // 4) 0줄 거절
     out.length = 0;
-    const s4 = await makeSlip(dir, 'zero-lines', ['scripts/work-memo.mjs']);
+    const s4 = await makeSlip(dir, 'zero-lines', ['scripts/check-sameness.mjs']);
     assert.equal(await runCli(['done', basename(s4), '--no-review'], {projectDir: dir, log, runGit: () => ''}), 1);
     assert.ok(out.some((l) => l.includes('바뀐 코드를 못 찾았습니다')));
     assert.equal(readStamps(s4).closed, null);
 
     // 5) 구현 도장 없음 거절
     out.length = 0;
-    const s5 = await makeSlip(dir, 'no-impl', ['scripts/work-memo.mjs'], {withImpl: false});
-    assert.equal(await runCli(['done', basename(s5), '--no-review'], {projectDir: dir, log, runGit: fakeGit('25\t0\tscripts/work-memo.mjs\n')}), 1);
+    const s5 = await makeSlip(dir, 'no-impl', ['scripts/check-sameness.mjs'], {withImpl: false});
+    assert.equal(await runCli(['done', basename(s5), '--no-review'], {projectDir: dir, log, runGit: fakeGit('25\t0\tscripts/check-sameness.mjs\n')}), 1);
     assert.ok(out.some((l) => l.includes('구현 도장이 없습니다')));
     assert.equal(readStamps(s5).closed, null);
-    assert.throws(() => closeSlip(s5, {noReview: {lines: 25, testLines: 0, files: ['scripts/work-memo.mjs'], rule: 'r'}}), /구현 도장이 없습니다/);
+    assert.throws(() => closeSlip(s5, {noReview: {lines: 25, testLines: 0, files: ['scripts/check-sameness.mjs'], rule: 'r'}}), /구현 도장이 없습니다/);
   });
 });

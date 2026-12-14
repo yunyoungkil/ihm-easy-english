@@ -274,7 +274,7 @@ export function collectStageGitHistory(projectDir, stages = [], {limit = 5, maxC
     const log = execFileSync(
       'git',
       ['-c', 'core.quotePath=false', 'log', `-n`, String(maxCommits), '--name-only', '--date=short', '--format=COMMIT%x1f%h%x1f%ad%x1f%s'],
-      {cwd: projectDir, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024},
+      {cwd: projectDir, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024, windowsHide: true},
     );
     return parseGitLogByStage(log, stages, {limit});
   } catch {

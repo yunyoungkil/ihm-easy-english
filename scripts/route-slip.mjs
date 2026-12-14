@@ -13,6 +13,7 @@ import {existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync} from 'n
 import {basename, dirname, isAbsolute, join, resolve} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {describeCurrent, loadTiers} from './model-stamp.mjs';
+import {zoneForPath} from './work-memo.mjs';
 
 export const SLIP_DIR = 'knowledge/handoff/route-slips';
 export const SECTION_TITLES = [
@@ -257,7 +258,8 @@ export const RISK_PATH_RES = [
 const normPath = (p) => String(p ?? '').replace(/\\/g, '/').replace(/^\.\//, '').trim();
 export const isRiskPath = (path) => {
   const norm = normPath(path);
-  return Boolean(norm) && RISK_PATH_RES.some((re) => re.test(norm));
+  // 커밋 검사의 실전 위험 구역(work-memo.mjs LIVE_ZONE_SPECS: 새벽 루프·세션 훅·블로그 자동·유튜브 발행·대시보드)도 위험으로 본다 — 같은 '위험 코드'를 두 자리가 다르게 판정하지 않게(12/14 검사 지적 2)
+  return Boolean(norm) && (RISK_PATH_RES.some((re) => re.test(norm)) || Boolean(zoneForPath(norm)));
 };
 
 const TEST_PATH_RE = /(?:^scripts\/tests\/|\.test\.(?:mjs|js)$)/;
@@ -294,6 +296,7 @@ function defaultRunGit(projectDir) {
       cwd: projectDir,
       encoding: 'utf8',
       maxBuffer: 64 * 1024 * 1024,
+      windowsHide: true,
     });
     if (res.error) throw res.error;
     if (res.status !== 0) throw new Error((res.stderr || '').trim() || `git ${args[0]} failed`);
@@ -565,12 +568,13 @@ export async function runCli(argv, {projectDir = REPO_DIR, log = console.log, no
       if (opt['no-review'] === 'true') {
         const slipRel = relOf(slip, projectDir);
         const files = pickChangeableFiles(readFileSync(slip, 'utf8'));
-        const riskFiles = files.filter(isRiskPath);
+        const {lines, testLines, codeFiles} = measureSlipChange({slipRel, files, runGit, projectDir});
+        // 위험 판정은 길 안내에 적힌 파일 + 그 길 안내 커밋에 실제로 실린 코드 파일 둘 다로 한다(12/14 검사 지적 1)
+        const riskFiles = [...new Set([...files, ...codeFiles])].filter(isRiskPath);
         if (riskFiles.length > 0) {
           log(`위험 코드라 다른 회사 검사가 필요합니다: ${riskFiles.join(', ')} — npm run review-run -- ${slipRel}`);
           return 1;
         }
-        const {lines, testLines, codeFiles} = measureSlipChange({slipRel, files, runGit, projectDir});
         if (lines === 0) {
           log('바뀐 코드를 못 찾았습니다 — 커밋 메시지에 "길 안내: <경로>" 줄이 있는지, 아직 안 올린 변경이 있는지 확인');
           return 1;

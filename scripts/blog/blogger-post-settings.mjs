@@ -44,6 +44,7 @@ async function chromeUp(fetchImpl) {
 
 async function ensureChrome(fetchImpl) {
   if (await chromeUp(fetchImpl)) return;
+  // window-visible: 크롬은 화면 프로그램이라 숨기면 자동화 창이 안 보임(12/14 no-focus-steal)
   spawn(
     CHROME_PATH,
     [`--remote-debugging-port=${DEBUG_PORT}`, '--remote-allow-origins=*', `--user-data-dir=${PROFILE_DIR}`, '--no-first-run', '--no-default-browser-check', 'about:blank'],

@@ -239,6 +239,7 @@ export function checkGitSyncForExternalWrite({ projectDir: dir = projectDir, pul
         encoding: 'utf8',
         timeout: 5000,
         stdio: ['ignore', 'pipe', 'ignore'],
+        windowsHide: true,
       }));
   try {
     const out = runGit(['rev-list', '--count', 'HEAD..@{u}']);

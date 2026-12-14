@@ -69,6 +69,7 @@ export function findUnreviewedGeminiCommits(projectDir, {gitFn, limit = 15} = {}
         encoding: 'utf8',
         timeout: 8000,
         stdio: ['ignore', 'pipe', 'ignore'],
+        windowsHide: true,
       }));
   let raw = '';
   try {

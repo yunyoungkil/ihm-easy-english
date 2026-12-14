@@ -100,6 +100,7 @@ async function ensureChrome() {
   try {
     if ((await fetch(`http://127.0.0.1:${DEBUG_PORT}/json/version`)).ok) return;
   } catch { /* 꺼져 있음 */ }
+  // window-visible: 크롬은 화면 프로그램이라 숨기면 자동화 창이 안 보임(12/14 no-focus-steal)
   const cp = spawn(CHROME_PATH, [
     `--remote-debugging-port=${DEBUG_PORT}`,
     '--remote-allow-origins=*',

@@ -309,14 +309,14 @@ export function previewMerge({projectDir, rel, theirsRef = 'HEAD'}) {
   if (!kind) return {ok: false, error: `합치기 대상이 아님: ${rel}`};
   const oursText = readIfExists(join(projectDir, rel));
   let theirsText = null;
-  try { theirsText = execFileSync('git', ['show', `${theirsRef}:${toPosix(rel)}`], {cwd: projectDir, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe']}); } catch { theirsText = null; }
+  try { theirsText = execFileSync('git', ['show', `${theirsRef}:${toPosix(rel)}`], {cwd: projectDir, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true}); } catch { theirsText = null; }
   const p = [oursText, theirsText].map(parseText);
   if (p.some((x) => !x.ok)) return {ok: false, error: '못 읽는 JSON이라 합치지 않음'};
   let analyzedIds = null;
   if (kind === 'pending') {
     // 합친 장부에서 분석 끝난 번호(대기 목록 미리보기에 쓴다)
     let tLedger = null;
-    try { tLedger = execFileSync('git', ['show', `${theirsRef}:${LEDGER_REL}`], {cwd: projectDir, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe']}); } catch { tLedger = null; }
+    try { tLedger = execFileSync('git', ['show', `${theirsRef}:${LEDGER_REL}`], {cwd: projectDir, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true}); } catch { tLedger = null; }
     const lt = mergeTexts('ledger', {oursText: readIfExists(join(projectDir, LEDGER_REL)), theirsText: tLedger});
     analyzedIds = lt ? analyzedIdsFromLedger(JSON.parse(lt)) : {};
   }

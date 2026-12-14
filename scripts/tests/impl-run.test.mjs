@@ -533,3 +533,30 @@ test('runImpl ⑫: 미리 보기는 아무것도 띄우지 않고 시험도 안 
     assert.equal(await run([SLIP_REL, '--dry-run'], baseOpts(dir, logDir, logs, {readTanksImpl: claudeTurnTanks})), 3);
   });
 });
+
+test('runImpl 약관 지킴이(2-4): findAgy가 AGY_TERMS_BLOCKED를 던지면 종료 2·⛔ 로그·spawn 0번, 보통 오류면 종료 2·못 찾았습니다', async () => {
+  await withImplTmp(async (dir, logDir) => {
+    const logs = [];
+    const calls = [];
+    const blockedCode = await run([SLIP_REL], baseOpts(dir, logDir, logs, {
+      spawnImpl: fakeAgy([{}], calls),
+      findAgy: async () => {
+        const err = new Error('공식 안내에서 허용 문장이 사라졌습니다');
+        err.code = 'AGY_TERMS_BLOCKED';
+        throw err;
+      },
+    }));
+    assert.equal(blockedCode, 2);
+    assert.equal(calls.length, 0);
+    assert.match(logs.join('\n'), /⛔ 제미나이 띄우기 멈춤: 공식 안내에서 허용 문장이 사라졌습니다 — 다음 길:/);
+
+    logs.length = 0;
+    const errCode = await run([SLIP_REL], baseOpts(dir, logDir, logs, {
+      spawnImpl: fakeAgy([{}], calls),
+      findAgy: async () => { throw new Error('찾기 오류'); },
+    }));
+    assert.equal(errCode, 2);
+    assert.equal(calls.length, 0);
+    assert.match(logs.join('\n'), /제미나이 명령줄\(agy\)을 못 찾았습니다\(찾기 오류\)\. 다음 길:/);
+  });
+});

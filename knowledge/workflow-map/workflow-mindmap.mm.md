@@ -5,7 +5,7 @@ markmap:
 ---
 
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
-# 전체 운영 연결 지도 (2026-12-14 08:35 KST)
+# 전체 운영 연결 지도 (2026-12-14 09:27 KST)
 
 ## 🔁 유튜브 영상 루프 (Y1 → Y2 → Y3 → Y3-검수 → Y4 → Y4-검수 → Y5-검수 → Y5 → Y6)
 ### 🧭 시작: 새 편 기획을 시작할 때 · 재료는 매일 새벽 1시 자동 수집
@@ -1093,17 +1093,18 @@ markmap:
 - 언제 켜짐: 저장(커밋) 시 · 테스트 시 · 14일 주기 위키 점검 시
 - 승인·자동: 자동 차단(줄 수·깨진 링크·양쪽 스킬 일치·가짜 숫자) + 14일 정리 초안
 - 루프 위치: 다음 Y3-검수, B2-검수, E2-검수
-- 매일 새벽 루프가 하는 일 (9)
+- 매일 새벽 루프가 하는 일 (10)
   - 🟢 다른 PC가 고친 코드 먼저 받기 (codePull)
   - 🟢 저장 전 자동 검사 연결 (gitHooks)
   - 🟢 PC별 AI 개인 설정·훅 점검 (pcSetup)
+  - ⚪ 제미나이 띄우기 약관 문장 확인 (agyTerms)
   - 🟢 오래된 대용량 파일 드라이브 보관 (coldArchive)
   - 🟢 연결 지도 갱신 (workflowMap)
   - 🟢 대시보드 데이터 통로 검사 (dashboard)
   - 🟢 자동 시험(단위·화면) (tests)
   - 🟢 실전 확인 통과 테스트 메모 자동 마감 (autoCloseTests)
   - 🟢 데이터 저장·올리기 (dataSync)
-- 검수 세부 항목 (17)
+- 검수 세부 항목 (18)
   - 공통 규칙 문서 190줄·22KB·실수 정원 10개 상한(AGENTS.md)
   - 스킬 260줄 이하·두 AI 사본 일치(.agents/.claude)
   - 지식 문서 깨진 링크·목차에서 빠진 핵심 문서 0건(knowledge)
@@ -1119,6 +1120,7 @@ markmap:
   - 제미나이 검사 띄우기: 명령 막기·결과 파일 쓰기 때 검사 도장·첫 줄로 마감·밖 파일 되돌리기 시험(review-run.test.mjs·model-gate.test.mjs)
   - 제미나이 구현 일꾼: 바꿀 파일만 쓰기·파일 쓰기 때 구현 도장·시험은 띄우는 쪽·고쳐 쓰기 1번 시험(impl-run.test.mjs·model-gate.test.mjs)
   - 14일 주기 위키 정리 도래 확인
+  - 제미나이 명령줄 띄우기 허용 문장(공식 FAQ) 매일 확인·사라지면 띄우기 멈춤(agy-terms-watch.test.mjs)
   - 큰 구조 변경 전 논의 과정(discussions.json) 먼저 올리고 합의 후 반영
   - 반영됨(applied) 논의의 전체 지도 자동 전파 누락 여부 점검
 - 반영된 논의 결정 (116)
@@ -1240,7 +1242,7 @@ markmap:
   - [🟢 가동 ✅] ✅ 클로드 검사는 메인이 화면 없는 새 대화로 띄우기 — 클로드 검사는 npm run review-run -- <길 안내>로 메인이 화면 없는 Opus 엑스트라 높음 새 대화를 띄운다
 - 붙는 스킬 (1)
   - 위키 정리(wiki-maintenance) (`wiki-maintenance/SKILL.md`)
-- 돌아가는 도구 (35)
+- 돌아가는 도구 (36)
   - 저장 전 안전 검사 (`commit-guard.mjs`)
   - 지식·스킬 거버넌스 검사 (`lint-knowledge.mjs`)
   - 데이터 소비 지도 시험 (`data-consumption-map.test.mjs`)
@@ -1270,6 +1272,7 @@ markmap:
   - 검사 대화를 메인이 화면 없이 띄우기 — 덜 쓴 쪽(구현 반대 회사): 클로드 Opus 엑스트라 높음 / 제미나이 Neon XHigh 명령 없이(npm run review-run, 12/14) (`review-run.mjs`)
   - 제미나이 구현 일꾼을 메인이 화면 없이 띄우기 — 명령 없이·바꿀 파일만 쓰기·시험은 띄우는 쪽이 돌리고 고쳐 쓰기 1번(npm run impl-run, 12/14 묶음 2-3) (`impl-run.mjs`)
   - 두 통(클로드·제미나이) 남은 양 읽기·덜 쓴 쪽에 맡기는 규칙·맡긴 일 기록(npm run split, 묶음 1) (`ai-split.mjs`)
+  - 제미나이 띄우기 약관 문장 매일 확인 — 공식 FAQ에서 사라지면 검사·구현 띄우기 멈춤(묶음 2-4) (`agy-terms-watch.mjs`)
   - 모델·강도 문지기 훅(길 안내 도장·기준 미달 막기·안내판) (`model-gate.mjs`)
   - 답이 끝날 때 브리핑·작업 보고 틀 검사 훅(빠진 것만 한 번 되돌림) (`report-check.mjs`)
   - 제미나이 대화 압축 흔적을 알아채 열린 메모·하던 일 쪽지 다시 넣는 훅(묶음 2-2) (`agy-compact-watch.mjs`)
@@ -1296,33 +1299,34 @@ markmap:
 - 🟢 2. 대시보드 서버 켜기 (server) → Y1
 - 🟢 3. 저장 전 자동 검사 연결 (gitHooks) → S-검수
 - 🟢 4. PC별 AI 개인 설정·훅 점검 (pcSetup) → S-검수
-- 🟢 5. 유튜브 성과 동기화 · 7일 판정 (sync) → Y1·Y6
-- 🟢 6. 공개 뒤 자동 정리 · 재생목록·고정 댓글·커뮤니티 게시·후보 등록 (postPublish) → Y5·C2·C1·E1
-- 🟢 7. 기둥 1 키워드 창고 갱신 (pillar1) → Y1
-- 🟢 8. 기둥 2 경쟁 채널 수집 (pillar2Hub) → Y1
-- 🟢 9. 영상 전체 기간 지표 (lifetime) → Y1
-- 🟢 10. 나라별 시청 비율 (audienceCountries) → Y1
-- 🟢 11. 스튜디오 28일·90일 지표 (studioExport) → Y1
-- 🟢 12. 공개 첫 7일 노출·클릭률 (studioFirst7d) → Y1
-- 🟢 13. A/B 테스트 목록 (studioAbTests) → Y1
-- 🟢 14. 비교 시트에 결과 기록 (sheetOutcomes) → Y6
-- 🟢 15. 형식별 기준선 계산 (baselines) → Y6
-- 🟢 16. 성과 2축 되먹임 (outcomeFeedback) → Y6
-- 🟢 17. 성적 장부(넣은 재료·7일 결과·판정) (episodeLedger) → Y6
-- 🟢 18. 오래된 대용량 파일 드라이브 보관 (coldArchive) → S-검수
-- 🟢 19. 시청 유지 곡선 (retention) → Y1
-- 🟢 20. 썸네일·제목 사례 수집 (packagingCases) → Y1
-- 🟢 21. 영어 블로그 구글 실측 (englishSearchConsole) → E3
-- ⚪ 22. 블로그 Clarity 글별 읽힘 기록·구간 지도 (blogClarity) → B4·E3
-- ⚪ 23. 애드센스 매일 받기·클릭 급증 경보 (blogAdsense) → B4
-- 🟢 24. 네이버 검색어트렌드 계절 선점(14일 캐시) (naverTrends) → B1
-- 🟢 25. 가전 대기열 상위 글 빈틈 3개 보충(90일 캐시) (blogTopPostGaps) → B1·B2
-- 🟢 26. 다음 기획 입력 요약 만들기 (nextInput) → Y1
-- 🟢 27. 연결 지도 갱신 (workflowMap) → S-검수
-- 🟢 28. 대시보드 데이터 통로 검사 (dashboard) → S-검수
-- 🟢 29. 자동 시험(단위·화면) (tests) → S-검수
-- 🟢 30. 실전 확인 통과 테스트 메모 자동 마감 (autoCloseTests) → S-검수
-- 🟢 31. 데이터 저장·올리기 (dataSync) → S-검수
+- ⚪ 5. 제미나이 띄우기 약관 문장 확인 (agyTerms) → S-검수
+- 🟢 6. 유튜브 성과 동기화 · 7일 판정 (sync) → Y1·Y6
+- 🟢 7. 공개 뒤 자동 정리 · 재생목록·고정 댓글·커뮤니티 게시·후보 등록 (postPublish) → Y5·C2·C1·E1
+- 🟢 8. 기둥 1 키워드 창고 갱신 (pillar1) → Y1
+- 🟢 9. 기둥 2 경쟁 채널 수집 (pillar2Hub) → Y1
+- 🟢 10. 영상 전체 기간 지표 (lifetime) → Y1
+- 🟢 11. 나라별 시청 비율 (audienceCountries) → Y1
+- 🟢 12. 스튜디오 28일·90일 지표 (studioExport) → Y1
+- 🟢 13. 공개 첫 7일 노출·클릭률 (studioFirst7d) → Y1
+- 🟢 14. A/B 테스트 목록 (studioAbTests) → Y1
+- 🟢 15. 비교 시트에 결과 기록 (sheetOutcomes) → Y6
+- 🟢 16. 형식별 기준선 계산 (baselines) → Y6
+- 🟢 17. 성과 2축 되먹임 (outcomeFeedback) → Y6
+- 🟢 18. 성적 장부(넣은 재료·7일 결과·판정) (episodeLedger) → Y6
+- 🟢 19. 오래된 대용량 파일 드라이브 보관 (coldArchive) → S-검수
+- 🟢 20. 시청 유지 곡선 (retention) → Y1
+- 🟢 21. 썸네일·제목 사례 수집 (packagingCases) → Y1
+- 🟢 22. 영어 블로그 구글 실측 (englishSearchConsole) → E3
+- ⚪ 23. 블로그 Clarity 글별 읽힘 기록·구간 지도 (blogClarity) → B4·E3
+- ⚪ 24. 애드센스 매일 받기·클릭 급증 경보 (blogAdsense) → B4
+- 🟢 25. 네이버 검색어트렌드 계절 선점(14일 캐시) (naverTrends) → B1
+- 🟢 26. 가전 대기열 상위 글 빈틈 3개 보충(90일 캐시) (blogTopPostGaps) → B1·B2
+- 🟢 27. 다음 기획 입력 요약 만들기 (nextInput) → Y1
+- 🟢 28. 연결 지도 갱신 (workflowMap) → S-검수
+- 🟢 29. 대시보드 데이터 통로 검사 (dashboard) → S-검수
+- 🟢 30. 자동 시험(단위·화면) (tests) → S-검수
+- 🟢 31. 실전 확인 통과 테스트 메모 자동 마감 (autoCloseTests) → S-검수
+- 🟢 32. 데이터 저장·올리기 (dataSync) → S-검수
 
 ## 🔴 미연결·주의 구역
 - 멈춤·점검 필요 단계 (2건)

@@ -73,3 +73,10 @@ test('새벽 루프에 PC별 AI 설정·훅 점검(pcSetup) 단계가 저장 전
   assert.equal(steps.indexOf('pcSetup'), steps.indexOf('gitHooks') + 1);
   assert.ok(steps.indexOf('gitHooks') > 0);
 });
+
+test('새벽 루프에 제미나이 띄우기 약관 문장 확인(agyTerms) 단계가 pcSetup 바로 뒤에 있다(묶음 2-4)', () => {
+  const src = readFileSync(new URL('../daily-loop.mjs', import.meta.url), 'utf8');
+  const steps = [...src.matchAll(/await step\('([^']+)'/g)].map((m) => m[1]);
+  assert.equal(steps.indexOf('agyTerms'), steps.indexOf('pcSetup') + 1);
+  assert.ok(steps.indexOf('pcSetup') > 0);
+});

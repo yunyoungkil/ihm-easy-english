@@ -822,3 +822,44 @@ test('runAgyConversation: 흐름을 한 줄씩 tracker에 넣고 끝나면 {code
     assert.deepEqual(killed, ['agy-x']);
   } finally { rmSync(dir, {recursive: true, force: true}); }
 });
+
+test('runReview 약관 지킴이(2-4): findAgy가 AGY_TERMS_BLOCKED를 던지면 종료 2·⛔ 로그·spawn 0번, 보통 오류면 종료 2·못 찾았습니다', async () => {
+  await withGemTmp(async (dir, logDir) => {
+    makeSlip(dir, [['design', 'ready'], ['implement', 'start']]);
+    const calls = [];
+    const logs = [];
+    const base = {
+      projectDir: dir, log: (s) => logs.push(s), logDir, now: NOW,
+      readTanksImpl: gemTanks(), readGeminiTank: gemRead, runCommandImpl: fakeRunCommand([]),
+      spawnImpl: fakeGeminiSpawn(gemLines(), calls),
+    };
+    const blockedCode = await runReview([SLIP_REL], {
+      ...base,
+      findAgy: async () => {
+        const err = new Error('공식 안내에서 허용 문장이 사라졌습니다');
+        err.code = 'AGY_TERMS_BLOCKED';
+        throw err;
+      },
+    });
+    assert.equal(blockedCode, 2);
+    assert.equal(calls.length, 0);
+    assert.match(logs.join('\n'), /⛔ 제미나이 띄우기 멈춤: 공식 안내에서 허용 문장이 사라졌습니다 — 다음 길:/);
+
+    logs.length = 0;
+    const errCode = await runReview([SLIP_REL], {
+      ...base,
+      findAgy: async () => { throw new Error('찾기 오류'); },
+    });
+    assert.equal(errCode, 2);
+    assert.equal(calls.length, 0);
+    assert.match(logs.join('\n'), /제미나이 명령줄\(agy\)을 못 찾았습니다\(찾기 오류\)\. 다음 길:/);
+
+    // defaultFindAgy 자체도 저장 상태가 ok: false(신선)면 AGY_TERMS_BLOCKED를 던진다
+    const {TERMS_STATE_REL} = await import('../agy-terms-watch.mjs');
+    const {defaultFindAgy} = await import('../review-run.mjs');
+    const statePath = join(dir, TERMS_STATE_REL);
+    mkdirSync(dirname(statePath), {recursive: true});
+    writeFileSync(statePath, JSON.stringify({checkedAt: new Date().toISOString(), ok: false, missing: ['calling it as a tool or subagent from another harness'], lastOkAt: null}), 'utf8');
+    await assert.rejects(() => defaultFindAgy({projectDir: dir}), (e) => e.code === 'AGY_TERMS_BLOCKED' && e.message.includes('사라졌습니다'));
+  });
+});

@@ -131,6 +131,16 @@ async function run() {
     saveSetupStatus(projectDir, status);
     return {pc: status.pc, bad: Object.entries(status.items).filter(([, v]) => !v.ok).map(([id]) => id)};
   });
+  // 제미나이 명령줄(agy -p) 화면 없이 띄우기 허용 문장이 공식 FAQ에 남아 있는지 매일 확인한다(2026-12-14 묶음 2-4).
+  await step('agyTerms', async () => {
+    const {checkTerms} = await import('./agy-terms-watch.mjs');
+    const r = await checkTerms({projectDir});
+    if (r.ok === false) {
+      throw new Error(`제미나이 띄우기 약관 문장이 공식 안내에서 사라짐(${(r.missing || []).join(' / ')}) — 검사·구현 띄우기를 멈췄습니다. 대표님 확인 필요`);
+    }
+    if (r.ok === null) return {ok: null, reason: r.reason, lastOkAt: r.lastOkAt};
+    return {ok: true, checkedAt: r.checkedAt};
+  });
 
   const prevLoop = readJson(join(dataDir, 'daily-loop.json'), {});
   const hubLedger = readJson(join(dataDir, 'competitor-hub-v2', 'ledger.json'), {});

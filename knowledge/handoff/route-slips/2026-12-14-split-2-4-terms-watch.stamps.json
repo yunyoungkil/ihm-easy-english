@@ -1,0 +1,29 @@
+{
+  "slip": "2026-12-14-split-2-4-terms-watch.md",
+  "stamps": [
+    {
+      "role": "design",
+      "step": "ready",
+      "app": "claude",
+      "family": "opus",
+      "effort": "xhigh",
+      "model": "claude-opus-5-5",
+      "session": "b7ff907d-5897-43b4-bdc5-877aa03535ec",
+      "at": "2026-12-14T00:18:01.462Z",
+      "via": "claude-hook"
+    },
+    {
+      "role": "implement",
+      "step": "start",
+      "app": "gemini",
+      "family": "hydrogen",
+      "effort": "high",
+      "model": "gemini-4-hydrogen-high",
+      "session": "a697fe82-1bc9-461d-a947-f2951bfb8793",
+      "at": "2026-12-14T00:20:16.581Z",
+      "via": "gemini-hook"
+    }
+  ],
+  "review": null,
+  "closed": null
+}

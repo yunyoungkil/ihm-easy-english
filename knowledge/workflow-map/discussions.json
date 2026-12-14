@@ -139,6 +139,11 @@
             "text": "2-1 검사도 제미나이로 끝(8.3분): 지적 5건 모두 채택해 고침(옛 도장으로 마감 막기·시험 실패 줄 넘기기·보조 에이전트 결과 파일 쓰기 막기·덮어쓰기 기록·한글 파일 이름). 고치다 노드 rmSync 한글 이름 프로세스 죽음을 찾아 메모(bug-20261214-2). 묶음 1·2-1·2-2 길 안내 모두 닫힘. 다음 계획 순서: 4-1 일부 시험 → 2-3(제미나이 구현 일꾼)",
             "by": "AI",
             "at": "2026-12-14T08:15:25+09:00"
+          },
+          {
+            "text": "12/14 진행: 묶음 1·2-2·2-1·4-1 일부·2-3·2-4 끝(각 실전 1회 이상). 묶음 3(한 창 지휘·안내판·경쟁 분석 나누기 합치기)은 이 논의의 득실 ⑥(과잉 구축 경계: 묶음 1·2로 1주 실측 뒤 묶음 3 범위를 다시 본다)대로 12/21까지 실제 쓰임(맡긴 일 기록 data/ai-split·구현 탓 지적 수·기다림 횟수)을 모은 뒤 범위를 정한다. 그동안 4-2(1주 실전)로 돌린다. 남은 확인: 클로드 검사 길 실전(클로드 주간 93%라 12/18 01시 뒤), 2-3 실전·2-4 길 안내 검사 2건이 그때 클로드 차례.",
+            "by": "AI",
+            "at": "2026-12-14T09:28:18+09:00"
           }
         ]
       }
@@ -351,6 +356,58 @@
         "verify": {
           "kind": "real",
           "evidence": "12/14 08:46·08:52 실제 npm run impl-run -- 2026-12-14-split-2-3-trial-write-lines.md 두 번: auto가 제미나이(클로드 주간 91%), Hydrogen High 대화 1.7·1.8분·거절 0, 있는 파일 고치기(edit_file) 4번·보고 파일 쓰기 성공(쓰기 허락이 고치기 도구도 덮음), 띄우는 쪽이 돌린 npm test 통과. 1번째는 구현 도장이 안 찍힘(명령줄 기록이 첫 글을 <USER_REQUEST>로 감쌈) → 문지기 5-3 고친 뒤 2번째(8d04f955) 구현 도장 gemini hydrogen high·종료 0·맡긴 일 split-20261214-085157-c405"
+        }
+      },
+      "split-2-4-terms-watch": {
+        "state": "active",
+        "note": "제미나이 명령줄(agy -p)을 화면 없이 띄우는 근거인 공식 FAQ 허용 문장 세 개를 새벽 루프(agyTerms 단계)가 매일 읽어 output/ai-split/terms-watch.json에 남긴다. 사라지면 새벽 루프 실패 단계로 지도 맨 위에 뜨고, 검사·구현 띄우기(review-run·impl-run)는 띄우기 직전 확인에서 멈춰 붙여 넣기 길을 안내한다. 못 읽은 날은 마지막 확인이 7일 안이면 그대로 띄운다. 블로그·경쟁 분석의 agy 호출은 이번 범위 밖.",
+        "wiredIn": [
+          {
+            "path": "scripts/agy-terms-watch.mjs",
+            "has": "export async function ensureTermsOk("
+          },
+          {
+            "path": "scripts/review-run.mjs",
+            "has": "err.code = 'AGY_TERMS_BLOCKED'"
+          },
+          {
+            "path": "scripts/impl-run.mjs",
+            "has": "e?.code === 'AGY_TERMS_BLOCKED'"
+          },
+          {
+            "path": "scripts/daily-loop.mjs",
+            "has": "await step('agyTerms'"
+          },
+          {
+            "path": "scripts/workflow-map.mjs",
+            "has": "key: 'agyTerms'"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/agy-terms-watch.test.mjs",
+              "has": "ensureTermsOk ⑥"
+            },
+            {
+              "path": "scripts/tests/review-run.test.mjs",
+              "has": "runReview 약관 지킴이(2-4)"
+            },
+            {
+              "path": "scripts/tests/impl-run.test.mjs",
+              "has": "runImpl 약관 지킴이(2-4)"
+            },
+            {
+              "path": "scripts/tests/daily-loop.test.mjs",
+              "has": "agyTerms"
+            }
+          ]
+        },
+        "stageBodyNone": "S_REVIEW 단계 절차는 그대로이고, 새벽 루프에 확인 단계 하나와 띄우기 직전 확인이 늘었다(스크립트·검사 목록·매일 루프 표에 보임)",
+        "verify": {
+          "kind": "real",
+          "evidence": "12/14 09:27 실제 node scripts/agy-terms-watch.mjs --check → \"있음\"·상태 파일 생김(종료 0), 이어서 review-run --dry-run --engine=gemini가 약관 확인을 지나 agy 띄우기 직전까지 감. 구현은 제미나이 Hydrogen High가 화면 없이(impl-run 2번째 실전, 대화 a697fe82 2.9분·파일 쓰기 11번·거절 0) — 첫 시험 실패 3건은 메인이 길 안내에 옮겨 적은 마크다운 링크가 지식 문서 깨진 링크로 잡힌 것이라 일꾼이 ④대로 멈춤 보고, 메인이 링크 꼴을 풀어 관련 시험 121개 통과"
         }
       }
     }

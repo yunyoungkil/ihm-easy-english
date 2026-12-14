@@ -20,6 +20,7 @@ import {basename, dirname, isAbsolute, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {SLIP_DIR, buildHandoffText, readStamps, recordReview, resolveSlip, slipStatus, stampsPathOf} from './route-slip.mjs';
 import {loadTiers} from './model-stamp.mjs';
+import {ensureTermsOk} from './agy-terms-watch.mjs';
 import {kstShort, parseClaudeTank, pickEngine, readAgyTank, readTanks, recordDelegationRun, updateTankCache} from './ai-split.mjs';
 
 const REPO_DIR = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -490,7 +491,17 @@ async function runGeminiReview(ctx) {
   const {projectDir, log, spawnImpl, findAgy, logDir, tiers, slip, slipRel, reviewRel, stampsRel, implementer, tanksBefore, ruleEngine, why, dryRun, readGeminiTank, runCommandImpl, revertImpl, now} = ctx;
   const limitMs = ctx.timeoutMs ?? GEMINI_NODE_TIMEOUT_MS;
   const inputRel = slipRel.replace(/\.md$/, '.review-input.md');
-  const exe = await findAgy();
+  let exe;
+  try {
+    exe = await findAgy({projectDir});
+  } catch (e) {
+    if (e?.code === 'AGY_TERMS_BLOCKED') {
+      log(`⛔ 제미나이 띄우기 멈춤: ${e.message} — ${NEXT_ROAD(slipRel)}`);
+      return 2;
+    }
+    log(`제미나이 명령줄(agy)을 못 찾았습니다(${short(e?.message, 160)}). ${NEXT_ROAD(slipRel)}`);
+    return 2;
+  }
   if (!exe) { log(`제미나이 명령줄(agy)을 못 찾았습니다. ${NEXT_ROAD(slipRel)}`); return 2; }
   const prompt = buildGeminiReviewPrompt({slipRel, tiers, inputRel});
   log(`검사 대화를 띄웁니다: ${slipRel} · 제미나이 Neon · XHigh(명령 없이) · 모델 ${GEMINI_REVIEW_MODEL}`);
@@ -629,7 +640,13 @@ export async function runReview(argv, {
   return runClaudeReview({...ctx, spawnImpl, findExe, logDir});
 }
 
-export async function defaultFindAgy() {
+export async function defaultFindAgy({projectDir = REPO_DIR} = {}) {
+  const terms = await ensureTermsOk({projectDir});
+  if (!terms.ok) {
+    const err = new Error(terms.reason);
+    err.code = 'AGY_TERMS_BLOCKED';
+    throw err;
+  }
   return (await import('./blog/write-tech-post.mjs')).resolveAgyExe();
 }
 

@@ -163,7 +163,17 @@ export async function runImpl(argv, {
   const implRel = implRelOf(slipRel);
   const implAbs = join(projectDir, implRel);
   const absPaths = [...files, implRel].map((rel) => resolve(projectDir, rel));
-  const exe = await findAgy();
+  let exe;
+  try {
+    exe = await findAgy({projectDir});
+  } catch (e) {
+    if (e?.code === 'AGY_TERMS_BLOCKED') {
+      log(`⛔ 제미나이 띄우기 멈춤: ${e.message} — ${NEXT_ROAD(slipRel)}`);
+      return 2;
+    }
+    log(`제미나이 명령줄(agy)을 못 찾았습니다(${short(e?.message, 160)}). ${NEXT_ROAD(slipRel)}`);
+    return 2;
+  }
   if (!exe) { log(`제미나이 명령줄(agy)을 못 찾았습니다. ${NEXT_ROAD(slipRel)}`); return 2; }
   const limitMs = timeoutMs ?? IMPL_TIMEOUT_MS;
   const firstPrompt = buildGeminiImplPrompt({slipRel, implRel, files});

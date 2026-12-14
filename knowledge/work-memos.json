@@ -3290,6 +3290,30 @@
           "at": "2026-12-14T08:15:05+09:00"
         }
       ]
+    },
+    {
+      "id": "feature-20261214-1",
+      "kind": "feature",
+      "title": "블로그·경쟁 분석이 부르는 제미나이 명령줄에도 약관 문장 확인을 걸지",
+      "detail": "2-4 약관 지킴이는 검사·구현 띄우기(review-run·impl-run)만 막는다. write-tech-post·hero-image·reader-review·pillar2 경쟁 분석도 agy를 부르지만 이번 범위 밖으로 둠",
+      "stageIds": [
+        "S_REVIEW"
+      ],
+      "createdAt": "2026-12-14T09:28:34+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "discussion",
+      "comments": [
+        {
+          "text": "그쪽은 무인 새벽 작업이라 막으면 발행이 멈춘다. 약관 문장이 실제로 사라지는 날 한 번에 묶을지, 지금 같은 확인을 걸지는 4-2 1주 실전 뒤 논의에서 정한다(짐작 10~20분)",
+          "by": "AI",
+          "at": "2026-12-14T09:28:34+09:00"
+        }
+      ]
     }
   ],
   "todoComments": {
@@ -5125,6 +5149,22 @@
         90
       ],
       "startedAt": "2026-12-14T08:24:58+09:00",
+      "endedAt": "2026-12-14T09:18:07+09:00",
+      "actualMin": 53,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
+    },
+    {
+      "id": "time-20261214-8",
+      "task": "2-4 약관 지킴이(제미나이 구현+메인 대조+커밋)",
+      "estimateMin": [
+        30,
+        70
+      ],
+      "startedAt": "2026-12-14T09:18:07+09:00",
       "endedAt": null,
       "actualMin": null,
       "memoId": "",

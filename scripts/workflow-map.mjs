@@ -957,6 +957,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/review-run.mjs', label: '검사 대화를 메인이 화면 없이 띄우기 — 덜 쓴 쪽(구현 반대 회사): 클로드 Opus 엑스트라 높음 / 제미나이 Neon XHigh 명령 없이(npm run review-run, 12/14)'},
       {path: 'scripts/impl-run.mjs', label: '제미나이 구현 일꾼을 메인이 화면 없이 띄우기 — 명령 없이·바꿀 파일만 쓰기·시험은 띄우는 쪽이 돌리고 고쳐 쓰기 1번(npm run impl-run, 12/14 묶음 2-3)'},
       {path: 'scripts/ai-split.mjs', label: '두 통(클로드·제미나이) 남은 양 읽기·덜 쓴 쪽에 맡기는 규칙·맡긴 일 기록(npm run split, 묶음 1)'},
+      {path: 'scripts/agy-terms-watch.mjs', label: '제미나이 띄우기 약관 문장 매일 확인 — 공식 FAQ에서 사라지면 검사·구현 띄우기 멈춤(묶음 2-4)'},
       {path: 'scripts/model-gate.mjs', label: '모델·강도 문지기 훅(길 안내 도장·기준 미달 막기·안내판)'},
       {path: 'scripts/report-check.mjs', label: '답이 끝날 때 브리핑·작업 보고 틀 검사 훅(빠진 것만 한 번 되돌림)'},
       {path: 'scripts/agy-compact-watch.mjs', label: '제미나이 대화 압축 흔적을 알아채 열린 메모·하던 일 쪽지 다시 넣는 훅(묶음 2-2)'},
@@ -980,6 +981,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       '제미나이 검사 띄우기: 명령 막기·결과 파일 쓰기 때 검사 도장·첫 줄로 마감·밖 파일 되돌리기 시험(review-run.test.mjs·model-gate.test.mjs)',
       '제미나이 구현 일꾼: 바꿀 파일만 쓰기·파일 쓰기 때 구현 도장·시험은 띄우는 쪽·고쳐 쓰기 1번 시험(impl-run.test.mjs·model-gate.test.mjs)',
       '14일 주기 위키 정리 도래 확인',
+      '제미나이 명령줄 띄우기 허용 문장(공식 FAQ) 매일 확인·사라지면 띄우기 멈춤(agy-terms-watch.test.mjs)',
     ],
   },
 ]);
@@ -1118,6 +1120,7 @@ export const DAILY_LOOP_STEPS = Object.freeze([
   {key: 'server', label: '대시보드 서버 켜기', script: 'scripts/youtube-analytics-server.mjs', stages: ['Y1'], outputs: []},
   {key: 'gitHooks', label: '저장 전 자동 검사 연결', script: 'scripts/ensure-git-hooks.mjs', stages: ['S_REVIEW'], outputs: []},
   {key: 'pcSetup', label: 'PC별 AI 개인 설정·훅 점검', script: 'scripts/pc-setup.mjs', stages: ['S_REVIEW'], outputs: []},
+  {key: 'agyTerms', label: '제미나이 띄우기 약관 문장 확인', script: 'scripts/agy-terms-watch.mjs', stages: ['S_REVIEW'], outputs: []},
   {key: 'sync', label: '유튜브 성과 동기화 · 7일 판정', script: 'scripts/youtube-analytics-server.mjs', stages: ['Y1', 'Y6'], outputs: [
     {path: 'data/youtube/analytics-latest.json', maxAgeHours: LIMITS.syncHours, cadence: '매일'},
     {path: 'data/youtube/catalog.json', maxAgeHours: LIMITS.syncHours, cadence: '매일'},

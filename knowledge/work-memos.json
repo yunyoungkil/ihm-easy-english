@@ -3211,9 +3211,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "source": "auto-test:daily-loop",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-15T01:14:37+09:00",
+      "evidence": "매일 자동 루프(2026-12-14T16:14:37.120Z) 단계 [codePull, workflowMap, tests] 전원 성공 자동 확인",
       "checkOn": "2026-12-15",
       "route": "now",
       "comments": [
@@ -3304,9 +3304,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "source": "auto-test:session-hook",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-15T01:14:37+09:00",
+      "evidence": "세션 시작 훅(claude, 2026-12-14T16:01:32.162Z) 1.92초 정상 응답 자동 확인",
       "checkOn": "2026-12-15",
       "route": "now",
       "comments": [
@@ -4062,6 +4062,30 @@
           "text": "읽기 실패 시 덮어쓰지 않고 멈추게, 저장은 임시 파일→이름 바꾸기로 고치고, 어제 저장본+오늘 새 값으로 23개 복구. 시험 1개 추가.",
           "by": "AI",
           "at": "2026-12-15T01:06:38+09:00"
+        }
+      ]
+    },
+    {
+      "id": "bug-20261215-3",
+      "kind": "bug",
+      "title": "검증된 시청자 고민 질문도 105건인데 20개 정도 만 보임",
+      "detail": "키워드·경쟁 허브 탭 맨 아래 시청자 고민 칸이 앞 12건만 잘라 보여 줌(slice(0,12))",
+      "stageIds": [
+        "Y1"
+      ],
+      "createdAt": "2026-12-15T01:12:35+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "done",
+      "doneAt": "2026-12-15T01:12:48+09:00",
+      "evidence": "브라우저 1400px·400px: 제목 105건, 칸 105개, 넘친 칸 0, 가로 넘침 없음 · test-client-syntax ALL CLIENT TABS AND FUNCTIONS VERIFIED",
+      "route": "now",
+      "comments": [
+        {
+          "text": "전부 보이게(많이 나온 순, 높이 360px 상자 안에서 내려 보기)로 고침",
+          "by": "AI",
+          "at": "2026-12-15T01:12:35+09:00"
         }
       ]
     }

@@ -1,0 +1,157 @@
+{
+  "videoId": "jwq83aRk0oI",
+  "matchedKeyword": "",
+  "sourceTag": "조사탭-쇼츠-키워드",
+  "analysisModels": [
+    "claude-sonnet-5-5-low"
+  ],
+  "transcriptSource": "youtube",
+  "collectedVia": [
+    "인사이트 조사탭"
+  ],
+  "studioFoldsHint": 60,
+  "format": "쇼츠",
+  "title": "다 아는 단어라고? 막상 쓰려면 틀리는 필수 영어 #영어회화 #여행영어 #영어공부",
+  "channelId": "UCcuABkqjvQgohHjndvx-VSA",
+  "channelTitle": "유캔스픽 (초보탈출&기초&생활영어)",
+  "publishedAt": "2026-08-23T01:00:26Z",
+  "durationSec": 21,
+  "stats": {
+    "viewCount": 301368,
+    "likeCount": 3251,
+    "commentCount": 10
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-12T07:27:31.022Z",
+    "outlierRatio": 60,
+    "ratioDenominator": 28751,
+    "ratioPeerCount": 21,
+    "ratioStatus": "ok",
+    "ratioReason": null,
+    "ratioSource": "유튜브 스튜디오",
+    "computedRatio": 10.48
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 5,
+    "keptCount": 2,
+    "droppedByRule": {
+      "ownerOrLink": 0,
+      "praiseOrEmoji": 0,
+      "commercialInquiry": 0,
+      "techComplaint": 0,
+      "tooShort": 3
+    }
+  },
+  "quoteVerification": {
+    "total": 17,
+    "verified": 17,
+    "dropped": 0,
+    "passRate": 100
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "자신감 역공형 질문 + 오답 불안 자극 (아는데 틀린다는 반전)",
+        "why": "'다 아는 단어'라는 자신감을 먼저 건드린 뒤 '막상 쓰려면 틀리는'이라는 반전으로 자기 실력에 대한 불안과 호기심을 만든다. 시청자는 정말 아는지 확인하고 싶어 클릭하고, 21초 쇼츠라 부담 없이 바로 테스트해 볼 수 있다.",
+        "quote": "다 아는 단어라고? 막상 쓰려면 틀리는 필수 영어"
+      },
+      "descriptionPattern": {
+        "structure": "공감 후킹(헷갈렸던 경험) → 해결 키워드(뉘앙스 차이) → 학습 방법(한글 발음 따라 말하기) → 효과 약속(매일 1분) → 구독·좋아요·알림 CTA → 감사 인사 → 해시태그. 문장마다 이모지를 붙여 가독성을 높인 구조.",
+        "tags": [
+          "#영어회화",
+          "#여행영어",
+          "#영어공부",
+          "#영어단어",
+          "#기초영어회화",
+          "#영어발음"
+        ],
+        "quote": "매번 쓰면서도 헷갈렸던 영어 단어들!"
+      },
+      "synergy": "제목의 '알지만 틀린다'는 불안을 설명란이 '매번 헷갈렸던' 공감으로 이어받고, 뉘앙스 차이와 한글 발음이라는 해결책, 매일 1분이라는 낮은 진입장벽으로 마무리한다. 짧은 쇼츠 길이와 1분 투자 약속이 맞물려 반복 시청과 구독 전환을 유도한다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "초반 3초 훅: 부사 하나를 짧게 던지며 시작",
+        "quote": "Actually."
+      },
+      "curiosityOpenClose": {
+        "what": "호기심 열기/해소: 부사를 제시한 뒤 반복으로 확인",
+        "quote": "Probably."
+      },
+      "causality": {
+        "what": "인과 연결: 명시적 인과 표현은 없고 부사가 순서대로 나열됨",
+        "quote": "Definitely."
+      },
+      "openLoops": [
+        {
+          "what": "오픈 루프: 어떤 부사가 이어질지 궁금하게 만드는 연속 나열",
+          "quote": "Exactly."
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "전환/변주: 부사가 바뀌며 리듬 전환",
+          "quote": "Definitely."
+        }
+      ],
+      "viewerActions": [
+        {
+          "what": "시청자 행동 유도: 따라 말하기(쉐도잉) 유도 구조의 반복",
+          "quote": "Really."
+        }
+      ],
+      "evidenceOrAnalogy": {
+        "what": "비유·증거: 별도 비유 없이 단어 반복 자체가 예시 역할",
+        "quote": "Exactly."
+      },
+      "speechAndPacing": {
+        "what": "말투·호흡 리듬: 한 단어씩 끊어 두 번씩 반복하는 짧은 호흡",
+        "quote": "Actually. >> Actually."
+      },
+      "endingPayoff": {
+        "what": "마무리 회수: 마지막 단어를 반복하며 마무리",
+        "quote": "Really. >> Really."
+      }
+    },
+    "comments": {
+      "resonated": [
+        {
+          "point": "비슷한 뜻의 강조 부사들(In fact, Maybe, Certainly, Exactly, Truly)을 한 줄로 정리해 공유하고 싶어함",
+          "quote": "In Fact? Maybe? Certainly., Exactly, Truly"
+        },
+        {
+          "point": "영어로 국제 회화가 가능하다는 점에 관심과 공감을 보임",
+          "quote": "박근혜 영어로 국제 회화가 가능 하다, ......."
+        }
+      ],
+      "painPoints": [],
+      "unanswered": [],
+      "rawVocabulary": [
+        {
+          "word": "In Fact? Maybe? Certainly., Exactly, Truly",
+          "quote": "In Fact? Maybe? Certainly., Exactly, Truly"
+        },
+        {
+          "word": "국제 회화가 가능 하다",
+          "quote": "박근혜 영어로 국제 회화가 가능 하다, ......."
+        }
+      ],
+      "sceneToCommentLinks": [
+        {
+          "cause": "영상에서 확신·강조를 나타내는 부사 표현들을 소개한 장면",
+          "reaction": "시청자가 핵심 표현을 물음표와 함께 나열하며 정리함",
+          "quote": "In Fact? Maybe? Certainly., Exactly, Truly"
+        },
+        {
+          "cause": "영상에서 영어 회화 사례나 인물의 영어 구사를 언급한 장면",
+          "reaction": "시청자가 국제 회화가 가능하다고 말하며 말줄임표로 여운을 남김",
+          "quote": "박근혜 영어로 국제 회화가 가능 하다, ......."
+        }
+      ]
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-12T07:27:31.022Z"
+}

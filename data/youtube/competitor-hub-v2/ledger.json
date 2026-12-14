@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T02:28:15.879Z",
+  "updatedAt": "2026-12-14T02:49:04.425Z",
   "entries": {
     "p_7llCpMpC0": {
       "status": "analyzed",
@@ -1823,6 +1823,16 @@
       "outlierRatio": 60,
       "adTier": "clean",
       "analyzedAt": "2026-12-12T07:27:31.022Z"
+    },
+    "atQ-lgDDnlw": {
+      "status": "excluded-non-edu",
+      "format": "롱폼",
+      "reason": "유아·어린이 영어동요·파닉스송 제외(3060 성인 대상 아님)",
+      "checkedAt": "2026-12-14T02:49:04.425Z",
+      "trendMaterial": true,
+      "title": "50대~80대 환영!  저절로 외워지는~  | 왕초보 100문장 | 2시간 | Basic English |",
+      "channelTitle": "Goblin English 도깨비영어",
+      "viewCount": 15491
     }
   },
   "channelDefense": {

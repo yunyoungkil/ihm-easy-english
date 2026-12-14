@@ -1,0 +1,220 @@
+{
+  "videoId": "kjGVKgPqruI",
+  "matchedKeyword": "",
+  "sourceTag": "조사탭-쇼츠-실적우수",
+  "analysisModels": [
+    "gemini-4-hydrogen-high",
+    "gemini-4-neon-high"
+  ],
+  "transcriptSource": "youtube",
+  "collectedVia": [
+    "인사이트 조사탭"
+  ],
+  "studioFoldsHint": 17,
+  "format": "쇼츠",
+  "title": "입국심사 영어회화, 5문장만 기억하세요",
+  "channelId": "UC53Xn-yXH33HsrjRmJOOP6Q",
+  "channelTitle": "밀가루쌤영어",
+  "publishedAt": "2026-09-15T12:00:14Z",
+  "durationSec": 41,
+  "stats": {
+    "viewCount": 153039,
+    "likeCount": 2408,
+    "commentCount": 15
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-11T05:14:07.577Z",
+    "outlierRatio": 17,
+    "ratioDenominator": 4661,
+    "ratioPeerCount": 21,
+    "ratioStatus": "ok",
+    "ratioReason": null,
+    "ratioSource": "유튜브 스튜디오",
+    "computedRatio": 32.83
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 9,
+    "keptCount": 5,
+    "droppedByRule": {
+      "ownerOrLink": 1,
+      "praiseOrEmoji": 3,
+      "commercialInquiry": 0,
+      "techComplaint": 0,
+      "tooShort": 0
+    }
+  },
+  "quoteVerification": {
+    "total": 28,
+    "verified": 28,
+    "dropped": 0,
+    "passRate": 100
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "구체적 고긴장 상황 제시('입국심사 영어회화') + 숫자 제한형 최소 부담 약속('5문장만 기억하세요')",
+        "why": "해외여행 시 마주치는 입국심사에 대한 실전 불안감을 자극하는 동시에, '5문장만'이라는 한정된 숫자 표현으로 학습 부담을 낮춰 41초 쇼츠를 가볍게 클릭하고 끝까지 보게 만드는 심리를 공략한다.",
+        "quote": "입국심사 영어회화, 5문장만 기억하세요"
+      },
+      "descriptionPattern": {
+        "structure": "도입 요약(자주 듣는 질문·표현 5개 및 4가지 핵심 상황 제시) → 해시태그 3개 → 자사 학습지·전화상담·신간 도서 전환 링크 → 구독·이메일·멤버십 후원 안내",
+        "tags": [
+          "#입국심사영어",
+          "#해외여행영어",
+          "#여행영어"
+        ],
+        "quote": "여행 목적, 체류 기간, 숙소, 귀국 티켓까지 이것만 알면 훨씬 덜 당황합니다."
+      },
+      "synergy": "제목에서 '5문장만 기억하라'며 분량 부담을 최소화해 클릭을 끌어내면, 설명란이 곧바로 여행 목적·체류 기간·숙소·귀국 티켓이라는 구체적 대비 항목을 제시해 실용적 확신을 보강한다. 짧은 쇼츠로 핵심 효용을 빠르게 전달한 뒤, 하단의 학습지·도서·멤버십 링크로 자연스럽게 유입을 유도하는 구조다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "입국 심사에서의 긴장감을 신체 반응으로 즉각 공감시켜 시선을 붙잡고, 이어서 핵심 질문이 다섯 개뿐이라며 학습 부담을 바로 낮춤",
+        "quote": "입국 심사 심장 뛰죠. 사실 물어보는 건이 다섯 개가 전부예요."
+      },
+      "curiosityOpenClose": {
+        "what": "물어보는 질문이 다섯 개가 전부라는 선언으로 호기심을 연 뒤, 첫 번째 질문인 방문 목적의 영어 질문과 초간단 답변을 즉시 제시하며 순차적으로 해소함",
+        "quote": "사실 물어보는 건이 다섯 개가 전부예요. 방문 목적이 뭐죠? What the purpose of your visit? 관광이요? Tourism."
+      },
+      "causality": {
+        "what": "입국 심사가 긴장된다는 문제 상황을 던진 뒤, 실제 질문은 다섯 개뿐이라는 근거를 연결해 이 다섯 가지만 익히면 된다는 시청 동기를 형성함",
+        "quote": "입국 심사 심장 뛰죠. 사실 물어보는 건이 다섯 개가 전부예요."
+      },
+      "openLoops": [
+        {
+          "what": "질문이 다섯 개라고 못 박아 시청자가 다섯 번째 항목까지 끝까지 확인하도록 붙잡는 메인 오픈 루프",
+          "quote": "사실 물어보는 건이 다섯 개가 전부예요."
+        },
+        {
+          "what": "순번과 질문을 먼저 제시해 이어질 영어 표현과 답변을 기다리게 만드는 항목별 루프",
+          "quote": "두 번째. 얼마나 머무르세요?"
+        },
+        {
+          "what": "한국어·영어 질문을 연달아 던져 시청자가 답변을 떠올린 직후 정답을 확인하게 하는 마이크로 루프",
+          "quote": "네 번째 돌아가는 표 있어요? Do you have a return ticket?"
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "도입부의 공감·안심 설명에서 곧바로 실전 입국 심사 Q&A 롤플레이 형식으로 전환함",
+          "quote": "방문 목적이 뭐죠? What the purpose of your visit? 관광이요? Tourism."
+        },
+        {
+          "what": "순번 표지('두 번째.', '세 번째', '네 번째')를 넣어 숏폼 템포를 구분하고 집중력을 환기함",
+          "quote": "두 번째. 얼마나 머무르세요?"
+        },
+        {
+          "what": "앞선 네 항목과 달리 순번 안내와 한국어 질문 번역을 생략하고 영어 질문을 바로 던져 실전 돌발 상황처럼 리듬을 변주함",
+          "quote": "Are you traveling alone? 가족이랑요? with my family"
+        }
+      ],
+      "viewerActions": [
+        {
+          "what": "명시적인 구독·좋아요·저장 CTA는 없으며, 공감형 물음으로 시청자의 내적 동의와 몰입을 유도함",
+          "quote": "입국 심사 심장 뛰죠."
+        },
+        {
+          "what": "한국어 답변을 의문형으로 먼저 제시하고 짧은 영어 단어로 받아쳐 시청자가 머릿속으로 따라 말하게 유도함",
+          "quote": "관광이요? Tourism."
+        },
+        {
+          "what": "마지막에 한국어 해석 없이 영어 질문을 직접 건네 시청자가 실제 상황에 답하는 듯한 즉각 반응을 끌어냄",
+          "quote": "Are you traveling alone? 가족이랑요? with my family"
+        }
+      ],
+      "evidenceOrAnalogy": {
+        "what": "입국 심사의 압박감을 '심장 뛰죠'라는 직관적 신체 반응 표현으로 생생하게 비유하고, 필수 질문을 '다섯 개가 전부'로 수치화해 실용성과 단순성의 근거를 제시함",
+        "quote": "입국 심사 심장 뛰죠. 사실 물어보는 건이 다섯 개가 전부예요."
+      },
+      "speechAndPacing": {
+        "what": "친근한 구어체 해요체('~죠', '~요?')와 짧은 호흡으로 속도감을 유지하며, '한국어 질문 → 영어 질문 → 한국어 답 → 짧은 영어 답'의 규칙적 반복 리듬으로 전달함",
+        "quote": "세 번째 어디서 묵으세요? Where are you staying? ABC 호텔 Hotel이요? at ABC Hotel."
+      },
+      "endingPayoff": {
+        "what": "도입부에서 예고한 다섯 가지 질문 중 마지막 동행 여부 질문과 짧은 답변('with my family')으로 군더더기 없이 5개 구성을 완결하며 회수함",
+        "quote": "Are you traveling alone? 가족이랑요? with my family"
+      }
+    },
+    "comments": {
+      "resonated": [
+        {
+          "point": "입국심사 핵심 질문 세트(방문 목적·체류 기간·숙소·귀국 티켓·동행 여부)를 직접 따라 적으며 복습하고 호응함",
+          "quote": "What's the purpose of your visit? How long will you stay? Where are you staying? Do you have return ticket? Are you traveling alone?🎉"
+        },
+        {
+          "point": "입국심사 대표 질문 문장을 그대로 인용하며 긍정적으로 공감·복습함",
+          "quote": "What's the purpose of your visit?😊"
+        }
+      ],
+      "painPoints": [
+        {
+          "pain": "입국 관련 서류나 댓글·학습 내용 작성 시 전부 영어로 써야 하는지 한국어로 써도 되는지 기준이 헷갈림",
+          "quote": "다영어로 써야하나요 한국어로쓸까요"
+        },
+        {
+          "pain": "입국심사 현장에서 말을 길게 하면 티켓을 뺏기고 옆에서 대기해야 할 수 있다는 실전 긴장감과 단답 대처의 필요성",
+          "quote": "입국심사 할때 쓸대없이 지꺼리면 티켓 뺏고 옆에서 기다리라고해요 단답으로 대답해야해요 ㅋ"
+        }
+      ],
+      "unanswered": [
+        {
+          "question": "전부 영어로 작성해야 하는지 한국어로 작성해도 되는지에 대한 질문",
+          "quote": "다영어로 써야하나요 한국어로쓸까요"
+        }
+      ],
+      "rawVocabulary": [
+        {
+          "word": "단답",
+          "quote": "입국심사 할때 쓸대없이 지꺼리면 티켓 뺏고 옆에서 기다리라고해요 단답으로 대답해야해요 ㅋ"
+        },
+        {
+          "word": "티켓 뺏고",
+          "quote": "입국심사 할때 쓸대없이 지꺼리면 티켓 뺏고 옆에서 기다리라고해요 단답으로 대답해야해요 ㅋ"
+        },
+        {
+          "word": "Mucha gracias",
+          "quote": "Mucha gracias"
+        }
+      ],
+      "sceneToCommentLinks": [
+        {
+          "cause": "영상에서 입국심사 시 자주 나오는 5가지 핵심 질문을 제시·연습한 장면",
+          "reaction": "시청자가 영상에 나온 5개 질문 문장을 댓글로 그대로 정리하며 복습함",
+          "quote": "What's the purpose of your visit? How long will you stay? Where are you staying? Do you have return ticket? Are you traveling alone?🎉"
+        },
+        {
+          "cause": "영상에서 입국심사 기본 질문 표현(\"What's the purpose of your visit?\")을 강조한 장면",
+          "reaction": "시청자가 핵심 문장을 그대로 따라 적고 이모지로 호응함",
+          "quote": "What's the purpose of your visit?😊"
+        },
+        {
+          "cause": "영상에서 입국심사 대화 및 응답 방식을 다룬 설명",
+          "reaction": "시청자가 실제 입국심사에서는 길게 말하지 말고 단답으로 대답해야 한다는 경험담을 덧붙임",
+          "quote": "입국심사 할때 쓸대없이 지꺼리면 티켓 뺏고 옆에서 기다리라고해요 단답으로 대답해야해요 ㅋ"
+        }
+      ]
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-11T05:14:07.577Z",
+  "studioSnapshots": {
+    "first": {
+      "date": "2026-12-12",
+      "views": 150000,
+      "viewsText": "15만회",
+      "multiplier": 17,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-실적우수"
+    },
+    "latest": {
+      "date": "2026-12-12",
+      "views": 150000,
+      "viewsText": "15만회",
+      "multiplier": 17,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-실적우수"
+    }
+  }
+}

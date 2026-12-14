@@ -1,0 +1,230 @@
+{
+  "videoId": "Wn-8gUliMWs",
+  "matchedKeyword": "",
+  "sourceTag": "조사탭-쇼츠-실적우수",
+  "analysisModels": [
+    "gemini-4-hydrogen-high",
+    "claude-sonnet-5-5-low"
+  ],
+  "transcriptSource": "youtube",
+  "collectedVia": [
+    "인사이트 조사탭"
+  ],
+  "studioFoldsHint": 48,
+  "format": "쇼츠",
+  "title": "영국 영어 튀어나오자 통역해 주는 맷 데이먼",
+  "channelId": "UCb03evRG2G_XGa0fk-x8_DA",
+  "channelTitle": "꾸르집",
+  "publishedAt": "2026-10-17T00:00:24Z",
+  "durationSec": 26,
+  "stats": {
+    "viewCount": 392903,
+    "likeCount": 1544,
+    "commentCount": 20
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-11T03:00:59.068Z",
+    "outlierRatio": 48,
+    "ratioDenominator": 1690.5,
+    "ratioPeerCount": 12,
+    "ratioStatus": "ok",
+    "ratioReason": null,
+    "ratioSource": "유튜브 스튜디오",
+    "computedRatio": 232.42
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 9,
+    "keptCount": 9,
+    "droppedByRule": {
+      "ownerOrLink": 0,
+      "praiseOrEmoji": 0,
+      "commercialInquiry": 0,
+      "techComplaint": 0,
+      "tooShort": 0
+    }
+  },
+  "quoteVerification": {
+    "total": 34,
+    "verified": 34,
+    "dropped": 0,
+    "passRate": 100
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "셀럽 실명(맷 데이먼)과 '영국 영어 ↔ 통역'이라는 의외의 상황 대비, 즉각적 현장감을 주는 구어체('튀어나오자')를 결합한 호기심 유발형 훅",
+        "why": "같은 영어권임에도 미국 배우 맷 데이먼이 영국 영어를 '통역'해 준다는 유머러스한 의외성과 '누가 영국 영어를 했는지'에 대한 정보 격차를 자극해 클릭을 유도하고, 학습/강의 냄새를 배제해 쇼츠 시청 진입 장벽을 낮춘다.",
+        "quote": "영국 영어 튀어나오자 통역해 주는 맷 데이먼"
+      },
+      "descriptionPattern": {
+        "structure": "최상단 해시태그 3개 배치 → 제목 문구 그대로 반복(검색 키워드 재강조) → 공백 후 이모지(📁)를 활용한 채널 소개 및 '교과서 영어 vs 셀럽 인터뷰 진짜 영어' 대비·한영 자막/핵심 표현 혜택 안내 고정 템플릿",
+        "tags": [
+          "#영어회화",
+          "#톰홀랜드",
+          "#맷데이먼"
+        ],
+        "quote": "교과서에 나오는 딱딱한 영어가 아닌, 영어를 유창하게 구사하는 국내 연예인과 해외 셀럽들의 실제 인터뷰를 통해 '진짜 영어'를 배웁니다."
+      },
+      "synergy": "제목에서 가려 둔 영국 영어의 화자를 설명란 첫 줄 해시태그(#톰홀랜드)로 보완해 팬덤·검색 유입을 확보하면서도 제목의 궁금증을 해치지 않는다. 또한 제목의 가벼운 예능·인터뷰 톤을 설명란의 '진짜 영어·한영 자막·핵심 표현' 학습 메시지로 이어 붙여 26초 쇼츠의 높은 도달(48배)을 영어 학습 채널 인지도와 구독 전환으로 연결한다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "피자를 직접 먹으면서 늘 피자 커터를 사야겠다고 혼잣말하는 일상적 도입으로 공감과 궁금증을 여는 초반 3초 훅",
+        "quote": "That's good. Always say to myself I should buy a pizza cutter."
+      },
+      "curiosityOpenClose": {
+        "what": "집에서 피자를 만들지 않는데 왜 커터가 필요한지 의문을 열고, 런던 배달 피자는 전혀 잘라주지 않는다는 설명과 상대의 질문·답변으로 호기심을 해소",
+        "quote": "Not that I make pizza at home, but where I get my pizza from in London if I get it delivered, they don't cut the pizza. >> cut it all the way? >> They don't cut"
+      },
+      "causality": {
+        "what": "런던에서 배달 주문하면 피자를 아예 자르지 않고 보내주기 때문에 매번 커터를 사야겠다고 다짐하게 되는 명확한 인과 연결",
+        "quote": "if I get it delivered, they don't cut the pizza. >> cut it all the way? >> They don't cut it at all. Every time I'm like, just go out and buy a pizza cutter."
+      },
+      "openLoops": [
+        {
+          "what": "집에서 피자를 만들지도 않는데 피자 커터가 필요한 이유를 궁금하게 만드는 초반 오픈 루프",
+          "quote": "Not that I make pizza at home, but where I get my pizza from in London if I get it delivered, they don't cut the pizza."
+        },
+        {
+          "what": "영국식 표현 'chuffed'를 먼저 던져 시청자가 의미를 궁금해하게 만드는 영어 교육용 오픈 루프",
+          "quote": "I'm actually chuffed."
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "피자 커터 경험담을 이어가려다('So') 상대가 피자를 8조각으로 자르는 장면을 포착하며 화제와 시선을 전환하고 배경 음악이 들어가는 변주",
+          "quote": "So >> You're going more than you're going [music] you're going eight pieces, huh?"
+        },
+        {
+          "what": "자연스러운 피자 시식 감상에서 영국 영어 단어('chuffed')의 뜻을 즉석에서 해설하는 교육 포인트로의 전환",
+          "quote": "I'm actually chuffed. >> That's happy in English."
+        }
+      ],
+      "viewerActions": [
+        {
+          "what": "명시적 구독·좋아요 유도는 없으나, 피자를 8조각으로 자르는지 확인하는 구어적 질문('huh?')으로 시청자의 공감과 참여 반응을 유도",
+          "quote": "you're going eight pieces, huh?"
+        },
+        {
+          "what": "일상 대화 중 나온 영국식 표현 'chuffed' 직후 뜻을 짚어주어 시청자가 어휘를 인지하고 기억하도록 학습 행동을 유도",
+          "quote": "I'm actually chuffed. >> That's happy in English."
+        }
+      ],
+      "evidenceOrAnalogy": {
+        "what": "런던에서의 실제 배달 경험과 당시 매번 떠올린 속마음('just go out and buy a pizza cutter')을 구체적 사례로 제시해 상황의 설득력을 높임",
+        "quote": "where I get my pizza from in London if I get it delivered, they don't cut the pizza. >> cut it all the way? >> They don't cut it at all. Every time I'm like, ju"
+      },
+      "speechAndPacing": {
+        "what": "구어체 표현('I'm like', 'huh?', 'Yeah, nice'), 빠른 화자 교대('>>'), 반복 리듬('you're going'), 배경 음악('[music]')이 어우러진 경쾌하고 자연스러운 대화 호흡",
+        "quote": "Every time I'm like, just go out and buy a pizza cutter. So >> You're going more than you're going [music] you're going eight pieces, huh? >> Can I have this? Y"
+      },
+      "endingPayoff": {
+        "what": "조각낸 피자를 건네받으며 만족감을 영국식 표현('chuffed')으로 드러내고, 이를 'happy in English'로 풀어주며 긍정적 호응('Yeah.')으로 깔끔하게 마무리 회수",
+        "quote": "Can I have this? Yeah, nice. I'm actually chuffed. >> That's happy in English. >> [music] >> Yeah."
+      }
+    },
+    "comments": {
+      "resonated": [
+        {
+          "point": "영상 속 표현의 실제 맥락과 오류를 정확히 짚어낸 설명에 대한 높은 공감",
+          "quote": "Halve this가 아니고 have this 입니다! 집에 피자커터가 없어서 촬영 소품 가져도 되냐고 물어보는겁니다!"
+        },
+        {
+          "point": "맷 데이먼의 매력적인 목소리에 대한 호감과 감탄",
+          "quote": "맷 데이먼 목소리 멋있는거 봐❤"
+        },
+        {
+          "point": "톰의 천진난만하고 유쾌한 매력에 대한 팬심과 호응",
+          "quote": "우리 톰은 평생 철 안 들었음 좋겠어❤"
+        },
+        {
+          "point": "피자를 자르는 상황에서 한국인의 '부엌가위' 문화를 떠올린 유머러스한 공감",
+          "quote": "아직 부엌가위를 모르는구나 ㅋㅋ"
+        }
+      ],
+      "painPoints": [
+        {
+          "pain": "영상 자막·해설에서 'have this'를 'Halve this'로 오인해 문맥과 의도가 왜곡됨",
+          "quote": "Halve this가 아니고 have this 입니다! 집에 피자커터가 없어서 촬영 소품 가져도 되냐고 물어보는겁니다!"
+        },
+        {
+          "pain": "미국식 표현·문화를 포괄적인 'In English'로만 설명해 지역적 맥락 구분이 모호함",
+          "quote": "In English< 라고 해줄게 아니라 in American 이라고 설명해줘야되는 거 아니냐곸ㅋㅋ"
+        },
+        {
+          "pain": "피자 커터를 써도 바닥 면이 끝까지 잘리지 않는 실사용 불편함",
+          "quote": "가위를 써, 어차피 커터도 바닥 안 잘린 면 종종 있"
+        }
+      ],
+      "unanswered": [
+        {
+          "question": "영상 속 피자를 직접 만든 것인지에 대한 질문",
+          "quote": "피자를만들었어요..?"
+        },
+        {
+          "question": "피자가 잘 잘려 나오는 도미노 등에서 주문하지 않고 어디서 시켰는지에 대한 질문",
+          "quote": "왜 도미노에서 피자를 안시키는 거야? 피자 맨날 잘 잘려서 나오던데 어디서 시키는 거니?"
+        }
+      ],
+      "rawVocabulary": [
+        {
+          "word": "아니냐곸ㅋㅋ",
+          "quote": "In English< 라고 해줄게 아니라 in American 이라고 설명해줘야되는 거 아니냐곸ㅋㅋ"
+        },
+        {
+          "word": "부엌가위",
+          "quote": "아직 부엌가위를 모르는구나 ㅋㅋ"
+        },
+        {
+          "word": "2만따리",
+          "quote": "세상이 유토피아가 된 이유 중 하나가 덱스픽스들의 의례하는 불평불만과는 다르게 임금은 꾸준히 올랐지만 물가는 그만큼 안오르거나 그대로인 품목도 많은데 배달 일 하면서 봤는데 피자값 만큼은 임금 오르는거 만큼 가격 잘 오르는듯 ? 피자라지 3-4만 하는거 같던데 2만따리도 있긴 있었던거"
+        },
+        {
+          "word": "종종 있",
+          "quote": "가위를 써, 어차피 커터도 바닥 안 잘린 면 종종 있"
+        }
+      ],
+      "sceneToCommentLinks": [
+        {
+          "cause": "영상에서 'Halve this'로 자막 및 영어 표현을 설명하며 피자 커터가 언급된 장면",
+          "reaction": "촬영 소품을 가져가도 되냐고 묻는 'have this'라고 정정하며 본래 의도를 짚어줌",
+          "quote": "Halve this가 아니고 have this 입니다! 집에 피자커터가 없어서 촬영 소품 가져도 되냐고 물어보는겁니다!"
+        },
+        {
+          "cause": "영상에 등장한 맷 데이먼의 발화 장면",
+          "reaction": "목소리가 멋있다는 호감 표현",
+          "quote": "맷 데이먼 목소리 멋있는거 봐❤"
+        },
+        {
+          "cause": "영상 속 톰의 장난기 넘치는 언행과 모습",
+          "reaction": "평생 철들지 않았으면 좋겠다는 애정 어린 반응",
+          "quote": "우리 톰은 평생 철 안 들었음 좋겠어❤"
+        },
+        {
+          "cause": "영상에서 특정 표현을 'In English'라고 일반화해 설명한 장면",
+          "reaction": "'in American'이라고 구분해 설명해야 하는 것 아니냐며 유쾌하게 지적",
+          "quote": "In English< 라고 해줄게 아니라 in American 이라고 설명해줘야되는 거 아니냐곸ㅋㅋ"
+        },
+        {
+          "cause": "영상 속 인물들이 피자 커터 없이 피자를 자르는 데 애먹는 장면",
+          "reaction": "부엌가위를 쓰면 해결될 일이라며 웃음을 터뜨림",
+          "quote": "아직 부엌가위를 모르는구나 ㅋㅋ"
+        },
+        {
+          "cause": "영상 속 인물들이 자르지 않은 피자를 두고 대화하는 장면",
+          "reaction": "피자를 직접 만든 것인지 의문을 표함",
+          "quote": "피자를만들었어요..?"
+        },
+        {
+          "cause": "영상 속 피자가 미리 잘려 있지 않아 불편을 겪는 장면",
+          "reaction": "잘 잘려 나오는 도미노가 아니라 어디서 시킨 피자인지 의아해함",
+          "quote": "왜 도미노에서 피자를 안시키는 거야? 피자 맨날 잘 잘려서 나오던데 어디서 시키는 거니?"
+        }
+      ]
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-11T03:00:59.068Z"
+}

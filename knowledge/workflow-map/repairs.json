@@ -698,6 +698,35 @@
           "scripts/tests/commit-guard.test.mjs"
         ]
       }
+    },
+    {
+      "id": "rep-20261214-briefing-collect-consumption-map",
+      "stage": "Y1",
+      "relatedStages": [
+        "S_REVIEW"
+      ],
+      "memoId": "bug-20261214-5",
+      "discussionRef": {
+        "id": "2026-12-12-plan-two-pc-data-merge",
+        "key": "_전체"
+      },
+      "symptom": "지도 Y1 '매일 수집'이 고장(소비 지도 미등록 데이터 1개: briefing-collect.json)으로 빨간불",
+      "cause": "두 PC 묶음 2에서 새 데이터 파일 data/youtube/briefing-collect.json을 코드·지도 단계(S_REVIEW)에만 적고 소비 지도(knowledge/data-consumption-map.md)에 안 적음. 소비 지도 시험은 디스크에 있는 파일만 봐서 커밋 때는 파일이 없어 못 잡았고, 실제 실행으로 파일이 생기자 지도가 잡음",
+      "fix": {
+        "commits": [
+          "bdb6b536"
+        ],
+        "files": [
+          "knowledge/data-consumption-map.md",
+          "scripts/tests/data-consumption-map.test.mjs"
+        ]
+      },
+      "verify": {
+        "type": "test",
+        "files": [
+          "scripts/tests/data-consumption-map.test.mjs"
+        ]
+      }
     }
   ]
 }

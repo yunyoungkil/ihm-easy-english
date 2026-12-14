@@ -3546,9 +3546,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-14T14:51:16+09:00",
+      "evidence": "bdb6b536: 소비 지도에 briefing-collect.json 줄 추가 → npm run workflow-map 결과 '작업 단계 23개: … 고장 0'(Y1 빨간불 사라짐). 새 시험(지도 단계·자동 올리기 목록 이름 미리 등록)은 줄을 빼면 fail 2·넣으면 pass 4 확인, 커밋 검사 1944 pass·0 fail",
       "route": "now",
       "comments": [
         {

@@ -1,27 +1,5 @@
 [
   {
-    "topicId": "washer-dryer-stack-vs-side-by-side",
-    "cluster": "큰 가전 설치 전 확인",
-    "kind": "info",
-    "title": "세탁기 건조기 병렬 vs 직렬 설치, 공간·동선 차이",
-    "searchQuery": "세탁기 건조기 직렬 병렬 차이",
-    "targetKeyword": "세탁기 건조기 병렬",
-    "sourceHints": [
-      "삼성전자·LG전자 건조기 설치 방식 안내 공식 페이지(일반 웹페이지)"
-    ],
-    "productHint": null,
-    "searchVolume": {
-      "keyword": "세탁기 건조기 병렬",
-      "pc": 20,
-      "mobile": 110,
-      "total": 130,
-      "lowerBound": false,
-      "compIdx": "중간",
-      "source": "naver-searchad",
-      "checkedAt": "2026-11-27"
-    }
-  },
-  {
     "topicId": "dishwasher-install-conditions-check",
     "cluster": "큰 가전 설치 전 확인",
     "kind": "before-buy",

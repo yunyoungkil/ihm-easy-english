@@ -359,5 +359,51 @@
         "magsafe-wallet-transit-card-not-read"
       ]
     }
+  },
+  {
+    "date": "2026-12-16",
+    "scheduledAt": "2026-12-16T20:00:00+09:00",
+    "status": "scheduled",
+    "topicId": "washer-dryer-stack-vs-side-by-side",
+    "cluster": "큰 가전 설치 전 확인",
+    "title": "세탁기 건조기 병렬 vs 직렬, 석고보드 벽이면 직렬 불가",
+    "url": "https://tech.d40m.com/2026/12/washer-dryer-stack-vs-side-by-side.html",
+    "postId": "1592764477169452872",
+    "sources": [
+      "https://www.lge.co.kr/story/user-guide/washing-machines-and-dryers-install-guide",
+      "https://www.lge.co.kr/story/user-guide/dryer-stacking-kit-installation",
+      "https://www.lge.co.kr/story/useful-tip/dryers-faq",
+      "https://org-sec-b2c.samsung.com/sec/living-accessories/accessory-skk-atw-d2c2/SKK-ATV",
+      "https://www.samsung.com/sec/dryers/dryer-dv10bb8440gh-d2c/dv10bb8440gb/"
+    ],
+    "productUrl": null,
+    "description": "세탁기 건조기 병렬은 폭, 직렬은 높이 2,200mm와 벽 재질에서 먼저 갈립니다.",
+    "hero": {
+      "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg1Po5ZgILQgWbxOv7aLj4_43wRNX3R5edhFDMudBHKzGD5J7L8J79dA9tTTwr2weH_YanRnR8ATgXE6Kcg9ex2GUWIJ8IT9qW-u0SINqKNmT_YTeEXD6LhC9jYpKmULMOFoD0jKnw1IHc9wrKhXh93w61BOTag70qdf_S5cO-_PuSlG6JPuMMjHBcSFjGI/s1600/cand-1-upload.jpg",
+      "hash": "2686464e4f4762e1",
+      "brief": {
+        "moment": "in a narrow Korean apartment utility room, a person kneels beside a single plain white front-loading washer and stretches a tape measure across the empty gap between the washer and the side wall, the tape falling just short of fitting a second machine, and the person pauses, looking up toward the low ceiling above the washer",
+        "angle": "low angle from floor level in front of the empty gap, looking slightly upward so both the floor width and the ceiling height are visible in one frame",
+        "light": "soft overcast winter daylight coming flat through a frosted window on the right, cool and diffused with faint shadows on the floor tiles",
+        "lens": "24mm wide-angle equivalent from about one meter away, deep focus so the washer, the gap and the ceiling line all stay sharp",
+        "medium": "natural-light documentary photograph, true-to-life color, no stylization"
+      }
+    },
+    "nextRead": {
+      "variant": "summary",
+      "inline": [],
+      "end": [
+        "lg-membership-points-use-and-convert",
+        "home-cam-install-cost-check",
+        "bespoke-ai-combo-install-space-check"
+      ]
+    },
+    "ads": {
+      "letters": [
+        "a",
+        "b"
+      ],
+      "at": "2026-12-15T17:00:01.302Z"
+    }
   }
 ]

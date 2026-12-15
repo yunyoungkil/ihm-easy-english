@@ -369,5 +369,17 @@
     ],
     "host": "DESKTOP-GPI3LM1",
     "pullFailed": true
+  },
+  {
+    "date": "2026-12-16",
+    "startedAt": "2026-12-15T17:00:01.302Z",
+    "outcome": "published",
+    "topicId": "washer-dryer-stack-vs-side-by-side",
+    "postId": "1592764477169452872",
+    "url": "https://tech.d40m.com/2026/12/washer-dryer-stack-vs-side-by-side.html",
+    "scheduledAt": "2026-12-16T20:00:00+09:00",
+    "publishDate": "2026-12-16",
+    "liveVerified": false,
+    "host": "DESKTOP-UA9AKL2"
   }
 ]

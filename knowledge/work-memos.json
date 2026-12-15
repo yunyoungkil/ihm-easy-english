@@ -4294,6 +4294,11 @@
           "text": "AI 첫 코멘트: 집 PC 첫 대화에서 아이콘 한 번 눌러 보시라고 안내하고 결과로 닫겠습니다. 걸리는 시간 1~2분.",
           "by": "AI",
           "at": "2026-12-15T12:07:08+09:00"
+        },
+        {
+          "text": "12/15 df2c85e9를 경로 지정 형식(git commit -F - -- <파일들>)으로 커밋해 끝단 확인: 커밋 검사 단위 시험 pass 2050 · fail 0. 남은 빈틈 2건은 bug-20261215-7 코멘트에.",
+          "by": "AI",
+          "at": "2026-12-15T18:56:27+09:00"
         }
       ]
     },
@@ -4412,6 +4417,11 @@
           "text": "12/15 17:08 설계 끝: 길 안내 knowledge/handoff/route-slips/2026-12-15-concurrent-commit-safety.md (클로드 Opus 엑스트라 높음 설계 도장). 7·8번을 한 장에 묶음 — (가) 시험 자식 환경에서 GIT_INDEX_FILE 등 지우기 (나) 검사 중 저장 대기 칸 바뀌면 막기 (다) 커밋 모델 쪽지에 최근 10건+명령 글을 남겨 제목으로 자기 항목 찾기. 집 PC에서 npm run split -- start --role=implement 뒤 구현, 훅 코드라 다른 회사 검사.",
           "by": "AI",
           "at": "2026-12-15T17:08:20+09:00"
+        },
+        {
+          "text": "12/15 df2c85e9로 일부만 막음: 검사 도중 저장 대기 칸이 바뀐 커밋(먼저 커밋하던 쪽)은 막고, 서명 쪽지는 최근 10건 목록으로 자기 항목을 고른다. 클로드 Opus 검사 지적 2건이 남음 — ① 이미 섞인 칸에서 시작한 뒤 커밋은 통과해 남의 파일을 담는다(경로 지정 커밋 규칙+검사로 막을 것) ② 자동 인수인계(handoff-auto.mjs 284-304행)가 쪽지 맨 위 칸만 읽고 통째로 지워 AI 칸이 틀리고 뒤 커밋의 서명 검사가 빠진다. 둘을 다음 길 안내 한 장으로 묶어 맡긴다. 그때까지 이 메모는 열어 둔다.",
+          "by": "AI",
+          "at": "2026-12-15T18:56:12+09:00"
         }
       ]
     },
@@ -4427,9 +4437,9 @@
       "pc": "DESKTOP-GPI3LM1",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-15T18:56:03+09:00",
+      "evidence": "df2c85e9를 git commit -F - -- <7개 파일>(경로 지정)으로 커밋: 커밋 검사 단위 시험 pass 2050 · fail 0, 화면 검사 ALL CLIENT TABS AND FUNCTIONS VERIFIED (12/15 낮 같은 형식 58개 실패). 원인: 경로 지정 커밋이 훅에 바깥 저장소 임시 칸의 절대 경로를 GIT_INDEX_FILE로 넘겨, 시험이 만든 임시 저장소가 진짜 저장소의 임시 칸을 썼다 → 시험 띄울 때 testChildEnv로 지움",
       "route": "now",
       "comments": [
         {
@@ -4489,6 +4499,222 @@
           "text": "대표님이 나중에 하기로 함(12/15). 30줄 안팎 + 회귀 시험. 대화 끝마다 도는 훅이라 위험 코드: auto-test 선등록 + 다른 회사 검사 1회. 기존 보고 틀 검사의 '한 번만 되돌리기' 틀에 덧붙이면 가장 가볍다.",
           "by": "AI",
           "at": "2026-12-15T18:13:25+09:00"
+        }
+      ]
+    },
+    {
+      "id": "bug-20261215-10",
+      "kind": "bug",
+      "title": "기획 입력 첫머리 키워드 요약에 블로그 키워드·엉뚱한 연관어가 섞임",
+      "detail": "12/15 쇼츠 실전 리허설 1단계에서 찾음. data/youtube/next-episode-input.md 0절 1번에 '교통카드 안됨(교통카드안됨 10)'(가전 블로그 키워드)과 영어도서관→어린이박물관 26,420·국어사전 205,700 같은 발음·듣기와 무관한 연관어가 큰 숫자로 앞에 나옴. 기획 AI가 검색량 큰 엉뚱한 낱말을 근거로 잡을 위험.",
+      "stageIds": [
+        "Y1"
+      ],
+      "createdAt": "2026-12-15T18:33:52+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "키워드 창고(pillar1)에서 유튜브용 갈래만 고르고 연관어는 영어 발음·듣기 낱말만 남기게 거르기. 고칠 곳: scripts/next-episode-input.mjs 0절 조립부.",
+          "by": "AI",
+          "at": "2026-12-15T18:33:52+09:00"
+        }
+      ]
+    },
+    {
+      "id": "bug-20261215-11",
+      "kind": "bug",
+      "title": "경쟁 허브 분석에 음성 인식 헛것('Thank you for watching.')·노래 발성 영상이 그대로 들어감",
+      "detail": "12/15 쇼츠 실전 리허설 1단계에서 찾음. next-episode-input 14-B 4단계 원리 대조 쇼츠 3단계에 '자막 원문이 Thank you for watching. 한 문장뿐'(음악만 있는 영상에서 받아쓰기 모델이 흔히 지어내는 문장)이 근거로 쓰였고, 롱폼 1단계 발견에 '야생화 날아가~ 고음 발성 기복'(노래 영상)이 들어감. 쇼츠 고배수 3편 중 2편이 AI 대화 체험·팟캐스트 추천이라 발음·듣기 결과 거리가 멂.",
+      "stageIds": [
+        "Y1"
+      ],
+      "createdAt": "2026-12-15T18:34:01+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "자막이 한두 문장뿐이거나 알려진 헛것 문장이면 대본 분석에서 빼고, 비교육 판정을 노래·체험 영상까지 넓히기. 고칠 곳: 경쟁 허브 분석기(pillar2)·next-episode-input 14-B.",
+          "by": "AI",
+          "at": "2026-12-15T18:34:01+09:00"
+        }
+      ]
+    },
+    {
+      "id": "bug-20261215-12",
+      "kind": "bug",
+      "title": "기획 입력 1절에 옛 판정(전부 보류)이 맨 위에 남아 새 판정(효자)과 엇갈려 보임",
+      "detail": "12/15 쇼츠 실전 리허설 1단계에서 찾음. next-episode-input 1절 첫 표가 옛 1.5배 판정이라 36편 중 28편 '보류'로 보이고, 바로 아래 '두 판정 나란히 보기'는 '12/14 정산 뒤 하나로 통합 예정'이라 적혀 있는데 12/15에도 그대로. 새벽 2축 판정은 EP27·EP28 쇼츠를 ⭐ 진짜 효자로 봄. bug-20261205-7은 12/09 4축 진단으로 닫혔지만 첫 표 통합은 안 됨.",
+      "stageIds": [
+        "Y1"
+      ],
+      "createdAt": "2026-12-15T18:34:09+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "통합 예정일이 지났으니 첫 표를 4축·2축 판정 하나로 바꾸고 옛 판정은 참고 줄로 내리기. 고칠 곳: scripts/next-episode-input.mjs 1절.",
+          "by": "AI",
+          "at": "2026-12-15T18:34:09+09:00"
+        }
+      ]
+    },
+    {
+      "id": "bug-20261215-13",
+      "kind": "bug",
+      "title": "기획 방화벽이 시청자 고민 묵음을 못 잡음(경쟁 장부 날짜로만 봄)",
+      "detail": "12/15 쇼츠 실전 리허설 1단계에서 찾음. npm run plan-check가 '경쟁 허브·시청자 고민(기둥 2): 0일 전'으로 통과시키지만 scripts/planning-firewall.mjs 49·64줄은 competitor-hub-v2/ledger.json updatedAt만 봄. 실제 시청자 고민 audience-needs.json은 updatedAt 2026-12-03(12일 전, 105건 모두 occurrences 1). 12/17이면 14일을 넘는데 12/18 기획 때 신선하다고 뜸.",
+      "stageIds": [
+        "Y1"
+      ],
+      "createdAt": "2026-12-15T18:34:18+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "방화벽에 audience-needs.json updatedAt 줄을 따로 더하기(작은 수정). 12/18 기획 전에 고치거나 시청자 고민을 다시 모으기.",
+          "by": "AI",
+          "at": "2026-12-15T18:34:18+09:00"
+        }
+      ]
+    },
+    {
+      "id": "bug-20261215-14",
+      "kind": "bug",
+      "title": "시트 카드 점검이 줄바꿈·색 조각이 든 글자 칸을 건너뛰고 글자끼리 덮임을 안 봐 잘림·덮임 0건으로 통과",
+      "detail": "EP41 리허설: 컷 12·13 캐럴 줄이 화면 오른쪽 밖으로 잘리고 썸네일 B '미역' 상자가 윗줄을 덮었는데 render-cards 점검은 issues 0. 원인: 자식 요소가 없는 칸만 검사(el.children.length===0)해 <br>·L 색 조각이 든 칸을 통째로 건너뜀, 덮임 검사 없음. EP40 render-cards.mjs도 같은 코드.",
+      "stageIds": [
+        "Y3"
+      ],
+      "createdAt": "2026-12-15T18:57:08+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "EP41은 글자 줄마다 Range 사각형으로 화면 밖·뒤에 그려진 칠한 상자 덮임을 보게 고쳤고, 옛 배치로 되돌린 사본에서 두 문제를 잡는 것까지 확인했다. 남은 일: 편마다 복사하지 말고 공용 모듈 하나로 빼서 다음 편부터 불러 쓰게(scripts/ 코드라 길 안내로).",
+          "by": "AI",
+          "at": "2026-12-15T18:57:08+09:00"
+        }
+      ]
+    },
+    {
+      "id": "bug-20261215-15",
+      "kind": "bug",
+      "title": "썸네일·세기 컷이 정답 개수를 미리 보여 줌(빈 동그라미 6개·L 칠하기)",
+      "detail": "EP41 리허설: '몇 번 들려요?' 썸네일 C와 세기 컷 11·12에 빈 동그라미 6개가 떠서 답(6)이 먼저 보였고, 썸네일 C는 L 글자를 다 칠해 글자 수(9)와 소리 수(6)가 엇갈렸다. 기계 점검은 못 잡는 기획 논리 구멍.",
+      "stageIds": [
+        "Y3"
+      ],
+      "createdAt": "2026-12-15T18:57:17+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "EP41에서 동그라미는 정답 컷에만 두고 C는 칠하기를 뺐다. 맞히기 코너가 있는 편은 시트 백지 눈 검수 일곱 기준에 '답이 미리 보이는 화면' 한 줄을 넣을지 7일 정산 뒤 메모함에서 판단(같은 문제가 두 편 연속 나오면 적용).",
+          "by": "AI",
+          "at": "2026-12-15T18:57:17+09:00"
+        }
+      ]
+    },
+    {
+      "id": "bug-20261215-16",
+      "kind": "bug",
+      "title": "음성 예산이 영어 칸 하나를 낱말 하나(0.9초)로 쳐서 여러 낱말 문장·노래 한 줄은 짧게 잡힘",
+      "detail": "scripts/transform-sheet.mjs voiceBudget: voiceEn 칸 수×0.9초. EP41 캐럴 한 줄 'Jingle bells, jingle bells, jingle all the way'(실제 약 3초)가 0.9초로 계산돼, 컷이 짧아도 '낭독이 컷 길이를 넘지 않음' 안전선 검사가 통과한다. EP41은 cuts.mjs에 enSec(실제 길이 가정)를 따로 둬 컷을 넉넉히 잡았지만 공용 검사는 그 값을 모른다.",
+      "stageIds": [
+        "Y3"
+      ],
+      "createdAt": "2026-12-15T18:58:11+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "고칠 방향: 공용 voiceBudget이 컷의 enSec가 있으면 그 값을 쓰고, 없으면 칸 안 낱말 수로 늘려 잡게(예: 첫 낱말 0.9초 + 낱말마다 0.35초, 숫자는 EP41 음성 실측으로 정함). 안전선 검사 코드라 길 안내로. EP41 음성을 만든 뒤 실측 길이를 근거로 붙인다.",
+          "by": "AI",
+          "at": "2026-12-15T18:58:11+09:00"
+        }
+      ]
+    },
+    {
+      "id": "bug-20261215-17",
+      "kind": "bug",
+      "title": "공용 기억이 12/03에 없어진 npm run visual-summary를 시키고, 절차서가 대신 시키는 watch:watch 스킬은 이 환경에 없음",
+      "detail": "EP41 리허설: .agents/rules/shared-memory.md '벤치마킹은 적용까지'가 화면·썸네일 전에 npm run visual-summary를 돌리라 하지만 package.json에 없다(c89adb76에서 삭제). 절차서(04-visual-and-assets 38행·comparison-sheet-playbook 71·88행)는 watch:watch 스킬로 경쟁 영상을 직접 보라 하는데 클로드 쪽 스킬 목록에 없다. 이번엔 공개 썸네일 주소(i.ytimg.com/vi/<id>/oardefault.jpg)로 3편 썸네일을 받아 직접 보고 허브 분석본 포장·나레이션을 읽었다.",
+      "stageIds": [
+        "Y3"
+      ],
+      "createdAt": "2026-12-15T19:01:08+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "고칠 방향: 공용 기억 그 줄을 지금 절차(허브 분석본 + 공개 썸네일 직접 보기, watch 스킬이 있으면 화면 캡처까지)로 바꾸고, 공개 썸네일 받기를 한 줄 명령으로 둘지는 같은 막힘이 다음 편에도 나오면 정한다.",
+          "by": "AI",
+          "at": "2026-12-15T19:01:08+09:00"
+        }
+      ]
+    },
+    {
+      "id": "bug-20261215-18",
+      "kind": "bug",
+      "title": "같은 틀 검사가 시트 단계에서 제목을 못 읽고, 한국어 낱말('귀엔'·'처럼')을 핵심 영어 단어로 잡아 경고",
+      "detail": "EP41 리허설: npm run check-sameness -- videos/ep41-shorts-jingle-bells-l → '제목: 아직 없음(카탈로그·업로드 패키지에서 찾지 못함)'(시트 titles를 안 봄) + '핵심 영어 단어 귀엔·처럼가 ep39에도 쓰였다' 참고 경고 2건. 소재 문구 '한국인 귀엔 우·어처럼 들린다'에서 한국어 토막을 영어 단어로 뽑았다.",
+      "stageIds": [
+        "Y3"
+      ],
+      "createdAt": "2026-12-15T19:05:18+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "고칠 방향: 편 비교가 시트(transform-sheets/<id>.json) titles도 읽고, 영어 단어 뽑기는 라틴 문자 낱말만. 비차단 경고라 급하지 않음, 다음 길 안내에 묶는다.",
+          "by": "AI",
+          "at": "2026-12-15T19:05:18+09:00"
         }
       ]
     }
@@ -6607,6 +6833,36 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": "tech-run.mjs +14/-3줄 수리 + 회귀 시험 2건"
+    },
+    {
+      "id": "time-20261215-5",
+      "task": "두 AI 동시 커밋 안전 구현·검사·커밋(제미나이 구현)",
+      "estimateMin": [
+        30,
+        90
+      ],
+      "startedAt": "2026-12-15T18:17:54+09:00",
+      "endedAt": "2026-12-15T18:56:35+09:00",
+      "actualMin": 39,
+      "memoId": "bug-20261215-7",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
+    },
+    {
+      "id": "time-20261215-6",
+      "task": "쇼츠 1편 실전 리허설(기획→시트→제작→렌더, 막힘 찾아 고치기)",
+      "estimateMin": [
+        240,
+        600
+      ],
+      "startedAt": "2026-12-15T18:28:48+09:00",
+      "endedAt": null,
+      "actualMin": null,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5"
     }
   ],
   "ideaComments": {

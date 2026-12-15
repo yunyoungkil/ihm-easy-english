@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-30T13:49:30.095Z",
+  "updatedAt": "2026-12-15T09:45:16.902Z",
   "entries": [
     {
       "topic": "GOING TO를 원어민처럼 읽으면 GONNA가 됩니다",
@@ -640,6 +640,28 @@
       "episodeLabel": "EP40 쇼츠",
       "status": "selected",
       "selectedAt": "2026-11-30T13:49:30.095Z",
+      "producedAt": null
+    },
+    {
+      "topic": "징글벨 캐럴 속 L, 한국인 귀엔 우·어처럼 들린다(단어 끝·자음 앞 L: bells·all·milk·film·help)",
+      "angleOrHook": "캐럴 한 줄 소리부터 → 방금 '벨스'로 들리셨나요?",
+      "targetAudience": "캐럴·영화 속 영어가 한글 표기와 다르게 들려 답답한 국내 3060",
+      "rank": null,
+      "score": null,
+      "dataSourceRefs": [
+        {
+          "source": "competitorOutlier",
+          "detail": "릴스애기·urBVNBzViU4·55배(댓글 원문 'milk가 생각보다 어려움 미여~억')"
+        },
+        {
+          "source": "competitorOutlier",
+          "detail": "Mic On Korea·GR_gt0YV_m0·137.31배(집단 단정형 '아시아인은 못하는 영어 발음')"
+        }
+      ],
+      "episodeSlug": "ep41-shorts-jingle-bells-l",
+      "episodeLabel": "EP41",
+      "status": "selected",
+      "selectedAt": "2026-12-15T09:45:16.902Z",
       "producedAt": null
     }
   ]

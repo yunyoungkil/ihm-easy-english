@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "note": "Kill-First 피치 채택·폐기 이력(AI 자율 선별). Gate 1 비교 시트 작성 전 후보 검증 결과를 기록한다.",
-  "updatedAt": "2026-11-30T13:49:00.000Z",
+  "updatedAt": "2026-12-15T09:37:45.866Z",
   "pitches": [
     {
       "id": "pitch-2026-11-24-longform-15-rules",
@@ -247,6 +247,53 @@
         "Y 조각이 빠지며 east가 되는 카드"
       ],
       "seriesPremise": "EP39 후속 보류"
+    },
+    {
+      "id": "pitch-2026-12-15-shorts-jingle-bells-dark-l",
+      "date": "2026-12-15",
+      "format": "SHORTS",
+      "topic": "징글벨 캐럴 속 L, 한국인 귀엔 우·어처럼 들린다(단어 끝·자음 앞 L: bells·all·milk·film·help)",
+      "decision": "adopted",
+      "reason": "12/24 크리스마스이브 공개 자리에 맞는 계절 앵커(징글벨) + 실제 시청자 막힘(경쟁 쇼츠 urBVNBzViU4 댓글 원문 \"milk가 생각보다 어려움 미여~억\", 영상 1개라 가설) + 듣기 상황(캐럴 듣기)이 한 번에 맞는다. 직전 3편(EP35 묵음 글자·EP39 한글로 쓰면 다른 단어·EP40 미국/영국)과 원리가 다르다. 사실 근거: 단어 끝·자음 앞 L은 혀 뒤쪽이 올라가는 어두운 L(웹 fluentu·hadarshemesh·koreascience 논문). 가사·멜로디는 1857년 공유 저작물이고 음원은 우리 것만 쓴다.",
+      "audienceBridge": "누구나 흥얼거리는 \"징글벨\" + \"bells를 원어민이 부르면 벨스가 아니라 베우즈처럼 들린다고?\" 빈틈 하나",
+      "tldr": "캐럴 한 줄에서 L이 우·어로 바뀌어 들리는 순간을 들려주고, milk·film·help로 넓혀 귀에 익히는 쇼츠.",
+      "visualBeats": [
+        "캐럴 악보 위 bells 글자에서 L만 빛나며 혀 뒤쪽이 올라가는 입 모양 단면",
+        "한글 \"벨스\" 카드가 \"베우즈\" 소리 파형으로 바뀌는 대비",
+        "우유팩 milk·필름 통 film·SOS 표지 help 실물 세 장이 차례로 같은 소리 표시",
+        "마지막에 캐럴 한 줄을 다시 들려주며 시청자가 L을 찾아내는 귀 시험"
+      ],
+      "seriesPremise": "연재 가능(\"노래 속 영어 소리\" — 계절 노래 한 줄로 소리 규칙 하나)"
+    },
+    {
+      "id": "pitch-2026-12-15-shorts-merry-marry-mary",
+      "date": "2026-12-15",
+      "format": "SHORTS",
+      "topic": "Merry·marry·Mary, 미국에선 셋 다 같은 소리(크리스마스 인사)",
+      "decision": "killed",
+      "reason": "사실은 탄탄하다(미국 대부분에서 세 단어가 같은 소리, Labov 북미 영어 지도·웹). 하지만 EP40(12/22 미국 vs 영국) 바로 이틀 뒤라 같은 비교 틀이 이어지고, 3060에게 남는 듣기 기술이 \"구분 안 해도 된다\"는 상식 하나라 실익이 약하다. 미국/영국 연재 2편 후보로 보류.",
+      "audienceBridge": "크리스마스 카드의 Merry Christmas + \"메리·매리·메어리가 미국 사람 입에선 하나라고?\" 빈틈",
+      "tldr": "한글로는 셋 다 다르게 쓰는 merry·marry·Mary가 미국에선 같은 소리라는 걸 들려주는 쇼츠.",
+      "visualBeats": [
+        "크리스마스 카드·결혼반지·이름표 세 장",
+        "세 단어 소리 파형이 겹쳐지는 화면"
+      ],
+      "seriesPremise": "미국 vs 영국 연재 후보(EP40 정산 뒤 재검토)"
+    },
+    {
+      "id": "pitch-2026-12-15-shorts-girlfriend-rural",
+      "date": "2026-12-15",
+      "format": "SHORTS",
+      "topic": "혀 꼬이는 R+L 단어(girlfriend·rural·world)",
+      "decision": "killed",
+      "reason": "시청자 요청(\"rural, brewery 같은 어려운 단어도 해 달라\")은 경쟁 영상 1개뿐이라 가설이고, 3060이 피드에서 2초 안에 멈출 생활 앵커가 약하다(여자친구·시골이 일상 단어지만 발음 고민으로 바로 이어지지 않음). world는 EP20과 겹친다.",
+      "audienceBridge": "\"여자친구 영어로 하면 혀가 꼬인다\" + R과 L이 붙을 때 혀 순서 하나",
+      "tldr": "R 뒤에 L이 바로 오는 단어에서 혀를 어떤 순서로 움직이는지 보여 주는 쇼츠.",
+      "visualBeats": [
+        "혀 단면 두 동작이 이어지는 그림",
+        "girlfriend 글자에서 R·L만 색이 바뀌는 카드"
+      ],
+      "seriesPremise": "단발"
     }
   ]
 }

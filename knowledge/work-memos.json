@@ -6358,11 +6358,13 @@
         60
       ],
       "startedAt": "2026-12-15T11:32:42+09:00",
-      "endedAt": null,
-      "actualMin": null,
+      "endedAt": "2026-12-15T13:44:37+09:00",
+      "actualMin": 132,
       "memoId": "",
       "pc": "DESKTOP-GPI3LM1",
-      "ai": "Claude Opus 5.5"
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": "실측(맨 앞 창 기록)으로 범인 찾기·구현 일꾼·실측 5종·제미나이 검사 지적 2건 반영까지"
     }
   ],
   "ideaComments": {

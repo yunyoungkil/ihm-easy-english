@@ -239,3 +239,23 @@ test('6묶음 버그 회귀: 경쟁 허브가 ledger.json을 다시 써도 outco
     await rm(dir, {recursive: true, force: true});
   }
 });
+
+test('12/15 교차 검사 지적 1 회귀: 경쟁 허브 장부가 깨져 읽히면 빈 장부로 덮어쓰지 않고 멈춘다', async () => {
+  const {mkdtemp, mkdir, readFile, rm, writeFile} = await import('node:fs/promises');
+  const os = await import('node:os');
+  const path = await import('node:path');
+  const {LEDGER_REL} = await import('../pillar2-competitor-hub.mjs');
+  const {runOutcomeFeedbackSync} = await import('../outcome-feedback.mjs');
+
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'outcome-ledger-corrupt-'));
+  try {
+    const ledgerPath = path.join(dir, LEDGER_REL);
+    await mkdir(path.dirname(ledgerPath), {recursive: true});
+    const broken = '{"version":1,"entries":{"VID_A":{"status":"analyzed"},"VID_B":'; // 쓰는 도중 잘린 장부
+    await writeFile(ledgerPath, broken, 'utf8');
+    await assert.rejects(() => runOutcomeFeedbackSync(dir, new Date('2026-12-15T00:00:00Z')), /장부 읽기 실패/);
+    assert.equal(await readFile(ledgerPath, 'utf8'), broken, '깨진 장부를 빈 장부로 덮어쓰면 안 된다');
+  } finally {
+    await rm(dir, {recursive: true, force: true});
+  }
+});

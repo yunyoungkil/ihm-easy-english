@@ -21,10 +21,28 @@ test('checkMaterialFreshness: 이미 정해 둔 14일을 넘긴 재료만 갱신
   const m = checkMaterialFreshness({now,
     pillar1: {updatedAt: '2026-12-19T00:00:00Z'},
     hubLedger: {updatedAt: '2026-12-01T00:00:00Z'},
+    audienceNeeds: {updatedAt: '2026-12-18T00:00:00Z'},
     koreanTrends: null});
-  assert.deepEqual(m.map((x) => [x.name.slice(0, 5), x.stale]), [['키워드 창', false], ['경쟁 허브', true], ['국내 트렌', true]]);
+  assert.deepEqual(m.map((x) => [x.name.slice(0, 5), x.stale]), [['키워드 창', false], ['경쟁 허브', true], ['시청자 고', false], ['국내 트렌', true]]);
   assert.equal(m[1].ageDays, 19);
   assert.ok(m.every((x) => x.maxDays === 14), '새 숫자를 만들지 않고 기존 기준 14일을 쓴다');
+});
+
+test('bug-20261215-13: hubLedger가 최신이어도 audienceNeeds가 14일을 넘기면 stale: true로 잡는다', () => {
+  const now = new Date('2026-12-20T00:00:00Z');
+  const m = checkMaterialFreshness({
+    now,
+    pillar1: {updatedAt: '2026-12-20T00:00:00Z'},
+    hubLedger: {updatedAt: '2026-12-20T00:00:00Z'},
+    audienceNeeds: {updatedAt: '2026-12-05T00:00:00Z'},
+    koreanTrends: {collectedAt: '2026-12-20T00:00:00Z', googleTrends: [{}]},
+  });
+  const hubRow = m.find((x) => x.name.includes('경쟁 허브'));
+  const needsRow = m.find((x) => x.name.includes('audience-needs'));
+  assert.equal(hubRow.stale, false);
+  assert.equal(hubRow.ageDays, 0);
+  assert.equal(needsRow.stale, true);
+  assert.equal(needsRow.ageDays, 15);
 });
 
 test('renderPlanCheck: 겹치면 막힘, 이유를 적고 다시 다루면 통과와 이유를 남긴다', () => {

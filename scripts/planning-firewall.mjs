@@ -39,14 +39,15 @@ const ageDays = (iso, now) => {
 };
 
 /** 기획 재료 신선도. 반환: [{name, ageDays, maxDays, stale, how}] */
-export function checkMaterialFreshness({now = new Date(), pillar1 = null, hubLedger = null, koreanTrends = null} = {}) {
+export function checkMaterialFreshness({now = new Date(), pillar1 = null, hubLedger = null, audienceNeeds = null, koreanTrends = null} = {}) {
   const row = (name, at, maxDays, how, staleOverride) => {
     const age = ageDays(at, now);
     return {name, ageDays: age, maxDays, stale: staleOverride ?? (age == null || age > maxDays), how};
   };
   return [
     row('키워드 창고(기둥 1)', pillar1?.updatedAt, CACHE_TTL_DAYS, 'npm run pillar1'),
-    row('경쟁 허브·시청자 고민(기둥 2)', hubLedger?.updatedAt, PILLAR2_FRESH_DAYS, '아침 조사탭 쌓기(브리핑 1단계 요청문)'),
+    row('경쟁 허브 대장(기둥 2)', hubLedger?.updatedAt, PILLAR2_FRESH_DAYS, '아침 조사탭 쌓기(브리핑 1단계 요청문)'),
+    row('시청자 고민(audience-needs)', audienceNeeds?.updatedAt, PILLAR2_FRESH_DAYS, '갱신 통로 아직 없음(아침 조사탭·npm run pillar2는 이 파일을 안 씀) — 메모 bug-20261215-19'),
     row('국내 트렌드', koreanTrends?.collectedAt, KOREAN_TRENDS_MAX_DAYS, 'npm run korean-trends', koreanTrendsNeedRefresh(koreanTrends, {now, maxAgeDays: KOREAN_TRENDS_MAX_DAYS})),
   ];
 }
@@ -62,6 +63,7 @@ export function runPlanCheck({dir = process.cwd(), topic = '', words = [], now =
     now,
     pillar1: readJson(path.join(dir, 'data', 'keywords', 'pillar1-keywords.json')),
     hubLedger: readJson(path.join(dir, 'data', 'youtube', 'competitor-hub-v2', 'ledger.json')),
+    audienceNeeds: readJson(path.join(dir, 'data', 'youtube', 'competitor-hub-v2', 'audience-needs.json')),
     koreanTrends: readJson(path.join(dir, 'data', 'youtube', 'korean-trends.json')),
   });
   const why = String(allowRepeat || '').trim();

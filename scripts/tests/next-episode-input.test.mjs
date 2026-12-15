@@ -651,3 +651,140 @@ test('경쟁 154편 4단계 원리 요약 및 썸네일 사례집 슬림 본문 
   assert.ok(slimMd.includes('### 2단계 클릭 보강 · 이웃 썸네일 사례집 핵심 대조'));
   assert.ok(slimMd.includes('case:c-lf-new') && slimMd.includes('case:c-sh-new'));
 });
+
+test('bug-20261215-10·11·12 및 슬림 6종 루프 데이터·autoPicks 연결 검증', async () => {
+  const {
+    summarizePillar1Keywords,
+    renderPillar1Keywords,
+    summarizePillar2FourStage,
+    renderPillar2FourStage,
+    summarizePillar2Hub,
+    renderSlimPlanningSummary,
+    renderSlimNextEpisodeInput,
+  } = await import('../next-episode-input.mjs');
+
+  // bug-20261215-10: 가전블로그 시드·엉뚱 연관어 제외 및 유튜브 시드 6개 상한
+  const p1 = summarizePillar1Keywords({
+    updatedAt: '2026-12-15T00:00:00Z',
+    seeds: [
+      {seed: '영어 발음', tag: '유튜브', naverRelatedTop: [
+        {keyword: '로보카폴리', total: 13280},
+        {keyword: '중국어', total: 5000},
+        {keyword: '파일', total: 4000},
+        {keyword: '시사', total: 3000},
+        {keyword: '영어발음기호', total: 4350},
+      ]},
+      {seed: '영어 듣기', tag: '유튜브', naverRelatedTop: [{keyword: '영어듣기평가', total: 2200}]},
+      {seed: '세탁기 건조기', tag: '가전블로그', naverRelatedTop: [{keyword: '세탁기', total: 90000}]},
+    ],
+  });
+  const p1FirstRelated = p1.seeds[0].topRelated.map((k) => k.keyword);
+  assert.deepEqual(p1FirstRelated, ['영어발음기호']);
+  assert.equal(p1.seeds[2].topRelated[0].keyword, '세탁기', '가전블로그 시드 자체에는 가전 필터 미적용');
+  const p1Md = renderPillar1Keywords(p1).join('\n');
+  assert.ok(p1Md.includes('영어발음기호') && !p1Md.includes('세탁기 건조기'));
+
+  const manySeeds = Array.from({length: 8}, (_, i) => ({seed: `시드${i + 1}`, tag: '유튜브', topRelated: [{keyword: `연관${i + 1}`, total: 100}]}));
+  const summary0 = renderSlimPlanningSummary({
+    generatedAt: '2026-12-15T00:00:00Z',
+    pillar1Keywords: {updatedAt: '2026-12-15T00:00:00Z', seeds: [...manySeeds, {seed: '세탁기추천', tag: '가전블로그', topRelated: [{keyword: '세탁기', total: 100}]}]},
+    autoPicks: {
+      dateKst: '2026-12-15',
+      picks: [
+        {channel: 'youtube_shorts', channelLabel: '📱 유튜브 쇼츠', title: '매일 쓰는 영단어 12개', recommendedTiming: '다음 빈 자리', reason: '경쟁 허브 27배'},
+        {channel: 'blog_tech', channelLabel: '🔌 가전 블로그', title: '세탁기 건조기 비교', recommendedTiming: '내일', reason: '가전 글'},
+      ],
+    },
+  }).join('\n');
+  assert.ok(summary0.includes('0-2. **AI 추천 후보(2026-12-15 기준 · auto-picks.json)**:'));
+  assert.ok(summary0.includes('매일 쓰는 영단어 12개') && !summary0.includes('세탁기 건조기 비교'));
+  assert.ok(summary0.includes('시드6') && !summary0.includes('시드7') && !summary0.includes('세탁기추천'));
+
+  // bug-20261215-11: 헛자막·노래 발성 문구 차단
+  const fourNoise = summarizePillar2FourStage([
+    {
+      videoId: 'noise-1',
+      format: '쇼츠',
+      title: '고음 발성 연습',
+      channelTitle: '보컬',
+      ratio: {ratioStatus: 'ok', outlierRatio: 9},
+      analysis: {
+        packaging: {titleHook: {pattern: '야생화 고음 구간 정리'}},
+        narration: {
+          first3sHook: {what: '3초 훅 요소가 없음'},
+          curiosityOpenClose: {what: 'Thank you for watching'},
+          endingPayoff: {what: '한 문장뿐이라 자막 원문에 없음 회수 없이 끝남'},
+        },
+      },
+    },
+  ]);
+  assert.equal(renderPillar2FourStage(fourNoise).join('\n').includes('야생화'), false);
+  assert.equal(renderPillar2FourStage(fourNoise).join('\n').includes('Thank you for watching'), false);
+  const hubNoise = summarizePillar2Hub(
+    {updatedAt: '2026-12-15T00:00:00Z', entries: {sing1: {status: 'analyzed'}}},
+    [{videoId: 'sing1', format: '쇼츠', title: '야생화 고음 발성', channelTitle: '보컬', ratio: {outlierRatio: 10}, analysis: {}}],
+  );
+  assert.equal(hubNoise.topItems.length, 0);
+
+  // bug-20261215-12 + 6종 루프 데이터 연결
+  const ledgerWithVerdict = {
+    rows: [
+      {
+        episode: 'EP37',
+        format: 'LONGFORM',
+        published: {date: '2026-12-05'},
+        results: {views7d: 112},
+        verdicts: {planning: {label: '보류', verdict: 'hold'}, twoAxis: {label: '⭐ 진짜 효자', category: 'true_winner'}, disagree: true},
+      },
+    ],
+  };
+  const slimFull = renderSlimNextEpisodeInput({
+    generatedAt: '2026-12-15T09:00:00Z',
+    freshness: {catalogSyncedAt: '2026-12-15T00:00:00Z', analyticsRange: '2026-11-15~2026-12-14', audienceNeedsUpdatedAt: '2026-12-14T10:00:00Z'},
+    outcomes: [{label: 'EP30', publishedAt: '2026-11-20', views7d: 50, verdict: 'hold', reason: '옛 표본 부족'}],
+    successPatternCount: 1,
+    successPatterns: [{status: '가설', format: '롱폼', episode: 'EP37', coreSuccessFactor: '질문 30개 듣기 루프', views7d: 112}],
+    episodeLedger: ledgerWithVerdict,
+    comparisons: {
+      LONGFORM: {
+        format: 'LONGFORM',
+        count: 6,
+        medianViews7d: 50,
+        smallSample: true,
+        status: 'ok',
+        top: [{videoId: 'LTOP1', title: '상위 롱폼', views7d: 112, ctr: 3.5, impressions: 700, averageViewPercentage: 42}],
+        bottom: [{videoId: 'LBOT1', title: '하위 롱폼', views7d: 10, ctr: null, impressions: null, averageViewPercentage: null}],
+      },
+    },
+    retention: [{title: '유지곡선A', format: 'SHORTS', durationSeconds: 40, drops: [{fromSec: 3, toSec: 4, drop: 0.08}], watchAt: {end: 0.45}}],
+    studio: {periods: {'4_weeks': {startDate: '2026-11-15', endDate: '2026-12-13', fetchedAt: '2026-12-14T00:00:00Z', total: {newViewers: 80, returningViewers: 20, stayedToWatchPercent: 41.2}, videos: {s1: {stayedToWatchPercent: 45.1, views: 500, durationSec: 38}}}}},
+    titles: {s1: '스튜디오 쇼츠1'},
+    audienceCountries: {periods: {'28d': {startDate: '2026-11-15', endDate: '2026-12-13', totalViews: 1000, rows: [{country: 'KR', views: 950, viewsShare: 0.95}, {country: 'US', views: 50, viewsShare: 0.05}]}}},
+    viewerComments: [{videoId: 'LTOP1', title: '상위 롱폼', text: '이 발음이 왜 그렇게 들리나요?', publishedAt: '2026-12-14T00:00:00Z', question: true, replied: false}],
+    trendClips: [{videoId: 'clip1', title: '예능 콩글리시', channelTitle: '예능채널', format: '쇼츠', viewCount: 50000, analyzed: false}],
+    audience: {
+      painPoint: [{text: '연음이 붙으면 안 들림', videoCount: 4, channels: ['채널A']}],
+      question: [{text: 't 발음이 왜 ㄹ로 들리나요?', videoCount: 3, channels: ['채널B']}],
+    },
+  });
+  assert.doesNotMatch(slimFull, /undefined|NaN/);
+  assert.ok(slimFull.includes('[가설 · 롱폼 · EP37] 질문 30개 듣기 루프 (7일 조회 112회)'));
+  assert.ok(slimFull.includes('### 두 판정 나란히 보기'));
+  assert.ok(!slimFull.includes('옛 표본 부족'), 'episodeLedger가 있으면 옛 1.5배 보류 표로 폴백하지 않는다');
+  assert.ok(slimFull.includes('### 우리 영상 상·하위 3편 비교'));
+  assert.ok(slimFull.includes('## 10. 이탈 지점'));
+  assert.ok(slimFull.includes('## 11. 스튜디오 실측'));
+  assert.ok(slimFull.includes('## 12. 시청 국가'));
+  assert.ok(slimFull.includes('### 우리 채널 시청자 댓글 (최근 60일)'));
+  assert.ok(slimFull.includes('### 트렌드 섞기 재료'));
+  assert.ok(slimFull.includes('### 검증된 시청자 고민·질문 (audience-needs.json · 갱신 2026-12-14)'));
+  assert.ok(slimFull.includes('연음이 붙으면 안 들림'));
+  assert.ok(slimFull.includes('t 발음이 왜 ㄹ로 들리나요?'));
+
+  // episodeLedger 없으면 옛 1.5배 표 폴백 유지
+  const slimFallback = renderSlimNextEpisodeInput({
+    generatedAt: '2026-12-15T09:00:00Z',
+    outcomes: [{label: 'EP30', publishedAt: '2026-11-20', views7d: 50, verdict: 'hold', reason: '옛 표본 부족'}],
+  });
+  assert.ok(slimFallback.includes('옛 표본 부족'));
+});

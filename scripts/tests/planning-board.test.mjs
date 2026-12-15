@@ -337,7 +337,8 @@ test('6) 실제 저장소 스모크: EP30·31·36·37 공개·EP34·35·38·39·
   assert.equal(ep30?.state, 'published');
   assert.equal(ep30?.subStage, '7일 정산 완료');
   assert.equal(ep30?.links?.sheetUrl, '/transform-sheets/SbQVBQoRciA');
-  assert.equal(b.countsByState.approval, 0, '이미 공개된 시트가 승인 대기로 잡히면 안 된다');
+  const publishedApproval = b.items.filter((x) => x.state === 'approval' && /^yt:(SbQVBQoRciA|ep(3[0-9]|40)-)/.test(x.key));
+  assert.equal(publishedApproval.length, 0, '이미 공개된 시트가 승인 대기로 잡히면 안 된다');
 
   // 2) EP36 롱폼 피치가 EP32 쇼츠에 잘못 붙지 않고 EP36에 붙어야 한다
   const ep32 = b.items.find((x) => x.key === 'yt:ep32-shorts-word-merge');

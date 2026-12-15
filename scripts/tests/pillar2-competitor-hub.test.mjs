@@ -13,13 +13,17 @@ import {
   filterComments,
   hasGarbledText,
   isNonEducationalClip,
+  isUsableTranscript,
   loadTrendClipMaterial,
   nonEduLedgerEntry,
   parseIsoDurationSec,
+  readLedger,
+  rebuildLedgerFromItems,
   resolveLocalWhisper,
   selectRatioBalancedCandidates,
   shouldUseWhisperFallback,
   verifyAnalysisQuotes,
+  writeLedgerSafe,
 } from '../pillar2-competitor-hub.mjs';
 
 test('parseIsoDurationSec & classifyAdTier: 길이 파싱 및 광고·부분협찬 2단 구분', () => {
@@ -269,6 +273,120 @@ test('소네트 분석 실행: 결과 파일이 생겨야 성공, 지시문은 �
     assert.match(badExit.error, /종료 코드 1/);
     const noExe = await hub.runClaudeAnalysisChunk({exe: '', prompt: 'x', cwd: dir, expectedFilePath: out});
     assert.equal(noExe.ok, false);
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
+});
+
+test('readLedger·writeLedgerSafe·rebuildLedgerFromItems: BOM 허용·손상 덮어쓰기 차단·축소 병합·items 복원', async () => {
+  const {mkdtemp, mkdir, writeFile, readFile, rm} = await import('node:fs/promises');
+  const {tmpdir} = await import('node:os');
+  const path = await import('node:path');
+  const dir = await mkdtemp(path.join(tmpdir(), 'hub-ledger-safe-'));
+  try {
+    const hubDir = path.join(dir, 'data', 'youtube', 'competitor-hub-v2');
+    const itemsDir = path.join(hubDir, 'items');
+    await mkdir(itemsDir, {recursive: true});
+    const ledgerPath = path.join(hubDir, 'ledger.json');
+
+    // 1) 없으면 빈 장부
+    const missing = await readLedger(ledgerPath);
+    assert.deepEqual(missing, {version: 1, updatedAt: null, entries: {}});
+
+    // 2) UTF-8 BOM 허용
+    await writeFile(ledgerPath, '\uFEFF' + JSON.stringify({version: 1, updatedAt: '2026-12-15T00:00:00Z', entries: {v1: {status: 'analyzed'}}}), 'utf8');
+    const withBom = await readLedger(ledgerPath);
+    assert.equal(withBom.entries.v1.status, 'analyzed');
+
+    // 3) 손상 JSON / non-plain-object 는 빈 객체로 덮어쓰지 않고 throw
+    const badPath = path.join(hubDir, 'broken-ledger.json');
+    await writeFile(badPath, '{broken json', 'utf8');
+    await assert.rejects(() => readLedger(badPath), /경쟁 허브 장부 읽기 실패\(덮어쓰기 차단\)/);
+    await assert.rejects(() => writeLedgerSafe(badPath, {entries: {}}), /경쟁 허브 장부 읽기 실패\(덮어쓰기 차단\)/);
+    const arrPath = path.join(hubDir, 'arr-ledger.json');
+    await writeFile(arrPath, '[]', 'utf8');
+    await assert.rejects(() => readLedger(arrPath), /경쟁 허브 장부 읽기 실패\(덮어쓰기 차단\)/);
+
+    // 4) 5건 이상 장부 축소 방지 병합 & allowShrink 옵션
+    const fiveEntries = Object.fromEntries(['v1', 'v2', 'v3', 'v4', 'v5'].map((id) => [id, {status: 'analyzed'}]));
+    await writeLedgerSafe(ledgerPath, {updatedAt: '2026-12-15T00:00:00Z', entries: fiveEntries}, {allowShrink: true});
+    await writeLedgerSafe(ledgerPath, {updatedAt: '2026-12-15T01:00:00Z', entries: {v6: {status: 'analyzed'}}});
+    const merged = JSON.parse(await readFile(ledgerPath, 'utf8'));
+    assert.deepEqual(Object.keys(merged.entries).sort(), ['v1', 'v2', 'v3', 'v4', 'v5', 'v6']);
+
+    await writeLedgerSafe(ledgerPath, {updatedAt: '2026-12-15T02:00:00Z', entries: {v1: {status: 'analyzed'}}}, {allowShrink: true});
+    const shrunk = JSON.parse(await readFile(ledgerPath, 'utf8'));
+    assert.deepEqual(Object.keys(shrunk.entries), ['v1']);
+
+    // 5) rebuildLedgerFromItems: baseLedger + items/*.json 누락 복원
+    await writeFile(path.join(itemsDir, 'v2.json'), JSON.stringify({
+      videoId: 'v2',
+      format: '쇼츠',
+      sourceTag: '스튜디오조사',
+      studioFoldsHint: 27,
+      matchedKeyword: '영어 발음',
+      ratio: {outlierRatio: 27},
+      adTier: 'clean',
+      analyzedAt: '2026-12-15T03:00:00Z',
+    }));
+    const rebuilt = await rebuildLedgerFromItems(dir, {
+      baseLedger: {entries: {v3: {status: 'frozen-legacy-report', source: 'outlier-reports'}}},
+      now: new Date('2026-12-15T04:00:00Z'),
+    });
+    assert.equal(rebuilt.beforeCount, 1);
+    assert.equal(rebuilt.afterCount, 3);
+    assert.equal(rebuilt.restoredCount, 2);
+    const saved = JSON.parse(await readFile(ledgerPath, 'utf8'));
+    assert.equal(saved.entries.v2.status, 'analyzed');
+    assert.equal(saved.entries.v2.studioFoldsHint, 27);
+    assert.equal(saved.entries.v2.outlierRatio, 27);
+    assert.equal(saved.entries.v3.status, 'frozen-legacy-report');
+  } finally {
+    await rm(dir, {recursive: true, force: true});
+  }
+});
+
+test('bug-20261215-11: Whisper 헛문장·노래 발성 영상은 걸러내고 영어 발음 영상은 유지한다', async () => {
+  const {mkdtempSync, writeFileSync, rmSync} = await import('node:fs');
+  const {tmpdir} = await import('node:os');
+  const {join} = await import('node:path');
+
+  assert.equal(isUsableTranscript(''), false);
+  assert.equal(isUsableTranscript('[00:00.000 --> 00:05.000] Thank you for watching.'), false);
+  assert.equal(isUsableTranscript('Thanks for watching!\n시청해 주셔서 감사합니다.'), false);
+  assert.equal(isUsableTranscript('오늘은 water 발음을 봅니다. Thank you for watching.'), true);
+
+  assert.equal(
+    isNonEducationalClip({title: '고음 발성 두성 내는 법 - 야생화 커버곡', channelTitle: '보컬트레이닝'}).excluded,
+    true,
+  );
+  assert.equal(
+    isNonEducationalClip({title: '영어 발음과 고음 발성 차이 - 원어민 억양 원리', channelTitle: '영어선생님'}).excluded,
+    false,
+  );
+
+  const dir = mkdtempSync(join(tmpdir(), 'hub-hallucination-'));
+  try {
+    let calls = 0;
+    const fakeGemini = async ({expectedFilePath}) => {
+      calls += 1;
+      const name = expectedFilePath.split(/[\\/]/).pop();
+      if (name === 'packaging.json') writeFileSync(expectedFilePath, JSON.stringify({titleHook: {pattern: 'A', quote: '영어'}}));
+      if (name === 'comments.json') writeFileSync(expectedFilePath, JSON.stringify({resonated: [], painPoints: [], unanswered: [], rawVocabulary: [], sceneToCommentLinks: []}));
+      return {ok: true, model: 'gemini-4-hydrogen-high'};
+    };
+    const res = await analyzeThreeChunks({
+      video: {videoId: 'halluc00001', title: '영어 발음 연습', format: '쇼츠', durationSec: 45},
+      transcriptText: 'Thank you for watching.',
+      keptComments: [{text: '자막 없이도 댓글로 공부해요'}],
+      agyExe: 'agy.exe',
+      claudeExe: null,
+      tmpDir: dir,
+      order: ['gemini'],
+      runGemini: fakeGemini,
+    });
+    assert.equal(calls, 2, 'Whisper 헛문장만 있으면 나레이션 분석을 건너뛴다');
+    assert.equal(res.narration.noTranscript, true);
   } finally {
     rmSync(dir, {recursive: true, force: true});
   }

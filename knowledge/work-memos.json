@@ -4201,6 +4201,11 @@
           "text": "12/15 검사 지적 1 반영: 고정 댓글 사진을 내려간 창에서 크롬 명령으로 찍게 바꿈(Playwright 사진은 내려간 창에서 3/3 시간 초과). 다음 실제 고정(EP36 공개 뒤 새벽 루프) 때 data/youtube/pinned-comment-checks.json의 screenshot 칸이 null이 아니고 output/pin-checks/<영상>.png에 고정 댓글이 담기는지 본다.",
           "by": "AI",
           "at": "2026-12-15T13:21:33+09:00"
+        },
+        {
+          "text": "12/15 20:48 EP35(4lKoVEXlm78) 수동 pin-comment.mjs --yes 실행에서 screenshot이 output/pin-checks/4lKoVEXlm78.png로 정상 기록(null 아님)되고 사진에 @이해하면쉬운영어님이 고정함 배지가 정상 촬영됨을 육안 확인. 12/16 01:00 새벽 루프 postPublish 단계로 자동 마감 대기.",
+          "by": "AI",
+          "at": "2026-12-15T20:53:16+09:00"
         }
       ],
       "autoZone": "youtube-publish",
@@ -4514,9 +4519,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-15T20:25:28+09:00",
+      "evidence": "next-episode-input.mjs 유튜브 전용 시드 분리·비관련 연관어 차단(길 안내 2026-12-15-loop-data-pipe-and-ledger-fix, 단위 시험 통과, 실측 next-episode-input.md 0절 유튜브 6개 시드만 노출 확인)",
       "route": "now",
       "comments": [
         {
@@ -4538,9 +4543,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-15T20:25:38+09:00",
+      "evidence": "pillar2-competitor-hub.mjs Whisper 헛것·노래 발성 필터 추가 및 next-episode-input.mjs 잡음 정규식 확장(단위 시험 통과, 190편 복구 허브 재생성 확인)",
       "route": "now",
       "comments": [
         {
@@ -4562,9 +4567,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-15T20:25:47+09:00",
+      "evidence": "next-episode-input.mjs 1절 옛 1.5배 보류 목록 대신 새벽 2축 판정 비교표 우선 노출 및 success-patterns.json 가설 2건 표시(단위 시험 통과, 실측 next-episode-input.md 확인)",
       "route": "now",
       "comments": [
         {
@@ -4586,9 +4591,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-15T20:25:56+09:00",
+      "evidence": "planning-firewall.mjs 시청자 고민(audience-needs.json) 14일 신선도 점검 추가(단위 시험 통과, 실측 실행 시 '✅ 시청자 고민(audience-needs): 11일 전 (기준 14일)' 출력 확인)",
       "route": "now",
       "comments": [
         {
@@ -4715,6 +4720,30 @@
           "text": "고칠 방향: 편 비교가 시트(transform-sheets/<id>.json) titles도 읽고, 영어 단어 뽑기는 라틴 문자 낱말만. 비차단 경고라 급하지 않음, 다음 길 안내에 묶는다.",
           "by": "AI",
           "at": "2026-12-15T19:05:18+09:00"
+        }
+      ]
+    },
+    {
+      "id": "bug-20261215-19",
+      "kind": "bug",
+      "title": "새 경쟁 영상 댓글 고민이 시청자 고민 파일로 들어가는 길이 없음(12/03 이관분 105건에 멈춤)",
+      "detail": "12/15 루프 데이터 수리 교차 검사 지적 2: audience-needs.json을 쓰는 곳은 12/03 한 번 이관 함수뿐이고 부르는 코드가 없다. npm run pillar2·아침 조사탭은 이 파일을 안 쓴다. 그래서 기획 입력 '검증된 시청자 고민'과 오늘의 추천이 12/03 자료에 멈춰 있고, 기획 방화벽 신선도 경고는 12/18부터 꺼지지 않는다.",
+      "stageIds": [
+        "Y2"
+      ],
+      "createdAt": "2026-12-15T22:51:36+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "discussion",
+      "comments": [
+        {
+          "text": "안내 문구는 사실대로 바로 고쳤다. 통로(경쟁 분석 댓글 고민 → 시청자 고민 파일 누적·updatedAt 갱신)는 '모은 재료를 만드는 순간에 쓰기' 논의(2026-12-15-plan-knowledge-drawer-stage-routing)의 시청자 말 재료와 같은 일이라 그 묶음 4에서 함께 만든다. 예상 30~60분.",
+          "by": "AI",
+          "at": "2026-12-15T22:51:36+09:00"
         }
       ]
     }
@@ -6863,6 +6892,22 @@
       "memoId": "",
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5"
+    },
+    {
+      "id": "time-20261215-7",
+      "task": "워크플로우 루프 5종 수리 + EP41 시트·화면·모션 전면 재작성",
+      "estimateMin": [
+        30,
+        60
+      ],
+      "startedAt": "2026-12-15T19:50:12+09:00",
+      "endedAt": "2026-12-15T20:39:30+09:00",
+      "actualMin": 49,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
     }
   ],
   "ideaComments": {

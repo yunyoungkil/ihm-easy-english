@@ -37,7 +37,7 @@ import {buildIngredientComparison, REMIX_GUIDANCE_RULES} from './episode-ledger.
 import {isNonEducationalClip} from './pillar2-competitor-hub.mjs';
 import {summarizePlanningNotesForNextInput} from './planning-board.mjs';
 
-const HUB_OFFTOPIC_NOISE_RE = /육아휴직|부성\s*휴직|스웨덴\s*연구|파닉스송|영어동요|어린이\s*동요/i;
+const HUB_OFFTOPIC_NOISE_RE = /육아휴직|부성\s*휴직|스웨덴\s*연구|파닉스송|영어동요|어린이\s*동요|야생화|고음\s*구간|고음\s*발성|보컬\s*트레이닝|노래\s*발성/i;
 
 const SEARCH_NOISE_RE = /(?:리프팅|메이크업|논란|라이브|사모예드|주가|나스닥|월드컵|건강보험|먹방|브이로그|팬캠|코스프레|아이돌|예고편|티저|언박싱|다이어트|레시피|듀로|모몽가|벽\s*통과|슈뻘맨|아이언하트|skidrow|bts|reaction|kpop|k-pop|game|minecraft|roblox)/i;
 const LEARNING_SEARCH_RE = /(?:영어|영단어|영문법|회화|발음|어순|전치사|시제|관사|동사|문장|미드|독해|청해|리스닝|스피킹|원어민|콩글리시|구동사|뉘앙스|표현|파닉스|스펠링|알파벳|억양|연음|강세|묵음|철자|단어|흘려듣기|입근육|버터발음|섀도잉|쉐도잉)/i;
@@ -910,6 +910,8 @@ export function renderKoreanTrends(store, trendComparison = null) {
   return out;
 }
 
+export const OFFTOPIC_RELATED_RE = /어린이박물관|국어사전|양지사다이어리|나미야잡화점|산업안전지도사|수정테이프|중국어|일본어번역|통합사회|수능등급|로보카폴리|메타인지|세탁기|건조기|에어컨|주방후드|삼성케어플러스|교통카드|^파일$|^시사$/i;
+
 /** 기둥 1(키워드 레이더 data/keywords/pillar1-keywords.json) 요약. */
 export function summarizePillar1Keywords(store, limitPerSeed = 6) {
   if (!store || !Array.isArray(store.seeds) || !store.seeds.length) return null;
@@ -919,6 +921,7 @@ export function summarizePillar1Keywords(store, limitPerSeed = 6) {
     updatedAt: s.updatedAt || store.updatedAt || null,
     topRelated: filterAcademyNoise(Array.isArray(s.naverRelatedTop) ? s.naverRelatedTop : [], s.tag || '유튜브')
       .filter((k) => k?.keyword && Number(k.total) > 0)
+      .filter((k) => s.tag === '가전블로그' || !OFFTOPIC_RELATED_RE.test(String(k.keyword).trim()))
       .sort((a, b) => Number(b.total) - Number(a.total))
       .slice(0, limitPerSeed),
   }));
@@ -930,8 +933,10 @@ export function renderPillar1Keywords(summary) {
   if (!summary || !summary.seeds?.length) {
     return [...out, '기둥 1 키워드 수집 전(`data/keywords/pillar1-keywords.json`).', ''];
   }
-  out.push(`수집 시각: ${day(summary.updatedAt)} · 시드 ${summary.seeds.length}개.`, '');
-  for (const s of summary.seeds) {
+  const nonAppliance = summary.seeds.filter((s) => s.tag !== '가전블로그');
+  const seeds = nonAppliance.length ? nonAppliance : summary.seeds;
+  out.push(`수집 시각: ${day(summary.updatedAt)} · 시드 ${seeds.length}개.`, '');
+  for (const s of seeds) {
     const kws = s.topRelated.map((k) => `${k.keyword}(월 ${Number(k.total).toLocaleString('ko-KR')})`).join(', ');
     out.push(`- **${s.seed}**${s.tag ? ` [${s.tag}]` : ''}: ${kws || '연관 키워드 없음'}`);
   }
@@ -946,7 +951,7 @@ const effectiveHubRatio = (it) => {
   return Number.isFinite(num) && num > 0 ? num : null;
 };
 
-const META_TRUNCATION_NOISE_RE = /제공된\s*자막|자막\s*원문이.*중단|최종\s*마무리는\s*담겨\s*있지|자막이\s*끊겨|중도\s*절단|확인할\s*수\s*없(?:음|습|다)|분석\s*불가/i;
+const META_TRUNCATION_NOISE_RE = /제공된\s*자막|자막\s*원문이.*중단|최종\s*마무리는\s*담겨\s*있지|자막이\s*끊겨|중도\s*절단|확인할\s*수\s*없(?:음|습|다)|분석\s*불가|Thank\s*you\s*for\s*watching|한\s*문장뿐|3초\s*훅\s*요소가\s*없음|자막\s*원문에\s*없음|회수\s*없이/i;
 
 const cleanSnippet = (v, max = 64) => {
   const s = String(v || '').replace(/\s+/g, ' ').trim();
@@ -1115,7 +1120,7 @@ export function summarizePillar2Hub(ledger, items = [], limit = 8) {
     const nar = it.analysis?.narration;
     if (nar && narrationGems.length < 4) {
       const parts = [nar.evidenceOrAnalogy?.what, nar.patternBreaks?.[0]?.what, nar.openLoops?.[0]?.what]
-        .filter((p) => p && !HUB_OFFTOPIC_NOISE_RE.test(String(p)));
+        .filter((p) => p && !HUB_OFFTOPIC_NOISE_RE.test(String(p)) && !META_TRUNCATION_NOISE_RE.test(String(p)));
       if (parts.length) narrationGems.push({title: it.title || it.videoId, summary: parts.slice(0, 2).join(' / ')});
     }
   }
@@ -1250,7 +1255,7 @@ export function renderPillar2Hub(summary) {
 
 /** 12/03 결정문 10번: 기획 시작 시 맨 먼저 읽는 핵심 6덩어리 슬림 요약. */
 export function renderSlimPlanningSummary(input) {
-  const {pillar1Keywords, pillar2Hub, baselines, communityPosts, koreanTrends, recentTopics, narrationFixPairs = [], ownerPlanningNotes = [], generatedAt} = input;
+  const {pillar1Keywords, pillar2Hub, baselines, communityPosts, koreanTrends, recentTopics, narrationFixPairs = [], ownerPlanningNotes = [], autoPicks = null, generatedAt} = input;
   const out = ['## 0. 기획 출발 요약 — 핵심 6덩어리 (12/03 슬림 본)', ''];
 
   // 0) 대표님 기획 리스트 우선순위·메모 (있을 때만 맨 위에 바로 노출)
@@ -1263,9 +1268,25 @@ export function renderSlimPlanningSummary(input) {
     out.push(`0. **대표님 기획 리스트 우선순위·메모**: ${noteLine}`);
   }
 
+  // 0-2) 오늘의 AI 추천 후보 (auto-picks.json 중 유튜브 후보)
+  const ytPicks = (Array.isArray(autoPicks?.picks) ? autoPicks.picks : [])
+    .filter((p) => String(p?.channel || '').startsWith('youtube'));
+  if (ytPicks.length) {
+    const pickLine = ytPicks.slice(0, 3).map((p) => { // allow-literal: 요약 상단 추천 후보 상한
+      const label = p.channelLabel ? `${p.channelLabel} ` : '';
+      const timing = p.recommendedTiming ? ` (${p.recommendedTiming})` : '';
+      const why = p.reason ? ` — ${cut(p.reason, 80)}` : '';
+      return `${label}「${cut(p.title || p.topic || '', 32)}」${timing}${why}`;
+    }).join(' / ');
+    // 12/15 교차 검사 지적 3: 새벽 루프가 이 문서를 추천 후보보다 먼저 써서 늘 전날 후보다 → "오늘의" 대신 후보 날짜를 적는다.
+    out.push(`0-2. **AI 추천 후보(${input.autoPicks?.dateKst || '날짜 기록 없음'} 기준 · auto-picks.json)**: ${pickLine}`);
+  }
+
   // 1) 기둥 1 키워드·롱테일
   if (pillar1Keywords?.seeds?.length) {
-    const seedLine = pillar1Keywords.seeds.map((s) => `${s.seed}(${s.topRelated.slice(0, 3).map((k) => `${k.keyword} ${Number(k.total).toLocaleString('ko-KR')}`).join(', ')})`).join(' · ');
+    const ytSeeds = pillar1Keywords.seeds.filter((s) => !s.tag || s.tag === '유튜브');
+    const chosenSeeds = (ytSeeds.length ? ytSeeds : pillar1Keywords.seeds).slice(0, 6); // allow-literal: 요약 상단 키워드 시드 상한
+    const seedLine = chosenSeeds.map((s) => `${s.seed}(${s.topRelated.slice(0, 3).map((k) => `${k.keyword} ${Number(k.total).toLocaleString('ko-KR')}`).join(', ')})`).join(' · ');
     out.push(`1. **뽑힌 키워드 · 롱테일(기둥 1)**: ${seedLine}`);
   } else {
     out.push('1. **뽑힌 키워드 · 롱테일(기둥 1)**: 수집 전');
@@ -1813,7 +1834,12 @@ export function buildFromProject(projectDir, now = new Date()) {
   return {
     generatedAt: now.toISOString(),
     ownerPlanningNotes: summarizePlanningNotesForNextInput(projectDir, {now}),
-    freshness: {catalogSyncedAt: catalog.syncedAt || null, analyticsRange: range, audienceDnaUpdatedAt: null},
+    freshness: {
+      catalogSyncedAt: catalog.syncedAt || null,
+      analyticsRange: range,
+      audienceDnaUpdatedAt: null,
+      audienceNeedsUpdatedAt: readJson(join(dataDir, 'competitor-hub-v2', 'audience-needs.json'), null)?.updatedAt || null,
+    },
     comparisons: Object.fromEntries(['LONGFORM', 'SHORTS'].map((format) => [format, compareOurVideos({catalogVideos: videos, views7d, reach, performance, format, now})])),
     searchTerms: analytics.searchTerms || [],
     trafficSources: summarizeTrafficSources(analytics.trafficSources || []),
@@ -1823,6 +1849,8 @@ export function buildFromProject(projectDir, now = new Date()) {
     reviews,
     outcomes: loadEpisodeOutcomes(projectDir, now),
     successPatternCount: (patterns.entries || []).length,
+    successPatterns: patterns.entries || [],
+    autoPicks: readJson(join(projectDir, 'data', 'planning', 'auto-picks.json'), null),
     outlierReports: summarizeOutlierReports(allOutlierReports),
     outlierPool: summarizeOutlierPool(allOutlierReports, loadedSheets, {caseByVideoId}),
     baselines: readJson(join(dataDir, 'baselines.json'), null),
@@ -1878,16 +1906,43 @@ export function renderSlimNextEpisodeInput(input) {
   const judged = outcomes.filter((o) => o.verdict !== 'pending');
   const counts = Object.entries(outcomes.reduce((acc, o) => ({...acc, [o.verdict]: (acc[o.verdict] || 0) + 1}), {}))
     .map(([k, n]) => `${VERDICT[k] || k} ${n}편`).join(', ');
-  out.push(`판정 대상 ${outcomes.length}편: ${counts || '없음'}. 통한 요소 기록 ${successPatternCount}개.`);
-  if (judged.length) {
+  const patternCount = successPatternCount || (input.successPatterns?.length || 0);
+  out.push(`판정 대상 ${outcomes.length}편: ${counts || '없음'}. 통한 요소 기록 ${patternCount}개.`);
+  if (Array.isArray(input.successPatterns) && input.successPatterns.length) {
+    for (const p of input.successPatterns.slice(0, 5)) { // allow-literal: 최근 성공 요소 요약 상한
+      out.push(`- [${p.status || '가설'} · ${p.format || '-'} · ${p.episode || p.videoId || '-'}] ${cut(p.coreSuccessFactor || p.title || '', 70)} (7일 조회 ${show(p.views7d, '회')})`);
+    }
+  }
+  const hasLedgerRows = Boolean(input.episodeLedger?.rows?.length);
+  const dualLines = hasLedgerRows ? renderDualVerdictComparison(input.episodeLedger) : [];
+  if (hasLedgerRows && dualLines.length) {
+    out.push(...dualLines);
+  } else if (judged.length) {
     out.push('', '| 편 | 공개일 | 7일 조회 | 판정 | 이유 |', '|---|---|---|---|---|');
     judged.sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt))).slice(0, 6)
       .forEach((o) => out.push(`| ${o.label} | ${day(o.publishedAt)} | ${show(o.views7d, '회')} | ${VERDICT[o.verdict] || o.verdict} | ${cell(o.reason || '')} |`));
   }
-  out.push(...renderDualVerdictComparison(input.episodeLedger));
-  out.push(...renderLedgerStageAndIngredientSummary(input.episodeLedger));
+  if (hasLedgerRows) {
+    out.push(...renderLedgerStageAndIngredientSummary(input.episodeLedger));
+  }
   out.push('');
   out.push(...renderBaselines(input.baselines, input.variableGroups || []).slice(1));
+  if (input.comparisons?.SHORTS?.top?.length || input.comparisons?.LONGFORM?.top?.length) {
+    out.push('### 우리 영상 상·하위 3편 비교 (7일 조회 · 클릭률 · 시청 비율)', '');
+    for (const [key, label] of [['LONGFORM', '롱폼'], ['SHORTS', '쇼츠']]) {
+      const cmp = input.comparisons?.[key];
+      if (!cmp?.top?.length) continue;
+      out.push(`**${label}** (최근 ${cmp.count ?? '-'}편 중앙값 ${show(cmp.medianViews7d, '회')}${cmp.smallSample ? ' · 작은 표본 가설' : ''})`);
+      const fmtRow = (tag, v) => {
+        const ctrText = v.ctr == null ? '클릭률 측정 전' : `클릭률 ${v.ctr}%(노출 ${v.impressions ?? '?'})`;
+        const avpText = v.averageViewPercentage == null ? '시청비율 측정 전' : `시청 ${v.averageViewPercentage}%`;
+        return `- [${label} ${tag}] 「${cut(v.title, 28)}」(\`${v.videoId}\`): 7일 ${show(v.views7d, '회')} · ${ctrText} · ${avpText}`;
+      };
+      for (const v of cmp.top.slice(0, 3)) out.push(fmtRow('상위', v));
+      for (const v of (cmp.bottom || []).slice(0, 3)) out.push(fmtRow('하위', v));
+      out.push('');
+    }
+  }
   if (trafficSources?.items?.length) {
     out.push('### 채널 유입 경로', '', `분석 기간 ${freshness.analyticsRange || '측정 전'} 전체 유입 합계 **${trafficSources.totalViews.toLocaleString('ko-KR')}회** · 총 시청 ${trafficSources.totalMinutes.toLocaleString('ko-KR')}분.`, '', '| 유입 경로 | 조회수 | 비중 | 시청 시간 |', '|---|---|---|---|');
     trafficSources.items.slice(0, 6).forEach((t) => out.push(`| ${cell(t.label)} | ${t.views.toLocaleString('ko-KR')}회 | ${t.sharePct}% | ${t.minutes.toLocaleString('ko-KR')}분 |`));
@@ -1902,6 +1957,24 @@ export function renderSlimNextEpisodeInput(input) {
     out.push(`영어 학습 관련 검색 유입 없음 (비학습 잡음 ${droppedCount}건 제외).`);
   }
   out.push('');
+  if (input.retention?.some((x) => x?.drops?.length)) {
+    out.push(...renderRetention(input.retention));
+  }
+  if (input.studio?.periods?.['4_weeks']?.total) {
+    out.push(...renderStudioMetrics(input.studio, input.titles));
+  }
+  if (input.audienceCountries?.periods?.['28d']) {
+    out.push(...renderAudienceCountries(input.audienceCountries));
+  }
+  if (input.viewerComments?.length) {
+    const qs = input.viewerComments.filter((c) => c.question).length;
+    out.push(`### 우리 채널 시청자 댓글 (최근 ${VIEWER_COMMENT_DAYS}일)`, '');
+    out.push(`${input.viewerComments.length}개 중 질문 ${qs}개. 실제 댓글 원문이다.`, '');
+    for (const c of input.viewerComments.slice(0, 8)) { // allow-literal: 슬림 본 댓글 표시 상한
+      out.push(`- ${day(c.publishedAt)} · ${cut(c.title, 28)}: "${cut(c.text, 100)}"${c.question ? ' (질문)' : ''}${c.replied ? '' : ' (답글 없음)'}`);
+    }
+    out.push('');
+  }
   if (reviews.length) {
     out.push('### 최근 리뷰의 교훈', '');
     reviews.forEach((r) => {
@@ -1913,8 +1986,28 @@ export function renderSlimNextEpisodeInput(input) {
   out.push(...renderCommunitySignals(input.communityPosts));
   // 요약 0절이 '13절 참고'라고 가리키는데 12/03 줄인 본에서 13절이 빠져 있었다(2026-12-06). 14일 안의 트렌드가 있을 때만 싣는다.
   if (!koreanTrendsNeedRefresh(input.koreanTrends)) out.push(...renderKoreanTrends(input.koreanTrends, input.trendComparison));
+  if (input.trendClips?.length) out.push(...renderTrendClips(input.trendClips));
   out.push(...renderPillar1Keywords(input.pillar1Keywords));
   out.push(...renderPillar2Hub(input.pillar2Hub));
+  if (input.audience?.painPoint?.length || input.audience?.question?.length) {
+    out.push(`### 검증된 시청자 고민·질문 (audience-needs.json · 갱신 ${day(freshness.audienceNeedsUpdatedAt)})`, '');
+    if (input.audience.painPoint?.length) {
+      out.push('**고민 상위**');
+      for (const [i, e] of input.audience.painPoint.slice(0, 5).entries()) {
+        const ch = e.channels?.length ? ` (${e.channels.slice(0, 3).join(', ')})` : '';
+        out.push(`${i + 1}. "${cut(e.text, 120)}" — 경쟁 영상 ${e.videoCount ?? 0}개${ch}`);
+      }
+      out.push('');
+    }
+    if (input.audience.question?.length) {
+      out.push('**질문 상위**');
+      for (const [i, e] of input.audience.question.slice(0, 5).entries()) {
+        const ch = e.channels?.length ? ` (${e.channels.slice(0, 3).join(', ')})` : '';
+        out.push(`${i + 1}. "${cut(e.text, 120)}" — 경쟁 영상 ${e.videoCount ?? 0}개${ch}`);
+      }
+      out.push('');
+    }
+  }
   out.push(...renderPackagingCasesSlim(input.packagingCasesSlim));
   out.push(...renderRecentTopics(recentTopics));
   out.push(...renderPitchLog(input.pitchLog));

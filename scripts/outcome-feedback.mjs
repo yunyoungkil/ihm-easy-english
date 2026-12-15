@@ -4,12 +4,12 @@
 // - 경쟁 허브 3중 방어: 2회 연속 부진 시 삭제 대신 추천 순위 1칸 하락 · 채널 동반 침체기 감점 면제 · 60일 경과/5배 초대박 시 복구.
 
 import {existsSync, readFileSync} from 'node:fs';
-import {mkdir, writeFile} from 'node:fs/promises';
+import {mkdir} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {MIN_POINTS_POOL, QUANTILE_MEDIAN, QUANTILE_UPPER, quantile, stayedObservation} from './baseline.mjs';
 import {applyOutcomeFeedbackToPillar1} from './pillar1-keywords.mjs';
-import {LEDGER_REL, loadHubItems} from './pillar2-competitor-hub.mjs';
+import {LEDGER_REL, loadHubItems, readLedger, writeLedgerSafe} from './pillar2-competitor-hub.mjs';
 import {MIN_VIEWS_7D, loadEpisodeOutcomes} from './planning-outcome.mjs';
 
 export const FLOATING_WIN_MULTIPLIER = 0.8; // allow-literal: 최근 90일 최고 -20% 유동선
@@ -344,7 +344,8 @@ export async function runOutcomeFeedbackSync(projectDir = process.cwd(), now = n
   const pillar1Feedback = await applyOutcomeFeedbackToPillar1(projectDir, {evaluated}, now);
 
   const ledgerPath = path.join(projectDir, LEDGER_REL);
-  const ledger = readJsonSafe(ledgerPath, {version: 1, updatedAt: null, entries: {}});
+  // 12/15 교차 검사 지적 1: 못 읽으면 빈 장부로 통째 다시 쓰던 길이 장부 증발(34793097)의 유력 경로 → 깨졌으면 멈추고, 쓰기는 축소 방지 병합으로.
+  const ledger = await readLedger(ledgerPath);
   const hubItems = loadHubItems(projectDir);
   const channelDefense = applyHubThreeLayerDefense({ledger, items: hubItems, evaluatedOutcomes: evaluated, now});
   ledger.channelDefense = channelDefense;
@@ -359,7 +360,7 @@ export async function runOutcomeFeedbackSync(projectDir = process.cwd(), now = n
   };
   ledger.updatedAt = now.toISOString();
   await mkdir(path.dirname(ledgerPath), {recursive: true});
-  await writeFile(ledgerPath, JSON.stringify(ledger, null, 2) + '\n', 'utf8');
+  await writeLedgerSafe(ledgerPath, ledger);
 
   return {
     ok: true,

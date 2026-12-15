@@ -5,7 +5,7 @@
 
 import {execFile, spawn} from 'node:child_process';
 import {existsSync, readdirSync, readFileSync} from 'node:fs';
-import {mkdir, mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
+import {mkdir, mkdtemp, readFile, rename, rm, unlink, writeFile} from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -203,6 +203,19 @@ export const TRANSCRIPT_BLOCK_REASON = '자막 받기 막힘(유튜브가 이 PC
 export const WHISPER_MAX_DURATION_SEC = 300; // allow-literal: 5분(300초) 이하 짧은 영상·쇼츠에만 로컬 음성인식 적용(2026-12-07 대표님 확정)
 export const MIN_COMMENTS_WITHOUT_TRANSCRIPT = 15; // allow-literal: 자막·음성인식 없어도 댓글 15개 이상이면 제목·댓글만 분석 저장(2026-12-07 대표님 확정)
 export const WHISPER_MIN_TEXT_LEN = 20; // allow-literal: 짧은 발음 비교 쇼츠 허용 최소 글자 수
+export const WHISPER_HALLUCINATION_RE = /^(?:thank\s+you\s+(?:so\s+much\s+)?for\s+watching\.?|thanks\s+for\s+watching\.?|subtitles\s+by[^.!?]{0,40}\.?|시청해\s*주셔서\s*감사합니다\.?|구독과\s*좋아요[^.!?]{0,20}\.?)$/i;
+
+/** 타임스탬프 제거 후 비었거나 Whisper 대표 헛문장(Thank you for watching. 등)만으로 채워진 자막을 거른다(bug-20261215-11). */
+export function isUsableTranscript(text = '') {
+  const noTs = String(text || '').replace(/\[\d+:\d+[^\]]*\]/g, ' ');
+  if (!noTs.replace(/\s+/g, ' ').trim()) return false;
+  const parts = noTs
+    .split(/[.!?\r\n]+/)
+    .map((s) => s.replace(/\s+/g, ' ').trim())
+    .filter(Boolean);
+  if (!parts.length) return false;
+  return !parts.every((p) => WHISPER_HALLUCINATION_RE.test(p));
+}
 
 /** 자막이 없거나 언어가 어긋난 5분 이하 영상만 로컬 음성인식 대상(유튜브 IP 차단 중엔 시도하지 않는다). */
 export function shouldUseWhisperFallback({transcriptError = '', durationSec = 0} = {}) {
@@ -260,6 +273,8 @@ const NON_EDU_CLIP_RE = /엔믹스|아이돌|예능|엔터|짤막|짤방|명장�
 const KIDS_SONG_HARD_BLOCK_RE = /파닉스송|영어동요|동요\s*모음|동요\s*메들리|비비파닉스|웅진빅박스|어린이\s*영어|키즈\s*영어|아기\s*영어/i;
 // 3-1(2026-12-09): 유명인 연설 흘려듣기·수면 영어 연설 클립 차단(예: 앤 해서웨이 UN 육아휴직 연설 흘려듣기)
 const NON_EDU_SPEECH_RE = /영어로\s*잠들기|연설\s*\|.*흘려듣기|유엔\s*연설|UN\s*연설|수면\s*영어\s*연설/i;
+const SINGING_VOCAL_RE = /고음\s*발성|보컬\s*트레이닝|노래\s*발성|노래\s*잘\s*부르는|두성|흉성|믹스보이스|야생화|커버곡|노래방/i;
+const ENGLISH_SUBJECT_RE = /영어|영단어|영문법|회화|리스닝|파닉스|english/i;
 const EDU_TEACHING_CUE_RE = /입술|혀\s*위치|강세|연음|파닉스|법칙|자음|모음|원리|교정|발성/;
 const COMMERCIAL_INQUIRY_RE = /앱\s*이름|무슨\s*앱|어플|교재\s*(?:이름|추천|뭐)|책\s*(?:이름|추천)|학원\s*(?:어디|추천)|수강료|가격이|구매처|링크\s*어디|무슨\s*강의/i;
 const TECH_COMPLAINT_RE = /화질|음질|볼륨|소리가\s*(?:작|안)|자막\s*(?:오타|이\s*안|깨)|싱크|편집이|브금|bgm|배경음|모자이크/i;
@@ -395,6 +410,9 @@ export function isNonEducationalClip({title = '', description = '', channelTitle
   }
   if (NON_EDU_SPEECH_RE.test(headText)) {
     return {excluded: true, reason: '유명인 연설 흘려듣기·비학습 클립 제외'};
+  }
+  if (SINGING_VOCAL_RE.test(headText) && !ENGLISH_SUBJECT_RE.test(headText)) {
+    return {excluded: true, reason: '노래·보컬 발성 영상 제외(영어 발음·듣기 교육 아님)'};
   }
   if (!NON_EDU_CLIP_RE.test(headText)) return {excluded: false, reason: null};
   if (EDU_TEACHING_CUE_RE.test(`${title} ${String(transcript || '').slice(0, 500)}`)) {
@@ -754,7 +772,8 @@ export function buildHubAnalysisPrompts({video = {}, transcriptText = '', keptCo
  * 그 모델을 이번 실행 동안 못 쓰게 표시하고 다음 모델로 넘긴다(2026-12-05). 쓸 수 있는 모델이 없으면 던진다(호출한 쪽이 분석 대기로 넘긴다).
  * runGemini·runClaude는 시험에서 가짜로 바꿀 수 있게 열어 둔 자리다.
  */
-export async function analyzeThreeChunks({video, transcriptText, keptComments, agyExe, claudeExe, tmpDir, router, order = ['gemini', 'claude'], hasTranscript = Boolean(String(transcriptText || '').trim()), runGemini = runGeminiCli, runClaude = runClaudeAnalysisChunk}) {
+export async function analyzeThreeChunks({video, transcriptText, keptComments, agyExe, claudeExe, tmpDir, router, order = ['gemini', 'claude'], hasTranscript = isUsableTranscript(transcriptText), runGemini = runGeminiCli, runClaude = runClaudeAnalysisChunk}) {
+  const usableTranscript = Boolean(hasTranscript) && isUsableTranscript(transcriptText);
   const pkgPath = path.join(tmpDir, 'packaging.json');
   const narPath = path.join(tmpDir, 'narration.json');
   const cmtPath = path.join(tmpDir, 'comments.json');
@@ -790,33 +809,121 @@ export async function analyzeThreeChunks({video, transcriptText, keptComments, a
   // 폴더 지우기가 실행돼 EBUSY로 새벽 수집 전체가 멈췄다(2026-12-04 매일 루프).
   const settled = await Promise.allSettled([
     runChunk(pkgPrompt, pkgPath),
-    ...(hasTranscript ? [runChunk(narPrompt, narPath)] : []),
+    ...(usableTranscript ? [runChunk(narPrompt, narPath)] : []),
     runChunk(cmtPrompt, cmtPath),
   ]);
   const failed = settled.find((s) => s.status === 'rejected');
   if (failed) throw failed.reason;
   const packaging = settled[0].value;
-  const narration = hasTranscript
+  const narration = usableTranscript
     ? settled[1].value
     : {noTranscript: true, reason: '자막·음성인식 스크립트 없음(제목·댓글만 분석)'};
-  const comments = hasTranscript ? settled[2].value : settled[1].value;
+  const comments = usableTranscript ? settled[2].value : settled[1].value;
   return {packaging, narration, comments, analysisModels: [...usedModels]};
 }
 
-async function readLedger(ledgerPath) {
+export const LEDGER_SHRINK_GUARD_MIN = 5; // allow-literal: 소규모 테스트 제외, 5건 이상 장부 축소 차단
+
+export async function readLedger(ledgerPath) {
   if (!existsSync(ledgerPath)) return {version: 1, updatedAt: null, entries: {}};
+  let parsed;
   try {
-    const parsed = JSON.parse(await readFile(ledgerPath, 'utf8'));
-    const base = parsed && typeof parsed === 'object' ? parsed : {};
-    return {
-      ...base,
-      version: 1,
-      updatedAt: base.updatedAt || null,
-      entries: base.entries && typeof base.entries === 'object' ? base.entries : {},
-    };
+    const raw = (await readFile(ledgerPath, 'utf8')).replace(/^\uFEFF/, '');
+    parsed = JSON.parse(raw);
   } catch {
-    return {version: 1, updatedAt: null, entries: {}};
+    throw new Error(`경쟁 허브 장부 읽기 실패(덮어쓰기 차단): ${ledgerPath}`);
   }
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    throw new Error(`경쟁 허브 장부 읽기 실패(덮어쓰기 차단): ${ledgerPath}`);
+  }
+  return {
+    ...parsed,
+    version: 1,
+    updatedAt: parsed.updatedAt || null,
+    entries: parsed.entries && typeof parsed.entries === 'object' && !Array.isArray(parsed.entries) ? parsed.entries : {},
+  };
+}
+
+export async function writeLedgerSafe(ledgerPath, ledger, {allowShrink = false} = {}) {
+  await mkdir(path.dirname(ledgerPath), {recursive: true});
+  const nextEntries = ledger?.entries && typeof ledger.entries === 'object' && !Array.isArray(ledger.entries)
+    ? {...ledger.entries}
+    : {};
+  let mergedEntries = nextEntries;
+  if (existsSync(ledgerPath) && !allowShrink) {
+    const prev = await readLedger(ledgerPath);
+    const prevEntries = prev.entries && typeof prev.entries === 'object' ? prev.entries : {};
+    if (Object.keys(prevEntries).length >= LEDGER_SHRINK_GUARD_MIN && Object.keys(nextEntries).length < Object.keys(prevEntries).length) {
+      mergedEntries = {...prevEntries, ...nextEntries};
+    }
+  }
+  const outDoc = {
+    ...(ledger && typeof ledger === 'object' ? ledger : {}),
+    version: 1,
+    updatedAt: ledger?.updatedAt ?? null,
+    entries: mergedEntries,
+  };
+  const payload = JSON.stringify(outDoc, null, 2) + '\n';
+  const tmpPath = `${ledgerPath}.tmp.${process.pid}.${Date.now()}`;
+  await writeFile(tmpPath, payload, 'utf8');
+  try {
+    await rename(tmpPath, ledgerPath);
+  } catch (err) {
+    if (err?.code === 'EPERM' || err?.code === 'EBUSY' || err?.code === 'EXDEV') {
+      await writeFile(ledgerPath, payload, 'utf8');
+      await unlink(tmpPath).catch(() => {});
+    } else {
+      await unlink(tmpPath).catch(() => {});
+      throw err;
+    }
+  }
+  return outDoc;
+}
+
+export async function rebuildLedgerFromItems(projectDir = process.cwd(), {baseLedger = null, now = new Date()} = {}) {
+  const ledgerPath = path.join(projectDir, LEDGER_REL);
+  const itemsDir = path.join(projectDir, ITEMS_DIR_REL);
+  const ledger = await readLedger(ledgerPath);
+  const beforeCount = Object.keys(ledger.entries).length;
+  if (baseLedger?.entries && typeof baseLedger.entries === 'object') {
+    for (const [vid, entry] of Object.entries(baseLedger.entries)) {
+      if (!ledger.entries[vid] && entry && typeof entry === 'object') {
+        ledger.entries[vid] = entry;
+      }
+    }
+  }
+  if (existsSync(itemsDir)) {
+    for (const name of readdirSync(itemsDir)) {
+      if (!name.endsWith('.json')) continue;
+      let item;
+      try {
+        item = JSON.parse(readFileSync(path.join(itemsDir, name), 'utf8').replace(/^\uFEFF/, ''));
+      } catch {
+        continue;
+      }
+      const vid = String(item?.videoId || name.replace(/\.json$/, '')).trim();
+      if (!vid || ledger.entries[vid]) continue;
+      ledger.entries[vid] = {
+        status: 'analyzed',
+        format: item.format || '',
+        sourceTag: item.sourceTag || '',
+        ...(item.studioFoldsHint != null ? {studioFoldsHint: item.studioFoldsHint} : {}),
+        matchedKeyword: item.matchedKeyword ?? '',
+        outlierRatio: item.ratio?.outlierRatio ?? null,
+        adTier: item.adTier || 'clean',
+        analyzedAt: item.analyzedAt || null,
+      };
+    }
+  }
+  ledger.updatedAt = now.toISOString();
+  await writeLedgerSafe(ledgerPath, ledger);
+  const afterCount = Object.keys(ledger.entries).length;
+  return {
+    ledgerPath,
+    beforeCount,
+    afterCount,
+    restoredCount: afterCount - beforeCount,
+  };
 }
 
 /**
@@ -964,7 +1071,7 @@ export async function syncFrozenReportsToLedger(projectDir = process.cwd(), now 
   }
   if (added > 0 || !existsSync(ledgerPath)) {
     ledger.updatedAt = now.toISOString();
-    await writeFile(ledgerPath, JSON.stringify(ledger, null, 2) + '\n', 'utf8');
+    await writeLedgerSafe(ledgerPath, ledger);
   }
   return {ledgerPath, totalFrozen: frozenIds.size, added, totalEntries: Object.keys(ledger.entries).length};
 }
@@ -1134,7 +1241,7 @@ export async function migrateLegacyOutliersAndAudience(projectDir = process.cwd(
   }
 
   ledger.updatedAt = now.toISOString();
-  await writeFile(ledgerPath, JSON.stringify(ledger, null, 2) + '\n', 'utf8');
+  await writeLedgerSafe(ledgerPath, ledger);
   return {migrated, merged, totalItems: loadHubItems(projectDir).length, audienceCount};
 }
 
@@ -1373,7 +1480,7 @@ export async function runPillar2Hub({
     }
     let subRes = await fetchTranscript(cand.videoId);
     let transcriptSource = 'youtube';
-    let hasTranscript = Boolean(subRes.ok && subRes.text.length >= 40);
+    let hasTranscript = Boolean(subRes.ok && subRes.text.length >= 40 && isUsableTranscript(subRes.text));
     if (!hasTranscript) {
       const reason = describeTranscriptSkip(subRes.error);
       if (reason === TRANSCRIPT_BLOCK_REASON) {
@@ -1389,7 +1496,7 @@ export async function runPillar2Hub({
           skipped.push({videoId: cand.videoId, reason: TRANSCRIPT_BLOCK_REASON});
           continue;
         }
-        if (wRes.ok && wRes.text.length >= WHISPER_MIN_TEXT_LEN) {
+        if (wRes.ok && wRes.text.length >= WHISPER_MIN_TEXT_LEN && isUsableTranscript(wRes.text)) {
           subRes = wRes;
           transcriptSource = 'whisper-cpp';
           hasTranscript = true;
@@ -1531,7 +1638,7 @@ export async function runPillar2Hub({
   }
 
   ledger.updatedAt = now.toISOString();
-  await writeFile(ledgerPath, JSON.stringify(ledger, null, 2) + '\n', 'utf8');
+  await writeLedgerSafe(ledgerPath, ledger);
 
   return {
     ok: true,

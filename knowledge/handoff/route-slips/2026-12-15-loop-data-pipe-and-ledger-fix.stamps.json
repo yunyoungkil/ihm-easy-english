@@ -1,0 +1,47 @@
+{
+  "slip": "2026-12-15-loop-data-pipe-and-ledger-fix.md",
+  "stamps": [
+    {
+      "role": "design",
+      "step": "ready",
+      "app": "gemini",
+      "family": "neon",
+      "effort": "xhigh",
+      "model": "gemini-4-neon-xhigh",
+      "session": "a672723a-08b2-4059-b55e-8a71c1a87d1c",
+      "at": "2026-12-15T10:53:43.795Z",
+      "via": "gemini-hook"
+    },
+    {
+      "role": "implement",
+      "step": "start",
+      "app": "gemini",
+      "family": "hydrogen",
+      "effort": "high",
+      "model": "gemini-4-hydrogen-high",
+      "session": "c3478b6c-9c2c-4591-802f-339290bcbd82",
+      "at": "2026-12-15T10:56:42.847Z",
+      "via": "gemini-hook"
+    },
+    {
+      "role": "review",
+      "step": "start",
+      "app": "claude",
+      "family": "opus",
+      "effort": "xhigh",
+      "model": "claude-opus-5-5",
+      "session": "92c49d92-8e32-4dd9-9357-5d0ad1ed76b3",
+      "at": "2026-12-15T13:41:48.642Z",
+      "via": "claude-hook"
+    }
+  ],
+  "review": {
+    "findings": 3,
+    "design": 3,
+    "impl": 0,
+    "at": "2026-12-15T13:50:25.734Z"
+  },
+  "closed": {
+    "at": "2026-12-15T13:52:48.290Z"
+  }
+}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-16",
   "note": "썸네일·문구·제목 사례집. 읽는 법: npm run packaging-cases(목록 전체) → --show로 고른 3~5개 원본과 그림을 직접 연다. 숫자는 유튜브 연동 실측값.",
   "cases": [
     {
@@ -1865,7 +1865,7 @@
     },
     {
       "id": "auto-lf-pktfnqpolz8",
-      "status": "active",
+      "status": "archived",
       "addedAt": "2026-12-05",
       "addedBy": "자동 수집 (gemini-3.5-flash)",
       "source": "trend",
@@ -1934,7 +1934,7 @@
     },
     {
       "id": "auto-lf-vlzmz9gzbug",
-      "status": "active",
+      "status": "archived",
       "addedAt": "2026-12-05",
       "addedBy": "자동 수집 (gemini-3.5-flash)",
       "source": "trend",
@@ -2129,7 +2129,12 @@
           "일상 비교"
         ]
       },
-      "usedIn": [],
+      "usedIn": [
+        {
+          "episodeId": "ep42-shorts-munich-airport",
+          "appliedTo": "thumb:A, thumb:B"
+        }
+      ],
       "contrast": {
         "videoId": "fIY9jeS5lpw",
         "title": "전자발찌 착용자는 수능을 볼 수 있을까?",
@@ -2543,7 +2548,12 @@
           "표현교정"
         ]
       },
-      "usedIn": [],
+      "usedIn": [
+        {
+          "episodeId": "ep41-shorts-jingle-bells-l",
+          "appliedTo": "thumb:A"
+        }
+      ],
       "contrast": {
         "videoId": "9Rjqe84zSAQ",
         "title": "5 everyday phrases that make you sound advanced",
@@ -2889,7 +2899,12 @@
           "인기메뉴재현"
         ]
       },
-      "usedIn": [],
+      "usedIn": [
+        {
+          "episodeId": "ep41-shorts-jingle-bells-l",
+          "appliedTo": "thumb:B"
+        }
+      ],
       "contrast": {
         "videoId": "1_oz3nqRdak",
         "title": "찜닭에 왜 꼭 닭을 넣어야 합니까?",
@@ -3094,7 +3109,12 @@
           "금기주제"
         ]
       },
-      "usedIn": [],
+      "usedIn": [
+        {
+          "episodeId": "ep41-shorts-jingle-bells-l",
+          "appliedTo": "thumb:C"
+        }
+      ],
       "contrast": {
         "videoId": "pc2mv5Ud-C4",
         "title": "살 빠진다고 육식 위주 저탄고지 무작정 했다가 생기는 일",
@@ -3233,7 +3253,12 @@
           "상식 반전"
         ]
       },
-      "usedIn": [],
+      "usedIn": [
+        {
+          "episodeId": "ep42-shorts-munich-airport",
+          "appliedTo": "thumb:B"
+        }
+      ],
       "contrast": {
         "videoId": "Zfg1Fvk-AwU",
         "title": "슬로 조깅 정확한 자세 #shorts",
@@ -3380,6 +3405,145 @@
         "xMedian": 1.01,
         "image": "images/packaging-cases/auto-sh-q1cyq6iocki-contrast.jpg",
         "diff": "대조 영상은 교황의 말씀과 젊은이들의 SNS 세태를 다룬 반면, 이번 영상은 전설적인 투자자 워렌 버핏을 조명하며 영어 자막(Goodbye, Legend)과 경의를 표하는 구도를 전면에 내세웠다."
+      }
+    },
+    {
+      "id": "auto-lf-yksupt2as0w",
+      "status": "active",
+      "addedAt": "2026-12-16",
+      "addedBy": "자동 수집 (gemini-flash-lite-latest)",
+      "source": "trend",
+      "videoId": "yKSuPt2aS0w",
+      "channel": "사물궁이 잡학지식",
+      "genre": "지식·교양",
+      "format": "LONGFORM",
+      "images": [
+        "images/packaging-cases/auto-lf-yksupt2as0w-default.jpg"
+      ],
+      "title": "성인이 성장 호르몬 맞으면 어떻게 될까?",
+      "thumbText": "성장 호르몬",
+      "variants": "",
+      "numbers": {
+        "views": 584181,
+        "subs": 1550000,
+        "channelMedian": 76169,
+        "xMedian": 7.67,
+        "checkedAt": "2026-12-16",
+        "note": "같은 채널·형식 최근 11편 중앙값 대비(공개 74일째)."
+      },
+      "credit": "mixed",
+      "creditWhy": "평소의 올빼미 비행 원리 같은 자연·동물 지식보다 '성인 키 성장'이라는 인간의 강한 욕망과 연관된 주제 선택이 주효했고, 이를 썸네일에서 주사기와 커진 캐릭터로 직관적으로 시각화해 클릭을 배가시켰다.",
+      "analysis": {
+        "synergy": "썸네일은 주사기와 거대해진 캐릭터로 극적인 변화를 한눈에 보여주고, 제목은 '성인이 성장 호르몬 맞으면 어떻게 될까?'라는 질문을 던져 호기심을 구체화한다.",
+        "curiosity": "다 자란 성인이 호르몬을 맞으면 정말 키가 다시 클 수 있는지, 부작용은 없는지에 대한 궁금증을 자극한다.",
+        "clickDesire": "키 성장에 대한 막연한 환상이나 궁금증을 영상 하나로 빠르게 해소하고 싶어지는 심리를 건드린다.",
+        "camera": "주사기를 화면 전면에 배치하고, 오른쪽에는 극단적으로 커진 캐릭터를 배치해 크기 대비를 극대화했다.",
+        "graphics": "분홍색 주사기 안의 '성장 호르몬' 글자와 화살표를 굵게 처리하고, 노란색 강조 효과로 시선을 사로잡는다.",
+        "emotion": "놀라움과 기대감, 부러움을 동시에 자극한다.",
+        "promise": "성인이 성장 호르몬을 투여했을 때의 신체 변화와 과학적 진실을 명확하게 알려줄 것을 약속한다.",
+        "aiLook": "모바일 화면에서 주사기와 거대 인물의 대비가 선명하게 들어와 가독성이 높고 직관적이다.",
+        "eyeOrder": {
+          "first": "분홍색 액체와 '성장 호르몬'이 적힌 대형 주사기",
+          "second": "오른쪽의 거대하게 커진 캐릭터와 화살표",
+          "shrink": "왼쪽 아래의 울고 있는 작은 캐릭터"
+        }
+      },
+      "transfer": "인간의 욕망과 직결된 자극적 주제를 시각적 대비로 썸네일에 구현한다.",
+      "notTransferable": "사물궁이 잡학지식 채널이 가진 지식 콘텐츠 브랜드 신뢰도와 대중적인 호기심 소재.",
+      "makeWith": [
+        "knowledge/thumbnail-strategy.md"
+      ],
+      "tags": {
+        "emotion": [
+          "기대감",
+          "놀라움"
+        ],
+        "device": [
+          "시각대비",
+          "주사기"
+        ],
+        "situation": [
+          "욕망자극"
+        ]
+      },
+      "usedIn": [],
+      "contrast": {
+        "videoId": "Z8eXd6gQmvA",
+        "title": "올빼미는 어떻게 소리 내지 않고 날 수 있을까?",
+        "views": 76169,
+        "xMedian": 1,
+        "image": "images/packaging-cases/auto-lf-yksupt2as0w-contrast.jpg",
+        "diff": "대조 영상(올빼미)은 동물 지식의 신기함을 다루며 비교적 잔잔한 호기심을 유발한 반면, 잘된 영상은 '성인'과 '키가 커지는 모습'을 시각적으로 강하게 배치해 원초적 욕망을 자극했다."
+      }
+    },
+    {
+      "id": "auto-lf-cplguho2qa",
+      "status": "active",
+      "addedAt": "2026-12-16",
+      "addedBy": "자동 수집 (gemini-flash-lite-latest)",
+      "source": "trend",
+      "videoId": "cPLgUHo2Q_A",
+      "channel": "코리아원정대",
+      "genre": "해외반응",
+      "format": "LONGFORM",
+      "images": [
+        "images/packaging-cases/auto-lf-cplguho2qa-default.jpg"
+      ],
+      "title": "'아이 넷 데리고 오늘 어디서 자죠!' 자전거 고장에 숙소까지 못 구한 벨기에 6인 가족, 한국 경찰서를 찾았다가 벌어진 놀라운 일【해외반응】",
+      "thumbText": "자전거 고장! 잘 데도 없어요! / 자전거로 여행 중인 벨기에 6인 가족! / 경찰서에 찾아갔다가 벌어진 일?!",
+      "variants": "",
+      "numbers": {
+        "views": 127063,
+        "subs": 4650,
+        "channelMedian": 1682.5,
+        "xMedian": 75.52,
+        "checkedAt": "2026-12-16",
+        "note": "같은 채널·형식 최근 46편 중앙값 대비(공개 17일째)."
+      },
+      "credit": "thumbnail",
+      "creditWhy": "평소 대조 영상과 동일하게 낯선 외국인이 한국에서 위기에 처한 설정이나, '자전거 고장'과 '벨기에 6인 가족'이라는 구체적이고 현실적인 위기 상황이 한국 경찰서라는 공공 장소와 결합해 강력한 시너지를 냈기 때문이다.",
+      "analysis": {
+        "synergy": "썸네일은 6인 가족의 충격적인 표정과 경찰의 적극적 개입 장면을 보여주고, 제목은 '아이 넷 데리고 오늘 어디서 자죠!'라는 내레이션 투 문구로 구체적인 상황을 완성한다.",
+        "curiosity": "아이를 넷이나 데려온 외국인 대가족이 자전거 고장과 숙소 문제로 경찰서까지 찾아갔는데, 과연 경찰이 어떤 기적적인 도움을 주었을지 궁금증을 유발한다.",
+        "clickDesire": "한국 공권력이나 시민들이 외국인 관광객의 난처한 상황을 어떻게 해결해 주는지를 보며 대리 만족과 국가적 호감에 대한 확인 욕구를 채우고 싶어진다.",
+        "camera": "당황한 외국인 가족들과 설명을 듣고 손짓하는 한국 경찰관의 얼굴을 클로즈업하여 긴장감과 상황의 다급함을 한눈에 전달한다.",
+        "graphics": "눈에 띄는 노란색 배경에 검은색 고딕 굵은 글씨를 사용하여 모바일 화면에서도 1초 만에 위기 상황임을 인지할 수 있게 배치했다.",
+        "emotion": "당혹감과 절박함, 그리고 뒤이어 올 해결에 대한 기대감과 안도감을 동시에 건드린다.",
+        "promise": "영상을 클릭하면 이들이 경찰서에서 어떤 도움을 받고 감동적인 반응을 보이는지 전 과정을 속 시원히 보여줄 것임을 약속한다.",
+        "aiLook": "다소 AI 생성 느낌이 나는 연출된 이미지이나, 모바일 화면에서 인물의 표정과 '경찰서' 글자가 선명하게 들어와 가독성이 매우 높다.",
+        "eyeOrder": {
+          "first": "중앙에 당황한 표정을 짓고 있는 외국인 가족의 얼굴과 벨기에 국기",
+          "second": "오른쪽에서 대화를 나누는 한국 경찰관과 '경찰서' 간판",
+          "shrink": "배경에 작게 보이는 자전거와 짐들"
+        }
+      },
+      "transfer": "구체적인 인원과 명확한 위기 상황을 썸네일 전면에 배치해 호기심을 자극한다.",
+      "notTransferable": "벨기에 6인 가족과 한국 경찰서라는 특수한 에피소드 및 해외반응 장르의 소재 적합성",
+      "makeWith": [
+        "knowledge/thumbnail-strategy.md"
+      ],
+      "tags": {
+        "emotion": [
+          "절박함",
+          "호기심"
+        ],
+        "device": [
+          "인물 클로즈업",
+          "대조 구도"
+        ],
+        "situation": [
+          "위기 상황",
+          "경찰서 방문"
+        ]
+      },
+      "usedIn": [],
+      "contrast": {
+        "videoId": "MC0ofekk3bE",
+        "title": "'저 사람들만 믿고 따라왔는데…' 부산의 어두운 숲길에서 낯선 커플을 따라간 영국 여성의 예상 못 한 결말!",
+        "views": 1738,
+        "xMedian": 1.03,
+        "image": "images/packaging-cases/auto-lf-cplguho2qa-contrast.jpg",
+        "diff": "대조 영상은 숲길에서 길 잃은 개인의 모호한 위기인 반면, 성공 영상은 벨기에 '6인 가족'이라는 대규모 단위의 구체적인 생계형 위기(숙소 없음, 자전거 고장)와 '한국 경찰서'라는 확실한 해결 공간을 동시에 보여주어 호기심을 극대화했다."
       }
     }
   ]

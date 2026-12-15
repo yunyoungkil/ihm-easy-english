@@ -1,0 +1,347 @@
+{
+  "videoId": "ls2hkp8G4mc",
+  "matchedKeyword": "",
+  "sourceTag": "조사탭-롱폼-실적우수",
+  "analysisModels": [
+    "gemini-4-hydrogen-high"
+  ],
+  "transcriptSource": "youtube",
+  "collectedVia": [
+    "인사이트 조사탭"
+  ],
+  "studioFoldsHint": 2,
+  "format": "롱폼",
+  "title": "영어 공부에서 가장 흔한 삽질",
+  "channelId": "UCD7KXACczqEnc5tg6oUQZgA",
+  "channelTitle": "통역사 J",
+  "publishedAt": "2026-11-29T07:36:06Z",
+  "durationSec": 258,
+  "stats": {
+    "viewCount": 101216,
+    "likeCount": 1116,
+    "commentCount": 97
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-15T16:00:32.354Z",
+    "outlierRatio": 2,
+    "ratioDenominator": 34836,
+    "ratioPeerCount": 25,
+    "ratioStatus": "ok",
+    "ratioReason": null,
+    "ratioSource": "유튜브 스튜디오",
+    "computedRatio": 2.91
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 55,
+    "keptCount": 47,
+    "droppedByRule": {
+      "ownerOrLink": 0,
+      "praiseOrEmoji": 2,
+      "commercialInquiry": 0,
+      "techComplaint": 0,
+      "tooShort": 6
+    }
+  },
+  "quoteVerification": {
+    "total": 63,
+    "verified": 63,
+    "dropped": 0,
+    "passRate": 100
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "최상급('가장 흔한') + 시행착오 구어체('삽질') 기반 문제 지적형 후크",
+        "why": "학습자가 자신이 비효율적인 공부법을 반복하고 있을지 모른다는 불안과 손실 회피 심리를 자극해 자기 점검 욕구로 클릭을 유도하며, '삽질'이라는 직설적 표현이 즉각적인 공감과 호기심을 만든다.",
+        "quote": "영어 공부에서 가장 흔한 삽질"
+      },
+      "descriptionPattern": {
+        "structure": "비어 있음 (본문 설명 및 해시태그 미기재)",
+        "tags": [],
+        "quote": ""
+      },
+      "synergy": "설명란과 해시태그가 완전히 비어 있어 텍스트 기반의 추가 맥락 제공이나 검색 키워드 보강 시너지는 발생하지 않는다. 결과적으로 258초 롱폼 영상(배수 2배)의 클릭 유인력이 전적으로 제목('영어 공부에서 가장 흔한 삽질')의 직관적인 문제 제기와 궁금증 유발에 집중된 형태다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "도입부에 '망치를 든 사람에게는 모든 것이 못으로 보인다'는 속담을 던져 영어 문제의 본질에 대한 호기심을 자극하는 3초 훅",
+        "quote": "To a man with a hammer, everything looks like a nail. That's pretty much how we deal with English."
+      },
+      "curiosityOpenClose": {
+        "what": "말문이 막히는 진짜 이유가 무엇인지 질문으로 호기심을 연 뒤, 익숙하지 않음에서 비롯된 긴장과 자기 의식이라는 심리적 원인을 바로 제시해 해소함",
+        "quote": "So what's really going on? You're just not used to it. And because you're not used to it, you get nervous. And once you're nervous, you get way too aware of you"
+      },
+      "causality": {
+        "what": "영어를 학교 과목으로 배운 과거 경험이 '영어=공부'라는 인식을 만들고, 막힐 때마다 공부 부족을 탓하게 되는 인과 구조를 선명하게 연결함",
+        "quote": "We grew up learning English as a school subject. So at some point, we all just started thinking English is something you study. So the second we hit a wall in E"
+      },
+      "openLoops": [
+        {
+          "what": "기존 통념인 '공부량 부족'을 부정하며 진짜 원인이 따로 있음을 암시해 시청자의 집중을 유지시키는 루프",
+          "quote": "But here's the thing. Not studying enough probably isn't as big a deal as you think."
+        },
+        {
+          "what": "구체적인 해결책을 즉답하지 않고 시청자 스스로 찾아내야 할 과제로 넘겨 능동적 몰입을 유도하는 루프",
+          "quote": "And what is that something else? Well, that's for you to figure out."
+        },
+        {
+          "what": "영상 후반부에 화자가 확실히 약속할 수 있는 핵심 메시지를 예고하며 끝까지 시청하게 만드는 루프",
+          "quote": "But here's what I can promise."
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "영어 학습 이야기에서 모국어인 한국어 상황으로 화제를 전환해 시청자의 관점을 환기함",
+          "quote": "Let's try this with Korean."
+        },
+        {
+          "what": "시청자가 품을 법한 반론을 직접 따옴표로 짚어내며 1인 2역 대화체로 흐름에 변주를 줌",
+          "quote": "\"Well, Korean is my native language, so I never had to study it. But my English is really bad. How am I supposed to get better without studying?\""
+        },
+        {
+          "what": "토익 700점 기준 설명에서 다시 앞선 비유 상황으로 시선을 돌려 몰입감을 재점화함",
+          "quote": "So let's put the hammer down for a second. Back to our example."
+        }
+      ],
+      "viewerActions": [
+        {
+          "what": "서두에서 시청자가 자신의 영어 학습 경험을 직접 떠올려 보도록 생각을 유도함",
+          "quote": "Think about it."
+        },
+        {
+          "what": "영어를 말해야 하는 순간 내면에서 벌어지는 감정과 생각을 구체적인 질문으로 점검하게 만듦",
+          "quote": "When you have to speak English, what are you feeling? What's going through your head? Does your mind go blank the second a foreigner looks at you? Or do you kno"
+        },
+        {
+          "what": "다음에 영어가 막힐 때 공부 탓 대신 한국어 상황이었다면 어땠을지 자문해 보라는 구체적 행동 지침을 제시함",
+          "quote": "So next time you get stuck mid-sentence in English, don't jump straight to, oh, I need to study more. Just take a step back and ask yourself this. If this happe"
+        }
+      ],
+      "evidenceOrAnalogy": {
+        "what": "2030 남성 시청자층에 맞춰 친구와 있을 때와 좋아하는 이성 앞에서 말문이 막히는 경험을 대비시켜, 문제의 본질이 언어 실력이 아닌 심리적 요인임을 직관적으로 설득함",
+        "quote": "With a girl who's just a friend, you can talk all day. But in front of a girl you actually like, you turn into a complete idiot. Then when you get home, you don"
+      },
+      "speechAndPacing": {
+        "what": "동일한 구문('Oh, you can't ~')을 대구법으로 반복하고 짧은 명령문을 이어 붙여, 천편일률적인 공부 처방의 리듬을 경쾌하고 풍자적으로 전달함",
+        "quote": "Oh, you can't speak. Memorize more phrases and do shadowing. Oh, you can't understand. Listen to English news and try some dictation."
+      },
+      "endingPayoff": {
+        "what": "초반의 '망치와 못' 비유(가짜 못, 드라이버, 톱)와 중반의 '한국어 비유'를 한꺼번에 회수하며 영상 전체의 메시지를 완결짓는 마무리",
+        "quote": "All those hours you spent swinging at fake nails, put the hammer down and take another look. Because you might not need a hammer at all. You might need a screwd"
+      }
+    },
+    "comments": {
+      "resonated": [
+        {
+          "point": "문법이 완벽하지 않아도 일단 말해보며 문법은 말을 다듬는 보조 도구로 삼으라는 조언에 공감",
+          "quote": "틀려도 일단 말해 보고, 문법은 그 말을 다듬어 주는 역할이라고 생각하시면 훨씬 편해요."
+        },
+        {
+          "point": "공부라는 부담과 강박 대신 호기심으로 접근해야 오래 지속된다는 점에 공감",
+          "quote": "\"공부해야 되는데… 이건 문법이고…\" 하면서 부담을 갖기보다는 \"오, 이런 표현이 있네?\", \"이건 무슨 단어지?\", \"한번 써 볼까?\" 하는 호기심으로 접근해 보세요. 그게 훨씬 오래 가더라고요."
+        },
+        {
+          "point": "평소 갖고 있던 공부 강박을 정확히 짚어낸 영상의 핵심 지적에 공감",
+          "quote": "항상 공부 강박이 있는데 좋은 지적이네요"
+        },
+        {
+          "point": "언어는 전시해 두는 지식이 아니라 실제로 써봐야 는다라는 관점에 공감",
+          "quote": "언어는 써야 하는 것 같아요. 유리장에 전시해 놓는게 아니라요."
+        },
+        {
+          "point": "회화 초입에서는 복잡한 표현보다 기초적인 인사·자기소개 표현을 거침없이 내뱉는 것이 중요하다는 점에 공감",
+          "quote": "인사, 감사, 내이름, 내직업, 칭찬표현 몇개 정도만 거침없이 할수있게 되는 게 중요하지, 다른 복잡한거 알아봤자 그 단계에선 쓸데없었던거같습니다."
+        },
+        {
+          "point": "회화 막힘의 원인을 문어체·구어체 차이가 아닌 '익숙함과 낯설음'으로 설명한 통찰에 공감",
+          "quote": "제목을 읽고서 문어체와 구어체의 차이인가? 라고만 생각했는데요 그러나 여태까지 익숙함과 낯설음은 생각치 못했어요 통찰을 공유해주셔서 감사합니다"
+        },
+        {
+          "point": "회화가 안 되는 이유를 이론 학습(슛 동작 알기)과 실전 체화(슛 연습)의 차이로 본 점에 공감",
+          "quote": "우리가 회화를 못 하는 것은 슛 동작을 이론적으로 아는 것과 슛 동작이 몸에 익은 것의 차이라고 봅니다."
+        },
+        {
+          "point": "단어장·문법 공부보다 실제 현지인과 나누는 대화가 실력을 크게 끌어올린다는 점에 공감",
+          "quote": "진짜 여태것 몇 십년 단어장이나 문법, 그리고 표현 같은거 공부한 것보다 그 현지인들하고 나누는 영어가 진짜 엄청난 스텝업을 해주게 해준 계기가 된듯"
+        },
+        {
+          "point": "영어를 과제나 고급 어휘를 과시하는 수단으로 여기는 자의식과 압박감이 문제라는 점에 공감",
+          "quote": "I think the main problem is pressure to do well as I go, since I usually see studying english as a task, or something to show off my ability like sophisticated"
+        },
+        {
+          "point": "영어 회화에서 심리적인 요인이 크게 작용한다는 점에 공감",
+          "quote": "심리적인 요인이 엄청 크긴해..."
+        }
+      ],
+      "painPoints": [
+        {
+          "pain": "말할 때마다 문법 규칙을 하나하나 떠올리려다 오히려 입이 잘 떨어지지 않음",
+          "quote": "그런데 말할 때마다 규칙을 하나하나 떠올리려고 하면 오히려 입이 잘 안 떨어지더라고요."
+        },
+        {
+          "pain": "기초 인사를 듣고도 현지인식 응답을 고민하다 스턴이 걸려 대화 시작부터 멘탈이 무너지는 영어울렁증",
+          "quote": "How are you나 how is it going만 들어도 멘탈이 그냥 나가버렸어요. 거기에 당당하게 배웠던 im fine and you?를 박을 수 있는 분은 금방 성장해서 제 영어 제껴버리실 수 있을 겁니다. 근데 저처럼 쓸데없는 거 어디서 줏어듣고 ‘아 그런 대답 현지인 절대 안"
+        },
+        {
+          "pain": "토익 950점 같은 고득점을 요구하는 사회적 압박에 대한 피로와 반감",
+          "quote": "토익 950점을 요구하는 사회가 나는 밉다."
+        },
+        {
+          "pain": "입력 위주 교육에 익숙해져 쉬운 기초 표현부터 인출 연습을 하려니 재미없고 힘듦",
+          "quote": "인출도 한국어를 번역하는게 아니라 아예 영어로 생각을 해야 하고 그러려면 완전 베이스 아주 쉬운 표현부터 문장 구조랑 표현에 익숙해 져야 하는데 그 동안 배운건 중~고급이라 쉬운 표현부터 인출 연습을 하려면 또 재미 없고 힘들죠"
+        },
+        {
+          "pain": "토익 고득점과 암기한 단어는 많지만 소소한 일상 표현이 감이 안 오고 외국인과 부딪힐 환경도 없음",
+          "quote": "일반적인 대화는 무리없이 가능한데 소소한 표현들에 대해서는 어떻게 말해야 할 지 감 자체가 안옵니다. 예를 들어 '점심에 좀 과식했더니 속이 불편하다' 같은 문장이요. 단어는 고등학교때 꽤 많이 외웠다고 자부하는데 직업이 공무원인지라 외국인과 대화하거나 외국에 나가서 부딪히면서 배울 기"
+        },
+        {
+          "pain": "어려운 발음과 문법 때문에 수십 번씩 포기하고 다시 시작하는 좌절의 반복",
+          "quote": "어려운 발음과 문법 때문에 수십 번을 포기하고 다시 시작했어요."
+        },
+        {
+          "pain": "오랫동안 공부를 놓아 절대적인 어휘 수가 부족하고 리스닝도 들리지 않는 기초 단계의 막막함",
+          "quote": "고딩 이후로 영어를 완전히 놔서 기초 단어 밖에 모르는 수준입니다..리스닝도 잘 안들리는데 알고잇는 절대적인 단어 수가 적은 거 같아요"
+        },
+        {
+          "pain": "단어·표현의 뉘앙스 차이만 파고들다 지식으로만 남고 실제 말로는 어버버거림",
+          "quote": "저기서 뉘앙스 알기만하고 덮으면 지식으로만 습득하는거지 말로는 어버버 거려요."
+        },
+        {
+          "pain": "내성적이라 외국인 통화나 AI 음성 대화(중간에 말을 끊는 문제)에 부담을 느낌",
+          "quote": "전 완전 내성적이라 용기가안나고 ai랑 음성대화 시도도해봤는데 애내는 말 중간에 어버버버 거리면 지들이 끊고 지할말 딱해서 아직은 음성대화까진 뭐 지금 저정도공부방법으로도 전 만족해요"
+        },
+        {
+          "pain": "십여 년간 강제된 입시용 영어 공부의 후폭풍에 대한 분노와 답답함",
+          "quote": "이게 586이 만든 입시용 영어공부 십여년 강제 시킨 후폭풍이 진짜 너무 화나요.."
+        }
+      ],
+      "unanswered": [
+        {
+          "question": "단어도 충분하고 기존식 공부가 불필요하다면 '익숙해지기' 위해 구체적으로 무엇을 해야 하는지 실행 가이드 요청",
+          "quote": "무슨말하시는지는 알겠고 맞는말인거 같은데 그래서 어떻게 해보라는 가이드가 있으면 좋을거 같습니다... 영단어도 충분하고 \"영어공부\"를 할필요가 없다면 익숙해지기 위해 어떤걸해야될지 모르겠는사람들도 많을거같아요..."
+        },
+        {
+          "question": "외국인과 대화할 기회 없는 직장인이 퇴근 후 혼자 스피킹 실력과 일상 표현력을 높일 방법 질문",
+          "quote": "퇴근 후에 혼자서 스피킹 실력을 높일만한 방법이 있을까요?"
+        },
+        {
+          "question": "토익 700점 수준이 안 되는 기초 학습자가 무엇부터 하면 좋을지 질문",
+          "quote": "토익 700 수준이 안되는 사람은 어떤 걸 하면 좋을까요?"
+        },
+        {
+          "question": "토익 700점 미만인 사람은 책상에 앉아 기초 공부부터 하는 게 먼저인지 확인 질문",
+          "quote": "토익이 700이 안되면 책상에 앉아서 공부를 하는게 먼저겠죠,,? ㅠㅠ"
+        },
+        {
+          "question": "유학이나 해외 거주 없이 원어민처럼 영어를 잘할 수 있는지, 그러려면 어떻게 해야 하는지 질문",
+          "quote": "유학 가거나 해외 살지 않으면 원어민처럼 영어를 하지 못하는 걸까요? 원어민처럼 영어를 잘하려면 어떻게 해야될까요?"
+        },
+        {
+          "question": "화자 본인의 실제 하루 영어 공부 플랜·루틴 공개 요청",
+          "quote": "행님, 행님은 하루 공부 플랜 어케 짜셨나요"
+        }
+      ],
+      "rawVocabulary": [
+        {
+          "word": "만년중급구사자",
+          "quote": "영어 쓰는 회사에서 일했었던 영어 만년중급구사자로서, 예전의 영어울렁증이었던 제게 필요했던건 이상한 문법이나 새로운 단어 말고, 옛날에 박아놨다고 생각하는 근데 사실 헐겁거나 빠져버렸던 못인, 진짜 웃기는 수준의 기초영어였습니다."
+        },
+        {
+          "word": "영어울렁증",
+          "quote": "영어 쓰는 회사에서 일했었던 영어 만년중급구사자로서, 예전의 영어울렁증이었던 제게 필요했던건 이상한 문법이나 새로운 단어 말고, 옛날에 박아놨다고 생각하는 근데 사실 헐겁거나 빠져버렸던 못인, 진짜 웃기는 수준의 기초영어였습니다."
+        },
+        {
+          "word": "멘탈이 그냥 나가버렸어요",
+          "quote": "How are you나 how is it going만 들어도 멘탈이 그냥 나가버렸어요."
+        },
+        {
+          "word": "스턴걸리면",
+          "quote": "근데 저처럼 쓸데없는 거 어디서 줏어듣고 ‘아 그런 대답 현지인 절대 안 한다던데..’ 같은 고민하다가 스턴걸리면 대화 시작부터 답없더군요."
+        },
+        {
+          "word": "입이 잘 안 떨어지더라고요",
+          "quote": "그런데 말할 때마다 규칙을 하나하나 떠올리려고 하면 오히려 입이 잘 안 떨어지더라고요."
+        },
+        {
+          "word": "유리장에 전시해 놓는게 아니라요",
+          "quote": "언어는 써야 하는 것 같아요. 유리장에 전시해 놓는게 아니라요."
+        },
+        {
+          "word": "공부 강박",
+          "quote": "항상 공부 강박이 있는데 좋은 지적이네요"
+        },
+        {
+          "word": "영어 삽질",
+          "quote": "지금까지 영어 삽질만 한 듯요"
+        },
+        {
+          "word": "고속 조립",
+          "quote": "마인드셋만 침착함을 유지한다고 안되던 고속 조립이 갑자기 되지 않지요"
+        },
+        {
+          "word": "뉘앙스정병",
+          "quote": "전 뉘앙스차이때문에 예전에 ai초창기나 없을떄는 진짜 몇시간씩 뉘앙스정병 에 걸린적도있었어요."
+        },
+        {
+          "word": "어버버 거려요",
+          "quote": "저기서 뉘앙스 알기만하고 덮으면 지식으로만 습득하는거지 말로는 어버버 거려요."
+        },
+        {
+          "word": "마개조",
+          "quote": "\"CIA 영어공부법\" 이런 식으로 검색해서 언어고수들 유튜브 찾아서 보면, 본인만의 단어장/문법노트/각종치트시트 연구해서 마개조하고 장난아님 진짜로..."
+        }
+      ],
+      "sceneToCommentLinks": [
+        {
+          "cause": "영상 초반부에서 한국어 설명이 나오기 전까지 영어로 유창하게 말하는 도입 장면",
+          "reaction": "화자의 영어 발음과 유창함을 보고 한국어가 나오기 전까지 원어민인 줄 알았다며 감탄함",
+          "quote": "한국어 나오기 전까지 영어 네이티브인줄 알았네"
+        },
+        {
+          "cause": "영상 1:02 구간의 인물·외모 대비 장면",
+          "reaction": "외모 차이 연출에 웃음 섞인 투정으로 유쾌하게 반응함",
+          "quote": "너무하잖아...1:02 외모차이"
+        },
+        {
+          "cause": "영상 1:20~1:21 구간에서 영어가 안 나오는 이유를 설명하는 대목",
+          "reaction": "결국 영어가 아니라 본인이 문제라는 뜻이냐는 자학 개그로 유머러스하게 받아침",
+          "quote": "???: 아, 내 영어가 문제가 아니라 내가 병신이라는거군요?! 😂 1:20"
+        },
+        {
+          "cause": "영상 1:21 구간의 화자 발언",
+          "reaction": "시청자가 쓰레기라서 말이 안 나온다는 뜻이냐며 농담조로 반응함",
+          "quote": "1:21 우리가 쓰레기라서 안 나온다는 말이 하고 싶으셨구나~ (쪼크)"
+        },
+        {
+          "cause": "영상 내 '토익 700' 기준 언급 및 기초가 헐겁다는 '못' 비유",
+          "reaction": "토익 700 기준이 일리 있다고 평가하거나 못 비유를 패러디해 호응함",
+          "quote": "어느정도 읽기가 속도가 붙은 이후에 하는 걸 추천(위 영상에서는 토익 700 이라던데 그 기준도 일리 있음)"
+        },
+        {
+          "cause": "영상에서 영어가 안 튀어나올 때 한국어라면 왜 그랬을지 생각해 보라며 침착한 마인드셋을 강조한 설명",
+          "reaction": "한국어는 모국어라 실시간 조립이 되지만 영어는 연습과 공부량 부족 때문에 고속 조립이 안 되는 것이라며 반박함",
+          "quote": "영어가 안튀어나올때 한국어라면 왜 그랬을지 생각해보라구요? 한국어는 모국어니까 실시간 조립이 되는거고 영어는 그게 아니니 안되는거죠 실시간 조립을 위해 자주 써보는것도 \"공부\"지요 공부 부족 맞습니다 마인드셋만 침착함을 유지한다고 안되던 고속 조립이 갑자기 되지 않지요"
+        },
+        {
+          "cause": "영상 속 말포이 캐릭터 활용 및 각종 밈 연출",
+          "reaction": "영어 선생님이 밈을 절묘하게 잘 쓴다며 재미있어하고 캐릭터 외모에 반응함",
+          "quote": "수상할정도로 밈을 잘쓰는 영어선생님"
+        },
+        {
+          "cause": "영상 내 'basic'을 '베이직'이라고 발음한 부분",
+          "reaction": "올바른 발음은 '베이식'이라며 발음 교정 피드백을 남김",
+          "quote": "베이직이 아니라 베이식이 옳은 발음입니다"
+        },
+        {
+          "cause": "영상 제목 및 '문어체 vs 구어체'가 아니라 '익숙함과 낯설음'의 차이라는 핵심 설명",
+          "reaction": "기존의 문어체·구어체 차이로만 보던 시각을 깨고 새로운 통찰을 얻었다며 감사함",
+          "quote": "제목을 읽고서 문어체와 구어체의 차이인가? 라고만 생각했는데요 그러나 여태까지 익숙함과 낯설음은 생각치 못했어요 통찰을 공유해주셔서 감사합니다"
+        }
+      ]
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-15T16:00:32.354Z"
+}

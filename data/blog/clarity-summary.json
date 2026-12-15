@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T16:09:08.704Z",
+  "generatedAt": "2026-12-15T16:13:12.935Z",
   "weighting": "sessions-approx",
   "rules": {
     "minSessionsForVerdict": 100,
@@ -12,9 +12,9 @@
   "blogs": {
     "tech": {
       "projectId": "zrtgeg5uul",
-      "fetches": 2,
+      "fetches": 3,
       "firstFetchAt": "2026-12-13T16:37:28.437Z",
-      "lastFetchAt": "2026-12-14T16:09:08.704Z",
+      "lastFetchAt": "2026-12-15T16:13:12.935Z",
       "gaps": [],
       "truncatedFetches": 0,
       "sessions": 1,
@@ -74,9 +74,9 @@
     },
     "english": {
       "projectId": "zrth8dbonc",
-      "fetches": 2,
+      "fetches": 3,
       "firstFetchAt": "2026-12-13T16:37:28.437Z",
-      "lastFetchAt": "2026-12-14T16:09:08.704Z",
+      "lastFetchAt": "2026-12-15T16:13:12.935Z",
       "gaps": [],
       "truncatedFetches": 0,
       "sessions": 5,
@@ -84,7 +84,8 @@
       "vignetteSessions": 1,
       "entries": {
         "블로그 안 이동": 5,
-        "관리 화면": 1
+        "관리 화면": 1,
+        "기타": 0
       },
       "nrVariants": {},
       "blogScroll": {
@@ -179,7 +180,8 @@
           "adminSessions": 0,
           "vignetteSessions": 0,
           "entries": {
-            "블로그 안 이동": 1
+            "블로그 안 이동": 1,
+            "기타": 0
           },
           "scrollDepth": 96,
           "activeTime": 23,
@@ -203,12 +205,54 @@
                 "text": "휴대폰 96%: '댓글' 구간까지, 다음 구간 없음",
                 "hypothesis": "가설: 문서 높이 대비 %(Clarity 문서에 정확한 정의 없음)"
               }
+            },
+            "pc": {
+              "sessions": 0,
+              "scrollDepth": null,
+              "activeTime": null,
+              "reach": null
             }
           },
           "verdict": {
             "state": "보류",
             "reasons": [
               "글 방문 1회 — 100회 전이라 판정 보류(기록만 쌓음)"
+            ]
+          }
+        },
+        {
+          "topicId": "ep38-long-words-beats",
+          "url": "https://english.d40m.com/2026/12/ep38-long-words-beats.html",
+          "sessions": 0,
+          "adminSessions": 0,
+          "vignetteSessions": 0,
+          "entries": {
+            "기타": 0
+          },
+          "scrollDepth": null,
+          "activeTime": null,
+          "totalTime": null,
+          "quickbackPct": null,
+          "deadClickPct": null,
+          "rageClickPct": null,
+          "devices": {
+            "mobile": {
+              "sessions": 0,
+              "scrollDepth": null,
+              "activeTime": null,
+              "reach": null
+            },
+            "pc": {
+              "sessions": 0,
+              "scrollDepth": null,
+              "activeTime": null,
+              "reach": null
+            }
+          },
+          "verdict": {
+            "state": "보류",
+            "reasons": [
+              "글 방문 0회 — 100회 전이라 판정 보류(기록만 쌓음)"
             ]
           }
         }

@@ -1,48 +1,48 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-08T16:05:20.336Z",
+  "fetchedAt": "2026-12-15T16:06:53.723Z",
   "periods": {
     "28d": {
-      "startDate": "2026-11-10",
-      "endDate": "2026-12-07",
-      "totalViews": 6990,
-      "totalMinutes": 1535,
+      "startDate": "2026-11-17",
+      "endDate": "2026-12-14",
+      "totalViews": 7608,
+      "totalMinutes": 1522,
       "rows": [
         {
           "country": "KR",
-          "views": 6964,
-          "minutes": 1530,
-          "viewsShare": 0.9963,
-          "minutesShare": 0.9967
+          "views": 7538,
+          "minutes": 1508,
+          "viewsShare": 0.9908,
+          "minutesShare": 0.9908
         },
         {
           "country": "US",
-          "views": 26,
-          "minutes": 5,
-          "viewsShare": 0.0037,
-          "minutesShare": 0.0033
+          "views": 70,
+          "minutes": 14,
+          "viewsShare": 0.0092,
+          "minutesShare": 0.0092
         }
       ]
     },
     "90d": {
-      "startDate": "2026-09-09",
-      "endDate": "2026-12-07",
-      "totalViews": 7149,
-      "totalMinutes": 1728,
+      "startDate": "2026-09-16",
+      "endDate": "2026-12-14",
+      "totalViews": 9566,
+      "totalMinutes": 2045,
       "rows": [
         {
           "country": "KR",
-          "views": 7123,
-          "minutes": 1723,
-          "viewsShare": 0.9964,
-          "minutesShare": 0.9971
+          "views": 9496,
+          "minutes": 2031,
+          "viewsShare": 0.9927,
+          "minutesShare": 0.9932
         },
         {
           "country": "US",
-          "views": 26,
-          "minutes": 5,
-          "viewsShare": 0.0036,
-          "minutesShare": 0.0029
+          "views": 70,
+          "minutes": 14,
+          "viewsShare": 0.0073,
+          "minutesShare": 0.0068
         }
       ]
     }

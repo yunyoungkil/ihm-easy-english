@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-16",
   "note": "썸네일 사례집 새벽 자동 수집용 이웃 분야 개인·팀 유튜버 채널 목록(한국 15 + 해외 5, 75:25 비율) 및 실패 쿨다운 기록(방송국·언론·음원·영화사·게임 제외).",
   "channels": [
     {
@@ -92,21 +92,21 @@
       "title": "사물궁이 잡학지식",
       "genre": "지식·교양",
       "region": "kr",
-      "lastScannedAt": "2026-12-05T16:08:32.100Z"
+      "lastScannedAt": "2026-12-15T16:08:51.666Z"
     },
     {
       "channelId": "UC9gxOp_-R78phMHmv2bW_sg",
       "title": "원지의하루",
       "genre": "여행·일상",
       "region": "kr",
-      "lastScannedAt": "2026-12-06T16:03:34.471Z"
+      "lastScannedAt": "2026-12-15T16:08:51.666Z"
     },
     {
       "channelId": "UCwuxqcbYx1x3bC10C00a1qQ",
       "title": "코리아원정대",
       "genre": "해외반응",
       "region": "kr",
-      "lastScannedAt": "2026-12-06T16:03:34.471Z"
+      "lastScannedAt": "2026-12-15T16:08:51.666Z"
     },
     {
       "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA",
@@ -144,5 +144,10 @@
       "lastScannedAt": "2026-12-09T16:02:21.320Z"
     }
   ],
-  "failures": {}
+  "failures": {
+    "JKReIwU0gNw": {
+      "failedAt": "2026-12-15T16:08:51.666Z",
+      "reason": "Gemini 분석 실패: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+    }
+  }
 }

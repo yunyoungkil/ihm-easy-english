@@ -2,26 +2,6 @@
   "version": 1,
   "items": [
     {
-      "videoId": "qIeMPPVRGn8",
-      "multiplier": 2,
-      "capped": false,
-      "sourceTag": "조사탭-롱폼-실적우수",
-      "query": "",
-      "addedAt": "2026-12-15T03:09:52.555Z",
-      "attempts": 0,
-      "lastReason": ""
-    },
-    {
-      "videoId": "ls2hkp8G4mc",
-      "multiplier": 2,
-      "capped": false,
-      "sourceTag": "조사탭-롱폼-실적우수",
-      "query": "",
-      "addedAt": "2026-12-15T03:09:52.555Z",
-      "attempts": 0,
-      "lastReason": ""
-    },
-    {
       "videoId": "HsO2Oi6QBvI",
       "multiplier": 2,
       "capped": false,

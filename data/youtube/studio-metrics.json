@@ -6,7 +6,7 @@
       "startDate": "2026-11-17",
       "endDate": "2026-12-15",
       "lastDay": "2026-12-14",
-      "fetchedAt": "2026-12-15T15:08:13.477Z",
+      "fetchedAt": "2026-12-15T16:06:55.053Z",
       "total": {
         "avgViewDurationSec": 34,
         "avgViewPercent": 42.59,
@@ -16,7 +16,7 @@
         "views": 8605,
         "watchHours": 32.8057,
         "subscribers": 20,
-        "impressions": 7124,
+        "impressions": 7139,
         "ctrPercent": 2.06
       },
       "videos": {
@@ -141,8 +141,8 @@
           "views": 121,
           "watchHours": 3.6614,
           "subscribers": 1,
-          "impressions": 801,
-          "ctrPercent": 2.87,
+          "impressions": 803,
+          "ctrPercent": 2.86,
           "durationSec": 1810,
           "publishedAt": "2026-11-30"
         },
@@ -365,8 +365,8 @@
           "views": 4,
           "watchHours": 0.0153,
           "subscribers": null,
-          "impressions": 361,
-          "ctrPercent": 0.83,
+          "impressions": 374,
+          "ctrPercent": 0.8,
           "durationSec": 420,
           "publishedAt": "2026-12-14"
         },
@@ -1413,7 +1413,7 @@
       "startDate": "2026-09-16",
       "endDate": "2026-12-15",
       "lastDay": "2026-12-14",
-      "fetchedAt": "2026-12-15T15:08:13.477Z",
+      "fetchedAt": "2026-12-15T16:06:55.053Z",
       "total": {
         "avgViewDurationSec": 37,
         "avgViewPercent": 41.09,
@@ -1423,8 +1423,8 @@
         "views": 11296,
         "watchHours": 49.3728,
         "subscribers": 29,
-        "impressions": 14726,
-        "ctrPercent": 2.61
+        "impressions": 14741,
+        "ctrPercent": 2.6
       },
       "videos": {
         "ogCglr1VNYE": {
@@ -1604,8 +1604,8 @@
           "views": 121,
           "watchHours": 3.6614,
           "subscribers": 1,
-          "impressions": 801,
-          "ctrPercent": 2.87,
+          "impressions": 803,
+          "ctrPercent": 2.86,
           "durationSec": 1810,
           "publishedAt": "2026-11-30"
         },
@@ -2374,8 +2374,8 @@
           "views": 4,
           "watchHours": 0.0153,
           "subscribers": null,
-          "impressions": 361,
-          "ctrPercent": 0.83,
+          "impressions": 374,
+          "ctrPercent": 0.8,
           "durationSec": 420,
           "publishedAt": "2026-12-14"
         },
@@ -2817,5 +2817,5 @@
     }
   },
   "channelId": "UCwNrEdm2jYAtUlfHVvH3WQw",
-  "fetchedAt": "2026-12-15T15:08:13.477Z"
+  "fetchedAt": "2026-12-15T16:06:55.053Z"
 }

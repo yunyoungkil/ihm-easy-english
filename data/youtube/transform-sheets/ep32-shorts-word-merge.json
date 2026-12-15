@@ -3,7 +3,7 @@
   "episodeId": "ep32-shorts-word-merge",
   "sourceVideoId": "Z6VDb7biKCw",
   "createdAt": "2026-11-20",
-  "status": "approved",
+  "status": "published",
   "format": "SHORTS",
   "topic": "눈으로 보면 다 아는데 원어민이 말하면 안 들리는 영어 합체 소리 네 가지 (give me · let me · kind of · out of)",
   "selfCritique": {
@@ -55,6 +55,90 @@
         "cut:0",
         "thumb:B",
         "title:2"
+      ],
+      "evidenceLog": [
+        {
+          "date": "2026-12-15",
+          "videoId": "YKaokru2ugg",
+          "metric": "views7d",
+          "value": 1215,
+          "views": 1215,
+          "lowSample": false,
+          "result": "평소 수준",
+          "usual": 1171,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 2619,
+          "promoteAbove": 2979.370727432077,
+          "variables": [
+            "비레이아웃 0.3초 청각 시그니처 (Audio Anchor) 4회 적용",
+            "브라이트 에디토리얼 실사 + 1:1 오해 대화 핑퐁 훅 + 가로 정중앙 대칭"
+          ]
+        },
+        {
+          "date": "2026-12-15",
+          "videoId": "YKaokru2ugg",
+          "metric": "watchSeconds7d",
+          "value": 16,
+          "views": 1215,
+          "lowSample": false,
+          "result": "평소 수준",
+          "usual": 29,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 44,
+          "promoteAbove": 46.93333333333333,
+          "variables": [
+            "비레이아웃 0.3초 청각 시그니처 (Audio Anchor) 4회 적용",
+            "브라이트 에디토리얼 실사 + 1:1 오해 대화 핑퐁 훅 + 가로 정중앙 대칭"
+          ]
+        },
+        {
+          "date": "2026-12-15",
+          "videoId": "YKaokru2ugg",
+          "metric": "subs7d",
+          "value": 1,
+          "views": 1215,
+          "lowSample": false,
+          "result": "평소 수준",
+          "usual": 1,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 10,
+          "promoteAbove": 20,
+          "variables": [
+            "비레이아웃 0.3초 청각 시그니처 (Audio Anchor) 4회 적용",
+            "브라이트 에디토리얼 실사 + 1:1 오해 대화 핑퐁 훅 + 가로 정중앙 대칭"
+          ]
+        },
+        {
+          "date": "2026-12-15",
+          "videoId": "YKaokru2ugg",
+          "metric": "stayedToWatch",
+          "value": 23.3,
+          "views": 1215,
+          "lowSample": false,
+          "period": "4_weeks",
+          "approxNote": "공개 7일 값이 아니라 기간 값(가설)",
+          "result": "평소 수준",
+          "usual": 37.28,
+          "usualN": 10,
+          "lengthAdjusted": false,
+          "usualNote": "판정 폭 ±19.44%p(우리 편차 19.44%p, 우연 폭 2.77%p 중 큰 것, 가설)",
+          "baselineResult": "기준선 이하",
+          "baseline": 48.55,
+          "promoteAbove": 67.99,
+          "variables": [
+            "비레이아웃 0.3초 청각 시그니처 (Audio Anchor) 4회 적용",
+            "브라이트 에디토리얼 실사 + 1:1 오해 대화 핑퐁 훅 + 가로 정중앙 대칭"
+          ]
+        }
       ]
     },
     {
@@ -67,6 +151,90 @@
         "cut:0",
         "cut:1",
         "thumb:A"
+      ],
+      "evidenceLog": [
+        {
+          "date": "2026-12-15",
+          "videoId": "YKaokru2ugg",
+          "metric": "views7d",
+          "value": 1215,
+          "views": 1215,
+          "lowSample": false,
+          "result": "평소 수준",
+          "usual": 1171,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 2619,
+          "promoteAbove": 2979.370727432077,
+          "variables": [
+            "비레이아웃 0.3초 청각 시그니처 (Audio Anchor) 4회 적용",
+            "브라이트 에디토리얼 실사 + 1:1 오해 대화 핑퐁 훅 + 가로 정중앙 대칭"
+          ]
+        },
+        {
+          "date": "2026-12-15",
+          "videoId": "YKaokru2ugg",
+          "metric": "watchSeconds7d",
+          "value": 16,
+          "views": 1215,
+          "lowSample": false,
+          "result": "평소 수준",
+          "usual": 29,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 44,
+          "promoteAbove": 46.93333333333333,
+          "variables": [
+            "비레이아웃 0.3초 청각 시그니처 (Audio Anchor) 4회 적용",
+            "브라이트 에디토리얼 실사 + 1:1 오해 대화 핑퐁 훅 + 가로 정중앙 대칭"
+          ]
+        },
+        {
+          "date": "2026-12-15",
+          "videoId": "YKaokru2ugg",
+          "metric": "subs7d",
+          "value": 1,
+          "views": 1215,
+          "lowSample": false,
+          "result": "평소 수준",
+          "usual": 1,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 10,
+          "promoteAbove": 20,
+          "variables": [
+            "비레이아웃 0.3초 청각 시그니처 (Audio Anchor) 4회 적용",
+            "브라이트 에디토리얼 실사 + 1:1 오해 대화 핑퐁 훅 + 가로 정중앙 대칭"
+          ]
+        },
+        {
+          "date": "2026-12-15",
+          "videoId": "YKaokru2ugg",
+          "metric": "stayedToWatch",
+          "value": 23.3,
+          "views": 1215,
+          "lowSample": false,
+          "period": "4_weeks",
+          "approxNote": "공개 7일 값이 아니라 기간 값(가설)",
+          "result": "평소 수준",
+          "usual": 37.28,
+          "usualN": 10,
+          "lengthAdjusted": false,
+          "usualNote": "판정 폭 ±19.44%p(우리 편차 19.44%p, 우연 폭 2.77%p 중 큰 것, 가설)",
+          "baselineResult": "기준선 이하",
+          "baseline": 48.55,
+          "promoteAbove": 67.99,
+          "variables": [
+            "비레이아웃 0.3초 청각 시그니처 (Audio Anchor) 4회 적용",
+            "브라이트 에디토리얼 실사 + 1:1 오해 대화 핑퐁 훅 + 가로 정중앙 대칭"
+          ]
+        }
       ]
     },
     {
@@ -81,6 +249,90 @@
         "cut:4",
         "cut:6",
         "thumb:A"
+      ],
+      "evidenceLog": [
+        {
+          "date": "2026-12-15",
+          "videoId": "YKaokru2ugg",
+          "metric": "views7d",
+          "value": 1215,
+          "views": 1215,
+          "lowSample": false,
+          "result": "평소 수준",
+          "usual": 1171,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 2619,
+          "promoteAbove": 2979.370727432077,
+          "variables": [
+            "비레이아웃 0.3초 청각 시그니처 (Audio Anchor) 4회 적용",
+            "브라이트 에디토리얼 실사 + 1:1 오해 대화 핑퐁 훅 + 가로 정중앙 대칭"
+          ]
+        },
+        {
+          "date": "2026-12-15",
+          "videoId": "YKaokru2ugg",
+          "metric": "watchSeconds7d",
+          "value": 16,
+          "views": 1215,
+          "lowSample": false,
+          "result": "평소 수준",
+          "usual": 29,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 44,
+          "promoteAbove": 46.93333333333333,
+          "variables": [
+            "비레이아웃 0.3초 청각 시그니처 (Audio Anchor) 4회 적용",
+            "브라이트 에디토리얼 실사 + 1:1 오해 대화 핑퐁 훅 + 가로 정중앙 대칭"
+          ]
+        },
+        {
+          "date": "2026-12-15",
+          "videoId": "YKaokru2ugg",
+          "metric": "subs7d",
+          "value": 1,
+          "views": 1215,
+          "lowSample": false,
+          "result": "평소 수준",
+          "usual": 1,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 10,
+          "promoteAbove": 20,
+          "variables": [
+            "비레이아웃 0.3초 청각 시그니처 (Audio Anchor) 4회 적용",
+            "브라이트 에디토리얼 실사 + 1:1 오해 대화 핑퐁 훅 + 가로 정중앙 대칭"
+          ]
+        },
+        {
+          "date": "2026-12-15",
+          "videoId": "YKaokru2ugg",
+          "metric": "stayedToWatch",
+          "value": 23.3,
+          "views": 1215,
+          "lowSample": false,
+          "period": "4_weeks",
+          "approxNote": "공개 7일 값이 아니라 기간 값(가설)",
+          "result": "평소 수준",
+          "usual": 37.28,
+          "usualN": 10,
+          "lengthAdjusted": false,
+          "usualNote": "판정 폭 ±19.44%p(우리 편차 19.44%p, 우연 폭 2.77%p 중 큰 것, 가설)",
+          "baselineResult": "기준선 이하",
+          "baseline": 48.55,
+          "promoteAbove": 67.99,
+          "variables": [
+            "비레이아웃 0.3초 청각 시그니처 (Audio Anchor) 4회 적용",
+            "브라이트 에디토리얼 실사 + 1:1 오해 대화 핑퐁 훅 + 가로 정중앙 대칭"
+          ]
+        }
       ]
     },
     {
@@ -95,6 +347,90 @@
         "cut:7",
         "cut:10",
         "row:package"
+      ],
+      "evidenceLog": [
+        {
+          "date": "2026-12-15",
+          "videoId": "YKaokru2ugg",
+          "metric": "views7d",
+          "value": 1215,
+          "views": 1215,
+          "lowSample": false,
+          "result": "평소 수준",
+          "usual": 1171,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 2619,
+          "promoteAbove": 2979.370727432077,
+          "variables": [
+            "비레이아웃 0.3초 청각 시그니처 (Audio Anchor) 4회 적용",
+            "브라이트 에디토리얼 실사 + 1:1 오해 대화 핑퐁 훅 + 가로 정중앙 대칭"
+          ]
+        },
+        {
+          "date": "2026-12-15",
+          "videoId": "YKaokru2ugg",
+          "metric": "watchSeconds7d",
+          "value": 16,
+          "views": 1215,
+          "lowSample": false,
+          "result": "평소 수준",
+          "usual": 29,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 44,
+          "promoteAbove": 46.93333333333333,
+          "variables": [
+            "비레이아웃 0.3초 청각 시그니처 (Audio Anchor) 4회 적용",
+            "브라이트 에디토리얼 실사 + 1:1 오해 대화 핑퐁 훅 + 가로 정중앙 대칭"
+          ]
+        },
+        {
+          "date": "2026-12-15",
+          "videoId": "YKaokru2ugg",
+          "metric": "subs7d",
+          "value": 1,
+          "views": 1215,
+          "lowSample": false,
+          "result": "평소 수준",
+          "usual": 1,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 10,
+          "promoteAbove": 20,
+          "variables": [
+            "비레이아웃 0.3초 청각 시그니처 (Audio Anchor) 4회 적용",
+            "브라이트 에디토리얼 실사 + 1:1 오해 대화 핑퐁 훅 + 가로 정중앙 대칭"
+          ]
+        },
+        {
+          "date": "2026-12-15",
+          "videoId": "YKaokru2ugg",
+          "metric": "stayedToWatch",
+          "value": 23.3,
+          "views": 1215,
+          "lowSample": false,
+          "period": "4_weeks",
+          "approxNote": "공개 7일 값이 아니라 기간 값(가설)",
+          "result": "평소 수준",
+          "usual": 37.28,
+          "usualN": 10,
+          "lengthAdjusted": false,
+          "usualNote": "판정 폭 ±19.44%p(우리 편차 19.44%p, 우연 폭 2.77%p 중 큰 것, 가설)",
+          "baselineResult": "기준선 이하",
+          "baseline": 48.55,
+          "promoteAbove": 67.99,
+          "variables": [
+            "비레이아웃 0.3초 청각 시그니처 (Audio Anchor) 4회 적용",
+            "브라이트 에디토리얼 실사 + 1:1 오해 대화 핑퐁 훅 + 가로 정중앙 대칭"
+          ]
+        }
       ]
     }
   ],
@@ -542,5 +878,94 @@
   ],
   "titlePicks": [
     "김미? 렘미? 원어민이 두 단어를 하나로 합쳐 먹는 진짜 이유"
-  ]
+  ],
+  "results": [
+    {
+      "videoId": "YKaokru2ugg",
+      "settledAt": "2026-12-15T16:08:45.069Z",
+      "format": "SHORTS",
+      "summary": "갱신 기준을 넘은 지표 없음",
+      "flags": [],
+      "studioNote": null,
+      "abTest": null,
+      "variables": [
+        "비레이아웃 0.3초 청각 시그니처 (Audio Anchor) 4회 적용",
+        "브라이트 에디토리얼 실사 + 1:1 오해 대화 핑퐁 훅 + 가로 정중앙 대칭"
+      ],
+      "views7d": 1215,
+      "lowSample": false,
+      "usualRule": {
+        "goodRatio": 1.5,
+        "lowRatio": 0.5
+      },
+      "metrics": {
+        "views7d": {
+          "value": 1215,
+          "status": "기준선 이하",
+          "baseline": 2619,
+          "promoteAbove": 2979.370727432077,
+          "usual": {
+            "value": 1171,
+            "n": 10,
+            "lengthAdjusted": true
+          },
+          "usualStatus": "평소 수준",
+          "usualNote": null
+        },
+        "watchSeconds7d": {
+          "value": 16,
+          "status": "기준선 이하",
+          "baseline": 44,
+          "promoteAbove": 46.93333333333333,
+          "usual": {
+            "value": 29,
+            "n": 10,
+            "lengthAdjusted": true
+          },
+          "usualStatus": "평소 수준",
+          "usualNote": null
+        },
+        "subs7d": {
+          "value": 1,
+          "status": "기준선 이하",
+          "baseline": 10,
+          "promoteAbove": 20,
+          "usual": {
+            "value": 1,
+            "n": 10,
+            "lengthAdjusted": true
+          },
+          "usualStatus": "평소 수준",
+          "usualNote": null
+        },
+        "stayedToWatch": {
+          "value": 23.3,
+          "status": "기준선 이하",
+          "baseline": 48.55,
+          "promoteAbove": 67.99,
+          "usual": {
+            "value": 37.28,
+            "n": 10,
+            "lengthAdjusted": false,
+            "rule": "points",
+            "lower": 20.53,
+            "upper": 39.97,
+            "spread": 19.44
+          },
+          "usualStatus": "평소 수준",
+          "usualNote": "판정 폭 ±19.44%p(우리 편차 19.44%p, 우연 폭 2.77%p 중 큰 것, 가설)"
+        }
+      }
+    }
+  ],
+  "borrowed": [],
+  "publishedVideoId": "YKaokru2ugg",
+  "outcome": {
+    "views7d": 1215,
+    "watchSeconds7d": 16,
+    "subs7d": 1,
+    "impressions7d": 31,
+    "ctr7d": 0,
+    "stayedToWatch": 23.3
+  }
 }

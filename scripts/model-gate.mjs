@@ -4,10 +4,11 @@
 // 규칙: 통과할 때는 아무것도 출력하지 않는다(제미나이 {"decision":"allow"}는 확인 단계를 건너뛰므로 쓰지 않는다).
 //       훅 자신이 고장 나면 막지 않고 통과시킨다(고장 난 훅이 모든 작업을 멈추면 안 된다).
 import {execFileSync} from 'node:child_process';
-import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
+import {existsSync, mkdirSync, readFileSync, renameSync, writeFileSync} from 'node:fs';
 import {hostname, tmpdir} from 'node:os';
 import {basename, dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {removeFileSync} from './fs-safe.mjs';
 import {describeCurrent, effortRank, geminiTranscriptPath, loadTiers, meetsTier, normalizeModel, readClaudeCurrent, readFirstUserText, readGeminiCurrent, readTail} from './model-stamp.mjs';
 import {SLIP_DIR, buildHandoffText, checkSlipFilled, implRelOf, listSlips, pickChangeableFiles, readStamps, resolveSlip, slipStatus, writeStamp} from './route-slip.mjs';
 
@@ -244,6 +245,9 @@ export function diagnoseUnread(input) {
 // ───────── 커밋 모델 쪽지 (2026-12-11 묶음 2-5): 커밋 명령을 부른 모델을 git 폴더에 적어 두고 commit-msg 검사가 서명과 맞춰 본다 ─────────
 export const COMMIT_NOTE_NAME = 'ai-commit-model.json';
 export const COMMIT_NOTE_MAX_AGE_MS = 30 * 60 * 1000; // allow-literal: 쪽지가 믿을 만한 시간(30분)
+const COMMIT_NOTE_RECENT_MAX = 10; // allow-literal: 최근 커밋 모델 쪽지 보관 최대 건수
+const COMMIT_NOTE_COMMAND_MAX_CHARS = 4000; // allow-literal: 커밋 명령 저장 최대 길이
+const COMMIT_SUBJECT_MATCH_MIN_LEN = 8; // allow-literal: 커밋 제목 매칭 최소 길이(짧은 제목 오탐 방지)
 // 이어 붙은 명령 한 토막의 맨 앞이 git commit인가. 앞에 올 수 있는 것: 환경 변수 지정(A=b), PowerShell `if ($?) {`, 여는 괄호.
 const COMMIT_SEGMENT_RE = /^\s*(?:if\s*\(\s*\$\?\s*\)\s*\{\s*|[{(]\s*)*(?:[A-Za-z_][A-Za-z0-9_]*=\S*\s+)*git(?:\s+(?:-c|-C)\s+\S+)*\s+commit(?![-\w])/;
 
@@ -336,7 +340,7 @@ export function readActorModel(input, {sleep} = {}) {
   return defaultReadCurrent(input, {sleep});
 }
 
-/** 커밋 모델 쪽지를 덮어쓴다. 못 읽으면 family를 'unknown'으로 적어(커밋 검사가 건너뜀) 앞 쪽지가 남아 거짓 판정을 하지 않게 한다. 던지지 않는다. */
+/** 커밋 모델 쪽지를 쓴다. 못 읽으면 family를 'unknown'으로 적어(커밋 검사가 건너뜀) 앞 쪽지가 남아 거짓 판정을 하지 않게 하고, 30분 안 최근 명령 목록(recent)을 최대 10건 유지한다. 던지지 않는다. */
 export function writeCommitModelNote(input, {projectDir = REPO_DIR, now, readActor = readActorModel, pc = hostname()} = {}) {
   try {
     let cur = null;
@@ -346,7 +350,10 @@ export function writeCommitModelNote(input, {projectDir = REPO_DIR, now, readAct
     } catch (err) {
       failure = err.message;
     }
-    const note = {
+    const at = nowIso(now);
+    const atMs = Date.parse(at);
+    const nowDate = Number.isFinite(atMs) ? new Date(atMs) : new Date();
+    const baseFields = {
       app: cur?.app ?? (input.agy ? 'gemini' : 'claude'),
       family: cur?.family ?? 'unknown',
       effort: cur?.effort ?? null,
@@ -354,17 +361,70 @@ export function writeCommitModelNote(input, {projectDir = REPO_DIR, now, readAct
       via: input.agy ? 'gemini-hook' : input.subagent ? 'claude-subagent' : 'claude-hook',
       session: input.session ?? null,
       subagent: input.subagent?.id ?? null,
-      at: nowIso(now),
+      at,
       pc,
       readFailure: cur ? null : (failure ?? '모델·강도를 읽지 못함'),
     };
+    const entry = {
+      ...baseFields,
+      command: input?.command == null ? '' : String(input.command).slice(0, COMMIT_NOTE_COMMAND_MAX_CHARS),
+    };
     const path = commitModelNotePath(projectDir);
+    const prev = readCommitModelNote(path);
+    let prevList = [];
+    if (prev) {
+      if (Array.isArray(prev.recent)) {
+        prevList = prev.recent.filter((item) => item && typeof item === 'object');
+      } else if (prev.at || prev.family || prev.app) {
+        const {recent: _ignored, ...top} = prev;
+        prevList = [top];
+      }
+    }
+    const recent = [...prevList, entry]
+      .filter((item) => isFreshCommitNote(item, nowDate))
+      .slice(-COMMIT_NOTE_RECENT_MAX);
+    const note = {...baseFields, recent};
     mkdirSync(dirname(path), {recursive: true});
-    writeFileSync(path, `${JSON.stringify(note, null, 2)}\n`, 'utf8');
+    const json = `${JSON.stringify(note, null, 2)}\n`;
+    const tmpPath = `${path}.${process.pid}.${Date.now()}.${Math.random().toString(36).slice(2, 8)}.tmp`;
+    try {
+      writeFileSync(tmpPath, json, 'utf8');
+      renameSync(tmpPath, path);
+    } catch {
+      try { removeFileSync(tmpPath); } catch { /* 임시 파일 정리 실패는 무시 */ }
+      writeFileSync(path, json, 'utf8');
+    }
     return note;
   } catch {
     return null;
   }
+}
+
+/**
+ * 커밋 메시지의 제목 줄(# 아닌 첫 비어 있지 않은 줄, 8자 이상일 때만)을 command에 담은
+ * 30분 안 항목 중 가장 최근 것을 돌려준다. 없으면 원래 note 그대로(지금 동작).
+ */
+export function pickCommitNoteForMessage(note, message, now = new Date()) {
+  if (!note || typeof note !== 'object') return note;
+  if (!Array.isArray(note.recent) || note.recent.length === 0) return note;
+  const lines = String(message ?? '').split(/\r?\n/).filter((l) => !l.startsWith('#'));
+  const subject = (lines.find((l) => l.trim()) ?? '').trim();
+  if (subject.length < COMMIT_SUBJECT_MATCH_MIN_LEN) return note;
+  const nowDate = now instanceof Date ? now : new Date(now);
+  if (!Number.isFinite(nowDate.getTime())) return note;
+  let best = null;
+  let bestAt = -Infinity;
+  for (const item of note.recent) {
+    if (!item || typeof item !== 'object') continue;
+    if (!isFreshCommitNote(item, nowDate)) continue;
+    if (typeof item.command !== 'string' || !item.command.includes(subject)) continue;
+    const t = Date.parse(item.at);
+    if (t >= bestAt) {
+      best = item;
+      bestAt = t;
+    }
+  }
+  return best ?? note;
 }
 
 const nowIso = (now) => (typeof now === 'function' ? now() : now instanceof Date ? now.toISOString() : now ?? new Date().toISOString());

@@ -7,7 +7,7 @@ import {tmpdir} from 'node:os';
 import {dirname, join, resolve} from 'node:path';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
-import {BOARD_RELAY_AGY, COMMIT_NOTE_MAX_AGE_MS, IMPL_CHAT_MARKER, NEW_CHAT_MARKER, boardSignature, buildBoard, buildGuide, decideTool, defaultReadCurrent, diagnoseUnread, findRouteCommand, findSlipInText, isFreshCommitNote, isGitCommitCommand, parseHookInput, readActorModel, readCommitModelNote, readWithRetry, reviewSlipOfFile, runHook} from '../model-gate.mjs';
+import {BOARD_RELAY_AGY, COMMIT_NOTE_MAX_AGE_MS, COMMIT_NOTE_NAME, IMPL_CHAT_MARKER, NEW_CHAT_MARKER, boardSignature, buildBoard, buildGuide, commitModelNotePath, decideTool, defaultReadCurrent, diagnoseUnread, findRouteCommand, findSlipInText, isFreshCommitNote, isGitCommitCommand, parseHookInput, pickCommitNoteForMessage, readActorModel, readCommitModelNote, readWithRetry, reviewSlipOfFile, runHook, writeCommitModelNote} from '../model-gate.mjs';
 import {loadTiers, meetsTier} from '../model-stamp.mjs';
 import {SECTION_TITLES, SLIP_DIR, buildHandoffText, closeSlip, listSlips, readStamps, recordReview, slipStatus, stampsPathOf, writeStamp} from '../route-slip.mjs';
 import {NOTE_DIR, listNotes, openNotes, writeNote} from '../work-note.mjs';
@@ -1040,4 +1040,82 @@ test('decideTool 5-3: runHook이 구현 도장을 도장 파일에 쓰고(한 �
     assert.equal(out.decision, 'deny');
     assert.match(out.reason, /바꿀 파일이 아닙니다/);
   } finally { rmSync(dir, {recursive: true, force: true}); }
+});
+
+test('writeCommitModelNote·pickCommitNoteForMessage: recent에 최근 30분 안 명령을 최대 10건 남기고 제목 줄로 자기 모델 쪽지를 찾는다', () => {
+  const dir = tmp('mg-recent-');
+  const prevNoteEnv = process.env.AI_COMMIT_MODEL_PATH;
+  delete process.env.AI_COMMIT_MODEL_PATH;
+  try {
+    mkdirSync(join(dir, '.git'), {recursive: true});
+    const now = new Date('2026-12-15T16:35:00.000Z');
+    const at = (minAgo) => new Date(now.getTime() - minAgo * 60 * 1000);
+
+    // 마지막 쪽지(2분 전) 시점에 31분 지난 항목(33분 전)은 새 쪽지를 쓸 때 recent에서 빠진다
+    writeCommitModelNote(claudeBash('git commit -m "chore(old): 31분 지난 오래된 커밋"'), {
+      projectDir: dir, now: at(33), readActor: fake('claude', 'sonnet', 'high', 'S-old'),
+    });
+    // 클로드 명령(제목 A) 뒤 제미나이 명령(제목 B)
+    writeCommitModelNote(claudeBash('git commit -m "feat(a): 클로드가 올리는 긴 제목 A"'), {
+      projectDir: dir, now: at(10), readActor: fake('claude', 'opus', 'xhigh', 'S-a'),
+    });
+    writeCommitModelNote(geminiRun('git commit -m "docs(b): 제미나이가 올리는 긴 제목 B"'), {
+      projectDir: dir, now: at(2), readActor: fake('gemini', 'neon', 'xhigh', 'G-b'),
+    });
+
+    const note = readCommitModelNote(commitModelNotePath(dir));
+    assert.deepEqual([note.app, note.family, note.effort], ['gemini', 'neon', 'xhigh'], '맨 위 칸은 가장 마지막 명령(제미나이)');
+    assert.equal(note.recent.length, 2, '31분 지난 것은 빠지고 2건만 남는다');
+    assert.equal(pickCommitNoteForMessage(note, 'feat(a): 클로드가 올리는 긴 제목 A\n\n본문', now).app, 'claude');
+    assert.equal(pickCommitNoteForMessage(note, '# 주석\ndocs(b): 제미나이가 올리는 긴 제목 B\n', now).app, 'gemini');
+    assert.equal(pickCommitNoteForMessage(note, 'chore(c): 어느 명령에도 없는 다른 제목\n', now), note, '일치 없으면 맨 위 칸(지금 동작)');
+
+    // 8자 미만 짧은 제목은 우연 일치를 막기 위해 맨 위 칸을 돌려준다
+    writeCommitModelNote(claudeBash('git commit -m "fix: a"'), {
+      projectDir: dir, now: at(1), readActor: fake('claude', 'sonnet', 'high', 'S-short'),
+    });
+    writeCommitModelNote(geminiRun('git commit -m "docs(d): 제미나이가 마지막에 쓴 긴 제목"'), {
+      projectDir: dir, now, readActor: fake('gemini', 'neon', 'xhigh', 'G-d'),
+    });
+    const noteWithShort = readCommitModelNote(commitModelNotePath(dir));
+    assert.equal(pickCommitNoteForMessage(noteWithShort, 'fix: a\n', now), noteWithShort);
+
+    // pickCommitNoteForMessage 자체도 31분 지난 항목은 건너뛴다
+    const expiredOnly = {
+      app: 'gemini', family: 'neon', at: now.toISOString(),
+      recent: [{app: 'claude', family: 'opus', at: at(31).toISOString(), command: 'git commit -m "feat(old): 31분 지난 일치 제목"'}],
+    };
+    assert.equal(pickCommitNoteForMessage(expiredOnly, 'feat(old): 31분 지난 일치 제목\n', now), expiredOnly);
+
+    // recent가 없는 옛 쪽지도 그대로 읽고, 이어 쓰면 맨 위 칸을 1건으로 합친다
+    const legacyDir = join(dir, 'legacy');
+    mkdirSync(join(legacyDir, '.git'), {recursive: true});
+    const legacyPath = join(legacyDir, '.git', COMMIT_NOTE_NAME);
+    const legacyNote = {app: 'claude', family: 'sonnet', effort: 'high', raw: 'claude-sonnet-5-5', at: at(5).toISOString()};
+    writeFileSync(legacyPath, JSON.stringify(legacyNote));
+    assert.equal(pickCommitNoteForMessage(readCommitModelNote(legacyPath), 'feat(any): 아무 긴 제목이나 넣어도 그대로\n', now).family, 'sonnet');
+    writeCommitModelNote(geminiRun('git commit -m "feat(new): 옛 쪽지 뒤에 이어 쓴 새 제목"'), {
+      projectDir: legacyDir, now, readActor: fake('gemini', 'neon', 'xhigh', 'G-leg'),
+    });
+    assert.equal(readCommitModelNote(legacyPath).recent.length, 2);
+
+    // 최대 10건 상한 및 command 4000자 제한
+    const capDir = join(dir, 'cap');
+    mkdirSync(join(capDir, '.git'), {recursive: true});
+    const longBody = 'x'.repeat(4500);
+    for (let i = 0; i < 12; i += 1) {
+      // 쪽지의 session 칸은 훅 입력(session_id)에서 오므로 입력 쪽에 세션 이름을 넣는다
+      writeCommitModelNote(claudeBash(`git commit -m "feat(cap-${i}): 최대 열 건 보관 시험 ${i}" ${longBody}`, `S-${i}`), {
+        projectDir: capDir, now: new Date(now.getTime() + i * 1000), readActor: fake('claude', 'opus', 'xhigh', `S-${i}`),
+      });
+    }
+    const capNote = readCommitModelNote(join(capDir, '.git', COMMIT_NOTE_NAME));
+    assert.equal(capNote.recent.length, 10);
+    assert.equal(capNote.recent[0].session, 'S-2');
+    assert.equal(capNote.recent[9].session, 'S-11');
+    assert.equal(capNote.recent[9].command.length, 4000);
+  } finally {
+    if (prevNoteEnv !== undefined) process.env.AI_COMMIT_MODEL_PATH = prevNoteEnv;
+    rmSync(dir, {recursive: true, force: true});
+  }
 });

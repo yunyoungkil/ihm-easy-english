@@ -2,7 +2,7 @@
 // "잡아야 할 것"은 실제로 이 저장소에 들어왔던 줄을 그대로 썼다(knowledge/logs/2026-11.md 2026-11-12 절).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {execFileSync} from 'node:child_process';
+import {execFileSync, spawnSync} from 'node:child_process';
 import {existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {dirname, join} from 'node:path';
@@ -14,7 +14,9 @@ import {
   resolveCommittedContent, findMissingStagedImports, findUnstagedCodeDirty, collectLocalImportTargets,
   findStampProblems, findLowerModelSlipProblems, findBrokenChecksForStaged, findSignatureModelProblems, signatureFor,
   DIRECT_CODE_MAX_LINES, findDirectCodeOverLimit,
+  GIT_HOOK_ENV_KEYS, testChildEnv, findIndexChangedDuringCheck,
 } from '../commit-guard.mjs';
+import {pickCommitNoteForMessage, readCommitModelNote, writeCommitModelNote} from '../model-gate.mjs';
 import {loadTiers} from '../model-stamp.mjs';
 
 test('실제로 들어왔던 지어낸 성과 숫자를 잡는다', () => {
@@ -584,4 +586,145 @@ test('findDirectCodeOverLimit: 30줄 넘거나 새 코드 파일이면 길 안�
     closed: {at: '2026-12-14T12:00:00.000Z', noReview: {lines: 40, testLines: 20, files: ['scripts/a.mjs']}},
   };
   assert.deepEqual(findStampProblems([STAMP_REL], (rel) => (rel === STAMP_REL ? noRevDoc : null), stampTiers), []);
+});
+
+// ---- 동시 커밋 안전 (2026-12-15 bug-20261215-7 · bug-20261215-8) ----------------------------------------------------
+
+test('testChildEnv: git 훅 환경 변수를 대소문자 구분 없이 지우고, 경로 지정 커밋 환경에서도 임시 저장소 git ls-files가 정상 동작한다', () => {
+  for (const key of ['GIT_INDEX_FILE', 'GIT_DIR', 'GIT_WORK_TREE', 'GIT_PREFIX', 'GIT_OBJECT_DIRECTORY', 'GIT_ALTERNATE_OBJECT_DIRECTORIES', 'GIT_COMMON_DIR']) {
+    assert.ok(GIT_HOOK_ENV_KEYS.includes(key), key);
+  }
+  const cleaned = testChildEnv(
+    {
+      PATH: 'C:\\Windows',
+      KEEP: 'yes',
+      GIT_INDEX_FILE: '.git/next-index-999.lock',
+      Git_Dir: '.git',
+      git_work_tree: '.',
+      GIT_Prefix: 'sub/',
+      git_object_directory: '.git/obj',
+      Git_Alternate_Object_Directories: '.git/alt',
+      git_common_dir: '.git',
+    },
+    {DASHBOARD_URL: 'http://localhost:3091/'},
+  );
+  for (const k of Object.keys(cleaned)) {
+    assert.ok(!GIT_HOOK_ENV_KEYS.includes(k.toUpperCase()), `지워져야 함: ${k}`);
+  }
+  assert.equal(cleaned.PATH, 'C:\\Windows');
+  assert.equal(cleaned.KEEP, 'yes');
+  assert.equal(cleaned.DASHBOARD_URL, 'http://localhost:3091/');
+
+  const dir = mkdtempSync(join(tmpdir(), 'cg-env-'));
+  try {
+    const cleanEnv = testChildEnv(process.env);
+    const runGit = (args, env = cleanEnv) => execFileSync('git', args, {cwd: dir, encoding: 'utf8', env, windowsHide: true});
+    runGit(['init']);
+    runGit(['config', 'user.email', 'test@example.com']);
+    runGit(['config', 'user.name', 'Test']);
+    writeFileSync(join(dir, 'a.txt'), 'hello\n');
+    runGit(['add', 'a.txt']);
+    runGit(['commit', '-m', 'init']);
+
+    const inherited = spawnSync('git', ['ls-files'], {
+      cwd: dir,
+      encoding: 'utf8',
+      windowsHide: true,
+      env: testChildEnv(process.env, {GIT_INDEX_FILE: '.git/next-index-999.lock'}),
+    });
+    assert.equal(inherited.status, 0);
+    assert.equal(inherited.stdout.trim(), '', 'GIT_INDEX_FILE이 남으면 임시 저장소 ls-files가 빈 칸으로 나온다');
+
+    const isolated = spawnSync('git', ['ls-files'], {
+      cwd: dir,
+      encoding: 'utf8',
+      windowsHide: true,
+      env: testChildEnv({...process.env, GIT_INDEX_FILE: '.git/next-index-999.lock'}),
+    });
+    assert.equal(isolated.status, 0);
+    assert.equal(isolated.stdout.trim(), 'a.txt');
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
+});
+
+test('findIndexChangedDuringCheck: 같거나 null이면 빈 배열, 다르면 바뀐 경로를 알리고 임시 git 저장소 끝단에서도 잡는다', () => {
+  assert.deepEqual(findIndexChangedDuringCheck('aaa', 'aaa', ['scripts/a.mjs']), []);
+  assert.deepEqual(findIndexChangedDuringCheck(null, 'bbb', ['scripts/a.mjs']), []);
+  assert.deepEqual(findIndexChangedDuringCheck('aaa', null, ['scripts/a.mjs']), []);
+
+  const changed = findIndexChangedDuringCheck('aaa', 'bbb', ['scripts/a.mjs', 'knowledge/now.md']);
+  assert.equal(changed.length, 1);
+  assert.match(changed[0], /\[검사 중 저장 대기 칸 바뀜\]/);
+  assert.match(changed[0], /scripts\/a\.mjs, knowledge\/now\.md/);
+
+  const many = Array.from({length: 12}, (_, i) => `f${i}.mjs`);
+  const truncated = findIndexChangedDuringCheck('aaa', 'bbb', many);
+  assert.match(truncated[0], /f9\.mjs 외 2개/);
+  assert.ok(!truncated[0].includes('f10.mjs'));
+
+  const dir = mkdtempSync(join(tmpdir(), 'cg-idx-'));
+  try {
+    const runGit = (args) => execFileSync('git', args, {cwd: dir, encoding: 'utf8', env: testChildEnv(process.env), windowsHide: true});
+    runGit(['init']);
+    writeFileSync(join(dir, 'a.txt'), '1\n');
+    runGit(['add', 'a.txt']);
+    const treeAtStart = runGit(['write-tree']).trim();
+    assert.deepEqual(findIndexChangedDuringCheck(treeAtStart, treeAtStart, []), []);
+
+    writeFileSync(join(dir, 'b.txt'), '2\n');
+    runGit(['add', 'b.txt']);
+    const treeAtEnd = runGit(['write-tree']).trim();
+    const diff = runGit(['diff-tree', '-r', '--name-only', treeAtStart, treeAtEnd]).split(/\r?\n/).filter(Boolean);
+    assert.deepEqual(diff, ['b.txt']);
+
+    const problems = findIndexChangedDuringCheck(treeAtStart, treeAtEnd, diff);
+    assert.equal(problems.length, 1);
+    assert.match(problems[0], /\[검사 중 저장 대기 칸 바뀜\]/);
+    assert.match(problems[0], /b\.txt/);
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
+});
+
+test('12/15 실제 재연: 클로드 커밋 뒤 제미나이 커밋으로 쪽지가 덮여도 각 커밋 메시지에 맞는 모델 쪽지를 골라 서명 검사를 통과한다', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'cg-1215-'));
+  const prevNoteEnv = process.env.AI_COMMIT_MODEL_PATH;
+  delete process.env.AI_COMMIT_MODEL_PATH;
+  try {
+    mkdirSync(join(dir, '.git'), {recursive: true});
+    const t0 = new Date('2026-12-15T16:35:00.000Z');
+    const t1 = new Date(t0.getTime() + 10 * 1000);
+    const t2 = new Date(t0.getTime() + 20 * 1000);
+
+    const claudeCmd = "git commit -F - <<'EOF'\nfix(split): sonnet-worker 시작 기록 훅이…\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF";
+    const geminiCmd = "git add knowledge/idea-memo.md knowledge/workflow-map/viewer.html ; git commit -F - <<'EOF'\ndocs(idea): [사업 확장 방향] 3건…\n\nCo-Authored-By: Gemini 4 Neon (XHigh) (Antigravity) <noreply@google.com>\nEOF";
+
+    writeCommitModelNote(
+      {agy: false, session: 'S-claude', command: claudeCmd},
+      {projectDir: dir, now: t0, readActor: () => ({app: 'claude', family: 'opus', effort: 'xhigh', raw: 'claude-opus-5-5'})},
+    );
+    writeCommitModelNote(
+      {agy: true, session: '32637a98', command: geminiCmd},
+      {projectDir: dir, now: t1, readActor: () => ({app: 'gemini', family: 'neon', effort: 'xhigh', raw: 'gemini-4-neon-xhigh'})},
+    );
+
+    const note = readCommitModelNote(join(dir, '.git', 'ai-commit-model.json'));
+    assert.equal(note.app, 'gemini');
+    assert.equal(note.recent.length, 2);
+
+    const claudeMsg = 'fix(split): sonnet-worker 시작 기록 훅이…\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n';
+    const geminiMsg = 'docs(idea): [사업 확장 방향] 3건…\n\nCo-Authored-By: Gemini 4 Neon (XHigh) (Antigravity) <noreply@google.com>\n';
+
+    const pickedClaude = pickCommitNoteForMessage(note, claudeMsg, t2);
+    assert.equal(pickedClaude.app, 'claude');
+    assert.deepEqual(findSignatureModelProblems(claudeMsg, pickedClaude, {now: t2}), []);
+
+    const pickedGemini = pickCommitNoteForMessage(note, geminiMsg, t2);
+    assert.equal(pickedGemini.app, 'gemini');
+    assert.deepEqual(findSignatureModelProblems(geminiMsg, pickedGemini, {now: t2}), []);
+  } finally {
+    if (prevNoteEnv !== undefined) process.env.AI_COMMIT_MODEL_PATH = prevNoteEnv;
+    rmSync(dir, {recursive: true, force: true});
+  }
 });

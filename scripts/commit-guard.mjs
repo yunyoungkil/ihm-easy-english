@@ -19,7 +19,7 @@ import {checkAiPair} from './ai-pair-ledger.mjs';
 import {describeCurrent, loadTiers, meetsTier} from './model-stamp.mjs';
 import {slipStatus} from './route-slip.mjs';
 import {SKIP_SUBJECT_RE} from './handoff-auto.mjs';
-import {commitModelNotePath, isFreshCommitNote, readCommitModelNote} from './model-gate.mjs';
+import {commitModelNotePath, isFreshCommitNote, pickCommitNoteForMessage, readCommitModelNote} from './model-gate.mjs';
 import {addPcTrailer} from './pc-activity.mjs';
 import {AI_IDEA_OPEN_MAX, isAiIdeaWho, openWorkMemos, parseIdeaMemo, zoneForPath} from './work-memo.mjs';
 
@@ -388,8 +388,48 @@ const git = (args) => execFileSync('git', ['-c', 'core.quotePath=false', ...args
 export const stagedChanges = (cwd = projectDir) => execFileSync('git', ['-c', 'core.quotePath=false', 'diff', '--cached', '--name-only', '--no-renames'], {cwd, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, windowsHide: true})
   .split(/\r?\n/).filter(Boolean);
 
-const runNode = (args, env = {}, timeoutMs = 5 * 60 * 1000) => new Promise((resolve) => {
-  execFile(process.execPath, args, {cwd: projectDir, env: {...process.env, ...env}, timeout: timeoutMs, maxBuffer: 64 * 1024 * 1024, windowsHide: true},
+export const GIT_HOOK_ENV_KEYS = Object.freeze([
+  'GIT_INDEX_FILE',
+  'GIT_DIR',
+  'GIT_WORK_TREE',
+  'GIT_PREFIX',
+  'GIT_OBJECT_DIRECTORY',
+  'GIT_ALTERNATE_OBJECT_DIRECTORIES',
+  'GIT_COMMON_DIR',
+]);
+const GIT_HOOK_ENV_SET = new Set(GIT_HOOK_ENV_KEYS);
+const INDEX_CHANGED_MAX_PATHS = 10; // allow-literal: 저장 대기 칸 바뀜 안내에 표시할 경로 최대 개수
+
+/** 단위 시험·화면 검사 자식 프로세스가 부모 git 훅의 환경 변수(GIT_INDEX_FILE 등)를 물려받지 않도록 지운다. */
+export function testChildEnv(base = process.env, extra = {}) {
+  const out = {};
+  for (const [k, v] of Object.entries(base || {})) {
+    if (!GIT_HOOK_ENV_SET.has(k.toUpperCase())) out[k] = v;
+  }
+  return {...out, ...(extra || {})};
+}
+
+/** 검사 시작/끝 사이에 저장 대기 칸(인덱스)이 바뀌었는지 판정한다(순수 함수). */
+export function findIndexChangedDuringCheck(treeAtStart, treeAtEnd, changedPaths = []) {
+  if (!treeAtStart || !treeAtEnd || treeAtStart === treeAtEnd) return [];
+  const list = (Array.isArray(changedPaths) ? changedPaths : []).map((p) => String(p || '').trim()).filter(Boolean);
+  const shown = list.slice(0, INDEX_CHANGED_MAX_PATHS);
+  const more = list.length > INDEX_CHANGED_MAX_PATHS ? ` 외 ${list.length - INDEX_CHANGED_MAX_PATHS}개` : '';
+  const summary = shown.length ? `${shown.join(', ')}${more}` : '(경로 확인 못 함)';
+  return [`[검사 중 저장 대기 칸 바뀜] 검사를 도는 동안 다른 쪽(다른 AI 커밋·배경 받기)이 저장 대기 칸을 바꿨습니다: ${summary} — 누가 올린 파일인지 확인하고 자기 파일만 이름으로 다시 올린 뒤 커밋하세요`];
+}
+
+const safeWriteTree = () => {
+  try {
+    return git(['write-tree']).trim() || null;
+  } catch {
+    return null;
+  }
+};
+
+const runNode = (args, env = {}, timeoutMs = 5 * 60 * 1000, {cleanGit = false} = {}) => new Promise((resolve) => {
+  const childEnv = cleanGit ? testChildEnv(process.env, env) : {...process.env, ...env};
+  execFile(process.execPath, args, {cwd: projectDir, env: childEnv, timeout: timeoutMs, maxBuffer: 64 * 1024 * 1024, windowsHide: true},
     (err, stdout, stderr) => resolve({code: err ? (err.code ?? 1) : 0, out: `${stdout || ''}${stderr || ''}`}));
 });
 
@@ -400,7 +440,7 @@ async function runUnitTests() {
   const testScript = JSON.parse(readFileSync(join(projectDir, 'package.json'), 'utf8')).scripts?.test || '';
   const files = testScript.split(/\s+/).filter((t) => t.endsWith('.test.mjs'));
   // 2026-12-12: 시험 1,737개 전체가 이 PC(CPU 94% 부하)에서 327~470초 걸려 예전 5분 제한에 잘려 결과를 못 읽었다.
-  const res = await runNode(['--test', ...files], {}, UNIT_TEST_TIMEOUT_MS);
+  const res = await runNode(['--test', ...files], {}, UNIT_TEST_TIMEOUT_MS, {cleanGit: true});
   const {pass, fail} = parseTestCounts(res.out);
   if (res.code !== 0 || fail > 0 || pass === 0) {
     const failed = (res.out.match(/^(?:not ok|✖) .+$/gm) || []).slice(0, 5).join('\n    ');
@@ -423,7 +463,7 @@ async function runClientCheck() {
       up = await fetch(`http://localhost:${GUARD_PORT}/`, {signal: AbortSignal.timeout(2000)}).then((r) => r.ok, () => false);
     }
     if (!up) return [`검사용 대시보드 서버(포트 ${GUARD_PORT})가 20초 안에 켜지지 않음 — 서버 코드가 시작부터 실패하는지 확인`];
-    const res = await runNode(['scripts/test-client-syntax.mjs'], {DASHBOARD_URL: `http://localhost:${GUARD_PORT}/`}, 3 * 60 * 1000);
+    const res = await runNode(['scripts/test-client-syntax.mjs'], {DASHBOARD_URL: `http://localhost:${GUARD_PORT}/`}, 3 * 60 * 1000, {cleanGit: true});
     if (res.code !== 0 || !res.out.includes('ALL CLIENT TABS AND FUNCTIONS VERIFIED')) {
       const lines = res.out.split(/\r?\n/).filter((l) => /❌|✗|Error|error/.test(l)).slice(0, 6).join('\n    ');
       return [`대시보드 화면 검사(test-client-syntax) 실패${lines ? `\n    ${lines}` : ''}`];
@@ -1003,6 +1043,7 @@ async function preCommit() {
   // 지운 파일·이름 바꾼 파일까지 넣은 목록으로 판단한다(2026-11-27 재검수, preCommitPlan 설명).
   const plan = preCommitPlan(stagedChanges());
   if (plan.skip) return [];
+  const treeAtStart = safeWriteTree();
   const added = addedLinesByFile(git(['diff', '--cached', '-U0', '--no-color', '--diff-filter=ACMR']));
   const problems = [];
 
@@ -1163,6 +1204,18 @@ async function preCommit() {
     problems.push(...await runUnitTests());
     problems.push(...await runClientCheck());
   }
+  const treeAtEnd = safeWriteTree();
+  if (treeAtStart && treeAtEnd && treeAtStart !== treeAtEnd) {
+    let changedPaths = null;
+    try {
+      changedPaths = git(['diff-tree', '-r', '--name-only', treeAtStart, treeAtEnd]).split(/\r?\n/).filter(Boolean);
+    } catch {
+      changedPaths = null;
+    }
+    if (changedPaths !== null) {
+      problems.push(...findIndexChangedDuringCheck(treeAtStart, treeAtEnd, changedPaths));
+    }
+  }
   return problems;
 }
 
@@ -1216,7 +1269,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     // 쪽지는 지금 커밋하는 저장소(작업 폴더 기준)의 git 폴더에서 찾는다: 시험이 만든 임시 저장소가 진짜 저장소의 쪽지로 판정받지 않게.
     let signatureProblems = [];
     try {
-      signatureProblems = findSignatureModelProblems(message, readCommitModelNote(commitModelNotePath(process.cwd())));
+      signatureProblems = findSignatureModelProblems(message, pickCommitNoteForMessage(readCommitModelNote(commitModelNotePath(process.cwd())), message));
     } catch { /* 이 검사만 건너뛴다 */ }
     const code = report('커밋 메시지 검사', [...checkCommitMessage(message), ...lowerProblems, ...directProblems, ...signatureProblems]);
     // 통과한 커밋에는 끝에 "PC: 컴퓨터 이름"을 붙인다(2026-12-06 PC 맥락 잇기 ④): 다른 PC의 브리핑·지도가 누가 한 일인지 안다.

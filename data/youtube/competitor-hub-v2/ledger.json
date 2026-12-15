@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T11:48:03.533Z",
+  "updatedAt": "2026-12-15T15:31:06.308Z",
   "entries": {
     "1Xhbp1MlHtQ": {
       "status": "analyzed",
@@ -2040,6 +2040,16 @@
       "outlierRatio": 48,
       "adTier": "clean",
       "analyzedAt": "2026-12-11T03:00:59.068Z"
+    },
+    "kJFb-aTOWXk": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-키워드",
+      "studioFoldsHint": 12,
+      "matchedKeyword": "",
+      "outlierRatio": 12,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-15T15:31:06.308Z"
     }
   },
   "channelDefense": {
@@ -2059,7 +2069,7 @@
           "at": "2026-11-18T11:00:35Z"
         }
       ],
-      "updatedAt": "2026-12-15T11:48:03.533Z"
+      "updatedAt": "2026-12-15T15:08:21.684Z"
     },
     "UCR8fzJ6zX3HeC2n-agUtyzg": {
       "channelId": "UCR8fzJ6zX3HeC2n-agUtyzg",
@@ -2077,7 +2087,7 @@
           "at": "2026-11-18T11:00:35Z"
         }
       ],
-      "updatedAt": "2026-12-15T11:48:03.533Z"
+      "updatedAt": "2026-12-15T15:08:21.684Z"
     },
     "UCE7K7KI2DVAUxleiclgFukA": {
       "channelId": "UCE7K7KI2DVAUxleiclgFukA",
@@ -2095,11 +2105,11 @@
           "at": "2026-11-18T11:00:35Z"
         }
       ],
-      "updatedAt": "2026-12-15T11:48:03.533Z"
+      "updatedAt": "2026-12-15T15:08:21.684Z"
     }
   },
   "outcomeFeedbackSummary": {
-    "updatedAt": "2026-12-15T11:48:03.533Z",
+    "updatedAt": "2026-12-15T15:08:21.684Z",
     "recordedCount": 29,
     "counts": {
       "record_only": 13,

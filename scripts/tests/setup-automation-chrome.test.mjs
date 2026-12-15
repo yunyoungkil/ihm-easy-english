@@ -116,7 +116,7 @@ test('setupAutomationChrome: 크롬이 안 떠 있고 launchIfDown:false면 띄�
   }
 });
 
-test('setupAutomationChrome: 띄울 때 launchImpl에 내려간 창용 플래그 세 개가 들어간다', async () => {
+test('setupAutomationChrome: 띄울 때 launchImpl에 내려간 창용 플래그(첫 창 없이 켜기 포함)가 들어간다', async () => {
   const root = mkdtempSync(join(tmpdir(), 'auto-chrome-launch-'));
   try {
     const fakeChrome = join(root, 'chrome.exe');
@@ -135,7 +135,7 @@ test('setupAutomationChrome: 띄울 때 launchImpl에 내려간 창용 플래그
     assert.equal(calls.length, 1);
     assert.equal(calls[0].chromePath, fakeChrome);
     for (const flag of MINIMIZED_LAUNCH_FLAGS) assert.ok(calls[0].args.includes(flag), flag);
-    assert.deepEqual(MINIMIZED_LAUNCH_FLAGS, ['--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding', '--disable-background-timer-throttling']);
+    assert.deepEqual(MINIMIZED_LAUNCH_FLAGS, ['--no-startup-window', '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding', '--disable-background-timer-throttling']);
     assert.ok(calls[0].args.includes('--remote-debugging-port=9222'));
     assert.equal(res.isRunning, true);
   } finally {

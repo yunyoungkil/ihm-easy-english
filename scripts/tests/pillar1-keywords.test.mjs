@@ -496,3 +496,39 @@ test('readStore·writeStore: 깨진 창고 파일은 빈 창고로 덮어쓰지 
     await rm(dir, {recursive: true, force: true});
   }
 });
+
+test('네이버 자동완성 크롬: 창 없이 켜는 방식을 쓸 수 없으면(윈도우 아님·크롬 없음) null로 예전 방식에 맡긴다', async () => {
+  const {launchNaverBackgroundChrome, NAVER_CHROME_PORT} = await import('../pillar1-keywords.mjs');
+  assert.equal(NAVER_CHROME_PORT, 9226);
+  let launched = 0;
+  const launchImpl = () => { launched += 1; };
+  assert.equal(await launchNaverBackgroundChrome({}, {platform: 'linux', launchImpl}), null);
+  assert.equal(await launchNaverBackgroundChrome({}, {platform: 'win32', chromeCandidates: ['Z:\\없는\\chrome.exe'], launchImpl}), null);
+  assert.equal(launched, 0);
+});
+
+test('네이버 자동완성 크롬: 크롬이 응답하지 않으면 띄운 것을 닫고 null을 돌려준다', async () => {
+  const {launchNaverBackgroundChrome} = await import('../pillar1-keywords.mjs');
+  const {writeFile} = await import('node:fs/promises');
+  const dir = await mkdtemp(path.join(tmpdir(), 'naver-bg-'));
+  try {
+    const fakeChrome = path.join(dir, 'chrome.exe');
+    await writeFile(fakeChrome, '');
+    const launches = [];
+    const closes = [];
+    const res = await launchNaverBackgroundChrome({}, {
+      platform: 'win32', chromeCandidates: [fakeChrome], waitMs: 300,
+      launchImpl: (opts) => launches.push(opts),
+      fetchFn: async () => { throw new Error('ECONNREFUSED'); },
+      closeFn: async (opts) => closes.push(opts),
+    });
+    assert.equal(res, null);
+    assert.equal(launches.length, 1);
+    assert.ok(launches[0].args.includes('--remote-debugging-port=9226'));
+    assert.ok(launches[0].args.includes('--no-startup-window'));
+    assert.ok(launches[0].args.some((a) => a.startsWith('--user-data-dir=') && a.includes('ihm-naver-')));
+    assert.deepEqual(closes, [{port: 9226}]);
+  } finally {
+    await rm(dir, {recursive: true, force: true});
+  }
+});

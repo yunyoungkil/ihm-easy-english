@@ -5,6 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright-core';
 import {isPidAlive} from './git-lock.mjs';
 import {setupStudioChrome, closeStudioChrome, STUDIO_PORT} from './setup-studio-chrome.mjs';
+import {openBackgroundPage} from './setup-automation-chrome.mjs';
 import {extractZip} from './studio-auto-ingest.mjs';
 import {toStoredCtr} from './studio-reach.mjs';
 import {OUR_CHANNEL_ID} from './youtube-publisher.mjs';
@@ -286,7 +287,7 @@ export async function collectStudioMetrics({periods = STUDIO_PERIODS, now = new 
     work = mkdtempSync(join(tmpdir(), 'studio-export-'));
     browser = await chromium.connectOverCDP(`http://localhost:${STUDIO_PORT}`);
     // 사용자가 쓰던 스튜디오 탭을 건드리지 않게 항상 새 탭에서 한다.
-    page = await browser.contexts()[0].newPage();
+    page = await openBackgroundPage(browser);
     await page.setViewportSize({width: 1600, height: 1000});
     for (const p of periods) {
       try {

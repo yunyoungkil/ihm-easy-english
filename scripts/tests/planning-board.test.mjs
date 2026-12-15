@@ -431,6 +431,16 @@ test('7) 가전 미래 예약·uploadPackage 글 칸·youtubeOutcome verdicts/so
     assert.equal(futureTech?.scheduledAt, '2026-12-16T20:00:00+09:00');
     assert.equal(futureTech?.publishedAt, null);
 
+    // 멈춤 상태여도 이미 예약된 글엔 막힘을 붙이지 않고, 아직 안 쓴 글에만 붙인다(12/15 검사 지적 1-2)
+    writeJson(f.dir, 'data/blog/tech-paused.json', {paused: true, reason: '시험 멈춤'});
+    const pausedBoard = buildPlanningBoard(f.dir, {now: new Date('2026-12-10T10:00:00+09:00')});
+    assert.deepEqual(pausedBoard.items.find((x) => x.key === 'tech:future-washer')?.blockers, []);
+    assert.ok(
+      pausedBoard.items.some((x) => x.key.startsWith('tech:') && x.state === 'in_progress' && x.blockers.some((m) => m.includes('무인 발행 멈춤'))),
+      '아직 안 쓴 가전 글에는 멈춤 막힘이 붙는다',
+    );
+    writeJson(f.dir, 'data/blog/tech-paused.json', {paused: false});
+
     // uploadPackage
     const ep41 = b.items.find((x) => x.key === 'yt:ep41-long-test');
     const ep43 = b.items.find((x) => x.key === 'yt:ep43-shorts-draft');

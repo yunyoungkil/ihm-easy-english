@@ -22,6 +22,7 @@ export const PIN_CHECKS_REL = 'data/youtube/pinned-comment-checks.json';
 export const PIN_SHOTS_REL = 'output/pin-checks';
 const DONE_REL = 'data/youtube/after-publish-done.json';
 const STEP_MS = 1800; // allow-literal: 누르기 사이 사람 속도(1.8초)
+const SHOT_TIMEOUT_MS = 15000; // allow-literal: 내려간 창 댓글 사진 최대 15초(잘 되면 약 2초)
 const BETWEEN_VIDEOS_MS = 6000; // allow-literal: 영상 사이 쉬는 시간(6초)
 const SCROLL_TRIES = 10; // allow-literal: 댓글이 뜰 때까지 내려 보는 횟수
 
@@ -122,7 +123,23 @@ async function shoot(page, dir, videoId, index) {
     // 맨 위 막대가 댓글을 가리지 않게 화면 가운데로 옮긴 뒤 찍는다(12/06 첫 사진이 가려짐)
     await el.evaluate((e) => e.scrollIntoView({block: 'center'}));
     await page.waitForTimeout(STEP_MS / 2);
-    await el.screenshot({path: join(dir, ...rel.split('/'))});
+    // 스튜디오 창은 내려간 채 열린다(앞을 안 가리게, 12/15). 내려간 창에서는 Playwright 사진이 20~30초 시간 초과로 실패해서(12/15 실측 3/3)
+    // 크롬 명령으로 댓글 자리만 직접 찍는다(실측 2/3 성공·약 2초). 안 되면 사진 없이 판정만 남는다.
+    const box = await el.boundingBox();
+    const scroll = await page.evaluate(() => ({x: window.scrollX, y: window.scrollY}));
+    if (!box) return null;
+    const cdp = await page.context().newCDPSession(page);
+    try {
+      const clip = {x: box.x + scroll.x, y: box.y + scroll.y, width: box.width, height: box.height, scale: 1};
+      const shot = cdp.send('Page.captureScreenshot', {format: 'png', clip, captureBeyondViewport: true});
+      shot.catch(() => {}); // 시간 초과 뒤 늦게 실패해도 프로그램이 멈추지 않게
+      let timer;
+      const late = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('사진 시간 초과')), SHOT_TIMEOUT_MS); });
+      const {data} = await Promise.race([shot, late]).finally(() => clearTimeout(timer));
+      writeFileSync(join(dir, ...rel.split('/')), Buffer.from(data, 'base64'));
+    } finally {
+      await cdp.detach().catch(() => {});
+    }
     return rel;
   } catch {
     return null;

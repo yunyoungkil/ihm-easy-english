@@ -22,6 +22,16 @@
       "sources": ["scripts/make-desktop-icon.ps1", "scripts/open-dashboard.mjs"]
     },
     {
+      "id": "hidden-launch",
+      "name": "예약 작업·바탕화면 아이콘 검은 창 숨김",
+      "why": "예약 작업(새벽 글쓰기·성장 루프)과 바탕화면 아이콘이 node.exe를 바로 실행하면 검은 명령 창이 떠서 보던 창의 포커스를 뺏는다(12/15 대표님 확인). 작업은 숨김 실행(wscript+vbs), 아이콘은 pythonw로 바꾼다.",
+      "check": {"type": "command", "cmd": "node", "args": ["scripts/hidden-tasks.mjs", "check"]},
+      "auto": true,
+      "fix": {"cmd": "node", "args": ["scripts/hidden-tasks.mjs", "fix"]},
+      "how": "node scripts/hidden-tasks.mjs fix",
+      "sources": ["scripts/hidden-tasks.mjs", "scripts/make-desktop-icon.ps1"]
+    },
+    {
       "id": "ffmpeg",
       "name": "영상 편집 도구(ffmpeg)",
       "why": "영상 제작·디자인 서랍 장면 그림·움직임 구간 따기에 쓴다.",

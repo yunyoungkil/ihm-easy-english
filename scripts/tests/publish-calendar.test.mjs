@@ -215,6 +215,28 @@ test('2) 파일 없음·깨진 JSON이면 던지지 않고 해당 채널만 빼�
   }
 });
 
+test('4) 커뮤니티: 자동 게시를 기다리는 queued 글은 시각이 지나도 공개가 아니고, 올라간 글은 postedAt 시각을 쓴다(12/15 검사 지적 1-1)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'publish-calendar-'));
+  try {
+    writeJson(dir, 'data/youtube/community-posts.json', {
+      posts: [
+        {id: 'q-past', status: 'queued', targetPublishDate: '2026-12-13T09:00:00Z', content: '지난 대기 글'},
+        {id: 'q-future', status: 'queued', targetPublishDate: '2026-12-16T09:00:00Z', content: '앞으로 대기 글'},
+        {id: 'p-done', status: 'posted', targetPublishDate: '2026-12-11T09:00:00Z', postedAt: '2026-12-12T01:05:00+09:00', content: '올라간 글'},
+        {id: 'x-expired', status: 'expired', targetPublishDate: '2026-12-12T09:00:00Z', content: '막힌 글'},
+      ],
+    });
+    const cal = buildPublishCalendar(dir, {now: new Date('2026-12-14T12:00:00+09:00')});
+    const com = cal.entries.filter((e) => e.channel === 'community');
+    assert.equal(com.length, 2, '지난 queued·expired 글은 달력에 공개로 올리지 않는다');
+    assert.equal(com.find((e) => e.dateKst === '2026-12-16')?.status, 'scheduled');
+    const posted = com.find((e) => e.status === 'published');
+    assert.equal(posted?.dateKst, '2026-12-12', '올라간 글은 목표 시각이 아니라 postedAt 날짜로 보인다');
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
+});
+
 test('3) 실제 저장소 스모크: 5채널 달력이 오류 없이 만들어지고 단독 커뮤니티 글이 포함된다', () => {
   const cal = buildPublishCalendar(root, {now: new Date('2026-12-14T23:00:00+09:00')});
   assert.deepEqual(cal.missingSources, []);

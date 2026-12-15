@@ -33,8 +33,26 @@
       "session": "d3f04787-0d31-4588-8c43-7e163a8c5592",
       "at": "2026-12-14T14:34:33.193Z",
       "via": "gemini-hook"
+    },
+    {
+      "role": "review",
+      "step": "start",
+      "app": "claude",
+      "family": "opus",
+      "effort": "xhigh",
+      "model": "claude-opus-5-5",
+      "session": "b425d985-e002-42c5-ac3f-7dbc0c52a1d5",
+      "at": "2026-12-15T02:17:50.213Z",
+      "via": "claude-hook"
     }
   ],
-  "review": null,
-  "closed": null
+  "review": {
+    "findings": 2,
+    "design": 0,
+    "impl": 2,
+    "at": "2026-12-15T03:02:37.725Z"
+  },
+  "closed": {
+    "at": "2026-12-15T03:02:38.192Z"
+  }
 }

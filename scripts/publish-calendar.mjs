@@ -206,10 +206,15 @@ function collectCommunityEntries(posts, nowMs, planKeyByVideoId) {
     const stRaw = String(c.status || '').toLowerCase();
     if (stRaw === 'candidate' || stRaw === 'draft') continue;
     // targetPublishDate가 실제 공개 목표 시각이며, scheduledAt은 예약을 기록한 시각이므로 쓰지 않는다.
-    const rawAt = c.targetPublishDate || c.publishedAt || null;
+    // 공개는 실제로 올라간 글(posted·published, 시각은 postedAt 먼저)과 유튜브에 예약을 건 글(scheduled)의 시각이 지난 것만이다.
+    // queued는 새벽 자동 게시를 기다리는 글이라 시각이 지나도 공개로 치지 않는다(막히면 끝내 안 올라감, 12/15 검사 지적 1-1).
+    const isPosted = stRaw === 'posted' || stRaw === 'published';
+    if (!isPosted && stRaw !== 'scheduled' && stRaw !== 'queued') continue;
+    const rawAt = (isPosted ? c.postedAt || c.publishedAt : null) || c.targetPublishDate || c.publishedAt || null;
     const ms = parseKstTimestampMs(rawAt);
     if (ms == null) continue;
-    const status = (stRaw === 'posted' || stRaw === 'published' || ms <= nowMs) ? 'published' : 'scheduled';
+    if (stRaw === 'queued' && ms <= nowMs) continue;
+    const status = (isPosted || ms <= nowMs) ? 'published' : 'scheduled';
     const at = toKstIso(ms);
     const linkedVid = c.videoId || c.companionVideoId || c.sourceVideoId || c.relatedVideoId || null;
     const planKey = (linkedVid && planKeyByVideoId.get(linkedVid))

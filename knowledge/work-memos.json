@@ -2712,9 +2712,9 @@
       "pc": "DESKTOP-GPI3LM1",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-15T12:59:48+09:00",
+      "evidence": "12/15 GPI3LM1 실측(맨 앞 창 200ms 기록): ① 스튜디오 수집 실제 1회 119초·98편, 크롬 내내 내려간 채·앞 창 IDE 그대로·끝나고 닫힘 ② 네이버 자동완성 2개 검색어, 앞 창 변화 0 ③ 예약 작업 2개를 숨김 vbs(wscript)로 바꾸고 같은 방식 임시 작업 실행: 끝 코드 0·새 창 0 ④ 바탕화면 아이콘을 파이썬 숨김 실행으로 다시 만들고 탐색기로 클릭: 검은 창 0, '켜는 중' 화면 6초 뒤 대시보드로 넘어감(1차 클릭에서 나온 '연결 프로그램 고르기' 창은 크롬으로 바로 여는 수정으로 없앰). npm test 2038/0. 길 안내 2026-12-15-no-focus-steal-2. 내일 첫 브리핑 끝단 확인은 test-20261214-14, 집 PC는 test-20261215-5가 이어 봄",
       "route": "decision",
       "comments": [
         {
@@ -2761,6 +2761,11 @@
           "text": "12/14 23시 진행: 검사 지적 3건(크롬 닫힘 기다리기·감싼 호출 11곳 숨김·앞단 실패에도 닫기) 고침 + 실제 크롬 확인에서 '활성화하며 내리기'가 초점을 1회 뺏는 것을 찾아 '활성화하지 않고 내리기'로 바꿈(2회 초점 유지). 커밋 150d7530. 닫기는 내일 첫 브리핑 실전 확인(test-20261214-14) 뒤.",
           "by": "AI",
           "at": "2026-12-14T22:45:36+09:00"
+        },
+        {
+          "text": "12/15 GPI3LM1 실측으로 원인 확정(맨 앞 창 200ms 기록): ① 12/14 '내린 채 띄우기'(WScript Run 7)가 이 PC 크롬 158에서 무시됨 → 새 창이 앞에 떠 20초 포커스 뺏음 ② 크롬을 창 없이 켜고 CDP로 '내려간 새 창'을 만들면 포커스 유지, 그러나 수집 코드의 newPage()가 창을 다시 올림(진짜 범인) ③ 예약 작업 2개(가전 블로그·새벽 루프)는 node를 바로 실행해 검은 창 ④ 바탕화면 아이콘은 node 직접+내린 채인데 윈도우 터미널이 내린 채를 무시. 해법 시험 통과: 창 없이 켜기+내려간 창에서만 열기, 아이콘은 pythonw 숨김(백신이 막았던 wscript 안 씀), 예약 작업은 PC 동기화와 같은 숨김 방식. 길 안내 2026-12-15-no-focus-steal-2로 구현 중. 범위 밖(따로): 업로드(studio-upload)·블로그 그림 올리기(bug-20261212-3과 섞지 않음).",
+          "by": "AI",
+          "at": "2026-12-15T11:55:33+09:00"
         }
       ]
     },
@@ -3998,13 +4003,23 @@
       "status": "open",
       "doneAt": null,
       "evidence": null,
-      "checkOn": "2026-12-15",
+      "checkOn": "2026-12-16",
       "route": "now",
       "comments": [
         {
           "text": "12/15 첫 대화에서 9222·9223 연결 상태와 tech/브리핑 기록을 보고, 대표님께 창이 앞을 가렸는지 한 줄로 여쭙니다.",
           "by": "AI",
           "at": "2026-12-14T22:06:17+09:00"
+        },
+        {
+          "text": "12/15 대표님 실측(GPI3LM1): 크롬이 앞을 가림 · 바탕화면 아이콘을 누르면 검은 명령 창이 아직 뜸 · 예약 작업이 돌 때 크롬·검은 창이 모두 떠서 포커스를 뺏음 → 실패. 이 PC에서 원인 찾아 2차 수리.",
+          "by": "AI",
+          "at": "2026-12-15T11:32:44+09:00"
+        },
+        {
+          "text": "12/15 오전 대표님 실측 실패(크롬·검은 창이 앞을 가림) → 같은 날 2차 수리(크롬 창 없이 켜고 내려간 창에서만 열기·예약 작업 숨김 실행·아이콘 파이썬 숨김 실행) 후 이 PC에서 부분별 실측 통과. 끝단 확인은 12/16 첫 대화·브리핑에서 다시 본다(확인 날짜 12/16로 옮김).",
+          "by": "AI",
+          "at": "2026-12-15T13:00:01+09:00"
         }
       ]
     },
@@ -4020,9 +4035,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-15T12:02:49+09:00",
+      "evidence": "90b01684에서 성적표를 성적 장부(verdicts·results)에서 읽는 '성적표 보기'로 옮겨 고침(12/14 브라우저 93편 판정 표시). 12/15 클로드 Opus 다른 회사 검사(2026-12-14-planning-hub-merge.review.md 3절)가 기획 근거 칸·빈 값 처리 정상 확인, 성적표 관련 지적 0.",
       "route": "now",
       "comments": [
         {
@@ -4034,6 +4049,11 @@
           "text": "12/14 23:50 고침: 성적표를 기획 리스트 '성적표 보기'로 옮기며 성적 장부(verdicts·results)에서 읽음(커밋 90b01684). 브라우저 확인: 93편 판정 표시. 닫기는 클로드 다른 회사 검사(12/15 02:40 뒤) 뒤 수리 기록과 함께.",
           "by": "AI",
           "at": "2026-12-14T23:56:41+09:00"
+        },
+        {
+          "text": "12/15: 수리는 90b01684에 이미 있음(성적표 보기가 성적 장부에서 읽음). 오늘 띄운 기획 허브 묶음 1~2 클로드 검사 결과를 대조한 뒤 닫음.",
+          "by": "AI",
+          "at": "2026-12-15T11:55:49+09:00"
         }
       ]
     },
@@ -4138,6 +4158,129 @@
         "kind": "hook-run",
         "maxElapsedSec": 10
       }
+    },
+    {
+      "id": "test-20261215-2",
+      "kind": "test",
+      "title": "유튜브 업로드·공개 후 자동 정리 실전 확인",
+      "detail": "유튜브 업로드·공개 후 자동 정리 실전 확인",
+      "stageIds": [
+        "Y5"
+      ],
+      "createdAt": "2026-12-15T11:53:30+09:00",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Gemini 4 Neon",
+      "source": "auto-test:youtube-publish",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "checkOn": "2026-12-16",
+      "route": "now",
+      "comments": [
+        {
+          "text": "실전 위험 구역(youtube-publish) 변경으로 자동 생성됨. 다음 정상 실행 확인 시 근거와 함께 자동 마감됩니다.",
+          "by": "AI",
+          "at": "2026-12-15T11:53:30+09:00"
+        },
+        {
+          "text": "12/15 검사 지적 1 반영: 고정 댓글 사진을 내려간 창에서 크롬 명령으로 찍게 바꿈(Playwright 사진은 내려간 창에서 3/3 시간 초과). 다음 실제 고정(EP36 공개 뒤 새벽 루프) 때 data/youtube/pinned-comment-checks.json의 screenshot 칸이 null이 아니고 output/pin-checks/<영상>.png에 고정 댓글이 담기는지 본다.",
+          "by": "AI",
+          "at": "2026-12-15T13:21:33+09:00"
+        }
+      ],
+      "autoZone": "youtube-publish",
+      "autoClose": {
+        "kind": "daily-loop-step",
+        "steps": [
+          "postPublish"
+        ]
+      }
+    },
+    {
+      "id": "test-20261215-3",
+      "kind": "test",
+      "title": "대시보드 서버·실화면 동작 확인",
+      "detail": "대시보드 서버·실화면 동작 확인",
+      "stageIds": [
+        "Y1"
+      ],
+      "createdAt": "2026-12-15T11:54:06+09:00",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Gemini 4 Neon",
+      "source": "auto-test:dashboard-ui",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "checkOn": "2026-12-16",
+      "route": "now",
+      "comments": [
+        {
+          "text": "실전 위험 구역(dashboard-ui) 변경으로 자동 생성됨. 사람·실화면 확인 후 근거와 함께 닫습니다.",
+          "by": "AI",
+          "at": "2026-12-15T11:54:06+09:00"
+        }
+      ],
+      "autoZone": "dashboard-ui"
+    },
+    {
+      "id": "test-20261215-4",
+      "kind": "test",
+      "title": "새벽 자동 루프·안전 동기화 실전 실행 확인",
+      "detail": "새벽 자동 루프·안전 동기화 실전 실행 확인",
+      "stageIds": [
+        "S_REVIEW",
+        "Y1"
+      ],
+      "createdAt": "2026-12-15T11:54:39+09:00",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Gemini 4 Neon",
+      "source": "auto-test:daily-loop",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "checkOn": "2026-12-16",
+      "route": "now",
+      "comments": [
+        {
+          "text": "실전 위험 구역(daily-loop) 변경으로 자동 생성됨. 다음 정상 실행 확인 시 근거와 함께 자동 마감됩니다.",
+          "by": "AI",
+          "at": "2026-12-15T11:54:39+09:00"
+        }
+      ],
+      "autoZone": "daily-loop",
+      "autoClose": {
+        "kind": "daily-loop-step",
+        "steps": [
+          "codePull",
+          "workflowMap",
+          "tests"
+        ]
+      }
+    },
+    {
+      "id": "test-20261215-5",
+      "kind": "test",
+      "title": "집 PC에서 새 바탕화면 아이콘(파이썬 숨김 실행)과 숨김 예약 작업이 안랩 V3에 안 막히는지",
+      "detail": "12/15 확인: 노트북(GPI3LM1)에는 안랩 백신(V3)이 없고 은행 보안 프로그램(Safe Transaction)만 있어 경고 0은 근거가 못 됨. 12/08 안랩 MDP.Wscript.M4969 차단은 집 PC(UA9AKL2, af2ee353). 집 PC 대화 시작 때 PC 준비 점검(hidden-launch)이 아이콘·예약 작업을 저절로 바꾸므로, 그 뒤 아이콘을 눌러 ① 안랩 경고 창 ② 검은 창 ③ '켜는 중' 화면→대시보드 넘어감을 확인. 막히면 아이콘을 예전 방식으로 되돌리고 다른 방법 검토. 예약 작업 wscript 방식은 집 PC PC 동기화 작업이 이미 쓰는 방식이라 위험 낮음.",
+      "stageIds": [
+        "S_REVIEW"
+      ],
+      "createdAt": "2026-12-15T12:07:08+09:00",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "checkOn": "2026-12-16",
+      "route": "now",
+      "comments": [
+        {
+          "text": "AI 첫 코멘트: 집 PC 첫 대화에서 아이콘 한 번 눌러 보시라고 안내하고 결과로 닫겠습니다. 걸리는 시간 1~2분.",
+          "by": "AI",
+          "at": "2026-12-15T12:07:08+09:00"
+        }
+      ]
     }
   ],
   "todoComments": {
@@ -6206,6 +6349,20 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": ""
+    },
+    {
+      "id": "time-20261215-2",
+      "task": "창 가림·검은 창 2차 수리(GPI3LM1, 예약 작업·바탕화면 아이콘·크롬)",
+      "estimateMin": [
+        20,
+        60
+      ],
+      "startedAt": "2026-12-15T11:32:42+09:00",
+      "endedAt": null,
+      "actualMin": null,
+      "memoId": "",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5"
     }
   ],
   "ideaComments": {

@@ -858,7 +858,8 @@ export function buildPlanningBoard(projectDir, {now = new Date(), includeCoupang
     const blockers = [];
     const warnings = [];
     if (indexState === '리디렉션 오류') blockers.push('구글 색인 리디렉션 오류 — 확인 필요');
-    if (techPaused?.paused === true && state !== 'published') blockers.push(`가전 블로그 무인 발행 멈춤(${techPaused.reason || '승인 대기'})`);
+    // 멈춤은 아직 안 쓴 글만 막는다. 이미 예약된 글은 멈춰도 그대로 공개된다(12/15 검사 지적 1-2).
+    if (techPaused?.paused === true && state === 'in_progress') blockers.push(`가전 블로그 무인 발행 멈춤(${techPaused.reason || '승인 대기'})`);
     if (state === 'published' && p && (indexState === '미색인' || indexState === '미등록')) warnings.push(`구글 ${indexState}`);
 
     const volTotal = typeof q?.searchVolume?.total === 'number' ? q.searchVolume.total : null;

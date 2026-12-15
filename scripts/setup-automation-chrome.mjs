@@ -4,6 +4,8 @@ import { spawn, execSync } from 'node:child_process';
 
 /** 내려간 창에서 자동화가 멈추지 않게 크롬을 띄울 때 함께 넣는 플래그(2026-12-14 길 안내 no-focus-steal ①). */
 export const MINIMIZED_LAUNCH_FLAGS = [
+  // 첫 창을 아예 만들지 않는다. 일은 openBackgroundPage가 내려간 채로 만든 창에서만 한다(2026-12-15 길 안내 no-focus-steal-2, WScript Run 7이 이 PC에서 안 먹는 것을 실측).
+  '--no-startup-window',
   '--disable-backgrounding-occluded-windows',
   '--disable-renderer-backgrounding',
   '--disable-background-timer-throttling',
@@ -42,6 +44,100 @@ export function launchMinimized({ chromePath, args = [], spawnImpl = spawn }) {
   );
   if (cp && typeof cp.unref === 'function') cp.unref();
   return cp;
+}
+
+const CREATE_TARGET_PARAMS = {newWindow: true, windowState: 'minimized', background: true};
+
+const withTimeout = (promise, ms, label) => new Promise((resolve, reject) => {
+  const timer = setTimeout(() => reject(new Error(`${label} 시간 초과`)), ms);
+  promise.then((v) => { clearTimeout(timer); resolve(v); }, (e) => { clearTimeout(timer); reject(e); });
+});
+
+/**
+ * 내려간 새 창을 만들고 그 창의 Page를 돌려준다(보던 창의 포커스를 뺏지 않음, 12/15 실측).
+ * Playwright의 context.newPage()는 창을 올려 맨 앞으로 가져오므로, 크롬에 직접 Target.createTarget(minimized·background)을 보낸다.
+ * 화면 캡처(page.screenshot)가 필요한 곳에는 쓰지 않는다(내려간 창은 캡처가 시간 초과 난 적이 있음).
+ * 실패하면 windowState 없이 한 번 더, 그래도 안 되면 context.newPage()로 돌아가고 경고 한 줄을 남긴다.
+ */
+export async function openBackgroundPage(browser, {context = browser.contexts()[0], timeoutMs = 10000} = {}) { // allow-literal: 새 창 만들기 최대 10초
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  let session = null;
+  let targetId = null;
+  try {
+    const before = new Set(context.pages());
+    session = await browser.newBrowserCDPSession();
+    const url = 'about:blank';
+    try {
+      ({targetId} = await withTimeout(session.send('Target.createTarget', {url, ...CREATE_TARGET_PARAMS}), timeoutMs, '새 창 만들기'));
+    } catch {
+      const {windowState, ...noState} = CREATE_TARGET_PARAMS;
+      ({targetId} = await withTimeout(session.send('Target.createTarget', {url, ...noState}), timeoutMs, '새 창 만들기(재시도)'));
+    }
+    if (!targetId) throw new Error('targetId 없음');
+    const deadline = Date.now() + timeoutMs;
+    const checked = new Set();
+    while (Date.now() < deadline) {
+      for (const page of context.pages()) {
+        if (before.has(page) || checked.has(page)) continue;
+        checked.add(page);
+        let pageSession = null;
+        try {
+          pageSession = await context.newCDPSession(page);
+          const info = await pageSession.send('Target.getTargetInfo');
+          if (info?.targetInfo?.targetId === targetId) return page;
+        } catch { /* 이 Page는 건너뛰고 다음을 본다 */ } finally {
+          if (pageSession) await pageSession.detach().catch(() => {});
+        }
+        checked.delete(page); // 못 읽었거나 다른 창이면 다음 바퀴에 다시 본다
+      }
+      await sleep(100); // allow-literal: Page가 붙기를 100ms 간격으로 다시 확인
+    }
+    throw new Error('만든 창의 Page를 찾지 못함');
+  } catch (err) {
+    console.warn(`[openBackgroundPage] 내려간 창 만들기 실패, context.newPage()로 돌아감: ${err?.message || err}`);
+    if (targetId && session) await session.send('Target.closeTarget', {targetId}).catch(() => {});
+    return context.newPage();
+  } finally {
+    if (session) await session.detach().catch(() => {});
+  }
+}
+
+/**
+ * 크롬 연결 통로(CDP)에 바로 붙어 내려간 새 창 하나를 만든다(Playwright 없이, 12/15).
+ * 창 없이 켠 크롬에 스튜디오 주소를 열어 주는 데 쓴다. 던지지 않고 {ok, targetId, error}를 돌려준다.
+ */
+export async function createBackgroundTargetRaw({port, url, fetchFn = fetch, WebSocketImpl = globalThis.WebSocket, timeoutMs = 5000} = {}) { // allow-literal: 응답 대기 최대 5초
+  try {
+    const res = await fetchFn(`http://127.0.0.1:${port}/json/version`, {signal: AbortSignal.timeout(2000)}); // allow-literal: 연결 정보 확인 2초
+    if (!res.ok) return {ok: false, error: `연결 정보 응답 ${res.status}`};
+    const wsUrl = (await res.json())?.webSocketDebuggerUrl;
+    if (!wsUrl) return {ok: false, error: 'webSocketDebuggerUrl 없음'};
+    if (!WebSocketImpl) return {ok: false, error: 'WebSocket을 쓸 수 없음'};
+    return await new Promise((resolve) => {
+      const ws = new WebSocketImpl(wsUrl);
+      let settled = false;
+      const finish = (value) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { ws.close(); } catch { /* 이미 닫힘 */ }
+        resolve(value);
+      };
+      const timer = setTimeout(() => finish({ok: false, error: '새 창 만들기 응답 시간 초과'}), timeoutMs);
+      ws.onopen = () => ws.send(JSON.stringify({id: 1, method: 'Target.createTarget', params: {url, ...CREATE_TARGET_PARAMS}}));
+      ws.onmessage = (event) => {
+        let msg = null;
+        try { msg = JSON.parse(typeof event?.data === 'string' ? event.data : String(event?.data ?? '')); } catch { return; }
+        if (msg?.id !== 1) return;
+        if (msg.error) finish({ok: false, error: msg.error.message || '새 창 만들기 거부'});
+        else finish({ok: true, targetId: msg.result?.targetId});
+      };
+      ws.onerror = (event) => finish({ok: false, error: event?.message || '연결 오류'});
+      ws.onclose = () => finish({ok: false, error: '응답 전에 연결이 닫힘'});
+    });
+  } catch (err) {
+    return {ok: false, error: err?.message || String(err)};
+  }
 }
 
 /**

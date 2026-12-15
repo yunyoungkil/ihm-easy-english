@@ -2,7 +2,7 @@
   {
     "id": "2026-12-14-plan-unified-planning-hub-and-auto-picks",
     "date": "2026-12-14",
-    "status": "discussing",
+    "status": "applied",
     "source": "plan",
     "title": "기획 리스트 통합 허브(8탭→6탭 · 통합 발행 달력 · 패키지 · 성적표) + 매일 추천 후보·권장 시기 자동 제안",
     "summary": "지금 대시보드에 8개 탭으로 흩어져 중복되는 '에피소드 & 업로드 패키지'(자동 예약·발행 스케줄 포함)와 '기획 근거 성적표' 2개 탭을 없애고 '기획 리스트' 한 탭으로 합쳐 6탭으로 줄인다. 한 탭 안에서 유튜브·가전 블로그·영어 블로그·커뮤니티의 통합 발행 달력, 각 편 상세 서랍의 업로드 패키지 1클릭 복사·예약 상태, 7일 성적표 보기 전환까지 끊김 없이 본다(비교 시트 본문은 분량이 커서 1클릭 새 창 유지). 이어서 매일 새벽 1시 루프가 모은 실제 데이터(영어 경쟁 허브 최근 급상승·시청자 고민·네이버 계절 상승·롱폼 파생)를 바탕으로 말하지 않아도 추천 후보 2~3개와 권장 공개 시기를 기획 리스트 맨 위에 자동 제안하게 연결한다(유튜브 3대 승인 관문·블로그 갈래 안전선 유지).",
@@ -53,22 +53,22 @@
     "linkItems": [
       {
         "id": "hub-1-calendar-pkg-outcome-data",
-        "label": "① 통합 데이터 엔진(4채널 발행 달력 · 패키지 연결 · 성적표 통합)",
+        "label": "✅ ① 통합 데이터 엔진(4채널 발행 달력 · 패키지 연결 · 성적표 통합)",
         "detail": "유튜브·가전/영어 블로그·커뮤니티 통합 발행 달력 + 업로드 패키지 1클릭 복사 연결 + 7일 성적표·기획 근거 통합"
       },
       {
         "id": "hub-2-tabs-8-to-6-ui",
-        "label": "② 대시보드 8탭→6탭 압축 & 기획 리스트 통합 허브",
+        "label": "✅ ② 대시보드 8탭→6탭 압축 & 기획 리스트 통합 허브",
         "detail": "에피소드·성적표 중복 탭 2개 폐지 → 기획 리스트 3보기(목록/발행 달력/성적표) + 서랍 패키지 + 비교 시트 1클릭 연결 유지"
       },
       {
         "id": "hub-3-daily-auto-picks",
-        "label": "③ 매일 새벽 추천 후보 2~3개 + 권장 공개 시기 자동 제안",
+        "label": "✅ ③ 매일 새벽 추천 후보 2~3개 + 권장 공개 시기 자동 제안",
         "detail": "영어 최근 급상승·가전 계절 상승·롱폼 파생 기반 추천 후보 자동 등록, 기존 3대 승인·갈래 안전선 유지"
       },
       {
         "id": "hub-4-tests-and-verify",
-        "label": "④ 자동 시험 · 화면 구문 · 크롬 실화면 확인 · 지도 갱신",
+        "label": "✅ ④ 자동 시험 · 화면 구문 · 크롬 실화면 확인 · 지도 갱신",
         "detail": "단위 시험·6탭 화면 구문 검사·PC/휴대폰 실화면 검증 및 새벽 루프 실전 시험 메모 등록"
       }
     ],
@@ -166,8 +166,171 @@
             "text": "12/15 01:01 묶음 3(매일 추천 후보 2~3개 + 권장 공개 시기) 구현 끝(커밋 3a7a4bc4, 제미나이 Neon 설계·대조·브라우저 + 제미나이 Hydrogen 구현). 새벽 1시 루프(planningAutoPicks)→data/planning/auto-picks.json→기획 리스트 접이식 '오늘의 AI 추천 후보'(POST /api/planning-board/note 재사용, 새 서버 통로 0). 실제 실행 3건(유튜브·가전·영어), npm test 2012/0, 화면 구문 검사·크롬 1400px/400px 확인. 남은 것: 클로드 다른 회사 검사(주간 몫 풀리는 12/18 01:00 뒤, 묶음 1~2와 함께) → 반영 완료 처리.",
             "by": "AI",
             "at": "2026-12-15T01:01:49+09:00"
+          },
+          {
+            "text": "12/15 클로드 Opus 다른 회사 검사 2건 끝(주간 몫이 0%라 12/18까지 안 기다림). 묶음 3: 지적 0건. 묶음 1~2: 지적 2건 모두 채택·메인이 고침 — ① 달력이 아직 안 올라간 커뮤니티 대기 글(queued)을 시각만 지나면 '공개'로 보이던 것 → 실제 올라간 글·유튜브 예약 글만 공개, 올라간 시각(postedAt) 먼저 ② 가전 블로그 멈춤 때 이미 예약된 글에도 '막힘'이 붙던 것 → 아직 안 쓴 글에만. 시험 2개 추가(고치기 전 실패 확인), 성적표 버그(bug-20261214-9) 닫음. 두 길 안내 닫음.",
+            "by": "AI",
+            "at": "2026-12-15T12:03:25+09:00"
+          },
+          {
+            "text": "12/15 12:40 반영 완료로 닫음(클로드 Opus). 묶음 1~4 모두 끝: 다른 회사 검사 지적 2건(대기 커뮤니티 글 공개 표시·예약된 가전 글 막힘) 고치고 시험 추가, 새벽 루프 추천 후보 3건 실제 생성, 새 서버 화면 검사·1400px/400px 실화면 확인, npm test 2038/0.",
+            "by": "AI",
+            "at": "2026-12-15T12:57:31+09:00"
           }
         ]
+      }
+    },
+    "appliedItems": {
+      "hub-1-calendar-pkg-outcome-data": {
+        "state": "active",
+        "note": "기획 리스트 집계(planning-board.mjs)가 publish-calendar.mjs로 유튜브·가전/영어 블로그·커뮤니티 달력을 합치고, 줄마다 업로드 패키지·7일 성적을 싣는다. 12/15 검사 지적 2건(자동 게시 대기 커뮤니티 글이 시각만 지나면 공개로 보임 · 이미 예약된 가전 글에도 무인 발행 멈춤 막힘) 고침",
+        "wiredIn": [
+          {
+            "path": "scripts/planning-board.mjs",
+            "has": "const calendar = buildPublishCalendar(projectDir"
+          },
+          {
+            "path": "scripts/publish-calendar.mjs",
+            "has": "if (stRaw === 'queued' && ms <= nowMs) continue;"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/publish-calendar.test.mjs",
+              "has": "4) 커뮤니티: 자동 게시를 기다리는 queued 글은"
+            },
+            {
+              "path": "scripts/tests/planning-board.test.mjs",
+              "has": "7) 가전 미래 예약·uploadPackage 글 칸·youtubeOutcome verdicts/sources·calendar 통합 응답"
+            }
+          ]
+        },
+        "stageBody": [
+          {
+            "stage": "Y2",
+            "has": "scripts/planning-board.mjs"
+          }
+        ],
+        "verify": {
+          "kind": "real",
+          "at": "2026-12-15",
+          "evidence": "12/15 12:33 새 코드로 다시 켠 서버의 /api/planning-board 달력 34줄(커뮤니티 14줄, 자동 게시 대기인 12/17 글은 예약으로 표시), 크롬 1400px·400px 통합 발행 달력 실화면 확인. publish-calendar·planning-board 시험 12/0(고치기 전 코드로는 10/2라 새 시험이 버그를 잡음)"
+        }
+      },
+      "hub-2-tabs-8-to-6-ui": {
+        "state": "active",
+        "note": "대시보드 8탭→6탭(에피소드&업로드 패키지·기획 근거 성적표 폐지), 기획 리스트 3보기(목록/통합 발행 달력/성적표)와 서랍 업로드 패키지. 옛 탭 호출은 기획 리스트의 해당 보기로 넘긴다",
+        "wiredIn": [
+          {
+            "path": "scripts/youtube-analytics-server.mjs",
+            "has": "if (tabId === 'tab-episodes') {"
+          },
+          {
+            "path": "scripts/youtube-analytics-server.mjs",
+            "has": "data-tab=\"tab-planning\""
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/test-client-syntax.mjs",
+              "has": "epRedir.tab !== 'tab-planning'"
+            }
+          ]
+        },
+        "stageBody": [
+          {
+            "stage": "S_REVIEW",
+            "has": "scripts/youtube-analytics-server.mjs"
+          }
+        ],
+        "verify": {
+          "kind": "real",
+          "at": "2026-12-15",
+          "evidence": "12/14 23:50 크롬 1400px·400px 확인(커밋 90b01684). 12/15 12:30 바탕화면 아이콘으로 다시 켠 서버에서 화면 검사 ALL CLIENT TABS AND FUNCTIONS VERIFIED, 12:34 기획 리스트·통합 발행 달력 1400px·400px 실화면(가로 넘침 0, 페이지 오류 0)"
+        }
+      },
+      "hub-3-daily-auto-picks": {
+        "state": "active",
+        "note": "새벽 1시 루프(planningAutoPicks)가 data/planning/auto-picks.json에 추천 후보 최대 3건(유튜브·가전·영어)과 권장 시기를 쓰고, 기획 리스트 맨 위 접이식 \"오늘의 AI 추천 후보\"에 보인다. 제작·업로드는 3대 승인 관문 그대로",
+        "wiredIn": [
+          {
+            "path": "scripts/daily-loop.mjs",
+            "has": "await step('planningAutoPicks'"
+          },
+          {
+            "path": "scripts/planning-auto-picks.mjs",
+            "has": "export function buildAutoPicks(projectDir"
+          },
+          {
+            "path": "scripts/youtube-analytics-server.mjs",
+            "has": "오늘의 AI 추천 후보"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/planning-auto-picks.test.mjs",
+              "has": "1) 균형 배정(유튜브1+가전1+영어1 최대 3건)"
+            }
+          ]
+        },
+        "stageBody": [
+          {
+            "stage": "Y2",
+            "has": "scripts/planning-auto-picks.mjs"
+          },
+          {
+            "stage": "B1",
+            "has": "scripts/planning-auto-picks.mjs"
+          },
+          {
+            "stage": "E1",
+            "has": "scripts/planning-auto-picks.mjs"
+          }
+        ],
+        "verify": {
+          "kind": "real",
+          "at": "2026-12-15",
+          "evidence": "12/15 01:00 새벽 루프 실제 실행(data/youtube/daily-loop-shared.json): planningAutoPicks ok, total 3(유튜브 1·가전 1·영어 1). 12/15 12:34 기획 리스트 맨 위 \"오늘의 AI 추천 후보 (3건) 2026-12-15\" 실화면 확인. 실전 메모 test-20261214-1 닫힘"
+        }
+      },
+      "hub-4-tests-and-verify": {
+        "state": "active",
+        "note": "단위 시험(달력·추천 후보·기획 리스트)과 화면 구문 검사 마커(6탭·3보기·추천 카드·패키지 서랍), 다른 회사 검사 2건으로 마감",
+        "wiredIn": [
+          {
+            "path": "package.json",
+            "has": "scripts/tests/planning-auto-picks.test.mjs"
+          },
+          {
+            "path": "scripts/test-client-syntax.mjs",
+            "has": "TEST_AUTO_PICK_TIMING"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/test-client-syntax.mjs",
+              "has": "TEST_AUTO_PICK_YT_TITLE"
+            },
+            {
+              "path": "scripts/tests/planning-board.test.mjs",
+              "has": "8) autoPicks 없을 때 null"
+            }
+          ]
+        },
+        "stageBodyNone": "시험·확인 묶음이라 단계 본문(이름·점검·도구)은 그대로",
+        "verify": {
+          "kind": "real",
+          "at": "2026-12-15",
+          "evidence": "12/15 npm test 2038/0. 다른 회사 검사(클로드 Opus 엑스트라 높음 새 대화): 묶음 1~2 지적 2건 모두 채택·수정, 묶음 3 지적 0건. 두 길 안내(2026-12-14-planning-hub-merge, 2026-12-15-planning-auto-picks) done"
+        }
       }
     }
   },

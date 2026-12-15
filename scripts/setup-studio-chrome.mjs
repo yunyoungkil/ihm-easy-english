@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execSync } from 'node:child_process';
-import { launchMinimized, MINIMIZED_LAUNCH_FLAGS } from './setup-automation-chrome.mjs';
+import { launchMinimized, createBackgroundTargetRaw, MINIMIZED_LAUNCH_FLAGS } from './setup-automation-chrome.mjs';
 
 /**
  * 유튜브 스튜디오 읽기 전용 자동화용 크롬 프로필 (2026-11-13).
@@ -84,6 +84,8 @@ export async function setupStudioChrome({
   skipShortcut = false,
   checkLogin = true,
   launchImpl = launchMinimized,
+  createTargetImpl = createBackgroundTargetRaw,
+  sleepFn = (ms) => new Promise((r) => setTimeout(r, ms)),
 } = {}) {
   if (platform !== 'win32') return { supported: false, reason: 'Non-Windows OS' };
 
@@ -158,12 +160,14 @@ export async function setupStudioChrome({
 
   let login = 'unknown';
   if (isRunning && checkLogin) {
+    // 창 없이 켠 크롬은 인자로 준 주소를 열지 않는다. 로그인 표본을 재기 전에 내려간 창에서 스튜디오를 연다(실패해도 판정은 이어 감, 12/15 no-focus-steal-2).
+    if (launchedNow) await createTargetImpl({ port: STUDIO_PORT, url: STUDIO_URL, fetchFn }).catch(() => {});
     try {
       // 새 프로필은 스튜디오 주소에서 로그인 화면으로 넘어가는 중간에 두 주소가 함께 보인다. 3초 간격으로 두 번 보고 둘 다 로그인됨일 때만 로그인됨으로 본다.
       const sample = async () => judgeStudioLogin((await (await fetchFn(`http://127.0.0.1:${STUDIO_PORT}/json/list`, { signal: AbortSignal.timeout(2000) })).json()).filter((p) => p.type === 'page').map((p) => p.url));
-      await new Promise((r) => setTimeout(r, 3000));
+      await sleepFn(3000); // allow-literal: 로그인 표본 간격 3초
       const first = await sample();
-      await new Promise((r) => setTimeout(r, 3000));
+      await sleepFn(3000); // allow-literal: 로그인 표본 간격 3초
       const second = await sample();
       login = first === second ? second : 'unknown';
     } catch {}

@@ -21,7 +21,9 @@ $ErrorActionPreference = 'Stop'
 $projectDir = Split-Path -Parent $PSScriptRoot
 $node = (Get-Command node).Source
 
-$action = New-ScheduledTaskAction -Execute $node -Argument $Arguments -WorkingDirectory $projectDir
+# 검은 창이 뜨지 않게 node를 직접 부르지 않고 wscript + 숨김 vbs(창 0)로 돌린다(2026-12-15, PC 동기화 작업과 같은 방식). 인자 앞에 프로젝트·node 경로를 붙인다.
+$vbs = (& $node (Join-Path $PSScriptRoot 'hidden-tasks.mjs') vbs-path | Select-Object -Last 1)
+$action = New-ScheduledTaskAction -Execute 'wscript.exe' -Argument ('"' + $vbs + '" "' + $projectDir + '" "' + $node + '" ' + $Arguments) -WorkingDirectory $projectDir
 $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Hours 1) -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
 $principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType Interactive -RunLevel Limited
 $description = '이해하면 쉬운영어: tech.d40m.com 자동 글쓰기·그림·게시 (scripts/blog/tech-run.mjs)'

@@ -3,6 +3,7 @@ import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright-core';
 import {setupStudioChrome, closeStudioChrome, STUDIO_PORT} from './setup-studio-chrome.mjs';
+import {openBackgroundPage} from './setup-automation-chrome.mjs';
 import {acquireLock} from './studio-export.mjs';
 import {OUR_CHANNEL_ID} from './youtube-publisher.mjs';
 
@@ -277,7 +278,7 @@ export async function collectAbTests({now = new Date(), limit = SCAN_LIMIT} = {}
       throw new Error(`Studio-Automation 크롬에 채널 소유 계정 로그인이 필요함 (상태: ${chrome.login || chrome.error || chrome.reason})`);
     }
     browser = await chromium.connectOverCDP(`http://localhost:${STUDIO_PORT}`);
-    page = await browser.contexts()[0].newPage();
+    page = await openBackgroundPage(browser);
     await page.setViewportSize({width: 1700, height: 1000});
     let store = readJsonOr(abTestsPath, {schemaVersion: 1, videos: {}});
     const observed = [];

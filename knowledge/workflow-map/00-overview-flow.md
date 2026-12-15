@@ -1,21 +1,21 @@
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
 # 00. 채널 전체 운영 큰 그림 (순서도)
 
-> 갱신: 2026-12-15 01:32 KST · 작업 단계 23개: 정상 22 · 점검 필요 0 · 대표님 확인 대기 1 · 고장 0
+> 갱신: 2026-12-15 12:59 KST · 작업 단계 23개: 정상 23 · 점검 필요 0 · 대표님 확인 대기 0 · 고장 0
 
 ```mermaid
 flowchart TB
   subgraph YT["🔁 유튜브 영상 루프"]
     direction TB
-  Y1["⏸️ Y1 매일 수집 (새벽 자동 + 아침 조사탭 수동)<br/>⚙️ 자동<br/>🧪3"]
+  Y1["Y1 매일 수집 (새벽 자동 + 아침 조사탭 수동)<br/>⚙️ 자동<br/>🧪5"]
   Y2["Y2 기획·소재 고르기<br/>🙋 대표님 승인·선택<br/>🧪1"]
   Y3["Y3 비교 시트·대본 작성<br/>🤖 AI 작업"]
   Y3_REVIEW["Y3-검수 시트·대본 검수 (승인 관문 1)<br/>🙋 대표님 승인·선택"]
   Y4["Y4 화면·음성·영상 제작<br/>🤖 AI 작업"]
   Y4_REVIEW["Y4-검수 렌더 전 검수 (승인 관문 2)<br/>🙋 대표님 승인·선택"]
   Y5_REVIEW["Y5-검수 업로드 전 검수 (승인 관문 3)<br/>🙋 대표님 승인·선택"]
-  Y5["Y5 예약·업로드·사후 마무리<br/>🤖 AI 작업"]
-  Y6["Y6 7일·28일 성과 정산<br/>⚙️ 자동<br/>🐞1"]
+  Y5["Y5 예약·업로드·사후 마무리<br/>🤖 AI 작업<br/>🧪1"]
+  Y6["Y6 7일·28일 성과 정산<br/>⚙️ 자동"]
   end
   subgraph BL["🔁 가전 블로그 무인 루프"]
     direction TB
@@ -41,7 +41,7 @@ flowchart TB
   end
   subgraph SYS["🔁 공통 안전선"]
     direction TB
-  S_REVIEW["S-검수 공통 규칙·저장·위키 건강 점검<br/>⚙️ 자동<br/>🐞1 ✨3 🧪13"]
+  S_REVIEW["S-검수 공통 규칙·저장·위키 건강 점검<br/>⚙️ 자동<br/>✨3 🧪15"]
   end
   Y1 --> Y2
   Y2 --> Y3
@@ -84,7 +84,7 @@ flowchart TB
   classDef broken fill:#fff5f5,stroke:#c53030,color:#742a2a,stroke-width:3px
   classDef waiting fill:#f5f3ff,stroke:#7c3aed,color:#4c1d95,stroke-width:2.5px
   classDef otherLoop fill:#f1f5f9,stroke:#94a3b8,color:#64748b,stroke-dasharray:4 3
-  class Y1 waiting
+  class Y1 stepOk
   class Y2 stepOk
   class Y3 stepOk
   class Y3_REVIEW gateOk

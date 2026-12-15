@@ -11,7 +11,9 @@ $projectDir = Split-Path -Parent $PSScriptRoot
 $node = (Get-Command node).Source
 $taskName = 'IHM-Daily-Growth-Loop'
 
-$action = New-ScheduledTaskAction -Execute $node -Argument '"scripts\daily-loop.mjs"' -WorkingDirectory $projectDir
+# 검은 창이 뜨지 않게 node를 직접 부르지 않고 wscript + 숨김 vbs(창 0)로 돌린다(2026-12-15, PC 동기화 작업과 같은 방식).
+$vbs = (& $node (Join-Path $PSScriptRoot 'hidden-tasks.mjs') vbs-path | Select-Object -Last 1)
+$action = New-ScheduledTaskAction -Execute 'wscript.exe' -Argument ('"' + $vbs + '" "' + $projectDir + '" "' + $node + '" "scripts\daily-loop.mjs"') -WorkingDirectory $projectDir
 $trigger = New-ScheduledTaskTrigger -Daily -At 1:00am
 $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Hours 2) -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
 $principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType Interactive -RunLevel Limited

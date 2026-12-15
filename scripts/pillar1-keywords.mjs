@@ -10,6 +10,8 @@ import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {lookupVolumes, normalizeKeyword, relatedKeywords} from './blog/keyword-volume.mjs';
+import {launchMinimized, MINIMIZED_LAUNCH_FLAGS, openBackgroundPage} from './setup-automation-chrome.mjs';
+import {closeStudioChrome} from './setup-studio-chrome.mjs';
 
 export const CACHE_TTL_DAYS = 14; // allow-literal: 결정문 1번 14일 캐시
 export const DAILY_SEED_CAP = 20; // allow-literal: 결정문 1번 하루 10~20개 상한
@@ -127,20 +129,78 @@ export function naverAcRelevance(items, seed) {
   return {ok: share >= 0.5, share: Math.round(share * 100) / 100, related, total: list.length}; // allow-literal: 절반 이상이 검색어를 품어야 상관있는 결과로 본다(논의 ③)
 }
 
+export const NAVER_CHROME_PORT = 9226; // allow-literal: 네이버 자동완성 전용 크롬 연결 통로(9222·9223과 겹치지 않는 빈 번호, 2026-12-15 길 안내 no-focus-steal-2)
+
+/**
+ * 네이버 자동완성용 크롬을 '새 임시 프로필 + 창 없이 켜고 내려간 창만 쓰는' 방식으로 띄운다(보던 창의 포커스를 뺏지 않음, 12/15).
+ * 크롬이 없거나 Windows가 아니거나 연결이 안 되면 null을 돌려주고, 부른 쪽이 예전 방식(chromium.launch)으로 돌아간다. 던지지 않는다.
+ * 돌려주는 값: {browser, page, close()}. close()는 page·연결·이번에 띄운 크롬·임시 프로필을 닫는다(실패는 무시).
+ */
+export async function launchNaverBackgroundChrome(chromium, {
+  platform = process.platform, env = process.env, chromeCandidates = null, launchImpl = launchMinimized,
+  fetchFn = fetch, closeFn = closeStudioChrome, waitMs = 10000, // allow-literal: 크롬이 응답할 때까지 최대 10초
+} = {}) {
+  if (platform !== 'win32') return null;
+  const localAppData = env.LOCALAPPDATA || path.join(env.USERPROFILE || 'C:\\Users\\Default', 'AppData', 'Local');
+  const chromePath = (chromeCandidates ?? [
+    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+    'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+    path.join(localAppData, 'Google', 'Chrome', 'Application', 'chrome.exe'),
+  ]).find((p) => existsSync(p));
+  if (!chromePath) return null;
+  const profileDir = path.join(os.tmpdir(), `ihm-naver-${process.pid}-${Date.now()}`);
+  let browser = null;
+  let page = null;
+  let launched = false;
+  const close = async () => {
+    if (page) await page.close().catch(() => {});
+    if (browser) await browser.close().catch(() => {});
+    if (launched) await closeFn({port: NAVER_CHROME_PORT}).catch(() => {});
+    await rm(profileDir, {recursive: true, force: true}).catch(() => {});
+  };
+  try {
+    launchImpl({chromePath, args: [
+      `--remote-debugging-port=${NAVER_CHROME_PORT}`, '--remote-allow-origins=*', `--user-data-dir=${profileDir}`,
+      '--no-first-run', '--no-default-browser-check', '--lang=ko-KR', ...MINIMIZED_LAUNCH_FLAGS,
+    ]});
+    launched = true;
+    let up = false;
+    for (let waited = 0; waited < waitMs && !up; waited += 250) { // allow-literal: 응답 확인 간격 250ms
+      await sleep(250); // allow-literal: 응답 확인 간격 250ms
+      try { up = (await fetchFn(`http://127.0.0.1:${NAVER_CHROME_PORT}/json/version`, {signal: AbortSignal.timeout(1000)})).ok; } catch { /* 아직 안 뜸 */ } // allow-literal: 응답 확인 1초
+    }
+    if (!up) throw new Error('네이버용 크롬이 응답하지 않음');
+    browser = await chromium.connectOverCDP(`http://127.0.0.1:${NAVER_CHROME_PORT}`);
+    page = await openBackgroundPage(browser);
+    return {browser, page, close};
+  } catch {
+    await close();
+    return null;
+  }
+}
+
 /** 로그아웃 상태의 실제 크롬 창으로 네이버 검색 자동완성 수집(보안문자 시 즉시 중단). */
 export async function fetchNaverBrowserAutocomplete(seeds = [], {delayMs = 120, waitMs = 1600, gapMs = REQUEST_GAP_MS} = {}) {
   const out = new Map();
   if (!seeds.length) return {blocked: false, results: out};
   const {chromium} = await import('playwright');
   let browser;
+  let background = null;
   try {
-    try {
-      browser = await chromium.launch({headless: false, channel: 'chrome'});
-    } catch {
-      browser = await chromium.launch({headless: false});
+    // 먼저 창 없이 켠 크롬의 내려간 창을 쓴다(보던 창 앞을 가리지 않음). 안 되면 예전 방식으로 돌아간다.
+    background = await launchNaverBackgroundChrome(chromium);
+    let page;
+    if (background) {
+      page = background.page;
+    } else {
+      try {
+        browser = await chromium.launch({headless: false, channel: 'chrome'});
+      } catch {
+        browser = await chromium.launch({headless: false});
+      }
+      const context = await browser.newContext({locale: 'ko-KR'});
+      page = await context.newPage();
     }
-    const context = await browser.newContext({locale: 'ko-KR'});
-    const page = await context.newPage();
 
     let latestAcItems = [];
     let currentSeed = '';
@@ -217,7 +277,8 @@ export async function fetchNaverBrowserAutocomplete(seeds = [], {delayMs = 120, 
     }
     return {blocked: false, results: out, emptyConfirmedSeeds};
   } finally {
-    if (browser) await browser.close().catch(() => {});
+    if (background) await background.close();
+    else if (browser) await browser.close().catch(() => {});
   }
 }
 

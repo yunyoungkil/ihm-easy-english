@@ -4,6 +4,7 @@ import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright-core';
 import {setupStudioChrome, closeStudioChrome, STUDIO_PORT} from './setup-studio-chrome.mjs';
+import {openBackgroundPage} from './setup-automation-chrome.mjs';
 import {extractZip} from './studio-auto-ingest.mjs';
 import {acquireLock, downloadStudioCsv, numberOrNull, parseCsv} from './studio-export.mjs';
 import {OUR_CHANNEL_ID} from './youtube-publisher.mjs';
@@ -197,7 +198,7 @@ export async function collectStudioFirst7d({limit = DAILY_LIMIT, only = null, no
     }
     work = mkdtempSync(join(tmpdir(), 'studio-first7d-'));
     browser = await chromium.connectOverCDP(`http://localhost:${STUDIO_PORT}`);
-    page = await browser.contexts()[0].newPage();
+    page = await openBackgroundPage(browser);
     await page.setViewportSize({width: 1600, height: 1000});
     for (const v of targets) {
       const id = v.videoId;

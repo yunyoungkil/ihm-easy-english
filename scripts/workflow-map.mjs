@@ -159,6 +159,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/planning-firewall.mjs', label: '기획 방화벽(후보가 최근 영상과 겹치면 막고 재료 신선도 확인 · npm run plan-check)'},
       {path: 'scripts/planning-board.mjs', label: '통합 기획 리스트(대시보드 전체 관제 옆 · 실제 증거 역순 판정 · 파생 매칭 · 대표님 메모)'},
       {path: 'scripts/planning-auto-picks.mjs', label: '매일 새벽 추천 후보 2~3개 + 권장 공개 시기 뽑기'},
+      {path: 'scripts/publish-calendar.mjs', label: '통합 발행 달력(유튜브·가전/영어 블로그·커뮤니티 예약·공개를 한 시간표로, 기획 리스트가 부름)'},
     ],
     checks: [
       '기둥 1·2 및 성과 2축 되먹임 기준 반영',
@@ -951,6 +952,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/workflow-map.mjs', label: '연결 지도 만들기(npm run workflow-map)'},
       {path: 'scripts/workflow-map-outputs.mjs', label: '지도 출력 파일 목록'},
       {path: 'scripts/youtube-analytics-server.mjs', label: '대시보드 서버(포트 3001)'},
+      {path: 'scripts/test-client-syntax.mjs', label: '대시보드 화면 검사(탭·보기마다 샘플을 그려 확인, 서버 다시 켠 뒤)'},
       {path: 'scripts/open-dashboard.mjs', label: '대시보드 켜기·바탕화면 아이콘(열 때 다른 PC 내용 자동 받기)'},
       {path: 'scripts/work-memo.mjs', label: '놓친 일 메모장(npm run memo)'},
       {path: 'scripts/site-codes.mjs', label: '메모함 관리 코드 칸(광고·분석 번호 읽기·비밀값 막기)'},
@@ -965,6 +967,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/git-lock.mjs', label: '공용 깃 실행 잠금(동시 실행 충돌 차단)'},
       {path: 'scripts/pc-sync.mjs', label: 'PC 2대 대용량 자료·대화 공유 및 공식 폐기 명부(npm run pc-sync)'},
       {path: 'scripts/pc-setup.mjs', label: 'PC 준비 상태 점검 및 미감지 일치 검사 · AI 개인 훅·훅이 실제로 도는지(묶음 6)'},
+      {path: 'scripts/hidden-tasks.mjs', label: '예약 작업·바탕화면 아이콘을 검은 창 없는 방식으로 점검·고치기(PC 준비 점검이 부름, 12/15)'},
       {path: 'scripts/ensure-pip-tool.mjs', label: 'PC끼리 무료 파이썬 도구 맞추기(영상 받기·장면 찾기 저절로 설치·명령 경로, 12/12)'},
       {path: 'scripts/loop-report.mjs', label: '새벽 루프 결과 PC 공유본'},
       {path: 'scripts/growth-rules.mjs', label: '성장 규칙·시작 안내 문구'},

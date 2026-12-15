@@ -16,8 +16,9 @@ test('실제 목록: 항목마다 확인 방법·저절로 해도 되는지·하
   const items = loadPcSetup(root);
   assert.ok(items.length >= 5);
   assert.deepEqual(validatePcSetup(items, {exists: (p) => existsSync(join(root, p))}), []);
-  // 저절로 하는 것은 되돌리기 쉬운 것만: 검사 켜기·아이콘·무료 파이썬 도구(큰 설치·로그인은 사람이)
-  assert.deepEqual(items.filter((i) => i.auto).map((i) => i.id).sort(), ['desktop-icon', 'git-hooks', 'scenedetect', 'yt-dlp']);
+  // 저절로 하는 것은 되돌리기 쉬운 것만: 검사 켜기·아이콘·무료 파이썬 도구·예약 작업 숨김 실행(큰 설치·로그인은 사람이)
+  // hidden-launch(12/15 창 가림 2차)는 예약 작업의 실행 방식과 아이콘만 바꾼다 — register-*.ps1·make-desktop-icon.ps1로 되돌릴 수 있다.
+  assert.deepEqual(items.filter((i) => i.auto).map((i) => i.id).sort(), ['desktop-icon', 'git-hooks', 'hidden-launch', 'scenedetect', 'yt-dlp']);
 });
 
 test('pip로 까는 도구는 다른 PC와 저절로 맞춘다: auto=true이고 ensure-pip-tool로 PATH까지 잡는다(2026-12-12 대표님)', () => {

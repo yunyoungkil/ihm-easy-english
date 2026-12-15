@@ -25,7 +25,7 @@ function tempEnv(prefix) {
   return {root, fakeChrome, env: {LOCALAPPDATA: root, USERPROFILE: root}};
 }
 
-test('setupStudioChrome: 이번 호출이 크롬을 띄웠으면 launchedNow:true, 내려간 창용 플래그 세 개가 들어간다', async () => {
+test('setupStudioChrome: 이번 호출이 크롬을 띄웠으면 launchedNow:true, 내려간 창용 플래그가 들어간다', async () => {
   const {root, fakeChrome, env} = tempEnv('studio-chrome-launch-');
   try {
     const calls = [];

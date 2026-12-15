@@ -17,6 +17,7 @@ import { dirname, isAbsolute, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { findBannedTerms } from './banned-terms.mjs';
 import { runOptionalExternalSlop } from './production-gate.mjs';
+import { openBackgroundPage } from './setup-automation-chrome.mjs';
 import { recordActivity } from './pc-activity.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -460,7 +461,7 @@ export async function connectStudio({ setupFn, connectFn, probeWaitMs = 4000 } =
     connect = (url) => chromium.connectOverCDP(url);
   }
   const browser = await connect(`http://localhost:${STUDIO_PORT}`);
-  const page = await browser.contexts()[0].newPage();
+  const page = await openBackgroundPage(browser);
 
   if (chrome.login === 'unknown') {
     try {

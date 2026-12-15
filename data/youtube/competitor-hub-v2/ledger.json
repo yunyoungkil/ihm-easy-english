@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T04:36:56.467Z",
+  "updatedAt": "2026-12-15T05:34:25.272Z",
   "entries": {
     "1Xhbp1MlHtQ": {
       "status": "analyzed",
@@ -99,6 +99,16 @@
       "outlierRatio": 26,
       "adTier": "clean",
       "analyzedAt": "2026-12-15T04:36:56.467Z"
+    },
+    "b7sRanC1G-k": {
+      "status": "excluded-non-edu",
+      "format": "쇼츠",
+      "reason": "성인 영어 소리 교육이 아닌 예능·아이돌·클립 추정",
+      "checkedAt": "2026-12-15T05:34:25.272Z",
+      "trendMaterial": true,
+      "title": "미국 억양 잘 따라하는 영국인도 힘들어 한다는 그 단어",
+      "channelTitle": "더잉클 the.eng.club_",
+      "viewCount": 27242
     }
   },
   "channelDefense": {

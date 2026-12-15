@@ -4156,9 +4156,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Gemini 4 Neon",
       "source": "auto-test:session-hook",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-16T01:17:04+09:00",
+      "evidence": "세션 시작 훅(agy, 2026-12-15T16:10:36.946Z) 1.6초 정상 응답 자동 확인",
       "checkOn": "2026-12-16",
       "route": "now",
       "comments": [
@@ -4186,9 +4186,9 @@
       "pc": "DESKTOP-GPI3LM1",
       "ai": "Gemini 4 Neon",
       "source": "auto-test:youtube-publish",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-16T01:17:04+09:00",
+      "evidence": "매일 자동 루프(2026-12-15T16:17:04.442Z) 단계 [postPublish] 전원 성공 자동 확인",
       "checkOn": "2026-12-16",
       "route": "now",
       "comments": [
@@ -4255,9 +4255,9 @@
       "pc": "DESKTOP-GPI3LM1",
       "ai": "Gemini 4 Neon",
       "source": "auto-test:daily-loop",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-16T01:17:04+09:00",
+      "evidence": "매일 자동 루프(2026-12-15T16:17:04.442Z) 단계 [codePull, workflowMap, tests] 전원 성공 자동 확인",
       "checkOn": "2026-12-16",
       "route": "now",
       "comments": [
@@ -6990,6 +6990,20 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": ""
+    },
+    {
+      "id": "time-20261216-1",
+      "task": "EP42 AI 티 빼기 2차: 강의 자료·영상 효과 도구 상자·타이포·웹 피부 글로 컷 4장·썸네일·움직임 다시",
+      "estimateMin": [
+        60,
+        150
+      ],
+      "startedAt": "2026-12-16T00:30:30+09:00",
+      "endedAt": null,
+      "actualMin": null,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5"
     }
   ],
   "ideaComments": {

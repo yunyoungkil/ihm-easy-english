@@ -4309,9 +4309,9 @@
       "pc": "DESKTOP-GPI3LM1",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-15T16:22:51+09:00",
+      "evidence": "논의 2026-12-15-plan-split-five-hour-pace 묶음 1·2 반영(제미나이 86dedc41 + 클로드 검사 지적 1 고침). 실제 두 통 값으로 pick → 5시간 차이 64%p라 덜 쓴 쪽 선택, 기록 없는 sonnet-worker 호출은 훅이 종료 2로 막음. 3일 실전은 test-20261214-13",
       "route": "discussion",
       "comments": [
         {

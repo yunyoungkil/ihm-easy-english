@@ -40,7 +40,7 @@ export function checkSonnetSplitRecord({
   const hasValid = rows.some((e) => {
     if (!e || e.end) return false;
     const s = e.start;
-    if (!s || s.role !== 'implement' || s.engine !== 'claude') return false;
+    if (!s || !['implement', 'research'].includes(s.role) || s.engine !== 'claude') return false; // 조사도 클로드 차례면 sonnet-worker로 넘긴다(research-run 안내, 12/15 검사 지적 1)
     if (s.override && !String(s.why ?? '').trim()) return false;
     const startMs = Date.parse(s.at);
     if (!Number.isFinite(startMs)) return false;
@@ -48,8 +48,8 @@ export function checkSonnetSplitRecord({
   });
   if (hasValid) return null;
   return [
-    'sonnet-worker를 부르기 전에 최근 30분 안의 맡긴 일 시작 기록(구현·클로드)이 없습니다(2026-12-15 두 AI 나누기 규칙).',
-    '먼저 규칙을 확인하고 시작 기록을 남기세요: npm run split -- start --role=implement --task="할 일"',
+    'sonnet-worker를 부르기 전에 최근 30분 안의 맡긴 일 시작 기록(구현 또는 조사·클로드)이 없습니다(2026-12-15 두 AI 나누기 규칙).',
+    '먼저 규칙을 확인하고 시작 기록을 남기세요: npm run split -- start --role=implement --task="할 일" (조사면 --role=research)',
     '규칙이 제미나이를 골랐을 때는 이유를 함께 적어야 클로드로 덮어쓸 수 있습니다: --engine=claude --why="이유"',
   ].join('\n');
 }

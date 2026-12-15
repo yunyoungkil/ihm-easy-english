@@ -218,6 +218,12 @@ test('checkSonnetSplitRecord: sonnet-worker 전 최근 30분 안 진행 중 구�
     assert.ok(checkSonnetSplitRecord({toolInput: {subagent_type: 'sonnet-worker'}, projectDir: dir, now: nowMs}));
   });
 
+  // 조사(research)·클로드 진행 중 기록 → 통과(research-run이 클로드 차례면 sonnet-worker로 넘기라고 안내, 12/15 검사 지적 1)
+  withSplitTmp((dir) => {
+    startDelegation({projectDir: dir, role: 'research', task: '조사', engine: 'claude', why: '시험', tanks: CLAUDE_TURN_TANKS, now: fiveMinAgo, pc: 'PC-1'});
+    assert.equal(checkSonnetSplitRecord({toolInput: {subagent_type: 'sonnet-worker'}, projectDir: dir, now: nowMs}), null);
+  });
+
   // 다른 역할(review) 또는 다른 엔진(gemini)만 있으면 막힘
   withSplitTmp((dir) => {
     startDelegation({projectDir: dir, role: 'review', implementer: 'gemini', task: '검사', tanks: CLAUDE_TURN_TANKS, now: fiveMinAgo, pc: 'PC-1'});

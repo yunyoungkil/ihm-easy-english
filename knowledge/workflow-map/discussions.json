@@ -2,7 +2,7 @@
   {
     "id": "2026-12-15-plan-split-five-hour-pace",
     "date": "2026-12-15",
-    "status": "discussing",
+    "status": "applied",
     "source": "plan",
     "title": "두 AI 나누기: 주간 몫만 보지 말고 5시간 몫도 같은 속도로 줄게 맞추기 + 규칙 확인 없이 맡기기 막기",
     "summary": "일을 맡길 때 고르는 규칙이 지금은 주간 몫(다시 채워지기 전에 버려질 몫)만 보고 5시간 몫은 80% 넘으면 빼는 데만 쓴다. 그래서 주간 몫이 새로 찬 클로드만 계속 골라 클로드 5시간 몫이 먼저 바닥나고 제미나이는 놀았다. 두 쪽 5시간 몫 차이가 크면 덜 쓴 쪽에 주도록 바꾸고, 메인이 규칙 확인 없이 일꾼을 부르는 것을 훅으로 막는다. 메인 대화와 검사는 지금처럼 클로드가 한다(대표님 선택).",
@@ -41,17 +41,17 @@
     "linkItems": [
       {
         "id": "split-1-five-hour-pace",
-        "label": "① 5시간 몫도 같은 속도로(차이 15%p 넘으면 덜 쓴 쪽)",
+        "label": "✅ 5시간 몫도 같은 속도로(차이 15%p 넘으면 덜 쓴 쪽)",
         "detail": "pickEngine 순서 바꾸기·이유 줄·시험(12/15 기록 다시 돌리기)"
       },
       {
         "id": "split-2-guard-unrecorded",
-        "label": "② 규칙 확인 없이 일꾼 부르기 막기",
+        "label": "✅ 규칙 확인 없이 일꾼 부르기 막기(구현·조사 기록)",
         "detail": "sonnet-worker 부를 때 최근 30분 맡긴 일 기록 없으면 훅이 막음"
       },
       {
         "id": "split-3-field-check",
-        "label": "③ 3일 실전 확인",
+        "label": "🔄 3일 실전 확인(12/21 점검에 합침)",
         "detail": "브리핑 ⚖️ 줄·맡긴 일 기록으로 두 쪽 5시간 차이·한도 멈춤 확인"
       }
     ],
@@ -69,7 +69,7 @@
         "stageId": "S_REVIEW"
       }
     ],
-    "mindmapMd": "# 두 AI 나누기 · 5시간 몫도 같은 속도로 (12/15)\n## 지금 현실\n- 12/15 클로드 5시간 2→89% · 제미나이 4→19%\n- 규칙은 주간 몫만 비교, 5시간은 80% 빼기선뿐\n- 클로드 Opus 검사 2건 약 41%p · 메인+구현 약 58%p\n- 두 번째 일꾼은 규칙 확인 없이 부름(메인 실수)\n## ✅ 묶음 1 · 5시간 몫 맞추기 (구현·시험 완료, 12/15 16:10 뒤 클로드 검사 대기)\n- 5시간 차이 15%p 이상이면 덜 쓴 쪽(fiveHourGap: 0.15)\n- 아니면 지금처럼 주간 버려질 몫\n- 12/15 11:46 기록 다시 돌리기·브리핑 ⚖️ 줄 시험 통과\n## ✅ 묶음 2 · 확인 없이 맡기기 막기 (구현·시험 완료, 12/15 16:10 뒤 클로드 검사 대기)\n- sonnet-worker 부를 때 최근 30분 진행 중 시작 기록(구현·클로드) 없으면 훅이 막음\n## 🔄 묶음 3 · 3일 실전 확인 (test-20261214-13 합침, 12/21 점검)\n- 브리핑 ⚖️ 줄·맡긴 일 기록으로 두 쪽 차이·한도 멈춤 확인\n## 그대로 두는 것 (대표님 선택)\n- 메인 대화는 클로드 Opus\n- 검사는 반대 회사·강도 그대로",
+    "mindmapMd": "# 두 AI 나누기 · 5시간 몫도 같은 속도로 (12/15)\n## 지금 현실\n- 12/15 클로드 5시간 2→89% · 제미나이 4→19%\n- 규칙은 주간 몫만 비교, 5시간은 80% 빼기선뿐\n- 클로드 Opus 검사 2건 약 41%p · 메인+구현 약 58%p\n- 두 번째 일꾼은 규칙 확인 없이 부름(메인 실수)\n## ✅ 묶음 1 · 5시간 몫 맞추기 (반영 완료, 클로드 검사 지적 0)\n- 5시간 차이 15%p 이상이면 덜 쓴 쪽(fiveHourGap: 0.15)\n- 아니면 지금처럼 주간 버려질 몫\n- 12/15 11:46 기록 다시 돌리기·브리핑 ⚖️ 줄 시험 통과\n## ✅ 묶음 2 · 확인 없이 맡기기 막기 (반영 완료, 검사 지적 1 고침)\n- sonnet-worker 부를 때 최근 30분 진행 중 시작 기록(구현·조사, 클로드) 없으면 훅이 막음\n- 검사 지적: 조사 기록도 통과하게 고침(research-run 안내와 맞춤)\n## 🔄 묶음 3 · 3일 실전 확인 (test-20261214-13 합침, 12/21 점검)\n- 브리핑 ⚖️ 줄·맡긴 일 기록으로 두 쪽 차이·한도 멈춤 확인\n## 그대로 두는 것 (대표님 선택)\n- 메인 대화는 클로드 Opus\n- 검사는 반대 회사·강도 그대로",
     "comments": {
       "_전체": {
         "targetText": "논의 전체",
@@ -83,8 +83,112 @@
             "text": "12/15 14:30 묶음 1·2 구현 끝(길 안내 2026-12-15-split-five-hour-pace.md, 제미나이 Neon 설계·대조 + 제미나이 Hydrogen 구현 2.3분 첫 시도 통과). 단위 시험 26/26 및 전체 시험 통과, 묶음 3 실전 확인은 test-20261214-13(12/21)에 합침. 훅 수정분 클로드 Opus 검사는 클로드 5시간 몫 풀리는 12/15 16:10 이후 진행 뒤 반영 완료 처리.",
             "by": "AI",
             "at": "2026-12-15T14:31:23+09:00"
+          },
+          {
+            "text": "12/15 16:4x 반영 완료: 클로드 Opus 엑스트라 높음 검사(6.9분) 지적 1건 — 조사 일을 sonnet-worker에 넘길 때 새 훅이 막던 것(설계 탓). 훅이 클로드의 구현·조사 시작 기록을 모두 통과시키게 고치고 시험 1개 더함(26/0). 실제 값으로 고르기 → '5시간 차이 64%p라 덜 쓴 쪽' 확인, 기록 없이 일꾼 부르면 훅이 막는 것도 확인. 묶음 3은 test-20261214-13(12/21)에서 숫자로 본다.",
+            "by": "AI",
+            "at": "2026-12-15T16:22:40+09:00"
           }
         ]
+      }
+    },
+    "appliedItems": {
+      "split-1-five-hour-pace": {
+        "state": "active",
+        "note": "두 쪽 다 맡길 수 있을 때 5시간 쓴 비율 차이가 15%p 이상이면 덜 쓴 쪽, 그보다 작으면 주간 버려질 몫이 큰 쪽. 고른 이유 줄·브리핑 ⚖️ 줄에 \"5시간 차이 N%p라 덜 쓴 쪽\"",
+        "wiredIn": [
+          {
+            "path": "scripts/ai-split.mjs",
+            "has": "fiveHourGap: 0.15"
+          },
+          {
+            "path": "CLAUDE.md",
+            "has": "5시간 쓴 비율 차이가 15%p 이상이면 5시간을 덜 쓴 쪽을 고르고"
+          },
+          {
+            "path": ".agents/rules/gemini-only.md",
+            "has": "5시간 쓴 비율 차이가 15%p 이상이면 덜 쓴 쪽을 고르고"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/ai-split.test.mjs",
+              "has": "pickEngine(5시간 몫 맞추기 · 12/15 논의) 및 splitBriefingLine 문구"
+            }
+          ]
+        },
+        "stageBody": [
+          {
+            "stage": "S_REVIEW",
+            "has": "scripts/ai-split.mjs"
+          }
+        ],
+        "verify": {
+          "kind": "real",
+          "evidence": "2026-12-15 16:4x 실제 저장된 두 통 값으로 npm run split -- pick --role=implement → \"구현 → 클로드: 클로드 주간 14%·5시간 12% · 제미나이 주간 60%·5시간 76% · 5시간 차이 64%p라 덜 쓴 쪽\". 클로드 Opus 검사(split-20261215-161929-d75c)도 같은 값으로 조사 → 클로드 확인."
+        }
+      },
+      "split-2-guard-unrecorded": {
+        "state": "active",
+        "note": "sonnet-worker를 부를 때 최근 30분 안에 진행 중인 맡긴 일 시작 기록(구현 또는 조사·클로드)이 없으면 훅이 막고 split start 명령을 알려 준다. 규칙이 제미나이를 골랐는데 클로드로 덮어쓴 기록은 이유가 있어야 통과",
+        "wiredIn": [
+          {
+            "path": "scripts/agent-concurrency-guard.mjs",
+            "has": "export function checkSonnetSplitRecord"
+          },
+          {
+            "path": "scripts/agent-concurrency-guard.mjs",
+            "has": "['implement', 'research'].includes(s.role)"
+          },
+          {
+            "path": "CLAUDE.md",
+            "has": "2026-12-15 시작 기록 차단"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/agent-concurrency-guard.test.mjs",
+              "has": "checkSonnetSplitRecord: sonnet-worker 전 최근 30분 안 진행 중 구현·클로드 시작 기록이 있을 때만 통과한다"
+            },
+            {
+              "path": "scripts/tests/agent-concurrency-guard.test.mjs",
+              "has": "끝단: node scripts/agent-concurrency-guard.mjs 는 sonnet-worker 호출 시 맡긴 일 기록을 확인한다"
+            }
+          ]
+        },
+        "stageBody": [
+          {
+            "stage": "S_REVIEW",
+            "has": "scripts/agent-concurrency-guard.mjs"
+          }
+        ],
+        "verify": {
+          "kind": "real",
+          "evidence": "2026-12-15 16:4x 실제 기록(data/ai-split)에 진행 중 시작 기록이 없는 상태에서 sonnet-worker 호출 입력을 훅에 넣음 → \"sonnet-worker를 부르기 전에 최근 30분 안의 맡긴 일 시작 기록(구현 또는 조사·클로드)이 없습니다\" 안내와 종료 코드 2. 클로드 검사 지적 1(조사 기록이 막히던 것) 고친 뒤 시험 26/0."
+        }
+      },
+      "split-3-field-check": {
+        "state": "active",
+        "note": "다음 3일~12/21 브리핑 ⚖️ 줄과 data/ai-split 기록으로 두 쪽 5시간 몫 차이가 줄었는지, 클로드가 5시간 한도에 걸려 메인 대화가 멈춘 일이 있는지 본다",
+        "wiredIn": [
+          {
+            "path": "knowledge/work-memos.json",
+            "has": "12/15 묶음 3 합침(2026-12-15-plan-split-five-hour-pace)"
+          }
+        ],
+        "check": {
+          "deterministic": false,
+          "why": "한도에 걸려 멈췄는지·차이가 줄었는지는 며칠 쌓인 실제 사용 기록을 보고 사람이 판단한다"
+        },
+        "verify": {
+          "kind": "pending",
+          "memo": "test-20261214-13"
+        },
+        "stageBodyNone": "S_REVIEW 단계 본문은 묶음 1·2(ai-split.mjs·agent-concurrency-guard.mjs)로 이미 바뀌었고, 실전 확인은 시험 메모로만 남는다"
       }
     }
   },

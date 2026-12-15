@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { RAW, HOOK, ID } from './cuts.mjs';
-import { BOARD_ROWS, BOARD_SHIFT, SAFE } from './layout.mjs';
+import { BOARD_V2, THUMB_B_TILE, SAFE } from './layout.mjs';
 
 const repo = decodeURIComponent(new URL('../../../', import.meta.url).pathname).replace(/^\/([A-Za-z]:)/, '$1').replace(/\/$/, '');
 const require = createRequire(path.join(repo, 'package.json'));
@@ -20,9 +20,10 @@ const pic = (name) => fileUrl(path.join(IMG, name));
 for (const d of [path.join(OUT, 'cuts'), path.join(OUT, 'raw'), REF]) fs.mkdirSync(d, { recursive: true });
 
 const INK = '#111111';
+const CREAM = '#F4F1EA';
+const MUTED = '#B8B3A8';
 const YELLOW = '#F5C518';
 const HEARD = '#8FD0FF'; // 들린 소리(교본의 🇺🇸 파란 자막 장치를 우리 귀 쪽으로 뒤집어 씀)
-const GREY = '#BDBDBD';
 
 const css = `
 @font-face{font-family:'BlackHan';src:url('${FONT('BlackHanSans-Regular.ttf')}')}
@@ -31,93 +32,174 @@ const css = `
 @font-face{font-family:'Outfit';src:url('${FONT('Outfit-VF.ttf')}');font-weight:100 900}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#000}
-.f{position:relative;width:1080px;height:1920px;overflow:hidden;background:${INK};color:#fff}
+.f{position:relative;width:1080px;height:1920px;overflow:hidden;background:${INK};color:${CREAM}}
 .bg{position:absolute;inset:0;background-size:cover;background-position:center}
-.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 62%,rgba(0,0,0,.78) 100%)}
-.hook{position:absolute;top:${SAFE.hookTop}px;left:${(SAFE.overlay.left + SAFE.rightEdge) / 2}px;transform:translateX(-50%);background:${INK};padding:16px 40px 20px;border-radius:6px;text-align:center;font-family:BlackHan;font-size:64px;line-height:1.18;white-space:nowrap;box-shadow:0 6px 24px rgba(0,0,0,.35)}
-.hook b{color:${YELLOW};font-weight:400}
-.sub{position:absolute;left:${SAFE.overlay.left + 12}px;right:${1080 - SAFE.rightEdge}px;bottom:${1920 - SAFE.subBottom}px;text-align:center}
-.sub .box{display:inline-block;background:rgba(17,17,17,.88);border-radius:8px;padding:18px 34px 22px;font-family:Plex;font-weight:700;font-size:48px;line-height:1.3}
-.en{font-family:Outfit;font-weight:600}
-.y{color:${YELLOW}}
-.heard{color:${HEARD}}
+.top-shade{position:absolute;left:0;top:0;width:1080px;height:560px;background:linear-gradient(180deg,rgba(17,17,17,.82) 0%,rgba(17,17,17,0) 100%);pointer-events:none}
+.hook{position:absolute;top:${SAFE.hookTop}px;left:56px;width:804px;display:flex;align-items:stretch;gap:12px}
+.hook-bar{width:4px;flex-shrink:0;margin:4px 0}
+.hook-text{width:788px;letter-spacing:-0.02em}
+.hook-l1{font-family:PlexMed;font-weight:500;font-size:60px;line-height:1.12;color:${MUTED}}
+.hook-l2{font-family:BlackHan;font-size:84px;line-height:1.08;margin-top:4px}
+.sub-feather{position:absolute;left:0;top:1120px;width:1080px;height:170px;background:linear-gradient(180deg,rgba(17,17,17,0) 0%,rgba(17,17,17,.88) 32%,rgba(17,17,17,.88) 72%,rgba(17,17,17,0) 100%);pointer-events:none}
+.sub{position:absolute;left:56px;bottom:688px;width:804px;display:flex;align-items:stretch;gap:12px}
+.sub-bar{width:4px;flex-shrink:0;margin:4px 0}
+.sub-text{width:788px;font-family:PlexMed;font-weight:500;font-size:46px;line-height:1.25;letter-spacing:-0.02em}
+.en{font-family:Outfit;font-weight:800;color:${CREAM}}
 `;
 
-const hookHtml = () => `<div class="hook">${HOOK[0]}<br><b>${HOOK[1].replace(/\*\*/g, '')}</b></div>`;
-const page = (inner) => `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body><div class="f">${inner}</div></body></html>`;
+const grainSvg = `
+<svg width="1080" height="1920" style="position:absolute;inset:0;opacity:.05;pointer-events:none;z-index:99">
+  <filter id="film-grain">
+    <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+  </filter>
+  <rect width="1080" height="1920" filter="url(#film-grain)"/>
+</svg>`;
 
-// 안내판 한 줄만 색을 살리고 나머지는 흑백(단계 목차 [2-4] · 서랍 m06-t150). 줄이 사다리꼴이라 다각형으로 자른다.
-const boardFocus = (row, tag, { dim = 0.6, tagSize = 60 } = {}) => {
-  const q = BOARD_ROWS[row];
-  const dy = BOARD_SHIFT[row] || 0;
-  const poly = q.map(([x, y]) => `${x}px ${y}px`).join(',');
-  const pts = q.map(([x, y]) => `${x},${y}`).join(' ');
-  // 꼬리표는 강조한 줄 안(오른쪽 시각·게이트 칸 위)에 얹는다 — 줄 아래에 두면 다음 줄 도시와 짝으로 읽혔다(12/15 백지 눈 검수 지적).
-  const TAG_H = tagSize + 30; // 꼬리표는 시각·게이트 칸 폭 안에만(88px일 때 FLORENCE 끝 CE를 덮음 — 12/16 재확인 지적)
-  const tx = (SAFE.rightEdge - 130 - q[0][0]) / (q[1][0] - q[0][0]);
-  const mid = (q[0][1] + (q[1][1] - q[0][1]) * tx + q[3][1] + (q[2][1] - q[3][1]) * tx) / 2;
-  const tagTop = Math.round(mid - TAG_H / 2);
-  // 사진을 위아래로 민 자리에 생기는 단색 경계선을 부드럽게 덮는다(검수 지적: 위·아래 검은 띠 끊김).
-  const seam = dy > 0
-    ? `<div style="position:absolute;inset:0;background:linear-gradient(180deg,${INK} 0,${INK} ${dy}px,rgba(17,17,17,0) ${dy + 200}px)"></div>`
-    : dy < 0 ? `<div style="position:absolute;inset:0;background:linear-gradient(0deg,${INK} 0,${INK} ${-dy}px,rgba(17,17,17,0) ${-dy + 200}px)"></div>` : '';
+const speakerSvg = (size, strokeWidth = 2.5) =>
+  `<svg width="${size}" height="${size}" viewBox="0 0 36 36" fill="none" stroke="${HEARD}" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M16 7.5L9 13.5H4.5V22.5H9L16 28.5Z"/><path d="M21.5 13A6.5 6.5 0 0 1 21.5 23"/><path d="M25.5 9A12 12 0 0 1 25.5 27"/></svg>`;
+
+const pinSvg = `
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="${CREAM}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0">
+  <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/>
+  <circle cx="12" cy="11" r="2.2"/>
+</svg>`;
+
+const hookHtml = (isCut0 = false) => `
+<div class="hook">
+  <div class="hook-bar" style="background:${isCut0 ? YELLOW : MUTED}"></div>
+  <div class="hook-text">
+    <div class="hook-l1">${HOOK[0]}</div>
+    <div class="hook-l2" style="color:${isCut0 ? YELLOW : CREAM}">${HOOK[1].replace(/\*\*/g, '')}</div>
+  </div>
+</div>`;
+
+const page = (inner, { grain = true } = {}) =>
+  `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body><div class="f">${inner}${grain ? grainSvg : ''}</div></body></html>`;
+
+// 안내판 한 줄만 색을 살리고 나머지는 흑백(셀렉티브 컬러 · 공간 잠금). 정답 칸은 빈 플랩 자리에 얹는다.
+const boardReveal = (row, tag) => {
+  const { band, blank, fontSize } = BOARD_V2.rows[row];
+  const w = blank.x1 - blank.x0;
+  const h = blank.y1 - blank.y0;
+  const fs = Math.max(34, fontSize || Math.round(h * 0.56));
   return `
-  <div style="position:absolute;inset:0;transform:translateY(${dy}px)">
-    <div class="bg" style="background-image:url('${pic('flap-board-v1.jpg')}');filter:grayscale(1) brightness(${dim})"></div>
-    <div class="bg" style="background-image:url('${pic('flap-board-v1.jpg')}');clip-path:polygon(${poly})"></div>
-    <svg width="1080" height="1920" style="position:absolute;inset:0"><polygon points="${pts}" fill="none" stroke="${YELLOW}" stroke-width="8" stroke-linejoin="round"/></svg>
-    <div style="position:absolute;right:${1080 - SAFE.rightEdge}px;top:${tagTop}px;background:${YELLOW};color:${INK};font-family:BlackHan;font-size:${tagSize}px;line-height:1;padding:12px 22px 18px;border-radius:6px;box-shadow:0 0 0 6px ${INK}">${tag}</div>
-  </div>${seam}`;
+  <div class="bg" style="background-image:url('${pic(BOARD_V2.image)}');filter:grayscale(1) brightness(.42)"></div>
+  <div class="bg" style="background-image:url('${pic(BOARD_V2.image)}');filter:brightness(1.08);clip-path:inset(${band.y0}px 134px ${1920 - band.y1}px 138px)"></div>
+  <div style="position:absolute;left:${blank.x0}px;top:${blank.y0}px;width:${w}px;height:${h}px;background:${YELLOW};border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:BlackHan;font-size:${fs}px;line-height:1;letter-spacing:-0.03em;color:${INK};white-space:nowrap;overflow:hidden">
+    <span style="position:relative">${tag}</span>
+    <div style="position:absolute;left:0;right:0;top:50%;height:1.5px;margin-top:-0.75px;background:rgba(17,17,17,.35);pointer-events:none"></div>
+  </div>`;
 };
 
-// 아래 띠 글은 cuts.mjs(단일 원본)에서 읽는다 — 그림과 시트 글이 어긋나지 않게(검수 지적). 따옴표 소리는 들린 소리 색, 영어는 Outfit.
-const fmtBottom = (s) => String(s)
-  .replace(/\b([A-Z][A-Za-z]+)\b/g, '<span class="en">$1</span>')
-  .replace(/'([^']+)'/g, `<span class="heard">'$1'</span>`);
-const sub = (id) => `<div class="sub"><div class="box">${fmtBottom(RAW.find((c) => c.id === id).bottom)}</div></div>`;
+// 아래 띠 글은 cuts.mjs(단일 원본)에서 읽는다 — 그림과 시트 글이 어긋나지 않게. 🔊 이모지는 단색 SVG 스피커로 바꾼다.
+const fmtBottom = (s, isCut0) => {
+  const raw = String(s);
+  const hasSpeaker = /^🔊\s*/.test(raw);
+  const body = raw
+    .replace(/^🔊\s*/, '')
+    .replace(/\b([A-Z][A-Za-z]+)\b/g, '<span class="en">$1</span>')
+    .replace(/'([^']+)'/g, `<span style="font-family:Plex;font-weight:700;color:${isCut0 ? HEARD : CREAM}">'$1'</span>`);
+  return hasSpeaker
+    ? `<span style="display:flex;align-items:center;gap:12px">${speakerSvg(36, 2.5)}<span>${body}</span></span>`
+    : body;
+};
+
+const sub = (id, isCut0 = false) => `
+<div class="sub-feather"></div>
+<div class="sub">
+  <div class="sub-bar" style="background:${isCut0 ? HEARD : MUTED}"></div>
+  <div class="sub-text" style="color:${isCut0 ? MUTED : CREAM}">${fmtBottom(RAW.find((c) => c.id === id).bottom, isCut0)}</div>
+</div>`;
 
 const CUTS = {
   'cut-00-gate': () => page(`
-    <div class="bg" style="background-image:url('${pic('gate-traveler-v1.jpg')}')"></div>
-    <div class="shade"></div>
-    ${hookHtml()}
-    ${sub('cut-00-gate')}`),
+    <div class="bg" style="background-image:url('${pic('gate-traveler-v3.jpg')}')"></div>
+    <div class="top-shade"></div>
+    ${hookHtml(true)}
+    ${sub('cut-00-gate', true)}`),
   'cut-01-board': () => page(`
-    ${boardFocus('munich', '= 뮌헨')}
-    ${hookHtml()}
-    ${sub('cut-01-board')}`),
+    ${boardReveal('munich', '= 뮌헨')}
+    <div class="top-shade"></div>
+    ${hookHtml(false)}
+    ${sub('cut-01-board', false)}`),
   'cut-02-names': () => page(`
-    <div class="bg" style="background-image:url('${pic('flap-board-v1.jpg')}');filter:grayscale(1) brightness(.22) blur(7px);transform:scale(1.05)"></div>
-    ${hookHtml()}
-    <div style="position:absolute;left:110px;top:515px;width:770px">
-      <div style="font-family:PlexMed;font-weight:500;font-size:40px;color:${GREY}">독일 사람이 부르는 이름 → 우리 지도</div>
-      <div style="display:flex;align-items:baseline;gap:34px;margin-top:10px"><span class="en" style="font-weight:500;font-size:84px;color:#E6E6E6">München</span><span style="font-family:BlackHan;font-size:130px;line-height:1.15">뮌헨</span></div>
+    <div class="bg" style="background-image:url('${pic(BOARD_V2.image)}');filter:blur(18px) brightness(.14);transform:scale(1.06)"></div>
+    <div style="position:absolute;inset:0;background:rgba(17,17,17,.92)"></div>
+    <div class="top-shade"></div>
+    ${hookHtml(false)}
+    <div style="position:absolute;left:72px;top:512px;display:flex;align-items:center;gap:10px;max-width:780px">
+      ${pinSvg}
+      <span style="font-family:PlexMed;font-weight:500;font-size:36px;line-height:1.1;letter-spacing:-0.02em;color:${MUTED}">독일 남부의 한 도시</span>
     </div>
-    <div style="position:absolute;left:140px;top:745px;width:6px;height:140px;background:#5A5A5A"></div>
-    <div style="position:absolute;left:121px;top:793px;width:44px;height:44px;border-radius:50%;background:${YELLOW}"></div>
-    <div style="position:absolute;left:190px;top:788px;font-family:PlexMed;font-weight:500;font-size:40px;color:${GREY}">같은 도시 하나</div>
-    <div style="position:absolute;left:110px;top:895px;width:770px">
-      <div style="font-family:PlexMed;font-weight:500;font-size:40px;color:${GREY}">영어 이름 → 공항 방송</div>
-      <div style="display:flex;align-items:baseline;gap:34px;margin-top:10px"><span class="en" style="font-weight:500;font-size:84px;color:#E6E6E6">Munich</span><span class="y" style="font-family:BlackHan;font-size:130px;line-height:1.15">뮤닉</span></div>
+    <svg width="1080" height="1920" style="position:absolute;inset:0;pointer-events:none">
+      <path d="M86 552 V698 H112" fill="none" stroke="rgba(244,241,234,.28)" stroke-width="2"/>
+      <path d="M86 698 V972 H112" fill="none" stroke="${YELLOW}" stroke-width="2"/>
+    </svg>
+    <div style="position:absolute;left:112px;top:588px;width:740px;height:220px;padding:32px 36px;background:#1D1D1B;border:1px solid rgba(244,241,234,.18);border-radius:6px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;filter:brightness(.76)">
+      <div style="position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(244,241,234,.08);pointer-events:none"></div>
+      <div style="position:relative;font-family:PlexMed;font-weight:500;font-size:36px;line-height:1.15;letter-spacing:-0.02em;color:#C8C3B8">독일 이름 · 우리 지도</div>
+      <div style="position:relative;display:flex;align-items:baseline;gap:28px">
+        <span style="font-family:Outfit;font-weight:400;font-size:46px;letter-spacing:0.01em;color:#D2CEC4">München</span>
+        <span style="width:1px;height:54px;background:rgba(244,241,234,.22);align-self:center"></span>
+        <span style="font-family:BlackHan;font-size:84px;line-height:1;letter-spacing:-0.03em;color:${CREAM}">뮌헨</span>
+      </div>
     </div>
-    ${sub('cut-02-names')}`),
+    <div style="position:absolute;left:112px;top:852px;width:740px;height:240px;padding:34px 36px 34px 44px;background:#232119;border-radius:6px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden">
+      <div style="position:absolute;left:0;top:0;bottom:0;width:8px;background:${YELLOW}"></div>
+      <div style="position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(244,241,234,.08);pointer-events:none"></div>
+      <div style="position:relative;display:flex;align-items:center;gap:10px">
+        ${speakerSvg(28, 2.2)}
+        <span style="font-family:Plex;font-weight:700;font-size:36px;line-height:1.15;letter-spacing:-0.02em;color:${HEARD}">영어 이름 · 공항 방송</span>
+      </div>
+      <div style="position:relative;display:flex;align-items:baseline;gap:28px">
+        <span style="font-family:Outfit;font-weight:800;font-size:52px;letter-spacing:0.01em;color:${CREAM}">Munich</span>
+        <span style="width:1px;height:64px;background:rgba(244,241,234,.22);align-self:center"></span>
+        <span style="font-family:BlackHan;font-size:96px;line-height:1;letter-spacing:-0.03em;color:${YELLOW}">뮤닉</span>
+      </div>
+    </div>
+    ${sub('cut-02-names', false)}`),
   'cut-03-florence': () => page(`
-    ${boardFocus('florence', '= 피렌체')}
-    ${hookHtml()}
-    ${sub('cut-03-florence')}`),
+    ${boardReveal('florence', '= 피렌체')}
+    <div class="top-shade"></div>
+    ${hookHtml(false)}
+    ${sub('cut-03-florence', false)}`),
 };
 
-// 썸네일(1080×1920): 검은고딕 · 1줄 흰 글자 + 2줄 노랑 상자 · 오른쪽 아래 15% 비움(썸네일 규칙 그대로, 패키징 동결)
-const thumb = (bg, l1, l2, { top = 300, extra = '' } = {}) => page(`
+// 썸네일(1080×1920): 검은고딕 · 1줄 흰 글자(#F4F1EA) + 2줄 노랑(#F5C518) 상자 · 오른쪽 아래 15% 비움(썸네일 규칙 그대로, 패키징 동결)
+const thumb = (bg, l1, l2, { l1Size, l1Top, l2Size, l2Top, extra = '' }) => page(`
   ${bg}
-  <div style="position:absolute;left:70px;top:${top}px;width:940px">
-    <div style="font-family:BlackHan;font-size:132px;line-height:1.12;color:#fff;text-shadow:0 6px 26px rgba(0,0,0,.6)">${l1}</div>
-    <div style="display:inline-block;margin-top:18px;background:${YELLOW};color:${INK};font-family:BlackHan;font-size:132px;line-height:1.08;padding:10px 30px 18px;border-radius:8px">${l2}</div>
-  </div>${extra}`);
+  <div style="position:absolute;left:72px;top:${l1Top}px;font-family:BlackHan;font-size:${l1Size}px;line-height:1.1;letter-spacing:-0.03em;color:${CREAM};white-space:nowrap">${l1}</div>
+  <div style="position:absolute;left:72px;top:${l2Top}px;display:inline-block;background:${YELLOW};color:${INK};font-family:BlackHan;font-size:${l2Size}px;line-height:1.0;letter-spacing:-0.03em;padding:18px 28px 14px;border-radius:6px;white-space:nowrap">${l2}</div>${extra}`);
+
+const tileW = THUMB_B_TILE.x1 - THUMB_B_TILE.x0;
+const tileH = THUMB_B_TILE.y1 - THUMB_B_TILE.y0;
+const tileFs = THUMB_B_TILE.fontSize || Math.round(tileH * 0.55);
+
 const THUMBS = {
-  'thumb-A': () => thumb(`<div class="bg" style="background-image:url('${pic('gate-traveler-v1.jpg')}')"></div><div class="shade"></div>`, "방송에서 '뮤닉'", '어디 가는 거죠?', { top: 250 }),
-  // B는 정답(뮌헨)을 미리 말하지 않는다. C(같은 안내판 사진 + 피렌체 노출)는 12/15 검수 뒤 뺐다 — 옛 그림은 thumb-C-v1.jpg로 보관.
-  'thumb-B': () => thumb(boardFocus('munich', '?'), '우리 지도엔 없는', "'뮤닉'행 비행기", { top: 210 }),
+  'thumb-A': () => thumb(
+    `<div class="bg" style="background-image:url('${pic('thumbA-person-v2.jpg')}')"></div>
+     <div style="position:absolute;left:0;top:0;width:1080px;height:620px;background:linear-gradient(180deg,rgba(17,17,17,.82) 0%,rgba(17,17,17,.50) 50%,rgba(17,17,17,0) 100%);pointer-events:none"></div>`,
+    "방송에서 '뮤닉'",
+    '어디 가는 거죠?',
+    { l1Size: 84, l1Top: 240, l2Size: 116, l2Top: 342 },
+  ),
+  // B는 정답(뮌헨)을 미리 말하지 않는다.
+  'thumb-B': () => thumb(
+    `<div class="bg" style="background-image:url('${pic('thumbB-board-v2.jpg')}')"></div>
+     <div style="position:absolute;left:0;top:0;width:1080px;height:720px;background:linear-gradient(180deg,rgba(17,17,17,.82) 0%,rgba(17,17,17,.56) 46%,rgba(17,17,17,0) 100%);pointer-events:none"></div>`,
+    '우리 지도엔 없는',
+    "'뮤닉'행 비행기",
+    {
+      l1Size: 82, l1Top: 386, l2Size: 114, l2Top: 488,
+      extra: `
+      <div style="position:absolute;left:${THUMB_B_TILE.x0}px;top:${THUMB_B_TILE.y0}px;width:${tileW}px;height:${tileH}px;background:#1E1C16;border-radius:4px;overflow:hidden;display:flex;align-items:center;justify-content:center">
+        <div style="position:absolute;left:0;top:0;bottom:0;width:6px;background:${YELLOW}"></div>
+        <span style="position:relative;font-family:BlackHan;font-size:${tileFs}px;line-height:1;letter-spacing:-0.03em;color:${YELLOW};white-space:nowrap">= ?</span>
+        <div style="position:absolute;left:0;right:0;top:50%;height:1.5px;margin-top:-0.75px;background:rgba(0,0,0,.65);pointer-events:none"></div>
+      </div>`,
+    },
+  ),
 };
 
 async function shoot(browser, html, out, { w = 1080, h = 1920 } = {}) {
@@ -138,7 +220,7 @@ const overlayHtml = (img) => page(`
   <div style="position:absolute;left:0;top:0;width:1080px;height:${SAFE.overlay.top}px;background:rgba(255,0,0,.28);border-bottom:4px dashed #f33"></div>
   <div style="position:absolute;left:0;bottom:0;width:1080px;height:${SAFE.overlay.bottom}px;background:rgba(255,0,0,.28);border-top:4px dashed #f33"></div>
   <div style="position:absolute;right:0;top:${SAFE.overlay.top}px;width:${SAFE.overlay.right}px;bottom:${SAFE.overlay.bottom}px;background:rgba(255,0,0,.28);border-left:4px dashed #f33"></div>
-  <div style="position:absolute;left:0;top:${SAFE.overlay.top}px;width:${SAFE.overlay.left}px;bottom:${SAFE.overlay.bottom}px;background:rgba(255,0,0,.28)"></div>`);
+  <div style="position:absolute;left:0;top:${SAFE.overlay.top}px;width:${SAFE.overlay.left}px;bottom:${SAFE.overlay.bottom}px;background:rgba(255,0,0,.28)"></div>`, { grain: false });
 
 const browser = await chromium.launch();
 try {
@@ -148,6 +230,18 @@ try {
   const t = Object.keys(THUMBS).map((k) => fileUrl(path.join(OUT, `${k}.jpg`)));
   const strip = (gray) => t.map((u) => `<img src="${u}" style="width:200px;height:356px;margin:6px;${gray ? 'filter:grayscale(1)' : ''}">`).join('');
   await shoot(browser, `<!doctype html><body style="margin:0;background:#fff">${strip(false)}<br>${strip(true)}</body>`, path.join(OUT, 'raw', 'thumb-check-200px.jpg'), { w: 12 + t.length * 216, h: 740 });
+  // 1차(raw/v1/) vs 2차 컷 비교 그림
+  const v1Dir = path.join(OUT, 'raw', 'v1');
+  const v1Files = RAW.map((c) => path.join(v1Dir, `${c.id}.jpg`));
+  if (fs.existsSync(v1Dir) && v1Files.every((f) => fs.existsSync(f))) {
+    const cmpRow = (label, urls, mb = 24) => `
+      <div style="margin-bottom:${mb}px">
+        <div style="font:700 36px/1.2 sans-serif;color:#111;margin-bottom:10px">${label}</div>
+        <div style="display:flex;gap:16px">${urls.map((u) => `<img src="${u}" style="width:270px;height:480px;object-fit:cover;border:1px solid #ccc;display:block">`).join('')}</div>
+      </div>`;
+    const v1v2Html = `<!doctype html><body style="margin:0;padding:24px;background:#fafafa;font-family:sans-serif">${cmpRow('1차', v1Files.map(fileUrl), 24)}${cmpRow('2차', RAW.map((c) => fileUrl(path.join(OUT, 'cuts', `${c.id}.jpg`))), 0)}</body>`;
+    await shoot(browser, v1v2Html, path.join(OUT, 'raw', 'compare-v1-v2.jpg'), { w: 1176, h: 1140 });
+  }
   // 가림 자리 선 긋기(참고자료 폴더)
   for (const c of RAW) await shoot(browser, overlayHtml(path.join(OUT, 'cuts', `${c.id}.jpg`)), path.join(REF, `safe-${c.id}.jpg`));
   // 교본 · EP41(보관본) · 새 컷 3단 비교(역할별 한 줄)

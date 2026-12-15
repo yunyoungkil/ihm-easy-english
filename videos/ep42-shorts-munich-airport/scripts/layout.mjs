@@ -17,3 +17,16 @@ export const BOARD_ROWS = {
 };
 // 컷마다 안내판을 위아래로 옮겨 강조 줄이 안전 영역 가운데 오게 한다(px, +는 아래로).
 export const BOARD_SHIFT = { munich: 110, florence: -110 };
+
+// flap-board-v3.jpg(3072×5504, 9:16 정면 수평)를 1080×1920 cover로 깔았을 때 실측 좌표(2026-12-16 격자 확인).
+// 보드 외곽 y=540~1172(위 훅 y=300~455 아래 · 아래 띠 y=1174~1232 위). 모든 blank는 x≤869(< SAFE.rightEdge 888).
+export const BOARD_V2 = {
+  image: 'flap-board-v3.jpg',
+  rows: {
+    munich: { band: { y0: 610, y1: 728 }, blank: { x0: 545, y0: 620, x1: 802, y1: 718 }, fontSize: 56 },
+    florence: { band: { y0: 736, y1: 854 }, blank: { x0: 679, y0: 746, x1: 869, y1: 844 }, fontSize: 44 },
+  },
+};
+
+// thumbB-board-v2.jpg(3072×5504, 9:16)를 1080×1920 cover로 깔았을 때 MUNICH 오른쪽 빈 플랩 2칸 실측 좌표.
+export const THUMB_B_TILE = { x0: 800, y0: 850, x1: 1036, y1: 1082, fontSize: 118 };

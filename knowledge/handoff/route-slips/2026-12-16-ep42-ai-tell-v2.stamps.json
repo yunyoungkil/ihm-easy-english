@@ -1,0 +1,29 @@
+{
+  "slip": "2026-12-16-ep42-ai-tell-v2.md",
+  "stamps": [
+    {
+      "role": "design",
+      "step": "ready",
+      "app": "gemini",
+      "family": "neon",
+      "effort": "xhigh",
+      "model": "gemini-4-neon-xhigh",
+      "session": "c0f1245c-b3dd-4886-8bfe-f8c29c2de9bb",
+      "at": "2026-12-15T15:58:08.740Z",
+      "via": "gemini-hook"
+    },
+    {
+      "role": "implement",
+      "step": "start",
+      "app": "gemini",
+      "family": "hydrogen",
+      "effort": "high",
+      "model": "gemini-4-hydrogen-high",
+      "session": "0c359017-d367-44d4-ac08-e640eef981f6",
+      "at": "2026-12-15T16:01:39.472Z",
+      "via": "gemini-hook"
+    }
+  ],
+  "review": null,
+  "closed": null
+}

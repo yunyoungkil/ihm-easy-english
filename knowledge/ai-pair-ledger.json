@@ -393,6 +393,10 @@
             "reason": "클로드가 제미나이에게 넘길 때"
           },
           {
+            "name": "gemini-means-antigravity-subscription.md",
+            "reason": "클로드가 '제미나이'를 API로 잘못 알아들은 일"
+          },
+          {
             "name": "feedback_ask-opus-for-hard-judgments.md",
             "reason": "클로드 보조 에이전트 opus-expert 부르기"
           },

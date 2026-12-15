@@ -1,6 +1,6 @@
 {
   "pc": "DESKTOP-GPI3LM1",
-  "checkedAt": "2026-12-12T09:06:57.144Z",
+  "checkedAt": "2026-12-15T03:34:43.164Z",
   "items": {
     "desktop-icon": {
       "ok": true,
@@ -27,15 +27,18 @@
       "ok": true,
       "note": "지금 .githooks"
     },
+    "yt-dlp": {
+      "ok": true,
+      "note": "2026.10.26"
+    },
     "scenedetect": {
       "ok": true,
       "note": "[PySceneDetect] PySceneDetect 0.7.4",
       "optional": true
     },
-    "yt-dlp": {
+    "hidden-launch": {
       "ok": true,
-      "note": "2026.10.26",
-      "fixed": "2026-12-12T09:06:57.144Z"
+      "note": "검은 창 없음(예약 작업·바탕화면 아이콘 모두 숨김 방식이거나 해당 없음)"
     }
   }
 }

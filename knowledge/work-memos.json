@@ -1892,6 +1892,11 @@
           "text": "12/14 확인: 무인 실행은 월·수·금 02:00만(12/12·13 0건 정상). 12/14 02:00은 결과 코드 1·기록 없음 → bug-20261214-3에서 끝 기록(tech-run-log)·브리핑 고장 줄 붙임(b08c8422). 12/09 뒤 새 발행 0건이라 다음 실행 12/16(수) 02:00 뒤 확인",
           "by": "AI",
           "at": "2026-12-14T13:42:06+09:00"
+        },
+        {
+          "text": "12/15 bug-20261215-6 수리: 12/16 02:00 실행에서 12/14 pull-failed 기록을 건너뛰고 washer-dryer-stack-vs-side-by-side.json 초안을 그림 단계부터 이어받는지(runWriter 미호출) 함께 확인.",
+          "by": "AI",
+          "at": "2026-12-15T15:57:13+09:00"
         }
       ],
       "autoZone": "blog-auto"
@@ -3456,6 +3461,11 @@
           "text": "12/14 고침: tech-run.mjs가 끝날 때마다(성공·오류) PC 로컬 %LOCALAPPDATA%\\ihm-easy-english\\tech-run-log.jsonl에 한 줄 남기고(오류면 문장·위치 6줄), 마지막 무인 실행이 오류면 브리핑 시스템 고장 줄(blog-tech-crash)로 뜬다(scripts/blog/tech-run-log.mjs, loop-health.mjs). 저장소 안에 안 쓰는 이유: 고장 순간 안 올린 변경이 다음 실행의 받기를 막을 수 있음. 지워졌던 초안 washer-dryer-stack-vs-side-by-side.json은 마지막 커밋본으로 되살림(다음 실행이 그림 단계부터 이어 가게). 남은 것: 12/16(수) 02:00 실행 뒤 기록 파일·tech-runs.json 확인 → 오류면 그 문장으로 원인 수리, 정상 발행이면 닫음.",
           "by": "AI",
           "at": "2026-12-14T13:26:04+09:00"
+        },
+        {
+          "text": "12/15 추가 확인(노트북 로그 대조): output/blog/logs/2026-12-14-washer-dryer-stack-vs-side-by-side-1797181201925.jsonl 확인 결과, 12/14 02:00 집 PC는 기록 전에 죽은 게 아니라 02:00~02:09 동안 Opus로 초안을 처음부터 다시 쓴 뒤(약 1.06달러) 그 다음 단계에서 예외 종료(코드 1). 그림부터 이어받지 못한 이유는 tech-run.mjs 610줄이 12/11 노트북 pull-failed 기록을 건너뛰지 못했기 때문(새 버그 메모로 분리 등록). 12/16 02:00 전에 그 줄부터 고쳐야 초안을 또 지우고 다시 쓰지 않음.",
+          "by": "AI",
+          "at": "2026-12-15T15:50:22+09:00"
         }
       ]
     },
@@ -4343,6 +4353,31 @@
           "text": "2차 재현(12/15 15:05 GPI3LM1): commit-guard가 # pass 2044 / # fail 0 통과 직후, 15:05:29·15:05:42 경쟁 분석 자동 올림(2429bd25·22c8f044)이 HEAD를 옮겨 fatal: cannot lock ref 'HEAD' 발생. pre-commit(commit-guard) 동안 git-lock 보유 또는 owner-write-push/safe-pull이 커밋 진행 중이면 연기하도록 함께 수리 필요.",
           "by": "AI",
           "at": "2026-12-15T15:07:54+09:00"
+        }
+      ]
+    },
+    {
+      "id": "bug-20261215-6",
+      "kind": "bug",
+      "title": "가전 블로그 다른 PC pull-failed 기록 때문에 그림 실패 초안을 이어받지 못하고 매번 처음부터 다시 씀",
+      "detail": "scripts/blog/tech-run.mjs 610줄이 직전 실행이 image-deferred인지 볼 때 other-pc-ran만 건너뛰고 pull-failed는 안 건너뜀. 12/11·12/14 노트북(GPI3LM1) pull-failed 기록이 tech-runs.json 끝에 쌓여서 12/14 02:00 집 PC가 초안을 이어받지 못하고 write-tech-post.mjs 612줄이 초안을 지운 뒤 Opus로 처음부터 다시 작성(로그 2026-12-14-washer-dryer-stack-vs-side-by-side-1797181201925.jsonl, 약 9분). 지금 안 고치면 12/16 02:00에도 되살려 둔 초안을 또 지우고 다시 씀.",
+      "stageIds": [
+        "B2",
+        "B3"
+      ],
+      "createdAt": "2026-12-15T15:50:16+09:00",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "done",
+      "doneAt": "2026-12-15T15:57:01+09:00",
+      "evidence": "scripts/blog/tech-run.mjs NON_PROGRESS_OUTCOMES 적용(+14/-3줄, pull-failed·other-pc-ran·not-writing-day 등 건너뜀), 회귀 시험 10-4b·10-4c 고치기 전 실패(58/2)→후 통과(60/0), 실제 tech-runs.json 대조 시 12/11 image-deferred(washer-dryer-stack-vs-side-by-side)로 이어받기 확인. 12/16 02:00 실전은 test-20261210-1에 연결.",
+      "route": "now",
+      "comments": [
+        {
+          "text": "어떻게: tech-run.mjs 610줄 이어받기 탐색에서 other-pc-ran 외에 pull-failed(및 not-writing-day 등 비진행 기록)도 건너뛰게 1~3줄 고치고 회귀 시험 추가. 얼마나: 10~20분(짐작, 12/16 02:00 전 수리 권장). 왜 바로: 수정이 작고(30줄 이하) 놔두면 12/16 새벽에 토큰을 또 버림.",
+          "by": "AI",
+          "at": "2026-12-15T15:50:16+09:00"
         }
       ]
     }
@@ -6445,6 +6480,22 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": ""
+    },
+    {
+      "id": "time-20261215-4",
+      "task": "가전 블로그 pull-failed 뒤 초안 이어받기 버그 수리",
+      "estimateMin": [
+        10,
+        20
+      ],
+      "startedAt": "2026-12-15T15:55:03+09:00",
+      "endedAt": "2026-12-15T15:57:23+09:00",
+      "actualMin": 2,
+      "memoId": "bug-20261215-6",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": "tech-run.mjs +14/-3줄 수리 + 회귀 시험 2건"
     }
   ],
   "ideaComments": {

@@ -611,6 +611,50 @@ test('10-4) 이전 실행이 image-deferred였고 초안 파일이 남아 있으
   });
 });
 
+test('10-4b) image-deferred 뒤에 다른 PC의 pull-failed·other-pc-ran이 끼어도 글쓰기를 건너뛰고 그림부터 이어받는다 (bug-20261215-6)', async () => {
+  await withProject(async (projectDir, blogDir) => {
+    await writeFile(path.join(blogDir, 'tech-queue.json'), JSON.stringify([makeTopic()]));
+    await mkdir(path.join(blogDir, 'drafts'), {recursive: true});
+    await writeFile(path.join(blogDir, 'drafts', 'dyson-v8-red-blink.json'), JSON.stringify(makeDraft()));
+    await appendRun(blogDir, {date: '2026-12-11', startedAt: 'x1', outcome: 'image-deferred', topicId: 'dyson-v8-red-blink', host: 'DESKTOP-UA9AKL2'});
+    await appendRun(blogDir, {date: '2026-12-11', startedAt: 'x2', outcome: 'pull-failed', host: 'DESKTOP-GPI3LM1', pullFailed: true});
+    await appendRun(blogDir, {date: '2026-12-14', startedAt: 'x3', outcome: 'pull-failed', host: 'DESKTOP-GPI3LM1', pullFailed: true});
+    await appendRun(blogDir, {date: '2026-12-14', startedAt: 'x4', outcome: 'other-pc-ran', host: 'DESKTOP-UA9AKL2'});
+    const {deps, calls} = makeBaseDeps({hostname: () => 'DESKTOP-UA9AKL2'});
+    const res = await runTechOnce({projectDir, now: KST_WED_2AM, deps});
+    assert.equal(res.outcome, 'published');
+    assert.equal(calls.runWriter, 0);
+    assert.equal(calls.produceHero, 1);
+    assert.equal(calls.publishToBlogger, 1);
+  });
+});
+
+test('10-4c) deferred 뒤에 pull-failed가 끼어도 계절 승격 무한 반복 차단(collectTrailingDeferredTopics)이 유지된다', async () => {
+  await withProject(async (projectDir, blogDir) => {
+    await writeFile(
+      path.join(blogDir, 'tech-queue.json'),
+      JSON.stringify([makeTopic('normal-topic'), makeTopic('seasonal-deferred-topic')]),
+    );
+    await appendRun(blogDir, {date: '2026-12-11', startedAt: 'x1', outcome: 'deferred', topicId: 'seasonal-deferred-topic', host: 'DESKTOP-UA9AKL2'});
+    await appendRun(blogDir, {date: '2026-12-11', startedAt: 'x2', outcome: 'pull-failed', host: 'DESKTOP-GPI3LM1', pullFailed: true});
+    let writtenTopicId = null;
+    const {deps} = makeBaseDeps({
+      hostname: () => 'DESKTOP-UA9AKL2',
+      readTrendsCache: async () => ({
+        updatedAt: KST_WED_2AM.toISOString(),
+        topRising: [{topicId: 'seasonal-deferred-topic', seasonalLift: 1.8}],
+      }),
+      runWriter: async ({draftPath}) => {
+        writtenTopicId = path.basename(draftPath, '.json');
+        return {ok: true, draft: makeDraft(writtenTopicId)};
+      },
+    });
+    const res = await runTechOnce({projectDir, now: KST_WED_2AM, deps});
+    assert.equal(res.outcome, 'published');
+    assert.equal(writtenTopicId, 'normal-topic');
+  });
+});
+
 test('10-5) 게시 글에 대표 그림이 들어가고 기록에 hero가 남는다', async () => {
   await withProject(async (projectDir, blogDir) => {
     await writeFile(path.join(blogDir, 'tech-queue.json'), JSON.stringify([makeTopic()]));

@@ -266,12 +266,23 @@ async function defaultGitPull({projectDir}) {
   return {ok: true};
 }
 
+// 글쓰기·게시 단계 전에 쉰 기록(다른 PC 실행·받기 실패·쉬는 요일·예약 꽉 참·인증 실패)은 직전 이어받기·연속 미룸 판단에서 건너뛴다(2026-12-15 bug-20261215-6).
+const NON_PROGRESS_OUTCOMES = new Set([
+  'other-pc-ran',
+  'pull-failed',
+  'not-writing-day',
+  'buffer-full',
+  'already-posted-today',
+  'already-scheduled',
+  'auth-failed',
+]);
+
 /** 직전 연속 미룸(deferred)으로 맨 뒤로 밀린 주제를 모아 무한 재시도를 막는다. */
 function collectTrailingDeferredTopics(runs = []) {
   const out = new Set();
   for (let i = runs.length - 1; i >= 0; i -= 1) {
     const r = runs[i];
-    if (r?.outcome === 'other-pc-ran') continue;
+    if (NON_PROGRESS_OUTCOMES.has(r?.outcome)) continue;
     if (r?.outcome !== 'deferred') break;
     if (r?.topicId) out.add(r.topicId);
   }
@@ -606,8 +617,8 @@ export async function runTechOnce({
     const relDraftPath = draftPath || path.posix.join('data/blog/drafts', `${topicId}.json`);
     absDraftPath = path.resolve(projectDir, relDraftPath);
     // 앞선 실행이 그림 단계에서 멈췄다면 글을 다시 쓰지 않고 남은 초안으로 그림부터 다시 한다(설계 C절).
-    // 다른 PC가 쉰 날의 other-pc-ran 기록은 이어받기 판단에서 건너뛴다.
-    const lastRun = priorRuns.filter((r) => r?.outcome !== 'other-pc-ran').pop();
+    // 다른 PC의 other-pc-ran·pull-failed 등 글쓰기 전에 쉰 기록은 이어받기 판단에서 건너뛴다(2026-12-15 bug-20261215-6).
+    const lastRun = priorRuns.filter((r) => !NON_PROGRESS_OUTCOMES.has(r?.outcome)).pop();
     let resumed = null;
     if (lastRun?.outcome === 'image-deferred' && lastRun.topicId === topicId && existsSync(absDraftPath)) {
       try {

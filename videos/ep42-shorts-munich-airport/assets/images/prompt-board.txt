@@ -1,0 +1,9 @@
+[Global setting] Photorealistic vertical 9:16 photograph of a classic mechanical split-flap departure board inside an airport hall. Shot on an 85mm lens at f/2.8 from slightly below and slightly to the left, so the board recedes gently to the right. Matte black flaps with off-white sans-serif capital letters, a thin horizontal split line through the middle of every character, tiny gaps between flaps, slight wear and dust on the flap edges, warm overhead light reflecting softly on the flaps.
+[Board content] The board shows exactly four rows. Each row has a destination on the left, a time in the middle and a gate on the right, letters crisp and correctly spelled:
+Row 1: "MUNICH" "14:25" "B23"
+Row 2: "FLORENCE" "14:40" "B27"
+Row 3: "VIENNA" "15:05" "C12"
+Row 4: "PRAGUE" "15:20" "C08"
+No header, no other rows, no airline names, no flight numbers, no other text.
+[Composition] The board fills the frame from about 24% to 70% of the frame height and spans almost the full width. The top 22% of the frame is the dark, out-of-focus ceiling of the hall with a few soft warm ceiling lights, kept clean for a text band. The bottom 28% is the dark, out-of-focus hall floor and blurred travelers' silhouettes, kept clean for subtitles.
+[Restrictions] No logos, no watermarks, no extra writing anywhere except the four rows listed above. Remove any unrequested text or decorative letters. Do not add Korean or any other language.

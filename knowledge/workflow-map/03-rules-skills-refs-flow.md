@@ -1,7 +1,7 @@
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
 # 03. 규칙 · 스킬 · 외부 참고자료 연결 지도
 
-> 갱신: 2026-12-10 18:15 KST · 참고자료 총 7개 (연결 7 · 메모함 대기 0 · 미연결 0) · [큰 그림으로 돌아가기](README.md)
+> 갱신: 2026-12-15 23:57 KST · 참고자료 총 8개 (연결 8 · 메모함 대기 0 · 미연결 0) · [큰 그림으로 돌아가기](README.md)
 
 ```mermaid
 flowchart LR
@@ -37,16 +37,18 @@ flowchart LR
     REF_0 --> T_Y2
     REF_1["🟢 anthropic_intro.mp4"]
     REF_1 --> T_Y2
-    REF_2["🟢 blog-benchmarks-2026-11-28"]
+    REF_2["🟢 benchmark"]
     REF_2 --> T_Y2
-    REF_3["🟢 design-drawer"]
-    REF_3 --> T_B2R
-    REF_4["🟢 pedagogy-6channels-2026-11-26"]
-    REF_4 --> T_Y2
-    REF_5["🟢 Kallaway_유튜브성장_스토리텔링_연출벤치마킹"]
+    REF_3["🟢 blog-benchmarks-2026-11-28"]
+    REF_3 --> T_Y2
+    REF_4["🟢 design-drawer"]
+    REF_4 --> T_B2R
+    REF_5["🟢 pedagogy-6channels-2026-11-26"]
     REF_5 --> T_Y2
-    REF_6["🟢 영상편집에 관한 분석 자료"]
+    REF_6["🟢 Kallaway_유튜브성장_스토리텔링_연출벤치마킹"]
     REF_6 --> T_Y2
+    REF_7["🟢 영상편집에 관한 분석 자료"]
+    REF_7 --> T_Y2
   end
   classDef stepOk fill:#eef6ff,stroke:#2b6cb0,color:#1a202c,stroke-width:1.5px
   classDef gateOk fill:#fefcbf,stroke:#b7791f,color:#1a202c,stroke-width:2px
@@ -63,4 +65,5 @@ flowchart LR
   class REF_4 reviewOk
   class REF_5 reviewOk
   class REF_6 reviewOk
+  class REF_7 reviewOk
 ```

@@ -1,0 +1,23 @@
+{
+  "reviewedAt": "2026-12-16",
+  "reviewerModel": "Gemini 4 Neon (XHigh) — gemini-4-neon-xhigh",
+  "reviewContext": "시트를 만든 클로드(Opus) 대화와 분리된 제미나이 화면 없는 새 대화(research-run, 명령 없이 파일 읽기·결과 파일 쓰기만). 1차 일곱 기준 → 고친 부분만 재확인 → 남은 2건 확인, 결과 원문 output/research/2026-12-15-2357-ep42-blind-review.md · 2026-12-16-0007-ep42-blind-recheck.md · 2026-12-16-0013-ep42-blind-recheck2.md",
+  "checks": {
+    "mobileTitleOk": true,
+    "thumbOneSecOk": true,
+    "synergyOk": true,
+    "openingOneMinOk": true,
+    "antiSlopVoiceOk": true,
+    "midVisualLearningOk": true,
+    "thumbCraftOk": true
+  },
+  "findings": [
+    "1차 needs_fix(6기준 아니오): 컷 1·3·썸네일 B·C의 꼬리표가 강조 줄 아래 다음 줄 도시 옆에 얹혀 'FLORENCE = 뮌헨'·'VIENNA = 피렌체'로 오독 → 꼬리표를 같은 줄 시각·게이트 칸 위로 옮김",
+    "1차: 컷 그림 아래 자막이 cuts.mjs·SCRIPT.md·시트와 달랐음 → 그림이 cuts.mjs bottom 글을 그대로 그리게 바꿈, 컷 0은 영어 철자를 빼고 '🔊 들린 소리: '뮤닉'?'",
+    "1차: 썸네일 B·C와 제목 옛 2·3안이 퀴즈 정답(뮌헨·피렌체)을 미리 말함, B·C 같은 사진 중복 → B 문구를 '우리 지도엔 없는 / '뮤닉'행 비행기'로, C와 제목 3안은 뺌(옛 그림 assets/images/failed/), 추천은 A안+제목 2안",
+    "1차: 썸네일 B 위·컷 3 아래 단색 경계선 끊김, 시트의 없는 '~죠'·도해 5.8초 → 그라데이션으로 덮고 문구·길이를 실제 값으로",
+    "2차 needs_fix(midVisualLearningOk만 아니오): 컷 3 '= 피렌체'가 FLORENCE 끝 C·E를 덮음, 옛 '제목 3안' 표기 남음 → 꼬리표 60px로 줄여 시각 칸 위에만, 표기 정리",
+    "3차 pass: 남은 2건 해결, 일곱 기준 모두 예. 썸네일 위 두 줄 틀(흰 1줄+노랑 상자)이 두 안에서 같은 것은 동결 중인 채널 썸네일 규칙이라 유지"
+  ],
+  "verdict": "pass"
+}

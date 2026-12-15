@@ -151,5 +151,14 @@
     "checkedAt": "2026-12-14T16:00:17.633Z",
     "screenshot": "output/pin-checks/tB2ZbW0Ufgk.png",
     "error": null
+  },
+  "4lKoVEXlm78": {
+    "folder": "ep35-shorts-ghost-letters",
+    "state": "pinned",
+    "before": "not-pinned",
+    "clicked": true,
+    "checkedAt": "2026-12-15T11:48:51.534Z",
+    "screenshot": "output/pin-checks/4lKoVEXlm78.png",
+    "error": null
   }
 }

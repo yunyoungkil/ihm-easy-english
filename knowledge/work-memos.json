@@ -4443,6 +4443,54 @@
           "at": "2026-12-15T17:08:30+09:00"
         }
       ]
+    },
+    {
+      "id": "bug-20261215-9",
+      "kind": "bug",
+      "title": "열쇠 설명서(.env.example)가 커밋 검사에 막혀 못 올라감",
+      "detail": "12/15 18시 집 PC: .env.example에 네이버 API 허브·Clarity 열쇠 이름·받는 법 설명 15줄(값 없음)을 올리려 했으나 commit-guard.mjs 138줄 SECRET_PATH_RE가 .env.* 이름 전부를 비밀 파일로 막음. 5a815899 때는 올라갔던 파일.",
+      "stageIds": [
+        "S_REVIEW"
+      ],
+      "createdAt": "2026-12-15T18:10:41+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "done",
+      "doneAt": "2026-12-15T18:15:12+09:00",
+      "evidence": "12/15 대표님 결정: 열쇠 설명서(.env.example)는 이 PC에만 둔다. 커밋 검사(비밀 파일 이름 규칙)는 그대로 유지.",
+      "route": "decision",
+      "comments": [
+        {
+          "text": "두 갈래: ① 검사가 .env.example만 값이 모두 비었을 때 통과시키게 고치기(작은 코드지만 저장 검사라 위험 코드) ② 이 PC에만 두기(다른 PC 새 열쇠 설치 안내만 못 봄). 대표님 결정 대기.",
+          "by": "AI",
+          "at": "2026-12-15T18:10:41+09:00"
+        }
+      ]
+    },
+    {
+      "id": "feature-20261215-1",
+      "kind": "feature",
+      "title": "왜 자꾸 영어로 말하지? — 답 끝 검사에 한국어 확인 넣기",
+      "detail": "12/15 18시 집 PC 대화에서 클로드가 명령 출력·영어 알림 뒤에 진행 안내 3줄과 결과 보고 1개를 영어로 씀. scripts/report-check.mjs(422줄)는 보고 칸만 보고 한국어 여부는 안 봄(한글 검사 0줄). 대표님께 가는 글에서 코드 블록·백틱·파일 이름을 뺀 글자 중 한글이 거의 없으면 한 번 되돌리기.",
+      "stageIds": [
+        "S_REVIEW"
+      ],
+      "createdAt": "2026-12-15T18:13:25+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "대표님이 나중에 하기로 함(12/15). 30줄 안팎 + 회귀 시험. 대화 끝마다 도는 훅이라 위험 코드: auto-test 선등록 + 다른 회사 검사 1회. 기존 보고 틀 검사의 '한 번만 되돌리기' 틀에 덧붙이면 가장 가볍다.",
+          "by": "AI",
+          "at": "2026-12-15T18:13:25+09:00"
+        }
+      ]
     }
   ],
   "todoComments": {

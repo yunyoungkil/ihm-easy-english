@@ -6,11 +6,11 @@
       "startDate": "2026-11-16",
       "endDate": "2026-12-14",
       "lastDay": "2026-12-13",
-      "fetchedAt": "2026-12-14T16:05:17.086Z",
+      "fetchedAt": "2026-12-15T02:14:11.539Z",
       "total": {
         "avgViewDurationSec": 34,
         "avgViewPercent": 41.69,
-        "newViewers": 2509,
+        "newViewers": 2910,
         "returningViewers": 49,
         "stayedToWatchPercent": 35.98,
         "views": 8621,
@@ -51,8 +51,8 @@
         "GudIUEIl2TI": {
           "avgViewDurationSec": 13,
           "avgViewPercent": 32.36,
-          "newViewers": null,
-          "returningViewers": null,
+          "newViewers": 396,
+          "returningViewers": 27,
           "stayedToWatchPercent": 33.41,
           "views": 1232,
           "watchHours": 1.8557,
@@ -135,7 +135,7 @@
         "0YdM-5SACVw": {
           "avgViewDurationSec": 363,
           "avgViewPercent": 20.06,
-          "newViewers": 23,
+          "newViewers": 26,
           "returningViewers": 3,
           "stayedToWatchPercent": null,
           "views": 121,
@@ -359,7 +359,7 @@
         "r2dDUxflF0Y": {
           "avgViewDurationSec": 43,
           "avgViewPercent": 50.05,
-          "newViewers": 0,
+          "newViewers": 1,
           "returningViewers": 1,
           "stayedToWatchPercent": 100,
           "views": 4,
@@ -896,7 +896,7 @@
           "stayedToWatchPercent": null,
           "views": 1,
           "watchHours": 0.0018,
-          "subscribers": null,
+          "subscribers": 0,
           "impressions": 12,
           "ctrPercent": 0,
           "durationSec": 59,
@@ -1399,12 +1399,12 @@
       "startDate": "2026-09-15",
       "endDate": "2026-12-14",
       "lastDay": "2026-12-13",
-      "fetchedAt": "2026-12-14T16:05:17.086Z",
+      "fetchedAt": "2026-12-15T02:14:11.539Z",
       "total": {
         "avgViewDurationSec": 38,
         "avgViewPercent": 41.24,
-        "newViewers": 3564,
-        "returningViewers": 60,
+        "newViewers": 3962,
+        "returningViewers": 58,
         "stayedToWatchPercent": 38.16,
         "views": 11287,
         "watchHours": 49.3405,
@@ -1458,8 +1458,8 @@
         "GudIUEIl2TI": {
           "avgViewDurationSec": 13,
           "avgViewPercent": 32.36,
-          "newViewers": null,
-          "returningViewers": null,
+          "newViewers": 396,
+          "returningViewers": 27,
           "stayedToWatchPercent": 33.41,
           "views": 1232,
           "watchHours": 1.8557,
@@ -1584,7 +1584,7 @@
         "0YdM-5SACVw": {
           "avgViewDurationSec": 363,
           "avgViewPercent": 20.06,
-          "newViewers": 23,
+          "newViewers": 26,
           "returningViewers": 3,
           "stayedToWatchPercent": null,
           "views": 121,
@@ -2004,7 +2004,7 @@
         "r2dDUxflF0Y": {
           "avgViewDurationSec": 36,
           "avgViewPercent": 42.5,
-          "newViewers": 0,
+          "newViewers": 1,
           "returningViewers": 2,
           "stayedToWatchPercent": 100,
           "views": 7,
@@ -2789,5 +2789,5 @@
     }
   },
   "channelId": "UCwNrEdm2jYAtUlfHVvH3WQw",
-  "fetchedAt": "2026-12-14T16:05:17.086Z"
+  "fetchedAt": "2026-12-15T02:14:11.539Z"
 }

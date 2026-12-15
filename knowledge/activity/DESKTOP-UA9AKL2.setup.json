@@ -1,6 +1,6 @@
 {
   "pc": "DESKTOP-UA9AKL2",
-  "checkedAt": "2026-12-12T13:05:59.816Z",
+  "checkedAt": "2026-12-15T09:35:21.563Z",
   "items": {
     "desktop-icon": {
       "ok": true,
@@ -12,7 +12,7 @@
     },
     "ai-hooks-firing": {
       "ok": true,
-      "note": "클로드 ✓ · 제미나이 흔적 기록 시작 전 대화(판정 안 함)"
+      "note": "클로드 ✓ · 제미나이 ✓"
     },
     "whisper-cpp": {
       "ok": true,
@@ -35,6 +35,11 @@
       "ok": true,
       "note": "[PySceneDetect] PySceneDetect 0.7.4",
       "optional": true
+    },
+    "hidden-launch": {
+      "ok": true,
+      "note": "검은 창 없음(예약 작업·바탕화면 아이콘 모두 숨김 방식이거나 해당 없음)",
+      "fixed": "2026-12-15T09:35:21.563Z"
     }
   }
 }

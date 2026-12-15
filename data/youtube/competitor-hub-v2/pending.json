@@ -2,16 +2,6 @@
   "version": 1,
   "items": [
     {
-      "videoId": "E3t-Cmw5Eqw",
-      "multiplier": 58,
-      "capped": false,
-      "sourceTag": "조사탭-쇼츠-키워드",
-      "query": "영어 발음",
-      "addedAt": "2026-12-15T03:09:52.590Z",
-      "attempts": 0,
-      "lastReason": ""
-    },
-    {
       "videoId": "qIeMPPVRGn8",
       "multiplier": 2,
       "capped": false,

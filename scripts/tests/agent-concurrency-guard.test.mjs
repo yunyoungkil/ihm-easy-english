@@ -4,7 +4,16 @@ import {spawnSync} from 'node:child_process';
 import {mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {pendingAgentCalls, checkAgentLimit, decideGeminiSubagent, geminiSubagentState, isSubagentFinished} from '../agent-concurrency-guard.mjs';
+import {endDelegation, startDelegation} from '../ai-split.mjs';
+import {
+  SPLIT_RECORD_WINDOW_MS,
+  checkAgentLimit,
+  checkSonnetSplitRecord,
+  decideGeminiSubagent,
+  geminiSubagentState,
+  isSubagentFinished,
+  pendingAgentCalls,
+} from '../agent-concurrency-guard.mjs';
 
 const use = (...ids) => JSON.stringify({message: {content: ids.map((id) => ({type: 'tool_use', name: 'Agent', id}))}});
 const res = (id) => JSON.stringify({message: {content: [{type: 'tool_result', tool_use_id: id}]}});
@@ -155,4 +164,135 @@ test('장부·설정: 제미나이 도구 전 훅에 invoke_subagent matcher로 
   const entry = hooks['agent-concurrency']?.PreToolUse?.[0];
   assert.equal(entry?.matcher, 'invoke_subagent');
   assert.match(entry?.hooks?.[0]?.command ?? '', /agent-concurrency-guard\.mjs --agy$/);
+});
+
+// ---- 2026-12-15 두 AI 나누기 묶음 2: 규칙 확인 없이 sonnet-worker 부르기 막기 ---------------------------------
+
+const splitTank = (week, five) => ({known: true, weekUsed: week, fiveHourUsed: five, weekResetsAt: null, fiveHourResetsAt: null});
+const CLAUDE_TURN_TANKS = {claude: splitTank(0.1, 0.1), gemini: splitTank(0.85, 0.1)};
+const GEMINI_TURN_TANKS = {claude: splitTank(0.85, 0.1), gemini: splitTank(0.1, 0.1)};
+
+const withSplitTmp = (fn) => {
+  const dir = mkdtempSync(join(tmpdir(), 'sonnet-split-guard-'));
+  try { return fn(dir); } finally { rmSync(dir, {recursive: true, force: true}); }
+};
+
+test('checkSonnetSplitRecord: sonnet-worker 전 최근 30분 안 진행 중 구현·클로드 시작 기록이 있을 때만 통과한다', () => {
+  assert.equal(SPLIT_RECORD_WINDOW_MS, 30 * 60 * 1000);
+  const nowMs = Date.parse('2026-12-15T05:00:00.000Z');
+  const fiveMinAgo = new Date(nowMs - 5 * 60 * 1000);
+  const expiredAt = new Date(nowMs - 31 * 60 * 1000);
+
+  // sonnet-worker가 아닌 호출은 기록이 없어도 통과
+  withSplitTmp((dir) => {
+    for (const toolInput of [{subagent_type: 'haiku'}, {subagent_type: 'Explore'}, {}, undefined]) {
+      assert.equal(checkSonnetSplitRecord({toolInput, projectDir: dir, now: nowMs}), null);
+    }
+    // 기록 없음 → 막힘
+    const noRecord = checkSonnetSplitRecord({toolInput: {subagent_type: 'sonnet-worker'}, projectDir: dir, now: nowMs});
+    assert.ok(noRecord);
+    assert.match(noRecord, /npm run split -- start/);
+    assert.match(noRecord, /--why/);
+  });
+
+  // loadLedgerImpl이 예외를 던지면 안전하게 막힘 처리
+  const broken = checkSonnetSplitRecord({
+    toolInput: {subagent_type: 'sonnet-worker'},
+    projectDir: 'unused',
+    now: nowMs,
+    loadLedgerImpl: () => { throw new Error('읽기 오류'); },
+  });
+  assert.ok(broken);
+
+  // 최근 30분 안 진행 중 implement·claude → 통과, 끝나면 막힘
+  withSplitTmp((dir) => {
+    const rec = startDelegation({projectDir: dir, role: 'implement', task: '구현', tanks: CLAUDE_TURN_TANKS, now: fiveMinAgo, pc: 'PC-1'});
+    assert.equal(checkSonnetSplitRecord({toolInput: {subagent_type: 'sonnet-worker'}, projectDir: dir, now: nowMs}), null);
+    endDelegation({projectDir: dir, id: rec.id, tanks: CLAUDE_TURN_TANKS, now: new Date(nowMs - 1000), pc: 'PC-1'});
+    assert.ok(checkSonnetSplitRecord({toolInput: {subagent_type: 'sonnet-worker'}, projectDir: dir, now: nowMs}));
+  });
+
+  // 31분 전 기록 → 막힘
+  withSplitTmp((dir) => {
+    startDelegation({projectDir: dir, role: 'implement', task: '오래된 일', tanks: CLAUDE_TURN_TANKS, now: expiredAt, pc: 'PC-1'});
+    assert.ok(checkSonnetSplitRecord({toolInput: {subagent_type: 'sonnet-worker'}, projectDir: dir, now: nowMs}));
+  });
+
+  // 다른 역할(review) 또는 다른 엔진(gemini)만 있으면 막힘
+  withSplitTmp((dir) => {
+    startDelegation({projectDir: dir, role: 'review', implementer: 'gemini', task: '검사', tanks: CLAUDE_TURN_TANKS, now: fiveMinAgo, pc: 'PC-1'});
+    startDelegation({projectDir: dir, role: 'implement', task: '제미나이 일', tanks: GEMINI_TURN_TANKS, now: fiveMinAgo, pc: 'PC-1'});
+    assert.ok(checkSonnetSplitRecord({toolInput: {subagent_type: 'sonnet-worker'}, projectDir: dir, now: nowMs}));
+  });
+
+  // 규칙은 제미나이였지만 --engine=claude --why="이유"로 덮어쓰기 시작 기록 있음 → 통과
+  withSplitTmp((dir) => {
+    startDelegation({projectDir: dir, role: 'implement', task: '덮어쓰기', engine: 'claude', why: '긴급 수정', tanks: GEMINI_TURN_TANKS, now: fiveMinAgo, pc: 'PC-1'});
+    assert.equal(checkSonnetSplitRecord({toolInput: {subagent_type: 'sonnet-worker'}, projectDir: dir, now: nowMs}), null);
+  });
+
+  // override: true인데 why가 비어 있으면 막힘
+  withSplitTmp((dir) => {
+    startDelegation({projectDir: dir, role: 'implement', task: '이유 누락', engine: 'claude', why: '   ', tanks: GEMINI_TURN_TANKS, now: fiveMinAgo, pc: 'PC-1'});
+    assert.ok(checkSonnetSplitRecord({toolInput: {subagent_type: 'sonnet-worker'}, projectDir: dir, now: nowMs}));
+  });
+});
+
+test('끝단: node scripts/agent-concurrency-guard.mjs 는 sonnet-worker 호출 시 맡긴 일 기록을 확인한다', () => {
+  const runHook = (dir, payload) => spawnSync('node', ['scripts/agent-concurrency-guard.mjs'], {
+    input: JSON.stringify(payload),
+    env: {...process.env, CLAUDE_PROJECT_DIR: dir},
+    encoding: 'utf8',
+  });
+  const sonnetPayload = {tool_name: 'Agent', tool_input: {subagent_type: 'sonnet-worker'}};
+
+  // 기록 없음 → 종료 코드 2, 안내 문구 포함
+  withSplitTmp((dir) => {
+    const blocked = runHook(dir, sonnetPayload);
+    assert.equal(blocked.status, 2);
+    assert.match(blocked.stderr, /npm run split -- start/);
+    assert.match(blocked.stderr, /--why/);
+
+    // sonnet-worker가 아닌 에이전트는 통과(종료 코드 0)
+    for (const tool_input of [{subagent_type: 'haiku'}, {subagent_type: 'Explore'}, undefined]) {
+      const ok = runHook(dir, {tool_name: 'Agent', tool_input});
+      assert.equal(ok.status, 0);
+    }
+  });
+
+  // 최근 30분 안 진행 중 implement·claude 기록 → 통과, 끝내면 다시 막힘
+  withSplitTmp((dir) => {
+    const recent = new Date(Date.now() - 5 * 60 * 1000);
+    const rec = startDelegation({projectDir: dir, role: 'implement', task: '구현', tanks: CLAUDE_TURN_TANKS, now: recent, pc: 'PC-1'});
+    assert.equal(runHook(dir, sonnetPayload).status, 0);
+    endDelegation({projectDir: dir, id: rec.id, tanks: CLAUDE_TURN_TANKS, now: new Date(), pc: 'PC-1'});
+    assert.equal(runHook(dir, sonnetPayload).status, 2);
+  });
+
+  // 31분 전 기록 → 막힘
+  withSplitTmp((dir) => {
+    const old = new Date(Date.now() - 31 * 60 * 1000);
+    startDelegation({projectDir: dir, role: 'implement', task: '지난 일', tanks: CLAUDE_TURN_TANKS, now: old, pc: 'PC-1'});
+    assert.equal(runHook(dir, sonnetPayload).status, 2);
+  });
+
+  // 다른 역할(review) 또는 다른 엔진(gemini) → 막힘
+  withSplitTmp((dir) => {
+    const recent = new Date(Date.now() - 5 * 60 * 1000);
+    startDelegation({projectDir: dir, role: 'review', implementer: 'gemini', task: '검사', tanks: CLAUDE_TURN_TANKS, now: recent, pc: 'PC-1'});
+    startDelegation({projectDir: dir, role: 'implement', task: '제미나이 일', tanks: GEMINI_TURN_TANKS, now: recent, pc: 'PC-1'});
+    assert.equal(runHook(dir, sonnetPayload).status, 2);
+  });
+
+  // 덮어쓰기(이유 있음 → 통과, 이유 없음 → 막힘)
+  withSplitTmp((dir) => {
+    const recent = new Date(Date.now() - 5 * 60 * 1000);
+    startDelegation({projectDir: dir, role: 'implement', task: '이유 없음', engine: 'claude', why: '', tanks: GEMINI_TURN_TANKS, now: recent, pc: 'PC-1'});
+    assert.equal(runHook(dir, sonnetPayload).status, 2);
+  });
+  withSplitTmp((dir) => {
+    const recent = new Date(Date.now() - 5 * 60 * 1000);
+    startDelegation({projectDir: dir, role: 'implement', task: '덮어쓰기', engine: 'claude', why: '클로드가 안전함', tanks: GEMINI_TURN_TANKS, now: recent, pc: 'PC-1'});
+    assert.equal(runHook(dir, sonnetPayload).status, 0);
+  });
 });

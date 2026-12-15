@@ -3985,6 +3985,11 @@
           "text": "2026-12-21에 data/ai-split 기록과 길 안내 report로 숫자를 뽑아 기준을 그대로 둘지 본다. 짐작 15~30분.",
           "by": "AI",
           "at": "2026-12-14T20:45:29+09:00"
+        },
+        {
+          "text": "12/15 묶음 3 합침(2026-12-15-plan-split-five-hour-pace): 5시간 몫 15%p 규칙(fiveHourGap: 0.15)과 sonnet-worker 30분 시작 기록 훅 적용 후 다음 3일~12/21 브리핑 ⚖️ 줄·data/ai-split 기록으로 두 쪽 5시간 몫 차이 축소·클로드 5시간 한도 멈춤 여부를 함께 검증.",
+          "by": "AI",
+          "at": "2026-12-15T14:31:33+09:00"
         }
       ]
     },
@@ -4303,9 +4308,43 @@
           "text": "대표님 뜻(12/14 03시: 두 통을 같은 비율로) 확인 질문 후 논의 과정에 올려 나누는 규칙을 고친다. 지금 클로드 5시간 89%라 구현은 제미나이 차례",
           "by": "AI",
           "at": "2026-12-15T13:53:42+09:00"
+        },
+        {
+          "text": "12/15 14:30 묶음 1·2 구현 및 단위 시험 26/26 통과(길 안내 2026-12-15-split-five-hour-pace.md, 제미나이 Hydrogen 구현). 훅 수정분 클로드 Opus 검사(12/15 16:10 뒤) 및 실전 확인(test-20261214-13) 후 닫음.",
+          "by": "AI",
+          "at": "2026-12-15T14:31:43+09:00"
         }
       ],
       "movedTo": "2026-12-15-plan-split-five-hour-pace"
+    },
+    {
+      "id": "bug-20261215-5",
+      "kind": "bug",
+      "title": "커밋 전 검사(8분)가 도는 동안 배경 safe-pull이 autostash로 스테이징을 풀어 커밋이 막힘",
+      "detail": "12/15 14:41~14:55 GPI3LM1: git commit의 commit-guard가 npm test(약 8분)를 돌리는 사이 배경 safe-pull이 원격 커밋(df89af6e·7e9430a0)을 받으며 autostash를 돌려 스테이징된 16개 파일이 풀리고 scripts/workflow-map.mjs 수정이 사라져 커밋이 차단됨. commit-guard 실행 중 공용 깃 잠금(git-lock.mjs)을 잡거나 safe-pull이 스테이징·pre-commit 진행 중일 때 건너뛰어야 함.",
+      "stageIds": [
+        "S_REVIEW"
+      ],
+      "createdAt": "2026-12-15T14:56:55+09:00",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "원인: commit-guard(pre-commit)가 git-lock.mjs를 안 잡아 배경 safe-pull과 겹침. 별도 작은 길 안내로 commit-guard 잠금 보유 또는 safe-pull 스테이징 감지 건너뛰기를 추가하고 시험으로 검증 예정(짐작 10~20분).",
+          "by": "AI",
+          "at": "2026-12-15T14:56:55+09:00"
+        },
+        {
+          "text": "2차 재현(12/15 15:05 GPI3LM1): commit-guard가 # pass 2044 / # fail 0 통과 직후, 15:05:29·15:05:42 경쟁 분석 자동 올림(2429bd25·22c8f044)이 HEAD를 옮겨 fatal: cannot lock ref 'HEAD' 발생. pre-commit(commit-guard) 동안 git-lock 보유 또는 owner-write-push/safe-pull이 커밋 진행 중이면 연기하도록 함께 수리 필요.",
+          "by": "AI",
+          "at": "2026-12-15T15:07:54+09:00"
+        }
+      ]
     }
   ],
   "todoComments": {
@@ -6390,6 +6429,22 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": "실측(맨 앞 창 기록)으로 범인 찾기·구현 일꾼·실측 5종·제미나이 검사 지적 2건 반영까지"
+    },
+    {
+      "id": "time-20261215-3",
+      "task": "두 AI 나누기 5시간 몫 맞추기 + 확인 없이 맡기기 막기(묶음 1~3)",
+      "estimateMin": [
+        15,
+        35
+      ],
+      "startedAt": "2026-12-15T14:14:26+09:00",
+      "endedAt": "2026-12-15T14:31:54+09:00",
+      "actualMin": 17,
+      "memoId": "",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
     }
   ],
   "ideaComments": {

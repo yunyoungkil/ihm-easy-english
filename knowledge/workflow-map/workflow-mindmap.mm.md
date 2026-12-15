@@ -5,7 +5,7 @@ markmap:
 ---
 
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
-# 전체 운영 연결 지도 (2026-12-15 13:58 KST)
+# 전체 운영 연결 지도 (2026-12-15 14:31 KST)
 
 ## 🔁 유튜브 영상 루프 (Y1 → Y2 → Y3 → Y3-검수 → Y4 → Y4-검수 → Y5-검수 → Y5 → Y6)
 ### 🧭 시작: 새 편 기획을 시작할 때 · 재료는 매일 새벽 1시 자동 수집
@@ -1158,7 +1158,7 @@ markmap:
   - 메모·아이디어 마감↔논의 과정·지도 5대 판 유기적 자동 연동 및 저장 전 일치 잠금(work-memo.mjs · commit-guard.mjs)
   - 실전 확인 3갈래(real·pending·unit-is-real) 강제 및 서버·훅·루프·실행기 단위시험 단독 완료 차단(checkDecisionVerify)
   - 새 논의 초기 대화 맥락 코멘트 누락 차단(commit-guard.mjs)
-  - 두 통 나누기 규칙(다시 채워지기 전 시간당 남는 몫이 큰 쪽·5시간 80%·주간 예비 25%·검사는 구현 반대 회사·모르면 기본 순서) 시험(ai-split.test.mjs)
+  - 두 통 나누기 규칙(5시간 차이 15%p 이상이면 덜 쓴 쪽·아니면 시간당 남는 몫·5시간 80%·주간 예비 25%·검사는 반대 회사) 및 sonnet-worker 전 30분 맡긴 일 시작 기록 훅 차단 시험(ai-split.test.mjs·agent-concurrency-guard.test.mjs)
   - 제미나이 검사 띄우기: 명령 막기·결과 파일 쓰기 때 검사 도장·첫 줄로 마감·일꾼 밖 파일은 되돌리지 않고 알림만 시험(review-run.test.mjs·model-gate.test.mjs)
   - 제미나이 구현 일꾼: 바꿀 파일만 쓰기·파일 쓰기 때 구현 도장·시험은 띄우는 쪽·고쳐 쓰기 1번 시험(impl-run.test.mjs·model-gate.test.mjs)
   - 14일 주기 위키 정리 도래 확인
@@ -1342,14 +1342,14 @@ markmap:
   - 검사 대화를 메인이 화면 없이 띄우기 — 구현 반대 회사: 클로드 Opus 엑스트라 높음 / 제미나이 Neon XHigh 명령 없이(npm run review-run, 12/14) (`review-run.mjs`)
   - 제미나이 구현 일꾼을 메인이 화면 없이 띄우기 — 명령 없이·바꿀 파일만 쓰기·시험은 띄우는 쪽이 돌리고 고쳐 쓰기 1번(npm run impl-run, 12/14 묶음 2-3) (`impl-run.mjs`)
   - 조사 넘기기 — 제미나이가 파일·기록·웹(--web)을 읽고 정해진 틀(결론·확인한 사실+출처·가설·반대 근거·못 찾은 것)로 요약만 씀, 메인은 대조만(npm run research-run, 12/14) (`research-run.mjs`)
-  - 두 통(클로드·제미나이) 남은 양 읽기·다시 채워지기 전에 버려질 몫이 큰 쪽에 맡기는 규칙(12/14)·맡긴 일 기록(npm run split, 묶음 1) (`ai-split.mjs`)
+  - 두 통(클로드·제미나이) 남은 양 읽기·5시간 몫 차이 15%p 이상이면 덜 쓴 쪽·아니면 주간 버려질 몫 큰 쪽에 맡기는 규칙(12/14·12/15)·맡긴 일 기록(npm run split, 묶음 1) (`ai-split.mjs`)
   - 제미나이 띄우기 약관 문장 매일 확인 — 공식 FAQ에서 사라지면 검사·구현 띄우기 멈춤(묶음 2-4) (`agy-terms-watch.mjs`)
   - 모델·강도 문지기 훅(길 안내 도장·기준 미달 막기·안내판) (`model-gate.mjs`)
   - 답이 끝날 때 브리핑·작업 보고 틀 검사 훅(빠진 것만 한 번 되돌림) (`report-check.mjs`)
   - 제미나이 대화 압축 흔적을 알아채 열린 메모·하던 일 쪽지 다시 넣는 훅(묶음 2-2) (`agy-compact-watch.mjs`)
   - 클로드·제미나이 짝 장부 검사·두 훅 설정 자동 생성·공용 규칙 문서 점검(묶음 1·3) (`ai-pair-ledger.mjs`)
   - 하던 일 쪽지·상대 AI 대화 기록 읽기·넘겨받기(npm run note, 묶음 5) (`work-note.mjs`)
-  - 보조 에이전트 동시 실행 2명 상한 훅(클로드 Agent·제미나이 invoke_subagent, 묶음 2) (`agent-concurrency-guard.mjs`)
+  - 보조 에이전트 동시 실행 2명 상한 + sonnet-worker 전 최근 30분 맡긴 일 시작 기록 확인 훅(클로드 Agent·제미나이 invoke_subagent, 12/15) (`agent-concurrency-guard.mjs`)
 - 끌어오는 데이터 (입력 7 · 출력 3)
   - 입력: 매일 루프 실행 기록(루프 건강 점검) (`daily-loop.json`)
   - 입력: 매일 루프 실행 기록 PC 공유본(다른 PC가 지난 새벽 결과를 봄) (`daily-loop-shared.json`)

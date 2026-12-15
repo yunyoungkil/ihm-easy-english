@@ -21,6 +21,7 @@ export const LEDGER_DIR_REL = 'data/ai-split';
 export const SPLIT_RULES = Object.freeze({
   fiveHourMax: 0.8, // 5시간 창을 이만큼 "넘게" 쓴 쪽은 뺀다(> 0.8)
   weeklyReserve: 0.25, // 주간 남은 양이 이 아래인 쪽은 뺀다. 한쪽이 떨어지면 다른 쪽이 이어받을 예비 몫
+  fiveHourGap: 0.15, // allow-literal: 두 쪽 다 맡길 수 있을 때 5시간 쓴 비율 차이가 이 이상이면 덜 쓴 쪽을 고른다(12/15 논의)
   cacheMaxAgeMs: 10 * 60 * 1000, // 10분 안에 읽은 값은 다시 읽지 않는다
   staleAfterMs: 6 * 60 * 60 * 1000, // 브리핑 줄에서 6시간 넘은 값은 "오래된 값"
   recentDays: 7, // 브리핑 줄 "최근 N일 맡긴 일"
@@ -296,11 +297,28 @@ export function pickEngine({role, tanks, implementer = null, tiers, rules = SPLI
       effort: tier?.minEffort ?? null,
       label: engine ? labelOf(tiers, role, engine) : null,
       wait: false, resumeAt: null, candidates,
+      fiveHourGapPct: null,
       ...extra,
     };
   };
   const ok = states.filter((s) => s.state === 'ok');
   if (ok.length) {
+    if (ok.length > 1) {
+      const fA = tanks?.[ok[0].engine]?.fiveHourUsed;
+      const fB = tanks?.[ok[1].engine]?.fiveHourUsed;
+      if (isNum(fA) && isNum(fB)) {
+        const gapLimit = isNum(rules?.fiveHourGap) ? rules.fiveHourGap : SPLIT_RULES.fiveHourGap;
+        const gap = round4(Math.abs(fA - fB));
+        if (gap >= gapLimit) {
+          const best = fA <= fB ? ok[0] : ok[1];
+          const gapPct = Math.round(gap * 100);
+          return finish(best.engine, {
+            fiveHourGapPct: gapPct,
+            reason: `${roleLabel} → ${ENGINE_LABEL[best.engine]}: ${summary} · 5시간 차이 ${gapPct}%p라 덜 쓴 쪽`,
+          });
+        }
+      }
+    }
     const nowMs = (now instanceof Date ? now : new Date(now)).getTime();
     const rateOf = (s) => {
       const t = tanks?.[s.engine];
@@ -477,9 +495,10 @@ export function splitBriefingLine({projectDir, now = new Date(), tiers, rules = 
     }
     try {
       const pick = pickEngine({role: 'implement', tanks: cache, tiers: usable, rules, now});
+      const gapNote = pick.fiveHourGapPct != null ? `(5시간 차이 ${pick.fiveHourGapPct}%p라 덜 쓴 쪽)` : '';
       text += pick.wait
         ? ` → 둘 다 막힘${pick.resumeAt ? `, ${kstShort(pick.resumeAt)}까지 기다림` : ''}`
-        : (usable ? ` → 새 구현은 ${ENGINE_LABEL[pick.engine]}` : '');
+        : (usable ? ` → 새 구현은 ${ENGINE_LABEL[pick.engine]}${gapNote}` : '');
     } catch { /* 규칙 부분만 뺀다 */ }
   }
   text += ` · ${ledgerText}`;

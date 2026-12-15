@@ -1,0 +1,29 @@
+{
+  "slip": "2026-12-15-split-five-hour-pace.md",
+  "stamps": [
+    {
+      "role": "design",
+      "step": "ready",
+      "app": "gemini",
+      "family": "neon",
+      "effort": "xhigh",
+      "model": "gemini-4-neon-xhigh",
+      "session": "32637a98-0756-4617-b1e6-ecd6cb5305c8",
+      "at": "2026-12-15T05:19:35.779Z",
+      "via": "gemini-hook"
+    },
+    {
+      "role": "implement",
+      "step": "start",
+      "app": "gemini",
+      "family": "hydrogen",
+      "effort": "high",
+      "model": "gemini-4-hydrogen-high",
+      "session": "d77463a6-a3b8-470d-b013-87e86f76db74",
+      "at": "2026-12-15T05:21:17.994Z",
+      "via": "gemini-hook"
+    }
+  ],
+  "review": null,
+  "closed": null
+}

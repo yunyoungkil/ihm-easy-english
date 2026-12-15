@@ -116,8 +116,9 @@ test('pickEngine 표: 실측·여유·동점·경계·검사 반대쪽·둘 다 
   assert.equal(pickEngine({role: 'research', tanks: {claude: tank(0.4, 0.2), gemini: tank(0.4, 0.2)}, tiers}).engine, 'gemini');
   // ④ 클로드 5시간 0.85 → 빠짐
   assert.equal(pickEngine({role: 'implement', tanks: {claude: tank(0.1, 0.85), gemini: tank(0.6, 0.1)}, tiers}).engine, 'gemini');
-  // ⑤ 경계: 5시간 정확히 0.8 → 안 빠짐, 주간 정확히 0.75 → 안 빠짐
-  assert.equal(pickEngine({role: 'implement', tanks: {claude: tank(0.1, 0.8), gemini: tank(0.5, 0.1)}, tiers}).engine, 'claude');
+  // ⑤ 경계: 5시간 정확히 0.8 → 안 빠짐(5시간 차이 10%p < 15%p면 주간 낮은 쪽), 주간 정확히 0.75 → 안 빠짐
+  assert.equal(pickEngine({role: 'implement', tanks: {claude: tank(0.1, 0.8), gemini: tank(0.5, 0.7)}, tiers}).engine, 'claude');
+  assert.equal(pickEngine({role: 'implement', tanks: {claude: tank(0.1, 0.8), gemini: tank(0.5, 0.1)}, tiers}).engine, 'gemini');
   assert.equal(pickEngine({role: 'implement', tanks: {claude: tank(0.75, 0.1), gemini: tank(0.9, 0.1)}, tiers}).engine, 'claude');
   // ⑥ 검사 · 구현자 클로드 → 후보는 제미나이뿐, 막히면 클로드로 안 내려가고 기다림
   const r6 = pickEngine({role: 'review', implementer: 'claude', tanks: REAL, tiers});
@@ -176,9 +177,9 @@ test('pickEngine 표: 실측·여유·동점·경계·검사 반대쪽·둘 다 
 test('pickEngine(시간당 남는 몫): 다시 채워지기 전에 버려질 몫이 큰 쪽을 먼저 고른다', () => {
   const now = new Date('2026-12-14T10:00:00.000Z');
   const inHours = (h) => new Date(now.getTime() + h * 3600000).toISOString();
-  // (가) 12/14 실측 꼴: 클로드 weekUsed 0.42·9시간 뒤·5시간 0.5, 제미나이 0.14·6일 뒤·0.06 → 구현·조사 모두 클로드
+  // (가) 12/14 실측 꼴(5시간 차이 9%p < 15%p): 클로드 weekUsed 0.42·9시간 뒤·5시간 0.15, 제미나이 0.14·6일 뒤·0.06 → 구현·조사 모두 클로드
   const real1214 = {
-    claude: tank(0.42, 0.5, {weekResetsAt: inHours(9)}),
+    claude: tank(0.42, 0.15, {weekResetsAt: inHours(9)}),
     gemini: tank(0.14, 0.06, {weekResetsAt: inHours(6 * 24)}),
   };
   const imp = pickEngine({role: 'implement', tanks: real1214, tiers, now});
@@ -190,7 +191,7 @@ test('pickEngine(시간당 남는 몫): 다시 채워지기 전에 버려질 몫
 
   // (나) 한쪽에 weekResetsAt이 없으면 옛 규칙(주간 낮은 쪽)이고 시간당 남는 몫 문구가 붙지 않는다
   const missingReset = {
-    claude: tank(0.42, 0.5, {weekResetsAt: inHours(9)}),
+    claude: tank(0.42, 0.15, {weekResetsAt: inHours(9)}),
     gemini: tank(0.14, 0.06),
   };
   const fallback = pickEngine({role: 'implement', tanks: missingReset, tiers, now});
@@ -234,6 +235,87 @@ test('pickEngine(시간당 남는 몫): 다시 채워지기 전에 버려질 몫
   });
   assert.equal(underOneHour.engine, 'claude');
   assert.match(underOneHour.reason, /클로드 50\.0% · 제미나이 45\.0%/);
+});
+
+test('pickEngine(5시간 몫 맞추기 · 12/15 논의) 및 splitBriefingLine 문구', async () => {
+  assert.equal(SPLIT_RULES.fiveHourGap, 0.15);
+
+  // 차이 정확히 15%p → 주간이 더 낮아도 5시간 덜 쓴 쪽을 고른다
+  const gap15 = pickEngine({
+    role: 'implement',
+    tanks: {claude: tank(0.1, 0.25), gemini: tank(0.5, 0.10)},
+    tiers,
+  });
+  assert.equal(gap15.engine, 'gemini');
+  assert.equal(gap15.fiveHourGapPct, 15);
+  assert.match(gap15.reason, /5시간 차이 15%p라 덜 쓴 쪽/);
+
+  // 차이 14%p(< 15%p) → 주간 낮은 쪽 규칙으로 넘어가고 fiveHourGapPct는 null
+  const gap14 = pickEngine({
+    role: 'implement',
+    tanks: {claude: tank(0.1, 0.24), gemini: tank(0.5, 0.10)},
+    tiers,
+  });
+  assert.equal(gap14.engine, 'claude');
+  assert.equal(gap14.fiveHourGapPct, null);
+  assert.ok(!gap14.reason.includes('5시간 차이'));
+
+  // 한쪽 fiveHourUsed가 null이면 0으로 채우지 않고 기존 주간 규칙으로 폴백
+  const nullClaude = pickEngine({
+    role: 'implement',
+    tanks: {claude: tank(0.1, null), gemini: tank(0.5, 0)},
+    tiers,
+  });
+  assert.equal(nullClaude.engine, 'claude');
+  assert.equal(nullClaude.fiveHourGapPct, null);
+  assert.ok(!nullClaude.reason.includes('5시간 차이'));
+
+  const nullGemini = pickEngine({
+    role: 'implement',
+    tanks: {claude: tank(0.5, 0), gemini: tank(0.1, null)},
+    tiers,
+  });
+  assert.equal(nullGemini.engine, 'gemini');
+  assert.equal(nullGemini.fiveHourGapPct, null);
+  assert.ok(!nullGemini.reason.includes('5시간 차이'));
+
+  // 검사(role: 'review')는 5시간 차이가 50%p여도 구현 반대 회사 강제 유지
+  const reviewPick = pickEngine({
+    role: 'review',
+    implementer: 'claude',
+    tanks: {claude: tank(0.1, 0), gemini: tank(0.1, 0.5)},
+    tiers,
+  });
+  assert.equal(reviewPick.engine, 'gemini');
+  assert.equal(reviewPick.fiveHourGapPct, null);
+
+  // 12/15 11:46 실제 기록 다시 돌리기: 클로드 주간 4%·5시간 27% vs 제미나이 주간 41%·5시간 0% → 제미나이
+  const realNow = new Date('2026-12-15T02:46:42.971Z');
+  const realClaude = tank(0.04, 0.27, {weekResetsAt: '2026-12-22T01:00:00.000Z'});
+  const realGemini = tank(0.41, 0, {weekResetsAt: '2026-12-20T11:42:28.000Z'});
+  const realPick = pickEngine({
+    role: 'implement',
+    tanks: {claude: realClaude, gemini: realGemini},
+    tiers,
+    now: realNow,
+  });
+  assert.equal(realPick.engine, 'gemini');
+  assert.equal(realPick.fiveHourGapPct, 27);
+  assert.match(realPick.reason, /5시간 차이 27%p라 덜 쓴 쪽/);
+
+  // splitBriefingLine에도 5시간 차이 문구가 붙는다(차이 15%p 미만이면 안 붙음)
+  await withTmp(async (dir) => {
+    const readAt = new Date(realNow.getTime() - 60000);
+    updateTankCache(dir, 'claude', realClaude, readAt);
+    updateTankCache(dir, 'gemini', realGemini, readAt);
+    const line = splitBriefingLine({projectDir: dir, now: realNow, tiers});
+    assert.ok(line.includes('→ 새 구현은 제미나이(5시간 차이 27%p라 덜 쓴 쪽)'), line);
+
+    updateTankCache(dir, 'claude', tank(0.1, 0.24), readAt);
+    updateTankCache(dir, 'gemini', tank(0.5, 0.10), readAt);
+    const normalLine = splitBriefingLine({projectDir: dir, now: realNow, tiers});
+    assert.ok(normalLine.includes('→ 새 구현은 클로드') && !normalLine.includes('5시간 차이'), normalLine);
+  });
 });
 
 test('readTanks: 10분 저장소·force·읽기가 던져도 그쪽만 모름', async () => {

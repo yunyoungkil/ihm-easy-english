@@ -8,8 +8,51 @@
 import { closeSync, fstatSync, openSync, readFileSync, readSync, statSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { loadLedger } from './ai-split.mjs';
+
+const REPO_DIR = dirname(dirname(fileURLToPath(import.meta.url)));
 
 export const MAX_CONCURRENT_AGENTS = 2;
+export const SPLIT_RECORD_WINDOW_MS = 30 * 60 * 1000; // allow-literal: sonnet-worker 호출 전 최근 30분 맡긴 일 시작 기록 유효 창
+const FUTURE_SKEW_MS = 60 * 1000; // allow-literal: PC 시계 미세 오차 1분 허용
+
+/**
+ * sonnet-worker를 부르기 전 최근 30분 안의 진행 중 맡긴 일 시작 기록(구현·클로드)이 있는지 확인한다.
+ * 규칙을 확인하지 않고 바로 sonnet-worker를 부르는 사고를 막기 위한 가드(2026-12-15 두 AI 나누기 묶음 2).
+ * 통과하면 null, 막아야 하면 안내 문장을 돌려준다.
+ */
+export function checkSonnetSplitRecord({
+  toolInput,
+  projectDir = REPO_DIR,
+  now = Date.now(),
+  windowMs = SPLIT_RECORD_WINDOW_MS,
+  loadLedgerImpl = loadLedger,
+} = {}) {
+  if (toolInput?.subagent_type !== 'sonnet-worker') return null;
+  let ledger;
+  try {
+    ledger = loadLedgerImpl(projectDir);
+  } catch {
+    ledger = [];
+  }
+  const rows = Array.isArray(ledger) ? ledger : [];
+  const hasValid = rows.some((e) => {
+    if (!e || e.end) return false;
+    const s = e.start;
+    if (!s || s.role !== 'implement' || s.engine !== 'claude') return false;
+    if (s.override && !String(s.why ?? '').trim()) return false;
+    const startMs = Date.parse(s.at);
+    if (!Number.isFinite(startMs)) return false;
+    return now - startMs <= windowMs && startMs - now <= FUTURE_SKEW_MS;
+  });
+  if (hasValid) return null;
+  return [
+    'sonnet-worker를 부르기 전에 최근 30분 안의 맡긴 일 시작 기록(구현·클로드)이 없습니다(2026-12-15 두 AI 나누기 규칙).',
+    '먼저 규칙을 확인하고 시작 기록을 남기세요: npm run split -- start --role=implement --task="할 일"',
+    '규칙이 제미나이를 골랐을 때는 이유를 함께 적어야 클로드로 덮어쓸 수 있습니다: --engine=claude --why="이유"',
+  ].join('\n');
+}
 
 /** transcript 줄들에서 결과가 아직 없는 Agent 호출 id 목록을 돌려준다. */
 export function pendingAgentCalls(lines) {
@@ -149,12 +192,22 @@ async function main() {
     if (out) process.stdout.write(`${out}\n`);
     return;
   }
-  if (input.tool_name !== 'Agent' || !input.transcript_path) return;
-  let lines;
-  try { lines = readFileSync(input.transcript_path, 'utf8').split('\n').filter(Boolean); } catch { return; }
-  const reason = checkAgentLimit(lines, input.tool_use_id);
-  if (reason) {
-    process.stderr.write(reason + '\n');
+  if (input.tool_name !== 'Agent') return;
+  if (input.transcript_path) {
+    let lines = null;
+    try { lines = readFileSync(input.transcript_path, 'utf8').split('\n').filter(Boolean); } catch { lines = null; }
+    if (lines) {
+      const reason = checkAgentLimit(lines, input.tool_use_id);
+      if (reason) {
+        process.stderr.write(reason + '\n');
+        process.exit(2);
+      }
+    }
+  }
+  const projectDir = process.env.CLAUDE_PROJECT_DIR || input.cwd || REPO_DIR;
+  const splitReason = checkSonnetSplitRecord({toolInput: input.tool_input, projectDir});
+  if (splitReason) {
+    process.stderr.write(splitReason + '\n');
     process.exit(2);
   }
 }

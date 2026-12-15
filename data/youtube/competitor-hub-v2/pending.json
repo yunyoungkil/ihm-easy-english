@@ -2,16 +2,6 @@
   "version": 1,
   "items": [
     {
-      "videoId": "HsO2Oi6QBvI",
-      "multiplier": 2,
-      "capped": false,
-      "sourceTag": "조사탭-롱폼-최근",
-      "query": "",
-      "addedAt": "2026-12-15T03:09:52.575Z",
-      "attempts": 0,
-      "lastReason": ""
-    },
-    {
       "videoId": "iAYavCeLTEo",
       "multiplier": 2,
       "capped": false,

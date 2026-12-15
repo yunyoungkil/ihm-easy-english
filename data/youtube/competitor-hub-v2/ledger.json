@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T16:12:16.861Z",
+  "updatedAt": "2026-12-15T03:29:28.217Z",
   "entries": {
     "1Xhbp1MlHtQ": {
       "status": "analyzed",
@@ -59,6 +59,16 @@
       "outlierRatio": 63.35,
       "adTier": "clean",
       "analyzedAt": "2026-12-14T16:03:12.128Z"
+    },
+    "z0hOckehL3A": {
+      "status": "excluded-non-edu",
+      "format": "쇼츠",
+      "reason": "성인 영어 소리 교육이 아닌 예능·아이돌·클립 추정",
+      "checkedAt": "2026-12-15T03:29:28.217Z",
+      "trendMaterial": true,
+      "title": "커피 주문부터 다른 영국인vs.미국인 ㅋㅋㅋㅋ",
+      "channelTitle": "브릿센트 x 영국영어",
+      "viewCount": 873208
     }
   },
   "channelDefense": {
@@ -78,7 +88,7 @@
           "at": "2026-11-18T11:00:35Z"
         }
       ],
-      "updatedAt": "2026-12-14T16:12:16.861Z"
+      "updatedAt": "2026-12-15T02:24:09.242Z"
     },
     "UCR8fzJ6zX3HeC2n-agUtyzg": {
       "channelId": "UCR8fzJ6zX3HeC2n-agUtyzg",
@@ -96,7 +106,7 @@
           "at": "2026-11-18T11:00:35Z"
         }
       ],
-      "updatedAt": "2026-12-14T16:12:16.861Z"
+      "updatedAt": "2026-12-15T02:24:09.242Z"
     },
     "UCE7K7KI2DVAUxleiclgFukA": {
       "channelId": "UCE7K7KI2DVAUxleiclgFukA",
@@ -114,11 +124,11 @@
           "at": "2026-11-18T11:00:35Z"
         }
       ],
-      "updatedAt": "2026-12-14T16:12:16.861Z"
+      "updatedAt": "2026-12-15T02:24:09.242Z"
     }
   },
   "outcomeFeedbackSummary": {
-    "updatedAt": "2026-12-14T16:12:16.861Z",
+    "updatedAt": "2026-12-15T02:24:09.242Z",
     "recordedCount": 28,
     "counts": {
       "record_only": 13,

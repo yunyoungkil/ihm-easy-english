@@ -2,16 +2,6 @@
   "version": 1,
   "items": [
     {
-      "videoId": "z0hOckehL3A",
-      "multiplier": 100,
-      "capped": true,
-      "sourceTag": "조사탭-쇼츠-실적우수",
-      "query": "",
-      "addedAt": "2026-12-15T03:09:52.585Z",
-      "attempts": 0,
-      "lastReason": ""
-    },
-    {
       "videoId": "E3t-Cmw5Eqw",
       "multiplier": 58,
       "capped": false,

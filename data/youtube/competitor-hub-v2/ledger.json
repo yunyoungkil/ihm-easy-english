@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T05:34:25.272Z",
+  "updatedAt": "2026-12-15T06:03:22.500Z",
   "entries": {
     "1Xhbp1MlHtQ": {
       "status": "analyzed",
@@ -109,6 +109,16 @@
       "title": "미국 억양 잘 따라하는 영국인도 힘들어 한다는 그 단어",
       "channelTitle": "더잉클 the.eng.club_",
       "viewCount": 27242
+    },
+    "wm-X5p1edFc": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-키워드",
+      "studioFoldsHint": 13,
+      "matchedKeyword": "",
+      "outlierRatio": 13,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-15T06:03:22.500Z"
     }
   },
   "channelDefense": {

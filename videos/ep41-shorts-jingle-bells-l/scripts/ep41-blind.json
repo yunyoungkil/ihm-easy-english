@@ -1,0 +1,22 @@
+{
+  "reviewedAt": "2026-12-15",
+  "reviewerModel": "Gemini 4 Neon (XHigh)",
+  "reviewContext": "안티그래비티 분리 백지 눈 서브에이전트(self, 초안 문맥 없음)",
+  "checks": {
+    "mobileTitleOk": true,
+    "thumbOneSecOk": true,
+    "synergyOk": true,
+    "openingOneMinOk": true,
+    "antiSlopVoiceOk": true,
+    "midVisualLearningOk": true,
+    "thumbCraftOk": true
+  },
+  "findings": [
+    "[1차 지적→수정 확인 · openingOneMinOk] 0초 선스포일러('우'로 들려요 / 베우즈)를 제거해 상단 훅을 \"징글벨, / '벨스' 아니에요\", 컷 0 하단 띠를 \"방금 어떻게 들리셨나요?\"로 교체했고, 컷 1 손글씨를 \"이렇게?\"로 줄여 하단 띠 중복 및 cutPlan.motion 불일치 해소(cut-00·cut-01 실물 확인).",
+    "[1차 지적→수정 확인 · mobileTitleOk·thumbOneSecOk·synergyOk] 1안 제목의 정답 스포일러('베우즈')와 '의' 조사를 제거(\"캐럴 징글벨 속 L, 따라 부르던 소리랑 완전 딴판입니다\")하고, B안 상단 \"징글벨이랑 같은 소리\" 띠와 2안 제목 연결로 0초 약속을 맞췄으며, C안+3안 문구 중복과 '가사 숨김' 초반 충돌을 \"크리스마스 귀 테스트 / L, 몇 번 들려요? / Jingle bells ♪ ? 번\" 및 \"징글벨 한 줄에 숨은 L 소리\"로 해소(thumb-B·C, 200px 비교 시트 확인).",
+    "[1차 지적→수정 확인 · antiSlopVoiceOk] 3컷에 \"혀끝만이 아니라\" 전제를 세우고 5~9컷을 \"받침 자리 L\" 하나로 통일했으며 12컷 \"벨즈 둘\" 자가모순을 \"베우즈 둘\"로 일치. 설명('받침 자리에 오는 L')·고정 댓글('한 단어마다 소리는 한 번만 셉니다', 'light랑')의 글말 조사·숫자 모순 제거. check-narration-naturalness(이슈 0)·slop-rewrite(S1/S2/S3·취향 0) 통과.",
+    "[1차 지적→수정 확인 · midVisualLearningOk] cut-03-tongue.jpg ① 핀을 윗니 뒤 혀끝 접촉점으로 옮겨 아랫니 관통을 곡선 우회로 해소했고, cut-06·cut-09에서 '받침 L'·'미(우)크→미역'·황동 물결선을 실물 카드와 motion에 일치시켰으며, cut-12-answer.jpg 'LL도 소리 한 번!'(Outfit LL)으로 숫자 11 오독을 없앰.",
+    "[1차 참고→보완 확인 · thumbCraftOk] C안 42px 작은 배지 제거 및 방울 1.24배 좌측 클로즈업으로 200px 컬러·흑백 시인성과 A와의 구도 차이를 보강했고, A안 craft의 English with Lucy 출처 설명(제목 금지형+썸네일 단어 카드)을 정확히 정리함."
+  ],
+  "verdict": "pass"
+}

@@ -221,6 +221,7 @@ function makeFixtureRepo() {
 test('1) 실제 증거 역순 판정: 시트가 approved에 멈춰 있어도 예약·공개·7일 정산이 우선한다', () => {
   assert.equal(resolveYoutubeStage({sheet: {status: 'approved'}, pkgStatus: {status: 'scheduled'}}).state, 'scheduled');
   assert.equal(resolveYoutubeStage({sheet: {status: 'approved'}, ledgerRow: {results: {ready: false}}}).state, 'published');
+  assert.deepEqual(resolveYoutubeStage({sheet: {status: 'archived'}}), {state: 'dropped', subStage: '시트 보관(비교 자료)'});
   assert.equal(resolveYoutubeStage({sheet: {status: 'approved'}, ledgerRow: {results: {ready: true}}}).subStage, '7일 정산 완료');
   assert.equal(resolveYoutubeStage({sheet: {status: 'draft'}, blockers: ['clickWhy 누락']}).state, 'approval');
   assert.equal(resolveYoutubeStage({pitch: {decision: 'killed'}}).state, 'dropped');

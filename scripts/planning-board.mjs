@@ -243,6 +243,9 @@ export function resolveYoutubeStage({
   if (hasRenderApproval) {
     return {state: 'in_progress', subStage: '렌더 승인 완료'};
   }
+  if (sheet && String(sheet.status || '').toLowerCase() === 'archived') {
+    return {state: 'dropped', subStage: '시트 보관(비교 자료)'}; // 12/15 대표님: 실패한 시험 시트는 지우지 않고 보관
+  }
   if (sheet && (String(sheet.status || '').toLowerCase() === 'approved' || Boolean(sheet.approvedAt))) {
     return {state: 'in_progress', subStage: '시트 승인 · 제작 중'};
   }

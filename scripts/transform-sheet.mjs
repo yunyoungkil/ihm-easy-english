@@ -669,7 +669,8 @@ export function plan3Problems(sheet, {imageExists = null} = {}) {
   if (isSloganV4(sheet)) return [];
   return shortsPlanProblems(sheet, {planKey: 'cutPlan3', label: '3안', imageExists});
 }
-export const STATUSES = Object.freeze(['draft', 'approved', 'published']);
+// archived: 실패한 시험 시트를 지우지 않고 비교 자료로 보관(12/15 대표님). 제작·업로드는 approved만 통과하므로 막힌다.
+export const STATUSES = Object.freeze(['draft', 'approved', 'published', 'archived']);
 
 const projectDir = dirname(dirname(fileURLToPath(import.meta.url)));
 export const sheetsDir = join(projectDir, 'data', 'youtube', 'transform-sheets');

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T16:35:07.692Z",
+  "updatedAt": "2026-12-15T17:45:00.626Z",
   "entries": {
     "1Xhbp1MlHtQ": {
       "status": "analyzed",
@@ -2098,6 +2098,16 @@
       "outlierRatio": 2,
       "adTier": "clean",
       "analyzedAt": "2026-12-15T16:35:07.692Z"
+    },
+    "iAYavCeLTEo": {
+      "status": "analyzed",
+      "format": "롱폼",
+      "sourceTag": "조사탭-롱폼-최근",
+      "studioFoldsHint": 2,
+      "matchedKeyword": "",
+      "outlierRatio": 2,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-15T17:45:00.626Z"
     }
   },
   "channelDefense": {

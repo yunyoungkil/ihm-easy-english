@@ -1,0 +1,202 @@
+{
+  "videoId": "iAYavCeLTEo",
+  "matchedKeyword": "",
+  "sourceTag": "조사탭-롱폼-최근",
+  "analysisModels": [
+    "gemini-4-hydrogen-high"
+  ],
+  "transcriptSource": "youtube",
+  "collectedVia": [
+    "인사이트 조사탭"
+  ],
+  "studioFoldsHint": 2,
+  "format": "롱폼",
+  "title": "영어는 이게 전부입니다 l 이거 하나만 외우면 영어의 80%가 해결되요",
+  "channelId": "UCQukypXvEdUA9USw0dlCmTA",
+  "channelTitle": "마리쌤의 마리되는영어",
+  "publishedAt": "2026-11-29T11:15:09Z",
+  "durationSec": 3039,
+  "stats": {
+    "viewCount": 109165,
+    "likeCount": 1832,
+    "commentCount": 21
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-15T17:45:00.626Z",
+    "outlierRatio": 2,
+    "ratioDenominator": 79267,
+    "ratioPeerCount": 14,
+    "ratioStatus": "ok",
+    "ratioReason": null,
+    "ratioSource": "유튜브 스튜디오",
+    "computedRatio": 1.38
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 15,
+    "keptCount": 2,
+    "droppedByRule": {
+      "ownerOrLink": 1,
+      "praiseOrEmoji": 5,
+      "commercialInquiry": 0,
+      "techComplaint": 0,
+      "tooShort": 7
+    }
+  },
+  "quoteVerification": {
+    "total": 29,
+    "verified": 29,
+    "dropped": 0,
+    "passRate": 100
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "본질 단언형('전부입니다')과 최소 노력·최대 효용 수치 약속('하나만 외우면 80% 해결')을 구분자('l')로 결합한 파레토형 후크",
+        "why": "방대한 영어 공부량에 지친 시청자에게 '단 하나'라는 낮은 진입 장벽을 제시하고, '80% 해결'이라는 구체적 수치와 '전부'라는 확언으로 즉각적인 효능감 및 놓치기 싫은 심리를 동시에 자극한다.",
+        "quote": "영어는 이게 전부입니다 l 이거 하나만 외우면 영어의 80%가 해결되요"
+      },
+      "descriptionPattern": {
+        "structure": "최상단 복습 CTA 링크(bit.ly) -> 오프닝 및 10개 핵심 동사(have~take) 타임스탬프 목차(총 11개 구간) -> 해시태그 2개 -> 최하단 BGM 출처 표기",
+        "tags": [
+          "#영어회화",
+          "#마리되는영어"
+        ],
+        "quote": "바로 복습해보기 https://bit.ly/4trrukv 00:00 딱 하나만 외우세요"
+      },
+      "synergy": "제목에서 '이거 하나만 외우면 80% 해결'이라는 압축 약속으로 클릭을 이끈 뒤, 설명란에서 3039초 롱폼을 10개 핵심 동사 타임스탬프와 최상단 복습 링크로 구조화해 장시간 시청의 심리적 장벽을 실용적 학습 도구로 전환한다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "일상적인 한국어 문장을 바로 영작해 보자고 질문하며 시청자의 말하기 욕구를 즉각 자극하는 도입 훅",
+        "quote": "다음 문장을 영어로 해볼까요? 나는 병원에 가야 해. 나는 출근해야 할 것 같다."
+      },
+      "curiosityOpenClose": {
+        "what": "학습자들이 가장 궁금해하는 질문으로 호기심을 연 뒤, '동사 하나만 알면 쉬워진다'는 핵심 원리로 즉시 해소함",
+        "quote": "제가 영어를 가르치면 한국 분들이 많이 물어보는 질문 중 하나가 어떻게 하면 영어를 빨리 배울 su 있을까 인데요. 여러 가지가 있겠지만 정말 중요한 딱 한 가지만 알려드리면 영어는 바로 동사의 원어라서 동사 하나만 알면 영어가 쉬워진답니다."
+      },
+      "causality": {
+        "what": "동사의 중요성을 원인으로 제시하고 하나의 동사에서 다양한 문장으로 확장되는 결과를 인과적으로 연결함",
+        "quote": "이렇게 영어는 동사가 정말 중요해서 동사 딱 하나만 알고 있어도 다양한 문장으로 확장할 수 있게 됩니다."
+      },
+      "openLoops": [
+        {
+          "what": "단 하나의 핵심 비결과 앞으로 이어질 강의를 예고해 초반 이탈을 방지하는 루프",
+          "quote": "이거 딱 하나만 기억해 주세요. 원어민 마리쌤이 쉽고 바르게 말이 되는 영어로 안내할게요."
+        },
+        {
+          "what": "동사 열 가지를 통해 각각 열 문장으로 확장할 것이라는 전체 강의 로드맵 제시",
+          "quote": "그래서 이번 시간에는 동사 하나로 열 문장으로 확장할 수 있도록 동사 열 가지를 알아볼 텐데요."
+        },
+        {
+          "what": "앞선 동사 학습이 끝난 뒤 새로운 동사 파트를 열어 시청 지속을 유도함",
+          "quote": "그럼 이번에는 동사 see에 대해서 알아볼게요."
+        },
+        {
+          "what": "다음 핵심 동사 주제를 예고해 다음 구간으로 자연스럽게 시선을 붙잡음",
+          "quote": "그럼 이번에는 보내다 send에 대해서 알아보도록 할게요."
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "단순 현재형 패턴에서 난이도를 올려 추측 표현으로 문장 구조를 변주함",
+          "quote": "그럼 이번에는 조금 더 난이도를 올려서 나는 출근할 것 같다 를 해볼까요?"
+        },
+        {
+          "what": "평서문 확장 연습에서 의문문 패턴으로 문장 형태를 전환함",
+          "quote": "그럼 이번에는 질문을 해 볼 텐데요. 너는 출근하니? 이 문장을 어떻게 만들 수 있을까요?"
+        },
+        {
+          "what": "강사 주도 설명에서 시청자가 보기를 보고 직접 문장을 만들어 보는 자가 연습으로 전환함",
+          "quote": "그럼 보기에 있는 표현들을 가지고 스스로 문장을 한번 만들어 나는 은행에 갈거야. 나는 교회에 가야 해. 나는 마트에 갈 것 같다."
+        },
+        {
+          "what": "긍정 문장 중심의 흐름에서 부정 표현 규칙으로 문법 패턴을 변주함",
+          "quote": "그런데 여기서 부정의 표현을 쓰고 싶다면 다음에 를 넣어 주면 됩니다."
+        }
+      ],
+      "viewerActions": [
+        {
+          "what": "추가 학습 자료 확인을 위해 댓글 링크 클릭을 직접적으로 유도함",
+          "quote": "좀 더 많은 자료들을 원하시는 분들은 댓글에 있는 링크를 클릭해 주시기를 바랄게요."
+        },
+        {
+          "what": "운영 중인 영어 학습 앱 및 참고 링크 확인을 위해 댓글 링크 참조를 안내함",
+          "quote": "제가 한국어를 배울 때처럼 재미있게 공부하기를 원하시는 분들은 댓글에 있는 링크를 참고해 주시고요."
+        },
+        {
+          "what": "영상 후반부에 더 많은 예문 확인을 위한 댓글 링크 클릭을 재차 유도함",
+          "quote": "이렇게 와치 동사 하나로도 쉽고 다양하게 문장을 만들 수 있기 때문에 좀 더 많은 표현들을 보기를 원하시는 분들은 댓글에 있는 링크를 클릭해 주시기를 바랄게요."
+        }
+      ],
+      "evidenceOrAnalogy": {
+        "what": "goose(거위)와 bumps(튀어나온 부분)의 시각적 비유·어원 풀이를 통해 goosebumps의 의미를 직관적으로 납득시킴",
+        "quote": "소름은 영어로 goosebumps라고 하는데요. goose는 거위 bumps는 튀어나온 부분을 의미해요."
+      },
+      "speechAndPacing": {
+        "what": "질문 던지기–짧은 영어 예문 제시–부드러운 격려('~해볼까요?', '아주 쉽지요?')가 이어지는 경어체 문답 리듬",
+        "quote": "그럼 나는 출근한다. 이거를 영어로 해볼까요? I go to work. 아주 쉽지요?"
+      },
+      "endingPayoff": {
+        "what": "반복 연습을 통해 단계적으로 문장이 한눈에 들어오며 영어가 재미있어진다는 서두의 핵심 메시지를 최종 회수함",
+        "quote": "우리가 계속 반복적으로 연습하다 보니까 이제 한 눈에 들어오게 되는데요. 이렇게 단계를 밟으며 영어를 공부할 때 영어의 재미가 있게 됩니다."
+      }
+    },
+    "comments": {
+      "resonated": [
+        {
+          "point": "완전 무료로 제공되는 오늘 강의에 대한 높은 만족감과 감사",
+          "quote": "Today's lecture completely for free. Thank you!"
+        },
+        {
+          "point": "미래 시제(be going to, will)를 자신의 내일 일정에 적용해 직접 영작해보는 적극적인 학습 참여",
+          "quote": "I'm going to go to skiing tomorrow.. When I wake up in the morning, I get to ready ski equipments in the car and hve breakfast. It's the first day skiing in thi"
+        }
+      ],
+      "painPoints": [
+        {
+          "pain": "영작 실습 중 불필요한 전치사 삽입(go to skiing), 표현 결합 오류(get to ready), 불가산명사 복수화(ski equipments), 관사·수 일치 누락(piano and guitar lesson at music academy) 등 실제 문장 산출 과정의 막힘",
+          "quote": "I'm going to go to skiing tomorrow.. When I wake up in the morning, I get to ready ski equipments in the car and hve breakfast. It's the first day skiing in thi"
+        }
+      ],
+      "unanswered": [],
+      "rawVocabulary": [
+        {
+          "word": "go to skiing",
+          "quote": "I'm going to go to skiing tomorrow.."
+        },
+        {
+          "word": "get to ready ski equipments",
+          "quote": "When I wake up in the morning, I get to ready ski equipments in the car and hve breakfast."
+        },
+        {
+          "word": "warm up training",
+          "quote": "I think I'm going to have some warm up training."
+        },
+        {
+          "word": "piano and guitar lesson at music academy",
+          "quote": "In the afternoon, I will have piano and guitar lesson at music academy."
+        },
+        {
+          "word": "completely for free",
+          "quote": "Today's lecture completely for free. Thank you!"
+        }
+      ],
+      "sceneToCommentLinks": [
+        {
+          "cause": "영어 강의를 별도 비용 없이 무료로 공개한 영상 제공 방식",
+          "reaction": "오늘 강의가 완전 무료라는 점에 감사 인사를 남김",
+          "quote": "Today's lecture completely for free. Thank you!"
+        },
+        {
+          "cause": "미래 계획 표현(be going to / will)을 다루거나 작문 연습을 유도한 강의 내용(댓글 문장 패턴 기반 추정)",
+          "reaction": "내일 스키와 음악 학원 일정을 주제로 배운 시제 표현을 활용해 직접 영어 단락을 작성함",
+          "quote": "I'm going to go to skiing tomorrow.. When I wake up in the morning, I get to ready ski equipments in the car and hve breakfast. It's the first day skiing in thi"
+        }
+      ]
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-15T17:45:00.626Z"
+}

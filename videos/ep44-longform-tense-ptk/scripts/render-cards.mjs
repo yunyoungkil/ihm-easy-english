@@ -89,48 +89,12 @@ const lockBracketSvg = (width = 80, height = 64, color = RED) => `
   <path d="M34 28 V21 C34 17.5 36.7 15 40 15 C43.3 15 46 17.5 46 21 V28" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>
 </svg>`;
 
-const lipsProfileSvg = (size = 128, color = INK) => `
-<svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" style="flex-shrink:0;display:block">
-  <path d="M26 14 Q48 16 62 24 L84 42 Q88 47 78 51 L73 55 Q88 57 90 63 Q89 67 80 68 L75 69 L80 71 Q90 73 89 79 Q87 84 74 85 Q70 88 76 94 Q80 100 68 104 L42 110 Q16 96 14 62 Q14 28 26 14 Z" fill="#FBEAD8" stroke="${color}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M66 45 Q71 42 75 46" stroke="${color}" stroke-width="3" stroke-linecap="round"/>
-  <path d="M73 55 Q88 57 90 63 Q89 67 75 68 Q68 62 73 55 Z" fill="#F299A0" stroke="${color}" stroke-width="3.5" stroke-linejoin="round"/>
-  <path d="M75 70 Q90 73 89 79 Q87 84 74 85 Q68 78 75 70 Z" fill="#F299A0" stroke="${color}" stroke-width="3.5" stroke-linejoin="round"/>
-  <ellipse cx="78" cy="69" rx="5" ry="2.5" fill="${color}"/>
-</svg>`;
-
-const tissueDiagramSvg = (mode /* 'flutter' | 'still' */) => {
-  const fingersClip = `
-    <path d="M264 4 C272 16 278 24 286 28 C292 31 297 27 295 19 C293 11 287 6 283 4" fill="#FBEAD8" stroke="${INK}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M316 4 C309 16 303 24 296 28 C292 30 289 27 291 20 C293 13 298 7 302 4" fill="#FBEAD8" stroke="${INK}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="282" y="23" width="16" height="9" rx="4" fill="${INK}"/>`;
-  if (mode === 'flutter') {
-    return `
-    <svg width="460" height="205" viewBox="0 0 460 205" fill="none" style="display:block">
-      <g transform="translate(10, 30)">${lipsProfileSvg(128)}</g>
-      <path d="M126 76 C168 66 202 86 244 74" stroke="${BLUE}" stroke-width="6.5" stroke-linecap="round"/>
-      <path d="M122 104 C170 96 210 112 258 98" stroke="${BLUE}" stroke-width="6.5" stroke-linecap="round"/>
-      <path d="M130 132 C170 124 202 138 242 126" stroke="${BLUE}" stroke-width="6.5" stroke-linecap="round"/>
-      <path d="M235 64 L249 73 L238 85" stroke="${BLUE}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M249 88 L263 97 L252 109" stroke="${BLUE}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M233 116 L247 125 L236 137" stroke="${BLUE}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M290 28 C304 82 332 132 366 174 Q392 168 402 150 Q412 134 428 134 C386 108 338 74 290 28 Z" fill="#FFFFFF" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M304 54 C334 94 360 124 394 148" stroke="#C5BEB0" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M318 46 C350 82 378 106 410 128" stroke="#C5BEB0" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M288 158 A72 72 0 0 0 348 176" stroke="${BLUE}" stroke-width="4" stroke-dasharray="7 6" stroke-linecap="round"/>
-      ${fingersClip}
-    </svg>`;
-  }
-  return `
-  <svg width="460" height="205" viewBox="0 0 460 205" fill="none" style="display:block">
-    <g transform="translate(10, 30)">${lipsProfileSvg(128)}</g>
-    <path d="M128 104 H208" stroke="${RED}" stroke-width="5" stroke-dasharray="7 7" stroke-linecap="round"/>
-    <path d="M218 84 V124" stroke="${RED}" stroke-width="6" stroke-linecap="round"/>
-    <path d="M284 28 C276 58 266 96 266 172 Q280 182 294 174 Q308 166 322 175 C322 96 310 58 296 28 Z" fill="#FFFFFF" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M286 46 C282 88 280 128 282 164" stroke="#C5BEB0" stroke-width="2.5" stroke-linecap="round"/>
-    <path d="M298 46 C304 88 306 128 304 162" stroke="#C5BEB0" stroke-width="2.5" stroke-linecap="round"/>
-    ${fingersClip}
-    <g transform="translate(350, 72)">${lockBracketSvg(82, 66, RED)}</g>
-  </svg>`;
+// 입·손·휴지는 코드로 그리지 않고 AI 스튜디오 4K 2D 일러스트를 쓴다(2026-12-16 대표님, v1 코드 그림은 assets/images/archive-v1).
+const IMG_DIR = path.join(repo, 'videos', ID, 'assets/images');
+const tissueIllus = (mode /* 'flutter' | 'still' */, w, h) => {
+  const file = path.join(IMG_DIR, mode === 'flutter' ? 'illus-tissue-pie-flutter-v1.jpg' : 'illus-tissue-spy-still-v1.jpg');
+  if (!fs.existsSync(file)) throw new Error(`휴지 일러스트 없음(구글 드라이브 동기화 확인): ${file}`);
+  return `<img src="${fileUrl(file)}" style="width:${w}px;height:${h}px;object-fit:cover;object-position:center;display:block">`;
 };
 
 // 썸네일 3종 (1280×720, 오른쪽 아래 x>=1040, y>=620 비움)
@@ -240,7 +204,7 @@ function renderThumbC() {
     <div class="dot-grid bg-layer"></div>
 
     <div class="card" data-bound="true" data-no-overlap="true" style="position:absolute;left:56px;top:40px;width:560px;height:390px;padding:22px 32px;display:flex;flex-direction:column;justify-content:space-between;align-items:center">
-      ${tissueDiagramSvg('flutter')}
+      ${tissueIllus('flutter', 492, 252)}
       <div style="width:100%;display:flex;align-items:center;justify-content:space-between">
         <span data-text="true" style="font-family:'Outfit';font-weight:900;font-size:68px;line-height:1;color:${BLUE}">${escapeHtml(t.leftWord)}</span>
         <span data-text="true" style="background:${BLUE};color:#FFFFFF;border:2.5px solid ${INK};box-shadow:4px 4px 0 ${INK};border-radius:999px;padding:12px 24px;font-family:'Plex';font-weight:700;font-size:44px;line-height:1;white-space:nowrap">${escapeHtml(t.leftSub)}</span>
@@ -248,7 +212,7 @@ function renderThumbC() {
     </div>
 
     <div class="card" data-bound="true" data-no-overlap="true" style="position:absolute;left:664px;top:40px;width:560px;height:390px;padding:22px 32px;display:flex;flex-direction:column;justify-content:space-between;align-items:center">
-      ${tissueDiagramSvg('still')}
+      ${tissueIllus('still', 492, 252)}
       <div style="width:100%;display:flex;align-items:center;justify-content:space-between">
         <span data-text="true" style="font-family:'Outfit';font-weight:900;font-size:68px;line-height:1;color:${INK}">${escapeHtml(rBefore)}<span style="color:${RED}">${escapeHtml(hl)}</span>${escapeHtml(rAfter)}</span>
         <span data-text="true" style="background:${RED};color:#FFFFFF;border:2.5px solid ${INK};box-shadow:4px 4px 0 ${INK};border-radius:999px;padding:12px 22px;font-family:'Plex';font-weight:700;font-size:44px;line-height:1;white-space:nowrap">${escapeHtml(t.rightSub)}</span>
@@ -287,7 +251,7 @@ function renderCut0(c) {
   const body = `
     <div class="card" data-bound="true" data-no-overlap="true" style="position:absolute;left:56px;top:124px;width:556px;height:472px;padding:26px 32px;display:flex;flex-direction:column;justify-content:space-between;align-items:center">
       <div data-text="true" style="align-self:flex-start;background:${BLUE_BG};color:${BLUE};border:2px solid ${BLUE};border-radius:999px;padding:8px 22px;font-family:'Plex';font-weight:700;font-size:30px">센 바람 · 휴지 펄럭</div>
-      ${tissueDiagramSvg('flutter')}
+      ${tissueIllus('flutter', 488, 268)}
       <div style="width:100%;display:flex;align-items:baseline;justify-content:space-between">
         <span data-text="true" data-en-core="true" style="font-family:'Outfit';font-weight:900;font-size:74px;line-height:1;color:${BLUE}">pie</span>
         <span data-text="true" style="font-family:'Gaegu';font-weight:700;font-size:36px;color:${BLUE}">바람 훅 (ㅍ)</span>
@@ -296,7 +260,7 @@ function renderCut0(c) {
 
     <div class="card" data-bound="true" data-no-overlap="true" style="position:absolute;left:668px;top:124px;width:556px;height:472px;padding:26px 32px;display:flex;flex-direction:column;justify-content:space-between;align-items:center">
       <div data-text="true" style="align-self:flex-start;background:${RED_BG};color:${RED};border:2px solid ${RED};border-radius:999px;padding:8px 22px;font-family:'Plex';font-weight:700;font-size:30px">바람 빠짐 · 꼼짝 안 함</div>
-      ${tissueDiagramSvg('still')}
+      ${tissueIllus('still', 488, 268)}
       <div style="width:100%;display:flex;align-items:baseline;justify-content:space-between">
         <span data-text="true" data-en-core="true" style="font-family:'Outfit';font-weight:900;font-size:74px;line-height:1;color:${INK}">s<span style="color:${RED}">p</span>y</span>
         <span data-text="true" style="font-family:'Gaegu';font-weight:700;font-size:36px;color:${RED}">스빠이 (ㅃ)</span>

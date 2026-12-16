@@ -37,18 +37,19 @@ description: 두 AI 공용 기억(대표님이 가르친 취향·실수 방지)
 - **대본 길이·범위·톤**: 길이는 썸네일·제목이 약속한 것 하나를 풀 만큼(다른 편 길이 참고 금지). Rehook은 진짜 시즌일 때만, "당신 탓이 아니에요"류는 Frame 1 금지. 존댓말+종결어미 섞기(~습니다/~죠/~네요/~요). 목차 승인 뒤 장면 하나씩 쓰고, 시키기 전엔 파일을 만들지 않는다. · 원문 `script-length-and-tone-rules`
 - **SCRIPT.md 코멘트 검수**: 코멘트는 각 `## Line N` 맨 아래 `**코멘트:**`로 달고, 반영 뒤 지우지 말고 `→ ✅ 반영됨(날짜) — 한 줄 설명`을 붙인다. · 원문 `script-md-comment-review-workflow`
 - **대본 예시는 시청자 현실에**: "예를 들어" 시나리오는 BRIEF.md `audience`로 시청자가 실제 겪는 상황인지 확인. 리스닝 채널은 영화·유튜브 시청 같은 듣기 상황을 쓰고 "원어민과 직접 대화" 같은 말하기는 금지. · 원문 `audience-scenario-realism`
-- **음성·그림은 자동 생성**: 음성·음악·효과음·이미지·영상은 묻지 않고 자동 생성. 음성은 AI Studio 웹 컨트롤(Style 칸)이 기본, `GEMINI_API_KEY`(무료) `gemini-3.8-flash-tts`는 하루 10회 보조(429면 쉬고 두 번만 재시도), `OLD_PAID_GEMINI_API_KEY`(유료)는 쓰지 않는다. 음악은 AI Studio `lyria-3.5`, 이미지·영상은 `Gemini-Automation` 크롬(9222)의 AI Studio. 목소리 남성 Gero·여성 Olin 고정, 톤 지시는 대본 글자에 섞지 않는다. · 원문 `tts-default-user-generates`
+- **음성·그림은 자동 생성**: 음성·음악·효과음·이미지·영상은 묻지 않고 자동 생성. 음성은 AI Studio 웹(Style 칸) 기본, 무료 `gemini-3.8-flash-tts` 하루 10회 보조(429면 2회만 재시도), 유료 `OLD_PAID_GEMINI_API_KEY` 금지. 음악 `lyria-3.5`, 이미지·영상 `Gemini-Automation` 크롬(9222) AI Studio. 목소리 Gero·Olin 고정, 톤 지시는 대본에 섞지 않는다. · 원문 `tts-default-user-generates`
 - **TTS 끝소리 안 늘이기**: AI Studio Style 칸(영어)에 `Finish each sentence crisply and briskly. Do not stretch, drag or trail off on the final syllable.`를 넣고, 만든 뒤 `words.json` 마지막 낱말 길이(`to`-`from`)가 긴 줄만 다시 만든다. · 원문 `tts-dont-drag-sentence-endings`
 - **리스닝엔 원어민 음성**: 듣기 연습 프레임은 한글 발음표기 대신 영어 문장을 영어 TTS로 만들어(`gen-clip.mjs`) 나레이션 사이에 이어 붙인다. 한 TTS에 두 언어를 섞지 않는다. · 원문 `native-audio-for-listening-training`
-- **TTS는 줄 단위로**: `audio.mjs`는 늘 SCRIPT.md 전체를 보내니 한 줄만 고칠 땐 엔진(`media-use/audio/scripts/audio.mjs`)에 그 줄만 보내 임시 메타에 쓰고 `audio_engine_meta.json`·`audio_meta.json`에 그 프레임 id만 병합(`regen-line.mjs`). 오디오가 바뀌면 GSAP 타이밍을 다시 맞춘다. · 원문 `hyperframes-scoped-tts-regen`
+- **TTS는 줄 단위로**: 한 줄만 고칠 땐 엔진(`media-use/audio/scripts/audio.mjs`)에 그 줄만 보내 `audio_engine_meta.json`·`audio_meta.json`에 병합(`regen-line.mjs`). 오디오 변경 시 GSAP 타이밍 재조정. · 원문 `hyperframes-scoped-tts-regen`
 - **카탈로그 먼저 검색**: 말풍선·알림·CTA·전환 같은 HyperFrames 요소는 `npx hyperframes catalog --query "<장면>"`로 먼저 찾아 맞으면 `npx hyperframes add <이름>`, 없을 때만 직접 쓴다. · 원문 `check-hyperframes-catalog-before-hand-authoring`
 - **스케치 패스 스냅샷**: STORYBOARD 글만 승인받고 빌드하지 말고 스케치 패스에서 `npx hyperframes snapshot --at <시간들>` 콘택트시트를 먼저 보여 승인받은 뒤 빌드한다. · 원문 `snapshot-sketch-pass-before-full-build`
 - **쇼츠 위·아래 띠**: 쇼츠엔 위 띠 훅 2줄(줄당 9자, 60px)·아래 띠 낭독 자막 44px+진행 점이 항상, 글자 34px 이상. 시트에 `cutPlan2.hook`·`hookWhy`·컷마다 `bottom`·`motion`이 없으면 `plan2Problems`가 막는다. TTS는 `voiceBudget`(음절÷4.3+영어 0.9초+창+0.35초 ≤ 컷 길이). · 원문 `shorts-top-hook-band-and-bottom-info-band`
 
 ## 그림·썸네일·화면 연출
-- **썸네일 문구 5안 먼저**: 제작 전 문구 5안을 6열 표로 보이고 고른 뒤 제작. 프롬프트는 영문+대괄호 헤더(`[Headline]`·`[Style]`, 헤더마다 실제 문장), 검은고딕(Black Han Sans), 1줄 흰 글자+2줄 노랑(#F5C518) 박스, 배경 hex 고정, 가변 문구는 10자 이내 실제 문구를 따옴표로, 우측 하단 15% 비우기. 실사 요소·감정·누끼는 컨셉마다 새로 판단. · 원문 `thumbnail-copy-5-options-before-production`
-- **AI Studio 같은 채팅**: 이미지가 일부만 틀리면 같은 채팅에 붙여 "이 부분만 고쳐 줘"로 이어가고 대화를 새로 열지 않는다(`scripts/generate-aistudio-image.mjs`는 아직 매번 새 대화). · 원문 `aistudio-edit-in-same-chat`
-- **AI 스튜디오는 4K**: Run settings의 Resolution을 4K로 골라 뽑는다(1K·2K·4K). `npm run image`는 기본으로 4K를 고르고 못 고르면 멈춘다. 다른 스크립트·제미나이도 4K, 결과 픽셀 크기 보고. · 원문 `aistudio-images-in-4k`
+- **썸네일 문구 5안 먼저**: 문구 5안을 6열 표로 고른 뒤 제작. 프롬프트는 영문+대괄호 헤더(`[Headline]`·`[Style]`), 검은고딕, 1줄 흰색+2줄 노랑(#F5C518) 박스, 배경 hex 고정, 가변 문구 10자 이내 따옴표, 우측 하단 15% 비움. 실사·감정·누끼는 편마다 판단. · 원문 `thumbnail-copy-5-options-before-production`
+- **인체·사물 그림은 AI 스튜디오로**: 입모양·얼굴·손·복잡한 사물(휴지 등)은 시트·썸네일·컷에서도 코드 SVG로 그리지 않고 AI 스튜디오 4K(`npm run image`)로 2D 일러스트·실사를 뽑아 넣고, 글자·배지·화살표만 코드로 얹는다. · 원문 `complex-illustrations-use-aistudio-not-svg`
+- **AI Studio 같은 채팅**: 일부만 틀리면 같은 채팅에 붙여 고치고 새 대화를 열지 않는다(`generate-aistudio-image.mjs`는 아직 매번 새 대화). · 원문 `aistudio-edit-in-same-chat`
+- **AI 스튜디오는 4K**: Resolution 4K 고정(1K·2K·4K). `npm run image`는 4K 못 고르면 멈춘다. 다른 스크립트도 4K, 픽셀 크기 보고. · 원문 `aistudio-images-in-4k`
 - **썸네일·컷도 제작 자료**: 썸네일·시트 컷 전에 `knowledge/ai-craft-research-2026-11-21.md`·`knowledge/video-effects-toolbox-2026-11-23.md`에서 카메라·앵글·층 구성을 골라 이유를 적고, 다른 분야 썸네일 수법(베끼기 아님)을 가져온다. · 원문 `craft-references-for-thumbnails-and-cuts`
 - **AI 얼굴 클로즈업**: 얼굴 클로즈업을 "AI 티 위험"이라 피하지 않는다. 티는 평균 구도·고른 조명·매끈한 피부에서 나므로 지시문을 구체적으로(렌즈·빛·피부 질감·표정) 쓰고 여러 장 중 고른다. · 원문 `ai-closeup-faces-not-automatically-fake`
 - **화면 인물 나이**: 3060이라고 인물을 50~60대로 그리지 않는다. "late fifties" 같은 나이를 넣지 말고 요즘 감각(옷·헤어)의 사람으로, 필요하면 30~40대. · 원문 `on-screen-people-not-age-matched`

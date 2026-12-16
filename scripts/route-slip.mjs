@@ -265,6 +265,8 @@ export const isRiskPath = (path) => {
 const TEST_PATH_RE = /(?:^scripts\/tests\/|\.test\.(?:mjs|js)$)/;
 const CODE_PATH_RE = /\.(?:mjs|js|cjs|ts|py|ps1|sh|bat|cmd)$/i;
 export const isTestPath = (path) => TEST_PATH_RE.test(normPath(path));
+// 편 폴더 그림·시트 스크립트(videos/<편>/scripts/)는 다른 회사 검사 줄 수에 넣지 않는다(2026-12-16 대표님: 시험 시트를 멈추고 검사 겹을 줄임)
+export const isEpisodeScriptPath = (path) => /^videos\/[^/]+\/scripts\//.test(normPath(path));
 export const isCodePath = (path) => CODE_PATH_RE.test(normPath(path));
 
 function parseNumstat(output) {
@@ -326,10 +328,13 @@ export function measureSlipChange({slipRel, files = [], runGit, projectDir = REP
 
   let lines = 0;
   let testLines = 0;
+  let episodeLines = 0;
   const codeFiles = [];
   const tally = (path, count) => {
     if (!isCodePath(path) || count <= 0) return;
-    if (isTestPath(path)) {
+    if (isEpisodeScriptPath(path)) {
+      episodeLines += count;
+    } else if (isTestPath(path)) {
       testLines += count;
     } else {
       lines += count;
@@ -375,7 +380,7 @@ export function measureSlipChange({slipRel, files = [], runGit, projectDir = REP
     }
   }
 
-  return {lines, testLines, codeFiles, commits};
+  return {lines, testLines, episodeLines, codeFiles, commits};
 }
 
 export function listSlips(projectDir = REPO_DIR) {
@@ -574,14 +579,14 @@ export async function runCli(argv, {projectDir = REPO_DIR, log = console.log, no
       if (opt['no-review'] === 'true') {
         const slipRel = relOf(slip, projectDir);
         const files = pickChangeableFiles(readFileSync(slip, 'utf8'));
-        const {lines, testLines, codeFiles} = measureSlipChange({slipRel, files, runGit, projectDir});
+        const {lines, testLines, episodeLines, codeFiles} = measureSlipChange({slipRel, files, runGit, projectDir});
         // 위험 판정은 길 안내에 적힌 파일 + 그 길 안내 커밋에 실제로 실린 코드 파일 둘 다로 한다(12/14 검사 지적 1)
         const riskFiles = [...new Set([...files, ...codeFiles])].filter(isRiskPath);
         if (riskFiles.length > 0) {
           log(`위험 코드라 다른 회사 검사가 필요합니다: ${riskFiles.join(', ')} — npm run review-run -- ${slipRel}`);
           return 1;
         }
-        if (lines === 0) {
+        if (lines === 0 && !episodeLines) {
           log('바뀐 코드를 못 찾았습니다 — 커밋 메시지에 "길 안내: <경로>" 줄이 있는지, 아직 안 올린 변경이 있는지 확인');
           return 1;
         }

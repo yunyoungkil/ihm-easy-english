@@ -6,7 +6,7 @@ import {basename, dirname, join, resolve} from 'node:path';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {loadTiers} from '../model-stamp.mjs';
-import {NO_REVIEW_MAX_LINES, RISK_PATH_RES, SECTION_TITLES, buildHandoffText, buildReport, checkSlipFilled, closeSlip, createSlip, extractFromMap, implRelOf, isCodePath, isRiskPath, isTestPath, listSlips, measureSlipChange, pickChangeableFiles, readStamps, recordReview, runCli, slipStatus, writeStamp} from '../route-slip.mjs';
+import {NO_REVIEW_MAX_LINES, RISK_PATH_RES, SECTION_TITLES, buildHandoffText, buildReport, checkSlipFilled, closeSlip, createSlip, extractFromMap, implRelOf, isCodePath, isEpisodeScriptPath, isRiskPath, isTestPath, listSlips, measureSlipChange, pickChangeableFiles, readStamps, recordReview, runCli, slipStatus, writeStamp} from '../route-slip.mjs';
 
 const repoDir = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const tiers = loadTiers(repoDir);
@@ -393,4 +393,18 @@ test('명령 줄 ready: 6칸이 다 차도 ② 바꿀 파일 경로를 못 읽�
     writeFileSync(slipPath, base.split('(채우기)').join('**바꿀 파일**: `scripts/a.mjs`, `scripts/tests/a.test.mjs`'), 'utf8');
     assert.equal(await runCli(['ready', slipName], {projectDir: dir, log}), 0);
   });
+});
+
+test('measureSlipChange: 편 폴더 그림·시트 스크립트(videos/<편>/scripts/)는 다른 회사 검사 줄 수에서 따로 센다(2026-12-16 대표님)', () => {
+  const runGit = (args) => {
+    if (args[0] === 'log') return 'c2222222\n';
+    if (args[0] === 'show') return ['600\t100\tvideos/ep42-shorts-munich-airport/scripts/render-cards.mjs', '20\t5\tscripts/route-slip.mjs'].join('\n');
+    return '';
+  };
+  const res = measureSlipChange({slipRel: 'knowledge/handoff/route-slips/x.md', files: [], runGit});
+  assert.equal(res.episodeLines, 700);
+  assert.equal(res.lines, 25);
+  assert.deepEqual(res.codeFiles, ['scripts/route-slip.mjs']);
+  assert.equal(isEpisodeScriptPath('videos/ep44-longform-tense-ptk/scripts/build-sheet.mjs'), true);
+  assert.equal(isEpisodeScriptPath('scripts/videos/x.mjs'), false);
 });

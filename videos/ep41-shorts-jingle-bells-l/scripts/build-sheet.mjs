@@ -213,7 +213,7 @@ const sheet = {
 const outPath = path.join(repo, 'data/youtube/transform-sheets', ID + '.json');
 if (fs.existsSync(outPath)) {
   const prev = JSON.parse(fs.readFileSync(outPath, 'utf8').replace(/^﻿/, ''));
-  for (const k of ['status', 'approvedAt', 'titlePicks', 'thumbnailPicks']) if (prev[k] !== undefined) sheet[k] = prev[k];
+  for (const k of ['status', 'approvedAt', 'approvedFingerprint', 'titlePicks', 'thumbnailPicks']) if (prev[k] !== undefined) sheet[k] = prev[k];
 }
 fs.writeFileSync(outPath, JSON.stringify(sheet, null, 2) + '\n');
 console.log('sheet', ID, 'cuts', cuts.length, 'duration', duration, blindReview ? '(백지 눈 기록 있음)' : '(백지 눈 기록 없음)');

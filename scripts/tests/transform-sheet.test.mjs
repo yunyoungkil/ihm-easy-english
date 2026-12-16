@@ -897,3 +897,18 @@ test('④-2 지식서랍 묶음 4(4-2): 단계 불일치·직전3편 중복·보
   assert.match(html, /지식서랍 5초 확인/);
   assert.match(html, /첫 3초 노란 키워드 대비/);
 });
+
+test('편 폴더 build-sheet.mjs가 이전 시트의 승인 칸을 옮기면 승인 지문(approvedFingerprint)도 옮긴다 — 빠지면 승인 뒤 시트를 다시 만들 때 음성·패키지 단계가 "승인 무효"로 막힌다(2026-12-16 EP44 검사)', async () => {
+  const {readdirSync, readFileSync, existsSync} = await import('node:fs');
+  const root = new URL('../../videos/', import.meta.url);
+  let checked = 0;
+  for (const d of readdirSync(root)) {
+    const f = new URL(`${d}/scripts/build-sheet.mjs`, root);
+    if (!existsSync(f)) continue;
+    for (const m of readFileSync(f, 'utf8').matchAll(/\[[^\]]*'approvedAt'[^\]]*\]/g)) {
+      checked += 1;
+      assert.match(m[0], /'approvedFingerprint'/, `videos/${d}/scripts/build-sheet.mjs 승인 칸 목록에 approvedFingerprint가 없음: ${m[0]}`);
+    }
+  }
+  assert.ok(checked >= 7, `검사한 승인 칸 목록 ${checked}개(7개 이상이어야 함)`);
+});

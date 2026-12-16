@@ -236,7 +236,7 @@ pkg.tagCheck = pkg.tags.map((tag) => ({ tag, verdict: '맞음', checkedAt: '2026
 const outPath = path.join(repo, 'data/youtube/transform-sheets', ID + '.json');
 if (fs.existsSync(outPath)) {
   const prev = JSON.parse(fs.readFileSync(outPath, 'utf8').replace(/^﻿/, ''));
-  for (const k of ['status', 'approvedAt', 'titlePicks', 'thumbnailPicks']) if (prev[k] !== undefined) sheet[k] = prev[k];
+  for (const k of ['status', 'approvedAt', 'approvedFingerprint', 'titlePicks', 'thumbnailPicks']) if (prev[k] !== undefined) sheet[k] = prev[k];
   if (prev.status && prev.status !== 'draft') console.log(`기존 시트의 상태(${prev.status})와 대표님 선택을 그대로 둠`);
 }
 fs.writeFileSync(outPath, JSON.stringify(sheet, null, 2) + '\n');

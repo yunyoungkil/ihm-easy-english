@@ -30,7 +30,7 @@ const RED = '#D93829';
 const RED_BG = '#FDECEB';
 const YELLOW = '#F4C430';
 const YELLOW_BG = '#FFF6D1';
-const AMBER = '#D97706';
+const AMBER = '#B45309'; // 연주황 위 대비 4.51:1 (12/16 검사 지적: #D97706은 2.86:1)
 const AMBER_BG = '#FEF3C7';
 const GREEN = '#16A34A';
 
@@ -92,9 +92,9 @@ const lockBracketSvg = (width = 80, height = 64, color = RED) => `
 // 입·손·휴지는 코드로 그리지 않고 AI 스튜디오 4K 2D 일러스트를 쓴다(2026-12-16 대표님, v1 코드 그림은 assets/images/archive-v1).
 const IMG_DIR = path.join(repo, 'videos', ID, 'assets/images');
 const tissueIllus = (mode /* 'flutter' | 'still' */, w, h) => {
-  const file = path.join(IMG_DIR, mode === 'flutter' ? 'illus-tissue-pie-flutter-v1.jpg' : 'illus-tissue-spy-still-v1.jpg');
+  const file = path.join(IMG_DIR, mode === 'flutter' ? 'illus-tissue-pie-flutter-v2.jpg' : 'illus-tissue-spy-still-v2.jpg');
   if (!fs.existsSync(file)) throw new Error(`휴지 일러스트 없음(구글 드라이브 동기화 확인): ${file}`);
-  return `<img src="${fileUrl(file)}" style="width:${w}px;height:${h}px;object-fit:cover;object-position:center;display:block">`;
+  return `<img src="${fileUrl(file)}" style="width:${w}px;height:${h}px;object-fit:cover;object-position:center;display:block;border:2px solid ${INK};border-radius:10px">`; // 테두리: 잘린 머리·어깨·손목이 허공이 아니라 창틀에 닿게(12/16 백지 눈 재확인 지적)
 };
 
 // 썸네일 3종 (1280×720, 오른쪽 아래 x>=1040, y>=620 비움)

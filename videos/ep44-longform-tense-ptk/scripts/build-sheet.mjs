@@ -167,7 +167,7 @@ const outPath = path.join(repo, 'data/youtube/transform-sheets', `${ID}.json`);
 fs.mkdirSync(path.dirname(outPath), { recursive: true });
 if (fs.existsSync(outPath)) {
   const prev = JSON.parse(fs.readFileSync(outPath, 'utf8').replace(/^\uFEFF/, ''));
-  for (const k of ['status', 'approvedAt', 'titlePicks', 'thumbnailPicks']) {
+  for (const k of ['status', 'approvedAt', 'approvedFingerprint', 'titlePicks', 'thumbnailPicks']) {
     if (prev[k] !== undefined) sheet[k] = prev[k];
   }
 }

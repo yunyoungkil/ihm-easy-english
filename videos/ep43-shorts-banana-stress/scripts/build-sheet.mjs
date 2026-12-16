@@ -150,7 +150,7 @@ RAW.forEach((r, i) => {
 const outPath = path.join(repo, 'data/youtube/transform-sheets', ID + '.json');
 if (fs.existsSync(outPath)) {
   const prev = JSON.parse(fs.readFileSync(outPath, 'utf8').replace(/^\uFEFF/, ''));
-  for (const k of ['status', 'approvedAt', 'titlePicks', 'thumbnailPicks']) {
+  for (const k of ['status', 'approvedAt', 'approvedFingerprint', 'titlePicks', 'thumbnailPicks']) {
     if (prev[k] !== undefined) sheet[k] = prev[k];
   }
 }

@@ -3546,6 +3546,11 @@
           "text": "12/14 구현(논의 2026-12-12-plan-two-pc-data-merge 묶음 2). 노트북을 같은 날 켜는 날에만 볼 수 있어 12/16로 잡음. 안 켜면 날짜만 미룸",
           "by": "AI",
           "at": "2026-12-14T14:24:38+09:00"
+        },
+        {
+          "text": "12/16 노트북(GPI3LM1)이 11:00에 수집하고 오늘 수집 표시를 올림(0d29e999, briefing-collect.json date 2026-12-16·api·studio true). 대표님이 오늘 집 PC로 옮김 → 집 PC 첫 대화가 다시 모으지 않고 스튜디오 창도 안 띄우는지 그 자리에서 확인. '브리핑해'는 지금 규칙상 다시 모으는 구멍이 있어 새 메모로 분리.",
+          "by": "AI",
+          "at": "2026-12-16T11:56:33+09:00"
         }
       ]
     },
@@ -4869,6 +4874,30 @@
           "text": "어떻게: JSON.parse 실패 줄이 '\"키\": \"값\",' 한 줄 꼴이면 값 안의 이스케이프 안 된 따옴표만 \\\\\" 로 바꾸고 다시 파싱(최대 100번), 그래도 안 되면 지금처럼 남기고 알림. 12/16 메인이 같은 방법으로 손으로 고쳐 105편 정상 확인. 얼마나: 코드 15~25줄+시험 1개, 20~40분(짐작). 왜 now: 대표님 손이 드는 '다시 받기'를 없앰. bug-20261216-1(pc-sync 한 줄)과 같은 길 안내 한 장에 묶음.",
           "by": "AI",
           "at": "2026-12-16T11:27:49+09:00"
+        }
+      ]
+    },
+    {
+      "id": "bug-20261216-3",
+      "kind": "bug",
+      "title": "'브리핑해'라고 하면 두 번째 PC도 숫자를 다시 모음(스튜디오 창 포함)",
+      "detail": "12/14 두 PC 한 번만 수집 설계는 대화 시작 훅(뒤에서 도는 수집)만 오늘 수집 표시(data/youtube/briefing-collect.json)를 보고 건너뜀. 대표님이 '브리핑해'라고 하면 규칙(브리핑 지침 00-autonomous-briefing.md 30·126줄, 01-implementation-spec.md 148줄, episode-planning 00-unblock-and-weekly.md 54줄 두 사본, 클로드 기억)대로 npm run briefing -- --force를 돌리고, scripts/briefing-sync.mjs decideCollectForce가 force면 무조건 true라 다른 PC가 이미 모았어도 다시 모음. 12/16 노트북에서 대표님이 '두 번 동작 안 되는 거 알지?'라고 물어 확인.",
+      "stageIds": [
+        "Y1"
+      ],
+      "createdAt": "2026-12-16T11:56:15+09:00",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "어떻게: decideCollectForce에서 force여도 오늘 표시가 다른 PC 것이면 수집 건너뛰기(같은 PC면 지금처럼 다시 모음), 정말 다시 모을 땐 --recollect. 문서 5곳 같은 말로 고침. 얼마나: 코드 5~10줄+시험 2개+문서, 30~60분(짐작). 왜 now: 대표님이 두 PC 중복을 막으라고 한 일(12/12 논의)의 남은 구멍. 그 사이 집 PC는 LATEST 0-28 안내대로 '브리핑해'에도 node scripts/briefing.mjs --no-sync로 받은 숫자만 씀.",
+          "by": "AI",
+          "at": "2026-12-16T11:56:15+09:00"
         }
       ]
     }

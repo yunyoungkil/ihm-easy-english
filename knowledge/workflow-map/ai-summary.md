@@ -4,7 +4,7 @@
 > 읽는 법(토큰 절약): 전체를 읽지 않는다. ① 아래 "지금 고칠 곳"만 읽는다 → ② 그 단계는 `### Y1`처럼 주소로 찾아 그 절만 읽는다 → ③ 루프 전체를 따라갈 때는 `### 루프 · 유튜브 영상 루프`처럼 루프 이름으로 찾는다 → ④ 데이터 문제는 "데이터 대장"에서 파일 이름으로 찾는다.
 > 수리 순서: 빨간불이면 그 단계 지난 수리 근거부터 읽고 → 같은 원인인지 확인한 뒤 고친다 → 버그를 고치면 수리 근거(repairs.json) + 메모함 버그 등록·완료(work-memos.json) + 관련 진행 중 논의 코멘트(discussions.json) 3종을 함께 남기고 npm run workflow-map으로 갱신한다 → 같은 원인이 두 번째면 자동 검사로 올릴지 대표님께 제안한다.
 > 여기 적힌 경로로 바로 가서 고치고, 다른 문서를 뒤지지 않는다. 고친 뒤 `npm run workflow-map`으로 이 파일을 다시 만들어 확인한다. 정책·규칙은 각 단계의 "정책·규칙"과 "반영된 결정"에 있다.
-> 작업 단계 23개: 정상 22 · 점검 필요 0 · 대표님 확인 대기 1 · 고장 0 / 데이터 파일 63개 / 매일 루프 33단계(마지막 실행 10시간 전, 실패 0)
+> 작업 단계 23개: 정상 23 · 점검 필요 0 · 대표님 확인 대기 0 · 고장 0 / 데이터 파일 63개 / 매일 루프 33단계(마지막 실행 10시간 전, 실패 0)
 > 결정 반영 확인: 확인됨 245 · ❌ 빠짐 0 · 반영 위치 미기록 7 (결정마다 discussions.json appliedItems.wiredIn = [{path, has}]에 붙은 곳을 적으면 지도가 매번 확인한다)
 > 결정적 검사: 검사 코드 확인 210 · 판단 항목 9 · ❌ 검사 없음 0 (2026-12-04 이후 결정은 항목마다 check = {deterministic: true, by: [{path, has}]} 또는 {deterministic: false, why}. 결정적이면 시험·검사 코드까지 만들어야 반영 완료)
 
@@ -55,10 +55,13 @@
   - ⑤ 흐름 개선 메모함·적정선 점검·검수 3대 편향 금지 — 흐름 개선은 메모함에 먼저 적고(동결 기간 준수), AI 자기 진화 제안은 3중 브레이크(3건 상한·수치 근거·동결 꼬리표)를 지키며, 구현 전 과잉 구축 적정선을 점검하고 완성 검수 시 억지 제안을 금지한다 [S_REVIEW] ✅ `scripts/tests/organic-engine.test.mjs` · 👤 아이디어 의도·적정선 판단과 완성 검수의 억지 제안 여부는 대화 판단이라 기계가 가릴 수 없다.
   - ⑥ 예상 시간 실측·사본 동시 수정·완료 보고 틀 — 예상 시간은 시작·끝을 재서 쌓고, 한 곳을 고치면 같은 내용 사본을 함께 고치며, 보고 맨 아래에 바꾼 파일·명령 출력·미확인 항목을 분리한다 [S_REVIEW] ✅ `scripts/commit-guard.mjs` · 👤 양쪽 스킬 사본 일치·링크는 코드가 막고, 시간 기록(time-start/time-end)과 완료 보고 틀은 AI·사람이 확인한다.
 
-## 최근 한 일 (PC별 · 48시간 · 176건)
+## 최근 한 일 (PC별 · 48시간 · 179건)
 
 > 어느 PC가 몇 시에 어느 단계에서 무엇을 했는지. 커밋(끝의 "PC: 이름")·조사탭 쌓기 기록·knowledge/activity/<PC>.jsonl에서 모은다. PC 기록 없음 = 이 기능(12/06) 전 커밋.
-- PC별: DESKTOP-GPI3LM1 48 · DESKTOP-UA9AKL2 128
+- PC별: DESKTOP-GPI3LM1 51 · DESKTOP-UA9AKL2 128
+- 12/16 11:26 DESKTOP-GPI3LM1 저장: PC 기록 자동 올림: 조사탭 가져오기 기록 (2tUuRLdzbSE.json, Au49Z279q-c.json, Fx0-692r-3s.json, GN3QbSAF4F… (ed1d0be5)
+- 12/16 11:26 DESKTOP-GPI3LM1 [Y1] 조사탭 쌓기: 조사탭 파일 6개 · 새로 0 · 갱신 25 · 분석 대기 42
+- 12/16 11:20 DESKTOP-GPI3LM1 저장: chore(handoff): 12/16 브리핑 · EP42 다른 회사 검사 마감 · 가전 블로그 메모 정리 (9cdc4f3d)
 - 12/16 11:02 DESKTOP-GPI3LM1 [Y1·Y5·S-검수] 저장: PC 기록 자동 올림: 브리핑 수집 (analytics-latest.json, briefing-collect.json, catalog.json, comments.… (0d29e999)
 - 12/16 10:59 DESKTOP-GPI3LM1 저장: PC 기록 자동 올림: 한 일·준비 상태 (DESKTOP-GPI3LM1.jsonl) (8748f6b0)
 - 12/16 08:01 DESKTOP-UA9AKL2 저장: chore(sync): 연결 지도·자동 인수인계·닫힌 쪽지·AI 분배 기록 동기화 (45f98d61)
@@ -76,10 +79,7 @@
 - 12/16 00:47 DESKTOP-UA9AKL2 저장: PC 기록 자동 올림: 하던 일 쪽지 (2026-12-16-0047-DESKTOP-UA9AKL2-claude.md) (0950984f)
 - 12/16 00:32 DESKTOP-UA9AKL2 저장: PC 기록 자동 올림: 한 일: 경쟁 분석(45~90분 랜덤) (DESKTOP-UA9AKL2.jsonl) (0806199e)
 - 12/16 00:32 DESKTOP-UA9AKL2 [Y1] 경쟁 분석(45~90분 랜덤): `1편 분석 · 남음 4편`
-- 12/16 00:32 DESKTOP-UA9AKL2 [Y1] 저장: PC 기록 자동 올림: 경쟁 분석 결과 (ledger.json, pending.json, kJFb-aTOWXk.json) (6224e8c9)
-- 12/16 00:17 DESKTOP-UA9AKL2 [Y1·Y3·Y3-검수·Y6·B4·E3·S-검수] 저장: feat(benchmark): 논의 묶음 2 — EP42 벤치마킹 5단계 시험 시트(교본 1편·대표 컷 4장) (0bbbe753)
-- 12/16 00:09 DESKTOP-UA9AKL2 [Y1·Y5·S-검수] 저장: PC 기록 자동 올림: 브리핑 수집 (analytics-latest.json, briefing-collect.json, catalog.json, comments.… (5cef2c10)
-- … 그 밖에 156건
+- … 그 밖에 159건
 
 ## PC별 준비 상태
 
@@ -92,8 +92,7 @@
 ### 🔴 고장 — AI가 고친다 (0)
 - 없음
 
-### ⏸️ 대표님 확인 대기 — 대표님께 알린다 (4)
-- Y1 매일 수집 (새벽 자동 + 아침 조사탭 수동) [대표님]: 조사탭 가져오기가 오늘(2026-12-16) 아직 없다 — 마지막 2026-12-15 → 고칠 곳 `scripts/import-studio-research.mjs` · 💬 열쇠 `todo-waiting-363aca5e87`
+### ⏸️ 대표님 확인 대기 — 대표님께 알린다 (3)
 - 아이디어 검토 시점 도래(2026-12-02) [대표님]: 이건 일단 끄고 메모에 저장해 둬. 클립 영상 따려고 아마 수집하자고 했을 거야? 다음에 대화 찾아서 어디에 쓰려고 했는지 알아보자 — 2026-12-02 검토 시점 (knowledge/idea-memo.md) → 고칠 곳 `knowledge/idea-memo.md` · 💬 열쇠 `todo-waiting-6e80e800e4`
 - 아이디어 검토 시점 도래(2026-12-02) [대표님]: 소재를 고를 때 '한국인이 실제로 얼마나 궁금해하는 표현인가' 이걸 더 유용하게 + 제목·썸네일·설명에도 녹이면? — 2026-12-02 검토 시점 (knowledge/idea-memo.md) → 고칠 곳 `knowledge/idea-memo.md` · 💬 열쇠 `todo-waiting-75580039c8`
 - 아이디어 검토 시점 도래(2026-12-01) [대표님]: "근거 펼치기 계속 같은 걸 쓰는 느낌" + "참고 영상 근거들이 전부 비슷하거나 같은 걸로 선택" + "우리가 이미 올린 영상과 겹치는 것(예: 초콜릿 또 사… — 2026-12-01 검토 시점 (knowledge/idea-memo.md) → 고칠 곳 `knowledge/idea-memo.md` · 💬 열쇠 `todo-waiting-58d7a88e95`
@@ -111,7 +110,7 @@
 
 ## 열린 메모 (버그·기능·테스트) (38)
 
-> 🐞 버그 13 · ✨ 기능 5 · 🧪 테스트 20 — 끝낼 때는 근거를 적는다(`npm run memo -- done <id> --evidence="..."`)
+> 🐞 버그 13 · ✨ 기능 6 · 🧪 테스트 19 — 끝낼 때는 근거를 적는다(`npm run memo -- done <id> --evidence="..."`)
 - 🐞 버그 · 단계 B3 · ⚡ 바로 처리 · 영어 블로그는 애드센스 페이지 조회 35회인데 광고 노출 0회 (`bug-20261212-6`) · 💬6
 - 🐞 버그 · 단계 S-검수 · ⚡ 바로 처리 · 커밋 전 검사(8분)가 도는 동안 배경 safe-pull이 autostash로 스테이징을 풀어 커밋이 막힘 (`bug-20261215-5`) · 💬3
 - 🐞 버그 · 단계 S-검수 · ⚡ 바로 처리 · 두 AI가 같은 PC 같은 저장소에서 동시에 커밋하면 서로 올려 둔 파일이 섞이고 서명 쪽지가 덮인다 (`bug-20261215-7`) · 💬3
@@ -130,6 +129,7 @@
 - ✨ 기능 · 단계 S-검수 · ⚡ 바로 처리 · 한 창 지휘 묶음 3(한 번에 띄우기·안내판에 뒤에서 도는 일·경쟁 분석 나누기 규칙 합치기)은 필요가 보일 때만 만든다 (`feature-20261214-2`) · 💬1
 - ✨ 기능 · 단계 S-검수 · 💬 논의 과정으로 · 창 없는 제미나이 구현 일꾼이 길 안내 ③의 시험 명령을 직접 돌리며 고치게(줄 전체 허락) (`feature-20261214-3`) · 💬1
 - ✨ 기능 · 단계 S-검수 · ⚡ 바로 처리 · 왜 자꾸 영어로 말하지? — 답 끝 검사에 한국어 확인 넣기 (`feature-20261215-1`) · 💬1
+- ✨ 기능 · 단계 Y1 · ⚡ 바로 처리 · 조사탭 결과 파일 제목 속 따옴표 깨짐을 가져오기가 스스로 고치기 (`feature-20261216-1`) · 💬1
 - 🧪 테스트 · 단계 Y1 · ⚡ 바로 처리 · 다른 PC에서도 디자인 서랍 넣기가 도는지 (`test-20261206-6`) · 💬4
 - 🧪 테스트 · 단계 S-검수 · ⚡ 바로 처리 · 유기적 자동 연동 끝단 실전 확인(진행 중 논의 자동 마감·화면 클릭 역연동) (`test-20261208-2`) · 💬1
 - 🧪 테스트 · 단계 Y2 · ⚡ 바로 처리 · 경쟁 154편·썸네일 38건 4단계 원리 요약 12/14 이후 첫 새 롱폼 기획 실전 검증 (`test-20261210-3`) · 💬1
@@ -147,7 +147,6 @@
 - 🧪 테스트 · 단계 S-검수 · ⚡ 바로 처리 · 대표님이 '🔑 관리 코드' 칸에 새 코드를 처음 넣으면 브리핑에 '답 필요'로 뜨고 AI가 블로그 확인·설정 파일 반영 뒤 끝내는지 (`test-20261214-9`) · 💬1
 - 🧪 테스트 · 단계 S-검수 · ⚡ 바로 처리 · 작은 길 안내를 검사 없이 닫기(done --no-review) 실전 1번 (`test-20261214-12`) · 💬2
 - 🧪 테스트 · 단계 S-검수 · ⚡ 바로 처리 · 12/21 새 맡기기 기준 1주 숫자 점검 (`test-20261214-13`) · 💬2
-- 🧪 테스트 · 단계 S-검수 · ⚡ 바로 처리 · 12/15 첫 대화·브리핑에서 자동화 창이 앞을 가리지 않는지 (`test-20261214-14`) · 💬3
 - 🧪 테스트 · 단계 Y1 · ⚡ 바로 처리 · 대시보드 서버·실화면 동작 확인 (`test-20261215-3`) · 💬1
 - 🧪 테스트 · 단계 S-검수 · ⚡ 바로 처리 · 집 PC에서 새 바탕화면 아이콘(파이썬 숨김 실행)과 숨김 예약 작업이 안랩 V3에 안 막히는지 (`test-20261215-5`) · 💬2
 
@@ -165,12 +164,12 @@
 
 ### 루프 · 유튜브 영상 루프
 - 시작: 새 편 기획을 시작할 때 · 재료는 매일 새벽 1시 자동 수집
-- 순서: Y1⚙️ ⏸️ → Y2🙋 → Y3🤖 → Y3-검수🙋 → Y4🤖 → Y4-검수🙋 → Y5-검수🙋 → Y5🤖 → Y6⚙️
+- 순서: Y1⚙️ → Y2🙋 → Y3🤖 → Y3-검수🙋 → Y4🤖 → Y4-검수🙋 → Y5-검수🙋 → Y5🤖 → Y6⚙️
 - 되돌림: Y6→Y2(7일 결과·기준선을 다음 편 기획에 반영), Y6→Y3(통한 화면 원리(디자인 서랍)를 다음 편 시트 화면 줄에 반영)
 - 다른 루프로 나감: Y5→E1(공개 롱폼 → 복습 글 후보 자동 등록) [영어 블로그 루프], Y5→C1(공개 롱폼 → 3초 퀴즈 후보 자동 등록) [커뮤니티 루프]
 - 다른 루프에서 들어옴: E3→Y5(복습 글 주소 → 새 롱폼 설명란) [영어 블로그 루프], B4-검수→Y5(같은 애드센스 계정 보호) [가전 블로그 무인 루프], S-검수→Y3-검수(저장·규칙·위키 보호) [공통 안전선]
 - 매일 새벽 루프가 하는 이 루프 일(18단계, 실패 0): server🟢 sync🟢 postPublish🟢 pillar1🟢 pillar2Hub🟢 lifetime🟢 audienceCountries🟢 studioExport🟢 studioFirst7d🟢 studioAbTests🟢 sheetOutcomes🟢 baselines🟢 outcomeFeedback🟢 episodeLedger🟢 retention🟢 packagingCases🟢 nextInput🟢 planningAutoPicks🟢 → 아래 "매일 자동 루프" 표
-- 지금 문제: ⏸️ Y1 → 위 "지금 고칠 곳"
+- 지금 문제: 없음
 
 ### 루프 · 가전 블로그 무인 루프
 - 시작: 월·수·금 새벽 무인 실행(작업 예약 IHM-Blog-Tech-Writer)
@@ -240,16 +239,15 @@
 
 ## 단계별 상세 (주소로 찾기: `### Y1`)
 
-### Y1 매일 수집 (새벽 자동 + 아침 조사탭 수동) — 유튜브 · ⚙️ 자동 · ⏸️ 대표님 확인 대기
+### Y1 매일 수집 (새벽 자동 + 아침 조사탭 수동) — 유튜브 · ⚙️ 자동 · 🟢 정상
 - 누가·언제: 두 갈래: ⚙️ 새벽 1시 자동 실행(작업 예약 IHM-Daily-Growth-Loop) + 🙋 아침 브리핑 때 대표님이 스튜디오 조사탭 6단계 릴레이(AI가 요청문을 불러 주고 결과 파일을 쌓음, 하루 1회) + 🤖 브리핑 때 AI가 네이버 자동완성(로그아웃 크롬, 14일 캐시) / 매일 새벽 1시 자동 · 아침 첫 브리핑 때 조사탭 보충·네이버 자동완성
 - 승인·자동: 새벽 갈래는 자동(실패 시 아침 브리핑 경고) · 조사탭 갈래는 대표님 손작업(브리핑 지침 1순위 "조사탭 데이터 보충") · 네이버는 보안문자 뜨면 즉시 멈춤
-- 지금 문제 ⏸️ [대표님]: 조사탭 가져오기가 오늘(2026-12-16) 아직 없다 — 마지막 2026-12-15 → `scripts/import-studio-research.mjs`
-- 열린 메모: 🧪 ⚡ 다른 PC에서도 디자인 서랍 넣기가 도는지(`test-20261206-6`) / 🧪 ⚡ 지식서랍 카드 두 장 연달아 넣기가 오류 없이 되는지(서버 재시작 뒤)(`test-20261214-5`) / 🧪 ⚡ 두 PC 브리핑 수집 한 번만 실전: 첫 PC가 수집 뒤 '오늘 수집 끝' 표시·숫자를 올리고, 두 번째 PC 첫 대화가 다시 모으지 않고 스튜디오 창도 안 띄우는지(`test-20261214-6`) / 🧪 ⚡ 대시보드 서버·실화면 동작 확인(`test-20261215-3`)
+- 열린 메모: 🧪 ⚡ 다른 PC에서도 디자인 서랍 넣기가 도는지(`test-20261206-6`) / 🧪 ⚡ 지식서랍 카드 두 장 연달아 넣기가 오류 없이 되는지(서버 재시작 뒤)(`test-20261214-5`) / 🧪 ⚡ 두 PC 브리핑 수집 한 번만 실전: 첫 PC가 수집 뒤 '오늘 수집 끝' 표시·숫자를 올리고, 두 번째 PC 첫 대화가 다시 모으지 않고 스튜디오 창도 안 띄우는지(`test-20261214-6`) / 🧪 ⚡ 대시보드 서버·실화면 동작 확인(`test-20261215-3`) / ✨ ⚡ 조사탭 결과 파일 제목 속 따옴표 깨짐을 가져오기가 스스로 고치기(`feature-20261216-1`)
 - 받는 데이터: 최신 조회·유입·검색어(`data/youtube/analytics-latest.json`), 스튜디오 28일·90일 지표(`data/youtube/studio-metrics.json`), 나라별 시청 비율(`data/youtube/audience-countries.json`), 형식별 기준선(`data/youtube/baselines.json`), 새 기둥 1 · 키워드·롱테일 실측(`data/keywords/pillar1-keywords.json`), 새 기둥 2 · 경쟁 허브 대장(`data/youtube/competitor-hub-v2/ledger.json`), 🙋 지식서랍(영상·이미지·웹·글 4종 수시 입력 · 원리 3줄·3060 번역·지정 시점 캡처, 그림은 public/reference/design-drawer)(`data/youtube/design-drawer.json`), 통한 요소 누적(기획 요약용)(`data/youtube/success-patterns.json`), 채널 영상 목록(`data/youtube/catalog.json`), 시청자 댓글 고민(`data/youtube/competitor-hub-v2/audience-needs.json`), 이웃 채널 사례 출처(`data/youtube/packaging-case-sources.json`), 성적 장부(다음 기획 입력 요약·4축 진단·이중 판정 대조용)(`data/youtube/episode-ledger.json`), 영어 블로그 구글 실측(`data/blog/english-search-console.json`)
 - 내보내는 데이터: 최신 조회·유입·검색어(`data/youtube/analytics-latest.json`), 스튜디오 28일·90일 지표(`data/youtube/studio-metrics.json`), 공개 첫 7일 노출·클릭률(`data/youtube/studio-first7d.json`), A/B 테스트 실행 목록(`data/youtube/studio-ab-tests.json`), 영상별 전체 기간 시청률·구독(`data/youtube/video-lifetime.json`), 시청 유지 곡선(이탈 지점)(`data/youtube/retention`), 나라별 시청 비율(`data/youtube/audience-countries.json`), 형식별 기준선(`data/youtube/baselines.json`), 썸네일·제목 사례집(`data/youtube/packaging-cases.json`), 다음 기획 입력 요약 1장(`data/youtube/next-episode-input.md`), 매일 루프 실행 기록(`data/youtube/daily-loop.json`), 매일 루프 실행 기록 PC 공유본(담당 PC가 올림)(`data/youtube/daily-loop-shared.json`), 새 기둥 1 · 키워드·롱테일 실측(`data/keywords/pillar1-keywords.json`), 새 기둥 2 · 경쟁 허브 대장(`data/youtube/competitor-hub-v2/ledger.json`), 🙋 지식서랍(영상·이미지·웹·글 4종 수시 입력 · 원리 3줄·3060 번역·지정 시점 캡처, 그림은 public/reference/design-drawer)(`data/youtube/design-drawer.json`), 디자인 재료 서랍 요약 카탈로그(`data/youtube/design-drawer-catalog.md`)
 - 도구: 매일 자동 루프(`scripts/daily-loop.mjs`), 경쟁 영상 분석 대기 목록(가져오기는 줄만 쌓음)(`scripts/hub-pending.mjs`), 경쟁 영상 조금씩 분석(45~90분 랜덤 · 1회 1편 · 하루 최대 6편 · 막히면 쉼)(`scripts/hub-drip.mjs`), 두 PC 경쟁 영상 데이터 영상별 합치기(대기 목록·장부·분석 파일, 받을 때 자동)(`scripts/hub-merge.mjs`), 루프가 모은 데이터 깃에 올리기(다른 PC가 같은 일 반복 안 하게)(`scripts/loop-data-sync.mjs`), 성장 점검(npm run growth-check)(`scripts/growth-check.mjs`), 🙋 지식서랍 4종 입력·대기열(3편씩)·원리 분석·지정 시점 원본 캡처·자동 선별(npm run drawer -- batch/analyze/capture/select)(`scripts/design-drawer.mjs`), 🙋 조사탭 결과 가져오기(대표님 손작업, 아침 하루 1회 · npm run studio-import)(`scripts/import-studio-research.mjs`), 🤖 네이버 자동완성 포함 키워드 수집(브리핑 때 npm run pillar1)(`scripts/pillar1-keywords.mjs`), 네이버 월 검색량 실측(`scripts/blog/keyword-volume.mjs`), 다음 기획 입력 생성(`scripts/next-episode-input.mjs`), 스튜디오 28일·90일 지표 수집(`scripts/studio-export.mjs`), 공개 첫 7일 노출·클릭률 수집(`scripts/studio-first7d.mjs`), A/B 테스트 표시 수집(`scripts/studio-ab-tests.mjs`), 전체 기간 시청률·구독 수집(`scripts/video-lifetime.mjs`), 시청 유지 곡선 수집(`scripts/retention-curves.mjs`), 나라별 시청 비율 수집(`scripts/audience-countries.mjs`), 비교 시트 첫 7일 결과 채우기(`scripts/sheet-outcomes.mjs`), 형식별 기준선 계산(`scripts/baseline.mjs`), 사례집 자동 수집(`scripts/collect-packaging-cases.mjs`), 기둥 1 키워드·롱테일 입구(`scripts/pillar1-keywords.mjs`), 기둥 2 경쟁 허브(자막 없음 시 5분 이하 기존 .whisper 음성인식·댓글 15+ 제목·댓글 저장)(`scripts/pillar2-competitor-hub.mjs`), 매일 새벽 추천 후보 2~3개 + 권장 공개 시기 뽑기(`scripts/planning-auto-picks.mjs`), 2축 성과 되먹임·3중 방어(`scripts/outcome-feedback.mjs`), 구글 드라이브 2단 냉장 보관(`scripts/archive-cold-media.mjs`)
 - 정책·규칙: 데이터 소비 지도(`knowledge/data-consumption-map.md`), 유튜브 운영 지도(`knowledge/youtube-operations.md`), 아침 브리핑 지침(조사탭 6단계 릴레이·네이버 자동완성)(`knowledge/playbooks/briefing/00-autonomous-briefing.md`), 디자인 재료 서랍 운영 정책(`knowledge/playbooks/design-drawer-policy.md`)
-- 최근 한 일(48시간 69건): 12/16 11:02 DESKTOP-GPI3LM1 저장: PC 기록 자동 올림: 브리핑 수집 (analytics-latest.json, briefing-collect.json, catalog.json, comments.… / 12/16 02:46 DESKTOP-UA9AKL2 경쟁 분석(45~90분 랜덤): `1편 분석 · 남음 0편`
+- 최근 한 일(48시간 70건): 12/16 11:26 DESKTOP-GPI3LM1 조사탭 쌓기: 조사탭 파일 6개 · 새로 0 · 갱신 25 · 분석 대기 42 / 12/16 11:02 DESKTOP-GPI3LM1 저장: PC 기록 자동 올림: 브리핑 수집 (analytics-latest.json, briefing-collect.json, catalog.json, comments.…
 - 지난 수리(수리 완료): 12/04 새벽 경쟁 영상 수집(pillar2Hub)이 임시 폴더 잠김으로 단계 전체 실패 → Windows에서 자막 임시 폴더를 지울 때 파일이 잠겨 있으면 예외를 던져 다음 영상까지 멈췄음 (같은 원인인지 먼저 확인)
 - 점검 항목: 두 갈래 수집(새벽 자동 루프 + 아침 조사탭 6단계 릴레이 + 네이버 자동완성) / 기둥 1·2 신선도 유지 및 2축 성과 되먹임(outcome-feedback) / 지식서랍(📚 대시보드 탭·npm run drawer) 4종 입력·원리 분석·강의·노하우 2층 전체 인사이트(채택 시 자동 투입)·지정 구간 정확 캡처·임시 영상 자동 삭제·공용 상대 경로 안전선·사용 카드 자동 삭제 잠금·이미지/프레임/원본링크 미리보기·카드 선택(최대 3건) 우선 분석 요청
 - 반영된 결정 — 논의 «기획 리스트 통합 허브(8탭→6탭 · 통합 발행 달력 · 패키지 · 성적표) + 매일 추천 후보·권장 시기 자동 제안» (2026-12-14, id 2026-12-14-plan-unified-planning-hub-and-auto-picks):
@@ -1162,7 +1160,7 @@
 ### S-검수 공통 규칙·저장·위키 건강 점검 — 공통 규칙 · ⚙️ 자동 · 🟢 정상
 - 누가·언제: 저장할 때마다 자동 검사, 14일마다 AI 정리 / 저장(커밋) 시 · 테스트 시 · 14일 주기 위키 점검 시
 - 승인·자동: 자동 차단(줄 수·깨진 링크·양쪽 스킬 일치·가짜 숫자) + 14일 정리 초안
-- 열린 메모: 🧪 ⚡ 유기적 자동 연동 끝단 실전 확인(진행 중 논의 자동 마감·화면 클릭 역연동)(`test-20261208-2`) / 🧪 ⚡ 답이 끝날 때 보고 틀 검사가 두 AI 실제 대화에서 도는지(묶음 4)(`test-20261211-5`) / 🧪 ⚡ 묶음 5 실전 확인: 한도에 걸린 AI의 하던 일 쪽지가 생기고 다른 AI가 이어받는지(`test-20261211-7`) / 🧪 ⚡ 묶음 2 제미나이 보완 훅·커밋 서명 대조 실전 확인(`test-20261211-8`) / 🧪 ⚡ 묶음 6 PC별 AI 설정 점검이 두 AI·두 PC에서 실제로 맞게 뜨는지(`test-20261212-1`) / 🧪 ⚡ 검사 띄우기 명령(npm run review-run)으로 다음 길 안내 검사를 끝까지 돌리기(`test-20261214-2`) / ✨ 💬 블로그·경쟁 분석이 부르는 제미나이 명령줄에도 약관 문장 확인을 걸지(`feature-20261214-1`) / 🧪 ⚡ 두 PC 브리핑 수집 한 번만 실전: 첫 PC가 수집 뒤 '오늘 수집 끝' 표시·숫자를 올리고, 두 번째 PC 첫 대화가 다시 모으지 않고 스튜디오 창도 안 띄우는지(`test-20261214-6`) / ✨ ⚡ 한 창 지휘 묶음 3(한 번에 띄우기·안내판에 뒤에서 도는 일·경쟁 분석 나누기 규칙 합치기)은 필요가 보일 때만 만든다(`feature-20261214-2`) / 🧪 ⚡ 한 창 지휘 1주 실전(4-2): 두 통 주간 사용 비율 차이가 15%p 안인지 · 제미나이 구현 길 안내의 '구현 탓' 지적 수가 클로드 구현과 비슷한지(`test-20261214-7`) / 🧪 ⚡ 대표님이 '🔑 관리 코드' 칸에 새 코드를 처음 넣으면 브리핑에 '답 필요'로 뜨고 AI가 블로그 확인·설정 파일 반영 뒤 끝내는지(`test-20261214-9`) / ✨ 💬 창 없는 제미나이 구현 일꾼이 길 안내 ③의 시험 명령을 직접 돌리며 고치게(줄 전체 허락)(`feature-20261214-3`) / 🧪 ⚡ 작은 길 안내를 검사 없이 닫기(done --no-review) 실전 1번(`test-20261214-12`) / 🧪 ⚡ 12/21 새 맡기기 기준 1주 숫자 점검(`test-20261214-13`) / 🧪 ⚡ 12/15 첫 대화·브리핑에서 자동화 창이 앞을 가리지 않는지(`test-20261214-14`) / 🧪 ⚡ 집 PC에서 새 바탕화면 아이콘(파이썬 숨김 실행)과 숨김 예약 작업이 안랩 V3에 안 막히는지(`test-20261215-5`) / 🐞 ⚡ 커밋 전 검사(8분)가 도는 동안 배경 safe-pull이 autostash로 스테이징을 풀어 커밋이 막힘(`bug-20261215-5`) / 🐞 ⚡ 두 AI가 같은 PC 같은 저장소에서 동시에 커밋하면 서로 올려 둔 파일이 섞이고 서명 쪽지가 덮인다(`bug-20261215-7`) / ✨ ⚡ 왜 자꾸 영어로 말하지? — 답 끝 검사에 한국어 확인 넣기(`feature-20261215-1`)
+- 열린 메모: 🧪 ⚡ 유기적 자동 연동 끝단 실전 확인(진행 중 논의 자동 마감·화면 클릭 역연동)(`test-20261208-2`) / 🧪 ⚡ 답이 끝날 때 보고 틀 검사가 두 AI 실제 대화에서 도는지(묶음 4)(`test-20261211-5`) / 🧪 ⚡ 묶음 5 실전 확인: 한도에 걸린 AI의 하던 일 쪽지가 생기고 다른 AI가 이어받는지(`test-20261211-7`) / 🧪 ⚡ 묶음 2 제미나이 보완 훅·커밋 서명 대조 실전 확인(`test-20261211-8`) / 🧪 ⚡ 묶음 6 PC별 AI 설정 점검이 두 AI·두 PC에서 실제로 맞게 뜨는지(`test-20261212-1`) / 🧪 ⚡ 검사 띄우기 명령(npm run review-run)으로 다음 길 안내 검사를 끝까지 돌리기(`test-20261214-2`) / ✨ 💬 블로그·경쟁 분석이 부르는 제미나이 명령줄에도 약관 문장 확인을 걸지(`feature-20261214-1`) / 🧪 ⚡ 두 PC 브리핑 수집 한 번만 실전: 첫 PC가 수집 뒤 '오늘 수집 끝' 표시·숫자를 올리고, 두 번째 PC 첫 대화가 다시 모으지 않고 스튜디오 창도 안 띄우는지(`test-20261214-6`) / ✨ ⚡ 한 창 지휘 묶음 3(한 번에 띄우기·안내판에 뒤에서 도는 일·경쟁 분석 나누기 규칙 합치기)은 필요가 보일 때만 만든다(`feature-20261214-2`) / 🧪 ⚡ 한 창 지휘 1주 실전(4-2): 두 통 주간 사용 비율 차이가 15%p 안인지 · 제미나이 구현 길 안내의 '구현 탓' 지적 수가 클로드 구현과 비슷한지(`test-20261214-7`) / 🧪 ⚡ 대표님이 '🔑 관리 코드' 칸에 새 코드를 처음 넣으면 브리핑에 '답 필요'로 뜨고 AI가 블로그 확인·설정 파일 반영 뒤 끝내는지(`test-20261214-9`) / ✨ 💬 창 없는 제미나이 구현 일꾼이 길 안내 ③의 시험 명령을 직접 돌리며 고치게(줄 전체 허락)(`feature-20261214-3`) / 🧪 ⚡ 작은 길 안내를 검사 없이 닫기(done --no-review) 실전 1번(`test-20261214-12`) / 🧪 ⚡ 12/21 새 맡기기 기준 1주 숫자 점검(`test-20261214-13`) / 🧪 ⚡ 집 PC에서 새 바탕화면 아이콘(파이썬 숨김 실행)과 숨김 예약 작업이 안랩 V3에 안 막히는지(`test-20261215-5`) / 🐞 ⚡ 커밋 전 검사(8분)가 도는 동안 배경 safe-pull이 autostash로 스테이징을 풀어 커밋이 막힘(`bug-20261215-5`) / 🐞 ⚡ 두 AI가 같은 PC 같은 저장소에서 동시에 커밋하면 서로 올려 둔 파일이 섞이고 서명 쪽지가 덮인다(`bug-20261215-7`) / ✨ ⚡ 왜 자꾸 영어로 말하지? — 답 끝 검사에 한국어 확인 넣기(`feature-20261215-1`)
 - 받는 데이터: 매일 루프 실행 기록(`data/youtube/daily-loop.json`), 매일 루프 실행 기록 PC 공유본(담당 PC가 올림)(`data/youtube/daily-loop-shared.json`), 맡긴 일 기록(PC별, 누가·무슨 일·몇 분·전후 남은 양)(`data/ai-split/`), 오늘 브리핑 수집 끝 표시(PC·시각) — 두 번째 PC는 받은 숫자로 브리핑하고 스튜디오 창을 열지 않음(`data/youtube/briefing-collect.json`), 마지막 위키 정리일(`knowledge/wiki-maintenance-state.json`), 데이터 소비 지도(`knowledge/data-consumption-map.md`), 설계 논의 과정 기록(`knowledge/workflow-map/discussions.json`)
 - 내보내는 데이터: 전체 연결 지도 허브(`knowledge/workflow-map/README.md`), 맡긴 일 기록(PC별, 누가·무슨 일·몇 분·전후 남은 양)(`data/ai-split/`), 오늘 브리핑 수집 끝 표시(PC·시각) — 두 번째 PC는 받은 숫자로 브리핑하고 스튜디오 창을 열지 않음(`data/youtube/briefing-collect.json`)
 - 도구: 저장 전 안전 검사(`scripts/commit-guard.mjs`), 지식·스킬 거버넌스 검사(`scripts/lint-knowledge.mjs`), 데이터 소비 지도 시험(`scripts/tests/data-consumption-map.test.mjs`), 루프·위생 화재경보기(`scripts/loop-health.mjs`), 연결 지도 만들기(npm run workflow-map)(`scripts/workflow-map.mjs`), 지도 출력 파일 목록(`scripts/workflow-map-outputs.mjs`), 대시보드 서버(포트 3001)(`scripts/youtube-analytics-server.mjs`), 대시보드 화면 검사(탭·보기마다 샘플을 그려 확인, 서버 다시 켠 뒤)(`scripts/test-client-syntax.mjs`), 대시보드 켜기·바탕화면 아이콘(열 때 다른 PC 내용 자동 받기)(`scripts/open-dashboard.mjs`), 놓친 일 메모장(npm run memo)(`scripts/work-memo.mjs`), 메모함 관리 코드 칸(광고·분석 번호 읽기·비밀값 막기)(`scripts/site-codes.mjs`), 대표님 글 알림(대화 중)(`scripts/owner-comment-watch.mjs`), 대표님 글 바로 올리기(`scripts/owner-write-push.mjs`), 대화 시작 훅(클로드·제미나이 공용 브리핑·메모 알림)(`scripts/session-briefing-hook.mjs`), 클로드·제미나이 공통 시작 브리핑 7기능 모듈(`scripts/session-briefing-core.mjs`), 수동 시작 브리핑(npm run briefing · 공통 7기능)(`scripts/briefing.mjs`), 하루 1회 수집 · 두 PC 브리핑 수집 한 번만(오늘 수집 끝 표시를 숫자와 함께 바로 올림)(`scripts/briefing-sync.mjs`), AI 작업 인수인계 자동 기록(PC별 파일 분리·커밋 직후·압축 직전)(`scripts/handoff-auto.mjs`), 안전하게 받기(npm run pull)(`scripts/safe-pull.mjs`), 공용 깃 실행 잠금(동시 실행 충돌 차단)(`scripts/git-lock.mjs`), PC 2대 대용량 자료·대화 공유 및 공식 폐기 명부(npm run pc-sync)(`scripts/pc-sync.mjs`), PC 준비 상태 점검 및 미감지 일치 검사 · AI 개인 훅·훅이 실제로 도는지(묶음 6)(`scripts/pc-setup.mjs`), 예약 작업·바탕화면 아이콘을 검은 창 없는 방식으로 점검·고치기(PC 준비 점검이 부름, 12/15)(`scripts/hidden-tasks.mjs`), PC끼리 무료 파이썬 도구 맞추기(영상 받기·장면 찾기 저절로 설치·명령 경로, 12/12)(`scripts/ensure-pip-tool.mjs`), 새벽 루프 결과 PC 공유본(`scripts/loop-report.mjs`), 성장 규칙·시작 안내 문구(`scripts/growth-rules.mjs`), 수리 근거 기록·자동 판정(`scripts/repair-records.mjs`), 단계 불 색깔 이력(30회)(`scripts/stage-history.mjs`), 대화 기록에서 지금 모델·강도·대화창 읽기와 기준 판정(knowledge/model-tiers.json)(`scripts/model-stamp.mjs`), 길 안내 한 장 만들기·도장·붙여 넣을 문구·측정(npm run route)(`scripts/route-slip.mjs`), 검사 대화를 메인이 화면 없이 띄우기 — 구현 반대 회사: 클로드 Opus 엑스트라 높음 / 제미나이 Neon XHigh 명령 없이(npm run review-run, 12/14)(`scripts/review-run.mjs`), 제미나이 구현 일꾼을 메인이 화면 없이 띄우기 — 명령 없이·바꿀 파일만 쓰기·시험은 띄우는 쪽이 돌리고 고쳐 쓰기 1번(npm run impl-run, 12/14 묶음 2-3)(`scripts/impl-run.mjs`), 조사 넘기기 — 제미나이가 파일·기록·웹(--web)을 읽고 정해진 틀(결론·확인한 사실+출처·가설·반대 근거·못 찾은 것)로 요약만 씀, 메인은 대조만(npm run research-run, 12/14)(`scripts/research-run.mjs`), 두 통(클로드·제미나이) 남은 양 읽기·5시간 몫 차이 15%p 이상이면 덜 쓴 쪽·아니면 주간 버려질 몫 큰 쪽에 맡기는 규칙(12/14·12/15)·맡긴 일 기록(npm run split, 묶음 1)(`scripts/ai-split.mjs`), 제미나이 띄우기 약관 문장 매일 확인 — 공식 FAQ에서 사라지면 검사·구현 띄우기 멈춤(묶음 2-4)(`scripts/agy-terms-watch.mjs`), 모델·강도 문지기 훅(길 안내 도장·기준 미달 막기·안내판)(`scripts/model-gate.mjs`), 답이 끝날 때 브리핑·작업 보고 틀 검사 훅(빠진 것만 한 번 되돌림)(`scripts/report-check.mjs`), 제미나이 대화 압축 흔적을 알아채 열린 메모·하던 일 쪽지 다시 넣는 훅(묶음 2-2)(`scripts/agy-compact-watch.mjs`), 클로드·제미나이 짝 장부 검사·두 훅 설정 자동 생성·공용 규칙 문서 점검(묶음 1·3)(`scripts/ai-pair-ledger.mjs`), 하던 일 쪽지·상대 AI 대화 기록 읽기·넘겨받기(npm run note, 묶음 5)(`scripts/work-note.mjs`), 보조 에이전트 동시 실행 2명 상한 + sonnet-worker 전 최근 30분 맡긴 일 시작 기록 확인 훅(클로드 Agent·제미나이 invoke_subagent, 12/15)(`scripts/agent-concurrency-guard.mjs`)
@@ -1485,6 +1483,6 @@
 | 🟢 정상 | 맡긴 일 기록(PC별, 누가·무슨 일·몇 분·전후 남은 양)(`data/ai-split/`) | 정해 두지 않음(일이 있을 때만 바뀜) · 방금 | S_REVIEW | 단계 S_REVIEW / 코드 보조 에이전트 동시 실행 2명 상한 + sonnet-worker 전 최근 30분 맡긴 일 시작 기록 확인 훅(클로드 Agent·제미나이 invoke_subagent, 12/15)(agent-concurrency-guard.mjs), 제미나이 띄우기 약관 문장 매일 확인 — 공식 FAQ에서 사라지면 검사·구현 띄우기 멈춤(묶음 2-4)(agy-terms-watch.mjs), 두 통(클로드·제미나이) 남은 양 읽기·5시간 몫 차이 15%p 이상이면 덜 쓴 쪽·아니면 주간 버려질 몫 큰 쪽에 맡기는 규칙(12/14·12/15)·맡긴 일 기록(npm run split, 묶음 1)(ai-split.mjs), 제미나이 구현 일꾼을 메인이 화면 없이 띄우기 — 명령 없이·바꿀 파일만 쓰기·시험은 띄우는 쪽이 돌리고 고쳐 쓰기 1번(npm run impl-run, 12/14 묶음 2-3)(impl-run.mjs) 외 3 | - |
 | 🟢 정상 | 오늘 브리핑 수집 끝 표시(PC·시각) — 두 번째 PC는 받은 숫자로 브리핑하고 스튜디오 창을 열지 않음(`data/youtube/briefing-collect.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 방금 | S_REVIEW | 단계 S_REVIEW / 코드 대표님 글 바로 올리기(owner-write-push.mjs) | 운영 — 그날 첫 PC가 수집을 끝낸 날짜·PC·시각·칸(api·studio). 두 번째 PC의 대화 시작 수집은 이 표시가 오늘 것이면 다시 모으지 않고 스튜디오 창도 열지 않는다 |
 | 🟢 정상 | 마지막 위키 정리일(`knowledge/wiki-maintenance-state.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 4일 전 | - | 단계 S_REVIEW / 코드 저장 전 안전 검사(commit-guard.mjs), 지식·스킬 거버넌스 검사(lint-knowledge.mjs) / 문서 wiki-maintenance/SKILL.md | - |
-| 🟢 정상 | 데이터 소비 지도(`knowledge/data-consumption-map.md`) | 정해 두지 않음(일이 있을 때만 바뀜) · 42시간 전 | - | 단계 S_REVIEW / 코드 매일 자동 루프(daily-loop.mjs), 다음 기획 입력 생성(next-episode-input.mjs), 대시보드 서버(포트 3001)(youtube-analytics-server.mjs) / 문서 knowledge/index.md, knowledge/youtube-operations.md 외 2 | - |
+| 🟢 정상 | 데이터 소비 지도(`knowledge/data-consumption-map.md`) | 정해 두지 않음(일이 있을 때만 바뀜) · 43시간 전 | - | 단계 S_REVIEW / 코드 매일 자동 루프(daily-loop.mjs), 다음 기획 입력 생성(next-episode-input.mjs), 대시보드 서버(포트 3001)(youtube-analytics-server.mjs) / 문서 knowledge/index.md, knowledge/youtube-operations.md 외 2 | - |
 | 🟢 정상 | 설계 논의 과정 기록(`knowledge/workflow-map/discussions.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 방금 | - | 단계 S_REVIEW / 코드 저장 전 안전 검사(commit-guard.mjs), 매일 자동 루프(daily-loop.mjs), 🙋 지식서랍 4종 입력·대기열(3편씩)·원리 분석·지정 시점 원본 캡처·자동 선별(npm run drawer -- batch/analyze/capture/select)(design-drawer.mjs), 대표님 글 바로 올리기(owner-write-push.mjs) 외 4 / 문서 AGENTS.md | - |
 

@@ -1,7 +1,7 @@
 {
   "reviewedAt": "2026-12-16",
   "reviewerModel": "Gemini 4 Neon (XHigh) — gemini-4-neon-xhigh",
-  "reviewContext": "시트·2차(피렌체 상황극) 그림을 만든 대화와 분리된 제미나이 화면 없는 새 대화(research-run, 명령 없이 파일 읽기·결과 파일 쓰기만). 2차 실물 전체 일곱 기준 점검 needs_fix(output/research/2026-12-16-1436-research.md) → 지적 반영 뒤 재확인 needs_fix 1건(2026-12-16-1731-research.md, thumbCraftOk) → B·D 글자 48px 올린 뒤 썸네일만 재확인 pass(2026-12-16-1750-ep42-v2-blind-recheck3.md). 1차(뮌헨) 기록: scripts/ep42-blind-round1.json",
+  "reviewContext": "시트·2차(피렌체 상황극) 그림을 만든 대화와 분리된 제미나이 화면 없는 새 대화(research-run, 명령 없이 파일 읽기·결과 파일 쓰기만). 2차 실물 전체 일곱 기준 점검 needs_fix(output/research/2026-12-16-1436-research.md) → 지적 반영 뒤 재확인 needs_fix 1건(2026-12-16-1731-research.md, thumbCraftOk) → B·D 글자 48px 올린 뒤 썸네일만 재확인 pass(2026-12-16-1750-ep42-v2-blind-recheck3.md). 1차(뮌헨) 기록: scripts/ep42-blind-round1.json · 같은 때 다른 대화가 돌린 고친 곳 전체 재확인(2026-12-16-1742-ep42-v2-blind-recheck2.md, 사진 1.25·1.35배 판)도 pass — 일곱 기준과 같은 감정 시작·감정 곡선 일치·경험 날조 없음까지 예.",
   "checks": {
     "mobileTitleOk": true,
     "thumbOneSecOk": true,
@@ -17,5 +17,12 @@
     "썸네일 재확인 pass: B 상자 아래 끝 약 y435·머리 약 y525, D 약 y442·약 y500으로 틈 확인, 200px 컬러·흑백에서도 분리, 새 문제 없음 → 일곱 기준 모두 예",
     "12/16 18시 대표님이 썸네일 A·D를 고르고 누가 틀렸을까요형 새 제목을 주문해 제목 3안(\"피렌체행 게이트 앞 실랑이, 여행자와 직원 중 누구 말이 맞을까요?\", 짝 A)을 더했다 — 이 백지 눈 검수가 본 범위 밖이며 slop-rewrite S1 0·S2 0·S3 0, 취향 0만 확인했다. 대표님 다음 판정(Gate 1) 때 함께 본다."
   ],
-  "verdict": "pass"
+  "verdict": "pass",
+  "extra": {
+    "sameEmotionStart": true,
+    "curveMatch": true,
+    "noFakeExperience": true,
+    "thumbRank": "B>A>D",
+    "source": "output/research/2026-12-16-1742-ep42-v2-blind-recheck2.md"
+  }
 }

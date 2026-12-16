@@ -12,7 +12,8 @@ export const IMAGE_EXT = ['png', 'jpg', 'jpeg', 'webp'];
 export const VIDEO_EXT = ['mp4', 'mov', 'webm'];
 export const TAKE_STATUSES = ['candidate', 'chosen', 'rejected'];
 
-const INSERT_BUTTON = 'button[aria-label="Insert images, videos, or files"]';
+// 2026-12-16: 화면 말이 섞여 "Insert images, videos 또는 files"로 바뀌어 30초 멈춤 → 앞부분만 맞춘다.
+const INSERT_BUTTON = 'button[aria-label^="Insert images"]';
 const UPLOAD_MENU = '.cdk-overlay-container [role="menuitem"]:has-text("Upload"), .cdk-overlay-container button:has-text("Upload")';
 
 function extOf(path) {

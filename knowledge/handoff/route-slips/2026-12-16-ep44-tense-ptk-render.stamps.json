@@ -1,0 +1,40 @@
+{
+  "slip": "2026-12-16-ep44-tense-ptk-render.md",
+  "stamps": [
+    {
+      "role": "design",
+      "step": "ready",
+      "app": "gemini",
+      "family": "neon",
+      "effort": "xhigh",
+      "model": "gemini-4-neon-xhigh",
+      "session": "4d9d302d-005b-41ce-a07a-6a8fb32de085",
+      "at": "2026-12-16T11:25:37.627Z",
+      "via": "gemini-hook"
+    },
+    {
+      "role": "design",
+      "step": "ready",
+      "app": "gemini",
+      "family": "neon",
+      "effort": "xhigh",
+      "model": "gemini-4-neon-xhigh",
+      "session": "4d9d302d-005b-41ce-a07a-6a8fb32de085",
+      "at": "2026-12-16T11:26:11.693Z",
+      "via": "gemini-hook"
+    },
+    {
+      "role": "implement",
+      "step": "start",
+      "app": "gemini",
+      "family": "hydrogen",
+      "effort": "high",
+      "model": "gemini-4-hydrogen-high",
+      "session": "8bd20765-81d8-4590-9df5-362ecefe0e0a",
+      "at": "2026-12-16T11:29:08.931Z",
+      "via": "gemini-hook"
+    }
+  ],
+  "review": null,
+  "closed": null
+}

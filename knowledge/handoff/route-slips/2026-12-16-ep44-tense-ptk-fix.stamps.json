@@ -1,0 +1,29 @@
+{
+  "slip": "2026-12-16-ep44-tense-ptk-fix.md",
+  "stamps": [
+    {
+      "role": "design",
+      "step": "ready",
+      "app": "gemini",
+      "family": "neon",
+      "effort": "xhigh",
+      "model": "gemini-4-neon-xhigh",
+      "session": "4d9d302d-005b-41ce-a07a-6a8fb32de085",
+      "at": "2026-12-16T11:47:08.101Z",
+      "via": "gemini-hook"
+    },
+    {
+      "role": "implement",
+      "step": "start",
+      "app": "gemini",
+      "family": "hydrogen",
+      "effort": "high",
+      "model": "gemini-4-hydrogen-high",
+      "session": "16beddc3-329d-4d08-a188-a7e51a477c40",
+      "at": "2026-12-16T11:49:44.822Z",
+      "via": "gemini-hook"
+    }
+  ],
+  "review": null,
+  "closed": null
+}

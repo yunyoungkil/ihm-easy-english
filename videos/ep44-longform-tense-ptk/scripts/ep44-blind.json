@@ -1,0 +1,30 @@
+{
+  "reviewedAt": "2026-12-16",
+  "reviewerModel": "Gemini 4 Neon (XHigh) — gemini-4-neon-xhigh",
+  "reviewContext": "EP44 시트·그림 초안을 만든 대화와 분리된 제미나이 화면 없는 새 대화(research-run, 명령 없이 실물 파일·이미지 열람 및 결과 파일 작성만). 1차 전체 일곱 기준·4차 합격 기준 1~6번 점검 needs_fix(통과 4·수정 3, output/research/2026-12-16-2035-ep44-blind-review.md, 13ebc5e7) → 지적 7건 모두 반영·재렌더 → 분리 새 대화(00fa5e7c)에서 고친 7건 실물 재확인 pass(output/research/2026-12-16-2056-ep44-blind-recheck.md).",
+  "checks": {
+    "mobileTitleOk": true,
+    "thumbOneSecOk": true,
+    "synergyOk": true,
+    "openingOneMinOk": true,
+    "antiSlopVoiceOk": true,
+    "midVisualLearningOk": true,
+    "thumbCraftOk": true
+  },
+  "findings": [
+    "1차 needs_fix(통과 4·수정 3, 2026-12-16 20:35, 13ebc5e7): ① 컷 2 '바람 90%·15%' 사실 오류 및 2×2 분리 상자 ② 컷 3 butter 시각 오해 및 '강세 뒤' 용어 불일치 ③ 컷 4 하단 자막 '귀를' 탈자 ④ 설명글 학술 용어(IPA·비기식 정지음)·단어 4곳 불일치(parking/sport/after/later)·'바로' 중복·TTS 낱자 오독 위험 ⑤ 썸네일 C 정면 입·빈 직사각형 휴지 및 A·C 32px 칩 200px 판독성·B 화살표 간격·노란 p 여백 ⑥ 컷 1 캡처 m04-t29.jpg 실물 불일치 및 열람 기록 누락 ⑦ 비교판 EP38 누락 및 기획서·시트 메타 시간표 불일치 → 7건 모두 채택·수정·재렌더.",
+    "재확인 pass(2026-12-16 20:56, 00fa5e7c): 7건 모두 실물 해결 확인 — 컷 2 가로 4행 계단(PEO↘ple·AP↘ple·LOC↘ker·MAR↘ket), 컷 3 la·ter 및 '영국식도 두 자리 공통', 컷 4 자막 복구·글자 간격 정상, 설명글 학술 용어 0·4곳 단어 동기화·바닥선 3종 0건, 썸네일 C 측면 입·손 집게 주름 휴지·44px 고대비 칩 및 A·B 200px 1초 판독 통과(클릭 순서 A > C > B), 컷 1 캡처 m06-t150.jpg 교체·6컷 전원 실물 열람 기록, compare-6layer.jpg EP38 포함 및 5:55 시간표 동기화 → 백지 눈 7/7 예 및 4차 합격 기준 1~6번 6/6 통과.",
+    "비차단 내부 문서 잔재 3건(BRIEF.md 옛 캡처명·캡처 수 표기, package 요약 단어 개수 14→13, content.json 초안 목차 1~2초)도 시트 최종 조립 시 함께 정리 완료."
+  ],
+  "verdict": "pass",
+  "extra": {
+    "criteria1To6": "all-pass",
+    "thumbOrder200px": "A > C > B",
+    "nonDarkVisualStyle": true,
+    "sixLayerIntegrated": true,
+    "sources": [
+      "output/research/2026-12-16-2035-ep44-blind-review.md",
+      "output/research/2026-12-16-2056-ep44-blind-recheck.md"
+    ]
+  }
+}

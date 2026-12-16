@@ -7324,6 +7324,22 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 58,
       "note": ""
+    },
+    {
+      "id": "time-20261216-7",
+      "task": "4차 테스트 시트(롱폼·비실사·논의 2개 통합)",
+      "estimateMin": [
+        60,
+        180
+      ],
+      "startedAt": "2026-12-16T20:08:47+09:00",
+      "endedAt": "2026-12-16T21:02:12+09:00",
+      "actualMin": 53,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Gemini 4 Neon (XHigh)",
+      "pauseMin": 0,
+      "note": ""
     }
   ],
   "ideaComments": {

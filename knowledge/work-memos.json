@@ -1872,9 +1872,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Gemini 4 Neon",
       "source": "auto-test:blog-auto",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-16T11:05:54+09:00",
+      "evidence": "12/16 02:00 집 PC(UA9AKL2) 무인 실행 outcome published(postId 1592764477169452872, 12/16 20:00 예약). 초안 washer-dryer-stack-vs-side-by-side.json은 12/11 커밋(3145b543) 뒤 안 바뀌었고 올라간 제목이 초안 제목과 같아 글 다시 쓰기 없이 이어받음. 노트북(GPI3LM1) 10:53 대신 실행은 other-pc-ran으로 기록돼 중복 발행 막힘(data/blog/tech-runs.json).",
       "checkOn": "2026-12-16",
       "route": "now",
       "comments": [
@@ -2658,9 +2658,9 @@
       "pc": "DESKTOP-GPI3LM1",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-16T11:06:28+09:00",
+      "evidence": "12/16 02:00 같은 초안(washer-dryer-stack-vs-side-by-side)이 그림 올리기까지 마치고 예약됨 — 대표 그림 blogger.googleusercontent.com 주소가 tech-posts.json에 기록(커밋 3a7b1a87). 12/11 draft-timeout은 다시 안 남.",
       "route": "now",
       "comments": [
         {
@@ -3225,6 +3225,11 @@
           "text": "12/14: 새 가전 글이 아직 없음(위 메모와 같은 원인). 12/16 02:00 발행 글로 확인",
           "by": "AI",
           "at": "2026-12-14T13:42:17+09:00"
+        },
+        {
+          "text": "12/16 기록 확인: 새 글(washer-dryer-stack-vs-side-by-side) ads.letters a·b, 본문 중간 이어 읽기 0줄·끝 3줄, nextReadDropped 없음 → 이어 읽기가 광고를 밀어낸 흔적 없음. 글이 12/16 20:00 공개 예약이라 실제 화면(광고 상자·이어 읽기 줄 개수)은 20:00 뒤 확인.",
+          "by": "AI",
+          "at": "2026-12-16T11:06:56+09:00"
         }
       ]
     },
@@ -3442,9 +3447,9 @@
       "pc": "DESKTOP-GPI3LM1",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-16T11:06:11+09:00",
+      "evidence": "12/16 02:00 UA9AKL2 무인 실행 기록이 tech-runs.json에 published로 남고 커밋 3a7b1a87로 올라옴. 12/14 결과 코드 1 건은 12/15 bug-20261215-6(pull-failed 건너뛰기)로 고친 뒤 정상 실행 확인.",
       "route": "now",
       "comments": [
         {
@@ -4792,6 +4797,54 @@
           "text": "고칠 곳 한 군데(최근 사용 모으기에서 status archived 시트 빼기)와 시험 1개, 30분 안팎 짐작. EP42는 같은 원리의 다른 출처 카드(dd-20261209-4)로 적어 막힘 없이 진행했다.",
           "by": "AI",
           "at": "2026-12-15T23:57:44+09:00"
+        }
+      ]
+    },
+    {
+      "id": "bug-20261216-1",
+      "kind": "bug",
+      "title": "처방 원본·백지 눈 검수 원문(output/research)이 다른 PC로 안 넘어감",
+      "detail": "12/16 EP42 클로드 검사(노트북)가 길 안내가 근거로 지정한 output/research/2026-12-16-0033-ep42-ai-tell-v2.md와 백지 눈 원문 5개를 못 읽음. output/research는 .gitignore 146줄에 걸리고 scripts/pc-sync.mjs 드라이브 동기화 목록에도 없음. 길 안내·인수인계가 이 폴더를 근거로 자주 가리켜 다른 PC 검사·이어받기가 근거 없이 진행됨.",
+      "stageIds": [
+        "Y3"
+      ],
+      "createdAt": "2026-12-16T11:17:58+09:00",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "어떻게: pc-sync.mjs 동기화 목록에 output/research 한 줄(mediaOnly:false) 추가. 얼마나: 코드 1줄+시험 1개, 15~40분(짐작). 왜 now: 두 PC 같은 근거 원칙이고 작음 — 두 AI 동시 커밋 빈틈 2건(bug-20261215-7) 길 안내에 함께 묶어 시험 한 번에.",
+          "by": "AI",
+          "at": "2026-12-16T11:17:58+09:00"
+        }
+      ]
+    },
+    {
+      "id": "bug-20261216-2",
+      "kind": "bug",
+      "title": "EP42 영상 만들 때 🔊 이모지·컷3 줌 오른쪽 끝 챙기기",
+      "detail": "12/16 EP42 검사 4절: cuts.mjs·시트 bottom.subtitle에 🔊가 남아 있어 영상(HyperFrames) 단계에서 그대로 그리면 OS 이모지가 다시 나옴(컷 그림 단계에서만 SVG로 바꿈). 컷3 움직임 계획대로 화면 가운데 기준 105→109% 줌을 하면 정답 칸 오른쪽 끝이 x≈899(안전 자리 x≤888 근처).",
+      "stageIds": [
+        "Y4"
+      ],
+      "createdAt": "2026-12-16T11:18:16+09:00",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "어떻게: Gate 1 승인 뒤 영상 만들 때 🔊를 단색 SVG 스피커로 바꾸고, 컷3 줌 기준점을 왼쪽(transform-origin 왼쪽)으로. 얼마나: 영상 제작 안에서 10~20분(짐작). 왜: 지금 시트 문구는 길 안내가 바꾸지 못하게 막아 둔 것이라 영상 단계에서 처리.",
+          "by": "AI",
+          "at": "2026-12-16T11:18:16+09:00"
         }
       ]
     }

@@ -7317,11 +7317,13 @@
         120
       ],
       "startedAt": "2026-12-16T17:50:44+09:00",
-      "endedAt": null,
-      "actualMin": null,
+      "endedAt": "2026-12-16T19:54:27+09:00",
+      "actualMin": 66,
       "memoId": "",
       "pc": "DESKTOP-UA9AKL2",
-      "ai": "Claude Opus 5.5"
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 58,
+      "note": ""
     }
   ],
   "ideaComments": {

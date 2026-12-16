@@ -12002,6 +12002,244 @@
       ],
       "capturedAt": "2026-12-15T14:32:58.970Z",
       "updatedAt": "2026-12-15T14:32:58.970Z"
+    },
+    {
+      "id": "dd-20261216-1",
+      "source": "https://www.youtube.com/shorts/dkRkLr7U9LM",
+      "sourceKind": "url",
+      "sourceDeleted": true,
+      "title": "승무원들의 영어 발음 챌린지",
+      "uploader": "트리니티항공",
+      "intent": "벤치마킹 시험 2편 교본(다른 소재로 같은 방법): 강세 한 곳 챌린지 — 연속 실패 → 답답 → 한 번에 통과로 가는 감정 엔진 뜯기",
+      "categories": [
+        "기타"
+      ],
+      "loopLink": "Y1→Y3→Y4→Y6",
+      "addedAt": "2026-12-16T08:51:07.229Z",
+      "pc": "DESKTOP-UA9AKL2",
+      "duration": 56.52,
+      "sceneTool": "PySceneDetect(adaptive)",
+      "mediaDir": "public/reference/design-drawer/dd-20261216-1",
+      "video": "",
+      "scenes": [
+        {
+          "n": 1,
+          "start": 0,
+          "end": 2.24,
+          "images": [
+            {
+              "t": 1.12,
+              "path": "public/reference/design-drawer/dd-20261216-1/scenes/001.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261216-1/scenes/001.jpg"
+        },
+        {
+          "n": 2,
+          "start": 2.24,
+          "end": 3.9,
+          "images": [
+            {
+              "t": 3.07,
+              "path": "public/reference/design-drawer/dd-20261216-1/scenes/002.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261216-1/scenes/002.jpg"
+        },
+        {
+          "n": 3,
+          "start": 3.9,
+          "end": 9.11,
+          "images": [
+            {
+              "t": 6.5,
+              "path": "public/reference/design-drawer/dd-20261216-1/scenes/003.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261216-1/scenes/003.jpg"
+        },
+        {
+          "n": 4,
+          "start": 9.11,
+          "end": 12.75,
+          "images": [
+            {
+              "t": 10.93,
+              "path": "public/reference/design-drawer/dd-20261216-1/scenes/004.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261216-1/scenes/004.jpg"
+        },
+        {
+          "n": 5,
+          "start": 12.75,
+          "end": 13.91,
+          "images": [
+            {
+              "t": 13.33,
+              "path": "public/reference/design-drawer/dd-20261216-1/scenes/005.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261216-1/scenes/005.jpg"
+        },
+        {
+          "n": 6,
+          "start": 13.91,
+          "end": 14.82,
+          "images": [
+            {
+              "t": 14.37,
+              "path": "public/reference/design-drawer/dd-20261216-1/scenes/006.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261216-1/scenes/006.jpg"
+        },
+        {
+          "n": 7,
+          "start": 14.82,
+          "end": 18.12,
+          "images": [
+            {
+              "t": 16.47,
+              "path": "public/reference/design-drawer/dd-20261216-1/scenes/007.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261216-1/scenes/007.jpg"
+        },
+        {
+          "n": 8,
+          "start": 18.12,
+          "end": 19.95,
+          "images": [
+            {
+              "t": 19.04,
+              "path": "public/reference/design-drawer/dd-20261216-1/scenes/008.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261216-1/scenes/008.jpg"
+        },
+        {
+          "n": 9,
+          "start": 19.95,
+          "end": 21.79,
+          "images": [
+            {
+              "t": 20.87,
+              "path": "public/reference/design-drawer/dd-20261216-1/scenes/009.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261216-1/scenes/009.jpg"
+        },
+        {
+          "n": 10,
+          "start": 21.79,
+          "end": 23.36,
+          "images": [
+            {
+              "t": 22.58,
+              "path": "public/reference/design-drawer/dd-20261216-1/scenes/010.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261216-1/scenes/010.jpg"
+        },
+        {
+          "n": 11,
+          "start": 23.36,
+          "end": 24.76,
+          "images": [
+            {
+              "t": 24.06,
+              "path": "public/reference/design-drawer/dd-20261216-1/scenes/011.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261216-1/scenes/011.jpg"
+        },
+        {
+          "n": 12,
+          "start": 24.76,
+          "end": 26.06,
+          "images": [
+            {
+              "t": 25.41,
+              "path": "public/reference/design-drawer/dd-20261216-1/scenes/012.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261216-1/scenes/012.jpg"
+        },
+        {
+          "n": 13,
+          "start": 26.06,
+          "end": 32.23,
+          "images": [
+            {
+              "t": 29.14,
+              "path": "public/reference/design-drawer/dd-20261216-1/scenes/013.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261216-1/scenes/013.jpg"
+        },
+        {
+          "n": 14,
+          "start": 32.23,
+          "end": 33.53,
+          "images": [
+            {
+              "t": 32.88,
+              "path": "public/reference/design-drawer/dd-20261216-1/scenes/014.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261216-1/scenes/014.jpg"
+        },
+        {
+          "n": 15,
+          "start": 33.53,
+          "end": 43.21,
+          "images": [
+            {
+              "t": 38.37,
+              "path": "public/reference/design-drawer/dd-20261216-1/scenes/015.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261216-1/scenes/015.jpg"
+        },
+        {
+          "n": 16,
+          "start": 43.21,
+          "end": 52.75,
+          "images": [
+            {
+              "t": 47.98,
+              "path": "public/reference/design-drawer/dd-20261216-1/scenes/016.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261216-1/scenes/016.jpg"
+        },
+        {
+          "n": 17,
+          "start": 52.75,
+          "end": 53.75,
+          "images": [
+            {
+              "t": 53.25,
+              "path": "public/reference/design-drawer/dd-20261216-1/scenes/017.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261216-1/scenes/017.jpg"
+        },
+        {
+          "n": 18,
+          "start": 53.75,
+          "end": 56.52,
+          "images": [
+            {
+              "t": 55.14,
+              "path": "public/reference/design-drawer/dd-20261216-1/scenes/018.jpg"
+            }
+          ],
+          "image": "public/reference/design-drawer/dd-20261216-1/scenes/018.jpg"
+        }
+      ],
+      "picks": []
     }
   ],
   "customIntents": [

@@ -1,0 +1,31 @@
+{
+  "reviewedAt": "2026-12-16",
+  "reviewerModel": "Gemini 4 Neon (XHigh) — gemini-4-neon-xhigh",
+  "reviewContext": "EP43 시트·그림 초안을 만든 대화와 분리된 제미나이 화면 없는 새 대화(research-run, 명령 없이 파일 읽기·결과 파일 쓰기만). 1차 전체 일곱 기준·합격 기준 1~6 점검 needs_fix(통과 5·수정 2, output/research/2026-12-16-1837-ep43-blind-review.md) → 지적 5건 모두 반영·재렌더 → 분리 새 대화(3dd54edd)에서 고친 5건 실물 재확인 pass(output/research/2026-12-16-1950-ep43-blind-recheck.md).",
+  "checks": {
+    "mobileTitleOk": true,
+    "thumbOneSecOk": true,
+    "synergyOk": true,
+    "openingOneMinOk": true,
+    "antiSlopVoiceOk": true,
+    "midVisualLearningOk": true,
+    "thumbCraftOk": true
+  },
+  "findings": [
+    "1차 needs_fix(통과 5·수정 2, 2026-12-16 18:37): 썸네일 D y=90px 상단 가로 합성 경계선 · 컷 3 하단 자막 첫 시도 누락(✖ 3개와 불일치) · 참고 썸네일 snl-tutor-clip-default.jpg 실물(1인 단독 컷) 서술 어긋남 · 시트 미재조립(위 훅 색 설명·태그 5→9개·20.4→20.3초·자리 표시자) · 컷 3~5 원리 캡처 열람 기록(opened) 누락 → 5건 모두 채택·수정·재렌더.",
+    "재확인 pass(2026-12-16 19:50, 3dd54edd): 썸네일 D 원본·200px 컬러·흑백 모두 가로 경계선 사라짐, 컷 3 자막 2줄('바나나! 바! 나! 나! 배! 내! 나!' / '아니, 왜!') 안전 영역 안·✖ 3개 일치, 참고 썸네일 서술·시트 수치·원리 캡처 5건 실물 일치 → 일곱 기준 7/7 예 및 3차 합격 기준 1~6번 모두 예.",
+    "참고 메모: EP43도 밤 거실 실사(어둡고 영화 같은 톤) — 12/16 대표님 EP42 보류 판정('다른 아이디어에선 어떻게 나오는지, 어둡고 영화 같은 실사만 쓰는지 확인')을 위해 바꾸지 않고 그대로 두고 7번 대표님 판정(EP42 2차 5번과 함께)으로 넘김."
+  ],
+  "verdict": "pass",
+  "extra": {
+    "criteria1To6": "all-pass",
+    "sameEmotionStart": true,
+    "curveMatch": true,
+    "diffFromEp42": true,
+    "noFakeExperience": true,
+    "sources": [
+      "output/research/2026-12-16-1837-ep43-blind-review.md",
+      "output/research/2026-12-16-1950-ep43-blind-recheck.md"
+    ]
+  }
+}

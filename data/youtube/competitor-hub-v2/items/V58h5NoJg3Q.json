@@ -106,5 +106,23 @@
     }
   },
   "rawPurged": true,
-  "analyzedAt": "2026-12-15T04:36:56.467Z"
+  "analyzedAt": "2026-12-15T04:36:56.467Z",
+  "studioSnapshots": {
+    "first": {
+      "date": "2026-12-16",
+      "views": 120000,
+      "viewsText": "12만회",
+      "multiplier": 26,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-키워드"
+    },
+    "latest": {
+      "date": "2026-12-16",
+      "views": 120000,
+      "viewsText": "12만회",
+      "multiplier": 26,
+      "capped": false,
+      "sourceTag": "조사탭-쇼츠-키워드"
+    }
+  }
 }

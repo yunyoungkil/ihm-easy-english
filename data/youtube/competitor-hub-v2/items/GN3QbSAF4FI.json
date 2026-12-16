@@ -278,12 +278,12 @@
       "sourceTag": "조사탭-쇼츠-실적우수"
     },
     "latest": {
-      "date": "2026-12-15",
-      "views": 440000,
-      "viewsText": "44만회",
+      "date": "2026-12-16",
+      "views": 450000,
+      "viewsText": "45만회",
       "multiplier": 62,
       "capped": false,
-      "sourceTag": "조사탭-쇼츠-최근"
+      "sourceTag": "조사탭-쇼츠-실적우수"
     }
   }
 }

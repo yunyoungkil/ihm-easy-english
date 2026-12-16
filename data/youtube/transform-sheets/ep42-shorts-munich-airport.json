@@ -3,7 +3,7 @@
   "episodeId": "ep42-shorts-munich-airport",
   "sourceVideoId": "49VA7-b8oyc",
   "createdAt": "2026-12-15",
-  "status": "draft",
+  "status": "approved",
   "format": "SHORTS",
   "topic": "공항 게이트 상황극 — 한국인 여행자가 '피렌체'라고 해도 미국인 직원은 못 알아듣는다. 탑승권과 방송엔 Florence(플로런스). 같은 도시에 이름이 둘이라 아무도 틀리지 않았다",
   "audienceBridge": "해외여행 게이트에서 내 도시 이름을 말했는데 직원이 못 알아듣는 순간 + 머리 위 방송은 처음부터 다른 이름(Florence)으로 부르고 있었다는 빈틈 하나",
@@ -993,6 +993,13 @@
     "2차 합격 기준 5번: 대표님이 교본·1차·2차 감정 곡선 비교 그림을 보고 '2차에는 볼 이유가 있다' 판단 — 그 뒤에 합격 기준 파일 2차 결과 칸을 적는다",
     "관련 동영상·재생목록: 시험 판정 뒤 정한다(쇼츠 기본 재생목록)"
   ],
-  "thumbnailPicks": [],
-  "titlePicks": []
+  "thumbnailPicks": [
+    "images/ep42-shorts-munich-airport/thumb-A.jpg",
+    "images/ep42-shorts-munich-airport/thumb-D.jpg"
+  ],
+  "titlePicks": [
+    "'피렌체요!' 해도 못 알아듣는 공항 직원, 누가 틀렸을까요?"
+  ],
+  "approvedAt": "2026-12-16T14:20:31.321Z",
+  "approvedFingerprint": "23a922f3a4d7067b0965eaaddc99e4d4e3f136bb97973634733d1463fb3ac8f3"
 }

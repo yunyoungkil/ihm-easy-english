@@ -7365,6 +7365,20 @@
       "ai": "Gemini 4 Neon (XHigh)",
       "pauseMin": 0,
       "note": ""
+    },
+    {
+      "id": "time-20261216-8",
+      "task": "EP42 승인 뒤 음성·렌더·예약 업로드",
+      "estimateMin": [
+        60,
+        120
+      ],
+      "startedAt": "2026-12-16T23:10:37+09:00",
+      "endedAt": null,
+      "actualMin": null,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5"
     }
   ],
   "ideaComments": {

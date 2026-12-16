@@ -2,16 +2,6 @@
   "version": 1,
   "items": [
     {
-      "videoId": "S0NViq87zzI",
-      "multiplier": 100,
-      "capped": true,
-      "sourceTag": "조사탭-롱폼-실적우수",
-      "query": "",
-      "addedAt": "2026-12-16T02:26:33.851Z",
-      "attempts": 0,
-      "lastReason": ""
-    },
-    {
       "videoId": "z3mlQus3MqQ",
       "multiplier": 61,
       "capped": false,

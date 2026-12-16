@@ -3965,9 +3965,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-16T14:37:40+09:00",
+      "evidence": "12/16 EP42 2차 길 안내 2026-12-16-ep42-skit-v2.md를 npm run route -- done --no-review로 닫음: '검사 없이 닫았습니다: 코드 79줄(시험 0줄 따로)·위험 코드 없음'(커밋 전 변경 기준 측정)",
       "checkOn": "2026-12-16",
       "route": "now",
       "comments": [
@@ -4903,6 +4903,128 @@
           "text": "어떻게: decideCollectForce에서 force여도 오늘 표시가 다른 PC 것이면 수집 건너뛰기(같은 PC면 지금처럼 다시 모음), 정말 다시 모을 땐 --recollect. 문서 5곳 같은 말로 고침. 얼마나: 코드 5~10줄+시험 2개+문서, 30~60분(짐작). 왜 now: 대표님이 두 PC 중복을 막으라고 한 일(12/12 논의)의 남은 구멍. 그 사이 집 PC는 LATEST 0-28 안내대로 '브리핑해'에도 node scripts/briefing.mjs --no-sync로 받은 숫자만 씀.",
           "by": "AI",
           "at": "2026-12-16T11:56:15+09:00"
+        }
+      ]
+    },
+    {
+      "id": "bug-20261216-4",
+      "kind": "bug",
+      "title": "경쟁 비교 묶음에 예능 클립이 섞임(졸업한 지 10년인데 아직도 학교 오는 선배, 230만 회·배수 100)",
+      "detail": "data/youtube/competitor-hub-v2/items/-2byT3Z2mKY.json: 조사탭-쇼츠-실적우수로 들어온 코미디 클립이 설명란 #영어듣기 태그 때문에 영어 쇼츠 배수 비교 묶음에 그대로 있음. 12/06 결정(예능·화제 인물 클립은 배수 비교에서 빼고 트렌드 섞기 재료로)과 어긋나는지 확인 필요. 12/16 제미나이 조사가 '검색이 엉뚱한 기준을 섞는 방해 자료' 사례로 짚음.",
+      "stageIds": [
+        "Y1"
+      ],
+      "createdAt": "2026-12-16T13:40:56+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "12/06 예능 클립 거름망이 조사탭 실적우수 경로에도 걸리는지 확인하고, 안 걸리면 그 경로에 같은 거름망을 붙인다. 작은 수정이라 다음 코드 묶음 길 안내에 함께 넣는 게 가장 싸다.",
+          "by": "AI",
+          "at": "2026-12-16T13:40:56+09:00"
+        }
+      ]
+    },
+    {
+      "id": "test-20261216-1",
+      "kind": "test",
+      "title": "연출된 짧은 상황극 허용(12/16) 첫 적용: EP42 2차 시트가 '실제 일처럼 말하지 않는 극'으로 보이고 백지 눈 검수·안전선 검사를 통과하는지",
+      "detail": "12/16 대표님 결정: 실제 있었던 일·내 경험·지인 일처럼 말하지 않고 누가 봐도 연출된 짧은 극(AI 인물 둘, Gero·Olin)은 써도 된다. EP42 2차(감정 곡선 재기)에서 처음 쓴다. 확인할 것: 대본에 '제가 겪은'·'제 친구가'·'실제로 있었던' 같은 말이 없는지, 나레이션 자연스러움 검사의 1인칭 확인필요 경고가 인물 대사에서 나오면 극 대사임을 시트에 적었는지, 다른 회사 백지 눈이 '날조처럼 보인다'고 짚지 않는지.",
+      "stageIds": [
+        "Y3"
+      ],
+      "createdAt": "2026-12-16T13:46:47+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "done",
+      "doneAt": "2026-12-16T17:47:53+09:00",
+      "evidence": "EP42 2차 시트에서 확인: SCRIPT.md·시트·v2-content에 '제가 겪은·제 친구가·실제로 있었던' 0건(grep -c), 말투 검사 SCRIPT.md 문장 6개 이슈 0개(1인칭 경고 없음), 다른 회사 백지 눈(제미나이 Neon) 두 번째 재확인 output/research/2026-12-16-1742-ep42-v2-blind-recheck2.md에서 noFakeExperience 예·판정 pass, 시트 검사 막힘 0 경고 0",
+      "checkOn": "2026-12-18",
+      "route": "now",
+      "comments": [
+        {
+          "text": "EP42 2차 시트를 만들 때 함께 확인하고, 통과하면 근거를 적어 닫는다.",
+          "by": "AI",
+          "at": "2026-12-16T13:46:47+09:00"
+        }
+      ]
+    },
+    {
+      "id": "bug-20261216-5",
+      "kind": "bug",
+      "title": "AI 스튜디오 참고 사진 붙이기가 30초 멈춤(버튼 이름이 'Insert images, videos 또는 files'로 바뀜)",
+      "detail": "12/16 EP42 2차 그림: 참고 사진 없는 그림은 저장되고, --ref를 준 그림만 'locator.click: Timeout 30000ms exceeded'로 3번 실패. 열린 화면 버튼을 읽어 보니 aria-label이 'Insert images, videos 또는 files'(화면 말 섞임). scripts/aistudio-attachments.mjs INSERT_BUTTON이 옛 이름과 완전히 같은 것만 찾았다.",
+      "stageIds": [
+        "Y3"
+      ],
+      "createdAt": "2026-12-16T14:08:54+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "done",
+      "doneAt": "2026-12-16T14:13:10+09:00",
+      "evidence": "첨부 버튼 찾기를 앞부분 맞추기(button[aria-label^='Insert images'])로 바꾼 뒤 참고 그림 2장을 붙여 desk-twoshot-v1.jpg·traveler-pass-v1.jpg(각 3072x5504, 4K) 저장됨, node --test scripts/tests/aistudio-attachments.test.mjs pass 10 fail 0",
+      "route": "now",
+      "comments": [
+        {
+          "text": "앞부분 'Insert images'만 맞추도록 한 줄 고침(aistudio-attachments 시험 10/10 통과). 참고 사진 붙인 그림이 실제로 저장되면 근거를 적어 닫는다. 영상 생성(generate-aistudio-video)도 같은 함수를 써서 함께 고쳐진다.",
+          "by": "AI",
+          "at": "2026-12-16T14:08:54+09:00"
+        }
+      ]
+    },
+    {
+      "id": "bug-20261216-6",
+      "kind": "bug",
+      "title": "길 안내에 바꿀 파일 경로를 줄여 적으면 일꾼 쓰기가 막히고, 한 번 멈춘 뒤엔 같은 길 안내로 다시 못 띄움",
+      "detail": "12/16 EP42 2차: 바꿀 파일을 'scripts/render-cards.mjs'처럼 앞 폴더를 빼고 적자(앞 칸에 '모두 videos/... 아래'라고 씀) 문지기가 저장소 맨 위 경로로 허락해 실제 파일 쓰기가 거절됨. 일꾼이 cuts.mjs를 쓸 때 구현 도장이 찍혀 impl-run이 '이미 구현 도장'으로 재실행을 거절, 남은 일을 새 길 안내(-render)로 나눠 맡김",
+      "stageIds": [
+        "Y3"
+      ],
+      "createdAt": "2026-12-16T14:26:07+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "ready 단계에서 바꿀 파일 경로마다 실제 파일(또는 부모 폴더)이 있는지 확인해 없으면 막는 검사를 넣으면 같은 일이 안 생김(30줄 안팎). 멈춤 보고가 있는 구현 도장이면 impl-run이 같은 길 안내로 한 번 더 띄우게 할지는 따로 판단",
+          "by": "AI",
+          "at": "2026-12-16T14:26:07+09:00"
+        }
+      ]
+    },
+    {
+      "id": "test-20261216-2",
+      "kind": "test",
+      "title": "나아졌지만 다른 아이디어에는 어떻게 나오는지 확인해야겠음. 실사 이미지만 쓰는지, 다양하게 쓰는지, 이 어둡고 영화 같은 실사만 쓰는지",
+      "detail": "12/16 EP42 2차 판정(합격 기준 5번)을 보류하신 이유. 실측: 썸네일 A를 EP35~42 나란히 보면 EP39~42 네 편 연속 어둡고 영화 같은 실사(EP35·36 밝은 종이·탁자, EP38 글자 그래픽). 3차 시험(강세 한 곳 챌린지)과 그다음 새 기획에서 그림 방식이 내용에 맞게 달라지는지, 어두운 실사로 굳는지 본다. 3차 작업에 미리 알리지 않는다(무엇이 저절로 나오는지 보는 시험이라).",
+      "stageIds": [
+        "Y3"
+      ],
+      "createdAt": "2026-12-16T18:02:46+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "checkOn": "2026-12-20",
+      "route": "now",
+      "comments": [
+        {
+          "text": "3차 시트가 나오면 EP35~42 썸네일 줄에 3차를 붙여 그림 방식만 나란히 보여 드리고, EP42 2차 5번과 3차 7번을 함께 판정받는다. 네 편 연속이라 같은 문제가 두 편 넘게 이어진 셈이지만, 그림 방식은 고정 금지 영역이라 규칙을 새로 만들지 않고 3차 결과를 근거로 논의한다.",
+          "by": "AI",
+          "at": "2026-12-16T18:02:46+09:00"
         }
       ]
     }
@@ -7120,6 +7242,38 @@
     },
     {
       "id": "time-20261216-2",
+      "task": "방대한 데이터 소화 문제 조사(제미나이 위탁) + 12/15 벤치마킹 논의에 대조·덧붙임",
+      "estimateMin": [
+        15,
+        40
+      ],
+      "startedAt": "2026-12-16T13:29:02+09:00",
+      "endedAt": "2026-12-16T13:41:16+09:00",
+      "actualMin": 12,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
+    },
+    {
+      "id": "time-20261216-3",
+      "task": "EP42 2차: 피렌체 상황극·감정 곡선 재작업(대본·대표 컷·시트·백지 눈)",
+      "estimateMin": [
+        40,
+        120
+      ],
+      "startedAt": "2026-12-16T13:57:52+09:00",
+      "endedAt": "2026-12-16T18:03:01+09:00",
+      "actualMin": 245,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
+    },
+    {
+      "id": "time-20261216-4",
       "task": "브리핑 하루 한 번만 모으기 규칙(어느 PC든 오늘 수집 끝이면 받은 숫자만)",
       "estimateMin": [
         30,
@@ -7133,6 +7287,36 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": ""
+    },
+    {
+      "id": "time-20261216-5",
+      "task": "새 시험 시트 2편: 소재 후보 3개 찾기(경쟁 쇼츠·시청자 말·우리 성적)",
+      "estimateMin": [
+        15,
+        45
+      ],
+      "startedAt": "2026-12-16T17:40:11+09:00",
+      "endedAt": "2026-12-16T17:46:01+09:00",
+      "actualMin": 6,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
+    },
+    {
+      "id": "time-20261216-6",
+      "task": "새 시험 시트 2편(강세 한 곳 챌린지): 합격 기준·교본 뜯기·목차·감정 곡선",
+      "estimateMin": [
+        40,
+        120
+      ],
+      "startedAt": "2026-12-16T17:50:44+09:00",
+      "endedAt": null,
+      "actualMin": null,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5"
     }
   ],
   "ideaComments": {

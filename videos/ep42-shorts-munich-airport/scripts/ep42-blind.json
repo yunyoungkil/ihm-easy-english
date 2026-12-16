@@ -1,7 +1,7 @@
 {
   "reviewedAt": "2026-12-16",
   "reviewerModel": "Gemini 4 Neon (XHigh) — gemini-4-neon-xhigh",
-  "reviewContext": "시트·2차 그림을 만든 대화와 분리된 제미나이 화면 없는 새 대화(research-run, 명령 없이 파일 읽기·결과 파일 쓰기만). 2차 AI 티 빼기 실물 전체 일곱 기준 점검(46b7f963) → 지적 3건 수정 뒤 고친 부분만 재확인(589f52e0) 통과. 결과 원문 output/research/2026-12-16-0110-ep42-v2-blind-review.md · 2026-12-16-0118-ep42-v2-blind-recheck.md (1차 기록: 2026-12-15-2357-ep42-blind-review.md 외 2건)",
+  "reviewContext": "시트·2차(피렌체 상황극) 그림을 만든 대화와 분리된 제미나이 화면 없는 새 대화(research-run, 명령 없이 파일 읽기·결과 파일 쓰기만). 2차 실물 전체 일곱 기준 점검 needs_fix(output/research/2026-12-16-1436-research.md) → 지적 반영 뒤 재확인 needs_fix 1건(2026-12-16-1731-research.md, thumbCraftOk) → B·D 글자 48px 올린 뒤 썸네일만 재확인 pass(2026-12-16-1750-ep42-v2-blind-recheck3.md). 1차(뮌헨) 기록: scripts/ep42-blind-round1.json",
   "checks": {
     "mobileTitleOk": true,
     "thumbOneSecOk": true,
@@ -12,9 +12,10 @@
     "thumbCraftOk": true
   },
   "findings": [
-    "1차(12/15~16) 3차 pass 뒤 대표님 요청('강의 자료 더 참고해서 AI 티 더 빼기')으로 Foyege 2단계 기준 인물·90mm 수평 빈 플랩 안내판·원점→2카드 분기 도해·무박스 왼쪽 정렬·필름 그레인 5%로 2차 전면 개편",
-    "2차 1회차 needs_fix(6기준 예, midVisualLearningOk만 아니오): ① 컷 0 목 위 아래 자막('뮤닉'?) 대비 약함 ② 컷 2 위 카드(독일 이름·München) 어두움 및 시트 밝기 표기(62% vs 48%) 불일치 ③ 컷 1 음성 순서(k01→e01) 및 FACT-CHECK 6번 옛 시각·게이트 메모",
-    "2차 재확인 pass: ① 컷 0 아래 자막 페더 암막 88% 보강·안전 영역 문구 갱신 ② 컷 2 위 카드 밝기 76%·글자 명도 보정 및 시트·cuts.mjs 76% 통일 ③ 컷 1 움직임 음성 순서 일치·FACT-CHECK 6번 빈 플랩 실물 반영으로 일곱 기준 모두 예"
+    "2차 1회차 needs_fix(통과 3·수정 4): B 탑승권이 빈 목업 · C가 A와 같은 사진에 짝 제목 없음 · D '피렌체 vs 직원' 뜻 어색 · B·D 노랑 상자가 머리에 닿음 · 컷 04 방송 자막 없음 · 시트 1차 잔재 → 모두 채택(썸네일 두 줄 틀은 동결 규칙이라 유지)",
+    "재확인 needs_fix 1건(thumbCraftOk): B·D 노랑 상자가 머리에 맞닿음(사진 25%·35% 확대로 모자람) → B·D만 글자 두 줄 48px 위로(textShift)",
+    "썸네일 재확인 pass: B 상자 아래 끝 약 y435·머리 약 y525, D 약 y442·약 y500으로 틈 확인, 200px 컬러·흑백에서도 분리, 새 문제 없음 → 일곱 기준 모두 예",
+    "12/16 18시 대표님이 썸네일 A·D를 고르고 누가 틀렸을까요형 새 제목을 주문해 제목 3안(\"피렌체행 게이트 앞 실랑이, 여행자와 직원 중 누구 말이 맞을까요?\", 짝 A)을 더했다 — 이 백지 눈 검수가 본 범위 밖이며 slop-rewrite S1 0·S2 0·S3 0, 취향 0만 확인했다. 대표님 다음 판정(Gate 1) 때 함께 본다."
   ],
   "verdict": "pass"
 }

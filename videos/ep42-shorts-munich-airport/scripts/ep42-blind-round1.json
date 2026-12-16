@@ -1,0 +1,20 @@
+{
+  "reviewedAt": "2026-12-16",
+  "reviewerModel": "Gemini 4 Neon (XHigh) — gemini-4-neon-xhigh",
+  "reviewContext": "시트·2차 그림을 만든 대화와 분리된 제미나이 화면 없는 새 대화(research-run, 명령 없이 파일 읽기·결과 파일 쓰기만). 2차 AI 티 빼기 실물 전체 일곱 기준 점검(46b7f963) → 지적 3건 수정 뒤 고친 부분만 재확인(589f52e0) 통과. 결과 원문 output/research/2026-12-16-0110-ep42-v2-blind-review.md · 2026-12-16-0118-ep42-v2-blind-recheck.md (1차 기록: 2026-12-15-2357-ep42-blind-review.md 외 2건)",
+  "checks": {
+    "mobileTitleOk": true,
+    "thumbOneSecOk": true,
+    "synergyOk": true,
+    "openingOneMinOk": true,
+    "antiSlopVoiceOk": true,
+    "midVisualLearningOk": true,
+    "thumbCraftOk": true
+  },
+  "findings": [
+    "1차(12/15~16) 3차 pass 뒤 대표님 요청('강의 자료 더 참고해서 AI 티 더 빼기')으로 Foyege 2단계 기준 인물·90mm 수평 빈 플랩 안내판·원점→2카드 분기 도해·무박스 왼쪽 정렬·필름 그레인 5%로 2차 전면 개편",
+    "2차 1회차 needs_fix(6기준 예, midVisualLearningOk만 아니오): ① 컷 0 목 위 아래 자막('뮤닉'?) 대비 약함 ② 컷 2 위 카드(독일 이름·München) 어두움 및 시트 밝기 표기(62% vs 48%) 불일치 ③ 컷 1 음성 순서(k01→e01) 및 FACT-CHECK 6번 옛 시각·게이트 메모",
+    "2차 재확인 pass: ① 컷 0 아래 자막 페더 암막 88% 보강·안전 영역 문구 갱신 ② 컷 2 위 카드 밝기 76%·글자 명도 보정 및 시트·cuts.mjs 76% 통일 ③ 컷 1 움직임 음성 순서 일치·FACT-CHECK 6번 빈 플랩 실물 반영으로 일곱 기준 모두 예"
+  ],
+  "verdict": "pass"
+}

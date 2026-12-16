@@ -1,0 +1,47 @@
+{
+  "slip": "2026-12-16-ep42-skit-v2-render.md",
+  "stamps": [
+    {
+      "role": "design",
+      "step": "ready",
+      "app": "claude",
+      "family": "opus",
+      "effort": "xhigh",
+      "model": "claude-opus-5-5",
+      "session": "6c8b6d9f-676b-4cb8-8d91-518ae70b1460",
+      "at": "2026-12-16T05:26:22.819Z",
+      "via": "claude-hook"
+    },
+    {
+      "role": "implement",
+      "step": "start",
+      "app": "gemini",
+      "family": "hydrogen",
+      "effort": "high",
+      "model": "gemini-4-hydrogen-high",
+      "session": "95fd9188-4bc9-44c5-8281-fb6032b2c8fa",
+      "at": "2026-12-16T05:30:38.891Z",
+      "via": "gemini-hook"
+    },
+    {
+      "role": "review",
+      "step": "start",
+      "app": "claude",
+      "family": "opus",
+      "effort": "xhigh",
+      "model": "claude-opus-5-5",
+      "session": "3d4a9b80-89ac-4eac-85d7-d72d85558a28",
+      "at": "2026-12-16T05:37:06.655Z",
+      "via": "claude-hook"
+    }
+  ],
+  "review": {
+    "findings": 4,
+    "design": 4,
+    "impl": 0,
+    "at": "2026-12-16T05:48:15.706Z"
+  },
+  "closed": {
+    "at": "2026-12-16T05:50:28.675Z"
+  }
+}

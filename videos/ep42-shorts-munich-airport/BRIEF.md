@@ -1,5 +1,7 @@
 # EP42 단독 쇼츠 기획서 — `ep42-shorts-munich-airport`
 
+> **2차(2026-12-16)로 바뀜 — 아래 본문은 1차(뮌헨 듣기 퀴즈) 기획 기록이다.** 2차는 같은 소재(영어 공항에서 다른 이름으로 불리는 도시)를 교본의 감정 곡선(두 사람 오해 → 뒤집힘 → 웃음)으로 다시 짠 피렌체 상황극 5컷 21.3초다. 2차의 글 원본은 [`scripts/v2-content.json`](scripts/v2-content.json), 대본은 [`SCRIPT.md`](SCRIPT.md), 합격 기준은 [`2026-12-15-benchmark-test-criteria.md`](../../knowledge/decisions/2026-12-15-benchmark-test-criteria.md)의 '2차 시험 — 감정 곡선 재기' 절.
+
 - **성격**: 벤치마킹 5단계 시험 시트 1편(논의 `2026-12-15-plan-knowledge-drawer-stage-routing` 묶음 2). 합격 기준은 시험 전에 [`knowledge/decisions/2026-12-15-benchmark-test-criteria.md`](../../knowledge/decisions/2026-12-15-benchmark-test-criteria.md)에 고정했다. 합격하면 이 흐름을 루프 코드로 잇고, 불합격이면 시트는 보관(`archived`)한다.
 - **자리**: 미정(시험 판정 뒤 대표님이 정한다). 음성·렌더는 Gate 1 승인 전에 만들지 않는다.
 - **방식 × 형식**: 반전·발견형 × 쇼츠(4컷 약 25.8초, 음성 실측 뒤 다시 맞춤)

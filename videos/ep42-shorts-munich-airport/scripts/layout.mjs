@@ -30,3 +30,19 @@ export const BOARD_V2 = {
 
 // thumbB-board-v2.jpg(3072×5504, 9:16)를 1080×1920 cover로 깔았을 때 MUNICH 오른쪽 빈 플랩 2칸 실측 좌표.
 export const THUMB_B_TILE = { x0: 800, y0: 850, x1: 1036, y1: 1082, fontSize: 118 };
+
+// traveler-pass-v1.jpg(3072×5504, 9:16)를 1080×1920 cover로 깔았을 때 탑승권 위쪽 절반 글자 자리(2026-12-16 메인 실측, 50px 격자).
+// 탑승권 네 꼭짓점 ≈ 왼위(145,728)·오위(345,685)·오아래(450,1195)·왼아래(250,1238, 손에 가림), 왼쪽으로 약 12도 기울어짐.
+// cx·cy = 글 상자 가운데, w·h = 기울이기 전 글 상자 크기, rotate = CSS 회전(도, 음수 = 시계 반대). 손(y≥1120)·아래 띠(y≥1130)와 안 겹친다.
+export const PASS_V2 = { cx: 275, cy: 854, w: 180, h: 120, rotate: -12, fontSize: 36, fontSize2: 34 };
+
+// 탑승권을 '진짜 탑승권'처럼 보이게 하는 무늬(12/16 백지 눈: 빈 하얀 판은 목업처럼 보임). 글자 없이 줄·막대만(34px 규칙과 무관한 무늬).
+// 층 하나를 탑승권 왼위 꼭짓점(left·top)에 놓고 transform-origin 0 0 · rotate(rotate도)로 돌린다. 아래 값은 그 층 안의 좌표(px).
+// 무늬는 탑승권 안쪽에만 둔다(가장자리 띠 없음 — 꼭짓점 실측 오차로 바깥 배경에 번질 수 있어서). 색은 multiply로 종이 명암을 살린다.
+export const PASS_SKIN = {
+  left: 145, top: 728, w: 205, h: 479, rotate: -12,
+  fields: [{ x: 18, y: 224, w: 72, h: 9 }, { x: 102, y: 224, w: 46, h: 9 }, { x: 18, y: 246, w: 54, h: 9 }, { x: 84, y: 246, w: 70, h: 9 }],
+  fieldColor: '#A39F97',
+  tear: { y: 296, x0: 10, x1: 195, color: '#9A968E' },
+  barcode: { x: 22, y: 318, w: 160, h: 62, color: '#2B2B2B' },
+};

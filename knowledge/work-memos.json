@@ -4889,9 +4889,9 @@
       "pc": "DESKTOP-GPI3LM1",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-16T12:10:59+09:00",
+      "evidence": "decideCollectForce가 오늘 수집 표시가 있으면 --force여도 false(--recollect만 true), briefing.mjs가 --recollect를 넘김. briefing-sync 시험 18/0·npm test 2055/0. 노트북 실제 npm run briefing -- --force: '오늘 이미 동기화돼 있어 생략 / 오늘 이미 스튜디오 지표 수집됨 — 생략', 숫자 파일 시각 그대로. 결정 2026-12-16-chat-briefing-collect-once.",
       "route": "now",
       "comments": [
         {
@@ -7109,6 +7109,22 @@
       "actualMin": 51,
       "memoId": "",
       "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
+    },
+    {
+      "id": "time-20261216-2",
+      "task": "브리핑 하루 한 번만 모으기 규칙(어느 PC든 오늘 수집 끝이면 받은 숫자만)",
+      "estimateMin": [
+        30,
+        70
+      ],
+      "startedAt": "2026-12-16T12:01:26+09:00",
+      "endedAt": "2026-12-16T12:11:19+09:00",
+      "actualMin": 10,
+      "memoId": "",
+      "pc": "DESKTOP-GPI3LM1",
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": ""

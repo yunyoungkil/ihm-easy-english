@@ -61,7 +61,7 @@ export async function recordBriefingDone({
 // ---- 두 PC 브리핑 수집 한 번만(2026-12-14 논의 2026-12-12-plan-two-pc-data-merge 묶음 2) ----------------------------
 // 그날 첫 PC가 수집을 끝내면 '오늘 수집 끝(PC·시각)' 표시를 숫자와 함께 바로 올리고, 두 번째 PC의 대화 시작 수집은
 // 받은 표시가 오늘 것이면 억지로 다시 모으지 않는다(받은 숫자가 오늘 것이라 수집·스튜디오 창이 저절로 건너뛰어진다).
-// 대표님이 '브리핑해'(npm run briefing -- --force)라고 하면 지금처럼 다시 모은다.
+// '브리핑해'(npm run briefing -- --force)여도 오늘 표시가 있으면 다시 모으지 않는다(2026-12-16 대표님). 다시 모으기는 --recollect.
 
 /** 올라온 '오늘 수집 끝' 표시를 읽는다. 없거나 깨졌으면 null. */
 export function readBriefingCollect(projectDir = PROJECT_DIR) {
@@ -80,13 +80,14 @@ export function collectedToday(record, now = new Date()) {
 }
 
 /**
- * 이번 실행이 수집을 억지로 다시 할지. 대표님 --force는 늘 다시, 대화 시작 훅이 띄운 뒤쪽 수집(--background)은
- * 오늘 표시가 없을 때만 다시(그날 첫 PC는 새벽 값 대신 아침 숫자를 새로 모은다 — 12/09 묶음 C의 강제 수집 뜻 유지).
+ * 이번 실행이 수집을 억지로 다시 할지. 어느 PC든 오늘 수집 끝 표시가 있으면 --force('브리핑해')여도 다시 모으지 않고
+ * 받은 숫자만 쓴다(2026-12-16 대표님: 토큰·스튜디오 창 낭비 줄이기). 정말 다시 모을 때만 --recollect.
+ * 표시가 없으면 --force·--background는 새로 모은다(그날 첫 PC는 새벽 값 대신 아침 숫자 — 12/09 묶음 C 뜻 유지).
  */
-export function decideCollectForce({force = false, background = false, record = null, now = new Date()} = {}) {
-  if (force) return true;
-  if (background) return !collectedToday(record, now);
-  return false;
+export function decideCollectForce({force = false, background = false, recollect = false, record = null, now = new Date()} = {}) {
+  if (recollect) return true;
+  if (collectedToday(record, now)) return false;
+  return force || background;
 }
 
 /** 방금 모았으면 표시를 쓴다. 아무것도 새로 안 모았으면 쓰지 않는다(null). */

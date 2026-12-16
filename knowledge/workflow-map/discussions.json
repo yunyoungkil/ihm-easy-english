@@ -1,5 +1,98 @@
 [
   {
+    "id": "2026-12-16-chat-briefing-collect-once",
+    "date": "2026-12-16",
+    "status": "applied",
+    "source": "chat",
+    "title": "대화 결정: 어느 PC든 그날 브리핑 수집이 끝났으면 \"브리핑해\"여도 다시 모으지 않고 받은 숫자만 쓴다",
+    "summary": "대표님 확정(2026-12-16 11시대, 노트북에서 집 PC로 옮기며): 항상 다시 모으게 하지 말고, 어느 PC든 브리핑 수집이 끝나면 \"오늘은 다시 모으지 말고 받은 숫자만 쓰라\"를 규칙으로 — 토큰 낭비를 줄인다. 오늘 수집 끝 표시(data/youtube/briefing-collect.json)가 오늘 날짜면 --force(\"브리핑해\")·대화 시작 훅 모두 다시 모으지 않고, 대표님이 \"다시 모아\"라고 할 때만 --recollect로 새로 모은다.",
+    "why": "12/14 두 PC 한 번만 수집은 대화 시작 훅만 표시를 봤고, \"브리핑해\"는 규칙(브리핑 지침·클로드 기억)대로 --force라 decideCollectForce가 무조건 다시 모았다(bug-20261216-3). 같은 날 두 번째 브리핑마다 숫자 수집·스튜디오 창·재료 토큰이 다시 들었다.",
+    "currentAndGaps": [
+      "전: --force면 오늘 표시가 있어도 다시 모음(다른 PC든 같은 PC든), 시작 훅 뒤쪽 수집만 표시를 보고 건너뜀.",
+      "빈 곳: 사람 말(\"브리핑해 → --force\")과 코드가 어긋나 두 번째 PC에서 중복 수집."
+    ],
+    "proposal": [
+      "scripts/briefing-sync.mjs decideCollectForce: --recollect면 새로, 오늘 표시가 있으면 안 모음, 없으면 --force·--background만 새로.",
+      "scripts/briefing.mjs: --recollect 플래그를 넘긴다(--force는 하루 1회 가드만 건너뛰고 재료를 낸다).",
+      "브리핑 지침 00·01, episode-planning 00-unblock-and-weekly 두 사본, LATEST 주의 줄, 클로드 기억에 같은 말."
+    ],
+    "tradeoffs": [
+      "같은 날 저녁에 정말 새 숫자가 필요하면 대표님이 \"다시 모아\"라고 해야 한다 — 유튜브 숫자는 하루 단위라 보통 필요 없다.",
+      "그날 첫 수집이 일부만 됐으면(예: 스튜디오 실패) 표시가 있어도 빠진 칸은 하루 1회 묵은 값 검사가 따로 채운다."
+    ],
+    "relatedFiles": [
+      {
+        "path": "scripts/briefing-sync.mjs",
+        "label": "오늘 수집 끝이면 다시 안 모음"
+      },
+      {
+        "path": "scripts/briefing.mjs",
+        "label": "--recollect 플래그"
+      },
+      {
+        "path": "knowledge/playbooks/briefing/00-autonomous-briefing.md",
+        "label": "브리핑 지침 수동 요청 예외"
+      }
+    ],
+    "linkItems": [
+      {
+        "id": "collect-once",
+        "label": "✅ 어느 PC든 오늘 수집 끝이면 브리핑해여도 받은 숫자만(다시 모아만 --recollect)"
+      }
+    ],
+    "suggestedLinks": [
+      {
+        "itemId": "collect-once",
+        "stageId": "Y1"
+      }
+    ],
+    "mindmapMd": "# 12/16 브리핑 하루 한 번만 모으기\n## 문제\n- 브리핑해(--force)는 늘 다시 모음\n- 두 번째 PC도 스튜디오 창·토큰 다시 씀\n## 결정\n- 오늘 수집 끝 표시가 있으면 안 모음\n  - 어느 PC든·브리핑해여도\n- 다시 모아일 때만 --recollect\n## 확인\n- 시험: decideCollectForce 5가지\n- 실제: 노트북에서 브리핑해 다시 돌려 안 모음",
+    "comments": {},
+    "appliedItems": {
+      "collect-once": {
+        "state": "active",
+        "note": "오늘 수집 끝 표시(data/youtube/briefing-collect.json)가 오늘 날짜면 --force·--background도 다시 모으지 않고 받은 숫자만 쓴다. 다시 모으기는 대표님이 \"다시 모아\"라고 할 때 --recollect.",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/briefing-sync.test.mjs",
+              "has": "다시 모아(--recollect)만 표시를 넘는다"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/briefing-sync.mjs",
+            "has": "if (collectedToday(record, now)) return false;"
+          },
+          {
+            "path": "scripts/briefing.mjs",
+            "has": "const recollect = args.includes('--recollect');"
+          },
+          {
+            "path": "knowledge/playbooks/briefing/00-autonomous-briefing.md",
+            "has": "어느 PC든 그날 브리핑 수집이 끝났으면"
+          },
+          {
+            "path": ".agents/skills/episode-planning/references/00-unblock-and-weekly.md",
+            "has": "어느 PC든 그날 브리핑 수집이 끝났으면"
+          }
+        ],
+        "stageBody": [
+          {
+            "stage": "Y1",
+            "has": "knowledge/playbooks/briefing/00-autonomous-briefing.md"
+          }
+        ],
+        "verify": {
+          "kind": "real",
+          "evidence": "2026-12-16 11:5x 노트북(GPI3LM1, 오늘 수집 표시 11:02 있음)에서 npm run briefing -- --force 실행 → '오늘 이미 동기화돼 있어 생략 / 오늘 이미 스튜디오 지표 수집됨 — 생략', 수집 표시 올림 줄 없음, studio-metrics.json(11:01:38)·briefing-collect.json(11:02:27) 시각 그대로, 브리핑 재료는 그대로 나옴. npm test 2055/0."
+        }
+      }
+    }
+  },
+  {
     "id": "2026-12-15-plan-knowledge-drawer-stage-routing",
     "date": "2026-12-15",
     "status": "discussing",

@@ -145,7 +145,7 @@
 ### 5-1. `AGENTS.md`
 - `### 세션 시작 시 성장 브리핑 (2026-11-06)` 절을 **짧고 명확하게 개정**한다:
   - 유일한 원본으로 `knowledge/playbooks/briefing/00-autonomous-briefing.md`를 명시.
-  - 두 AI 모두 대화 시작 훅이 재료를 모은다. 시작 훅 재료가 없거나 대표님이 브리핑을 부르면 **`npm run briefing -- --force` 한 번으로** 다시 받는다(2026-12-11 묶음 4-1).
+  - 두 AI 모두 대화 시작 훅이 재료를 모은다. 시작 훅 재료가 없거나 대표님이 브리핑을 부르면 **`npm run briefing -- --force` 한 번으로** 다시 받는다(2026-12-11 묶음 4-1). 어느 PC든 그날 브리핑 수집이 끝났으면(`data/youtube/briefing-collect.json`이 오늘 날짜) `--force`여도 다시 모으지 않고 받은 숫자만 쓴다 — 코드가 막는다(`decideCollectForce`, 2026-12-16 대표님: 토큰·스튜디오 창 낭비 줄이기). 정말 다시 모으는 건 대표님이 "다시 모아"라고 할 때만 `npm run briefing -- --force --recollect`.
   - 시작 문구는 **`업데이트를 요약해서 먼저 보고드립니다.`** + 기준 시각 병기.
   - 기존의 2026-11-19 의무 4건 숙제(`diagnoseWorkflowLoop` 1건 + `diagnoseCodebaseHygiene` 각 1안 강제 제시) 문구를 제거하고, **데이터 기반 AI 자율 보수·진화(삭제·수정·업그레이드·기능 추가) + 3단계 권한선 + 자기 개선 브레이크**로 교체한다.
 - 수정 후 `AGENTS.md` 크기가 190줄·22KB 이하이고 `playbook-guard.test.mjs`가 검사하는 모든 문구가 그대로 남아 있는지 확인한다.

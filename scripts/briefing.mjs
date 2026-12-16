@@ -41,6 +41,8 @@ const args = process.argv.slice(2);
 const noSync = args.includes('--no-sync');
 const skipSync = noSync || process.env.BRIEFING_NO_SYNC === '1';
 const force = args.includes('--force');
+// 오늘 수집 끝 표시가 있어도 정말 다시 모을 때만(대표님이 '다시 모아'라고 할 때, 2026-12-16)
+const recollect = args.includes('--recollect');
 // 대화 시작 훅이 뒤에서 띄우는 수집(2026-12-14 두 PC 묶음 2): 하루 1회 가드는 건너뛰되(훅이 이미 첫 대화로 판정),
 // 다른 PC가 오늘 모아 올린 표시가 있으면 억지로 다시 모으지 않는다. 예전엔 --force라 두 번째 PC도 늘 다시 모으고 스튜디오 창을 띄웠다.
 const background = args.includes('--background');
@@ -81,7 +83,7 @@ let syncNote = '동기화 생략(--no-sync)';
 let studioSyncNote = '스튜디오 수집 생략(--no-sync)';
 if (!skipSync) {
   const collectRecord = readBriefingCollect(projectDir); // 공통 시작 준비가 방금 받은 뒤라 다른 PC 표시가 보인다
-  const collectForce = decideCollectForce({force, background, record: collectRecord});
+  const collectForce = decideCollectForce({force, background, recollect, record: collectRecord});
   [syncNote, studioSyncNote] = await Promise.all([
     ensureDashboard({waitMs: 12000}) // allow-literal: 대시보드 켜기 대기
       .then(() => syncIfStale({timeoutMs: 60000, force: collectForce}))

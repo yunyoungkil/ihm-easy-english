@@ -152,10 +152,14 @@ import {resolveTargetPushFiles} from '../owner-write-push.mjs';
 
 const projectRootB = join(import.meta.dirname, '..', '..');
 
-test('두 PC 묶음 2: 대표님 --force는 늘 다시, 시작 훅 뒤쪽 수집은 오늘 표시가 없을 때만 다시, 그 밖엔 억지로 안 모음', () => {
+test('두 PC 묶음 2·12/16: 오늘 표시가 있으면 --force·--background도 다시 안 모음(--recollect만), 표시가 없으면 둘 다 새로, 그 밖엔 억지로 안 모음', () => {
   const today = {date: '2026-11-09', at: '2026-11-09T09:30:00+09:00', pc: 'LAPTOP', api: true, studio: true};
   const yesterday = {...today, date: '2026-11-08', at: '2026-11-08T09:30:00+09:00'};
-  assert.equal(decideCollectForce({force: true, background: true, record: today, now: NOW}), true);
+  assert.equal(decideCollectForce({force: true, background: true, record: today, now: NOW}), false, '브리핑해(--force)여도 어느 PC든 오늘 모았으면 받은 숫자만(12/16)');
+  assert.equal(decideCollectForce({force: true, record: today, now: NOW}), false);
+  assert.equal(decideCollectForce({force: true, record: null, now: NOW}), true, '오늘 표시가 없으면 브리핑해는 새로 모은다');
+  assert.equal(decideCollectForce({force: true, record: yesterday, now: NOW}), true);
+  assert.equal(decideCollectForce({recollect: true, record: today, now: NOW}), true, '다시 모아(--recollect)만 표시를 넘는다');
   assert.equal(decideCollectForce({background: true, record: null, now: NOW}), true, '그날 첫 PC는 아침 숫자를 새로 모은다');
   assert.equal(decideCollectForce({background: true, record: yesterday, now: NOW}), true);
   assert.equal(decideCollectForce({background: true, record: today, now: NOW}), false, '다른 PC가 오늘 모았으면 다시 안 모음');
@@ -228,7 +232,8 @@ test('두 PC 묶음 2: 시작 훅은 뒤쪽 수집을 --background로 띄우고,
   assert.doesNotMatch(hook, /'briefing\.mjs'\), '--force'\]/);
   const cli = readFileSyncB(join(projectRootB, 'scripts', 'briefing.mjs'), 'utf8');
   assert.match(cli, /const checkDaily = !force && !background &&/);
-  assert.match(cli, /decideCollectForce\(\{force, background, record: collectRecord\}\)/);
+  assert.match(cli, /decideCollectForce\(\{force, background, recollect, record: collectRecord\}\)/);
+  assert.match(cli, /const recollect = args\.includes\('--recollect'\)/);
   assert.match(cli, /syncIfStale\(\{timeoutMs: 60000, force: collectForce\}\)/);
   assert.match(cli, /syncStudioMetricsIfStale\(\{timeoutMs: 120000, force: collectForce\}\)/);
   assert.match(cli, /pushBriefingCollect\(\{projectDir\}\)/);

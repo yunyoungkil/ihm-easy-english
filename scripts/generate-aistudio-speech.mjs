@@ -15,12 +15,9 @@
 import {chromium} from 'playwright-core';
 import {existsSync, mkdirSync, writeFileSync} from 'node:fs';
 import {dirname, resolve} from 'node:path';
-import {spawn} from 'node:child_process';
 import {ALLOW_VOICE_GATE, checkVoiceGate, findProjectDirFromOutput} from './production-gate.mjs';
+import {ensureAutomationChrome, openBackgroundPage} from './setup-automation-chrome.mjs';
 
-const PROFILE_DIR = 'C:\\Users\\yunyo\\AppData\\Local\\Google\\Chrome\\AutomationProfile';
-const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
-const DEBUG_PORT = 9222;
 export const DEFAULT_VOICE = 'Gero'; // 채널 목소리는 남성 Gero로 고정(scripts/tts-config.mjs, 2026-11-09 사용자 결정)
 
 /** 화면의 "+ Expression" 목록에 있는 태그 40개(2026-11-16 확인). 이 밖의 <...>는 소리 내어 읽거나 어색하게 처리될 수 있어 거부한다. */
@@ -75,17 +72,6 @@ export function decodeAudioDataUrl(src) {
   return {mime: m[1], bytes: Buffer.from(m[2], 'base64')};
 }
 
-async function ensureChrome() {
-  try { if ((await fetch(`http://127.0.0.1:${DEBUG_PORT}/json/version`)).ok) return; } catch { /* 꺼져 있음 */ }
-  // window-visible: 크롬은 화면 프로그램이라 숨기면 자동화 창이 안 보임(12/14 no-focus-steal)
-  spawn(CHROME_PATH, [`--remote-debugging-port=${DEBUG_PORT}`, '--remote-allow-origins=*', `--user-data-dir=${PROFILE_DIR}`, '--no-first-run', '--no-default-browser-check', 'https://aistudio.google.com'], {detached: true, stdio: 'ignore'}).unref();
-  for (let i = 0; i < 30; i += 1) {
-    await new Promise((r) => setTimeout(r, 500));
-    try { if ((await fetch(`http://127.0.0.1:${DEBUG_PORT}/json/version`)).ok) return; } catch { /* 계속 기다림 */ }
-  }
-  throw new Error('자동화용 크롬을 켜지 못했습니다');
-}
-
 /** 안내 팝업의 배경막이 클릭을 가로막으면 Escape로 닫는다. 결제·업그레이드 버튼은 누르지 않는다. */
 async function dismissOverlays(page) {
   for (let i = 0; i < 4; i += 1) {
@@ -117,9 +103,9 @@ export async function generateAiStudioSpeech(options) {
 }
 
 async function generateOnce({text, style = '', voice = DEFAULT_VOICE, output}) {
-  await ensureChrome();
-  const browser = await chromium.connectOverCDP(`http://localhost:${DEBUG_PORT}`);
-  const page = await browser.contexts()[0].newPage();
+  const chrome = await ensureAutomationChrome();
+  const browser = await chromium.connectOverCDP(chrome.endpoint);
+  const page = await openBackgroundPage(browser);
   try {
     await page.setViewportSize({width: 1600, height: 1000});
     await page.goto('https://aistudio.google.com/generate-speech', {waitUntil: 'domcontentloaded'});

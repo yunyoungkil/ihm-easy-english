@@ -279,6 +279,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     ],
     dataOutputs: [],
     refsAndRules: [
+      {path: 'knowledge/brand-persona.md', label: '고유 브랜드 1안 기준표(30% 고정·70% 편별 변주)'},
       {path: 'knowledge/VIDEO_WORKFLOW.md', label: '영상 제작 표준 10단계'},
       {path: 'knowledge/playbooks/design-drawer-policy.md', label: '디자인 재료 서랍 운영 정책'},
       {path: 'knowledge/hyperframes-prompting.md', label: '영상 연출 기준(HyperFrames)'},
@@ -289,12 +290,16 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'knowledge/google-ai-studio-prompting.md', label: '구글 AI 프롬프트 기준'},
     ],
     scripts: [
-      {path: 'scripts/generate-aistudio-image.mjs', label: '구글 AI 스튜디오 이미지 생성(aistudio)'},
+      {path: 'scripts/brand-v1.mjs', label: '고유 브랜드 1안 공용 부품·자동 검사기(30% 고정·70% 변주)'},
+      {path: 'scripts/setup-automation-chrome.mjs', label: '자동화 크롬 공용 도우미(포트 9222 충돌 우회·자동 번역 끄기)'},
+      {path: 'scripts/aistudio-attachments.mjs', label: 'AI 스튜디오 참고 파일 첨부·지시문 기록 도우미'},
+      {path: 'scripts/generate-aistudio-image.mjs', label: '구글 AI 스튜디오 이미지 생성(나노 바나나 3·배경 자동/불투명/투명·4K·사고 높음·검색 켬)'},
       {path: 'scripts/generate-aistudio-speech.mjs', label: '음성(TTS) 생성'},
       {path: 'scripts/generate-aistudio-music.mjs', label: '배경음악 생성'},
       {path: 'scripts/generate-aistudio-video.mjs', label: '영상 클립 생성'},
     ],
     checks: [
+      '고유 브랜드 1안 기준 확인(5색·5서체·브라운 모티프 + 편별 새 시각 자산 1개+ · scripts/brand-v1.mjs)',
       '워터마크 출처별 자르기(Flow·Gemini 앱만 가운데 기준 12.5% 자르기)',
       '실제 음성 길이와 컷 길이 예산 일치',
       '롱폼 마지막 10초 끝 화면 자리(end-slot) 확보(바탕 허용)',
@@ -938,6 +943,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     dataOutputs: [
       {path: 'knowledge/workflow-map/README.md', label: '전체 연결 지도 허브', optional: true},
       {path: 'data/ai-split/', label: '맡긴 일 기록(PC별, 누가·무슨 일·몇 분·전후 남은 양)', optional: true},
+      {path: 'data/ai-usage/', label: '두 AI 사용량 기준값(PC별, npm run ai-usage -- --save가 쓰고 --compare가 읽음, 토큰 절약 2-5)', optional: true},
       {path: 'data/youtube/briefing-collect.json', label: '오늘 브리핑 수집 끝 표시(PC·시각) — 두 번째 PC는 받은 숫자로 브리핑하고 스튜디오 창을 열지 않음', optional: true},
     ],
     refsAndRules: [
@@ -986,6 +992,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/agy-compact-watch.mjs', label: '제미나이 대화 압축 흔적을 알아채 열린 메모·하던 일 쪽지 다시 넣는 훅(묶음 2-2)'},
       {path: 'scripts/ai-pair-ledger.mjs', label: '클로드·제미나이 짝 장부 검사·두 훅 설정 자동 생성·공용 규칙 문서 점검(묶음 1·3)'},
       {path: 'scripts/work-note.mjs', label: '하던 일 쪽지·상대 AI 대화 기록 읽기·넘겨받기(npm run note, 묶음 5)'},
+      {path: 'scripts/ai-usage.mjs', label: '두 AI 대화 기록 사용량 분석·기준값 저장·전후 비교(npm run ai-usage, 토큰 절약 2-5, 12/17)'},
       {path: 'scripts/agent-concurrency-guard.mjs', label: '보조 에이전트 동시 실행 2명 상한 + sonnet-worker 전 최근 30분 맡긴 일 시작 기록 확인 훅(클로드 Agent·제미나이 invoke_subagent, 12/15)'},
     ],
     checks: [
@@ -6809,6 +6816,12 @@ export function writeMapOutputs(outDir, templates, stamp, {projectDir = outDir, 
   return {filesWritten, filesUnchanged};
 }
 
+// 명령 줄 출력 한 줄(토큰 절약 묶음 3-2, 12/17: 71줄 JSON → 한 줄, 자세히는 --json)
+export function mapRunLine(r) {
+  const c = r?.counts ?? {};
+  return `지도 다시 만듦 ${r?.generatedAt ?? ''} · 단계 ${c.stagesOk ?? '?'}/${c.stagesTotal ?? '?'} 정상(낡음 ${c.stagesStale ?? '?'}·깨짐 ${c.stagesBroken ?? '?'}·대기 ${c.stagesWaiting ?? '?'}) · 새로 쓴 파일 ${r?.filesWritten?.length ?? 0}개${r?.ok === false ? ' · 깨진 단계 있음(--json으로 자세히)' : ''}`;
+}
+
 /**
  * 전체 워크플로우 연결 지도 9종을 생성해 knowledge/workflow-map/에 저장한다. 내용이 그대로인 파일은 쓰지 않는다.
  */
@@ -6841,5 +6854,5 @@ export async function generateWorkflowMaps(projectDir, {now = new Date(), outDir
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const projectDir = dirname(dirname(fileURLToPath(import.meta.url)));
   const result = await generateWorkflowMaps(projectDir, {now: new Date()});
-  console.log(JSON.stringify(result, null, 2));
+  console.log(process.argv.includes('--json') ? JSON.stringify(result, null, 2) : mapRunLine(result));
 }

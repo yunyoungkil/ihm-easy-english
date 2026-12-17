@@ -5,7 +5,7 @@ markmap:
 ---
 
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
-# 전체 운영 연결 지도 (2026-12-17 14:50 KST)
+# 전체 운영 연결 지도 (2026-12-17 18:00 KST)
 
 ## 🔁 유튜브 영상 루프 (Y1 → Y2 → Y3 → Y3-검수 → Y4 → Y4-검수 → Y5-검수 → Y5 → Y6)
 ### 🧭 시작: 새 편 기획을 시작할 때 · 재료는 매일 새벽 1시 자동 수집
@@ -178,7 +178,7 @@ markmap:
   - 아침 브리핑 지침(조사탭 6단계 릴레이·네이버 자동완성) (`00-autonomous-briefing.md`)
   - 디자인 재료 서랍 운영 정책 (`design-drawer-policy.md`)
 - 현재 상태 (3건)
-  - 🟠 [AI 할 일] 다음 기획 입력 파일이 38시간째 새로 안 만들어졌다(npm run next-input)
+  - 🟠 [AI 할 일] 다음 기획 입력 파일이 41시간째 새로 안 만들어졌다(npm run next-input)
   - 🟠 [AI 할 일] 새벽 경쟁 분석이 오늘(2026-12-17) 안 돌았다 — 마지막 실행 2026-12-16
   - ⏸️ [대표님 할 일] 조사탭 가져오기가 오늘(2026-12-17) 아직 없다 — 마지막 2026-12-16
 
@@ -378,7 +378,8 @@ markmap:
 - 언제 켜짐: 승인 관문 1(비교 시트) 대표님 승인 직후
 - 승인·자동: 제작 완료 후 Y4-검수(승인 관문 2)로 정지
 - 루프 위치: 앞 Y3-검수 · 다음 Y4-검수
-- 검수 세부 항목 (3)
+- 검수 세부 항목 (4)
+  - 고유 브랜드 1안 기준 확인(5색·5서체·브라운 모티프 + 편별 새 시각 자산 1개+ · scripts/brand-v1.mjs)
   - 워터마크 출처별 자르기(Flow·Gemini 앱만 가운데 기준 12.5% 자르기)
   - 실제 음성 길이와 컷 길이 예산 일치
   - 롱폼 마지막 10초 끝 화면 자리(end-slot) 확보(바탕 허용)
@@ -392,15 +393,19 @@ markmap:
   - [🟢 가동 ✅] ✅ ② 지정 구간(시작~끝 초) 정확 캡처 — 지정 구간(시작~끝 초) 정확 캡처 파싱·생성·잔여 파일 정리 반영
 - 붙는 스킬 (1)
   - 기획 도우미 제작 절(episode-planning) (`episode-planning/SKILL.md`)
-- 돌아가는 도구 (4)
-  - 구글 AI 스튜디오 이미지 생성(aistudio) (`generate-aistudio-image.mjs`)
+- 돌아가는 도구 (7)
+  - 고유 브랜드 1안 공용 부품·자동 검사기(30% 고정·70% 변주) (`brand-v1.mjs`)
+  - 자동화 크롬 공용 도우미(포트 9222 충돌 우회·자동 번역 끄기) (`setup-automation-chrome.mjs`)
+  - AI 스튜디오 참고 파일 첨부·지시문 기록 도우미 (`aistudio-attachments.mjs`)
+  - 구글 AI 스튜디오 이미지 생성(나노 바나나 3·배경 자동/불투명/투명·4K·사고 높음·검색 켬) (`generate-aistudio-image.mjs`)
   - 음성(TTS) 생성 (`generate-aistudio-speech.mjs`)
   - 배경음악 생성 (`generate-aistudio-music.mjs`)
   - 영상 클립 생성 (`generate-aistudio-video.mjs`)
 - 끌어오는 데이터 (입력 2 · 출력 0)
   - 입력: 승인된 비교 시트 (`transform-sheets`)
   - 입력: 지식서랍(지정 시점 원본 캡처·공용 상대 경로 · 저작권 안전선 ⑥ 원리 참고 전용) (`design-drawer.json`)
-- 참고자료·규칙 (8)
+- 참고자료·규칙 (9)
+  - 고유 브랜드 1안 기준표(30% 고정·70% 편별 변주) (`brand-persona.md`)
   - 영상 제작 표준 10단계 (`VIDEO_WORKFLOW.md`)
   - 디자인 재료 서랍 운영 정책 (`design-drawer-policy.md`)
   - 영상 연출 기준(HyperFrames) (`hyperframes-prompting.md`)
@@ -1320,7 +1325,7 @@ markmap:
   - [🟢 가동 ✅] ✅ 조사 넘기는 명령(research-run) — 파일·기록·웹을 읽고 요약만 하면 되는 조사는 npm run research-run -- --question="…" [--files=…] [--web]로 창 없는 제미나이에게 넘기고, 메인은 결론과 핵심 사실 2~3개만 대조한다
 - 붙는 스킬 (1)
   - 위키 정리(wiki-maintenance) (`wiki-maintenance/SKILL.md`)
-- 돌아가는 도구 (41)
+- 돌아가는 도구 (42)
   - 저장 전 안전 검사 (`commit-guard.mjs`)
   - 지식·스킬 거버넌스 검사 (`lint-knowledge.mjs`)
   - 데이터 소비 지도 시험 (`data-consumption-map.test.mjs`)
@@ -1361,8 +1366,9 @@ markmap:
   - 제미나이 대화 압축 흔적을 알아채 열린 메모·하던 일 쪽지 다시 넣는 훅(묶음 2-2) (`agy-compact-watch.mjs`)
   - 클로드·제미나이 짝 장부 검사·두 훅 설정 자동 생성·공용 규칙 문서 점검(묶음 1·3) (`ai-pair-ledger.mjs`)
   - 하던 일 쪽지·상대 AI 대화 기록 읽기·넘겨받기(npm run note, 묶음 5) (`work-note.mjs`)
+  - 두 AI 대화 기록 사용량 분석·기준값 저장·전후 비교(npm run ai-usage, 토큰 절약 2-5, 12/17) (`ai-usage.mjs`)
   - 보조 에이전트 동시 실행 2명 상한 + sonnet-worker 전 최근 30분 맡긴 일 시작 기록 확인 훅(클로드 Agent·제미나이 invoke_subagent, 12/15) (`agent-concurrency-guard.mjs`)
-- 끌어오는 데이터 (입력 7 · 출력 3)
+- 끌어오는 데이터 (입력 7 · 출력 4)
   - 입력: 매일 루프 실행 기록(루프 건강 점검) (`daily-loop.json`)
   - 입력: 매일 루프 실행 기록 PC 공유본(다른 PC가 지난 새벽 결과를 봄) (`daily-loop-shared.json`)
   - 입력: 마지막 위키 정리일 (`wiki-maintenance-state.json`)
@@ -1372,6 +1378,7 @@ markmap:
   - 입력: 오늘 브리핑 수집 끝 표시(있으면 두 번째 PC는 다시 모으지 않음 · briefing-sync·owner-write-push가 읽음) (`briefing-collect.json`)
   - 출력: 전체 연결 지도 허브 (`README.md`)
   - 출력: 맡긴 일 기록(PC별, 누가·무슨 일·몇 분·전후 남은 양) (`ai-split`)
+  - 출력: 두 AI 사용량 기준값(PC별, npm run ai-usage -- --save가 쓰고 --compare가 읽음, 토큰 절약 2-5) (`ai-usage`)
   - 출력: 오늘 브리핑 수집 끝 표시(PC·시각) — 두 번째 PC는 받은 숫자로 브리핑하고 스튜디오 창을 열지 않음 (`briefing-collect.json`)
 - 참고자료·규칙 (3)
   - 공통 운영 지도 (190줄 상한) (`AGENTS.md`)
@@ -1418,7 +1425,7 @@ markmap:
 
 ## 🔴 미연결·주의 구역
 - 멈춤·점검 필요 단계 (2건)
-  - ⏸️ 대표님 확인 대기 Y1 매일 수집 (새벽 자동 + 아침 조사탭 수동): 다음 기획 입력 파일이 38시간째 새로 안 만들어졌다(npm run next-input) / 새벽 경쟁 분석이 오늘(2026-12-17) 안 돌았다 — 마지막 실행 2026-12-16 / 조사탭 가져오기가 오늘(2026-12-17) 아직 없다 — 마지막 2026-12-16
+  - ⏸️ 대표님 확인 대기 Y1 매일 수집 (새벽 자동 + 아침 조사탭 수동): 다음 기획 입력 파일이 41시간째 새로 안 만들어졌다(npm run next-input) / 새벽 경쟁 분석이 오늘(2026-12-17) 안 돌았다 — 마지막 실행 2026-12-16 / 조사탭 가져오기가 오늘(2026-12-17) 아직 없다 — 마지막 2026-12-16
   - 🟠 점검 필요 S-검수 공통 규칙·저장·위키 건강 점검: 결정 «✅ ② 브리핑 수집 한 번만 (12/14 · 두 PC 실전 test-20261214-6)»이 실제에 없음 — scripts/briefing.mjs에 "decideCollectForce({force, background, record: collectRecord})" 없음 (논의 2026-12-12-plan-two-pc-data-merge)
 - 외부 참고자료 미연결 (0건) / 메모함 대기 (0건)
   - 없음

@@ -1,0 +1,40 @@
+{
+  "slip": "2026-12-17-brand-v1-aistudio-tools.md",
+  "stamps": [
+    {
+      "role": "design",
+      "step": "ready",
+      "app": "gemini",
+      "family": "neon",
+      "effort": "xhigh",
+      "model": "gemini-4-neon-xhigh",
+      "session": "5b4ac06e-d038-4639-b8ea-e1241911ec41",
+      "at": "2026-12-17T06:45:55.328Z",
+      "via": "gemini-hook"
+    },
+    {
+      "role": "implement",
+      "step": "start",
+      "app": "gemini",
+      "family": "hydrogen",
+      "effort": "high",
+      "model": "gemini-4-hydrogen-high",
+      "session": "550dd2b6-5a79-44d4-b782-f91e5780fad5",
+      "at": "2026-12-17T06:49:12.855Z",
+      "via": "gemini-hook"
+    },
+    {
+      "role": "implement",
+      "step": "start",
+      "app": "gemini",
+      "family": "hydrogen",
+      "effort": "high",
+      "model": "gemini-4-hydrogen-high",
+      "session": "e94ef215-6e8a-4bfc-b563-ab73918d066d",
+      "at": "2026-12-17T07:09:42.101Z",
+      "via": "gemini-hook"
+    }
+  ],
+  "review": null,
+  "closed": null
+}

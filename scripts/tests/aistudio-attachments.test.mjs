@@ -19,6 +19,8 @@ import {
   TAKE_STATUSES,
   parseLineageArgs,
   readLineageTree,
+  INSERT_BUTTON,
+  UPLOAD_MENU,
 } from '../aistudio-attachments.mjs';
 
 function withTmp(fn) {
@@ -202,4 +204,9 @@ test('parseLineageArgs / buildPromptRecord(lineage) / readLineageTree: 노드 �
     assert.equal(tree.roots[0].children[0].children[0].file, 'v2.mp4');
     assert.equal(tree.roots[0].children[0].children[0].status, 'rejected');
   });
+});
+
+test('INSERT_BUTTON과 UPLOAD_MENU: Chrome 자동 번역 끄기 원칙에 따라 영문 Upload 메뉴만 쓰고 앞부분 일치 버튼만 유지한다', () => {
+  assert.equal(INSERT_BUTTON, 'button[aria-label^="Insert images"]');
+  assert.ok(UPLOAD_MENU.includes('"Upload"') && !/[가-힣]/.test(UPLOAD_MENU));
 });

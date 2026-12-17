@@ -5,7 +5,7 @@ import {createRequire} from 'node:module';
 import {tmpdir} from 'node:os';
 import {dirname, join} from 'node:path';
 import test from 'node:test';
-import {decodeGeminiContext, geminiConversationDbPath, readGeminiContextSeries, readGeminiContextTokens} from '../gemini-context.mjs';
+import {decodeGeminiContext, geminiConversationDbPath, readGeminiContextSeries, readGeminiContextTokens, readGeminiConversationTimes} from '../gemini-context.mjs';
 
 const require = createRequire(import.meta.url);
 const loadSqliteQuiet = () => {
@@ -131,5 +131,66 @@ test('readGeminiContextTokens · readGeminiContextSeries: 마지막 idx 값과 �
     // 파일 없음
     assert.equal(readGeminiContextTokens('conv-missing', {homeDir: home}), null);
     assert.deepEqual(readGeminiContextSeries(join(home, 'missing.db')), []);
+  });
+});
+
+function makeStepMetadata(sec, {withNoise = true} = {}) {
+  const inner1 = withNoise ? [fBytes(2, Buffer.from('step-noise')), fVarint(1, sec), fVarint(3, 9)] : [fVarint(1, sec)];
+  const msg1 = fBytes(1, Buffer.concat(inner1));
+  return withNoise ? Buffer.concat([fVarint(2, 123), msg1, fBytes(5, Buffer.from('tail'))]) : msg1;
+}
+
+test('readGeminiConversationTimes: steps 표의 처음·끝 idx 시각을 밀리초로 읽고, 표 없음·깨진 metadata·파일 없음은 null', () => {
+  withTmp((home) => {
+    const t1 = Math.floor(Date.parse('2026-12-17T03:55:18Z') / 1000);
+    const t2 = Math.floor(Date.parse('2026-12-17T04:10:00Z') / 1000);
+    const dbPath = join(home, '.gemini', 'antigravity', 'conversations', 'conv-times.db');
+    mkdirSync(dirname(dbPath), {recursive: true});
+    const db = new DatabaseSync(dbPath);
+    try {
+      db.exec('CREATE TABLE steps (idx INTEGER PRIMARY KEY, metadata BLOB)');
+      const stmt = db.prepare('INSERT INTO steps (idx, metadata) VALUES (?, ?)');
+      stmt.run(5, makeStepMetadata(t2));
+      stmt.run(1, makeStepMetadata(t1));
+    } finally {
+      db.close();
+    }
+    assert.deepEqual(readGeminiConversationTimes(dbPath), {start: t1 * 1000, end: t2 * 1000});
+
+    // 깨진 metadata
+    const badPath = join(home, '.gemini', 'antigravity', 'conversations', 'conv-bad-meta.db');
+    const badDb = new DatabaseSync(badPath);
+    try {
+      badDb.exec('CREATE TABLE steps (idx INTEGER PRIMARY KEY, metadata BLOB)');
+      badDb.prepare('INSERT INTO steps (idx, metadata) VALUES (?, ?)').run(1, Buffer.from([0xff, 0xff]));
+    } finally {
+      badDb.close();
+    }
+    assert.equal(readGeminiConversationTimes(badPath), null);
+
+    // 표 없음
+    const noTablePath = join(home, '.gemini', 'antigravity', 'conversations', 'conv-no-steps.db');
+    const noTableDb = new DatabaseSync(noTablePath);
+    try {
+      noTableDb.exec('CREATE TABLE gen_metadata (idx INTEGER PRIMARY KEY, data BLOB, size INTEGER)');
+    } finally {
+      noTableDb.close();
+    }
+    assert.equal(readGeminiConversationTimes(noTablePath), null);
+
+    // 빈 steps 표
+    const emptyPath = join(home, '.gemini', 'antigravity', 'conversations', 'conv-empty-steps.db');
+    const emptyDb = new DatabaseSync(emptyPath);
+    try {
+      emptyDb.exec('CREATE TABLE steps (idx INTEGER PRIMARY KEY, metadata BLOB)');
+    } finally {
+      emptyDb.close();
+    }
+    assert.equal(readGeminiConversationTimes(emptyPath), null);
+
+    // 파일 없음 · 빈 경로
+    assert.equal(readGeminiConversationTimes(join(home, 'missing.db')), null);
+    assert.equal(readGeminiConversationTimes(''), null);
+    assert.equal(readGeminiConversationTimes(null), null);
   });
 });

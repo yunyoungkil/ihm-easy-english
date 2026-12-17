@@ -21,12 +21,9 @@
 import { chromium } from 'playwright-core';
 import { existsSync, mkdirSync, renameSync, unlinkSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
-import { spawn, spawnSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-
-const PROFILE_DIR = 'C:\\Users\\yunyo\\AppData\\Local\\Google\\Chrome\\AutomationProfile';
-const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
-const DEBUG_PORT = 9222;
+import { ensureAutomationChrome, openBackgroundPage } from './setup-automation-chrome.mjs';
 
 export const DEFAULT_MODEL = 'lyria-3.5';
 export const MODES = ['composer', 'text'];
@@ -116,17 +113,6 @@ export function stripAudioMetadata(filePath, runner = spawnSync) {
   return filePath;
 }
 
-async function ensureChrome() {
-  try { if ((await fetch(`http://127.0.0.1:${DEBUG_PORT}/json/version`)).ok) return; } catch { /* 꺼져 있음 */ }
-  // window-visible: 크롬은 화면 프로그램이라 숨기면 자동화 창이 안 보임(12/14 no-focus-steal)
-  spawn(CHROME_PATH, [`--remote-debugging-port=${DEBUG_PORT}`, '--remote-allow-origins=*', `--user-data-dir=${PROFILE_DIR}`, '--no-first-run', '--no-default-browser-check', 'https://aistudio.google.com'], { detached: true, stdio: 'ignore' }).unref();
-  for (let i = 0; i < 30; i += 1) {
-    await new Promise((r) => setTimeout(r, 500));
-    try { if ((await fetch(`http://127.0.0.1:${DEBUG_PORT}/json/version`)).ok) return; } catch { /* 계속 기다림 */ }
-  }
-  throw new Error('자동화용 크롬(9222)을 켜지 못했습니다');
-}
-
 async function dismissOverlays(page) {
   for (let i = 0; i < 4; i += 1) {
     if (!(await page.locator('.cdk-overlay-backdrop-showing').count())) return;
@@ -171,9 +157,9 @@ async function generateOnce({
   parsedSections = [],
   keepMetadata = false,
 }) {
-  await ensureChrome();
-  const browser = await chromium.connectOverCDP(`http://127.0.0.1:${DEBUG_PORT}`);
-  const page = await browser.contexts()[0].newPage();
+  const chrome = await ensureAutomationChrome();
+  const browser = await chromium.connectOverCDP(chrome.endpoint);
+  const page = await openBackgroundPage(browser);
   try {
     await page.setViewportSize({ width: 1600, height: 1000 });
     await page.goto(`https://aistudio.google.com/new_music?model=${model}`, { waitUntil: 'domcontentloaded' });

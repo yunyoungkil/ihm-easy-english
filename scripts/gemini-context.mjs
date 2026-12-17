@@ -154,3 +154,38 @@ export function readGeminiContextSeries(dbPath) {
     return [];
   }
 }
+
+function decodeStepTimeMs(buf) {
+  if (!(buf instanceof Uint8Array) || buf.length === 0) return null;
+  let sec = null;
+  const ok = walkFields(buf, 0, buf.length, (f1, wt1, v1) => {
+    if (f1 !== 1 || wt1 !== 2) return true;
+    return walkFields(buf, v1.start, v1.end, (f, wt, v) => {
+      if (f === 1 && wt === 0) sec = Number(v);
+      return true;
+    });
+  });
+  if (!ok || sec === null || !Number.isFinite(sec)) return null;
+  return sec * 1000;
+}
+
+export function readGeminiConversationTimes(dbPath) {
+  try {
+    if (isBlank(dbPath) || !existsSync(dbPath)) return null;
+    const sqlite = loadSqlite();
+    if (!sqlite?.DatabaseSync) return null;
+    const db = new sqlite.DatabaseSync(dbPath, {readOnly: true});
+    try {
+      const first = db.prepare('SELECT metadata FROM steps ORDER BY idx ASC LIMIT 1').get();
+      const last = db.prepare('SELECT metadata FROM steps ORDER BY idx DESC LIMIT 1').get();
+      const start = decodeStepTimeMs(first?.metadata);
+      const end = decodeStepTimeMs(last?.metadata);
+      if (start === null || end === null) return null;
+      return {start, end};
+    } finally {
+      try { db.close(); } catch { /* 닫기 실패는 무시 */ }
+    }
+  } catch {
+    return null;
+  }
+}

@@ -1,10 +1,20 @@
 // scripts/generate-aistudio-image.mjs의 인자 검사와 저장 형식 시험(2026-11-12). 브라우저는 부르지 않는다.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtempSync, writeFileSync, rmSync} from 'node:fs';
+import {mkdtempSync, readFileSync, writeFileSync, rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
-import {join} from 'node:path';
-import {parseArgs, DEFAULT_MODEL, extensionFor, ASPECTS} from '../generate-aistudio-image.mjs';
+import {dirname, join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {
+  parseArgs,
+  DEFAULT_MODEL,
+  DEFAULT_BACKGROUND,
+  BACKGROUNDS,
+  RUN_BUTTON,
+  setRunSettings,
+  extensionFor,
+  ASPECTS,
+} from '../generate-aistudio-image.mjs';
 
 test('기본값은 16:9, Nano Banana 2.1이고 프롬프트·저장 위치는 꼭 필요하다', () => {
   const a = parseArgs(['--prompt', '그림', '--output', 'a.png']);
@@ -91,4 +101,115 @@ test('노드 계보 인자(--parent, --changed-var, --status)를 검증해 linea
     assert.deepEqual(out.lineage, {parent: p, changedVar: 'lighting: warm', status: 'chosen'});
     assert.throws(() => parseArgs(['--prompt', 'x', '--output', 'o.png', '--status', 'bad']), /--status/);
   });
+});
+
+test('기본 모델은 gemini-nano-banana-3이고 --background(Auto|Opaque|Transparent)와 RUN_BUTTON을 지원한다', () => {
+  assert.equal(DEFAULT_MODEL, 'gemini-nano-banana-3');
+  assert.deepEqual(BACKGROUNDS, ['Auto', 'Opaque', 'Transparent']);
+  assert.equal(DEFAULT_BACKGROUND, 'Auto');
+  assert.match(RUN_BUTTON, /button\.ctrl-enter-submits/);
+  assert.match(RUN_BUTTON, /Run/);
+
+  assert.equal(parseArgs(['--prompt', 'x', '--output', 'a.png']).background, 'Auto');
+  assert.equal(parseArgs(['--prompt', 'x', '--output', 'a.png', '--background', 'transparent']).background, 'Transparent');
+  assert.equal(parseArgs(['--prompt', 'x', '--output', 'a.png', '--background', 'OPAQUE']).background, 'Opaque');
+  assert.throws(() => parseArgs(['--prompt', 'x', '--output', 'a.png', '--background', 'green']), /--background/);
+});
+
+function makeFakeImageSettingsPage({
+  hasImagesOnly = true,
+  imagesOnlyChecked = false,
+  hasBackgroundRadios = true,
+  initialBg = 'Auto',
+  bgStickFail = false,
+} = {}) {
+  const clicks = [];
+  const state = {
+    imagesOnlyChecked,
+    Resolution: '1K',
+    'Thinking Level': 'Minimal',
+    background: initialBg,
+    switches: {'Grounding with Google Search': false, 'Image search': false},
+  };
+
+  function makeLocator(sel) {
+    const loc = {
+      locator: (sub) => makeLocator(sub),
+      first: () => loc,
+      async count() {
+        if (sel.includes('ms-run-settings')) return 1;
+        if (sel.includes('Images only')) return hasImagesOnly ? 1 : 0;
+        if (sel.includes('button[role="radio"]')) return hasBackgroundRadios ? 1 : 0;
+        if (sel.includes('Resolution') || sel.includes('Thinking Level')) return 1;
+        if (sel.includes('role="switch"')) return 1;
+        return 0;
+      },
+      async scrollIntoViewIfNeeded() {},
+      async click() {
+        clicks.push(sel);
+        if (sel.includes('Images only')) state.imagesOnlyChecked = true;
+        const bgMatch = sel.match(/has-text\("(Auto|Opaque|Transparent)"\)/);
+        if (bgMatch && !bgStickFail) state.background = bgMatch[1];
+        const swMatch = sel.match(/aria-label="([^"]+)"/);
+        if (sel.includes('role="switch"') && swMatch) {
+          state.switches[swMatch[1]] = !state.switches[swMatch[1]];
+        }
+      },
+      async getAttribute(attr) {
+        if (attr !== 'aria-checked') return null;
+        if (sel.includes('Images only')) return String(state.imagesOnlyChecked);
+        const bgMatch = sel.match(/has-text\("(Auto|Opaque|Transparent)"\)/);
+        if (bgMatch) return String(state.background === bgMatch[1]);
+        const swMatch = sel.match(/aria-label="([^"]+)"/);
+        if (sel.includes('role="switch"') && swMatch) return String(Boolean(state.switches[swMatch[1]]));
+        return null;
+      },
+      async textContent() {
+        if (sel.includes('"Resolution"')) return state.Resolution;
+        if (sel.includes('"Thinking Level"')) return state['Thinking Level'];
+        return '';
+      },
+    };
+    return loc;
+  }
+
+  return {
+    state,
+    clicks,
+    locator: (sel) => makeLocator(sel),
+    getByRole: (_role, {name}) => ({
+      async click() {
+        if (['1K', '2K', '4K'].includes(name)) state.Resolution = name;
+        if (['Minimal', 'Medium', 'High'].includes(name)) state['Thinking Level'] = name;
+      },
+    }),
+    async waitForTimeout() {},
+  };
+}
+
+test('setRunSettings: Images only·해상도·사고·Background(Transparent)·검색을 모두 설정하고 확인한다', async () => {
+  const page = makeFakeImageSettingsPage();
+  await setRunSettings(page, {resolution: '4K', thinking: 'High', search: 'on', background: 'Transparent'});
+  assert.equal(page.state.imagesOnlyChecked, true);
+  assert.equal(page.state.Resolution, '4K');
+  assert.equal(page.state['Thinking Level'], 'High');
+  assert.equal(page.state.background, 'Transparent');
+  assert.equal(page.state.switches['Grounding with Google Search'], true);
+  assert.equal(page.state.switches['Image search'], true);
+
+  // Background 라디오가 없는 구형 화면: Auto면 통과, Transparent/Opaque면 즉시 오류
+  const legacyPage = makeFakeImageSettingsPage({hasBackgroundRadios: false});
+  await assert.doesNotReject(() => setRunSettings(legacyPage, {resolution: '4K', thinking: 'High', search: 'on', background: 'Auto'}));
+  await assert.rejects(() => setRunSettings(legacyPage, {resolution: '4K', thinking: 'High', search: 'on', background: 'Transparent'}), /Background/);
+
+  // 클릭 후 aria-checked가 안 바뀌면 오류
+  const stuckPage = makeFakeImageSettingsPage({bgStickFail: true});
+  await assert.rejects(() => setRunSettings(stuckPage, {resolution: '4K', thinking: 'High', search: 'on', background: 'Transparent'}), /Background/);
+});
+
+test('generate-aistudio-image.mjs: blob:과 data:image 모두(naturalWidth > 400) 수집하고 background를 기록한다', () => {
+  const src = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'generate-aistudio-image.mjs'), 'utf8');
+  assert.ok(src.includes("i.src.startsWith('data:image')") && src.includes('i.naturalWidth > 400'));
+  assert.ok(src.includes('RUN_BUTTON'));
+  assert.ok(src.includes('settings: {aspect, resolution, thinking, search, background}'));
 });

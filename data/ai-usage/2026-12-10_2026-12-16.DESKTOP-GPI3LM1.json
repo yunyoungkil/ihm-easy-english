@@ -1,0 +1,217 @@
+{
+  "version": 1,
+  "pc": "DESKTOP-GPI3LM1",
+  "from": "2026-12-10",
+  "to": "2026-12-16",
+  "createdAt": "2026-12-17T06:03:53.286Z",
+  "claude": {
+    "calls": 2115,
+    "mainSessions": 18,
+    "subSessions": 7,
+    "models": {
+      "claude-opus-5-5": 1881,
+      "claude-haiku-5-5": 4,
+      "claude-sonnet-5-5": 230
+    },
+    "tokens": {
+      "input": 247298,
+      "cacheWrite": 6677327,
+      "cacheWrite1h": 5535079,
+      "cacheRead": 395890862,
+      "output": 1912445
+    },
+    "weighted": 61896577.20000009,
+    "rereadShare": 0.6396005722914181,
+    "over200k": {
+      "calls": 857,
+      "callShare": 0.4052009456264775,
+      "rereadShare": 0.571456978969118
+    },
+    "callsPerMainSession": {
+      "median": 70,
+      "mean": 104.5
+    },
+    "firstCtx": {
+      "min": 67061,
+      "median": 71647.5,
+      "max": 77694
+    },
+    "maxCtx": {
+      "median": 251961,
+      "max": 366925
+    },
+    "compacts": 5,
+    "tools": {
+      "total": 2290,
+      "record": 171,
+      "recordShare": 0.07467248908296943,
+      "byKind": {
+        "other": 1134,
+        "memo": 92,
+        "git": 373,
+        "Read": 165,
+        "Write": 33,
+        "Edit": 100,
+        "ToolSearch": 17,
+        "WebSearch": 52,
+        "Agent": 7,
+        "workflow-map": 15,
+        "WebFetch": 3,
+        "SubagentHandback": 10,
+        "test": 89,
+        "Skill": 6,
+        "AskUserQuestion": 8,
+        "route": 44,
+        "mcp__plugin_playwright_playwright__browser_navigate": 5,
+        "mcp__plugin_playwright_playwright__browser_evaluate": 10,
+        "mcp__plugin_playwright_playwright__browser_take_screenshot": 2,
+        "note": 3,
+        "Monitor": 29,
+        "Grep": 68,
+        "Glob": 6,
+        "ListAgents": 1,
+        "split": 17,
+        "TaskStop": 1
+      }
+    },
+    "byDay": {
+      "2026-12-11": {
+        "calls": 92,
+        "weighted": 2880322.05
+      },
+      "2026-12-12": {
+        "calls": 1019,
+        "weighted": 30381514.500000004
+      },
+      "2026-12-14": {
+        "calls": 202,
+        "weighted": 5205016.899999999
+      },
+      "2026-12-15": {
+        "calls": 621,
+        "weighted": 17782437.05
+      },
+      "2026-12-16": {
+        "calls": 181,
+        "weighted": 5647286.699999999
+      }
+    },
+    "topSessions": [
+      {
+        "id": "aedf3ec1",
+        "start": "12-12 11:09",
+        "calls": 349,
+        "maxCtx": 366619,
+        "weightedShare": 0.15944873442856533
+      },
+      {
+        "id": "4cb61ed1",
+        "start": "12-12 15:22",
+        "calls": 308,
+        "maxCtx": 366580,
+        "weightedShare": 0.14984773503760052
+      },
+      {
+        "id": "ecf4fc07",
+        "start": "12-15 11:13",
+        "calls": 258,
+        "maxCtx": 366925,
+        "weightedShare": 0.13207794469126136
+      },
+      {
+        "id": "35ea97da",
+        "start": "12-16 10:59",
+        "calls": 128,
+        "maxCtx": 294717,
+        "weightedShare": 0.06707628899389279
+      },
+      {
+        "id": "08f60079",
+        "start": "12-12 17:12",
+        "calls": 103,
+        "maxCtx": 331569,
+        "weightedShare": 0.05892435680595265
+      }
+    ]
+  },
+  "gemini": {
+    "antigravity": {
+      "conversations": 3,
+      "calls": 433,
+      "ctxSum": 119822759,
+      "callsPerConversation": {
+        "median": 172,
+        "mean": 144.33333333333334
+      },
+      "firstCtx": {
+        "median": 39526
+      },
+      "maxCtx": {
+        "median": 514830,
+        "max": 515744
+      },
+      "over200k": {
+        "calls": 298,
+        "callShare": 0.6882217090069284
+      },
+      "top2Share": 0.9995402042111216,
+      "byDay": {
+        "2026-12-10": {
+          "calls": 261,
+          "ctxSum": 68106155
+        },
+        "2026-12-15": {
+          "calls": 172,
+          "ctxSum": 51716604
+        }
+      }
+    },
+    "antigravity-cli": {
+      "conversations": 97,
+      "calls": 281,
+      "ctxSum": 14975706,
+      "callsPerConversation": {
+        "median": 4,
+        "mean": 2.8969072164948453
+      },
+      "firstCtx": {
+        "median": 25831
+      },
+      "maxCtx": {
+        "median": 30545,
+        "max": 433517
+      },
+      "over200k": {
+        "calls": 12,
+        "callShare": 0.042704626334519574
+      },
+      "top2Share": 0.42941287709574427,
+      "byDay": {
+        "2026-12-10": {
+          "calls": 49,
+          "ctxSum": 1802037
+        },
+        "2026-12-11": {
+          "calls": 54,
+          "ctxSum": 1629680
+        },
+        "2026-12-12": {
+          "calls": 34,
+          "ctxSum": 950892
+        },
+        "2026-12-14": {
+          "calls": 24,
+          "ctxSum": 821187
+        },
+        "2026-12-15": {
+          "calls": 68,
+          "ctxSum": 7775937
+        },
+        "2026-12-16": {
+          "calls": 52,
+          "ctxSum": 1995973
+        }
+      }
+    }
+  }
+}

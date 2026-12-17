@@ -1,0 +1,29 @@
+{
+  "slip": "2026-12-17-token-save-2-5-ai-usage.md",
+  "stamps": [
+    {
+      "role": "design",
+      "step": "ready",
+      "app": "claude",
+      "family": "opus",
+      "effort": "xhigh",
+      "model": "claude-opus-5-5",
+      "session": "2e8da195-5208-4330-9065-08ed79423cac",
+      "at": "2026-12-17T05:43:40.086Z",
+      "via": "claude-hook"
+    },
+    {
+      "role": "implement",
+      "step": "start",
+      "app": "gemini",
+      "family": "hydrogen",
+      "effort": "high",
+      "model": "gemini-4-hydrogen-high",
+      "session": "b0efa6a5-3780-4a04-8e11-640fa2fb874f",
+      "at": "2026-12-17T05:47:02.165Z",
+      "via": "gemini-hook"
+    }
+  ],
+  "review": null,
+  "closed": null
+}

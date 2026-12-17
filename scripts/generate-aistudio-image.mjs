@@ -20,27 +20,28 @@
 import {chromium} from 'playwright-core';
 import {existsSync, mkdirSync, writeFileSync} from 'node:fs';
 import {dirname, resolve} from 'node:path';
-import {spawn} from 'node:child_process';
 import {IMAGE_EXT, attachFiles, buildPromptRecord, checkRefFile, orderAttachments, parseLineageArgs, readPromptArgs, sha256Prefix, writePromptRecord} from './aistudio-attachments.mjs';
+import {ensureAutomationChrome, openBackgroundPage} from './setup-automation-chrome.mjs';
 
-const PROFILE_DIR = 'C:\\Users\\yunyo\\AppData\\Local\\Google\\Chrome\\AutomationProfile';
-const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
-const DEBUG_PORT = 9222;
-export const DEFAULT_MODEL = 'gemini-nano-banana-2.1';
+export const DEFAULT_MODEL = 'gemini-nano-banana-3';
 export const ASPECTS = ['Auto', '1:1', '2:3', '3:2', '3:4', '4:3', '4:5', '5:4', '9:16', '16:9', '21:9'];
-// 설정 패널 선택지(2026-11-29 화면 확인). 새 대화를 열 때마다 Resolution이 1K로 돌아가 있어 매번 직접 고른다.
+// 설정 패널 선택지(2026-11-29·2026-12-17 화면 확인). 새 대화를 열 때마다 Resolution이 1K로 돌아가 있어 매번 직접 고른다.
 //  · "Resolution"(mat-select[aria-label="Resolution"]): 1K · 2K · 4K
 //  · "Thinking Level"(mat-select[aria-label="Thinking Level"]): Minimal · Medium · High
+//  · "Background"(button[role="radio"]): Auto · Opaque · Transparent (Nano Banana 3)
 //  · Tools 스위치(button[role=switch]): "Grounding with Google Search", "Image search" — aria-checked로 상태를 읽는다
 // 기본값 = 2026-11-29 대표님 지시: "설정에서 4K로", "사고 수준도 하이로", "tools에서 검색도 켜고".
 export const RESOLUTIONS = ['1K', '2K', '4K'];
 export const DEFAULT_RESOLUTION = '4K';
 export const THINKING_LEVELS = ['Minimal', 'Medium', 'High'];
 export const DEFAULT_THINKING = 'High';
+export const BACKGROUNDS = ['Auto', 'Opaque', 'Transparent'];
+export const DEFAULT_BACKGROUND = 'Auto';
 export const SEARCH_SWITCHES = ['Grounding with Google Search', 'Image search'];
+export const RUN_BUTTON = 'button.ctrl-enter-submits, button.ctrl-enter-submit, button[type="submit"]:has-text("Run")';
 
 export function parseArgs(argv) {
-  const out = {model: DEFAULT_MODEL, aspect: '16:9', resolution: DEFAULT_RESOLUTION, thinking: DEFAULT_THINKING, search: 'on', prompt: '', output: '', refs: [], promptFile: '', parent: '', changedVar: '', status: ''};
+  const out = {model: DEFAULT_MODEL, aspect: '16:9', resolution: DEFAULT_RESOLUTION, thinking: DEFAULT_THINKING, background: DEFAULT_BACKGROUND, search: 'on', prompt: '', output: '', refs: [], promptFile: '', parent: '', changedVar: '', status: ''};
   for (let i = 0; i < argv.length; i += 1) {
     const key = argv[i];
     if (!key.startsWith('--')) continue;
@@ -59,6 +60,8 @@ export function parseArgs(argv) {
   if (!RESOLUTIONS.includes(out.resolution)) throw new Error(`--resolution은 ${RESOLUTIONS.join(', ')} 중 하나`);
   out.thinking = THINKING_LEVELS.find((l) => l.toLowerCase() === String(out.thinking).toLowerCase()) || '';
   if (!out.thinking) throw new Error(`--thinking은 ${THINKING_LEVELS.join(', ')} 중 하나`);
+  out.background = BACKGROUNDS.find((b) => b.toLowerCase() === String(out.background).toLowerCase()) || '';
+  if (!out.background) throw new Error(`--background는 ${BACKGROUNDS.join(', ')} 중 하나`);
   out.search = String(out.search).toLowerCase();
   if (!['on', 'off'].includes(out.search)) throw new Error('--search는 on 또는 off');
   if (!/^[\w.-]+$/.test(out.model)) throw new Error('--model 형식이 이상합니다');
@@ -73,17 +76,6 @@ export function extensionFor(mime, output) {
   const m = String(output).match(/\.([A-Za-z0-9]+)$/);
   if (m && (m[1].toLowerCase() === want || (want === 'jpg' && m[1].toLowerCase() === 'jpeg'))) return output;
   return m ? String(output).slice(0, -m[0].length) + '.' + want : output + '.' + want;
-}
-
-async function ensureChrome() {
-  try { if ((await fetch(`http://127.0.0.1:${DEBUG_PORT}/json/version`)).ok) return; } catch { /* 꺼져 있음 */ }
-  // window-visible: 크롬은 화면 프로그램이라 숨기면 자동화 창이 안 보임(12/14 no-focus-steal)
-  spawn(CHROME_PATH, [`--remote-debugging-port=${DEBUG_PORT}`, '--remote-allow-origins=*', `--user-data-dir=${PROFILE_DIR}`, '--no-first-run', '--no-default-browser-check', 'https://aistudio.google.com'], {detached: true, stdio: 'ignore'}).unref();
-  for (let i = 0; i < 30; i += 1) {
-    await new Promise((r) => setTimeout(r, 500));
-    try { if ((await fetch(`http://127.0.0.1:${DEBUG_PORT}/json/version`)).ok) return; } catch { /* 계속 기다림 */ }
-  }
-  throw new Error('자동화용 크롬을 켜지 못했습니다');
 }
 
 /** 안내 팝업의 배경막(cdk-overlay-backdrop)이 클릭을 가로막는 경우가 있다(2026-11-12 장면 2 생성 실패) → Escape로 닫고, 남으면 배경막을 눌러 닫는다. 결제·업그레이드 버튼은 누르지 않는다. */
@@ -129,16 +121,41 @@ async function setSwitch(page, name, on) {
   if ((await state()) !== on) throw new Error(`"${name}" 스위치를 ${on ? '켜지' : '끄지'} 못했습니다`);
 }
 
-export async function setRunSettings(page, {resolution = DEFAULT_RESOLUTION, thinking = DEFAULT_THINKING, search = 'on'} = {}) {
+export async function setRunSettings(page, {resolution = DEFAULT_RESOLUTION, thinking = DEFAULT_THINKING, search = 'on', background = DEFAULT_BACKGROUND} = {}) {
+  const panel = page.locator('ms-run-settings, .right-side-panel');
+  if (!(await panel.count())) {
+    await page.locator('button:has-text("tune")').first().click().catch(() => {});
+    await page.waitForTimeout(1200);
+  }
+  const scope = (await panel.count()) ? panel.first() : page;
+  const imagesOnly = scope.locator('button[role="radio"]:has-text("Images only")').first();
+  if ((await imagesOnly.count()) && (await imagesOnly.getAttribute('aria-checked')) !== 'true') {
+    await imagesOnly.scrollIntoViewIfNeeded().catch(() => {});
+    await imagesOnly.click();
+    await page.waitForTimeout(400);
+  }
   await pickSelect(page, 'Resolution', resolution);
   await pickSelect(page, 'Thinking Level', thinking);
+  const bgBtn = scope.locator(`button[role="radio"]:has-text("${background}")`).first();
+  if (await bgBtn.count()) {
+    if ((await bgBtn.getAttribute('aria-checked')) !== 'true') {
+      await bgBtn.scrollIntoViewIfNeeded().catch(() => {});
+      await bgBtn.click();
+      await page.waitForTimeout(400);
+    }
+    if ((await bgBtn.getAttribute('aria-checked')) !== 'true') {
+      throw new Error(`Background를 ${background}(으)로 고르지 못했습니다`);
+    }
+  } else if (background !== DEFAULT_BACKGROUND) {
+    throw new Error(`설정 패널에서 Background("${background}") 버튼을 찾지 못했습니다`);
+  }
   for (const name of SEARCH_SWITCHES) await setSwitch(page, name, search === 'on');
 }
 
-async function generateOnce({prompt, output, aspect = '16:9', resolution = DEFAULT_RESOLUTION, thinking = DEFAULT_THINKING, search = 'on', model = DEFAULT_MODEL, refs = [], promptFile = '', lineage = null}) {
-  await ensureChrome();
-  const browser = await chromium.connectOverCDP(`http://localhost:${DEBUG_PORT}`);
-  const page = await browser.contexts()[0].newPage();
+async function generateOnce({prompt, output, aspect = '16:9', resolution = DEFAULT_RESOLUTION, thinking = DEFAULT_THINKING, background = DEFAULT_BACKGROUND, search = 'on', model = DEFAULT_MODEL, refs = [], promptFile = '', lineage = null}) {
+  const chrome = await ensureAutomationChrome();
+  const browser = await chromium.connectOverCDP(chrome.endpoint);
+  const page = await openBackgroundPage(browser);
   try {
     // 화면이 좁으면 설정 패널이 가려서 입력칸이 안 눌린다(2026-11-12 확인). 넓게 연다.
     await page.setViewportSize({width: 1600, height: 1000});
@@ -157,9 +174,9 @@ async function generateOnce({prompt, output, aspect = '16:9', resolution = DEFAU
       await page.getByRole('option', {name: aspect, exact: true}).click();
       await page.waitForTimeout(500);
     }
-    // 해상도·사고 수준·검색은 매번 직접 고르고, 화면 값을 다시 읽어 확인한다(설정 화면에 남은 값에 기대지 않음).
+    // 해상도·사고 수준·배경·검색은 매번 직접 고르고, 화면 값을 다시 읽어 확인한다(설정 화면에 남은 값에 기대지 않음).
     // 칸을 못 찾거나 값이 안 바뀌면 멈춘다 — 작은 그림이나 다른 설정으로 조용히 받는 것보다 낫다.
-    await setRunSettings(page, {resolution, thinking, search});
+    await setRunSettings(page, {resolution, thinking, search, background});
 
     // 참고 그림은 프롬프트를 채우기 전에 한 장씩 올린다
     const attachments = orderAttachments({refs});
@@ -168,19 +185,21 @@ async function generateOnce({prompt, output, aspect = '16:9', resolution = DEFAU
     const box = page.locator('textarea[aria-label="Enter a prompt"]');
     await box.click();
     await box.fill(prompt);
-    // 결과 이미지는 blob: 주소로 온다. 첫 화면의 예시 그림(gstatic)과 섞이지 않게 blob만 센다.
-    const countBlobs = () => page.evaluate(() => [...document.images].filter((i) => i.src.startsWith('blob:') && i.naturalWidth > 500).length);
-    const before = await countBlobs();
-    // 올린 참고 그림도 blob: 큰 그림으로 잡힌다(2026-11-21). 실행 전에 있던 주소는 결과 후보에서 뺀다.
-    const beforeSrcs = await page.evaluate(() => [...document.images].filter((i) => i.src.startsWith('blob:')).map((i) => i.src));
-    await page.keyboard.press('Control+Enter');
+    // 결과 이미지는 blob: 또는 data:image 주소로 온다. 첫 화면의 예시 그림(gstatic)과 섞이지 않게 둘만 센다.
+    const countResults = () => page.evaluate(() => [...document.images].filter((i) => (i.src.startsWith('blob:') || i.src.startsWith('data:image')) && i.naturalWidth > 400).length);
+    const before = await countResults();
+    // 올린 참고 그림도 blob:/data:image 큰 그림으로 잡힌다. 실행 전에 있던 주소는 결과 후보에서 뺀다.
+    const beforeSrcs = await page.evaluate(() => [...document.images].filter((i) => i.src.startsWith('blob:') || i.src.startsWith('data:image')).map((i) => i.src));
+    const runBtn = page.locator(RUN_BUTTON).first();
+    if (await runBtn.count()) await runBtn.click();
+    else await page.keyboard.press('Control+Enter');
 
     // 큰 이미지가 새로 생기고 3초 동안 개수가 안 변하면 끝난 것으로 본다(최대 3분).
     let stable = 0;
     let last = before;
     for (let t = 0; t < 90; t += 1) {
       await page.waitForTimeout(2000);
-      const now = await countBlobs();
+      const now = await countResults();
       stable = now > before && now === last ? stable + 1 : 0;
       last = now;
       if (stable >= 2) break;
@@ -190,7 +209,7 @@ async function generateOnce({prompt, output, aspect = '16:9', resolution = DEFAU
     if (last <= before) throw new Error('이미지가 만들어지지 않았습니다(시간 초과)');
 
     const data = await page.evaluate(async (skip) => {
-      const imgs = [...document.images].filter((i) => i.src.startsWith('blob:') && i.naturalWidth > 500 && !skip.includes(i.src));
+      const imgs = [...document.images].filter((i) => (i.src.startsWith('blob:') || i.src.startsWith('data:image')) && i.naturalWidth > 400 && !skip.includes(i.src));
       const img = imgs.sort((a, b) => a.naturalWidth * a.naturalHeight - b.naturalWidth * b.naturalHeight)[imgs.length - 1];
       const blob = await (await fetch(img.src)).blob();
       const base64 = await new Promise((res) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1]); fr.readAsDataURL(blob); });
@@ -205,11 +224,11 @@ async function generateOnce({prompt, output, aspect = '16:9', resolution = DEFAU
       prompt,
       promptFile: promptFile || null,
       attachments: attachments.map((a) => ({...a, sha256: sha256Prefix(a.path)})),
-      settings: {aspect, resolution, thinking, search},
+      settings: {aspect, resolution, thinking, search, background},
       output: {file, width: data.width, height: data.height, type: data.type},
       lineage: lineage ? {...lineage, parentSha256: lineage.parent ? sha256Prefix(lineage.parent) : null} : null,
     }));
-    return {file, width: data.width, height: data.height, type: data.type, model, aspect, resolution, thinking, search, record};
+    return {file, width: data.width, height: data.height, type: data.type, model, aspect, resolution, thinking, search, background, record};
   } finally {
     await page.close().catch(() => {});
     await browser.close().catch(() => {});
@@ -219,7 +238,7 @@ async function generateOnce({prompt, output, aspect = '16:9', resolution = DEFAU
 if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'))) {
   try {
     const result = await generateAiStudioImage(parseArgs(process.argv.slice(2)));
-    console.log(`저장: ${result.file} (${result.width}x${result.height}, ${result.type}, ${result.model}, ${result.aspect}, ${result.resolution}, 사고 ${result.thinking}, 검색 ${result.search}), 기록: ${result.record}`);
+    console.log(`저장: ${result.file} (${result.width}x${result.height}, ${result.type}, ${result.model}, ${result.aspect}, ${result.resolution}, 배경 ${result.background}, 사고 ${result.thinking}, 검색 ${result.search}), 기록: ${result.record}`);
   } catch (err) {
     console.error(`실패: ${err.message}`);
     process.exitCode = 1;

@@ -2,6 +2,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawn, execSync } from 'node:child_process';
 
+export const AUTOMATION_DEFAULT_PORT = 9222;
+export const AUTOMATION_FALLBACK_PORTS = [9224, 9225, 9226, 9227, 9228, 9229, 9230];
+export const AUTOMATION_LANG_FLAGS = ['--lang=en-US', '--disable-features=Translate'];
+
 /** 내려간 창에서 자동화가 멈추지 않게 크롬을 띄울 때 함께 넣는 플래그(2026-12-14 길 안내 no-focus-steal ①). */
 export const MINIMIZED_LAUNCH_FLAGS = [
   // 첫 창을 아예 만들지 않는다. 일은 openBackgroundPage가 내려간 채로 만든 창에서만 한다(2026-12-15 길 안내 no-focus-steal-2, WScript Run 7이 이 PC에서 안 먹는 것을 실측).
@@ -10,6 +14,153 @@ export const MINIMIZED_LAUNCH_FLAGS = [
   '--disable-renderer-backgrounding',
   '--disable-background-timer-throttling',
 ];
+
+/**
+ * 프로필 Default/Preferences의 Chrome 자동 번역을 끈다(2026-12-17 확정).
+ * 이미 false이거나 파일이 없거나 JSON이 깨져 있으면 쓰지 않고 { updated: false }를 반환한다.
+ */
+export function disableProfileAutoTranslate(profileDir) {
+  try {
+    const prefPath = path.join(profileDir, 'Default', 'Preferences');
+    if (!fs.existsSync(prefPath)) return { updated: false };
+    const raw = fs.readFileSync(prefPath, 'utf8');
+    const prefs = JSON.parse(raw);
+    if (!prefs || typeof prefs !== 'object' || Array.isArray(prefs)) return { updated: false };
+    if (prefs.translate && typeof prefs.translate === 'object' && prefs.translate.enabled === false) {
+      return { updated: false };
+    }
+    prefs.translate = {
+      ...(prefs.translate && typeof prefs.translate === 'object' && !Array.isArray(prefs.translate) ? prefs.translate : {}),
+      enabled: false,
+    };
+    fs.writeFileSync(prefPath, JSON.stringify(prefs), 'utf8');
+    return { updated: true };
+  } catch {
+    return { updated: false };
+  }
+}
+
+/**
+ * 로컬 포트에서 Chrome CDP(/json/version)가 응답하는지 검사해 상태를 분류한다.
+ * - { status: 'cdp', wsUrl }: HTTP ok + webSocketDebuggerUrl 존재
+ * - { status: 'busy', httpStatus }: HTTP 응답은 왔으나 ok가 아니거나 CDP JSON이 아님
+ * - { status: 'free' }: 연결 거부·네트워크 오류
+ */
+export async function probeCdpPort(port, { fetchFn = fetch, timeoutMs = 1500 } = {}) {
+  try {
+    const res = await fetchFn(`http://127.0.0.1:${port}/json/version`, { signal: AbortSignal.timeout(timeoutMs) });
+    if (!res?.ok) return { status: 'busy', httpStatus: res?.status ?? 0 };
+    let data = null;
+    try {
+      data = await res.json();
+    } catch {
+      return { status: 'busy', httpStatus: res.status };
+    }
+    if (data && typeof data.webSocketDebuggerUrl === 'string' && data.webSocketDebuggerUrl) {
+      return { status: 'cdp', wsUrl: data.webSocketDebuggerUrl };
+    }
+    return { status: 'busy', httpStatus: res.status };
+  } catch {
+    return { status: 'free' };
+  }
+}
+
+function resolveChromePaths({ env = process.env, chromeCandidates = null } = {}) {
+  const localAppData = env.LOCALAPPDATA || path.join(env.USERPROFILE || 'C:\\Users\\Default', 'AppData', 'Local');
+  const profileDir = path.join(localAppData, 'Google', 'Chrome', 'AutomationProfile');
+  const candidates = chromeCandidates ?? [
+    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+    'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+    path.join(localAppData, 'Google', 'Chrome', 'Application', 'chrome.exe'),
+  ];
+  const chromePath = candidates.find((p) => fs.existsSync(p));
+  return { localAppData, profileDir, chromePath };
+}
+
+/**
+ * 자동화용 크롬을 연결하거나 띄운다(포트 9222 충돌 시 fallbackPorts로 자동 우회 + 자동 번역 끄기).
+ */
+export async function ensureAutomationChrome({
+  preferredPort = AUTOMATION_DEFAULT_PORT,
+  fallbackPorts = AUTOMATION_FALLBACK_PORTS,
+  startUrl = 'https://aistudio.google.com',
+  platform = process.platform,
+  env = process.env,
+  chromeCandidates = null,
+  fetchFn = fetch,
+  launchImpl = launchMinimized,
+  sleepFn = (ms) => new Promise((r) => setTimeout(r, ms)),
+} = {}) {
+  if (platform !== 'win32') {
+    throw new Error('자동화용 크롬은 Windows 환경에서만 지원합니다');
+  }
+
+  const ports = [...new Set([preferredPort, ...(fallbackPorts || [])])];
+  const busyPorts = [];
+  const freePorts = [];
+
+  for (const port of ports) {
+    const probe = await probeCdpPort(port, { fetchFn });
+    if (probe.status === 'cdp') {
+      return {
+        port,
+        wsUrl: probe.wsUrl,
+        endpoint: `http://127.0.0.1:${port}`,
+        reused: true,
+        bypassedPreferred: port !== preferredPort,
+        busyPorts,
+      };
+    }
+    if (probe.status === 'busy') busyPorts.push(port);
+    else freePorts.push(port);
+  }
+
+  if (!freePorts.length) {
+    throw new Error(`자동화용 크롬 포트를 열 수 없습니다(모든 후보 포트가 사용 중: ${busyPorts.join(', ')})`);
+  }
+
+  const { profileDir, chromePath } = resolveChromePaths({ env, chromeCandidates });
+  if (!chromePath) {
+    throw new Error('자동화용 Chrome 실행 파일을 찾지 못했습니다');
+  }
+  if (!fs.existsSync(profileDir)) {
+    fs.mkdirSync(profileDir, { recursive: true });
+  }
+  disableProfileAutoTranslate(profileDir);
+
+  for (const port of freePorts) {
+    launchImpl({
+      chromePath,
+      args: [
+        `--remote-debugging-port=${port}`,
+        '--remote-allow-origins=*',
+        `--user-data-dir=${profileDir}`,
+        '--no-first-run',
+        '--no-default-browser-check',
+        ...AUTOMATION_LANG_FLAGS,
+        ...MINIMIZED_LAUNCH_FLAGS,
+        startUrl,
+      ],
+    });
+
+    for (let i = 0; i < 30; i += 1) {
+      await sleepFn(500);
+      const probe = await probeCdpPort(port, { fetchFn });
+      if (probe.status === 'cdp') {
+        return {
+          port,
+          wsUrl: probe.wsUrl,
+          endpoint: `http://127.0.0.1:${port}`,
+          reused: false,
+          bypassedPreferred: port !== preferredPort,
+          busyPorts,
+        };
+      }
+    }
+  }
+
+  throw new Error(`자동화용 크롬을 켜지 못했습니다(시도 포트: ${freePorts.join(', ')}, 사용 중 포트: ${busyPorts.join(', ') || '없음'})`);
+}
 
 /**
  * 크롬을 띄울 PowerShell 글을 만든다. Start-Process는 인자 목록을 따옴표 없이 이어 붙이므로,
@@ -155,21 +306,14 @@ export async function setupAutomationChrome({
   fetchFn = fetch,
   skipShortcut = false,
   launchImpl = launchMinimized,
+  fallbackPorts = AUTOMATION_FALLBACK_PORTS,
+  sleepFn = (ms) => new Promise((r) => setTimeout(r, ms)),
 } = {}) {
   if (platform !== 'win32') {
     return { supported: false, reason: 'Non-Windows OS' };
   }
 
-  const localAppData = env.LOCALAPPDATA || path.join(env.USERPROFILE || 'C:\\Users\\Default', 'AppData', 'Local');
-  const profileDir = path.join(localAppData, 'Google', 'Chrome', 'AutomationProfile');
-
-  // Find Chrome executable path
-  const candidates = chromeCandidates ?? [
-    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
-    'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
-    path.join(localAppData, 'Google', 'Chrome', 'Application', 'chrome.exe')
-  ];
-  const chromePath = candidates.find(p => fs.existsSync(p));
+  const { profileDir, chromePath } = resolveChromePaths({ env, chromeCandidates });
 
   if (!chromePath) {
     return { supported: false, error: 'Chrome executable not found' };
@@ -211,25 +355,83 @@ export async function setupAutomationChrome({
     }
   }
 
-  // 3. Check if Chrome on port 9222 is running
+  // 3. Check if Chrome on port 9222 is running (404 등 다른 프로세스 점유 시 fallbackPorts 자동 우회)
+  let port = AUTOMATION_DEFAULT_PORT;
   let isRunning = false;
+  let status9222 = 'free';
   try {
-    const res = await fetchFn('http://127.0.0.1:9222/json/version', { signal: AbortSignal.timeout(1500) });
-    if (res.ok) isRunning = true;
-  } catch {}
+    const res = await fetchFn(`http://127.0.0.1:${AUTOMATION_DEFAULT_PORT}/json/version`, { signal: AbortSignal.timeout(1500) });
+    if (res?.ok) {
+      try {
+        await res.json();
+        status9222 = 'ok';
+        isRunning = true;
+      } catch {
+        status9222 = 'busy';
+      }
+    } else {
+      status9222 = 'busy';
+    }
+  } catch {
+    status9222 = 'free';
+  }
 
-  // 4. Launch if not running
-  if (!isRunning && launchIfDown) {
+  // 4. Launch (or bypass 9222 if busy)
+  if (!isRunning && status9222 === 'busy') {
+    let firstFree = null;
+    for (const candidate of fallbackPorts || []) {
+      const probe = await probeCdpPort(candidate, { fetchFn });
+      if (probe.status === 'cdp') {
+        port = candidate;
+        isRunning = true;
+        break;
+      }
+      if (probe.status === 'free' && firstFree == null) firstFree = candidate;
+    }
+    if (!isRunning && launchIfDown && firstFree != null) {
+      try {
+        disableProfileAutoTranslate(profileDir);
+        launchImpl({
+          chromePath,
+          args: [
+            `--remote-debugging-port=${firstFree}`,
+            '--remote-allow-origins=*',
+            `--user-data-dir=${profileDir}`,
+            '--no-first-run',
+            '--no-default-browser-check',
+            ...AUTOMATION_LANG_FLAGS,
+            ...MINIMIZED_LAUNCH_FLAGS,
+            'https://gemini.google.com/app',
+          ],
+        });
+        for (let i = 0; i < 6; i++) {
+          await sleepFn(500);
+          const probe = await probeCdpPort(firstFree, { fetchFn });
+          if (probe.status === 'cdp') {
+            port = firstFree;
+            isRunning = true;
+            break;
+          }
+        }
+      } catch (err) {
+        return { supported: true, profileDir, shortcutPath, port: firstFree, isRunning: false, error: err.message };
+      }
+    } else if (!isRunning && firstFree != null) {
+      port = firstFree;
+    }
+  } else if (!isRunning && launchIfDown) {
     try {
+      disableProfileAutoTranslate(profileDir);
       // 내려간 창으로 띄워 보던 창 앞을 가리지 않게 한다(길 안내 no-focus-steal).
       launchImpl({
         chromePath,
         args: [
-          '--remote-debugging-port=9222',
+          `--remote-debugging-port=${port}`,
           '--remote-allow-origins=*',
           `--user-data-dir=${profileDir}`,
           '--no-first-run',
           '--no-default-browser-check',
+          ...AUTOMATION_LANG_FLAGS,
           ...MINIMIZED_LAUNCH_FLAGS,
           'https://gemini.google.com/app'
         ],
@@ -237,9 +439,9 @@ export async function setupAutomationChrome({
 
       // Poll up to 3 seconds for port to open
       for (let i = 0; i < 6; i++) {
-        await new Promise(r => setTimeout(r, 500));
+        await sleepFn(500);
         try {
-          const res = await fetchFn('http://127.0.0.1:9222/json/version', { signal: AbortSignal.timeout(1000) });
+          const res = await fetchFn(`http://127.0.0.1:${port}/json/version`, { signal: AbortSignal.timeout(1000) });
           if (res.ok) {
             isRunning = true;
             break;
@@ -247,7 +449,7 @@ export async function setupAutomationChrome({
         } catch {}
       }
     } catch (err) {
-      return { supported: true, profileDir, shortcutPath, isRunning: false, error: err.message };
+      return { supported: true, profileDir, shortcutPath, port, isRunning: false, error: err.message };
     }
   }
 
@@ -274,7 +476,8 @@ export async function setupAutomationChrome({
     shortcutPath,
     shortcutCreated,
     isRunning,
-    isLoggedIn
+    isLoggedIn,
+    port,
   };
 }
 

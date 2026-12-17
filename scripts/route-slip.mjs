@@ -148,7 +148,7 @@ const CHANGEABLE_PATH_RE = /^[A-Za-z0-9._\-/]+\.[A-Za-z0-9]+$/;
 const ROOT_FILES = ['package.json', 'CLAUDE.md', 'AGENTS.md', 'GEMINI.md', '.gitignore'];
 // 설명 문장 속 경로까지 뽑히므로(12/14 2-3 검사 지적 3) 어떤 길 안내든 쓰기를 열지 않는 경로: 위로 나가는 것·맨 앞 /·비밀 파일·비공개 수익 기록
 const NEVER_CHANGEABLE_RE = /(^\/|(^|\/)\.\.(\/|$)|(^|\/)(\.env(\..*)?|client_secret[^/]*\.json|[^/]*oauth-token[^/]*\.json|coupang-reports\.json|adsense-reports\.json|[^/]*\.(pem|key|p12))$|^output\/blog\/private\/)/i;
-// `**건드리면 안 되는 파일**` 줄부터 절 끝까지 백틱 글 → 정확한 경로와 폴더 접두사(`dir/*`·`dir/**`·`dir/`)
+// `**건드리면 안 되는 파일**` 줄과 바로 붙은 줄의 백틱 글 → 정확한 경로와 폴더 접두사(`dir/*`·`dir/**`·`dir/`)
 function forbiddenMatchers(lines) {
   const exact = new Set();
   const prefixes = [];
@@ -171,7 +171,10 @@ export function pickChangeableFiles(slipText) {
   if (from < 0) return [];
   let to = body.length;
   for (let i = from + 1; i < body.length; i++) if (body[i].includes('**건드리면 안 되는 파일**')) { to = i; break; }
-  const isForbidden = forbiddenMatchers(body.slice(to));
+  // 금지는 그 줄과 바로 붙은 줄(빈 줄·제목 전까지)만 읽는다 — 아래 설명 속 바꿀 파일 경로까지 금지로 읽던 일(bug-20261217-2)
+  let toEnd = to;
+  while (toEnd < body.length && body[toEnd].trim() && !(toEnd > to && body[toEnd].trimStart().startsWith('#'))) toEnd++;
+  const isForbidden = forbiddenMatchers(body.slice(to, toEnd));
   const found = [];
   for (const m of body.slice(from, to).join('\n').matchAll(/`([^`\n]+)`/g)) {
     const path = m[1].trim().replace(/^\.\//, '');

@@ -206,6 +206,21 @@ test('pickChangeableFiles(2-3 검사 지적 3): 건드리면 안 되는 파일�
   assert.deepEqual(pickChangeableFiles(sibling), ['scripts/a.mjs', 'output2/z.mjs', 'knowledge/handoff/route-slips2/q.md']);
 });
 
+test('pickChangeableFiles(bug-20261217-2): 금지 줄 아래 빈 줄 뒤 설명·### 소제목 속 경로는 금지로 읽지 않는다(바로 붙은 목록 줄은 금지)', () => {
+  const text = [
+    '## ② 읽을 파일 · 바꿀 파일 · 건드리면 안 되는 파일',
+    '**바꿀 파일**: `scripts/a.mjs`, `scripts/tests/a.test.mjs`, `scripts/b.mjs`',
+    '**건드리면 안 되는 파일**: `scripts/never.mjs` · 그 밖의 모든 파일',
+    '- `scripts/b.mjs`는 이번에 고치지 않는다',
+    '',
+    '### 만들 내용',
+    '- `scripts/a.mjs`에 함수를 더하고 `scripts/tests/a.test.mjs`에 시험, `scripts/never.mjs`는 읽기만',
+    '',
+    '## ③ 끝단',
+  ].join('\n');
+  assert.deepEqual(pickChangeableFiles(text), ['scripts/a.mjs', 'scripts/tests/a.test.mjs']);
+});
+
 test('pickChangeableFiles(2-3 검사 지적 3): 실제 길 안내 rev-4에서 비공개 애드센스 기록이 빠지고 코드·시험 파일은 남는다', () => {
   const text = readFileSync(join(repoDir, 'knowledge/handoff/route-slips/2026-12-14-rev-4-light-watch.md'), 'utf8');
   const files = pickChangeableFiles(text);

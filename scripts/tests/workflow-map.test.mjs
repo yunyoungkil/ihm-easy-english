@@ -8,6 +8,7 @@ import {fileURLToPath} from 'node:url';
 import {auditGovernance} from '../lint-knowledge.mjs';
 import {
   CROSS_LOOP_LINKS,
+  mapRunLine,
   checkDecisionWiring,
   DAILY_LOOP_STEPS,
   DF_VIEWS,
@@ -1167,4 +1168,12 @@ test('bug-20261208-4: 옆 창 이동 기록(openTrail)을 저장·순차 복원�
     if (/type\s*=\s*["']text\/template["']/i.test(m[1] || '')) continue;
     if (m[2].trim()) new Function(m[2]);
   }
+});
+
+test('mapRunLine(토큰 절약 3-2): 명령 줄 출력은 한 줄 — 단계 수·새로 쓴 파일 수, 깨진 단계가 있으면 알림, 빈 값은 ?', () => {
+  const line = mapRunLine({ok: true, generatedAt: '2026-12-17 14:57 KST', counts: {stagesTotal: 23, stagesOk: 21, stagesStale: 1, stagesBroken: 0, stagesWaiting: 1}, filesWritten: ['a', 'b']});
+  assert.equal(line, '지도 다시 만듦 2026-12-17 14:57 KST · 단계 21/23 정상(낡음 1·깨짐 0·대기 1) · 새로 쓴 파일 2개');
+  assert.ok(!line.includes('\n'));
+  assert.ok(mapRunLine({ok: false, counts: {stagesBroken: 2}, filesWritten: []}).includes('깨진 단계 있음'));
+  assert.ok(mapRunLine(null).includes('단계 ?/?'));
 });

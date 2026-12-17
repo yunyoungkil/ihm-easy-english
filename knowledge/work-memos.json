@@ -5292,6 +5292,30 @@
           "at": "2026-12-17T16:51:19+09:00"
         }
       ]
+    },
+    {
+      "id": "bug-20261216-7",
+      "kind": "bug",
+      "title": "제미나이 구현 일꾼이 HyperFrames 스킬 설명서를 읽으려다 허락 없음으로 대화가 끝남",
+      "detail": "12/16 EP42 화면 짜기 impl-run 1번째: 일꾼이 스스로 C:/Users/yunyo/.gemini/skills/hyperframes-core/SKILL.md를 읽으려 함 → 창 없는 모드 허락 밖이라 자동 거절 → 파일 쓰기 0번으로 끝남(1.9분). 길 안내에 '읽지 말라' 줄을 넣고 다시 띄움.",
+      "stageIds": [
+        "Y4"
+      ],
+      "createdAt": "2026-12-16T23:46:00+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "고칠 방법 후보: impl-run 허락 목록에 ~/.gemini/skills 읽기만 더하거나, 영상 일 길 안내 틀에 '저장소 밖 읽기 금지' 줄을 기본으로 넣는다. 2번째 시도 결과를 보고 정한다.",
+          "by": "AI",
+          "at": "2026-12-16T23:46:00+09:00"
+        }
+      ]
     }
   ],
   "todoComments": {

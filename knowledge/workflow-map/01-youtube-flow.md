@@ -1,7 +1,7 @@
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
 # 01. 유튜브 상세 흐름 (데이터 · 스킬 · 검수)
 
-> 갱신: 2026-12-17 16:51 KST · [큰 그림으로 돌아가기](README.md)
+> 갱신: 2026-12-17 18:45 KST · [큰 그림으로 돌아가기](README.md)
 
 ```mermaid
 flowchart TD
@@ -9,7 +9,7 @@ flowchart TD
   Y2["Y2 기획·소재 고르기<br/>🙋 대표님 승인·선택<br/>스킬: 기획 도우미(episode-planning) · 입력 11개<br/>🐞1 🧪1"]
   Y3["Y3 비교 시트·대본 작성<br/>🤖 AI 작업<br/>스킬: 기획 도우미(episode-planning) · 입력 8개<br/>🐞8 ✨1 🧪1"]
   Y3_REVIEW["Y3-검수 시트·대본 검수 (승인 관문 1)<br/>🙋 대표님 승인·선택<br/>스킬: AI 티 검사 71규칙(slop-rewrite), 백지 눈 1회 검수(blind-review) · 입력 2개"]
-  Y4["Y4 화면·음성·영상 제작<br/>🤖 AI 작업<br/>스킬: 기획 도우미 제작 절(episode-planning) · 입력 2개<br/>🐞2 ✨1"]
+  Y4["Y4 화면·음성·영상 제작<br/>🤖 AI 작업<br/>스킬: 기획 도우미 제작 절(episode-planning) · 입력 2개<br/>🐞3 ✨1"]
   Y4_REVIEW["Y4-검수 렌더 전 검수 (승인 관문 2)<br/>🙋 대표님 승인·선택"]
   Y5_REVIEW["Y5-검수 업로드 전 검수 (승인 관문 3)<br/>🙋 대표님 승인·선택<br/>입력 1개"]
   Y5["Y5 예약·업로드·사후 마무리<br/>🤖 AI 작업<br/>스킬: 업로드 뒤 마무리(publish-wrapup) · 입력 2개"]

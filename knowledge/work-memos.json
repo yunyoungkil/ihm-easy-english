@@ -5122,15 +5122,100 @@
       "pc": "DESKTOP-GPI3LM1",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-17T14:40:22+09:00",
+      "evidence": "scripts/route-slip.mjs pickChangeableFiles: 금지는 그 줄과 바로 붙은 줄(빈 줄·제목 전까지)만 읽게 고침. 새 시험 'pickChangeableFiles(bug-20261217-2)' 포함 node --test scripts/tests/route-slip.test.mjs → # pass 20 # fail 0. 실제 길 안내 ㉠에서 바꿀 파일 11개 그대로 뽑힘",
       "route": "now",
       "comments": [
         {
           "text": "ready 때 바꿀 파일 중 금지 목록에 빠진 것이 있으면 알려 주거나, 금지 줄은 그 줄 하나만 읽게 고치는 안(작은 수정). 다음 대화에서 묶음 2 ㉡과 함께 처리",
           "by": "AI",
           "at": "2026-12-17T13:05:15+09:00"
+        }
+      ]
+    },
+    {
+      "id": "bug-20261217-3",
+      "kind": "bug",
+      "title": "노트북 일반 크롬이 9222 포트를 점유해 AI 스튜디오 자동화가 실패함",
+      "detail": "Chrome 159 일반 창이 127.0.0.1:9222를 점유(404)해 generate-aistudio-* 스크립트가 9222에 붙지 못함. 일반 chrome.exe를 빈 포트(예: 9224) 오프스크린으로 띄워 connectOverCDP하면 정상 동작(Playwright launchPersistentContext는 permission denied 거절).",
+      "stageIds": [
+        "Y3"
+      ],
+      "createdAt": "2026-12-17T13:53:32+09:00",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "discussion",
+      "comments": [
+        {
+          "text": "공용 AI 스튜디오 스크립트들이 9222 충돌 시 빈 포트로 자동 우회하도록 2단계에서 함께 수리 예정.",
+          "by": "AI",
+          "at": "2026-12-17T13:53:32+09:00"
+        },
+        {
+          "text": "고유 브랜드 1안 2단계 개편 논의(2026-12-17-plan-brand-v1-diet-long-shorts) 묶음 1-2 공용 수리 단계로 올렸습니다.",
+          "by": "AI",
+          "at": "2026-12-17T14:50:22+09:00"
+        }
+      ],
+      "movedTo": "2026-12-17-plan-brand-v1-diet-long-shorts"
+    },
+    {
+      "id": "bug-20261217-4",
+      "kind": "bug",
+      "title": "AI 스튜디오 UI 변경(Nano Banana 3 · 네이티브 투명 배경 · 한글 첨부 라벨) 반영 필요",
+      "detail": "2026-12 AI 스튜디오가 Images/Video/Audio 탭으로 개편되고 gemini-nano-banana-3에 Transparent(네이티브 RGBA 투명 PNG) 옵션이 추가됨. 첨부 버튼 aria-label도 'Insert images, videos 또는 files'로 바뀜.",
+      "stageIds": [
+        "Y3"
+      ],
+      "createdAt": "2026-12-17T13:53:49+09:00",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "discussion",
+      "comments": [
+        {
+          "text": "실물 맛보기에서 5440x3060 RGBA 투명 PNG 직출력 검증 완료. 2단계 브랜드·도구 정리 때 generate-aistudio-image.mjs를 Nano Banana 3·투명 배경 지원으로 갱신.",
+          "by": "AI",
+          "at": "2026-12-17T13:53:49+09:00"
+        },
+        {
+          "text": "고유 브랜드 1안 2단계 개편 논의(2026-12-17-plan-brand-v1-diet-long-shorts) 묶음 1-3 공용 수리 단계로 올렸습니다.",
+          "by": "AI",
+          "at": "2026-12-17T14:50:23+09:00"
+        }
+      ],
+      "movedTo": "2026-12-17-plan-brand-v1-diet-long-shorts"
+    },
+    {
+      "id": "test-20261217-2",
+      "kind": "test",
+      "title": "12/24 토큰 절약 전후 비교: 12/17~12/23을 12/10~12/16 기준값과 같은 잣대로",
+      "detail": "node scripts/ai-usage.mjs --from=2026-12-17 --to=2026-12-23 --compare=data/ai-usage/2026-12-10_2026-12-16.DESKTOP-GPI3LM1.json 로 클로드 부름·가중 토큰·20만 넘은 부름 비율·새 대화 첫 호출·기록 명령 비율, 제미나이 대화 크기 합을 비교. 다른 PC는 그 PC 기준값이 따로 필요",
+      "stageIds": [
+        "S_REVIEW"
+      ],
+      "createdAt": "2026-12-17T15:00:09+09:00",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "checkOn": "2026-12-24",
+      "route": "now",
+      "comments": [
+        {
+          "text": "묶음 1~3(대화 크기 안내·규칙 문서 줄이기·가벼운 검사 창·기록 명령 일 끝 한 번)의 효과 확인. 기록 명령 비율은 12/17 엄격한 셈 기준(약 9%)으로 본다",
+          "by": "AI",
+          "at": "2026-12-17T15:00:09+09:00"
         }
       ]
     }
@@ -7450,11 +7535,13 @@
         120
       ],
       "startedAt": "2026-12-16T23:10:37+09:00",
-      "endedAt": null,
-      "actualMin": null,
+      "endedAt": "2026-12-17T13:54:05+09:00",
+      "actualMin": 883,
       "memoId": "",
       "pc": "DESKTOP-UA9AKL2",
-      "ai": "Claude Opus 5.5"
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": "대표님 결정(2026-12-17)으로 실사 EP42 진행 중단, 고유 브랜드 맛보기(유럽 3도시)로 전환"
     },
     {
       "id": "time-20261217-1",
@@ -7469,6 +7556,36 @@
       "memoId": "",
       "pc": "DESKTOP-GPI3LM1",
       "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
+    },
+    {
+      "id": "time-20261217-2",
+      "task": "토큰 절약 2-5 사용량 분석기 + 묶음 3",
+      "estimateMin": [
+        60,
+        180
+      ],
+      "startedAt": "2026-12-17T14:42:28+09:00",
+      "endedAt": null,
+      "actualMin": null,
+      "memoId": "",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5"
+    },
+    {
+      "id": "time-20261217-3",
+      "task": "고유 브랜드 1안 확정 후 2단계 구조 개편 논의 설계 및 지도 등록",
+      "estimateMin": [
+        20,
+        45
+      ],
+      "startedAt": "2026-12-17T14:44:17+09:00",
+      "endedAt": "2026-12-17T15:00:34+09:00",
+      "actualMin": 16,
+      "memoId": "",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Gemini 4 Neon",
       "pauseMin": 0,
       "note": ""
     }

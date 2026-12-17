@@ -485,7 +485,9 @@ function cutRhythm(row, report, oursUrl = (x) => x, ver = (x) => x, refs = [], {
     if (!hasP2) {
       const b1 = bottomText(c.bottom);
       const en = Array.isArray(c.voiceEn) ? c.voiceEn : [];
-      gridCards.push(`<figure class="cut-card p4${wideCls}"><span class="vtag" style="background:#00D2D3;color:#000">🚀 AI 최적안 · 컷 ${idx + 1}</span><a href="${oursUrl(c.image)}" target="_blank" rel="noopener"><img loading="lazy" src="${oursUrl(c.image)}" alt="${escapeHtml(c.t)}초 컷"></a><figcaption>${escapeHtml(c.t)}초</figcaption>${cutBudgetHtml(plan, idx)}${cutText(c.narration, [
+      const verbHtml = String(c.verb || '').trim() ? `<div class="say verb"><b>원리 동사:</b> ${escapeHtml(String(c.verb).trim())}</div>` : '';
+      const silentHtml = String(c.silentVisual || '').trim() ? `<div class="say silent" style="color:var(--sub)"><b>무음 장면:</b> ${escapeHtml(String(c.silentVisual).trim())}</div>` : '';
+      gridCards.push(`<figure class="cut-card p4${wideCls}"><span class="vtag" style="background:#00D2D3;color:#000">🚀 AI 최적안 · 컷 ${idx + 1}</span><a href="${oursUrl(c.image)}" target="_blank" rel="noopener"><img loading="lazy" src="${oursUrl(c.image)}" alt="${escapeHtml(c.t)}초 컷"></a><figcaption>${escapeHtml(c.t)}초</figcaption>${cutBudgetHtml(plan, idx)}${verbHtml}${silentHtml}${cutText(c.narration, [
         { label: `영어 소리 ${en.length}개`, html: en.length ? `<div class="say en"><b>영어 소리:</b> ${en.map((x) => escapeHtml(x)).join(' / ')}</div>` : '' },
         { label: '연출 메모', html: c.motion ? `<div class="say motion" style="color:var(--sub)"><b>연출/모션:</b> ${escapeHtml(c.motion)}</div>` : '' },
         { label: '하단 글', html: b1 ? `<div class="say bottom" style="color:var(--sub)"><b>하단:</b> ${escapeHtml(b1)}</div>` : '' },

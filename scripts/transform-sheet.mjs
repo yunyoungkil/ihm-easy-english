@@ -10,8 +10,8 @@
 //  - 우리 쪽은 출시 수준 이미지로 만든다(경쟁은 이미 출시된 영상이라 비교가 같아야 한다).
 import {createHash} from 'node:crypto';
 import {existsSync, readFileSync, readdirSync, statSync} from 'node:fs';
-import {dirname, join} from 'node:path';
-import {fileURLToPath} from 'node:url';
+import {dirname, join, resolve} from 'node:path';
+import {fileURLToPath, pathToFileURL} from 'node:url';
 import {findBannedTerms} from './banned-terms.mjs';
 import {USUAL_RESULTS} from './baseline.mjs';
 import {collectRecentUsedDrawerIds, validateKnowledgeSelection} from './design-drawer.mjs';
@@ -1039,6 +1039,95 @@ export function sheetIdentityProblems(sheet, expectedId) {
  * 7일 결과와 나란히 비교한다. 비면 승인을 막지 않고 알리기만 한다(쓸 말이 없으면 "정하지 않음 + 이유"도 된다).
  */
 export const LEDGER_INGREDIENTS_SINCE = '2026-12-06';
+export const MOTION_VERB_SINCE = '2026-12-17';
+export const MAX_CONSECUTIVE_SAME_CUTS = 3; // allow-literal: 한 편 안 같은 틀·같은 동사 3컷 연속 경고 문턱(가설, 2026-12-17 논의 묶음 2-2)
+
+const numOrNull = (v) => (v !== null && v !== undefined && String(v).trim() !== '' && Number.isFinite(Number(v)) ? Number(v) : null);
+
+function collectConsecutiveRuns(cuts, normFn, minRun) {
+  const runs = [];
+  let curVal = '';
+  let startIdx = 0;
+  const flush = (endIdx) => {
+    const count = endIdx - startIdx + 1;
+    if (curVal && count >= minRun) {
+      runs.push({
+        value: curVal,
+        startIdx,
+        endIdx,
+        count,
+        tStart: numOrNull(cuts[startIdx]?.t),
+        tEnd: numOrNull(cuts[endIdx]?.t),
+      });
+    }
+  };
+  for (let i = 0; i < cuts.length; i += 1) {
+    const val = normFn(cuts[i]);
+    if (val && val === curVal) continue;
+    if (curVal) flush(i - 1);
+    curVal = val;
+    startIdx = i;
+  }
+  if (curVal) flush(cuts.length - 1);
+  return runs;
+}
+
+function formatCutIndexPreview(indices) {
+  const maxPreview = 5; // allow-literal: 경고 문구 컷 번호 미리보기 상한
+  const head = indices.slice(0, maxPreview).map((idx) => `${idx + 1}번`);
+  return indices.length > maxPreview ? `${head.join(', ')} 외 ${indices.length - maxPreview}개` : head.join(', ');
+}
+
+/** 한 편 안 컷 계획(시트 cutPlan 또는 쇼츠 cuts 배열)의 같은 틀·같은 원리 동사 연속과 동사·무음 장면 누락을 비차단 분석한다. */
+export function analyzeCutPlanVariety(planOrCuts, {minRun = MAX_CONSECUTIVE_SAME_CUTS, checkVerb = true} = {}) {
+  const cuts = Array.isArray(planOrCuts) ? planOrCuts : (Array.isArray(planOrCuts?.cuts) ? planOrCuts.cuts : []);
+  const templateRuns = collectConsecutiveRuns(cuts, (c) => String(c?.template ?? '').trim(), minRun);
+  const verbRuns = collectConsecutiveRuns(cuts, (c) => String(c?.verb ?? '').trim().replace(/\s+/g, ' '), minRun);
+  const missingVerbIndices = [];
+  const missingSilentVisualIndices = [];
+  if (checkVerb) {
+    cuts.forEach((c, i) => {
+      if (!filled(c?.verb)) missingVerbIndices.push(i);
+      if (!filled(c?.silentVisual)) missingSilentVisualIndices.push(i);
+    });
+  }
+  const warnings = [];
+  for (const r of templateRuns) {
+    const tSpan = r.tStart != null && r.tEnd != null ? ` · ${r.tStart}~${r.tEnd}초` : '';
+    warnings.push(`참고 경고(화면 연출): 같은 틀("${r.value}")이 ${r.count}컷 연속(${r.startIdx + 1}~${r.endIdx + 1}번 컷${tSpan}) 이어진다 — 문턱 ${minRun}컷(가설), 의도된 반복이 아니면 화면 구성을 바꾼다(비차단)`);
+  }
+  for (const r of verbRuns) {
+    const tSpan = r.tStart != null && r.tEnd != null ? ` · ${r.tStart}~${r.tEnd}초` : '';
+    warnings.push(`참고 경고(화면 연출): 같은 원리 동사("${r.value}")가 ${r.count}컷 연속(${r.startIdx + 1}~${r.endIdx + 1}번 컷${tSpan}) 이어진다 — 문턱 ${minRun}컷(가설), 컷마다 소리 원리가 하는 일을 다르게 보여 주는지 점검(비차단)`);
+  }
+  if (checkVerb && missingVerbIndices.length) {
+    warnings.push(`참고 경고(화면 연출): 원리 동사(verb) 칸이 빈 컷이 ${missingVerbIndices.length}개 있다(${formatCutIndexPreview(missingVerbIndices)}) — 컷마다 "이 소리 원리가 하는 일"을 동사 한 마디로 먼저 적는다(비차단)`);
+  }
+  if (checkVerb && missingSilentVisualIndices.length) {
+    warnings.push(`참고 경고(화면 연출): 소리 끄고 보이는 장면(silentVisual) 칸이 빈 컷이 ${missingSilentVisualIndices.length}개 있다(${formatCutIndexPreview(missingSilentVisualIndices)}) — 소리 없이도 원리가 보이는 장면 한 줄을 적는다(비차단)`);
+  }
+  return {templateRuns, verbRuns, missingVerbIndices, missingSilentVisualIndices, warnings};
+}
+
+/** 2026-12-17 이후 새 시트의 cutPlan에 대해 같은 틀·원리 동사 연속 및 빈 칸 비차단 경고를 반환한다(옛 시트는 0건). */
+export function cutPlanVarietyWarnings(sheet, {minRun = MAX_CONSECUTIVE_SAME_CUTS} = {}) {
+  const createdDay = String(sheet?.createdAt || '').slice(0, 10);
+  if (!createdDay || createdDay < MOTION_VERB_SINCE) return [];
+  const plan = (sheet?.rows || []).find((r) => r?.key === 'visual')?.ours?.cutPlan;
+  if (!plan || !Array.isArray(plan.cuts) || !plan.cuts.length) return [];
+  return analyzeCutPlanVariety(plan, {minRun, checkVerb: true}).warnings;
+}
+
+/** 쇼츠 컷 단일 원본 파일(cuts.mjs)을 불러 컷 다양성·원리 동사 경고를 계산한다. */
+export async function checkCutsFileVariety(cutsFilePath, {minRun = MAX_CONSECUTIVE_SAME_CUTS, checkVerb = true} = {}) {
+  const absPath = resolve(cutsFilePath);
+  const mod = await import(pathToFileURL(absPath).href);
+  const planOrCuts = typeof mod.buildCuts === 'function' ? mod.buildCuts() : (Array.isArray(mod.RAW) ? mod.RAW : []);
+  const cuts = Array.isArray(planOrCuts) ? planOrCuts : (Array.isArray(planOrCuts?.cuts) ? planOrCuts.cuts : []);
+  const analysis = analyzeCutPlanVariety(cuts, {minRun, checkVerb});
+  return {file: absPath, cutCount: cuts.length, ...analysis};
+}
+
 export const LEDGER_INGREDIENT_FIELDS = Object.freeze([
   ['narrationTone', '나레이션 말투(예: 친구에게 말하듯 반말 섞기, 차분한 설명)'],
   ['targetLength', '목표 길이와 이유'],
@@ -1064,6 +1153,7 @@ export function classifySheetProblems(sheet, {imageExists = () => true, imageMti
     for (const w of referenceBiasWarnings(sheet, allSheets)) warnings.push(w.message);
   }
   warnings.push(...ledgerIngredientWarnings(sheet));
+  warnings.push(...cutPlanVarietyWarnings(sheet));
   return {blockers, warnings, all: [...blockers, ...warnings]};
 }
 

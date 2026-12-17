@@ -215,6 +215,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       '터진 이유 3요소 근거 · 성적 장부 참조 (사례집·디자인 서랍은 12/17부터 선택)',
       '지식서랍 [카드 번호]+[어디에 왜 쓰는지 1줄] (또는 해당 없음 이유) 기록',
       '기획 리스트 탭(3층 상세·차단 배지)에서 비교 시트 즉시 열기',
+      '컷 계획 첫 칸 원리 동사(verb)·무음 장면(silentVisual) · 생각 하나마다 컷(12/17 이후 새 시트)',
     ],
   },
   {
@@ -262,6 +263,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       '성과 2축 되먹임 기준 반영 확인',
       '대표님 비교 시트 최종 승인',
       '지식서랍 사전 차단(단계 불일치·직전 3편 중복·보류·이유 누락 차단) 및 시트 5초 확인',
+      '한 편 안 같은 틀·같은 동사 3컷 연속 및 동사 빈 컷 비차단 경고(scripts/transform-sheet.mjs)',
     ],
   },
   {
@@ -302,7 +304,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/generate-aistudio-video.mjs', label: '영상 클립 생성'},
     ],
     checks: [
-      '고유 브랜드 1안 기준 확인(5색·5서체·브라운 모티프 + 편별 새 시각 자산 1개+ · scripts/brand-v1.mjs)',
+      '고유 브랜드 1안 기준 확인(5색·5서체·모티프·움직임 말투 power3.out/expo.out·0.12/0.22/0.28초·12fps·기계음 3종·사물 변화 전·후 2~3장/Unstack + 편별 새 시각 자산 1개+ · scripts/brand-v1.mjs)',
       '워터마크 출처별 자르기(Flow·Gemini 앱만 가운데 기준 12.5% 자르기)',
       '실제 음성 길이와 컷 길이 예산 일치',
       '롱폼 마지막 10초 끝 화면 자리(end-slot) 확보(바탕 허용)',

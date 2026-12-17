@@ -18580,7 +18580,7 @@
   {
     "id": "2026-12-17-plan-motion-tone-fixed-verbs-vary",
     "date": "2026-12-17",
-    "status": "discussing",
+    "status": "agreed",
     "source": "plan",
     "title": "브랜드는 그대로, 화면 움직임은 다양하게: 움직임 말투 2가지만 고정 · 컷마다 소리 원리의 동사를 화면이 하게 · 같은 틀 연속 경고 · 시트에서 그림 콘티 먼저(흐름이 모자라면 초벌 영상)",
     "summary": "12/17 대표님 질문 \"브랜딩 스타일은 정한 대로 하고, 화면의 모션그래픽을 다양하게 하려면?\"에 대한 방향. 움직임 메뉴판을 만들어 돌려쓰지 않는다(그것도 새 틀이 됨). 대신 ① 움직임의 말투(평소 움직임·강조 움직임 두 가지, 길이 단계, 선화 12fps 끊김, 브라운 기계음 3종)만 브랜드로 고정하고 ② 컷마다 \"이 소리 원리가 하는 일\"을 동사 한 마디로 먼저 적어 화면이 그 일을 하게 한다(가운데 글자가 사라진다 · 트가 코로 빠진다 · 한 박자로 눌린다 · 으가 붙어 늘어난다). ③ 한 편 안에서 같은 틀·같은 동사가 3컷 이어지면 기계가 경고하고 ④ 시트 단계에서 대표님이 한 컷 안 움직임·컷 잇기를 보시게 AI 스튜디오 그림 콘티(설명·번호는 그림 밖 글자)를 먼저 시험하고, 빠르기·박자(흐름)가 모자라면 거친 그림 + 임시 음성 초벌 영상으로 이어 본다(12/17 대표님 ok). 메모함 idea-2026-12-17-5ade3835a3(AI 슬롭 원인)·idea-2026-12-17-399957c46f(콘티 분리)가 같은 문제로 두 편 연속(EP37·EP41) 나와 꺼낼 조건을 채웠다. 시청 지속이 오른다는 것은 아직 가설이고 공개 7일 숫자로만 확인한다.",
@@ -18674,13 +18674,13 @@
     "linkItems": [
       {
         "id": "motion-1-tone",
-        "label": "⬜ 묶음 1 · 움직임 말투 고정(평소·강조 2가지 · 길이 단계 · 12fps · 기계음 짝) + 지침서 첫 질문 바꾸기",
-        "detail": "예상 55~100분 · 브랜드 30% 고정 칸 · 숫자는 맛보기 실물에서 재기 · 없는 도구 안내 줄 교체(bug-20261215-20)"
+        "label": "✅ 묶음 1 · 움직임 말투 고정(평소 power3.out·강조 expo.out · 0.12/0.22/0.28초 · 12fps · 기계음 3종) + 지침서 첫 질문·없는 도구 줄 수리",
+        "detail": "12/17 완료(길 안내 2026-12-17-motion-tone-verbs-bundles12 · Hydrogen 구현): 브랜드 30% 고정 칸·scripts/brand-v1.mjs·양쪽 지침서(사물 형태 변화 전·후 2~3장/Unstack + bug-20261215-20 수리)·16.1초 맛보기 새 고정값 재렌더 눈 확인(경고 0)"
       },
       {
         "id": "motion-2-verb-first",
-        "label": "⬜ 묶음 2 · 컷 계획 첫 칸을 원리 동사로 + 같은 틀·같은 동사 3컷 연속 경고",
-        "detail": "예상 70~120분 · 생각 하나마다 컷 · 콘티는 시트 안 유지 · EP37 실측 5군데 잡히는지 시험 · 브랜드 묶음 3 저장 뒤 시작"
+        "label": "✅ 묶음 2 · 컷 계획 첫 칸 원리 동사(verb)·무음 장면(silentVisual) + 같은 틀·같은 동사 3컷 연속 비차단 경고",
+        "detail": "12/17 완료(길 안내 2026-12-17-motion-tone-verbs-bundles12 · Hydrogen 구현): 12/17 이후 새 시트·쇼츠 cuts.mjs 3컷 연속 및 동사 빈 컷 비차단 경고 · EP37 실측 5군데([5,6,5,6,6]) 정확 검출 · 옛 시트 15건 무경고 · 시트 화면 원리 동사/무음 장면 표시 확인"
       },
       {
         "id": "motion-3-animatic",
@@ -18727,8 +18727,109 @@
       "idea-2026-12-17-5ade3835a3",
       "idea-2026-12-17-399957c46f"
     ],
-    "appliedItems": {},
-    "mindmapMd": "# 브랜드는 그대로 · 화면 움직임은 다양하게\n## 지금 병목 (2026-12-17 실측)\n- EP37 롱폼: 장면 15장 중 13장 같은 틀 · 컷 54개 중 30개 같은 틀 · 3컷+ 연속 5군데\n- EP41 쇼츠: 화면 7장 중 6장 낱말 글자 + 물건 사진 · 소리 원리 그림 1장\n- 컷 계획 첫 칸이 틀 이름 → 틀부터 고르고 그림·움직임은 나중\n- 같은 틀 검사는 편끼리만 · 한 편 안 연속 컷은 안 봄\n- 4K 완성 그림부터 · 초벌로 이어 보는 단계 없음\n- 시트 카드는 정지 그림 한 장씩 → 한 컷 안 움직임·컷 잇기가 안 보임\n## 원칙 (근거)\n- 말투만 고정, 장면마다 동사를 바꾼다 (IBM 카본: 평소·강조 2가지)\n- 움직임은 원리를 가리킬 때만 (메이어: 꾸밈 빼기 19번 중 18번 · 가리키기 28번 중 26번)\n- 움직임 메뉴판 금지 (자유 영역: 기법 메뉴판 고정 금지)\n## 묶음 1 · 움직임 말투 고정 (1순위 · 55~100분)\n- 1-1 평소·강조 2가지 · 길이 단계 · 12fps · 기계음 짝 → 브랜드 30% 칸\n- 1-2 지침서 첫 질문: 소리 끄고 화면만 봐도 원리가 보이나 · 없는 도구 줄 교체\n- 1-3 검사기 단위 시험 + 맛보기 다시 렌더 눈 확인\n## 묶음 2 · 컷 계획 동사 먼저 (2순위 · 70~120분)\n- 2-1 첫 칸 원리 동사 + 소리 끄고 보이는 장면 한 줄 · 생각 하나마다 컷\n- 2-2 같은 틀·같은 동사 3컷 연속 경고 · 동사 빈 컷 경고\n- 2-3 EP37 실측 5군데 잡히는지 시험\n## 묶음 3 · 시트 콘티: 그림 콘티 먼저 (3순위 · 70~130분)\n- ✅ 3-1 EP41 쇼츠 14컷 시험 완료(12/17): 가 2분52초·그림체 0/14 합격 확정 (나 23분25초·거짓 줌 7칸) · 빠르기 모르겠다 → 3-3 병행 확정\n- 3-2 합격 방식을 시트에: 쇼츠 한 장 · 롱폼 장마다 한 장 · 설명·번호는 그림 밖 글자\n- 3-3 흐름(빠르기·박자)이 모자라면 초벌 영상 (조건부 60~120분)\n## 묶음 4 · 첫 실전 판정 (4순위 · 공개 7일 + 30~55분)\n- 4-1 쇼츠 먼저 · 계속 시청함 36.71% · 원리 장면 구간 이탈 비교\n- 4-2 기계 숫자 + 시청 숫자 나란히 · 통과·불통과·보류",
+    "appliedItems": {
+      "motion-1-tone": {
+        "state": "active",
+        "note": "묶음 1 완료(2026-12-17 · 길 안내 2026-12-17-motion-tone-verbs-bundles12 · Hydrogen 구현): knowledge/brand-persona.md 4절에 움직임 말투 2가지(평소 power3.out · 강조 expo.out)·길이 3단계(0.12/0.22/0.28초, 16.1초 맛보기 실측)·12fps 끊김·브라운 기계음 3종 짝 추가, scripts/brand-v1.mjs 공용 토큰/도우미/비차단 움직임 검사기(checkBrandV1Motion) 반영, 양쪽 AI 지침서(04-visual-and-assets.md) 첫 질문 교체·메이어 근거·사물 형태 변화 컷(전·후 2~3장/Unstack)·없는 도구 줄(bug-20261215-20) 수리.",
+        "wiredIn": [
+          {
+            "path": "knowledge/brand-persona.md",
+            "has": "power3.out"
+          },
+          {
+            "path": "knowledge/brand-persona.md",
+            "has": "expo.out"
+          },
+          {
+            "path": "scripts/brand-v1.mjs",
+            "has": "export function checkBrandV1Motion"
+          },
+          {
+            "path": "scripts/brand-v1.mjs",
+            "has": "export function motionPreset"
+          },
+          {
+            "path": ".agents/skills/episode-planning/references/04-visual-and-assets.md",
+            "has": "소리 끄고 화면만 봐도 원리가 보이나"
+          },
+          {
+            "path": ".claude/skills/episode-planning/references/04-visual-and-assets.md",
+            "has": "소리 끄고 화면만 봐도 원리가 보이나"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "code": "scripts/tests/brand-v1.test.mjs (BRAND_V1.motion·steppedEase·motionPreset·checkBrandV1Motion·checkBrandV1Doc) · scripts/tests/ai-parity.test.mjs"
+        },
+        "stageBody": [
+          {
+            "stage": "Y3",
+            "has": "episode-planning"
+          },
+          {
+            "stage": "Y4",
+            "has": "power3.out/expo.out"
+          },
+          {
+            "stage": "Y4",
+            "has": "사물 변화 전·후 2~3장/Unstack"
+          }
+        ],
+        "verify": {
+          "kind": "real",
+          "evidence": "2026-12-17 실전: 16.1초 맛보기(videos/brand-v1-eu-cities-test)를 새 BRAND_V1.motion 고정값으로 재조립(checkBrandV1Spec ok:true·problems 0·warnings 0) → hyperframes check 0 error → verify-brand-v1-motion-fixed.mp4(16.1s·2.8MB·1080x1920 30fps) 5장면 눈 확인 완료 · bug-20261215-20 마감 · 04-visual-and-assets.md 양쪽 AI 바이트 일치"
+        }
+      },
+      "motion-2-verb-first": {
+        "state": "active",
+        "note": "묶음 2 완료(2026-12-17 · 길 안내 2026-12-17-motion-tone-verbs-bundles12 · Hydrogen 구현): 12/17 이후 새 시트 컷 계획 첫 칸에 원리 동사(verb)와 무음 장면(silentVisual)을 먼저 두고 생각 하나마다 1컷·시트/cuts.mjs 단일 원본을 유지, 한 편 안 같은 틀·같은 동사 3컷 연속과 빈 칸을 비차단 경고(cutPlanVarietyWarnings·checkCutsFileVariety·check-sameness --cuts)로 잡는다. 시트 화면(outlier-report-view.mjs)에도 원리 동사·무음 장면을 표시한다.",
+        "wiredIn": [
+          {
+            "path": "scripts/transform-sheet.mjs",
+            "has": "export function analyzeCutPlanVariety"
+          },
+          {
+            "path": "scripts/transform-sheet.mjs",
+            "has": "export function cutPlanVarietyWarnings"
+          },
+          {
+            "path": "scripts/transform-sheet.mjs",
+            "has": "export async function checkCutsFileVariety"
+          },
+          {
+            "path": "scripts/check-sameness.mjs",
+            "has": "cutPlanVarietyWarnings"
+          },
+          {
+            "path": "scripts/outlier-report-view.mjs",
+            "has": "원리 동사:"
+          },
+          {
+            "path": "knowledge/playbooks/comparison-sheet-playbook.md",
+            "has": "cutPlanVarietyWarnings"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "code": "scripts/tests/transform-sheet.test.mjs (EP37 실측 5구간 [5,6,5,6,6]·옛 시트 무경고·12/17+ 틀/동사 3연속·빈 칸 비차단 경고·cuts.mjs) · scripts/tests/check-sameness.test.mjs"
+        },
+        "stageBody": [
+          {
+            "stage": "Y3",
+            "has": "컷 계획 첫 칸 원리 동사(verb)·무음 장면(silentVisual)"
+          },
+          {
+            "stage": "Y3_REVIEW",
+            "has": "한 편 안 같은 틀·같은 동사 3컷 연속 및 동사 빈 컷 비차단 경고"
+          }
+        ],
+        "verify": {
+          "kind": "real",
+          "evidence": "2026-12-17 실전: EP37 실제 54컷 시트에서 같은 틀(question-ear-first) 3컷+ 연속 5군데([5,6,5,6,6]) 정확 검출·기존 옛 시트 15건 무경고 확인 · node scripts/check-sameness.mjs --cuts videos/ep41-shorts-jingle-bells-l/scripts/cuts.mjs 실행(word-object 3컷 연속 7~9번 컷 경고 확인) · 대시보드 서버 재시작 후 test-client-syntax ALL PASS 및 Playwright 브라우저 실화면(EP41 14/14 로드·원리 동사/무음 장면 겹침 0) 확인"
+        }
+      }
+    },
+    "mindmapMd": "# 브랜드는 그대로 · 화면 움직임은 다양하게\n## 지금 병목 (2026-12-17 실측)\n- EP37 롱폼: 장면 15장 중 13장 같은 틀 · 컷 54개 중 30개 같은 틀 · 3컷+ 연속 5군데\n- EP41 쇼츠: 화면 7장 중 6장 낱말 글자 + 물건 사진 · 소리 원리 그림 1장\n- 컷 계획 첫 칸이 틀 이름 → 틀부터 고르고 그림·움직임은 나중\n- 같은 틀 검사는 편끼리만 · 한 편 안 연속 컷은 안 봄\n- 4K 완성 그림부터 · 초벌로 이어 보는 단계 없음\n- 시트 카드는 정지 그림 한 장씩 → 한 컷 안 움직임·컷 잇기가 안 보임\n## 원칙 (근거)\n- 말투만 고정, 장면마다 동사를 바꾼다 (IBM 카본: 평소·강조 2가지)\n- 움직임은 원리를 가리킬 때만 (메이어: 꾸밈 빼기 19번 중 18번 · 가리키기 28번 중 26번)\n- 움직임 메뉴판 금지 (자유 영역: 기법 메뉴판 고정 금지)\n## ✅ 묶음 1 · 움직임 말투 고정 (1순위 · 12/17 완료)\n- 1-1 평소·강조 2가지 · 길이 단계 · 12fps · 기계음 짝 → 브랜드 30% 칸\n- 1-2 지침서 첫 질문: 소리 끄고 화면만 봐도 원리가 보이나 · 없는 도구 줄 교체\n- 1-3 검사기 단위 시험 + 맛보기 다시 렌더 눈 확인\n## ✅ 묶음 2 · 컷 계획 동사 먼저 (2순위 · 12/17 완료)\n- 2-1 첫 칸 원리 동사 + 소리 끄고 보이는 장면 한 줄 · 생각 하나마다 컷\n- 2-2 같은 틀·같은 동사 3컷 연속 경고 · 동사 빈 컷 경고\n- 2-3 EP37 실측 5군데 잡히는지 시험\n## 묶음 3 · 시트 콘티: 그림 콘티 먼저 (3순위 · 70~130분)\n- ✅ 3-1 EP41 쇼츠 14컷 시험 완료(12/17): 가 2분52초·그림체 0/14 합격 확정 (나 23분25초·거짓 줌 7칸) · 빠르기 모르겠다 → 3-3 병행 확정\n- 3-2 합격 방식을 시트에: 쇼츠 한 장 · 롱폼 장마다 한 장 · 설명·번호는 그림 밖 글자\n- 3-3 흐름(빠르기·박자)이 모자라면 초벌 영상 (조건부 60~120분)\n## 묶음 4 · 첫 실전 판정 (4순위 · 공개 7일 + 30~55분)\n- 4-1 쇼츠 먼저 · 계속 시청함 36.71% · 원리 장면 구간 이탈 비교\n- 4-2 기계 숫자 + 시청 숫자 나란히 · 통과·불통과·보류",
     "comments": {
       "_전체": {
         "targetText": "논의 전체",
@@ -18737,6 +18838,11 @@
             "text": "12/17 19시 50분 대표님 질문 \"브랜딩 스타일은 정한 대로 하고, 화면의 모션그래픽을 다양하게 하려면 어떻게 해야 해?\"에 메인(Opus)이 답한 방향을 올림: 움직임의 말투만 고정하고 장면마다 동사를 바꾼다, 움직임 메뉴판은 만들지 않는다, 화면 짜는 첫 질문은 \"소리 끄고 화면만 봐도 원리가 보이나\", 같은 틀·같은 동사 3컷 연속은 기계 경고, 4K 전에 초벌 영상. 등록 전 겹침 점검: 진행 중 논의 2건 중 브랜드 1안 논의의 \"움직임\"은 층 나누기 도구 시험 얘기, 토큰 절약 논의는 무관 → 새 논의로 올림. 메이어 수치는 원문 표에서 직접 대조(꾸밈 빼기 18/19·0.86, 가리키기 26/28·0.70, 그림 쪽 가리키기 11/12·0.71). 새로 잰 사실: EP37 컷 계획 54컷 중 30컷 같은 틀, 3컷+ 연속 5군데, 지금 같은 틀 검사는 편끼리만 봐서 경고 0건. 메모 feature-20261217-1(콘티 분리)·bug-20261215-20(없는 도구 안내)을 이 논의로 옮김.",
             "by": "AI",
             "at": "2026-12-17T20:05:00+09:00"
+          },
+          {
+            "text": "12/17 22시 55분 묶음 1~2 구현·실전 검증 완료(길 안내 2026-12-17-motion-tone-verbs-bundles12 · 제미나이 Hydrogen High 1회 완료 · 제미나이 Neon XHigh 대조): ① 브랜드 30% 고정 칸·scripts/brand-v1.mjs에 말투 2가지(power3.out/expo.out)·16.1초 맛보기 실측 길이 3단계(0.12/0.22/0.28초)·12fps·기계음 3종 짝과 비차단 검사기(checkBrandV1Motion) 반영, 16.1초 맛보기 재렌더(verify-brand-v1-motion-fixed.mp4, 경고 0·5장면 눈 확인) 완료 ② 양쪽 AI 화면 지침서 첫 질문 교체·메이어 근거·사물 형태 변화 컷(전·후 2~3장/Unstack)·없는 도구 줄(bug-20261215-20) 수리 ③ 시트 컷 계획 원리 동사(verb)·무음 장면(silentVisual) 순서와 3컷 연속·빈 칸 비차단 경고(transform-sheet.mjs·check-sameness.mjs --cuts·outlier-report-view.mjs) 반영, EP37 실측 5구간([5,6,5,6,6])·EP41 cuts.mjs 3연속 검출·기존 시트 15건 무경고·대시보드 브라우저 실화면 확인. 비시험 코드 +346줄이라 클로드 교차 검사는 12/22 04:00 이후 진행. 다음 새 대화: 묶음 3-2(가 방식 시트 콘티 자리 잡기).",
+            "by": "AI",
+            "at": "2026-12-17T22:55:00+09:00"
           }
         ]
       },

@@ -34,8 +34,45 @@ export const BRAND_V1 = Object.freeze({
     ]),
   }),
   motion: Object.freeze({
-    steppedFps: 12,
-    hookMinPx: 34,
+    steppedFps: 12, // allow-literal: 12fps 이산 선화·모션 리듬(고유 브랜드 1안)
+    hookMinPx: 34, // allow-literal: 모바일 최소 글자 크기(px) 고정 안전선
+    tones: Object.freeze({
+      calm: Object.freeze({
+        label: '평소',
+        ease: 'power3.out',
+        defaultDuration: 'medium',
+        when: '일반 글자·도해·설명 등장(부드럽게 감속하며 멈춤)',
+      }),
+      emphasis: Object.freeze({
+        label: '강조',
+        ease: 'expo.out',
+        defaultDuration: 'long',
+        when: '첫 훅·정답 공개·장 넘김 같은 드문 순간에만(조금 길고 힘 있게)',
+      }),
+    }),
+    durations: Object.freeze({
+      short: 0.12, // allow-literal: 16.1초 맛보기 실측(brand-v1-eu-cities-test 층 전환·플래시·스위치)
+      medium: 0.22, // allow-literal: 16.1초 맛보기 실측(brand-v1-eu-cities-test 평소 글자·다이얼·눈금·행 등장)
+      long: 0.28, // allow-literal: 16.1초 맛보기 실측(brand-v1-eu-cities-test 선화·첫 훅·정답 공개·장 넘김 강조)
+    }),
+    sfxPairing: Object.freeze({
+      'hook-snap.wav': Object.freeze({
+        role: '첫 훅 시작 · 강한 반전/핵심 강조 장 진입',
+        tone: 'emphasis',
+        duration: 'long',
+      }),
+      'switch-click.wav': Object.freeze({
+        role: '평소 장면·층 전환 · 브라운 다이얼/주파수 절환',
+        tone: 'calm',
+        stepped: true,
+        duration: 'short',
+      }),
+      'on-air-ping.wav': Object.freeze({
+        role: '원어민 음성·정답 공개 0.12초 앞 ON-AIR 신호',
+        tone: 'calm',
+        leadSec: 0.12, // allow-literal: 16.1초 맛보기 실측 aEnStart - 0.12
+      }),
+    }),
   }),
   audio: Object.freeze({
     koVoice: 'Gero',
@@ -214,9 +251,9 @@ export function buildSpeakerPulseScript() {
   }
   var settleAt = +(envObj.start + rms.length * step + 0.08).toFixed(3);
   for (var r3 = 0; r3 < ringCount; r3 += 1) {
-    tl.to('#' + prefix + '-ring-' + r3, { fill: '${BRAND_V1.colors.ink}', opacity: 0.30 + (ringCount - r3) * 0.08, scale: 1, duration: 0.22, ease: 'power2.out' }, settleAt);
+    tl.to('#' + prefix + '-ring-' + r3, { fill: '${BRAND_V1.colors.ink}', opacity: 0.30 + (ringCount - r3) * 0.08, scale: 1, duration: ${BRAND_V1.motion.durations.medium}, ease: '${BRAND_V1.motion.tones.calm.ease}' }, settleAt);
   }
-  tl.to('#' + prefix + '-led', { opacity: 0.35, scale: 1, duration: 0.2 }, settleAt);
+  tl.to('#' + prefix + '-led', { opacity: 0.35, scale: 1, duration: ${BRAND_V1.motion.durations.medium} }, settleAt);
 }`;
 }
 
@@ -467,6 +504,156 @@ export function computeWavRmsEnvelope(wavBuffer, fps = 30) {
   return vals.map((v) => Number(Math.min(1, (v / peak) ** 0.72).toFixed(3)));
 }
 
+/** 길이 단계('short'|'medium'|'long') 또는 초 값을 12fps 끊김(steps(N)) 이징 문자열로 바꾼다. */
+export function steppedEase(durationOrTier = 'medium') {
+  const sec = typeof durationOrTier === 'string' && Object.hasOwn(BRAND_V1.motion.durations, durationOrTier)
+    ? BRAND_V1.motion.durations[durationOrTier]
+    : Number(durationOrTier);
+  if (!Number.isFinite(sec) || sec <= 0) {
+    throw new Error(`유효한 duration 또는 단계(short/medium/long)가 필요합니다: ${durationOrTier}`);
+  }
+  const minSteps = 2; // allow-literal: 12fps 끊김 최소 2단계
+  return `steps(${Math.max(minSteps, Math.ceil(sec * BRAND_V1.motion.steppedFps))})`;
+}
+
+/** 움직임 말투('calm'|'emphasis')와 길이 3단계로 GSAP 트윈 옵션({ duration, ease })을 만든다. */
+export function motionPreset(tone = 'calm', { duration = null, stepped = false } = {}) {
+  const toneSpec = typeof tone === 'string' && Object.hasOwn(BRAND_V1.motion.tones, tone)
+    ? BRAND_V1.motion.tones[tone]
+    : null;
+  if (!toneSpec) {
+    throw new Error(`알 수 없는 움직임 말투입니다: ${tone} (calm 또는 emphasis만 허용)`);
+  }
+  const allowedDurations = Object.values(BRAND_V1.motion.durations);
+  const durTolerance = 0.001; // allow-literal: 부동소수점 길이 비교 허용 오차
+  let sec;
+  if (duration === null || duration === undefined) {
+    sec = BRAND_V1.motion.durations[toneSpec.defaultDuration];
+  } else if (typeof duration === 'string') {
+    if (!Object.hasOwn(BRAND_V1.motion.durations, duration)) {
+      throw new Error(`알 수 없는 움직임 길이 단계입니다: ${duration} (short/medium/long만 허용)`);
+    }
+    sec = BRAND_V1.motion.durations[duration];
+  } else if (typeof duration === 'number' && Number.isFinite(duration)) {
+    const matched = allowedDurations.find((v) => Math.abs(v - duration) <= durTolerance);
+    if (matched === undefined) {
+      throw new Error(`허용된 길이 3단계(${allowedDurations.join(', ')}초)가 아닙니다: ${duration}`);
+    }
+    sec = matched;
+  } else {
+    throw new Error(`유효하지 않은 움직임 길이입니다: ${duration}`);
+  }
+  return {
+    duration: sec,
+    ease: stepped ? steppedEase(sec) : toneSpec.ease,
+  };
+}
+
+/** HTML <script> 안에서 쓸 공용 움직임 토큰(const BRAND_MOTION = ...) 인라인 JS를 반환한다. */
+export function buildMotionTokenScript() {
+  const tones = Object.fromEntries(
+    Object.entries(BRAND_V1.motion.tones).map(([k, v]) => [k, { ease: v.ease, defaultDuration: v.defaultDuration }]),
+  );
+  const durations = { ...BRAND_V1.motion.durations };
+  return `const BRAND_MOTION = Object.freeze({
+  steppedFps: ${BRAND_V1.motion.steppedFps},
+  tones: Object.freeze(${JSON.stringify(tones)}),
+  durations: Object.freeze(${JSON.stringify(durations)}),
+  stepped: function (durationOrTier) {
+    var sec = typeof durationOrTier === 'string' && Object.prototype.hasOwnProperty.call(this.durations, durationOrTier)
+      ? this.durations[durationOrTier]
+      : Number(durationOrTier);
+    if (!Number.isFinite(sec) || sec <= 0) throw new Error('유효한 duration이 필요합니다');
+    return 'steps(' + Math.max(2, Math.ceil(sec * this.steppedFps)) + ')';
+  }
+});`;
+}
+
+const RMS_PULSE_MAX_SEC = 0.07; // allow-literal: 30fps RMS 스피커 파동(0.06초) 허용 상한
+const AMBIENT_FLOAT_MIN_SEC = 1.0; // allow-literal: 컷 전체 배경 미세 부유(1.0초 이상) 예외 하한
+const DURATION_TOLERANCE = 0.001; // allow-literal: 이산 duration 3단계 비교 허용 오차
+const STEPPED_EASE_RE = /^steps\(\s*([2-9]|[1-9]\d+)\s*\)$/;
+
+function stripScriptComments(code) {
+  return String(code || '')
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/(^|[\s;])\/\/[^\n]*/g, '$1');
+}
+
+function tweenContextForMatch(code, matchIndex, matchLen) {
+  let depth = 0;
+  let openIdx = -1;
+  for (let i = matchIndex - 1; i >= 0; i -= 1) {
+    const ch = code[i];
+    if (ch === '}') depth += 1;
+    else if (ch === '{') {
+      if (depth === 0) { openIdx = i; break; }
+      depth -= 1;
+    }
+  }
+  depth = 0;
+  let closeIdx = -1;
+  for (let i = matchIndex + matchLen; i < code.length; i += 1) {
+    const ch = code[i];
+    if (ch === '{') depth += 1;
+    else if (ch === '}') {
+      if (depth === 0) { closeIdx = i; break; }
+      depth -= 1;
+    }
+  }
+  if (openIdx >= 0 && closeIdx > openIdx) {
+    const inner = code.slice(openIdx, closeIdx + 1);
+    const maxTweenChars = 600; // allow-literal: 단일 GSAP 트윈 옵션 블록 판별 상한
+    if (!inner.includes(';') && inner.length <= maxTweenChars) return inner;
+  }
+  const lineStart = code.lastIndexOf('\n', matchIndex) + 1;
+  const lineEndIdx = code.indexOf('\n', matchIndex + matchLen);
+  return code.slice(lineStart, lineEndIdx < 0 ? code.length : lineEndIdx);
+}
+
+/** HTML 안 <script> 블록의 움직임 말투(ease)·이산 길이(duration)가 고유 브랜드 1안 기준에 맞는지 비차단 검사한다. */
+export function checkBrandV1Motion(html) {
+  const text = String(html ?? '');
+  const scripts = [...text.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1] || '');
+  if (!scripts.length) return { ok: true, warnings: [] };
+
+  const allowedEases = new Set([BRAND_V1.motion.tones.calm.ease, BRAND_V1.motion.tones.emphasis.ease]);
+  const allowedDurations = Object.values(BRAND_V1.motion.durations);
+  const warnings = [];
+  const seen = new Set();
+  const pushWarn = (msg) => {
+    if (!seen.has(msg)) {
+      seen.add(msg);
+      warnings.push(msg);
+    }
+  };
+
+  for (const rawBlock of scripts) {
+    const code = stripScriptComments(rawBlock);
+    for (const m of code.matchAll(/\bease\s*:\s*(['"])([^'"\n]+)\1/g)) {
+      const easeVal = m[2].trim();
+      if (allowedEases.has(easeVal) || STEPPED_EASE_RE.test(easeVal)) continue;
+      if (easeVal === 'none') {
+        const ctx = tweenContextForMatch(code, m.index, m[0].length);
+        const durMatch = ctx.match(/\bduration\s*:\s*(\d+(?:\.\d+)?|\.\d+)\b/);
+        if (durMatch && Number(durMatch[1]) <= RMS_PULSE_MAX_SEC) continue;
+        pushWarn(`비차단 경고(움직임 말투): 이산 트윈에 ease 'none'을 사용했습니다 — 30fps RMS 스피커 파동(duration <= ${RMS_PULSE_MAX_SEC}초)에만 허용됩니다`);
+        continue;
+      }
+      pushWarn(`비차단 경고(움직임 말투): 정해진 말투 밖 ease '${easeVal}' 사용 — 평소 'power3.out' · 강조 'expo.out' · 12fps 'steps(N)'만 사용`);
+    }
+
+    for (const m of code.matchAll(/\bduration\s*:\s*(\d+(?:\.\d+)?|\.\d+)\b/g)) {
+      const d = Number(m[1]);
+      if (!Number.isFinite(d) || d <= RMS_PULSE_MAX_SEC || d >= AMBIENT_FLOAT_MIN_SEC) continue;
+      if (allowedDurations.some((v) => Math.abs(v - d) <= DURATION_TOLERANCE)) continue;
+      pushWarn(`비차단 경고(움직임 길이): 정해진 3단계 밖 duration ${m[1]}초 사용 — 0.12초(short)·0.22초(medium)·0.28초(long)만 사용`);
+    }
+  }
+
+  return { ok: warnings.length === 0, warnings };
+}
+
 /** 생성된 HTML 영상 합성 파일이 고유 브랜드 1안 기준을 만족하는지 결정적으로 검사한다. */
 export function checkBrandV1Spec({ html, requireVariation = true } = {}) {
   const text = String(html ?? '');
@@ -496,7 +683,8 @@ export function checkBrandV1Spec({ html, requireVariation = true } = {}) {
     }
   }
 
-  return { ok: problems.length === 0, problems };
+  const motion = checkBrandV1Motion(text);
+  return { ok: problems.length === 0, problems, warnings: motion.warnings };
 }
 
 /** knowledge/brand-persona.md에 고유 브랜드 1안 필수 항목이 모두 들어 있는지 검사한다. */
@@ -530,6 +718,26 @@ export function checkBrandV1Doc(markdownText) {
 
   if (!/반복\s*콘텐츠/.test(text) || !/(새로\s*제작|새\s*고유|재사용.*금지)/.test(text)) {
     problems.push('문서에 비진정성·반복 콘텐츠 방어선(매 편 새 고유 시각 자산 제작)이 없습니다');
+  }
+
+  if (!lower.includes(BRAND_V1.motion.tones.calm.ease) || !lower.includes(BRAND_V1.motion.tones.emphasis.ease)) {
+    problems.push('문서에 움직임 말투 2가지(power3.out · expo.out)가 없습니다');
+  }
+
+  for (const d of Object.values(BRAND_V1.motion.durations)) {
+    if (!text.includes(String(d))) {
+      problems.push(`문서에 움직임 길이 3단계(${d}초)가 없습니다`);
+    }
+  }
+
+  if (!lower.includes('12fps') || !lower.includes('steps(')) {
+    problems.push('문서에 12fps 끊김(steps()) 기준이 없습니다');
+  }
+
+  for (const sfx of ['hook-snap', 'switch-click', 'on-air-ping']) {
+    if (!lower.includes(sfx)) {
+      problems.push(`문서에 브라운 기계음 3종(${sfx}) 짝이 없습니다`);
+    }
   }
 
   return { ok: problems.length === 0, problems };

@@ -3,7 +3,7 @@
 // 규칙: 경쟁 영상이 한 편뿐이면 안 되고, 가져온 것마다 이유가 있어야 하며, 뺀 것도 이유와 함께 남는다.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {validateSheet, classifySheetProblems, ROW_KEYS, sheetStage, borrowedSources, referenceBiasWarnings, pairingProblems} from '../transform-sheet.mjs';
+import {validateSheet, classifySheetProblems, ROW_KEYS, sheetStage, borrowedSources, referenceBiasWarnings, pairingProblems, analyzeCutPlanVariety, cutPlanVarietyWarnings, checkCutsFileVariety} from '../transform-sheet.mjs';
 
 const row = (key, extra = {}) => ({key, competitor: {text: '경쟁 쪽'}, ours: {text: '우리 쪽'}, why: '이유', ...extra});
 const good = () => ({
@@ -1025,4 +1025,198 @@ test('2026-12-18 이후 v4 시트 pairing 검사는 형식별 필수 칸이 비�
     }),
     [],
   );
+});
+
+test('컷 계획 원리 동사·연속 반복 검사: EP37 실측 5구간 일치, 옛 시트 무경고, 12/17+ 비차단 경고 및 cuts.mjs 지원', async () => {
+  const {mkdtempSync, readFileSync, rmSync, writeFileSync} = await import('node:fs');
+  const {tmpdir} = await import('node:os');
+  const {join} = await import('node:path');
+  const {renderTransformSheetPage} = await import('../outlier-report-view.mjs');
+
+  // 1) EP37 실측 시험: 실제 시트 cutPlan에서 question-ear-first 3컷+ 연속 5구간([5, 6, 5, 6, 6]) 정확 일치
+  const ep37Path = new URL('../../data/youtube/transform-sheets/ep37-listen-frozen-questions.json', import.meta.url);
+  const ep37 = JSON.parse(readFileSync(ep37Path, 'utf8'));
+  const ep37Plan = ep37.rows.find((r) => r.key === 'visual').ours.cutPlan;
+  const ep37Variety = analyzeCutPlanVariety(ep37Plan, {checkVerb: false});
+  assert.equal(ep37Variety.templateRuns.length, 5);
+  assert.deepEqual(ep37Variety.templateRuns.map((r) => r.count), [5, 6, 5, 6, 6]);
+
+  // 2) 옛 시트 무경고 시험: 2026-11-25 EP37 및 2026-12-16 시트는 cutPlanVarietyWarnings·classifySheetProblems 변화 0건
+  assert.deepEqual(cutPlanVarietyWarnings(ep37), []);
+  const ep37Classified = classifySheetProblems(ep37, {imageExists: () => true});
+  assert.equal(ep37Classified.warnings.some((w) => w.includes('화면 연출')), false);
+
+  const makeV4Sheet = (createdAt, cuts) => ({
+    schemaVersion: 4,
+    episodeId: 'ep99-motion-verb-test',
+    createdAt,
+    status: 'draft',
+    format: 'SHORTS',
+    topic: '원리 동사 연속 경고 시험',
+    ingredients: {narrationTone: '차분한 동반자', targetLength: '22초', publishSlot: '금 19:00'},
+    blindReview: {
+      reviewedAt: createdAt,
+      reviewerModel: 'Test',
+      reviewContext: '분리 문맥',
+      checks: {
+        mobileTitleOk: true, thumbOneSecOk: true, synergyOk: true, openingOneMinOk: true,
+        antiSlopVoiceOk: true, midVisualLearningOk: true, thumbCraftOk: true,
+      },
+      findings: ['이상 없음'],
+      verdict: 'pass',
+    },
+    selfCritique: {antiTemplate: '원리 동사 선설계', evolutionFromPrev: '동사별 장면 분화', fusionCheck: '훅 결합'},
+    references: [{videoId: 'REFAAAAAAAA', role: '훅', what: '첫 3초 질문', reason: '호기심', evidence: '표본 1', appliedTo: ['cut:0']}],
+    testVariables: [{variable: '원리 동사', hypothesis: '가설', measure: '유지율'}],
+    glossary: [],
+    rows: [
+      {
+        key: 'title', origin: 'ours', originReason: '자체', ours: {text: '제목', titles: ['제목 하나']}, why: '이유',
+        clickWhy: [{source: 'REFAAAAAAAA', sourceText: '원문', mechanism: '이유', appliedTo: ['title:1']}],
+        pairing: [{title: 'title:1', thumb: 'thumb:A', thumbDoes: '장면', titleDoes: '질문'}],
+      },
+      {
+        key: 'thumbnail', origin: 'ours', originReason: '자체', ours: {text: '썸네일', images: ['images/ep99/thumb-A.jpg']}, why: '이유',
+        clickWhy: [{source: 'REFAAAAAAAA', sourceText: '원문', mechanism: '이유', appliedTo: ['thumb:A']}],
+        craft: [{source: 'knowledge/brand-persona.md#4절', took: '브라운 선화', appliedTo: ['thumb:A']}],
+        eyeOrder: [{candidate: 'thumb:A', first: '선화', second: '글자', shrink: '배경'}],
+      },
+      {key: 'opening', origin: 'ours', originReason: '자체', ours: {text: '오프닝'}, why: '이유'},
+      {key: 'flow', origin: 'ours', originReason: '자체', ours: {text: '흐름'}, why: '이유'},
+      {
+        key: 'visual', origin: 'ours', originReason: '자체', why: '이유',
+        ours: {
+          text: '화면',
+          cutPlan: {durationSeconds: 22, hook: ['제목'], hookWhy: '첫 훅', cuts},
+        },
+      },
+      {key: 'reaction', origin: 'ours', originReason: '자체', ours: {text: '반응'}, why: '이유'},
+      {key: 'ending', origin: 'ours', originReason: '자체', ours: {text: '끝'}, why: '이유'},
+      {
+        key: 'package', origin: 'ours', originReason: '자체', why: '이유',
+        ours: {
+          description: '설명',
+          tags: ['t1', 't2', 't3', 't4', 't5', 't6', 't7', 't8'],
+          tagCheck: ['t1', 't2', 't3', 't4', 't5', 't6', 't7', 't8'].map((tag) => ({tag, verdict: '맞음'})),
+          pinnedComment: '댓글',
+        },
+      },
+    ],
+  });
+
+  const times = [0, 3, 5, 11, 13, 18];
+  const baseCuts = (items) => items.map((it, i) => ({
+    t: times[i],
+    image: `images/ep99/cuts/cut-0${i}.jpg`,
+    motion: '부드럽게 등장',
+    narration: '짧은 설명',
+    bottom: {subtitle: '자막'},
+    ...it,
+  }));
+
+  const old16 = makeV4Sheet('2026-12-16', baseCuts([
+    {template: 'same-tpl'}, {template: 'same-tpl'}, {template: 'same-tpl'}, {template: 'same-tpl'},
+  ]));
+  assert.deepEqual(cutPlanVarietyWarnings(old16), []);
+  assert.deepEqual(classifySheetProblems(old16, {imageExists: () => true}).warnings, []);
+
+  // 3-① 틀만 3컷 연속(동사 다름) → 틀 경고 1건·동사 경고 0건·blockers 0건
+  const sameTpl = makeV4Sheet('2026-12-17', baseCuts([
+    {verb: '부딪히다', silentVisual: '사과 충돌', template: 'card'},
+    {verb: '줄이다', silentVisual: '글자 작아짐', template: 'card'},
+    {verb: '굴리다', silentVisual: '혀 굴림', template: 'card'},
+    {verb: '잇다', silentVisual: '두 단어 연결', template: 'split'},
+  ]));
+  const resTpl = classifySheetProblems(sameTpl, {imageExists: () => true});
+  assert.equal(resTpl.blockers.length, 0);
+  assert.equal(resTpl.warnings.length, 1);
+  assert.ok(resTpl.warnings[0].includes('같은 틀("card")') && resTpl.warnings[0].includes('3컷 연속'));
+
+  // 3-② 동사만 3컷 연속(틀 다름) → 동사 경고 1건·틀 경고 0건·blockers 0건
+  const sameVerb = makeV4Sheet('2026-12-17', baseCuts([
+    {verb: '  삼켜  없애다 ', silentVisual: '첫 장면', template: 't1'},
+    {verb: '삼켜 없애다', silentVisual: '둘째 장면', template: 't2'},
+    {verb: '삼켜 없애다', silentVisual: '셋째 장면', template: 't3'},
+    {verb: '튀기다', silentVisual: '넷째 장면', template: 't4'},
+  ]));
+  const resVerb = classifySheetProblems(sameVerb, {imageExists: () => true});
+  assert.equal(resVerb.blockers.length, 0);
+  assert.equal(resVerb.warnings.length, 1);
+  assert.ok(resVerb.warnings[0].includes('같은 원리 동사("삼켜 없애다")') && resVerb.warnings[0].includes('3컷 연속'));
+
+  // 3-③ 2컷 연속 → 경고 0건
+  const twoRun = makeV4Sheet('2026-12-17', baseCuts([
+    {verb: '묻다', silentVisual: '물음표', template: 'a'},
+    {verb: '묻다', silentVisual: '느낌표', template: 'a'},
+    {verb: '풀다', silentVisual: '해설', template: 'b'},
+    {verb: '닫다', silentVisual: '정리', template: 'c'},
+  ]));
+  assert.deepEqual(cutPlanVarietyWarnings(twoRun), []);
+
+  // 3-④ verb·silentVisual 빈 컷 → 비차단 경고·blockers 0건
+  const missingVerb = makeV4Sheet('2026-12-17', baseCuts([
+    {template: 'a'},
+    {verb: '보여주다', silentVisual: '장면 2', template: 'b'},
+    {verb: '비교하다', template: 'c'},
+    {verb: '정리하다', silentVisual: '장면 4', template: 'd'},
+  ]));
+  const resMissing = classifySheetProblems(missingVerb, {imageExists: () => true});
+  assert.equal(resMissing.blockers.length, 0);
+  assert.equal(resMissing.warnings.length, 2);
+  assert.ok(resMissing.warnings.some((w) => w.includes('원리 동사(verb)') && w.includes('1개')));
+  assert.ok(resMissing.warnings.some((w) => w.includes('소리 끄고 보이는 장면(silentVisual)') && w.includes('2개')));
+
+  // 3-⑤ 모두 채우고 반복 없음 → 경고 0건
+  const cleanNew = makeV4Sheet('2026-12-17', baseCuts([
+    {verb: '부딪히다', silentVisual: '질문 장면', template: 'a'},
+    {verb: '비틀다', silentVisual: '반전 장면', template: 'b'},
+    {verb: '쪼개다', silentVisual: '음절 분해', template: 'c'},
+    {verb: '이어주다', silentVisual: '연결 선', template: 'd'},
+  ]));
+  assert.deepEqual(classifySheetProblems(cleanNew, {imageExists: () => true}), {blockers: [], warnings: [], all: []});
+
+  // 3-⑥ renderTransformSheetPage가 verb·silentVisual을 이스케이프해 표시하고, 없는 옛 시트엔 라벨을 안 붙임
+  const escapedSheet = makeV4Sheet('2026-12-17', baseCuts([
+    {verb: '<밀어내다>', silentVisual: '<b>무음</b> 그림', template: 'a'},
+  ]));
+  const newHtml = renderTransformSheetPage(escapedSheet, null, []);
+  assert.ok(newHtml.includes('<b>원리 동사:</b> &lt;밀어내다&gt;'));
+  assert.ok(newHtml.includes('<b>무음 장면:</b> &lt;b&gt;무음&lt;/b&gt; 그림'));
+  const oldHtml = renderTransformSheetPage(old16, null, []);
+  assert.ok(!oldHtml.includes('원리 동사:') && !oldHtml.includes('무음 장면:'));
+
+  // 4) 쇼츠 컷 파일(cuts.mjs) 시험: RAW 및 buildCuts() 모두 검사
+  const tmpDir = mkdtempSync(join(tmpdir(), 'cuts-variety-'));
+  try {
+    const rawFile = join(tmpDir, 'cuts-raw.mjs');
+    writeFileSync(rawFile, `export const RAW = [
+      { t: 0, template: 'word-object', verb: '보여주다', silentVisual: '우유' },
+      { t: 3, template: 'word-object', silentVisual: '필름' },
+      { t: 6, template: 'word-object', verb: '가리키다', silentVisual: '상자' },
+    ];`);
+    const rawRes = await checkCutsFileVariety(rawFile);
+    assert.equal(rawRes.cutCount, 3);
+    assert.equal(rawRes.templateRuns.length, 1);
+    assert.equal(rawRes.templateRuns[0].value, 'word-object');
+    assert.deepEqual(rawRes.missingVerbIndices, [1]);
+
+    const buildFile = join(tmpDir, 'cuts-build.mjs');
+    writeFileSync(buildFile, `export function buildCuts() {
+      return {
+        duration: 12,
+        cuts: [
+          { t: 0, template: 't1', verb: '반복동사', silentVisual: '장면1' },
+          { t: 4, template: 't2', verb: '반복동사', silentVisual: '장면2' },
+          { t: 8, template: 't3', verb: '반복동사', silentVisual: '장면3' },
+        ],
+      };
+    }`);
+    const buildRes = await checkCutsFileVariety(buildFile);
+    assert.equal(buildRes.cutCount, 3);
+    assert.equal(buildRes.verbRuns.length, 1);
+    assert.equal(buildRes.verbRuns[0].value, '반복동사');
+    assert.equal(buildRes.missingSilentVisualIndices.length, 0);
+  } finally {
+    rmSync(tmpDir, {recursive: true, force: true});
+  }
 });

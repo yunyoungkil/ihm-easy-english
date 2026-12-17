@@ -1,0 +1,29 @@
+{
+  "slip": "2026-12-17-motion-tone-verbs-bundles12.md",
+  "stamps": [
+    {
+      "role": "design",
+      "step": "ready",
+      "app": "gemini",
+      "family": "neon",
+      "effort": "xhigh",
+      "model": "gemini-4-neon-xhigh",
+      "session": "2275a3dd-6e92-45b1-ab42-ae90d85d0f9a",
+      "at": "2026-12-17T13:38:30.607Z",
+      "via": "gemini-hook"
+    },
+    {
+      "role": "implement",
+      "step": "start",
+      "app": "gemini",
+      "family": "hydrogen",
+      "effort": "high",
+      "model": "gemini-4-hydrogen-high",
+      "session": "b57a5ec6-6370-4077-bc79-38dbb3be9b4a",
+      "at": "2026-12-17T13:40:06.241Z",
+      "via": "gemini-hook"
+    }
+  ],
+  "review": null,
+  "closed": null
+}

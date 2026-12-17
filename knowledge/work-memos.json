@@ -4794,9 +4794,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-17T22:52:20+09:00",
+      "evidence": "04-visual-and-assets.md 양쪽 사본에서 없는 compare-visual-metrics 제거, contact-sheet.jpg 눈 확인 + cutPlanVarietyWarnings/check-sameness 안내로 교체 및 바이트 일치 확인",
       "route": "discussion",
       "comments": [
         {
@@ -5301,6 +5301,11 @@
           "text": "12/17 20시 논의로 옮김(2026-12-17-plan-motion-tone-fixed-verbs-vary). 결론: 콘티는 시트 밖으로 빼지 않고(쇼츠 컷 파일 단일 원본 유지), 바꾸는 건 세 가지 — 컷 단위(생각 하나마다)·첫 칸(원리 동사 + 소리 끄고 보이는 장면 한 줄)·4K 전 초벌 영상 손시험 1회. 같은 틀 3컷 연속 경고도 같은 논의 묶음 2.",
           "by": "AI",
           "at": "2026-12-17T19:59:12+09:00"
+        },
+        {
+          "text": "12/17 묶음 1~2 완료: 시트/컷 파일 단일 원본 유지, 컷 계획 첫 칸 원리 동사(verb)·무음 장면(silentVisual) 순서와 생각 하나마다 1컷 단위·3컷 연속 비차단 경고 반영 끝. 남은 묶음 3-2(가 방식 그림 콘티 시트 자리 잡기) 완료 후 닫음.",
+          "by": "AI",
+          "at": "2026-12-17T22:52:29+09:00"
         }
       ],
       "movedTo": "2026-12-17-plan-motion-tone-fixed-verbs-vary"
@@ -7896,6 +7901,22 @@
       "ai": "Gemini 4 Neon",
       "pauseMin": 11,
       "note": "가 2분52초·나 23분25초·클로드 Opus 5.5 대조 4분34초·가 합격+3-3 초벌 병행 확정"
+    },
+    {
+      "id": "time-20261217-9",
+      "task": "화면 움직임 논의 묶음 1~2(움직임 말투 고정 + 컷 계획 원리 동사·연속 경고)",
+      "estimateMin": [
+        125,
+        220
+      ],
+      "startedAt": "2026-12-17T22:32:46+09:00",
+      "endedAt": "2026-12-17T22:52:38+09:00",
+      "actualMin": 20,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
     }
   ],
   "ideaComments": {

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {existsSync, readFileSync} from 'node:fs';
+import {existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {
@@ -186,4 +187,42 @@ test('buildReport: 최신 비교 시트의 레퍼런스 반복 편향 경고를 
   const {buildReport} = await import('../check-sameness.mjs');
   const rep = buildReport();
   assert.ok(rep.referenceBias && Array.isArray(rep.referenceBias.warnings));
+  assert.ok(rep.cutVariety && Array.isArray(rep.cutVariety.warnings));
+});
+
+test('buildReport: 12/17+ 시트의 cutPlan 연속 반복·원리 동사 누락을 cutVariety와 target.cutVariety에 연동한다', async () => {
+  const {buildReport} = await import('../check-sameness.mjs');
+  const root = mkdtempSync(join(tmpdir(), 'sameness-cut-variety-'));
+  try {
+    mkdirSync(join(root, 'data', 'youtube', 'transform-sheets'), {recursive: true});
+    mkdirSync(join(root, 'videos', 'ep99'), {recursive: true});
+    writeFileSync(join(root, 'data', 'youtube', 'transform-sheets', 'ep99.json'), JSON.stringify({
+      schemaVersion: 4,
+      episodeId: 'ep99',
+      createdAt: '2026-12-17',
+      rows: [
+        {
+          key: 'visual',
+          ours: {
+            cutPlan: {
+              durationSeconds: 15,
+              cuts: [
+                {t: 0, template: 'card', verb: '보여주다', silentVisual: '장면1'},
+                {t: 5, template: 'card', silentVisual: '장면2'},
+                {t: 10, template: 'card', verb: '가리키다', silentVisual: '장면3'},
+              ],
+            },
+          },
+        },
+      ],
+    }));
+
+    const rep = buildReport({root, target: 'ep99'});
+    assert.equal(rep.cutVariety.sheetId, 'ep99');
+    assert.ok(rep.cutVariety.warnings.some((w) => w.includes('같은 틀("card")') && w.includes('3컷 연속')));
+    assert.ok(rep.cutVariety.warnings.some((w) => w.includes('원리 동사(verb)')));
+    assert.deepEqual(rep.target.cutVariety, rep.cutVariety.warnings);
+  } finally {
+    rmSync(root, {recursive: true, force: true});
+  }
 });

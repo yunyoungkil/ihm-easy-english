@@ -27,7 +27,7 @@ import {existsSync, readFileSync, readdirSync, statSync} from 'node:fs';
 import {dirname, join, basename} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {resolveVideoFormat} from './video-format.mjs';
-import {caseBiasWarnings, loadSheets, referenceBiasWarnings, sheetIdOf, topicOverlapWarnings} from './transform-sheet.mjs';
+import {caseBiasWarnings, checkCutsFileVariety, cutPlanVarietyWarnings, loadSheets, referenceBiasWarnings, sheetIdOf, topicOverlapWarnings} from './transform-sheet.mjs';
 
 const projectDir = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -418,12 +418,14 @@ export function buildReport({root = projectDir, now = new Date(), target = null,
   report.referenceBias = latestSheet ? {sheetId: sheetIdOf(latestSheet), warnings: referenceBiasWarnings(latestSheet, sheets)} : {sheetId: null, warnings: []};
   report.caseBias = latestSheet ? {sheetId: sheetIdOf(latestSheet), warnings: caseBiasWarnings(latestSheet, sheets)} : {sheetId: null, warnings: []};
   report.topicOverlap = latestSheet ? {sheetId: sheetIdOf(latestSheet), warnings: topicOverlapWarnings(latestSheet, {historyEntries, catalogVideos: videos, sheets})} : {sheetId: null, warnings: []};
+  report.cutVariety = latestSheet ? {sheetId: sheetIdOf(latestSheet), warnings: cutPlanVarietyWarnings(latestSheet)} : {sheetId: null, warnings: []};
   if (report.target && !report.target.error) {
     const targetSheet = sheets.find((s) => sheetIdOf(s) === report.target.name) || null;
     if (targetSheet) {
       report.target.referenceBias = referenceBiasWarnings(targetSheet, sheets);
       report.target.caseBias = caseBiasWarnings(targetSheet, sheets);
       report.target.topicOverlap = topicOverlapWarnings(targetSheet, {historyEntries, catalogVideos: videos, sheets});
+      report.target.cutVariety = cutPlanVarietyWarnings(targetSheet);
     }
   }
 
@@ -524,17 +526,26 @@ function printTarget(t) {
   if (t.topicOverlap?.length) {
     for (const w of t.topicOverlap) console.log(`  ⚠ ${w.message}`);
   }
+  if (t.cutVariety?.length) {
+    for (const msg of t.cutVariety) console.log(`  ⚠ ${msg}`);
+  }
 }
 
 function printReferenceBiasSection(report) {
   const rb = report.referenceBias;
   const cb = report.caseBias;
   const to = report.topicOverlap;
-  const sheetId = rb?.sheetId || cb?.sheetId || to?.sheetId;
+  const cv = report.cutVariety;
+  const sheetId = rb?.sheetId || cb?.sheetId || to?.sheetId || cv?.sheetId;
   if (!sheetId) return;
-  console.log(`\n[5] 비교 시트 레퍼런스·사례·소재 반복 (비차단 참고) — 최신 시트 ${sheetId} 기준`);
-  const all = [...(rb?.warnings || []), ...(cb?.warnings || []), ...(to?.warnings || [])];
-  if (!all.length) { console.log('   통과: 직전 편들과 겹치는 레퍼런스·사례·기출 영어 단어가 없음'); return; }
+  console.log(`\n[5] 비교 시트 레퍼런스·사례·소재·화면 연출 반복 (비차단 참고) — 최신 시트 ${sheetId} 기준`);
+  const all = [
+    ...(rb?.warnings || []),
+    ...(cb?.warnings || []),
+    ...(to?.warnings || []),
+    ...(cv?.warnings || []).map((message) => ({message})),
+  ];
+  if (!all.length) { console.log('   통과: 직전 편들과 겹치는 레퍼런스·사례·기출 영어 단어 및 컷 연속 반복이 없음'); return; }
   for (const w of all) console.log(`   ⚠ ${w.message}`);
 }
 
@@ -554,12 +565,13 @@ function printReport(report) {
 }
 
 function parseArgs(argv) {
-  const opts = {json: false, target: null, candidate: null, candidateFormat: null, now: new Date()};
+  const opts = {json: false, target: null, candidate: null, candidateFormat: null, cuts: null, now: new Date()};
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i];
     if (a === '--json') opts.json = true;
     else if (a === '--title') opts.candidate = argv[++i];
     else if (a === '--format') opts.candidateFormat = /short/i.test(argv[++i] || '') ? 'SHORTS' : 'LONGFORM';
+    else if (a === '--cuts') opts.cuts = argv[++i];
     else if (a === '--until') opts.now = new Date(argv[++i]);
     else if (!a.startsWith('--')) opts.target = a;
   }
@@ -569,7 +581,21 @@ function parseArgs(argv) {
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const opts = parseArgs(process.argv.slice(2));
-  const report = buildReport(opts);
-  if (opts.json) console.log(JSON.stringify(report, null, 2));
-  else printReport(report);
+  if (opts.cuts) {
+    const res = await checkCutsFileVariety(opts.cuts);
+    if (opts.json) {
+      console.log(JSON.stringify(res, null, 2));
+    } else {
+      console.log(`컷 다양성·원리 동사 점검: ${res.file} (${res.cutCount}컷)`);
+      if (res.warnings.length) {
+        for (const w of res.warnings) console.log(`  ⚠ ${w}`);
+      } else {
+        console.log('  통과: 3컷 이상 연속된 틀·원리 동사 및 빈 칸이 없습니다.');
+      }
+    }
+  } else {
+    const report = buildReport(opts);
+    if (opts.json) console.log(JSON.stringify(report, null, 2));
+    else printReport(report);
+  }
 }

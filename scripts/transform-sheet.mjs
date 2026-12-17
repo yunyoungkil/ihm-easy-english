@@ -886,6 +886,7 @@ export function validateSheet(sheet, {imageExists = () => true, imageMtime = nul
     ...plan2Problems(sheet),
     ...plan3Problems(sheet, {imageExists}),
     ...pairingProblems(sheet),
+    ...storyboardProblems(sheet, {imageExists}),
   );
   return problems;
 }
@@ -1041,6 +1042,149 @@ export function sheetIdentityProblems(sheet, expectedId) {
 export const LEDGER_INGREDIENTS_SINCE = '2026-12-06';
 export const MOTION_VERB_SINCE = '2026-12-17';
 export const MAX_CONSECUTIVE_SAME_CUTS = 3; // allow-literal: 한 편 안 같은 틀·같은 동사 3컷 연속 경고 문턱(가설, 2026-12-17 논의 묶음 2-2)
+export const STORYBOARD_SINCE = '2026-12-18';
+export const STORYBOARD_METHOD = 'grid-a';
+export const STORYBOARD_LONGFORM_MAX_PANELS_PER_SHEET = 12; // allow-literal: 롱폼 한 장 권장 약 9~10칸 초과 비차단 경고 문턱(2026-12-17 논의 묶음 3-2)
+export const STORYBOARD_SHORTS_MAX_SHEETS = 2; // allow-literal: 쇼츠 기본 1장·예외 2장 분할 초과 비차단 경고 문턱(2026-12-17 시험 기준)
+
+const normStoryboardText = (v) => String(v ?? '').trim().replace(/\s+/g, ' ');
+
+/** 컷 계획 컷 1개에서 그림 콘티 칸 1개를 만든다(원리 동사·무음 장면·움직임 단일 원본 유지). */
+export function buildStoryboardPanel(cut, cutIndex) {
+  return {
+    panelNo: cutIndex + 1,
+    cutIndex,
+    t: Number.isFinite(Number(cut?.t)) ? Number(cut.t) : 0,
+    verb: String(cut?.verb ?? '').trim(),
+    silentVisual: String(cut?.silentVisual ?? '').trim(),
+    motion: String(cut?.motion ?? '').trim(),
+  };
+}
+
+/** 컷 계획(cutPlan.cuts)과 장 규격 목록으로 가 방식 그림 콘티(rows[visual].ours.storyboard)를 조립한다. */
+export function buildStoryboardFromCutPlan(cutPlan, sheetSpecs = []) {
+  const cuts = Array.isArray(cutPlan?.cuts) ? cutPlan.cuts : [];
+  const specs = Array.isArray(sheetSpecs) ? sheetSpecs : [];
+  const sheets = specs.map((spec) => {
+    let indices = [];
+    if (Array.isArray(spec?.cutIndices)) {
+      indices = spec.cutIndices
+        .map((x) => Number(x))
+        .filter((i) => Number.isInteger(i) && i >= 0 && i < cuts.length);
+    } else if (spec?.fromCut !== undefined || spec?.toCut !== undefined) {
+      const hasFrom = spec?.fromCut !== undefined && spec?.fromCut !== null;
+      const hasTo = spec?.toCut !== undefined && spec?.toCut !== null;
+      const from = hasFrom ? Number(spec.fromCut) : 0;
+      const to = hasTo ? Number(spec.toCut) : cuts.length - 1;
+      if (Number.isInteger(from) && Number.isInteger(to)) {
+        for (let i = Math.max(0, from); i <= Math.min(cuts.length - 1, to); i += 1) {
+          indices.push(i);
+        }
+      }
+    } else if (specs.length === 1) {
+      indices = cuts.map((_, i) => i);
+    }
+    const out = {
+      chapter: String(spec?.chapter ?? '').trim(),
+      image: String(spec?.image ?? '').trim(),
+    };
+    if (Number.isInteger(Number(spec?.cols)) && Number(spec.cols) > 0) out.cols = Number(spec.cols);
+    if (Number.isInteger(Number(spec?.rows)) && Number(spec.rows) > 0) out.rows = Number(spec.rows);
+    out.panels = indices.map((ci) => buildStoryboardPanel(cuts[ci], ci));
+    return out;
+  });
+  return {method: STORYBOARD_METHOD, textInImage: false, sheets};
+}
+
+/** 2026-12-18 이후 v4 시트 필수 여부 및 가 방식 그림 콘티와 컷 계획 단일 원본 일치 여부를 검사한다. */
+export function storyboardProblems(sheet, {imageExists = null} = {}) {
+  const visualRow = (sheet?.rows || []).find((r) => r?.key === 'visual');
+  const sb = visualRow?.ours?.storyboard;
+  const createdDay = String(sheet?.createdAt || '').slice(0, 10);
+  const required = isSloganV4(sheet) && Boolean(createdDay) && createdDay >= STORYBOARD_SINCE;
+  if (sb === undefined || sb === null) {
+    return required
+      ? ['그림 콘티(storyboard): 2026-12-18 이후 v4 시트는 가 방식 그림 콘티(rows[visual].ours.storyboard)가 있어야 한다']
+      : [];
+  }
+  if (typeof sb !== 'object' || Array.isArray(sb)) {
+    return ['그림 콘티(storyboard): storyboard 객체 형식이 올바르지 않다'];
+  }
+  const out = [];
+  if (sb.method !== STORYBOARD_METHOD) {
+    out.push("그림 콘티(storyboard): 방식(method)은 합격 확정된 'grid-a'(한 장에 여러 칸)여야 한다");
+  }
+  if (sb.textInImage !== false) {
+    out.push('그림 콘티(storyboard): 그림 안 글자 없음(textInImage: false)을 명시해야 한다 — 번호·설명은 그림 밖 진짜 글자로 붙인다');
+  }
+  const sheets = Array.isArray(sb.sheets) ? sb.sheets : [];
+  const allPanels = [];
+  if (!sheets.length) {
+    out.push('그림 콘티(storyboard): 콘티 장 목록(sheets)이 비어 있다');
+  } else {
+    sheets.forEach((s, si) => {
+      if (!filled(s?.chapter)) out.push(`그림 콘티(storyboard): ${si + 1}번 장에 구역 이름(chapter)이 없다`);
+      if (!filled(s?.image)) out.push(`그림 콘티(storyboard): ${si + 1}번 장 이미지 경로(image)가 없다`);
+      else if (imageExists && !imageExists(s.image)) out.push(`그림 콘티(storyboard): ${si + 1}번 장 이미지 파일이 없다(${s.image})`);
+      if (!Array.isArray(s?.panels) || !s.panels.length) {
+        out.push(`그림 콘티(storyboard): ${si + 1}번 장에 칸 목록(panels)이 없다`);
+      } else {
+        allPanels.push(...s.panels);
+      }
+    });
+  }
+  const cuts = Array.isArray(visualRow?.ours?.cutPlan?.cuts) ? visualRow.ours.cutPlan.cuts : [];
+  if (!cuts.length) {
+    out.push('그림 콘티(storyboard): 대조할 시트 컷 계획(cutPlan.cuts)이 없다');
+  } else {
+    if (allPanels.length !== cuts.length) {
+      out.push(`그림 콘티(storyboard): 콘티 칸 수(${allPanels.length}칸)가 시트 컷 수(${cuts.length}컷)와 다르다`);
+    }
+    allPanels.forEach((p, i) => {
+      const panelNo = p?.panelNo === null || p?.panelNo === undefined || p?.panelNo === '' ? NaN : Number(p.panelNo);
+      if (panelNo !== i + 1) {
+        out.push(`그림 콘티(storyboard): ${i + 1}번 위치 칸 번호(panelNo=${p?.panelNo ?? '없음'})가 순서(${i + 1})와 다르다`);
+      }
+      const cutIndex = p?.cutIndex === null || p?.cutIndex === undefined || p?.cutIndex === '' ? NaN : Number(p.cutIndex);
+      if (cutIndex !== i) {
+        out.push(`그림 콘티(storyboard): ${i + 1}번 칸의 컷 연결(cutIndex=${p?.cutIndex ?? '없음'})이 컷 순서(${i})와 다르다`);
+      }
+      const cut = cuts[i];
+      if (cut) {
+        if (normStoryboardText(p?.verb) !== normStoryboardText(cut.verb)) {
+          out.push(`그림 콘티(storyboard): ${i + 1}번 칸 원리 동사(verb)가 컷 계획과 다르다 — cutPlan.cuts[${i}].verb와 같아야 한다`);
+        }
+        if (normStoryboardText(p?.silentVisual) !== normStoryboardText(cut.silentVisual)) {
+          out.push(`그림 콘티(storyboard): ${i + 1}번 칸 무음 장면(silentVisual)이 컷 계획과 다르다 — cutPlan.cuts[${i}].silentVisual과 같아야 한다`);
+        }
+        if (normStoryboardText(p?.motion) !== normStoryboardText(cut.motion)) {
+          out.push(`그림 콘티(storyboard): ${i + 1}번 칸 움직임(motion)이 컷 계획과 다르다 — cutPlan.cuts[${i}].motion과 같아야 한다`);
+        }
+      }
+    });
+  }
+  return out;
+}
+
+/** 롱폼 장당 권장 칸 수(약 9~10칸, 12칸 초과) 및 쇼츠 장 수(2장 초과) 비차단 참고 경고를 반환한다. */
+export function storyboardWarnings(sheet) {
+  const visualRow = (sheet?.rows || []).find((r) => r?.key === 'visual');
+  const sheets = visualRow?.ours?.storyboard?.sheets;
+  if (!Array.isArray(sheets) || !sheets.length) return [];
+  const out = [];
+  if (sheet?.format === 'SHORTS' && sheets.length > STORYBOARD_SHORTS_MAX_SHEETS) {
+    out.push(`참고 경고(그림 콘티): 쇼츠 콘티가 ${sheets.length}장이다 — 가 방식 한 장(7×2 등, 예외 시 2장)을 권장한다(비차단)`);
+  }
+  if (sheet?.format === 'LONGFORM') {
+    sheets.forEach((s, si) => {
+      const count = Array.isArray(s?.panels) ? s.panels.length : 0;
+      if (count > STORYBOARD_LONGFORM_MAX_PANELS_PER_SHEET) {
+        out.push(`참고 경고(그림 콘티): ${si + 1}번 장("${String(s?.chapter || '').trim()}")이 ${count}칸으로 권장 크기(약 9~10칸)보다 많다 — 장을 나눠 그리면 선이 더 또렷하다(비차단)`);
+      }
+    });
+  }
+  return out;
+}
 
 const numOrNull = (v) => (v !== null && v !== undefined && String(v).trim() !== '' && Number.isFinite(Number(v)) ? Number(v) : null);
 
@@ -1154,6 +1298,7 @@ export function classifySheetProblems(sheet, {imageExists = () => true, imageMti
   }
   warnings.push(...ledgerIngredientWarnings(sheet));
   warnings.push(...cutPlanVarietyWarnings(sheet));
+  warnings.push(...storyboardWarnings(sheet));
   return {blockers, warnings, all: [...blockers, ...warnings]};
 }
 

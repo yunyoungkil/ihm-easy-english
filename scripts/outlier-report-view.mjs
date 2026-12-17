@@ -392,6 +392,22 @@ main [id]{scroll-margin-top:64px}
 .cut-more>summary:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-radius:4px}
 @media (max-width:600px){.thumbbox{flex-wrap:wrap;justify-content:center;max-height:none;overflow:visible}.approve-zone{padding:0 10px 8px}}
 @media (prefers-reduced-motion:reduce){.fold>summary::before{transition:none}}
+.sb-wrap{margin:14px 0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(56,189,248,0.04)}
+.sb-head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.sb-badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;background:rgba(56,189,248,0.14);color:var(--accent);border:1px solid rgba(56,189,248,0.35)}
+.sb-sheet{margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.sb-sheet-head{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:13.5px;font-weight:700}
+.sb-img-link{display:block;margin-bottom:10px}
+.sb-img{display:block;width:100%;max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+.sb-panels{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:8px}
+.sb-panel{padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,0.02);font-size:12.5px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.sb-panel-head{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:5px}
+.sb-no{display:inline-block;padding:1px 7px;border-radius:6px;background:var(--accent);color:#06131f;font-size:11.5px;font-weight:800}
+@media (prefers-color-scheme:light){.sb-no{color:#ffffff}}
+.sb-time{font-size:11.5px;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums}
+.sb-verb{display:inline-block;padding:1px 7px;border-radius:999px;background:rgba(245,158,11,0.14);color:var(--accent-amber);border:1px solid rgba(245,158,11,0.35);font-size:11.5px;font-weight:700}
+.sb-line{margin-top:3px;color:var(--ink)}
+.sb-say{margin-top:4px;padding-top:4px;border-top:1px dashed var(--line);color:var(--sub);font-size:12px}
 </style>`;
 const STAGE_KO = { draft: '초안', approved: '승인', published: '공개', measured: '성적 입력됨' };
 
@@ -417,6 +433,54 @@ function packageOurs(ours) {
 /** 컷 리듬: 경쟁 컷 시각(ffmpeg가 잰 값)과 우리 컷 계획을 같은 시간 막대로 보여 준다.
  * 2026-11-25 화면 정리: 우리 컷 카드는 대본 네 줄만 보이고 나머지(영어 소리·연출 메모)는 "더 보기"로 접는다.
  * 카드들이 가장 긴 카드 높이로 늘어나지 않게 하고(align-items:start), 경쟁 화면 이미지와 전체 대본은 접어 둔다. */
+/** 가 방식 그림 콘티(rows[visual].ours.storyboard)를 승인 구역 안 그림+밖 진짜 글자로 렌더링한다. */
+function renderStoryboardSection(visualRow, oursUrl = (x) => escapeHtml(x)) {
+  const sb = visualRow?.ours?.storyboard;
+  const sheets = Array.isArray(sb?.sheets) ? sb.sheets : [];
+  if (!sheets.length) return '';
+  const cuts = Array.isArray(visualRow?.ours?.cutPlan?.cuts) ? visualRow.ours.cutPlan.cuts : [];
+  const totalPanels = sheets.reduce((sum, s) => sum + (Array.isArray(s?.panels) ? s.panels.length : 0), 0);
+
+  const sheetCards = sheets.map((s, si) => {
+    const panels = Array.isArray(s?.panels) ? s.panels : [];
+    const firstNo = panels.length ? (panels[0]?.panelNo ?? 1) : 0;
+    const lastNo = panels.length ? (panels[panels.length - 1]?.panelNo ?? panels.length) : 0;
+    const rangeLabel = panels.length
+      ? (firstNo === lastNo ? `${firstNo}번 칸 · 1칸` : `${firstNo}~${lastNo}번 칸 · ${panels.length}칸`)
+      : '0칸';
+    const gridLabel = Number(s?.cols) > 0 && Number(s?.rows) > 0 ? ` · ${Number(s.cols)}×${Number(s.rows)}` : '';
+    const chapterTitle = String(s?.chapter || `${si + 1}번 장`).trim();
+    const imgSrc = s?.image ? oursUrl(s.image) : '';
+    const imgHtml = imgSrc
+      ? `<a class="sb-img-link" href="${imgSrc}" target="_blank" rel="noopener"><img class="sb-img" loading="eager" src="${imgSrc}" alt="${escapeHtml(`${chapterTitle} 그림 콘티`)}"></a>`
+      : '';
+    const panelsHtml = panels.map((p, pi) => {
+      const rawIdx = p?.cutIndex;
+      const hasIdx = rawIdx !== null && rawIdx !== undefined && rawIdx !== '' && Number.isInteger(Number(rawIdx));
+      const cut = hasIdx ? cuts[Number(rawIdx)] : null;
+      const panelNo = p?.panelNo !== null && p?.panelNo !== undefined && p?.panelNo !== ''
+        ? p.panelNo
+        : (hasIdx ? Number(rawIdx) + 1 : pi + 1);
+      const tVal = cut?.t ?? p?.t;
+      const verb = String(cut?.verb ?? p?.verb ?? '').trim();
+      const silentVisual = String(cut?.silentVisual ?? p?.silentVisual ?? '').trim();
+      const motion = String(cut?.motion ?? p?.motion ?? '').trim();
+      const narration = String(cut?.narration ?? '').trim();
+      const voiceEn = Array.isArray(cut?.voiceEn)
+        ? cut.voiceEn.map((x) => String(x || '').trim()).filter(Boolean)
+        : [];
+      const sayBits = [
+        narration ? escapeHtml(narration) : '',
+        voiceEn.length ? `영어: ${voiceEn.map((x) => escapeHtml(x)).join(' / ')}` : '',
+      ].filter(Boolean);
+      return `<div class="sb-panel"><div class="sb-panel-head"><span class="sb-no">#${escapeHtml(panelNo)}</span>${tVal !== undefined && tVal !== null && tVal !== '' ? `<span class="sb-time">${escapeHtml(tVal)}초</span>` : ''}${verb ? `<span class="sb-verb">${escapeHtml(verb)}</span>` : ''}</div>${silentVisual ? `<div class="sb-line"><b>무음 장면:</b> ${escapeHtml(silentVisual)}</div>` : ''}${motion ? `<div class="sb-line"><b>움직임:</b> ${escapeHtml(motion)}</div>` : ''}${sayBits.length ? `<div class="sb-say"><b>대본/소리:</b> ${sayBits.join(' · ')}</div>` : ''}</div>`;
+    }).join('');
+    return `<div class="sb-sheet"><div class="sb-sheet-head"><span>${escapeHtml(chapterTitle)}</span><span class="meta">${escapeHtml(rangeLabel + gridLabel)}</span></div>${imgHtml}<div class="sb-panels">${panelsHtml}</div></div>`;
+  }).join('');
+
+  return `<div class="sb-wrap" id="sec-storyboard"><div class="sb-head"><div style="font-size:14.5px;font-weight:800">🎞 그림 콘티 (가 방식 · ${sheets.length}장 · 총 ${totalPanels}칸)</div><span class="sb-badge">그림 안 글자 0 · 컷 계획 단일 원본</span></div>${sheetCards}</div>`;
+}
+
 function cutRhythm(row, report, oursUrl = (x) => x, ver = (x) => x, refs = [], { isWide = false, study = null, isDraft = false, fixPairs = [] } = {}) {
   const plan = row.ours?.cutPlan;
   const times = report?.pacing?.times;
@@ -512,7 +576,15 @@ function cutRhythm(row, report, oursUrl = (x) => x, ver = (x) => x, refs = [], {
 
   if (Array.isArray(plan?.cuts) && plan.cuts.length) {
     const label = hasP2 ? '우리 컷 이미지 + 대본 (1안·2안 컷 시간대별 1:1 대조)' : '우리 컷 이미지 + 대본 (AI 주도 최적안 1안)';
-    parts.push(`<div class="tl-label">${label} — 옆으로 넘겨 본다. 카드의 "더 보기"를 누르면 그 컷의 대본 전체·영어 소리·연출이 펼쳐진다</div><div class="film ours-grid${wideCls}" style="--cols:${plan.cuts.length};--rows:${rowCount}">${gridCards.join('')}</div>`);
+    const stillCardsHtml = `<div class="tl-label">${label} — 옆으로 넘겨 본다. 카드의 "더 보기"를 누르면 그 컷의 대본 전체·영어 소리·연출이 펼쳐진다</div><div class="film ours-grid${wideCls}" style="--cols:${plan.cuts.length};--rows:${rowCount}">${gridCards.join('')}</div>`;
+    const sbSheets = Array.isArray(row.ours?.storyboard?.sheets) ? row.ours.storyboard.sheets : [];
+    if (sbSheets.length > 0) {
+      const sbPanels = sbSheets.reduce((sum, s) => sum + (Array.isArray(s?.panels) ? s.panels.length : 0), 0);
+      parts.push(`<div class="meta" style="margin:6px 0">🎞 이 시트는 위쪽 승인 칸의 <a href="#sec-storyboard"><b>그림 콘티(${sbSheets.length}장 · ${sbPanels}칸)</b></a>로 전체 흐름을 먼저 봅니다.</div>`);
+      parts.push(fold(`🖼 기존 정지 카드 보기 (참고용 · ${plan.cuts.length}장) <span class="meta">— 위 그림 콘티로 먼저 보고, 필요할 때만 펼쳐 확인</span>`, stillCardsHtml, { id: 'sec-still-cards' }));
+    } else {
+      parts.push(stillCardsHtml);
+    }
   }
   if (compStrips.length) parts.push(`<details class="fold" id="sec-comp-shots"><summary>경쟁 화면 이미지 보기 <span class="meta">— ${compStrips.length}줄 · ${compShots}장</span></summary><div class="fold-body">${compStrips.join('')}</div></details>`);
   const script = fullScript(plan);
@@ -814,6 +886,11 @@ export function renderTransformSheetPage(sheet, report, problems = [], { assetVe
   for (const r of pickRows) {
     toc.push({ href: `#row-${r.key}`, label: ROW_LABELS_VIEW[r.key] || r.key });
     parts.push(rowHtml(r));
+  }
+  const sbHtml = renderStoryboardSection((sheet.rows || []).find((r) => r.key === 'visual'), oursUrl);
+  if (sbHtml) {
+    toc.push({ href: '#sec-storyboard', label: '🎞 그림 콘티' });
+    parts.push(sbHtml);
   }
   // 백지 눈 검수 결과(2026-11-27): 승인하는 사람이 승인 버튼 바로 위에서 기준별 결과와 소견을 본다.
   if (sheet.blindReview && typeof sheet.blindReview === 'object') {

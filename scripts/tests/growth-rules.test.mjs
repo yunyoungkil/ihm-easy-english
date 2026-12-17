@@ -355,12 +355,12 @@ test('parseReviewState는 7일·28일 이중 절, 콜론 없는 조회 줄, 미�
   assert.ok(parseReviewState(noData).reviewedDays >= 7);
 });
 
-test('growth-check --json 결과에서 이미 정산된 EP23·EP26이 밀림 리뷰로 뜨지 않는다', () => {
+test('growth-check --json 결과에서 이미 정산된 EP23(28일)·EP26(7일)이 해당 밀림 리뷰로 뜨지 않는다', () => {
   const stdout = execFileSync(process.execPath, [join(projectDir, 'scripts', 'growth-check.mjs'), '--json'], {cwd: projectDir, encoding: 'utf8'});
   const result = JSON.parse(stdout);
-  const dueNames = (result.reviewsDue || []).map((r) => r.name);
-  assert.ok(!dueNames.includes('ep23-double-consonant'), '이미 28일 정산된 EP23이 밀림에 뜨면 안 된다');
-  assert.ok(!dueNames.includes('ep26-r-vs-l'), '이미 7일 정산된 EP26이 밀림에 뜨면 안 된다');
+  const dueByName = new Map((result.reviewsDue || []).map((r) => [r.name, r.due || []]));
+  assert.ok(!dueByName.has('ep23-double-consonant'), '이미 28일 정산된 EP23이 밀림에 뜨면 안 된다');
+  assert.ok(!(dueByName.get('ep26-r-vs-l') || []).includes('7일 리뷰'), '이미 7일 정산된 EP26이 7일 리뷰 밀림에 뜨면 안 된다(31일 경과 뒤 28일 리뷰 도래는 정상)');
 });
 
 test('buildBriefingContext: 관련 동영상 미연결 쇼츠가 있으면 브리핑 재료에 포함하고 없으면 빼놓는다', () => {

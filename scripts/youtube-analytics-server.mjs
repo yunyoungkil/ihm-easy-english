@@ -8423,8 +8423,9 @@ const server = createServer(async (req, res) => {
         return json(res, 200, result);
       } catch (e) { return json(res, 400, {error: e.message}); }
     }
-    const sheetImageMatch = url.pathname.match(/^\/transform-images\/([\w-]{3,60})\/((?:cuts\d*\/|raw\/)?[\w.-]{1,60}\.(?:jpg|png))$/);
+    const sheetImageMatch = url.pathname.match(/^\/transform-images\/([\w-]{3,60})\/((?:cuts\d*\/|raw\/|storyboard\/)?[\w.-]{1,60}\.(?:jpg|png))$/);
     if (sheetImageMatch) {
+      if (sheetImageMatch[2].includes('..')) return json(res, 400, {error: '잘못된 이미지 경로입니다.'});
       const imagePath = join(transformSheetsDir, 'images', sheetImageMatch[1], sheetImageMatch[2]);
       if (!existsSync(imagePath)) return json(res, 404, {error: '이미지가 없습니다.'});
       res.writeHead(200, {'Content-Type': sheetImageMatch[2].endsWith('.png') ? 'image/png' : 'image/jpeg', 'Cache-Control': 'no-cache'});

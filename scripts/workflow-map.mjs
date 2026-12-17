@@ -216,6 +216,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       '지식서랍 [카드 번호]+[어디에 왜 쓰는지 1줄] (또는 해당 없음 이유) 기록',
       '기획 리스트 탭(3층 상세·차단 배지)에서 비교 시트 즉시 열기',
       '컷 계획 첫 칸 원리 동사(verb)·무음 장면(silentVisual) · 생각 하나마다 컷(12/17 이후 새 시트)',
+      '가 방식 그림 콘티(rows[visual].ours.storyboard): 쇼츠 한 장 · 롱폼 장마다 한 장(약 9~10칸) · 그림 안 글자 0 · 컷 계획 단일 원본(12/18 이후 새 시트)',
     ],
   },
   {
@@ -264,6 +265,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       '대표님 비교 시트 최종 승인',
       '지식서랍 사전 차단(단계 불일치·직전 3편 중복·보류·이유 누락 차단) 및 시트 5초 확인',
       '한 편 안 같은 틀·같은 동사 3컷 연속 및 동사 빈 컷 비차단 경고(scripts/transform-sheet.mjs)',
+      '그림 콘티 칸 수 = 컷 수 · 칸 설명 = 컷 계획 일치 · 파일 존재 자동 차단(storyboardProblems) 및 승인 화면 상단 펼침 확인',
     ],
   },
   {

@@ -18684,8 +18684,8 @@
       },
       {
         "id": "motion-3-animatic",
-        "label": "🔄 묶음 3 · 시트 콘티 — 3-1 완료(가 합격 2분52초) → 3-2 시트 자리 잡기 + 3-3 초벌 영상 병행 확정",
-        "detail": "3-1 실측 완료(12/17): 가 2분52초·재시도 0·클로드 14/14·그림체 0/14 vs 나 23분25초·거짓 줌 7칸·그림체 1/14 → 대표님 선택 가 + 빠르기 모르겠다 → 3-2(가 방식 시트 콘티) + 3-3(첫 실전 초벌 영상) 병행 확정 · 묶음 1·2 뒤 진행"
+        "label": "🔄 묶음 3 · 시트 콘티 — 3-1(가 합격)·3-2(시트 자리 잡기) 완료 → 첫 실전 편에서 3-3 초벌 영상 병행",
+        "detail": "3-1 실측 완료(12/17, 가 2분52초·그림체 0/14 합격) · 3-2 코드·화면·시험 완료(12/18, 길 안내 2026-12-17-motion-storyboard-bundle32): rows[visual].ours.storyboard(grid-a·textInImage:false·단일 원본·12/18+ 필수 차단), 승인 구역 상단 펼침·정지 카드 접기, 서버 storyboard/ 서빙, Playwright 실화면 확인 끝. 남은 것: 첫 실전 편에서 3-3 초벌 영상 병행 · 12/22 04:00 뒤 클로드 교차 검사"
       },
       {
         "id": "motion-4-verdict",
@@ -18827,9 +18827,69 @@
           "kind": "real",
           "evidence": "2026-12-17 실전: EP37 실제 54컷 시트에서 같은 틀(question-ear-first) 3컷+ 연속 5군데([5,6,5,6,6]) 정확 검출·기존 옛 시트 15건 무경고 확인 · node scripts/check-sameness.mjs --cuts videos/ep41-shorts-jingle-bells-l/scripts/cuts.mjs 실행(word-object 3컷 연속 7~9번 컷 경고 확인) · 대시보드 서버 재시작 후 test-client-syntax ALL PASS 및 Playwright 브라우저 실화면(EP41 14/14 로드·원리 동사/무음 장면 겹침 0) 확인"
         }
+      },
+      "motion-3-animatic": {
+        "state": "active",
+        "note": "묶음 3-1(가 방식 합격) · 묶음 3-2(시트 자리 잡기) 완료(2026-12-18 · 길 안내 2026-12-17-motion-storyboard-bundle32 · Hydrogen 구현·Neon XHigh 시험/실화면 검증): rows[visual].ours.storyboard(method grid-a · textInImage false · 쇼츠 1장 / 롱폼 장마다 1장 약 9~10칸 · buildStoryboardFromCutPlan 단일 원본) 추가, 12/18+ v4 시트 미입력·칸 수≠컷 수·verb/silentVisual/motion 불일치·파일 누락 자동 차단(storyboardProblems) 및 롱폼 12칸 초과/쇼츠 2장 초과 비차단 경고(storyboardWarnings), 시트 상단 승인 구역(#sec-approve) 펼침·기존 정지 카드 접힘(#sec-still-cards), 서버 /transform-images/.../storyboard/ 서빙 허용. 첫 실전 편에서 3-3 초벌 영상 병행.",
+        "wiredIn": [
+          {
+            "path": "scripts/transform-sheet.mjs",
+            "has": "export function storyboardProblems"
+          },
+          {
+            "path": "scripts/transform-sheet.mjs",
+            "has": "export function buildStoryboardFromCutPlan"
+          },
+          {
+            "path": "scripts/transform-sheet.mjs",
+            "has": "export function storyboardWarnings"
+          },
+          {
+            "path": "scripts/outlier-report-view.mjs",
+            "has": "function renderStoryboardSection"
+          },
+          {
+            "path": "scripts/outlier-report-view.mjs",
+            "has": "id: 'sec-still-cards'"
+          },
+          {
+            "path": "scripts/youtube-analytics-server.mjs",
+            "has": "storyboard\\/"
+          },
+          {
+            "path": "knowledge/playbooks/comparison-sheet-playbook.md",
+            "has": "storyboardProblems"
+          },
+          {
+            "path": ".agents/skills/episode-planning/references/04-visual-and-assets.md",
+            "has": "textInImage: false"
+          },
+          {
+            "path": ".claude/skills/episode-planning/references/04-visual-and-assets.md",
+            "has": "textInImage: false"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "code": "scripts/tests/transform-sheet.test.mjs (기존 15편 무변경·12/18+ 필수 차단·칸 수=컷 수·verb/silentVisual/motion 단일 원본 일치·비차단 경고·상단 승인 구역 펼침/정지 카드 접힘) · scripts/tests/ai-parity.test.mjs · scripts/test-client-syntax.mjs"
+        },
+        "stageBody": [
+          {
+            "stage": "Y3",
+            "has": "가 방식 그림 콘티(rows[visual].ours.storyboard)"
+          },
+          {
+            "stage": "Y3_REVIEW",
+            "has": "그림 콘티 칸 수 = 컷 수 · 칸 설명 = 컷 계획 일치"
+          }
+        ],
+        "verify": {
+          "kind": "real",
+          "evidence": "2026-12-18 실전: transform-sheet·playbook-guard·workflow-map·ai-parity 110/110 통과 · wiki:lint ok · 서버 재시작 후 test-client-syntax ALL PASS · Playwright 데스크톱(1440x900)/모바일(390x844)에서 EP41 가 방식 4K 콘티(5440x3060, HTTP 200) 상단 승인 구역 펼침·번호 #1~#14·겹침 0·정지 카드 기본 접힘/클릭 펼침 및 기존 EP41 옛 시트 무변경 눈 확인"
+        }
       }
     },
-    "mindmapMd": "# 브랜드는 그대로 · 화면 움직임은 다양하게\n## 지금 병목 (2026-12-17 실측)\n- EP37 롱폼: 장면 15장 중 13장 같은 틀 · 컷 54개 중 30개 같은 틀 · 3컷+ 연속 5군데\n- EP41 쇼츠: 화면 7장 중 6장 낱말 글자 + 물건 사진 · 소리 원리 그림 1장\n- 컷 계획 첫 칸이 틀 이름 → 틀부터 고르고 그림·움직임은 나중\n- 같은 틀 검사는 편끼리만 · 한 편 안 연속 컷은 안 봄\n- 4K 완성 그림부터 · 초벌로 이어 보는 단계 없음\n- 시트 카드는 정지 그림 한 장씩 → 한 컷 안 움직임·컷 잇기가 안 보임\n## 원칙 (근거)\n- 말투만 고정, 장면마다 동사를 바꾼다 (IBM 카본: 평소·강조 2가지)\n- 움직임은 원리를 가리킬 때만 (메이어: 꾸밈 빼기 19번 중 18번 · 가리키기 28번 중 26번)\n- 움직임 메뉴판 금지 (자유 영역: 기법 메뉴판 고정 금지)\n## ✅ 묶음 1 · 움직임 말투 고정 (1순위 · 12/17 완료)\n- 1-1 평소·강조 2가지 · 길이 단계 · 12fps · 기계음 짝 → 브랜드 30% 칸\n- 1-2 지침서 첫 질문: 소리 끄고 화면만 봐도 원리가 보이나 · 없는 도구 줄 교체\n- 1-3 검사기 단위 시험 + 맛보기 다시 렌더 눈 확인\n## ✅ 묶음 2 · 컷 계획 동사 먼저 (2순위 · 12/17 완료)\n- 2-1 첫 칸 원리 동사 + 소리 끄고 보이는 장면 한 줄 · 생각 하나마다 컷\n- 2-2 같은 틀·같은 동사 3컷 연속 경고 · 동사 빈 컷 경고\n- 2-3 EP37 실측 5군데 잡히는지 시험\n## 묶음 3 · 시트 콘티: 그림 콘티 먼저 (3순위 · 70~130분)\n- ✅ 3-1 EP41 쇼츠 14컷 시험 완료(12/17): 가 2분52초·그림체 0/14 합격 확정 (나 23분25초·거짓 줌 7칸) · 빠르기 모르겠다 → 3-3 병행 확정\n- 3-2 합격 방식을 시트에: 쇼츠 한 장 · 롱폼 장마다 한 장 · 설명·번호는 그림 밖 글자\n- 3-3 흐름(빠르기·박자)이 모자라면 초벌 영상 (조건부 60~120분)\n## 묶음 4 · 첫 실전 판정 (4순위 · 공개 7일 + 30~55분)\n- 4-1 쇼츠 먼저 · 계속 시청함 36.71% · 원리 장면 구간 이탈 비교\n- 4-2 기계 숫자 + 시청 숫자 나란히 · 통과·불통과·보류",
+    "mindmapMd": "# 브랜드는 그대로 · 화면 움직임은 다양하게\n## 지금 병목 (2026-12-17 실측)\n- EP37 롱폼: 장면 15장 중 13장 같은 틀 · 컷 54개 중 30개 같은 틀 · 3컷+ 연속 5군데\n- EP41 쇼츠: 화면 7장 중 6장 낱말 글자 + 물건 사진 · 소리 원리 그림 1장\n- 컷 계획 첫 칸이 틀 이름 → 틀부터 고르고 그림·움직임은 나중\n- 같은 틀 검사는 편끼리만 · 한 편 안 연속 컷은 안 봄\n- 4K 완성 그림부터 · 초벌로 이어 보는 단계 없음\n- 시트 카드는 정지 그림 한 장씩 → 한 컷 안 움직임·컷 잇기가 안 보임\n## 원칙 (근거)\n- 말투만 고정, 장면마다 동사를 바꾼다 (IBM 카본: 평소·강조 2가지)\n- 움직임은 원리를 가리킬 때만 (메이어: 꾸밈 빼기 19번 중 18번 · 가리키기 28번 중 26번)\n- 움직임 메뉴판 금지 (자유 영역: 기법 메뉴판 고정 금지)\n## ✅ 묶음 1 · 움직임 말투 고정 (1순위 · 12/17 완료)\n- 1-1 평소·강조 2가지 · 길이 단계 · 12fps · 기계음 짝 → 브랜드 30% 칸\n- 1-2 지침서 첫 질문: 소리 끄고 화면만 봐도 원리가 보이나 · 없는 도구 줄 교체\n- 1-3 검사기 단위 시험 + 맛보기 다시 렌더 눈 확인\n## ✅ 묶음 2 · 컷 계획 동사 먼저 (2순위 · 12/17 완료)\n- 2-1 첫 칸 원리 동사 + 소리 끄고 보이는 장면 한 줄 · 생각 하나마다 컷\n- 2-2 같은 틀·같은 동사 3컷 연속 경고 · 동사 빈 컷 경고\n- 2-3 EP37 실측 5군데 잡히는지 시험\n## 묶음 3 · 시트 콘티: 그림 콘티 먼저 (3순위 · 70~130분)\n- ✅ 3-1 EP41 쇼츠 14컷 시험 완료(12/17): 가 2분52초·그림체 0/14 합격 확정 (나 23분25초·거짓 줌 7칸) · 빠르기 모르겠다 → 3-3 병행 확정\n- ✅ 3-2 가 방식 시트 자리 잡기 완료(12/18): rows[visual].ours.storyboard · 12/18+ 필수 차단 · 칸 수=컷 수/설명 단일 원본 검사 · 승인 칸 상단 펼침·정지 카드 접기\n- 3-3 흐름(빠르기·박자)이 모자라면 초벌 영상 (조건부 60~120분)\n## 묶음 4 · 첫 실전 판정 (4순위 · 공개 7일 + 30~55분)\n- 4-1 쇼츠 먼저 · 계속 시청함 36.71% · 원리 장면 구간 이탈 비교\n- 4-2 기계 숫자 + 시청 숫자 나란히 · 통과·불통과·보류",
     "comments": {
       "_전체": {
         "targetText": "논의 전체",
@@ -18843,6 +18903,11 @@
             "text": "12/17 22시 55분 묶음 1~2 구현·실전 검증 완료(길 안내 2026-12-17-motion-tone-verbs-bundles12 · 제미나이 Hydrogen High 1회 완료 · 제미나이 Neon XHigh 대조): ① 브랜드 30% 고정 칸·scripts/brand-v1.mjs에 말투 2가지(power3.out/expo.out)·16.1초 맛보기 실측 길이 3단계(0.12/0.22/0.28초)·12fps·기계음 3종 짝과 비차단 검사기(checkBrandV1Motion) 반영, 16.1초 맛보기 재렌더(verify-brand-v1-motion-fixed.mp4, 경고 0·5장면 눈 확인) 완료 ② 양쪽 AI 화면 지침서 첫 질문 교체·메이어 근거·사물 형태 변화 컷(전·후 2~3장/Unstack)·없는 도구 줄(bug-20261215-20) 수리 ③ 시트 컷 계획 원리 동사(verb)·무음 장면(silentVisual) 순서와 3컷 연속·빈 칸 비차단 경고(transform-sheet.mjs·check-sameness.mjs --cuts·outlier-report-view.mjs) 반영, EP37 실측 5구간([5,6,5,6,6])·EP41 cuts.mjs 3연속 검출·기존 시트 15건 무경고·대시보드 브라우저 실화면 확인. 비시험 코드 +346줄이라 클로드 교차 검사는 12/22 04:00 이후 진행. 다음 새 대화: 묶음 3-2(가 방식 시트 콘티 자리 잡기).",
             "by": "AI",
             "at": "2026-12-17T22:55:00+09:00"
+          },
+          {
+            "text": "12/18 묶음 3-2 완료(길 안내 2026-12-17-motion-storyboard-bundle32 · Hydrogen 구현·Neon XHigh 시험/브라우저 검증): 가 방식 그림 콘티(rows[visual].ours.storyboard, grid-a·textInImage:false·buildStoryboardFromCutPlan 단일 원본)를 시트 검사기·승인 화면·서버(/transform-images/.../storyboard/)·지침서·양쪽 스킬·연결 지도에 자리 잡음. 대표님 확정 3건 반영(승인 구역 상단 펼침 · 콘티 있는 시트 기존 정지 카드 접기 · 12/18+ v4 시트 미입력 및 칸 수/설명 불일치 승인 차단, 옛 시트 15편 무변경). 핵심 시험 4종 110/110·wiki:lint ok·test-client-syntax ALL PASS·Playwright 데스크톱/모바일(5440x3060 HTTP 200·겹침 0) 확인 끝. 남은 것: 첫 실전 편에서 3-3 초벌 영상 병행 · 12/22 04:00 뒤 클로드 교차 검사.",
+            "by": "AI",
+            "at": "2026-12-18T04:25:19+09:00"
           }
         ]
       },

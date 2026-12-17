@@ -1,0 +1,29 @@
+{
+  "slip": "2026-12-17-motion-storyboard-bundle32.md",
+  "stamps": [
+    {
+      "role": "design",
+      "step": "ready",
+      "app": "gemini",
+      "family": "neon",
+      "effort": "xhigh",
+      "model": "gemini-4-neon-xhigh",
+      "session": "fac76809-a0f9-4d3b-9502-d6566500eb9e",
+      "at": "2026-12-17T14:06:42.053Z",
+      "via": "gemini-hook"
+    },
+    {
+      "role": "implement",
+      "step": "start",
+      "app": "gemini",
+      "family": "hydrogen",
+      "effort": "high",
+      "model": "gemini-4-hydrogen-high",
+      "session": "da3967b6-eb1b-438d-b052-27c423c361be",
+      "at": "2026-12-17T14:09:19.688Z",
+      "via": "gemini-hook"
+    }
+  ],
+  "review": null,
+  "closed": null
+}

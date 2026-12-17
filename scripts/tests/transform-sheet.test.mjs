@@ -3,7 +3,7 @@
 // 규칙: 경쟁 영상이 한 편뿐이면 안 되고, 가져온 것마다 이유가 있어야 하며, 뺀 것도 이유와 함께 남는다.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {validateSheet, classifySheetProblems, ROW_KEYS, sheetStage, borrowedSources, referenceBiasWarnings, pairingProblems, analyzeCutPlanVariety, cutPlanVarietyWarnings, checkCutsFileVariety} from '../transform-sheet.mjs';
+import {validateSheet, classifySheetProblems, ROW_KEYS, sheetStage, borrowedSources, referenceBiasWarnings, pairingProblems, analyzeCutPlanVariety, cutPlanVarietyWarnings, checkCutsFileVariety, STORYBOARD_SINCE, STORYBOARD_METHOD, buildStoryboardPanel, buildStoryboardFromCutPlan, storyboardProblems, storyboardWarnings} from '../transform-sheet.mjs';
 
 const row = (key, extra = {}) => ({key, competitor: {text: '경쟁 쪽'}, ours: {text: '우리 쪽'}, why: '이유', ...extra});
 const good = () => ({
@@ -1219,4 +1219,208 @@ test('컷 계획 원리 동사·연속 반복 검사: EP37 실측 5구간 일치
   } finally {
     rmSync(tmpDir, {recursive: true, force: true});
   }
+});
+
+test('가 방식 그림 콘티(묶음 3-2): 기존 15편 무변경, 12/18+ 필수 차단, 칸 수·설명 단일 원본 일치, 비차단 경고 및 승인 화면 배치', async () => {
+  const {readdirSync, readFileSync} = await import('node:fs');
+  const {join} = await import('node:path');
+  const {fileURLToPath} = await import('node:url');
+  const {renderTransformSheetPage} = await import('../outlier-report-view.mjs');
+
+  assert.equal(STORYBOARD_SINCE, '2026-12-18');
+  assert.equal(STORYBOARD_METHOD, 'grid-a');
+
+  // ① 기존 실제 시트 15편(2026-12-16 이전) 전부 storyboardProblems 0건 · storyboardWarnings 0건
+  const sheetsDirPath = fileURLToPath(new URL('../../data/youtube/transform-sheets/', import.meta.url));
+  const realFiles = readdirSync(sheetsDirPath).filter((f) => f.endsWith('.json'));
+  assert.ok(realFiles.length >= 15);
+  for (const f of realFiles) {
+    const realSheet = JSON.parse(readFileSync(join(sheetsDirPath, f), 'utf8'));
+    if (String(realSheet?.createdAt || '').slice(0, 10) <= '2026-12-16') {
+      assert.deepEqual(storyboardProblems(realSheet, {imageExists: () => true}), [], `${f} 기존 시트 차단 변화 없음`);
+      assert.deepEqual(storyboardWarnings(realSheet), [], `${f} 기존 시트 경고 변화 없음`);
+    }
+  }
+
+  const makeCuts = (count, extra = () => ({})) => Array.from({length: count}, (_, i) => ({
+    t: i * 4 + (i % 2 === 0 ? 0 : 1),
+    verb: `동사${i + 1}`,
+    silentVisual: `무음 장면 ${i + 1}`,
+    template: `tpl-${i + 1}`,
+    image: `images/ep99-sb/cuts/cut-${String(i).padStart(2, '0')}.jpg`,
+    motion: `움직임 ${i + 1} 설명`,
+    narration: '짧은 설명 문장',
+    bottom: {subtitle: `자막 ${i + 1}`},
+    ...extra(i),
+  }));
+
+  const makeSheet = ({createdAt = '2026-12-18', format = 'SHORTS', cuts = makeCuts(4), storyboard} = {}) => ({
+    schemaVersion: 4,
+    episodeId: 'ep99-storyboard-test',
+    createdAt,
+    status: 'draft',
+    format,
+    topic: '가 방식 그림 콘티 단위 시험',
+    pairing: format === 'SHORTS'
+      ? {longform: 'ep98-longform-pair', openLoop: '롱폼에서 나머지 두 단어를 확인하세요'}
+      : {bridge: '쇼츠에서 던진 질문을 여기서 풉니다', shorts: [{topic: '짝1', openLoop: '고리1'}, {topic: '짝2', openLoop: '고리2'}]},
+    ingredients: {narrationTone: '차분한 동반자', targetLength: '30초', publishSlot: '금 19:00'},
+    blindReview: {
+      reviewedAt: createdAt,
+      reviewerModel: 'Test',
+      reviewContext: '분리 문맥',
+      checks: {
+        mobileTitleOk: true, thumbOneSecOk: true, synergyOk: true, openingOneMinOk: true,
+        antiSlopVoiceOk: true, midVisualLearningOk: true, thumbCraftOk: true,
+      },
+      findings: ['이상 없음'],
+      verdict: 'pass',
+    },
+    selfCritique: {antiTemplate: '원리 동사 선설계', evolutionFromPrev: '콘티 선확인', fusionCheck: '훅 결합'},
+    references: [{videoId: 'REFAAAAAAAA', role: '훅', what: '첫 3초 질문', reason: '호기심', evidence: '표본 1', appliedTo: ['cut:0']}],
+    testVariables: [{variable: '그림 콘티', hypothesis: '가설', measure: '유지율'}],
+    glossary: [],
+    rows: [
+      {
+        key: 'title', origin: 'ours', originReason: '자체', ours: {text: '제목', titles: ['제목 하나']}, why: '이유',
+        clickWhy: [{source: 'REFAAAAAAAA', sourceText: '원문', mechanism: '이유', appliedTo: ['title:1']}],
+        pairing: [{title: 'title:1', thumb: 'thumb:A', thumbDoes: '장면', titleDoes: '질문'}],
+      },
+      {
+        key: 'thumbnail', origin: 'ours', originReason: '자체', ours: {text: '썸네일', images: ['images/ep99-sb/thumb-A.jpg']}, why: '이유',
+        clickWhy: [{source: 'REFAAAAAAAA', sourceText: '원문', mechanism: '이유', appliedTo: ['thumb:A']}],
+        craft: [{source: 'knowledge/brand-persona.md#4절', took: '브라운 선화', appliedTo: ['thumb:A']}],
+        eyeOrder: [{candidate: 'thumb:A', first: '선화', second: '글자', shrink: '배경'}],
+      },
+      {key: 'opening', origin: 'ours', originReason: '자체', ours: {text: '오프닝'}, why: '이유'},
+      {key: 'flow', origin: 'ours', originReason: '자체', ours: {text: '흐름'}, why: '이유'},
+      {
+        key: 'visual', origin: 'ours', originReason: '자체', why: '이유',
+        ours: {
+          text: '화면',
+          cutPlan: {durationSeconds: cuts.length * 5, hook: ['제목'], hookWhy: '첫 훅', cuts},
+          ...(storyboard !== undefined ? {storyboard} : {}),
+        },
+      },
+      {key: 'reaction', origin: 'ours', originReason: '자체', ours: {text: '반응'}, why: '이유'},
+      {key: 'ending', origin: 'ours', originReason: '자체', ours: {text: '끝'}, why: '이유'},
+      {
+        key: 'package', origin: 'ours', originReason: '자체', why: '이유',
+        ours: {
+          description: '설명',
+          tags: ['t1', 't2', 't3', 't4', 't5', 't6', 't7', 't8'],
+          tagCheck: ['t1', 't2', 't3', 't4', 't5', 't6', 't7', 't8'].map((tag) => ({tag, verdict: '맞음'})),
+          pinnedComment: '댓글',
+        },
+      },
+    ],
+  });
+
+  // ② 2026-12-18 이후 v4 시트 콘티 누락 시 승인 차단, 2026-12-17 이하 미입력 시트 0건
+  const missing18 = makeSheet({createdAt: '2026-12-18'});
+  assert.ok(storyboardProblems(missing18).some((p) => p.includes('2026-12-18 이후')));
+  assert.ok(classifySheetProblems(missing18, {imageExists: () => true}).blockers.some((p) => p.includes('그림 콘티(storyboard)')));
+  const missing17 = makeSheet({createdAt: '2026-12-17'});
+  assert.deepEqual(storyboardProblems(missing17), []);
+
+  // ③ buildStoryboardFromCutPlan: 쇼츠 1장(4컷) + 롱폼 2장(2+2컷) 모두 통과
+  const shortsCuts = makeCuts(4);
+  const shortsSb = buildStoryboardFromCutPlan({cuts: shortsCuts}, [
+    {chapter: '전체 (쇼츠 4컷)', image: 'images/ep99-sb/storyboard/sheet-01.jpg', cols: 2, rows: 2},
+  ]);
+  const shortsValid = makeSheet({format: 'SHORTS', cuts: shortsCuts, storyboard: shortsSb});
+  assert.deepEqual(storyboardProblems(shortsValid, {imageExists: () => true}), []);
+  assert.deepEqual(classifySheetProblems(shortsValid, {imageExists: () => true}), {blockers: [], warnings: [], all: []});
+
+  const longCuts = makeCuts(4);
+  const longSb = buildStoryboardFromCutPlan({cuts: longCuts}, [
+    {chapter: '도입', image: 'images/ep99-sb/storyboard/ch-01.jpg', cols: 2, rows: 1, fromCut: 0, toCut: 1},
+    {chapter: '1장 · 원리', image: 'images/ep99-sb/storyboard/ch-02.jpg', cols: 2, rows: 1, fromCut: 2, toCut: 3},
+  ]);
+  const longValid = makeSheet({format: 'LONGFORM', cuts: longCuts, storyboard: longSb});
+  assert.deepEqual(storyboardProblems(longValid, {imageExists: () => true}), []);
+  assert.deepEqual(classifySheetProblems(longValid, {imageExists: () => true}), {blockers: [], warnings: [], all: []});
+
+  // ④ 콘티 칸 수 ≠ 컷 수 (부족 / 초과) → 승인 차단
+  const fewerSb = buildStoryboardFromCutPlan({cuts: shortsCuts}, [
+    {chapter: '전체', image: 'images/ep99-sb/storyboard/sheet-01.jpg', fromCut: 0, toCut: 2},
+  ]);
+  assert.ok(storyboardProblems(makeSheet({cuts: shortsCuts, storyboard: fewerSb}), {imageExists: () => true}).some((p) => p.includes('콘티 칸 수(3칸)가 시트 컷 수(4컷)와 다르다')));
+  const extraSb = structuredClone(shortsSb);
+  extraSb.sheets[0].panels.push(buildStoryboardPanel(shortsCuts[3], 4));
+  assert.ok(storyboardProblems(makeSheet({cuts: shortsCuts, storyboard: extraSb}), {imageExists: () => true}).some((p) => p.includes('콘티 칸 수(5칸)가 시트 컷 수(4컷)와 다르다')));
+
+  // ⑤ panelNo 순서 불일치 · cutIndex 불일치 → 승인 차단
+  const badPanelNo = structuredClone(shortsSb);
+  badPanelNo.sheets[0].panels[1].panelNo = 9;
+  assert.ok(storyboardProblems(makeSheet({cuts: shortsCuts, storyboard: badPanelNo}), {imageExists: () => true}).some((p) => p.includes('칸 번호(panelNo=9)')));
+  const badCutIdx = structuredClone(shortsSb);
+  badCutIdx.sheets[0].panels[2].cutIndex = 0;
+  assert.ok(storyboardProblems(makeSheet({cuts: shortsCuts, storyboard: badCutIdx}), {imageExists: () => true}).some((p) => p.includes('컷 연결(cutIndex=0)')));
+
+  // ⑥ 칸 설명 ≠ 컷 계획 글 (verb · silentVisual · motion 각각 차단, 공백 정규화는 허용)
+  const diffVerb = structuredClone(shortsSb);
+  diffVerb.sheets[0].panels[0].verb = '다른 동사';
+  assert.ok(storyboardProblems(makeSheet({cuts: shortsCuts, storyboard: diffVerb}), {imageExists: () => true}).some((p) => p.includes('1번 칸 원리 동사(verb)가 컷 계획과 다르다')));
+  const diffSilent = structuredClone(shortsSb);
+  diffSilent.sheets[0].panels[1].silentVisual = '다른 무음 장면';
+  assert.ok(storyboardProblems(makeSheet({cuts: shortsCuts, storyboard: diffSilent}), {imageExists: () => true}).some((p) => p.includes('2번 칸 무음 장면(silentVisual)이 컷 계획과 다르다')));
+  const diffMotion = structuredClone(shortsSb);
+  diffMotion.sheets[0].panels[2].motion = '다른 움직임';
+  assert.ok(storyboardProblems(makeSheet({cuts: shortsCuts, storyboard: diffMotion}), {imageExists: () => true}).some((p) => p.includes('3번 칸 움직임(motion)이 컷 계획과 다르다')));
+  const wsOnly = structuredClone(shortsSb);
+  wsOnly.sheets[0].panels[0].verb = `  ${shortsCuts[0].verb}  `;
+  wsOnly.sheets[0].panels[0].motion = `움직임   1\n설명`;
+  assert.deepEqual(storyboardProblems(makeSheet({cuts: shortsCuts, storyboard: wsOnly}), {imageExists: () => true}), []);
+
+  // ⑦ method · textInImage · chapter · imageExists 각각 승인 차단
+  const badMeta = structuredClone(shortsSb);
+  badMeta.method = 'panel-b';
+  badMeta.textInImage = true;
+  badMeta.sheets[0].chapter = '';
+  const metaErrs = storyboardProblems(makeSheet({cuts: shortsCuts, storyboard: badMeta}), {imageExists: () => false});
+  assert.ok(metaErrs.some((p) => p.includes("합격 확정된 'grid-a'")));
+  assert.ok(metaErrs.some((p) => p.includes('textInImage: false')));
+  assert.ok(metaErrs.some((p) => p.includes('구역 이름(chapter)')));
+  assert.ok(metaErrs.some((p) => p.includes('이미지 파일이 없다')));
+
+  // ⑧ 비차단 참고 경고: 롱폼 한 장 13칸 초과 / 쇼츠 3장 초과 (blockers 0건)
+  const long13Cuts = makeCuts(13);
+  const long13Sb = buildStoryboardFromCutPlan({cuts: long13Cuts}, [
+    {chapter: '1장 몰아넣기', image: 'images/ep99-sb/storyboard/long-13.jpg', cols: 5, rows: 3},
+  ]);
+  const long13Res = classifySheetProblems(makeSheet({format: 'LONGFORM', cuts: long13Cuts, storyboard: long13Sb}), {imageExists: () => true});
+  assert.equal(long13Res.blockers.length, 0);
+  assert.ok(long13Res.warnings.some((w) => w.includes('13칸으로 권장 크기')));
+
+  const shorts3Sheets = buildStoryboardFromCutPlan({cuts: shortsCuts}, [
+    {chapter: '1장', image: 'images/ep99-sb/storyboard/s1.jpg', cutIndices: [0]},
+    {chapter: '2장', image: 'images/ep99-sb/storyboard/s2.jpg', cutIndices: [1]},
+    {chapter: '3장', image: 'images/ep99-sb/storyboard/s3.jpg', cutIndices: [2, 3]},
+  ]);
+  const shorts3Res = classifySheetProblems(makeSheet({format: 'SHORTS', cuts: shortsCuts, storyboard: shorts3Sheets}), {imageExists: () => true});
+  assert.equal(shorts3Res.blockers.length, 0);
+  assert.ok(shorts3Res.warnings.some((w) => w.includes('쇼츠 콘티가 3장이다')));
+
+  // ⑨ renderTransformSheetPage: 상단 #sec-approve 안(#sheet-approve-bar 위) 펼침 · 이스케이프 · 정지 카드 접힘 / 옛 시트 무변경
+  const escCuts = makeCuts(2, (i) => (i === 0 ? {verb: '<밀어내다>', silentVisual: '<b>무음</b>', motion: '화살표 & 이동', narration: '첫 <대본>'} : {}));
+  const escSb = buildStoryboardFromCutPlan({cuts: escCuts}, [
+    {chapter: '전체 <테스트>', image: 'images/ep99-sb/storyboard/sheet-01.jpg', cols: 2, rows: 1},
+  ]);
+  const sbHtml = renderTransformSheetPage(makeSheet({cuts: escCuts, storyboard: escSb}), null, []);
+  const approveIdx = sbHtml.indexOf('id="sec-approve"');
+  const sbIdx = sbHtml.indexOf('id="sec-storyboard"');
+  const approveBarIdx = sbHtml.indexOf('id="sheet-approve-bar"');
+  assert.ok(approveIdx >= 0 && sbIdx > approveIdx && sbIdx < approveBarIdx, '그림 콘티는 승인 구역 안 승인 버튼 위에 배치된다');
+  assert.match(sbHtml, /\/transform-images\/ep99-storyboard-test\/storyboard\/sheet-01\.jpg/);
+  assert.match(sbHtml, /<span class="sb-no">#1<\/span>/);
+  assert.ok(sbHtml.includes('&lt;밀어내다&gt;') && !sbHtml.includes('<밀어내다>'));
+  assert.ok(sbHtml.includes('&lt;b&gt;무음&lt;/b&gt;'));
+  assert.ok(sbHtml.includes('화살표 &amp; 이동'));
+  assert.ok(sbHtml.includes('첫 &lt;대본&gt;'));
+  assert.match(sbHtml, /id="sec-still-cards"/);
+
+  const oldHtml = renderTransformSheetPage(missing17, null, []);
+  assert.ok(!oldHtml.includes('id="sec-storyboard"'));
+  assert.ok(!oldHtml.includes('id="sec-still-cards"'));
 });

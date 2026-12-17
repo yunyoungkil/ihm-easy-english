@@ -7880,6 +7880,22 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": ""
+    },
+    {
+      "id": "time-20261217-8",
+      "task": "EP41 쇼츠 그림 콘티 시험 1회(가 vs 나)",
+      "estimateMin": [
+        35,
+        70
+      ],
+      "startedAt": "2026-12-17T21:32:23+09:00",
+      "endedAt": "2026-12-17T22:21:47+09:00",
+      "actualMin": 38,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Gemini 4 Neon",
+      "pauseMin": 11,
+      "note": "가 2분52초·나 23분25초·클로드 Opus 5.5 대조 4분34초·가 합격+3-3 초벌 병행 확정"
     }
   ],
   "ideaComments": {

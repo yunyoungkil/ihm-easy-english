@@ -1,0 +1,48 @@
+{
+  "slip": "2026-12-16-ep42-composition.md",
+  "stamps": [
+    {
+      "role": "design",
+      "step": "ready",
+      "app": "claude",
+      "family": "opus",
+      "effort": "xhigh",
+      "model": "claude-opus-5-5",
+      "session": "fb8544b2-f0d4-42c7-b326-7ebf7c508c97",
+      "at": "2026-12-16T14:42:59.264Z",
+      "via": "claude-hook"
+    },
+    {
+      "role": "design",
+      "step": "ready",
+      "app": "claude",
+      "family": "opus",
+      "effort": "xhigh",
+      "model": "claude-opus-5-5",
+      "session": "fb8544b2-f0d4-42c7-b326-7ebf7c508c97",
+      "at": "2026-12-16T14:43:12.181Z",
+      "via": "claude-hook"
+    },
+    {
+      "role": "implement",
+      "step": "start",
+      "app": "gemini",
+      "family": "hydrogen",
+      "effort": "high",
+      "model": "gemini-4-hydrogen-high",
+      "session": "b935d477-f3ac-4df6-8086-ec8802bd21f1",
+      "at": "2026-12-16T14:48:44.002Z",
+      "via": "gemini-hook"
+    }
+  ],
+  "review": null,
+  "closed": {
+    "at": "2026-12-17T09:57:17.692Z",
+    "noReview": {
+      "lines": 0,
+      "testLines": 0,
+      "files": [],
+      "rule": "2026-12-14 대표님: 100줄 이하·위험 코드 없음"
+    }
+  }
+}

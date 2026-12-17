@@ -1,7 +1,7 @@
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
 # 04. 키워드 · 경쟁 · 제목·썸네일 시너지 흐름
 
-> 갱신: 2026-12-17 18:44 KST · 4개 채널의 조사→결합 통로와 현재 빈 구멍·대기(주황색) · [큰 그림으로 돌아가기](README.md)
+> 갱신: 2026-12-17 19:12 KST · 4개 채널의 조사→결합 통로와 현재 빈 구멍·대기(주황색) · [큰 그림으로 돌아가기](README.md)
 
 ```mermaid
 flowchart LR
@@ -42,7 +42,7 @@ flowchart LR
   classDef broken fill:#fff5f5,stroke:#c53030,color:#742a2a,stroke-width:3px
   classDef waiting fill:#f5f3ff,stroke:#7c3aed,color:#4c1d95,stroke-width:2.5px
   classDef otherLoop fill:#f1f5f9,stroke:#94a3b8,color:#64748b,stroke-dasharray:4 3
-  class YT_KW,YT_COMP,YT_CASE,BT_GSC,BT_Q,BT_POST,BT_BM,BE_POST,CM_IN,CM_FB stepOk
-  class YT_IN,BE_SRC stale
+  class YT_KW,YT_COMP,YT_CASE,YT_IN,BT_GSC,BT_Q,BT_POST,BT_BM,BE_POST,CM_IN,CM_FB stepOk
+  class BE_SRC stale
   class YT_GAP stale
 ```

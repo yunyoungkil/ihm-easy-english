@@ -13,7 +13,7 @@
 1. **경쟁 허브 확인 (2026-12-04 정비 반영)**: 경쟁 영상 수집과 댓글 분석은 허브가 매일 새벽 1시에 자동으로 한다(옛 `market-demand`·`POST /api/insights/analyze`는 12/03 정비로 없어짐). 허브 항목이 비었거나 14일 넘게 새 항목이 없으면 `npm run pillar2 -- --keyword=<검색어> --limit=5 --min-ratio=3`으로 채운다(YouTube API 무료 할당량을 쓰므로 하루 1회 안쪽).
 2. **시청자 고민 읽기**: `audience-needs.json`의 `entries[]`(`type`·`text`·`occurrences`·`sources`)를 읽는다. 원문이 확인된 고민만 들어 있고, 경쟁 댓글은 수집 때 자동으로 거르고 분석된다.
 3. **우리 채널 댓글**: 대시보드 `/api/insights/list`, `data/youtube/comments.json`(동기화 직후 값).
-4. **경쟁 영상 직접 보기 (필요할 때만)**: 아웃라이어 1~2편을 `watch:watch`로 보고 "도입 30초를 어떻게 여는지, 어디서 반복을 거는지"만 메모한다. 대본 복제 금지.
+4. **경쟁 영상 직접 보기 (필요할 때만)**: 아웃라이어 1~2편의 허브 분석본(`data/youtube/competitor-hub-v2/items/<영상ID>.json`)에서 첫 3초 훅·궁금증 호흡(열린 고리·반복을 거는 곳)만 메모한다(12/17 벤치마킹 3요소, 화면 모양은 보지 않는다). 대본 복제 금지.
 5. **묶어서 세기 — `design:research-synthesis`**: 질문·불만을 주제별로 묶고 몇 번 나왔는지 센다.
 6. **틈새 판단 — `marketing:competitive-brief`**: 경쟁 채널이 다뤘지만 댓글에 질문이 남은 주제와 아무도 안 다룬 주제를 나눈다. `idea-board-history.json`과 실제 카탈로그에 있는 소재는 뺀다.
 7. **산출물**: `knowledge/growth/insights-YYYY-MM-DD.md`에 상위 주제 5개(근거 댓글 수, 출처 영상 포함). `audience-needs.json`은 허브 수집이 이미 채웠으므로 따로 고치지 않는다.

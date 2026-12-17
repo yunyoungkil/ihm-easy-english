@@ -912,3 +912,66 @@ test('편 폴더 build-sheet.mjs가 이전 시트의 승인 칸을 옮기면 승
   }
   assert.ok(checked >= 7, `검사한 승인 칸 목록 ${checked}개(7개 이상이어야 함)`);
 });
+
+test('12/17 브랜드 1안 다이어트(BENCHMARK_DIET_SINCE): 12/17 이후 시트는 서랍·사례집이 선택이고, 12/16 이전 시트·적힌 오기는 그대로 막는다', async () => {
+  const {BENCHMARK_DIET_SINCE, designDrawerRefProblems, craftProblems} = await import('../transform-sheet.mjs');
+  assert.equal(BENCHMARK_DIET_SINCE, '2026-12-17');
+
+  const drawer = {
+    items: [
+      {id: 'dd-20261207-1', status: 'active', stages: ['Y3'], tags: {stage: 'Y3'}},
+      {id: 'dd-20261207-hold', status: 'hold', stages: ['Y3']},
+    ],
+  };
+  const emptyDrawerRows = [
+    {key: 'visual', competitor: {text: 'a'}, ours: {text: 'b'}, why: 'w'},
+    {key: 'opening', competitor: {text: 'a'}, ours: {text: 'b'}, why: 'w'},
+    {key: 'flow', competitor: {text: 'a'}, ours: {text: 'b'}, why: 'w'},
+  ];
+
+  // 12/17 시트: 서랍 번호 없어도 통과 (knownDrawerIds, drawer 전달 모두)
+  const dietEmptyDrawer = {episodeId: 'ep-new', createdAt: '2026-12-17T00:00:00Z', rows: emptyDrawerRows};
+  assert.deepEqual(designDrawerRefProblems(dietEmptyDrawer, {knownDrawerIds: new Set(['dd-20261207-1'])}), []);
+  assert.deepEqual(designDrawerRefProblems(dietEmptyDrawer, {drawer, allSheets: []}), []);
+
+  // 12/17 시트: 서랍 번호를 적었는데 틀렸으면 여전히 막힘
+  const dietBadDrawer = {
+    episodeId: 'ep-new',
+    createdAt: '2026-12-17T00:00:00Z',
+    rows: [
+      {key: 'visual', drawerRef: 'dd-missing'},
+      {key: 'opening', drawerRef: {id: 'dd-20261207-hold', whereWhy: '보류 항목'}},
+      {key: 'flow'},
+    ],
+  };
+  assert.ok(designDrawerRefProblems(dietBadDrawer, {knownDrawerIds: new Set(['dd-20261207-1'])}).some((p) => p.includes('dd-missing')));
+  assert.ok(designDrawerRefProblems(dietBadDrawer, {drawer, allSheets: []}).some((p) => /보류\(hold\)/.test(p)));
+
+  // 12/16 시트: 서랍 번호 없으면 지금처럼 막힘
+  const preDietDrawer = {episodeId: 'ep-old', createdAt: '2026-12-16T23:59:59Z', rows: emptyDrawerRows};
+  assert.equal(designDrawerRefProblems(preDietDrawer, {drawer, allSheets: []}).length, 3);
+
+  // craftProblems: 12/17 이후는 제작 자료만 있어도 통과, case: 없는 12/16 이전은 계속 막힘
+  const makeCraftSheet = (createdAt, sources) => ({
+    schemaVersion: 4,
+    createdAt,
+    rows: [
+      {
+        key: 'title',
+        ours: {titles: ['제목1']},
+        pairing: [{title: 'title:1', thumb: 'thumb:A', thumbDoes: '장면', titleDoes: '질문'}],
+      },
+      {
+        key: 'thumbnail',
+        ours: {images: ['images/EP-T/thumb-A.jpg']},
+        craft: sources.map((source) => ({source, took: '적용 내용', appliedTo: ['thumb:A']})),
+        eyeOrder: [{candidate: 'thumb:A', first: '글자', second: '그림', shrink: '배경'}],
+      },
+    ],
+  });
+  const known = new Set(['c1']);
+  assert.deepEqual(craftProblems(makeCraftSheet('2026-12-17', ['knowledge/brand-persona.md#4절']), {knownCaseIds: known}), []);
+  assert.ok(craftProblems(makeCraftSheet('2026-12-17', ['knowledge/brand-persona.md#4절', 'case:missing']), {knownCaseIds: known}).some((p) => p.includes('case:missing가 사례집에 없다')));
+  assert.ok(craftProblems(makeCraftSheet('2026-12-17', ['click-ref:other']), {knownCaseIds: known}).some((p) => p.includes('제작 자료')));
+  assert.ok(craftProblems(makeCraftSheet('2026-12-16', ['knowledge/brand-persona.md#4절']), {knownCaseIds: known}).some((p) => p.includes('사례집 사례(case:…)가 하나도 없다')));
+});

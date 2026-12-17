@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   decideDailySteps,
+  packagingCasesEnabled,
   COMPETITOR_REFRESH_DAYS,
   AUDIENCE_REFRESH_DAYS,
   COLD_ARCHIVE_INTERVAL_DAYS,
@@ -79,4 +80,10 @@ test('새벽 루프에 제미나이 띄우기 약관 문장 확인(agyTerms) 단
   const steps = [...src.matchAll(/await step\('([^']+)'/g)].map((m) => m[1]);
   assert.equal(steps.indexOf('agyTerms'), steps.indexOf('pcSetup') + 1);
   assert.ok(steps.indexOf('pcSetup') > 0);
+});
+
+test('12/17 브랜드 1안 다이어트: 사례집 자동 수집은 IHM_PACKAGING_CASES=1일 때만 켜진다', () => {
+  assert.equal(packagingCasesEnabled({}), false);
+  assert.equal(packagingCasesEnabled({IHM_PACKAGING_CASES: '0'}), false);
+  assert.equal(packagingCasesEnabled({IHM_PACKAGING_CASES: '1'}), true);
 });

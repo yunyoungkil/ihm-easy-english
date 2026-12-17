@@ -209,7 +209,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     ],
     checks: [
       'FACT-CHECK.md 선행 확인',
-      '이웃 썸네일 사례집·디자인 재료 서랍·성적 장부 참조(명작의 맛 흡수)',
+      '터진 이유 3요소 근거 · 성적 장부 참조 (사례집·디자인 서랍은 12/17부터 선택)',
       '지식서랍 [카드 번호]+[어디에 왜 쓰는지 1줄] (또는 해당 없음 이유) 기록',
       '기획 리스트 탭(3층 상세·차단 배지)에서 비교 시트 즉시 열기',
     ],
@@ -1145,6 +1145,16 @@ export function traceShortestFixPath(stageId) {
 // stages: 그 단계가 하는 일이 속한 작업 단계(실패하면 그 단계가 고장으로 뜬다). 결과를 쓰는 단계는 데이터로 따로 계산한다.
 // maxAgeHours: 이 시간보다 오래되면 '오래됨'. 없으면 일이 있을 때만 바뀌는 파일이라 나이로 판정하지 않는다.
 const DAILY_H = LIMITS.loopHours;
+/**
+ * 새벽 루프 단계가 통째로 건너뛰었는지(12/17 묶음 2). 단계가 skipped: true 또는 이유 글('not-loop-host' 등)을 돌려줄 때만 건너뜀이다.
+ * pillar2Hub의 skipped(건너뛴 영상 목록 배열)·blogTopPostGaps의 skipped(건너뛴 개수)는 단계가 돈 것이므로 성공으로 본다.
+ */
+export function isLoopStepSkipped(r) {
+  if (!r || r.ok === false) return false;
+  const v = r.result?.skipped;
+  return v === true || (typeof v === 'string' && v.trim() !== '');
+}
+
 export const DAILY_LOOP_STEPS = Object.freeze([
   {key: 'codePull', label: '다른 PC가 고친 코드 먼저 받기', script: 'scripts/safe-pull.mjs', stages: ['S_REVIEW'], outputs: []},
   {key: 'server', label: '대시보드 서버 켜기', script: 'scripts/youtube-analytics-server.mjs', stages: ['Y1'], outputs: []},
@@ -1199,7 +1209,7 @@ export const DAILY_LOOP_STEPS = Object.freeze([
   {key: 'retention', label: '시청 유지 곡선', script: 'scripts/retention-curves.mjs', stages: ['Y1'], outputs: [
     {path: 'data/youtube/retention', cadence: '한 번에 일부씩, 14일마다 새로'},
   ]},
-  {key: 'packagingCases', label: '썸네일·제목 사례 수집', script: 'scripts/collect-packaging-cases.mjs', stages: ['Y1'], outputs: [
+  {key: 'packagingCases', label: '썸네일·제목 사례 수집 (기본 꺼짐 · 12/17 다이어트)', script: 'scripts/collect-packaging-cases.mjs', stages: ['Y1'], outputs: [
     {path: 'data/youtube/packaging-cases.json', cadence: '새 사례가 있을 때'},
   ]},
   {key: 'englishSearchConsole', label: '영어 블로그 구글 실측', script: 'scripts/blog/search-console.mjs', stages: ['E3'], outputs: [
@@ -2800,7 +2810,7 @@ export function renderMindmap(state) {
   const sp = (p) => shortOf[p] || String(p).split('/').pop();
   const codeOfId = (id) => WORKFLOW_STAGES.find((x) => x.id === id)?.code || id;
   const runSteps = state.dailyLoop?.steps && typeof state.dailyLoop.steps === 'object' ? state.dailyLoop.steps : {};
-  const stepIcon = (k) => (runSteps[k] ? (runSteps[k].ok === false ? '🔴' : '🟢') : '⚪');
+  const stepIcon = (k) => (runSteps[k] ? (runSteps[k].ok === false ? '🔴' : isLoopStepSkipped(runSteps[k]) ? '⏭️' : '🟢') : '⚪');
   // 가지 제목 = 루프 이름(순서도·데이터 흐름·AI 진입점과 같은 이름). 단계는 루프 순서대로.
   for (const lp of WORKFLOW_LOOPS) {
     // 마크맵은 '## 제목' 바로 밑 글머리표를 하위 제목과 같이 두면 그리지 않는다 → 루프 정보도 제목 줄(###)로 둔다
@@ -3068,7 +3078,7 @@ export function renderAiSummary(state) {
   // 단계 주소는 아래 제목(### Y3-검수)과 같은 이름으로 쓴다 — 찾기(grep)가 바로 맞게
   const codeOf = (id) => stageById.get(id)?.code || id;
   const loopLabelOf = (id) => model.loops.find((l) => l.id === id)?.label || '';
-  const stepMark = (st) => (st.ok === false ? '🔴' : st.ok ? '🟢' : '⚪');
+  const stepMark = (st) => (st.ok === false ? '🔴' : st.skipped ? '⏭️' : st.ok ? '🟢' : '⚪');
   const stepByKey = new Map(model.loopSteps.map((st) => [st.key, st]));
   const stageMark = (id) => {
     const st = stageById.get(id);
@@ -3181,7 +3191,7 @@ export function renderAiSummary(state) {
   lines.push(`## 매일 자동 루프 (새벽 1시 · ${code('scripts/daily-loop.mjs')} · 마지막 실행 ${model.loop.ageText || '기록 없음'})`, '');
   lines.push('| 순서 | 단계(영어명) | 결과 | 하는 일의 단계 | 만드는 데이터 → 쓰는 단계 | 고칠 곳 |', '|---|---|---|---|---|---|');
   for (const st of model.loopSteps) {
-    const result = st.ok === null ? '⚪ 기록 없음' : st.ok ? '🟢 성공' : `🔴 실패: ${st.why}`;
+    const result = st.ok === null ? '⚪ 기록 없음' : st.ok === false ? `🔴 실패: ${st.why}` : st.skipped ? `⏭️ 건너뜀${st.skipReason ? ` (${st.skipReason})` : ''}` : '🟢 성공';
     const outs = st.outputs.map((p) => fileByPath.get(p)?.label || p.split('/').pop()).join(', ') || '-';
     const feeds = st.feeds.length ? ` → ${st.feeds.map(codeOf).join(', ')}` : '';
     lines.push(`| ${st.order} | ${st.label}(${st.key}) | ${result} | ${st.stages.map(codeOf).join(', ') || '-'} | ${outs}${feeds} | ${code(st.script)} |`);
@@ -3589,6 +3599,8 @@ export function buildDataFlowModel(state) {
   // 3) 매일 자동 루프 단계 결과
   const loopSteps = DAILY_LOOP_STEPS.map((d, i) => {
     const r = loopRun[d.key];
+    const skipped = isLoopStepSkipped(r);
+    const skipReason = skipped ? String(r.result?.reason || '').slice(0, 120) : ''; // allow-literal: 건너뜀 이유 말줄임 상한
     let resultText = '';
     if (r?.ok && r.result !== undefined) {
       try { resultText = (typeof r.result === 'string' ? r.result : JSON.stringify(r.result)).slice(0, 160); } catch { resultText = ''; }
@@ -3601,6 +3613,8 @@ export function buildDataFlowModel(state) {
       script: d.script,
       scriptShort: short[d.script] || d.script.split('/').pop(),
       ok: r ? r.ok !== false : null,
+      skipped,
+      skipReason,
       why: r && r.ok === false ? explainError(r.error) : '',
       raw: r && r.ok === false && String(r.error || '') !== explainError(r.error) ? String(r.error || '').slice(0, 200) : '',
       resultText,
@@ -4050,7 +4064,7 @@ export function renderLoopMermaid(model) {
       prev = 'L_START';
     }
     for (const st of ph.steps) {
-      const mark = st.ok === null ? '⚪ 기록 없음' : st.ok ? '🟢 성공' : `🔴 실패 — ${safeLabel(st.why)}`;
+      const mark = st.ok === null ? '⚪ 기록 없음' : st.ok === false ? `🔴 실패 — ${safeLabel(st.why)}` : st.skipped ? '⏭️ 건너뜀' : '🟢 성공';
       const owners = (st.stages || []).map((id) => model.stages.find((s) => s.id === id)?.code || id).join('·');
       lines.push(`    ${st.nodeId}["${st.order}. ${safeLabel(st.label)}(${safeLabel(st.key)})<br/>${mark}${owners ? ` · 단계 ${safeLabel(owners)}` : ''}"]`);
       if (prev) lines.push(`    ${prev} --> ${st.nodeId}`);
@@ -4069,7 +4083,7 @@ export function renderLoopMermaid(model) {
   for (let i = 0; i < phases.length - 1; i += 1) lines.push(`  LP${i} --> LP${i + 1}`);
   lines.push('  class L_START src');
   for (const st of model.loopSteps) {
-    lines.push(`  class ${st.nodeId} ${st.ok === false ? 'broken' : st.ok === null ? 'none' : 'sOk'}`);
+    lines.push(`  class ${st.nodeId} ${st.ok === false ? 'broken' : (st.ok === null || st.skipped) ? 'none' : 'sOk'}`);
     lines.push(`  click ${st.nodeId} call dfShow("${st.nodeId}")`);
   }
   for (const o of outNodes) {
@@ -5276,7 +5290,7 @@ ${mindmapBody}
       let activeId = (savedDiscId && DATA.discussions.some((d) => d.id === savedDiscId)) ? savedDiscId : (DATA.discussions.find((d) => d.status !== 'applied') || DATA.discussions[0]).id;
       let editingKey = null;
       let selectedLinkItemId = (DATA.discussions[0].linkItems && DATA.discussions[0].linkItems[0] && DATA.discussions[0].linkItems[0].id) || null;
-      const statusLabel = (s) => s === 'agreed' ? '🟢 합의 완료' : s === 'applied' ? '✅ 반영 완료' : '🟡 논의 중';
+      const statusLabel = (s) => s === 'agreed' ? '🟢 합의 완료' : s === 'applied' ? '✅ 반영 완료' : s === 'rejected' ? '⏸️ 보류·대체' : '🟡 논의 중';
       const formatEasyLine = (txt) => {
         let s = String(txt || '');
         // 맨 앞 [12/04 해결] 같은 표시는 작은 딱지로
@@ -6001,7 +6015,7 @@ ${mindmapBody}
           html += sec('갱신 주기') + '<div>' + esc(it.cadence) + '</div>';
           html += sec('어디서 만들어지나') + list([
             ...it.producers.map(stageLink),
-            ...it.loopSteps.map((x) => '<span class="df-link" data-df="L_' + esc(x.key) + '">매일 루프 ' + esc(x.label) + '(' + esc(x.key) + ')</span> ' + (x.ok === false ? '🔴 실패' : x.ok ? '🟢 성공' : '⚪ 기록 없음')),
+            ...it.loopSteps.map((x) => '<span class="df-link" data-df="L_' + esc(x.key) + '">매일 루프 ' + esc(x.label) + '(' + esc(x.key) + ')</span> ' + (x.ok === false ? '🔴 실패' : x.skipped ? '⏭️ 건너뜀' : x.ok ? '🟢 성공' : '⚪ 기록 없음')),
           ]);
           html += sec('어디로 흘러가나(쓰는 단계)') + list(it.consumers.map(stageLink));
           html += sec('코드에서 읽는 곳') + list(it.codeUserPaths.map((p, i) => openLink(p, it.codeUsers[i] || p)));
@@ -6050,7 +6064,7 @@ ${mindmapBody}
           const own = DF.loopSteps.filter((x) => (x.stages || []).indexOf(it.id) >= 0);
           if (own.length) {
             moreHtml += sec('매일 새벽 루프가 하는 이 단계 일 (마지막 실행 ' + esc((DF.loop || {}).ageText || '기록 없음') + ')')
-              + list(own.map((x) => (x.ok === false ? '🔴 ' : x.ok ? '🟢 ' : '⚪ ') + '<span class="df-link" data-df="' + x.nodeId + '">' + x.order + '. ' + esc(x.label) + '(' + esc(x.key) + ')</span>' + (x.ok === false ? ' — ' + esc(x.why) : '')))
+              + list(own.map((x) => (x.ok === false ? '🔴 ' : x.skipped ? '⏭️ ' : x.ok ? '🟢 ' : '⚪ ') + '<span class="df-link" data-df="' + x.nodeId + '">' + x.order + '. ' + esc(x.label) + '(' + esc(x.key) + ')</span>' + (x.ok === false ? ' — ' + esc(x.why) : x.skipped && x.skipReason ? ' — ' + esc(x.skipReason) : '')))
               + '<div class="df-sub"><span class="df-link" data-loop-view="loop">⏰ 매일 자동 루프 그림으로 보기</span></div>';
           }
           moreHtml += sec('정책·규칙 문서') + list(it.rules.map((r) => openLink(r.path, r.label) + ' <small>(' + esc(r.short || '') + ')</small>'));
@@ -6071,7 +6085,7 @@ ${mindmapBody}
         } else {
           const outs = DF.files.filter((f) => it.outputs.includes(f.path));
           html += sec('매일 자동 루프 ' + it.order + '번째 단계') + '<div>' + esc(it.label) + ' (' + esc(it.key) + ')</div>';
-          html += sec('어젯밤 결과') + '<div>' + (it.ok === false ? '🔴 실패 — ' + esc(it.why) : it.ok ? '🟢 성공' : '⚪ 기록 없음') + '</div>';
+          html += sec('어젯밤 결과') + '<div>' + (it.ok === false ? '🔴 실패 — ' + esc(it.why) : it.skipped ? '⏭️ 건너뜀' + (it.skipReason ? ' — ' + esc(it.skipReason) : '') : it.ok ? '🟢 성공' : '⚪ 기록 없음') + '</div>';
           if (it.raw) html += '<div class="df-raw">오류 원문: ' + esc(it.raw) + '</div>';
           if (it.resultText) html += sec('결과 요약(원문)') + '<div class="df-raw">' + esc(it.resultText) + '</div>';
           html += sec('하는 일이 속한 작업 단계') + list((it.stages || []).map(stageLink));

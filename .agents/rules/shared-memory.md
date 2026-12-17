@@ -25,7 +25,7 @@ description: 두 AI 공용 기억(대표님이 가르친 취향·실수 방지)
 - **실패한 시도도 보존**: 실패로 보이는 이미지·시안은 덮어쓰거나 지우지 말고 `-v1`·`-v2` 새 이름으로 남기고 실패 이유 한 줄. · 원문 `keep-failed-attempts`
 - **다른 PC도 같은 구성**: 주력 Claude Code, 토큰이 떨어지면 Antigravity(제미나이). 깃에 안 올리는 로컬 산출물에 기대는 기능은 어느 PC에서든 자동 재생성되게 한다(훅 하나에만 기대지 않기). · 원문 `multi-pc-same-setup`
 - **방법은 우리 도구로**: 작업법 조사는 "우리와 다른 점" 칸 없이 방법마다 "우리는 어느 도구·단계에서 이렇게 한다"로 적고, 못 할 것 같으면 먼저 웹에서 기능을 찾는다. · 원문 `adapt-methods-not-list-gaps`
-- **벤치마킹은 적용까지**: 화면·썸네일 전 `npm run visual-summary`로 연출 자료집 전체·형식 같은 경쟁 썸네일 전부를 직접 본다. 채택·탈락은 이유와 함께, 채택하면 `appliedTo`로 실제 적용. 같은 영상 반복·템플릿에 단어만 끼우기 금지. · 원문 `benchmark-adopt-and-apply-not-for-show`
+- **벤치마킹은 3요소만·적용까지 (12/17)**: 경쟁에서 가져올 건 터진 이유 3요소(수요 소재·첫 3초 훅·궁금증 호흡)뿐, 화면·썸네일 모양은 고유 브랜드 1안(`brand-persona.md` 4절)이 정한다. 근거는 기획 입력지 2절·허브 분석본(`competitor-hub-v2/items`). 채택·탈락은 이유와 함께, 채택하면 `appliedTo`로 실제 적용. 같은 영상 반복·템플릿에 단어만 끼우기 금지. · 원문 `benchmark-adopt-and-apply-not-for-show`
 - **근거 없는 숫자 금지**: 비율 칸(경쟁 70·우리 30 같은) 대신 행마다 `origin`(competitor/mixed/ours)+`originReason`. 추측엔 "가설"과 표본 수를 붙이고 성과 숫자는 손으로 쓰지 않는다. · 원문 `no-invented-numbers-or-defaults-as-rules`
 - **경쟁은 참고만**: 경쟁에서 가져올 건 눌린 이유(장치)와 시청자 원문 댓글(`quoteVerified: true`)뿐, AI가 지은 추천 제목은 근거 아님. 우리 영상 지금 값은 `data/youtube/catalog.json`·`packaging-registry.json`(`output/upload-packages/*/title.txt`는 낡음). 판단표는 칸마다 "지금|바꾼 안"+근거. · 원문 `reference-not-copy-live-metadata`
 - **확정 때 저장 위치도**: 썸네일 등은 확정하는 단계에서 저장 위치(`videos/<프로젝트>/thumbnail.png`, 이후 `output/upload-packages/<ID>/`)까지 정하고 완료 조건에 "파일 저장됨"을 넣는다. · 원문 `decide-asset-storage-at-confirmation-stage`

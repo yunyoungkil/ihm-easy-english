@@ -217,7 +217,7 @@
   {
     "id": "2026-12-15-plan-knowledge-drawer-stage-routing",
     "date": "2026-12-15",
-    "status": "discussing",
+    "status": "rejected",
     "source": "plan",
     "title": "모은 재료를 만드는 순간에 쓰기: 벤치마킹 5단계로 시험 시트 1편을 먼저 손으로 → 합격하면 실제로 쓴 것만 루프에 연결 (지식서랍·경쟁 분석·시청자 말·우리 성적)",
     "summary": "지식서랍(강의성 19건 · 우리 채널 적용 깨달음 106줄 · 캡처 1,106장), 경쟁 분석 189편, 시청자 댓글 고민, 성적 장부까지 재료는 다 있는데 대본·화면·모션을 만드는 순간에는 쓰이지 않아 AI 슬롭 같은 영상이 나왔다. 벤치마킹(① 기준 고르기 → ② 차이 재기 → ③ 이유 찾기 → ④ 우리 식 적용 → ⑤ 다시 재기) 가운데 ②·⑤가 아예 없고, 경쟁 분석은 영상 속 화면을 0편 봤다. 그래서 이번엔 순서를 뒤집는다: 코드 없이 새 아이디어 쇼츠 1편을 벤치마킹 5단계로 손으로 만들어, 시작 전에 적어 둔 합격 기준으로 판정하고, 합격하면 실제로 꺼내 쓴 재료와 순서만 코드로 루프에 붙인다. 최소 토큰·최단 시간: 대표 컷 4장만 그림으로 뽑고, 교본 1편만 화면을 뜯고, 합격 전엔 새 코드·새 화면 0.",
@@ -461,6 +461,11 @@
             "text": "2026-12-17 고유 브랜드 1안 확정으로 화면·연출 벤치마킹 대신 '터진 이유 3요소'만 남기는 새 논의(2026-12-17-plan-brand-v1-diet-long-shorts)를 올렸습니다. 새 논의 승인 시 이 안건은 보관·대체 예정입니다.",
             "by": "AI",
             "at": "2026-12-17T14:50:24+09:00"
+          },
+          {
+            "text": "2026-12-17 보류·대체: 고유 브랜드 1안 확정으로 화면·썸네일 모양은 우리 기준표(brand-persona.md 4절)가 정한다. 남의 화면을 뜯는 이 안건은 진행하지 않고, 합의된 2026-12-17-plan-brand-v1-diet-long-shorts 묶음 2(터진 이유 3요소: 수요 소재·첫 3초 훅·궁금증 호흡)로 대체한다. 서랍·사례집 도구와 옛 기록은 지우지 않고 선택 참고로 남긴다(길 안내 2026-12-17-brand-v1-diet-bundle2).",
+            "by": "AI",
+            "at": "2026-12-17T18:57:01+09:00"
           }
         ]
       }
@@ -17801,7 +17806,7 @@
   {
     "id": "2026-12-16-plan-6layer-viewer-chain-benchmark",
     "date": "2026-12-16",
-    "status": "discussing",
+    "status": "rejected",
     "source": "plan",
     "title": "6층 통합 시청 사슬 벤치마킹: 썸네일·첫 훅·화면/모션·중반 리듬·소리·결말 결핍 해소를 한 장으로 묶기 (2단계 깔때기)",
     "summary": "감정선이나 결핍만 따로 뜯어서는 클릭이 일어나지 않고, 클릭해도 화면·그래픽·모션이 첫 훅의 궁금증과 맞물리지 않으면 바로 이탈하며, 마지막 결핍 해소가 빠지면 다음 영상으로 돌아오지 않는다. 실측 결과 지금 경쟁 분석 201편은 자막 글자만 보고 썸네일 0편·화면/모션 0편·소리 0편이며, 썸네일 창고(50편 중 6편만 겹침)와 디자인 서랍(0편 연결)이 따로 놀고 있다. 201편 전체를 무겁게 뜯는 과잉 대신, ① 넓은 거름망에서 터진 영상(50배+) 빈 댓글 15편만 먼저 채우고 ② 실제 교본 1~2편만 6층 한 장으로 통째 해부하는 2단계 깔때기로 합친다.",
@@ -17912,6 +17917,11 @@
             "text": "2026-12-17 고유 브랜드 1안 확정으로 6층 화면·모션 해부 대신 '터진 이유 3요소'만 남기는 새 논의(2026-12-17-plan-brand-v1-diet-long-shorts)를 올렸습니다. 새 논의 승인 시 이 안건은 보관·대체 예정입니다.",
             "by": "AI",
             "at": "2026-12-17T14:50:25+09:00"
+          },
+          {
+            "text": "2026-12-17 보류·대체: 고유 브랜드 1안 확정으로 화면·썸네일 모양은 우리 기준표(brand-persona.md 4절)가 정한다. 남의 화면을 뜯는 이 안건은 진행하지 않고, 합의된 2026-12-17-plan-brand-v1-diet-long-shorts 묶음 2(터진 이유 3요소: 수요 소재·첫 3초 훅·궁금증 호흡)로 대체한다. 서랍·사례집 도구와 옛 기록은 지우지 않고 선택 참고로 남긴다(길 안내 2026-12-17-brand-v1-diet-bundle2).",
+            "by": "AI",
+            "at": "2026-12-17T18:57:01+09:00"
           }
         ]
       }
@@ -18421,6 +18431,78 @@
         "verify": {
           "kind": "real",
           "evidence": "2026-12-17 실전(9222 404 → 9224 자동 우회·자동 번역 끄기): ① 투명 선화 --search on 5440x3060 RGBA 4모서리 워터마크 0px(4m11s) ② --search off 1쌍 비교(2m31s, 둘 다 화풍·저작권 안전, 검색 켬이 건물 비례·창문 세부 더 정확) ③ 무료 층 나누기 1회(147s, 2720x1530 RGBA 3층·가려진 면 깔끔 복원·0px) + 3초 12fps 깊이감 컷 렌더(verify-layer-depth-3s.mp4) 눈 확인 완료"
+        }
+      },
+      "brand-3-input-diet": {
+        "state": "active",
+        "note": "묶음 2-2 기획 입력지 다이어트 완료(2026-12-17 · 길 안내 2026-12-17-brand-v1-diet-bundle2, 제미나이 Hydrogen 구현): 매일 만드는 기획 입력지를 21개 구역(459줄·40,299자)에서 다섯 절(최근 성적·터진 이유 3요소·롱폼/쇼츠 연결 후보·겹침 막기·지난 교훈, 120줄·1만 자 상한)로 줄임. 옛 전체 판은 지우지 않고 --full로 화면에만 띄움.",
+        "wiredIn": [
+          {
+            "path": "scripts/next-episode-input.mjs",
+            "has": "export function renderDietNextEpisodeInput"
+          },
+          {
+            "path": "scripts/next-episode-input.mjs",
+            "has": "export const PLANNING_INPUT_LIMITS"
+          },
+          {
+            "path": "data/youtube/next-episode-input.md",
+            "has": "## 2. 터진 이유 3요소"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "code": "scripts/tests/next-episode-input.test.mjs (다섯 절 구조·가장 꽉 찬 입력에서도 120줄·1만 자 이하·빈 값 측정 전 표기·계속 시청함 45% 역승격 후보)"
+        },
+        "stageBody": [
+          {
+            "stage": "Y1",
+            "has": "data/youtube/next-episode-input.md"
+          }
+        ],
+        "verify": {
+          "kind": "real",
+          "evidence": "2026-12-17 실데이터로 node scripts/next-episode-input.mjs 실행: 85줄·5,992자·## 절 5개(이전 459줄·40,299자), 숫자는 모두 실측(빈 값 측정 전), --full은 464줄 화면 출력·파일 해시 불변 확인"
+        }
+      },
+      "brand-4-loop-sheet-diet": {
+        "state": "active",
+        "note": "묶음 2-1·2-2·2-3 완료(2026-12-17 · 길 안내 2026-12-17-brand-v1-diet-bundle2): 벤치마킹 기준을 터진 이유 3요소로 단일화(공용 기억·시트 절차서·기획 스킬 두 사본), 새벽 루프의 썸네일 사례 수집 기본 꺼짐(IHM_PACKAGING_CASES=1로만 켬, 실측 33단계 중 남의 화면 단계는 이것 하나라 나머지 유지), 12/17 이후 새 시트는 디자인 서랍 번호·사례집 case 번호 선택제(적으면 검사 유지, 옛 시트 결과 불변). 옛 화면 해부 논의 2건은 보류(rejected)로 대체.",
+        "wiredIn": [
+          {
+            "path": "scripts/daily-loop.mjs",
+            "has": "export function packagingCasesEnabled"
+          },
+          {
+            "path": "scripts/transform-sheet.mjs",
+            "has": "export const BENCHMARK_DIET_SINCE = '2026-12-17'"
+          },
+          {
+            "path": ".agents/rules/shared-memory.md",
+            "has": "벤치마킹은 3요소만"
+          },
+          {
+            "path": "knowledge/playbooks/comparison-sheet-playbook.md",
+            "has": "벤치마킹 3요소"
+          }
+        ],
+        "check": {
+          "deterministic": true,
+          "code": "scripts/tests/daily-loop.test.mjs (packagingCasesEnabled) · scripts/tests/transform-sheet.test.mjs (12/17 이후 선택제·12/16 이전 차단 유지) · scripts/tests/workflow-map.test.mjs (건너뜀 표시)"
+        },
+        "stageBody": [
+          {
+            "stage": "Y1",
+            "has": "scripts/daily-loop.mjs"
+          },
+          {
+            "stage": "Y3",
+            "has": "scripts/transform-sheet.mjs"
+          }
+        ],
+        "verify": {
+          "kind": "pending",
+          "memo": "test-20261217-3"
         }
       }
     }

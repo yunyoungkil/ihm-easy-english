@@ -788,3 +788,167 @@ test('bug-20261215-10·11·12 및 슬림 6종 루프 데이터·autoPicks 연결
   });
   assert.ok(slimFallback.includes('옛 표본 부족'));
 });
+
+test('12/17 다이어트 기획 입력(renderDietNextEpisodeInput): 5개 절만 내고 가장 꽉 찬 입력에서도 120줄·1만 자 안에 들어온다', async () => {
+  const {renderDietNextEpisodeInput, checkPlanningInputSize, PLANNING_INPUT_LIMITS, writeNextEpisodeInput} = await import('../next-episode-input.mjs');
+  const {mkdtempSync, mkdirSync, readFileSync, rmSync} = await import('node:fs');
+  const {tmpdir} = await import('node:os');
+  const {join} = await import('node:path');
+
+  const longStr = (p) => `${p}_${'가나다라마바사아자차카타파하'.repeat(8)}`;
+  const fullDiet = renderDietNextEpisodeInput({
+    generatedAt: '2026-12-17T01:00:00Z',
+    freshness: {catalogSyncedAt: '2026-12-17T00:00:00Z', analyticsRange: '2026-11-18~2026-12-16'},
+    ownerPlanningNotes: Array.from({length: 12}, (_, i) => ({
+      channelLabel: `채널${i}`,
+      title: longStr(`기획제목${i}`),
+      priorityLabel: '높음',
+      memo: longStr(`메모${i}`),
+    })),
+    autoPicks: {
+      dateKst: '2026-12-17',
+      picks: [
+        ...Array.from({length: 8}, (_, i) => ({
+          channel: 'youtube_shorts',
+          channelLabel: `유튜브${i}`,
+          title: longStr(`추천${i}`),
+          recommendedTiming: '이번 주 내내',
+          reason: longStr(`이유${i}`),
+        })),
+        {channel: 'blog_tech', channelLabel: '블로그', title: '가전글제외', reason: '제외됨'},
+      ],
+    },
+    outcomes: Array.from({length: 15}, (_, i) => ({label: `EP${i}`, publishedAt: '2026-12-10', views7d: 100 + i, verdict: i % 2 ? 'worked' : 'hold', reason: longStr(`판정이유${i}`)})),
+    episodeLedger: {
+      rows: Array.from({length: 15}, (_, i) => ({
+        episode: `EP${40 - i}`,
+        format: i % 2 ? 'SHORTS' : 'LONGFORM',
+        published: {date: '2026-12-10'},
+        results: {views7d: 300 + i},
+        verdicts: {planning: {label: '통함', verdict: 'worked'}, twoAxis: {label: '안정형', category: 'steady'}, disagree: i < 2},
+      })),
+    },
+    comparisons: {
+      LONGFORM: {
+        count: 12,
+        medianViews7d: 250,
+        smallSample: true,
+        top: Array.from({length: 6}, (_, i) => ({videoId: `LT${i}`, title: longStr(`롱상위${i}`), views7d: 500 + i, ctr: 4.2, impressions: 1000, averageViewPercentage: 45})),
+        bottom: Array.from({length: 6}, (_, i) => ({videoId: `LB${i}`, title: longStr(`롱하위${i}`), views7d: 50 + i, ctr: 1.2, impressions: 400, averageViewPercentage: 22})),
+      },
+      SHORTS: {
+        count: 12,
+        medianViews7d: 800,
+        smallSample: false,
+        top: Array.from({length: 6}, (_, i) => ({videoId: `ST${i}`, title: longStr(`쇼상위${i}`), views7d: 2000 + i, ctr: null, impressions: null, averageViewPercentage: 70})),
+        bottom: Array.from({length: 6}, (_, i) => ({videoId: `SB${i}`, title: longStr(`쇼하위${i}`), views7d: 100 + i, ctr: null, impressions: null, averageViewPercentage: 30})),
+      },
+    },
+    studio: {
+      periods: {
+        '4_weeks': {
+          total: {newViewers: 1200, returningViewers: 300, stayedToWatchPercent: 46.5},
+          videos: {
+            sHigh: {stayedToWatchPercent: 45.0, views: 5000, durationSec: 38},
+            sMid: {stayedToWatchPercent: 44.9, views: 4000, durationSec: 35},
+            sExtra1: {stayedToWatchPercent: 52.1, views: 3000, durationSec: 40},
+            sExtra2: {stayedToWatchPercent: 39.5, views: 2500, durationSec: 33},
+            sExtra3: {stayedToWatchPercent: 48.0, views: 2000, durationSec: 31},
+            sExtra4: {stayedToWatchPercent: 90.0, views: 1000, durationSec: 29},
+          },
+        },
+      },
+    },
+    titles: {sHigh: '역승격 경계 쇼츠 45%', sMid: '미달 쇼츠 44.9%', sExtra1: longStr('쇼츠제목')},
+    viewerComments: Array.from({length: 10}, (_, i) => ({publishedAt: '2026-12-16', title: longStr(`영상${i}`), text: longStr(`댓글내용${i}`), question: i >= 6})),
+    pillar2Hub: {
+      analyzedCount: 150,
+      ratioContrast: {
+        high: [
+          ...Array.from({length: 6}, (_, i) => ({format: '롱폼', title: longStr(`경쟁롱폼${i}`), outlierRatio: 8.5 + i})),
+          ...Array.from({length: 6}, (_, i) => ({format: '쇼츠', title: longStr(`경쟁쇼츠${i}`), outlierRatio: 11.2 + i})),
+        ],
+      },
+      fourStage: {
+        '롱폼': {
+          validCount: 70,
+          highCount: 12,
+          discover: Array.from({length: 6}, (_, i) => ({text: longStr(`발견롱${i}`)})),
+          watchTime: {
+            openingHooks: Array.from({length: 6}, (_, i) => ({text: longStr(`훅롱${i}`)})),
+            baselineHooks: Array.from({length: 4}, (_, i) => ({text: longStr(`보통훅롱${i}`)})),
+            curiosityAndLoops: Array.from({length: 5}, (_, i) => ({text: longStr(`루프롱${i}`)})),
+            endingPayoffs: Array.from({length: 5}, (_, i) => ({text: longStr(`회수롱${i}`)})),
+            baselinePayoffs: Array.from({length: 3}, (_, i) => ({text: longStr(`보통회수롱${i}`)})),
+          },
+        },
+        '쇼츠': {
+          validCount: 80,
+          highCount: 15,
+          discover: Array.from({length: 6}, (_, i) => ({text: longStr(`발견쇼${i}`)})),
+          watchTime: {
+            openingHooks: Array.from({length: 6}, (_, i) => ({text: longStr(`훅쇼${i}`)})),
+            baselineHooks: Array.from({length: 4}, (_, i) => ({text: longStr(`보통훅쇼${i}`)})),
+            curiosityAndLoops: Array.from({length: 5}, (_, i) => ({text: longStr(`루프쇼${i}`)})),
+            endingPayoffs: Array.from({length: 5}, (_, i) => ({text: longStr(`회수쇼${i}`)})),
+            baselinePayoffs: Array.from({length: 3}, (_, i) => ({text: longStr(`보통회수쇼${i}`)})),
+          },
+        },
+      },
+    },
+    pillar1Keywords: {
+      seeds: Array.from({length: 8}, (_, i) => ({
+        seed: `시드${i}`,
+        tag: '유튜브',
+        topRelated: Array.from({length: 5}, (_, j) => ({keyword: longStr(`키워드${i}_${j}`), total: 10000 - i * 100 - j})),
+      })),
+    },
+    audience: {question: Array.from({length: 8}, (_, i) => ({text: longStr(`질문${i}`), videoCount: 10 + i}))},
+    recentTopics: {items: Array.from({length: 20}, (_, i) => ({label: `EP${i}`, title: longStr(`소재제목${i}`), words: ['word1', 'word2', 'word3', 'word4', 'word5']}))},
+    pitchLog: {recentKilled: Array.from({length: 8}, (_, i) => ({date: '2026-12-10', format: '롱폼', topic: longStr(`폐기${i}`), reason: longStr(`폐기사유${i}`)}))},
+    reviews: Array.from({length: 6}, (_, i) => ({slug: `ep3${i}`, publishedOn: '2026-12-10', lessons: [longStr(`교훈A${i}`), longStr(`교훈B${i}`), longStr(`교훈C${i}`)]})),
+    narrationFixPairs: Array.from({length: 8}, (_, i) => ({beforeSentence: longStr(`전${i}`), afterSentence: longStr(`후${i}`)})),
+  });
+
+  assert.doesNotMatch(fullDiet, /undefined|NaN/);
+  const h2 = fullDiet.match(/^## .+$/gm) || [];
+  assert.deepEqual(h2, [
+    '## 1. 최근 성적',
+    '## 2. 터진 이유 3요소 (경쟁 허브 고배수 3배↑ vs 보통)',
+    '## 3. 롱폼·쇼츠 연결 후보',
+    '## 4. 겹침 막기',
+    '## 5. 지난 교훈',
+  ]);
+  const lines = fullDiet.split('\n');
+  assert.equal(lines[0], '# 다음 기획 입력');
+  assert.match(lines[1], /^만든 때: 2026-12-17T01:00:00Z/);
+  assert.ok(lines.findIndex((l) => l === '## 1. 최근 성적') <= 6, '머리말은 6줄 안이어야 한다');
+
+  const size = checkPlanningInputSize(fullDiet);
+  assert.equal(size.ok, true, `가장 꽉 찬 입력도 상한 안에 들어와야 한다: ${size.lines}줄/${PLANNING_INPUT_LIMITS.maxLines}줄, ${size.chars}자/${PLANNING_INPUT_LIMITS.maxChars}자`);
+
+  // 45% 이상만 롱폼 역승격 후보
+  assert.match(fullDiet, /역승격 경계 쇼츠 45%.*→ 롱폼 역승격 후보/);
+  assert.doesNotMatch(fullDiet, /미달 쇼츠 44\.9%.*→ 롱폼 역승격 후보/);
+
+  // 빈 입력: 숫자를 지어내지 않고 측정 전/분석 전/수집 전/기록 전만 쓴다
+  const emptyDiet = renderDietNextEpisodeInput({generatedAt: '2026-12-17T02:00:00Z'});
+  assert.match(emptyDiet, /측정 전/);
+  assert.match(emptyDiet, /분석 전/);
+  assert.match(emptyDiet, /수집 전/);
+  assert.match(emptyDiet, /기록 전/);
+  assert.doesNotMatch(emptyDiet, /medianViews \|\| 100|undefined|NaN/);
+
+  // writeNextEpisodeInput은 다이어트 판을 쓴다
+  const tmpDir = mkdtempSync(join(tmpdir(), 'diet-input-'));
+  try {
+    mkdirSync(join(tmpDir, 'data', 'youtube'), {recursive: true});
+    const written = writeNextEpisodeInput(tmpDir, new Date('2026-12-17T03:00:00Z'));
+    const disk = readFileSync(join(tmpDir, 'data', 'youtube', 'next-episode-input.md'), 'utf8');
+    assert.equal(written, disk);
+    assert.deepEqual(disk.match(/^## .+$/gm), h2);
+    assert.match(disk, /^만든 때: 2026-12-17T03:00:00\.000Z/m);
+  } finally {
+    rmSync(tmpDir, {recursive: true, force: true});
+  }
+});

@@ -4722,9 +4722,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-17T19:16:58+09:00",
+      "evidence": "12/17 묶음 2(길 안내 2026-12-17-brand-v1-diet-bundle2): 공용 기억 벤치마킹 줄을 3요소·허브 분석본으로 교체, 시트 절차서·기획 스킬 두 사본(SKILL·01·02·04·08)의 watch:watch·visual-summary 지시를 허브 분석본 3요소 읽기로 교체. 남은 언급은 '없어졌다' 이력 설명뿐. npm test pass 2096 fail 0",
       "route": "now",
       "comments": [
         {
@@ -5316,6 +5316,46 @@
           "at": "2026-12-16T23:46:00+09:00"
         }
       ]
+    },
+    {
+      "id": "test-20261217-3",
+      "kind": "test",
+      "title": "새벽 자동 루프·안전 동기화 실전 실행 확인",
+      "detail": "새벽 자동 루프·안전 동기화 실전 실행 확인 (대상: scripts/daily-loop.mjs)",
+      "stageIds": [
+        "S_REVIEW",
+        "Y1"
+      ],
+      "createdAt": "2026-12-17T18:55:41+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Gemini Hydrogen",
+      "source": "auto-test:daily-loop",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "checkOn": "2026-12-18",
+      "route": "now",
+      "comments": [
+        {
+          "text": "실전 위험 구역(daily-loop) 변경으로 자동 생성됨. 다음 정상 실행 확인 시 근거와 함께 자동 마감됩니다.",
+          "by": "AI",
+          "at": "2026-12-17T18:55:41+09:00"
+        },
+        {
+          "text": "12/17 묶음 2: 오늘 밤 루프에서 packagingCases가 skipped(기본 꺼짐)이고 나머지 단계 실패 0인지 함께 본다.",
+          "by": "AI",
+          "at": "2026-12-17T19:16:58+09:00"
+        }
+      ],
+      "autoZone": "daily-loop",
+      "autoClose": {
+        "kind": "daily-loop-step",
+        "steps": [
+          "codePull",
+          "workflowMap",
+          "tests"
+        ]
+      }
     }
   ],
   "todoComments": {
@@ -7704,6 +7744,22 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": ""
+    },
+    {
+      "id": "time-20261217-5",
+      "task": "고유 브랜드 1안 묶음 2(3요소 단일화·입력지 다이어트·시트 강제 대조 풀기)",
+      "estimateMin": [
+        30,
+        70
+      ],
+      "startedAt": "2026-12-17T18:53:21+09:00",
+      "endedAt": "2026-12-17T19:16:58+09:00",
+      "actualMin": 24,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": "제미나이 구현 8.8분 + 메인 대조·지도 오판 수리·브라우저 확인"
     }
   ],
   "ideaComments": {

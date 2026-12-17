@@ -37,6 +37,11 @@ export function decideDailySteps({now = new Date(), competitorsAnalyzedAt = null
   };
 }
 
+/** 12/17 브랜드 1안 다이어트: 기본은 썸네일 사례 수집·사용 기록 동기화를 건너뛰고 IHM_PACKAGING_CASES=1일 때만 켠다. */
+export function packagingCasesEnabled(env = process.env) {
+  return env?.IHM_PACKAGING_CASES === '1';
+}
+
 // 대시보드가 실제 데이터를 제대로 내보내는지 — 화면 검사(test-client-syntax)는 연습용 데이터로 그리므로
 // 실제 통로가 오류를 내도 모른다(2026-11-11 사용자 지적: "자동 루프 검사는 대시보드 내용도 포함").
 // 검색(search.list)은 부르지 않아 유튜브 사용량이 들지 않는다.
@@ -288,6 +293,9 @@ async function run() {
   // 썸네일·제목 사례집 자동 수집(2026-12-01): 이웃 분야 개인·팀 유튜버 채널에서 평소 대비 크게 터진 영상과
   // 같은 채널 덜 된 대조 영상 짝을 뽑아, 썸네일·시너지 덕인지 인기 주제 덕인지 분석해 사례집에 쌓는다.
   await step('packagingCases', async () => {
+    if (!packagingCasesEnabled()) {
+      return {skipped: true, reason: '기본 꺼짐(12/17 브랜드 1안 다이어트) · 켜려면 IHM_PACKAGING_CASES=1'};
+    }
     const {collectPackagingCases} = await import('./collect-packaging-cases.mjs');
     const collected = await collectPackagingCases({projectDir, now: new Date()});
     const {syncCaseUsageFromDisk} = await import('./packaging-cases.mjs');

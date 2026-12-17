@@ -216,9 +216,10 @@ export function craftProblems(sheet, {knownCaseIds = null} = {}) {
           else covered.add(i);
         }
       });
+      const diet = isBenchmarkDietSheet(sheet);
       if (!craft.some((e) => isMaterialSource(e?.source))) out.push('썸네일: 만드는 법 근거에 제작 자료(knowledge/… 또는 data/research/… 문서, 예: AI 티 빼기·영상 효과 자료)가 하나도 없다');
-      if (!craft.some((e) => /^case:./.test(String(e?.source || '')))) out.push('썸네일: 만드는 법 근거에 사례집 사례(case:…)가 하나도 없다 — npm run packaging-cases로 목록 전체를 보고 고른다');
-      if (!craft.some((e) => filled(e?.source) && !isMaterialSource(e.source) && !refIds.has(e.source))) out.push('썸네일: 만드는 법 근거에 다른 분야 사례(click-ref:… 또는 이 시트 레퍼런스 밖의 영상)가 하나도 없다 — 같은 분야 경쟁 썸네일만 보면 그쪽 수준에 갇힌다');
+      if (!diet && !craft.some((e) => /^case:./.test(String(e?.source || '')))) out.push('썸네일: 만드는 법 근거에 사례집 사례(case:…)가 하나도 없다 — npm run packaging-cases로 목록 전체를 보고 고른다');
+      if (!diet && !craft.some((e) => filled(e?.source) && !isMaterialSource(e.source) && !refIds.has(e.source))) out.push('썸네일: 만드는 법 근거에 다른 분야 사례(click-ref:… 또는 이 시트 레퍼런스 밖의 영상)가 하나도 없다 — 같은 분야 경쟁 썸네일만 보면 그쪽 수준에 갇힌다');
       thumbs.forEach((_, i) => { if (!covered.has(i)) out.push(`썸네일: 시안 ${thumbName(i)}에 이어진 만드는 법 근거(craft)가 없다`); });
     }
     const eye = thumbRow?.eyeOrder;
@@ -411,9 +412,15 @@ export const CLIP_RIGHTS_PATHWAYS = Object.freeze([
 export const PERMISSION_EMAIL_STATUSES = Object.freeze(['draft', 'sent', 'approved', 'denied']);
 
 export const DRAWER_REF_SINCE = '2026-12-07';
+export const BENCHMARK_DIET_SINCE = '2026-12-17';
+const isBenchmarkDietSheet = (sheet) => {
+  const created = String(sheet?.createdAt || '');
+  return Boolean(created) && created >= BENCHMARK_DIET_SINCE;
+};
 
 /**
- * ④ 기획이 디자인 재료 서랍을 꺼내 보게 하는 고리(2026-12-06, 2026-12-07 이후 새 시트부터 적용).
+ * ④ 기획이 디자인 재료 서랍을 꺼내 보게 하는 고리(2026-12-06, 2026-12-07 이후 새 시트부터 적용,
+ * 2026-12-17 이후 시트는 서랍 번호 선택제 — 번호를 적었을 때만 존재·규칙을 검사).
  * 화면(visual)·첫 장면(opening)·흐름(flow) 줄마다 서랍 항목 번호(drawerRef/drawerRefs) 또는
  * "맞는 것 없음 + 이유"(drawerNoneReason)가 적혀 있어야 승인 전 검사를 통과한다.
  */
@@ -421,6 +428,7 @@ export function designDrawerRefProblems(sheet, {requireDrawerRef = false, knownD
   const out = [];
   const created = String(sheet?.createdAt || '');
   if (!requireDrawerRef && (!created || created < DRAWER_REF_SINCE)) return out;
+  const optionalEmpty = !requireDrawerRef && created >= BENCHMARK_DIET_SINCE;
   const rows = Array.isArray(sheet?.rows) ? sheet.rows : [];
   const recentUsedIds = drawer && Array.isArray(allSheets)
     ? collectRecentUsedDrawerIds(allSheets, {excludeSheetId: sheetIdOf(sheet)}).ids
@@ -432,6 +440,7 @@ export function designDrawerRefProblems(sheet, {requireDrawerRef = false, knownD
       ? r.drawerRefs.filter((x) => (typeof x === 'object' ? filled(x?.id || x?.ref) : filled(x)))
       : (filled(r.drawerRef?.id || r.drawerRef) ? [r.drawerRef] : []);
     const noneReason = r.drawerNoneReason || (r.drawerRef?.none ? r.drawerRef.reason : '');
+    if (optionalEmpty && !rawRefs.length && !filled(noneReason)) continue;
     if (drawer && Array.isArray(drawer.items)) {
       const refObjs = rawRefs.map((ref) => (typeof ref === 'object'
         ? {

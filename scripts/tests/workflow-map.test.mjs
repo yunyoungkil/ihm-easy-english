@@ -1177,3 +1177,53 @@ test('mapRunLine(토큰 절약 3-2): 명령 줄 출력은 한 줄 — 단계 수
   assert.ok(mapRunLine({ok: false, counts: {stagesBroken: 2}, filesWritten: []}).includes('깨진 단계 있음'));
   assert.ok(mapRunLine(null).includes('단계 ?/?'));
 });
+
+test('12/17 브랜드 1안 다이어트: Y3 검사 문구·사례 수집 단계 이름·skipped 상태가 빠짐이나 실패로 뜨지 않는다', () => {
+  const y3 = WORKFLOW_STAGES.find((s) => s.id === 'Y3');
+  assert.ok(y3.checks.includes('터진 이유 3요소 근거 · 성적 장부 참조 (사례집·디자인 서랍은 12/17부터 선택)'));
+  const pkgStep = DAILY_LOOP_STEPS.find((d) => d.key === 'packagingCases');
+  assert.equal(pkgStep.label, '썸네일·제목 사례 수집 (기본 꺼짐 · 12/17 다이어트)');
+
+  const state = evaluateWorkflowState({
+    now: new Date('2026-12-17T02:00:00Z'),
+    existingPaths: allDeclaredPaths(),
+    dailyLoop: {
+      ranAt: '2026-12-17T01:00:00Z',
+      ok: true,
+      steps: {
+        packagingCases: {ok: true, result: {skipped: true, reason: '기본 꺼짐(12/17 브랜드 1안 다이어트)'}},
+      },
+    },
+  });
+  const model = buildDataFlowModel(state);
+  const pkgModel = model.loopSteps.find((s) => s.key === 'packagingCases');
+  assert.equal(pkgModel.ok, true);
+  assert.equal(pkgModel.skipped, true);
+  assert.match(pkgModel.skipReason, /기본 꺼짐/);
+
+  const ai = renderAiSummary(state);
+  assert.match(ai, /packagingCases\).*⏭️ 건너뜀/);
+  const mm = renderMindmap(state);
+  assert.match(mm, /⏭️.*packagingCases/);
+  const loopMermaid = renderLoopMermaid(model);
+  assert.match(loopMermaid, /L_packagingCases.*⏭️ 건너뜀/);
+  assert.match(loopMermaid, /class L_packagingCases none/);
+
+  const html = renderViewerHtml(state);
+  const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+  for (const m of scripts) {
+    if (/type\s*=\s*["']text\/template["']/i.test(m[1] || '')) continue;
+    if (m[2].trim()) new Function(m[2]);
+  }
+});
+
+test('isLoopStepSkipped: 단계 통째 건너뜀만 ⏭️, 결과 안 건너뛴 영상 목록·개수는 성공 (12/17 묶음 2 대조에서 찾은 오판)', async () => {
+  const {isLoopStepSkipped} = await import('../workflow-map.mjs');
+  assert.equal(isLoopStepSkipped({ok: true, result: {skipped: true, reason: '기본 꺼짐'}}), true);
+  assert.equal(isLoopStepSkipped({ok: true, result: {skipped: 'not-loop-host'}}), true);
+  assert.equal(isLoopStepSkipped({ok: true, result: {skipped: [{videoId: 'x', reason: 'AI 분석 실패'}], analyzedCount: 2}}), false);
+  assert.equal(isLoopStepSkipped({ok: true, result: {skipped: 3}}), false);
+  assert.equal(isLoopStepSkipped({ok: true, result: {skipped: false}}), false);
+  assert.equal(isLoopStepSkipped({ok: false, error: 'x', result: {skipped: true}}), false);
+  assert.equal(isLoopStepSkipped(undefined), false);
+});

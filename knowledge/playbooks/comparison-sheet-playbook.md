@@ -121,6 +121,7 @@ K. **어려운 설계는 `opus-expert`**: 부를 때 배경·결정된 것·읽�
 
 - **`preview200` 존재·최신성 잠금 (`preview200Problems`, 2026-11-29 EP38 실수 승격)**: 썸네일 행에 `preview200`이 적혀 있으면 파일이 실제로 있어야 하며, 새 4판 시트에서 썸네일 시안(`thumb-A/B/C`)을 수정했는데 `preview200` 파일이 시안보다 오래되었으면(2초 초과) 승인을 막는다. 썸네일 렌더 스크립트에서 컬러+흑백 2줄 미리보기를 함께 갱신한다.
 - **`blindReview` (백지 눈 검수, 2026-11-27)**: 시트를 사용자에게 내기 직전, 초안을 쓴 대화와 분리된 문맥에서 `blind-review` 스킬을 한 번 돌려 일곱 기준(`mobileTitleOk`·`thumbOneSecOk`·`synergyOk`·`openingOneMinOk`(초반 후킹)·`antiSlopVoiceOk`·`midVisualLearningOk`(중반 화면·학습)·`thumbCraftOk`(썸네일 그림 AI 티), 2026-11-28 다섯 → 일곱, 다섯 기준으로 이미 검수를 마친 EP37만 다섯 기준)과 소견(`findings`), 검수 모델(`reviewerModel`), 초안과 어떻게 분리했는지(`reviewContext`, 비면 승인이 막힌다 — 2026-11-27 재검수), 판정(`verdict: "pass"`)을 적는다. 3절 D항의 독립 비평가는 대본을 쓰는 도중 고쳐 쓰기 위한 단계이고, 백지 눈은 제출 직전 시트 전체(제목·썸네일·대본)를 한 번 보는 마지막 점검이다(둘은 대신하지 않는다). v4 시트는 이것이 없으면 승인이 막힌다(`blindReviewProblems`, 예외는 잠금 전에 있던 EP31~37 7편뿐이고 작성일로는 예외를 주지 않는다). 결과는 대시보드 시트 화면의 승인 버튼 바로 위에 보인다.
+- **`pairing` (롱폼·쇼츠 짝 연결, 2026-12-18 이후 `v4` 시트 필수 · `pairingProblems`)**: 시트 최상단 `pairing`에 형식(`sheet.format`)에 맞는 짝을 적는다. ① 쇼츠: `{longform:'<11자리 ID 또는 롱폼 폴더명>', openLoop:'<끝 2초 열린 고리 한 줄>'}` ② 롱폼: `{bridge:'<롱폼 첫 10초가 이어받는 쇼츠 질문 한 줄>', shorts:[{topic, openLoop}] /* 2~3개 */ 또는 promotedFrom:[<11자리 ID 3~4개>]}` ③ 짝 없음: `{none:true, noneReason:'<이유>'}`.
 
 ## 6. 기술 함정 (겪은 것)
 - **줄바꿈**: 이 저장소 파일은 CRLF·LF가 섞여 있다. 여러 줄 문자열로 바꿔치기할 때는 먼저 `\r\n`을 `\n`으로 맞춰서 비교한다.

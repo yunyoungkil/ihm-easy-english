@@ -16,6 +16,7 @@ import {findBannedTerms} from './banned-terms.mjs';
 import {USUAL_RESULTS} from './baseline.mjs';
 import {collectRecentUsedDrawerIds, validateKnowledgeSelection} from './design-drawer.mjs';
 import {loadCases} from './packaging-cases.mjs';
+import {LONG_SHORTS_PAIR_SINCE, VIDEO_ID_RE} from './shorts-pairing.mjs';
 
 export const ROW_KEYS = Object.freeze(['title', 'thumbnail', 'opening', 'flow', 'visual', 'reaction', 'ending']);
 export const ROW_LABELS = Object.freeze({
@@ -884,8 +885,72 @@ export function validateSheet(sheet, {imageExists = () => true, imageMtime = nul
     ...v4LongformScriptProblems(sheet),
     ...plan2Problems(sheet),
     ...plan3Problems(sheet, {imageExists}),
+    ...pairingProblems(sheet),
   );
   return problems;
+}
+
+const MIN_PAIR_SHORTS = 2; // allow-literal: 12/17 논의 묶음 3-1 (롱폼 1편당 짝 쇼츠 최소 2개)
+const MAX_PAIR_SHORTS = 3; // allow-literal: 12/17 논의 묶음 3-1 (롱폼 1편당 짝 쇼츠 최대 3개)
+const MIN_PROMOTED_SHORTS = 3; // allow-literal: 12/17 논의 묶음 3-1 (쇼츠 역승격 최소 3편)
+const MAX_PROMOTED_SHORTS = 4; // allow-literal: 12/17 논의 묶음 3-1 (쇼츠 역승격 최대 4편)
+const PAIR_ERR_PREFIX = '롱폼·쇼츠 짝(pairing): ';
+
+/** 2026-12-18 이후 v4 시트의 롱폼·쇼츠 짝(pairing) 칸 검사 (12/17 논의 묶음 3-1). */
+export function pairingProblems(sheet) {
+  const out = [];
+  if (!isSloganV4(sheet)) return out;
+  const createdDay = String(sheet?.createdAt || '').slice(0, 10);
+  if (!createdDay || createdDay < LONG_SHORTS_PAIR_SINCE) return out;
+
+  const p = sheet?.pairing;
+  if (!p || typeof p !== 'object' || Array.isArray(p)) {
+    out.push(`${PAIR_ERR_PREFIX}pairing 객체가 필요하다`);
+    return out;
+  }
+  if (p.none === true) {
+    if (!filled(p.noneReason)) {
+      out.push(`${PAIR_ERR_PREFIX}none이 true면 noneReason(짝이 없는 이유)을 적어야 한다`);
+    }
+    return out;
+  }
+  if (sheet?.format === 'SHORTS') {
+    if (!filled(p.longform)) {
+      out.push(`${PAIR_ERR_PREFIX}SHORTS면 longform(짝 롱폼 영상 번호 또는 폴더명)을 적어야 한다`);
+    }
+    if (!filled(p.openLoop)) {
+      out.push(`${PAIR_ERR_PREFIX}SHORTS면 openLoop(끝 2초 열린 고리 한 줄)을 적어야 한다`);
+    }
+    return out;
+  }
+  if (sheet?.format === 'LONGFORM') {
+    if (!filled(p.bridge)) {
+      out.push(`${PAIR_ERR_PREFIX}LONGFORM이면 bridge(롱폼 첫 10초가 이어받는 쇼츠 질문 한 줄)를 적어야 한다`);
+    }
+    const shortsArr = Array.isArray(p.shorts) ? p.shorts : [];
+    const promotedArr = Array.isArray(p.promotedFrom) ? p.promotedFrom : [];
+    if (!shortsArr.length && !promotedArr.length) {
+      out.push(`${PAIR_ERR_PREFIX}LONGFORM이면 shorts(2~3개) 또는 promotedFrom(3~4개) 중 하나가 있어야 한다`);
+      return out;
+    }
+    if (shortsArr.length) {
+      if (shortsArr.length < MIN_PAIR_SHORTS || shortsArr.length > MAX_PAIR_SHORTS) {
+        out.push(`${PAIR_ERR_PREFIX}shorts는 ${MIN_PAIR_SHORTS}~${MAX_PAIR_SHORTS}개여야 한다`);
+      }
+      if (shortsArr.some((s) => !filled(s?.topic) || !filled(s?.openLoop))) {
+        out.push(`${PAIR_ERR_PREFIX}shorts 각 항목에 topic과 openLoop를 모두 적어야 한다`);
+      }
+    }
+    if (promotedArr.length) {
+      if (promotedArr.length < MIN_PROMOTED_SHORTS || promotedArr.length > MAX_PROMOTED_SHORTS) {
+        out.push(`${PAIR_ERR_PREFIX}promotedFrom은 ${MIN_PROMOTED_SHORTS}~${MAX_PROMOTED_SHORTS}개여야 한다`);
+      }
+      if (promotedArr.some((id) => !VIDEO_ID_RE.test(String(id || '').trim()))) {
+        out.push(`${PAIR_ERR_PREFIX}promotedFrom 각 항목은 11자리 영상 번호여야 한다`);
+      }
+    }
+  }
+  return out;
 }
 
 /** 3판(schemaVersion 3, 2026-11-13 사용자: 규칙은 기본값이고 컨셉은 시험한다): 이번에 시험하는 변수와 용어 풀이 칸. */

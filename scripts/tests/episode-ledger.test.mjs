@@ -364,3 +364,51 @@ test('4~7묶음 통합: 쇼츠 4축 분리(CTR 0% 오진단 해소)·구 기획 
   assert.ok(!extracted.added.includes('s4'), '구 기획(알맹이 없음)은 통한 요소 자동 추출에서 제외');
   assert.equal(REMIX_GUIDANCE_RULES.length, 4);
 });
+
+test('성적 장부(묶음 3): 롱폼·쇼츠 row에 pair 칸(짝 영상·열린 고리·연결 여부·링크 유입 조회)을 함께 기록한다', () => {
+  const {rows} = buildEpisodeLedger({
+    catalogVideos: [
+      video({videoId: 'L3600000001', format: 'LONGFORM', title: 'EP36 롱폼', publishedAt: '2026-12-01T00:00:00Z'}),
+      video({videoId: 'S3900000001', format: 'SHORTS', title: 'EP39 쇼츠 1', publishedAt: '2026-12-02T00:00:00Z'}),
+      video({videoId: 'S3900000002', format: 'SHORTS', title: 'EP39 쇼츠 2', publishedAt: '2026-12-10T00:00:00Z'}),
+      video({videoId: 'S4000000001', format: 'SHORTS', title: '단독 쇼츠', publishedAt: '2026-12-10T00:00:00Z'}),
+    ],
+    now: new Date('2026-12-25T00:00:00Z'),
+    packages: [
+      {folder: 'ep36-long', videoId: 'L3600000001', kind: 'long', ep: '36'},
+      {folder: 'ep39-shorts-a', videoId: 'S3900000001', kind: 'shorts', ep: '39'},
+      {folder: 'ep39-shorts-b', videoId: 'S3900000002', kind: 'shorts', ep: '39'},
+    ],
+    pairMaps: {
+      longByShort: new Map([['S3900000001', 'L3600000001'], ['S3900000002', 'L3600000001']]),
+      shortsByLong: new Map([['L3600000001', ['S3900000001', 'S3900000002']]]),
+      openLoopByShort: new Map([['S3900000001', '본편 3분에 핵심 예외가 있다']]),
+    },
+    relatedDone: {'EP39-shorts:related': '2026-12-03T00:00:00Z'},
+    shortsLinkTraffic: {
+      L3600000001: {
+        endDate: '2026-12-20',
+        total: 15,
+        days: {'2026-12-03': 4, '2026-12-15': 6, '2026-12-18': 5},
+      },
+    },
+  });
+
+  const byId = Object.fromEntries(rows.map((r) => [r.videoId, r]));
+  assert.deepEqual(byId.L3600000001.pair, {
+    role: 'longform',
+    shorts: ['S3900000001', 'S3900000002'],
+    shortsLinkViewsTotal: 15,
+  });
+  assert.deepEqual(byId.S3900000001.pair, {
+    role: 'shorts',
+    longform: 'L3600000001',
+    openLoop: '본편 3분에 핵심 예외가 있다',
+    related: '연결됨',
+    longformLinkViews14d: 10,
+  });
+  // S3900000002(2026-12-10 공개)의 14일 창 끝(2026-12-23)이 endDate(2026-12-20)보다 뒤라 측정 전
+  assert.equal(byId.S3900000002.pair.longformLinkViews14d, '측정 전');
+  assert.equal(byId.S4000000001.pair.related, '짝 없음');
+  assert.equal(byId.S4000000001.pair.longform, NO_RECORD);
+});

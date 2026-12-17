@@ -310,6 +310,7 @@ const briefingLines = (check, briefing) => {
     comments,
     afterPublish = [],
     missingThumbnails = [],
+    unlinkedShorts = [],
     loopHealth = null,
     blogStatus = null,
     wikiHealth = null,
@@ -367,6 +368,9 @@ const briefingLines = (check, briefing) => {
   }
   if (missingThumbnails.length) {
     lines.push(`- 썸네일 없는 패키지: ${missingThumbnails.join(', ')}`);
+  }
+  if (unlinkedShorts.length) {
+    lines.push(`- 관련 동영상 미연결 쇼츠: ${unlinkedShorts.map((u) => `「${u.shortTitle || u.shortId}」→「${u.longTitle || u.longId}」`).join(', ')}`);
   }
   if (loopHealth) {
     lines.push(

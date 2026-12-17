@@ -213,6 +213,13 @@ async function run() {
     if (r.failed.length && !r.saved) throw new Error(`전체 기간 수치 수집 실패: ${r.failed[0]}`);
     return r;
   });
+  // 쇼츠 관련 동영상 링크로 롱폼에 유입된 일별 조회수를 모은다(2026-12-17 묶음 3).
+  await step('shortsLinkTraffic', async () => {
+    const {collectShortsLinkTraffic} = await import('./shorts-link-traffic.mjs');
+    const r = await collectShortsLinkTraffic({now: new Date()});
+    if (r.failed.length && !r.saved) throw new Error(`쇼츠 링크 유입 수집 실패: ${r.failed[0]}`);
+    return r;
+  });
 
   // 나라별 시청 비율(최근 28일·90일)을 7일마다 받는다(2026-11-16). 외국 시청자가 있는지 보고 번역(제목·설명·자막) 가치를 정한다.
   await step('audienceCountries', async () => {

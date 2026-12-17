@@ -514,3 +514,26 @@ test('커뮤니티 빈 후보(candidate)는 올릴 글 목록에서 빠지고 no
   assert.equal(loadCommunityPostItems(dir).length, 0);
   assert.equal(communityPostBlockReason({ status: 'candidate', content: 'x' }), 'not-written');
 });
+
+test('findRelatedCandidates: longByShort가 있으면 편 번호가 다른 롱폼(EP39 쇼츠→EP36 롱폼)도 관련 동영상 후보로 찾는다', () => {
+  const catalog = {
+    videos: [
+      { videoId: 'L3600000001', format: 'LONGFORM', privacyStatus: 'public', title: 'EP36 롱폼' },
+      { videoId: 'S3900000001', format: 'SHORTS', privacyStatus: 'public', title: 'EP39 쇼츠' },
+    ],
+  };
+  const packages = [
+    { folder: 'ep36-everyday-words-unheard', videoId: 'L3600000001', kind: 'long', ep: '36' },
+    { folder: 'ep39-shorts-cross', videoId: 'S3900000001', kind: 'shorts', ep: '39' },
+  ];
+  // longByShort 없이 레거시(편 번호 일치)만으로는 짝이 없다
+  assert.equal(findRelatedCandidates({ catalog, packages }).length, 0);
+
+  // longByShort로 교차 편 짝을 넘기면 EP39 쇼츠 ↔ EP36 롱폼 후보가 잡힌다
+  const longByShort = new Map([['S3900000001', 'L3600000001']]);
+  const candidates = findRelatedCandidates({ catalog, packages, longByShort });
+  assert.equal(candidates.length, 1);
+  assert.equal(candidates[0].short.videoId, 'S3900000001');
+  assert.equal(candidates[0].companionLong.videoId, 'L3600000001');
+  assert.equal(candidates[0].key, 'EP39-shorts:related');
+});

@@ -362,3 +362,22 @@ test('growth-check --json 결과에서 이미 정산된 EP23·EP26이 밀림 리
   assert.ok(!dueNames.includes('ep23-double-consonant'), '이미 28일 정산된 EP23이 밀림에 뜨면 안 된다');
   assert.ok(!dueNames.includes('ep26-r-vs-l'), '이미 7일 정산된 EP26이 밀림에 뜨면 안 된다');
 });
+
+test('buildBriefingContext: 관련 동영상 미연결 쇼츠가 있으면 브리핑 재료에 포함하고 없으면 빼놓는다', () => {
+  const withGap = buildBriefingContext({
+    generatedFor: '2026-12-20',
+    briefing: {
+      data: {},
+      unlinkedShorts: [
+        {shortId: 's1', shortTitle: '쇼츠 원리 1', longId: 'l1', longTitle: '롱폼 본편 1'},
+      ],
+    },
+  });
+  assert.match(withGap, /- 관련 동영상 미연결 쇼츠: 「쇼츠 원리 1」→「롱폼 본편 1」/);
+
+  const noGap = buildBriefingContext({
+    generatedFor: '2026-12-20',
+    briefing: {data: {}, unlinkedShorts: []},
+  });
+  assert.doesNotMatch(noGap, /관련 동영상 미연결 쇼츠/);
+});

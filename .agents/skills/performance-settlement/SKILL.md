@@ -12,6 +12,7 @@ description: 공개 7일·28일이 지난 영상의 실제 조회·노출·클�
 1. **실측 데이터만 수집 (추정·가짜 숫자 금지)**
    - 최신 동기화 파일(`data/youtube/catalog.json`, `studio-metrics.json`, `studio-first7d.json`, `analytics-latest.json`)에서 대상 영상의 실제 7일/28일 조회수, 노출수, 클릭률(CTR), 평균 시청 시간/비율, 계속 시청함(쇼츠), 구독 전환을 뽑는다.
    - 데이터가 아직 안 들어왔으면 "측정 전"으로 두고 임의 숫자를 넣지 않는다.
+   - 쇼츠·롱폼 짝 지표(`episode-ledger.json`의 `pair` 칸 및 `shorts-link-traffic.json`의 `SHORTS_CONTENT_LINKS` 롱폼 유입 조회수·쇼츠 공개 14일 창)도 함께 옮긴다.
 2. **`REVIEW.md` 실제·판정 기록**
    - `videos/<프로젝트>/REVIEW.md`의 `실제` 절에 실측 숫자와 기준선 대비 판정을 적는다.
    - **`예측` 절은 절대 수정하지 않는다(불변 규칙).**

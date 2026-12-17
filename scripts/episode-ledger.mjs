@@ -16,6 +16,11 @@ import {metricsFromFirst7d} from './sheet-outcomes.mjs';
 import {stayedObservation} from './baseline.mjs';
 import {extractSheetDrawerRefs, syncDrawerOutcomes} from './design-drawer.mjs';
 import {loadSheets, sheetIdOf} from './transform-sheet.mjs';
+import {buildPairMaps, readPackageVideoIds} from './shorts-pairing.mjs';
+import {linkViewsBetween} from './shorts-link-traffic.mjs';
+
+const PAIR_DAY_MS = 86400000; // allow-literal: 1일 밀리초(24*60*60*1000)
+const PAIR_LINK_WINDOW_DAYS = 13; // allow-literal: 공개일 포함 14일 창(0일~+13일)
 
 export const NO_RECORD = '기록 없음';
 export const LEDGER_FILE = join('data', 'youtube', 'episode-ledger.json');
@@ -241,10 +246,16 @@ export function judgeDisagree(planningVerdict, twoAxisCategory) {
 export function buildEpisodeLedger({
   catalogVideos = [], episodes = [], sheetsByEpisode = {}, first7d = {}, lifetime = {}, views7d = {},
   twoAxisByEpisode = {}, reviewTextByFolder = {}, stayedByVideo = {}, hooksByFolder = {}, now = new Date(),
+  pairMaps = {longByShort: new Map(), shortsByLong: new Map(), openLoopByShort: new Map()},
+  relatedDone = {},
+  shortsLinkTraffic = {},
+  packages = [],
 }) {
   const episodeByVideo = new Map(episodes.filter((e) => e?.videoId).map((e) => [e.videoId, e]));
   const twoAxisList = Array.isArray(twoAxisByEpisode) ? twoAxisByEpisode : Object.values(twoAxisByEpisode || {});
   const twoAxisByVideo = new Map(twoAxisList.filter((t) => t?.videoId).map((t) => [t.videoId, t]));
+  const packagesByVideoId = new Map((packages || []).filter((p) => p?.videoId).map((p) => [p.videoId, p]));
+  const trafficVideos = shortsLinkTraffic?.videos || shortsLinkTraffic || {};
 
   const live = catalogVideos
     .filter((v) => v?.videoId && v.publishedAt && v.privacyStatus === 'public' && Date.parse(v.publishedAt) <= now.getTime())
@@ -298,6 +309,28 @@ export function buildEpisodeLedger({
         twoAxis,
         disagree: judgeDisagree(ep?.verdict, axis?.category),
       },
+      pair: (() => {
+        if (video.format === 'SHORTS') {
+          const longId = pairMaps?.longByShort?.get?.(video.videoId) || null;
+          const openLoop = pairMaps?.openLoopByShort?.get?.(video.videoId) || NO_RECORD;
+          const pkg = packagesByVideoId.get(video.videoId) || null;
+          const epKeyNum = pkg?.ep || (episodeNum ? String(Number(episodeNum)) : null);
+          const relatedKey = epKeyNum ? `EP${epKeyNum}-shorts:related` : null;
+          const related = !longId ? '짝 없음' : (relatedKey && relatedDone?.[relatedKey] ? '연결됨' : '안 됨');
+          let longformLinkViews14d = '측정 전';
+          if (longId && video.publishedAt) {
+            const pubDay = new Date(Date.parse(video.publishedAt)).toISOString().slice(0, 10);
+            const endDay = new Date(Date.parse(`${pubDay}T00:00:00Z`) + PAIR_LINK_WINDOW_DAYS * PAIR_DAY_MS).toISOString().slice(0, 10);
+            const views = linkViewsBetween(trafficVideos[longId], pubDay, endDay);
+            if (views !== null) longformLinkViews14d = views;
+          }
+          return {role: 'shorts', longform: longId || NO_RECORD, openLoop, related, longformLinkViews14d};
+        }
+        const shorts = [...(pairMaps?.shortsByLong?.get?.(video.videoId) || [])];
+        const entry = trafficVideos[video.videoId];
+        const shortsLinkViewsTotal = entry && typeof entry.total === 'number' ? entry.total : '측정 전';
+        return {role: 'longform', shorts, shortsLinkViewsTotal};
+      })(),
       reason: folder ? extractReviewReason(reviewTextByFolder[folder]) : NO_RECORD,
     };
   });
@@ -390,7 +423,16 @@ export function loadAndWriteEpisodeLedger(projectDir, now = new Date()) {
     if (hook) hooksByFolder[ep.slug] = hook;
   }
 
-  const ledger = buildEpisodeLedger({catalogVideos, episodes, sheetsByEpisode, first7d, lifetime, views7d, twoAxisByEpisode, reviewTextByFolder, stayedByVideo, hooksByFolder, now});
+  const afterPublishDone = readJson(join(dataDir, 'after-publish-done.json'), {});
+  const shortsLinkTraffic = readJson(join(dataDir, 'shorts-link-traffic.json'), {videos: {}}).videos || {};
+  const packages = readPackageVideoIds(projectDir);
+  const pairMaps = buildPairMaps({dir: projectDir, packages, catalog: catalogVideos});
+
+  const ledger = buildEpisodeLedger({
+    catalogVideos, episodes, sheetsByEpisode, first7d, lifetime, views7d, twoAxisByEpisode,
+    reviewTextByFolder, stayedByVideo, hooksByFolder, now,
+    pairMaps, relatedDone: afterPublishDone, shortsLinkTraffic, packages,
+  });
   const path = join(projectDir, LEDGER_FILE);
   const prev = readJson(path, null);
   const body = (l) => JSON.stringify({...l, generatedAt: null});

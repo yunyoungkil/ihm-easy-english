@@ -3,7 +3,7 @@
 // 규칙: 경쟁 영상이 한 편뿐이면 안 되고, 가져온 것마다 이유가 있어야 하며, 뺀 것도 이유와 함께 남는다.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {validateSheet, ROW_KEYS, sheetStage, borrowedSources, referenceBiasWarnings} from '../transform-sheet.mjs';
+import {validateSheet, classifySheetProblems, ROW_KEYS, sheetStage, borrowedSources, referenceBiasWarnings, pairingProblems} from '../transform-sheet.mjs';
 
 const row = (key, extra = {}) => ({key, competitor: {text: '경쟁 쪽'}, ours: {text: '우리 쪽'}, why: '이유', ...extra});
 const good = () => ({
@@ -974,4 +974,55 @@ test('12/17 브랜드 1안 다이어트(BENCHMARK_DIET_SINCE): 12/17 이후 시�
   assert.ok(craftProblems(makeCraftSheet('2026-12-17', ['knowledge/brand-persona.md#4절', 'case:missing']), {knownCaseIds: known}).some((p) => p.includes('case:missing가 사례집에 없다')));
   assert.ok(craftProblems(makeCraftSheet('2026-12-17', ['click-ref:other']), {knownCaseIds: known}).some((p) => p.includes('제작 자료')));
   assert.ok(craftProblems(makeCraftSheet('2026-12-16', ['knowledge/brand-persona.md#4절']), {knownCaseIds: known}).some((p) => p.includes('사례집 사례(case:…)가 하나도 없다')));
+});
+
+test('2026-12-18 이후 v4 시트 pairing 검사는 형식별 필수 칸이 비면 차단(blockers)하고 12/18 이전 시트는 건드리지 않는다', () => {
+  // 12/17 이전 v4 시트: pairing 없어도 통과
+  const pre = {schemaVersion: 4, format: 'SHORTS', createdAt: '2026-12-17T23:59:59Z'};
+  assert.deepEqual(pairingProblems(pre), []);
+
+  // 12/18 이후 v4 쇼츠 시트: pairing 없음 → blockers에 들어감
+  const noPair = {schemaVersion: 4, format: 'SHORTS', createdAt: '2026-12-18T00:00:00Z'};
+  assert.ok(pairingProblems(noPair).some((p) => p.startsWith('롱폼·쇼츠 짝(pairing): ')));
+  assert.ok(classifySheetProblems(noPair).blockers.some((p) => p.startsWith('롱폼·쇼츠 짝(pairing): ')));
+
+  // none + noneReason
+  assert.ok(pairingProblems({...noPair, pairing: {none: true}}).length > 0);
+  assert.deepEqual(pairingProblems({...noPair, pairing: {none: true, noneReason: '단독 개념 실험'}}), []);
+
+  // SHORTS: longform + openLoop
+  assert.ok(pairingProblems({...noPair, pairing: {longform: 'L3600000001'}}).length > 0);
+  assert.deepEqual(
+    pairingProblems({...noPair, pairing: {longform: 'ep36-everyday-words-unheard', openLoop: '마지막 예외는 본편에서'}}),
+    [],
+  );
+
+  // LONGFORM: bridge + (shorts 2~3 또는 promotedFrom 3~4)
+  const longBase = {schemaVersion: 4, format: 'LONGFORM', createdAt: '2026-12-18T09:00:00Z'};
+  assert.ok(pairingProblems({...longBase, pairing: {bridge: '질문 다리', shorts: [{topic: '주제1', openLoop: '고리1'}]}}).length > 0);
+  assert.ok(pairingProblems({...longBase, pairing: {bridge: '질문 다리', promotedFrom: ['S1234567890', 'S1234567891']}}).length > 0);
+  assert.ok(pairingProblems({...longBase, pairing: {bridge: '질문 다리', promotedFrom: ['bad', 'S1234567890', 'S1234567891']}}).length > 0);
+  assert.deepEqual(
+    pairingProblems({
+      ...longBase,
+      pairing: {
+        bridge: '왜 원어민은 t를 삼키는지 3단어로 푼다',
+        shorts: [
+          {topic: 'mountain', openLoop: '왜 중간 n 앞 t가 사라질까?'},
+          {topic: 'button', openLoop: '혀가 입천장에 붙고 끝나는 이유'},
+        ],
+      },
+    }),
+    [],
+  );
+  assert.deepEqual(
+    pairingProblems({
+      ...longBase,
+      pairing: {
+        bridge: '인기 퀴즈 쇼츠 3편을 한 원리로 잇는다',
+        promotedFrom: ['S1234567890', 'S1234567891', 'S1234567892'],
+      },
+    }),
+    [],
+  );
 });

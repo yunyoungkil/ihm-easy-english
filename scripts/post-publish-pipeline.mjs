@@ -19,6 +19,9 @@ import { findBannedTerms } from './banned-terms.mjs';
 import { runOptionalExternalSlop } from './production-gate.mjs';
 import { openBackgroundPage } from './setup-automation-chrome.mjs';
 import { recordActivity } from './pc-activity.mjs';
+import { buildPairMaps, readPackageVideoIds } from './shorts-pairing.mjs';
+
+export { readPackageVideoIds } from './shorts-pairing.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const projectDir = dirname(dirname(__filename));
@@ -481,46 +484,26 @@ export async function connectStudio({ setupFn, connectFn, probeWaitMs = 4000 } =
 }
 
 /**
- * output/upload-packages 폴더에서 폴더별 videoId를 읽는다 (2026-11-23).
- * dir은 업로드 패키지 폴더 자체이거나, 그 위의 프로젝트 폴더다(둘 다 받는다).
- * 쇼츠: ep28-shorts-fan-pan 같은 폴더의 shorts-status.json, 롱폼: ep28-f-vs-p 같은 폴더의 status.json.
- * videoId가 없는 폴더(아직 업로드 전)는 뺀다.
- */
-export function readPackageVideoIds(dir = projectDir) {
-  const nested = join(dir, 'output', 'upload-packages');
-  const root = existsSync(nested) ? nested : dir;
-  if (!existsSync(root)) return [];
-  const out = [];
-  for (const d of readdirSync(root, { withFileTypes: true })) {
-    if (!d.isDirectory()) continue;
-    const folder = d.name;
-    const shorts = /^ep(\d+)-shorts-/i.exec(folder);
-    const long = shorts ? null : /^ep(\d+)/i.exec(folder);
-    const m = shorts || long;
-    if (!m) continue;
-    const statusFile = join(root, folder, shorts ? 'shorts-status.json' : 'status.json');
-    const videoId = readJsonSafe(statusFile, null)?.videoId;
-    if (!videoId) continue;
-    out.push({ folder, videoId, kind: shorts ? 'shorts' : 'long', ep: m[1] });
-  }
-  return out;
-}
-
-/**
- * 관련 동영상을 달아야 할 쇼츠 목록 (2026-11-23).
- * 예전에는 제목의 "EP28"이나 catalog의 videoFolder로 짝을 찾았는데, 실제 catalog 제목에는 EP가 없고
- * videoFolder 칸도 없어서 한 번도 짝이 맞지 않았다. 지금은 패키지 폴더의 videoId로 에피소드 번호를 잇는다.
+ * 관련 동영상을 달아야 할 쇼츠 목록 (2026-11-23, 2026-12-17 묶음 3 보강).
+ * longByShort(패키지 metadata.relatedLongformVideoId → 시트 pairing.longform → 같은 편 번호 폴백)로 짝을 찾는다.
  * 롱폼은 공개됐거나 예약 시각이 지난 것만 짝으로 삼는다. 이미 끝낸 키(done)는 뺀다.
  */
-export function findRelatedCandidates({ catalog, packages = [], done = {}, now = new Date() } = {}) {
+export function findRelatedCandidates({
+  catalog,
+  packages = [],
+  done = {},
+  now = new Date(),
+  longByShort = new Map(),
+} = {}) {
   const videos = catalog?.videos || [];
   const shortsPkg = new Map(packages.filter((p) => p.kind === 'shorts').map((p) => [p.videoId, p]));
   const longEpByVideoId = new Map(packages.filter((p) => p.kind === 'long').map((p) => [p.videoId, p.ep]));
 
-  const longs = videos.filter((v) => {
-    if (v.format !== 'LONGFORM' || !longEpByVideoId.has(v.videoId)) return false;
+  const liveLongs = videos.filter((v) => {
+    if (v.format !== 'LONGFORM') return false;
     return v.privacyStatus === 'public' || Boolean(v.scheduledPublishAt && new Date(v.scheduledPublishAt) <= now);
   });
+  const liveLongById = new Map(liveLongs.map((v) => [v.videoId, v]));
 
   const candidates = [];
   for (const s of videos) {
@@ -529,7 +512,11 @@ export function findRelatedCandidates({ catalog, packages = [], done = {}, now =
     if (!pkg) continue;
     const key = `EP${pkg.ep}-shorts:related`;
     if (done[key]) continue;
-    const companionLong = longs.find((l) => longEpByVideoId.get(l.videoId) === pkg.ep);
+
+    const pairedLongId = longByShort?.get?.(s.videoId);
+    const companionLong = pairedLongId
+      ? (liveLongById.get(pairedLongId) || null)
+      : (liveLongs.find((l) => longEpByVideoId.get(l.videoId) === pkg.ep) || null);
     if (!companionLong) continue;
     candidates.push({ short: s, companionLong, key });
   }
@@ -547,12 +534,15 @@ export async function linkShortsRelatedVideos({
   const doneMap = readJsonSafe(donePath, {});
   const linked = [];
 
-  // 관련 동영상 연결이 필요한 쇼츠 탐색: 같은 에피소드 롱폼이 이미 공개된 경우
+  // 관련 동영상 연결이 필요한 쇼츠 탐색: 시트·메타 짝 또는 같은 에피소드 롱폼이 이미 공개된 경우
+  const packages = readPackageVideoIds(dir);
+  const { longByShort } = buildPairMaps({ dir, packages, catalog });
   const candidates = findRelatedCandidates({
     catalog,
-    packages: readPackageVideoIds(dir),
+    packages,
     done: doneMap,
     now,
+    longByShort,
   });
 
   if (!candidates.length) return { ok: true, linked: [] };

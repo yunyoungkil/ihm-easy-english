@@ -23,6 +23,7 @@ import {execFileSync} from 'node:child_process';
 import {existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {buildPairMaps, findUnlinkedPairs, readPackageVideoIds} from './shorts-pairing.mjs';
 import {
   afterPublishTasks,
   thumbnailGaps,
@@ -346,6 +347,16 @@ const briefing = {
     done: readJson(join(projectDir, 'data', 'youtube', 'after-publish-done.json'), {}),
     now: today,
   }),
+  unlinkedShorts: (() => {
+    try {
+      const pkgIds = readPackageVideoIds(projectDir);
+      const {longByShort} = buildPairMaps({dir: projectDir, packages: pkgIds, catalog: catalogVideos});
+      const done = readJson(join(projectDir, 'data', 'youtube', 'after-publish-done.json'), {});
+      return findUnlinkedPairs({catalog: catalogVideos, longByShort, done, packages: pkgIds, now: today});
+    } catch {
+      return [];
+    }
+  })(),
 };
 
 // ---- 출력 -----------------------------------------------------------------

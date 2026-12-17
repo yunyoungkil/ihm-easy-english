@@ -5,7 +5,7 @@ markmap:
 ---
 
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
-# 전체 운영 연결 지도 (2026-12-17 19:15 KST)
+# 전체 운영 연결 지도 (2026-12-17 21:12 KST)
 
 ## 🔁 유튜브 영상 루프 (Y1 → Y2 → Y3 → Y3-검수 → Y4 → Y4-검수 → Y5-검수 → Y5 → Y6)
 ### 🧭 시작: 새 편 기획을 시작할 때 · 재료는 매일 새벽 1시 자동 수집
@@ -21,12 +21,13 @@ markmap:
 - 언제 켜짐: 매일 새벽 1시 자동 · 아침 첫 브리핑 때 조사탭 보충·네이버 자동완성
 - 승인·자동: 새벽 갈래는 자동(실패 시 아침 브리핑 경고) · 조사탭 갈래는 대표님 손작업(브리핑 지침 1순위 "조사탭 데이터 보충") · 네이버는 보안문자 뜨면 즉시 멈춤
 - 루프 위치: 다음 Y2
-- 매일 새벽 루프가 하는 일 (12)
+- 매일 새벽 루프가 하는 일 (13)
   - 🟢 대시보드 서버 켜기 (server)
   - 🟢 유튜브 성과 동기화 · 7일 판정 (sync)
   - 🟢 기둥 1 키워드 창고 갱신 (pillar1)
   - 🟢 기둥 2 경쟁 채널 수집 (pillar2Hub)
   - 🟢 영상 전체 기간 지표 (lifetime)
+  - ⚪ 쇼츠 링크로 롱폼에 온 조회 (shortsLinkTraffic)
   - 🟢 나라별 시청 비율 (audienceCountries)
   - 🟢 스튜디오 28일·90일 지표 (studioExport)
   - 🟢 공개 첫 7일 노출·클릭률 (studioFirst7d)
@@ -116,7 +117,7 @@ markmap:
   - [🟢 가동] ① 위키·참고 11건 태그·요약 표시
   - [🟢 가동] ② 통합 검색·태그 필터 1줄 + 시험
 - 붙는 스킬: 없음 (코드/규칙 직접 실행)
-- 돌아가는 도구 (25)
+- 돌아가는 도구 (26)
   - 매일 자동 루프 (`daily-loop.mjs`)
   - 경쟁 영상 분석 대기 목록(가져오기는 줄만 쌓음) (`hub-pending.mjs`)
   - 경쟁 영상 조금씩 분석(45~90분 랜덤 · 1회 1편 · 하루 최대 6편 · 막히면 쉼) (`hub-drip.mjs`)
@@ -132,6 +133,7 @@ markmap:
   - 공개 첫 7일 노출·클릭률 수집 (`studio-first7d.mjs`)
   - A/B 테스트 표시 수집 (`studio-ab-tests.mjs`)
   - 전체 기간 시청률·구독 수집 (`video-lifetime.mjs`)
+  - 쇼츠 관련 동영상 링크 롱폼 유입 일별 수집 (`shorts-link-traffic.mjs`)
   - 시청 유지 곡선 수집 (`retention-curves.mjs`)
   - 나라별 시청 비율 수집 (`audience-countries.mjs`)
   - 비교 시트 첫 7일 결과 채우기 (`sheet-outcomes.mjs`)
@@ -142,7 +144,7 @@ markmap:
   - 매일 새벽 추천 후보 2~3개 + 권장 공개 시기 뽑기 (`planning-auto-picks.mjs`)
   - 2축 성과 되먹임·3중 방어 (`outcome-feedback.mjs`)
   - 구글 드라이브 2단 냉장 보관 (`archive-cold-media.mjs`)
-- 끌어오는 데이터 (입력 13 · 출력 16)
+- 끌어오는 데이터 (입력 13 · 출력 17)
   - 입력: 스튜디오 지표(기준선·기획 요약 계산용) (`studio-metrics.json`)
   - 입력: 형식별 기준선(성과 판정·기획 요약용) (`baselines.json`)
   - 입력: 나라별 시청 비율(기획 요약용) (`audience-countries.json`)
@@ -161,6 +163,7 @@ markmap:
   - 출력: 공개 첫 7일 노출·클릭률 (`studio-first7d.json`)
   - 출력: A/B 테스트 실행 목록 (`studio-ab-tests.json`)
   - 출력: 영상별 전체 기간 시청률·구독 (`video-lifetime.json`)
+  - 출력: 쇼츠 링크로 롱폼에 온 일별 조회 (`shorts-link-traffic.json`)
   - 출력: 시청 유지 곡선(이탈 지점) (`retention`)
   - 출력: 나라별 시청 비율 (`audience-countries.json`)
   - 출력: 형식별 기준선 (`baselines.json`)
@@ -248,7 +251,7 @@ markmap:
   - 통합 기획 리스트(대시보드 전체 관제 옆 · 실제 증거 역순 판정 · 파생 매칭 · 대표님 메모) (`planning-board.mjs`)
   - 매일 새벽 추천 후보 2~3개 + 권장 공개 시기 뽑기 (`planning-auto-picks.mjs`)
   - 통합 발행 달력(유튜브·가전/영어 블로그·커뮤니티 예약·공개를 한 시간표로, 기획 리스트가 부름) (`publish-calendar.mjs`)
-- 끌어오는 데이터 (입력 11 · 출력 2)
+- 끌어오는 데이터 (입력 12 · 출력 2)
   - 입력: 다음 기획 입력 1장 (`next-episode-input.md`)
   - 입력: 트렌드 양념(수동 1회 조사 · 12/03 매일 수집 중단) (`korean-trends.json`)
   - 입력: 기둥 1 · 키워드·롱테일 실측 (`pillar1-keywords.json`)
@@ -258,6 +261,7 @@ markmap:
   - 입력: 피치 채택·폐기 이력 (`pitch-log.json`)
   - 입력: 지식서랍 4기준 자동 선별(단계·의도·직전 3편 중복 배제·잘맞음+새카드) (`design-drawer.json`)
   - 입력: 성적 장부(통합 기획 리스트 4축 진단·재료 비교) (`episode-ledger.json`)
+  - 입력: 쇼츠 링크로 롱폼에 온 조회(연결 후보 참고) (`shorts-link-traffic.json`)
   - 입력: 기획 리스트 대표님 우선순위·한 줄 메모 (`planning-notes.json`)
   - 입력: 매일 AI 추천 후보·권장 시기 (`auto-picks.json`)
   - 출력: 선택 소재 등록 (`idea-board-history.json`)
@@ -493,9 +497,10 @@ markmap:
 - 루프 위치: 앞 Y5-검수, E3, B4-검수 · 다음 Y6, E1, C1
 - 매일 새벽 루프가 하는 일 (1)
   - 🟢 공개 뒤 자동 정리 · 재생목록·고정 댓글·커뮤니티 게시·후보 등록 (postPublish)
-- 검수 세부 항목 (3)
+- 검수 세부 항목 (4)
   - 자동 예약 단일 경로(decideNextUpload) · AI 표시 · 기본 재생목록 확인
   - 예약·업로드 직후 사후 7단계 마무리 및 고정 댓글 실제 고정 확인(npm run pin-comment)
+  - 쇼츠 관련 동영상 자동 연결(시트 pairing·패키지 relatedLongformVideoId 짝)
   - 원격 받기 실패·뒤처짐 시 외부 쓰기 차단 및 유튜브 실제 댓글 사전 중복 확인(post-publish-pipeline.mjs)
 - 반영된 논의 결정 (11)
   - [🟢 가동 ✅] ✅ ① 통합 데이터 엔진(4채널 발행 달력 · 패키지 연결 · 성적표 통합) — 기획 리스트 집계(planning-board.mjs)가 publish-calendar.mjs로 유튜브·가전/영어 블로그·커뮤니티 달력을 합치고, 줄마다 업로드 패키지·7일 성적을 싣는다. 12/15 검사 지적 2...
@@ -511,10 +516,11 @@ markmap:
   - [🟢 가동 ✅] ⑤ 주간 자동 냉장 보관 (드라이브 연결·용량 검증 유지) — 매일 루프 주 1회(7일) 자동 냉장 보관(드라이브 연결·바이트 검증 안전장치 유지) 연결 완료
 - 붙는 스킬 (1)
   - 업로드 뒤 마무리(publish-wrapup) (`publish-wrapup/SKILL.md`)
-- 돌아가는 도구 (4)
+- 돌아가는 도구 (5)
   - 자동 예약 단일 경로 (`youtube-publisher.mjs`)
   - 쇼츠 단건 업로드 (`studio-upload.mjs`)
   - 사후 고정 댓글·연결 (`post-publish-pipeline.mjs`)
+  - 롱폼·쇼츠 짝 단일 계산(시트 pairing·메타 짝·48시간 미연결) (`shorts-pairing.mjs`)
   - 고정 댓글 실제 고정 확인·누르기(새벽 루프 1편씩 · npm run pin-comment) (`pin-comment.mjs`)
 - 끌어오는 데이터 (입력 2 · 출력 2)
   - 입력: 공개 간격 규칙 (`publish-rules.json`)
@@ -530,8 +536,9 @@ markmap:
 - 언제 켜짐: 영상 공개 후 7일·28일이 지났을 때 (매일 루프·정산 스킬)
 - 승인·자동: 실측 숫자 정산 후 Y2 기획 입력·기준선으로 자동 되먹임
 - 루프 위치: 앞 Y5 · 다음 Y2, Y3
-- 매일 새벽 루프가 하는 일 (5)
+- 매일 새벽 루프가 하는 일 (6)
   - 🟢 유튜브 성과 동기화 · 7일 판정 (sync)
+  - ⚪ 쇼츠 링크로 롱폼에 온 조회 (shortsLinkTraffic)
   - 🟢 비교 시트에 결과 기록 (sheetOutcomes)
   - 🟢 형식별 기준선 계산 (baselines)
   - 🟢 성과 2축 되먹임 (outcomeFeedback)
@@ -576,11 +583,12 @@ markmap:
   - 통한 요소 기록 (`success-patterns.mjs`)
   - 성적 장부 만들기 (`episode-ledger.mjs`)
   - 지식서랍 7일 누적 판정·카드 진화·조합 기록 (`design-drawer.mjs`)
-- 끌어오는 데이터 (입력 7 · 출력 5)
+- 끌어오는 데이터 (입력 8 · 출력 5)
   - 입력: 스튜디오 28일·90일 지표(정산용) (`studio-metrics.json`)
   - 입력: 형식별 기준선(판정 기준) (`baselines.json`)
   - 입력: 공개 첫 7일 조회수 (`views-7d.json`)
   - 입력: 전체 기간·구독 수치 (`video-lifetime.json`)
+  - 입력: 쇼츠 링크로 롱폼에 온 일별 조회(성적 장부 14일 창) (`shorts-link-traffic.json`)
   - 입력: 첫 7일 노출·클릭률 (`studio-first7d.json`)
   - 입력: A/B 테스트 여부 (`studio-ab-tests.json`)
   - 입력: 시청 유지·이탈 곡선 (`retention`)
@@ -1398,29 +1406,30 @@ markmap:
 - 🟢 8. 기둥 1 키워드 창고 갱신 (pillar1) → Y1
 - 🟢 9. 기둥 2 경쟁 채널 수집 (pillar2Hub) → Y1
 - 🟢 10. 영상 전체 기간 지표 (lifetime) → Y1
-- 🟢 11. 나라별 시청 비율 (audienceCountries) → Y1
-- 🟢 12. 스튜디오 28일·90일 지표 (studioExport) → Y1
-- 🟢 13. 공개 첫 7일 노출·클릭률 (studioFirst7d) → Y1
-- 🟢 14. A/B 테스트 목록 (studioAbTests) → Y1
-- 🟢 15. 비교 시트에 결과 기록 (sheetOutcomes) → Y6
-- 🟢 16. 형식별 기준선 계산 (baselines) → Y6
-- 🟢 17. 성과 2축 되먹임 (outcomeFeedback) → Y6
-- 🟢 18. 성적 장부(넣은 재료·7일 결과·판정) (episodeLedger) → Y6
-- 🟢 19. 오래된 대용량 파일 드라이브 보관 (coldArchive) → S-검수
-- 🟢 20. 시청 유지 곡선 (retention) → Y1
-- 🟢 21. 썸네일·제목 사례 수집 (기본 꺼짐 · 12/17 다이어트) (packagingCases) → Y1
-- 🟢 22. 영어 블로그 구글 실측 (englishSearchConsole) → E3
-- 🟢 23. 블로그 Clarity 글별 읽힘 기록·구간 지도 (blogClarity) → B4·E3
-- 🟢 24. 애드센스 매일 받기·클릭 급증 경보 (blogAdsense) → B4
-- ⏭️ 25. 네이버 검색어트렌드 계절 선점(14일 캐시) (naverTrends) → B1
-- 🟢 26. 가전 대기열 상위 글 빈틈 3개 보충(90일 캐시) (blogTopPostGaps) → B1·B2
-- 🟢 27. 다음 기획 입력 요약 만들기 (nextInput) → Y1
-- 🟢 28. 매일 AI 추천 후보 2~3개·권장 시기 뽑기 (planningAutoPicks) → Y2·B1·E1
-- 🟢 29. 연결 지도 갱신 (workflowMap) → S-검수
-- 🟢 30. 대시보드 데이터 통로 검사 (dashboard) → S-검수
-- 🟢 31. 자동 시험(단위·화면) (tests) → S-검수
-- 🟢 32. 실전 확인 통과 테스트 메모 자동 마감 (autoCloseTests) → S-검수
-- 🟢 33. 데이터 저장·올리기 (dataSync) → S-검수
+- ⚪ 11. 쇼츠 링크로 롱폼에 온 조회 (shortsLinkTraffic) → Y1·Y6
+- 🟢 12. 나라별 시청 비율 (audienceCountries) → Y1
+- 🟢 13. 스튜디오 28일·90일 지표 (studioExport) → Y1
+- 🟢 14. 공개 첫 7일 노출·클릭률 (studioFirst7d) → Y1
+- 🟢 15. A/B 테스트 목록 (studioAbTests) → Y1
+- 🟢 16. 비교 시트에 결과 기록 (sheetOutcomes) → Y6
+- 🟢 17. 형식별 기준선 계산 (baselines) → Y6
+- 🟢 18. 성과 2축 되먹임 (outcomeFeedback) → Y6
+- 🟢 19. 성적 장부(넣은 재료·7일 결과·판정) (episodeLedger) → Y6
+- 🟢 20. 오래된 대용량 파일 드라이브 보관 (coldArchive) → S-검수
+- 🟢 21. 시청 유지 곡선 (retention) → Y1
+- 🟢 22. 썸네일·제목 사례 수집 (기본 꺼짐 · 12/17 다이어트) (packagingCases) → Y1
+- 🟢 23. 영어 블로그 구글 실측 (englishSearchConsole) → E3
+- 🟢 24. 블로그 Clarity 글별 읽힘 기록·구간 지도 (blogClarity) → B4·E3
+- 🟢 25. 애드센스 매일 받기·클릭 급증 경보 (blogAdsense) → B4
+- ⏭️ 26. 네이버 검색어트렌드 계절 선점(14일 캐시) (naverTrends) → B1
+- 🟢 27. 가전 대기열 상위 글 빈틈 3개 보충(90일 캐시) (blogTopPostGaps) → B1·B2
+- 🟢 28. 다음 기획 입력 요약 만들기 (nextInput) → Y1
+- 🟢 29. 매일 AI 추천 후보 2~3개·권장 시기 뽑기 (planningAutoPicks) → Y2·B1·E1
+- 🟢 30. 연결 지도 갱신 (workflowMap) → S-검수
+- 🟢 31. 대시보드 데이터 통로 검사 (dashboard) → S-검수
+- 🟢 32. 자동 시험(단위·화면) (tests) → S-검수
+- 🟢 33. 실전 확인 통과 테스트 메모 자동 마감 (autoCloseTests) → S-검수
+- 🟢 34. 데이터 저장·올리기 (dataSync) → S-검수
 
 ## 🔴 미연결·주의 구역
 - 멈춤·점검 필요 단계 (2건)
@@ -1434,8 +1443,9 @@ markmap:
   - 블로그 미참조 데이터: 없음
 - 장기 미참조 스크립트 (0건)
 
-## 💬 진행 중인 논의 과정 (4건)
+## 💬 진행 중인 논의 과정 (5건)
 - **모은 재료를 만드는 순간에 쓰기: 벤치마킹 5단계로 시험 시트 1편을 먼저 손으로 → 합격하면 실제로 쓴 것만 루프에 연결 (지식서랍·경쟁 분석** (2026-12-15) — `knowledge/workflow-map/discussions.json`
 - **6층 통합 시청 사슬 벤치마킹: 썸네일·첫 훅·화면/모션·중반 리듬·소리·결말 결핍 해소를 한 장으로 묶기 (2단계 깔때기)** (2026-12-16) — `knowledge/workflow-map/discussions.json`
 - **대화 결정: 토큰 절약 최적화 — 긴 대화 끊기 · 기본 짐 줄이기 · 기록 명령 묶기** (2026-12-17) — `knowledge/workflow-map/discussions.json`
 - **고유 브랜드 1안 고정 · 벤치마킹 3요소만 남기는 대폭 다이어트 · 롱폼+쇼츠 연결 구조 개편** (2026-12-17) — `knowledge/workflow-map/discussions.json`
+- **브랜드는 그대로, 화면 움직임은 다양하게: 움직임 말투 2가지만 고정 · 컷마다 소리 원리의 동사를 화면이 하게 · 같은 틀 연속 경고 · 시트** (2026-12-17) — `knowledge/workflow-map/discussions.json`

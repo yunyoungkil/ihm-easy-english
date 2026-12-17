@@ -25,6 +25,7 @@ import {summarizePeriod} from './audience-countries.mjs';
 import {summarizePitchLog} from './pitch-log.mjs';
 import {summarizeCreatorStudy} from './creator-study.mjs';
 import {filterAcademyNoise} from './pillar1-keywords.mjs';
+import {buildPairMaps, readPackageVideoIds} from './shorts-pairing.mjs';
 import {
   DRAWER_CATALOG_REL,
   buildDrawerOutcomeStats,
@@ -1831,6 +1832,10 @@ export function buildFromProject(projectDir, now = new Date()) {
   }
   const caseByVideoId = new Map((casesLib.cases || []).filter((c) => c?.videoId && c?.id).map((c) => [c.videoId, c.id]));
   const range = analytics.range ? `${analytics.range.startDate}~${analytics.range.endDate}` : null;
+  const afterPublishDone = readJson(join(dataDir, 'after-publish-done.json'), {});
+  const shortsLinkTraffic = readJson(join(dataDir, 'shorts-link-traffic.json'), {videos: {}});
+  const packages = readPackageVideoIds(projectDir);
+  const pairMaps = buildPairMaps({dir: projectDir, packages, catalog: videos});
   return {
     generatedAt: now.toISOString(),
     ownerPlanningNotes: summarizePlanningNotesForNextInput(projectDir, {now}),
@@ -1884,6 +1889,10 @@ export function buildFromProject(projectDir, now = new Date()) {
     designDrawer: loadDrawer(projectDir),
     keywordTriage: null,
     titles,
+    pairMaps,
+    relatedDone: afterPublishDone,
+    packages,
+    shortsLinkTraffic,
     transformSheets: loadedSheets.map((t) => ({sheetId: sheetIdOf(t), sourceVideoId: t.sourceVideoId, topic: t.topic, status: t.status, stage: sheetStage(t), resultsCount: (t.results || []).length, format: t.format, borrowedCount: (t.borrowed || []).length + (t.references || []).length, rejectedCount: (t.rejected || []).length, audienceBridge: t.audienceBridge || null, seriesPremise: t.seriesPremise || null})),
   };
 }
@@ -2182,6 +2191,8 @@ const DIET_MAX = Object.freeze({
   shortText: 24, // allow-literal: 12/17 입력지 다이어트 말줄임 상한
   midText: 38, // allow-literal: 12/17 입력지 다이어트 말줄임 상한
   longText: 64, // allow-literal: 12/17 입력지 다이어트 말줄임 상한
+  pairLongTitle: 14, // allow-literal: 12/17 묶음 3 짝 롱폼 제목 말줄임 상한
+  linkTrafficTop: 3, // allow-literal: 12/17 묶음 3 쇼츠 링크 유입 상위 롱폼 상한
 });
 
 export function checkPlanningInputSize(markdown = '') {
@@ -2218,6 +2229,10 @@ export function renderDietNextEpisodeInput(input = {}) {
     pitchLog = null,
     reviews = [],
     narrationFixPairs = [],
+    pairMaps = null,
+    relatedDone = {},
+    packages = [],
+    shortsLinkTraffic = null,
   } = input;
 
   const out = [
@@ -2359,6 +2374,7 @@ export function renderDietNextEpisodeInput(input = {}) {
 
   // 3. 롱폼·쇼츠 연결 후보
   out.push('## 3. 롱폼·쇼츠 연결 후보');
+  const pkgByVideoId = new Map((packages || []).filter((p) => p?.videoId).map((p) => [p.videoId, p]));
   const studioRows = Object.entries(studio?.periods?.['4_weeks']?.videos || {})
     .filter(([, v]) => v?.stayedToWatchPercent != null)
     .sort((a, b) => (b[1].views ?? 0) - (a[1].views ?? 0))
@@ -2366,12 +2382,32 @@ export function renderDietNextEpisodeInput(input = {}) {
   if (studioRows.length) {
     for (const [id, v] of studioRows) {
       const promote = Number(v.stayedToWatchPercent) >= SHORTS_PROMOTE_STAYED_PCT ? ' → 롱폼 역승격 후보' : '';
-      out.push(`- 「${cut(titles?.[id] || id, DIET_MAX.shortText)}」 계속 시청함 ${v.stayedToWatchPercent}% (조회 ${show(v.views)}, 길이 ${show(v.durationSec, '초')})${promote}`);
+      const longId = pairMaps?.longByShort?.get?.(id) || null;
+      let pairText = ' · 짝 롱폼 없음';
+      if (longId) {
+        const ep = pkgByVideoId.get(id)?.ep;
+        const status = ep && relatedDone?.[`EP${ep}-shorts:related`] ? '연결됨' : '안 됨';
+        pairText = ` · 짝 롱폼 「${cut(titles?.[longId] || longId, DIET_MAX.pairLongTitle)}」(${status})`;
+      }
+      out.push(`- 「${cut(titles?.[id] || id, DIET_MAX.shortText)}」 계속 시청함 ${v.stayedToWatchPercent}% (조회 ${show(v.views)}, 길이 ${show(v.durationSec, '초')})${promote}${pairText}`);
     }
   } else {
     out.push('- 스튜디오 표 수집 전');
   }
-  out.push('짝 영상 번호·열린 고리 칸은 묶음 3에서 붙인다.');
+  const trafficVideos = shortsLinkTraffic?.videos || shortsLinkTraffic || {};
+  const trafficEntries = Object.entries(trafficVideos).filter(([, entry]) => typeof entry?.total === 'number');
+  if (trafficEntries.length) {
+    const totalViews = trafficEntries.reduce((acc, [, entry]) => acc + entry.total, 0);
+    const topParts = trafficEntries
+      .filter(([, entry]) => entry.total > 0)
+      .sort((a, b) => b[1].total - a[1].total)
+      .slice(0, DIET_MAX.linkTrafficTop)
+      .map(([longId, entry]) => `「${cut(titles?.[longId] || longId, DIET_MAX.pairLongTitle)}」 ${entry.total}회`);
+    const detail = topParts.length ? ` · ${topParts.join(', ')}` : '';
+    out.push(`- 쇼츠 링크로 롱폼에 온 조회(롱폼 단위, 쇼츠별 구분 불가): 합계 ${totalViews}회${detail}`);
+  } else {
+    out.push('- 쇼츠 링크로 롱폼에 온 조회(롱폼 단위, 쇼츠별 구분 불가): 수집 전');
+  }
   out.push('');
 
   // 4. 겹침 막기

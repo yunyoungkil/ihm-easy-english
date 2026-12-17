@@ -952,3 +952,56 @@ test('12/17 다이어트 기획 입력(renderDietNextEpisodeInput): 5개 절만 
     rmSync(tmpDir, {recursive: true, force: true});
   }
 });
+
+test('묶음 3: 3절에서 스튜디오 쇼츠마다 짝 롱폼(연결됨/안 됨/없음)과 쇼츠 링크 유입 합계·상위 3편을 표시한다', async () => {
+  const {renderDietNextEpisodeInput, checkPlanningInputSize} = await import('../next-episode-input.mjs');
+  const rendered = renderDietNextEpisodeInput({
+    generatedAt: '2026-12-20T01:00:00Z',
+    studio: {
+      periods: {
+        '4_weeks': {
+          videos: {
+            S1: {stayedToWatchPercent: 51.2, views: 3200, durationSec: 36},
+            S2: {stayedToWatchPercent: 40.0, views: 1500, durationSec: 31},
+            S3: {stayedToWatchPercent: 35.0, views: 900, durationSec: 28},
+          },
+        },
+      },
+    },
+    titles: {
+      S1: '연결된 쇼츠',
+      S2: '미연결 쇼츠',
+      S3: '짝 없는 쇼츠',
+      L1: '첫 번째 롱폼 본편',
+      L2: '두 번째 롱폼 본편',
+      L3: '세 번째 롱폼 본편',
+      L4: '네 번째 롱폼 본편',
+    },
+    packages: [
+      {folder: 'ep39-shorts-a', videoId: 'S1', kind: 'shorts', ep: '39'},
+      {folder: 'ep40-shorts-b', videoId: 'S2', kind: 'shorts', ep: '40'},
+    ],
+    pairMaps: {
+      longByShort: new Map([['S1', 'L1'], ['S2', 'L2']]),
+      shortsByLong: new Map(),
+      openLoopByShort: new Map(),
+    },
+    relatedDone: {'EP39-shorts:related': '2026-12-18T00:00:00Z'},
+    shortsLinkTraffic: {
+      videos: {
+        L1: {total: 10},
+        L2: {total: 25},
+        L3: {total: 5},
+        L4: {total: 2},
+      },
+    },
+  });
+
+  assert.match(rendered, /「연결된 쇼츠」.*→ 롱폼 역승격 후보 · 짝 롱폼 「첫 번째 롱폼 본편」\(연결됨\)/);
+  assert.match(rendered, /「미연결 쇼츠」.*· 짝 롱폼 「두 번째 롱폼 본편」\(안 됨\)/);
+  assert.match(rendered, /「짝 없는 쇼츠」.*· 짝 롱폼 없음/);
+  assert.match(rendered, /- 쇼츠 링크로 롱폼에 온 조회\(롱폼 단위, 쇼츠별 구분 불가\): 합계 42회 · 「두 번째 롱폼 본편」 25회, 「첫 번째 롱폼 본편」 10회, 「세 번째 롱폼 본편」 5회/);
+  assert.doesNotMatch(rendered, /네 번째 롱폼 본편/);
+  assert.doesNotMatch(rendered, /묶음 3에서 붙인다/);
+  assert.equal(checkPlanningInputSize(rendered).ok, true);
+});

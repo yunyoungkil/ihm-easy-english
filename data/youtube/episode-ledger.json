@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T16:08:45.703Z",
+  "generatedAt": "2026-12-17T12:08:01.658Z",
   "note": "공개한 영상 한 편 = 한 줄. 넣은 재료(비교 시트·기획 근거·디자인 서랍), 공개 후 7일 결과, 공식 4축 단계별 진단(롱폼: 노출·클릭률·시청비율·구독 / 쇼츠: 조회·초반 훅·시청비율·구독)과 구 기획 분리 꼬리표를 기록한다. 찾을 수 없는 칸은 \"기록 없음\"이고 짐작으로 채우지 않는다. 매일 새벽 루프가 만든다(손으로 고치지 않는다).",
   "stageBaselines": {
     "LONGFORM": {
@@ -149,6 +149,13 @@
         "disagree": false,
         "unified": "일부 막힘"
       },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
+      },
       "reason": "기록 없음",
       "legacyPlan": true,
       "diagnosis": {
@@ -209,6 +216,13 @@
         "twoAxis": "기록 없음",
         "disagree": false,
         "unified": "전반 양호"
+      },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
       },
       "reason": "기록 없음",
       "legacyPlan": true,
@@ -271,6 +285,13 @@
         "disagree": false,
         "unified": "재검토"
       },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
+      },
       "reason": "기록 없음",
       "legacyPlan": true,
       "diagnosis": {
@@ -331,6 +352,13 @@
         "twoAxis": "기록 없음",
         "disagree": false,
         "unified": "전반 양호"
+      },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
       },
       "reason": "기록 없음",
       "legacyPlan": true,
@@ -393,6 +421,13 @@
         "disagree": false,
         "unified": "표본 작음"
       },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
+      },
       "reason": "기록 없음",
       "legacyPlan": true,
       "diagnosis": {
@@ -453,6 +488,13 @@
         "twoAxis": "기록 없음",
         "disagree": false,
         "unified": "표본 작음"
+      },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
       },
       "reason": "기록 없음",
       "legacyPlan": true,
@@ -515,6 +557,13 @@
         "disagree": false,
         "unified": "표본 작음"
       },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
+      },
       "reason": "기록 없음",
       "legacyPlan": true,
       "diagnosis": {
@@ -575,6 +624,13 @@
         "twoAxis": "기록 없음",
         "disagree": false,
         "unified": "전반 양호"
+      },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
       },
       "reason": "기록 없음",
       "legacyPlan": true,
@@ -637,6 +693,13 @@
         "disagree": false,
         "unified": "전반 양호"
       },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
+      },
       "reason": "기록 없음",
       "legacyPlan": true,
       "diagnosis": {
@@ -697,6 +760,13 @@
         "twoAxis": "기록 없음",
         "disagree": false,
         "unified": "일부 막힘"
+      },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
       },
       "reason": "기록 없음",
       "legacyPlan": true,
@@ -759,6 +829,13 @@
         "disagree": false,
         "unified": "전반 양호"
       },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
+      },
       "reason": "기록 없음",
       "legacyPlan": true,
       "diagnosis": {
@@ -819,6 +896,13 @@
         "twoAxis": "기록 없음",
         "disagree": false,
         "unified": "표본 작음"
+      },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
       },
       "reason": "기록 없음",
       "legacyPlan": true,
@@ -881,6 +965,13 @@
         "disagree": false,
         "unified": "전반 양호"
       },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
+      },
       "reason": "기록 없음",
       "legacyPlan": true,
       "diagnosis": {
@@ -941,6 +1032,13 @@
         "twoAxis": "기록 없음",
         "disagree": false,
         "unified": "전반 양호"
+      },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
       },
       "reason": "기록 없음",
       "legacyPlan": true,
@@ -1003,6 +1101,13 @@
         "disagree": false,
         "unified": "전반 양호"
       },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
+      },
       "reason": "기록 없음",
       "legacyPlan": true,
       "diagnosis": {
@@ -1063,6 +1168,13 @@
         "twoAxis": "기록 없음",
         "disagree": false,
         "unified": "전반 양호"
+      },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
       },
       "reason": "기록 없음",
       "legacyPlan": true,
@@ -1125,6 +1237,13 @@
         "disagree": false,
         "unified": "전반 양호"
       },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
+      },
       "reason": "기록 없음",
       "legacyPlan": true,
       "diagnosis": {
@@ -1185,6 +1304,13 @@
         "twoAxis": "기록 없음",
         "disagree": false,
         "unified": "일부 막힘"
+      },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
       },
       "reason": "기록 없음",
       "legacyPlan": true,
@@ -1247,6 +1373,13 @@
         "disagree": false,
         "unified": "전반 양호"
       },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
+      },
       "reason": "기록 없음",
       "legacyPlan": true,
       "diagnosis": {
@@ -1307,6 +1440,13 @@
         "twoAxis": "기록 없음",
         "disagree": false,
         "unified": "전반 양호"
+      },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
       },
       "reason": "기록 없음",
       "legacyPlan": true,
@@ -1369,6 +1509,13 @@
         "disagree": false,
         "unified": "재검토"
       },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
+      },
       "reason": "기록 없음",
       "legacyPlan": true,
       "diagnosis": {
@@ -1429,6 +1576,13 @@
         "twoAxis": "기록 없음",
         "disagree": false,
         "unified": "재검토"
+      },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
       },
       "reason": "기록 없음",
       "legacyPlan": true,
@@ -1491,6 +1645,13 @@
         "disagree": false,
         "unified": "일부 막힘"
       },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
+      },
       "reason": "기록 없음",
       "legacyPlan": true,
       "diagnosis": {
@@ -1551,6 +1712,13 @@
         "twoAxis": "기록 없음",
         "disagree": false,
         "unified": "전반 양호"
+      },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
       },
       "reason": "기록 없음",
       "legacyPlan": true,
@@ -1613,6 +1781,13 @@
         "disagree": false,
         "unified": "재검토"
       },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
+      },
       "reason": "기록 없음",
       "legacyPlan": true,
       "diagnosis": {
@@ -1673,6 +1848,13 @@
         "twoAxis": "기록 없음",
         "disagree": false,
         "unified": "재검토"
+      },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
       },
       "reason": "기록 없음",
       "legacyPlan": true,
@@ -1735,6 +1917,13 @@
         "disagree": false,
         "unified": "전반 양호"
       },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
+      },
       "reason": "기록 없음",
       "legacyPlan": true,
       "diagnosis": {
@@ -1795,6 +1984,13 @@
         "twoAxis": "기록 없음",
         "disagree": false,
         "unified": "일부 막힘"
+      },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
       },
       "reason": "기록 없음",
       "legacyPlan": true,
@@ -1857,6 +2053,13 @@
         "disagree": false,
         "unified": "재검토"
       },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
+      },
       "reason": "기록 없음",
       "legacyPlan": true,
       "diagnosis": {
@@ -1917,6 +2120,13 @@
         "twoAxis": "기록 없음",
         "disagree": false,
         "unified": "일부 막힘"
+      },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
       },
       "reason": "기록 없음",
       "legacyPlan": true,
@@ -1979,6 +2189,13 @@
         "disagree": false,
         "unified": "표본 작음"
       },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
+      },
       "reason": "기록 없음",
       "legacyPlan": true,
       "diagnosis": {
@@ -2039,6 +2256,13 @@
         "twoAxis": "기록 없음",
         "disagree": false,
         "unified": "재검토"
+      },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
       },
       "reason": "기록 없음",
       "legacyPlan": true,
@@ -2101,6 +2325,11 @@
         "disagree": false,
         "unified": "표본 작음"
       },
+      "pair": {
+        "role": "longform",
+        "shorts": [],
+        "shortsLinkViewsTotal": 0
+      },
       "reason": "기록 없음",
       "legacyPlan": true,
       "diagnosis": {
@@ -2161,6 +2390,11 @@
         "twoAxis": "기록 없음",
         "disagree": false,
         "unified": "표본 작음"
+      },
+      "pair": {
+        "role": "longform",
+        "shorts": [],
+        "shortsLinkViewsTotal": 0
       },
       "reason": "기록 없음",
       "legacyPlan": true,
@@ -2223,6 +2457,11 @@
         "disagree": false,
         "unified": "일부 막힘"
       },
+      "pair": {
+        "role": "longform",
+        "shorts": [],
+        "shortsLinkViewsTotal": 11
+      },
       "reason": "기록 없음",
       "legacyPlan": true,
       "diagnosis": {
@@ -2283,6 +2522,11 @@
         "twoAxis": "기록 없음",
         "disagree": false,
         "unified": "표본 작음"
+      },
+      "pair": {
+        "role": "longform",
+        "shorts": [],
+        "shortsLinkViewsTotal": 4
       },
       "reason": "기록 없음",
       "legacyPlan": true,
@@ -2345,6 +2589,11 @@
         "disagree": false,
         "unified": "표본 작음"
       },
+      "pair": {
+        "role": "longform",
+        "shorts": [],
+        "shortsLinkViewsTotal": 0
+      },
       "reason": "기록 없음",
       "legacyPlan": true,
       "diagnosis": {
@@ -2405,6 +2654,13 @@
         "twoAxis": "기록 없음",
         "disagree": false,
         "unified": "전반 양호"
+      },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
       },
       "reason": "기록 없음",
       "legacyPlan": true,
@@ -2467,6 +2723,13 @@
         "disagree": false,
         "unified": "보통"
       },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
+      },
       "reason": "기록 없음",
       "legacyPlan": true,
       "diagnosis": {
@@ -2527,6 +2790,13 @@
         "twoAxis": "기록 없음",
         "disagree": false,
         "unified": "보통"
+      },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
       },
       "reason": "기록 없음",
       "legacyPlan": true,
@@ -2589,6 +2859,13 @@
         "disagree": false,
         "unified": "보통"
       },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
+      },
       "reason": "기록 없음",
       "legacyPlan": true,
       "diagnosis": {
@@ -2649,6 +2926,13 @@
         "twoAxis": "기록 없음",
         "disagree": false,
         "unified": "보통"
+      },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
       },
       "reason": "기록 없음",
       "legacyPlan": true,
@@ -2711,6 +2995,11 @@
         "disagree": false,
         "unified": "표본 작음"
       },
+      "pair": {
+        "role": "longform",
+        "shorts": [],
+        "shortsLinkViewsTotal": 7
+      },
       "reason": "기록 없음",
       "legacyPlan": true,
       "diagnosis": {
@@ -2771,6 +3060,13 @@
         "twoAxis": "기록 없음",
         "disagree": false,
         "unified": "전반 양호"
+      },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
       },
       "reason": "기록 없음",
       "legacyPlan": true,
@@ -2833,6 +3129,13 @@
         "disagree": false,
         "unified": "전반 양호"
       },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
+      },
       "reason": "기록 없음",
       "legacyPlan": true,
       "diagnosis": {
@@ -2893,6 +3196,11 @@
         "twoAxis": "기록 없음",
         "disagree": false,
         "unified": "표본 작음"
+      },
+      "pair": {
+        "role": "longform",
+        "shorts": [],
+        "shortsLinkViewsTotal": 2
       },
       "reason": "기록 없음",
       "legacyPlan": true,
@@ -2955,6 +3263,13 @@
         "disagree": false,
         "unified": "전반 양호"
       },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
+      },
       "reason": "기록 없음",
       "legacyPlan": true,
       "diagnosis": {
@@ -3015,6 +3330,11 @@
         "twoAxis": "기록 없음",
         "disagree": false,
         "unified": "표본 작음"
+      },
+      "pair": {
+        "role": "longform",
+        "shorts": [],
+        "shortsLinkViewsTotal": 0
       },
       "reason": "기록 없음",
       "legacyPlan": true,
@@ -3077,6 +3397,11 @@
         "disagree": false,
         "unified": "표본 작음"
       },
+      "pair": {
+        "role": "longform",
+        "shorts": [],
+        "shortsLinkViewsTotal": 0
+      },
       "reason": "기록 없음",
       "legacyPlan": true,
       "diagnosis": {
@@ -3137,6 +3462,11 @@
         "twoAxis": "기록 없음",
         "disagree": false,
         "unified": "표본 작음"
+      },
+      "pair": {
+        "role": "longform",
+        "shorts": [],
+        "shortsLinkViewsTotal": 2
       },
       "reason": "기록 없음",
       "legacyPlan": true,
@@ -3199,6 +3529,13 @@
         "disagree": false,
         "unified": "일부 막힘"
       },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
+      },
       "reason": "기록 없음",
       "legacyPlan": true,
       "diagnosis": {
@@ -3259,6 +3596,13 @@
         "twoAxis": "기록 없음",
         "disagree": false,
         "unified": "일부 막힘"
+      },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
       },
       "reason": "기록 없음",
       "legacyPlan": true,
@@ -3321,6 +3665,11 @@
         "disagree": false,
         "unified": "일부 막힘"
       },
+      "pair": {
+        "role": "longform",
+        "shorts": [],
+        "shortsLinkViewsTotal": 4
+      },
       "reason": "기록 없음",
       "legacyPlan": true,
       "diagnosis": {
@@ -3381,6 +3730,13 @@
         "twoAxis": "기록 없음",
         "disagree": false,
         "unified": "전반 양호"
+      },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
       },
       "reason": "기록 없음",
       "legacyPlan": true,
@@ -3443,6 +3799,13 @@
         "disagree": false,
         "unified": "보통"
       },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
+      },
       "reason": "기록 없음",
       "legacyPlan": true,
       "diagnosis": {
@@ -3503,6 +3866,11 @@
         "twoAxis": "기록 없음",
         "disagree": false,
         "unified": "전반 양호"
+      },
+      "pair": {
+        "role": "longform",
+        "shorts": [],
+        "shortsLinkViewsTotal": 2
       },
       "reason": "기록 없음",
       "legacyPlan": true,
@@ -3565,6 +3933,13 @@
         "disagree": false,
         "unified": "전반 양호"
       },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
+      },
       "reason": "기록 없음",
       "legacyPlan": true,
       "diagnosis": {
@@ -3625,6 +4000,13 @@
         "twoAxis": "기록 없음",
         "disagree": false,
         "unified": "전반 양호"
+      },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
       },
       "reason": "기록 없음",
       "legacyPlan": true,
@@ -3687,6 +4069,13 @@
         "disagree": false,
         "unified": "전반 양호"
       },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
+      },
       "reason": "기록 없음",
       "legacyPlan": true,
       "diagnosis": {
@@ -3747,6 +4136,11 @@
         "twoAxis": "기록 없음",
         "disagree": false,
         "unified": "표본 작음"
+      },
+      "pair": {
+        "role": "longform",
+        "shorts": [],
+        "shortsLinkViewsTotal": 1
       },
       "reason": "기록 없음",
       "legacyPlan": true,
@@ -3809,6 +4203,13 @@
         "disagree": false,
         "unified": "전반 양호"
       },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
+      },
       "reason": "기록 없음",
       "legacyPlan": true,
       "diagnosis": {
@@ -3869,6 +4270,13 @@
         "twoAxis": "기록 없음",
         "disagree": false,
         "unified": "보통"
+      },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
       },
       "reason": "기록 없음",
       "legacyPlan": true,
@@ -3931,6 +4339,11 @@
         "disagree": false,
         "unified": "표본 작음"
       },
+      "pair": {
+        "role": "longform",
+        "shorts": [],
+        "shortsLinkViewsTotal": 1
+      },
       "reason": "기록 없음",
       "legacyPlan": true,
       "diagnosis": {
@@ -3992,6 +4405,13 @@
         "disagree": false,
         "unified": "보통"
       },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
+      },
       "reason": "기록 없음",
       "legacyPlan": true,
       "diagnosis": {
@@ -4052,6 +4472,13 @@
         "twoAxis": "기록 없음",
         "disagree": false,
         "unified": "전반 양호"
+      },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
       },
       "reason": "기록 없음",
       "legacyPlan": true,
@@ -4121,6 +4548,11 @@
         "disagree": false,
         "unified": "표본 작음"
       },
+      "pair": {
+        "role": "longform",
+        "shorts": [],
+        "shortsLinkViewsTotal": 0
+      },
       "reason": "기록 없음",
       "legacyPlan": true,
       "diagnosis": {
@@ -4189,6 +4621,11 @@
         "disagree": false,
         "unified": "표본 작음"
       },
+      "pair": {
+        "role": "longform",
+        "shorts": [],
+        "shortsLinkViewsTotal": 0
+      },
       "reason": "기록 없음",
       "legacyPlan": true,
       "diagnosis": {
@@ -4256,6 +4693,11 @@
         },
         "disagree": false,
         "unified": "표본 작음"
+      },
+      "pair": {
+        "role": "longform",
+        "shorts": [],
+        "shortsLinkViewsTotal": 0
       },
       "reason": "기록 없음",
       "legacyPlan": true,
@@ -4328,6 +4770,11 @@
         "disagree": false,
         "unified": "표본 작음"
       },
+      "pair": {
+        "role": "longform",
+        "shorts": [],
+        "shortsLinkViewsTotal": 0
+      },
       "reason": "기록 없음",
       "legacyPlan": true,
       "diagnosis": {
@@ -4398,6 +4845,11 @@
         },
         "disagree": false,
         "unified": "표본 작음"
+      },
+      "pair": {
+        "role": "longform",
+        "shorts": [],
+        "shortsLinkViewsTotal": 0
       },
       "reason": "기록 없음",
       "legacyPlan": true,
@@ -4470,6 +4922,11 @@
         "disagree": false,
         "unified": "일부 막힘"
       },
+      "pair": {
+        "role": "longform",
+        "shorts": [],
+        "shortsLinkViewsTotal": 0
+      },
       "reason": "기록 없음",
       "legacyPlan": true,
       "diagnosis": {
@@ -4540,6 +4997,11 @@
         },
         "disagree": false,
         "unified": "표본 작음"
+      },
+      "pair": {
+        "role": "longform",
+        "shorts": [],
+        "shortsLinkViewsTotal": 0
       },
       "reason": "기록 없음",
       "legacyPlan": true,
@@ -4612,6 +5074,11 @@
         "disagree": false,
         "unified": "일부 막힘"
       },
+      "pair": {
+        "role": "longform",
+        "shorts": [],
+        "shortsLinkViewsTotal": 0
+      },
       "reason": "기록 없음",
       "legacyPlan": true,
       "diagnosis": {
@@ -4682,6 +5149,11 @@
         },
         "disagree": false,
         "unified": "보통"
+      },
+      "pair": {
+        "role": "longform",
+        "shorts": [],
+        "shortsLinkViewsTotal": 0
       },
       "reason": "기록 없음",
       "legacyPlan": true,
@@ -4754,6 +5226,11 @@
         "disagree": false,
         "unified": "표본 작음"
       },
+      "pair": {
+        "role": "longform",
+        "shorts": [],
+        "shortsLinkViewsTotal": 0
+      },
       "reason": "기록 없음",
       "legacyPlan": true,
       "diagnosis": {
@@ -4824,6 +5301,11 @@
         },
         "disagree": false,
         "unified": "표본 작음"
+      },
+      "pair": {
+        "role": "longform",
+        "shorts": [],
+        "shortsLinkViewsTotal": 0
       },
       "reason": "기록 없음",
       "legacyPlan": true,
@@ -4896,6 +5378,11 @@
         "disagree": false,
         "unified": "표본 작음"
       },
+      "pair": {
+        "role": "longform",
+        "shorts": [],
+        "shortsLinkViewsTotal": 0
+      },
       "reason": "기록 없음",
       "legacyPlan": true,
       "diagnosis": {
@@ -4966,6 +5453,11 @@
         },
         "disagree": false,
         "unified": "표본 작음"
+      },
+      "pair": {
+        "role": "longform",
+        "shorts": [],
+        "shortsLinkViewsTotal": 0
       },
       "reason": "예측과 실제: 판단 보류(방향은 예측 하단) — 30일 예측 5~30회에 9일 만에 하단(5회)에 닿았다. 노출 70회는 진단 최소 기준(30회)은 넘지만, 채널이 작은 표본 규칙(최근 롱폼 노출 중앙값 94회, 1,000회 미만)에 해당해 신호는 참고로만 쓴다.\n클러스터 판정(Phase 3): 판단 보류 — 근거 클러스터가 \"간접 참고, 근거 약함\"이었고 노출이 70회뿐이라 검증할 수 없다.\n기획 근거 (2026-11-11 추가): 경쟁 영상 봄날영어학교 \"긴 단어를 쉽고 빠르게 읽는법\"(30.8배) → 보류, 본즈 기초 영어 \"영어 간판 읽는 법\"(14.4배) → 보류. 둘 다 같은 주제가 아닌 간접 참고였고, 노출 70회로 작은 표본 규칙에 해당한다. 시청자 고민 근거는 기록이 없다. `success-patterns.json`에 넣을 것도 없다.",
       "legacyPlan": true,
@@ -5038,6 +5530,13 @@
         "disagree": false,
         "unified": "보통"
       },
+      "pair": {
+        "role": "longform",
+        "shorts": [
+          "oMrCtSBbibc"
+        ],
+        "shortsLinkViewsTotal": 3
+      },
       "reason": "예측과 실제: 틀림 (가설) — 예측(중앙값 대비 4.0~6.5배)과 달리 7일 조회수는 11회로 LONGFORM 중앙값(6회, n=28) 대비 1.83배(상위 25% 경계), 듣기형 롱폼 3편(EP22·EP23·EP24) 중앙값(7회) 대비 1.57배에 그쳤다. 7일 노출이 294회(첫날 194회)로 LONGFORM 노출 중앙값(45회) 대비 6.53배 높았으나, 클릭률과 시청 지속 시간이 뒷받침되지 않았다.\n배수 (LONGFORM 기준선 대비, `baselines.json`):\n7일 조회수 11회: 중앙값 6회(n=28) 대비 1.83배 (노출 294회 < 1,000회 작은 표본 — 참고용 가설)",
       "legacyPlan": true,
       "diagnosis": {
@@ -5108,6 +5607,13 @@
         },
         "disagree": false,
         "unified": "일부 막힘"
+      },
+      "pair": {
+        "role": "shorts",
+        "longform": "--Ajwp-UvIk",
+        "openLoop": "기록 없음",
+        "related": "연결됨",
+        "longformLinkViews14d": 3
       },
       "reason": "예측과 실제: **시험 기준(7일 500회) 달성 (가설)** — 65일 공백 후 재개 첫 쇼츠로 676회를 기록해 500회 문턱을 넘겼다. 다만 SHORTS 기준선(`baselines.json`) 대비 조회수는 중앙값 1,141회(n=51)의 **0.59배**(하단), 평균 시청 시간은 31초(중앙값 30초, n=26)로 **1.03배**(평소 수준), 계속 시청함은 37.28%(중앙값 36.33%, n=4)로 **+0.95%p**(평소 수준, 소표본 가설), 구독 +1명(중앙값 1명 동일)이다.\n확정 vs 가설:\n확정(2편 이상에서 확인): 없음",
       "legacyPlan": true,
@@ -5180,6 +5686,13 @@
         "disagree": false,
         "unified": "표본 작음"
       },
+      "pair": {
+        "role": "longform",
+        "shorts": [
+          "ogCglr1VNYE"
+        ],
+        "shortsLinkViewsTotal": 1
+      },
       "reason": "예측과 실제: **틀림 (가설)** — 예측(3,000~5,000회)과 달리 공개 8일 차 조회수 10회로 크게 못 미쳤다. LONGFORM 기준선(`baselines.json`) 대비 노출수 243회(중앙값 45회 대비 5.40배), 조회수 10회(중앙값 6회 대비 1.67배)였으나 **CTR 2.06%가 중앙값 4.29%(n=14) 대비 0.48배로 낮아** 포장 단계에서 막혔다(노출 243회 < 1,000회 작은 표본 가설).\n중단 규칙 점검 (`05-performance-review.md` 4절): 듣기형 롱폼 **3편 연속(EP23 CTR 2.22% · EP24 CTR 1.36% · EP25 CTR 2.06%)** 포장(CTR) 기준선(4.29%) 미달. 모두 노출 1,000회 미만의 작은 표본이므로 참고용(가설)으로 기록하되, 기존 교과서식 단어 쌍 반복 듣기 롱폼 신규 기획은 보류를 유지한다.\n클러스터 판정(Phase 3): 판단 보류 (노출 243회 작은 표본)",
       "legacyPlan": true,
       "diagnosis": {
@@ -5250,6 +5763,13 @@
         },
         "disagree": false,
         "unified": "일부 막힘"
+      },
+      "pair": {
+        "role": "shorts",
+        "longform": "8Ul_lkCkUCI",
+        "openLoop": "기록 없음",
+        "related": "연결됨",
+        "longformLinkViews14d": 1
       },
       "reason": "공식 판정(`planning-outcome.mjs`): **보통** — 7일 조회 1,286회, 같은 형식 중앙값 1,227.5회의 1배.\n예측과 실제: 기준(500회) 넘음, 조회는 평소 수준.\n세 쇼츠 비교(7일 평균 시청률): EP24 69% · **EP25 44%** · EP26 40%. 계속 시청함은 EP25 48.55% · EP26 20.53%(EP24는 기간 값 없음).",
       "legacyPlan": true,
@@ -5322,6 +5842,13 @@
         "disagree": false,
         "unified": "보통"
       },
+      "pair": {
+        "role": "longform",
+        "shorts": [
+          "OnhkMmAE5ZA"
+        ],
+        "shortsLinkViewsTotal": 0
+      },
       "reason": "공식 판정(`planning-outcome.mjs`): **보류** — 7일 조회 31회, 100회 미만이라 운과 실력을 가릴 수 없음(같은 형식 중앙값 대비 4.1배).\n예측과 실제: **판단 보류(방향은 예측대로)** — 예측 \"최근 조회 중앙값 대비 2.0~3.0배\" → 롱폼 7일 조회 중앙값 7회(30편) 대비 4.4배, 평소(최근 10편 길이 보정 5회) 대비 6.2배. 다만 조회 31회는 작은 표본이다.\n무엇이 달랐나: 조회·시청 시간·구독·노출 4개 지표가 모두 \"평소보다 확실히 높음\". 그중 **노출 1,884회가 평소(58회)의 32배로 롱폼 최고 기록**이고, 클릭률 0.74%는 평소(0.81%) 수준이다 → 늘어난 조회는 포장(눌러 보게 함)이 아니라 유튜브가 많이 보여 준 데서 나왔다.",
       "legacyPlan": true,
       "diagnosis": {
@@ -5392,6 +5919,13 @@
         },
         "disagree": false,
         "unified": "재검토"
+      },
+      "pair": {
+        "role": "shorts",
+        "longform": "UDwLERu-Tu8",
+        "openLoop": "기록 없음",
+        "related": "연결됨",
+        "longformLinkViews14d": 0
       },
       "reason": "공식 판정(`planning-outcome.mjs`): **안 통함** — 7일 조회 537회, 같은 형식 중앙값 1,272회의 0.4배.\n예측과 실제: **기준(500회)은 넘음, 평소보다는 낮음** — 500회 기준은 쇼츠 공백 뒤 첫 편들용으로 낮게 잡은 값이었고, 지금 평소(1,584회)보다 3분의 1 수준이다.\n세 쇼츠 구성 비교(7일 평균 시청률, API 평균 시청 시간 ÷ 길이):",
       "legacyPlan": true,
@@ -5522,6 +6056,13 @@
         "disagree": false,
         "unified": "전반 양호"
       },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
+      },
       "reason": "공식 판정(`planning-outcome.mjs`): **보통** — 7일 조회 1,281회, 같은 형식 중앙값 1,227.5회의 1배.\n예측과 실제: 배수 예측이 없어 맞고 틀림을 가를 수 없다. 시험 기준(우리 쇼츠 중앙값 1,141회, n=51)과 견주면 1.12배로 평소 수준이다.\n시험 변수(장면 안 움직임)와 비교: 1차 지표 계속 시청함은 평소 수준(+11.06%p, 판정 폭 16.75%p 안) → `style-experiments.md` 규칙대로 **보류**. 이 편은 소재(아는 단어 5개)·길이(72초, 이전 쇼츠 45초 안팎)·움직임이 한꺼번에 달라서 움직임 하나의 효과로 읽을 수 없다.",
       "legacyPlan": false,
       "diagnosis": {
@@ -5592,6 +6133,13 @@
         },
         "disagree": false,
         "unified": "표본 작음"
+      },
+      "pair": {
+        "role": "longform",
+        "shorts": [
+          "blowoldSorE"
+        ],
+        "shortsLinkViewsTotal": 2
       },
       "reason": "공식 판정(`planning-outcome.mjs`): **보류** — 7일 조회 7회, 100회 미만이라 운과 실력을 가릴 수 없음(같은 형식 7일 조회 중앙값 7.5회 대비 0.9배)\n기준선·평소 대비(`baseline.mjs` `judgeVideoMetrics`):\n7일 조회 7회: 평소 7회(n=10, 길이 보정) → **평소 수준** (기준선 46회 이하)",
       "legacyPlan": true,
@@ -5664,6 +6212,13 @@
         "disagree": false,
         "unified": "전반 양호"
       },
+      "pair": {
+        "role": "shorts",
+        "longform": "a4E6XlTbTW0",
+        "openLoop": "기록 없음",
+        "related": "연결됨",
+        "longformLinkViews14d": 2
+      },
       "reason": "기록 없음",
       "legacyPlan": true,
       "diagnosis": {
@@ -5734,6 +6289,13 @@
         },
         "disagree": false,
         "unified": "일부 막힘"
+      },
+      "pair": {
+        "role": "longform",
+        "shorts": [
+          "bQNoYraxFY8"
+        ],
+        "shortsLinkViewsTotal": 0
       },
       "reason": "예측과 실제: **틀림** — 예상 3,000~6,000회, 실제 7일 22회.\n클러스터 판정(Phase 3): 판단 보류\n기획 근거: 경쟁 영상 9988영어(62.89배) → 안 통함(예상 크기 근거로는), 웹 1위 헷갈리는 발음 → 보류",
       "legacyPlan": true,
@@ -5806,6 +6368,13 @@
         "disagree": false,
         "unified": "전반 양호"
       },
+      "pair": {
+        "role": "shorts",
+        "longform": "91aunP3N8mQ",
+        "openLoop": "기록 없음",
+        "related": "연결됨",
+        "longformLinkViews14d": 0
+      },
       "reason": "공식 판정: **보통** — 조회 1.07배, 평균 시청 0.97배.\n예측과 실제: 예측이 없어 가를 수 없다.\n기획 근거: 퀴즈형 vs 반전형 비교(EP24~29) → 이 편은 평소 수준, 한 편으로는 보류",
       "legacyPlan": true,
       "diagnosis": {
@@ -5877,6 +6446,13 @@
         "disagree": false,
         "unified": "일부 막힘"
       },
+      "pair": {
+        "role": "longform",
+        "shorts": [
+          "JL_yQNB7TWY"
+        ],
+        "shortsLinkViewsTotal": 1
+      },
       "reason": "예측과 실제: **예측 범위(2.0~3.5배) 부합 — 20회로 최근 롱폼 중앙값 7회 대비 2.86배(단, 작은 표본 가설)**. 노출(225회, 중앙값 50회의 4.5배)은 높았으나 CTR(1.33%, 중앙값 1.82%)과 평균 시청 시간(82초, 중앙값 117초)은 낮음.\n클러스터 판정(Phase 3): 작은 표본(노출 225회 < 1,000회) → **가설 유지**\n맞았던 가정: B vs V 입술 물리 대비 소재가 기존 짝단어 반복 롱폼 대비 초기 노출(225회)과 조회(20회)를 끌어올림.",
       "legacyPlan": true,
       "diagnosis": {
@@ -5947,6 +6523,13 @@
         },
         "disagree": false,
         "unified": "일부 막힘"
+      },
+      "pair": {
+        "role": "shorts",
+        "longform": "cW9pREzzrt0",
+        "openLoop": "기록 없음",
+        "related": "연결됨",
+        "longformLinkViews14d": 1
       },
       "reason": "공식 판정: **부진 (가설)** — 조회(0.14배)·평균 시청(0.70배)·계속 시청함(15.48%, 쇼츠 중앙값의 절반 이하) 모두 기준선 하회.\n예측과 실제: 공개 전 예측 기록이 없어 대조 불가.\n해석: 계속 시청함이 15.48%로 크게 낮아, 초반 1~2초 이탈 때문에 쇼츠 피드 확산이 초기에 멈춘 것으로 보임 — 12/12 보강: 공식 7일 숫자가 1차와 같고, 유입 경로로 피드 첫 시험 정지를 확인(원인은 가설 그대로).",
       "legacyPlan": true,
@@ -6057,6 +6640,11 @@
         },
         "disagree": false,
         "unified": "전반 양호"
+      },
+      "pair": {
+        "role": "longform",
+        "shorts": [],
+        "shortsLinkViewsTotal": 0
       },
       "reason": "예측과 실제: **맞음, 단 예측 범위를 크게 넘음(가설)** — 예측 11~44회, 실제 112회. 롱폼 최근 20편 첫 7일 조회 중앙값 5.5회 대비 약 20.4배(112 ÷ 5.5, 예측 상한 8배의 약 2.5배). 12/10 자동 정산 장부는 \"평소 7회(최근 10편, 길이 보정) 대비 약 16배, 갱신 기준 초과\"로 같은 방향이다. 다만 노출 클릭(20회)보다 노출 밖 조회(92회)가 훨씬 많아, 이 조회가 제목·썸네일 덕인지 형식 덕인지는 이 자료로 가릴 수 없다.\n클러스터 판정(Phase 3): 판단 보류 — 경쟁 배수(21.9·19.78·13.92배)는 그 채널 평소 대비라 우리 채널에 그대로 옮길 수 없다고 예측 때 적어 두었고, 이 편 하나로는 가를 수 없다.\n기획 근거: 경쟁 영상 `_VUMngGcI6U`·`4LShGRVrbuQ`·`xaTAV--wNxg` → 통함(가설, 롱폼 중앙값 대비 20.4배라 1.5배 이상이나 같은 방식 기준선이 0편이고 노출 701회로 표본이 작음) / 반대 근거 `eTPdrIDHyig` → 보류. 시청자 고민 \"백날 틀어놔도 귀가 안 뚫리는 벽\"·\"머리가 하얘짐\" → 보류(조회는 났으나 이 고민 때문인지 가릴 수 없고 댓글은 1건).",
       "legacyPlan": false,
@@ -6198,6 +6786,13 @@
         "disagree": false,
         "unified": "표본 작음"
       },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
+      },
       "reason": "공식 판정: **부진 (가설)** — 조회 19회, 쇼츠 7일 중앙값의 약 0.02배.\n예측과 실제: 공개 전 예측 기록 없음 — 대조 불가.\n원인 (확인한 사실): 쇼츠 피드가 첫 시험 노출에서 멈췄다. 피드 조회 15회로, 같은 시기 다른 쇼츠(1,122~1,199회)의 약 1/75. 채널 전체가 막힌 게 아니다(바로 뒤 EP32·EP33은 정상 배포). 바로 앞 쇼츠 EP29 짝도 피드 145회로 같은 모양이라 두 편 연속이다.",
       "legacyPlan": false,
       "diagnosis": {
@@ -6308,7 +6903,14 @@
         "disagree": false,
         "unified": "보통"
       },
-      "reason": "기록 없음",
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
+      },
+      "reason": "공식 판정: **평소 수준 (가설)** — 조회·평균 시청 시간·구독·계속 시청함 네 지표 모두 평소 판정 폭 안. 최근 3편 노출 중앙값 803회(1,000회 미만)라 모든 판정은 가설.\n예측과 실제: 공개 전 예측 기록 없음 — 대조 불가.\n확인한 사실: 쇼츠 피드가 첫날 한 번 크게 보여 주고(1,169회) 바로 멈췄다. EP27(첫날 1,161회 → 7일 1,171회)과 같은 모양이고, 쇼츠 7일 조회는 n=60에서 중앙값 1,142회·위쪽 1,298회로 폭이 좁다. 조회수만으로는 편끼리 차이가 잘 안 드러난다.",
       "legacyPlan": false,
       "diagnosis": {
         "unifiedVerdict": "보통",
@@ -6419,6 +7021,14 @@
         "disagree": false,
         "unified": "집계 전"
       },
+      "pair": {
+        "role": "longform",
+        "shorts": [
+          "YapJ3UDPz3Q",
+          "qh9CecnBP7U"
+        ],
+        "shortsLinkViewsTotal": 0
+      },
       "reason": "기록 없음",
       "legacyPlan": false,
       "diagnosis": {
@@ -6520,6 +7130,13 @@
         "twoAxis": "기록 없음",
         "disagree": false,
         "unified": "집계 전"
+      },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
       },
       "reason": "기록 없음",
       "legacyPlan": false,
@@ -6627,6 +7244,13 @@
         "disagree": false,
         "unified": "집계 전"
       },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
+      },
       "reason": "기록 없음",
       "legacyPlan": false,
       "diagnosis": {
@@ -6733,6 +7357,11 @@
         "disagree": false,
         "unified": "집계 전"
       },
+      "pair": {
+        "role": "longform",
+        "shorts": [],
+        "shortsLinkViewsTotal": 0
+      },
       "reason": "기록 없음",
       "legacyPlan": false,
       "diagnosis": {
@@ -6834,6 +7463,13 @@
         "twoAxis": "기록 없음",
         "disagree": false,
         "unified": "집계 전"
+      },
+      "pair": {
+        "role": "shorts",
+        "longform": "기록 없음",
+        "openLoop": "기록 없음",
+        "related": "짝 없음",
+        "longformLinkViews14d": "측정 전"
       },
       "reason": "기록 없음",
       "legacyPlan": false,

@@ -5057,6 +5057,58 @@
           "at": "2026-12-16T23:03:36+09:00"
         }
       ]
+    },
+    {
+      "id": "bug-20261217-1",
+      "kind": "bug",
+      "title": "브리핑 하지 말라고 했는데 끝맺음 검사가 브리핑 항목을 요구함",
+      "detail": "12/17 대표님이 '오늘 브리핑은 하지마'라고 한 첫 대화에서 report-check --stop 훅이 시작 문구·7일 추이·조사탭 요청문이 빠졌다며 답을 막고 한 번 더 돌게 함. 최근 7일 이 훅이 15번 막았고, 막을 때마다 긴 대화 전체를 다시 읽어 토큰이 듦",
+      "stageIds": [],
+      "createdAt": "2026-12-17T11:49:08+09:00",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "done",
+      "doneAt": "2026-12-17T12:29:29+09:00",
+      "evidence": "report-check.mjs isBriefingSkipRequest에 '하지 ?마·안 ?해·스킵·패스' 추가, 시험에 '오늘 브리핑은 하지마' 참 항목. node --test 2파일 # pass 68 # fail 0, npm test # pass 2059 # fail 0. 길 안내 2026-12-17-token-save-1-context-board 닫음(제미나이 검사 지적 1 채택)",
+      "route": "now",
+      "comments": [
+        {
+          "text": "대표님 첫 말에 '브리핑 하지 마/건너뛰어'가 있으면 그날 첫 대화의 브리핑 의무를 끄도록 report-check.mjs를 고치면 됨(30줄 이하 예상). 토큰 절약 방안 결정과 함께 처리",
+          "by": "AI",
+          "at": "2026-12-17T11:49:08+09:00"
+        }
+      ]
+    },
+    {
+      "id": "test-20261217-1",
+      "kind": "test",
+      "title": "세션 시작 훅·메모장 실전 10초 내 응답 확인",
+      "detail": "세션 시작 훅·메모장 실전 10초 내 응답 확인 (대상: scripts/model-gate.mjs, scripts/report-check.mjs)",
+      "stageIds": [
+        "S_REVIEW"
+      ],
+      "createdAt": "2026-12-17T11:54:43+09:00",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "source": "auto-test:session-hook",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "checkOn": "2026-12-18",
+      "route": "now",
+      "comments": [
+        {
+          "text": "실전 위험 구역(session-hook) 변경으로 자동 생성됨. 다음 정상 실행 확인 시 근거와 함께 자동 마감됩니다.",
+          "by": "AI",
+          "at": "2026-12-17T11:54:43+09:00"
+        }
+      ],
+      "autoZone": "session-hook",
+      "autoClose": {
+        "kind": "hook-run",
+        "maxElapsedSec": 10
+      }
     }
   ],
   "todoComments": {

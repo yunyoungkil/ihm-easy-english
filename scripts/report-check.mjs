@@ -111,7 +111,7 @@ export function parseHookInput(raw, {agy = false} = {}) {
 
 /** "브리핑 생략하고 …"처럼 대표님이 브리핑을 빼라고 한 요청인지. */
 export function isBriefingSkipRequest(text) {
-  return /브리핑[^\n]{0,10}(생략|건너뛰|빼고|말고|없이)|(생략|건너뛰)[^\n]{0,6}브리핑/.test(String(text || ''));
+  return /브리핑[^\n]{0,10}(생략|건너뛰|빼고|말고|없이|하지 ?마|안 ?해|스킵|패스)|(생략|건너뛰|스킵)[^\n]{0,6}브리핑/.test(String(text || ''));
 }
 
 const isIgnoredPath = (path) =>

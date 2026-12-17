@@ -7,7 +7,7 @@ import {tmpdir} from 'node:os';
 import {dirname, join, resolve} from 'node:path';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
-import {BOARD_RELAY_AGY, COMMIT_NOTE_MAX_AGE_MS, COMMIT_NOTE_NAME, IMPL_CHAT_MARKER, NEW_CHAT_MARKER, boardSignature, buildBoard, buildGuide, commitModelNotePath, decideTool, defaultReadCurrent, diagnoseUnread, findRouteCommand, findSlipInText, isFreshCommitNote, isGitCommitCommand, parseHookInput, pickCommitNoteForMessage, readActorModel, readCommitModelNote, readWithRetry, reviewSlipOfFile, runHook, writeCommitModelNote} from '../model-gate.mjs';
+import {BOARD_RELAY_AGY, COMMIT_NOTE_MAX_AGE_MS, COMMIT_NOTE_NAME, CONTEXT_NEW_CHAT_TOKENS, IMPL_CHAT_MARKER, NEW_CHAT_MARKER, boardSignature, buildBoard, buildGuide, contextLine, readClaudeContextTokens, commitModelNotePath, decideTool, defaultReadCurrent, diagnoseUnread, findRouteCommand, findSlipInText, isFreshCommitNote, isGitCommitCommand, parseHookInput, pickCommitNoteForMessage, readActorModel, readCommitModelNote, readWithRetry, reviewSlipOfFile, runHook, writeCommitModelNote} from '../model-gate.mjs';
 import {loadTiers, meetsTier} from '../model-stamp.mjs';
 import {SECTION_TITLES, SLIP_DIR, buildHandoffText, closeSlip, listSlips, readStamps, recordReview, slipStatus, stampsPathOf, writeStamp} from '../route-slip.mjs';
 import {NOTE_DIR, listNotes, openNotes, writeNote} from '../work-note.mjs';
@@ -459,6 +459,52 @@ test('buildBoard·boardSignature', () => {
   assert.equal(buildBoard({current: null, slips: [{name: 'x.md', title: 't', status: 'closed'}], tiers}), '지금 모델·강도: 아직 모름(첫 답 뒤에 보입니다)');
   assert.equal(boardSignature({current, slips: slips.slice(0, 2)}), 'gemini·neon·xhigh|2026-12-10-a.md:implemented|2026-12-11-b.md:implemented');
   assert.notEqual(boardSignature({current, slips}), boardSignature({current: {...current, effort: 'high'}, slips}));
+});
+
+// 토큰 절약 묶음 1(12/17): 대화가 20만 토큰을 넘으면 안내판이 새 대화를 권한다. 20만 미만이면 지금과 글자 하나까지 같다.
+test('안내판 대화 크기 줄·서명 띠', () => {
+  const current = {app: 'claude', family: 'opus', effort: 'xhigh'};
+  const base = buildBoard({current, slips: [], tiers});
+  assert.equal(CONTEXT_NEW_CHAT_TOKENS, 200000);
+  for (const t of [null, undefined, NaN, 0, 199999]) {
+    assert.equal(contextLine(t), null);
+    assert.equal(buildBoard({current, slips: [], tiers, contextTokens: t}), base);
+    assert.equal(boardSignature({current, slips: [], contextTokens: t}), boardSignature({current, slips: []}));
+  }
+  const over = buildBoard({current, slips: [], tiers, contextTokens: 210000});
+  assert.match(over, /^지금 모델·강도: [^\n]+\n대화 크기 약 21만 토큰 · 20만을 넘었습니다\. 지금 일을 마무리하면 새 대화를 열어 주세요/);
+  assert.equal(boardSignature({current, slips: [], contextTokens: 210000}), 'claude·opus·xhigh|ctx:2');
+  assert.equal(boardSignature({current, slips: [], contextTokens: 310000}), 'claude·opus·xhigh|ctx:3');
+});
+
+test('readClaudeContextTokens: 마지막 메인 답의 크기만 읽고 곁가지·깨진 줄은 건너뛴다', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ctx-tokens-'));
+  try {
+    const file = join(dir, 't.jsonl');
+    const usage = (a, b, c) => ({input_tokens: a, cache_creation_input_tokens: b, cache_read_input_tokens: c, output_tokens: 9});
+    writeFileSync(file, [
+      JSON.stringify({type: 'assistant', message: {usage: usage(1, 2, 3)}}),
+      JSON.stringify({type: 'assistant', message: {usage: usage(10, 1000, 200000)}}),
+      JSON.stringify({type: 'assistant', isSidechain: true, message: {usage: usage(5, 5, 5)}}),
+      '{깨진 줄',
+      JSON.stringify({type: 'user', message: {content: '다음 요청'}}),
+      '',
+    ].join('\n'), 'utf8');
+    assert.equal(readClaudeContextTokens(file), 201010);
+    // 오류·한도 때 붙는 <synthetic> 답 줄(토큰 전부 0)은 건너뛰고 직전 실제 답 크기를 읽는다
+    writeFileSync(file, [
+      JSON.stringify({type: 'assistant', message: {model: 'claude-opus-5-5', usage: usage(1, 2000, 240000)}}),
+      JSON.stringify({type: 'assistant', isApiErrorMessage: true, message: {model: '<synthetic>', usage: usage(0, 0, 0)}}),
+      '',
+    ].join('\n'), 'utf8');
+    assert.equal(readClaudeContextTokens(file), 242001);
+    writeFileSync(file, JSON.stringify({type: 'user', message: {content: 'x'}}) + '\n', 'utf8');
+    assert.equal(readClaudeContextTokens(file), null);
+    assert.equal(readClaudeContextTokens(join(dir, '없음.jsonl')), null);
+    assert.equal(readClaudeContextTokens(null), null);
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
 });
 
 test('실제 길 안내 폴더를 listSlips로 읽어도 안내판이 깨지지 않는다', () => {

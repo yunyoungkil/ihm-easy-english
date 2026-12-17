@@ -105,6 +105,12 @@ test('endsWithQuestion·isBriefingSkipRequest·buildBounce', () => {
   assert.equal(endsWithQuestion('작업했습니다.'), false);
   assert.equal(isBriefingSkipRequest('브리핑 생략하고 묶음 4 해'), true);
   assert.equal(isBriefingSkipRequest('묶음 4 해'), false);
+  // bug-20261217-1: "하지마"를 못 알아들어 끝맺음 검사가 브리핑 항목을 요구했다
+  assert.equal(isBriefingSkipRequest('지금 토큰 소모량이 정말 많은데 이유와 해결 방법 제시해줘. 오늘 브리핑은 하지마'), true);
+  assert.equal(isBriefingSkipRequest('브리핑 하지 마'), true);
+  assert.equal(isBriefingSkipRequest('오늘은 브리핑 안 해도 돼'), true);
+  assert.equal(isBriefingSkipRequest('브리핑 스킵'), true);
+  assert.equal(isBriefingSkipRequest('브리핑 해 줘'), false);
   const msg = buildBounce(['바꾼 파일'], ['briefing', 'work']);
   assert.match(msg, /^\[보고 틀 검사 · 한 번만\]/);
   assert.match(msg, /바꾼 파일/);

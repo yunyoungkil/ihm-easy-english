@@ -665,9 +665,34 @@ export function buildNoteLine(note) {
   return `넘겨받을 일 · ${note.pc} ${NOTE_AI_KO[note.ai] ?? '모름'} ${note.at} 멈춤(${note.reason}) · 쪽지 ${note.rel}${note.mustStayOnPc ? ' · 이 PC에서 이어야 함' : ''} (닫기: npm run note -- done ${note.name} --evidence="...")`;
 }
 
-export function buildBoard({current, slips, tiers, notes}) {
+// 토큰 절약 묶음 1(12/17 실측: 다시 읽기의 62%가 대화 20만 토큰을 넘은 뒤). 넘으면 안내판이 새 대화를 권한다.
+export const CONTEXT_NEW_CHAT_TOKENS = 200000; // allow-literal: 새 대화를 권하는 대화 크기(토큰)
+
+// 마지막 메인 답의 대화 크기(새 입력+캐시 쓰기+캐시 읽기). 못 읽으면 null(안내판은 그대로).
+export function readClaudeContextTokens(transcriptPath) {
+  if (isBlank(transcriptPath)) return null;
+  let lines;
+  try { lines = readTail(transcriptPath).text.split(/\r?\n/); } catch { return null; }
+  for (let i = lines.length - 1; i >= 0; i--) {
+    let e;
+    try { e = JSON.parse(lines[i]); } catch { continue; }
+    const u = e?.type === 'assistant' && !e.isSidechain ? e.message?.usage : null;
+    const total = u ? (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0) : 0;
+    if (total > 0) return total; // 오류·한도 때 붙는 <synthetic> 답 줄은 토큰이 전부 0이라 건너뛴다(12/17 제미나이 검사 지적)
+  }
+  return null;
+}
+
+export function contextLine(tokens) {
+  if (!Number.isFinite(tokens) || tokens < CONTEXT_NEW_CHAT_TOKENS) return null;
+  return `대화 크기 약 ${Math.round(tokens / 10000)}만 토큰 · ${CONTEXT_NEW_CHAT_TOKENS / 10000}만을 넘었습니다. 지금 일을 마무리하면 새 대화를 열어 주세요(길수록 부를 때마다 앞 대화를 다 다시 읽어 토큰이 많이 듭니다). AI는 이번 답 끝에 이어 갈 일을 그날 인수인계 파일에 한 줄 남긴다.`;
+}
+
+export function buildBoard({current, slips, tiers, notes, contextTokens = null}) {
   const lines = [`지금 모델·강도: ${current ? describeCurrent(current) : '아직 모름(첫 답 뒤에 보입니다)'}`];
   for (const n of Array.isArray(notes) ? notes : []) lines.push(buildNoteLine(n));
+  const ctx = contextLine(contextTokens);
+  if (ctx) lines.push(ctx);
   const waiting = (Array.isArray(slips) ? slips : []).filter((s) => WAIT_TEXT[s.status]);
   if (waiting.length === 0) return lines.join('\n');
   for (const s of waiting) {
@@ -683,12 +708,13 @@ export function buildBoard({current, slips, tiers, notes}) {
   return lines.join('\n');
 }
 
-export function boardSignature({current, slips, notes}) {
+export function boardSignature({current, slips, notes, contextTokens = null}) {
   const head = current ? `${current.app}·${current.family}·${current.effort}` : 'none';
   return [
     head,
     ...(Array.isArray(slips) ? slips : []).map((s) => `${s.name}:${s.status}`),
     ...(Array.isArray(notes) ? notes : []).map((n) => `note:${n.name}:${n.status ?? '열림'}`),
+    ...(contextLine(contextTokens) ? [`ctx:${Math.floor(contextTokens / 100000)}`] : []),
   ].join('|');
 }
 
@@ -746,10 +772,11 @@ export async function runHook(raw, {projectDir = REPO_DIR, now, readCurrent = de
       const current = safeRead(readCurrent, input, {wait: false});
       const slips = listSlips(projectDir);
       const notes = await readNotesForBoard(input, projectDir, notePush);
-      const signature = boardSignature({current, slips, notes});
+      const contextTokens = input.agy ? null : readClaudeContextTokens(input.transcriptPath);
+      const signature = boardSignature({current, slips, notes, contextTokens});
       const statePath = boardStatePath(input);
       if (readBoardSignature(statePath) === signature) return {stdout: input.agy ? '{}' : '', stderr: '', code: 0};
-      const text = buildBoard({current, slips, tiers, notes});
+      const text = buildBoard({current, slips, tiers, notes, contextTokens});
       saveBoardSignature(statePath, signature);
       if (input.agy) {
         // 제미나이 출력은 엄격 검사: metadata 칸이 있으면 주입이 통째로 무시된다(12/11 실측). injectSteps·systemMessage 하나씩만.

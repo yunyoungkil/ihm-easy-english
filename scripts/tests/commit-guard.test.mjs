@@ -728,3 +728,54 @@ test('12/15 실제 재연: 클로드 커밋 뒤 제미나이 커밋으로 쪽지
     rmSync(dir, {recursive: true, force: true});
   }
 });
+
+test('findStampProblems: 위험 아닌 길 안내의 sonnet·high 검사 도장은 통과, 위험 길 안내·글 못 읽음은 기준 미달, opus·xhigh는 둘 다 통과', () => {
+  const slipRel = 'knowledge/handoff/route-slips/2026-12-11-zz.md';
+  const makeDoc = (family, effort) => ({
+    slip: '2026-12-11-zz.md',
+    stamps: [
+      stampRow('design', 'opus', 'xhigh', 'D-1', {step: 'ready'}),
+      stampRow('implement', 'sonnet', 'high', 'I-1'),
+      stampRow('review', family, effort, 'R-1'),
+    ],
+    review: {findings: 0, design: 0, impl: 0, at: '2026-12-11T11:00:00.000Z'},
+    closed: null,
+  });
+  const slipText = (files) => `## ② 읽을 파일 · 바꿀 파일 · 건드리면 안 되는 파일\n**바꿀 파일**: ${files}\n**건드리면 안 되는 파일**: 없음\n`;
+  const readJson = (doc) => (rel) => (rel === STAMP_REL ? doc : null);
+
+  // 위험 아닌 길 안내 + sonnet·high → 문제 없음
+  assert.deepEqual(
+    findStampProblems([STAMP_REL], readJson(makeDoc('sonnet', 'high')), stampTiers, (rel) => (rel === slipRel ? slipText('`scripts/ai-usage.mjs`') : null)),
+    [],
+  );
+
+  // 위험 아닌 길 안내 + sonnet·medium → 기준 미달
+  const lowEffort = findStampProblems([STAMP_REL], readJson(makeDoc('sonnet', 'medium')), stampTiers, (rel) => (rel === slipRel ? slipText('`scripts/ai-usage.mjs`') : null));
+  assert.equal(lowEffort.length, 1);
+  assert.match(lowEffort[0], /기준 미달/);
+
+  // 위험 길 안내 + sonnet·high → 기준 미달
+  const risky = findStampProblems([STAMP_REL], readJson(makeDoc('sonnet', 'high')), stampTiers, (rel) => (rel === slipRel ? slipText('`scripts/model-gate.mjs`') : null));
+  assert.equal(risky.length, 1);
+  assert.match(risky[0], /기준 미달/);
+
+  // 길 안내 글 못 읽음 + sonnet·high → 기준 미달
+  const unread = findStampProblems([STAMP_REL], readJson(makeDoc('sonnet', 'high')), stampTiers, () => null);
+  assert.equal(unread.length, 1);
+  assert.match(unread[0], /기준 미달/);
+
+  // opus·xhigh → 위험 길 안내·글 못 읽음 둘 다 문제 없음
+  assert.deepEqual(
+    findStampProblems([STAMP_REL], readJson(makeDoc('opus', 'xhigh')), stampTiers, (rel) => (rel === slipRel ? slipText('`scripts/model-gate.mjs`') : null)),
+    [],
+  );
+  assert.deepEqual(
+    findStampProblems([STAMP_REL], readJson(makeDoc('opus', 'xhigh')), stampTiers, () => null),
+    [],
+  );
+
+  // preCommit 호출부에서 findStampProblems에 4번째 인자(길 안내 읽기 함수)를 넘긴다
+  const guardSrc = readFileSync(new URL('../commit-guard.mjs', import.meta.url), 'utf8');
+  assert.match(guardSrc, /findStampProblems\(stagedAcmr,\s*readCommittedJson,\s*tiers,\s*readSlipForStamp\)/);
+});

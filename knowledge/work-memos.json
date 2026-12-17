@@ -5109,6 +5109,30 @@
         "kind": "hook-run",
         "maxElapsedSec": 10
       }
+    },
+    {
+      "id": "bug-20261217-2",
+      "kind": "bug",
+      "title": "길 안내 ② '건드리면 안 되는 파일' 줄 아래 설명에 적은 경로까지 금지로 읽혀 구현 일꾼 쓰기가 막힘",
+      "detail": "12/17 묶음 2 ㉠: '만들 내용' 설명을 금지 줄 아래에 두자 pickChangeableFiles가 바꿀 파일 4개를 금지로 빼서 제미나이 일꾼이 아무것도 못 고치고 멈춤(2.5분 헛돎). forbiddenMatchers가 금지 줄부터 절 끝까지 모든 백틱 경로를 금지로 봄",
+      "stageIds": [
+        "S_REVIEW"
+      ],
+      "createdAt": "2026-12-17T13:05:15+09:00",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "ready 때 바꿀 파일 중 금지 목록에 빠진 것이 있으면 알려 주거나, 금지 줄은 그 줄 하나만 읽게 고치는 안(작은 수정). 다음 대화에서 묶음 2 ㉡과 함께 처리",
+          "by": "AI",
+          "at": "2026-12-17T13:05:15+09:00"
+        }
+      ]
     }
   ],
   "todoComments": {
@@ -7431,6 +7455,22 @@
       "memoId": "",
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5"
+    },
+    {
+      "id": "time-20261217-1",
+      "task": "토큰 절약 묶음 2 (2-1~2-7)",
+      "estimateMin": [
+        90,
+        180
+      ],
+      "startedAt": "2026-12-17T12:58:43+09:00",
+      "endedAt": "2026-12-17T13:32:11+09:00",
+      "actualMin": 33,
+      "memoId": "",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
     }
   ],
   "ideaComments": {

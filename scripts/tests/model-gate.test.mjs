@@ -1165,3 +1165,83 @@ test('writeCommitModelNote·pickCommitNoteForMessage: recent에 최근 30분 안
     rmSync(dir, {recursive: true, force: true});
   }
 });
+
+// ───────── 토큰 절약 묶음 2: 위험 코드 아님(reviewLight) 문지기 + 제미나이 안내판 대화 크기 (2026-12-17) ─────────
+
+test('문지기: 위험 아닌 길 안내(② 안전 파일만)는 sonnet·high 검사 도장 허용, sonnet·medium 막음, 위험 파일 길 안내는 sonnet·high 막음', () => {
+  const dir = makeProject();
+  try {
+    const makeSectionSlip = (name, files) => {
+      const rel = `${SLIP_DIR}/${name}.md`;
+      const body = SECTION_TITLES.map((t) => (t.startsWith('②')
+        ? `## ${t}\n**바꿀 파일**: ${files}\n**건드리면 안 되는 파일**: 없음`
+        : `## ${t}\n내용`)).join('\n\n');
+      writeFileSync(join(dir, rel), `# 길 안내 한 장 · 시험\n\n${body}\n`);
+      const abs = join(dir, rel);
+      writeStamp(abs, stampOf('design', 'ready', 'D-1'));
+      writeStamp(abs, stampOf('implement', 'start', 'I-1', {family: 'sonnet', effort: 'high'}));
+      return {rel, abs};
+    };
+
+    const light = makeSectionSlip('zz-light', '`scripts/ai-usage.mjs`');
+    const risky = makeSectionSlip('zz-risky', '`scripts/model-gate.mjs`');
+    const fresh = () => ({text: `${NEW_CHAT_MARKER} — 검사 글`, compacted: false});
+    const base = {projectDir: dir, tiers, now: NOW, readFirst: fresh};
+
+    // 위험 아닌 길 안내: sonnet·high 도장(stamp + 5-2 쓰기) / sonnet·medium 막음 / opus·xhigh 도장 / 제미나이 neon·xhigh 도장
+    const lightCmd = `node scripts/route-slip.mjs stamp ${light.rel} --role=review`;
+    const okSonnet = decideTool(claudeBash(lightCmd, 'S-rev'), {...base, readCurrent: fake('claude', 'sonnet', 'high', 'S-rev')});
+    assert.equal(okSonnet.action, 'stamp');
+    assert.deepEqual([okSonnet.stamp.role, okSonnet.stamp.family, okSonnet.stamp.effort], ['review', 'sonnet', 'high']);
+    const okWrite = decideTool(claudeWrite(join(dir, SLIP_DIR, 'zz-light.review.md'), 'S-rev'), {...base, readCurrent: fake('claude', 'sonnet', 'high', 'S-rev')});
+    assert.equal(okWrite.action, 'stamp');
+
+    const medSonnet = decideTool(claudeBash(lightCmd, 'S-rev'), {...base, readCurrent: fake('claude', 'sonnet', 'medium', 'S-rev')});
+    assert.equal(medSonnet.action, 'deny');
+    assert.match(medSonnet.message, /강도를 올려 주세요/);
+
+    assert.equal(decideTool(claudeBash(lightCmd, 'S-rev'), {...base, readCurrent: fake('claude', 'opus', 'xhigh', 'S-rev')}).action, 'stamp');
+    assert.equal(decideTool(geminiRun(lightCmd, 'G-rev'), {...base, readCurrent: fake('gemini', 'neon', 'xhigh', 'G-rev')}).action, 'stamp');
+
+    // 위험 길 안내: sonnet·high 막음(Opus 안내) / opus·xhigh 도장 / 제미나이 neon·xhigh 도장
+    const riskyCmd = `node scripts/route-slip.mjs stamp ${risky.rel} --role=review`;
+    const blockedSonnet = decideTool(claudeBash(riskyCmd, 'S-rev'), {...base, readCurrent: fake('claude', 'sonnet', 'high', 'S-rev')});
+    assert.equal(blockedSonnet.action, 'deny');
+    assert.match(blockedSonnet.message, /Opus/);
+    assert.equal(decideTool(claudeBash(riskyCmd, 'S-rev'), {...base, readCurrent: fake('claude', 'opus', 'xhigh', 'S-rev')}).action, 'stamp');
+    assert.equal(decideTool(geminiRun(riskyCmd, 'G-rev'), {...base, readCurrent: fake('gemini', 'neon', 'xhigh', 'G-rev')}).action, 'stamp');
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
+});
+
+test('runHook 안내판(--agy, invocationNum: 0): 21만 토큰이면 "대화 크기 약 21만 토큰"과 서명 ctx:2, null이면 기존과 같음', async () => {
+  const dir = makeProject();
+  const artNull = mkdtempSync(join(tmpdir(), 'mg-ctx-null-'));
+  const artOver = mkdtempSync(join(tmpdir(), 'mg-ctx-over-'));
+  try {
+    const gemRaw = (art, id) => JSON.stringify({
+      hookEventName: 'PreInvocation', conversationId: id, transcriptPath: 'g.jsonl',
+      artifactDirectoryPath: art, invocationNum: 0,
+    });
+    const baseOpts = {projectDir: dir, board: true, readCurrent: fake('gemini', 'neon', 'xhigh', 'G-ctx')};
+
+    const resNull = await runHook(gemRaw(artNull, 'G-ctx-null'), {...baseOpts, readGeminiContext: () => null});
+    assert.equal(resNull.code, 0);
+    const msgNull = JSON.parse(resNull.stdout).injectSteps[0].systemMessage.systemMessage;
+    assert.ok(!msgNull.includes('대화 크기 약'));
+    const sigNull = JSON.parse(readFileSync(join(artNull, 'scratch', '.model-board.json'), 'utf8')).signature;
+    assert.ok(!sigNull.includes('ctx:'));
+
+    const resOver = await runHook(gemRaw(artOver, 'G-ctx-over'), {...baseOpts, readGeminiContext: () => 210000});
+    assert.equal(resOver.code, 0);
+    const msgOver = JSON.parse(resOver.stdout).injectSteps[0].systemMessage.systemMessage;
+    assert.match(msgOver, /대화 크기 약 21만 토큰/);
+    const sigOver = JSON.parse(readFileSync(join(artOver, 'scratch', '.model-board.json'), 'utf8')).signature;
+    assert.ok(sigOver.includes('|ctx:2'));
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+    rmSync(artNull, {recursive: true, force: true});
+    rmSync(artOver, {recursive: true, force: true});
+  }
+});

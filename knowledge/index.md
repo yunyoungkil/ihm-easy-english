@@ -17,6 +17,8 @@
 ## 운영 · 제작 · 기준 1장 모음
 
 - [비교 시트 지침](playbooks/comparison-sheet-playbook.md) — 비교 시트·썸네일·제목·컷 계획 절차와 코드 검사 ([쇼츠 2안 설계서](playbooks/2026-11-16-shorts-2an-design-spec.md), [틀어 놓고 듣는 롱폼 설계서](playbooks/2026-11-25-listen-longform-design.md))
+- [제작 때 읽는 공용 기억](playbooks/production-memory.md) — 영상·대본·음성·그림·썸네일·화면 연출 기억(공용 기억에서 2026-12-17 옮김, 제작 시작 때 읽기)
+- [클로드 메인 분업 상세 절차](playbooks/model-split.md) — CLAUDE.md 첫 절의 원문(길 안내·두 통·검사 띄우기, 2026-12-17 옮김)
 - [규칙의 세 층](rule-tiers.md) — 불변 · 기본값 · 실험 변수 분류 요약 ([전체 초안](rule-tiers-full-draft.md))
 - [스타일 실험 기록](style-experiments.md) — 편별 시험 변수와 7일 결과 누적표
 - [대표님 말하기 결 카드 (나레이션 참고 1장)](creator-voice-card.md) — 담백한 입말 예시 짝(정예 취향 닻, 강제 공식 금지)

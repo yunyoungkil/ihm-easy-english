@@ -943,6 +943,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     refsAndRules: [
       {path: 'AGENTS.md', label: '공통 운영 지도 (190줄 상한)'},
       {path: 'knowledge/index.md', label: '지식 전체 목차'},
+      {path: 'knowledge/playbooks/model-split.md', label: '클로드 메인 분업 상세 절차(CLAUDE.md에서 옮김)'},
     ],
     scripts: [
       {path: 'scripts/commit-guard.mjs', label: '저장 전 안전 검사'},

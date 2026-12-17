@@ -9,8 +9,9 @@ import {hostname, tmpdir} from 'node:os';
 import {basename, dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {removeFileSync} from './fs-safe.mjs';
+import {readGeminiContextTokens} from './gemini-context.mjs';
 import {describeCurrent, effortRank, geminiTranscriptPath, loadTiers, meetsTier, normalizeModel, readClaudeCurrent, readFirstUserText, readGeminiCurrent, readTail} from './model-stamp.mjs';
-import {SLIP_DIR, buildHandoffText, checkSlipFilled, implRelOf, listSlips, pickChangeableFiles, readStamps, resolveSlip, slipStatus, writeStamp} from './route-slip.mjs';
+import {SLIP_DIR, buildHandoffText, checkSlipFilled, implRelOf, listSlips, pickChangeableFiles, readStamps, resolveSlip, reviewTierRoleOf, slipStatus, writeStamp} from './route-slip.mjs';
 
 const REPO_DIR = dirname(dirname(fileURLToPath(import.meta.url)));
 const isBlank = (v) => typeof v !== 'string' || v.trim() === '';
@@ -459,6 +460,16 @@ export function reviewSlipOfFile(filePath, projectDir = REPO_DIR) {
   return hit ? resolve(hit) : null;
 }
 
+function reviewRoleForSlip(slipPath, tierTable) {
+  if (!tierTable?.roles?.reviewLight) return 'review';
+  try {
+    const role = reviewTierRoleOf(readFileSync(slipPath, 'utf8'));
+    return tierTable.roles[role] ? role : 'review';
+  } catch {
+    return 'review';
+  }
+}
+
 // 검사 도장을 찍기 전 대화 조건: 설계·구현한 대화가 아니고, 검사 글로 시작한 새 대화여야 한다. 막을 글(없으면 null).
 function reviewSessionProblem({doc, session, input, readFirst, slipRel, current, tierTable}) {
   const used = doc.stamps.filter((s) => (s.role === 'design' || s.role === 'implement') && !isBlank(s.session)).map((s) => s.session);
@@ -528,9 +539,10 @@ export function decideTool(input, {projectDir = REPO_DIR, tiers, now, readCurren
         if (input.subagent) {
           return {action: 'deny', message: `검사 결과 파일은 보조 에이전트(${input.subagent.type || '이름 모름'}) 안에서 쓸 수 없습니다. 이 쓰기가 검사 도장이 되는데, 보조 에이전트의 도구도 훅에는 부른 대화의 모델로 보여 도장이 거짓이 됩니다. 검사 대화(메인)에서 직접 쓰세요.`};
         }
+        const reviewRole = reviewRoleForSlip(slipPath, tierTable);
         const current = safeRead(readCurrent, input);
-        const check = meetsTier(tierTable, 'review', current);
-        if (!check.ok) return guide('review', current, check);
+        const check = meetsTier(tierTable, reviewRole, current);
+        if (!check.ok) return guide(reviewRole, current, check);
         const session = current.session ?? input.session;
         if (!isBlank(session) && doc.stamps.some((s) => s.role === 'review' && s.session === session)) return pass; // 이 대화는 이미 검사 도장이 있다
         const problem = reviewSessionProblem({doc, session, input, readFirst, slipRel: `${SLIP_DIR}/${basename(slipPath)}`, current, tierTable});
@@ -611,9 +623,10 @@ export function decideTool(input, {projectDir = REPO_DIR, tiers, now, readCurren
       if (!slipPath) return pass; // 길 안내가 없으면 명령이 알아서 실패한다
       const doc = readStamps(slipPath);
       if (slipStatus(doc) === 'design') return {action: 'deny', message: NEED_DESIGN_STAMP};
+      const tierRole = route.role === 'review' ? reviewRoleForSlip(slipPath, tierTable) : route.role;
       const current = safeRead(readCurrent, input);
-      const check = meetsTier(tierTable, route.role, current);
-      if (!check.ok) return guide(route.role, current, check);
+      const check = meetsTier(tierTable, tierRole, current);
+      if (!check.ok) return guide(tierRole, current, check);
       const session = current.session ?? input.session;
       if (route.role === 'review') {
         const problem = reviewSessionProblem({doc, session, input, readFirst, slipRel: `${SLIP_DIR}/${basename(slipPath)}`, current, tierTable});
@@ -755,7 +768,7 @@ async function readNotesForBoard(input, projectDir, notePush) {
   }
 }
 
-export async function runHook(raw, {projectDir = REPO_DIR, now, readCurrent = defaultReadCurrent, readFirst = defaultReadFirst, readActor = readActorModel, board = false, agy = false, notePush = null, recordSeen = null} = {}) {
+export async function runHook(raw, {projectDir = REPO_DIR, now, readCurrent = defaultReadCurrent, readFirst = defaultReadFirst, readActor = readActorModel, readGeminiContext = readGeminiContextTokens, board = false, agy = false, notePush = null, recordSeen = null} = {}) {
   let input = null;
   try {
     input = parseHookInput(raw);
@@ -772,7 +785,10 @@ export async function runHook(raw, {projectDir = REPO_DIR, now, readCurrent = de
       const current = safeRead(readCurrent, input, {wait: false});
       const slips = listSlips(projectDir);
       const notes = await readNotesForBoard(input, projectDir, notePush);
-      const contextTokens = input.agy ? null : readClaudeContextTokens(input.transcriptPath);
+      let contextTokens = null;
+      try {
+        contextTokens = input.agy ? readGeminiContext(input.conversationId) : readClaudeContextTokens(input.transcriptPath);
+      } catch { contextTokens = null; }
       const signature = boardSignature({current, slips, notes, contextTokens});
       const statePath = boardStatePath(input);
       if (readBoardSignature(statePath) === signature) return {stdout: input.agy ? '{}' : '', stderr: '', code: 0};

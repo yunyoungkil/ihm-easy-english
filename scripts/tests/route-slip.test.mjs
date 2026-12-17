@@ -6,7 +6,7 @@ import {basename, dirname, join, resolve} from 'node:path';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {loadTiers} from '../model-stamp.mjs';
-import {NO_REVIEW_MAX_LINES, RISK_PATH_RES, SECTION_TITLES, buildHandoffText, buildReport, checkSlipFilled, closeSlip, createSlip, extractFromMap, implRelOf, isCodePath, isEpisodeScriptPath, isRiskPath, isTestPath, listSlips, measureSlipChange, pickChangeableFiles, readStamps, recordReview, runCli, slipStatus, writeStamp} from '../route-slip.mjs';
+import {NO_REVIEW_MAX_LINES, RISK_PATH_RES, SECTION_TITLES, buildHandoffText, buildReport, checkSlipFilled, closeSlip, createSlip, extractFromMap, implRelOf, isCodePath, isEpisodeScriptPath, isRiskPath, isTestPath, listSlips, measureSlipChange, pickChangeableFiles, readStamps, recordReview, reviewTierRoleOf, runCli, slipStatus, writeStamp} from '../route-slip.mjs';
 
 const repoDir = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const tiers = loadTiers(repoDir);
@@ -407,4 +407,21 @@ test('measureSlipChange: 편 폴더 그림·시트 스크립트(videos/<편>/scr
   assert.deepEqual(res.codeFiles, ['scripts/route-slip.mjs']);
   assert.equal(isEpisodeScriptPath('videos/ep44-longform-tense-ptk/scripts/build-sheet.mjs'), true);
   assert.equal(isEpisodeScriptPath('scripts/videos/x.mjs'), false);
+});
+
+test('reviewTierRoleOf: ② 비었음·위험 파일 포함 → review, 안전 파일만 → reviewLight', () => {
+  const slipWith = (files) => [
+    '# 길 안내 한 장 · 시험', '',
+    '## ② 읽을 파일 · 바꿀 파일 · 건드리면 안 되는 파일',
+    files ? `**바꿀 파일**: ${files}` : '내용 없음',
+    '**건드리면 안 되는 파일**: 없음', '',
+  ].join('\n');
+
+  assert.equal(reviewTierRoleOf(''), 'review');
+  assert.equal(reviewTierRoleOf(null), 'review');
+  assert.equal(reviewTierRoleOf(slipWith('')), 'review');
+  assert.equal(reviewTierRoleOf(slipWith('없음')), 'review');
+  assert.equal(reviewTierRoleOf(slipWith('`scripts/model-gate.mjs`, `scripts/ai-usage.mjs`')), 'review');
+  assert.equal(reviewTierRoleOf(slipWith('`scripts/ai-usage.mjs`')), 'reviewLight');
+  assert.equal(reviewTierRoleOf(slipWith('`scripts/ai-usage.mjs`, `scripts/tests/ai-usage.test.mjs`')), 'reviewLight');
 });

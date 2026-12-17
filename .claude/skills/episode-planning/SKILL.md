@@ -7,6 +7,7 @@ description: 이해하면 쉬운영어 채널의 기획·성장 통합 워크플
 
 이 스킬은 "막힌 곳 풀기 → 영상 한 편 기획 → 쇼츠·연결 → 업로드 전 점검 → 성과 리뷰"를 한 바퀴로 돌리고, 리뷰 결과를 다음 바퀴의 소재 근거로 되먹입니다.
 기술적 제작(TTS 생성, whisper 추출, HyperFrames 구현, 렌더링)은 `knowledge/VIDEO_WORKFLOW.md`와 `hyperframes` 스킬로 연계됩니다.
+기획·시트·대본·음성·그림·썸네일·컷 일을 시작하기 전에 제작 기억 `knowledge/playbooks/production-memory.md`를 먼저 읽습니다(2026-12-17 공용 기억에서 옮김).
 2026-11-06에 `channel-growth` 스킬을 이 스킬에 합쳤습니다. 성장 점검 요청도 이 스킬로 처리합니다.
 
 ---

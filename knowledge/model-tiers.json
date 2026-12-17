@@ -1,16 +1,17 @@
 {
   "version": 1,
-  "updated": "2026-12-11",
+  "updated": "2026-12-17",
   "note": "설계·구현·검사별 모델·강도 기준(최소값). 대표님 12/11 승인, 논의 2026-12-11-plan-ai-parity-takeover 묶음 8-1. 맥스는 기본값이 아니라 올리는 조건이다.",
   "effortOrder": ["low", "medium", "high", "xhigh", "max"],
   "roles": {
     "design": {"label": "설계", "claude": {"families": ["opus"], "minEffort": "xhigh"}, "gemini": {"families": ["neon"], "minEffort": "xhigh"}},
     "implement": {"label": "구현", "claude": {"families": ["sonnet", "opus"], "minEffort": "high"}, "gemini": {"families": ["hydrogen", "neon"], "minEffort": "high"}},
-    "review": {"label": "검사", "claude": {"families": ["opus"], "minEffort": "xhigh"}, "gemini": {"families": ["neon"], "minEffort": "xhigh"}, "newSession": true}
+    "review": {"label": "검사", "claude": {"families": ["opus"], "minEffort": "xhigh"}, "gemini": {"families": ["neon"], "minEffort": "xhigh"}, "newSession": true},
+    "reviewLight": {"label": "검사(위험 코드 아님)", "claude": {"families": ["sonnet", "opus"], "minEffort": "high"}, "gemini": {"families": ["neon"], "minEffort": "xhigh"}, "newSession": true}
   },
   "reviewer": {
     "both": {"app": "gemini", "label": "제미나이 Gemini 4 Neon (XHigh)"},
-    "gemini-out": {"app": "claude", "label": "클로드 Opus 5.5 · 엑스트라 높음 (설계·구현에 안 낀 새 대화)"},
+    "gemini-out": {"app": "claude", "label": "클로드 Sonnet 5.5 · 높음 (위험 코드면 Opus 5.5 · 엑스트라 높음 · 설계·구현에 안 낀 새 대화)"},
     "claude-out": {"app": "gemini", "label": "제미나이 Gemini 4 Neon (XHigh)"}
   },
   "implementer": {

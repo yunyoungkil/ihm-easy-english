@@ -18,7 +18,7 @@ import {existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, s
 import {homedir, tmpdir} from 'node:os';
 import {basename, dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {SLIP_DIR, buildHandoffText, readStamps, recordReview, resolveSlip, slipStatus, stampsPathOf} from './route-slip.mjs';
+import {SLIP_DIR, buildHandoffText, isRiskPath, measureSlipChange, pickChangeableFiles, readStamps, recordReview, resolveSlip, slipStatus, stampsPathOf} from './route-slip.mjs';
 import {loadTiers} from './model-stamp.mjs';
 import {ensureTermsOk} from './agy-terms-watch.mjs';
 import {kstShort, parseClaudeTank, pickEngine, readAgyTank, readTanks, recordDelegationRun, updateTankCache} from './ai-split.mjs';
@@ -28,6 +28,10 @@ const REPO_DIR = dirname(dirname(fileURLToPath(import.meta.url)));
 export const REVIEW_MODEL = 'claude-opus-5-5';
 export const REVIEW_FAMILY = 'opus';
 export const REVIEW_EFFORT = 'xhigh';
+export const LIGHT_REVIEW_MODEL = 'claude-sonnet-5-5';
+export const LIGHT_REVIEW_FAMILY = 'sonnet';
+export const LIGHT_REVIEW_EFFORT = 'high';
+export const REVIEW_TOOLS = 'Read,Grep,Glob,Write,Edit,Bash';
 // 제미나이 길: 기준표 검사 = 제미나이 neon · xhigh
 export const GEMINI_REVIEW_MODEL = 'gemini-4-neon-xhigh';
 export const GEMINI_REVIEW_FAMILY = 'neon';
@@ -79,20 +83,72 @@ export function systemNote(reviewRel) {
   ].join(' ');
 }
 
+export function pickClaudeReviewer({files = [], codeFiles = []} = {}) {
+  const fileList = Array.isArray(files) ? files : [];
+  const codeList = Array.isArray(codeFiles) ? codeFiles : [];
+  const riskFiles = [...new Set([...fileList, ...codeList])].filter(isRiskPath);
+  const risky = fileList.length === 0 || riskFiles.length > 0;
+  if (risky) {
+    return {
+      model: REVIEW_MODEL,
+      family: REVIEW_FAMILY,
+      effort: REVIEW_EFFORT,
+      label: 'Opus 5.5 · 엑스트라 높음',
+      risky: true,
+      riskFiles,
+    };
+  }
+  return {
+    model: LIGHT_REVIEW_MODEL,
+    family: LIGHT_REVIEW_FAMILY,
+    effort: LIGHT_REVIEW_EFFORT,
+    label: 'Sonnet 5.5 · 높음',
+    risky: false,
+    riskFiles: [],
+  };
+}
+
+export function buildLightSettings() {
+  return JSON.stringify({
+    autoMemoryEnabled: false,
+    hooks: {
+      PreToolUse: [
+        {
+          matcher: 'Bash|PowerShell|Write|Edit',
+          hooks: [
+            {
+              type: 'command',
+              command: 'node "$CLAUDE_PROJECT_DIR/scripts/model-gate.mjs"',
+              timeout: 15,
+            },
+          ],
+        },
+      ],
+    },
+  });
+}
+
 export function buildReviewPrompt({slipRel, tiers}) {
   return buildHandoffText({slipRel, to: 'review', tokens: 'gemini-out', app: 'claude', tiers});
 }
 
-export function buildReviewArgs({sessionId, reviewRel}) {
+export function buildReviewArgs({sessionId, reviewRel, reviewer} = {}) {
+  const model = reviewer?.model ?? REVIEW_MODEL;
+  const effort = reviewer?.effort ?? REVIEW_EFFORT;
   return [
     '-p',
-    '--model', REVIEW_MODEL,
-    '--effort', REVIEW_EFFORT,
+    '--model', model,
+    '--effort', effort,
     '--session-id', sessionId,
     '--permission-mode', 'dontAsk',
     '--allowedTools', ...allowedTools(reviewRel),
     '--append-system-prompt', systemNote(reviewRel),
     '--output-format', 'stream-json', '--verbose',
+    '--setting-sources', 'user',
+    '--strict-mcp-config',
+    '--disable-slash-commands',
+    '--tools', REVIEW_TOOLS,
+    '--settings', buildLightSettings(),
   ];
 }
 
@@ -560,7 +616,7 @@ const optionOf = (argv, name) => argv.find((a) => a.startsWith(`--${name}=`))?.s
 export async function runReview(argv, {
   projectDir = REPO_DIR, log = console.log, spawnImpl = spawn, findExe = findClaudeExe, findAgy = defaultFindAgy,
   logDir = join(tmpdir(), 'ihm-review-runs'), readTanksImpl = readTanks, readGeminiTank = readAgyTank,
-  runCommandImpl = defaultRunCommand, now = () => new Date(), timeoutMs = null,
+  runCommandImpl = defaultRunCommand, runGit, now = () => new Date(), timeoutMs = null,
 } = {}) {
   const dryRun = argv.includes('--dry-run');
   const slipArg = argv.find((a) => !a.startsWith('--'));
@@ -604,7 +660,7 @@ export async function runReview(argv, {
     return 2;
   }
   if (override) log(`⚠ 규칙은 ${ruleEngine ? `${ENGINE_LABEL[ruleEngine]} 차례` : '기다림'} — 덮어쓰기: ${why}`);
-  const ctx = {projectDir, log, slip, slipRel, reviewRel, stampsRel, stampsDoc, tiers, implementer, tanksBefore, ruleEngine, why, dryRun, now, timeoutMs};
+  const ctx = {projectDir, log, slip, slipRel, reviewRel, stampsRel, stampsDoc, tiers, implementer, tanksBefore, ruleEngine, why, dryRun, now, timeoutMs, runGit};
   if (engine === 'gemini') return runGeminiReview({...ctx, spawnImpl, findAgy, logDir, readGeminiTank, runCommandImpl});
   return runClaudeReview({...ctx, spawnImpl, findExe, logDir});
 }
@@ -619,16 +675,23 @@ export async function defaultFindAgy({projectDir = REPO_DIR} = {}) {
   return (await import('./blog/write-tech-post.mjs')).resolveAgyExe();
 }
 
-async function runClaudeReview({projectDir, log, slip, slipRel, reviewRel, stampsRel, stampsDoc, tiers, implementer, tanksBefore, ruleEngine, why, dryRun, now, timeoutMs, spawnImpl, findExe, logDir}) {
+async function runClaudeReview({projectDir, log, slip, slipRel, reviewRel, stampsRel, stampsDoc, tiers, implementer, tanksBefore, ruleEngine, why, dryRun, now, timeoutMs, runGit, spawnImpl, findExe, logDir}) {
   const limitMs = timeoutMs ?? CLAUDE_REVIEW_TIMEOUT_MS;
   const exe = findExe();
   if (!exe) { log('클로드 프로그램을 못 찾았습니다 — CLAUDE_CLI에 claude 실행 파일 경로를 넣거나, 검사 글을 새 대화에 붙여 넣으세요(npm run route -- handoff <길 안내> --to=review).'); return 2; }
+  let files = [];
+  try { files = pickChangeableFiles(readFileSync(slip, 'utf8')); } catch { files = []; }
+  let codeFiles = [];
+  try { codeFiles = measureSlipChange({slipRel, files, runGit, projectDir}).codeFiles ?? []; } catch { codeFiles = []; }
+  const reviewer = pickClaudeReviewer({files, codeFiles});
   const sessionId = randomUUID();
   const prompt = buildReviewPrompt({slipRel, tiers});
-  const args = buildReviewArgs({sessionId, reviewRel});
-  log(`검사 대화를 띄웁니다: ${slipRel} · 클로드 Opus 5.5 · 엑스트라 높음 · 대화 번호 ${sessionId}`);
+  const args = buildReviewArgs({sessionId, reviewRel, reviewer});
+  const riskNote = reviewer.risky && reviewer.riskFiles.length > 0 ? ` (위험 코드: ${reviewer.riskFiles.slice(0, 3).join(', ')})` : '';
+  log(`검사 대화를 띄웁니다: ${slipRel} · 클로드 ${reviewer.label}${riskNote} · 대화 번호 ${sessionId}`);
   if (dryRun) {
     log(`프로그램: ${exe}`);
+    log(`모델: ${reviewer.model} · 강도 ${reviewer.effort}`);
     log(`허락: ${allowedTools(reviewRel).join(' ')}`);
     log('첫 글:');
     log(prompt);
@@ -683,7 +746,7 @@ async function runClaudeReview({projectDir, log, slip, slipRel, reviewRel, stamp
     const afterTank = s.rateLimitLine ? parseClaudeTank(s.rateLimitLine) : null;
     if (afterTank?.known) updateTankCache(projectDir, 'claude', afterTank, now());
     const rec = recordDelegationRun({
-      projectDir, role: 'review', engine: 'claude', family: REVIEW_FAMILY, effort: REVIEW_EFFORT,
+      projectDir, role: 'review', engine: 'claude', family: reviewer.family, effort: reviewer.effort,
       task: `검사 ${slipRel.split('/').pop()}`, slip: slipRel, implementer, picked: ruleEngine, // 규칙 쪽(남은 양을 못 읽었거나 구현자를 몰라도 정한 쪽) — 덮어쓰기가 기록에 남게(12/14 제미나이 검사 지적 4)
       why,
       before: tanksBefore, after: {claude: afterTank?.known ? afterTank : null},

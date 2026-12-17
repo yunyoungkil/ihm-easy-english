@@ -17,7 +17,7 @@ import {fileURLToPath} from 'node:url';
 import {auditGovernance} from './lint-knowledge.mjs';
 import {checkAiPair} from './ai-pair-ledger.mjs';
 import {describeCurrent, loadTiers, meetsTier} from './model-stamp.mjs';
-import {slipStatus} from './route-slip.mjs';
+import {reviewTierRoleOf, slipStatus} from './route-slip.mjs';
 import {SKIP_SUBJECT_RE} from './handoff-auto.mjs';
 import {commitModelNotePath, isFreshCommitNote, pickCommitNoteForMessage, readCommitModelNote} from './model-gate.mjs';
 import {addPcTrailer} from './pc-activity.mjs';
@@ -204,8 +204,9 @@ const STAMP_FIELDS = ['role', 'app', 'family', 'effort', 'session', 'at'];
  * 모양(파일 이름과 짝·필수 칸) · 각 도장이 기준표를 채우는지 · 검사 도장 대화창이 설계·구현 대화창과 다른지 · 검사 결과와 마감의 앞뒤.
  * readJson(rel)은 커밋에 담길 내용을 읽는다. 못 읽으면 null.
  */
-export function findStampProblems(stagedPaths = [], readJson = () => null, tiers = null) {
+export function findStampProblems(stagedPaths = [], readJson = () => null, tiers = null, readText = () => null) {
   const problems = [];
+  const readSlipText = typeof readText === 'function' ? readText : () => null;
   for (const rel of stagedPaths) {
     const m = STAMP_PATH_RE.exec(rel);
     if (!m) continue;
@@ -214,11 +215,26 @@ export function findStampProblems(stagedPaths = [], readJson = () => null, tiers
     if (doc == null || typeof doc !== 'object') { add('파일을 읽지 못함'); continue; }
     if (doc.slip !== `${m[1]}.md`) add(`slip 칸(${doc.slip ?? '없음'})이 파일 이름과 짝이 아닙니다`);
     if (!Array.isArray(doc.stamps)) { add('stamps 배열이 없습니다'); continue; }
+    let reviewRole = null;
+    const roleForStamp = (role) => {
+      if (role !== 'review') return role;
+      if (reviewRole !== null) return reviewRole;
+      if (!tiers?.roles?.reviewLight) { reviewRole = 'review'; return reviewRole; }
+      let slipText = null;
+      try { slipText = readSlipText(`knowledge/handoff/route-slips/${m[1]}.md`); } catch { slipText = null; }
+      if (typeof slipText !== 'string' || slipText.trim() === '') {
+        reviewRole = 'review';
+      } else {
+        const picked = reviewTierRoleOf(slipText);
+        reviewRole = tiers.roles[picked] ? picked : 'review';
+      }
+      return reviewRole;
+    };
     doc.stamps.forEach((s, i) => {
       const missing = STAMP_FIELDS.filter((k) => typeof s?.[k] !== 'string' || s[k].trim() === '');
       if (missing.length) { add(`${i + 1}번째 도장에 빈 칸이 있습니다: ${missing.join('·')}`); return; }
       if (!STAMP_ROLES.includes(s.role)) { add(`${i + 1}번째 도장의 역할(${s.role})을 모릅니다`); return; }
-      const check = meetsTier(tiers, s.role, s);
+      const check = meetsTier(tiers, roleForStamp(s.role), s);
       if (!check.ok) add(`${check.need.label} 도장이 기준 미달 — ${check.why}`);
     });
     const builders = doc.stamps.filter((s) => s?.role === 'design' || s?.role === 'implement').map((s) => s.session);
@@ -1113,7 +1129,13 @@ async function preCommit() {
   if (stagedAcmr.some((f) => STAMP_PATH_RE.test(f))) {
     let tiers = readCommittedJson('knowledge/model-tiers.json');
     if (!tiers) { try { tiers = loadTiers(projectDir); } catch { tiers = null; } }
-    if (tiers) problems.push(...findStampProblems(stagedAcmr, readCommittedJson, tiers));
+    const readSlipForStamp = (rel) => {
+      const committed = readCommitted(rel);
+      if (committed) return committed;
+      if (deletedSet.has(rel)) return null;
+      try { return readFileSync(join(projectDir, rel), 'utf8'); } catch { return null; }
+    };
+    if (tiers) problems.push(...findStampProblems(stagedAcmr, readCommittedJson, tiers, readSlipForStamp));
     else problems.push('[도장 어긋남] 기준표(knowledge/model-tiers.json)를 읽지 못해 도장을 검사하지 못했습니다');
   }
 

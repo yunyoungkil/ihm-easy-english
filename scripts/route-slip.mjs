@@ -262,6 +262,12 @@ export const isRiskPath = (path) => {
   return Boolean(norm) && (RISK_PATH_RES.some((re) => re.test(norm)) || Boolean(zoneForPath(norm)));
 };
 
+export function reviewTierRoleOf(slipText) {
+  const files = pickChangeableFiles(slipText);
+  if (files.length === 0 || files.some((f) => isRiskPath(f))) return 'review';
+  return 'reviewLight';
+}
+
 const TEST_PATH_RE = /(?:^scripts\/tests\/|\.test\.(?:mjs|js)$)/;
 const CODE_PATH_RE = /\.(?:mjs|js|cjs|ts|py|ps1|sh|bat|cmd)$/i;
 export const isTestPath = (path) => TEST_PATH_RE.test(normPath(path));

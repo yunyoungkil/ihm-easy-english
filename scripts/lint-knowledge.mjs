@@ -5,6 +5,8 @@ import {fileURLToPath} from 'node:url';
 
 export const AGENTS_MAX_LINES = 190;
 export const AGENTS_MAX_BYTES = 22000;
+export const LATEST_MAX_LINES = 60; // allow-literal: 인수인계 요약(knowledge/handoff/LATEST.md) 줄 상한, README "60줄" 규칙
+export const LATEST_MAX_BYTES = 12000; // allow-literal: 2026-12-17 토큰 절약 2-4 — 새 대화마다 먼저 읽는 요약(전엔 106KB)
 export const SKILL_MAX_LINES = 260;
 export const DEFAULT_CLEANUP_INTERVAL_DAYS = 14;
 export const MISTAKE_CAP = 10;
@@ -236,6 +238,15 @@ export async function auditGovernance(projectDir = resolve(import.meta.dirname, 
   }
   if (agentsBytes > AGENTS_MAX_BYTES) {
     blocking.push(`AGENTS.md가 ${agentsBytes}바이트다(상한 ${AGENTS_MAX_BYTES}바이트) — 뒷부분 잘림 방지를 위해 얇은 지도로 유지한다`);
+  }
+  const latestPath = resolve(projectDir, 'knowledge', 'handoff', 'LATEST.md');
+  if (existsSync(latestPath)) {
+    const latestText = await readFile(latestPath, 'utf8');
+    const latestLines = latestText.replace(/\r?\n$/, '').split(/\r?\n/).length;
+    const latestBytes = Buffer.byteLength(latestText, 'utf8');
+    if (latestLines > LATEST_MAX_LINES || latestBytes > LATEST_MAX_BYTES) {
+      blocking.push(`knowledge/handoff/LATEST.md가 ${latestLines}줄·${latestBytes}바이트다(상한 ${LATEST_MAX_LINES}줄·${LATEST_MAX_BYTES}바이트) — 새 대화마다 먼저 읽는 요약이라 끝난 일·낡은 줄은 지우고 상세는 날짜 파일에 둔다`);
+    }
   }
   if (brokenLinks.length) {
     blocking.push(`knowledge/ 깨진 링크 ${brokenLinks.length}건: ${brokenLinks.slice(0, 5).map((b) => `${b.file} -> ${b.target}`).join(', ')}`);

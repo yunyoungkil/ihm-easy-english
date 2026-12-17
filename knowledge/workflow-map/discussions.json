@@ -85,7 +85,7 @@
             "has": "다른 회사 검사 줄 수에서 따로 센다"
           },
           {
-            "path": "CLAUDE.md",
+            "path": "knowledge/playbooks/model-split.md",
             "has": "편 폴더 그림·시트 스크립트(`videos/<편>/scripts/`)는 줄 수에 넣지 않는다"
           },
           {
@@ -564,7 +564,7 @@
             "has": "fiveHourGap: 0.15"
           },
           {
-            "path": "CLAUDE.md",
+            "path": "knowledge/playbooks/model-split.md",
             "has": "5시간 쓴 비율 차이가 15%p 이상이면 5시간을 덜 쓴 쪽을 고르고"
           },
           {
@@ -605,7 +605,7 @@
             "has": "['implement', 'research'].includes(s.role)"
           },
           {
-            "path": "CLAUDE.md",
+            "path": "knowledge/playbooks/model-split.md",
             "has": "2026-12-15 시작 기록 차단"
           }
         ],
@@ -1264,7 +1264,7 @@
             "has": "검사는 메인 AI가 뒤에서 띄웁니다(대표님 붙여 넣기 없음)"
           },
           {
-            "path": "CLAUDE.md",
+            "path": "knowledge/playbooks/model-split.md",
             "has": "제미나이면 Neon (XHigh) 명령줄 대화(명령 없이 파일 읽기·결과 파일 쓰기만"
           },
           {
@@ -17579,7 +17579,7 @@
             "has": "다시 채워지기 전 시간당 남는 몫"
           },
           {
-            "path": "CLAUDE.md",
+            "path": "knowledge/playbooks/model-split.md",
             "has": "다시 채워지기 전에 버려질 몫이 큰 쪽"
           },
           {
@@ -18027,7 +18027,7 @@
       },
       "token-save-slim-docs": {
         "state": "planned",
-        "note": "묶음 2",
+        "note": "묶음 2: 2-1 끝(12/17, 공용 기억 15,897→10,493바이트, 제작 기억 19개를 knowledge/playbooks/production-memory.md로) · 2-2 끝(12/17, CLAUDE.md 8,309→2,747바이트, 상세는 knowledge/playbooks/model-split.md) · 2-4 인수인계 요약 상한·2-5 분석기는 남음",
         "check": {
           "deterministic": true,
           "code": "규칙 문서 크기 검사 + 새 대화 첫 호출 크기 비교(묶음 2-4 분석기)"
@@ -18049,7 +18049,7 @@
       },
       "token-save-light-review": {
         "state": "planned",
-        "note": "묶음 2-6, 대표님 승인 12/17",
+        "note": "묶음 2-6·2-3 구현·커밋 끝(12/17, 길 안내 2026-12-17-token-save-2-light-review): 클로드 검사 창은 위험 코드 아니면 Sonnet 높음·위험이면 Opus 엑스트라 높음, 둘 다 규칙 문서·프로젝트 훅·연결 도구 없이 도구 6개(시작 짐 실측 61,420→7,891토큰). 제미나이 안내판 대화 크기 함께. 다른 회사 검사 대기(클로드 주간 예비선 아래, 12/22 뒤)",
         "check": {
           "deterministic": true,
           "code": "검사 띄우기 도구가 위험 코드 여부로 모델을 고르는 시험(만들 예정)"
@@ -18059,18 +18059,41 @@
         }
       },
       "token-save-one-recheck": {
-        "state": "planned",
-        "note": "묶음 2-7, 대표님 승인 12/17",
+        "state": "active",
+        "note": "묶음 2-7 끝(12/17): 백지 눈 검수 뒤 고친 부분 다시 확인은 딱 1번, 남은 지적은 대표님께 보고하고 넘어감",
         "check": {
           "deterministic": false,
           "why": "다시 확인 횟수는 메인이 띄우는 조사 일꾼 기록(두 통 기록)으로 세어 보고, 스킬 문구로 지킨다"
         },
         "verify": {
-          "kind": "pending"
-        }
+          "kind": "pending",
+          "memo": "test-20261217-1"
+        },
+        "wiredIn": [
+          {
+            "path": ".agents/skills/blind-review/SKILL.md",
+            "has": "고친 부분만 **딱 1번** 다시 확인한다"
+          },
+          {
+            "path": ".claude/skills/blind-review/SKILL.md",
+            "has": "고친 부분만 **딱 1번** 다시 확인한다"
+          }
+        ],
+        "stageBodyNone": "백지 눈 스킬 안의 검수 절차만 바뀌고 시트 단계 본문 절차는 그대로"
       }
     },
     "mindmapMd": "# 12/17 토큰 절약\n## 원인(7일 실측)\n- 다시 읽기 64%, 그중 62%가 20만 넘은 뒤\n- 시작부터 7만 3천 토큰\n- 기록 명령이 호출의 39%\n- 제미나이 채팅창 대화 2개가 89%\n## 묶음 1 (오늘)\n- 안내판에 대화 크기·새 대화 권유\n- \"브리핑 하지마\" 인식\n## 묶음 2 (새 대화)\n- 늘 실리는 규칙 문서 줄이기\n- 제미나이 안내판 대화 크기\n- 인수인계 요약 106KB → 상한\n- 분석기 저장\n## 대표님 승인 12/17\n- 가 검사 가볍게(Sonnet, 위험 코드는 Opus)\n- 나 다시 확인 1번까지\n- 다 기록 명령 일 끝 한 번\n## 묶음 3\n- 기록 명령 일 끝 한 번으로\n## 확인\n- 12/24 같은 분석으로 전/후 비교",
-    "comments": []
+    "comments": {
+      "_전체": {
+        "targetText": "논의 전체",
+        "comments": [
+          {
+            "text": "12/17 13시 대화(묶음 2): 2-1 공용 기억 15,897→10,493바이트 · 2-2 CLAUDE.md 8,309→2,747바이트 · 2-4 LATEST.md 106,920바이트→8.5KB·상한 60줄·12,000바이트 커밋 검사 · 2-7 다시 확인 1번 · 2-3·2-6 구현·커밋 끝(시험 실패 0), 다른 회사 검사는 클로드 주간 예비선 아래라 12/22 뒤 · 2-5 분석기와 묶음 3은 다음 대화",
+            "by": "AI",
+            "at": "2026-12-17T13:32:12+09:00"
+          }
+        ]
+      }
+    }
   }
 ]

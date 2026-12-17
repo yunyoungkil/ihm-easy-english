@@ -13,9 +13,9 @@ import {NEW_CHAT_MARKER} from '../model-gate.mjs';
 import {effortRank, loadTiers} from '../model-stamp.mjs';
 import {SLIP_DIR, readStamps, writeStamp} from '../route-slip.mjs';
 import {
-  GEMINI_REVIEW_MODEL, REVIEW_EFFORT, REVIEW_FAMILY, REVIEW_MODEL, allowedTools, buildGeminiReviewArgs, buildGeminiReviewPrompt, buildGeminiReviewSettings,
-  buildReviewArgs, buildReviewInput, buildReviewPrompt, classifyChanges, createGeminiTracker, createStreamTracker, defaultRunCommand, findClaudeExe,
-  geminiWriteAllow, parseReviewHeadline, pickSectionThreeCommands, readyForReview, reviewRelOf, runAgyConversation, runReview, runSectionThree,
+  GEMINI_REVIEW_MODEL, LIGHT_REVIEW_EFFORT, LIGHT_REVIEW_FAMILY, LIGHT_REVIEW_MODEL, REVIEW_EFFORT, REVIEW_FAMILY, REVIEW_MODEL, REVIEW_TOOLS, allowedTools, buildGeminiReviewArgs, buildGeminiReviewPrompt, buildGeminiReviewSettings,
+  buildLightSettings, buildReviewArgs, buildReviewInput, buildReviewPrompt, classifyChanges, createGeminiTracker, createStreamTracker, defaultRunCommand, findClaudeExe,
+  geminiWriteAllow, parseReviewHeadline, pickClaudeReviewer, pickSectionThreeCommands, readyForReview, reviewRelOf, runAgyConversation, runReview, runSectionThree,
 } from '../review-run.mjs';
 
 const repoDir = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -846,5 +846,123 @@ test('runReview 약관 지킴이(2-4): findAgy가 AGY_TERMS_BLOCKED를 던지면
     mkdirSync(dirname(statePath), {recursive: true});
     writeFileSync(statePath, JSON.stringify({checkedAt: new Date().toISOString(), ok: false, missing: ['calling it as a tool or subagent from another harness'], lastOkAt: null}), 'utf8');
     await assert.rejects(() => defaultFindAgy({projectDir: dir}), (e) => e.code === 'AGY_TERMS_BLOCKED' && e.message.includes('사라졌습니다'));
+  });
+});
+
+// ───────── 토큰 절약 묶음 2: 클로드 가벼운 검사 창 + 위험 판정 (2026-12-17) ─────────
+
+test('pickClaudeReviewer: 위험 파일·빈 목록·커밋 codeFiles 위험은 Opus xhigh, 안전 파일만은 Sonnet high이며 둘 다 기준표를 만족한다', () => {
+  const riskyByFile = pickClaudeReviewer({files: ['scripts/model-gate.mjs'], codeFiles: []});
+  assert.equal(riskyByFile.model, REVIEW_MODEL);
+  assert.equal(riskyByFile.family, REVIEW_FAMILY);
+  assert.equal(riskyByFile.effort, REVIEW_EFFORT);
+  assert.equal(riskyByFile.risky, true);
+  assert.deepEqual(riskyByFile.riskFiles, ['scripts/model-gate.mjs']);
+
+  const light = pickClaudeReviewer({files: ['scripts/ai-usage.mjs'], codeFiles: []});
+  assert.equal(light.model, LIGHT_REVIEW_MODEL);
+  assert.equal(light.family, LIGHT_REVIEW_FAMILY);
+  assert.equal(light.effort, LIGHT_REVIEW_EFFORT);
+  assert.equal(light.risky, false);
+  assert.deepEqual(light.riskFiles, []);
+
+  const riskyByCode = pickClaudeReviewer({files: ['scripts/ai-usage.mjs'], codeFiles: ['scripts/blog/x.mjs']});
+  assert.equal(riskyByCode.model, REVIEW_MODEL);
+  assert.equal(riskyByCode.effort, REVIEW_EFFORT);
+  assert.equal(riskyByCode.risky, true);
+  assert.deepEqual(riskyByCode.riskFiles, ['scripts/blog/x.mjs']);
+
+  const empty = pickClaudeReviewer({files: [], codeFiles: []});
+  assert.equal(empty.model, REVIEW_MODEL);
+  assert.equal(empty.effort, REVIEW_EFFORT);
+  assert.equal(empty.risky, true);
+
+  // 고른 두 쪽이 각각 기준표 roles.review.claude · roles.reviewLight.claude를 만족한다
+  assert.ok(tiers.roles.review.claude.families.includes(riskyByFile.family));
+  assert.ok(effortRank(riskyByFile.effort, tiers) >= effortRank(tiers.roles.review.claude.minEffort, tiers));
+  assert.ok(tiers.roles.reviewLight.claude.families.includes(light.family));
+  assert.ok(effortRank(light.effort, tiers) >= effortRank(tiers.roles.reviewLight.claude.minEffort, tiers));
+});
+
+test('buildReviewArgs · buildLightSettings: 가벼운 창 인자(규칙·연결 도구·스킬 끄기·도구 6개·문지기 훅만)와 기본 Opus 복원', () => {
+  const light = pickClaudeReviewer({files: ['scripts/ai-usage.mjs'], codeFiles: []});
+  const args = buildReviewArgs({sessionId: 'sid-light', reviewRel: reviewRelOf(SLIP_REL), reviewer: light});
+  const at = (flag) => args[args.indexOf(flag) + 1];
+  assert.equal(at('--model'), LIGHT_REVIEW_MODEL);
+  assert.equal(at('--effort'), LIGHT_REVIEW_EFFORT);
+  assert.equal(at('--setting-sources'), 'user');
+  assert.ok(args.includes('--strict-mcp-config'));
+  assert.ok(args.includes('--disable-slash-commands'));
+  assert.equal(at('--tools'), REVIEW_TOOLS);
+  assert.equal(REVIEW_TOOLS, 'Read,Grep,Glob,Write,Edit,Bash');
+  assert.ok(!args.includes('--no-session-persistence'), '문지기가 대화 기록에서 모델을 읽어야 하므로 저장을 끄지 않는다');
+
+  const settings = JSON.parse(at('--settings'));
+  assert.equal(settings.autoMemoryEnabled, false);
+  const hookCmd = settings.hooks?.PreToolUse?.[0]?.hooks?.[0]?.command ?? '';
+  assert.ok(hookCmd.includes('scripts/model-gate.mjs'), hookCmd);
+  assert.equal(at('--settings'), buildLightSettings());
+
+  const fallback = buildReviewArgs({sessionId: 'sid-def', reviewRel: reviewRelOf(SLIP_REL)});
+  assert.equal(fallback[fallback.indexOf('--model') + 1], REVIEW_MODEL);
+  assert.equal(fallback[fallback.indexOf('--effort') + 1], REVIEW_EFFORT);
+});
+
+test('runReview 클로드 가벼운 창: ② 안전 파일만이면 Sonnet high로 띄우고 --dry-run·장부에도 반영, 커밋 codeFiles가 위험이면 Opus xhigh', async () => {
+  const slipWith = (files) => [
+    '# 길 안내 한 장 · 시험', '',
+    '## ② 읽을 파일 · 바꿀 파일 · 건드리면 안 되는 파일',
+    `**바꿀 파일**: ${files}`,
+    '**건드리면 안 되는 파일**: 없음', '',
+  ].join('\n');
+
+  await withTmp(async (dir) => {
+    const slipPath = makeSlip(dir, [['design', 'ready'], ['implement', 'start']]);
+    writeFileSync(slipPath, slipWith('`scripts/ai-usage.mjs`'), 'utf8');
+    const calls = [];
+    const logs = [];
+    const code = await runReview([SLIP_REL, '--engine=claude', '--why=시험: 가벼운 창'], {
+      projectDir: dir, log: (s) => logs.push(s), spawnImpl: fakeSpawn(SAMPLE, calls),
+      findExe: () => 'C:/fake/claude.exe', readTanksImpl: noTanks, logDir: join(dir, 'logs'),
+      runGit: () => '',
+    });
+    assert.equal(code, 0, logs.join('\n'));
+    const args = calls[0].args;
+    assert.equal(args[args.indexOf('--model') + 1], LIGHT_REVIEW_MODEL);
+    assert.equal(args[args.indexOf('--effort') + 1], LIGHT_REVIEW_EFFORT);
+    assert.match(logs.join('\n'), /클로드 Sonnet 5\.5 · 높음/);
+    const rows = readLedgerLines(dir);
+    assert.equal(rows[0].family, 'sonnet');
+    assert.equal(rows[0].effort, 'high');
+
+    const dryLogs = [];
+    assert.equal(await runReview([SLIP_REL, '--dry-run', '--engine=claude', '--why=시험: 미리 보기'], {
+      projectDir: dir, log: (s) => dryLogs.push(s), spawnImpl: fakeSpawn(SAMPLE, []),
+      findExe: () => 'C:/fake/claude.exe', readTanksImpl: noTanks, runGit: () => '',
+    }), 0);
+    assert.match(dryLogs.join('\n'), /Sonnet 5\.5 · 높음/);
+    assert.match(dryLogs.join('\n'), /claude-sonnet-5-5/);
+  });
+
+  // ②는 안전하지만 커밋 codeFiles에 위험 파일이 실리면 Opus xhigh
+  await withTmp(async (dir) => {
+    const slipPath = makeSlip(dir, [['design', 'ready'], ['implement', 'start']]);
+    writeFileSync(slipPath, slipWith('`scripts/ai-usage.mjs`'), 'utf8');
+    const calls = [];
+    const logs = [];
+    const code = await runReview([SLIP_REL, '--engine=claude', '--why=시험: 커밋 위험'], {
+      projectDir: dir, log: (s) => logs.push(s), spawnImpl: fakeSpawn(SAMPLE, calls),
+      findExe: () => 'C:/fake/claude.exe', readTanksImpl: noTanks, logDir: join(dir, 'logs'),
+      runGit: (gitArgs) => {
+        if (gitArgs[0] === 'log') return 'abc123\n';
+        if (gitArgs[0] === 'show') return '10\t0\tscripts/blog/x.mjs\n';
+        return '';
+      },
+    });
+    assert.equal(code, 0, logs.join('\n'));
+    const args = calls[0].args;
+    assert.equal(args[args.indexOf('--model') + 1], REVIEW_MODEL);
+    assert.equal(args[args.indexOf('--effort') + 1], REVIEW_EFFORT);
+    assert.match(logs.join('\n'), /클로드 Opus 5\.5 · 엑스트라 높음 \(위험 코드: scripts\/blog\/x\.mjs\)/);
   });
 });

@@ -1,0 +1,248 @@
+{
+  "videoId": "YO_--_ss5jA",
+  "matchedKeyword": "",
+  "sourceTag": "조사탭-쇼츠-키워드",
+  "analysisModels": [
+    "gemini-4-hydrogen-high"
+  ],
+  "transcriptSource": "youtube",
+  "collectedVia": [
+    "인사이트 조사탭"
+  ],
+  "studioFoldsHint": 12,
+  "format": "쇼츠",
+  "title": "미국에서 오신 새어머니와 순수한 영어 대화",
+  "channelId": "UCZpS1rX1FfNeu4JF-RDsjMg",
+  "channelTitle": "아보카도지사",
+  "publishedAt": "2026-04-18T06:16:47Z",
+  "durationSec": 22,
+  "stats": {
+    "viewCount": 3135966,
+    "likeCount": 4202,
+    "commentCount": 49
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-18T07:55:41.576Z",
+    "outlierRatio": 12,
+    "ratioDenominator": 19556.5,
+    "ratioPeerCount": 24,
+    "ratioStatus": "ok",
+    "ratioReason": null,
+    "ratioSource": "유튜브 스튜디오",
+    "computedRatio": 160.35
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 32,
+    "keptCount": 18,
+    "droppedByRule": {
+      "ownerOrLink": 0,
+      "praiseOrEmoji": 0,
+      "commercialInquiry": 0,
+      "techComplaint": 0,
+      "tooShort": 14
+    }
+  },
+  "quoteVerification": {
+    "total": 40,
+    "verified": 40,
+    "dropped": 0,
+    "passRate": 100
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "가족 관계 서사('미국에서 오신 새어머니')와 진정성 강조('순수한 영어 대화')를 결합한 일상 스토리형 후킹",
+        "why": "'미국에서 오신 새어머니'라는 구체적인 인물 관계 설정이 가족 간 대화 맥락에 대한 호기심을 자극하고, '순수한 영어 대화'라는 표현이 연출된 교과서식 영어가 아닌 실제 원어민 생활 영어를 엿듣는 듯한 진정성과 실용 학습 기대감을 유발한다.",
+        "quote": "미국에서 오신 새어머니와 순수한 영어 대화"
+      },
+      "descriptionPattern": {
+        "structure": "1문장 상황 맥락 및 학습 유도('아들 픽업해서... 영어를 배워봐요.') → 화살표 이모지 헤더('👉핵심 단어 정리') → 3개 핵심 표현('영문 : 한국어 뜻') 리스트 구성 (해시태그 미포함)",
+        "tags": [],
+        "quote": "아들 픽업해서 집에 가는 중인 새엄마와 아빠의 전화통화를 듣고 영어를 배워봐요."
+      },
+      "synergy": "제목이 '미국에서 오신 새어머니와 순수한 영어 대화'로 가족 관계에 대한 호기심과 자연스러운 원어민 대화 기대감을 형성하면, 설명란이 '아들 픽업 중 아빠와의 전화통화'라는 구체적 장면과 핵심 표현 3개(hurry up, don't worry, wait for)를 즉시 정리해 주어 22초 쇼츠의 빠른 몰입과 복습을 뒷받침한다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "초반 3초 안에 다정한 호칭과 함께 의붓아들을 방금 데려왔다는 현재 상황을 곧바로 제시해 통화 맥락에 몰입하게 만드는 훅",
+        "quote": "Hi, honey. No, I just picked up Stepson now."
+      },
+      "curiosityOpenClose": {
+        "what": "상대방의 질문이 들리지 않는 한쪽 통화만으로 '상대가 무엇을 걱정하고 있는지' 궁금증을 열고, 아이가 괜찮다는 답으로 일차적 의문을 해소함",
+        "quote": "No, I just picked up Stepson now. Yeah. No. No, he's good."
+      },
+      "causality": {
+        "what": "상대에게 걱정하지 말라고 안심시키는 이유를 '곧 집에 도착할 것'이라는 후속 진술로 인과적으로 연결함",
+        "quote": "Don't worry. Yeah, we'll be home soon."
+      },
+      "openLoops": [
+        {
+          "what": "무언가를 말하려다 문장을 끝맺지 않고 급히 화제를 돌리며 전달하려던 내용에 대한 미완의 여운을 남김",
+          "quote": "I'm going to tell"
+        },
+        {
+          "what": "오래 걸리지 않을 것이라 말하며 곧 이어질 귀가 이동 상황을 예고함",
+          "quote": "Okay, we won't be too long."
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "말을 꺼내려다 스스로 끊고 곧바로 '서두르겠다'는 다짐으로 발화 방향을 급전환함",
+          "quote": "I'm going to tell Yeah, we're going to hurry up."
+        },
+        {
+          "what": "전화 상대를 안심시키며 작별 인사를 건네다가 통화 종료 직후 함께 있는 아이에게 재촉하는 어조로 대상과 톤을 전환함",
+          "quote": "Okay, bye. Hurry up."
+        }
+      ],
+      "viewerActions": [
+        {
+          "what": "시청자를 향한 직접적인 행동 유도(구독·댓글 등)는 없으며, 극 중 대화 상대를 안심시키거나 재촉하는 명령·청유형 발화로만 기능함",
+          "quote": "Don't worry."
+        }
+      ],
+      "evidenceOrAnalogy": {
+        "what": "별도의 비유나 외부 증거 대신 곧 귀가하겠다는 직접적인 구두 약속을 신뢰의 근거로 제시함",
+        "quote": "I promise."
+      },
+      "speechAndPacing": {
+        "what": "짧은 긍·부정 맞장구와 말 끊김·자기수정이 포함된 단문들이 촘촘히 이어지며 실제 전화 통화 특유의 빠르고 조급한 호흡 리듬을 만듦",
+        "quote": "Yeah. No. No, he's good. Yeah. I'm going to tell Yeah, we're going to hurry up."
+      },
+      "endingPayoff": {
+        "what": "집에서 기다리는 대상이 'Dad'임을 밝히며 앞선 통화 상대의 정체와 서둘러야 하는 이유를 마지막에 깔끔하게 회수함",
+        "quote": "Hurry up. Dad is waiting for us."
+      }
+    },
+    "comments": {
+      "resonated": [
+        {
+          "point": "실용적인 영어 단어와 문장이 귀에 잘 들어오게 전달되어 학습 만족감이 높음",
+          "quote": "단어와 문장들이 주옥 같네요 귀에 쏙쏙 들어오네요"
+        },
+        {
+          "point": "영어 표현 'He is good...'의 미묘한 문맥상 뉘앙스를 짚어낸 점에 호응",
+          "quote": "He is good...이라고? 이 뉘앙스를 아는 사람이라면 영어 좀 하는 사람이다."
+        },
+        {
+          "point": "영상 속 미국식 에피소드의 과감한 스케일과 전개에 유쾌하게 호응",
+          "quote": "역시 천조국 스케일 ^^"
+        },
+        {
+          "point": "영상에 담긴 미국 현지 일상과 분위기에 대한 긍정적 관심과 동경",
+          "quote": "오호~ 미국이라는 나라는 참 살아 보고 싶구나"
+        },
+        {
+          "point": "영상 속 핵심 영어 대사 'Keep him waiting'에 감정적으로 호응하며 인용",
+          "quote": "Keep him waiting ❤❤❤"
+        },
+        {
+          "point": "영상의 불륜·복수 상황극에 빗대어 유사한 국내 실화 사연으로 깊이 공감",
+          "quote": "당신 어디있어? 수퍼에서 파 사는 중~ 파~ 파 ~ 파 차안에서😂실화임. 토요일마다 남편이 지방에서 오는데 현지처 두고 있는걸 본부인이 알게됨. 이혼 안하고 남편 월급 통장으로 다 ~ 근데 토요일 남편이 올라오면 갑자기 열받아😢 복수심에 새서방 불러냄. 보통때보다 소리를 더 지름.\ud83d"
+        }
+      ],
+      "painPoints": [
+        {
+          "pain": "유튜브에 자극적인 막장 소재가 반복 노출되는 것에 대한 거부감과 피로감",
+          "quote": "너튜브에서 매번 이런거 보여주니 우리나라도 막장으로 가는것 같네."
+        },
+        {
+          "pain": "총과 성(섹스) 같은 자극적 요소에 치우친 미국 극·콩트 소재에 대한 반감",
+          "quote": "미국은 총과 섹스가 아니면 그 어떤 드라마나 영화나 꽁트를 못만들어"
+        },
+        {
+          "pain": "선정적·자극적 내용을 여과 없이 시청할 수 있는 환경에 대한 불쾌감",
+          "quote": "나라가 미쵰다 이런걸 보게놔두고 말세다"
+        },
+        {
+          "pain": "자극적인 영상 소재로 인해 미국 일반 가정의 실제 삶이 막장으로 오해·왜곡되는 것에 대한 답답함",
+          "quote": "미국 그렇게 막장 아닙니다. 한국 보다 덜해요. 특히 결혼 해서 사는 일반 가정은 남자가 술집 가서 즐길 여유가 없어요. 80년대도 맞벌이 했어야 했고 칼퇴근 해서 집에 가서 맥주 빠는 정도가 일반 서민의 삶 입니다.주말이면 잔디 깍고 와이프랑 마켓 보고 정말 재미 없게 살아요."
+        }
+      ],
+      "unanswered": [
+        {
+          "question": "핵심 장면을 직접 보여주지 않고 생략해 실제 진행이 어떻게 되는지에 대한 궁금증과 공개 요구",
+          "quote": "뭐하는 보여주지도 않고 빨리하라카누. 궁금하네"
+        },
+        {
+          "question": "영상 소재에 끌리거나 반응하는 사람이 자신뿐인지 다른 시청자에게 되묻는 의문",
+          "quote": "난 이런거에 ㆍㆍㆍ 나만?"
+        },
+        {
+          "question": "특정 성인 사이트(폰허브) 접속이 막혀 있는 이유에 대한 의문",
+          "quote": "왜 폰허브 못 보게 하는거냐"
+        },
+        {
+          "question": "대낮에 벌어진 영상 속 돌발 행동의 맥락을 묻는 의아함",
+          "quote": "어이~대낮에머하니?"
+        }
+      ],
+      "rawVocabulary": [
+        {
+          "word": "주옥 같네요 / 귀에 쏙쏙 들어오네요",
+          "quote": "단어와 문장들이 주옥 같네요 귀에 쏙쏙 들어오네요"
+        },
+        {
+          "word": "천조국 스케일",
+          "quote": "역시 천조국 스케일 ^^"
+        },
+        {
+          "word": "막장",
+          "quote": "너튜브에서 매번 이런거 보여주니 우리나라도 막장으로 가는것 같네."
+        },
+        {
+          "word": "맛있게 묵네",
+          "quote": "아빠가 먹을려고 산걸 아들이 맛있게 묵네.ㅎㅎ"
+        },
+        {
+          "word": "칼퇴근 / 맥주 빠는",
+          "quote": "미국 그렇게 막장 아닙니다. 한국 보다 덜해요. 특히 결혼 해서 사는 일반 가정은 남자가 술집 가서 즐길 여유가 없어요. 80년대도 맞벌이 했어야 했고 칼퇴근 해서 집에 가서 맥주 빠는 정도가 일반 서민의 삶 입니다.주말이면 잔디 깍고 와이프랑 마켓 보고 정말 재미 없게 살아요."
+        },
+        {
+          "word": "빨리하라카누",
+          "quote": "뭐하는 보여주지도 않고 빨리하라카누. 궁금하네"
+        },
+        {
+          "word": "미쵰다 / 말세다",
+          "quote": "나라가 미쵰다 이런걸 보게놔두고 말세다"
+        }
+      ],
+      "sceneToCommentLinks": [
+        {
+          "cause": "아빠가 마련한 대상·상황을 아들이 차지해 즐기는 영상 속 설정",
+          "reaction": "부자 관계를 유쾌한 먹거리 비유로 풀어내며 웃음을 표함",
+          "quote": "아빠가 먹을려고 산걸 아들이 맛있게 묵네.ㅎㅎ"
+        },
+        {
+          "cause": "차량 뒷좌석에 아들이 함께 타고 있는 장면",
+          "reaction": "아들의 탑승 위치를 짚으며 상황의 아이러니에 가볍게 반응",
+          "quote": "아들을 뒤에 태웠네요 ㅎ"
+        },
+        {
+          "cause": "영상 속 등장인물이 'Keep him waiting'이라고 말하는 장면",
+          "reaction": "해당 영어 대사를 하트 이모지와 함께 그대로 따라 쓰며 호응",
+          "quote": "Keep him waiting ❤❤❤"
+        },
+        {
+          "cause": "대낮 시간대에 벌어진 민망하거나 황당한 상황극 장면",
+          "reaction": "등장인물에게 말을 거는 듯한 톤으로 대낮 상황임을 짚으며 반응",
+          "quote": "어이~대낮에머하니?"
+        },
+        {
+          "cause": "상황극 중 핵심 장면을 직접 노출하지 않고 가린 편집",
+          "reaction": "화면이 가려져 보이지 않는 것에 답답함과 호기심을 드러냄",
+          "quote": "뭐하는 보여주지도 않고 빨리하라카누. 궁금하네"
+        },
+        {
+          "cause": "영상에서 'He is good...'이라는 영어 표현이 특정 맥락으로 쓰인 장면",
+          "reaction": "해당 문장의 숨은 뉘앙스를 알아채야 진짜 영어 실력자라며 반응",
+          "quote": "He is good...이라고? 이 뉘앙스를 아는 사람이라면 영어 좀 하는 사람이다."
+        }
+      ]
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-18T07:55:41.576Z"
+}

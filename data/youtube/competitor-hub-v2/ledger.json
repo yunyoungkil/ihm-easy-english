@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T07:05:10.639Z",
+  "updatedAt": "2026-12-18T07:55:41.576Z",
   "entries": {
     "1Xhbp1MlHtQ": {
       "status": "analyzed",
@@ -2188,6 +2188,16 @@
       "outlierRatio": 2,
       "adTier": "clean",
       "analyzedAt": "2026-12-18T07:05:10.639Z"
+    },
+    "YO_--_ss5jA": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-키워드",
+      "studioFoldsHint": 12,
+      "matchedKeyword": "",
+      "outlierRatio": 12,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-18T07:55:41.576Z"
     }
   },
   "channelDefense": {

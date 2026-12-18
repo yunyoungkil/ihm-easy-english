@@ -8,6 +8,9 @@ import {join} from 'node:path';
 import {
   LOCAL_LOOP_REPORT,
   SHARED_LOOP_REPORT,
+  decideLoopCatchUp,
+  formatLoopCatchUpNote,
+  isLoopRunActive,
   pickLatestLoopReport,
   readLatestLoopReport,
   writeSharedLoopReport,
@@ -121,4 +124,71 @@ test('매일 루프는 데이터 올리기(dataSync) 바로 전에 공유본을 
   assert.ok(shareAt > 0 && syncAt > shareAt, '공유본은 dataSync 전에 써야 같은 날 데이터와 함께 올라간다');
   const steps = [...src.matchAll(/await step\('([^']+)'/g)].map((m) => m[1]);
   assert.equal(steps[0], 'codePull', '최신 코드 받기는 첫 단계여야 오늘 수집·검사가 최신 코드로 돈다');
+});
+
+// ── 새벽 루프 놓친 날 따라 돌기 판단 (2026-12-18) ──
+const CATCHUP_NOW = new Date('2026-12-18T03:00:00.000Z'); // 한국 12/18 12:00
+const alive = () => true;
+const dead = () => false;
+const todayRun = {pid: 4242, startedAt: '2026-12-17T16:10:00.000Z'}; // 한국 12/18 01:10
+
+test('따라 돌기: 담당 PC·오늘 기록 없음·2시 이후면 run', () => {
+  const d = decideLoopCatchUp({now: CATCHUP_NOW, isHost: true, latestStartedAt: '2026-12-16T16:00:00.000Z', runRecord: null, isAlive: alive});
+  assert.equal(d.action, 'run');
+  assert.equal(d.lastAt, '2026-12-16T16:00:00.000Z');
+});
+
+test('따라 돌기: 다른 PC가 같은 조건이면 notify(돌리지 않고 알림만)', () => {
+  const d = decideLoopCatchUp({now: CATCHUP_NOW, isHost: false, latestStartedAt: '2026-12-16T16:00:00.000Z', runRecord: null, isAlive: alive});
+  assert.equal(d.action, 'notify');
+});
+
+test('따라 돌기: 오늘(한국) 01:10에 시작한 보고서가 있으면 none', () => {
+  const d = decideLoopCatchUp({now: CATCHUP_NOW, isHost: true, latestStartedAt: '2026-12-17T16:10:00.000Z', runRecord: null, isAlive: alive});
+  assert.equal(d.action, 'none');
+  assert.equal(d.reason, '오늘 이미 시작함');
+});
+
+test('따라 돌기: 한국 시각 01:30이면 새벽 예약이 돌 시간이라 none', () => {
+  const d = decideLoopCatchUp({now: new Date('2026-12-17T16:30:00.000Z'), isHost: true, latestStartedAt: '2026-12-16T16:00:00.000Z', runRecord: null, isAlive: alive});
+  assert.equal(d.action, 'none');
+  assert.equal(d.reason, '새벽 2시 전');
+});
+
+test('따라 돌기: 어제 23:30 시작·끝 표시 없음·pid 살아 있음·3시간 안(한국 02:10)이면 실행 중이라 none', () => {
+  const now = new Date('2026-12-17T17:10:00.000Z'); // 한국 12/18 02:10
+  const runRecord = {pid: 4242, startedAt: '2026-12-17T14:30:00.000Z'}; // 한국 12/17 23:30
+  const d = decideLoopCatchUp({now, isHost: true, latestStartedAt: null, runRecord, isAlive: alive});
+  assert.equal(d.action, 'none');
+  assert.equal(d.reason, '실행 중');
+});
+
+test('따라 돌기: 같은 기록인데 pid가 죽었으면 run', () => {
+  const now = new Date('2026-12-17T17:10:00.000Z');
+  const runRecord = {pid: 4242, startedAt: '2026-12-17T14:30:00.000Z'};
+  assert.equal(decideLoopCatchUp({now, isHost: true, latestStartedAt: null, runRecord, isAlive: dead}).action, 'run');
+});
+
+test('따라 돌기: 실행 기록이 3시간을 넘었으면 멈춘 것으로 보고 run', () => {
+  const now = new Date('2026-12-17T18:30:00.000Z'); // 한국 12/18 03:30, 시작 14:00Z + 4.5시간
+  const runRecord = {pid: 4242, startedAt: '2026-12-17T14:00:00.000Z'};
+  assert.equal(isLoopRunActive(runRecord, {now, isAlive: alive}), false);
+  assert.equal(decideLoopCatchUp({now, isHost: true, latestStartedAt: null, runRecord, isAlive: alive}).action, 'run');
+});
+
+test('따라 돌기: 오늘 시작한 실행 기록만 있고 보고서는 어제면 none(그날 두 번째 대화)', () => {
+  const d = decideLoopCatchUp({now: CATCHUP_NOW, isHost: true, latestStartedAt: '2026-12-16T16:00:00.000Z', runRecord: {...todayRun, finishedAt: '2026-12-17T16:30:00.000Z', ok: false}, isAlive: dead});
+  assert.equal(d.action, 'none');
+  assert.equal(d.lastAt, todayRun.startedAt);
+});
+
+test('따라 돌기 안내 글: run·notify·none 세 경우', () => {
+  const lastAt = '2026-12-16T16:00:00.000Z'; // 한국 12/17 01:00
+  const run = formatLoopCatchUpNote({action: 'run', lastAt});
+  assert.match(run, /뒤에서 한 번 돌립니다/);
+  assert.match(run, /12\/17 01:00/);
+  const notify = formatLoopCatchUpNote({action: 'notify', lastAt}, {host: 'DESKTOP-UA9AKL2'});
+  assert.match(notify, /담당 PC DESKTOP-UA9AKL2/);
+  assert.equal(formatLoopCatchUpNote({action: 'none', lastAt}), '');
+  assert.match(formatLoopCatchUpNote({action: 'run', lastAt: null}), /기록 없음/);
 });

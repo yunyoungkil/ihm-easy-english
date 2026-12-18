@@ -5105,7 +5105,7 @@
       "id": "test-20261217-1",
       "kind": "test",
       "title": "세션 시작 훅·메모장 실전 10초 내 응답 확인",
-      "detail": "세션 시작 훅·메모장 실전 10초 내 응답 확인 (대상: scripts/model-gate.mjs, scripts/report-check.mjs)",
+      "detail": "세션 시작 훅·메모장 실전 10초 내 응답 확인 (대상: scripts/model-gate.mjs, scripts/report-check.mjs) / 추가 변경: scripts/session-briefing-hook.mjs",
       "stageIds": [
         "S_REVIEW"
       ],
@@ -5343,7 +5343,7 @@
       "id": "test-20261217-3",
       "kind": "test",
       "title": "새벽 자동 루프·안전 동기화 실전 실행 확인",
-      "detail": "새벽 자동 루프·안전 동기화 실전 실행 확인 (대상: scripts/daily-loop.mjs)",
+      "detail": "새벽 자동 루프·안전 동기화 실전 실행 확인 (대상: scripts/daily-loop.mjs) / 추가 변경: scripts/loop-report.mjs",
       "stageIds": [
         "S_REVIEW",
         "Y1"

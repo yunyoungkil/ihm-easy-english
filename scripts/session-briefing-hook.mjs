@@ -22,6 +22,7 @@ import {
   renderSessionStartOutput,
 } from './growth-rules.mjs';
 import {handoffLine, latestHandoff} from './handoff.mjs';
+import {decideLoopCatchUp, formatLoopCatchUpNote, readLoopCatchUpInputs} from './loop-report.mjs';
 import {auditGovernance, wikiHealthLine} from './lint-knowledge.mjs';
 import {loadWorkMemos} from './work-memo.mjs';
 import {
@@ -121,6 +122,30 @@ try {
   }
 } catch { /* 쪽지 읽기가 실패해도 브리핑은 나간다 */ }
 
+// 새벽 루프를 놓친 날(2026-12-18 대표님 결정): 담당 PC는 첫 대화에서 뒤에서 한 번 따라 돌리고, 다른 PC는 알림 한 줄만 띄운다.
+// 띄운 루프가 시작하자마자 실행 기록을 남기므로 그날 두 번째 대화부터는 다시 띄우지 않는다. 시험(BRIEFING_NO_SYNC=1)에서는 절대 띄우지 않는다.
+let loopCatchUpNote = '';
+let loopCatchUpLaunched = false; // 띄웠으면 아래 브리핑 뒤쪽 수집·네이버 자동 수집을 같이 띄우지 않는다(공개 후 자동 정리 두 번 돌기·키워드 파일 덮어쓰기 방지, 12/18 검사 지적 2)
+try {
+  if (!skipSync) {
+    const inputs = readLoopCatchUpInputs(projectDir);
+    const decision = decideLoopCatchUp(inputs);
+    if (decision.action === 'run') {
+      const child = spawn(process.execPath, [join(projectDir, 'scripts', 'daily-loop.mjs')], {
+        cwd: projectDir,
+        env: {...process.env, IHM_LOOP_TRIGGER: 'catch-up'},
+        detached: true,
+        stdio: 'ignore',
+        windowsHide: true,
+      });
+      child.unref();
+      loopCatchUpLaunched = true;
+    }
+    loopCatchUpNote = formatLoopCatchUpNote(decision, {host: inputs.host});
+  }
+} catch { /* 따라 돌기 판단이 실패해도 대화 시작은 그대로 */ }
+takeoverNote = [takeoverNote, loopCatchUpNote].filter(Boolean).join('\n'); // 따라 돌기 알림도 하던 일 쪽지 알림 자리(첫 줄 바로 아래)에 함께 붙인다
+
 const startBackgroundBriefingSync = () => {
   try {
     // --background: 하루 1회 가드는 건너뛰되, 다른 PC가 오늘 모아 올렸으면 다시 모으지 않는다(2026-12-14 두 PC 묶음 2, 예전 --force는 늘 다시 모았다)
@@ -152,7 +177,7 @@ if (checkDaily) {
     process.exit(0);
   }
   // 여기까지 왔으면 오늘 첫 대화다(브리핑 기록은 끝에서 남긴다). 점검·동기화와 나란히 네이버 자동 수집을 뒤에서 띄운다(기다리지 않음, 2026-12-05).
-  if (!skipSync) startNaverAutoInBackground({projectDir});
+  if (!skipSync && !loopCatchUpLaunched) startNaverAutoInBackground({projectDir});
 }
 
 // 2026-12-09 묶음 C: 60초 제한 안에서 97초가 걸려 알림이 버려지던 사고 해소.
@@ -160,6 +185,8 @@ if (checkDaily) {
 const waitSync = process.env.BRIEFING_WAIT_SYNC === '1';
 const [syncNote, studioSyncNote] = skipSync
   ? ['동기화 생략(테스트)', '스튜디오 수집 생략(테스트)']
+  : loopCatchUpLaunched
+    ? ['새벽 루프 따라 돌기가 동기화를 맡음(브리핑 뒤쪽 수집 생략)', '새벽 루프 따라 돌기가 스튜디오 수집을 맡음']
   : waitSync
     ? await Promise.all([
         ensureDashboard({waitMs: 12000}) // allow-literal: 동기 대기 모드 서버 켜기 대기

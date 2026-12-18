@@ -21,6 +21,7 @@ import {execFile, spawn} from 'node:child_process';
 import {existsSync, readFileSync, writeFileSync, openSync} from 'node:fs';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {LOOP_RUN_RECORD, isLoopRunActive, readLoopRunRecord, writeLoopRunRecord} from './loop-report.mjs';
 
 export const COMPETITOR_REFRESH_DAYS = 7;
 export const AUDIENCE_REFRESH_DAYS = 14;
@@ -113,6 +114,15 @@ async function run() {
   const step = async (name, fn) => {
     try { report.steps[name] = {ok: true, result: await fn()}; } catch (err) { report.steps[name] = {ok: false, error: err.message}; }
   };
+
+  // 겹쳐 돌기 막기(2026-12-18): 앞 실행이 아직 돌고 있으면(끝 표시 없음·3시간 안·프로세스 살아 있음) 아무 단계도 안 돌리고 기록도 안 덮어쓴다.
+  const prevRun = readLoopRunRecord(projectDir);
+  if (isLoopRunActive(prevRun)) {
+    console.log(JSON.stringify({skipped: 'already-running', record: LOOP_RUN_RECORD, prev: prevRun}));
+    return {startedAt: report.startedAt, ok: true, skipped: 'already-running', steps: {}};
+  }
+  const runRecord = {pid: process.pid, startedAt: report.startedAt, trigger: process.env.IHM_LOOP_TRIGGER || 'schedule'};
+  writeLoopRunRecord(projectDir, runRecord);
 
   // 다른 PC에서 고쳐 올린 코드를 먼저 받아, 오늘 새벽 수집과 자동 검사가 최신 코드로 돌게 한다(2026-12-05).
   // 전에는 집 PC에서 대화를 열어야만 받아서, 노트북에서 고친 것이 하루 늦게 검사됐다. 받기가 막혀도 루프는 지금 코드로 계속 돈다.
@@ -523,6 +533,7 @@ async function run() {
   report.finishedAt = new Date().toISOString();
   report.ok = Object.values(report.steps).every((s) => s.ok);
   writeFileSync(join(dataDir, 'daily-loop.json'), JSON.stringify(report, null, 2), 'utf8');
+  writeLoopRunRecord(projectDir, {...runRecord, finishedAt: report.finishedAt, ok: report.ok});
   console.log(JSON.stringify(report, null, 2));
   return report;
 }

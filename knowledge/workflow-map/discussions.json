@@ -1,5 +1,106 @@
 [
   {
+    "id": "2026-12-18-chat-loop-catchup-host-first-chat",
+    "date": "2026-12-18",
+    "status": "agreed",
+    "source": "chat",
+    "title": "대화 결정: 새벽 루프를 놓친 날은 담당 PC의 그날 첫 대화가 뒤에서 한 번 따라 돌린다 · 다른 PC 대화는 알림만",
+    "summary": "대표님 확정(2026-12-18 노트북 대화): 12/17·12/18 새벽 루프가 집 PC 잠자기로 이틀 연속 안 돎(bug-20261217-6). 고치는 길 ②(아침 첫 대화 때 안 돌았으면 한 번 돌리기)를 고르고, 따라 돌리는 PC는 담당 PC(data/loop-host.json, 지금 DESKTOP-UA9AKL2 집 PC)만으로 정함. 다른 PC 대화에는 \"오늘 새벽 루프 안 돎\" 알림만 띄운다.",
+    "why": "작업 예약의 놓친 실행 따라 돌기(StartWhenAvailable)가 잠자기 뒤에 돌지 않았고, 노트북은 12/04 결정대로 예약이 꺼져 있어 대신 돌지 않는다. 그래서 동기화·첫 7일 수집·경쟁 분석·지도 갱신이 하루씩 빠지고, 12/17 개편의 새벽 루프 실전 확인(test-20261217-3)도 못 닫는다. 밤에 PC를 깨우는 길(①)은 PC가 밤에 켜지는 일이라 고르지 않았다. 아무 PC나 따라 돌리는 안은 담당 규칙·동시 실행 막기까지 바꿔야 해서 대표님이 담당 PC만을 골랐다.",
+    "currentAndGaps": [
+      "전: 새벽 1시 예약 한 번뿐이라 놓치면 다음 날 새벽까지 아무도 돌리지 않는다.",
+      "빈 곳: 새벽 루프에 겹쳐 돌기를 막는 장치가 없다(예약이 늦게 따라 돌거나 대화가 동시에 띄우면 두 번 돈다).",
+      "빈 곳: 다른 PC에서는 새벽 루프가 빠진 것을 알려 주는 줄이 없다(공유 기록만 조용히 낡는다)."
+    ],
+    "proposal": [
+      "우선순위·실행 순서: 묶음 1개. 1-1 판단 → 1-2 시작 장치 연결 → 1-3 겹쳐 돌기 막기 → 1-4 시험. 예상 60~150분(짐작 · 시간 기록 실측 중간값이 예상의 0.2배라 실제는 더 짧을 수 있음).",
+      "1-1 판단 (20~40분): 오늘(한국 시각) 새벽 루프가 시작된 기록이 없고, 지금이 오늘 새벽 2시 뒤이고, 지금 루프가 돌고 있지 않으면 → 담당 PC면 뒤에서 한 번 돌리고, 다른 PC면 알림 줄만. 대화 시작 때마다 확인하지만 시작 기록이 생기면 그날은 다시 안 띄운다(그날 첫 대화가 띄우는 셈).",
+      "1-2 시작 장치 연결 (15~30분): 클로드·제미나이 공용 대화 시작 장치에서 창을 숨기고 기다리지 않게 띄운다. 안내판에 \"오늘 새벽 루프가 안 돌아 뒤에서 한 번 돌립니다\" 또는 다른 PC면 \"받아 둔 기록으로는 오늘 새벽 루프가 안 돎(담당 PC에서 대화를 열면 따라 돎)\" 한 줄.",
+      "1-3 겹쳐 돌기 막기 (15~30분): 새벽 루프가 시작할 때 깃에 안 올라가는 실행 기록(시작 시각·프로세스 번호)을 남기고, 앞 실행이 3시간 안이고 아직 살아 있으면 두 번째 실행은 바로 끝낸다. 끝나면 끝난 시각을 적는다.",
+      "1-4 시험 (15~30분): 판단 경우별 단위 시험(담당/다른 PC · 오늘 기록 있음/없음 · 새벽 2시 전/뒤 · 실행 중) + 겹쳐 돌기 시험 + 전체 시험 실패 0 + 시작 장치 10초 안 응답. 실전: 집 PC에서 새벽 루프를 놓친 날 첫 대화를 열면 그날 공유 기록(daily-loop-shared.json)이 올라오는지 → test-20261217-3·bug-20261217-6을 근거와 함께 닫는다."
+    ],
+    "tradeoffs": [
+      "담당 PC를 그날 켜지 않으면 그날은 못 돈다(대표님 선택: 담당 PC만). 다른 PC에는 알림만 뜬다.",
+      "대화 중에 루프(15~20분, 시험 단계 포함)가 뒤에서 돌아 PC가 잠시 무거워지고, 루프의 깃 받기·올리기가 대화 커밋과 겹칠 수 있다 — 같은 위험이 이미 시작 장치의 안전 받기에도 있다(bug-20261215-5).",
+      "다른 PC의 알림은 받아 둔 공유 기록 기준이라, 받기가 늦으면 실제로는 돌았는데 안 돌았다고 뜰 수 있다(문구에 \"받아 둔 기록으로는\"을 넣음)."
+    ],
+    "relatedFiles": [
+      {
+        "path": "scripts/loop-report.mjs",
+        "label": "놓친 날 판단(새벽 루프 기록 읽기)"
+      },
+      {
+        "path": "scripts/session-briefing-hook.mjs",
+        "label": "대화 시작 때 뒤에서 띄우기·알림 줄"
+      },
+      {
+        "path": "scripts/daily-loop.mjs",
+        "label": "겹쳐 돌기 막기(실행 기록)"
+      },
+      {
+        "path": "scripts/workflow-map.mjs",
+        "label": "Y1 단계 본문"
+      }
+    ],
+    "linkItems": [
+      {
+        "id": "loop-catchup",
+        "label": "🔁 새벽 루프 놓친 날 담당 PC 첫 대화가 뒤에서 한 번 따라 돎 · 다른 PC는 알림"
+      }
+    ],
+    "suggestedLinks": [
+      {
+        "itemId": "loop-catchup",
+        "stageId": "Y1"
+      }
+    ],
+    "comments": {},
+    "appliedItems": {
+      "loop-catchup": {
+        "state": "active",
+        "note": "2026-12-18 구현(길 안내 2026-12-18-loop-catchup · Sonnet 높음 구현, PC 재부팅으로 끊긴 뒤 메인 Opus가 대조·시험): loop-report.mjs decideLoopCatchUp·readLoopCatchUpInputs·formatLoopCatchUpNote·isLoopRunActive, 시작 장치가 담당 PC면 IHM_LOOP_TRIGGER=catch-up으로 뒤에서 한 번 띄우고 다른 PC는 알림 줄, daily-loop.mjs 첫 단계 전 실행 기록(daily-loop-run.json, 깃 제외)으로 겹쳐 돌기 막기. 노트북 실측 판단 notify(마지막 시작 12/16 01:00).",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/loop-report.test.mjs",
+              "has": "따라 돌기: 담당 PC·오늘 기록 없음·2시 이후면 run"
+            },
+            {
+              "path": "scripts/tests/daily-loop.test.mjs",
+              "has": "2026-12-18 겹쳐 돌기 막기"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/session-briefing-hook.mjs",
+            "has": "decideLoopCatchUp"
+          },
+          {
+            "path": "scripts/daily-loop.mjs",
+            "has": "isLoopRunActive(prevRun)"
+          },
+          {
+            "path": "scripts/loop-report.mjs",
+            "has": "export function decideLoopCatchUp"
+          }
+        ],
+        "stageBody": [
+          {
+            "stage": "Y1",
+            "has": "담당 PC 첫 대화가 뒤에서 한 번 따라"
+          }
+        ],
+        "verify": {
+          "kind": "pending",
+          "memo": "test-20261217-3"
+        }
+      }
+    },
+    "mindmapMd": "# 12/18 새벽 루프 놓친 날 따라 돌리기\n## 문제\n- 집 PC 잠자기로 12/17·12/18 새벽 루프 안 돎\n- 노트북은 예약 꺼짐이라 대신 안 돎\n- 겹쳐 돌기 막는 장치 없음\n## 결정\n- 담당 PC 그날 첫 대화가 뒤에서 한 번\n- 다른 PC 대화는 알림만\n- 시작할 때 실행 기록 → 두 번째 실행은 끝냄\n## 확인\n- 시험: 판단 경우별 · 겹쳐 돌기\n- 실전: 놓친 날 집 PC 첫 대화 → 공유 기록 올라옴\n"
+  },
+  {
     "id": "2026-12-16-chat-stop-test-sheets-upload-ep42",
     "date": "2026-12-16",
     "status": "applied",

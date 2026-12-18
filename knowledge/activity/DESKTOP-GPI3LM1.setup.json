@@ -1,6 +1,6 @@
 {
   "pc": "DESKTOP-GPI3LM1",
-  "checkedAt": "2026-12-15T03:34:43.164Z",
+  "checkedAt": "2026-12-18T02:03:57.802Z",
   "items": {
     "desktop-icon": {
       "ok": true,
@@ -12,12 +12,7 @@
     },
     "ai-hooks-firing": {
       "ok": true,
-      "note": "클로드 ✓ · 제미나이 흔적 기록 시작 전 대화(판정 안 함)"
-    },
-    "whisper-cpp": {
-      "ok": true,
-      "note": "",
-      "optional": true
+      "note": "클로드 ✓ · 제미나이 ✓"
     },
     "ffmpeg": {
       "ok": true,
@@ -26,6 +21,11 @@
     "git-hooks": {
       "ok": true,
       "note": "지금 .githooks"
+    },
+    "whisper-cpp": {
+      "ok": true,
+      "note": "",
+      "optional": true
     },
     "yt-dlp": {
       "ok": true,
@@ -37,8 +37,8 @@
       "optional": true
     },
     "hidden-launch": {
-      "ok": true,
-      "note": "검은 창 없음(예약 작업·바탕화면 아이콘 모두 숨김 방식이거나 해당 없음)"
+      "ok": false,
+      "note": "바로 하기 시작함: 고칠 것 없음"
     }
   }
 }

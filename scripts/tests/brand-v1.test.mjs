@@ -136,13 +136,26 @@ test('steppedEase · motionPreset · buildMotionTokenScript: 12fps 끊김·말�
   assert.equal(brandMotion.stepped('long'), 'steps(4)');
 });
 
-test('syncBrandFonts: 공용 서랍에서 브랜드 폰트 5종을 복사하고, 빠졌으면 fonts:setup 안내로 막는다', () => {
+test('syncBrandFonts: 공용 서랍에서 브랜드 폰트 5종을 복사하고, 빠지거나 1KB 이하면 fonts:setup 안내로 막는다', () => {
   withTmp((dir) => {
-    const res = syncBrandFonts(dir);
+    const fakeDrawer = join(dir, 'fake-drawer');
+    mkdirSync(fakeDrawer, { recursive: true });
+    for (const f of BRAND_V1.fonts.files) {
+      writeFileSync(join(fakeDrawer, f), Buffer.alloc(2048, 0x41));
+    }
+
+    const res = syncBrandFonts(dir, { drawerDir: fakeDrawer });
     assert.equal(res.files.length, 5);
     for (const f of BRAND_V1.fonts.files) {
       assert.ok(existsSync(join(dir, 'assets', 'fonts', f)), `${f} 복사 누락`);
     }
+
+    const tinyDrawer = join(dir, 'tiny-drawer');
+    mkdirSync(tinyDrawer, { recursive: true });
+    for (const f of BRAND_V1.fonts.files) {
+      writeFileSync(join(tinyDrawer, f), Buffer.alloc(512, 0x42));
+    }
+    assert.throws(() => syncBrandFonts(dir, { drawerDir: tinyDrawer }), /fonts:setup/);
 
     const emptyDrawer = join(dir, 'empty-drawer');
     mkdirSync(emptyDrawer, { recursive: true });

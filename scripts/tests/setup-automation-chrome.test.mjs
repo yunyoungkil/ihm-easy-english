@@ -8,6 +8,7 @@ import {
   AUTOMATION_DEFAULT_PORT,
   AUTOMATION_FALLBACK_PORTS,
   AUTOMATION_LANG_FLAGS,
+  AUTOMATION_PORT_FILE,
   MINIMIZED_LAUNCH_FLAGS,
   buildMinimizedLaunchCommand,
   disableProfileAutoTranslate,
@@ -16,6 +17,8 @@ import {
   probeCdpPort,
   setupAutomationChrome,
 } from '../setup-automation-chrome.mjs';
+import {NAVER_CHROME_PORT} from '../pillar1-keywords.mjs';
+import {STUDIO_PORT} from '../setup-studio-chrome.mjs';
 
 test('setupAutomationChrome: Windows가 아니면 supported:false를 반환한다', async () => {
   const res = await setupAutomationChrome({platform: 'linux'});
@@ -183,9 +186,11 @@ test('launchMinimized: powershell을 숨김 실행으로 부른다(detached는 �
   assert.deepEqual(opts, {stdio: 'ignore', windowsHide: true});
 });
 
-test('포트·언어 플래그 상수: 9222 기본, 9224..9230 우회, en-US 및 Translate 비활성화 플래그가 고정되어 있다', () => {
+test('포트·언어 플래그 상수: 9222 기본, 우회 포트 목록은 네이버(9226)·스튜디오(9223)와 겹치지 않는다', () => {
   assert.equal(AUTOMATION_DEFAULT_PORT, 9222);
-  assert.deepEqual(AUTOMATION_FALLBACK_PORTS, [9224, 9225, 9226, 9227, 9228, 9229, 9230]);
+  assert.deepEqual(AUTOMATION_FALLBACK_PORTS, [9224, 9225, 9227, 9228, 9229, 9230, 9231]);
+  assert.ok(!AUTOMATION_FALLBACK_PORTS.includes(NAVER_CHROME_PORT), `우회 목록에 NAVER_CHROME_PORT(${NAVER_CHROME_PORT})가 들어 있음`);
+  assert.ok(!AUTOMATION_FALLBACK_PORTS.includes(STUDIO_PORT), `우회 목록에 STUDIO_PORT(${STUDIO_PORT})가 들어 있음`);
   assert.deepEqual(AUTOMATION_LANG_FLAGS, ['--lang=en-US', '--disable-features=Translate']);
 });
 
@@ -230,67 +235,110 @@ test('probeCdpPort: cdp(webSocketDebuggerUrl 있음)·busy(404 또는 비-CDP 20
   assert.deepEqual(free, {status: 'free'});
 });
 
-test('ensureAutomationChrome: 9222 충돌(404) 시 9224 재사용 또는 새 실행(번역 끄기·언어 플래그 포함)으로 자동 우회한다', async () => {
-  // 1) 9222 busy(404), 9224 이미 CDP 떠 있음 -> 재사용
-  let launches = 0;
-  const reused = await ensureAutomationChrome({
-    platform: 'win32',
-    fetchFn: async (url) => {
-      if (String(url).includes(':9222/')) return {ok: false, status: 404};
-      if (String(url).includes(':9224/')) return {ok: true, status: 200, json: async () => ({webSocketDebuggerUrl: 'ws://127.0.0.1:9224/b'})};
-      throw new Error('ECONNREFUSED');
-    },
-    launchImpl: () => { launches += 1; },
-    sleepFn: async () => {},
-  });
-  assert.equal(launches, 0);
-  assert.deepEqual(reused, {
-    port: 9224,
-    wsUrl: 'ws://127.0.0.1:9224/b',
-    endpoint: 'http://127.0.0.1:9224',
-    reused: true,
-    bypassedPreferred: true,
-    busyPorts: [9222],
-  });
-
-  // 2) 9222 busy(404), 9224 free -> 9224에 새로 띄우고 translate.enabled=false 저장
+test('ensureAutomationChrome: 9222 충돌(404) 시 기록된 우회 포트만 재사용하고, 미기록 타인 크롬은 건너뛰어 새로 띄운다', async () => {
   const root = mkdtempSync(join(tmpdir(), 'ensure-chrome-'));
   try {
     const fakeChrome = join(root, 'chrome.exe');
     writeFileSync(fakeChrome, '');
-    const defDir = join(root, 'Google', 'Chrome', 'AutomationProfile', 'Default');
+    const profileDir = join(root, 'Google', 'Chrome', 'AutomationProfile');
+    const defDir = join(profileDir, 'Default');
     mkdirSync(defDir, {recursive: true});
     writeFileSync(join(defDir, 'Preferences'), JSON.stringify({translate: {enabled: true}}));
+    const env = {LOCALAPPDATA: root, USERPROFILE: root};
 
-    let up9224 = false;
-    const launchCalls = [];
-    const launched = await ensureAutomationChrome({
+    // 1) 9222가 free인데 다른 포트(9224·9226)에 남의 CDP가 떠 있어도 재사용하지 않고 9222에 새로 띄운다
+    let up9222 = false;
+    const freeLaunchCalls = [];
+    const onPreferred = await ensureAutomationChrome({
       platform: 'win32',
-      env: {LOCALAPPDATA: root, USERPROFILE: root},
+      env,
       chromeCandidates: [fakeChrome],
       fetchFn: async (url) => {
-        if (String(url).includes(':9222/')) return {ok: false, status: 404};
-        if (String(url).includes(':9224/') && up9224) {
-          return {ok: true, status: 200, json: async () => ({webSocketDebuggerUrl: 'ws://127.0.0.1:9224/new'})};
+        if (String(url).includes(':9222/') && up9222) {
+          return {ok: true, status: 200, json: async () => ({webSocketDebuggerUrl: 'ws://127.0.0.1:9222/own'})};
+        }
+        if (String(url).includes(':9224/') || String(url).includes(':9226/')) {
+          return {ok: true, status: 200, json: async () => ({webSocketDebuggerUrl: 'ws://127.0.0.1:9226/foreign'})};
         }
         throw new Error('ECONNREFUSED');
       },
-      launchImpl: (opts) => { launchCalls.push(opts); up9224 = true; },
+      launchImpl: (opts) => { freeLaunchCalls.push(opts); up9222 = true; },
       sleepFn: async () => {},
     });
-    assert.equal(launchCalls.length, 1);
-    assert.ok(launchCalls[0].args.includes('--remote-debugging-port=9224'));
+    assert.equal(freeLaunchCalls.length, 1);
+    assert.ok(freeLaunchCalls[0].args.includes('--remote-debugging-port=9222'));
+    assert.deepEqual(onPreferred, {
+      port: 9222,
+      wsUrl: 'ws://127.0.0.1:9222/own',
+      endpoint: 'http://127.0.0.1:9222',
+      reused: false,
+      bypassedPreferred: false,
+      busyPorts: [],
+    });
+
+    // 2) 9222 busy(404), 9224에 기록 없는 타인 CDP가 떠 있으면 건너뛰고 9225에 새로 띄운 뒤 포트 기록 저장
+    let up9225 = false;
+    const skipForeignCalls = [];
+    const launched = await ensureAutomationChrome({
+      platform: 'win32',
+      env,
+      chromeCandidates: [fakeChrome],
+      fetchFn: async (url) => {
+        if (String(url).includes(':9222/')) return {ok: false, status: 404};
+        if (String(url).includes(':9224/')) {
+          return {ok: true, status: 200, json: async () => ({webSocketDebuggerUrl: 'ws://127.0.0.1:9224/foreign'})};
+        }
+        if (String(url).includes(':9225/') && up9225) {
+          return {ok: true, status: 200, json: async () => ({webSocketDebuggerUrl: 'ws://127.0.0.1:9225/new'})};
+        }
+        throw new Error('ECONNREFUSED');
+      },
+      launchImpl: (opts) => { skipForeignCalls.push(opts); up9225 = true; },
+      sleepFn: async () => {},
+    });
+    assert.equal(skipForeignCalls.length, 1);
+    assert.ok(skipForeignCalls[0].args.includes('--remote-debugging-port=9225'));
     for (const f of [...AUTOMATION_LANG_FLAGS, ...MINIMIZED_LAUNCH_FLAGS]) {
-      assert.ok(launchCalls[0].args.includes(f), f);
+      assert.ok(skipForeignCalls[0].args.includes(f), f);
     }
     assert.equal(JSON.parse(readFileSync(join(defDir, 'Preferences'), 'utf8')).translate.enabled, false);
+    assert.equal(JSON.parse(readFileSync(join(profileDir, AUTOMATION_PORT_FILE), 'utf8')).port, 9225);
     assert.deepEqual(launched, {
-      port: 9224,
-      wsUrl: 'ws://127.0.0.1:9224/new',
-      endpoint: 'http://127.0.0.1:9224',
+      port: 9225,
+      wsUrl: 'ws://127.0.0.1:9225/new',
+      endpoint: 'http://127.0.0.1:9225',
       reused: false,
       bypassedPreferred: true,
-      busyPorts: [9222],
+      busyPorts: [9222, 9224],
+    });
+
+    // 3) 방금 기록된 9225가 여전히 CDP로 떠 있고 9222가 busy면 9225를 재사용한다
+    let launches = 0;
+    const reused = await ensureAutomationChrome({
+      platform: 'win32',
+      env,
+      chromeCandidates: [fakeChrome],
+      fetchFn: async (url) => {
+        if (String(url).includes(':9222/')) return {ok: false, status: 404};
+        if (String(url).includes(':9224/')) {
+          return {ok: true, status: 200, json: async () => ({webSocketDebuggerUrl: 'ws://127.0.0.1:9224/foreign'})};
+        }
+        if (String(url).includes(':9225/')) {
+          return {ok: true, status: 200, json: async () => ({webSocketDebuggerUrl: 'ws://127.0.0.1:9225/own'})};
+        }
+        throw new Error('ECONNREFUSED');
+      },
+      launchImpl: () => { launches += 1; },
+      sleepFn: async () => {},
+    });
+    assert.equal(launches, 0);
+    assert.deepEqual(reused, {
+      port: 9225,
+      wsUrl: 'ws://127.0.0.1:9225/own',
+      endpoint: 'http://127.0.0.1:9225',
+      reused: true,
+      bypassedPreferred: true,
+      busyPorts: [9222, 9224],
     });
   } finally {
     rmSync(root, {recursive: true, force: true});

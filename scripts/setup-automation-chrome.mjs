@@ -3,8 +3,20 @@ import path from 'node:path';
 import { spawn, execSync } from 'node:child_process';
 
 export const AUTOMATION_DEFAULT_PORT = 9222;
-export const AUTOMATION_FALLBACK_PORTS = [9224, 9225, 9226, 9227, 9228, 9229, 9230];
+export const AUTOMATION_FALLBACK_PORTS = [9224, 9225, 9227, 9228, 9229, 9230, 9231];
 export const AUTOMATION_LANG_FLAGS = ['--lang=en-US', '--disable-features=Translate'];
+export const AUTOMATION_PORT_FILE = 'automation-cdp-port.json';
+
+function readRecordedPort(profileDir) {
+  try {
+    const p = JSON.parse(fs.readFileSync(path.join(profileDir, AUTOMATION_PORT_FILE), 'utf8'))?.port;
+    return Number.isInteger(p) ? p : null;
+  } catch { return null; }
+}
+
+function writeRecordedPort(profileDir, port) {
+  try { fs.writeFileSync(path.join(profileDir, AUTOMATION_PORT_FILE), JSON.stringify({ port, at: new Date().toISOString() }), 'utf8'); } catch {}
+}
 
 /** 내려간 창에서 자동화가 멈추지 않게 크롬을 띄울 때 함께 넣는 플래그(2026-12-14 길 안내 no-focus-steal ①). */
 export const MINIMIZED_LAUNCH_FLAGS = [
@@ -95,31 +107,32 @@ export async function ensureAutomationChrome({
     throw new Error('자동화용 크롬은 Windows 환경에서만 지원합니다');
   }
 
-  const ports = [...new Set([preferredPort, ...(fallbackPorts || [])])];
+  const { profileDir, chromePath } = resolveChromePaths({ env, chromeCandidates });
   const busyPorts = [];
   const freePorts = [];
-
-  for (const port of ports) {
-    const probe = await probeCdpPort(port, { fetchFn });
-    if (probe.status === 'cdp') {
-      return {
-        port,
-        wsUrl: probe.wsUrl,
-        endpoint: `http://127.0.0.1:${port}`,
-        reused: true,
-        bypassedPreferred: port !== preferredPort,
-        busyPorts,
-      };
+  const pref = await probeCdpPort(preferredPort, { fetchFn });
+  if (pref.status === 'cdp') {
+    return { port: preferredPort, wsUrl: pref.wsUrl, endpoint: `http://127.0.0.1:${preferredPort}`, reused: true, bypassedPreferred: false, busyPorts };
+  }
+  if (pref.status === 'free') {
+    freePorts.push(preferredPort);
+  } else {
+    busyPorts.push(preferredPort);
+    const recorded = readRecordedPort(profileDir);
+    for (const port of [...new Set(fallbackPorts || [])].filter((p) => p !== preferredPort)) {
+      const probe = await probeCdpPort(port, { fetchFn });
+      if (probe.status === 'cdp' && port === recorded) {
+        return { port, wsUrl: probe.wsUrl, endpoint: `http://127.0.0.1:${port}`, reused: true, bypassedPreferred: true, busyPorts };
+      }
+      if (probe.status === 'free') freePorts.push(port);
+      else busyPorts.push(port);
     }
-    if (probe.status === 'busy') busyPorts.push(port);
-    else freePorts.push(port);
   }
 
   if (!freePorts.length) {
     throw new Error(`자동화용 크롬 포트를 열 수 없습니다(모든 후보 포트가 사용 중: ${busyPorts.join(', ')})`);
   }
 
-  const { profileDir, chromePath } = resolveChromePaths({ env, chromeCandidates });
   if (!chromePath) {
     throw new Error('자동화용 Chrome 실행 파일을 찾지 못했습니다');
   }
@@ -147,12 +160,13 @@ export async function ensureAutomationChrome({
       await sleepFn(500);
       const probe = await probeCdpPort(port, { fetchFn });
       if (probe.status === 'cdp') {
+        if (port !== preferredPort) writeRecordedPort(profileDir, port);
         return {
           port,
           wsUrl: probe.wsUrl,
           endpoint: `http://127.0.0.1:${port}`,
           reused: false,
-          bypassedPreferred: port !== preferredPort,
+          bypassedPreferred: port !== preferredPort && busyPorts.includes(preferredPort),
           busyPorts,
         };
       }
@@ -378,10 +392,11 @@ export async function setupAutomationChrome({
 
   // 4. Launch (or bypass 9222 if busy)
   if (!isRunning && status9222 === 'busy') {
+    const recorded = readRecordedPort(profileDir);
     let firstFree = null;
     for (const candidate of fallbackPorts || []) {
       const probe = await probeCdpPort(candidate, { fetchFn });
-      if (probe.status === 'cdp') {
+      if (probe.status === 'cdp' && candidate === recorded) {
         port = candidate;
         isRunning = true;
         break;
@@ -408,6 +423,7 @@ export async function setupAutomationChrome({
           await sleepFn(500);
           const probe = await probeCdpPort(firstFree, { fetchFn });
           if (probe.status === 'cdp') {
+            writeRecordedPort(profileDir, firstFree);
             port = firstFree;
             isRunning = true;
             break;

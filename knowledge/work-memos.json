@@ -5431,9 +5431,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Gemini 4 Neon",
       "source": "auto-test:youtube-publish",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-18T18:28:55+09:00",
+      "evidence": "매일 자동 루프(2026-12-18T09:28:55.047Z) 단계 [postPublish] 전원 성공 자동 확인",
       "checkOn": "2026-12-18",
       "route": "now",
       "comments": [

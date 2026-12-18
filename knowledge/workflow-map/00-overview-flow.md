@@ -1,15 +1,15 @@
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
 # 00. 채널 전체 운영 큰 그림 (순서도)
 
-> 갱신: 2026-12-18 20:30 KST · 작업 단계 23개: 정상 17 · 점검 필요 2 · 대표님 확인 대기 0 · 고장 4
+> 갱신: 2026-12-18 23:41 KST · 작업 단계 23개: 정상 18 · 점검 필요 1 · 대표님 확인 대기 0 · 고장 4
 
 ```mermaid
 flowchart TB
   subgraph YT["🔁 유튜브 영상 루프"]
     direction TB
   Y1["🔴 Y1 매일 수집 (새벽 자동 + 아침 조사탭 수동)<br/>⚙️ 자동<br/>🐞2 ✨1 🧪5"]
-  Y2["🟠 Y2 기획·소재 고르기<br/>🙋 대표님 승인·선택<br/>✨1 🧪1"]
-  Y3["🟠 Y3 비교 시트·대본 작성<br/>🤖 AI 작업<br/>🐞7 🧪1"]
+  Y2["Y2 기획·소재 고르기<br/>🙋 대표님 승인·선택<br/>✨1 🧪1"]
+  Y3["🟠 Y3 비교 시트·대본 작성<br/>🤖 AI 작업<br/>🐞7 🧪2"]
   Y3_REVIEW["Y3-검수 시트·대본 검수 (승인 관문 1)<br/>🙋 대표님 승인·선택"]
   Y4["Y4 화면·음성·영상 제작<br/>🤖 AI 작업<br/>🐞2"]
   Y4_REVIEW["Y4-검수 렌더 전 검수 (승인 관문 2)<br/>🙋 대표님 승인·선택"]
@@ -85,7 +85,7 @@ flowchart TB
   classDef waiting fill:#f5f3ff,stroke:#7c3aed,color:#4c1d95,stroke-width:2.5px
   classDef otherLoop fill:#f1f5f9,stroke:#94a3b8,color:#64748b,stroke-dasharray:4 3
   class Y1 broken
-  class Y2 stale
+  class Y2 stepOk
   class Y3 stale
   class Y3_REVIEW gateOk
   class Y4 stepOk

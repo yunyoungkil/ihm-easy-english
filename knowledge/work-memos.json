@@ -5581,6 +5581,31 @@
           "at": "2026-12-18T20:01:39+09:00"
         }
       ]
+    },
+    {
+      "id": "test-20261218-1",
+      "kind": "test",
+      "title": "전체 초벌 한 번 방식이 EP45에서 잘 되는지",
+      "detail": "훅 확정 → 나머지 대본을 글로 확인 → 새 그림 없이 끝까지 이은 전체 초벌 한 번 → 짚은 장면만 고침. 대표님: 해 보면서 별로면 다른 방법을 쓴다. 볼 것: 대표님 반응, 고친 장면 수, 초벌에 든 시간",
+      "stageIds": [
+        "Y3"
+      ],
+      "createdAt": "2026-12-18T23:41:39+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "checkOn": "2026-12-21",
+      "route": "now",
+      "comments": [
+        {
+          "text": "EP45 전체 초벌을 보여 드린 뒤 방식이 괜찮았는지 한 번 묻고, 별로면 1분씩 나누기 같은 다른 방법으로 바꾼다.",
+          "by": "AI",
+          "at": "2026-12-18T23:41:39+09:00"
+        }
+      ]
     }
   ],
   "todoComments": {
@@ -8155,6 +8180,22 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": ""
+    },
+    {
+      "id": "time-20261218-6",
+      "task": "EP45 4차 초벌(첫 20초 새 안)",
+      "estimateMin": [
+        40,
+        80
+      ],
+      "startedAt": "2026-12-18T23:21:51+09:00",
+      "endedAt": "2026-12-18T23:44:49+09:00",
+      "actualMin": 23,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": "4차 초벌 + 작업 방식 기록 + 다른 PC 조건 시험까지. 커밋 전 검사 시간은 뺌"
     }
   ],
   "ideaComments": {

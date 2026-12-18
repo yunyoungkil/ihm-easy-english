@@ -505,6 +505,7 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/planning-auto-picks.mjs', label: '매일 새벽 추천 후보 2~3개 + 권장 공개 시기 뽑기'},
     ],
     checks: [
+      '사람들이 찾는 말에서 글감 출발 · 쓰기 전 질문 네 개(12/19)',
       '핵심 주 검색어 중복(자기 잠식) 차단',
       '대기열 6개 이상 유지 및 3편 버퍼 예약 준비',
       '네이버 API 허브 월 500건 하드 브레이크 및 14일 추세 캐시',
@@ -741,6 +742,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     ],
     checks: [
       '100% 발음 원리 통일(공개 30일 안 롱폼 복습 후보)',
+      '입구는 사람들이 찾는 생활 단어 · 알맹이는 소리 원리 · 쓰기 전 질문 네 개(12/19)',
       '검색 수요·구글 실측 확인',
     ],
   },

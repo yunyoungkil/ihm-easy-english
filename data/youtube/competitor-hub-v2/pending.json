@@ -2,26 +2,6 @@
   "version": 1,
   "items": [
     {
-      "videoId": "7x5IukOgFbs",
-      "multiplier": 2,
-      "capped": false,
-      "sourceTag": "조사탭-롱폼-키워드",
-      "query": "영어 발음",
-      "addedAt": "2026-12-16T02:26:33.824Z",
-      "attempts": 0,
-      "lastReason": ""
-    },
-    {
-      "videoId": "YA0QaCx-AW4",
-      "multiplier": 2,
-      "capped": false,
-      "sourceTag": "조사탭-롱폼-키워드",
-      "query": "영어 발음",
-      "addedAt": "2026-12-16T02:26:33.824Z",
-      "attempts": 0,
-      "lastReason": ""
-    },
-    {
       "videoId": "DUzqrPusXCw",
       "multiplier": 17,
       "capped": false,
@@ -38,16 +18,6 @@
       "sourceTag": "조사탭-쇼츠-실적우수",
       "query": "",
       "addedAt": "2026-12-16T02:26:33.834Z",
-      "attempts": 0,
-      "lastReason": ""
-    },
-    {
-      "videoId": "r9SxN3WZlRg",
-      "multiplier": 2,
-      "capped": false,
-      "sourceTag": "조사탭-쇼츠-키워드",
-      "query": "영어 발음",
-      "addedAt": "2026-12-16T02:26:33.830Z",
       "attempts": 0,
       "lastReason": ""
     },

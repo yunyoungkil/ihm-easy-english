@@ -1,0 +1,307 @@
+{
+  "videoId": "7x5IukOgFbs",
+  "matchedKeyword": "",
+  "sourceTag": "조사탭-롱폼-키워드",
+  "analysisModels": [
+    "gemini-4-hydrogen-high"
+  ],
+  "transcriptSource": "youtube",
+  "collectedVia": [
+    "인사이트 조사탭"
+  ],
+  "studioFoldsHint": 2,
+  "format": "롱폼",
+  "title": "듣기 지옥은 축약에서 시작된다 🔥 | 영어축약발음 몰아보기",
+  "channelId": "UCbrCn3Bl4Cf9tGCTSa4GCLQ",
+  "channelTitle": "이지 액센트 Easy Accent",
+  "publishedAt": "2026-08-13T12:00:07Z",
+  "durationSec": 1090,
+  "stats": {
+    "viewCount": 28760,
+    "likeCount": 970,
+    "commentCount": 71
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-18T03:56:15.080Z",
+    "outlierRatio": 2,
+    "ratioDenominator": 21060,
+    "ratioPeerCount": 5,
+    "ratioStatus": "ok",
+    "ratioReason": null,
+    "ratioSource": "유튜브 스튜디오",
+    "computedRatio": 1.37
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 34,
+    "keptCount": 23,
+    "droppedByRule": {
+      "ownerOrLink": 0,
+      "praiseOrEmoji": 8,
+      "commercialInquiry": 0,
+      "techComplaint": 0,
+      "tooShort": 3
+    }
+  },
+  "quoteVerification": {
+    "total": 51,
+    "verified": 51,
+    "dropped": 0,
+    "passRate": 100
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "고통 진단(듣기 지옥) + 단일 원인 제시(축약) + 몰아보기(롱폼 컴필레이션) 결합",
+        "why": "영어 듣기가 들리지 않는 막연한 좌절감을 '듣기 지옥'으로 극대화하고 그 원인을 '축약' 하나로 명쾌하게 특정해 해결 기대감과 손실 회피 심리를 자극하며, '몰아보기' 키워드로 1090초 분량의 학습 효율과 한 번에 끝낸다는 가치를 소구한다.",
+        "quote": "듣기 지옥은 축약에서 시작된다 🔥 | 영어축약발음 몰아보기"
+      },
+      "descriptionPattern": {
+        "structure": "상단 검색용 해시태그 13개 배치 → 💡 축약 발음 학습 태도 및 한글 표기 활용 팁 → ✨ 암기 한계를 넘는 반복 연습(Muscle Memory) 전략 → 🧩 영어 축약이 일어나는 6가지 언어학적 원리와 [약화·탈락·결합] 요약",
+        "tags": [
+          "#영어축약발음",
+          "#영어발음",
+          "#영어듣기",
+          "#영어말하기",
+          "#영어",
+          "#영어공부",
+          "#영어회화",
+          "#영어단어",
+          "#미드영어",
+          "#직장인영어",
+          "#생활영어",
+          "#여행영어",
+          "#영어쉐도잉"
+        ],
+        "quote": "가장 쉬운 방법은 내 입에 잘 붙고 자주 쓸 만한 문장 하나를 골라, 시간 간격을 두고 반복 연습하는 거예요"
+      },
+      "synergy": "제목에서 '듣기 지옥'의 핵심 원인을 축약 발음으로 단정해 클릭과 몰아보기 시청 동기를 이끌어내고, 설명란에서 구체적인 학습법과 축약이 자연스러운 언어 현상인 원리를 체계적으로 짚어 1090초 롱폼 영상의 반복 학습 당위성과 전문성을 뒷받침한다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "인사말이나 배경 설명을 생략하고 'Was that'을 세 번 연달아 반복한 뒤 '편하게 발음할 수 있어요'라는 실용적 해결책을 바로 제시해 초반 시선을 붙잡는 훅 구조",
+        "quote": "Was that was that was that? Was that was으로 편하게 발음할 수 있어요."
+      },
+      "curiosityOpenClose": {
+        "what": "원어민 문장 앞부분을 반복해 발음 궁금증을 연 뒤 축약 발음 규칙을 알려주고, 이어지는 짧은 예문과 '>>' 이후의 전체 문장 확인으로 궁금증을 해소하는 반복 구조",
+        "quote": "What does it? What does it What is it? What is it? 혹은 what is it? What is it? What is으로 편하게 발음할 수 있어요. What is it? What is it say? What is it? What is it tast l"
+      },
+      "causality": {
+        "what": "이론적 음성학 설명 대신 '표기 표현 → 편하게 발음하는 형태 → 실제 회화 예문 적용'으로 이어지는 실전 패턴 중심의 인과적 전개",
+        "quote": "should have should have는 should로 편하게 발음할 수 있어요. I should cold you. I should know should"
+      },
+      "openLoops": [
+        {
+          "what": "'혹은'으로 복수의 발음 변형을 예고해 뒤이어 나올 실제 예문에 대한 기대감을 여는 루프",
+          "quote": "What is there to? What is there to watch? 와츠르 혹은 와서르 왓르 왓르로 편하게 발음할 수 있어요."
+        },
+        {
+          "what": "'What if I' 미완성 질문 구절을 연속 제시해 상황이 어떻게 이어질지 청자의 집중을 유지하는 루프",
+          "quote": "What if I What if I worfy로 편하게 발음할 수 있어요. What if I What if I fair? What if I What if I don't like it?"
+        },
+        {
+          "what": "새로운 패턴의 발음 안내 문장만 열어둔 채 자막이 끝나 다음 예문을 기다리게 만드는 미회수 루프",
+          "quote": "do you want any do you want any는 편하게 발음할 수 있어요."
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "기계적인 질문 패턴 드릴 도중 '커자임' 구간과 '[음악]' 삽입 및 '발음될 수 있어요'로의 어미 변주로 단조로움을 환기",
+          "quote": "커자임은 그으로 편하게 발음할 수 있어요. busy working so goody [음악] she did she g 편하게 발음될 수 있어요"
+        },
+        {
+          "what": "예문 연쇄 직후 '[콧방귀] [음악]' 비언어적 요소로 호흡을 끊고 새 질문 패턴('Do you have any?')으로 전환",
+          "quote": "Why is your face like that? [콧방귀] [음악] Do you have any? Do you have any는? 혹은니로 편하게 발음할 수 있어요."
+        },
+        {
+          "what": "'[목을 가다듬음]' 구간으로 리듬을 깬 뒤 'we are out of' 평서문 축약 패턴으로 흐름 전환",
+          "quote": "we are out of we are out of는 [목을 가다듬음] 우르로 편하게 발음할 수 있어요."
+        }
+      ],
+      "viewerActions": [
+        {
+          "what": "구독·좋아요 같은 직접적 CTA는 자막에 없으며, '>>' 구분으로 반복 재생과 섀도잉을 유도하는 간접적 참여 구조",
+          "quote": "What does it say? >> What does it t like? >> What does it matter? >>"
+        },
+        {
+          "what": "'~로 편하게 발음할 수 있어요'라는 부담 완화 멘트 뒤 짧은 3연속 예문을 배치해 시청자가 바로 소리 내어 따라 하게 유도",
+          "quote": "how do you how do you how do you how do you how유로 편하게 발음할 수 있어요. How do you do that? How do you how do you know that? How do you how takeoffe?"
+        }
+      ],
+      "evidenceOrAnalogy": {
+        "what": "추상적 비유나 통계 대신 한글 소리 근사치('세니' 등)와 실제 생활 예문('water left', 'coffee left')을 즉각 제시해 발음 변화를 체감시키는 실증 방식",
+        "quote": "is there any is there니 세니 세니로 편하게 발음할 수 있어요 세니 세워 water left 세니 세니 coffee left 세이 세니 left"
+      },
+      "speechAndPacing": {
+        "what": "영어 구절 2~5회 연타 → 한국어 발음 안내 → 예문 3개 → '>>' 마무리 확인으로 이어지는 일정하고 빠른 드릴 템포",
+        "quote": "Where are you? Where are you? Were you? Were you? Were you 편하게 발음할 수 있어요. Where are you from? Where you going? You are you coming from? Where are you from? Wher"
+      },
+      "endingPayoff": {
+        "what": "별도의 요약 아웃트로 없이 'what was I' 패턴 회수 후 'do you want any' 패턴 안내 문장으로 직결되며 마무리되는 열린 종결",
+        "quote": "what was I what was I는 was I was I was I로 편하게 발음할 수 있어요. was thinking was supposed to do you want any do you want any는 편하게 발음할 수 있어요."
+      }
+    },
+    "comments": {
+      "resonated": [
+        {
+          "point": "축약·연음·생략 인풋을 모르면 아무리 반복해 들어도 철자 그대로는 절대 들리지 않는다는 깨달음",
+          "quote": "진심 이런 인풋을 알지 못하면 백번 들어도 알파벳 그대로는 절대 안 들림"
+        },
+        {
+          "point": "타 유튜브 채널 대비 축약발음만 깔끔하게 정리된 유일무이한 구성과 청취·발음 향상 체감",
+          "quote": "영상 퀄리티 너무 좋아요👍👍 영어유튜브 여러개 구독중인데 축약발음부분만 이렇게 깔끔하게 정리되어있는 곳은 여기가 유일무이한 것 같아요 덕분에 더 잘들리고 발음도 더 잘됩니다ㅠㅠㅠ 최고에요🎉🎉🎉❤❤❤ 감사합니다. 열공할게요🙏"
+        },
+        {
+          "point": "수많은 축약·구동사·발음 콘텐츠 중 가장 뛰어난 정리 퀄리티",
+          "quote": "수많은 축약, 구동사,발음,등등 많이 들었는데,이게 최고입니다."
+        },
+        {
+          "point": "눈으로 보는 철자가 아니라 실제 입으로 바로 뱉는 발음으로 익혀야 하며 우리말도 마찬가지라는 원리 공감",
+          "quote": "눈에 보이는 게 다가 아니다를 실감. 눈에 들어오는 거를 읽지 말고 보자마자 입으로 행할 수 있어야. 허긴 우리말도 발음 그래도 또박또박 발음하지 않는 건 매 한가지."
+        },
+        {
+          "point": "타 채널에도 축약발음 영상이 올라오는 가운데 이 채널이 원조 격이라는 팬심",
+          "quote": "갑자기 다른 채널에서도 축약발음 영상들이 올라오네요 ㅎ 뭔가 여기가 원조같아서 기뻐요"
+        },
+        {
+          "point": "6탄·7탄·8탄까지 후속편을 계속 보고 싶을 만큼의 높은 만족도",
+          "quote": "선생ㄴ님 가둬드리고 6탄 7탄 8탄 만들게 하고 싶ㅇㅇㅇ어요 🤡"
+        },
+        {
+          "point": "영어 축약 발음을 한글로 직관적으로 옮겨 적은 표기력에 대한 감탄",
+          "quote": "한글이 이렇게 위대하다👍"
+        }
+      ],
+      "painPoints": [
+        {
+          "pain": "축약·연음·생략 발음을 모른 채 쉐도잉만 무작정 하면 대본에 없는 발음 때문에 좌절하고 막힘",
+          "quote": "축약발음, 연음발음, 생략발음을 모르고 죽자고 쉐도잉 연습하니까...대본에 없는 발음 때문에 미치고 팔짝뛰게 됨. 중요한건 이것도 따로 정리해서 매일 매일 연습하면서 익숙하게 만들어야 한다는 것임....ㅎㅎㅎ"
+        },
+        {
+          "pain": "미국 영화를 아무리 많이 봐도 실제 축약 발음을 몰라 여전히 이해되지 않는 답답함",
+          "quote": "미국 영화를 아무리봐도 이해가 안되는 이유"
+        },
+        {
+          "pain": "기존 발음 인식과의 괴리로 인한 충격과 학습 관점 전환의 필요성",
+          "quote": "미치고 환장하겠군 생각을 바꿔야 해 ㅎㅎㅎㅎㅎㅎㅎㅎ"
+        },
+        {
+          "pain": "공부해도 좀처럼 잘 들리지 않는 영어 리스닝에 대한 막막함",
+          "quote": "덕분에 공부 잘 했습니다. 더 잘 들리기를 바래봅니다. 영어, 참 답이 없네요. ㅎㅎㅎ"
+        },
+        {
+          "pain": "영상에서는 편하게 발음할 수 있다고 하지만 정작 본인만 잘 안 되어 느끼는 어려움",
+          "quote": "\"편하게 발음할 수 있어요\" 중독성 있네요. 정말.저 빼고 다들 편하게 발음 중이신거죠? ㅠㅠ"
+        },
+        {
+          "pain": "학교 정규 영어 교육에서 실전 축약·연음 발음을 가르쳐주지 않아 겪는 학습 공백",
+          "quote": "학교에서 왜 이런거 안가르쳐줘."
+        },
+        {
+          "pain": "의역된 자막만 보면 시제나 표현이 다른 유사 문장(what were you saying? vs what did you say)의 차이가 헷갈림",
+          "quote": "뜻을 조금만더 정확해하게 적어주면 진짜 더 좋을것같아요..what were you saying?.\"무슨 얘기하고 있었어\" 초보입장에선 이것을 \"뭐라고?\"만 적어놓으면 what did you say와뭐가 다른지 헷갈려오"
+        }
+      ],
+      "unanswered": [
+        {
+          "question": "직접 말할 때도 영상에서 들리는 축약 발음 그대로 말해야 하는지 여부",
+          "quote": "말할때도 저렇게 들리는것처럼 말해야하는 것이죠?"
+        },
+        {
+          "question": "의문문 외에 평서문에서의 축약·연음 발음 사례 추가 요청",
+          "quote": "평서문의 사례도 알려주세요"
+        },
+        {
+          "question": "초보자가 문장 구조와 시제 차이를 혼동하지 않도록 의역 대신 더 정확한 뜻 표기 요청",
+          "quote": "뜻을 조금만더 정확해하게 적어주면 진짜 더 좋을것같아요..what were you saying?.\"무슨 얘기하고 있었어\" 초보입장에선 이것을 \"뭐라고?\"만 적어놓으면 what did you say와뭐가 다른지 헷갈려오"
+        },
+        {
+          "question": "6탄·7탄·8탄 등 후속 시리즈 제작 요청",
+          "quote": "선생ㄴ님 가둬드리고 6탄 7탄 8탄 만들게 하고 싶ㅇㅇㅇ어요 🤡"
+        }
+      ],
+      "rawVocabulary": [
+        {
+          "word": "알파벳 그대로",
+          "quote": "진심 이런 인풋을 알지 못하면 백번 들어도 알파벳 그대로는 절대 안 들림"
+        },
+        {
+          "word": "죽자고 쉐도잉 / 미치고 팔짝뛰게 됨",
+          "quote": "축약발음, 연음발음, 생략발음을 모르고 죽자고 쉐도잉 연습하니까...대본에 없는 발음 때문에 미치고 팔짝뛰게 됨. 중요한건 이것도 따로 정리해서 매일 매일 연습하면서 익숙하게 만들어야 한다는 것임....ㅎㅎㅎ"
+        },
+        {
+          "word": "영어, 참 답이 없네요",
+          "quote": "덕분에 공부 잘 했습니다. 더 잘 들리기를 바래봅니다. 영어, 참 답이 없네요. ㅎㅎㅎ"
+        },
+        {
+          "word": "미치고 환장하겠군",
+          "quote": "미치고 환장하겠군 생각을 바꿔야 해 ㅎㅎㅎㅎㅎㅎㅎㅎ"
+        },
+        {
+          "word": "편하게 발음 할 수 이쒀요~~",
+          "quote": "편하게 발음 할 수 이쒀요~~"
+        },
+        {
+          "word": "팔딱팔딱 살아있는 영어배움",
+          "quote": "말하면 잔소리! 발음공부는 이지엑센트! 팔딱팔딱 살아있는 영어배움!"
+        },
+        {
+          "word": "선생ㄴ님 가둬드리고",
+          "quote": "선생ㄴ님 가둬드리고 6탄 7탄 8탄 만들게 하고 싶ㅇㅇㅇ어요 🤡"
+        },
+        {
+          "word": "ㅇㄷ",
+          "quote": "ㅇㄷ 축약발음. 감사합니다"
+        },
+        {
+          "word": "우잿 댓 서포즏 투해펀?",
+          "quote": "우잿 댓 서포즏 투해펀?"
+        },
+        {
+          "word": "성의 없이",
+          "quote": "뭔 말들을 그리 성의 없이 하는 거니"
+        }
+      ],
+      "sceneToCommentLinks": [
+        {
+          "cause": "영상 속 반복 시그니처 멘트(\"편하게 발음할 수 있어요\")",
+          "reaction": "말투를 그대로 흉내 내며 재미있어하고 중독성을 호소함",
+          "quote": "편하게 발음 할 수 이쒀요~~"
+        },
+        {
+          "cause": "영상 속 반복 시그니처 멘트(\"편하게 발음할 수 있어요\")",
+          "reaction": "중독성에 공감하면서도 자신만 편하게 발음하지 못하는 현실에 아쉬움을 토로함",
+          "quote": "\"편하게 발음할 수 있어요\" 중독성 있네요. 정말.저 빼고 다들 편하게 발음 중이신거죠? ㅠㅠ"
+        },
+        {
+          "cause": "영어 축약·연음 발음을 한글로 구현한 화면 표기",
+          "reaction": "원어민의 뭉개진 발음을 그대로 살려내는 한글의 표현력에 감탄함",
+          "quote": "한글이 이렇게 위대하다👍"
+        },
+        {
+          "cause": "영어 문장의 축약 발음을 한글 표기로 제시하고 시연한 장면",
+          "reaction": "영상에서 다룬 한글식 축약 발음을 댓글로 직접 받아 적으며 따라 해봄",
+          "quote": "우잿 댓 서포즏 투해펀?"
+        },
+        {
+          "cause": "원어민이 단어를 대폭 생략하고 흘려 말하는 실전 발음 예시",
+          "reaction": "원어민들이 말을 극도로 줄여 발음하는 모습에 실소가 터지는 공감 반응",
+          "quote": "뭔 말들을 그리 성의 없이 하는 거니"
+        },
+        {
+          "cause": "영상 내 예문 'what were you saying?'의 한국어 자막을 '뭐라고?'로 의역 표기한 장면",
+          "reaction": "초보자 입장에서는 'what did you say'와 구분이 어려우니 직관적이고 정확한 뜻('무슨 얘기하고 있었어')을 함께 적어달라고 요청함",
+          "quote": "뜻을 조금만더 정확해하게 적어주면 진짜 더 좋을것같아요..what were you saying?.\"무슨 얘기하고 있었어\" 초보입장에선 이것을 \"뭐라고?\"만 적어놓으면 what did you say와뭐가 다른지 헷갈려오"
+        },
+        {
+          "cause": "이전 편에 이어진 축약발음 시리즈 구성 및 채널명(이지엑센트) 브랜딩",
+          "reaction": "다음 탄(6~8탄)을 계속 만들어 달라며 강한 애정과 기대감을 드러냄",
+          "quote": "선생ㄴ님 가둬드리고 6탄 7탄 8탄 만들게 하고 싶ㅇㅇㅇ어요 🤡"
+        }
+      ]
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-18T03:56:15.080Z"
+}

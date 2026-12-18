@@ -4230,7 +4230,7 @@
       "id": "test-20261215-3",
       "kind": "test",
       "title": "대시보드 서버·실화면 동작 확인",
-      "detail": "대시보드 서버·실화면 동작 확인",
+      "detail": "대시보드 서버·실화면 동작 확인 / 추가 변경: scripts/youtube-analytics-server.mjs",
       "stageIds": [
         "Y1"
       ],
@@ -5271,6 +5271,11 @@
           "text": "세 번째: 17:58:30 0바이트 잠금(제 세 번째 커밋 시도가 커밋 검사에서 막혀 끝난 무렵). 15:23(전체 시험 중)·16:01(커밋 검사 중)과 같은 모양 — 커밋 검사가 막혀 끝날 때 잠금이 남는 쪽이 가장 의심됨",
           "by": "AI",
           "at": "2026-12-17T18:07:27+09:00"
+        },
+        {
+          "text": "원인 가설(18:30): 클로드 셸 도구의 10분 제한이 커밋 검사 도중 git commit을 끊으면 git이 잠금을 못 치우고 남긴다(16:01·18:16 모두 커밋 시작 약 10분 뒤). 커밋을 별도 프로그램(Start-Process)으로 띄우자 18:28 커밋은 잠금 없이 끝나 0d8177e8로 올라감. 해결: 커밋은 도구 제한 밖에서 띄우거나 검사 시간을 줄인다",
+          "by": "AI",
+          "at": "2026-12-17T18:41:22+09:00"
         }
       ]
     },
@@ -5400,6 +5405,11 @@
           "text": "원인 짐작(확인 전): 작업이 '로그인했을 때만' 모드라 깨어난 뒤 따라 돌기 조건이 안 맞았거나, 잠자기 중 놓친 실행은 따라 돌기 대상이 아닐 수 있음. 고치는 길 2가지: ① 작업에 '깨워서 실행(WakeToRun)'을 켬(5분, 단 밤에 PC가 켜짐) ② 브리핑·시작 훅이 '오늘 새벽 루프 안 돎'을 보고 한 번 돌림(30~60분). 대표님이 PC를 밤에 깨워도 되는지가 걸려 있어 ①은 결정 필요. 작업 스케줄러 기록이 꺼져 있어(Operational 로그 IsEnabled=False) 정확한 원인은 못 봄.",
           "by": "AI",
           "at": "2026-12-17T19:27:04+09:00"
+        },
+        {
+          "text": "12/18 확인(이 PC에서 원격 기록 대조): 공유 루프 기록(daily-loop-shared.json) 마지막이 12/16 01:00 그대로라 12/18 새벽도 안 돈 것으로 보임(이틀 연속). 이 PC(DESKTOP-GPI3LM1)는 12/04 결정대로 예약이 '사용 안 함'이라 대신 돌지 않음. 그래서 토큰 절약·다이어트 묶음 2의 '바뀐 새벽 루프 실전 완주' 확인(test-20261217-3)도 이 버그가 풀려야 닫힘. 고치는 길은 앞 코멘트 ①·② 그대로, ①(밤에 PC 깨우기)은 대표님 결정 필요.",
+          "by": "AI",
+          "at": "2026-12-18T11:22:48+09:00"
         }
       ]
     },
@@ -5461,6 +5471,30 @@
           "text": "EP26 28일 정산을 마치거나 growth-rules.test.mjs를 고정 기준일/별도 픽스처로 분리해 날짜 경과로 깨지지 않게 수리 필요(10~20분 짐작).",
           "by": "AI",
           "at": "2026-12-18T04:22:21+09:00"
+        }
+      ]
+    },
+    {
+      "id": "bug-20261217-7",
+      "kind": "bug",
+      "title": "시험·커밋 검사가 대시보드 서버를 띄우고 끄지 않아 하루에 28개가 쌓여 시험이 10분 제한을 넘김",
+      "detail": "12/17 youtube-analytics-server 노드 프로세스가 11:36부터 28개 떠 있었고, 생긴 시각이 전체 시험·커밋 검사 시각(15:05·15:07·15:10·15:25·18:14)과 겹침. 그날 커밋 검사가 10분 제한을 넘겨 시험이 실패로 끝남. 대표님 승인으로 최신 1개만 남기고 27개 끔",
+      "stageIds": [
+        "S_REVIEW"
+      ],
+      "createdAt": "2026-12-17T18:41:22+09:00",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "done",
+      "doneAt": "2026-12-18T11:34:50+09:00",
+      "evidence": "근본 원인: scripts/youtube-analytics-server.mjs가 server.on('error') 없이 uncaughtException에서 EADDRINUSE를 삼키고 startStudioWatcher가 server.listen 전에 켜져 중복 서버가 12~28개 좀비로 잔존. 수정: server.on('error')에서 EADDRINUSE/EACCES 즉시 process.exit(1) 및 감시기·타이머를 server.listen 콜백 안으로 이동. 검증: dashboard-fixes.test.mjs 실프로세스 중복 종료 회귀시험 포함 24/24 통과 + test-client-syntax ALL CLIENT TABS AND FUNCTIONS VERIFIED",
+      "route": "now",
+      "comments": [
+        {
+          "text": "test-client-syntax.mjs·open-dashboard.mjs가 서버를 띄우는 갈래와 끝낼 때 끄는지 확인하고, 띄운 쪽이 끄게 고친다. 확인 30분 안팎 짐작",
+          "by": "AI",
+          "at": "2026-12-17T18:41:22+09:00"
         }
       ]
     }
@@ -7957,6 +7991,20 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": ""
+    },
+    {
+      "id": "time-20261218-1",
+      "task": "새벽 루프 놓친 날 담당 PC 첫 대화에서 따라 돌리기(bug-20261217-6 ②)",
+      "estimateMin": [
+        60,
+        150
+      ],
+      "startedAt": "2026-12-18T11:32:10+09:00",
+      "endedAt": null,
+      "actualMin": null,
+      "memoId": "",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5"
     }
   ],
   "ideaComments": {

@@ -9620,7 +9620,10 @@ const server = createServer(async (req, res) => {
   }
 });
 
-const studioWatcher = startStudioWatcher({
+let studioWatcher = null;
+function startStudioAutoIngest() {
+  if (studioWatcher) return studioWatcher;
+  studioWatcher = startStudioWatcher({
   downloadsDir,
   studioExportDir,
   onIngest: async (event) => {
@@ -9640,6 +9643,8 @@ const studioWatcher = startStudioWatcher({
     }
   },
 });
+  return studioWatcher;
+}
 
 async function getRecentUploadHistory() {
   if (!existsSync(globalUploadPackagesDir)) return [];
@@ -9779,7 +9784,6 @@ async function runAutoUploadCheck() {
     isUploadWorkerRunning = false;
   }
 }
-setInterval(runAutoUploadCheck, 5 * 60 * 1000).unref();
 
 // 경쟁 영상 분석 대기를 서버가 켜져 있는 동안 45~90분 랜덤 간격으로 1회 1편씩 분석한다(2026-12-07 대표님 확정: 기계적 패턴·집 IP 재차단 예방).
 // 시작 약 2분 뒤 첫 실행. 이 PC가 막혀 쉬는 중·오늘 상한 도달·새벽 루프 실행 중이면 runHubDrip이 알아서 건너뛴다. 오류는 로그만. IHM_HUB_DRIP_OFF=1이면 켜지 않는다(검사용 서버).
@@ -9803,10 +9807,6 @@ async function runHubDripTick() {
     hubDripRunning = false;
     scheduleNextHubDrip();
   }
-}
-if (process.env.IHM_HUB_DRIP_OFF !== '1') {
-  const firstDelayMs = 2 * 60 * 1000; // allow-literal: 서버를 켠 뒤 2분 뒤 첫 실행
-  scheduleNextHubDrip(firstDelayMs);
 }
 
 // 긴 영상 프레임 추출(최대 20분) 도중 요청 제한에 걸리지 않게 25분으로 넉넉히 두고, 비정상 소켓·예외는 기록해 서버가 조용히 죽지 않게 막는다(2026-12-09).
@@ -9832,7 +9832,18 @@ process.on('uncaughtException', (err) => {
   appendServerErrorLog('uncaughtException', err);
 });
 
+server.on('error', (err) => {
+  appendServerErrorLog('listenError', err);
+  if (err?.code === 'EADDRINUSE' || err?.code === 'EACCES') process.exit(1);
+});
+
 server.listen(port, '127.0.0.1', () => {
+  startStudioAutoIngest();
+  setInterval(runAutoUploadCheck, 5 * 60 * 1000).unref(); // allow-literal: 자동 예약 업로드 점검 주기(5분)
+  if (process.env.IHM_HUB_DRIP_OFF !== '1') {
+    const firstDelayMs = 2 * 60 * 1000; // allow-literal: 서버를 켠 뒤 2분 뒤 첫 실행
+    scheduleNextHubDrip(firstDelayMs);
+  }
   console.log(`YouTube Channel Lab: http://localhost:${port}`);
   console.log(`OAuth callback: ${redirectUri}`);
   console.log(`Downloads Auto-Ingest: watching ${downloadsDir}`);

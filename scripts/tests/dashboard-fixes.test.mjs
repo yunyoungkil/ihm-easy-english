@@ -2,6 +2,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {createServer as createTcpServer} from 'node:net';
+import {spawn} from 'node:child_process';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {pickLatestPeriod, toStoredCtr} from '../studio-reach.mjs';
@@ -175,5 +177,39 @@ test('지식서랍 통합 검색·태그 필터·위키 한 줄 요약(2026-12-1
     'compositionend',
   ]) {
     assert.ok(src.includes(token), `지식서랍 통합 검색·요약 요소 누락: ${token}`);
+  }
+});
+
+// bug-20261217-7(2026-12-18): uncaughtException이 EADDRINUSE를 삼키고 감시기가 먼저 켜져 중복 서버가 좀비로 쌓이던 문제 차단.
+test('대시보드 서버 중복 실행(bug-20261217-7): 포트가 이미 사용 중이면 감시기를 켜지 않고 즉시 종료한다', async () => {
+  const serverPath = join(dirname(fileURLToPath(import.meta.url)), '..', 'youtube-analytics-server.mjs');
+  const src = readFileSync(serverPath, 'utf8');
+  assert.match(src, /server\.on\('error',[\s\S]*?EADDRINUSE[\s\S]*?process\.exit\(1\)/);
+  const listenIdx = src.indexOf("server.listen(port, '127.0.0.1'");
+  assert.ok(listenIdx > 0, 'server.listen 호출이 있어야 한다');
+  assert.ok(src.indexOf('startStudioAutoIngest();', listenIdx) > listenIdx, '감시기는 포트 바인딩 성공 뒤에만 시작해야 한다');
+
+  const blocker = createTcpServer();
+  await new Promise((resolve, reject) => {
+    blocker.once('error', reject);
+    blocker.listen(0, '127.0.0.1', resolve);
+  });
+  const busyPort = blocker.address().port;
+  let child = null;
+  try {
+    child = spawn(process.execPath, [serverPath], {
+      env: {...process.env, YOUTUBE_ANALYTICS_PORT: String(busyPort), IHM_HUB_DRIP_OFF: '1'},
+      stdio: 'ignore',
+      windowsHide: true,
+    });
+    const code = await new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error('중복 서버가 10초 안에 종료되지 않음(좀비 잔존)')), 10000); // allow-literal: 중복 서버 즉시 종료 상한(10초)
+      child.once('exit', (exitCode) => { clearTimeout(timer); resolve(exitCode); });
+      child.once('error', (err) => { clearTimeout(timer); reject(err); });
+    });
+    assert.equal(code, 1, '포트 충돌 시 종료 코드 1로 즉시 종료해야 한다');
+  } finally {
+    if (child && child.exitCode === null) child.kill();
+    await new Promise((resolve) => blocker.close(resolve));
   }
 });

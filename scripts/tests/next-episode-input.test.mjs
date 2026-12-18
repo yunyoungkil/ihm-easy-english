@@ -1005,3 +1005,52 @@ test('묶음 3: 3절에서 스튜디오 쇼츠마다 짝 롱폼(연결됨/안 �
   assert.doesNotMatch(rendered, /묶음 3에서 붙인다/);
   assert.equal(checkPlanningInputSize(rendered).ok, true);
 });
+
+test('bug-20261218-3: 형식별(롱폼·쇼츠) 고배수 상위 3개씩을 배수 내림차순으로 뽑아 롱폼 수요 소재 제목이 빠지지 않는다', async () => {
+  const {summarizePillar2Hub, renderDietNextEpisodeInput, checkPlanningInputSize, rankAudienceNeeds} = await import('../next-episode-input.mjs');
+  const entries = {
+    s1: {status: 'analyzed'}, s2: {status: 'analyzed'}, s3: {status: 'analyzed'},
+    s4: {status: 'analyzed'}, s5: {status: 'analyzed'},
+    l1: {status: 'analyzed'}, l2: {status: 'analyzed'},
+  };
+  const items = [
+    {videoId: 's1', format: '쇼츠', title: '쇼츠 1등', ratio: {ratioStatus: 'ok', outlierRatio: 3860}, stats: {viewCount: 900000}, analysis: {comments: {painPoints: [{pain: '쇼츠고민1', quote: '원문1'}]}}},
+    {videoId: 's2', format: '쇼츠', title: '쇼츠 2등', ratio: {ratioStatus: 'ok', outlierRatio: 2375}, stats: {viewCount: 600000}, analysis: {}},
+    {videoId: 's3', format: '쇼츠', title: '쇼츠 3등', ratio: {ratioStatus: 'ok', outlierRatio: 1155}, stats: {viewCount: 300000}, analysis: {}},
+    {videoId: 's4', format: '쇼츠', title: '쇼츠 4등', ratio: {ratioStatus: 'ok', outlierRatio: 500}, stats: {viewCount: 200000}, analysis: {}},
+    {videoId: 's5', format: '쇼츠', title: '쇼츠 5등', ratio: {ratioStatus: 'ok', outlierRatio: 100}, stats: {viewCount: 100000}, analysis: {}},
+    {videoId: 'l1', format: '롱폼', title: '롱폼 작은배수', ratio: {ratioStatus: 'ok', outlierRatio: 63.35}, stats: {viewCount: 50000}, analysis: {comments: {painPoints: [{pain: '롱폼고민1', quote: '롱폼원문1'}]}}},
+    {videoId: 'l2', format: '롱폼', title: '롱폼 큰배수', ratio: {ratioStatus: 'ok', outlierRatio: 144.57}, stats: {viewCount: 120000}, analysis: {}},
+  ];
+  const p2 = summarizePillar2Hub({updatedAt: '2026-12-18T00:00:00Z', entries}, items);
+  const longHigh = p2.ratioContrast.high.filter((x) => x.format === '롱폼');
+  const shortsHigh = p2.ratioContrast.high.filter((x) => x.format === '쇼츠');
+  assert.deepEqual(longHigh.map((x) => x.outlierRatio), [144.57, 63.35]);
+  assert.deepEqual(shortsHigh.map((x) => x.outlierRatio), [3860, 2375, 1155]);
+
+  const ranked = rankAudienceNeeds([
+    {type: 'painPoint', text: '발음 th가 어려워요', quote: '발음 th가 어려워요', occurrences: 2, sources: [{videoId: 'v1', channelTitle: 'ch1', sourceType: 'hubPainPoint'}]},
+    {type: 'painPoint', text: '대본 추측', occurrences: 5, sources: [{videoId: 'v2', channelTitle: 'ch2', sourceType: 'competitorScript'}]},
+  ]);
+  assert.equal(ranked.painPoint.length, 1);
+  assert.equal(ranked.painPoint[0].hasQuote, true);
+  assert.equal(ranked.excludedAiGuesses, 1);
+
+  const md = renderDietNextEpisodeInput({
+    generatedAt: '2026-12-18T01:00:00Z',
+    freshness: {audienceNeedsUpdatedAt: '2026-12-18T05:00:00Z'},
+    pillar2Hub: p2,
+    audience: ranked,
+  });
+  const mdLines = md.split('\n');
+  const longIdx = mdLines.findIndex((l) => l.includes('### 롱폼'));
+  const shortsIdx = mdLines.findIndex((l) => l.includes('### 쇼츠'));
+  const longLine = longIdx >= 0 ? mdLines[longIdx + 1] : '';
+  const shortsLine = shortsIdx >= 0 ? mdLines[shortsIdx + 1] : '';
+  assert.ok(longLine.includes('롱폼 큰배수') && longLine.includes('롱폼 작은배수'), `롱폼 수요 소재에 롱폼 제목이 나와야 함: ${longLine}`);
+  assert.ok(longLine.indexOf('롱폼 큰배수') < longLine.indexOf('롱폼 작은배수'), '롱폼 배수 내림차순');
+  assert.ok(shortsLine.includes('쇼츠 1등') && shortsLine.includes('쇼츠 3등') && !shortsLine.includes('쇼츠 4등'), '쇼츠 상위 3개만');
+  assert.ok(shortsLine.indexOf('쇼츠 1등') < shortsLine.indexOf('쇼츠 2등') && shortsLine.indexOf('쇼츠 2등') < shortsLine.indexOf('쇼츠 3등'), '쇼츠 배수 내림차순');
+  assert.match(md, /검증된 시청자 고민.*갱신 2026-12-18/);
+  assert.equal(checkPlanningInputSize(md).ok, true);
+});

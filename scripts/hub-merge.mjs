@@ -11,6 +11,7 @@ import {existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync} from 'n
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {DROPPED_KEEP, PENDING_QUEUE_CAP, PENDING_REL, trimPendingQueue} from './hub-pending.mjs';
+import {syncAudienceNeedsFromHub} from './pillar2-competitor-hub.mjs';
 
 export const LEDGER_REL = 'data/youtube/competitor-hub-v2/ledger.json';
 export const IMPORT_LOG_REL = 'data/youtube/studio-import-log.json';
@@ -291,6 +292,9 @@ export function rescueFromBackup({projectDir, from}) {
     mkdirSync(dirname(file), {recursive: true});
     writeFileSync(file, text, 'utf8');
     changed.push(rel);
+  }
+  if (changed.some((rel) => mergeKindFor(rel) === 'item')) {
+    syncAudienceNeedsFromHub(projectDir);
   }
   return {changed, skipped, scanned: rels.length};
 }

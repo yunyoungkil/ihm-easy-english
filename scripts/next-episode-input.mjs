@@ -132,6 +132,7 @@ export function compareOurVideos({catalogVideos = [], views7d = {}, reach = {}, 
 }
 
 /** 경쟁 영상 시청자 고민·질문 순위. 대본 분석 AI 추측과 잡담·채널 밖 불평(exclude)은 빼고, 구체 영어 소재+원문(💬)을 우선 정렬한다. */
+const VIEWER_COMMENT_SOURCE_TYPES = new Set(['outlierComment', 'hubPainPoint']);
 export function rankAudienceNeeds(entries = [], n = 5) {
   let excludedAiGuesses = 0;
   let excludedNoise = 0;
@@ -139,7 +140,7 @@ export function rankAudienceNeeds(entries = [], n = 5) {
   const rank = (type) => entries
     .filter((e) => e?.type === type)
     .map((e) => {
-      const viewerSources = (e.sources || []).filter((s) => s?.sourceType === 'outlierComment');
+      const viewerSources = (e.sources || []).filter((s) => VIEWER_COMMENT_SOURCE_TYPES.has(s?.sourceType));
       const videoIds = new Set(viewerSources.map((s) => s.videoId).filter(Boolean));
       if (!videoIds.size) { excludedAiGuesses += 1; return null; }
       const cls = classifyAudienceDnaEntry(e);
@@ -151,7 +152,7 @@ export function rankAudienceNeeds(entries = [], n = 5) {
         occurrences: Number(e.occurrences) || 0,
         channels,
         bucket: cls.bucket,
-        hasQuote: cls.hasQuote,
+        hasQuote: cls.hasQuote || Boolean(e.quote),
       };
       if (cls.bucket === 'empathy') {
         if (!empathyMap.has(e.text)) empathyMap.set(e.text, item);
@@ -1136,8 +1137,17 @@ export function summarizePillar2Hub(ledger, items = [], limit = 8) {
     narrationHint: it.analysis?.narration?.evidenceOrAnalogy?.what || '',
     commentHint: it.analysis?.comments?.painPoints?.[0]?.pain || '',
   });
+  const HIGH_CONTRAST_PER_FORMAT = 3; // allow-literal: 형식별 고배수 대조 상위 상한
+  const highCandidates = analyzedItems
+    .filter((it) => it?.ratio?.outlierRatio != null && Number(it.ratio.outlierRatio) >= 3)
+    .sort((a, b) => Number(b.ratio.outlierRatio) - Number(a.ratio.outlierRatio));
+  const highPicked = [
+    ...highCandidates.filter((it) => it?.format === '롱폼').slice(0, HIGH_CONTRAST_PER_FORMAT),
+    ...highCandidates.filter((it) => it?.format === '쇼츠').slice(0, HIGH_CONTRAST_PER_FORMAT),
+    ...highCandidates.filter((it) => it?.format !== '롱폼' && it?.format !== '쇼츠').slice(0, HIGH_CONTRAST_PER_FORMAT),
+  ].sort((a, b) => Number(b.ratio.outlierRatio) - Number(a.ratio.outlierRatio));
   const ratioContrast = {
-    high: analyzedItems.filter((it) => it?.ratio?.outlierRatio != null && Number(it.ratio.outlierRatio) >= 3).slice(0, 3).map(toContrastItem),
+    high: highPicked.map(toContrastItem),
     low: analyzedItems.filter((it) => it?.ratio?.outlierRatio != null && Number(it.ratio.outlierRatio) < 3).sort((a, b) => Number(a.ratio.outlierRatio) - Number(b.ratio.outlierRatio)).slice(0, 3).map(toContrastItem),
   };
 
@@ -2364,11 +2374,16 @@ export function renderDietNextEpisodeInput(input = {}) {
   const kwText = topKeywords.length
     ? topKeywords.map((k) => `${cut(k.keyword, DIET_MAX.shortText)}(${Number(k.total).toLocaleString('ko-KR')})`).join(', ')
     : '기둥 1 키워드 수집 전';
+  const topPains = (Array.isArray(audience?.painPoint) ? audience.painPoint : []).slice(0, DIET_MAX.questions);
+  const painText = topPains.length
+    ? topPains.map((p) => `"${cut(p.text || '', DIET_MAX.midText)}"(${p.videoCount ?? 0}편)`).join(' / ')
+    : '시청자 고민 수집 전';
   const topQuestions = (Array.isArray(audience?.question) ? audience.question : []).slice(0, DIET_MAX.questions);
   const qText = topQuestions.length
     ? topQuestions.map((q) => `"${cut(q.text || '', DIET_MAX.midText)}"(${q.videoCount ?? 0}편)`).join(' / ')
     : '시청자 질문 수집 전';
   out.push(`- 수요 근거(키워드 상위 ${DIET_MAX.keywords}): ${kwText}`);
+  out.push(`- 수요 근거(검증된 시청자 고민 상위 ${DIET_MAX.questions} · 갱신 ${day(freshness.audienceNeedsUpdatedAt)}): ${painText}`);
   out.push(`- 수요 근거(시청자 질문 상위 ${DIET_MAX.questions}): ${qText}`);
   out.push('');
 

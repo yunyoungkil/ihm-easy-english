@@ -4770,9 +4770,9 @@
       "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-18T20:01:55+09:00",
+      "evidence": "경쟁 분석 저장 때 시청자 고민 창고로 들어가는 통로를 만들고 실제로 채움: 105→881건(기존 105건 보존, 갱신 2026-12-18). 기획 요약표에 시청자 원문 고민 줄이 오늘 날짜로 나옴",
       "route": "discussion",
       "comments": [
         {
@@ -5540,9 +5540,9 @@
       "pc": "DESKTOP-GPI3LM1",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-18T20:01:47+09:00",
+      "evidence": "형식별 상위 3편씩 뽑게 고침. 12/18 20시 기획 요약표 재생성(86줄·6,434자) 롱폼 수요 소재에 영상 제목 3건 실제로 나옴. 시험 next-episode-input 포함 76건 통과",
       "route": "discussion",
       "comments": [
         {
@@ -5552,6 +5552,35 @@
         }
       ],
       "movedTo": "2026-12-18-plan-viewer-first-content-8-pillars"
+    },
+    {
+      "id": "feature-20261218-1",
+      "kind": "feature",
+      "title": "시청자 고민 창고에 영어와 무관한 댓글이 섞임",
+      "detail": "12/18 복사본 시험: 경쟁 댓글 고민 840건을 채우면 105→945건. 원문은 모두 확인된 댓글이지만 화제 쇼츠(줄리엔강·깡총이슈) 댓글과 'AI 목소리 아니냐' 같은 말이 섞이고, 새 840건이 모두 1편짜리라 순위가 동점.",
+      "stageIds": [
+        "Y2"
+      ],
+      "createdAt": "2026-12-18T19:56:20+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "첫 세트 공개 전에는 새 선별 장치를 만들지 않기로 합의해 그때까지는 기획할 때 골라 쓴다. 안내서에도 '섞일 수 있어 골라 쓴다'고 적음. 공개 뒤 실제로 방해가 됐으면 영상 관련성으로 거르는 방법을 정한다.",
+          "by": "AI",
+          "at": "2026-12-18T19:56:20+09:00"
+        },
+        {
+          "text": "같은 날 클로드 검사 지적을 받아 바로 고침: 제목·채널에 영어 공부 낱말이 없는 화제 영상 9편(댓글 64건)을 빼고, 제목이 자모로 풀려 저장된 8편도 제대로 읽게 함(945→881건). 남은 것은 영어 영상에 달린 잡담('AI 목소리 아니냐')과 전부 1편짜리라 순위가 동점인 점. 첫 세트 공개 뒤에 본다.",
+          "by": "AI",
+          "at": "2026-12-18T20:01:39+09:00"
+        }
+      ]
     }
   ],
   "todoComments": {
@@ -8059,6 +8088,22 @@
       "actualMin": 191,
       "memoId": "",
       "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
+    },
+    {
+      "id": "time-20261218-2",
+      "task": "8대 원칙 묶음 1 마무리(데이터 고장 2건 검사·창고 채우기·대본 안내서 정리)",
+      "estimateMin": [
+        20,
+        60
+      ],
+      "startedAt": "2026-12-18T19:54:06+09:00",
+      "endedAt": "2026-12-18T20:02:11+09:00",
+      "actualMin": 8,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": ""

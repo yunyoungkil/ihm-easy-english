@@ -237,7 +237,7 @@ function trimBriefingBaseToBudget(text, budget) {
   if (nextIdx >= 0) {
     let end = nextIdx + 1;
     while (end < lines.length && (/^\d+\.\s/.test(lines[end]) || /^나머지 \d+개는/.test(lines[end]))) end += 1;
-    const top = lines.slice(nextIdx + 1, end).filter((l) => /^\d+\.\s/.test(l)).slice(0, 3).map((l) => clipLine(l, 90));
+    const top = lines.slice(nextIdx + 1, end).filter((l) => /^\d+\.\s/.test(l)).slice(0, 3).map((l) => clipLine(l, 110)); // 110자: 시작 안내 시험이 할 일 앞 100자를 요구한다(90자면 안내가 긴 날 실패, 12/18)
     lines.splice(nextIdx + 1, end - nextIdx - 1, ...top, '… (전체는 knowledge/now.md)');
   }
   if (lines.join('\n').length <= budget) return lines.join('\n');

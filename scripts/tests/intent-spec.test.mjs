@@ -222,12 +222,14 @@ test('다음 기획 입력 파일은 실제 데이터로 만들어지고, 시청
   assert.doesNotMatch(md, /undefined|NaN|\[object Object\]/, '입력 파일에 빈 값이 그대로 찍힘');
   for (const heading of ['## 1. 실험 결과', '## 2. 우리 영상 비교', '## 5. 경쟁 영상 시청자의 고민과 질문']) assert.ok(md.includes(heading), `${heading} 절이 없음`);
   const dna = readJson(join(dataDir, 'competitor-hub-v2', 'audience-needs.json')).entries || [];
-  const aiOnly = dna.filter((e) => ['painPoint', 'question'].includes(e.type) && !(e.sources || []).some((s) => s.sourceType === 'outlierComment')).length;
+  // 12/18 경쟁 허브 통로(hubPainPoint)는 댓글 원문과 대조된 글만 담는다 — 글이 원문(quote) 그대로일 때만 시청자 댓글로 인정한다.
+  const fromViewer = (e) => (e?.sources || []).some((s) => s.sourceType === 'outlierComment' || (s.sourceType === 'hubPainPoint' && Boolean(e.quote) && e.text === e.quote));
+  const aiOnly = dna.filter((e) => ['painPoint', 'question'].includes(e.type) && !fromViewer(e)).length;
   assert.equal(input.audience.excludedAiGuesses, aiOnly, '시청자 댓글 출처 없이 대본 분석 AI 추측만 있는 항목 수와 걸러낸 수가 다름');
   const listed = [...input.audience.painPoint, ...input.audience.question];
   for (const item of listed) {
     const entry = dna.find((e) => e.text === item.text);
-    assert.ok(entry?.sources?.some((s) => s.sourceType === 'outlierComment'), `시청자 댓글 출처가 없는 항목이 고민 순위에 들어감: ${item.text.slice(0, 40)}`);
+    assert.ok(fromViewer(entry), `시청자 댓글 출처가 없는 항목이 고민 순위에 들어감: ${item.text.slice(0, 40)}`);
   }
 });
 

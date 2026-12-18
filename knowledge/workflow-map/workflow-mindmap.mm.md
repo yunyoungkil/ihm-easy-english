@@ -5,7 +5,7 @@ markmap:
 ---
 
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
-# 전체 운영 연결 지도 (2026-12-18 17:23 KST)
+# 전체 운영 연결 지도 (2026-12-18 18:32 KST)
 
 ## 🔁 유튜브 영상 루프 (Y1 → Y2 → Y3 → Y3-검수 → Y4 → Y4-검수 → Y5-검수 → Y5 → Y6)
 ### 🧭 시작: 새 편 기획을 시작할 때 · 재료는 매일 새벽 1시 자동 수집
@@ -16,24 +16,24 @@ markmap:
 - 들어옴: E3→Y5 복습 글 주소 → 새 롱폼 설명란 (영어 블로그 루프)
 - 들어옴: B4-검수→Y5 같은 애드센스 계정 보호 (가전 블로그 무인 루프)
 - 들어옴: S-검수→Y3-검수 저장·규칙·위키 보호 (공통 안전선)
-### ⏸️ 대표님 확인 대기 · Y1 매일 수집 (새벽 자동 + 아침 조사탭 수동) · ⚙️ 자동
+### 🔴 고장 · Y1 매일 수집 (새벽 자동 + 아침 조사탭 수동) · ⚙️ 자동
 - 누가 움직이나: 두 갈래: ⚙️ 새벽 1시 자동 실행(작업 예약 IHM-Daily-Growth-Loop) + 🙋 아침 브리핑 때 대표님이 스튜디오 조사탭 6단계 릴레이(AI가 요청문을 불러 주고 결과 파일을 쌓음, 하루 1회) + 🤖 브리핑 때 AI가 네이버 자동완성(로그아웃 크롬, 14일 캐시)
 - 언제 켜짐: 매일 새벽 1시 자동 · 아침 첫 브리핑 때 조사탭 보충·네이버 자동완성 · 새벽에 놓치면 담당 PC 첫 대화가 뒤에서 한 번 따라 돎(다른 PC 대화는 알림)
 - 승인·자동: 새벽 갈래는 자동(실패 시 아침 브리핑 경고) · 조사탭 갈래는 대표님 손작업(브리핑 지침 1순위 "조사탭 데이터 보충") · 네이버는 보안문자 뜨면 즉시 멈춤
 - 루프 위치: 다음 Y2
 - 매일 새벽 루프가 하는 일 (13)
   - 🟢 대시보드 서버 켜기 (server)
-  - 🟢 유튜브 성과 동기화 · 7일 판정 (sync)
+  - 🔴 유튜브 성과 동기화 · 7일 판정 (sync)
   - 🟢 기둥 1 키워드 창고 갱신 (pillar1)
   - 🟢 기둥 2 경쟁 채널 수집 (pillar2Hub)
   - 🟢 영상 전체 기간 지표 (lifetime)
-  - ⚪ 쇼츠 링크로 롱폼에 온 조회 (shortsLinkTraffic)
+  - 🟢 쇼츠 링크로 롱폼에 온 조회 (shortsLinkTraffic)
   - 🟢 나라별 시청 비율 (audienceCountries)
   - 🟢 스튜디오 28일·90일 지표 (studioExport)
   - 🟢 공개 첫 7일 노출·클릭률 (studioFirst7d)
   - 🟢 A/B 테스트 목록 (studioAbTests)
   - 🟢 시청 유지 곡선 (retention)
-  - 🟢 썸네일·제목 사례 수집 (기본 꺼짐 · 12/17 다이어트) (packagingCases)
+  - ⏭️ 썸네일·제목 사례 수집 (기본 꺼짐 · 12/17 다이어트) (packagingCases)
   - 🟢 다음 기획 입력 요약 만들기 (nextInput)
 - 검수 세부 항목 (3)
   - 두 갈래 수집(새벽 자동 루프 + 아침 조사탭 6단계 릴레이 + 네이버 자동완성)
@@ -180,8 +180,9 @@ markmap:
   - 유튜브 운영 지도 (`youtube-operations.md`)
   - 아침 브리핑 지침(조사탭 6단계 릴레이·네이버 자동완성) (`00-autonomous-briefing.md`)
   - 디자인 재료 서랍 운영 정책 (`design-drawer-policy.md`)
-- 현재 상태 (3건)
-  - 🟠 [AI 할 일] 새벽 경쟁 분석이 오늘(2026-12-18) 안 돌았다 — 마지막 실행 2026-12-16
+- 현재 상태 (4건)
+  - 🔴 [AI 할 일] 매일 루프 유튜브 성과 동기화 · 7일 판정(sync) 실패 — 연결이 끊기거나 서버가 응답하지 않음
+  - 🟠 [AI 할 일] 가전 블로그 무인 실행이 오류로 끝났다(12/18 02:03 DESKTOP-UA9AKL2): spawn ENAMETOOLONG · 위치 at ChildProcess.spawn (node:internal/child_process:421:11) — 기록 %LOCALAPPDATA%\ihm-easy-english\tech...
   - 🟠 [AI 할 일] 분석 대기 3편 중 가장 오래된 영상이 2일째 분석을 못 받고 있다(2026-12-16부터)
   - ⏸️ [대표님 할 일] 조사탭 가져오기가 오늘(2026-12-18) 아직 없다 — 마지막 2026-12-16
 
@@ -537,14 +538,14 @@ markmap:
   - 예약·A/B·AI 표시 규칙 (`youtube-operations.md`)
 - 현재 상태: 정상 연결·가동 중
 
-### 🟠 점검 필요 · Y6 7일·28일 성과 정산 · ⚙️ 자동
+### 🔴 고장 · Y6 7일·28일 성과 정산 · ⚙️ 자동
 - 누가 움직이나: 숫자 수집·7일 판정 기록은 매일 루프가 자동, 정산 기록(REVIEW·실험표)은 AI가 정산 스킬로
 - 언제 켜짐: 영상 공개 후 7일·28일이 지났을 때 (매일 루프·정산 스킬)
 - 승인·자동: 실측 숫자 정산 후 Y2 기획 입력·기준선으로 자동 되먹임
 - 루프 위치: 앞 Y5 · 다음 Y2, Y3
 - 매일 새벽 루프가 하는 일 (6)
-  - 🟢 유튜브 성과 동기화 · 7일 판정 (sync)
-  - ⚪ 쇼츠 링크로 롱폼에 온 조회 (shortsLinkTraffic)
+  - 🔴 유튜브 성과 동기화 · 7일 판정 (sync)
+  - 🟢 쇼츠 링크로 롱폼에 온 조회 (shortsLinkTraffic)
   - 🟢 비교 시트에 결과 기록 (sheetOutcomes)
   - 🟢 형식별 기준선 계산 (baselines)
   - 🟢 성과 2축 되먹임 (outcomeFeedback)
@@ -606,7 +607,8 @@ markmap:
 - 참고자료·규칙 (2)
   - 스타일 실험 기록 (`style-experiments.md`)
   - 규칙 세 층 (`rule-tiers.md`)
-- 현재 상태 (1건)
+- 현재 상태 (2건)
+  - 🔴 [AI 할 일] 매일 루프 유튜브 성과 동기화 · 7일 판정(sync) 실패 — 연결이 끊기거나 서버가 응답하지 않음
   - 🟠 [AI 할 일] 결정 «✅ 시험 시트 멈춤, EP42를 올려 공개 7일 숫자로 확인»이 실제에 없음 — knowledge/now.md에 "시험 시트 멈춤 → EP42 올려 숫자로 확인" 없음 (논의 2026-12-16-chat-stop-test-sheets-upload-ep42)
 
 ## 🔁 가전 블로그 무인 루프 (B1 → B2 → B2-검수 → B3 → B4 → B4-검수)
@@ -807,14 +809,14 @@ markmap:
   - 블로그 운영 지침 (`blog-operations.md`)
 - 현재 상태: 정상 연결·가동 중
 
-### 🟢 정상 · B4 구글 색인·쿠팡 실적 수집 · ⚙️ 자동
+### 🔴 고장 · B4 구글 색인·쿠팡 실적 수집 · ⚙️ 자동
 - 누가 움직이나: 무인 실행 때마다 자동 수집
 - 언제 켜짐: 무인 실행마다 또는 수동 수집 시
 - 승인·자동: 실측 수집 후 아침 브리핑과 B1 주제 선정에 반영
 - 루프 위치: 앞 B3 · 다음 B4-검수, B1
 - 매일 새벽 루프가 하는 일 (2)
   - 🟢 블로그 Clarity 글별 읽힘 기록·구간 지도 (blogClarity)
-  - 🟢 애드센스 매일 받기·클릭 급증 경보 (blogAdsense)
+  - 🔴 애드센스 매일 받기·클릭 급증 경보 (blogAdsense)
 - 검수 세부 항목 (4)
   - 구글 서치 콘솔·쿠팡·애드센스 통합 Effective Page RPM 정산 → 아침 브리핑·B1 주제 선정 반영
   - 지식서랍 B4 30일 이상 발행 글 서치 콘솔 분리 검증(30일 미만 대기 보호)
@@ -857,7 +859,8 @@ markmap:
   - 출력: 지식서랍 B4 블로그 30일 서치 콘솔 분리 검증 (`design-drawer.json`)
 - 참고자료·규칙 (1)
   - 색인 벽·실적 기준 (`blog-operations.md`)
-- 현재 상태: 정상 연결·가동 중
+- 현재 상태 (1건)
+  - 🔴 [AI 할 일] 매일 루프 애드센스 매일 받기·클릭 급증 경보(blogAdsense) 실패 — 애드센스 로그인 토큰(.adsense-oauth-token.json)이 없거나 만료됐습니다. `node scripts/blog/adsense-reports.m…
 
 ### 🟢 정상 · B4-검수 주간 3대 경고 점검 (승인 관문) · 🤖 AI 작업
 - 누가 움직이나: 주 1회 AI가 실제 화면 점검, 경고가 나오면 대표님 승인
@@ -1157,7 +1160,7 @@ markmap:
 - 나감: S-검수→Y3-검수 저장·규칙·위키 보호 (유튜브 영상 루프)
 - 나감: S-검수→B2-검수 저장·규칙 보호 (가전 블로그 무인 루프)
 - 나감: S-검수→E2-검수 저장·규칙 보호 (영어 블로그 루프)
-### 🟠 점검 필요 · S-검수 공통 규칙·저장·위키 건강 점검 · ⚙️ 자동
+### 🔴 고장 · S-검수 공통 규칙·저장·위키 건강 점검 · ⚙️ 자동
 - 누가 움직이나: 저장할 때마다 자동 검사, 14일마다 AI 정리
 - 언제 켜짐: 저장(커밋) 시 · 테스트 시 · 14일 주기 위키 점검 시
 - 승인·자동: 자동 차단(줄 수·깨진 링크·양쪽 스킬 일치·가짜 숫자) + 14일 정리 초안
@@ -1167,10 +1170,10 @@ markmap:
   - 🟢 저장 전 자동 검사 연결 (gitHooks)
   - 🟢 PC별 AI 개인 설정·훅 점검 (pcSetup)
   - 🟢 제미나이 띄우기 약관 문장 확인 (agyTerms)
-  - 🟢 오래된 대용량 파일 드라이브 보관 (coldArchive)
+  - ⏭️ 오래된 대용량 파일 드라이브 보관 (coldArchive)
   - 🟢 연결 지도 갱신 (workflowMap)
-  - 🟢 대시보드 데이터 통로 검사 (dashboard)
-  - 🟢 자동 시험(단위·화면) (tests)
+  - 🔴 대시보드 데이터 통로 검사 (dashboard)
+  - 🔴 자동 시험(단위·화면) (tests)
   - 🟢 실전 확인 통과 테스트 메모 자동 마감 (autoCloseTests)
   - 🟢 데이터 저장·올리기 (dataSync)
 - 검수 세부 항목 (18)
@@ -1398,7 +1401,9 @@ markmap:
   - 공통 운영 지도 (190줄 상한) (`AGENTS.md`)
   - 지식 전체 목차 (`index.md`)
   - 클로드 메인 분업 상세 절차(CLAUDE.md에서 옮김) (`model-split.md`)
-- 현재 상태 (1건)
+- 현재 상태 (3건)
+  - 🔴 [AI 할 일] 매일 루프 대시보드 데이터 통로 검사(dashboard) 실패 — 대시보드 데이터 통로: /api/dashboard 오류 0 (The operation was aborted due to timeout), /api/episod…
+  - 🔴 [AI 할 일] 매일 루프 자동 시험(단위·화면)(tests) 실패 — 단위 테스트 0개 실패, 대시보드 화면 검사 실패
   - 🟠 [AI 할 일] 결정 «✅ ② 브리핑 수집 한 번만 (12/14 · 두 PC 실전 test-20261214-6)»이 실제에 없음 — scripts/briefing.mjs에 "decideCollectForce({force, background, record: collectRecord})" 없음 (논의 2026-12-12-plan-t...
 
 ## ⏰ 매일 자동 루프 (새벽 1시 · daily-loop.mjs)
@@ -1408,12 +1413,12 @@ markmap:
 - 🟢 3. 저장 전 자동 검사 연결 (gitHooks) → S-검수
 - 🟢 4. PC별 AI 개인 설정·훅 점검 (pcSetup) → S-검수
 - 🟢 5. 제미나이 띄우기 약관 문장 확인 (agyTerms) → S-검수
-- 🟢 6. 유튜브 성과 동기화 · 7일 판정 (sync) → Y1·Y6
+- 🔴 6. 유튜브 성과 동기화 · 7일 판정 (sync) → Y1·Y6
 - 🟢 7. 공개 뒤 자동 정리 · 재생목록·고정 댓글·커뮤니티 게시·후보 등록 (postPublish) → Y5·C2·C1·E1
 - 🟢 8. 기둥 1 키워드 창고 갱신 (pillar1) → Y1
 - 🟢 9. 기둥 2 경쟁 채널 수집 (pillar2Hub) → Y1
 - 🟢 10. 영상 전체 기간 지표 (lifetime) → Y1
-- ⚪ 11. 쇼츠 링크로 롱폼에 온 조회 (shortsLinkTraffic) → Y1·Y6
+- 🟢 11. 쇼츠 링크로 롱폼에 온 조회 (shortsLinkTraffic) → Y1·Y6
 - 🟢 12. 나라별 시청 비율 (audienceCountries) → Y1
 - 🟢 13. 스튜디오 28일·90일 지표 (studioExport) → Y1
 - 🟢 14. 공개 첫 7일 노출·클릭률 (studioFirst7d) → Y1
@@ -1422,28 +1427,29 @@ markmap:
 - 🟢 17. 형식별 기준선 계산 (baselines) → Y6
 - 🟢 18. 성과 2축 되먹임 (outcomeFeedback) → Y6
 - 🟢 19. 성적 장부(넣은 재료·7일 결과·판정) (episodeLedger) → Y6
-- 🟢 20. 오래된 대용량 파일 드라이브 보관 (coldArchive) → S-검수
+- ⏭️ 20. 오래된 대용량 파일 드라이브 보관 (coldArchive) → S-검수
 - 🟢 21. 시청 유지 곡선 (retention) → Y1
-- 🟢 22. 썸네일·제목 사례 수집 (기본 꺼짐 · 12/17 다이어트) (packagingCases) → Y1
+- ⏭️ 22. 썸네일·제목 사례 수집 (기본 꺼짐 · 12/17 다이어트) (packagingCases) → Y1
 - 🟢 23. 영어 블로그 구글 실측 (englishSearchConsole) → E3
 - 🟢 24. 블로그 Clarity 글별 읽힘 기록·구간 지도 (blogClarity) → B4·E3
-- 🟢 25. 애드센스 매일 받기·클릭 급증 경보 (blogAdsense) → B4
+- 🔴 25. 애드센스 매일 받기·클릭 급증 경보 (blogAdsense) → B4
 - ⏭️ 26. 네이버 검색어트렌드 계절 선점(14일 캐시) (naverTrends) → B1
 - 🟢 27. 가전 대기열 상위 글 빈틈 3개 보충(90일 캐시) (blogTopPostGaps) → B1·B2
 - 🟢 28. 다음 기획 입력 요약 만들기 (nextInput) → Y1
 - 🟢 29. 매일 AI 추천 후보 2~3개·권장 시기 뽑기 (planningAutoPicks) → Y2·B1·E1
 - 🟢 30. 연결 지도 갱신 (workflowMap) → S-검수
-- 🟢 31. 대시보드 데이터 통로 검사 (dashboard) → S-검수
-- 🟢 32. 자동 시험(단위·화면) (tests) → S-검수
+- 🔴 31. 대시보드 데이터 통로 검사 (dashboard) → S-검수
+- 🔴 32. 자동 시험(단위·화면) (tests) → S-검수
 - 🟢 33. 실전 확인 통과 테스트 메모 자동 마감 (autoCloseTests) → S-검수
 - 🟢 34. 데이터 저장·올리기 (dataSync) → S-검수
 
 ## 🔴 미연결·주의 구역
-- 멈춤·점검 필요 단계 (4건)
-  - ⏸️ 대표님 확인 대기 Y1 매일 수집 (새벽 자동 + 아침 조사탭 수동): 새벽 경쟁 분석이 오늘(2026-12-18) 안 돌았다 — 마지막 실행 2026-12-16 / 분석 대기 3편 중 가장 오래된 영상이 2일째 분석을 못 받고 있다(2026-12-16부터) / 조사탭 가져오기가 오늘(2026-12-18) 아직 없다 — 마지막 2026-12-16
+- 멈춤·점검 필요 단계 (5건)
+  - 🔴 고장 Y1 매일 수집 (새벽 자동 + 아침 조사탭 수동): 매일 루프 유튜브 성과 동기화 · 7일 판정(sync) 실패 — 연결이 끊기거나 서버가 응답하지 않음 / 가전 블로그 무인 실행이 오류로 끝났다(12/18 02:03 DESKTOP-UA9AKL2): spawn ENAMETOOLONG · 위치 at ChildProcess.spawn (node:internal/child_process:421:11) — 기록 %LOCALAPPDATA%\ihm-easy-english\tech-run-log.jsonl / 분석 대기 3편 중 가장 오래된 영상이 2일째 분석을 못 받고 있다(2026-12-16부터) / 조사탭 가져오기가 오늘(2026-12-18) 아직 없다 — 마지막 2026-12-16
   - 🟠 점검 필요 Y3 비교 시트·대본 작성: 결정 «✅ 시험 시트 멈춤, EP42를 올려 공개 7일 숫자로 확인»이 실제에 없음 — knowledge/now.md에 "시험 시트 멈춤 → EP42 올려 숫자로 확인" 없음 (논의 2026-12-16-chat-stop-test-sheets-upload-ep42)
-  - 🟠 점검 필요 Y6 7일·28일 성과 정산: 결정 «✅ 시험 시트 멈춤, EP42를 올려 공개 7일 숫자로 확인»이 실제에 없음 — knowledge/now.md에 "시험 시트 멈춤 → EP42 올려 숫자로 확인" 없음 (논의 2026-12-16-chat-stop-test-sheets-upload-ep42)
-  - 🟠 점검 필요 S-검수 공통 규칙·저장·위키 건강 점검: 결정 «✅ ② 브리핑 수집 한 번만 (12/14 · 두 PC 실전 test-20261214-6)»이 실제에 없음 — scripts/briefing.mjs에 "decideCollectForce({force, background, record: collectRecord})" 없음 (논의 2026-12-12-plan-two-pc-data-merge)
+  - 🔴 고장 Y6 7일·28일 성과 정산: 매일 루프 유튜브 성과 동기화 · 7일 판정(sync) 실패 — 연결이 끊기거나 서버가 응답하지 않음 / 결정 «✅ 시험 시트 멈춤, EP42를 올려 공개 7일 숫자로 확인»이 실제에 없음 — knowledge/now.md에 "시험 시트 멈춤 → EP42 올려 숫자로 확인" 없음 (논의 2026-12-16-chat-stop-test-sheets-upload-ep42)
+  - 🔴 고장 B4 구글 색인·쿠팡 실적 수집: 매일 루프 애드센스 매일 받기·클릭 급증 경보(blogAdsense) 실패 — 애드센스 로그인 토큰(.adsense-oauth-token.json)이 없거나 만료됐습니다. `node scripts/blog/adsense-reports.m…
+  - 🔴 고장 S-검수 공통 규칙·저장·위키 건강 점검: 매일 루프 대시보드 데이터 통로 검사(dashboard) 실패 — 대시보드 데이터 통로: /api/dashboard 오류 0 (The operation was aborted due to timeout), /api/episod… / 매일 루프 자동 시험(단위·화면)(tests) 실패 — 단위 테스트 0개 실패, 대시보드 화면 검사 실패 / 결정 «✅ ② 브리핑 수집 한 번만 (12/14 · 두 PC 실전 test-20261214-6)»이 실제에 없음 — scripts/briefing.mjs에 "decideCollectForce({force, background, record: collectRecord})" 없음 (논의 2026-12-12-plan-two-pc-data-merge)
 - 외부 참고자료 미연결 (0건) / 메모함 대기 (0건)
   - 없음
 - 데이터 소비 지도 빈틈

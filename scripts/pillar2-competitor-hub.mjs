@@ -4,7 +4,7 @@
 //   + 7영역 3덩어리 분할 분석(agy.exe) + 거짓 인용 자동 대조 직후 원본 즉시 폐기.
 
 import {execFile, spawn} from 'node:child_process';
-import {existsSync, readdirSync, readFileSync} from 'node:fs';
+import {existsSync, mkdirSync, readdirSync, readFileSync, renameSync, unlinkSync, writeFileSync} from 'node:fs';
 import {mkdir, mkdtemp, readFile, rename, rm, unlink, writeFile} from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -275,6 +275,7 @@ const KIDS_SONG_HARD_BLOCK_RE = /파닉스송|영어동요|동요\s*모음|동�
 const NON_EDU_SPEECH_RE = /영어로\s*잠들기|연설\s*\|.*흘려듣기|유엔\s*연설|UN\s*연설|수면\s*영어\s*연설/i;
 const SINGING_VOCAL_RE = /고음\s*발성|보컬\s*트레이닝|노래\s*발성|노래\s*잘\s*부르는|두성|흉성|믹스보이스|야생화|커버곡|노래방/i;
 const ENGLISH_SUBJECT_RE = /영어|영단어|영문법|회화|리스닝|파닉스|english/i;
+const ENGLISH_LEARNING_CUE_RE = /영어|영단어|영문법|잉글리[시쉬]|english|파닉스|phonics|발음|pronunciation|쉐도잉|섀도잉|리스닝|스피킹|원어민|원서|전치사|알파벳|회화|미드|토익|토플/i;
 const EDU_TEACHING_CUE_RE = /입술|혀\s*위치|강세|연음|파닉스|법칙|자음|모음|원리|교정|발성/;
 const COMMERCIAL_INQUIRY_RE = /앱\s*이름|무슨\s*앱|어플|교재\s*(?:이름|추천|뭐)|책\s*(?:이름|추천)|학원\s*(?:어디|추천)|수강료|가격이|구매처|링크\s*어디|무슨\s*강의/i;
 const TECH_COMPLAINT_RE = /화질|음질|볼륨|소리가\s*(?:작|안)|자막\s*(?:오타|이\s*안|깨)|싱크|편집이|브금|bgm|배경음|모자이크/i;
@@ -1108,6 +1109,174 @@ export function loadHubAudienceNeeds(projectDir = process.cwd()) {
   }
 }
 
+const isHubPainPointEntry = (entry) => Boolean(
+  entry
+  && (String(entry.id || '').startsWith('hubPainPoint:')
+    || (Array.isArray(entry.sources) && entry.sources.length > 0 && entry.sources.every((s) => s?.sourceType === 'hubPainPoint'))),
+);
+
+/**
+ * 허브 items/*.json의 검증된 시청자 고민(analysis.comments.painPoints)을 audience-needs.json에 멱등 합산한다(bug-20261215-19).
+ * - 기존 이관 항목(105건 등 outlierComment 출처)은 손대지 않고 보존한다.
+ * - 원문 안전선: quote가 비어 있지 않고 해당 영상에 quoteVerification이 있는 항목만 넣는다(pain은 설명 칸으로 분리).
+ * - 영어와 무관한 영상(isNonEducationalClip이거나 제목·채널에 영어 공부 낱말이 없음)과 광고 제외 영상은 제외한다.
+ */
+export function syncAudienceNeedsFromHub(projectDir = process.cwd(), {now = new Date()} = {}) {
+  const outPath = path.join(projectDir, AUDIENCE_NEEDS_REL);
+  const nowIso = now instanceof Date ? now.toISOString() : new Date(now).toISOString();
+
+  let existingDoc = {version: 1, updatedAt: null, entries: []};
+  if (existsSync(outPath)) {
+    try {
+      const parsed = JSON.parse(readFileSync(outPath, 'utf8').replace(/^\uFEFF/, ''));
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        throw new Error('객체 형식이 아님');
+      }
+      existingDoc = parsed;
+    } catch (err) {
+      throw new Error(`audience-needs.json 읽기 실패(덮어쓰기 차단): ${err.message}`);
+    }
+  }
+
+  const existingEntries = Array.isArray(existingDoc.entries) ? existingDoc.entries : [];
+  const preservedEntries = [];
+  const prevHubById = new Map();
+  for (const entry of existingEntries) {
+    if (isHubPainPointEntry(entry)) {
+      const k = String(entry.id || '');
+      if (k) prevHubById.set(k, entry);
+    } else {
+      preservedEntries.push(entry);
+    }
+  }
+
+  const itemsDir = path.join(projectDir, ITEMS_DIR_REL);
+  const itemFiles = existsSync(itemsDir)
+    ? readdirSync(itemsDir).filter((f) => f.endsWith('.json')).sort()
+    : [];
+
+  let scannedItems = 0;
+  let excludedItems = 0;
+  const byQuoteKey = new Map();
+
+  for (const file of itemFiles) {
+    let item;
+    try {
+      item = JSON.parse(readFileSync(path.join(itemsDir, file), 'utf8').replace(/^\uFEFF/, ''));
+    } catch {
+      continue;
+    }
+    if (!item || typeof item !== 'object' || !item.videoId) continue;
+    scannedItems += 1;
+
+    if (item.adTier === 'excluded-ad') {
+      excludedItems += 1;
+      continue;
+    }
+    // 제목이 자모로 풀려(NFD) 저장된 편이 있어 합친 뒤 본다. 영어 공부 낱말이 제목·채널에 없으면 화제 영상으로 보고 뺀다(12/18 검사 지적).
+    const nfc = (v) => String(v || '').normalize('NFC');
+    const clip = {title: nfc(item.title), description: nfc(item.description), channelTitle: nfc(item.channelTitle)};
+    if (isNonEducationalClip(clip).excluded || !ENGLISH_LEARNING_CUE_RE.test(`${clip.title} ${clip.channelTitle}`)) {
+      excludedItems += 1;
+      continue;
+    }
+    if (!item.quoteVerification || typeof item.quoteVerification !== 'object') {
+      continue;
+    }
+
+    const painPoints = Array.isArray(item.analysis?.comments?.painPoints) ? item.analysis.comments.painPoints : [];
+    for (const pp of painPoints) {
+      const cleanQuote = String(pp?.quote || '').replace(/\s+/g, ' ').trim();
+      if (!cleanQuote || cleanQuote === '없음') continue;
+      const cleanPain = String(pp?.pain || '').replace(/\s+/g, ' ').trim();
+      const quoteKey = normQuote(cleanQuote) || cleanQuote.toLowerCase();
+      const entryId = `hubPainPoint:${quoteKey}`;
+
+      let bucket = byQuoteKey.get(quoteKey);
+      if (!bucket) {
+        bucket = {
+          id: entryId,
+          quote: cleanQuote,
+          pain: cleanPain,
+          sourcesByVideoId: new Map(),
+          timestamps: [],
+        };
+        byQuoteKey.set(quoteKey, bucket);
+      } else if (!bucket.pain && cleanPain) {
+        bucket.pain = cleanPain;
+      }
+
+      const vid = String(item.videoId);
+      if (!bucket.sourcesByVideoId.has(vid)) {
+        bucket.sourcesByVideoId.set(vid, {
+          videoId: vid,
+          channelTitle: String(item.channelTitle || ''),
+          sourceTag: String(item.sourceTag || ''),
+          sourceType: 'hubPainPoint',
+        });
+      }
+      if (item.analyzedAt && Number.isFinite(Date.parse(item.analyzedAt))) {
+        bucket.timestamps.push(item.analyzedAt);
+      }
+    }
+  }
+
+  const hubEntries = [...byQuoteKey.values()].map((b) => {
+    const prev = prevHubById.get(b.id);
+    const sortedTs = [...b.timestamps].sort((a, c) => Date.parse(a) - Date.parse(c));
+    const firstSeenAt = sortedTs[0] || prev?.firstSeenAt || nowIso;
+    const lastSeenAt = sortedTs.at(-1) || prev?.lastSeenAt || nowIso;
+    const sources = [...b.sourcesByVideoId.values()];
+    return {
+      id: b.id,
+      type: 'painPoint',
+      text: b.quote,
+      quote: b.quote,
+      pain: b.pain,
+      occurrences: sources.length,
+      sources,
+      firstSeenAt,
+      lastSeenAt,
+    };
+  }).sort((a, b) => (b.occurrences - a.occurrences)
+    || String(b.lastSeenAt || '').localeCompare(String(a.lastSeenAt || ''))
+    || String(a.id).localeCompare(String(b.id)));
+
+  const mergedEntries = [...preservedEntries, ...hubEntries];
+  const outDoc = {
+    ...existingDoc,
+    version: existingDoc.version || 1,
+    updatedAt: nowIso,
+    entries: mergedEntries,
+  };
+
+  mkdirSync(path.dirname(outPath), {recursive: true});
+  const payload = JSON.stringify(outDoc, null, 2) + '\n';
+  const tmpPath = `${outPath}.tmp.${process.pid}.${Date.now()}`;
+  writeFileSync(tmpPath, payload, 'utf8');
+  try {
+    renameSync(tmpPath, outPath);
+  } catch (err) {
+    if (err?.code === 'EPERM' || err?.code === 'EBUSY' || err?.code === 'EXDEV') {
+      writeFileSync(outPath, payload, 'utf8');
+      try { unlinkSync(tmpPath); } catch { /* ignore */ }
+    } else {
+      try { unlinkSync(tmpPath); } catch { /* ignore */ }
+      throw err;
+    }
+  }
+
+  return {
+    filePath: outPath,
+    updatedAt: nowIso,
+    preservedCount: preservedEntries.length,
+    hubCount: hubEntries.length,
+    totalCount: mergedEntries.length,
+    scannedItems,
+    excludedItems,
+  };
+}
+
 /**
  * 옛 교육 리포트(배수 >= minRatio)와 원문 확인 시청자 고민(outlierComment)을 새 경쟁 허브로 손실 없이 이관한다.
  */
@@ -1639,6 +1808,9 @@ export async function runPillar2Hub({
 
   ledger.updatedAt = now.toISOString();
   await writeLedgerSafe(ledgerPath, ledger);
+  if (analyzed.length > 0) {
+    syncAudienceNeedsFromHub(projectDir, {now});
+  }
 
   return {
     ok: true,
@@ -1656,6 +1828,10 @@ export async function runPillar2Hub({
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
+  if (args.includes('--sync-audience')) {
+    console.log(JSON.stringify(syncAudienceNeedsFromHub(process.cwd()), null, 2));
+    process.exit(0);
+  }
   const keywords = args.filter((a) => a.startsWith('--keyword=')).map((a) => a.slice('--keyword='.length)).filter(Boolean);
   const urlsArg = args.find((a) => a.startsWith('--urls='));
   const urls = urlsArg ? urlsArg.slice('--urls='.length).split(',').map((s) => s.trim()).filter(Boolean) : [];

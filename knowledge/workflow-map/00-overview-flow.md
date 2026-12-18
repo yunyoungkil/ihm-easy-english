@@ -1,21 +1,21 @@
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
 # 00. 채널 전체 운영 큰 그림 (순서도)
 
-> 갱신: 2026-12-18 17:11 KST · 작업 단계 23개: 정상 19 · 점검 필요 3 · 대표님 확인 대기 1 · 고장 0
+> 갱신: 2026-12-18 20:01 KST · 작업 단계 23개: 정상 18 · 점검 필요 1 · 대표님 확인 대기 0 · 고장 4
 
 ```mermaid
 flowchart TB
   subgraph YT["🔁 유튜브 영상 루프"]
     direction TB
-  Y1["⏸️ Y1 매일 수집 (새벽 자동 + 아침 조사탭 수동)<br/>⚙️ 자동<br/>🐞2 ✨1 🧪5"]
-  Y2["Y2 기획·소재 고르기<br/>🙋 대표님 승인·선택<br/>🐞2 🧪1"]
+  Y1["🔴 Y1 매일 수집 (새벽 자동 + 아침 조사탭 수동)<br/>⚙️ 자동<br/>🐞2 ✨1 🧪5"]
+  Y2["Y2 기획·소재 고르기<br/>🙋 대표님 승인·선택<br/>✨1 🧪1"]
   Y3["🟠 Y3 비교 시트·대본 작성<br/>🤖 AI 작업<br/>🐞7 🧪1"]
   Y3_REVIEW["Y3-검수 시트·대본 검수 (승인 관문 1)<br/>🙋 대표님 승인·선택"]
   Y4["Y4 화면·음성·영상 제작<br/>🤖 AI 작업<br/>🐞2"]
   Y4_REVIEW["Y4-검수 렌더 전 검수 (승인 관문 2)<br/>🙋 대표님 승인·선택"]
   Y5_REVIEW["Y5-검수 업로드 전 검수 (승인 관문 3)<br/>🙋 대표님 승인·선택"]
-  Y5["Y5 예약·업로드·사후 마무리<br/>🤖 AI 작업<br/>🧪1"]
-  Y6["🟠 Y6 7일·28일 성과 정산<br/>⚙️ 자동<br/>🐞1 🧪1"]
+  Y5["Y5 예약·업로드·사후 마무리<br/>🤖 AI 작업"]
+  Y6["🔴 Y6 7일·28일 성과 정산<br/>⚙️ 자동<br/>🐞1 🧪1"]
   end
   subgraph BL["🔁 가전 블로그 무인 루프"]
     direction TB
@@ -23,7 +23,7 @@ flowchart TB
   B2["B2 블로그 초안·대표 이미지 작성<br/>⚙️ 자동<br/>✨1"]
   B2_REVIEW["B2-검수 발행 전 2중 검수<br/>⚙️ 자동"]
   B3["B3 블로그 자동 발행<br/>⚙️ 자동<br/>🐞1 🧪1"]
-  B4["B4 구글 색인·쿠팡 실적 수집<br/>⚙️ 자동<br/>🧪2"]
+  B4["🔴 B4 구글 색인·쿠팡 실적 수집<br/>⚙️ 자동<br/>🧪2"]
   B4_REVIEW["B4-검수 주간 3대 경고 점검 (승인 관문)<br/>🤖 AI 작업"]
   end
   subgraph EBL["🔁 영어 블로그 루프"]
@@ -41,7 +41,7 @@ flowchart TB
   end
   subgraph SYS["🔁 공통 안전선"]
     direction TB
-  S_REVIEW["🟠 S-검수 공통 규칙·저장·위키 건강 점검<br/>⚙️ 자동<br/>🐞3 ✨4 🧪14"]
+  S_REVIEW["🔴 S-검수 공통 규칙·저장·위키 건강 점검<br/>⚙️ 자동<br/>🐞3 ✨4 🧪14"]
   end
   Y1 --> Y2
   Y2 --> Y3
@@ -84,7 +84,7 @@ flowchart TB
   classDef broken fill:#fff5f5,stroke:#c53030,color:#742a2a,stroke-width:3px
   classDef waiting fill:#f5f3ff,stroke:#7c3aed,color:#4c1d95,stroke-width:2.5px
   classDef otherLoop fill:#f1f5f9,stroke:#94a3b8,color:#64748b,stroke-dasharray:4 3
-  class Y1 waiting
+  class Y1 broken
   class Y2 stepOk
   class Y3 stale
   class Y3_REVIEW gateOk
@@ -92,12 +92,12 @@ flowchart TB
   class Y4_REVIEW gateOk
   class Y5_REVIEW gateOk
   class Y5 stepOk
-  class Y6 stale
+  class Y6 broken
   class B1 stepOk
   class B2 stepOk
   class B2_REVIEW reviewOk
   class B3 stepOk
-  class B4 stepOk
+  class B4 broken
   class B4_REVIEW gateOk
   class E1 stepOk
   class E2 stepOk
@@ -106,5 +106,5 @@ flowchart TB
   class C1 stepOk
   class C1_REVIEW gateOk
   class C2 stepOk
-  class S_REVIEW stale
+  class S_REVIEW broken
 ```

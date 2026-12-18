@@ -11,8 +11,48 @@
       "session": "8637cd33-2c53-43f6-b5ff-4dfb3fe47d49",
       "at": "2026-12-18T10:13:58.382Z",
       "via": "claude-hook"
+    },
+    {
+      "role": "implement",
+      "step": "start",
+      "app": "gemini",
+      "family": "hydrogen",
+      "effort": "high",
+      "model": "gemini-4-hydrogen-high",
+      "session": "612d3f66-30fb-4494-b582-baae43859ada",
+      "at": "2026-12-18T10:18:59.689Z",
+      "via": "gemini-hook"
+    },
+    {
+      "role": "implement",
+      "step": "start",
+      "app": "gemini",
+      "family": "hydrogen",
+      "effort": "high",
+      "model": "gemini-4-hydrogen-high",
+      "session": "519ab1f0-2750-40e0-b233-61d3e6d60d89",
+      "at": "2026-12-18T10:24:42.061Z",
+      "via": "gemini-hook"
+    },
+    {
+      "role": "review",
+      "step": "start",
+      "app": "claude",
+      "family": "sonnet",
+      "effort": "high",
+      "model": "claude-sonnet-5-5",
+      "session": "0d515d57-1b45-42d1-8304-b510e95ca07c",
+      "at": "2026-12-18T10:54:09.905Z",
+      "via": "claude-hook"
     }
   ],
-  "review": null,
-  "closed": null
+  "review": {
+    "findings": 1,
+    "design": 1,
+    "impl": 0,
+    "at": "2026-12-18T10:58:56.641Z"
+  },
+  "closed": {
+    "at": "2026-12-18T11:02:10.973Z"
+  }
 }

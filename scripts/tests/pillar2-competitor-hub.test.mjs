@@ -506,3 +506,145 @@ test('analyzeThreeChunks & verifyAnalysisQuotes: 자막 없을 때 제목·댓�
     rmSync(dir, {recursive: true, force: true});
   }
 });
+
+test('bug-20261215-19: syncAudienceNeedsFromHub는 원문 검증된 교육 영상 고민만 멱등 합산하고 비교육·빈 인용·미검증 영상은 제외한다', async () => {
+  const {syncAudienceNeedsFromHub, AUDIENCE_NEEDS_REL, ITEMS_DIR_REL} = await import('../pillar2-competitor-hub.mjs');
+  const {mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync} = await import('node:fs');
+  const {tmpdir} = await import('node:os');
+  const path = await import('node:path');
+
+  const dir = mkdtempSync(path.join(tmpdir(), 'hub-audience-sync-'));
+  try {
+    const itemsDir = path.join(dir, ITEMS_DIR_REL);
+    mkdirSync(itemsDir, {recursive: true});
+    const needsPath = path.join(dir, AUDIENCE_NEEDS_REL);
+
+    const legacyQuestion = {
+      id: 'question:기존 질문',
+      type: 'question',
+      text: '기존 질문 원문',
+      occurrences: 2,
+      sources: [{videoId: 'OLD_1', channelTitle: '옛채널', sourceType: 'outlierComment'}],
+      firstSeenAt: '2026-11-12T00:00:00.000Z',
+      lastSeenAt: '2026-11-12T00:00:00.000Z',
+    };
+    writeFileSync(needsPath, JSON.stringify({
+      version: 1,
+      updatedAt: '2026-12-03T15:27:09.715Z',
+      migratedFrom: 'audience-dna.json',
+      entries: [legacyQuestion],
+    }, null, 2));
+
+    writeFileSync(path.join(itemsDir, 'EDU_1.json'), JSON.stringify({
+      videoId: 'EDU_1',
+      title: '영어 연음 발음 원리',
+      channelTitle: '발음채널A',
+      sourceTag: '조사탭-롱폼-키워드',
+      analyzedAt: '2026-12-14T10:00:00.000Z',
+      quoteVerification: {total: 3, verified: 3, dropped: 0, passRate: 100},
+      analysis: {
+        comments: {
+          painPoints: [
+            {pain: 'AI 요약: 연음이 뭉개져서 안 들림', quote: '원어민이 이어 말하면 단어가 하나도 안 들려요'},
+            {pain: '빈 인용이라 원문에 들어가면 안 됨', quote: ''},
+            {pain: '없음 인용 제외', quote: '없음'},
+          ],
+        },
+      },
+    }));
+
+    writeFileSync(path.join(itemsDir, 'EDU_2.json'), JSON.stringify({
+      videoId: 'EDU_2',
+      title: '원어민 듣기 연습',
+      channelTitle: '듣기채널B',
+      sourceTag: '초기키워드검색',
+      analyzedAt: '2026-12-16T10:00:00.000Z',
+      quoteVerification: {total: 2, verified: 2, dropped: 0, passRate: 100},
+      analysis: {
+        comments: {
+          painPoints: [
+            {pain: 'AI 요약: 같은 원문 다른 요약', quote: '원어민이 이어 말하면 단어가 하나도 안 들려요'},
+            {pain: 'AI 요약: R과 L 구분 어려움', quote: 'r이랑 l 발음이 자꾸 섞여서 헷갈려요'},
+          ],
+        },
+      },
+    }));
+
+    writeFileSync(path.join(itemsDir, 'NON_EDU_1.json'), JSON.stringify({
+      videoId: 'NON_EDU_1',
+      title: '[예능] 오해원 영어 말하기 대회 ㅋㅋㅋㅋ',
+      channelTitle: '짤막엔터',
+      sourceTag: '조사탭-쇼츠-실적우수',
+      analyzedAt: '2026-12-17T10:00:00.000Z',
+      quoteVerification: {total: 1, verified: 1, dropped: 0, passRate: 100},
+      analysis: {
+        comments: {
+          painPoints: [{pain: '예능 클립 고민', quote: '비교육 화제 쇼츠 댓글 원문'}],
+        },
+      },
+    }));
+
+    // 12/18 검사 지적: 실제 허브에서 예능 낱말 없이 지나간 화제 영상 · 제목이 자모로 풀려 저장된 영어 영상
+    const quoted = (videoId, title, channelTitle, quote) => writeFileSync(path.join(itemsDir, `${videoId}.json`), JSON.stringify({
+      videoId, title, channelTitle, quoteVerification: {total: 1, verified: 1, dropped: 0, passRate: 100},
+      analysis: {comments: {painPoints: [{pain: '요약', quote}]}},
+    }));
+    quoted('NON_EDU_2', '졸업한 지 10년인데 아직도 학교 오는 선배', '꿀벌꿀잼', '해리포터 배우 이야기 댓글');
+    quoted('EDU_NFD', '영어 잘하는 사람만 겪는 신기한 현상'.normalize('NFD'), '이면서다', '자모로 풀린 제목의 영어 고민 댓글');
+
+    writeFileSync(path.join(itemsDir, 'NO_VERIFY_1.json'), JSON.stringify({
+      videoId: 'NO_VERIFY_1',
+      title: '영어 기초 읽기',
+      channelTitle: '기초채널C',
+      sourceTag: '이관핵심(3배↑)',
+      analyzedAt: '2026-12-15T10:00:00.000Z',
+      analysis: {
+        comments: {
+          painPoints: [{pain: '미검증 영상 고민', quote: '인용 검증 없는 영상 댓글'}],
+        },
+      },
+    }));
+
+    const t1 = new Date('2026-12-18T05:00:00.000Z');
+    const r1 = syncAudienceNeedsFromHub(dir, {now: t1});
+    assert.equal(r1.preservedCount, 1);
+    assert.equal(r1.hubCount, 3);
+    assert.equal(r1.totalCount, 4);
+    assert.equal(r1.updatedAt, t1.toISOString());
+
+    const doc1 = JSON.parse(readFileSync(needsPath, 'utf8'));
+    assert.equal(doc1.updatedAt, t1.toISOString());
+    assert.equal(doc1.entries.length, 4);
+    assert.deepEqual(doc1.entries[0], legacyQuestion, '기존 question 항목은 손대지 않고 보존한다');
+
+    const joined = JSON.stringify(doc1);
+    assert.ok(!joined.includes('비교육 화제 쇼츠 댓글 원문'), '비교육 클립 고민은 0건이어야 함');
+    assert.ok(!joined.includes('해리포터 배우 이야기 댓글'), '영어 공부 낱말이 없는 화제 영상은 제외');
+    assert.ok(joined.includes('자모로 풀린 제목의 영어 고민 댓글'), '제목이 NFD로 저장돼도 영어 영상으로 본다');
+    assert.ok(!joined.includes('빈 인용이라 원문에 들어가면 안 됨'), 'quote가 비어 있으면 제외');
+    assert.ok(!joined.includes('인용 검증 없는 영상 댓글'), 'quoteVerification 없는 편은 제외');
+
+    const mergedEntry = doc1.entries.find((e) => e.quote === '원어민이 이어 말하면 단어가 하나도 안 들려요');
+    assert.ok(mergedEntry);
+    assert.equal(mergedEntry.occurrences, 2);
+    assert.equal(mergedEntry.text, '원어민이 이어 말하면 단어가 하나도 안 들려요');
+    assert.equal(mergedEntry.pain, 'AI 요약: 연음이 뭉개져서 안 들림');
+    assert.deepEqual(mergedEntry.sources, [
+      {videoId: 'EDU_1', channelTitle: '발음채널A', sourceTag: '조사탭-롱폼-키워드', sourceType: 'hubPainPoint'},
+      {videoId: 'EDU_2', channelTitle: '듣기채널B', sourceTag: '초기키워드검색', sourceType: 'hubPainPoint'},
+    ]);
+    assert.equal(mergedEntry.firstSeenAt, '2026-12-14T10:00:00.000Z');
+    assert.equal(mergedEntry.lastSeenAt, '2026-12-16T10:00:00.000Z');
+
+    const t2 = new Date('2026-12-18T06:00:00.000Z');
+    const r2 = syncAudienceNeedsFromHub(dir, {now: t2});
+    assert.equal(r2.totalCount, 4);
+    assert.equal(r2.hubCount, 3);
+    const doc2 = JSON.parse(readFileSync(needsPath, 'utf8'));
+    assert.equal(doc2.updatedAt, t2.toISOString());
+    assert.equal(doc2.entries.length, 4);
+    assert.equal(doc2.entries.find((e) => e.quote === '원어민이 이어 말하면 단어가 하나도 안 들려요').occurrences, 2);
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
+});

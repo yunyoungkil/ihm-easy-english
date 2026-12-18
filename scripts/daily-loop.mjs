@@ -421,7 +421,7 @@ async function run() {
     });
     const testScript = readJson(join(projectDir, 'package.json'), {}).scripts?.test || '';
     const files = testScript.split(/\s+/).filter((t) => t.endsWith('.test.mjs'));
-    const unit = await run(['--test', ...files], 5 * 60 * 1000);
+    const unit = await run(['scripts/test-temp-sandbox.mjs', ...files], 5 * 60 * 1000);
     // 화면(TTY)에서는 "ℹ pass 254", 작업 스케줄러처럼 화면이 없으면 "# pass 254"로 나온다.
     // 2026-11-12까지는 앞의 것만 찾아서 늘 0/0으로 읽고도 통과로 처리했다. 하나도 못 셌으면 실패로 본다.
     const pass = Number((unit.out.match(/^[ℹ#] pass (\d+)/m) || [])[1] || 0);

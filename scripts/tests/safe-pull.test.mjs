@@ -1,11 +1,15 @@
 // 안전한 받기 시험: 진짜 git으로 임시 원격(bare)과 클론 두 개(집 PC=a, 노트북=b)를 만든다.
-import test from 'node:test';
+import test, {after} from 'node:test';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, readdirSync, chmodSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {safePull, isDataPath, isRegeneratedPath, describeResult, redrawWorkflowMap} from '../safe-pull.mjs';
+import {removeTempDirSafe} from '../test-temp-sandbox.mjs';
+
+const createdTempDirs = [];
+after(() => { for (const d of createdTempDirs) removeTempDirSafe(d); });
 
 const git = (cwd, ...args) => execFileSync('git', ['-c', 'core.autocrlf=false', ...args], {cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']}).trim();
 const write = (root, rel, text) => { mkdirSync(join(root, rel, '..'), {recursive: true}); writeFileSync(join(root, rel), text, 'utf8'); };
@@ -13,6 +17,7 @@ const read = (root, rel) => readFileSync(join(root, rel), 'utf8');
 
 function setup() {
   const base = mkdtempSync(join(tmpdir(), 'safe-pull-'));
+  createdTempDirs.push(base);
   const remote = join(base, 'remote.git');
   mkdirSync(remote);
   git(remote, 'init', '--bare', '-b', 'main');
@@ -119,6 +124,7 @@ test('④ 부딪힘이 없으면 그냥 받고 backupDir은 null이다', async (
 
 test('⑤ 원격(upstream)이 없으면 건너뛴다', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'safe-pull-noup-'));
+  createdTempDirs.push(dir);
   git(dir, 'init', '-b', 'main');
   git(dir, 'config', 'user.email', 't@t'); git(dir, 'config', 'user.name', 't'); git(dir, 'config', 'core.autocrlf', 'false');
   write(dir, 'a.txt', '1\n');
@@ -268,6 +274,7 @@ test('지도: 대화 시작(always)은 받을 게 없어도 다시 그리고, �
 
 test('지도: 지도 코드가 없는 저장소에서는 아무것도 하지 않는다', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'safe-pull-nomap-'));
+  createdTempDirs.push(dir);
   assert.equal(await redrawWorkflowMap(dir), 'no-map-script');
 });
 

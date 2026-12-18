@@ -1,12 +1,16 @@
 // 받기 + 치워 둔 변경 되돌려 놓기 확인 부품 시험(2026-12-11 bug-20261211-3).
 // 진짜 git으로 임시 원격(bare)과 클론 두 개(a=올리는 쪽, b=받는 쪽)를 만든다. 이 저장소에서는 받기·보관함 명령을 돌리지 않는다.
-import test from 'node:test';
+import test, {after} from 'node:test';
 import assert from 'node:assert/strict';
 import {execFileSync, spawnSync} from 'node:child_process';
 import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, chmodSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {pullRebaseKeepingLocal, isRecoverableAfterRebase, AUTOSTASH_CONFLICT_RE} from '../pull-rebase-keep.mjs';
+import {removeTempDirSafe} from '../test-temp-sandbox.mjs';
+
+const createdTempDirs = [];
+after(() => { for (const d of createdTempDirs) removeTempDirSafe(d); });
 
 const git = (cwd, ...args) => execFileSync('git', ['-c', 'core.autocrlf=false', ...args], {cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']}).trim();
 const write = (root, rel, text) => { mkdirSync(join(root, rel, '..'), {recursive: true}); writeFileSync(join(root, rel), text, 'utf8'); };
@@ -37,6 +41,7 @@ const CONFLICT_ERR = 'Rebasing (1/1)\rApplying autostash resulted in conflicts.\
 
 function setup() {
   const base = mkdtempSync(join(tmpdir(), 'pull-keep-'));
+  createdTempDirs.push(base);
   const remote = join(base, 'remote.git');
   mkdirSync(remote);
   git(remote, 'init', '--bare', '-b', 'main');

@@ -1,4 +1,4 @@
-import test from 'node:test';
+import test, {after} from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -9,6 +9,10 @@ import {
   findCatalogDuplicate, resolveCategory, diffSettings, checkCatalogSettings, CATEGORIES,
   buildUploadStatus, writeUploadStatus, recordExistingUpload, DEFAULT_PLAYLISTS,
 } from '../studio-upload.mjs';
+import {removeTempDirSafe} from '../test-temp-sandbox.mjs';
+
+const createdTempDirs = [];
+after(() => { for (const d of createdTempDirs) removeTempDirSafe(d); });
 
 // 시험용 "지금": 2026-11-16 15:00 한국 시각 = 06:00 UTC (EP30 예약을 실제로 한 날)
 const NOW = new Date('2026-11-16T06:00:00Z');
@@ -18,6 +22,7 @@ const okCatalogVideo = {videoId: 'Ng6amm9qFrI', defaultLanguage: 'ko', categoryI
 
 const makePackage = (name = 'ep99-shorts-test', extra = {}) => {
   const root = mkdtempSync(join(tmpdir(), 'studio-upload-test-'));
+  createdTempDirs.push(root);
   const dir = join(root, name);
   mkdirSync(dir);
   writeFileSync(join(dir, 'Test_Video_English_Pronunciation_Shorts.mp4'), 'x');
@@ -137,6 +142,7 @@ test('점검: 필수 결정(예약 시각, 재생목록 또는 --no-playlist)이
 test('점검: 파일이 빠지면 거절한다', () => {
   const dir = makePackage('ep98-shorts-empty');
   const empty = mkdtempSync(join(tmpdir(), 'studio-upload-empty-'));
+  createdTempDirs.push(empty);
   const r = inspectPackage(empty, {schedule: okSchedule(), playlist: 'x', catalogVideos: [], login: 'logged-in'});
   assert.deepEqual(failedIds(r).filter((id) => ['video', 'title', 'description', 'tags', 'thumbnail'].includes(id)).sort(), ['description', 'tags', 'thumbnail', 'title', 'video']);
   assert.equal(inspectPackage(join(dir, 'nope'), {}).ok, false);

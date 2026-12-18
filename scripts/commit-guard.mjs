@@ -456,7 +456,7 @@ async function runUnitTests() {
   const testScript = JSON.parse(readFileSync(join(projectDir, 'package.json'), 'utf8')).scripts?.test || '';
   const files = testScript.split(/\s+/).filter((t) => t.endsWith('.test.mjs'));
   // 2026-12-12: 시험 1,737개 전체가 이 PC(CPU 94% 부하)에서 327~470초 걸려 예전 5분 제한에 잘려 결과를 못 읽었다.
-  const res = await runNode(['--test', ...files], {}, UNIT_TEST_TIMEOUT_MS, {cleanGit: true});
+  const res = await runNode(['scripts/test-temp-sandbox.mjs', ...files], {}, UNIT_TEST_TIMEOUT_MS, {cleanGit: true});
   const {pass, fail} = parseTestCounts(res.out);
   if (res.code !== 0 || fail > 0 || pass === 0) {
     const failed = (res.out.match(/^(?:not ok|✖) .+$/gm) || []).slice(0, 5).join('\n    ');

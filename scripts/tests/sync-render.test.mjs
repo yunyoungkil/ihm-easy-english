@@ -1,14 +1,19 @@
-import test from 'node:test';
+import test, {after} from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync, mkdirSync, mkdtempSync, readFileSync, utimesSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {packageFolderFor, syncRender} from '../sync-render-to-package.mjs';
+import {removeTempDirSafe} from '../test-temp-sandbox.mjs';
+
+const createdTempDirs = [];
+after(() => { for (const d of createdTempDirs) removeTempDirSafe(d); });
 
 const NOW = Date.parse('2026-11-09T06:00:00Z');
 
 const setup = ({project = 'ep25-shorts-pool-pull', packageName = project, packageFiles = {}, renderAgeMs = 60_000} = {}) => {
   const root = mkdtempSync(join(tmpdir(), 'sync-render-'));
+  createdTempDirs.push(root);
   const projectDir = join(root, 'videos', project);
   mkdirSync(join(projectDir, 'renders'), {recursive: true});
   writeFileSync(join(projectDir, 'hyperframes.json'), '{}');

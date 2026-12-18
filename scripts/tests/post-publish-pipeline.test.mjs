@@ -1,4 +1,4 @@
-import test from 'node:test';
+import test, {after} from 'node:test';
 import assert from 'node:assert/strict';
 import {
   PLAYLIST_IDS,
@@ -19,6 +19,11 @@ import {
 import { mkdtempSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
+import { removeTempDirSafe } from '../test-temp-sandbox.mjs';
+
+const createdTempDirs = [];
+const trackTempDir = (dir) => { createdTempDirs.push(dir); return dir; };
+after(() => { for (const d of createdTempDirs) removeTempDirSafe(d); });
 
 test('PLAYLIST_IDS: 4대 핵심 재생목록 상수가 정의되어 있다', () => {
   assert.equal(PLAYLIST_IDS.LONGFORM, 'PLdTWj5v6v8zE');
@@ -93,7 +98,7 @@ async function pinnedFixture({ done = {} } = {}) {
   const { mkdtempSync, mkdirSync, writeFileSync } = await import('node:fs');
   const { join } = await import('node:path');
   const { tmpdir } = await import('node:os');
-  const dir = mkdtempSync(join(tmpdir(), 'pinned-'));
+  const dir = trackTempDir(mkdtempSync(join(tmpdir(), 'pinned-')));
   const pkg = join(dir, 'output', 'upload-packages', 'ep27-shorts-dogs-cats');
   mkdirSync(pkg, { recursive: true });
   mkdirSync(join(dir, 'data', 'youtube'), { recursive: true });
@@ -228,7 +233,7 @@ test('communityPostBlockReason: 목표 시각이 1시간 전인 정상 글은 nu
 });
 
 test('manageCommunityPosts: dryRun에서 기한 지난 글은 blocked(expired)에 들어가고 posted에 없으며 기록 파일을 건드리지 않는다', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'community-'));
+  const dir = trackTempDir(mkdtempSync(join(tmpdir(), 'community-')));
   const pkg = join(dir, 'output', 'upload-packages', 'ep99-test');
   mkdirSync(pkg, { recursive: true });
   writeFileSync(join(pkg, 'community-post.json'), JSON.stringify(okPost({
@@ -242,7 +247,7 @@ test('manageCommunityPosts: dryRun에서 기한 지난 글은 blocked(expired)�
 });
 
 test('manageCommunityPosts: 막힌 글만 있으면 스튜디오에 연결하지 않는다', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'community-'));
+  const dir = trackTempDir(mkdtempSync(join(tmpdir(), 'community-')));
   const pkg = join(dir, 'output', 'upload-packages', 'ep99-test');
   mkdirSync(pkg, { recursive: true });
   writeFileSync(join(pkg, 'community-post.json'), JSON.stringify(okPost({ content: '최신 영상(EP27)' })));
@@ -262,7 +267,7 @@ test('contentSnippet: 공백을 하나로 줄이고 n글자로 자른다', () =>
 });
 
 function relatedFixture() {
-  const dir = mkdtempSync(join(tmpdir(), 'related-'));
+  const dir = trackTempDir(mkdtempSync(join(tmpdir(), 'related-')));
   const root = join(dir, 'output', 'upload-packages');
   const mk = (folder, file, data) => {
     mkdirSync(join(root, folder), { recursive: true });
@@ -392,7 +397,7 @@ test('communityPostBlockReason: quiz 형식의 보기 수·정답 위치·글자
 });
 
 test('communityPostBlockReason: text-poll, image-poll, image 형식과 이미지 파일 존재 여부를 검사한다', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'community-assets-'));
+  const dir = trackTempDir(mkdtempSync(join(tmpdir(), 'community-assets-')));
   const imgPath = join(dir, 'sample.png');
   writeFileSync(imgPath, 'fake-png');
 
@@ -442,7 +447,7 @@ test('communityPostBlockReason: text-poll, image-poll, image 형식과 이미지
 });
 
 test('manageCommunityPosts: 독립 보관함 승인된 퀴즈만 통과시키고 미승인·보관·이관 글은 걸러낸다', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'community-standalone-'));
+  const dir = trackTempDir(mkdtempSync(join(tmpdir(), 'community-standalone-')));
   mkdirSync(join(dir, 'data', 'youtube'), { recursive: true });
   mkdirSync(join(dir, 'output', 'upload-packages', 'ep27-old'), { recursive: true });
   mkdirSync(join(dir, 'output', 'upload-packages', 'ep32-old'), { recursive: true });
@@ -506,7 +511,7 @@ test('manageCommunityPosts: 독립 보관함 승인된 퀴즈만 통과시키고
 });
 
 test('커뮤니티 빈 후보(candidate)는 올릴 글 목록에서 빠지고 not-written으로 막힌다(2026-12-04)', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'comm-cand-'));
+  const dir = trackTempDir(mkdtempSync(join(tmpdir(), 'comm-cand-')));
   mkdirSync(join(dir, 'data', 'youtube'), { recursive: true });
   writeFileSync(join(dir, 'data', 'youtube', 'community-posts.json'), JSON.stringify({ posts: [
     { id: 'cp-cand-x', format: 'quiz', status: 'candidate', approved: false, content: '[자동 후보] 초안 작성 대기', options: [] },

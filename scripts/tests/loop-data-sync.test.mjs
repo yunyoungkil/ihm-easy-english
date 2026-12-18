@@ -1,18 +1,23 @@
 // 매일 루프 데이터 자동 동기화(scripts/loop-data-sync.mjs). 진짜 git(임시 원격 + 임시 복제본 둘)으로 시험한다.
-import test from 'node:test';
+import test, {after} from 'node:test';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {syncData, syncPaths, decideHost, readHost, hostFilePath} from '../loop-data-sync.mjs';
+import {removeTempDirSafe} from '../test-temp-sandbox.mjs';
+
+const createdTempDirs = [];
+const trackTempDir = (dir) => { createdTempDirs.push(dir); return dir; };
+after(() => { for (const d of createdTempDirs) removeTempDirSafe(d); });
 
 const git = (cwd, ...args) => execFileSync('git', args, {cwd, encoding: 'utf8'}).trim();
 const write = (root, rel, text) => { mkdirSync(join(root, rel, '..'), {recursive: true}); writeFileSync(join(root, rel), text, 'utf8'); };
 
 /** 원격 하나와 거기서 복제한 PC 두 대(A, B)를 만든다. */
 function setup() {
-  const base = mkdtempSync(join(tmpdir(), 'loop-sync-'));
+  const base = trackTempDir(mkdtempSync(join(tmpdir(), 'loop-sync-')));
   const remote = join(base, 'remote.git');
   mkdirSync(remote);
   git(remote, 'init', '--bare', '-b', 'main');
@@ -98,7 +103,7 @@ test('같은 데이터 파일이 부딪히면 rebase를 취소하고 실패로 �
 });
 
 test('담당 파일 읽기: 없음·깨짐은 null, 이름 비교는 대소문자를 가리지 않는다', () => {
-  const base = mkdtempSync(join(tmpdir(), 'loop-host-'));
+  const base = trackTempDir(mkdtempSync(join(tmpdir(), 'loop-host-')));
   assert.equal(readHost(base), null);
   assert.deepEqual(decideHost(base, 'X'), {allowed: true, claim: true, host: 'X'});
   write(base, 'data/loop-host.json', '{깨짐');
@@ -126,7 +131,7 @@ function fakeGit({diffOut = '', upstream = 0, pushCodes = [0]} = {}) {
 }
 
 test('syncPaths: 담당 PC가 달라도 지정한 경로만 담아 커밋·푸시하고 label을 커밋 메시지로 쓴다(담당 파일은 만들지 않는다)', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'loop-paths-'));
+  const dir = trackTempDir(mkdtempSync(join(tmpdir(), 'loop-paths-')));
   mkdirSync(join(dir, 'data'), {recursive: true});
   writeFileSync(hostFilePath(dir), JSON.stringify({host: 'PC-A'}), 'utf8');
   const {git, calls} = fakeGit({diffOut: 'data/blog/tech-runs.json\n'});
@@ -142,7 +147,7 @@ test('syncPaths: 담당 PC가 달라도 지정한 경로만 담아 커밋·푸�
 });
 
 test('syncPaths: 담을 변경이 없으면 skipped, upstream이 없으면 skipped이고 커밋하지 않는다', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'loop-paths-'));
+  const dir = trackTempDir(mkdtempSync(join(tmpdir(), 'loop-paths-')));
   const none = fakeGit({diffOut: ''});
   assert.deepEqual(await syncPaths({projectDir: dir, paths: ['data/blog'], thisHost: 'PC-B', git: none.git}), {skipped: '올릴 변경 없음'});
   assert.ok(!none.calls.some((c) => c[0] === 'commit' || c[0] === 'push'));
@@ -153,7 +158,7 @@ test('syncPaths: 담을 변경이 없으면 skipped, upstream이 없으면 skipp
 });
 
 test('syncPaths: label이 없으면 경로·호스트가 든 기본 커밋 메시지를 쓰고, paths가 비면 던진다', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'loop-paths-'));
+  const dir = trackTempDir(mkdtempSync(join(tmpdir(), 'loop-paths-')));
   const {git, calls} = fakeGit({diffOut: 'data/blog/a.json\ndata/blog/b.json\n'});
   await syncPaths({projectDir: dir, paths: ['data/blog'], now: new Date('2026-11-27T00:00:00Z'), thisHost: 'PC-B', git});
   assert.equal(calls.find((c) => c[0] === 'commit')[2], 'chore(data): data/blog 동기화 2026-11-27 (2개, PC-B)');
@@ -179,7 +184,7 @@ test('syncPaths(진짜 git): 담당이 아닌 PC도 data/blog만 올리고 data/
 });
 
 test('푸시 거부 뒤 받은 다음 치워 둔 변경을 돌려놓지 못하면 던지고 메시지에 임시 보관함을 적는다(2026-12-11 bug-20261211-3)', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'loop-autostash-'));
+  const dir = trackTempDir(mkdtempSync(join(tmpdir(), 'loop-autostash-')));
   const pushes = [1, 0];
   let pulled = false;
   const git = async (args) => {
@@ -199,7 +204,7 @@ test('푸시 거부 뒤 받은 다음 치워 둔 변경을 돌려놓지 못하�
 // ---- 새벽 올리기 전 합치기 받기(pull 인자, 2026-12-12 묶음 1) ----
 
 test('㉙ syncData: 커밋 명령보다 먼저 합치기 받기를 1번 부른다(redrawMap:false)', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'loop-prepull-'));
+  const dir = trackTempDir(mkdtempSync(join(tmpdir(), 'loop-prepull-')));
   const {git, calls} = fakeGit({diffOut: 'data/youtube/x.json\n'});
   const pullCalls = [];
   const pull = async (opts) => { pullCalls.push(opts); calls.push(['PULL']); return {ok: true, restored: [], merged: []}; };
@@ -218,7 +223,7 @@ test('㉙ syncData: 커밋 명령보다 먼저 합치기 받기를 1번 부른�
 });
 
 test('㉚ 합치기 받기가 실패하거나 던져도 커밋·푸시는 계속하고 결과에 prePull 요약만 남긴다', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'loop-prepull-'));
+  const dir = trackTempDir(mkdtempSync(join(tmpdir(), 'loop-prepull-')));
   const failed = fakeGit({diffOut: 'data/youtube/x.json\n'});
   const r1 = await syncData({projectDir: dir, thisHost: 'PC-A', git: failed.git, pull: async () => ({ok: false, stage: 'conflict', error: '코드 부딪힘'})});
   assert.deepEqual([r1.committed, r1.pushed], [1, true]);
@@ -232,7 +237,7 @@ test('㉚ 합치기 받기가 실패하거나 던져도 커밋·푸시는 계속
 });
 
 test('㉛ 담당 PC가 아니거나 원격이 없으면 합치기 받기도 부르지 않는다', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'loop-prepull-'));
+  const dir = trackTempDir(mkdtempSync(join(tmpdir(), 'loop-prepull-')));
   mkdirSync(join(dir, 'data'), {recursive: true});
   writeFileSync(hostFilePath(dir), JSON.stringify({host: 'PC-A'}), 'utf8');
   let pulls = 0;
@@ -247,7 +252,7 @@ test('㉛ 담당 PC가 아니거나 원격이 없으면 합치기 받기도 부�
 test('㉜ 노트북(A)이 대기 목록에 Y1을 바로 올린 뒤 집 PC(B)가 Y0을 분석해 새벽 올리기를 하면 부딪히지 않고 원격 대기 = Y1만, A가 받아도 같다', async () => {
   const {safePull} = await import('../safe-pull.mjs');
   const {pushOwnerWrites} = await import('../owner-write-push.mjs');
-  const backupRoot = mkdtempSync(join(tmpdir(), 'loop-prepull-backup-')); // 진짜 백업 폴더(%LOCALAPPDATA%)를 건드리지 않게 임시 폴더로
+  const backupRoot = trackTempDir(mkdtempSync(join(tmpdir(), 'loop-prepull-backup-'))); // 진짜 백업 폴더(%LOCALAPPDATA%)를 건드리지 않게 임시 폴더로
   const PEND = 'data/youtube/competitor-hub-v2/pending.json';
   const LEDG = 'data/youtube/competitor-hub-v2/ledger.json';
   const pit = (id) => ({videoId: id, multiplier: 3, capped: false, sourceTag: '조사탭-쇼츠-최근', query: '', addedAt: '2026-12-12T01:00:00.000Z', attempts: 0, lastReason: ''});

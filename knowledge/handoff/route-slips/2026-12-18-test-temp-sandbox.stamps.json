@@ -1,0 +1,51 @@
+{
+  "slip": "2026-12-18-test-temp-sandbox.md",
+  "stamps": [
+    {
+      "role": "design",
+      "step": "ready",
+      "app": "gemini",
+      "family": "neon",
+      "effort": "xhigh",
+      "model": "gemini-4-neon-xhigh",
+      "session": "4466e057-f56f-4738-bcfa-00eb02690d41",
+      "at": "2026-12-17T23:38:35.862Z",
+      "via": "gemini-hook"
+    },
+    {
+      "role": "design",
+      "step": "ready",
+      "app": "gemini",
+      "family": "neon",
+      "effort": "xhigh",
+      "model": "gemini-4-neon-xhigh",
+      "session": "4466e057-f56f-4738-bcfa-00eb02690d41",
+      "at": "2026-12-17T23:38:49.520Z",
+      "via": "gemini-hook"
+    },
+    {
+      "role": "implement",
+      "step": "start",
+      "app": "gemini",
+      "family": "hydrogen",
+      "effort": "high",
+      "model": "gemini-4-hydrogen-high",
+      "session": "d72bb14f-4ec8-401a-b971-8a2bbafc1b9d",
+      "at": "2026-12-17T23:41:13.275Z",
+      "via": "gemini-hook"
+    },
+    {
+      "role": "implement",
+      "step": "start",
+      "app": "gemini",
+      "family": "hydrogen",
+      "effort": "high",
+      "model": "gemini-4-hydrogen-high",
+      "session": "8f58858d-a2ff-4619-81d4-90eff975c7ba",
+      "at": "2026-12-17T23:51:47.744Z",
+      "via": "gemini-hook"
+    }
+  ],
+  "review": null,
+  "closed": null
+}

@@ -4,7 +4,7 @@
 > 읽는 법(토큰 절약): 전체를 읽지 않는다. ① 아래 "지금 고칠 곳"만 읽는다 → ② 그 단계는 `### Y1`처럼 주소로 찾아 그 절만 읽는다 → ③ 루프 전체를 따라갈 때는 `### 루프 · 유튜브 영상 루프`처럼 루프 이름으로 찾는다 → ④ 데이터 문제는 "데이터 대장"에서 파일 이름으로 찾는다.
 > 수리 순서: 빨간불이면 그 단계 지난 수리 근거부터 읽고 → 같은 원인인지 확인한 뒤 고친다 → 버그를 고치면 수리 근거(repairs.json) + 메모함 버그 등록·완료(work-memos.json) + 관련 진행 중 논의 코멘트(discussions.json) 3종을 함께 남기고 npm run workflow-map으로 갱신한다 → 같은 원인이 두 번째면 자동 검사로 올릴지 대표님께 제안한다.
 > 여기 적힌 경로로 바로 가서 고치고, 다른 문서를 뒤지지 않는다. 고친 뒤 `npm run workflow-map`으로 이 파일을 다시 만들어 확인한다. 정책·규칙은 각 단계의 "정책·규칙"과 "반영된 결정"에 있다.
-> 작업 단계 23개: 정상 18 · 점검 필요 1 · 대표님 확인 대기 0 · 고장 4 / 데이터 파일 65개 / 매일 루프 34단계(마지막 실행 2시간 전, 실패 4)
+> 작업 단계 23개: 정상 17 · 점검 필요 2 · 대표님 확인 대기 0 · 고장 4 / 데이터 파일 65개 / 매일 루프 34단계(마지막 실행 2시간 전, 실패 4)
 > 결정 반영 확인: 확인됨 247 · ❌ 빠짐 2 · 반영 위치 미기록 7 (결정마다 discussions.json appliedItems.wiredIn = [{path, has}]에 붙은 곳을 적으면 지도가 매번 확인한다)
 > 결정적 검사: 검사 코드 확인 212 · 판단 항목 11 · ❌ 검사 없음 0 (2026-12-04 이후 결정은 항목마다 check = {deterministic: true, by: [{path, has}]} 또는 {deterministic: false, why}. 결정적이면 시험·검사 코드까지 만들어야 반영 완료)
 
@@ -55,10 +55,11 @@
   - ⑤ 흐름 개선 메모함·적정선 점검·검수 3대 편향 금지 — 흐름 개선은 메모함에 먼저 적고(동결 기간 준수), AI 자기 진화 제안은 3중 브레이크(3건 상한·수치 근거·동결 꼬리표)를 지키며, 구현 전 과잉 구축 적정선을 점검하고 완성 검수 시 억지 제안을 금지한다 [S_REVIEW] ✅ `scripts/tests/organic-engine.test.mjs` · 👤 아이디어 의도·적정선 판단과 완성 검수의 억지 제안 여부는 대화 판단이라 기계가 가릴 수 없다.
   - ⑥ 예상 시간 실측·사본 동시 수정·완료 보고 틀 — 예상 시간은 시작·끝을 재서 쌓고, 한 곳을 고치면 같은 내용 사본을 함께 고치며, 보고 맨 아래에 바꾼 파일·명령 출력·미확인 항목을 분리한다 [S_REVIEW] ✅ `scripts/commit-guard.mjs` · 👤 양쪽 스킬 사본 일치·링크는 코드가 막고, 시간 기록(time-start/time-end)과 완료 보고 틀은 AI·사람이 확인한다.
 
-## 최근 한 일 (PC별 · 48시간 · 54건)
+## 최근 한 일 (PC별 · 48시간 · 55건)
 
 > 어느 PC가 몇 시에 어느 단계에서 무엇을 했는지. 커밋(끝의 "PC: 이름")·조사탭 쌓기 기록·knowledge/activity/<PC>.jsonl에서 모은다. PC 기록 없음 = 이 기능(12/06) 전 커밋.
-- PC별: DESKTOP-UA9AKL2 25 · DESKTOP-GPI3LM1 29
+- PC별: DESKTOP-UA9AKL2 26 · DESKTOP-GPI3LM1 29
+- 12/18 20:06 DESKTOP-UA9AKL2 [Y1·Y2·S-검수] 저장: fix(기획 데이터): 롱폼 고배수 제목 누락·시청자 고민 통로 수리 + 대본 안내서 옛 3단계 공식을 시청자 질문으로 (5bac1a4a)
 - 12/18 20:02 DESKTOP-UA9AKL2 저장: PC 기록 자동 올림: 하던 일 쪽지 (2026-12-18-1948-DESKTOP-UA9AKL2-claude.md) (0ee323c8)
 - 12/18 19:48 DESKTOP-UA9AKL2 저장: PC 기록 자동 올림: 하던 일 쪽지 (2026-12-18-1948-DESKTOP-UA9AKL2-claude.md) (41518069)
 - 12/18 19:35 DESKTOP-UA9AKL2 저장: docs(workflow-map): 8대 원칙 논의 6번 글자 썸네일 조건 철회 기록(틀 고정 금지) (fdfccfec)
@@ -78,8 +79,7 @@
 - 12/18 16:06 DESKTOP-GPI3LM1 [Y1] 저장: PC 기록 자동 올림: 경쟁 분석 결과 (ledger.json, pending.json, z_soNZbENhQ.json) (9c6e991b)
 - 12/18 15:38 DESKTOP-GPI3LM1 [S-검수] 저장: ﻿docs(workflow-map): 두 PC 공유 누락 7묶음·앞으로의 3분할 구조 논의 등록 (bb7db1b2)
 - 12/18 15:24 DESKTOP-GPI3LM1 저장: PC 기록 자동 올림: 하던 일 쪽지 (2026-12-18-1510-DESKTOP-GPI3LM1-claude.md) (3f47333a)
-- 12/18 15:15 DESKTOP-GPI3LM1 [Y1] 경쟁 분석(45~90분 랜덤): `1편 분석 · 남음 5편`
-- … 그 밖에 34건
+- … 그 밖에 35건
 
 ## PC별 준비 상태
 
@@ -101,9 +101,11 @@
 - 아이디어 검토 시점 도래(2026-12-17) [대표님]: 전문 영상 제작팀은 어떻게 작업해? 우리 영상이 왜 이렇게 AI 슬롭 같은 것만 나오는지 이해를 할 수가 없어 — 2026-12-17 검토 시점 (knowledge/idea-memo.md) → 고칠 곳 `knowledge/idea-memo.md` · 💬 열쇠 `todo-waiting-ef1f987658`
 - 아이디어 검토 시점 도래(2026-12-17) [대표님]: 진짜 팀 단위로 이런 프로그램·워크플로우 루프·테스트는 어떻게 하는지, 우리가 적용할 점은 없나 — 2026-12-17 검토 시점 (knowledge/idea-memo.md) → 고칠 곳 `knowledge/idea-memo.md` · 💬 열쇠 `todo-waiting-4bd04ace47`
 
-### 🟠 점검·갱신 필요 — AI가 확인한다 (16)
+### 🟠 점검·갱신 필요 — AI가 확인한다 (18)
 - Y1 매일 수집 (새벽 자동 + 아침 조사탭 수동) [AI]: 가전 블로그 무인 실행이 오류로 끝났다(12/18 02:03 DESKTOP-UA9AKL2): spawn ENAMETOOLONG · 위치 at ChildProcess.spawn (node:internal/child_process:421:11) — 기록 %LOCALAPPDATA%\ihm-easy-english\tech-run-log.jsonl · 🧭 최단 경로: 유튜브 영상 루프(Y1→Y2→Y3→Y3_REVIEW→Y4→Y4_REVIEW→Y5_REVIEW→Y5→Y6 (+연결 E1,C1)) · 검증 episode-ledger.test.mjs, next-episode-input.test.mjs, pillar2-competitor-hub.test.mjs · 💬 열쇠 `todo-stale-cd3828e0b5`
 - Y1 매일 수집 (새벽 자동 + 아침 조사탭 수동) [AI]: 분석 대기 3편 중 가장 오래된 영상이 2일째 분석을 못 받고 있다(2026-12-16부터) → 고칠 곳 `data/youtube/competitor-hub-v2/pending.json` · 🧭 최단 경로: 유튜브 영상 루프(Y1→Y2→Y3→Y3_REVIEW→Y4→Y4_REVIEW→Y5_REVIEW→Y5→Y6 (+연결 E1,C1)) · 검증 episode-ledger.test.mjs, next-episode-input.test.mjs, pillar2-competitor-hub.test.mjs · 💬 열쇠 `todo-stale-4dc8963aed`
+- Y2 기획·소재 고르기 [AI]: BRIEF.md "기획 근거" 칸이 없는 새 편: ep46-shorts-after-s-tense, ep47-shorts-after-stress-tense · 🧭 최단 경로: 유튜브 영상 루프(Y2→Y3→Y3_REVIEW→Y4→Y4_REVIEW→Y5_REVIEW→Y5→Y6 (+연결 E1,C1)) · 검증 episode-ledger.test.mjs, next-episode-input.test.mjs, pillar2-competitor-hub.test.mjs · 💬 열쇠 `todo-stale-9c3046aac2`
+- Y2 기획·소재 고르기 [AI]: BRIEF.md 기획 근거에 "다음 기획 입력" 인용이 없는 새 편: ep45-longform-hidden-tense · 🧭 최단 경로: 유튜브 영상 루프(Y2→Y3→Y3_REVIEW→Y4→Y4_REVIEW→Y5_REVIEW→Y5→Y6 (+연결 E1,C1)) · 검증 episode-ledger.test.mjs, next-episode-input.test.mjs, pillar2-competitor-hub.test.mjs · 💬 열쇠 `todo-stale-9c3046aac2`
 - Y3 비교 시트·대본 작성 (+Y6) [AI]: 결정 «✅ 시험 시트 멈춤, EP42를 올려 공개 7일 숫자로 확인»이 실제에 없음 — knowledge/now.md에 "시험 시트 멈춤 → EP42 올려 숫자로 확인" 없음 (논의 2026-12-16-chat-stop-test-sheets-upload-ep42) → 고칠 곳 `knowledge/now.md` · 🧭 최단 경로: 유튜브 영상 루프(Y3→Y3_REVIEW→Y4→Y4_REVIEW→Y5_REVIEW→Y5→Y6 (+연결 E1,C1)) · 검증 episode-ledger.test.mjs, next-episode-input.test.mjs, pillar2-competitor-hub.test.mjs · 💬 열쇠 `todo-stale-4e86feaa92`
 - S-검수 공통 규칙·저장·위키 건강 점검 [AI]: 결정 «✅ ② 브리핑 수집 한 번만 (12/14 · 두 PC 실전 test-20261214-6)»이 실제에 없음 — scripts/briefing.mjs에 "decideCollectForce({force, background, record: collectRecord})" 없음 (논의 2026-12-12-plan-two-pc-data-merge) → 고칠 곳 `scripts/briefing.mjs` · 🧭 최단 경로: 공통 안전선(S_REVIEW (+연결 Y3_REVIEW,B2_REVIEW,E2_REVIEW)) · 검증 workflow-map.test.mjs, commit-guard.test.mjs, work-memo.test.mjs · 💬 열쇠 `todo-stale-d10aac4cfc`
 - 확인 기한 지남(12/15) [AI]: 다른 PC에서도 디자인 서랍 넣기가 도는지 (test-20261206-6) — 확인하고 근거와 함께 닫거나(npm run memo -- done) 날짜를 다시 잡는다(npm run memo -- due test-20261206-6 --on=YYYY-MM-DD) → 고칠 곳 `knowledge/work-memos.json` · 💬 열쇠 `todo-stale-557e9d8adc`
@@ -186,12 +188,12 @@
 
 ### 루프 · 유튜브 영상 루프
 - 시작: 새 편 기획을 시작할 때 · 재료는 매일 새벽 1시 자동 수집
-- 순서: Y1⚙️ 🔴 → Y2🙋 → Y3🤖 🟠 → Y3-검수🙋 → Y4🤖 → Y4-검수🙋 → Y5-검수🙋 → Y5🤖 → Y6⚙️ 🔴
+- 순서: Y1⚙️ 🔴 → Y2🙋 🟠 → Y3🤖 🟠 → Y3-검수🙋 → Y4🤖 → Y4-검수🙋 → Y5-검수🙋 → Y5🤖 → Y6⚙️ 🔴
 - 되돌림: Y6→Y2(7일 결과·기준선을 다음 편 기획에 반영), Y6→Y3(통한 화면 원리(디자인 서랍)를 다음 편 시트 화면 줄에 반영)
 - 다른 루프로 나감: Y5→E1(공개 롱폼 → 복습 글 후보 자동 등록) [영어 블로그 루프], Y5→C1(공개 롱폼 → 3초 퀴즈 후보 자동 등록) [커뮤니티 루프]
 - 다른 루프에서 들어옴: E3→Y5(복습 글 주소 → 새 롱폼 설명란) [영어 블로그 루프], B4-검수→Y5(같은 애드센스 계정 보호) [가전 블로그 무인 루프], S-검수→Y3-검수(저장·규칙·위키 보호) [공통 안전선]
 - 매일 새벽 루프가 하는 이 루프 일(19단계, 실패 1): server🟢 sync🔴 postPublish🟢 pillar1🟢 pillar2Hub🟢 lifetime🟢 shortsLinkTraffic🟢 audienceCountries🟢 studioExport🟢 studioFirst7d🟢 studioAbTests🟢 sheetOutcomes🟢 baselines🟢 outcomeFeedback🟢 episodeLedger🟢 retention🟢 packagingCases⏭️ nextInput🟢 planningAutoPicks🟢 → 아래 "매일 자동 루프" 표
-- 지금 문제: 🔴 Y1, 🟠 Y3, 🔴 Y6 → 위 "지금 고칠 곳"
+- 지금 문제: 🔴 Y1, 🟠 Y2, 🟠 Y3, 🔴 Y6 → 위 "지금 고칠 곳"
 
 ### 루프 · 가전 블로그 무인 루프
 - 시작: 월·수·금 새벽 무인 실행(작업 예약 IHM-Blog-Tech-Writer)
@@ -271,7 +273,7 @@
 - 내보내는 데이터: 최신 조회·유입·검색어(`data/youtube/analytics-latest.json`) 🔴, 스튜디오 28일·90일 지표(`data/youtube/studio-metrics.json`), 공개 첫 7일 노출·클릭률(`data/youtube/studio-first7d.json`), A/B 테스트 실행 목록(`data/youtube/studio-ab-tests.json`), 영상별 전체 기간 시청률·구독(`data/youtube/video-lifetime.json`), 쇼츠 링크로 롱폼에 온 일별 조회(`data/youtube/shorts-link-traffic.json`), 시청 유지 곡선(이탈 지점)(`data/youtube/retention`), 나라별 시청 비율(`data/youtube/audience-countries.json`), 형식별 기준선(`data/youtube/baselines.json`), 썸네일·제목 사례집(`data/youtube/packaging-cases.json`), 다음 기획 입력 요약 1장(`data/youtube/next-episode-input.md`), 매일 루프 실행 기록(`data/youtube/daily-loop.json`), 매일 루프 실행 기록 PC 공유본(담당 PC가 올림)(`data/youtube/daily-loop-shared.json`), 새 기둥 1 · 키워드·롱테일 실측(`data/keywords/pillar1-keywords.json`), 새 기둥 2 · 경쟁 허브 대장(`data/youtube/competitor-hub-v2/ledger.json`), 🙋 지식서랍(영상·이미지·웹·글 4종 수시 입력 · 원리 3줄·3060 번역·지정 시점 캡처, 그림은 public/reference/design-drawer)(`data/youtube/design-drawer.json`), 디자인 재료 서랍 요약 카탈로그(`data/youtube/design-drawer-catalog.md`)
 - 도구: 매일 자동 루프(`scripts/daily-loop.mjs`), 경쟁 영상 분석 대기 목록(가져오기는 줄만 쌓음)(`scripts/hub-pending.mjs`), 경쟁 영상 조금씩 분석(45~90분 랜덤 · 1회 1편 · 하루 최대 6편 · 막히면 쉼)(`scripts/hub-drip.mjs`), 두 PC 경쟁 영상 데이터 영상별 합치기(대기 목록·장부·분석 파일, 받을 때 자동)(`scripts/hub-merge.mjs`), 루프가 모은 데이터 깃에 올리기(다른 PC가 같은 일 반복 안 하게)(`scripts/loop-data-sync.mjs`), 성장 점검(npm run growth-check)(`scripts/growth-check.mjs`), 🙋 지식서랍 4종 입력·대기열(3편씩)·원리 분석·지정 시점 원본 캡처·자동 선별(npm run drawer -- batch/analyze/capture/select)(`scripts/design-drawer.mjs`), 🙋 조사탭 결과 가져오기(대표님 손작업, 아침 하루 1회 · npm run studio-import)(`scripts/import-studio-research.mjs`), 🤖 네이버 자동완성 포함 키워드 수집(브리핑 때 npm run pillar1)(`scripts/pillar1-keywords.mjs`), 네이버 월 검색량 실측(`scripts/blog/keyword-volume.mjs`), 다음 기획 입력 생성(`scripts/next-episode-input.mjs`), 스튜디오 28일·90일 지표 수집(`scripts/studio-export.mjs`), 공개 첫 7일 노출·클릭률 수집(`scripts/studio-first7d.mjs`), A/B 테스트 표시 수집(`scripts/studio-ab-tests.mjs`), 전체 기간 시청률·구독 수집(`scripts/video-lifetime.mjs`), 쇼츠 관련 동영상 링크 롱폼 유입 일별 수집(`scripts/shorts-link-traffic.mjs`), 시청 유지 곡선 수집(`scripts/retention-curves.mjs`), 나라별 시청 비율 수집(`scripts/audience-countries.mjs`), 비교 시트 첫 7일 결과 채우기(`scripts/sheet-outcomes.mjs`), 형식별 기준선 계산(`scripts/baseline.mjs`), 사례집 자동 수집(`scripts/collect-packaging-cases.mjs`), 기둥 1 키워드·롱테일 입구(`scripts/pillar1-keywords.mjs`), 기둥 2 경쟁 허브(자막 없음 시 5분 이하 기존 .whisper 음성인식·댓글 15+ 제목·댓글 저장)(`scripts/pillar2-competitor-hub.mjs`), 매일 새벽 추천 후보 2~3개 + 권장 공개 시기 뽑기(`scripts/planning-auto-picks.mjs`), 2축 성과 되먹임·3중 방어(`scripts/outcome-feedback.mjs`), 구글 드라이브 2단 냉장 보관(`scripts/archive-cold-media.mjs`)
 - 정책·규칙: 데이터 소비 지도(`knowledge/data-consumption-map.md`), 유튜브 운영 지도(`knowledge/youtube-operations.md`), 아침 브리핑 지침(조사탭 6단계 릴레이·네이버 자동완성)(`knowledge/playbooks/briefing/00-autonomous-briefing.md`), 디자인 재료 서랍 운영 정책(`knowledge/playbooks/design-drawer-policy.md`)
-- 최근 한 일(48시간 19건): 12/18 18:30 DESKTOP-UA9AKL2 저장: chore(data): 매일 루프 데이터 자동 동기화 2026-12-18 (91개, DESKTOP-UA9AKL2) / 12/18 16:56 DESKTOP-GPI3LM1 경쟁 분석(45~90분 랜덤): `1편 분석 · 남음 3편`
+- 최근 한 일(48시간 20건): 12/18 20:06 DESKTOP-UA9AKL2 저장: fix(기획 데이터): 롱폼 고배수 제목 누락·시청자 고민 통로 수리 + 대본 안내서 옛 3단계 공식을 시청자 질문으로 / 12/18 18:30 DESKTOP-UA9AKL2 저장: chore(data): 매일 루프 데이터 자동 동기화 2026-12-18 (91개, DESKTOP-UA9AKL2)
 - 지난 수리(수리 완료): 12/04 새벽 경쟁 영상 수집(pillar2Hub)이 임시 폴더 잠김으로 단계 전체 실패 → Windows에서 자막 임시 폴더를 지울 때 파일이 잠겨 있으면 예외를 던져 다음 영상까지 멈췄음 (같은 원인인지 먼저 확인)
 - 점검 항목: 두 갈래 수집(새벽 자동 루프 + 아침 조사탭 6단계 릴레이 + 네이버 자동완성) / 기둥 1·2 신선도 유지 및 2축 성과 되먹임(outcome-feedback) / 지식서랍(📚 대시보드 탭·npm run drawer) 4종 입력·원리 분석·강의·노하우 2층 전체 인사이트(채택 시 자동 투입)·지정 구간 정확 캡처·임시 영상 자동 삭제·공용 상대 경로 안전선·사용 카드 자동 삭제 잠금·이미지/프레임/원본링크 미리보기·카드 선택(최대 3건) 우선 분석 요청
 - 반영된 결정 — 논의 «💬 대화 결정 · 대화 결정: 어느 PC든 그날 브리핑 수집이 끝났으면 "브리핑해"여도 다시 모으지 않고 받은 숫자만 쓴다» (2026-12-16, id 2026-12-16-chat-briefing-collect-once):
@@ -394,9 +396,11 @@
 - 루프 위치: 루프 «유튜브 영상 루프» · 다음: Y2
 - 매일 새벽 루프가 하는 이 단계 일: 대시보드 서버 켜기(server)🟢, 유튜브 성과 동기화 · 7일 판정(sync)🔴 연결이 끊기거나 서버가 응답하지 않음, 기둥 1 키워드 창고 갱신(pillar1)🟢, 기둥 2 경쟁 채널 수집(pillar2Hub)🟢, 영상 전체 기간 지표(lifetime)🟢, 쇼츠 링크로 롱폼에 온 조회(shortsLinkTraffic)🟢, 나라별 시청 비율(audienceCountries)🟢, 스튜디오 28일·90일 지표(studioExport)🟢, 공개 첫 7일 노출·클릭률(studioFirst7d)🟢, A/B 테스트 목록(studioAbTests)🟢, 시청 유지 곡선(retention)🟢, 썸네일·제목 사례 수집 (기본 꺼짐 · 12/17 다이어트)(packagingCases)⏭️, 다음 기획 입력 요약 만들기(nextInput)🟢
 
-### Y2 기획·소재 고르기 — 유튜브 · 🙋 대표님 승인·선택 · 🟢 정상
+### Y2 기획·소재 고르기 — 유튜브 · 🙋 대표님 승인·선택 · 🟠 점검 필요
 - 누가·언제: AI가 소재를 제안하고 대표님이 고름 / 새 에피소드 기획을 시작할 때
 - 승인·자동: AI 제안 후 대표님 소재 선택
+- 지금 문제 🟠 [AI]: BRIEF.md "기획 근거" 칸이 없는 새 편: ep46-shorts-after-s-tense, ep47-shorts-after-stress-tense
+- 지금 문제 🟠 [AI]: BRIEF.md 기획 근거에 "다음 기획 입력" 인용이 없는 새 편: ep45-longform-hidden-tense
 - 열린 메모: 🧪 ⚡ 경쟁 154편·썸네일 38건 4단계 원리 요약 12/14 이후 첫 새 롱폼 기획 실전 검증(`test-20261210-3`) / ✨ ⚡ 시청자 고민 창고에 영어와 무관한 댓글이 섞임(`feature-20261218-1`)
 - 받는 데이터: 쇼츠 링크로 롱폼에 온 일별 조회(`data/youtube/shorts-link-traffic.json`), 다음 기획 입력 요약 1장(`data/youtube/next-episode-input.md`), 새 기둥 1 · 키워드·롱테일 실측(`data/keywords/pillar1-keywords.json`), 새 기둥 2 · 경쟁 허브 대장(`data/youtube/competitor-hub-v2/ledger.json`), 🙋 지식서랍(영상·이미지·웹·글 4종 수시 입력 · 원리 3줄·3060 번역·지정 시점 캡처, 그림은 public/reference/design-drawer)(`data/youtube/design-drawer.json`), 시청자 댓글 고민(`data/youtube/competitor-hub-v2/audience-needs.json`), 성적 장부(다음 기획 입력 요약·4축 진단·이중 판정 대조용)(`data/youtube/episode-ledger.json`), 선택 소재 등록(`data/youtube/idea-board-history.json`), 피치 검증 기록(`data/youtube/pitch-log.json`), 트렌드 양념(수동 1회 조사 · 12/03 매일 수집 중단)(`data/youtube/korean-trends.json`), 기획 리스트 대표님 우선순위·한 줄 메모(`data/planning-notes.json`), 매일 AI 추천 후보·권장 시기(`data/planning/auto-picks.json`)
 - 내보내는 데이터: 선택 소재 등록(`data/youtube/idea-board-history.json`), 피치 검증 기록(`data/youtube/pitch-log.json`)
@@ -405,7 +409,7 @@
 - 정책·규칙: 유튜브 운영 지도(`knowledge/youtube-operations.md`), 채널 데이터 현황(`knowledge/channel-data-snapshot.md`)
 - 지키는 안전선: ① 3060 국내파 고정 👤 (맨 위 "지키는 것" 참고)
 - 슬로건 연결 고리: 명작의 맛 흡수 = 디자인 재료 서랍(화면·모션 기법) · 성적 장부(통한 재료 패턴) · 이웃 썸네일 사례집·경쟁 허브를 꺼내 원리만 우리 내용에 녹인다
-- 최근 한 일(48시간 3건): 12/18 14:44 DESKTOP-GPI3LM1 저장: fix(review): 교차 검사 2건 지적 반영·마감 및 첫 실전 세트 판정 기준·기획 확정 기록 / 12/18 12:11 DESKTOP-GPI3LM1 저장: chore(정산): EP36 롱폼·EP33 쇼츠 공개 첫 7일 성과 정산
+- 최근 한 일(48시간 4건): 12/18 20:06 DESKTOP-UA9AKL2 저장: fix(기획 데이터): 롱폼 고배수 제목 누락·시청자 고민 통로 수리 + 대본 안내서 옛 3단계 공식을 시청자 질문으로 / 12/18 14:44 DESKTOP-GPI3LM1 저장: fix(review): 교차 검사 2건 지적 반영·마감 및 첫 실전 세트 판정 기준·기획 확정 기록
 - 지난 수리(연결): Y1 단계 수리와 연결 (12/04 새벽 경쟁 영상 수집(pillar2Hub)이 임시 폴더 잠김으로 단계 전체 실패)
 - 점검 항목: 기둥 1·2 및 성과 2축 되먹임 기준 반영 / 기획 방화벽(npm run plan-check) 중복·재료 신선도 통과 / 국내 인기 급상승(14일 주기) 확인 / 지식서랍 4기준 자동 선별(최대 3장 · 직전 3편 중복·보류 제외 · 억지 적용 금지) / 기획 전 기출 중복 확인 (21절 최근 소재·단어 표 · 자동 신선도 점검은 22절 삭제로 멈춤, 12/04 실측) / 2서랍 자유 조립(서랍 A 큰 주제 · 서랍 B 구체 소재) + 수확·탐색·휴식 3칸 확인 / 소재 후보 4가지 통과 검증(2초 포장 · 3층 확장 · 첫 15초 즉각 증명 · 과거 실패 대조)
 - 반영된 결정 — 논의 «기획 리스트 통합 허브(8탭→6탭 · 통합 발행 달력 · 패키지 · 성적표) + 매일 추천 후보·권장 시기 자동 제안» (2026-12-14, id 2026-12-14-plan-unified-planning-hub-and-auto-picks):
@@ -1200,7 +1204,7 @@
 - 스킬: 위키 정리(wiki-maintenance)(`.agents/skills/wiki-maintenance/SKILL.md`)
 - 정책·규칙: 공통 운영 지도 (190줄 상한)(`AGENTS.md`), 지식 전체 목차(`knowledge/index.md`), 클로드 메인 분업 상세 절차(CLAUDE.md에서 옮김)(`knowledge/playbooks/model-split.md`)
 - 지키는 안전선: ④ 성과 숫자 진실성 ✅ · ⑤ 공개 뒤 예측 고정 ✅ · ⑧ 비밀·참고자료·큰 파일·위험 명령 차단 ✅ (맨 위 "지키는 것" 참고)
-- 최근 한 일(48시간 18건): 12/18 17:04 DESKTOP-GPI3LM1 저장: docs(workflow-map): 시청자 중심 콘텐츠 기획 8대 원칙 논의 등록 / 12/18 15:38 DESKTOP-GPI3LM1 저장: ﻿docs(workflow-map): 두 PC 공유 누락 7묶음·앞으로의 3분할 구조 논의 등록
+- 최근 한 일(48시간 19건): 12/18 20:06 DESKTOP-UA9AKL2 저장: fix(기획 데이터): 롱폼 고배수 제목 누락·시청자 고민 통로 수리 + 대본 안내서 옛 3단계 공식을 시청자 질문으로 / 12/18 17:04 DESKTOP-GPI3LM1 저장: docs(workflow-map): 시청자 중심 콘텐츠 기획 8대 원칙 논의 등록
 - 지난 수리(수리 완료): 12/05 새벽 실행 때 다른 PC가 고친 최신 코드를 받지 않은 채 예전 코드로 실행됨 → daily-loop.mjs 맨 앞에 최신 코드 받기(codePull) 단계가 없었음 (같은 원인인지 먼저 확인)
 - 점검 항목: 공통 규칙 문서 190줄·22KB·실수 정원 10개 상한(AGENTS.md) / 스킬 260줄 이하·두 AI 사본 일치(.agents/.claude) / 지식 문서 깨진 링크·목차에서 빠진 핵심 문서 0건(knowledge) / 저장 안전선(비밀·참고자료·10MB+·미디어·위험 git 명령·가짜 성과 숫자·과장 완료 표현 차단) / 결정 반영(wiredIn)·결정적 검사(check)·단계 본문(stageBody)·원본↔대장 동기화 잠금(charter.json) / 옛 도구 30개 재발 차단 및 지도 최신 생성(npm run workflow-map)·수리 근거 기록(repairs.json) / 버그 수정 3종 기록(수리 근거 repairs.json + 메모함 버그 work-memos.json + 관련 진행 중 논의 코멘트 discussions.json) 및 화면 변경 시 서버 재시작·브라우저 직접 확인 / 클로드·제미나이 4대 감시 훅·시작 브리핑 7기능 동일성 및 제미나이 커밋 1회 검수 알림(ai-parity.test.mjs) / 메모·아이디어 마감↔논의 과정·지도 5대 판 유기적 자동 연동 및 저장 전 일치 잠금(work-memo.mjs · commit-guard.mjs) / 실전 확인 3갈래(real·pending·unit-is-real) 강제 및 서버·훅·루프·실행기 단위시험 단독 완료 차단(checkDecisionVerify) / 새 논의 초기 대화 맥락 코멘트 누락 차단(commit-guard.mjs) / 두 통 나누기 규칙(5시간 차이 15%p 이상이면 덜 쓴 쪽·아니면 시간당 남는 몫·5시간 80%·주간 예비 25%·검사는 반대 회사) 및 sonnet-worker 전 30분 맡긴 일 시작 기록 훅 차단 시험(ai-split.test.mjs·agent-concurrency-guard.test.mjs) / 제미나이 검사 띄우기: 명령 막기·결과 파일 쓰기 때 검사 도장·첫 줄로 마감·일꾼 밖 파일은 되돌리지 않고 알림만 시험(review-run.test.mjs·model-gate.test.mjs) / 제미나이 구현 일꾼: 바꿀 파일만 쓰기·파일 쓰기 때 구현 도장·시험은 띄우는 쪽·고쳐 쓰기 1번 시험(impl-run.test.mjs·model-gate.test.mjs) / 14일 주기 위키 정리 도래 확인 / 제미나이 명령줄 띄우기 허용 문장(공식 FAQ) 매일 확인·사라지면 띄우기 멈춤(agy-terms-watch.test.mjs) / 큰 구조 변경 전 논의 과정(discussions.json) 먼저 올리고 합의 후 반영 / 반영됨(applied) 논의의 전체 지도 자동 전파 누락 여부 점검
 - 반영된 결정 — 논의 «💬 대화 결정 · 대화 결정: 시험 시트를 더 만들지 않고 있는 시트(EP42)를 올려 시청자 숫자로 확인한다 · 편 폴더 스크립트는 다른 회사 검사 줄 수에서 뺀다» (2026-12-16, id 2026-12-16-chat-stop-test-sheets-upload-ep42):
@@ -1518,7 +1522,7 @@
 | 🟢 정상 | 커뮤니티 독립 보관함(`data/youtube/community-posts.json`) | 후보·게시가 생길 때 · 3일 전 | C1, C1_REVIEW, C2, 매일 루프 공개 뒤 자동 정리 · 재생목록·고정 댓글·커뮤니티 게시·후보 등록(postPublish) | 단계 C1_REVIEW, C2 / 코드 루프·위생 화재경보기(loop-health.mjs), 다음 기획 입력 생성(next-episode-input.mjs), 통합 기획 리스트(대시보드 전체 관제 옆 · 실제 증거 역순 판정 · 파생 매칭 · 대표님 메모)(planning-board.mjs), 통합 발행 달력(유튜브·가전/영어 블로그·커뮤니티 예약·공개를 한 시간표로, 기획 리스트가 부름)(publish-calendar.mjs) / 문서 publish-wrapup/SKILL.md | 자동 결정 — 2026-11-24 신설. 영상 업로드 폴더와 분리된 주 2~3회 퀴즈·이미지 투표·텍스트 설문·이미지 게시물 보관함(`approved: true` 승인 건만 자동 게시) |
 | 🟢 정상 | 전체 연결 지도 허브(`knowledge/workflow-map/README.md`) | 매일 · 방금 | S_REVIEW, 매일 루프 연결 지도 갱신(workflowMap) | 코드 🙋 지식서랍 4종 입력·대기열(3편씩)·원리 분석·지정 시점 원본 캡처·자동 선별(npm run drawer -- batch/analyze/capture/select)(design-drawer.mjs), 지도 출력 파일 목록(workflow-map-outputs.mjs) / 문서 knowledge/index.md | - |
 | 🟢 정상 | 맡긴 일 기록(PC별, 누가·무슨 일·몇 분·전후 남은 양)(`data/ai-split/`) | 정해 두지 않음(일이 있을 때만 바뀜) · 2시간 전 | S_REVIEW | 단계 S_REVIEW / 코드 보조 에이전트 동시 실행 2명 상한 + sonnet-worker 전 최근 30분 맡긴 일 시작 기록 확인 훅(클로드 Agent·제미나이 invoke_subagent, 12/15)(agent-concurrency-guard.mjs), 제미나이 띄우기 약관 문장 매일 확인 — 공식 FAQ에서 사라지면 검사·구현 띄우기 멈춤(묶음 2-4)(agy-terms-watch.mjs), 두 통(클로드·제미나이) 남은 양 읽기·5시간 몫 차이 15%p 이상이면 덜 쓴 쪽·아니면 주간 버려질 몫 큰 쪽에 맡기는 규칙(12/14·12/15)·맡긴 일 기록(npm run split, 묶음 1)(ai-split.mjs), 두 AI 대화 기록 사용량 분석·기준값 저장·전후 비교(npm run ai-usage, 토큰 절약 2-5, 12/17)(ai-usage.mjs) 외 4 | - |
-| 🟢 정상: 쓰는 곳을 못 찾음(지도·코드·문서 모두) — 연결하거나 지울지 확인 | 두 AI 사용량 기준값(PC별, npm run ai-usage -- --save가 쓰고 --compare가 읽음, 토큰 절약 2-5)(`data/ai-usage/`) | 정해 두지 않음(일이 있을 때만 바뀜) · 25시간 전 | S_REVIEW | 코드 두 AI 대화 기록 사용량 분석·기준값 저장·전후 비교(npm run ai-usage, 토큰 절약 2-5, 12/17)(ai-usage.mjs) | - |
+| 🟢 정상: 쓰는 곳을 못 찾음(지도·코드·문서 모두) — 연결하거나 지울지 확인 | 두 AI 사용량 기준값(PC별, npm run ai-usage -- --save가 쓰고 --compare가 읽음, 토큰 절약 2-5)(`data/ai-usage/`) | 정해 두지 않음(일이 있을 때만 바뀜) · 26시간 전 | S_REVIEW | 코드 두 AI 대화 기록 사용량 분석·기준값 저장·전후 비교(npm run ai-usage, 토큰 절약 2-5, 12/17)(ai-usage.mjs) | - |
 | 🟢 정상 | 오늘 브리핑 수집 끝 표시(PC·시각) — 두 번째 PC는 받은 숫자로 브리핑하고 스튜디오 창을 열지 않음(`data/youtube/briefing-collect.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 16시간 전 | S_REVIEW | 단계 S_REVIEW / 코드 대표님 글 바로 올리기(owner-write-push.mjs) / 문서 briefing/00-autonomous-briefing.md, briefing/01-implementation-spec.md 외 1 | 운영 — 그날 첫 PC가 수집을 끝낸 날짜·PC·시각·칸(api·studio). 두 번째 PC의 대화 시작 수집은 이 표시가 오늘 것이면 다시 모으지 않고 스튜디오 창도 열지 않는다 |
 | 🟢 정상 | 마지막 위키 정리일(`knowledge/wiki-maintenance-state.json`) | 정해 두지 않음(일이 있을 때만 바뀜) · 6일 전 | - | 단계 S_REVIEW / 코드 저장 전 안전 검사(commit-guard.mjs), 지식·스킬 거버넌스 검사(lint-knowledge.mjs) / 문서 wiki-maintenance/SKILL.md | - |
 | 🟢 정상 | 데이터 소비 지도(`knowledge/data-consumption-map.md`) | 정해 두지 않음(일이 있을 때만 바뀜) · 2시간 전 | - | 단계 S_REVIEW / 코드 매일 자동 루프(daily-loop.mjs), 다음 기획 입력 생성(next-episode-input.mjs), 대시보드 서버(포트 3001)(youtube-analytics-server.mjs) / 문서 knowledge/index.md, knowledge/youtube-operations.md 외 2 | - |

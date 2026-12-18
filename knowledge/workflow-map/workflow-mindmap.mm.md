@@ -5,7 +5,7 @@ markmap:
 ---
 
 <!-- 자동 생성 문서: npm run workflow-map (손으로 수정하지 않음) -->
-# 전체 운영 연결 지도 (2026-12-18 18:32 KST)
+# 전체 운영 연결 지도 (2026-12-18 20:30 KST)
 
 ## 🔁 유튜브 영상 루프 (Y1 → Y2 → Y3 → Y3-검수 → Y4 → Y4-검수 → Y5-검수 → Y5 → Y6)
 ### 🧭 시작: 새 편 기획을 시작할 때 · 재료는 매일 새벽 1시 자동 수집
@@ -186,7 +186,7 @@ markmap:
   - 🟠 [AI 할 일] 분석 대기 3편 중 가장 오래된 영상이 2일째 분석을 못 받고 있다(2026-12-16부터)
   - ⏸️ [대표님 할 일] 조사탭 가져오기가 오늘(2026-12-18) 아직 없다 — 마지막 2026-12-16
 
-### 🟢 정상 · Y2 기획·소재 고르기 · 🙋 대표님 승인·선택
+### 🟠 점검 필요 · Y2 기획·소재 고르기 · 🙋 대표님 승인·선택
 - 누가 움직이나: AI가 소재를 제안하고 대표님이 고름
 - 언제 켜짐: 새 에피소드 기획을 시작할 때
 - 승인·자동: AI 제안 후 대표님 소재 선택
@@ -271,7 +271,9 @@ markmap:
 - 참고자료·규칙 (2)
   - 유튜브 운영 지도 (`youtube-operations.md`)
   - 채널 데이터 현황 (`channel-data-snapshot.md`)
-- 현재 상태: 정상 연결·가동 중
+- 현재 상태 (2건)
+  - 🟠 [AI 할 일] BRIEF.md "기획 근거" 칸이 없는 새 편: ep46-shorts-after-s-tense, ep47-shorts-after-stress-tense
+  - 🟠 [AI 할 일] BRIEF.md 기획 근거에 "다음 기획 입력" 인용이 없는 새 편: ep45-longform-hidden-tense
 
 ### 🟠 점검 필요 · Y3 비교 시트·대본 작성 · 🤖 AI 작업
 - 누가 움직이나: AI가 비교 시트·대본 초안을 씀
@@ -1444,8 +1446,9 @@ markmap:
 - 🟢 34. 데이터 저장·올리기 (dataSync) → S-검수
 
 ## 🔴 미연결·주의 구역
-- 멈춤·점검 필요 단계 (5건)
+- 멈춤·점검 필요 단계 (6건)
   - 🔴 고장 Y1 매일 수집 (새벽 자동 + 아침 조사탭 수동): 매일 루프 유튜브 성과 동기화 · 7일 판정(sync) 실패 — 연결이 끊기거나 서버가 응답하지 않음 / 가전 블로그 무인 실행이 오류로 끝났다(12/18 02:03 DESKTOP-UA9AKL2): spawn ENAMETOOLONG · 위치 at ChildProcess.spawn (node:internal/child_process:421:11) — 기록 %LOCALAPPDATA%\ihm-easy-english\tech-run-log.jsonl / 분석 대기 3편 중 가장 오래된 영상이 2일째 분석을 못 받고 있다(2026-12-16부터) / 조사탭 가져오기가 오늘(2026-12-18) 아직 없다 — 마지막 2026-12-16
+  - 🟠 점검 필요 Y2 기획·소재 고르기: BRIEF.md "기획 근거" 칸이 없는 새 편: ep46-shorts-after-s-tense, ep47-shorts-after-stress-tense / BRIEF.md 기획 근거에 "다음 기획 입력" 인용이 없는 새 편: ep45-longform-hidden-tense
   - 🟠 점검 필요 Y3 비교 시트·대본 작성: 결정 «✅ 시험 시트 멈춤, EP42를 올려 공개 7일 숫자로 확인»이 실제에 없음 — knowledge/now.md에 "시험 시트 멈춤 → EP42 올려 숫자로 확인" 없음 (논의 2026-12-16-chat-stop-test-sheets-upload-ep42)
   - 🔴 고장 Y6 7일·28일 성과 정산: 매일 루프 유튜브 성과 동기화 · 7일 판정(sync) 실패 — 연결이 끊기거나 서버가 응답하지 않음 / 결정 «✅ 시험 시트 멈춤, EP42를 올려 공개 7일 숫자로 확인»이 실제에 없음 — knowledge/now.md에 "시험 시트 멈춤 → EP42 올려 숫자로 확인" 없음 (논의 2026-12-16-chat-stop-test-sheets-upload-ep42)
   - 🔴 고장 B4 구글 색인·쿠팡 실적 수집: 매일 루프 애드센스 매일 받기·클릭 급증 경보(blogAdsense) 실패 — 애드센스 로그인 토큰(.adsense-oauth-token.json)이 없거나 만료됐습니다. `node scripts/blog/adsense-reports.m…

@@ -8107,6 +8107,22 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": ""
+    },
+    {
+      "id": "time-20261218-3",
+      "task": "첫 실전 세트 시트 착수: 시청자 질문 다섯 가지 답 + 롱폼 1분 초벌(ep45)",
+      "estimateMin": [
+        40,
+        90
+      ],
+      "startedAt": "2026-12-18T20:15:49+09:00",
+      "endedAt": "2026-12-18T20:30:51+09:00",
+      "actualMin": 15,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
     }
   ],
   "ideaComments": {

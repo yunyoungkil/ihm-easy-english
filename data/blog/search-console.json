@@ -1,14 +1,14 @@
 {
-  "collectedAt": "2026-12-15T17:00:01.302Z",
+  "collectedAt": "2026-12-18T02:03:39.531Z",
   "site": "sc-domain:d40m.com",
   "host": "tech.d40m.com",
   "range": {
-    "startDate": "2026-11-19",
-    "endDate": "2026-12-16"
+    "startDate": "2026-11-21",
+    "endDate": "2026-12-18"
   },
   "totals": {
     "clicks": 1,
-    "impressions": 37
+    "impressions": 41
   },
   "pages": [
     {
@@ -16,8 +16,8 @@
       "topicId": "magsafe-wallet-transit-card-not-read",
       "cluster": "휴대폰 결제·교통카드·액세서리",
       "clicks": 0,
-      "impressions": 8,
-      "position": 10.125,
+      "impressions": 9,
+      "position": 9.666666666666666,
       "index": {
         "verdict": "PASS",
         "coverageState": "제출되고 색인이 생성되었습니다.",
@@ -29,8 +29,8 @@
       "topicId": "iphone-samsung-tv-mirroring-not-working",
       "cluster": "휴대폰·TV 연결",
       "clicks": 0,
-      "impressions": 1,
-      "position": 27,
+      "impressions": 2,
+      "position": 18,
       "index": {
         "verdict": "PASS",
         "coverageState": "제출되고 색인이 생성되었습니다.",
@@ -55,8 +55,8 @@
       "topicId": "samsung-pay-transit-card-error",
       "cluster": "휴대폰 결제·교통카드·액세서리",
       "clicks": 0,
-      "impressions": 11,
-      "position": 13,
+      "impressions": 12,
+      "position": 12.833333333333334,
       "index": {
         "verdict": "PASS",
         "coverageState": "제출되고 색인이 생성되었습니다.",
@@ -94,8 +94,8 @@
       "topicId": "lg-membership-points-use-and-convert",
       "cluster": "큰 가전 설치 전 확인",
       "clicks": 1,
-      "impressions": 11,
-      "position": 7.909090909090909,
+      "impressions": 12,
+      "position": 8,
       "index": {
         "verdict": "PASS",
         "coverageState": "제출되고 색인이 생성되었습니다.",
@@ -124,7 +124,7 @@
       "position": null,
       "index": {
         "verdict": "NEUTRAL",
-        "coverageState": "Google에는 아직 알려지지 않은 URL입니다.",
+        "coverageState": "발견됨 - 현재 색인이 생성되지 않음",
         "lastCrawlTime": null
       }
     }
@@ -136,6 +136,13 @@
       "clicks": 0,
       "impressions": 2,
       "position": 9.5
+    },
+    {
+      "query": "lg전자 포인트 사용처",
+      "page": "https://tech.d40m.com/2026/12/lg-membership-points-use-and-convert.html",
+      "clicks": 0,
+      "impressions": 1,
+      "position": 9
     }
   ]
 }

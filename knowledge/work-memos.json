@@ -8123,6 +8123,22 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": ""
+    },
+    {
+      "id": "time-20261218-4",
+      "task": "EP45 2차 초벌(브랜드 1안 부품·새 선화·맛보기 대조)",
+      "estimateMin": [
+        40,
+        90
+      ],
+      "startedAt": "2026-12-18T20:41:50+09:00",
+      "endedAt": "2026-12-18T21:27:11+09:00",
+      "actualMin": 45,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
     }
   ],
   "ideaComments": {

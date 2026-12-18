@@ -897,12 +897,18 @@ const MIN_PROMOTED_SHORTS = 3; // allow-literal: 12/17 논의 묶음 3-1 (쇼츠
 const MAX_PROMOTED_SHORTS = 4; // allow-literal: 12/17 논의 묶음 3-1 (쇼츠 역승격 최대 4편)
 const PAIR_ERR_PREFIX = '롱폼·쇼츠 짝(pairing): ';
 
+/** 작성일 앞 10글자가 실제 YYYY-MM-DD 날짜인지(빈 값·12/18/2026·2026.12.18이면 거짓). */
+function isIsoDay(day) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(day) && !Number.isNaN(Date.parse(`${day}T00:00:00Z`));
+}
+
 /** 2026-12-18 이후 v4 시트의 롱폼·쇼츠 짝(pairing) 칸 검사 (12/17 논의 묶음 3-1). */
 export function pairingProblems(sheet) {
   const out = [];
   if (!isSloganV4(sheet)) return out;
   const createdDay = String(sheet?.createdAt || '').slice(0, 10);
-  if (!createdDay || createdDay < LONG_SHORTS_PAIR_SINCE) return out;
+  // 작성일이 비거나 날짜 꼴이 아니면 새 시트로 본다(11/27 감사와 같은 구멍, 12/18 묶음 3 검사 지적 4)
+  if (isIsoDay(createdDay) && createdDay < LONG_SHORTS_PAIR_SINCE) return out;
 
   const p = sheet?.pairing;
   if (!p || typeof p !== 'object' || Array.isArray(p)) {
@@ -1101,7 +1107,8 @@ export function storyboardProblems(sheet, {imageExists = null} = {}) {
   const visualRow = (sheet?.rows || []).find((r) => r?.key === 'visual');
   const sb = visualRow?.ours?.storyboard;
   const createdDay = String(sheet?.createdAt || '').slice(0, 10);
-  const required = isSloganV4(sheet) && Boolean(createdDay) && createdDay >= STORYBOARD_SINCE;
+  // 작성일이 비거나 날짜 꼴이 아니면 새 시트로 본다(12/18 콘티 3-2 검사 지적 1)
+  const required = isSloganV4(sheet) && (!isIsoDay(createdDay) || createdDay >= STORYBOARD_SINCE);
   if (sb === undefined || sb === null) {
     return required
       ? ['그림 콘티(storyboard): 2026-12-18 이후 v4 시트는 가 방식 그림 콘티(rows[visual].ours.storyboard)가 있어야 한다']

@@ -84,9 +84,8 @@ export function resolvePairedLongform({
     : '';
   if (!sheetLong) return null;
 
-  if (VIDEO_ID_RE.test(sheetLong)) {
-    return isCatalogLongform(sheetLong) ? sheetLong : null;
-  }
+  // 11글자 폴더 이름(ep28-f-vs-p 등)도 영상 번호 꼴이라, catalog 롱폼이 아니면 폴더 찾기로 계속 간다(12/18 묶음 3 검사 지적 1)
+  if (isCatalogLongform(sheetLong)) return sheetLong;
 
   const matchedPkg = longPackages.find((p) => p?.kind === 'long' && p.folder === sheetLong);
   if (!matchedPkg?.videoId || !VIDEO_ID_RE.test(matchedPkg.videoId)) return null;

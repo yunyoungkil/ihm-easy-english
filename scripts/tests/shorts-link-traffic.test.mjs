@@ -123,8 +123,11 @@ test('collectShortsLinkTraffic: 일부 영상 API 실패 시 기존 저장 값�
 
 test('linkViewsBetween: 창 종료일이 endDate 이후면 null(측정 전), 범위 안이면 합산한다', () => {
   assert.equal(linkViewsBetween(null, '2026-12-01', '2026-12-14'), null);
-  const entry = { endDate: '2026-12-15', total: 20, days: { '2026-12-01': 3, '2026-12-14': 7, '2026-12-15': 10 } };
+  const entry = { endDate: '2026-12-17', total: 20, days: { '2026-12-01': 3, '2026-12-14': 7, '2026-12-15': 10 } };
   assert.equal(linkViewsBetween(entry, '2026-12-01', '2026-12-14'), 10);
   assert.equal(linkViewsBetween(entry, '2026-12-05', '2026-12-10'), 0);
   assert.equal(linkViewsBetween(entry, '2026-12-05', '2026-12-16'), null);
+  // 창 끝 다음 날~2일 뒤까지 받은 기록은 집계가 덜 찼으니 측정 전(12/18 묶음 3 검사 지적 3)
+  assert.equal(linkViewsBetween({ ...entry, endDate: '2026-12-15' }, '2026-12-01', '2026-12-14'), null);
+  assert.equal(linkViewsBetween({ ...entry, endDate: '2026-12-16' }, '2026-12-01', '2026-12-14'), null);
 });

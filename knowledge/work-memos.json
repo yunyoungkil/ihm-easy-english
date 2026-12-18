@@ -5497,6 +5497,30 @@
           "at": "2026-12-17T18:41:22+09:00"
         }
       ]
+    },
+    {
+      "id": "bug-20261218-2",
+      "kind": "bug",
+      "title": "같은 편 번호 쇼츠가 둘이면 두 번째 쇼츠 관련 동영상이 안 붙었는데 '연결됨'으로 보임",
+      "detail": "12/18 묶음 3 교차 검사 지적 2(설계 탓). 완료 표시 키가 편 번호 하나(EP${ep}-shorts:related)라 첫 쇼츠가 연결되면 두 번째는 자동 연결 후보·브리핑 미연결 경고·성적 장부·기획 입력지에서 모두 '연결됨'으로 빠진다. 위치: post-publish-pipeline.mjs:513, shorts-pairing.mjs:179, episode-ledger.mjs:318, next-episode-input.mjs:2389. 첫 실전 세트 판정 기준 3차(두 쇼츠 모두 연결)가 이 칸을 본다.",
+      "stageIds": [
+        "Y6"
+      ],
+      "createdAt": "2026-12-18T13:37:47+09:00",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "쇼츠마다 다른 키(<쇼츠 videoId>:related)를 새로 적고, 옛 편 번호 키는 그 편 번호 쇼츠 패키지가 하나뿐일 때만 완료로 인정하는 판정 함수 하나를 shorts-pairing.mjs에 두어 네 곳이 같이 쓰게 한다. 업로드 뒤 자동 처리(위험 코드)라 길 안내 한 장 → 구현 → 다른 회사 검사. 짐작 60~120분. 그 전까지 첫 실전 세트 쇼츠 2편은 편 번호를 서로 다르게 짓는다(오늘 데이터는 편 번호가 모두 달라 거짓 '연결됨' 0건).",
+          "by": "AI",
+          "at": "2026-12-18T13:37:47+09:00"
+        }
+      ]
     }
   ],
   "todoComments": {
@@ -8000,11 +8024,13 @@
         150
       ],
       "startedAt": "2026-12-18T11:32:10+09:00",
-      "endedAt": null,
-      "actualMin": null,
+      "endedAt": "2026-12-18T14:43:00+09:00",
+      "actualMin": 191,
       "memoId": "",
       "pc": "DESKTOP-GPI3LM1",
-      "ai": "Claude Opus 5.5"
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
     }
   ],
   "ideaComments": {

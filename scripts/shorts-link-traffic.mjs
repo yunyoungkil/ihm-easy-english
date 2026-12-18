@@ -15,6 +15,7 @@ export const SHORTS_LINK_SOURCE = 'SHORTS_CONTENT_LINKS';
 export const shortsLinkTrafficPath = join(dataDir, 'shorts-link-traffic.json');
 
 const DAY_MS = 86400000; // allow-literal: 1일 밀리초(24*60*60*1000)
+const REPORT_LAG_DAYS = 3; // allow-literal: 유튜브 분석 집계 2~3일 지연 몫
 
 function readJsonSafe(filePath, fallback) {
   if (!existsSync(filePath)) return fallback;
@@ -142,7 +143,9 @@ export async function collectShortsLinkTraffic({
  * 수집 기록이 없거나 `endDate`까지 데이터가 아직 채워지지 않았으면 `null`을 반환한다.
  */
 export function linkViewsBetween(entry, startDate, endDate) {
-  if (!entry || typeof entry.endDate !== 'string' || entry.endDate < endDate) {
+  // 유튜브 분석은 2~3일 늦게 차므로 창 끝 + 3일까지 받은 기록만 확정값으로 본다(12/18 묶음 3 검사 지적 3, planning-outcome·video-lifetime과 같은 몫)
+  const readyDay = new Date(Date.parse(`${endDate}T00:00:00Z`) + REPORT_LAG_DAYS * DAY_MS).toISOString().slice(0, 10);
+  if (!entry || typeof entry.endDate !== 'string' || entry.endDate < readyDay) {
     return null;
   }
   let sum = 0;

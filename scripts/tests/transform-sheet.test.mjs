@@ -370,6 +370,8 @@ test('4판(슬로건 업그레이드) 시트: 단일 최적안·episodeId·다�
   const v4 = {
     schemaVersion: 4,
     episodeId: 'ep31-shorts-new',
+    // 날짜 잠금(12/05~)이 생기기 전 시트로 둔다 — 작성일이 없으면 12/18부터 새 시트로 보아 콘티·짝 칸을 요구한다(12/18 검사 지적)
+    createdAt: '2026-11-20',
     topic: '새 기획 쇼츠',
     status: 'draft',
     format: 'SHORTS',
@@ -1322,6 +1324,13 @@ test('가 방식 그림 콘티(묶음 3-2): 기존 15편 무변경, 12/18+ 필�
   assert.ok(classifySheetProblems(missing18, {imageExists: () => true}).blockers.some((p) => p.includes('그림 콘티(storyboard)')));
   const missing17 = makeSheet({createdAt: '2026-12-17'});
   assert.deepEqual(storyboardProblems(missing17), []);
+  // 작성일을 비우거나·빼거나·다른 꼴로 써도 콘티 잠금이 꺼지지 않는다(12/18 콘티 3-2 검사 지적 1)
+  for (const createdAt of [undefined, '', '12/18/2026', '2026.12.18']) {
+    const odd = makeSheet({createdAt});
+    if (createdAt === undefined) delete odd.createdAt;
+    assert.ok(storyboardProblems(odd).some((p) => p.includes('2026-12-18 이후')), `createdAt=${createdAt} 콘티 차단`);
+    assert.ok(pairingProblems({...odd, pairing: undefined}).some((p) => p.startsWith('롱폼·쇼츠 짝(pairing): ')), `createdAt=${createdAt} 짝 칸 차단`);
+  }
 
   // ③ buildStoryboardFromCutPlan: 쇼츠 1장(4컷) + 롱폼 2장(2+2컷) 모두 통과
   const shortsCuts = makeCuts(4);

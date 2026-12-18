@@ -85,6 +85,17 @@ test('resolvePairedLongform: metadata → 시트 pairing(ID/폴더명) 순으로
     L36,
   );
 
+  // 폴더 이름이 마침 11글자(ep28-f-vs-p)라도 catalog 롱폼이 아니면 폴더 찾기로 간다(12/18 묶음 3 검사 지적 1)
+  assert.equal(
+    resolvePairedLongform({
+      metadata: null,
+      sheet: { pairing: { longform: 'ep28-f-vs-p' } },
+      longPackages: [...longPackages, { folder: 'ep28-f-vs-p', videoId: L39, kind: 'long', ep: '28' }],
+      catalog,
+    }),
+    L39,
+  );
+
   // 둘 다 없거나 카탈로그에 없으면 null
   assert.equal(
     resolvePairedLongform({

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T04:10:36.047Z",
+  "updatedAt": "2026-12-18T09:14:40.284Z",
   "dailyUsage": {
     "2026-12-03": 2,
     "2026-12-04": 4,
@@ -15,7 +15,8 @@
     "2026-12-13": 0,
     "2026-12-14": 0,
     "2026-12-15": 12,
-    "2026-12-16": 0
+    "2026-12-16": 0,
+    "2026-12-18": 0
   },
   "cache": {
     "naver-related:영어 발음": {
@@ -5014,7 +5015,7 @@
     {
       "seed": "영어 발음",
       "tag": "유튜브",
-      "updatedAt": "2026-12-15T16:00:23.802Z",
+      "updatedAt": "2026-12-18T09:10:54.457Z",
       "naverRelatedTop": [
         {
           "keyword": "영어",
@@ -5154,8 +5155,8 @@
             "네이버"
           ],
           "volume": {
-            "pc": 100,
-            "mobile": 1120,
+            "pc": 90,
+            "mobile": 1130,
             "total": 1220,
             "lowerBound": false,
             "compIdx": "낮음"
@@ -5173,8 +5174,8 @@
           ],
           "volume": {
             "pc": 950,
-            "mobile": 3520,
-            "total": 4470,
+            "mobile": 3590,
+            "total": 4540,
             "lowerBound": false,
             "compIdx": "높음"
           }
@@ -5189,9 +5190,9 @@
             "네이버"
           ],
           "volume": {
-            "pc": 70,
-            "mobile": 170,
-            "total": 240,
+            "pc": 60,
+            "mobile": 160,
+            "total": 220,
             "lowerBound": false,
             "compIdx": "낮음"
           }
@@ -5207,8 +5208,8 @@
           ],
           "volume": {
             "pc": 540,
-            "mobile": 1670,
-            "total": 2210,
+            "mobile": 1590,
+            "total": 2130,
             "lowerBound": false,
             "compIdx": "높음"
           }
@@ -5223,9 +5224,9 @@
             "네이버"
           ],
           "volume": {
-            "pc": 270,
-            "mobile": 1020,
-            "total": 1290,
+            "pc": 280,
+            "mobile": 1040,
+            "total": 1320,
             "lowerBound": false,
             "compIdx": "중간"
           }
@@ -5239,10 +5240,10 @@
             "구글"
           ],
           "volume": {
-            "pc": "<10",
+            "pc": 10,
             "mobile": 20,
-            "total": 20,
-            "lowerBound": true,
+            "total": 30,
+            "lowerBound": false,
             "compIdx": "높음"
           }
         },
@@ -5319,13 +5320,13 @@
         "views7d": 159,
         "ratio": 0.1,
         "harvestMode": false,
-        "updatedAt": "2026-12-16T04:10:36.047Z"
+        "updatedAt": "2026-12-18T09:14:40.284Z"
       }
     },
     {
       "seed": "영어 듣기",
       "tag": "유튜브",
-      "updatedAt": "2026-12-15T16:00:23.802Z",
+      "updatedAt": "2026-12-18T09:10:54.457Z",
       "naverRelatedTop": [
         {
           "keyword": "영어",
@@ -5464,9 +5465,9 @@
             "유튜브"
           ],
           "volume": {
-            "pc": 420,
-            "mobile": 800,
-            "total": 1220,
+            "pc": 390,
+            "mobile": 750,
+            "total": 1140,
             "lowerBound": false,
             "compIdx": "높음"
           }
@@ -5481,10 +5482,10 @@
             "유튜브"
           ],
           "volume": {
-            "pc": 10,
+            "pc": "<10",
             "mobile": 60,
-            "total": 70,
-            "lowerBound": false,
+            "total": 60,
+            "lowerBound": true,
             "compIdx": "높음"
           }
         },
@@ -5514,9 +5515,9 @@
             "구글"
           ],
           "volume": {
-            "pc": 330,
-            "mobile": 2400,
-            "total": 2730,
+            "pc": 280,
+            "mobile": 1840,
+            "total": 2120,
             "lowerBound": false,
             "compIdx": "높음"
           }
@@ -5530,9 +5531,9 @@
             "구글"
           ],
           "volume": {
-            "pc": 30,
-            "mobile": 540,
-            "total": 570,
+            "pc": 20,
+            "mobile": 370,
+            "total": 390,
             "lowerBound": false,
             "compIdx": "중간"
           }
@@ -5547,8 +5548,8 @@
           ],
           "volume": {
             "pc": 20,
-            "mobile": 100,
-            "total": 120,
+            "mobile": 80,
+            "total": 100,
             "lowerBound": false,
             "compIdx": "높음"
           }
@@ -5578,9 +5579,9 @@
             "구글"
           ],
           "volume": {
-            "pc": 220,
-            "mobile": 460,
-            "total": 680,
+            "pc": 210,
+            "mobile": 420,
+            "total": 630,
             "lowerBound": false,
             "compIdx": "중간"
           }
@@ -5611,8 +5612,8 @@
           ],
           "volume": {
             "pc": "<10",
-            "mobile": 20,
-            "total": 20,
+            "mobile": 10,
+            "total": 10,
             "lowerBound": true,
             "compIdx": "높음"
           }
@@ -5622,7 +5623,7 @@
     {
       "seed": "교통카드 안됨",
       "tag": "가전블로그",
-      "updatedAt": "2026-12-15T16:00:23.802Z",
+      "updatedAt": "2026-12-18T09:10:54.457Z",
       "naverRelatedTop": [
         {
           "keyword": "교통카드안됨",
@@ -5650,8 +5651,8 @@
           ],
           "volume": {
             "pc": 10,
-            "mobile": 180,
-            "total": 190,
+            "mobile": 190,
+            "total": 200,
             "lowerBound": false,
             "compIdx": "낮음"
           }
@@ -5666,8 +5667,8 @@
           ],
           "volume": {
             "pc": "<10",
-            "mobile": 40,
-            "total": 40,
+            "mobile": 30,
+            "total": 30,
             "lowerBound": true,
             "compIdx": "낮음"
           }
@@ -5714,8 +5715,8 @@
           ],
           "volume": {
             "pc": "<10",
-            "mobile": 30,
-            "total": 30,
+            "mobile": 50,
+            "total": 50,
             "lowerBound": true,
             "compIdx": "낮음"
           }
@@ -5778,8 +5779,8 @@
           ],
           "volume": {
             "pc": "<10",
-            "mobile": "<10",
-            "total": 0,
+            "mobile": 10,
+            "total": 10,
             "lowerBound": true,
             "compIdx": "낮음"
           }
@@ -5794,8 +5795,8 @@
           ],
           "volume": {
             "pc": "<10",
-            "mobile": 20,
-            "total": 20,
+            "mobile": 30,
+            "total": 30,
             "lowerBound": true,
             "compIdx": "낮음"
           }
@@ -5805,7 +5806,7 @@
     {
       "seed": "영어 발음 규칙",
       "tag": "영어블로그",
-      "updatedAt": "2026-12-15T16:00:23.802Z",
+      "updatedAt": "2026-12-18T09:10:54.457Z",
       "naverRelatedTop": [
         {
           "keyword": "영어발음규칙",
@@ -5892,7 +5893,7 @@
     {
       "seed": "영어 묵음",
       "tag": "영어블로그",
-      "updatedAt": "2026-12-15T16:00:23.802Z",
+      "updatedAt": "2026-12-18T09:10:54.457Z",
       "naverRelatedTop": [
         {
           "keyword": "영어묵음",
@@ -5921,8 +5922,8 @@
           ],
           "volume": {
             "pc": "<10",
-            "mobile": 10,
-            "total": 10,
+            "mobile": 20,
+            "total": 20,
             "lowerBound": true,
             "compIdx": "낮음"
           }
@@ -5955,8 +5956,8 @@
           ],
           "volume": {
             "pc": "<10",
-            "mobile": 40,
-            "total": 40,
+            "mobile": 50,
+            "total": 50,
             "lowerBound": true,
             "compIdx": "낮음"
           }
@@ -7436,9 +7437,9 @@
         "category": "underperformed_rest",
         "categoryLabel": "💤 부진 (휴식)",
         "views7d": 46,
-        "ratio": 4.8,
+        "ratio": 3,
         "harvestMode": false,
-        "updatedAt": "2026-12-16T04:10:36.047Z"
+        "updatedAt": "2026-12-18T09:14:40.284Z"
       }
     },
     {
@@ -9925,7 +9926,7 @@
     {
       "seed": "세탁기 설치",
       "tag": "가전블로그",
-      "updatedAt": "2026-12-15T16:00:23.802Z",
+      "updatedAt": "2026-12-18T09:10:54.457Z",
       "naverRelatedTop": [
         {
           "keyword": "세탁기",
@@ -10082,8 +10083,8 @@
             "네이버"
           ],
           "volume": {
-            "pc": 40,
-            "mobile": 310,
+            "pc": 50,
+            "mobile": 300,
             "total": 350,
             "lowerBound": false,
             "compIdx": "높음"
@@ -10116,10 +10117,10 @@
             "네이버"
           ],
           "volume": {
-            "pc": "<10",
+            "pc": 10,
             "mobile": 90,
-            "total": 90,
-            "lowerBound": true,
+            "total": 100,
+            "lowerBound": false,
             "compIdx": "높음"
           }
         },
@@ -10871,8 +10872,8 @@
     }
   ],
   "outcomeFeedback": {
-    "updatedAt": "2026-12-16T04:10:36.047Z",
-    "recordedCount": 29,
+    "updatedAt": "2026-12-18T09:14:40.284Z",
+    "recordedCount": 30,
     "harvestKeywords": [],
     "byEpisode": [
       {
@@ -10881,7 +10882,7 @@
         "format": "LONGFORM",
         "topic": "원어민은 왜 GOING TO를 교과서처럼 읽지 않을까?",
         "views7d": 2,
-        "ratio": 0.2,
+        "ratio": 0.1,
         "category": "record_only",
         "categoryLabel": "기록만 (표본 10회 미만)",
         "harvestMode": false
@@ -10892,7 +10893,7 @@
         "format": "LONGFORM",
         "topic": "Want와 Won't, 미드에서 똑같이 들리는 진짜 이유",
         "views7d": 6,
-        "ratio": 0.6,
+        "ratio": 0.4,
         "category": "record_only",
         "categoryLabel": "기록만 (표본 10회 미만)",
         "harvestMode": false
@@ -10914,7 +10915,7 @@
         "format": "LONGFORM",
         "topic": "원어민들이 절대로 교과서처럼 똑 부러지게 말하지 않는 진짜 이유",
         "views7d": 2,
-        "ratio": 0.2,
+        "ratio": 0.1,
         "category": "record_only",
         "categoryLabel": "기록만 (표본 10회 미만)",
         "harvestMode": false
@@ -10925,7 +10926,7 @@
         "format": "LONGFORM",
         "topic": "끝소리 '-sion' 하나만 제대로 알면 영단어 100개가 저절로 읽힙니다",
         "views7d": 2,
-        "ratio": 0.2,
+        "ratio": 0.1,
         "category": "record_only",
         "categoryLabel": "기록만 (표본 10회 미만)",
         "harvestMode": false
@@ -10936,7 +10937,7 @@
         "format": "LONGFORM",
         "topic": "여태 두 글자 다 읽었네요... 모음 2개 겹친 단어 소리 원리 | 파닉스 기초",
         "views7d": 13,
-        "ratio": 1.4,
+        "ratio": 0.8,
         "category": "underperformed_rest",
         "categoryLabel": "💤 부진 (휴식)",
         "harvestMode": false
@@ -10947,7 +10948,7 @@
         "format": "LONGFORM",
         "topic": "HER, BIRD, FUR 철자가 다 다른데 원어민은 왜 똑같이 읽을까?",
         "views7d": 4,
-        "ratio": 0.4,
+        "ratio": 0.3,
         "category": "record_only",
         "categoryLabel": "기록만 (표본 10회 미만)",
         "harvestMode": false
@@ -10958,7 +10959,7 @@
         "format": "LONGFORM",
         "topic": "여태 스펠링 다 읽으셨나요? K, B, W 소리 안 나는 진짜 이유 | 묵음 파닉스",
         "views7d": 46,
-        "ratio": 4.8,
+        "ratio": 3,
         "category": "underperformed_rest",
         "categoryLabel": "💤 부진 (휴식)",
         "harvestMode": false
@@ -10969,7 +10970,7 @@
         "format": "LONGFORM",
         "topic": "분명 똑같이 적힌 -ate 끝소리를 원어민들은 왜 다르게 흘릴까 궁금했습니다 | 영어 발음 원리",
         "views7d": 203,
-        "ratio": 21.4,
+        "ratio": 13.1,
         "category": "topic_worked_fix_content",
         "categoryLabel": "🎣 주제는 먹힘 (내용 보완)",
         "harvestMode": false
@@ -10991,7 +10992,7 @@
         "format": "LONGFORM",
         "topic": "사전 찾아보고 배신감 느꼈습니다, City를 '시티'로 읽으면 절대 못 알아듣는 이유 | 영어 T 발음 원리",
         "views7d": 3,
-        "ratio": 0.3,
+        "ratio": 0.2,
         "category": "record_only",
         "categoryLabel": "기록만 (표본 10회 미만)",
         "harvestMode": false
@@ -11002,7 +11003,7 @@
         "format": "LONGFORM",
         "topic": "[집중 듣기] 영어 과거형 끝소리 3가지 비밀, 원리 하나로 귀가 뚫립니다 | -ED 발음 규칙",
         "views7d": 7,
-        "ratio": 0.7,
+        "ratio": 0.5,
         "category": "record_only",
         "categoryLabel": "기록만 (표본 10회 미만)",
         "harvestMode": false
@@ -11013,7 +11014,7 @@
         "format": "LONGFORM",
         "topic": "Coffee, Hello 왜 두 글자인데 한 번만 낼까? 원어민 발음 18분 훈련 | 영어 겹자음 발음",
         "views7d": 5,
-        "ratio": 0.5,
+        "ratio": 0.3,
         "category": "record_only",
         "categoryLabel": "기록만 (표본 10회 미만)",
         "harvestMode": false
@@ -11024,7 +11025,7 @@
         "format": "LONGFORM",
         "topic": "Sheep과 Ship, 둘 다 '쉽'으로 읽으셨나요? | 영어 모음 20쌍 반복 듣기",
         "views7d": 11,
-        "ratio": 1.5,
+        "ratio": 0.8,
         "category": "underperformed_rest",
         "categoryLabel": "💤 부진 (휴식)",
         "harvestMode": false
@@ -11046,7 +11047,7 @@
         "format": "LONGFORM",
         "topic": "외국인 앞에서 \"배불러요\" 했는데 '바보'로 들리는 아찔한 이유",
         "views7d": 8,
-        "ratio": 0.9,
+        "ratio": 0.5,
         "category": "record_only",
         "categoryLabel": "기록만 (표본 10회 미만)",
         "harvestMode": false
@@ -11068,7 +11069,7 @@
         "format": "LONGFORM",
         "topic": "미드에서 Right와 Light가 다르게 들렸던 진짜 이유 | 영어 R L 발음",
         "views7d": 31,
-        "ratio": 4.1,
+        "ratio": 3.3,
         "category": "underperformed_rest",
         "categoryLabel": "💤 부진 (휴식)",
         "harvestMode": false
@@ -11090,7 +11091,7 @@
         "format": "LONGFORM",
         "topic": "영어 -S 끝소리 3가지, 이것만 알면 귀가 뚫립니다 | 24단어 반복 듣기",
         "views7d": 7,
-        "ratio": 0.7,
+        "ratio": 0.5,
         "category": "record_only",
         "categoryLabel": "기록만 (표본 10회 미만)",
         "harvestMode": false
@@ -11112,7 +11113,7 @@
         "format": "LONGFORM",
         "topic": "원어민이 F와 P를 0.1초 만에 구별하는 법 | F vs P 24쌍 반복 듣기",
         "views7d": 22,
-        "ratio": 2.9,
+        "ratio": 2.3,
         "category": "underperformed_rest",
         "categoryLabel": "💤 부진 (휴식)",
         "harvestMode": false
@@ -11134,7 +11135,7 @@
         "format": "LONGFORM",
         "topic": "Best와 Vest, 입술 하나로 뜻이 갈립니다 | B vs V 24쌍 소리 연습",
         "views7d": 20,
-        "ratio": 2.7,
+        "ratio": 2.1,
         "category": "underperformed_rest",
         "categoryLabel": "💤 부진 (휴식)",
         "harvestMode": false
@@ -11184,12 +11185,23 @@
         "harvestMode": false
       },
       {
+        "videoId": "d9ywtP-2i2U",
+        "label": "EP36",
+        "format": "LONGFORM",
+        "topic": "\"한국에서 매일 쓰는데 원어민이 말하면 못 알아듣는 영어 12단어 — 지워지고·눌리고·뒤집히는 3가지 소리 배신\" (1차 기획에서 핵심 7단어 심층 해부로 압축 정교화)",
+        "views7d": 42,
+        "ratio": 4.4,
+        "category": "underperformed_rest",
+        "categoryLabel": "💤 부진 (휴식)",
+        "harvestMode": false
+      },
+      {
         "videoId": "0YdM-5SACVw",
         "label": "EP37",
         "format": "LONGFORM",
         "topic": "외국인이 영어로 물으면 머리가 하얘지는 순간 — 다 아는 단어로 된 생활 질문 30개가 한 덩어리로 들리는 다섯 가지 이유",
         "views7d": 112,
-        "ratio": 14.9,
+        "ratio": 11.8,
         "category": "topic_worked_fix_content",
         "categoryLabel": "🎣 주제는 먹힘 (내용 보완)",
         "harvestMode": false

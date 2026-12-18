@@ -5,7 +5,8 @@
       "calls": [
       {"at":"2026-12-13T16:37:28.437Z","utcDay":"2026-12-13","status":200},
       {"at":"2026-12-14T16:09:08.704Z","utcDay":"2026-12-14","status":200},
-      {"at":"2026-12-15T16:13:12.935Z","utcDay":"2026-12-15","status":200}
+      {"at":"2026-12-15T16:13:12.935Z","utcDay":"2026-12-15","status":200},
+      {"at":"2026-12-18T09:15:35.715Z","utcDay":"2026-12-18","status":200}
       ],
       "fetches": [
       {"head": {"at":"2026-12-13T16:37:28.437Z","numOfDays":1,"gapDays":0,"truncated":false}, "rows": [
@@ -14,7 +15,8 @@
         {"url":"https://tech.d40m.com/2026/12/power-bank-in-flight-rules-wh-check.html","topicId":"power-bank-in-flight-rules-wh-check","device":"Mobile","source":"tech.d40m.com","entry":"블로그 안 이동","sessions":1,"botSessions":0,"distinctUsers":1,"scrollDepth":100,"activeTime":154,"totalTime":309,"quickbackPct":0,"deadClickPct":0,"rageClickPct":0,"nrVariant":null,"vignette":false}
       ]},
       {"head": {"at":"2026-12-14T16:09:08.704Z","numOfDays":1,"gapDays":0,"truncated":false}, "rows": []},
-      {"head": {"at":"2026-12-15T16:13:12.935Z","numOfDays":1,"gapDays":0,"truncated":false}, "rows": []}
+      {"head": {"at":"2026-12-15T16:13:12.935Z","numOfDays":1,"gapDays":0,"truncated":false}, "rows": []},
+      {"head": {"at":"2026-12-18T09:15:35.715Z","numOfDays":3,"gapDays":0,"truncated":false}, "rows": []}
       ]
     },
     "english": {
@@ -22,7 +24,8 @@
       "calls": [
       {"at":"2026-12-13T16:37:28.437Z","utcDay":"2026-12-13","status":200},
       {"at":"2026-12-14T16:09:08.704Z","utcDay":"2026-12-14","status":200},
-      {"at":"2026-12-15T16:13:12.935Z","utcDay":"2026-12-15","status":200}
+      {"at":"2026-12-15T16:13:12.935Z","utcDay":"2026-12-15","status":200},
+      {"at":"2026-12-18T09:15:35.715Z","utcDay":"2026-12-18","status":200}
       ],
       "fetches": [
       {"head": {"at":"2026-12-13T16:37:28.437Z","numOfDays":1,"gapDays":0,"truncated":false}, "rows": [
@@ -39,7 +42,8 @@
         {"url":"https://english.d40m.com/2026/12/ep27-s-ending.html","topicId":"ep27-s-ending","device":"PC","source":"","entry":"기타","sessions":0,"botSessions":1,"distinctUsers":0,"scrollDepth":null,"activeTime":null,"totalTime":null,"quickbackPct":null,"deadClickPct":null,"rageClickPct":null,"nrVariant":null,"vignette":false},
         {"url":"https://english.d40m.com/2026/12/ep38-long-words-beats.html","topicId":"ep38-long-words-beats","device":"Mobile","source":"","entry":"기타","sessions":0,"botSessions":1,"distinctUsers":0,"scrollDepth":null,"activeTime":null,"totalTime":null,"quickbackPct":null,"deadClickPct":null,"rageClickPct":null,"nrVariant":null,"vignette":false},
         {"url":"https://english.d40m.com/2026/12/ep38-long-words-beats.html","topicId":"ep38-long-words-beats","device":"PC","source":"","entry":"기타","sessions":0,"botSessions":1,"distinctUsers":0,"scrollDepth":null,"activeTime":null,"totalTime":null,"quickbackPct":null,"deadClickPct":null,"rageClickPct":null,"nrVariant":null,"vignette":false}
-      ]}
+      ]},
+      {"head": {"at":"2026-12-18T09:15:35.715Z","numOfDays":3,"gapDays":0,"truncated":false}, "rows": []}
       ]
     }
   }

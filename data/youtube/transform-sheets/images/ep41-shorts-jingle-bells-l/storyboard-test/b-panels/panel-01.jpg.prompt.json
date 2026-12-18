@@ -1,0 +1,21 @@
+{
+  "tool": "aistudio-image",
+  "model": "gemini-nano-banana-3",
+  "createdAt": "2026-12-17T12:39:16.474Z",
+  "prompt": "Create a single vertical 9:16 storyboard panel sketch centered on a clean warm off-white paper sheet (#F8F5EE).\nFrame geometry rule: Draw ONE clean straight black rectangular panel border inset about 9% from all four outer edges of the image, leaving an even, clean white paper margin outside all four sides of the black border so outside-border camera/transition orange arrows fit cleanly without getting clipped.\nDO NOT draw multiple panels, NO split grids, NO panel number, NO title, NO caption, NO letters, NO numbers, NO squiggly faux-text lines anywhere.\n\nRough hand-drawn storyboard sketch style using ONLY two ink colors on a clean warm off-white paper background (#F8F5EE):\n1) Charcoal-black ink pen lines for all scenes, objects, silhouettes, and panel borders (light black pen hatching only, no gray watercolor washes, no extra colors).\n2) Vivid orange ink (#F97316) ONLY for motion arrows, camera arrows, pulse rings, wave-draw lines, and highlight halos.\nStoryboard motion grammar:\n- Orange arrows INSIDE the panel rectangle show object or element movement (stamp-in, flip, wave draw, snap-in, pulse).\n- Orange arrows OUTSIDE the panel border (in the clean white margin right around the rectangle) show camera or transition movement (zoom-in, slide-up, hard cut, loop-back).\n- Large motions show start position (thin dashed black outline) to end position (bold solid black outline) connected by an orange arrow.\nSTRICT ZERO-TEXT RULE: Draw ZERO letters, ZERO words, ZERO numbers, ZERO digits, ZERO punctuation marks, ZERO panel numbers, ZERO captions, and ZERO squiggly faux-text lines anywhere in the entire image. Every area representing text, lyrics, cards, numbers, or badges MUST be drawn as a completely empty blank rectangle, empty blank bar, empty blank oval, or empty blank circle with pure blank paper inside.\n\nSingle panel scene to draw:\nA cluster of brass sleigh bells hanging on a pine branch with a bow ribbon in the center of the frame, shown slightly smaller in faint dashed lines and larger in solid black lines with four orange zoom-in arrows pointing inward from the four outer corners outside the panel border. Below the bells sit two horizontal blank rectangular bars stacked vertically, with an orange glowing highlight arc pulsing around a small blank square at the right end of each bar. Completely empty inside all bars.\n\nFinal check: ONE single vertical framed storyboard panel with clean outer paper margin, strictly black ink + vivid orange motion arrows only, ZERO letters, ZERO numbers, ZERO fake text anywhere.",
+  "promptFile": "data/youtube/transform-sheets/images/ep41-shorts-jingle-bells-l/storyboard-test/prompts-b/panel-01.txt",
+  "attachments": [],
+  "settings": {
+    "aspect": "9:16",
+    "resolution": "1K",
+    "thinking": "High",
+    "search": "off",
+    "background": "Auto"
+  },
+  "output": {
+    "file": "data/youtube/transform-sheets/images/ep41-shorts-jingle-bells-l/storyboard-test/b-panels/panel-01.jpg",
+    "width": 756,
+    "height": 1344,
+    "type": "image/jpeg"
+  }
+}

@@ -1012,6 +1012,158 @@
       }
      ]
     }
+   },
+   "ep36-loanword-pronunciation": {
+    "url": "https://english.d40m.com/2026/12/ep36-loanword-pronunciation.html",
+    "measuredAt": "2026-12-18T09:15:35.715Z",
+    "mobile": {
+     "measuredAt": "2026-12-18T09:15:54.454Z",
+     "requestedUrl": "https://english.d40m.com/2026/12/ep36-loanword-pronunciation.html",
+     "finalUrl": "https://english.d40m.com/2026/12/ep36-loanword-pronunciation.html?m=1",
+     "mobileUrl": true,
+     "docHeight": 7029,
+     "sections": [
+      {
+       "kind": "body-start",
+       "label": null,
+       "topPct": 4.4
+      },
+      {
+       "kind": "hero",
+       "label": null,
+       "topPct": 4.4
+      },
+      {
+       "kind": "h2",
+       "label": "영어 외래어 발음, 아는 단어인데 딴 단어로…",
+       "topPct": 12.7
+      },
+      {
+       "kind": "table",
+       "label": null,
+       "topPct": 15.6
+      },
+      {
+       "kind": "ad",
+       "label": "a",
+       "topPct": 26.3
+      },
+      {
+       "kind": "h2",
+       "label": "1. 가운데가 쏙 빠지는 초콜릿 · 카메라 …",
+       "topPct": 27
+      },
+      {
+       "kind": "h2",
+       "label": "2. 한글 '으'가 빠져 한 박자가 되는 스…",
+       "topPct": 35.2
+      },
+      {
+       "kind": "h2",
+       "label": "3. 애초에 영어 소리가 아니었던 알레르기 …",
+       "topPct": 40.5
+      },
+      {
+       "kind": "video",
+       "label": null,
+       "topPct": 50.4
+      },
+      {
+       "kind": "study",
+       "label": null,
+       "topPct": 55.7
+      },
+      {
+       "kind": "sources",
+       "label": null,
+       "topPct": 79.7
+      },
+      {
+       "kind": "body-end",
+       "label": null,
+       "topPct": 82.3
+      },
+      {
+       "kind": "comments",
+       "label": null,
+       "topPct": 83
+      }
+     ]
+    },
+    "pc": {
+     "measuredAt": "2026-12-18T09:15:58.623Z",
+     "requestedUrl": "https://english.d40m.com/2026/12/ep36-loanword-pronunciation.html",
+     "finalUrl": "https://english.d40m.com/2026/12/ep36-loanword-pronunciation.html",
+     "mobileUrl": false,
+     "docHeight": 6027,
+     "sections": [
+      {
+       "kind": "body-start",
+       "label": null,
+       "topPct": 5.2
+      },
+      {
+       "kind": "hero",
+       "label": null,
+       "topPct": 5.2
+      },
+      {
+       "kind": "h2",
+       "label": "영어 외래어 발음, 아는 단어인데 딴 단어로…",
+       "topPct": 16
+      },
+      {
+       "kind": "table",
+       "label": null,
+       "topPct": 18.5
+      },
+      {
+       "kind": "ad",
+       "label": "a",
+       "topPct": 27.9
+      },
+      {
+       "kind": "h2",
+       "label": "1. 가운데가 쏙 빠지는 초콜릿 · 카메라 …",
+       "topPct": 28.7
+      },
+      {
+       "kind": "h2",
+       "label": "2. 한글 '으'가 빠져 한 박자가 되는 스…",
+       "topPct": 36.6
+      },
+      {
+       "kind": "h2",
+       "label": "3. 애초에 영어 소리가 아니었던 알레르기 …",
+       "topPct": 41
+      },
+      {
+       "kind": "video",
+       "label": null,
+       "topPct": 49.4
+      },
+      {
+       "kind": "study",
+       "label": null,
+       "topPct": 58
+      },
+      {
+       "kind": "sources",
+       "label": null,
+       "topPct": 78.1
+      },
+      {
+       "kind": "body-end",
+       "label": null,
+       "topPct": 80.5
+      },
+      {
+       "kind": "comments",
+       "label": null,
+       "topPct": 81.3
+      }
+     ]
+    }
    }
   },
   "tech": {
@@ -2567,6 +2719,188 @@
        "kind": "comments",
        "label": null,
        "topPct": 78.9
+      }
+     ]
+    }
+   },
+   "washer-dryer-stack-vs-side-by-side": {
+    "url": "https://tech.d40m.com/2026/12/washer-dryer-stack-vs-side-by-side.html",
+    "measuredAt": "2026-12-18T09:15:35.715Z",
+    "mobile": {
+     "measuredAt": "2026-12-18T09:15:45.453Z",
+     "requestedUrl": "https://tech.d40m.com/2026/12/washer-dryer-stack-vs-side-by-side.html",
+     "finalUrl": "https://tech.d40m.com/2026/12/washer-dryer-stack-vs-side-by-side.html?m=1",
+     "mobileUrl": true,
+     "docHeight": 5699,
+     "sections": [
+      {
+       "kind": "body-start",
+       "label": null,
+       "topPct": 4.9
+      },
+      {
+       "kind": "hero",
+       "label": null,
+       "topPct": 4.9
+      },
+      {
+       "kind": "h2",
+       "label": "세탁기 건조기 병렬과 직렬, 무엇이 먼저 갈…",
+       "topPct": 13.2
+      },
+      {
+       "kind": "table",
+       "label": null,
+       "topPct": 17.5
+      },
+      {
+       "kind": "ad",
+       "label": "a",
+       "topPct": 24
+      },
+      {
+       "kind": "h2",
+       "label": "세탁기 설치 공간, 병렬은 폭을 어떻게 재나…",
+       "topPct": 24.7
+      },
+      {
+       "kind": "h2",
+       "label": "세탁기 설치 불가, 직렬에서 자주 막히는 조…",
+       "topPct": 36.2
+      },
+      {
+       "kind": "table",
+       "label": null,
+       "topPct": 45.3
+      },
+      {
+       "kind": "ad",
+       "label": "b",
+       "topPct": 50.3
+      },
+      {
+       "kind": "h2",
+       "label": "세탁기 설치 비용과 사전 답사는 어떻게 되나…",
+       "topPct": 51
+      },
+      {
+       "kind": "h2",
+       "label": "겨울 베란다 세탁실이라면 하나 더 보세요",
+       "topPct": 58.2
+      },
+      {
+       "kind": "h2",
+       "label": "세탁기 건조기 일체형 단점까지 비교한다면",
+       "topPct": 62
+      },
+      {
+       "kind": "next-end",
+       "label": null,
+       "topPct": 70.2
+      },
+      {
+       "kind": "sources",
+       "label": null,
+       "topPct": 74.9
+      },
+      {
+       "kind": "body-end",
+       "label": null,
+       "topPct": 78.3
+      },
+      {
+       "kind": "comments",
+       "label": null,
+       "topPct": 79.1
+      }
+     ]
+    },
+    "pc": {
+     "measuredAt": "2026-12-18T09:15:48.822Z",
+     "requestedUrl": "https://tech.d40m.com/2026/12/washer-dryer-stack-vs-side-by-side.html",
+     "finalUrl": "https://tech.d40m.com/2026/12/washer-dryer-stack-vs-side-by-side.html",
+     "mobileUrl": false,
+     "docHeight": 5087,
+     "sections": [
+      {
+       "kind": "body-start",
+       "label": null,
+       "topPct": 5.4
+      },
+      {
+       "kind": "hero",
+       "label": null,
+       "topPct": 5.4
+      },
+      {
+       "kind": "h2",
+       "label": "세탁기 건조기 병렬과 직렬, 무엇이 먼저 갈…",
+       "topPct": 17.2
+      },
+      {
+       "kind": "table",
+       "label": null,
+       "topPct": 20.7
+      },
+      {
+       "kind": "ad",
+       "label": "a",
+       "topPct": 26.9
+      },
+      {
+       "kind": "h2",
+       "label": "세탁기 설치 공간, 병렬은 폭을 어떻게 재나…",
+       "topPct": 27.7
+      },
+      {
+       "kind": "h2",
+       "label": "세탁기 설치 불가, 직렬에서 자주 막히는 조…",
+       "topPct": 38.3
+      },
+      {
+       "kind": "table",
+       "label": null,
+       "topPct": 45.7
+      },
+      {
+       "kind": "ad",
+       "label": "b",
+       "topPct": 51.9
+      },
+      {
+       "kind": "h2",
+       "label": "세탁기 설치 비용과 사전 답사는 어떻게 되나…",
+       "topPct": 52.7
+      },
+      {
+       "kind": "h2",
+       "label": "겨울 베란다 세탁실이라면 하나 더 보세요",
+       "topPct": 58.6
+      },
+      {
+       "kind": "h2",
+       "label": "세탁기 건조기 일체형 단점까지 비교한다면",
+       "topPct": 61.9
+      },
+      {
+       "kind": "next-end",
+       "label": null,
+       "topPct": 68.7
+      },
+      {
+       "kind": "sources",
+       "label": null,
+       "topPct": 73
+      },
+      {
+       "kind": "body-end",
+       "label": null,
+       "topPct": 76.9
+      },
+      {
+       "kind": "comments",
+       "label": null,
+       "topPct": 77.9
       }
      ]
     }

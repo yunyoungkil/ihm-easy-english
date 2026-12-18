@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "computedAt": "2026-12-15T16:08:45.419Z",
+  "computedAt": "2026-12-18T09:14:40.261Z",
   "formats": {
     "SHORTS": {
       "metrics": {
@@ -1466,10 +1466,10 @@
           "label": "공개 7일 조회수",
           "meaning": "제목·썸네일·소재(포장)",
           "unit": "회",
-          "n": 34,
+          "n": 35,
           "median": 7,
-          "upper": 12,
-          "spreadRatio": 1.7142857142857142,
+          "upper": 13,
+          "spreadRatio": 1.8571428571428572,
           "promoteRule": "비율",
           "champion": {
             "videoId": "0YdM-5SACVw",
@@ -1487,7 +1487,7 @@
             "value": 112,
             "views": 112
           },
-          "promoteAbove": 192,
+          "promoteAbove": 208,
           "lowSample": false,
           "sampleNote": null,
           "excluded": [
@@ -1504,7 +1504,7 @@
           "label": "공개 7일 평균 시청 시간",
           "meaning": "훅·화면·대본(내용). 영상이 길수록 유리해서 길이를 같이 본다",
           "unit": "초",
-          "n": 19,
+          "n": 20,
           "median": 117,
           "upper": 195,
           "spreadRatio": 1.6666666666666667,
@@ -1535,7 +1535,7 @@
           "label": "공개 7일 구독 수",
           "meaning": "채널의 가치",
           "unit": "명",
-          "n": 34,
+          "n": 35,
           "median": 0,
           "upper": 0,
           "spreadRatio": null,
@@ -1566,42 +1566,42 @@
           "label": "공개 7일 썸네일 노출수",
           "meaning": "유튜브가 얼마나 보여 줬는가(포장의 앞 단계). 스튜디오 값",
           "unit": "회",
-          "n": 34,
+          "n": 35,
           "median": 58,
-          "upper": 202,
-          "spreadRatio": 3.4827586206896552,
+          "upper": 220,
+          "spreadRatio": 3.793103448275862,
           "promoteRule": "비율",
           "champion": {
-            "videoId": "0YdM-5SACVw",
-            "title": "외국인이 영어로 말 걸면 머리가 하얘지는 이유 (틀어 두고 듣는 질문 30개)",
-            "publishedAt": "2026-11-30T14:00:33Z",
-            "durationSeconds": 1810,
-            "value": 701,
-            "views": 701,
-            "impressions": 701,
-            "clicks": 20,
-            "abTest": "completed"
+            "videoId": "d9ywtP-2i2U",
+            "title": "평생 초콜릿·비타민이라 읽었는데… 원어민 영어 발음은 아예 딴 단어",
+            "publishedAt": "2026-12-07T14:00:21Z",
+            "durationSeconds": 377,
+            "value": 1164,
+            "views": 1164,
+            "impressions": 1164,
+            "clicks": 12,
+            "abTest": "running"
           },
           "recent90dChampion": {
-            "videoId": "0YdM-5SACVw",
-            "title": "외국인이 영어로 말 걸면 머리가 하얘지는 이유 (틀어 두고 듣는 질문 30개)",
-            "publishedAt": "2026-11-30T14:00:33Z",
-            "durationSeconds": 1810,
-            "value": 701,
-            "views": 701,
-            "impressions": 701,
-            "clicks": 20,
-            "abTest": "completed"
+            "videoId": "d9ywtP-2i2U",
+            "title": "평생 초콜릿·비타민이라 읽었는데… 원어민 영어 발음은 아예 딴 단어",
+            "publishedAt": "2026-12-07T14:00:21Z",
+            "durationSeconds": 377,
+            "value": 1164,
+            "views": 1164,
+            "impressions": 1164,
+            "clicks": 12,
+            "abTest": "running"
           },
-          "promoteAbove": 2441.4137931034484,
-          "lowSample": true,
-          "sampleNote": "표본 작음: 기준 영상의 첫 7일 노출이 701회로 1000회 미만 — 참고용(가설)",
-          "abTestedCount": 17,
+          "promoteAbove": 4415.172413793103,
+          "lowSample": false,
+          "sampleNote": null,
+          "abTestedCount": 18,
           "mixedNote": "기준 영상에 제목·썸네일 A/B 테스트가 걸려 있어 시안이 섞인 값(어느 제목·썸네일 덕인지 가릴 수 없다)",
           "coverage": {
-            "have": 34,
-            "recorded": 34,
-            "eligible": 34
+            "have": 35,
+            "recorded": 35,
+            "eligible": 35
           },
           "catchingUp": false,
           "catchingUpNote": null,
@@ -1611,12 +1611,6 @@
               "title": "미드에서 Right와 Light가 다르게 들렸던 진짜 이유 | 영어 R L 발음",
               "value": 1884,
               "reason": "빈 조회 의심: 평균 시청 38초, 영상 길이의 5.1%"
-            },
-            {
-              "videoId": "4of_mgeLazQ",
-              "title": "분명 똑같이 적힌 -ate 끝소리를 원어민들은 왜 다르게 흘릴까 궁금했습니다 | 영어 발음 원리",
-              "value": 840,
-              "reason": "빈 조회 의심: 평균 시청 0초, 영상 길이의 0%"
             }
           ],
           "confidence": "가설"
@@ -1625,7 +1619,7 @@
           "label": "공개 7일 썸네일 클릭률",
           "meaning": "제목·썸네일이 눌러 보게 했는가(포장). 클릭 수 합 ÷ 노출 합. 스튜디오 값",
           "unit": "%",
-          "n": 17,
+          "n": 18,
           "median": 2.82,
           "upper": 4.8,
           "spreadRatio": 1.702127659574468,
@@ -1655,12 +1649,12 @@
           "promoteAbove": 10.94468085106383,
           "lowSample": true,
           "sampleNote": "표본 작음: 기준 영상의 첫 7일 노출이 140회로 1000회 미만 — 참고용(가설)",
-          "abTestedCount": 6,
+          "abTestedCount": 7,
           "mixedNote": "기준 영상에 제목·썸네일 A/B 테스트가 걸려 있어 시안이 섞인 값(어느 제목·썸네일 덕인지 가릴 수 없다)",
           "coverage": {
-            "have": 17,
-            "recorded": 34,
-            "eligible": 34
+            "have": 18,
+            "recorded": 35,
+            "eligible": 35
           },
           "catchingUp": false,
           "catchingUpNote": null,
@@ -1668,9 +1662,15 @@
           "confidence": "가설"
         }
       },
-      "lengthMedianSeconds": 429,
+      "lengthMedianSeconds": 420,
       "recent": {
         "views7d": [
+          {
+            "videoId": "d9ywtP-2i2U",
+            "publishedAt": "2026-12-07T14:00:21Z",
+            "durationSeconds": 377,
+            "value": 42
+          },
           {
             "videoId": "0YdM-5SACVw",
             "publishedAt": "2026-11-30T14:00:33Z",
@@ -1878,6 +1878,12 @@
         ],
         "watchSeconds7d": [
           {
+            "videoId": "d9ywtP-2i2U",
+            "publishedAt": "2026-12-07T14:00:21Z",
+            "durationSeconds": 377,
+            "value": 97
+          },
+          {
             "videoId": "0YdM-5SACVw",
             "publishedAt": "2026-11-30T14:00:33Z",
             "durationSeconds": 1810,
@@ -2084,6 +2090,12 @@
         ],
         "subs7d": [
           {
+            "videoId": "d9ywtP-2i2U",
+            "publishedAt": "2026-12-07T14:00:21Z",
+            "durationSeconds": 377,
+            "value": 0
+          },
+          {
             "videoId": "0YdM-5SACVw",
             "publishedAt": "2026-11-30T14:00:33Z",
             "durationSeconds": 1810,
@@ -2289,6 +2301,14 @@
           }
         ],
         "impressions7d": [
+          {
+            "videoId": "d9ywtP-2i2U",
+            "publishedAt": "2026-12-07T14:00:21Z",
+            "durationSeconds": 377,
+            "value": 1164,
+            "impressions": 1164,
+            "clicks": 12
+          },
           {
             "videoId": "0YdM-5SACVw",
             "publishedAt": "2026-11-30T14:00:33Z",
@@ -2563,6 +2583,14 @@
           }
         ],
         "ctr7d": [
+          {
+            "videoId": "d9ywtP-2i2U",
+            "publishedAt": "2026-12-07T14:00:21Z",
+            "durationSeconds": 377,
+            "value": 1.03,
+            "impressions": 1164,
+            "clicks": 12
+          },
           {
             "videoId": "0YdM-5SACVw",
             "publishedAt": "2026-11-30T14:00:33Z",
@@ -2839,18 +2867,18 @@
       },
       "reference": {
         "subsPer1000Views": {
-          "value": 8.103727714748784,
+          "value": 7.587253414264037,
           "totalSubs": 5,
-          "totalViews": 617,
-          "n": 34
+          "totalViews": 659,
+          "n": 35
         },
         "watchRatio": {
           "median": 0.2146118721461187,
-          "n": 34
+          "n": 35
         },
         "totalWatchMinutes": {
           "median": 14.066666666666666,
-          "n": 34
+          "n": 35
         },
         "note": "기준선이 아니라 참고 표시다. 유튜브 추천 순위 신호에는 평균 시청 지속 시간과 평균 시청 비율(%)이 모두 들어가고, 썸네일 테스트의 승자는 시청 시간으로 정해진다. 시청률(%)은 아주 짧은 영상이 다시 보기로 100%를 넘겨서 기준선에서는 뺐다."
       }
@@ -3088,6 +3116,22 @@
       "abTest": null,
       "retiredAt": "2026-12-10T16:05:46.126Z",
       "replacedBy": "0YdM-5SACVw",
+      "reason": "더 높은 기록이 나옴"
+    },
+    {
+      "format": "LONGFORM",
+      "metric": "impressions7d",
+      "videoId": "0YdM-5SACVw",
+      "title": "외국인이 영어로 말 걸면 머리가 하얘지는 이유 (틀어 두고 듣는 질문 30개)",
+      "publishedAt": "2026-11-30T14:00:33Z",
+      "durationSeconds": 1810,
+      "value": 701,
+      "views": 701,
+      "impressions": 701,
+      "clicks": 20,
+      "abTest": "completed",
+      "retiredAt": "2026-12-18T09:14:40.261Z",
+      "replacedBy": "d9ywtP-2i2U",
       "reason": "더 높은 기록이 나옴"
     }
   ]

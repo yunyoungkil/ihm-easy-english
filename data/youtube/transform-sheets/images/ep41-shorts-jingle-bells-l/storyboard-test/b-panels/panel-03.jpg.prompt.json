@@ -1,0 +1,28 @@
+{
+  "tool": "aistudio-image",
+  "model": "gemini-nano-banana-3",
+  "createdAt": "2026-12-17T12:42:51.696Z",
+  "prompt": "Create a single vertical 9:16 storyboard panel sketch centered on a clean warm off-white paper sheet (#F8F5EE).\nFrame geometry rule: Draw ONE clean straight black rectangular panel border inset about 9% from all four outer edges of the image, leaving an even, clean white paper margin outside all four sides of the black border so outside-border camera/transition orange arrows fit cleanly without getting clipped.\nDO NOT draw multiple panels, NO split grids, NO panel number, NO title, NO caption, NO letters, NO numbers, NO squiggly faux-text lines anywhere.\n\nRough hand-drawn storyboard sketch style using ONLY two ink colors on a clean warm off-white paper background (#F8F5EE):\n1) Charcoal-black ink pen lines for all scenes, objects, silhouettes, and panel borders (light black pen hatching only, no gray watercolor washes, no extra colors).\n2) Vivid orange ink (#F97316) ONLY for motion arrows, camera arrows, pulse rings, wave-draw lines, and highlight halos.\nStoryboard motion grammar:\n- Orange arrows INSIDE the panel rectangle show object or element movement (stamp-in, flip, wave draw, snap-in, pulse).\n- Orange arrows OUTSIDE the panel border (in the clean white margin right around the rectangle) show camera or transition movement (zoom-in, slide-up, hard cut, loop-back).\n- Large motions show start position (thin dashed black outline) to end position (bold solid black outline) connected by an orange arrow.\nSTRICT ZERO-TEXT RULE: Draw ZERO letters, ZERO words, ZERO numbers, ZERO digits, ZERO punctuation marks, ZERO panel numbers, ZERO captions, and ZERO squiggly faux-text lines anywhere in the entire image. Every area representing text, lyrics, cards, numbers, or badges MUST be drawn as a completely empty blank rectangle, empty blank bar, empty blank oval, or empty blank circle with pure blank paper inside.\n\nReference style instruction: Match the exact charcoal-black ink pen line weight, warm off-white paper color (#F8F5EE), straight black panel border thickness and outer margin width, and vivid orange (#F97316) arrow style of the attached reference storyboard panel. Do NOT copy its subject unless the scene below asks for sleigh bells; draw ONLY the single new panel described below.\n\nSingle panel scene to draw:\nThree-beat layout inside one panel: at upper center, a large blank rectangular card rotates horizontally along its vertical axis with a curved orange flip arrow wrapping around it (dashed angled pre-flip outline to solid front card) and a small blank square at its right end glowing with an orange pulse halo. Below it sit two blank cards side by side: the left blank card is struck through by a single bold orange diagonal slash line drawn top-right to bottom-left with an arrowhead at the tip, while the right blank card pops slightly larger with a double orange highlight border around it.\n\nFinal check: ONE single vertical framed storyboard panel with clean outer paper margin, strictly black ink + vivid orange motion arrows only, ZERO letters, ZERO numbers, ZERO fake text anywhere.",
+  "promptFile": "data/youtube/transform-sheets/images/ep41-shorts-jingle-bells-l/storyboard-test/prompts-b/panel-03.txt",
+  "attachments": [
+    {
+      "order": 1,
+      "role": "ref",
+      "path": "data/youtube/transform-sheets/images/ep41-shorts-jingle-bells-l/storyboard-test/b-panels/panel-01.jpg",
+      "sha256": "dfc6c8f9cd68cecb"
+    }
+  ],
+  "settings": {
+    "aspect": "9:16",
+    "resolution": "1K",
+    "thinking": "High",
+    "search": "off",
+    "background": "Auto"
+  },
+  "output": {
+    "file": "data/youtube/transform-sheets/images/ep41-shorts-jingle-bells-l/storyboard-test/b-panels/panel-03.jpg",
+    "width": 756,
+    "height": 1344,
+    "type": "image/jpeg"
+  }
+}

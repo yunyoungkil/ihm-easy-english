@@ -438,9 +438,56 @@
       "changed": [
         "C1:stale→ok"
       ]
+    },
+    {
+      "at": "2026-12-18T09:16:07.545Z",
+      "host": "DESKTOP-UA9AKL2",
+      "source": "daily-loop",
+      "counts": {
+        "waiting": 1,
+        "ok": 19,
+        "stale": 3
+      },
+      "stages": {
+        "Y1": "waiting",
+        "Y2": "ok",
+        "Y3": "stale",
+        "Y3_REVIEW": "ok",
+        "Y4": "ok",
+        "Y4_REVIEW": "ok",
+        "Y5_REVIEW": "ok",
+        "Y5": "ok",
+        "Y6": "stale",
+        "B1": "ok",
+        "B2": "ok",
+        "B2_REVIEW": "ok",
+        "B3": "ok",
+        "B4": "ok",
+        "B4_REVIEW": "ok",
+        "E1": "ok",
+        "E2": "ok",
+        "E2_REVIEW": "ok",
+        "E3": "ok",
+        "C1": "ok",
+        "C1_REVIEW": "ok",
+        "C2": "ok",
+        "S_REVIEW": "stale"
+      },
+      "changed": [
+        "Y3:ok→stale",
+        "Y6:ok→stale",
+        "S_REVIEW:ok→stale"
+      ]
     }
   ],
   "todoFirstSeen": {
-    "todo-stale-557e9d8adc": "2026-12-16"
+    "todo-stale-cd3828e0b5": "2026-12-18",
+    "todo-stale-6190fd9801": "2026-12-18",
+    "todo-stale-4dc8963aed": "2026-12-18",
+    "todo-stale-4e86feaa92": "2026-12-18",
+    "todo-stale-d10aac4cfc": "2026-12-18",
+    "todo-stale-53ba9febd7": "2026-12-18",
+    "todo-stale-557e9d8adc": "2026-12-16",
+    "todo-cleanup-f20039acd1": "2026-12-18"
   }
 }

@@ -1,0 +1,17 @@
+Create a single vertical 9:16 storyboard panel sketch centered on a clean warm off-white paper sheet (#F8F5EE).
+Frame geometry rule: Draw ONE clean straight black rectangular panel border inset about 9% from all four outer edges of the image, leaving an even, clean white paper margin outside all four sides of the black border so outside-border camera/transition orange arrows fit cleanly without getting clipped.
+DO NOT draw multiple panels, NO split grids, NO panel number, NO title, NO caption, NO letters, NO numbers, NO squiggly faux-text lines anywhere.
+
+Rough hand-drawn storyboard sketch style using ONLY two ink colors on a clean warm off-white paper background (#F8F5EE):
+1) Charcoal-black ink pen lines for all scenes, objects, silhouettes, and panel borders (light black pen hatching only, no gray watercolor washes, no extra colors).
+2) Vivid orange ink (#F97316) ONLY for motion arrows, camera arrows, pulse rings, wave-draw lines, and highlight halos.
+Storyboard motion grammar:
+- Orange arrows INSIDE the panel rectangle show object or element movement (stamp-in, flip, wave draw, snap-in, pulse).
+- Orange arrows OUTSIDE the panel border (in the clean white margin right around the rectangle) show camera or transition movement (zoom-in, slide-up, hard cut, loop-back).
+- Large motions show start position (thin dashed black outline) to end position (bold solid black outline) connected by an orange arrow.
+STRICT ZERO-TEXT RULE: Draw ZERO letters, ZERO words, ZERO numbers, ZERO digits, ZERO punctuation marks, ZERO panel numbers, ZERO captions, and ZERO squiggly faux-text lines anywhere in the entire image. Every area representing text, lyrics, cards, numbers, or badges MUST be drawn as a completely empty blank rectangle, empty blank bar, empty blank oval, or empty blank circle with pure blank paper inside.
+
+Single panel scene to draw:
+A cluster of brass sleigh bells hanging on a pine branch with a bow ribbon in the center of the frame, shown slightly smaller in faint dashed lines and larger in solid black lines with four orange zoom-in arrows pointing inward from the four outer corners outside the panel border. Below the bells sit two horizontal blank rectangular bars stacked vertically, with an orange glowing highlight arc pulsing around a small blank square at the right end of each bar. Completely empty inside all bars.
+
+Final check: ONE single vertical framed storyboard panel with clean outer paper margin, strictly black ink + vivid orange motion arrows only, ZERO letters, ZERO numbers, ZERO fake text anywhere.

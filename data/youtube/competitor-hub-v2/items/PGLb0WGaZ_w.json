@@ -1,0 +1,264 @@
+{
+  "videoId": "PGLb0WGaZ_w",
+  "matchedKeyword": "영어 듣기",
+  "sourceTag": "초기키워드검색",
+  "analysisModels": [
+    "claude-sonnet-5-5-low"
+  ],
+  "transcriptSource": "youtube",
+  "collectedVia": [
+    "API 자동 수집"
+  ],
+  "format": "롱폼",
+  "title": "영어단편소설 마지막 잎새 (한영자막) The Last Leaf 영어듣기",
+  "channelId": "UCIp1huLEPfBv-js3K95AqMQ",
+  "channelTitle": "레이첼 랭귀지스쿨 Rachel's Language School",
+  "publishedAt": "2021-03-24T22:00:04Z",
+  "durationSec": 1955,
+  "stats": {
+    "viewCount": 181973,
+    "likeCount": 2277,
+    "commentCount": 64
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-18T09:11:02.803Z",
+    "outlierRatio": 35.42,
+    "ratioDenominator": 5138,
+    "ratioPeerCount": 27,
+    "ratioStatus": "ok",
+    "ratioReason": null,
+    "ratioSource": "우리 계산"
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 37,
+    "keptCount": 16,
+    "droppedByRule": {
+      "ownerOrLink": 1,
+      "praiseOrEmoji": 8,
+      "commercialInquiry": 0,
+      "techComplaint": 0,
+      "tooShort": 12
+    }
+  },
+  "quoteVerification": {
+    "total": 43,
+    "verified": 42,
+    "dropped": 1,
+    "passRate": 97.7
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "유명 고전 단편소설 + 한영자막 + 영어듣기 키워드를 결합한 '학습 효용 약속형' 제목. 작품명을 한글·영어로 병기해 검색 유입과 학습 목적을 동시에 잡음",
+        "why": "'마지막 잎새'는 누구나 아는 작품이라 진입 장벽이 낮고 친숙함이 클릭을 유도함. '한영자막'은 듣기만 해도 이해된다는 안도감을, '영어듣기'는 명확한 사용 목적을 줘서 '재미있는 이야기로 공부한다'는 부담 없는 학습 동기를 자극함. 영어 제목 병기는 검색 노출 범위를 넓힘",
+        "quote": ""
+      },
+      "descriptionPattern": {
+        "structure": "①해시태그 3개(영어회화·영어공부·영어말하기)와 도서 시리즈 태그 1개를 최상단에 배치 → ②도서 '네이티브 영어회화 이디엄 101' 구매 안내 헤더 → ③교보문고·예스24·알라딘 3대 서점 단축 링크 목록. 영상 내용 설명 없이 도서 판매 전환에 집중한 구성",
+        "tags": [
+          "#영어회화",
+          "#영어공부",
+          "#영어말하기",
+          "#네이티브영어회화이디엄101"
+        ],
+        "quote": "[네이티브 영어회화 이디엄 101 도서 구매하기]"
+      },
+      "synergy": "제목은 소설 듣기로 학습 목적의 시청자를 끌어모으고, 설명란은 그 시청자를 영어회화 도서 구매로 연결해 '무료 학습 콘텐츠 → 유료 교재' 퍼널을 만듦. 영어공부·영어회화 태그가 제목의 영어듣기 의도와 이어져 일관성을 유지함."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "초반 3초 훅",
+        "quote": "welcome to rachel language school thanks"
+      },
+      "curiosityOpenClose": {
+        "what": "호기심 열기/해소",
+        "quote": "haven't you wondered why it doesn't flutter when the wind blows that's bearman's masterpiece he painted it the night the last leaf fell"
+      },
+      "causality": {
+        "what": "인과 연결",
+        "quote": "when the last leaf falls i will die said johnsy with finality"
+      },
+      "openLoops": [
+        {
+          "what": "오픈 루프",
+          "quote": "johnsy did not say anything sue went and brought her a bowl of soup"
+        },
+        {
+          "what": "오픈 루프",
+          "quote": "bearman did not say a word he went back to his room"
+        },
+        {
+          "what": "오픈 루프",
+          "quote": "i must go downstairs and see bearman he is also suffering from pneumonia but i am afraid there is no hope for him"
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "전환/변주",
+          "quote": "suddenly sue heard johnsy whisper something"
+        },
+        {
+          "what": "전환/변주",
+          "quote": "it was raining heavily and an icy cold wind was blowing it seemed as though the leaf would fall any minute now"
+        }
+      ],
+      "viewerActions": [
+        {
+          "what": "시청자 행동 유도",
+          "quote": "welcome to rachel language school thanks"
+        }
+      ],
+      "evidenceOrAnalogy": {
+        "what": "비유·증거",
+        "quote": "there were also some brushes and green and yellow paints on the floor near the ladder"
+      },
+      "speechAndPacing": {
+        "what": "말투·호흡 리듬",
+        "quote": "she was looking out of the window and was saying 12. after some time she whispered 11 then 10 then 9 8 7."
+      },
+      "endingPayoff": {
+        "what": "마무리 회수",
+        "quote": "that's bearman's masterpiece he painted it the night the last leaf fell"
+      }
+    },
+    "comments": {
+      "resonated": [
+        {
+          "point": "이야기 자체의 감동",
+          "quote": "좋은 이야기에 감동을 받아요"
+        },
+        {
+          "point": "학습에 도움이 된다는 고마움",
+          "quote": "많은 도움이되요. 감솨함돠~"
+        },
+        {
+          "point": "학교 공부(읽기·쓰기·사회)에 실질적 도움",
+          "quote": "You help me with my reading, writing, and social studies at school"
+        },
+        {
+          "point": "반복 청취하며 학습 의지를 다지는 초보자의 응원",
+          "quote": "선생님 반복하며 듣고 있습니다. 열심히 해보겠습니다 왕초보 화이팅 넘 목소리도 좋으세요~~"
+        },
+        {
+          "point": "원어민 같은 발음과 영한 문장 구성에 대한 만족",
+          "quote": "발음이 완전 원어민발음 같아요ᆢ영어문장,한글문장 알찬구성이 좋습니다ᆢ영어공부에 많은 도움이 될듯요ᆢ감사합니다ᆢ"
+        },
+        {
+          "point": "유익함과 배움의 만족",
+          "quote": "너무 유익합니다. 배우고 갑니다♡^^"
+        },
+        {
+          "point": "결말의 감성과 흥분",
+          "quote": "마지막 감성과 흥분을 느낍니다."
+        }
+      ],
+      "painPoints": [
+        {
+          "pain": "영어로만 들으면 소설 내용 이해가 어려움",
+          "quote": "마지막 잎새라는 소설 처음보는데 영어로들어서 그런지 이해가 어렵네용"
+        },
+        {
+          "pain": "화면 글자가 작아 읽기 힘듦",
+          "quote": "죄송하지만 글자좀 크게 해주시면 안될까요"
+        },
+        {
+          "pain": "제목에 약속된 한국어 자막이 없어 아쉬움",
+          "quote": "제목에선 ‘한영자막’이라 되 있는데 한국어자막은 없네요. 아쉽슴니다."
+        },
+        {
+          "pain": "음성이 사람이 아닌 AI라는 불신",
+          "quote": "이거 본인 목소리 아니고 AI 영어 말해주는 프로그램이잖아요."
+        }
+      ],
+      "unanswered": [
+        {
+          "question": "지문(스크립트)을 다운로드할 수 있는가?",
+          "quote": "감사합니다. 지문을 다운 받을수는 없나요?"
+        },
+        {
+          "question": "낭독이 영국식인지 미국식 억양인지 알려달라",
+          "quote": "Please. Please tell me if the reading is in English accent or American accent"
+        },
+        {
+          "question": "글자 크기를 키워달라는 요청",
+          "quote": "죄송하지만 글자좀 크게 해주시면 안될까요"
+        },
+        {
+          "question": "한국어 자막 제공 요청",
+          "quote": "제목에선 ‘한영자막’이라 되 있는데 한국어자막은 없네요. 아쉽슴니다."
+        }
+      ],
+      "rawVocabulary": [
+        {
+          "word": "감솨함돠~",
+          "quote": "많은 도움이되요. 감솨함돠~"
+        },
+        {
+          "word": "왕초보 화이팅",
+          "quote": "선생님 반복하며 듣고 있습니다. 열심히 해보겠습니다 왕초보 화이팅 넘 목소리도 좋으세요~~"
+        },
+        {
+          "word": "들으면서 자요",
+          "quote": "6학년인데 항상 이거 들으면서 자요^^ 마지막 잎새라는 소설 처음보는데 영어로들어서 그런지 이해가 어렵네용... 그래도 감사합니다!!!"
+        },
+        {
+          "word": "틀어놓고 들어요",
+          "quote": "디른공부 할때 틀어놓고 들어요ㅋ"
+        },
+        {
+          "word": "AI 영어 말해주는 프로그램",
+          "quote": "이거 본인 목소리 아니고 AI 영어 말해주는 프로그램이잖아요."
+        },
+        {
+          "word": "배우고 갑니다",
+          "quote": "너무 유익합니다. 배우고 갑니다♡^^"
+        },
+        {
+          "word": "Who's watching in 2026?",
+          "quote": "Who's watching in 2026?"
+        }
+      ],
+      "sceneToCommentLinks": [
+        {
+          "cause": "마지막 잎새 낭독의 결말 장면",
+          "reaction": "감성과 흥분을 느낌",
+          "quote": "마지막 감성과 흥분을 느낍니다."
+        },
+        {
+          "cause": "영어 낭독 음성 (원어민 같은 발음)",
+          "reaction": "원어민 발음 같다며 칭찬",
+          "quote": "발음이 완전 원어민발음 같아요ᆢ영어문장,한글문장 알찬구성이 좋습니다ᆢ영어공부에 많은 도움이 될듯요ᆢ감사합니다ᆢ"
+        },
+        {
+          "cause": "영어 낭독 음성의 부자연스러움",
+          "reaction": "AI 음성이라고 지적",
+          "quote": "이거 본인 목소리 아니고 AI 영어 말해주는 프로그램이잖아요."
+        },
+        {
+          "cause": "영어 음성 위주의 청취 진행",
+          "reaction": "소설 내용 이해 어려움",
+          "quote": "마지막 잎새라는 소설 처음보는데 영어로들어서 그런지 이해가 어렵네용"
+        },
+        {
+          "cause": "제목의 '한영자막' 표기와 실제 자막 불일치",
+          "reaction": "한국어 자막 없음에 실망",
+          "quote": "제목에선 ‘한영자막’이라 되 있는데 한국어자막은 없네요. 아쉽슴니다."
+        },
+        {
+          "cause": "화면 자막의 작은 글자 크기",
+          "reaction": "글자 확대 요청",
+          "quote": "죄송하지만 글자좀 크게 해주시면 안될까요"
+        },
+        {
+          "cause": "이야기 전개와 내용",
+          "reaction": "감동을 받음",
+          "quote": "좋은 이야기에 감동을 받아요"
+        }
+      ]
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-18T09:11:02.803Z"
+}

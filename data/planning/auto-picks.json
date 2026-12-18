@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T16:13:25.448Z",
-  "dateKst": "2026-12-16",
+  "generatedAt": "2026-12-18T09:15:59.754Z",
+  "dateKst": "2026-12-18",
   "picks": [
     {
       "key": "pick:yt:QmYyoOGXzYA",
@@ -9,8 +9,8 @@
       "channelLabel": "📱 유튜브 쇼츠",
       "title": "전세계에서 난리난 AI, 직접 대화해 봄 ㄷㄷ",
       "topic": "전세계에서 난리난 AI, 직접 대화해 봄 ㄷㄷ",
-      "recommendedTiming": "다음 빈 자리 우선 검토 (최근 14일 영어 경쟁 급상승)",
-      "reason": "경쟁 허브(ratio.outlierRatio) 32배 · 쇼츠(publishedAt 2026-12-02) · 최근 30일 3배↑ 유효 18편 · 시청자 고민(audience-needs 1회): \"영단어가 나타나는 속도가 빨라서 직접 생각할 시간이 부족하…\"",
+      "recommendedTiming": "다음 빈 자리(상시형)",
+      "reason": "경쟁 허브(ratio.outlierRatio) 32배 · 쇼츠(publishedAt 2026-12-02) · 최근 30일 3배↑ 유효 19편 · 시청자 고민(audience-needs 1회): \"영단어가 나타나는 속도가 빨라서 직접 생각할 시간이 부족하…\"",
       "source": "competitor-hub-v2 (날라리데이브!)",
       "sources": [
         "data/youtube/competitor-hub-v2/items",
@@ -25,17 +25,17 @@
         "format": "쇼츠",
         "viewCount": 183049,
         "audienceNeedOccurrences": 1,
-        "validSampleCount": 18
+        "validSampleCount": 19
       }
     },
     {
-      "key": "pick:tech:washer-dryer-stack-vs-side-by-side",
+      "key": "pick:tech:dishwasher-install-conditions-check",
       "channel": "blog_tech",
       "channelLabel": "🔌 가전 블로그",
-      "title": "세탁기 건조기 병렬 vs 직렬 설치, 공간·동선 차이",
-      "topic": "세탁기 건조기 병렬",
-      "recommendedTiming": "2026-12-16 20:00 예약 검토 (1월 계절 1.87배)",
-      "reason": "네이버 계절 배수(seasonalLift) 1.87배 · 갈래: 큰 가전 설치 전 확인 · 주 검색어: 세탁기 건조기 병렬 · searchVolume.total 130회",
+      "title": "식기세척기 설치 전, 싱크대 공간·수전·배수 3가지",
+      "topic": "식기세척기 설치",
+      "recommendedTiming": "2026-12-18 20:00 예약 검토 (1월 계절 1.6배)",
+      "reason": "네이버 계절 배수(seasonalLift) 1.6배 · 갈래: 큰 가전 설치 전 확인 · 주 검색어: 식기세척기 설치 · searchVolume.total 1,130회",
       "source": "naver-trends-cache.json",
       "sources": [
         "data/blog/naver-trends-cache.json",
@@ -45,12 +45,12 @@
       "sampleStatus": "충분",
       "actionNote": "추천만 표시 — 대기열 자동 편입 없음",
       "metrics": {
-        "topicId": "washer-dryer-stack-vs-side-by-side",
+        "topicId": "dishwasher-install-conditions-check",
         "cluster": "큰 가전 설치 전 확인",
-        "targetKeyword": "세탁기 건조기 병렬",
-        "seasonalLift": 1.87,
+        "targetKeyword": "식기세척기 설치",
+        "seasonalLift": 1.6,
         "upcomingMonth": 1,
-        "searchVolumeTotal": 130
+        "searchVolumeTotal": 1130
       }
     },
     {
@@ -85,7 +85,7 @@
   },
   "excluded": {
     "youtubeOverlap": 0,
-    "techCannibalized": 1,
+    "techCannibalized": 2,
     "englishAlreadyCovered": 7
   },
   "missingSources": []

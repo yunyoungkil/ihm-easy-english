@@ -1,0 +1,19 @@
+Create a single vertical 9:16 storyboard panel sketch centered on a clean warm off-white paper sheet (#F8F5EE).
+Frame geometry rule: Draw ONE clean straight black rectangular panel border inset about 9% from all four outer edges of the image, leaving an even, clean white paper margin outside all four sides of the black border so outside-border camera/transition orange arrows fit cleanly without getting clipped.
+DO NOT draw multiple panels, NO split grids, NO panel number, NO title, NO caption, NO letters, NO numbers, NO squiggly faux-text lines anywhere.
+
+Rough hand-drawn storyboard sketch style using ONLY two ink colors on a clean warm off-white paper background (#F8F5EE):
+1) Charcoal-black ink pen lines for all scenes, objects, silhouettes, and panel borders (light black pen hatching only, no gray watercolor washes, no extra colors).
+2) Vivid orange ink (#F97316) ONLY for motion arrows, camera arrows, pulse rings, wave-draw lines, and highlight halos.
+Storyboard motion grammar:
+- Orange arrows INSIDE the panel rectangle show object or element movement (stamp-in, flip, wave draw, snap-in, pulse).
+- Orange arrows OUTSIDE the panel border (in the clean white margin right around the rectangle) show camera or transition movement (zoom-in, slide-up, hard cut, loop-back).
+- Large motions show start position (thin dashed black outline) to end position (bold solid black outline) connected by an orange arrow.
+STRICT ZERO-TEXT RULE: Draw ZERO letters, ZERO words, ZERO numbers, ZERO digits, ZERO punctuation marks, ZERO panel numbers, ZERO captions, and ZERO squiggly faux-text lines anywhere in the entire image. Every area representing text, lyrics, cards, numbers, or badges MUST be drawn as a completely empty blank rectangle, empty blank bar, empty blank oval, or empty blank circle with pure blank paper inside.
+
+Reference style instruction: Match the exact charcoal-black ink pen line weight, warm off-white paper color (#F8F5EE), straight black panel border thickness and outer margin width, and vivid orange (#F97316) arrow style of the attached reference storyboard panel. Do NOT copy its subject unless the scene below asks for sleigh bells; draw ONLY the single new panel described below.
+
+Single panel scene to draw:
+A short sharp orange zigzag cut-mark icon outside the left panel border (hard cut). Inside the frame sits a clear glass of milk on a folded cloth table, gently zooming closer (faint dashed glass to slightly larger solid glass, with four subtle orange inward zoom arrows just outside the four corners of the panel border). Rising from the bottom into the lower foreground via an orange upward arrow is a wide blank rectangular bar containing one highlighted blank square near its right-middle, with a tiny empty blank speech-tag badge stamping down above that square via a downward orange arrow.
+
+Final check: ONE single vertical framed storyboard panel with clean outer paper margin, strictly black ink + vivid orange motion arrows only, ZERO letters, ZERO numbers, ZERO fake text anywhere.

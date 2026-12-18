@@ -8139,6 +8139,22 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": ""
+    },
+    {
+      "id": "time-20261218-5",
+      "task": "EP45 3차 초벌(새 대본·채널 목소리·화면 물음표)",
+      "estimateMin": [
+        40,
+        80
+      ],
+      "startedAt": "2026-12-18T22:13:50+09:00",
+      "endedAt": "2026-12-18T23:02:37+09:00",
+      "actualMin": 49,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": ""
     }
   ],
   "ideaComments": {

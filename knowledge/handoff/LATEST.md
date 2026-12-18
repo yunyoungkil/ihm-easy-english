@@ -4,7 +4,7 @@
 
 ## 지금 진행 중
 - **시청자 중심 8대 원칙 합의됨 · 묶음 1 끝**: 논의 `2026-12-18-plan-viewer-first-content-8-pillars`(이 논의가 회의 기록). 데이터 고장 2건 수리(롱폼 제목 0→3건·시청자 고민 105→881건), 대본 안내서 옛 3단계 공식 → 시청자 질문 다섯 가지. 다음은 묶음 2 첫 실전 세트. 남은 0번 문제(극단 배수 쏠림·자동 추천 무관 화제·세부 검색어 잘림)는 첫 세트 공개 뒤 (`2026-12-18.md` "19시 15분"·"20시 05분").
-- **첫 실전 세트 · EP45 4차 초벌 완성 → 대표님 반응 대기**: 앞 26.6초만 새 안(0초에 spy 고르기, 문장은 3.34초로 천천히), 나머지는 3차 그대로. 영상 `videos/ep45-longform-hidden-tense/rough/ep45-rough-v4.mp4`(74.85초, 드라이브) · 상세와 확인 물음은 EP45 `BRIEF.md` 9절. 세트 편: `ep45-longform-hidden-tense` 12/28 · `ep46-shorts-after-s-tense` 12/30 · `ep47-shorts-after-stress-tense` 1/2. 판정 기준은 사후 변경 금지(`knowledge/decisions/2026-12-18-first-brand-set-judge-criteria.md`) (`2026-12-18.md` "밤 · EP45 4차 초벌").
+- **첫 실전 세트 · EP45 4차 초벌로 훅 확정**: 앞 26.6초만 새 안(0초에 spy 고르기, 문장은 3.34초로 천천히), 나머지는 3차 그대로. 영상 `videos/ep45-longform-hidden-tense/rough/ep45-rough-v4.mp4`(74.85초, 드라이브) · 상세와 대표님 반응은 EP45 `BRIEF.md` 9절. 세트 편: `ep45-longform-hidden-tense` 12/28 · `ep46-shorts-after-s-tense` 12/30 · `ep47-shorts-after-stress-tense` 1/2. 판정 기준은 사후 변경 금지(`knowledge/decisions/2026-12-18-first-brand-set-judge-criteria.md`) (`2026-12-18.md` "밤 · EP45 4차 초벌").
 - **교차 검사 5건 마감 · 4건 16시 대기**: 12/18 마감 완료 — `loop-catchup`(`5b6b46c5`) · `motion-storyboard-bundle32` · `brand-v1-long-shorts-bundle3` · `token-save-2-light-review`(지적 0) · `brand-v1-aistudio-tools`(지적 2건 수리 `7e424118`). 남은 4건(`test-temp-sandbox` → `brand-v1-diet-bundle2` → `motion-tone-verbs-bundles12` → `token-save-2-5-ai-usage`)은 아직 안 돌림(클로드 한도는 풀림) (`2026-12-18.md` "15시 10분").
 - **새벽 루프 따라 돌리기(`5b6b46c5`)**: 놓친 날 담당 PC 첫 대화에서 뒤에서 1회 실행·겹쳐 돌기 막기 반영 및 마감(`done`). 집 PC 실전 확인 대기(`test-20261217-3`·`bug-20261217-6`).
 - **예약·7일 정산**: EP36 롱폼(조회 42·노출 1,164·CTR 1.03%·포장 개선 우선)·EP33 쇼츠(조회 1,280·계속 시청함 41.63%) 12/18 정산 완료(`fc9d3b18`). 예약 EP39(`YapJ3UDPz3Q`, 12/19)·EP40(`qh9CecnBP7U`, 12/22). 다음 7일 정산 대기 EP34(12/19)·EP38(12/24)·EP35(12/25) (`knowledge/now.md`).
@@ -26,7 +26,7 @@
 - **12/10 커밋 차단·계절 우선·경쟁 4단계**: `commit-guard.mjs` HEAD+staged·import 누락·미커밋 코드 차단, `tech-run.mjs` 네이버 1.15배+ 계절 상승 자동 우선, `next-episode-input.md` 경쟁 4단계 원리 직결(내부 추천·커뮤니티 개편 보류) (`2026-12-10.md` "추가 완료"·"낮~저녁 마무리").
 
 ## 다음 할 일
-1. **EP45 4차 초벌 반응 받기**: 묻는 것은 둘 — 첫 5초에 계속 보고 싶었나 · 느린 문장에서 몇 낱말이나 들렸나. 훅이 정해지면 나머지 대본을 글로 → 끝까지 이은 전체 초벌 한 번 → 짚은 장면만 고침 → 제목·썸네일 → v4 시트 3장 → 백지 눈(EP45 `BRIEF.md` 10절). 초벌 채널 목소리는 매번 여쭙는다(계속 써도 되는지 답 대기).
+1. **EP45 나머지 대본을 글로 쓰기**(훅은 12/18 밤 확정): S 없는 자리 people → 남은 테이프 → 원래 빠르기로 문장 다시 듣기 → water. 앞의 "덮으면 놓칩니다"는 세어 보게 하는 말로 바꾼다(EP45 `BRIEF.md` 9·10절). 대표님 확인 → 끝까지 이은 전체 초벌 한 번(채널 목소리는 그때 여쭙는다) → 짚은 장면만 고침 → 제목·썸네일 → v4 시트 3장 → 백지 눈.
 2. **남은 교차 검사 4건 위험 순(클로드 주간 13%라 지금 가능)**: `node scripts/review-run.mjs`로 `2026-12-18-test-temp-sandbox.md` → `2026-12-17-brand-v1-diet-bundle2.md` → `2026-12-17-motion-tone-verbs-bundles12.md` → `2026-12-17-token-save-2-5-ai-usage.md` → 대조·done. 12/24 `npm run ai-usage` 전후 비교(`test-20261217-2`).
 3. **12/19 아침 점검**: EP33 자동 정산 유입 확인, EP39(12/19 20시) 공개 직후 관련 동영상 EP36 자동 연결 확인(`test-20261217-4`), 집 PC 새벽 루프 따라 돌리기 실전 확인(`test-20261217-3`·`bug-20261217-6`).
 4. **기한 지난 실전 시험 확인**: 12/16 가전 글 실화면(`test-20261213-2`), 블로그 광고 6단위·영어 노출 0(`test-20261213-1`·`bug-20261212-6`), 영어 ep38/ep36 이어 읽기(`feature-20261213-1`). PC 공유 7묶음·3분할 안건은 연결 지도 논의 과정(`2026-12-18-plan-pc-sync-gaps-and-3way-split`) 등록 완료(여유 시 착수).

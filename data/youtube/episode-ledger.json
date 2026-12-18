@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-17T12:08:01.658Z",
+  "generatedAt": "2026-12-18T03:07:16.827Z",
   "note": "공개한 영상 한 편 = 한 줄. 넣은 재료(비교 시트·기획 근거·디자인 서랍), 공개 후 7일 결과, 공식 4축 단계별 진단(롱폼: 노출·클릭률·시청비율·구독 / 쇼츠: 조회·초반 훅·시청비율·구독)과 구 기획 분리 꼬리표를 기록한다. 찾을 수 없는 칸은 \"기록 없음\"이고 짐작으로 채우지 않는다. 매일 새벽 루프가 만든다(손으로 고치지 않는다).",
   "stageBaselines": {
     "LONGFORM": {
-      "sampleN": 11,
+      "sampleN": 12,
       "minSample": 10,
-      "views7d": 22,
-      "impressions7d": 294,
-      "ctr7d": 2.8,
+      "views7d": 24,
+      "impressions7d": 363.5,
+      "ctr7d": 2.1,
       "stayedPct": null,
-      "retention": 18.4,
+      "retention": 19.2,
       "retentionLabel": "평균 시청비율(%)"
     },
     "SHORTS": {
@@ -24,8 +24,8 @@
     }
   },
   "ingredientComparison": {
-    "totalReady": 94,
-    "newWorkflowComparable": 3,
+    "totalReady": 95,
+    "newWorkflowComparable": 4,
     "legacyExcluded": 90,
     "lowSampleExcluded": 1,
     "entries": [
@@ -36,6 +36,18 @@
         "good": 1,
         "partial": 0,
         "neutral": 1,
+        "review": 0,
+        "total": 2,
+        "confidence": "가설",
+        "action": "표본 누적 중"
+      },
+      {
+        "format": "LONGFORM",
+        "key": "vars:tested",
+        "label": "명시적 시험 변수 적용",
+        "good": 1,
+        "partial": 1,
+        "neutral": 0,
         "review": 0,
         "total": 2,
         "confidence": "가설",
@@ -69,18 +81,6 @@
         "format": "LONGFORM",
         "key": "title:number",
         "label": "숫자 포함 제목",
-        "good": 1,
-        "partial": 0,
-        "neutral": 0,
-        "review": 0,
-        "total": 1,
-        "confidence": "가설",
-        "action": "표본 누적 중"
-      },
-      {
-        "format": "LONGFORM",
-        "key": "vars:tested",
-        "label": "명시적 시험 변수 적용",
         "good": 1,
         "partial": 0,
         "neutral": 0,
@@ -2472,7 +2472,7 @@
         "confidence": "구 기획(참고)",
         "stages": {
           "impressions": "아래",
-          "ctr": "보통",
+          "ctr": "위",
           "retention": "위",
           "subs": "0명"
         }
@@ -2538,7 +2538,7 @@
         "confidence": "방향만(소표본)",
         "stages": {
           "impressions": "아래",
-          "ctr": "아래",
+          "ctr": "보통",
           "retention": "위",
           "subs": "0명"
         }
@@ -3413,7 +3413,7 @@
         "stages": {
           "impressions": "아래",
           "ctr": "아래",
-          "retention": "위",
+          "retention": "보통",
           "subs": "0명"
         }
       }
@@ -5013,7 +5013,7 @@
         "confidence": "방향만(소표본)",
         "stages": {
           "impressions": "아래",
-          "ctr": "보통",
+          "ctr": "위",
           "retention": "위",
           "subs": "0명"
         }
@@ -5469,7 +5469,7 @@
         "confidence": "방향만(소표본)",
         "stages": {
           "impressions": "아래",
-          "ctr": "아래",
+          "ctr": "보통",
           "retention": "아래",
           "subs": "0명"
         }
@@ -5528,7 +5528,7 @@
           "label": "💤 부진 (휴식)"
         },
         "disagree": false,
-        "unified": "보통"
+        "unified": "재검토"
       },
       "pair": {
         "role": "longform",
@@ -5540,13 +5540,13 @@
       "reason": "예측과 실제: 틀림 (가설) — 예측(중앙값 대비 4.0~6.5배)과 달리 7일 조회수는 11회로 LONGFORM 중앙값(6회, n=28) 대비 1.83배(상위 25% 경계), 듣기형 롱폼 3편(EP22·EP23·EP24) 중앙값(7회) 대비 1.57배에 그쳤다. 7일 노출이 294회(첫날 194회)로 LONGFORM 노출 중앙값(45회) 대비 6.53배 높았으나, 클릭률과 시청 지속 시간이 뒷받침되지 않았다.\n배수 (LONGFORM 기준선 대비, `baselines.json`):\n7일 조회수 11회: 중앙값 6회(n=28) 대비 1.83배 (노출 294회 < 1,000회 작은 표본 — 참고용 가설)",
       "legacyPlan": true,
       "diagnosis": {
-        "unifiedVerdict": "보통",
-        "bottleneck": "보통 또는 일부 지표 부족(지표별 참고)",
+        "unifiedVerdict": "재검토",
+        "bottleneck": "소재·포장·내용 전반 재검토",
         "lowSample": false,
         "legacyPlan": true,
         "confidence": "구 기획(참고)",
         "stages": {
-          "impressions": "보통",
+          "impressions": "아래",
           "ctr": "아래",
           "retention": "아래",
           "subs": "0명"
@@ -5703,7 +5703,7 @@
         "confidence": "방향만(소표본)",
         "stages": {
           "impressions": "아래",
-          "ctr": "아래",
+          "ctr": "보통",
           "retention": "위",
           "subs": "0명"
         }
@@ -6656,7 +6656,7 @@
         "confidence": "비교 가능",
         "stages": {
           "impressions": "위",
-          "ctr": "보통",
+          "ctr": "위",
           "retention": "보통",
           "subs": "반응 있음"
         }
@@ -7002,14 +7002,14 @@
         "designDrawerRefs": "기록 없음"
       },
       "results": {
-        "ready": false,
-        "views7d": null,
-        "impressions7d": null,
-        "ctr7d": null,
-        "avgViewSec": null,
-        "avgViewPct": null,
+        "ready": true,
+        "views7d": 42,
+        "impressions7d": 1164,
+        "ctr7d": 1.03,
+        "avgViewSec": 97,
+        "avgViewPct": 25.7,
         "stayedPct": null,
-        "subs7d": null
+        "subs7d": 0
       },
       "verdicts": {
         "planning": {
@@ -7019,7 +7019,7 @@
         },
         "twoAxis": "기록 없음",
         "disagree": false,
-        "unified": "집계 전"
+        "unified": "일부 막힘"
       },
       "pair": {
         "role": "longform",
@@ -7032,12 +7032,17 @@
       "reason": "기록 없음",
       "legacyPlan": false,
       "diagnosis": {
-        "unifiedVerdict": "집계 전",
-        "bottleneck": "7일 성적 집계 전",
-        "lowSample": true,
+        "unifiedVerdict": "일부 막힘",
+        "bottleneck": "내용은 붙잡음 → 제목·썸네일(포장) 개선 우선",
+        "lowSample": false,
         "legacyPlan": false,
-        "confidence": "집계 전",
-        "stages": null
+        "confidence": "비교 가능",
+        "stages": {
+          "impressions": "위",
+          "ctr": "아래",
+          "retention": "위",
+          "subs": "0명"
+        }
       }
     },
     {

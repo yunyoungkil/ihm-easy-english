@@ -2216,10 +2216,10 @@
       }
     },
     "UDwLERu-Tu8": {
-      "fetchedAt": "2026-12-02T16:18:52.208Z",
+      "fetchedAt": "2026-12-18T03:02:14.742Z",
       "startDate": "2026-06-21",
-      "endDate": "2026-12-01",
-      "views": 33,
+      "endDate": "2026-12-17",
+      "views": 35,
       "averageViewPercentage": 6.14,
       "averageViewDuration": 45,
       "subscribersGained": 1,
@@ -2231,6 +2231,15 @@
         "averageViewDuration": 38,
         "subscribersGained": 1,
         "estimatedMinutesWatched": 11
+      },
+      "first28d": {
+        "startDate": "2026-11-16",
+        "endDate": "2026-12-13",
+        "fetchedAt": "2026-12-18T03:02:14.742Z",
+        "views": 35,
+        "averageViewDuration": 45,
+        "subscribersGained": 1,
+        "estimatedMinutesWatched": 15
       }
     },
     "Ng6amm9qFrI": {
@@ -2378,13 +2387,13 @@
       }
     },
     "0YdM-5SACVw": {
-      "fetchedAt": "2026-12-01T16:13:41.367Z",
+      "fetchedAt": "2026-12-18T03:02:14.742Z",
       "startDate": "2026-06-21",
-      "endDate": "2026-11-30",
-      "views": 0,
-      "averageViewPercentage": 0,
-      "averageViewDuration": 0,
-      "subscribersGained": 0,
+      "endDate": "2026-12-17",
+      "views": 122,
+      "averageViewPercentage": 20.06,
+      "averageViewDuration": 363,
+      "subscribersGained": 1,
       "first7d": {
         "startDate": "2026-11-30",
         "endDate": "2026-12-06",
@@ -2396,12 +2405,12 @@
       }
     },
     "AkDKw4o_C58": {
-      "fetchedAt": "2026-12-02T16:18:52.208Z",
+      "fetchedAt": "2026-12-18T03:02:14.742Z",
       "startDate": "2026-06-21",
-      "endDate": "2026-12-01",
-      "views": 0,
-      "averageViewPercentage": 0,
-      "averageViewDuration": 0,
+      "endDate": "2026-12-17",
+      "views": 22,
+      "averageViewPercentage": 101.83,
+      "averageViewDuration": 41,
       "subscribersGained": 0,
       "first7d": {
         "startDate": "2026-12-01",
@@ -2438,7 +2447,16 @@
       "views": 1,
       "averageViewPercentage": 2.57,
       "averageViewDuration": 9,
-      "subscribersGained": 0
+      "subscribersGained": 0,
+      "first7d": {
+        "startDate": "2026-12-07",
+        "endDate": "2026-12-13",
+        "fetchedAt": "2026-12-18T03:02:14.742Z",
+        "views": 42,
+        "averageViewDuration": 97,
+        "subscribersGained": 0,
+        "estimatedMinutesWatched": 30
+      }
     },
     "fVY5BNQ7Ciw": {
       "fetchedAt": "2026-12-09T16:01:03.920Z",
@@ -2466,7 +2484,16 @@
       "averageViewPercentage": 0,
       "averageViewDuration": 0,
       "subscribersGained": 0
+    },
+    "4lKoVEXlm78": {
+      "fetchedAt": "2026-12-18T03:02:14.742Z",
+      "startDate": "2026-06-21",
+      "endDate": "2026-12-17",
+      "views": 1354,
+      "averageViewPercentage": 61.53999999999999,
+      "averageViewDuration": 27,
+      "subscribersGained": 1
     }
   },
-  "updatedAt": "2026-12-15T16:06:51.398Z"
+  "updatedAt": "2026-12-18T03:02:14.742Z"
 }

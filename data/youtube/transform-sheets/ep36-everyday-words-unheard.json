@@ -3,7 +3,7 @@
   "episodeId": "ep36-everyday-words-unheard",
   "sourceVideoId": "4cBa8D9P96I",
   "createdAt": "2026-11-24",
-  "status": "approved",
+  "status": "published",
   "format": "LONGFORM",
   "topic": "한국에서 매일 쓰는데 원어민이 말하면 못 알아듣는 영어 일곱 단어 심층 해부 — 초콜릿·카메라·컴퍼터블·스테이크·알레르기·비타민·뷔페 (+ 자막 OFF Before/After 귀 증명)",
   "audienceBridge": "초콜릿·카메라·스테이크·알레르기·비타민·뷔페처럼 한국에서 매일 듣는 단어 일곱 개 + '눈으로 보면 다 아는데 왜 원어민이 말하면 외계어처럼 들릴까?'라는 단 한 개의 빈틈",
@@ -60,6 +60,110 @@
         "title:3",
         "thumb:C",
         "row:flow"
+      ],
+      "evidenceLog": [
+        {
+          "date": "2026-12-18",
+          "videoId": "d9ywtP-2i2U",
+          "metric": "views7d",
+          "value": 42,
+          "views": 42,
+          "lowSample": true,
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 6,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 112,
+          "promoteAbove": 192,
+          "variables": [
+            "보면서 배우는 롱폼(약 7분 24초) — 핵심 7단어 심층 해부(통대본 선작성 + 독립 비평가 13건 검수 입말) + 자막 OFF Before/After 블라인드 귀 증명",
+            "엔딩 '멈춰서 보는 7단어 한 장 요약표(치트시트)' + 담백한 자율 질문 마무리"
+          ]
+        },
+        {
+          "date": "2026-12-18",
+          "videoId": "d9ywtP-2i2U",
+          "metric": "watchSeconds7d",
+          "value": 97,
+          "views": 42,
+          "lowSample": true,
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 53,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 333,
+          "promoteAbove": 555,
+          "variables": [
+            "보면서 배우는 롱폼(약 7분 24초) — 핵심 7단어 심층 해부(통대본 선작성 + 독립 비평가 13건 검수 입말) + 자막 OFF Before/After 블라인드 귀 증명",
+            "엔딩 '멈춰서 보는 7단어 한 장 요약표(치트시트)' + 담백한 자율 질문 마무리"
+          ]
+        },
+        {
+          "date": "2026-12-18",
+          "videoId": "d9ywtP-2i2U",
+          "metric": "subs7d",
+          "value": 0,
+          "views": 42,
+          "lowSample": true,
+          "result": "평소 수준",
+          "usual": 0,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 1,
+          "promoteAbove": 1,
+          "variables": [
+            "보면서 배우는 롱폼(약 7분 24초) — 핵심 7단어 심층 해부(통대본 선작성 + 독립 비평가 13건 검수 입말) + 자막 OFF Before/After 블라인드 귀 증명",
+            "엔딩 '멈춰서 보는 7단어 한 장 요약표(치트시트)' + 담백한 자율 질문 마무리"
+          ]
+        },
+        {
+          "date": "2026-12-18",
+          "videoId": "d9ywtP-2i2U",
+          "metric": "impressions7d",
+          "value": 1164,
+          "views": 1164,
+          "lowSample": false,
+          "abTest": "running",
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 26,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 위, 편차 안(갱신 아님)",
+          "baseline": 701,
+          "promoteAbove": 2441.4137931034484,
+          "variables": [
+            "보면서 배우는 롱폼(약 7분 24초) — 핵심 7단어 심층 해부(통대본 선작성 + 독립 비평가 13건 검수 입말) + 자막 OFF Before/After 블라인드 귀 증명",
+            "엔딩 '멈춰서 보는 7단어 한 장 요약표(치트시트)' + 담백한 자율 질문 마무리"
+          ]
+        },
+        {
+          "date": "2026-12-18",
+          "videoId": "d9ywtP-2i2U",
+          "metric": "ctr7d",
+          "value": 1.03,
+          "views": 1164,
+          "lowSample": false,
+          "abTest": "running",
+          "result": "평소보다 확실히 낮음 (신뢰 하향 기록)",
+          "usual": 2.37,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": "클릭 1번 = 0.09%p",
+          "baselineResult": "기준선 이하",
+          "baseline": 6.43,
+          "promoteAbove": 10.94468085106383,
+          "variables": [
+            "보면서 배우는 롱폼(약 7분 24초) — 핵심 7단어 심층 해부(통대본 선작성 + 독립 비평가 13건 검수 입말) + 자막 OFF Before/After 블라인드 귀 증명",
+            "엔딩 '멈춰서 보는 7단어 한 장 요약표(치트시트)' + 담백한 자율 질문 마무리"
+          ]
+        }
       ]
     },
     {
@@ -74,6 +178,110 @@
         "cut:3",
         "title:2",
         "thumb:A"
+      ],
+      "evidenceLog": [
+        {
+          "date": "2026-12-18",
+          "videoId": "d9ywtP-2i2U",
+          "metric": "views7d",
+          "value": 42,
+          "views": 42,
+          "lowSample": true,
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 6,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 112,
+          "promoteAbove": 192,
+          "variables": [
+            "보면서 배우는 롱폼(약 7분 24초) — 핵심 7단어 심층 해부(통대본 선작성 + 독립 비평가 13건 검수 입말) + 자막 OFF Before/After 블라인드 귀 증명",
+            "엔딩 '멈춰서 보는 7단어 한 장 요약표(치트시트)' + 담백한 자율 질문 마무리"
+          ]
+        },
+        {
+          "date": "2026-12-18",
+          "videoId": "d9ywtP-2i2U",
+          "metric": "watchSeconds7d",
+          "value": 97,
+          "views": 42,
+          "lowSample": true,
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 53,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 333,
+          "promoteAbove": 555,
+          "variables": [
+            "보면서 배우는 롱폼(약 7분 24초) — 핵심 7단어 심층 해부(통대본 선작성 + 독립 비평가 13건 검수 입말) + 자막 OFF Before/After 블라인드 귀 증명",
+            "엔딩 '멈춰서 보는 7단어 한 장 요약표(치트시트)' + 담백한 자율 질문 마무리"
+          ]
+        },
+        {
+          "date": "2026-12-18",
+          "videoId": "d9ywtP-2i2U",
+          "metric": "subs7d",
+          "value": 0,
+          "views": 42,
+          "lowSample": true,
+          "result": "평소 수준",
+          "usual": 0,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 1,
+          "promoteAbove": 1,
+          "variables": [
+            "보면서 배우는 롱폼(약 7분 24초) — 핵심 7단어 심층 해부(통대본 선작성 + 독립 비평가 13건 검수 입말) + 자막 OFF Before/After 블라인드 귀 증명",
+            "엔딩 '멈춰서 보는 7단어 한 장 요약표(치트시트)' + 담백한 자율 질문 마무리"
+          ]
+        },
+        {
+          "date": "2026-12-18",
+          "videoId": "d9ywtP-2i2U",
+          "metric": "impressions7d",
+          "value": 1164,
+          "views": 1164,
+          "lowSample": false,
+          "abTest": "running",
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 26,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 위, 편차 안(갱신 아님)",
+          "baseline": 701,
+          "promoteAbove": 2441.4137931034484,
+          "variables": [
+            "보면서 배우는 롱폼(약 7분 24초) — 핵심 7단어 심층 해부(통대본 선작성 + 독립 비평가 13건 검수 입말) + 자막 OFF Before/After 블라인드 귀 증명",
+            "엔딩 '멈춰서 보는 7단어 한 장 요약표(치트시트)' + 담백한 자율 질문 마무리"
+          ]
+        },
+        {
+          "date": "2026-12-18",
+          "videoId": "d9ywtP-2i2U",
+          "metric": "ctr7d",
+          "value": 1.03,
+          "views": 1164,
+          "lowSample": false,
+          "abTest": "running",
+          "result": "평소보다 확실히 낮음 (신뢰 하향 기록)",
+          "usual": 2.37,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": "클릭 1번 = 0.09%p",
+          "baselineResult": "기준선 이하",
+          "baseline": 6.43,
+          "promoteAbove": 10.94468085106383,
+          "variables": [
+            "보면서 배우는 롱폼(약 7분 24초) — 핵심 7단어 심층 해부(통대본 선작성 + 독립 비평가 13건 검수 입말) + 자막 OFF Before/After 블라인드 귀 증명",
+            "엔딩 '멈춰서 보는 7단어 한 장 요약표(치트시트)' + 담백한 자율 질문 마무리"
+          ]
+        }
       ]
     },
     {
@@ -86,6 +294,110 @@
         "cut:8",
         "cut:9",
         "title:1"
+      ],
+      "evidenceLog": [
+        {
+          "date": "2026-12-18",
+          "videoId": "d9ywtP-2i2U",
+          "metric": "views7d",
+          "value": 42,
+          "views": 42,
+          "lowSample": true,
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 6,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 112,
+          "promoteAbove": 192,
+          "variables": [
+            "보면서 배우는 롱폼(약 7분 24초) — 핵심 7단어 심층 해부(통대본 선작성 + 독립 비평가 13건 검수 입말) + 자막 OFF Before/After 블라인드 귀 증명",
+            "엔딩 '멈춰서 보는 7단어 한 장 요약표(치트시트)' + 담백한 자율 질문 마무리"
+          ]
+        },
+        {
+          "date": "2026-12-18",
+          "videoId": "d9ywtP-2i2U",
+          "metric": "watchSeconds7d",
+          "value": 97,
+          "views": 42,
+          "lowSample": true,
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 53,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 333,
+          "promoteAbove": 555,
+          "variables": [
+            "보면서 배우는 롱폼(약 7분 24초) — 핵심 7단어 심층 해부(통대본 선작성 + 독립 비평가 13건 검수 입말) + 자막 OFF Before/After 블라인드 귀 증명",
+            "엔딩 '멈춰서 보는 7단어 한 장 요약표(치트시트)' + 담백한 자율 질문 마무리"
+          ]
+        },
+        {
+          "date": "2026-12-18",
+          "videoId": "d9ywtP-2i2U",
+          "metric": "subs7d",
+          "value": 0,
+          "views": 42,
+          "lowSample": true,
+          "result": "평소 수준",
+          "usual": 0,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 1,
+          "promoteAbove": 1,
+          "variables": [
+            "보면서 배우는 롱폼(약 7분 24초) — 핵심 7단어 심층 해부(통대본 선작성 + 독립 비평가 13건 검수 입말) + 자막 OFF Before/After 블라인드 귀 증명",
+            "엔딩 '멈춰서 보는 7단어 한 장 요약표(치트시트)' + 담백한 자율 질문 마무리"
+          ]
+        },
+        {
+          "date": "2026-12-18",
+          "videoId": "d9ywtP-2i2U",
+          "metric": "impressions7d",
+          "value": 1164,
+          "views": 1164,
+          "lowSample": false,
+          "abTest": "running",
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 26,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 위, 편차 안(갱신 아님)",
+          "baseline": 701,
+          "promoteAbove": 2441.4137931034484,
+          "variables": [
+            "보면서 배우는 롱폼(약 7분 24초) — 핵심 7단어 심층 해부(통대본 선작성 + 독립 비평가 13건 검수 입말) + 자막 OFF Before/After 블라인드 귀 증명",
+            "엔딩 '멈춰서 보는 7단어 한 장 요약표(치트시트)' + 담백한 자율 질문 마무리"
+          ]
+        },
+        {
+          "date": "2026-12-18",
+          "videoId": "d9ywtP-2i2U",
+          "metric": "ctr7d",
+          "value": 1.03,
+          "views": 1164,
+          "lowSample": false,
+          "abTest": "running",
+          "result": "평소보다 확실히 낮음 (신뢰 하향 기록)",
+          "usual": 2.37,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": "클릭 1번 = 0.09%p",
+          "baselineResult": "기준선 이하",
+          "baseline": 6.43,
+          "promoteAbove": 10.94468085106383,
+          "variables": [
+            "보면서 배우는 롱폼(약 7분 24초) — 핵심 7단어 심층 해부(통대본 선작성 + 독립 비평가 13건 검수 입말) + 자막 OFF Before/After 블라인드 귀 증명",
+            "엔딩 '멈춰서 보는 7단어 한 장 요약표(치트시트)' + 담백한 자율 질문 마무리"
+          ]
+        }
       ]
     },
     {
@@ -98,6 +410,110 @@
         "cut:1",
         "cut:8",
         "thumb:C"
+      ],
+      "evidenceLog": [
+        {
+          "date": "2026-12-18",
+          "videoId": "d9ywtP-2i2U",
+          "metric": "views7d",
+          "value": 42,
+          "views": 42,
+          "lowSample": true,
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 6,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 112,
+          "promoteAbove": 192,
+          "variables": [
+            "보면서 배우는 롱폼(약 7분 24초) — 핵심 7단어 심층 해부(통대본 선작성 + 독립 비평가 13건 검수 입말) + 자막 OFF Before/After 블라인드 귀 증명",
+            "엔딩 '멈춰서 보는 7단어 한 장 요약표(치트시트)' + 담백한 자율 질문 마무리"
+          ]
+        },
+        {
+          "date": "2026-12-18",
+          "videoId": "d9ywtP-2i2U",
+          "metric": "watchSeconds7d",
+          "value": 97,
+          "views": 42,
+          "lowSample": true,
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 53,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 333,
+          "promoteAbove": 555,
+          "variables": [
+            "보면서 배우는 롱폼(약 7분 24초) — 핵심 7단어 심층 해부(통대본 선작성 + 독립 비평가 13건 검수 입말) + 자막 OFF Before/After 블라인드 귀 증명",
+            "엔딩 '멈춰서 보는 7단어 한 장 요약표(치트시트)' + 담백한 자율 질문 마무리"
+          ]
+        },
+        {
+          "date": "2026-12-18",
+          "videoId": "d9ywtP-2i2U",
+          "metric": "subs7d",
+          "value": 0,
+          "views": 42,
+          "lowSample": true,
+          "result": "평소 수준",
+          "usual": 0,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 1,
+          "promoteAbove": 1,
+          "variables": [
+            "보면서 배우는 롱폼(약 7분 24초) — 핵심 7단어 심층 해부(통대본 선작성 + 독립 비평가 13건 검수 입말) + 자막 OFF Before/After 블라인드 귀 증명",
+            "엔딩 '멈춰서 보는 7단어 한 장 요약표(치트시트)' + 담백한 자율 질문 마무리"
+          ]
+        },
+        {
+          "date": "2026-12-18",
+          "videoId": "d9ywtP-2i2U",
+          "metric": "impressions7d",
+          "value": 1164,
+          "views": 1164,
+          "lowSample": false,
+          "abTest": "running",
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 26,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 위, 편차 안(갱신 아님)",
+          "baseline": 701,
+          "promoteAbove": 2441.4137931034484,
+          "variables": [
+            "보면서 배우는 롱폼(약 7분 24초) — 핵심 7단어 심층 해부(통대본 선작성 + 독립 비평가 13건 검수 입말) + 자막 OFF Before/After 블라인드 귀 증명",
+            "엔딩 '멈춰서 보는 7단어 한 장 요약표(치트시트)' + 담백한 자율 질문 마무리"
+          ]
+        },
+        {
+          "date": "2026-12-18",
+          "videoId": "d9ywtP-2i2U",
+          "metric": "ctr7d",
+          "value": 1.03,
+          "views": 1164,
+          "lowSample": false,
+          "abTest": "running",
+          "result": "평소보다 확실히 낮음 (신뢰 하향 기록)",
+          "usual": 2.37,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": "클릭 1번 = 0.09%p",
+          "baselineResult": "기준선 이하",
+          "baseline": 6.43,
+          "promoteAbove": 10.94468085106383,
+          "variables": [
+            "보면서 배우는 롱폼(약 7분 24초) — 핵심 7단어 심층 해부(통대본 선작성 + 독립 비평가 13건 검수 입말) + 자막 OFF Before/After 블라인드 귀 증명",
+            "엔딩 '멈춰서 보는 7단어 한 장 요약표(치트시트)' + 담백한 자율 질문 마무리"
+          ]
+        }
       ]
     },
     {
@@ -110,6 +526,110 @@
         "cut:4",
         "cut:7",
         "thumb:B"
+      ],
+      "evidenceLog": [
+        {
+          "date": "2026-12-18",
+          "videoId": "d9ywtP-2i2U",
+          "metric": "views7d",
+          "value": 42,
+          "views": 42,
+          "lowSample": true,
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 6,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 112,
+          "promoteAbove": 192,
+          "variables": [
+            "보면서 배우는 롱폼(약 7분 24초) — 핵심 7단어 심층 해부(통대본 선작성 + 독립 비평가 13건 검수 입말) + 자막 OFF Before/After 블라인드 귀 증명",
+            "엔딩 '멈춰서 보는 7단어 한 장 요약표(치트시트)' + 담백한 자율 질문 마무리"
+          ]
+        },
+        {
+          "date": "2026-12-18",
+          "videoId": "d9ywtP-2i2U",
+          "metric": "watchSeconds7d",
+          "value": 97,
+          "views": 42,
+          "lowSample": true,
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 53,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 333,
+          "promoteAbove": 555,
+          "variables": [
+            "보면서 배우는 롱폼(약 7분 24초) — 핵심 7단어 심층 해부(통대본 선작성 + 독립 비평가 13건 검수 입말) + 자막 OFF Before/After 블라인드 귀 증명",
+            "엔딩 '멈춰서 보는 7단어 한 장 요약표(치트시트)' + 담백한 자율 질문 마무리"
+          ]
+        },
+        {
+          "date": "2026-12-18",
+          "videoId": "d9ywtP-2i2U",
+          "metric": "subs7d",
+          "value": 0,
+          "views": 42,
+          "lowSample": true,
+          "result": "평소 수준",
+          "usual": 0,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 1,
+          "promoteAbove": 1,
+          "variables": [
+            "보면서 배우는 롱폼(약 7분 24초) — 핵심 7단어 심층 해부(통대본 선작성 + 독립 비평가 13건 검수 입말) + 자막 OFF Before/After 블라인드 귀 증명",
+            "엔딩 '멈춰서 보는 7단어 한 장 요약표(치트시트)' + 담백한 자율 질문 마무리"
+          ]
+        },
+        {
+          "date": "2026-12-18",
+          "videoId": "d9ywtP-2i2U",
+          "metric": "impressions7d",
+          "value": 1164,
+          "views": 1164,
+          "lowSample": false,
+          "abTest": "running",
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 26,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 위, 편차 안(갱신 아님)",
+          "baseline": 701,
+          "promoteAbove": 2441.4137931034484,
+          "variables": [
+            "보면서 배우는 롱폼(약 7분 24초) — 핵심 7단어 심층 해부(통대본 선작성 + 독립 비평가 13건 검수 입말) + 자막 OFF Before/After 블라인드 귀 증명",
+            "엔딩 '멈춰서 보는 7단어 한 장 요약표(치트시트)' + 담백한 자율 질문 마무리"
+          ]
+        },
+        {
+          "date": "2026-12-18",
+          "videoId": "d9ywtP-2i2U",
+          "metric": "ctr7d",
+          "value": 1.03,
+          "views": 1164,
+          "lowSample": false,
+          "abTest": "running",
+          "result": "평소보다 확실히 낮음 (신뢰 하향 기록)",
+          "usual": 2.37,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": "클릭 1번 = 0.09%p",
+          "baselineResult": "기준선 이하",
+          "baseline": 6.43,
+          "promoteAbove": 10.94468085106383,
+          "variables": [
+            "보면서 배우는 롱폼(약 7분 24초) — 핵심 7단어 심층 해부(통대본 선작성 + 독립 비평가 13건 검수 입말) + 자막 OFF Before/After 블라인드 귀 증명",
+            "엔딩 '멈춰서 보는 7단어 한 장 요약표(치트시트)' + 담백한 자율 질문 마무리"
+          ]
+        }
       ]
     }
   ],
@@ -630,5 +1150,105 @@
   "titlePicks": [
     "평생 초콜릿·비타민이라 읽었는데… 원어민 영어 발음은 아예 딴 단어"
   ],
-  "approvedAt": "2026-11-24T11:59:12.096Z"
+  "approvedAt": "2026-11-24T11:59:12.096Z",
+  "results": [
+    {
+      "videoId": "d9ywtP-2i2U",
+      "settledAt": "2026-12-18T03:05:16.333Z",
+      "format": "LONGFORM",
+      "summary": "갱신 기준을 넘은 지표 없음 · 좋은 점 후보 지표: 공개 7일 조회수, 공개 7일 평균 시청 시간, 공개 7일 썸네일 노출수",
+      "flags": [
+        "A/B 테스트가 걸린 영상: 노출수·클릭률은 시안이 섞인 값(어느 제목·썸네일 덕인지 가릴 수 없다)"
+      ],
+      "studioNote": null,
+      "abTest": "running",
+      "variables": [
+        "보면서 배우는 롱폼(약 7분 24초) — 핵심 7단어 심층 해부(통대본 선작성 + 독립 비평가 13건 검수 입말) + 자막 OFF Before/After 블라인드 귀 증명",
+        "엔딩 '멈춰서 보는 7단어 한 장 요약표(치트시트)' + 담백한 자율 질문 마무리"
+      ],
+      "views7d": 42,
+      "lowSample": true,
+      "usualRule": {
+        "goodRatio": 1.5,
+        "lowRatio": 0.5
+      },
+      "metrics": {
+        "views7d": {
+          "value": 42,
+          "status": "기준선 이하",
+          "baseline": 112,
+          "promoteAbove": 192,
+          "usual": {
+            "value": 6,
+            "n": 10,
+            "lengthAdjusted": true
+          },
+          "usualStatus": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usualNote": null
+        },
+        "watchSeconds7d": {
+          "value": 97,
+          "status": "기준선 이하",
+          "baseline": 333,
+          "promoteAbove": 555,
+          "usual": {
+            "value": 53,
+            "n": 10,
+            "lengthAdjusted": true
+          },
+          "usualStatus": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usualNote": null
+        },
+        "subs7d": {
+          "value": 0,
+          "status": "기준선 이하",
+          "baseline": 1,
+          "promoteAbove": 1,
+          "usual": {
+            "value": 0,
+            "n": 10,
+            "lengthAdjusted": true
+          },
+          "usualStatus": "평소 수준",
+          "usualNote": null
+        },
+        "impressions7d": {
+          "value": 1164,
+          "status": "기준선 위, 편차 안(갱신 아님)",
+          "baseline": 701,
+          "promoteAbove": 2441.4137931034484,
+          "usual": {
+            "value": 26,
+            "n": 10,
+            "lengthAdjusted": true
+          },
+          "usualStatus": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usualNote": null
+        },
+        "ctr7d": {
+          "value": 1.03,
+          "status": "기준선 이하",
+          "baseline": 6.43,
+          "promoteAbove": 10.94468085106383,
+          "usual": {
+            "value": 2.37,
+            "n": 10,
+            "lengthAdjusted": true,
+            "pooled": true
+          },
+          "usualStatus": "평소보다 확실히 낮음 (신뢰 하향 기록)",
+          "usualNote": "클릭 1번 = 0.09%p"
+        }
+      }
+    }
+  ],
+  "borrowed": [],
+  "publishedVideoId": "d9ywtP-2i2U",
+  "outcome": {
+    "views7d": 42,
+    "watchSeconds7d": 97,
+    "subs7d": 0,
+    "impressions7d": 1164,
+    "ctr7d": 1.03
+  }
 }

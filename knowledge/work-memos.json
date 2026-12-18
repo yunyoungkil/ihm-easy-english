@@ -4851,14 +4851,20 @@
       "status": "open",
       "doneAt": null,
       "evidence": null,
-      "route": "now",
+      "route": "discussion",
       "comments": [
         {
           "text": "어떻게: pc-sync.mjs 동기화 목록에 output/research 한 줄(mediaOnly:false) 추가. 얼마나: 코드 1줄+시험 1개, 15~40분(짐작). 왜 now: 두 PC 같은 근거 원칙이고 작음 — 두 AI 동시 커밋 빈틈 2건(bug-20261215-7) 길 안내에 함께 묶어 시험 한 번에.",
           "by": "AI",
           "at": "2026-12-16T11:17:58+09:00"
+        },
+        {
+          "text": "두 PC 공유 누락·3분할 구조 논의(2026-12-18-plan-pc-sync-gaps-and-3way-split) 묶음 1-2에 포함했습니다. 지금 작업이 끝난 뒤 여유 있을 때 묶음 1부터 순서대로 처리합니다(급하면 묶음 1-2만 먼저 떼어 바로 반영 가능).",
+          "by": "AI",
+          "at": "2026-12-18T15:30:23+09:00"
         }
-      ]
+      ],
+      "movedTo": "2026-12-18-plan-pc-sync-gaps-and-3way-split"
     },
     {
       "id": "bug-20261216-2",

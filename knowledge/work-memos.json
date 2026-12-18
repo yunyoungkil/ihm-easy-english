@@ -5527,6 +5527,31 @@
           "at": "2026-12-18T13:37:47+09:00"
         }
       ]
+    },
+    {
+      "id": "bug-20261218-3",
+      "kind": "bug",
+      "title": "다음 기획 요약표 롱폼 수요 소재에 고배수 경쟁 영상 제목이 0건으로 빠짐",
+      "detail": "scripts/next-episode-input.mjs 1140줄에서 형식 구분 없이 전체 배수 상위 3개(전부 쇼츠: 3860배·2375배·1155배)만 자른 뒤, 2330줄에서 롱폼만 걸러 내어 롱폼 고배수 제목이 0건으로 누락됨.",
+      "stageIds": [
+        "Y2"
+      ],
+      "createdAt": "2026-12-18T17:11:39+09:00",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "discussion",
+      "comments": [
+        {
+          "text": "기획 데이터 선별 방식 논의(2026-12-18-plan-viewer-first-content-8-pillars)와 함께 형식별 상위 선별 및 단순 배수 순위 편향 개선으로 묶어 고치는 것이 깔끔함. 예상 15~30분.",
+          "by": "AI",
+          "at": "2026-12-18T17:11:39+09:00"
+        }
+      ],
+      "movedTo": "2026-12-18-plan-viewer-first-content-8-pillars"
     }
   ],
   "todoComments": {

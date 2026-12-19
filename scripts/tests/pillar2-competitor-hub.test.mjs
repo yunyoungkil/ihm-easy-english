@@ -648,3 +648,17 @@ test('bug-20261215-19: syncAudienceNeedsFromHub는 원문 검증된 교육 영�
     rmSync(dir, {recursive: true, force: true});
   }
 });
+
+test('filterComments(bug-20261219-1): 긴 ㅋ·굿·짱 반복 뒤에 다른 글자가 붙어도 즉시 끝난다(ReDoS 방지)', () => {
+  const start = Date.now();
+  const {kept, filterStats} = filterComments([
+    {text: `${'ㅋ'.repeat(60)} so native~`, likeCount: 5, authorChannelId: 'U1'},
+    {text: `${'굿'.repeat(60)} 발음 설명 최고`, likeCount: 3, authorChannelId: 'U2'},
+    {text: `${'짱'.repeat(60)} 연음 헷갈렸는데 이해됨`, likeCount: 2, authorChannelId: 'U3'},
+    {text: `${'ㅋ'.repeat(30)}감사합니다${'굿'.repeat(10)}${'짱'.repeat(10)}`, likeCount: 1, authorChannelId: 'U4'},
+  ]);
+  const elapsedMs = Date.now() - start;
+  assert.ok(elapsedMs < 200, `filterComments가 느림: ${elapsedMs}ms`);
+  assert.equal(filterStats.droppedByRule.praiseOrEmoji, 1, '순수 칭찬·웃음 반복 댓글은 계속 걸러야 한다');
+  assert.equal(kept.length, 3, '반복 뒤에 내용이 있는 댓글 3건은 보존해야 한다');
+});

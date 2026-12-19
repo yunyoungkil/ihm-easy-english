@@ -5674,9 +5674,9 @@
       "pc": "DESKTOP-GPI3LM1",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-19T21:38:18+09:00",
+      "evidence": "실행 중 먹통 서버(PID 27292, CPU 975초+) V8 디버거 스택 포착: pillar2-competitor-hub.mjs:449 filterComments PRAISE_ONLY_RE 중첩 수량자(굿+·짱+·[ㅋㅎㅠㅜ]+ 안의 바깥 +)가 대기 영상 DUzqrPusXCw의 'ㅋ' 47회+영문 댓글에서 지수 역추적(ReDoS) 발생. 안쪽 + 3곳 제거 및 회귀 시험 추가(60자 반복 0.23ms). 서버 재기동 후 2분 자동 분석 주기 경과 뒤에도 CPU 3.9초 정상, test-client-syntax ALL VERIFIED, 브라우저 http://localhost:3001/ 정상 열림, npm test 2150 pass 0 fail.",
       "route": "now",
       "comments": [
         {

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T13:37:50.022Z",
+  "updatedAt": "2026-12-19T14:04:18.738Z",
   "entries": {
     "1Xhbp1MlHtQ": {
       "status": "analyzed",
@@ -2226,6 +2226,16 @@
       "outlierRatio": 17,
       "adTier": "clean",
       "analyzedAt": "2026-12-19T13:37:50.022Z"
+    },
+    "OJAHBWKySAo": {
+      "status": "analyzed",
+      "format": "쇼츠",
+      "sourceTag": "조사탭-쇼츠-실적우수",
+      "studioFoldsHint": 15,
+      "matchedKeyword": "",
+      "outlierRatio": 15,
+      "adTier": "clean",
+      "analyzedAt": "2026-12-19T14:04:18.738Z"
     }
   },
   "channelDefense": {
@@ -2245,7 +2255,7 @@
           "at": "2026-11-18T11:00:35Z"
         }
       ],
-      "updatedAt": "2026-12-19T12:35:55.028Z"
+      "updatedAt": "2026-12-19T14:04:06.209Z"
     },
     "UCR8fzJ6zX3HeC2n-agUtyzg": {
       "channelId": "UCR8fzJ6zX3HeC2n-agUtyzg",
@@ -2263,7 +2273,7 @@
           "at": "2026-11-18T11:00:35Z"
         }
       ],
-      "updatedAt": "2026-12-19T12:35:55.028Z"
+      "updatedAt": "2026-12-19T14:04:06.209Z"
     },
     "UCE7K7KI2DVAUxleiclgFukA": {
       "channelId": "UCE7K7KI2DVAUxleiclgFukA",
@@ -2281,11 +2291,11 @@
           "at": "2026-11-18T11:00:35Z"
         }
       ],
-      "updatedAt": "2026-12-19T12:35:55.028Z"
+      "updatedAt": "2026-12-19T14:04:06.209Z"
     }
   },
   "outcomeFeedbackSummary": {
-    "updatedAt": "2026-12-19T12:35:55.028Z",
+    "updatedAt": "2026-12-19T14:04:06.209Z",
     "recordedCount": 31,
     "counts": {
       "record_only": 13,

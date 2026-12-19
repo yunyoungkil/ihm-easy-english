@@ -1,0 +1,277 @@
+{
+  "videoId": "OJAHBWKySAo",
+  "matchedKeyword": "",
+  "sourceTag": "조사탭-쇼츠-실적우수",
+  "analysisModels": [
+    "gemini-4-hydrogen-high"
+  ],
+  "transcriptSource": "youtube",
+  "collectedVia": [
+    "인사이트 조사탭"
+  ],
+  "studioFoldsHint": 15,
+  "format": "쇼츠",
+  "title": "만능 영어표현 \"Turn to someone\"",
+  "channelId": "UCokUZClKh1ZK0TjJgxVK5-g",
+  "channelTitle": "주아쌤_소리튠영어",
+  "publishedAt": "2026-10-27T11:00:01Z",
+  "durationSec": 60,
+  "stats": {
+    "viewCount": 438500,
+    "likeCount": 4117,
+    "commentCount": 57
+  },
+  "ratio": {
+    "ratioMethod": "peer-median-views-v2",
+    "ratioComputedAt": "2026-12-19T14:04:18.738Z",
+    "outlierRatio": 15,
+    "ratioDenominator": 20072.5,
+    "ratioPeerCount": 14,
+    "ratioStatus": "ok",
+    "ratioReason": null,
+    "ratioSource": "유튜브 스튜디오",
+    "computedRatio": 21.85
+  },
+  "adTier": "clean",
+  "filterStats": {
+    "rawCount": 26,
+    "keptCount": 16,
+    "droppedByRule": {
+      "ownerOrLink": 1,
+      "praiseOrEmoji": 0,
+      "commercialInquiry": 0,
+      "techComplaint": 0,
+      "tooShort": 9
+    }
+  },
+  "quoteVerification": {
+    "total": 40,
+    "verified": 40,
+    "dropped": 0,
+    "passRate": 100
+  },
+  "analysis": {
+    "packaging": {
+      "titleHook": {
+        "pattern": "'만능' 수식어로 범용성·고효율을 강조하고, 큰따옴표로 핵심 영어 표현(\"Turn to someone\")을 직접 노출하는 실용·호기심 결합형 훅",
+        "why": "짧은 60초 쇼츠 포맷에서 '만능'이라는 표현이 최소 노력으로 여러 상황에 활용 가능하다는 즉각적 효용감을 주며, 익숙한 동사구(\"Turn to someone\")가 '나도 바로 익힐 수 있다'는 낮은 진입 장벽과 실제 회화에서의 뜻·쓰임새에 대한 정보 격차를 동시에 자극한다.",
+        "quote": "만능 영어표현 \"Turn to someone\""
+      },
+      "descriptionPattern": {
+        "structure": "고정 전환용 템플릿 구조: (1) 독학 막막함 공감 및 기존 학습법(화상·전화·학원) 이탈자 타기팅 → (2) 📍 이모지 기반 이원화 CTA(유튜브 독학 vs 네이버 '[소리튠영어]' 검색) → (3) 성인·초등·왕초보·여행 및 발음·듣기·스피킹·문법 등 SEO 검색 키워드 중심 커리큘럼 불릿 나열 → (4) 감성적 참여 유도 클로징 및 광범위·브랜드 해시태그 29개 배치",
+        "tags": [
+          "#여행영어",
+          "#영어공부",
+          "#영어공부혼자하기",
+          "#영어",
+          "#영단어",
+          "#화상영어",
+          "#영어회화학원",
+          "#영어발음",
+          "#영어문장",
+          "#왕초보영어",
+          "#영어단어",
+          "#초등영어",
+          "#영어문법",
+          "#영어회화공부",
+          "#영어공부법",
+          "#생활영어",
+          "#영어표현",
+          "#영문법",
+          "#기초영어",
+          "#성인영어",
+          "#영어독학",
+          "#온라인영어",
+          "#영어듣기",
+          "#미드영어공부",
+          "#전화영어",
+          "#영어말하기",
+          "#영어리스닝",
+          "#영어스피킹",
+          "#소리튠영어"
+        ],
+        "quote": "📍 가볍게 영어 독학을 원하는 분들은 제 유튜브 채널의 영상들을 보며 매일 꾸준히 영어 공부를 이어가시고, 📍 보다 체계적이고 탄탄한 기초가 필요한 분들은 지금 바로 네이버에 [소리튠영어]를 검색해 보세요!"
+      },
+      "synergy": "제목은 '만능 영어표현'과 구체적 구문 제시로 60초 쇼츠 시청자의 가벼운 클릭을 이끌어내며, 설명란은 개별 표현 해설 대신 학습 고민 공감과 SEO 키워드·브랜드('[소리튠영어]') 검색 퍼널을 배치해 유입된 관심을 채널 체류와 체계적 수강 전환으로 연결한다."
+    },
+    "narration": {
+      "first3sHook": {
+        "what": "카메라가 돌기 시작할 때 조용히 주도권을 잡는 한 목소리를 예고하며 초반 3초 안에 인물과 상황에 대한 호기심을 여는 내레이션 훅",
+        "quote": "When the camera begins to roll, one voice will quietly take the lead."
+      },
+      "curiosityOpenClose": {
+        "what": "모델링과 셀카 팁을 묻는 직접 질문으로 궁금증을 연 뒤, 의상에 따라 달라진다는 의외의 조건과 어린아이처럼 뛰어다닌다는 답변으로 유쾌하게 해소함",
+        "quote": "What are your modeling tips? What are your or some selfie tips? >> It depends on my outfit though. If I like my outfit, I just like running around like a 5-year"
+      },
+      "causality": {
+        "what": "과거 모델 경력이라는 원인(since)으로 인해 사진 찍을 때 포즈와 구도를 자연스럽게 타잔에게 의존하게 된다는 인과 흐름을 명확히 연결함",
+        "quote": "since Tarzan did modeling before joining All Day Project, he has the most experience. We just naturally kind of turn to Tarzan [laughter] for like posing or lik"
+      },
+      "openLoops": [
+        {
+          "what": "조용히 주도권을 잡는 한 목소리가 누구인지 곧바로 밝히지 않고 다음 화자 등장을 기다리게 만드는 오픈 루프",
+          "quote": "When the camera begins to roll, one voice will quietly take the lead."
+        },
+        {
+          "what": "어떤 모델링·셀카 비법이 나올지 기대감을 여는 질문형 오픈 루프",
+          "quote": "What are your modeling tips? What are your or some selfie tips?"
+        },
+        {
+          "what": "의상에 따라 달라진다는 단서를 먼저 던져 구체적인 행동 변화를 궁금하게 만드는 오픈 루프",
+          "quote": "It depends on my outfit though."
+        }
+      ],
+      "patternBreaks": [
+        {
+          "what": "내레이터의 서술 톤에서 화자 전환(>>)과 구어체 회화 톤(I mean, I feel like)으로 전환",
+          "quote": ">> I mean, I feel like just naturally when we're taking photos"
+        },
+        {
+          "what": "설명 도중 웃음([laughter])이 삽입되어 분위기를 가볍게 환기하는 리듬 변주",
+          "quote": "We just naturally kind of turn to Tarzan [laughter]"
+        },
+        {
+          "what": "실용적 팁을 기대하게 한 질문 직후 예상 밖의 장난스러운 비유로 어조를 전환",
+          "quote": ">> It depends on my outfit though. If I like my outfit, I just like running around like a 5-year-old kid."
+        },
+        {
+          "what": "본인 옷차림 이야기에서 촬영자(photographer)의 역할로 시선을 급전환",
+          "quote": "It's all about uh photographer."
+        }
+      ],
+      "viewerActions": [
+        {
+          "what": "명시적 구독·좋아요 CTA는 없으나, 직접 질문 형식을 통해 시청자도 각자의 포즈·셀카 팁을 떠올리게 만드는 간접 참여 유도",
+          "quote": "What are your modeling tips? What are your or some selfie tips?"
+        },
+        {
+          "what": "명시적 행동 지시 대신 인스타그램 업로드 욕구를 자극하는 대사로 공감과 SNS 공유 심리를 건드림",
+          "quote": "Oh, that's the picture that I want to post on the Instagram."
+        }
+      ],
+      "evidenceOrAnalogy": {
+        "what": "여성이 사진을 잘 찍는 근거로 구도 감각(angle)을 제시하고, 손만 대면 명작으로 바뀐다는 '미다스의 손(golden midas)' 비유로 설득력을 높임",
+        "quote": "Girls are really good at taking a picture cuz like they know the angle. Like their hand is golden midas."
+      },
+      "speechAndPacing": {
+        "what": "망설임 추임새(uh), 구어체 축약(cuz), 필러(like)와 짧은 단문(They capture the moment.)이 교차하며 영어 회화 특유의 자연스러운 호흡과 완급 리듬을 형성함",
+        "quote": "It's all about uh photographer. They capture the moment. Girls are really good at taking a picture cuz like they know the angle."
+      },
+      "endingPayoff": {
+        "what": "사진 촬영 팁과 'golden midas' 비유를 '인스타그램에 올리고 싶은 사진'이라는 구체적 결과로 회수하며 유쾌하게 마무리함",
+        "quote": "If they touch the picture, it turn into like Oh, that's the picture that I want to post on the Instagram."
+      }
+    },
+    "comments": {
+      "resonated": [
+        {
+          "point": "타잔의 예상 밖의 뛰어난 영어 실력에 대한 놀라움과 공감",
+          "quote": "타잔도 영어잘하는구나"
+        },
+        {
+          "point": "두 출연자의 원어민 수준 영어 구사력에 대한 호평",
+          "quote": "멋지당,, 그냥 영어 원어민들이네"
+        },
+        {
+          "point": "쇼츠 시청 환경에서 천천히 말해주는 발화 속도에 대한 만족",
+          "quote": "애니가 천천히 말해주는 것 같은데, 그냥 뭔가 쇼츠 보는 입장에선 좋다"
+        },
+        {
+          "point": "자연스러운 구어체 표현('being like')에서 체감되는 영어 유창성",
+          "quote": "being like에서 애니 영어 잘한다 느낌"
+        }
+      ],
+      "painPoints": [
+        {
+          "pain": "과도하게 발음을 굴려 타인이 알아듣기 어렵게 말하는 영어에 대한 청취 피로감과 거부감",
+          "quote": "요즘 헤일리비버도 영어엄청 쉽게 다알아듣게 하던데 뭔가 다른사람 못알아듣고 잘난척하는 느낌 발음엄청 굴리는거 요즘 mz스타일아닌거같애 ㅋㅋㅋ 제니도 쉽게 영어하고 타잔이 말하는건 다알아듣고 너무쉬우니 좋자나 옆에 멤버들 표정이 당황스러울듯 좀놀랬다 다같이 출연하는 곳인데 ....."
+        },
+        {
+          "pain": "기대했던 완전한 원어민 발화와 실제 구사력 사이의 괴리감",
+          "quote": "생각보다 애니가 영어가.. 막 엄청 원어민은 아니구나.."
+        },
+        {
+          "pain": "완전한 네이티브가 아닌 중·고교 유학파 스타일로 들리는 어색함",
+          "quote": "완전 Native 느낌은 아님. 중고등학교때 간 느낌."
+        },
+        {
+          "pain": "구체적인 팁을 기대했으나 원론적인 답변을 들었을 때의 답답함",
+          "quote": "타잔씨는 사진 잘 찍히는 팁 달랬더니 사진기사가 잘 찍어야된다 이러시니까 좀 답답하고 노잼이네."
+        }
+      ],
+      "unanswered": [
+        {
+          "question": "타잔의 영어 억양이 미국 남부 억양인지에 대한 궁금증",
+          "quote": "궁금한게 타잔은 남부쪽 억양인가요? 요즘 영쉘든이란 드라마를 보는데 쉘든 형인 조지가 생각났네요."
+        },
+        {
+          "question": "타잔이 유학파인지 등 영어 습득 배경에 대한 질문",
+          "quote": "타잔 잘하는데?! 유학파여?"
+        },
+        {
+          "question": "두 출연자 모두 해외 생활 경험이 있는지에 대한 질문",
+          "quote": "두분 다 해외 생활하셨던 건가요? 너무 잘하네요."
+        },
+        {
+          "question": "애니가 어떤 추구미와 진정성을 갖고 아이돌로 활동·인터뷰하는지에 대한 의문",
+          "quote": "뭔가… 그냥 나만 그럴 수 있는데 애니? 랑 대중음악이랑은 좀 뭔가… 미감이 안 맞는거 같음… 수요가 있겠지만 저게 뭔 마음으로 하나… 저게 진심일까… 계속 이 생각이 듦… 아이돌… 스러운게 없달까… 그냥 ceo 같음. CEO 미 이런게 아이돌하고 어울리나? 대중문화에서? 모르겠음 ㅠㅠ"
+        }
+      ],
+      "rawVocabulary": [
+        {
+          "word": "완전 흑인쪽",
+          "quote": "타잔 영어 액센트 완전 흑인쪽이네"
+        },
+        {
+          "word": "경상도 영어",
+          "quote": "타잔 영어에서 경상도 억양이 느껴진다..ㅋㅋ 울 조카 영어 하는 보고 어?? 경상도 영어 그랬거든.. ㅋㅋ"
+        },
+        {
+          "word": "발음엄청 굴리는거",
+          "quote": "요즘 헤일리비버도 영어엄청 쉽게 다알아듣게 하던데 뭔가 다른사람 못알아듣고 잘난척하는 느낌 발음엄청 굴리는거 요즘 mz스타일아닌거같애 ㅋㅋㅋ 제니도 쉽게 영어하고 타잔이 말하는건 다알아듣고 너무쉬우니 좋자나 옆에 멤버들 표정이 당황스러울듯 좀놀랬다 다같이 출연하는 곳인데 ....."
+        },
+        {
+          "word": "유학파여?",
+          "quote": "타잔 잘하는데?! 유학파여?"
+        },
+        {
+          "word": "중고등학교때 간 느낌",
+          "quote": "완전 Native 느낌은 아님. 중고등학교때 간 느낌."
+        },
+        {
+          "word": "CEO 미",
+          "quote": "뭔가… 그냥 나만 그럴 수 있는데 애니? 랑 대중음악이랑은 좀 뭔가… 미감이 안 맞는거 같음… 수요가 있겠지만 저게 뭔 마음으로 하나… 저게 진심일까… 계속 이 생각이 듦… 아이돌… 스러운게 없달까… 그냥 ceo 같음. CEO 미 이런게 아이돌하고 어울리나? 대중문화에서? 모르겠음 ㅠㅠ"
+        }
+      ],
+      "sceneToCommentLinks": [
+        {
+          "cause": "영상에서 'I think you should turn to yourself for answers' 문장이 등장한 장면",
+          "reaction": "시청자가 인상적인 영어 문장을 댓글에 그대로 받아 적으며 기억·공유",
+          "quote": "I think you should turn to yourself for answers"
+        },
+        {
+          "cause": "애니가 대화 중 'being like' 구어체 표현을 사용한 장면",
+          "reaction": "자연스러운 표현 구사를 보고 애니의 영어 실력을 긍정적으로 평가",
+          "quote": "being like에서 애니 영어 잘한다 느낌"
+        },
+        {
+          "cause": "타잔의 영어 억양이 도드라지게 들리는 발화 장면",
+          "reaction": "드라마 '영 쉘든'의 조지 캐릭터를 떠올리며 미국 남부 억양인지 문의",
+          "quote": "궁금한게 타잔은 남부쪽 억양인가요? 요즘 영쉘든이란 드라마를 보는데 쉘든 형인 조지가 생각났네요."
+        },
+        {
+          "cause": "애니가 쇼츠 영상에서 비교적 천천히 영어를 말하는 장면",
+          "reaction": "쇼츠로 보기에 알아듣기 편하고 좋다고 반응",
+          "quote": "애니가 천천히 말해주는 것 같은데, 그냥 뭔가 쇼츠 보는 입장에선 좋다"
+        },
+        {
+          "cause": "사진 잘 찍히는 팁 질문에 타잔이 사진기사가 잘 찍어야 한다고 답한 장면",
+          "reaction": "실용적인 팁이 아니라 답답하고 재미없다는 반응",
+          "quote": "타잔씨는 사진 잘 찍히는 팁 달랬더니 사진기사가 잘 찍어야된다 이러시니까 좀 답답하고 노잼이네."
+        }
+      ]
+    }
+  },
+  "rawPurged": true,
+  "analyzedAt": "2026-12-19T14:04:18.738Z"
+}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-14T16:40:10.244Z",
+  "updatedAt": "2026-12-19T02:32:16.837Z",
   "notes": {
     "pick:yt:CuE9IMd5FY4": {
       "priority": "focus",
@@ -16,6 +16,11 @@
       "priority": "focus",
       "memo": "",
       "updatedAt": "2026-12-14T16:40:10.244Z"
+    },
+    "pick:tech:dishwasher-install-conditions-check": {
+      "priority": "focus",
+      "memo": "",
+      "updatedAt": "2026-12-19T02:32:16.837Z"
     }
   }
 }

@@ -1,5 +1,185 @@
 [
   {
+    "id": "2026-12-19-chat-thumbnail-copy-first",
+    "date": "2026-12-19",
+    "status": "applied",
+    "source": "chat",
+    "title": "대화 결정: 제목·썸네일은 경쟁 판을 보며 느낌을 나누고 · 문구부터 고르고 · 그림은 나중에 붙인다",
+    "summary": "대표님 확정(2026-12-19): 앞으로 제목·썸네일은 이 순서로 만든다. ① 경쟁 썸네일을 제목과 함께 한 장으로 보여 준다 ② 대표님과 AI가 문구에서 받은 느낌을 나눈다 ③ 그림 없이 문구만 5안을 낸다 ④ 고른 문구에 믿음을 더하는 그림만 붙인다 ⑤ 우리 최종안을 경쟁 썸네일과 나란히 놓고 비교한다.",
+    "why": "EP45에서 AI가 그림부터 만들다 세 번, 아홉 장을 모두 버렸다. AI는 경쟁 썸네일의 겉모습(사람이 있나)을 셌고, 대표님은 문구가 시청자에게 시키는 생각을 읽으셨다.",
+    "currentAndGaps": [
+      "전: 근거 표를 모은 뒤 바로 그림 시안을 만들었다. 문구 5안을 먼저 고르는 기억이 있었지만 건너뛰었다.",
+      "전: 경쟁 썸네일을 제목 없이 보고 색·사람·구도를 셌다.",
+      "실측: 사람이 나온 비율은 터진 롱폼 41편 중 32편, 평소 2~3배에 그친 편 22편 중 14편이다. 사람은 큰 차이가 아니었다(AI가 눈으로 센 값).",
+      "우리 시안 1~3차에는 궁금증(???)만 있고 '누구 얘기인가'와 '보면 가져갈 것'이 없었다."
+    ],
+    "proposal": [
+      "경쟁 판: 이 편 고민과 맞는 경쟁 영상 9편 안팎, 썸네일 아래 제목·조회·평소 대비 배수. 덜 터진 편도 1~2편 섞는다.",
+      "느낌 나누기: 편마다 누구 얘기인가 · ??? · 가져갈 것 · 떠오르는 말을 AI가 먼저 짧게 적고 대표님 느낌을 듣는다.",
+      "문구만 5안: 영상이 실제로 줄 수 있는 약속만 쓴다. 근거 없는 숫자는 쓰지 않는다.",
+      "그림은 문구를 받쳐 주는 무대 하나(뉴스 영어면 뉴스룸, 콩글리시면 칠판 앞 미국인 선생님).",
+      "최종 비교: 우리 것을 제목과 함께 경쟁 판 사이에 넣고 '어느 것을 먼저 누르고 싶은가' 하나만 묻는다."
+    ],
+    "tradeoffs": [
+      "얻는 것: 탈락할 그림을 만드는 시간이 줄고, 대표님의 느낌이 문구에 바로 들어간다.",
+      "드는 것: 편마다 대표님이 느낌을 말해 주실 시간이 한 번 더 든다.",
+      "걱정: 세 가지를 갖춘 문구도 다 터지지는 않는다('이 영어가 들리면 당신은 초급이 아닙니다' 2배·조회 15.5만). 우리 클릭률로 확인하기 전까지 가설이다."
+    ],
+    "relatedFiles": [
+      {
+        "path": ".agents/skills/episode-planning/references/02-title-and-thumbnail.md",
+        "label": "작업 순서 원본(0절)"
+      },
+      {
+        "path": "knowledge/playbooks/production-memory.md",
+        "label": "제작 기억(문구가 일한다)"
+      },
+      {
+        "path": "videos/ep45-longform-hidden-tense/BRIEF.md",
+        "label": "첫 실례(EP45 11~14절)"
+      }
+    ],
+    "linkItems": [
+      {
+        "id": "thumb-read-the-copy",
+        "label": "👀 제목까지 넣은 경쟁 판을 보며 느낌 나누기 (누구 얘기 · ??? · 가져갈 것)"
+      },
+      {
+        "id": "thumb-copy-first",
+        "label": "✍️ 그림 없이 문구만 5안 먼저, 그림은 고른 문구에 믿음만 더함"
+      },
+      {
+        "id": "thumb-side-by-side",
+        "label": "⚖️ 최종안은 경쟁 썸네일과 나란히 놓고 비교"
+      }
+    ],
+    "suggestedLinks": [
+      {
+        "itemId": "thumb-read-the-copy",
+        "stageId": "Y3"
+      },
+      {
+        "itemId": "thumb-copy-first",
+        "stageId": "Y3"
+      },
+      {
+        "itemId": "thumb-side-by-side",
+        "stageId": "Y3"
+      }
+    ],
+    "comments": {
+      "_전체": {
+        "targetText": "논의 전체",
+        "comments": [
+          {
+            "text": "[반박] AI는 '터진 경쟁 썸네일에는 사람이 있다'고 봤다. 대표님은 사람이 있고 없고의 문제가 아니라, 문구가 누구 얘기인지 고르고 '이거'로 생각하게 하고 가져갈 것을 준다고 바로잡으셨다. 그림은 그 문구를 믿게 할 뿐이다. [검증] 사람이 나온 비율은 터진 41편 중 32편, 평소 2~3배에 그친 22편 중 14편이라 AI 생각이 약했다. 우리 시안 아홉 장에는 ???만 있고 가져갈 것이 없었다. 다만 세 가지를 갖춘 '이 영어가 들리면 당신은 초급이 아닙니다'도 2배에 그쳤다. [나갈 방향] 제목 넣은 경쟁 판을 함께 보고 느낌을 나눈 뒤 문구만 먼저 고르고, 그림은 문구에 믿음을 더하는 만큼만 쓴다. 마지막에 경쟁과 나란히 놓고 비교한다. [결론] 정함: 이 다섯 순서를 다음 편부터 기본으로 쓴다. 안 정함: EP45 문구, 썸네일에 사진을 쓸지 브랜드 선 그림만 쓸지.",
+            "by": "AI",
+            "at": "2026-12-19T17:55:36+09:00"
+          }
+        ]
+      }
+    },
+    "appliedItems": {
+      "thumb-read-the-copy": {
+        "state": "active",
+        "note": "2026-12-19 기획 스킬 02 문서 0절 1·2번, 제작 기억, 지도 Y3 본문.",
+        "check": {
+          "deterministic": false,
+          "why": "대표님과 AI가 느낌을 나누는 일이라 기계가 맞다·틀리다를 못 가린다. 편 기획서의 느낌 기록으로 지킨다"
+        },
+        "wiredIn": [
+          {
+            "path": ".agents/skills/episode-planning/references/02-title-and-thumbnail.md",
+            "has": "느낌을 나눈다"
+          },
+          {
+            "path": ".claude/skills/episode-planning/references/02-title-and-thumbnail.md",
+            "has": "느낌을 나눈다"
+          },
+          {
+            "path": "knowledge/playbooks/production-memory.md",
+            "has": "썸네일은 문구가 일한다 (2026-12-19 대표님)"
+          }
+        ],
+        "stageBody": [
+          {
+            "stage": "Y3",
+            "has": "제목·썸네일은 문구 먼저"
+          }
+        ],
+        "verify": {
+          "kind": "pending",
+          "memo": "test-20261219-2"
+        }
+      },
+      "thumb-copy-first": {
+        "state": "active",
+        "note": "2026-12-19 기획 스킬 02 문서 0절 3·4번과 스킬 순서표 Phase 6.",
+        "check": {
+          "deterministic": false,
+          "why": "문구가 끌리는지는 사람 반응이라 기계가 못 가린다. 금지어·같은 틀은 기존 검사가 본다"
+        },
+        "wiredIn": [
+          {
+            "path": ".agents/skills/episode-planning/references/02-title-and-thumbnail.md",
+            "has": "문구만 5안"
+          },
+          {
+            "path": ".claude/skills/episode-planning/references/02-title-and-thumbnail.md",
+            "has": "문구만 5안"
+          },
+          {
+            "path": ".agents/skills/episode-planning/SKILL.md",
+            "has": "문구 먼저, 그림은 나중(2026-12-19)"
+          },
+          {
+            "path": ".claude/skills/episode-planning/SKILL.md",
+            "has": "문구 먼저, 그림은 나중(2026-12-19)"
+          }
+        ],
+        "stageBody": [
+          {
+            "stage": "Y3",
+            "has": "제목·썸네일은 문구 먼저"
+          }
+        ],
+        "verify": {
+          "kind": "pending",
+          "memo": "test-20261219-2"
+        }
+      },
+      "thumb-side-by-side": {
+        "state": "active",
+        "note": "2026-12-19 기획 스킬 02 문서 0절 5번.",
+        "check": {
+          "deterministic": false,
+          "why": "어느 것을 먼저 누르고 싶은지는 대표님 반응이라 기계가 못 가린다"
+        },
+        "wiredIn": [
+          {
+            "path": ".agents/skills/episode-planning/references/02-title-and-thumbnail.md",
+            "has": "나란히 비교한다"
+          },
+          {
+            "path": ".claude/skills/episode-planning/references/02-title-and-thumbnail.md",
+            "has": "나란히 비교한다"
+          }
+        ],
+        "stageBody": [
+          {
+            "stage": "Y3",
+            "has": "제목·썸네일은 문구 먼저"
+          }
+        ],
+        "verify": {
+          "kind": "pending",
+          "memo": "test-20261219-2"
+        }
+      }
+    },
+    "mindmapMd": "# 12/19 썸네일은 문구 먼저\n## 1 경쟁 판\n- 경쟁 썸네일 9편 안팎\n- 제목·조회·배수도 함께\n- 덜 터진 편도 섞기\n## 2 느낌 나누기\n- 누구 얘기인가\n- ???(무엇일까)\n- 보면 가져갈 것\n- 떠오르는 말\n## 3 문구만 5안\n- 그림 없이\n- 영상이 줄 수 있는 약속만\n## 4 그림 붙이기\n- 문구에 믿음만 더함\n- 예: 뉴스 영어 = 뉴스룸\n## 5 나란히 비교\n- 우리 것과 경쟁을 제목까지\n- 어느 것을 먼저 누르고 싶은가\n## 첫 시험\n- EP45(12/28 공개) 클릭률로 확인\n"
+  },
+  {
     "id": "2026-12-19-chat-discussion-order-rule",
     "date": "2026-12-19",
     "status": "applied",

@@ -1011,6 +1011,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     ],
     checks: [
       '공통 규칙 문서 190줄·22KB·실수 정원 10개 상한(AGENTS.md)',
+      '논의 대화는 반박 → 검증 → 나갈 방향 → 결론 기록 순서, 네 칸이 비면 기록 명령이 막음(work-memo.mjs discuss, 12/19 대표님)',
       '스킬 260줄 이하·두 AI 사본 일치(.agents/.claude)',
       '지식 문서 깨진 링크·목차에서 빠진 핵심 문서 0건(knowledge)',
       '저장 안전선(비밀·참고자료·10MB+·미디어·위험 git 명령·가짜 성과 숫자·과장 완료 표현 차단)',
@@ -3080,7 +3081,7 @@ export function renderAiSummary(state) {
   // 논의 과정 코멘트 중 AI가 아직 답하지 않은 것(2026-12-05): 클로드·제미나이가 대화를 다시 찾지 않고 여기서 바로 본다.
   const discWaiting = unansweredDiscussionComments(state.discussions);
   lines.push(`## 논의 과정 · AI가 답할 대표님 코멘트 (${discWaiting.length})`, '');
-  lines.push(`> 답은 ${code('npm run memo -- discuss <논의 id> --key=<줄 열쇠> --text="..."')}로 같은 줄에 단다. 대화에서 정한 것도 그 논의에 ${code(`--key=${DISCUSSION_WHOLE_KEY}`)}로 남긴다.`);
+  lines.push(`> 답은 ${code('npm run memo -- discuss <논의 id> --key=<줄 열쇠> --text="..." --brief')}로 같은 줄에 단다(토론 결론은 --brief 없이 네 칸). 대화에서 정한 것도 그 논의에 ${code(`--key=${DISCUSSION_WHOLE_KEY}`)}로 남긴다.`);
   if (!discWaiting.length) lines.push('- 없음');
   for (const x of discWaiting) lines.push(`- ${x.title} (${code(x.id)}) · 줄 ${code(x.key)}: ${String(x.targetText || '').slice(0, 80)}`); // allow-literal: 한 줄 길이
   lines.push('');
@@ -4646,7 +4647,7 @@ ${mm}
     <main>
       <section class="panel${defaultTab === 'discussion' ? ' active' : ''}" id="panel-discussion">
         <div class="disc-banner">
-          <b>큰 변경을 결정하기 전에 쉬운 설명과 그림으로 먼저 확인하는 곳입니다.</b> (합의가 끝나면 본 지도로 옮겨집니다.)
+          <b>큰 변경을 결정하기 전에 쉬운 설명과 그림으로 먼저 확인하는 곳입니다.</b> (합의가 끝나면 본 지도로 옮겨집니다.)<br>논의 대화 순서: <b>① 반박 → ② 검증 → ③ 나갈 방향 → ④ 결론 기록</b> (12/19 대표님)
         </div>
         <div class="disc-list" id="disc-list"></div>
         <div id="disc-detail"></div>

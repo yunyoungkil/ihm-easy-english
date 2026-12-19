@@ -4462,6 +4462,11 @@
           "text": "전문 팀 방식 참고(12/17 궁금증 대화): 팀은 일꾼마다 작업 공간을 따로 두고(같은 폴더에서 둘이 동시에 저장하지 않음) 작업 가지는 하루 안에 합친다. 두 AI에 각자 작업 공간을 주는 방향. 흐름 개선 메모함 12/17 줄 ③에 적음(적용은 나중에 판단).",
           "by": "AI",
           "at": "2026-12-17T16:30:31+09:00"
+        },
+        {
+          "text": "12/19 실제 사례: 같은 폴더에서 두 대화가 각자 코드를 고치면 '미커밋 코드 잔존' 검사가 서로의 커밋을 막는다. 클로드 4개 파일(논의 순서 규칙)만 지정해 커밋했는데 제미나이가 고친 코드 10개가 남아 있다는 이유로 막혔고, 제미나이 쪽 커밋도 클로드 코드 때문에 같은 이유로 막힌다. 막았다는 것도 시험까지 약 7분 돈 뒤에 알려 줬다. 우회하지 않음. 지금은 한 대화가 두 묶음을 한 번에 커밋하는 길뿐이다.",
+          "by": "AI",
+          "at": "2026-12-19T14:43:15+09:00"
         }
       ]
     },
@@ -5718,9 +5723,9 @@
       "pc": "DESKTOP-GPI3LM1",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-19T14:21:32+09:00",
+      "evidence": "scripts/pc-sync.mjs SECRET_FILES에 .adsense-oauth-token.json 추가·pc-sync.test.mjs 보강·구글 드라이브 secrets/.adsense-oauth-token.json(608B) 동기화 확인 및 클로드 교차 검사 통과",
       "route": "now",
       "comments": [
         {
@@ -5742,9 +5747,9 @@
       "pc": "DESKTOP-GPI3LM1",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-19T14:21:46+09:00",
+      "evidence": "scripts/test-temp-sandbox.mjs 자체 타임아웃(--timeout-ms)·Windows taskkill 트리 종료·IHM_TEST_SANDBOX_DIR 안전 정리 및 commit-guard/daily-loop(10분 상향) 이중 정리 반영, 재발 시험 2건+npm test 2145개 통과·클로드 교차 검사 통과·길 안내 done",
       "route": "now",
       "comments": [
         {
@@ -5767,9 +5772,9 @@
       "pc": "DESKTOP-GPI3LM1",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-19T14:21:58+09:00",
+      "evidence": ".claude/.agents 기획 스킬 3개·data-consumption-map.md·comparison-sheet-playbook.md를 새 5절 및 실제 --full 12절 구조로 정리, data-consumption-map/ai-parity/wiki:lint 통과 및 길 안내 done",
       "route": "now",
       "comments": [
         {
@@ -5792,9 +5797,9 @@
       "pc": "DESKTOP-GPI3LM1",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-19T14:22:12+09:00",
+      "evidence": "transform-sheet.mjs checkCutsFileVariety에 buildCuts() verb·silentVisual 누락 감지+시험·지침 보강 및 노트북 videos/brand-v1-eu-cities-test 재조립(checkBrandV1Spec problems 0·warnings 0) 확인 후 길 안내 done",
       "route": "now",
       "comments": [
         {
@@ -5816,9 +5821,9 @@
       "pc": "DESKTOP-GPI3LM1",
       "ai": "Claude Opus 5.5",
       "source": "",
-      "status": "open",
-      "doneAt": null,
-      "evidence": null,
+      "status": "done",
+      "doneAt": "2026-12-19T14:22:25+09:00",
+      "evidence": "scripts/ai-usage.mjs classifyShell 옵션 허용·ReDoS 방지 정규식 수정·gemini-context.test.mjs npm test 편입·12/10~12/16 기준값 재저장(196/2290·8.6%) 완료 후 길 안내 done",
       "route": "now",
       "comments": [
         {
@@ -8417,6 +8422,22 @@
       "ai": "Claude Opus 5.5",
       "pauseMin": 0,
       "note": "4차 초벌 + 작업 방식 기록 + 다른 PC 조건 시험까지. 커밋 전 검사 시간은 뺌"
+    },
+    {
+      "id": "time-20261219-1",
+      "task": "교차 검사 지적 4건 + 애드센스 PC 공유 수리·검사·마감",
+      "estimateMin": [
+        40,
+        90
+      ],
+      "startedAt": "2026-12-19T13:50:17+09:00",
+      "endedAt": "2026-12-19T14:22:37+09:00",
+      "actualMin": 29,
+      "memoId": "",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 3,
+      "note": ""
     }
   ],
   "ideaComments": {

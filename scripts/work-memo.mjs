@@ -3,7 +3,7 @@
 //          npm run memo -- route <id> --route=now|discussion|decision [--moved-to=<논의 id>]
 //          (add 에 --route=... --comment="AI 첫 코멘트" 도 쓸 수 있다)
 //          npm run memo -- comment <id> --text="..." [--by=AI]   (지금 할 일 todo-·아이디어 idea- 열쇠에 처음 달 때는 --title="줄 제목")
-//          npm run memo -- discuss <논의 id> --text="..." [--key=_전체|proposal.2] [--target="그 문장"] [--by=AI]   (논의 과정 코멘트, 12/05)
+//          npm run memo -- discuss <논의 id> --text="..." [--key=_전체|proposal.2] [--target="그 문장"] [--by=AI] [--brief]   (논의 과정 코멘트, 12/05 · AI 글은 [반박][검증][나갈 방향][결론] 네 칸, 짧은 답만 --brief, 12/19)
 // 쓰는 법: npm run memo -- add --kind=bug --title="..." --detail="..." [--stage=Y1,S_REVIEW] [--source="..."]
 //          npm run memo -- done <id> --evidence="..."
 //          npm run memo -- list [--all] | brief | brief --hook
@@ -850,6 +850,13 @@ export function addWorkMemoComment(store, id, {text, by = 'AI', now, title} = {}
 // 12/05 전 옛 모양 {text, targetText, updatedAt}(대표님 글 하나)은 legacy로 읽고, 답할 목록에는 넣지 않는다(이미 처리된 옛 논의).
 export const DISCUSSION_WHOLE_KEY = '_전체';
 export const DISCUSSIONS_REL = 'knowledge/workflow-map/discussions.json';
+
+// 논의 대화 순서(2026-12-19 대표님): AI가 남기는 논의 결론은 반박·검증·나갈 방향·결론 네 칸을 모두 채운다.
+export const DISCUSSION_PARTS = ['반박', '검증', '나갈 방향', '결론'];
+export function missingDiscussionParts(text) {
+  // 칸 이름만 있고 내용이 없으면 빠진 것으로 본다.
+  return DISCUSSION_PARTS.filter((part) => !new RegExp(`\\[${part}\\]\\s*[^\\s\\[]`).test(String(text ?? '')));
+}
 export const IDEA_MEMO_REL = 'knowledge/idea-memo.md';
 const DUPLICATE_COMMENT_WINDOW_MS = 15 * 1000; // allow-literal: 15초 내 같은 작성자·같은 문장 중복 등록 방지
 
@@ -1359,6 +1366,8 @@ async function runCli(argv) {
   }
   if (cmd === 'discuss') {
     // 논의 과정 코멘트(2026-12-05): 대화에서 정한 것·답을 그 논의(또는 그 문장)에 남긴다.
+    const missing = flags.by === '대표님' || flags.brief ? [] : missingDiscussionParts(flags.text);
+    if (missing.length) throw new Error(`논의 기록에 빠진 칸: ${missing.map((p) => `[${p}]`).join(' ')} — 논의 대화는 반박 → 검증 → 나갈 방향 → 결론 순서로 남깁니다(2026-12-19 대표님). 짧은 답·진행 보고만 --brief를 붙입니다.`);
     const out = applyDiscussionComment(loadDiscussions(projectDir), {
       discussionId: rest[0],
       targetKey: typeof flags.key === 'string' ? flags.key : DISCUSSION_WHOLE_KEY,

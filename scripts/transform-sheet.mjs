@@ -1273,10 +1273,33 @@ export function cutPlanVarietyWarnings(sheet, {minRun = MAX_CONSECUTIVE_SAME_CUT
 export async function checkCutsFileVariety(cutsFilePath, {minRun = MAX_CONSECUTIVE_SAME_CUTS, checkVerb = true} = {}) {
   const absPath = resolve(cutsFilePath);
   const mod = await import(pathToFileURL(absPath).href);
+  const rawCuts = typeof mod.buildCuts === 'function' && Array.isArray(mod.RAW) ? mod.RAW : null;
   const planOrCuts = typeof mod.buildCuts === 'function' ? mod.buildCuts() : (Array.isArray(mod.RAW) ? mod.RAW : []);
   const cuts = Array.isArray(planOrCuts) ? planOrCuts : (Array.isArray(planOrCuts?.cuts) ? planOrCuts.cuts : []);
   const analysis = analyzeCutPlanVariety(cuts, {minRun, checkVerb});
-  return {file: absPath, cutCount: cuts.length, ...analysis};
+  const droppedVerbIndices = [];
+  const droppedSilentVisualIndices = [];
+  if (checkVerb && rawCuts && rawCuts.length === cuts.length) {
+    for (let i = 0; i < cuts.length; i += 1) {
+      if (filled(rawCuts[i]?.verb) && !filled(cuts[i]?.verb)) droppedVerbIndices.push(i);
+      if (filled(rawCuts[i]?.silentVisual) && !filled(cuts[i]?.silentVisual)) droppedSilentVisualIndices.push(i);
+    }
+  }
+  const dropWarnings = [];
+  if (droppedVerbIndices.length > 0) {
+    dropWarnings.push(`참고 경고(화면 연출): RAW에 적은 원리 동사(verb) ${droppedVerbIndices.length}개가 buildCuts() 반환값에서 빠져 있다(${formatCutIndexPreview(droppedVerbIndices)}) — buildCuts()에서 verb·silentVisual을 그대로 넘겨야 비교 시트·검사기 단일 원본이 맞는다(비차단)`);
+  }
+  if (droppedSilentVisualIndices.length > 0) {
+    dropWarnings.push(`참고 경고(화면 연출): RAW에 적은 무음 장면(silentVisual) ${droppedSilentVisualIndices.length}개가 buildCuts() 반환값에서 빠져 있다(${formatCutIndexPreview(droppedSilentVisualIndices)}) — buildCuts()에서 verb·silentVisual을 그대로 넘겨야 비교 시트·검사기 단일 원본이 맞는다(비차단)`);
+  }
+  return {
+    file: absPath,
+    cutCount: cuts.length,
+    ...analysis,
+    droppedVerbIndices,
+    droppedSilentVisualIndices,
+    warnings: [...dropWarnings, ...analysis.warnings],
+  };
 }
 
 export const LEDGER_INGREDIENT_FIELDS = Object.freeze([

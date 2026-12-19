@@ -22,10 +22,12 @@ import {existsSync, readFileSync, writeFileSync, openSync} from 'node:fs';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {LOOP_RUN_RECORD, isLoopRunActive, readLoopRunRecord, writeLoopRunRecord} from './loop-report.mjs';
+import {createSandboxDir, removeTempDirSafe, SANDBOX_TIMEOUT_MARGIN_MS} from './test-temp-sandbox.mjs';
 
 export const COMPETITOR_REFRESH_DAYS = 7;
 export const AUDIENCE_REFRESH_DAYS = 14;
 export const COLD_ARCHIVE_INTERVAL_DAYS = 7; // allow-literal: 주 1회 자동 냉장 보관(3차 정비)
+export const DAILY_LOOP_UNIT_TEST_TIMEOUT_MS = 10 * 60 * 1000; // allow-literal: 단위 테스트 전체 실행 제한 10분(2026-12-19 실측 341초로 기존 5분 초과, commit-guard와 통일)
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 const olderThan = (iso, days, now) => !iso || !Number.isFinite(new Date(iso).getTime()) || now - new Date(iso) > days * DAY_MS;
@@ -424,14 +426,21 @@ async function run() {
   // 프로그램 전체 점검을 코드가 대신한다: 단위 테스트 + 대시보드 화면 검사(서버가 켜져 있어야 함).
   // 결과는 이 보고서에 남고, 브리핑의 loop-health가 실패를 알린다(2026-11-11 사용자 요청).
   await step('tests', async () => {
-    const run = (args, timeoutMs) => new Promise((resolve) => {
-      execFile(process.execPath, args, {cwd: projectDir, timeout: timeoutMs, maxBuffer: 20 * 1024 * 1024, windowsHide: true}, (err, stdout, stderr) => {
+    const run = (args, timeoutMs, extraEnv = {}) => new Promise((resolve) => {
+      execFile(process.execPath, args, {cwd: projectDir, env: {...process.env, ...extraEnv}, timeout: timeoutMs, maxBuffer: 20 * 1024 * 1024, windowsHide: true}, (err, stdout, stderr) => {
         resolve({code: err ? (err.code ?? 1) : 0, out: String(stdout || '') + String(stderr || '')});
       });
     });
     const testScript = readJson(join(projectDir, 'package.json'), {}).scripts?.test || '';
     const files = testScript.split(/\s+/).filter((t) => t.endsWith('.test.mjs'));
-    const unit = await run(['scripts/test-temp-sandbox.mjs', ...files], 5 * 60 * 1000);
+    const sandboxDir = createSandboxDir();
+    const sandboxTimeoutMs = Math.max(1000, DAILY_LOOP_UNIT_TEST_TIMEOUT_MS - SANDBOX_TIMEOUT_MARGIN_MS); // allow-literal: 최소 제한 1초 하한
+    let unit;
+    try {
+      unit = await run(['scripts/test-temp-sandbox.mjs', `--timeout-ms=${sandboxTimeoutMs}`, ...files], DAILY_LOOP_UNIT_TEST_TIMEOUT_MS, {IHM_TEST_SANDBOX_DIR: sandboxDir});
+    } finally {
+      removeTempDirSafe(sandboxDir);
+    }
     // 화면(TTY)에서는 "ℹ pass 254", 작업 스케줄러처럼 화면이 없으면 "# pass 254"로 나온다.
     // 2026-11-12까지는 앞의 것만 찾아서 늘 0/0으로 읽고도 통과로 처리했다. 하나도 못 셌으면 실패로 본다.
     const pass = Number((unit.out.match(/^[ℹ#] pass (\d+)/m) || [])[1] || 0);

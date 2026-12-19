@@ -1218,6 +1218,35 @@ test('컷 계획 원리 동사·연속 반복 검사: EP37 실측 5구간 일치
     assert.equal(buildRes.verbRuns.length, 1);
     assert.equal(buildRes.verbRuns[0].value, '반복동사');
     assert.equal(buildRes.missingSilentVisualIndices.length, 0);
+
+    // 4-① RAW에 verb·silentVisual이 있는데 buildCuts()가 떨어뜨리는 경우 감지(bug-20261219-6)
+    const dropFile = join(tmpDir, 'cuts-drop.mjs');
+    writeFileSync(dropFile, `export const RAW = [
+      { t: 0, template: 't1', verb: '보여주다', silentVisual: '장면1' },
+      { t: 4, template: 't2', verb: '가르다', silentVisual: '장면2' },
+    ];
+    export function buildCuts() {
+      return RAW.map(({t, template}) => ({t, template}));
+    }`);
+    const dropRes = await checkCutsFileVariety(dropFile);
+    assert.deepEqual(dropRes.droppedVerbIndices, [0, 1]);
+    assert.deepEqual(dropRes.droppedSilentVisualIndices, [0, 1]);
+    assert.ok(dropRes.warnings.some((w) => w.includes('buildCuts()') && w.includes('원리 동사(verb) 2개')));
+    assert.ok(dropRes.warnings.some((w) => w.includes('buildCuts()') && w.includes('무음 장면(silentVisual) 2개')));
+
+    // 4-② buildCuts()가 verb·silentVisual을 그대로 넘기는 경우 누락·경고 0건
+    const keepFile = join(tmpDir, 'cuts-keep.mjs');
+    writeFileSync(keepFile, `export const RAW = [
+      { t: 0, template: 't1', verb: '보여주다', silentVisual: '장면1' },
+      { t: 4, template: 't2', verb: '가르다', silentVisual: '장면2' },
+    ];
+    export function buildCuts() {
+      return {duration: 8, cuts: RAW.map((r) => ({...r}))};
+    }`);
+    const keepRes = await checkCutsFileVariety(keepFile);
+    assert.deepEqual(keepRes.droppedVerbIndices, []);
+    assert.deepEqual(keepRes.droppedSilentVisualIndices, []);
+    assert.deepEqual(keepRes.warnings, []);
   } finally {
     rmSync(tmpDir, {recursive: true, force: true});
   }

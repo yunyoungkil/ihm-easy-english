@@ -3,16 +3,23 @@
 // 각 테스트 실행마다 영문 전용 임시 폴더(ihm-test-run-<pid>-<timestamp>-*)를 만들어
 // TEMP·TMP·TMPDIR을 격리하고, 종료(정상·실패·SIGINT·SIGTERM) 시 읽기 전용(.git) 파일까지 정리한다.
 
-import {spawn} from 'node:child_process';
+import {spawn, spawnSync} from 'node:child_process';
 import {chmodSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, rmSync, statSync} from 'node:fs';
 import {tmpdir} from 'node:os';
-import {join, resolve} from 'node:path';
+import {basename, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 export const SANDBOX_PREFIX = 'ihm-test-run-';
 export const STALE_MAX_AGE_MS = 12 * 60 * 60 * 1000; // allow-literal: 비정상 종료로 남은 12시간 지난 테스트 임시 폴더 자동 정리 기준
+export const TIMEOUT_EXIT_CODE = 124; // allow-literal: 제한 시간 초과 표준 종료 코드
+export const SANDBOX_TIMEOUT_MARGIN_MS = 15 * 1000; // allow-literal: 호출측 execFile 강제 종료보다 15초 앞서 자체 종료·정리할 여유 시간
 
 const TEMP_ENV_KEYS = new Set(['TEMP', 'TMP', 'TMPDIR']);
+const STRIPPED_CHILD_ENV_KEYS = new Set([
+  'NODE_TEST_CONTEXT',
+  'IHM_TEST_SANDBOX_DIR',
+  'IHM_TEST_SANDBOX_TIMEOUT_MS',
+]);
 const RM_MAX_RETRIES = 5; // allow-literal: Windows 파일 잠금 해소 대기 재시도 횟수
 const RM_RETRY_DELAY_MS = 100; // allow-literal: Windows 삭제 재시도 간격(ms)
 const FILE_WRITE_MODE = 0o666;
@@ -97,12 +104,49 @@ export function cleanStaleSandboxDirs(baseTmp = tmpdir(), maxAgeMs = STALE_MAX_A
   return removed;
 }
 
+/** 격리 임시 폴더(ihm-test-run-*)를 새로 만들고 경로를 반환한다. */
+export function createSandboxDir(baseTmp = tmpdir()) {
+  mkdirSync(baseTmp, {recursive: true});
+  return mkdtempSync(join(baseTmp, `${SANDBOX_PREFIX}${process.pid}-${Date.now()}-`));
+}
+
+/** `--` 앞쪽의 `--timeout-ms=<양의정수>`를 뽑아내고 `node --test`에 넘길 인자만 남긴다. */
+export function parseSandboxCliArgs(argv = []) {
+  let timeoutMs = null;
+  const testArgs = [];
+  let afterDoubleDash = false;
+  for (const raw of Array.isArray(argv) ? argv : []) {
+    const s = String(raw);
+    if (!afterDoubleDash && s === '--') {
+      afterDoubleDash = true;
+      testArgs.push(s);
+      continue;
+    }
+    if (!afterDoubleDash && s.startsWith('--timeout-ms=')) {
+      const m = /^--timeout-ms=(\d+)$/.exec(s);
+      const n = m ? Number(m[1]) : 0;
+      if (Number.isInteger(n) && n > 0) timeoutMs = n;
+      continue;
+    }
+    testArgs.push(s);
+  }
+  return {timeoutMs, testArgs};
+}
+
+function resolvePresetSandboxDir(rawPath) {
+  const trimmed = String(rawPath ?? '').trim();
+  if (!trimmed) return null;
+  const resolved = resolve(trimmed);
+  return basename(resolved).startsWith(SANDBOX_PREFIX) ? resolved : null;
+}
+
 function buildSandboxChildEnv(baseEnv, sandboxDir) {
   const childEnv = makeSandboxEnv(baseEnv, sandboxDir);
   // 부모 `node --test` 실행기에서 물려받은 NODE_TEST_CONTEXT가 남으면 자식 `node --test`가
   // 하위 워커로 오인해 실패 종료 코드를 잃을 수 있으므로 새 최상위 실행기에는 넘기지 않는다.
+  // 부모 IHM_TEST_SANDBOX_DIR·IHM_TEST_SANDBOX_TIMEOUT_MS도 중첩 실행에 섞이지 않게 제거한다.
   for (const key of Object.keys(childEnv)) {
-    if (key.toUpperCase() === 'NODE_TEST_CONTEXT') delete childEnv[key];
+    if (STRIPPED_CHILD_ENV_KEYS.has(key.toUpperCase())) delete childEnv[key];
   }
   return childEnv;
 }
@@ -115,11 +159,34 @@ function normalizeSandboxArgs(args) {
   });
 }
 
-/** 격리된 임시 폴더에서 `node --test ...args`를 실행하고 종료 후 폴더를 정리한다. */
-export async function runTestsInSandbox(args = [], {cwd = process.cwd(), env = process.env, baseTmp = tmpdir(), stdio = 'inherit'} = {}) {
+function killProcessTree(child, sig = 'SIGTERM') {
+  if (!child || !child.pid) return;
+  if (process.platform === 'win32') {
+    try {
+      spawnSync('taskkill', ['/PID', String(child.pid), '/T', '/F'], {stdio: 'ignore', windowsHide: true});
+    } catch {}
+    try { child.kill(); } catch {}
+    return;
+  }
+  try { child.kill(sig); } catch {}
+}
+
+/** 격리된 임시 폴더에서 `node --test ...args`를 실행하고 종료·시간 초과 후 폴더를 정리한다. */
+export async function runTestsInSandbox(
+  args = [],
+  {cwd = process.cwd(), env = process.env, baseTmp = tmpdir(), stdio = 'inherit', timeoutMs = null, sandboxDir: presetSandboxDir = null} = {},
+) {
+  const parsed = parseSandboxCliArgs(args);
+  const envTimeout = Number(env?.IHM_TEST_SANDBOX_TIMEOUT_MS);
+  const effectiveTimeoutMs = Number.isFinite(Number(timeoutMs)) && Number(timeoutMs) > 0
+    ? Number(timeoutMs)
+    : (parsed.timeoutMs ?? (Number.isFinite(envTimeout) && envTimeout > 0 ? envTimeout : null));
+
   try { cleanStaleSandboxDirs(baseTmp); } catch {}
-  mkdirSync(baseTmp, {recursive: true});
-  const sandboxDir = mkdtempSync(join(baseTmp, `${SANDBOX_PREFIX}${process.pid}-${Date.now()}-`));
+  const presetDir = resolvePresetSandboxDir(presetSandboxDir ?? env?.IHM_TEST_SANDBOX_DIR);
+  if (presetDir) mkdirSync(presetDir, {recursive: true});
+  const sandboxDir = presetDir || createSandboxDir(baseTmp);
+
   let cleaned = false;
   const cleanup = () => {
     if (cleaned) return;
@@ -135,11 +202,14 @@ export async function runTestsInSandbox(args = [], {cwd = process.cwd(), env = p
     return await new Promise((resolvePromise) => {
       let settled = false;
       let signalTimer = null;
+      let runTimer = null;
+      let timedOut = false;
       let child = null;
 
       const done = (code) => {
         if (settled) return;
         settled = true;
+        if (runTimer) clearTimeout(runTimer);
         if (signalTimer) clearTimeout(signalTimer);
         process.removeListener('SIGINT', onSigint);
         process.removeListener('SIGTERM', onSigterm);
@@ -147,12 +217,10 @@ export async function runTestsInSandbox(args = [], {cwd = process.cwd(), env = p
       };
 
       const handleSignal = (sig, fallbackCode) => {
-        if (child && !child.killed) {
-          try { child.kill(sig); } catch {}
-        }
+        killProcessTree(child, sig);
         if (!signalTimer) {
           signalTimer = setTimeout(() => {
-            try { child?.kill(); } catch {}
+            killProcessTree(child, 'SIGKILL');
             done(fallbackCode);
           }, SIGNAL_KILL_WAIT_MS);
           signalTimer.unref?.();
@@ -165,7 +233,7 @@ export async function runTestsInSandbox(args = [], {cwd = process.cwd(), env = p
       process.on('SIGTERM', onSigterm);
 
       try {
-        child = spawn(process.execPath, ['--test', ...normalizeSandboxArgs(args)], {
+        child = spawn(process.execPath, ['--test', ...normalizeSandboxArgs(parsed.testArgs)], {
           cwd,
           env: buildSandboxChildEnv(env, sandboxDir),
           stdio,
@@ -176,9 +244,21 @@ export async function runTestsInSandbox(args = [], {cwd = process.cwd(), env = p
         return;
       }
 
+      if (effectiveTimeoutMs) {
+        runTimer = setTimeout(() => {
+          timedOut = true;
+          try {
+            process.stderr.write(`[test-temp-sandbox] 제한 시간(${effectiveTimeoutMs}ms) 초과로 테스트를 종료하고 격리 폴더를 정리합니다.\n`);
+          } catch {}
+          handleSignal('SIGTERM', TIMEOUT_EXIT_CODE);
+        }, effectiveTimeoutMs);
+        runTimer.unref?.();
+      }
+
       child.on('error', () => done(1));
       child.on('close', (code, signal) => {
-        if (typeof code === 'number') done(code);
+        if (timedOut) done(TIMEOUT_EXIT_CODE);
+        else if (typeof code === 'number') done(code);
         else if (signal === 'SIGINT') done(SIGINT_EXIT_CODE);
         else if (signal === 'SIGTERM') done(SIGTERM_EXIT_CODE);
         else done(1);

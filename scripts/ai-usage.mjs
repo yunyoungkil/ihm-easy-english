@@ -76,7 +76,7 @@ function kstDayStartMs(ymd) {
 
 export function classifyShell(command) {
   if (typeof command !== 'string' || !command.trim()) return 'other';
-  const npmRun = /\bnpm\s+run\s+(memo|split|route|workflow-map|note)(?![\w-])/.exec(command);
+  const npmRun = /\bnpm\s+(?:(?:-s|--silent)\s+)*run\s+(?:-{1,2}(?!-)[\w][\w-]*(?:=[^\s]+)?\s+)*(memo|split|route|workflow-map|note)(?![\w-])/.exec(command);
   if (npmRun) return npmRun[1];
   // node로 돌린 것만 센다 — grep·cat·sed로 그 파일을 읽기만 한 명령까지 세면 12/17 첫 셈(39%)처럼 부풀려진다
   const scriptRun = /\bnode\s+["']?(?:[^\s"']*[\\/])?scripts[\\/](work-memo|ai-split|route-slip|workflow-map|work-note)\.mjs(?![\w-])/.exec(command);

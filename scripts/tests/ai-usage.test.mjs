@@ -89,6 +89,12 @@ test('projectSlug · kstDate: 경로 슬러그와 한국 날짜 경계를 정확
 
 test('classifyShell: 기록 명령·비슷한 이름 오탐 방지·git·test·other를 나눈다', () => {
   assert.equal(classifyShell('npm run memo -- time-end x'), 'memo');
+  assert.equal(classifyShell('npm run -s memo -- done a'), 'memo');
+  assert.equal(classifyShell('npm run --silent workflow-map'), 'workflow-map');
+  assert.equal(classifyShell('npm run --silent split -- status'), 'split');
+  assert.equal(classifyShell('npm -s run route -- list'), 'route');
+  assert.equal(classifyShell('npm run --loglevel=silent note -- list'), 'note');
+  assert.equal(classifyShell('npm run -s memo-x'), 'other');
   assert.equal(classifyShell('npm run split -- status'), 'split');
   assert.equal(classifyShell('node scripts/route-slip.mjs done y'), 'route');
   assert.equal(classifyShell('node scripts/workflow-map.mjs'), 'workflow-map');

@@ -543,7 +543,7 @@ export async function syncFiles({direction, project = projectDir, remoteRoot, tr
 // git에도 미디어 폴더에도 안 실리는 파일이 한 PC에만 있어 다른 PC에서 블로그 무인 실행이 안 됐다.
 // 값은 로그·출력·오류 문구에 절대 쓰지 않는다(파일 이름·키 이름·개수만).
 
-export const SECRET_FILES = ['.env', '.blogger-oauth-token.json', '.youtube-oauth-token.json'];
+export const SECRET_FILES = ['.env', '.blogger-oauth-token.json', '.youtube-oauth-token.json', '.adsense-oauth-token.json'];
 const SECRET_BACKUP_KEEP = 5; // allow-literal: 덮어쓰기 전 백업은 파일마다 최근 5개만 남긴다
 const ENV_LINE = /^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_.-]*)\s*=(.*)$/;
 

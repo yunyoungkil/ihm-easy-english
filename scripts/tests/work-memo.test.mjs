@@ -12,6 +12,7 @@ import {
   addWorkMemoComment,
   applyDiscussionComment,
   discussionThreadsForView,
+  missingDiscussionParts,
   renderWorkMemoBrief as renderBriefWithDiscussions,
   unansweredDiscussionComments,
   applyOwnerBug,
@@ -693,4 +694,19 @@ test('서버 관리 코드 통로: /api/workflow-map/owner-code 가 판정·저�
   assert.ok(start > 0, 'owner-code 라우트가 있어야 한다');
   const block = server.slice(start, start + 900);
   assert.ok(block.includes('applyOwnerCode') && block.includes('saveWorkMemos') && block.includes('regenerateWorkflowMap') && block.includes('queueOwnerWritePush'));
+});
+
+test('논의 기록은 반박·검증·나갈 방향·결론 네 칸이 다 차야 저장된다 (2026-12-19 대표님)', async () => {
+  const full = '[반박] 반대 근거 [검증] 실측 3건 [나갈 방향] 이렇게 [결론] 정함';
+  assert.deepEqual(missingDiscussionParts(full), []);
+  assert.deepEqual(missingDiscussionParts('[반박] 있음 [검증] [나갈 방향] 있음'), ['검증', '결론']);
+  assert.deepEqual(missingDiscussionParts(''), ['반박', '검증', '나갈 방향', '결론']);
+  // 명령 끝단: 칸이 빠지면 파일을 안 바꾸고 실패한다(없는 논의 번호라 통과해도 저장은 안 된다).
+  const {spawnSync} = await import('node:child_process');
+  const root = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
+  const run = (...args) => spawnSync(process.execPath, [join(root, 'scripts', 'work-memo.mjs'), 'discuss', '없는-논의', ...args], {cwd: root, encoding: 'utf8', windowsHide: true});
+  const bad = run('--text=그냥 결론만');
+  assert.notEqual(bad.status, 0);
+  assert.match(bad.stderr + bad.stdout, /빠진 칸: \[반박\] \[검증\] \[나갈 방향\] \[결론\]/);
+  for (const ok of [run('--text=' + full), run('--text=짧은 답', '--brief'), run('--text=대표님 글', '--by=대표님')]) assert.doesNotMatch(ok.stderr + ok.stdout, /빠진 칸/);
 });

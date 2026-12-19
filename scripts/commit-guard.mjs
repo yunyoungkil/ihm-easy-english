@@ -21,6 +21,7 @@ import {reviewTierRoleOf, slipStatus} from './route-slip.mjs';
 import {SKIP_SUBJECT_RE} from './handoff-auto.mjs';
 import {commitModelNotePath, isFreshCommitNote, pickCommitNoteForMessage, readCommitModelNote} from './model-gate.mjs';
 import {addPcTrailer} from './pc-activity.mjs';
+import {createSandboxDir, removeTempDirSafe, SANDBOX_TIMEOUT_MARGIN_MS} from './test-temp-sandbox.mjs';
 import {AI_IDEA_OPEN_MAX, isAiIdeaWho, openWorkMemos, parseIdeaMemo, zoneForPath} from './work-memo.mjs';
 
 const projectDir = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -456,7 +457,14 @@ async function runUnitTests() {
   const testScript = JSON.parse(readFileSync(join(projectDir, 'package.json'), 'utf8')).scripts?.test || '';
   const files = testScript.split(/\s+/).filter((t) => t.endsWith('.test.mjs'));
   // 2026-12-12: 시험 1,737개 전체가 이 PC(CPU 94% 부하)에서 327~470초 걸려 예전 5분 제한에 잘려 결과를 못 읽었다.
-  const res = await runNode(['scripts/test-temp-sandbox.mjs', ...files], {}, UNIT_TEST_TIMEOUT_MS, {cleanGit: true});
+  const sandboxDir = createSandboxDir();
+  const sandboxTimeoutMs = Math.max(1000, UNIT_TEST_TIMEOUT_MS - SANDBOX_TIMEOUT_MARGIN_MS); // allow-literal: 최소 제한 1초 하한
+  let res;
+  try {
+    res = await runNode(['scripts/test-temp-sandbox.mjs', `--timeout-ms=${sandboxTimeoutMs}`, ...files], {IHM_TEST_SANDBOX_DIR: sandboxDir}, UNIT_TEST_TIMEOUT_MS, {cleanGit: true});
+  } finally {
+    removeTempDirSafe(sandboxDir);
+  }
   const {pass, fail} = parseTestCounts(res.out);
   if (res.code !== 0 || fail > 0 || pass === 0) {
     const failed = (res.out.match(/^(?:not ok|✖) .+$/gm) || []).slice(0, 5).join('\n    ');

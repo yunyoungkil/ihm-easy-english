@@ -7,6 +7,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import test from 'node:test';
 import {
+  SECRET_FILES,
   SYNC_ROOTS,
   applyDeletedLedger,
   claudeProjectKey,
@@ -554,4 +555,46 @@ test('removeTreeSync & 정적 가드: 구글 드라이브 가상 드라이브 �
 
   const pcSyncSrc = readFileSync(join(process.cwd(), 'scripts', 'pc-sync.mjs'), 'utf8');
   assert.doesNotMatch(pcSyncSrc, /\brmSync\s*\(|import[^;]*\brmSync\b/, 'pc-sync.mjs에 fs.rmSync 호출/가져오기가 다시 들어가면 Windows Node v24 + Google Drive(G:)에서 서버가 0xC0000409로 즉시 종료된다');
+});
+
+test('syncSecrets: 애드센스 토큰(.adsense-oauth-token.json)도 PC 간 공유·백업·깨진 JSON 거부·비밀값 비노출 대상으로 포함된다(bug-20261219-3)', async () => {
+  assert.ok(SECRET_FILES.includes('.adsense-oauth-token.json'), 'SECRET_FILES에 .adsense-oauth-token.json이 있어야 한다');
+
+  // 1) 로컬에만 있으면 드라이브로 올리고, 값(SECRET_VALUE)은 로그·결과에 나오지 않는다
+  const t1 = secretsSetup();
+  writeFileSync(t1.lpath('.adsense-oauth-token.json'), '{"refresh_token":"SECRET_VALUE_ADS_LOCAL"}');
+  const logs1 = [];
+  const up = await syncSecrets({project: t1.project, remoteRoot: t1.remote, backupDir: t1.backupDir, log: (m) => logs1.push(m)});
+  assert.equal(readFileSync(t1.rpath('.adsense-oauth-token.json'), 'utf8'), '{"refresh_token":"SECRET_VALUE_ADS_LOCAL"}');
+  assert.deepEqual(up.sent, ['.adsense-oauth-token.json']);
+  assert.deepEqual(up.errors, []);
+  assert.ok(!(logs1.join('\n') + JSON.stringify(up)).includes('SECRET_VALUE'));
+
+  // 2) 드라이브 쪽이 더 새로우면 백업을 남기고 내려받는다
+  const t2 = secretsSetup();
+  writeFileSync(t2.lpath('.adsense-oauth-token.json'), '{"refresh_token":"SECRET_VALUE_ADS_OLD"}');
+  writeFileSync(t2.rpath('.adsense-oauth-token.json'), '{"refresh_token":"SECRET_VALUE_ADS_NEW"}');
+  setTime(t2.lpath('.adsense-oauth-token.json'), 1_000_000);
+  setTime(t2.rpath('.adsense-oauth-token.json'), 2_000_000);
+  const logs2 = [];
+  const down = await syncSecrets({project: t2.project, remoteRoot: t2.remote, backupDir: t2.backupDir, log: (m) => logs2.push(m)});
+  assert.equal(readFileSync(t2.lpath('.adsense-oauth-token.json'), 'utf8'), '{"refresh_token":"SECRET_VALUE_ADS_NEW"}');
+  assert.deepEqual(down.received, ['.adsense-oauth-token.json']);
+  const backups = readdirSync(t2.backupDir).filter((f) => f.startsWith('.adsense-oauth-token.json.'));
+  assert.equal(backups.length, 1);
+  assert.equal(readFileSync(join(t2.backupDir, backups[0]), 'utf8'), '{"refresh_token":"SECRET_VALUE_ADS_OLD"}');
+  assert.ok(!(logs2.join('\n') + JSON.stringify(down)).includes('SECRET_VALUE'));
+
+  // 3) 깨진 JSON은 더 새로워도 복사하지 않고 skippedInvalid에 남기며 비밀값은 노출하지 않는다
+  const t3 = secretsSetup();
+  writeFileSync(t3.lpath('.adsense-oauth-token.json'), '{"refresh_token":"SECRET_VALUE_GOOD"}');
+  writeFileSync(t3.rpath('.adsense-oauth-token.json'), '{"refresh_token":"SECRET_VALUE_BAD", broken');
+  setTime(t3.lpath('.adsense-oauth-token.json'), 1_000_000);
+  setTime(t3.rpath('.adsense-oauth-token.json'), 2_000_000);
+  const logs3 = [];
+  const bad = await syncSecrets({project: t3.project, remoteRoot: t3.remote, backupDir: t3.backupDir, log: (m) => logs3.push(m)});
+  assert.equal(readFileSync(t3.lpath('.adsense-oauth-token.json'), 'utf8'), '{"refresh_token":"SECRET_VALUE_GOOD"}');
+  assert.deepEqual(bad.skippedInvalid, ['.adsense-oauth-token.json']);
+  assert.deepEqual(bad.received, []);
+  assert.ok(!(logs3.join('\n') + JSON.stringify(bad)).includes('SECRET_VALUE'));
 });

@@ -84,13 +84,13 @@ description: 이해하면 쉬운영어 채널의 기획·성장 통합 워크플
 |---|---|---|---|
 | **다음 기획 입력 (`data/youtube/next-episode-input.md`)** | **Phase 1에서 가장 먼저**, 4, 6, 7 | 매일 루프 · `npm run next-input` | Phase 1에서 `/api/sync` 직후 새로 만든다 |
 | 우리 채널 숫자 (`/api/sync` 응답) | Phase 1, 6, 11 | 대시보드 동기화 | 매번 새로 받는다 |
-| 경쟁 허브 (`data/youtube/competitor-hub-v2/` `items/<영상ID>.json`) | Phase 3, 4, 6 | 매일 루프(새벽 1시) · `npm run pillar2` | 14-B절 수집 시각이 오래됐으면 Phase 3에서 `npm run pillar2 -- --keyword=<검색어>` |
+| 경쟁 허브 (`data/youtube/competitor-hub-v2/` `items/<영상ID>.json`) | Phase 3, 4, 6 | 매일 루프(새벽 1시) · `npm run pillar2` | 2절 갱신 시각(상세는 `--full` 14-B절)이 오래됐으면 Phase 3에서 `npm run pillar2 -- --keyword=<검색어>` |
 | 시청자 고민 (`competitor-hub-v2/audience-needs.json`) | Phase 1, 4, 7 | 기둥 2 수집 때 경쟁 댓글을 자동으로 거르고 분석 | `updatedAt`이 14일 넘으면 08 인사이트 1절을 먼저 |
 | 만든 소재 (`idea-board-history.json`) | Phase 1, 4 | 기획 확정 `selected` → 예약 `scheduled` → 공개 확인 `published` | 공개됐는데 빠진 영상이 있으면 그 자리에서 채운다 |
 | 기획 근거 (`BRIEF.md` "기획 근거" 칸) | Phase 3, 11 | Phase 4 선택 직후 | — |
 | 예측과 실제 (`REVIEW.md`) | Phase 2, 4, 6 | Phase 4(예측), Phase 11(실제·판정) | 공개 7일·28일이 지나면 Phase 11을 바로 |
 | 통한 요소 기록 (`success-patterns.json`) | Phase 4, 6, 7 | Phase 11 (1편이면 가설, 2편 이상이면 확정) | — |
-| Kill-First 피치 기록 (`pitch-log.json`) | Phase 1, 4 (`next-episode-input.md` 17절) | Phase 4 피치 직후 (채택·폐기 사유 기록) | — |
+| Kill-First 피치 기록 (`pitch-log.json`) | Phase 1, 4 (`next-episode-input.md` 4절) | Phase 4 피치 직후 (채택·폐기 사유 기록) | — |
 
 - 쓰기 전에 파일을 읽고 기존 형식을 지킨다. 출처(API 응답, `REVIEW.md`)가 있는 값만 쓰고, 숫자를 짐작으로 채우지 않는다.
 - Gemini를 부르는 갱신(댓글·대본 분석)은 지금처럼 비용·한도를 먼저 알린다. 동기화와 파일 읽기·쓰기는 묻지 않는다.

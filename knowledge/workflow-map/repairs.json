@@ -805,6 +805,36 @@
           "scripts/tests/impl-run.test.mjs"
         ]
       }
+    },
+    {
+      "id": "rep-20261220-community-viewport-immediate",
+      "stage": "C2",
+      "relatedStages": [
+        "C1",
+        "Y5"
+      ],
+      "memoId": "bug-20261219-8",
+      "discussionRef": {
+        "id": "2026-12-20-chat-community-post-immediate-publish",
+        "key": "immediate-publish-on-release"
+      },
+      "symptom": "12/19 커뮤니티 퀴즈 자동 게시 시 post-button-not-found로 실패하고, 공개 영상 퀴즈가 미래 예약으로 밀림",
+      "cause": "openBackgroundPage 축소 창에서 setViewportSize 없이 퀴즈 작성기를 채우면 '퀴즈 추가'가 펼쳐지지 않아 게시 버튼이 비활성으로 남았고, 공개 영상 게시물이 미래 예약으로 밀리는지 막는 검사가 없었음",
+      "fix": {
+        "commits": [
+          "c86f68b8"
+        ],
+        "files": [
+          "scripts/post-publish-pipeline.mjs",
+          "scripts/workflow-map.mjs"
+        ]
+      },
+      "verify": {
+        "type": "test",
+        "files": [
+          "scripts/tests/post-publish-pipeline.test.mjs"
+        ]
+      }
     }
   ]
 }

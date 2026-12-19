@@ -2529,11 +2529,13 @@ input:disabled, select:disabled {
 .plan-signal-card:hover { border-color:var(--accent-cyan); transform:translateY(-1px); }
 .plan-signal-card.active { border-color:var(--accent-cyan); background:rgba(0,229,255,0.12); box-shadow:0 0 18px rgba(0,229,255,0.14); }
 .plan-list-wrap { display:flex; flex-direction:column; gap:8px; }
-.plan-row { display:grid; grid-template-columns:150px minmax(220px, 2.2fr) minmax(150px, 1.1fr) minmax(170px, 1.2fr) 150px; gap:12px; align-items:center; padding:12px 14px; border-radius:11px; background:rgba(13,19,32,0.92); border:1px solid var(--border-subtle); cursor:pointer; transition:border-color .14s ease, background .14s ease; }
+.plan-row { display:grid; grid-template-columns:144px minmax(200px, 1.9fr) minmax(130px, 0.95fr) minmax(250px, 1.85fr) 136px; gap:12px; align-items:start; padding:12px 14px; border-radius:11px; background:rgba(13,19,32,0.92); border:1px solid var(--border-subtle); cursor:pointer; transition:border-color .14s ease, background .14s ease; }
 .plan-row:hover { border-color:rgba(0,229,255,0.55); background:rgba(19,29,48,0.95); }
 .plan-row.selected { border-color:var(--accent-cyan); background:rgba(0,229,255,0.09); }
 .plan-row.legacy { opacity:0.82; border-style:dashed; }
 @media (max-width: 1180px) { .plan-row { grid-template-columns:1fr; gap:8px; } }
+.plan-metrics-stack { display:flex; flex-direction:column; gap:4px; min-width:0; font-size:11.5px; line-height:1.4; }
+.plan-metrics-line { display:flex; align-items:center; gap:5px; flex-wrap:wrap; min-width:0; }
 .plan-chip { display:inline-flex; align-items:center; gap:4px; padding:2px 7px; border-radius:999px; font-size:11px; font-weight:700; border:1px solid rgba(148,163,184,0.3); background:rgba(15,23,42,0.75); color:var(--text-normal); white-space:nowrap; }
 .plan-chip.ok { border-color:rgba(16,185,129,0.55); color:#6ee7b7; background:rgba(16,185,129,0.12); }
 .plan-chip.warn { border-color:rgba(245,158,11,0.55); color:#fcd34d; background:rgba(245,158,11,0.12); }
@@ -3782,6 +3784,104 @@ function formatCalendarDateHeading(dateKst, todayKst) {
   return Number(parts[1]) + '월 ' + Number(parts[2]) + '일 (' + wd + ')' + tag;
 }
 
+function formatPlanDurKo(sec) {
+  if (typeof sec !== 'number' || !Number.isFinite(sec)) return '집계 중';
+  const s = Math.round(sec);
+  if (s < 60) return s + '초';
+  const m = Math.floor(s / 60);
+  const rem = s % 60;
+  return m + '분' + (rem > 0 ? ' ' + rem + '초' : '');
+}
+
+function formatYoutubeCtrLine(d) {
+  if (!d) return '집계 중';
+  if (typeof d.impressions === 'number' && d.impressions > 0 && typeof d.ctr === 'number') {
+    const clkText = d.clicksExact && typeof d.clicks === 'number'
+      ? fmt.format(d.clicks)
+      : (d.ctr === 0 ? '0' : (typeof d.clicksEst === 'number' ? '약 ' + fmt.format(d.clicksEst) : '?'));
+    return '클릭률 ' + d.ctr + '% (' + clkText + '/' + fmt.format(d.impressions) + ')';
+  }
+  if (d.impressions === 0) return '노출 0 (클릭 전)';
+  return '노출 집계 중';
+}
+
+function formatRetPointLabel(pt, defaultLabel) {
+  if (!pt || pt.watchPct == null) return '';
+  const lbl = (typeof pt.sec === 'number' && typeof pt.targetSec === 'number' && Math.abs(pt.sec - pt.targetSec) >= 3)
+    ? (pt.sec + '초')
+    : defaultLabel;
+  return lbl + ' ' + pt.watchPct + '%';
+}
+
+function planRelChipClass(score) {
+  if (typeof score !== 'number' || !Number.isFinite(score)) return 'muted';
+  if (score >= 50) return 'ok';
+  if (score >= 35) return 'warn';
+  return 'danger';
+}
+
+function getPlanSortCtr(it) {
+  const d = it.youtubeOutcome?.display;
+  if (d || it.youtubeOutcome) {
+    const imp = d?.impressions ?? it.youtubeOutcome?.impressions7d;
+    const rate = d?.ctr ?? it.youtubeOutcome?.ctr7d;
+    if (typeof imp === 'number' && imp > 0 && typeof rate === 'number') return rate;
+    return -1;
+  }
+  const bs = it.blogSignals;
+  if (typeof bs?.impressions28d === 'number' && bs.impressions28d > 0 && typeof bs?.ctr28d === 'number') return bs.ctr28d;
+  return -1;
+}
+
+function getPlanSortClicks(it) {
+  const d = it.youtubeOutcome?.display;
+  if (d || it.youtubeOutcome) {
+    const c = d?.clicksExact && typeof d.clicks === 'number' ? d.clicks : d?.clicksEst;
+    return typeof c === 'number' ? c : -1;
+  }
+  const bs = it.blogSignals;
+  return typeof bs?.clicks28d === 'number' ? bs.clicks28d : -1;
+}
+
+function getPlanSortImpressions(it) {
+  const d = it.youtubeOutcome?.display;
+  if (d || it.youtubeOutcome) {
+    const imp = d?.impressions ?? it.youtubeOutcome?.impressions7d;
+    return typeof imp === 'number' ? imp : -1;
+  }
+  const bs = it.blogSignals;
+  return typeof bs?.impressions28d === 'number' ? bs.impressions28d : -1;
+}
+
+function getPlanSortRetention(it) {
+  const d = it.youtubeOutcome?.display;
+  if (d || it.youtubeOutcome) {
+    const v = d?.avgViewPct ?? it.youtubeOutcome?.avgViewPct;
+    return typeof v === 'number' ? v : -1;
+  }
+  const cl = it.blogSignals?.clarity;
+  return (cl && (cl.sessions || 0) > 0 && typeof cl.scrollDepthPct === 'number') ? cl.scrollDepthPct : -1;
+}
+
+function getPlanSortStayed(it) {
+  const d = it.youtubeOutcome?.display;
+  if (d || it.youtubeOutcome) {
+    const v = d?.stayedPct ?? it.youtubeOutcome?.stayedPct;
+    return typeof v === 'number' ? v : -1;
+  }
+  return -1;
+}
+
+function getPlanSortViews(it) {
+  const d = it.youtubeOutcome?.display;
+  if (d || it.youtubeOutcome) {
+    const v = d?.views ?? it.youtubeOutcome?.views7d;
+    return typeof v === 'number' ? v : -1;
+  }
+  const cl = it.blogSignals?.clarity;
+  return (cl && typeof cl.sessions === 'number') ? cl.sessions : -1;
+}
+
 function getFilteredPlanningItems(board) {
   const all = Array.isArray(board?.items) ? board.items : [];
   let list = gPlanShowLegacy ? all.slice() : all.filter(it => !it.isLegacy);
@@ -3809,8 +3909,14 @@ function getFilteredPlanningItems(board) {
     list.sort((a, b) => (pRank[a.ownerNote?.priority || ''] ?? 2) - (pRank[b.ownerNote?.priority || ''] ?? 2) || (sRank[a.state] ?? 9) - (sRank[b.state] ?? 9));
   } else if (gPlanSort === 'latest') {
     list.sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+  } else if (gPlanSort === 'ctr') {
+    list.sort((a, b) => (getPlanSortCtr(b) - getPlanSortCtr(a)) || (getPlanSortClicks(b) - getPlanSortClicks(a)) || (getPlanSortImpressions(b) - getPlanSortImpressions(a)));
+  } else if (gPlanSort === 'retention') {
+    list.sort((a, b) => (getPlanSortRetention(b) - getPlanSortRetention(a)) || ((b.youtubeOutcome?.retention?.relativeAvgScore ?? -1) - (a.youtubeOutcome?.retention?.relativeAvgScore ?? -1)));
+  } else if (gPlanSort === 'stayed') {
+    list.sort((a, b) => (getPlanSortStayed(b) - getPlanSortStayed(a)) || (getPlanSortViews(b) - getPlanSortViews(a)));
   } else if (gPlanSort === 'views') {
-    list.sort((a, b) => ((b.youtubeOutcome?.views7d ?? -1) - (a.youtubeOutcome?.views7d ?? -1)));
+    list.sort((a, b) => (getPlanSortViews(b) - getPlanSortViews(a)));
   }
   return list;
 }
@@ -3880,17 +3986,76 @@ function renderPlanningDetailDrawer(item) {
       '</div></div>';
 
     if (yo) {
-      const nOr = (v, suffix) => (typeof v === 'number' ? fmt.format(v) + (suffix || '') : '집계 중');
+      const d = yo.display || null;
+      const ret = yo.retention || null;
+      const isShorts = item.channel === 'youtube_shorts';
       const verdictLabel = formatVerdictLabel(yo.verdicts?.unified || yo.unifiedVerdict);
       const srcParts = formatSourcesSummary(yo.sources);
+      const ctrCellText = d
+        ? (typeof d.impressions === 'number' && d.impressions > 0 && typeof d.ctr === 'number'
+          ? (d.ctr + '% (' + (d.clicksExact && typeof d.clicks === 'number' ? fmt.format(d.clicks) : (d.ctr === 0 ? '0' : (typeof d.clicksEst === 'number' ? '약 ' + fmt.format(d.clicksEst) : '?'))) + '/' + fmt.format(d.impressions) + ')')
+          : (d.impressions === 0 ? '노출 0 (클릭 전)' : '노출 집계 중'))
+        : '집계 중';
+      const avgDurText = (d?.avgViewSec != null ? formatPlanDurKo(d.avgViewSec) : '집계 중')
+        + (d?.avgViewPct != null ? ' (' + d.avgViewPct + '%)' : '')
+        + (d?.durationSec ? ' / 전체 ' + formatPlanDurKo(d.durationSec) : '');
+      const box4Title = isShorts ? '안 넘김 비율' : '평균 상대 지속률';
+      const box4Val = isShorts
+        ? (d?.stayedPct != null ? d.stayedPct + '%' : '집계 중')
+        : (ret?.relativeAvgScore != null ? ret.relativeAvgScore + '점 (평균 50점)' : '집계 전');
+      const subsVal = d?.subs != null ? ((d.subs > 0 ? '+' : '') + d.subs + '명') : '집계 중';
+      const viewersTitle = '신규 / 재방문' + (d?.viewersPeriodLabel ? ' (' + d.viewersPeriodLabel + ')' : '');
+      const viewersVal = d?.newViewers != null
+        ? ('신규 ' + fmt.format(d.newViewers) + ' · 재방문 ' + fmt.format(d.returningViewers ?? 0))
+        : '집계 전';
+
+      let retBlockHtml = '';
+      if (ret) {
+        const ptItems = [
+          ret.at10s ? { label: formatRetPointLabel(ret.at10s, '10초'), rel: ret.at10s.relativeScore } : null,
+          ret.at30s ? { label: formatRetPointLabel(ret.at30s, '30초'), rel: ret.at30s.relativeScore } : null,
+          ret.atHalf?.watchPct != null ? { label: '절반 ' + ret.atHalf.watchPct + '%', rel: ret.atHalf.relativeScore } : null,
+          ret.atEnd?.watchPct != null ? { label: '끝 ' + ret.atEnd.watchPct + '%', rel: ret.atEnd.relativeScore } : null,
+        ].filter(Boolean);
+        const ptsHtml = ptItems.length
+          ? '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">' +
+              ptItems.map(p => '<span class="plan-chip ' + planRelChipClass(p.rel) + '">' + esc(p.label) + (p.rel != null ? ' (상대 ' + p.rel + '점)' : '') + '</span>').join('') +
+            '</div>'
+          : '';
+        const avgRelHtml = ret.relativeAvgScore != null
+          ? '<div style="font-size:11.5px;color:var(--text-normal);margin-bottom:4px;"><b>평균 상대 지속률:</b> <span class="plan-chip ' + planRelChipClass(ret.relativeAvgScore) + '">상대 ' + ret.relativeAvgScore + '점</span> · 유튜브 같은 길이 평균 50점' + (ret.startDate && ret.endDate ? ' (' + esc(ret.startDate + ' ~ ' + ret.endDate) + ')' : '') + '</div>'
+          : '';
+        const dropsHtml = Array.isArray(ret.topDrops) && ret.topDrops.length
+          ? '<div style="font-size:11.5px;color:#fda4af;"><b>가장 큰 이탈 구간:</b> ' + ret.topDrops.map(dr => esc(dr.fromSec + '~' + dr.toSec + '초 (-' + dr.dropPct + '%p)')).join(' · ') + '</div>'
+          : '';
+        retBlockHtml = '<div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:rgba(7,12,22,0.75);border:1px solid rgba(148,163,184,0.18);">' +
+          '<div style="font-size:11.5px;font-weight:700;color:var(--text-bright);margin-bottom:6px;">📉 어디까지 봤는지 (이탈 곡선)</div>' +
+          ptsHtml + avgRelHtml + dropsHtml +
+        '</div>';
+      } else {
+        retBlockHtml = '<div style="font-size:11.5px;color:var(--text-muted);margin-top:6px;">이탈 곡선: 집계 전 (공개 7일 후·조회 일정 수 이상부터 자동 수집)</div>';
+      }
+
+      const recentRefHtml = (yo.ready && yo.recent)
+        ? '<div style="font-size:11.5px;color:var(--text-muted);margin-top:6px;padding-top:6px;border-top:1px dashed rgba(148,163,184,0.2);"><b>' + esc(yo.recent.periodLabel) + ' 참고:</b> ' + esc(formatYoutubeCtrLine(yo.recent)) + ' · 조회 ' + esc(yo.recent.views != null ? fmt.format(yo.recent.views) + '회' : '집계 중') + ' · 평균 ' + esc(formatPlanDurKo(yo.recent.avgViewSec)) + (yo.recent.avgViewPct != null ? ' (' + esc(yo.recent.avgViewPct) + '%)' : '') + '</div>'
+        : '';
+
       bodyHtml += '<div class="plan-drawer-sec">' +
-        '<h4>📊 7일 실측 · 3쌍 A/B · 4축 병목 <span class="plan-chip ' + (yo.ready ? 'ok' : 'warn') + '" style="margin-left:6px">' + esc(yo.confidence || '집계 전') + '</span></h4>' +
+        '<h4>📊 시청자 지표 · 어디까지 봤는지 · A/B ' +
+          '<span class="plan-chip ' + (yo.ready ? 'ok' : 'warn') + '" style="margin-left:6px">' + esc(yo.confidence || '집계 전') + '</span>' +
+          '<span class="plan-chip ' + (d?.isSettled ? 'ok' : 'info') + '" style="margin-left:4px">' + esc(d?.periodLabel || '집계 전') + '</span>' +
+        '</h4>' +
         '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px;font-size:12px;">' +
-          '<div><div style="color:var(--text-muted);font-size:11px">7일 조회</div><b>' + esc(nOr(yo.views7d, '회')) + '</b></div>' +
-          '<div><div style="color:var(--text-muted);font-size:11px">노출 / CTR</div><b>' + esc(yo.impressions7d != null ? fmt.format(yo.impressions7d) + ' / ' + (yo.ctr7d != null ? yo.ctr7d + '%' : '-') : '집계 중') + '</b></div>' +
-          '<div><div style="color:var(--text-muted);font-size:11px">시청 지속 / 구독</div><b>' + esc((yo.avgViewPct != null ? yo.avgViewPct + '%' : '집계 중') + (yo.subs7d != null ? ' · +' + yo.subs7d : '')) + '</b></div>' +
+          '<div><div style="color:var(--text-muted);font-size:11px">클릭률 (클릭/노출)</div><b>' + esc(ctrCellText) + '</b></div>' +
+          '<div><div style="color:var(--text-muted);font-size:11px">조회수</div><b>' + esc(d?.views != null ? fmt.format(d.views) + '회' : '집계 중') + '</b></div>' +
+          '<div><div style="color:var(--text-muted);font-size:11px">평균 시청시간 (비율)</div><b>' + esc(avgDurText) + '</b></div>' +
+          '<div><div style="color:var(--text-muted);font-size:11px">' + esc(box4Title) + '</div><b>' + esc(box4Val) + '</b></div>' +
+          '<div><div style="color:var(--text-muted);font-size:11px">구독 변화</div><b>' + esc(subsVal) + '</b></div>' +
+          '<div><div style="color:var(--text-muted);font-size:11px">' + esc(viewersTitle) + '</div><b>' + esc(viewersVal) + '</b></div>' +
         '</div>' +
-        (verdictLabel ? '<div style="font-size:12px;margin-bottom:6px;"><b>판정:</b> <span class="plan-chip ' + verdictChipClass(verdictLabel) + '">' + esc(verdictLabel) + '</span></div>' : '') +
+        retBlockHtml +
+        recentRefHtml +
+        (verdictLabel ? '<div style="font-size:12px;margin-top:8px;margin-bottom:6px;"><b>판정:</b> <span class="plan-chip ' + verdictChipClass(verdictLabel) + '">' + esc(verdictLabel) + '</span></div>' : '') +
         (yo.bottleneck ? '<div style="font-size:12px;color:#fcd34d;margin-bottom:6px;"><b>4축 병목:</b> ' + esc(yo.bottleneck) + '</div>' : '') +
         (srcParts.length ? '<div style="font-size:12px;color:var(--text-normal);margin-bottom:6px;"><b>기획 근거:</b> ' + esc(srcParts.join(' · ')) + '</div>' : '') +
         (yo.abTest ? '<div style="font-size:12px;color:#67e8f9;"><b>3쌍 A/B:</b> ' + esc(yo.abTest.state === 'running' ? '진행 중' : '완료') + (yo.abTest.headline ? ' — ' + esc(yo.abTest.headline) : '') + '</div>' : '') +
@@ -3956,13 +4121,39 @@ function renderPlanningDetailDrawer(item) {
         (bs.sources?.length ? '<div><b style="color:var(--text-bright)">공식 출처 (' + bs.sources.length + '):</b> ' + esc(bs.sources.slice(0, 3).join(' · ')) + '</div>' : '') +
       '</div></div>';
 
+    const cl = bs.clarity || null;
+    const gscCtrStr = (typeof bs.impressions28d === 'number' && bs.impressions28d > 0 && bs.ctr28d != null)
+      ? (bs.ctr28d + '% (' + fmt.format(bs.clicks28d || 0) + '/' + fmt.format(bs.impressions28d) + ')')
+      : (bs.impressions28d === 0 ? '노출 0 · 클릭 0' : '집계 전');
+    let clarityDetailHtml = '';
+    if (cl && (cl.sessions || 0) > 0) {
+      const timeStr = formatPlanDurKo(cl.activeTimeSec) + (cl.totalTimeSec != null ? ' / 전체 ' + formatPlanDurKo(cl.totalTimeSec) : '');
+      const reachList = [
+        cl.devices?.mobile?.reachText ? '<div>📱 ' + esc(cl.devices.mobile.reachText) + '</div>' : '',
+        cl.devices?.pc?.reachText ? '<div>🖥️ ' + esc(cl.devices.pc.reachText) + '</div>' : '',
+      ].filter(Boolean).join('');
+      clarityDetailHtml = '<div style="margin-top:10px;padding:8px 10px;border-radius:8px;background:rgba(7,12,22,0.75);border:1px solid rgba(148,163,184,0.18);display:flex;flex-direction:column;gap:6px;">' +
+        '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:12px;">' +
+          '<div><div style="color:var(--text-muted);font-size:11px">방문 수</div><b>' + esc(fmt.format(cl.sessions)) + '회</b></div>' +
+          '<div><div style="color:var(--text-muted);font-size:11px">머문 시간 (활성/전체)</div><b>' + esc(timeStr) + '</b></div>' +
+          '<div><div style="color:var(--text-muted);font-size:11px">스크롤 깊이</div><b>' + esc(cl.scrollDepthPct != null ? cl.scrollDepthPct + '%' : '—') + '</b></div>' +
+        '</div>' +
+        (reachList ? '<div style="font-size:11.5px;color:#bae6fd;line-height:1.5;">' + reachList + '</div>' : '') +
+        (cl.quickbackPct != null ? '<div style="font-size:11.5px;color:var(--text-normal);"><b>빠른 이탈:</b> ' + esc(cl.quickbackPct) + '%</div>' : '') +
+        (cl.verdictState ? '<div style="font-size:11px;color:var(--text-muted);"><span class="plan-chip ' + (cl.verdictState === '보류' ? 'warn' : 'info') + '" style="font-size:10px;">' + esc(cl.verdictState) + '</span>' + (cl.verdictReasons?.[0] ? ' ' + esc(cl.verdictReasons[0]) : '') + '</div>' : '') +
+      '</div>';
+    } else {
+      clarityDetailHtml = '<div style="font-size:11.5px;color:var(--text-muted);margin-top:8px;">클래리티 읽기 기록 없음 (방문 0회 또는 집계 전)</div>';
+    }
+
     bodyHtml += '<div class="plan-drawer-sec">' +
-      '<h4>🔎 구글 색인 & 28일 실측</h4>' +
+      '<h4>🔎 구글 검색 (28일) & 클래리티 읽기 지표</h4>' +
       '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px;">' +
         '<span class="plan-chip ' + planIndexChipClass(bs.indexState) + '">색인: ' + esc(bs.indexState || '집계 전') + '</span>' +
-        '<span>28일 노출: <b>' + esc(bs.impressions28d != null ? fmt.format(bs.impressions28d) : '집계 전') + '</b></span>' +
-        '<span>클릭: <b>' + esc(bs.clicks28d != null ? fmt.format(bs.clicks28d) : '집계 전') + '</b></span>' +
+        '<span>클릭률: <b>' + esc(gscCtrStr) + '</b></span>' +
+        (bs.position28d != null ? '<span>평균 순위: <b>' + esc(bs.position28d) + '위</b></span>' : '') +
       '</div>' +
+      clarityDetailHtml +
       (item.channel === 'blog_tech' && gPlanningBoard?.coupangLocalSummary
         ? '<div style="font-size:11px;color:var(--text-muted);margin-top:8px;">🔒 쿠팡 최근 28일(로컬 읽기 전용 · 저장소 미기록): 클릭 ' + esc(gPlanningBoard.coupangLocalSummary.clicks ?? '기록 없음') + ' · 주문 ' + esc(gPlanningBoard.coupangLocalSummary.orders ?? '기록 없음') + '</div>'
         : '') +
@@ -4338,7 +4529,10 @@ function renderPlanningTab() {
           '<option value="stage"' + (gPlanSort === 'stage' ? ' selected' : '') + '>정렬: 진행 우선</option>' +
           '<option value="priority"' + (gPlanSort === 'priority' ? ' selected' : '') + '>정렬: 우선순위순</option>' +
           '<option value="latest"' + (gPlanSort === 'latest' ? ' selected' : '') + '>정렬: 최신순</option>' +
-          '<option value="views"' + (gPlanSort === 'views' ? ' selected' : '') + '>정렬: 7일 조회순</option>' +
+          '<option value="ctr"' + (gPlanSort === 'ctr' ? ' selected' : '') + '>정렬: 클릭률 높은 순</option>' +
+          '<option value="retention"' + (gPlanSort === 'retention' ? ' selected' : '') + '>정렬: 시청 지속률·스크롤순</option>' +
+          '<option value="stayed"' + (gPlanSort === 'stayed' ? ' selected' : '') + '>정렬: 쇼츠 안 넘김순</option>' +
+          '<option value="views"' + (gPlanSort === 'views' ? ' selected' : '') + '>정렬: 조회수순</option>' +
         '</select>' +
         '<input id="plan-search-input" type="search" value="' + esc(gPlanQuery) + '" placeholder="제목·키워드·메모 검색..." style="background:#070c16;color:var(--text-bright);border:1px solid var(--border-subtle);border-radius:7px;padding:5px 10px;font-size:12px;width:190px;">' +
         '<label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--text-muted);cursor:pointer;">' +
@@ -4389,21 +4583,71 @@ function renderPlanningTab() {
         '</div>';
       }
 
-      // 4열: 결과·검증 1칸
+      // 4열: 결과·지표 (유튜브 3줄 / 블로그 3줄)
       let resultColHtml = '';
       if (it.youtubeOutcome) {
         const yo = it.youtubeOutcome;
-        if (it.state === 'published' && yo.ready) {
-          resultColHtml = '<div style="font-size:12px;">' +
-            '<b>' + (yo.views7d != null ? fmt.format(yo.views7d) + '회' : '집계 중') + '</b>' +
-            (yo.unifiedVerdict ? ' · <span style="color:#6ee7b7">' + esc(yo.unifiedVerdict) + '</span>' : '') +
-            '<div style="font-size:11px;color:var(--text-muted);margin-top:2px;">' + esc(yo.confidence) + (yo.bottleneck ? ' · ' + esc(yo.bottleneck.slice(0, 26)) : '') + '</div>' +
-          '</div>';
-        } else if (it.state === 'published') {
-          resultColHtml = '<div style="font-size:12px;display:flex;flex-direction:column;gap:3px;">' +
-            '<span class="plan-chip warn">⏳ 집계 ' + esc(yo.daysUntilSettle != null ? (yo.daysUntilSettle <= 0 ? '정산 가능' : 'D-' + yo.daysUntilSettle) : '중') + '</span>' +
-            (yo.abTest?.state === 'running' ? '<span class="plan-chip info">🧪 3쌍 A/B 진행 중</span>' : '') +
-          '</div>';
+        if (it.state === 'published') {
+          const d = yo.display || null;
+          const ret = yo.retention || null;
+          const isShorts = it.channel === 'youtube_shorts';
+          const hasAnyNum = Boolean(d && (d.views != null || d.impressions != null || d.avgViewPct != null || d.stayedPct != null));
+          if (hasAnyNum) {
+            const periodBadge = '<span class="plan-chip ' + (d.isSettled ? 'ok' : 'warn') + '" style="font-size:10px;padding:1px 6px;">' + esc(d.isSettled ? '7일' : ('⏳ ' + (d.periodLabel || '집계 중'))) + '</span>';
+            const abBadge = yo.abTest?.state === 'running' ? '<span class="plan-chip info" style="font-size:10px;padding:1px 6px;">🧪 A/B</span>' : '';
+            const line1 = isShorts
+              ? '<div class="plan-metrics-line"><b>안 넘김 ' + esc(d.stayedPct != null ? d.stayedPct + '%' : '집계 중') + '</b><span style="color:var(--text-muted)">· 조회 ' + esc(d.views != null ? fmt.format(d.views) + '회' : '집계 중') + '</span>' + periodBadge + abBadge + '</div>'
+              : '<div class="plan-metrics-line"><b>' + esc(formatYoutubeCtrLine(d)) + '</b><span style="color:var(--text-muted)">· 조회 ' + esc(d.views != null ? fmt.format(d.views) + '회' : '집계 중') + '</span>' + periodBadge + abBadge + '</div>';
+
+            const line2Parts = ['평균 ' + formatPlanDurKo(d.avgViewSec) + (d.avgViewPct != null ? ' (' + d.avgViewPct + '%)' : '')];
+            if (isShorts && typeof d.impressions === 'number' && d.impressions > 0 && typeof d.ctr === 'number') {
+              line2Parts.push(formatYoutubeCtrLine(d));
+            }
+            if (d.subs != null && d.subs !== 0) {
+              line2Parts.push('구독 ' + (d.subs > 0 ? '+' : '') + d.subs);
+            }
+            const verdictSpan = (d.isSettled && yo.unifiedVerdict)
+              ? ' <span style="color:#6ee7b7;font-weight:700;">· ' + esc(yo.unifiedVerdict) + '</span>'
+              : '';
+            const line2 = '<div class="plan-metrics-line" style="color:var(--text-normal);"><span>' + esc(line2Parts.join(' · ')) + '</span>' + verdictSpan + '</div>';
+
+            let line3 = '';
+            if (ret) {
+              const pt1 = isShorts ? formatRetPointLabel(ret.at10s, '10초') : formatRetPointLabel(ret.at30s, '30초');
+              const ptHalf = ret.atHalf?.watchPct != null ? ('절반 ' + ret.atHalf.watchPct + '%') : '';
+              const retText = [pt1, ptHalf].filter(Boolean).join(' · ');
+              const retFullRange = (ret.startDate && ret.endDate) ? (ret.startDate + ' ~ ' + ret.endDate) : '';
+              const retShortRange = (ret.startDate && ret.endDate)
+                ? (String(ret.startDate).slice(5, 10).replace('-', '/') + '~' + String(ret.endDate).slice(5, 10).replace('-', '/'))
+                : '';
+              const relChip = ret.relativeAvgScore != null
+                ? '<span class="plan-chip ' + planRelChipClass(ret.relativeAvgScore) + '" style="font-size:10px;padding:1px 6px;" title="' + esc((retFullRange ? '이탈 곡선 기간: ' + retFullRange + ' · ' : '') + '유튜브 같은 길이 평균 50점') + '">상대 ' + ret.relativeAvgScore + '점</span>'
+                : '';
+              const retPeriodSpan = retShortRange
+                ? '<span style="color:var(--text-muted);font-size:10.5px;" title="' + esc('이탈 곡선 집계 기간: ' + retFullRange) + '">· 곡선 ' + esc(retShortRange) + '</span>'
+                : '';
+              const settleDueSpan = !yo.ready && yo.daysUntilSettle != null
+                ? '<span style="color:var(--text-muted);font-size:10.5px;">· 정산 ' + esc(yo.daysUntilSettle <= 0 ? '가능' : 'D-' + yo.daysUntilSettle) + '</span>'
+                : '';
+              line3 = '<div class="plan-metrics-line" style="color:var(--text-muted);font-size:11px;">' +
+                (retText ? '<span>' + esc(retText) + '</span>' : '') +
+                relChip +
+                retPeriodSpan +
+                settleDueSpan +
+              '</div>';
+            } else {
+              const settleDueSpan = !yo.ready && yo.daysUntilSettle != null
+                ? ' · 정산 예정 ' + (yo.daysUntilSettle <= 0 ? '정산 가능' : 'D-' + yo.daysUntilSettle)
+                : '';
+              line3 = '<div class="plan-metrics-line"><span style="color:var(--text-muted);font-size:10.5px;">이탈 곡선 집계 전' + esc(settleDueSpan) + '</span></div>';
+            }
+            resultColHtml = '<div class="plan-metrics-stack">' + line1 + line2 + line3 + '</div>';
+          } else {
+            resultColHtml = '<div style="font-size:12px;display:flex;flex-direction:column;gap:3px;">' +
+              '<span class="plan-chip warn">⏳ 집계 ' + esc(yo.daysUntilSettle != null ? (yo.daysUntilSettle <= 0 ? '정산 가능' : 'D-' + yo.daysUntilSettle) : '중') + '</span>' +
+              (yo.abTest?.state === 'running' ? '<span class="plan-chip info">🧪 3쌍 A/B 진행 중</span>' : '') +
+            '</div>';
+          }
         } else if (it.state === 'scheduled') {
           resultColHtml = '<div style="font-size:12px;color:#fcd34d;">📅 ' + esc(formatPlanDateKst(it.scheduledAt) || '예약됨') + '</div>';
         } else {
@@ -4411,10 +4655,35 @@ function renderPlanningTab() {
         }
       } else if (it.blogSignals) {
         const bs = it.blogSignals;
-        resultColHtml = '<div style="font-size:12px;display:flex;flex-direction:column;gap:3px;">' +
-          '<span class="plan-chip ' + planIndexChipClass(bs.indexState) + '">색인: ' + esc(bs.indexState) + '</span>' +
-          (bs.impressions28d != null ? '<span style="font-size:11px;color:var(--text-muted);">28일 노출 ' + fmt.format(bs.impressions28d) + ' · 클릭 ' + fmt.format(bs.clicks28d || 0) + '</span>' : (it.scheduledAt ? '<span style="font-size:11px;color:#fcd34d;">📅 ' + esc(formatPlanDateKst(it.scheduledAt)) + '</span>' : '')) +
-        '</div>';
+        if (it.state === 'published') {
+          const gscText = (typeof bs.impressions28d === 'number' && bs.impressions28d > 0 && bs.ctr28d != null)
+            ? '<b>구글 클릭률 ' + esc(bs.ctr28d) + '% (' + esc(fmt.format(bs.clicks28d || 0) + '/' + fmt.format(bs.impressions28d)) + ')</b>'
+            : (bs.impressions28d === 0
+              ? '<span style="color:var(--text-muted)">28일 노출 0 · 클릭 0</span>'
+              : '<span style="color:var(--text-muted)">구글 집계 전</span>');
+          const cl = bs.clarity || null;
+          let clarityLine = '';
+          if (cl && (cl.sessions || 0) > 0) {
+            clarityLine = '<div class="plan-metrics-line" style="color:var(--text-normal);">방문 ' + esc(fmt.format(cl.sessions)) + '회 · 머문 ' + esc(formatPlanDurKo(cl.activeTimeSec)) + ' · 스크롤 ' + esc(cl.scrollDepthPct != null ? cl.scrollDepthPct + '%' : '—') + '</div>';
+          } else if (cl && cl.sessions === 0) {
+            clarityLine = '<div class="plan-metrics-line" style="color:var(--text-muted);">방문 0회 (클래리티 집계 중)</div>';
+          } else {
+            clarityLine = '<div class="plan-metrics-line" style="color:var(--text-muted);">클래리티 기록 없음</div>';
+          }
+          const reachLine = cl?.reachShort
+            ? '<div style="font-size:11px;color:#bae6fd;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:280px;" title="' + esc(cl.reachLabel || cl.reachShort) + '">도달: ' + esc(cl.reachShort) + '</div>'
+            : '';
+          resultColHtml = '<div class="plan-metrics-stack">' +
+            '<div class="plan-metrics-line"><span class="plan-chip ' + planIndexChipClass(bs.indexState) + '">색인: ' + esc(bs.indexState) + '</span>' + gscText + '</div>' +
+            clarityLine +
+            reachLine +
+          '</div>';
+        } else {
+          resultColHtml = '<div style="font-size:12px;display:flex;flex-direction:column;gap:3px;">' +
+            '<span class="plan-chip ' + planIndexChipClass(bs.indexState) + '">색인: ' + esc(bs.indexState) + '</span>' +
+            (bs.impressions28d != null ? '<span style="font-size:11px;color:var(--text-muted);">28일 노출 ' + fmt.format(bs.impressions28d) + ' · 클릭 ' + fmt.format(bs.clicks28d || 0) + '</span>' : (it.scheduledAt ? '<span style="font-size:11px;color:#fcd34d;">📅 ' + esc(formatPlanDateKst(it.scheduledAt)) + '</span>' : '')) +
+          '</div>';
+        }
       } else {
         resultColHtml = '<div style="font-size:11px;color:var(--text-muted);">' + esc(it.subStage) + '</div>';
       }

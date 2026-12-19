@@ -37,6 +37,174 @@ const NEXT_LONGFORM_TARGET = '2026-12-28';
 const SETTLE_DAYS_AFTER_PUBLISH = 10; // allow-literal: 공개+10일 이후 7일 성과 확정 기준
 const MIN_NEW_WORKFLOW_SAMPLE = 10; // allow-literal: 표본 부족(가설) 기준
 const MEMO_MAX_CHARS = 300; // allow-literal: 대표님 한 줄 메모 상한
+const RETENTION_TARGET_10S = 10; // allow-literal: 초반 10초 시청 유지 확인 기준
+const RETENTION_TARGET_30S = 30; // allow-literal: 유튜브 인트로 30초 시청 유지 확인 기준
+const RETENTION_HALF_RATIO = 0.5; // allow-literal: 영상 절반(50%) 시청 유지 지점
+const RETENTION_END_RATIO = 1; // allow-literal: 영상 끝(100%) 시청 유지 지점
+const RETENTION_RATIO_TOLERANCE = 0.02; // allow-literal: 1% 눈금 배열에서 절반·끝 지점 탐색 허용 오차
+const CLARITY_SECTION_KIND_LABELS = Object.freeze({h2: '소제목', h3: '소제목', intro: '도입', summary: '요약', table: '비교표', faq: 'FAQ', nextRead: '이어 읽기', comments: '댓글', footer: '하단'});
+
+function numOrNull(v) {
+  return typeof v === 'number' && Number.isFinite(v) ? v : null;
+}
+
+function normalizeUrlKey(raw = '') {
+  return String(raw || '').trim().replace(/\/+$/, '');
+}
+
+function calcCtrPct(clicks, impressions) {
+  return typeof clicks === 'number' && Number.isFinite(clicks) && typeof impressions === 'number' && Number.isFinite(impressions) && impressions > 0
+    ? Number(((clicks / impressions) * 100).toFixed(2))
+    : null;
+}
+
+function estimateClicks(impressions, ctr) {
+  if (typeof impressions !== 'number' || !Number.isFinite(impressions) || impressions <= 0) return null;
+  if (typeof ctr !== 'number' || !Number.isFinite(ctr)) return null;
+  return ctr === 0 ? 0 : Math.round((impressions * ctr) / 100);
+}
+
+/** 유튜브 시청 유지 곡선 원본(data/youtube/retention/<id>.json)을 기획 리스트·서랍용 핵심 눈금으로 요약한다. */
+export function summarizeRetentionForBoard(raw) {
+  if (!raw || raw.empty === true || !Array.isArray(raw.points) || raw.points.length < 2) return null;
+  const durationSec = typeof raw.durationSeconds === 'number' && Number.isFinite(raw.durationSeconds) && raw.durationSeconds > 0
+    ? raw.durationSeconds
+    : null;
+  const validPoints = raw.points.filter((p) => p && typeof p.ratio === 'number' && Number.isFinite(p.ratio));
+  if (validPoints.length < 2) return null;
+
+  const findNearest = (targetRatio) => {
+    let best = validPoints[0];
+    let bestDiff = Math.abs(best.ratio - targetRatio);
+    for (let i = 1; i < validPoints.length; i += 1) {
+      const diff = Math.abs(validPoints[i].ratio - targetRatio);
+      if (diff < bestDiff) {
+        best = validPoints[i];
+        bestDiff = diff;
+      }
+    }
+    return {best, bestDiff};
+  };
+
+  const pickAtSec = (targetSec) => {
+    if (durationSec == null || durationSec < targetSec) return null;
+    const {best} = findNearest(targetSec / durationSec);
+    return {
+      targetSec,
+      sec: Math.round(best.ratio * durationSec),
+      watchPct: typeof best.watch === 'number' && Number.isFinite(best.watch) ? Number((best.watch * 100).toFixed(1)) : null,
+      relativeScore: typeof best.relative === 'number' && Number.isFinite(best.relative) ? Math.round(best.relative * 100) : null,
+    };
+  };
+
+  const pickAtRatio = (targetRatio, fallbackWatch) => {
+    const {best, bestDiff} = findNearest(targetRatio);
+    if (bestDiff <= RETENTION_RATIO_TOLERANCE) {
+      return {
+        sec: durationSec != null ? Math.round(best.ratio * durationSec) : null,
+        watchPct: typeof best.watch === 'number' && Number.isFinite(best.watch) ? Number((best.watch * 100).toFixed(1)) : null,
+        relativeScore: typeof best.relative === 'number' && Number.isFinite(best.relative) ? Math.round(best.relative * 100) : null,
+      };
+    }
+    if (typeof fallbackWatch === 'number' && Number.isFinite(fallbackWatch)) {
+      return {
+        sec: null,
+        watchPct: Number((fallbackWatch * 100).toFixed(1)),
+        relativeScore: null,
+      };
+    }
+    return null;
+  };
+
+  const relVals = validPoints.map((p) => p.relative).filter((v) => typeof v === 'number' && Number.isFinite(v));
+  const relativeAvgScore = relVals.length ? Math.round((relVals.reduce((a, b) => a + b, 0) / relVals.length) * 100) : null;
+  const topDrops = Array.isArray(raw.drops)
+    ? raw.drops
+        .filter((d) => d && typeof d.fromSec === 'number' && Number.isFinite(d.fromSec) && typeof d.toSec === 'number' && Number.isFinite(d.toSec) && typeof d.drop === 'number' && Number.isFinite(d.drop))
+        .slice(0, 3)
+        .map((d) => ({
+          fromSec: Number(d.fromSec.toFixed(1)),
+          toSec: Number(d.toSec.toFixed(1)),
+          dropPct: Number((d.drop * 100).toFixed(1)),
+        }))
+    : [];
+
+  return {
+    durationSec,
+    startDate: raw.startDate || null,
+    endDate: raw.endDate || null,
+    relativeAvgScore,
+    at10s: pickAtSec(RETENTION_TARGET_10S),
+    at30s: pickAtSec(RETENTION_TARGET_30S),
+    atHalf: pickAtRatio(RETENTION_HALF_RATIO, raw.watchAt?.half),
+    atEnd: pickAtRatio(RETENTION_END_RATIO, raw.watchAt?.end),
+    topDrops,
+  };
+}
+
+function loadRetentionIndex(projectDir) {
+  const dir = join(projectDir, 'data', 'youtube', 'retention');
+  const map = new Map();
+  if (!existsSync(dir)) return map;
+  for (const file of readdirSync(dir)) {
+    if (!file.endsWith('.json')) continue;
+    const raw = readJsonSafe(join(dir, file));
+    const vid = raw?.videoId || file.replace(/\.json$/, '');
+    const summary = summarizeRetentionForBoard(raw);
+    if (vid && summary) map.set(vid, summary);
+  }
+  return map;
+}
+
+/** 클래리티 글 1건(clarity-summary.json)을 기획 리스트·서랍용 읽기 지표로 요약한다. */
+export function summarizeClarityPostForBoard(post) {
+  if (!post || typeof post !== 'object') return null;
+  const extractDev = (d) => {
+    if (!d || typeof d !== 'object') return null;
+    return {
+      sessions: typeof d.sessions === 'number' && Number.isFinite(d.sessions) ? Math.round(d.sessions) : null,
+      scrollDepthPct: typeof d.scrollDepth === 'number' && Number.isFinite(d.scrollDepth) ? Math.round(d.scrollDepth) : null,
+      activeTimeSec: typeof d.activeTime === 'number' && Number.isFinite(d.activeTime) ? Math.round(d.activeTime) : null,
+      reachText: d.reach?.text || null,
+    };
+  };
+  const rawMob = post.devices?.mobile || null;
+  const rawPc = post.devices?.pc || null;
+  let devKey = null;
+  let repDev = null;
+  if (rawMob?.reach?.text && (rawMob.sessions || 0) > 0) {
+    devKey = 'mobile';
+    repDev = rawMob;
+  } else if (rawPc?.reach?.text && (rawPc.sessions || 0) > 0) {
+    devKey = 'pc';
+    repDev = rawPc;
+  } else if (rawMob?.reach?.text) {
+    devKey = 'mobile';
+    repDev = rawMob;
+  } else if (rawPc?.reach?.text) {
+    devKey = 'pc';
+    repDev = rawPc;
+  }
+  const reachLabel = repDev?.reach?.text || null;
+  let reachShort = reachLabel;
+  if (repDev?.reach?.reached) {
+    const r = repDev.reach.reached;
+    const name = r.label || CLARITY_SECTION_KIND_LABELS[r.kind] || r.kind || '';
+    reachShort = name ? `'${name}'까지 (${devKey === 'mobile' ? '휴대폰' : 'PC'})` : reachLabel;
+  }
+  return {
+    sessions: typeof post.sessions === 'number' && Number.isFinite(post.sessions) ? post.sessions : null,
+    activeTimeSec: typeof post.activeTime === 'number' && Number.isFinite(post.activeTime) ? Math.round(post.activeTime) : null,
+    totalTimeSec: typeof post.totalTime === 'number' && Number.isFinite(post.totalTime) ? Math.round(post.totalTime) : null,
+    scrollDepthPct: typeof post.scrollDepth === 'number' && Number.isFinite(post.scrollDepth) ? Math.round(post.scrollDepth) : null,
+    quickbackPct: typeof post.quickbackPct === 'number' && Number.isFinite(post.quickbackPct) ? Math.round(post.quickbackPct) : null,
+    reachLabel,
+    reachShort,
+    devices: {mobile: extractDev(rawMob), pc: extractDev(rawPc)},
+    verdictState: post.verdict?.state || null,
+    verdictReasons: Array.isArray(post.verdict?.reasons) ? post.verdict.reasons.slice(0, 3) : [],
+  };
+}
 
 function readJsonSafe(filePath, fallback = null) {
   if (!filePath || !existsSync(filePath)) return fallback;
@@ -379,6 +547,12 @@ export function buildPlanningBoard(projectDir, {now = new Date(), includeCoupang
   const afterPublishDone = readJsonSafe(join(projectDir, 'data', 'youtube', 'after-publish-done.json'), {}) || {};
   const abDoc = readJsonSafe(join(projectDir, 'data', 'youtube', 'studio-ab-tests.json'), {videos: {}}) || {};
   const abVideos = abDoc.videos && typeof abDoc.videos === 'object' ? abDoc.videos : {};
+  const first7dDoc = readJsonSafe(join(projectDir, 'data', 'youtube', 'studio-first7d.json'), {videos: {}}) || {videos: {}};
+  const first7dVideos = first7dDoc.videos && typeof first7dDoc.videos === 'object' ? first7dDoc.videos : {};
+  const studioMetricsDoc = readJsonSafe(join(projectDir, 'data', 'youtube', 'studio-metrics.json'), {periods: {}}) || {periods: {}};
+  const studio4wVideos = studioMetricsDoc.periods?.['4_weeks']?.videos || {};
+  const studioQVideos = studioMetricsDoc.periods?.quarter?.videos || {};
+  const retentionByVideoId = loadRetentionIndex(projectDir);
   const commDoc = readJsonSafe(join(projectDir, 'data', 'youtube', 'community-posts.json'), []) || [];
   const commPosts = Array.isArray(commDoc) ? commDoc : (Array.isArray(commDoc?.posts) ? commDoc.posts : (Array.isArray(commDoc?.items) ? commDoc.items : []));
   const pkgIndex = loadUploadPackageStatuses(projectDir);
@@ -392,6 +566,7 @@ export function buildPlanningBoard(projectDir, {now = new Date(), includeCoupang
   const topGaps = readJsonSafe(join(projectDir, 'data', 'blog', 'top-posts-gaps.json'), {topics: {}}) || {topics: {}};
   const engPosts = readJsonSafe(join(projectDir, 'data', 'blog', 'english-posts.json'), []) || [];
   const engSc = readJsonSafe(join(projectDir, 'data', 'blog', 'english-search-console.json'), {pages: []}) || {pages: []};
+  const clarityDoc = readJsonSafe(join(projectDir, 'data', 'blog', 'clarity-summary.json'), {blogs: {}}) || {blogs: {}};
 
   // Indexes
   const ledgerByFolder = new Map();
@@ -434,6 +609,18 @@ export function buildPlanningBoard(projectDir, {now = new Date(), includeCoupang
   for (const p of Array.isArray(engSc?.pages) ? engSc.pages : []) {
     if (p?.topicId) engScByTopic.set(p.topicId, p);
     if (p?.url) engScByUrl.set(p.url, p);
+  }
+  const techClarityByTopic = new Map();
+  const techClarityByUrl = new Map();
+  for (const p of Array.isArray(clarityDoc?.blogs?.tech?.posts) ? clarityDoc.blogs.tech.posts : []) {
+    if (p?.topicId) techClarityByTopic.set(p.topicId, p);
+    if (p?.url) techClarityByUrl.set(normalizeUrlKey(p.url), p);
+  }
+  const engClarityByTopic = new Map();
+  const engClarityByUrl = new Map();
+  for (const p of Array.isArray(clarityDoc?.blogs?.english?.posts) ? clarityDoc.blogs.english.posts : []) {
+    if (p?.topicId) engClarityByTopic.set(p.topicId, p);
+    if (p?.url) engClarityByUrl.set(normalizeUrlKey(p.url), p);
   }
 
   const naverTrendByTopic = new Map();
@@ -503,6 +690,98 @@ export function buildPlanningBoard(projectDir, {now = new Date(), includeCoupang
         }
       : null;
 
+    const f7 = videoId ? first7dVideos[videoId] : null;
+    const f7Usable = Boolean(f7 && f7.usable === true);
+    const m4 = videoId ? studio4wVideos[videoId] : null;
+    const mq = videoId ? studioQVideos[videoId] : null;
+    const mRecent = m4 || mq || null;
+    const recentPeriodLabel = m4 ? '최근 28일' : (mq ? '최근 90일' : null);
+    const ret = videoId ? (retentionByVideoId.get(videoId) || null) : null;
+    const catItem = videoId ? catalogByVideoId.get(videoId) : null;
+    const durationSec = ret?.durationSec ?? numOrNull(mRecent?.durationSec) ?? numOrNull(catItem?.durationSeconds);
+    const clicks7d = f7Usable ? numOrNull(f7.clicks) : null;
+    const avgViewSec7d = numOrNull(ledgerRow?.results?.avgViewSec);
+
+    const recent = mRecent
+      ? {
+          periodLabel: recentPeriodLabel,
+          views: numOrNull(mRecent.views),
+          impressions: numOrNull(mRecent.impressions),
+          ctr: numOrNull(mRecent.ctrPercent),
+          clicksEst: estimateClicks(numOrNull(mRecent.impressions), numOrNull(mRecent.ctrPercent)),
+          avgViewSec: numOrNull(mRecent.avgViewDurationSec),
+          avgViewPct: numOrNull(mRecent.avgViewPercent),
+          stayedPct: numOrNull(mRecent.stayedToWatchPercent),
+          subs: numOrNull(mRecent.subscribers),
+          newViewers: numOrNull(mRecent.newViewers),
+          returningViewers: numOrNull(mRecent.returningViewers),
+        }
+      : null;
+
+    let display;
+    if (ready) {
+      const impressions = numOrNull(ledgerRow?.results?.impressions7d) ?? (f7Usable ? numOrNull(f7.impressions) : null);
+      const ctr = numOrNull(ledgerRow?.results?.ctr7d) ?? (f7Usable ? numOrNull(f7.ctrPercent) : null);
+      const clicksExact = clicks7d != null;
+      const clicksEst = clicksExact ? null : estimateClicks(impressions, ctr);
+      display = {
+        periodLabel: '7일',
+        isSettled: true,
+        views: numOrNull(ledgerRow?.results?.views7d),
+        impressions,
+        clicks: clicks7d,
+        clicksExact,
+        clicksEst,
+        ctr,
+        avgViewSec: avgViewSec7d,
+        avgViewPct: numOrNull(ledgerRow?.results?.avgViewPct),
+        stayedPct: numOrNull(ledgerRow?.results?.stayedPct),
+        subs: numOrNull(ledgerRow?.results?.subs7d),
+        durationSec,
+        newViewers: recent?.newViewers ?? null,
+        returningViewers: recent?.returningViewers ?? null,
+        viewersPeriodLabel: recent?.periodLabel ?? null,
+      };
+    } else if (recent) {
+      display = {
+        periodLabel: `${recent.periodLabel}(집계 중)`,
+        isSettled: false,
+        views: recent.views,
+        impressions: recent.impressions,
+        clicks: null,
+        clicksExact: false,
+        clicksEst: recent.clicksEst,
+        ctr: recent.ctr,
+        avgViewSec: recent.avgViewSec,
+        avgViewPct: recent.avgViewPct,
+        stayedPct: recent.stayedPct,
+        subs: recent.subs,
+        durationSec,
+        newViewers: recent.newViewers,
+        returningViewers: recent.returningViewers,
+        viewersPeriodLabel: recent.periodLabel,
+      };
+    } else {
+      display = {
+        periodLabel: '집계 중',
+        isSettled: false,
+        views: null,
+        impressions: null,
+        clicks: null,
+        clicksExact: false,
+        clicksEst: null,
+        ctr: null,
+        avgViewSec: null,
+        avgViewPct: null,
+        stayedPct: null,
+        subs: null,
+        durationSec,
+        newViewers: null,
+        returningViewers: null,
+        viewersPeriodLabel: null,
+      };
+    }
+
     return {
       videoId: videoId || null,
       ready,
@@ -511,9 +790,14 @@ export function buildPlanningBoard(projectDir, {now = new Date(), includeCoupang
       views7d: typeof ledgerRow?.results?.views7d === 'number' ? ledgerRow.results.views7d : null,
       impressions7d: typeof ledgerRow?.results?.impressions7d === 'number' ? ledgerRow.results.impressions7d : null,
       ctr7d: typeof ledgerRow?.results?.ctr7d === 'number' ? ledgerRow.results.ctr7d : null,
+      avgViewSec: avgViewSec7d,
       avgViewPct: typeof ledgerRow?.results?.avgViewPct === 'number' ? ledgerRow.results.avgViewPct : null,
       stayedPct: typeof ledgerRow?.results?.stayedPct === 'number' ? ledgerRow.results.stayedPct : null,
       subs7d: typeof ledgerRow?.results?.subs7d === 'number' ? ledgerRow.results.subs7d : null,
+      clicks7d,
+      display,
+      recent,
+      retention: ret,
       unifiedVerdict: ledgerRow?.diagnosis?.unifiedVerdict || ledgerRow?.verdicts?.unified || null,
       bottleneck: ledgerRow?.diagnosis?.bottleneck || null,
       verdicts: ledgerRow?.verdicts ?? null,
@@ -877,6 +1161,7 @@ export function buildPlanningBoard(projectDir, {now = new Date(), includeCoupang
     ].filter(Boolean);
 
     const sources = Array.isArray(p?.sources) ? p.sources : (Array.isArray(d?.sources) ? d.sources : (Array.isArray(q?.sourceHints) ? q.sourceHints : []));
+    const techClarityMatch = techClarityByTopic.get(topicId) || (p?.url ? techClarityByUrl.get(normalizeUrlKey(p.url)) : null) || null;
     const key = `tech:${topicId}`;
     items.push({
       key,
@@ -912,6 +1197,9 @@ export function buildPlanningBoard(projectDir, {now = new Date(), includeCoupang
         indexRaw,
         impressions28d: typeof sc?.impressions === 'number' ? sc.impressions : null,
         clicks28d: typeof sc?.clicks === 'number' ? sc.clicks : null,
+        ctr28d: calcCtrPct(sc?.clicks, sc?.impressions),
+        position28d: typeof sc?.position === 'number' && Number.isFinite(sc.position) ? Number(sc.position.toFixed(1)) : null,
+        clarity: summarizeClarityPostForBoard(techClarityMatch),
         hasDraft: Boolean(d),
         draftPreview: d ? stripHtmlToPreview(d.bodyHtml || d.description || '') : '',
         draftSteps: Array.isArray(d?.steps) ? d.steps.slice(0, 6) : [],
@@ -959,6 +1247,7 @@ export function buildPlanningBoard(projectDir, {now = new Date(), includeCoupang
     const warnings = (sc && (indexState === '미색인' || indexState === '미등록')) ? [`구글 ${indexState}`] : [];
     const linkedVid = ep?.videoId || null;
     const linkedCat = linkedVid ? catalogByVideoId.get(linkedVid) : null;
+    const engClarityMatch = engClarityByTopic.get(topicId) || (ep?.url ? engClarityByUrl.get(normalizeUrlKey(ep.url)) : null) || null;
     const key = `eng:${topicId}`;
     items.push({
       key,
@@ -994,6 +1283,9 @@ export function buildPlanningBoard(projectDir, {now = new Date(), includeCoupang
         indexRaw,
         impressions28d: typeof sc?.impressions === 'number' ? sc.impressions : null,
         clicks28d: typeof sc?.clicks === 'number' ? sc.clicks : null,
+        ctr28d: calcCtrPct(sc?.clicks, sc?.impressions),
+        position28d: typeof sc?.position === 'number' && Number.isFinite(sc.position) ? Number(sc.position.toFixed(1)) : null,
+        clarity: summarizeClarityPostForBoard(engClarityMatch),
         hasDraft: Boolean(d),
         draftPreview: d ? stripHtmlToPreview(d.bodyHtml || d.description || '') : '',
         draftSteps: Array.isArray(d?.steps) ? d.steps.slice(0, 6) : [],

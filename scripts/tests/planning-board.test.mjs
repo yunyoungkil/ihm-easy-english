@@ -10,7 +10,9 @@ import {
   loadPlanningNotes,
   resolveYoutubeStage,
   savePlanningNote,
+  summarizeClarityPostForBoard,
   summarizePlanningNotesForNextInput,
+  summarizeRetentionForBoard,
 } from '../planning-board.mjs';
 import {OWNER_WRITE_FILES} from '../owner-write-push.mjs';
 import {renderSlimPlanningSummary} from '../next-episode-input.mjs';
@@ -515,4 +517,225 @@ test('8) autoPicks 없을 때 null, 있으면 ownerNote 연결 및 summarizePlan
   } finally {
     f.cleanup();
   }
+});
+
+test('9) summarizeRetentionForBoard: 10초/30초/절반/끝/상대 점수/이탈 및 1810초 실제 눈금 초 보존', () => {
+  assert.equal(summarizeRetentionForBoard(null), null);
+  assert.equal(summarizeRetentionForBoard({videoId: 'X', empty: true}), null);
+  assert.equal(summarizeRetentionForBoard({videoId: 'X', durationSeconds: 100, points: [{ratio: 0.5, watch: 0.5}]}), null);
+
+  // 1810초 영상 1% 눈금(18.1초 간격): 10초 -> 0.01(18초), 30초 -> 0.02(36초)
+  const longPts = [];
+  for (let i = 1; i <= 100; i += 1) {
+    longPts.push({
+      ratio: Number((i / 100).toFixed(2)),
+      watch: i === 1 ? 0.9 : i === 2 ? 0.72 : i === 50 ? 0.25 : i === 100 ? 0.08 : 0.4,
+      relative: i === 1 ? 0.52 : i === 2 ? 0.42 : 0.5,
+    });
+  }
+  const longRet = summarizeRetentionForBoard({
+    videoId: 'LONG1810',
+    durationSeconds: 1810,
+    startDate: '2026-11-30',
+    endDate: '2026-12-06',
+    points: longPts,
+    drops: [
+      {fromSec: 18.1, toSec: 36.2, drop: 0.18},
+      {fromSec: 36.2, toSec: 54.3, drop: 0.1234},
+    ],
+  });
+  assert.equal(longRet.durationSec, 1810);
+  assert.equal(longRet.at10s.targetSec, 10);
+  assert.equal(longRet.at10s.sec, 18);
+  assert.equal(longRet.at10s.watchPct, 90);
+  assert.equal(longRet.at10s.relativeScore, 52);
+  assert.equal(longRet.at30s.targetSec, 30);
+  assert.equal(longRet.at30s.sec, 36);
+  assert.equal(longRet.at30s.watchPct, 72);
+  assert.equal(longRet.at30s.relativeScore, 42);
+  assert.equal(longRet.atHalf.watchPct, 25);
+  assert.equal(longRet.atEnd.watchPct, 8);
+  assert.equal(longRet.topDrops.length, 2);
+  assert.deepEqual(longRet.topDrops[0], {fromSec: 18.1, toSec: 36.2, dropPct: 18});
+  assert.ok(typeof longRet.relativeAvgScore === 'number' && longRet.relativeAvgScore > 0);
+});
+
+test('10) buildPlanningBoard: studio-first7d(정확 클릭), studio-metrics(집계 중 근사), retention, 블로그 ctr28d & clarity 매칭', () => {
+  const f = makeFixtureRepo();
+  try {
+    // 정산 완료(VID42S) 정확 클릭수 + 정산 전(VID42) studio-metrics + 이탈 곡선
+    writeJson(f.dir, 'data/youtube/studio-first7d.json', {
+      schemaVersion: 1,
+      videos: {
+        VID42S: {usable: true, impressions: 200, clicks: 9, ctrPercent: 4.5, viewsSum: 1400},
+      },
+    });
+    writeJson(f.dir, 'data/youtube/studio-metrics.json', {
+      schemaVersion: 1,
+      periods: {
+        '4_weeks': {
+          videos: {
+            VID42: {
+              views: 68,
+              impressions: 576,
+              ctrPercent: 0.87,
+              avgViewDurationSec: 95,
+              avgViewPercent: 26.4,
+              stayedToWatchPercent: null,
+              subscribers: 1,
+              newViewers: 40,
+              returningViewers: 5,
+              durationSec: 360,
+            },
+            VID42S: {
+              views: 1500,
+              impressions: 240,
+              ctrPercent: 0,
+              avgViewDurationSec: 29,
+              avgViewPercent: 72.1,
+              stayedToWatchPercent: 44.2,
+              subscribers: 3,
+              newViewers: 900,
+              returningViewers: 12,
+              durationSec: 40,
+            },
+          },
+        },
+      },
+    });
+    writeJson(f.dir, 'data/youtube/retention/VID42.json', {
+      videoId: 'VID42',
+      durationSeconds: 360,
+      startDate: '2026-12-07',
+      endDate: '2026-12-09',
+      points: [
+        {ratio: 0.03, watch: 0.72, relative: 0.45},
+        {ratio: 0.08, watch: 0.52, relative: 0.51},
+        {ratio: 0.5, watch: 0.28, relative: 0.55},
+        {ratio: 1, watch: 0.1, relative: 0.49},
+      ],
+      drops: [{fromSec: 10.8, toSec: 28.8, drop: 0.2}],
+    });
+
+    // 블로그: search-console 2건 (1건 노출 > 0, 1건 노출 0) + clarity 2건 (topicId 매칭 1, url 정규화 매칭 1)
+    writeJson(f.dir, 'data/blog/tech-posts.json', [
+      {topicId: 'magsafe-card', cluster: '휴대폰 결제·교통카드·액세서리', title: '맥세이프 교통카드 오류', date: '2026-11-26', url: 'https://tech.d40m.com/2026/11/magsafe.html'},
+      {topicId: 'zero-imp-post', cluster: '큰 가전 설치 전 확인', title: '노출 0 테스트 글', date: '2026-12-01', url: 'https://tech.d40m.com/2026/12/zero.html/'},
+    ]);
+    writeJson(f.dir, 'data/blog/search-console.json', {
+      pages: [
+        {topicId: 'magsafe-card', url: 'https://tech.d40m.com/2026/11/magsafe.html', impressions: 20, clicks: 3, position: 7.44, index: {coverageState: '제출되고 색인이 생성되었습니다.'}},
+        {topicId: 'zero-imp-post', url: 'https://tech.d40m.com/2026/12/zero.html', impressions: 0, clicks: 0, position: null, index: {coverageState: '제출되고 색인이 생성되었습니다.'}},
+      ],
+    });
+    writeJson(f.dir, 'data/blog/clarity-summary.json', {
+      blogs: {
+        tech: {
+          posts: [
+            {
+              topicId: 'magsafe-card',
+              url: 'https://tech.d40m.com/2026/11/magsafe.html',
+              sessions: 14,
+              activeTime: 112.4,
+              totalTime: 180.2,
+              scrollDepth: 82.6,
+              quickbackPct: 7.1,
+              devices: {
+                mobile: {sessions: 10, scrollDepth: 84, activeTime: 115, reach: {reached: {kind: 'table', label: '비교표'}, text: "휴대폰 84%: '비교표'까지"}},
+                pc: {sessions: 4, scrollDepth: 79, activeTime: 105, reach: {reached: {kind: 'faq', label: null}, text: "PC 79%: 'FAQ'까지"}},
+              },
+              verdict: {state: '보류', reasons: ['방문 14회 — 100회 전']},
+            },
+          ],
+        },
+        english: {
+          posts: [
+            {
+              url: 'https://english.d40m.com/2026/12/ep42-url-match.html/',
+              sessions: 4,
+              activeTime: 65,
+              totalTime: 90,
+              scrollDepth: 70,
+              quickbackPct: 0,
+              devices: {
+                mobile: {sessions: 4, scrollDepth: 70, activeTime: 65, reach: {reached: {kind: 'nextRead', label: null}, text: "휴대폰 70%: '이어 읽기'까지"}},
+              },
+              verdict: {state: '보류', reasons: ['방문 4회']},
+            },
+          ],
+        },
+      },
+    });
+    writeJson(f.dir, 'data/blog/english-posts.json', [
+      {topicId: 'ep42-url-match', status: 'live', videoId: 'VID42', date: '2026-12-08', url: 'https://english.d40m.com/2026/12/ep42-url-match.html', title: 'URL 매칭 영어 글'},
+    ]);
+
+    const b = buildPlanningBoard(f.dir, {now: new Date('2026-12-10T00:00:00+09:00')});
+    const ep42 = b.items.find((x) => x.key === 'yt:ep42-long-pub');
+    const ep42s = b.items.find((x) => x.key === 'yt:ep42-shorts-pair');
+    const ms = b.items.find((x) => x.key === 'tech:magsafe-card');
+    const zi = b.items.find((x) => x.key === 'tech:zero-imp-post');
+    const eb = b.items.find((x) => x.key === 'eng:ep42-url-match');
+
+    // 정산 전 롱폼: studio-metrics -> display
+    assert.equal(ep42.youtubeOutcome.display.isSettled, false);
+    assert.equal(ep42.youtubeOutcome.display.periodLabel, '최근 28일(집계 중)');
+    assert.equal(ep42.youtubeOutcome.display.views, 68);
+    assert.equal(ep42.youtubeOutcome.display.impressions, 576);
+    assert.equal(ep42.youtubeOutcome.display.clicksExact, false);
+    assert.equal(ep42.youtubeOutcome.display.clicksEst, Math.round((576 * 0.87) / 100));
+    assert.equal(ep42.youtubeOutcome.retention.at30s.watchPct, 52);
+
+    // 정산 완료 쇼츠: studio-first7d 정확 클릭수
+    assert.equal(ep42s.youtubeOutcome.display.isSettled, true);
+    assert.equal(ep42s.youtubeOutcome.display.periodLabel, '7일');
+    assert.equal(ep42s.youtubeOutcome.display.clicksExact, true);
+    assert.equal(ep42s.youtubeOutcome.display.clicks, 9);
+    assert.equal(ep42s.youtubeOutcome.display.clicksEst, null);
+    assert.equal(ep42s.youtubeOutcome.recent.clicksEst, 0);
+
+    // 블로그 search-console & clarity
+    assert.equal(ms.blogSignals.ctr28d, 15);
+    assert.equal(ms.blogSignals.position28d, 7.4);
+    assert.equal(ms.blogSignals.clarity.sessions, 14);
+    assert.equal(ms.blogSignals.clarity.scrollDepthPct, 83);
+    assert.equal(ms.blogSignals.clarity.reachShort, "'비교표'까지 (휴대폰)");
+    assert.equal(zi.blogSignals.ctr28d, null);
+    assert.equal(zi.blogSignals.clarity, null);
+    assert.equal(eb.blogSignals.clarity.reachShort, "'이어 읽기'까지 (휴대폰)");
+    assert.equal(summarizeClarityPostForBoard(null), null);
+  } finally {
+    f.cleanup();
+  }
+});
+
+test('11) 실제 저장소 스모크: EP36/EP37 정산 완료·정확 클릭·이탈곡선, 정산 전 편 display, 블로그 클래리티 매칭', () => {
+  const b = buildPlanningBoard(root, {now: new Date('2026-12-19T12:00:00+09:00')});
+  const ep36 = b.items.find((x) => x.key === 'yt:ep36-everyday-words-unheard');
+  const ep37 = b.items.find((x) => x.key === 'yt:ep37-listen-frozen-questions');
+
+  assert.equal(ep36?.youtubeOutcome?.ready, true);
+  assert.equal(ep36?.youtubeOutcome?.display?.clicksExact, true);
+  assert.ok(typeof ep36?.youtubeOutcome?.display?.clicks === 'number');
+  assert.ok(ep36?.youtubeOutcome?.retention != null, 'EP36 이탈 곡선이 연결돼야 한다');
+
+  assert.equal(ep37?.youtubeOutcome?.ready, true);
+  assert.equal(ep37?.youtubeOutcome?.display?.clicksExact, true);
+  assert.ok(typeof ep37?.youtubeOutcome?.display?.clicks === 'number');
+  assert.ok(ep37?.youtubeOutcome?.retention != null, 'EP37 이탈 곡선이 연결돼야 한다');
+
+  const pendingPublished = b.items.filter(
+    (x) => (x.channel === 'youtube_longform' || x.channel === 'youtube_shorts') && x.state === 'published' && x.youtubeOutcome?.ready === false,
+  );
+  if (pendingPublished.length > 0) {
+    assert.ok(
+      pendingPublished.some((x) => x.youtubeOutcome?.display && (x.youtubeOutcome.display.views != null || x.youtubeOutcome.display.impressions != null)),
+      '정산 전 공개 편 중 1편 이상에 studio-metrics display 수치가 연결돼야 한다',
+    );
+  }
+
+  const blogWithClarity = b.items.filter(
+    (x) => (x.channel === 'blog_tech' || x.channel === 'blog_english') && x.blogSignals?.clarity != null,
+  );
+  assert.ok(blogWithClarity.length >= 1, '블로그 클래리티 매칭 글이 1건 이상 있어야 한다');
 });

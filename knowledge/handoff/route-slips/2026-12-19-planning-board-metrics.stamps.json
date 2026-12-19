@@ -1,0 +1,47 @@
+{
+  "slip": "2026-12-19-planning-board-metrics.md",
+  "stamps": [
+    {
+      "role": "design",
+      "step": "ready",
+      "app": "gemini",
+      "family": "neon",
+      "effort": "xhigh",
+      "model": "gemini-4-neon-xhigh",
+      "session": "9f791e83-3afd-4576-8db7-751683ef761f",
+      "at": "2026-12-19T07:38:21.798Z",
+      "via": "gemini-hook"
+    },
+    {
+      "role": "implement",
+      "step": "start",
+      "app": "gemini",
+      "family": "hydrogen",
+      "effort": "high",
+      "model": "gemini-4-hydrogen-high",
+      "session": "46f6db40-b932-40ca-8c9c-f9cacd136d29",
+      "at": "2026-12-19T07:41:46.545Z",
+      "via": "gemini-hook"
+    },
+    {
+      "role": "review",
+      "step": "start",
+      "app": "claude",
+      "family": "opus",
+      "effort": "xhigh",
+      "model": "claude-opus-5-5",
+      "session": "901ba8ab-023d-45f1-a4ed-c503da199891",
+      "at": "2026-12-19T07:51:10.623Z",
+      "via": "claude-hook"
+    }
+  ],
+  "review": {
+    "findings": 2,
+    "design": 2,
+    "impl": 0,
+    "at": "2026-12-19T08:07:33.193Z"
+  },
+  "closed": {
+    "at": "2026-12-19T08:22:14.372Z"
+  }
+}

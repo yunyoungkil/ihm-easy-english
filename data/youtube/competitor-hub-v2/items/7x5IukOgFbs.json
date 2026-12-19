@@ -303,5 +303,23 @@
     }
   },
   "rawPurged": true,
-  "analyzedAt": "2026-12-18T03:56:15.080Z"
+  "analyzedAt": "2026-12-18T03:56:15.080Z",
+  "studioSnapshots": {
+    "first": {
+      "date": "2026-12-19",
+      "views": 28000,
+      "viewsText": "2.8만회",
+      "multiplier": 2,
+      "capped": false,
+      "sourceTag": "조사탭-롱폼-키워드"
+    },
+    "latest": {
+      "date": "2026-12-19",
+      "views": 28000,
+      "viewsText": "2.8만회",
+      "multiplier": 2,
+      "capped": false,
+      "sourceTag": "조사탭-롱폼-키워드"
+    }
+  }
 }

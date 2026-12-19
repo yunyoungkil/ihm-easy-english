@@ -209,10 +209,10 @@
       "sourceTag": "조사탭-롱폼-키워드"
     },
     "latest": {
-      "date": "2026-12-16",
-      "views": 100000,
-      "viewsText": "10만회",
-      "multiplier": 2,
+      "date": "2026-12-19",
+      "views": 110000,
+      "viewsText": "11만회",
+      "multiplier": null,
       "capped": false,
       "sourceTag": "조사탭-롱폼-키워드"
     }

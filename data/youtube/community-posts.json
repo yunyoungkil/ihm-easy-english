@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-15T11:50:37.391Z",
+  "updatedAt": "2026-12-19T12:32:27.000Z",
   "experiment": {
     "startedAt": "2026-11-24",
     "reviewAfter": "2026-12-22",
@@ -348,7 +348,7 @@
       "sourceVideoId": "tB2ZbW0Ufgk",
       "sourceTitle": "긴 영어 단어, 여태 한 글자씩 읽으셨나요? | 영어 단어 읽는법",
       "approved": true,
-      "status": "queued",
+      "status": "posted",
       "content": "영어 단어 strengths(9글자)와 idea(4글자). 소리 내어 읽을 때 손뼉을 더 많이 치는 쪽은 어느 단어일까요?",
       "options": [
         "strengths (9글자 쪽이 더 많다)",
@@ -359,6 +359,8 @@
       "targetPublishDate": "2026-12-17T09:00:00Z",
       "correctIndex": 1,
       "explanation": "글자 수와 박자 수는 따로 놉니다. strengths는 아홉 글자지만 모음이 하나라 손뼉 딱 한 번, idea는 네 글자지만 소리가 세 박자(i-DE-a)로 나뉘어 손뼉 세 번이에요. 긴 영어 단어에서 모음 박자 세는 법과 14개 라벨 단어는 '긴 영어 단어, 여태 한 글자씩 읽으셨나요?' 영상에서 들어 보세요.",
+      "postedAt": "2026-12-18T09:00:00.000Z",
+      "postedMode": "already-on-page",
       "writtenBy": "ai-auto (2026-12-04 대표님 승인 없이 자동 작성·발행 결정 · slop-rewrite 통과)"
     },
     {
@@ -369,7 +371,7 @@
       "sourceVideoId": "4lKoVEXlm78",
       "sourceTitle": "살몬에 L이 들어간 이유, 알고 보면 좀 억울해요",
       "approved": true,
-      "status": "queued",
+      "status": "posted",
       "content": "마트에서 자주 보는 연어(salmon), 영수증(receipt), 빚(debt), 작은 섬(island). 이 네 단어 중 학자들이 라틴어 단어랑 착각해서 엉뚱한 글자를 잘못 끼워 넣은 단어는 어느 걸까요?",
       "options": [
         "salmon (연어, L 안 읽음)",
@@ -381,7 +383,32 @@
       "targetPublishDate": "2026-12-19T09:00:00Z",
       "correctIndex": 3,
       "explanation": "정답은 island입니다. salmon, receipt, debt는 원래 라틴어 뿌리를 드러내려고 글자를 끼워 넣었지만, island는 순영어 단어인데 라틴어 insula랑 헷갈려 S를 잘못 넣은 경우예요. 다섯 단어 소리는 '살몬에 L이 들어간 이유, 알고 보면 좀 억울해요' 쇼츠에서 들어 보세요.",
+      "postedAt": "2026-12-19T12:24:00.000Z",
+      "postedMode": "published",
       "writtenBy": "ai-auto (2026-12-04 대표님 승인 없이 자동 작성·발행 결정 · slop-rewrite 통과)"
+    },
+    {
+      "id": "cp-20261219-year-vs-ear",
+      "format": "quiz",
+      "type": "video-followup-quiz",
+      "topicTrack": "english-fun",
+      "sourceVideoId": "YapJ3UDPz3Q",
+      "sourceTitle": "해피 뉴 이어, 적힌 대로 읽으면 '새 귀 축하해요'가 됩니다 #영어발음 #shorts",
+      "approved": true,
+      "status": "scheduled",
+      "content": "빵 만들 때 넣는 '이스트(yeast)'와 '동쪽(east)'. 한글로 쓰면 둘 다 '이스트'에 가까운데, 원어민이 둘을 가르는 차이는 무엇일까요?",
+      "options": [
+        "yeast는 맨 앞에 y 소리가 하나 더 붙는다",
+        "east는 끝의 t를 아예 읽지 않는다",
+        "yeast는 소리를 두 배 길게 늘려 말한다",
+        "두 단어는 소리가 완전히 같고 문맥으로만 구분한다"
+      ],
+      "createdAt": "2026-12-19T12:15:00.000Z",
+      "targetPublishDate": "2026-12-21T09:00:00Z",
+      "correctIndex": 0,
+      "explanation": "yeast는 east 앞에 y 소리가 하나 더 붙습니다. 한글은 아에서 야, 어에서 여처럼 획을 더해 y 소리를 적는데 '이'에는 짝 글자가 없어, 한글로 적는 순간 앞의 y 소리가 빠져요. 연말마다 쓰는 Happy New Year(새해)도 그래서 '이어(귀)'처럼 들리곤 합니다. 새해와 귀 소리 구별은 '해피 뉴 이어, 적힌 대로 읽으면 새 귀 축하해요가 됩니다' 쇼츠에서 들어 보세요.",
+      "scheduledAt": "2026-12-19T12:32:27.000Z",
+      "writtenBy": "ai-auto (2026-12-04 대표님 승인 없이 자동 작성·예약 결정 · slop-rewrite 통과)"
     }
   ]
 }

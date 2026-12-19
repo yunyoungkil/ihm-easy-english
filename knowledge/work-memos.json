@@ -5883,6 +5883,59 @@
           "at": "2026-12-19T17:54:36+09:00"
         }
       ]
+    },
+    {
+      "id": "bug-20261219-8",
+      "kind": "bug",
+      "title": "커뮤니티 자동 게시가 퀴즈 작성 후 게시 버튼을 못 찾아 실패함(post-button-not-found)",
+      "detail": "12/19 EP39 사후 관리 중 post-publish-pipeline.mjs가 EP35 대기 퀴즈(cp-20261215-ghost-letters) 게시 시 post-button-not-found로 실패. 동일 작성창 DOM에 숨김 비활성 '게시' 버튼과 표시 활성 '게시' 버튼 2개가 공존하며, showLatest() 클릭 뒤 바로 작성할 때 버튼 탐지가 빗나간 것으로 확인됨. 다음 루프 수리 묶음에서 fill 전 새 로드·표시 활성 버튼 대기 보강 필요.",
+      "stageIds": [
+        "C2"
+      ],
+      "createdAt": "2026-12-19T21:24:49+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "오늘은 실화면에서 EP35 퀴즈를 정상 게시 확인함. 다음 코드 수리 묶음에서 post-publish-pipeline.mjs 커뮤니티 작성·버튼 대기 로직을 보강하고 단위 시험을 추가한다.",
+          "by": "AI",
+          "at": "2026-12-19T21:24:49+09:00"
+        },
+        {
+          "text": "근본 원인 실측 확인: openBackgroundPage가 축소 창 크기로 열려 setViewportSize 없이 퀴즈 작성기를 채우면 '퀴즈 추가'가 펼쳐지지 않고 게시 버튼 2개 모두 disabled=true로 남음. setViewportSize({width:1280, height:1080}) 적용 시 정상 활성화·게시 확인.",
+          "by": "AI",
+          "at": "2026-12-19T21:28:07+09:00"
+        }
+      ]
+    },
+    {
+      "id": "bug-20261219-9",
+      "kind": "bug",
+      "title": "아이디어 보드 이력 자동 동기화가 -longform 접미사만 찾아 쇼츠·새 롱폼 상태를 못 갱신함",
+      "detail": "scripts/youtube-analytics-server.mjs의 syncIdeaBoardHistoryFromPackages()가 output/upload-packages/<slug>-longform/status.json만 조회해, EP38·EP39·EP40처럼 폴더명이 slug 그대로이거나 shorts-status.json을 쓰는 편은 공개·예약 후에도 idea-board-history.json에 status: selected로 남음.",
+      "stageIds": [
+        "Y5"
+      ],
+      "createdAt": "2026-12-19T21:24:58+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "EP39는 오늘 수동 반영 예정. 다음 서버 수리 묶음에서 <slug>/status.json과 <slug>/shorts-status.json도 함께 읽도록 고친다.",
+          "by": "AI",
+          "at": "2026-12-19T21:24:58+09:00"
+        }
+      ]
     }
   ],
   "todoComments": {

@@ -170,3 +170,5 @@
 {"at":"2026-12-15T16:36:20.252Z","pc":"DESKTOP-UA9AKL2","kind":"경쟁 분석(45~90분 랜덤)","stages":["Y1"],"text":"1편 분석 · 남음 1편"}
 {"at":"2026-12-15T17:46:05.613Z","pc":"DESKTOP-UA9AKL2","kind":"경쟁 분석(45~90분 랜덤)","stages":["Y1"],"text":"1편 분석 · 남음 0편"}
 {"at":"2026-12-16T03:26:48.508Z","pc":"DESKTOP-UA9AKL2","kind":"경쟁 분석(45~90분 랜덤)","stages":["Y1"],"text":"1편 분석 · 남음 10편"}
+{"at":"2026-12-19T12:14:35.419Z","pc":"DESKTOP-UA9AKL2","kind":"고정 댓글 올림","stages":["Y5"],"text":"ep39-shorts-happy-new-year 댓글 올림(고정은 화면에서 1번 눌러야 함)"}
+{"at":"2026-12-19T12:16:39.127Z","pc":"DESKTOP-UA9AKL2","kind":"고정 댓글 고정함","stages":["Y5"],"text":"ep39-shorts-happy-new-year 화면에서 고정 누르고 '고정함' 표시 확인"}

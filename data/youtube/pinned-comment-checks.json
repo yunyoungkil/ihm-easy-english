@@ -160,5 +160,14 @@
     "checkedAt": "2026-12-15T11:48:51.534Z",
     "screenshot": "output/pin-checks/4lKoVEXlm78.png",
     "error": null
+  },
+  "YapJ3UDPz3Q": {
+    "folder": "ep39-shorts-happy-new-year",
+    "state": "pinned",
+    "before": "not-pinned",
+    "clicked": true,
+    "checkedAt": "2026-12-19T12:15:40.008Z",
+    "screenshot": "output/pin-checks/YapJ3UDPz3Q.png",
+    "error": null
   }
 }

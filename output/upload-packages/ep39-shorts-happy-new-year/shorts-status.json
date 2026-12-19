@@ -1,5 +1,5 @@
 {
-  "status": "scheduled",
+  "status": "published",
   "videoId": "YapJ3UDPz3Q",
   "scheduledFor": "2026-12-19T11:00:00Z",
   "episodeId": "ep39-shorts-happy-new-year",
@@ -8,5 +8,10 @@
   "playlist": "이해하면 쉬운 영어 | 영어 읽는 법 테스트 시즌1 (30초 퀴즈)",
   "containsSyntheticMedia": true,
   "uploadedAt": "2026-11-30T13:44:17.389Z",
-  "pinnedCommentPending": true
+  "pinnedCommentPending": false,
+  "publishedAt": "2026-12-19T11:00:23Z",
+  "publishedAtSource": "youtube",
+  "lastSyncedAt": "2026-12-19T12:13:48.831Z",
+  "pinnedCommentAt": "2026-12-19T12:14:35.418Z",
+  "pinnedCommentId": "UgwVNSZGXHN_tWh6n4l4AaABAg"
 }

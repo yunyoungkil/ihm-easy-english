@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T09:15:35.715Z",
+  "generatedAt": "2026-12-19T16:06:12.085Z",
   "weighting": "sessions-approx",
   "rules": {
     "minSessionsForVerdict": 100,
@@ -12,9 +12,9 @@
   "blogs": {
     "tech": {
       "projectId": "zrtgeg5uul",
-      "fetches": 4,
+      "fetches": 5,
       "firstFetchAt": "2026-12-13T16:37:28.437Z",
-      "lastFetchAt": "2026-12-18T09:15:35.715Z",
+      "lastFetchAt": "2026-12-19T16:06:12.085Z",
       "gaps": [],
       "truncatedFetches": 0,
       "sessions": 1,
@@ -74,23 +74,23 @@
     },
     "english": {
       "projectId": "zrth8dbonc",
-      "fetches": 4,
+      "fetches": 5,
       "firstFetchAt": "2026-12-13T16:37:28.437Z",
-      "lastFetchAt": "2026-12-18T09:15:35.715Z",
+      "lastFetchAt": "2026-12-19T16:06:12.085Z",
       "gaps": [],
       "truncatedFetches": 0,
-      "sessions": 5,
+      "sessions": 8,
       "adminSessions": 1,
       "vignetteSessions": 1,
       "entries": {
         "블로그 안 이동": 5,
         "관리 화면": 1,
-        "기타": 0
+        "기타": 3
       },
       "nrVariants": {},
       "blogScroll": {
         "mobile": 90.3,
-        "pc": null
+        "pc": 8
       },
       "posts": [
         {
@@ -217,6 +217,73 @@
             "state": "보류",
             "reasons": [
               "글 방문 1회 — 100회 전이라 판정 보류(기록만 쌓음)"
+            ]
+          }
+        },
+        {
+          "topicId": "ep37-listen-frozen-questions",
+          "url": "https://english.d40m.com/2026/12/ep37-listen-frozen-questions.html",
+          "sessions": 1,
+          "adminSessions": 0,
+          "vignetteSessions": 0,
+          "entries": {
+            "기타": 1
+          },
+          "scrollDepth": 8,
+          "activeTime": 7,
+          "totalTime": 7,
+          "quickbackPct": 0,
+          "deadClickPct": 0,
+          "rageClickPct": 0,
+          "devices": {
+            "pc": {
+              "sessions": 1,
+              "scrollDepth": 8,
+              "activeTime": 7,
+              "reach": {
+                "scrollPct": 8,
+                "reached": {
+                  "kind": "hero",
+                  "label": null,
+                  "topPct": 4.8
+                },
+                "next": {
+                  "kind": "h2",
+                  "label": "원어민 말투에서 소리가 바뀌는 5가지 방식",
+                  "topPct": 14.7
+                },
+                "text": "PC 8%: '대표 그림' 구간까지, 다음 원어민 말투에서 소리가 바뀌는 5가지 방식 14.7%",
+                "hypothesis": "가설: 문서 높이 대비 %(Clarity 문서에 정확한 정의 없음)"
+              }
+            }
+          },
+          "verdict": {
+            "state": "보류",
+            "reasons": [
+              "글 방문 1회 — 100회 전이라 판정 보류(기록만 쌓음)"
+            ]
+          }
+        },
+        {
+          "topicId": "ep18-silent-consonants",
+          "url": "https://english.d40m.com/2026/12/ep18-silent-consonants.html",
+          "sessions": 0,
+          "adminSessions": 0,
+          "vignetteSessions": 0,
+          "entries": {
+            "기타": 0
+          },
+          "scrollDepth": null,
+          "activeTime": null,
+          "totalTime": null,
+          "quickbackPct": null,
+          "deadClickPct": null,
+          "rageClickPct": null,
+          "devices": {},
+          "verdict": {
+            "state": "보류",
+            "reasons": [
+              "글 방문 0회 — 100회 전이라 판정 보류(기록만 쌓음)"
             ]
           }
         },

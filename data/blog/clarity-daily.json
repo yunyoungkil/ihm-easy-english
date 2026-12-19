@@ -6,7 +6,8 @@
       {"at":"2026-12-13T16:37:28.437Z","utcDay":"2026-12-13","status":200},
       {"at":"2026-12-14T16:09:08.704Z","utcDay":"2026-12-14","status":200},
       {"at":"2026-12-15T16:13:12.935Z","utcDay":"2026-12-15","status":200},
-      {"at":"2026-12-18T09:15:35.715Z","utcDay":"2026-12-18","status":200}
+      {"at":"2026-12-18T09:15:35.715Z","utcDay":"2026-12-18","status":200},
+      {"at":"2026-12-19T16:06:12.085Z","utcDay":"2026-12-19","status":200}
       ],
       "fetches": [
       {"head": {"at":"2026-12-13T16:37:28.437Z","numOfDays":1,"gapDays":0,"truncated":false}, "rows": [
@@ -16,7 +17,8 @@
       ]},
       {"head": {"at":"2026-12-14T16:09:08.704Z","numOfDays":1,"gapDays":0,"truncated":false}, "rows": []},
       {"head": {"at":"2026-12-15T16:13:12.935Z","numOfDays":1,"gapDays":0,"truncated":false}, "rows": []},
-      {"head": {"at":"2026-12-18T09:15:35.715Z","numOfDays":3,"gapDays":0,"truncated":false}, "rows": []}
+      {"head": {"at":"2026-12-18T09:15:35.715Z","numOfDays":3,"gapDays":0,"truncated":false}, "rows": []},
+      {"head": {"at":"2026-12-19T16:06:12.085Z","numOfDays":1,"gapDays":0,"truncated":false}, "rows": []}
       ]
     },
     "english": {
@@ -25,7 +27,8 @@
       {"at":"2026-12-13T16:37:28.437Z","utcDay":"2026-12-13","status":200},
       {"at":"2026-12-14T16:09:08.704Z","utcDay":"2026-12-14","status":200},
       {"at":"2026-12-15T16:13:12.935Z","utcDay":"2026-12-15","status":200},
-      {"at":"2026-12-18T09:15:35.715Z","utcDay":"2026-12-18","status":200}
+      {"at":"2026-12-18T09:15:35.715Z","utcDay":"2026-12-18","status":200},
+      {"at":"2026-12-19T16:06:12.085Z","utcDay":"2026-12-19","status":200}
       ],
       "fetches": [
       {"head": {"at":"2026-12-13T16:37:28.437Z","numOfDays":1,"gapDays":0,"truncated":false}, "rows": [
@@ -43,7 +46,18 @@
         {"url":"https://english.d40m.com/2026/12/ep38-long-words-beats.html","topicId":"ep38-long-words-beats","device":"Mobile","source":"","entry":"기타","sessions":0,"botSessions":1,"distinctUsers":0,"scrollDepth":null,"activeTime":null,"totalTime":null,"quickbackPct":null,"deadClickPct":null,"rageClickPct":null,"nrVariant":null,"vignette":false},
         {"url":"https://english.d40m.com/2026/12/ep38-long-words-beats.html","topicId":"ep38-long-words-beats","device":"PC","source":"","entry":"기타","sessions":0,"botSessions":1,"distinctUsers":0,"scrollDepth":null,"activeTime":null,"totalTime":null,"quickbackPct":null,"deadClickPct":null,"rageClickPct":null,"nrVariant":null,"vignette":false}
       ]},
-      {"head": {"at":"2026-12-18T09:15:35.715Z","numOfDays":3,"gapDays":0,"truncated":false}, "rows": []}
+      {"head": {"at":"2026-12-18T09:15:35.715Z","numOfDays":3,"gapDays":0,"truncated":false}, "rows": []},
+      {"head": {"at":"2026-12-19T16:06:12.085Z","numOfDays":1,"gapDays":0,"truncated":false}, "rows": [
+        {"url":"https://english.d40m.com/2026/12","topicId":null,"device":"PC","source":"","entry":"기타","sessions":1,"botSessions":0,"distinctUsers":1,"scrollDepth":26,"activeTime":13,"totalTime":13,"quickbackPct":0,"deadClickPct":0,"rageClickPct":0,"nrVariant":null,"vignette":false},
+        {"url":"https://english.d40m.com/2026/12/ep18-silent-consonants.html","topicId":"ep18-silent-consonants","device":"Other","source":"","entry":"기타","sessions":0,"botSessions":1,"distinctUsers":0,"scrollDepth":null,"activeTime":null,"totalTime":null,"quickbackPct":null,"deadClickPct":null,"rageClickPct":null,"nrVariant":null,"vignette":false},
+        {"url":"https://english.d40m.com/2026/12/ep37-listen-frozen-questions.html","topicId":"ep37-listen-frozen-questions","device":"Other","source":"","entry":"기타","sessions":0,"botSessions":1,"distinctUsers":0,"scrollDepth":null,"activeTime":null,"totalTime":null,"quickbackPct":null,"deadClickPct":null,"rageClickPct":null,"nrVariant":null,"vignette":false},
+        {"url":"https://english.d40m.com/2026/12","topicId":null,"device":"Other","source":"","entry":"기타","sessions":0,"botSessions":1,"distinctUsers":0,"scrollDepth":null,"activeTime":null,"totalTime":null,"quickbackPct":null,"deadClickPct":null,"rageClickPct":null,"nrVariant":null,"vignette":false},
+        {"url":"https://english.d40m.com/p/privacy.html","topicId":null,"device":"Other","source":"","entry":"기타","sessions":0,"botSessions":1,"distinctUsers":0,"scrollDepth":null,"activeTime":null,"totalTime":null,"quickbackPct":null,"deadClickPct":null,"rageClickPct":null,"nrVariant":null,"vignette":false},
+        {"url":"https://english.d40m.com/2026/12/ep37-listen-frozen-questions.html","topicId":"ep37-listen-frozen-questions","device":"PC","source":"","entry":"기타","sessions":1,"botSessions":0,"distinctUsers":1,"scrollDepth":8,"activeTime":7,"totalTime":7,"quickbackPct":0,"deadClickPct":0,"rageClickPct":0,"nrVariant":null,"vignette":false},
+        {"url":"https://english.d40m.com/p/about.html","topicId":null,"device":"PC","source":"","entry":"기타","sessions":1,"botSessions":0,"distinctUsers":1,"scrollDepth":29,"activeTime":11,"totalTime":11,"quickbackPct":0,"deadClickPct":0,"rageClickPct":0,"nrVariant":null,"vignette":false},
+        {"url":"https://english.d40m.com/p/about.html","topicId":null,"device":"Other","source":"","entry":"기타","sessions":0,"botSessions":1,"distinctUsers":0,"scrollDepth":null,"activeTime":null,"totalTime":null,"quickbackPct":null,"deadClickPct":null,"rageClickPct":null,"nrVariant":null,"vignette":false},
+        {"url":"https://english.d40m.com/","topicId":null,"device":"Other","source":"","entry":"기타","sessions":0,"botSessions":1,"distinctUsers":0,"scrollDepth":null,"activeTime":null,"totalTime":null,"quickbackPct":null,"deadClickPct":null,"rageClickPct":null,"nrVariant":null,"vignette":false}
+      ]}
       ]
     }
   }

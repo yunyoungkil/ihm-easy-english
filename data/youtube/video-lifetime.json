@@ -2243,12 +2243,12 @@
       }
     },
     "Ng6amm9qFrI": {
-      "fetchedAt": "2026-12-04T16:03:03.172Z",
+      "fetchedAt": "2026-12-19T16:04:35.253Z",
       "startDate": "2026-06-21",
-      "endDate": "2026-12-03",
-      "views": 1284,
-      "averageViewPercentage": 61.14999999999999,
-      "averageViewDuration": 44,
+      "endDate": "2026-12-18",
+      "views": 1290,
+      "averageViewPercentage": 60.95,
+      "averageViewDuration": 43,
       "subscribersGained": 5,
       "first7d": {
         "startDate": "2026-11-18",
@@ -2258,14 +2258,23 @@
         "averageViewDuration": 44,
         "subscribersGained": 5,
         "estimatedMinutesWatched": 458
+      },
+      "first28d": {
+        "startDate": "2026-11-18",
+        "endDate": "2026-12-15",
+        "fetchedAt": "2026-12-19T16:04:35.253Z",
+        "views": 1290,
+        "averageViewDuration": 43,
+        "subscribersGained": 5,
+        "estimatedMinutesWatched": 460
       }
     },
     "OnhkMmAE5ZA": {
-      "fetchedAt": "2026-12-04T16:03:03.172Z",
+      "fetchedAt": "2026-12-19T16:04:35.253Z",
       "startDate": "2026-06-21",
-      "endDate": "2026-12-03",
-      "views": 537,
-      "averageViewPercentage": 42.03,
+      "endDate": "2026-12-18",
+      "views": 538,
+      "averageViewPercentage": 41.81,
       "averageViewDuration": 18,
       "subscribersGained": 0,
       "first7d": {
@@ -2273,6 +2282,15 @@
         "endDate": "2026-11-23",
         "fetchedAt": "2026-11-28T02:57:08.634Z",
         "views": 537,
+        "averageViewDuration": 18,
+        "subscribersGained": 0,
+        "estimatedMinutesWatched": 44
+      },
+      "first28d": {
+        "startDate": "2026-11-17",
+        "endDate": "2026-12-14",
+        "fetchedAt": "2026-12-19T16:04:35.253Z",
+        "views": 538,
         "averageViewDuration": 18,
         "subscribersGained": 0,
         "estimatedMinutesWatched": 44
@@ -2465,7 +2483,16 @@
       "views": 0,
       "averageViewPercentage": 0,
       "averageViewDuration": 0,
-      "subscribersGained": 0
+      "subscribersGained": 0,
+      "first7d": {
+        "startDate": "2026-12-08",
+        "endDate": "2026-12-14",
+        "fetchedAt": "2026-12-19T16:04:35.253Z",
+        "views": 1280,
+        "averageViewDuration": 21,
+        "subscribersGained": 4,
+        "estimatedMinutesWatched": 204
+      }
     },
     "GudIUEIl2TI": {
       "fetchedAt": "2026-12-13T16:03:17.317Z",
@@ -2495,5 +2522,5 @@
       "subscribersGained": 1
     }
   },
-  "updatedAt": "2026-12-18T09:12:53.191Z"
+  "updatedAt": "2026-12-19T16:04:35.253Z"
 }

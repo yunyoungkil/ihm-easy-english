@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "computedAt": "2026-12-18T09:14:40.261Z",
+  "computedAt": "2026-12-19T16:05:16.044Z",
   "formats": {
     "SHORTS": {
       "metrics": {
@@ -8,10 +8,10 @@
           "label": "공개 7일 조회수",
           "meaning": "제목·썸네일·소재(포장)",
           "unit": "회",
-          "n": 60,
+          "n": 61,
           "median": 1142,
-          "upper": 1298,
-          "spreadRatio": 1.136602451838879,
+          "upper": 1286,
+          "spreadRatio": 1.1260945709281962,
           "promoteRule": "비율",
           "champion": {
             "videoId": "qb-vO3Qubec",
@@ -29,7 +29,7 @@
             "value": 1286,
             "views": 1286
           },
-          "promoteAbove": 2976.7618213660244,
+          "promoteAbove": 2949.241681260946,
           "lowSample": false,
           "sampleNote": null,
           "excluded": [],
@@ -39,10 +39,10 @@
           "label": "공개 7일 평균 시청 시간",
           "meaning": "훅·화면·대본(내용). 영상이 길수록 유리해서 길이를 같이 본다",
           "unit": "초",
-          "n": 30,
-          "median": 30,
+          "n": 31,
+          "median": 29,
           "upper": 32,
-          "spreadRatio": 1.0666666666666667,
+          "spreadRatio": 1.103448275862069,
           "promoteRule": "비율",
           "champion": {
             "videoId": "Ng6amm9qFrI",
@@ -60,7 +60,7 @@
             "value": 44,
             "views": 1281
           },
-          "promoteAbove": 46.93333333333333,
+          "promoteAbove": 48.55172413793103,
           "lowSample": false,
           "sampleNote": null,
           "excluded": [],
@@ -70,7 +70,7 @@
           "label": "공개 7일 구독 수",
           "meaning": "채널의 가치",
           "unit": "명",
-          "n": 60,
+          "n": 61,
           "median": 1,
           "upper": 2,
           "spreadRatio": 2,
@@ -101,7 +101,7 @@
           "label": "계속 시청함",
           "meaning": "쇼츠 첫 1~3초 훅(피드에서 넘기지 않고 계속 본 비율, 길이와 상관없음). 스타일 시험의 1차 지표. 공개 7일 값이 아니라 첫 7일을 온전히 포함한 스튜디오 28일·90일 기간 값(가설)",
           "unit": "%",
-          "n": 12,
+          "n": 13,
           "median": 36.71,
           "upper": 39.97,
           "spreadRatio": null,
@@ -136,6 +136,12 @@
       "lengthMedianSeconds": 34,
       "recent": {
         "views7d": [
+          {
+            "videoId": "fVY5BNQ7Ciw",
+            "publishedAt": "2026-12-08T11:00:14Z",
+            "durationSeconds": 41,
+            "value": 1280
+          },
           {
             "videoId": "YKaokru2ugg",
             "publishedAt": "2026-12-05T11:00:41Z",
@@ -483,15 +489,15 @@
             "publishedAt": "2026-06-22T06:19:46Z",
             "durationSeconds": 48,
             "value": 803
-          },
-          {
-            "videoId": "qf38zv-SVNo",
-            "publishedAt": "2026-06-22T01:03:47Z",
-            "durationSeconds": 46,
-            "value": 1212
           }
         ],
         "watchSeconds7d": [
+          {
+            "videoId": "fVY5BNQ7Ciw",
+            "publishedAt": "2026-12-08T11:00:14Z",
+            "durationSeconds": 41,
+            "value": 21
+          },
           {
             "videoId": "YKaokru2ugg",
             "publishedAt": "2026-12-05T11:00:41Z",
@@ -839,15 +845,15 @@
             "publishedAt": "2026-06-22T06:19:46Z",
             "durationSeconds": 48,
             "value": 17
-          },
-          {
-            "videoId": "qf38zv-SVNo",
-            "publishedAt": "2026-06-22T01:03:47Z",
-            "durationSeconds": 46,
-            "value": 30
           }
         ],
         "subs7d": [
+          {
+            "videoId": "fVY5BNQ7Ciw",
+            "publishedAt": "2026-12-08T11:00:14Z",
+            "durationSeconds": 41,
+            "value": 4
+          },
           {
             "videoId": "YKaokru2ugg",
             "publishedAt": "2026-12-05T11:00:41Z",
@@ -1195,15 +1201,15 @@
             "publishedAt": "2026-06-22T06:19:46Z",
             "durationSeconds": 48,
             "value": 0
-          },
-          {
-            "videoId": "qf38zv-SVNo",
-            "publishedAt": "2026-06-22T01:03:47Z",
-            "durationSeconds": 46,
-            "value": 4
           }
         ],
         "stayedToWatch": [
+          {
+            "videoId": "fVY5BNQ7Ciw",
+            "publishedAt": "2026-12-08T11:00:14Z",
+            "durationSeconds": 41,
+            "value": 41.63
+          },
           {
             "videoId": "YKaokru2ugg",
             "publishedAt": "2026-12-05T11:00:41Z",
@@ -1286,18 +1292,18 @@
           "totalImpressions": 4567
         },
         "subsPer1000Views": {
-          "value": 1.705001337255951,
-          "totalSubs": 102,
-          "totalViews": 59824,
-          "n": 60
+          "value": 1.7347473160513223,
+          "totalSubs": 106,
+          "totalViews": 61104,
+          "n": 61
         },
         "watchRatio": {
-          "median": 0.6415094339622641,
-          "n": 60
+          "median": 0.6111111111111112,
+          "n": 61
         },
         "totalWatchMinutes": {
-          "median": 455.35,
-          "n": 60
+          "median": 448,
+          "n": 61
         },
         "note": "기준선이 아니라 참고 표시다. 유튜브 추천 순위 신호에는 평균 시청 지속 시간과 평균 시청 비율(%)이 모두 들어가고, 썸네일 테스트의 승자는 시청 시간으로 정해진다. 시청률(%)은 아주 짧은 영상이 다시 보기로 100%를 넘겨서 기준선에서는 뺐다."
       },
@@ -1456,6 +1462,18 @@
           "firstWeek": {
             "startDate": "2026-12-05",
             "endDate": "2026-12-11"
+          }
+        },
+        "fVY5BNQ7Ciw": {
+          "value": 41.63,
+          "views": 1285,
+          "period": "4_weeks",
+          "windowStart": "2026-11-21",
+          "windowLastDay": "2026-12-18",
+          "fetchedAt": "2026-12-19T15:38:35.254Z",
+          "firstWeek": {
+            "startDate": "2026-12-08",
+            "endDate": "2026-12-14"
           }
         }
       }

@@ -3,7 +3,7 @@
   "episodeId": "ep33-shorts-swallowed-t",
   "sourceVideoId": "49VA7-b8oyc",
   "createdAt": "2026-11-20",
-  "status": "approved",
+  "status": "published",
   "format": "SHORTS",
   "topic": "버튼·커튼·마운틴·임포턴트 — 한국인은 다 '트'를 읽는데 미국 원어민은 '트'를 삼키고 코로 넘기는 일상 단어 네 가지",
   "selfCritique": {
@@ -56,6 +56,90 @@
         "thumb:B",
         "title:1",
         "title:2"
+      ],
+      "evidenceLog": [
+        {
+          "date": "2026-12-19",
+          "videoId": "fVY5BNQ7Ciw",
+          "metric": "views7d",
+          "value": 1280,
+          "views": 1280,
+          "lowSample": false,
+          "result": "평소 수준",
+          "usual": 1171,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 2619,
+          "promoteAbove": 2976.7618213660244,
+          "variables": [
+            "촉각 실물 매크로 오브젝트 + '입 잠금 → 코 통과' 물리 다이어그램 & 0.15초 호흡 멈춤",
+            "게임형 '3D 아치 통과 게이트' 직접 말하기 1.5초 챌린지(컷 9) + 형광펜 체크리스트(컷 11)"
+          ]
+        },
+        {
+          "date": "2026-12-19",
+          "videoId": "fVY5BNQ7Ciw",
+          "metric": "watchSeconds7d",
+          "value": 21,
+          "views": 1280,
+          "lowSample": false,
+          "result": "평소 수준",
+          "usual": 29,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 44,
+          "promoteAbove": 46.93333333333333,
+          "variables": [
+            "촉각 실물 매크로 오브젝트 + '입 잠금 → 코 통과' 물리 다이어그램 & 0.15초 호흡 멈춤",
+            "게임형 '3D 아치 통과 게이트' 직접 말하기 1.5초 챌린지(컷 9) + 형광펜 체크리스트(컷 11)"
+          ]
+        },
+        {
+          "date": "2026-12-19",
+          "videoId": "fVY5BNQ7Ciw",
+          "metric": "subs7d",
+          "value": 4,
+          "views": 1280,
+          "lowSample": false,
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 1,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 10,
+          "promoteAbove": 20,
+          "variables": [
+            "촉각 실물 매크로 오브젝트 + '입 잠금 → 코 통과' 물리 다이어그램 & 0.15초 호흡 멈춤",
+            "게임형 '3D 아치 통과 게이트' 직접 말하기 1.5초 챌린지(컷 9) + 형광펜 체크리스트(컷 11)"
+          ]
+        },
+        {
+          "date": "2026-12-19",
+          "videoId": "fVY5BNQ7Ciw",
+          "metric": "stayedToWatch",
+          "value": 41.63,
+          "views": 1285,
+          "lowSample": false,
+          "period": "4_weeks",
+          "approxNote": "공개 7일 값이 아니라 기간 값(가설)",
+          "result": "평소 수준",
+          "usual": 37.28,
+          "usualN": 10,
+          "lengthAdjusted": false,
+          "usualNote": "판정 폭 ±19.44%p(우리 편차 19.44%p, 우연 폭 2.7%p 중 큰 것, 가설)",
+          "baselineResult": "기준선 이하",
+          "baseline": 48.55,
+          "promoteAbove": 65.22,
+          "variables": [
+            "촉각 실물 매크로 오브젝트 + '입 잠금 → 코 통과' 물리 다이어그램 & 0.15초 호흡 멈춤",
+            "게임형 '3D 아치 통과 게이트' 직접 말하기 1.5초 챌린지(컷 9) + 형광펜 체크리스트(컷 11)"
+          ]
+        }
       ]
     },
     {
@@ -70,6 +154,90 @@
         "cut:4",
         "cut:6",
         "thumb:A"
+      ],
+      "evidenceLog": [
+        {
+          "date": "2026-12-19",
+          "videoId": "fVY5BNQ7Ciw",
+          "metric": "views7d",
+          "value": 1280,
+          "views": 1280,
+          "lowSample": false,
+          "result": "평소 수준",
+          "usual": 1171,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 2619,
+          "promoteAbove": 2976.7618213660244,
+          "variables": [
+            "촉각 실물 매크로 오브젝트 + '입 잠금 → 코 통과' 물리 다이어그램 & 0.15초 호흡 멈춤",
+            "게임형 '3D 아치 통과 게이트' 직접 말하기 1.5초 챌린지(컷 9) + 형광펜 체크리스트(컷 11)"
+          ]
+        },
+        {
+          "date": "2026-12-19",
+          "videoId": "fVY5BNQ7Ciw",
+          "metric": "watchSeconds7d",
+          "value": 21,
+          "views": 1280,
+          "lowSample": false,
+          "result": "평소 수준",
+          "usual": 29,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 44,
+          "promoteAbove": 46.93333333333333,
+          "variables": [
+            "촉각 실물 매크로 오브젝트 + '입 잠금 → 코 통과' 물리 다이어그램 & 0.15초 호흡 멈춤",
+            "게임형 '3D 아치 통과 게이트' 직접 말하기 1.5초 챌린지(컷 9) + 형광펜 체크리스트(컷 11)"
+          ]
+        },
+        {
+          "date": "2026-12-19",
+          "videoId": "fVY5BNQ7Ciw",
+          "metric": "subs7d",
+          "value": 4,
+          "views": 1280,
+          "lowSample": false,
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 1,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 10,
+          "promoteAbove": 20,
+          "variables": [
+            "촉각 실물 매크로 오브젝트 + '입 잠금 → 코 통과' 물리 다이어그램 & 0.15초 호흡 멈춤",
+            "게임형 '3D 아치 통과 게이트' 직접 말하기 1.5초 챌린지(컷 9) + 형광펜 체크리스트(컷 11)"
+          ]
+        },
+        {
+          "date": "2026-12-19",
+          "videoId": "fVY5BNQ7Ciw",
+          "metric": "stayedToWatch",
+          "value": 41.63,
+          "views": 1285,
+          "lowSample": false,
+          "period": "4_weeks",
+          "approxNote": "공개 7일 값이 아니라 기간 값(가설)",
+          "result": "평소 수준",
+          "usual": 37.28,
+          "usualN": 10,
+          "lengthAdjusted": false,
+          "usualNote": "판정 폭 ±19.44%p(우리 편차 19.44%p, 우연 폭 2.7%p 중 큰 것, 가설)",
+          "baselineResult": "기준선 이하",
+          "baseline": 48.55,
+          "promoteAbove": 65.22,
+          "variables": [
+            "촉각 실물 매크로 오브젝트 + '입 잠금 → 코 통과' 물리 다이어그램 & 0.15초 호흡 멈춤",
+            "게임형 '3D 아치 통과 게이트' 직접 말하기 1.5초 챌린지(컷 9) + 형광펜 체크리스트(컷 11)"
+          ]
+        }
       ]
     },
     {
@@ -82,6 +250,90 @@
         "cut:9",
         "thumb:C",
         "title:3"
+      ],
+      "evidenceLog": [
+        {
+          "date": "2026-12-19",
+          "videoId": "fVY5BNQ7Ciw",
+          "metric": "views7d",
+          "value": 1280,
+          "views": 1280,
+          "lowSample": false,
+          "result": "평소 수준",
+          "usual": 1171,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 2619,
+          "promoteAbove": 2976.7618213660244,
+          "variables": [
+            "촉각 실물 매크로 오브젝트 + '입 잠금 → 코 통과' 물리 다이어그램 & 0.15초 호흡 멈춤",
+            "게임형 '3D 아치 통과 게이트' 직접 말하기 1.5초 챌린지(컷 9) + 형광펜 체크리스트(컷 11)"
+          ]
+        },
+        {
+          "date": "2026-12-19",
+          "videoId": "fVY5BNQ7Ciw",
+          "metric": "watchSeconds7d",
+          "value": 21,
+          "views": 1280,
+          "lowSample": false,
+          "result": "평소 수준",
+          "usual": 29,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 44,
+          "promoteAbove": 46.93333333333333,
+          "variables": [
+            "촉각 실물 매크로 오브젝트 + '입 잠금 → 코 통과' 물리 다이어그램 & 0.15초 호흡 멈춤",
+            "게임형 '3D 아치 통과 게이트' 직접 말하기 1.5초 챌린지(컷 9) + 형광펜 체크리스트(컷 11)"
+          ]
+        },
+        {
+          "date": "2026-12-19",
+          "videoId": "fVY5BNQ7Ciw",
+          "metric": "subs7d",
+          "value": 4,
+          "views": 1280,
+          "lowSample": false,
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 1,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 10,
+          "promoteAbove": 20,
+          "variables": [
+            "촉각 실물 매크로 오브젝트 + '입 잠금 → 코 통과' 물리 다이어그램 & 0.15초 호흡 멈춤",
+            "게임형 '3D 아치 통과 게이트' 직접 말하기 1.5초 챌린지(컷 9) + 형광펜 체크리스트(컷 11)"
+          ]
+        },
+        {
+          "date": "2026-12-19",
+          "videoId": "fVY5BNQ7Ciw",
+          "metric": "stayedToWatch",
+          "value": 41.63,
+          "views": 1285,
+          "lowSample": false,
+          "period": "4_weeks",
+          "approxNote": "공개 7일 값이 아니라 기간 값(가설)",
+          "result": "평소 수준",
+          "usual": 37.28,
+          "usualN": 10,
+          "lengthAdjusted": false,
+          "usualNote": "판정 폭 ±19.44%p(우리 편차 19.44%p, 우연 폭 2.7%p 중 큰 것, 가설)",
+          "baselineResult": "기준선 이하",
+          "baseline": 48.55,
+          "promoteAbove": 65.22,
+          "variables": [
+            "촉각 실물 매크로 오브젝트 + '입 잠금 → 코 통과' 물리 다이어그램 & 0.15초 호흡 멈춤",
+            "게임형 '3D 아치 통과 게이트' 직접 말하기 1.5초 챌린지(컷 9) + 형광펜 체크리스트(컷 11)"
+          ]
+        }
       ]
     },
     {
@@ -93,6 +345,90 @@
       "appliedTo": [
         "cut:9",
         "cut:10"
+      ],
+      "evidenceLog": [
+        {
+          "date": "2026-12-19",
+          "videoId": "fVY5BNQ7Ciw",
+          "metric": "views7d",
+          "value": 1280,
+          "views": 1280,
+          "lowSample": false,
+          "result": "평소 수준",
+          "usual": 1171,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 2619,
+          "promoteAbove": 2976.7618213660244,
+          "variables": [
+            "촉각 실물 매크로 오브젝트 + '입 잠금 → 코 통과' 물리 다이어그램 & 0.15초 호흡 멈춤",
+            "게임형 '3D 아치 통과 게이트' 직접 말하기 1.5초 챌린지(컷 9) + 형광펜 체크리스트(컷 11)"
+          ]
+        },
+        {
+          "date": "2026-12-19",
+          "videoId": "fVY5BNQ7Ciw",
+          "metric": "watchSeconds7d",
+          "value": 21,
+          "views": 1280,
+          "lowSample": false,
+          "result": "평소 수준",
+          "usual": 29,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 44,
+          "promoteAbove": 46.93333333333333,
+          "variables": [
+            "촉각 실물 매크로 오브젝트 + '입 잠금 → 코 통과' 물리 다이어그램 & 0.15초 호흡 멈춤",
+            "게임형 '3D 아치 통과 게이트' 직접 말하기 1.5초 챌린지(컷 9) + 형광펜 체크리스트(컷 11)"
+          ]
+        },
+        {
+          "date": "2026-12-19",
+          "videoId": "fVY5BNQ7Ciw",
+          "metric": "subs7d",
+          "value": 4,
+          "views": 1280,
+          "lowSample": false,
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 1,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 10,
+          "promoteAbove": 20,
+          "variables": [
+            "촉각 실물 매크로 오브젝트 + '입 잠금 → 코 통과' 물리 다이어그램 & 0.15초 호흡 멈춤",
+            "게임형 '3D 아치 통과 게이트' 직접 말하기 1.5초 챌린지(컷 9) + 형광펜 체크리스트(컷 11)"
+          ]
+        },
+        {
+          "date": "2026-12-19",
+          "videoId": "fVY5BNQ7Ciw",
+          "metric": "stayedToWatch",
+          "value": 41.63,
+          "views": 1285,
+          "lowSample": false,
+          "period": "4_weeks",
+          "approxNote": "공개 7일 값이 아니라 기간 값(가설)",
+          "result": "평소 수준",
+          "usual": 37.28,
+          "usualN": 10,
+          "lengthAdjusted": false,
+          "usualNote": "판정 폭 ±19.44%p(우리 편차 19.44%p, 우연 폭 2.7%p 중 큰 것, 가설)",
+          "baselineResult": "기준선 이하",
+          "baseline": 48.55,
+          "promoteAbove": 65.22,
+          "variables": [
+            "촉각 실물 매크로 오브젝트 + '입 잠금 → 코 통과' 물리 다이어그램 & 0.15초 호흡 멈춤",
+            "게임형 '3D 아치 통과 게이트' 직접 말하기 1.5초 챌린지(컷 9) + 형광펜 체크리스트(컷 11)"
+          ]
+        }
       ]
     },
     {
@@ -104,6 +440,90 @@
       "appliedTo": [
         "cut:11",
         "row:ending"
+      ],
+      "evidenceLog": [
+        {
+          "date": "2026-12-19",
+          "videoId": "fVY5BNQ7Ciw",
+          "metric": "views7d",
+          "value": 1280,
+          "views": 1280,
+          "lowSample": false,
+          "result": "평소 수준",
+          "usual": 1171,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 2619,
+          "promoteAbove": 2976.7618213660244,
+          "variables": [
+            "촉각 실물 매크로 오브젝트 + '입 잠금 → 코 통과' 물리 다이어그램 & 0.15초 호흡 멈춤",
+            "게임형 '3D 아치 통과 게이트' 직접 말하기 1.5초 챌린지(컷 9) + 형광펜 체크리스트(컷 11)"
+          ]
+        },
+        {
+          "date": "2026-12-19",
+          "videoId": "fVY5BNQ7Ciw",
+          "metric": "watchSeconds7d",
+          "value": 21,
+          "views": 1280,
+          "lowSample": false,
+          "result": "평소 수준",
+          "usual": 29,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 44,
+          "promoteAbove": 46.93333333333333,
+          "variables": [
+            "촉각 실물 매크로 오브젝트 + '입 잠금 → 코 통과' 물리 다이어그램 & 0.15초 호흡 멈춤",
+            "게임형 '3D 아치 통과 게이트' 직접 말하기 1.5초 챌린지(컷 9) + 형광펜 체크리스트(컷 11)"
+          ]
+        },
+        {
+          "date": "2026-12-19",
+          "videoId": "fVY5BNQ7Ciw",
+          "metric": "subs7d",
+          "value": 4,
+          "views": 1280,
+          "lowSample": false,
+          "result": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usual": 1,
+          "usualN": 10,
+          "lengthAdjusted": true,
+          "usualNote": null,
+          "baselineResult": "기준선 이하",
+          "baseline": 10,
+          "promoteAbove": 20,
+          "variables": [
+            "촉각 실물 매크로 오브젝트 + '입 잠금 → 코 통과' 물리 다이어그램 & 0.15초 호흡 멈춤",
+            "게임형 '3D 아치 통과 게이트' 직접 말하기 1.5초 챌린지(컷 9) + 형광펜 체크리스트(컷 11)"
+          ]
+        },
+        {
+          "date": "2026-12-19",
+          "videoId": "fVY5BNQ7Ciw",
+          "metric": "stayedToWatch",
+          "value": 41.63,
+          "views": 1285,
+          "lowSample": false,
+          "period": "4_weeks",
+          "approxNote": "공개 7일 값이 아니라 기간 값(가설)",
+          "result": "평소 수준",
+          "usual": 37.28,
+          "usualN": 10,
+          "lengthAdjusted": false,
+          "usualNote": "판정 폭 ±19.44%p(우리 편차 19.44%p, 우연 폭 2.7%p 중 큰 것, 가설)",
+          "baselineResult": "기준선 이하",
+          "baseline": 48.55,
+          "promoteAbove": 65.22,
+          "variables": [
+            "촉각 실물 매크로 오브젝트 + '입 잠금 → 코 통과' 물리 다이어그램 & 0.15초 호흡 멈춤",
+            "게임형 '3D 아치 통과 게이트' 직접 말하기 1.5초 챌린지(컷 9) + 형광펜 체크리스트(컷 11)"
+          ]
+        }
       ]
     }
   ],
@@ -551,5 +971,92 @@
   ],
   "thumbnailPicks": [
     "images/ep33-shorts-swallowed-t/thumb-A.jpg"
-  ]
+  ],
+  "results": [
+    {
+      "videoId": "fVY5BNQ7Ciw",
+      "settledAt": "2026-12-19T16:05:15.926Z",
+      "format": "SHORTS",
+      "summary": "갱신 기준을 넘은 지표 없음 · 좋은 점 후보 지표: 공개 7일 구독 수",
+      "flags": [],
+      "studioNote": null,
+      "abTest": null,
+      "variables": [
+        "촉각 실물 매크로 오브젝트 + '입 잠금 → 코 통과' 물리 다이어그램 & 0.15초 호흡 멈춤",
+        "게임형 '3D 아치 통과 게이트' 직접 말하기 1.5초 챌린지(컷 9) + 형광펜 체크리스트(컷 11)"
+      ],
+      "views7d": 1280,
+      "lowSample": false,
+      "usualRule": {
+        "goodRatio": 1.5,
+        "lowRatio": 0.5
+      },
+      "metrics": {
+        "views7d": {
+          "value": 1280,
+          "status": "기준선 이하",
+          "baseline": 2619,
+          "promoteAbove": 2976.7618213660244,
+          "usual": {
+            "value": 1171,
+            "n": 10,
+            "lengthAdjusted": true
+          },
+          "usualStatus": "평소 수준",
+          "usualNote": null
+        },
+        "watchSeconds7d": {
+          "value": 21,
+          "status": "기준선 이하",
+          "baseline": 44,
+          "promoteAbove": 46.93333333333333,
+          "usual": {
+            "value": 29,
+            "n": 10,
+            "lengthAdjusted": true
+          },
+          "usualStatus": "평소 수준",
+          "usualNote": null
+        },
+        "subs7d": {
+          "value": 4,
+          "status": "기준선 이하",
+          "baseline": 10,
+          "promoteAbove": 20,
+          "usual": {
+            "value": 1,
+            "n": 10,
+            "lengthAdjusted": true
+          },
+          "usualStatus": "평소보다 확실히 높음 (좋은 점 후보)",
+          "usualNote": null
+        },
+        "stayedToWatch": {
+          "value": 41.63,
+          "status": "기준선 이하",
+          "baseline": 48.55,
+          "promoteAbove": 65.22,
+          "usual": {
+            "value": 37.28,
+            "n": 10,
+            "lengthAdjusted": false,
+            "rule": "points",
+            "lower": 20.53,
+            "upper": 39.97,
+            "spread": 19.44
+          },
+          "usualStatus": "평소 수준",
+          "usualNote": "판정 폭 ±19.44%p(우리 편차 19.44%p, 우연 폭 2.7%p 중 큰 것, 가설)"
+        }
+      }
+    }
+  ],
+  "borrowed": [],
+  "publishedVideoId": "fVY5BNQ7Ciw",
+  "outcome": {
+    "views7d": 1280,
+    "watchSeconds7d": 21,
+    "subs7d": 4,
+    "stayedToWatch": 41.63
+  }
 }

@@ -3,33 +3,33 @@
   "periods": {
     "4_weeks": {
       "label": "지난 28일",
-      "startDate": "2026-11-20",
-      "endDate": "2026-12-18",
-      "lastDay": "2026-12-17",
-      "fetchedAt": "2026-12-19T02:52:23.723Z",
+      "startDate": "2026-11-21",
+      "endDate": "2026-12-19",
+      "lastDay": "2026-12-18",
+      "fetchedAt": "2026-12-19T15:38:35.254Z",
       "total": {
         "avgViewDurationSec": 31,
-        "avgViewPercent": 42.65,
+        "avgViewPercent": 42.63,
         "newViewers": 2813,
         "returningViewers": 44,
-        "stayedToWatchPercent": 38.33,
-        "views": 8170,
-        "watchHours": 29.4993,
+        "stayedToWatchPercent": 38.3,
+        "views": 8171,
+        "watchHours": 29.4752,
         "subscribers": 17,
-        "impressions": 6039,
-        "ctrPercent": 2.4
+        "impressions": 5997,
+        "ctrPercent": 2.38
       },
       "videos": {
         "4lKoVEXlm78": {
           "avgViewDurationSec": 27,
           "avgViewPercent": 61.7,
-          "newViewers": 612,
-          "returningViewers": 51,
-          "stayedToWatchPercent": 53.83,
-          "views": 1399,
-          "watchHours": 5.5582,
+          "newViewers": 617,
+          "returningViewers": 52,
+          "stayedToWatchPercent": 53.71,
+          "views": 1401,
+          "watchHours": 5.5589,
           "subscribers": 2,
-          "impressions": 17,
+          "impressions": 18,
           "ctrPercent": 0,
           "durationSec": 45,
           "publishedAt": "2026-12-15"
@@ -71,7 +71,7 @@
           "views": 1223,
           "watchHours": 4.4163,
           "subscribers": 2,
-          "impressions": 37,
+          "impressions": 38,
           "ctrPercent": 0,
           "durationSec": 43,
           "publishedAt": "2026-11-24"
@@ -141,8 +141,8 @@
           "views": 43,
           "watchHours": 0.5063,
           "subscribers": 0,
-          "impressions": 1170,
-          "ctrPercent": 1.03,
+          "impressions": 1173,
+          "ctrPercent": 1.02,
           "durationSec": 377,
           "publishedAt": "2026-12-07"
         },
@@ -155,7 +155,7 @@
           "views": 40,
           "watchHours": 0.7509,
           "subscribers": 0,
-          "impressions": 685,
+          "impressions": 686,
           "ctrPercent": 2.48,
           "durationSec": 416,
           "publishedAt": "2026-11-23"
@@ -169,8 +169,8 @@
           "views": 29,
           "watchHours": 0.3364,
           "subscribers": 0,
-          "impressions": 439,
-          "ctrPercent": 1.82,
+          "impressions": 423,
+          "ctrPercent": 1.89,
           "durationSec": 415,
           "publishedAt": "2026-09-24"
         },
@@ -197,38 +197,38 @@
           "views": 22,
           "watchHours": 0.0845,
           "subscribers": 0,
-          "impressions": 26,
+          "impressions": 27,
           "ctrPercent": 0,
           "durationSec": 41,
           "publishedAt": "2026-12-01"
-        },
-        "ogCglr1VNYE": {
-          "avgViewDurationSec": 21,
-          "avgViewPercent": 50.36,
-          "newViewers": 8,
-          "returningViewers": 2,
-          "stayedToWatchPercent": 100,
-          "views": 21,
-          "watchHours": 0.0872,
-          "subscribers": 0,
-          "impressions": 191,
-          "ctrPercent": 5.76,
-          "durationSec": 43,
-          "publishedAt": "2026-11-14"
         },
         "Ng6amm9qFrI": {
           "avgViewDurationSec": 29,
           "avgViewPercent": 40.93,
           "newViewers": 5,
           "returningViewers": 2,
-          "stayedToWatchPercent": 58.33,
-          "views": 17,
-          "watchHours": 0.069,
+          "stayedToWatchPercent": 63.64,
+          "views": 16,
+          "watchHours": 0.0688,
           "subscribers": 0,
-          "impressions": 96,
-          "ctrPercent": 3.13,
+          "impressions": 92,
+          "ctrPercent": 3.26,
           "durationSec": 72,
           "publishedAt": "2026-11-18"
+        },
+        "ogCglr1VNYE": {
+          "avgViewDurationSec": 16,
+          "avgViewPercent": 38.44,
+          "newViewers": 6,
+          "returningViewers": 1,
+          "stayedToWatchPercent": 100,
+          "views": 15,
+          "watchHours": 0.0545,
+          "subscribers": 0,
+          "impressions": 178,
+          "ctrPercent": 5.06,
+          "durationSec": 43,
+          "publishedAt": "2026-11-14"
         },
         "a4E6XlTbTW0": {
           "avgViewDurationSec": 107,
@@ -236,11 +236,11 @@
           "newViewers": 7,
           "returningViewers": 2,
           "stayedToWatchPercent": null,
-          "views": 12,
+          "views": 11,
           "watchHours": 0.2685,
           "subscribers": 1,
-          "impressions": 90,
-          "ctrPercent": 5.56,
+          "impressions": 89,
+          "ctrPercent": 5.62,
           "durationSec": 500,
           "publishedAt": "2026-11-19"
         },
@@ -253,8 +253,8 @@
           "views": 8,
           "watchHours": 0.1541,
           "subscribers": 0,
-          "impressions": 97,
-          "ctrPercent": 4.12,
+          "impressions": 92,
+          "ctrPercent": 4.35,
           "durationSec": 745,
           "publishedAt": "2026-11-16"
         },
@@ -267,8 +267,8 @@
           "views": 7,
           "watchHours": 0.0536,
           "subscribers": 1,
-          "impressions": 576,
-          "ctrPercent": 0.87,
+          "impressions": 580,
+          "ctrPercent": 0.86,
           "durationSec": 420,
           "publishedAt": "2026-12-14"
         },
@@ -286,6 +286,20 @@
           "durationSec": 45,
           "publishedAt": "2026-08-25"
         },
+        "dijhGjxOQOw": {
+          "avgViewDurationSec": 12,
+          "avgViewPercent": 19.35,
+          "newViewers": 1,
+          "returningViewers": 1,
+          "stayedToWatchPercent": 50,
+          "views": 6,
+          "watchHours": 0.0071,
+          "subscribers": 0,
+          "impressions": 30,
+          "ctrPercent": 6.67,
+          "durationSec": 64,
+          "publishedAt": "2026-08-09"
+        },
         "8Ul_lkCkUCI": {
           "avgViewDurationSec": 316,
           "avgViewPercent": 40.59,
@@ -295,8 +309,8 @@
           "views": 5,
           "watchHours": 0.1775,
           "subscribers": 0,
-          "impressions": 113,
-          "ctrPercent": 0.88,
+          "impressions": 106,
+          "ctrPercent": 0.94,
           "durationSec": 781,
           "publishedAt": "2026-11-12"
         },
@@ -309,8 +323,8 @@
           "views": 5,
           "watchHours": 0.0421,
           "subscribers": 0,
-          "impressions": 28,
-          "ctrPercent": 3.57,
+          "impressions": 26,
+          "ctrPercent": 3.85,
           "durationSec": 45,
           "publishedAt": "2026-11-17"
         },
@@ -328,6 +342,20 @@
           "durationSec": 23,
           "publishedAt": "2026-06-26"
         },
+        "F-o7EmQL3zY": {
+          "avgViewDurationSec": 27,
+          "avgViewPercent": 90.11,
+          "newViewers": 1,
+          "returningViewers": 0,
+          "stayedToWatchPercent": 100,
+          "views": 4,
+          "watchHours": 0.0106,
+          "subscribers": 0,
+          "impressions": 37,
+          "ctrPercent": 2.7,
+          "durationSec": 30,
+          "publishedAt": "2026-07-20"
+        },
         "LgEmfyQ41NI": {
           "avgViewDurationSec": 13,
           "avgViewPercent": 38.24,
@@ -342,33 +370,19 @@
           "durationSec": 34,
           "publishedAt": "2026-06-21"
         },
-        "dijhGjxOQOw": {
-          "avgViewDurationSec": 12,
-          "avgViewPercent": 19.35,
-          "newViewers": 1,
-          "returningViewers": 1,
-          "stayedToWatchPercent": 50,
-          "views": 4,
-          "watchHours": 0.0069,
-          "subscribers": 0,
-          "impressions": 26,
-          "ctrPercent": 7.69,
-          "durationSec": 64,
-          "publishedAt": "2026-08-09"
-        },
-        "oMrCtSBbibc": {
-          "avgViewDurationSec": 18,
-          "avgViewPercent": 41.11,
+        "M9ru03p3QoE": {
+          "avgViewDurationSec": 40,
+          "avgViewPercent": 73.55,
           "newViewers": 0,
           "returningViewers": 1,
           "stayedToWatchPercent": 100,
           "views": 4,
-          "watchHours": 0.0063,
+          "watchHours": 0.0234,
           "subscribers": 0,
-          "impressions": 39,
-          "ctrPercent": 0,
-          "durationSec": 45,
-          "publishedAt": "2026-11-10"
+          "impressions": 38,
+          "ctrPercent": 5.26,
+          "durationSec": 55,
+          "publishedAt": "2026-08-09"
         },
         "r2dDUxflF0Y": {
           "avgViewDurationSec": 43,
@@ -379,8 +393,8 @@
           "views": 4,
           "watchHours": 0.0261,
           "subscribers": 0,
-          "impressions": 21,
-          "ctrPercent": 4.76,
+          "impressions": 20,
+          "ctrPercent": 5,
           "durationSec": 86,
           "publishedAt": "2026-07-13"
         },
@@ -421,8 +435,8 @@
           "views": 3,
           "watchHours": 0.01,
           "subscribers": 0,
-          "impressions": 20,
-          "ctrPercent": 5,
+          "impressions": 17,
+          "ctrPercent": 5.88,
           "durationSec": 53,
           "publishedAt": "2026-08-13"
         },
@@ -454,20 +468,6 @@
           "durationSec": 507,
           "publishedAt": "2026-10-02"
         },
-        "F-o7EmQL3zY": {
-          "avgViewDurationSec": 27,
-          "avgViewPercent": 90.11,
-          "newViewers": 1,
-          "returningViewers": 0,
-          "stayedToWatchPercent": 100,
-          "views": 3,
-          "watchHours": 0.01,
-          "subscribers": 0,
-          "impressions": 38,
-          "ctrPercent": 2.63,
-          "durationSec": 30,
-          "publishedAt": "2026-07-20"
-        },
         "IfK4Itzgt6o": {
           "avgViewDurationSec": 18,
           "avgViewPercent": 34.65,
@@ -477,8 +477,8 @@
           "views": 3,
           "watchHours": 0.0104,
           "subscribers": 0,
-          "impressions": 47,
-          "ctrPercent": 4.26,
+          "impressions": 46,
+          "ctrPercent": 4.35,
           "durationSec": 53,
           "publishedAt": "2026-08-14"
         },
@@ -505,7 +505,7 @@
           "views": 3,
           "watchHours": 0.0041,
           "subscribers": 0,
-          "impressions": 69,
+          "impressions": 67,
           "ctrPercent": 0,
           "durationSec": 55,
           "publishedAt": "2026-08-31"
@@ -523,6 +523,20 @@
           "ctrPercent": 12.5,
           "durationSec": 391,
           "publishedAt": "2026-09-22"
+        },
+        "cu3EB5OJdMM": {
+          "avgViewDurationSec": null,
+          "avgViewPercent": null,
+          "newViewers": null,
+          "returningViewers": null,
+          "stayedToWatchPercent": null,
+          "views": 3,
+          "watchHours": 0.0004,
+          "subscribers": 0,
+          "impressions": 26,
+          "ctrPercent": 0,
+          "durationSec": 575,
+          "publishedAt": "2026-07-10"
         },
         "dqUv-iFpy2g": {
           "avgViewDurationSec": 7,
@@ -565,6 +579,20 @@
           "ctrPercent": 4.17,
           "durationSec": 21,
           "publishedAt": "2026-09-02"
+        },
+        "oMrCtSBbibc": {
+          "avgViewDurationSec": 18,
+          "avgViewPercent": 41.11,
+          "newViewers": 0,
+          "returningViewers": 1,
+          "stayedToWatchPercent": 100,
+          "views": 3,
+          "watchHours": 0.0062,
+          "subscribers": 0,
+          "impressions": 38,
+          "ctrPercent": 0,
+          "durationSec": 45,
+          "publishedAt": "2026-11-10"
         },
         "qf38zv-SVNo": {
           "avgViewDurationSec": 7,
@@ -631,7 +659,7 @@
           "views": 2,
           "watchHours": 0,
           "subscribers": 0,
-          "impressions": 10,
+          "impressions": 12,
           "ctrPercent": 0,
           "durationSec": 29,
           "publishedAt": "2026-06-23"
@@ -645,8 +673,8 @@
           "views": 2,
           "watchHours": 0.1549,
           "subscribers": 0,
-          "impressions": 14,
-          "ctrPercent": 7.14,
+          "impressions": 13,
+          "ctrPercent": 7.69,
           "durationSec": 1085,
           "publishedAt": "2026-10-28"
         },
@@ -706,20 +734,6 @@
           "durationSec": 481,
           "publishedAt": "2026-07-26"
         },
-        "M9ru03p3QoE": {
-          "avgViewDurationSec": 57,
-          "avgViewPercent": 104.93,
-          "newViewers": 0,
-          "returningViewers": 1,
-          "stayedToWatchPercent": 100,
-          "views": 2,
-          "watchHours": 0.016,
-          "subscribers": 0,
-          "impressions": 32,
-          "ctrPercent": 3.13,
-          "durationSec": 55,
-          "publishedAt": "2026-08-09"
-        },
         "Si88xXt-EQc": {
           "avgViewDurationSec": 18,
           "avgViewPercent": 36.08,
@@ -729,7 +743,7 @@
           "views": 2,
           "watchHours": 0.0054,
           "subscribers": 0,
-          "impressions": 15,
+          "impressions": 16,
           "ctrPercent": 0,
           "durationSec": 51,
           "publishedAt": "2026-08-27"
@@ -771,7 +785,7 @@
           "views": 2,
           "watchHours": 0.0036,
           "subscribers": 0,
-          "impressions": 12,
+          "impressions": 14,
           "ctrPercent": 0,
           "durationSec": 19,
           "publishedAt": "2026-08-08"
@@ -818,6 +832,20 @@
           "durationSec": 51,
           "publishedAt": "2026-06-22"
         },
+        "tFe-cB__uns": {
+          "avgViewDurationSec": null,
+          "avgViewPercent": null,
+          "newViewers": null,
+          "returningViewers": null,
+          "stayedToWatchPercent": null,
+          "views": 2,
+          "watchHours": 0.0019,
+          "subscribers": null,
+          "impressions": 14,
+          "ctrPercent": 0,
+          "durationSec": 407,
+          "publishedAt": "2026-08-09"
+        },
         "1EtmmvExoLg": {
           "avgViewDurationSec": null,
           "avgViewPercent": null,
@@ -860,20 +888,6 @@
           "durationSec": 456,
           "publishedAt": "2026-09-26"
         },
-        "7LrJxl9Mzi0": {
-          "avgViewDurationSec": 8,
-          "avgViewPercent": 14.21,
-          "newViewers": 1,
-          "returningViewers": 0,
-          "stayedToWatchPercent": 100,
-          "views": 1,
-          "watchHours": 0.0022,
-          "subscribers": 0,
-          "impressions": 17,
-          "ctrPercent": 5.88,
-          "durationSec": 57,
-          "publishedAt": "2026-07-12"
-        },
         "AcNSDMpkR_A": {
           "avgViewDurationSec": 401,
           "avgViewPercent": 84.8,
@@ -901,20 +915,6 @@
           "ctrPercent": 11.11,
           "durationSec": 406,
           "publishedAt": "2026-09-20"
-        },
-        "cu3EB5OJdMM": {
-          "avgViewDurationSec": null,
-          "avgViewPercent": null,
-          "newViewers": null,
-          "returningViewers": null,
-          "stayedToWatchPercent": null,
-          "views": 1,
-          "watchHours": 0,
-          "subscribers": 0,
-          "impressions": 24,
-          "ctrPercent": 0,
-          "durationSec": 575,
-          "publishedAt": "2026-07-10"
         },
         "h-UUbuWQuag": {
           "avgViewDurationSec": null,
@@ -995,7 +995,7 @@
           "views": null,
           "watchHours": null,
           "subscribers": null,
-          "impressions": 67,
+          "impressions": 57,
           "ctrPercent": 0,
           "durationSec": 570,
           "publishedAt": "2026-11-09"
@@ -1083,6 +1083,20 @@
           "ctrPercent": 0,
           "durationSec": 42,
           "publishedAt": "2026-06-22"
+        },
+        "7LrJxl9Mzi0": {
+          "avgViewDurationSec": null,
+          "avgViewPercent": null,
+          "newViewers": null,
+          "returningViewers": null,
+          "stayedToWatchPercent": null,
+          "views": null,
+          "watchHours": null,
+          "subscribers": null,
+          "impressions": 13,
+          "ctrPercent": 0,
+          "durationSec": 57,
+          "publishedAt": "2026-07-12"
         },
         "BLinHY3p4yc": {
           "avgViewDurationSec": null,
@@ -1191,7 +1205,7 @@
           "views": null,
           "watchHours": null,
           "subscribers": null,
-          "impressions": 6,
+          "impressions": 5,
           "ctrPercent": 0,
           "durationSec": 33,
           "publishedAt": "2026-06-24"
@@ -1364,20 +1378,6 @@
           "durationSec": 284,
           "publishedAt": "2026-08-23"
         },
-        "tFe-cB__uns": {
-          "avgViewDurationSec": null,
-          "avgViewPercent": null,
-          "newViewers": null,
-          "returningViewers": null,
-          "stayedToWatchPercent": null,
-          "views": null,
-          "watchHours": null,
-          "subscribers": null,
-          "impressions": 11,
-          "ctrPercent": 0,
-          "durationSec": 407,
-          "publishedAt": "2026-08-09"
-        },
         "u2WOzu-0Hxc": {
           "avgViewDurationSec": null,
           "avgViewPercent": null,
@@ -1424,33 +1424,33 @@
     },
     "quarter": {
       "label": "지난 90일",
-      "startDate": "2026-09-19",
-      "endDate": "2026-12-18",
-      "lastDay": "2026-12-17",
-      "fetchedAt": "2026-12-19T02:52:23.723Z",
+      "startDate": "2026-09-20",
+      "endDate": "2026-12-19",
+      "lastDay": "2026-12-18",
+      "fetchedAt": "2026-12-19T15:38:35.254Z",
       "total": {
         "avgViewDurationSec": 36,
         "avgViewPercent": 42.44,
-        "newViewers": 4565,
-        "returningViewers": 62,
+        "newViewers": 4567,
+        "returningViewers": 63,
         "stayedToWatchPercent": 39.94,
-        "views": 12708,
-        "watchHours": 54.9235,
+        "views": 12718,
+        "watchHours": 54.9344,
         "subscribers": 31,
-        "impressions": 15129,
+        "impressions": 15151,
         "ctrPercent": 2.6
       },
       "videos": {
         "4lKoVEXlm78": {
           "avgViewDurationSec": 27,
           "avgViewPercent": 61.7,
-          "newViewers": 612,
-          "returningViewers": 51,
-          "stayedToWatchPercent": 53.83,
-          "views": 1399,
-          "watchHours": 5.5582,
+          "newViewers": 617,
+          "returningViewers": 52,
+          "stayedToWatchPercent": 53.71,
+          "views": 1401,
+          "watchHours": 5.5589,
           "subscribers": 2,
-          "impressions": 17,
+          "impressions": 18,
           "ctrPercent": 0,
           "durationSec": 45,
           "publishedAt": "2026-12-15"
@@ -1464,8 +1464,8 @@
           "views": 1301,
           "watchHours": 3.7035,
           "subscribers": 0,
-          "impressions": 405,
-          "ctrPercent": 3.95,
+          "impressions": 407,
+          "ctrPercent": 3.93,
           "durationSec": 43,
           "publishedAt": "2026-11-14"
         },
@@ -1478,8 +1478,8 @@
           "views": 1290,
           "watchHours": 7.6742,
           "subscribers": 5,
-          "impressions": 156,
-          "ctrPercent": 1.92,
+          "impressions": 157,
+          "ctrPercent": 1.91,
           "durationSec": 72,
           "publishedAt": "2026-11-18"
         },
@@ -1520,7 +1520,7 @@
           "views": 1223,
           "watchHours": 4.4163,
           "subscribers": 2,
-          "impressions": 37,
+          "impressions": 38,
           "ctrPercent": 0,
           "durationSec": 43,
           "publishedAt": "2026-11-24"
@@ -1562,8 +1562,8 @@
           "views": 680,
           "watchHours": 2.3973,
           "subscribers": 1,
-          "impressions": 93,
-          "ctrPercent": 2.15,
+          "impressions": 94,
+          "ctrPercent": 2.13,
           "durationSec": 45,
           "publishedAt": "2026-11-10"
         },
@@ -1646,8 +1646,8 @@
           "views": 43,
           "watchHours": 0.5063,
           "subscribers": 0,
-          "impressions": 1170,
-          "ctrPercent": 1.03,
+          "impressions": 1173,
+          "ctrPercent": 1.02,
           "durationSec": 377,
           "publishedAt": "2026-12-07"
         },
@@ -1660,7 +1660,7 @@
           "views": 40,
           "watchHours": 0.7509,
           "subscribers": 0,
-          "impressions": 685,
+          "impressions": 686,
           "ctrPercent": 2.48,
           "durationSec": 416,
           "publishedAt": "2026-11-23"
@@ -1716,7 +1716,7 @@
           "views": 22,
           "watchHours": 0.0845,
           "subscribers": 0,
-          "impressions": 26,
+          "impressions": 27,
           "ctrPercent": 0,
           "durationSec": 41,
           "publishedAt": "2026-12-01"
@@ -1786,8 +1786,8 @@
           "views": 14,
           "watchHours": 0.0525,
           "subscribers": 0,
-          "impressions": 77,
-          "ctrPercent": 7.79,
+          "impressions": 78,
+          "ctrPercent": 7.69,
           "durationSec": 53,
           "publishedAt": "2026-08-13"
         },
@@ -1881,11 +1881,11 @@
           "newViewers": 4,
           "returningViewers": 1,
           "stayedToWatchPercent": 100,
-          "views": 10,
-          "watchHours": 0.0384,
+          "views": 11,
+          "watchHours": 0.039,
           "subscribers": 0,
-          "impressions": 83,
-          "ctrPercent": 6.02,
+          "impressions": 84,
+          "ctrPercent": 5.95,
           "durationSec": 30,
           "publishedAt": "2026-07-20"
         },
@@ -1898,8 +1898,8 @@
           "views": 10,
           "watchHours": 0.0245,
           "subscribers": 0,
-          "impressions": 64,
-          "ctrPercent": 4.69,
+          "impressions": 65,
+          "ctrPercent": 4.62,
           "durationSec": 51,
           "publishedAt": "2026-08-27"
         },
@@ -1917,20 +1917,6 @@
           "durationSec": 503,
           "publishedAt": "2026-10-12"
         },
-        "hu4GNC7peTY": {
-          "avgViewDurationSec": 100,
-          "avgViewPercent": 24.47,
-          "newViewers": 3,
-          "returningViewers": 1,
-          "stayedToWatchPercent": null,
-          "views": 10,
-          "watchHours": 0.1419,
-          "subscribers": 0,
-          "impressions": 91,
-          "ctrPercent": 5.49,
-          "durationSec": 411,
-          "publishedAt": "2026-08-04"
-        },
         "9d9m869BCTI": {
           "avgViewDurationSec": 84,
           "avgViewPercent": 7.79,
@@ -1944,6 +1930,20 @@
           "ctrPercent": 2.03,
           "durationSec": 1085,
           "publishedAt": "2026-10-28"
+        },
+        "hu4GNC7peTY": {
+          "avgViewDurationSec": 100,
+          "avgViewPercent": 24.47,
+          "newViewers": 3,
+          "returningViewers": 1,
+          "stayedToWatchPercent": null,
+          "views": 9,
+          "watchHours": 0.1418,
+          "subscribers": 0,
+          "impressions": 83,
+          "ctrPercent": 6.02,
+          "durationSec": 411,
+          "publishedAt": "2026-08-04"
         },
         "LgEmfyQ41NI": {
           "avgViewDurationSec": 12,
@@ -1959,6 +1959,20 @@
           "durationSec": 34,
           "publishedAt": "2026-06-21"
         },
+        "dijhGjxOQOw": {
+          "avgViewDurationSec": 13,
+          "avgViewPercent": 21.29,
+          "newViewers": 2,
+          "returningViewers": 1,
+          "stayedToWatchPercent": 66.67,
+          "views": 8,
+          "watchHours": 0.0117,
+          "subscribers": 0,
+          "impressions": 63,
+          "ctrPercent": 4.76,
+          "durationSec": 64,
+          "publishedAt": "2026-08-09"
+        },
         "jRoYudL30DE": {
           "avgViewDurationSec": 182,
           "avgViewPercent": 41.99,
@@ -1968,8 +1982,8 @@
           "views": 8,
           "watchHours": 0.255,
           "subscribers": 0,
-          "impressions": 106,
-          "ctrPercent": 4.72,
+          "impressions": 107,
+          "ctrPercent": 4.67,
           "durationSec": 435,
           "publishedAt": "2026-07-06"
         },
@@ -1986,6 +2000,34 @@
           "ctrPercent": 4.62,
           "durationSec": 21,
           "publishedAt": "2026-09-02"
+        },
+        "M9ru03p3QoE": {
+          "avgViewDurationSec": 45,
+          "avgViewPercent": 82.39,
+          "newViewers": 1,
+          "returningViewers": 1,
+          "stayedToWatchPercent": 100,
+          "views": 7,
+          "watchHours": 0.0391,
+          "subscribers": 0,
+          "impressions": 78,
+          "ctrPercent": 3.85,
+          "durationSec": 55,
+          "publishedAt": "2026-08-09"
+        },
+        "cu3EB5OJdMM": {
+          "avgViewDurationSec": 247,
+          "avgViewPercent": 42.97,
+          "newViewers": 0,
+          "returningViewers": 2,
+          "stayedToWatchPercent": null,
+          "views": 7,
+          "watchHours": 0.1381,
+          "subscribers": 0,
+          "impressions": 84,
+          "ctrPercent": 2.38,
+          "durationSec": 575,
+          "publishedAt": "2026-07-10"
         },
         "dqUv-iFpy2g": {
           "avgViewDurationSec": 9,
@@ -2038,8 +2080,8 @@
           "views": 7,
           "watchHours": 0.0536,
           "subscribers": 1,
-          "impressions": 576,
-          "ctrPercent": 0.87,
+          "impressions": 580,
+          "ctrPercent": 0.86,
           "durationSec": 420,
           "publishedAt": "2026-12-14"
         },
@@ -2080,8 +2122,8 @@
           "views": 6,
           "watchHours": 0.0165,
           "subscribers": 0,
-          "impressions": 27,
-          "ctrPercent": 7.41,
+          "impressions": 29,
+          "ctrPercent": 6.9,
           "durationSec": 29,
           "publishedAt": "2026-06-23"
         },
@@ -2094,8 +2136,8 @@
           "views": 6,
           "watchHours": 0.0157,
           "subscribers": 0,
-          "impressions": 138,
-          "ctrPercent": 2.9,
+          "impressions": 137,
+          "ctrPercent": 2.92,
           "durationSec": 53,
           "publishedAt": "2026-08-14"
         },
@@ -2112,20 +2154,6 @@
           "ctrPercent": 33.33,
           "durationSec": 276,
           "publishedAt": "2026-06-30"
-        },
-        "dijhGjxOQOw": {
-          "avgViewDurationSec": 13,
-          "avgViewPercent": 21.29,
-          "newViewers": 2,
-          "returningViewers": 1,
-          "stayedToWatchPercent": 66.67,
-          "views": 6,
-          "watchHours": 0.0115,
-          "subscribers": 0,
-          "impressions": 58,
-          "ctrPercent": 5.17,
-          "durationSec": 64,
-          "publishedAt": "2026-08-09"
         },
         "u2WOzu-0Hxc": {
           "avgViewDurationSec": 56,
@@ -2150,8 +2178,8 @@
           "views": 6,
           "watchHours": 0.2063,
           "subscribers": 0,
-          "impressions": 62,
-          "ctrPercent": 4.84,
+          "impressions": 58,
+          "ctrPercent": 5.17,
           "durationSec": 396,
           "publishedAt": "2026-09-17"
         },
@@ -2192,8 +2220,8 @@
           "views": 5,
           "watchHours": 0.0131,
           "subscribers": 0,
-          "impressions": 50,
-          "ctrPercent": 4,
+          "impressions": 49,
+          "ctrPercent": 4.08,
           "durationSec": 60,
           "publishedAt": "2026-07-12"
         },
@@ -2220,24 +2248,10 @@
           "views": 5,
           "watchHours": 0.0107,
           "subscribers": 0,
-          "impressions": 154,
-          "ctrPercent": 0.65,
+          "impressions": 156,
+          "ctrPercent": 0.64,
           "durationSec": 55,
           "publishedAt": "2026-08-31"
-        },
-        "M9ru03p3QoE": {
-          "avgViewDurationSec": 56,
-          "avgViewPercent": 102.5,
-          "newViewers": 1,
-          "returningViewers": 1,
-          "stayedToWatchPercent": 100,
-          "views": 5,
-          "watchHours": 0.0317,
-          "subscribers": 0,
-          "impressions": 71,
-          "ctrPercent": 2.82,
-          "durationSec": 55,
-          "publishedAt": "2026-08-09"
         },
         "c7Mp5L8HSXE": {
           "avgViewDurationSec": 48,
@@ -2253,20 +2267,6 @@
           "durationSec": 51,
           "publishedAt": "2026-06-22"
         },
-        "cu3EB5OJdMM": {
-          "avgViewDurationSec": 247,
-          "avgViewPercent": 42.97,
-          "newViewers": 0,
-          "returningViewers": 2,
-          "stayedToWatchPercent": null,
-          "views": 5,
-          "watchHours": 0.1377,
-          "subscribers": 0,
-          "impressions": 82,
-          "ctrPercent": 2.44,
-          "durationSec": 575,
-          "publishedAt": "2026-07-10"
-        },
         "ewv3GcXNLsE": {
           "avgViewDurationSec": 13,
           "avgViewPercent": 69.49,
@@ -2276,8 +2276,8 @@
           "views": 5,
           "watchHours": 0.0153,
           "subscribers": 0,
-          "impressions": 39,
-          "ctrPercent": 7.69,
+          "impressions": 41,
+          "ctrPercent": 7.32,
           "durationSec": 19,
           "publishedAt": "2026-08-08"
         },
@@ -2318,8 +2318,8 @@
           "views": 4,
           "watchHours": 0.1254,
           "subscribers": 0,
-          "impressions": 60,
-          "ctrPercent": 5,
+          "impressions": 59,
+          "ctrPercent": 5.08,
           "durationSec": 474,
           "publishedAt": "2026-09-11"
         },
@@ -2360,8 +2360,8 @@
           "views": 4,
           "watchHours": 0.1721,
           "subscribers": 0,
-          "impressions": 67,
-          "ctrPercent": 4.48,
+          "impressions": 65,
+          "ctrPercent": 4.62,
           "durationSec": 429,
           "publishedAt": "2026-09-14"
         },
@@ -2388,10 +2388,24 @@
           "views": 4,
           "watchHours": 0.0045,
           "subscribers": 0,
-          "impressions": 24,
-          "ctrPercent": 4.17,
+          "impressions": 22,
+          "ctrPercent": 4.55,
           "durationSec": 46,
           "publishedAt": "2026-06-22"
+        },
+        "tFe-cB__uns": {
+          "avgViewDurationSec": 79,
+          "avgViewPercent": 19.63,
+          "newViewers": 0,
+          "returningViewers": 1,
+          "stayedToWatchPercent": null,
+          "views": 4,
+          "watchHours": 0.0257,
+          "subscribers": 0,
+          "impressions": 59,
+          "ctrPercent": 1.69,
+          "durationSec": 407,
+          "publishedAt": "2026-08-09"
         },
         "-UHrFcMRsEY": {
           "avgViewDurationSec": 30,
@@ -2472,8 +2486,8 @@
           "views": 3,
           "watchHours": 0.0071,
           "subscribers": 0,
-          "impressions": 39,
-          "ctrPercent": 2.56,
+          "impressions": 38,
+          "ctrPercent": 2.63,
           "durationSec": 21,
           "publishedAt": "2026-08-08"
         },
@@ -2630,20 +2644,6 @@
           "ctrPercent": 0,
           "durationSec": 23,
           "publishedAt": "2026-06-24"
-        },
-        "tFe-cB__uns": {
-          "avgViewDurationSec": 79,
-          "avgViewPercent": 19.63,
-          "newViewers": 0,
-          "returningViewers": 1,
-          "stayedToWatchPercent": null,
-          "views": 2,
-          "watchHours": 0.0239,
-          "subscribers": 0,
-          "impressions": 56,
-          "ctrPercent": 1.79,
-          "durationSec": 407,
-          "publishedAt": "2026-08-09"
         },
         "w0xvwLiOX1U": {
           "avgViewDurationSec": 20,
@@ -2845,5 +2845,5 @@
     }
   },
   "channelId": "UCwNrEdm2jYAtUlfHVvH3WQw",
-  "fetchedAt": "2026-12-19T02:52:23.723Z"
+  "fetchedAt": "2026-12-19T15:38:35.254Z"
 }

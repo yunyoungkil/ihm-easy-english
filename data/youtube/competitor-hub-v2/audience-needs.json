@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T11:00:28.273Z",
+  "updatedAt": "2026-12-19T16:02:26.199Z",
   "migratedFrom": "audience-dna.json",
   "entries": [
     {
@@ -1577,6 +1577,636 @@
       ],
       "firstSeenAt": "2026-11-12T06:35:50.409Z",
       "lastSeenAt": "2026-11-12T06:35:50.409Z"
+    },
+    {
+      "id": "hubPainPoint:계속들어도모르겠네",
+      "type": "painPoint",
+      "text": "계속 들어도 모르겠네.",
+      "quote": "계속 들어도 모르겠네.",
+      "pain": "반복해서 여러 번 들어도 끝내 문장을 알아듣지 못함",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "g-XZpfbPptQ",
+          "channelTitle": "노마쌤 - 즐거운 영어 습관",
+          "sourceTag": "초기키워드검색",
+          "sourceType": "hubPainPoint"
+        }
+      ],
+      "firstSeenAt": "2026-12-19T16:02:26.199Z",
+      "lastSeenAt": "2026-12-19T16:02:26.199Z"
+    },
+    {
+      "id": "hubPainPoint:눈뜨고눈탱이처맞는느낌이든다ㅠ접어야하나",
+      "type": "painPoint",
+      "text": "눈뜨고 눈탱이 처맞는 느낌이 든다 ㅠ 접어야하나",
+      "quote": "눈뜨고 눈탱이 처맞는 느낌이 든다 ㅠ 접어야하나",
+      "pain": "원어민의 연음·축약 앞에서 속수무책으로 당하는 기분이 들며 영어를 포기하고 싶어짐",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "g-XZpfbPptQ",
+          "channelTitle": "노마쌤 - 즐거운 영어 습관",
+          "sourceTag": "초기키워드검색",
+          "sourceType": "hubPainPoint"
+        }
+      ],
+      "firstSeenAt": "2026-12-19T16:02:26.199Z",
+      "lastSeenAt": "2026-12-19T16:02:26.199Z"
+    },
+    {
+      "id": "hubPainPoint:듣기공부할때이걸적용하면좋다뭐가좋은걸까요이해가안됨",
+      "type": "painPoint",
+      "text": "듣기공부할 때 이걸 적용하면...좋다..? 뭐가 좋은걸까요.? 이해가 안됨",
+      "quote": "듣기공부할 때 이걸 적용하면...좋다..? 뭐가 좋은걸까요.? 이해가 안됨",
+      "pain": "영상에서 제시한 발음 원리를 영어 듣기 공부에 적용했을 때 왜 도움이 되는지 맥락이 이해되지 않아 막힘",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "Ncx5m6HEUOY",
+          "channelTitle": "영어해결사 -크리크리",
+          "sourceTag": "초기키워드검색",
+          "sourceType": "hubPainPoint"
+        }
+      ],
+      "firstSeenAt": "2026-12-19T16:02:26.199Z",
+      "lastSeenAt": "2026-12-19T16:02:26.199Z"
+    },
+    {
+      "id": "hubPainPoint:들리면뭐해뜻을모르거나스치는데ㅠㅠ아안틀리게들었네근데띵떨스가뭔데이럼",
+      "type": "painPoint",
+      "text": "들리면 뭐해 뜻을모르거나 스치는데 ㅠㅠ아 안틀리게 들었네 근데..띵떨스가뭔데?이럼..",
+      "quote": "들리면 뭐해 뜻을모르거나 스치는데 ㅠㅠ아 안틀리게 들었네 근데..띵떨스가뭔데?이럼..",
+      "pain": "소리가 어렴풋이 들리더라도 뜻을 모르거나 머리에 남지 않고 그대로 스쳐 지나감",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "g-XZpfbPptQ",
+          "channelTitle": "노마쌤 - 즐거운 영어 습관",
+          "sourceTag": "초기키워드검색",
+          "sourceType": "hubPainPoint"
+        }
+      ],
+      "firstSeenAt": "2026-12-19T16:02:26.199Z",
+      "lastSeenAt": "2026-12-19T16:02:26.199Z"
+    },
+    {
+      "id": "hubPainPoint:모든문장의발음을축약형으로해서문장과발음이전혀매치가안되니못알아듣고말을못함써진것하고전혀다른발음을또공부해야함ㄷㄷ",
+      "type": "painPoint",
+      "text": "모든 문장의 발음을 축약형으로 해서, 문장과 발음이 전혀 매치가 안되니, 못알아듣고, 말을 못함 써진 것하고 전혀 다른 발음을 또 공부해야 함 ㄷㄷ",
+      "quote": "모든 문장의 발음을 축약형으로 해서, 문장과 발음이 전혀 매치가 안되니, 못알아듣고, 말을 못함 써진 것하고 전혀 다른 발음을 또 공부해야 함 ㄷㄷ",
+      "pain": "문자의 표기와 실제 축약 발음이 전혀 매치되지 않아 듣기·말하기 모두 막히고 별도 발음을 다시 공부해야 하는 이중고",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "g-XZpfbPptQ",
+          "channelTitle": "노마쌤 - 즐거운 영어 습관",
+          "sourceTag": "초기키워드검색",
+          "sourceType": "hubPainPoint"
+        }
+      ],
+      "firstSeenAt": "2026-12-19T16:02:26.199Z",
+      "lastSeenAt": "2026-12-19T16:02:26.199Z"
+    },
+    {
+      "id": "hubPainPoint:와류띵데어저가이라고소리내면콩글리시발음이됩니다음소부터시작해서배우시면단어연음강세억양모두넣고저렇게말할수있어요그걸가르쳐주는사람이없어서문제이지요",
+      "type": "painPoint",
+      "text": "와류 띵 데어저 가이? 라고 소리내면 콩글리시 발음이 됩니다. 음소부터 시작해서 배우시면 단어 연음 강세 억양 모두 넣고 저렇게 말할 수 있어요. 그걸 가르쳐주는 사람이 없어서 문제이지요.",
+      "quote": "와류 띵 데어저 가이? 라고 소리내면 콩글리시 발음이 됩니다. 음소부터 시작해서 배우시면 단어 연음 강세 억양 모두 넣고 저렇게 말할 수 있어요. 그걸 가르쳐주는 사람이 없어서 문제이지요.",
+      "pain": "음소·연음·강세·억양을 체계적으로 가르쳐주는 곳이 없어 한글 음차 위주의 콩글리시 발음으로 굳어짐",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "g-XZpfbPptQ",
+          "channelTitle": "노마쌤 - 즐거운 영어 습관",
+          "sourceTag": "초기키워드검색",
+          "sourceType": "hubPainPoint"
+        }
+      ],
+      "firstSeenAt": "2026-12-19T16:02:26.199Z",
+      "lastSeenAt": "2026-12-19T16:02:26.199Z"
+    },
+    {
+      "id": "hubPainPoint:와리디떵스가이도저히문자와발음불일치ㅎㅎ",
+      "type": "painPoint",
+      "text": "와리디떵스가이. 도저히 문자와 발음 불일치 ㅎㅎ",
+      "quote": "와리디떵스가이. 도저히 문자와 발음 불일치 ㅎㅎ",
+      "pain": "철자와 실제 들리는 소리의 극심한 불일치로 인한 청해 장벽",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "g-XZpfbPptQ",
+          "channelTitle": "노마쌤 - 즐거운 영어 습관",
+          "sourceTag": "초기키워드검색",
+          "sourceType": "hubPainPoint"
+        }
+      ],
+      "firstSeenAt": "2026-12-19T16:02:26.199Z",
+      "lastSeenAt": "2026-12-19T16:02:26.199Z"
+    },
+    {
+      "id": "hubPainPoint:와영어를보면서들어도안들려",
+      "type": "painPoint",
+      "text": "와 영어를 보면서 들어도 안들려",
+      "quote": "와 영어를 보면서 들어도 안들려",
+      "pain": "영어 자막을 눈으로 보면서 동시에 들어도 실제 소리가 귀에 들어오지 않음",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "g-XZpfbPptQ",
+          "channelTitle": "노마쌤 - 즐거운 영어 습관",
+          "sourceTag": "초기키워드검색",
+          "sourceType": "hubPainPoint"
+        }
+      ],
+      "firstSeenAt": "2026-12-19T16:02:26.199Z",
+      "lastSeenAt": "2026-12-19T16:02:26.199Z"
+    },
+    {
+      "id": "hubPainPoint:외국사람들도우리나라말이저렇게들리겠지너무빨라서와이랑가이밖에안들려ㅠㅠ",
+      "type": "painPoint",
+      "text": "외국사람들도 우리나라말이 저렇게 들리겠지....너무 빨라서 와이랑 가이 밖에 안들려 ㅠㅠ",
+      "quote": "외국사람들도 우리나라말이 저렇게 들리겠지....너무 빨라서 와이랑 가이 밖에 안들려 ㅠㅠ",
+      "pain": "말하는 속도가 너무 빨라 문장 전체 중 앞뒤 핵심 단어 두어 개 외에는 전혀 들리지 않음",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "g-XZpfbPptQ",
+          "channelTitle": "노마쌤 - 즐거운 영어 습관",
+          "sourceTag": "초기키워드검색",
+          "sourceType": "hubPainPoint"
+        }
+      ],
+      "firstSeenAt": "2026-12-19T16:02:26.199Z",
+      "lastSeenAt": "2026-12-19T16:02:26.199Z"
+    },
+    {
+      "id": "hubPainPoint:진짜안들린다ㄷㄷ어려운단어하나도없는데보면서읽어도저발음이안되네ㅡㅡ",
+      "type": "painPoint",
+      "text": "진짜 안들린다 ㄷㄷ 어려운 단어 하나도 없는데 보면서 읽어도 저 발음이 안되네 ㅡㅡ",
+      "quote": "진짜 안들린다 ㄷㄷ 어려운 단어 하나도 없는데 보면서 읽어도 저 발음이 안되네 ㅡㅡ",
+      "pain": "어려운 단어가 하나도 없는데도 스크립트를 보면서 읽어도 원어민의 발음이 들리지 않고 따라 할 수 없음",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "g-XZpfbPptQ",
+          "channelTitle": "노마쌤 - 즐거운 영어 습관",
+          "sourceTag": "초기키워드검색",
+          "sourceType": "hubPainPoint"
+        }
+      ],
+      "firstSeenAt": "2026-12-19T16:02:26.199Z",
+      "lastSeenAt": "2026-12-19T16:02:26.199Z"
+    },
+    {
+      "id": "hubPainPoint:그리고예시영어문장화면전환이너무빨라서집중하기보단되려정신없어요",
+      "type": "painPoint",
+      "text": "그리고 예시 영어문장 화면전환이 너무 빨라서 집중하기 보단 되려 정신없어요.",
+      "quote": "그리고 예시 영어문장 화면전환이 너무 빨라서 집중하기 보단 되려 정신없어요.",
+      "pain": "예시 영어 문장의 빠른 화면 전환으로 인한 집중 방해 및 산만함",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "zvkrOSBqW8w",
+          "channelTitle": "크루잉글리쉬 ㅣ영어PT 전문채널",
+          "sourceTag": "조사탭-롱폼-실적우수",
+          "sourceType": "hubPainPoint"
+        }
+      ],
+      "firstSeenAt": "2026-12-19T16:00:36.574Z",
+      "lastSeenAt": "2026-12-19T16:00:36.574Z"
+    },
+    {
+      "id": "hubPainPoint:이거왠지3개월만죽어라공부하고그뒤로는평생안하겠다는말로들립니다",
+      "type": "painPoint",
+      "text": "이거 왠지 3개월만 죽어라 공부하고 그뒤로는 평생 안하겠다는 말로 들립니다.",
+      "quote": "이거 왠지 3개월만 죽어라 공부하고 그뒤로는 평생 안하겠다는 말로 들립니다.",
+      "pain": "3개월 단기 집중 학습이 이후 장기 학습 중단으로 이어질 것에 대한 회의감",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "zvkrOSBqW8w",
+          "channelTitle": "크루잉글리쉬 ㅣ영어PT 전문채널",
+          "sourceTag": "조사탭-롱폼-실적우수",
+          "sourceType": "hubPainPoint"
+        }
+      ],
+      "firstSeenAt": "2026-12-19T16:00:36.574Z",
+      "lastSeenAt": "2026-12-19T16:00:36.574Z"
+    },
+    {
+      "id": "hubPainPoint:10문제중틀린게없는데스피킹이안될수도있나요😂😂문법은주구장창해둬서그런지오히려이런구조들은익숙한데정작제가하고싶은말을하려면막히는느낌이에요",
+      "type": "painPoint",
+      "text": "10문제 중 틀린게 없는데 스피킹이 안 될 수도 있나요...!😂😂 문법은 주구장창 해둬서 그런지 오히려 이런 구조들은 익숙한데.. 정작 제가 하고 싶은 말을 하려면 막히는 느낌이에요",
+      "quote": "10문제 중 틀린게 없는데 스피킹이 안 될 수도 있나요...!😂😂 문법은 주구장창 해둬서 그런지 오히려 이런 구조들은 익숙한데.. 정작 제가 하고 싶은 말을 하려면 막히는 느낌이에요",
+      "pain": "문법·리스닝·레벨테스트는 되지만 정작 입이 떨어지지 않고 말문이 막힘",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "6DgwJBzyvvk",
+          "channelTitle": "세라 잉글리쉬 Sarah English",
+          "sourceTag": "조사탭-롱폼-키워드",
+          "sourceType": "hubPainPoint"
+        }
+      ],
+      "firstSeenAt": "2026-12-19T15:37:55.548Z",
+      "lastSeenAt": "2026-12-19T15:37:55.548Z"
+    },
+    {
+      "id": "hubPainPoint:823대회준비때문에공부를못했어요ㅠ824대회준비하고10시에집와서20분정도했습미더",
+      "type": "painPoint",
+      "text": "8.23 대회 준비 때문에 공부를 못 했어요 ㅠ 8.24 대회 준비하고 10시에 집 와서 20분 정도 했습미더…",
+      "quote": "8.23 대회 준비 때문에 공부를 못 했어요 ㅠ 8.24 대회 준비하고 10시에 집 와서 20분 정도 했습미더…",
+      "pain": "학업·대회·직장 등 바쁜 일상과 겹쳐 매일 루틴을 빼먹지 않고 유지하기 어려움",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "6DgwJBzyvvk",
+          "channelTitle": "세라 잉글리쉬 Sarah English",
+          "sourceTag": "조사탭-롱폼-키워드",
+          "sourceType": "hubPainPoint"
+        }
+      ],
+      "firstSeenAt": "2026-12-19T15:37:55.548Z",
+      "lastSeenAt": "2026-12-19T15:37:55.548Z"
+    },
+    {
+      "id": "hubPainPoint:깊이있는주제우리나라건강보험뭐교육시스템이런것들로말을하면안그래도말이더느려지고제가말하면다른친구들이약간집중을안하고있는거같다던지그런기분이들어요ㅠㅠ내가뭔말하는지못알아듣나하는느낌사실저도말하면서뭔말하는지잘모루겠거든요ㅠㅠ오픽도",
+      "type": "painPoint",
+      "text": "깊이있는 주제(우리나라 건강보험 뭐 교육시스템 이런것들)로 말을 하면 안 그래도 말이 더 느려지고 제가 말하면 다른 친구들이 약간 집중을 안하고 있는거 같다던지 그런 기분이 들어요ㅠㅠ 내가 뭔 말하는지 못 알아듣나 하는 느낌…? 사실 저도 말하면서 뭔 말하는지 잘 모루겠거든요ㅠㅠ 오픽도",
+      "quote": "깊이있는 주제(우리나라 건강보험 뭐 교육시스템 이런것들)로 말을 하면 안 그래도 말이 더 느려지고 제가 말하면 다른 친구들이 약간 집중을 안하고 있는거 같다던지 그런 기분이 들어요ㅠㅠ 내가 뭔 말하는지 못 알아듣나 하는 느낌…? 사실 저도 말하면서 뭔 말하는지 잘 모루겠거든요ㅠㅠ 오픽도",
+      "pain": "깊이 있는 주제나 즉흥 말하기에서 속도가 느려지고 머릿속이 콱 막혀 주눅이 듦",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "6DgwJBzyvvk",
+          "channelTitle": "세라 잉글리쉬 Sarah English",
+          "sourceTag": "조사탭-롱폼-키워드",
+          "sourceType": "hubPainPoint"
+        }
+      ],
+      "firstSeenAt": "2026-12-19T15:37:55.548Z",
+      "lastSeenAt": "2026-12-19T15:37:55.548Z"
+    },
+    {
+      "id": "hubPainPoint:영어공부를혼자하면서온라인강의도여러번결제했는데강의를듣는것만으로만족했던적이많았어요수강률은올라가는데실제로영어를사용할기회는여전히부족하더라고요",
+      "type": "painPoint",
+      "text": "영어 공부를 혼자 하면서 온라인 강의도 여러 번 결제했는데 강의를 듣는 것만으로 만족했던 적이 많았어요. 수강률은 올라가는데 실제로 영어를 사용할 기회는 여전히 부족하더라고요.",
+      "quote": "영어 공부를 혼자 하면서 온라인 강의도 여러 번 결제했는데 강의를 듣는 것만으로 만족했던 적이 많았어요. 수강률은 올라가는데 실제로 영어를 사용할 기회는 여전히 부족하더라고요.",
+      "pain": "발음에 대한 자신감 부족과 인강 소비에만 그치고 실제 말하기 기회가 없는 한계",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "6DgwJBzyvvk",
+          "channelTitle": "세라 잉글리쉬 Sarah English",
+          "sourceTag": "조사탭-롱폼-키워드",
+          "sourceType": "hubPainPoint"
+        }
+      ],
+      "firstSeenAt": "2026-12-19T15:37:55.548Z",
+      "lastSeenAt": "2026-12-19T15:37:55.548Z"
+    },
+    {
+      "id": "hubPainPoint:와시작부터4개국어하시는거보고재능의벽느껴져서벌써의욕잃음",
+      "type": "painPoint",
+      "text": "와 시작부터 4개국어 하시는 거 보고 재능의 벽 느껴져서 벌써 의욕 잃음",
+      "quote": "와 시작부터 4개국어 하시는 거 보고 재능의 벽 느껴져서 벌써 의욕 잃음",
+      "pain": "도입부의 4개국어 시연 등에서 실력 차이를 체감하며 시작부터 위축되고 의욕을 잃음",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "6DgwJBzyvvk",
+          "channelTitle": "세라 잉글리쉬 Sarah English",
+          "sourceTag": "조사탭-롱폼-키워드",
+          "sourceType": "hubPainPoint"
+        }
+      ],
+      "firstSeenAt": "2026-12-19T15:37:55.548Z",
+      "lastSeenAt": "2026-12-19T15:37:55.548Z"
+    },
+    {
+      "id": "hubPainPoint:일본어를전공해서그경험이단어암기하고할땐뭔가조금도움이되지않을까싶었는데오히려영어를공부하는데도뭐든일본어로먼저떠오르는경향이생겨서방해가되네요",
+      "type": "painPoint",
+      "text": "일본어를 전공해서 그 경험이 단어 암기하고 할 땐 뭔가 조금 도움이 되지 않을까..~ 싶었는데, 오히려 영어를 공부하는데도 뭐든 일본어로 먼저 떠오르는 경향이 생겨서 방해가 되네요...",
+      "quote": "일본어를 전공해서 그 경험이 단어 암기하고 할 땐 뭔가 조금 도움이 되지 않을까..~ 싶었는데, 오히려 영어를 공부하는데도 뭐든 일본어로 먼저 떠오르는 경향이 생겨서 방해가 되네요...",
+      "pain": "제2외국어(일본어)가 먼저 떠올라 영어 회화 인출을 방해하는 언어 간섭 현상",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "6DgwJBzyvvk",
+          "channelTitle": "세라 잉글리쉬 Sarah English",
+          "sourceTag": "조사탭-롱폼-키워드",
+          "sourceType": "hubPainPoint"
+        }
+      ],
+      "firstSeenAt": "2026-12-19T15:37:55.548Z",
+      "lastSeenAt": "2026-12-19T15:37:55.548Z"
+    },
+    {
+      "id": "hubPainPoint:저의고민은직원들과의스몰톡이3문장이상을가지않는다는거예요직원들과좀더친해질수있는영어실력을키우기위해서도대체어떤걸어디서부터시작해야할지막막해서답답합니다가슴을열어서와아아악소리를지르고싶은답답함이에요",
+      "type": "painPoint",
+      "text": "저의 고민은 직원들과의 스몰톡이 3문장 이상을 가지 않는다는 거예요. 직원들과 좀 더 친해질 수 있는 영어 실력을 키우기 위해서 도대체 어떤 걸 어디서부터 시작해야할지 막막해서 답답합니다... 가슴을 열어서 와아아악 소리를 지르고싶은 답답함이에요.",
+      "quote": "저의 고민은 직원들과의 스몰톡이 3문장 이상을 가지 않는다는 거예요. 직원들과 좀 더 친해질 수 있는 영어 실력을 키우기 위해서 도대체 어떤 걸 어디서부터 시작해야할지 막막해서 답답합니다... 가슴을 열어서 와아아악 소리를 지르고싶은 답답함이에요.",
+      "pain": "외국인과의 스몰톡이 3문장을 넘지 못해 무뚝뚝한 사람으로 오해받으며 느끼는 답답함과 자괴감",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "6DgwJBzyvvk",
+          "channelTitle": "세라 잉글리쉬 Sarah English",
+          "sourceTag": "조사탭-롱폼-키워드",
+          "sourceType": "hubPainPoint"
+        }
+      ],
+      "firstSeenAt": "2026-12-19T15:37:55.548Z",
+      "lastSeenAt": "2026-12-19T15:37:55.548Z"
+    },
+    {
+      "id": "hubPainPoint:지금현재수준은아는단어들로이루어진문장들도조금만길어지면더듬거리며읽는수준입니다ㅠ",
+      "type": "painPoint",
+      "text": "(지금 현재 수준은 아는 단어들로 이루어진 문장들도 조금만 길어지면 더듬거리며 읽는 수준입니다ㅠ)",
+      "quote": "(지금 현재 수준은 아는 단어들로 이루어진 문장들도 조금만 길어지면 더듬거리며 읽는 수준입니다ㅠ)",
+      "pain": "짧은 문장도 길어지면 더듬거리고 기본 단어조차 불쑥 생각이 나지 않는 불안감",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "6DgwJBzyvvk",
+          "channelTitle": "세라 잉글리쉬 Sarah English",
+          "sourceTag": "조사탭-롱폼-키워드",
+          "sourceType": "hubPainPoint"
+        }
+      ],
+      "firstSeenAt": "2026-12-19T15:37:55.548Z",
+      "lastSeenAt": "2026-12-19T15:37:55.548Z"
+    },
+    {
+      "id": "hubPainPoint:couldwouldshould를학창시절에이상하게외웠더니30대에도힘들어하네요ㅠㅠㅋㅋㅋ",
+      "type": "painPoint",
+      "text": "Could would should 를 학창시절에 이상하게 외웠더니 30대에도 힘들어 하네요 ㅠㅠㅋㅋㅋ",
+      "quote": "Could would should 를 학창시절에 이상하게 외웠더니 30대에도 힘들어 하네요 ㅠㅠㅋㅋㅋ",
+      "pain": "조동사(could/would/should)·전치사·시제 등 기초 문법의 쓰임이 계속 헷갈림",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "6DgwJBzyvvk",
+          "channelTitle": "세라 잉글리쉬 Sarah English",
+          "sourceTag": "조사탭-롱폼-키워드",
+          "sourceType": "hubPainPoint"
+        }
+      ],
+      "firstSeenAt": "2026-12-19T15:37:55.548Z",
+      "lastSeenAt": "2026-12-19T15:37:55.548Z"
+    },
+    {
+      "id": "hubPainPoint:근데tangerine은뭔가요",
+      "type": "painPoint",
+      "text": "근데 tangerine은 뭔가요..?",
+      "quote": "근데 tangerine은 뭔가요..?",
+      "pain": "제목 설명에 등장한 영단어(tangerine)의 뜻을 모름",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "rukO4tEpDpY",
+          "channelTitle": "Aran TV",
+          "sourceTag": "조사탭-쇼츠-실적우수",
+          "sourceType": "hubPainPoint"
+        }
+      ],
+      "firstSeenAt": "2026-12-19T14:14:39.044Z",
+      "lastSeenAt": "2026-12-19T14:14:39.044Z"
+    },
+    {
+      "id": "hubPainPoint:술꾼도시여자들은전혀",
+      "type": "painPoint",
+      "text": "술꾼도시여자들은 전혀",
+      "quote": "술꾼도시여자들은 전혀",
+      "pain": "‘술꾼도시여자들’의 영어 제목을 봐도 원제가 전혀 연상되지 않는 직관성 격차",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "rukO4tEpDpY",
+          "channelTitle": "Aran TV",
+          "sourceTag": "조사탭-쇼츠-실적우수",
+          "sourceType": "hubPainPoint"
+        }
+      ],
+      "firstSeenAt": "2026-12-19T14:14:39.044Z",
+      "lastSeenAt": "2026-12-19T14:14:39.044Z"
+    },
+    {
+      "id": "hubPainPoint:아니아이유는아이유인데박보검은왜관식이에욬ㅋㅋㅋㅋㅋㅋㅋㅋㅋ",
+      "type": "painPoint",
+      "text": "아니 아이유는 아이유인데 박보검은 왜 관식이에욬ㅋㅋㅋㅋㅋㅋㅋㅋㅋ",
+      "quote": "아니 아이유는 아이유인데 박보검은 왜 관식이에욬ㅋㅋㅋㅋㅋㅋㅋㅋㅋ",
+      "pain": "아이유는 본명인데 박보검만 극중 이름(관식)으로 지칭된 맥락이 혼란스러움",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "rukO4tEpDpY",
+          "channelTitle": "Aran TV",
+          "sourceTag": "조사탭-쇼츠-실적우수",
+          "sourceType": "hubPainPoint"
+        }
+      ],
+      "firstSeenAt": "2026-12-19T14:14:39.044Z",
+      "lastSeenAt": "2026-12-19T14:14:39.044Z"
+    },
+    {
+      "id": "hubPainPoint:ㅋㅋㅋㅋㅋ평소밍찌님얼굴이랑달라서목소리는밍찌인데긴가민가했어요",
+      "type": "painPoint",
+      "text": "ㅋㅋㅋㅋㅋ 평소 밍찌님 얼굴이랑 달라서 목소리는 밍찌인데 긴가민가했어요",
+      "quote": "ㅋㅋㅋㅋㅋ 평소 밍찌님 얼굴이랑 달라서 목소리는 밍찌인데 긴가민가했어요",
+      "pain": "평소와 다른 화면 속 외모 때문에 목소리를 듣고도 밍찌님인지 확신하지 못함",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "rukO4tEpDpY",
+          "channelTitle": "Aran TV",
+          "sourceTag": "조사탭-쇼츠-실적우수",
+          "sourceType": "hubPainPoint"
+        }
+      ],
+      "firstSeenAt": "2026-12-19T14:14:39.044Z",
+      "lastSeenAt": "2026-12-19T14:14:39.044Z"
+    },
+    {
+      "id": "hubPainPoint:생각보다애니가영어가막엄청원어민은아니구나",
+      "type": "painPoint",
+      "text": "생각보다 애니가 영어가.. 막 엄청 원어민은 아니구나..",
+      "quote": "생각보다 애니가 영어가.. 막 엄청 원어민은 아니구나..",
+      "pain": "기대했던 완전한 원어민 발화와 실제 구사력 사이의 괴리감",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "OJAHBWKySAo",
+          "channelTitle": "주아쌤_소리튠영어",
+          "sourceTag": "조사탭-쇼츠-실적우수",
+          "sourceType": "hubPainPoint"
+        }
+      ],
+      "firstSeenAt": "2026-12-19T14:04:18.738Z",
+      "lastSeenAt": "2026-12-19T14:04:18.738Z"
+    },
+    {
+      "id": "hubPainPoint:완전native느낌은아님중고등학교때간느낌",
+      "type": "painPoint",
+      "text": "완전 Native 느낌은 아님. 중고등학교때 간 느낌.",
+      "quote": "완전 Native 느낌은 아님. 중고등학교때 간 느낌.",
+      "pain": "완전한 네이티브가 아닌 중·고교 유학파 스타일로 들리는 어색함",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "OJAHBWKySAo",
+          "channelTitle": "주아쌤_소리튠영어",
+          "sourceTag": "조사탭-쇼츠-실적우수",
+          "sourceType": "hubPainPoint"
+        }
+      ],
+      "firstSeenAt": "2026-12-19T14:04:18.738Z",
+      "lastSeenAt": "2026-12-19T14:04:18.738Z"
+    },
+    {
+      "id": "hubPainPoint:요즘헤일리비버도영어엄청쉽게다알아듣게하던데뭔가다른사람못알아듣고잘난척하는느낌발음엄청굴리는거요즘mz스타일아닌거같애ㅋㅋㅋ제니도쉽게영어하고타잔이말하는건다알아듣고너무쉬우니좋자나옆에멤버들표정이당황스러울듯좀놀랬다다같이출연하는곳인데",
+      "type": "painPoint",
+      "text": "요즘 헤일리비버도 영어엄청 쉽게 다알아듣게 하던데 뭔가 다른사람 못알아듣고 잘난척하는 느낌 발음엄청 굴리는거 요즘 mz스타일아닌거같애 ㅋㅋㅋ 제니도 쉽게 영어하고 타잔이 말하는건 다알아듣고 너무쉬우니 좋자나 옆에 멤버들 표정이 당황스러울듯 좀놀랬다 다같이 출연하는 곳인데 .....",
+      "quote": "요즘 헤일리비버도 영어엄청 쉽게 다알아듣게 하던데 뭔가 다른사람 못알아듣고 잘난척하는 느낌 발음엄청 굴리는거 요즘 mz스타일아닌거같애 ㅋㅋㅋ 제니도 쉽게 영어하고 타잔이 말하는건 다알아듣고 너무쉬우니 좋자나 옆에 멤버들 표정이 당황스러울듯 좀놀랬다 다같이 출연하는 곳인데 .....",
+      "pain": "과도하게 발음을 굴려 타인이 알아듣기 어렵게 말하는 영어에 대한 청취 피로감과 거부감",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "OJAHBWKySAo",
+          "channelTitle": "주아쌤_소리튠영어",
+          "sourceTag": "조사탭-쇼츠-실적우수",
+          "sourceType": "hubPainPoint"
+        }
+      ],
+      "firstSeenAt": "2026-12-19T14:04:18.738Z",
+      "lastSeenAt": "2026-12-19T14:04:18.738Z"
+    },
+    {
+      "id": "hubPainPoint:타잔씨는사진잘찍히는팁달랬더니사진기사가잘찍어야된다이러시니까좀답답하고노잼이네",
+      "type": "painPoint",
+      "text": "타잔씨는 사진 잘 찍히는 팁 달랬더니 사진기사가 잘 찍어야된다 이러시니까 좀 답답하고 노잼이네.",
+      "quote": "타잔씨는 사진 잘 찍히는 팁 달랬더니 사진기사가 잘 찍어야된다 이러시니까 좀 답답하고 노잼이네.",
+      "pain": "구체적인 팁을 기대했으나 원론적인 답변을 들었을 때의 답답함",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "OJAHBWKySAo",
+          "channelTitle": "주아쌤_소리튠영어",
+          "sourceTag": "조사탭-쇼츠-실적우수",
+          "sourceType": "hubPainPoint"
+        }
+      ],
+      "firstSeenAt": "2026-12-19T14:04:18.738Z",
+      "lastSeenAt": "2026-12-19T14:04:18.738Z"
+    },
+    {
+      "id": "hubPainPoint:난긴장해서저거신호등이왜쳐나와아근데뒷말이이거밖에없는데트래픽에다른뜻이있나하고2번골랐던",
+      "type": "painPoint",
+      "text": "난 긴장해서 저거 신호등이 왜 쳐나와 아 근데 뒷말이 이거밖에 없는데 트래픽에 다른 뜻이 있나 하고 2번 골랐던",
+      "quote": "난 긴장해서 저거 신호등이 왜 쳐나와 아 근데 뒷말이 이거밖에 없는데 트래픽에 다른 뜻이 있나 하고 2번 골랐던",
+      "pain": "시험 현장의 긴장감 속에서 terrific을 traffic(신호등)으로 착각해 오답을 고를 뻔한 혼란",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "DUzqrPusXCw",
+          "channelTitle": "푸히호",
+          "sourceTag": "조사탭-쇼츠-실적우수",
+          "sourceType": "hubPainPoint"
+        }
+      ],
+      "firstSeenAt": "2026-12-19T13:37:50.022Z",
+      "lastSeenAt": "2026-12-19T13:37:50.022Z"
+    },
+    {
+      "id": "hubPainPoint:다들그렇게외우는거아녔어ㅌㅌㅋㅋㅋㅋ난학생때단어외울때마다염병하면서외워서밖에서단어를외울수가없엇는데ㅜ",
+      "type": "painPoint",
+      "text": "다들 그렇게 외우는거 아녔어? ㅌㅌㅋㅋㅋㅋ 난 학생때 단어외울때마다 염병하면서 외워서 밖에서 단어를 외울수가없엇는데 ㅜ",
+      "quote": "다들 그렇게 외우는거 아녔어? ㅌㅌㅋㅋㅋㅋ 난 학생때 단어외울때마다 염병하면서 외워서 밖에서 단어를 외울수가없엇는데 ㅜ",
+      "pain": "감정과 표정·발성을 과하게 넣는 암기법 특성상 공공장소(밖)에서는 따라 외우기 어려움",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "DUzqrPusXCw",
+          "channelTitle": "푸히호",
+          "sourceTag": "조사탭-쇼츠-실적우수",
+          "sourceType": "hubPainPoint"
+        }
+      ],
+      "firstSeenAt": "2026-12-19T13:37:50.022Z",
+      "lastSeenAt": "2026-12-19T13:37:50.022Z"
+    },
+    {
+      "id": "hubPainPoint:다조은데읽을때악센트살려줘라뒤에선생님처럼저러면회화할때1도안통해물론수능만칠거면상관없구",
+      "type": "painPoint",
+      "text": "다조은데 읽을때 악센트살려줘라 뒤에선생님처럼,, 저러면 회화할때 1도안통해 물론 수능만칠거면상관없구",
+      "quote": "다조은데 읽을때 악센트살려줘라 뒤에선생님처럼,, 저러면 회화할때 1도안통해 물론 수능만칠거면상관없구",
+      "pain": "수능 위주의 과장된 발음 학습이 실제 회화에서는 통하지 않을 것이라는 실용성 괴리",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "DUzqrPusXCw",
+          "channelTitle": "푸히호",
+          "sourceTag": "조사탭-쇼츠-실적우수",
+          "sourceType": "hubPainPoint"
+        }
+      ],
+      "firstSeenAt": "2026-12-19T13:37:50.022Z",
+      "lastSeenAt": "2026-12-19T13:37:50.022Z"
+    },
+    {
+      "id": "hubPainPoint:솔직히지금까지테리픽이랑테러블이랑같은건줄알았는데이거보고앎",
+      "type": "painPoint",
+      "text": "솔직히 지금까지 테리픽이랑 테러블이랑 같은건줄 알았는데 이거 보고 앎",
+      "quote": "솔직히 지금까지 테리픽이랑 테러블이랑 같은건줄 알았는데 이거 보고 앎",
+      "pain": "terrific과 terrible을 같은 부정적 의미의 단어로 오인하고 있었던 혼동",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "DUzqrPusXCw",
+          "channelTitle": "푸히호",
+          "sourceTag": "조사탭-쇼츠-실적우수",
+          "sourceType": "hubPainPoint"
+        }
+      ],
+      "firstSeenAt": "2026-12-19T13:37:50.022Z",
+      "lastSeenAt": "2026-12-19T13:37:50.022Z"
+    },
+    {
+      "id": "hubPainPoint:오절대안틀릴것같음근데이걸수능이틀전에알다니",
+      "type": "painPoint",
+      "text": "오....!! 절대 안틀릴 것 같음 근데 이걸 수능 이틀전에 알다니",
+      "quote": "오....!! 절대 안틀릴 것 같음 근데 이걸 수능 이틀전에 알다니",
+      "pain": "효과적인 암기법과 강의를 수능 직전에야 알게 된 데서 오는 아쉬움",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "DUzqrPusXCw",
+          "channelTitle": "푸히호",
+          "sourceTag": "조사탭-쇼츠-실적우수",
+          "sourceType": "hubPainPoint"
+        }
+      ],
+      "firstSeenAt": "2026-12-19T13:37:50.022Z",
+      "lastSeenAt": "2026-12-19T13:37:50.022Z"
+    },
+    {
+      "id": "hubPainPoint:이런건따로외우다한번엿먹어보고대조해서외워야됨ㅜ",
+      "type": "painPoint",
+      "text": "이런건 따로 외우다 한번 엿 먹어보고 대조해서 외워야됨ㅜ",
+      "quote": "이런건 따로 외우다 한번 엿 먹어보고 대조해서 외워야됨ㅜ",
+      "pain": "비슷한 단어를 따로 암기하다 시험에서 실수로 당해본 뒤에야 대조 학습의 필요성을 깨닫는 시행착오",
+      "occurrences": 1,
+      "sources": [
+        {
+          "videoId": "DUzqrPusXCw",
+          "channelTitle": "푸히호",
+          "sourceTag": "조사탭-쇼츠-실적우수",
+          "sourceType": "hubPainPoint"
+        }
+      ],
+      "firstSeenAt": "2026-12-19T13:37:50.022Z",
+      "lastSeenAt": "2026-12-19T13:37:50.022Z"
     },
     {
       "id": "hubPainPoint:1동명사와분사활용및긴문장듣기동명사와분사의개념은이해하고있지만실제스피킹에서는자연스럽게활용하기가어렵습니다또한리스닝할때문장이길어지거나구조가복잡해지면내용을놓치고전체적인의미를파악하기어려워집니다",

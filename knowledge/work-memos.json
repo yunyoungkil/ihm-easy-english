@@ -5832,6 +5832,32 @@
           "at": "2026-12-19T13:34:37+09:00"
         }
       ]
+    },
+    {
+      "id": "feature-20261219-2",
+      "kind": "feature",
+      "title": "대시보드 기획 리스트 각 편마다 유튜브(클릭률·클릭수·노출·시청시간·지속 구간)·블로그(클릭률·클릭수·노출·머문시간·스크롤 구간) 표시",
+      "detail": "대표님 요청(12/19 11차 토론 합의): 기획 리스트에서 정산 전에도 유튜브 각 편의 클릭률(클릭수/노출)·평균 시청시간·시청비율·어디까지 봤는지(10초/30초/절반·상대 지속률)·쇼츠 안 넘김 비율이 바로 보이고, 블로그 각 글의 구글 클릭률(클릭수/노출)·클래리티 방문수·머문시간·스크롤 도달 구간 이름이 보이도록 연결한다. 부품별 학습(클릭률 높은 편→문 업그레이드, 지속률 높은 편→대본 업그레이드)의 실전 화면.",
+      "stageIds": [
+        "Y5",
+        "B3"
+      ],
+      "createdAt": "2026-12-19T16:13:03+09:00",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "decision",
+      "movedTo": "2026-12-18-plan-viewer-first-content-8-pillars",
+      "comments": [
+        {
+          "text": "이미 저장소(studio-metrics.json·studio-first7d.json·retention/*.json·clarity-summary.json·search-console.json)에 매일 모이는 숫자를 planning-board.mjs와 대시보드 기획 리스트 줄·상세 서랍에 연결하는 작업(새 수집기 불필요, 예상 30~60분 짐작). 12/18 첫 세트 전 새 시스템 멈춤 합의와 겹치므로 EP45 제목·썸네일과 착수 순서를 대표님과 맞춘 뒤 진행.",
+          "by": "AI",
+          "at": "2026-12-19T16:13:03+09:00"
+        }
+      ]
     }
   ],
   "todoComments": {

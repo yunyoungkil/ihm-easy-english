@@ -5655,6 +5655,178 @@
           "at": "2026-12-19T00:16:46+09:00"
         }
       ]
+    },
+    {
+      "id": "bug-20261219-1",
+      "kind": "bug",
+      "title": "대시보드 서버(3001)가 켜진 뒤 CPU 100% 먹통·타임아웃으로 동기화·루프 실패",
+      "detail": "12/19 11:31 켜진 PID 24600이 약 20분간 CPU 1187초 점유하며 /api/dashboard 타임아웃. 12/18 새벽 루프 sync(fetch failed)·dashboard(timeout)·tests 실패와 같은 증상. 프로세스 종료 후 재기동하니 16초 만에 API 동기화 성공",
+      "stageIds": [
+        "Y1",
+        "S_REVIEW"
+      ],
+      "createdAt": "2026-12-19T11:57:17+09:00",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "재기동으로 오늘 동기화는 복구했으나, 서버가 왜 CPU 100% 멈춤에 빠지는지 원인 추적이 필요합니다.",
+          "by": "AI",
+          "at": "2026-12-19T11:57:17+09:00"
+        }
+      ]
+    },
+    {
+      "id": "bug-20261219-2",
+      "kind": "bug",
+      "title": "가전 블로그 12/18 노트북 무인 실행이 git fetch 실패(pull-failed)로 글 미발행",
+      "detail": "data/blog/tech-runs.json 2026-12-18 기록: DESKTOP-GPI3LM1에서 02:03 실행 시 Command failed: git fetch로 pull-failed 종료",
+      "stageIds": [
+        "B3"
+      ],
+      "createdAt": "2026-12-19T11:57:31+09:00",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "절전 직후 네트워크 지연 또는 인증 타임아웃 가능성이 있어 당시 로그 확인 및 재시도 보강 검토가 필요합니다.",
+          "by": "AI",
+          "at": "2026-12-19T11:57:31+09:00"
+        }
+      ]
+    },
+    {
+      "id": "bug-20261219-3",
+      "kind": "bug",
+      "title": "애드센스 토큰(.adsense-oauth-token.json)이 pc-sync 비밀 파일 공유 목록에 빠져 집 PC로 안 넘어감",
+      "detail": "scripts/pc-sync.mjs 546줄 SECRET_FILES에 .env·.blogger-oauth-token.json·.youtube-oauth-token.json만 있고 .adsense-oauth-token.json이 누락. 노트북(DESKTOP-GPI3LM1)에서 12/19 로그인·수집은 성공했으나 집 PC(DESKTOP-UA9AKL2) 새벽 루프에는 전달되지 않음",
+      "stageIds": [
+        "B4",
+        "S_REVIEW"
+      ],
+      "createdAt": "2026-12-19T13:33:54+09:00",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "SECRET_FILES에 .adsense-oauth-token.json을 추가하고 pc-sync 테스트를 보강해 두 PC 모두 애드센스 토큰을 공유하게 합니다.",
+          "by": "AI",
+          "at": "2026-12-19T13:33:54+09:00"
+        }
+      ]
+    },
+    {
+      "id": "bug-20261219-4",
+      "kind": "bug",
+      "title": "교차 검사 지적(test-temp-sandbox): 윈도우 시간 초과 강제 종료 시 격리 폴더 즉시 미정리 + daily-loop 300초 제한",
+      "detail": "2026-12-18-test-temp-sandbox.review.md 지적 1(설계 탓): 윈도우 execFile timeout은 즉시 종료(TerminateProcess)라 finally/SIGTERM 미실행으로 격리 폴더가 12시간 남음. 또한 daily-loop.mjs:434 300초 제한이 이번 npm test 실측(341초)보다 짧음",
+      "stageIds": [
+        "S_REVIEW"
+      ],
+      "createdAt": "2026-12-19T13:34:04+09:00",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "실행기 자체 타임아웃(--timeout-ms) 또는 호출측 폴더 정리 + daily-loop 제한 10분 상향 + 강제 종료 재발 시험 추가 후 길 안내 done 마감",
+          "by": "AI",
+          "at": "2026-12-19T13:34:04+09:00"
+        }
+      ]
+    },
+    {
+      "id": "bug-20261219-5",
+      "kind": "bug",
+      "title": "교차 검사 지적(brand-v1-diet-bundle2): 기획 스킬 두 사본·data-consumption-map.md에 사라진 옛 입력지 절 번호 잔존",
+      "detail": "2026-12-17-brand-v1-diet-bundle2.review.md 지적 2(설계 탓): 01-topic-and-data.md·03-script-and-narration.md·SKILL.md(두 사본)·knowledge/data-consumption-map.md에 0절·14-A·14-B·17·21절 및 사라진 나레이션 비유·전환 줄 지시가 남아 있음(지적 1 롱폼 0건은 5bac1a4a에서 이미 수리됨)",
+      "stageIds": [
+        "Y2",
+        "Y3"
+      ],
+      "createdAt": "2026-12-19T13:34:15+09:00",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "새 5절(1~5) 번호 및 --full 안내로 문서·스킬 두 사본 정리 후 길 안내 done 마감",
+          "by": "AI",
+          "at": "2026-12-19T13:34:15+09:00"
+        }
+      ]
+    },
+    {
+      "id": "bug-20261219-6",
+      "kind": "bug",
+      "title": "교차 검사 지적(motion-tone-verbs-bundles12): 쇼츠 buildCuts() verb·silentVisual 누락 + 16.1초 맛보기 원본 동기화 확인",
+      "detail": "2026-12-17-motion-tone-verbs-bundles12.review.md 지적 1~2: ① 노트북 videos/brand-v1-eu-cities-test/index.html이 12/17 16:25 옛 판이라 warnings 8건(집 PC 비추적 원본 확인 필요) ② 쇼츠 cuts.mjs buildCuts()가 RAW의 verb·silentVisual을 떨어뜨리고 넘김",
+      "stageIds": [
+        "Y3",
+        "Y4"
+      ],
+      "createdAt": "2026-12-19T13:34:26+09:00",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "집 PC 맛보기 재조립본 확인·동기화 및 지침·새 쇼츠 buildCuts()에 verb·silentVisual 전달 반영 후 길 안내 done 마감",
+          "by": "AI",
+          "at": "2026-12-19T13:34:26+09:00"
+        }
+      ]
+    },
+    {
+      "id": "bug-20261219-7",
+      "kind": "bug",
+      "title": "교차 검사 지적(token-save-2-5-ai-usage): npm run -s memo 등 옵션 낀 기록 명령 25건 누락",
+      "detail": "2026-12-17-token-save-2-5-ai-usage.review.md 지적 1(설계 탓): scripts/ai-usage.mjs:79 classifyShell이 npm run 뒤 -s/--silent 옵션을 못 잡아 12/10~12/16 기록 명령 25건 누락(7.5%→8.6%). 12/24 전후 비교 잣대 왜곡 위험",
+      "stageIds": [
+        "S_REVIEW"
+      ],
+      "createdAt": "2026-12-19T13:34:37+09:00",
+      "pc": "DESKTOP-GPI3LM1",
+      "ai": "Claude Opus 5.5",
+      "source": "",
+      "status": "open",
+      "doneAt": null,
+      "evidence": null,
+      "route": "now",
+      "comments": [
+        {
+          "text": "classifyShell 정규식 옵션 허용 + 시험 추가 + 12/24 비교 전 12/10~12/16 기준값 재저장 후 길 안내 done 마감",
+          "by": "AI",
+          "at": "2026-12-19T13:34:37+09:00"
+        }
+      ]
     }
   ],
   "todoComments": {

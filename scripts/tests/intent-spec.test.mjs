@@ -21,10 +21,10 @@ const catalogVideos = () => {
   return Array.isArray(c?.videos) ? c.videos : (Array.isArray(c) ? c : []);
 };
 
-test('대시보드는 6개 현황 탭만 가진다 [2026-11-11 탭 압축·대청소 결정]', () => {
+test('대시보드는 허용된 7개 탭만 가진다 [2026-11-11 탭 압축·대청소 결정]', () => {
   const tabs = [...new Set([...server.matchAll(/data-tab="(tab-[a-z-]+)"/g)].map((m) => m[1]))].sort();
-  assert.deepEqual(tabs, ['tab-ab-simulator', 'tab-demand', 'tab-knowledge-drawer', 'tab-overview', 'tab-planning', 'tab-studio'],
-    '탭이 늘거나 줄었다 — 사용자 확인 없이 탭을 바꾸지 않는다'); // tab-knowledge-drawer: 2026-12-07 대표님 확정, tab-planning: 2026-12-10 대표님 확정(2026-12-09-plan-unified-planning-list-tab), tab-episodes·tab-benchmark 없앰(기획 리스트로 합침): 2026-12-14 대표님 확정(2026-12-14-plan-unified-planning-hub-and-auto-picks 묶음 2)
+  assert.deepEqual(tabs, ['tab-ab-simulator', 'tab-demand', 'tab-knowledge-drawer', 'tab-overview', 'tab-planning', 'tab-studio', 'tab-thumb-notes'],
+    '탭이 늘거나 줄었다 — 사용자 확인 없이 탭을 바꾸지 않는다'); // tab-knowledge-drawer: 2026-12-07 대표님 확정, tab-planning: 2026-12-10 대표님 확정(2026-12-09-plan-unified-planning-list-tab), tab-episodes·tab-benchmark 없앰(기획 리스트로 합침): 2026-12-14 대표님 확정(2026-12-14-plan-unified-planning-hub-and-auto-picks 묶음 2), tab-thumb-notes: 2026-12-19 대표님 확정(2026-12-19-plan-thumb-impressions-tab, 대표님이 탭을 만들라고 하심)
 });
 
 test('데이터를 바꾸는 서버 통로는 허용 목록 안에서만 늘린다 [자동화 우선 원칙 2026-11-11: 사람이 관리하는 입력 UI 금지]', () => {
@@ -56,6 +56,8 @@ test('데이터를 바꾸는 서버 통로는 허용 목록 안에서만 늘린�
     '/api/design-drawer/delete-index', // 지식서랍 연결 위키·외부 참고자료 색인 두 갈래 안전 삭제·숨김(2026-12-09 대표님 확정: 묶음 3)
     '/api/design-drawer/capture', // 지식서랍 시점·구간 2모드 프레임 추출(2026-12-09 대표님 확정: 2026-12-09-plan-visual-motion-reference-loop 묶음 2)
     '/api/remote-pull', // 대시보드·연결 지도 상단 버튼에서 다른 PC의 글·데이터·지도를 받아오기(2026-12-07 대표님 확정)
+    '/api/thumb-notes/impression', // 썸네일 느낌 탭에서 대표님이 '내가 봤다면 이래서 눌렀을 것 같다'를 적기·고치기·지우기(2026-12-19 대표님 확정: 2026-12-19-plan-thumb-impressions-tab)
+    '/api/thumb-notes/verdict', // 같은 탭에서 AI 안에 고름·아쉬움·버림과 한 줄 이유 남기기(2026-12-19 대표님 확정)
     '/api/planning-board/note', // 통합 기획 리스트 대표님 우선순위·한 줄 메모 저장(2026-12-10 대표님 확정: 2026-12-09-plan-unified-planning-list-tab)
   ]);
   const posts = new Set();

@@ -22,6 +22,7 @@ export const OWNER_WRITE_FILES = Object.freeze([
   'data/youtube/design-drawer.json',
   'data/youtube/design-drawer-catalog.md',
   'data/planning-notes.json',
+  'data/youtube/thumb-impressions.json',
 ]);
 
 /** 한 버튼을 누를 때 함께 갱신되는 동반 파일(그 외 무관한 대표님 파일은 덩달아 올리지 않는다, 2026-12-10). */

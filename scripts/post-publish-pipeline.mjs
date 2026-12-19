@@ -773,6 +773,15 @@ export function communityPostBlockReason(
   return null;
 }
 
+/** 공개된 영상의 게시물이 미래 예약으로 밀려 있는지 검사한다(2026-12-20 대표님: 공개 직후 예약 없이 바로 공개). */
+export function findDelayedPublishedVideoPosts(communityPosts = [], catalog = { videos: [] }, now = new Date()) {
+  const nowMs = now.getTime();
+  const pubIds = new Set((catalog?.videos || []).filter((v) => v?.videoId && v.privacyStatus === 'public' && (!v.publishedAt || Date.parse(v.publishedAt) <= nowMs)).map((v) => v.videoId));
+  return (Array.isArray(communityPosts) ? communityPosts : [])
+    .filter((p) => p?.status === 'scheduled' && pubIds.has(p.sourceVideoId || p.companionVideoId) && Number.isFinite(Date.parse(p.targetPublishDate || '')) && Date.parse(p.targetPublishDate) > nowMs)
+    .map((p) => ({ id: p.id, sourceVideoId: p.sourceVideoId || p.companionVideoId, targetPublishDate: p.targetPublishDate }));
+}
+
 const COMMUNITY_URL = 'https://www.youtube.com/channel/UCwNrEdm2jYAtUlfHVvH3WQw/posts';
 
 const normalizeText = (s) => String(s ?? '').replace(/\s+/g, ' ');
@@ -1077,6 +1086,7 @@ export async function manageCommunityPosts({
         for (const w of work) pending.push({ episodeId: w.episodeId, reason: conn.reason || 'studio-connect-failed' });
       } else {
         page = conn.page;
+        if (typeof page?.setViewportSize === 'function') await page.setViewportSize({ width: 1280, height: 1080 }).catch(() => {});
         for (const w of work) {
           const { episodeId, key, postData, source, standalonePath } = w;
           const snippet = contentSnippet(postData.content);

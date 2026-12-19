@@ -27,6 +27,7 @@ import {SHARED_LOOP_REPORT, readLatestLoopReport} from './loop-report.mjs';
 import {WORKFLOW_MAP_OUTPUT_FILES} from './workflow-map-outputs.mjs';
 import {DISCUSSION_WHOLE_KEY, NEEDS_ANSWER_MARK, OWNER, ownerBugLockReason, ownerCodeLockReason, ownerIdeaLockReason, WORK_MEMO_KINDS, WORK_MEMO_ROUTES, commentsOf, discussionThreadsForView, unansweredDiscussionComments, ideaKeyOf, todoKeyOf, withCommentLocks, parseIdeaMemo, unansweredOwnerIdeas, loadWorkMemos, memoBadgeText, needsAnswer, openMemosByStage, openWorkMemos, summarizeWorkMemos, dueWorkMemos, kstDayOf} from './work-memo.mjs';
 import {describeSiteCode, siteCodesFromBlogs} from './site-codes.mjs';
+import {findDelayedPublishedVideoPosts} from './post-publish-pipeline.mjs';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const HOUR_MS = 60 * 60 * 1000;
@@ -149,6 +150,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     dataOutputs: [
       {path: 'data/youtube/idea-board-history.json', label: '선택 소재 등록'},
       {path: 'data/youtube/pitch-log.json', label: '피치 검증 기록'},
+      {path: 'data/youtube/thumb-impressions.json', label: '대표님이 적은 썸네일 느낌·안 판정(썸네일 느낌 탭)', optional: true},
     ],
     refsAndRules: [
       {path: 'knowledge/youtube-operations.md', label: '유튜브 운영 지도'},
@@ -163,8 +165,10 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'scripts/planning-board.mjs', label: '통합 기획 리스트(대시보드 전체 관제 옆 · 실제 증거 역순 판정 · 파생 매칭 · 대표님 메모)'},
       {path: 'scripts/planning-auto-picks.mjs', label: '매일 새벽 추천 후보 2~3개 + 권장 공개 시기 뽑기'},
       {path: 'scripts/publish-calendar.mjs', label: '통합 발행 달력(유튜브·가전/영어 블로그·커뮤니티 예약·공개를 한 시간표로, 기획 리스트가 부름)'},
+      {path: 'scripts/thumb-impressions.mjs', label: '썸네일 느낌 탭(경쟁 9편 놓기·대표님 글 읽기·AI 안과 해석 표 · npm run thumb-notes)'},
     ],
     checks: [
+      '소재가 정해지면 대표님이 썸네일 느낌 탭에 먼저 적는다: 경쟁 썸네일·제목을 보고 내가 봤다면 이래서 눌렀을 것 같다(2026-12-19)',
       '기둥 1·2 및 성과 2축 되먹임 기준 반영',
       '기획 방화벽(npm run plan-check) 중복·재료 신선도 통과',
       '국내 인기 급상승(14일 주기) 확인',
@@ -192,9 +196,12 @@ export const WORKFLOW_STAGES = Object.freeze([
       {path: 'data/youtube/thumb-feed-cache.json', label: '검색 피드 비교 캐시'},
       {path: 'data/youtube/design-drawer.json', label: '지식서랍(4기준 자동 선별 2~3장 · 시트 [카드 번호]+[어디에 왜 쓰는지 1줄] 기록)', optional: true},
       {path: 'data/youtube/design-drawer-catalog.md', label: '디자인 재료 서랍 요약 카탈로그', optional: true},
+      {path: 'data/youtube/thumb-impressions.json', label: '대표님이 적은 썸네일 느낌(문구 쓰기 전에 먼저 읽기)', optional: true},
+      {path: 'data/youtube/thumb-episodes.json', label: '지난 편 AI 안과 해석 표(문구 쓰기 전에 먼저 읽기)', optional: true},
     ],
     dataOutputs: [
       {path: 'data/youtube/transform-sheets', label: '비교 시트 저장소'},
+      {path: 'data/youtube/thumb-episodes.json', label: 'AI 문구·제목·이미지 구상과 해석 표', optional: true},
     ],
     refsAndRules: [
       {path: 'knowledge/playbooks/comparison-sheet-playbook.md', label: '비교 시트 지침'},
@@ -220,6 +227,8 @@ export const WORKFLOW_STAGES = Object.freeze([
       '컷 계획 첫 칸 원리 동사(verb)·무음 장면(silentVisual) · 생각 하나마다 컷(12/17 이후 새 시트)',
       '시트 조립 전 첫 1분 안팎 초벌 영상 → AI가 시청자 반응 1~2개를 묻고 대표님 답대로 그 부분만 고침 · 훅이 정해지면 나머지는 끝까지 이은 전체 초벌 한 번(2026-12-18)',
       '제목·썸네일은 문구 먼저: 제목 넣은 경쟁 판 → 느낌 나누기 → 문구만 5안 → 고른 문구에 그림 → 경쟁과 나란히 비교(2026-12-19)',
+      'AI 안마다 해석 표: 대표님이 적은 말 → AI가 읽은 뜻 → 문구·제목·그림 어디에 썼나 · 적지 않은 말 인용은 저장이 막힘(2026-12-19)',
+      '제작 순서: 썸네일 확정 → 첫 30초 훅(짧은 초벌) → 나머지 대본(2026-12-19)',
       '썸네일 문구는 보여 드리기 전에 문구 카드로 먼저 거른다: 스무 안 넘게 쓰고 버린 뒤 서로 다른 다섯만(2026-12-19)',
       '가 방식 그림 콘티(rows[visual].ours.storyboard): 쇼츠 한 장 · 롱폼 장마다 한 장(약 9~10칸) · 그림 안 글자 0 · 컷 계획 단일 원본(12/18 이후 새 시트)',
     ],
@@ -873,7 +882,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     ],
     scripts: [],
     checks: [
-      '12/04 확정: 대표님 승인 없이 AI 자동 작성·자동 검사·자동 예약',
+      '12/04 확정: 대표님 승인 없이 AI 자동 작성·자동 검사 · 12/20 확정: 공개 영상은 예약 없이 즉시 공개',
       '매일 루프 후보 자동 등록 + 예약 마무리 때 영상 퀴즈 작성',
       '기획 리스트 롱폼 파생 체인(짝 쇼츠·영어 블로그·퀴즈) 누락 확인',
     ],
@@ -886,7 +895,7 @@ export const WORKFLOW_STAGES = Object.freeze([
     kind: 'gate',
     mode: {kind: 'auto', text: '자동 검사만 — 대표님 승인 없음(2026-12-04 사용자 결정)'},
     when: 'AI가 퀴즈를 쓴 직후, 예약 전에',
-    approval: '내부 번호·금지어·글자 수·이미지·중복·AI 티 자동 검사 → 통과하면 AI가 바로 유튜브 예약',
+    approval: '내부 번호·금지어·글자 수·이미지·중복·AI 티 자동 검사 → 통과하면 공개 영상은 예약 없이 바로 게시',
     skills: [],
     dataInputs: [
       {path: 'data/youtube/community-posts.json', label: 'AI가 쓴 게시물'},
@@ -915,8 +924,8 @@ export const WORKFLOW_STAGES = Object.freeze([
     title: '커뮤니티 자동 게시·성과 확인',
     domain: 'community',
     kind: 'step',
-    mode: {kind: 'auto', text: 'AI가 유튜브 게시물 예약으로 걸어 두면 그 시각에 유튜브가 공개(예약 못 건 글은 매일 루프가 시각이 되면 게시)'},
-    when: '예약 시각이 되었을 때',
+    mode: {kind: 'auto', text: '새 영상 공개 직후 AI가 예약 없이 바로 게시(2026-12-20 대표님 확정 · 매일 루프 자동 게시·실제 노출 확인)'},
+    when: '새 영상이 공개된 직후 바로',
     approval: '유튜브 예약 공개 + 실제 노출 확인 (4주 뒤 성과 정산)',
     skills: [],
     dataInputs: [
@@ -2119,6 +2128,9 @@ export function evaluateWorkflowState(snapshot = {}) {
     if (communityState.staleNoActivity) {
       mark('C2', 'stale', `최근 ${COMMUNITY_STALE_DAYS}일 내 커뮤니티 게시·예약 없음`, {fix: 'data/youtube/community-posts.json'});
     }
+    if ((communityState.delayedPublishedCount || 0) > 0) {
+      mark('C2', 'stale', `이미 공개된 영상 게시물 ${communityState.delayedPublishedCount}건이 미래 예약으로 밀려 있음 — 예약 없이 바로 게시`, {who: 'AI', fix: 'data/youtube/community-posts.json'});
+    }
   }
 
   // 6) 공통 거버넌스
@@ -2298,10 +2310,12 @@ export async function scanWorkflowState(projectDir, {now = new Date()} = {}) {
     const ts = Date.parse(p?.postedAt || p?.scheduledAt || p?.publishedAt || '');
     return Number.isFinite(ts) && (nowDate.getTime() - ts) <= COMMUNITY_STALE_DAYS * DAY_MS;
   });
+  const delayedPublished = findDelayedPublishedVideoPosts(commPosts, readJsonSafe(join(dataYtDir, 'catalog.json'), {videos: []}), nowDate);
   const communityState = {
     missingFile: !existsSync(commPath),
     unapprovedCount,
     unwrittenCount,
+    delayedPublishedCount: delayedPublished.length,
     staleNoActivity: commPosts.length > 0 && !recentPostedOrScheduled && unapprovedCount === 0 && unwrittenCount === 0,
   };
 

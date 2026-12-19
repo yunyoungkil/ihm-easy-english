@@ -1,5 +1,337 @@
 [
   {
+    "id": "2026-12-20-chat-community-post-immediate-publish",
+    "date": "2026-12-20",
+    "status": "applied",
+    "source": "chat",
+    "title": "대화 결정: 새 영상이 공개되면 예약으로 미루지 말고 그 자리에서 바로 커뮤니티 게시물 공개(예약 대기 없음)",
+    "summary": "대표님 확정(2026-12-20 새벽): 이미 공개된 영상의 커뮤니티 게시물(복습 퀴즈 등)을 다른 게시물 일정에 맞춰 다음 날·이틀 뒤로 예약해 미루지 않는다. 새 영상이 공개되면 사후 마무리에서 작성·자동 검사(안전 가드·slop-rewrite) 직후 예약 대기 없이 그 자리에서 바로 공개한다. 기존에 미래 예약돼 있던 공개 영상 퀴즈 2건(Sheep과 Ship · 해피 뉴 이어)도 즉시 공개로 전환하고 예약본을 정리했다.",
+    "why": "12/19 저녁 8시 공개된 EP39('해피 뉴 이어') 쇼츠의 복습 퀴즈가 12/19 EP35 퀴즈와 12/20 옛 영상 퀴즈에 밀려 12/21로 이틀 뒤 예약됐다. 이미 공개된 영상의 게시물이 예약으로 밀리는 문제를 없애고, 공개 직후 바로 올라가게 단순화했다. 아울러 축소 배경 창에서 퀴즈 게시 버튼이 비활성으로 남아 자동 게시가 실패하던 버그(bug-20261219-8)도 1280×1080 뷰포트 고정으로 함께 수리했다.",
+    "currentAndGaps": [
+      "전: 영상 예약 마무리 때 게시물을 미리 걸지 못해 공개 뒤 작성하면 다른 예약 퀴즈와 겹친다는 이유로 하루·이틀 뒤로 밀려 예약됐다.",
+      "전: post-publish-pipeline.mjs의 manageCommunityPosts()가 축소 배경 창에서 setViewportSize 없이 퀴즈를 채워 게시 버튼을 못 찾는 버그(bug-20261219-8)로 즉시 자동 게시가 실패했다."
+    ],
+    "proposal": [
+      "규칙·스킬·지도(C1·C1_REVIEW·C2) 변경: 새 영상이 공개되면 예약으로 미루지 말고 그 자리에서 바로 게시물 공개(다른 게시물이 같은 날 있어도 미루지 않음).",
+      "자동화 수리·검사 코드: manageCommunityPosts()에 1280×1080 뷰포트 설정을 넣어 즉시 자동 게시가 막히지 않게 하고, findDelayedPublishedVideoPosts() + 지도 C2 경고로 이미 공개된 영상 게시물이 미래 예약으로 밀리는 것을 기계적으로 잡는다."
+    ],
+    "tradeoffs": [
+      "얻는 것: 공개된 영상의 복습 퀴즈가 날짜 밀림 없이 바로 올라가고, 예약 중복·누락 관리 부담이 사라진다.",
+      "감수할 것: 드물게 같은 날 게시물이 2개 올라갈 수 있으나, 공개 영상과의 즉시 연결을 우선한다."
+    ],
+    "relatedFiles": [
+      {
+        "path": "knowledge/decisions/2026-11-24-community-posts-workflow.md",
+        "label": "커뮤니티 운영 규칙"
+      },
+      {
+        "path": ".agents/skills/publish-wrapup/SKILL.md",
+        "label": "공개 마무리 스킬"
+      },
+      {
+        "path": "scripts/post-publish-pipeline.mjs",
+        "label": "커뮤니티 자동 게시·검사 코드"
+      },
+      {
+        "path": "scripts/workflow-map.mjs",
+        "label": "연결 지도 C1·C2 단계"
+      }
+    ],
+    "linkItems": [
+      {
+        "id": "immediate-publish-on-release",
+        "label": "✅ 공개 영상 커뮤니티 게시물은 예약 대기 없이 바로 공개 + 축소 창 게시 실패 수리"
+      }
+    ],
+    "suggestedLinks": [
+      {
+        "itemId": "immediate-publish-on-release",
+        "stageId": "C1"
+      },
+      {
+        "itemId": "immediate-publish-on-release",
+        "stageId": "C1_REVIEW"
+      },
+      {
+        "itemId": "immediate-publish-on-release",
+        "stageId": "C2"
+      }
+    ],
+    "appliedItems": {
+      "immediate-publish-on-release": {
+        "state": "active",
+        "note": "새 영상 공개 직후 예약 대기 없이 바로 게시 + manageCommunityPosts 1280×1080 뷰포트 고정 + findDelayedPublishedVideoPosts 검사 및 지도 C2 경고 연결",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/post-publish-pipeline.test.mjs",
+              "has": "findDelayedPublishedVideoPosts: 이미 공개된 영상의 게시물이 미래 예약으로 밀려 있으면 잡아낸다(2026-12-20)"
+            },
+            {
+              "path": "scripts/tests/post-publish-pipeline.test.mjs",
+              "has": "1280x1080 뷰포트를 설정한다(bug-20261219-8)"
+            }
+          ]
+        },
+        "verify": {
+          "kind": "real",
+          "evidence": "2026-12-20 유튜브 /posts 실화면에서 예약 2건(cp-cand---Ajwp-UvIk·cp-20261219-year-vs-ear) 1280×1080 즉시 공개·최신순 노출·예약됨 0건 확인 및 post-publish-pipeline.test.mjs 단위 시험 통과"
+        },
+        "wiredIn": [
+          {
+            "path": "knowledge/decisions/2026-11-24-community-posts-workflow.md",
+            "has": "새 영상 공개 직후 예약 없이 바로 게시"
+          },
+          {
+            "path": ".agents/skills/publish-wrapup/SKILL.md",
+            "has": "커뮤니티 글 자동 작성·즉시 공개"
+          },
+          {
+            "path": ".claude/skills/publish-wrapup/SKILL.md",
+            "has": "커뮤니티 글 자동 작성·즉시 공개"
+          },
+          {
+            "path": "scripts/post-publish-pipeline.mjs",
+            "has": "export function findDelayedPublishedVideoPosts"
+          },
+          {
+            "path": "scripts/post-publish-pipeline.mjs",
+            "has": "setViewportSize({ width: 1280, height: 1080 })"
+          }
+        ],
+        "stageBody": [
+          {
+            "stage": "C1",
+            "has": "공개 영상은 예약 없이 즉시 공개"
+          },
+          {
+            "stage": "C1_REVIEW",
+            "has": "공개 영상은 예약 없이 바로 게시"
+          },
+          {
+            "stage": "C2",
+            "has": "새 영상 공개 직후 AI가 예약 없이 바로 게시"
+          }
+        ]
+      }
+    },
+    "mindmapMd": "# 12/20 커뮤니티 게시물 즉시 공개\n## 문제\n- EP39 복습 퀴즈가 앞선 예약 글에 밀려 12/21로 이틀 뒤 예약\n- 축소 배경 창에서 퀴즈 게시 버튼 비활성 버그(bug-20261219-8)\n## 결정\n- 기존 예약 2건(양·배, 해피 뉴 이어) 즉시 공개·예약됨 0건\n- 새 영상 공개 직후 예약 없이 바로 게시\n## 코드·검사\n- manageCommunityPosts 1280×1080 뷰포트 고정\n- findDelayedPublishedVideoPosts + 지도 C2 경고"
+  },
+  {
+    "id": "2026-12-19-plan-thumb-impressions-tab",
+    "date": "2026-12-19",
+    "status": "applied",
+    "source": "plan",
+    "title": "기획은 대표님 느낌 적기부터: 썸네일 느낌 탭 → AI가 문구·제목·이미지 구상과 해석 표 → 이미지 → 첫 30초 훅 → 대본",
+    "summary": "대표님 확정(2026-12-19): 앞으로 편 기획은 경쟁 썸네일과 제목을 피드처럼 보고 \"내가 봤다면 이래서 눌렀을 것 같다\"를 대표님이 먼저 적는 것으로 시작한다. AI는 그 글을 바탕으로 썸네일 문구·제목·이미지 구상을 내고, 어떤 말을 어떻게 읽어 만들었는지 표로 보여 준다. 정해지면 이미지를 과감하게 만들고, 썸네일에 맞춰 첫 30초 훅, 그다음 대본을 쓴다. 대표님 글과 AI 표는 쌓아 두고 다음 편에 다시 읽는다.",
+    "why": "EP45에서 AI가 먼저 낸 안은 거의 버려졌고, 대표님이 경쟁 썸네일을 읽어 주신 뒤에야 고르실 만한 문구가 나왔다. 그 해석이 대화에만 남으면 다음 편에서 또 처음부터 한다.",
+    "currentAndGaps": [
+      "지금: 대시보드에 검색 피드 탭이 있지만 보기만 하고 느낌을 적는 칸이 없다.",
+      "지금: 경쟁 영상 창고에 롱폼 95편, 쇼츠 115편이 모여 있다(12/19 셈). 썸네일을 한자리에서 넘겨 보며 적는 곳은 없다.",
+      "빈 구멍: 대표님 해석이 대화와 편 기획서에 흩어져 AI가 다음 편에서 찾아 읽지 못한다.",
+      "부딪히는 규칙 1: 12/18에 정한 순서는 짧은 초벌을 먼저 보고 제목·썸네일을 뒤에 정하는 것이었다. 이번 결정으로 썸네일이 앞으로 온다.",
+      "부딪히는 규칙 2: 12/18에 첫 세트 공개 전까지 새 시스템 작업을 멈추기로 했다. 대표님이 이 일은 중요하다며 시작하라고 하셔서 예외로 한다. EP45 대본(12/28 공개)이 밀리지 않게 탭은 작게 만든다."
+    ],
+    "proposal": [
+      "우선순위·실행 순서: 1순위 묶음 1(탭) → 2순위 묶음 2(AI 답 표) → 3순위 묶음 3(제작 순서 문서) → 4순위 묶음 4(실전 확인). 총 예상 60~150분(짐작).",
+      "묶음 1 · 적는 탭 (예상 30~70분): [1-1] 전용 탭 하나에 보기 두 가지를 둔다. 이번 편에 고른 아홉 편 안팎, 그리고 모은 롱폼 전부(틈날 때 적는 곳). [1-2] 유튜브처럼 썸네일·제목·채널·조회만 보이고, 평소 대비 배수는 적은 뒤에 보인다. 순서도 배수순으로 놓지 않는다(답을 미리 보면 느낌이 쏠린다). [1-3] \"눌렀을 것 같다\"를 누르면 칸이 열린다: 누구한테 하는 말 같은가 · 무엇이 궁금해졌나 · 보면 무엇을 얻을 것 같나 · 그래서 든 생각 · AI가 따로 묻는 것 · 자유롭게 적는 칸. 모두 비워도 된다. \"그냥 지나간다\"는 한 번 누르면 끝. [1-4] 저장하면 다른 PC에도 바로 올라간다.",
+      "묶음 2 · AI 답 표 (예상 15~40분): [2-1] AI가 대표님 글을 읽고 문구·제목·이미지 구상을 안마다 낸다. [2-2] 안마다 표를 붙인다: 대표님이 적은 말(어느 영상) → AI가 읽은 뜻 → 문구·제목·그림 어디에 썼나. 대표님이 적지 않은 말을 인용하면 저장이 막힌다. [2-3] 대표님이 고름·아쉬움·버림과 한 줄을 남긴다. [2-4] 쌓인 글과 표는 다음 편 문구를 쓰기 전에 AI가 먼저 읽는다.",
+      "묶음 3 · 제작 순서 (예상 10~25분): [3-1] 기획 안내서 순서를 느낌 적기 → 문구·제목·이미지 구상 → 이미지 → 경쟁과 한 판 비교 → 첫 30초 훅(초벌로 확인) → 나머지 대본으로 바꾼다. [3-2] 문구 카드와 잇는다.",
+      "묶음 4 · 시험·검증 방법 (예상 10~20분): 자동 시험(저장·인용 검사·배수 숨김), 대시보드 화면 검사, 실제 브라우저로 적고 저장해 보기. 그다음 롱폼 한 편을 이 순서로 끝까지 만들고, 몇 번 만에 고르셨는지(EP45는 여섯 번)와 첫 7일 클릭률을 본다."
+    ],
+    "tradeoffs": [
+      "얻는 것: 대표님 눈이 첫 단계에 들어가고, 해석이 쌓여 AI가 처음부터 다시 묻지 않는다.",
+      "드는 것: 대표님 시간. 아홉 편에 칸을 다 채우면 부담이 커서, 누르고 싶은 두세 편만 적고 나머지는 한 번 누르기로 끝낸다.",
+      "걱정: 대표님 한 분의 느낌과 실제 시청자 클릭은 다를 수 있다. 적은 뒤에 평소 대비 배수를 보여 주고, 우리 영상 클릭률과도 맞춰 본다.",
+      "말 그대로의 학습은 아니다: AI 자체가 바뀌는 것이 아니라 쌓인 글을 다음에 먼저 읽는 방식이다.",
+      "쇼츠는 뺀다: 쇼츠는 넘겨 보는 화면이라 썸네일과 제목으로 누르는 일이 적다. 필요하면 나중에 붙인다."
+    ],
+    "relatedFiles": [
+      {
+        "path": "knowledge/thumbnail-copy-card.md",
+        "label": "썸네일 문구 카드"
+      },
+      {
+        "path": ".agents/skills/episode-planning/references/02-title-and-thumbnail.md",
+        "label": "제목·썸네일 작업 순서"
+      }
+    ],
+    "linkItems": [
+      {
+        "id": "thumb-notes-tab",
+        "label": "👀 썸네일 느낌 탭: 대표님이 먼저 적기"
+      },
+      {
+        "id": "thumb-notes-answer",
+        "label": "🧩 AI 답 표: 적은 말 → 읽은 뜻 → 쓴 곳"
+      },
+      {
+        "id": "thumb-first-order",
+        "label": "🎬 썸네일 → 첫 30초 훅 → 대본 순서"
+      }
+    ],
+    "suggestedLinks": [
+      {
+        "itemId": "thumb-notes-tab",
+        "stageId": "Y2"
+      },
+      {
+        "itemId": "thumb-notes-answer",
+        "stageId": "Y3"
+      },
+      {
+        "itemId": "thumb-first-order",
+        "stageId": "Y3"
+      }
+    ],
+    "mindmapMd": "# 12/19 기획은 느낌 적기부터\n## 1 대표님이 먼저\n- 경쟁 썸네일·제목을 피드처럼\n- 눌렀을 것 같은 것만 적기\n- 모은 롱폼 전부는 틈날 때\n- 배수는 적은 뒤에 보기\n## 2 AI가 답하기\n- 문구·제목·이미지 구상\n- 적은 말 → 읽은 뜻 → 쓴 곳 표\n- 고름·아쉬움·버림\n## 3 정해지면\n- 과감한 이미지\n- 경쟁과 한 판 비교\n- A/B 세 쌍\n## 4 썸네일에 맞춰\n- 첫 30초 훅\n- 나머지 대본\n## 5 쌓아서 다시 읽기\n- 대표님 글과 AI 표\n- 실제 클릭률과 맞춰 보기\n",
+    "comments": {
+      "_전체": {
+        "targetText": "논의 전체",
+        "comments": [
+          {
+            "text": "[반박] 대표님 한 분의 느낌이 실제 시청자 클릭과 같다는 보장은 없고, 아홉 편에 칸을 다 채우면 번거로워 오래 못 간다. [검증] 모아 둔 롱폼 95편으로 탭을 띄워 적기·저장·고치기·지우기를 눌러 봤고, 적지 않은 말을 인용한 안은 저장이 막혔다. 느낌과 클릭이 맞는지는 아직 확인 못 했다. [나갈 방향] 두세 편만 적어도 되게 하고 평소 대비 배수는 적은 뒤에 보여 준다. EP45 다음 롱폼을 이 순서로 끝까지 만들어 몇 번 만에 고르셨는지와 첫 7일 클릭률을 본다. [결론] 탭과 순서를 반영했다. 다른 회사 AI 검사는 12/23 뒤에 돌린다.",
+            "by": "AI",
+            "at": "2026-12-20T00:13:05+09:00"
+          }
+        ]
+      }
+    },
+    "appliedItems": {
+      "thumb-notes-tab": {
+        "state": "active",
+        "note": "2026-12-20 대시보드 탭(이번 편·모은 썸네일 전부)과 저장, 기획 스킬 02 문서 0절 1·2번, 지도 Y2 본문.",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/thumb-impressions.test.mjs",
+              "has": "배수는 반응을 저장하기 전에는 화면 자료에 키도 없고"
+            },
+            {
+              "path": "scripts/tests/intent-spec.test.mjs",
+              "has": "tab-thumb-notes"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/youtube-analytics-server.mjs",
+            "has": "renderThumbNotesTab"
+          },
+          {
+            "path": "scripts/owner-write-push.mjs",
+            "has": "data/youtube/thumb-impressions.json"
+          },
+          {
+            "path": ".agents/skills/episode-planning/references/02-title-and-thumbnail.md",
+            "has": "대표님이 먼저 적는다"
+          },
+          {
+            "path": ".claude/skills/episode-planning/references/02-title-and-thumbnail.md",
+            "has": "대표님이 먼저 적는다"
+          }
+        ],
+        "stageBody": [
+          {
+            "stage": "Y2",
+            "has": "썸네일 느낌 탭에 먼저 적는다"
+          }
+        ],
+        "verify": {
+          "kind": "real",
+          "evidence": "2026-12-20 실제 자료 복사본으로 띄운 대시보드를 브라우저로 눌러 봄: 적기 → 새로고침 뒤에도 글 남음 → 저장 뒤 배수 나타남 → 지나간다 → 지우기, 너비 390·700·1280에서 가로 넘침 0, 썸네일 9장 모두 뜸. 대표님이 직접 쓰는 확인은 test-20261220-2"
+        }
+      },
+      "thumb-notes-answer": {
+        "state": "active",
+        "note": "2026-12-20 AI 안 저장·해석 표·고름·아쉬움·버림. 판정된 안은 새 안을 올려도 남고, 다음 편에 읽을 글로 나온다.",
+        "check": {
+          "deterministic": true,
+          "by": [
+            {
+              "path": "scripts/tests/thumb-impressions.test.mjs",
+              "has": "AI 안 저장: 대표님이 적은 말 그대로면 통과"
+            },
+            {
+              "path": "scripts/tests/thumb-impressions.test.mjs",
+              "has": "새 안을 올려도 대표님이 판정하신 앞 안은 남고"
+            }
+          ]
+        },
+        "wiredIn": [
+          {
+            "path": "scripts/thumb-impressions.mjs",
+            "has": "learningDigest"
+          },
+          {
+            "path": ".agents/skills/episode-planning/references/02-title-and-thumbnail.md",
+            "has": "해석 표"
+          },
+          {
+            "path": ".claude/skills/episode-planning/references/02-title-and-thumbnail.md",
+            "has": "해석 표"
+          }
+        ],
+        "stageBody": [
+          {
+            "stage": "Y3",
+            "has": "AI 안마다 해석 표"
+          }
+        ],
+        "verify": {
+          "kind": "real",
+          "evidence": "2026-12-20 복사본에서 시험 안 2개를 올려 표 3줄과 판정 저장을 화면으로 확인, 대표님이 적지 않은 말을 인용한 안은 저장이 막힘"
+        }
+      },
+      "thumb-first-order": {
+        "state": "active",
+        "note": "2026-12-20 기획 스킬 순서표와 02 문서 0절 6번, 제작 기억, 영상 제작 표준, 지도 Y3 본문.",
+        "check": {
+          "deterministic": false,
+          "why": "무엇을 먼저 만들지는 사람과 AI가 지키는 작업 순서라 기계가 맞다·틀리다를 못 가린다. 다음 롱폼 한 편으로 본다"
+        },
+        "wiredIn": [
+          {
+            "path": ".agents/skills/episode-planning/references/02-title-and-thumbnail.md",
+            "has": "썸네일에 맞춰 첫 30초 훅, 그다음 대본"
+          },
+          {
+            "path": ".claude/skills/episode-planning/references/02-title-and-thumbnail.md",
+            "has": "썸네일에 맞춰 첫 30초 훅, 그다음 대본"
+          },
+          {
+            "path": ".agents/skills/episode-planning/SKILL.md",
+            "has": "썸네일 → 첫 30초 훅 → 대본"
+          },
+          {
+            "path": ".claude/skills/episode-planning/SKILL.md",
+            "has": "썸네일 → 첫 30초 훅 → 대본"
+          },
+          {
+            "path": "knowledge/playbooks/production-memory.md",
+            "has": "썸네일 → 첫 30초 훅 → 대본"
+          },
+          {
+            "path": "knowledge/VIDEO_WORKFLOW.md",
+            "has": "첫 30초 훅 → 대본"
+          }
+        ],
+        "stageBody": [
+          {
+            "stage": "Y3",
+            "has": "썸네일 확정 → 첫 30초 훅"
+          }
+        ],
+        "verify": {
+          "kind": "pending",
+          "memo": "test-20261220-2"
+        }
+      }
+    }
+  },
+  {
     "id": "2026-12-19-chat-thumbnail-copy-first",
     "date": "2026-12-19",
     "status": "applied",

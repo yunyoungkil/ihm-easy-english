@@ -223,6 +223,19 @@ async function main() {
         feed: [{videoId: 'F1', title: 'TEST_FEED_RESULT', channelTitle: 'C', views: 100, thumbnail: 'x', isShort: false}],
         winners: [{videoId: 'W1', title: 'TEST_FEED_WINNER', channelTitle: 'C', views: 9000, subs: 100, ratio: 90, thumbnail: 'x'}],
         competitorOutliers: [{videoId: 'O1', title: 'TEST_FEED_OUTLIER', channelTitle: 'C', views: 5000, outlierRatio: 12.3, thumbnail: 'x'}]},
+      // renderThumbNotesTab(썸네일 느낌) — shape matches /api/thumb-notes (적은 영상 1, 안 적은 영상 1, AI 답 1안). 안 적은 영상에는 ratio 칸이 없다.
+      gThumbNotesView: 'episode',
+      gThumbNotesFilter: 'all',
+      gThumbNotes: {schemaVersion: 1, brokenCount: 0, counts: {total: 2, click: 1, pass: 0, left: 1},
+        questions: [{id: 'who', text: '누구한테 하는 말 같나요?', example: '영어 뉴스로 공부하는 사람'}, {id: 'curious', text: '무엇이 궁금해졌나요?', example: 'x'}, {id: 'gain', text: '보면 무엇을 얻을 것 같나요?', example: 'x'}, {id: 'thought', text: '그래서 어떤 생각이 들었나요?', example: 'x'}],
+        videos: [
+          {videoId: 'tnSAVED0001', title: 'TEST_THUMB_NOTES_제목_적은영상', channelTitle: 'C', viewCount: 123456, publishedAt: '2026-10-04T00:00:15Z', durationSec: 600, thumbnail: 'https://i.ytimg.com/vi/tnSAVED0001/hqdefault.jpg', url: 'https://www.youtube.com/watch?v=tnSAVED0001', ratio: 12.34},
+          {videoId: 'tnLEFT00001', title: 'TEST_THUMB_NOTES_제목_안적은영상', channelTitle: 'C', viewCount: 5000, publishedAt: '2026-11-04T00:00:15Z', durationSec: 90, thumbnail: 'https://i.ytimg.com/vi/tnLEFT00001/hqdefault.jpg', url: 'https://www.youtube.com/watch?v=tnLEFT00001'},
+        ],
+        entries: {tnSAVED0001: {reaction: 'click', who: 'TEST_THUMB_NOTES_누구', curious: '', gain: '', thought: '', free: '', aiAnswers: {'ai-1': 'TEST_THUMB_NOTES_AI질문답'}, episodeId: 'ep-test', createdAt: '2026-12-19T00:00:00Z', updatedAt: '2026-12-19T00:00:00Z'}},
+        episodes: [{id: 'ep-test', topic: 'TEST_THUMB_NOTES_주제', videoIds: ['tnSAVED0001', 'tnLEFT00001'], questions: [{id: 'ai-1', text: 'TEST_THUMB_NOTES_AI질문'}], createdAt: '2026-12-19T00:00:00Z', proposedAt: '2026-12-19T01:00:00Z',
+          proposals: [{id: 'p1', copy: 'TEST_THUMB_NOTES_문구', title: 'TEST_THUMB_NOTES_안제목', imageIdea: 'TEST_THUMB_NOTES_구상',
+            reading: [{videoId: 'tnSAVED0001', said: 'TEST_THUMB_NOTES_누구', understood: 'TEST_THUMB_NOTES_해석', usedFor: 'copy'}], verdict: null}]}]},
       gMarketDemand: {
         schemaVersion: 1,
         generatedAt: '2026-10-02T00:00:00.000Z',
@@ -936,6 +949,7 @@ async function main() {
       renderMarketDemandTab: ['키워드·경쟁 허브', 'TEST_HUB_SEED_발음', 'TEST_HUB_COMPETITOR_VIDEO', 'TEST_HUB_AUDIENCE_NEED'],
       renderAbSimulatorTab: ['TEST_FEED_OUR_TITLE', 'TEST_FEED_RESULT', 'TEST_FEED_WINNER', 'TEST_FEED_OUTLIER'],
       renderStudioTab: ['Video 1'],
+      renderThumbNotesTab: ['TEST_THUMB_NOTES_제목_적은영상', 'TEST_THUMB_NOTES_제목_안적은영상', 'TEST_THUMB_NOTES_문구', 'TEST_THUMB_NOTES_해석', '평소의 12.3배', 'TEST_THUMB_NOTES_주제', 'AI 답', '그래서 여기에 썼습니다'],
       renderKnowledgeDrawerTab: ['TEST_DRAWER_IMAGE_TITLE', 'TEST_DRAWER_WEB_TITLE', '블로그 노하우', '이미지', 'Y3', '연결된 기존 위키·외부 참고자료 색인', '원리 준비됨', '사례 보강', 'TEST_3060_TRANSLATION', '그림 1장', 'TEST_LEARNING_NOTE', '통한 카드 조합', '원본 보기', '/api/design-drawer/media', '성적 좋음(자동 복구)', '숨김 보기', 'href="https://i.pinimg.com/736x/fe/97/97/TEST_DRAWER_LONG_URL_IMAGE.jpg"'],
     };
 
@@ -947,6 +961,7 @@ async function main() {
       'renderMarketDemandTab',
       'renderAbSimulatorTab',
       'renderKnowledgeDrawerTab',
+      'renderThumbNotesTab',
     ];
 
     let anyMarkerFailed = false;
@@ -975,6 +990,32 @@ async function main() {
     if (anyMarkerFailed) {
       console.error('\n❌ One or more tabs rendered without reaching their real-data branch — fixture injection regressed.');
       process.exit(1);
+    }
+
+    // 썸네일 느낌: 답을 미리 보이지 않는다 — 안 적은 영상 카드에는 평소 대비 배수 글이 없어야 하고, 적는 칸에는 기본 질문과 AI 질문이 있어야 한다.
+    // (이 검사는 위 반복문 바로 뒤에서 동기로 돈다: 뒤의 loadAll이 gThumbNotes를 덮어쓰기 전에 끝낸다.)
+    {
+      new vm.Script("gThumbNotesView = 'all'; gThumbNotesFilter = 'all'; gThumbNotesOpenId = 'tnSAVED0001';", { filename: 'thumb-notes-all.js' }).runInContext(vmContext);
+      const allOut = vmContext.renderThumbNotesTab();
+      const cards = allOut.split('<div class="tn-card').slice(1);
+      const leftCard = cards.find((c) => c.includes('tnLEFT00001'));
+      const savedCard = cards.find((c) => c.includes('tnSAVED0001'));
+      const thumbNotesProblems = [];
+      if (!leftCard || !savedCard) thumbNotesProblems.push('카드 둘이 다 그려지지 않음');
+      else {
+        if (leftCard.includes('평소의') || leftCard.includes('평소 기록 없음')) thumbNotesProblems.push('안 적은 영상 카드에 배수 글이 보임');
+        if (!savedCard.includes('평소의 12.3배')) thumbNotesProblems.push('적은 영상 카드에 배수 글이 없음');
+      }
+      for (const m of ['누구한테 하는 말 같나요?', 'AI가 따로 여쭙는 것', 'TEST_THUMB_NOTES_AI질문', 'TEST_THUMB_NOTES_AI질문답', '자유롭게 적는 칸', '지우기']) {
+        if (!allOut.includes(m)) thumbNotesProblems.push('적는 칸에 없음: ' + m);
+      }
+      if (allOut.includes('<script') || allOut.includes('onclick=')) thumbNotesProblems.push('인라인 스크립트·onclick 금지');
+      new vm.Script("gThumbNotesView = 'episode'; gThumbNotesOpenId = ''; gThumbNotesFilter = 'left';", { filename: 'thumb-notes-reset.js' }).runInContext(vmContext);
+      if (thumbNotesProblems.length) {
+        console.error('❌ renderThumbNotesTab 확인 실패: ' + thumbNotesProblems.join(' / '));
+        process.exit(1);
+      }
+      console.log('  ✓ renderThumbNotesTab: 안 적은 영상 카드에 배수 글 없음 · 적은 영상은 배수 표시 · 적는 칸 질문 확인');
     }
 
     // Test planning sub-views (calendar & scorecard) + legacy tab-episodes/tab-benchmark redirects

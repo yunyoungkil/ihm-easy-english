@@ -118,6 +118,7 @@ import { recordActivity } from './pc-activity.mjs';
 import { pinnedDoneKey } from './post-publish-pipeline.mjs';
 import { IDEA_MEMO_REL, applyDiscussionComment, applyOwnerBug, applyOwnerCode, applyOwnerComment, applyOwnerIdea, discussionThreadsForView, kstIso, loadDiscussions, loadWorkMemos, parseIdeaMemo, saveDiscussions, saveWorkMemos, syncIdeasOnDiscussionApplied, syncMemosOnDiscussionApplied } from './work-memo.mjs';
 import { buildPlanningBoard, savePlanningNote, PLANNING_NOTES_REL } from './planning-board.mjs';
+import { buildThumbNotesView, saveImpression, saveVerdict, THUMB_IMPRESSIONS_REL } from './thumb-impressions.mjs';
 
 function hubItemToReportShape(item) {
   if (!item) return null;
@@ -2563,6 +2564,50 @@ input:disabled, select:disabled {
 .plan-autopick-card { background:rgba(10,15,28,0.94); border:1px solid var(--border-subtle); border-radius:10px; padding:12px; display:flex; flex-direction:column; gap:7px; min-width:0; }
 .plan-autopick-title { font-size:13.5px; font-weight:800; color:var(--text-bright); line-height:1.4; overflow-wrap:anywhere; word-break:break-word; }
 .plan-autopick-meta { font-size:11.5px; color:var(--text-normal); line-height:1.5; overflow-wrap:anywhere; word-break:break-word; }
+.tn-wrap { display:flex; flex-direction:column; gap:14px; }
+.tn-card-box { padding:18px 22px; }
+.tn-h2 { font-family:var(--font-display); font-size:20px; color:var(--text-bright); margin:0 0 6px 0; }
+.tn-help { font-size:14px; line-height:1.6; color:var(--text-normal); }
+.tn-count { font-size:15px; font-weight:800; color:var(--accent-cyan); margin:8px 0; }
+.tn-btn.btn { padding:8px 14px; font-size:13px; border-radius:8px; }
+.tn-actions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.tn-row { display:grid; gap:18px 14px; margin-bottom:18px; }
+.tn-card { min-width:0; display:flex; flex-direction:column; gap:6px; }
+.tn-thumb { position:relative; display:block; width:100%; padding:0; border:0; background:#05070c; border-radius:12px; overflow:hidden; cursor:pointer; aspect-ratio:16/9; }
+.tn-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+.tn-card.open .tn-thumb { outline:2px solid var(--accent-cyan); }
+.tn-dur { position:absolute; right:6px; bottom:6px; background:rgba(0,0,0,0.82); color:#fff; font-size:13px; font-weight:700; padding:1px 6px; border-radius:5px; }
+.tn-title { font-size:15px; font-weight:700; color:var(--text-bright); line-height:1.4; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere; }
+.tn-meta { font-size:13px; color:var(--text-normal); line-height:1.5; overflow-wrap:anywhere; }
+.tn-yt { font-size:13px; color:var(--text-muted); text-decoration:underline; }
+.tn-mark { font-size:13px; font-weight:800; padding:3px 9px; border-radius:999px; border:1px solid rgba(148,163,184,0.4); color:var(--text-normal); }
+.tn-mark.click { border-color:rgba(16,185,129,0.6); color:#6ee7b7; background:rgba(16,185,129,0.12); }
+.tn-mult { font-size:13px; font-weight:700; color:var(--accent-amber); }
+.tn-draft { font-size:13px; color:#fcd34d; }
+.tn-editor { display:grid; grid-template-columns:minmax(0,320px) minmax(0,1fr); gap:16px; border:1.5px solid var(--accent-cyan); border-radius:14px; background:rgba(13,19,32,0.96); padding:16px; margin:0 0 18px 0; }
+.tn-ed-side { display:flex; flex-direction:column; gap:6px; min-width:0; }
+.tn-ed-img { width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:10px; display:block; }
+.tn-ed-main { display:flex; flex-direction:column; gap:10px; min-width:0; }
+.tn-ed-title { font-size:16px; font-weight:800; color:var(--text-bright); margin-bottom:6px; }
+.tn-ed-sub { font-size:14px; font-weight:800; color:var(--accent-amber); margin-top:4px; }
+.tn-q { display:flex; flex-direction:column; gap:4px; }
+.tn-q-label { font-size:14px; font-weight:700; color:var(--text-bright); }
+.tn-input { width:100%; box-sizing:border-box; resize:vertical; background:#080c14; border:1px solid var(--border-subtle); color:var(--text-bright); border-radius:8px; padding:8px 10px; font-size:14px; line-height:1.5; font-family:inherit; }
+.tn-error { font-size:14px; color:#fda4af; background:rgba(244,63,94,0.12); border:1px solid rgba(244,63,94,0.5); border-radius:8px; padding:8px 10px; overflow-wrap:anywhere; }
+.tn-empty { font-size:14px; color:var(--text-muted); padding:12px 0; line-height:1.6; }
+.tn-prop { border:1px solid var(--border-subtle); border-radius:12px; padding:14px; margin-top:12px; display:flex; flex-direction:column; gap:8px; background:rgba(10,15,28,0.9); }
+.tn-copy { font-size:22px; font-weight:800; color:var(--text-bright); line-height:1.35; overflow-wrap:anywhere; }
+.tn-prop-line { font-size:14px; color:var(--text-normal); line-height:1.5; overflow-wrap:anywhere; }
+.tn-read { display:flex; flex-direction:column; gap:6px; }
+.tn-read-head, .tn-read-row { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1.3fr) minmax(0,0.7fr); gap:10px; }
+.tn-read-head { font-size:13px; font-weight:800; color:var(--accent-cyan); }
+.tn-read-row { padding:8px 10px; background:rgba(15,23,42,0.72); border:1px solid var(--border-subtle); border-radius:8px; font-size:14px; line-height:1.5; overflow-wrap:anywhere; }
+.tn-src { font-size:13px; color:var(--text-muted); margin-top:2px; }
+.tn-used { font-weight:800; color:var(--accent-amber); }
+.tn-cell-label { display:none; font-size:13px; font-weight:800; color:var(--accent-cyan); margin-bottom:2px; }
+.tn-vnote { flex:1 1 220px; min-width:0; font-size:14px; padding:8px 10px; }
+@media (max-width:760px) { .tn-editor { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:700px) { .tn-read-head { display:none; } .tn-read-row { grid-template-columns:minmax(0,1fr); } .tn-cell-label { display:block; } .tn-copy { font-size:19px; } }
 </style>
 </head>
 <body>
@@ -2574,6 +2619,9 @@ input:disabled, select:disabled {
   </button>
   <button class="rail-btn" data-tab="tab-planning" title="기획 리스트 (유튜브·블로그 루프 통합)">
     📋<span class="label">Plans</span>
+  </button>
+  <button class="rail-btn" data-tab="tab-thumb-notes" title="썸네일 느낌 (경쟁 썸네일을 보고 눌렀을 이유 적기)">
+    👀<span class="label">Notes</span>
   </button>
   <button class="rail-btn" data-tab="tab-studio" title="Studio CSV CTR 트래커">
     📁<span class="label">Studio</span>
@@ -2615,6 +2663,7 @@ input:disabled, select:disabled {
     <nav class="category-tabs" id="category-tabs-nav">
       <button class="tab-pill active" data-tab="tab-overview">⚡ 전체 관제 (Overview)</button>
       <button class="tab-pill" data-tab="tab-planning">📋 기획 리스트</button>
+      <button class="tab-pill" data-tab="tab-thumb-notes">👀 썸네일 느낌</button>
       <button class="tab-pill" data-tab="tab-studio">📁 Studio CTR 트래커</button>
       <button class="tab-pill" data-tab="tab-demand">🎯 키워드·경쟁 허브</button>
       <button class="tab-pill" data-tab="tab-ab-simulator">🔍 검색 피드 & 잘된 썸네일</button>
@@ -2982,18 +3031,21 @@ function loadHubDripLine() {
 async function loadAll() {
   loadHubDripLine();
   try {
-    const [dashRes, hubRes, epRes, kdbRes, drawerRes, planRes] = await Promise.all([
+    const [dashRes, hubRes, epRes, kdbRes, drawerRes, planRes, thumbNotesRes] = await Promise.all([
       fetch('/api/dashboard'),
       fetch('/api/hub-v2'),
       fetch('/api/episodes/summary'),
       fetch('/api/knowledge-db'),
       fetch('/api/design-drawer'),
       fetch('/api/planning-board'),
+      fetch('/api/thumb-notes'),
     ]);
 
     gHubV2 = hubRes.ok ? await hubRes.json() : null;
     gDesignDrawer = drawerRes.ok ? await drawerRes.json() : null;
     gPlanningBoard = planRes.ok ? await planRes.json() : null;
+    if (thumbNotesRes.ok) { gThumbNotes = await thumbNotesRes.json(); gThumbNotesLoadError = ''; }
+    else { const tnErr = await thumbNotesRes.json().catch(() => ({})); gThumbNotesLoadError = '썸네일 느낌 자료를 불러오지 못했습니다: ' + (tnErr.error || ('상태 ' + thumbNotesRes.status)); }
     const epJson = epRes.ok ? await epRes.json() : [];
     gEpisodes = Array.isArray(epJson) ? epJson : [];
     gKnowledgeDb = kdbRes.ok ? await kdbRes.json() : null;
@@ -3081,6 +3133,13 @@ function renderCurrentTab() {
         root.innerHTML = renderPlanningTab();
         bindPlanningEvents();
         break;
+      case 'tab-thumb-notes': {
+        const tnFocus = thumbNotesCaptureFocus();
+        root.innerHTML = renderThumbNotesTab();
+        bindThumbNotesEvents();
+        thumbNotesRestoreFocus(root, tnFocus);
+        break;
+      }
       case 'tab-studio':
         root.innerHTML = renderStudioTab();
         bindStudioEvents();
@@ -7913,6 +7972,434 @@ function bindStudioRpaModalEvents() {
   }
 }
 
+/* TAB: 썸네일 느낌 (2026-12-19 대표님 확정)
+   대표님이 모아 둔 경쟁 롱폼 썸네일을 유튜브 피드처럼 보며 "내가 봤다면 이래서 눌렀을 것 같다"를 적는 곳.
+   답을 미리 보이지 않는다: 평소 대비 배수는 서버가 반응을 저장한 영상에만 넣어 보낸다(없는 영상은 ratio 칸 자체가 없다).
+   화면은 서버 알림·동기화 때 통째로 다시 그려지므로, 적던 글은 입력할 때마다 gThumbNotesDrafts와 localStorage에 담고 다시 그릴 때 채운다.
+   저장에 성공해야 초안을 지운다. 저장 로직은 scripts/thumb-impressions.mjs. */
+let gThumbNotes = null;
+let gThumbNotesView = '';
+let gThumbNotesFilter = 'left';
+let gThumbNotesOpenId = '';
+let gThumbNotesShown = 24;
+let gThumbNotesDrafts = (function() {
+  try {
+    const d = JSON.parse(localStorage.getItem('ihm_thumb_notes_drafts') || '{}');
+    return d && typeof d === 'object' ? d : {};
+  } catch (_) { return {}; }
+})();
+let gThumbNotesError = null;
+let gThumbNotesBusy = false;
+let gThumbNotesLoadError = '';
+let gThumbNotesDeleteArm = '';
+let gThumbNotesResizeBound = false;
+let gThumbNotesCols = 0;
+const THUMB_NOTES_FIELDS = ['who', 'curious', 'gain', 'thought', 'free'];
+const THUMB_NOTES_PAGE = 24;
+
+function thumbNotesPersist() {
+  try { localStorage.setItem('ihm_thumb_notes_drafts', JSON.stringify(gThumbNotesDrafts)); } catch (_) {}
+}
+
+function thumbNotesEpisode() {
+  const eps = gThumbNotes && gThumbNotes.episodes;
+  return eps && eps.length ? eps[0] : null;
+}
+
+function thumbNotesEffectiveView() {
+  return gThumbNotesView || (thumbNotesEpisode() ? 'episode' : 'all');
+}
+
+function thumbNotesCols() {
+  const w = (typeof window !== 'undefined' && window.innerWidth) || 1200;
+  return w < 560 ? 1 : (w < 900 ? 2 : 3);
+}
+
+function thumbNotesFmtViews(n) {
+  if (typeof n !== 'number') return '조회수 기록 없음';
+  if (n >= 10000) return '조회수 ' + (Math.round(n / 1000) / 10) + '만회';
+  return '조회수 ' + fmt.format(n) + '회';
+}
+
+function thumbNotesAgo(iso) {
+  const t = Date.parse(iso || '');
+  if (!t) return '올린 때 모름';
+  const days = Math.floor((Date.now() - t) / 86400000);
+  if (days < 1) return '오늘';
+  if (days < 30) return days + '일 전';
+  if (days < 365) return Math.floor(days / 30) + '개월 전';
+  return Math.floor(days / 365) + '년 전';
+}
+
+function thumbNotesDur(sec) {
+  if (typeof sec !== 'number') return '';
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  const s = Math.floor(sec % 60);
+  return (h ? h + ':' + String(m).padStart(2, '0') : String(m)) + ':' + String(s).padStart(2, '0');
+}
+
+function thumbNotesMultText(v) {
+  return v.ratio == null ? '평소 기록 없음' : '평소의 ' + (Math.round(v.ratio * 10) / 10) + '배';
+}
+
+// 입력칸의 값: 적던 글(초안)이 있으면 그것, 없으면 저장된 글.
+function thumbNotesFieldValue(vid, field, aiId) {
+  const d = gThumbNotesDrafts[vid];
+  if (d && typeof d === 'object') return aiId ? ((d.ai && d.ai[aiId]) || '') : (d[field] || '');
+  const e = gThumbNotes && gThumbNotes.entries ? gThumbNotes.entries[vid] : null;
+  if (!e) return '';
+  return aiId ? ((e.aiAnswers && e.aiAnswers[aiId]) || '') : (e[field] || '');
+}
+
+function thumbNotesEnsureDraft(vid) {
+  let d = gThumbNotesDrafts[vid];
+  if (d && typeof d === 'object') return d;
+  const e = gThumbNotes && gThumbNotes.entries ? gThumbNotes.entries[vid] : null;
+  d = {ai: Object.assign({}, (e && e.aiAnswers) || {})};
+  THUMB_NOTES_FIELDS.forEach(function(f) { d[f] = (e && e[f]) || ''; });
+  gThumbNotesDrafts[vid] = d;
+  return d;
+}
+
+function thumbNotesCardHtml(v, entry) {
+  const vid = v.videoId;
+  const open = gThumbNotesOpenId === vid;
+  let mark = '';
+  let buttons;
+  if (entry) {
+    mark = '<span class="tn-mark ' + (entry.reaction === 'click' ? 'click' : 'pass') + '">' + (entry.reaction === 'click' ? '👆 눌렀을 것 같다' : '그냥 지나감') + '</span>' +
+      '<span class="tn-mult">' + esc(thumbNotesMultText(v)) + '</span>';
+    buttons = '<button type="button" class="btn tn-btn tn-btn-open" data-vid="' + esc(vid) + '">' + (open ? '적는 칸 열려 있음' : '고치기') + '</button>';
+  } else {
+    buttons = '<button type="button" class="btn tn-btn tn-btn-click" data-vid="' + esc(vid) + '">👆 눌렀을 것 같다</button>' +
+      '<button type="button" class="btn tn-btn tn-btn-pass" data-vid="' + esc(vid) + '"' + (gThumbNotesBusy ? ' disabled' : '') + '>그냥 지나간다</button>';
+  }
+  const draftTag = gThumbNotesDrafts[vid] && !open ? '<span class="tn-draft">적던 글 있음</span>' : '';
+  return '<div class="tn-card' + (open ? ' open' : '') + '" data-vid="' + esc(vid) + '">' +
+    '<button type="button" class="tn-thumb" data-vid="' + esc(vid) + '" title="눌러서 적는 칸 열기">' +
+      '<img src="' + esc(v.thumbnail || '') + '" alt="" loading="lazy">' +
+      (v.durationSec != null ? '<span class="tn-dur">' + esc(thumbNotesDur(v.durationSec)) + '</span>' : '') +
+    '</button>' +
+    '<div class="tn-title">' + esc(v.title || '') + '</div>' +
+    '<div class="tn-meta">' + esc(v.channelTitle || '') + ' · ' + esc(thumbNotesFmtViews(v.viewCount)) + ' · ' + esc(thumbNotesAgo(v.publishedAt)) + '</div>' +
+    (mark || draftTag ? '<div class="tn-actions">' + mark + draftTag + '</div>' : '') +
+    '<div class="tn-actions">' + buttons +
+      '<a class="tn-yt" href="' + esc(v.url || '') + '" target="_blank" rel="noopener">유튜브에서 보기</a></div>' +
+    (!open && gThumbNotesError && gThumbNotesError.key === vid ? '<div class="tn-error">저장하지 못했습니다. 이유: ' + esc(gThumbNotesError.text) + '</div>' : '') +
+  '</div>';
+}
+
+function thumbNotesEditorHtml(v, entry) {
+  const vid = v.videoId;
+  const ep = thumbNotesEpisode();
+  const aiQs = ep && ep.videoIds.indexOf(vid) >= 0 && ep.questions ? ep.questions : [];
+  const qs = (gThumbNotes && gThumbNotes.questions) || [];
+  const field = function(label, attrs, ph, value) {
+    return '<label class="tn-q"><span class="tn-q-label">' + esc(label) + '</span>' +
+      '<textarea class="tn-input" rows="2" maxlength="600" ' + attrs + ' placeholder="' + esc(ph) + '">' + esc(value) + '</textarea></label>';
+  };
+  const idAttr = 'data-vid="' + esc(vid) + '"';
+  let html = '<div class="tn-editor" data-vid="' + esc(vid) + '">' +
+    '<div class="tn-ed-side">' +
+      '<img class="tn-ed-img" src="' + esc(v.thumbnail || '') + '" alt="">' +
+      '<div class="tn-title" style="-webkit-line-clamp:4">' + esc(v.title || '') + '</div>' +
+      '<div class="tn-meta">' + esc(v.channelTitle || '') + ' · ' + esc(thumbNotesFmtViews(v.viewCount)) + ' · ' + esc(thumbNotesAgo(v.publishedAt)) + '</div>' +
+      '<a class="tn-yt" href="' + esc(v.url || '') + '" target="_blank" rel="noopener">유튜브에서 보기</a>' +
+    '</div>' +
+    '<div class="tn-ed-main">' +
+      '<div class="tn-ed-title">👆 내가 시청자라면 이래서 눌렀을 것 같다</div>';
+  qs.forEach(function(q) {
+    html += field(q.text, idAttr + ' data-field="' + esc(q.id) + '"', q.example ? '예) ' + q.example : '', thumbNotesFieldValue(vid, q.id));
+  });
+  if (aiQs.length) {
+    html += '<div class="tn-ed-sub">AI가 따로 여쭙는 것</div>';
+    aiQs.forEach(function(q) {
+      html += field(q.text, idAttr + ' data-field="ai" data-ai="' + esc(q.id) + '"', '', thumbNotesFieldValue(vid, 'ai', q.id));
+    });
+  }
+  html += field('자유롭게 적는 칸', idAttr + ' data-field="free"', '떠오르는 대로 적어 주세요. 모두 비워도 저장됩니다.', thumbNotesFieldValue(vid, 'free'));
+  if (gThumbNotesError && gThumbNotesError.key === vid) {
+    html += '<div class="tn-error">저장하지 못했습니다. 이유: ' + esc(gThumbNotesError.text) + ' (적은 글은 그대로 남아 있습니다.)</div>';
+  }
+  html += '<div class="tn-actions">' +
+    '<button type="button" class="btn btn-cyan tn-btn tn-save" data-vid="' + esc(vid) + '"' + (gThumbNotesBusy ? ' disabled' : '') + '>저장</button>' +
+    '<button type="button" class="btn tn-btn tn-close">닫기</button>' +
+    (entry ? '<button type="button" class="btn tn-btn tn-delete" data-vid="' + esc(vid) + '">' + (gThumbNotesDeleteArm === vid ? '정말 지울까요? 한 번 더 누르세요' : '지우기') + '</button>' : '') +
+    '</div></div></div>';
+  return html;
+}
+
+function thumbNotesFeedHtml(list, entries) {
+  const cols = thumbNotesCols();
+  gThumbNotesCols = cols;
+  let html = '';
+  for (let i = 0; i < list.length; i += cols) {
+    const row = list.slice(i, i + cols);
+    html += '<div class="tn-row" style="grid-template-columns:repeat(' + cols + ',minmax(0,1fr))">' +
+      row.map(function(v) { return thumbNotesCardHtml(v, entries[v.videoId]); }).join('') + '</div>';
+    const openV = row.filter(function(v) { return v.videoId === gThumbNotesOpenId; })[0];
+    if (openV) html += thumbNotesEditorHtml(openV, entries[openV.videoId]);
+  }
+  return html;
+}
+
+function thumbNotesProposalsHtml(ep, byId) {
+  const usedLabel = {copy: '문구', title: '제목', image: '그림'};
+  const verdicts = [['pick', '고름'], ['maybe', '아쉬움'], ['drop', '버림']];
+  let html = '<div class="bento-card tn-card-box"><div class="tn-ed-title">🤖 AI 답 · 읽은 글로 만든 안</div>';
+  const props = ep.proposals || [];
+  if (!props.length) {
+    return html + '<div class="tn-empty">다 적으신 뒤 대화에서 "적었어"라고 하시면 여기에 AI 답이 놓입니다.</div></div>';
+  }
+  props.forEach(function(p) {
+    const cur = p.verdict && p.verdict.verdict ? p.verdict.verdict : '';
+    const noteKey = 'v:' + ep.id + ':' + p.id;
+    const noteVal = typeof gThumbNotesDrafts[noteKey] === 'string' ? gThumbNotesDrafts[noteKey] : (p.verdict && p.verdict.note ? p.verdict.note : '');
+    html += '<div class="tn-prop">' +
+      '<div class="tn-copy">' + esc(p.copy || '') + '</div>' +
+      '<div class="tn-prop-line"><b>제목</b> ' + esc(p.title || '') + '</div>' +
+      '<div class="tn-prop-line"><b>이미지 구상</b> ' + esc(p.imageIdea || '') + '</div>' +
+      '<div class="tn-read">' +
+        '<div class="tn-read-head"><div>대표님이 적으신 말</div><div>AI가 이렇게 읽었습니다</div><div>그래서 여기에 썼습니다</div></div>' +
+        (p.reading || []).map(function(r) {
+          const src = byId[r.videoId];
+          return '<div class="tn-read-row">' +
+            '<div><span class="tn-cell-label">대표님이 적으신 말</span>' + esc(r.said || '') + '<div class="tn-src">' + esc(src ? src.title : '') + '</div></div>' +
+            '<div><span class="tn-cell-label">AI가 이렇게 읽었습니다</span>' + esc(r.understood || '') + '</div>' +
+            '<div><span class="tn-cell-label">그래서 여기에 썼습니다</span><span class="tn-used">' + esc(usedLabel[r.usedFor] || r.usedFor || '') + '</span></div>' +
+          '</div>';
+        }).join('') +
+      '</div>' +
+      '<div class="tn-actions">' +
+        verdicts.map(function(x) {
+          return '<button type="button" class="btn tn-btn tn-verdict' + (cur === x[0] ? ' btn-cyan' : '') + '" data-ep="' + esc(ep.id) + '" data-pid="' + esc(p.id) + '" data-verdict="' + x[0] + '">' + x[1] + '</button>';
+        }).join('') +
+        '<input type="text" class="tn-vnote" maxlength="600" data-ep="' + esc(ep.id) + '" data-pid="' + esc(p.id) + '" value="' + esc(noteVal) + '" placeholder="한 줄 이유 (고름·아쉬움·버림을 누를 때 함께 저장됩니다)">' +
+      '</div>' +
+      (gThumbNotesError && gThumbNotesError.key === noteKey ? '<div class="tn-error">저장하지 못했습니다. 이유: ' + esc(gThumbNotesError.text) + '</div>' : '') +
+    '</div>';
+  });
+  return html + '</div>';
+}
+
+function renderThumbNotesTab() {
+  const head = '<div class="bento-card tn-card-box">' +
+    '<h2 class="tn-h2">👀 썸네일 느낌</h2>' +
+    '<div class="tn-help">내가 시청자라면 눌렀을 것만 적으면 됩니다. 나머지는 그냥 지나간다 한 번이면 됩니다.</div>';
+  const d = gThumbNotes;
+  if (!d || !d.videos) {
+    return '<div class="tn-wrap">' + head + '<div class="tn-empty">' + (gThumbNotesLoadError ? esc(gThumbNotesLoadError) : '불러오는 중...') + '</div></div></div>';
+  }
+  const ep = thumbNotesEpisode();
+  const view = thumbNotesEffectiveView();
+  const entries = d.entries || {};
+  const byId = {};
+  d.videos.forEach(function(v) { byId[v.videoId] = v; });
+  let list;
+  if (view === 'episode') list = ep ? ep.videoIds.map(function(id) { return byId[id]; }).filter(Boolean) : [];
+  else list = d.videos;
+  let click = 0;
+  let pass = 0;
+  list.forEach(function(v) {
+    const e = entries[v.videoId];
+    if (e && e.reaction === 'click') click += 1;
+    else if (e && e.reaction === 'pass') pass += 1;
+  });
+  const left = list.length - click - pass;
+  let html = '<div class="tn-wrap">' + head +
+    '<div class="tn-count">적은 것 ' + click + ' · 지나간 것 ' + pass + ' · 남은 것 ' + left + '</div>' +
+    '<div class="tn-actions">' +
+      [['episode', '이번 편'], ['all', '모은 썸네일 전부']].map(function(x) {
+        return '<button type="button" class="btn tn-btn tn-view-btn' + (view === x[0] ? ' btn-cyan' : '') + '" data-view="' + x[0] + '">' + x[1] + '</button>';
+      }).join('') +
+    '</div>' +
+    (view === 'episode' && ep ? '<div class="tn-help">이번 편 주제: <b>' + esc(ep.topic || '') + '</b></div>' : '') +
+  '</div>';
+  if (d.brokenCount) html += '<div class="tn-error">읽지 못한 경쟁 영상 파일이 ' + d.brokenCount + '개 있어 그만큼 빠져 있습니다.</div>';
+  if (view === 'episode' && !ep) {
+    return html + '<div class="bento-card tn-card-box"><div class="tn-empty">아직 준비된 편이 없습니다. 대화에서 다음 편 기획을 시작하면 여기에 아홉 편이 놓입니다.</div></div></div>';
+  }
+  let shown = list;
+  if (view === 'all') {
+    html += '<div class="tn-actions">' +
+      [['left', '남은 것'], ['click', '눌렀을 것 같다'], ['pass', '지나간 것'], ['all', '전부']].map(function(x) {
+        return '<button type="button" class="btn tn-btn tn-filter-btn' + (gThumbNotesFilter === x[0] ? ' btn-cyan' : '') + '" data-filter="' + x[0] + '">' + x[1] + '</button>';
+      }).join('') + '</div>';
+    shown = list.filter(function(v) {
+      const e = entries[v.videoId];
+      if (gThumbNotesFilter === 'left') return !e;
+      if (gThumbNotesFilter === 'click') return e && e.reaction === 'click';
+      if (gThumbNotesFilter === 'pass') return e && e.reaction === 'pass';
+      return true;
+    });
+  }
+  const total = shown.length;
+  if (view === 'all') shown = shown.slice(0, gThumbNotesShown);
+  html += shown.length ? thumbNotesFeedHtml(shown, entries) : '<div class="bento-card tn-card-box"><div class="tn-empty">이 조건에 맞는 썸네일이 없습니다.</div></div>';
+  if (view === 'all' && total > shown.length) {
+    html += '<div class="tn-actions"><button type="button" class="btn tn-btn tn-more">더 보기 (' + (total - shown.length) + '개 남음)</button></div>';
+  }
+  if (view === 'episode' && ep) html += thumbNotesProposalsHtml(ep, byId);
+  return html + '</div>';
+}
+
+// 다시 그리기 전후로 입력 중인 칸과 커서 자리를 기억했다가 되돌린다.
+function thumbNotesCaptureFocus() {
+  const a = document.activeElement;
+  if (!a || (a.tagName !== 'TEXTAREA' && a.tagName !== 'INPUT') || !a.dataset) return null;
+  if (!a.dataset.vid && !a.dataset.pid) return null;
+  return {vid: a.dataset.vid || '', field: a.dataset.field || '', ai: a.dataset.ai || '', ep: a.dataset.ep || '', pid: a.dataset.pid || '', start: a.selectionStart, end: a.selectionEnd};
+}
+
+function thumbNotesRestoreFocus(root, f) {
+  if (!f || !root || !root.querySelector) return;
+  let sel = '';
+  if (f.pid) sel = '.tn-vnote[data-ep="' + f.ep + '"][data-pid="' + f.pid + '"]';
+  else sel = '.tn-input[data-vid="' + f.vid + '"][data-field="' + f.field + '"]' + (f.ai ? '[data-ai="' + f.ai + '"]' : '');
+  const el = root.querySelector(sel);
+  if (!el) return;
+  el.focus();
+  try { el.setSelectionRange(f.start, f.end); } catch (_) {}
+}
+
+async function thumbNotesPost(url, body, errKey) {
+  if (gThumbNotesBusy) return false;
+  gThumbNotesBusy = true;
+  gThumbNotesError = null;
+  try {
+    const res = await fetch(url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+    const j = await res.json().catch(function() { return {}; });
+    if (!res.ok || !j.view) throw new Error(j.error || ('상태 ' + res.status));
+    gThumbNotes = j.view;
+    return true;
+  } catch (err) {
+    gThumbNotesError = {key: errKey, text: err.message || String(err)};
+    return false;
+  } finally {
+    gThumbNotesBusy = false;
+  }
+}
+
+// reaction: 'click'(적은 글과 함께 저장) · 'pass'(바로 저장) · ''(그 영상 기록 지우기)
+async function thumbNotesSave(vid, reaction) {
+  const ep = thumbNotesEpisode();
+  const inEp = !!(ep && ep.videoIds.indexOf(vid) >= 0);
+  const body = {videoId: vid, reaction: reaction, episodeId: inEp ? ep.id : ''};
+  if (reaction === 'click' || (reaction === 'pass' && gThumbNotesDrafts[vid])) {
+    THUMB_NOTES_FIELDS.forEach(function(f) { body[f] = thumbNotesFieldValue(vid, f); });
+    const ai = {};
+    (inEp ? (ep.questions || []) : []).forEach(function(q) { ai[q.id] = thumbNotesFieldValue(vid, 'ai', q.id); });
+    body.aiAnswers = ai;
+  }
+  const ok = await thumbNotesPost('/api/thumb-notes/impression', body, vid);
+  if (ok) {
+    delete gThumbNotesDrafts[vid];
+    thumbNotesPersist();
+    gThumbNotesDeleteArm = '';
+    if (reaction !== 'pass' || gThumbNotesOpenId === vid) gThumbNotesOpenId = '';
+    const saved = gThumbNotes.videos.filter(function(v) { return v.videoId === vid; })[0];
+    if (typeof showToast === 'function') showToast(reaction === '' ? '지웠습니다.' : '저장했습니다.' + (saved && saved.ratio != null ? ' 실제로는 ' + thumbNotesMultText(saved) + ' 본 영상입니다.' : ''));
+  }
+  renderCurrentTab();
+}
+
+async function thumbNotesSaveVerdict(epId, pid, verdict, quiet) {
+  for (let i = 0; gThumbNotesBusy && i < 100; i++) await new Promise(function(r) { setTimeout(r, 50); });
+  const noteKey = 'v:' + epId + ':' + pid;
+  const ep = thumbNotesEpisode();
+  const prop = ep ? (ep.proposals || []).filter(function(p) { return p.id === pid; })[0] : null;
+  const note = typeof gThumbNotesDrafts[noteKey] === 'string' ? gThumbNotesDrafts[noteKey] : (prop && prop.verdict ? prop.verdict.note || '' : '');
+  const ok = await thumbNotesPost('/api/thumb-notes/verdict', {episodeId: epId, proposalId: pid, verdict: verdict, note: note}, noteKey);
+  if (ok) {
+    delete gThumbNotesDrafts[noteKey];
+    thumbNotesPersist();
+  }
+  if (ok && quiet) return; // 이유만 고쳤을 때 다시 그리면 막 누르던 단추가 사라진다
+  renderCurrentTab();
+}
+
+function bindThumbNotesEvents() {
+  const root = document.getElementById('tab-content-root');
+  if (!root) return;
+  const all = function(sel, fn) { Array.prototype.forEach.call(root.querySelectorAll(sel), fn); };
+  all('.tn-view-btn', function(b) {
+    b.addEventListener('click', function() { gThumbNotesView = b.dataset.view || ''; gThumbNotesOpenId = ''; renderCurrentTab(); });
+  });
+  all('.tn-filter-btn', function(b) {
+    b.addEventListener('click', function() { gThumbNotesFilter = b.dataset.filter || 'left'; gThumbNotesShown = THUMB_NOTES_PAGE; gThumbNotesOpenId = ''; renderCurrentTab(); });
+  });
+  all('.tn-more', function(b) {
+    b.addEventListener('click', function() { gThumbNotesShown += THUMB_NOTES_PAGE; renderCurrentTab(); });
+  });
+  all('.tn-thumb', function(b) {
+    b.addEventListener('click', function() {
+      gThumbNotesOpenId = gThumbNotesOpenId === b.dataset.vid ? '' : (b.dataset.vid || '');
+      gThumbNotesDeleteArm = '';
+      gThumbNotesError = null;
+      renderCurrentTab();
+    });
+  });
+  const openOnly = function(b) {
+    b.addEventListener('click', function() {
+      gThumbNotesOpenId = b.dataset.vid || '';
+      gThumbNotesDeleteArm = '';
+      gThumbNotesError = null;
+      renderCurrentTab();
+    });
+  };
+  all('.tn-btn-click', openOnly);
+  all('.tn-btn-open', openOnly);
+  all('.tn-btn-pass', function(b) { b.addEventListener('click', function() { thumbNotesSave(b.dataset.vid, 'pass'); }); });
+  all('.tn-input', function(el) {
+    el.addEventListener('input', function() {
+      const d = thumbNotesEnsureDraft(el.dataset.vid);
+      if (el.dataset.ai) { d.ai = d.ai || {}; d.ai[el.dataset.ai] = el.value; }
+      else d[el.dataset.field] = el.value;
+      thumbNotesPersist();
+    });
+  });
+  all('.tn-save', function(b) { b.addEventListener('click', function() { thumbNotesSave(b.dataset.vid, 'click'); }); });
+  all('.tn-close', function(b) {
+    b.addEventListener('click', function() { gThumbNotesOpenId = ''; gThumbNotesDeleteArm = ''; gThumbNotesError = null; renderCurrentTab(); });
+  });
+  all('.tn-delete', function(b) {
+    b.addEventListener('click', function() {
+      if (gThumbNotesDeleteArm !== b.dataset.vid) { gThumbNotesDeleteArm = b.dataset.vid; renderCurrentTab(); return; }
+      thumbNotesSave(b.dataset.vid, '');
+    });
+  });
+  all('.tn-verdict', function(b) {
+    b.addEventListener('click', function() {
+      const ep = thumbNotesEpisode();
+      const prop = ep ? (ep.proposals || []).filter(function(p) { return p.id === b.dataset.pid; })[0] : null;
+      const cur = prop && prop.verdict ? prop.verdict.verdict : '';
+      thumbNotesSaveVerdict(b.dataset.ep, b.dataset.pid, cur === b.dataset.verdict ? '' : b.dataset.verdict);
+    });
+  });
+  all('.tn-vnote', function(el) {
+    el.addEventListener('input', function() {
+      gThumbNotesDrafts['v:' + el.dataset.ep + ':' + el.dataset.pid] = el.value;
+      thumbNotesPersist();
+    });
+    el.addEventListener('change', function() {
+      const ep = thumbNotesEpisode();
+      const prop = ep ? (ep.proposals || []).filter(function(p) { return p.id === el.dataset.pid; })[0] : null;
+      if (prop && prop.verdict && prop.verdict.verdict) thumbNotesSaveVerdict(el.dataset.ep, el.dataset.pid, prop.verdict.verdict, true);
+    });
+  });
+  if (!gThumbNotesResizeBound && typeof window !== 'undefined' && window.addEventListener) {
+    gThumbNotesResizeBound = true;
+    let timer = null;
+    window.addEventListener('resize', function() {
+      clearTimeout(timer);
+      timer = setTimeout(function() {
+        if (gCurrentTab === 'tab-thumb-notes' && thumbNotesCols() !== gThumbNotesCols) renderCurrentTab();
+      }, 150);
+    });
+  }
+}
+
 /* TAB: 실제 검색 피드 & 잘된 썸네일 (2026-11-11 재설계)
    예전 "A/B 피드 시뮬레이터 · AI CTR 예측기"를 대신한다. 비교 대상은 그 편 검색어로 실제 한국 유튜브를 검색한 결과이고
    (서버가 하루 캐시), 잘된 썸네일은 구독자 대비 조회 배수·경쟁 채널 평소 대비 배수 같은 실제 숫자로만 고른다.
@@ -9237,6 +9724,41 @@ const server = createServer(async (req, res) => {
           text: `${String(body?.key || '')} (${body?.priority || '일반'}) ${String(body?.memo || '').slice(0, 40)}`.trim(),
         });
         return json(res, 200, { ok: true, saved, board: buildPlanningBoard(projectDir, { includeCoupang: true }) });
+      } catch (err) {
+        return json(res, 400, { error: err.message });
+      }
+    }
+    if (url.pathname === '/api/thumb-notes' && req.method === 'GET') {
+      try {
+        return json(res, 200, buildThumbNotesView(projectDir));
+      } catch (err) {
+        return json(res, 500, { error: err.message });
+      }
+    }
+    if (url.pathname === '/api/thumb-notes/impression' && req.method === 'POST') {
+      try {
+        const body = await readJsonBody(req);
+        saveImpression(projectDir, {
+          videoId: body?.videoId,
+          reaction: body?.reaction || '',
+          who: body?.who, curious: body?.curious, gain: body?.gain, thought: body?.thought, free: body?.free,
+          aiAnswers: body?.aiAnswers,
+          episodeId: body?.episodeId || '',
+        });
+        queueOwnerWritePush(projectDir, { kind: '썸네일 느낌', file: THUMB_IMPRESSIONS_REL });
+        recordPcActivity({ kind: '썸네일 느낌', stage: 'Y2', text: `${String(body?.videoId || '')} ${body?.reaction === 'click' ? '눌렀을 것 같다' : body?.reaction === 'pass' ? '그냥 지나감' : '기록 지움'}` });
+        return json(res, 200, { ok: true, view: buildThumbNotesView(projectDir) });
+      } catch (err) {
+        return json(res, 400, { error: err.message });
+      }
+    }
+    if (url.pathname === '/api/thumb-notes/verdict' && req.method === 'POST') {
+      try {
+        const body = await readJsonBody(req);
+        saveVerdict(projectDir, { episodeId: body?.episodeId, proposalId: body?.proposalId, verdict: body?.verdict || '', note: body?.note || '' });
+        queueOwnerWritePush(projectDir, { kind: '썸네일 느낌', file: THUMB_IMPRESSIONS_REL });
+        recordPcActivity({ kind: '썸네일 느낌', stage: 'Y3', text: `${String(body?.episodeId || '')} ${String(body?.proposalId || '')} ${body?.verdict || '판정 지움'}` });
+        return json(res, 200, { ok: true, view: buildThumbNotesView(projectDir) });
       } catch (err) {
         return json(res, 400, { error: err.message });
       }

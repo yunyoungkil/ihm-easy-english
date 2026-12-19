@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-19T12:32:27.000Z",
+  "updatedAt": "2026-12-19T15:11:30.000Z",
   "experiment": {
     "startedAt": "2026-11-24",
     "reviewAfter": "2026-12-22",
@@ -304,7 +304,7 @@
       "sourceVideoId": "--Ajwp-UvIk",
       "sourceTitle": "Sheep과 Ship, 둘 다 '쉽'으로 읽으셨나요? | 영어 모음 20쌍 반복 듣기",
       "approved": true,
-      "status": "scheduled",
+      "status": "posted",
       "content": "sheep(양)과 ship(배). 웃을 때처럼 입꼬리를 양옆으로 당기는 쪽은?",
       "options": [
         "sheep",
@@ -315,7 +315,9 @@
       "correctIndex": 0,
       "explanation": "sheep은 웃듯이 입꼬리를 당기면서 내고, ship은 입에 힘을 빼고 냅니다. 길게 끄느냐보다 입 모양이 먼저예요. seat와 sit, feel과 fill도 같은 차이입니다. 20쌍은 'Sheep과 Ship, 둘 다 쉽으로 읽으셨나요?' 영상에서 들어 보세요.",
       "scheduledAt": "2026-12-04T12:29:31.201Z",
-      "writtenBy": "ai-auto (2026-12-04 대표님 승인 없이 자동 작성·예약 결정)"
+      "postedAt": "2026-12-19T15:09:00.000Z",
+      "postedMode": "published",
+      "writtenBy": "ai-auto (2026-12-04 대표님 승인 없이 자동 작성·예약 결정 · 2026-12-20 대표님 요청으로 즉시 공개 전환)"
     },
     {
       "id": "cp-cand-d9ywtP-2i2U",
@@ -395,7 +397,7 @@
       "sourceVideoId": "YapJ3UDPz3Q",
       "sourceTitle": "해피 뉴 이어, 적힌 대로 읽으면 '새 귀 축하해요'가 됩니다 #영어발음 #shorts",
       "approved": true,
-      "status": "scheduled",
+      "status": "posted",
       "content": "빵 만들 때 넣는 '이스트(yeast)'와 '동쪽(east)'. 한글로 쓰면 둘 다 '이스트'에 가까운데, 원어민이 둘을 가르는 차이는 무엇일까요?",
       "options": [
         "yeast는 맨 앞에 y 소리가 하나 더 붙는다",
@@ -408,7 +410,9 @@
       "correctIndex": 0,
       "explanation": "yeast는 east 앞에 y 소리가 하나 더 붙습니다. 한글은 아에서 야, 어에서 여처럼 획을 더해 y 소리를 적는데 '이'에는 짝 글자가 없어, 한글로 적는 순간 앞의 y 소리가 빠져요. 연말마다 쓰는 Happy New Year(새해)도 그래서 '이어(귀)'처럼 들리곤 합니다. 새해와 귀 소리 구별은 '해피 뉴 이어, 적힌 대로 읽으면 새 귀 축하해요가 됩니다' 쇼츠에서 들어 보세요.",
       "scheduledAt": "2026-12-19T12:32:27.000Z",
-      "writtenBy": "ai-auto (2026-12-04 대표님 승인 없이 자동 작성·예약 결정 · slop-rewrite 통과)"
+      "postedAt": "2026-12-19T15:10:00.000Z",
+      "postedMode": "published",
+      "writtenBy": "ai-auto (2026-12-04 대표님 승인 없이 자동 작성·예약 결정 · 2026-12-20 대표님 요청으로 즉시 공개 전환 · slop-rewrite 통과)"
     }
   ]
 }

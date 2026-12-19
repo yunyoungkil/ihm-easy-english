@@ -10,6 +10,7 @@ import {
   manageCommunityPosts,
   checkCommunitySlop,
   communityPostBlockReason,
+  findDelayedPublishedVideoPosts,
   loadCommunityPostItems,
   contentSnippet,
   readPackageVideoIds,
@@ -541,4 +542,61 @@ test('findRelatedCandidates: longByShort가 있으면 편 번호가 다른 롱�
   assert.equal(candidates[0].short.videoId, 'S3900000001');
   assert.equal(candidates[0].companionLong.videoId, 'L3600000001');
   assert.equal(candidates[0].key, 'EP39-shorts:related');
+});
+
+test('findDelayedPublishedVideoPosts: 이미 공개된 영상의 게시물이 미래 예약으로 밀려 있으면 잡아낸다(2026-12-20)', () => {
+  const now = new Date('2026-12-20T00:00:00+09:00');
+  const catalog = {
+    videos: [
+      { videoId: 'PUB1', privacyStatus: 'public', publishedAt: '2026-12-19T11:00:00Z' },
+      { videoId: 'FUT1', privacyStatus: 'private', scheduledPublishAt: '2026-12-22T11:00:00Z' },
+    ],
+  };
+  const posts = [
+    { id: 'cp-delayed', status: 'scheduled', sourceVideoId: 'PUB1', targetPublishDate: '2026-12-21T09:00:00Z' },
+    { id: 'cp-posted', status: 'posted', sourceVideoId: 'PUB1', targetPublishDate: '2026-12-21T09:00:00Z' },
+    { id: 'cp-past', status: 'scheduled', sourceVideoId: 'PUB1', targetPublishDate: '2026-12-19T09:00:00Z' },
+    { id: 'cp-future-vid', status: 'scheduled', sourceVideoId: 'FUT1', targetPublishDate: '2026-12-22T09:00:00Z' },
+  ];
+  const delayed = findDelayedPublishedVideoPosts(posts, catalog, now);
+  assert.equal(delayed.length, 1);
+  assert.equal(delayed[0].id, 'cp-delayed');
+  assert.equal(delayed[0].sourceVideoId, 'PUB1');
+});
+
+test('manageCommunityPosts: 축소 창 post-button-not-found 방지를 위해 1280x1080 뷰포트를 설정한다(bug-20261219-8)', async () => {
+  const dir = trackTempDir(mkdtempSync(join(tmpdir(), 'comm-viewport-')));
+  mkdirSync(join(dir, 'data', 'youtube'), { recursive: true });
+  writeFileSync(
+    join(dir, 'data', 'youtube', 'community-posts.json'),
+    JSON.stringify({
+      posts: [
+        {
+          id: 'cp-now-quiz',
+          format: 'quiz',
+          approved: true,
+          status: 'ready',
+          content: '즉시 공개 테스트 퀴즈 질문입니다',
+          options: ['보기 하나', '보기 둘'],
+          correctIndex: 0,
+        },
+      ],
+    }),
+  );
+  let viewportSet = null;
+  const fakePage = {
+    setViewportSize: async (size) => { viewportSet = size; },
+    goto: async () => {},
+    waitForTimeout: async () => {},
+    locator: () => ({ first: () => ({ isVisible: async () => false }) }),
+    close: async () => {},
+  };
+  const res = await manageCommunityPosts({
+    projectDir: dir,
+    catalog: { videos: [] },
+    now: new Date('2026-12-20T00:00:00+09:00'),
+    connect: async () => ({ ok: true, page: fakePage }),
+  });
+  assert.equal(res.ok, true);
+  assert.deepEqual(viewportSet, { width: 1280, height: 1080 });
 });

@@ -919,6 +919,7 @@ export function buildPlanningBoard(projectDir, {now = new Date(), includeCoupang
         clickWhySummary: extractClickWhy(sheet),
         drawerRefs: summarizeDrawerRefs(sheet),
         pitchReason: adoptedPitch?.reason || null,
+        archiveReason: typeof sheet.archiveReason === 'string' && sheet.archiveReason.trim() ? sheet.archiveReason.trim() : null,
         visualBeats: Array.isArray(adoptedPitch?.visualBeats) ? adoptedPitch.visualBeats : [],
       },
       links: {

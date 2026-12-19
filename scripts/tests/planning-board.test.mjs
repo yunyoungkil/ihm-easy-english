@@ -738,4 +738,7 @@ test('11) 실제 저장소 스모크: EP36/EP37 정산 완료·정확 클릭·�
     (x) => (x.channel === 'blog_tech' || x.channel === 'blog_english') && x.blogSignals?.clarity != null,
   );
   assert.ok(blogWithClarity.length >= 1, '블로그 클래리티 매칭 글이 1건 이상 있어야 한다');
+
+  const ep41 = b.items.find((x) => x.code === 'EP41' && x.state === 'dropped');
+  assert.ok(ep41?.ingredients?.archiveReason?.includes('AI 슬롭'), '시트 보관 항목(EP41)은 채택 이유와 별도로 archiveReason을 노출해야 한다');
 });

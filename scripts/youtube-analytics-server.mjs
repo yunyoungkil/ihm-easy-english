@@ -2541,6 +2541,8 @@ input:disabled, select:disabled {
 .plan-chip.warn { border-color:rgba(245,158,11,0.55); color:#fcd34d; background:rgba(245,158,11,0.12); }
 .plan-chip.danger { border-color:rgba(244,63,94,0.65); color:#fda4af; background:rgba(244,63,94,0.16); }
 .plan-chip.info { border-color:rgba(0,229,255,0.5); color:#67e8f9; background:rgba(0,229,255,0.1); }
+.plan-chip.hypo { border-color:rgba(129,140,248,0.7); color:#c7d2fe; background:rgba(99,102,241,0.22); }
+.plan-chip.hold { border-color:rgba(217,70,239,0.68); color:#f5d0fe; background:rgba(192,38,211,0.2); }
 .plan-chip.muted { opacity:0.65; }
 .plan-drawer-backdrop { position:fixed; inset:0; background:rgba(2,6,18,0.62); z-index:940; }
 .plan-drawer { position:fixed; top:0; right:0; width:min(580px, 94vw); height:100vh; background:#0b1220; border-left:1.5px solid var(--accent-cyan); box-shadow:-12px 0 36px rgba(0,0,0,0.65); z-index:950; display:flex; flex-direction:column; overflow:hidden; }
@@ -3717,6 +3719,7 @@ function planStateChipClass(state) {
   if (state === 'in_progress') return 'info';
   if (state === 'scheduled') return 'warn';
   if (state === 'published') return 'ok';
+  if (state === 'dropped') return 'hold';
   return 'muted';
 }
 
@@ -3818,6 +3821,18 @@ function planRelChipClass(score) {
   if (score >= 50) return 'ok';
   if (score >= 35) return 'warn';
   return 'danger';
+}
+
+function planConfidenceChipClass(confidence) {
+  if (confidence === '확인됨' || confidence === '높음') return 'ok';
+  if (confidence === '가설(표본 부족)') return 'hypo';
+  if (confidence === '집계 전') return 'warn';
+  if (confidence === '구 기획(참고)') return 'muted';
+  return 'muted';
+}
+
+function planPeriodChipClass(isSettled) {
+  return isSettled ? 'ok' : 'info';
 }
 
 function getPlanSortCtr(it) {
@@ -3985,7 +4000,13 @@ function renderPlanningDetailDrawer(item) {
         (ing.pitchReason ? '<div><b style="color:var(--text-bright)">피치 판단 이유:</b> ' + esc(ing.pitchReason) + '</div>' : '') +
       '</div></div>';
 
-    if (yo) {
+    if (item.state === 'dropped') {
+      const isArchivedSheet = item.subStage === '시트 보관(비교 자료)';
+      const holdTagLabel = isArchivedSheet ? '📦 시트 보관' : '⏸️ 피치 보류';
+      const holdReason = isArchivedSheet ? (ing.archiveReason || '') : (ing.pitchReason || item.coreLine || '');
+      const holdReasonLabel = isArchivedSheet ? '시트 보관 이유:' : '보류·폐기 이유:';
+      bodyHtml += '<div class="plan-drawer-sec"><h4>📊 시청자 지표 · 어디까지 봤는지 · A/B <span class="plan-chip hold" style="margin-left:6px">' + esc(holdTagLabel) + '</span><span class="plan-chip muted" style="margin-left:4px">미공개</span></h4><div style="font-size:12px;color:var(--text-muted);line-height:1.55;">유튜브에 아직 올리지 않은 미공개(' + esc(item.subStage || '보류·폐기') + ') 항목이라 조회·클릭·이탈 숫자가 없습니다.</div>' + (holdReason ? '<div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:rgba(192,38,211,0.08);border:1px solid rgba(217,70,239,0.28);font-size:12px;color:var(--text-normal);line-height:1.55;"><b style="color:#f5d0fe;">' + esc(holdReasonLabel) + '</b> ' + esc(holdReason) + '</div>' : '') + '</div>';
+    } else if (yo) {
       const d = yo.display || null;
       const ret = yo.retention || null;
       const isShorts = item.channel === 'youtube_shorts';
@@ -4042,8 +4063,8 @@ function renderPlanningDetailDrawer(item) {
 
       bodyHtml += '<div class="plan-drawer-sec">' +
         '<h4>📊 시청자 지표 · 어디까지 봤는지 · A/B ' +
-          '<span class="plan-chip ' + (yo.ready ? 'ok' : 'warn') + '" style="margin-left:6px">' + esc(yo.confidence || '집계 전') + '</span>' +
-          '<span class="plan-chip ' + (d?.isSettled ? 'ok' : 'info') + '" style="margin-left:4px">' + esc(d?.periodLabel || '집계 전') + '</span>' +
+          '<span class="plan-chip ' + planConfidenceChipClass(yo.confidence || '집계 전') + '" style="margin-left:6px">' + esc(yo.confidence || '집계 전') + '</span>' +
+          '<span class="plan-chip ' + planPeriodChipClass(Boolean(d?.isSettled)) + '" style="margin-left:4px">' + esc(d?.periodLabel || '집계 전') + '</span>' +
         '</h4>' +
         '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px;font-size:12px;">' +
           '<div><div style="color:var(--text-muted);font-size:11px">클릭률 (클릭/노출)</div><b>' + esc(ctrCellText) + '</b></div>' +
@@ -4585,19 +4606,31 @@ function renderPlanningTab() {
 
       // 4열: 결과·지표 (유튜브 3줄 / 블로그 3줄)
       let resultColHtml = '';
-      if (it.youtubeOutcome) {
+      if (it.state === 'dropped') {
+        const isArchivedSheet = it.subStage === '시트 보관(비교 자료)';
+        const holdTagLabel = isArchivedSheet ? '📦 시트 보관' : '⏸️ 피치 보류';
+        const holdReason = isArchivedSheet ? (it.ingredients?.archiveReason || '') : (it.ingredients?.pitchReason || it.coreLine || '');
+        resultColHtml = '<div class="plan-metrics-stack">' +
+          '<div class="plan-metrics-line"><span class="plan-chip hold" style="font-size:10px;padding:1px 6px;">' + esc(holdTagLabel) + '</span><span class="plan-chip muted" style="font-size:10px;padding:1px 6px;">미공개</span></div>' +
+          (holdReason
+            ? '<div style="font-size:11px;color:var(--text-normal);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.45;" title="' + esc(holdReason) + '">' + esc(holdReason) + '</div>'
+            : '<div style="font-size:11px;color:var(--text-muted);">' + esc(it.subStage || '보류·폐기') + '</div>') +
+        '</div>';
+      } else if (it.youtubeOutcome) {
         const yo = it.youtubeOutcome;
         if (it.state === 'published') {
           const d = yo.display || null;
           const ret = yo.retention || null;
           const isShorts = it.channel === 'youtube_shorts';
           const hasAnyNum = Boolean(d && (d.views != null || d.impressions != null || d.avgViewPct != null || d.stayedPct != null));
+          const confLabel = yo.confidence || '집계 전';
+          const confBadge = '<span class="plan-chip ' + planConfidenceChipClass(confLabel) + '" style="font-size:10px;padding:1px 6px;">' + esc(confLabel) + '</span>';
           if (hasAnyNum) {
-            const periodBadge = '<span class="plan-chip ' + (d.isSettled ? 'ok' : 'warn') + '" style="font-size:10px;padding:1px 6px;">' + esc(d.isSettled ? '7일' : ('⏳ ' + (d.periodLabel || '집계 중'))) + '</span>';
+            const periodBadge = '<span class="plan-chip ' + planPeriodChipClass(d.isSettled) + '" style="font-size:10px;padding:1px 6px;">' + esc(d.isSettled ? '7일' : ('⏳ ' + (d.periodLabel || '집계 중'))) + '</span>';
             const abBadge = yo.abTest?.state === 'running' ? '<span class="plan-chip info" style="font-size:10px;padding:1px 6px;">🧪 A/B</span>' : '';
             const line1 = isShorts
-              ? '<div class="plan-metrics-line"><b>안 넘김 ' + esc(d.stayedPct != null ? d.stayedPct + '%' : '집계 중') + '</b><span style="color:var(--text-muted)">· 조회 ' + esc(d.views != null ? fmt.format(d.views) + '회' : '집계 중') + '</span>' + periodBadge + abBadge + '</div>'
-              : '<div class="plan-metrics-line"><b>' + esc(formatYoutubeCtrLine(d)) + '</b><span style="color:var(--text-muted)">· 조회 ' + esc(d.views != null ? fmt.format(d.views) + '회' : '집계 중') + '</span>' + periodBadge + abBadge + '</div>';
+              ? '<div class="plan-metrics-line"><b>안 넘김 ' + esc(d.stayedPct != null ? d.stayedPct + '%' : '집계 중') + '</b><span style="color:var(--text-muted)">· 조회 ' + esc(d.views != null ? fmt.format(d.views) + '회' : '집계 중') + '</span>' + confBadge + periodBadge + abBadge + '</div>'
+              : '<div class="plan-metrics-line"><b>' + esc(formatYoutubeCtrLine(d)) + '</b><span style="color:var(--text-muted)">· 조회 ' + esc(d.views != null ? fmt.format(d.views) + '회' : '집계 중') + '</span>' + confBadge + periodBadge + abBadge + '</div>';
 
             const line2Parts = ['평균 ' + formatPlanDurKo(d.avgViewSec) + (d.avgViewPct != null ? ' (' + d.avgViewPct + '%)' : '')];
             if (isShorts && typeof d.impressions === 'number' && d.impressions > 0 && typeof d.ctr === 'number') {
@@ -4643,9 +4676,12 @@ function renderPlanningTab() {
             }
             resultColHtml = '<div class="plan-metrics-stack">' + line1 + line2 + line3 + '</div>';
           } else {
-            resultColHtml = '<div style="font-size:12px;display:flex;flex-direction:column;gap:3px;">' +
-              '<span class="plan-chip warn">⏳ 집계 ' + esc(yo.daysUntilSettle != null ? (yo.daysUntilSettle <= 0 ? '정산 가능' : 'D-' + yo.daysUntilSettle) : '중') + '</span>' +
-              (yo.abTest?.state === 'running' ? '<span class="plan-chip info">🧪 3쌍 A/B 진행 중</span>' : '') +
+            resultColHtml = '<div class="plan-metrics-stack">' +
+              '<div class="plan-metrics-line">' +
+                confBadge +
+                '<span class="plan-chip info" style="font-size:10px;padding:1px 6px;">⏳ 집계 ' + esc(yo.daysUntilSettle != null ? (yo.daysUntilSettle <= 0 ? '정산 가능' : 'D-' + yo.daysUntilSettle) : '중') + '</span>' +
+              '</div>' +
+              (yo.abTest?.state === 'running' ? '<div class="plan-metrics-line"><span class="plan-chip info" style="font-size:10px;padding:1px 6px;">🧪 3쌍 A/B 진행 중</span></div>' : '') +
             '</div>';
           }
         } else if (it.state === 'scheduled') {

@@ -431,12 +431,12 @@ async function main() {
       gPlanSelectedKey: 'yt:ep36-test',
       gPlanningBoard: {
         generatedAt: '2026-12-10T00:00:00.000Z',
-        totalActive: 5,
+        totalActive: 8,
         legacyCount: 90,
         newWorkflowReadyCount: 2,
         blogPaused: false,
-        countsByState: { approval: 0, in_progress: 1, scheduled: 0, published: 4, dropped: 0 },
-        countsByChannel: { youtube_longform: 2, youtube_shorts: 1, blog_tech: 2, blog_english: 0 },
+        countsByState: { approval: 0, in_progress: 1, scheduled: 0, published: 5, dropped: 2 },
+        countsByChannel: { youtube_longform: 4, youtube_shorts: 2, blog_tech: 2, blog_english: 0 },
         loopSignals: {
           decisions: { count: 0, approvalCount: 0, blockedCount: 0, blogPaused: false, keys: [] },
           outcomesDue: { count: 1, settlingSoonCount: 1, abRunningCount: 1, keys: ['yt:ep36-test'] },
@@ -817,6 +817,105 @@ async function main() {
             links: { sheetUrl: null, youtubeUrl: null, blogUrl: null },
             ownerNote: { priority: '', memo: '' },
           },
+          {
+            key: 'yt:ep37-hypo-test',
+            channel: 'youtube_longform',
+            channelLabel: '🎬 롱폼',
+            state: 'published',
+            stateLabel: '공개 완료',
+            subStage: '7일 정산 완료',
+            isLegacy: false,
+            code: 'EP37',
+            publishedAt: '2026-12-09',
+            title: 'TEST_PLAN_HYPO_TITLE',
+            coreLine: '표본 부족 가설 테스트',
+            blockers: [],
+            warnings: [],
+            youtubeOutcome: {
+              videoId: 'TESTV37',
+              ready: true,
+              settleDueDate: '2026-12-19',
+              daysUntilSettle: 0,
+              views7d: 112,
+              impressions7d: 1200,
+              ctr7d: 2.83,
+              avgViewSec: 120,
+              avgViewPct: 31.2,
+              stayedPct: null,
+              subs7d: 1,
+              clicks7d: 34,
+              display: {
+                periodLabel: '7일',
+                isSettled: true,
+                views: 112,
+                impressions: 1200,
+                clicks: 34,
+                clicksExact: true,
+                clicksEst: null,
+                ctr: 2.83,
+                avgViewSec: 120,
+                avgViewPct: 31.2,
+                stayedPct: null,
+                subs: 1,
+                durationSec: 385,
+                newViewers: 80,
+                returningViewers: 5,
+                viewersPeriodLabel: '최근 28일',
+              },
+              recent: null,
+              retention: null,
+              confidence: '가설(표본 부족)',
+              abTest: null,
+            },
+            gates: { sheetApproved: true, renderApproved: true, uploadedOrScheduled: true, afterPublish: { posted: true, pinned: true, aiMarked: true, playlistLinked: true, subtitlesPublished: true } },
+            ingredients: { audienceBridge: '', testVariables: [], drawerRefs: [] },
+            links: { sheetUrl: null, youtubeUrl: 'https://youtu.be/TESTV37', blogUrl: null },
+            ownerNote: { priority: '', memo: '' },
+          },
+          {
+            key: 'pitch:test-hold-01',
+            channel: 'youtube_longform',
+            channelLabel: '🎬 롱폼',
+            state: 'dropped',
+            stateLabel: '보류·폐기',
+            subStage: '피치 보류·폐기',
+            isLegacy: false,
+            code: '피치',
+            title: 'TEST_PLAN_HOLD_TITLE',
+            coreLine: 'TEST_HOLD_PITCH_REASON',
+            blockers: [],
+            warnings: [],
+            youtubeOutcome: null,
+            gates: { sheetApproved: false, renderApproved: false, uploadedOrScheduled: false, afterPublish: { posted: false, pinned: false, aiMarked: false, playlistLinked: false, subtitlesPublished: false, complete: false } },
+            ingredients: { audienceBridge: '', testVariables: [], drawerRefs: [], pitchReason: 'TEST_HOLD_PITCH_REASON' },
+            links: { sheetUrl: null, youtubeUrl: null, blogUrl: null },
+            ownerNote: { priority: '', memo: '' },
+          },
+          {
+            key: 'yt:ep41-archived-test',
+            channel: 'youtube_shorts',
+            channelLabel: '📱 쇼츠',
+            state: 'dropped',
+            stateLabel: '보류·폐기',
+            subStage: '시트 보관(비교 자료)',
+            isLegacy: false,
+            code: 'EP41',
+            title: 'TEST_PLAN_ARCHIVED_TITLE',
+            coreLine: '비교 자료 테스트',
+            blockers: [],
+            warnings: [],
+            youtubeOutcome: {
+              videoId: null,
+              ready: false,
+              display: { periodLabel: '집계 중', isSettled: false },
+              confidence: '집계 전',
+              abTest: null,
+            },
+            gates: { sheetApproved: false, renderApproved: false, uploadedOrScheduled: false, afterPublish: { posted: false, pinned: false, aiMarked: false, playlistLinked: false, subtitlesPublished: false, complete: false } },
+            ingredients: { audienceBridge: '', testVariables: [], drawerRefs: [], pitchReason: 'TEST_ADOPTED_PITCH_NOT_ARCHIVE', archiveReason: 'TEST_ARCHIVE_REASON_ONLY' },
+            links: { sheetUrl: '/transform-sheets/ep41-archived-test', youtubeUrl: null, blogUrl: null },
+            ownerNote: { priority: '', memo: '' },
+          },
         ],
       },
     };
@@ -833,7 +932,7 @@ async function main() {
     // above (e.g. renderDesignSystemTab is self-contained).
     const expectedMarkers = {
       renderOverviewTab: ['Top Video', '키워드·경쟁 허브 현황', 'TEST_NEXT_INPUT_Q', 'TEST_NEXT_INPUT_HOLD', 'TEST_NEXT_INPUT_REPORT'],
-      renderPlanningTab: ['기획 리스트', '오늘의 AI 추천 후보', 'TEST_AUTO_PICK_YT_TITLE', 'TEST_AUTO_PICK_TECH_TITLE', 'TEST_AUTO_PICK_ENG_TITLE', 'TEST_AUTO_PICK_TIMING', '지금 루프 신호', 'TEST_PLAN_LONGFORM_TITLE', 'TEST_PLAN_TECH_TITLE', 'TEST_PLAN_MEMO', '대표님 우선순위', '3대 관문', 'TEST_PKG_TITLE', '📦 패키지 창 열기', '상대 32점', '30초 50%', '곡선 12/07~12/13', 'TEST_CLARITY_REACH', '정렬: 클릭률 높은 순', '정렬: 시청 지속률·스크롤순', '정렬: 쇼츠 안 넘김순'],
+      renderPlanningTab: ['기획 리스트', '오늘의 AI 추천 후보', 'TEST_AUTO_PICK_YT_TITLE', 'TEST_AUTO_PICK_TECH_TITLE', 'TEST_AUTO_PICK_ENG_TITLE', 'TEST_AUTO_PICK_TIMING', '지금 루프 신호', 'TEST_PLAN_LONGFORM_TITLE', 'TEST_PLAN_TECH_TITLE', 'TEST_PLAN_MEMO', '대표님 우선순위', '3대 관문', 'TEST_PKG_TITLE', '📦 패키지 창 열기', '상대 32점', '30초 50%', '곡선 12/07~12/13', 'TEST_CLARITY_REACH', '정렬: 클릭률 높은 순', '정렬: 시청 지속률·스크롤순', '정렬: 쇼츠 안 넘김순', 'TEST_PLAN_HYPO_TITLE', 'TEST_PLAN_HOLD_TITLE', 'TEST_HOLD_PITCH_REASON', 'TEST_PLAN_ARCHIVED_TITLE', 'TEST_ARCHIVE_REASON_ONLY', 'plan-chip hypo', '가설(표본 부족)', 'plan-chip hold', '⏸️ 피치 보류', '📦 시트 보관', '>집계 전</span>'],
       renderMarketDemandTab: ['키워드·경쟁 허브', 'TEST_HUB_SEED_발음', 'TEST_HUB_COMPETITOR_VIDEO', 'TEST_HUB_AUDIENCE_NEED'],
       renderAbSimulatorTab: ['TEST_FEED_OUR_TITLE', 'TEST_FEED_RESULT', 'TEST_FEED_WINNER', 'TEST_FEED_OUTLIER'],
       renderStudioTab: ['Video 1'],
@@ -922,8 +1021,31 @@ async function main() {
       console.error('❌ Blog drawer metrics rendering failed');
       process.exit(1);
     }
+    const extractDrawer = (html) => {
+      const idx = html.indexOf('id="plan-drawer-host"');
+      return idx >= 0 ? html.slice(idx) : '';
+    };
+    new vm.Script('gPlanSelectedKey = "pitch:test-hold-01";', { filename: 'plan-hold-drawer.js' }).runInContext(vmContext);
+    const holdDrawerOnly = extractDrawer(vmContext.renderPlanningTab());
+    if (!holdDrawerOnly.includes('⏸️ 피치 보류') || !holdDrawerOnly.includes('미공개') || !holdDrawerOnly.includes('보류·폐기 이유:') || !holdDrawerOnly.includes('TEST_HOLD_PITCH_REASON')) {
+      console.error('❌ Dropped/hold drawer rendering failed');
+      process.exit(1);
+    }
+    new vm.Script('gPlanSelectedKey = "yt:ep41-archived-test";', { filename: 'plan-archived-drawer.js' }).runInContext(vmContext);
+    const archFull = vmContext.renderPlanningTab();
+    const archDrawerOnly = extractDrawer(archFull);
+    if (!archDrawerOnly.includes('📦 시트 보관') || !archDrawerOnly.includes('시트 보관 이유:') || !archDrawerOnly.includes('TEST_ARCHIVE_REASON_ONLY') || archDrawerOnly.includes('시트 보관 이유:</b> TEST_ADOPTED_PITCH_NOT_ARCHIVE')) {
+      console.error('❌ Archived sheet drawer rendering failed');
+      process.exit(1);
+    }
+    new vm.Script('gPlanSelectedKey = "yt:ep37-hypo-test";', { filename: 'plan-hypo-drawer.js' }).runInContext(vmContext);
+    const hypoDrawerOnly = extractDrawer(vmContext.renderPlanningTab());
+    if (!hypoDrawerOnly.includes('plan-chip hypo') || !hypoDrawerOnly.includes('가설(표본 부족)') || !hypoDrawerOnly.includes('plan-chip ok')) {
+      console.error('❌ Hypothesis drawer status tag rendering failed');
+      process.exit(1);
+    }
     new vm.Script('gPlanSelectedKey = "yt:ep36-test";', { filename: 'plan-drawer-reset.js' }).runInContext(vmContext);
-    console.log('  ✓ Planning sort modes (ctr/retention/stayed/views) & blog drawer verified');
+    console.log('  ✓ Planning sort modes (ctr/retention/stayed/views) & blog/hold/archived/hypo drawers verified');
 
     const analysisHandler = sseListeners.get('analysis-updated');
     if (typeof analysisHandler !== 'function') {

@@ -5936,6 +5936,32 @@
           "at": "2026-12-19T21:24:58+09:00"
         }
       ]
+    },
+    {
+      "id": "test-20261219-3",
+      "kind": "test",
+      "title": "대시보드 서버·실화면 동작 확인",
+      "detail": "대시보드 서버·실화면 동작 확인 (대상: scripts/youtube-analytics-server.mjs)",
+      "stageIds": [
+        "Y1"
+      ],
+      "createdAt": "2026-12-19T22:52:26+09:00",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Gemini 4 Neon",
+      "source": "auto-test:dashboard-ui",
+      "status": "done",
+      "doneAt": "2026-12-19T23:16:46+09:00",
+      "evidence": "대시보드 서버 재시작 후 test-client-syntax.mjs ALL VERIFIED, npm test 2150/2150 통과, Playwright(1440px/1280px) 목록·가설·피치보류·EP41 시트보관 실화면·콘솔오류 0건 확인",
+      "checkOn": "2026-12-20",
+      "route": "now",
+      "comments": [
+        {
+          "text": "실전 위험 구역(dashboard-ui) 변경으로 자동 생성됨. 사람·실화면 확인 후 근거와 함께 닫습니다.",
+          "by": "AI",
+          "at": "2026-12-19T22:52:26+09:00"
+        }
+      ],
+      "autoZone": "dashboard-ui"
     }
   ],
   "todoComments": {
@@ -8558,6 +8584,22 @@
       "ai": "Gemini 4 Neon (XHigh)",
       "pauseMin": 7,
       "note": "설계+Hydrogen구현+Opus교차검사+지적2건수리+Playwright실화면+npm test 2149통과"
+    },
+    {
+      "id": "time-20261219-3",
+      "task": "기획 리스트 집계 전·가설 7일·피치 보류 색 태그 표시",
+      "estimateMin": [
+        15,
+        35
+      ],
+      "startedAt": "2026-12-19T22:52:26+09:00",
+      "endedAt": "2026-12-19T23:16:54+09:00",
+      "actualMin": 24,
+      "memoId": "",
+      "pc": "DESKTOP-UA9AKL2",
+      "ai": "Claude Opus 5.5",
+      "pauseMin": 0,
+      "note": "구현(제미나이 Hydrogen High) + 교차검사(클로드 Opus 5.5 지적 1건 EP41 archiveReason 즉시 수리) + 실화면 확인 완료"
     }
   ],
   "ideaComments": {
